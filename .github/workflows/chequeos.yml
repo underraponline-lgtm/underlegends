@@ -201,6 +201,7 @@ jobs:
           # punto, la línea, los topes; grabador/deco.js igual a bot/deco.js y bot/deco.py con el mismo catálogo; las frases
           # que se cortan en cuadraditos; y el ícono de cada clase del buzón en bot/paginas/discord/buzon/
           node bot/deco_prueba.mjs
+          python herramientas/unir_a_mano.py --auto
           python herramientas/emojis_deco.py --auto
           python herramientas/buzon_iconos.py --auto
           # 🎫 el Pase en #pase-rapero (28/11/2026): «Mi Pase», «Mis Tareas» y «El track» con el Pase de verdad del objeto y la

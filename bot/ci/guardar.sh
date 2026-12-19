@@ -226,6 +226,12 @@ for f in $CAMBIADOS; do cp "$f" "/tmp/gen/orig/$(basename "$f")"; done
 for f in cartas_selladas bloqueadas_selladas; do
   git show "HEAD:datos/$f.json" > "/tmp/gen/base_$f.json" 2>/dev/null || true
 done
+# ✋ LO QUE TAMBIÉN SE ESCRIBE A MANO SE UNE: ver herramientas/unir_a_mano.py. El 19/12/2026 esto le borró a Dlx la
+# decisión de la #771, subida mientras corría el ciclo
+A_MANO=" decisiones a_mano akas_a_mano insignias_a_mano recalculados nombres_llaves formatos_llaves "
+for f in $A_MANO; do
+  git show "HEAD:datos/$f.json" > "/tmp/gen/base_$f.json" 2>/dev/null || true
+done
 
 # 🔴 EL SELLO SE **UNE**, NO SE ELIGE. Para los pools, el
 # padron y el inventario de R2 «gana el mio» es correcto: son
@@ -242,6 +248,8 @@ sincronizar() {
     b="$(basename "$f" .json)"
     if [ "$b" = "cartas_selladas" ] || [ "$b" = "bloqueadas_selladas" ]; then
       python herramientas/unir_sellos.py "/tmp/gen/orig/$b.json" "$f" "$f" "/tmp/gen/base_$b.json"
+    elif [ -f "$f" ] && case "$A_MANO" in *" $b "*) true ;; *) false ;; esac; then
+      python herramientas/unir_a_mano.py "/tmp/gen/orig/$b.json" "$f" "$f" "/tmp/gen/base_$b.json" || cp "/tmp/gen/orig/$b.json" "$f"
     else
       cp "/tmp/gen/orig/$b.json" "$f"
     fi
