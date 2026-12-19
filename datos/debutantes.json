@@ -1016,7 +1016,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Chale": {
    "con": null,
@@ -1222,7 +1222,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "DSM": {
    "con": null,
@@ -2124,7 +2124,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "HOTU": {
    "avisado": "2026-10-26",
@@ -2441,7 +2441,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "JUANFER": {
    "avisado": "2026-12-08",
@@ -2556,7 +2556,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Joshema": {
    "avisado": "2026-10-13",
@@ -2637,7 +2637,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "KARDIOLOGO": {
    "avisado": "2026-11-13",
@@ -3346,7 +3346,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "MANEL 2": {
    "avisado": "2026-12-12",
@@ -3359,7 +3359,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "MAT MC": {
    "con": null,
@@ -3954,7 +3954,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Olga de Kiev": {
    "avisado": "2026-10-26",
@@ -5300,7 +5300,7 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": false
+   "vencido": true
   },
   "YIN-SON": {
    "avisado": "2026-10-19",

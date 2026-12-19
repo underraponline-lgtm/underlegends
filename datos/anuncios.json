@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T00:25:53+00:00",
+ "cuando": "2026-12-19T00:56:46+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -1102,6 +1102,30 @@
    "autor": "Crakero_1312",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
+  },
+  {
+   "nombre": "¡EL RANKING DE FREESTYLE FOR ALL ESTÁ DE REGRESO!",
+   "servidor": "FFA",
+   "canal": "✦⚡—novedades",
+   "msg_id": "1583647365833822298",
+   "cuando": "2026-12-19T00:49:14",
+   "canal_id": "1575472914764140554",
+   "guild_id": "1468472442925092958",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "e5b61fe603dd63a6",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "🗓️ Lunes 21 de diciembre de 2026.",
+   "premios": "",
+   "staff": {},
+   "autor": "LIL DRAKO RAP",
+   "staff_cuentas": {},
+   "categoria_id": "1468472443843776657"
   },
   {
    "nombre": "FLEIVA FREE",
