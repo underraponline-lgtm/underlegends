@@ -82,9 +82,6 @@ SEGURA = 0.9
 RELEER_H = 6
 TOPE_MENSAJES = 45
 TOPE_DIAG = 12
-#: ⏳ R34 cierra las altas de /card sin nada en juego. Apagada el 19/12/2026 hasta que Dlx conteste si los nombres con adornos
-#: entran a la Lista: varios de esos 23 son Miembros de DRA (Banda_ky, MΛ𝕏IΞ) y cerrarles la pregunta los dejaría sin tarjeta
-ALTAS_SOLAS = False
 
 
 def n_(s):
@@ -389,6 +386,23 @@ def alta_sin_nada(p, jugo, parecidos, con_cuenta):
                else 'nadie de la Lista se llama parecido'))
 
 
+def alta_limpia(p, nombre, jugo, parecidos, con_cuenta, hay):
+    """🪪 R39: el nombre con que entra a la Lista un Miembro de DRA que usó /card («MΛ𝕏IΞ» → «MAXIE», «dulux🖤» → «dulux»), o `''` si
+    lo tiene que mirar una persona. Pura. `hay`: los nombres de la Lista en letras de siempre (`letras.llano()`).
+
+    ⚠️ No une a nadie: si ya hay alguien que se llama IGUAL, o alguien parecido SIN su cuenta cargada, puede ser él y no entra solo.
+    «dulux» y Delux son dos porque Delux ya tiene su cuenta."""
+    import letras
+    if jugo or re.search(r'pidió salir|troll|no se verifica|dos nombres|lo buscó otra persona', str(p.get('match') or '')):
+        return ''
+    # «F.R JR» ya está en letras de siempre: se queda como lo escribe
+    base = D._sin_bandera(str(nombre).split('|')[-1]).strip()
+    n = ' '.join(base.split()) if base and all(ord(c) <= 0xFF for c in base) else letras.limpio(nombre)
+    if len(letras.llano(n)) < 3 or len(n) > 24 or len(n.split()) > 3 or letras.llano(n) in hay:
+        return ''
+    return '' if any(not con_cuenta(x) for x in parecidos) else n
+
+
 def conflicto_sin_nada(nombre, nuevo, viejo, por_id, svs_de, miembro, anotado):
     """🪪 R35: por qué un «¿cambió de cuenta?» se cierra solo, o `''`. Pura.
 
@@ -478,10 +492,21 @@ def reglas_nuevas(ps, C):
             continue
         if t == 'alta' and ' = ' in det:
             nom, did = det.rsplit(' = ', 1)
-            por = alta_sin_nada(p, C['jugo'](did.strip(), nom), C['parecidos'](nom), C['con_cuenta'])
+            did, jugo, par = did.strip(), C['jugo'](did.strip(), nom), C['parecidos'](nom)
+            if C['por_id'].get(did) or C['otra_cuenta'](did):
+                si(p, D.YA_NO, 'R35', 'esa cuenta ya es de %s' % (C['por_id'].get(did) or C['otra_cuenta'](did)))
+                continue
+            # 🪪 (Dlx, 19/12/2026: «sin importar… sabemos que ahí dice Maxie») el Miembro de DRA entra; sólo se cierra la del que no es
+            if C['miembro'](did):
+                n = alta_limpia(p, nom, jugo, par, C['con_cuenta'], C['letras'])
+                if n:
+                    si(p, 'Entra a la Lista como «%s»' % n, 'R39', 'es Miembro de DRA, usó /card y nadie de la Lista se llama así%s' % (
+                        ' (%s tiene%s otra cuenta)' % (D._y(par), 'n' if len(par) > 1 else '') if par else ''),
+                        alta={'n': n, 'cc': '', 'id': did})
+                continue
+            por = alta_sin_nada(p, jugo, par, C['con_cuenta'])
             if por:
-                if ALTAS_SOLAS:
-                    si(p, 'Ya está resuelto', 'R34', por)
+                si(p, 'Ya está resuelto', 'R34', por)
         elif t == 'conflicto' and ' = ' in det:
             nom, nuevo = [x.strip() for x in det.rsplit(' = ', 1)]
             mv = re.search(r'(\d{15,})', str(p.get('match') or ''))
@@ -495,9 +520,9 @@ def reglas_nuevas(ps, C):
     return out
 
 
-#: 🔁 ¿R36 contesta sola? 🔴 APAGADA HASTA QUE DLX DIGA, como `decidir.PARECIDO_SOLO`, que espera su sí desde el 19/11/2026:
-#: apagada, lo mismo sale como sugerencia en las Pistas y Dlx contesta con un toque
-PARECIDO_CON_PRUEBA = False
+#: 🔁 ¿R36 contesta sola? ✅ Dlx, 19/12/2026, a «¿uno solos, sólo para ese evento, los nombres que la llave hizo pasar de ronda y
+#: cuya cuenta se anotó?»: «sí». En `False` sale como sugerencia en las Pistas
+PARECIDO_CON_PRUEBA = True
 
 
 def parecio_con_prueba(p, eventos, padron, akas):
@@ -564,8 +589,15 @@ def contexto(podios, eventos, hoy=None):
         'svs_de': lambda d: D._servidores_de(str(d), svs), 'miembro': lambda d: str(d) in dra,
         'anotado': lambda d: bool(D._nombres_de_cuenta(d)),
         'parecio': lambda p: parecio_con_prueba(p, eventos, padron, akas),
-        'padron': padron, 'akas': akas,
+        'padron': padron, 'akas': akas, 'letras': _letras_lista(padron, akas),
+        'otra_cuenta': lambda d: D._dueno_de_cuenta(str(d)) or '',
     }
+
+
+def _letras_lista(padron, akas):
+    """Todos los nombres y AKAs de la Lista, en letras de siempre (`sheet/letras.py`)."""
+    import letras
+    return ({letras.llano(r.get('raw') or r.get('full')) for r in padron} | {letras.llano(a) for a in (akas or {}).get('alias') or {}}) - {''}
 
 
 # ── 📜 leer las llaves de lo que sigue abierto ───────────────────────────
@@ -998,8 +1030,17 @@ def correr(aplicar=False, con_ia=False, red=True):
     sug_r = {k: reglas.pop(k) for k in [k for k, x in reglas.items() if x.get('sugiere')]}
     por = collections.Counter(x['regla'] for x in reglas.values())
     print('   🧾 por regla: %d (%s)' % (len(reglas), ' · '.join('%s %d' % x for x in sorted(por.items())) or '—'))
+    # 🧠 y los «¿quién es?» y «¿es la misma persona?», al que aprendió de lo que contestó Dlx (`bot/decidir_aprende.py`)
+    sug_m = {}
+    try:
+        import decidir_aprende as AP
+        la, sug_m = AP.corrida([p for p in ps if p['id'] not in reglas], lambda p, r: D.quien_seguro(p, r, C['padron'], C['akas'])[1],
+                               aplicar=aplicar)
+        reglas.update(la)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ el que aprende no pudo (%s)' % str(e)[:80])
     # 🤖 y lo que queda, a la IA: sólo lo que Dlx ve, y sólo si su expediente cambió
-    queda = [p for p in ps if p['id'] not in reglas and p['id'] not in sug_r and p['id'] in vis]
+    queda = [p for p in ps if p['id'] not in reglas and p['id'] not in sug_r and p['id'] not in sug_m and p['id'] in vis]
     casos = para_la_ia(queda, C, g, con_red=red)
     print('   🗂️ %d pregunta(s) con expediente para la IA' % len(casos))
     uso = d.get('uso') or {}
@@ -1032,6 +1073,7 @@ def correr(aplicar=False, con_ia=False, red=True):
                              'cuando': D._ahora_et()}
     listas, sugiere = dict(reglas), {k: {'r': x['r'], 'porque': x['porque'] + ', pero la final no se leyó bien: mira la llave'}
                                      for k, x in sug_r.items()}
+    sugiere.update(sug_m)
     if not PARECIDO_CON_PRUEBA:
         for p in ps:
             x = C['parecio'](p) if p['tipo'] == 'Nombre desconocido' else None
@@ -1145,7 +1187,9 @@ def _self_check():
           P_('k', 'Evento dudoso', '¿Qué hago?', 'espera', '', origen='lector: espera a Dlx')]
     C = {'podios': {'901': {'a': 'h1'}, '904': {'a': 'h9'}, '905': {'a': 'h9'}, '906': {'a': 'h9'}, '907': {'c': c, 's': s}, '910': {'c': c, 's': s}, '911': {'c': c, 's': s}},
          'eventos': {'793': ('COPA', 'DW', '14/12')}, 'llaves': {}, 'hoy': datetime.date(2026, 12, 19), 'autores': {'h1'}, 'grabadas': {},
-         'nombres_de': lambda d: (), 'parecio': lambda p: None}
+         'nombres_de': lambda d: (), 'parecio': lambda p: None, 'jugo': lambda d, n: False, 'con_cuenta': lambda n: n != 'Villa',
+         'parecidos': lambda n: ['Villa'] if 'Villano' in n else ['Delux'] if 'dulux' in n else [], 'por_id': {'1': 'Ana'},
+         'miembro': lambda d: d != '7', 'letras': {'delux', 'max'}, 'otra_cuenta': lambda d: 'Mony' if d == '8' else ''}
     R = reglas_nuevas(ps, C)
     ok(R.pop('l', {}).get('sugiere') and R.pop('m', {}).get('sugiere') and not R['h'].get('sugiere'), 'si la final no se leyó, o está dos veces, el campeón del podio se sugiere y no se aplica')
     ok({k: v['regla'] for k, v in R.items()} == {'a': 'R28', 'b': 'R30', 'c': 'R31', 'd': 'R29', 'f': 'R32', 'h': 'R27', 'i': 'R32'},
@@ -1160,6 +1204,12 @@ def _self_check():
        and not semi_sin_efecto(x, {'rondas': L['rondas'][:1]}) and not semi_sin_efecto(x[:3] + ('cuartos', x[4]), L)
        and not semi_sin_efecto(x, {'rondas': L['rondas'] + [{'r': 'Tercer puesto', 'b': []}]}),
        'R33: la semi cuya final ya se jugó sin ninguno de los dos; con uno adentro, sin final o con tercer puesto, no')
+    al = lambda nom, did, m='sv DRA': reglas_nuevas([dict(P_('z', 'alta', '%s = %s' % (nom, did), m), origen='bot /card')], C).get('z') or {}  # noqa: E731
+    ok(al('👤 | MΛ𝕏IΞ', '5').get('alta') == {'n': 'MAXIE', 'cc': '', 'id': '5'} and al('👤 | dulux🖤', '5')['alta']['n'] == 'dulux'
+       and al('👤 | MΛX', '5') == {} and al('🐉 | Villano', '5') == {} and al('x', '5') == {} and al('Juan', '5', 'sv DRA · pidió salir o no se verifica') == {}
+       and al('max2', '7')['regla'] == 'R34' and al('Mony', '8')['regla'] == 'R35',
+       'R39: el Miembro de DRA entra con su nombre en letras de siempre; si alguien se llama igual, o un parecido no tiene cuenta, lo mira '
+       'una persona; el que no es miembro se cierra')
     alta = {'tipo': 'alta'}
     ok(alta_sin_nada(alta, False, [], bool) and alta_sin_nada(alta, False, ['Yio'], lambda n: True)
        and not alta_sin_nada(alta, False, ['Villa'], lambda n: False) and not alta_sin_nada(alta, True, [], bool)
@@ -1220,6 +1270,18 @@ def _self_check():
                                   'sugiere': {'j': {'r': 'Ganó Ana', 'porque': 'p'}}}
         ids = D.aplicar_propuestas(ps, dry=True)
         ok(ids == {'h', 'c', 'b'}, 'decidir aplica sólo lo que sigue siendo una opción de su pregunta, con una regla que existe')
+        dn = dict(P_('dn', 'Alias posible', 'DOS NOMBRES: «Trrr» → «BNA» · cuenta 123'), origen='el ciclo')
+        at = dict(P_('at', 'alta', '👤 | MΛ𝕏IΞ = 5', 'sv DRA'), origen='bot /card')
+        D._DATOS['propuestas'] = {'listas': {'dn': {'r': D.MISMA, 'regla': 'R37', 'porque': 'p'},
+                                             'at': {'r': 'Entra', 'regla': 'R39', 'porque': 'p', 'alta': {'n': 'MAXIE', 'cc': '', 'id': '5'}}}}
+        D._SOLAS[:] = []
+        ids = D.aplicar_propuestas([dn, at], dry=True)
+        ok(ids == {'dn', 'at'} and [x['escribio'] for x in D._SOLAS] == [{'alias': ['Trrr', 'BNA']}, {'alta': ['MAXIE', '5']}],
+           'R37 une y R39 da de alta, anotando lo que «Deshacer» tiene que sacar')
+        D._DATOS['propuestas'] = {'listas': {'dn': {'r': D.MISMA, 'regla': 'IA', 'porque': 'p'}, 'at': {'r': 'Es Ana', 'regla': 'IA', 'porque': 'p'}}}
+        D._SOLAS[:] = []
+        ok(D.aplicar_propuestas([dn, at], dry=True) == set(), 'la IA y el modelo no pueden unir a dos personas ni darle una fila a nadie')
+        D._DATOS['propuestas'] = {'sugiere': {'j': {'r': 'Ganó Ana', 'porque': 'p'}}}
         ok('Ganó Ana' in D._pista_ia({'id': 'j', 'opciones': ['Ganó Ana']}) and D._pista_ia({'id': 'j', 'opciones': []}) == '',
            'y lo que la IA no puede probar va a las Pistas')
     finally:

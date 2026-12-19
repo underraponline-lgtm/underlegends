@@ -203,6 +203,10 @@ def alta_sola(reg, nombres, alias, saltear, norm, pais):
         return '', '', 'sin un nombre que sirva'
     if apodo_con_dos_nombres(reg):
         return '', '', 'el apodo trae dos nombres: ¿cuál es?'
+    # 🔤 las letras de adorno son letras (Dlx, 19/12/2026: «sabemos que ahí dice Maxie»): «MΛ𝕏IΞ» entra como MAXIE y «dulux🖤» como dulux
+    if any(ord(c) > 0xFF for c in nombre):
+        import letras
+        nombre = letras.limpio(nombre) or nombre
     # ⚠️ Una letra que no es latina ni después de normalizar —«ᏵᏫᎠᏃ»— la
     # mira un humano: no se sabe cómo la escribe la llave.
     if any(ord(c) > 0xFF for c in nombre):

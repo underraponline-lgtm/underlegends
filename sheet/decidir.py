@@ -3396,6 +3396,11 @@ REGLAS = {
     'R34': 'alguien que usó /card, no compitió y no es de ninguna fila sin cuenta: no hay nada que decidir',
     'R35': 'un choque de cuentas que ya no existe, o la cuenta de la Lista sigue siendo la que compite',
     'R36': 'la llave lo hizo pasar de ronda con su otro nombre, y además se anotó a ese evento o se oyó su voz',
+    # 🧠 (Dlx, 19/12/2026) `bot/decidir_aprende.py`
+    'R37': 'su cuenta se anotó sola con ese nombre en 3 eventos o más y nunca coincidieron en una ronda (en el examen: 94 bien, '
+           'ninguna mal)',
+    'R38': 'el modelo que aprendió de lo que contestó Dlx, por encima del umbral sin errores del examen',
+    'R39': 'un Miembro de DRA que usó /card: entra a la Lista con su nombre en letras de siempre',
     'IA': 'la IA, leyendo las pruebas dos veces, con dos pruebas independientes que el programa comprobó',
 }
 
@@ -4044,7 +4049,8 @@ def deshacer(ids, dry=True):
 # MISMA puerta que las reglas (`resolver_solo()`), así que tienen su «Deshacer».
 PROPUESTAS = os.path.join(BASE, 'datos', 'decidir_ia.json')
 POR_IA = 'la IA (con pruebas)'
-#: lo único que una propuesta puede hacer. Unir a dos personas, dar de alta o mover una cuenta, NO: identidad la decide Dlx
+#: lo único que una propuesta puede hacer. Unir a dos personas o dar de alta, sólo con las dos reglas que Dlx aprobó el 19/12/2026
+#: (R37 a un «¿es la misma persona?», y R39); mover una cuenta, nunca
 ACCIONES_IA = ('cerrar', 'campeon', 'evento', 'batalla', 'quien')
 
 
@@ -4061,8 +4067,19 @@ def _propuestas():
 def _pista_ia(p):
     """🤖 «Parece «X»: por qué», de lo que no alcanzó para contestarse solo, o `''`."""
     x = (_propuestas().get('sugiere') or {}).get(p.get('id')) or {}
-    if not x.get('r') or x['r'] not in (p.get('opciones') or []):
+    if not x.get('r'):
         return ''
+    if x['r'] not in (p.get('opciones') or []):
+        # 👤 «Es X» también si la pregunta no lo ofrecía: se agrega primera, así se contesta de un toque. ⚠️ Si Dlx dijo que son dos,
+        # no (`_son_distintos_de()`)
+        if not (p.get('tipo') == 'Nombre desconocido' and x['r'].startswith('Es ') and p.get('opciones')):
+            return ''
+        try:
+            if _son_distintos_de(p['detalle'], _svs_pregunta(p) or set())(x['r'][3:]):
+                return ''
+        except Exception:                                # noqa: BLE001
+            return ''
+        p['opciones'].insert(0, x['r'])
     return '🤖 Parece «%s»: %s' % (x['r'], str(x.get('porque') or '')[:360])
 
 
@@ -4105,12 +4122,14 @@ def aplicar_propuestas(preguntas, dry=True):
     ciclo (…)», que es lo que «Deshacer» sabe sacar; en `Pendientes` y en el Dashboard, la regla o la IA."""
     listas = _propuestas().get('listas') or {}
     camp, evs, bats, quien, releer, ids = {}, {}, {}, {}, [], set()
+    pares, de_alias, altas = [], set(), {}
     for p in preguntas:
         x = listas.get(p['id'])
         if not isinstance(x, dict) or not x.get('r') or x.get('regla') not in REGLAS:
             continue
-        acc = ('cerrar', YA_NO) if x['r'] == YA_NO else interpretar(p, x['r'])
-        if not acc or acc[0] not in ACCIONES_IA:
+        al = x.get('alta') if x['regla'] == 'R39' and p['tipo'] == 'alta' else None
+        acc = (('alta', al) if al else ('cerrar', YA_NO) if x['r'] == YA_NO else interpretar(p, x['r']))
+        if not acc or acc[0] not in ACCIONES_IA + ('alta',) + (('unir',) if x['regla'] == 'R37' else ()):
             continue
         que, dato = acc
         regla, porque, esc, claves = x['regla'], str(x.get('porque') or ''), {}, {}
@@ -4128,6 +4147,10 @@ def aplicar_propuestas(preguntas, dry=True):
                 print('   🤖 «%s» no se aplica: %s' % (p['detalle'][:40], por_no))
                 continue
             esc = {'quien': sorted(claves)}
+        elif que == 'unir':
+            esc = {'alias': [dato[0], dato[1]]}
+        elif que == 'alta':
+            esc = {'alta': [dato['n'], dato['id']]}
         if not resolver_solo(p, x['r'], regla, porque, por=POR_IA if regla == 'IA' else 'el ciclo', escribio=esc):
             continue
         ids.add(p['id'])
@@ -4141,6 +4164,11 @@ def aplicar_propuestas(preguntas, dry=True):
         elif que == 'quien':
             for k in claves:
                 quien[k] = {'es': dato, 'antes': _sin_bandera(p['detalle']).strip(), 'por': por, 'nota': porque[:200]}
+        elif que == 'unir':
+            pares.append([dato[0], dato[1], ''])
+            de_alias.add(p['id'])
+        elif que == 'alta':
+            altas[p['id']] = (dato['n'], dato.get('cc') or '', dato['id'], 'alta automática · /card, Miembro de DRA · %s' % _ahora_et())
         if que in ('campeon', 'batalla') or x.get('releer'):
             releer.append(p)
     if dry or not ids:
@@ -4161,6 +4189,23 @@ def aplicar_propuestas(preguntas, dry=True):
     except Exception:
         retirar_pendientes(ids, dry=False)
         raise
+    # 🪪 la Lista y AKAs, como en `por_discord()`: lo que no se pudo escribir se retira y la pregunta sigue abierta
+    if altas:
+        import lista_raperos as LR
+        try:
+            entraron = LR.agregar_varios(list(altas.values()), aplicar=True) or {}
+        except Exception:
+            retirar_pendientes(set(altas), dry=False)
+            raise
+        fuera = {i for i, x in altas.items() if x[2] not in entraron}
+        retirar_pendientes(fuera, dry=False)
+        ids -= fuera
+    if pares:
+        try:
+            poner_filas_aka(de_alias, _agregar_akas(pares, []), dry=False)
+        except Exception:
+            retirar_pendientes(de_alias, dry=False)
+            raise
     releer_por_r24(releer, por='R27')
     return ids
 
@@ -7803,6 +7848,9 @@ def para_web(preguntas, staff=()):
             ef, igual = efectos(p, ll, tab)
             # 💡 lo que sugiere el bot: va en `sug` (la respuesta, primera en el Dashboard) y su porqué arriba de las pistas
             sug, porque = sugerencia(p, ll)
+            # 🧠 …o lo que parece por las pruebas (`bot/decidir_ia.py`): va primera y con su porqué
+            if not sug and _pista_ia(p):
+                sug = _propuestas()['sugiere'][p['id']]['r']
             out.append({'id': p['id'], 'tipo': p['tipo'], 'sec': str(tit)[:120], 'que': str(p.get('que') or '')[:400],
                         'pistas': ('💡 ' + porque[:280] + '\n' + _pi(p))[:900] if porque else _pi(p)[:900],
                         'opciones': [str(x)[:80] for x in p.get('opciones') or []][:14],
@@ -8315,9 +8363,8 @@ def _dia_de_pregunta(p, eventos):
 #: llave no lo une a nadie) deja de mostrársele a Dlx (19/12/2026: «sólo si la IA no está segura quede para una persona»).
 #: NO SE CIERRA: sigue en `Pendientes`, conserva sus puntos con su nombre, y si un día su cuenta aparece se une sola
 #:
-#: 🔴 APAGADA HASTA QUE DLX DIGA, como `SOLO_STAFF_FUERA`: esconderle preguntas es cambiar lo que ve. Medido el 19/12/2026: con
-#: esto prendido deja de ver 13 nombres más
-SIN_PRUEBA_FUERA = False
+#: ✅ PRENDIDA (Dlx, 19/12/2026, a «¿escondo los «¿quién es?» de más de 28 días sin otra prueba?»: «sí»). Medido ese día: 13 menos
+SIN_PRUEBA_FUERA = True
 DIAS_SIN_PRUEBA = 28
 
 
@@ -9301,6 +9348,10 @@ def _self_check():
             ok(_nums(_q2s) == ['414', '580'] and _f2s == '' and cuenta_fuera(_q2s, ev29) == 'FFA',
                'con dos eventos, la cuenta en el servidor del segundo (DDS) alcanza; fuera de los dos, va al staff del primero')
             del ev29['580']
+            # ⏳ con los 28 días prendidos (Dlx, 19/12/2026), ALTER, Oni y kaiser, sin más prueba que el nombre, ya no se ven
+            ok(not {'ALTER 🇨🇱', 'Oni 🇦🇷', 'kaiser🇵🇷'} & {p['detalle'] for p in para_dlx(q29, ev29, {}, hoy=datetime.date(2026, 12, 19))},
+               'a los 28 días, el que sólo tiene cuentas que se llaman así no se le muestra a Dlx (sigue en Pendientes)')
+            globals()['SIN_PRUEBA_FUERA'] = False
             _v29 = para_dlx(q29, ev29, {}, hoy=_h29)
             _vi = [p['detalle'] for p in _v29]
             ok('ALTER 🇨🇱' not in _vi and 'Oni 🇦🇷' in _vi and 'kaiser🇵🇷' in _vi,
@@ -9320,6 +9371,7 @@ def _self_check():
             ok('ALTER 🇨🇱' in [p['detalle'] for p in para_dlx(q29, ev29, {}, hoy=_h29)] and solo_staff(q29, [], ev29) == [],
                'con `SOLO_STAFF_FUERA` apagado, Dlx la vuelve a ver, como antes')
             globals()['SOLO_STAFF_FUERA'] = True
+            globals()['SIN_PRUEBA_FUERA'] = True
             # la batalla sin ganador del #414 pone su sección primero (mueve puntos): sin el orden, ALTER iría antes que lo
             # que sí es de Dlx
             _s414 = ('ev:414', '__ DESGRACIAS EN TOKYO VOL 26 PANDILLAS __ · FFA · 06/10 · #414')
