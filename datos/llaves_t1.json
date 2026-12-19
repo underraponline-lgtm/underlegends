@@ -60635,7 +60635,7 @@
        "Mau KC"
       ],
       "Soulb",
-      "Walk-in 1: Soul B"
+      "Walk-in 1: SOUL B 🇨🇱"
      ],
      [
       [
@@ -72232,7 +72232,7 @@
        "Selek"
       ],
       "Geoka, Sanito",
-      "triple (3 bandas, pasan 2); también pasa: ZAFEYN 🇨🇱"
+      "triple (3 bandas, pasan 2); también pasa: ZAFEYN🇨🇱"
      ],
      [
       [
@@ -84864,7 +84864,7 @@
        "Player"
       ],
       "Kusoh",
-      "Revivido: Player 🇻🇪"
+      "Revivido: Player🇻🇪"
      ],
      [
       [
@@ -85069,6 +85069,150 @@
   ],
   "ver": {
    "min": 109,
+   "v": 1
+  }
+ },
+ "808": {
+  "dia": "2026-12-18",
+  "escala": "8-15",
+  "fecha": "18/12",
+  "links": [
+   "https://discord.com/channels/838593179187544064/838595860275003402/1583634607352324279"
+  ],
+  "n": 808,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Sainos",
+       "Céim"
+      ],
+      "Sainos",
+      ""
+     ],
+     [
+      [
+       "Juasmio",
+       "Mr.Kude"
+      ],
+      "Juasmio",
+      ""
+     ],
+     [
+      [
+       "Dynoco",
+       "Howlz"
+      ],
+      "Dynoco",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Olaf"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sainos",
+       "Juasmio"
+      ],
+      "Sainos",
+      ""
+     ],
+     [
+      [
+       "Dynoco",
+       "MCO"
+      ],
+      "Dynoco",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Juasmio"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dynoco",
+       "Sainos"
+      ],
+      "Dynoco",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FRZ",
+  "tabla": [
+   [
+    "Dynoco",
+    "Campeón",
+    7500
+   ],
+   [
+    "Sainos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MCO",
+    "Tercero",
+    4000
+   ],
+   [
+    "Juasmio",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Céim",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Howlz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mr.Kude",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Olaf",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 89,
    "v": 1
   }
  }

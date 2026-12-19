@@ -1804,7 +1804,7 @@
   [664, "19/11", "CH", "octavos", "Mathhias", "pibe", "Mathhias", "pibe"],
   [664, "19/11", "CH", "octavos", "Status", "KRS", "Status", "KRS"],
   [664, "19/11", "CH", "cuartos", "Colesito", "Walker", "Colesito", "Walker", "Walk-in 1: colesito🇨🇴; Walk-in 1: Walker🇨🇴"],
-  [664, "19/11", "CH", "cuartos", "Soulb", "Mau KC", "Soulb", "Mau KC", "Walk-in 1: Soul B"],
+  [664, "19/11", "CH", "cuartos", "Soulb", "Mau KC", "Soulb", "Mau KC", "Walk-in 1: SOUL B 🇨🇱"],
   [664, "19/11", "CH", "cuartos", "Makmah", "Magic", "Makmah", "Magic", "Walk-in 1: SOUL OG"],
   [664, "19/11", "CH", "cuartos", "mats", "Status", "mats", "Status"],
   [664, "19/11", "CH", "semifinales", "Makmah", "Colesito", "Makmah", "Colesito"],
@@ -2138,6 +2138,14 @@
   [805, "17/12", "FRZ", "semifinales", "Howlz", "Molt", "Howlz", "Molt"],
   [805, "17/12", "FRZ", "semifinales", "Céim", "MTZ", "Céim", "MTZ"],
   [805, "17/12", "FRZ", "tercer lugar", "MTZ", "Molt", "MTZ", "Molt"],
-  [805, "17/12", "FRZ", "final", "Céim", "Howlz", "Céim", "Howlz"]
+  [805, "17/12", "FRZ", "final", "Céim", "Howlz", "Céim", "Howlz"],
+  [808, "18/12", "FRZ", "cuartos", "Sainos", "Céim", "Sainos", "Céim"],
+  [808, "18/12", "FRZ", "cuartos", "Juasmio", "Mr.Kude", "Juasmio", "Mr.Kude"],
+  [808, "18/12", "FRZ", "cuartos", "Dynoco", "Howlz", "Dynoco", "Howlz"],
+  [808, "18/12", "FRZ", "cuartos", "MCO", "Olaf", "MCO", "Olaf"],
+  [808, "18/12", "FRZ", "semifinales", "Sainos", "Juasmio", "Sainos", "Juasmio"],
+  [808, "18/12", "FRZ", "semifinales", "Dynoco", "MCO", "Dynoco", "MCO"],
+  [808, "18/12", "FRZ", "tercer lugar", "MCO", "Juasmio", "MCO", "Juasmio"],
+  [808, "18/12", "FRZ", "final", "Dynoco", "Sainos", "Dynoco", "Sainos"]
  ]
 }

@@ -6089,6 +6089,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1793134835620
+   ],
+   "🧊 SANGRE FRÍA": [
+    "🧊 SANGRE FRÍA",
+    "t1",
+    1797645228526
    ]
   },
   "pais": {
@@ -6150,6 +6155,11 @@
     "🎖️ CURTIDO",
     "t1",
     1795129672620
+   ],
+   "🎯 CAZARRECOMPENSAS": [
+    "🎯 CAZARRECOMPENSAS",
+    "t1",
+    1797645228526
    ],
    "🏁 SEMIFINALISTA SERIAL": [
     "🏁 SEMIFINALISTA SERIAL",
@@ -9274,6 +9284,23 @@
     "SIN FRONTERAS",
     "t1",
     1797395613049
+   ]
+  },
+  "servidor": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1797645228526
+   ],
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1797645228526
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1797645228526
    ]
   },
   "temporada": {
@@ -19532,6 +19559,11 @@
  },
  "sainos": {
   "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1797645228526
+   ],
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",
     "t1",

@@ -438,6 +438,15 @@
 "rg": "C",
 "c": []
 },
+"dynoco": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "keider": {
 "rg": "C",
 "c": [
@@ -507,15 +516,6 @@
 },
 "lordviruzz": {
 "rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"dynoco": {
-"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -821,6 +821,10 @@
 "temporada"
 ]
 },
+"mrkude": {
+"rg": "",
+"c": []
+},
 "jeixder": {
 "rg": "D",
 "c": []
@@ -882,10 +886,6 @@
 },
 "eclipsito": {
 "rg": "D",
-"c": []
-},
-"mrkude": {
-"rg": "",
 "c": []
 },
 "martoar": {
@@ -1029,6 +1029,14 @@
 "temporada"
 ]
 },
+"juasmio": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "blitz": {
 "rg": "E",
 "c": []
@@ -1054,14 +1062,6 @@
 "rg": "E",
 "c": [
 "competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"juasmio": {
-"rg": "",
-"c": [
 "pais",
 "servidor",
 "temporada"
@@ -1209,11 +1209,11 @@
 "temporada"
 ]
 },
-"eliot": {
+"ceim": {
 "rg": "",
 "c": []
 },
-"ceim": {
+"eliot": {
 "rg": "",
 "c": []
 },
@@ -1252,6 +1252,10 @@
 "servidor",
 "temporada"
 ]
+},
+"sainos": {
+"rg": "",
+"c": []
 },
 "pomberito": {
 "rg": "",
@@ -1437,10 +1441,6 @@
 "servidor",
 "temporada"
 ]
-},
-"sainos": {
-"rg": "",
-"c": []
 },
 "corvo": {
 "rg": "",
@@ -7655,67 +7655,6 @@
 }
 },
 "noches": {
-"2026-12-03": {
-"tipo": "resnoche",
-"t": "2026-12-04T08:00:00Z",
-"dia": "2026-12-03",
-"eventos": 1,
-"part": 9,
-"campeones": [
-{
-"ev": "RANKED 4",
-"sv": "FDS",
-"ll": 746,
-"quien": [
-[
-"Sin Limites",
-"sinlimites"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Sin Limites",
-"k": "sinlimites",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Raizer",
-"k": "raizer",
-"pts": 5000,
-"ev": 1
-},
-{
-"n": "MAT MC",
-"k": "matmc",
-"pts": 4000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Poxe",
-"k": "",
-"de": 868,
-"a": 481
-},
-{
-"n": "MAT MC",
-"k": "matmc",
-"de": 384,
-"a": 334
-},
-{
-"n": "Raizer",
-"k": "raizer",
-"de": 124,
-"a": 107
-}
-],
-"sorpresas": []
-},
 "2026-12-04": {
 "tipo": "resnoche",
 "t": "2026-12-05T08:00:00Z",
@@ -8963,6 +8902,67 @@
 "desde": 356
 }
 ]
+},
+"2026-12-18": {
+"tipo": "resnoche",
+"t": "2026-12-19T08:00:00Z",
+"dia": "2026-12-18",
+"eventos": 1,
+"part": 8,
+"campeones": [
+{
+"ev": "(sin titulo)",
+"sv": "FRZ",
+"ll": 808,
+"quien": [
+[
+"Dynoco",
+"dynoco"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Dynoco",
+"k": "dynoco",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Sainos",
+"k": "sainos",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "MCO",
+"k": "mco",
+"pts": 4000,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Sainos",
+"k": "sainos",
+"de": 360,
+"a": 342
+},
+{
+"n": "Dynoco",
+"k": "dynoco",
+"de": 56,
+"a": 48
+},
+{
+"n": "Howlz",
+"k": "",
+"de": 160,
+"a": 153
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -9107,7 +9107,7 @@
 "andres": 0,
 "leonart": 0,
 "lvel": 0,
-"dynoco": 0,
+"dynoco": 1,
 "marcos": 1,
 "jupiter": 0,
 "eidp": 0,
@@ -9178,7 +9178,7 @@
 "assuan": 0,
 "prosu": 0,
 "rt": 0,
-"juasmio": 1,
+"juasmio": 0,
 "mosquitrap": 0,
 "scot": 1,
 "akuseru": 0,
@@ -9278,12 +9278,12 @@
 "bau": 0,
 "99": 2,
 "leiter": 1,
-"sainos": 2,
+"sainos": 3,
 "mcglock": 0,
 "luzzano": 1,
 "sami": 1,
 "zanti": 1,
-"ceim": 2,
+"ceim": 0,
 "sosa": 0
 },
 "sem": {

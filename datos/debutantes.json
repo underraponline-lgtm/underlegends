@@ -257,7 +257,7 @@
    "n": 782,
    "sv": "FRZ",
    "vence": "2026-12-19T01:31:01+00:00",
-   "vencido": false
+   "vencido": true
   },
   "ALFINPAPA": {
    "avisado": "2026-11-16",
@@ -2199,7 +2199,7 @@
    "n": 782,
    "sv": "FRZ",
    "vence": "2026-12-19T01:31:01+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Hedorah": {
    "avisado_cumplido": "2026-11-12",
@@ -3197,7 +3197,7 @@
    "n": 782,
    "sv": "FRZ",
    "vence": "2026-12-19T01:31:01+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Lizzenin": {
    "avisado_cumplido": "2026-12-05",
@@ -3956,6 +3956,19 @@
    "vence": "2026-12-19T00:36:23+00:00",
    "vencido": true
   },
+  "Olaf": {
+   "avisado": "2026-12-18",
+   "chat": "2026-12-18",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-18T23:58:32+00:00",
+   "did": "836666069569110117",
+   "evento": "(sin titulo)",
+   "n": 808,
+   "sv": "FRZ",
+   "vence": "2026-12-25T23:58:32+00:00",
+   "vencido": false
+  },
   "Olga de Kiev": {
    "avisado": "2026-10-26",
    "chat": "2026-10-27",
@@ -4254,7 +4267,7 @@
    "n": 782,
    "sv": "FRZ",
    "vence": "2026-12-19T01:31:01+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Rapder": {
    "con": null,
@@ -5501,7 +5514,7 @@
    "n": 782,
    "sv": "FRZ",
    "vence": "2026-12-19T01:31:01+00:00",
-   "vencido": false
+   "vencido": true
   },
   "_Mateo": {
    "avisado": "2026-11-22",

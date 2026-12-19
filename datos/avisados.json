@@ -79653,5 +79653,149 @@
    ]
   ],
   "v": 2
+ },
+ "808": {
+  "antes": {
+   "Céim": [
+    337,
+    166,
+    true
+   ],
+   "Dynoco": [
+    56,
+    63,
+    false
+   ],
+   "Howlz": [
+    160,
+    255,
+    false
+   ],
+   "Juasmio": [
+    106,
+    142,
+    false
+   ],
+   "MCO": [
+    5,
+    5,
+    false
+   ],
+   "Mr.Kude": [
+    316,
+    115,
+    true
+   ],
+   "Sainos": [
+    360,
+    217,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Sainos",
+    "Céim",
+    "Sainos"
+   ],
+   [
+    "Juasmio",
+    "Mr.Kude",
+    "Juasmio"
+   ],
+   [
+    "Dynoco",
+    "Howlz",
+    "Dynoco"
+   ],
+   [
+    "MCO",
+    "Olaf",
+    "MCO"
+   ],
+   [
+    "Sainos",
+    "Juasmio",
+    "Sainos"
+   ],
+   [
+    "Dynoco",
+    "MCO",
+    "Dynoco"
+   ],
+   [
+    "MCO",
+    "Juasmio",
+    "MCO"
+   ],
+   [
+    "Dynoco",
+    "Sainos",
+    "Dynoco"
+   ]
+  ],
+  "ev_antes": {
+   "Céim": 3,
+   "Dynoco": 27,
+   "Howlz": 2,
+   "Juasmio": 8,
+   "MCO": 72,
+   "Mr.Kude": 10,
+   "Sainos": 3
+  },
+  "fecha": "18/12",
+  "noche": true,
+  "nombre": "(sin titulo)",
+  "num": 808,
+  "participantes": 8,
+  "sello": {
+   "Dynoco": "662b57f3304d:fc80e10c1b4e"
+  },
+  "sv": "FRZ",
+  "t": "2026-12-19T01:40:31Z",
+  "tabla": [
+   [
+    "Dynoco",
+    "Campeón",
+    7500
+   ],
+   [
+    "Sainos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MCO",
+    "Tercero",
+    4000
+   ],
+   [
+    "Juasmio",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Céim",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mr.Kude",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Howlz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Olaf",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }
