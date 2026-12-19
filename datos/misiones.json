@@ -4166,7 +4166,7 @@
      0,
      0
     ],
-    "Lamborguini 🇦🇷": [
+    "Lambroggini": [
      0,
      0,
      4,
@@ -5566,13 +5566,6 @@
      0,
      0
     ],
-    "Dantemx": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "DarnBless": [
      0,
      1,
@@ -5582,7 +5575,7 @@
     ],
     "Delux": [
      0,
-     2,
+     3,
      0,
      0,
      0
@@ -6227,7 +6220,7 @@
     "Mito": [
      0,
      12,
-     0,
+     1,
      0,
      0
     ],
@@ -6268,7 +6261,7 @@
     ],
     "Motera": [
      0,
-     4,
+     5,
      0,
      0,
      0
@@ -6637,13 +6630,6 @@
      0,
      0
     ],
-    "TMAX TURBAO": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "Tam": [
      0,
      3,
@@ -6695,7 +6681,7 @@
     ],
     "Tmax Turbo [PN]": [
      0,
-     1,
+     2,
      0,
      0,
      0
@@ -6848,13 +6834,6 @@
      0
     ],
     "erpi": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
-    "fandemotera": [
      0,
      1,
      0,
@@ -7051,7 +7030,7 @@
     "Matias": 300,
     "Milo": 1000,
     "Miniboy": 3700,
-    "Mito": 600,
+    "Mito": 1600,
     "Molusco": 900,
     "Monet": 600,
     "Motera": 600,
@@ -7084,6 +7063,7 @@
     "Tam": 600,
     "Teito": 900,
     "Tenor": 3700,
+    "Tmax Turbo [PN]": 600,
     "Trelok": 900,
     "Trot": 900,
     "Tuca": 2900,
@@ -7490,13 +7470,6 @@
      0
     ],
     "EIDP": [
-     1,
-     1,
-     4,
-     0,
-     0
-    ],
-    "EL PIBE 🇦🇷": [
      1,
      1,
      4,
@@ -8448,6 +8421,13 @@
      0,
      0
     ],
+    "pibe": [
+     1,
+     1,
+     4,
+     0,
+     0
+    ],
     "romeo": [
      3,
      0,
@@ -8502,7 +8482,6 @@
     "Drexx": 1500,
     "Dyzz": 300,
     "EIDP": 600,
-    "EL PIBE 🇦🇷": 600,
     "Erian": 900,
     "Evangeline": 900,
     "Ezias🥈✒️🧢🐍": 600,
@@ -8570,6 +8549,7 @@
     "luisito 🏆": 300,
     "mats": 1300,
     "oriuz": 600,
+    "pibe": 600,
     "romeo": 900,
     "wosito": 300,
     "yinn": 300
@@ -8765,7 +8745,7 @@
      0,
      0
     ],
-    "Aritmetrico": [
+    "Aritmetico": [
      0,
      0,
      0,
@@ -9073,17 +9053,10 @@
      0,
      0
     ],
-    "Dominic": [
-     0,
-     0,
-     1,
-     0,
-     0
-    ],
     "Dominick": [
      1,
      2,
-     0,
+     1,
      0,
      0
     ],
@@ -13499,7 +13472,7 @@
      ],
      0
     ],
-    "Aritmetrico": [
+    "Aritmetico": [
      "Efimero",
      "escena",
      null,
@@ -13896,12 +13869,6 @@
       "14/11",
       "semifinales"
      ],
-     0
-    ],
-    "Dominic": [
-     "Sosa",
-     "escena",
-     null,
      0
     ],
     "Dominic 🇲🇽": [
@@ -14498,7 +14465,7 @@
       "15/11",
       "octavos"
      ],
-     1
+     0
     ],
     "Keplatoo🇪🇸": [
      "Flash",
@@ -16176,14 +16143,9 @@
      0
     ],
     "pibe": [
-     "Mathhias",
-     "revancha",
-     [
-      664,
-      "CH",
-      "19/11",
-      "octavos"
-     ],
+     "Status",
+     "escena",
+     null,
      0
     ],
     "replisan": [
@@ -16472,7 +16434,7 @@
     ],
     "Cronox": [
      1,
-     2,
+     3,
      3,
      0,
      0
@@ -17317,6 +17279,13 @@
      0,
      0
     ],
+    "SONIC_DORADITO": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "SOUTHSIDEFLAVA🇦🇪": [
      1,
      0,
@@ -17798,7 +17767,7 @@
     "Colesito": 900,
     "CrisZJ": 300,
     "Crk": 300,
-    "Cronox": 300,
+    "Cronox": 900,
     "DEATH ROW": 900,
     "DELIRANTE": 300,
     "DIANA 🇦🇷": 300,
@@ -17830,7 +17799,7 @@
     "Julda": 900,
     "Julix": 300,
     "Kaizz": 300,
-    "Keider": 900,
+    "Keider": 300,
     "Konan": 300,
     "Kronos": 300,
     "Kuni": 300,
@@ -17880,6 +17849,7 @@
     "Rodas": 300,
     "Ruvick": 300,
     "Ryuk": 300,
+    "SONIC_DORADITO": 300,
     "SOUTHSIDEFLAVA🇦🇪": 300,
     "SULTAN": 300,
     "Sanito": 300,
@@ -17980,16 +17950,6 @@
     ]
    ],
    "pistas": {
-    "1200": {
-     "d": [
-      2,
-      3
-     ],
-     "s": [
-      "WOF",
-      "ACAD"
-     ]
-    },
     "AbrahamH": {
      "d": [
       5
@@ -18165,7 +18125,7 @@
      ],
      "s": [
       "DDF",
-      "ACAD"
+      "WOF"
      ]
     },
     "Drakm": {
@@ -18552,7 +18512,7 @@
     "NXUZ": {
      "d": [
       1,
-      6
+      3
      ],
      "s": [
       "DDS",
@@ -18678,6 +18638,14 @@
      "s": [
       "FFA",
       "ACAD"
+     ]
+    },
+    "SONIC_DORADITO": {
+     "d": [
+      6
+     ],
+     "s": [
+      "FFA"
      ]
     },
     "Saiko": {
@@ -19418,7 +19386,7 @@
      0
     ],
     "Drakm": [
-     "Sosa",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -20070,7 +20038,7 @@
      1
     ],
     "LitKunai": [
-     "doble h",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -20140,7 +20108,7 @@
      0
     ],
     "MTZ": [
-     "1200",
+     "Tmax Turbo [PN]",
      "escena",
      null,
      0
@@ -20400,13 +20368,13 @@
      0
     ],
     "NXUZ": [
-     "Cronox",
+     "MaYeuTyK",
      "revancha",
      [
-      728,
-      "FFA",
-      "29/11",
-      "octavos"
+      714,
+      "DDS",
+      "26/11",
+      "semifinales"
      ],
      0
     ],
@@ -20713,8 +20681,19 @@
      ],
      0
     ],
+    "SONIC_DORADITO": [
+     "Cronox",
+     "revancha",
+     [
+      728,
+      "FFA",
+      "29/11",
+      "octavos"
+     ],
+     0
+    ],
     "SOUTHSIDEFLAVA🇦🇪": [
-     "Julda",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -22545,8 +22524,8 @@
      0
     ],
     "NXUZ": [
-     3,
-     4,
+     1,
+     1,
      0,
      0,
      0,
@@ -22771,6 +22750,14 @@
     "Rodas": [
      0,
      1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "SONIC_DORADITO": [
+     2,
+     3,
      0,
      0,
      0,
@@ -23156,7 +23143,7 @@
     "Musicdum": 300,
     "N1k": 300,
     "NUMBER TDH 🇻🇪": 300,
-    "NXUZ": 900,
+    "NXUZ": 300,
     "NZ": 1000,
     "Neo": 300,
     "Number": 300,
@@ -23170,6 +23157,7 @@
     "Provenza": 900,
     "Refran": 1000,
     "Riolu": 300,
+    "SONIC_DORADITO": 300,
     "Saiko": 600,
     "Sanito": 1300,
     "Sankabel": 300,
@@ -23776,11 +23764,11 @@
     "NXUZ": {
      "d": [
       1,
-      6
+      3
      ],
      "s": [
       "DDS",
-      "FFA"
+      "FDS"
      ]
     },
     "Neo": {
@@ -23920,6 +23908,15 @@
      "s": [
       "URBF",
       "FFA"
+     ]
+    },
+    "SONIC_DORADITO": {
+     "d": [
+      6
+     ],
+     "s": [
+      "FFA",
+      "FRZ"
      ]
     },
     "Saiko": {
@@ -25024,7 +25021,7 @@
      0
     ],
     "Ivan": [
-     "Lalox",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -25260,7 +25257,7 @@
      0
     ],
     "LitKunai": [
-     "Lalox",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -25352,7 +25349,7 @@
      0
     ],
     "MaYeuTyK": [
-     "Dominick",
+     "Dios",
      "escena",
      null,
      0
@@ -25567,13 +25564,13 @@
      0
     ],
     "NXUZ": [
-     "Leonart",
+     "MaYeuTyK",
      "revancha",
      [
-      763,
-      "FRZ",
-      "06/12",
-      "cuartos"
+      714,
+      "DDS",
+      "26/11",
+      "semifinales"
      ],
      0
     ],
@@ -25606,7 +25603,7 @@
      0
     ],
     "Nickinicolebana 🇦🇷": [
-     "Lalox",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -25747,7 +25744,7 @@
      0
     ],
     "PichulaMc": [
-     "NXUZ",
+     "MCO",
      "escena",
      null,
      0
@@ -25815,7 +25812,7 @@
      0
     ],
     "Raezer": [
-     "Molt",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -25860,7 +25857,7 @@
      0
     ],
     "Respetadorde mujeres 🇨🇽": [
-     "Lalox",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -25908,6 +25905,17 @@
       "DDF",
       "26/11",
       "octavos"
+     ],
+     0
+    ],
+    "SONIC_DORADITO": [
+     "Leonart",
+     "revancha",
+     [
+      763,
+      "FRZ",
+      "06/12",
+      "cuartos"
      ],
      0
     ],
@@ -25959,7 +25967,7 @@
      0
     ],
     "Saz": [
-     "Lalox",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -26362,7 +26370,7 @@
      0
     ],
     "doble h": [
-     "Lalox",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -27111,13 +27119,6 @@
      0,
      1
     ],
-    "NXUZ": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "Nemi": [
      0,
      0,
@@ -27238,6 +27239,13 @@
      0
     ],
     "Ruvick": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "SONIC_DORADITO": [
      0,
      0,
      0,
@@ -28045,6 +28053,16 @@
       "FFA"
      ]
     },
+    "SONIC_DORADITO": {
+     "d": [
+      4,
+      6
+     ],
+     "s": [
+      "FFA",
+      "FRZ"
+     ]
+    },
     "Saiko": {
      "d": [
       5,
@@ -28265,7 +28283,7 @@
      0
     ],
     "Andy": [
-     "Lambroggini",
+     "Sanito",
      "escena",
      null,
      0
@@ -28567,7 +28585,7 @@
      0
     ],
     "Daulinov": [
-     "Assuan",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -28871,7 +28889,7 @@
      0
     ],
     "Inku": [
-     "Thaniel",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -29085,7 +29103,7 @@
      0
     ],
     "Lalox": [
-     "Rbk",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -29370,14 +29388,9 @@
      0
     ],
     "NXUZ": [
-     "Meta",
-     "revancha",
-     [
-      782,
-      "FRZ",
-      "11/12",
-      "octavos"
-     ],
+     "Mito",
+     "escena",
+     null,
      0
     ],
     "NZ": [
@@ -29551,7 +29564,7 @@
      0
     ],
     "PichulaMc": [
-     "Oasis",
+     "Agus",
      "escena",
      null,
      0
@@ -29609,7 +29622,7 @@
      0
     ],
     "Raezer": [
-     "Assuan",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -29654,7 +29667,7 @@
      0
     ],
     "Riolu": [
-     "Lambroggini",
+     "Sanito",
      "escena",
      null,
      0
@@ -29674,6 +29687,17 @@
      "Lambroggini",
      "escena",
      null,
+     0
+    ],
+    "SONIC_DORADITO": [
+     "Meta",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
      0
     ],
     "Sadik": [
@@ -29706,13 +29730,13 @@
      0
     ],
     "Sanito": [
-     "Lambroggini",
+     "Refran",
      "escena",
      null,
      0
     ],
     "Sankabel": [
-     "Thaniel",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -29831,14 +29855,9 @@
      0
     ],
     "Tmax Turbo [PN]": [
-     "Mito",
-     "revancha",
-     [
-      635,
-      "URBF",
-      "14/11",
-      "cuartos"
-     ],
+     "Player",
+     "escena",
+     null,
      0
     ],
     "Trelok": [
@@ -31118,7 +31137,7 @@
   "Corvo": 2000,
   "CrisZJ": 5700,
   "Crk": 4100,
-  "Cronox": 5100,
+  "Cronox": 5700,
   "Céim": 1600,
   "DANCOLL": 1000,
   "DAVIJUAN": 300,
@@ -31151,7 +31170,6 @@
   "EGI": 300,
   "EIDP": 5300,
   "EL MOTOR V8": 1000,
-  "EL PIBE 🇦🇷": 600,
   "Eber": 900,
   "Eclipsito": 4200,
   "Efimero": 300,
@@ -31245,7 +31263,7 @@
   "KairoX": 300,
   "Kaizz": 1500,
   "Karumailafmasha🇹🇼": 300,
-  "Keider": 6800,
+  "Keider": 6200,
   "Keozz": 1000,
   "Keplatoo🇪🇸": 600,
   "Kminant": 900,
@@ -31326,7 +31344,7 @@
   "Milo": 1000,
   "Miniboy": 11600,
   "Minis": 300,
-  "Mito": 9900,
+  "Mito": 10900,
   "Mknoli": 1100,
   "Mochi DG": 600,
   "Molt": 900,
@@ -31340,7 +31358,7 @@
   "N1k": 600,
   "NC": 8900,
   "NUMBER TDH 🇻🇪": 300,
-  "NXUZ": 6800,
+  "NXUZ": 6200,
   "NYCO": 300,
   "NZ": 1000,
   "Nemi": 600,
@@ -31408,6 +31426,7 @@
   "SC": 600,
   "SINTEXT": 600,
   "SOL": 1000,
+  "SONIC_DORADITO": 600,
   "SOUTHSIDEFLAVA🇦🇪": 300,
   "SULTAN": 1900,
   "Sadik": 2600,
@@ -31445,7 +31464,7 @@
   "Thakhedaa": 300,
   "Thaniel": 4800,
   "Tier": 600,
-  "Tmax Turbo [PN]": 300,
+  "Tmax Turbo [PN]": 900,
   "Tony": 1300,
   "Trelok": 5400,
   "Trot": 2100,
@@ -31518,6 +31537,7 @@
   "nemmii_as": 1200,
   "oriuz": 1200,
   "pelota🇵🇾": 300,
+  "pibe": 600,
   "publicenemy🇦🇷": 300,
   "replisan": 300,
   "roda mc 🇵🇦": 1000,

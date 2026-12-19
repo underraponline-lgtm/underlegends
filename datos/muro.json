@@ -169,19 +169,19 @@
 "temporada"
 ]
 },
-"nxuz": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "dios": {
 "rg": "B",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"nxuz": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -334,6 +334,15 @@
 "temporada"
 ]
 },
+"dominick": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "caliz": {
 "rg": "D",
 "c": [
@@ -375,15 +384,6 @@
 },
 "mats": {
 "rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"dominick": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -457,6 +457,15 @@
 "temporada"
 ]
 },
+"motera": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "trot": {
 "rg": "D",
 "c": [
@@ -469,15 +478,6 @@
 "tuca": {
 "rg": "C",
 "c": []
-},
-"delux": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "marcos": {
 "rg": "D",
@@ -510,8 +510,8 @@
 "temporada"
 ]
 },
-"motera": {
-"rg": "",
+"delux": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -3039,15 +3039,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-31T05:03:59Z",
-"quien": [
-"Tenor"
-],
-"rg": "C",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-10-31T05:03:59Z",
@@ -6639,6 +6630,15 @@
 "Fin"
 ],
 "carta": "pais"
+},
+{
+"tipo": "rango",
+"t": "2026-12-19T23:56:37Z",
+"quien": [
+"NXUZ"
+],
+"rg": "B",
+"primero": false
 }
 ],
 "noche_antes": {

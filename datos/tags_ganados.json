@@ -4941,6 +4941,11 @@
     "t1",
     1792953978519
    ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1797724672847
+   ],
    "KILÓMETROS": [
     "KILÓMETROS",
     "t1",
@@ -5884,6 +5889,11 @@
     "📆 HABITUÉ",
     "t1",
     1793029252929
+   ],
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1797724672847
    ],
    "🪓 VERDUGO DEL DUEÑO": [
     "🪓 VERDUGO DEL DUEÑO",
@@ -20054,6 +20064,11 @@
     "📈 EN ASCENSO",
     "t1",
     1793927666370
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1797724672847
    ]
   }
  },
@@ -21522,6 +21537,22 @@
     "🧳 VIAJERO",
     "t1",
     1794517691194
+   ]
+  }
+ },
+ "sonicdoradito": {
+  "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1797724672847
+   ]
+  },
+  "temporada": {
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1797724672847
    ]
   }
  },

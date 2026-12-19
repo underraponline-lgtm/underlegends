@@ -271,6 +271,14 @@
   [706, "ROBO DE IMAGEN", "WOF", "19/11", 11, "8-15", "✅"],
   [707, "STREET BARS V1", "WOF", "21/11", 16, "16+", "✅"],
   [738, "FMS CONCEPCION", "WOF", "23/11", 11, "8-15", "✅"],
+  [543, "Rap para Raperos #1", "FFA", "29/10", 24, "16+", "✅"],
+  [617, "FAT BATTLES PALOOZA EDICIÓN HALOWEEN", "ACAD", "31/10", 20, "16+", "✅"],
+  [728, "DISCORD TIENE LETRA BORN AGAIN II", "FFA", "29/11", 17, "16+", "✅"],
+  [726, "MMLO TRECEMILVECES", "FFA", "29/11", 19, "16+", "✅"],
+  [727, "estoy aburrido vol 1", "FFA", "29/11", 13, "8-15", "✅"],
+  [763, "- RED BULL MÉXICO -", "FRZ", "06/12", 8, "8-15", "✅"],
+  [782, "- RED BULL ARGENTINA -", "FRZ", "11/12", 16, "16+", "✅"],
+  [762, "HEINEKEN FREE", "FFA", "06/12", 25, "16+", "✅"],
   [363, "__ RAP EXHIBITION 1 8 __", "SR", "22/09", 31, "16+", "✅"],
   [568, "EL ONMITRIX VOL 1", "CH", "23/09", 29, "16+", "✅"],
   [360, "__ GENESIS BATTLES __", "SR", "25/09", 13, "8-15", "✅"],
@@ -448,14 +456,6 @@
   [810, "FACTS O NO FACTS", "UFLUC", "18/12", 9, "8-15", "✅"],
   [811, "HUZZ", "FFA", "18/12", 18, "16+", "✅"],
   [824, "COMPE DE FREESTYLE", "WOF", "19/12", 9, "8-15", "✅"],
-  [825, "19 CUP VALENCIA", "DDF", "19/12", 8, "8-15", "✅"],
-  [543, "Rap para Raperos #1", "FFA", "29/10", 24, "16+", "✅"],
-  [617, "FAT BATTLES PALOOZA EDICIÓN HALOWEEN", "ACAD", "31/10", 20, "16+", "✅"],
-  [728, "DISCORD TIENE LETRA BORN AGAIN II", "FFA", "29/11", 17, "16+", "✅"],
-  [726, "MMLO TRECEMILVECES", "FFA", "29/11", 19, "16+", "✅"],
-  [727, "estoy aburrido vol 1", "FFA", "29/11", 13, "8-15", "✅"],
-  [763, "- RED BULL MÉXICO -", "FRZ", "06/12", 8, "8-15", "✅"],
-  [782, "- RED BULL ARGENTINA -", "FRZ", "11/12", 16, "16+", "✅"],
-  [762, "HEINEKEN FREE", "FFA", "06/12", 25, "16+", "✅"]
+  [825, "19 CUP VALENCIA", "DDF", "19/12", 8, "8-15", "✅"]
  ]
 }

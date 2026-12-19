@@ -1,48 +1,7 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-19 6:35 PM ET",
- "listas": {
-  "42c5e473f7": {
-   "porque": "el modelo da 84 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (71 %) · un nombre está dentro del otro (55 %) · su cuenta está en el servidor del evento",
-   "r": "Es Motera (en este evento)",
-   "regla": "R38"
-  },
-  "62329e4958": {
-   "porque": "el modelo da 83 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · un nombre está dentro del otro (88 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
-   "r": "Es Dominick (en este evento)",
-   "regla": "R38"
-  },
-  "7cd9304534": {
-   "porque": "el modelo da 82 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (73 %) · un nombre está dentro del otro (57 %) · su cuenta está en el servidor del evento",
-   "r": "Es Dominick (en este evento)",
-   "regla": "R38"
-  },
-  "7ff18dcab7": {
-   "porque": "el modelo da 81 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es S1lence (en este evento)",
-   "regla": "R38"
-  },
-  "879875efcf": {
-   "porque": "el modelo da 89 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (82 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es Lambroggini (en este evento)",
-   "regla": "R38"
-  },
-  "b7cd3f3394": {
-   "porque": "el modelo da 84 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (86 %) · su cuenta está en el servidor del evento",
-   "r": "Es Tmax Turbo [PN] (en este evento)",
-   "regla": "R38"
-  },
-  "cf22785a94": {
-   "porque": "el modelo da 83 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (95 %) · su cuenta está en el servidor del evento",
-   "r": "Es Aritmetico (en este evento)",
-   "regla": "R38"
-  },
-  "deb68a531b": {
-   "porque": "el modelo da 82 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · un nombre está dentro del otro (67 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es pibe (en este evento)",
-   "regla": "R38"
-  }
- },
+ "cuando": "2026-12-19 6:57 PM ET",
+ "listas": {},
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
@@ -346,10 +305,6 @@
   "23d9d4e7f4": {
    "porque": "el modelo da 60 de 100: se escribe parecido a su nombre de la Lista (86 %) · un nombre está dentro del otro (75 %) · su cuenta está en el servidor del evento",
    "r": "Es Kun Z"
-  },
-  "28ee661137": {
-   "porque": "el modelo da 80 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
-   "r": "Es CrisZJ"
   },
   "2add2d5e9f": {
    "porque": "el modelo da 66 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · su cuenta está en el servidor del evento",
