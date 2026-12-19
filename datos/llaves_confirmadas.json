@@ -154,17 +154,17 @@
   "786": {
    "autor": "1574183742329852005",
    "barrido": true,
-   "cambio": "19/12 4:04 PM ET",
+   "cambio": "19/12 4:37 PM ET",
    "canal": "1581422593892814879",
    "dia_pregunta": "2026-12-12",
    "donde": "buzon",
-   "huella": "508ab4308857",
+   "huella": "64d26f4345ce",
    "msg": "1581428147046318142",
    "n": 786,
    "preguntada": "12/12 4:50 PM ET",
    "sv": "FFA",
-   "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-786-117a67cdf9.png",
-   "v": 4
+   "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-786-c266f348a0.png",
+   "v": 5
   },
   "803": {
    "autor": "1471344428064178248",
@@ -195,6 +195,20 @@
    "sv": "FFA",
    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-811-c057b90cfc.png",
    "v": 2
+  },
+  "825": {
+   "autor": "1345454905325781012",
+   "barrido": true,
+   "canal": "1583961508470071396",
+   "dia_pregunta": "2026-12-19",
+   "donde": "buzon",
+   "huella": "141e0c321e6c",
+   "msg": "1583961511314071674",
+   "n": 825,
+   "preguntada": "19/12 4:37 PM ET",
+   "sv": "DDF",
+   "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-825-ca7051fdcd.png",
+   "v": 1
   }
  }
 }

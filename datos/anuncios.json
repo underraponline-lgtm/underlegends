@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T20:56:32+00:00",
+ "cuando": "2026-12-19T21:25:49+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -28613,6 +28613,15 @@
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
+   "texto": "epil",
+   "quien": "gasxh17",
+   "discord_id": "1341537603236921344",
+   "msg_id": "1575603332985131132",
+   "cuando": "2026-11-26T20:05:07"
+  },
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
    "texto": "Chuwin",
    "quien": "chuwin_",
    "discord_id": "618818177073414144",
@@ -45916,15 +45925,6 @@
    "discord_id": "1310075576991875144",
    "msg_id": "1569887359359655957",
    "cuando": "2026-11-11T01:31:53"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "LOKILLO🇨🇴",
-   "quien": "tenacious_dragon_23394",
-   "discord_id": "1548906948307451906",
-   "msg_id": "1569887268942913612",
-   "cuando": "2026-11-11T01:31:32"
   }
  ]
 }

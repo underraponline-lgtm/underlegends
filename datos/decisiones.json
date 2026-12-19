@@ -2872,6 +2872,27 @@
    "cuando": "2026-12-19 3:38 PM ET",
    "por": "el ciclo (R4)",
    "nota": "es la misma batalla que «Panchok vs compare» (ganó Panchok), ya cargada en el #788: contestar «Ganó» la contaría dos veces"
+  },
+  "compedefreestyle|WOF|19/12|semifinales|ganador|ganador": {
+   "ganador": "Ganador",
+   "batalla": "COMPE DE FREESTYLE · WOF · 19/12 · semifinales · Ganador 🆚 Ganador",
+   "cuando": "2026-12-19 4:22 PM ET",
+   "por": "el organizador, con el menú (<@1564093948027215953>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "compedefreestyle|WOF|19/12|cuartos|jaber|tmax": {
+   "ganador": "Jaber🇪🇸",
+   "batalla": "COMPE DE FREESTYLE · WOF · 19/12 · cuartos · Jaber🇪🇸 🆚 TMAX 🇪🇸",
+   "cuando": "2026-12-19 4:22 PM ET",
+   "por": "el organizador, con el menú (<@1564093948027215953>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "compedefreestyle|WOF|19/12|cuartos|fin|julda": {
+   "ganador": "Julda 🇨🇴",
+   "batalla": "COMPE DE FREESTYLE · WOF · 19/12 · cuartos · FIN 🏳️‍⚧ 🆚 Julda 🇨🇴",
+   "cuando": "2026-12-19 4:22 PM ET",
+   "por": "el organizador, con el menú (<@1564093948027215953>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

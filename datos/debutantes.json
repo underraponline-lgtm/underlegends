@@ -960,19 +960,6 @@
    "vence": "2026-12-18T16:43:49+00:00",
    "vencido": false
   },
-  "Cazafla anti cazanova": {
-   "avisado": "2026-10-18",
-   "chat": "2026-10-19",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-29T03:04:48+00:00",
-   "did": "",
-   "evento": "QCYO RAPEEN 6",
-   "n": 542,
-   "sv": "FFA",
-   "vence": "2026-11-05T03:04:48+00:00",
-   "vencido": true
-  },
   "Cesar": {
    "avisado": "2026-12-12",
    "chat": "2026-12-12",
@@ -2907,6 +2894,17 @@
    "vence": "2026-10-20T23:50:48+00:00",
    "vencido": true
   },
+  "Koppakidd": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-26T20:10:56+00:00",
+   "did": "737476296946221096",
+   "evento": "Opening Especial Pashion 1",
+   "n": 816,
+   "sv": "ACAD",
+   "vence": "2026-12-03T20:10:56+00:00",
+   "vencido": true
+  },
   "Korier": {
    "con": null,
    "cumplido": "",
@@ -3191,19 +3189,6 @@
    "n": 731,
    "sv": "CH",
    "vence": "2026-12-06T23:23:44+00:00",
-   "vencido": false
-  },
-  "Leopold sedar": {
-   "avisado_cumplido": "2026-11-04",
-   "chat": "2026-11-03",
-   "con": 593,
-   "cumplido": "2026-11-09T03:16:00+00:00",
-   "debut": "2026-11-04T02:05:41+00:00",
-   "did": "",
-   "evento": "qcyo rapeen 10",
-   "n": 565,
-   "sv": "FFA",
-   "vence": "2026-11-11T02:05:41+00:00",
    "vencido": false
   },
   "Lil supadrastro": {
@@ -4103,19 +4088,6 @@
    "vence": "2026-12-25T05:41:30+00:00",
    "vencido": false
   },
-  "Pacheco": {
-   "avisado": "2026-12-08",
-   "chat": "2026-12-08",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-26T20:10:56+00:00",
-   "did": "",
-   "evento": "Opening Especial Pashion 1",
-   "n": 816,
-   "sv": "ACAD",
-   "vence": "2026-12-03T20:10:56+00:00",
-   "vencido": true
-  },
   "Paja lenta": {
    "avisado": "2026-10-26",
    "chat": "2026-10-26",
@@ -4262,6 +4234,18 @@
    "n": 803,
    "sv": "FFA",
    "vence": "2026-12-24T02:05:28+00:00",
+   "vencido": false
+  },
+  "ROBINMC": {
+   "chat": "2026-12-19",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-19T20:47:45+00:00",
+   "did": "",
+   "evento": "19 CUP VALENCIA",
+   "n": 825,
+   "sv": "DDF",
+   "vence": "2026-12-26T20:47:45+00:00",
    "vencido": false
   },
   "Raezer": {
@@ -6384,20 +6368,6 @@
    "n": 666,
    "sv": "CH",
    "vence": "2026-11-27T02:47:21+00:00",
-   "vencido": true
-  },
-  "tommyhilfiger1312": {
-   "avisado": "2026-11-24",
-   "avisado_cumplido": "2026-11-26",
-   "chat": "2026-11-24",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-12T18:35:47+00:00",
-   "did": "",
-   "evento": "HEINEKEN FREE",
-   "n": 786,
-   "sv": "FFA",
-   "vence": "2026-12-19T18:35:47+00:00",
    "vencido": true
   },
   "viper": {

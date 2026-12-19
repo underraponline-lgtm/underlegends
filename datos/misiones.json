@@ -5517,13 +5517,6 @@
      1,
      0
     ],
-    "Cazafla anti cazanova🇧🇦": [
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Chente": [
      0,
      1,
@@ -6624,7 +6617,7 @@
      0
     ],
     "Soulb": [
-     0,
+     1,
      1,
      1,
      0,
@@ -7015,7 +7008,6 @@
     "Calíz": 900,
     "Carlosmo": 600,
     "Carlosss": 1400,
-    "Cazafla anti cazanova🇧🇦": 300,
     "Chop": 600,
     "CrisZJ": 600,
     "Crk": 600,
@@ -7096,7 +7088,7 @@
     "Sin Limites": 900,
     "Six": 900,
     "Snow": 300,
-    "Soulb": 1000,
+    "Soulb": 1300,
     "Tam": 600,
     "Teito": 900,
     "Tenor": 3700,
@@ -7778,13 +7770,6 @@
      0,
      1
     ],
-    "Leopold sedar 🇸🇳": [
-     2,
-     0,
-     4,
-     0,
-     0
-    ],
     "Leyenda": [
      5,
      0,
@@ -8242,7 +8227,7 @@
     ],
     "Tam": [
      4,
-     0,
+     1,
      2,
      0,
      0
@@ -8332,7 +8317,7 @@
      1
     ],
     "Verc": [
-     3,
+     5,
      0,
      1,
      0,
@@ -8540,7 +8525,6 @@
     "LRS": 300,
     "LSO": 300,
     "Leonart": 900,
-    "Leopold sedar 🇸🇳": 300,
     "Leyenda": 900,
     "Lilñaño": 900,
     "Lord Viruzz": 900,
@@ -8575,7 +8559,7 @@
     "Sin Limites": 300,
     "Six": 2900,
     "Soulb": 300,
-    "Tam": 300,
+    "Tam": 900,
     "Teito": 900,
     "Terry": 300,
     "Tmax Turbo [PN]": 300,
@@ -13029,15 +13013,6 @@
       "WOF"
      ]
     },
-    "Provenza": {
-     "d": [
-      1,
-      6
-     ],
-     "s": [
-      "FFA"
-     ]
-    },
     "Raizer": {
      "d": [
       3
@@ -13110,7 +13085,7 @@
     },
     "Soulb": {
      "d": [
-      3,
+      2,
       6
      ],
      "s": [
@@ -15557,7 +15532,7 @@
      0
     ],
     "Sin Limites": [
-     "Provenza",
+     "Soulb",
      "escena",
      null,
      0
@@ -16477,7 +16452,7 @@
     ],
     "Chuwin": [
      0,
-     1,
+     2,
      3,
      0,
      0
@@ -16853,6 +16828,13 @@
      0,
      0
     ],
+    "Koppakidd": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
     "Kourier": [
      0,
      0,
@@ -17213,13 +17195,6 @@
     "PRAISERIZA": [
      1,
      1,
-     1,
-     0,
-     0
-    ],
-    "Pacheco": [
-     0,
-     0,
      1,
      0,
      0
@@ -19951,6 +19926,12 @@
      ],
      0
     ],
+    "Koppakidd": [
+     "Eclipsito",
+     "escena",
+     null,
+     0
+    ],
     "Kourier": [
      "Julda",
      "escena",
@@ -20539,12 +20520,6 @@
       "24/11",
       "semifinales"
      ],
-     0
-    ],
-    "Pacheco": [
-     "Eclipsito",
-     "escena",
-     null,
      0
     ],
     "Panchok": [
@@ -22225,6 +22200,14 @@
      0,
      0
     ],
+    "Koppakidd": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Kourier": [
      0,
      1,
@@ -22697,14 +22680,6 @@
      0,
      0
     ],
-    "Pacheco": [
-     1,
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Paria": [
      1,
      2,
@@ -23160,6 +23135,7 @@
     "KSAI 🇪🇸": 300,
     "Keider": 3500,
     "Keozz": 1000,
+    "Koppakidd": 300,
     "Kourier": 1000,
     "Krish": 300,
     "Kuni": 300,
@@ -23197,7 +23173,6 @@
     "OKAM": 300,
     "Oasis": 900,
     "PRAISERIZA": 300,
-    "Pacheco": 300,
     "Paria": 1100,
     "Pcyka": 1900,
     "Provenza": 900,
@@ -23571,6 +23546,13 @@
       "FFA"
      ]
     },
+    "Koppakidd": {
+     "d": [],
+     "s": [
+      "ACAD",
+      "CH"
+     ]
+    },
     "Kourier": {
      "d": [
       6
@@ -23904,13 +23886,6 @@
      ],
      "s": [
       "FFA",
-      "CH"
-     ]
-    },
-    "Pacheco": {
-     "d": [],
-     "s": [
-      "ACAD",
       "CH"
      ]
     },
@@ -25175,6 +25150,12 @@
      ],
      0
     ],
+    "Koppakidd": [
+     "lil monja",
+     "escena",
+     null,
+     0
+    ],
     "Kourier": [
      "Julda",
      "escena",
@@ -25263,7 +25244,7 @@
      0
     ],
     "Leiter": [
-     "Pacheco",
+     "Koppakidd",
      "escena",
      null,
      0
@@ -25755,12 +25736,6 @@
      ],
      0
     ],
-    "Pacheco": [
-     "lil monja",
-     "escena",
-     null,
-     0
-    ],
     "Panchok": [
      "Mito",
      "escena",
@@ -26134,7 +26109,7 @@
      0
     ],
     "Thakhedaa": [
-     "Pacheco",
+     "Koppakidd",
      "escena",
      null,
      0
@@ -26186,7 +26161,7 @@
      0
     ],
     "Tuto palestina": [
-     "Pacheco",
+     "Koppakidd",
      "escena",
      null,
      0
@@ -26347,7 +26322,7 @@
      0
     ],
     "alter🇵🇸": [
-     "Pacheco",
+     "Koppakidd",
      "escena",
      null,
      0
@@ -26428,7 +26403,7 @@
      0
     ],
     "epil": [
-     "Pacheco",
+     "Koppakidd",
      "revancha",
      [
       816,
@@ -27497,6 +27472,13 @@
      0,
      0
     ],
+    "crakero": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "dxg": [
      0,
      0,
@@ -27526,13 +27508,6 @@
      0
     ],
     "oriuz": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "tommyhilfiger1312🇾🇹": [
      0,
      0,
      0,
@@ -29074,6 +29049,12 @@
      null,
      0
     ],
+    "Koppakidd": [
+     "Leiter",
+     "escena",
+     null,
+     0
+    ],
     "Kourier": [
      "Player",
      "escena",
@@ -29566,12 +29547,6 @@
     ],
     "PRAISERIZA": [
      "Mito",
-     "escena",
-     null,
-     0
-    ],
-    "Pacheco": [
-     "Leiter",
      "escena",
      null,
      0
@@ -30082,6 +30057,12 @@
      null,
      0
     ],
+    "crakero": [
+     "Gus",
+     "escena",
+     null,
+     0
+    ],
     "dxg": [
      "OG",
      "revancha",
@@ -30156,12 +30137,6 @@
       "06/12",
       "octavos"
      ],
-     0
-    ],
-    "tommyhilfiger1312🇾🇹": [
-     "Cast",
-     "escena",
-     null,
      0
     ],
     "yinn": [
@@ -30271,8 +30246,8 @@
     ],
     "Crk": [
      0,
-     0,
-     16,
+     2,
+     2,
      0,
      0
     ],
@@ -30285,7 +30260,7 @@
     ],
     "DG4": [
      0,
-     0,
+     1,
      4,
      0,
      0
@@ -30378,6 +30353,13 @@
      0,
      0,
      16,
+     0,
+     0
+    ],
+    "Fin": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -30584,6 +30566,13 @@
      0,
      0
     ],
+    "MCNadie": [
+     0,
+     1,
+     4,
+     0,
+     0
+    ],
     "MCO": [
      0,
      2,
@@ -30780,6 +30769,13 @@
      0,
      0
     ],
+    "ROBINMC": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Ram": [
      0,
      0,
@@ -30927,6 +30923,13 @@
      0,
      0
     ],
+    "Tmax Turbo [PN]": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Twenty": [
      0,
      0,
@@ -30948,6 +30951,13 @@
      0,
      0
     ],
+    "Vargas": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Vilca": [
      0,
      0,
@@ -30959,6 +30969,13 @@
      0,
      0,
      4,
+     0,
+     0
+    ],
+    "Walker": [
+     0,
+     2,
+     1,
      0,
      0
     ],
@@ -31032,6 +31049,7 @@
     "Soulb": 1300,
     "Thaniel": 1300,
     "TøKīØ🦠🧠": 1000,
+    "Walker": 1000,
     "Zanti": 1600
    }
   }
@@ -31100,7 +31118,6 @@
   "Carlosmo": 2500,
   "Carlosss": 9400,
   "Catarsis": 900,
-  "Cazafla anti cazanova🇧🇦": 300,
   "Cesar": 600,
   "Chase": 2200,
   "Chente": 600,
@@ -31245,6 +31262,7 @@
   "Kochi": 300,
   "Kochi2011": 2900,
   "Konan": 300,
+  "Koppakidd": 300,
   "Korey": 300,
   "Kourier": 1000,
   "Kravitz": 1200,
@@ -31270,7 +31288,6 @@
   "Left🇺🇾": 300,
   "Leiter": 600,
   "Leonart": 4900,
-  "Leopold sedar 🇸🇳": 300,
   "Leyenda": 1200,
   "Liam": 300,
   "Liberia": 8000,
@@ -31360,7 +31377,6 @@
   "PRAISERIZA": 9000,
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
-  "Pacheco": 300,
   "Panchok": 12500,
   "Paria": 3200,
   "Pcyka": 2200,
@@ -31425,12 +31441,12 @@
   "Snow": 8300,
   "Soneto": 300,
   "Sosa": 900,
-  "Soulb": 8400,
+  "Soulb": 8700,
   "Status": 300,
   "TEGO": 300,
   "THO": 2500,
   "TOKYO": 300,
-  "Tam": 9400,
+  "Tam": 10000,
   "Tayo": 300,
   "Teito": 2700,
   "Telmex": 600,
@@ -31458,7 +31474,7 @@
   "Vilca": 3700,
   "Volk": 1000,
   "WAYO": 300,
-  "Walker": 8200,
+  "Walker": 9200,
   "Warap": 900,
   "XEBITA": 300,
   "XXX 🇻🇪": 300,

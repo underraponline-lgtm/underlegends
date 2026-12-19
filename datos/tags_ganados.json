@@ -4823,6 +4823,11 @@
     "🤝 SIN MIEDO",
     "t1",
     1794533437549
+   ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1797716480616
    ]
   },
   "pais": {
@@ -4889,6 +4894,11 @@
     "🛫 NÓMADA",
     "t1",
     1795477668169
+   ],
+   "🥈 SIEMPRE EN LA FINAL": [
+    "🥈 SIEMPRE EN LA FINAL",
+    "t1",
+    1797716480616
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -10331,6 +10341,11 @@
     "EMBAJADOR",
     "t1",
     1794778788639
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797716480616
    ]
   },
   "servidor": {
@@ -11001,15 +11016,6 @@
     "🧳 VIAJERO",
     "t1",
     1793029252929
-   ]
-  }
- },
- "leopoldsedar": {
-  "temporada": {
-   "🎯 CAZARRECOMPENSAS": [
-    "🎯 CAZARRECOMPENSAS",
-    "t1",
-    1797714474894
    ]
   }
  },
@@ -13707,6 +13713,13 @@
     "🗡️ MATAGIGANTES",
     "t1",
     1794962387538
+   ]
+  },
+  "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1797716480616
    ]
   },
   "servidor": {
@@ -22552,6 +22565,11 @@
    ]
   },
   "servidor": {
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1797716480616
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -24347,7 +24365,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x8",
+    "👑 CAMPEÓN x9",
     "t1",
     1793029252929
    ],

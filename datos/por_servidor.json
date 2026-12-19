@@ -3169,17 +3169,6 @@
     }
    }
   },
-  "Cazafla anti cazanova🇧🇦": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3750,
-    "racha": "0/0"
-   }
-  },
   "Cesar": {
    "CH": {
     "duelos": "",
@@ -3795,13 +3784,16 @@
     "racha": "0/0"
    },
    "DDF": {
-    "duelos": "0/4",
-    "ev": 4,
+    "duelos": "2/7",
+    "ev": 5,
     "oro": 0,
-    "ovr": 45,
-    "pod": 0,
-    "pts": 20750,
-    "racha": "0/0"
+    "ovr": 47,
+    "pod": 1,
+    "pts": 30750,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
    },
    "DDS": {
     "duelos": "0/1",
@@ -4687,7 +4679,7 @@
     "oro": 5,
     "ovr": 53,
     "pod": 7,
-    "pts": 94750,
+    "pts": 96250,
     "racha": "0/6",
     "tg": {
      "fin": 6
@@ -4857,12 +4849,12 @@
     "racha": "0/0"
    },
    "DDF": {
-    "duelos": "8/26",
-    "ev": 23,
+    "duelos": "8/27",
+    "ev": 24,
     "oro": 0,
     "ovr": 57,
     "pod": 3,
-    "pts": 95137,
+    "pts": 99137,
     "racha": "0/1",
     "tg": {
      "bcasa": true,
@@ -6523,12 +6515,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 1,
-    "pts": 5625,
-    "racha": "1/1",
+    "pts": 7625,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }
@@ -9567,6 +9559,26 @@
     }
    }
   },
+  "Koppakidd": {
+   "ACAD": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 5250,
+    "racha": "0/0"
+   },
+   "CH": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2812,
+    "racha": "0/0"
+   }
+  },
   "Korey": {
    "FFA": {
     "duelos": "",
@@ -9741,6 +9753,18 @@
     "racha": "0/0",
     "tg": {
      "fund": true
+    }
+   },
+   "DDF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    },
    "FDS": {
@@ -10734,17 +10758,6 @@
     }
    }
   },
-  "Leopold sedar 🇸🇳": {
-   "FFA": {
-    "duelos": "0/1",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 0,
-    "pts": 19375,
-    "racha": "0/1"
-   }
-  },
   "Leyenda": {
    "ACAD": {
     "duelos": "0/1",
@@ -11598,12 +11611,12 @@
     }
    },
    "DDF": {
-    "duelos": "0/2",
-    "ev": 2,
+    "duelos": "1/4",
+    "ev": 3,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 19700,
+    "pts": 26700,
     "racha": "0/0"
    },
    "FFA": {
@@ -11646,12 +11659,12 @@
     }
    },
    "DDF": {
-    "duelos": "5/9",
-    "ev": 7,
+    "duelos": "6/11",
+    "ev": 8,
     "oro": 1,
     "ovr": 49,
     "pod": 2,
-    "pts": 43962,
+    "pts": 50962,
     "racha": "0/1",
     "tg": {
      "fin": 2,
@@ -15338,26 +15351,6 @@
     }
    }
   },
-  "Pacheco": {
-   "ACAD": {
-    "duelos": "1/2",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 5250,
-    "racha": "0/0"
-   },
-   "CH": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2812,
-    "racha": "0/0"
-   }
-  },
   "Paja lenta🇬🇩": {
    "FDS": {
     "duelos": "",
@@ -16213,6 +16206,20 @@
     "racha": "0/0",
     "tg": {
      "fund": true
+    }
+   }
+  },
+  "ROBINMC": {
+   "DDF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -18505,11 +18512,11 @@
    },
    "FFA": {
     "duelos": "1/2",
-    "ev": 15,
+    "ev": 16,
     "oro": 0,
     "ovr": 54,
     "pod": 0,
-    "pts": 47419,
+    "pts": 51169,
     "racha": "1/1"
    },
    "FRZ": {
@@ -19113,11 +19120,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 14,
+    "ev": 15,
     "oro": 0,
-    "ovr": 48,
+    "ovr": 49,
     "pod": 1,
-    "pts": 30862,
+    "pts": 32862,
     "racha": "0/2",
     "tg": {
      "bcasa": true,
@@ -19865,6 +19872,18 @@
    }
   },
   "Vargas": {
+   "DDF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "SR": {
     "duelos": "",
     "ev": 1,
@@ -19958,12 +19977,12 @@
   },
   "Verc": {
    "FFA": {
-    "duelos": "16/25",
-    "ev": 26,
+    "duelos": "16/26",
+    "ev": 28,
     "oro": 7,
-    "ovr": 67,
+    "ovr": 68,
     "pod": 15,
-    "pts": 248903,
+    "pts": 268278,
     "racha": "0/9",
     "tg": {
      "fin": 14
@@ -20238,16 +20257,16 @@
     "racha": "0/0"
    },
    "DDF": {
-    "duelos": "26/29",
-    "ev": 12,
-    "oro": 8,
-    "ovr": 65,
-    "pod": 8,
-    "pts": 183500,
-    "racha": "3/3",
+    "duelos": "29/32",
+    "ev": 13,
+    "oro": 9,
+    "ovr": 66,
+    "pod": 9,
+    "pts": 198500,
+    "racha": "4/4",
     "tg": {
      "dv": true,
-     "fin": 8
+     "fin": 9
     }
    },
    "FFA": {
@@ -21509,11 +21528,11 @@
    },
    "FFA": {
     "duelos": "4/10",
-    "ev": 10,
+    "ev": 11,
     "oro": 0,
     "ovr": 53,
     "pod": 0,
-    "pts": 71313,
+    "pts": 73188,
     "racha": "0/1"
    },
    "FRZ": {
@@ -22816,20 +22835,6 @@
     "pod": 0,
     "pts": 8250,
     "racha": "0/0"
-   }
-  },
-  "tommyhilfiger1312🇾🇹": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 1875,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "tormen": {

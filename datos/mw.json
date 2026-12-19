@@ -79,10 +79,22 @@
     "cond": "fuera",
     "cond_t": "sólo cae fuera de su servidor",
     "mult": 1.3,
-    "estado": "suelto",
+    "estado": "cazado",
     "ev": 1,
     "fase": "",
-    "valor": 14000
+    "valor": 11750,
+    "caza": {
+     "n": 824,
+     "evento": "COMPE DE FREESTYLE",
+     "sv": "WOF",
+     "t": "2026-12-19T16:41:48Z",
+     "por": [
+      {
+       "n": "Panchok",
+       "cobra": 12250
+      }
+     ]
+    }
    },
    {
     "n": "AGUSTÍN51K",
@@ -184,7 +196,7 @@
      "por": [
       {
        "n": "Bloody",
-       "cobra": 10500
+       "cobra": 10750
       }
      ]
     }

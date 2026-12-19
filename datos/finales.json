@@ -3758,7 +3758,30 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "org",
+    "t": 1797713906352
+   },
+   "1": {
+    "por": "org",
+    "t": 1797713911519
+   },
+   "2": {
+    "por": "org",
+    "t": 1797713915500
+   },
+   "3": {
+    "por": "org",
+    "t": 1797713917838
+   }
+  },
+  "respondidas": {
+   "0": "Ganador",
+   "1": "Ganador",
+   "2": "Jaber🇪🇸",
+   "3": "Julda 🇨🇴"
+  },
   "sin_permiso": false,
   "staff_probado": true,
   "sv": "WOF",

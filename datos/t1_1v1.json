@@ -2205,6 +2205,13 @@
   [811, "18/12", "FFA", "semifinales", "Over", "Neo", "Over", "Neo"],
   [811, "18/12", "FFA", "semifinales", "Sanito", "Prosu", "Sanito", "Prosu"],
   [811, "18/12", "FFA", "final", "Sanito", "Over", "Sanito", "Over"],
-  [811, "18/12", "FFA", "octavos", "Sin Limites", "Six", "Sin Limites", "Six", "ganador: ✅ Decidir"]
+  [811, "18/12", "FFA", "octavos", "Sin Limites", "Six", "Sin Limites", "Six", "ganador: ✅ Decidir"],
+  [825, "19/12", "DDF", "cuartos", "Walker", "Vargas", "Walker", "Vargas"],
+  [825, "19/12", "DDF", "cuartos", "MCNadie", "Dominick", "MCNadie", "Dominick"],
+  [825, "19/12", "DDF", "cuartos", "Crk", "Krish", "Crk", "Krish"],
+  [825, "19/12", "DDF", "cuartos", "MCO", "ROBINMC", "MCO", "ROBINMC"],
+  [825, "19/12", "DDF", "semifinales", "Walker", "MCNadie", "Walker", "MCNadie"],
+  [825, "19/12", "DDF", "semifinales", "Crk", "MCO", "Crk", "MCO"],
+  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"]
  ]
 }

@@ -67,26 +67,26 @@
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los norteños": {
-   "firma": "c67642e38e401369",
+   "firma": "7bdd513cb5a6d8fe",
    "hilo": "1576720242493755402",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f7cfaf2334.png",
    "img_h": "f7cfaf2334",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-12-19T20:37:39Z",
+   "t": "2026-12-19T21:40:18Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "e787d4e0156009ec",
+   "firma": "79e0564ab4584835",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-bda603b308.png",
    "img_h": "bda603b308",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-14T16:56:30Z",
+   "t": "2026-12-19T21:40:16Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "f3a2e08b16e88ead",
+ "info_h": "8bba42389f5b0012",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -505,13 +505,13 @@
    "titulo": "[CHZ] Chezztyle"
   },
   "DDF": {
-   "firma": "108ba15c6496fd3f",
+   "firma": "6a00a666cc89b37c",
    "hilo": "1576365158119379016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ddf-6e8ec1404d.png",
    "img_h": "6e8ec1404d",
    "mas": [],
    "msg": "1576365158119379016",
-   "t": "2026-12-19T20:37:43Z",
+   "t": "2026-12-19T21:40:20Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-19T20:37:51Z"
+ "t": "2026-12-19T21:40:21Z"
 }

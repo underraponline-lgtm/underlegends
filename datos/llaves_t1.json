@@ -37737,7 +37737,7 @@
      [
       [
        "PichulaMc",
-       "Cazafla anti cazanova🇧🇦",
+       "Soulb",
        "Manteca mantecosa 🇨🇾",
        "Gus, Tuca"
       ],
@@ -37912,7 +37912,7 @@
     1250
    ],
    [
-    "Cazafla anti cazanova🇧🇦",
+    "Soulb",
     "Octavos",
     1250
    ],
@@ -42341,12 +42341,12 @@
      [
       [
        "PichulaMc",
-       "Leopold sedar 🇸🇳",
+       "Verc",
        "Geoka",
        "Erian",
        "Dyzz"
       ],
-      "PichulaMc, Leopold sedar 🇸🇳, Geoka",
+      "PichulaMc, Verc, Geoka",
       "triple (5 bandas, pasan 3); también pasa: Leopold sedar 🇸🇳 / Geoka 🇦🇷"
      ]
     ],
@@ -42357,10 +42357,10 @@
      [
       [
        "yinn",
-       "Leopold sedar 🇸🇳",
+       "Verc",
        "LRS"
       ],
-      "yinn, Leopold sedar 🇸🇳",
+      "yinn, Verc",
       "triple (3 bandas, pasan 2); también pasa: Leopold sedar 🇸🇳"
      ],
      [
@@ -42398,7 +42398,7 @@
      [
       [
        "Molusco, Tam",
-       "Leopold sedar 🇸🇳, yinn"
+       "Verc, yinn"
       ],
       "Molusco, Tam",
       ""
@@ -42451,7 +42451,7 @@
     3333
    ],
    [
-    "Leopold sedar 🇸🇳",
+    "Verc",
     "Semifinal",
     2625
    ],
@@ -73741,7 +73741,7 @@
      [
       [
        "Last🇺🇾",
-       "guanche🇮🇨 (🇪🇦 + )"
+       "guanche🇮🇨 (🇪🇦"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -81528,7 +81528,7 @@
       [
        "Oasis",
        "Lambroggini",
-       "tommyhilfiger1312🇾🇹"
+       "crakero"
       ],
       "Oasis, Lambroggini",
       "triple (3 bandas, pasan 2); también pasa: Lambrogini🇦🇷"
@@ -81820,12 +81820,12 @@
     1250
    ],
    [
-    "oriuz",
+    "crakero",
     "Octavos",
     1250
    ],
    [
-    "tommyhilfiger1312🇾🇹",
+    "oriuz",
     "Octavos",
     1250
    ]
@@ -87578,24 +87578,24 @@
     "b": [
      [
       [
-       "FIN 🏳️‍⚧",
-       "Julda 🇨🇴"
+       "Jaber",
+       "Tmax Turbo [PN]"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Jaber",
+      "ganador: ✅ Decidir"
+     ],
+     [
+      [
+       "Julda",
+       "Fin"
+      ],
+      "Julda",
+      "ganador: ✅ Decidir"
      ],
      [
       [
        "Feen 🇦🇷",
        "lizennin 🇦🇷"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ],
-     [
-      [
-       "Jaber🇪🇸",
-       "TMAX 🇪🇸"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -87610,19 +87610,6 @@
      ]
     ],
     "r": "Cuartos"
-   },
-   {
-    "b": [
-     [
-      [
-       "Ganador",
-       "Ganador"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
-     ]
-    ],
-    "r": "Semifinales"
    },
    {
     "b": [
@@ -87649,10 +87636,151 @@
     "Jaber",
     "Subcampeón",
     5000
+   ],
+   [
+    "Fin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2000
    ]
   ],
   "ver": {
    "min": 83,
+   "v": 1
+  }
+ },
+ "825": {
+  "dia": "2026-12-19",
+  "escala": "8-15",
+  "fecha": "19/12",
+  "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1583948980763500565"
+  ],
+  "n": 825,
+  "nombre": "19 CUP VALENCIA",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Vargas"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "MCNadie",
+       "Dominick"
+      ],
+      "MCNadie",
+      ""
+     ],
+     [
+      [
+       "Crk",
+       "Krish"
+      ],
+      "Crk",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "ROBINMC"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "MCNadie"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "Crk",
+       "MCO"
+      ],
+      "Crk",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Crk"
+      ],
+      "Walker",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DDF",
+  "tabla": [
+   [
+    "Walker",
+    "Campeón",
+    7500
+   ],
+   [
+    "Crk",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "MCNadie",
+    "Semifinal",
+    3500
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ROBINMC",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vargas",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 26,
    "v": 1
   }
  }

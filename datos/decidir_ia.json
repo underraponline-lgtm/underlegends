@@ -1,43 +1,7 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-19 4:07 PM ET",
- "listas": {
-  "89f2ccac94": {
-   "porque": "la cuenta de Koppakidd se anotó sola como «Pacheco» en 3 eventos y nunca coincidieron en una ronda",
-   "r": "Es la misma persona",
-   "regla": "R37"
-  },
-  "9918570c1a": {
-   "porque": "la cuenta de Verc se anotó sola como «Leopold sedar» en 4 eventos y nunca coincidieron en una ronda",
-   "r": "Es la misma persona",
-   "regla": "R37"
-  },
-  "c9480479c0": {
-   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · en Discord se llama parecido · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es Verc (en este evento)",
-   "regla": "R37"
-  },
-  "c9b997c592": {
-   "porque": "la cuenta de Soulb se anotó sola como «Cazafla anti cazanova» en 4 eventos y nunca coincidieron en una ronda",
-   "r": "Es la misma persona",
-   "regla": "R37"
-  },
-  "cfafc4784d": {
-   "porque": "la cuenta de Xclusivo se anotó sola como «xclu» en 3 eventos y nunca coincidieron en una ronda",
-   "r": "Es la misma persona",
-   "regla": "R37"
-  },
-  "d0fc706dbb": {
-   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es Soulb (en este evento)",
-   "regla": "R37"
-  },
-  "e9d1afe75f": {
-   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es crakero (en este evento)",
-   "regla": "R37"
-  }
- },
+ "cuando": "2026-12-19 4:40 PM ET",
+ "listas": {},
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
@@ -255,13 +219,6 @@
    "porque": "",
    "r": ""
   },
-  "321a44bcab": {
-   "cuando": "2026-12-19 2:37 PM ET",
-   "h": "19d4cca69440",
-   "no": "faltó la respuesta de un modelo",
-   "porque": "",
-   "r": ""
-  },
   "591e700674": {
    "cuando": "2026-12-19 2:37 PM ET",
    "h": "4521ab47c09b",
@@ -324,10 +281,6 @@
    "porque": "la cuenta de Six se anotó sola como «3279» en 2 eventos y nunca coincidieron en una ronda",
    "r": "Es la misma persona"
   },
-  "0b8b03ee75": {
-   "porque": "el modelo da 82 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
-   "r": "Es Calíz"
-  },
   "0db2edb5c3": {
    "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
    "r": "Es Six"
@@ -352,10 +305,6 @@
    "porque": "el modelo da 63 de 100: en Discord se llama parecido · un nombre está dentro del otro (40 %) · su cuenta está en el servidor del evento · la llave lo menciona o lo hizo pasar de ronda con ese nombre · ya está en esa llave con su nombre",
    "r": "Es Elinge_TIMP"
   },
-  "22cddca88c": {
-   "porque": "el modelo da 93 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (91 %) · un nombre está dentro del otro (83 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
-   "r": "Es Cardan"
-  },
   "22ff28e3c6": {
    "porque": "el modelo da 53 de 100: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
    "r": "Es Mosquitrap 🦟"
@@ -367,10 +316,6 @@
   "2add2d5e9f": {
    "porque": "el modelo da 69 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · su cuenta está en el servidor del evento",
    "r": "Es Bohemico"
-  },
-  "321a44bcab": {
-   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento · ya está en esa llave con su nombre (no la contesté sola: ya compitió en el #786 con su nombre)",
-   "r": "Es Vilca"
   },
   "34d7e3c000": {
    "porque": "el modelo da 58 de 100: se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento · la llave lo menciona o lo hizo pasar de ronda con ese nombre · ya está en esa llave con su nombre",
@@ -476,10 +421,6 @@
    "porque": "el modelo da 72 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento",
    "r": "Es Drexx"
   },
-  "97d7c134a2": {
-   "porque": "el modelo da 74 de 100: se escribe parecido a su nombre de la Lista (83 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
-   "r": "Es Deikka"
-  },
   "9a0709961f": {
    "porque": "el modelo da 58 de 100: se escribe parecido a su nombre de la Lista (77 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
    "r": "Es Garxzii"
@@ -527,10 +468,6 @@
   "b7cd3f3394": {
    "porque": "el modelo da 85 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (86 %) · su cuenta está en el servidor del evento",
    "r": "Es Tmax Turbo [PN]"
-  },
-  "bd43c61eed": {
-   "porque": "el modelo da 54 de 100: se escribe parecido a su nombre de la Lista (91 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
-   "r": "Es Deikka"
   },
   "ca8d7f15ed": {
    "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento · se anotó a ese evento y no aparece en la llave",
