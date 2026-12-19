@@ -438,7 +438,7 @@
   "crew": "",
   "discord_id": "794200141023412244",
   "verificado": true,
-  "pts": 404650,
+  "pts": 406150,
   "ev": 19,
   "wr": "82.9%",
   "pod": 13,
@@ -4540,7 +4540,7 @@
   "crew": "",
   "discord_id": "1566423995677679750",
   "verificado": false,
-  "pts": 126350,
+  "pts": 128750,
   "ev": 9,
   "wr": "",
   "pod": 5,
@@ -6558,7 +6558,8 @@
   "tg_t": {
    "dobles": 1,
    "sube": true,
-   "svc": 1
+   "svc": 1,
+   "svtag": "campeon"
   }
  },
  {

@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "CFM": {
-   "firma": "67360aa0210f43b9",
+   "firma": "d3ec368da7acbce9",
    "hilo": "1582142140316647547",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-8aaf1a7f32.png",
    "img_h": "8aaf1a7f32",
    "mas": [],
    "msg": "1582142140316647547",
-   "t": "2026-12-19T04:36:09Z",
+   "t": "2026-12-19T06:35:04Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "f7cd1aaecb775a85",
+   "firma": "0cbdcab970f4dfcd",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-dcbdab896a.png",
    "img_h": "dcbdab896a",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-19T02:35:05Z",
+   "t": "2026-12-19T06:35:02Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "803f826bfc2939f7",
+ "info_h": "7afe52272f697d26",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -559,13 +559,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "1e3a8a15767b3169",
+   "firma": "3d1fea2aa1a5dde8",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-17T19:06:04Z",
+   "t": "2026-12-19T06:35:06Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-19T05:36:52Z"
+ "t": "2026-12-19T06:35:07Z"
 }
