@@ -61540,19 +61540,19 @@
      ],
      [
       [
-       "DARKO",
-       "MCO 🇦🇷"
+       "DarkoMC",
+       "MCO"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: DARKO; cobra: MCO 🇦🇷; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "Mito🇦🇷",
-       "Miniboy🇨🇱"
+       "Mito",
+       "Miniboy"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Mito🇦🇷; cobra: Miniboy🇨🇱; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -61670,6 +61670,26 @@
     "Raizer",
     "Cuartos",
     1000
+   ],
+   [
+    "DarkoMC",
+    "Octavos",
+    625
+   ],
+   [
+    "MCO",
+    "Octavos",
+    625
+   ],
+   [
+    "Miniboy",
+    "Octavos",
+    625
+   ],
+   [
+    "Mito",
+    "Octavos",
+    625
    ],
    [
     "Vilca",
@@ -68298,10 +68318,10 @@
      [
       [
        "Nemi",
-       "Miniboy🇨🇱"
+       "Miniboy"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Nemi; cobra: Miniboy🇨🇱; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -68445,6 +68465,16 @@
    ],
    [
     "Efimero",
+    "Octavos",
+    1250
+   ],
+   [
+    "Miniboy",
+    "Octavos",
+    1250
+   ],
+   [
+    "Nemi",
     "Octavos",
     1250
    ],

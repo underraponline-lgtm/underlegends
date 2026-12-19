@@ -11097,6 +11097,13 @@
      0,
      0
     ],
+    "DarkoMC": [
+     0,
+     0,
+     16,
+     0,
+     1
+    ],
     "DarnBless": [
      0,
      0,
@@ -11529,7 +11536,7 @@
      1,
      1,
      0,
-     0
+     1
     ],
     "MaYeuTyK": [
      0,
@@ -11641,7 +11648,7 @@
      0,
      2,
      0,
-     0
+     1
     ],
     "Minis": [
      0,
@@ -11655,7 +11662,7 @@
      0,
      2,
      0,
-     0
+     1
     ],
     "Molusco": [
      1,
@@ -11696,6 +11703,13 @@
      0,
      0,
      4,
+     0,
+     0
+    ],
+    "Nemi": [
+     0,
+     0,
+     16,
      0,
      0
     ],
@@ -12301,6 +12315,7 @@
     "Chente": 600,
     "Colesito": 900,
     "Cronox": 1300,
+    "DarkoMC": 600,
     "Deko": 600,
     "Deuxs": 1300,
     "Dios": 1200,
@@ -12322,7 +12337,7 @@
     "Lalox": 600,
     "LitKunai": 300,
     "Lord Viruzz": 300,
-    "MCO": 2900,
+    "MCO": 3500,
     "Majiztral": 1600,
     "Makmah": 300,
     "Mark98": 1600,
@@ -12332,7 +12347,8 @@
     "Mc arepa": 600,
     "Mc uchiha": 300,
     "Mexicano🇲🇽": 300,
-    "Mito": 300,
+    "Miniboy": 600,
+    "Mito": 900,
     "Molusco": 1300,
     "Mosquitrap 🦟": 1000,
     "NC": 300,
@@ -12401,11 +12417,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Mito",
+     "Gánale un duelo a Miniboy",
      "caza",
      1,
      800,
-     "Mito"
+     "Miniboy"
     ],
     [
      "dorado",
@@ -13885,6 +13901,12 @@
      null,
      0
     ],
+    "DarkoMC": [
+     "Chente",
+     "escena",
+     null,
+     0
+    ],
     "DarnBless": [
      "JEIXDER",
      "revancha",
@@ -15181,6 +15203,12 @@
       "22/11",
       "semifinales"
      ],
+     0
+    ],
+    "Nemi": [
+     "Kuni",
+     "escena",
+     null,
      0
     ],
     "Nene": [
@@ -16669,7 +16697,7 @@
      1,
      3,
      4,
-     1,
+     0,
      0
     ],
     "Eber": [
@@ -16837,7 +16865,7 @@
      1,
      3,
      4,
-     1,
+     0,
      0
     ],
     "Julix": [
@@ -17019,7 +17047,7 @@
      1,
      0,
      2,
-     1,
+     0,
      0
     ],
     "MD": [
@@ -17152,7 +17180,7 @@
      0,
      1,
      2,
-     1,
+     0,
      0
     ],
     "NC": [
@@ -17831,7 +17859,7 @@
     "Drexx": 300,
     "Dynoco": 300,
     "Dyzz": 300,
-    "EIDP": 1700,
+    "EIDP": 900,
     "Eber": 300,
     "EmiZor": 300,
     "Erian": 900,
@@ -17847,7 +17875,7 @@
     "Itohimo": 600,
     "Ivan": 300,
     "JOSHU": 300,
-    "Julda": 1700,
+    "Julda": 900,
     "Julix": 300,
     "Kaizz": 300,
     "Keider": 900,
@@ -17865,7 +17893,7 @@
     "Lobatn": 300,
     "Lord Viruzz": 300,
     "Luzzano": 300,
-    "MCO": 1100,
+    "MCO": 300,
     "MD": 300,
     "METRO": 300,
     "MaYeuTyK": 900,
@@ -17879,7 +17907,6 @@
     "Minis": 300,
     "Mito": 900,
     "Monet": 300,
-    "Mr.Kude": 800,
     "NC": 300,
     "NXUZ": 300,
     "Nickinicolebana 🇦🇷": 300,
@@ -18149,6 +18176,15 @@
      "s": [
       "FFA",
       "DDF"
+     ]
+    },
+    "DarkoMC": {
+     "d": [
+      5
+     ],
+     "s": [
+      "FDS",
+      "WOF"
      ]
     },
     "DarnBless": {
@@ -19497,7 +19533,7 @@
      0
     ],
     "Fabris": [
-     "Krish",
+     "DarkoMC",
      "escena",
      null,
      0
@@ -20341,6 +20377,12 @@
      ],
      0
     ],
+    "Nemi": [
+     "Agente sombra",
+     "escena",
+     null,
+     0
+    ],
     "Nestor": [
      "tato",
      "escena",
@@ -20851,7 +20893,7 @@
      0
     ],
     "Telmex": [
-     "Vilca",
+     "DarkoMC",
      "escena",
      null,
      0
@@ -20902,7 +20944,7 @@
      0
     ],
     "Tony": [
-     "Eber",
+     "Luzzano",
      "escena",
      null,
      0
@@ -21112,7 +21154,7 @@
      0
     ],
     "Zaphyro": [
-     "Krish",
+     "DarkoMC",
      "escena",
      null,
      0
@@ -30565,7 +30607,7 @@
   "DNK": 300,
   "DO-C": 600,
   "Dantemx": 1200,
-  "DarkoMC": 300,
+  "DarkoMC": 900,
   "DarnBless": 3700,
   "David": 300,
   "Deko": 900,
@@ -30584,7 +30626,7 @@
   "Dynoco": 6700,
   "Dyzz": 3700,
   "EGI": 300,
-  "EIDP": 6100,
+  "EIDP": 5300,
   "EL MOTOR V8": 1000,
   "EL PIBE 🇦🇷": 600,
   "Eber": 900,
@@ -30668,7 +30710,7 @@
   "Joven shenlong": 300,
   "Juanpa": 600,
   "Juasmio": 2900,
-  "Julda": 2900,
+  "Julda": 2100,
   "Julix": 900,
   "Julix🇧🇴": 1000,
   "Jult": 600,
@@ -30729,7 +30771,7 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 2400,
-  "MCO": 16000,
+  "MCO": 15800,
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
@@ -30758,9 +30800,9 @@
   "Meta": 300,
   "Mexicano🇲🇽": 300,
   "Millonari-O": 600,
-  "Miniboy": 11000,
+  "Miniboy": 11600,
   "Minis": 300,
-  "Mito": 9300,
+  "Mito": 9900,
   "Mknoli": 300,
   "Mochi DG": 600,
   "Molt": 900,
@@ -30769,7 +30811,7 @@
   "Mony": 300,
   "Mosquitrap 🦟": 5000,
   "Motera": 4500,
-  "Mr.Kude": 1400,
+  "Mr.Kude": 600,
   "Musicdum": 600,
   "N1k": 600,
   "NC": 8900,
