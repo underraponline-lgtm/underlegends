@@ -198,9 +198,39 @@ JS_CAJA = """() => {
     }"""
 
 
+#: 🏎️ cuántas se filman a la vez (19/12/2026). Una animada son de 1 a 3 minutos y se hacían de a una, en el medio de cada tanda:
+#: ese día una tanda de 40 personas tardó 54 min, otra igual 7, y tres corridas seguidas murieron en el tope de 120. El runner
+#: de GitHub tiene 4 núcleos; en una PC, como mucho la mitad de los suyos
+A_LA_VEZ = 4
+
+
+def repartir(trabajos, n):
+    """`trabajos` en hasta `n` partes parejas, sin vacías. Intercaladas: las cuatro cartas de alguien tardan parecido."""
+    n = max(1, min(n, len(trabajos)))
+    return [trabajos[i::n] for i in range(n)]
+
+
 def fotos(trabajos):
-    """`trabajos`: `[(clave, carta, servidor, país)]`. Devuelve `{(clave, carta): ruta}` de las que salieron: un PNG
-    (quieta) o un WebP animado."""
+    """`trabajos`: `[(clave, carta, servidor, país)]`. Devuelve `{(clave, carta): ruta}` de las que salieron, filmando varias a
+    la vez, cada proceso con su navegador. Si un proceso se cae, se pierden sólo las suyas: la vuelta que viene las pide."""
+    cpu = os.cpu_count() or 2
+    n = min(A_LA_VEZ, cpu if os.environ.get('GITHUB_ACTIONS') else max(1, cpu // 2))
+    partes = repartir(list(trabajos), n)
+    if len(partes) < 2:
+        return _fotos(trabajos)
+    import concurrent.futures as futuros
+    out = {}
+    with futuros.ProcessPoolExecutor(len(partes)) as ex:
+        for f in futuros.as_completed([ex.submit(_fotos, p) for p in partes]):
+            try:
+                out.update(f.result())
+            except Exception as e:                       # noqa: BLE001
+                print('   ⚠️ una parte de las cartas con marco no salió: %s' % str(e)[:90])
+    return out
+
+
+def _fotos(trabajos):
+    """Una parte de `fotos()`, en su proceso: un PNG (quieta) o un WebP animado por carta."""
     from playwright.sync_api import sync_playwright
     os.makedirs(SALIDA, exist_ok=True)
     out = {}
@@ -524,6 +554,8 @@ def _self_check():
     print('\n══ LAS CARTAS CON MARCO ══\n')
     ok(set(CARTAS) == {'temporada', 'competitivo', 'pais', 'servidor'}, 'las cuatro cartas')
     ok(ESCALA * 300 == 900, 'la foto sale del mismo ancho que las cartas (900 px)')
+    ok(repartir(list('abcde'), 4) == [['a', 'e'], ['b'], ['c'], ['d']] and repartir(['a'], 4) == [['a']] and repartir([], 4) == [[]],
+       'se reparten parejo entre los procesos, sin perder ninguna')
     # 🃏 la firma: igual a la de antes sin efecto (las fotos que ya están siguen valiendo) y con el efecto de la Tienda al final
     ok(firma_de(['plata', 'camiseta'], '') == 'plata|camiseta' and firma_de(['plata', 'camiseta'], 'C1') == 'plata|camiseta|C1'
        and firma_de(None, 'C1') == '-|-|C1' and firma_de(None, '') == '', 'la firma de la foto: el marco y el efecto de carta')
