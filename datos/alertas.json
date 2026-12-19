@@ -58,10 +58,6 @@
   "t": "2026-12-19T07:45:37.051156+00:00",
   "texto": "El ciclo, en «dibujar», se cortó antes de terminar (19/12 2:45 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/50448453032"
  },
- "ciclo:escuchar": {
-  "t": "2026-12-19T17:17:37.082811+00:00",
-  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (19/12 12:17 PM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/50513602415"
- },
  "grabaciones:FRZ": {
   "t": "2026-12-19T17:17:19.331625+00:00",
   "texto": "ULAYA no grabó 2 eventos de FRZ entre el 16/12 y el 18/12:\n· 17/12 7:32 PM ET · - RED BULL SUDAMÉRICA - — sin causa conocida\n· 18/12 6:58 PM ET · (sin titulo) — sin causa conocida\nEl detalle está en el canal de Logs."

@@ -6563,6 +6563,11 @@
     "EMBAJADOR",
     "t1",
     1794965337863
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797701846833
    ]
   },
   "servidor": {
@@ -10232,6 +10237,16 @@
     "EMBAJADOR",
     "t1",
     1795752411302
+   ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1797701846833
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797701846833
    ]
   },
   "temporada": {
@@ -10249,6 +10264,11 @@
     "🐺 LOBO SOLITARIO",
     "t1",
     1795752411302
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797701846833
    ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -10530,6 +10550,11 @@
     "t1",
     1796881135568
    ],
+   "⚡ RELÁMPAGO": [
+    "⚡ RELÁMPAGO",
+    "t1",
+    1797701846833
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -10551,7 +10576,7 @@
     1796112310968
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1793029252929
    ],
@@ -12434,6 +12459,16 @@
     "🤝 SIN MIEDO",
     "t1",
     1794765783614
+   ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1797701846833
+   ],
+   "🦁 TEMERARIO": [
+    "🦁 TEMERARIO",
+    "t1",
+    1797701846833
    ]
   },
   "pais": {
@@ -12451,6 +12486,11 @@
     "INTERNACIONAL",
     "t1",
     1794779478247
+   ],
+   "MEDALLERO": [
+    "MEDALLERO",
+    "t1",
+    1797701846833
    ],
    "SIN FRONTERAS": [
     "SIN FRONTERAS",
@@ -12530,6 +12570,11 @@
     "📈 EN ASCENSO",
     "t1",
     1793029252929
+   ],
+   "🔋 INAGOTABLE": [
+    "🔋 INAGOTABLE",
+    "t1",
+    1797701846833
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
@@ -12645,6 +12690,11 @@
  },
  "martoar": {
   "competitivo": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1797701846833
+   ],
    "🐉 MATADRAGONES": [
     "🐉 MATADRAGONES",
     "t1",
@@ -16772,6 +16822,11 @@
    ]
   },
   "temporada": {
+   "⚡ MARATONISTA": [
+    "⚡ MARATONISTA",
+    "t1",
+    1797701846833
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -19542,6 +19597,15 @@
    ]
   }
  },
+ "ruvick": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1797701846833
+   ]
+  }
+ },
  "rysak": {
   "temporada": {
    "🌱 PROMESA": [
@@ -19933,10 +19997,20 @@
    ]
   },
   "temporada": {
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797701846833
+   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
     1795972905673
+   ],
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1797701846833
    ]
   }
  },
@@ -24180,6 +24254,11 @@
     "EMBAJADOR",
     "t1",
     1796848805353
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1797701846833
    ]
   },
   "temporada": {
@@ -24192,6 +24271,11 @@
     "📈 EN ASCENSO",
     "t1",
     1796663565041
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1797701846833
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T17:07:48+00:00",
+ "cuando": "2026-12-19T17:26:41+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -3867,7 +3867,7 @@
    "organizador": "- 4 Clasificatorias 12-16 Cupos",
    "orgs": [
     {
-     "n": "Femme Travesti (Valen)",
+     "n": "Catarsis 🥀",
      "id": "554330098812059679"
     }
    ],
@@ -3881,7 +3881,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Femme Travesti (Valen)",
+   "autor": "Catarsis 🥀",
    "staff_cuentas": {},
    "categoria_id": "1511964043647123527"
   },
@@ -9912,6 +9912,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Panchok 🇨🇱",
+   "quien": "panchok0103",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1583897289896894467",
+   "cuando": "2026-12-19T17:22:21"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45902,15 +45911,6 @@
    "discord_id": "950011515434573824",
    "msg_id": "1569876985554010204",
    "cuando": "2026-11-11T00:50:40"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Abel 🇦🇷",
-   "quien": "sj.2008_",
-   "discord_id": "645308964141137952",
-   "msg_id": "1569876918352879768",
-   "cuando": "2026-11-11T00:50:24"
   }
  ]
 }
