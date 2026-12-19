@@ -1,0 +1,9 @@
+{
+ "_leeme": "🔘 A qué ligas se les graban las batallas. A MANO: true prende, false apaga; sin línea, apagada. Aunque esté en true, una liga sólo se graba si cumple la regla de bot/ligas_grabar.py (su servidor terminó una temporada y jugó en los últimos 10 días). `esperan`: servidores que no se graban todavía aunque cumplan (Dlx, 19/12/2026: «SnakeRap y Freestyle Zone pueden esperar»).",
+ "esperan": ["SR", "FRZ"],
+ "ligas": {
+  "lkr-champions-league": false,
+  "ceu-fms-ceuta": false,
+  "lkr-fms-argentina": false
+ }
+}

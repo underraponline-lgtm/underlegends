@@ -1,0 +1,4 @@
+{
+ "_leeme": "A qué ligas les graba ULAYA sus batallas. Lo arma bot/ligas_grabar.py en cada corrida (la regla y por qué viven ahí) y lo lee grabador/ligas.js. No se edita a mano: para prender o apagar una liga, datos/ligas_interruptores.json.",
+ "ligas": []
+}

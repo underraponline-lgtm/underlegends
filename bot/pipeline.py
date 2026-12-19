@@ -1651,6 +1651,10 @@ def _lo_barato(correr):
         paso('2b9', 'las ligas')
         if not corre(['bot/ligas.py', '--aplicar'], callado=False):
             print('      ⚠️ las ligas fallaron: queda lo de la corrida anterior')
+        # 🎙️ a cuáles les graba ULAYA sus batallas (`bot/ligas_grabar.py`, Dlx 19/12/2026): la regla sobre las ligas de esta
+        # corrida, a datos/ligas_grabar.json, que lee el grabador. Todo apagado hasta que se prenda una
+        if not corre(['bot/ligas_grabar.py', '--aplicar'], callado=True, mostrar=('✅', '⚠️')):
+            print('      ⚠️ qué ligas se graban: queda lo de la corrida anterior')
     # ── 2b9b · 📈 el ascenso de cada servidor, al día (`bot/ascenso.py`, Dlx 17/10/2026: «crear un ascenso actualizado
     # para cada servidor para sus ligas… que sea opción y se ponga en /settings», «y también que esté en la página»): su
     # tabla oficial más lo que vino después, con sus reglas. Después de las ligas (quién juega cada una no suma) y antes
