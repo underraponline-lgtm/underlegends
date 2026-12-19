@@ -86,21 +86,32 @@ def llano(nombre):
     return re.sub(r'[^a-z0-9]', '', _letras(_BANDERA.sub('', str(nombre or ''))).lower())
 
 
+def pais(nombre):
+    """Los países de sus banderas («TOKIO 🇯🇵» → {'jp'}), en minúsculas. Vacío si no lleva."""
+    ls = [chr(ord(c) - 0x1F1E6 + 97) for c in _BANDERA.findall(str(nombre or ''))]
+    return {a + b for a, b in zip(ls[::2], ls[1::2])}
+
+
 def unico(nombre, gente):
-    """La persona de `gente` (`{llano: {persona, …}}`, ver `indice()`) que se llama igual en letras de siempre, o None si no hay o si
-    hay más de una: dos que se escriben igual en limpio son dos personas hasta que alguien diga lo contrario."""
+    """La persona de `gente` (ver `indice()`) que se llama igual en letras de siempre, o None si no hay o si hay más de una: dos que
+    se escriben igual en limpio son dos personas hasta que alguien diga lo contrario. Y si el nombre trae una bandera que no es
+    la suya, tampoco: la bandera separa a dos que se llaman igual. Con menos de 3 letras, no."""
     k = llano(nombre)
-    s = gente.get(k) if len(k) >= 2 else None
-    return next(iter(s)) if s and len(s) == 1 else None
+    s = gente.get(k) if len(k) >= 3 else None
+    if not s or len({p for p, _ in s}) != 1:
+        return None
+    suyas = {c for _, c in s if c}
+    b = pais(nombre)
+    return None if b and suyas and not (b & suyas) else next(iter(s))[0]
 
 
 def indice(pares):
-    """`{llano: {persona, …}}` de [(cómo se escribe, persona)]: el nombre y cada AKA."""
+    """`{llano: {(persona, país), …}}` de [(cómo se escribe, persona[, país])]: el nombre y cada AKA."""
     out = {}
-    for n, p in pares:
-        k = llano(n)
+    for x in pares:
+        k = llano(x[0])
         if k:
-            out.setdefault(k, set()).add(p)
+            out.setdefault(k, set()).add((x[1], (x[2] if len(x) > 2 else '') or ''))
     return out
 
 
@@ -116,6 +127,9 @@ def _self_check():
         if limpio(a) != b:
             mal.append('limpio(%s) → %r, no %r' % (a, limpio(a), b))
     g = indice([('TøKīØ', 1), ('Max', 2), ('MAX', 3), ('Delux', 4)])
+    b = indice([('TøKīØ', 1, 'us')])
+    if unico('TOKIO', b) != 1 or unico('TOKIO 🇺🇸', b) != 1 or unico('TOKIO 🇯🇵', b) is not None or pais('a 🇲🇽🇨🇴') != {'mx', 'co'}:
+        mal.append('la bandera de otro país es otra persona')
     if unico('TOKIO', g) != 1 or unico('max', g) is not None or unico('dulux', g) is not None:
         mal.append('unico(): una persona, dos iguales o ninguna')
     print('  🔴 letras: ' + ' · '.join(mal) if mal else '  ✅ letras: %d nombres de adorno, bien leídos' % len(casos))

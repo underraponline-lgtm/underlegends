@@ -1043,9 +1043,30 @@ def personas(sv='', menciones=None):
         # 🔤 lo que entró por un tipeo de su propio nombre, sólo con su bandera (`decidir.choca_bandera()`, punto 30)
         de_insc = {x for x in insc.get(k) or () if not (flags and choca(nombre, flags.get((k, x))))}
         ps = set(idx.get(k) or ()) | de_insc | set(men.get(k) or ())
+        if not ps:                                       # 🔤 «TOKIO» es TøKīØ: con las letras de siempre (`sheet/letras.py`)
+            ps = en_limpio(nombre)
         if len(ps & lista) > 1:
             return frozenset()
         return frozenset(ps)
+
+    _ll = [None]
+
+    def en_limpio(nombre):
+        import letras
+        if _ll[0] is None:
+            _ll[0] = collections.defaultdict(set)
+            for d in (idx, insc, men):
+                for n, xs in d.items():
+                    # sólo lo escrito con adornos, o contra un nombre con adornos: lo demás ya lo encontró `E.norm()`
+                    _ll[0][letras.llano(n)].add((n, frozenset(xs)))
+        q = letras.llano(nombre)
+        if len(q) < 3:
+            return set()
+        ps = set()
+        for n, xs in _ll[0].get(q) or ():
+            if not choca(nombre, None) and not any(flags and choca(nombre, flags.get((n, x))) for x in xs):
+                ps |= xs
+        return ps if len(ps & lista) <= 1 else set()
     return quien
 
 

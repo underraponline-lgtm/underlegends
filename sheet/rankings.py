@@ -393,12 +393,38 @@ def canon(quien):
         if k in vis:
             break
         vis.add(k)
-        sig = _ALIAS.get(k)
+        sig = _ALIAS.get(k) or (_por_letras(act) if len(vis) == 1 else None)
         if not sig:
             break
         act = sig
     # si pasó por el mapa, la identidad está DECLARADA: ver `_grafia()`
     return _grafia(act or quien, declarado=(act or '') != (quien or ''))
+
+
+_LETRAS = None
+
+
+def _por_letras(nombre):
+    """🔤 «TOKIO» es TøKīØ y «MΛ𝕏IΞ» es MAXIE (Dlx, 19/12/2026: «estas personas son iguales»): la persona de la Lista, o de los
+    AKAs, que se escribe igual en letras de siempre (`letras.py`), si es una sola y la bandera no dice otra cosa. `None` si el
+    nombre ya es de alguien tal cual está escrito, o si no señala a nadie."""
+    global _LETRAS
+    if _LETRAS is None:
+        _LETRAS = ({}, set())
+        try:
+            import construir_padron as PAD
+            import letras
+            gente = PAD.cargar()
+            cc = {p['raw']: next(iter(letras.pais(p.get('full') or '')), '') for p in gente if p.get('raw')}
+            pares = [(p['raw'], p['raw'], cc[p['raw']]) for p in gente if p.get('raw')]
+            pares += [(a, b, cc.get(b, '')) for a, b in _ALIAS.items() if b in cc]
+            _LETRAS = (letras.indice(pares), {_kk(p['raw']) for p in gente if p.get('raw')})
+        except Exception:                                # noqa: BLE001 — sin la Lista, como antes
+            pass
+    if _kk(nombre) in _LETRAS[1]:
+        return None
+    import letras
+    return letras.unico(nombre, _LETRAS[0])
 
 
 def _clave_fila(n):
