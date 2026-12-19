@@ -1157,7 +1157,10 @@ def traducir(texto):
     """
     if not texto:
         return texto or ''
-    texto = _caja(INVISIBLES.sub('', texto))
+    # 🔴 Y LA TILDE SUELTA, JUNTA CON SU LETRA: «🪙 𝓒𝓪𝓶𝓹𝓮𝓸́𝓷 : JAVIER MILEI» (Opening Especial Pashion, ACAD, #798, 15/12/2026)
+    # queda «Campeo´n», con la tilde en un carácter aparte, y no era la palabra CAMPEÓN: el ciclo le dio el título al
+    # subcampeón (por un veredicto), y las otras cuatro ediciones quedaron «sin campeón»
+    texto = _caja(unicodedata.normalize('NFC', INVISIBLES.sub('', texto)))
     # 🏁 el tercer puesto con otro nombre y la final en un solo renglón (19/12/2026): ver `_renglones()`
     texto = FINAL_EN_MEDIO.sub(r'FINAL\n\1 vs \2', FINAL_BRONCE.sub('TERCER LUGAR', texto))
     # 🔢 el dialecto de LKR: ver `_numeradas()`
@@ -7719,6 +7722,8 @@ def _check_renglon():
         ('la corona vale si está nada más que en la final; si ya la traía de antes, no dice nada (GG SANGRERAP 4)',
          fin(semis + '[Ana 🇦🇷 👑] vs [Cami 🇻🇪]') == ['Ana 🇦🇷 👑']
          and fin(semis.replace('[Ana 🇦🇷]', '[Ana 🇦🇷👑]') + '[Ana 🇦🇷👑] vs [Cami 🇻🇪]') == [None]),
+        ('la tilde en un carácter aparte («Campeo\u0301n : Cami») es la palabra CAMPEÓN, y quien lo dice manda',
+         fin(semis + '[Ana 🇦🇷] vs [Cami 🇻🇪]\n🪙 𝓒𝓪𝓶𝓹𝓮𝓸\u0301𝓷 : CAMI 🇻🇪\nSUBCAMPEÓN: Subcampeón : ANA') == ['Cami 🇻🇪']),
         ('traducir dos veces no cambia nada', all(traducir(traducir(x)) == traducir(x) for x in (
             semis + '[Ana 🇦🇷 👑] vs [Cami 🇻🇪]', 'OCTAVOS\n[Ana🏆] 🆚 [Bea]\n[A1] 🆚 [B1] [C1] 🆚 [D1] = D1', 'FINAL\nAna 🆚 Bea ➔ Ana'))),
     ]

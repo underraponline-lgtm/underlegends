@@ -647,7 +647,8 @@
   function traducir(texto) {
     if (!texto) return texto || '';
     // 👻 los caracteres invisibles que copia el teléfono: `escuchar.INVISIBLES`
-    texto = caja(texto.replace(/[\u200B\u2060\uFEFF]/g, ''));
+    // y la tilde suelta junto a su letra: «𝓒𝓪𝓶𝓹𝓮𝓸́𝓷» (ACAD, #798)
+    texto = caja(texto.replace(/[\u200B\u2060\uFEFF]/g, '').normalize('NFC'));
     // 🏁 el tercer puesto con otro nombre y la final en un solo renglón (19/12/2026)
     texto = texto.replace(FINAL_BRONCE, 'TERCER LUGAR').replace(FINAL_EN_MEDIO, 'FINAL\n$1 vs $2');
     // 🔢 el dialecto de LKR: ver `numeradas()`
