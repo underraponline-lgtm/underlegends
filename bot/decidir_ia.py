@@ -82,6 +82,9 @@ SEGURA = 0.9
 RELEER_H = 6
 TOPE_MENSAJES = 45
 TOPE_DIAG = 12
+#: ⏳ R34 cierra las altas de /card sin nada en juego. Apagada el 19/12/2026 hasta que Dlx conteste si los nombres con adornos
+#: entran a la Lista: varios de esos 23 son Miembros de DRA (Banda_ky, MΛ𝕏IΞ) y cerrarles la pregunta los dejaría sin tarjeta
+ALTAS_SOLAS = False
 
 
 def n_(s):
@@ -477,7 +480,8 @@ def reglas_nuevas(ps, C):
             nom, did = det.rsplit(' = ', 1)
             por = alta_sin_nada(p, C['jugo'](did.strip(), nom), C['parecidos'](nom), C['con_cuenta'])
             if por:
-                si(p, 'Ya está resuelto', 'R34', por)
+                if ALTAS_SOLAS:
+                    si(p, 'Ya está resuelto', 'R34', por)
         elif t == 'conflicto' and ' = ' in det:
             nom, nuevo = [x.strip() for x in det.rsplit(' = ', 1)]
             mv = re.search(r'(\d{15,})', str(p.get('match') or ''))
