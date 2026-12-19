@@ -325,6 +325,12 @@
    "nombre": "EL CAMINO DEL MONJE V.2",
    "sv": "DDF"
   },
+  "543": {
+   "cuando": "2026-12-19T23:39:04+00:00",
+   "fecha": "29/10",
+   "nombre": "Rap para Raperos #1",
+   "sv": "FFA"
+  },
   "552": {
    "cuando": "2026-11-06T00:10:39+00:00",
    "fecha": "31/10",
@@ -360,6 +366,12 @@
    "fecha": "09/11",
    "nombre": "RED BULL COLOMBIA",
    "sv": "LKR"
+  },
+  "617": {
+   "cuando": "2026-12-19T23:39:04+00:00",
+   "fecha": "31/10",
+   "nombre": "FAT BATTLES PALOOZA EDICIÓN HALOWEEN",
+   "sv": "ACAD"
   },
   "621": {
    "cuando": "2026-12-01T16:46:31+00:00",
@@ -421,6 +433,24 @@
    "nombre": "UWC NACIONAL ANDES",
    "sv": "UFLUC"
   },
+  "726": {
+   "cuando": "2026-12-19T23:39:04+00:00",
+   "fecha": "29/11",
+   "nombre": "MMLO TRECEMILVECES",
+   "sv": "FFA"
+  },
+  "727": {
+   "cuando": "2026-12-19T23:39:04+00:00",
+   "fecha": "29/11",
+   "nombre": "estoy aburrido vol 1",
+   "sv": "FFA"
+  },
+  "728": {
+   "cuando": "2026-12-19T23:39:04+00:00",
+   "fecha": "29/11",
+   "nombre": "DISCORD TIENE LETRA BORN AGAIN II",
+   "sv": "FFA"
+  },
   "732": {
    "cuando": "2026-12-19T19:51:55+00:00",
    "fecha": "02/11",
@@ -456,6 +486,18 @@
    "fecha": "05/12",
    "nombre": "FVS DEM",
    "sv": "FVS"
+  },
+  "763": {
+   "cuando": "2026-12-19T23:39:04+00:00",
+   "fecha": "06/12",
+   "nombre": "- RED BULL MÉXICO -",
+   "sv": "FRZ"
+  },
+  "782": {
+   "cuando": "2026-12-19T23:39:04+00:00",
+   "fecha": "11/12",
+   "nombre": "- RED BULL ARGENTINA -",
+   "sv": "FRZ"
   },
   "784": {
    "cuando": "2026-12-19T19:46:48+00:00",
