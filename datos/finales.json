@@ -3683,5 +3683,31 @@
   "sv": "ACAD",
   "t_pregunta": ""
  },
+ "1583697107863339171": {
+  "autor": "1071185986366742630",
+  "canal": "1487207377601040516",
+  "canal_pregunta": "1487207377601040516",
+  "cuando": "2026-12-19T04:06:54.184000+00:00",
+  "donde": "llave",
+  "evento": "HUZZ",
+  "fecha": "18/12",
+  "llave": "1583697107863339171",
+  "pregunta": "1583739367099338794",
+  "preguntada": "2026-12-19 1:54 AM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "sin limites 🇵🇪",
+     "six 🇦🇪"
+    ],
+    "ronda": "OCTAVOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "FFA",
+  "t_pregunta": "2026-12-19T06:54:51+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
