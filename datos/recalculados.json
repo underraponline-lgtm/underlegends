@@ -391,11 +391,77 @@
    "nombre": "(sin titulo)",
    "sv": "LKR"
   },
+  "670": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "27/09",
+   "nombre": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS",
+   "sv": "DW"
+  },
+  "686": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "22/11",
+   "nombre": "GRAND THEFT AUTO",
+   "sv": "UFLUC"
+  },
+  "713": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "18/11",
+   "nombre": "TORNEO",
+   "sv": "WOF"
+  },
+  "732": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "02/11",
+   "nombre": "𓆩⚡𓆪 WORLD OF FREE",
+   "sv": "WOF"
+  },
+  "736": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "30/11",
+   "nombre": "DISCORD TIENE LETRA BORN AGAIN III",
+   "sv": "FFA"
+  },
+  "754": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "05/12",
+   "nombre": "𓆩 UWC SUPRANACIONAL PERÚ T1 𓆪",
+   "sv": "UFLUC"
+  },
+  "758": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "05/12",
+   "nombre": "FVS DEM",
+   "sv": "FVS"
+  },
+  "784": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "11/12",
+   "nombre": "CELEBRITY DEATH MATCH Vol. VII",
+   "sv": "CH"
+  },
+  "787": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "12/12",
+   "nombre": "RED BULL MINUTOS",
+   "sv": "FVS"
+  },
   "789": {
    "cuando": "2026-12-15T06:40:56+00:00",
    "fecha": "06/12",
    "nombre": "19 CUP DISCORD",
    "sv": "DDF"
+  },
+  "798": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "15/12",
+   "nombre": "Opening Especial Pashion 2",
+   "sv": "ACAD"
+  },
+  "804": {
+   "cuando": "2026-12-19T19:46:48+00:00",
+   "fecha": "17/12",
+   "nombre": "REGIONAL LA HABANA CARIMEX T2",
+   "sv": "UFLUC"
   },
   "nuevo:- FMS CHILE -|FRZ|01/10": {
    "cuando": "2026-10-15T05:00:11+00:00",

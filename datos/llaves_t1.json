@@ -61938,10 +61938,18 @@
     "b": [
      [
       [
-       "Volk",
-       "CJ"
+       "Usagi",
+       "Zignos"
       ],
-      "Volk",
+      "Usagi",
+      ""
+     ],
+     [
+      [
+       "CJ",
+       "Volk"
+      ],
+      "CJ",
       ""
      ],
      [
@@ -61959,11 +61967,11 @@
     "b": [
      [
       [
-       "Mau KC, Gutan",
-       "Bloody, Volk"
+       "CJ",
+       "Usagi"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "CJ",
+      ""
      ]
     ],
     "r": "Final"
@@ -61972,32 +61980,37 @@
   "sv": "DW",
   "tabla": [
    [
-    "Bloody",
-    "Subcampeón",
-    3500
+    "CJ",
+    "Campeón",
+    7500
    ],
    [
-    "CJ",
+    "Usagi",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Volk",
     "Semifinal",
     3500
    ],
    [
-    "Gutan",
-    "Subcampeón",
-    3500
-   ],
-   [
-    "Mau KC",
-    "Subcampeón",
-    3500
-   ],
-   [
-    "Volk",
-    "Subcampeón",
+    "Zignos",
+    "Semifinal",
     3500
    ],
    [
     "Denik",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Gutan",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mau KC",
     "Cuartos",
     2000
    ],
@@ -62013,6 +62026,11 @@
    ],
    [
     "Aldre",
+    "R32",
+    625
+   ],
+   [
+    "Bloody",
     "R32",
     625
    ],
@@ -64523,7 +64541,7 @@
   ],
   "n": 686,
   "nombre": "GRAND THEFT AUTO",
-  "participantes": 15,
+  "participantes": 13,
   "rondas": [
    {
     "b": [
@@ -64561,7 +64579,7 @@
        "Miniboy"
       ],
       "EmiZor",
-      "triple (3 bandas)"
+      "triple (3 bandas); Drafteado: Emi 🇲🇽"
      ]
     ],
     "r": "Cuartos"
@@ -64571,7 +64589,7 @@
      [
       [
        "Mc Glock, Dominick",
-       "Saiko, y Shaggy 🇵🇷"
+       "Saiko, Shaggy 🇵🇷"
       ],
       "Mc Glock, Dominick",
       ""
@@ -64582,7 +64600,7 @@
        "EmiZor, Cinexfilo"
       ],
       "Mathhias, Molusco",
-      ""
+      "Revivido: Cinexfilo 🇻🇪"
      ]
     ],
     "r": "Semifinales"
@@ -64595,7 +64613,7 @@
        "Mc Glock, Dominick, Cinexfilo"
       ],
       "Mathhias, Molusco, EmiZor",
-      "ganador: ✅ Decidir"
+      ""
      ]
     ],
     "r": "Final"
@@ -64605,13 +64623,13 @@
   "tabla": [
    [
     "EmiZor",
-    "Semifinal",
+    "Campeón",
     4250
    ],
    [
     "Cinexfilo",
-    "Semifinal",
-    3416
+    "Subcampeón",
+    2583
    ],
    [
     "Mathhias",
@@ -64659,13 +64677,13 @@
     2000
    ],
    [
-    "Thaniel",
-    "Cuartos",
+    "Shaggy 🇵🇷",
+    "Semifinal",
     2000
    ],
    [
-    "y Shaggy 🇵🇷",
-    "Semifinal",
+    "Thaniel",
+    "Cuartos",
     2000
    ]
   ],
@@ -69256,6 +69274,14 @@
      ],
      [
       [
+       "Fin",
+       "PAPA DE TOALLIN"
+      ],
+      "Fin",
+      "Revivido: Shikamaru🇨🇱"
+     ],
+     [
+      [
        "Tmax Turbo [PN]",
        "OKAM"
       ],
@@ -69264,11 +69290,27 @@
      ],
      [
       [
+       "ZiarKI",
+       "K-Oz"
+      ],
+      "ZiarKI",
+      "Revivido: K-OZ🇨🇱"
+     ],
+     [
+      [
        "Panchok",
        "DarnBless"
       ],
       "Panchok",
       "Revivido: DarnBless 🇨🇴"
+     ],
+     [
+      [
+       "ONZASS",
+       "Rbk"
+      ],
+      "ONZASS",
+      "Revivido: Doom"
      ],
      [
       [
@@ -69287,22 +69329,6 @@
       ],
       "Agente sombra",
       "triple (3 bandas)"
-     ],
-     [
-      [
-       "Fin",
-       "PAPA DE TOALLIN"
-      ],
-      "",
-      "cobra: Fin🏆; cobra: SHIKAMARU; nadie siguió: ✅ Decidir"
-     ],
-     [
-      [
-       "K-Oz",
-       "ZiarKI"
-      ],
-      "",
-      "cobra: K-OZ🇨🇱; cobra: Ziarki 🏆; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -69315,15 +69341,15 @@
        "1200"
       ],
       "Afinnpapa",
-      "Walk-in 1: AfinnPapa 🏆"
+      "Walk-in 1: AfinnPapa"
      ],
      [
       [
-       "Kaotico 🏆",
+       "Kaotico",
        "Tmax Turbo [PN]"
       ],
-      "Kaotico 🏆",
-      "Walk-in 1: Kaotico 🏆"
+      "Kaotico",
+      "Walk-in 1: Kaotico"
      ],
      [
       [
@@ -69349,7 +69375,7 @@
      [
       [
        "Afinnpapa",
-       "Kaotico 🏆"
+       "Kaotico"
       ],
       "Afinnpapa",
       ""
@@ -69397,7 +69423,7 @@
     3750
    ],
    [
-    "Kaotico 🏆",
+    "Kaotico",
     "Semifinal",
     2625
    ],
@@ -69427,29 +69453,19 @@
     1875
    ],
    [
+    "K-Oz",
+    "Octavos",
+    1875
+   ],
+   [
     "OKAM",
     "Octavos",
     1875
    ],
    [
-    "Fin",
-    "Octavos",
-    1250
-   ],
-   [
-    "K-Oz",
-    "Octavos",
-    1250
-   ],
-   [
     "PAPA DE TOALLIN",
     "Octavos",
-    1250
-   ],
-   [
-    "ZiarKI",
-    "Octavos",
-    1250
+    1875
    ]
   ],
   "ver": {
@@ -72548,7 +72564,7 @@
      [
       [
        "martines",
-       "Shikamarus"
+       "PAPA DE TOALLIN"
       ],
       "martines",
       ""
@@ -72627,7 +72643,7 @@
     2000
    ],
    [
-    "Shikamarus",
+    "PAPA DE TOALLIN",
     "Cuartos",
     2000
    ],
@@ -73334,11 +73350,18 @@
      [
       [
        "Jaber",
-       "Magic, PAPA DE TOALLIN",
-       "Snow"
+       "Magic"
       ],
       "Jaber",
-      "triple (3 bandas)"
+      ""
+     ],
+     [
+      [
+       "Snow",
+       "PAPA DE TOALLIN"
+      ],
+      "Snow",
+      "ganador según #veredictos"
      ],
      [
       [
@@ -73508,29 +73531,24 @@
     1250
    ],
    [
-    "Provenza",
-    "Cuartos",
+    "Magic",
+    "Octavos",
     1250
    ],
    [
-    "Snow",
+    "PAPA DE TOALLIN",
     "Octavos",
+    1250
+   ],
+   [
+    "Provenza",
+    "Cuartos",
     1250
    ],
    [
     "Vandu",
     "Octavos",
     1250
-   ],
-   [
-    "Magic",
-    "Octavos",
-    625
-   ],
-   [
-    "PAPA DE TOALLIN",
-    "Octavos",
-    625
    ]
   ],
   "ver": {
@@ -76409,7 +76427,7 @@
        "Dominick"
       ],
       "Motera",
-      "Revivido: motera🇪🇸"
+      ""
      ],
      [
       [
@@ -76417,7 +76435,7 @@
        "Mc Glock"
       ],
       "Mathhias",
-      "Revivido: Mathias 🇻🇪"
+      ""
      ],
      [
       [
@@ -76434,22 +76452,35 @@
     "b": [
      [
       [
-       "Makmah",
-       "Motera"
+       "Motera",
+       "Makmah"
       ],
-      "Makmah",
+      "Motera",
       ""
      ],
      [
       [
-       "Cinexfilo",
-       "Mathhias"
+       "Mathhias",
+       "Cinexfilo"
       ],
-      "Cinexfilo",
+      "Mathhias",
       ""
      ]
     ],
     "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Cinexfilo"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
    },
    {
     "b": [
@@ -76460,14 +76491,6 @@
       ],
       "Motera",
       ""
-     ],
-     [
-      [
-       "Cinexfilo",
-       "Makmah"
-      ],
-      "Cinexfilo",
-      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Final"
@@ -76478,12 +76501,22 @@
    [
     "Motera",
     "Campeón",
-    7250
+    7500
    ],
    [
     "Mathhias",
     "Subcampeón",
-    6000
+    5000
+   ],
+   [
+    "Makmah",
+    "Tercero",
+    4000
+   ],
+   [
+    "Cinexfilo",
+    "Cuarto",
+    3000
    ],
    [
     "Dominick",
@@ -76803,18 +76836,17 @@
   ],
   "n": 758,
   "nombre": "FVS DEM",
-  "participantes": 9,
+  "participantes": 8,
   "rondas": [
    {
     "b": [
      [
       [
        "Force",
-       "•••CUARTOS•••",
        "AGUSTÍN51K"
       ],
       "Force",
-      "triple (3 bandas)"
+      ""
      ],
      [
       [
@@ -76917,11 +76949,6 @@
    ],
    [
     "Dios",
-    "Cuartos",
-    2000
-   ],
-   [
-    "•••CUARTOS•••",
     "Cuartos",
     2000
    ]
@@ -81119,10 +81146,10 @@
      ],
      [
       [
-       "Mito, JEIXDER, Y DREXX🇵🇪",
+       "Mito, JEIXDER, Drexx",
        "DIRE"
       ],
-      "Mito, JEIXDER, Y DREXX🇵🇪",
+      "Mito, JEIXDER, Drexx",
       ""
      ],
      [
@@ -81181,10 +81208,10 @@
      ],
      [
       [
-       "Mito, JEIXDER, Y DREXX🇵🇪",
+       "Mito, JEIXDER, Drexx",
        "MANEL 2 🇪🇸"
       ],
-      "Mito, JEIXDER, Y DREXX🇵🇪",
+      "Mito, JEIXDER, Drexx",
       ""
      ]
     ],
@@ -81203,7 +81230,7 @@
      [
       [
        "Kaled, OG, Guess",
-       "Mito, JEIXDER, Y DREXX🇵🇪"
+       "Mito, JEIXDER, Drexx"
       ],
       "Kaled, OG, Guess",
       ""
@@ -81268,6 +81295,11 @@
     1875
    ],
    [
+    "Drexx",
+    "Semifinal",
+    1750
+   ],
+   [
     "Gocho",
     "Semifinal",
     1750
@@ -81289,11 +81321,6 @@
    ],
    [
     "NC",
-    "Semifinal",
-    1750
-   ],
-   [
-    "Y DREXX🇵🇪",
     "Semifinal",
     1750
    ],
@@ -81816,18 +81843,17 @@
   ],
   "n": 787,
   "nombre": "RED BULL MINUTOS",
-  "participantes": 9,
+  "participantes": 8,
   "rondas": [
    {
     "b": [
      [
       [
        "Salmón",
-       "CUARTOS•••",
        "Molusco"
       ],
       "Salmón",
-      "triple (3 bandas)"
+      ""
      ],
      [
       [
@@ -81912,11 +81938,6 @@
     "Salmón",
     "Semifinal",
     3500
-   ],
-   [
-    "CUARTOS•••",
-    "Cuartos",
-    2000
    ],
    [
     "Dios",
@@ -83575,11 +83596,11 @@
     "b": [
      [
       [
-       "Vandu",
-       "Zanti"
+       "Zanti",
+       "Vandu"
       ],
-      "Vandu",
-      "ganador según #veredictos"
+      "Zanti",
+      ""
      ]
     ],
     "r": "Final"
@@ -83588,14 +83609,14 @@
   "sv": "ACAD",
   "tabla": [
    [
-    "Vandu",
+    "Zanti",
     "Campeón",
-    7500
+    5750
    ],
    [
-    "Zanti",
+    "Vandu",
     "Subcampeón",
-    4500
+    5000
    ],
    [
     "Jobaking",
@@ -84471,18 +84492,18 @@
      ],
      [
       [
-       "> Force 🇲🇽",
+       "Force 🇲🇽",
        "Garzxi 🇲🇽"
       ],
-      "> Force 🇲🇽",
+      "Force 🇲🇽",
       ""
      ],
      [
       [
-       "> Shaggy 🇵🇷",
+       "Shaggy 🇵🇷",
        "Subzero"
       ],
-      "> Shaggy 🇵🇷",
+      "Shaggy 🇵🇷",
       ""
      ],
      [
@@ -84500,18 +84521,18 @@
     "b": [
      [
       [
-       "> Force 🇲🇽",
+       "Force 🇲🇽",
        "Monet"
       ],
-      "> Force 🇲🇽",
+      "Force 🇲🇽",
       ""
      ],
      [
       [
-       "> Shaggy 🇵🇷",
+       "Shaggy 🇵🇷",
        "Alberion"
       ],
-      "> Shaggy 🇵🇷",
+      "Shaggy 🇵🇷",
       ""
      ]
     ],
@@ -84534,10 +84555,10 @@
     "b": [
      [
       [
-       "> Force 🇲🇽",
-       "> Shaggy 🇵🇷"
+       "Force 🇲🇽",
+       "Shaggy 🇵🇷"
       ],
-      "> Force 🇲🇽",
+      "Force 🇲🇽",
       ""
      ]
     ],
@@ -84547,12 +84568,12 @@
   "sv": "UFLUC",
   "tabla": [
    [
-    "> Force 🇲🇽",
+    "Force 🇲🇽",
     "Campeón",
     7500
    ],
    [
-    "> Shaggy 🇵🇷",
+    "Shaggy 🇵🇷",
     "Subcampeón",
     5000
    ],
