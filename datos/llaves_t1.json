@@ -52378,8 +52378,8 @@
        "Milo",
        "Panchok"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "Milo",
+      ""
      ]
     ],
     "r": "Final"
@@ -52389,13 +52389,13 @@
   "tabla": [
    [
     "Milo",
-    "Subcampeón",
-    8750
+    "Campeón",
+    10000
    ],
    [
     "Panchok",
     "Subcampeón",
-    8750
+    7500
    ],
    [
     "MCO",
@@ -64340,8 +64340,8 @@
        "Monet",
        "Pipelindo"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "Monet",
+      ""
      ]
     ],
     "r": "Final"
@@ -64351,13 +64351,13 @@
   "tabla": [
    [
     "Monet",
-    "Subcampeón",
-    6250
+    "Campeón",
+    7500
    ],
    [
     "Pipelindo",
     "Subcampeón",
-    6250
+    5000
    ],
    [
     "MaYeuTyK",
@@ -71404,11 +71404,11 @@
     "b": [
      [
       [
-       "MAT MC",
-       "Miniboy"
+       "Miniboy",
+       "MAT MC"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "Miniboy",
+      ""
      ]
     ],
     "r": "Final"
@@ -71417,14 +71417,14 @@
   "sv": "UFLUC",
   "tabla": [
    [
-    "MAT MC",
-    "Subcampeón",
-    6250
+    "Miniboy",
+    "Campeón",
+    7500
    ],
    [
-    "Miniboy",
+    "MAT MC",
     "Subcampeón",
-    6250
+    5000
    ],
    [
     "Koshi🇨🇱",
@@ -75106,11 +75106,11 @@
     "b": [
      [
       [
-       "Cinexfilo",
-       "Makmah"
+       "Makmah",
+       "Cinexfilo"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "Makmah",
+      ""
      ]
     ],
     "r": "Final"
@@ -75119,14 +75119,14 @@
   "sv": "UFLUC",
   "tabla": [
    [
-    "Cinexfilo",
-    "Subcampeón",
-    6250
+    "Makmah",
+    "Campeón",
+    7500
    ],
    [
-    "Makmah",
+    "Cinexfilo",
     "Subcampeón",
-    6250
+    5000
    ],
    [
     "Pipe",
@@ -82581,8 +82581,8 @@
        "Geoka",
        "Fin"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "Geoka",
+      ""
      ]
     ],
     "r": "Final"
@@ -82591,14 +82591,14 @@
   "sv": "CEU",
   "tabla": [
    [
-    "Fin",
-    "Subcampeón",
-    6250
+    "Geoka",
+    "Campeón",
+    7500
    ],
    [
-    "Geoka",
+    "Fin",
     "Subcampeón",
-    6250
+    5000
    ],
    [
     "Monet",
