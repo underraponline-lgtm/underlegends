@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · estadisticas (sólo lee los números de cada publicación, a R2) · reel · semana · noches · fijados (publica eso ya) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
+        description: ver (no publica) · estadisticas (sólo lee los números de cada publicación, a R2) · reel · semana · noches · fijados (publica eso ya) · probar_historias (¿la cuenta puede? arma una y NO la publica) · historia_… (publica esa historia ya) · comentarios (permisos y cuántos hay; no responde) · borradores (guarda qué respondería; no publica) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
         required: true
         default: ver
         type: choice
-        options: [ver, estadisticas, reel, semana, noches, fijados, cuentas, afiches, plazas, imagenes, envios, probar]
+        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, comentarios, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
 
 concurrency:
   group: instagram
@@ -94,5 +94,15 @@ jobs:
           # 📊 «estadisticas» (12/12/2026, Dlx: «¿por qué unos llegan a muchísimas vistas y otros no?»): los números de
           # cada publicación (bot/ig_estadisticas.py). Sólo lee; el detalle va a R2 (motor/ig_estadisticas.json), el registro dice totales
           if [ "$QUE" = estadisticas ]; then MOTOR_DIR="$GITHUB_WORKSPACE/m" python bot/ig_estadisticas.py 2>/dev/null | grep -E '^estadisticas:' || echo "estadisticas: no anduvo"; exit 0; fi
+          # 📲 las historias con beat y 💬 los comentarios en borrador (19/12/2026, Dlx: «que suba automáticamente historias… o que
+          # responda automáticamente»): m/historias_ig.py y m/responder_ig.py. `probar_historias` y `comentarios` sólo miran
+          case "$QUE" in
+            probar_historias) cd m && python historias_ig.py --probar 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
+            comentarios) cd m && python responder_ig.py --ver 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
+            borradores) cd m && python responder_ig.py --borradores 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
+            historia_*)
+              command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
+              cd m && python historias_ig.py --ya "${QUE#historia_}" 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
+          esac
           if [ "$QUE" = ver ]; then A="--ver"; else A="--ya $QUE"; fi
           cd m && python instagram_calendario.py $A 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
