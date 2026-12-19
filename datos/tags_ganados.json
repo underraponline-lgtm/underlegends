@@ -9201,6 +9201,11 @@
     "🏆 CAMPEÓN",
     "t1",
     1793029252929
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1797655002270
    ]
   },
   "temporada": {
@@ -13448,6 +13453,11 @@
     "t1",
     1795748043123
    ],
+   "🤜 CLÁSICO": [
+    "🤜 CLÁSICO",
+    "t1",
+    1797655002270
+   ],
    "🤝 SIN MIEDO": [
     "🤝 SIN MIEDO",
     "t1",
@@ -16856,6 +16866,11 @@
     "t1",
     1793514814004
    ],
+   "🎯 INFALIBLE": [
+    "🎯 INFALIBLE",
+    "t1",
+    1797655002270
+   ],
    "🤜 CLÁSICO": [
     "🤜 CLÁSICO",
     "t1",
@@ -16956,7 +16971,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x8",
+    "👑 CAMPEÓN x9",
     "t1",
     1793029252929
    ],
@@ -17190,6 +17205,11 @@
     "📆 HABITUÉ",
     "t1",
     1793029252929
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1797655002270
    ]
   },
   "temporada": {
@@ -22060,45 +22080,6 @@
     "🥉 AL PODIO",
     "t1",
     1796015450315
-   ]
-  }
- },
- "trapmaloy": {
-  "temporada": {
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1797654113182
-   ],
-   "🎯 CAZARRECOMPENSAS": [
-    "🎯 CAZARRECOMPENSAS",
-    "t1",
-    1797654113182
-   ],
-   "🐺 LOBO SOLITARIO": [
-    "🐺 LOBO SOLITARIO",
-    "t1",
-    1797654113182
-   ],
-   "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
-    "t1",
-    1797654113182
-   ],
-   "💀 REGICIDA": [
-    "💀 REGICIDA",
-    "t1",
-    1797654113182
-   ],
-   "🚪 DEBUT CON CORONA": [
-    "🚪 DEBUT CON CORONA",
-    "t1",
-    1797654113182
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1797654113182
    ]
   }
  },

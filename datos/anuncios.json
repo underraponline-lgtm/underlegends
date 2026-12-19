@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T04:10:27+00:00",
+ "cuando": "2026-12-19T04:26:36+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9982,6 +9982,51 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "MCO 🇦🇷",
+   "quien": "mcorap",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1583700720342016003",
+   "cuando": "2026-12-19T04:21:15"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "juasmio 🇨🇴",
+   "quien": "jmiopa",
+   "discord_id": "729439360545587291",
+   "msg_id": "1583700354753630383",
+   "cuando": "2026-12-19T04:19:48"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Prosu 🇨🇴",
+   "quien": "prosufk",
+   "discord_id": "1177668622227886112",
+   "msg_id": "1583700283840536599",
+   "cuando": "2026-12-19T04:19:31"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Julda 🇨🇴",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1583699177249046559",
+   "cuando": "2026-12-19T04:15:07"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Zafeyn🇨🇱",
+   "quien": "zafeyn.thedomafracas",
+   "discord_id": "1566423995677679750",
+   "msg_id": "1583698575441920044",
+   "cuando": "2026-12-19T04:12:44"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45936,51 +45981,6 @@
    "discord_id": "1316490165836972104",
    "msg_id": "1569856128920195095",
    "cuando": "2026-11-10T23:27:47"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Miniboy",
-   "quien": "min_g16m",
-   "discord_id": "950011515434573824",
-   "msg_id": "1569856108246605976",
-   "cuando": "2026-11-10T23:27:42"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Last🇺🇾🇪🇸",
-   "quien": "last5724",
-   "discord_id": "483070865081237505",
-   "msg_id": "1569855584591683706",
-   "cuando": "2026-11-10T23:25:37"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "texto": "Monet 🇨🇳",
-   "quien": "monet_x.",
-   "discord_id": "1501320596485701642",
-   "msg_id": "1569855551440162890",
-   "cuando": "2026-11-10T23:25:29"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Drexx🇯🇵",
-   "quien": "manuxxx0789_78781",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1569850524876931216",
-   "cuando": "2026-11-10T23:05:31"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "Chuwin",
-   "quien": "chuwin_",
-   "discord_id": "618818177073414144",
-   "msg_id": "1569850085926375566",
-   "cuando": "2026-11-10T23:03:46"
   }
  ]
 }

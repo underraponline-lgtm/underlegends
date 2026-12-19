@@ -1718,7 +1718,7 @@
     "racha": "1/1"
    }
   },
-  "BDF🇦🇷": {
+  "BDF": {
    "CH": {
     "duelos": "",
     "ev": 1,
@@ -2508,7 +2508,7 @@
     "racha": "0/0"
    }
   },
-  "Bohemio 🇨🇴": {
+  "Bohemio": {
    "CH": {
     "duelos": "2/3",
     "ev": 1,
@@ -6273,7 +6273,7 @@
     }
    }
   },
-  "FIYU1212 🇲🇽": {
+  "FIYU1212": {
    "CH": {
     "duelos": "",
     "ev": 1,
@@ -10524,6 +10524,7 @@
     "pts": 23062,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -11617,7 +11618,7 @@
     "oro": 2,
     "ovr": 49,
     "pod": 3,
-    "pts": 59313,
+    "pts": 60100,
     "racha": "4/4",
     "tg": {
      "fin": 3,
@@ -15042,24 +15043,24 @@
     "racha": "0/0"
    },
    "CH": {
-    "duelos": "4/4",
-    "ev": 1,
-    "oro": 1,
-    "ovr": 46,
-    "pod": 1,
-    "pts": 33000,
-    "racha": "1/1",
+    "duelos": "7/7",
+    "ev": 2,
+    "oro": 2,
+    "ovr": 48,
+    "pod": 2,
+    "pts": 48000,
+    "racha": "2/2",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    },
    "FFA": {
-    "duelos": "17/21",
+    "duelos": "18/22",
     "ev": 13,
     "oro": 6,
     "ovr": 64,
     "pod": 8,
-    "pts": 206750,
+    "pts": 210500,
     "racha": "0/7",
     "tg": {
      "fin": 4
@@ -15287,7 +15288,7 @@
     "racha": "0/0"
    }
   },
-  "PUNTOIKOMA🇨🇱": {
+  "PUNTOIKOMA": {
    "CH": {
     "duelos": "",
     "ev": 1,
@@ -18699,21 +18700,6 @@
     "pod": 0,
     "pts": 5250,
     "racha": "0/0"
-   }
-  },
-  "TRAPMALOY 🇷🇺": {
-   "CH": {
-    "duelos": "3/3",
-    "ev": 1,
-    "oro": 1,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 15000,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
    }
   },
   "TYPHLOSION": {

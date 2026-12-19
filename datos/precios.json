@@ -286,7 +286,7 @@
    "e": "cazado",
    "por": [
     [
-     "TRAPMALOY",
+     "Over",
      1000
     ]
    ],
@@ -314,7 +314,7 @@
    "e": "cazado",
    "por": [
     [
-     "TRAPMALOY",
+     "Over",
      500
     ]
    ],
@@ -350,7 +350,7 @@
    "e": "cazado",
    "por": [
     [
-     "TRAPMALOY",
+     "Over",
      5000
     ]
    ],
@@ -432,7 +432,7 @@
   "Oasis": 3000,
   "TøKīØ🦠🧠": 5000,
   "Agus": 1000,
-  "TRAPMALOY": 13100,
+  "Over": 6500,
   "MaYeuTyK": 1000,
   "Rodas": 2400,
   "Sainos": 1700,
@@ -441,7 +441,8 @@
   "Volk": 2400,
   "CJ": 1700,
   "Juasmio": 1700,
-  "OG": 6500
+  "OG": 6500,
+  "TRAPMALOY": 6600
  },
  "rachas": {
   "activas": [

@@ -117,6 +117,14 @@
 "temporada"
 ]
 },
+"over": {
+"rg": "SS",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "colesito": {
 "rg": "B",
 "c": [
@@ -128,14 +136,6 @@
 },
 "carlosss": {
 "rg": "S",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"over": {
-"rg": "SS",
 "c": [
 "competitivo",
 "servidor",
@@ -9032,9 +9032,9 @@
 "og"
 ],
 "competitivo": [
+"over",
 "oasis",
 "praiseriza",
-"over",
 "panchok",
 "liberia",
 "carlosss",
@@ -9253,7 +9253,7 @@
 "bootraxx": 1,
 "araya": 0,
 "senticide": 0,
-"over": 0,
+"over": 1,
 "deko": 0,
 "sintext": 0,
 "rodrilp": 3,

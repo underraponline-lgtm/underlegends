@@ -610,11 +610,12 @@
    "vencido": true
   },
   "BDF": {
+   "avisado": "2026-12-18",
    "chat": "2026-12-18",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-18T05:41:30+00:00",
-   "did": "",
+   "did": "1439428416498569366",
    "evento": "ESPECIAL NAVIDEÑO 2026",
    "n": 809,
    "sv": "CH",
@@ -845,11 +846,12 @@
    "vencido": true
   },
   "Bohemio": {
+   "avisado": "2026-12-18",
    "chat": "2026-12-18",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-18T05:41:30+00:00",
-   "did": "",
+   "did": "428287609412911105",
    "evento": "ESPECIAL NAVIDEÑO 2026",
    "n": 809,
    "sv": "CH",
@@ -1733,11 +1735,12 @@
    "vencido": false
   },
   "FIYU1212": {
+   "avisado": "2026-12-18",
    "chat": "2026-12-18",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-18T05:41:30+00:00",
-   "did": "",
+   "did": "1385736325981802580",
    "evento": "ESPECIAL NAVIDEÑO 2026",
    "n": 809,
    "sv": "CH",
@@ -4107,11 +4110,12 @@
    "vencido": false
   },
   "PUNTOIKOMA": {
+   "avisado": "2026-12-18",
    "chat": "2026-12-18",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-18T05:41:30+00:00",
-   "did": "",
+   "did": "1470492105808937073",
    "evento": "ESPECIAL NAVIDEÑO 2026",
    "n": 809,
    "sv": "CH",
@@ -4948,18 +4952,6 @@
    "sv": "FFA",
    "vence": "2026-11-30T04:50:16+00:00",
    "vencido": true
-  },
-  "TRAPMALOY": {
-   "chat": "2026-12-18",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-18T05:41:30+00:00",
-   "did": "",
-   "evento": "ESPECIAL NAVIDEÑO 2026",
-   "n": 809,
-   "sv": "CH",
-   "vence": "2026-12-25T05:41:30+00:00",
-   "vencido": false
   },
   "Tayo": {
    "con": null,

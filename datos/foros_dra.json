@@ -2,26 +2,26 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "CFM": {
-   "firma": "26390eca68efd751",
+   "firma": "67360aa0210f43b9",
    "hilo": "1582142140316647547",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-8aaf1a7f32.png",
    "img_h": "8aaf1a7f32",
    "mas": [],
    "msg": "1582142140316647547",
-   "t": "2026-12-17T04:36:34Z",
+   "t": "2026-12-19T04:36:09Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[CFM] CFM"
   },
   "Desierto de Atacama": {
-   "firma": "198a5c817754baf7",
+   "firma": "aeefe768f3550e6b",
    "hilo": "1576364869786279948",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/desiertodeatacama-c4f03b4cf2.png",
    "img_h": "c4f03b4cf2",
    "mas": [],
    "msg": "1576364869786279948",
-   "t": "2026-12-14T16:56:14Z",
+   "t": "2026-12-19T04:36:03Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -132,13 +132,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "d0662ccfec8de59b",
+   "firma": "adac3f0385cc9613",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-18T05:08:27Z",
+   "t": "2026-12-19T04:36:06Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -156,7 +156,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "5d02dd908b7a6255",
+ "info_h": "eabd7ede2fafeca8",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "d57d32e0d8918924",
@@ -479,13 +479,13 @@
    "titulo": "[CEU] FMS Ceuta"
   },
   "CH": {
-   "firma": "30e57d539c142ce5",
+   "firma": "0a67a4780908f405",
    "hilo": "1576365198757859348",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ch-1c4c60e7d5.png",
    "img_h": "1c4c60e7d5",
    "mas": [],
    "msg": "1576365198757859348",
-   "t": "2026-12-12T05:10:32Z",
+   "t": "2026-12-19T04:36:12Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-19T03:35:27Z"
+ "t": "2026-12-19T04:36:13Z"
 }

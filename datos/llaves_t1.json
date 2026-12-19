@@ -84214,11 +84214,11 @@
      ],
      [
       [
-       "trapmaloy 🇷🇺",
+       "Over",
        "tadeo"
       ],
-      "trapmaloy 🇷🇺",
-      "ganador: ✅ Decidir"
+      "Over",
+      ""
      ],
      [
       [
@@ -84271,7 +84271,7 @@
        "Over"
       ],
       "OG",
-      "Walk-in 1: mr still"
+      ""
      ],
      [
       [
@@ -84347,6 +84347,11 @@
     2500
    ],
    [
+    "Over",
+    "Cuartos",
+    2500
+   ],
+   [
     "Sin Limites",
     "Cuartos",
     2500
@@ -84379,11 +84384,6 @@
    [
     "OEP",
     "Octavos",
-    1250
-   ],
-   [
-    "Over",
-    "Cuartos",
     1250
    ],
    [
@@ -85232,7 +85232,7 @@
      [
       [
        "MCO",
-       "FIYU1212 🇲🇽",
+       "FIYU1212",
        "Sanito"
       ],
       "MCO",
@@ -85249,11 +85249,11 @@
      ],
      [
       [
-       "TRAPMALOY 🇷🇺",
+       "Over",
        "Cinexfilo",
        "OG"
       ],
-      "TRAPMALOY 🇷🇺",
+      "Over",
       "triple (3 bandas)"
      ],
      [
@@ -85268,7 +85268,7 @@
      [
       [
        "Mito",
-       "BDF🇦🇷",
+       "BDF",
        "Kaled"
       ],
       "Mito",
@@ -85276,11 +85276,11 @@
      ],
      [
       [
-       "Bohemio 🇨🇴",
-       "PUNTOIKOMA🇨🇱",
+       "Bohemio",
+       "PUNTOIKOMA",
        "Chop"
       ],
-      "Bohemio 🇨🇴",
+      "Bohemio",
       "triple (3 bandas); Revivido: PUNTOIKOMA🇨🇱"
      ],
      [
@@ -85297,7 +85297,7 @@
       [
        "THO",
        "NC",
-       "PUNTOIKOMA🇨🇱",
+       "PUNTOIKOMA",
        "Karma"
       ],
       "THO",
@@ -85318,18 +85318,18 @@
      ],
      [
       [
-       "Bohemio 🇨🇴",
+       "Bohemio",
        "Molt"
       ],
-      "Bohemio 🇨🇴",
+      "Bohemio",
       ""
      ],
      [
       [
-       "TRAPMALOY 🇷🇺",
+       "Over",
        "Oasis"
       ],
-      "TRAPMALOY 🇷🇺",
+      "Over",
       ""
      ],
      [
@@ -85347,18 +85347,18 @@
     "b": [
      [
       [
-       "TRAPMALOY 🇷🇺",
+       "Over",
        "MCO"
       ],
-      "TRAPMALOY 🇷🇺",
+      "Over",
       ""
      ],
      [
       [
-       "Bohemio 🇨🇴",
+       "Bohemio",
        "Lambroggini"
       ],
-      "Bohemio 🇨🇴",
+      "Bohemio",
       ""
      ]
     ],
@@ -85368,10 +85368,10 @@
     "b": [
      [
       [
-       "TRAPMALOY 🇷🇺",
-       "Bohemio 🇨🇴"
+       "Over",
+       "Bohemio"
       ],
-      "TRAPMALOY 🇷🇺",
+      "Over",
       ""
      ]
     ],
@@ -85381,12 +85381,12 @@
   "sv": "CH",
   "tabla": [
    [
-    "TRAPMALOY 🇷🇺",
+    "Over",
     "Campeón",
     10000
    ],
    [
-    "Bohemio 🇨🇴",
+    "Bohemio",
     "Subcampeón",
     7500
    ],
@@ -85431,12 +85431,12 @@
     1875
    ],
    [
-    "PUNTOIKOMA🇨🇱",
+    "PUNTOIKOMA",
     "Octavos",
     1875
    ],
    [
-    "BDF🇦🇷",
+    "BDF",
     "Octavos",
     1250
    ],
@@ -85466,7 +85466,7 @@
     1250
    ],
    [
-    "FIYU1212 🇲🇽",
+    "FIYU1212",
     "Octavos",
     1250
    ],

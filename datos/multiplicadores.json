@@ -2470,7 +2470,8 @@
      "WOF": 4,
      "DW": 1,
      "ACAD": 1,
-     "FFA": 2
+     "FFA": 2,
+     "CH": 4
     },
     "gente": {
      "DW": 16,
@@ -2479,14 +2480,15 @@
      "ACAD": 7,
      "UFLUC": 22,
      "FRZ": 20,
-     "FFA": 18
+     "FFA": 18,
+     "CH": 22
     },
     "gana": "WOF"
    },
    "meta_va": {
     "ACAD": 7,
     "CEU": 0,
-    "CH": 0,
+    "CH": 22,
     "CHZ": 0,
     "DDF": 0,
     "DDS": 0,
