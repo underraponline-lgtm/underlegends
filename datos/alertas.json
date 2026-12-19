@@ -40,11 +40,14 @@
   "(sin titulo) · LKR · 22/11 · octavos · Dominick 🇵🇪 🆚 Miniboy🇨🇱": "2026-11-23T16:39:42.213910+00:00",
   "(sin titulo) · LKR · 22/11 · octavos · ISMEL 🇻🇪 🆚 Calíz 🇲🇽": "2026-11-26T22:02:55.983867+00:00",
   "(sin titulo) · LKR · 22/11 · octavos · XERVO 🇨🇱 🆚 onzas 🇻🇪": "2026-11-23T16:39:42.213910+00:00",
+  "(sin titulo) · WOF · 27/11 · octavos · lmp 🆚 hexalacion": "2026-12-19T17:17:38.286664+00:00",
   "- RED BULL CHILE - · FRZ · 05/12 · cuartos · Itohimo 🇵🇪 🆚 flama🇦🇷": "2026-12-06T05:38:25.647113+00:00",
   "2v2 2 · FDS · 23/10 · cuartos · Revo🇻🇪 + xubaru🇻🇪 🆚 Scot 🇵🇪 - Sosa 🇺🇾 + mientras": "2026-10-26T05:32:19.335316+00:00",
   "CHOP COMPE x LA CREW · ACAD · 28/11 · octavos · GCNEHITOR 🇻🇪 🆚 Domi🇵🇪": "2026-11-28T22:19:10.809709+00:00",
-  "HUZZ · FFA · 18/12 · octavos · sin limites 🇵🇪 🆚 six 🇦🇪": "2026-12-19T08:07:03.355002+00:00",
+  "FMS CONCEPCION · WOF · 23/11 · cuartos · Last🇺🇾 🆚 guanche🇮🇨 (🇪🇦 + )": "2026-12-19T17:17:38.286664+00:00",
   "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09 · semifinales · Zignos 🇩🇴 🆚 Usagi 🇨🇴": "2026-11-21T23:54:39.110571+00:00",
+  "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM · WOF · 25/11 · cuartos · Mayeuti 🆚 player🇻🇪": "2026-12-19T17:17:38.286664+00:00",
+  "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 25/11 · cuartos · Molusco 🇦🇷 🆚 gus 🇺🇾": "2026-12-19T17:17:38.286664+00:00",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · semifinales · fabris + Rflow 🆚 Vice + Marcos": "2026-12-01T08:05:31.612276+00:00"
  },
  "ciclo:cola": {
@@ -55,9 +58,13 @@
   "t": "2026-12-19T07:45:37.051156+00:00",
   "texto": "El ciclo, en «dibujar», se cortó antes de terminar (19/12 2:45 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/50448453032"
  },
+ "ciclo:escuchar": {
+  "t": "2026-12-19T17:17:37.082811+00:00",
+  "texto": "El ciclo, en «escuchar», se cortó antes de terminar (19/12 12:17 PM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/50513602415"
+ },
  "grabaciones:FRZ": {
-  "t": "2026-11-26T17:28:05.519425+00:00",
-  "texto": "ULAYA no grabó 2 eventos de FRZ entre el 23/11 y el 25/11:\n· 24/11 10:57 PM ET · - DEM BATTLES - — ULAYA está aislada (timeout) ahí ahora, hasta el 02/12 a las 9:32 PM ET; entrega vacía: «entró a las 11:17 PM ET y salió porque se reinició el grabador»\n· 25/11 8:54 PM ET · - SHAOLIN BATTLES - — ULAYA"
+  "t": "2026-12-19T17:17:19.331625+00:00",
+  "texto": "ULAYA no grabó 2 eventos de FRZ entre el 16/12 y el 18/12:\n· 17/12 7:32 PM ET · - RED BULL SUDAMÉRICA - — sin causa conocida\n· 18/12 6:58 PM ET · (sin titulo) — sin causa conocida\nEl detalle está en el canal de Logs."
  },
  "grabaciones:FVS": {
   "t": "2026-12-06T17:04:12.226389+00:00",

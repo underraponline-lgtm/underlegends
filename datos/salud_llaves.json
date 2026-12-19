@@ -10,7 +10,7 @@
   "esperan": 47,
   "esperan_campeon": 25
  },
- "cuando": "2026-12-19T06:57:37Z",
+ "cuando": "2026-12-19T17:09:33Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -571,7 +571,7 @@
    "en_curso": false,
    "esperan": 8,
    "esperan_campeon": 5,
-   "eventos": 30,
+   "eventos": 31,
    "finales": {
     "cont": 6,
     "nopub": 7,
@@ -584,7 +584,7 @@
    "recalculados": 0,
    "reglas": 2,
    "sin_campeon": 0,
-   "solo": 13,
+   "solo": 14,
    "sv": {
     "ACAD": {
      "abierta": 1,
@@ -678,12 +678,12 @@
     },
     "WOF": {
      "abierta": 4,
-     "eventos": 4,
+     "eventos": 5,
      "nopub": 2,
      "org": 0,
      "persona": 0,
      "reglas": 0,
-     "solo": 0
+     "solo": 1
     }
    }
   },
@@ -698,7 +698,7 @@
    "en_curso": false,
    "esperan": 8,
    "esperan_campeon": 6,
-   "eventos": 24,
+   "eventos": 25,
    "finales": {
     "cont": 7,
     "nopub": 3,
@@ -711,7 +711,7 @@
    "recalculados": 1,
    "reglas": 1,
    "sin_campeon": 0,
-   "solo": 11,
+   "solo": 12,
    "sv": {
     "ACAD": {
      "abierta": 0,
@@ -814,12 +814,12 @@
     },
     "WOF": {
      "abierta": 0,
-     "eventos": 0,
+     "eventos": 1,
      "nopub": 1,
      "org": 0,
      "persona": 0,
      "reglas": 0,
-     "solo": 0
+     "solo": 1
     }
    }
   },
@@ -834,7 +834,7 @@
    "en_curso": false,
    "esperan": 8,
    "esperan_campeon": 3,
-   "eventos": 15,
+   "eventos": 16,
    "finales": {
     "cont": 2,
     "nopub": 0,
@@ -847,7 +847,7 @@
    "recalculados": 0,
    "reglas": 1,
    "sin_campeon": 0,
-   "solo": 7,
+   "solo": 8,
    "sv": {
     "CH": {
      "abierta": 1,
@@ -920,6 +920,15 @@
      "persona": 0,
      "reglas": 0,
      "solo": 2
+    },
+    "WOF": {
+     "abierta": 0,
+     "eventos": 1,
+     "nopub": 0,
+     "org": 0,
+     "persona": 0,
+     "reglas": 0,
+     "solo": 1
     }
    }
   },
@@ -936,18 +945,18 @@
    "esperan_campeon": 5,
    "eventos": 15,
    "finales": {
-    "cont": 3,
+    "cont": 4,
     "nopub": 5,
     "preg": 4
    },
    "hasta": "2026-12-21",
    "no_cuenta": 0,
    "org": 1,
-   "persona": 0,
+   "persona": 1,
    "recalculados": 0,
    "reglas": 2,
    "sin_campeon": 0,
-   "solo": 8,
+   "solo": 7,
    "sv": {
     "ACAD": {
      "abierta": 0,
@@ -981,9 +990,9 @@
      "eventos": 2,
      "nopub": 0,
      "org": 0,
-     "persona": 0,
+     "persona": 1,
      "reglas": 0,
-     "solo": 1
+     "solo": 0
     },
     "FRZ": {
      "abierta": 0,

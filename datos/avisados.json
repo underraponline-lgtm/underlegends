@@ -80565,5 +80565,505 @@
    ]
   ],
   "v": 2
+ },
+ "812": {
+  "antes": {
+   "DarnBless": [
+    76,
+    95,
+    false
+   ],
+   "Dios": [
+    23,
+    23,
+    false
+   ],
+   "Dominick": [
+    38,
+    40,
+    false
+   ],
+   "Jaber": [
+    547,
+    471,
+    true
+   ],
+   "Kuni": [
+    95,
+    123,
+    false
+   ],
+   "Marcos": [
+    55,
+    62,
+    false
+   ],
+   "Miniboy": [
+    19,
+    19,
+    false
+   ],
+   "Mosquitrap 🦟": [
+    306,
+    72,
+    true
+   ],
+   "OKAM": [
+    32,
+    33,
+    false
+   ],
+   "ONZASS": [
+    72,
+    89,
+    false
+   ],
+   "Ruvick": [
+    424,
+    305,
+    true
+   ],
+   "Tmax Turbo [PN]": [
+    108,
+    146,
+    false
+   ],
+   "compare": [
+    356,
+    200,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Dios",
+    "Dominick",
+    "Dios"
+   ],
+   [
+    "Marcos",
+    "Mosquitrap 🦟",
+    "Marcos"
+   ],
+   [
+    "Marto AR",
+    "DarnBless",
+    "Marto AR"
+   ],
+   [
+    "hoke🇪🇸",
+    "Ruvick",
+    "hoke🇪🇸"
+   ],
+   [
+    "Jaber",
+    "Tmax Turbo [PN]",
+    "Jaber"
+   ],
+   [
+    "compare",
+    "OKAM",
+    "compare"
+   ],
+   [
+    "compare",
+    "ONZASS",
+    "compare"
+   ],
+   [
+    "Miniboy",
+    "hoke🇪🇸",
+    "Miniboy"
+   ],
+   [
+    "Kuni",
+    "Jaber",
+    "Kuni"
+   ],
+   [
+    "Dios",
+    "Marcos",
+    "Dios"
+   ],
+   [
+    "Kuni",
+    "compare",
+    "Kuni"
+   ],
+   [
+    "Dios",
+    "Miniboy",
+    "Dios"
+   ],
+   [
+    "Kuni",
+    "Dios",
+    "Kuni"
+   ]
+  ],
+  "ev_antes": {
+   "DarnBless": 40,
+   "Dios": 46,
+   "Dominick": 66,
+   "Jaber": 2,
+   "Kuni": 10,
+   "Marcos": 33,
+   "Miniboy": 87,
+   "Mosquitrap 🦟": 11,
+   "OKAM": 42,
+   "ONZASS": 24,
+   "Ruvick": 5,
+   "Tmax Turbo [PN]": 20,
+   "compare": 8
+  },
+  "fecha": "27/11",
+  "nombre": "(sin titulo)",
+  "num": 812,
+  "participantes": 17,
+  "sello": {
+   "Kuni": "ef3c19721d1e:fc80e10c1b4e"
+  },
+  "sv": "WOF",
+  "t": "2026-12-19T17:06:22Z",
+  "tabla": [
+   [
+    "Kuni",
+    "Campeón",
+    10000
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "compare",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    2625
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2500
+   ],
+   [
+    "hoke🇪🇸",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mosquitrap 🦟",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Ruvick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Octavos",
+    1250
+   ],
+   [
+    "OKAM",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
+ },
+ "813": {
+  "antes": {
+   "Chop": [
+    298,
+    46,
+    true
+   ],
+   "Dios": [
+    23,
+    23,
+    false
+   ],
+   "K-Oz": [
+    497,
+    414,
+    true
+   ],
+   "LAST": [
+    48,
+    52,
+    false
+   ],
+   "MTZ": [
+    74,
+    93,
+    false
+   ],
+   "R-Flow": [
+    404,
+    277,
+    true
+   ],
+   "Xplicit": [
+    152,
+    222,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "hello kitty",
+    "R-Flow",
+    "hello kitty"
+   ],
+   [
+    "MTZ",
+    "K-Oz",
+    "MTZ"
+   ],
+   [
+    "LAST",
+    "Chop",
+    "LAST"
+   ],
+   [
+    "Xplicit",
+    "Dios",
+    "Xplicit"
+   ],
+   [
+    "MTZ",
+    "hello kitty",
+    "MTZ"
+   ],
+   [
+    "LAST",
+    "Xplicit",
+    "LAST"
+   ],
+   [
+    "LAST",
+    "MTZ",
+    "LAST"
+   ]
+  ],
+  "ev_antes": {
+   "Chop": 37,
+   "Dios": 46,
+   "K-Oz": 3,
+   "LAST": 42,
+   "MTZ": 13,
+   "R-Flow": 4,
+   "Xplicit": 9
+  },
+  "fecha": "30/11",
+  "nombre": "(sin titulo)",
+  "num": 813,
+  "participantes": 9,
+  "sello": {
+   "LAST": "e9d0f3dc230a:fc80e10c1b4e"
+  },
+  "sv": "WOF",
+  "t": "2026-12-19T17:06:24Z",
+  "tabla": [
+   [
+    "LAST",
+    "Campeón",
+    7500
+   ],
+   [
+    "MTZ",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "hello kitty",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Xplicit",
+    "Semifinal",
+    3500
+   ],
+   [
+    "R-Flow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Chop",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "814": {
+  "antes": {
+   "Cast": [
+    273,
+    879,
+    false
+   ],
+   "Efimero": [
+    330,
+    141,
+    true
+   ],
+   "Krish": [
+    104,
+    137,
+    false
+   ],
+   "Marcos": [
+    55,
+    62,
+    false
+   ],
+   "ONZASS": [
+    72,
+    89,
+    false
+   ],
+   "Ruvick": [
+    424,
+    305,
+    true
+   ],
+   "Saz": [
+    372,
+    235,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Marcosq14 🇪🇸",
+    "ONZASS",
+    "Marcosq14 🇪🇸"
+   ],
+   [
+    "Cast",
+    "Efimero",
+    "Cast"
+   ],
+   [
+    "Saz",
+    "Krish",
+    "Saz"
+   ],
+   [
+    "Marcos",
+    "Ruvick",
+    "Marcos"
+   ],
+   [
+    "Saz",
+    "Cast",
+    "Saz"
+   ],
+   [
+    "Saz",
+    "Marcos",
+    "Saz"
+   ]
+  ],
+  "ev_antes": {
+   "Cast": 1,
+   "Efimero": 15,
+   "Krish": 28,
+   "Marcos": 33,
+   "ONZASS": 24,
+   "Ruvick": 5,
+   "Saz": 6
+  },
+  "fecha": "11/12",
+  "nombre": "BATALLA 1",
+  "num": 814,
+  "participantes": 9,
+  "sello": {
+   "Saz": ""
+  },
+  "sv": "WOF",
+  "t": "2026-12-19T17:06:25Z",
+  "tabla": [
+   [
+    "Saz",
+    "Campeón",
+    7500
+   ],
+   [
+    "Marcos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Ruvick",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Cast",
+    "Semifinal",
+    3500
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Efimero",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

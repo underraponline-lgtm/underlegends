@@ -73719,7 +73719,7 @@
      [
       [
        "Last🇺🇾",
-       "guanche🇮🇨 (🇪🇦"
+       "guanche🇮🇨 (🇪🇦 + )"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -85743,11 +85743,11 @@
      ],
      [
       [
-       "sin limites 🇵🇪",
-       "six 🇦🇪"
+       "Sin Limites",
+       "Six"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Sin Limites",
+      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -85916,6 +85916,11 @@
     1250
    ],
    [
+    "Six",
+    "Octavos",
+    1250
+   ],
+   [
     "nueve7",
     "Octavos",
     1250
@@ -85923,6 +85928,477 @@
   ],
   "ver": {
    "min": 111,
+   "v": 1
+  }
+ },
+ "812": {
+  "dia": "2026-11-27",
+  "escala": "16+",
+  "fecha": "27/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1575973819380662414"
+  ],
+  "n": 812,
+  "nombre": "(sin titulo)",
+  "participantes": 17,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Dominick"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Marcos",
+       "Mosquitrap 🦟"
+      ],
+      "Marcos",
+      ""
+     ],
+     [
+      [
+       "Marto AR",
+       "DarnBless"
+      ],
+      "Marto AR",
+      ""
+     ],
+     [
+      [
+       "hoke🇪🇸",
+       "Ruvick"
+      ],
+      "hoke🇪🇸",
+      ""
+     ],
+     [
+      [
+       "Jaber",
+       "Tmax Turbo [PN]"
+      ],
+      "Jaber",
+      ""
+     ],
+     [
+      [
+       "compare",
+       "OKAM"
+      ],
+      "compare",
+      ""
+     ],
+     [
+      [
+       "lmp",
+       "hexalacion"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "compare",
+       "ONZASS"
+      ],
+      "compare",
+      ""
+     ],
+     [
+      [
+       "Miniboy",
+       "hoke🇪🇸"
+      ],
+      "Miniboy",
+      "Walk-in 1: Miniboy🇨🇱"
+     ],
+     [
+      [
+       "Kuni",
+       "Jaber"
+      ],
+      "Kuni",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Marcos"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Kuni",
+       "compare"
+      ],
+      "Kuni",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Miniboy"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Kuni",
+       "Dios"
+      ],
+      "Kuni",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Kuni",
+    "Campeón",
+    10000
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "compare",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2500
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2500
+   ],
+   [
+    "hoke🇪🇸",
+    "Cuartos",
+    2500
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mosquitrap 🦟",
+    "Octavos",
+    1250
+   ],
+   [
+    "OKAM",
+    "Octavos",
+    1250
+   ],
+   [
+    "Ruvick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 110,
+   "v": 1
+  }
+ },
+ "813": {
+  "dia": "2026-11-30",
+  "escala": "8-15",
+  "fecha": "30/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1577067831386837081"
+  ],
+  "n": 813,
+  "nombre": "(sin titulo)",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "hello kitty",
+       "R-Flow"
+      ],
+      "hello kitty",
+      ""
+     ],
+     [
+      [
+       "MTZ",
+       "K-Oz"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Chop"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Xplicit",
+       "Dios"
+      ],
+      "Xplicit",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MTZ",
+       "hello kitty"
+      ],
+      "MTZ",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Xplicit"
+      ],
+      "LAST",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "MTZ"
+      ],
+      "LAST",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "LAST",
+    "Campeón",
+    7500
+   ],
+   [
+    "MTZ",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Xplicit",
+    "Semifinal",
+    3500
+   ],
+   [
+    "hello kitty",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Chop",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "K-Oz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "R-Flow",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 67,
+   "v": 1
+  }
+ },
+ "814": {
+  "dia": "2026-12-11",
+  "escala": "8-15",
+  "fecha": "11/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1580988491834204273"
+  ],
+  "n": 814,
+  "nombre": "BATALLA 1",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Marcosq14 🇪🇸",
+       "ONZASS"
+      ],
+      "Marcosq14 🇪🇸",
+      ""
+     ],
+     [
+      [
+       "Cast",
+       "Efimero"
+      ],
+      "Cast",
+      ""
+     ],
+     [
+      [
+       "Saz",
+       "Krish"
+      ],
+      "Saz",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Marcos",
+       "Ruvick"
+      ],
+      "Marcos",
+      ""
+     ],
+     [
+      [
+       "Saz",
+       "Cast"
+      ],
+      "Saz",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Saz",
+       "Marcos"
+      ],
+      "Saz",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Saz",
+    "Campeón",
+    7500
+   ],
+   [
+    "Marcos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Cast",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Ruvick",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Efimero",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    2000
+   ],
+   [
+    "ONZASS",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 74,
    "v": 1
   }
  }

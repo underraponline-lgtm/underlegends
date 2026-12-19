@@ -2720,6 +2720,13 @@
    "cuando": "2026-12-19 12:03 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "huzz|FFA|18/12|octavos|sinlimites|six": {
+   "ganador": "sin limites 🇵🇪",
+   "batalla": "HUZZ · FFA · 18/12 · octavos · sin limites 🇵🇪 🆚 six 🇦🇪",
+   "cuando": "2026-12-19 11:57 AM ET",
+   "por": "el organizador, con el botón (<@1071185986366742630>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

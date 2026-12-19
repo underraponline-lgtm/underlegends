@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T16:46:12+00:00",
+ "cuando": "2026-12-19T17:07:48+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9912,6 +9912,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Lizeninn 🇦🇷",
+   "quien": "lizeninn.",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1583889371206000818",
+   "cuando": "2026-12-19T16:50:53"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Shikamaru🇨🇱",
+   "quien": "danger.777",
+   "discord_id": "458419965993680896",
+   "msg_id": "1583889021719814215",
+   "cuando": "2026-12-19T16:49:30"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -45893,24 +45911,6 @@
    "discord_id": "645308964141137952",
    "msg_id": "1569876918352879768",
    "cuando": "2026-11-11T00:50:24"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Lrs🇦🇷",
-   "quien": "lrs0378",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1569867237202862211",
-   "cuando": "2026-11-11T00:11:56"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Soul B 🇨🇱 sup",
-   "quien": "sj.2008_",
-   "discord_id": "645308964141137952",
-   "msg_id": "1569864957443579916",
-   "cuando": "2026-11-11T00:02:52"
   }
  ]
 }
