@@ -6713,13 +6713,16 @@ def final_decidida(ev, sv, fecha):
 def campeon_decidido(ev, sv, fecha):
     """🏆 `{ganador, ronda, batallas, pasaron}` si Dlx eligió el campeón de un «Bracket incompleto» (`campeon` en la
     decisión del evento), o `None`. Lo lee `llaves_a_entrada.con_campeon()`."""
-    c = (_decision_de_evento(ev, sv, fecha) or {}).get('campeon')
+    _dec = _decision_de_evento(ev, sv, fecha) or {}
+    c = _dec.get('campeon')
     if not isinstance(c, dict) or not str(c.get('ganador') or '').strip():
         return None
     return {'ganador': str(c['ganador']).strip(), 'ronda': ronda_canon(c.get('ronda')),
             'batallas': [[str(x) for x in b] for b in c.get('batallas') or [] if isinstance(b, list)],
             'pasaron': [str(x) for x in c.get('pasaron') or []], 'promedio': bool(c.get('promedio')),
-            'sin_final': bool(c.get('sin_final'))}
+            'sin_final': bool(c.get('sin_final')),
+            # 🤖 lo contestó el ciclo solo (R24, R26) y no una persona: si la llave hoy dice el campeón, manda la llave
+            **({'solo': True} if str(_dec.get('por') or '').startswith('el ciclo') else {})}
 
 
 def integrantes_equipo(ev, sv, fecha, equipo):

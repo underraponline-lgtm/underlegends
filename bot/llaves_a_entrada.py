@@ -3772,6 +3772,11 @@ def sin_campeon_contestado(limpias, cd):
     import decidir as DEC
     if not cd or not cd.get('promedio') or cd.get('ganador') != DEC.CAMPEON_PROMEDIO:
         return limpias, None
+    # 🤖 el «sin campeón» que puso el ciclo a los 28 días (R24) es «nadie lo dijo»; si la llave lo dice, ya no es cierto. Las
+    # #732, #745 y #801 (WOF) decían «Ganador PANCHOK 🏆» y «Primero: 1200» desde el principio, y el lector no lo sabía leer
+    # (19/12/2026). El de una persona sigue mandando
+    if cd.get('solo'):
+        return limpias, None
     k = DEC.clave_lado
     quiero = [{k(x) for x in lados} for lados in cd.get('batallas') or []]
     fin = [i for i, f in enumerate(limpias)
@@ -8123,6 +8128,7 @@ def _self_check():
           and sin_campeon_contestado([f617[0], dict(f617[1], ladoB='MCO 🇦🇷')], cd617) == (
               [f617[0], dict(f617[1], ladoB='MCO 🇦🇷')], None)
           and sin_campeon_contestado(f617, dict(cd617, ganador='MILO 🇲🇽', promedio=False)) == (f617, None)
+          and sin_campeon_contestado(f617, dict(cd617, solo=True)) == (f617, None)
           and sin_campeon_contestado(f617, None) == (f617, None))(
              {'ganador': '(sin campeón)', 'promedio': True, 'ronda': 'final', 'batallas': [['Panchok 🇨🇱', 'MILO 🇲🇽']],
               'pasaron': []},
