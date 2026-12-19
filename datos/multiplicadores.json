@@ -2474,15 +2474,15 @@
      "CH": 4,
      "FFA": 4,
      "FRZ": 2,
-     "WOF": 4,
+     "WOF": 5,
      "DW": 1,
-     "ACAD": 1
+     "ACAD": 3
     },
     "gente": {
      "DW": 16,
      "LKR": 12,
-     "WOF": 7,
-     "ACAD": 7,
+     "WOF": 13,
+     "ACAD": 19,
      "UFLUC": 28,
      "FRZ": 20,
      "FFA": 31,
@@ -2491,7 +2491,7 @@
     "gana": "WOF"
    },
    "meta_va": {
-    "ACAD": 7,
+    "ACAD": 19,
     "CEU": 0,
     "CH": 22,
     "CHZ": 0,
@@ -2510,7 +2510,7 @@
     "SR": 0,
     "UFLUC": 28,
     "URBF": 0,
-    "WOF": 7
+    "WOF": 13
    }
   }
  ]

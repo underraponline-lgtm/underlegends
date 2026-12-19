@@ -1,224 +1,264 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-19 2:37 PM ET",
+ "cuando": "2026-12-19 3:38 PM ET",
  "listas": {
-  "0be16e973e": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 2 batallas. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "098e517872": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento · se anotó a ese evento y no aparece en la llave",
+   "r": "Es Soulb (en este evento)",
+   "regla": "R37"
   },
-  "1fa91b5468": {
-   "porque": "es del 24/09, no suma puntos y en 86 días nadie dijo que cuente",
-   "r": "Ya no hace falta",
-   "regla": "R32"
+  "0ab085e342": {
+   "porque": "esa cuenta no compitió en la T1 y nadie de la Lista se llama parecido: no hay puntos ni fila en juego",
+   "r": "Ya está resuelto",
+   "regla": "R34"
   },
-  "29d632488c": {
-   "porque": "su mensaje de hoy dice campeón «makmah» y subcampeón «Wachin»",
-   "r": "Ganó makmah 🇻🇪",
-   "regla": "R27"
+  "2882178d00": {
+   "porque": "esa cuenta no compitió en la T1 y nadie de la Lista se llama parecido: no hay puntos ni fila en juego",
+   "r": "Ya está resuelto",
+   "regla": "R34"
   },
-  "2bfb88058d": {
-   "porque": "es la misma llave que la #668 «RED BULL REGIONAL», que ya cuenta",
-   "r": "Ya no hace falta",
-   "regla": "R29"
+  "299d6e466c": {
+   "porque": "esa cuenta no compitió en la T1 y nadie de la Lista se llama parecido: no hay puntos ni fila en juego",
+   "r": "Ya está resuelto",
+   "regla": "R34"
   },
-  "30a8f54437": {
-   "porque": "es del 24/10, no suma puntos y en 56 días nadie dijo que cuente",
-   "r": "Ya no hace falta",
-   "regla": "R32"
+  "3766475824": {
+   "alta": {
+    "cc": "",
+    "id": "1154227385059774497",
+    "n": "The Rando"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
+   "r": "Entra a la Lista como «The Rando»",
+   "regla": "R39"
   },
-  "33c6f9b691": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "383434e076": {
+   "porque": "esa cuenta no compitió en la T1 y Mito ya tiene su cuenta: no hay puntos ni fila en juego",
+   "r": "Ya está resuelto",
+   "regla": "R34"
   },
-  "34e303ae20": {
-   "porque": "el mismo mensaje hoy se titula «Darnbless vVSEfimero», y ésa es la pregunta que queda",
-   "r": "Ya no hace falta",
-   "regla": "R28"
-  },
-  "3be584ea1c": {
-   "porque": "es del 14/11, no suma puntos y en 35 días nadie dijo que cuente",
-   "r": "Ya no hace falta",
-   "regla": "R32"
-  },
-  "4002f07770": {
-   "porque": "su mensaje de hoy dice campeón «Eclipse» y subcampeón «Chuwin»",
-   "r": "Ganó Eclipse🇨🇱",
-   "regla": "R27"
-  },
-  "4fdc69972c": {
-   "porque": "esa cuenta ya está en la Lista como «NC», y la otra ya no es de nadie",
+  "4dc79e3e39": {
+   "porque": "esa cuenta ya es de Mony",
    "r": "Ya no hace falta",
    "regla": "R35"
   },
-  "5d950c498e": {
-   "porque": "su mensaje de hoy dice campeón «1200» y subcampeón «mi lidel»",
-   "r": "Ganó 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
-   "regla": "R27"
+  "533ca49417": {
+   "porque": "esa cuenta no compitió en la T1 y nadie de la Lista se llama parecido: no hay puntos ni fila en juego",
+   "r": "Ya está resuelto",
+   "regla": "R34"
   },
-  "6724cc1496": {
-   "porque": "su mensaje de hoy dice campeón «NUMBER + ZAFEYN» y subcampeón «THAKEDAA + MCO»",
-   "r": "Ganó NUMBER + ZAFEYN",
-   "regla": "R27"
+  "66693dc199": {
+   "porque": "en la llave del #582 «Btrx» (BTRX) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
+   "r": "Es BTRX (en este evento)",
+   "regla": "R36"
   },
-  "6b7b8997f0": {
-   "porque": "su mensaje de hoy dice campeón «player» y subcampeón «Majiztral»",
-   "r": "Ganó player🇻🇪",
-   "regla": "R27"
+  "6bd7173f85": {
+   "porque": "en la llave del #593 «tomyhilfiger1312» (crakero) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
+   "r": "Es crakero (en este evento)",
+   "regla": "R36"
   },
-  "6c6054969b": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 3 batallas. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "6f683a51a5": {
+   "alta": {
+    "cc": "",
+    "id": "1401684025063772413",
+    "n": "Kore"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así (Korey tiene otra cuenta)",
+   "r": "Entra a la Lista como «Kore»",
+   "regla": "R39"
   },
-  "78988fa15b": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 2 batallas. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "6fe38e08d3": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · en Discord se llama parecido · un nombre está dentro del otro (50 %) · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Xclusivo (en este evento)",
+   "regla": "R37"
   },
-  "7d098e4d25": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "71fd342f05": {
+   "porque": "el modelo da 98 de 100: se anotó sola con ese nombre · en Discord se llama parecido · se escribe parecido a su nombre de la Lista (90 %) · un nombre está dentro del otro (82 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es DarnBless (en este evento)",
+   "regla": "R38"
   },
-  "a27377abbd": {
-   "porque": "es del 21/11, no suma puntos y en 28 días nadie dijo que cuente",
-   "r": "Ya no hace falta",
-   "regla": "R32"
+  "7340121e32": {
+   "alta": {
+    "cc": "",
+    "id": "952073467128328192",
+    "n": "eddie"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
+   "r": "Entra a la Lista como «eddie»",
+   "regla": "R39"
   },
-  "a63f3027f3": {
-   "porque": "esa cuenta ya está en la Lista como «Mc Glock», y la otra ya no es de nadie",
-   "r": "Ya no hace falta",
-   "regla": "R35"
+  "73eecfd89a": {
+   "alta": {
+    "cc": "",
+    "id": "1576681195729592392",
+    "n": "Gerson"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así (Gero tiene otra cuenta)",
+   "r": "Entra a la Lista como «Gerson»",
+   "regla": "R39"
   },
-  "acbf46eb52": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabó una batalla. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "75af6bdf0c": {
+   "alta": {
+    "cc": "",
+    "id": "1389295566730690725",
+    "n": "dulux"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así (Delux tiene otra cuenta)",
+   "r": "Entra a la Lista como «dulux»",
+   "regla": "R39"
   },
-  "ae89577c2a": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 4 batallas. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "871c0d3d01": {
+   "porque": "esa cuenta no compitió en la T1 y nadie de la Lista se llama parecido: no hay puntos ni fila en juego",
+   "r": "Ya está resuelto",
+   "regla": "R34"
   },
-  "b0c38684ea": {
-   "porque": "es del 14/11, no suma puntos y en 35 días nadie dijo que cuente",
-   "r": "Ya no hace falta",
-   "regla": "R32"
+  "90bceb8630": {
+   "alta": {
+    "cc": "",
+    "id": "1479523256699457586",
+    "n": "MAXIE"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
+   "r": "Entra a la Lista como «MAXIE»",
+   "regla": "R39"
   },
-  "b79e8c25d4": {
-   "porque": "se llama «TORNEO DE PRUEBA»",
-   "r": "No cuenta",
-   "regla": "R31"
+  "9909450d77": {
+   "alta": {
+    "cc": "",
+    "id": "1429757159947636799",
+    "n": "Dbeze"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
+   "r": "Entra a la Lista como «Dbeze»",
+   "regla": "R39"
   },
-  "b7e5cb57f3": {
-   "porque": "se llama «TORNEO DE PRUEBA»",
-   "r": "No cuenta",
-   "regla": "R31"
+  "9ea6d98efb": {
+   "porque": "en la llave del #511 «Fix 17» (Fix 17) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
+   "r": "Es Fix 17 (en este evento)",
+   "regla": "R36"
   },
-  "b8a91137e6": {
-   "porque": "la final ya se jugó sin ninguno de los dos (Mau KC, Gutan vs Bloody, Volk): los dos cobran la semifinal, el promedio de 3.º y 4.º",
-   "r": "Nadie siguió (cobran la ronda)",
-   "regla": "R33"
+  "9f599798de": {
+   "alta": {
+    "cc": "",
+    "id": "752954256121659463",
+    "n": "ItsLuis"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
+   "r": "Entra a la Lista como «ItsLuis»",
+   "regla": "R39"
   },
-  "bf4c00eb77": {
-   "porque": "su mensaje de hoy dice campeón «OG» y subcampeón «Panchok»",
-   "r": "Ganó OG🇻🇪",
-   "regla": "R27"
+  "a340c4a8a8": {
+   "alta": {
+    "cc": "",
+    "id": "1257888611064483946",
+    "n": "ZeltraX"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
+   "r": "Entra a la Lista como «ZeltraX»",
+   "regla": "R39"
   },
-  "c32c1992b9": {
-   "porque": "la cuenta de la Lista sigue en DRA, FFA y DDF y es Miembro de DRA; la otra no se anotó nunca a un evento: la Lista queda como está",
-   "r": "Ya no hace falta",
-   "regla": "R35"
+  "aa5e939dfd": {
+   "alta": {
+    "cc": "",
+    "id": "1576012589899448492",
+    "n": "Yiyo"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así (Yio tiene otra cuenta)",
+   "r": "Entra a la Lista como «Yiyo»",
+   "regla": "R39"
   },
-  "c7c1a8097e": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 5 batallas. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "ae93e42867": {
+   "porque": "esa cuenta no compitió en la T1 y Sara ya tiene su cuenta: no hay puntos ni fila en juego",
+   "r": "Ya está resuelto",
+   "regla": "R34"
   },
-  "d029cc638d": {
-   "porque": "es del 14/11, no suma puntos y en 35 días nadie dijo que cuente",
-   "r": "Ya no hace falta",
-   "regla": "R32"
+  "ae9f140061": {
+   "alta": {
+    "cc": "",
+    "id": "1400598732399055009",
+    "n": "Johant"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así (John tiene otra cuenta)",
+   "r": "Entra a la Lista como «Johant»",
+   "regla": "R39"
   },
-  "d43672a96f": {
-   "porque": "es la misma llave que la #793 «El inicio del fin», que ya cuenta",
-   "r": "Ya no hace falta",
-   "regla": "R29"
+  "aedb7f023e": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Vilca (en este evento)",
+   "regla": "R37"
   },
-  "ddc60594f6": {
-   "porque": "esa cuenta ya está en la Lista como «LRS», y la otra ya no es de nadie",
-   "r": "Ya no hace falta",
-   "regla": "R35"
+  "affe692f7b": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Zignos (en este evento)",
+   "regla": "R37"
   },
-  "ddf5948c4f": {
-   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabó una batalla. Vuelve a leerse como cualquiera",
-   "r": "Ya no hace falta",
-   "regla": "R30",
-   "releer": true
+  "b06a3aa76d": {
+   "alta": {
+    "cc": "",
+    "id": "765105309941235743",
+    "n": "F.R JR"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
+   "r": "Entra a la Lista como «F.R JR»",
+   "regla": "R39"
   },
-  "dee9792618": {
-   "porque": "es del 08/10, no suma puntos y en 72 días nadie dijo que cuente",
-   "r": "Ya no hace falta",
-   "regla": "R32"
+  "c60a8766f9": {
+   "alta": {
+    "cc": "",
+    "id": "1481732830752149796",
+    "n": "Banda ky"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
+   "r": "Entra a la Lista como «Banda ky»",
+   "regla": "R39"
   },
-  "e369e9e50b": {
-   "porque": "el mismo mensaje hoy se titula «𓆩⚡𓆪 HUEVOVERSE YUPILAND 3», y ésa es la pregunta que queda",
-   "r": "Ya no hace falta",
-   "regla": "R28"
+  "c9480479c0": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · en Discord se llama parecido · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Verc (en este evento)",
+   "regla": "R37"
   },
-  "ec15410a89": {
-   "porque": "el mismo mensaje hoy se titula «Darnbless vVSEfimero», y ésa es la pregunta que queda",
-   "r": "Ya no hace falta",
-   "regla": "R28"
+  "cc1cb518de": {
+   "porque": "en la llave del #616 «BASTY» (BastyRetro) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
+   "r": "Es BastyRetro (en este evento)",
+   "regla": "R36"
   },
-  "ec5e98a9ca": {
-   "porque": "es la misma llave que la #690 «DESGRACIAS EN TOKYO VOL 35 1vs1», que ya cuenta",
-   "r": "Ya no hace falta",
-   "regla": "R29"
+  "d0fc706dbb": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento · se anotó a ese evento y no aparece en la llave",
+   "r": "Es Soulb (en este evento)",
+   "regla": "R37"
   },
-  "fc98452010": {
-   "porque": "su mensaje de hoy dice campeón «player» y subcampeón «ojos»",
-   "r": "Ganó player🇻🇪",
-   "regla": "R27"
+  "d5be527d26": {
+   "alta": {
+    "cc": "",
+    "id": "1583202685505765450",
+    "n": "GIANNN"
+   },
+   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así (Gian tiene otra cuenta)",
+   "r": "Entra a la Lista como «GIANNN»",
+   "regla": "R39"
+  },
+  "e9d1afe75f": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es crakero (en este evento)",
+   "regla": "R37"
+  },
+  "ea4ab78e3f": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Vilca (en este evento)",
+   "regla": "R37"
+  },
+  "f2be05b661": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Vilca (en este evento)",
+   "regla": "R37"
   }
  },
  "podios": {
-  "1552719256368578631": {
-   "a": "4f7ee0154e897daf",
-   "c": "TROT🇪🇸",
-   "s": "MARCOS🇪🇸",
-   "t": "2026-09-24T17:34:30.509000+00:00",
-   "v": 1797709027
-  },
-  "1557850768034504800": {
-   "a": "656c27885fd775f7",
-   "c": "",
-   "s": "",
-   "t": "2026-10-08T20:22:46.567000+00:00",
-   "v": 1797709027
-  },
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
    "c": "panchok",
    "s": "7",
    "t": "2026-10-12T18:35:24.431000+00:00",
-   "v": 1797709027
-  },
-  "1563583432704135249": {
-   "a": "adcec46a2f0dc3b1",
-   "c": "",
-   "s": "",
-   "t": "2026-10-24T17:18:41.809000+00:00",
    "v": 1797709027
   },
   "1564313316548018248": {
@@ -228,24 +268,6 @@
    "t": "2026-10-26T18:09:17.771000+00:00",
    "v": 1797709027
   },
-  "1571214218252787713": {
-   "borrada": true,
-   "v": 1797709027
-  },
-  "1571284235946295298": {
-   "a": "510af39b195956df",
-   "c": "WALKER🇨🇴",
-   "s": "MAKMA🇻🇪",
-   "t": "2026-11-14T23:23:48.096000+00:00",
-   "v": 1797709027
-  },
-  "1571319813609889965": {
-   "a": "510af39b195956df",
-   "c": "ECLIPSE🇨🇱",
-   "s": "MCNADIE🇦🇷",
-   "t": "2026-11-15T02:50:10.040000+00:00",
-   "v": 1797709027
-  },
   "1572680346724728954": {
    "a": "7892a5096ad53423",
    "c": "1200",
@@ -253,32 +275,11 @@
    "t": "2026-11-18T18:30:13.647000+00:00",
    "v": 1797709027
   },
-  "1573779040769286167": {
-   "a": "3d6b10b73f1c893f",
-   "c": "",
-   "s": "",
-   "t": "2026-11-21T19:16:02.720000+00:00",
-   "v": 1797709027
-  },
-  "1574062839210184725": {
-   "a": "d637fa8d09166f5f",
-   "c": "Majiztral 🇨🇴 <@1492228152691396720>",
-   "s": "MC Arepa 🇻🇪 <@1489469731168845894>",
-   "t": "2026-11-22T14:03:45.541000+00:00",
-   "v": 1797709027
-  },
   "1574194714201292932": {
    "a": "211322958af20ae2",
    "c": "",
    "s": "",
    "t": "2026-11-22T23:56:37.172000+00:00",
-   "v": 1797709027
-  },
-  "1574890799378735117": {
-   "a": "211322958af20ae2",
-   "c": "SNOW",
-   "s": "NAGARJUNA",
-   "t": "2026-11-24T22:35:19.497000+00:00",
    "v": 1797709027
   },
   "1575275903108251752": {
@@ -304,27 +305,6 @@
    "c": "",
    "s": "",
    "t": "2026-11-27T19:17:21.579000+00:00",
-   "v": 1797709027
-  },
-  "1576372495840182325": {
-   "a": "4cb1414190be1ac9",
-   "c": "Makmah🇻🇪",
-   "s": "Wachin🇦🇷",
-   "t": "2026-11-28T23:45:38.421000+00:00",
-   "v": 1797709027
-  },
-  "1576375186025095169": {
-   "a": "",
-   "c": "",
-   "s": "",
-   "t": "2026-11-29T03:25:57.917000+00:00",
-   "v": 1797709027
-  },
-  "1576715443341885672": {
-   "a": "",
-   "c": "Makma 🇺🇾",
-   "s": "Six 🇲🇽",
-   "t": "2026-11-29T21:55:08.598000+00:00",
    "v": 1797709027
   },
   "1577376016156860582": {
@@ -432,20 +412,6 @@
    "t": "2026-12-11T20:53:13.701000+00:00",
    "v": 1797709027
   },
-  "1582141084124061829": {
-   "a": "7a21896cbf13d798",
-   "c": "8 ball pool",
-   "s": "",
-   "t": "2026-12-14T22:12:18.544000+00:00",
-   "v": 1797709027
-  },
-  "1582171070297800786": {
-   "a": "9dbbad01fab207c3",
-   "c": "",
-   "s": "",
-   "t": "2026-12-14T23:02:58.476000+00:00",
-   "v": 1797709027
-  },
   "1582831410949922858": {
    "a": "d7f9df6c0dfb479b",
    "c": "PLAYER 🇻🇪",
@@ -474,13 +440,6 @@
    "t": "2026-12-17T03:17:24.332000+00:00",
    "v": 1797709027
   },
-  "1583194540460744735": {
-   "a": "d7f9df6c0dfb479b",
-   "c": "OG 🇻🇪",
-   "s": "Panchok 🇨🇱",
-   "t": "2026-12-17T20:30:11.720000+00:00",
-   "v": 1797709027
-  },
   "1583214791063900303": {
    "a": "0faba44ad20b1e9d",
    "c": "ojitos canabicos",
@@ -493,13 +452,6 @@
    "c": "",
    "s": "",
    "t": "2026-12-18T19:40:02.327000+00:00",
-   "v": 1797709027
-  },
-  "1583601501958312028": {
-   "a": "7a21896cbf13d798",
-   "c": "🇨🇳 Monet",
-   "s": "Fin",
-   "t": "2026-12-18T22:38:14.393000+00:00",
    "v": 1797709027
   }
  },
@@ -604,41 +556,309 @@
   }
  },
  "sugiere": {
+  "0ab2c9d641": {
+   "porque": "la cuenta de Six se anotó sola como «3279» en 2 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
+  },
+  "0b8b03ee75": {
+   "porque": "el modelo da 82 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Calíz"
+  },
+  "0db2edb5c3": {
+   "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Six"
+  },
+  "0e87a17e6b": {
+   "porque": "el modelo da 67 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (71 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Number VE"
+  },
+  "1534bbbcd0": {
+   "porque": "el modelo da 97 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (83 %) · un nombre está dentro del otro (71 %) · su cuenta está en el servidor del evento · la llave lo menciona o lo hizo pasar de ronda con ese nombre · ya está en esa llave con su nombre (no la contesté sola: ya compitió en el #702 con su nombre)",
+   "r": "Es LowenSR"
+  },
   "1a3a52241b": {
    "porque": "su mensaje de hoy dice campeón «Panchok», pero la final no se leyó bien: mira la llave",
    "r": "Ganó Panchok 🇨🇱"
+  },
+  "1e36c7bab7": {
+   "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Gocho"
+  },
+  "1eed3bdb4e": {
+   "porque": "el modelo da 63 de 100: en Discord se llama parecido · un nombre está dentro del otro (40 %) · su cuenta está en el servidor del evento · la llave lo menciona o lo hizo pasar de ronda con ese nombre · ya está en esa llave con su nombre",
+   "r": "Es Elinge_TIMP"
+  },
+  "22cddca88c": {
+   "porque": "el modelo da 93 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (91 %) · un nombre está dentro del otro (83 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Cardan"
+  },
+  "22ff28e3c6": {
+   "porque": "el modelo da 53 de 100: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Mosquitrap 🦟"
+  },
+  "23d9d4e7f4": {
+   "porque": "el modelo da 63 de 100: se escribe parecido a su nombre de la Lista (86 %) · un nombre está dentro del otro (75 %) · su cuenta está en el servidor del evento",
+   "r": "Es Kun Z"
+  },
+  "2add2d5e9f": {
+   "porque": "el modelo da 69 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · su cuenta está en el servidor del evento",
+   "r": "Es Bohemico"
+  },
+  "321a44bcab": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Vilca"
+  },
+  "34d7e3c000": {
+   "porque": "el modelo da 58 de 100: se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento · la llave lo menciona o lo hizo pasar de ronda con ese nombre · ya está en esa llave con su nombre",
+   "r": "Es Yukan"
+  },
+  "41e048fcb3": {
+   "porque": "el modelo da 94 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (89 %) · su cuenta está en el servidor del evento · la llave lo menciona o lo hizo pasar de ronda con ese nombre · ya está en esa llave con su nombre",
+   "r": "Es Chase"
+  },
+  "4270be5e8d": {
+   "porque": "el modelo da 58 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Scot"
+  },
+  "42c3ff47c4": {
+   "porque": "el modelo da 79 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (86 %) · un nombre está dentro del otro (75 %) · su cuenta está en el servidor del evento",
+   "r": "Es Fin"
+  },
+  "42c5e473f7": {
+   "porque": "el modelo da 86 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (71 %) · un nombre está dentro del otro (55 %) · su cuenta está en el servidor del evento",
+   "r": "Es Motera"
+  },
+  "44c34a3cfa": {
+   "porque": "el modelo da 70 de 100: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Calíz"
+  },
+  "4806c5287b": {
+   "porque": "el modelo da 70 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · se escribe parecido a su nombre de la Lista (74 %) · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Number VE"
+  },
+  "4c6fd15946": {
+   "porque": "el modelo da 82 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (94 %) · un nombre está dentro del otro (89 %) · su cuenta está en el servidor del evento",
+   "r": "Es Afinnpapa"
   },
   "4d4c656924": {
    "porque": "su mensaje de hoy dice campeón «MR STILL» y subcampeón «Dynoco», pero la final no se leyó bien: mira la llave",
    "r": "Ganó MR STILL"
   },
-  "66693dc199": {
-   "porque": "en la llave del #582 «Btrx» (BTRX) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
+  "4e9c0a9981": {
+   "porque": "el modelo da 86 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Soulb"
+  },
+  "50f5bdeb07": {
+   "porque": "el modelo da 94 de 100: es la única cuenta del servidor que se llama así en Discord · una cuenta suya se llama así en Discord · se escribe parecido a su nombre de la Lista (83 %) · un nombre está dentro del otro (71 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es ForceGP"
+  },
+  "57d1033ef3": {
+   "porque": "el modelo da 85 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es MaYeuTyK"
+  },
+  "5c3a29599d": {
+   "porque": "la cuenta de Geoka se anotó sola como «Lautaro la sinceridad» en 2 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
+  },
+  "5d9bf658c8": {
+   "porque": "el modelo da 54 de 100: se escribe parecido a su nombre de la Lista (86 %) · un nombre está dentro del otro (75 %) · su cuenta está en el servidor del evento",
+   "r": "Es Fin"
+  },
+  "62329e4958": {
+   "porque": "el modelo da 86 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · un nombre está dentro del otro (88 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Dominick"
+  },
+  "62e2586b0e": {
+   "porque": "el modelo da 68 de 100: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Under"
+  },
+  "68b2203831": {
+   "porque": "el modelo da 60 de 100: se escribe parecido a su nombre de la Lista (73 %) · su cuenta está en el servidor del evento",
    "r": "Es BTRX"
   },
-  "6bd7173f85": {
-   "porque": "en la llave del #593 «tomyhilfiger1312» (crakero) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
-   "r": "Es crakero"
+  "6accc0c138": {
+   "porque": "la cuenta de ReyexXMC se anotó sola como «Reyes» en 2 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
   },
-  "6e9d1cbe91": {
-   "porque": "su mensaje de hoy dice campeón «Last» y subcampeón «Dios», pero la final no se leyó bien: mira la llave",
-   "r": "Ganó Last🇺🇾"
+  "74c5439b36": {
+   "porque": "el modelo da 74 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento",
+   "r": "Es TøKīØ🦠🧠"
   },
-  "8b3bd3913b": {
-   "porque": "su mensaje de hoy dice campeón «1200» y subcampeón «Lord», pero la final no se leyó bien: mira la llave",
-   "r": "Ganó 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪"
+  "79014d2886": {
+   "porque": "la cuenta de Provenza se anotó sola como «xx» en 2 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
   },
-  "9ea6d98efb": {
-   "porque": "lo cree la IA por esto: En la llave, «Fix 17» pasa de ronda y en la siguiente aparece con este nombre. No la contestó sola porque no citó dos pruebas distintas que la sostengan",
-   "r": "Es Fix 17"
+  "7cd9304534": {
+   "porque": "el modelo da 85 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (73 %) · un nombre está dentro del otro (57 %) · su cuenta está en el servidor del evento",
+   "r": "Es Dominick"
   },
-  "cc1cb518de": {
-   "porque": "en la llave del #616 «BASTY» (BastyRetro) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
-   "r": "Es BastyRetro"
+  "7ff18dcab7": {
+   "porque": "el modelo da 78 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es S1lence"
+  },
+  "84fcd1de52": {
+   "porque": "el modelo da 63 de 100: se anotó sola con ese nombre · en Discord se llama parecido · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Mito"
+  },
+  "879875efcf": {
+   "porque": "el modelo da 89 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (82 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Lambroggini"
+  },
+  "89f2ccac94": {
+   "porque": "la cuenta de Koppakidd se anotó sola como «Pacheco» en 3 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
+  },
+  "8a8a34915e": {
+   "porque": "la cuenta de Colo el rojito se anotó sola como «Colo» en 2 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
+  },
+  "8cae724035": {
+   "porque": "el modelo da 72 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · su cuenta está en el servidor del evento",
+   "r": "Es Drexx"
+  },
+  "97d7c134a2": {
+   "porque": "el modelo da 74 de 100: se escribe parecido a su nombre de la Lista (83 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Deikka"
+  },
+  "9918570c1a": {
+   "porque": "la cuenta de Verc se anotó sola como «Leopold sedar» en 4 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
+  },
+  "9a0709961f": {
+   "porque": "el modelo da 58 de 100: se escribe parecido a su nombre de la Lista (77 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Garxzii"
+  },
+  "a00886f39c": {
+   "porque": "el modelo da 66 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (71 %) · un nombre está dentro del otro (56 %) · su cuenta está en el servidor del evento",
+   "r": "Es Afinnpapa"
+  },
+  "a02ce0a512": {
+   "porque": "el modelo da 65 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · un nombre está dentro del otro (88 %) · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Dominick"
+  },
+  "a5892d25e7": {
+   "porque": "el modelo da 66 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (73 %) · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Rodas"
+  },
+  "a5d4a803d3": {
+   "porque": "el modelo da 66 de 100: se escribe parecido a su nombre de la Lista (86 %) · su cuenta está en el servidor del evento · la llave lo menciona o lo hizo pasar de ronda con ese nombre · ya está en esa llave con su nombre",
+   "r": "Es Lvel"
+  },
+  "aa10b82bd7": {
+   "porque": "el modelo da 53 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (89 %) · su cuenta está en el servidor del evento · se anotó a ese evento y no aparece en la llave",
+   "r": "Es leteletras"
+  },
+  "aa4108de0a": {
+   "porque": "el modelo da 62 de 100: en Discord se llama parecido · un nombre está dentro del otro (40 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es LEITAN"
+  },
+  "aa77c98268": {
+   "porque": "el modelo da 80 de 100: se anotó sola con ese nombre · en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · un nombre está dentro del otro (67 %) · su cuenta está en el servidor del evento · se anotó a ese evento y no aparece en la llave",
+   "r": "Es CrisZJ"
+  },
+  "aadfb25d98": {
+   "porque": "el modelo da 52 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Mau KC"
+  },
+  "ac1938d592": {
+   "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Number VE"
+  },
+  "b107b384dc": {
+   "porque": "el modelo da 62 de 100: en Discord se llama parecido · un nombre está dentro del otro (33 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Teito"
+  },
+  "b690495546": {
+   "porque": "el modelo da 72 de 100: se escribe parecido a su nombre de la Lista (96 %) · su cuenta está en el servidor del evento",
+   "r": "Es Joven shenlong"
+  },
+  "b7cd3f3394": {
+   "porque": "el modelo da 85 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (86 %) · su cuenta está en el servidor del evento",
+   "r": "Es Tmax Turbo [PN]"
+  },
+  "bd43c61eed": {
+   "porque": "el modelo da 54 de 100: se escribe parecido a su nombre de la Lista (91 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Deikka"
+  },
+  "c9b997c592": {
+   "porque": "la cuenta de Soulb se anotó sola como «Cazafla anti cazanova» en 4 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
+  },
+  "ca8d7f15ed": {
+   "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento · se anotó a ese evento y no aparece en la llave",
+   "r": "Es Provenza"
+  },
+  "cb6d9f1065": {
+   "porque": "el modelo da 56 de 100: se escribe parecido a su nombre de la Lista (75 %) · su cuenta está en el servidor del evento",
+   "r": "Es kaotiko 92"
+  },
+  "cf22785a94": {
+   "porque": "el modelo da 84 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (95 %) · su cuenta está en el servidor del evento",
+   "r": "Es Aritmetico"
+  },
+  "cfafc4784d": {
+   "porque": "la cuenta de Xclusivo se anotó sola como «xclu» en 3 eventos y nunca coincidieron en una ronda",
+   "r": "Es la misma persona"
+  },
+  "d4964b7328": {
+   "porque": "el modelo da 70 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (89 %) · su cuenta está en el servidor del evento",
+   "r": "Es Afinnpapa"
+  },
+  "d55ba8b121": {
+   "porque": "el modelo da 54 de 100: se escribe parecido a su nombre de la Lista (91 %) · un nombre está dentro del otro (83 %)",
+   "r": "Es Kixxzy"
+  },
+  "deb68a531b": {
+   "porque": "el modelo da 86 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (80 %) · un nombre está dentro del otro (67 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es pibe"
   },
   "dff0685017": {
    "porque": "su mensaje de hoy dice campeón «motera + medster», pero la final no se leyó bien: mira la llave",
    "r": "Ganó motera🇪🇸  + medster🇪🇸"
+  },
+  "e231476c4a": {
+   "porque": "el modelo da 65 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (83 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Chxrzy"
+  },
+  "e4030d0fe5": {
+   "porque": "el modelo da 71 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (92 %) · un nombre está dentro del otro (86 %) · su cuenta está en el servidor del evento",
+   "r": "Es alejozz"
+  },
+  "e5224cbf3f": {
+   "porque": "el modelo da 70 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (83 %) · su cuenta está en el servidor del evento",
+   "r": "Es Campoy"
+  },
+  "ea8bbced06": {
+   "porque": "el modelo da 93 de 100: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · se escribe parecido a su nombre de la Lista (80 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Krish"
+  },
+  "eb86e1afcd": {
+   "porque": "el modelo da 71 de 100: en Discord se llama parecido · un nombre está dentro del otro (20 %) · la bandera coincide con su país · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
+   "r": "Es Dynx"
+  },
+  "ec9d2829f9": {
+   "porque": "el modelo da 81 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (83 %) · un nombre está dentro del otro (71 %) · su cuenta está en el servidor del evento",
+   "r": "Es MAGMA"
+  },
+  "ef4a8d80a0": {
+   "porque": "el modelo da 70 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (73 %) · un nombre está dentro del otro (57 %) · su cuenta está en el servidor del evento",
+   "r": "Es DarkoMC"
+  },
+  "f58add9e95": {
+   "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Geoka"
+  },
+  "f98a13ebc5": {
+   "porque": "el modelo da 56 de 100: se escribe parecido a su nombre de la Lista (77 %) · un nombre está dentro del otro (62 %)",
+   "r": "Es Lil Viper"
+  },
+  "fc81296a08": {
+   "porque": "el modelo da 67 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · un nombre está dentro del otro (88 %) · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Abraham"
+  },
+  "fe475952e4": {
+   "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Shadow"
   }
  },
  "uso": {
