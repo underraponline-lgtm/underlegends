@@ -1,0 +1,6878 @@
+{
+ "llaves": {
+  "1575330432516624515": {
+   "b": [
+    {
+     "c": "cuartos-tmax-turbo-pn-vs-gus",
+     "g": null,
+     "k": "45745872914",
+     "l": [
+      "Tmax Turbo [PN]",
+      "Gus"
+     ],
+     "r": "Cuartos",
+     "s": 177,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mats-vs-tmax-turbo-pn",
+     "g": null,
+     "k": "45745872914",
+     "l": [
+      "mats",
+      "Tmax Turbo [PN]"
+     ],
+     "r": "Semifinales",
+     "s": 77,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1575337444847652926": {
+   "b": [
+    {
+     "c": "semifinales-mats-vs-tmax-turbo-pn",
+     "g": null,
+     "k": "45765074960",
+     "l": [
+      "mats",
+      "Tmax Turbo [PN]"
+     ],
+     "r": "Semifinales",
+     "s": 175,
+     "voz": []
+    },
+    {
+     "c": "final-masino-vs-mats",
+     "g": null,
+     "k": "45765074960",
+     "l": [
+      "Masino",
+      "mats"
+     ],
+     "r": "Final",
+     "s": 340,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1575355385399873650": {
+   "b": [
+    {
+     "c": "semifinales-drex-vs-monet",
+     "g": null,
+     "k": "45768715525",
+     "l": [
+      "Drex",
+      "Monet"
+     ],
+     "r": "Semifinales",
+     "s": 150,
+     "voz": []
+    },
+    {
+     "c": "semifinales-raxo-vs-dios",
+     "g": null,
+     "k": "45768715525",
+     "l": [
+      "Raxo",
+      "Dios"
+     ],
+     "r": "Semifinales",
+     "s": 400,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1575604793529999501": {
+   "b": [
+    {
+     "c": "semifinales-eclipsito-vs-1200",
+     "g": null,
+     "k": "45938397162",
+     "l": [
+      "Eclipsito",
+      "1200"
+     ],
+     "r": "Semifinales",
+     "s": 250,
+     "voz": []
+    },
+    {
+     "c": "final-eclipsito-vs-chuwin",
+     "g": null,
+     "k": "45938397162",
+     "l": [
+      "Eclipsito",
+      "Chuwin"
+     ],
+     "r": "Final",
+     "s": 215,
+     "voz": []
+    }
+   ],
+   "sv": "ACAD"
+  },
+  "1575684236332113961": {
+   "b": [
+    {
+     "c": "semifinales-sakro-vs-xlcusivo",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Sakro",
+      "XLCUSIVO"
+     ],
+     "r": "Semifinales",
+     "s": 100,
+     "voz": []
+    },
+    {
+     "c": "final-sakro-vs-sosa",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Sakro",
+      "Sosa"
+     ],
+     "r": "Final",
+     "s": 550,
+     "voz": []
+    },
+    {
+     "c": "cuartos-adriagner-vs-sosa",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Adriagner",
+      "Sosa"
+     ],
+     "r": "Cuartos",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "octavos-makmah-vs-dynoco",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Makmah",
+      "Dynoco"
+     ],
+     "r": "Octavos",
+     "s": 205,
+     "voz": []
+    },
+    {
+     "c": "octavos-masino-vs-snk",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Masino",
+      "SNK"
+     ],
+     "r": "Octavos",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "cuartos-sakro-vs-soulb",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Sakro",
+      "Soulb"
+     ],
+     "r": "Cuartos",
+     "s": 160,
+     "voz": []
+    },
+    {
+     "c": "cuartos-xclusivo-vs-evangeline",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Xclusivo",
+      "Evangeline"
+     ],
+     "r": "Cuartos",
+     "s": 225,
+     "voz": []
+    },
+    {
+     "c": "octavos-teito-vs-sosa",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Teito",
+      "Sosa"
+     ],
+     "r": "Octavos",
+     "s": 175,
+     "voz": []
+    },
+    {
+     "c": "semifinales-masino-vs-sosa",
+     "g": null,
+     "k": "45933833306",
+     "l": [
+      "Masino",
+      "Sosa"
+     ],
+     "r": "Semifinales",
+     "s": 160,
+     "voz": []
+    }
+   ],
+   "sv": "DDF"
+  },
+  "1575708293547036685": {
+   "b": [
+    {
+     "c": "cuartos-soulb-vs-mayeutyk",
+     "g": null,
+     "k": "45961511062",
+     "l": [
+      "Soulb",
+      "MaYeuTyK"
+     ],
+     "r": "Cuartos",
+     "s": 410,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mato-vs-nxuz",
+     "g": null,
+     "k": "45961511062",
+     "l": [
+      "MATO",
+      "NXUZ"
+     ],
+     "r": "Cuartos",
+     "s": 165,
+     "voz": []
+    },
+    {
+     "c": "cuartos-ryuk-vs-kuni-vs-lalox",
+     "g": null,
+     "k": "45961511062",
+     "l": [
+      "Ryuk",
+      "Kuni",
+      "Lalox"
+     ],
+     "r": "Cuartos",
+     "s": 190,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mayeutyk-vs-nxuz",
+     "g": null,
+     "k": "45961511062",
+     "l": [
+      "MaYeuTyK",
+      "NXUZ"
+     ],
+     "r": "Semifinales",
+     "s": 215,
+     "voz": []
+    }
+   ],
+   "sv": "DDS"
+  },
+  "1575751849640726542": {
+   "b": [
+    {
+     "c": "semifinales-nc-vs-kuni-vs-skala",
+     "g": null,
+     "k": "45969127592",
+     "l": [
+      "NC",
+      "Kuni",
+      "Skala"
+     ],
+     "r": "Semifinales",
+     "s": 290,
+     "voz": []
+    },
+    {
+     "c": "semifinales-julda-vs-oasis",
+     "g": null,
+     "k": "45977376784",
+     "l": [
+      "Julda",
+      "Oasis"
+     ],
+     "r": "Semifinales",
+     "s": 160,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1575942538362224721": {
+   "b": [
+    {
+     "c": "cuartos-agus-vs-last",
+     "g": null,
+     "k": "46079267697",
+     "l": [
+      "Agus",
+      "LAST"
+     ],
+     "r": "Cuartos",
+     "s": 240,
+     "voz": []
+    },
+    {
+     "c": "cuartos-over-vs-molusco",
+     "g": null,
+     "k": "46079267697",
+     "l": [
+      "Over",
+      "Molusco"
+     ],
+     "r": "Cuartos",
+     "s": 305,
+     "voz": []
+    },
+    {
+     "c": "cuartos-agus-vs-dios",
+     "g": null,
+     "k": "46079267697",
+     "l": [
+      "Agus",
+      "Dios"
+     ],
+     "r": "Cuartos",
+     "s": 180,
+     "voz": []
+    },
+    {
+     "c": "cuartos-romeo-vs-agustin-reliquia",
+     "g": null,
+     "k": "46079267697",
+     "l": [
+      "romeo",
+      "agustin reliquia"
+     ],
+     "r": "Cuartos",
+     "s": 50,
+     "voz": []
+    },
+    {
+     "c": "cuartos-badterne-vs-tynoco",
+     "g": null,
+     "k": "46079267697",
+     "l": [
+      "Badterne",
+      "Tynoco"
+     ],
+     "r": "Cuartos",
+     "s": 190,
+     "voz": []
+    },
+    {
+     "c": "semifinales-dynoco-vs-last-1503288623544401930",
+     "g": null,
+     "k": "46079267697",
+     "l": [
+      "Dynoco",
+      "LAST + 1503288623544401930>"
+     ],
+     "r": "Semifinales",
+     "s": 345,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1575973819380662414": {
+   "b": [
+    {
+     "c": "cuartos-dios-vs-marcos",
+     "g": null,
+     "k": "46084894234",
+     "l": [
+      "Dios",
+      "Marcos"
+     ],
+     "r": "Cuartos",
+     "s": 189,
+     "voz": []
+    },
+    {
+     "c": "cuartos-miniboy-vs-hoke",
+     "g": null,
+     "k": "46084894234",
+     "l": [
+      "Miniboy",
+      "hoke"
+     ],
+     "r": "Cuartos",
+     "s": 435,
+     "voz": []
+    },
+    {
+     "c": "octavos-jaber-vs-tmax-turbo-pn",
+     "g": null,
+     "k": "46084894234",
+     "l": [
+      "Jaber",
+      "Tmax Turbo [PN]"
+     ],
+     "r": "Octavos",
+     "s": 200,
+     "voz": []
+    },
+    {
+     "c": "semifinales-dios-vs-miniboy",
+     "g": null,
+     "k": "46084894234",
+     "l": [
+      "Dios",
+      "Miniboy"
+     ],
+     "r": "Semifinales",
+     "s": 290,
+     "voz": []
+    },
+    {
+     "c": "octavos-ruvick-vs-hoke",
+     "g": null,
+     "k": "46084894234",
+     "l": [
+      "Ruvick",
+      "hoke"
+     ],
+     "r": "Octavos",
+     "s": 205,
+     "voz": []
+    },
+    {
+     "c": "octavos-marcos-vs-mosquitrap",
+     "g": null,
+     "k": "46084894234",
+     "l": [
+      "Marcos",
+      "Mosquitrap 🦟"
+     ],
+     "r": "Octavos",
+     "s": 385,
+     "voz": []
+    },
+    {
+     "c": "octavos-dios-vs-dominick",
+     "g": null,
+     "k": "46084894234",
+     "l": [
+      "Dios",
+      "Dominick"
+     ],
+     "r": "Octavos",
+     "s": 240,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1576102472231948350": {
+   "b": [
+    {
+     "c": "semifinales-dynoco-vs-eber",
+     "g": null,
+     "k": "46130193344",
+     "l": [
+      "Dynoco",
+      "Eber"
+     ],
+     "r": "Semifinales",
+     "s": 380,
+     "voz": []
+    },
+    {
+     "c": "cuartos-julda-vs-cnc",
+     "g": null,
+     "k": "46130193344",
+     "l": [
+      "Julda",
+      "CNC"
+     ],
+     "r": "Cuartos",
+     "s": 200,
+     "voz": []
+    },
+    {
+     "c": "semifinales-yeyox-vs-julda",
+     "g": null,
+     "k": "46130193344",
+     "l": [
+      "Yeyox",
+      "Julda"
+     ],
+     "r": "Semifinales",
+     "s": 180,
+     "voz": []
+    },
+    {
+     "c": "final-yeyox-vs-eber",
+     "g": null,
+     "k": "46130193344",
+     "l": [
+      "Yeyox",
+      "Eber"
+     ],
+     "r": "Final",
+     "s": 630,
+     "voz": []
+    }
+   ],
+   "sv": "CH"
+  },
+  "1576325932250046566": {
+   "b": [
+    {
+     "c": "cuartos-saiko-vs-aluvion",
+     "g": null,
+     "k": "46196350215",
+     "l": [
+      "Saiko",
+      "ALUVION"
+     ],
+     "r": "Cuartos",
+     "s": 425,
+     "voz": []
+    },
+    {
+     "c": "final-zamo-vs-xervoe",
+     "g": null,
+     "k": "46196350215",
+     "l": [
+      "Zamo",
+      "Xervoe"
+     ],
+     "r": "Final",
+     "s": 545,
+     "voz": []
+    },
+    {
+     "c": "cuartos-xervoe-vs-deuxs",
+     "g": null,
+     "k": "46196350215",
+     "l": [
+      "Xervoe",
+      "Deuxs"
+     ],
+     "r": "Cuartos",
+     "s": 410,
+     "voz": []
+    },
+    {
+     "c": "cuartos-salmon-vs-zamo",
+     "g": null,
+     "k": "46196350215",
+     "l": [
+      "Salmón",
+      "Zamo"
+     ],
+     "r": "Cuartos",
+     "s": 390,
+     "voz": []
+    },
+    {
+     "c": "semifinales-xervoe-vs-saiko",
+     "g": null,
+     "k": "46196350215",
+     "l": [
+      "Xervoe",
+      "Saiko"
+     ],
+     "r": "Semifinales",
+     "s": 415,
+     "voz": []
+    },
+    {
+     "c": "semifinales-zamo-vs-agus",
+     "g": null,
+     "k": "46196350215",
+     "l": [
+      "Zamo",
+      "Agus"
+     ],
+     "r": "Semifinales",
+     "s": 1050,
+     "voz": []
+    }
+   ],
+   "sv": "URBF"
+  },
+  "1576372495840182325": {
+   "b": [
+    {
+     "c": "cuartos-vr-vs-dark-angel",
+     "g": null,
+     "k": "46237767267",
+     "l": [
+      "VR",
+      "DARK ANGEL"
+     ],
+     "r": "Cuartos",
+     "s": 235,
+     "voz": []
+    },
+    {
+     "c": "cuartos-caliz-vs-makmah-vs-t-ki",
+     "g": null,
+     "k": "46237767267",
+     "l": [
+      "Calíz",
+      "Makmah",
+      "TøKīØ🦠🧠"
+     ],
+     "r": "Cuartos",
+     "s": 412,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mathhias-vs-dominick-vs-crk",
+     "g": null,
+     "k": "46237767267",
+     "l": [
+      "Mathhias",
+      "Dominick",
+      "Crk"
+     ],
+     "r": "Cuartos",
+     "s": 232,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mathhias-vs-makmah",
+     "g": null,
+     "k": "46237767267",
+     "l": [
+      "Mathhias",
+      "Makmah"
+     ],
+     "r": "Semifinales",
+     "s": 520,
+     "voz": []
+    }
+   ],
+   "sv": "ACAD"
+  },
+  "1576486286431359047": {
+   "b": [
+    {
+     "c": "cuartos-deuxs-vs-pichulamc",
+     "g": null,
+     "k": "46254506124",
+     "l": [
+      "Deuxs",
+      "PichulaMc"
+     ],
+     "r": "Cuartos",
+     "s": 240,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1576634429995089971": {
+   "b": [
+    {
+     "c": "final-ivan-prosu-bloody-vs-saz-respetadorde-mujeres-erian",
+     "g": null,
+     "k": "46297743860",
+     "l": [
+      "Ivan + Prosu + Bloody",
+      "Saz + Respetadorde mujeres + Erian"
+     ],
+     "r": "Final",
+     "s": 610,
+     "voz": []
+    },
+    {
+     "c": "cuartos-saz-vs-respetadorde-mujeres-vs-doble-h",
+     "g": null,
+     "k": "46297743860",
+     "l": [
+      "Saz",
+      "Respetadorde mujeres",
+      "doble h"
+     ],
+     "r": "Cuartos",
+     "s": 180,
+     "voz": []
+    },
+    {
+     "c": "cuartos-sonic-doradito-vs-prosu-vs-lalox-vs-ivan",
+     "g": null,
+     "k": "46297743860",
+     "l": [
+      "SONIC_DORADITO",
+      "Prosu",
+      "Lalox",
+      "Ivan"
+     ],
+     "r": "Cuartos",
+     "s": 160,
+     "voz": []
+    },
+    {
+     "c": "cuartos-majiztral-vs-nickinicolebana-vs-tam",
+     "g": null,
+     "k": "46297743860",
+     "l": [
+      "Majiztral",
+      "Nickinicolebana",
+      "Tam"
+     ],
+     "r": "Cuartos",
+     "s": 205,
+     "voz": []
+    },
+    {
+     "c": "semifinales-erian-bloody-vs-ivan-prosu",
+     "g": null,
+     "k": "46297743860",
+     "l": [
+      "Erian + Bloody",
+      "Ivan + Prosu"
+     ],
+     "r": "Semifinales",
+     "s": 205,
+     "voz": []
+    },
+    {
+     "c": "cuartos-erian-vs-litkunai-vs-bloody",
+     "g": null,
+     "k": "46297743860",
+     "l": [
+      "Erian",
+      "LitKunai",
+      "Bloody"
+     ],
+     "r": "Cuartos",
+     "s": 140,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1576694712440725605": {
+   "b": [
+    {
+     "c": "semifinales-r-flow-vs-dominick",
+     "g": null,
+     "k": "46320262754",
+     "l": [
+      "R-Flow",
+      "Dominick"
+     ],
+     "r": "Semifinales",
+     "s": 215,
+     "voz": []
+    },
+    {
+     "c": "cuartos-r-flow-vs-cabece",
+     "g": null,
+     "k": "46320262754",
+     "l": [
+      "R-Flow",
+      "Cabece"
+     ],
+     "r": "Cuartos",
+     "s": 227,
+     "voz": []
+    },
+    {
+     "c": "cuartos-xervoe-vs-adriagner",
+     "g": null,
+     "k": "46320262754",
+     "l": [
+      "Xervoe",
+      "Adriagner"
+     ],
+     "r": "Cuartos",
+     "s": 190,
+     "voz": []
+    },
+    {
+     "c": "cuartos-crk-vs-dominick",
+     "g": null,
+     "k": "46320262754",
+     "l": [
+      "Crk",
+      "Dominick"
+     ],
+     "r": "Cuartos",
+     "s": 152,
+     "voz": []
+    }
+   ],
+   "sv": "DDF"
+  },
+  "1576740480316743774": {
+   "b": [
+    {
+     "c": "octavos-paria-vs-flash-vs-chaveto-vs-diana-vs-wayo",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "Paria",
+      "Flash",
+      "CHAVETO",
+      "DIANA",
+      "WAYO"
+     ],
+     "r": "Octavos",
+     "s": 240,
+     "voz": []
+    },
+    {
+     "c": "semifinales-colesito-flash-vs-tony-darnbless-tho",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "Colesito + Flash",
+      "TONY - DARNBLESS + THO"
+     ],
+     "r": "Semifinales",
+     "s": 190,
+     "voz": []
+    },
+    {
+     "c": "octavos-xplicit-vs-eber-vs-hat",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "Xplicit",
+      "Eber",
+      "HAT"
+     ],
+     "r": "Octavos",
+     "s": 195,
+     "voz": []
+    },
+    {
+     "c": "cuartos-geoka-vs-makmah-leiter",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "Geoka",
+      "Makmah + Leiter"
+     ],
+     "r": "Cuartos",
+     "s": 290,
+     "voz": []
+    },
+    {
+     "c": "octavos-geoka-vs-zafeyn-vs-jakirum",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "Geoka",
+      "ZAFEYN",
+      "JAKIRUM"
+     ],
+     "r": "Octavos",
+     "s": 60,
+     "voz": []
+    },
+    {
+     "c": "octavos-flow-real-vs-makmah-vs-leiter-vs-diana",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "Flow real",
+      "Makmah",
+      "Leiter",
+      "DIANA"
+     ],
+     "r": "Octavos",
+     "s": 345,
+     "voz": []
+    },
+    {
+     "c": "octavos-hat-vs-tony-vs-darnbles",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "HAT",
+      "Tony",
+      "DARNBLES"
+     ],
+     "r": "Octavos",
+     "s": 205,
+     "voz": []
+    },
+    {
+     "c": "octavos-nc-vs-soulb-vs-assuan",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "NC",
+      "Soulb",
+      "Assuan"
+     ],
+     "r": "Octavos",
+     "s": 240,
+     "voz": []
+    },
+    {
+     "c": "octavos-colesito-vs-kronos-vs-theog",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "Colesito",
+      "Kronos",
+      "TheOg"
+     ],
+     "r": "Octavos",
+     "s": 165,
+     "voz": []
+    },
+    {
+     "c": "octavos-tho-vs-sin-limites-vs-lzz",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "THO",
+      "Sin Limites",
+      "LZZ"
+     ],
+     "r": "Octavos",
+     "s": 310,
+     "voz": []
+    },
+    {
+     "c": "cuartos-colesito-vs-paria-flash",
+     "g": null,
+     "k": "46404149621",
+     "l": [
+      "Colesito",
+      "Paria + Flash"
+     ],
+     "r": "Cuartos",
+     "s": 280,
+     "voz": []
+    }
+   ],
+   "sv": "CH"
+  },
+  "1576996003628851375": {
+   "b": [
+    {
+     "c": "octavos-over-vs-vandu",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Over",
+      "Vandu"
+     ],
+     "r": "Octavos",
+     "s": 210,
+     "voz": []
+    },
+    {
+     "c": "cuartos-provenza-vs-blitz",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Provenza",
+      "BLITZ"
+     ],
+     "r": "Cuartos",
+     "s": 340,
+     "voz": []
+    },
+    {
+     "c": "final-og-vs-keozz",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "OG",
+      "Keozz"
+     ],
+     "r": "Final",
+     "s": 635,
+     "voz": []
+    },
+    {
+     "c": "cuartos-over-vs-paria",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Over",
+      "Paria"
+     ],
+     "r": "Cuartos",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "cuartos-keozz-vs-valen",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Keozz",
+      "Valen"
+     ],
+     "r": "Cuartos",
+     "s": 450,
+     "voz": []
+    },
+    {
+     "c": "semifinales-keozz-vs-blitz",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Keozz",
+      "BLITZ"
+     ],
+     "r": "Semifinales",
+     "s": 525,
+     "voz": []
+    },
+    {
+     "c": "semifinales-og-vs-over",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "OG",
+      "Over"
+     ],
+     "r": "Semifinales",
+     "s": 575,
+     "voz": []
+    },
+    {
+     "c": "octavos-konan-vs-valen",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Konan",
+      "Valen"
+     ],
+     "r": "Octavos",
+     "s": 290,
+     "voz": []
+    },
+    {
+     "c": "cuartos-jaber-vs-og",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Jaber",
+      "OG"
+     ],
+     "r": "Cuartos",
+     "s": 520,
+     "voz": []
+    },
+    {
+     "c": "octavos-og-vs-chente",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "OG",
+      "Chente"
+     ],
+     "r": "Octavos",
+     "s": 195,
+     "voz": []
+    },
+    {
+     "c": "octavos-paria-vs-dominick",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Paria",
+      "Dominick"
+     ],
+     "r": "Octavos",
+     "s": 170,
+     "voz": []
+    },
+    {
+     "c": "octavos-gus-vs-papa-de-toallin",
+     "g": null,
+     "k": "46500016775",
+     "l": [
+      "Gus",
+      "PAPA DE TOALLIN"
+     ],
+     "r": "Octavos",
+     "s": 285,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1577067831386837081": {
+   "b": [
+    {
+     "c": "cuartos-xplicit-vs-dios",
+     "g": null,
+     "k": "46536079555",
+     "l": [
+      "Xplicit",
+      "Dios"
+     ],
+     "r": "Cuartos",
+     "s": 624,
+     "voz": []
+    },
+    {
+     "c": "final-mtz-vs-last",
+     "g": null,
+     "k": "46536079555",
+     "l": [
+      "MTZ",
+      "LAST"
+     ],
+     "r": "Final",
+     "s": 289,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mtz-vs-hello-kitty",
+     "g": null,
+     "k": "46536079555",
+     "l": [
+      "MTZ",
+      "hello kitty"
+     ],
+     "r": "Semifinales",
+     "s": 51,
+     "voz": []
+    },
+    {
+     "c": "cuartos-k-oz-vs-mtz",
+     "g": null,
+     "k": "46536079555",
+     "l": [
+      "K-Oz",
+      "MTZ"
+     ],
+     "r": "Cuartos",
+     "s": 235,
+     "voz": []
+    },
+    {
+     "c": "cuartos-last-vs-chop",
+     "g": null,
+     "k": "46536079555",
+     "l": [
+      "LAST",
+      "Chop"
+     ],
+     "r": "Cuartos",
+     "s": 444,
+     "voz": []
+    },
+    {
+     "c": "semifinales-last-vs-xplicit",
+     "g": null,
+     "k": "46536079555",
+     "l": [
+      "LAST",
+      "Xplicit"
+     ],
+     "r": "Semifinales",
+     "s": 295,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1577107185769513093": {
+   "b": [
+    {
+     "c": "final-six-vs-oasis",
+     "g": null,
+     "k": "46568075615",
+     "l": [
+      "Six",
+      "Oasis"
+     ],
+     "r": "Final",
+     "s": 100,
+     "voz": []
+    },
+    {
+     "c": "semifinales-pichulamc-vs-oasis",
+     "g": null,
+     "k": "46568075615",
+     "l": [
+      "PichulaMc",
+      "Oasis"
+     ],
+     "r": "Semifinales",
+     "s": 155,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1577155497025347637": {
+   "b": [
+    {
+     "c": "cuartos-last-vs-mathhias",
+     "g": null,
+     "k": "46586187090",
+     "l": [
+      "LAST",
+      "Mathhias"
+     ],
+     "r": "Cuartos",
+     "s": 175,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mathhias-vs-last",
+     "g": null,
+     "k": "46586187090",
+     "l": [
+      "Mathhias",
+      "LAST"
+     ],
+     "r": "Semifinales",
+     "s": 115,
+     "voz": []
+    },
+    {
+     "c": "final-mathhias-vs-adriagner",
+     "g": null,
+     "k": "46586187090",
+     "l": [
+      "Mathhias",
+      "Adriagner"
+     ],
+     "r": "Final",
+     "s": 285,
+     "voz": []
+    }
+   ],
+   "sv": "LKR"
+  },
+  "1577376016156860582": {
+   "b": [
+    {
+     "c": "semifinales-majiztral-vs-panchok",
+     "g": null,
+     "k": "46731320368",
+     "l": [
+      "Majiztral",
+      "Panchok"
+     ],
+     "r": "Semifinales",
+     "s": 189,
+     "voz": []
+    },
+    {
+     "c": "semifinales-exhalacion-vs-mco",
+     "g": null,
+     "k": "46731320368",
+     "l": [
+      "Exhalación",
+      "MCO"
+     ],
+     "r": "Semifinales",
+     "s": 239,
+     "voz": []
+    },
+    {
+     "c": "octavos-oep-vs-gus",
+     "g": null,
+     "k": "46731320368",
+     "l": [
+      "OEP",
+      "Gus"
+     ],
+     "r": "Octavos",
+     "s": 620,
+     "voz": []
+    },
+    {
+     "c": "cuartos-tmax-turbo-pn-vs-mco",
+     "g": null,
+     "k": "46731320368",
+     "l": [
+      "Tmax Turbo [PN]",
+      "MCO"
+     ],
+     "r": "Cuartos",
+     "s": 71,
+     "voz": []
+    },
+    {
+     "c": "cuartos-majiztral-vs-criszj",
+     "g": null,
+     "k": "46731320368",
+     "l": [
+      "Majiztral",
+      "CrisZJ"
+     ],
+     "r": "Cuartos",
+     "s": 220,
+     "voz": []
+    },
+    {
+     "c": "semifinales-panchok-vs-efimero",
+     "g": null,
+     "k": "46731320368",
+     "l": [
+      "Panchok",
+      "Efimero"
+     ],
+     "r": "Semifinales",
+     "s": 270,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1577424591503237152": {
+   "b": [
+    {
+     "c": "cuartos-darbles-vs-1200",
+     "g": null,
+     "k": "46759095722",
+     "l": [
+      "Darbles",
+      "1200"
+     ],
+     "r": "Cuartos",
+     "s": 139,
+     "voz": []
+    },
+    {
+     "c": "semifinales-1200-vs-r-flow",
+     "g": null,
+     "k": "46769188358",
+     "l": [
+      "1200",
+      "R-Flow"
+     ],
+     "r": "Semifinales",
+     "s": 775,
+     "voz": []
+    },
+    {
+     "c": "final-1200-vs-mi-lidel",
+     "g": null,
+     "k": "46769188358",
+     "l": [
+      "1200",
+      "mi lidel"
+     ],
+     "r": "Final",
+     "s": 685,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1577518789267038231": {
+   "b": [
+    {
+     "c": "semifinales-oasis-abyssus-vs-geoka",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "Oasis + Abyssus",
+      "Geoka"
+     ],
+     "r": "Semifinales",
+     "s": 395,
+     "voz": []
+    },
+    {
+     "c": "cuartos-drexx-nxuz-vs-magic",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "Drexx + NXUZ",
+      "Magic"
+     ],
+     "r": "Cuartos",
+     "s": 285,
+     "voz": []
+    },
+    {
+     "c": "final-oasis-abyssus-vs-gus-btrx-xclu",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "Oasis + Abyssus",
+      "Gus + BTRX + xclu"
+     ],
+     "r": "Final",
+     "s": 595,
+     "voz": []
+    },
+    {
+     "c": "octavos-gcnehitor-vs-dantemx-vs-magic-vs-cronox",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "Gcnehitor",
+      "Dantemx",
+      "Magic",
+      "Cronox"
+     ],
+     "r": "Octavos",
+     "s": 310,
+     "voz": []
+    },
+    {
+     "c": "cuartos-cronox-vs-geoka",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "Cronox",
+      "Geoka"
+     ],
+     "r": "Cuartos",
+     "s": 230,
+     "voz": []
+    },
+    {
+     "c": "octavos-lrs-mito-eidp-vs-oasis-abyssus-vs-gus-btrx-xclu",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "LRS + Mito + EIDP",
+      "Oasis + Abyssus",
+      "Gus + BTRX + xclu"
+     ],
+     "r": "Octavos",
+     "s": 853,
+     "voz": []
+    },
+    {
+     "c": "cuartos-oasis-abyssus-vs-3279",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "Oasis + Abyssus",
+      "3279"
+     ],
+     "r": "Cuartos",
+     "s": 110,
+     "voz": []
+    },
+    {
+     "c": "octavos-okam-vs-kardex-vs-mco-vs-md-vs-3279",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "OKAM",
+      "kardex",
+      "MCO",
+      "MD",
+      "3279"
+     ],
+     "r": "Octavos",
+     "s": 481,
+     "voz": []
+    },
+    {
+     "c": "octavos-drexx-nxuz-vs-julda-vs-geoka",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "Drexx + NXUZ",
+      "Julda",
+      "Geoka"
+     ],
+     "r": "Octavos",
+     "s": 175,
+     "voz": []
+    },
+    {
+     "c": "semifinales-magic-vs-gus-btrx-xclu",
+     "g": null,
+     "k": "46820382131",
+     "l": [
+      "Magic",
+      "Gus + BTRX + xclu"
+     ],
+     "r": "Semifinales",
+     "s": 215,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1577773239134851184": {
+   "b": [
+    {
+     "c": "semifinales-kourier-vs-dominick",
+     "g": null,
+     "k": "46994029610",
+     "l": [
+      "Kourier",
+      "Dominick"
+     ],
+     "r": "Semifinales",
+     "s": 325,
+     "voz": []
+    },
+    {
+     "c": "cuartos-sin-limites-vs-dominick",
+     "g": null,
+     "k": "46994029610",
+     "l": [
+      "Sin Limites",
+      "Dominick"
+     ],
+     "r": "Cuartos",
+     "s": 470,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mco-vs-marcador-de-marcos",
+     "g": null,
+     "k": "46994029610",
+     "l": [
+      "MCO",
+      "Marcador de Marcos"
+     ],
+     "r": "Semifinales",
+     "s": 422,
+     "voz": []
+    },
+    {
+     "c": "cuartos-chop-vs-rubick",
+     "g": null,
+     "k": "46994029610",
+     "l": [
+      "Chop",
+      "rubick"
+     ],
+     "r": "Cuartos",
+     "s": 370,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mco-vs-marcador-de-marcos",
+     "g": null,
+     "k": "46994029610",
+     "l": [
+      "MCO",
+      "Marcador de Marcos"
+     ],
+     "r": "Cuartos",
+     "s": 487,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1577773502662971454": {
+   "b": [
+    {
+     "c": "cuartos-llave-2-vs-dominick",
+     "g": null,
+     "k": "46989301965",
+     "l": [
+      "LLAVE 2",
+      "Dominick"
+     ],
+     "r": "Cuartos",
+     "s": 275,
+     "voz": []
+    }
+   ],
+   "sv": "DDF"
+  },
+  "1577841603182198817": {
+   "b": [
+    {
+     "c": "final-six-vs-agus",
+     "g": null,
+     "k": "47027166562",
+     "l": [
+      "Six",
+      "Agus"
+     ],
+     "r": "Final",
+     "s": 150,
+     "voz": []
+    },
+    {
+     "c": "cuartos-thaniel-vs-luz-vs-xplicit",
+     "g": null,
+     "k": "47027166562",
+     "l": [
+      "Thaniel",
+      "Luz",
+      "Xplicit"
+     ],
+     "r": "Cuartos",
+     "s": 285,
+     "voz": []
+    },
+    {
+     "c": "cuartos-playazo-vs-agus-vs-mco",
+     "g": null,
+     "k": "47027166562",
+     "l": [
+      "playazo",
+      "Agus",
+      "MCO"
+     ],
+     "r": "Cuartos",
+     "s": 510,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mcnadie-vs-agus",
+     "g": null,
+     "k": "47027166562",
+     "l": [
+      "MCNadie",
+      "Agus"
+     ],
+     "r": "Cuartos",
+     "s": 160,
+     "voz": []
+    },
+    {
+     "c": "cuartos-caliz-vs-six-vs-darnbless",
+     "g": null,
+     "k": "47027166562",
+     "l": [
+      "Calíz",
+      "Six",
+      "DarnBless"
+     ],
+     "r": "Cuartos",
+     "s": 265,
+     "voz": []
+    },
+    {
+     "c": "cuartos-luz-vs-six",
+     "g": null,
+     "k": "47027166562",
+     "l": [
+      "Luz",
+      "Six"
+     ],
+     "r": "Cuartos",
+     "s": 280,
+     "voz": []
+    },
+    {
+     "c": "cuartos-compare-vs-kaizz-vs-mcnadie",
+     "g": null,
+     "k": "47027166562",
+     "l": [
+      "compare",
+      "Kaizz",
+      "MCNadie"
+     ],
+     "r": "Cuartos",
+     "s": 235,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1577855124297228331": {
+   "b": [
+    {
+     "c": "final-agus-vs-six",
+     "g": null,
+     "k": "47027166562",
+     "l": [
+      "Agus",
+      "Six"
+     ],
+     "r": "Final",
+     "s": 150,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1577872655627984979": {
+   "b": [
+    {
+     "c": "final-nz-vs-mco",
+     "g": null,
+     "k": "47030966910",
+     "l": [
+      "NZ",
+      "MCO"
+     ],
+     "r": "Final",
+     "s": 370,
+     "voz": []
+    }
+   ],
+   "sv": "FRZ"
+  },
+  "1578090001000828952": {
+   "b": [
+    {
+     "c": "semifinales-motera-medster-vs-darnbless-vince",
+     "g": null,
+     "k": "47178745804",
+     "l": [
+      "Motera + Medster",
+      "DarnBless + vince:"
+     ],
+     "r": "Semifinales",
+     "s": 625,
+     "voz": []
+    },
+    {
+     "c": "semifinales-dios-player-vs-vice-magic",
+     "g": null,
+     "k": "47178745804",
+     "l": [
+      "Dios + Player",
+      "Vice + Magic"
+     ],
+     "r": "Semifinales",
+     "s": 205,
+     "voz": []
+    }
+   ],
+   "sv": "CEU"
+  },
+  "1578102297156780155": {
+   "b": [
+    {
+     "c": "cuartos-faso-vs-dios-vs-litkunai",
+     "g": null,
+     "k": "47200656178",
+     "l": [
+      "Faso",
+      "Dios",
+      "LitKunai"
+     ],
+     "r": "Cuartos",
+     "s": 260,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mathhias-vs-agus-vs-medster",
+     "g": null,
+     "k": "47200656178",
+     "l": [
+      "Mathhias",
+      "Agus",
+      "Medster"
+     ],
+     "r": "Cuartos",
+     "s": 140,
+     "voz": []
+    },
+    {
+     "c": "cuartos-abyssus-vs-mayeutyk-vs-motera",
+     "g": null,
+     "k": "47200656178",
+     "l": [
+      "Abyssus",
+      "MaYeuTyK",
+      "Motera"
+     ],
+     "r": "Cuartos",
+     "s": 515,
+     "voz": []
+    }
+   ],
+   "sv": "URBF"
+  },
+  "1578179810230800585": {
+   "b": [
+    {
+     "c": "cuartos-majiztral-vs-raizer",
+     "g": null,
+     "k": "47247205213",
+     "l": [
+      "Majiztral",
+      "Raizer"
+     ],
+     "r": "Cuartos",
+     "s": 30,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mat-mc-vs-xplicit",
+     "g": null,
+     "k": "47247205213",
+     "l": [
+      "MAT MC",
+      "Xplicit"
+     ],
+     "r": "Cuartos",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "semifinales-sin-limites-vs-mat-mc",
+     "g": null,
+     "k": "47247205213",
+     "l": [
+      "Sin Limites",
+      "MAT MC"
+     ],
+     "r": "Semifinales",
+     "s": 160,
+     "voz": []
+    },
+    {
+     "c": "final-raizer-vs-sin-limites",
+     "g": null,
+     "k": "47247205213",
+     "l": [
+      "Raizer",
+      "Sin Limites"
+     ],
+     "r": "Final",
+     "s": 530,
+     "voz": []
+    },
+    {
+     "c": "semifinales-raizer-vs-artezzy",
+     "g": null,
+     "k": "47247205213",
+     "l": [
+      "Raizer",
+      "Artezzy"
+     ],
+     "r": "Semifinales",
+     "s": 589,
+     "voz": []
+    },
+    {
+     "c": "cuartos-sin-limites-vs-dios",
+     "g": null,
+     "k": "47247205213",
+     "l": [
+      "Sin Limites",
+      "Dios"
+     ],
+     "r": "Cuartos",
+     "s": 751,
+     "voz": []
+    },
+    {
+     "c": "cuartos-artezzy-vs-poxe",
+     "g": null,
+     "k": "47247205213",
+     "l": [
+      "Artezzy",
+      "Poxe"
+     ],
+     "r": "Cuartos",
+     "s": 298,
+     "voz": []
+    }
+   ],
+   "sv": "FDS"
+  },
+  "1578206651511611486": {
+   "b": [
+    {
+     "c": "cuartos-richard-vs-mayeutyk",
+     "g": null,
+     "k": "47262433282",
+     "l": [
+      "Richard",
+      "MaYeuTyK"
+     ],
+     "r": "Cuartos",
+     "s": 375,
+     "voz": []
+    },
+    {
+     "c": "cuartos-adriagner-vs-miniboy",
+     "g": null,
+     "k": "47262433282",
+     "l": [
+      "Adriagner",
+      "Miniboy"
+     ],
+     "r": "Cuartos",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "semifinales-miniboy-vs-mayeutyk",
+     "g": null,
+     "k": "47262433282",
+     "l": [
+      "Miniboy",
+      "MaYeuTyK"
+     ],
+     "r": "Semifinales",
+     "s": 425,
+     "voz": []
+    }
+   ],
+   "sv": "LKR"
+  },
+  "1578515736651890823": {
+   "b": [
+    {
+     "c": "octavos-musicdum-vs-ariaxer-vs-inku",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Musicdum",
+      "Ariaxer",
+      "Inku"
+     ],
+     "r": "Octavos",
+     "s": 175,
+     "voz": []
+    },
+    {
+     "c": "octavos-keider-vs-nxuz-vs-caliz",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Keider",
+      "NXUZ",
+      "Calíz"
+     ],
+     "r": "Octavos",
+     "s": 199,
+     "voz": []
+    },
+    {
+     "c": "final-eze-abyssus-provenza-yinn-vs-gus-zafeyn-mco-keider",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Eze + Abyssus + Provenza + yinn",
+      "Gus + ZAFEYN + MCO + Keider"
+     ],
+     "r": "Final",
+     "s": 320,
+     "voz": []
+    },
+    {
+     "c": "cuartos-gus-zafeyn-vs-mco-yunque",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Gus + ZAFEYN",
+      "MCO + YUNQUE"
+     ],
+     "r": "Cuartos",
+     "s": 412,
+     "voz": []
+    },
+    {
+     "c": "cuartos-makmah-dios-vs-keider-caliz",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Makmah + Dios",
+      "Keider + Calíz"
+     ],
+     "r": "Cuartos",
+     "s": 335,
+     "voz": []
+    },
+    {
+     "c": "octavos-gus-vs-zafeyn-vs-jaber",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Gus",
+      "ZAFEYN",
+      "Jaber"
+     ],
+     "r": "Octavos",
+     "s": 235,
+     "voz": []
+    },
+    {
+     "c": "octavos-manu-vs-ksai-vs-yinn",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "MANU",
+      "KSAI",
+      "yinn"
+     ],
+     "r": "Octavos",
+     "s": 315,
+     "voz": []
+    },
+    {
+     "c": "semifinales-gus-zafeyn-mco-vs-makmah-dios-keider",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Gus + ZAFEYN + MCO",
+      "Makmah + Dios + Keider"
+     ],
+     "r": "Semifinales",
+     "s": 739,
+     "voz": []
+    },
+    {
+     "c": "cuartos-abyssus-eze-vs-provenza-sankabel",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Abyssus + Eze",
+      "Provenza + Sankabel"
+     ],
+     "r": "Cuartos",
+     "s": 360,
+     "voz": []
+    },
+    {
+     "c": "cuartos-inku-ariaxer-vs-manu-yinn",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Inku + Ariaxer",
+      "MANU + yinn"
+     ],
+     "r": "Cuartos",
+     "s": 317,
+     "voz": []
+    },
+    {
+     "c": "octavos-sankabel-vs-darnbless-vs-provenza",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Sankabel",
+      "DarnBless",
+      "Provenza"
+     ],
+     "r": "Octavos",
+     "s": 205,
+     "voz": []
+    },
+    {
+     "c": "octavos-dios-vs-thaniel-vs-makmah",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Dios",
+      "Thaniel",
+      "Makmah"
+     ],
+     "r": "Octavos",
+     "s": 290,
+     "voz": []
+    },
+    {
+     "c": "octavos-leoz-vs-mco-vs-yunque",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "LEOZ",
+      "MCO",
+      "YUNQUE"
+     ],
+     "r": "Octavos",
+     "s": 225,
+     "voz": []
+    },
+    {
+     "c": "octavos-mito-vs-zignos-vs-abyssus-vs-eze",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Mito",
+      "Zignos",
+      "Abyssus",
+      "Eze"
+     ],
+     "r": "Octavos",
+     "s": 440,
+     "voz": []
+    },
+    {
+     "c": "semifinales-eze-abyssus-provenza-vs-yinn-inku-ariaxer",
+     "g": null,
+     "k": "47472929970",
+     "l": [
+      "Eze + Abyssus + Provenza",
+      "yinn + Inku + Ariaxer"
+     ],
+     "r": "Semifinales",
+     "s": 605,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1578578361154805765": {
+   "b": [
+    {
+     "c": "cuartos-lordvirus-vs-xervoe-vs-geoka",
+     "g": null,
+     "k": "47478349540",
+     "l": [
+      "LORDVIRUS",
+      "Xervoe",
+      "Geoka"
+     ],
+     "r": "Cuartos",
+     "s": 405,
+     "voz": []
+    },
+    {
+     "c": "cuartos-draax-vs-thaniel",
+     "g": null,
+     "k": "47478349540",
+     "l": [
+      "DRAAX❵",
+      "Thaniel"
+     ],
+     "r": "Cuartos",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "semifinales-thaniel-vs-saiko",
+     "g": null,
+     "k": "47478349540",
+     "l": [
+      "Thaniel",
+      "Saiko"
+     ],
+     "r": "Semifinales",
+     "s": 780,
+     "voz": []
+    },
+    {
+     "c": "cuartos-saiko-vs-leyenda",
+     "g": null,
+     "k": "47478349540",
+     "l": [
+      "Saiko",
+      "Leyenda"
+     ],
+     "r": "Cuartos",
+     "s": 260,
+     "voz": []
+    },
+    {
+     "c": "semifinales-molusco-vs-geoka",
+     "g": null,
+     "k": "47478349540",
+     "l": [
+      "Molusco",
+      "Geoka"
+     ],
+     "r": "Semifinales",
+     "s": 360,
+     "voz": []
+    },
+    {
+     "c": "final-thaniel-vs-molusco",
+     "g": null,
+     "k": "47478349540",
+     "l": [
+      "Thaniel",
+      "Molusco"
+     ],
+     "r": "Final",
+     "s": 375,
+     "voz": []
+    }
+   ],
+   "sv": "FVS"
+  },
+  "1578872849173717175": {
+   "b": [
+    {
+     "c": "cuartos-adriagner-vs-refran",
+     "g": null,
+     "k": "47579399073",
+     "l": [
+      "Adriagner",
+      "Refran"
+     ],
+     "r": "Cuartos",
+     "s": 202,
+     "voz": []
+    },
+    {
+     "c": "cuartos-cronox-vs-keider",
+     "g": null,
+     "k": "47579399073",
+     "l": [
+      "Cronox",
+      "Keider"
+     ],
+     "r": "Cuartos",
+     "s": 202,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1578878359218421865": {
+   "b": [
+    {
+     "c": "octavos-dios-vs-mco",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "Dios",
+      "MCO"
+     ],
+     "r": "Octavos",
+     "s": 103,
+     "voz": []
+    },
+    {
+     "c": "final-kourier-vs-dancoll",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "Kourier",
+      "DANCOLL"
+     ],
+     "r": "Final",
+     "s": 555,
+     "voz": []
+    },
+    {
+     "c": "octavos-corvo-vs-mayeutyk",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "Corvo",
+      "MaYeuTyK"
+     ],
+     "r": "Octavos",
+     "s": 335,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mco-vs-dominick",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "MCO",
+      "Dominick"
+     ],
+     "r": "Cuartos",
+     "s": 365,
+     "voz": []
+    },
+    {
+     "c": "octavos-dancoll-vs-adriagner",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "DANCOLL",
+      "Adriagner"
+     ],
+     "r": "Octavos",
+     "s": 65,
+     "voz": []
+    },
+    {
+     "c": "octavos-t-ki-vs-drexx",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "TøKīØ🦠🧠",
+      "Drexx"
+     ],
+     "r": "Octavos",
+     "s": 347,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mco-vs-kourier",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "MCO",
+      "Kourier"
+     ],
+     "r": "Semifinales",
+     "s": 945,
+     "voz": []
+    },
+    {
+     "c": "cuartos-t-ki-vs-dancoll",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "TøKīØ🦠🧠",
+      "DANCOLL"
+     ],
+     "r": "Cuartos",
+     "s": 400,
+     "voz": []
+    },
+    {
+     "c": "octavos-lilnano-vs-lord-viruzz",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "Lilñaño",
+      "Lord Viruzz"
+     ],
+     "r": "Octavos",
+     "s": 580,
+     "voz": []
+    },
+    {
+     "c": "octavos-makmah-vs-kourier",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "Makmah",
+      "Kourier"
+     ],
+     "r": "Octavos",
+     "s": 492,
+     "voz": []
+    },
+    {
+     "c": "octavos-player-vs-frenetico",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "Player",
+      "Frenético"
+     ],
+     "r": "Octavos",
+     "s": 416,
+     "voz": []
+    },
+    {
+     "c": "cuartos-kourier-vs-frenetico",
+     "g": null,
+     "k": "47595491941",
+     "l": [
+      "Kourier",
+      "Frenético"
+     ],
+     "r": "Cuartos",
+     "s": 175,
+     "voz": []
+    }
+   ],
+   "sv": "ACAD"
+  },
+  "1578889846330626212": {
+   "b": [
+    {
+     "c": "cuartos-mayeutyk-vs-makmah",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "MaYeuTyK",
+      "Makmah"
+     ],
+     "r": "Cuartos",
+     "s": 160,
+     "voz": []
+    },
+    {
+     "c": "final-makmah-vs-cinexfilo",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Makmah",
+      "Cinexfilo"
+     ],
+     "r": "Final",
+     "s": 70,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mathhias-vs-cinexfilo",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Mathhias",
+      "Cinexfilo"
+     ],
+     "r": "Semifinales",
+     "s": 460,
+     "voz": []
+    },
+    {
+     "c": "final-motera-vs-mathhias",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Motera",
+      "Mathhias"
+     ],
+     "r": "Final",
+     "s": 109,
+     "voz": []
+    }
+   ],
+   "sv": "UFLUC"
+  },
+  "1578915818861891648": {
+   "b": [
+    {
+     "c": "semifinales-ceim-vs-pcyka",
+     "g": null,
+     "k": "47622620467",
+     "l": [
+      "Céim",
+      "Pcyka"
+     ],
+     "r": "Semifinales",
+     "s": 340,
+     "voz": []
+    },
+    {
+     "c": "semifinales-dynoco-vs-mco",
+     "g": null,
+     "k": "47622620467",
+     "l": [
+      "Dynoco",
+      "MCO"
+     ],
+     "r": "Semifinales",
+     "s": 487,
+     "voz": []
+    },
+    {
+     "c": "cuartos-geoka-vs-mco",
+     "g": null,
+     "k": "47622620467",
+     "l": [
+      "Geoka",
+      "MCO"
+     ],
+     "r": "Cuartos",
+     "s": 445,
+     "voz": []
+    },
+    {
+     "c": "final-ceim-vs-mco",
+     "g": null,
+     "k": "47622620467",
+     "l": [
+      "Céim",
+      "MCO"
+     ],
+     "r": "Final",
+     "s": 487,
+     "voz": []
+    }
+   ],
+   "sv": "FRZ"
+  },
+  "1578928382924685325": {
+   "b": [
+    {
+     "c": "cuartos-adriagner-vs-monet",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Adriagner",
+      "Monet"
+     ],
+     "r": "Cuartos",
+     "s": 450,
+     "voz": []
+    },
+    {
+     "c": "tercer-puesto-makmah-vs-monet",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Makmah",
+      "Monet"
+     ],
+     "r": "Tercer puesto",
+     "s": 287,
+     "voz": []
+    },
+    {
+     "c": "semifinales-monet-vs-last",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Monet",
+      "LAST"
+     ],
+     "r": "Semifinales",
+     "s": 680,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mc-glock-vs-matito",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Mc Glock",
+      "Matito"
+     ],
+     "r": "Cuartos",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "cuartos-leyenda-vs-makmah",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Leyenda",
+      "Makmah"
+     ],
+     "r": "Cuartos",
+     "s": 240,
+     "voz": []
+    },
+    {
+     "c": "semifinales-makmah-vs-dios",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "Makmah",
+      "Dios"
+     ],
+     "r": "Semifinales",
+     "s": 766,
+     "voz": []
+    },
+    {
+     "c": "final-last-vs-dios",
+     "g": null,
+     "k": "47630208400",
+     "l": [
+      "LAST",
+      "Dios"
+     ],
+     "r": "Final",
+     "s": 1100,
+     "voz": []
+    }
+   ],
+   "sv": "UFLUC"
+  },
+  "1578957064477212693": {
+   "b": [
+    {
+     "c": "final-rodas-vs-bau",
+     "g": null,
+     "k": "47660557354",
+     "l": [
+      "Rodas",
+      "Bau"
+     ],
+     "r": "Final",
+     "s": 186,
+     "voz": []
+    },
+    {
+     "c": "semifinales-rodas-vs-bishop",
+     "g": null,
+     "k": "47660557354",
+     "l": [
+      "Rodas",
+      "Bishop"
+     ],
+     "r": "Semifinales",
+     "s": 79,
+     "voz": []
+    }
+   ],
+   "sv": "SGR"
+  },
+  "1579230802926117009": {
+   "b": [
+    {
+     "c": "octavos-oasis-vs-abyssus-vs-neo",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Oasis",
+      "Abyssus",
+      "Neo"
+     ],
+     "r": "Octavos",
+     "s": 155,
+     "voz": []
+    },
+    {
+     "c": "octavos-ghv-vs-bruno-vs-abyssus",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "GHV",
+      "bruno",
+      "Abyssus"
+     ],
+     "r": "Octavos",
+     "s": 205,
+     "voz": []
+    },
+    {
+     "c": "semifinales-crk-lilnano-valen-vs-abyssus-bruno-snow",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Crk + Lilñaño + Valen",
+      "Abyssus + bruno + Snow"
+     ],
+     "r": "Semifinales",
+     "s": 231,
+     "voz": []
+    },
+    {
+     "c": "cuartos-abyssus-bruno-vs-snow-gamma",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Abyssus + bruno",
+      "Snow + Gamma"
+     ],
+     "r": "Cuartos",
+     "s": 340,
+     "voz": []
+    },
+    {
+     "c": "octavos-praiseriza-vs-tam-vs-snow",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "PRAISERIZA",
+      "Tam",
+      "Snow"
+     ],
+     "r": "Octavos",
+     "s": 455,
+     "voz": []
+    },
+    {
+     "c": "octavos-snow-vs-gamma-vs-assuan",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Snow",
+      "Gamma",
+      "Assuan"
+     ],
+     "r": "Octavos",
+     "s": 220,
+     "voz": []
+    },
+    {
+     "c": "octavos-teito-vs-lilnano-vs-crk",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Teito",
+      "Lilñaño",
+      "Crk"
+     ],
+     "r": "Octavos",
+     "s": 350,
+     "voz": []
+    },
+    {
+     "c": "octavos-valen-vs-kuni-vs-yunque-la-ataraxia",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Valen",
+      "Kuni",
+      "Yunque la Ataraxia"
+     ],
+     "r": "Octavos",
+     "s": 205,
+     "voz": []
+    },
+    {
+     "c": "octavos-mito-vs-david-vs-leonart",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Mito",
+      "David",
+      "Leonart"
+     ],
+     "r": "Octavos",
+     "s": 195,
+     "voz": []
+    },
+    {
+     "c": "cuartos-leonart-mito-vs-sonic-doradito-darnbless",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Leonart + Mito",
+      "SONIC_DORADITO + DarnBless"
+     ],
+     "r": "Cuartos",
+     "s": 240,
+     "voz": []
+    },
+    {
+     "c": "final-oasis-neo-tam-leonart-vs-abyssus-bruno-snow-lilnano",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Oasis + Neo + Tam + Leonart",
+      "Abyssus + bruno + Snow + Lilñaño"
+     ],
+     "r": "Final",
+     "s": 323,
+     "voz": []
+    },
+    {
+     "c": "cuartos-oasis-neo-vs-praiseriza-tam",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Oasis + Neo",
+      "PRAISERIZA + Tam"
+     ],
+     "r": "Cuartos",
+     "s": 285,
+     "voz": []
+    },
+    {
+     "c": "semifinales-oasis-neo-tam-vs-leonart-mito-darnbles",
+     "g": null,
+     "k": "47722077997",
+     "l": [
+      "Oasis + Neo + Tam",
+      "Leonart + Mito + darnbles"
+     ],
+     "r": "Semifinales",
+     "s": 325,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1579278605429768243": {
+   "b": [
+    {
+     "c": "octavos-leonart-vs-lil-monja",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Leonart",
+      "lil monja"
+     ],
+     "r": "Octavos",
+     "s": 230,
+     "voz": []
+    },
+    {
+     "c": "octavos-sin-limites-vs-nitrox",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Sin Limites",
+      "Nitrox"
+     ],
+     "r": "Octavos",
+     "s": 575,
+     "voz": []
+    },
+    {
+     "c": "semifinales-lil-monja-vs-sin-limites",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "lil monja",
+      "Sin Limites"
+     ],
+     "r": "Semifinales",
+     "s": 250,
+     "voz": []
+    },
+    {
+     "c": "octavos-lambroggini-vs-mito",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Lambroggini",
+      "Mito"
+     ],
+     "r": "Octavos",
+     "s": 283,
+     "voz": []
+    },
+    {
+     "c": "octavos-nc-vs-valen",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "NC",
+      "Valen"
+     ],
+     "r": "Octavos",
+     "s": 270,
+     "voz": []
+    },
+    {
+     "c": "semifinales-molusco-vs-lambroggini",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Molusco",
+      "Lambroggini"
+     ],
+     "r": "Semifinales",
+     "s": 255,
+     "voz": []
+    },
+    {
+     "c": "cuartos-molusco-vs-andres",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Molusco",
+      "Andres"
+     ],
+     "r": "Cuartos",
+     "s": 146,
+     "voz": []
+    },
+    {
+     "c": "octavos-assuan-vs-trelok",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Assuan",
+      "Trelok"
+     ],
+     "r": "Octavos",
+     "s": 270,
+     "voz": []
+    },
+    {
+     "c": "octavos-mc-uchiha-vs-drakm",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Mc uchiha",
+      "Drakm"
+     ],
+     "r": "Octavos",
+     "s": 170,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mc-uchiha-vs-sin-limites",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Mc uchiha",
+      "Sin Limites"
+     ],
+     "r": "Cuartos",
+     "s": 215,
+     "voz": []
+    },
+    {
+     "c": "final-lambroggini-vs-lil-monja",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Lambroggini",
+      "lil monja"
+     ],
+     "r": "Final",
+     "s": 480,
+     "voz": []
+    },
+    {
+     "c": "octavos-andres-vs-alefh",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Andres",
+      "Alefh"
+     ],
+     "r": "Octavos",
+     "s": 105,
+     "voz": []
+    },
+    {
+     "c": "cuartos-assuan-vs-lil-monja",
+     "g": null,
+     "k": "47755913567",
+     "l": [
+      "Assuan",
+      "lil monja"
+     ],
+     "r": "Cuartos",
+     "s": 200,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1579279604089364534": {
+   "b": [
+    {
+     "c": "tercer-puesto-assuan-vs-limitz",
+     "g": null,
+     "k": "47742034887",
+     "l": [
+      "Assuan",
+      "Limitz"
+     ],
+     "r": "Tercer puesto",
+     "s": 57,
+     "voz": []
+    },
+    {
+     "c": "semifinales-assuan-vs-leonart",
+     "g": null,
+     "k": "47742034887",
+     "l": [
+      "Assuan",
+      "Leonart"
+     ],
+     "r": "Semifinales",
+     "s": 370,
+     "voz": []
+    },
+    {
+     "c": "final-leonart-vs-raezer",
+     "g": null,
+     "k": "47742034887",
+     "l": [
+      "Leonart",
+      "Raezer"
+     ],
+     "r": "Final",
+     "s": 345,
+     "voz": []
+    },
+    {
+     "c": "semifinales-limitz-vs-raezer",
+     "g": null,
+     "k": "47742034887",
+     "l": [
+      "Limitz",
+      "Raezer"
+     ],
+     "r": "Semifinales",
+     "s": 357,
+     "voz": []
+    },
+    {
+     "c": "cuartos-raezer-vs-emizor",
+     "g": null,
+     "k": "47742034887",
+     "l": [
+      "Raezer",
+      "EmiZor"
+     ],
+     "r": "Cuartos",
+     "s": 200,
+     "voz": []
+    }
+   ],
+   "sv": "FRZ"
+  },
+  "1579640250580476017": {
+   "b": [
+    {
+     "c": "cuartos-sin-limites-vs-sankabel",
+     "g": null,
+     "k": "47989906674",
+     "l": [
+      "Sin Limites",
+      "Sankabel"
+     ],
+     "r": "Cuartos",
+     "s": 215,
+     "voz": []
+    },
+    {
+     "c": "cuartos-giansito-vs-majiztral",
+     "g": null,
+     "k": "47989906674",
+     "l": [
+      "giansito",
+      "Majiztral"
+     ],
+     "r": "Cuartos",
+     "s": 280,
+     "voz": []
+    },
+    {
+     "c": "semifinales-dios-vs-leyenda",
+     "g": null,
+     "k": "47989906674",
+     "l": [
+      "Dios",
+      "Leyenda"
+     ],
+     "r": "Semifinales",
+     "s": 120,
+     "voz": []
+    },
+    {
+     "c": "cuartos-dios-vs-criszj",
+     "g": null,
+     "k": "47989906674",
+     "l": [
+      "Dios",
+      "CrisZJ"
+     ],
+     "r": "Cuartos",
+     "s": 224,
+     "voz": []
+    }
+   ],
+   "sv": "FDS"
+  },
+  "1579676424992985130": {
+   "b": [
+    {
+     "c": "cuartos-zoro-vs-dios-vs-leonart",
+     "g": null,
+     "k": "47989906674",
+     "l": [
+      "Zoro",
+      "Dios",
+      "Leonart"
+     ],
+     "r": "Cuartos",
+     "s": 330,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mc-arepa-vs-giansito-vs-sol",
+     "g": null,
+     "k": "47989906674",
+     "l": [
+      "Mc arepa",
+      "giansito",
+      "SOL"
+     ],
+     "r": "Cuartos",
+     "s": 340,
+     "voz": []
+    },
+    {
+     "c": "cuartos-artezzy-vs-vilca-vs-sankabel",
+     "g": null,
+     "k": "47989906674",
+     "l": [
+      "Artezzy",
+      "Vilca",
+      "Sankabel"
+     ],
+     "r": "Cuartos",
+     "s": 525,
+     "voz": []
+    }
+   ],
+   "sv": "FDS"
+  },
+  "1579678604839882813": {
+   "b": [
+    {
+     "c": "cuartos-shuliott-bruno-vs-makmah-trelok-vs-zignos-deuxs",
+     "g": null,
+     "k": "48010147339",
+     "l": [
+      "SHULIOTT + bruno",
+      "Makmah + Trelok",
+      "Zignos + Deuxs"
+     ],
+     "r": "Cuartos",
+     "s": 465,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mt-lil-monja-vs-under-darnbless-vs-gamma-ikonoxx",
+     "g": null,
+     "k": "48010147339",
+     "l": [
+      "MT + lil monja",
+      "Under + DarnBless",
+      "Gamma + ikonoxx"
+     ],
+     "r": "Cuartos",
+     "s": 685,
+     "voz": []
+    },
+    {
+     "c": "cuartos-keider-trelok-vs-nc-gocho-vs-neo-tam",
+     "g": null,
+     "k": "48010147339",
+     "l": [
+      "Keider + Trelok",
+      "NC + Gocho",
+      "Neo + Tam"
+     ],
+     "r": "Cuartos",
+     "s": 675,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1579678905902702723": {
+   "b": [
+    {
+     "c": "cuartos-lil-monja-mt-vs-eze-zockret",
+     "g": null,
+     "k": "48010147339",
+     "l": [
+      "lil monja + MT",
+      "Eze + ZOCKRET"
+     ],
+     "r": "Cuartos",
+     "s": 280,
+     "voz": []
+    },
+    {
+     "c": "cuartos-leonart-xervoe-vs-under-darnbless",
+     "g": null,
+     "k": "48010147339",
+     "l": [
+      "Leonart + Xervoe",
+      "Under + DarnBless"
+     ],
+     "r": "Cuartos",
+     "s": 390,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1579884522021986358": {
+   "b": [
+    {
+     "c": "semifinales-ziarkl-vs-gus",
+     "g": null,
+     "k": "48123580641",
+     "l": [
+      "ziarkl",
+      "Gus"
+     ],
+     "r": "Semifinales",
+     "s": 965,
+     "voz": []
+    },
+    {
+     "c": "cuartos-ziarki-vs-xplicit",
+     "g": null,
+     "k": "48123580641",
+     "l": [
+      "ZiarKI",
+      "Xplicit"
+     ],
+     "r": "Cuartos",
+     "s": 285,
+     "voz": []
+    },
+    {
+     "c": "cuartos-last-vs-marcos",
+     "g": null,
+     "k": "48123580641",
+     "l": [
+      "LAST",
+      "Marcos"
+     ],
+     "r": "Cuartos",
+     "s": 195,
+     "voz": []
+    },
+    {
+     "c": "semifinales-lso-vs-marcos",
+     "g": null,
+     "k": "48123580641",
+     "l": [
+      "LSO",
+      "Marcos"
+     ],
+     "r": "Semifinales",
+     "s": 245,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1579961547751686248": {
+   "b": [
+    {
+     "c": "cuartos-refran-vs-leyenda",
+     "g": null,
+     "k": "48186147111",
+     "l": [
+      "Refran",
+      "Leyenda"
+     ],
+     "r": "Cuartos",
+     "s": 223,
+     "voz": []
+    },
+    {
+     "c": "semifinales-assuan-vs-refran",
+     "g": null,
+     "k": "48186147111",
+     "l": [
+      "Assuan",
+      "Refran"
+     ],
+     "r": "Semifinales",
+     "s": 231,
+     "voz": []
+    }
+   ],
+   "sv": "FVS"
+  },
+  "1579973376292814891": {
+   "b": [
+    {
+     "c": "tercer-puesto-artezzy-vs-giansito",
+     "g": null,
+     "k": "48199961668",
+     "l": [
+      "Artezzy",
+      "giansito"
+     ],
+     "r": "Tercer puesto",
+     "s": 483,
+     "voz": []
+    },
+    {
+     "c": "cuartos-artezzy-vs-zackchess",
+     "g": null,
+     "k": "48199961668",
+     "l": [
+      "Artezzy",
+      "ZackChess"
+     ],
+     "r": "Cuartos",
+     "s": 165,
+     "voz": []
+    },
+    {
+     "c": "semifinales-alessan-vs-giansito",
+     "g": null,
+     "k": "48199961668",
+     "l": [
+      "Alessan",
+      "giansito"
+     ],
+     "r": "Semifinales",
+     "s": 82,
+     "voz": []
+    }
+   ],
+   "sv": "FDS"
+  },
+  "1580003980560433276": {
+   "b": [
+    {
+     "c": "semifinales-vlade-vs-luz",
+     "g": null,
+     "k": "48208529895",
+     "l": [
+      "Vlade",
+      "Luz"
+     ],
+     "r": "Semifinales",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "cuartos-dyzz-vs-luz",
+     "g": null,
+     "k": "48208529895",
+     "l": [
+      "Dyzz",
+      "Luz"
+     ],
+     "r": "Cuartos",
+     "s": 330,
+     "voz": []
+    }
+   ],
+   "sv": "FVS"
+  },
+  "1580044073727696987": {
+   "b": [
+    {
+     "c": "cuartos-criszj-vs-saiko",
+     "g": null,
+     "k": "48247290170",
+     "l": [
+      "CrisZJ",
+      "Saiko"
+     ],
+     "r": "Cuartos",
+     "s": 220,
+     "voz": []
+    },
+    {
+     "c": "cuartos-bau-vs-rodas",
+     "g": null,
+     "k": "48247290170",
+     "l": [
+      "Bau",
+      "Rodas"
+     ],
+     "r": "Cuartos",
+     "s": 467,
+     "voz": []
+    },
+    {
+     "c": "cuartos-molusco-vs-rodas-r",
+     "g": null,
+     "k": "48247290170",
+     "l": [
+      "Molusco",
+      "Rödas [R]"
+     ],
+     "r": "Cuartos",
+     "s": 410,
+     "voz": []
+    },
+    {
+     "c": "semifinales-rodas-vs-bau",
+     "g": null,
+     "k": "48247290170",
+     "l": [
+      "Rodas",
+      "Bau"
+     ],
+     "r": "Semifinales",
+     "s": 407,
+     "voz": []
+    }
+   ],
+   "sv": "SGR"
+  },
+  "1580298183727386856": {
+   "b": [
+    {
+     "c": "cuartos-cinexfilo-vs-vlade-vs-keider-adriagner-vs-oasis",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Cinexfilo",
+      "Vlade",
+      "Keider + Adriagner",
+      "Oasis"
+     ],
+     "r": "Cuartos",
+     "s": 385,
+     "voz": []
+    },
+    {
+     "c": "octavos-joaco-zeo-vs-darnbles-vs-refran-vs-keider-adriagner",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Joaco Zeo",
+      "darnbles",
+      "Refran",
+      "Keider + Adriagner"
+     ],
+     "r": "Octavos",
+     "s": 350,
+     "voz": []
+    },
+    {
+     "c": "cuartos-sanito-vs-agus-vs-okam",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Sanito",
+      "Agus",
+      "OKAM"
+     ],
+     "r": "Cuartos",
+     "s": 285,
+     "voz": []
+    },
+    {
+     "c": "cuartos-kaizz-vs-cronox-launok-vs-refran",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Kaizz",
+      "Cronox + Launok",
+      "Refran"
+     ],
+     "r": "Cuartos",
+     "s": 300,
+     "voz": []
+    },
+    {
+     "c": "octavos-agus-vs-scroleo-vs-garxzii-vs-kaizz-vs-oasis",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Agus",
+      "Scroleo",
+      "Garxzii",
+      "Kaizz",
+      "Oasis"
+     ],
+     "r": "Octavos",
+     "s": 550,
+     "voz": []
+    },
+    {
+     "c": "semifinales-kaizz-vs-agus",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Kaizz",
+      "Agus"
+     ],
+     "r": "Semifinales",
+     "s": 105,
+     "voz": []
+    },
+    {
+     "c": "semifinales-nemmii-as-vs-oasis",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "nemmii_as",
+      "Oasis"
+     ],
+     "r": "Semifinales",
+     "s": 315,
+     "voz": []
+    },
+    {
+     "c": "octavos-vlade-vs-messi-vs-darnbless-vs-cronox-vs-andres",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Vlade",
+      "Messi",
+      "DarnBless",
+      "Cronox",
+      "Andres"
+     ],
+     "r": "Octavos",
+     "s": 461,
+     "voz": []
+    },
+    {
+     "c": "final-agus-vs-oasis",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Agus",
+      "Oasis"
+     ],
+     "r": "Final",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "cuartos-andres-vs-joaco-zeo-vs-nemmii-as",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Andres",
+      "Joaco Zeo",
+      "nemmii_as"
+     ],
+     "r": "Cuartos",
+     "s": 275,
+     "voz": []
+    },
+    {
+     "c": "octavos-xplicit-vs-diegom-vs-okam-vs-cinexfilo-vs-sanito",
+     "g": null,
+     "k": "48414076420",
+     "l": [
+      "Xplicit",
+      "DiegoM",
+      "OKAM",
+      "Cinexfilo",
+      "Sanito"
+     ],
+     "r": "Octavos",
+     "s": 478,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1580305760888291349": {
+   "b": [
+    {
+     "c": "cuartos-player-vs-darnbless",
+     "g": null,
+     "k": "48439213911",
+     "l": [
+      "Player",
+      "DarnBless"
+     ],
+     "r": "Cuartos",
+     "s": 380,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1580395907810201681": {
+   "b": [
+    {
+     "c": "semifinales-t-ki-vs-makmah",
+     "g": null,
+     "k": "48479111002",
+     "l": [
+      "TøKīØ🦠🧠",
+      "Makmah"
+     ],
+     "r": "Semifinales",
+     "s": 560,
+     "voz": []
+    },
+    {
+     "c": "semifinales-leiter-vs-vilca",
+     "g": null,
+     "k": "48479111002",
+     "l": [
+      "Leiter",
+      "Vilca"
+     ],
+     "r": "Semifinales",
+     "s": 435,
+     "voz": []
+    },
+    {
+     "c": "cuartos-vilca-vs-cinefilo",
+     "g": null,
+     "k": "48479111002",
+     "l": [
+      "Vilca",
+      "Cinefilo"
+     ],
+     "r": "Cuartos",
+     "s": 385,
+     "voz": []
+    },
+    {
+     "c": "cuartos-darblees-vs-makmah",
+     "g": null,
+     "k": "48479111002",
+     "l": [
+      "DARBLEES",
+      "Makmah"
+     ],
+     "r": "Cuartos",
+     "s": 240,
+     "voz": []
+    },
+    {
+     "c": "final-leiter-vs-t-ki",
+     "g": null,
+     "k": "48479111002",
+     "l": [
+      "Leiter",
+      "TøKīØ🦠🧠"
+     ],
+     "r": "Final",
+     "s": 160,
+     "voz": []
+    },
+    {
+     "c": "cuartos-dios-vs-t-ki",
+     "g": null,
+     "k": "48479111002",
+     "l": [
+      "Dios",
+      "TøKīØ🦠🧠"
+     ],
+     "r": "Cuartos",
+     "s": 675,
+     "voz": []
+    }
+   ],
+   "sv": "UFLUC"
+  },
+  "1580781580375294134": {
+   "b": [
+    {
+     "c": "semifinales-okam-vs-sylver",
+     "g": null,
+     "k": "48709104051",
+     "l": [
+      "OKAM",
+      "SYLVER"
+     ],
+     "r": "Semifinales",
+     "s": 265,
+     "voz": []
+    }
+   ],
+   "sv": "CHZ"
+  },
+  "1580988491834204273": {
+   "b": [
+    {
+     "c": "final-marcos-vs-saz",
+     "g": null,
+     "k": "48862866177",
+     "l": [
+      "Marcos",
+      "Saz"
+     ],
+     "r": "Final",
+     "s": 1135,
+     "voz": []
+    },
+    {
+     "c": "cuartos-krish-vs-saz",
+     "g": null,
+     "k": "48862866177",
+     "l": [
+      "Krish",
+      "Saz"
+     ],
+     "r": "Cuartos",
+     "s": 310,
+     "voz": []
+    },
+    {
+     "c": "cuartos-onzass-vs-marcos",
+     "g": null,
+     "k": "48862866177",
+     "l": [
+      "ONZASS",
+      "Marcos"
+     ],
+     "r": "Cuartos",
+     "s": 340,
+     "voz": []
+    },
+    {
+     "c": "cuartos-cast-vs-efimero",
+     "g": null,
+     "k": "48862866177",
+     "l": [
+      "Cast",
+      "Efimero"
+     ],
+     "r": "Cuartos",
+     "s": 210,
+     "voz": []
+    },
+    {
+     "c": "semifinales-marcos-vs-ruvick",
+     "g": null,
+     "k": "48862866177",
+     "l": [
+      "Marcos",
+      "Ruvick"
+     ],
+     "r": "Semifinales",
+     "s": 265,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1581027964907294874": {
+   "b": [
+    {
+     "c": "cuartos-julda-vs-player",
+     "g": null,
+     "k": "48908997457",
+     "l": [
+      "Julda",
+      "Player"
+     ],
+     "r": "Cuartos",
+     "s": 580,
+     "voz": []
+    },
+    {
+     "c": "cuartos-dios-vs-panchok",
+     "g": null,
+     "k": "48908997457",
+     "l": [
+      "Dios",
+      "Panchok"
+     ],
+     "r": "Cuartos",
+     "s": 150,
+     "voz": []
+    },
+    {
+     "c": "final-panchok-vs-dios",
+     "g": null,
+     "k": "48908997457",
+     "l": [
+      "Panchok",
+      "Dios"
+     ],
+     "r": "Final",
+     "s": 410,
+     "voz": []
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1581055986280435756": {
+   "b": [
+    {
+     "c": "cuartos-kusoh-vs-caliz-vs-jj",
+     "g": null,
+     "k": "49009324237",
+     "l": [
+      "Kusoh",
+      "Calíz",
+      "JJ"
+     ],
+     "r": "Cuartos",
+     "s": 170,
+     "voz": []
+    },
+    {
+     "c": "semifinales-refran-vs-campoy",
+     "g": null,
+     "k": "49009324237",
+     "l": [
+      "Refran",
+      "Campoy"
+     ],
+     "r": "Semifinales",
+     "s": 615,
+     "voz": []
+    },
+    {
+     "c": "cuartos-jz-vs-refran-vs-mc-glock",
+     "g": null,
+     "k": "49009324237",
+     "l": [
+      "JZ",
+      "Refran",
+      "Mc Glock"
+     ],
+     "r": "Cuartos",
+     "s": 315,
+     "voz": []
+    },
+    {
+     "c": "semifinales-pichulamc-vs-kusoh",
+     "g": null,
+     "k": "49009324237",
+     "l": [
+      "PichulaMc",
+      "Kusoh"
+     ],
+     "r": "Semifinales",
+     "s": 325,
+     "voz": []
+    },
+    {
+     "c": "cuartos-campoy-vs-dios-vs-assusan",
+     "g": null,
+     "k": "49009324237",
+     "l": [
+      "Campoy",
+      "Dios",
+      "ASSUSAN"
+     ],
+     "r": "Cuartos",
+     "s": 265,
+     "voz": []
+    }
+   ],
+   "sv": "FVS"
+  },
+  "1581064818876620852": {
+   "b": [
+    {
+     "c": "cuartos-makmah-vs-onzass",
+     "g": null,
+     "k": "48915674640",
+     "l": [
+      "Makmah",
+      "ONZASS"
+     ],
+     "r": "Cuartos",
+     "s": 255,
+     "voz": []
+    },
+    {
+     "c": "semifinales-og-vs-mc-glock",
+     "g": null,
+     "k": "48915674640",
+     "l": [
+      "OG",
+      "Mc Glock"
+     ],
+     "r": "Semifinales",
+     "s": 690,
+     "voz": []
+    },
+    {
+     "c": "cuartos-number-vs-vince",
+     "g": null,
+     "k": "48915674640",
+     "l": [
+      "Number",
+      "Vince"
+     ],
+     "r": "Cuartos",
+     "s": 210,
+     "voz": []
+    },
+    {
+     "c": "semifinales-vince-vs-makmah",
+     "g": null,
+     "k": "48915674640",
+     "l": [
+      "Vince",
+      "Makmah"
+     ],
+     "r": "Semifinales",
+     "s": 340,
+     "voz": []
+    },
+    {
+     "c": "final-makmah-vs-og",
+     "g": null,
+     "k": "48915674640",
+     "l": [
+      "Makmah",
+      "OG"
+     ],
+     "r": "Final",
+     "s": 410,
+     "voz": []
+    },
+    {
+     "c": "cuartos-og-vs-marcos",
+     "g": null,
+     "k": "48915674640",
+     "l": [
+      "OG",
+      "Marcos"
+     ],
+     "r": "Cuartos",
+     "s": 315,
+     "voz": []
+    },
+    {
+     "c": "cuartos-mc-glock-vs-rbk",
+     "g": null,
+     "k": "48915674640",
+     "l": [
+      "Mc Glock",
+      "Rbk"
+     ],
+     "r": "Cuartos",
+     "s": 265,
+     "voz": []
+    }
+   ],
+   "sv": "UFLUC"
+  },
+  "1581107415921729719": {
+   "b": [
+    {
+     "c": "octavos-cinexfilo-julda-dios-vs-eber",
+     "g": null,
+     "k": "48943943633",
+     "l": [
+      "Cinexfilo + Julda + Dios",
+      "Eber"
+     ],
+     "r": "Octavos",
+     "s": 130,
+     "voz": []
+    }
+   ],
+   "sv": "CH"
+  },
+  "1581121164590457044": {
+   "b": [
+    {
+     "c": "semifinales-player-vs-cinexfilo",
+     "g": null,
+     "k": "49009334401",
+     "l": [
+      "Player",
+      "Cinexfilo"
+     ],
+     "r": "Semifinales",
+     "s": 235,
+     "voz": []
+    },
+    {
+     "c": "cuartos-sin-limites-vs-player",
+     "g": null,
+     "k": "49009334401",
+     "l": [
+      "Sin Limites",
+      "Player"
+     ],
+     "r": "Cuartos",
+     "s": 175,
+     "voz": []
+    },
+    {
+     "c": "cuartos-ragna-vs-sainos",
+     "g": null,
+     "k": "49009334401",
+     "l": [
+      "Ragna",
+      "Sainos"
+     ],
+     "r": "Cuartos",
+     "s": 355,
+     "voz": []
+    },
+    {
+     "c": "octavos-sin-limites-vs-sainos",
+     "g": null,
+     "k": "49009334401",
+     "l": [
+      "Sin Limites",
+      "Sainos"
+     ],
+     "r": "Octavos",
+     "s": 210,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mito-vs-sainos",
+     "g": null,
+     "k": "49009334401",
+     "l": [
+      "Mito",
+      "Sainos"
+     ],
+     "r": "Semifinales",
+     "s": 214,
+     "voz": []
+    },
+    {
+     "c": "final-player-vs-sainos",
+     "g": null,
+     "k": "49009334401",
+     "l": [
+      "Player",
+      "Sainos"
+     ],
+     "r": "Final",
+     "s": 490,
+     "voz": []
+    },
+    {
+     "c": "octavos-mito-vs-joshema",
+     "g": null,
+     "k": "49009334401",
+     "l": [
+      "Mito",
+      "Joshema"
+     ],
+     "r": "Octavos",
+     "s": 170,
+     "voz": []
+    }
+   ],
+   "sv": "FRZ"
+  },
+  "1581131797889294430": {
+   "b": [
+    {
+     "c": "semifinales-zignos-vs-makmah",
+     "g": null,
+     "k": "48954631338",
+     "l": [
+      "Zignos",
+      "Makmah"
+     ],
+     "r": "Semifinales",
+     "s": 395,
+     "voz": []
+    },
+    {
+     "c": "cuartos-bau-vs-bishop",
+     "g": null,
+     "k": "48954631338",
+     "l": [
+      "Bau",
+      "Bishop"
+     ],
+     "r": "Cuartos",
+     "s": 280,
+     "voz": []
+    },
+    {
+     "c": "semifinales-sainos-vs-bau",
+     "g": null,
+     "k": "48954631338",
+     "l": [
+      "Sainos",
+      "Bau"
+     ],
+     "r": "Semifinales",
+     "s": 960,
+     "voz": []
+    },
+    {
+     "c": "cuartos-juancin-vs-zignos",
+     "g": null,
+     "k": "48954631338",
+     "l": [
+      "JUANCÍN",
+      "Zignos"
+     ],
+     "r": "Cuartos",
+     "s": 360,
+     "voz": []
+    },
+    {
+     "c": "cuartos-makmah-vs-rodas",
+     "g": null,
+     "k": "48954631338",
+     "l": [
+      "Makmah",
+      "Rodas"
+     ],
+     "r": "Cuartos",
+     "s": 385,
+     "voz": []
+    },
+    {
+     "c": "final-zignos-vs-sainos",
+     "g": null,
+     "k": "48954631338",
+     "l": [
+      "Zignos",
+      "Sainos"
+     ],
+     "r": "Final",
+     "s": 690,
+     "voz": []
+    }
+   ],
+   "sv": "SGR"
+  },
+  "1581379057831121058": {
+   "b": [
+    {
+     "c": "final-hvnzo-keider-gus-majiztral-og-vs-lambroggini-oasis-six-luzzano-agus",
+     "g": null,
+     "k": "49042592809",
+     "l": [
+      "hvnzo + Keider + Gus + Majiztral + OG",
+      "Lambroggini + Oasis + Six + Luzzano + Agus"
+     ],
+     "r": "Final",
+     "s": 1200,
+     "voz": []
+    },
+    {
+     "c": "octavos-okam-vs-majiztral-vs-marcos",
+     "g": null,
+     "k": "49042592809",
+     "l": [
+      "OKAM",
+      "Majiztral",
+      "Marcos"
+     ],
+     "r": "Octavos",
+     "s": 245,
+     "voz": []
+    },
+    {
+     "c": "cuartos-six-paria-vs-luzzano-agus",
+     "g": null,
+     "k": "49042592809",
+     "l": [
+      "Six + Paria",
+      "Luzzano + Agus"
+     ],
+     "r": "Cuartos",
+     "s": 585,
+     "voz": []
+    },
+    {
+     "c": "cuartos-hvnzo-keider-vs-gus-julda",
+     "g": null,
+     "k": "49042592809",
+     "l": [
+      "hvnzo + Keider",
+      "Gus + Julda"
+     ],
+     "r": "Cuartos",
+     "s": 315,
+     "voz": []
+    },
+    {
+     "c": "octavos-paria-vs-cinexfilo-vs-six-vs-gocho",
+     "g": null,
+     "k": "49042592809",
+     "l": [
+      "Paria",
+      "Cinexfilo",
+      "Six",
+      "Gocho"
+     ],
+     "r": "Octavos",
+     "s": 270,
+     "voz": []
+    },
+    {
+     "c": "semifinales-hvnzo-keider-gus-vs-marcos-majiztral-meta",
+     "g": null,
+     "k": "49042592809",
+     "l": [
+      "hvnzo + Keider + Gus",
+      "Marcos + Majiztral + Meta"
+     ],
+     "r": "Semifinales",
+     "s": 500,
+     "voz": []
+    },
+    {
+     "c": "cuartos-lambroggini-oasis-vs-akus-pichulamc",
+     "g": null,
+     "k": "49042592809",
+     "l": [
+      "Lambroggini + Oasis",
+      "Akus + PichulaMc"
+     ],
+     "r": "Cuartos",
+     "s": 460,
+     "voz": []
+    },
+    {
+     "c": "octavos-oasis-vs-crakero-vs-lambroggini",
+     "g": null,
+     "k": "49042592809",
+     "l": [
+      "Oasis",
+      "crakero",
+      "Lambroggini"
+     ],
+     "r": "Octavos",
+     "s": 185,
+     "voz": []
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1581727678338437275": {
+   "b": [
+    {
+     "c": "octavos-pomberito-vs-west",
+     "g": null,
+     "k": "49194658618",
+     "l": [
+      "Pomberito",
+      "West"
+     ],
+     "r": "Octavos",
+     "s": 90,
+     "voz": [
+      [
+       "1528137363262279902"
+      ],
+      [
+       "1554981136847872064"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-og-vs-dxg",
+     "g": 0,
+     "k": "49194658618",
+     "l": [
+      "OG",
+      "dxg"
+     ],
+     "r": "Octavos",
+     "s": 455,
+     "voz": [
+      [
+       "425356695309516810"
+      ],
+      [
+       "1223701976655859805"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-makmah-vs-kzaone",
+     "g": 0,
+     "k": "49194658618",
+     "l": [
+      "Makmah",
+      "KZAONE"
+     ],
+     "r": "Cuartos",
+     "s": 265,
+     "voz": [
+      [
+       "897942226955563068"
+      ],
+      [
+       "800272272753033246"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-pomberito-vs-makmah",
+     "g": null,
+     "k": "49194658618",
+     "l": [
+      "Pomberito",
+      "Makmah"
+     ],
+     "r": "Semifinales",
+     "s": 655,
+     "voz": [
+      [
+       "1431738563330052239"
+      ],
+      [
+       "897942226955563068"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-prosu-vs-mathhias",
+     "g": 0,
+     "k": "49194658618",
+     "l": [
+      "Prosu",
+      "Mathhias"
+     ],
+     "r": "Octavos",
+     "s": 380,
+     "voz": [
+      [
+       "1177668622227886112"
+      ],
+      [
+       "1177916322122833933"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-og-vs-prosu",
+     "g": 1,
+     "k": "49194658618",
+     "l": [
+      "OG",
+      "Prosu"
+     ],
+     "r": "Cuartos",
+     "s": 220,
+     "voz": [
+      [
+       "425356695309516810"
+      ],
+      [
+       "1177668622227886112"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-jj-vs-kzaone",
+     "g": 1,
+     "k": "49194658618",
+     "l": [
+      "JJ",
+      "KZAONE"
+     ],
+     "r": "Octavos",
+     "s": 400,
+     "voz": [
+      [
+       "1097650470476070995"
+      ],
+      [
+       "800272272753033246"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-campoy-vs-pomberito",
+     "g": null,
+     "k": "49194658618",
+     "l": [
+      "Campoy",
+      "Pomberito"
+     ],
+     "r": "Cuartos",
+     "s": 385,
+     "voz": [
+      [
+       "1533174828855722102"
+      ],
+      [
+       "1431738563330052239"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-force-vs-campoy",
+     "g": 1,
+     "k": "49194658618",
+     "l": [
+      "Force",
+      "Campoy"
+     ],
+     "r": "Octavos",
+     "s": 385,
+     "voz": [
+      [
+       "884190151180447744"
+      ],
+      [
+       "1533174828855722102"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-saiko-vs-carlosmo",
+     "g": 1,
+     "k": "49194658618",
+     "l": [
+      "Saiko",
+      "Carlosmo"
+     ],
+     "r": "Octavos",
+     "s": 350,
+     "voz": [
+      [
+       "942540846685909002"
+      ],
+      [
+       "1252731911726567496"
+      ]
+     ]
+    }
+   ],
+   "sv": "FVS"
+  },
+  "1581852550335045734": {
+   "b": [
+    {
+     "c": "octavos-eidp-vs-tavo-vs-jone3-vs-onzass",
+     "g": null,
+     "k": "49211929721",
+     "l": [
+      "EIDP",
+      "Tavo",
+      "JOne3",
+      "ONZASS"
+     ],
+     "r": "Octavos",
+     "s": 300,
+     "voz": [
+      [
+       "595648807920861205"
+      ],
+      [],
+      [],
+      [
+       "345317656288559125"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-liberia-vs-doble-h-vs-gus-vs-senticide-vs-jobaking-vs-taniel-vs-sanito",
+     "g": null,
+     "k": "49211929721",
+     "l": [
+      "Liberia",
+      "doble h",
+      "Gus",
+      "Senticide",
+      "Jobaking",
+      "taniel",
+      "Sanito"
+     ],
+     "r": "Octavos",
+     "s": 320,
+     "voz": [
+      [
+       "1357796427191029932"
+      ],
+      [
+       "1521997918389665986"
+      ],
+      [
+       "989640104765177956"
+      ],
+      [],
+      [
+       "1095893775383023708"
+      ],
+      [],
+      [
+       "1566423995677679750"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-darnbless-vs-adriagner-keider-drexx-vs-criszj",
+     "g": null,
+     "k": "49211929721",
+     "l": [
+      "DarnBless",
+      "Adriagner + Keider + Drexx",
+      "CrisZJ"
+     ],
+     "r": "Octavos",
+     "s": 350,
+     "voz": [
+      [
+       "1508771760709963930"
+      ],
+      [
+       "1316490165836972104",
+       "1437913232407920770",
+       "1150099153238630410"
+      ],
+      []
+     ]
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1582141084124061829": {
+   "b": [
+    {
+     "c": "cuartos-ranamexica-vs-mco",
+     "g": null,
+     "k": "49413490199",
+     "l": [
+      "RanaMexica",
+      "MCO"
+     ],
+     "r": "Cuartos",
+     "s": 285,
+     "voz": [
+      [
+       "1548906948307451906"
+      ],
+      [
+       "1048744067313451050"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-3-hanzo-vs-darnbless",
+     "g": null,
+     "k": "49413490199",
+     "l": [
+      "3.Hanzo",
+      "DarnBless"
+     ],
+     "r": "Cuartos",
+     "s": 260,
+     "voz": [
+      [
+       "1564093948027215953"
+      ],
+      [
+       "1508771760709963930"
+      ]
+     ]
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1582150788212330538": {
+   "b": [
+    {
+     "c": "cuartos-hvnzo-vs-darnbless",
+     "g": 1,
+     "k": "49413490199",
+     "l": [
+      "hvnzo",
+      "DarnBless"
+     ],
+     "r": "Cuartos",
+     "s": 435,
+     "voz": [
+      [
+       "1577706142665015471"
+      ],
+      [
+       "1508771760709963930"
+      ]
+     ]
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1582152635484475505": {
+   "b": [
+    {
+     "c": "filtros-prosu-vs-sami-vs-juasmio-vs-last",
+     "g": 1,
+     "k": "49437756546",
+     "l": [
+      "Prosu",
+      "Sami",
+      "Juasmio",
+      "LAST"
+     ],
+     "r": "Filtros",
+     "s": 595,
+     "voz": [
+      [
+       "1177668622227886112"
+      ],
+      [
+       "449113651274579969"
+      ],
+      [
+       "729439360545587291"
+      ],
+      [
+       "483070865081237505"
+      ]
+     ]
+    },
+    {
+     "c": "filtros-number-ve-vs-bloody-vs-juanpa-vs-colesito",
+     "g": null,
+     "k": "49437756546",
+     "l": [
+      "Number VE",
+      "Bloody",
+      "Juanpa",
+      "Colesito"
+     ],
+     "r": "Filtros",
+     "s": 280,
+     "voz": [
+      [],
+      [
+       "692881329573986317"
+      ],
+      [
+       "918750979724288040"
+      ],
+      [
+       "790016013680771102"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-bloody-vs-vandu",
+     "g": 0,
+     "k": "49437756546",
+     "l": [
+      "Bloody",
+      "Vandu"
+     ],
+     "r": "Cuartos",
+     "s": 220,
+     "voz": [
+      [
+       "692881329573986317"
+      ],
+      [
+       "613552853302378527"
+      ]
+     ]
+    },
+    {
+     "c": "filtros-dios-vs-thaniel-vs-gus-vs-cj",
+     "g": 3,
+     "k": "49437756546",
+     "l": [
+      "Dios",
+      "Thaniel",
+      "Gus",
+      "CJ"
+     ],
+     "r": "Filtros",
+     "s": 245,
+     "voz": [
+      [
+       "1204164715350196284"
+      ],
+      [
+       "1400122840606441603"
+      ],
+      [
+       "989640104765177956"
+      ],
+      [
+       "523278233060245535"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-sami-vs-bloody",
+     "g": 0,
+     "k": "49437756546",
+     "l": [
+      "Sami",
+      "Bloody"
+     ],
+     "r": "Semifinales",
+     "s": 465,
+     "voz": [
+      [
+       "449113651274579969"
+      ],
+      [
+       "692881329573986317"
+      ]
+     ]
+    },
+    {
+     "c": "filtros-vandu-vs-volk-vs-ihan-vs-kyss",
+     "g": null,
+     "k": "49437756546",
+     "l": [
+      "Vandu",
+      "Volk",
+      "ihan",
+      "Kyss"
+     ],
+     "r": "Filtros",
+     "s": 255,
+     "voz": [
+      [
+       "613552853302378527"
+      ],
+      [
+       "821530601378545685"
+      ],
+      [],
+      [
+       "1190746928774922311"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-sami-vs-colesito",
+     "g": 0,
+     "k": "49437756546",
+     "l": [
+      "Sami",
+      "Colesito"
+     ],
+     "r": "Cuartos",
+     "s": 338,
+     "voz": [
+      [
+       "449113651274579969"
+      ],
+      [
+       "790016013680771102"
+      ]
+     ]
+    },
+    {
+     "c": "final-sami-vs-cj",
+     "g": 1,
+     "k": "49437756546",
+     "l": [
+      "Sami",
+      "CJ"
+     ],
+     "r": "Final",
+     "s": 415,
+     "voz": [
+      [
+       "449113651274579969"
+      ],
+      [
+       "523278233060245535"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-cj-vs-volk",
+     "g": 0,
+     "k": "49437756546",
+     "l": [
+      "CJ",
+      "Volk"
+     ],
+     "r": "Semifinales",
+     "s": 435,
+     "voz": [
+      [
+       "523278233060245535"
+      ],
+      [
+       "821530601378545685"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-kyss-vs-cj",
+     "g": 1,
+     "k": "49437756546",
+     "l": [
+      "Kyss",
+      "CJ"
+     ],
+     "r": "Cuartos",
+     "s": 195,
+     "voz": [
+      [
+       "1190746928774922311"
+      ],
+      [
+       "523278233060245535"
+      ]
+     ]
+    }
+   ],
+   "sv": "DW"
+  },
+  "1582178278423265373": {
+   "b": [
+    {
+     "c": "cuartos-player-vs-dios",
+     "g": 1,
+     "k": "49473200623",
+     "l": [
+      "Player",
+      "Dios"
+     ],
+     "r": "Cuartos",
+     "s": 690,
+     "voz": [
+      [
+       "817387658656874536"
+      ],
+      [
+       "1204164715350196284"
+      ]
+     ]
+    },
+    {
+     "c": "final-last-vs-soulb",
+     "g": 1,
+     "k": "49473200623",
+     "l": [
+      "LAST",
+      "Soulb"
+     ],
+     "r": "Final",
+     "s": 610,
+     "voz": [
+      [
+       "483070865081237505"
+      ],
+      [
+       "645308964141137952"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-last-vs-dios",
+     "g": 0,
+     "k": "49473200623",
+     "l": [
+      "LAST",
+      "Dios"
+     ],
+     "r": "Semifinales",
+     "s": 338,
+     "voz": [
+      [
+       "483070865081237505"
+      ],
+      [
+       "1204164715350196284"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-caliz-vs-vilca",
+     "g": 0,
+     "k": "49473200623",
+     "l": [
+      "Calíz",
+      "Vilca"
+     ],
+     "r": "Cuartos",
+     "s": 270,
+     "voz": [
+      [
+       "1546111597343146044"
+      ],
+      [
+       "846870712950194196"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-darnbless-vs-soulb-vs-linzenin",
+     "g": 1,
+     "k": "49473200623",
+     "l": [
+      "DarnBless",
+      "Soulb",
+      "LINZENIN"
+     ],
+     "r": "Cuartos",
+     "s": 356,
+     "voz": [
+      [
+       "1508771760709963930"
+      ],
+      [
+       "645308964141137952"
+      ],
+      []
+     ]
+    }
+   ],
+   "sv": "LKR"
+  },
+  "1582210847927967899": {
+   "b": [
+    {
+     "c": "cuartos-t-ki-vs-vilca",
+     "g": 0,
+     "k": "49473200623",
+     "l": [
+      "TøKīØ🦠🧠",
+      "Vilca"
+     ],
+     "r": "Cuartos",
+     "s": 510,
+     "voz": [
+      [
+       "1249980492951060561"
+      ],
+      [
+       "846870712950194196"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-dios-vs-matito",
+     "g": 0,
+     "k": "49473200623",
+     "l": [
+      "Dios",
+      "MATITO"
+     ],
+     "r": "Cuartos",
+     "s": 399,
+     "voz": [
+      [
+       "1204164715350196284"
+      ],
+      [
+       "1555731451180482560"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-molusco-vs-dios",
+     "g": 1,
+     "k": "49473200623",
+     "l": [
+      "Molusco",
+      "Dios"
+     ],
+     "r": "Semifinales",
+     "s": 270,
+     "voz": [
+      [
+       "1363285354442133778"
+      ],
+      [
+       "1204164715350196284"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-molusco-vs-last",
+     "g": 0,
+     "k": "49473200623",
+     "l": [
+      "Molusco",
+      "LAST"
+     ],
+     "r": "Cuartos",
+     "s": 130,
+     "voz": [
+      [
+       "1363285354442133778"
+      ],
+      [
+       "483070865081237505"
+      ]
+     ]
+    },
+    {
+     "c": "final-dios-vs-t-ki",
+     "g": null,
+     "k": "49473200623",
+     "l": [
+      "Dios",
+      "TøKīØ🦠🧠"
+     ],
+     "r": "Final",
+     "s": 256,
+     "voz": [
+      [
+       "1204164715350196284"
+      ],
+      [
+       "1249980492951060561"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-player-vs-t-ki",
+     "g": 1,
+     "k": "49473200623",
+     "l": [
+      "Player",
+      "TøKīØ🦠🧠"
+     ],
+     "r": "Semifinales",
+     "s": 788,
+     "voz": [
+      [
+       "817387658656874536"
+      ],
+      [
+       "1249980492951060561"
+      ]
+     ]
+    }
+   ],
+   "sv": "LKR"
+  },
+  "1582470254037180459": {
+   "b": [
+    {
+     "c": "semifinales-leonart-vs-vandu",
+     "g": 1,
+     "k": "49656660268",
+     "l": [
+      "Leonart",
+      "Vandu"
+     ],
+     "r": "Semifinales",
+     "s": 190,
+     "voz": [
+      [
+       "1440039366654165212"
+      ],
+      [
+       "613552853302378527"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-jobaking-vs-eidp",
+     "g": null,
+     "k": "49656660268",
+     "l": [
+      "Jobaking",
+      "EIDP"
+     ],
+     "r": "Cuartos",
+     "s": 335,
+     "voz": [
+      [
+       "1095893775383023708"
+      ],
+      [
+       "595648807920861205"
+      ]
+     ]
+    }
+   ],
+   "sv": "ACAD"
+  },
+  "1582543800964874261": {
+   "b": [
+    {
+     "c": "cuartos-darnbless-vs-leyenda",
+     "g": 1,
+     "k": "49687624489",
+     "l": [
+      "DarnBless",
+      "Leyenda"
+     ],
+     "r": "Cuartos",
+     "s": 305,
+     "voz": [
+      [
+       "1508771760709963930"
+      ],
+      [
+       "1358539185778327612"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-adriagner-vs-vilca",
+     "g": null,
+     "k": "49687624489",
+     "l": [
+      "Adriagner",
+      "Vilca"
+     ],
+     "r": "Cuartos",
+     "s": 275,
+     "voz": [
+      [
+       "1316490165836972104"
+      ],
+      [
+       "846870712950194196"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-mathhias-vs-og",
+     "g": 1,
+     "k": "49687624489",
+     "l": [
+      "Mathhias",
+      "OG"
+     ],
+     "r": "Cuartos",
+     "s": 165,
+     "voz": [
+      [
+       "1177916322122833933"
+      ],
+      [
+       "425356695309516810"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-vilca-vs-leyenda",
+     "g": 0,
+     "k": "49687624489",
+     "l": [
+      "Vilca",
+      "Leyenda"
+     ],
+     "r": "Semifinales",
+     "s": 275,
+     "voz": [
+      [
+       "846870712950194196"
+      ],
+      [
+       "1358539185778327612"
+      ]
+     ]
+    },
+    {
+     "c": "final-og-vs-vilca",
+     "g": 0,
+     "k": "49687624489",
+     "l": [
+      "OG",
+      "Vilca"
+     ],
+     "r": "Final",
+     "s": 165,
+     "voz": [
+      [
+       "425356695309516810"
+      ],
+      [
+       "846870712950194196"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-thaniel-vs-og",
+     "g": 1,
+     "k": "49687624489",
+     "l": [
+      "Thaniel",
+      "OG"
+     ],
+     "r": "Semifinales",
+     "s": 210,
+     "voz": [
+      [
+       "1400122840606441603"
+      ],
+      [
+       "425356695309516810"
+      ]
+     ]
+    }
+   ],
+   "sv": "UFLUC"
+  },
+  "1582595984100429966": {
+   "b": [
+    {
+     "c": "semifinales-sol-vs-juasmio",
+     "g": 1,
+     "k": "49717831472",
+     "l": [
+      "SOL",
+      "Juasmio"
+     ],
+     "r": "Semifinales",
+     "s": 428,
+     "voz": [
+      [
+       "753104364347850772"
+      ],
+      [
+       "729439360545587291"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-eskerry-vs-juasmio",
+     "g": 1,
+     "k": "49717831472",
+     "l": [
+      "Eskerry",
+      "Juasmio"
+     ],
+     "r": "Cuartos",
+     "s": 61,
+     "voz": [
+      [
+       "618879398845743134"
+      ],
+      [
+       "729439360545587291"
+      ]
+     ]
+    },
+    {
+     "c": "final-juasmio-vs-mr-kude",
+     "g": 0,
+     "k": "49717831472",
+     "l": [
+      "Juasmio",
+      "Mr.Kude"
+     ],
+     "r": "Final",
+     "s": 846,
+     "voz": [
+      [
+       "729439360545587291"
+      ],
+      [
+       "832626921538846790"
+      ]
+     ]
+    },
+    {
+     "c": "tercer-puesto-sol-vs-twenty",
+     "g": 0,
+     "k": "49717831472",
+     "l": [
+      "SOL",
+      "Twenty"
+     ],
+     "r": "Tercer puesto",
+     "s": 58,
+     "voz": [
+      [
+       "753104364347850772"
+      ],
+      [
+       "766148636898885652"
+      ]
+     ]
+    }
+   ],
+   "sv": "FRZ"
+  },
+  "1582831410949922858": {
+   "b": [
+    {
+     "c": "semifinales-dg4-vs-majiztral",
+     "g": 1,
+     "k": "49930865227",
+     "l": [
+      "DG4",
+      "Majiztral"
+     ],
+     "r": "Semifinales",
+     "s": 230,
+     "voz": [
+      [
+       "817432890807156756"
+      ],
+      [
+       "1492228152691396720"
+      ]
+     ]
+    },
+    {
+     "c": "final-majiztral-vs-player",
+     "g": 1,
+     "k": "49930865227",
+     "l": [
+      "Majiztral",
+      "Player"
+     ],
+     "r": "Final",
+     "s": 331,
+     "voz": [
+      [
+       "1492228152691396720"
+      ],
+      [
+       "817387658656874536"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-player-vs-last",
+     "g": 0,
+     "k": "49930865227",
+     "l": [
+      "Player",
+      "LAST"
+     ],
+     "r": "Semifinales",
+     "s": 444,
+     "voz": [
+      [
+       "817387658656874536"
+      ],
+      [
+       "483070865081237505"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-krish-vs-player",
+     "g": 1,
+     "k": "49930865227",
+     "l": [
+      "Krish",
+      "Player"
+     ],
+     "r": "Cuartos",
+     "s": 370,
+     "voz": [
+      [
+       "1513620494199558295"
+      ],
+      [
+       "817387658656874536"
+      ]
+     ]
+    }
+   ],
+   "sv": "ACAD"
+  },
+  "1582861608655261828": {
+   "b": [
+    {
+     "c": "semifinales-darnbless-vs-dios",
+     "g": 0,
+     "k": "49940734641",
+     "l": [
+      "DarnBless",
+      "Dios"
+     ],
+     "r": "Semifinales",
+     "s": 580,
+     "voz": [
+      [
+       "1508771760709963930"
+      ],
+      [
+       "1204164715350196284"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-monet-vs-mats",
+     "g": null,
+     "k": "49940734641",
+     "l": [
+      "Monet",
+      "mats"
+     ],
+     "r": "Cuartos",
+     "s": 270,
+     "voz": [
+      [
+       "1501320596485701642"
+      ],
+      [
+       "597240876573392946"
+      ]
+     ]
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1582941774731542563": {
+   "b": [
+    {
+     "c": "octavos-monet-vs-ariaxer",
+     "g": 1,
+     "k": "49979116821",
+     "l": [
+      "Monet",
+      "Ariaxer"
+     ],
+     "r": "Octavos",
+     "s": 310,
+     "voz": [
+      [
+       "1501320596485701642"
+      ],
+      [
+       "659687894587277322"
+      ]
+     ]
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1582951558998528042": {
+   "b": [
+    {
+     "c": "cuartos-leyenda-vs-mat-mc",
+     "g": 1,
+     "k": "49987205602",
+     "l": [
+      "Leyenda",
+      "MAT MC"
+     ],
+     "r": "Cuartos",
+     "s": 106,
+     "voz": [
+      [
+       "1358539185778327612"
+      ],
+      [
+       "1555731451180482560"
+      ]
+     ]
+    },
+    {
+     "c": "final-monet-vs-last",
+     "g": null,
+     "k": "49987205602",
+     "l": [
+      "Monet",
+      "LAST"
+     ],
+     "r": "Final",
+     "s": 773,
+     "voz": [
+      [
+       "1501320596485701642"
+      ],
+      [
+       "483070865081237505"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-vilca-vs-monet",
+     "g": 1,
+     "k": "49987205602",
+     "l": [
+      "Vilca",
+      "Monet"
+     ],
+     "r": "Cuartos",
+     "s": 458,
+     "voz": [
+      [
+       "846870712950194196"
+      ],
+      [
+       "1501320596485701642"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-last-vs-mayeutyk",
+     "g": 0,
+     "k": "49987205602",
+     "l": [
+      "LAST",
+      "MaYeuTyK"
+     ],
+     "r": "Semifinales",
+     "s": 260,
+     "voz": [
+      [
+       "483070865081237505"
+      ],
+      [
+       "756958777126682674"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-mat-mc-vs-monet",
+     "g": 1,
+     "k": "49987205602",
+     "l": [
+      "MAT MC",
+      "Monet"
+     ],
+     "r": "Semifinales",
+     "s": 316,
+     "voz": [
+      [
+       "1555731451180482560"
+      ],
+      [
+       "1501320596485701642"
+      ]
+     ]
+    }
+   ],
+   "sv": "LKR"
+  },
+  "1583194540460744735": {
+   "b": [
+    {
+     "c": "cuartos-og-vs-kourier",
+     "g": 0,
+     "k": "50172082700",
+     "l": [
+      "OG",
+      "Kourier"
+     ],
+     "r": "Cuartos",
+     "s": 260,
+     "voz": [
+      [
+       "425356695309516810"
+      ],
+      [
+       "983935442913206303"
+      ]
+     ]
+    },
+    {
+     "c": "final-panchok-vs-og",
+     "g": 1,
+     "k": "50172082700",
+     "l": [
+      "Panchok",
+      "OG"
+     ],
+     "r": "Final",
+     "s": 680,
+     "voz": [
+      [
+       "1400508144920170577"
+      ],
+      [
+       "425356695309516810"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-leonart-vs-panchok",
+     "g": 1,
+     "k": "50172082700",
+     "l": [
+      "Leonart",
+      "Panchok"
+     ],
+     "r": "Semifinales",
+     "s": 285,
+     "voz": [
+      [
+       "1440039366654165212"
+      ],
+      [
+       "1400508144920170577"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-miniboy-vs-og",
+     "g": 1,
+     "k": "50172082700",
+     "l": [
+      "Miniboy",
+      "OG"
+     ],
+     "r": "Semifinales",
+     "s": 280,
+     "voz": [
+      [
+       "950011515434573824"
+      ],
+      [
+       "425356695309516810"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-chuwin-vs-miniboy",
+     "g": 1,
+     "k": "50172082700",
+     "l": [
+      "Chuwin",
+      "Miniboy"
+     ],
+     "r": "Cuartos",
+     "s": 230,
+     "voz": [
+      [
+       "618818177073414144"
+      ],
+      [
+       "950011515434573824"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-btrece-vs-leonart",
+     "g": 1,
+     "k": "50172082700",
+     "l": [
+      "Btrece",
+      "Leonart"
+     ],
+     "r": "Cuartos",
+     "s": 201,
+     "voz": [
+      [
+       "1490902626970239088"
+      ],
+      [
+       "1440039366654165212"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-makmah-vs-panchok",
+     "g": 1,
+     "k": "50172082700",
+     "l": [
+      "Makmah",
+      "Panchok"
+     ],
+     "r": "Cuartos",
+     "s": 268,
+     "voz": [
+      [
+       "897942226955563068"
+      ],
+      [
+       "1400508144920170577"
+      ]
+     ]
+    }
+   ],
+   "sv": "ACAD"
+  },
+  "1583214791063900303": {
+   "b": [
+    {
+     "c": "octavos-nc-vs-dios",
+     "g": null,
+     "k": "50191758921",
+     "l": [
+      "NC",
+      "Dios"
+     ],
+     "r": "Octavos",
+     "s": 240,
+     "voz": [
+      [
+       "1574183742329852005"
+      ],
+      [
+       "1204164715350196284"
+      ]
+     ]
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1583256648636694700": {
+   "b": [
+    {
+     "c": "semifinales-mayeutyk-vs-last",
+     "g": 0,
+     "k": "50239476982",
+     "l": [
+      "MaYeuTyK",
+      "LAST"
+     ],
+     "r": "Semifinales",
+     "s": 450,
+     "voz": [
+      [
+       "756958777126682674"
+      ],
+      [
+       "483070865081237505"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-makmah-vs-cinexfilo-last",
+     "g": null,
+     "k": "50239476982",
+     "l": [
+      "Makmah",
+      "Cinexfilo + LAST"
+     ],
+     "r": "Cuartos",
+     "s": 265,
+     "voz": [
+      [
+       "897942226955563068"
+      ],
+      [
+       "781971857519804417",
+       "483070865081237505"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-dios-vs-mayeutyk",
+     "g": 1,
+     "k": "50239476982",
+     "l": [
+      "Dios",
+      "MaYeuTyK"
+     ],
+     "r": "Cuartos",
+     "s": 318,
+     "voz": [
+      [
+       "1204164715350196284"
+      ],
+      [
+       "756958777126682674"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-thaniel-vs-soulb",
+     "g": 0,
+     "k": "50239476982",
+     "l": [
+      "Thaniel",
+      "Soulb"
+     ],
+     "r": "Semifinales",
+     "s": 360,
+     "voz": [
+      [
+       "1400122840606441603"
+      ],
+      [
+       "645308964141137952"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-soulb-vs-drakm",
+     "g": 0,
+     "k": "50239476982",
+     "l": [
+      "Soulb",
+      "Drakm"
+     ],
+     "r": "Cuartos",
+     "s": 301,
+     "voz": [
+      [
+       "645308964141137952"
+      ],
+      [
+       "1531514653593567424"
+      ]
+     ]
+    },
+    {
+     "c": "final-thaniel-vs-mayeutyk",
+     "g": null,
+     "k": "50239476982",
+     "l": [
+      "Thaniel",
+      "MaYeuTyK"
+     ],
+     "r": "Final",
+     "s": 450,
+     "voz": [
+      [
+       "1400122840606441603"
+      ],
+      [
+       "756958777126682674"
+      ]
+     ]
+    }
+   ],
+   "sv": "UFLUC"
+  },
+  "1583280748419350661": {
+   "b": [
+    {
+     "c": "semifinales-molt-vs-howlz",
+     "g": 1,
+     "k": "50208882560",
+     "l": [
+      "Molt",
+      "Howlz"
+     ],
+     "r": "Semifinales",
+     "s": 340,
+     "voz": [
+      [
+       "1355612971144839439"
+      ],
+      [
+       "406222602093199360"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-mtz-vs-ceim",
+     "g": 1,
+     "k": "50208882560",
+     "l": [
+      "MTZ",
+      "Céim"
+     ],
+     "r": "Semifinales",
+     "s": 391,
+     "voz": [
+      [
+       "794733304729436212"
+      ],
+      [
+       "797676003224715285"
+      ]
+     ]
+    },
+    {
+     "c": "tercer-puesto-molt-vs-mtz",
+     "g": 1,
+     "k": "50208882560",
+     "l": [
+      "Molt",
+      "MTZ"
+     ],
+     "r": "Tercer puesto",
+     "s": 150,
+     "voz": [
+      [
+       "1355612971144839439"
+      ],
+      [
+       "794733304729436212"
+      ]
+     ]
+    },
+    {
+     "c": "final-howlz-vs-ceim",
+     "g": 1,
+     "k": "50208882560",
+     "l": [
+      "Howlz",
+      "Céim"
+     ],
+     "r": "Final",
+     "s": 420,
+     "voz": [
+      [
+       "406222602093199360"
+      ],
+      [
+       "797676003224715285"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-molt-vs-t-ki",
+     "g": 0,
+     "k": "50208882560",
+     "l": [
+      "Molt",
+      "TøKīØ🦠🧠"
+     ],
+     "r": "Cuartos",
+     "s": 355,
+     "voz": [
+      [
+       "1355612971144839439"
+      ],
+      [
+       "1249980492951060561"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-howlz-vs-vilca",
+     "g": 0,
+     "k": "50208882560",
+     "l": [
+      "Howlz",
+      "Vilca"
+     ],
+     "r": "Cuartos",
+     "s": 188,
+     "voz": [
+      [
+       "406222602093199360"
+      ],
+      [
+       "846870712950194196"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-ceim-vs-mr-kude",
+     "g": 0,
+     "k": "50208882560",
+     "l": [
+      "Céim",
+      "Mr.Kude"
+     ],
+     "r": "Cuartos",
+     "s": 513,
+     "voz": [
+      [
+       "797676003224715285"
+      ],
+      [
+       "832626921538846790"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-mtz-vs-sin-limites",
+     "g": 0,
+     "k": "50208882560",
+     "l": [
+      "MTZ",
+      "Sin Limites"
+     ],
+     "r": "Cuartos",
+     "s": 216,
+     "voz": [
+      [
+       "794733304729436212"
+      ],
+      [
+       "1508623564285149357"
+      ]
+     ]
+    }
+   ],
+   "sv": "FRZ"
+  },
+  "1583358528444178527": {
+   "b": [
+    {
+     "c": "octavos-el-inge-vs-lambroggini-vs-karma",
+     "g": 1,
+     "k": "50459445120",
+     "l": [
+      "EL INGE",
+      "Lambroggini",
+      "Karma"
+     ],
+     "r": "Octavos",
+     "s": 215,
+     "voz": [
+      [
+       "1124625993265582104"
+      ],
+      [
+       "285881921744142339"
+      ],
+      [
+       "1340425162587246685"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-mco-vs-over",
+     "g": 1,
+     "k": "50459445120",
+     "l": [
+      "MCO",
+      "Over"
+     ],
+     "r": "Semifinales",
+     "s": 365,
+     "voz": [
+      [
+       "1048744067313451050"
+      ],
+      [
+       "794200141023412244"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-lambroggini-vs-tho",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "Lambroggini",
+      "THO"
+     ],
+     "r": "Cuartos",
+     "s": 250,
+     "voz": [
+      [
+       "285881921744142339"
+      ],
+      [
+       "542215330970468354"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-molt-vs-bohemio",
+     "g": 1,
+     "k": "50459445120",
+     "l": [
+      "Molt",
+      "Bohemio"
+     ],
+     "r": "Cuartos",
+     "s": 180,
+     "voz": [
+      [
+       "1355612971144839439"
+      ],
+      [
+       "428287609412911105"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-nc-vs-puntoikoma-2-vs-tho-2-vs-karma-2",
+     "g": 2,
+     "k": "50459445120",
+     "l": [
+      "NC",
+      "PUNTOIKOMA 2",
+      "THO 2",
+      "KARMA 2"
+     ],
+     "r": "Octavos",
+     "s": 265,
+     "voz": [
+      [
+       "1574183742329852005"
+      ],
+      [
+       "1470492105808937073"
+      ],
+      [],
+      []
+     ]
+    },
+    {
+     "c": "octavos-mco-vs-fiyu1212-vs-sanito",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "MCO",
+      "FIYU1212",
+      "Sanito"
+     ],
+     "r": "Octavos",
+     "s": 485,
+     "voz": [
+      [
+       "1048744067313451050"
+      ],
+      [
+       "1385736325981802580"
+      ],
+      [
+       "1566423995677679750"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-mco-vs-mito",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "MCO",
+      "Mito"
+     ],
+     "r": "Cuartos",
+     "s": 265,
+     "voz": [
+      [
+       "1048744067313451050"
+      ],
+      [
+       "1493416945037611140"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-over-vs-cinexfilo-vs-og",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "Over",
+      "Cinexfilo",
+      "OG"
+     ],
+     "r": "Octavos",
+     "s": 195,
+     "voz": [
+      [
+       "794200141023412244"
+      ],
+      [
+       "781971857519804417"
+      ],
+      [
+       "425356695309516810"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-over-vs-oasis",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "Over",
+      "Oasis"
+     ],
+     "r": "Cuartos",
+     "s": 235,
+     "voz": [
+      [
+       "794200141023412244"
+      ],
+      [
+       "979878316846768139"
+      ]
+     ]
+    },
+    {
+     "c": "final-over-vs-bohemio",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "Over",
+      "Bohemio"
+     ],
+     "r": "Final",
+     "s": 240,
+     "voz": [
+      [
+       "794200141023412244"
+      ],
+      [
+       "428287609412911105"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-puntoikoma-vs-bohemio-vs-chop",
+     "g": 1,
+     "k": "50459445120",
+     "l": [
+      "PUNTOIKOMA",
+      "Bohemio",
+      "Chop"
+     ],
+     "r": "Octavos",
+     "s": 370,
+     "voz": [
+      [
+       "1470492105808937073"
+      ],
+      [
+       "428287609412911105"
+      ],
+      [
+       "1364747464170668042"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-oasis-vs-dynoco-vs-tho-vs-ariaxer-2",
+     "g": null,
+     "k": "50459445120",
+     "l": [
+      "Oasis",
+      "Dynoco",
+      "THO",
+      "ARIAXER 2"
+     ],
+     "r": "Octavos",
+     "s": 505,
+     "voz": [
+      [
+       "979878316846768139"
+      ],
+      [
+       "588547235621371936"
+      ],
+      [
+       "542215330970468354"
+      ],
+      [
+       "659687894587277322"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-mito-vs-bdf-vs-global-hustler",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "Mito",
+      "BDF",
+      "Global Hustler"
+     ],
+     "r": "Octavos",
+     "s": 205,
+     "voz": [
+      [
+       "1493416945037611140"
+      ],
+      [
+       "1439428416498569366"
+      ],
+      [
+       "949110039426261033"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-bohemio-vs-lambroggini",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "Bohemio",
+      "Lambroggini"
+     ],
+     "r": "Semifinales",
+     "s": 305,
+     "voz": [
+      [
+       "428287609412911105"
+      ],
+      [
+       "285881921744142339"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-molt-vs-ariaxer-vs-darnbless",
+     "g": 0,
+     "k": "50459445120",
+     "l": [
+      "Molt",
+      "Ariaxer",
+      "DarnBless"
+     ],
+     "r": "Octavos",
+     "s": 430,
+     "voz": [
+      [
+       "1355612971144839439"
+      ],
+      [
+       "659687894587277322"
+      ],
+      [
+       "1508771760709963930"
+      ]
+     ]
+    }
+   ],
+   "sv": "CH"
+  },
+  "1583556200208007191": {
+   "b": [
+    {
+     "c": "cuartos-nc-vs-krish",
+     "g": 0,
+     "k": "50396040960",
+     "l": [
+      "NC",
+      "Krish"
+     ],
+     "r": "Cuartos",
+     "s": 400,
+     "voz": [
+      [
+       "1574183742329852005"
+      ],
+      [
+       "1513620494199558295"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-julda-vs-onzass-r",
+     "g": 0,
+     "k": "50396040960",
+     "l": [
+      "Julda",
+      "ONZASS (R)"
+     ],
+     "r": "Semifinales",
+     "s": 325,
+     "voz": [
+      [
+       "1194813613786026136"
+      ],
+      [
+       "345317656288559125"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-panchok-vs-dominick",
+     "g": 0,
+     "k": "50396040960",
+     "l": [
+      "Panchok",
+      "Dominick"
+     ],
+     "r": "Cuartos",
+     "s": 240,
+     "voz": [
+      [
+       "1400508144920170577"
+      ],
+      [
+       "1439048698142134436"
+      ]
+     ]
+    }
+   ],
+   "sv": "ACAD"
+  },
+  "1583601501958312028": {
+   "b": [
+    {
+     "c": "semifinales-monet-vs-dios",
+     "g": 0,
+     "k": "50405423636",
+     "l": [
+      "Monet",
+      "Dios"
+     ],
+     "r": "Semifinales",
+     "s": 200,
+     "voz": [
+      [
+       "1501320596485701642"
+      ],
+      [
+       "1204164715350196284"
+      ]
+     ]
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1583634607352324279": {
+   "b": [
+    {
+     "c": "cuartos-sainos-vs-ceim",
+     "g": 0,
+     "k": "50437226253",
+     "l": [
+      "Sainos",
+      "Céim"
+     ],
+     "r": "Cuartos",
+     "s": 381,
+     "voz": [
+      [
+       "651152619196121126"
+      ],
+      [
+       "797676003224715285"
+      ]
+     ]
+    },
+    {
+     "c": "final-sainos-vs-dynoco",
+     "g": 1,
+     "k": "50437226253",
+     "l": [
+      "Sainos",
+      "Dynoco"
+     ],
+     "r": "Final",
+     "s": 810,
+     "voz": [
+      [
+       "651152619196121126"
+      ],
+      [
+       "588547235621371936"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-dynoco-vs-mco",
+     "g": 0,
+     "k": "50437226253",
+     "l": [
+      "Dynoco",
+      "MCO"
+     ],
+     "r": "Semifinales",
+     "s": 590,
+     "voz": [
+      [
+       "588547235621371936"
+      ],
+      [
+       "1048744067313451050"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-howlz-vs-dynoco",
+     "g": 1,
+     "k": "50437226253",
+     "l": [
+      "Howlz",
+      "Dynoco"
+     ],
+     "r": "Cuartos",
+     "s": 343,
+     "voz": [
+      [
+       "406222602093199360"
+      ],
+      [
+       "588547235621371936"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-juasmio-vs-mr-kude",
+     "g": 0,
+     "k": "50437226253",
+     "l": [
+      "Juasmio",
+      "Mr.Kude"
+     ],
+     "r": "Cuartos",
+     "s": 375,
+     "voz": [
+      [
+       "729439360545587291"
+      ],
+      [
+       "832626921538846790"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-mco-vs-olaf",
+     "g": 0,
+     "k": "50437226253",
+     "l": [
+      "MCO",
+      "Olaf"
+     ],
+     "r": "Cuartos",
+     "s": 392,
+     "voz": [
+      [
+       "1048744067313451050"
+      ],
+      [
+       "836666069569110117"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-sainos-vs-juasmio",
+     "g": 0,
+     "k": "50437226253",
+     "l": [
+      "Sainos",
+      "Juasmio"
+     ],
+     "r": "Semifinales",
+     "s": 616,
+     "voz": [
+      [
+       "651152619196121126"
+      ],
+      [
+       "729439360545587291"
+      ]
+     ]
+    }
+   ],
+   "sv": "FRZ"
+  },
+  "1583689064475926621": {
+   "b": [
+    {
+     "c": "semifinales-joaco-vs-tiaguino",
+     "g": 0,
+     "k": "50451191794",
+     "l": [
+      "JOACO",
+      "Tiaguiño"
+     ],
+     "r": "Semifinales",
+     "s": 280,
+     "voz": [
+      [
+       "1348311255643062364"
+      ],
+      [
+       "724059600948822137"
+      ]
+     ]
+    },
+    {
+     "c": "final-dios-vs-joaco",
+     "g": 1,
+     "k": "50451191794",
+     "l": [
+      "Dios",
+      "JOACO"
+     ],
+     "r": "Final",
+     "s": 795,
+     "voz": [
+      [
+       "1204164715350196284"
+      ],
+      [
+       "1348311255643062364"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-saiko-vs-joaco",
+     "g": 1,
+     "k": "50451191794",
+     "l": [
+      "Saiko",
+      "JOACO"
+     ],
+     "r": "Cuartos",
+     "s": 239,
+     "voz": [
+      [
+       "942540846685909002"
+      ],
+      [
+       "1348311255643062364"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-nobucito-vs-tiaguno",
+     "g": 1,
+     "k": "50451191794",
+     "l": [
+      "Nobucito",
+      "Tiaguño"
+     ],
+     "r": "Cuartos",
+     "s": 195,
+     "voz": [
+      [
+       "1577016388894064833"
+      ],
+      [
+       "724059600948822137"
+      ]
+     ]
+    }
+   ],
+   "sv": "UFLUC"
+  },
+  "1583697107863339171": {
+   "b": [
+    {
+     "c": "octavos-snow-vs-juasmio-vs-nueve7",
+     "g": 0,
+     "k": "50478514288",
+     "l": [
+      "Snow",
+      "Juasmio",
+      "nueve7"
+     ],
+     "r": "Octavos",
+     "s": 432,
+     "voz": [
+      [
+       "1428530147526578277"
+      ],
+      [
+       "729439360545587291"
+      ],
+      [
+       "1529613468850716719"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-erickkarma-vs-bloody-vs-prosu",
+     "g": 2,
+     "k": "50478514288",
+     "l": [
+      "Erickkarma",
+      "Bloody",
+      "Prosu"
+     ],
+     "r": "Octavos",
+     "s": 455,
+     "voz": [
+      [
+       "1023727385822122104"
+      ],
+      [
+       "692881329573986317"
+      ],
+      [
+       "1177668622227886112"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-mco-r-vs-sanito",
+     "g": 1,
+     "k": "50478514288",
+     "l": [
+      "MCO (R)",
+      "Sanito"
+     ],
+     "r": "Cuartos",
+     "s": 380,
+     "voz": [
+      [
+       "1048744067313451050"
+      ],
+      [
+       "1566423995677679750"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-mco-vs-jult",
+     "g": 0,
+     "k": "50478514288",
+     "l": [
+      "MCO",
+      "Jult"
+     ],
+     "r": "Octavos",
+     "s": 270,
+     "voz": [
+      [
+       "1048744067313451050"
+      ],
+      [
+       "1445635276478353468"
+      ]
+     ]
+    },
+    {
+     "c": "octavos-over-vs-darnbless",
+     "g": 0,
+     "k": "50478514288",
+     "l": [
+      "Over",
+      "DarnBless"
+     ],
+     "r": "Octavos",
+     "s": 155,
+     "voz": [
+      [
+       "794200141023412244"
+      ],
+      [
+       "1508771760709963930"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-mco-vs-over",
+     "g": 1,
+     "k": "50478514288",
+     "l": [
+      "MCO",
+      "Over"
+     ],
+     "r": "Cuartos",
+     "s": 387,
+     "voz": [
+      [
+       "1048744067313451050"
+      ],
+      [
+       "794200141023412244"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-over-vs-neo",
+     "g": 0,
+     "k": "50478514288",
+     "l": [
+      "Over",
+      "Neo"
+     ],
+     "r": "Semifinales",
+     "s": 155,
+     "voz": [
+      [
+       "794200141023412244"
+      ],
+      [
+       "857797095804895242"
+      ]
+     ]
+    },
+    {
+     "c": "semifinales-prosu-vs-sanito",
+     "g": 1,
+     "k": "50478514288",
+     "l": [
+      "Prosu",
+      "Sanito"
+     ],
+     "r": "Semifinales",
+     "s": 330,
+     "voz": [
+      [
+       "1177668622227886112"
+      ],
+      [
+       "1566423995677679750"
+      ]
+     ]
+    },
+    {
+     "c": "final-over-vs-sanito",
+     "g": 1,
+     "k": "50478514288",
+     "l": [
+      "Over",
+      "Sanito"
+     ],
+     "r": "Final",
+     "s": 360,
+     "voz": [
+      [
+       "794200141023412244"
+      ],
+      [
+       "1566423995677679750"
+      ]
+     ]
+    },
+    {
+     "c": "cuartos-romeo-vs-snow-vs-neo",
+     "g": 2,
+     "k": "50478514288",
+     "l": [
+      "romeo",
+      "Snow",
+      "Neo"
+     ],
+     "r": "Cuartos",
+     "s": 255,
+     "voz": [
+      [
+       "1283642314517909517"
+      ],
+      [
+       "1428530147526578277"
+      ],
+      []
+     ]
+    }
+   ],
+   "sv": "FFA"
+  }
+ },
+ "vistas": [
+  "45524746516",
+  "45545055444",
+  "45740754444",
+  "45745872914",
+  "45749225267",
+  "45755586560",
+  "45758664859",
+  "45761524790",
+  "45765074960",
+  "45768715525",
+  "45933833306",
+  "45938397162",
+  "45954720218",
+  "45961511062",
+  "45965229368",
+  "45969127592",
+  "45973244309",
+  "45977376784",
+  "46069922856",
+  "46079267697",
+  "46084894234",
+  "46130193344",
+  "46196350215",
+  "46210919536",
+  "46213193433",
+  "46215520834",
+  "46217823595",
+  "46220099596",
+  "46228909955",
+  "46233207389",
+  "46237767267",
+  "46242348474",
+  "46244710577",
+  "46247157837",
+  "46249575830",
+  "46252069849",
+  "46254506124",
+  "46292079260",
+  "46297743860",
+  "46311861879",
+  "46320262754",
+  "46377186547",
+  "46394771881",
+  "46399514003",
+  "46404149621",
+  "46500016775",
+  "46536079555",
+  "46552846702",
+  "46560648535",
+  "46564400529",
+  "46568075615",
+  "46586187090",
+  "46731320368",
+  "46759095722",
+  "46769188358",
+  "46820382131",
+  "46989301965",
+  "46994029610",
+  "47019181835",
+  "47027166562",
+  "47030966910",
+  "47178745804",
+  "47189797949",
+  "47200656178",
+  "47247205213",
+  "47262433282",
+  "47460964583",
+  "47472929970",
+  "47478349540",
+  "47573719507",
+  "47576596635",
+  "47579399073",
+  "47595491941",
+  "47615211859",
+  "47622620467",
+  "47630208400",
+  "47654708671",
+  "47660557354",
+  "47718864704",
+  "47722077997",
+  "47742034887",
+  "47755913567",
+  "47989906674",
+  "48010147339",
+  "48123580641",
+  "48186147111",
+  "48199961668",
+  "48208529895",
+  "48212628327",
+  "48216570835",
+  "48247290170",
+  "48414076420",
+  "48439213911",
+  "48463912790",
+  "48479111002",
+  "48709104051",
+  "48862866177",
+  "48897341444",
+  "48908997457",
+  "48915674640",
+  "48927593640",
+  "48933158278",
+  "48935916268",
+  "48938575567",
+  "48941241546",
+  "48943943633",
+  "48946641740",
+  "48951918473",
+  "48954631338",
+  "49009324237",
+  "49009334401",
+  "49042592809",
+  "49194658618",
+  "49211929721",
+  "49413490199",
+  "49437756546",
+  "49473200623",
+  "49656660268",
+  "49687624489",
+  "49717831472",
+  "49930865227",
+  "49940734641",
+  "49979116821",
+  "49987205602",
+  "50172082700",
+  "50191758921",
+  "50208882560",
+  "50239476982",
+  "50396040960",
+  "50405423636",
+  "50437226253",
+  "50451191794",
+  "50459445120",
+  "50478514288"
+ ]
+}
