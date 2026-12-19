@@ -15542,6 +15542,18 @@
     "pod": 0,
     "pts": 1250,
     "racha": "0/0"
+   },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Perro": {
@@ -17306,20 +17318,6 @@
     "racha": "0/0"
    }
   },
-  "Saico 🇫🇷": {
-   "UFLUC": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3300,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "Saiko": {
    "ACAD": {
     "duelos": "3/4",
@@ -17368,11 +17366,11 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2000,
+    "pts": 5300,
     "racha": "0/0"
    },
    "URBF": {
@@ -19084,20 +19082,6 @@
     "pod": 0,
     "pts": 625,
     "racha": "0/0"
-   }
-  },
-  "Tiaguiño🐅": {
-   "UFLUC": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 4950,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "Tier": {

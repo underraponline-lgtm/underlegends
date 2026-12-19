@@ -2465,7 +2465,7 @@
    ],
    "semillero": {
     "nuevos": {
-     "UFLUC": 3,
+     "UFLUC": 4,
      "CH": 4,
      "FRZ": 2,
      "WOF": 4,
@@ -2478,7 +2478,7 @@
      "LKR": 12,
      "WOF": 7,
      "ACAD": 7,
-     "UFLUC": 22,
+     "UFLUC": 28,
      "FRZ": 20,
      "FFA": 18,
      "CH": 22
@@ -2503,7 +2503,7 @@
     "LKR": 12,
     "SGR": 0,
     "SR": 0,
-    "UFLUC": 22,
+    "UFLUC": 28,
     "URBF": 0,
     "WOF": 7
    }

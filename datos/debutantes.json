@@ -4619,18 +4619,6 @@
    "vence": "2026-10-19T22:01:43+00:00",
    "vencido": true
   },
-  "Saico": {
-   "avisado": "2026-12-18",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-19T03:34:56+00:00",
-   "did": "",
-   "evento": "FACTS O NO FACTS",
-   "n": 810,
-   "sv": "UFLUC",
-   "vence": "2026-12-26T03:34:56+00:00",
-   "vencido": false
-  },
   "Sainos": {
    "con": null,
    "cumplido": "",
@@ -5061,18 +5049,6 @@
    "sv": "CH",
    "vence": "2026-11-21T04:32:52+00:00",
    "vencido": true
-  },
-  "Tiaguiño🐅": {
-   "avisado": "2026-12-18",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-19T03:34:56+00:00",
-   "did": "",
-   "evento": "FACTS O NO FACTS",
-   "n": 810,
-   "sv": "UFLUC",
-   "vence": "2026-12-26T03:34:56+00:00",
-   "vencido": false
   },
   "Tier": {
    "avisado": "2026-11-30",

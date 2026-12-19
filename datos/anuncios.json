@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T04:41:31+00:00",
+ "cuando": "2026-12-19T04:55:20+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9714,7 +9714,7 @@
    "servidor": "SR",
    "canal": "[📢]anuncios",
    "tit": "LA JORNADA DEL AÑO: UN NUEVO BAILE 💃",
-   "tx": "⮞ Muchos lo habrán conocido como 🎙️ FU: Snake Rap Edition 💚, ahora vuelve con otro nombre para despedir el 2026 por todo lo alto 🔝. ⮞ Las batallas contarán una historia entre sus contendientes, los invitados pueden ser L",
+   "tx": "⮞ Muchos lo habrán conocido como 🎙️ FU: Snake Rap Edition 💚, ahora vuelve con otro nombre para despedir el 2026 por todo lo alto 🔝. ⮞ Las batallas contarán una historia entre sus contendientes, los cuales pueden ser LEYE",
    "cuando": "2026-12-19T04:40:17",
    "msg_id": "1583705510102831209",
    "link": "https://discord.com/channels/492346406976356374/863208009503997952/1583705510102831209"
@@ -9982,6 +9982,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "UFLUC",
+   "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
+   "texto": "MarTyneZz 🇺🇾",
+   "quien": "martinez4080",
+   "discord_id": "756958777126682674",
+   "msg_id": "1583708084935721063",
+   "cuando": "2026-12-19T04:50:31"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45972,15 +45981,6 @@
    "discord_id": "1458603256292053037",
    "msg_id": "1569859940879835287",
    "cuando": "2026-11-10T23:42:56"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Monet 🇨🇳",
-   "quien": "monet_x.",
-   "discord_id": "1501320596485701642",
-   "msg_id": "1569859897321988198",
-   "cuando": "2026-11-10T23:42:46"
   }
  ]
 }

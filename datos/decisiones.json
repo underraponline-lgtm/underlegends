@@ -2699,6 +2699,27 @@
    "cuando": "2026-12-17 11:52 PM ET",
    "por": "el organizador, con el menú (<@781971857519804417>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "redbullregional|FDS|21/11|octavos|darko|mco": {
+   "ganador": "(nadie siguió)",
+   "batalla": "RED BULL REGIONAL · FDS · 21/11 · octavos · DARKO 🆚 MCO 🇦🇷",
+   "cuando": "2026-12-19 12:03 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "redbullregional|FDS|21/11|octavos|miniboy|mito": {
+   "ganador": "(nadie siguió)",
+   "batalla": "RED BULL REGIONAL · FDS · 21/11 · octavos · Mito🇦🇷 🆚 Miniboy🇨🇱",
+   "cuando": "2026-12-19 12:03 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "streetbarsv1|WOF|21/11|octavos|miniboy|nemi": {
+   "ganador": "(nadie siguió)",
+   "batalla": "STREET BARS V1 · WOF · 21/11 · octavos · Nemi 🆚 Miniboy🇨🇱",
+   "cuando": "2026-12-19 12:03 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
  },
  "anuncios_fuera": {
