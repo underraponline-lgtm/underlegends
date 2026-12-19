@@ -11958,24 +11958,24 @@
      "mo": "2026-11-03T01:08:11Z",
      "staff": {
       "jurado": [
-       "Adriagner"
+       "8Ball pool"
       ],
       "host": [
-       "Adriagner"
+       "8Ball pool"
       ],
       "dj": [
-       "Adriagner"
+       "8Ball pool"
       ]
      },
      "orgs": [
       {
-       "n": "Adriagner",
+       "n": "8Ball pool",
        "id": "1316490165836972104"
       }
      ],
      "organizador": "",
      "cuentas": {
-      "Adriagner": "1316490165836972104"
+      "8Ball pool": "1316490165836972104"
      }
     },
     "1567000630269186131": {
@@ -12260,24 +12260,24 @@
      "mo": "2026-11-08T18:38:30Z",
      "staff": {
       "jurado": [
-       "Adriagner"
+       "8Ball pool"
       ],
       "host": [
-       "Adriagner"
+       "8Ball pool"
       ],
       "dj": [
-       "Adriagner"
+       "8Ball pool"
       ]
      },
      "orgs": [
       {
-       "n": "Adriagner",
+       "n": "8Ball pool",
        "id": "1316490165836972104"
       }
      ],
      "organizador": "",
      "cuentas": {
-      "Adriagner": "1316490165836972104"
+      "8Ball pool": "1316490165836972104"
      }
     },
     "1569080698541969603": {
@@ -12485,24 +12485,24 @@
      "mo": "2026-11-12T01:46:49Z",
      "staff": {
       "jurado": [
-       "Adriagner"
+       "8Ball pool"
       ],
       "host": [
-       "Adriagner"
+       "8Ball pool"
       ],
       "dj": [
-       "Adriagner"
+       "8Ball pool"
       ]
      },
      "orgs": [
       {
-       "n": "Adriagner",
+       "n": "8Ball pool",
        "id": "1316490165836972104"
       }
      ],
      "organizador": "",
      "cuentas": {
-      "Adriagner": "1316490165836972104"
+      "8Ball pool": "1316490165836972104"
      }
     },
     "1570282524330950809": {
@@ -14505,7 +14505,7 @@
     "ACAD|2026-11-11": {
      "1316490165836972104": [
       "Adriagner [GDF]",
-      "Adriagner",
+      "8Ball pool",
       "adriagner"
      ]
     },
@@ -14851,7 +14851,7 @@
      ],
      "1316490165836972104": [
       "! Adriagner",
-      "Adriagner",
+      "8Ball pool",
       "adriagner"
      ],
      "734945161158852630": [
@@ -15338,7 +15338,7 @@
      ],
      "1316490165836972104": [
       "Adriagner [GDF]",
-      "Adriagner",
+      "8Ball pool",
       "adriagner"
      ]
     },
@@ -15545,7 +15545,7 @@
      ],
      "1316490165836972104": [
       "! Adriagner",
-      "Adriagner",
+      "8Ball pool",
       "adriagner"
      ]
     },
@@ -16195,6 +16195,38 @@
      ],
      "Thaniel, campeón de LIGA FENIX",
      "2026-12-17T22:56:40Z"
+    ],
+    "045dfe9ce442": [
+     1,
+     [
+      "Neo"
+     ],
+     "Neo subió a B",
+     "2026-12-19T06:20:16Z"
+    ],
+    "587789043ca1": [
+     1,
+     [
+      "OG"
+     ],
+     "OG · top10",
+     "2026-12-19T04:21:04Z"
+    ],
+    "e35e51705346": [
+     1,
+     [
+      "Sanito"
+     ],
+     "Sanito, campeón de HUZZ",
+     "2026-12-19T04:06:54Z"
+    ],
+    "dfd3f059ed74": [
+     1,
+     [
+      "Joaco🇨🇱"
+     ],
+     "Joaco🇨🇱, campeón de FACTS O NO FACTS",
+     "2026-12-19T03:34:56Z"
     ]
    },
    "an": {
@@ -18060,6 +18092,10 @@
     14
    ],
    [
+    "1508771760709963930",
+    13
+   ],
+   [
     "659687894587277322",
     12
    ],
@@ -18113,10 +18149,6 @@
    ],
    [
     "962438373295923280",
-    9
-   ],
-   [
-    "1508771760709963930",
     9
    ],
    [

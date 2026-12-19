@@ -31,7 +31,7 @@
    "por": "R24",
    "ronda": "FILTROS",
    "sv": "DW",
-   "vistas": 1089
+   "vistas": 1090
   },
   "1563384237233676330": {
    "canal": "1500675902042931280",
@@ -55,7 +55,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 670
+   "vistas": 671
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -78,7 +78,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1297
+   "vistas": 1298
   },
   "1574217678510362707": {
    "canal": "1560645507095728278",
@@ -121,108 +121,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "LKR",
-   "vistas": 1025
-  },
-  "1574528533953388605": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-01T16:54:16+00:00",
-   "evento": "FMS CONCEPCION",
-   "fecha": "23/11",
-   "pares": [
-    [
-     "guanche",
-     "last"
-    ],
-    [
-     "kourier",
-     "mayeutykrevivido"
-    ],
-    [
-     "mayeutyk",
-     "scot"
-    ],
-    [
-     "mco",
-     "ojitoscanabicos"
-    ]
-   ],
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 705
-  },
-  "1575277187521712159": {
-   "canal": "1558623675224293536",
-   "desde": "2026-11-30T05:27:14+00:00",
-   "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
-   "fecha": "25/11",
-   "pares": [
-    [
-     "1200",
-     "tmax"
-    ],
-    [
-     "blacklive",
-     "mayeutyk"
-    ],
-    [
-     "criszj",
-     "marto"
-    ],
-    [
-     "dios",
-     "onzass"
-    ],
-    [
-     "efimero",
-     "kuni"
-    ],
-    [
-     "kochi",
-     "molusco"
-    ],
-    [
-     "mtz",
-     "rflow"
-    ]
-   ],
-   "ronda": "OCTAVOS",
-   "sv": "WOF",
-   "vistas": 758
-  },
-  "1575337444847652926": {
-   "canal": "1558623675224293536",
-   "desde": "2026-11-27T03:47:02+00:00",
-   "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM",
-   "fecha": "25/11",
-   "pares": [
-    [
-     "cajita",
-     "skalaboy"
-    ],
-    [
-     "criszj",
-     "mathias"
-    ],
-    [
-     "gus",
-     "masino"
-    ],
-    [
-     "mats",
-     "shadow"
-    ],
-    [
-     "mayeuti",
-     "tmax"
-    ],
-    [
-     "mck",
-     "player"
-    ]
-   ],
-   "ronda": "OCTAVOS",
-   "sv": "WOF",
-   "vistas": 883
+   "vistas": 1026
   },
   "1575604793529999501": {
    "canal": "1309234583023124531",
@@ -249,7 +148,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 883
+   "vistas": 884
   },
   "1575897308980318239": {
    "canal": "1558623675224293536",
@@ -276,7 +175,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 867
+   "vistas": 868
   },
   "1575944427229421670": {
    "canal": "1309234583023124531",
@@ -303,7 +202,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 863
+   "vistas": 864
   },
   "1576320662232891554": {
    "canal": "1309234583023124531",
@@ -342,7 +241,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "ACAD",
-   "vistas": 819
+   "vistas": 820
   },
   "1576343469255958791": {
    "canal": "1558623675224293536",
@@ -373,7 +272,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 816
+   "vistas": 817
   },
   "1576372495840182325": {
    "canal": "1309234583023124531",
@@ -402,7 +301,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 810
+   "vistas": 811
   },
   "1577424591503237152": {
    "canal": "1558623675224293536",
@@ -425,7 +324,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 692
+   "vistas": 693
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -452,7 +351,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 528
+   "vistas": 529
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -479,7 +378,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 535
+   "vistas": 536
   },
   "1582831410949922858": {
    "canal": "1309234583023124531",
@@ -502,7 +401,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 112
+   "vistas": 113
   },
   "1582897119692333198": {
    "canal": "1558611505040064607",
@@ -529,7 +428,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 105
+   "vistas": 106
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -556,7 +455,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 96
+   "vistas": 97
   },
   "1583194540460744735": {
    "canal": "1309234583023124531",
@@ -583,7 +482,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 74
+   "vistas": 75
   },
   "1583556200208007191": {
    "canal": "1309234583023124531",
@@ -610,7 +509,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 34
+   "vistas": 35
   },
   "1583697107863339171": {
    "canal": "1487207377601040516",
@@ -655,7 +554,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "FFA",
-   "vistas": 7
+   "vistas": 8
   }
  }
 }
