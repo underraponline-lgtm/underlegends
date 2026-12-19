@@ -54868,6 +54868,16 @@
     "Dios",
     "Telmex",
     "Dios"
+   ],
+   [
+    "DarkoMC",
+    "MCO",
+    ""
+   ],
+   [
+    "Mito",
+    "Miniboy",
+    ""
    ]
   ],
   "ev_antes": {
@@ -54880,7 +54890,7 @@
    "Vilca": 26
   },
   "fecha": "21/11",
-  "firma": "fce9ce15254d893b",
+  "firma": "db5051c06e9898d7",
   "msg": "1573818856223539201",
   "nombre": "RED BULL REGIONAL",
   "num": 668,
@@ -54928,6 +54938,26 @@
    ],
    [
     "Vilca",
+    "Octavos",
+    625
+   ],
+   [
+    "DarkoMC",
+    "Octavos",
+    625
+   ],
+   [
+    "MCO",
+    "Octavos",
+    625
+   ],
+   [
+    "Mito",
+    "Octavos",
+    625
+   ],
+   [
+    "Miniboy",
     "Octavos",
     625
    ]
