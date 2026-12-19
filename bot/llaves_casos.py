@@ -3,6 +3,7 @@
 
     python bot/llaves_casos.py --auto              Python sigue dando lo anotado (CI)
     python bot/llaves_casos.py --armar <scan>      rehace los casos desde un barrido guardado
+    python bot/llaves_casos.py --sumar <json>      🏁 agrega llaves de verdad que se leyeron mal: [{que, texto}]
 
 🔑 LAS LLAVES EN VIVO SE LEEN EN EL NAVEGADOR. Dlx, 27/09/2026: *«llaves en
 vivo… como las notificaciones, que se chequean cada 1 minuto»*. El vigía del
@@ -295,6 +296,22 @@ def armar_ganadores(archivo):
     print('%d caso(s) de ganadores en %s' % (len(d['ganadores']), os.path.relpath(CASOS, BASE)))
 
 
+def sumar(archivo):
+    """🏁 Agrega (o rehace) llaves de verdad al contrato, en `casos` y en `ganadores`, desde un json `[{que, texto}]`: un caso
+    por cada cosa que el lector leyó mal. `que` empieza con 🏁 y su número (19/12/2026)."""
+    with io.open(archivo, encoding='utf-8') as f:
+        nuevos = [{'que': '🏁 ' + c['que'].replace('🏁 ', ''), 'texto': tapar(c['texto'])} for c in json.load(f)]
+    with io.open(CASOS, encoding='utf-8') as f:
+        d = json.load(f)
+    ya = {c['que'] for c in nuevos}
+    d['casos'] = [c for c in d['casos'] if c['que'] not in ya] + [dict(c, rondas=rondas(c['texto'])) for c in nuevos]
+    d['ganadores'] = [c for c in d.get('ganadores') or [] if c['que'] not in ya] + [
+        dict(c, batallas=ganadores(c['texto'])) for c in nuevos]
+    with io.open(CASOS, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    print('%d caso(s) sumados a %s' % (len(nuevos), os.path.relpath(CASOS, BASE)))
+
+
 def tapar(texto):
     """Las menciones tapadas, numeradas en el orden en que aparecen."""
     ids = {}
@@ -330,6 +347,8 @@ def armar(scan):
     except (OSError, ValueError):
         antes = {}
     otras = {k: v for k, v in antes.items() if k not in ('_leeme', 'casos', 'veredictos')}
+    # 🏁 ni las llaves de verdad que se agregaron a mano con su número (`--sumar`)
+    casos += [c for c in antes.get('casos') or [] if c['que'].startswith('🏁')]
     with io.open(CASOS, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(dict({'_leeme': 'El contrato entre escuchar.py y bot/paginas/llave_vivo.js. '
                                   'Se rehace con `python bot/llaves_casos.py --armar <scan>`; '
@@ -512,6 +531,9 @@ if __name__ == '__main__':
         sys.exit(1 if _self_check() else 0)
     if '--armar' in sys.argv:
         armar(sys.argv[sys.argv.index('--armar') + 1])
+        sys.exit(0)
+    if '--sumar' in sys.argv:
+        sumar(sys.argv[sys.argv.index('--sumar') + 1])
         sys.exit(0)
     if '--llaves-v' in sys.argv:
         i = sys.argv.index('--llaves-v')

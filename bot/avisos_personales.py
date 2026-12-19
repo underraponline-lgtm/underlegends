@@ -391,8 +391,38 @@ def resultados(hoy, res=None, evs=None, duelos=None, desde=0, ahora=None, clave=
         cuerpo = ' · '.join(partes) + ('. ' if partes else '') + (
             'Mira la llave.' if f[6] == 'Campeón' else 'Mira la llave y prepárate para el próximo.')
         out.append({'id': _id(did, 'resultado', str(n)), 'quien': did, 'tipo': 'resultado', 'sin_push': True,
-                    'titulo': (emo + ' ' + titulo % nombre)[:120], 'cuerpo': cuerpo[:240], 'url': URL_LLAVE + str(n), 't': t})
+                    'titulo': (emo + ' ' + titulo % nombre).replace(' de el ', ' del ')[:120], 'cuerpo': cuerpo[:240], 'url': URL_LLAVE + str(n), 't': t})
     return out, mx
+
+
+def corregidos(hoy, avisos, evs=None, ya=(), ahora=None, clave=None):
+    """✏️ El campeón que el bot no nombró (19/12/2026): `(avisos, claves ya dichas)`. Cuando la llave cambia después del aviso
+    del chat, `aviso_ganadores.corregir()` edita ese mensaje sin que suene (el #783 de SGR decía Sainos y ganó Zignos), así que
+    quien de verdad ganó no se enteraba de que se había corregido ni de que tenía su premio. Una vez por corrección, sólo a
+    quien pasó a campeón, y como su resultado: a la campana y a su hilo, sin push. A quien deja de serlo no se le escribe."""
+    import datetime as _dt
+    ahora = ahora or _dt.datetime.now(_dt.timezone.utc)
+    if clave is None:
+        from comun.claves import clave
+    evs = _leer_t1('eventos') if evs is None else evs
+    nom, de = {str(f[0]): f for f in evs or [] if f}, _quien_de(hoy)
+    desde = (_et(ahora).date() - _dt.timedelta(days=RESULTADO_DIAS)).isoformat()
+    out, ya = [], list(ya or [])
+    for ev, v in sorted(((avisos or {}).get('avisados') or {}).items()):
+        c = v.get('corr') if isinstance(v, dict) else None
+        k = '%s:%s' % (ev, (c or {}).get('n'))
+        if not c or c.get('que') != 'camp' or str(c.get('dia') or '') < desde or k in ya:
+            continue
+        ya.append(k)
+        e = nom.get(str(ev)) or [ev, '', v.get('sv') or '', '']
+        antes = {str(x) for x in (c.get('antes') or {}).get('camp') or []}
+        antes |= {de[clave(x)] for x in antes if clave(x) in de}
+        for did in sorted({de[clave(str(x))] for x in (v.get('g') or {}).get('camp') or [] if clave(str(x)) in de} - antes):
+            out.append({'id': _id(did, 'corregido', k), 'quien': did, 'tipo': 'resultado', 'sin_push': True,
+                        'titulo': ('🏆 Se corrigió: eres campeón de %s' % _nombre_ev(*(list(e[1:4]) + ['', '', ''])[:3])).replace(' de el ', ' del ')[:120],
+                        'cuerpo': 'La llave cambió después del aviso y ya está arreglado en el chat. Tu premio por el título está en tus drops.',
+                        'url': URL_LLAVE + str(ev), 't': ahora.strftime('%Y-%m-%dT%H:%M:%SZ')})
+    return out, ya[-200:]
 
 
 def semana(hoy, pos_antes=None, res=None, duelos=None, ahora=None, clave=None, evs=None):
@@ -576,7 +606,7 @@ def _leer_extra():
     try:
         with io.open(ESTADO, encoding='utf-8') as f:
             d = json.load(f) or {}
-        return {k: d[k] for k in ('ult_ev', 'pos_lunes', 'semana') if k in d}
+        return {k: d[k] for k in ('ult_ev', 'pos_lunes', 'semana', 'corr') if k in d}
     except (OSError, ValueError):
         return {}
 
@@ -786,6 +816,16 @@ def main():
         print('   🏁 tu resultado: %d aviso(s) · último evento %s' % (len(rs), mx))
     except Exception as e:                                # noqa: BLE001
         print('   🏁 tu resultado: ⚠️ %s' % str(e)[:80])
+    # ✏️ y el que pasó a campeón porque la llave se corrigió: ver `corregidos()`
+    try:
+        with io.open(os.path.join(BASE, 'datos', 'avisos_ganadores.json'), encoding='utf-8') as f:
+            av = json.load(f) or {}
+        cs, extra['corr'] = corregidos(hoy, av, ya=extra.get('corr'))
+        evs += cs
+        if cs:
+            print('   ✏️ resultados corregidos: %d aviso(s)' % len(cs))
+    except Exception as e:                                # noqa: BLE001
+        print('   ✏️ resultados corregidos: ⚠️ %s' % str(e)[:80])
     # 📊 tu semana, los lunes. El puesto de hoy queda como el «antes» del lunes que viene
     try:
         pos_hoy = {did: h['pos'] for did, h in hoy.items() if h.get('pos')}
@@ -915,6 +955,14 @@ def _self_check():
     ok(resultados(gg, R, EV, D1, desde=0, ahora=lun, clave=str.lower)[0][0]['id'] == xs[0]['id']
        and not any('/llave/779' in x['url'] for x in resultados(gg, R, EV, D1, desde=0, ahora=lun, clave=str.lower)[0]),
        'un número nuevo con fecha vieja (un recálculo) no se avisa')
+    AV = {'avisados': {'780': {'sv': 'FRZ', 'g': {'camp': ['Bea'], 'pod': ['Ana']},
+                               'corr': {'dia': '2026-12-13', 'que': 'camp', 'n': 1, 'antes': {'camp': ['1']}}},
+                       '700': {'g': {'camp': ['Ana']}, 'corr': {'dia': '2026-11-01', 'que': 'camp', 'n': 1, 'antes': {'camp': ['2']}}},
+                       '781': {'g': {'camp': ['Ana']}, 'corr': {'dia': '2026-12-13', 'que': 'pod', 'n': 1, 'antes': {'camp': ['1']}}}, '1': 'semilla'}}
+    cs, ya_c = corregidos(gg, AV, EV, ahora=lun, clave=str.lower)
+    ok([(x['quien'], x['titulo']) for x in cs] == [('2', '🏆 Se corrigió: eres campeón de RED BULL CHILE')] and ya_c == ['780:1']
+       and cs[0]['sin_push'] and corregidos(gg, AV, EV, ya_c, ahora=lun, clave=str.lower)[0] == [],
+       'la llave que se corrigió: se entera quien pasó a campeón, una vez, y a nadie más  %s' % [x['titulo'] for x in cs])
     sm, lu = semana(gg, {'1': 11}, R + [[790, '14/12', 'FFA', '8-15', 'Ana', 'ar', 'Campeón', 3333, '', 3333]], D1, ahora=lun, clave=str.lower, evs=EV)
     ok(lu == '2026-12-14' and [x['quien'] for x in sm] == ['1', '2'] and sm[0]['cuerpo'].startswith('2 eventos · 3.958 puntos · ganaste 2 de 3 duelos. Lo mejor: Campeón en')
        and sm[0]['cuerpo'].endswith('Subiste 4 puestos: eres #7 de la Temporada.') and sm[1]['cuerpo'] == '1 evento · 2.000 puntos · jugaste 1 duelo. Lo mejor: cuartos en RED BULL CHILE.',

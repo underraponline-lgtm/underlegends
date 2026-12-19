@@ -228,6 +228,15 @@ def _hoja(ES, hoja):
     return [list(doc.get('cabecera') or [])] + list(ES.fuente(hoja, lector='drops por ganar'))
 
 
+def corregidos(avisos, hoy, dias=VENTANA_DIAS):
+    """🔁 Los eventos cuyo resultado se corrigió después de anunciarse (`aviso_ganadores.corregir()`, 19/12/2026) en los últimos
+    `dias`: su campeón de hoy cobra aunque el evento ya sea más viejo que la ventana. Nadie pierde el suyo: el objeto no
+    saca drops, y a cada uno le da una sola vez cada origen. Pura."""
+    desde = (hoy - dt.timedelta(days=dias)).isoformat()
+    return {_llave(ev) for ev, v in ((avisos or {}).get('avisados') or {}).items()
+            if isinstance(v, dict) and str((v.get('corr') or {}).get('dia') or '') >= desde}
+
+
 def premios():
     """Todo lo que se ganó desde `DESDE`: `[{q, o, k}]`, sin repetidos y en orden. Nunca frena el Pase: si una fuente falla,
     esa vuelta no la manda (y la próxima, sí: nada se pierde)."""
@@ -253,7 +262,9 @@ def premios():
     # paquete del Pase no crece con la temporada
     import zoneinfo
     hoy = dt.datetime.now(zoneinfo.ZoneInfo('America/New_York')).date()
-    out = [x for x in out if str(x.get('d') or '') >= (hoy - dt.timedelta(days=VENTANA_DIAS)).isoformat()]
+    corr = corregidos(_json('avisos_ganadores.json', {}), hoy)
+    out = [x for x in out if str(x.get('d') or '') >= (hoy - dt.timedelta(days=VENTANA_DIAS)).isoformat()
+           or (x['o'].split(':')[0] in ('camp', 'pod') and x['o'].split(':')[1] in corr)]
     vistos, limpio = set(), []
     for x in out:
         k = (x['q'], x['o'])
@@ -318,6 +329,9 @@ def _self_check():
                                                            ('2', 'cofre:3', 'gala:t1:batalla'), ('3', 'cofre:3', 'gala:t1:batalla')],
        'la gala: el Tesoro al Rapero de la temporada, la Funda a la Batalla (a cada lado) y el Baúl a las de personas; '
        'los grupos, nada')
+    ok(corregidos({'avisados': {'783': {'corr': {'dia': '2026-12-19'}}, '700': {'corr': {'dia': '2026-11-20'}}, '701': 'semilla', '702': {}}},
+                  dt.date(2026, 12, 25)) == {'783'},
+       'el evento corregido hace poco vuelve a mandar su campeón aunque sea viejo')
     todos = r + b + m + lg + ma + ga
     ok(all(re.match(r'^[\w.:-]{3,60}$', x['o']) and x['k'] in ('drop', 'star', 'nido', 'cofre:2', 'cofre:3', 'cofre:4') for x in todos),
        'cada origen pasa el filtro del objeto y cada tipo existe en `MERITO_TIPOS`')

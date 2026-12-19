@@ -244,6 +244,10 @@
     "# ANA VS BETO",
     "# ANA VS BETO \nBis most \nA :1+0,75+0,5= 2,25",
     "ANA:57\n\nBETO: 23.25\n\n# GANADOR: ANA"],
-   "res": [["ANA", "BETO", "ANA", "directa"]]}
+   "res": [["ANA", "BETO", "ANA", "directa"]]},
+  {"n": "🤝 LKR Champions League: «+3» con la bandera y la W atrás cierra la batalla (14/12/2026)", "fam": "K", "msgs": ["# 🇲🇽LEONAR T VS LAST🇺🇾", "# LEONAR T +3🇲🇽W", "# 🇨🇴MAJIZTRAL VS ADRIAGNER🇳🇮", "# MAJIZTRAL +3🇨🇴 W"], "res": [["LEONAR T", "LAST", "LEONAR T", "directa"], ["MAJIZTRAL", "ADRIAGNER", "MAJIZTRAL", "directa"]]},
+  {"n": "🤝 FMS Argentina (LKR): el cierre dice «LIZENNIN» y el título «LIZZENIN», la misma regla de grafía del lector de llaves (13/12/2026)", "fam": "K", "msgs": ["# LAST🇺🇾🆚 LIZZENIN 🇦🇷", "# LIZENNIN: 25.5 \n\n# LAST : 24\n\n# LIZENNIN +3PTO"], "res": [["LAST", "LIZZENIN", "LIZZENIN", "directa"]]},
+  {"n": "🤝 … y si el nombre se parece a los dos, a ninguno", "fam": "K", "msgs": ["# LASTI VS LASTU", "# LASTO +3"], "res": [["LASTI", "LASTU", "", ""]]},
+  {"n": "✋ FMS Ceuta: «# REPLICA» y abajo la mano sola «👉» es el de la derecha (Adrianex vs Krish, 29/11/2026)", "fam": "K", "msgs": ["# ADRIANEX VS KRISH", "✖️", "28.5 - 28.5", "# REPLICA", "👉"], "res": [["ADRIANEX", "KRISH", "KRISH", "replica"]]}
  ]
 }

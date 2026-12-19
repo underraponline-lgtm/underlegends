@@ -50,7 +50,7 @@ const POR_PUNTOS = /^[#*\s]*(.+?)\s+(?:POR|X)\s+(\d+(?:[.,]\d+)?)\s*(?:PUNTOS?|P
 const PTB_LINEA = new RegExp('^' + NO_PAL + '(.+?)\\s*:\\s*(\\d+(?:[.,]\\d+)?)\\s*(?:\\(\\s*[\\d.,]+\\s*\\))?\\s*\\**\\s*(\\+\\s*[0-3])?', 'iu');
 const GANADOR = /^#*\s*GANADOR\s*(REPLICA\s*)?:?\s*(.*)$/i;
 //: «# MAKMA +3PTO», «# TOKIO+3»: el que suma 3 ganó directo y el que suma 2, en réplica. ⚠️ `bot/ligas.py` tiene el mismo
-const MAS_PUNTOS = /^#*\s*(.+?)\s*\+\s*([23])\s*(?:PTOS?|PTS?|PUNTOS?)?\s*$/i;
+const MAS_PUNTOS = /^#*\s*(.+?)\s*\+\s*([23])\s*(?:PTOS?|PTS?|PUNTOS?)?\s*(?:W(?:IN)?)?\s*$/i;
 const X_MINIMA = /^#*\s*(.+?)\s+X\s+LA\s+MINIMA(?![\p{L}\p{N}_])/iu;
 
 /** `escuchar.plano()`, el mismo del lector de llaves, con sus tildes. */
@@ -218,7 +218,10 @@ export function ladoK(texto, a, b) {
   const ws = plano(texto).replace(EMOJI, ' ').toLowerCase().match(/[a-z0-9]+/g) || [];
   const cands = [...ws, ...ws.slice(0, -1).map((w, i) => w + ws[i + 1])].filter((c) => c.length >= 4);
   const ok = [['a', a], ['b', b]].filter(([, n]) => { const k = clave(n); return k.length >= 4 && cands.some((c) => k.startsWith(c) || c.startsWith(k)); });
-  return ok.length === 1 ? ok[0][0] : null;
+  if (ok.length) return ok.length === 1 ? ok[0][0] : null;
+  // 🤝 y con una letra cambiada, la misma regla del lector de llaves: `nombres.cual_de_dos()` / `LlaveVivo.cualDeDos()`
+  const L = globalThis.LlaveVivo;
+  return L && L.cualDeDos ? L.cualDeDos(clave(plano(texto).replace(/[\d.,+\-=:]+/g, ' ')), clave(a), clave(b)) : null;
 }
 /** `[[nombre, puntaje]]` de un renglón: `puntajes_k()` de ligas.py. */
 export function puntajesK(linea) {
@@ -260,6 +263,11 @@ function anotaK(b, pares, corrige, vistos, tm) {
 function lineaK(l, b, corrige = false, vistos = new Set(), tm = 0) {
   const pl = plano(l).replace(EMOJI, ' ').replace(/\*/g, '').trim();
   if (marcaReplica(l) || /^replicax?\d+$/.test(clave(pl))) { b.rep = true; return; }
+  // ✋ la mano sola después de la réplica (FMS Ceuta, 29/11/2026): los mismos pasos que `_lk()` de ligas.py
+  if (b.rep && !/[\p{L}\p{N}]/u.test(pl)) {
+    const iz = /👈|🫲/u.test(pl), de = /👉|🫱/u.test(pl);
+    if (iz !== de) { b.gana = iz ? b.a : b.b; b.como = 'replica'; return; }
+  }
   if (DF_LINEA.test(pl) && pl.split(/\s+/).length <= 5 && (/NINGUNO/i.test(pl) || ladoK(pl.replace(new RegExp(DF_LINEA.source, 'gi'), ' '), b.a, b.b))) {
     b.df = true;
     return;
@@ -280,7 +288,7 @@ function lineaK(l, b, corrige = false, vistos = new Set(), tm = 0) {
       b.rep = true;
       if (!nom || esRep) return;
     }
-    const lado = quien(nom, b.a, b.b);
+    const lado = ladoK(nom, b.a, b.b);
     if (lado) { b.gana = b[lado]; b.como = b.rep ? 'replica' : 'directa'; }
     return;
   }
@@ -307,7 +315,7 @@ function lineaK(l, b, corrige = false, vistos = new Set(), tm = 0) {
     }
     const mas = MAS_PUNTOS.exec(pt);
     if (mas) {
-      const lado = quien(mas[1], b.a, b.b);
+      const lado = ladoK(mas[1], b.a, b.b);
       if (lado) { b.gana = b[lado]; b.como = mas[2] === '3' ? 'directa' : 'replica'; }
       return;
     }

@@ -280,6 +280,63 @@ def crear_canal():
     return ciclo()
 
 
+#: cuántos mensajes del canal se miran en cada vuelta para corregir el que quedó viejo
+REVISA = 100
+#: y cuántos se editan por vuelta
+CORRIGE_POR_VUELTA = 10
+
+
+def _texto(msg):
+    def de(cs):
+        for c in cs or []:
+            if c.get('content'):
+                yield str(c['content'])
+            for t in de(c.get('components')):
+                yield t
+    return '\n'.join(de((msg or {}).get('components')))
+
+
+def _llave_del_mensaje(msg):
+    """El número de la llave de un mensaje de campeón (de su botón «Ver la llave»), o None. Pura."""
+    for f in (msg or {}).get('components') or []:
+        for b in f.get('components') or []:
+            m = re.search(r'/llave/(\d+)$', str(b.get('url') or ''))
+            if m:
+                return int(m.group(1))
+    return None
+
+
+def _nombres(texto):
+    """Lo que un mensaje de campeón dice de quién ganó y quién quedó en el podio: sin cuántos títulos lleva, que cambia solo."""
+    return [l.strip() for l in str(texto or '').split('\n') if re.match(r'(?:### 🏆|🥈|🥉)', l.strip())]
+
+
+def por_corregir(mensajes, ps, tope=CORRIGE_POR_VUELTA):
+    """✏️ `[(id del mensaje, podio)]`: los mensajes ya publicados que dicen otro campeón u otro podio que el de hoy
+    (19/12/2026). Cada campeón se publicaba una vez y quedaba así: el #783 decía Sainos con Zignos campeón, y el #789,
+    «SF2 es campeón» (Lil Drako, 15/12: «bugsito»). Se editan: una edición no suena. Pura."""
+    por = {p['ll']: p for p in ps}
+    out = []
+    for m in mensajes or []:
+        n = _llave_del_mensaje(m)
+        if n in por and _nombres(_texto(m)) != _nombres(_texto(campeon_msg(por[n]))):
+            out.append((str(m.get('id')), por[n]))
+    return out[:tope]
+
+
+def corregir(s, canal, ps):
+    """Edita en el canal lo de `por_corregir()`. Cuántos. Nunca levanta."""
+    n = 0
+    try:
+        r = _pedir(s, 'GET', '/channels/%s/messages?limit=%d' % (canal, REVISA))
+        for mid, p in por_corregir(r.json() if r.ok else [], ps):
+            n += bool(_pedir(s, 'PATCH', '/channels/%s/messages/%s' % (canal, mid), campeon_msg(p)).ok)
+            time.sleep(1)
+    except Exception as ex:                                # noqa: BLE001
+        print('   👑 ⚠️ no pude revisar los campeones ya publicados (%s)' % str(ex)[:80])
+    return n
+
+
 def ciclo(ver=False):
     e = _leer_estado()
     L = json.load(io.open(os.path.join(RAIZ, 'datos', 'llaves_t1.json'), encoding='utf-8'))
@@ -318,6 +375,7 @@ def ciclo(ver=False):
         if r.ok:
             e['tabla'] = r.json()['id']
             _pedir(s, 'PUT', '/channels/%s/pins/%s' % (c, e['tabla']))
+    nc = corregir(s, c, ps)
     n = 0
     for p in nuevos:
         r = _pedir(s, 'POST', '/channels/%s/messages' % c, campeon_msg(p))
@@ -335,7 +393,8 @@ def ciclo(ver=False):
         ns += 1
         time.sleep(1)
     _guardar_estado(e)
-    print('   🏛️ salón de la fama: %d nuevos, %d suben en la escalera, la tabla al día' % (n, ns))
+    print('   🏛️ salón de la fama: %d nuevos, %d suben en la escalera, la tabla al día%s'
+          % (n, ns, ' · ✏️ %d corregidos' % nc if nc else ''))
     return 0
 
 
@@ -369,6 +428,15 @@ def _self_check():
     w = {'total': 3, 'pasos': [[1, '🌱', 'Iniciado', 2], [3, '🎙️', 'Fogueado', 1], [5, '🥊', 'Contendiente', 0]]}
     ok(linea_escalera(w).endswith('🎙️ 1 Fogueado · 🌱 2 Iniciado') and linea_escalera({'total': 0}) == ''
        and 'La escalera' in json.dumps(tabla_msg([], 0, w), ensure_ascii=False), 'la tabla trae la escalera, de arriba abajo')
+    # ✏️ el campeón que cambió después de publicarlo (19/12/2026)
+    ya = [dict(campeon_msg(p), id=str(900 + i)) for i, p in enumerate(ps)]
+    L2 = json.loads(json.dumps(L))
+    L2['3']['tabla'] = [['Zurdo', 'Campeón', 1], ['Nube🇦🇷', 'Subcampeón', 1], ['A', 'Semifinal', 1], ['B', 'Semifinal', 1]]
+    L2['0'] = {'nombre': 'MÁS VIEJA', 'sv': 'FFA', 'dia': '2026-10-01', 'tabla': [['Nube🇦🇷', 'Campeón', 1]]}
+    ps3 = podios(L2, canon=lambda n: n)
+    ok(por_corregir(ya, ps) == [] and [(m, p['ll'], p['camp']) for m, p in por_corregir(ya, ps3)] == [('901', 3, ['Zurdo'])],
+       'sólo se corrige el mensaje que nombra a otro (la cuenta de títulos cambia sola y no alcanza)')
+    ok(_llave_del_mensaje(escalon_msg('Nube', 10, 3)) is None and _llave_del_mensaje({}) is None, 'y los que no son de un campeón no se tocan')
     for f in fallas:
         print('  🔴 ' + f)
     print('  %s muro_campeones.py: %d fallas' % ('🔴' if fallas else '✅', len(fallas)))

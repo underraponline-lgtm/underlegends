@@ -27,6 +27,9 @@ post-evento en el chat general: prendido en todos los socios, el dueño lo apaga
   sólo a quien toca, con lo que se guarda en KV `noche:<n>`), y los links a La llave, el Ranking y los Próximos eventos.
   SÓLO DESDE EL EVENTO `NOCHE_DESDE` (Dlx: «sólo los próximos eventos… NO los actuales y pasados»). Si la imagen
   falla, el aviso sale igual, sin ella.
+- ✏️ SI EL RESULTADO CAMBIA DESPUÉS, EL MENSAJE SE EDITA SOLO (19/12/2026; ver `corregir()`): el #783 de SGR avisó campeón a
+  Sainos, el organizador corrigió la llave una hora después (campeón, Zignos) y los puntos se corrigieron solos, pero el
+  mensaje y la imagen del chat quedaron mal. Se corrige en el lugar, sin mandar otro y sin volver a sonar.
 - LO APAGA EL STAFF de cada servidor en su panel (`ganadores` en `cfg:<guild>`, prendido de entrada).
 - UNA SOLA VEZ: `datos/avisos_ganadores.json` (en `ARCHIVOS` de bot/ci/guardar.sh). La primera vez se siembra con lo que
   ya hay y no se avisa nada para atrás. Sólo eventos de los últimos `DIAS`.
@@ -37,6 +40,7 @@ import json
 import os
 import re
 import sys
+import time
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
@@ -179,6 +183,224 @@ def _oficiales():
         if did and n and did not in out:
             out[did] = n
     return out
+
+
+# ── ✏️ EL RESULTADO QUE CAMBIÓ DESPUÉS DEL AVISO (19/12/2026) ─────────────────────────────────────────────────────────
+# Dlx: «asegúrate que el bot esté leyendo muy bien las llaves, porque he visto errores», con el #783 de SGR (11/12): el chat
+# decía campeón Sainos y Zignos contestó «pero yo salí champion». Medido ese día sobre los 83 avisos mandados: 4 decían otro
+# campeón que el de hoy (#724, #731, #735 y #783) y uno era de un evento que se sacó (#755).
+#: hasta cuántos días después del aviso se mira si su resultado cambió (una edición no suena, así que no molesta)
+CORRIGE_DIAS = 45
+#: y si cambió sólo el podio, menos: casi siempre es un 3.º que el lector aprendió a leer después
+CORRIGE_PODIO_DIAS = 7
+#: como mucho tantos por vuelta: cada uno dibuja su imagen en un navegador
+CORRIGE_TOPE = 4
+#: entre una lectura y otra (Discord corta con 429 si van seguidas)
+PAUSA = 0.4
+NOTA_CORREGIDO = ('-# ✏️ **Corregido:** la llave cambió después de este aviso. Los premios que ya salieron no se quitan, y '
+                  'quien ahora subió de puesto también tiene el suyo.')
+
+
+def quienes_de(g):
+    """`{'camp': [nombres], 'pod': [nombres]}` de lo de `ganadores()`: lo que se guarda con cada aviso para saber si cambió."""
+    return {'camp': [c for c, _t in g.get('camps') or ([g['camp']] if g.get('camp') else [])], 'pod': list(g.get('pod') or [])}
+
+
+def _textos(comps):
+    """Todos los textos de un mensaje de Componentes V2, en orden, también los de adentro de un recuadro."""
+    out = []
+    for c in comps or []:
+        if c.get('type') == 10 and c.get('content'):
+            out.append(str(c['content']))
+        out += _textos(c.get('components'))
+    return out
+
+
+def del_mensaje(msg):
+    """A quién nombra un aviso que ya salió (`quienes_de()`), de sus líneas «por el título» y «por el podio»: el Discord ID
+    de cada mención y el nombre de quien iba en negrita. `None` si no es de los que las llevan (los de antes del 19/11)."""
+    out = {'camp': [], 'pod': []}
+    for l in '\n'.join(_textos((msg or {}).get('components'))).split('\n'):
+        m = re.match(r'^\S+\s+\*\*(?:Nido|Drop)\*\* por el (título|podio): (.*)$', l.strip())
+        if m:
+            for x in re.finditer(r'<@!?(\d+)>|\*\*(.+?)\*\*', m.group(2)):
+                out['camp' if m.group(1) == 'título' else 'pod'].append(x.group(1) or re.sub(r'\\(.)', r'\1', x.group(2)))
+    return out if out['camp'] else None
+
+
+def _canon(n):
+    try:
+        import rankings
+        return rankings.canon(n)
+    except Exception:                                    # noqa: BLE001
+        return n
+
+
+def _persona(x, Q, canon=_canon):
+    """Quién es `x` (un Discord ID o un nombre), para comparar el aviso con lo de hoy: su ID si se conoce —también por su
+    nombre de la Lista: «TRAPMALOY» es Over desde que se supo— y si no, su nombre sin adornos."""
+    x = str(x or '').strip()
+    if re.fullmatch(r'\d{5,25}', x):
+        return x
+    s = re.sub('[\U0001F1E6-\U0001F1FF]', '', x).strip()
+    for n in (x, s, canon(s)):
+        if Q.get(n):
+            return str(Q.get(n))
+    import unicodedata
+    k = unicodedata.normalize('NFKD', str(canon(s) or s)).lower()
+    return 'n:' + (re.sub(r'[^a-z0-9]', '', k) or s)
+
+
+def cambio(antes, ahora, Q, canon=_canon):
+    """`''`, `'camp'` (otro campeón) o `'pod'` (el mismo campeón y otro podio): lo que dice el aviso contra lo de hoy, por
+    PERSONA y no por cómo estaba escrito su nombre. Pura con su `canon`.
+
+    ⚠️ Quien iba sin cuenta —«Javier Milei 🇦🇷», que resultó ser Zanti (ACAD, #798)— y hoy es otro nombre, siendo los mismos
+    cuántos, es que se supo quién era: no es otro resultado."""
+    cuentas = {str(i) for i in Q.values()}
+
+    def otros(a, b):
+        a, b = ({_persona(x, Q, canon) for x in xs or []} for xs in (a, b))
+        return a != b and not (len(a) == len(b) and all(x not in cuentas for x in a - b))
+    if otros((antes or {}).get('camp'), ahora.get('camp')):
+        return 'camp'
+    return 'pod' if otros((antes or {}).get('pod'), ahora.get('pod')) else ''
+
+
+def editado(msg, comps, pie):
+    """Los componentes del aviso ya corregido: los premios y la nota nuevos, lo demás que tenía (la bienvenida de un debut) y,
+    al final, la imagen y sus botones nuevos. Pura."""
+    de_mas = [c for c in (msg.get('components') or [])[1:] if c.get('type') == 10]
+    return comps[:1] + de_mas + comps[1:] + list(pie or [])
+
+
+def cierre_corregido(msg, evento, g, Q):
+    """El cierre del bot en vivo (`cierreChat()` de avisos.js) con el campeón de hoy: la línea de la mención, el texto del
+    recuadro —o el contenido, en el formato de antes— y la nota. «Lo mejor de la noche» se va: era de la otra lectura. La
+    imagen la cambia `con_noche()`. Pura."""
+    camps = quienes_de(g)['camp']
+    y = lambda xs: xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' y ' + xs[-1]     # noqa: E731
+    quien = y(['**%s**' % _md(re.sub('[\U0001F1E6-\U0001F1FF]', '', c).strip()) for c in camps])
+    texto = '🏆 %s %s de **%s**\n%s\n\nLa llave entera: <%s/freestyle-rap/eventos>' % (
+        quien, 'son los campeones' if len(camps) > 1 else 'es el campeón', _md(_titulo(evento) or 'el evento'), NOTA_CORREGIDO, WEB)
+    out = dict(msg)
+    if not int(msg.get('flags') or 0) & 32768:
+        out['content'] = texto
+        return out
+    ids = [Q.get(c) for c in camps if Q.get(c)]
+    comps, puesto = [], False
+    for c in msg.get('components') or []:
+        if c.get('type') == 10 and not puesto:
+            if ids:
+                comps.append({'type': 10, 'content': '🏆 ' + y(['<@%s>' % i for i in ids])})
+            continue
+        if c.get('type') == 17 and not puesto:
+            c, puesto = dict(c, components=[{'type': 10, 'content': '### ' + texto}]), True
+        comps.append(c)
+    out['components'] = comps
+    return out
+
+
+def corregir(avisados, G, eventos, c, Q, res, miembros, oficiales, hoy, s=None, aplicar=False, tope=CORRIGE_TOPE):
+    """✏️ Los avisos cuyo campeón o podio ya no es el de hoy: se EDITAN (texto e imagen), sin menciones que suenen. Cambia
+    `avisados` y devuelve cuántos corrigió. Nunca levanta.
+
+    - Con cada aviso se guarda a quién nombró (`g`). Los de antes del 19/12/2026 no lo tienen: se lee una vez del mensaje.
+    - `corr` (cuándo, a quién nombraba antes y cuántas veces van) lo usan `drops_merito.premios()`, para que el premio del
+      campeón de verdad salga aunque el evento ya tenga más de 14 días, y `avisos_personales`, para contárselo.
+    - EL EVENTO QUE SE SACÓ (#755, una llave leída antes de terminar y vuelta a cargar como #775): el aviso lo dice. Recién si
+      falta dos días distintos: una lectura que falla un rato no puede desmentir un mensaje."""
+    n = 0
+    for ev in sorted((k for k, v in avisados.items() if isinstance(v, dict) and v.get('msg')), key=int, reverse=True):
+        v = avisados[ev]
+        try:
+            dia = dt.date.fromisoformat(str(v.get('dia') or ''))
+        except ValueError:
+            continue
+        if (hoy - dia).days > CORRIGE_DIAS or v.get('borrado'):
+            continue
+        fuera = ev not in eventos
+        if not fuera and (ev not in G or not G[ev].get('camp')):
+            continue
+        ahora = None if fuera else quienes_de(G[ev])
+        try:
+            msg, url_m = None, '%s/channels/%s/messages/%s' % (API, v.get('canal'), v.get('msg'))
+            if v.get('g') is None or fuera:
+                if v.get('sacado') or (fuera and not aplicar):
+                    continue
+                if fuera and v.get('falta') in (None, hoy.isoformat()):
+                    v.setdefault('falta', hoy.isoformat())
+                    continue
+                time.sleep(PAUSA)                        # la primera vez se leen todos los avisos de los últimos días
+                r = s.get(url_m, timeout=20)
+                if r.status_code == 404:
+                    v['borrado'] = True
+                if r.status_code != 200:
+                    continue
+                msg = r.json() or {}
+                if not fuera:
+                    v['g'] = del_mensaje(msg) or ahora
+            que = 'sacado' if fuera else cambio(v['g'], ahora, Q)
+            if not que or (que == 'pod' and (hoy - dia).days > CORRIGE_PODIO_DIAS):
+                v.pop('falta', None)
+                continue
+            f = eventos.get(ev) or []
+            nombre, sv = (str(f[c['Evento']] or ''), str(f[c['Servidor']] or '').upper()) if f else ('', v.get('sv') or '')
+            print('   ✏️ #%s %s (%s): el aviso decía %s y hoy es %s' % (ev, nombre, sv, ', '.join((v.get('g') or {}).get('camp') or ['?']),
+                                                                    ', '.join(ahora['camp']) if ahora else 'un evento que se sacó'))
+            if not aplicar or n >= tope:
+                continue
+            if msg is None:
+                r = s.get(url_m, timeout=20)
+                if r.status_code == 404:
+                    v['borrado'] = True
+                if r.status_code != 200:
+                    continue
+                msg = r.json() or {}
+            if fuera:
+                cuerpo_ = {'components': [{'type': 10, 'content': '### ✏️ Este aviso ya no vale\nLa llave se leyó antes de que el evento '
+                                           'terminara y después se volvió a cargar, o se sacó de la Liga. Los premios que ya salieron no se quitan.'}]}
+            else:
+                comps, _ids, _t = mensaje(nombre, sv, G[ev], Q, miembros, oficiales, puntos_de(res, ev), solo_premios=bool(v.get('noche')))
+                comps = [dict(comps[0], content=comps[0]['content'] + '\n' + NOTA_CORREGIDO)] + comps[1:]
+                pie, archivo = noche(ev, Q)
+                url = _url_noche(ev, archivo[1]) if archivo else None
+                # sin imagen nueva va sin ninguna: la vieja muestra al otro campeón
+                pie = pie_con_url(pie, url) if url else (filas_noche(ev, False) if int(ev) >= NOCHE_DESDE else [])
+                en = v.get('noche') or {}
+                if en.get('msg'):
+                    # 🌙 la imagen y el campeón están en el cierre del bot en vivo; el aviso es sólo los premios
+                    u = '%s/channels/%s/messages/%s' % (API, en.get('canal'), en['msg'])
+                    r = s.get(u, timeout=20)
+                    if r.status_code == 200:
+                        m2 = cierre_corregido(r.json() or {}, nombre, G[ev], Q)
+                        alt = ((pie[0].get('items') or [{}])[0] or {}).get('description') if url else ''
+                        p2 = (con_noche(m2, url, alt, pie[1:]) if url else None) or {}
+                        if int(m2.get('flags') or 0) & 32768:
+                            p2.setdefault('components', [x for x in m2.get('components') or [] if x.get('type') != 12])
+                        else:
+                            p2['content'] = m2['content']
+                        r = s.patch(u, json=dict(p2, allowed_mentions={'parse': []}), timeout=30)
+                        if r.status_code != 200:
+                            print('      ⚠️ el cierre no se pudo corregir (%s %s)' % (r.status_code, r.text[:160]))
+                            continue
+                        en['url'] = url or ''
+                    pie = []
+                cuerpo_ = {'components': editado(msg, comps, pie)}
+            r = s.patch(url_m, json=dict(cuerpo_, allowed_mentions={'parse': []}), timeout=30)
+            if r.status_code != 200:
+                print('      ⚠️ no se pudo corregir (%s %s): queda para la próxima' % (r.status_code, r.text[:160]))
+                continue
+            if fuera:
+                v['sacado'] = True
+            else:
+                v['corr'] = {'dia': hoy.isoformat(), 'antes': v['g'], 'que': que, 'n': int((v.get('corr') or {}).get('n') or 0) + 1}
+                v['g'] = ahora
+            n += 1
+            print('      ✅ corregido en el chat, sin volver a sonar')
+        except (Exception, SystemExit) as e:             # noqa: BLE001
+            print('      ⚠️ #%s: no se pudo corregir (%r): queda para la próxima' % (ev, e))
+    return n
 
 
 def mensaje(evento, sv, g, Q, miembros, oficiales=None, puntos=None, solo_premios=False):
@@ -530,7 +752,9 @@ def correr(aplicar=False):
     avisados = estado.get('avisados') or {}
     Q = DM.quienes()
     res = hoja('Resultados')
-    G = ganadores(res, hoja('1v1'), Q, hoy - dt.timedelta(days=DIAS + 1))
+    # 🥚 desde que se pagan los drops y no desde hace tres días (19/12/2026): «el primer título de la semana es un Nido» se
+    # contaba con lo de los últimos tres, y el aviso le prometía un Nido a quien `drops_merito` le daba un Drop
+    G = ganadores(res, hoja('1v1'), Q, DM.DESDE)
     nuevos = []
     for ev, f in eventos.items():
         if ev in avisados or ev not in G:
@@ -539,11 +763,17 @@ def correr(aplicar=False):
         if not fe or (hoy - fe).days > DIAS:
             continue
         nuevos.append((ev, str(f[c['Evento']] or ''), str(f[c['Servidor']] or '').upper(), str(f[c['Fecha']] or '')))
+    miembros = set(str(x) for x in ((_j(os.path.join(BASE, 'datos', 'verificados.json'), {}) or {}).get('ids') or []))
+    oficiales = _oficiales()
+    # ✏️ primero lo que ya se dijo y cambió: ver `corregir()`
+    import escuchar as _E
+    previo = json.dumps(avisados, sort_keys=True)
+    corregir(avisados, G, eventos, c, Q, res, miembros, oficiales, hoy, _E.sesion(), aplicar)
+    if aplicar and json.dumps(avisados, sort_keys=True) != previo:
+        _guardar({'avisados': avisados})
     if not nuevos:
         print('   🏆 el aviso de los ganadores: nada nuevo')
         return 0
-    miembros = set(str(x) for x in ((_j(os.path.join(BASE, 'datos', 'verificados.json'), {}) or {}).get('ids') or []))
-    oficiales = _oficiales()
     import chats as CH
     svs = dict(CH.servidores())
     s = None
@@ -629,7 +859,8 @@ def correr(aplicar=False):
             print('      ⚠️ con la imagen no salió (%s %s): va sin ella' % (r.status_code, r.text[:160]))
             r = s.post('%s/channels/%s/messages' % (API, canal), **cuerpo(comps + filas_noche(ev, False), ids))
         if r.status_code in (200, 201):
-            avisados[ev] = {'sv': sv, 'canal': str(canal), 'msg': str((r.json() or {}).get('id') or ''), 'dia': hoy.isoformat()}
+            avisados[ev] = {'sv': sv, 'canal': str(canal), 'msg': str((r.json() or {}).get('id') or ''), 'dia': hoy.isoformat(),
+                            'g': quienes_de(G[ev])}
             if en_cierre:
                 avisados[ev]['noche'] = en_cierre
             if deb:
@@ -788,6 +1019,64 @@ def _self_check():
     ok(con_noche(v1, U, '', F2).get('components') == F2
        and con_noche(dict(v1, components=[{'type': 1, 'components': []}] * 4), U, '', F2)['components'][-1] == F2[0],
        '🃏 en el formato de antes también; si no entran las dos (cinco filas como mucho), va la de la imagen sola')
+    # ✏️ el resultado que cambió después del aviso (19/12/2026, el #783 de SGR: Sainos -> Zignos)
+    QC = {'Sainos': '111111', 'Zignos': '222222', 'Over': '333333'}
+    cn = lambda n: {'TRAPMALOY': 'Over'}.get(n, n)                            # noqa: E731
+    g783 = {'camp': ('Sainos', 'drop'), 'camps': [('Sainos', 'drop')], 'pod': ['Zignos'], 'bat': []}
+    viejo = {'components': mensaje('(sin titulo)', 'SGR', g783, QC, set())[0] + [{'type': 12, 'items': []}]}
+    dice = del_mensaje(viejo)
+    hoy783 = quienes_de({'camp': ('Zignos', 'nido'), 'camps': [('Zignos', 'nido')], 'pod': ['Sainos'], 'bat': []})
+    ok(dice == {'camp': ['111111'], 'pod': ['222222']} and cambio(dice, hoy783, QC, cn) == 'camp'
+       and cambio(dice, quienes_de(g783), QC, cn) == '',
+       '✏️ #783: del mensaje que ya salió se lee a quién nombraba, y se ve que hoy el campeón es otro')
+    ok(cambio({'camp': ['TRAPMALOY 🇷🇺'], 'pod': []}, {'camp': ['Over'], 'pod': []}, QC, cn) == ''
+       and cambio({'camp': ['Over'], 'pod': ['Sainos']}, {'camp': ['Over'], 'pod': ['Zignos']}, QC, cn) == 'pod'
+       and cambio({'camp': ['Over'], 'pod': ['Javier Milei 🇦🇷']}, {'camp': ['Over'], 'pod': ['Zignos']}, QC, cn) == ''
+       and cambio({'camp': ['Panchok-bloody']}, {'camp': ['Panchok', 'Bloody']}, {}, cn) == 'camp',
+       '✏️ la misma persona con otro nombre no es un cambio; otro podio sí; y un equipo leído como una persona, también')
+    ok(del_mensaje({'components': [{'type': 10, 'content': 'hola'}]}) is None, '✏️ un mensaje que no es de éstos no dice nada')
+    ed = editado({'components': [{'type': 10, 'content': 'viejo'}, {'type': 10, 'content': '🎤 debutó Ana'}, {'type': 1}, {'type': 12}]},
+                 [{'type': 10, 'content': 'nuevo'}, {'type': 1, 'components': []}], [{'type': 12, 'items': [1]}])
+    ok([x.get('content') for x in ed[:2]] == ['nuevo', '🎤 debutó Ana'] and [x['type'] for x in ed] == [10, 10, 1, 12] and ed[3]['items'] == [1],
+       '✏️ al corregir quedan la bienvenida del debut y los botones, con la imagen nueva en lugar de la vieja')
+    cc = cierre_corregido(v2, 'COPA', {'camp': ('Zignos', 'nido'), 'camps': [('Zignos', 'nido')]}, QC)
+    ok(cc['components'][0]['content'] == '🏆 <@222222>' and '**Zignos** es el campeón de **COPA**' in cc['components'][1]['components'][0]['content']
+       and 'Corregido' in cc['components'][1]['components'][0]['content'] and cc['components'][2]['type'] == 12,
+       '✏️ el cierre del bot en vivo: la mención y el texto con el campeón de hoy')
+
+    class _Falso(object):
+        def __init__(self):
+            self.hizo = []
+
+        def get(self, u, **_k):
+            return type('R', (), {'status_code': 200, 'json': lambda _s: viejo, 'text': ''})()
+
+        def patch(self, u, json=None, **_k):             # noqa: A002
+            self.hizo.append(json)
+            return type('R', (), {'status_code': 200, 'json': lambda _s: {}, 'text': ''})()
+    real = {k: globals()[k] for k in ('noche', '_url_noche')}
+    globals().update(noche=lambda ev, Q: (pie_noche('La noche', True, ev), ('noche.png', b'x')), _url_noche=lambda ev, png: 'https://r2/%s.png' % ev)
+    try:
+        fs, av = _Falso(), {'783': {'sv': 'SGR', 'canal': '1', 'msg': '2', 'dia': '2026-12-11'}}
+        Gc = {'783': {'camp': ('Zignos', 'nido'), 'camps': [('Zignos', 'nido')], 'pod': ['Sainos'], 'bat': []}}
+        cols = {'#': 0, 'Evento': 1, 'Servidor': 2, 'Fecha': 3}
+        args = (Gc, {'783': ['783', '(sin titulo)', 'SGR', '11/12']}, cols, QC, [], set(), None, dt.date(2026, 12, 19), fs)
+        n1, n2 = corregir(av, *args, aplicar=True), corregir(av, *args, aplicar=True)
+        j = json.dumps(fs.hizo, ensure_ascii=False)
+    finally:
+        globals().update(real)
+    ok(n1 == 1 and n2 == 0 and len(fs.hizo) == 1 and fs.hizo[0]['allowed_mentions'] == {'parse': []}
+       and '**Nido** por el título: <@222222>' in j and 'Corregido' in j and 'https://r2/783.png' in j
+       and av['783']['corr']['antes']['camp'] == ['111111'] and av['783']['g']['camp'] == ['Zignos'],
+       '✏️ se edita UNA vez, sin menciones que suenen, con la imagen nueva, y queda anotado a quién nombraba')
+    fs2, av2 = _Falso(), {'755': {'sv': 'SR', 'canal': '1', 'msg': '2', 'dia': '2026-12-05'}}
+    a2 = lambda d: ({}, {}, cols, QC, [], set(), None, d, fs2)                # noqa: E731
+    corregir(av2, *a2(dt.date(2026, 12, 8)), aplicar=True)
+    uno = len(fs2.hizo)
+    corregir(av2, *a2(dt.date(2026, 12, 9)), aplicar=True)
+    corregir(av2, *a2(dt.date(2026, 12, 10)), aplicar=True)
+    ok(uno == 0 and len(fs2.hizo) == 1 and 'ya no vale' in json.dumps(fs2.hizo, ensure_ascii=False) and av2['755'].get('sacado'),
+       '✏️ el evento que se sacó lo dice, recién si falta dos días distintos, y una sola vez')
     print('\n   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return 1 if mal else 0
 
