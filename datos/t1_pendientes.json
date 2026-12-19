@@ -2247,6 +2247,12 @@
   ["", "Nombre desconocido", "evento #809", "PUNTOIKOMA🇨🇱", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 1470492105808937073 — nuevo: entró a la Lista con la cuenta con que se anotó (1470492105808937073)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #809", "TRAPMALOY 🇷🇺", "", "Resuelto", "Es Over — alias de Over: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Alias posible", "el ciclo · una cuenta, dos nombres", "DOS NOMBRES: «TRAPMALOY» → «Over» · cuenta 794200141023412244", "3 prueba(s) · se anotó como «TRAPMALOY», «trapmaloy»", "Resuelto", "Es la misma persona — la misma persona: «TRAPMALOY» ya es alias de Over", "el ciclo (cierre)", "", ""],
-  ["", "Alias posible", "el ciclo · dos cuentas, una persona", "DOS CUENTAS: «Bohemico» → «Bohemio» · cuentas 612743266257076274 y 428287609412911105", "el mismo país, nombres parecidos y nunca jugaron el mismo evento", "Pendiente", "", "", "", ""]
+  ["", "Alias posible", "el ciclo · dos cuentas, una persona", "DOS CUENTAS: «Bohemico» → «Bohemio» · cuentas 612743266257076274 y 428287609412911105", "el mismo país, nombres parecidos y nunca jugaron el mismo evento", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #810", "Joaco🇨🇱", "Johao, joakko, Joaco Zeo", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #810", "Saico 🇫🇷", "Saito, Saiko, Sac", "Resuelto", "Es Saiko — alias de Saiko: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
+  ["", "Nombre desconocido", "evento #810", "Tiaguiño🐅", "Tiaguinho, Tiaguinho, Tiago", "Resuelto", "Es Perrin — alias de Perrin: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
+  ["", "Nombre desconocido", "evento #810", "Tiaguño🐅", "Tiaguinho, Tiago, Tiaguinho", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
+  ["", "Alias posible", "el ciclo · una cuenta, dos nombres", "DOS NOMBRES: «Saico» → «Saiko» · cuenta 942540846685909002", "1 prueba(s) · se anotó como «Saico»", "Pendiente", "", "", "", ""],
+  ["", "Alias posible", "el ciclo · dos cuentas, una persona", "DOS CUENTAS: «Nobucito» → «Nobu» · cuentas 1577016388894064833 y 1445803811758276660", "el mismo país, nombres parecidos y nunca jugaron el mismo evento", "Pendiente", "", "", "", ""]
  ]
 }

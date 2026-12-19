@@ -428,6 +428,8 @@
   "laletramaligna": "OEP",
   "kuzoh": "Kusoh",
   "trapmaloy": "Over",
+  "saico": "Saiko",
+  "tiaguino": "Perrin",
   "zetryco": "Zetryko",
   "martynez": "MaYeuTyK",
   "basty": "BastyRetro",
@@ -2226,6 +2228,14 @@
   [
    "trapmaloy",
    "Over"
+  ],
+  [
+   "Saico",
+   "Saiko"
+  ],
+  [
+   "Tiaguiño🐅",
+   "Perrin"
   ],
   [
    "Zetryco",

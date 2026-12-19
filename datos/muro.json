@@ -221,7 +221,7 @@
 "temporada"
 ]
 },
-"soulb": {
+"sinlimites": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -230,7 +230,7 @@
 "temporada"
 ]
 },
-"sinlimites": {
+"soulb": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -8915,8 +8915,8 @@
 "tipo": "resnoche",
 "t": "2026-12-19T08:00:00Z",
 "dia": "2026-12-18",
-"eventos": 1,
-"part": 8,
+"eventos": 2,
+"part": 17,
 "campeones": [
 {
 "ev": "(sin titulo)",
@@ -8926,6 +8926,17 @@
 [
 "Dynoco",
 "dynoco"
+]
+]
+},
+{
+"ev": "FACTS O NO FACTS",
+"sv": "UFLUC",
+"ll": 810,
+"quien": [
+[
+"Joaco🇨🇱",
+""
 ]
 ]
 }
@@ -8938,39 +8949,47 @@
 "ev": 1
 },
 {
-"n": "Sainos",
-"k": "sainos",
-"pts": 5000,
+"n": "Joaco🇨🇱",
+"k": "",
+"pts": 7500,
 "ev": 1
 },
 {
-"n": "MCO",
-"k": "mco",
-"pts": 4000,
+"n": "Dios",
+"k": "dios",
+"pts": 5000,
 "ev": 1
 }
 ],
 "suben": [
 {
+"n": "Joaco🇨🇱",
+"k": "",
+"de": 951,
+"a": 442
+},
+{
 "n": "Sainos",
 "k": "sainos",
 "de": 360,
-"a": 342
+"a": 344
 },
 {
 "n": "Dynoco",
 "k": "dynoco",
 "de": 56,
 "a": 47
-},
-{
-"n": "Howlz",
-"k": "",
-"de": 160,
-"a": 154
 }
 ],
-"sorpresas": []
+"sorpresas": [
+{
+"n": "Joaco🇨🇱",
+"k": "",
+"que": "primer",
+"ev": "FACTS O NO FACTS",
+"desde": 951
+}
+]
 }
 },
 "extra": {
@@ -9139,7 +9158,7 @@
 "jult": 1,
 "jeixder": 1,
 "jobaking": 0,
-"dios": 0,
+"dios": 1,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 0,

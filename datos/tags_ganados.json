@@ -9112,6 +9112,20 @@
    ]
   }
  },
+ "joaco": {
+  "temporada": {
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797655873887
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797655873887
+   ]
+  }
+ },
  "joacozeo": {
   "servidor": {
    "🧱 FUNDADOR": [
@@ -19460,6 +19474,20 @@
     "🧟 RESUCITADO",
     "t1",
     1795801163886
+   ]
+  }
+ },
+ "rysak": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1797655873887
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797655873887
    ]
   }
  },

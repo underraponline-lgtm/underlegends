@@ -80145,5 +80145,119 @@
    ]
   ],
   "v": 2
+ },
+ "810": {
+  "antes": {
+   "Dios": [
+    23,
+    23,
+    false
+   ],
+   "Sin Limites": [
+    27,
+    27,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Dios",
+    "Force🇲🇽",
+    "Dios"
+   ],
+   [
+    "Rysak",
+    "Sin Limites",
+    "Rysak"
+   ],
+   [
+    "Joaco🇨🇱",
+    "Saico 🇫🇷",
+    "Joaco🇨🇱"
+   ],
+   [
+    "Tiaguño🐅",
+    "Nobucito",
+    "Tiaguño🐅"
+   ],
+   [
+    "Dios",
+    "Rysak",
+    "Dios"
+   ],
+   [
+    "Joaco🇨🇱",
+    "Tiaguiño🐅",
+    "Joaco🇨🇱"
+   ],
+   [
+    "Rysak",
+    "Tiaguiño🐅",
+    "Rysak"
+   ],
+   [
+    "Joaco🇨🇱",
+    "Dios",
+    "Joaco🇨🇱"
+   ]
+  ],
+  "ev_antes": {
+   "Dios": 45,
+   "Sin Limites": 67
+  },
+  "fecha": "18/12",
+  "noche": true,
+  "nombre": "FACTS O NO FACTS",
+  "num": 810,
+  "participantes": 9,
+  "sello": {
+   "Joaco🇨🇱": ""
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-19T04:40:13Z",
+  "tabla": [
+   [
+    "Joaco🇨🇱",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Rysak",
+    "Tercero",
+    4000
+   ],
+   [
+    "Tiaguiño🐅",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Force🇲🇽",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Saico 🇫🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Nobucito",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

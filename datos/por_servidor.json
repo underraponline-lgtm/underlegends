@@ -795,7 +795,6 @@
     "pts": 154175,
     "racha": "5/8",
     "tg": {
-     "dv": true,
      "fin": 11
     }
    },
@@ -1063,6 +1062,7 @@
     "pts": 253927,
     "racha": "2/6",
     "tg": {
+     "dv": true,
      "fin": 11,
      "fund": true
     }
@@ -4753,14 +4753,14 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 47,
-    "pod": 2,
-    "pts": 20350,
-    "racha": "0/2",
+    "ovr": 48,
+    "pod": 3,
+    "pts": 28600,
+    "racha": "1/2",
     "tg": {
-     "fin": 2
+     "fin": 3
     }
    },
    "WOF": {
@@ -6698,12 +6698,12 @@
    },
    "UFLUC": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 1,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 18562,
-    "racha": "1/1",
+    "pts": 21862,
+    "racha": "0/1",
     "tg": {
      "fin": 1,
      "nuevo": true
@@ -8382,6 +8382,19 @@
     "pod": 0,
     "pts": 1250,
     "racha": "0/0"
+   },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 12375,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "JORDYN": {
@@ -8408,6 +8421,7 @@
     "pts": 39825,
     "racha": "2/2",
     "tg": {
+     "dv": true,
      "fin": 2
     }
    }
@@ -10898,7 +10912,6 @@
     "pts": 179876,
     "racha": "2/9",
     "tg": {
-     "dv": true,
      "fin": 9
     }
    },
@@ -12221,7 +12234,6 @@
     "racha": "0/3",
     "tg": {
      "bcasa": true,
-     "dv": true,
      "fin": 12,
      "fund": true,
      "llave": true
@@ -14388,6 +14400,20 @@
     }
    }
   },
+  "Nobucito": {
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Noone": {
    "DDS": {
     "duelos": "0/1",
@@ -14717,6 +14743,7 @@
     "pts": 287062,
     "racha": "5/5",
     "tg": {
+     "dv": true,
      "fin": 12
     }
    },
@@ -15227,7 +15254,6 @@
     "racha": "1/9",
     "tg": {
      "bcasa": true,
-     "dv": true,
      "fin": 21
     }
    }
@@ -15369,6 +15395,7 @@
     "pts": 114201,
     "racha": "0/4",
     "tg": {
+     "dv": true,
      "fin": 5
     }
    },
@@ -16832,6 +16859,20 @@
     "racha": "0/0"
    }
   },
+  "Rysak": {
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 6600,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Ryuk": {
    "ACAD": {
     "duelos": "1/2",
@@ -17265,6 +17306,20 @@
     "racha": "0/0"
    }
   },
+  "Saico 🇫🇷": {
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Saiko": {
    "ACAD": {
     "duelos": "3/4",
@@ -17501,7 +17556,6 @@
     "pts": 42188,
     "racha": "0/2",
     "tg": {
-     "dv": true,
      "fin": 2
     }
    }
@@ -18119,6 +18173,18 @@
      "fund": true
     }
    },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3300,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "URBF": {
     "duelos": "",
     "ev": 1,
@@ -18139,7 +18205,6 @@
     "pts": 335637,
     "racha": "8/8",
     "tg": {
-     "dv": true,
      "fin": 17,
      "fund": true
     }
@@ -19021,6 +19086,20 @@
     "racha": "0/0"
    }
   },
+  "Tiaguiño🐅": {
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4950,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Tier": {
    "FFA": {
     "duelos": "1/2",
@@ -19658,7 +19737,6 @@
     "pts": 56437,
     "racha": "1/3",
     "tg": {
-     "dv": true,
      "fin": 3
     }
    },
@@ -22906,7 +22984,6 @@
     "pts": 246017,
     "racha": "2/4",
     "tg": {
-     "dv": true,
      "fin": 10,
      "fund": true
     }
