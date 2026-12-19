@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T07:56:32+00:00",
+ "cuando": "2026-12-19T16:31:17+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4539,7 +4539,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Adriagner",
+     "n": "8Ball pool",
      "id": "1316490165836972104"
     }
    ],
@@ -4554,18 +4554,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "Adriagner"
+     "8Ball pool"
     ],
     "host": [
-     "Adriagner"
+     "8Ball pool"
     ],
     "dj": [
-     "Adriagner"
+     "8Ball pool"
     ]
    },
-   "autor": "Adriagner",
+   "autor": "8Ball pool",
    "staff_cuentas": {
-    "Adriagner": "1316490165836972104"
+    "8Ball pool": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4580,7 +4580,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Adriagner",
+     "n": "8Ball pool",
      "id": "1316490165836972104"
     }
    ],
@@ -4595,18 +4595,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "Adriagner"
+     "8Ball pool"
     ],
     "host": [
-     "Adriagner"
+     "8Ball pool"
     ],
     "dj": [
-     "Adriagner"
+     "8Ball pool"
     ]
    },
-   "autor": "Adriagner",
+   "autor": "8Ball pool",
    "staff_cuentas": {
-    "Adriagner": "1316490165836972104"
+    "8Ball pool": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4988,7 +4988,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "Adriagner",
+     "n": "8Ball pool",
      "id": "1316490165836972104"
     }
    ],
@@ -5003,18 +5003,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "Adriagner"
+     "8Ball pool"
     ],
     "host": [
-     "Adriagner"
+     "8Ball pool"
     ],
     "dj": [
-     "Adriagner"
+     "8Ball pool"
     ]
    },
-   "autor": "Adriagner",
+   "autor": "8Ball pool",
    "staff_cuentas": {
-    "Adriagner": "1316490165836972104"
+    "8Ball pool": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -6848,9 +6848,7 @@
    "staff": {},
    "autor": "⚡ Maurolocrazy ⚡",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "win:💫 FREESTYLE ESTELAR💫:win",
@@ -6886,9 +6884,7 @@
    },
    "autor": "Lrs la sustancia💫",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "REY DEL INGENIO",
@@ -6912,9 +6908,7 @@
    "staff": {},
    "autor": "Designo",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE 1 VS 1",
@@ -6938,9 +6932,7 @@
    "staff": {},
    "autor": "⚡ Maurolocrazy ⚡",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "CHOP COMPE NOCTURNA V1",
@@ -6970,9 +6962,7 @@
    "staff_cuentas": {
     "CHOP⁴ SANITY": "1364747464170668042"
    },
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE CHOP CEO V4",
@@ -7005,9 +6995,7 @@
     "CHOP⁴ SANITY": "1364747464170668042",
     "Diego🦉": "559905831932526603"
    },
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE SABADEÑA",
@@ -7031,9 +7019,7 @@
    "staff": {},
    "autor": "CNC ®",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "COMPE ATERRADORA",
@@ -7057,9 +7043,7 @@
    "staff": {},
    "autor": "Designo",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "MINUTOS A SANGRE - D3ATHROWCHAMPS VOL 3",
@@ -7083,9 +7067,7 @@
    "staff": {},
    "autor": ".",
    "staff_cuentas": {},
-   "categoria_id": "1080379388320817233",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-19T01:04:47"
+   "categoria_id": "1080379388320817233"
   },
   {
    "nombre": "Horarios de la competencia",
@@ -8511,6 +8493,32 @@
    "categoria_id": "1300152346537496623"
   },
   {
+   "nombre": "COMPE DE FREESTYLE",
+   "servidor": "WOF",
+   "canal": "🔔・vs・Anuncios-de-eventos",
+   "msg_id": "1583883549776289878",
+   "cuando": "2026-12-19T16:27:45",
+   "canal_id": "1558598645874430013",
+   "guild_id": "1558593868587339868",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "82ce38c392669634",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "batallas 1vs1.",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "El dios joder",
+   "staff_cuentas": {},
+   "categoria_id": "1558603971046940712",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-19T16:29:10"
+  },
+  {
    "nombre": "¡LLEGA RANDOM BATTLES 2!",
    "servidor": "WOF",
    "canal": "🔔・vs・Anuncios-de-eventos",
@@ -8534,7 +8542,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -8560,7 +8568,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -8586,7 +8594,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -8612,7 +8620,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 BOOM BAP STYLE 1",
@@ -8638,7 +8646,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -8664,7 +8672,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -8690,7 +8698,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -8716,7 +8724,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 GRISELDA VOL 1",
@@ -8742,7 +8750,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "ROBO DE IMAGEN",
@@ -8768,7 +8776,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
@@ -8794,7 +8802,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 2",
@@ -8820,7 +8828,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND WORLD",
@@ -8846,7 +8854,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩𓆪 EL TALON DE AQUILES",
@@ -8872,7 +8880,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "𓆩⚡𓆪 DUPLAZOS",
@@ -8898,33 +8906,7 @@
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
-  },
-  {
-   "nombre": "𓆩⚡𓆪 OLIMTRICA",
-   "servidor": "WOF",
-   "canal": "🔔・vs・Anuncios-de-eventos",
-   "msg_id": "1570503677561536575",
-   "cuando": "2026-11-12T18:20:55",
-   "canal_id": "1558598645874430013",
-   "guild_id": "1558593868587339868",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "7892a5096ad53423",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "Batallas donde cada MC tendrá 4 entradas individuales 1 vs 1 para demostrar su nivel, ingenio y capacidad de respuesta.",
-   "horario": "",
-   "fecha": "",
-   "premios": "ROL",
-   "staff": {},
-   "autor": "SCZ 23",
-   "staff_cuentas": {},
-   "categoria_id": "1558603971046940712",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-18T21:26:48"
+   "inscripciones_cuando": "2026-12-19T16:29:10"
   },
   {
    "nombre": "Facts o No facts?",
@@ -9659,6 +9641,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "WOF",
+   "canal": "🔔・vs・Anuncios-de-eventos",
+   "tit": "FORMATO",
+   "tx": "Torneo exprés (8 cupos · 8vos a Final): 🎹 Octavos: Temática en 4x4 (3 entradas c/u). 💀 Cuartos: 2 min (ida y vuelta) + 4x4 libre (6 entradas en total) ⚔️Semis: 12x12 (2 entradas c/u) + 8x8 (3 entradas c/u). 🔥 Final: 40 s",
+   "cuando": "2026-12-19T16:29:29",
+   "msg_id": "1583883986009063516",
+   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1583883986009063516"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "🔔・vs・Anuncios-de-eventos",
+   "tit": "🏆 RANDOM BATTLES",
+   "tx": "– 3.ª EDICIÓN 🏆 Las batallas de gallos con imágenes están de vuelta. Nuevos enfrentamientos, nuevas caras y mucha rivalidad. 👀 🤝 EN COLABORACIÓN CON Pero esta vez hay algo diferente… 👁️ 🆕 ¡UN NUEVO FORMATO! Su funcionami",
+   "cuando": "2026-12-19T10:54:39",
+   "msg_id": "1583799724891185294",
+   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1583799724891185294"
+  },
+  {
    "servidor": "SR",
    "canal": "[📢]anuncios",
    "tit": "LA JORNADA DEL AÑO: UN NUEVO BAILE 💃",
@@ -9909,27 +9909,45 @@
    "cuando": "2026-12-08T13:56:06",
    "msg_id": "1579859120553463961",
    "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1579859120553463961"
-  },
-  {
-   "servidor": "CHZ",
-   "canal": "Anuncios-📢",
-   "tit": "SOMOS 100 MIEMBROS, PARA CELEBRARLO QUIERO HACER UNA COMPE ESPECIAL CON ROL INCLUIDO, DE Q",
-   "tx": "",
-   "cuando": "2026-12-06T21:13:28",
-   "msg_id": "1579244410007199838",
-   "link": "https://discord.com/channels/1408218254803075203/1408218255537209390/1579244410007199838"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "tit": "preparen duplas abro inscripciones en 20 min , solo inscriba uno la dupla con las banderas",
-   "tx": "",
-   "cuando": "2026-12-06T00:34:57",
-   "msg_id": "1578932726944370689",
-   "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1578932726944370689"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Jaber🇪🇸",
+   "quien": "jaaberitoo",
+   "discord_id": "1233850822459392023",
+   "msg_id": "1583884289609564181",
+   "cuando": "2026-12-19T16:30:41"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Guanche🇮🇨",
+   "quien": "widervarox_07462",
+   "discord_id": "1400844754308042812",
+   "msg_id": "1583883924721893520",
+   "cuando": "2026-12-19T16:29:14"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "Dios 🇲🇽",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1583883835190419457",
+   "cuando": "2026-12-19T16:28:53"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "texto": "TMAX 🇪🇸",
+   "quien": "arowey0719_09614",
+   "discord_id": "1345623878474403901",
+   "msg_id": "1583883721579434156",
+   "cuando": "2026-12-19T16:28:26"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -10969,7 +10987,7 @@
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
    "texto": "Showsero🇵🇪",
-   "quien": "loonywatch183737",
+   "quien": "vilca_vt",
    "discord_id": "846870712950194196",
    "msg_id": "1583270299745521745",
    "cuando": "2026-12-17T23:50:55"
@@ -11950,7 +11968,7 @@
    "servidor": "LKR",
    "canal": "║✅Inscripciones",
    "texto": "Showsero🇵🇪",
-   "quien": "loonywatch183737",
+   "quien": "vilca_vt",
    "discord_id": "846870712950194196",
    "msg_id": "1582950890766205099",
    "cuando": "2026-12-17T02:41:42"
@@ -31948,7 +31966,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCIONES",
    "texto": "Vilca",
-   "quien": "loonywatch183737",
+   "quien": "vilca_vt",
    "discord_id": "846870712950194196",
    "msg_id": "1574206274088996906",
    "cuando": "2026-11-22T23:33:43"
@@ -32767,7 +32785,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCIONES",
    "texto": "Vilca",
-   "quien": "loonywatch183737",
+   "quien": "vilca_vt",
    "discord_id": "846870712950194196",
    "msg_id": "1573906886229495951",
    "cuando": "2026-11-22T03:44:03"
@@ -33217,7 +33235,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCIONES",
    "texto": "Vilca🇵🇪",
-   "quien": "loonywatch183737",
+   "quien": "vilca_vt",
    "discord_id": "846870712950194196",
    "msg_id": "1573888264543273133",
    "cuando": "2026-11-22T02:30:03"
@@ -38482,7 +38500,7 @@
    "servidor": "DDS",
    "canal": "📝〕INSCRIPCION-2",
    "texto": "Vilca🇵🇪",
-   "quien": "loonywatch183737",
+   "quien": "vilca_vt",
    "discord_id": "846870712950194196",
    "msg_id": "1571684604346114130",
    "cuando": "2026-11-16T00:33:30"
@@ -45893,42 +45911,6 @@
    "discord_id": "950011515434573824",
    "msg_id": "1569861435801083915",
    "cuando": "2026-11-10T23:48:52"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Mito🇦🇷",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1569861344214257685",
-   "cuando": "2026-11-10T23:48:31"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "Vilca🇧🇲",
-   "quien": "vilca_16",
-   "discord_id": "846870712950194196",
-   "msg_id": "1569860941556744294",
-   "cuando": "2026-11-10T23:46:55"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "texto": "OKAM🇨🇷",
-   "quien": "okam77_25976",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1569860839601602613",
-   "cuando": "2026-11-10T23:46:30"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Leyenda.X5 🇦🇷",
-   "quien": "microcrack",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1569860244622938113",
-   "cuando": "2026-11-10T23:44:08"
   }
  ]
 }
