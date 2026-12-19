@@ -129,6 +129,26 @@ def a_mano():
             [c for c in (d.get('no_confundir') or ()) if len(c) >= 2])
 
 
+def con_bandera(d=None):
+    """🚩 `{nombre normalizado: {país: persona de la Lista}}`: los nombres que son de DOS personas y los separa la bandera
+    (`akas_a_mano.json`, `por_bandera`). `{}` si no hay.
+
+    🔴 «dante» (Dlx, 19/12/2026: «aquí dice Dante de Argentina, pero Dante es de México… entonces es Delux, ¿no?»). La tabla
+    de antes de la T1 decía `Dante -> Dantemx` sin mirar la bandera, y el nombre de Discord de Delux 🇦🇷 ES «dante»: «dante🇦🇷»
+    le pagaba a Dantemx 🇲🇽 en la #543 y la #617. Un nombre de esta lista NO es alias de nadie (`main()` lo saca del mapa):
+    con bandera es de quien diga acá, y sin bandera lo dice la cuenta que se anotó (`llaves_a_entrada.por_bandera()`) o se
+    pregunta."""
+    import construir_padron as PAD
+    if d is None:
+        try:
+            with io.open(A_MANO, encoding='utf-8') as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            return {}
+    return {PAD.norm(n): {str(cc).lower(): r for cc, r in (m or {}).items()}
+            for n, m in ((d or {}).get('por_bandera') or {}).items() if PAD.norm(n) and m}
+
+
 #: el motivo que se copia a la columna G («Diferencia»): las notas de `akas_a_mano.json` son la frase entera de Dlx,
 #: y la grilla es para leer de un vistazo. La frase completa sigue en el archivo
 MOTIVO_MAX = 160
@@ -337,6 +357,13 @@ def main():
                    if frozenset((PAD.norm(c[0]), PAD.norm(c[1]))) in _pn]
     cuidado = [c for c in cuidado if c not in retractados]
 
+    # 🚩 el nombre que es de dos personas no es alias de ninguna: lo dice su bandera. Ver `con_bandera()`
+    banderas = con_bandera()
+    for a, r in [p for p in pares if PAD.norm(p[0]) in banderas]:
+        print('   🚩 «%s» no es alias de %s a secas: con bandera, %s'
+              % (a, r, ' · '.join('%s = %s' % x for x in sorted(banderas[PAD.norm(a)].items()))))
+    pares = [p for p in pares if PAD.norm(p[0]) not in banderas]
+
     alias = {}
     for a, r in pares:
         alias[PAD.norm(a)] = r
@@ -349,7 +376,8 @@ def main():
             'La hoja AKAs del Operativo. La construye sheet/construir_akas.py.',
             'alias: nombre normalizado -> como se escribe de verdad.',
             'no_confundir: pares que PARECEN la misma persona y NO lo son.',
-        ], 'alias': alias, 'pares': pares, 'no_confundir': cuidado},
+            'por_bandera: nombre de DOS personas -> país de la bandera -> quién es.',
+        ], 'alias': alias, 'pares': pares, 'no_confundir': cuidado, 'por_bandera': banderas},
             f, ensure_ascii=False, indent=1)
 
     print('-> %s' % os.path.relpath(SALIDA, BASE))

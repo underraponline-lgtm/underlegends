@@ -1792,6 +1792,9 @@ def _lo_barato(correr):
         # lo que las reglas no contestan. Deja sus propuestas en `datos/decidir_ia.json` y las aplica `decidir.py`, acá abajo.
         # ⚠️ NO FRENA: si falla, `decidir.py` corre con las propuestas de antes, y vuelve a mirar cada una con la cola de hoy
         corre(['bot/decidir_ia.py', '--aplicar'], callado=False)
+        # 🗄️ las pruebas que Discord no guarda —cambios de apodo, ediciones de las llaves, quién estuvo en la llamada y quién abrió
+        # el micrófono—, en privado y un archivo por día (19/12/2026, Dlx: «sí»). No frena: ver `bot/pruebas_privadas.py`
+        corre(['bot/pruebas_privadas.py', '--aplicar'], callado=False)
         # 🗺️ con `eco`: la salida se ve igual y el mapa en vivo lee cuántas
         # preguntas quedaron (ver `_estado_final`)
         if corre(['sheet/decidir.py', '--aplicar'], callado=False, eco=True):

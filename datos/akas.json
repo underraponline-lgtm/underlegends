@@ -2,7 +2,8 @@
  "_leeme": [
   "La hoja AKAs del Operativo. La construye sheet/construir_akas.py.",
   "alias: nombre normalizado -> como se escribe de verdad.",
-  "no_confundir: pares que PARECEN la misma persona y NO lo son."
+  "no_confundir: pares que PARECEN la misma persona y NO lo son.",
+  "por_bandera: nombre de DOS personas -> país de la bandera -> quién es."
  ],
  "alias": {
   "humilda": "Humildad",
@@ -49,7 +50,6 @@
   "gustavocerati": "Gus",
   "roadespanol4barras": "Road",
   "dantenc": "Dantemx",
-  "dante": "Dantemx",
   "dantemc": "Dantemx",
   "pichulita": "PichulaMc",
   "pichulitamc": "PichulaMc",
@@ -702,10 +702,6 @@
   ],
   [
    "Dantenc",
-   "Dantemx"
-  ],
-  [
-   "Dante",
    "Dantemx"
   ],
   [
@@ -2850,5 +2846,11 @@
    "Vilca",
    "Dlx, 01/12/2026 («si tú estás 100 % seguro… con evidencia»): en la #602 (DDS, 10/10) la llave pone «VILCA Y DANU» como pareja en octavos, cuartos y el 3.º puesto: son dos. En LKR sí es Vilca (por_servidor): su cuenta se anotó «DANU» 4 veces ahí."
   ]
- ]
+ ],
+ "por_bandera": {
+  "dante": {
+   "ar": "Delux",
+   "mx": "Dantemx"
+  }
+ }
 }

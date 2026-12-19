@@ -18641,6 +18641,15 @@ export class Avisos {
         t: Number(x.t) || 0 }));
       this.guardar('decidir_solas', { t: Date.now(), solas });
     }
+    // 👁️ LOS NOMBRES EN VIGILANCIA (19/12/2026, Dlx: «que la IA lo agregue a una lista donde supervisa a esos usuarios y a ese
+    // nombre»): lo que el ciclo mira hasta saber de quién es, con lo visto y qué falta (`decidir.vigila_web()`). Se reemplaza
+    if (Array.isArray(d && d.vigila)) {
+      const vigila = d.vigila.slice(0, 120).filter((x) => x && typeof x.id === 'string' && x.id.length <= 80).map((x) => ({
+        id: x.id, nombre: String(x.nombre || '').slice(0, 60), que: String(x.que || '').slice(0, 160), veces: Math.max(0, Number(x.veces) || 0),
+        estado: x.estado === 'pregunta' ? 'pregunta' : 'mira', falta: String(x.falta || '').slice(0, 220),
+        visto: (Array.isArray(x.visto) ? x.visto : []).slice(0, 6).map((v) => String(v).slice(0, 180)), desde: Number(x.desde) || 0 }));
+      this.guardar('decidir_vigila', { t: Date.now(), vigila });
+    }
     const ids = new Set(ps.map((p) => p.id));
     let fuera = 0;
     for (const r of this.sql.exec('SELECT id FROM decidir_resp').toArray()) {
@@ -18686,6 +18695,7 @@ export class Avisos {
     const c = this.decidirCiclo();
     return { t: x.t || null, preguntas: (x.preguntas || []).filter((p) => !(p && p.staff)), respuestas: c.respuestas,
       solas: (this.leer('decidir_solas') || {}).solas || [], deshacer: c.deshacer,
+      vigila: (this.leer('decidir_vigila') || {}).vigila || [],
       lista: (this.leer('decidir_lista') || {}).lista || [] };
   }
 

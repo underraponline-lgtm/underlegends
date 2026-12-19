@@ -4884,6 +4884,12 @@ def barrer(s, por_canal=25, solo=None, guilds=None, hondo=(), extra=None):
         except OSError as e:
             print('   ⚠️ no pude guardar las fases de las llaves: %s' % str(e)[:80])
     _guardar_ocr_llaves()
+    # 🗄️ el texto de cada llave y cada edición, en privado (Dlx, 19/12/2026: «sí»): ver `pruebas_privadas.py`, que corre en el 2d
+    try:
+        import pruebas_privadas as _PP
+        _PP.dejar_llaves(out)
+    except ImportError:
+        pass
     if releidas:
         print('   🔁 releí %d llave(s) incompleta(s) que ya no estaban entre los últimos mensajes de su canal' % len(releidas))
     return out, n_ch, n_msg
