@@ -775,6 +775,15 @@
 "rg": "C",
 "c": []
 },
+"fin": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "saiko": {
 "rg": "C",
 "c": [
@@ -865,15 +874,6 @@
 "rg": "",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"fin": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -8965,7 +8965,7 @@
 "n": "Crk",
 "k": "crk",
 "de": 89,
-"a": 82
+"a": 83
 }
 ],
 "sorpresas": []

@@ -1,6 +1,6 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-19 5:36 PM ET",
+ "cuando": "2026-12-19 6:07 PM ET",
  "listas": {},
  "podios": {
   "1559254374419529891": {
@@ -188,13 +188,6 @@
    "s": "",
    "t": "2026-12-17T21:27:06.609000+00:00",
    "v": 1797709027
-  },
-  "1583556200208007191": {
-   "a": "d7f9df6c0dfb479b",
-   "c": "",
-   "s": "",
-   "t": "2026-12-18T19:40:02.327000+00:00",
-   "v": 1797709027
   }
  },
  "preguntado": {
@@ -376,10 +369,6 @@
   "62329e4958": {
    "porque": "el modelo da 86 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · un nombre está dentro del otro (88 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
    "r": "Es Dominick"
-  },
-  "62b490b417": {
-   "porque": "el modelo da 85 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (83 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es Dynoco"
   },
   "62e2586b0e": {
    "porque": "el modelo da 68 de 100: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
