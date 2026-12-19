@@ -36,8 +36,8 @@
 "temporada"
 ]
 },
-"mco": {
-"rg": "A",
+"panchok": {
+"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -45,8 +45,8 @@
 "temporada"
 ]
 },
-"panchok": {
-"rg": "S",
+"mco": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -9022,8 +9022,8 @@
 "oasis",
 "erian",
 "pichulamc",
-"mco",
 "panchok",
+"mco",
 "praiseriza",
 "snow",
 "og",

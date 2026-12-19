@@ -4237,11 +4237,12 @@
    "vencido": false
   },
   "ROBINMC": {
+   "avisado": "2026-12-19",
    "chat": "2026-12-19",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-19T20:47:45+00:00",
-   "did": "",
+   "did": "1449854665221996761",
    "evento": "19 CUP VALENCIA",
    "n": 825,
    "sv": "DDF",
