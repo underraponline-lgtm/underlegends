@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T05:26:33+00:00",
+ "cuando": "2026-12-19T05:56:44+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9982,6 +9982,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "El Ojo 🇵🇾",
+   "quien": "frutswm",
+   "discord_id": "1455134630171639931",
+   "msg_id": "1583718778695319593",
+   "cuando": "2026-12-19T05:33:00"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Gianzlk 🇦🇷",
+   "quien": "gianzlk",
+   "discord_id": "999724029210542101",
+   "msg_id": "1583717380939325443",
+   "cuando": "2026-12-19T05:27:27"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -45963,24 +45981,6 @@
    "discord_id": "1358539185778327612",
    "msg_id": "1569860244622938113",
    "cuando": "2026-11-10T23:44:08"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "OKAM🇨🇷",
-   "quien": "okam77_25976",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1569860109172215961",
-   "cuando": "2026-11-10T23:43:36"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Snx🇻🇪",
-   "quien": "ismel_0555",
-   "discord_id": "1458603256292053037",
-   "msg_id": "1569859940879835287",
-   "cuando": "2026-11-10T23:42:56"
   }
  ]
 }

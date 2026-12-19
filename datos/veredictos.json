@@ -15262,30 +15262,31 @@
    "b": "BOHEMIO 🇨🇴",
    "ganador": "BOHEMIO 🇨🇴",
    "votos": "3–0"
+  },
+  "1583720757932990569": {
+   "id": "1583720757932990569",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797658852800,
+   "a": "MR STILL BALLINGA",
+   "b": "ZAFEYN",
+   "ganador": "ZAFEYN",
+   "votos": "1–0"
+  },
+  "1583721822753394779": {
+   "id": "1583721822753394779",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797659106673,
+   "a": "NEO",
+   "b": "ZAFEYN",
+   "ganador": "ZAFEYN",
+   "votos": "1–0"
   }
  },
  "llaves": {
-  "1576113490966351933": {
-   "id": "1576113490966351933",
-   "sv": "CYPHERHOOD™ | Hip-Hop, Freestyle & Producción Musical",
-   "g": "1074328197400887388",
-   "canal": "1222380923048296459",
-   "pub": 1795845139019,
-   "ed": 1795845912206,
-   "texto": "`[ FINAL ]`\n⌞YEYOX⌝ 🆚 ⌞EBER⌝",
-   "batallas": [
-    [
-     "FINAL",
-     [
-      "YEYOX",
-      "EBER"
-     ],
-     "EBER",
-     "veredicto",
-     []
-    ]
-   ]
-  },
   "1576345509172482170": {
    "id": "1576345509172482170",
    "sv": "#LaCrew ||🎤ACADEMIA DE RAP 🎤",
