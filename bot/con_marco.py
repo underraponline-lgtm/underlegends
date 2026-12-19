@@ -201,7 +201,7 @@ JS_CAJA = """() => {
 #: 🏎️ cuántas se filman a la vez (19/12/2026). Una animada son de 1 a 3 minutos y se hacían de a una, en el medio de cada tanda:
 #: ese día una tanda de 40 personas tardó 54 min, otra igual 7, y tres corridas seguidas murieron en el tope de 120. El runner
 #: de GitHub tiene 4 núcleos; en una PC, como mucho la mitad de los suyos
-A_LA_VEZ = 4
+A_LA_VEZ = 3
 
 
 def repartir(trabajos, n):
