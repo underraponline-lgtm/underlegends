@@ -3,35 +3,12 @@
  "llaves": {
   "1553925043841540234": {
    "canal": "1394905025230147584",
-   "desde": "2026-11-21T23:33:31+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS",
    "fecha": "27/09",
-   "pares": [
-    [
-     "aldre",
-     "sol",
-     "volk"
-    ],
-    [
-     "arez",
-     "gutan",
-     "maukc"
-    ],
-    [
-     "bloody",
-     "usagi",
-     "zignos"
-    ],
-    [
-     "cj",
-     "denik",
-     "saito"
-    ]
-   ],
-   "por": "R24",
-   "ronda": "FILTROS",
+   "por": "R27",
    "sv": "DW",
-   "vistas": 1096
+   "vistas": 0
   },
   "1563384237233676330": {
    "canal": "1500675902042931280",
@@ -55,7 +32,25 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 677
+   "vistas": 678
+  },
+  "1563583432704135249": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-19T19:37:33+00:00",
+   "evento": "(sin titulo)",
+   "fecha": "24/10",
+   "por": "R27",
+   "sv": "WOF",
+   "vistas": 0
+  },
+  "1564313316548018248": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-19T19:37:33+00:00",
+   "evento": "(sin titulo)",
+   "fecha": "26/10",
+   "por": "R27",
+   "sv": "WOF",
+   "vistas": 0
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -78,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1304
+   "vistas": 1305
   },
   "1574217678510362707": {
    "canal": "1560645507095728278",
@@ -121,7 +116,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "LKR",
-   "vistas": 1032
+   "vistas": 1033
   },
   "1575277187521712159": {
    "canal": "1558623675224293536",
@@ -160,7 +155,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 6
+   "vistas": 7
   },
   "1575337444847652926": {
    "canal": "1558623675224293536",
@@ -195,34 +190,16 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 6
+   "vistas": 7
   },
   "1575604793529999501": {
    "canal": "1309234583023124531",
-   "desde": "2026-11-27T03:46:49+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "Opening Especial Pashion 1",
    "fecha": "26/11",
-   "pares": [
-    [
-     "alter",
-     "eclipse"
-    ],
-    [
-     "chuwin",
-     "player"
-    ],
-    [
-     "chuwin",
-     "tutopalestina"
-    ],
-    [
-     "epil",
-     "pacheco"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "ACAD",
-   "vistas": 890
+   "vistas": 0
   },
   "1575897308980318239": {
    "canal": "1558623675224293536",
@@ -249,7 +226,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 874
+   "vistas": 875
   },
   "1575944427229421670": {
    "canal": "1309234583023124531",
@@ -276,7 +253,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 870
+   "vistas": 871
   },
   "1575973819380662414": {
    "canal": "1558623675224293536",
@@ -319,7 +296,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "WOF",
-   "vistas": 6
+   "vistas": 7
   },
   "1576320662232891554": {
    "canal": "1309234583023124531",
@@ -358,7 +335,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "ACAD",
-   "vistas": 826
+   "vistas": 827
   },
   "1576343469255958791": {
    "canal": "1558623675224293536",
@@ -389,86 +366,34 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 823
+   "vistas": 824
   },
   "1576372495840182325": {
    "canal": "1309234583023124531",
-   "desde": "2026-11-29T00:54:05+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "PASAR EL RATO LaCrew",
    "fecha": "28/11",
-   "pares": [
-    [
-     "caliz",
-     "makmah",
-     "tokio"
-    ],
-    [
-     "crk",
-     "dominick",
-     "mathias"
-    ],
-    [
-     "infecte",
-     "vr"
-    ],
-    [
-     "monet",
-     "wachin"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "ACAD",
-   "vistas": 817
+   "vistas": 0
   },
   "1577424591503237152": {
    "canal": "1558623675224293536",
-   "desde": "2026-12-01T22:54:44+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "Crisz vsMi lidel",
    "fecha": "01/12",
-   "pares": [
-    [
-     "1200",
-     "darbles"
-    ],
-    [
-     "masino",
-     "zafay2"
-    ],
-    [
-     "sinlimites",
-     "vice"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "WOF",
-   "vistas": 699
+   "vistas": 0
   },
   "1577773239134851184": {
    "canal": "1558623675224293536",
-   "desde": "2026-12-19T17:06:04+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
    "fecha": "02/12",
-   "pares": [
-    [
-     "1lobat",
-     "kourier"
-    ],
-    [
-     "chop",
-     "rubick"
-    ],
-    [
-     "dominick",
-     "sinlimites"
-    ],
-    [
-     "marcadordemarcos",
-     "mco"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "WOF",
-   "vistas": 6
+   "vistas": 0
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -495,7 +420,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 535
+   "vistas": 536
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -522,135 +447,70 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 542
+   "vistas": 543
+  },
+  "1578931285618065409": {
+   "canal": "1222379620494741604",
+   "desde": "2026-12-19T19:37:33+00:00",
+   "evento": "CELEBRITY DEATH MATCH Vol. VI",
+   "fecha": "05/12",
+   "por": "R27",
+   "sv": "CH",
+   "vistas": 0
   },
   "1579884522021986358": {
    "canal": "1558623675224293536",
-   "desde": "2026-12-19T17:06:04+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "BATALLA 1",
    "fecha": "08/12",
-   "pares": [
-    [
-     "adriagner",
-     "gus"
-    ],
-    [
-     "last",
-     "marcos"
-    ],
-    [
-     "lso",
-     "saz"
-    ],
-    [
-     "xplicit",
-     "ziarki"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "WOF",
-   "vistas": 6
+   "vistas": 0
   },
   "1580305760888291349": {
    "canal": "1558623675224293536",
-   "desde": "2026-12-19T17:06:04+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "BATALLA 1",
    "fecha": "09/12",
-   "pares": [
-    [
-     "darnbless",
-     "player"
-    ],
-    [
-     "juanki",
-     "ojoscanabicos"
-    ],
-    [
-     "krish",
-     "xplicit"
-    ],
-    [
-     "lambroggini",
-     "ruvick"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "WOF",
-   "vistas": 6
+   "vistas": 0
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
-   "desde": "2026-12-19T17:06:04+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "RANDOM BATTLES 2 LLAVES",
    "fecha": "11/12",
-   "pares": [
-    [
-     "caliz",
-     "fin"
-    ],
-    [
-     "chimpansini",
-     "ganadordelaotraprevia"
-    ],
-    [
-     "chimpansini",
-     "panchok"
-    ],
-    [
-     "chimpansini",
-     "tmx"
-    ],
-    [
-     "compare",
-     "lambroggini"
-    ],
-    [
-     "compareb1",
-     "fin"
-    ],
-    [
-     "dios",
-     "jota"
-    ],
-    [
-     "dios",
-     "panchok"
-    ],
-    [
-     "ganadordelarondaprevia",
-     "onzas"
-    ],
-    [
-     "julda",
-     "playerganadoredicionpasada"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "WOF",
-   "vistas": 6
+   "vistas": 0
+  },
+  "1582141084124061829": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-19T19:37:33+00:00",
+   "evento": "CUADRO DEL TORNEO",
+   "fecha": "14/12",
+   "por": "R27",
+   "sv": "WOF",
+   "vistas": 0
   },
   "1582831410949922858": {
    "canal": "1309234583023124531",
-   "desde": "2026-12-16T21:23:41+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "Opening Especial Pashion 3",
    "fecha": "16/12",
-   "pares": [
-    [
-     "chuwin",
-     "dg4"
-    ],
-    [
-     "keider",
-     "majiztral"
-    ],
-    [
-     "kirsh",
-     "player"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "ACAD",
-   "vistas": 119
+   "vistas": 0
+  },
+  "1582861608655261828": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-19T19:37:33+00:00",
+   "evento": "Darnbless vVSEfimero",
+   "fecha": "16/12",
+   "por": "R27",
+   "sv": "WOF",
+   "vistas": 0
   },
   "1582897119692333198": {
    "canal": "1558611505040064607",
@@ -677,7 +537,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 112
+   "vistas": 113
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -704,34 +564,16 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 103
+   "vistas": 104
   },
   "1583194540460744735": {
    "canal": "1309234583023124531",
-   "desde": "2026-12-17T21:39:14+00:00",
+   "desde": "2026-12-19T19:37:33+00:00",
    "evento": "Opening Especial Pashion 4",
    "fecha": "17/12",
-   "pares": [
-    [
-     "btrece",
-     "leonart"
-    ],
-    [
-     "chuwin",
-     "miniboy"
-    ],
-    [
-     "kourier",
-     "og"
-    ],
-    [
-     "makmah",
-     "panchok"
-    ]
-   ],
-   "ronda": "CUARTOS",
+   "por": "R27",
    "sv": "ACAD",
-   "vistas": 81
+   "vistas": 0
   },
   "1583556200208007191": {
    "canal": "1309234583023124531",
@@ -758,7 +600,43 @@
    ],
    "ronda": "CUARTOS",
    "sv": "ACAD",
-   "vistas": 41
+   "vistas": 42
+  },
+  "1583601501958312028": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-19T19:37:33+00:00",
+   "evento": "Batalla 1",
+   "fecha": "18/12",
+   "por": "R27",
+   "sv": "WOF",
+   "vistas": 0
+  },
+  "1583887084706599034": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-19T19:24:51+00:00",
+   "evento": "COMPE DE FREESTYLE",
+   "fecha": "19/12",
+   "pares": [
+    [
+     "feen",
+     "lizennin"
+    ],
+    [
+     "fin",
+     "julda"
+    ],
+    [
+     "jaber",
+     "temax"
+    ],
+    [
+     "panchok",
+     "pichulitamc"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "WOF",
+   "vistas": 1
   }
  }
 }

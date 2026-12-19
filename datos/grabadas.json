@@ -1,4 +1,5 @@
 {
+ "_leeme": "Qué batallas se grabaron de cada llave (el id de su mensaje) y qué cuenta se oyó en cada lado. No dice qué se dijo. Lo escribe bot/decidir_ia.py desde motor/diag (R2, privado); lo leen decidir.mic_grabado() y las reglas de ✅ Decidir. 19/12/2026.",
  "llaves": {
   "1575330432516624515": {
    "b": [

@@ -1,8 +1,649 @@
 {
- "_leeme": "Lo escribe bot/decidir_ia.py. Ver ahí.",
- "listas": {},
- "podios": {},
- "preguntado": {},
- "sugiere": {},
- "uso": {}
+ "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
+ "cuando": "2026-12-19 2:37 PM ET",
+ "listas": {
+  "0be16e973e": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 2 batallas. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "1fa91b5468": {
+   "porque": "es del 24/09, no suma puntos y en 86 días nadie dijo que cuente",
+   "r": "Ya no hace falta",
+   "regla": "R32"
+  },
+  "29d632488c": {
+   "porque": "su mensaje de hoy dice campeón «makmah» y subcampeón «Wachin»",
+   "r": "Ganó makmah 🇻🇪",
+   "regla": "R27"
+  },
+  "2bfb88058d": {
+   "porque": "es la misma llave que la #668 «RED BULL REGIONAL», que ya cuenta",
+   "r": "Ya no hace falta",
+   "regla": "R29"
+  },
+  "30a8f54437": {
+   "porque": "es del 24/10, no suma puntos y en 56 días nadie dijo que cuente",
+   "r": "Ya no hace falta",
+   "regla": "R32"
+  },
+  "33c6f9b691": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "34e303ae20": {
+   "porque": "el mismo mensaje hoy se titula «Darnbless vVSEfimero», y ésa es la pregunta que queda",
+   "r": "Ya no hace falta",
+   "regla": "R28"
+  },
+  "3be584ea1c": {
+   "porque": "es del 14/11, no suma puntos y en 35 días nadie dijo que cuente",
+   "r": "Ya no hace falta",
+   "regla": "R32"
+  },
+  "4002f07770": {
+   "porque": "su mensaje de hoy dice campeón «Eclipse» y subcampeón «Chuwin»",
+   "r": "Ganó Eclipse🇨🇱",
+   "regla": "R27"
+  },
+  "4fdc69972c": {
+   "porque": "esa cuenta ya está en la Lista como «NC», y la otra ya no es de nadie",
+   "r": "Ya no hace falta",
+   "regla": "R35"
+  },
+  "5d950c498e": {
+   "porque": "su mensaje de hoy dice campeón «1200» y subcampeón «mi lidel»",
+   "r": "Ganó 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
+   "regla": "R27"
+  },
+  "6724cc1496": {
+   "porque": "su mensaje de hoy dice campeón «NUMBER + ZAFEYN» y subcampeón «THAKEDAA + MCO»",
+   "r": "Ganó NUMBER + ZAFEYN",
+   "regla": "R27"
+  },
+  "6b7b8997f0": {
+   "porque": "su mensaje de hoy dice campeón «player» y subcampeón «Majiztral»",
+   "r": "Ganó player🇻🇪",
+   "regla": "R27"
+  },
+  "6c6054969b": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 3 batallas. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "78988fa15b": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 2 batallas. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "7d098e4d25": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "a27377abbd": {
+   "porque": "es del 21/11, no suma puntos y en 28 días nadie dijo que cuente",
+   "r": "Ya no hace falta",
+   "regla": "R32"
+  },
+  "a63f3027f3": {
+   "porque": "esa cuenta ya está en la Lista como «Mc Glock», y la otra ya no es de nadie",
+   "r": "Ya no hace falta",
+   "regla": "R35"
+  },
+  "acbf46eb52": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabó una batalla. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "ae89577c2a": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 4 batallas. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "b0c38684ea": {
+   "porque": "es del 14/11, no suma puntos y en 35 días nadie dijo que cuente",
+   "r": "Ya no hace falta",
+   "regla": "R32"
+  },
+  "b79e8c25d4": {
+   "porque": "se llama «TORNEO DE PRUEBA»",
+   "r": "No cuenta",
+   "regla": "R31"
+  },
+  "b7e5cb57f3": {
+   "porque": "se llama «TORNEO DE PRUEBA»",
+   "r": "No cuenta",
+   "regla": "R31"
+  },
+  "b8a91137e6": {
+   "porque": "la final ya se jugó sin ninguno de los dos (Mau KC, Gutan vs Bloody, Volk): los dos cobran la semifinal, el promedio de 3.º y 4.º",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R33"
+  },
+  "bf4c00eb77": {
+   "porque": "su mensaje de hoy dice campeón «OG» y subcampeón «Panchok»",
+   "r": "Ganó OG🇻🇪",
+   "regla": "R27"
+  },
+  "c32c1992b9": {
+   "porque": "la cuenta de la Lista sigue en DRA, FFA y DDF y es Miembro de DRA; la otra no se anotó nunca a un evento: la Lista queda como está",
+   "r": "Ya no hace falta",
+   "regla": "R35"
+  },
+  "c7c1a8097e": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabaron 5 batallas. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "d029cc638d": {
+   "porque": "es del 14/11, no suma puntos y en 35 días nadie dijo que cuente",
+   "r": "Ya no hace falta",
+   "regla": "R32"
+  },
+  "d43672a96f": {
+   "porque": "es la misma llave que la #793 «El inicio del fin», que ya cuenta",
+   "r": "Ya no hace falta",
+   "regla": "R29"
+  },
+  "ddc60594f6": {
+   "porque": "esa cuenta ya está en la Lista como «LRS», y la otra ya no es de nadie",
+   "r": "Ya no hace falta",
+   "regla": "R35"
+  },
+  "ddf5948c4f": {
+   "porque": "quien la publicó ya tiene otra llave que cuenta, y de ésta se grabó una batalla. Vuelve a leerse como cualquiera",
+   "r": "Ya no hace falta",
+   "regla": "R30",
+   "releer": true
+  },
+  "dee9792618": {
+   "porque": "es del 08/10, no suma puntos y en 72 días nadie dijo que cuente",
+   "r": "Ya no hace falta",
+   "regla": "R32"
+  },
+  "e369e9e50b": {
+   "porque": "el mismo mensaje hoy se titula «𓆩⚡𓆪 HUEVOVERSE YUPILAND 3», y ésa es la pregunta que queda",
+   "r": "Ya no hace falta",
+   "regla": "R28"
+  },
+  "ec15410a89": {
+   "porque": "el mismo mensaje hoy se titula «Darnbless vVSEfimero», y ésa es la pregunta que queda",
+   "r": "Ya no hace falta",
+   "regla": "R28"
+  },
+  "ec5e98a9ca": {
+   "porque": "es la misma llave que la #690 «DESGRACIAS EN TOKYO VOL 35 1vs1», que ya cuenta",
+   "r": "Ya no hace falta",
+   "regla": "R29"
+  },
+  "fc98452010": {
+   "porque": "su mensaje de hoy dice campeón «player» y subcampeón «ojos»",
+   "r": "Ganó player🇻🇪",
+   "regla": "R27"
+  }
+ },
+ "podios": {
+  "1552719256368578631": {
+   "a": "4f7ee0154e897daf",
+   "c": "TROT🇪🇸",
+   "s": "MARCOS🇪🇸",
+   "t": "2026-09-24T17:34:30.509000+00:00",
+   "v": 1797709027
+  },
+  "1557850768034504800": {
+   "a": "656c27885fd775f7",
+   "c": "",
+   "s": "",
+   "t": "2026-10-08T20:22:46.567000+00:00",
+   "v": 1797709027
+  },
+  "1559254374419529891": {
+   "a": "6b35a4d4e6f57111",
+   "c": "panchok",
+   "s": "7",
+   "t": "2026-10-12T18:35:24.431000+00:00",
+   "v": 1797709027
+  },
+  "1563583432704135249": {
+   "a": "adcec46a2f0dc3b1",
+   "c": "",
+   "s": "",
+   "t": "2026-10-24T17:18:41.809000+00:00",
+   "v": 1797709027
+  },
+  "1564313316548018248": {
+   "a": "adcec46a2f0dc3b1",
+   "c": "1200",
+   "s": "onzas.ss",
+   "t": "2026-10-26T18:09:17.771000+00:00",
+   "v": 1797709027
+  },
+  "1571214218252787713": {
+   "borrada": true,
+   "v": 1797709027
+  },
+  "1571284235946295298": {
+   "a": "510af39b195956df",
+   "c": "WALKER🇨🇴",
+   "s": "MAKMA🇻🇪",
+   "t": "2026-11-14T23:23:48.096000+00:00",
+   "v": 1797709027
+  },
+  "1571319813609889965": {
+   "a": "510af39b195956df",
+   "c": "ECLIPSE🇨🇱",
+   "s": "MCNADIE🇦🇷",
+   "t": "2026-11-15T02:50:10.040000+00:00",
+   "v": 1797709027
+  },
+  "1572680346724728954": {
+   "a": "7892a5096ad53423",
+   "c": "1200",
+   "s": "lord",
+   "t": "2026-11-18T18:30:13.647000+00:00",
+   "v": 1797709027
+  },
+  "1573779040769286167": {
+   "a": "3d6b10b73f1c893f",
+   "c": "",
+   "s": "",
+   "t": "2026-11-21T19:16:02.720000+00:00",
+   "v": 1797709027
+  },
+  "1574062839210184725": {
+   "a": "d637fa8d09166f5f",
+   "c": "Majiztral 🇨🇴 <@1492228152691396720>",
+   "s": "MC Arepa 🇻🇪 <@1489469731168845894>",
+   "t": "2026-11-22T14:03:45.541000+00:00",
+   "v": 1797709027
+  },
+  "1574194714201292932": {
+   "a": "211322958af20ae2",
+   "c": "",
+   "s": "",
+   "t": "2026-11-22T23:56:37.172000+00:00",
+   "v": 1797709027
+  },
+  "1574890799378735117": {
+   "a": "211322958af20ae2",
+   "c": "SNOW",
+   "s": "NAGARJUNA",
+   "t": "2026-11-24T22:35:19.497000+00:00",
+   "v": 1797709027
+  },
+  "1575275903108251752": {
+   "borrada": true,
+   "v": 1797709027
+  },
+  "1575604793529999501": {
+   "a": "d7f9df6c0dfb479b",
+   "c": "Eclipse🇨🇱",
+   "s": "Chuwin 🏴‍☠️",
+   "t": "2026-11-26T21:42:08.946000+00:00",
+   "v": 1797709027
+  },
+  "1575942538362224721": {
+   "a": "083e8ba732c6a3e5",
+   "c": "MR STILL BALLIN",
+   "s": "DYNOCO",
+   "t": "2026-11-27T20:25:43.660000+00:00",
+   "v": 1797709027
+  },
+  "1575944427229421670": {
+   "a": "e45a56d4d9bc3622",
+   "c": "",
+   "s": "",
+   "t": "2026-11-27T19:17:21.579000+00:00",
+   "v": 1797709027
+  },
+  "1576372495840182325": {
+   "a": "4cb1414190be1ac9",
+   "c": "Makmah🇻🇪",
+   "s": "Wachin🇦🇷",
+   "t": "2026-11-28T23:45:38.421000+00:00",
+   "v": 1797709027
+  },
+  "1576375186025095169": {
+   "a": "",
+   "c": "",
+   "s": "",
+   "t": "2026-11-29T03:25:57.917000+00:00",
+   "v": 1797709027
+  },
+  "1576715443341885672": {
+   "a": "",
+   "c": "Makma 🇺🇾",
+   "s": "Six 🇲🇽",
+   "t": "2026-11-29T21:55:08.598000+00:00",
+   "v": 1797709027
+  },
+  "1577376016156860582": {
+   "a": "c7d1a247493edb00",
+   "c": "Panchokas",
+   "s": "",
+   "t": "2026-12-01T17:51:52.817000+00:00",
+   "v": 1797709027
+  },
+  "1577424591503237152": {
+   "a": "8890ce3acff272fe",
+   "c": "<@1395903355909570633>",
+   "s": "<@702380909449576449>",
+   "t": "2026-12-01T21:32:07.684000+00:00",
+   "v": 1797709027
+  },
+  "1577773239134851184": {
+   "a": "7a21896cbf13d798",
+   "c": "",
+   "s": "",
+   "t": "2026-12-02T21:16:30.080000+00:00",
+   "v": 1797709027
+  },
+  "1577773502662971454": {
+   "a": "b360fced798207fd",
+   "c": "WALKER",
+   "s": "MARTINEZ",
+   "t": "2026-12-02T22:57:34.346000+00:00",
+   "v": 1797709027
+  },
+  "1578090001000828952": {
+   "a": "6203481d8d5b4e07",
+   "c": "mote ra🇪🇸 + medster🇪🇸",
+   "s": "Vice + Alfinpapa",
+   "t": "2026-12-03T17:40:55.357000+00:00",
+   "v": 1797709027
+  },
+  "1578102297156780155": {
+   "a": "78a9632c77e88d80",
+   "c": "PANCHOK FEKA BENJIXO",
+   "s": "ERIAN ABYSSUS MOTERA",
+   "t": "2026-12-04T05:44:15.405000+00:00",
+   "v": 1797709027
+  },
+  "1578924518469279796": {
+   "a": "9b8ac3f3f3f2d8e5",
+   "c": "",
+   "s": "",
+   "t": "2026-12-06T00:42:24.427000+00:00",
+   "v": 1797709027
+  },
+  "1578931285618065409": {
+   "a": "187b29f00f240696",
+   "c": "NUMBER - ZAFEYN",
+   "s": "THAKEEDA - MCO",
+   "t": "2026-12-08T23:28:42.269000+00:00",
+   "v": 1797709027
+  },
+  "1579676424992985130": {
+   "a": "d637fa8d09166f5f",
+   "c": "",
+   "s": "",
+   "t": "2026-12-08T02:30:43.755000+00:00",
+   "v": 1797709027
+  },
+  "1579678905902702723": {
+   "a": "211322958af20ae2",
+   "c": "",
+   "s": "",
+   "t": "2026-12-08T02:48:25.177000+00:00",
+   "v": 1797709027
+  },
+  "1579884522021986358": {
+   "a": "7a21896cbf13d798",
+   "c": "",
+   "s": "",
+   "t": "2026-12-08T16:36:05.181000+00:00",
+   "v": 1797709027
+  },
+  "1580003980560433276": {
+   "a": "c8f035765c7a24b7",
+   "c": "",
+   "s": "",
+   "t": "2026-12-09T00:04:04.525000+00:00",
+   "v": 1797709027
+  },
+  "1580305760888291349": {
+   "a": "7a21896cbf13d798",
+   "c": "player",
+   "s": "ojos",
+   "t": "2026-12-09T20:52:12.871000+00:00",
+   "v": 1797709027
+  },
+  "1580783679175663627": {
+   "a": "cc48e77308129e54",
+   "c": "JULDA 🇨🇴",
+   "s": "DIOS🇲🇽",
+   "t": "2026-12-11T03:10:24.213000+00:00",
+   "v": 1797709027
+  },
+  "1581027964907294874": {
+   "a": "7a21896cbf13d798",
+   "c": "",
+   "s": "",
+   "t": "2026-12-11T20:53:13.701000+00:00",
+   "v": 1797709027
+  },
+  "1582141084124061829": {
+   "a": "7a21896cbf13d798",
+   "c": "8 ball pool",
+   "s": "",
+   "t": "2026-12-14T22:12:18.544000+00:00",
+   "v": 1797709027
+  },
+  "1582171070297800786": {
+   "a": "9dbbad01fab207c3",
+   "c": "",
+   "s": "",
+   "t": "2026-12-14T23:02:58.476000+00:00",
+   "v": 1797709027
+  },
+  "1582831410949922858": {
+   "a": "d7f9df6c0dfb479b",
+   "c": "PLAYER 🇻🇪",
+   "s": "MAJIZTRAL 🇨🇴",
+   "t": "2026-12-16T20:06:07.594000+00:00",
+   "v": 1797709027
+  },
+  "1582861608655261828": {
+   "a": "7a21896cbf13d798",
+   "c": "Last 🇺🇾",
+   "s": "Dios 🇲🇽",
+   "t": "2026-12-16T22:08:35.131000+00:00",
+   "v": 1797709027
+  },
+  "1582897119692333198": {
+   "a": "df0d073530241a52",
+   "c": "",
+   "s": "",
+   "t": "2026-12-16T23:30:40.918000+00:00",
+   "v": 1797709027
+  },
+  "1582951558998528042": {
+   "a": "9b8ac3f3f3f2d8e5",
+   "c": "",
+   "s": "",
+   "t": "2026-12-17T03:17:24.332000+00:00",
+   "v": 1797709027
+  },
+  "1583194540460744735": {
+   "a": "d7f9df6c0dfb479b",
+   "c": "OG 🇻🇪",
+   "s": "Panchok 🇨🇱",
+   "t": "2026-12-17T20:30:11.720000+00:00",
+   "v": 1797709027
+  },
+  "1583214791063900303": {
+   "a": "0faba44ad20b1e9d",
+   "c": "ojitos canabicos",
+   "s": "",
+   "t": "2026-12-17T21:27:06.609000+00:00",
+   "v": 1797709027
+  },
+  "1583556200208007191": {
+   "a": "d7f9df6c0dfb479b",
+   "c": "",
+   "s": "",
+   "t": "2026-12-18T19:40:02.327000+00:00",
+   "v": 1797709027
+  },
+  "1583601501958312028": {
+   "a": "7a21896cbf13d798",
+   "c": "🇨🇳 Monet",
+   "s": "Fin",
+   "t": "2026-12-18T22:38:14.393000+00:00",
+   "v": 1797709027
+  }
+ },
+ "preguntado": {
+  "1534bbbcd0": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "f809a57a111b",
+   "no": "los dos modelos no coinciden",
+   "porque": "",
+   "r": ""
+  },
+  "2d6836ca78": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "69e7f2566f7d",
+   "no": "faltó la respuesta de un modelo",
+   "porque": "",
+   "r": ""
+  },
+  "321a44bcab": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "19d4cca69440",
+   "no": "faltó la respuesta de un modelo",
+   "porque": "",
+   "r": ""
+  },
+  "591e700674": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "4521ab47c09b",
+   "no": "no se puede saber",
+   "porque": "",
+   "r": ""
+  },
+  "66693dc199": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "8cefcb31c2ae",
+   "no": "los dos modelos no coinciden",
+   "porque": "",
+   "r": ""
+  },
+  "8e1bb49df9": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "76c3d67ae03e",
+   "no": "no se puede saber",
+   "porque": "",
+   "r": ""
+  },
+  "9ea6d98efb": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "e13514e79961",
+   "no": "no citó dos pruebas distintas que la sostengan",
+   "porque": "En la llave, «Fix 17» pasa de ronda y en la siguiente aparece con este nombre",
+   "r": "Es Fix 17"
+  },
+  "a5c03184e0": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "fa3a13a9eb73",
+   "no": "los dos modelos no coinciden",
+   "porque": "",
+   "r": ""
+  },
+  "aa77c98268": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "bd085af187b1",
+   "no": "faltó la respuesta de un modelo",
+   "porque": "",
+   "r": ""
+  },
+  "ca8d7f15ed": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "1007ab49a7ce",
+   "no": "faltó la respuesta de un modelo",
+   "porque": "",
+   "r": ""
+  },
+  "e08b3d3744": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "ef0301b84342",
+   "no": "los dos modelos no coinciden",
+   "porque": "",
+   "r": ""
+  },
+  "ea4ab78e3f": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "2225fe43e7e8",
+   "no": "faltó la respuesta de un modelo",
+   "porque": "",
+   "r": ""
+  },
+  "f969533108": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "15a52f997a75",
+   "no": "los dos modelos no coinciden",
+   "porque": "",
+   "r": ""
+  },
+  "fe475952e4": {
+   "cuando": "2026-12-19 2:37 PM ET",
+   "h": "15feb659034c",
+   "no": "faltó la respuesta de un modelo",
+   "porque": "",
+   "r": ""
+  }
+ },
+ "sugiere": {
+  "1a3a52241b": {
+   "porque": "su mensaje de hoy dice campeón «Panchok», pero la final no se leyó bien: mira la llave",
+   "r": "Ganó Panchok 🇨🇱"
+  },
+  "4d4c656924": {
+   "porque": "su mensaje de hoy dice campeón «MR STILL» y subcampeón «Dynoco», pero la final no se leyó bien: mira la llave",
+   "r": "Ganó MR STILL"
+  },
+  "66693dc199": {
+   "porque": "en la llave del #582 «Btrx» (BTRX) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
+   "r": "Es BTRX"
+  },
+  "6bd7173f85": {
+   "porque": "en la llave del #593 «tomyhilfiger1312» (crakero) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
+   "r": "Es crakero"
+  },
+  "6e9d1cbe91": {
+   "porque": "su mensaje de hoy dice campeón «Last» y subcampeón «Dios», pero la final no se leyó bien: mira la llave",
+   "r": "Ganó Last🇺🇾"
+  },
+  "8b3bd3913b": {
+   "porque": "su mensaje de hoy dice campeón «1200» y subcampeón «Lord», pero la final no se leyó bien: mira la llave",
+   "r": "Ganó 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪"
+  },
+  "9ea6d98efb": {
+   "porque": "lo cree la IA por esto: En la llave, «Fix 17» pasa de ronda y en la siguiente aparece con este nombre. No la contestó sola porque no citó dos pruebas distintas que la sostengan",
+   "r": "Es Fix 17"
+  },
+  "cc1cb518de": {
+   "porque": "en la llave del #616 «BASTY» (BastyRetro) pasa de ronda y en la siguiente aparece con este nombre, y su cuenta se anotó a ese evento",
+   "r": "Es BastyRetro"
+  },
+  "dff0685017": {
+   "porque": "su mensaje de hoy dice campeón «motera + medster», pero la final no se leyó bien: mira la llave",
+   "r": "Ganó motera🇪🇸  + medster🇪🇸"
+  }
+ },
+ "uso": {
+  "dia": "2026-12-19",
+  "openai/gpt-oss-120b": 2,
+  "openai/gpt-oss-20b": 4
+ }
 }

@@ -866,6 +866,130 @@
    "cuando": "2026-12-18 12:08 AM ET",
    "por": "el ciclo (R24)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "Opening Especial Pashion 1 · ACAD · 26/11": {
+   "campeon": {
+    "ganador": "Eclipse🇨🇱",
+    "ronda": "final",
+    "batallas": [
+     [
+      "Eclipse🇨🇱",
+      "Chuwin"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-19 2:37 PM ET",
+   "por": "el ciclo (R27)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó Eclipse🇨🇱. La llave no decía el campeón: Eclipse🇨🇱 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "PASAR EL RATO LaCrew · ACAD · 28/11": {
+   "campeon": {
+    "ganador": "makmah 🇻🇪",
+    "ronda": "final",
+    "batallas": [
+     [
+      "Wachin🇦🇷",
+      "makmah 🇻🇪"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-19 2:37 PM ET",
+   "por": "el ciclo (R27)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó makmah 🇻🇪. La llave no decía el campeón: makmah 🇻🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "Crisz vsMi lidel · WOF · 01/12": {
+   "campeon": {
+    "ganador": "1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
+    "ronda": "final",
+    "batallas": [
+     [
+      "1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
+      "mi lidel"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-19 2:37 PM ET",
+   "por": "el ciclo (R27)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪. La llave no decía el campeón: 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "CELEBRITY DEATH MATCH Vol. VI · CH · 05/12": {
+   "campeon": {
+    "ganador": "NUMBER + ZAFEYN",
+    "ronda": "final",
+    "batallas": [
+     [
+      "NUMBER + ZAFEYN",
+      "THAKEDAA + MCO"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-19 2:37 PM ET",
+   "por": "el ciclo (R27)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó NUMBER + ZAFEYN. La llave no decía el campeón: NUMBER + ZAFEYN cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "Opening Especial Pashion 3 · ACAD · 16/12": {
+   "campeon": {
+    "ganador": "player🇻🇪",
+    "ronda": "final",
+    "batallas": [
+     [
+      "Majiztral 🇨🇴",
+      "player🇻🇪"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-19 2:37 PM ET",
+   "por": "el ciclo (R27)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó player🇻🇪. La llave no decía el campeón: player🇻🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "Opening Especial Pashion 4 · ACAD · 17/12": {
+   "campeon": {
+    "ganador": "OG🇻🇪",
+    "ronda": "final",
+    "batallas": [
+     [
+      "Panchok 🇨🇱",
+      "OG🇻🇪"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-19 2:37 PM ET",
+   "por": "el ciclo (R27)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó OG🇻🇪. La llave no decía el campeón: OG🇻🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "BATALLA 1 · WOF · 09/12": {
+   "campeon": {
+    "ganador": "player🇻🇪",
+    "ronda": "final",
+    "batallas": [
+     [
+      "ojos",
+      "player🇻🇪"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-19 2:37 PM ET",
+   "por": "el ciclo (R27)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó player🇻🇪. La llave no decía el campeón: player🇻🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "TORNEO DE PRUEBA · FFA · 28/11": {
+   "decision": "no cuenta",
+   "por": "el ciclo (R31)",
+   "nota": "se llama «TORNEO DE PRUEBA»",
+   "cuando": "2026-12-19 2:37 PM ET"
+  },
+  "TORNEO DE PRUEBA · FFA · 29/11": {
+   "decision": "no cuenta",
+   "por": "el ciclo (R31)",
+   "nota": "se llama «TORNEO DE PRUEBA»",
+   "cuando": "2026-12-19 2:37 PM ET"
   }
  },
  "no_rankear": {
@@ -2727,6 +2851,13 @@
    "cuando": "2026-12-19 11:57 AM ET",
    "por": "el organizador, con el botón (<@1071185986366742630>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "venezuelacampeondelmundialdecomidas|DW|27/09|semifinales|usagi|zignos": {
+   "ganador": "(nadie siguió)",
+   "batalla": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS · DW · 27/09 · semifinales · Zignos 🇩🇴 🆚 Usagi 🇨🇴",
+   "por": "el ciclo (R33)",
+   "nota": "la final ya se jugó sin ninguno de los dos (Mau KC, Gutan vs Bloody, Volk): los dos cobran la semifinal, el promedio de 3.º y 4.º",
+   "cuando": "2026-12-19 2:37 PM ET"
   }
  },
  "anuncios_fuera": {
