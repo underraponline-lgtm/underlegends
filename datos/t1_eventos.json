@@ -416,7 +416,6 @@
   [757, "NOMBRE COMPETENCIA", "UFLUC", "05/12", 10, "8-15", "✅"],
   [772, "CELEBRITY DEATH MATCH Vol. VI", "CH", "05/12", 33, "16+", "✅"],
   [759, "(sin titulo)", "SGR", "05/12", 8, "8-15", "✅"],
-  [762, "HEINEKEN FREE", "FFA", "06/12", 25, "16+", "✅"],
   [764, "KOM VOL.14", "FFA", "06/12", 18, "16+", "✅"],
   [779, "Dylan no quiere laburar", "CHZ", "06/12", 11, "8-15", "✅"],
   [766, "RANKED 5", "FDS", "07/12", 8, "8-15", "✅"],
@@ -456,6 +455,7 @@
   [726, "MMLO TRECEMILVECES", "FFA", "29/11", 19, "16+", "✅"],
   [727, "estoy aburrido vol 1", "FFA", "29/11", 13, "8-15", "✅"],
   [763, "- RED BULL MÉXICO -", "FRZ", "06/12", 8, "8-15", "✅"],
-  [782, "- RED BULL ARGENTINA -", "FRZ", "11/12", 16, "16+", "✅"]
+  [782, "- RED BULL ARGENTINA -", "FRZ", "11/12", 16, "16+", "✅"],
+  [762, "HEINEKEN FREE", "FFA", "06/12", 25, "16+", "✅"]
  ]
 }
