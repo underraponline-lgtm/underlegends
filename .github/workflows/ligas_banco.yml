@@ -1,0 +1,77 @@
+# 🏟️ Las batallas de liga que ULAYA dejó en Logs, escuchadas y medidas, al banco de minutazos y 4x4 (19/12/2026). El código vive en
+# el repo privado (liga.sh, liga_banco.py): acá sólo pasos y cuentas. No hace shorts ni sube nada a las redes.
+# En su PROPIA cola: la de los torneos (`procesar`) no espera nunca a una liga. De madrugada, cuando esa cola está vacía; y sólo si hay
+# alguna liga prendida (datos/ligas_grabar.json): apagadas, termina en el primer paso.
+name: ligas banco
+
+on:
+  schedule:
+    - cron: '20 10 * * *'                    # 5:20 AM ET
+  workflow_dispatch:
+    inputs:
+      cuantas:
+        description: cuántas entregas como mucho
+        required: false
+        type: string
+        default: '4'
+
+concurrency:
+  group: ligas-banco
+  cancel-in-progress: false
+
+jobs:
+  hay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      hay: ${{ steps.ver.outputs.hay }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: datos/ligas_grabar.json
+          sparse-checkout-cone-mode: false
+      - id: ver
+        env:
+          COMO: ${{ github.event_name }}
+        run: |
+          n=$(python3 -c "import json; print(len(json.load(open('datos/ligas_grabar.json', encoding='utf-8')).get('ligas') or []))")
+          echo "$n ligas prendidas"
+          if [ "$n" != 0 ] || [ "$COMO" = workflow_dispatch ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; fi
+  banco:
+    needs: hay
+    if: needs.hay.outputs.hay == 'si'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: underraponline-lgtm/motor
+          ssh-key: ${{ secrets.MOTOR_KEY }}
+          path: m
+      # los modelos se guardan aunque la corrida se caiga (actions/cache sólo guarda si todo salió bien)
+      - uses: actions/cache/restore@v4
+        id: modelos
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: m-modelos-v1
+      - name: preparar la máquina
+        run: |
+          sudo apt-get update -qq > /dev/null 2>&1
+          sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+          ffmpeg -version > /dev/null && echo "ffmpeg listo"
+          pip install -q -r m/requirements.txt > /dev/null 2>&1 && echo "librerías listas"
+      - name: medir
+        env:
+          CUANTAS: ${{ inputs.cuantas || '4' }}
+        run: UL_RAIZ="$GITHUB_WORKSPACE" bash m/liga.sh "$CUANTAS"
