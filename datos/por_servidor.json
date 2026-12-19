@@ -1473,11 +1473,11 @@
    },
    "CH": {
     "duelos": "0/1",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1250,
+    "pts": 4062,
     "racha": "0/0"
    },
    "FFA": {
@@ -1716,6 +1716,20 @@
     "pod": 0,
     "pts": 2000,
     "racha": "1/1"
+   }
+  },
+  "BDF🇦🇷": {
+   "CH": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1875,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "BELIKKO": {
@@ -2492,6 +2506,21 @@
     "pod": 0,
     "pts": 2000,
     "racha": "0/0"
+   }
+  },
+  "Bohemio 🇨🇴": {
+   "CH": {
+    "duelos": "2/3",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 11250,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "Btrece": {
@@ -3327,11 +3356,11 @@
    },
    "CH": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1250,
+    "pts": 3125,
     "racha": "0/0"
    },
    "DDF": {
@@ -3469,11 +3498,11 @@
    },
    "CH": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1872,
+    "pts": 3747,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -4218,11 +4247,11 @@
    },
    "CH": {
     "duelos": "0/2",
-    "ev": 7,
+    "ev": 8,
     "oro": 1,
-    "ovr": 47,
+    "ovr": 48,
     "pod": 1,
-    "pts": 25937,
+    "pts": 27812,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -5162,11 +5191,11 @@
    },
    "CH": {
     "duelos": "1/2",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 44,
     "pod": 0,
-    "pts": 17175,
+    "pts": 19050,
     "racha": "0/0"
    },
    "DDF": {
@@ -5704,11 +5733,11 @@
   "Elinge_TIMP": {
    "CH": {
     "duelos": "0/2",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 43,
     "pod": 0,
-    "pts": 5375,
+    "pts": 7250,
     "racha": "0/0"
    },
    "FFA": {
@@ -6241,6 +6270,20 @@
     "racha": "0/0",
     "tg": {
      "fund": true
+    }
+   }
+  },
+  "FIYU1212 🇲🇽": {
+   "CH": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1875,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -7136,12 +7179,12 @@
   "Global Hustler": {
    "CH": {
     "duelos": "0/1",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 46,
     "pod": 1,
-    "pts": 19500,
-    "racha": "1/1"
+    "pts": 21375,
+    "racha": "0/1"
    },
    "SR": {
     "duelos": "2/3",
@@ -9212,11 +9255,11 @@
   "Karma": {
    "CH": {
     "duelos": "2/4",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 14750,
+    "pts": 17562,
     "racha": "0/1"
    }
   },
@@ -10473,13 +10516,13 @@
   },
   "Lambroggini": {
    "CH": {
-    "duelos": "3/4",
-    "ev": 2,
+    "duelos": "4/6",
+    "ev": 3,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 15187,
-    "racha": "0/1",
+    "pts": 23062,
+    "racha": "1/1",
     "tg": {
      "fin": 1
     }
@@ -11569,13 +11612,13 @@
     }
    },
    "CH": {
-    "duelos": "6/6",
-    "ev": 3,
+    "duelos": "7/8",
+    "ev": 4,
     "oro": 2,
     "ovr": 49,
     "pod": 3,
-    "pts": 51438,
-    "racha": "3/3",
+    "pts": 59313,
+    "racha": "4/4",
     "tg": {
      "fin": 3,
      "fund": true
@@ -13185,13 +13228,13 @@
     }
    },
    "CH": {
-    "duelos": "4/7",
-    "ev": 6,
+    "duelos": "4/8",
+    "ev": 7,
     "oro": 0,
-    "ovr": 48,
+    "ovr": 49,
     "pod": 1,
-    "pts": 47793,
-    "racha": "1/1",
+    "pts": 51543,
+    "racha": "0/1",
     "tg": {
      "dv": true,
      "fin": 1
@@ -13349,12 +13392,12 @@
   },
   "Molt": {
    "CH": {
-    "duelos": "",
-    "ev": 4,
+    "duelos": "0/1",
+    "ev": 5,
     "oro": 0,
     "ovr": 44,
     "pod": 0,
-    "pts": 6562,
+    "pts": 10312,
     "racha": "0/0",
     "tg": {
      "fund": true
@@ -13798,12 +13841,12 @@
    },
    "CH": {
     "duelos": "2/5",
-    "ev": 8,
+    "ev": 9,
     "oro": 0,
-    "ovr": 46,
+    "ovr": 47,
     "pod": 0,
-    "pts": 29362,
-    "racha": "1/1"
+    "pts": 31237,
+    "racha": "0/1"
    },
    "DDS": {
     "duelos": "1/2",
@@ -14642,12 +14685,12 @@
    },
    "CH": {
     "duelos": "6/9",
-    "ev": 9,
+    "ev": 10,
     "oro": 1,
-    "ovr": 50,
+    "ovr": 57,
     "pod": 2,
-    "pts": 65431,
-    "racha": "3/3",
+    "pts": 67306,
+    "racha": "0/3",
     "tg": {
      "fin": 2
     }
@@ -14909,12 +14952,12 @@
     "racha": "0/0"
    },
    "CH": {
-    "duelos": "0/1",
-    "ev": 1,
+    "duelos": "0/2",
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2062,
+    "pts": 5812,
     "racha": "0/0"
    },
    "FFA": {
@@ -15242,6 +15285,20 @@
     "pod": 0,
     "pts": 5625,
     "racha": "0/0"
+   }
+  },
+  "PUNTOIKOMA🇨🇱": {
+   "CH": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2812,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Pacheco": {
@@ -17424,12 +17481,12 @@
   "Sanito": {
    "CH": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 1,
     "ovr": 47,
     "pod": 2,
-    "pts": 25687,
-    "racha": "2/2",
+    "pts": 27562,
+    "racha": "0/2",
     "tg": {
      "fin": 2
     }
@@ -18599,12 +18656,12 @@
   },
   "THO": {
    "CH": {
-    "duelos": "3/6",
-    "ev": 6,
+    "duelos": "3/7",
+    "ev": 7,
     "oro": 1,
     "ovr": 49,
     "pod": 2,
-    "pts": 46199,
+    "pts": 49949,
     "racha": "0/2",
     "tg": {
      "fin": 2
@@ -18642,6 +18699,21 @@
     "pod": 0,
     "pts": 5250,
     "racha": "0/0"
+   }
+  },
+  "TRAPMALOY 🇷🇺": {
+   "CH": {
+    "duelos": "3/3",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 15000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "TYPHLOSION": {

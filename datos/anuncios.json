@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T03:56:32+00:00",
+ "cuando": "2026-12-19T04:10:27+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9714,7 +9714,7 @@
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "EL 18 DE DICIEMBRE, ARGENTINA VOLVIÓ A SABER LO QUE ES LA GLORIA EN UN MUNDIAL 🇦🇷🏆",
-   "tx": "🏆 ES EL NUEVO CAMPEÓN MUNDIAL, llevándose el rol de Dynoco 🇦🇷 conquistó su primer cinturón mundial. Se impuso en una final frente a Sainos 🇩🇴, donde ambos se enfrentaron en un batallón inédito en el que el argentino se p",
+   "tx": "🏆 ES EL NUEVO CAMPEÓN MUNDIAL, llevándose el rol de Dynoco 🇦🇷 conquistó su primer cinturón mundial. Se impuso en la final frente a Sainos 🇩🇴, donde ambos se enfrentaron en un batallón inédito en el que el argentino se pr",
    "cuando": "2026-12-19T02:59:06",
    "msg_id": "1583680045052854302",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583680045052854302"
@@ -9982,6 +9982,33 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "romeo🇲🇽",
+   "quien": "jadiel_official",
+   "discord_id": "1283642314517909517",
+   "msg_id": "1583696139947876527",
+   "cuando": "2026-12-19T04:03:03"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "six 🇦🇪",
+   "quien": "ivanjajaa",
+   "discord_id": "639232575461654538",
+   "msg_id": "1583694655491416116",
+   "cuando": "2026-12-19T03:57:09"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "CRK🇲🇽",
+   "quien": "user_mic",
+   "discord_id": "559068959845122048",
+   "msg_id": "1583694639163252927",
+   "cuando": "2026-12-19T03:57:05"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45954,33 +45981,6 @@
    "discord_id": "618818177073414144",
    "msg_id": "1569850085926375566",
    "cuando": "2026-11-10T23:03:46"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "masino",
-   "quien": "martinv444",
-   "discord_id": "1237192883535216715",
-   "msg_id": "1569849968611696741",
-   "cuando": "2026-11-10T23:03:18"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "MCO 🇦🇷",
-   "quien": "mcorap",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1569849960726270067",
-   "cuando": "2026-11-10T23:03:17"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "texto": "# 17/20 @everyone LEONAR-T 🇲🇽 🆚 TODOS",
-   "quien": "3decopas.",
-   "discord_id": "1494178897908990136",
-   "msg_id": "1569849939243176147",
-   "cuando": "2026-11-10T23:03:11"
   }
  ]
 }

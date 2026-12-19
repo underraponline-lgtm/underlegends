@@ -286,15 +286,15 @@
    "e": "cazado",
    "por": [
     [
-     "Dynoco",
+     "TRAPMALOY",
      1000
     ]
    ],
    "ev": {
-    "n": 808,
-    "nombre": "(sin titulo)",
-    "sv": "FRZ",
-    "t": "2026-12-18T23:58:32Z"
+    "n": 809,
+    "nombre": "ESPECIAL NAVIDEÑO 2026",
+    "sv": "CH",
+    "t": "2026-12-18T05:41:30Z"
    }
   },
   {
@@ -311,7 +311,19 @@
    "monto": 500,
    "t": "2026-12-15T01:00:54Z",
    "fin": "2026-12-21T16:00:00Z",
-   "e": "activo"
+   "e": "cazado",
+   "por": [
+    [
+     "TRAPMALOY",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 809,
+    "nombre": "ESPECIAL NAVIDEÑO 2026",
+    "sv": "CH",
+    "t": "2026-12-18T05:41:30Z"
+   }
   },
   {
    "id": 83,
@@ -338,15 +350,15 @@
    "e": "cazado",
    "por": [
     [
-     "Dynoco",
+     "TRAPMALOY",
      5000
     ]
    ],
    "ev": {
-    "n": 808,
-    "nombre": "(sin titulo)",
-    "sv": "FRZ",
-    "t": "2026-12-18T23:58:32Z"
+    "n": 809,
+    "nombre": "ESPECIAL NAVIDEÑO 2026",
+    "sv": "CH",
+    "t": "2026-12-18T05:41:30Z"
    }
   },
   {
@@ -420,7 +432,7 @@
   "Oasis": 3000,
   "TøKīØ🦠🧠": 5000,
   "Agus": 1000,
-  "Dynoco": 6000,
+  "TRAPMALOY": 13100,
   "MaYeuTyK": 1000,
   "Rodas": 2400,
   "Sainos": 1700,
@@ -438,12 +450,6 @@
     "racha": 10,
     "maxima": 10,
     "monto": 7500
-   },
-   {
-    "cabeza": "Oasis",
-    "racha": 8,
-    "maxima": 13,
-    "monto": 6600
    },
    {
     "cabeza": "Six",
@@ -659,6 +665,24 @@
      "nombre": "DISCORD TIENE LETRA BORN AGAIN IV",
      "sv": "FFA",
      "t": "2026-12-17T02:05:28Z"
+    }
+   },
+   {
+    "cabeza": "Oasis",
+    "racha": 8,
+    "maxima": 13,
+    "monto": 6600,
+    "por": [
+     [
+      "TRAPMALOY",
+      6600
+     ]
+    ],
+    "ev": {
+     "n": 809,
+     "nombre": "ESPECIAL NAVIDEÑO 2026",
+     "sv": "CH",
+     "t": "2026-12-18T05:41:30Z"
     }
    }
   ]

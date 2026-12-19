@@ -427,6 +427,7 @@
   "dominickganadorchop": "Dominick",
   "laletramaligna": "OEP",
   "kuzoh": "Kusoh",
+  "trapmaloy": "Over",
   "zetryco": "Zetryko",
   "martynez": "MaYeuTyK",
   "basty": "BastyRetro",
@@ -2221,6 +2222,10 @@
   [
    "Kuzoh",
    "Kusoh"
+  ],
+  [
+   "trapmaloy",
+   "Over"
   ],
   [
    "Zetryco",

@@ -257,6 +257,7 @@
   [713, "TORNEO", "WOF", "18/11", 20, "16+", "✅"],
   [711, "DEBUT", "WOF", "19/11", 12, "8-15", "✅"],
   [515, "REDBULL CREW ARGENTINA 2026", "ACAD", "25/10", 16, "16+", "✅"],
+  [735, "__ qcyo rapeen __", "FFA", "29/11", 20, "16+", "✅"],
   [363, "__ RAP EXHIBITION 1 8 __", "SR", "22/09", 31, "16+", "✅"],
   [568, "EL ONMITRIX VOL 1", "CH", "23/09", 29, "16+", "✅"],
   [360, "__ GENESIS BATTLES __", "SR", "25/09", 13, "8-15", "✅"],
@@ -390,7 +391,6 @@
   [724, "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪", "WOF", "28/11", 19, "16+", "✅"],
   [729, "ZONA MORTAL", "DDF", "29/11", 8, "8-15", "✅"],
   [731, "CELEBRITY DEATH MATCH Vol. V", "CH", "29/11", 32, "16+", "✅"],
-  [735, "__ qcyo rapeen __", "FFA", "29/11", 20, "16+", "✅"],
   [736, "DISCORD TIENE LETRA BORN AGAIN III", "FFA", "30/11", 20, "16+", "✅"],
   [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"],
   [739, "__ qcyo rapeen __", "FFA", "01/12", 21, "16+", "✅"],
@@ -438,6 +438,7 @@
   [804, "REGIONAL LA HABANA CARIMEX T2", "UFLUC", "17/12", 8, "8-15", "✅"],
   [806, "LIGA FENIX", "UFLUC", "17/12", 9, "8-15", "✅"],
   [805, "- RED BULL SUDAMÉRICA -", "FRZ", "17/12", 8, "8-15", "✅"],
+  [809, "ESPECIAL NAVIDEÑO 2026", "CH", "18/12", 26, "16+", "✅"],
   [808, "(sin titulo)", "FRZ", "18/12", 8, "8-15", "✅"]
  ]
 }

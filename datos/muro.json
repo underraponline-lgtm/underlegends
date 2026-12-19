@@ -81,6 +81,15 @@
 "temporada"
 ]
 },
+"og": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "six": {
 "rg": "A",
 "c": [
@@ -101,15 +110,6 @@
 },
 "mito": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"og": {
-"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -676,8 +676,8 @@
 "temporada"
 ]
 },
-"onzass": {
-"rg": "E",
+"ariaxer": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -685,7 +685,7 @@
 "temporada"
 ]
 },
-"ariaxer": {
+"onzass": {
 "rg": "E",
 "c": [
 "competitivo",
@@ -956,6 +956,10 @@
 "rg": "D",
 "c": []
 },
+"sanito": {
+"rg": "",
+"c": []
+},
 "under": {
 "rg": "",
 "c": []
@@ -1015,10 +1019,6 @@
 "servidor",
 "temporada"
 ]
-},
-"sanito": {
-"rg": "",
-"c": []
 },
 "krish": {
 "rg": "E",
@@ -1149,6 +1149,10 @@
 "temporada"
 ]
 },
+"lambroggini": {
+"rg": "",
+"c": []
+},
 "sultan": {
 "rg": "E",
 "c": []
@@ -1167,10 +1171,6 @@
 "servidor",
 "temporada"
 ]
-},
-"lambroggini": {
-"rg": "",
-"c": []
 },
 "volk": {
 "rg": "",
@@ -1253,6 +1253,14 @@
 "temporada"
 ]
 },
+"tho": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "sainos": {
 "rg": "",
 "c": []
@@ -1276,14 +1284,6 @@
 ]
 },
 "agustin51k": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
-"tho": {
 "rg": "",
 "c": [
 "pais",
@@ -1400,6 +1400,14 @@
 "c": []
 },
 "sami": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
+"globalhustler": {
 "rg": "",
 "c": [
 "pais",
@@ -1845,10 +1853,6 @@
 ]
 },
 "malva": {
-"rg": "",
-"c": []
-},
-"globalhustler": {
 "rg": "",
 "c": []
 },
@@ -3031,47 +3035,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-10-29T23:42:38Z",
-"quien": [
-"Noone"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-30T00:45:24Z",
-"quien": [
-"Noone"
-],
-"carta": "temporada"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-30T00:45:24Z",
-"quien": [
-"Dantemx"
-],
-"carta": "temporada"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-10-30T01:41:26Z",
-"quien": [
-"mats"
-],
-"carta": "servidor"
-},
-{
-"tipo": "rango",
-"t": "2026-10-30T02:34:45Z",
-"quien": [
-"Makmah"
-],
-"rg": "B",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-10-30T02:34:45Z",
@@ -6616,6 +6579,51 @@
 "kourier"
 ],
 "pts": 64609
+},
+{
+"tipo": "rango",
+"t": "2026-12-19T04:21:04Z",
+"quien": [
+"Ariaxer"
+],
+"rg": "D",
+"primero": false
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-19T04:21:04Z",
+"quien": [
+"Global Hustler"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-19T04:21:04Z",
+"quien": [
+"Global Hustler"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-19T04:21:04Z",
+"quien": [
+"Global Hustler"
+],
+"carta": "temporada"
+},
+{
+"tipo": "top10",
+"t": "2026-12-19T04:21:04Z",
+"quien": [
+"OG"
+],
+"ks": [
+"og"
+],
+"rk": "temporada",
+"pos": 10
 }
 ],
 "noche_antes": {
@@ -8959,7 +8967,7 @@
 "n": "Howlz",
 "k": "",
 "de": 160,
-"a": 153
+"a": 154
 }
 ],
 "sorpresas": []
@@ -9021,7 +9029,7 @@
 "panchok",
 "snow",
 "agus",
-"six"
+"og"
 ],
 "competitivo": [
 "oasis",
@@ -9036,10 +9044,12 @@
 "verc"
 ]
 },
-"top10_t": {},
+"top10_t": {
+"temporada:og": "2026-12-19T04:21:04Z"
+},
 "racha": {
 "makmah": 1,
-"oasis": 8,
+"oasis": 0,
 "pichulamc": 0,
 "erian": 1,
 "praiseriza": 1,
@@ -9058,9 +9068,9 @@
 "yinn": 2,
 "miniboy": 0,
 "tam": 0,
-"og": 2,
+"og": 0,
 "abyssus": 1,
-"nc": 1,
+"nc": 0,
 "nxuz": 0,
 "okam": 0,
 "velatz": 0,
@@ -9125,7 +9135,7 @@
 "motera": 1,
 "jj": 0,
 "player": 0,
-"ariaxer": 1,
+"ariaxer": 0,
 "jult": 1,
 "jeixder": 1,
 "jobaking": 0,
@@ -9274,7 +9284,7 @@
 "thaniel": 1,
 "refran": 0,
 "sanito": 0,
-"lambroggini": 2,
+"lambroggini": 3,
 "bau": 0,
 "99": 2,
 "leiter": 1,
@@ -9284,7 +9294,8 @@
 "sami": 1,
 "zanti": 1,
 "ceim": 0,
-"sosa": 0
+"sosa": 0,
+"globalhustler": 0
 },
 "sem": {
 "id": "2026-12-14",

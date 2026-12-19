@@ -609,6 +609,18 @@
    "vence": "2026-11-18T16:38:44+00:00",
    "vencido": true
   },
+  "BDF": {
+   "chat": "2026-12-18",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-18T05:41:30+00:00",
+   "did": "",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 809,
+   "sv": "CH",
+   "vence": "2026-12-25T05:41:30+00:00",
+   "vencido": false
+  },
   "BELIKKO": {
    "avisado": "2026-10-23",
    "avisado_cumplido": "2026-10-29",
@@ -831,6 +843,18 @@
    "sv": "WOF",
    "vence": "2026-11-18T16:38:17+00:00",
    "vencido": true
+  },
+  "Bohemio": {
+   "chat": "2026-12-18",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-18T05:41:30+00:00",
+   "did": "",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 809,
+   "sv": "CH",
+   "vence": "2026-12-25T05:41:30+00:00",
+   "vencido": false
   },
   "Bull12r": {
    "avisado": "2026-10-25",
@@ -1706,6 +1730,18 @@
    "n": 543,
    "sv": "FFA",
    "vence": "2026-11-05T21:10:39+00:00",
+   "vencido": false
+  },
+  "FIYU1212": {
+   "chat": "2026-12-18",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-18T05:41:30+00:00",
+   "did": "",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 809,
+   "sv": "CH",
+   "vence": "2026-12-25T05:41:30+00:00",
    "vencido": false
   },
   "FOTOSÍNTESIS": {
@@ -4070,6 +4106,18 @@
    "vence": "2026-11-15T02:34:13+00:00",
    "vencido": false
   },
+  "PUNTOIKOMA": {
+   "chat": "2026-12-18",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-18T05:41:30+00:00",
+   "did": "",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 809,
+   "sv": "CH",
+   "vence": "2026-12-25T05:41:30+00:00",
+   "vencido": false
+  },
   "Pacheco": {
    "avisado": "2026-12-08",
    "chat": "2026-12-08",
@@ -4900,6 +4948,18 @@
    "sv": "FFA",
    "vence": "2026-11-30T04:50:16+00:00",
    "vencido": true
+  },
+  "TRAPMALOY": {
+   "chat": "2026-12-18",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-18T05:41:30+00:00",
+   "did": "",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 809,
+   "sv": "CH",
+   "vence": "2026-12-25T05:41:30+00:00",
+   "vencido": false
   },
   "Tayo": {
    "con": null,

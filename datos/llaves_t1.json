@@ -85215,5 +85215,285 @@
    "min": 89,
    "v": 1
   }
+ },
+ "809": {
+  "dia": "2026-12-18",
+  "escala": "16+",
+  "fecha": "18/12",
+  "links": [
+   "https://discord.com/channels/1074328197400887388/1222379620494741604/1583358528444178527"
+  ],
+  "n": 809,
+  "nombre": "ESPECIAL NAVIDEÑO 2026",
+  "participantes": 26,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "FIYU1212 🇲🇽",
+       "Sanito"
+      ],
+      "MCO",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Molt",
+       "Ariaxer",
+       "DarnBless"
+      ],
+      "Molt",
+      "triple (3 bandas); Revivido: Ariaxer🇦🇷"
+     ],
+     [
+      [
+       "TRAPMALOY 🇷🇺",
+       "Cinexfilo",
+       "OG"
+      ],
+      "TRAPMALOY 🇷🇺",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Lambroggini",
+       "Elinge_TIMP",
+       "Karma"
+      ],
+      "Lambroggini",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Mito",
+       "BDF🇦🇷",
+       "Kaled"
+      ],
+      "Mito",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Bohemio 🇨🇴",
+       "PUNTOIKOMA🇨🇱",
+       "Chop"
+      ],
+      "Bohemio 🇨🇴",
+      "triple (3 bandas); Revivido: PUNTOIKOMA🇨🇱"
+     ],
+     [
+      [
+       "Oasis",
+       "THO",
+       "Dynoco",
+       "Ariaxer"
+      ],
+      "Oasis, THO",
+      "triple (4 bandas, pasan 2); también pasa: THO🇦🇷"
+     ],
+     [
+      [
+       "THO",
+       "NC",
+       "PUNTOIKOMA🇨🇱",
+       "Karma"
+      ],
+      "THO",
+      "triple (4 bandas)"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "Mito"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Bohemio 🇨🇴",
+       "Molt"
+      ],
+      "Bohemio 🇨🇴",
+      ""
+     ],
+     [
+      [
+       "TRAPMALOY 🇷🇺",
+       "Oasis"
+      ],
+      "TRAPMALOY 🇷🇺",
+      ""
+     ],
+     [
+      [
+       "Lambroggini",
+       "THO"
+      ],
+      "Lambroggini",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "TRAPMALOY 🇷🇺",
+       "MCO"
+      ],
+      "TRAPMALOY 🇷🇺",
+      ""
+     ],
+     [
+      [
+       "Bohemio 🇨🇴",
+       "Lambroggini"
+      ],
+      "Bohemio 🇨🇴",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "TRAPMALOY 🇷🇺",
+       "Bohemio 🇨🇴"
+      ],
+      "TRAPMALOY 🇷🇺",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "CH",
+  "tabla": [
+   [
+    "TRAPMALOY 🇷🇺",
+    "Campeón",
+    10000
+   ],
+   [
+    "Bohemio 🇨🇴",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Lambroggini",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Molt",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Oasis",
+    "Cuartos",
+    2500
+   ],
+   [
+    "THO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Ariaxer",
+    "Octavos",
+    1875
+   ],
+   [
+    "Karma",
+    "Octavos",
+    1875
+   ],
+   [
+    "PUNTOIKOMA🇨🇱",
+    "Octavos",
+    1875
+   ],
+   [
+    "BDF🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Chop",
+    "Octavos",
+    1250
+   ],
+   [
+    "Cinexfilo",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dynoco",
+    "Octavos",
+    1250
+   ],
+   [
+    "Elinge_TIMP",
+    "Octavos",
+    1250
+   ],
+   [
+    "FIYU1212 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kaled",
+    "Octavos",
+    1250
+   ],
+   [
+    "NC",
+    "Octavos",
+    1250
+   ],
+   [
+    "OG",
+    "Octavos",
+    1250
+   ],
+   [
+    "Sanito",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 1332,
+   "v": 1
+  }
  }
 }

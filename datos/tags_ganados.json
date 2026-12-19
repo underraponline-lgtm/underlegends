@@ -2831,6 +2831,20 @@
    ]
   }
  },
+ "bohemio": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1797654113182
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797654113182
+   ]
+  }
+ },
  "botrax": {
   "servidor": {
    "🏆 CAMPEÓN": [
@@ -10308,6 +10322,13 @@
   }
  },
  "lambroggini": {
+  "pais": {
+   "REY DEL DERBI": [
+    "REY DEL DERBI",
+    "t1",
+    1797654113182
+   ]
+  },
   "servidor": {
    "🏅 PODIOS": [
     "🏅 PODIOS",
@@ -14169,7 +14190,19 @@
   }
  },
  "molt": {
+  "competitivo": {
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1797654113182
+   ]
+  },
   "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1797654113182
+   ],
    "🔑 LLAVE DE LA CASA": [
     "🔑 LLAVE DE LA CASA",
     "t1",
@@ -14182,6 +14215,11 @@
    ]
   },
   "temporada": {
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1797654113182
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -18703,6 +18741,15 @@
    ]
   }
  },
+ "puntoikoma": {
+  "temporada": {
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1797654113182
+   ]
+  }
+ },
  "puppy": {
   "temporada": {
    "⚡ RELÁMPAGO": [
@@ -22013,6 +22060,45 @@
     "🥉 AL PODIO",
     "t1",
     1796015450315
+   ]
+  }
+ },
+ "trapmaloy": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1797654113182
+   ],
+   "🎯 CAZARRECOMPENSAS": [
+    "🎯 CAZARRECOMPENSAS",
+    "t1",
+    1797654113182
+   ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1797654113182
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1797654113182
+   ],
+   "💀 REGICIDA": [
+    "💀 REGICIDA",
+    "t1",
+    1797654113182
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1797654113182
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1797654113182
    ]
   }
  },

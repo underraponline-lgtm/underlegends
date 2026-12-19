@@ -2516,7 +2516,7 @@
    "Zeta": 4
   },
   "fecha": "08/10",
-  "firma": "e213c9c680a49cc6",
+  "firma": "1a2cf908043010ea",
   "msg": "1557926456259248232",
   "nombre": "SNAKE INSIGNIA 4 8",
   "num": 430,
@@ -38848,7 +38848,7 @@
    "NXUZ": 36
   },
   "fecha": "07/11",
-  "firma": "14d757532e7655c8",
+  "firma": "f8d91ac65d3c8ea6",
   "msg": "1569508050510028801",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 586,
@@ -45947,7 +45947,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "1e9fc13620683bfc",
+  "firma": "72247593a95dda74",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -48279,7 +48279,7 @@
    "Teito": 39
   },
   "fecha": "14/11",
-  "firma": "0e5a3cfe8623c822",
+  "firma": "a93b0c1cff5240c3",
   "msg": "1571194503703035995",
   "nombre": "COMPE DEMASIADO MAÑANERA",
   "num": 635,
@@ -50545,7 +50545,7 @@
    "Yor": 5
   },
   "fecha": "15/11",
-  "firma": "d698c8454b0fe6a0",
+  "firma": "f64390af73b077b8",
   "msg": "1571735800801136702",
   "nombre": "CHOP COMPE CEO V.3",
   "num": 648,
@@ -55370,7 +55370,7 @@
    "replisan": 3
   },
   "fecha": "21/11",
-  "firma": "317749e3fa7932bb",
+  "firma": "f6b617fb52ebb0a7",
   "msg": "1573909518906298399",
   "nombre": "BOOM BAP STYLE",
   "num": 671,
@@ -79794,6 +79794,354 @@
     "Olaf",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "809": {
+  "antes": {
+   "Ariaxer": [
+    71,
+    88,
+    false
+   ],
+   "Chop": [
+    296,
+    46,
+    true
+   ],
+   "Cinexfilo": [
+    68,
+    85,
+    false
+   ],
+   "DarnBless": [
+    75,
+    94,
+    false
+   ],
+   "Dynoco": [
+    47,
+    51,
+    false
+   ],
+   "Elinge_TIMP": [
+    605,
+    543,
+    true
+   ],
+   "Karma": [
+    195,
+    375,
+    false
+   ],
+   "Lambroggini": [
+    335,
+    159,
+    true
+   ],
+   "MCO": [
+    5,
+    5,
+    false
+   ],
+   "Mito": [
+    12,
+    12,
+    false
+   ],
+   "Molt": [
+    158,
+    248,
+    false
+   ],
+   "NC": [
+    28,
+    28,
+    false
+   ],
+   "OG": [
+    13,
+    13,
+    false
+   ],
+   "Oasis": [
+    2,
+    2,
+    false
+   ],
+   "Sanito": [
+    325,
+    135,
+    true
+   ],
+   "THO": [
+    127,
+    178,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MCO",
+    "FIYU1212 🇲🇽",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "Sanito",
+    "MCO"
+   ],
+   [
+    "Molt",
+    "Ariaxer",
+    "Molt"
+   ],
+   [
+    "Molt",
+    "DarnBless",
+    "Molt"
+   ],
+   [
+    "TRAPMALOY 🇷🇺",
+    "Cinexfilo",
+    "TRAPMALOY 🇷🇺"
+   ],
+   [
+    "TRAPMALOY 🇷🇺",
+    "OG",
+    "TRAPMALOY 🇷🇺"
+   ],
+   [
+    "Lambroggini",
+    "Elinge_TIMP",
+    "Lambroggini"
+   ],
+   [
+    "Lambroggini",
+    "Karma",
+    "Lambroggini"
+   ],
+   [
+    "Mito",
+    "BDF🇦🇷",
+    "Mito"
+   ],
+   [
+    "Mito",
+    "Kaled",
+    "Mito"
+   ],
+   [
+    "Bohemio 🇨🇴",
+    "PUNTOIKOMA🇨🇱",
+    "Bohemio 🇨🇴"
+   ],
+   [
+    "Bohemio 🇨🇴",
+    "Chop",
+    "Bohemio 🇨🇴"
+   ],
+   [
+    "Oasis",
+    "Dynoco",
+    "Oasis"
+   ],
+   [
+    "Oasis",
+    "Ariaxer",
+    "Oasis"
+   ],
+   [
+    "THO",
+    "NC",
+    "THO"
+   ],
+   [
+    "THO",
+    "PUNTOIKOMA🇨🇱",
+    "THO"
+   ],
+   [
+    "THO",
+    "Karma",
+    "THO"
+   ],
+   [
+    "MCO",
+    "Mito",
+    "MCO"
+   ],
+   [
+    "Bohemio 🇨🇴",
+    "Molt",
+    "Bohemio 🇨🇴"
+   ],
+   [
+    "TRAPMALOY 🇷🇺",
+    "Oasis",
+    "TRAPMALOY 🇷🇺"
+   ],
+   [
+    "Lambroggini",
+    "THO",
+    "Lambroggini"
+   ],
+   [
+    "TRAPMALOY 🇷🇺",
+    "MCO",
+    "TRAPMALOY 🇷🇺"
+   ],
+   [
+    "Bohemio 🇨🇴",
+    "Lambroggini",
+    "Bohemio 🇨🇴"
+   ],
+   [
+    "TRAPMALOY 🇷🇺",
+    "Bohemio 🇨🇴",
+    "TRAPMALOY 🇷🇺"
+   ]
+  ],
+  "ev_antes": {
+   "Ariaxer": 23,
+   "Chop": 36,
+   "Cinexfilo": 30,
+   "DarnBless": 38,
+   "Dynoco": 28,
+   "Elinge_TIMP": 3,
+   "Karma": 3,
+   "Lambroggini": 6,
+   "MCO": 73,
+   "Mito": 76,
+   "Molt": 9,
+   "NC": 70,
+   "OG": 38,
+   "Oasis": 58,
+   "Sanito": 7,
+   "THO": 6
+  },
+  "fecha": "18/12",
+  "noche": true,
+  "nombre": "ESPECIAL NAVIDEÑO 2026",
+  "num": 809,
+  "participantes": 26,
+  "sello": {
+   "TRAPMALOY 🇷🇺": ""
+  },
+  "sv": "CH",
+  "t": "2026-12-19T04:09:19Z",
+  "tabla": [
+   [
+    "TRAPMALOY 🇷🇺",
+    "Campeón",
+    10000
+   ],
+   [
+    "Bohemio 🇨🇴",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Lambroggini",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Mito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Molt",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Oasis",
+    "Cuartos",
+    2500
+   ],
+   [
+    "THO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Ariaxer",
+    "Octavos",
+    1875
+   ],
+   [
+    "Karma",
+    "Octavos",
+    1875
+   ],
+   [
+    "PUNTOIKOMA🇨🇱",
+    "Octavos",
+    1875
+   ],
+   [
+    "FIYU1212 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Sanito",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Cinexfilo",
+    "Octavos",
+    1250
+   ],
+   [
+    "OG",
+    "Octavos",
+    1250
+   ],
+   [
+    "Elinge_TIMP",
+    "Octavos",
+    1250
+   ],
+   [
+    "BDF🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kaled",
+    "Octavos",
+    1250
+   ],
+   [
+    "Chop",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dynoco",
+    "Octavos",
+    1250
+   ],
+   [
+    "NC",
+    "Octavos",
+    1250
    ]
   ],
   "v": 2
