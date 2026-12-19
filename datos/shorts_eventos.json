@@ -814,10 +814,10 @@
    "res": "mal",
    "listos": 0,
    "causa": "frenados",
-   "espera": "610a13d7b10e88fd322c34bc23735553fd4dac9e",
    "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
    "avisado": true,
-   "dia": "2026-12-16"
+   "dia": "2026-12-16",
+   "rehacer": true
   },
   "1582940514653839370": {
    "t": "2026-12-17T02:00",
@@ -840,10 +840,10 @@
    "res": "mal",
    "listos": 0,
    "causa": "frenados",
-   "espera": "610a13d7b10e88fd322c34bc23735553fd4dac9e",
    "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
    "avisado": true,
-   "dia": "2026-12-16"
+   "dia": "2026-12-16",
+   "rehacer": true
   },
   "1583182999925825637": {
    "t": "2026-12-17T18:04",
@@ -936,15 +936,26 @@
    "res": "mal",
    "listos": 0,
    "causa": "frenados",
-   "espera": "610a13d7b10e88fd322c34bc23735553fd4dac9e",
    "falla": "los 2 frenados por los revisores (0 por la letra, 2 por el video): vuelve a probar sola cuando cambie el código",
    "avisado": true,
-   "dia": "2026-12-18"
+   "dia": "2026-12-18",
+   "rehacer": true
   },
   "1583951381306282216": {
    "t": "2026-12-19T20:57",
    "como": "pedido",
-   "run": 50541402059
+   "run": 50541402059,
+   "res": "mal",
+   "listos": 0,
+   "causa": "sin-plan",
+   "falla": "llegaban batallas al piso pero no se eligió ninguna para short",
+   "avisado": true,
+   "dia": "2026-12-19"
+  },
+  "1583958490076942489": {
+   "t": "2026-12-19T21:25",
+   "como": "pedido",
+   "run": 50546222767
   }
  },
  "partes": {
@@ -955,10 +966,14 @@
   "2026-12-18": {
    "c": "1550799370641875045",
    "m": "1583882311227932724"
+  },
+  "2026-12-19": {
+   "c": "1550799370641875045",
+   "m": "1583970013638033600"
   }
  },
  "motor": {
-  "run": 50478514288,
-  "sha": "610a13d7b10e88fd322c34bc23735553fd4dac9e"
+  "run": 50541402059,
+  "sha": "4e31a8832d9aa61c5c82bd4c8d27507c512cc887"
  }
 }
