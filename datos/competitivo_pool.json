@@ -647,10 +647,10 @@
   "duel_real": true,
   "dna_v": 16,
   "dna_t": 23,
-  "din_v": 35,
-  "din_t": 63,
+  "din_v": 36,
+  "din_t": 64,
   "crn_t": 52,
-  "cri_t": 129,
+  "cri_t": 130,
   "pos": 10,
   "total": 96,
   "rango": "A",
@@ -32272,7 +32272,7 @@
  {
   "full": "ROBINMC",
   "raw": "ROBINMC",
-  "cc": "",
+  "cc": "co",
   "sv": "DDF",
   "crew": "",
   "discord_id": "1449854665221996761",
@@ -32294,9 +32294,9 @@
   "dna_v": 0,
   "dna_t": 0,
   "din_v": 0,
-  "din_t": 0,
+  "din_t": 1,
   "crn_t": 0,
-  "cri_t": 0,
+  "cri_t": 1,
   "pos": 583,
   "total": 96,
   "rango": "",
@@ -32316,7 +32316,7 @@
   },
   "nac": {
    "evn": 0,
-   "evi": 0,
+   "evi": 1,
    "com": 0
   }
  },
