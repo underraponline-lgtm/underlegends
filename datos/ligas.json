@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-19T19:33:21Z",
+ "t": "2026-12-19T20:11:01Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -131,9 +131,9 @@
      "1556006349308166254",
      "2026-10-03T18:13:42Z",
      null,
-     "JAHNOH",
+     "JAHNO",
      "INDIGENA",
-     "JAHNOH",
+     "JAHNO",
      "directa",
      ""
     ],
@@ -181,9 +181,9 @@
      "1561887353067544677",
      "2026-10-19T23:42:43Z",
      null,
-     "JAHNOH",
+     "JAHNO",
      "MAJIZTRAL",
-     "JAHNOH",
+     "JAHNO",
      "directa",
      "b"
     ],
@@ -221,7 +221,7 @@
      "1567302352481034261",
      "2026-11-03T22:19:59Z",
      null,
-     "JAHNOH",
+     "JAHNO",
      "ZIGNOS",
      "ZIGNOS",
      "directa",
@@ -252,6 +252,12 @@
      9
     ],
     [
+     "JAHNO",
+     5,
+     3,
+     9
+    ],
+    [
      "BNA",
      4,
      2,
@@ -264,12 +270,6 @@
      7
     ],
     [
-     "JAHNOH",
-     3,
-     2,
-     6
-    ],
-    [
      "SOL",
      4,
      2,
@@ -280,12 +280,6 @@
      5,
      1,
      4
-    ],
-    [
-     "JAHNO",
-     2,
-     1,
-     3
     ],
     [
      "FASO",
@@ -1396,7 +1390,7 @@
      "1550324521762947115",
      "2026-09-18T01:56:09Z",
      null,
-     "Kasaaxt",
+     "KASAATX",
      "67virgen",
      "",
      "",
@@ -1477,7 +1471,7 @@
      "2026-10-06T01:22:51Z",
      null,
      "AGUSTÍN",
-     "KASAAXT",
+     "KASAATX",
      "",
      "",
      ""
@@ -9788,8 +9782,8 @@
      "2026-11-04T01:41:04Z",
      null,
      "ZAIK",
-     "TOKYO",
-     "TOKYO",
+     "TOKIO",
+     "TOKIO",
      "directa",
      ""
     ],
@@ -10046,14 +10040,14 @@
      3
     ],
     [
-     "TOKYO",
+     "WACHIN",
      1,
      1,
      3
     ],
     [
-     "WACHIN",
-     1,
+     "TOKIO",
+     2,
      1,
      3
     ],
@@ -10131,12 +10125,6 @@
     ],
     [
      "MINI BOY",
-     1,
-     0,
-     0
-    ],
-    [
-     "TOKIO",
      1,
      0,
      0
@@ -11535,8 +11523,8 @@
      null,
      "ADRIANEX",
      "KRISH",
-     "",
-     "",
+     "KRISH",
+     "replica",
      ""
     ],
     [
@@ -11545,8 +11533,8 @@
      null,
      "LAST",
      "AFIN PAPA",
-     "",
-     "",
+     "AFIN PAPA",
+     "directa",
      ""
     ],
     [
@@ -11595,7 +11583,7 @@
     ],
     [
      "LAST",
-     11,
+     12,
      8,
      26
     ],
@@ -11606,14 +11594,14 @@
      17
     ],
     [
-     "KAOTIKO",
-     5,
-     1,
-     11
+     "KRISH",
+     9,
+     2,
+     13
     ],
     [
-     "KRISH",
-     8,
+     "KAOTIKO",
+     5,
      1,
      11
     ],
@@ -11642,6 +11630,18 @@
      6
     ],
     [
+     "ADRIANEX",
+     4,
+     0,
+     4
+    ],
+    [
+     "AFIN PAPA",
+     1,
+     1,
+     3
+    ],
+    [
      "ALFINPAPA",
      1,
      1,
@@ -11657,12 +11657,6 @@
      "MEDSTER",
      2,
      1,
-     3
-    ],
-    [
-     "ADRIANEX",
-     3,
-     0,
      3
     ],
     [
@@ -12061,6 +12055,17 @@
      "2026-12-13T10:17:09Z"
     ]
    ],
+   "nov": [
+    {
+     "id": "r:ceu-fms-ceuta:1576656424287608863",
+     "t": "2026-12-19T20:11:47Z",
+     "que": "res",
+     "ids": [
+      "1576553545497313463",
+      "1576656424287608863"
+     ]
+    }
+   ],
    "temps": [
     {
      "t": "2026-11-11T13:59:23Z",
@@ -12284,10 +12289,10 @@
      "1556394432004231269",
      "2026-10-04T19:55:49Z",
      null,
-     "Herorah",
+     "HEDORAH",
      "Xervoe",
-     "",
-     "",
+     "HEDORAH",
+     "replica",
      ""
     ],
     [
@@ -12579,7 +12584,13 @@
      3
     ],
     [
-     "XERVOE",
+     "Xervoe",
+     2,
+     1,
+     3
+    ],
+    [
+     "HEDORAH",
      1,
      1,
      2
@@ -12811,6 +12822,14 @@
      "ids": [
       "1583716548881813515"
      ]
+    },
+    {
+     "id": "r:ufluc-ufl-premier:1556394432004231269",
+     "t": "2026-12-19T20:11:50Z",
+     "que": "res",
+     "ids": [
+      "1556394432004231269"
+     ]
     }
    ]
   },
@@ -12905,8 +12924,8 @@
      null,
      "LEONAR T",
      "LAST",
-     "",
-     "",
+     "LEONAR T",
+     "directa",
      ""
     ],
     [
@@ -12915,8 +12934,8 @@
      null,
      "MAJIZTRAL",
      "ADRIAGNER",
-     "",
-     "",
+     "MAJIZTRAL",
+     "directa",
      ""
     ],
     [
@@ -12968,6 +12987,18 @@
      9
     ],
     [
+     "LEONAR T",
+     2,
+     2,
+     6
+    ],
+    [
+     "MAJIZTRAL",
+     2,
+     2,
+     6
+    ],
+    [
      "KEIDER",
      4,
      2,
@@ -12981,24 +13012,6 @@
     ],
     [
      "ADRIAGNER",
-     1,
-     1,
-     3
-    ],
-    [
-     "LEONAR T",
-     1,
-     1,
-     3
-    ],
-    [
-     "MAJIZTRAL",
-     1,
-     1,
-     3
-    ],
-    [
-     "LAST",
      2,
      1,
      3
@@ -13006,6 +13019,12 @@
     [
      "MARTÍNEZ",
      2,
+     1,
+     3
+    ],
+    [
+     "LAST",
+     3,
      1,
      3
     ],
@@ -13161,6 +13180,15 @@
      "ids": [
       "1583581755007574169"
      ]
+    },
+    {
+     "id": "r:lkr-champions-league:1581859788562763809",
+     "t": "2026-12-19T20:11:52Z",
+     "que": "res",
+     "ids": [
+      "1581858158064828458",
+      "1581859788562763809"
+     ]
     }
    ]
   },
@@ -13203,9 +13231,9 @@
      "1578228896753516615",
      "2026-12-04T01:58:11Z",
      null,
-     "TOKYO",
+     "TOKIO",
      "MARTÍNEZ",
-     "TOKYO",
+     "TOKIO",
      "directa",
      ""
     ],
@@ -13255,8 +13283,8 @@
      null,
      "LAST",
      "LIZZENIN",
-     "",
-     "",
+     "LIZZENIN",
+     "directa",
      ""
     ],
     [
@@ -13336,14 +13364,20 @@
      6
     ],
     [
+     "LIZZENIN",
+     1,
+     1,
+     3
+    ],
+    [
      "SOUL B",
      1,
      1,
      3
     ],
     [
-     "TOKYO",
-     1,
+     "TOKIO",
+     3,
      1,
      3
     ],
@@ -13379,13 +13413,7 @@
     ],
     [
      "LAST",
-     2,
-     0,
-     0
-    ],
-    [
-     "TOKIO",
-     2,
+     3,
      0,
      0
     ]
@@ -13534,6 +13562,16 @@
      1,
      "2026-12-16T22:03:52Z"
     ]
+   ],
+   "nov": [
+    {
+     "id": "r:lkr-fms-argentina:1581798151017209920",
+     "t": "2026-12-19T20:11:53Z",
+     "que": "res",
+     "ids": [
+      "1581798151017209920"
+     ]
+    }
    ]
   },
   "fms-fms-arg": {
@@ -14583,12 +14621,6 @@
   }
  },
  "alarmas": {
-  "ceu-fms-ceuta": {
-   "que": "bajo",
-   "desde": "2026-11-15T15:38:43Z",
-   "n": 10,
-   "c": 7
-  },
   "fmh-carimex": {
    "que": "bajo",
    "desde": "2026-08-28T01:13:17Z",

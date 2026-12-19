@@ -1,7 +1,7 @@
 {
  "_leeme": "El reto del debut (bot/debutantes.py): quién debutó desde el 12/10/2026 a las 6 PM ET, cuándo vence, si lo cumplió y qué ya se avisó. Dlx, 12/10/2026.",
  "chats": {
-  "ACAD": "2026-11-14",
+  "ACAD": "2026-12-19",
   "CH": "2026-12-08",
   "DDF": "2026-12-13",
   "DDS": "2026-11-16",
@@ -11,21 +11,9 @@
   "FVS": "2026-10-15",
   "SR": "2026-12-09",
   "URBF": "2026-11-14",
-  "WOF": "2026-11-26"
+  "WOF": "2026-12-19"
  },
  "retos": {
-  "1": {
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T21:23:38+00:00",
-   "did": "",
-   "evento": "19 CUP DISCORD",
-   "n": 789,
-   "sv": "DDF",
-   "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": true
-  },
   "123": {
    "avisado": "2026-11-18",
    "chat": "2026-11-18",
@@ -39,18 +27,6 @@
    "vence": "2026-11-25T04:56:25+00:00",
    "vencido": true
   },
-  "2": {
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T21:23:38+00:00",
-   "did": "",
-   "evento": "19 CUP DISCORD",
-   "n": 789,
-   "sv": "DDF",
-   "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": true
-  },
   "23": {
    "con": null,
    "cumplido": "",
@@ -60,18 +36,6 @@
    "n": 571,
    "sv": "CH",
    "vence": "2026-10-27T22:07:15+00:00",
-   "vencido": true
-  },
-  "3": {
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T21:23:38+00:00",
-   "did": "",
-   "evento": "19 CUP DISCORD",
-   "n": 789,
-   "sv": "DDF",
-   "vence": "2026-12-13T21:23:38+00:00",
    "vencido": true
   },
   "3279": {
@@ -85,18 +49,6 @@
    "n": 739,
    "sv": "FFA",
    "vence": "2026-12-09T02:56:28+00:00",
-   "vencido": true
-  },
-  "4": {
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T21:23:38+00:00",
-   "did": "",
-   "evento": "19 CUP DISCORD",
-   "n": 789,
-   "sv": "DDF",
-   "vence": "2026-12-13T21:23:38+00:00",
    "vencido": true
   },
   "4'C": {
@@ -136,18 +88,6 @@
    "n": 768,
    "sv": "LKR",
    "vence": "2026-11-18T01:38:45+00:00",
-   "vencido": false
-  },
-  "> Shaggy": {
-   "avisado": "2026-12-17",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-17T19:40:43+00:00",
-   "did": "",
-   "evento": "REGIONAL LA HABANA CARIMEX T2",
-   "n": 804,
-   "sv": "UFLUC",
-   "vence": "2026-12-24T19:40:43+00:00",
    "vencido": false
   },
   "ADESONG": {
@@ -549,16 +489,17 @@
   },
   "Arven": {
    "avisado": "2026-11-26",
+   "avisado_cumplido": "2026-12-19",
    "chat": "2026-11-26",
-   "con": null,
-   "cumplido": "",
+   "con": 819,
+   "cumplido": "2026-12-02T19:48:36+00:00",
    "debut": "2026-11-27T01:26:36+00:00",
    "did": "1435822505289056389",
    "evento": "EL PARAISO DEL INFRAMUNDO",
    "n": 700,
    "sv": "DDF",
    "vence": "2026-12-04T01:26:36+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Asika": {
    "con": null,
@@ -935,12 +876,12 @@
   "Campoi": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:53:40+00:00",
+   "debut": "2026-11-15T22:20:04+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:53:40+00:00",
+   "vence": "2026-11-22T22:20:04+00:00",
    "vencido": true
   },
   "Cancer": {
@@ -1048,12 +989,12 @@
   "Chale": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:53:40+00:00",
+   "debut": "2026-11-15T22:20:04+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:53:40+00:00",
+   "vence": "2026-11-22T22:20:04+00:00",
    "vencido": true
   },
   "Charzy": {
@@ -1225,6 +1166,19 @@
    "vence": "2026-12-01T18:43:42+00:00",
    "vencido": true
   },
+  "DG4": {
+   "avisado": "2026-12-19",
+   "chat": "2026-12-19",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-16T18:46:55+00:00",
+   "did": "",
+   "evento": "Opening Especial Pashion 3",
+   "n": 821,
+   "sv": "ACAD",
+   "vence": "2026-12-23T18:46:55+00:00",
+   "vencido": false
+  },
   "DIANA": {
    "avisado": "2026-11-30",
    "chat": "2026-11-30",
@@ -1249,6 +1203,17 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": true
+  },
+  "DRAKHN": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-02T19:48:36+00:00",
+   "did": "",
+   "evento": "19 CUP X GDF DDF VOL. 1",
+   "n": 819,
+   "sv": "DDF",
+   "vence": "2026-12-09T19:48:36+00:00",
    "vencido": true
   },
   "DSM": {
@@ -1633,6 +1598,19 @@
    "vence": "2026-11-23T18:48:34+00:00",
    "vencido": true
   },
+  "El nahuelito": {
+   "avisado": "2026-12-19",
+   "chat": "2026-12-19",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-16T20:46:55+00:00",
+   "did": "",
+   "evento": "Darnbless vVSEfimero",
+   "n": 822,
+   "sv": "WOF",
+   "vence": "2026-12-23T20:46:55+00:00",
+   "vencido": false
+  },
   "El novio de tu novia": {
    "avisado": "2026-11-02",
    "chat": "2026-11-02",
@@ -1688,12 +1666,12 @@
   "Enkidu": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:53:40+00:00",
+   "debut": "2026-11-15T22:20:04+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:53:40+00:00",
+   "vence": "2026-11-22T22:20:04+00:00",
    "vencido": true
   },
   "Enzinho": {
@@ -2539,12 +2517,12 @@
   "Jank": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:53:40+00:00",
+   "debut": "2026-11-15T22:20:04+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:53:40+00:00",
+   "vence": "2026-11-22T22:20:04+00:00",
    "vencido": true
   },
   "Jeisy": {
@@ -3574,18 +3552,6 @@
    "vence": "2026-11-21T04:32:52+00:00",
    "vencido": true
   },
-  "Martines": {
-   "avisado_cumplido": "2026-12-02",
-   "con": 732,
-   "cumplido": "2026-11-02T18:42:58+00:00",
-   "debut": "2026-10-28T19:26:17+00:00",
-   "did": "",
-   "evento": "𓆩 𓆪 WORLD OF FREE",
-   "n": 720,
-   "sv": "WOF",
-   "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": false
-  },
   "Matias": {
    "avisado": "2026-10-29",
    "avisado_cumplido": "2026-10-30",
@@ -4076,12 +4042,12 @@
    "chat": "2026-11-30",
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-18T18:39:54+00:00",
+   "debut": "2026-11-02T18:42:58+00:00",
    "did": "458419965993680896",
-   "evento": "TORNEO",
-   "n": 713,
+   "evento": "𓆩⚡𓆪 WORLD OF FREE",
+   "n": 732,
    "sv": "WOF",
-   "vence": "2026-11-25T18:39:54+00:00",
+   "vence": "2026-11-09T18:42:58+00:00",
    "vencido": true
   },
   "PETER": {
@@ -4166,12 +4132,12 @@
    "chat": "2026-12-08",
    "con": null,
    "cumplido": "",
-   "debut": "2026-12-06T00:29:13+00:00",
+   "debut": "2026-11-26T20:10:56+00:00",
    "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. VI",
-   "n": 772,
-   "sv": "CH",
-   "vence": "2026-12-13T00:29:13+00:00",
+   "evento": "Opening Especial Pashion 1",
+   "n": 816,
+   "sv": "ACAD",
+   "vence": "2026-12-03T20:10:56+00:00",
    "vencido": true
   },
   "Paja lenta": {
@@ -4525,30 +4491,6 @@
    "vence": "2026-11-20T22:23:00+00:00",
    "vencido": true
   },
-  "SF1": {
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T21:23:38+00:00",
-   "did": "",
-   "evento": "19 CUP DISCORD",
-   "n": 789,
-   "sv": "DDF",
-   "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": true
-  },
-  "SF2": {
-   "chat": "2026-12-13",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-06T21:23:38+00:00",
-   "did": "",
-   "evento": "19 CUP DISCORD",
-   "n": 789,
-   "sv": "DDF",
-   "vence": "2026-12-13T21:23:38+00:00",
-   "vencido": true
-  },
   "SKONE": {
    "con": null,
    "cumplido": "",
@@ -4773,15 +4715,15 @@
    "vence": "2026-11-17T01:48:30+00:00",
    "vencido": true
   },
-  "Shikamarus": {
+  "Shaggy": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-02T18:42:58+00:00",
+   "debut": "2026-11-22T21:50:07+00:00",
    "did": "",
-   "evento": "𓆩⚡𓆪 WORLD OF FREE",
-   "n": 732,
-   "sv": "WOF",
-   "vence": "2026-11-09T18:42:58+00:00",
+   "evento": "GRAND THEFT AUTO",
+   "n": 686,
+   "sv": "UFLUC",
+   "vence": "2026-11-29T21:50:07+00:00",
    "vencido": true
   },
   "Shitka": {
@@ -4811,12 +4753,12 @@
   "Siaek": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-18T18:30:13+00:00",
+   "debut": "2026-11-09T20:50:05+00:00",
    "did": "",
    "evento": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
-   "n": 801,
+   "n": 815,
    "sv": "WOF",
-   "vence": "2026-11-25T18:30:13+00:00",
+   "vence": "2026-11-16T20:50:05+00:00",
    "vencido": true
   },
   "SikoV": {
@@ -5128,6 +5070,17 @@
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
   },
+  "Tuto palestina": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-26T20:10:56+00:00",
+   "did": "",
+   "evento": "Opening Especial Pashion 1",
+   "n": 816,
+   "sv": "ACAD",
+   "vence": "2026-12-03T20:10:56+00:00",
+   "vencido": true
+  },
   "Twenty": {
    "avisado": "2026-12-15",
    "chat": "2026-12-15",
@@ -5403,19 +5356,6 @@
    "n": 665,
    "sv": "FFA",
    "vence": "2026-11-26T23:53:40+00:00",
-   "vencido": true
-  },
-  "Y DREXX": {
-   "avisado": "2026-12-12",
-   "chat": "2026-12-12",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-12T00:36:23+00:00",
-   "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. VII",
-   "n": 784,
-   "sv": "CH",
-   "vence": "2026-12-19T00:36:23+00:00",
    "vencido": true
   },
   "YIN-SON": {
@@ -5895,6 +5835,17 @@
    "vence": "2026-12-07T04:32:30+00:00",
    "vencido": true
   },
+  "epil": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-26T20:10:56+00:00",
+   "did": "",
+   "evento": "Opening Especial Pashion 1",
+   "n": 816,
+   "sv": "ACAD",
+   "vence": "2026-12-03T20:10:56+00:00",
+   "vencido": true
+  },
   "erpi": {
    "avisado": "2026-10-31",
    "chat": "2026-11-01",
@@ -5935,7 +5886,7 @@
   "finn": {
    "avisado_cumplido": "2026-11-26",
    "con": 710,
-   "cumplido": "2026-11-15T22:53:40+00:00",
+   "cumplido": "2026-11-15T22:20:04+00:00",
    "debut": "2026-11-14T22:30:33+00:00",
    "did": "",
    "evento": "OLIMTRICA",
@@ -5960,12 +5911,12 @@
   "fosa": {
    "con": null,
    "cumplido": "",
-   "debut": "2026-11-15T22:53:40+00:00",
+   "debut": "2026-11-15T22:20:04+00:00",
    "did": "",
    "evento": "OLIMTRICA",
    "n": 710,
    "sv": "WOF",
-   "vence": "2026-11-22T22:53:40+00:00",
+   "vence": "2026-11-22T22:20:04+00:00",
    "vencido": true
   },
   "gary": {
@@ -6105,6 +6056,19 @@
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
   },
+  "kirsh": {
+   "avisado": "2026-12-19",
+   "chat": "2026-12-19",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-16T18:46:55+00:00",
+   "did": "",
+   "evento": "Opening Especial Pashion 3",
+   "n": 821,
+   "sv": "ACAD",
+   "vence": "2026-12-23T18:46:55+00:00",
+   "vencido": false
+  },
   "kychi": {
    "avisado": "2026-11-11",
    "avisado_cumplido": "2026-11-16",
@@ -6168,6 +6132,18 @@
    "vence": "2026-12-11T20:57:59+00:00",
    "vencido": true
   },
+  "martines": {
+   "avisado_cumplido": "2026-12-19",
+   "con": 732,
+   "cumplido": "2026-11-02T18:42:58+00:00",
+   "debut": "2026-10-28T19:26:17+00:00",
+   "did": "",
+   "evento": "𓆩 𓆪 WORLD OF FREE",
+   "n": 720,
+   "sv": "WOF",
+   "vence": "2026-11-04T19:26:17+00:00",
+   "vencido": false
+  },
   "masterx": {
    "avisado": "2026-11-18",
    "chat": "2026-11-19",
@@ -6201,6 +6177,17 @@
    "n": 709,
    "sv": "WOF",
    "vence": "2026-11-18T16:38:17+00:00",
+   "vencido": true
+  },
+  "mi lidel": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-01T20:42:09+00:00",
+   "did": "",
+   "evento": "Crisz vsMi lidel",
+   "n": 818,
+   "sv": "WOF",
+   "vence": "2026-12-08T20:42:09+00:00",
    "vencido": true
   },
   "mito del coito": {
@@ -6264,6 +6251,17 @@
    "n": 496,
    "sv": "SR",
    "vence": "2026-10-28T21:05:52+00:00",
+   "vencido": true
+  },
+  "ojos": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-09T19:30:54+00:00",
+   "did": "",
+   "evento": "BATALLA 1",
+   "n": 820,
+   "sv": "WOF",
+   "vence": "2026-12-16T19:30:54+00:00",
    "vencido": true
   },
   "ojos melancólicos": {
@@ -6418,17 +6416,6 @@
    "sv": "CH",
    "vence": "2026-11-25T03:02:41+00:00",
    "vencido": false
-  },
-  "teito: arrow_right:": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-19T16:41:36+00:00",
-   "did": "",
-   "evento": "DEBUT",
-   "n": 711,
-   "sv": "WOF",
-   "vence": "2026-11-26T16:41:36+00:00",
-   "vencido": true
   },
   "tierra sin atmosfera": {
    "avisado": "2026-11-24",
@@ -6593,18 +6580,6 @@
    "vence": "2026-11-20T01:52:37+00:00",
    "vencido": true
   },
-  "y Shaggy": {
-   "avisado": "2026-11-24",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-22T21:50:07+00:00",
-   "did": "",
-   "evento": "GRAND THEFT AUTO",
-   "n": 686,
-   "sv": "UFLUC",
-   "vence": "2026-11-29T21:50:07+00:00",
-   "vencido": true
-  },
   "z2z": {
    "avisado": "2026-11-29",
    "chat": "2026-11-29",
@@ -6618,19 +6593,16 @@
    "vence": "2026-12-06T18:19:37+00:00",
    "vencido": true
   },
-  "•••CUARTOS•••": {
-   "avisado": "2026-12-06",
-   "avisado_cumplido": "2026-12-08",
-   "chat": "2026-12-05",
-   "con": 771,
-   "cumplido": "2026-12-08T20:43:07+00:00",
-   "debut": "2026-12-06T01:13:34+00:00",
+  "zafay2": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-01T20:42:09+00:00",
    "did": "",
-   "evento": "FVS DEM",
-   "n": 758,
-   "sv": "FVS",
-   "vence": "2026-12-13T01:13:34+00:00",
-   "vencido": false
+   "evento": "Crisz vsMi lidel",
+   "n": 818,
+   "sv": "WOF",
+   "vence": "2026-12-08T20:42:09+00:00",
+   "vencido": true
   },
   "🏳️‍⚧️ VEPG 🏳️‍⚧️": {
    "con": null,

@@ -46806,7 +46806,7 @@
    "yinn": 35
   },
   "fecha": "13/11",
-  "firma": "9804d6b91de2497c",
+  "firma": "6d0124e2dd7b58ff",
   "msg": "1570870557455417427",
   "nombre": "PANDILLAS DE RAP VOL.1",
   "num": 629,
@@ -46831,7 +46831,7 @@
    ],
    [
     "Oasis",
-    "Semifinal",
+    "Subcampeón",
     5125
    ],
    [
@@ -81062,6 +81062,1197 @@
     "Krish",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "815": {
+  "antes": {
+   "1200": [
+    314,
+    97,
+    true
+   ],
+   "Krish": [
+    98,
+    129,
+    false
+   ],
+   "Lord Viruzz": [
+    56,
+    63,
+    false
+   ],
+   "MaYeuTyK": [
+    31,
+    32,
+    false
+   ],
+   "Siaek": [
+    892,
+    870,
+    true
+   ],
+   "Sosa": [
+    140,
+    202,
+    false
+   ],
+   "jazi": [
+    377,
+    241,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "jazi",
+    "Krish",
+    "jazi"
+   ],
+   [
+    "1200",
+    "MaYeuTyK",
+    "1200"
+   ],
+   [
+    "Sosa",
+    "Siaek",
+    "Sosa"
+   ],
+   [
+    "Lord Viruzz",
+    "Krish",
+    "Lord Viruzz"
+   ],
+   [
+    "1200",
+    "jazi",
+    "1200"
+   ],
+   [
+    "Lord Viruzz",
+    "Sosa",
+    "Lord Viruzz"
+   ],
+   [
+    "1200",
+    "Lord Viruzz",
+    "1200"
+   ]
+  ],
+  "ev_antes": {
+   "1200": 29,
+   "Krish": 29,
+   "Lord Viruzz": 32,
+   "MaYeuTyK": 48,
+   "Siaek": 1,
+   "Sosa": 9,
+   "jazi": 5
+  },
+  "fecha": "09/11",
+  "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
+  "num": 815,
+  "participantes": 8,
+  "sello": {
+   "1200": ""
+  },
+  "sv": "WOF",
+  "t": "2026-12-19T19:55:34Z",
+  "tabla": [
+   [
+    "1200",
+    "Campeón",
+    7500
+   ],
+   [
+    "Lord Viruzz",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "jazi",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Sosa",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    3000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Siaek",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "816": {
+  "antes": {
+   "1200": [
+    314,
+    97,
+    true
+   ],
+   "Chuwin": [
+    401,
+    271,
+    true
+   ],
+   "Eclipsito": [
+    319,
+    118,
+    true
+   ],
+   "Pacheco": [
+    798,
+    769,
+    true
+   ],
+   "Player": [
+    62,
+    76,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Eclipsito",
+    "alter🇵🇸",
+    "Eclipsito"
+   ],
+   [
+    "Chuwin",
+    "Tuto palestina",
+    "Chuwin"
+   ],
+   [
+    "Pacheco",
+    "epil 🇮🇱",
+    "Pacheco"
+   ],
+   [
+    "Chuwin",
+    "Player",
+    "Chuwin"
+   ],
+   [
+    "Eclipsito",
+    "1200",
+    "Eclipsito"
+   ],
+   [
+    "Chuwin",
+    "Pacheco",
+    "Chuwin"
+   ],
+   [
+    "Eclipsito",
+    "Chuwin",
+    "Eclipsito"
+   ]
+  ],
+  "ev_antes": {
+   "1200": 29,
+   "Chuwin": 3,
+   "Eclipsito": 15,
+   "Pacheco": 1,
+   "Player": 29
+  },
+  "fecha": "26/11",
+  "nombre": "Opening Especial Pashion 1",
+  "num": 816,
+  "participantes": 9,
+  "sello": {
+   "Eclipsito": ""
+  },
+  "sv": "ACAD",
+  "t": "2026-12-19T19:55:40Z",
+  "tabla": [
+   [
+    "Eclipsito",
+    "Campeón",
+    7500
+   ],
+   [
+    "Chuwin",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Pacheco",
+    "Semifinal",
+    3500
+   ],
+   [
+    "alter🇵🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tuto palestina",
+    "Cuartos",
+    2000
+   ],
+   [
+    "epil 🇮🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Player",
+    "Cuartos",
+    2000
+   ],
+   [
+    "1200",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "v": 2
+ },
+ "817": {
+  "antes": {
+   "Calíz": [
+    39,
+    41,
+    false
+   ],
+   "Crk": [
+    89,
+    112,
+    false
+   ],
+   "Dominick": [
+    38,
+    40,
+    false
+   ],
+   "El Wachin": [
+    447,
+    337,
+    true
+   ],
+   "Infecte": [
+    185,
+    338,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Mathhias": [
+    42,
+    46,
+    false
+   ],
+   "Monet": [
+    309,
+    77,
+    true
+   ],
+   "TøKīØ🦠🧠": [
+    35,
+    37,
+    false
+   ],
+   "VR": [
+    333,
+    147,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "VR",
+    "Infecte",
+    "VR"
+   ],
+   [
+    "El Wachin",
+    "Monet",
+    "El Wachin"
+   ],
+   [
+    "Mathhias",
+    "Dominick",
+    "Mathhias"
+   ],
+   [
+    "Mathhias",
+    "Crk",
+    "Mathhias"
+   ],
+   [
+    "Makmah",
+    "Calíz",
+    "Makmah"
+   ],
+   [
+    "Makmah",
+    "TøKīØ🦠🧠",
+    "Makmah"
+   ],
+   [
+    "El Wachin",
+    "VR",
+    "El Wachin"
+   ],
+   [
+    "Makmah",
+    "Mathhias",
+    "Makmah"
+   ],
+   [
+    "Makmah",
+    "El Wachin",
+    "Makmah"
+   ]
+  ],
+  "ev_antes": {
+   "Calíz": 54,
+   "Crk": 26,
+   "Dominick": 67,
+   "El Wachin": 3,
+   "Infecte": 7,
+   "Makmah": 149,
+   "Mathhias": 31,
+   "Monet": 21,
+   "TøKīØ🦠🧠": 27,
+   "VR": 12
+  },
+  "fecha": "28/11",
+  "nombre": "PASAR EL RATO LaCrew",
+  "num": 817,
+  "participantes": 10,
+  "sello": {
+   "Makmah": "99471415eb5f:fc80e10c1b4e"
+  },
+  "sv": "ACAD",
+  "t": "2026-12-19T19:55:40Z",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    7500
+   ],
+   [
+    "El Wachin",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "VR",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Mathhias",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Infecte",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Monet",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Crk",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "818": {
+  "antes": {
+   "1200": [
+    314,
+    97,
+    true
+   ],
+   "DarnBless": [
+    76,
+    95,
+    false
+   ],
+   "Masino": [
+    66,
+    82,
+    false
+   ],
+   "R-Flow": [
+    399,
+    269,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Masino",
+    "zafay2",
+    "Masino"
+   ],
+   [
+    "1200",
+    "DarnBless",
+    "1200"
+   ],
+   [
+    "mi lidel",
+    "Masino",
+    "mi lidel"
+   ],
+   [
+    "1200",
+    "R-Flow",
+    "1200"
+   ],
+   [
+    "1200",
+    "mi lidel",
+    "1200"
+   ]
+  ],
+  "ev_antes": {
+   "1200": 29,
+   "DarnBless": 41,
+   "Masino": 16,
+   "R-Flow": 5
+  },
+  "fecha": "01/12",
+  "nombre": "Crisz vsMi lidel",
+  "num": 818,
+  "participantes": 8,
+  "sello": {
+   "1200": ""
+  },
+  "sv": "WOF",
+  "t": "2026-12-19T19:55:40Z",
+  "tabla": [
+   [
+    "1200",
+    "Campeón",
+    7500
+   ],
+   [
+    "Masino",
+    "Semifinal",
+    3500
+   ],
+   [
+    "mi lidel",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "zafay2",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "R-Flow",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "v": 2
+ },
+ "819": {
+  "antes": {
+   "Adriagner": [
+    41,
+    44,
+    false
+   ],
+   "Arven": [
+    899,
+    877,
+    true
+   ],
+   "Bloody": [
+    30,
+    31,
+    false
+   ],
+   "Dominick": [
+    38,
+    40,
+    false
+   ],
+   "Keider": [
+    50,
+    56,
+    false
+   ],
+   "MaYeuTyK": [
+    31,
+    32,
+    false
+   ],
+   "Walker": [
+    43,
+    47,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Walker",
+    "Bloody",
+    "Walker"
+   ],
+   [
+    "Adriagner",
+    "Dominick",
+    "Adriagner"
+   ],
+   [
+    "Keider",
+    "DRAKHN",
+    "Keider"
+   ],
+   [
+    "MaYeuTyK",
+    "Arven",
+    "MaYeuTyK"
+   ],
+   [
+    "Walker",
+    "Adriagner",
+    "Walker"
+   ],
+   [
+    "MaYeuTyK",
+    "Keider",
+    "MaYeuTyK"
+   ],
+   [
+    "Walker",
+    "MaYeuTyK",
+    "Walker"
+   ],
+   [
+    "Adriagner",
+    "Keider",
+    "Adriagner"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 41,
+   "Arven": 1,
+   "Bloody": 40,
+   "Dominick": 67,
+   "Keider": 30,
+   "MaYeuTyK": 48,
+   "Walker": 14
+  },
+  "fecha": "02/12",
+  "nombre": "19 CUP X GDF DDF VOL. 1",
+  "num": 819,
+  "participantes": 8,
+  "sello": {
+   "Walker": "35ca2c2c5ba5:fc80e10c1b4e"
+  },
+  "sv": "DDF",
+  "t": "2026-12-19T19:55:40Z",
+  "tabla": [
+   [
+    "Walker",
+    "Campeón",
+    7500
+   ],
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Tercero",
+    4000
+   ],
+   [
+    "Keider",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Bloody",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DRAKHN",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Arven",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "820": {
+  "antes": {
+   "DarnBless": [
+    76,
+    95,
+    false
+   ],
+   "Lambroggini": [
+    336,
+    156,
+    true
+   ],
+   "Player": [
+    62,
+    76,
+    false
+   ],
+   "Ruvick": [
+    395,
+    263,
+    true
+   ],
+   "Tmax Turbo [PN]": [
+    108,
+    146,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Lambroggini",
+    "Ruvick",
+    "Lambroggini"
+   ],
+   [
+    "Player",
+    "DarnBless",
+    "Player"
+   ],
+   [
+    "ojos",
+    "Tmax Turbo [PN]",
+    "ojos"
+   ],
+   [
+    "Player",
+    "Lambroggini",
+    "Player"
+   ],
+   [
+    "Player",
+    "ojos",
+    "Player"
+   ]
+  ],
+  "ev_antes": {
+   "DarnBless": 41,
+   "Lambroggini": 7,
+   "Player": 29,
+   "Ruvick": 7,
+   "Tmax Turbo [PN]": 21
+  },
+  "fecha": "09/12",
+  "nombre": "BATALLA 1",
+  "num": 820,
+  "participantes": 11,
+  "sello": {
+   "Player": "ecf437206087:fc80e10c1b4e"
+  },
+  "sv": "WOF",
+  "t": "2026-12-19T19:55:40Z",
+  "tabla": [
+   [
+    "Player",
+    "Campeón",
+    7500
+   ],
+   [
+    "ojos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Lambroggini",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Ruvick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "v": 2
+ },
+ "821": {
+  "antes": {
+   "Chuwin": [
+    401,
+    271,
+    true
+   ],
+   "Keider": [
+    50,
+    56,
+    false
+   ],
+   "LAST": [
+    46,
+    50,
+    false
+   ],
+   "Majiztral": [
+    34,
+    36,
+    false
+   ],
+   "Player": [
+    62,
+    76,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "DG4 🇻🇪",
+    "Chuwin",
+    "DG4 🇻🇪"
+   ],
+   [
+    "Majiztral",
+    "Keider",
+    "Majiztral"
+   ],
+   [
+    "Player",
+    "kirsh🇪🇸",
+    "Player"
+   ],
+   [
+    "Majiztral",
+    "DG4 🇻🇪",
+    "Majiztral"
+   ],
+   [
+    "Player",
+    "LAST",
+    "Player"
+   ],
+   [
+    "Player",
+    "Majiztral",
+    "Player"
+   ]
+  ],
+  "ev_antes": {
+   "Chuwin": 3,
+   "Keider": 30,
+   "LAST": 43,
+   "Majiztral": 44,
+   "Player": 29
+  },
+  "fecha": "16/12",
+  "noche": true,
+  "nombre": "Opening Especial Pashion 3",
+  "num": 821,
+  "participantes": 7,
+  "sello": {
+   "Player": "ecf437206087:fc80e10c1b4e"
+  },
+  "sv": "ACAD",
+  "t": "2026-12-19T19:55:41Z",
+  "tabla": [
+   [
+    "Player",
+    "Campeón",
+    5000
+   ],
+   [
+    "Majiztral",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "DG4 🇻🇪",
+    "Semifinal",
+    2625
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    1312
+   ],
+   [
+    "Chuwin",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Keider",
+    "Cuartos",
+    1250
+   ],
+   [
+    "kirsh🇪🇸",
+    "Cuartos",
+    1250
+   ]
+  ],
+  "v": 2
+ },
+ "822": {
+  "antes": {
+   "DarnBless": [
+    76,
+    95,
+    false
+   ],
+   "Dios": [
+    21,
+    21,
+    false
+   ],
+   "LAST": [
+    46,
+    50,
+    false
+   ],
+   "Ruvick": [
+    395,
+    263,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Dios",
+    "Ruvick",
+    "Dios"
+   ],
+   [
+    "LAST",
+    "El nahuelito 🇯🇲",
+    "LAST"
+   ],
+   [
+    "Dios",
+    "DarnBless",
+    "Dios"
+   ],
+   [
+    "El nahuelito 🇯🇲",
+    "DarnBless",
+    "El nahuelito 🇯🇲"
+   ],
+   [
+    "LAST",
+    "Dios",
+    "LAST"
+   ]
+  ],
+  "ev_antes": {
+   "DarnBless": 41,
+   "Dios": 48,
+   "LAST": 43,
+   "Ruvick": 7
+  },
+  "fecha": "16/12",
+  "noche": true,
+  "nombre": "Darnbless vVSEfimero",
+  "num": 822,
+  "participantes": 9,
+  "sello": {
+   "LAST": "e9d0f3dc230a:fc80e10c1b4e"
+  },
+  "sv": "WOF",
+  "t": "2026-12-19T19:55:41Z",
+  "tabla": [
+   [
+    "LAST",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "El nahuelito 🇯🇲",
+    "Tercero",
+    4000
+   ],
+   [
+    "Ruvick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuarto",
+    1500
+   ]
+  ],
+  "v": 2
+ },
+ "823": {
+  "antes": {
+   "Btrece": [
+    212,
+    425,
+    false
+   ],
+   "Chuwin": [
+    401,
+    271,
+    true
+   ],
+   "Kourier": [
+    57,
+    65,
+    false
+   ],
+   "Leonart": [
+    61,
+    74,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Miniboy": [
+    19,
+    19,
+    false
+   ],
+   "OG": [
+    10,
+    10,
+    false
+   ],
+   "Panchok": [
+    7,
+    7,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Leonart",
+    "Btrece",
+    "Leonart"
+   ],
+   [
+    "Panchok",
+    "Makmah",
+    "Panchok"
+   ],
+   [
+    "Miniboy",
+    "Chuwin",
+    "Miniboy"
+   ],
+   [
+    "OG",
+    "Kourier",
+    "OG"
+   ],
+   [
+    "Panchok",
+    "Leonart",
+    "Panchok"
+   ],
+   [
+    "OG",
+    "Miniboy",
+    "OG"
+   ],
+   [
+    "OG",
+    "Panchok",
+    "OG"
+   ]
+  ],
+  "ev_antes": {
+   "Btrece": 5,
+   "Chuwin": 3,
+   "Kourier": 13,
+   "Leonart": 25,
+   "Makmah": 149,
+   "Miniboy": 88,
+   "OG": 39,
+   "Panchok": 42
+  },
+  "fecha": "17/12",
+  "noche": true,
+  "nombre": "Opening Especial Pashion 4",
+  "num": 823,
+  "participantes": 8,
+  "sello": {
+   "OG": "1ce8b72e53a2:fc80e10c1b4e"
+  },
+  "sv": "ACAD",
+  "t": "2026-12-19T19:55:41Z",
+  "tabla": [
+   [
+    "OG",
+    "Campeón",
+    7500
+   ],
+   [
+    "Panchok",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Leonart",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Btrece",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Chuwin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kourier",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "824": {
+  "antes": {
+   "Jaber": [
+    476,
+    379,
+    true
+   ],
+   "Panchok": [
+    7,
+    7,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Panchok",
+    "Jaber",
+    "Panchok"
+   ]
+  ],
+  "ev_antes": {
+   "Jaber": 3,
+   "Panchok": 42
+  },
+  "fecha": "19/12",
+  "noche": true,
+  "nombre": "COMPE DE FREESTYLE",
+  "num": 824,
+  "participantes": 9,
+  "sello": {
+   "Panchok": "831ffe9216ff:fc80e10c1b4e"
+  },
+  "sv": "WOF",
+  "t": "2026-12-19T19:55:41Z",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    7500
+   ],
+   [
+    "Jaber",
+    "Subcampeón",
+    5000
    ]
   ],
   "v": 2

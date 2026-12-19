@@ -425,6 +425,10 @@
    "min": 164,
    "v": 1
   },
+  "COMPE DE FREESTYLE|WOF|19/12": {
+   "min": 83,
+   "v": 1
+  },
   "COMPE DE MUERTE|LKR|14/12": {
    "min": 49,
    "v": 1
@@ -840,7 +844,7 @@
    "v": 1
   },
   "HUEVOVERSE YUPILAND 2|WOF|15/11": {
-   "min": 13,
+   "min": 68,
    "v": 1
   },
   "HUZZ|FFA|18/12": {
@@ -1083,6 +1087,8 @@
    "v": 1
   },
   "OLIMTRICA|WOF|15/11": {
+   "min": 34,
+   "org": "juega",
    "v": 1
   },
   "ORDEN DEL CHYPHER|FFA|05/11": {
@@ -1811,7 +1817,7 @@
    "v": 1
   },
   "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3|WOF|09/11": {
-   "min": 12820,
+   "min": 46,
    "v": 1
   },
   "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3|WOF|18/11": {

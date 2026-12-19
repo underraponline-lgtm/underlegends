@@ -303,7 +303,19 @@
    "monto": 1000,
    "t": "2026-12-15T01:00:47Z",
    "fin": "2026-12-21T16:00:00Z",
-   "e": "activo"
+   "e": "cazado",
+   "por": [
+    [
+     "OG",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 823,
+    "nombre": "Opening Especial Pashion 4",
+    "sv": "ACAD",
+    "t": "2026-12-17T18:49:52Z"
+   }
   },
   {
    "id": 82,
@@ -339,7 +351,19 @@
    "monto": 5000,
    "t": "2026-12-15T22:00:00Z",
    "fin": "2026-12-21T16:00:00Z",
-   "e": "activo"
+   "e": "cazado",
+   "por": [
+    [
+     "Panchok",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 823,
+    "nombre": "Opening Especial Pashion 4",
+    "sv": "ACAD",
+    "t": "2026-12-17T18:49:52Z"
+   }
   },
   {
    "id": 85,
@@ -367,7 +391,19 @@
    "monto": 500,
    "t": "2026-12-15T22:00:21Z",
    "fin": "2026-12-21T16:00:00Z",
-   "e": "activo"
+   "e": "cazado",
+   "por": [
+    [
+     "OG",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 823,
+    "nombre": "Opening Especial Pashion 4",
+    "sv": "ACAD",
+    "t": "2026-12-17T18:49:52Z"
+   }
   },
   {
    "id": 87,
@@ -433,6 +469,8 @@
   "TøKīØ🦠🧠": 5000,
   "Agus": 1000,
   "Over": 6500,
+  "OG": 11100,
+  "Panchok": 5000,
   "MaYeuTyK": 1000,
   "Rodas": 2400,
   "Sainos": 1700,
@@ -441,16 +479,15 @@
   "Volk": 2400,
   "CJ": 1700,
   "Juasmio": 1700,
-  "OG": 6500,
   "TRAPMALOY": 6600
  },
  "rachas": {
   "activas": [
    {
     "cabeza": "Panchok",
-    "racha": 10,
-    "maxima": 10,
-    "monto": 7500
+    "racha": 12,
+    "maxima": 12,
+    "monto": 8000
    },
    {
     "cabeza": "mats",
@@ -466,12 +503,6 @@
    },
    {
     "cabeza": "Juanpa",
-    "racha": 5,
-    "maxima": 5,
-    "monto": 3100
-   },
-   {
-    "cabeza": "Kourier",
     "racha": 5,
     "maxima": 5,
     "monto": 3100
@@ -493,6 +524,12 @@
     "racha": 3,
     "maxima": 7,
     "monto": 2000
+   },
+   {
+    "cabeza": "Carlosss",
+    "racha": 3,
+    "maxima": 5,
+    "monto": 1900
    },
    {
     "cabeza": "Erik",
@@ -678,6 +715,24 @@
      "nombre": "ESPECIAL NAVIDEÑO 2026",
      "sv": "CH",
      "t": "2026-12-18T05:41:30Z"
+    }
+   },
+   {
+    "cabeza": "Kourier",
+    "racha": 5,
+    "maxima": 5,
+    "monto": 3100,
+    "por": [
+     [
+      "OG",
+      3100
+     ]
+    ],
+    "ev": {
+     "n": 823,
+     "nombre": "Opening Especial Pashion 4",
+     "sv": "ACAD",
+     "t": "2026-12-17T18:49:52Z"
     }
    }
   ]

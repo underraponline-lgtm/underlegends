@@ -54404,7 +54404,7 @@
    ],
    [
     "Oasis",
-    "Semifinal",
+    "Subcampeón",
     5125
    ],
    [
@@ -67712,7 +67712,7 @@
        "Sosa"
       ],
       "Under",
-      "Walk-in 1: sosa }"
+      "Walk-in 1: sosa"
      ],
      [
       [
@@ -68327,6 +68327,14 @@
      ],
      [
       [
+       "Dominick",
+       "Nxvz"
+      ],
+      "Dominick",
+      "Revivido: Nxvz"
+     ],
+     [
+      [
        "Mito",
        "Tmax Turbo [PN]"
       ],
@@ -68373,7 +68381,7 @@
      [
       [
        "Magic",
-       "Nxvz 🇵🇪"
+       "Nxvz"
       ],
       "Magic",
       ""
@@ -68467,7 +68475,7 @@
     2500
    ],
    [
-    "Nxvz 🇵🇪",
+    "Nxvz",
     "Cuartos",
     2500
    ],
@@ -68769,6 +68777,7 @@
   "escala": "16+",
   "fecha": "15/11",
   "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1571651027881426947",
    "https://discord.com/channels/1558593868587339868/1558623675224293536/1571659482688397333"
   ],
   "n": 710,
@@ -68931,6 +68940,8 @@
    ]
   ],
   "ver": {
+   "min": 34,
+   "org": "juega",
    "v": 1
   }
  },
@@ -68943,25 +68954,25 @@
   ],
   "n": 711,
   "nombre": "DEBUT",
-  "participantes": 12,
+  "participantes": 11,
   "rondas": [
    {
     "b": [
      [
       [
-       "Shadow",
-       "MAT MC"
+       "MAT MC",
+       "Shadow"
       ],
-      "",
-      "cobra: SHADOW 🇨🇴; cobra: # MAtito 🇧🇴; nadie siguió: ✅ Decidir"
+      "MAT MC",
+      ""
      ],
      [
       [
-       "JEIXDER",
-       "Teo"
+       "Teo",
+       "JEIXDER"
       ],
-      "",
-      "cobra: JEIXDER; cobra: TEO; nadie siguió: ✅ Decidir"
+      "Teo",
+      ""
      ],
      [
       [
@@ -68983,14 +68994,6 @@
       ],
       "Fin",
       ""
-     ],
-     [
-      [
-       "1200",
-       "teito: arrow_right:"
-      ],
-      "1200",
-      "Walk-in 1: 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪; Walk-in 1: teito: arrow_right:"
      ]
     ],
     "r": "Semifinales"
@@ -69013,14 +69016,14 @@
   "sv": "WOF",
   "tabla": [
    [
+    "1200",
+    "Campeón",
+    7500
+   ],
+   [
     "Fin",
     "Subcampeón",
     5000
-   ],
-   [
-    "1200",
-    "Campeón",
-    3750
    ],
    [
     "dark",
@@ -69038,11 +69041,6 @@
     2000
    ],
    [
-    "MAT MC",
-    "Cuartos",
-    2000
-   ],
-   [
     "Player",
     "Cuartos",
     2000
@@ -69051,16 +69049,6 @@
     "Shadow",
     "Cuartos",
     2000
-   ],
-   [
-    "Teo",
-    "Cuartos",
-    2000
-   ],
-   [
-    "teito: arrow_right:",
-    "Semifinal",
-    1750
    ]
   ],
   "ver": {
@@ -69088,6 +69076,22 @@
       ],
       "CrisZJ",
       ""
+     ],
+     [
+      [
+       "Masino",
+       "Gus"
+      ],
+      "Masino",
+      "Revivido: gus 🇺🇾"
+     ],
+     [
+      [
+       "Mayeuti",
+       "Tmax Turbo [PN]"
+      ],
+      "Mayeuti",
+      "Revivido: TMAX 🇪🇸"
      ],
      [
       [
@@ -69203,7 +69207,7 @@
    [
     "Tmax Turbo [PN]",
     "Semifinal",
-    3500
+    2375
    ],
    [
     "Cajita",
@@ -69218,7 +69222,7 @@
    [
     "Gus",
     "Cuartos",
-    2000
+    1625
    ],
    [
     "MaYeuTyK",
@@ -70553,12 +70557,12 @@
   "tabla": [
    [
     "Trot",
-    "Semifinal",
+    "Subcampeón",
     5541
    ],
    [
     "lvl",
-    "Semifinal",
+    "Subcampeón",
     5541
    ],
    [
@@ -71262,7 +71266,7 @@
   "tabla": [
    [
     "Mito",
-    "Semifinal",
+    "Campeón",
     5958
    ],
    [
@@ -73737,7 +73741,7 @@
      [
       [
        "Last🇺🇾",
-       "guanche🇮🇨 (🇪🇦"
+       "guanche🇮🇨 (🇪🇦 + )"
       ],
       "",
       "sin ganador: espera en ✅ Decidir"
@@ -79014,18 +79018,17 @@
   ],
   "n": 771,
   "nombre": "FVS MATHIAS CUP SOCOPO",
-  "participantes": 12,
+  "participantes": 13,
   "rondas": [
    {
     "b": [
      [
       [
        "Assuan",
-       "•••CUARTOS•••",
        "MCO"
       ],
       "Assuan",
-      "triple (3 bandas)"
+      ""
      ],
      [
       [
@@ -79045,11 +79048,11 @@
      ],
      [
       [
-       "Prosu y colesito y bloody",
-       "Dios"
+       "Prosu + colesito + bloody",
+       "Dios 🇲🇽"
       ],
-      "Prosu y colesito y bloody",
-      "ganador: ✅ Decidir"
+      "",
+      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -79070,7 +79073,7 @@
        "Blaxx"
       ],
       "Bloody prosu saz la conciencia",
-      "ganador: ✅ Decidir; Walk-in 1: Bloody prosu saz la conciencia"
+      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Semifinales"
@@ -79083,7 +79086,7 @@
        "Assuan"
       ],
       "bloody prosu y saz",
-      "Walk-in 2: bloody prosu y saz"
+      ""
      ]
     ],
     "r": "Final"
@@ -79091,6 +79094,11 @@
   ],
   "sv": "FVS",
   "tabla": [
+   [
+    "bloody prosu y saz",
+    "Campeón",
+    7500
+   ],
    [
     "Assuan",
     "Subcampeón",
@@ -79107,11 +79115,6 @@
     3500
    ],
    [
-    "Dios",
-    "Cuartos",
-    2000
-   ],
-   [
     "Leyenda",
     "Cuartos",
     2000
@@ -79125,16 +79128,6 @@
     "Noah",
     "Cuartos",
     2000
-   ],
-   [
-    "•••CUARTOS•••",
-    "Cuartos",
-    2000
-   ],
-   [
-    "bloody prosu y saz",
-    "Campeón",
-    1875
    ]
   ],
   "ver": {
@@ -80746,7 +80739,7 @@
        "Lil zana"
       ],
       "Sin Limites",
-      ""
+      "Revivido: Sin límites 🇵🇪"
      ],
      [
       [
@@ -80794,6 +80787,14 @@
        "Zoro"
       ],
       "Ragna",
+      ""
+     ],
+     [
+      [
+       "Sainos",
+       "Sin Limites"
+      ],
+      "Sainos",
       ""
      ]
     ],
@@ -81970,6 +81971,7 @@
   "escala": "8-15",
   "fecha": "15/11",
   "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1571574024637784249",
    "https://discord.com/channels/1558593868587339868/1558623675224293536/1571587705857376318"
   ],
   "n": 788,
@@ -82020,6 +82022,15 @@
       ],
       "",
       "cobra: AFINN; cobra: Under🇨🇴; cobra: SOUL OG; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "Krish 🇪🇸",
+       "mats 🇺🇾",
+       "AKUSERU"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -82041,6 +82052,14 @@
       ],
       "mats",
       ""
+     ],
+     [
+      [
+       "COMPARE",
+       "Panchok 🇨🇱"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Semifinales"
@@ -82128,7 +82147,7 @@
    ]
   ],
   "ver": {
-   "min": 13,
+   "min": 68,
    "v": 1
   }
  },
@@ -83319,11 +83338,24 @@
     "b": [
      [
       [
+       "Player",
+       "Molusco"
+      ],
+      "Player",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
        "TøKīØ🦠🧠",
        "Dios"
       ],
       "TøKīØ🦠🧠",
-      "ganador según #veredictos"
+      ""
      ]
     ],
     "r": "Final"
@@ -83342,14 +83374,14 @@
     5000
    ],
    [
-    "Molusco",
-    "Semifinal",
-    3500
+    "Player",
+    "Tercero",
+    4000
    ],
    [
-    "Player",
-    "Semifinal",
-    3500
+    "Molusco",
+    "Cuarto",
+    3000
    ],
    [
     "LAST",
@@ -83454,7 +83486,7 @@
        "Adriagner"
       ],
       "Makmah",
-      "ganador según #veredictos"
+      ""
      ]
     ],
     "r": "Final"
@@ -86405,6 +86437,1239 @@
   ],
   "ver": {
    "min": 74,
+   "v": 1
+  }
+ },
+ "815": {
+  "dia": "2026-11-09",
+  "escala": "8-15",
+  "fecha": "09/11",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1569454054264799243"
+  ],
+  "n": 815,
+  "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "jazi",
+       "Krish"
+      ],
+      "jazi",
+      "Revivido: Krish 🇪🇸"
+     ],
+     [
+      [
+       "1200",
+       "MaYeuTyK"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Sosa",
+       "Siaek"
+      ],
+      "Sosa",
+      ""
+     ],
+     [
+      [
+       "Lord Viruzz",
+       "Krish"
+      ],
+      "Lord Viruzz",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "jazi"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Lord Viruzz",
+       "Sosa"
+      ],
+      "Lord Viruzz",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "Lord Viruzz"
+      ],
+      "1200",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "1200",
+    "Campeón",
+    7500
+   ],
+   [
+    "Lord Viruzz",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Sosa",
+    "Semifinal",
+    3500
+   ],
+   [
+    "jazi",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    3000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Siaek",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 46,
+   "v": 1
+  }
+ },
+ "816": {
+  "dia": "2026-11-26",
+  "escala": "8-15",
+  "fecha": "26/11",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1575604793529999501"
+  ],
+  "n": 816,
+  "nombre": "Opening Especial Pashion 1",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Eclipsito",
+       "alter🇵🇸"
+      ],
+      "Eclipsito",
+      ""
+     ],
+     [
+      [
+       "Chuwin",
+       "Tuto palestina"
+      ],
+      "Chuwin",
+      ""
+     ],
+     [
+      [
+       "Pacheco",
+       "epil 🇮🇱"
+      ],
+      "Pacheco",
+      ""
+     ],
+     [
+      [
+       "Chuwin",
+       "Player"
+      ],
+      "Chuwin",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Eclipsito",
+       "1200"
+      ],
+      "Eclipsito",
+      "Walk-in 1: 1200"
+     ],
+     [
+      [
+       "Chuwin",
+       "Pacheco"
+      ],
+      "Chuwin",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Eclipsito",
+       "Chuwin"
+      ],
+      "Eclipsito",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "Eclipsito",
+    "Campeón",
+    7500
+   ],
+   [
+    "Chuwin",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Pacheco",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Player",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tuto palestina",
+    "Cuartos",
+    2000
+   ],
+   [
+    "alter🇵🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "epil 🇮🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "1200",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 91,
+   "v": 1
+  }
+ },
+ "817": {
+  "dia": "2026-11-28",
+  "escala": "8-15",
+  "fecha": "28/11",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1576372495840182325"
+  ],
+  "n": 817,
+  "nombre": "PASAR EL RATO LaCrew",
+  "participantes": 10,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "VR",
+       "Infecte"
+      ],
+      "VR",
+      ""
+     ],
+     [
+      [
+       "El Wachin",
+       "Monet"
+      ],
+      "El Wachin",
+      ""
+     ],
+     [
+      [
+       "Mathhias",
+       "Dominick",
+       "Crk"
+      ],
+      "Mathhias",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Makmah",
+       "Calíz",
+       "TøKīØ🦠🧠"
+      ],
+      "Makmah",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "El Wachin",
+       "VR"
+      ],
+      "El Wachin",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Mathhias"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "El Wachin"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    7500
+   ],
+   [
+    "El Wachin",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Mathhias",
+    "Semifinal",
+    3500
+   ],
+   [
+    "VR",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Crk",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Infecte",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Monet",
+    "Cuartos",
+    2000
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 44,
+   "v": 1
+  }
+ },
+ "818": {
+  "dia": "2026-12-01",
+  "escala": "8-15",
+  "fecha": "01/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1577424591503237152"
+  ],
+  "n": 818,
+  "nombre": "Crisz vsMi lidel",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Masino",
+       "zafay2"
+      ],
+      "Masino",
+      ""
+     ],
+     [
+      [
+       "1200",
+       "DarnBless"
+      ],
+      "1200",
+      ""
+     ],
+     [
+      [
+       "Sin límites 🇵🇪",
+       "Vice 🇨🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "mi lidel",
+       "Masino"
+      ],
+      "mi lidel",
+      "Walk-in 1: mi lidel"
+     ],
+     [
+      [
+       "1200",
+       "R-Flow"
+      ],
+      "1200",
+      "Walk-in 1: R-Flow 🇪🇸"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "1200",
+       "mi lidel"
+      ],
+      "1200",
+      "campeón: ✅ Decidir (Dlx eligió a 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "1200",
+    "Campeón",
+    7500
+   ],
+   [
+    "Masino",
+    "Semifinal",
+    3500
+   ],
+   [
+    "mi lidel",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "zafay2",
+    "Cuartos",
+    2000
+   ],
+   [
+    "R-Flow",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 50,
+   "v": 1
+  }
+ },
+ "819": {
+  "dia": "2026-12-02",
+  "escala": "8-15",
+  "fecha": "02/12",
+  "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1577773502662971454"
+  ],
+  "n": 819,
+  "nombre": "19 CUP X GDF DDF VOL. 1",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Bloody"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "Dominick"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "Keider",
+       "DRAKHN"
+      ],
+      "Keider",
+      ""
+     ],
+     [
+      [
+       "MaYeuTyK",
+       "Arven"
+      ],
+      "MaYeuTyK",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Adriagner"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "MaYeuTyK",
+       "Keider"
+      ],
+      "MaYeuTyK",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Adriagner",
+       "Keider"
+      ],
+      "Adriagner",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "MaYeuTyK"
+      ],
+      "Walker",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DDF",
+  "tabla": [
+   [
+    "Walker",
+    "Campeón",
+    7500
+   ],
+   [
+    "MaYeuTyK",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Tercero",
+    4000
+   ],
+   [
+    "Keider",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Arven",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Bloody",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DRAKHN",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 189,
+   "v": 1
+  }
+ },
+ "820": {
+  "dia": "2026-12-09",
+  "escala": "8-15",
+  "fecha": "09/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1580305760888291349"
+  ],
+  "n": 820,
+  "nombre": "BATALLA 1",
+  "participantes": 11,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Lambroggini",
+       "Ruvick"
+      ],
+      "Lambroggini",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "DarnBless"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "Juanki 🇪🇸",
+       "Ojitos canábicos 🇨🇱"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Xplicit🇨🇱",
+       "Krish 🇪🇸"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "ojos",
+       "Tmax Turbo [PN]"
+      ],
+      "ojos",
+      "Walk-in 1: TMAX 🇪🇸"
+     ],
+     [
+      [
+       "Player",
+       "Lambroggini"
+      ],
+      "Player",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Player",
+       "ojos"
+      ],
+      "Player",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Player",
+    "Campeón",
+    7500
+   ],
+   [
+    "ojos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Lambroggini",
+    "Semifinal",
+    3500
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Ruvick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 81,
+   "v": 1
+  }
+ },
+ "821": {
+  "dia": "2026-12-16",
+  "escala": "4-7",
+  "fecha": "16/12",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1582831410949922858"
+  ],
+  "n": 821,
+  "nombre": "Opening Especial Pashion 3",
+  "participantes": 7,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "DG4 🇻🇪",
+       "Chuwin"
+      ],
+      "DG4 🇻🇪",
+      ""
+     ],
+     [
+      [
+       "Majiztral",
+       "Keider"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "kirsh🇪🇸"
+      ],
+      "Player",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Majiztral",
+       "DG4 🇻🇪"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "LAST"
+      ],
+      "Player",
+      "Walk-in 1: Last🇺🇾"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Player",
+       "Majiztral"
+      ],
+      "Player",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "Player",
+    "Campeón",
+    5000
+   ],
+   [
+    "Majiztral",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "DG4 🇻🇪",
+    "Semifinal",
+    2625
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    1312
+   ],
+   [
+    "Chuwin",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Keider",
+    "Cuartos",
+    1250
+   ],
+   [
+    "kirsh🇪🇸",
+    "Cuartos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 79,
+   "v": 1
+  }
+ },
+ "822": {
+  "dia": "2026-12-16",
+  "escala": "8-15",
+  "fecha": "16/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1582861608655261828"
+  ],
+  "n": 822,
+  "nombre": "Darnbless vVSEfimero",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Ruvick"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Monet 🇨🇳",
+       "mats 🇺🇾"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "El nahuelito 🇯🇲"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "DarnBless"
+      ],
+      "Dios",
+      "Walk-in 1: DarnBless 🇨🇴"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "El nahuelito 🇯🇲",
+       "DarnBless"
+      ],
+      "El nahuelito 🇯🇲",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "LAST",
+       "Dios"
+      ],
+      "LAST",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "LAST",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "El nahuelito 🇯🇲",
+    "Tercero",
+    4000
+   ],
+   [
+    "Ruvick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "DarnBless",
+    "Cuarto",
+    1500
+   ]
+  ],
+  "ver": {
+   "min": 82,
+   "v": 1
+  }
+ },
+ "823": {
+  "dia": "2026-12-17",
+  "escala": "8-15",
+  "fecha": "17/12",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1583194540460744735"
+  ],
+  "n": 823,
+  "nombre": "Opening Especial Pashion 4",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Leonart",
+       "Btrece"
+      ],
+      "Leonart",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Makmah"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "Miniboy",
+       "Chuwin"
+      ],
+      "Miniboy",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Kourier"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Leonart"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Miniboy"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "OG",
+       "Panchok"
+      ],
+      "OG",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "OG",
+    "Campeón",
+    7500
+   ],
+   [
+    "Panchok",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Leonart",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Btrece",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Chuwin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Kourier",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 100,
+   "v": 1
+  }
+ },
+ "824": {
+  "dia": "2026-12-19",
+  "escala": "8-15",
+  "fecha": "19/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1583887084706599034"
+  ],
+  "n": 824,
+  "nombre": "COMPE DE FREESTYLE",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "FIN 🏳️‍⚧",
+       "Julda 🇨🇴"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Feen 🇦🇷",
+       "lizennin 🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Jaber🇪🇸",
+       "TMAX 🇪🇸"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Panchok 🇨🇱",
+       "pichulitamc 🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Ganador",
+       "Ganador"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Jaber"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    7500
+   ],
+   [
+    "Jaber",
+    "Subcampeón",
+    5000
+   ]
+  ],
+  "ver": {
+   "min": 83,
    "v": 1
   }
  }
