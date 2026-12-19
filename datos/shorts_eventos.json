@@ -932,7 +932,14 @@
   "1583746725145743521": {
    "t": "2026-12-19T07:24",
    "como": "pedido",
-   "run": 50478514288
+   "run": 50478514288,
+   "res": "mal",
+   "listos": 0,
+   "causa": "frenados",
+   "espera": "610a13d7b10e88fd322c34bc23735553fd4dac9e",
+   "falla": "los 2 frenados por los revisores (0 por la letra, 2 por el video): vuelve a probar sola cuando cambie el código",
+   "avisado": false,
+   "dia": "2026-12-18"
   }
  },
  "partes": {
@@ -942,7 +949,7 @@
   }
  },
  "motor": {
-  "run": 50459445120,
+  "run": 50478514288,
   "sha": "610a13d7b10e88fd322c34bc23735553fd4dac9e"
  }
 }
