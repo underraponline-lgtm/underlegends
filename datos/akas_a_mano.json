@@ -167,7 +167,8 @@
   "🐢 02/12/2026 5:20 AM ET: «Khalil» es LRS 🇦🇷 (Dlx: «khalil is lrs»). La fila Khalil (cuenta @khalil_check, 1131762620345634927, «khalil🔥», un solo evento: #536 FFA, octavos) es otra cuenta de LRS y va a `cuentas`; la cuenta nueva de LRS (1271260378654969947, @lrs37895) llevaba en DRA el apodo «khalil 🐢» y se armaba «#67 | khalil 🐢» en los 9 servidores: se puso «#67 | LRS» a mano el mismo día. Nunca jugaron la misma llave.",
   "📏 02/12/2026, LA REGLA CAMBIÓ (Dlx: «Remove that rule… if there's enough evidence to connect both of them go ahead do it. Do not depend on me too many times»): «un alias y su nombre real en el mismo evento» y «dos Discord ID distintos» ya no esperan a Dlx. Con prueba suficiente (inscripciones por ID, nombre de Discord, apodo en DRA, bandera, con quién jugó) se fusiona: el alias va a `pares`, la otra cuenta a `cuentas` (y entonces `lista_raperos.py --fusionar` funde las dos filas), y una persona dos veces en un evento queda con la fila que más paga (`resultados._una_por_persona`).",
   "🦖 02/12/2026 2:00 PM ET: «Eldinoco🇨🇩» (#544 GALACTICOS DEL FREESTYLE VOL.12, DDF, 29/10, subcampeón) es Dynoco 🇦🇷. En DDF el único miembro con ese nombre es @dynoco. («#30 | Dynoco»); nadie se llama eldinoco ni dinoco, y Dynoco compite en DDF (#440). La 🇨🇩 es un error de quien escribió la llave (el 01/12 la misma fila decía 🇦🇷). Con la regla de Dlx del 02/12.",
-  "🚩 «dante» es de DOS personas (Dlx, 19/12/2026: «aquí dice Dante de Argentina, pero Dante es de México… lo anotó la cuenta de Delux, entonces es Delux, ¿no?»). El nombre de Discord de Delux 🇦🇷 ES «dante»; Dantemx es 🇲🇽. Va en `por_bandera`: «dante🇦🇷» es Delux y «dante🇲🇽» es Dantemx, y deja de valer el «Dante -> Dantemx» suelto de la tabla AKAs. Sin bandera lo dice la cuenta que se anotó a ESE evento, y si no hay, se pregunta. ⚠️ Hay un TERCER Dante 🇲🇽: @sidan22 (1339408288424525835), fuera de la Lista, que se anotó «Dante 🇲🇽» en la #694."
+  "🚩 «dante» es de DOS personas (Dlx, 19/12/2026: «aquí dice Dante de Argentina, pero Dante es de México… lo anotó la cuenta de Delux, entonces es Delux, ¿no?»). El nombre de Discord de Delux 🇦🇷 ES «dante»; Dantemx es 🇲🇽. Va en `por_bandera`: «dante🇦🇷» es Delux y «dante🇲🇽» es Dantemx, y deja de valer el «Dante -> Dantemx» suelto de la tabla AKAs. Sin bandera lo dice la cuenta que se anotó a ESE evento, y si no hay, se pregunta. ⚠️ Hay un TERCER Dante 🇲🇽: @sidan22 (1339408288424525835), fuera de la Lista, que se anotó «Dante 🇲🇽» en la #694.",
+  "🚩 «Nexus🇨🇴» es SONIC_DORADITO (Dlx, 19/12/2026: «Confirmado, sí me acuerdo»): su cuenta (1517018194408243372) se anotó «Nexus🇨🇴» 9 de 9 veces, desde el 27/11 en FFA y FRZ, y lo cobraba NXUZ 🇵🇪 en 7 eventos (#726, #727, #728, #748, #762, #763, #782). «Nexus» a secas o con 🇵🇪 sigue siendo NXUZ: en `por_bandera`, la clave vacía."
  ],
  "cuentas": {
   "Monet": [
@@ -659,7 +660,8 @@
   ]
  ],
  "por_bandera": {
-  "dante": {"ar": "Delux", "mx": "Dantemx"}
+  "dante": {"ar": "Delux", "mx": "Dantemx"},
+  "nexus": {"co": "SONIC_DORADITO", "pe": "NXUZ", "": "NXUZ"}
  },
  "por_servidor": {
   "DDF": {

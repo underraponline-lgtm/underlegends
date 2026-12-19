@@ -4102,7 +4102,7 @@ def vigila_web():
     """`[{id, nombre, que, veces, estado, falta, visto, desde, hip}]` para «👁️ En vigilancia» del Dashboard: primero lo que ya hay que
     contestar."""
     xs = [dict(x, id=i) for i, x in ((_datos('vigilancia') or {}).get('casos') or {}).items() if x.get('que')]
-    xs.sort(key=lambda x: (x.get('estado') != 'pregunta', not str(x['id']).startswith('cq:'), -int(x.get('veces') or 0)))
+    xs.sort(key=lambda x: (x.get('estado') != 'pregunta', not str(x['id']).startswith('fijo:'), not str(x['id']).startswith('cq:'), -int(x.get('veces') or 0)))
     return [{'id': x['id'], 'nombre': str(x.get('nombre') or '')[:60], 'que': x['que'][:160], 'veces': int(x.get('veces') or 0),
              'estado': x['estado'], 'falta': str(x.get('falta') or '')[:220], 'visto': [str(v)[:180] for v in x.get('visto') or []][:6],
              'desde': int(x.get('desde') or 0)} for x in xs[:120]]

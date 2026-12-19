@@ -507,7 +507,8 @@ def corrida(ps, frenado, aplicar=False, log=print):
         lista_k = {kr: r for r, _d, _i, _t, kr, _l in M.lista}
         est, fichas, res = V.vigilar([{'id': i, 'nombre': p['detalle'], 'n': x['n'], 'hip': x['hip']} for i, (p, x) in por_id.items()], M,
                                      (D._datos('inscritos_hist') or {}).get('filas') or [], antes, ahora,
-                                     real_de=lambda k: lista_k.get(k) or alias.get(k), llamada=None if D.SIN_RED else _llamada)
+                                     real_de=lambda k: lista_k.get(k) or alias.get(k), llamada=None if D.SIN_RED else _llamada,
+                                     fijos=(D._datos('vigilar') or {}).get('casos'))
         for i, (r, por) in res.items():
             p, x = por_id[i]
             if len(listas) >= TOPE_CORRIDA or not all(V.vale_aca(C, r) for _n, C in x['Cs']) or (x['r'] and x['p'] >= .8 and x['r'] != r):

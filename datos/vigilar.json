@@ -1,0 +1,32 @@
+{
+ "_leeme": "Dudas de eventos ya cargados que se dejan a mano en «👁️ En vigilancia» (bot/vigilancia.py, fijas()). No tocan nada. Se sacan borrándolas.",
+ "casos": [
+  {
+   "n": "694",
+   "nombre": "Dante 🇲🇽",
+   "hip": [
+    "Dantemx"
+   ],
+   "que": "#694 (SHAOLIN BATTLES, FRZ, 25/11): ¿el «Dante 🇲🇽» de @sidan22 es Dantemx con otra cuenta, o es otra persona?",
+   "falta": "que digas si @sidan22 es Dantemx. Hoy los 2.000 puntos los tiene Dantemx",
+   "visto": [
+    "✍️ 25/11 · FRZ: lo anotó @sidan22, que no está en la Lista, 20 minutos antes de la llave; Dantemx no se anotó",
+    "📅 @sidan22 está en FRZ desde marzo de 2025; la cuenta de Dantemx entró en abril de 2026"
+   ]
+  },
+  {
+   "n": "599",
+   "nombre": "Dante",
+   "hip": [
+    "Delux",
+    "Dantemx"
+   ],
+   "que": "#599 (FFA DELUXE, FFA, 08/10): ¿quién estuvo en octavos, Delux o Dantemx?",
+   "falta": "que lo digas tú: la llave ya no se encuentra en Discord. Hoy los 1.250 puntos los tiene Dantemx, por el alias viejo",
+   "visto": [
+    "✍️ Ese día no se anotó ninguno de los dos en FFA",
+    "✍️ Delux se anotó en FFA el día anterior (07/10), una vez como «dantedelux»; Dantemx no se anotó a nada hasta el 01/12"
+   ]
+  }
+ ]
+}

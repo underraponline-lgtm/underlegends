@@ -137,7 +137,11 @@ def con_bandera(d=None):
     de antes de la T1 decía `Dante -> Dantemx` sin mirar la bandera, y el nombre de Discord de Delux 🇦🇷 ES «dante»: «dante🇦🇷»
     le pagaba a Dantemx 🇲🇽 en la #543 y la #617. Un nombre de esta lista NO es alias de nadie (`main()` lo saca del mapa):
     con bandera es de quien diga acá, y sin bandera lo dice la cuenta que se anotó (`llaves_a_entrada.por_bandera()`) o se
-    pregunta."""
+    pregunta.
+
+    🚩 Y CON `""`, DE QUIÉN ES SIN BANDERA cuando nadie se anotó esa noche. «nexus» (Dlx, 19/12/2026, «Confirmado, sí me acuerdo»):
+    🇨🇴 es SONIC_DORADITO y el resto sigue siendo NXUZ, que Dlx dijo el 03/10 y firma así desde septiembre; SONIC_DORADITO se anotó
+    por primera vez el 27/11. Ahí el alias a secas se queda."""
     import construir_padron as PAD
     if d is None:
         try:
@@ -359,10 +363,11 @@ def main():
 
     # 🚩 el nombre que es de dos personas no es alias de ninguna: lo dice su bandera. Ver `con_bandera()`
     banderas = con_bandera()
-    for a, r in [p for p in pares if PAD.norm(p[0]) in banderas]:
+    solo_b = {k for k, m in banderas.items() if not m.get('')}
+    for a, r in [p for p in pares if PAD.norm(p[0]) in solo_b]:
         print('   🚩 «%s» no es alias de %s a secas: con bandera, %s'
               % (a, r, ' · '.join('%s = %s' % x for x in sorted(banderas[PAD.norm(a)].items()))))
-    pares = [p for p in pares if PAD.norm(p[0]) not in banderas]
+    pares = [p for p in pares if PAD.norm(p[0]) not in solo_b]
 
     alias = {}
     for a, r in pares:

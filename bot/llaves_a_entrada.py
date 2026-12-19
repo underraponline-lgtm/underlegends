@@ -3302,7 +3302,8 @@ def de_dos_personas(filas, mapa=None, padron=None, anotados=None):
       1 · con UNA bandera, la persona de ese país («dante🇦🇷» es Delux, «Dante 🇲🇽» es Dantemx);
       2 · sin bandera, la que ese evento ya escribió con bandera, si siempre es la misma;
       3 · sin ninguna, la única de las dos cuya cuenta se anotó en ese servidor ese día (#616, DDS, 28/10: se anotó Delux y
-          Dantemx no). Si se anotaron las dos o ninguna, el nombre queda como está y se pregunta: no se elige.
+          Dantemx no). Si se anotaron las dos o ninguna, el nombre queda como está y se pregunta: no se elige. Con `""` en el mapa
+          («nexus»), sin nadie anotado es de ése.
     ⚠️ «Dante🇨🇱» no es ninguno de los dos: queda como está."""
     if mapa is None:
         import construir_akas as AK
@@ -3331,8 +3332,8 @@ def de_dos_personas(filas, mapa=None, padron=None, anotados=None):
             continue
         pad = _datos_bandera()[0] if padron is None else padron
         ese = _anotados_ese_dia(filas[0].get('servidor') or '', str(filas[0].get('fecha') or '')) if anotados is None else anotados
-        quienes = [r for r in mapa[k].values() if (pad.get(clave(r)) or ('', '', ''))[2] in ese]
-        sin[k] = quienes[0] if len(quienes) == 1 else None
+        quienes = {r for r in mapa[k].values() if (pad.get(clave(r)) or ('', '', ''))[2] in ese}
+        sin[k] = next(iter(quienes)) if len(quienes) == 1 else mapa[k].get('') if not quienes else None
 
     def cambia(p):
         k = clave(p)
@@ -7898,6 +7899,9 @@ def _self_check():
     _dd_m, _dd_p = {'dante': {'ar': 'Delux', 'mx': 'Dantemx'}}, {'delux': ('Delux', 'ar', '1'), 'dantemx': ('Dantemx', 'mx', '2')}
     _dd = lambda a, quienes=(): de_dos_personas([{'ronda': 'octavos', 'ladoA': a, 'ladoB': 'X', 'ganador': a, 'notas': ''}],  # noqa: E731
                                                _dd_m, _dd_p, set(quienes))[0]['ladoA']
+    _nx = lambda a, quienes=(): de_dos_personas([{'ronda': 'octavos', 'ladoA': a, 'ladoB': 'X', 'ganador': a, 'notas': ''}],  # noqa: E731
+                                               {'nexus': {'co': 'SONIC_DORADITO', 'pe': 'NXUZ', '': 'NXUZ'}},
+                                               {'sonicdoradito': ('SONIC_DORADITO', 'co', '1'), 'nxuz': ('NXUZ', 'pe', '2')}, set(quienes))[0]['ladoA']
     _dd_616 = de_dos_personas([
         {'ronda': 'semifinales', 'ladoA': 'nc', 'ladoB': 'crizj', 'ganador': 'nc', 'notas': ''},
         {'ronda': 'semifinales', 'ladoA': 'delux', 'ladoB': 'BASTY', 'ganador': 'BASTY', 'notas': ''},
@@ -7942,6 +7946,9 @@ def _self_check():
          'anotados o ninguno queda como está',
          [_dd('dante🇦🇷'), _dd('Dante 🇲🇽'), _dd('dante🇨🇱'), _dd('dante', '1'), _dd('dante', '12'), _dd('dante')]
          == ['Delux', 'Dantemx', 'dante🇨🇱', 'Delux', 'dante', 'dante']),
+        ('«Nexus🇨🇴» es SONIC_DORADITO; «NEXUS» a secas, el que se anotó esa noche, y sin nadie anotado sigue siendo NXUZ (Dlx, 19/12/2026)',
+         [_nx('Nexus🇨🇴'), _nx('NEXUS🇵🇪'), _nx('NEXUS', '1'), _nx('NEXUS', '2'), _nx('NEXUS')]
+         == ['SONIC_DORADITO', 'NXUZ', 'SONIC_DORADITO', 'NXUZ', 'NXUZ']),
         ('la batalla por el 3.º «dante vs criz» entre los dos que perdieron las semis (delux y crizj) no es una tercera semi (#616)',
          [f['ladoB'] for f in _dd_616] == ['crizj', 'BASTY']),
         ('los refuerzos que Dlx dijo quedan como pokémon en las filas de ESA ronda y de ninguna otra (#633)',

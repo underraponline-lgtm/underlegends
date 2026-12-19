@@ -10,7 +10,8 @@ usuarios y a ese nombre, si es que aparece alguna vez… y se asegura si es que 
 la cual dudas, porque a veces hay gente que inscribe a otras personas… Hay que saber muy bien el contexto»*.
 
 QUÉ ENTRA (solo): cada «¿quién es «X»?» abierto que no se contestó, con sus hipótesis (los candidatos del modelo); y cada cuenta
-que se anota sola con un nombre que la llave le cargó a OTRO en los últimos `DIAS` días (`choques()`: así era «dante»).
+que se anota sola con un nombre que la llave le cargó a OTRO en los últimos `DIAS` días (`choques()`: así era «dante»). Y lo que se
+deja a mano en `datos/vigilar.json` (`fijas()`).
 
 QUÉ SE ANOTA (`observar()`), con fuente, fecha y a quién apoya (+) o descarta (−):
     ✍️  una cuenta se anotó sola con ese nombre (+, firme). Si esa noche anotó también a otros, no prueba nada (0)
@@ -266,7 +267,22 @@ def en_la_llamada(M, n, hip, guardado):
                                 + ([' y '.join(no) + ', no'] if si and no else [' y '.join(no) + ': no se vio en la llamada esa noche'] if no else [])))
 
 
-def vigilar(casos, M, filas, antes, ahora, al_choque=True, real_de=None, llamada=None):
+def fijas(M, fijos, filas, antes, ahora):
+    """📌 `{id: ficha}` de lo que se dejó en vigilancia A MANO (`datos/vigilar.json`): una duda de un evento ya cargado, que no está en ✅
+    Decidir. No caduca, no se contesta sola y no toca nada: se ve con su pregunta y con lo que se haya visto del nombre DESPUÉS de ese
+    evento. Se saca borrándola del archivo."""
+    ya, bs, out = (antes or {}).get('casos') or {}, banderas_de(filas), {}
+    for x in fijos or ():
+        i, k = 'fijo:%s:%s' % (x['n'], n_(x['nombre'])), n_(x['nombre'])
+        desde = (ya.get(i) or {}).get('desde') or ahora
+        corte = (M.ventana(x['n'])[1] if str(x['n']) in M.llaves else None) or desde
+        obs = [o for o in observar(M, k, x.get('hip') or (), ahora, bs) if o['t'] > corte]
+        out[i] = {'id': i, 'nombre': x['nombre'], 'desde': desde, 'veces': veces(M, k, corte, ahora), 'estado': 'pregunta', 'hip': x.get('hip') or [],
+                  'que': x['que'], 'falta': x['falta'], 'visto': list(x.get('visto') or ()) + [_sin_cuentas(contado(o)) for o in obs[-3:]][::-1]}
+    return out
+
+
+def vigilar(casos, M, filas, antes, ahora, al_choque=True, real_de=None, llamada=None, fijos=()):
     """`(estado, {id: ficha}, {id: (persona, por qué)})`. `casos`: `[{id, nombre, n, hip}]`, lo que quedó sin contestar; `antes`: el estado
     de la corrida anterior. La ficha es lo que se ve: la pregunta, lo visto, qué falta. Pura con `M`."""
     ya = (antes or {}).get('casos') or {}
@@ -319,6 +335,8 @@ def vigilar(casos, M, filas, antes, ahora, al_choque=True, real_de=None, llamada
                                    % (('la cuenta de ' + c['de']) if c['de'] else 'una cuenta fuera de la Lista', c['veces'], c['es'], c['es'],
                                       ', '.join('#' + x for x in c['n'][-8:]))]
                          + (['⚔️ %s y «%s» estuvieron en la misma ronda (#%s)' % (c['de'], c['k'], sorted(contra)[0])] if contra else [])}
+    for i, f in fijas(M, fijos, filas, antes, ahora).items():
+        fichas[i], est[i] = f, {k: f[k] for k in ('nombre', 'desde', 'veces', 'estado', 'hip', 'falta')}
     return {'casos': est}, fichas, resueltos
 
 
@@ -393,6 +411,11 @@ def _self_check():
     g = {'gente': {'11': {'t': [t0 - 600000]}, '33': {'t': [t0]}}}
     ok(en_la_llamada(M, '1', ['Delux', 'Dantemx'], g) == '🎧 Delux estuvo en la llamada esa noche; Dantemx, no'
        and en_la_llamada(M, '1', ['Delux'], {'gente': {'33': {'t': [t0 + 9 * DIA]}}}) == '', 'quién estuvo en la llamada se muestra; sin foto de esa noche, nada')
+    e4, f4, r4 = vigilar([], mundo([i1, i2], ll), [], {}, t0 + 90 * DIA, al_choque=False,
+                         fijos=[{'n': '1', 'nombre': 'dante', 'hip': ['Dantemx'], 'que': '¿q?', 'falta': 'f', 'visto': ['nota']}])
+    x4 = f4.get('fijo:1:dante') or {}
+    ok(x4.get('que') == '¿q?' and x4['visto'][0] == 'nota' and len(x4['visto']) == 2 and not r4 and e4['casos']['fijo:1:dante']['estado'] == 'pregunta',
+       'lo que se dejó a mano sigue con su pregunta, suma lo que se vio después, no caduca y no se contesta solo')
     ok('123456789012345678' not in _sin_cuentas('la cuenta de cuenta 123456789012345678 se anotó'), 'a la vista, ninguna cuenta con su número')
     print()
     return 1 if mal else 0
