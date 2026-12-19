@@ -46321,7 +46321,7 @@
    "Vilca": 22
   },
   "fecha": "12/11",
-  "firma": "f5714a44953ff088",
+  "firma": "aa419b325c9594fc",
   "msg": "1570602758506151978",
   "nombre": "RANKED 1",
   "num": 627,
@@ -51437,7 +51437,7 @@
    "crakero": 11
   },
   "fecha": "13/11",
-  "firma": "cf47944e3aece4cf",
+  "firma": "a6130bad4496487e",
   "msg": "1572055186955046984",
   "nombre": "RAP SIN GROSERIAS 6",
   "num": 653,
@@ -80286,6 +80286,282 @@
     "Nobucito",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "811": {
+  "antes": {
+   "Ariaxer": [
+    70,
+    87,
+    false
+   ],
+   "Bloody": [
+    30,
+    31,
+    false
+   ],
+   "Crk": [
+    88,
+    111,
+    false
+   ],
+   "DarnBless": [
+    75,
+    94,
+    false
+   ],
+   "Juasmio": [
+    104,
+    137,
+    false
+   ],
+   "Jult": [
+    98,
+    131,
+    false
+   ],
+   "MCO": [
+    5,
+    5,
+    false
+   ],
+   "Neo": [
+    303,
+    65,
+    true
+   ],
+   "Over": [
+    14,
+    14,
+    false
+   ],
+   "Prosu": [
+    63,
+    79,
+    false
+   ],
+   "Sanito": [
+    324,
+    126,
+    true
+   ],
+   "Snow": [
+    8,
+    8,
+    false
+   ],
+   "nueve7": [
+    269,
+    808,
+    false
+   ],
+   "romeo": [
+    93,
+    120,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MCO",
+    "Jult",
+    "MCO"
+   ],
+   [
+    "Neo",
+    "Crk",
+    "Neo"
+   ],
+   [
+    "romeo",
+    "Ariaxer",
+    "romeo"
+   ],
+   [
+    "Over",
+    "DarnBless",
+    "Over"
+   ],
+   [
+    "Prosu",
+    "Erickkarma 🇲🇽",
+    "Prosu"
+   ],
+   [
+    "Prosu",
+    "Bloody",
+    "Prosu"
+   ],
+   [
+    "Sanito",
+    "Lil supadrastro 🇨🇴",
+    "Sanito"
+   ],
+   [
+    "Snow",
+    "Juasmio",
+    "Snow"
+   ],
+   [
+    "Snow",
+    "nueve7",
+    "Snow"
+   ],
+   [
+    "Over",
+    "MCO",
+    "Over"
+   ],
+   [
+    "Prosu",
+    "Neo",
+    "Prosu"
+   ],
+   [
+    "Sanito",
+    "MCO",
+    "Sanito"
+   ],
+   [
+    "Neo",
+    "romeo",
+    "Neo"
+   ],
+   [
+    "Neo",
+    "Snow",
+    "Neo"
+   ],
+   [
+    "Over",
+    "Neo",
+    "Over"
+   ],
+   [
+    "Sanito",
+    "Prosu",
+    "Sanito"
+   ],
+   [
+    "Sanito",
+    "Over",
+    "Sanito"
+   ],
+   [
+    "Prosu",
+    "Neo",
+    "Prosu"
+   ]
+  ],
+  "ev_antes": {
+   "Ariaxer": 24,
+   "Bloody": 39,
+   "Crk": 25,
+   "DarnBless": 39,
+   "Juasmio": 9,
+   "Jult": 19,
+   "MCO": 75,
+   "Neo": 16,
+   "Over": 18,
+   "Prosu": 13,
+   "Sanito": 8,
+   "Snow": 53,
+   "nueve7": 1,
+   "romeo": 10
+  },
+  "fecha": "18/12",
+  "noche": true,
+  "nombre": "HUZZ",
+  "num": 811,
+  "participantes": 18,
+  "sello": {
+   "Sanito": ""
+  },
+  "sv": "FFA",
+  "t": "2026-12-19T06:09:09Z",
+  "tabla": [
+   [
+    "Sanito",
+    "Campeón",
+    10000
+   ],
+   [
+    "Over",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Prosu",
+    "Tercero",
+    6000
+   ],
+   [
+    "Neo",
+    "Cuarto",
+    4750
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    3750
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Snow",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Jult",
+    "Octavos",
+    1250
+   ],
+   [
+    "Crk",
+    "Octavos",
+    1250
+   ],
+   [
+    "Ariaxer",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Erickkarma 🇲🇽",
+    "Octavos",
+    1250
+   ],
+   [
+    "Bloody",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lil supadrastro 🇨🇴",
+    "Octavos",
+    1250
+   ],
+   [
+    "Juasmio",
+    "Octavos",
+    1250
+   ],
+   [
+    "nueve7",
+    "Octavos",
+    1250
    ]
   ],
   "v": 2

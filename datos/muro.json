@@ -90,6 +90,14 @@
 "temporada"
 ]
 },
+"over": {
+"rg": "SS",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "six": {
 "rg": "A",
 "c": [
@@ -113,14 +121,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"over": {
-"rg": "SS",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -527,10 +527,6 @@
 "rg": "C",
 "c": []
 },
-"neo": {
-"rg": "C",
-"c": []
-},
 "kourier": {
 "rg": "",
 "c": [
@@ -550,6 +546,10 @@
 },
 "xclusivo": {
 "rg": "C",
+"c": []
+},
+"neo": {
+"rg": "B",
 "c": []
 },
 "polosport": {
@@ -608,12 +608,21 @@
 "rg": "C",
 "c": []
 },
+"prosu": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "gocho": {
 "rg": "C",
 "c": []
 },
-"prosu": {
-"rg": "B",
+"juasmio": {
+"rg": "",
 "c": [
 "competitivo",
 "pais",
@@ -677,7 +686,7 @@
 ]
 },
 "ariaxer": {
-"rg": "D",
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -821,6 +830,15 @@
 "temporada"
 ]
 },
+"romeo": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "mrkude": {
 "rg": "",
 "c": []
@@ -845,8 +863,8 @@
 "temporada"
 ]
 },
-"benjixo": {
-"rg": "C",
+"crk": {
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -854,8 +872,8 @@
 "temporada"
 ]
 },
-"crk": {
-"rg": "E",
+"benjixo": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -892,6 +910,10 @@
 "rg": "E",
 "c": []
 },
+"sanito": {
+"rg": "",
+"c": []
+},
 "badterne": {
 "rg": "",
 "c": []
@@ -909,15 +931,6 @@
 "rg": "E",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"romeo": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -954,10 +967,6 @@
 },
 "oriuz": {
 "rg": "D",
-"c": []
-},
-"sanito": {
-"rg": "",
 "c": []
 },
 "under": {
@@ -1024,14 +1033,6 @@
 "rg": "E",
 "c": [
 "competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"juasmio": {
-"rg": "",
-"c": [
 "pais",
 "servidor",
 "temporada"
@@ -3035,15 +3036,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-30T02:34:45Z",
-"quien": [
-"Lord Viruzz"
-],
-"rg": "C",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-10-30T03:06:20Z",
@@ -6581,15 +6573,6 @@
 "pts": 64609
 },
 {
-"tipo": "rango",
-"t": "2026-12-19T04:21:04Z",
-"quien": [
-"Ariaxer"
-],
-"rg": "D",
-"primero": false
-},
-{
 "tipo": "tarjeta",
 "t": "2026-12-19T04:21:04Z",
 "quien": [
@@ -6624,6 +6607,23 @@
 ],
 "rk": "temporada",
 "pos": 10
+},
+{
+"tipo": "rango",
+"t": "2026-12-19T06:20:16Z",
+"quien": [
+"Neo"
+],
+"rg": "B",
+"primero": false
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-19T06:20:16Z",
+"quien": [
+"Juasmio"
+],
+"carta": "competitivo"
 }
 ],
 "noche_antes": {
@@ -8915,8 +8915,8 @@
 "tipo": "resnoche",
 "t": "2026-12-19T08:00:00Z",
 "dia": "2026-12-18",
-"eventos": 2,
-"part": 17,
+"eventos": 3,
+"part": 35,
 "campeones": [
 {
 "ev": "(sin titulo)",
@@ -8939,25 +8939,36 @@
 ""
 ]
 ]
+},
+{
+"ev": "HUZZ",
+"sv": "FFA",
+"ll": 811,
+"quien": [
+[
+"Sanito",
+"sanito"
+]
+]
 }
 ],
 "suman": [
 {
+"n": "Sanito",
+"k": "sanito",
+"pts": 10000,
+"ev": 1
+},
+{
+"n": "MCO",
+"k": "mco",
+"pts": 7750,
+"ev": 2
+},
+{
 "n": "Dynoco",
 "k": "dynoco",
 "pts": 7500,
-"ev": 1
-},
-{
-"n": "Joaco🇨🇱",
-"k": "",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Dios",
-"k": "dios",
-"pts": 5000,
 "ev": 1
 }
 ],
@@ -8972,13 +8983,13 @@
 "n": "Perrin",
 "k": "",
 "de": 285,
-"a": 233
+"a": 234
 },
 {
-"n": "Sainos",
-"k": "sainos",
-"de": 360,
-"a": 344
+"n": "Juasmio",
+"k": "juasmio",
+"de": 106,
+"a": 64
 }
 ],
 "sorpresas": [
@@ -9072,7 +9083,7 @@
 "pichulamc": 0,
 "erian": 1,
 "praiseriza": 1,
-"snow": 2,
+"snow": 0,
 "six": 8,
 "verc": 0,
 "vandu": 2,
@@ -9103,7 +9114,7 @@
 "sinlimites": 0,
 "majiztral": 1,
 "criszj": 0,
-"bloody": 1,
+"bloody": 0,
 "tuca": 0,
 "drexx": 0,
 "cronox": 0,
@@ -9141,21 +9152,21 @@
 "jupiter": 0,
 "eidp": 0,
 "gocho": 0,
-"neo": 0,
+"neo": 1,
 "onzass": 0,
 "eclipsito": 0,
 "sosaatr": 0,
 "badterne": 0,
 "vilca": 0,
 "crakero": 0,
-"crk": 2,
+"crk": 0,
 "cinexfilo": 0,
 "kravitz": 1,
 "motera": 1,
 "jj": 0,
 "player": 0,
 "ariaxer": 0,
-"jult": 1,
+"jult": 0,
 "jeixder": 1,
 "jobaking": 0,
 "dios": 1,
@@ -9205,7 +9216,7 @@
 "leyenda": 0,
 "blitz": 3,
 "assuan": 0,
-"prosu": 0,
+"prosu": 1,
 "rt": 0,
 "juasmio": 0,
 "mosquitrap": 0,
@@ -9272,7 +9283,7 @@
 "bootraxx": 1,
 "araya": 0,
 "senticide": 0,
-"over": 1,
+"over": 2,
 "deko": 0,
 "sintext": 0,
 "rodrilp": 3,
@@ -9302,7 +9313,7 @@
 "matmc": 0,
 "thaniel": 1,
 "refran": 0,
-"sanito": 0,
+"sanito": 1,
 "lambroggini": 3,
 "bau": 0,
 "99": 2,

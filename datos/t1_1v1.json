@@ -2153,6 +2153,17 @@
   [808, "18/12", "FRZ", "semifinales", "Sainos", "Juasmio", "Sainos", "Juasmio"],
   [808, "18/12", "FRZ", "semifinales", "Dynoco", "MCO", "Dynoco", "MCO"],
   [808, "18/12", "FRZ", "tercer lugar", "MCO", "Juasmio", "MCO", "Juasmio"],
-  [808, "18/12", "FRZ", "final", "Dynoco", "Sainos", "Dynoco", "Sainos"]
+  [808, "18/12", "FRZ", "final", "Dynoco", "Sainos", "Dynoco", "Sainos"],
+  [811, "18/12", "FFA", "octavos", "MCO", "Jult", "MCO", "Jult", "Revivido: MCO 🇦🇷"],
+  [811, "18/12", "FFA", "octavos", "Neo", "Crk", "Neo", "Crk", "Revivido: Neo 🇦🇷"],
+  [811, "18/12", "FFA", "octavos", "romeo", "Ariaxer", "romeo", "Ariaxer"],
+  [811, "18/12", "FFA", "octavos", "Over", "DarnBless", "Over", "DarnBless"],
+  [811, "18/12", "FFA", "octavos", "Sanito", "Lil supadrastro 🇨🇴", "Sanito", "Lil supadrastro 🇨🇴"],
+  [811, "18/12", "FFA", "cuartos", "Over", "MCO", "Over", "MCO"],
+  [811, "18/12", "FFA", "cuartos", "Prosu", "Neo", "Prosu", "Neo"],
+  [811, "18/12", "FFA", "cuartos", "Sanito", "MCO", "Sanito", "MCO"],
+  [811, "18/12", "FFA", "semifinales", "Over", "Neo", "Over", "Neo"],
+  [811, "18/12", "FFA", "semifinales", "Sanito", "Prosu", "Sanito", "Prosu"],
+  [811, "18/12", "FFA", "final", "Sanito", "Over", "Sanito", "Over"]
  ]
 }
