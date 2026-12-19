@@ -5681,35 +5681,35 @@
      "OCTAVOS",
      [
       [
-       ">  〢Manolo",
+       "〢Manolo",
        "ŤøƘĪØ 〡  <t:1777153200:t>"
       ],
       [
-       ">  〢Tuvieja",
+       "〢Tuvieja",
        "gluee〡   <t:1777154400:t>"
       ],
       [
-       ">  〢Tamalezzy",
+       "〢Tamalezzy",
        "Oshoee〡   <t:1777155600:t>"
       ],
       [
-       ">  〢Sol",
+       "〢Sol",
        "Zack_159654〡  <t:1777156800:t>"
       ],
       [
-       ">  〢eseeka",
+       "〢eseeka",
        "Juancito〡  <t:1777158000:t>"
       ],
       [
-       ">  〢Oh",
+       "〢Oh",
        "céim〡  <t:1777159200:t>"
       ],
       [
-       ">  〢Cholito",
+       "〢Cholito",
        "Mijail〡  <t:1777160400:t>"
       ],
       [
-       ">  〢Alejo Goat",
+       "〢Alejo Goat",
        "Mato〡  <t:1777161600:t>"
       ]
      ]
@@ -5750,11 +5750,11 @@
        "Mato〡  <t:1777164000:t>"
       ],
       [
-       ">  〢eseeka",
+       "〢eseeka",
        "〡  <t:1777165200:t>"
       ],
       [
-       ">  〢Tamalezzy",
+       "〢Tamalezzy",
        "Sol〡  <t:1777166400:t>"
       ]
      ]
@@ -5763,11 +5763,11 @@
      "SEMIFINALES",
      [
       [
-       ">  〢Dayan",
+       "〢Dayan",
        "Tamalezzy〡 + <t:1777341600:t>"
       ],
       [
-       ">  〢eseeka",
+       "〢eseeka",
        "Mato〡  <t:1777342800:t>"
       ]
      ]
@@ -5979,6 +5979,1211 @@
       [
        "SOUL B",
        "MCO"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 UFLUC UFL BATTLES V2 (#684): el campeón es `<:PrimerPuesto:…> Monet`, sin la palabra CAMPEÓN",
+   "texto": "# 🛕《 UFL BATTLES V2 》🛕\n\n-# 🟢 | CUARTOS | 🟢\n[🇺🇾MayeutiK🇺🇾] <:VS:1540778810234900510> [🇦🇷Micronico🇦🇷]\n[🇦🇷Elbesaabuelas🇦🇷] <:VS:1540778810234900510> [🇲🇽Monet🇲🇽]\n\n[🇲🇽CRK🇲🇽] <:VS:1540778810234900510> [🇺🇾Ritmo🇺🇾]\n[🇨🇱Uzi🇨🇱] <:VS:1540778810234900510> [🇨🇴Pipelindo🇨🇴]\n\n-# 🔴 | SEMIFINALES | 🔴\n[🇺🇾MayeutiK🇺🇾] <:VS:1540778810234900510> [🇲🇽Monet🇲🇽]\n\n[🇨🇱Uzi🇨🇱] <:VS:1540778810234900510> [🇨🇴Pipelindo🇨🇴]\n\n-# 🟠 | TERCER PUESTO | 🟠\n[] <:VS:1540778810234900510> []\n\n-# 🟡 | FINAL | 🟡\n[🇲🇽Monet🇲🇽] <:VS:1540778810234900510> [🇨🇴Pipelindo🇨🇴]\n\n## [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-]\n# <:Podio:1540774429615726693> PODIO FINAL <:Podio:1540774429615726693> \n# <:PrimerPuesto:1540774317913280564> Monet\n## 🥈 Pipelindo 🇨🇴 \n### 🥉 MayeutiK 🇺🇾 / Uzi 🇨🇱 \n** ⛩️ Pipelindo **\n\n@here",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "MayeutiK🇺🇾",
+       "Micronico🇦🇷"
+      ],
+      [
+       "Elbesaabuelas🇦🇷",
+       "Monet🇲🇽"
+      ],
+      [
+       "CRK🇲🇽",
+       "Ritmo🇺🇾"
+      ],
+      [
+       "Uzi🇨🇱",
+       "Pipelindo🇨🇴"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "MayeutiK🇺🇾",
+       "Monet🇲🇽"
+      ],
+      [
+       "Uzi🇨🇱",
+       "Pipelindo🇨🇴"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Monet🇲🇽",
+       "Pipelindo🇨🇴"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF WORLD OF FREE (#732): «Ganador PANCHOK 🏆»",
+   "texto": "**CUARTOS DE FINAL**\n\nMarcos vs Teito \nPanchok vs Darbles\nShikamarus vs martines\nTmax turbo vs lrs \n\n**Semifinal**\nMarcos vs panchok\nMartines vs lrs\n\n**Final**\n\nPanchok vs lrs\n\nGanador PANCHOK 🏆",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Marcos",
+       "Teito"
+      ],
+      [
+       "Panchok",
+       "Darbles"
+      ],
+      [
+       "Shikamarus",
+       "martines"
+      ],
+      [
+       "Tmax turbo",
+       "lrs"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Marcos",
+       "panchok"
+      ],
+      [
+       "Martines",
+       "lrs"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Panchok",
+       "lrs"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF WORLD OF FREE (#745): «GANADOR» y abajo «PANCHOOOK»",
+   "texto": "**Cuartos de final**\n\nTeo vs tmax \nPanchok vs magic og\nkaotiko 92 vs joven she long\nDarbles vs under\nOnzas vs lrs \n\n**Semifinal**\n\nPanchok vs teito \nKaotico vs under \nLrs vs under\n\n**Final**\n\nPanchok vs under\n\nGANADOR\nPANCHOOOK",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Teo",
+       "tmax"
+      ],
+      [
+       "Panchok",
+       "magic og"
+      ],
+      [
+       "kaotiko 92",
+       "joven she long"
+      ],
+      [
+       "Darbles",
+       "under"
+      ],
+      [
+       "Onzas",
+       "lrs"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Panchok",
+       "teito"
+      ],
+      [
+       "Kaotico",
+       "under"
+      ],
+      [
+       "Lrs",
+       "under"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Panchok",
+       "under"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF HUEVOVERSE YUPILAND 3 (#801): «Primero: 1200 🏆», «Segundo: lord»",
+   "texto": "**CUARTOS DE FINAL**\n\nKrish vs jazi \n1200 vs mayeutyk \nSiaek vs Sosa\nKris vs lord \n\n\n**SEMIFINAL**\n1200 vs jazi \nSosa vs lord \n\n**FINAL**\n\n1200 vs Lord\n\nPrimero: 1200 🏆\nSegundo: lord",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Krish",
+       "jazi"
+      ],
+      [
+       "1200",
+       "mayeutyk"
+      ],
+      [
+       "Siaek",
+       "Sosa"
+      ],
+      [
+       "Kris",
+       "lord"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "1200",
+       "jazi"
+      ],
+      [
+       "Sosa",
+       "lord"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "1200",
+       "Lord"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 CEU SUPREMACIA 1 (#791): la 👑 que aparece recién en la final, sin podio",
+   "texto": "# SUPREMACIA 1 \n\n1️⃣ Last 🇺🇾 🆚 Geoka 🇦🇷\n2️⃣ Monet 🇨🇳 🆚 K-Oz 🇨🇱\n3️⃣ Liam 🇭🇳 🆚 Fin🏳️‍⚧️ \n4️⃣ Dominic 🇲🇽 🆚Sosa\n\n🔥 SEMIFINALES\n\n5️⃣ Geoka🇦🇷  🆚 Monet🇨🇳 \n6️⃣ Fin🏳️‍⚧️  🆚 Sosa\n\n👑 GRAN FINAL\n\n7️⃣ Geoka🇦🇷 👑  🆚 Fin🏳️‍⚧️",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Last 🇺🇾",
+       "Geoka 🇦🇷"
+      ],
+      [
+       "Monet 🇨🇳",
+       "K-Oz 🇨🇱"
+      ],
+      [
+       "Liam 🇭🇳",
+       "Fin🏳️‍⚧"
+      ],
+      [
+       "Dominic 🇲🇽",
+       "Sosa"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Geoka🇦🇷",
+       "Monet🇨🇳"
+      ],
+      [
+       "Fin🏳️‍⚧",
+       "Sosa"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Geoka🇦🇷 👑",
+       "Fin🏳️‍⚧"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 DDF 19 CUP DISCORD (#789): `[SF1] KUNI [1] 🆚 WALKER [2] ➔ Ganador: WALKER` y `➔ 🏆 CAMPEÓN: WALKER`",
+   "texto": "🏆 19 CUP DISCORD🏆\n\n🔥 CUARTOS DE FINAL\n[1] JULIX  🆚 KUNI  ➔ Ganador: KUNI\n[2] DOMINICK  🆚  NUMBER 🆚 WALKER   ➔ WALKER (EN REPLICA VS DOMINICK)\n[3] CARLOS  🆚  LEONAR-T  ➔ Ganador: CARLOS \n[4] CHOP 🆚  DOMINICK➔ Ganador: CHOP\n\n⚡ SEMIFINALES\n[SF1] KUNI [1]  🆚  WALKER [2]  ➔ Ganador: WALKER\n[SF2] CARLOS [3]  🆚  CHOP [4]  ➔ Ganador: CARLOS\n\n👑 GRAN FINAL\nWALKER [SF1]  🆚  CARLOS [SF2]  ➔ 🏆 CAMPEÓN: WALKER\n@everyone",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "JULIX",
+       "KUNI"
+      ],
+      [
+       "DOMINICK",
+       "NUMBER",
+       "WALKER"
+      ],
+      [
+       "CARLOS",
+       "LEONAR-T"
+      ],
+      [
+       "CHOP",
+       "DOMINICK"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "KUNI",
+       "WALKER"
+      ],
+      [
+       "CARLOS",
+       "CHOP"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "WALKER",
+       "CARLOS"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 FVS DEM (#758): `•••CUARTOS•••<:VS:…>` es el título, no un lado",
+   "texto": "# FVS DEM <:emoji_47:1471588596183072941> <:VS:1396161860818174082> \n\n━━━━━━━━━━━━━━━━━\n\n\n\n# •••𝐂𝐔𝐀𝐑𝐓𝐎𝐒•••<:VS:1396161860818174082> \n**\n[Force] <:vs:1310348233545093140>  [Agustin51]\n[Saiko] <:vs:1310348233545093140>  [Benja mvp]\n[Makma] <:vs:1310348233545093140>  [Dios]\n[Blaax] <:vs:1310348233545093140>  [Thaniel]\n\n**\n\n# •••𝐒𝐄𝐌𝐈𝐅𝐈𝐍𝐀𝐋𝐄𝐒 :•••\n**\n[Force] <:vs:1310348233545093140>  [Saiko]\n\n[ Makma ] <:vs:1310348233545093140>  [Thaniel]\n\n**\n\n# ••• <:CORONA:1455774802739728580> FINAL <:CORONA:1455774802739728580> •••\n[ FORCE ] <:vs:1310348233545093140>  [ MAKMA ]\n**\n\n# 🏆\n**🥈\n🥉\n@everyone",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Force",
+       "Agustin51"
+      ],
+      [
+       "Saiko",
+       "Benja mvp"
+      ],
+      [
+       "Makma",
+       "Dios"
+      ],
+      [
+       "Blaax",
+       "Thaniel"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Force",
+       "Saiko"
+      ],
+      [
+       "Makma",
+       "Thaniel"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "FORCE",
+       "MAKMA"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 UFLUC SUPRANACIONAL PERÚ (#754): FINAL DE BRONCE es el tercer puesto, no otra final",
+   "texto": "# ════════════\n# ꧁⎝ 𓆩༺ UWC SUPRANACIONAL | PERÚ T1 🇵🇪 ༻𓆪 ⎠꧂\n# ════════════\n\n# ════════════\n\n### <:WorldChallenge:1540889443165151323>  ——— [ 𝐂𝐔𝐀𝐑𝐓𝐎𝐒 ] ——— <:WorldChallenge:1540889443165151323>  \n-# “𝐄𝐏 1: BAÑO DE SANGRE 🩸 ”\n\n[Mayeutik 🇺🇾] 🆚 [Makma 🇻🇪]\n[Motera 🇪🇦] 🆚 [Dominick 🇵🇪]\n[Mathias 🇻🇪] 🆚 [MC Glock 🇲🇽]\n[Cinexfilo 🇻🇪] 🆚 [Leyenda 🇦🇷]\n\n# ════════════\n\n### <:WorldChallenge:1540889443165151323> ——— [ 𝐒𝐄𝐌𝐈𝐅𝐈𝐍𝐀𝐋𝐄𝐒 ] ——— <:WorldChallenge:1540889443165151323> \n-# “𝐄𝐏 2: ᴛᴏᴅᴏ ᴏ ɴᴀᴅᴀ 🪽”\n\n[Makma 🇻🇪] 🆚 [Motera 🇪🇦]\n[Mathias 🇻🇪] 🆚 [Cinexfilo 🇻🇪]\n\n# ════════════\n\n## <:WorldChallenge:1540889443165151323>  ——— [ 𝐅𝐈𝐍𝐀𝐋 𝐃𝐄 𝐁𝐑𝐎𝐍𝐂𝐄 ] ——— <:WorldChallenge:1540889443165151323>  \n-# “𝐄𝐏 3: ʀᴇᴅᴇɴᴄɪᴏɴ 🥉”\n\n[Makma 🇻🇪] 🆚 [Cinexfilo 🇻🇪]\n\n# ════════════\n\n# <:WorldChallenge:1540889443165151323> ——— [ 𝐅𝐈𝐍𝐀𝐋 ] ——— <:WorldChallenge:1540889443165151323> \n-# “𝐄𝐏 𝐅𝐈𝐍𝐀𝐋: ᴄᴏʀᴏɴᴀᴄɪᴏɴ 🏆”\n\n### [Motera 🇪🇦] 🆚 [Mathias 🇻🇪]\n\n# ════════════\n\n# 🥇 Motera 🇪🇦 \n## 🥈 Mathias 🇻🇪 \n### 🥉 Makma 🇻🇪",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Mayeutik 🇺🇾",
+       "Makma 🇻🇪"
+      ],
+      [
+       "Motera 🇪🇦",
+       "Dominick 🇵🇪"
+      ],
+      [
+       "Mathias 🇻🇪",
+       "MC Glock 🇲🇽"
+      ],
+      [
+       "Cinexfilo 🇻🇪",
+       "Leyenda 🇦🇷"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Makma 🇻🇪",
+       "Motera 🇪🇦"
+      ],
+      [
+       "Mathias 🇻🇪",
+       "Cinexfilo 🇻🇪"
+      ]
+     ]
+    ],
+    [
+     "TERCER LUGAR",
+     [
+      [
+       "Makma 🇻🇪",
+       "Cinexfilo 🇻🇪"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Motera 🇪🇦",
+       "Mathias 🇻🇪"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 FFA DISCORD TIENE LETRA III (#736): dos batallas en un renglón, `[Jaber] 🆚 [soul] [shikamaru] 🆚 [snow]`",
+   "texto": "┌ 🎙️ | DISCORD TIENE LETRA BORN AGAIN III | 🎯 ┐\n\n[•OCTAVOS DE FINAL•]\n[Jaber 🇪🇸] 🆚   [soul 🇲🇽]                                                                                                                                                                                                                                                        [shikamaru 🇨🇱] 🆚 [snow 🇨🇴]\n[OG 🇻🇪] 🆚 [chente 🇨🇴]\n[gus 🇺🇾] 🆚 [PAPA DE TOALLIN 🇨🇱 ]\n[] 🆚 [Infected 🇨🇴]\n[KONAN 🇦🇷] 🆚 [VALEN 🇦🇷]\n[mr still ballin  🇦🇷] 🆚 [vandu 🇨🇦] \n[] 🆚 [ Mito 🇦🇷]\n[Paria 🇦🇷] 🆚 [DOMINICK 🇨🇦]\n\n♦┈┈┈┈┈┈┈┈┈[ 🎯 ]┈┈┈┈┈┈┈┈┈♦\n\n[•CUARTOS DE FINAL•]\n[JABER ] 🆚 [OG ]\n[Keozz ] 🆚 [VALEN ]\n[MR STILL ] 🆚 [PARIA ]\n[PROVENZA] 🆚 [NAHUEL]\n\n♦┈┈┈┈┈┈┈┈┈[ 🥊 ]┈┈┈┈┈┈┈┈┈♦\n\n[•SEMI - FINAL•]\n[Keozz ] 🆚 [NAHUEL ]\n[OG ] 🆚 [Mr still ]\n\n♦┈┈┈┈┈┈┈┈┈[ 💎 ]┈┈┈┈┈┈┈┈┈♦\n\n[• FINAL •]\n[OG ] 🆚 [KEOZZ]\n\n♦┈┈┈┈┈┈┈┈┈[ ⭐ ]┈┈┈┈┈┈┈┈┈♦\n\n🥇 CAMPEÓN: KEOZZ\n🥈 SUB-CAMPEÓN: OG\n🥉 TERCER LUGAR: MR STILL Y NAHUEL\n🎤 ORGANIZADOR: <@1>",
+   "rondas": [
+    [
+     "OCTAVOS",
+     [
+      [
+       "Jaber 🇪🇸",
+       "soul 🇲🇽"
+      ],
+      [
+       "shikamaru 🇨🇱",
+       "snow 🇨🇴"
+      ],
+      [
+       "OG 🇻🇪",
+       "chente 🇨🇴"
+      ],
+      [
+       "gus 🇺🇾",
+       "PAPA DE TOALLIN 🇨🇱"
+      ],
+      [
+       "Infected 🇨🇴"
+      ],
+      [
+       "KONAN 🇦🇷",
+       "VALEN 🇦🇷"
+      ],
+      [
+       "mr still ballin  🇦🇷",
+       "vandu 🇨🇦"
+      ],
+      [
+       "Mito 🇦🇷"
+      ],
+      [
+       "Paria 🇦🇷",
+       "DOMINICK 🇨🇦"
+      ]
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      [
+       "JABER",
+       "OG"
+      ],
+      [
+       "Keozz",
+       "VALEN"
+      ],
+      [
+       "MR STILL",
+       "PARIA"
+      ],
+      [
+       "PROVENZA",
+       "NAHUEL"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Keozz",
+       "NAHUEL"
+      ],
+      [
+       "OG",
+       "Mr still"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "OG",
+       "KEOZZ"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF WORLD OF FREE TOURNAMENT (#712): `[Masino] 🆚 [Gus] = Masino`, y Gus vuelve en cuartos",
+   "texto": "𓆩⚡𓆪 **WORLD OF FREE — TOURNAMENT** 𓆩⚡𓆪\n\n**[RONDA INICIAL]**\n\n➡️ [Mathias] 🆚 [CrisZJ] = CrisZJ\n\n➡️ [Masino] 🆚 [Gus] = Masino\n\n➡️ [TMAX] 🆚 [Mayeuti] = Mayeuti\n\n➡️ [Player] 🆚 [McK] : Player por default\n\n➡️ [Skalaboy] 🆚 [Cajita]\n\n➡️ [Mats] — . [Shadow]\n\n━━━━━━━━━━━━━━━━━━\n\n**[CUARTOS DE FINAL]**\n\n➡️ [CrisZJ] 🆚[ Massino ]\n\n➡️ [Mayeuti] 🆚 [Player]\n\n➡️ [Cajita] 🆚 [Mats]\n\n➡️ [TMAX] 🆚 [ Gus ]\n\n**[SEMIFINALES]**\n\n➡️ [masino] 🆚 [ martinez ]\n\n➡️ [mats] 🆚[ tmax]\n\n**[LA FINAL]**\n\n➡️ [masino] 🆚 [mats ]\n\n🥇 **CAMPEÓN:** <@1>  __________________\n\n🥈 **SUBCAMPEÓN:** _________________ <@2> \n\n𓆩⚡𓆪 **WORLD OF FREE** 𓆩⚡𓆪\n\n@everyone",
+   "rondas": [
+    [
+     "OCTAVOS",
+     [
+      [
+       "Mathias",
+       "CrisZJ"
+      ],
+      [
+       "Masino",
+       "Gus"
+      ],
+      [
+       "TMAX",
+       "Mayeuti"
+      ],
+      [
+       "Player",
+       "McK"
+      ],
+      [
+       "Skalaboy",
+       "Cajita"
+      ],
+      [
+       "Mats",
+       "Shadow"
+      ]
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      [
+       "CrisZJ",
+       "Massino"
+      ],
+      [
+       "Mayeuti",
+       "Player"
+      ],
+      [
+       "Cajita",
+       "Mats"
+      ],
+      [
+       "TMAX",
+       "Gus"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "masino",
+       "martinez"
+      ],
+      [
+       "mats",
+       "tmax"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "masino",
+       "mats"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF TORNEO (#713): el 🏆 adentro del marco del que ganó, `[Fin🏆] 🆚 [SHIKAMARU]`",
+   "texto": "🏆 TORNEO\n\n[OCTAVOS DE FINAL]\n\n➡️ [Marcos] 🆚 [1200🏆] (Marcos)\n➡️ [Fin🏆] 🆚 [SHIKAMARU] (SHIKAMARU)\n➡️ [Okam] 🆚 [Tmax :trophy:](Okam)\n➡️ [K-oz] 🆚 [Ziarki 🏆] (K-Oz)\n➡️ [Darnbless] 🆚 [Panchok 🏆] (Darnbless)\n➡️ [Onzas 🏆] 🆚 [Doom] (Doom)\n\nREVIVIDOS:\n\n➡️ [Marcos 🏆] 🆚 [Shikamaru] 🆚 [Okam]\n➡️ [MFDOOM 🏆] 🆚 [Darnbless] 🆚 [K-Oz]\n\n[CUARTOS DE FINAL]\n\n➡️ [1200] 🆚 [AfinnPapa 🏆]\n➡️ [Tmax] 🆚 [Kaotico 🏆]\n➡️ [Panchok 🏆] 🆚 [onzas]\n➡️ [DOOM] 🆚 [Marcos 🏆]\n\n[SEMIFINAL]\n\n➡️ [AfinnPapa 🏆] 🆚 [Kaotico]\n➡️ [Panchok 🏆] 🆚 [Marcos ]\n\n[FINAL]\n\n➡️ [AfinnPapa] 🆚 [Panchok 🏆]\n\n🥇 CAMPEÓN:Panchok🏆🏆\n🥈 SUBCAMPEÓN:Afinpapa",
+   "rondas": [
+    [
+     "OCTAVOS",
+     [
+      [
+       "Marcos",
+       "1200"
+      ],
+      [
+       "Fin",
+       "SHIKAMARU"
+      ],
+      [
+       "Okam",
+       "Tmax"
+      ],
+      [
+       "K-oz",
+       "Ziarki"
+      ],
+      [
+       "Darnbless",
+       "Panchok"
+      ],
+      [
+       "Onzas",
+       "Doom"
+      ],
+      [
+       "Marcos",
+       "Shikamaru",
+       "Okam"
+      ],
+      [
+       "MFDOOM",
+       "Darnbless",
+       "K-Oz"
+      ]
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      [
+       "1200",
+       "AfinnPapa"
+      ],
+      [
+       "Tmax",
+       "Kaotico"
+      ],
+      [
+       "Panchok",
+       "onzas"
+      ],
+      [
+       "DOOM",
+       "Marcos"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "AfinnPapa",
+       "Kaotico"
+      ],
+      [
+       "Panchok",
+       "Marcos"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "AfinnPapa",
+       "Panchok"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 UFLUC REGIONAL LA HABANA (#804): las batallas escritas como cita, `> Force 🇲🇽 VS …`",
+   "texto": "# REGIONAL LA HABANA <:WorldChallenge:1540889443165151323> <:Separador3:1540776104292253717> CARIMEX T2 🇲🇽 🇵🇷 \n\n# ════════════\n\n**CUARTOS DE FINAL** \n> Monet 🇲🇽 <:VS:1540778810234900510> Adriagner 🇳🇮 \n> Force 🇲🇽 <:VS:1540778810234900510> Garzxi 🇲🇽 \n> Shaggy 🇵🇷 <:VS:1540778810234900510> Subzero 🇳🇮 \n> Alberion 🇲🇽 <:VS:1540778810234900510> Leonar-T 🇲🇽 \n\n**SEMIFINALES**\n> Monet 🇲🇽 <:VS:1540778810234900510> Force 🇲🇽 \n> Shaggy 🇵🇷 <:VS:1540778810234900510> Alberion 🇲🇽 \n\n**TERCER PUESTO**\n> Monet 🇲🇽 <:VS:1540778810234900510> Alberion 🇲🇽 \n\n**FINAL**\n> Force 🇲🇽 <:VS:1540778810234900510> Shaggy 🇵🇷 \n\n# ════════════\n\n# 🏆 FORCE 🇲🇽 \n## 🥈 SHAGGY 🇵🇷 \n### 🥉 MONET 🇲🇽",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Monet 🇲🇽",
+       "Adriagner 🇳🇮"
+      ],
+      [
+       "Force 🇲🇽",
+       "Garzxi 🇲🇽"
+      ],
+      [
+       "Shaggy 🇵🇷",
+       "Subzero 🇳🇮"
+      ],
+      [
+       "Alberion 🇲🇽",
+       "Leonar-T 🇲🇽"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Monet 🇲🇽",
+       "Force 🇲🇽"
+      ],
+      [
+       "Shaggy 🇵🇷",
+       "Alberion 🇲🇽"
+      ]
+     ]
+    ],
+    [
+     "TERCER LUGAR",
+     [
+      [
+       "Monet 🇲🇽",
+       "Alberion 🇲🇽"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Force 🇲🇽",
+       "Shaggy 🇵🇷"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 CH CELEBRITY DEATH MATCH VII (#784): `[LIZENINN 🇦🇷 JEIXDER 🇦🇷 Y DREXX🇵🇪]`, la «Y» del último",
+   "texto": "# <:LogoCH:1226696424960426055><a:fuegopa:1226697211715256320> CELEBRITY DEATH MATCH (Vol. VII) <a:fuegopa:1226697211715256320><:LogoCH:1226696424960426055>\n*(RANKED)*<:logocypherhood:1258928534743683176> \n\n **__[<a:PartyKirby:819352721085431859> OCTAVOS DE FINAL<a:PartyKirby:819352721085431859> ]__**\n\n<a:flecha44:1236785689098588201> [ CINEXFILO 🇻🇪  JULDA 🇨🇴  DIOS 🇲🇽] <a:vsgif:1229698411272343582> [EBER 🇲🇽 ]   \n<a:flecha44:1236785689098588201> [DIRE 2 🇨🇱] <a:vsgif:1229698411272343582> [KAIZ 2 🇦🇷  ]  <a:vsgif:1229698411272343582> [ MANEL 2 🇪🇸 ]\n<a:flecha44:1236785689098588201> [YOR  🇪🇸 ] <a:vsgif:1229698411272343582> [JOSE 🇪🇦   ]   \n<a:flecha44:1236785689098588201> [KALED 🇦🇷  OG 🇻🇪  PLINK 🇦🇷 ] <a:vsgif:1229698411272343582> [CESAR  🇪🇸  ORIGI 🇦🇷 ]     \n<a:flecha44:1236785689098588201> [DIRE 🇨🇱 ] <a:vsgif:1229698411272343582> [LIZENINN 🇦🇷  JEIXDER 🇦🇷 Y DREXX🇵🇪 ]     \n<a:flecha44:1236785689098588201> [JORDYN 🇪🇨 ] <a:vsgif:1229698411272343582> [NC🇦🇷 AZILLMOYTA 🇨🇴 KAMINANT 🇦🇷  ] \n<a:flecha44:1236785689098588201> [DYNOCO 🇦🇷 HAT 🇦🇷 ] <a:vsgif:1229698411272343582> [NUMBER <a:URUGUAY:1340257614579367986>  ]  <a:vsgif:1229698411272343582> [ MANEL 🇪🇸  THO 🇮🇸]  \n<a:flecha44:1236785689098588201> [MAKMA 🇻🇪 ] <a:vsgif:1229698411272343582> [KAIZ 🇦🇷  ]     \n\n### **__[<a:aliensote:1306633609033285762> CUARTOS DE FINAL<a:aliensote:1306633609033285762> ]__**\n\n<a:flecha44:1236785689098588201> [EBER 🇲🇽 ] <a:vsgif:1229698411272343582> [NC🇦🇷 AZILLMOYTA 🇨🇴 KAMINANT 🇦🇷 ] \n<a:flecha44:1236785689098588201> [KALED 🇦🇷  OG 🇻🇪  PLINK 🇦🇷  ] <a:vsgif:1229698411272343582> [DYNOCO 🇦🇷 HAT 🇦🇷 ] \n<a:flecha44:1236785689098588201> [YOR  🇪🇸 ] <a:vsgif:1229698411272343582> [MAKMA 🇻🇪 ] \n<a:flecha44:1236785689098588201> [LIZENINN 🇦🇷  JEIXDER 🇦🇷 Y DREXX🇵🇪 ] <a:vsgif:1229698411272343582> [MANEL 2 🇪🇸 ] \n\n### **__[<a:dancing:1215579783253991445> SEMIFINAL<a:dancing:1215579783253991445> ]__**\n\n<a:flecha44:1236785689098588201>[NC🇦🇷 AZILLMOYTA 🇨🇴 KAMINANT 🇦🇷 ] <a:vsgif:1229698411272343582> [MAKMA 🇻🇪 ] \n<a:flecha44:1236785689098588201>[KALED 🇦🇷  OG 🇻🇪  PLINK 🇦🇷  ] <a:vsgif:1229698411272343582> [LIZENINN 🇦🇷  JEIXDER 🇦🇷 Y DREXX🇵🇪 ] \n\n### ** [<a:Mundoamrillo:1230771261202763807> LA FINAL<a:Mundoamrillo:1230771261202763807> ] **\n\n<a:flecha44:1236785689098588201> [MAKMA 🇻🇪 ] <a:vsgif:1229698411272343582> [KALED 🇦🇷  OG 🇻🇪  PLINK 🇦🇷 ] \n\n\n<a:1erLugar:1230786304044699759>`CAMPEÓN`:** MAKMA** 🇻🇪 \n<a:2dolugar:1230786360202362902>`SUBCAMPEÓN`:**KALED** 🇦🇷  **OG** 🇻🇪  **PLINK** 🇦🇷",
+   "rondas": [
+    [
+     "OCTAVOS",
+     [
+      [
+       "CINEXFILO 🇻🇪 + JULDA 🇨🇴 + DIOS 🇲🇽",
+       "EBER 🇲🇽"
+      ],
+      [
+       "DIRE 2 🇨🇱",
+       "KAIZ 2 🇦🇷",
+       "MANEL 2 🇪🇸"
+      ],
+      [
+       "YOR  🇪🇸",
+       "JOSE 🇪🇦"
+      ],
+      [
+       "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+       "CESAR  🇪🇸 + ORIGI 🇦🇷"
+      ],
+      [
+       "DIRE 🇨🇱",
+       "LIZENINN 🇦🇷 + JEIXDER 🇦🇷 + DREXX🇵🇪"
+      ],
+      [
+       "JORDYN 🇪🇨",
+       "NC🇦🇷 + AZILLMOYTA 🇨🇴 + KAMINANT 🇦🇷"
+      ],
+      [
+       "DYNOCO 🇦🇷 + HAT 🇦🇷",
+       "NUMBER 🇺🇾",
+       "MANEL 🇪🇸 + THO 🇮🇸"
+      ],
+      [
+       "MAKMA 🇻🇪",
+       "KAIZ 🇦🇷"
+      ]
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      [
+       "EBER 🇲🇽",
+       "NC🇦🇷 + AZILLMOYTA 🇨🇴 + KAMINANT 🇦🇷"
+      ],
+      [
+       "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+       "DYNOCO 🇦🇷 + HAT 🇦🇷"
+      ],
+      [
+       "YOR  🇪🇸",
+       "MAKMA 🇻🇪"
+      ],
+      [
+       "LIZENINN 🇦🇷 + JEIXDER 🇦🇷 + DREXX🇵🇪",
+       "MANEL 2 🇪🇸"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "NC🇦🇷 + AZILLMOYTA 🇨🇴 + KAMINANT 🇦🇷",
+       "MAKMA 🇻🇪"
+      ],
+      [
+       "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+       "LIZENINN 🇦🇷 + JEIXDER 🇦🇷 + DREXX🇵🇪"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "MAKMA 🇻🇪",
+       "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 DW VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS (#670): el CAMPEON del título no es el de abajo, y `Usagi 🇨🇴 ( Mau Kc 🇨🇴 + Gutan 🇲🇽 )` es Usagi con sus refuerzos",
+   "texto": "╭─────────────────────────╮\n│ ``💎`` VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS``🧾`` │\n╰─────────────────────────╯\n━━━━━━━━━━━━━━\n\n``🏆`` FILTROS  ``🏆``\n\n🔸 『   Mau Kc 🇨🇴     』 🆚 『   Arez 🇪🇨    』 🆚 『   Gutan 🇲🇽    』\n🔸 『   Bloody 🇨🇴    』 🆚 『   Usagi 🇨🇴    』 🆚 『   Zignos 🇩🇴    』\n🔸 『    Volk 🇲🇽   』 🆚 『   Aldre 🇦🇷    』 🆚 『   Sol 🇵🇪    』\n🔸 『   Saito 🇨🇴     』 🆚『   CJ 🇻🇪    』 🆚 『   Denik 🇵🇪    』 \n\n━━━━━━━━━━━━━━\n\n``👑`` CUARTOS  ``👑``\n\n💠 『   Sol 🇵🇪    』 🆚 『   Zignos 🇩🇴    』\n💠 『   Mau Kc 🇨🇴    』 🆚 『   Volk 🇲🇽    』\n💠 『  Usagi 🇨🇴   』 🆚 『   Denik 🇵🇪    』\n💠 『   Cj 🇻🇪    』 🆚 『  Gutan 🇲🇽    』\n━━━━━━━━━━━━━━\n\n``👑`` SEMIFINALES ``👑``\n\n💠 『   Zignos 🇩🇴    』 🆚 『   Usagi 🇨🇴    』\n💠 『   Volk 🇲🇽    』 🆚 『   CJ 🇻🇪    』\n━━━━━━━━━━━━━━\n\n``💀`` FINAL ``💀``\n\n🔥 『   Usagi 🇨🇴 💀   ( Mau Kc 🇨🇴💀  + Gutan 🇲🇽 💀 ) 』 🆚 『   CJ 🇻🇪  ( Bloody 🇨🇴 💀 + Volk 🇲🇽 💀 )  』\n\n━━━━━━━━━━━━━━\n\n``🏆`` CAMPEÓN DEL TORNEO ``🏆``\n\n# ``👑``  『         CJ 🇻🇪            』#\n\n\n``🥈``• USAGI 🇨🇴 \n``🥉``• VOLK 🇲🇽 \nMVP • VOLK 🇲🇽\n\n``💎🔥💎🔥💎🔥💎🔥💎``",
+   "rondas": [
+    [
+     "FILTROS",
+     [
+      [
+       "Mau Kc 🇨🇴",
+       "Arez 🇪🇨",
+       "Gutan 🇲🇽"
+      ],
+      [
+       "Bloody 🇨🇴",
+       "Usagi 🇨🇴",
+       "Zignos 🇩🇴"
+      ],
+      [
+       "Volk 🇲🇽",
+       "Aldre 🇦🇷",
+       "Sol 🇵🇪"
+      ],
+      [
+       "Saito 🇨🇴",
+       "CJ 🇻🇪",
+       "Denik 🇵🇪"
+      ]
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      [
+       "Sol 🇵🇪",
+       "Zignos 🇩🇴"
+      ],
+      [
+       "Mau Kc 🇨🇴",
+       "Volk 🇲🇽"
+      ],
+      [
+       "Usagi 🇨🇴",
+       "Denik 🇵🇪"
+      ],
+      [
+       "Cj 🇻🇪",
+       "Gutan 🇲🇽"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Zignos 🇩🇴",
+       "Usagi 🇨🇴"
+      ],
+      [
+       "Volk 🇲🇽",
+       "CJ 🇻🇪"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Usagi 🇨🇴 💀",
+       "CJ 🇻🇪"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 FFA MUSSITO (#743): `SEMI- FINALS`, que en vivo se sumaba a los cuartos",
+   "texto": "**__ ↱🔌| \nMUSSITO | 🎙️ ↲__**\n\n\n<@&1512197828984836116> \n\n✗ ❯────────｢<:FFA:1514509117459533954>｣────────❮ ✗ \n\n➖ ** `CUARTOS` **\n\n▪️   [thaniel] <:VS:1514516294538629230> [luz] <:VS:1514516294538629230> [xplicit] \n▪️   [playazo] <:VS:1514516294538629230> [agus] <:VS:1514516294538629230> [mco] \n▪️   [cáliz] <:VS:1514516294538629230> [six] <:VS:1514516294538629230> [darnbless] \n▪️   [compare] <:VS:1514516294538629230> [kaizz] <:VS:1514516294538629230> [mcnadie] \n\n✗ ❯────────｢<:FFA:1514509117459533954>｣────────❮ ✗ \n\n➖** `SEMI- FINALS` **\n\n▪️   [luz🇨🇱 ] <:VS:1514516294538629230> [Six🇦🇷]\n▪️   [mcnadie🇦🇷] <:VS:1514516294538629230> [agus🇦🇷]\n\n✗ ❯────────｢<:FFA:1514883571909791814> ｣────────❮ ✗ \n\n➖** `FINAL` **\n\n▪️   [six🇦🇷] <:VS:1514516294538629230> [agus🇦🇷]\n\n\n<@&1512197828984836116> \n\n\n🥇 CAMPEÓN: agus",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "thaniel",
+       "luz",
+       "xplicit"
+      ],
+      [
+       "playazo",
+       "agus",
+       "mco"
+      ],
+      [
+       "cáliz",
+       "six",
+       "darnbless"
+      ],
+      [
+       "compare",
+       "kaizz",
+       "mcnadie"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "luz🇨🇱",
+       "Six🇦🇷"
+      ],
+      [
+       "mcnadie🇦🇷",
+       "agus🇦🇷"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "six🇦🇷",
+       "agus🇦🇷"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 UFLUC Matito Under (#777): un carácter invisible adentro del marco",
+   "texto": "# 🛕《 Matito Under》🛕\n\n\n\n-# 🟢 | CUARTOS | 🟢\n[﻿ Thaniel 🇻🇪 ] <:VS:1540778810234900510> [Leiter 🇧🇴 ]\n[﻿ Vilca 🇵🇪 ] <:VS:1540778810234900510> [Cinefilo 🇻🇪 ]\n[﻿ DIos 🇲🇽 ] <:VS:1540778810234900510> [Tokio 🇦🇷 ]\n[﻿ DARBLEES 🇨🇴 ] <:VS:1540778810234900510> [Makmah 🇻🇪 ]\n\n-# 🔴 | SEMIFINALES | 🔴\n[﻿ Leiter 🇧🇴] <:VS:1540778810234900510> [VIlca 🇵🇪 ]\n\n[﻿ Tokio 🇦🇷 ] <:VS:1540778810234900510> [Makmah 🇻🇪 ]\n-# 🟠 | TERCER PUESTO | 🟠\n[Makmah 🇻🇪  ] <:VS:1540778810234900510> [vilca 🇵🇪 ]\n\n-# 🟡 | FINAL | 🟡\n[﻿Leiter 🇧🇴  ] <:VS:1540778810234900510> [Tokio 🇦🇷 ]\n\n\n## [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-]\n# <:Podio:1540774429615726693> PODIO FINAL <:Podio:1540774429615726693> \n# <:PrimerPuesto:1540774317913280564> Campeón: Leiter  🇧🇴 \n## 🥈 Subcampeón:   Tokio 🇦🇷 \n### 🥉 Tercer Puesto:  Makmah 🇻🇪 \n** ⛩️ MVP :  Vilca 🇵🇪  **\n@here",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Thaniel 🇻🇪",
+       "Leiter 🇧🇴"
+      ],
+      [
+       "Vilca 🇵🇪",
+       "Cinefilo 🇻🇪"
+      ],
+      [
+       "DIos 🇲🇽",
+       "Tokio 🇦🇷"
+      ],
+      [
+       "DARBLEES 🇨🇴",
+       "Makmah 🇻🇪"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Leiter 🇧🇴",
+       "VIlca 🇵🇪"
+      ],
+      [
+       "Tokio 🇦🇷",
+       "Makmah 🇻🇪"
+      ]
+     ]
+    ],
+    [
+     "TERCER LUGAR",
+     [
+      [
+       "Makmah 🇻🇪",
+       "vilca 🇵🇪"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Leiter 🇧🇴",
+       "Tokio 🇦🇷"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 LKR (#797): la final termina en `➡️ [MAKMA🇻🇪]`",
+   "texto": "🔥 CUARTOS DE FINAL\n * [MAKMA🇻🇪 ] vs [ ONZAS🇻🇪] \n * [ ISMEL🇻🇪] vs [ LVEL🇻🇪] \n * [DOMINICK🇵🇪 ] vs [DRAKM🇳🇮 ] \n * [ LIL ÑAÑO🇪🇨] vs [ ADRIAGNER🇳🇮] \n\n⚡ SEMIFINALES\n * [MAKMA🇻🇪] vs [ISMEL🇻🇪] \n * [DOMINICK🇵🇪] vs [ADRIAGNER🇳🇮] \n\n🥉 TERCER LUGAR\n * [ISMEL🇻🇪] vs [DOMINICK🇵🇪]\n\n🏆 FINAL\n * [MAKMA🇻🇪] vs [ADRIAGNER🇳🇮] ➡️ [MAKMA🇻🇪]\n@everyone",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "MAKMA🇻🇪",
+       "ONZAS🇻🇪"
+      ],
+      [
+       "ISMEL🇻🇪",
+       "LVEL🇻🇪"
+      ],
+      [
+       "DOMINICK🇵🇪",
+       "DRAKM🇳🇮"
+      ],
+      [
+       "LIL ÑAÑO🇪🇨",
+       "ADRIAGNER🇳🇮"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "MAKMA🇻🇪",
+       "ISMEL🇻🇪"
+      ],
+      [
+       "DOMINICK🇵🇪",
+       "ADRIAGNER🇳🇮"
+      ]
+     ]
+    ],
+    [
+     "TERCER LUGAR",
+     [
+      [
+       "ISMEL🇻🇪",
+       "DOMINICK🇵🇪"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "MAKMA🇻🇪",
+       "ADRIAGNER🇳🇮"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 DDF 19 CUP X GDF (02/12/2026): `[LLAVE 1] WALKER vs BLOODY` y `WALKER ---FINAL--- MARTINEZ`",
+   "texto": "==================================================\n           19 CUP X GDF (DDF) • VOL. 1\n==================================================\n\n--- CUARTOS DE FINAL ---\n[LLAVE 1]  _WALKER_______  vs  ____BLOODY____\n[LLAVE 2]  __ADRIAGNER______  vs  ____DOMINICK____\n[LLAVE 3]  ___KEIDER_____  vs  ___DRAKHN_____\n[LLAVE 4]  ___ARVEN_____  vs  _____MARTINEZ___\n\n--- SEMIFINALES ---\n[SEMI 1]   WALKER  vs  ADRIAGNER\n[SEMI 2]   KEIDER   vs  MARTINEZ\nWALKER ---FINAL--- MARTINEZ\n\n--- PODIO Y MVP ---\nCAMPEÓN: PRIMERO:  _WALKER\nSUBCAMPEÓN: SEGUNDO:  MARTINEZ\n3ER PUESTO: TERCERO:  _ADRIAGNER\n⭐ MVP:      _ADRIAGNER_______\n@everyone",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "WALKER",
+       "BLOODY"
+      ],
+      [
+       "ADRIAGNER",
+       "DOMINICK"
+      ],
+      [
+       "KEIDER",
+       "DRAKHN"
+      ],
+      [
+       "ARVEN",
+       "MARTINEZ"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "WALKER",
+       "ADRIAGNER"
+      ],
+      [
+       "KEIDER",
+       "MARTINEZ"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "WALKER",
+       "MARTINEZ"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF (16/12/2026): el «vs» pegado, `Dios 🇲🇽vsLast 🇺🇾`",
+   "texto": "🔥 CUARTOS DE FINAL\n Last 🇺🇾 vs  El Nahuelito \nMonet 🇨🇳 vs   mats🇺🇾 \n Dios 🇲🇽  vs rubick\nDarnbless 🇨🇴vVSEfimero 🇨🇱\n\n\n⚔️ SEMIFINALES\n Last 🇺🇾  vs nahuelito\n\nDarnbless 🇨🇴vs Dios 🇲🇽\n\n🥉 TERCER LUGAR\n🇨🇴Darnbless   vs nauhelito\n🏆 GRAN FINAL\nDios 🇲🇽vsLast 🇺🇾 \n\n👑 PODIO\n🥇 CAMPEÓN:Last 🇺🇾 \n\n🥈 SUBCAMPEÓN:Dios 🇲🇽\n\n🥉 TERCER PUESTO: Nauhelito",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Last 🇺🇾",
+       "El Nahuelito"
+      ],
+      [
+       "Monet 🇨🇳",
+       "mats🇺🇾"
+      ],
+      [
+       "Dios 🇲🇽",
+       "rubick"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Last 🇺🇾",
+       "nahuelito"
+      ],
+      [
+       "Darnbless 🇨🇴",
+       "Dios 🇲🇽"
+      ]
+     ]
+    ],
+    [
+     "TERCER LUGAR",
+     [
+      [
+       "Darnbless 🇨🇴",
+       "nauhelito"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Dios 🇲🇽",
+       "Last 🇺🇾"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF (09/12/2026): la final en tres renglones y «ganador: player»",
+   "texto": "🏆 CUARTOS DE FINAL\n\nBATALLA 1\nruvick\n     VS\nlambroggini\n\nBATALLA 2\njuanki\n     VS\nojos canabicos\n\nBATALLA 3\n     player\nVS\ndarn bless\n\nBATALLA 4\nXplicit 🇨🇱\n     VS\nKrish 🇪🇸\nSEMIS\nojos(suplente)\nvs\ntmx\n\nplayer(suplente)\nvs\nlambroggini(suplente)\nfinal\nojos \nvs\nplayer\nganador: player\nsubcampeon: ojos",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "ruvick",
+       "lambroggini"
+      ],
+      [
+       "juanki",
+       "ojos canabicos"
+      ],
+      [
+       "player",
+       "darn bless"
+      ],
+      [
+       "Xplicit 🇨🇱",
+       "Krish 🇪🇸"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "ojos(suplente)",
+       "tmx"
+      ],
+      [
+       "player(suplente)",
+       "lambroggini(suplente)"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "ojos",
+       "player"
       ]
      ]
     ]
@@ -7520,7 +8725,7 @@
      false
     ],
     [
-     "luisito 🇦🇷 🏆",
+     "luisito 🇦🇷",
      true
     ],
     [
@@ -9697,8 +10902,8 @@
       "makmah🇻🇪",
       "71🇺🇸 + Tnor🇻🇪+tam🇻🇪"
      ],
-     "",
-     2
+     "71🇺🇸 + Tnor🇻🇪+tam🇻🇪",
+     0
     ],
     [
      "CUARTOS",
@@ -9944,6 +11149,1721 @@
       "ABRAHAM"
      ],
      "ABRAHAM",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 UFLUC UFL BATTLES V2 (#684): el campeón es `<:PrimerPuesto:…> Monet`, sin la palabra CAMPEÓN",
+   "texto": "# 🛕《 UFL BATTLES V2 》🛕\n\n-# 🟢 | CUARTOS | 🟢\n[🇺🇾MayeutiK🇺🇾] <:VS:1540778810234900510> [🇦🇷Micronico🇦🇷]\n[🇦🇷Elbesaabuelas🇦🇷] <:VS:1540778810234900510> [🇲🇽Monet🇲🇽]\n\n[🇲🇽CRK🇲🇽] <:VS:1540778810234900510> [🇺🇾Ritmo🇺🇾]\n[🇨🇱Uzi🇨🇱] <:VS:1540778810234900510> [🇨🇴Pipelindo🇨🇴]\n\n-# 🔴 | SEMIFINALES | 🔴\n[🇺🇾MayeutiK🇺🇾] <:VS:1540778810234900510> [🇲🇽Monet🇲🇽]\n\n[🇨🇱Uzi🇨🇱] <:VS:1540778810234900510> [🇨🇴Pipelindo🇨🇴]\n\n-# 🟠 | TERCER PUESTO | 🟠\n[] <:VS:1540778810234900510> []\n\n-# 🟡 | FINAL | 🟡\n[🇲🇽Monet🇲🇽] <:VS:1540778810234900510> [🇨🇴Pipelindo🇨🇴]\n\n## [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-]\n# <:Podio:1540774429615726693> PODIO FINAL <:Podio:1540774429615726693> \n# <:PrimerPuesto:1540774317913280564> Monet\n## 🥈 Pipelindo 🇨🇴 \n### 🥉 MayeutiK 🇺🇾 / Uzi 🇨🇱 \n** ⛩️ Pipelindo **\n\n@here",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "MayeutiK🇺🇾",
+      "Micronico🇦🇷"
+     ],
+     "MayeutiK🇺🇾",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Elbesaabuelas🇦🇷",
+      "Monet🇲🇽"
+     ],
+     "Monet🇲🇽",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "CRK🇲🇽",
+      "Ritmo🇺🇾"
+     ],
+     "",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Uzi🇨🇱",
+      "Pipelindo🇨🇴"
+     ],
+     "",
+     2
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "MayeutiK🇺🇾",
+      "Monet🇲🇽"
+     ],
+     "Monet🇲🇽",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Uzi🇨🇱",
+      "Pipelindo🇨🇴"
+     ],
+     "Pipelindo🇨🇴",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Monet🇲🇽",
+      "Pipelindo🇨🇴"
+     ],
+     "Monet🇲🇽",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF WORLD OF FREE (#732): «Ganador PANCHOK 🏆»",
+   "texto": "**CUARTOS DE FINAL**\n\nMarcos vs Teito \nPanchok vs Darbles\nShikamarus vs martines\nTmax turbo vs lrs \n\n**Semifinal**\nMarcos vs panchok\nMartines vs lrs\n\n**Final**\n\nPanchok vs lrs\n\nGanador PANCHOK 🏆",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Marcos",
+      "Teito"
+     ],
+     "Marcos",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Panchok",
+      "Darbles"
+     ],
+     "Panchok",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Shikamarus",
+      "martines"
+     ],
+     "martines",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Tmax turbo",
+      "lrs"
+     ],
+     "lrs",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Marcos",
+      "panchok"
+     ],
+     "panchok",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Martines",
+      "lrs"
+     ],
+     "lrs",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Panchok",
+      "lrs"
+     ],
+     "Panchok",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF WORLD OF FREE (#745): «GANADOR» y abajo «PANCHOOOK»",
+   "texto": "**Cuartos de final**\n\nTeo vs tmax \nPanchok vs magic og\nkaotiko 92 vs joven she long\nDarbles vs under\nOnzas vs lrs \n\n**Semifinal**\n\nPanchok vs teito \nKaotico vs under \nLrs vs under\n\n**Final**\n\nPanchok vs under\n\nGANADOR\nPANCHOOOK",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Teo",
+      "tmax"
+     ],
+     "Teo",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Panchok",
+      "magic og"
+     ],
+     "Panchok",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "kaotiko 92",
+      "joven she long"
+     ],
+     "kaotiko 92",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Darbles",
+      "under"
+     ],
+     "under",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Onzas",
+      "lrs"
+     ],
+     "lrs",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Panchok",
+      "teito"
+     ],
+     "Panchok",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Kaotico",
+      "under"
+     ],
+     "under",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Lrs",
+      "under"
+     ],
+     "under",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Panchok",
+      "under"
+     ],
+     "Panchok",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF HUEVOVERSE YUPILAND 3 (#801): «Primero: 1200 🏆», «Segundo: lord»",
+   "texto": "**CUARTOS DE FINAL**\n\nKrish vs jazi \n1200 vs mayeutyk \nSiaek vs Sosa\nKris vs lord \n\n\n**SEMIFINAL**\n1200 vs jazi \nSosa vs lord \n\n**FINAL**\n\n1200 vs Lord\n\nPrimero: 1200 🏆\nSegundo: lord",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Krish",
+      "jazi"
+     ],
+     "jazi",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "1200",
+      "mayeutyk"
+     ],
+     "1200",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Siaek",
+      "Sosa"
+     ],
+     "Sosa",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Kris",
+      "lord"
+     ],
+     "lord",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "1200",
+      "jazi"
+     ],
+     "1200",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Sosa",
+      "lord"
+     ],
+     "lord",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "1200",
+      "Lord"
+     ],
+     "1200",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 CEU SUPREMACIA 1 (#791): la 👑 que aparece recién en la final, sin podio",
+   "texto": "# SUPREMACIA 1 \n\n1️⃣ Last 🇺🇾 🆚 Geoka 🇦🇷\n2️⃣ Monet 🇨🇳 🆚 K-Oz 🇨🇱\n3️⃣ Liam 🇭🇳 🆚 Fin🏳️‍⚧️ \n4️⃣ Dominic 🇲🇽 🆚Sosa\n\n🔥 SEMIFINALES\n\n5️⃣ Geoka🇦🇷  🆚 Monet🇨🇳 \n6️⃣ Fin🏳️‍⚧️  🆚 Sosa\n\n👑 GRAN FINAL\n\n7️⃣ Geoka🇦🇷 👑  🆚 Fin🏳️‍⚧️",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Last 🇺🇾",
+      "Geoka 🇦🇷"
+     ],
+     "Geoka 🇦🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Monet 🇨🇳",
+      "K-Oz 🇨🇱"
+     ],
+     "Monet 🇨🇳",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Liam 🇭🇳",
+      "Fin🏳️‍⚧"
+     ],
+     "Fin🏳️‍⚧",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Dominic 🇲🇽",
+      "Sosa"
+     ],
+     "Sosa",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Geoka🇦🇷",
+      "Monet🇨🇳"
+     ],
+     "Geoka🇦🇷",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Fin🏳️‍⚧",
+      "Sosa"
+     ],
+     "Fin🏳️‍⚧",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Geoka🇦🇷 👑",
+      "Fin🏳️‍⚧"
+     ],
+     "Geoka🇦🇷 👑",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 DDF 19 CUP DISCORD (#789): `[SF1] KUNI [1] 🆚 WALKER [2] ➔ Ganador: WALKER` y `➔ 🏆 CAMPEÓN: WALKER`",
+   "texto": "🏆 19 CUP DISCORD🏆\n\n🔥 CUARTOS DE FINAL\n[1] JULIX  🆚 KUNI  ➔ Ganador: KUNI\n[2] DOMINICK  🆚  NUMBER 🆚 WALKER   ➔ WALKER (EN REPLICA VS DOMINICK)\n[3] CARLOS  🆚  LEONAR-T  ➔ Ganador: CARLOS \n[4] CHOP 🆚  DOMINICK➔ Ganador: CHOP\n\n⚡ SEMIFINALES\n[SF1] KUNI [1]  🆚  WALKER [2]  ➔ Ganador: WALKER\n[SF2] CARLOS [3]  🆚  CHOP [4]  ➔ Ganador: CARLOS\n\n👑 GRAN FINAL\nWALKER [SF1]  🆚  CARLOS [SF2]  ➔ 🏆 CAMPEÓN: WALKER\n@everyone",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "JULIX",
+      "KUNI"
+     ],
+     "KUNI",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "DOMINICK",
+      "NUMBER",
+      "WALKER"
+     ],
+     "WALKER",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "CARLOS",
+      "LEONAR-T"
+     ],
+     "CARLOS",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "CHOP",
+      "DOMINICK"
+     ],
+     "CHOP",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "KUNI",
+      "WALKER"
+     ],
+     "WALKER",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "CARLOS",
+      "CHOP"
+     ],
+     "CARLOS",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "WALKER",
+      "CARLOS"
+     ],
+     "WALKER",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 FVS DEM (#758): `•••CUARTOS•••<:VS:…>` es el título, no un lado",
+   "texto": "# FVS DEM <:emoji_47:1471588596183072941> <:VS:1396161860818174082> \n\n━━━━━━━━━━━━━━━━━\n\n\n\n# •••𝐂𝐔𝐀𝐑𝐓𝐎𝐒•••<:VS:1396161860818174082> \n**\n[Force] <:vs:1310348233545093140>  [Agustin51]\n[Saiko] <:vs:1310348233545093140>  [Benja mvp]\n[Makma] <:vs:1310348233545093140>  [Dios]\n[Blaax] <:vs:1310348233545093140>  [Thaniel]\n\n**\n\n# •••𝐒𝐄𝐌𝐈𝐅𝐈𝐍𝐀𝐋𝐄𝐒 :•••\n**\n[Force] <:vs:1310348233545093140>  [Saiko]\n\n[ Makma ] <:vs:1310348233545093140>  [Thaniel]\n\n**\n\n# ••• <:CORONA:1455774802739728580> FINAL <:CORONA:1455774802739728580> •••\n[ FORCE ] <:vs:1310348233545093140>  [ MAKMA ]\n**\n\n# 🏆\n**🥈\n🥉\n@everyone",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Force",
+      "Agustin51"
+     ],
+     "Force",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Saiko",
+      "Benja mvp"
+     ],
+     "Saiko",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Makma",
+      "Dios"
+     ],
+     "Makma",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Blaax",
+      "Thaniel"
+     ],
+     "Thaniel",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Force",
+      "Saiko"
+     ],
+     "Force",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Makma",
+      "Thaniel"
+     ],
+     "Makma",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "FORCE",
+      "MAKMA"
+     ],
+     "",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 UFLUC SUPRANACIONAL PERÚ (#754): FINAL DE BRONCE es el tercer puesto, no otra final",
+   "texto": "# ════════════\n# ꧁⎝ 𓆩༺ UWC SUPRANACIONAL | PERÚ T1 🇵🇪 ༻𓆪 ⎠꧂\n# ════════════\n\n# ════════════\n\n### <:WorldChallenge:1540889443165151323>  ——— [ 𝐂𝐔𝐀𝐑𝐓𝐎𝐒 ] ——— <:WorldChallenge:1540889443165151323>  \n-# “𝐄𝐏 1: BAÑO DE SANGRE 🩸 ”\n\n[Mayeutik 🇺🇾] 🆚 [Makma 🇻🇪]\n[Motera 🇪🇦] 🆚 [Dominick 🇵🇪]\n[Mathias 🇻🇪] 🆚 [MC Glock 🇲🇽]\n[Cinexfilo 🇻🇪] 🆚 [Leyenda 🇦🇷]\n\n# ════════════\n\n### <:WorldChallenge:1540889443165151323> ——— [ 𝐒𝐄𝐌𝐈𝐅𝐈𝐍𝐀𝐋𝐄𝐒 ] ——— <:WorldChallenge:1540889443165151323> \n-# “𝐄𝐏 2: ᴛᴏᴅᴏ ᴏ ɴᴀᴅᴀ 🪽”\n\n[Makma 🇻🇪] 🆚 [Motera 🇪🇦]\n[Mathias 🇻🇪] 🆚 [Cinexfilo 🇻🇪]\n\n# ════════════\n\n## <:WorldChallenge:1540889443165151323>  ——— [ 𝐅𝐈𝐍𝐀𝐋 𝐃𝐄 𝐁𝐑𝐎𝐍𝐂𝐄 ] ——— <:WorldChallenge:1540889443165151323>  \n-# “𝐄𝐏 3: ʀᴇᴅᴇɴᴄɪᴏɴ 🥉”\n\n[Makma 🇻🇪] 🆚 [Cinexfilo 🇻🇪]\n\n# ════════════\n\n# <:WorldChallenge:1540889443165151323> ——— [ 𝐅𝐈𝐍𝐀𝐋 ] ——— <:WorldChallenge:1540889443165151323> \n-# “𝐄𝐏 𝐅𝐈𝐍𝐀𝐋: ᴄᴏʀᴏɴᴀᴄɪᴏɴ 🏆”\n\n### [Motera 🇪🇦] 🆚 [Mathias 🇻🇪]\n\n# ════════════\n\n# 🥇 Motera 🇪🇦 \n## 🥈 Mathias 🇻🇪 \n### 🥉 Makma 🇻🇪",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Mayeutik 🇺🇾",
+      "Makma 🇻🇪"
+     ],
+     "Makma 🇻🇪",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Motera 🇪🇦",
+      "Dominick 🇵🇪"
+     ],
+     "Motera 🇪🇦",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Mathias 🇻🇪",
+      "MC Glock 🇲🇽"
+     ],
+     "Mathias 🇻🇪",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Cinexfilo 🇻🇪",
+      "Leyenda 🇦🇷"
+     ],
+     "Cinexfilo 🇻🇪",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Makma 🇻🇪",
+      "Motera 🇪🇦"
+     ],
+     "Motera 🇪🇦",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Mathias 🇻🇪",
+      "Cinexfilo 🇻🇪"
+     ],
+     "Mathias 🇻🇪",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Motera 🇪🇦",
+      "Mathias 🇻🇪"
+     ],
+     "Motera 🇪🇦",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 FFA DISCORD TIENE LETRA III (#736): dos batallas en un renglón, `[Jaber] 🆚 [soul] [shikamaru] 🆚 [snow]`",
+   "texto": "┌ 🎙️ | DISCORD TIENE LETRA BORN AGAIN III | 🎯 ┐\n\n[•OCTAVOS DE FINAL•]\n[Jaber 🇪🇸] 🆚   [soul 🇲🇽]                                                                                                                                                                                                                                                        [shikamaru 🇨🇱] 🆚 [snow 🇨🇴]\n[OG 🇻🇪] 🆚 [chente 🇨🇴]\n[gus 🇺🇾] 🆚 [PAPA DE TOALLIN 🇨🇱 ]\n[] 🆚 [Infected 🇨🇴]\n[KONAN 🇦🇷] 🆚 [VALEN 🇦🇷]\n[mr still ballin  🇦🇷] 🆚 [vandu 🇨🇦] \n[] 🆚 [ Mito 🇦🇷]\n[Paria 🇦🇷] 🆚 [DOMINICK 🇨🇦]\n\n♦┈┈┈┈┈┈┈┈┈[ 🎯 ]┈┈┈┈┈┈┈┈┈♦\n\n[•CUARTOS DE FINAL•]\n[JABER ] 🆚 [OG ]\n[Keozz ] 🆚 [VALEN ]\n[MR STILL ] 🆚 [PARIA ]\n[PROVENZA] 🆚 [NAHUEL]\n\n♦┈┈┈┈┈┈┈┈┈[ 🥊 ]┈┈┈┈┈┈┈┈┈♦\n\n[•SEMI - FINAL•]\n[Keozz ] 🆚 [NAHUEL ]\n[OG ] 🆚 [Mr still ]\n\n♦┈┈┈┈┈┈┈┈┈[ 💎 ]┈┈┈┈┈┈┈┈┈♦\n\n[• FINAL •]\n[OG ] 🆚 [KEOZZ]\n\n♦┈┈┈┈┈┈┈┈┈[ ⭐ ]┈┈┈┈┈┈┈┈┈♦\n\n🥇 CAMPEÓN: KEOZZ\n🥈 SUB-CAMPEÓN: OG\n🥉 TERCER LUGAR: MR STILL Y NAHUEL\n🎤 ORGANIZADOR: <@1>",
+   "batallas": [
+    [
+     "OCTAVOS",
+     [
+      "Jaber 🇪🇸",
+      "soul 🇲🇽"
+     ],
+     "Jaber 🇪🇸",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "shikamaru 🇨🇱",
+      "snow 🇨🇴"
+     ],
+     "",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "OG 🇻🇪",
+      "chente 🇨🇴"
+     ],
+     "OG 🇻🇪",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "gus 🇺🇾",
+      "PAPA DE TOALLIN 🇨🇱"
+     ],
+     "",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Infected 🇨🇴"
+     ],
+     "",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "KONAN 🇦🇷",
+      "VALEN 🇦🇷"
+     ],
+     "VALEN 🇦🇷",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "mr still ballin  🇦🇷",
+      "vandu 🇨🇦"
+     ],
+     "",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Mito 🇦🇷"
+     ],
+     "",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Paria 🇦🇷",
+      "DOMINICK 🇨🇦"
+     ],
+     "Paria 🇦🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "JABER",
+      "OG"
+     ],
+     "OG",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Keozz",
+      "VALEN"
+     ],
+     "Keozz",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "MR STILL",
+      "PARIA"
+     ],
+     "MR STILL",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "PROVENZA",
+      "NAHUEL"
+     ],
+     "NAHUEL",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Keozz",
+      "NAHUEL"
+     ],
+     "Keozz",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "OG",
+      "Mr still"
+     ],
+     "OG",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "OG",
+      "KEOZZ"
+     ],
+     "KEOZZ",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF WORLD OF FREE TOURNAMENT (#712): `[Masino] 🆚 [Gus] = Masino`, y Gus vuelve en cuartos",
+   "texto": "𓆩⚡𓆪 **WORLD OF FREE — TOURNAMENT** 𓆩⚡𓆪\n\n**[RONDA INICIAL]**\n\n➡️ [Mathias] 🆚 [CrisZJ] = CrisZJ\n\n➡️ [Masino] 🆚 [Gus] = Masino\n\n➡️ [TMAX] 🆚 [Mayeuti] = Mayeuti\n\n➡️ [Player] 🆚 [McK] : Player por default\n\n➡️ [Skalaboy] 🆚 [Cajita]\n\n➡️ [Mats] — . [Shadow]\n\n━━━━━━━━━━━━━━━━━━\n\n**[CUARTOS DE FINAL]**\n\n➡️ [CrisZJ] 🆚[ Massino ]\n\n➡️ [Mayeuti] 🆚 [Player]\n\n➡️ [Cajita] 🆚 [Mats]\n\n➡️ [TMAX] 🆚 [ Gus ]\n\n**[SEMIFINALES]**\n\n➡️ [masino] 🆚 [ martinez ]\n\n➡️ [mats] 🆚[ tmax]\n\n**[LA FINAL]**\n\n➡️ [masino] 🆚 [mats ]\n\n🥇 **CAMPEÓN:** <@1>  __________________\n\n🥈 **SUBCAMPEÓN:** _________________ <@2> \n\n𓆩⚡𓆪 **WORLD OF FREE** 𓆩⚡𓆪\n\n@everyone",
+   "batallas": [
+    [
+     "OCTAVOS",
+     [
+      "Mathias",
+      "CrisZJ"
+     ],
+     "CrisZJ",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Masino",
+      "Gus"
+     ],
+     "Masino",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "TMAX",
+      "Mayeuti"
+     ],
+     "Mayeuti",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Player",
+      "McK"
+     ],
+     "Player",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Skalaboy",
+      "Cajita"
+     ],
+     "Cajita",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Mats",
+      "Shadow"
+     ],
+     "Mats",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "CrisZJ",
+      "Massino"
+     ],
+     "Massino",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Mayeuti",
+      "Player"
+     ],
+     "",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Cajita",
+      "Mats"
+     ],
+     "Mats",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "TMAX",
+      "Gus"
+     ],
+     "TMAX",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "masino",
+      "martinez"
+     ],
+     "masino",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "mats",
+      "tmax"
+     ],
+     "mats",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "masino",
+      "mats"
+     ],
+     "",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF TORNEO (#713): el 🏆 adentro del marco del que ganó, `[Fin🏆] 🆚 [SHIKAMARU]`",
+   "texto": "🏆 TORNEO\n\n[OCTAVOS DE FINAL]\n\n➡️ [Marcos] 🆚 [1200🏆] (Marcos)\n➡️ [Fin🏆] 🆚 [SHIKAMARU] (SHIKAMARU)\n➡️ [Okam] 🆚 [Tmax :trophy:](Okam)\n➡️ [K-oz] 🆚 [Ziarki 🏆] (K-Oz)\n➡️ [Darnbless] 🆚 [Panchok 🏆] (Darnbless)\n➡️ [Onzas 🏆] 🆚 [Doom] (Doom)\n\nREVIVIDOS:\n\n➡️ [Marcos 🏆] 🆚 [Shikamaru] 🆚 [Okam]\n➡️ [MFDOOM 🏆] 🆚 [Darnbless] 🆚 [K-Oz]\n\n[CUARTOS DE FINAL]\n\n➡️ [1200] 🆚 [AfinnPapa 🏆]\n➡️ [Tmax] 🆚 [Kaotico 🏆]\n➡️ [Panchok 🏆] 🆚 [onzas]\n➡️ [DOOM] 🆚 [Marcos 🏆]\n\n[SEMIFINAL]\n\n➡️ [AfinnPapa 🏆] 🆚 [Kaotico]\n➡️ [Panchok 🏆] 🆚 [Marcos ]\n\n[FINAL]\n\n➡️ [AfinnPapa] 🆚 [Panchok 🏆]\n\n🥇 CAMPEÓN:Panchok🏆🏆\n🥈 SUBCAMPEÓN:Afinpapa",
+   "batallas": [
+    [
+     "OCTAVOS",
+     [
+      "Marcos",
+      "1200"
+     ],
+     "1200",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Fin",
+      "SHIKAMARU"
+     ],
+     "Fin",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Okam",
+      "Tmax"
+     ],
+     "Tmax",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "K-oz",
+      "Ziarki"
+     ],
+     "Ziarki",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Darnbless",
+      "Panchok"
+     ],
+     "Panchok",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Onzas",
+      "Doom"
+     ],
+     "Onzas",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "Marcos",
+      "Shikamaru",
+      "Okam"
+     ],
+     "Marcos",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "MFDOOM",
+      "Darnbless",
+      "K-Oz"
+     ],
+     "MFDOOM",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "1200",
+      "AfinnPapa"
+     ],
+     "AfinnPapa",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Tmax",
+      "Kaotico"
+     ],
+     "Kaotico",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Panchok",
+      "onzas"
+     ],
+     "Panchok",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "DOOM",
+      "Marcos"
+     ],
+     "Marcos",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "AfinnPapa",
+      "Kaotico"
+     ],
+     "AfinnPapa",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Panchok",
+      "Marcos"
+     ],
+     "Panchok",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "AfinnPapa",
+      "Panchok"
+     ],
+     "Panchok",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 UFLUC REGIONAL LA HABANA (#804): las batallas escritas como cita, `> Force 🇲🇽 VS …`",
+   "texto": "# REGIONAL LA HABANA <:WorldChallenge:1540889443165151323> <:Separador3:1540776104292253717> CARIMEX T2 🇲🇽 🇵🇷 \n\n# ════════════\n\n**CUARTOS DE FINAL** \n> Monet 🇲🇽 <:VS:1540778810234900510> Adriagner 🇳🇮 \n> Force 🇲🇽 <:VS:1540778810234900510> Garzxi 🇲🇽 \n> Shaggy 🇵🇷 <:VS:1540778810234900510> Subzero 🇳🇮 \n> Alberion 🇲🇽 <:VS:1540778810234900510> Leonar-T 🇲🇽 \n\n**SEMIFINALES**\n> Monet 🇲🇽 <:VS:1540778810234900510> Force 🇲🇽 \n> Shaggy 🇵🇷 <:VS:1540778810234900510> Alberion 🇲🇽 \n\n**TERCER PUESTO**\n> Monet 🇲🇽 <:VS:1540778810234900510> Alberion 🇲🇽 \n\n**FINAL**\n> Force 🇲🇽 <:VS:1540778810234900510> Shaggy 🇵🇷 \n\n# ════════════\n\n# 🏆 FORCE 🇲🇽 \n## 🥈 SHAGGY 🇵🇷 \n### 🥉 MONET 🇲🇽",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Monet 🇲🇽",
+      "Adriagner 🇳🇮"
+     ],
+     "Monet 🇲🇽",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Force 🇲🇽",
+      "Garzxi 🇲🇽"
+     ],
+     "Force 🇲🇽",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Shaggy 🇵🇷",
+      "Subzero 🇳🇮"
+     ],
+     "Shaggy 🇵🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Alberion 🇲🇽",
+      "Leonar-T 🇲🇽"
+     ],
+     "Alberion 🇲🇽",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Monet 🇲🇽",
+      "Force 🇲🇽"
+     ],
+     "Force 🇲🇽",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Shaggy 🇵🇷",
+      "Alberion 🇲🇽"
+     ],
+     "Shaggy 🇵🇷",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Force 🇲🇽",
+      "Shaggy 🇵🇷"
+     ],
+     "Force 🇲🇽",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 CH CELEBRITY DEATH MATCH VII (#784): `[LIZENINN 🇦🇷 JEIXDER 🇦🇷 Y DREXX🇵🇪]`, la «Y» del último",
+   "texto": "# <:LogoCH:1226696424960426055><a:fuegopa:1226697211715256320> CELEBRITY DEATH MATCH (Vol. VII) <a:fuegopa:1226697211715256320><:LogoCH:1226696424960426055>\n*(RANKED)*<:logocypherhood:1258928534743683176> \n\n **__[<a:PartyKirby:819352721085431859> OCTAVOS DE FINAL<a:PartyKirby:819352721085431859> ]__**\n\n<a:flecha44:1236785689098588201> [ CINEXFILO 🇻🇪  JULDA 🇨🇴  DIOS 🇲🇽] <a:vsgif:1229698411272343582> [EBER 🇲🇽 ]   \n<a:flecha44:1236785689098588201> [DIRE 2 🇨🇱] <a:vsgif:1229698411272343582> [KAIZ 2 🇦🇷  ]  <a:vsgif:1229698411272343582> [ MANEL 2 🇪🇸 ]\n<a:flecha44:1236785689098588201> [YOR  🇪🇸 ] <a:vsgif:1229698411272343582> [JOSE 🇪🇦   ]   \n<a:flecha44:1236785689098588201> [KALED 🇦🇷  OG 🇻🇪  PLINK 🇦🇷 ] <a:vsgif:1229698411272343582> [CESAR  🇪🇸  ORIGI 🇦🇷 ]     \n<a:flecha44:1236785689098588201> [DIRE 🇨🇱 ] <a:vsgif:1229698411272343582> [LIZENINN 🇦🇷  JEIXDER 🇦🇷 Y DREXX🇵🇪 ]     \n<a:flecha44:1236785689098588201> [JORDYN 🇪🇨 ] <a:vsgif:1229698411272343582> [NC🇦🇷 AZILLMOYTA 🇨🇴 KAMINANT 🇦🇷  ] \n<a:flecha44:1236785689098588201> [DYNOCO 🇦🇷 HAT 🇦🇷 ] <a:vsgif:1229698411272343582> [NUMBER <a:URUGUAY:1340257614579367986>  ]  <a:vsgif:1229698411272343582> [ MANEL 🇪🇸  THO 🇮🇸]  \n<a:flecha44:1236785689098588201> [MAKMA 🇻🇪 ] <a:vsgif:1229698411272343582> [KAIZ 🇦🇷  ]     \n\n### **__[<a:aliensote:1306633609033285762> CUARTOS DE FINAL<a:aliensote:1306633609033285762> ]__**\n\n<a:flecha44:1236785689098588201> [EBER 🇲🇽 ] <a:vsgif:1229698411272343582> [NC🇦🇷 AZILLMOYTA 🇨🇴 KAMINANT 🇦🇷 ] \n<a:flecha44:1236785689098588201> [KALED 🇦🇷  OG 🇻🇪  PLINK 🇦🇷  ] <a:vsgif:1229698411272343582> [DYNOCO 🇦🇷 HAT 🇦🇷 ] \n<a:flecha44:1236785689098588201> [YOR  🇪🇸 ] <a:vsgif:1229698411272343582> [MAKMA 🇻🇪 ] \n<a:flecha44:1236785689098588201> [LIZENINN 🇦🇷  JEIXDER 🇦🇷 Y DREXX🇵🇪 ] <a:vsgif:1229698411272343582> [MANEL 2 🇪🇸 ] \n\n### **__[<a:dancing:1215579783253991445> SEMIFINAL<a:dancing:1215579783253991445> ]__**\n\n<a:flecha44:1236785689098588201>[NC🇦🇷 AZILLMOYTA 🇨🇴 KAMINANT 🇦🇷 ] <a:vsgif:1229698411272343582> [MAKMA 🇻🇪 ] \n<a:flecha44:1236785689098588201>[KALED 🇦🇷  OG 🇻🇪  PLINK 🇦🇷  ] <a:vsgif:1229698411272343582> [LIZENINN 🇦🇷  JEIXDER 🇦🇷 Y DREXX🇵🇪 ] \n\n### ** [<a:Mundoamrillo:1230771261202763807> LA FINAL<a:Mundoamrillo:1230771261202763807> ] **\n\n<a:flecha44:1236785689098588201> [MAKMA 🇻🇪 ] <a:vsgif:1229698411272343582> [KALED 🇦🇷  OG 🇻🇪  PLINK 🇦🇷 ] \n\n\n<a:1erLugar:1230786304044699759>`CAMPEÓN`:** MAKMA** 🇻🇪 \n<a:2dolugar:1230786360202362902>`SUBCAMPEÓN`:**KALED** 🇦🇷  **OG** 🇻🇪  **PLINK** 🇦🇷",
+   "batallas": [
+    [
+     "OCTAVOS",
+     [
+      "CINEXFILO 🇻🇪 + JULDA 🇨🇴 + DIOS 🇲🇽",
+      "EBER 🇲🇽"
+     ],
+     "EBER 🇲🇽",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "DIRE 2 🇨🇱",
+      "KAIZ 2 🇦🇷",
+      "MANEL 2 🇪🇸"
+     ],
+     "MANEL 2 🇪🇸",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "YOR  🇪🇸",
+      "JOSE 🇪🇦"
+     ],
+     "YOR  🇪🇸",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+      "CESAR  🇪🇸 + ORIGI 🇦🇷"
+     ],
+     "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "DIRE 🇨🇱",
+      "LIZENINN 🇦🇷 + JEIXDER 🇦🇷 + DREXX🇵🇪"
+     ],
+     "LIZENINN 🇦🇷 + JEIXDER 🇦🇷 + DREXX🇵🇪",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "JORDYN 🇪🇨",
+      "NC🇦🇷 + AZILLMOYTA 🇨🇴 + KAMINANT 🇦🇷"
+     ],
+     "NC🇦🇷 + AZILLMOYTA 🇨🇴 + KAMINANT 🇦🇷",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "DYNOCO 🇦🇷 + HAT 🇦🇷",
+      "NUMBER 🇺🇾",
+      "MANEL 🇪🇸 + THO 🇮🇸"
+     ],
+     "DYNOCO 🇦🇷 + HAT 🇦🇷",
+     0
+    ],
+    [
+     "OCTAVOS",
+     [
+      "MAKMA 🇻🇪",
+      "KAIZ 🇦🇷"
+     ],
+     "MAKMA 🇻🇪",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "EBER 🇲🇽",
+      "NC🇦🇷 + AZILLMOYTA 🇨🇴 + KAMINANT 🇦🇷"
+     ],
+     "NC🇦🇷 + AZILLMOYTA 🇨🇴 + KAMINANT 🇦🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+      "DYNOCO 🇦🇷 + HAT 🇦🇷"
+     ],
+     "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "YOR  🇪🇸",
+      "MAKMA 🇻🇪"
+     ],
+     "MAKMA 🇻🇪",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "LIZENINN 🇦🇷 + JEIXDER 🇦🇷 + DREXX🇵🇪",
+      "MANEL 2 🇪🇸"
+     ],
+     "LIZENINN 🇦🇷 + JEIXDER 🇦🇷 + DREXX🇵🇪",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "NC🇦🇷 + AZILLMOYTA 🇨🇴 + KAMINANT 🇦🇷",
+      "MAKMA 🇻🇪"
+     ],
+     "MAKMA 🇻🇪",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+      "LIZENINN 🇦🇷 + JEIXDER 🇦🇷 + DREXX🇵🇪"
+     ],
+     "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "MAKMA 🇻🇪",
+      "KALED 🇦🇷 + OG 🇻🇪 + PLINK 🇦🇷"
+     ],
+     "MAKMA 🇻🇪",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 DW VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS (#670): el CAMPEON del título no es el de abajo, y `Usagi 🇨🇴 ( Mau Kc 🇨🇴 + Gutan 🇲🇽 )` es Usagi con sus refuerzos",
+   "texto": "╭─────────────────────────╮\n│ ``💎`` VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS``🧾`` │\n╰─────────────────────────╯\n━━━━━━━━━━━━━━\n\n``🏆`` FILTROS  ``🏆``\n\n🔸 『   Mau Kc 🇨🇴     』 🆚 『   Arez 🇪🇨    』 🆚 『   Gutan 🇲🇽    』\n🔸 『   Bloody 🇨🇴    』 🆚 『   Usagi 🇨🇴    』 🆚 『   Zignos 🇩🇴    』\n🔸 『    Volk 🇲🇽   』 🆚 『   Aldre 🇦🇷    』 🆚 『   Sol 🇵🇪    』\n🔸 『   Saito 🇨🇴     』 🆚『   CJ 🇻🇪    』 🆚 『   Denik 🇵🇪    』 \n\n━━━━━━━━━━━━━━\n\n``👑`` CUARTOS  ``👑``\n\n💠 『   Sol 🇵🇪    』 🆚 『   Zignos 🇩🇴    』\n💠 『   Mau Kc 🇨🇴    』 🆚 『   Volk 🇲🇽    』\n💠 『  Usagi 🇨🇴   』 🆚 『   Denik 🇵🇪    』\n💠 『   Cj 🇻🇪    』 🆚 『  Gutan 🇲🇽    』\n━━━━━━━━━━━━━━\n\n``👑`` SEMIFINALES ``👑``\n\n💠 『   Zignos 🇩🇴    』 🆚 『   Usagi 🇨🇴    』\n💠 『   Volk 🇲🇽    』 🆚 『   CJ 🇻🇪    』\n━━━━━━━━━━━━━━\n\n``💀`` FINAL ``💀``\n\n🔥 『   Usagi 🇨🇴 💀   ( Mau Kc 🇨🇴💀  + Gutan 🇲🇽 💀 ) 』 🆚 『   CJ 🇻🇪  ( Bloody 🇨🇴 💀 + Volk 🇲🇽 💀 )  』\n\n━━━━━━━━━━━━━━\n\n``🏆`` CAMPEÓN DEL TORNEO ``🏆``\n\n# ``👑``  『         CJ 🇻🇪            』#\n\n\n``🥈``• USAGI 🇨🇴 \n``🥉``• VOLK 🇲🇽 \nMVP • VOLK 🇲🇽\n\n``💎🔥💎🔥💎🔥💎🔥💎``",
+   "batallas": [
+    [
+     "FILTROS",
+     [
+      "Mau Kc 🇨🇴",
+      "Arez 🇪🇨",
+      "Gutan 🇲🇽"
+     ],
+     "",
+     2
+    ],
+    [
+     "FILTROS",
+     [
+      "Bloody 🇨🇴",
+      "Usagi 🇨🇴",
+      "Zignos 🇩🇴"
+     ],
+     "",
+     2
+    ],
+    [
+     "FILTROS",
+     [
+      "Volk 🇲🇽",
+      "Aldre 🇦🇷",
+      "Sol 🇵🇪"
+     ],
+     "",
+     2
+    ],
+    [
+     "FILTROS",
+     [
+      "Saito 🇨🇴",
+      "CJ 🇻🇪",
+      "Denik 🇵🇪"
+     ],
+     "",
+     2
+    ],
+    [
+     "CUARTOS",
+     [
+      "Sol 🇵🇪",
+      "Zignos 🇩🇴"
+     ],
+     "Zignos 🇩🇴",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Mau Kc 🇨🇴",
+      "Volk 🇲🇽"
+     ],
+     "Volk 🇲🇽",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Usagi 🇨🇴",
+      "Denik 🇵🇪"
+     ],
+     "Usagi 🇨🇴",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Cj 🇻🇪",
+      "Gutan 🇲🇽"
+     ],
+     "Cj 🇻🇪",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Zignos 🇩🇴",
+      "Usagi 🇨🇴"
+     ],
+     "Usagi 🇨🇴",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Volk 🇲🇽",
+      "CJ 🇻🇪"
+     ],
+     "CJ 🇻🇪",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Usagi 🇨🇴 💀",
+      "CJ 🇻🇪"
+     ],
+     "CJ 🇻🇪",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 FFA MUSSITO (#743): `SEMI- FINALS`, que en vivo se sumaba a los cuartos",
+   "texto": "**__ ↱🔌| \nMUSSITO | 🎙️ ↲__**\n\n\n<@&1512197828984836116> \n\n✗ ❯────────｢<:FFA:1514509117459533954>｣────────❮ ✗ \n\n➖ ** `CUARTOS` **\n\n▪️   [thaniel] <:VS:1514516294538629230> [luz] <:VS:1514516294538629230> [xplicit] \n▪️   [playazo] <:VS:1514516294538629230> [agus] <:VS:1514516294538629230> [mco] \n▪️   [cáliz] <:VS:1514516294538629230> [six] <:VS:1514516294538629230> [darnbless] \n▪️   [compare] <:VS:1514516294538629230> [kaizz] <:VS:1514516294538629230> [mcnadie] \n\n✗ ❯────────｢<:FFA:1514509117459533954>｣────────❮ ✗ \n\n➖** `SEMI- FINALS` **\n\n▪️   [luz🇨🇱 ] <:VS:1514516294538629230> [Six🇦🇷]\n▪️   [mcnadie🇦🇷] <:VS:1514516294538629230> [agus🇦🇷]\n\n✗ ❯────────｢<:FFA:1514883571909791814> ｣────────❮ ✗ \n\n➖** `FINAL` **\n\n▪️   [six🇦🇷] <:VS:1514516294538629230> [agus🇦🇷]\n\n\n<@&1512197828984836116> \n\n\n🥇 CAMPEÓN: agus",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "thaniel",
+      "luz",
+      "xplicit"
+     ],
+     "luz",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "playazo",
+      "agus",
+      "mco"
+     ],
+     "agus",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "cáliz",
+      "six",
+      "darnbless"
+     ],
+     "six",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "compare",
+      "kaizz",
+      "mcnadie"
+     ],
+     "mcnadie",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "luz🇨🇱",
+      "Six🇦🇷"
+     ],
+     "Six🇦🇷",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "mcnadie🇦🇷",
+      "agus🇦🇷"
+     ],
+     "agus🇦🇷",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "six🇦🇷",
+      "agus🇦🇷"
+     ],
+     "agus🇦🇷",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 UFLUC Matito Under (#777): un carácter invisible adentro del marco",
+   "texto": "# 🛕《 Matito Under》🛕\n\n\n\n-# 🟢 | CUARTOS | 🟢\n[﻿ Thaniel 🇻🇪 ] <:VS:1540778810234900510> [Leiter 🇧🇴 ]\n[﻿ Vilca 🇵🇪 ] <:VS:1540778810234900510> [Cinefilo 🇻🇪 ]\n[﻿ DIos 🇲🇽 ] <:VS:1540778810234900510> [Tokio 🇦🇷 ]\n[﻿ DARBLEES 🇨🇴 ] <:VS:1540778810234900510> [Makmah 🇻🇪 ]\n\n-# 🔴 | SEMIFINALES | 🔴\n[﻿ Leiter 🇧🇴] <:VS:1540778810234900510> [VIlca 🇵🇪 ]\n\n[﻿ Tokio 🇦🇷 ] <:VS:1540778810234900510> [Makmah 🇻🇪 ]\n-# 🟠 | TERCER PUESTO | 🟠\n[Makmah 🇻🇪  ] <:VS:1540778810234900510> [vilca 🇵🇪 ]\n\n-# 🟡 | FINAL | 🟡\n[﻿Leiter 🇧🇴  ] <:VS:1540778810234900510> [Tokio 🇦🇷 ]\n\n\n## [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-] [-]\n# <:Podio:1540774429615726693> PODIO FINAL <:Podio:1540774429615726693> \n# <:PrimerPuesto:1540774317913280564> Campeón: Leiter  🇧🇴 \n## 🥈 Subcampeón:   Tokio 🇦🇷 \n### 🥉 Tercer Puesto:  Makmah 🇻🇪 \n** ⛩️ MVP :  Vilca 🇵🇪  **\n@here",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Thaniel 🇻🇪",
+      "Leiter 🇧🇴"
+     ],
+     "Leiter 🇧🇴",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Vilca 🇵🇪",
+      "Cinefilo 🇻🇪"
+     ],
+     "Vilca 🇵🇪",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "DIos 🇲🇽",
+      "Tokio 🇦🇷"
+     ],
+     "Tokio 🇦🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "DARBLEES 🇨🇴",
+      "Makmah 🇻🇪"
+     ],
+     "Makmah 🇻🇪",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Leiter 🇧🇴",
+      "VIlca 🇵🇪"
+     ],
+     "Leiter 🇧🇴",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Tokio 🇦🇷",
+      "Makmah 🇻🇪"
+     ],
+     "Tokio 🇦🇷",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Leiter 🇧🇴",
+      "Tokio 🇦🇷"
+     ],
+     "Leiter 🇧🇴",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 LKR (#797): la final termina en `➡️ [MAKMA🇻🇪]`",
+   "texto": "🔥 CUARTOS DE FINAL\n * [MAKMA🇻🇪 ] vs [ ONZAS🇻🇪] \n * [ ISMEL🇻🇪] vs [ LVEL🇻🇪] \n * [DOMINICK🇵🇪 ] vs [DRAKM🇳🇮 ] \n * [ LIL ÑAÑO🇪🇨] vs [ ADRIAGNER🇳🇮] \n\n⚡ SEMIFINALES\n * [MAKMA🇻🇪] vs [ISMEL🇻🇪] \n * [DOMINICK🇵🇪] vs [ADRIAGNER🇳🇮] \n\n🥉 TERCER LUGAR\n * [ISMEL🇻🇪] vs [DOMINICK🇵🇪]\n\n🏆 FINAL\n * [MAKMA🇻🇪] vs [ADRIAGNER🇳🇮] ➡️ [MAKMA🇻🇪]\n@everyone",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "MAKMA🇻🇪",
+      "ONZAS🇻🇪"
+     ],
+     "MAKMA🇻🇪",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "ISMEL🇻🇪",
+      "LVEL🇻🇪"
+     ],
+     "ISMEL🇻🇪",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "DOMINICK🇵🇪",
+      "DRAKM🇳🇮"
+     ],
+     "DOMINICK🇵🇪",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "LIL ÑAÑO🇪🇨",
+      "ADRIAGNER🇳🇮"
+     ],
+     "ADRIAGNER🇳🇮",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "MAKMA🇻🇪",
+      "ISMEL🇻🇪"
+     ],
+     "MAKMA🇻🇪",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "DOMINICK🇵🇪",
+      "ADRIAGNER🇳🇮"
+     ],
+     "ADRIAGNER🇳🇮",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "MAKMA🇻🇪",
+      "ADRIAGNER🇳🇮"
+     ],
+     "MAKMA🇻🇪",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 DDF 19 CUP X GDF (02/12/2026): `[LLAVE 1] WALKER vs BLOODY` y `WALKER ---FINAL--- MARTINEZ`",
+   "texto": "==================================================\n           19 CUP X GDF (DDF) • VOL. 1\n==================================================\n\n--- CUARTOS DE FINAL ---\n[LLAVE 1]  _WALKER_______  vs  ____BLOODY____\n[LLAVE 2]  __ADRIAGNER______  vs  ____DOMINICK____\n[LLAVE 3]  ___KEIDER_____  vs  ___DRAKHN_____\n[LLAVE 4]  ___ARVEN_____  vs  _____MARTINEZ___\n\n--- SEMIFINALES ---\n[SEMI 1]   WALKER  vs  ADRIAGNER\n[SEMI 2]   KEIDER   vs  MARTINEZ\nWALKER ---FINAL--- MARTINEZ\n\n--- PODIO Y MVP ---\nCAMPEÓN: PRIMERO:  _WALKER\nSUBCAMPEÓN: SEGUNDO:  MARTINEZ\n3ER PUESTO: TERCERO:  _ADRIAGNER\n⭐ MVP:      _ADRIAGNER_______\n@everyone",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "WALKER",
+      "BLOODY"
+     ],
+     "WALKER",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "ADRIAGNER",
+      "DOMINICK"
+     ],
+     "ADRIAGNER",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "KEIDER",
+      "DRAKHN"
+     ],
+     "KEIDER",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "ARVEN",
+      "MARTINEZ"
+     ],
+     "MARTINEZ",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "WALKER",
+      "ADRIAGNER"
+     ],
+     "WALKER",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "KEIDER",
+      "MARTINEZ"
+     ],
+     "MARTINEZ",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "WALKER",
+      "MARTINEZ"
+     ],
+     "WALKER",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF (16/12/2026): el «vs» pegado, `Dios 🇲🇽vsLast 🇺🇾`",
+   "texto": "🔥 CUARTOS DE FINAL\n Last 🇺🇾 vs  El Nahuelito \nMonet 🇨🇳 vs   mats🇺🇾 \n Dios 🇲🇽  vs rubick\nDarnbless 🇨🇴vVSEfimero 🇨🇱\n\n\n⚔️ SEMIFINALES\n Last 🇺🇾  vs nahuelito\n\nDarnbless 🇨🇴vs Dios 🇲🇽\n\n🥉 TERCER LUGAR\n🇨🇴Darnbless   vs nauhelito\n🏆 GRAN FINAL\nDios 🇲🇽vsLast 🇺🇾 \n\n👑 PODIO\n🥇 CAMPEÓN:Last 🇺🇾 \n\n🥈 SUBCAMPEÓN:Dios 🇲🇽\n\n🥉 TERCER PUESTO: Nauhelito",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Last 🇺🇾",
+      "El Nahuelito"
+     ],
+     "",
+     2
+    ],
+    [
+     "CUARTOS",
+     [
+      "Monet 🇨🇳",
+      "mats🇺🇾"
+     ],
+     "",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Dios 🇲🇽",
+      "rubick"
+     ],
+     "Dios 🇲🇽",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Last 🇺🇾",
+      "nahuelito"
+     ],
+     "Last 🇺🇾",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Darnbless 🇨🇴",
+      "Dios 🇲🇽"
+     ],
+     "Dios 🇲🇽",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Dios 🇲🇽",
+      "Last 🇺🇾"
+     ],
+     "Last 🇺🇾",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 WOF (09/12/2026): la final en tres renglones y «ganador: player»",
+   "texto": "🏆 CUARTOS DE FINAL\n\nBATALLA 1\nruvick\n     VS\nlambroggini\n\nBATALLA 2\njuanki\n     VS\nojos canabicos\n\nBATALLA 3\n     player\nVS\ndarn bless\n\nBATALLA 4\nXplicit 🇨🇱\n     VS\nKrish 🇪🇸\nSEMIS\nojos(suplente)\nvs\ntmx\n\nplayer(suplente)\nvs\nlambroggini(suplente)\nfinal\nojos \nvs\nplayer\nganador: player\nsubcampeon: ojos",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "ruvick",
+      "lambroggini"
+     ],
+     "lambroggini",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "juanki",
+      "ojos(suplente)"
+     ],
+     "ojos(suplente)",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "player",
+      "darn bless"
+     ],
+     "player",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Xplicit 🇨🇱",
+      "Krish 🇪🇸"
+     ],
+     "",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "ojos(suplente)",
+      "tmx"
+     ],
+     "ojos(suplente)",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "player(suplente)",
+      "lambroggini(suplente)"
+     ],
+     "player(suplente)",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "ojos",
+      "player"
+     ],
+     "player",
      0
     ]
    ]

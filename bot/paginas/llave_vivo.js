@@ -142,6 +142,19 @@
   /* 🏛️ el VS y el podio escritos como texto (`:VSr:`, `:1erPuesto:`): `escuchar.VS_TEXTO` y `PODIO_TEXTO` */
   // 🍎 sin el lookbehind de Python (ni `<` ni letra atrás; 18/11/2026, ver el encabezado): lo mira `pegado()` al reemplazar
   var VS_TEXTO = /:(?!vsf?:)(?:\w*?versus\w*|\w*?vs[a-z]?[\d_]*):(?!\d)/gi;
+  /* 🏁 lo que la llave dice en el mismo renglón (19/12/2026): ver `renglones()` y su gemela en `escuchar.py` */
+  var PODIO_PALABRA = /(<a?)?:(primer|segund|tercer)[oa]?_?(?:puesto|lugar)[a-z]*:(\d+>)?(?=[^\n]*[\p{L}\p{N}])(?![^\n]*(?:CAMPE|PUESTO|LUGAR))/giu;
+  var FINAL_BRONCE = /\bFINAL\s+(?:DE|POR(?:\s+EL)?)\s+(?:EL\s+)?(?:BRONCE|TERCER\s+(?:PUESTO|LUGAR)|CONSOLACI[OÓ]N)(?![\p{L}\p{N}_])/giu;
+  var FINAL_EN_MEDIO = /^([ \t>*_#]*[\p{L}\p{N}][^\n]*?)[ \t]*[-─━—]{2,}[ \t]*FINAL[ \t]*[-─━—]{2,}[ \t]*([\p{L}\p{N}][^\n]*)$/gimu;
+  var COD_CRUCE = /\[\s*(?:\d{1,2}|(?:SF|QF|CF|OF|C|S|B|M|G)\s*\d{1,2}|(?:LLAVE|SEMIS?|SEMI\s*-?\s*FINAL|CUARTOS?|OCTAVOS?|BATALLA|CRUCE|MATCH|DUELO|FINAL)\s*#?\s*\d{0,2})\s*\][ \t]*/gi;
+  var ETIQ_CRUCE = /^([ \t>*_]*(?:[-•*·▪▸►]|\d{1,2}[.)])?[ \t]*)(?:semi[ \t]*-?[ \t]*final(?:es)?|semis?|cuartos?(?:[ \t]+de[ \t]+final)?|octavos?(?:[ \t]+de[ \t]+final)?|batalla|cruce)[ \t]*#?[ \t]*\d{1,2}[ \t]*[.)][ \t]+(?=\S)/iu;
+  var COLA_FLECHA = /[ \t]*(?:➔|➜|\u{27A1}\u{FE0F}?|→|⇒|=>|->)[ \t]*([^\n]*)$/u, COLA_IGUAL = /([\]⌝ \t])=(?=[ \t]|$)[ \t]*([^\n]*)$/u;
+  var DICHO_PAL = /^[^\p{L}\p{N}]*(?:ganador(?:a|es)?|ganan?|gan[oó]|pasa|winner|campe[oó]n(?:es)?)(?![\p{L}\p{N}])[\s:：*_`.\-–—]*/iu;
+  var TROFEO_LADO = /([\[⌞])([^\[\]⌞⌝\n]*?[\p{L}\p{N}][^\[\]⌞⌝\n]*?)[ \t]*(?:(?:\u{1F3C6}\u{FE0F}?|:trophy:)[ \t]*)+([\]⌝])/gu;
+  var MARCO_LLENO = /\[[^\[\]\n]*[\p{L}\p{N}][^\[\]\n]*\]|⌞[^⌞⌝\n]*[\p{L}\p{N}][^⌞⌝\n]*⌝/gu;
+  /* la marca invisible, adentro de la negrita, de que la llave lo dice con palabras: `escuchar.DICHO` */
+  var DICHO = '\u2063';
+  var PODIO_SUELTO = /^[^\p{L}\p{N}]*(?:(ganador(?:a|es)?|primer[oa]|1\s*[°º]?)|(segund[oa]|2\s*[°º]?)|(tercer[oa]|3\s*[°º]?))[ \t]*(?:[*_`]*[ \t]*[:.)\-–—][ \t]*|[ \t]+|$)(.*)$/iu;
   var PODIO_TEXTO = /:([123])[a-zº°]*_?puesto\w*:(?!\d)/gi;
   /** ¿Lo que encontró `VS_TEXTO` o `PODIO_TEXTO` en `s`, desde `off`, va pegado a una palabra o a un `<`? Entonces no es
    *  el VS ni el podio, como el lookbehind de Python. Rechazar acá y no en la expresión no cambia lo que se encuentra
@@ -237,9 +250,13 @@
 
   /* `escuchar._sin_marcas()`. 🏛️ Sin el «##» de adelante y con la bandera al final: «## 🇵🇪 SOSA» es
      «SOSA 🇵🇪» (la ACADEMIA, 04/10/2026) */
+  /* lo que cuelga del final de un nombre y no es parte de él: `escuchar.COLGADO` */
+  var COLGADO = /(?:[ \t]*(?::[ \t]*(?:arrow_\w+|trophy|crown|fire|white_check_mark):|[{}]|\u{1F3C6}\u{FE0F}?|\u{27A1}\u{FE0F}?|\u{2705}))+$/u;
   function sinMarcas(x) {
-    x = quitarBordes(String(x).replace(MARCAS, '').replace(/[ \t]*<a?:\w+:\d+>/g, ''), [' ', '*', '`']);
-    x = x.replace(/^#{1,3}[ \t]+/, '');
+    x = quitarBordes(String(x).replace(MARCAS, '').replace(/[ \t]*<a?:\w+:\d+>/g, '').split(DICHO).join(''), [' ', '*', '`']);
+    // y la cita de Discord: `> Force 🇲🇽` (UFLUC, #804), como `escuchar._sin_marcas()`
+    x = x.replace(/^(?:(?:#{1,3}|>{1,3})[ \t]+)+/, '');
+    x = x.replace(COLGADO, '') || x;
     // y el emoji de adorno delante del nombre (`💀 Carlosmo`), nunca una bandera: `escuchar._sin_marcas()`
     x = x.replace(EMOJI_ADELANTE, '');
     var m = /^((?:[\u{1F1E6}-\u{1F1FF}]{2}[ \t]*)+)(\S[\s\S]*)$/u.exec(x);
@@ -294,9 +311,14 @@
     // y el guion con espacios entre dos nombres con bandera: `Eliot🇲🇽 - Respawm🇭🇳` (MULTIVERSE, FFA)
     s = s.replace(new RegExp('(' + BANDERA + ')(' + MD + ')[ \\t]+[-–—][ \\t]+(?=' + MD + '[\\p{L}\\p{N}_])', 'gu'),
       '$1$2 + ');
-    return s.replace(new RegExp('(' + BANDERA + ')(' + MD + ')[ \\t]+(?=' + MD + '[\\p{L}\\p{N}_])', 'gu'),
+    s = s.replace(new RegExp('(' + BANDERA + ')(' + MD + ')[ \\t]+(?=' + MD + '[\\p{L}\\p{N}_])', 'gu'),
       '$1$2 + ');
+    // 🤝 y la «y» del último (CH, #784: `… Y DREXX🇵🇪`): `escuchar._equipo_de_banderas()`
+    return s.replace(/(\+[ \t]*)y[ \t]+(?=[\p{L}\p{N}])/giu, '$1');
   }
+  /* `escuchar._equipo_con_ys()`: `Prosu y colesito y bloody` (FVS, #771), con dos «y» o más y de a una o dos palabras */
+  var Y_VARIAS = /^[ \t]*\S+(?:[ \t]+(?!y[ \t])\S+)?(?:[ \t]+y[ \t]+(?!y[ \t])\S+(?:[ \t]+(?!y[ \t])\S+)?){2,}[ \t]*$/iu;
+  function equipoConYs(s) { return Y_VARIAS.test(s) && !/[+,\/&]/.test(s) ? s.replace(/[ \t]+y[ \t]+/gi, ' + ') : s; }
 
   /* `escuchar._podio_con_medallas()`: `🏆 |X` del pie de la llave, como `CAMPEÓN: X` (y 🥈, 🥉 igual). Sólo debajo
      de la última batalla y sólo el puesto que la llave no escribe ya con palabras (ONE PIECE, FFA, 30/09/2026) */
@@ -384,6 +406,164 @@
     return ls;
   }
 
+  /* ── 🏁 LO QUE LA LLAVE DICE EN EL MISMO RENGLÓN (19/12/2026) ─────────────────────────────────────────────────────────
+     Las gemelas de `_titulo_con_vs()`, `_dos_batallas()`, `_sin_codigos()`, `_quien_gano_en_el_renglon()`, `_renglones()` y
+     `_podio_sin_campeon()` de `escuchar.py`: ahí está de qué llave salió cada una. Atadas por `bot/llaves_casos.json` */
+  function tituloConVs(l) {
+    if (!SEP.test(l) || !(buscarRonda(l) || TERCER_ENC.test(l))) return l;
+    var con = l.split(SEP_G).filter(function (x) { return norm(x); });
+    if (con.length !== 1) return l;
+    var r = buscarRonda(con[0]), m = r || TERCER_ENC.exec(con[0]);
+    if (!m || norm(con[0].slice(0, m.index) + con[0].slice(m.index + m[0].length))) return l;
+    return l.replace(SEP_G, '').replace(/\s+$/, '');
+  }
+  function dosBatallas(l) {
+    var ms = [], re = new RegExp(SEP_G.source, SEP_G.flags), m, desde = 0, cuantos = [], cortes = [];
+    while ((m = re.exec(l))) ms.push([m.index, m.index + m[0].length]);
+    ms.concat([null]).forEach(function (x) {
+      var fin = x ? x[0] : l.length, r2 = new RegExp(MARCO_LLENO.source, MARCO_LLENO.flags), q, n = [];
+      var ped = l.slice(desde, fin);
+      while ((q = r2.exec(ped))) n.push(desde + q.index + q[0].length);
+      cuantos.push(n.length);
+      if (n.length === 2) cortes.push(n[0]);
+      desde = x ? x[1] : fin;
+    });
+    if (cuantos.length < 3 || cuantos[0] !== 1 || cuantos[cuantos.length - 1] !== 1 || cuantos.indexOf(2) < 0 ||
+        cuantos.some(function (x) { return x !== 1 && x !== 2; })) return [l];
+    var tam = [], cur = 1;
+    cuantos.slice(1).forEach(function (x) { cur++; if (x === 2) { tam.push(cur); cur = 1; } });
+    tam.push(cur);
+    if (tam.some(function (x) { return x !== tam[0]; })) return [l];
+    var out = [], a = 0;
+    cortes.forEach(function (c) { out.push(l.slice(a, c)); a = c; });
+    return out.concat([l.slice(a).replace(/^\s+/, '')]);
+  }
+  function sinCodigos(l) {
+    l = l.replace(ETIQ_CRUCE, '$1').replace(/[ \t]*\([^()\n]*r[eé]plica[^()\n]*\)/giu, '');
+    var sin = l.replace(COD_CRUCE, '');
+    if (sin === l) return l;
+    return !/[\[⌞]/.test(sin) && sin.split(SEP_G).every(function (x) { return /[\p{L}\p{N}]/u.test(x); }) ? sin : l;
+  }
+  function ladoDicho(dicho, lados) {
+    var k = norm(dicho);
+    if (!k) return null;
+    var ig = lados.filter(function (n) { return norm(n) === k; });
+    if (ig.length === 1) return ig[0];
+    var pa = lados.filter(function (n) { return parecidoNombre(dicho, [n]) !== null; });
+    return pa.length === 1 && !ig.length ? pa[0] : null;
+  }
+  function enNegrita(seg, dicho) {
+    if (seg.indexOf('**') >= 0) return seg;
+    var d = dicho ? DICHO : '';
+    if ((seg.match(MARCO_LLENO) || []).length === 1) {
+      return seg.replace(/([\[⌞])[ \t]*([^\[\]⌞⌝\n]*[\p{L}\p{N}][^\[\]⌞⌝\n]*?)[ \t]*([\]⌝])/u, '$1**' + d + '$2**$3');
+    }
+    var m = /^([ \t>*_•·▪️\-–—#]*)(.*?)([ \t]*)$/u.exec(seg);
+    return m[1] + '**' + d + m[2] + '**' + m[3];
+  }
+  function quienGanoEnElRenglon(l) {
+    var ms = [], re = new RegExp(SEP_G.source, SEP_G.flags), m;
+    while ((m = re.exec(l))) ms.push([m.index + m[0].length, m[0]]);
+    if (!ms.length) return [l, null];
+    var dicho = '', fin = ms[ms.length - 1][0], cola = l.slice(fin);
+    var f = COLA_FLECHA.exec(cola), g = COLA_IGUAL.exec(cola);
+    var en = null;
+    if (f) en = [f.index, f[1]];
+    // ⚠️ `i`: dónde empiezan los espacios de antes del `=`, como el `[ \t]*` de Python
+    if (g) {
+      var ig = g.index + (g[1] === ' ' || g[1] === '\t' ? 0 : 1);
+      while (ig > 0 && /[ \t]/.test(cola.charAt(ig - 1))) ig--;
+      if (!en || ig < en[0]) en = [ig, g[2]];
+    }
+    if (en && /[\p{L}\p{N}]/u.test(cola.slice(0, en[0]))) {
+      dicho = en[1].replace(/\([^()\n]*\)?/g, ' ').replace(/[\[\]⌞⌝]/g, ' ');
+      dicho = sinMarcas(quitarBordes(dicho.replace(DICHO_PAL, ''), PUNTAS_PODIO));
+      l = l.slice(0, fin) + cola.slice(0, en[0]).replace(/\s+$/, '');
+    }
+    var conPalabras = !!(dicho && norm(dicho)), tr = [], rt = new RegExp(TROFEO_LADO.source, TROFEO_LADO.flags);
+    while ((m = rt.exec(l))) tr.push(m[2]);
+    if (tr.length) {
+      l = l.replace(TROFEO_LADO, '$1$2$3');
+      if (!dicho && tr.length === 1) dicho = sinMarcas(tr[0]);
+    }
+    var lados = dicho ? nombresDeLinea(l) : [];
+    var gan = lados.length >= 2 ? ladoDicho(dicho, lados) : null;
+    if (gan === null) return [l, null];
+    var segs = l.split(SEP_G);
+    if (segs.length === lados.length) {
+      var i = lados.indexOf(gan);
+      segs[i] = enNegrita(segs[i], conPalabras);
+      l = segs[0] + ms.map(function (x, j) { return x[1] + segs[j + 1]; }).join('');
+    }
+    return [l, gan];
+  }
+  function esLaFinal(m) { return nombreDeRonda(m[0]) === 'FINAL'; }
+  function renglones(ls) {
+    var out = [], final = false, camp = null;
+    ls.forEach(function (l0) {
+      l0 = tituloConVs(l0);
+      if (!SEP.test(l0)) {
+        var m = buscarRonda(l0);
+        if (m) final = esLaFinal(m);
+        else if (TERCER_ENC.test(l0)) final = false;
+        out.push(l0);
+        return;
+      }
+      dosBatallas(l0).forEach(function (l) {
+        var r = quienGanoEnElRenglon(sinCodigos(l));
+        out.push(r[0]);
+        if (final && r[1]) camp = [out.length, r[1]];
+      });
+    });
+    if (camp && !hayCampeon(out.join('\n'))) out.splice(camp[0], 0, 'CAMPEÓN: ' + camp[1]);
+    return out;
+  }
+  function esFinalista(resto, lados) {
+    var junta = function (x) { return norm(String(x || '').replace(HISTORIA, '')).replace(/(.)\1+/g, '$1'); };
+    var k = junta(resto), e = equipo(resto);
+    return coronaDeFinalista(resto, lados) || (!!k && lados.some(function (n) { return k === junta(n); })) ||
+      (!!e.length && lados.some(function (n) { return mismos(e, equipo(n)); }));
+  }
+  function podioSinCampeon(ls, junto) {
+    if (hayCampeon(ls.join('\n')) || !ls.some(function (l) { return l.indexOf(CORONA) >= 0 || PODIO_SUELTO.test(l); })) return ls;
+    var ifin = -1, final = false;
+    ls.forEach(function (l, i) {
+      var ns = nombresDeLinea(l), m = buscarRonda(l);
+      if (m && !ns.length) final = esLaFinal(m);
+      else if (CONTRA.test(l) && ns.length >= 2 && (final || (m && esLaFinal(m)))) ifin = i;
+    });
+    if (ifin < 0) {
+      // la final escrita en tres renglones («ojos» / «vs» / «player», WOF)
+      var jl = junto ? ls : unirContinuadas(ls.join('\n')).split('\n');
+      return jl.length < ls.length ? podioSinCampeon(jl, true) : ls;
+    }
+    var lados = nombresDeLinea(ls[ifin]), out = ls.slice(), puesto = false;
+    var bordes = PUNTAS_PODIO.concat([CORONA, '\u{1F3C6}', '\u{1F947}']);
+    for (var i = ifin + 1; i < out.length; i++) {
+      var p = PODIO_SUELTO.exec(out[i]);
+      if (!p || CONTRA.test(out[i])) continue;
+      var et = p[1] ? 'CAMPEÓN' : p[2] ? 'SUBCAMPEÓN' : '3ER PUESTO', j = i;
+      var resto = sinMarcas(quitarBordes(p[4], bordes));
+      if (!norm(resto) && p[1] && /^g/i.test(p[1])) {
+        for (j = i + 1; j < out.length && !out[j].trim(); j++) { /* el renglón de abajo */ }
+        if (j >= out.length) j = i;
+        resto = j > i ? sinMarcas(quitarBordes(out[j], bordes)) : '';
+      }
+      if (et === 'CAMPEÓN' && !puesto && norm(resto) && esFinalista(resto, lados)) {
+        out.splice(i, j - i + 1, 'CAMPEÓN: ' + resto);
+        puesto = true;
+      } else if (puesto && et !== 'CAMPEÓN' && norm(resto) && (et === '3ER PUESTO' || esFinalista(resto, lados))) {
+        out[i] = et + ': ' + resto;
+      }
+    }
+    if (!puesto) {
+      var con = lados.filter(function (n) { return n.indexOf(CORONA) >= 0; });
+      var antes = ls.some(function (l, k) { return k !== ifin && CONTRA.test(l) && l.indexOf(CORONA) >= 0; });
+      if (con.length === 1 && !antes) out.splice(ifin + 1, 0, 'CAMPEÓN: ' + con[0].split(CORONA).join('').trim());
+    }
+    return out;
+  }
+
   /* `escuchar.traducir()`: los dialectos de los otros servidores */
   /* 📦 el dialecto de caja de FMS Ceuta: `escuchar._caja()` (cada batalla en tres renglones dentro de un marco de
      `┃ ┣━━┫`), sólo si tres renglones o más empiezan con `┃`, `║` o `│` */
@@ -466,7 +646,10 @@
 
   function traducir(texto) {
     if (!texto) return texto || '';
-    texto = caja(texto);
+    // 👻 los caracteres invisibles que copia el teléfono: `escuchar.INVISIBLES`
+    texto = caja(texto.replace(/[\u200B\u2060\uFEFF]/g, ''));
+    // 🏁 el tercer puesto con otro nombre y la final en un solo renglón (19/12/2026)
+    texto = texto.replace(FINAL_BRONCE, 'TERCER LUGAR').replace(FINAL_EN_MEDIO, 'FINAL\n$1 vs $2');
     // 🔢 el dialecto de LKR: ver `numeradas()`
     texto = enfrentamiento(rondaPegada(numeradas(texto)));
     // el emoji entre dos `<>` de más (DIMENSIÓN DEL FREESTYLE)
@@ -477,11 +660,17 @@
     t = t.replace(VS_PROPIO, ' 🆚 ');
     // 🏛️ la RED BULL CREW de la ACADEMIA: el VS como texto, sin los marcos 〘〙 mal anidados ni la viñeta ➢
     t = t.replace(VS_TEXTO, function (m, off, s) { return pegado(s, off) ? m : ' 🆚 '; })
+      .replace(/([\u{1F1E6}-\u{1F1FF}])vs(?=\p{L})/giu, '$1 🆚 ')
       .replace(/[〘〙]/g, ' ').replace(/^[ \t]*[➢➤]+[ \t]*/gm, '');
     t = t.split('\n').map(vsDeVineta).join('\n');
     t = t.replace(/<a?:(\w+):\d+>/g, paisDelEmoji);
     t = t.replace(/:flag_([a-z]{2}):/g, function (_m, cc) { return bandera(cc); });
     t = t.split('\n').map(sinEspaciar).join('\n');
+    t = t.replace(PODIO_PALABRA, function (m, a, p, z, off, s) {
+      // `<:PrimerPuesto:123>` o `:PrimerPuesto:` como texto, nunca a medias ni pegado a una palabra
+      if (!!a !== !!z || (!a && (pegado(s, off) || /\d/.test(s.charAt(off + m.length))))) return m;
+      return ' ' + { p: '1ER', s: '2DO', t: '3ER' }[p.charAt(0).toLowerCase()] + ' PUESTO: ';
+    });
     t = t.replace(PODIO_PROPIO, function (_m, n) {
       return ' ' + { '1': '1ER', '2': '2DO', '3': '3ER' }[n] + ' PUESTO: ';
     });
@@ -514,8 +703,8 @@
     // 🤝 el emoji de vs adentro del segundo corchete separa a un equipo (`escuchar.traducir()`)
     t = t.replace(new RegExp('(\\][ \\t]*🆚[ \\t]*\\[[^\\[\\]\\n]*?' + BANDERA + '{2})[ \\t]*<a?:\\w*[vV][sS]\\w*:\\d+>[ \\t]*(?=\\p{L})',
       'gu'), '$1 - ');
-    t = t.replace(/⌞([^⌞⌝\n]{1,80})⌝/gu, function (_m, x) { return '⌞' + equipoDeBanderas(equipoConX(x)) + '⌝'; });
-    t = t.replace(/\[([^\[\]\n]{1,80})\]/gu, function (_m, x) { return '[' + equipoDeBanderas(equipoConX(x)) + ']'; });
+    t = t.replace(/⌞([^⌞⌝\n]{1,80})⌝/gu, function (_m, x) { return '⌞' + equipoDeBanderas(equipoConX(equipoConYs(x))) + '⌝'; });
+    t = t.replace(/\[([^\[\]\n]{1,80})\]/gu, function (_m, x) { return '[' + equipoDeBanderas(equipoConX(equipoConYs(x))) + ']'; });
     // 🔧 el `⌝` que falta al final del cruce (FMS Ceuta, 27/10): `escuchar.MARCO_SIN_CERRAR`
     // 🥉 el 2.º y el 3.º en un renglón (`SUBCAMPEÓN: X 🥉 | Y`, DDS, #578): `escuchar._podio_partido()`
     var ls0 = t.split('\n').map(podioPartido).join('\n').split('\n');
@@ -524,7 +713,7 @@
       var sig0 = ls0.slice(i0 + 1).find(function (x) { return x.trim(); }) || '';
       if (sig0.replace(/^\s+/, '').charAt(0) === '⌞') ls0[i0] = ls0[i0].replace(/\s+$/, '') + '⌝';
     }
-    var ls = podioConMedallas(ls0);
+    var ls = podioSinCampeon(podioConMedallas(renglones(ls0)));
     for (var i = 0; i < ls.length; i++) {
       var l = ls[i];
       // la medalla sola de encabezado (`# ••• 🥉 •••`): abajo va la batalla por el tercero
@@ -548,7 +737,9 @@
   /* `escuchar.RONDA_NUMERADA`: las rondas que se pueden escribir con un título por cruce */
   var RONDA_NUMERADA = ['DIECISEISAVOS', 'OCTAVOS', 'CUARTOS', 'SEMIFINALES'];
   function buscarRonda(l) {
-    var re = new RegExp(RONDA_ALT, 'gi'), m;
+    // ⚠️ el borde de atrás, en la expresión: «SEMI- FINALS» (FFA, MUSSITO, #743, 02/12/2026) es SEMI, y sin él se probaba
+    // «SEMI- FINAL», que sigue en «S», y no quedaba ninguna: las semis se sumaban a los cuartos en vivo, y en el ciclo no
+    var re = new RegExp('(?:' + RONDA_ALT + ')(?![\\p{L}\\p{N}_])', 'giu'), m;
     while ((m = re.exec(l))) {
       var antes = Array.from(l.slice(0, m.index)).pop() || '';
       var despues = Array.from(l.slice(m.index + m[0].length))[0] || '';
@@ -582,7 +773,9 @@
   function nombresDeLinea(l) {
     var i, lados, enm, cortos, segs;
     // `[Nombre del equipo (A y B)]` -> `[A + B]` (`escuchar.EQUIPO_NOMBRADO`)
-    l = String(l || '').replace(EQUIPO_NOMBRADO, function (_m, a, adentro, c) {
+    l = String(l || '').replace(EQUIPO_NOMBRADO, function (m, a, adentro, c) {
+      // ⚠️ si lo de afuera tiene su bandera es una persona con sus refuerzos (DW, #670): `escuchar.nombres_de_linea()`
+      if (new RegExp(BANDERA + '{2}', 'u').test(m.slice(0, m.lastIndexOf('(' + adentro)))) return m;
       return a + adentro.replace(/\s+(?:y|e)\s+|\s*&\s*/gi, ' + ') + c;
     });
     // la viñeta se mira antes de que la etiqueta del cruce se la lleve (`ladoCortoVale()`)
@@ -1212,7 +1405,8 @@
         if ((k && norm(pedazos[p]).indexOf(k) >= 0) || (ids.length && ids.every(function (x) { return enP.indexOf(x) >= 0; }))) j = p;
       }
       if (j < 0) return null;
-      out.push(esNegrita(pedazos[j]));
+      // 2 = lo dice con palabras: ver `DICHO`
+      out.push(esNegrita(pedazos[j]) ? (pedazos[j].indexOf(DICHO) >= 0 ? 2 : true) : false);
       desde = j + 1;
     }
     return out;
@@ -1233,6 +1427,10 @@
      después» o porque la última ronda no dice campeón, con el lado en negrita. 🔑 Y LA RONDA SIGUIENTE MANDA, salvo que el
      que «sigue» vuelva como revivido (Dlx, 14/10/2026; ME QUISIERA MORIR, #454: «onzas.s🇻🇪(r)»): ahí gana la negrita.
      ⚠️ El tercer puesto no cuenta ni se llena: en Python todavía no tiene ganador cuando se mira la negrita */
+  /* sin ganador porque nadie sigue, porque la última no dice campeón, o —de a dos— porque «pasan los dos» */
+  function seLlena(x) {
+    return !!(x[3] && (x[3].motivo === 'nadie' || x[3].motivo === 'sinCampeon' || (x[0].length === 2 && x[2] === 'pasan 2')));
+  }
   function porNegrita(res, rs, texto) {
     var rev = new Set(), t = plano(texto), m;
     if (MARCA_REVIVIDO.test(t)) {
@@ -1242,7 +1440,7 @@
     // sin una batalla que llenar ni un ganador que volvió como revivido, la negrita no cambia nada: ni se mira
     var algo = res.some(function (R) {
       return R[0] !== 'TERCER LUGAR' && R[1].some(function (x) {
-        return x[1] ? rev.has(clave(x[1])) : !!(x[3] && (x[3].motivo === 'nadie' || x[3].motivo === 'sinCampeon'));
+        return x[1] ? rev.has(clave(x[1])) : seLlena(x);
       });
     });
     if (!algo) return res;
@@ -1252,8 +1450,9 @@
     var cual = function (i, k) {
       var fl = negr[i][1][k], lados = res[i][1][k][0];
       if (!fl || fl.filter(Boolean).length !== 1 || fl.length !== lados.length) return null;
-      return lados[fl.indexOf(true)];
+      return lados[fl.findIndex(Boolean)];
     };
+    var dicho = function (i, k) { return (negr[i][1][k] || []).indexOf(2) >= 0; };
     var bien = 0, mal = 0, contra = [];
     res.forEach(function (R, i) {
       if (R[0] === 'TERCER LUGAR') return;
@@ -1265,13 +1464,13 @@
         else mal++;
       });
     });
-    if (bien < 3 || mal) return res;
-    contra.forEach(function (c) { c[0][1] = c[1]; c[0][3] = { via: 'negrita' }; });
+    var fia = bien >= 3 && !mal;
+    if (fia) contra.forEach(function (c) { c[0][1] = c[1]; c[0][3] = { via: 'negrita' }; });
     res.forEach(function (R, i) {
       R[1].forEach(function (x, k) {
-        if (x[1] || !x[3] || (x[3].motivo !== 'nadie' && x[3].motivo !== 'sinCampeon')) return;
+        if (x[1] || !seLlena(x)) return;
         var n = cual(i, k);
-        if (n !== null) { x[1] = n; x[2] = ''; x[3] = { via: 'negrita' }; }
+        if (n !== null && (fia || dicho(i, k))) { x[1] = n; x[2] = ''; x[3] = { via: 'negrita' }; }
       });
     });
     return res;
@@ -1299,7 +1498,21 @@
      `escuchar.CAMPEON` (la `u`): sin ella una bandera cuenta cuatro y no dos, y la línea se cortaba antes que en Python.
      Con el parecido de `campeonDe()` eso importa: FATS BATTLES PALOOZA FECHA 7 (ACAD, #491, 19/10/2026) escribe el
      equipo campeón de cinco con sus banderas, y cortado en otro lugar ya no se parecía al lado (punto 32) */
+  /* `escuchar.busca_campeon()`: el texto desde la primera batalla, si ahí abajo hay una línea del campeón; si no, todo.
+     El título puede decir CAMPEÓN: «VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS» (DW, #670) */
+  function desdeElCuadro(texto) {
+    var ls = String(texto || '').split('\n'), d = 0;
+    for (var i = 0; i < ls.length; i++) {
+      if (SEP.test(ls[i]) && nombresDeLinea(ls[i]).length >= 2) {
+        var r = texto.slice(d);
+        return hayCampeon(r) ? r : texto;
+      }
+      d += ls[i].length + 1;
+    }
+    return texto;
+  }
   function lineaCampeon(texto) {
+    texto = desdeElCuadro(texto);
     var re = /(SUB[\s\-]*)?(?:CAMPE[OÓ]N|\b(?:1\s*(?:ER|RO)|PRIMER)\s+(?:PUESTO|LUGAR))\s*:?\s*[*_`~|┋]*\s*([^\n]{1,60})/giu, m;
     while ((m = re.exec(texto))) { if (!m[1]) return m[2].trim(); }
     return '';
@@ -1308,6 +1521,7 @@
      campeón —el nombre puede estar ahí, o seguir ahí: «CAMPEON: Hassan🇪🇬 +» y
      abajo el resto del equipo (EL RAP FECHA 5)—, salvo que sea el del segundo */
   function renglonDeAbajo(texto) {
+    texto = desdeElCuadro(texto);
     var re = /(SUB[\s\-]*)?(?:CAMPE[OÓ]N|\b(?:1\s*(?:ER|RO)|PRIMER)\s+(?:PUESTO|LUGAR))\s*:?\s*[*_`~|┋]*\s*([^\n]{1,60})/giu, m;
     while ((m = re.exec(texto)) && m[1]) { /* el del SUB-campeón no */ }
     if (!m) return '';

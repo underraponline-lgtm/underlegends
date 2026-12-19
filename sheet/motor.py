@@ -1296,6 +1296,18 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
         d['posicion'] = ETIQUETA.get(alto[0], alto[0])
         d['notas'] += 'Drafteado '
 
+    # 🏆 Y QUIEN SUMÓ EN DOS EQUIPOS QUEDA EN SU MEJOR PUESTO (19/12/2026). En GRAND THEFT AUTO (UFLUC, #686) Emi perdió la
+    # semi con Cinexfilo y el equipo que les ganó se lo llevó a la final, que ganaron: cobraba bien su parte de los dos
+    # puestos, pero figuraba «Semifinal» —el último que se le sumó, y la semi se paga después de la final—. Sin la palabra
+    # Campeón no hay título, ni Drop, ni su nombre en el aviso ni en el Salón. Eran 7 personas en 6 eventos (#355, #411,
+    # #486, #629, #686, #724). Los puntos no cambian. ⚠️ No la doble eliminación ni las vidas, que pagan por lugar
+    if not (doble or vidas):
+        for q, ap in aportes.items():
+            d = res.get(q)
+            con = [x for x, _c in ap if x in ORDEN_P]
+            if d and q not in revividos and q not in drafteados and len(con) > 1:
+                d['posicion'] = ETIQUETA.get(max(con, key=ORDEN_P.index), d['posicion'])
+
     # 🪜 EL PISO DE LOS EQUIPOS. Dlx, 12/10/2026, «5. Me gusta»: en una llave que arranca de a uno y sigue por equipos
     # —la Fecha Rempalago Vol. 64 (#456): cuartos de a 3 y 4, semis y final de a 2, 3 y 4— el subcampeón (5.000) se
     # repartía entre cuatro y Guess, que ganó su cuartos y su semi, cobraba 1.250: menos que los que perdieron en
@@ -2391,6 +2403,13 @@ def _self_check():
        and 'MOTOR V8' not in _pa and not any(__import__('equipos').es_duelo(d.get('a'), d.get('b'), d.get('ganador')) for d in _am['duelos'])
        and any(a.startswith('MISMO LADO:') and 'pelean en la misma batalla' in a for a in _am['avisos']),
        '%s · %s' % (_pa, [a for a in _am['avisos'] if 'MISMO' in a]))
+    # 🏆 quien perdió la semi con un equipo y ganó la final con otro es campeón (GRAND THEFT AUTO, UFLUC, #686, 19/12/2026)
+    _gta = procesar([{'ronda': 'semifinales', 'ladoA': 'Mathias + Molusco', 'ladoB': 'Emi + Cinex', 'ganador': 'Mathias + Molusco'},
+                     {'ronda': 'final', 'ladoA': 'Mathias + Molusco + Emi', 'ladoB': 'Glock + Cinex', 'ganador': 'Mathias + Molusco + Emi'}],
+                    num=1, fecha='22/11', servidor='UFLUC', participantes=12, tab=t16, mods=mods, resolver=_yo)
+    _pg = {r['rapero']: (r['posicion'], r['puntos']) for r in _gta['resultados']}
+    ok('el que perdió la semi y ganó la final con otro equipo figura Campeón, y cobra su parte de las dos',
+       _pg['Emi'][0] == _pg['Molusco'][0] == 'Campeón' and _pg['Cinex'][0] == 'Subcampeón' and _pg['Emi'][1] > _pg['Molusco'][1], '%s' % _pg)
 
     mal = nonlocal_mal[0]
     print('')

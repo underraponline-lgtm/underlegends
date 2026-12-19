@@ -44,6 +44,19 @@ CACHE = os.path.join(BASE, '.cache')
 HALLAZGOS = os.path.join(CACHE, 'lector_hallazgos.pkl')
 
 
+def _retraducir(E, hallazgos):
+    """🔴 EL TEXTO SE VUELVE A TRADUCIR CON EL CÓDIGO DE CADA LADO (19/12/2026). La lectura guardada traía `texto`, que ya
+    pasó por `escuchar.traducir()`: los dos lados leían la traducción de quien la guardó, y un cambio en `traducir()` o en
+    `plano()` —que es donde están casi todas las reglas de los dialectos— daba «✅ nada cambió». Con `crudo` (lo que guarda
+    `barrer()`) cada uno traduce lo suyo. Una llave leída de una imagen o con su fase previa pegada queda como vino."""
+    n = 0
+    for h in hallazgos:
+        if h.get('crudo') and not h.get('imagen') and not h.get('fase_previa'):
+            h['texto'] = E.traducir(E.plano(h['crudo']))
+            n += 1
+    return n
+
+
 def _hijo(raiz, salida):
     """Dentro del proceso hijo: el lector de `raiz`, en seco, espiado."""
     sys.path[:0] = [os.path.join(raiz, 'bot'), os.path.join(raiz, 'sheet'), raiz]
@@ -54,7 +67,9 @@ def _hijo(raiz, salida):
     def _escuchar(s, *a, **k):
         if os.path.exists(HALLAZGOS):
             with open(HALLAZGOS, 'rb') as f:
-                return pickle.load(f)
+                r = pickle.load(f)
+            _retraducir(E, r[0])
+            return r
         # la memoria del barrido y la de #veredictos, lejos de datos/
         E.MEMORIA = os.path.join(CACHE, 'lector_canales.json')
         E.VER_MEMORIA = os.path.join(CACHE, 'lector_veredictos.json')

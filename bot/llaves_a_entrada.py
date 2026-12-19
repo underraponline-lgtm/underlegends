@@ -4825,7 +4825,10 @@ def marcar_revividos(filas, textos=(), formato=''):
     drafteados = set()
     # 1. la notacion, en el texto crudo: `(R)`, `1R` y la «R» suelta después de la bandera
     for t in textos:
-        for m in list(REVIVIDO_MARCA.finditer(t or '')) + list(REVIVIDO_R.finditer(t or '')):
+        # ⚠️ la primera, sólo si hay una marca (19/12/2026): sin marcos en el texto prueba cada lugar contra todo lo que sigue, y
+        # `19 CUP X GDF` (DDF, 02/12) tardaba minutos. Ver `escuchar._por_negrita()`
+        for m in (list(REVIVIDO_MARCA.finditer(t or '')) if E._MARCA_REVIVIDO.search(t or '') else []) + \
+                list(REVIVIDO_R.finditer(t or '')):
             k = E.norm(m.group(1))
             if k:
                 revividos.setdefault(k, m.group(1).strip())
