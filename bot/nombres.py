@@ -338,6 +338,85 @@ def reconocer():
 
 
 # ── self-check ───────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+# ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# 4 · CUÁL DE LOS QUE YA ESTÁN (19/12/2026)
+# ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Dlx: «que los detectores de las ligas tengan el conocimiento que tiene la detección de las llaves». Las dos lecturas se
+# hacen la misma pregunta —¿este nombre escrito distinto es uno de los que YA están en esta llave, o en esta batalla?— y cada
+# una tenía su respuesta: el lector de llaves, `una_letra()` y `grafia_cerca()`; el de ligas, cuatro maneras de buscar cuál de
+# los dos. ⚠️ Esto NO reconoce a nadie de la Lista (eso es el escalón 3, sin parecidos): elige entre pocos que ya están.
+
+#: el principio del nombre y el nombre con una letra cambiada, desde cuántas letras. Ver `grafia_cerca()`
+GRAFIA_PREFIJO = 5
+GRAFIA_LETRA = 5
+#: el parecido para elegir entre los DOS de una batalla, y cuánto tiene que sacarle al otro
+DOS_PISO, DOS_MARGEN = 0.8, 0.15
+
+
+def una_letra(a, b):
+    """¿`a` y `b` difieren en UNA letra: agregada, sacada, cambiada o dos seguidas dadas vuelta? (`decidir._letras()`)"""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
+    corto, largo = sorted((a, b), key=len)
+    return any(largo[:i] + largo[i + 1:] == corto for i in range(len(largo)))
+
+
+def grafia_cerca(k, t):
+    """`'prefijo'`, `'una letra'` o `None`: ¿el nombre de la llave `k` es una grafía corta o con una letra cambiada de
+    `t`? Los dos ya normalizados (`escuchar.norm()`).
+
+    ⚠️ EL CORTO ES EL DE LA LLAVE, NUNCA AL REVÉS: la llave abrevia («OJITOS» de «Ojitos melancólicos», «LOBO E.» de
+    «Lobo Estepario»). Al revés, un renglón roto se volvía alguien: en DENME MODERADOR LPM (URBF, 28/09) la semi dice
+    «Prosu velatz player erian 7», cinco nombres pegados, y como empieza con «prosu» le daba a Prosu el triple de
+    cuartos que jugó con Velatz y Player. «LANCER L» contra el alias «Lancer» es una letra de más, no un prefijo."""
+    if not k or not t or k == t:
+        return None
+    if GRAFIA_PREFIJO <= len(k) < len(t) and t.startswith(k):
+        return 'prefijo'
+    if min(len(k), len(t)) >= GRAFIA_LETRA and una_letra(k, t):
+        return 'una letra'
+    return None
+
+
+def cual_de_dos(k, ka, kb):
+    """`'a'`, `'b'` o `None`: ¿cuál de los dos de una batalla es `k`, escrito parecido? Las tres claves ya sin adornos. Uno de
+    los dos tiene que parecerse claramente y el otro no: «LIZENNIN» de LIZZENIN contra LAST (LKR), «AL FIN PAPA» de AFIN PAPA
+    (FMS Ceuta), «KEIDER» de JEIXDER contra nadie que se le parezca. ⚠️ Su gemela, en `bot/paginas/llave_vivo.js`
+    (`cualDeDos()`), la usa `bot/ligas_vivo.js`."""
+    import difflib
+    if not k or not ka or not kb or ka == kb:
+        return None
+    ra, rb = (difflib.SequenceMatcher(None, k, x).ratio() for x in (ka, kb))
+    if max(ra, rb) < DOS_PISO or abs(ra - rb) < DOS_MARGEN:
+        return None
+    return 'a' if ra > rb else 'b'
+
+
+def misma_grafia(nombres, conoce, clave_de=None):
+    """`{escrito: el de la lista de al lado}`: en un grupo que se conoce —una liga, una llave—, el nombre que NADIE conoce y es la
+    grafía cerca (`grafia_cerca()`) de UNO SOLO de los que sí: «TOKYO» en la liga de TOKIO, «LIZZENIN» en la de LIZENNIN.
+    `conoce(nombre)`: ¿es alguien de la Lista? ⚠️ Entre dos que se conocen no junta nunca: GUTI y GUTY son dos cuentas. Y si
+    calza con dos, con ninguno. Pura."""
+    k = clave_de or clave
+    si = {}
+    for n in nombres:
+        if k(n) and conoce(n):
+            si.setdefault(k(n), n)
+    out = {}
+    for n in nombres:
+        if not k(n) or k(n) in si or conoce(n):
+            continue
+        cs = [t for t in si if grafia_cerca(k(n), t) or una_letra(k(n), t) and min(len(k(n)), len(t)) >= GRAFIA_LETRA]
+        if len(cs) == 1:
+            out[n] = si[cs[0]]
+    return out
+
+
 def _self_check():
     print('\n══ EL RECONOCIMIENTO DE NOMBRES ══\n')
     mal = 0
@@ -383,6 +462,14 @@ def _self_check():
        and R.de_anuncio({'orgs': [{'n': 'yo', 'id': '3'}], 'organizador': 'yo'}) == ['Drexx']
        and R.de_anuncio({'organizador': 'CUPOS: 16', 'nombre': 'X'}) == [],
        'los organizadores de un anuncio: de a uno, con su nombre de la Lista, sin repetir; «yo» es quien publicó')
+    ok(cual_de_dos('lizennin', 'last', 'lizzenin') == 'b' and cual_de_dos('alfinpapa', 'last', 'afinpapa') == 'b'
+       and cual_de_dos('last', 'lasti', 'lastu') is None and cual_de_dos('replica', 'ana', 'bea') is None
+       and cual_de_dos('', 'ana', 'bea') is None,
+       'cuál de los dos de una batalla: el que se parece claramente; si se parecen los dos, ninguno')
+    _c = {'TOKIO', 'GUTI', 'GUTY', 'LAST'}.__contains__
+    ok(misma_grafia(['TOKIO', 'TOKYO', 'GUTI', 'GUTY', 'LAST', 'ZAIK'], _c) == {'TOKYO': 'TOKIO'}
+       and misma_grafia(['GUTI', 'GUTY', 'GUTU'], _c) == {},
+       'en un grupo, la grafía que nadie conoce de uno solo que sí; GUTI y GUTY son dos')
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal == 0
 

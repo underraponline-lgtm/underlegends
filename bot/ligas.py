@@ -79,6 +79,7 @@ BASE = os.path.dirname(SCR)
 for _p in (SCR, BASE, os.path.join(BASE, 'sheet')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+import nombres as _NB  # noqa: E402  cuál de los dos y la misma grafía: las reglas del lector de llaves
 
 SALIDA = os.path.join(BASE, 'datos', 'ligas.json')
 
@@ -843,7 +844,8 @@ def _fd(msgs):
 # solo, o «GANADOR Replica», abre la réplica, que se cierra con otro «GANADOR». Y al cierre también le dicen por el apodo
 # («GLOCK» por Mc_Glock, «SOUL» por Soul B): lo resuelve `_cual()`, como en FDS. Sin cierre, la batalla queda pendiente.
 #: «# MAKMA +3PTO», «# TOKIO+3»: quien suma 3 ganó directo; quien suma 2, en réplica (el +1 es del que perdió)
-MAS_PUNTOS = re.compile(r'^#*\s*(.+?)\s*\+\s*([23])\s*(?:PTOS?|PTS?|PUNTOS?)?\s*$', re.I)
+#: 🏁 y con la «W» de la victoria atrás: «# LEONAR T +3🇲🇽W» (LKR Champions League, 14/12/2026) no cerraba ninguna batalla
+MAS_PUNTOS = re.compile(r'^#*\s*(.+?)\s*\+\s*([23])\s*(?:PTOS?|PTS?|PUNTOS?)?\s*(?:W(?:IN)?)?\s*$', re.I)
 #: «# TEITO X LA MINIMA»
 X_MINIMA = re.compile(r'^#*\s*(.+?)\s+X\s+LA\s+MINIMA\b', re.I)
 #: 🧮 EL PUNTAJE DE CADA UNO, AUNQUE NO HAYA CIERRE (FMS LATAM, 15/11/2026; Krish, que la organiza: «la liga de LKR que
@@ -901,7 +903,11 @@ def _lado_k(texto, a, b):
     cands = {c for c in ws + [ws[i] + ws[i + 1] for i in range(len(ws) - 1)] if len(c) >= 4}
     ok = [x for x, n in (('a', a), ('b', b)) if len(clave(n)) >= 4 and any(clave(n).startswith(c) or c.startswith(clave(n))
                                                                          for c in cands)]
-    return ok[0] if len(ok) == 1 else None
+    if len(ok) == 1:
+        return ok[0]
+    # 🤝 y con una letra cambiada, la misma regla del lector de llaves (`nombres.cual_de_dos()`, 19/12/2026): «# LIZENNIN
+    # +3PTO» cierra la de «LAST 🆚 LIZZENIN» (FMS Argentina, LKR, 13/12), y «AL FIN PAPA 41» es AFIN PAPA (FMS Ceuta)
+    return _NB.cual_de_dos(clave(re.sub(r'[\d.,+\-=:]+', ' ', _plano(texto))), clave(a), clave(b)) if not ok else None
 
 
 def puntajes_k(linea):
@@ -1057,6 +1063,13 @@ def _lk(msgs):
                     b['rep'] = True
                     continue
                 # «MARCOS DF», «NINGUNO VINO»: no se jugó. Con el nombre de uno de los dos: un «# DFS :» de título no es
+                # ✋ la mano sola después de la réplica, como en FMS Perú (`_d2()`): «# REPLICA» y abajo «👉» es el de la derecha
+                # (Adrianex vs Krish, FMS Ceuta, 29/11/2026). Sólo con la réplica marcada: antes es el voto de un jurado
+                if b['rep'] and not re.search(r'[^\W_]', pl):
+                    iz, de = bool(FLECHA_IZQ.search(pl)), bool(FLECHA_DER.search(pl))
+                    if iz != de:
+                        b['gana'], b['como'] = b['a' if iz else 'b'], 'replica'
+                        continue
                 df = DF_LINEA.search(pl)
                 lado_df = _lado_k(DF_LINEA.sub(' ', pl), b['a'], b['b']) if df else None
                 if df and len(pl.split()) <= 5 and (re.search(r'NINGUNO', pl, re.I) or lado_df):
@@ -1125,7 +1138,7 @@ def _lk(msgs):
                         continue
                     mas = MAS_PUNTOS.match(pt)
                     if mas:
-                        lado = _quien(mas.group(1), b['a'], b['b'])
+                        lado = _lado_k(mas.group(1), b['a'], b['b'])
                         if lado:
                             b['gana'], b['como'] = b[lado], 'directa' if mas.group(2) == '3' else 'replica'
                         continue
@@ -1363,7 +1376,7 @@ def leer_liga(lid, msgs, ptb=None, dfs=None, nulas=None):
 REPETIDA_DIAS = CIERRA_DIAS
 
 
-def repasar(bats, cs=None):
+def repasar(bats, cs=None, conoce=None):
     """🧹 Lo GUARDADO, con las reglas de hoy (`correr()`, antes de seguir con lo leído). Punto 42 de la auditoría de los
     lectores (19/11/2026): `correr()` une lo leído con lo que ya tenía y nunca saca una pendiente, y un arreglo al lector
     no llegaba a lo que el canal ya no vuelve a mostrar (se leen 200 mensajes por corrida). Tres cosas:
@@ -1401,6 +1414,17 @@ def repasar(bats, cs=None):
         if na != b[3] and re.search(r'[A-Za-z]', na):
             b = [b[0], b[1], b[2], na, b[4], na if b[5] and clave(b[5]) == clave(b[3]) else b[5]] + list(b[6:])
         out.append(b)
+    # 🔤 LA MISMA PERSONA CON DOS GRAFÍAS EN LA MISMA LIGA, COMO EN UNA LLAVE (19/12/2026; `nombres.misma_grafia()`): «TOKYO»
+    # en la liga de TOKIO, «LIZZENIN» en la de LIZENNIN, «JAHNOH», «KASAAXT», «Herorah». Eran otra fila de la tabla y otro
+    # que nadie conoce en los duelos. ⚠️ Sólo el nombre que NO es de nadie de la Lista hacia UNO que sí (`conoce`), así que
+    # GUTI y GUTY (dos cuentas) siguen siendo dos; y nunca los dos de una misma batalla
+    if conoce:
+        ns = [n for b in out for n in (b[3], b[4])]
+        pares = {frozenset((clave(b[3]), clave(b[4]))) for b in out}
+        va = {n: t for n, t in _NB.misma_grafia(list(dict.fromkeys(ns)), conoce, clave).items()
+              if frozenset((clave(n), clave(t))) not in pares}
+        out = [[b[0], b[1], b[2], va.get(b[3], b[3]), va.get(b[4], b[4]), va.get(b[5], b[5])] + list(b[6:])
+               if b[3] in va or b[4] in va else b for b in out]
     fuera = set()
     for i, b in enumerate(out):
         if b[5] or str(b[0]).split('-')[0] in nombradas:
@@ -1414,6 +1438,24 @@ def repasar(bats, cs=None):
                 fuera.add(i)
                 break
     return [b for i, b in enumerate(out) if i not in fuera]
+
+
+_LISTA = [None]
+
+
+def conocidos(sv):
+    """`nombre -> bool`: ¿es alguien de la Lista, por su nombre, un AKA o el nombre que usa en ESE servidor (`por_servidor()`,
+    «FORCE» en Urban es ForceGP)? Para `repasar()`. Si la Lista no se puede leer, nadie se conoce y no se junta nada."""
+    if _LISTA[0] is None:
+        try:
+            with io.open(os.path.join(BASE, 'datos', 'padron.json'), encoding='utf-8') as f:
+                raws = {p.get('raw') for p in json.load(f) or [] if p.get('raw')}
+            _LISTA[0] = (raws, _resolvedor_de(), por_servidor())
+        except (OSError, ValueError):
+            _LISTA[0] = (set(), lambda x: x, {})
+    raws, r, ps = _LISTA[0]
+    sv_m = ps.get(sv) or {}
+    return lambda n: r(sv_m.get(clave(n)) or n) in raws
 
 
 def cambios_staff():
@@ -2811,7 +2853,7 @@ def correr(aplicar=False):
         cs = (staff.get(lid) or []) if staff is not None else list(v.get('cambios') or [])
         # 🧹 y lo guardado con las reglas de hoy: lo que no es una batalla, la jornada pegada al nombre y la pendiente cuyo
         # par cerró después (`repasar()`, punto 42 de la auditoría del 19/11/2026). Lo nuevo ya viene así
-        bats = repasar([guardadas[k] for k in sorted(guardadas, key=_orden)], cs)
+        bats = repasar([guardadas[k] for k in sorted(guardadas, key=_orden)], cs, conocidos(L.get('sv')))
         # 📋 las FMH publican un RESUMEN con su tabla: cierra lo que el canal de veredictos dejó pendiente (`u_resumen()`)
         if L['fam'] == 'U' and L.get('tabla') and L['tabla'] not in muerto and any(not b[5] for b in bats):
             if L['tabla'] not in por_tabla:
@@ -3999,6 +4041,12 @@ def _self_check():
     # sin pedir que la de después esté cerrada (`not x[5]`), la del 19/10 se perdía y nada se ponía rojo
     wse = [['1561878838181629982', '2026-10-19T23:08:53Z', 2, 'ADRIAGNER', 'TOKIO', '', '', ''],
            ['1562828337028665354', '2026-10-22T14:01:51Z', 2, 'ADRIAGNER', 'TOKIO', '', '', '']]
+    # 🔤 la misma persona con dos grafías en una liga (19/12/2026): sólo la que nadie conoce, hacia una que sí
+    _tk = [['1', '2026-12-04T00:00:00Z', None, 'TOKYO', 'MARTÍNEZ', 'TOKYO', 'directa', ''], ['2', '2026-12-05T00:00:00Z', None, 'TOKIO', 'LAST', 'LAST', 'directa', ''],
+           ['3', '2026-12-06T00:00:00Z', None, 'GUTI', 'GUTY', 'GUTI', 'directa', ''], ['4', '2026-12-07T00:00:00Z', None, 'LASTT', 'LAST', 'LASTT', 'directa', '']]
+    _rt = repasar(_tk, None, {'TOKIO', 'MARTÍNEZ', 'LAST', 'GUTI', 'GUTY'}.__contains__)
+    ok([x[3:6] for x in _rt] == [['TOKIO', 'MARTÍNEZ', 'TOKIO'], ['TOKIO', 'LAST', 'LAST'], ['GUTI', 'GUTY', 'GUTI'], ['LASTT', 'LAST', 'LASTT']]
+       and repasar(_tk) == _tk, 'TOKYO es TOKIO en su liga; GUTI y GUTY son dos, y los dos de una batalla nunca se juntan', str(_rt))
     ok(all(len(repasar(x)) == 2 for x in (gut, ceu, rev, lej, wse)),
        'no se saca: GUTI pendiente con GUTY cerrada (dos cuentas), otra jornada, la pendiente de después, la de 30 días '
        'antes y la que tiene otra pendiente después (ADRIAGNER vs TOKIO, World Series, 19/10 y 22/10)',

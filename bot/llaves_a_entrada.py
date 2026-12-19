@@ -76,6 +76,7 @@ except AttributeError:
     pass
 
 import escuchar as E                                     # noqa: E402
+import nombres as NB                                     # noqa: E402  las reglas de grafía, las mismas del lector de ligas
 from comun import temporada as TEMP                      # noqa: E402
 
 # ⚠️ Por debajo de esto el plantel no identifica nada: una final suelta
@@ -2903,42 +2904,18 @@ def _en_cada_nombre(filas, f):
 # sigue siendo Soulb en la #648.
 
 #: el comienzo de otro nombre, desde estas letras: «OJITOS» de «Ojitos melancólicos», «LOBO E.» de «Lobo Estepario»
-GRAFIA_PREFIJO = 5
+GRAFIA_PREFIJO = NB.GRAFIA_PREFIJO
 #: una letra de diferencia, desde estas —las de `decidir.TIPEO_MIN`—: «Park ji sunk» y «Park-Ji Sung», «LANCER L» y
 #: el alias «Lancer»
-GRAFIA_LETRA = 5
+GRAFIA_LETRA = NB.GRAFIA_LETRA
+#: 🤝 las dos reglas viven en `bot/nombres.py` desde el 19/12/2026: el lector de ligas usa las mismas
+una_letra, grafia_cerca = NB.una_letra, NB.grafia_cerca
+
+
 #: las inscripciones de ESTE evento: las del servidor desde estas horas antes de la llave hasta su última edición. LKR
 #: hace eventos cada hora: la cuenta de Player se anotó «player» a las 8:47 PM y «Lancer lirical» a las 9:39 PM del
 #: 17/11, y la #659 se publicó a las 9:50 PM; con dos nombres en la ventana, esa cuenta no cuenta como inscripción
 GRAFIA_VENTANA_H = 3
-
-
-def una_letra(a, b):
-    """¿`a` y `b` difieren en UNA letra: agregada, sacada, cambiada o dos seguidas dadas vuelta? (`decidir._letras()`)"""
-    if a == b or abs(len(a) - len(b)) > 1:
-        return False
-    if len(a) == len(b):
-        d = [i for i in range(len(a)) if a[i] != b[i]]
-        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
-    corto, largo = sorted((a, b), key=len)
-    return any(largo[:i] + largo[i + 1:] == corto for i in range(len(largo)))
-
-
-def grafia_cerca(k, t):
-    """`'prefijo'`, `'una letra'` o `None`: ¿el nombre de la llave `k` es una grafía corta o con una letra cambiada de
-    `t`? Los dos ya normalizados (`escuchar.norm()`).
-
-    ⚠️ EL CORTO ES EL DE LA LLAVE, NUNCA AL REVÉS: la llave abrevia («OJITOS» de «Ojitos melancólicos», «LOBO E.» de
-    «Lobo Estepario»). Al revés, un renglón roto se volvía alguien: en DENME MODERADOR LPM (URBF, 28/09) la semi dice
-    «Prosu velatz player erian 7», cinco nombres pegados, y como empieza con «prosu» le daba a Prosu el triple de
-    cuartos que jugó con Velatz y Player. «LANCER L» contra el alias «Lancer» es una letra de más, no un prefijo."""
-    if not k or not t or k == t:
-        return None
-    if GRAFIA_PREFIJO <= len(k) < len(t) and t.startswith(k):
-        return 'prefijo'
-    if min(len(k), len(t)) >= GRAFIA_LETRA and una_letra(k, t):
-        return 'una letra'
-    return None
 
 
 _HIST = [None]

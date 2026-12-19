@@ -1307,6 +1307,14 @@
     var k = cercano(nx, Array.from(mapa.keys()), corte == null ? 0.72 : corte);
     return k === null ? null : mapa.get(k);
   }
+  /* 🤝 `nombres.cual_de_dos()`: cuál de los dos de una batalla es `k`, escrito parecido (las tres claves ya sin adornos). La
+     usa `bot/ligas_vivo.js`, así que el lector de ligas y el de llaves tienen una sola regla (19/12/2026) */
+  function cualDeDos(k, ka, kb) {
+    if (!k || !ka || !kb || ka === kb) return null;
+    var a = Array.from(k), ra = ratioSM(a, prepararSM(ka)), rb = ratioSM(a, prepararSM(kb));
+    if (Math.max(ra, rb) < 0.8 || Math.abs(ra - rb) < 0.15) return null;
+    return ra > rb ? 'a' : 'b';
+  }
   function sinHistoria(s) { return String(s == null ? '' : s).replace(HISTORIA, ''); }
   /* `escuchar._explicado()`: ¿algún lado de esta ronda ES `x` por su propio nombre, igual o parecido? */
   function explicado(x, bats) {
@@ -3040,7 +3048,7 @@
     return null;
   }
 
-  var LlaveVivo = { plano: plano, traducir: traducir, norm: norm, nombresDeLinea: nombresDeLinea,
+  var LlaveVivo = { cualDeDos: cualDeDos, plano: plano, traducir: traducir, norm: norm, nombresDeLinea: nombresDeLinea,
     llavesDeVeredictos: llavesDeVeredictos,
     deEvento: deEvento, asignar: asignar, porNombre: porNombre, huerfana: huerfana, chocan: chocanEv, numeros: numerosEv,
     serie: serieEv, formaAnuncio: formaAnuncioEv, formaDelAnuncio: formaDelAnuncioEv, formaLlave: formaLlaveEv,
