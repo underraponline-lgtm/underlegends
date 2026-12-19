@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-18T23:56:15+00:00",
+ "cuando": "2026-12-19T00:25:53+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4357,31 +4357,6 @@
     "SNAKE": "1213599699207065691"
    },
    "categoria_id": "1373343272482902127"
-  },
-  {
-   "nombre": "19 CUP UNDER",
-   "servidor": "DDF",
-   "canal": "『📢』Anuncios",
-   "msg_id": "1582549545412337855",
-   "cuando": "2026-12-16T00:06:53",
-   "canal_id": "1469943663332425738",
-   "guild_id": "1469009547971526659",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "510af39b195956df",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "15/12/2026 | 8 PM",
-   "fecha": "",
-   "premios": "1000",
-   "staff": {},
-   "autor": "Evan†geline",
-   "staff_cuentas": {},
-   "de_imagen": true,
-   "categoria_id": "1469943266022785115"
   },
   {
    "nombre": "CAMINO AL PURGATORIO",
@@ -9594,6 +9569,33 @@
  ],
  "oficiales": [
   {
+   "servidor": "URBF",
+   "canal": "⋆📢│Anuncios",
+   "tit": "mola que esto llegue a 500 usuarios aún estando muertos los quiero comunidad de nicho",
+   "tx": "Nos vemos con una inter de rb en 2038 cuando se me quite la flojera vale",
+   "cuando": "2026-12-19T00:11:45",
+   "msg_id": "1583637932357718209",
+   "link": "https://discord.com/channels/1467763447117778989/1512133105954328727/1583637932357718209"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "QUIEN PA VOTAR LA BATALLA DE LARRIX VS EL MENOR, PARA SUBIRLO A MI CANAL DE YOUTUBE XD",
+   "tx": "",
+   "cuando": "2026-12-19T00:08:18",
+   "msg_id": "1583637065336103043",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583637065336103043"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "EL CAMPEÓN MAS JUSTO DE LA FMS INTER🗣️",
+   "tx": "",
+   "cuando": "2026-12-19T00:04:58",
+   "msg_id": "1583636224122429490",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583636224122429490"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦⚡—novedades",
    "tit": "🎤🔥 ¡FREESTYLE FOR ALL BUSCA NUEVOS HOSTS! 🔥🎤",
@@ -9619,24 +9621,6 @@
    "cuando": "2026-12-18T17:04:08",
    "msg_id": "1583530318906921115",
    "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583530318906921115"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "ya de el mejor campeon en mi opinion el campeonato de stuart en 2020-2021",
-   "tx": "",
-   "cuando": "2026-12-18T17:03:59",
-   "msg_id": "1583530282437582969",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583530282437582969"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "podria ser cualquier campeonato de los de nitro o el menor en fms chile",
-   "tx": "",
-   "cuando": "2026-12-18T17:03:39",
-   "msg_id": "1583530195401449513",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583530195401449513"
   },
   {
    "servidor": "FFA",
@@ -9747,6 +9731,15 @@
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1582590200440168548"
   },
   {
+   "servidor": "DDF",
+   "canal": "『📢』Anuncios",
+   "tit": "COMPE EN TIK TOK POR 1000 MONEDAS INSCRIBETE",
+   "tx": "",
+   "cuando": "2026-12-16T00:06:53",
+   "msg_id": "1582549545412337855",
+   "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1582549545412337855"
+  },
+  {
    "servidor": "CEU",
    "canal": "anuncios",
    "tit": "ya tenemos las dos liga abilitadas",
@@ -9844,24 +9837,6 @@
    "cuando": "2026-12-05T19:06:42",
    "msg_id": "1578850122069049445",
    "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1578850122069049445"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "🚨〕ANUNCIOS",
-   "tit": "DISCORD STYLE - CAMPEONES 🏆💛💙",
-   "tx": "",
-   "cuando": "2026-12-05T19:06:14",
-   "msg_id": "1578850003793875015",
-   "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1578850003793875015"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "tit": "# 🎄 NO TE LO PIERDAS ESTE 18 DE DICIEMBRE 🎅",
-   "tx": "",
-   "cuando": "2026-12-05T05:09:09",
-   "msg_id": "1578639344397451384",
-   "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1578639344397451384"
   }
  ],
  "inscripciones": [

@@ -1,18 +1,6 @@
 {
  "_leeme": "El texto de los anuncios que son una imagen, leído por la IA de Cloudflare (/avisos/ocr del Worker), por id del mensaje: así cada afiche se lee una sola vez. Lo escribe bot/anuncios.py. Dlx, 05/10/2026. Se borra a los 30 días.",
  "msgs": {
-  "1572664767766593729": {
-   "texto": "DFI · GENESIS\nEL SAGRADO PURISTA\nSAKRO",
-   "t": "2026-11-18T17:55:14"
-  },
-  "1572699743224856645": {
-   "texto": "D'FI GENESIS\nMAKMA",
-   "t": "2026-11-18T19:54:56"
-  },
-  "1572712299049914570": {
-   "texto": "D'FI GENESIS\nMAKMA",
-   "t": "2026-11-18T20:55:28"
-  },
   "1573123675216023635": {
    "texto": "0:51\nCOMPE...\n#1200sius\nAGZINO\nAkapellah  4:20\nBEKAESH RAP\nBLOOdY\nExhalacion de hell...\nFABIUKI ROBLOX\nFusok",
    "t": "2026-11-22T19:53:24"
@@ -292,6 +280,14 @@
   "1583529038712938528": {
    "texto": "",
    "t": "2026-12-18T17:26:07"
+  },
+  "1583636224122429490": {
+   "texto": "",
+   "t": "2026-12-19T00:25:28"
+  },
+  "1583637932357718209": {
+   "texto": "JAJAJAJAJA\nél respeta a las mujeres\nJAJAJAJAJA\nél es fiel\nJAJAJAJAJA\nél cree en el amor\nél es monogámico\nYo",
+   "t": "2026-12-19T00:25:05"
   }
  }
 }
