@@ -2000,6 +2000,46 @@
   }
  },
  {
+  "full": "Dynoco",
+  "raw": "Dynoco",
+  "cc": "ar",
+  "sv": "FFA",
+  "crew": "",
+  "discord_id": "588547235621371936",
+  "verificado": true,
+  "pts": 206324,
+  "ev": 28,
+  "wr": "50.0%",
+  "pod": 6,
+  "oro": 4,
+  "sem": 6,
+  "seg": 1,
+  "ter": 1,
+  "caz": 0,
+  "czd": 0,
+  "sob": 0,
+  "mis": 10,
+  "srv": 6,
+  "racha": 3,
+  "racha_act": 1,
+  "score": 41.2,
+  "av": "",
+  "ovr": 63,
+  "o": 51,
+  "pos": 47,
+  "total": 292,
+  "rango": "B",
+  "tg_t": {
+   "cobro": 2,
+   "dobles": 6,
+   "relampago": true,
+   "rev": 2,
+   "svc": 2,
+   "svtag": "campeon",
+   "trios": 2
+  }
+ },
+ {
   "full": "LAST",
   "raw": "LAST",
   "cc": "uy",
@@ -2025,8 +2065,8 @@
   "score": 15.8,
   "av": "",
   "ovr": 63,
-  "o": 51,
-  "pos": 47,
+  "o": 52,
+  "pos": 48,
   "total": 292,
   "rango": "B",
   "tg_t": {
@@ -2064,7 +2104,7 @@
   "score": 58.5,
   "av": "",
   "ovr": 63,
-  "o": 52,
+  "o": 53,
   "pos": 297,
   "fc": true,
   "total": 292,
@@ -2104,7 +2144,7 @@
   "score": 26.5,
   "av": "",
   "ovr": 62,
-  "o": 53,
+  "o": 54,
   "pos": 298,
   "fc": true,
   "total": 292,
@@ -2113,45 +2153,6 @@
    "busc": 1,
    "dobles": 10,
    "trios": 4
-  }
- },
- {
-  "full": "Dynoco",
-  "raw": "Dynoco",
-  "cc": "ar",
-  "sv": "FFA",
-  "crew": "",
-  "discord_id": "588547235621371936",
-  "verificado": true,
-  "pts": 197924,
-  "ev": 28,
-  "wr": "50.0%",
-  "pod": 6,
-  "oro": 4,
-  "sem": 6,
-  "seg": 1,
-  "ter": 1,
-  "caz": 0,
-  "czd": 0,
-  "sob": 0,
-  "mis": 10,
-  "srv": 6,
-  "racha": 3,
-  "racha_act": 1,
-  "score": 41.2,
-  "av": "",
-  "ovr": 62,
-  "o": 54,
-  "pos": 48,
-  "total": 292,
-  "rango": "B",
-  "tg_t": {
-   "dobles": 6,
-   "relampago": true,
-   "rev": 2,
-   "svc": 2,
-   "svtag": "campeon",
-   "trios": 2
   }
  },
  {
@@ -4010,7 +4011,6 @@
    "dobles": 1,
    "perf": 1,
    "svc": 2,
-   "svtag": "campeon",
    "trios": 2
   }
  },
@@ -6519,8 +6519,7 @@
   "tg_t": {
    "dobles": 1,
    "sube": true,
-   "svc": 1,
-   "svtag": "campeon"
+   "svc": 1
   }
  },
  {

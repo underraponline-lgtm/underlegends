@@ -421,6 +421,15 @@
 "temporada"
 ]
 },
+"dynoco": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "last": {
 "rg": "E",
 "c": [
@@ -437,15 +446,6 @@
 "drexx": {
 "rg": "C",
 "c": []
-},
-"dynoco": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "keider": {
 "rg": "C",
@@ -8953,7 +8953,7 @@
 "n": "Dynoco",
 "k": "dynoco",
 "de": 56,
-"a": 48
+"a": 47
 },
 {
 "n": "Howlz",
