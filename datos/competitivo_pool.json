@@ -7961,12 +7961,12 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
-   "dg": 19,
+   "dg": 20,
    "fg": 1,
    "fp": 3,
    "mata": 1,
-   "riv": 33,
-   "venc": 17,
+   "riv": 34,
+   "venc": 18,
    "vengo": 3
   },
   "tg_p": {
@@ -13900,12 +13900,12 @@
    "venc": 3
   },
   "tg_p": {
-   "paises": 6,
+   "paises": 7,
    "paisesg": 2
   },
   "nac": {
    "evn": 6,
-   "evi": 19,
+   "evi": 20,
    "com": 2,
    "top": [
     10,

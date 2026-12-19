@@ -19,7 +19,6 @@
   "PCS_Ir0IBNY",
   "Q53g1HzZZOc",
   "Ruay8MNgAV4",
-  "VeDQF_rYTu4",
   "W9ONn6guKMk",
   "X_le8Er8a98",
   "XaqXiE4rkX8",
@@ -27,9 +26,11 @@
   "dzFM6J5I1Vo",
   "h2XqO9l67fg",
   "jWDSCsGIZik",
+  "sf3pyb9FUr8",
   "v5x-SHcQm3I",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "VeDQF_rYTu4",
   "ZSubpERXNgw",
   "a-Va_BBxx_M",
   "fmZaylJK29U",
@@ -2457,6 +2458,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "sf3pyb9FUr8",
+    "TODOS CONTRA TODOS 🔥 | Oasis vs Dynoco vs THO vs Ariaxer #batallasderap #freestyle"
+   ],
    [
     "-ZqzHcgqFao",
     "TRES EN UNA SOLA RONDA 🔥 | Molt vs Ariaxer vs DarnBless #batallasderap #freestyle"
@@ -4916,7 +4921,7 @@
   ],
   "6VHyv_dt7UY": [
    "2026-12-19T16:43:00Z",
-   2
+   1
   ],
   "6YS76y5UL5g": [
    "2025-11-27T20:18:32Z",
@@ -5108,7 +5113,7 @@
   ],
   "IFGfzFwQXR4": [
    "2026-12-18T16:23:17Z",
-   138
+   141
   ],
   "IHVjCWukSkA": [
    "2026-12-05T08:23:19Z",
@@ -5204,7 +5209,7 @@
   ],
   "OFzI-mNjgsE": [
    "2026-12-19T14:04:45Z",
-   2354
+   2360
   ],
   "OaLecf0BaRU": [
    "2025-11-25T00:42:55Z",
@@ -5212,7 +5217,7 @@
   ],
   "PCS_Ir0IBNY": [
    "2026-12-17T20:23:12Z",
-   57
+   58
   ],
   "PFLbVAhUmLQ": [
    "2025-11-30T04:01:41Z",
@@ -5228,7 +5233,7 @@
   ],
   "Q53g1HzZZOc": [
    "2026-12-18T18:23:53Z",
-   41
+   39
   ],
   "Qw_9VxH6Ngs": [
    "2026-11-22T23:08:30Z",
@@ -5312,7 +5317,7 @@
   ],
   "W9ONn6guKMk": [
    "2026-12-19T15:58:41Z",
-   7
+   11
   ],
   "WWjRVL1-Eno": [
    "2025-10-18T19:15:54Z",
@@ -5344,7 +5349,7 @@
   ],
   "Y6MbiVqR_18": [
    "2026-12-19T00:23:44Z",
-   31
+   32
   ],
   "Y7S-YKqzDls": [
    "2026-12-03T09:00:26Z",
@@ -5536,7 +5541,7 @@
   ],
   "h2XqO9l67fg": [
    "2026-12-19T15:48:36Z",
-   3
+   12
   ],
   "hJCWaddQgw0": [
    "2026-12-06T06:53:51Z",
@@ -5710,6 +5715,10 @@
    "2023-10-20T23:44:44Z",
    101
   ],
+  "sf3pyb9FUr8": [
+   "2026-12-19T18:23:14Z",
+   0
+  ],
   "tf3voRfPPzw": [
    "2025-12-08T19:28:02Z",
    70
@@ -5848,6 +5857,7 @@
    "Cr1HAzRAecI"
   ],
   "Ariaxer": [
+   "sf3pyb9FUr8",
    "-ZqzHcgqFao"
   ],
   "Artezzy": [
@@ -6037,6 +6047,7 @@
    "glZlmKqHNW4"
   ],
   "Dynoco": [
+   "sf3pyb9FUr8",
    "Xl8bE_rbaFU",
    "cJ07yUd3kQ0",
    "IQizd2tcRUc",
@@ -6373,6 +6384,7 @@
    "d-abhagTPg0"
   ],
   "Oasis": [
+   "sf3pyb9FUr8",
    "mU_3Ki9ah7A",
    "qfZP45XsPfM",
    "4rn7Jy6TSVc",
@@ -6576,6 +6588,9 @@
   ],
   "Sosa": [
    "sEaoJ9OKdO0"
+  ],
+  "THO": [
+   "sf3pyb9FUr8"
   ],
   "Tuca": [
    "FG3fiJ8W0ho"
@@ -11292,6 +11307,16 @@
     "Abyssus"
    ]
   ],
+  "sf3pyb9FUr8": [
+   "TODOS CONTRA TODOS 🔥 | Oasis vs Dynoco vs THO vs Ariaxer #batallasderap #freestyle",
+   "DRA",
+   [
+    "Oasis",
+    "Dynoco",
+    "THO",
+    "Ariaxer"
+   ]
+  ],
   "t6sI9dc9Mck": [
    "RAEZER vs DAVID CM | FMS DISCORD 2025 Jornada 3 | #freestylezone",
    "FRZ",
@@ -11778,5 +11803,5 @@
    ]
   ]
  },
- "visto": "2026-12-19T17:59:39+00:00"
+ "visto": "2026-12-19T18:30:35+00:00"
 }
