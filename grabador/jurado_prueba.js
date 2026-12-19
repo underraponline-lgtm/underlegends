@@ -125,6 +125,25 @@ function recorte(todo) {
   ok(out[1][0] < 171, `'anula' apenas vuelve el rap (${out[1][0]} s), no al final`);
 }
 {
+  // 🔁 réplica TARDÍA: 'fin' a los ~171 s, y los dos vuelven a rapear (200–230 y 232–262): 'replica', una sola vez
+  const h = base();
+  h.get(ID.ana).push(...ms(rap(200, 230)));
+  h.get(ID.bea).push(...ms(rap(232, 262)));
+  const { out, s } = correr(h, 330, llaves());
+  const tipos = out.map(([, c]) => c.tipo).join(' ');
+  ok(tipos === 'pre fin replica', `réplica después del 'fin': pre → fin → replica (${tipos})`);
+  const r = out[out.length - 1][1];
+  ok(r.llave === '1590000000000000001' && JSON.stringify(r.lados) === JSON.stringify(LADOS) && !s.ultima, 'la réplica lleva la batalla y no se repite');
+  // y si sólo vuelve uno, o pasan más de REPLICA_S, no
+  const h2 = base();
+  h2.get(ID.ana).push(...ms(rap(200, 230)));
+  ok(correr(h2, 330, llaves()).out.map(([, c]) => c.tipo).join(' ') === 'pre fin', 'sólo un lado rapea otra vez: no es réplica');
+  const h3 = base();
+  h3.get(ID.ana).push(...ms(rap(171 + J.REPLICA_S + 10, 171 + J.REPLICA_S + 40)));
+  h3.get(ID.bea).push(...ms(rap(171 + J.REPLICA_S + 42, 171 + J.REPLICA_S + 72)));
+  ok(correr(h3, 171 + J.REPLICA_S + 120, llaves()).out.map(([, c]) => c.tipo).join(' ') === 'pre fin', `pasados ${J.REPLICA_S} s ya no es réplica`);
+}
+{
   // 🎵 con beat: se corta a los 126; la 'pre' sale a los 5 s y no a los 10
   const mus = new Map([['bot', ms([[0, 126]])]]);
   const { out } = correr(base(), 200, llaves(), mus);

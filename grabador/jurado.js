@@ -70,6 +70,10 @@ export const PRE_BEAT_S = 5;
 export const PRE_BEAT_CALLADOS_S = 3;
 //: 'fin': silencio de los lados Y del beat
 export const FIN_CALLADOS_S = 45;
+//: 🔁 LA RÉPLICA TARDÍA (Dlx, 16/12/2026: «todas»): después del 'fin', si los MISMOS lados vuelven a rapear todos dentro de
+//: esto —y no arrancó otra batalla ni el organizador marcó al ganador—, fue una réplica: 'replica' (el Worker lo anota y,
+//: si ULAYA había dicho «réplica», cuenta como acierto). Una réplica que arranca antes del 'fin' ya era la 'anula'
+export const REPLICA_S = 240;
 //: después de cada 'anula', la 'pre' siguiente espera esto por cada anulada, como mucho `ESPERA_ANULA_MAX_S`
 export const ESPERA_ANULA_S = 15;
 export const ESPERA_ANULA_MAX_S = 60;
@@ -465,6 +469,7 @@ export class Seguidor {
     this.finMs = 0;            // hasta dónde llegó la última batalla terminada: la siguiente arranca después
     this.log = [];             // lo que pasó, para la prueba y el log (sin ids)
     this.ventanas = new Map(); // 🔊 id -> Map(desde -> {desde, hasta, db}): las ventanas de calidad.js con volumen, juntadas
+    this.ultima = null;        // 🔁 la última batalla con 'fin' mandado: {A, ms}, para ver si vuelve en réplica (`REPLICA_S`)
   }
 
   /** 🔊 Junta las ventanas de calidad.js con `db` (calidad.js guarda sólo las últimas 30, unos 5 min, y una batalla dura
@@ -526,9 +531,21 @@ export class Seguidor {
   paso({ ms, reloj, habla, musica, bs, voz, oyentes }) {
     const out = [];
     if (voz) { try { this.juntarVoz(voz, ms); } catch (e) { /* sin energía */ } }
+    // 🔁 ¿la última batalla terminada volvió en réplica? Todos sus lados rapean otra vez después de su 'fin'
+    if (this.ultima && !this.actual) {
+      const U = this.ultima;
+      const marcada = (bs || []).some((x) => x.clave === U.A.b.clave && x.gano);
+      if (marcada || ms - U.ms > REPLICA_S * 1000) this.ultima = null;
+      else if (U.A.b.lados.every((ids) => rapea(ids, habla, U.ms, ms, null))) {
+        out.push(this.cuerpo('replica', U.A, U.A.pre.op, reloj, ms));
+        this.anotar('replica', ms);
+        this.ultima = null;
+      }
+    }
     if (!this.actual) {
       const e = this.elegir(ms, habla, musica, bs || []);
       if (!e) return out;
+      this.ultima = null;   // arrancó otra batalla: lo que se rapee ahora es de ésa
       this.actual = { b: e.b, desdeMs: e.desdeMs, elegidaMs: ms, pre: null };
       this.anotar('elige', ms, { lados: e.b.lados.length });
     }
@@ -608,6 +625,8 @@ export class Seguidor {
   terminar(out, A, reloj, ms, por) {
     if (A.pre.mandada) out.push(this.cuerpo('fin', A, A.pre.op, reloj, ms));
     this.anotar('fin', ms, { por_que: por, mandada: A.pre.mandada });
+    // 🔁 si la marcó el organizador no hay réplica que esperar; si no, se mira `REPLICA_S`
+    this.ultima = A.pre.mandada && por !== 'marcada' ? { A, ms } : null;
     this.hechas.add(A.b.clave);
     this.finMs = A.desdeMs + A.pre.op.R * 1000;
     this.actual = null;
