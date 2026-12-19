@@ -938,7 +938,7 @@
    "causa": "frenados",
    "espera": "610a13d7b10e88fd322c34bc23735553fd4dac9e",
    "falla": "los 2 frenados por los revisores (0 por la letra, 2 por el video): vuelve a probar sola cuando cambie el código",
-   "avisado": false,
+   "avisado": true,
    "dia": "2026-12-18"
   }
  },
@@ -946,6 +946,10 @@
   "2026-12-16": {
    "c": "1550799370641875045",
    "m": "1582923442200780871"
+  },
+  "2026-12-18": {
+   "c": "1550799370641875045",
+   "m": "1583882311227932724"
   }
  },
  "motor": {
