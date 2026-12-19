@@ -2406,7 +2406,7 @@ def _self_check():
     # 🏆 quien perdió la semi con un equipo y ganó la final con otro es campeón (GRAND THEFT AUTO, UFLUC, #686, 19/12/2026)
     _gta = procesar([{'ronda': 'semifinales', 'ladoA': 'Mathias + Molusco', 'ladoB': 'Emi + Cinex', 'ganador': 'Mathias + Molusco'},
                      {'ronda': 'final', 'ladoA': 'Mathias + Molusco + Emi', 'ladoB': 'Glock + Cinex', 'ganador': 'Mathias + Molusco + Emi'}],
-                    num=1, fecha='22/11', servidor='UFLUC', participantes=12, tab=t16, mods=mods, resolver=_yo)
+                    num=1, fecha='22/11', servidor='UFLUC', participantes=16, tab=t16, mods=mods, resolver=_yo)
     _pg = {r['rapero']: (r['posicion'], r['puntos']) for r in _gta['resultados']}
     ok('el que perdió la semi y ganó la final con otro equipo figura Campeón, y cobra su parte de las dos',
        _pg['Emi'][0] == _pg['Molusco'][0] == 'Campeón' and _pg['Cinex'][0] == 'Subcampeón' and _pg['Emi'][1] > _pg['Molusco'][1], '%s' % _pg)
