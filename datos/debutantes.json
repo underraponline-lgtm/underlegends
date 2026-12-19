@@ -1229,14 +1229,14 @@
    "avisado": "2026-10-29",
    "avisado_cumplido": "2026-11-12",
    "chat": "2026-10-30",
-   "con": 543,
-   "cumplido": "2026-10-29T21:10:39+00:00",
-   "debut": "2026-10-29T00:50:11+00:00",
+   "con": 617,
+   "cumplido": "2026-10-31T22:31:17+00:00",
+   "debut": "2026-10-29T21:10:39+00:00",
    "did": "1491486652739092623",
-   "evento": "no se k poner style",
-   "n": 616,
-   "sv": "DDS",
-   "vence": "2026-11-05T00:50:11+00:00",
+   "evento": "Rap para Raperos #1",
+   "n": 543,
+   "sv": "FFA",
+   "vence": "2026-11-05T21:10:39+00:00",
    "vencido": false
   },
   "DarkoMC": {
@@ -5727,17 +5727,6 @@
    "sv": "CH",
    "vence": "2026-11-21T04:32:52+00:00",
    "vencido": false
-  },
-  "criz": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-29T00:50:11+00:00",
-   "did": "",
-   "evento": "no se k poner style",
-   "n": 616,
-   "sv": "DDS",
-   "vence": "2026-11-05T00:50:11+00:00",
-   "vencido": true
   },
   "dark": {
    "con": null,

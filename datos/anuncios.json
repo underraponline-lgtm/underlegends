@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T22:56:10+00:00",
+ "cuando": "2026-12-19T23:25:54+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9926,6 +9926,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "CINEXFILO 🇻🇪",
+   "quien": "cinexfilosanity",
+   "discord_id": "781971857519804417",
+   "msg_id": "1583984499446779996",
+   "cuando": "2026-12-19T23:08:53"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Jahno Melomaníaco 🇦🇷",
+   "quien": "jahnoesremelomaniaco",
+   "discord_id": "653011056184000513",
+   "msg_id": "1583982693396258897",
+   "cuando": "2026-12-19T23:01:43"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Dios 🇲🇽 (PRIMERA)",
+   "quien": "dan666._",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1583982677814415361",
+   "cuando": "2026-12-19T23:01:39"
+  },
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Campaz 🇦🇿",
+   "quien": "sebs._.fs",
+   "discord_id": "1217564137383526470",
+   "msg_id": "1583982618272080045",
+   "cuando": "2026-12-19T23:01:25"
+  },
   {
    "servidor": "DDF",
    "canal": "『📑』Inscripciones",
@@ -45889,42 +45925,6 @@
    "discord_id": "1493416945037611140",
    "msg_id": "1569890448007233718",
    "cuando": "2026-11-11T01:44:09"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Larrix 🇦🇷",
-   "quien": "danix9827",
-   "discord_id": "1498441174728577025",
-   "msg_id": "1569890202867077121",
-   "cuando": "2026-11-11T01:43:11"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Abel 🇦🇷",
-   "quien": "sj.2008_",
-   "discord_id": "645308964141137952",
-   "msg_id": "1569887556580020327",
-   "cuando": "2026-11-11T01:32:40"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Exe 🇦🇷 (Aguantenme 30m)",
-   "quien": "caliz123_",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1569887387377733713",
-   "cuando": "2026-11-11T01:32:00"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Kodigo doble tempo flow super koko big aura 🇦🇷",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1569887359359655957",
-   "cuando": "2026-11-11T01:31:53"
   }
  ]
 }

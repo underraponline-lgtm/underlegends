@@ -269,13 +269,13 @@
    "titulo": "[URB] FMH Carimex"
   },
   "fmh-tricolor": {
-   "firma": "bb8149ffcc7efa0b",
+   "firma": "9f1a88f98454c3d3",
    "hilo": "1576364614826991770",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-a48126f639.png",
-   "img_h": "a48126f639",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-bf10e8098d.png",
+   "img_h": "bf10e8098d",
    "mas": [],
    "msg": "1576364614826991770",
-   "t": "2026-12-02T16:54:04Z",
+   "t": "2026-12-19T23:35:03Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -694,13 +694,13 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "b6a2038ff1db247e",
+   "firma": "ba1b0288b2fb4888",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-12-14T16:56:43Z",
+   "t": "2026-12-19T23:35:06Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-19T22:36:17Z"
+ "t": "2026-12-19T23:35:07Z"
 }
