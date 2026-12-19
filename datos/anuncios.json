@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T01:58:33+00:00",
+ "cuando": "2026-12-19T02:25:51+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4470,7 +4470,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "HarukiYamada",
+     "n": "| ¿-💷-? Lizeninn. - 💜",
      "id": "1493416945037611140"
     }
    ],
@@ -4485,10 +4485,10 @@
    "premios": "RESPETO Y PUNTOS RANKING",
    "staff": {
     "jurado": [
-     "HarukiYamada"
+     "| ¿-💷-? Lizeninn. - 💜"
     ],
     "host": [
-     "HarukiYamada",
+     "| ¿-💷-? Lizeninn. - 💜",
      "Y",
      "Dark4all"
     ],
@@ -4496,9 +4496,9 @@
      "Lízeninn"
     ]
    },
-   "autor": "HarukiYamada",
+   "autor": "| ¿-💷-? Lizeninn. - 💜",
    "staff_cuentas": {
-    "HarukiYamada": "1493416945037611140",
+    "| ¿-💷-? Lizeninn. - 💜": "1493416945037611140",
     "Dark4all": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
@@ -9882,6 +9882,42 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Park-Ji Sung🇰🇷",
+   "quien": "fullylo4ded",
+   "discord_id": "979878316846768139",
+   "msg_id": "1583670865227157688",
+   "cuando": "2026-12-19T02:22:37"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Kaled 🇦🇷",
+   "quien": "kaled7370",
+   "discord_id": "949110039426261033",
+   "msg_id": "1583670048264814605",
+   "cuando": "2026-12-19T02:19:22"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "Bohemio 🇨🇴",
+   "quien": "bohemio6919",
+   "discord_id": "428287609412911105",
+   "msg_id": "1583668709619408937",
+   "cuando": "2026-12-19T02:14:03"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "texto": "DYNOCO 🇦🇷",
+   "quien": "dynoco.",
+   "discord_id": "588547235621371936",
+   "msg_id": "1583666465746456587",
+   "cuando": "2026-12-19T02:05:08"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -45845,42 +45881,6 @@
    "discord_id": "1501320596485701642",
    "msg_id": "1569828953227792517",
    "cuando": "2026-11-10T21:39:48"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Tokio🇦🇷",
-   "quien": "paratimiringuicaro",
-   "discord_id": "1249980492951060561",
-   "msg_id": "1569828153780871250",
-   "cuando": "2026-11-10T21:36:37"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "CrisZJ🇵🇪 <:a_:1477410461040377927>",
-   "quien": "criszjono",
-   "discord_id": "1462237816829513971",
-   "msg_id": "1569826295968174183",
-   "cuando": "2026-11-10T21:29:14"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Infected🇨🇴",
-   "quien": "jake_osuna",
-   "discord_id": "1451400270264274944",
-   "msg_id": "1569821138123489352",
-   "cuando": "2026-11-10T21:08:45"
-  },
-  {
-   "servidor": "DDS",
-   "canal": "📝〕INSCRIPCIONES",
-   "texto": "Richard 🇪🇨",
-   "quien": "ricardflex",
-   "discord_id": "750718442050551858",
-   "msg_id": "1569820088654106676",
-   "cuando": "2026-11-10T21:04:34"
   }
  ]
 }
