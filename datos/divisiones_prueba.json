@@ -1970,6 +1970,27 @@
      ]
     ],
     [
+     "Marcos",
+     25,
+     8,
+     5,
+     1,
+     [
+      [
+       -15,
+       "Saz"
+      ],
+      [
+       12,
+       "Ruvick"
+      ],
+      [
+       11,
+       "ONZASS"
+      ]
+     ]
+    ],
+    [
      "MAT MC",
      25,
      7,
@@ -2553,27 +2574,6 @@
      ]
     ],
     [
-     "Marcos",
-     16,
-     7,
-     5,
-     0,
-     [
-      [
-       -15,
-       "Saz"
-      ],
-      [
-       12,
-       "Ruvick"
-      ],
-      [
-       -18,
-       "Céim"
-      ]
-     ]
-    ],
-    [
      "Andres",
      16,
      4,
@@ -2924,7 +2924,7 @@
      ]
     ],
     [
-     "hoke🇪🇸",
+     "hoke",
      14,
      1,
      5,
@@ -3407,8 +3407,8 @@
      0,
      [
       [
-       -12,
-       "marcosq14"
+       -11,
+       "Marcos"
       ],
       [
        -12,
@@ -3925,7 +3925,7 @@
       ],
       [
        -14,
-       "hoke🇪🇸"
+       "hoke"
       ],
       [
        -10,
@@ -7373,7 +7373,7 @@
   "Makmah": 1143,
   "Malva": 941,
   "Manolito🇨🇴": 989,
-  "Marcos": 1012,
+  "Marcos": 1020,
   "Marcus": 971,
   "Mark98": 1069,
   "Marley🇦🇷": 1033,
@@ -7446,7 +7446,7 @@
   "OKAM": 926,
   "OMEGAX": 1024,
   "ONDADISKO": 973,
-  "ONZASS": 902,
+  "ONZASS": 903,
   "Oasis": 1324,
   "Olaf": 986,
   "Olga de Kiev 🇩🇴": 1006,
@@ -7706,7 +7706,7 @@
   "gary": 986,
   "giansito": 1181,
   "hello kitty": 1004,
-  "hoke🇪🇸": 1021,
+  "hoke": 1021,
   "hvnzo": 966,
   "ikonoxx": 908,
   "j.nibbana": 1024,
@@ -7966,7 +7966,7 @@
   "Magic": 1,
   "Majiztral": 1,
   "Makmah": 7,
-  "Marcos": 0,
+  "Marcos": 1,
   "Marcus": 0,
   "Mark98": 2,
   "Marto AR": 4,
@@ -8127,7 +8127,7 @@
   "edilp🇺🇾": 0,
   "giansito": 3,
   "hello kitty": 0,
-  "hoke🇪🇸": 0,
+  "hoke": 0,
   "hvnzo": 0,
   "ikonoxx": 0,
   "jazi": 0,
@@ -8517,7 +8517,7 @@
   "edilp🇺🇾": 5,
   "giansito": 4,
   "hello kitty": 5,
-  "hoke🇪🇸": 5,
+  "hoke": 5,
   "hvnzo": 5,
   "ikonoxx": 5,
   "jazi": 5,
@@ -9221,6 +9221,12 @@
     "2026-12-07",
     "Makmah",
     3,
+    1
+   ],
+   [
+    "2026-12-07",
+    "Marcos",
+    5,
     1
    ],
    [

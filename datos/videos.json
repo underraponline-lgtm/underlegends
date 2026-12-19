@@ -572,6 +572,14 @@
   ],
   "UC_HAE6iityY9rMMOvpNQ7Uw": [
    [
+    "ub19Xe_Soho",
+    "JUASMIO vs SAINOS - Semifinal | Red Bull Batalla Internacional 2026"
+   ],
+   [
+    "cJ07yUd3kQ0",
+    "DYNOCO vs MCO - Semifinal | Red Bull Batalla Internacional 2026"
+   ],
+   [
     "6VHyv_dt7UY",
     "MCO vs JUASMIO - Tercer Lugar | Red Bull Batalla Internacional 2026"
    ],
@@ -4908,7 +4916,7 @@
   ],
   "6VHyv_dt7UY": [
    "2026-12-19T16:43:00Z",
-   1
+   2
   ],
   "6YS76y5UL5g": [
    "2025-11-27T20:18:32Z",
@@ -5100,7 +5108,7 @@
   ],
   "IFGfzFwQXR4": [
    "2026-12-18T16:23:17Z",
-   141
+   138
   ],
   "IHVjCWukSkA": [
    "2026-12-05T08:23:19Z",
@@ -5196,7 +5204,7 @@
   ],
   "OFzI-mNjgsE": [
    "2026-12-19T14:04:45Z",
-   2344
+   2354
   ],
   "OaLecf0BaRU": [
    "2025-11-25T00:42:55Z",
@@ -5204,7 +5212,7 @@
   ],
   "PCS_Ir0IBNY": [
    "2026-12-17T20:23:12Z",
-   58
+   57
   ],
   "PFLbVAhUmLQ": [
    "2025-11-30T04:01:41Z",
@@ -5220,7 +5228,7 @@
   ],
   "Q53g1HzZZOc": [
    "2026-12-18T18:23:53Z",
-   39
+   41
   ],
   "Qw_9VxH6Ngs": [
    "2026-11-22T23:08:30Z",
@@ -5304,7 +5312,7 @@
   ],
   "W9ONn6guKMk": [
    "2026-12-19T15:58:41Z",
-   11
+   7
   ],
   "WWjRVL1-Eno": [
    "2025-10-18T19:15:54Z",
@@ -5336,7 +5344,7 @@
   ],
   "Y6MbiVqR_18": [
    "2026-12-19T00:23:44Z",
-   32
+   31
   ],
   "Y7S-YKqzDls": [
    "2026-12-03T09:00:26Z",
@@ -5438,6 +5446,10 @@
    "2026-11-20T03:42:25Z",
    36
   ],
+  "cJ07yUd3kQ0": [
+   "2026-12-19T17:39:31Z",
+   1
+  ],
   "cmdUltDn1L8": [
    "2026-12-02T17:58:04Z",
    2
@@ -5524,7 +5536,7 @@
   ],
   "h2XqO9l67fg": [
    "2026-12-19T15:48:36Z",
-   12
+   3
   ],
   "hJCWaddQgw0": [
    "2026-12-06T06:53:51Z",
@@ -5709,6 +5721,10 @@
   "uTVKcriMvSY": [
    "2026-07-17T14:59:12Z",
    31
+  ],
+  "ub19Xe_Soho": [
+   "2026-12-19T17:39:51Z",
+   1
   ],
   "v5x-SHcQm3I": [
    "2026-12-18T22:23:10Z",
@@ -6022,6 +6038,7 @@
   ],
   "Dynoco": [
    "Xl8bE_rbaFU",
+   "cJ07yUd3kQ0",
    "IQizd2tcRUc",
    "UzmUYfZGiDo",
    "bun_GTgpQcs",
@@ -6136,6 +6153,7 @@
    "xB_N7bPh4g0"
   ],
   "Juasmio": [
+   "ub19Xe_Soho",
    "6VHyv_dt7UY",
    "q22OQWKPU70",
    "Qw_9VxH6Ngs",
@@ -6146,8 +6164,7 @@
    "aJg8zbpgHxc",
    "Tjp7phYxeng",
    "KSGLMoPyVMY",
-   "hf9PSBwtBHg",
-   "Jr5GYvosSwE"
+   "hf9PSBwtBHg"
   ],
   "Julda": [
    "Y6MbiVqR_18",
@@ -6245,6 +6262,7 @@
    "2wEA2V73nY0",
    "TQDtdk_GF2A",
    "bLHOnPDKXnc",
+   "cJ07yUd3kQ0",
    "6VHyv_dt7UY"
   ],
   "MTZ": [
@@ -6504,6 +6522,7 @@
    "ydemTAvqpCk"
   ],
   "Sainos": [
+   "ub19Xe_Soho",
    "IQizd2tcRUc"
   ],
   "Salmón": [
@@ -9905,6 +9924,14 @@
     "Ceko"
    ]
   ],
+  "cJ07yUd3kQ0": [
+   "DYNOCO vs MCO - Semifinal | Red Bull Batalla Internacional 2026",
+   "FRZ",
+   [
+    "Dynoco",
+    "MCO"
+   ]
+  ],
   "ca2EBBQYxzg": [
    "SOL vs JUASMIO | FMS DISCORD 2025 Jornada 3 | #freestylezone",
    "FRZ",
@@ -11421,6 +11448,14 @@
     "BM"
    ]
   ],
+  "ub19Xe_Soho": [
+   "JUASMIO vs SAINOS - Semifinal | Red Bull Batalla Internacional 2026",
+   "FRZ",
+   [
+    "Juasmio",
+    "Sainos"
+   ]
+  ],
   "uvz-u1OLYL0": [
    "DAVID CM vs CEIM - Cuartos | Red Bull Batalla Internacional 2024",
    "FRZ",
@@ -11743,5 +11778,5 @@
    ]
   ]
  },
- "visto": "2026-12-19T17:30:53+00:00"
+ "visto": "2026-12-19T17:59:39+00:00"
 }

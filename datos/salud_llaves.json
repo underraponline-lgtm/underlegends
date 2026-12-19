@@ -2,15 +2,15 @@
  "_leeme": "El número semanal de cómo entran las llaves, para el Dashboard (Llaves y fondos). Lo escribe bot/salud_lector.py --tablero en cada vuelta del ciclo, sólo si cambió. Las categorías son las de la revisión de salud de las llaves del 01/12/2026 (§1): solo · reglas · org (el organizador con los botones) · persona · abierta (una pregunta en ✅ Decidir hoy), por lo más pesado que necesitó cada evento.",
  "ahora": {
   "decidir": {
-   "batalla": 14,
-   "evento": 63,
+   "batalla": 15,
+   "evento": 65,
    "nombre": 71
   },
   "duplicados": 0,
-  "esperan": 47,
-  "esperan_campeon": 25
+  "esperan": 44,
+  "esperan_campeon": 30
  },
- "cuando": "2026-12-19T17:09:33Z",
+ "cuando": "2026-12-19T17:57:48Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -561,15 +561,15 @@
    }
   },
   {
-   "abierta": 10,
+   "abierta": 11,
    "decidir": {
-    "batalla": 8,
-    "evento": 9,
+    "batalla": 9,
+    "evento": 8,
     "nombre": 3
    },
    "desde": "2026-11-23",
    "en_curso": false,
-   "esperan": 8,
+   "esperan": 7,
    "esperan_campeon": 5,
    "eventos": 31,
    "finales": {
@@ -584,7 +584,7 @@
    "recalculados": 0,
    "reglas": 2,
    "sin_campeon": 0,
-   "solo": 14,
+   "solo": 13,
    "sv": {
     "ACAD": {
      "abierta": 1,
@@ -677,13 +677,13 @@
      "solo": 0
     },
     "WOF": {
-     "abierta": 4,
+     "abierta": 5,
      "eventos": 5,
      "nopub": 2,
      "org": 0,
      "persona": 0,
      "reglas": 0,
-     "solo": 1
+     "solo": 0
     }
    }
   },
@@ -696,8 +696,8 @@
    },
    "desde": "2026-11-30",
    "en_curso": false,
-   "esperan": 8,
-   "esperan_campeon": 6,
+   "esperan": 7,
+   "esperan_campeon": 7,
    "eventos": 25,
    "finales": {
     "cont": 7,
@@ -827,13 +827,13 @@
    "abierta": 5,
    "decidir": {
     "batalla": 0,
-    "evento": 8,
+    "evento": 10,
     "nombre": 10
    },
    "desde": "2026-12-07",
    "en_curso": false,
-   "esperan": 8,
-   "esperan_campeon": 3,
+   "esperan": 7,
+   "esperan_campeon": 6,
    "eventos": 16,
    "finales": {
     "cont": 2,
@@ -936,13 +936,13 @@
    "abierta": 4,
    "decidir": {
     "batalla": 1,
-    "evento": 11,
+    "evento": 12,
     "nombre": 3
    },
    "desde": "2026-12-14",
    "en_curso": true,
    "esperan": 10,
-   "esperan_campeon": 5,
+   "esperan_campeon": 6,
    "eventos": 15,
    "finales": {
     "cont": 4,
