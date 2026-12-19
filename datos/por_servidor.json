@@ -5158,12 +5158,12 @@
   },
   "Dynoco": {
    "ACAD": {
-    "duelos": "0/1",
-    "ev": 1,
+    "duelos": "0/2",
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1875,
+    "pts": 5175,
     "racha": "0/0"
    },
    "CH": {
@@ -5217,20 +5217,6 @@
     "pod": 0,
     "pts": 9500,
     "racha": "0/1"
-   }
-  },
-  "Dynovo 🇦🇷": {
-   "ACAD": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3300,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "Dynx": {
@@ -6537,6 +6523,7 @@
     "pts": 7625,
     "racha": "0/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    }

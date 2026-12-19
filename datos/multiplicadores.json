@@ -2483,7 +2483,7 @@
      "DW": 16,
      "LKR": 12,
      "WOF": 15,
-     "ACAD": 19,
+     "ACAD": 24,
      "UFLUC": 28,
      "FRZ": 20,
      "FFA": 31,
@@ -2493,7 +2493,7 @@
     "gana": "WOF"
    },
    "meta_va": {
-    "ACAD": 19,
+    "ACAD": 24,
     "CEU": 0,
     "CH": 22,
     "CHZ": 0,

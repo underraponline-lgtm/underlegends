@@ -749,7 +749,7 @@
    "n": 787,
    "sv": "FVS",
    "vence": "2026-12-19T22:40:39+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Bloody La Limerencia": {
    "avisado": "2026-12-12",
@@ -1469,18 +1469,6 @@
    "n": 740,
    "sv": "WOF",
    "vence": "2026-10-20T23:17:15+00:00",
-   "vencido": false
-  },
-  "Dynovo": {
-   "chat": "2026-12-19",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-18T18:46:59+00:00",
-   "did": "",
-   "evento": "Opening Especial Pashion 5",
-   "n": 826,
-   "sv": "ACAD",
-   "vence": "2026-12-25T18:46:59+00:00",
    "vencido": false
   },
   "Dynx": {
