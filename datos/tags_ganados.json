@@ -984,6 +984,11 @@
  },
  "agentesombra": {
   "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1797745360646
+   ],
    "EMBAJADOR": [
     "EMBAJADOR",
     "t1",
@@ -2495,6 +2500,11 @@
     "t1",
     1795467199635
    ],
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1797745360646
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -2769,6 +2779,11 @@
  },
  "bna": {
   "competitivo": {
+   "🎯 COMPLETO": [
+    "🎯 COMPLETO",
+    "t1",
+    1797745360646
+   ],
    "🐉 MATADRAGONES": [
     "🐉 MATADRAGONES",
     "t1",
@@ -8574,6 +8589,11 @@
     "t1",
     1796426397861
    ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1797745360646
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -10669,6 +10689,13 @@
   }
  },
  "lalox": {
+  "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1797745360646
+   ]
+  },
   "temporada": {
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -11061,6 +11088,11 @@
    ]
   },
   "temporada": {
+   "⚡ MARATONISTA": [
+    "⚡ MARATONISTA",
+    "t1",
+    1797745360646
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -12065,6 +12097,11 @@
     "🏆 CAMPEÓN",
     "t1",
     1797112429355
+   ],
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1797745360646
    ]
   },
   "temporada": {
@@ -19590,6 +19627,11 @@
  },
  "rbk": {
   "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1797745360646
+   ],
    "🔑 LLAVE DE LA CASA": [
     "🔑 LLAVE DE LA CASA",
     "t1",
@@ -22632,6 +22674,18 @@
   }
  },
  "thaniel": {
+  "competitivo": {
+   "🎯 COMPLETO": [
+    "🎯 COMPLETO",
+    "t1",
+    1797745360646
+   ],
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1797745360646
+   ]
+  },
   "pais": {
    "DA LA CARA": [
     "DA LA CARA",

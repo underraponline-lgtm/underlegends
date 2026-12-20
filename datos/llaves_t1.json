@@ -63569,27 +63569,27 @@
      ],
      [
       [
-       "Dominick 🇵🇪",
-       "Miniboy🇨🇱"
+       "Dominick",
+       "Miniboy"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Dominick 🇵🇪; cobra: Miniboy🇨🇱; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "ISMEL 🇻🇪",
-       "Calíz 🇲🇽"
+       "Xervoe",
+       "ONZASS"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: XERVO 🇨🇱; cobra: onzas 🇻🇪; nadie siguió: ✅ Decidir"
      ],
      [
       [
-       "XERVO 🇨🇱",
-       "onzas 🇻🇪"
+       "Rbk",
+       "Calíz"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: ISMEL 🇻🇪; cobra: Calíz 🇲🇽; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -63699,6 +63699,16 @@
     2500
    ],
    [
+    "Calíz",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
     "Keider",
     "Octavos",
     1250
@@ -63724,7 +63734,27 @@
     1250
    ],
    [
+    "Miniboy",
+    "Octavos",
+    1250
+   ],
+   [
+    "ONZASS",
+    "Octavos",
+    1250
+   ],
+   [
+    "Rbk",
+    "Octavos",
+    1250
+   ],
+   [
     "Shadow",
+    "Octavos",
+    1250
+   ],
+   [
+    "Xervoe",
     "Octavos",
     1250
    ]
@@ -63770,11 +63800,11 @@
      ],
      [
       [
-       "Erian, Geoka, Agustin La Reliquia 2",
+       "Erian, Geoka, Agus",
        "Provenza",
        "Player"
       ],
-      "Erian, Geoka, Agustin La Reliquia 2, Provenza",
+      "Erian, Geoka, Agus, Provenza",
       "triple (3 bandas, pasan 2); también pasa: Provenza"
      ],
      [
@@ -63813,7 +63843,7 @@
      [
       [
        "Oasis",
-       "Erian, Geoka, Agustin La Reliquia 2"
+       "Erian, Geoka, Agus"
       ],
       "Oasis",
       ""
@@ -63954,7 +63984,7 @@
     1250
    ],
    [
-    "Agustin La Reliquia 2",
+    "Agus",
     "Cuartos",
     833
    ],
@@ -66319,15 +66349,121 @@
  },
  "697": {
   "dia": "2026-11-25",
-  "escala": "4-7",
+  "escala": "16+",
   "fecha": "25/11",
   "links": [
    "https://discord.com/channels/1468472442925092958/1487207377601040516/1575355385399873650"
   ],
   "n": 697,
   "nombre": "Backtime",
-  "participantes": 4,
+  "participantes": 20,
   "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Geremy"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "Gus",
+       "Lalox"
+      ],
+      "Gus",
+      ""
+     ],
+     [
+      [
+       "Liberia",
+       "HJT"
+      ],
+      "Liberia",
+      ""
+     ],
+     [
+      [
+       "Drexx",
+       "Kochi"
+      ],
+      "Drexx",
+      ""
+     ],
+     [
+      [
+       "Lilñaño",
+       "AbrahamSRRL"
+      ],
+      "Lilñaño",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Leonart"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "McK 🇨🇴",
+       "Deko 🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Miniboy🇨🇱",
+       "1001 el porno en persona 🇨🇴"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Monet",
+       "Lilñaño"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Gus"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Drexx",
+       "Liberia"
+      ],
+      "Drexx",
+      ""
+     ],
+     [
+      [
+       "Drakm 🇭🇳",
+       "apolo🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
    {
     "b": [
      [
@@ -66336,7 +66472,7 @@
        "Raxo"
       ],
       "Dios",
-      ""
+      "Walk-in 2: raxo"
      ],
      [
       [
@@ -66368,26 +66504,71 @@
    [
     "Dios",
     "Campeón",
-    5000
+    10000
    ],
    [
     "Monet",
     "Subcampeón",
-    3750
+    7500
    ],
    [
     "Drexx",
     "Semifinal",
-    2625
+    5250
+   ],
+   [
+    "Gus",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Liberia",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Lilñaño",
+    "Cuartos",
+    2500
    ],
    [
     "Raxo",
     "Semifinal",
-    2625
+    1312
+   ],
+   [
+    "AbrahamSRRL",
+    "Octavos",
+    1250
+   ],
+   [
+    "Geremy",
+    "Octavos",
+    1250
+   ],
+   [
+    "HJT",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kochi",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lalox",
+    "Octavos",
+    1250
+   ],
+   [
+    "Leonart",
+    "Octavos",
+    1250
    ]
   ],
   "ver": {
-   "min": 8,
+   "min": 94,
    "v": 1
   }
  },
@@ -88139,6 +88320,196 @@
   ],
   "ver": {
    "min": 141,
+   "v": 1
+  }
+ },
+ "828": {
+  "dia": "2026-11-22",
+  "escala": "16+",
+  "fecha": "22/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1574194714201292932"
+  ],
+  "n": 828,
+  "nombre": "DESGRACIAS EN TOKYO VOL 34 2vs2",
+  "participantes": 32,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "NC, origi🇦🇷",
+       "Sankabel, AREZ"
+      ],
+      "NC, origi🇦🇷",
+      ""
+     ],
+     [
+      [
+       "BNA, EIDP",
+       "Thaniel, pipisitoflow🇻🇪"
+      ],
+      "BNA, EIDP",
+      ""
+     ],
+     [
+      [
+       "Six, Luzzano",
+       "Revo, Agente sombra"
+      ],
+      "Six, Luzzano",
+      ""
+     ],
+     [
+      [
+       "Oasis, PRAISERIZA",
+       "BLITZ, Gus"
+      ],
+      "Oasis, PRAISERIZA",
+      ""
+     ],
+     [
+      [
+       "ARIAXER 🇦🇷 + JCREYES 🇻🇪",
+       "MOLUSCO 🇦🇷 + MATHIAS 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "FAMILIAFORTUNAYEXITO 🇨🇱 + NHP 🇨🇱",
+       "ANTROPOMORFO 🇨🇱 + CRONOX 🇨🇱"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Santi 🇦🇷 + Eremita 🇦🇷",
+       "GEOKA 🇦🇷 + SAELMK 🇩🇴"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "ojo 🇵🇾 + CyK 🇦🇷",
+       "ZIGNOS 🇩🇴 + NEO 🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "BNA, EIDP",
+       "Six, Luzzano"
+      ],
+      "",
+      "cobra: BNA 🇦🇷 + AGUSTÍN LA RELIQUIA 🇺🇾; cobra: SIX 🇦🇷 + LZZ 🇦🇷; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "NC, origi🇦🇷",
+       "PRAISERIZA, w/ Park Ji-Sung🇰🇷"
+      ],
+      "",
+      "cobra: nc🇲🇿+origi🇦🇷; cobra: Rizas🇻🇪 + w/ Park Ji-Sung🇰🇷; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "BNA",
+    "Semifinal",
+    2625
+   ],
+   [
+    "EIDP",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Luzzano",
+    "Semifinal",
+    2625
+   ],
+   [
+    "NC",
+    "Semifinal",
+    2625
+   ],
+   [
+    "PRAISERIZA",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Six",
+    "Semifinal",
+    2625
+   ],
+   [
+    "origi🇦🇷",
+    "Semifinal",
+    2625
+   ],
+   [
+    "w/ Park Ji-Sung🇰🇷",
+    "Semifinal",
+    2625
+   ],
+   [
+    "AREZ",
+    "Octavos",
+    625
+   ],
+   [
+    "Agente sombra",
+    "Octavos",
+    625
+   ],
+   [
+    "BLITZ",
+    "Octavos",
+    625
+   ],
+   [
+    "Gus",
+    "Octavos",
+    625
+   ],
+   [
+    "Revo",
+    "Octavos",
+    625
+   ],
+   [
+    "Sankabel",
+    "Octavos",
+    625
+   ],
+   [
+    "Thaniel",
+    "Octavos",
+    625
+   ],
+   [
+    "pipisitoflow🇻🇪",
+    "Octavos",
+    625
+   ]
+  ],
+  "ver": {
+   "min": 201,
    "v": 1
   }
  }

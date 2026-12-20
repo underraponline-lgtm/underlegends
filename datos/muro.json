@@ -90,19 +90,19 @@
 "temporada"
 ]
 },
-"over": {
-"rg": "SS",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "six": {
 "rg": "B",
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"over": {
+"rg": "SS",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -160,19 +160,19 @@
 "temporada"
 ]
 },
+"dios": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "provenza": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"dios": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -479,6 +479,10 @@
 "temporada"
 ]
 },
+"bna": {
+"rg": "C",
+"c": []
+},
 "xclusivo": {
 "rg": "C",
 "c": []
@@ -541,10 +545,6 @@
 "temporada"
 ]
 },
-"bna": {
-"rg": "C",
-"c": []
-},
 "player": {
 "rg": "C",
 "c": [
@@ -592,15 +592,6 @@
 "rg": "",
 "c": []
 },
-"julda": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "leonart": {
 "rg": "C",
 "c": [
@@ -610,7 +601,28 @@
 "temporada"
 ]
 },
+"julda": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "eidp": {
+"rg": "C",
+"c": []
+},
+"lilnano": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"monet": {
 "rg": "C",
 "c": []
 },
@@ -661,18 +673,6 @@
 "rg": "E",
 "c": []
 },
-"lilnano": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"monet": {
-"rg": "C",
-"c": []
-},
 "ariaxer": {
 "rg": "E",
 "c": [
@@ -683,7 +683,7 @@
 ]
 },
 "thaniel": {
-"rg": "",
+"rg": "D",
 "c": []
 },
 "mtz": {
@@ -737,6 +737,15 @@
 },
 "cinexfilo": {
 "rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"onzass": {
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -804,11 +813,10 @@
 "temporada"
 ]
 },
-"onzass": {
-"rg": "E",
+"gus": {
+"rg": "D",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -891,14 +899,6 @@
 "emizor": {
 "rg": "D",
 "c": []
-},
-"gus": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "mrkude": {
 "rg": "",
@@ -1261,6 +1261,13 @@
 "temporada"
 ]
 },
+"lalox": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "tho": {
 "rg": "",
 "c": [
@@ -1293,6 +1300,10 @@
 ]
 },
 "senticide": {
+"rg": "",
+"c": []
+},
+"luzzano": {
 "rg": "",
 "c": []
 },
@@ -1343,13 +1354,6 @@
 "rg": "",
 "c": []
 },
-"lalox": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "inku": {
 "rg": "",
 "c": [
@@ -1370,6 +1374,13 @@
 "rg": "",
 "c": []
 },
+"kochi": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "compare": {
 "rg": "",
 "c": []
@@ -1382,13 +1393,6 @@
 "rg": "",
 "c": []
 },
-"kochi": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "mark98": {
 "rg": "",
 "c": []
@@ -1399,10 +1403,6 @@
 "servidor",
 "temporada"
 ]
-},
-"luzzano": {
-"rg": "",
-"c": []
 },
 "globalhustler": {
 "rg": "",
@@ -3040,15 +3040,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-10-31T20:06:40Z",
-"quien": [
-"Walker"
-],
-"rg": "A",
-"primero": true
-},
 {
 "tipo": "tarjeta",
 "t": "2026-10-31T20:06:40Z",
@@ -6640,6 +6631,15 @@
 "Eze"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "rango",
+"t": "2026-12-20T05:40:54Z",
+"quien": [
+"Thaniel"
+],
+"rg": "D",
+"primero": true
 }
 ],
 "noche_antes": {
@@ -8973,7 +8973,7 @@
 "n": "Vargas",
 "k": "",
 "de": 996,
-"a": 631
+"a": 633
 },
 {
 "n": "Sosa",
@@ -9079,7 +9079,7 @@
 "vandu": 2,
 "panchok": 1,
 "carlosss": 3,
-"liberia": 1,
+"liberia": 0,
 "colesito": 1,
 "agus": 3,
 "mrstillballin": 5,
@@ -9128,7 +9128,7 @@
 "mats": 6,
 "numberve": 0,
 "soulb": 0,
-"bna": 2,
+"bna": 3,
 "paria": 0,
 "last": 0,
 "masino": 0,

@@ -1,6 +1,81 @@
 {
  "_leeme": "Las llaves que cambiaron después de pagarlas (bot/llaves_cambiadas.py): por número de evento, los últimos cambios —quién gana y quién pierde, qué batalla cambió de ganador—, el mensaje de Logs que los avisó (msg) y si falta avisar (pend). Lo lee el Dashboard, en «Llaves y fondos».",
  "eventos": {
+  "697": {
+   "cambios": [
+    {
+     "bat": [],
+     "edit": "2026-11-26T05:13:52Z",
+     "gana": [
+      [
+       "Dios",
+       5000
+      ],
+      [
+       "Monet",
+       3750
+      ],
+      [
+       "Drexx",
+       2625
+      ],
+      [
+       "Gus",
+       2500
+      ],
+      [
+       "Liberia",
+       2500
+      ],
+      [
+       "Lilñaño",
+       2500
+      ],
+      [
+       "AbrahamSRRL",
+       1250
+      ],
+      [
+       "Geremy",
+       1250
+      ],
+      [
+       "HJT",
+       1250
+      ],
+      [
+       "Kochi",
+       1250
+      ],
+      [
+       "Lalox",
+       1250
+      ],
+      [
+       "Leonart",
+       1250
+      ]
+     ],
+     "huella": "77b57230faa7",
+     "otro_mensaje": false,
+     "pierde": [
+      [
+       "Raxo",
+       -1313
+      ]
+     ],
+     "pub": "2026-11-26T03:39:52Z",
+     "t": "2026-12-20T05:25:41Z"
+    }
+   ],
+   "fecha": "25/11",
+   "link": "https://discord.com/channels/1468472442925092958/1487207377601040516/1575355385399873650",
+   "msg": "1584079324162695179",
+   "msg_t": "2026-12-20T05:25:41Z",
+   "nombre": "Backtime",
+   "pend": false,
+   "sv": "FFA"
+  },
   "743": {
    "cambios": [
     {

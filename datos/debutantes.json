@@ -1776,6 +1776,7 @@
    "vencido": true
   },
   "Feen": {
+   "avisado": "2026-12-20",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-19T16:41:48+00:00",
@@ -2011,6 +2012,17 @@
    "vence": "2026-12-09T02:56:28+00:00",
    "vencido": true
   },
+  "Geremy": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-26T03:39:52+00:00",
+   "did": "695434161108025354",
+   "evento": "Backtime",
+   "n": 697,
+   "sv": "FFA",
+   "vence": "2026-12-03T03:39:52+00:00",
+   "vencido": true
+  },
   "Ghost": {
    "con": null,
    "cumplido": "",
@@ -2079,6 +2091,17 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": true
+  },
+  "HJT": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-26T03:39:52+00:00",
+   "did": "1517375729946333292",
+   "evento": "Backtime",
+   "n": 697,
+   "sv": "FFA",
+   "vence": "2026-12-03T03:39:52+00:00",
    "vencido": true
   },
   "HOTU": {
@@ -3624,6 +3647,7 @@
    "vencido": true
   },
   "Mr Ballin": {
+   "avisado": "2026-12-20",
    "chat": "2026-12-19",
    "con": null,
    "cumplido": "",
@@ -3915,12 +3939,12 @@
    "chat": "2026-12-12",
    "con": null,
    "cumplido": "",
-   "debut": "2026-12-12T00:36:23+00:00",
+   "debut": "2026-11-22T22:47:46+00:00",
    "did": "",
-   "evento": "CELEBRITY DEATH MATCH Vol. VII",
-   "n": 784,
-   "sv": "CH",
-   "vence": "2026-12-19T00:36:23+00:00",
+   "evento": "DESGRACIAS EN TOKYO VOL 34 2vs2",
+   "n": 828,
+   "sv": "FFA",
+   "vence": "2026-11-29T22:47:46+00:00",
    "vencido": true
   },
   "Olaf": {
@@ -4549,16 +4573,17 @@
   },
   "Sankabel": {
    "avisado": "2026-11-24",
+   "avisado_cumplido": "2026-12-20",
    "chat": "2026-11-24",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-24T20:43:30+00:00",
+   "con": 690,
+   "cumplido": "2026-11-24T20:43:30+00:00",
+   "debut": "2026-11-22T22:47:46+00:00",
    "did": "938525117296812052",
-   "evento": "DESGRACIAS EN TOKYO VOL 35 1vs1",
-   "n": 690,
+   "evento": "DESGRACIAS EN TOKYO VOL 34 2vs2",
+   "n": 828,
    "sv": "FFA",
-   "vence": "2026-12-01T20:43:30+00:00",
-   "vencido": true
+   "vence": "2026-11-29T22:47:46+00:00",
+   "vencido": false
   },
   "Sara Socas": {
    "con": null,
@@ -6120,6 +6145,17 @@
    "vence": "2026-11-10T03:59:09+00:00",
    "vencido": true
   },
+  "pipisitoflow": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-22T22:47:46+00:00",
+   "did": "",
+   "evento": "DESGRACIAS EN TOKYO VOL 34 2vs2",
+   "n": 828,
+   "sv": "FFA",
+   "vence": "2026-11-29T22:47:46+00:00",
+   "vencido": true
+  },
   "publicenemy": {
    "avisado": "2026-10-29",
    "chat": "2026-10-30",
@@ -6283,6 +6319,17 @@
    "n": 716,
    "sv": "WOF",
    "vence": "2026-10-25T14:47:38+00:00",
+   "vencido": true
+  },
+  "w/ Park Ji-Sung": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-22T22:47:46+00:00",
+   "did": "",
+   "evento": "DESGRACIAS EN TOKYO VOL 34 2vs2",
+   "n": 828,
+   "sv": "FFA",
+   "vence": "2026-11-29T22:47:46+00:00",
    "vencido": true
   },
   "wolffe": {
