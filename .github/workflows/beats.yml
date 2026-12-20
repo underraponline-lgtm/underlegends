@@ -1,0 +1,31 @@
+# 🥁 Qué beat sonaba en cada batalla grabada: su nombre, su productor y su link (bot/beats.py, 19/12/2026). Lee los canales de beats y
+# cruza; lo guarda en R2 con nombre firmado, nada en el repo, y acá sólo cuentas. No escribe en Discord.
+# En su PROPIA cola, así no alarga el ciclo ni espera a los shorts. Tres veces por día: 12:10 PM, 6:10 PM y 1:10 AM ET (de 3 a 11 no).
+# Una batalla recién grabada no espera a esto: el motor lee lo último de ese servidor al armar su short (`Banco(fresco=True)`).
+name: beats
+
+on:
+  schedule:
+    - cron: '10 17,23,6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: beats
+  cancel-in-progress: false
+
+jobs:
+  beats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - name: leer y cruzar
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python bot/beats.py --aplicar
