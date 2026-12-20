@@ -95,7 +95,7 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: |
-          grep -qE '"(historias|noches_reel|noches_mixto|semana_beat)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
+          grep -qE '"(historias|noches_reel|noches_mixto|semana_beat|tiktok)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
           command -v ffmpeg > /dev/null && echo "ffmpeg: listo" || echo "ffmpeg: no se pudo"
       - name: Instagram, si es su turno
