@@ -1354,6 +1354,10 @@
   [782, "11/12", "FRZ", "semifinales", "Sainos", "Mito", "Sainos", "Mito"],
   [782, "11/12", "FRZ", "tercer lugar", "Mito", "Cinexfilo", "Mito", "Cinexfilo"],
   [782, "11/12", "FRZ", "final", "Sainos", "Player", "Sainos", "Player"],
+  [771, "08/12", "FVS", "cuartos", "Assuan", "MCO", "Assuan", "MCO"],
+  [771, "08/12", "FVS", "cuartos", "Refran", "Leyenda", "Refran", "Leyenda"],
+  [771, "08/12", "FVS", "cuartos", "Blaxx", "Noah", "Blaxx", "Noah"],
+  [771, "08/12", "FVS", "semifinales", "Assuan", "Refran", "Assuan", "Refran"],
   [363, "22/09", "SR", "cuartos", "Six", "MCO", "Six", "MCO"],
   [363, "22/09", "SR", "cuartos", "Polosport", "Juanpa", "Polosport", "Juanpa"],
   [363, "22/09", "SR", "cuartos", "Luzzano", "MAXIMILIANO CALVO", "Luzzano", "MAXIMILIANO CALVO"],
@@ -2213,10 +2217,6 @@
   [825, "19/12", "DDF", "cuartos", "MCO", "ROBINMC", "MCO", "ROBINMC"],
   [825, "19/12", "DDF", "semifinales", "Walker", "MCNadie", "Walker", "MCNadie"],
   [825, "19/12", "DDF", "semifinales", "Crk", "MCO", "Crk", "MCO"],
-  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"],
-  [771, "08/12", "FVS", "cuartos", "Assuan", "MCO", "Assuan", "MCO"],
-  [771, "08/12", "FVS", "cuartos", "Refran", "Leyenda", "Refran", "Leyenda"],
-  [771, "08/12", "FVS", "cuartos", "Blaxx", "Noah", "Blaxx", "Noah"],
-  [771, "08/12", "FVS", "semifinales", "Assuan", "Refran", "Assuan", "Refran"]
+  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"]
  ]
 }

@@ -26657,14 +26657,14 @@
      0,
      0
     ],
-    "Bloody La Limerencia 🇪🇸": [
+    "Bloody": [
      0,
      0,
-     0,
+     1,
      0,
      0
     ],
-    "Bloody prosu saz la conciencia": [
+    "Bloody La Limerencia 🇪🇸": [
      0,
      0,
      0,
@@ -26719,6 +26719,13 @@
      0,
      0,
      1
+    ],
+    "Colesito": [
+     0,
+     0,
+     0,
+     0,
+     0
     ],
     "CrisZJ": [
      0,
@@ -27206,7 +27213,7 @@
     "Prosu": [
      1,
      0,
-     0,
+     1,
      0,
      0
     ],
@@ -27297,7 +27304,7 @@
     "Saz": [
      0,
      0,
-     1,
+     2,
      0,
      0
     ],
@@ -27455,13 +27462,6 @@
      0,
      0
     ],
-    "bloody prosu y saz": [
-     0,
-     0,
-     1,
-     0,
-     0
-    ],
     "crakero": [
      0,
      0,
@@ -27551,6 +27551,7 @@
     "Saiko": 300,
     "Sainos": 1300,
     "Salmón": 300,
+    "Saz": 1000,
     "Senticide": 300,
     "Sin Limites": 300,
     "THO": 600,
@@ -27657,14 +27658,14 @@
       "SGR"
      ]
     },
-    "Calíz": {
+    "Bloody": {
      "d": [
-      2,
-      4
+      1,
+      5
      ],
      "s": [
-      "LKR",
-      "FFA"
+      "ACAD",
+      "DDF"
      ]
     },
     "Campoy": {
@@ -27688,6 +27689,16 @@
      "s": [
       "UFLUC",
       "FFA"
+     ]
+    },
+    "Colesito": {
+     "d": [
+      3,
+      5
+     ],
+     "s": [
+      "FFA",
+      "CH"
      ]
     },
     "CrisZJ": {
@@ -27731,8 +27742,8 @@
       5
      ],
      "s": [
-      "DDS",
-      "FDS"
+      "FVS",
+      "DDS"
      ]
     },
     "Drexx": {
@@ -28025,6 +28036,16 @@
       "ACAD"
      ]
     },
+    "Prosu": {
+     "d": [
+      1,
+      6
+     ],
+     "s": [
+      "FVS",
+      "ACAD"
+     ]
+    },
     "Rbk": {
      "d": [
       0,
@@ -28096,6 +28117,13 @@
      "s": [
       "FFA",
       "FDS"
+     ]
+    },
+    "Saz": {
+     "d": [],
+     "s": [
+      "FFA",
+      "FVS"
      ]
     },
     "Sin Limites": {
@@ -28376,7 +28404,7 @@
      0
     ],
     "Blaxx": [
-     "Refran",
+     "Saz",
      "escena",
      null,
      0
@@ -28393,10 +28421,10 @@
      0
     ],
     "Bloody": [
-     "Adriagner",
+     "Dios",
      "escena",
      null,
-     0
+     1
     ],
     "Bloody La Limerencia 🇪🇸": [
      "Cast",
@@ -28417,7 +28445,7 @@
      0
     ],
     "Campoy": [
-     "Mc Glock",
+     "Refran",
      "escena",
      null,
      0
@@ -28446,7 +28474,7 @@
      0
     ],
     "Carlosss": [
-     "Agus",
+     "Colesito",
      "cerca",
      null,
      0
@@ -28522,7 +28550,7 @@
      0
     ],
     "Crk": [
-     "Assuan",
+     "Paria",
      "escena",
      null,
      0
@@ -28620,7 +28648,7 @@
      0
     ],
     "Dominick": [
-     "OG",
+     "Bloody",
      "escena",
      null,
      0
@@ -29237,10 +29265,10 @@
      0
     ],
     "MaYeuTyK": [
-     "Dios",
+     "Bloody",
      "escena",
      null,
-     1
+     0
     ],
     "Magic": [
      "Gus",
@@ -29279,9 +29307,14 @@
      0
     ],
     "Mathhias": [
-     "Guess",
-     "escena",
-     null,
+     "Prosu",
+     "revancha",
+     [
+      790,
+      "FVS",
+      "13/12",
+      "octavos"
+     ],
      0
     ],
     "Mc Glock": [
@@ -29376,7 +29409,7 @@
      0
     ],
     "NC": [
-     "Dios",
+     "Sin Limites",
      "escena",
      null,
      0
@@ -29444,7 +29477,7 @@
      0
     ],
     "Noah": [
-     "Refran",
+     "Saz",
      "escena",
      null,
      0
@@ -29479,9 +29512,14 @@
      0
     ],
     "OG": [
-     "Six",
-     "escena",
-     null,
+     "Prosu",
+     "revancha",
+     [
+      790,
+      "FVS",
+      "13/12",
+      "cuartos"
+     ],
      0
     ],
     "OKAM": [
@@ -29564,7 +29602,7 @@
      0
     ],
     "PichulaMc": [
-     "Agus",
+     "Oasis",
      "escena",
      null,
      0
@@ -29599,7 +29637,7 @@
      0
     ],
     "Prosu": [
-     "Guess",
+     "Leyenda",
      "escena",
      null,
      0
@@ -29684,7 +29722,7 @@
      0
     ],
     "Ruvick": [
-     "Lambroggini",
+     "Saz",
      "escena",
      null,
      0
@@ -29701,7 +29739,7 @@
      0
     ],
     "Sadik": [
-     "Sainos",
+     "Bau",
      "escena",
      null,
      0
@@ -29742,7 +29780,7 @@
      0
     ],
     "Saz": [
-     "Ruvick",
+     "Refran",
      "escena",
      null,
      0
@@ -30017,19 +30055,13 @@
      0
     ],
     "Zignos": [
-     "Calíz",
+     "Dios",
      "escena",
      null,
      0
     ],
     "Zoro": [
      "Galaby",
-     "escena",
-     null,
-     0
-    ],
-    "bloody prosu y saz": [
-     "Refran",
      "escena",
      null,
      0
@@ -30141,7 +30173,7 @@
      0
     ],
     "yinn": [
-     "Calíz",
+     "Zignos",
      "escena",
      null,
      0
@@ -31031,6 +31063,7 @@
     ]
    },
    "pts": {
+    "Bloody": 600,
     "CJ": 1000,
     "Cinexfilo": 300,
     "Céim": 1000,
@@ -31045,7 +31078,7 @@
     "LAST": 1300,
     "Lambroggini": 600,
     "MCO": 600,
-    "MaYeuTyK": 900,
+    "MaYeuTyK": 300,
     "Monet": 600,
     "OG": 1600,
     "Oasis": 600,
@@ -31114,7 +31147,7 @@
   "Benjixo": 2200,
   "Berrun": 600,
   "Blaxx": 300,
-  "Bloody": 6100,
+  "Bloody": 6700,
   "Blue": 300,
   "Blurryface": 1000,
   "Bocto": 300,
@@ -31317,7 +31350,7 @@
   "METRO": 300,
   "MHS": 300,
   "MTZ": 2800,
-  "MaYeuTyK": 5600,
+  "MaYeuTyK": 5000,
   "Mad dog": 600,
   "Magic": 900,
   "Majiztral": 6600,
@@ -31438,7 +31471,7 @@
   "Sankabel": 600,
   "Santi": 1300,
   "Santo Trinidad 🇨🇴": 300,
-  "Saz": 600,
+  "Saz": 1600,
   "Scot": 1200,
   "Scritura": 1200,
   "Selek": 600,

@@ -1575,7 +1575,7 @@
     "racha": "0/0"
    },
    "FVS": {
-    "duelos": "2/3",
+    "duelos": "2/2",
     "ev": 2,
     "oro": 0,
     "ovr": 45,
@@ -2262,7 +2262,7 @@
     "racha": "0/0"
    },
    "FVS": {
-    "duelos": "1/2",
+    "duelos": "1/1",
     "ev": 1,
     "oro": 0,
     "ovr": 43,
@@ -2333,6 +2333,18 @@
     "racha": "0/3",
     "tg": {
      "fin": 2
+    }
+   },
+   "FVS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 5500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
     }
    },
    "SGR": {
@@ -3607,6 +3619,15 @@
      "fin": 7
     }
    },
+   "FVS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1465,
+    "racha": "0/0"
+   },
    "SR": {
     "duelos": "6/8",
     "ev": 5,
@@ -4680,12 +4701,15 @@
    },
    "FVS": {
     "duelos": "0/3",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 15400,
-    "racha": "0/0"
+    "pts": 19800,
+    "racha": "0/0",
+    "tg": {
+     "llave": true
+    }
    },
    "LKR": {
     "duelos": "",
@@ -15990,14 +16014,14 @@
    },
    "FVS": {
     "duelos": "2/3",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 11550,
-    "racha": "1/1",
+    "ev": 2,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 17050,
+    "racha": "2/2",
     "tg": {
-     "nuevo": true
+     "fin": 1
     }
    },
    "SR": {
@@ -17628,6 +17652,18 @@
     "ovr": 46,
     "pod": 1,
     "pts": 21812,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1
+    }
+   },
+   "FVS": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 5500,
     "racha": "1/1",
     "tg": {
      "fin": 1
@@ -21351,20 +21387,6 @@
     "pod": 0,
     "pts": 2062,
     "racha": "0/0"
-   }
-  },
-  "bloody prosu y saz": {
-   "FVS": {
-    "duelos": "1/1",
-    "ev": 1,
-    "oro": 1,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 16500,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1
-    }
    }
   },
   "boemico": {

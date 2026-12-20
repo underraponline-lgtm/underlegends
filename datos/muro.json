@@ -116,6 +116,15 @@
 "temporada"
 ]
 },
+"colesito": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "verc": {
 "rg": "A",
 "c": [
@@ -127,15 +136,6 @@
 },
 "vandu": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"colesito": {
-"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -252,8 +252,8 @@
 "temporada"
 ]
 },
-"walker": {
-"rg": "A",
+"bloody": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -261,8 +261,8 @@
 "temporada"
 ]
 },
-"bloody": {
-"rg": "B",
+"walker": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -554,6 +554,15 @@
 "rg": "B",
 "c": []
 },
+"prosu": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "19fleivawack": {
 "rg": "A",
 "c": []
@@ -601,15 +610,6 @@
 "rg": "C",
 "c": []
 },
-"prosu": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "polosport": {
 "rg": "C",
 "c": [
@@ -626,6 +626,10 @@
 "servidor",
 "temporada"
 ]
+},
+"assuan": {
+"rg": "C",
+"c": []
 },
 "juasmio": {
 "rg": "",
@@ -698,10 +702,6 @@
 "servidor",
 "temporada"
 ]
-},
-"assuan": {
-"rg": "C",
-"c": []
 },
 "gocho": {
 "rg": "C",
@@ -1330,6 +1330,10 @@
 "temporada"
 ]
 },
+"saz": {
+"rg": "",
+"c": []
+},
 "millonario": {
 "rg": "",
 "c": []
@@ -1899,10 +1903,6 @@
 ]
 },
 "malboro": {
-"rg": "",
-"c": []
-},
-"saz": {
 "rg": "",
 "c": []
 },
@@ -8953,13 +8953,13 @@
 "n": "Vargas",
 "k": "",
 "de": 996,
-"a": 631
+"a": 630
 },
 {
 "n": "Walker",
 "k": "walker",
 "de": 43,
-"a": 29
+"a": 30
 },
 {
 "n": "Crk",
@@ -9295,7 +9295,8 @@
 "zanti": 1,
 "ceim": 0,
 "sosa": 0,
-"globalhustler": 0
+"globalhustler": 0,
+"saz": 3
 },
 "sem": {
 "id": "2026-12-14",

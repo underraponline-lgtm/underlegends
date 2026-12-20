@@ -279,6 +279,7 @@
   [763, "- RED BULL MÉXICO -", "FRZ", "06/12", 8, "8-15", "✅"],
   [782, "- RED BULL ARGENTINA -", "FRZ", "11/12", 16, "16+", "✅"],
   [762, "HEINEKEN FREE", "FFA", "06/12", 25, "16+", "✅"],
+  [771, "FVS MATHIAS CUP SOCOPO", "FVS", "08/12", 13, "8-15", "✅"],
   [363, "__ RAP EXHIBITION 1 8 __", "SR", "22/09", 31, "16+", "✅"],
   [568, "EL ONMITRIX VOL 1", "CH", "23/09", 29, "16+", "✅"],
   [360, "__ GENESIS BATTLES __", "SR", "25/09", 13, "8-15", "✅"],
@@ -455,7 +456,6 @@
   [810, "FACTS O NO FACTS", "UFLUC", "18/12", 9, "8-15", "✅"],
   [811, "HUZZ", "FFA", "18/12", 18, "16+", "✅"],
   [824, "COMPE DE FREESTYLE", "WOF", "19/12", 9, "8-15", "✅"],
-  [825, "19 CUP VALENCIA", "DDF", "19/12", 8, "8-15", "✅"],
-  [771, "FVS MATHIAS CUP SOCOPO", "FVS", "08/12", 13, "8-15", "✅"]
+  [825, "19 CUP VALENCIA", "DDF", "19/12", 8, "8-15", "✅"]
  ]
 }

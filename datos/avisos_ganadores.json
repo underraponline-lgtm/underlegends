@@ -1329,20 +1329,35 @@
   },
   "771": {
    "canal": "1330294484063490139",
+   "corr": {
+    "antes": {
+     "camp": [
+      "bloody prosu y saz"
+     ],
+     "pod": [
+      "1266557884058046507"
+     ]
+    },
+    "dia": "2026-12-19",
+    "n": 1,
+    "que": "camp"
+   },
    "dia": "2026-12-08",
    "g": {
     "camp": [
-     "bloody prosu y saz"
+     "Bloody",
+     "Prosu",
+     "Saz"
     ],
     "pod": [
-     "1266557884058046507"
+     "Assuan"
     ]
    },
    "msg": "1579999963213988041",
    "noche": {
     "canal": "1330294484063490139",
     "msg": "1579997122164424755",
-    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/noche/771-d53c7471aa.png"
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/noche/771-8d21c15c39.png"
    },
    "sv": "FVS"
   },

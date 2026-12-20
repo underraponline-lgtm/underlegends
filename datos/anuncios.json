@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T00:01:41+00:00",
+ "cuando": "2026-12-20T00:25:34+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -7222,7 +7222,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "Last",
+     "n": "VALKI",
      "id": "846870712950194196"
     }
    ],
@@ -9902,6 +9902,15 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CHZ",
+   "canal": "⍣🎙️┋inscripciónvc",
+   "texto": "Alright 🇦🇷",
+   "quien": "juanceee_az",
+   "discord_id": "1022290127105564706",
+   "msg_id": "1584003009149673614",
+   "cuando": "2026-12-20T00:22:26"
+  },
   {
    "servidor": "CHZ",
    "canal": "⍣🎙️┋inscripciónvc",
@@ -45892,15 +45901,6 @@
    "discord_id": "1498441174728577025",
    "msg_id": "1569892121438330961",
    "cuando": "2026-11-11T01:50:48"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Mp el juvenil🇦🇷",
-   "quien": "lizeninn.",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1569890448007233718",
-   "cuando": "2026-11-11T01:44:09"
   }
  ]
 }
