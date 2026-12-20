@@ -106,6 +106,19 @@ jobs:
           [ -n "$INSTAGRAM_TOKEN" ] || { echo "instagram: sin permiso"; exit 0; }
           export UL_RAIZ="$GITHUB_WORKSPACE"
           cd m && python instagram_calendario.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
+      # 🎵 Y UNO POR DÍA A TIKTOK, POR BUFFER (Dlx, 20/12/2026; m/tiktok.py): de 6 a 10 PM ET, a otra hora cada día. 🔴 Apagado
+      # hasta que Dlx lo prenda (`tiktok` en datos/ig_interruptores.json). Nunca hace fallar el trabajo
+      - name: TikTok, si es su turno
+        if: success() || failure()
+        timeout-minutes: 9
+        continue-on-error: true
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          [ -n "$BUFFER_KEY" ] || { echo "tiktok: sin permiso"; exit 0; }
+          export UL_RAIZ="$GITHUB_WORKSPACE"
+          cd m && python tiktok.py --turno 2>/dev/null | grep -E '^tiktok:' || echo "tiktok: no anduvo"
       # 🔗 MEJORES RIMAS CON EL LINK DE YOUTUBE (Dlx, 13/12/2026: «en mejores rimas, no quiero que el bot publique el video
       # en sí, sino el link de YouTube del canal de la misma batalla; así el bot se ahorra duplicar un video y hacemos más
       # visibilidad»). Al armar un evento, sus shorts quedan esperando en R2 (m/publicar_rimas.py); esta vuelta publica en

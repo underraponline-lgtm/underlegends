@@ -1,0 +1,47 @@
+# 🎵 Los shorts a TikTok, por Buffer (m/tiktok.py del motor; Dlx, 20/12/2026). Esto es el botón A MANO: el de todos los días
+# corre en shorts.yml, uno por día, y sólo con `"tiktok": true` en datos/ig_interruptores.json.
+#   · ver       ¿la clave entra y hay un TikTok conectado? No publica
+#   · borrador  sube un video a Buffer y lo deja sin publicar: prueba el camino entero
+#   · ya        publica el que toca, PÚBLICO y en el acto
+# El registro dice sólo cuentas: este repo es público
+name: tiktok
+
+on:
+  workflow_dispatch:
+    inputs:
+      que:
+        description: ver · borrador (no publica) · ya (público en el acto)
+        required: true
+        default: ver
+        type: choice
+        options: [ver, borrador, ya]
+
+concurrency:
+  group: tiktok
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: underraponline-lgtm/motor
+          ssh-key: ${{ secrets.MOTOR_KEY }}
+          path: m
+      - name: tiktok
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          QUE: ${{ inputs.que }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          export UL_RAIZ="$GITHUB_WORKSPACE"
+          cd m && python tiktok.py "--$QUE" 2> "$RUNNER_TEMP/e.txt" | grep -E '^tiktok:' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"
