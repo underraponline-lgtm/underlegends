@@ -87592,7 +87592,7 @@
        "Tmax Turbo [PN]"
       ],
       "Jaber",
-      "ganador: ✅ Decidir"
+      ""
      ],
      [
       [
@@ -87600,7 +87600,23 @@
        "Fin"
       ],
       "Julda",
-      "ganador: ✅ Decidir"
+      ""
+     ],
+     [
+      [
+       "Mito",
+       "Feen 🇦🇷"
+      ],
+      "Mito",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "PichulaMc"
+      ],
+      "Panchok",
+      ""
      ],
      [
       [
@@ -87620,6 +87636,27 @@
      ]
     ],
     "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Jaber",
+       "Julda"
+      ],
+      "Jaber",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Mito"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
    },
    {
     "b": [
@@ -87648,7 +87685,27 @@
     5000
    ],
    [
+    "Julda",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Mito",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Feen 🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
     "Fin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "PichulaMc",
     "Cuartos",
     2000
    ],

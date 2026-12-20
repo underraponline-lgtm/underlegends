@@ -553,6 +553,12 @@
    "nombre": "REGIONAL LA HABANA CARIMEX T2",
    "sv": "UFLUC"
   },
+  "824": {
+   "cuando": "2026-12-20T00:38:45+00:00",
+   "fecha": "19/12",
+   "nombre": "COMPE DE FREESTYLE",
+   "sv": "WOF"
+  },
   "nuevo:- FMS CHILE -|FRZ|01/10": {
    "cuando": "2026-10-15T05:00:11+00:00",
    "fecha": "01/10",
