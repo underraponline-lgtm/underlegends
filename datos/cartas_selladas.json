@@ -1,5 +1,8 @@
 {
  "cartas": {
+  "! cex martimdark": {
+   "servidor": "b5d307da1d6d:d5821bf6a6ae:055f77"
+  },
   ".SosaATR": {
    "competitivo": "47399ad97fdb:37b7a3f35f59",
    "pais": "7963be1120f5:0692d60fefa4",
@@ -294,7 +297,8 @@
   },
   "Camila": {},
   "Capp1900": {
-   "servidor": "576ff905e0ed:d5821bf6a6ae:055f77"
+   "servidor": "576ff905e0ed:d5821bf6a6ae:055f77",
+   "temporada": "603ec1170913:34c540c53821"
   },
   "Carlos": {},
   "Carlosmo": {
@@ -2094,7 +2098,7 @@
    "competitivo": "cca46614dc85:37b7a3f35f59",
    "pais": "a26047cdc915:0692d60fefa4",
    "servidor": "0666b0cbbeb4:d5821bf6a6ae:318ba8",
-   "temporada": "cc56d9a57e88:34c540c53821"
+   "temporada": "10593dfd8228:34c540c53821"
   },
   "UDDIZIM": {},
   "UL OFICIA": {
@@ -2523,5 +2527,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-20T20:05:07+00:00"
+ "cuando": "2026-12-20T20:17:07+00:00"
 }
