@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T20:24:17+00:00",
+ "cuando": "2026-12-20T20:39:57+00:00",
  "anuncios": [
   {
    "nombre": "LA APERTURA",
@@ -9313,6 +9313,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "ACAD",
+   "canal": "📢┇anuncios・",
+   "tit": "HOY ES LA RED BULL CREW NACIONAL COLOMBIA",
+   "tx": "COMPITEN: 1. PROSU 🇨🇴 2. BLOODY 🇨🇴 3. LORD 🇨🇴 4. BOHEMIO 🇨🇴 5. VANDU 🇨🇴 6. ADRIAGNER 🇨🇴🇳🇮 7. ROBIN MC 🇨🇴 8. JULDA 🇨🇴 9. SAZ 🇨🇴 10. JUANPA 🇨🇴 11. PARTIM 🇨🇴 12. 97 🇨🇴 13. MAJIZTRAL 🇨🇴 14. TRELOK 🇨🇴 15. JUASMIO 🇨🇴 16. O.E.P",
+   "cuando": "2026-12-20T20:39:06",
+   "msg_id": "1584309191298785301",
+   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1584309191298785301"
+  },
+  {
    "servidor": "SR",
    "canal": "[📢]anuncios",
    "tit": "🏟️ BATALLA ESTELAR 🏟️",
@@ -9572,15 +9581,6 @@
    "cuando": "2026-12-12T00:42:18",
    "msg_id": "1581108903591153735",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1581108903591153735"
-  },
-  {
-   "servidor": "DW",
-   "canal": "「🔔」ANUNCIOS",
-   "tit": "TABLA DE LA JORNADA 4",
-   "tx": "¡NO OLVIDEN SEGUIRNOS EN INSTAGRAM!",
-   "cuando": "2026-12-08T13:56:06",
-   "msg_id": "1579859120553463961",
-   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1579859120553463961"
   }
  ],
  "inscripciones": [
