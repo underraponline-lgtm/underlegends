@@ -82926,5 +82926,154 @@
    ]
   ],
   "v": 2
+ },
+ "829": {
+  "antes": {
+   "Dios": [
+    20,
+    20,
+    false
+   ],
+   "LAST": [
+    43,
+    46,
+    false
+   ],
+   "MAT MC": [
+    140,
+    205,
+    false
+   ],
+   "Molusco": [
+    27,
+    27,
+    false
+   ],
+   "Player": [
+    58,
+    68,
+    false
+   ],
+   "Shadow": [
+    80,
+    103,
+    false
+   ],
+   "TøKīØ🦠🧠": [
+    37,
+    39,
+    false
+   ],
+   "Vilca": [
+    42,
+    45,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Molusco",
+    "LAST",
+    "Molusco"
+   ],
+   [
+    "Dios",
+    "MAT MC",
+    "Dios"
+   ],
+   [
+    "Player",
+    "Shadow",
+    "Player"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Vilca",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Dios",
+    "Molusco",
+    "Dios"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Player",
+    "TøKīØ🦠🧠"
+   ],
+   [
+    "Player",
+    "Molusco",
+    "Player"
+   ],
+   [
+    "TøKīØ🦠🧠",
+    "Dios",
+    "TøKīØ🦠🧠"
+   ]
+  ],
+  "ev_antes": {
+   "Dios": 49,
+   "LAST": 45,
+   "MAT MC": 9,
+   "Molusco": 43,
+   "Player": 32,
+   "Shadow": 45,
+   "TøKīØ🦠🧠": 28,
+   "Vilca": 44
+  },
+  "fecha": "20/12",
+  "nombre": "BDM TRICOLOR",
+  "num": 829,
+  "participantes": 8,
+  "sello": {
+   "TøKīØ🦠🧠": "2346b0054f27:fc80e10c1b4e"
+  },
+  "sv": "LKR",
+  "t": "2026-12-20T18:24:49Z",
+  "tabla": [
+   [
+    "TøKīØ🦠🧠",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Player",
+    "Tercero",
+    4000
+   ],
+   [
+    "Molusco",
+    "Cuarto",
+    3000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

@@ -160,19 +160,19 @@
 "temporada"
 ]
 },
+"dios": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "provenza": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"dios": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -287,6 +287,14 @@
 "temporada"
 ]
 },
+"tøkiø": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "majiztral": {
 "rg": "C",
 "c": [
@@ -325,14 +333,6 @@
 "rg": "C",
 "c": []
 },
-"tøkiø": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "btrx": {
 "rg": "B",
 "c": [
@@ -369,10 +369,6 @@
 "temporada"
 ]
 },
-"chop": {
-"rg": "C",
-"c": []
-},
 "vilca": {
 "rg": "C",
 "c": [
@@ -381,6 +377,10 @@
 "servidor",
 "temporada"
 ]
+},
+"chop": {
+"rg": "C",
+"c": []
 },
 "last": {
 "rg": "E",
@@ -496,6 +496,15 @@
 "temporada"
 ]
 },
+"player": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "delux": {
 "rg": "C",
 "c": [
@@ -538,15 +547,6 @@
 },
 "dyzz": {
 "rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"player": {
-"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -1339,6 +1339,14 @@
 "rg": "",
 "c": []
 },
+"matmc": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "millonario": {
 "rg": "",
 "c": []
@@ -1425,14 +1433,6 @@
 "chuwin": {
 "rg": "",
 "c": []
-},
-"matmc": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "dantemx": {
 "rg": "",
@@ -6635,6 +6635,18 @@
 ],
 "rg": "D",
 "primero": true
+},
+{
+"tipo": "svtop",
+"t": "2026-12-20T18:34:54Z",
+"sv": "ACAD",
+"quien": [
+"Kourier"
+],
+"ks": [
+"kourier"
+],
+"pts": 67909
 }
 ],
 "noche_antes": {
@@ -7669,163 +7681,6 @@
 }
 },
 "noches": {
-"2026-12-05": {
-"tipo": "resnoche",
-"t": "2026-12-06T08:00:00Z",
-"dia": "2026-12-05",
-"eventos": 9,
-"part": 100,
-"campeones": [
-{
-"ev": "ALIENS CUP",
-"sv": "FFA",
-"ll": 752,
-"quien": [
-[
-"Keider",
-"keider"
-]
-]
-},
-{
-"ev": "Red Bull Crew LATAM",
-"sv": "ACAD",
-"ll": 753,
-"quien": [
-[
-"Kourier",
-"kourier"
-]
-]
-},
-{
-"ev": "𓆩 UWC SUPRANACIONAL PERÚ T1 𓆪",
-"sv": "UFLUC",
-"ll": 754,
-"quien": [
-[
-"Motera",
-"motera"
-]
-]
-},
-{
-"ev": "HEINEKEN FREE",
-"sv": "FFA",
-"ll": 761,
-"quien": [
-[
-"Sanito",
-"sanito"
-]
-]
-},
-{
-"ev": "- RED BULL CHILE -",
-"sv": "FRZ",
-"ll": 756,
-"quien": [
-[
-"MCO",
-"mco"
-]
-]
-},
-{
-"ev": "SNAKE INSIGNIA",
-"sv": "SR",
-"ll": 755,
-"quien": [
-[
-"Agus",
-"agus"
-]
-]
-},
-{
-"ev": "NOMBRE COMPETENCIA",
-"sv": "UFLUC",
-"ll": 757,
-"quien": [
-[
-"LAST",
-"last"
-]
-]
-},
-{
-"ev": "FVS DEM",
-"sv": "FVS",
-"ll": 758,
-"quien": [
-[
-"Makmah",
-"makmah"
-]
-]
-},
-{
-"ev": "(sin titulo)",
-"sv": "SGR",
-"ll": 759,
-"quien": [
-[
-"Rodas",
-"rodas"
-]
-]
-}
-],
-"suman": [
-{
-"n": "MCO",
-"k": "mco",
-"pts": 19125,
-"ev": 4
-},
-{
-"n": "Makmah",
-"k": "makmah",
-"pts": 13375,
-"ev": 4
-},
-{
-"n": "Agus",
-"k": "agus",
-"pts": 11000,
-"ev": 2
-}
-],
-"suben": [
-{
-"n": "Force",
-"k": "",
-"de": 756,
-"a": 427
-},
-{
-"n": "DANCOLL",
-"k": "",
-"de": 598,
-"a": 367
-},
-{
-"n": "Céim",
-"k": "",
-"de": 509,
-"a": 339
-}
-],
-"sorpresas": [
-{
-"n": "Rodas",
-"k": "rodas",
-"que": "primer",
-"ev": "(sin titulo)",
-"desde": 92
-}
-]
-},
 "2026-12-06": {
 "tipo": "resnoche",
 "t": "2026-12-07T08:00:00Z",
@@ -8970,13 +8825,68 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-20": {
+"tipo": "resnoche",
+"t": "2026-12-21T08:00:00Z",
+"dia": "2026-12-20",
+"eventos": 1,
+"part": 8,
+"campeones": [
+{
+"ev": "BDM TRICOLOR",
+"sv": "LKR",
+"ll": 829,
+"quien": [
+[
+"TøKīØ🦠🧠",
+"tøkiø"
+]
+]
+}
+],
+"suman": [
+{
+"n": "TøKīØ🦠🧠",
+"k": "tøkiø",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Dios",
+"k": "dios",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Player",
+"k": "player",
+"pts": 4000,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "MAT MC",
+"k": "matmc",
+"de": 140,
+"a": 131
+},
+{
+"n": "Player",
+"k": "player",
+"de": 58,
+"a": 53
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
 "top": {
 "FFA": "makmah",
 "DDF": "carlosss",
-"ACAD": "tøkiø",
+"ACAD": "kourier",
 "FDS": "dios",
 "URBF": "carlosmo",
 "SR": "prosu",
@@ -9103,7 +9013,7 @@
 "caliz": 0,
 "dominick": 0,
 "mathhias": 0,
-"tøkiø": 0,
+"tøkiø": 1,
 "mayeutyk": 1,
 "dyzz": 0,
 "mats": 6,
@@ -9135,12 +9045,12 @@
 "kravitz": 1,
 "motera": 1,
 "jj": 0,
-"player": 1,
+"player": 0,
 "ariaxer": 0,
 "jult": 0,
 "jeixder": 1,
 "jobaking": 0,
-"dios": 1,
+"dios": 2,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 0,

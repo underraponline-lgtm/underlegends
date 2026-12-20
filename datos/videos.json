@@ -21,14 +21,14 @@
   "XaqXiE4rkX8",
   "Y6MbiVqR_18",
   "aJ27IEe141M",
-  "dzFM6J5I1Vo",
   "h2XqO9l67fg",
   "jWDSCsGIZik",
   "sf3pyb9FUr8",
   "v5x-SHcQm3I",
   "w4RqP96Z6hg",
-  "x5h7UMW5fL4",
   "zJ2EgCUubM0",
+  "dzFM6J5I1Vo",
+  "x5h7UMW5fL4",
   "CVa50tzmpfI",
   "7UfimtGYHZc",
   "-19bOPsQS6w",
@@ -574,6 +574,14 @@
    ]
   ],
   "UC_HAE6iityY9rMMOvpNQ7Uw": [
+   [
+    "O_Tm41o8U3w",
+    "SAINOS vs CEIM - Cuartos | Red Bull Batalla Internacional 2026"
+   ],
+   [
+    "yxsS_wiEAf8",
+    "KUDE vs JUASMIO - Cuartos | Red Bull Batalla Internacional 2026"
+   ],
    [
     "dXFfPtNUJ6c",
     "HOWLZ vs DYNOCO - Cuartos | Red Bull Batalla Internacional 2026"
@@ -4939,7 +4947,7 @@
   ],
   "6VHyv_dt7UY": [
    "2026-12-19T16:43:00Z",
-   602
+   569
   ],
   "6YS76y5UL5g": [
    "2025-11-27T20:18:32Z",
@@ -5139,7 +5147,7 @@
   ],
   "IQizd2tcRUc": [
    "2026-12-19T16:38:40Z",
-   246
+   268
   ],
   "ISCVRl3Px3I": [
    "2025-08-19T23:37:00Z",
@@ -5227,7 +5235,11 @@
   ],
   "OFzI-mNjgsE": [
    "2026-12-19T14:04:45Z",
-   2401
+   2400
+  ],
+  "O_Tm41o8U3w": [
+   "2026-12-20T18:16:24Z",
+   1
   ],
   "OaLecf0BaRU": [
    "2025-11-25T00:42:55Z",
@@ -5335,7 +5347,7 @@
   ],
   "W9ONn6guKMk": [
    "2026-12-19T15:58:41Z",
-   122
+   113
   ],
   "WWjRVL1-Eno": [
    "2025-10-18T19:15:54Z",
@@ -5475,7 +5487,7 @@
   ],
   "cJ07yUd3kQ0": [
    "2026-12-19T17:39:31Z",
-   89
+   90
   ],
   "cmdUltDn1L8": [
    "2026-12-02T17:58:04Z",
@@ -5503,7 +5515,7 @@
   ],
   "dXFfPtNUJ6c": [
    "2026-12-20T16:45:18Z",
-   1
+   2
   ],
   "duiUJ6joXQ4": [
    "2025-06-30T17:53:49Z",
@@ -5663,7 +5675,7 @@
   ],
   "nX-hl1H-HPI": [
    "2026-12-20T16:45:03Z",
-   0
+   1
   ],
   "nhGPppbr1Eg": [
    "2023-09-30T20:30:09Z",
@@ -5763,11 +5775,11 @@
   ],
   "ub19Xe_Soho": [
    "2026-12-19T17:39:51Z",
-   284
+   330
   ],
   "v5x-SHcQm3I": [
    "2026-12-18T22:23:10Z",
-   28
+   29
   ],
   "vYoJz45oGY4": [
    "2026-01-21T18:48:03Z",
@@ -5812,6 +5824,10 @@
   "ymvQjtU1t3E": [
    "2026-12-05T23:54:05Z",
    13
+  ],
+  "yxsS_wiEAf8": [
+   "2026-12-20T18:16:07Z",
+   1
   ],
   "zJ2EgCUubM0": [
    "2026-12-20T17:24:11Z",
@@ -6016,6 +6032,7 @@
    "ymvQjtU1t3E"
   ],
   "Céim": [
+   "O_Tm41o8U3w",
    "LZntrBdOs1U",
    "jmPuGYGSMP4",
    "rORYLmdh8Vs",
@@ -6026,8 +6043,7 @@
    "8ogSXnk9ZoQ",
    "rxm3gIERCek",
    "XaEJVT3vJpo",
-   "tEb9zebKSHI",
-   "7bcwDI5TPCk"
+   "tEb9zebKSHI"
   ],
   "DELIRANTE": [
    "xDxEQDyQ5ak"
@@ -6200,6 +6216,7 @@
    "xB_N7bPh4g0"
   ],
   "Juasmio": [
+   "yxsS_wiEAf8",
    "ub19Xe_Soho",
    "6VHyv_dt7UY",
    "q22OQWKPU70",
@@ -6210,8 +6227,7 @@
    "TJNNzEhLWCQ",
    "aJg8zbpgHxc",
    "Tjp7phYxeng",
-   "KSGLMoPyVMY",
-   "hf9PSBwtBHg"
+   "KSGLMoPyVMY"
   ],
   "Julda": [
    "Y6MbiVqR_18",
@@ -6381,6 +6397,7 @@
    "IHVjCWukSkA"
   ],
   "Mr.Kude": [
+   "yxsS_wiEAf8",
    "axNu2hr-fDc",
    "kgleOE0bdiY",
    "ZSXKQDa7eBk",
@@ -6391,8 +6408,7 @@
    "Cw6KRUb1cm8",
    "DipSFp_bQ5A",
    "UQjqVqAge2g",
-   "wZZ8KB5xbQ4",
-   "6KT8ua_y4tA"
+   "wZZ8KB5xbQ4"
   ],
   "NXUZ": [
    "GhdTIOp-rhc"
@@ -6575,6 +6591,7 @@
    "ydemTAvqpCk"
   ],
   "Sainos": [
+   "O_Tm41o8U3w",
    "ub19Xe_Soho",
    "IQizd2tcRUc"
   ],
@@ -8762,6 +8779,14 @@
    "DRA",
    [
     "Anbeck"
+   ]
+  ],
+  "O_Tm41o8U3w": [
+   "SAINOS vs CEIM - Cuartos | Red Bull Batalla Internacional 2026",
+   "FRZ",
+   [
+    "Sainos",
+    "Céim"
    ]
   ],
   "OaLecf0BaRU": [
@@ -11805,6 +11830,14 @@
     "Olaf"
    ]
   ],
+  "yxsS_wiEAf8": [
+   "KUDE vs JUASMIO - Cuartos | Red Bull Batalla Internacional 2026",
+   "FRZ",
+   [
+    "Mr.Kude",
+    "Juasmio"
+   ]
+  ],
   "z3QGNwRDr4Q": [
    "OLAF vs LUCK | FMS DISCORD 2023 Jornada 7 | #freestylezone",
    "FRZ",
@@ -11875,5 +11908,5 @@
    ]
   ]
  },
- "visto": "2026-12-20T17:59:44+00:00"
+ "visto": "2026-12-20T18:29:27+00:00"
 }
