@@ -813,6 +813,10 @@ if (!DatabaseSync) {
     return new Response(JSON.stringify({ id: 'm' }));
   };
   const T5 = Date.parse('2026-11-29T22:00:00-05:00');
+  // ⏳ LA PRUEBA SE VENCÍA SOLA (20/12/2026): sus fechas son del 29/11 y lo que guarda el objeto (desde cuándo se castiga, hasta
+  // cuándo se devuelven los roles) lo fecha el reloj de verdad. De acá en adelante el reloj arranca el día de la prueba
+  const reloj = Date.now, corrido = reloj() - (T5 - 3600e3);
+  Date.now = () => reloj() - corrido;
   o.antiraidGuardar({ gid: G5, cfg: { canal: CANAL5, staff: true, castigo: 'banear', antibot: true, copia: true, confianza: ['u' + AMIGO5, 'r10777', 'x1'] } });
   ok(o.antiraidCfg(G5).castigo === 'banear' && o.antiraidCfg(G5).confianza.join() === 'u' + AMIGO5 + ',r10777'
     && o.antiraidGuardar({ gid: G5, cfg: { castigo: 'matar' }, solo: ['castigo'] }).cfg.castigo === '',

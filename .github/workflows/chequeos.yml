@@ -84,7 +84,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: success() || failure()
         with:
-          node-version: '20'
+          node-version: '24'  # con 20 no hay node:sqlite y 46 pruebas del objeto se saltaban (20/12/2026)
           cache: npm
           cache-dependency-path: web/package-lock.json
 
