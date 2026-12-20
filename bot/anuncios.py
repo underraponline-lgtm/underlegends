@@ -1732,6 +1732,9 @@ def guardar(anuncios, inscr, oficiales=None):
         v_fb.add(fb)
         juntas.append(i)
     juntas.sort(key=lambda i: str(i.get('cuando') or ''), reverse=True)
+    # 🗑️ quien pidió salir (`/borrar-mis-datos`): ni la que se acaba de leer ni las de antes (bot/bajas.py)
+    import bajas
+    juntas = bajas.sin(juntas, bajas.ids())
     nuevas = len(juntas) - len(previas)
     if nuevas > 0 and previas:
         print('   inscripciones: %d nueva(s), %d guardadas'

@@ -139,9 +139,13 @@ def como_inscripciones(hist):
 
 def guardar_hist(inscr_nuevas):
     d = _leer(HIST, {}) or {}
-    hist = d.get('filas') or []
-    n = sumar_hist(hist, inscr_nuevas)
-    if n or not os.path.exists(HIST):
+    # 🗑️ sin las de quien pidió salir (bot/bajas.py)
+    import bajas
+    fuera = bajas.ids()
+    hist = bajas.sin(d.get('filas'), fuera, 2)
+    menos = len(d.get('filas') or []) - len(hist)
+    n = sumar_hist(hist, bajas.sin(inscr_nuevas, fuera))
+    if n or menos or not os.path.exists(HIST):
         _escribir(HIST, {'_leeme': LEEME_HIST, 'filas': hist})
     return hist, n
 
@@ -179,7 +183,8 @@ def menciones_de_llaves():
 
 def candidatos(sinr, hechos):
     """`[(raw, resultado)]` de lo que pasa la regla automática y no se hizo ya."""
-    ya = set(hechos)
+    import bajas
+    ya = set(hechos) | bajas.ids()                       # 🗑️ ni a quien pidió salir: no se lo vuelve a buscar
     return [(raw, r) for raw, r in sorted(sinr.items()) if r.get('auto') and r['mejor']['id'] not in ya]
 
 

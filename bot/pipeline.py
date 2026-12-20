@@ -1059,6 +1059,9 @@ def _lo_barato(correr):
             _n_olv = _OLV.traer()
             if _n_olv:
                 print('      %d baja(s) de la Liga (`/borrar-mis-datos`)' % _n_olv)
+                # 🗑️ y lo suyo que quedó guardado: inscripciones, frases, votos de jurado (bot/bajas.py)
+                import bajas as _BJ
+                _BJ.correr()
         except Exception as e:                           # noqa: BLE001
             print('      ⚠️ no pude traer las bajas: %s' % str(e)[:60])
 

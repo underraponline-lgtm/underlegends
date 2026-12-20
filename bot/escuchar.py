@@ -6535,6 +6535,9 @@ def vidas(s, mem, guilds, completo):
             J['_leeme'] = ('Quién votó a quién en cada batalla de #veredictos (`votos`: {batalla: {a, b, v: {jurado: '
                            "'a'|'b'}}}) y cómo se llama cada jurado. Público por decisión de Dlx (26/10/2026). Lo escribe "
                            'bot/escuchar.py (votos_jurados()); la ficha la arma bot/competencias.py.')
+            # 🗑️ de quien pidió salir queda el voto, sin su nombre ni su cuenta (bot/bajas.py)
+            import bajas
+            bajas.jurados(J, bajas.ids())
             with io.open(jp, 'w', encoding='utf-8', newline='\n') as f:
                 json.dump(J, f, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     except Exception as e:                               # noqa: BLE001

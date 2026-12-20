@@ -3838,7 +3838,8 @@ export function panelBaja(id) {
     V.T('Esto borra:\n' +
       '- tu perfil y tus tarjetas (también las de cada servidor),\n' +
       '- tu foto de las tarjetas,\n' +
-      '- tus redes guardadas, tus votos en las encuestas, a quién felicitaste y el vínculo de tus avisos.\n\n' +
+      '- tus redes guardadas, tus votos en las encuestas, a quién felicitaste y el vínculo de tus avisos,\n' +
+      '- tus inscripciones guardadas y tus frases del chat.\n\n' +
       'Además queda anotado que **no te vuelva a sumar solo**. Tus resultados en ' +
       'eventos quedan en el historial de la Liga; si quieres que cambiemos tu ' +
       'nombre ahí, pídeselo a un admin.\n' +

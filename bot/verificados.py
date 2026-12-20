@@ -420,6 +420,11 @@ def guardar(ids, miembros=0):
     verificada y deja de emitirle carta. Sin una forma de volver atras,
     detectarlo seria avisar de un daño ya hecho.
     """
+    # 🗑️ quien pidió salir y no está en la Lista no se guarda (bot/bajas.py): no compite, así que no hay nada que cuidar
+    if _olvidados():
+        import bajas
+        nadie = bajas.fuera_de_listas(_olvidados())
+        ids = [i for i in ids if str(i) not in nadie]
     ids = sorted(ids)
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     with io.open(SALIDA, 'w', encoding='utf-8') as f:

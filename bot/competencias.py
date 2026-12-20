@@ -1079,6 +1079,8 @@ def fichas(llaves, J=None):
         de_aca = [k for k in ln if sv and sv_de.get(k) == sv]
         casa = de_aca[0] if len(de_aca) == 1 else ''
         for quien, lado in v.items():
+            if str(quien)[:1] == 'x' and str(quien)[1:].isdigit():   # 🗑️ el voto de quien pidió salir (bot/bajas.py): no es de nadie
+                continue
             x = norm(lado)
             s = st.setdefault(quien, {'votos': 0, 'res': [0, 0], 'fav': [0, 0], 'casa': [0, 0], 'svs': {}, 'por': {}, 'contra': {}, 'nom': {}})
             s['votos'] += 1
