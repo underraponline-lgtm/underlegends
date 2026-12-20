@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-19T18:48:46Z",
+ "cuando": "2026-12-20T05:07:30Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 6659.9,
+ "dur_s": 829.0,
  "pasos": [
   {
    "n": "2f",
@@ -21,67 +21,67 @@
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.7
+   "s": 0.4
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 19.5
+   "s": 23.9
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 21.0
+   "s": 27.2
   },
   {
    "n": "5",
-   "que": "tanda 1 de 4 · 40 persona(s)",
+   "que": "tanda 1 de 1 · 10 persona(s)",
    "ok": true,
-   "s": 6344.4
+   "s": 460.1
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 186.2
+   "s": 249.1
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 85.9
+   "s": 66.1
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "811",
-  "nombre": "HUZZ",
+  "n": "827",
+  "nombre": "Anything Goes",
   "sv": "FFA",
-  "dia": "2026-12-18"
+  "dia": "2026-12-19"
  },
  "cuotas": {
   "kv": {
-   "write": 507,
-   "read": 19687
+   "write": 187,
+   "read": 8474
   },
   "objeto": {
-   "leidas": 2868223,
-   "escritas": 56018,
-   "pedidos": 28057
+   "leidas": 1345486,
+   "escritas": 18370,
+   "pedidos": 9669
   },
   "worker": {
-   "pedidos": 29120,
+   "pedidos": 28610,
    "errores": 0,
-   "sub": 36115,
+   "sub": 35562,
    "cortados": 0,
-   "p50_ms": 1.1,
-   "p99_ms": 16.0,
+   "p50_ms": 1.09,
+   "p99_ms": 16.35,
    "cpu": {
-    "total": 64943,
-    "objeto_10": 2454,
-    "worker_10": 1124
+    "total": 63970,
+    "objeto_10": 2333,
+    "worker_10": 1177
    }
   },
   "r2": {
