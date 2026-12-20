@@ -4,6 +4,6 @@
   "noches_reel": false,
   "noches_mixto": true,
   "semana_beat": true,
-  "borradores": false,
+  "borradores": true,
   "tiktok": true
 }
