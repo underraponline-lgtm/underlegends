@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T01:03:16+00:00",
+ "cuando": "2026-12-20T01:25:36+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9940,6 +9940,24 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Eze 🇦🇷",
+   "quien": "shinshakaru",
+   "discord_id": "341753322148986881",
+   "msg_id": "1584017437882458227",
+   "cuando": "2026-12-20T01:19:46"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "TRAPMALOY 🇷🇺",
+   "quien": "imstillplayin",
+   "discord_id": "794200141023412244",
+   "msg_id": "1584014115087716374",
+   "cuando": "2026-12-20T01:06:34"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -45921,24 +45939,6 @@
    "discord_id": "938630042764845107",
    "msg_id": "1569939146397458473",
    "cuando": "2026-11-11T04:57:40"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "Tusicario 🇨🇱",
-   "quien": "tusicario0o",
-   "discord_id": "1501380948946583642",
-   "msg_id": "1569939063451156531",
-   "cuando": "2026-11-11T04:57:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "texto": "DarnBless 🇨🇴",
-   "quien": "juanclaudio0959",
-   "discord_id": "1508771760709963930",
-   "msg_id": "1569939043268034623",
-   "cuando": "2026-11-11T04:57:15"
   }
  ]
 }

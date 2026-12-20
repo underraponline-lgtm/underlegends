@@ -5678,7 +5678,7 @@
   },
   "tg_p": {
    "paises": 13,
-   "paisesg": 12,
+   "paisesg": 13,
    "primer": true,
    "unico": true
   },
@@ -26657,9 +26657,16 @@
   "arc_pais": 0,
   "pos_sv": "",
   "arc_sv": 0,
+  "tg_c": {
+   "clasico": 1,
+   "riv": 1
+  },
+  "tg_p": {
+   "paises": 1
+  },
   "nac": {
    "evn": 1,
-   "evi": 2,
+   "evi": 3,
    "com": 0
   }
  },

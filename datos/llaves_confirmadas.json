@@ -194,6 +194,12 @@
    "autor": "1345454905325781012",
    "barrido": true,
    "canal": "1583961508470071396",
+   "conf": {
+    "por": "org",
+    "prueba": true,
+    "quien": "1345454905325781012",
+    "t": 1797729771286
+   },
    "dia_pregunta": "2026-12-19",
    "donde": "buzon",
    "huella": "141e0c321e6c",
