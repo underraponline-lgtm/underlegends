@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T02:56:15+00:00",
+ "cuando": "2026-12-20T03:26:13+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -4452,7 +4452,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "| ¿-💷-? Lizeninn. - 💜",
+     "n": "| ¿-📿-? Lizeninn. - 🪆",
      "id": "1493416945037611140"
     }
    ],
@@ -4467,10 +4467,10 @@
    "premios": "RESPETO Y PUNTOS RANKING",
    "staff": {
     "jurado": [
-     "| ¿-💷-? Lizeninn. - 💜"
+     "| ¿-📿-? Lizeninn. - 🪆"
     ],
     "host": [
-     "| ¿-💷-? Lizeninn. - 💜",
+     "| ¿-📿-? Lizeninn. - 🪆",
      "Y",
      "Drexx"
     ],
@@ -4478,9 +4478,9 @@
      "Lízeninn"
     ]
    },
-   "autor": "| ¿-💷-? Lizeninn. - 💜",
+   "autor": "| ¿-📿-? Lizeninn. - 🪆",
    "staff_cuentas": {
-    "| ¿-💷-? Lizeninn. - 💜": "1493416945037611140",
+    "| ¿-📿-? Lizeninn. - 🪆": "1493416945037611140",
     "Drexx": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
@@ -9940,6 +9940,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "│🔵📋┆inscripciones",
+   "discord_id": "733112124238332025",
+   "msg_id": "1584048405842493514",
+   "cuando": "2026-12-20T03:22:50"
+  },
   {
    "servidor": "FDS",
    "canal": "│🔵📋┆inscripciones",
@@ -37932,13 +37939,6 @@
    "discord_id": "1217564137383526470",
    "msg_id": "1569939338677194774",
    "cuando": "2026-11-11T04:58:26"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1569939276437782569",
-   "cuando": "2026-11-11T04:58:11"
   }
  ]
 }

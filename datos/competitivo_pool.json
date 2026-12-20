@@ -7858,7 +7858,7 @@
   },
   "nac": {
    "evn": 11,
-   "evi": 30,
+   "evi": 31,
    "com": 2,
    "top": [
     3,
@@ -32137,9 +32137,9 @@
   }
  },
  {
-  "full": "Mr Ballin 🇨🇱",
+  "full": "Mr Ballin🇺🇾",
   "raw": "Mr Ballin",
-  "cc": "cl",
+  "cc": "uy",
   "sv": "FFA",
   "crew": "",
   "discord_id": "",
@@ -32175,8 +32175,8 @@
   "pos_sv": "",
   "arc_sv": 0,
   "nac": {
-   "evn": 1,
-   "evi": 0,
+   "evn": 0,
+   "evi": 1,
    "com": 0
   }
  },
