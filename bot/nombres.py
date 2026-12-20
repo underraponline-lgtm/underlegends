@@ -170,7 +170,8 @@ def limpio(s):
 
 
 #: lo que separa dos nombres en un mismo renglón
-_SEP = re.compile(r'\s{2,}|\s*[,/|&+;]\s*|\s+(?:y|e|and)\s+', re.I)
+#: («@nc02467 @gocho444.», 20/12/2026: dos menciones escritas con un solo espacio son dos personas)
+_SEP = re.compile(r'\s{2,}|\s*[,/|&+;]\s*|\s+(?:y|e|and)\s+|\s+(?=@)', re.I)
 
 
 def partir(s):

@@ -391,7 +391,7 @@
   "psyka": "Pcyka",
   "ojitos": "Soulb",
   "jakrium": "Selek",
-  "zafeyn": "Sanito",
+  "sanito": "Zafeyn",
   "nahuel": "BLITZ",
   "shikamaru": "PAPA DE TOALLIN",
   "xpiicit": "Xplicit",
@@ -407,7 +407,7 @@
   "lordvirus": "Agente sombra",
   "exe": "luisito 🏆",
   "kmbra": "URKO",
-  "zafe": "Sanito",
+  "zafe": "Zafeyn",
   "aronelarte": "Mito",
   "yunque": "Yunque la Ataraxia",
   "alefh": "tadeo",
@@ -516,6 +516,9 @@
   "betelguese": "Benjixo",
   "parkjisunk": "Oasis",
   "wparkjisung": "Oasis",
+  "nachonc": "NC",
+  "nc02467": "NC",
+  "safeyn": "Zafeyn",
   "magicog": "Magic",
   "theog": "OG",
   "khalil": "LRS",
@@ -2087,8 +2090,8 @@
    "Selek"
   ],
   [
-   "ZAFEYN",
-   "Sanito"
+   "Sanito",
+   "Zafeyn"
   ],
   [
    "NAHUEL",
@@ -2597,6 +2600,26 @@
   [
    "w/ Park Ji-Sung",
    "Oasis"
+  ],
+  [
+   "nachonc",
+   "NC"
+  ],
+  [
+   "nachonc_",
+   "NC"
+  ],
+  [
+   "nc02467",
+   "NC"
+  ],
+  [
+   "Zafe",
+   "Zafeyn"
+  ],
+  [
+   "SAFEYN",
+   "Zafeyn"
   ],
   [
    "Magic OG",
