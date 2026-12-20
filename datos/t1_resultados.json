@@ -6397,6 +6397,18 @@
   [825, "19/12", "DDF", "8-15", "Vargas", "co", "Cuartos", 2000, "", 2000],
   [825, "19/12", "DDF", "8-15", "Dominick", "pe", "Cuartos", 2000, "", 2000],
   [825, "19/12", "DDF", "8-15", "Krish", "es", "Cuartos", 2000, "", 2000],
-  [825, "19/12", "DDF", "8-15", "ROBINMC", "co", "Cuartos", 2000, "", 2000]
+  [825, "19/12", "DDF", "8-15", "ROBINMC", "co", "Cuartos", 2000, "", 2000],
+  [827, "19/12", "FFA", "8-15", "Thaniel", "ve", "Campeón", 4250, "", 4250, "Drafteado"],
+  [827, "19/12", "FFA", "8-15", "Lilñaño", "us", "Subcampeón", 3416, "", 3416, "Drafteado"],
+  [827, "19/12", "FFA", "8-15", "Sanito", "cl", "Campeón", 2500, "", 2500],
+  [827, "19/12", "FFA", "8-15", "Guess", "ar", "Campeón", 2500, "", 2500],
+  [827, "19/12", "FFA", "8-15", "Eze", "ar", "Subcampeón", 2000, "", 2000, "Piso de equipo"],
+  [827, "19/12", "FFA", "8-15", "Cronox", "cl", "Subcampeón", 2000, "", 2000, "Piso de equipo"],
+  [827, "19/12", "FFA", "8-15", "Sin Limites", "pe", "Semifinal", 2000, "", 2000, "Piso de equipo"],
+  [827, "19/12", "FFA", "8-15", "Miniboy", "cl", "Semifinal", 2000, "", 2000, "Piso de equipo"],
+  [827, "19/12", "FFA", "8-15", "Sosa", "ar", "Cuartos", 2000, "", 2000],
+  [827, "19/12", "FFA", "8-15", "Erik", "ar", "Cuartos", 2000, "", 2000],
+  [827, "19/12", "FFA", "8-15", "Mr Ballin 🇨🇱", "", "Cuartos", 2000, "", 2000],
+  [827, "19/12", "FFA", "8-15", "MetriOdin", "es", "Cuartos", 2000, "", 2000]
  ]
 }

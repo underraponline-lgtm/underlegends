@@ -536,7 +536,9 @@
   "CJ": 1700,
   "Juasmio": 1700,
   "TRAPMALOY": 6600,
-  "Fin": 8000
+  "Fin": 8000,
+  "Miniboy": 850,
+  "Thaniel": 850
  },
  "rachas": {
   "activas": [
@@ -583,7 +585,7 @@
     "monto": 1900
    },
    {
-    "cabeza": "Erik",
+    "cabeza": "Eze",
     "racha": 3,
     "maxima": 3,
     "monto": 1700
@@ -808,6 +810,28 @@
      "nombre": "Opening Especial Pashion 5",
      "sv": "ACAD",
      "t": "2026-12-18T18:46:59Z"
+    }
+   },
+   {
+    "cabeza": "Erik",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700,
+    "por": [
+     [
+      "Miniboy",
+      850
+     ],
+     [
+      "Thaniel",
+      850
+     ]
+    ],
+    "ev": {
+     "n": 827,
+     "nombre": "Anything Goes",
+     "sv": "FFA",
+     "t": "2026-12-20T00:49:05Z"
     }
    }
   ]

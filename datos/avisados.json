@@ -82534,5 +82534,190 @@
    ]
   ],
   "v": 2
+ },
+ "827": {
+  "antes": {
+   "Cronox": [
+    47,
+    52,
+    false
+   ],
+   "Erik": [
+    126,
+    177,
+    false
+   ],
+   "Eze": [
+    130,
+    184,
+    false
+   ],
+   "Guess": [
+    41,
+    43,
+    false
+   ],
+   "Lilñaño": [
+    70,
+    87,
+    false
+   ],
+   "MetriOdin": [
+    214,
+    431,
+    false
+   ],
+   "Miniboy": [
+    18,
+    18,
+    false
+   ],
+   "Sanito": [
+    325,
+    127,
+    true
+   ],
+   "Sin Limites": [
+    26,
+    26,
+    false
+   ],
+   "Sosa": [
+    98,
+    126,
+    false
+   ],
+   "Thaniel": [
+    317,
+    99,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Sin Limites",
+    "Sosa",
+    "Sin Limites"
+   ],
+   [
+    "Miniboy",
+    "Erik",
+    "Miniboy"
+   ],
+   [
+    "Sanito",
+    "Mr Ballin 🇨🇱",
+    "Sanito"
+   ],
+   [
+    "Sanito",
+    "MetriOdin",
+    "Sanito"
+   ],
+   [
+    "Eze, Cronox",
+    "Lilñaño, Sin Limites",
+    "Eze, Cronox"
+   ],
+   [
+    "Sanito, Guess",
+    "Thaniel, Miniboy",
+    "Sanito, Guess"
+   ],
+   [
+    "Sanito, Guess, Thaniel",
+    "Eze, Cronox, Lilñaño",
+    "Sanito, Guess, Thaniel"
+   ]
+  ],
+  "ev_antes": {
+   "Cronox": 43,
+   "Erik": 6,
+   "Eze": 9,
+   "Guess": 30,
+   "Lilñaño": 15,
+   "MetriOdin": 4,
+   "Miniboy": 89,
+   "Sanito": 9,
+   "Sin Limites": 68,
+   "Sosa": 10,
+   "Thaniel": 14
+  },
+  "fecha": "19/12",
+  "noche": true,
+  "nombre": "Anything Goes",
+  "num": 827,
+  "participantes": 13,
+  "sello": {
+   "Guess": "fdd5daaf1fc2:fc80e10c1b4e",
+   "Sanito": "",
+   "Thaniel": ""
+  },
+  "sv": "FFA",
+  "t": "2026-12-20T02:07:03Z",
+  "tabla": [
+   [
+    "Thaniel",
+    "Campeón",
+    4250
+   ],
+   [
+    "Lilñaño",
+    "Subcampeón",
+    3416
+   ],
+   [
+    "Sanito",
+    "Campeón",
+    2500
+   ],
+   [
+    "Guess",
+    "Campeón",
+    2500
+   ],
+   [
+    "Eze",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Cronox",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Sosa",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Erik",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mr Ballin 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MetriOdin",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

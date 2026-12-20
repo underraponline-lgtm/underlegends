@@ -87986,5 +87986,160 @@
    "min": 1648,
    "v": 1
   }
+ },
+ "827": {
+  "dia": "2026-12-19",
+  "escala": "8-15",
+  "fecha": "19/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1584009716768444566"
+  ],
+  "n": 827,
+  "nombre": "Anything Goes",
+  "participantes": 13,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Sin Limites",
+       "Lilñaño",
+       "Sosa"
+      ],
+      "Sin Limites, Lilñaño",
+      "triple (3 bandas, pasan 2); también pasa: black dmon 🇪🇨🇺🇸"
+     ],
+     [
+      [
+       "Miniboy",
+       "Thaniel",
+       "Erik"
+      ],
+      "Miniboy, Thaniel",
+      "triple (3 bandas, pasan 2); también pasa: Thaniel 🇻🇪"
+     ],
+     [
+      [
+       "Sanito",
+       "Cronox",
+       "Mr Ballin 🇨🇱"
+      ],
+      "Sanito, Cronox",
+      "triple (3 bandas, pasan 2); también pasa: Cronox 🇨🇱"
+     ],
+     [
+      [
+       "Sanito",
+       "Guess",
+       "MetriOdin"
+      ],
+      "Sanito, Guess",
+      "triple (3 bandas, pasan 2); también pasa: Plink🇦🇷"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Eze, Cronox",
+       "Lilñaño, Sin Limites"
+      ],
+      "Eze, Cronox",
+      "Drafteado: Black Dmon 🇪🇨"
+     ],
+     [
+      [
+       "Sanito, Guess",
+       "Thaniel, Miniboy"
+      ],
+      "Sanito, Guess",
+      "Drafteado: Thaniel 🇻🇪"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Sanito, Guess, Thaniel",
+       "Eze, Cronox, Lilñaño"
+      ],
+      "Sanito, Guess, Thaniel",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Thaniel",
+    "Campeón",
+    4250
+   ],
+   [
+    "Lilñaño",
+    "Subcampeón",
+    3416
+   ],
+   [
+    "Guess",
+    "Campeón",
+    2500
+   ],
+   [
+    "Sanito",
+    "Campeón",
+    2500
+   ],
+   [
+    "Cronox",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Erik",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Eze",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "MetriOdin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Miniboy",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Mr Ballin 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Sosa",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 67,
+   "v": 1
+  }
  }
 }
