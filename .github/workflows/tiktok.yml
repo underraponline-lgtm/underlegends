@@ -20,7 +20,7 @@ on:
         required: true
         default: tiktok
         type: choice
-        options: [tiktok, facebook, x]
+        options: [tiktok, facebook, x, threads]
 
 concurrency:
   group: tiktok
@@ -46,6 +46,7 @@ jobs:
       - name: tiktok
         env:
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           QUE: ${{ inputs.que }}
           RED: ${{ inputs.red }}
           PYTHONIOENCODING: utf-8
@@ -54,4 +55,4 @@ jobs:
           # 🖼️ para ponerle su portada al video
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
           if [ "$QUE" = comentarios ]; then cd m && python comentarios_buffer.py --responder --ya 2>/dev/null | grep -E '^comentarios:' || echo "comentarios: no anduvo"; exit 0; fi
-          cd m && python tiktok.py "--$QUE" "--$RED" 2> "$RUNNER_TEMP/e.txt" | grep -E '^(tiktok|facebook|x):' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"
+          cd m && python tiktok.py "--$QUE" "--$RED" 2> "$RUNNER_TEMP/e.txt" | grep -E '^(tiktok|facebook|x|threads):' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"

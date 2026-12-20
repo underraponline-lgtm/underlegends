@@ -95,7 +95,7 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: |
-          grep -qE '"(historias|noches_reel|noches_mixto|semana_beat|tiktok|facebook|x)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
+          grep -qE '"(historias|noches_reel|noches_mixto|semana_beat|tiktok|facebook|x|threads)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
           command -v ffmpeg > /dev/null && echo "ffmpeg: listo" || echo "ffmpeg: no se pudo"
       - name: Instagram, si es su turno
@@ -108,12 +108,13 @@ jobs:
           cd m && python instagram_calendario.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
       # 🎵 Y A TIKTOK, POR BUFFER (Dlx, 20/12/2026; m/tiktok.py): 6 por día, a otras horas que YouTube, hasta ponerse al día. Sale
       # sólo si está prendido (`tiktok` en datos/ig_interruptores.json). Nunca hace fallar el trabajo
-      - name: TikTok, Facebook y X, si es su turno
+      - name: TikTok, Facebook, X y Threads, si es su turno
         if: success() || failure()
-        timeout-minutes: 16
+        timeout-minutes: 20
         continue-on-error: true
         env:
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           PYTHONIOENCODING: utf-8
         run: |
           [ -n "$BUFFER_KEY" ] || { echo "tiktok: sin permiso"; exit 0; }
@@ -122,6 +123,7 @@ jobs:
           python tiktok.py --turno 2>/dev/null | grep -E '^tiktok:' || echo "tiktok: no anduvo"
           python tiktok.py --turno --facebook 2>/dev/null | grep -E '^facebook:' || echo "facebook: no anduvo"
           python tiktok.py --turno --x 2>/dev/null | grep -E '^x:' || echo "x: no anduvo"
+          python tiktok.py --turno --threads 2>/dev/null | grep -E '^threads:' || echo "threads: no anduvo"
           # 💬 y contesta los comentarios de TikTok y Facebook (m/comentarios_buffer.py; interruptor `responder`)
           python comentarios_buffer.py --responder 2>/dev/null | grep -E '^comentarios:' || echo "comentarios: no anduvo"
       # 🔗 MEJORES RIMAS CON EL LINK DE YOUTUBE (Dlx, 13/12/2026: «en mejores rimas, no quiero que el bot publique el video
