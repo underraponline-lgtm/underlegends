@@ -147,6 +147,7 @@
   var FINAL_BRONCE = /\bFINAL\s+(?:DE|POR(?:\s+EL)?)\s+(?:EL\s+)?(?:BRONCE|TERCER\s+(?:PUESTO|LUGAR)|CONSOLACI[OÓ]N)(?![\p{L}\p{N}_])/giu;
   var FINAL_EN_MEDIO = /^([ \t>*_#]*[\p{L}\p{N}][^\n]*?)[ \t]*[-─━—]{2,}[ \t]*FINAL[ \t]*[-─━—]{2,}[ \t]*([\p{L}\p{N}][^\n]*)$/gimu;
   var COD_CRUCE = /\[\s*(?:\d{1,2}|(?:SF|QF|CF|OF|C|S|B|M|G)\s*\d{1,2}|(?:LLAVE|SEMIS?|SEMI\s*-?\s*FINAL|CUARTOS?|OCTAVOS?|BATALLA|CRUCE|MATCH|DUELO|FINAL)\s*#?\s*\d{0,2})\s*\][ \t]*/gi;
+  var CASILLERO_LLENO = /(^|[^\p{L}\p{N}])(?:ganador(?:a|es)?|winner)(?:[ \t]+(?:de[ \t]+)?(?:la[ \t]+|el[ \t]+)?(?:batalla|semi[ \t]*final|semis?|cuartos?|octavos?|llave|cruce)?[ \t]*#?\d{0,2})?[ \t]*\([ \t]*([^()\n]*\p{L}[\p{L}\p{N}][^()\n]*)\)/giu;
   var ETIQ_CRUCE = /^([ \t>*_]*(?:[-•*·▪▸►]|\d{1,2}[.)])?[ \t]*)(?:semi[ \t]*-?[ \t]*final(?:es)?|semis?|cuartos?(?:[ \t]+de[ \t]+final)?|octavos?(?:[ \t]+de[ \t]+final)?|batalla|cruce)[ \t]*#?[ \t]*\d{1,2}[ \t]*[.)][ \t]+(?=\S)/iu;
   var COLA_FLECHA = /[ \t]*(?:➔|➜|\u{27A1}\u{FE0F}?|→|⇒|=>|->)[ \t]*([^\n]*)$/u, COLA_IGUAL = /([\]⌝ \t])=(?=[ \t]|$)[ \t]*([^\n]*)$/u;
   var DICHO_PAL = /^[^\p{L}\p{N}]*(?:ganador(?:a|es)?|ganan?|gan[oó]|pasa|winner|campe[oó]n(?:es)?)(?![\p{L}\p{N}])[\s:：*_`.\-–—]*/iu;
@@ -439,7 +440,9 @@
     return out.concat([l.slice(a).replace(/^\s+/, '')]);
   }
   function sinCodigos(l) {
-    l = l.replace(ETIQ_CRUCE, '$1').replace(/[ \t]*\([^()\n]*r[eé]plica[^()\n]*\)/giu, '');
+    l = l.replace(/^([ \t>*_]*)\d{1,2}\.(?=\p{L}{2})/u, '$1').replace(ETIQ_CRUCE, '$1').replace(/[ \t]*\([^()\n]*r[eé]plica[^()\n]*\)/giu, '');
+    // 🧩 «Ganador (Jaber 🇪🇸)»: el casillero que ya dice quién lo llenó (`CASILLERO_LLENO` de escuchar.py; WOF, 19/12/2026)
+    l = l.replace(CASILLERO_LLENO, function (_m, a, b) { return a + b.trim(); });
     var sin = l.replace(COD_CRUCE, '');
     if (sin === l) return l;
     return !/[\[⌞]/.test(sin) && sin.split(SEP_G).every(function (x) { return /[\p{L}\p{N}]/u.test(x); }) ? sin : l;
@@ -661,7 +664,7 @@
     t = t.replace(VS_PROPIO, ' 🆚 ');
     // 🏛️ la RED BULL CREW de la ACADEMIA: el VS como texto, sin los marcos 〘〙 mal anidados ni la viñeta ➢
     t = t.replace(VS_TEXTO, function (m, off, s) { return pegado(s, off) ? m : ' 🆚 '; })
-      .replace(/([\u{1F1E6}-\u{1F1FF}])vs(?=\p{L})/giu, '$1 🆚 ')
+      .replace(/([\u{1F1E6}-\u{1F1FF}])v?vs(?=[\p{L}\p{N}])/giu, '$1 🆚 ')
       .replace(/[〘〙]/g, ' ').replace(/^[ \t]*[➢➤]+[ \t]*/gm, '');
     t = t.split('\n').map(vsDeVineta).join('\n');
     t = t.replace(/<a?:(\w+):\d+>/g, paisDelEmoji);
@@ -1314,6 +1317,161 @@
     var a = Array.from(k), ra = ratioSM(a, prepararSM(ka)), rb = ratioSM(a, prepararSM(kb));
     if (Math.max(ra, rb) < 0.8 || Math.abs(ra - rb) < 0.15) return null;
     return ra > rb ? 'a' : 'b';
+  }
+  /* 🧩 EL CASILLERO SIN LLENAR NO ES NADIE (19/12/2026): el gemelo de `nombres.es_casillero()`, `codigos_de_ronda()`,
+     `a_que_apunta()` y `ganador_con_nombre()`, con sus mismas reglas y los mismos casos (`llave_vivo_prueba.mjs`) */
+  var CAS_RONDA = '(?:semi ?final(?:es)?|semis?|cuartos?|octavos?|dieciseisavos?|final(?:es)?|batallas?|bat|llaves?|match|cruces?|duelos?|rondas?|previas?|grupos?)';
+  var CAS_NUM = '(?:\\d{1,2}|un[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|primer[oa]?|segund[oa]|tercer[oa]?|cuart[oa]|quint[oa]|sext[oa]|septim[oa]|octav[oa]|[a-h])';
+  var CASILLERO_DE = new RegExp('^(?:el |la |los |las )?(ganador(?:es|as|a)?|winners?|vencedor(?:es|as|a)?|clasificad[oa]s?|perdedor(?:es|as|a)?|losers?)' +
+    '((?: (?:de|del|la|el|los|las|otr[oa]|anterior|pasada|n|no|num|nro|' + CAS_RONDA + '|' + CAS_NUM + '))*) ?$');
+  var CASILLERO_COD = /^(?:(?:semi ?final|semis?|llave|batalla|cruce|match|duelo|cuartos?|octavos?)(?: de final)? ?\d{1,2}|(?:sf|qf) ?\d{1,2}|(?:gran )?final)$/;
+  var CASILLERO_VACIO = /^(?:(?:por|a|sin) (?:definir|confirmar|verse)|no se sabe|tbd|tba|tbc|pendiente|rival(?: por definir)?|\?+)$/;
+  var CASILLERO_CUPO = /^(mc|g|w|l|p|participante|raper[oa]|jugador|competidor|cupo|finalista|semifinalista) ?(\d{1,2})$/;
+  var CAS_PALABRA = {};
+  ['uno una primer primero primera', 'dos segundo segunda', 'tres tercer tercero tercera', 'cuatro cuarta', 'cinco quinto quinta',
+    'seis sexto sexta', 'siete septimo septima', 'ocho octava'].forEach(function (x, i) {
+    x.split(' ').forEach(function (w) { CAS_PALABRA[w] = i + 1; });
+  });
+  var CON_BANDERA = /[\u{1F1E6}-\u{1F1FF}]/u;
+  function llano(s) {
+    return String(s == null ? '' : s).normalize('NFKD').replace(/[^\x00-\x7F]/g, '').toLowerCase().replace(/[^a-z0-9? ]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function esCasillero(lado) {
+    if (CON_BANDERA.test(String(lado || ''))) return false;
+    var p = llano(lado);
+    return !!p && (CASILLERO_DE.test(p) || CASILLERO_COD.test(p) || CASILLERO_VACIO.test(p));
+  }
+  function codigosDeRonda(lados) {
+    var g = {}, out = {};
+    lados.forEach(function (x) {
+      var m = CON_BANDERA.test(String(x || '')) ? null : CASILLERO_CUPO.exec(llano(x));
+      if (m) { g[m[1]] = g[m[1]] || {}; if (!g[m[1]][m[2]]) g[m[1]][m[2]] = llano(x); }
+    });
+    Object.keys(g).forEach(function (k) {
+      var ns = Object.keys(g[k]);
+      if (ns.length > 1) ns.forEach(function (n) { out[g[k][n]] = 1; });
+    });
+    return out;
+  }
+  function aQueApunta(lado) {
+    var p = llano(lado), m = CASILLERO_DE.exec(p), perd = false, r;
+    if (m) { perd = /^(?:perd|los)/.test(m[1]); r = m[2] || ''; }
+    else if (CASILLERO_COD.test(p) || CASILLERO_CUPO.test(p)) { perd = /^l ?\d/.test(p); r = p; } else return null;
+    var ns = r.match(/\d{1,2}/g) || [];
+    if (!ns.length) {
+      var pal = r.split(' ').filter(function (w) { return CAS_PALABRA[w]; });
+      ns = pal.length === 1 ? [CAS_PALABRA[pal[0]]] : [];
+    }
+    if (ns.length !== 1 || (/previa|grupo/.test(r) && !/\bsemi|\bsf|\bcuartos?\b|\bqf|\boctavos?\b|dieciseis/.test(r))) return null;
+    var cual = /\bsemi|\bsf/.test(r) ? 'SEMIFINALES' : /\bcuartos?\b|\bqf/.test(r) ? 'CUARTOS' : /\boctavos?\b/.test(r) ? 'OCTAVOS' :
+      /dieciseis/.test(r) ? 'DIECISEISAVOS' : '';
+    return [cual, +ns[0], perd];
+  }
+  function ganadorConNombre(lado) {
+    var m = /^[^\p{L}\p{N}]*(?:ganador(?:a|es)?|winner)[ \t]+(?=\S)(?![#:])([^]*)$/iu.exec(String(lado || ''));
+    var r = m ? m[1].replace(/^[ \t*_]+|[ \t*_]+$/g, '') : '';
+    return r && !esCasillero(lado) && llano(r).replace(/[^a-z]/g, '').length >= 2 ? r : '';
+  }
+  /* los lados que no son nadie de lo que dio `resolver()` (`llaves_a_entrada.huecos_de()`) */
+  function huecosDe(res) {
+    var h = {};
+    res.forEach(function (R) {
+      var ls = [].concat.apply([], R[1].map(function (b) { return b[0]; })), cup = codigosDeRonda(ls);
+      ls.forEach(function (l) { if (esCasillero(l) || cup[llano(l)]) h[l] = 1; });
+    });
+    return h;
+  }
+  /* `llaves_a_entrada.sin_casilleros()`: el texto con cada casillero cambiado por quien ganó la batalla a la que apunta. Lo que
+     no se sabe queda escrito, para la página; `avisos.js` lo saca con `sinHuecos()` */
+  function sinCasilleros(texto, leer) {
+    var t = texto;
+    for (var v = 0; v < 5; v++) {
+      var res = leer(t), hue = huecosDe(res), donde = new Map(), hay = false;
+      var arbol = res.filter(function (R) { return R[0] !== 'TERCER LUGAR'; });
+      res.forEach(function (R) {
+        var i = arbol.indexOf(R), antes = i < 0 ? arbol : arbol.slice(0, i);
+        R[1].forEach(function (b) {
+          b[0].forEach(function (lado) {
+            var nuevo = ganadorConNombre(lado) || '', a = hue[lado] ? aQueApunta(lado) : null;
+            if (a) {
+              var cand = a[0] ? antes.filter(function (x) { return x[0] === a[0]; }) : antes;
+              var ob = cand.length ? cand[cand.length - 1][1][a[1] - 1] : null, g = ob ? ob[1] : '';
+              if (g && !hue[g]) {
+                if (a[2]) {
+                  var otros = ob[0].filter(function (x) { return x !== g; });
+                  g = otros.length === 1 && !hue[otros[0]] ? otros[0] : '';
+                }
+                nuevo = g;
+              }
+            }
+            if (hue[lado] || nuevo) { hay = true; if (!donde.has(lado)) donde.set(lado, []); donde.get(lado).push(nuevo); }
+          });
+        });
+      });
+      if (!hay) return t;
+      var cam = [];
+      donde.forEach(function (ns, lado) {
+        var lug = [], i = -1, letra = /[\p{L}\p{N}]/u;
+        while ((i = t.indexOf(lado, i + 1)) >= 0) {
+          if (!(i && letra.test(t[i - 1])) && !letra.test(t[i + lado.length] || '')) lug.push(i);
+        }
+        if (lug.length === ns.length) lug.forEach(function (p, k) { if (ns[k]) cam.push([p, lado.length, ns[k]]); });
+        else if (ns[0] && ns.every(function (x) { return x === ns[0]; })) lug.forEach(function (p) { cam.push([p, lado.length, ns[0]]); });
+      });
+      if (!cam.length) return t;
+      cam.sort(function (x, y) { return y[0] - x[0]; }).forEach(function (c) { t = t.slice(0, c[0]) + c[2] + t.slice(c[0] + c[1]); });
+    }
+    return t;
+  }
+  /* 🕳️ la llave de `aLlave()` con los casilleros que nadie llenó en blanco —como el hueco de una plantilla—, para los avisos:
+     nadie anuncia «Ganador semifinal 1 contra Ganador semifinal 2» ni llama a nadie con eso. La batalla queda en su lugar, que
+     es con lo que se guarda a quién ya se le avisó. La página muestra la llave como la escribieron */
+  function sinHuecos(L) {
+    if (!L) return L;
+    (L.rondas || []).forEach(function (R) {
+      var cup = codigosDeRonda([].concat.apply([], R.b.map(function (b) { return b[0] || []; })));
+      var es = function (x) { return esCasillero(x) || !!cup[llano(x)]; };
+      R.b.forEach(function (b) {
+        if (!(b[0] || []).some(es)) return;
+        b[0] = b[0].map(function (x) { return es(x) ? '' : x; });
+        if (es(b[1])) b[1] = '';
+      });
+    });
+    return L;
+  }
+  /* 👥 `escuchar._por_palabras()`: el equipo escrito distinto en cada ronda (#771, FVS, 08/12/2026) */
+  var PALABRA_SUELTA = /^(?:los|las|del|con|que|the|and|team|equipo|crew|otro|otra)$/;
+  function palabrasDe(lado) {
+    var o = {};
+    sinHistoria(lado).split(/[^\p{L}\p{N}_]+/u).forEach(function (x) { var w = norm(x); if (w.length >= 3 && !PALABRA_SUELTA.test(w)) o[w] = 1; });
+    return Object.keys(o);
+  }
+  function porPalabras(res) {
+    var arbol = res.filter(function (R) { return R[0] !== 'TERCER LUGAR'; });
+    var ladosDe = function (R) { return [].concat.apply([], R[1].map(function (b) { return b[0]; })); };
+    var comun = function (a, b) { return a.filter(function (w) { return b.indexOf(w) >= 0; }).length; };
+    var calza = function (a, b) { var c = comun(a, b); return c >= 2 && 2 * c >= Math.min(a.length, b.length) && Math.max(a.length, b.length) >= 3; };
+    arbol.forEach(function (R, i) {
+      if (i + 1 >= arbol.length) return;
+      R[1].forEach(function (x) {
+        if (x[1] || !x[3] || x[3].motivo !== 'nadie' || x[0].length < 2) return;
+        var aca = ladosDe(R), sigue = ladosDe(arbol[i + 1]), hay = [];
+        x[0].forEach(function (n) {
+          var pn = palabrasDe(n);
+          sigue.forEach(function (s) {
+            var ps = palabrasDe(s);
+            if (calza(pn, ps) && !aca.some(function (o) { return norm(o) === norm(s); }) &&
+                aca.filter(function (o) { return calza(palabrasDe(o), ps); }).length === 1) hay.push(n);
+          });
+        });
+        if (hay.length !== 1) return;
+        var desp = [].concat.apply([], arbol.slice(i + 1).map(function (Q) { return [].concat.apply([], ladosDe(Q).map(palabrasDe)); }));
+        if (x[0].some(function (o) { return o !== hay[0] && comun(palabrasDe(o), desp); })) return;
+        x[1] = hay[0]; x[2] = ''; x[3] = { via: 'equipo' };
+      });
+    });
+    return res;
   }
   function sinHistoria(s) { return String(s == null ? '' : s).replace(HISTORIA, ''); }
   /* `escuchar._explicado()`: ¿algún lado de esta ronda ES `x` por su propio nombre, igual o parecido? */
@@ -1983,6 +2141,7 @@
     if (String(texto || '').indexOf('**') >= 0) {
       try { res = porNegrita(res, rs, texto); } catch (e) { /* la negrita no frena la llave */ }
     }
+    try { res = porPalabras(res); } catch (e) { /* tampoco */ }
     return res.map(function (R) {
       return [R[0], R[1].map(function (x) { return [x[0], x[1], x[2]].concat(x[3] && x[3].disputado ? ['disputado'] : []); })];
     });
@@ -2229,8 +2388,11 @@
   function plantel(rs, gr) {
     var out = {}, adentro = {};
     rs.forEach(function (R) {
+      // 🧩 «Ganador semifinal 1» no compitió: el mismo filtro que `llaves_a_entrada.plantel()`
+      var cup = codigosDeRonda([].concat.apply([], R[1]));
       R[1].forEach(function (b) {
         b.forEach(function (n) {
+          if (esCasillero(n) || cup[llano(n)]) return;
           n = sinPokemon(String(n || ''));
           (n.match(PAREN) || []).forEach(function (x) {
             x.replace(/[()（）]/g, '').split(/[+,\/]/).forEach(function (p) {
@@ -2406,6 +2568,11 @@
   function aLlave(b, quien) {
     var texto = traducir(plano(b.texto));
     var rs = b.rs || rondasDe(texto);
+    // 🧩 «Ganador semifinal 1» es quien ganó esa semi (o todavía nadie): ver `sinCasilleros()`
+    if (rs.some(function (R) { return R[1].some(function (x) { return x.some(function (l) { return esCasillero(l) || ganadorConNombre(l); }); }); })) {
+      var sinCas = sinCasilleros(texto, function (t) { return resolver(rondasDe(t), t, quien, b.sv); });
+      if (sinCas !== texto) { texto = sinCas; rs = rondasDe(texto); }
+    }
     // 🔑 una nave de funa se ve desde la fase, antes de que haya una batalla
     var fu = funaDe(texto);
     // y en qué ronda cayó cada uno, si la llave lo dice: la página lo muestra ronda por ronda
@@ -3048,7 +3215,7 @@
     return null;
   }
 
-  var LlaveVivo = { cualDeDos: cualDeDos, plano: plano, traducir: traducir, norm: norm, nombresDeLinea: nombresDeLinea,
+  var LlaveVivo = { esCasillero: esCasillero, huecosDe: huecosDe, sinHuecos: sinHuecos, sinCasilleros: sinCasilleros, aQueApunta: aQueApunta, cualDeDos: cualDeDos, plano: plano, traducir: traducir, norm: norm, nombresDeLinea: nombresDeLinea,
     llavesDeVeredictos: llavesDeVeredictos,
     deEvento: deEvento, asignar: asignar, porNombre: porNombre, huerfana: huerfana, chocan: chocanEv, numeros: numerosEv,
     serie: serieEv, formaAnuncio: formaAnuncioEv, formaDelAnuncio: formaDelAnuncioEv, formaLlave: formaLlaveEv,

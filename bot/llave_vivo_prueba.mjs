@@ -808,5 +808,32 @@ console.log('\n10 · el parecido del ciclo, el campeón en medio de la línea y 
     js(Lq.rondas[0].b.map((b) => [b[1], b[2]])));
 }
 
+// 🧩 EL CASILLERO SIN LLENAR NO ES NADIE (19/12/2026), con los mismos casos que `nombres.py --auto`
+{
+  const si = ['Ganador', 'GANADOR ', 'Ganador 5', 'Ganador batalla 4', 'Ganador semifinal 1', 'Ganador Semi 2', 'Ganador de la 2',
+    'ganador de la otra previa', 'ganador de la ronda previa', 'Perdedor de la batalla 2', 'Winner 2', 'Winner match 3',
+    'Ganador primera semifinal', 'Ganador grupo A', 'LLAVE 1', 'SEMI 1', 'SF1', 'FINAL', 'Por definir', '???'];
+  const no = ['Meta', 'Semifinal 1. Meta', 'MC Ganador 2', 'Ganador kairon 1', 'Player (ganador edicion pasada)', 'g8', 'g8🇹🇼', 'AL3', 'DG4',
+    'SK8', 'J19', 'Fix 17', 'HN 56', '7', '19', '23 🇨🇴', '71', '29', 'Final Boss', 'Cuarto', 'Octavio', 'Semi 🇦🇷', 'MC1', 'La Llave', 'Rival MC', ''];
+  ok('el casillero sin llenar no es nadie; g8, AL3, DG4, SK8 y J19 son personas',
+    si.every(LV.esCasillero) && !no.some(LV.esCasillero), js([si.filter((x) => !LV.esCasillero(x)), no.filter(LV.esCasillero)]));
+  ok('de qué batalla viene', js(['Ganador semifinal 1', 'Ganador batalla 4', 'SF2', 'Perdedor semi 2', 'Ganador primera semifinal', 'Ganador',
+    'ganador de la otra previa', 'Ganador grupo 2', 'Ganador cuarto 3'].map(LV.aQueApunta)) ===
+    js([['SEMIFINALES', 1, false], ['', 4, false], ['SEMIFINALES', 2, false], ['SEMIFINALES', 2, true], ['SEMIFINALES', 1, false], null, null, null, ['CUARTOS', 3, false]]),
+    js(['Ganador semifinal 1', 'Ganador cuarto 3'].map(LV.aQueApunta)));
+  const de = (t) => LV.aLlave({ id: '1', texto: t }), r = (L, n) => L.rondas.find((R) => R.r === n).b.map((b) => [b[0].join(' / '), b[1]]);
+  const A = de('# CUARTOS\n[Ana] vs [Bea]\n[Cami] vs [Dani]\n[Eva] vs [Fer]\n[Gala] vs [Hugo]\n# SEMIFINAL\n[Ana] vs [Dani]\n[Ganador 3] vs [Hugo]\n' +
+    '# FINAL\n[Ganador 1] vs [Ganador 2]\n');
+  ok('lo que no se sabe queda escrito en la página, no cuenta como rapero y no sale en los avisos',
+    A.participantes === 8 && r(A, 'Final')[0][0] === 'Ganador 1 / Ganador 2' && !A.terminada &&
+    js(r(LV.sinHuecos(A), 'Final')) === js([[' / ', '']]), js(A.rondas));
+  const B = de('# CUARTOS\n[Ana] vs [Bea] ➔ Ganador: Ana\n[Cami] vs [Dani] ➔ Ganador: Dani\n[Eva] vs [Fer] ➔ Ganador: Eva\n[Gala] vs [Hugo] ➔ Ganador: Hugo\n' +
+    '# SEMIFINAL\n[Ganador 1] vs [Ganador 2]\n[Eva] vs [Hugo] ➔ Ganador: Hugo\n# FINAL\n[Ganador 1] vs [Ganador 2]\nCAMPEÓN: Hugo\n');
+  ok('cada casillero en su ronda: «Ganador 2» en semis es Dani (la 2.ª de cuartos) y en la final es Hugo (la 2.ª semi)',
+    r(B, 'Semifinales')[0][0] === 'Ana / Dani' && js(r(B, 'Final')) === js([['Ganador 1 / Hugo', 'Hugo']]), js(B.rondas));
+  const C = de('Cuartos \nJaber 🇪🇸 vs Temax 🇪🇸\n\nFIN 🇨🇱 vs Julda 🇨🇴\n\nSemifinal \n\nGanador (Jaber 🇪🇸) vs Ganador (Julda 🇨🇴)\n');
+  ok('COMPE DE FREESTYLE (WOF, 19/12/2026): «Ganador (Jaber 🇪🇸)» es Jaber', r(C, 'Semifinales')[0][0] === 'Jaber 🇪🇸 / Julda 🇨🇴', js(C.rondas));
+}
+
 console.log(mal ? `\n🔴 ${mal} mal\n` : '\n   todo ok\n');
 process.exit(mal ? 1 : 0);

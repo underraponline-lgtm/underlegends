@@ -13618,7 +13618,7 @@ export class Avisos {
     const bloques = LV.unirPartidas(filas);
     const llaves = new Map();
     for (const b of bloques) {
-      try { const L = LV.aLlave(b); if (L) llaves.set(b.id, L); } catch (e) { /* una llave que no se lee no frena */ }
+      try { const L = LV.sinHuecos(LV.aLlave(b)); if (L) llaves.set(b.id, L); } catch (e) { /* una llave que no se lee no frena */ }
     }
     // 🔁 la tarjeta de `eventos-hoy` de cada evento que se está jugando: «En vivo» y, con la final, el campeón. Con las
     // llaves ya armadas, y también en el horario de silencio (editar no suena). Nunca frena al chat
@@ -14347,7 +14347,7 @@ export class Avisos {
     const out = [];
     for (const b of LV.unirPartidas(filas)) {
       let L = null;
-      try { L = LV.aLlave(b); } catch (e) { L = null; }
+      try { L = LV.sinHuecos(LV.aLlave(b)); } catch (e) { L = null; }
       if (!L) continue;
       const qsv = quien[L.sv || b.sv] || {};
       const buscar = (n) => {
@@ -14420,7 +14420,7 @@ export class Avisos {
     const llaves = [], porL = new Map();
     for (const b of LV.unirPartidas(filas)) {
       let L = null;
-      try { L = LV.aLlave(b); } catch (e) { L = null; }
+      try { L = LV.sinHuecos(LV.aLlave(b)); } catch (e) { L = null; }
       if (!L || !L.id) continue;
       const sv = String(L.sv || b.sv || '');
       const qsv = quien[sv] || {};
@@ -14499,7 +14499,7 @@ export class Avisos {
       const bs = LV.unirPartidas(filas.filter((f) => String(f.g) === g));
       const b = bs.reduce((m, x) => (!m || (Number(x.ed) || 0) > (Number(m.ed) || 0) ? x : m), null);
       let L = null;
-      try { L = b ? LV.aLlave(b) : null; } catch (e) { L = null; }
+      try { L = b ? LV.sinHuecos(LV.aLlave(b)) : null; } catch (e) { L = null; }
       if (!L || !L.id) continue;
       const sv = String(L.sv || b.sv || '');
       const qsv = quien[sv] || {};
@@ -15363,7 +15363,7 @@ export class Avisos {
     const cands = [];
     for (const b of LV.unirPartidas(filas)) {
       let L = null;
-      try { L = LV.aLlave(b); } catch (e) { L = null; }
+      try { L = LV.sinHuecos(LV.aLlave(b)); } catch (e) { L = null; }
       if (!L) continue;
       llaves++;
       if (ahora - (L.ed || 0) > LLAVE_QUIETA) continue;
@@ -15435,7 +15435,7 @@ export class Avisos {
     const porSv = {};
     for (const b of LV.unirPartidas(filas)) {
       let L = null;
-      try { L = LV.aLlave(b); } catch (e) { L = null; }
+      try { L = LV.sinHuecos(LV.aLlave(b)); } catch (e) { L = null; }
       if (!L || !b.sv) continue;
       const s = porSv[b.sv] = porSv[b.sv] || { nombres: new Set(), men: {} };
       for (const R of L.rondas) for (const x of R.b) for (const lado of x[0]) {
@@ -27099,7 +27099,7 @@ export class Avisos {
     if (!LV) return [];
     const ls = [];
     for (const b of LV.unirPartidas(filas)) {
-      try { const L = LV.aLlave(b); if (L) ls.push(L); } catch (e) { /* una que no se lee no tapa a las demás */ }
+      try { const L = LV.sinHuecos(LV.aLlave(b)); if (L) ls.push(L); } catch (e) { /* una que no se lee no tapa a las demás */ }
     }
     const anuncios = this.anunciosVistos(ahora, 36, 40).map((a) => ({ nombre: a.n, sv: a.sv, cuando: a.ini, link: a.url, mod: a.mod }));
     let asig = {};
