@@ -7104,6 +7104,10 @@
       [
        "Dios 🇲🇽",
        "rubick"
+      ],
+      [
+       "Darnbless 🇨🇴",
+       "Efimero 🇨🇱"
       ]
      ]
     ],
@@ -7233,6 +7237,202 @@
       [
        "JAVIER MILEI 🇦🇷 🇱",
        "VANDU 🇨🇴"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🧩 WOF CUADRO DEL TORNEO (#795, 14/12/2026): «Semifinal 1. Meta», y los casilleros «Ganador batalla 4» y «Ganador semifinal 1»",
+   "texto": "🏆 CUADRO DEL TORNEO\n🔥 CUARTOS DE FINAL\n1. Meta 🇲🇽 vs Shadow 🇨🇴\n2. RanaMexica 🇲🇽 vs MCO 🇦🇷\n3. Hanzo vs DarnBless 🇨🇴\n4. 8Ball Pool 🇨🇨 vs Apotheosis 🇵🇦\n⚔️ SEMIFINALES\n- Semifinal 1. Meta 🇲🇽  vs Last\n- Semifinal 2: DarnBless 🇨🇴 vs Ganador batalla 4\n👑 FINAL\n- Ganador semifinal 1 vs Ganador semifinal 2",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Meta 🇲🇽",
+       "Shadow 🇨🇴"
+      ],
+      [
+       "RanaMexica 🇲🇽",
+       "MCO 🇦🇷"
+      ],
+      [
+       "Hanzo",
+       "DarnBless 🇨🇴"
+      ],
+      [
+       "8Ball Pool 🇨🇨",
+       "Apotheosis 🇵🇦"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Meta 🇲🇽",
+       "Last"
+      ],
+      [
+       "DarnBless 🇨🇴",
+       "Ganador batalla 4"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Ganador semifinal 1",
+       "Ganador semifinal 2"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🧩 WOF CUADRO DEL TORNEO, la otra versión (14/12/2026): «DarnBless 🇨🇴vs8Ball Pool 🇨🇨» pegado, y el campeón escrito",
+   "texto": "🏆 CUADRO DEL TORNEO\n🔥 CUARTOS DE FINAL\n1. Meta 🇲🇽 vs Shadow 🇨🇴\n2. RanaMexica 🇲🇽 vs MCO 🇦🇷\n3.Hanzo vs DarnBless 🇨🇴\n4. 8Ball Pool 🇨🇨  vs Apotheosis 🇵🇦\n⚔️ SEMIFINALES\n- Semifinal 1. Meta 🇲🇽  vs Last\n- Semifinal 2: DarnBless 🇨🇴vs8Ball Pool 🇨🇨\n👑 FINAL\n- Last vs 8Ball Pool 🇨🇨\n-campeon: 8 ball pool",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Meta 🇲🇽",
+       "Shadow 🇨🇴"
+      ],
+      [
+       "RanaMexica 🇲🇽",
+       "MCO 🇦🇷"
+      ],
+      [
+       "Hanzo",
+       "DarnBless 🇨🇴"
+      ],
+      [
+       "8Ball Pool 🇨🇨",
+       "Apotheosis 🇵🇦"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Meta 🇲🇽",
+       "Last"
+      ],
+      [
+       "DarnBless 🇨🇴",
+       "8Ball Pool 🇨🇨"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Last",
+       "8Ball Pool 🇨🇨"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🧩 WOF COMPE DE FREESTYLE (19/12/2026): «Ganador (Jaber 🇪🇸) vs Ganador (Julda 🇨🇴)»",
+   "texto": "Cuartos \nJaber 🇪🇸 vs Temax 🇪🇸\n\nFIN 🏳️‍⚧️ vs Julda 🇨🇴\n\nFeen 🇦🇷 vs lizennin 🇦🇷\n\nPanchok 🇨🇱 vs pichulitamc 🇦🇷\n\nSemifinal \n\nGanador (Jaber 🇪🇸) vs Ganador (Julda 🇨🇴)\n\nGanador (lizenin 🇦🇷) vs Ganador (panchok 🇨🇱)\n\nFinal \nPanchok 🇨🇱 vs jaber🇪🇸\n\nGanador: panchok 🇨🇱",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "Jaber 🇪🇸",
+       "Temax 🇪🇸"
+      ],
+      [
+       "FIN 🏳️‍⚧",
+       "Julda 🇨🇴"
+      ],
+      [
+       "Feen 🇦🇷",
+       "lizennin 🇦🇷"
+      ],
+      [
+       "Panchok 🇨🇱",
+       "pichulitamc 🇦🇷"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Jaber 🇪🇸",
+       "Julda 🇨🇴"
+      ],
+      [
+       "lizenin 🇦🇷",
+       "panchok 🇨🇱"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Panchok 🇨🇱",
+       "jaber🇪🇸"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "que": "🏁 👥 FVS MATHIAS CUP SOCOPO (#771, 08/12/2026): el equipo escrito distinto en cada ronda",
+   "texto": "# FVS MATHIAS CUP SOCOPO <:emoji_47:1471588596183072941> <:VS:1396161860818174082> \n\n━━━━━━━━━━━━━━━━━\n\n\n\n# •••𝐂𝐔𝐀𝐑𝐓𝐎𝐒•••<:VS:1396161860818174082> \n**\n[MCO] <:vs:1310348233545093140>  [assuan]\n[Rfran] <:vs:1310348233545093140>  [leyenda]\n[Prosu y colesito y bloody] <:vs:1310348233545093140>  [Dios]\n[Noah] <:vs:1310348233545093140>  [blax]\n\n**\n\n# •••𝐒𝐄𝐌𝐈𝐅𝐈𝐍𝐀𝐋𝐄𝐒 :•••\n**\n[Assuan] <:vs:1310348233545093140>  [rfran]\n\n[Bloody prosu saz la conciencia  ] <:vs:1310348233545093140>  [blaxx]\n\n**\n\n# ••• <:CORONA:1455774802739728580> FINAL <:CORONA:1455774802739728580> •••\n[Assuan ] <:vs:1310348233545093140>  [bloody prosu y saz ]\n**\n\n# 🏆 bloody el otro y el otro\n**🥈 assuan\n🥉\n@everyone\nINSCRITOS A LLAMDAASAAAAAAAA",
+   "rondas": [
+    [
+     "CUARTOS",
+     [
+      [
+       "MCO",
+       "assuan"
+      ],
+      [
+       "Rfran",
+       "leyenda"
+      ],
+      [
+       "Prosu + colesito + bloody",
+       "Dios"
+      ],
+      [
+       "Noah",
+       "blax"
+      ]
+     ]
+    ],
+    [
+     "SEMIFINALES",
+     [
+      [
+       "Assuan",
+       "rfran"
+      ],
+      [
+       "Bloody prosu saz la conciencia",
+       "blaxx"
+      ]
+     ]
+    ],
+    [
+     "FINAL",
+     [
+      [
+       "Assuan",
+       "bloody prosu y saz"
       ]
      ]
     ]
@@ -12820,6 +13020,15 @@
      0
     ],
     [
+     "CUARTOS",
+     [
+      "Darnbless 🇨🇴",
+      "Efimero 🇨🇱"
+     ],
+     "Darnbless 🇨🇴",
+     0
+    ],
+    [
      "SEMIFINALES",
      [
       "Last 🇺🇾",
@@ -12982,6 +13191,282 @@
       "VANDU 🇨🇴"
      ],
      "JAVIER MILEI 🇦🇷 🇱",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🧩 WOF CUADRO DEL TORNEO (#795, 14/12/2026): «Semifinal 1. Meta», y los casilleros «Ganador batalla 4» y «Ganador semifinal 1»",
+   "texto": "🏆 CUADRO DEL TORNEO\n🔥 CUARTOS DE FINAL\n1. Meta 🇲🇽 vs Shadow 🇨🇴\n2. RanaMexica 🇲🇽 vs MCO 🇦🇷\n3. Hanzo vs DarnBless 🇨🇴\n4. 8Ball Pool 🇨🇨 vs Apotheosis 🇵🇦\n⚔️ SEMIFINALES\n- Semifinal 1. Meta 🇲🇽  vs Last\n- Semifinal 2: DarnBless 🇨🇴 vs Ganador batalla 4\n👑 FINAL\n- Ganador semifinal 1 vs Ganador semifinal 2",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Meta 🇲🇽",
+      "Shadow 🇨🇴"
+     ],
+     "Meta 🇲🇽",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "RanaMexica 🇲🇽",
+      "MCO 🇦🇷"
+     ],
+     "",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Hanzo",
+      "DarnBless 🇨🇴"
+     ],
+     "DarnBless 🇨🇴",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "8Ball Pool 🇨🇨",
+      "Apotheosis 🇵🇦"
+     ],
+     "",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Meta 🇲🇽",
+      "Last"
+     ],
+     "",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "DarnBless 🇨🇴",
+      "Ganador batalla 4"
+     ],
+     "",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Ganador semifinal 1",
+      "Ganador semifinal 2"
+     ],
+     "",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🧩 WOF CUADRO DEL TORNEO, la otra versión (14/12/2026): «DarnBless 🇨🇴vs8Ball Pool 🇨🇨» pegado, y el campeón escrito",
+   "texto": "🏆 CUADRO DEL TORNEO\n🔥 CUARTOS DE FINAL\n1. Meta 🇲🇽 vs Shadow 🇨🇴\n2. RanaMexica 🇲🇽 vs MCO 🇦🇷\n3.Hanzo vs DarnBless 🇨🇴\n4. 8Ball Pool 🇨🇨  vs Apotheosis 🇵🇦\n⚔️ SEMIFINALES\n- Semifinal 1. Meta 🇲🇽  vs Last\n- Semifinal 2: DarnBless 🇨🇴vs8Ball Pool 🇨🇨\n👑 FINAL\n- Last vs 8Ball Pool 🇨🇨\n-campeon: 8 ball pool",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Meta 🇲🇽",
+      "Shadow 🇨🇴"
+     ],
+     "Meta 🇲🇽",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "RanaMexica 🇲🇽",
+      "MCO 🇦🇷"
+     ],
+     "",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Hanzo",
+      "DarnBless 🇨🇴"
+     ],
+     "DarnBless 🇨🇴",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "8Ball Pool 🇨🇨",
+      "Apotheosis 🇵🇦"
+     ],
+     "8Ball Pool 🇨🇨",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Meta 🇲🇽",
+      "Last"
+     ],
+     "Last",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "DarnBless 🇨🇴",
+      "8Ball Pool 🇨🇨"
+     ],
+     "8Ball Pool 🇨🇨",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Last",
+      "8Ball Pool 🇨🇨"
+     ],
+     "8Ball Pool 🇨🇨",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 🧩 WOF COMPE DE FREESTYLE (19/12/2026): «Ganador (Jaber 🇪🇸) vs Ganador (Julda 🇨🇴)»",
+   "texto": "Cuartos \nJaber 🇪🇸 vs Temax 🇪🇸\n\nFIN 🏳️‍⚧️ vs Julda 🇨🇴\n\nFeen 🇦🇷 vs lizennin 🇦🇷\n\nPanchok 🇨🇱 vs pichulitamc 🇦🇷\n\nSemifinal \n\nGanador (Jaber 🇪🇸) vs Ganador (Julda 🇨🇴)\n\nGanador (lizenin 🇦🇷) vs Ganador (panchok 🇨🇱)\n\nFinal \nPanchok 🇨🇱 vs jaber🇪🇸\n\nGanador: panchok 🇨🇱",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Jaber 🇪🇸",
+      "Temax 🇪🇸"
+     ],
+     "Jaber 🇪🇸",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "FIN 🏳️‍⚧",
+      "Julda 🇨🇴"
+     ],
+     "Julda 🇨🇴",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Feen 🇦🇷",
+      "lizennin 🇦🇷"
+     ],
+     "lizennin 🇦🇷",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Panchok 🇨🇱",
+      "pichulitamc 🇦🇷"
+     ],
+     "Panchok 🇨🇱",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Jaber 🇪🇸",
+      "Julda 🇨🇴"
+     ],
+     "Jaber 🇪🇸",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "lizenin 🇦🇷",
+      "panchok 🇨🇱"
+     ],
+     "panchok 🇨🇱",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Panchok 🇨🇱",
+      "jaber🇪🇸"
+     ],
+     "Panchok 🇨🇱",
+     0
+    ]
+   ]
+  },
+  {
+   "que": "🏁 👥 FVS MATHIAS CUP SOCOPO (#771, 08/12/2026): el equipo escrito distinto en cada ronda",
+   "texto": "# FVS MATHIAS CUP SOCOPO <:emoji_47:1471588596183072941> <:VS:1396161860818174082> \n\n━━━━━━━━━━━━━━━━━\n\n\n\n# •••𝐂𝐔𝐀𝐑𝐓𝐎𝐒•••<:VS:1396161860818174082> \n**\n[MCO] <:vs:1310348233545093140>  [assuan]\n[Rfran] <:vs:1310348233545093140>  [leyenda]\n[Prosu y colesito y bloody] <:vs:1310348233545093140>  [Dios]\n[Noah] <:vs:1310348233545093140>  [blax]\n\n**\n\n# •••𝐒𝐄𝐌𝐈𝐅𝐈𝐍𝐀𝐋𝐄𝐒 :•••\n**\n[Assuan] <:vs:1310348233545093140>  [rfran]\n\n[Bloody prosu saz la conciencia  ] <:vs:1310348233545093140>  [blaxx]\n\n**\n\n# ••• <:CORONA:1455774802739728580> FINAL <:CORONA:1455774802739728580> •••\n[Assuan ] <:vs:1310348233545093140>  [bloody prosu y saz ]\n**\n\n# 🏆 bloody el otro y el otro\n**🥈 assuan\n🥉\n@everyone\nINSCRITOS A LLAMDAASAAAAAAAA",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "MCO",
+      "assuan"
+     ],
+     "assuan",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Rfran",
+      "leyenda"
+     ],
+     "Rfran",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Prosu + colesito + bloody",
+      "Dios"
+     ],
+     "Prosu + colesito + bloody",
+     0
+    ],
+    [
+     "CUARTOS",
+     [
+      "Noah",
+      "blax"
+     ],
+     "blax",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Assuan",
+      "rfran"
+     ],
+     "Assuan",
+     0
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Bloody prosu saz la conciencia",
+      "blaxx"
+     ],
+     "Bloody prosu saz la conciencia",
+     0
+    ],
+    [
+     "FINAL",
+     [
+      "Assuan",
+      "bloody prosu y saz"
+     ],
+     "bloody prosu y saz",
      0
     ]
    ]

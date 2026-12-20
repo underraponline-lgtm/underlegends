@@ -417,6 +417,93 @@ def misma_grafia(nombres, conoce, clave_de=None):
     return out
 
 
+# ── 🧩 EL CASILLERO SIN LLENAR NO ES NADIE ───────────────────────────────────────────────────────────────────────────
+# «Ganador semifinal 1» salió campeón en el Salón de la fama (WOF, #795, 14/12/2026), y el 19/12 el bot le preguntó al
+# organizador de la COMPE DE FREESTYLE (WOF) por «Ganador 🆚 Ganador». La lista de abajo es la MEDIDA sobre las 377 llaves
+# guardadas más las cargadas y lo decidido: «Ganador», «Ganador 5», «Ganador batalla 4», «Ganador semifinal 1», «Ganador
+# Semi 2», «ganador de la otra previa», «ganador de la ronda previa», «LLAVE 1», «SEMI 1», «SF1», «FINAL», «Por definir» y
+# «MC1»… «MC12» (dos plantillas de Urban). ⚠️ Su gemela es `esCasillero()` de `bot/paginas/llave_vivo.js`.
+
+_CAS_RONDA = r'(?:semi ?final(?:es)?|semis?|cuartos?|octavos?|dieciseisavos?|final(?:es)?|batallas?|bat|llaves?|match|cruces?|duelos?|rondas?|previas?|grupos?)'
+_CAS_NUM = r'(?:\d{1,2}|un[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|primer[oa]?|segund[oa]|tercer[oa]?|cuart[oa]|quint[oa]|sext[oa]|septim[oa]|octav[oa]|[a-h])'
+#: «Ganador…», «Perdedor…», «Winner…» y sólo palabras de casillero detrás: «Ganador Kairon» no lo es, es Kairon
+CASILLERO_DE = re.compile(r'^(?:el |la |los |las )?(?P<q>ganador(?:es|as|a)?|winners?|vencedor(?:es|as|a)?|clasificad[oa]s?|perdedor(?:es|as|a)?|losers?)'
+                          r'(?P<r>(?: (?:de|del|la|el|los|las|otr[oa]|anterior|pasada|n|no|num|nro|' + _CAS_RONDA + '|' + _CAS_NUM + r'))*) ?$')
+#: el casillero dicho sólo con su batalla: «SEMI 1», «LLAVE 3», «SF2», «Final». «Cuartos» sin número, no: es un título
+CASILLERO_COD = re.compile(r'^(?:(?:semi ?final|semis?|llave|batalla|cruce|match|duelo|cuartos?|octavos?)(?: de final)? ?\d{1,2}|(?:sf|qf) ?\d{1,2}|(?:gran )?final)$')
+CASILLERO_VACIO = re.compile(r'^(?:(?:por|a|sin) (?:definir|confirmar|verse)|no se sabe|tbd|tba|tbc|pendiente|rival(?: por definir)?|\?+)$')
+#: el cupo de una plantilla: «MC1», «G2», «W1», «Participante 3». ⚠️ SÓLO SI HAY OTRO IGUAL EN SU RONDA (`codigos_de_ronda()`):
+#: en la Lista hay un «g8», un «AL3», un «DG4», un «SK8» y un «J19», y son personas
+CASILLERO_CUPO = re.compile(r'^(mc|g|w|l|p|participante|raper[oa]|jugador|competidor|cupo|finalista|semifinalista) ?(\d{1,2})$')
+
+
+def llano(s):
+    """El lado sin banderas, emojis, tildes ni puntuación, en minúsculas y con espacios simples. Pura."""
+    t = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9? ]', ' ', t)).strip()
+
+
+def es_casillero(lado):
+    """¿Es un casillero sin llenar y no una persona? «Ganador», «Ganador semifinal 1», «Perdedor de la batalla 2», «SF1»,
+    «Por definir». Con bandera es alguien: nadie le pone país a un casillero. Pura."""
+    if re.search('[\U0001F1E6-\U0001F1FF]', str(lado or '')):
+        return False
+    p = llano(lado)
+    return bool(p) and bool(CASILLERO_DE.match(p) or CASILLERO_COD.match(p) or CASILLERO_VACIO.match(p))
+
+
+def codigos_de_ronda(lados):
+    """Los cupos de plantilla de UNA ronda («MC1» y «MC2», «G1» y «G2»), normalizados con `llano()`: los que comparten las
+    letras con otro de la misma ronda y número distinto, sin bandera. Uno solo («g8») es una persona. Pura."""
+    grupos = {}
+    for x in lados:
+        if re.search('[\U0001F1E6-\U0001F1FF]', str(x or '')):
+            continue
+        m = CASILLERO_CUPO.match(llano(x))
+        if m:
+            grupos.setdefault(m.group(1), {}).setdefault(m.group(2), llano(x))
+    return {v for g in grupos.values() if len(g) > 1 for v in g.values()}
+
+
+def a_que_apunta(lado):
+    """`(ronda, número, es el perdedor)` de un casillero: «Ganador semifinal 1» → `('semi', 1, False)`, «Ganador batalla 4» →
+    `('', 4, False)`, «SF2» → `('semi', 2, False)`. Sin número, `None`: no dice de cuál batalla viene. Pura."""
+    p = llano(lado)
+    m, perd = CASILLERO_DE.match(p), False
+    if m:
+        perd = m.group('q').startswith(('perd', 'los'))
+        r = m.group('r') or ''
+    elif CASILLERO_COD.match(p) or CASILLERO_CUPO.match(p):
+        perd = bool(re.match(r'l ?\d', p))
+        r = p
+    else:
+        return None
+    ns = re.findall(r'\d{1,2}', r)
+    if not ns:
+        pal = [w for w in r.split() if w in _CAS_PALABRA]
+        ns = [_CAS_PALABRA[pal[0]]] if len(pal) == 1 else []
+    if len(ns) != 1:
+        return None
+    ronda = ('semi' if re.search(r'\bsemi|\bsf', r) else 'cuart' if re.search(r'\bcuartos?\b|\bqf', r) else
+             'octav' if re.search(r'\boctavos?\b', r) else 'dieci' if 'dieciseis' in r else
+             'previa' if 'previa' in r or 'grupo' in r else '')
+    return None if ronda == 'previa' else (ronda, int(ns[0]), perd)
+
+
+_CAS_PALABRA = {}
+for _i, _ws in enumerate(('uno una primer primero primera', 'dos segundo segunda', 'tres tercer tercero tercera', 'cuatro cuarta',
+                          'cinco quinto quinta', 'seis sexto sexta', 'siete septimo septima', 'ocho octava'), 1):
+    for _w in _ws.split():
+        _CAS_PALABRA[_w] = _i
+
+
+def ganador_con_nombre(lado):
+    """«Ganador kairon 1» → «kairon 1»: el casillero que ya dice quién pasó (WOF, 17/12/2026). `''` si no es eso. Pura."""
+    m = re.match(r'^[\W_]*(?:ganador(?:a|es)?|winner)[ \t]+(?=\S)(?![#:])(.*)$', str(lado or ''), re.I | re.S)
+    r = m.group(1).strip(' \t*_') if m else ''
+    return r if r and not es_casillero(lado) and len(re.sub(r'[^a-z]', '', llano(r))) >= 2 else ''
+
+
 def _self_check():
     print('\n══ EL RECONOCIMIENTO DE NOMBRES ══\n')
     mal = 0
@@ -470,6 +557,25 @@ def _self_check():
     ok(misma_grafia(['TOKIO', 'TOKYO', 'GUTI', 'GUTY', 'LAST', 'ZAIK'], _c) == {'TOKYO': 'TOKIO'}
        and misma_grafia(['GUTI', 'GUTY', 'GUTU'], _c) == {},
        'en un grupo, la grafía que nadie conoce de uno solo que sí; GUTI y GUTY son dos')
+    _si = ['Ganador', 'GANADOR ', 'Ganador 5', 'Ganador batalla 4', 'Ganador semifinal 1', 'Ganador Semi 2', 'Ganador de la 2',
+           'ganador de la otra previa', 'ganador de la ronda previa', 'Perdedor de la batalla 2', 'Winner 2', 'Winner match 3',
+           'Ganador primera semifinal', 'Ganador grupo A', 'LLAVE 1', 'SEMI 1', 'SF1', 'FINAL', 'Por definir', '???']
+    _no = ['Meta', 'Semifinal 1. Meta', 'MC Ganador 2', 'Ganador kairon 1', 'Player (ganador edicion pasada)', 'g8', 'g8🇹🇼', 'AL3', 'DG4',
+           'SK8', 'J19', 'Fix 17', 'HN 56', '7', '19', '23 🇨🇴', '71', '29', 'Final Boss', 'Cuarto', 'Octavio', 'Semi 🇦🇷', 'MC1', 'La Llave', 'Rival MC', '']
+    ok([x for x in _si if not es_casillero(x)] == [] and [x for x in _no if es_casillero(x)] == [],
+       'el casillero sin llenar no es nadie; g8, AL3, DG4, SK8 y J19 son personas',
+       str(([x for x in _si if not es_casillero(x)], [x for x in _no if es_casillero(x)])))
+    ok(codigos_de_ronda(['MC1', 'MC2', 'Ana']) == {'mc1', 'mc2'} and codigos_de_ronda(['g8', 'Ana', 'Bea', 'AL3']) == set()
+       and codigos_de_ronda(['g8🇹🇼', 'G2']) == set(),
+       'el cupo de una plantilla (MC1 y MC2), sólo si en su ronda hay otro igual')
+    ok(a_que_apunta('Ganador semifinal 1') == ('semi', 1, False) and a_que_apunta('Ganador batalla 4') == ('', 4, False)
+       and a_que_apunta('SF2') == ('semi', 2, False) and a_que_apunta('Perdedor semi 2') == ('semi', 2, True)
+       and a_que_apunta('Ganador primera semifinal') == ('semi', 1, False) and a_que_apunta('Ganador de la 2') == ('', 2, False)
+       and a_que_apunta('Ganador') is None and a_que_apunta('ganador de la otra previa') is None
+       and a_que_apunta('Ganador grupo 2') is None and a_que_apunta('Ganador cuarto 3') == ('cuart', 3, False),
+       'de qué batalla viene un casillero, si lo dice')
+    ok(ganador_con_nombre('Ganador kairon 1') == 'kairon 1' and ganador_con_nombre('Ganador semifinal 1') == ''
+       and ganador_con_nombre('Ganador') == '' and ganador_con_nombre('Ganador: Ana') == '', 'el casillero que ya dice quién pasó')
     print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return mal == 0
 

@@ -317,8 +317,28 @@ def clave_batalla(det):
 def decision_batalla(det):
     """Quién ganó según ✅ Decidir: un lado del detalle, `''` si no se jugó,
     `None` si todavía no se decidió. Lo lee `llaves_a_entrada.py`."""
-    d = (_decisiones().get('batallas') or {}).get(clave_batalla(det))
-    return None if d is None else (d.get('ganador') or '')
+    bs, k = _decisiones().get('batallas') or {}, clave_batalla(det)
+    d = bs.get(k)
+    if d is None:
+        # 🏷️ LO QUE SE CONTESTÓ CUANDO EL LECTOR TODAVÍA DEJABA EL RÓTULO PEGADO AL NOMBRE (19/12/2026): el staff de WOF
+        # contestó la semi del #795 como «Semifinal 1. Meta 🇲🇽 🆚 Last🇺🇾», y hoy esa batalla es «Meta 🆚 Last». Es la misma
+        pre = k.split('|')[:4]
+        for k2, d2 in bs.items():
+            p = k2.split('|')
+            if p[:4] == pre and '|'.join(pre + sorted(_ROTULO_CLAVE.sub('', x) for x in p[4:])) == k:
+                d = dict(d2, ganador=_ROTULO_LADO.sub('', str(d2.get('ganador') or '')))
+                break
+    if d is None:
+        return None
+    # 🧩 y un casillero no es una respuesta: a «Ganador semifinal 1 🆚 Ganador semifinal 2» el staff contestó «Ganador semifinal
+    # 1», y salió campeón. Se vuelve a leer como si nadie hubiera contestado (`nombres.es_casillero()`)
+    import nombres as _NB
+    return None if _NB.es_casillero(d.get('ganador')) else (d.get('ganador') or '')
+
+
+#: el rótulo del cruce pegado adelante del nombre, en la clave («semifinal1meta») y como se escribe («🟢 Batalla 1: Carlos»)
+_ROTULO_CLAVE = re.compile(r'^(?:semifinal(?:es)?|semis?|cuartos?|octavos?|batalla|cruce)\d{1,2}(?=[a-z]{2})')
+_ROTULO_LADO = re.compile(r'^[\W_]*(?:semi[ \t]*-?final(?:es)?|semis?|cuartos?|octavos?|batalla|cruce)[ \t]*#?[ \t]*\d{1,2}[ \t]*[.):\-][ \t]*(?=\S)', re.I)
 
 
 # ── las preguntas ───────────────────────────────────────────────────────

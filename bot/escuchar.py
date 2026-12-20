@@ -896,7 +896,8 @@ PODIO_PALABRA = re.compile(r'(?:<a?:|(?<![<\w]):)(primer|segund|tercer)[oa]?_?(?
 #: 👻 los caracteres invisibles que se pegan al copiar (`[\ufeffVilca 🇵🇪 ]`, la plantilla de UFLUC, #777): quedaban adentro
 #: del nombre, y quien no está en la Lista entraba al ranking con uno. ⚠️ Sin el ZWJ, que arma emojis, ni `DICHO`
 INVISIBLES = re.compile('[\u200b\u2060\ufeff]')
-VS_PEGADO = re.compile('([\U0001F1E6-\U0001F1FF])vs(?=[^\\W\\d_])', re.I)
+#: y «DarnBless 🇨🇴vs8Ball Pool», «Darnbless 🇨🇴vVSEfimero» (WOF, 14 y 16/12/2026)
+VS_PEGADO = re.compile('([\U0001F1E6-\U0001F1FF])v?vs(?=[^\\W_])', re.I)
 #: la final por el tercer puesto con otro nombre
 FINAL_BRONCE = re.compile(r'\bFINAL\s+(?:DE|POR(?:\s+EL)?)\s+(?:EL\s+)?(?:BRONCE|TERCER\s+(?:PUESTO|LUGAR)|CONSOLACI[OÓ]N)\b',
                           re.I)
@@ -964,9 +965,21 @@ def _dos_batallas(l):
     return out + [l[a:].lstrip()]
 
 
+#: 🧩 el casillero que dice entre paréntesis quién lo llenó: «Ganador (Jaber 🇪🇸) vs Ganador (Julda 🇨🇴)» (COMPE DE FREESTYLE,
+#: WOF, 19/12/2026). El lector sacaba el paréntesis y quedaba «Ganador 🆚 Ganador», que el bot le preguntó al organizador
+CASILLERO_LLENO = re.compile(r'(?<![^\W_])(?:ganador(?:a|es)?|winner)(?:[ \t]+(?:de[ \t]+)?(?:la[ \t]+|el[ \t]+)?(?:batalla|semi[ \t]*final|semis?|'
+                             r'cuartos?|octavos?|llave|cruce)?[ \t]*#?\d{0,2})?[ \t]*\([ \t]*([^()\n]*[^\W\d_][^\W_][^()\n]*)\)', re.I)
+
+
+#: el número de la batalla pegado al nombre: «3.Hanzo vs DarnBless» (WOF, 14/12/2026), al lado de «1. Meta» y «2. RanaMexica»
+NUM_PEGADO = re.compile(r'^([ \t>*_]*)\d{1,2}\.(?=[^\W\d_]{2})')
+
+
 def _sin_codigos(l):
-    """El renglón de una batalla sin los códigos `[SF1]` ni la etiqueta «Semifinal 1.». Ver `COD_CRUCE`."""
-    l = REPLICA_PAR.sub('', ETIQ_CRUCE.sub(r'\1', l, count=1))
+    """El renglón de una batalla sin los códigos `[SF1]`, la etiqueta «Semifinal 1.» ni el «Ganador (…)» que ya dice quién
+    es. Ver `COD_CRUCE` y `CASILLERO_LLENO`."""
+    l = REPLICA_PAR.sub('', ETIQ_CRUCE.sub(r'\1', NUM_PEGADO.sub(r'\1', l, count=1), count=1))
+    l = CASILLERO_LLENO.sub(lambda m: m.group(1).strip(), l)
     if not COD_CRUCE.search(l):
         return l
     sin = COD_CRUCE.sub('', l)
@@ -3647,6 +3660,7 @@ def _resolver(texto, rs, conocidos, ids, quien, separar=None):
             out = _por_negrita(out, rs, _negritas(texto))
         except Exception:                                # noqa: BLE001
             pass
+    out = _por_palabras(out)
     # 🔑 EN UN FILTRO PUEDE NO PASAR NADIE DE UN GRUPO, y eso es un
     # resultado. SNAKE INSIGNIA 3/8 (Snake Rap, 26/09/2026) arma ocho grupos
     # de tres o cuatro y pasan los ocho mejores DEL TOTAL: de tres grupos
@@ -3782,6 +3796,54 @@ def _crecio(b, sig, bats, rs=()):
     if len(hallados) != 1:
         return None
     return hallados[0]
+
+
+#: palabras que no dicen quién es nadie
+_PALABRA_SUELTA = {'los', 'las', 'del', 'con', 'que', 'the', 'and', 'team', 'equipo', 'crew', 'otro', 'otra'}
+
+
+def _palabras_de(lado):
+    """Las palabras de un lado, normalizadas, de 3 letras o más y sin las que no dicen nada: «Bloody prosu saz la conciencia» →
+    {bloody, prosu, saz, conciencia}."""
+    return {w for w in (norm(x) for x in re.split(r'[^\w]+', HISTORIA.sub('', lado or '')))
+            if len(w) >= 3 and w not in _PALABRA_SUELTA}
+
+
+def _por_palabras(out):
+    """👥 EL EQUIPO ESCRITO DISTINTO EN CADA RONDA (FVS MATHIAS CUP SOCOPO, #771, 08/12/2026): «Prosu y colesito y bloody» en
+    cuartos es «Bloody prosu saz la conciencia» en semis y «bloody prosu y saz» en la final. Las dos batallas quedaban «no
+    aparece nadie después» y el bot le preguntaba al organizador lo que la llave ya dice.
+
+    Pasa el lado que comparte DOS integrantes o más —y la mitad de los del más corto— con UN lado de la ronda siguiente, si
+    ninguno del otro lado vuelve a aparecer. ⚠️ Sólo en lo que nadie resolvió; nunca si ese lado de la ronda siguiente ya es de
+    otro de esta ronda (por su nombre o porque comparte lo mismo); y con dos palabras de cada lado no alcanza: «Juan y Pedro» y
+    «Pedro y Juan», en una llave de uno contra uno, siguen siendo dos nombres. El gemelo de `porPalabras()` de `llave_vivo.js`."""
+    arbol = [r for r in dict.fromkeys(x[0] for x in out) if r != 'TERCER LUGAR']
+    por = {r: [x for x in out if x[0] == r] for r in arbol}
+    for k, x in enumerate(out):
+        if x[0] not in arbol or x[2] is not None or x[3] != 'no aparece nadie después' or len(x[1]) < 2:
+            continue
+        i = arbol.index(x[0])
+        if i + 1 >= len(arbol):
+            continue
+        aca = [(n, _palabras_de(n)) for y in por[x[0]] for n in y[1]]
+        sigue = [s for y in por[arbol[i + 1]] for s in y[1]]
+        despues = set().union(*(_palabras_de(s) for r in arbol[i + 1:] for y in por[r] for s in y[1]))
+
+        def calza(a, b):
+            c = len(a & b)
+            return c >= 2 and 2 * c >= min(len(a), len(b)) and max(len(a), len(b)) >= 3
+        hay = []
+        for n in x[1]:
+            pn = _palabras_de(n)
+            for s in sigue:
+                ps = _palabras_de(s)
+                if calza(pn, ps) and not any(norm(o) == norm(s) for o, _p in aca) \
+                        and sum(1 for _o, p in aca if calza(p, ps)) == 1:
+                    hay.append(n)
+        if len(hay) == 1 and not any(_palabras_de(o) & despues for o in x[1] if o != hay[0]):
+            out[k] = (x[0], x[1], hay[0], 'ronda siguiente, el mismo equipo escrito distinto')
+    return out
 
 
 #: la marca de revivido en el texto de la llave: «(R)», «(r)», «[rebibido]», «1R» (como `llaves_a_entrada.REVIVIDO_MARCA`)
