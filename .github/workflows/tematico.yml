@@ -28,7 +28,7 @@ on:
         required: true
         default: minutazos
         type: choice
-        options: [minutazos, cuatros]
+        options: [minutazos, cuatros, respuestas]
       numero:
         description: el número del video de ese tema (1, 2…)
         required: true
@@ -168,6 +168,11 @@ jobs:
           if [ "$PASO" = juntar ]; then
             echo "· juntar $TEMA $N ($(date -u +%H:%M) UTC)"
             python tematico.py juntar "$TEMA" "$N" >> "$R" 2>&1 || falla "no se juntó"
+            # 🗣️ en un minutazo rapea uno solo: se separa la voz de las mejores y se escucha si hay dos (una_voz.py)
+            if [ "$TEMA" = minutazos ]; then
+              python tematico.py voces "$TEMA" "$N" >> "$R" 2>&1 || echo "  ⚠️ no se pudo mirar si rapean dos: sigue sin esa prueba"
+              grep -oE '^de [0-9]+ miradas, [0-9]+ con dos voces' "$R" | tail -1
+            fi
             python tematico.py guardar "$TEMA" "$N" >> "$R" 2>&1 || falla "no se guardó"
             echo "  $(grep -oE '^[0-9]+ batallas' "$R" | tail -1) medidas"
             exit 0
@@ -177,6 +182,9 @@ jobs:
             python tematico.py video "$TEMA" "$N" >> "$R" 2>&1 || falla "el video no se armó"
             python tematico.py guardar "$TEMA" "$N" >> "$R" 2>&1 || falla "no se guardó"
             grep -E '^listo: [0-9.]+ min de video en [0-9.]+ min$' "$R" | tail -1
+            # sólo números: a cuántos LU de la voz quedó el beat de cada puesto, medido en el archivo final, y cuántos avisos hubo
+            echo "  el beat, por puesto: $(grep -oE '🥁 #[0-9]+ .*a [0-9.]+ LU' "$R" | sed -E 's/🥁 (#[0-9]+) .* a ([0-9.]+) LU/\1 \2/' | tr '\n' ' ')"
+            A="$(grep -cE '^::warning::' "$R" || true)"; [ "$A" = 0 ] || echo "::warning::$A avisos en el armado: están en los datos del video"
             echo "  privado, en R2. Para verlo: python tematico.py bajar $TEMA $N"
             exit 0
           fi
