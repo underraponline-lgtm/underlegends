@@ -2050,7 +2050,7 @@
   "crew": "",
   "discord_id": "1566423995677679750",
   "verificado": false,
-  "pts": 130850,
+  "pts": 136450,
   "ev": 10,
   "wr": "88.9%",
   "pod": 6,
@@ -2074,6 +2074,7 @@
   "total": 296,
   "rango": "B",
   "tg_t": {
+   "cobro": 1,
    "dobles": 2,
    "relampago": true,
    "svc": 2

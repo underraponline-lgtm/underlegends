@@ -113,6 +113,40 @@
 ],
 "liga": [
 {
+"id": "v-dXFfPtNUJ6c",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-20T16:45:18Z",
+"sv": "FRZ",
+"quien": [
+"Howlz",
+"Dynoco"
+],
+"url": "https://www.youtube.com/watch?v=dXFfPtNUJ6c",
+"plat": "yt",
+"vid": "dXFfPtNUJ6c",
+"tit": "HOWLZ vs DYNOCO - Cuartos | Red Bull Batalla Internacional 2026",
+"de": "",
+"img": "https://i.ytimg.com/vi/dXFfPtNUJ6c/hqdefault.jpg"
+},
+{
+"id": "v-nX-hl1H-HPI",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-20T16:45:03Z",
+"sv": "FRZ",
+"quien": [
+"MCO",
+"Olaf"
+],
+"url": "https://www.youtube.com/watch?v=nX-hl1H-HPI",
+"plat": "yt",
+"vid": "nX-hl1H-HPI",
+"tit": "MCO vs OLAF - Cuartos | Red Bull Batalla Internacional 2026",
+"de": "",
+"img": "https://i.ytimg.com/vi/nX-hl1H-HPI/hqdefault.jpg"
+},
+{
 "id": "v-aJ27IEe141M",
 "o": "liga",
 "por": "socio",

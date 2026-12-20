@@ -1,6 +1,6 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-20 11:47 AM ET",
+ "cuando": "2026-12-20 12:04 PM ET",
  "listas": {},
  "podios": {
   "1559254374419529891": {
@@ -451,10 +451,6 @@
    "porque": "su mensaje de hoy dice campeón «motera + medster», pero la final no se leyó bien: mira la llave",
    "r": "Ganó motera🇪🇸  + medster🇪🇸"
   },
-  "e231476c4a": {
-   "porque": "el modelo da 66 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (83 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es Chxrzy"
-  },
   "e4030d0fe5": {
    "porque": "el modelo da 67 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (92 %) · un nombre está dentro del otro (86 %) · su cuenta está en el servidor del evento",
    "r": "Es alejozz"
@@ -462,10 +458,6 @@
   "e5224cbf3f": {
    "porque": "el modelo da 68 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (83 %) · su cuenta está en el servidor del evento",
    "r": "Es Campoy"
-  },
-  "eb86e1afcd": {
-   "porque": "el modelo da 51 de 100: un nombre está dentro del otro (20 %) · la bandera coincide con su país · su cuenta está en el servidor del evento · ya está en esa llave con su nombre",
-   "r": "Es Dynx"
   },
   "ec9d2829f9": {
    "porque": "el modelo da 77 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (83 %) · un nombre está dentro del otro (71 %) · su cuenta está en el servidor del evento",

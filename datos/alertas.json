@@ -1,4 +1,8 @@
 {
+ "acceso:CHZ": {
+  "t": "2026-12-20T16:55:40.853048+00:00",
+  "texto": "sin acceso a CHZ"
+ },
  "acceso:FMS": {
   "t": "2026-12-17T19:34:03.102305+00:00",
   "texto": "sin acceso a FMS"
