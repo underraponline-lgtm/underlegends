@@ -5,6 +5,6 @@
   "noches_mixto": true,
   "semana_beat": true,
   "borradores": true,
-  "responder": false,
+  "responder": true,
   "tiktok": true
 }
