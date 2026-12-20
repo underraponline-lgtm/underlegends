@@ -12,11 +12,14 @@ FECHA: *«todo se abre el día 21 de diciembre»*, el mismo lunes del anuncio de
 frena la dinámica del día y los juegos de ULAYA hasta ese día.
 
 QUÉ SE PRENDE ESE DÍA (lo que ya está prendido queda igual):
-    · la dinámica del día (bot/dinamicas.js), 12 PM ET, con las rimas en el chat del canal (sin hilo desde el 14/12);
-    · los juegos que hostea ULAYA (bot/juegos_ulaya.js): Kahoot el martes, Adivina el freestyler el miércoles y
-      ¿Recuerdas cuando…? el sábado;
     · las impoescritas y la tabla de la pluma (bot/escritas.js);
     · busco batalla (bot/busco.py), en su canal.
+
+⏸️ LAS DINÁMICAS NO (Dlx, 20/12/2026: «que a la semana siguiente se hagan las dinámicas… pero todo lo demás se va a
+hacer… lanzar las funcionalidades dependiendo de la actividad y también del personal»). La dinámica del día y los juegos
+de ULAYA quedaron APAGADOS ese día y este paso ya no los toca: se prenden a mano, con su OK, mirando antes los números
+(`python herramientas/pulso_dra.py`):
+    python bot/dinamicas_discord.py --prender      ·      python bot/juegos_ulaya.py --prender
 
 🔔 EL PING ES EL ROL `🎯 Dinámicas` (`ROL_PING` de bot/dinamicas.js). El anuncio lo menciona con @here, y trae el botón
 para ponérselo («Avísame de las dinámicas», `pr:din`): cada dinámica y cada juego lo mencionan al arrancar.
@@ -80,21 +83,16 @@ def _estado():
 
 def mensaje(rol):
     """El anuncio del día de la apertura, en Componentes V2. Pura."""
-    t1 = ('# 🎯 __¡HOY ABRE TODO!__\n'
-          '### Desde hoy hay algo para hacer **todos los días** en <#%s> 🔥' % CANAL)
-    t2 = ('## ✍️ __La dinámica del día__\n'
-          '> Todos los días a las **12 PM ET** sale una consigna nueva y tienes hasta las 11 AM del otro día.\n'
-          '> Escribe tu rima **acá en el chat**, abajo de la consigna. La que junta más 🔥 se lleva un **Dragón Drop** y '
-          'suma a la **tabla de la pluma**.')
-    t3 = ('## 🎮 __Los juegos de ULAYA__\n'
-          '🧠 **Kahoot de la Liga** · martes 9 PM ET\n'
-          '🕵️ **Adivina el freestyler** · miércoles 9 PM ET\n'
-          '📼 **¿Recuerdas cuando…?** · sábado 8 PM ET\n'
-          '-# Al que gana, un Dragón Drop y 500 Puntos de Tienda. A todos los que participan, +100 XP del Pase.')
-    t4 = ('## ⚔️ __Impoescritas y busco batalla__\n'
-          'Toca **Busco escrita** en <#%s> y el bot te junta con alguien de tu nivel: dos rondas, votos del público y '
-          'puntos para la tabla de la pluma. ¿Prefieres en voz? Busca rival en <#%s>.' % (CANAL, CANAL_BUSCO))
-    t5 = ('### 🔔 Toca **Avísame de las dinámicas** y te llega un ping cada vez que arranca una.\n'
+    t1 = ('# 🔓 __¡HOY ABRE DRA!__\n'
+          '### Discord Rap Español abre oficialmente sus puertas 🔥')
+    t2 = ('## ⚔️ __Busco batalla__\n'
+          '> ¿Quieres rapear ahora? En <#%s> el bot te busca a alguien de tu nivel, en voz o por escrito.' % CANAL_BUSCO)
+    t3 = ('## ✍️ __Impoescritas__\n'
+          '> Toca **Busco escrita** en <#%s>: dos rondas por escrito, votos del público y puntos para la '
+          '**tabla de la pluma**.' % CANAL)
+    t4 = ('## 🎯 __Las dinámicas vienen después__\n'
+          'Primero queremos conocerte. Las dinámicas y los juegos de ULAYA arrancan más adelante, y los avisamos aquí.')
+    t5 = ('### 🔔 Toca **Avísame de las dinámicas** y te llega un ping cuando arranquen.\n'
           '-# Puedes sacártelo cuando quieras con el mismo botón. Liga Global de Freestyle en Español · Under Legends')
     div = {'type': 14, 'divider': True, 'spacing': 1}
     caja = {'type': 17, 'accent_color': COLOR, 'components': [
@@ -123,15 +121,11 @@ def _sesion():
 
 
 def prender():
-    """Prende las cuatro. `[lo que no prendió]`."""
+    """Prende las impoescritas y busco batalla. `[lo que no prendió]`. Las dinámicas no: ver arriba."""
     import busco as BU
-    import dinamicas_discord as DD
     import escritas as ES
-    import juegos_ulaya as JU
     mal = []
-    for nombre, f in (('la dinámica del día', lambda: DD._pedir({'accion': 'prender'})),
-                      ('los juegos de ULAYA', lambda: JU._pedir({'accion': 'prender'})),
-                      ('las impoescritas', lambda: ES._pedir('prender')),
+    for nombre, f in (('las impoescritas', lambda: ES._pedir('prender')),
                       ('busco batalla', lambda: BU._pedir('prender'))):
         try:
             r = f()
@@ -175,7 +169,7 @@ def ciclo(vista=False):
     with io.open(ESTADO, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(st, f, ensure_ascii=False, indent=1)
         f.write('\n')
-    print('   🎯 dinámicas: ¡abrió todo! las cuatro prendidas · anuncio publicado')
+    print('   🎯 dinámicas: ¡abrió todo! impoescritas y busco batalla prendidas · anuncio publicado')
     return 0
 
 
@@ -192,8 +186,11 @@ def self_check():
         malos.append('la mención va afuera, arriba, y suenan @here y el rol')
     if '"custom_id": "pr:din"' not in txt or CANAL_BUSCO not in txt:
         malos.append('el botón del rol (pr:din) y el canal de busco batalla')
-    if 'hilo' in txt:
-        malos.append('desde el 14/12 la dinámica no tiene hilo: las rimas van en el chat')
+    if 'Kahoot' in txt or '12 PM' in txt:
+        malos.append('las dinámicas esperan (20/12): el anuncio no les pone día ni hora')
+    import inspect
+    if re.search(r'dinamicas_discord|juegos_ulaya', inspect.getsource(prender)):
+        malos.append('abrir no prende las dinámicas: van a mano, con el OK de Dlx')
     if '—' in txt or re.search(r'\b(vos|tenés|podés|tocá|jug(ar|á|amos)|juega)\b', txt):
         malos.append('el texto: de tú, sin rayas y «participar», no «jugar»')
     for x in malos:

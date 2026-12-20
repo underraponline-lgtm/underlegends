@@ -1563,8 +1563,8 @@ def _lo_barato(correr):
         if not corre(['bot/juegos_ulaya.py', '--ciclo'], callado=True, mostrar=('🎮', '⚠️')):
             print('      ⚠️ el banco de los juegos no se subió: queda el de antes')
     # ── 2b8g4b · 🎯 el 21/12/2026 abre todo lo de DRA (`bot/abrir_dinamicas.py`, Dlx 14/12/2026: «todo se abre el día 21 de
-    # diciembre»; hasta ese día era a los 3.100 miembros): llegada la fecha, prende la dinámica del día, los juegos de ULAYA,
-    # las impoescritas y busco batalla y lo anuncia con el rol 🎯 Dinámicas. Una sola vez. Nunca frena
+    # diciembre»; hasta ese día era a los 3.100 miembros): llegada la fecha, prende
+    # las impoescritas y busco batalla (las dinámicas esperan el OK de Dlx, 20/12) y lo anuncia con el rol 🎯 Dinámicas. Una sola vez. Nunca frena
     if correr:
         paso('2b8g4b', 'lo de DRA abre el 21/12')
         if not corre(['bot/abrir_dinamicas.py', '--ciclo'], callado=True, mostrar=('🎯', '⚠️', '🔴')):
