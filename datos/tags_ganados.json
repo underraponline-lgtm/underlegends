@@ -864,7 +864,7 @@
    "🌐 IMPERIO": [
     "🌐 IMPERIO",
     "t1",
-    1797728320978
+    1797727915890
    ],
    "🌱 PROMESA": [
     "🌱 PROMESA",
@@ -887,7 +887,7 @@
     1793898258653
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x5",
+    "👑 CAMPEÓN x4",
     "t1",
     1793029252929
    ],
@@ -7421,23 +7421,11 @@
   }
  },
  "eze": {
-  "competitivo": {
-   "🗡️ MATAGIGANTES": [
-    "🗡️ MATAGIGANTES",
-    "t1",
-    1797733382597
-   ]
-  },
   "servidor": {
    "🏅 PODIOS": [
     "🏅 PODIOS",
     "t1",
     1796426397861
-   ],
-   "🏟️ FINALISTA DE CASA": [
-    "🏟️ FINALISTA DE CASA",
-    "t1",
-    1797733382597
    ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
@@ -7446,16 +7434,6 @@
    ]
   },
   "temporada": {
-   "🔟 DOBLE DÍGITO": [
-    "🔟 DOBLE DÍGITO",
-    "t1",
-    1797733382597
-   ],
-   "🥈 SIEMPRE EN LA FINAL": [
-    "🥈 SIEMPRE EN LA FINAL",
-    "t1",
-    1797733382597
-   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
@@ -8403,11 +8381,6 @@
     "INTERNACIONAL",
     "t1",
     1792953978519
-   ],
-   "MEDALLERO": [
-    "MEDALLERO",
-    "t1",
-    1797733382597
    ]
   },
   "servidor": {
@@ -8469,7 +8442,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x2",
     "t1",
     1793153943625
    ],
@@ -9735,11 +9708,6 @@
     "t1",
     1795728873263
    ],
-   "🛫 NÓMADA": [
-    "🛫 NÓMADA",
-    "t1",
-    1797728320978
-   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
@@ -10818,11 +10786,6 @@
     "t1",
     1797303921828
    ],
-   "MEDALLERO": [
-    "MEDALLERO",
-    "t1",
-    1797728320978
-   ],
    "PRIMER CAMPEÓN": [
     "PRIMER CAMPEÓN",
     "t1",
@@ -11592,11 +11555,6 @@
    ]
   },
   "servidor": {
-   "🏅 PODIOS": [
-    "🏅 PODIOS",
-    "t1",
-    1797733382597
-   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -11638,11 +11596,6 @@
     "🛫 NÓMADA",
     "t1",
     1795751107837
-   ],
-   "🥈 SIEMPRE EN LA FINAL": [
-    "🥈 SIEMPRE EN LA FINAL",
-    "t1",
-    1797733382597
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -14164,15 +14117,6 @@
     "🧱 FUNDADOR",
     "t1",
     1792953978519
-   ]
-  }
- },
- "meta": {
-  "temporada": {
-   "🧳 VIAJERO": [
-    "🧳 VIAJERO",
-    "t1",
-    1797728320978
    ]
   }
  },
@@ -20401,25 +20345,6 @@
   }
  },
  "sanito": {
-  "competitivo": {
-   "🐉 MATADRAGONES": [
-    "🐉 MATADRAGONES",
-    "t1",
-    1797733382597
-   ],
-   "🗡️ MATAGIGANTES": [
-    "🗡️ MATAGIGANTES",
-    "t1",
-    1797733382597
-   ]
-  },
-  "pais": {
-   "INTERNACIONAL": [
-    "INTERNACIONAL",
-    "t1",
-    1797733382597
-   ]
-  },
   "servidor": {
    "⚔️ DUELISTA": [
     "⚔️ DUELISTA",
@@ -20463,11 +20388,6 @@
     "t1",
     1796544392223
    ],
-   "⭐ PENTACAMPEÓN": [
-    "⭐ PENTACAMPEÓN",
-    "t1",
-    1797733382597
-   ],
    "🌱 PROMESA": [
     "🌱 PROMESA",
     "t1",
@@ -20484,7 +20404,7 @@
     1796544392223
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x5",
+    "👑 CAMPEÓN x4",
     "t1",
     1796506608954
    ],
@@ -20497,11 +20417,6 @@
     "💯 CENTENARIO",
     "t1",
     1797661257616
-   ],
-   "🔟 DOBLE DÍGITO": [
-    "🔟 DOBLE DÍGITO",
-    "t1",
-    1797733382597
    ],
    "🗺️ CONQUISTADOR": [
     "🗺️ CONQUISTADOR",
@@ -20930,11 +20845,6 @@
     "📆 HABITUÉ",
     "t1",
     1793029252929
-   ],
-   "📖 HISTORIA VIVA": [
-    "📖 HISTORIA VIVA",
-    "t1",
-    1797733382597
    ],
    "🧱 FUNDADOR": [
     "🧱 FUNDADOR",
@@ -22655,11 +22565,6 @@
    ]
   },
   "servidor": {
-   "🏆 CAMPEÓN": [
-    "🏆 CAMPEÓN",
-    "t1",
-    1797733382597
-   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -22667,11 +22572,6 @@
    ]
   },
   "temporada": {
-   "⚡ RELÁMPAGO": [
-    "⚡ RELÁMPAGO",
-    "t1",
-    1797733382597
-   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -22687,11 +22587,6 @@
     "t1",
     1797570553224
    ],
-   "💯 CENTENARIO": [
-    "💯 CENTENARIO",
-    "t1",
-    1797734381952
-   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -22706,11 +22601,6 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1796528201185
-   ],
-   "🗺️ CONQUISTADOR": [
-    "🗺️ CONQUISTADOR",
-    "t1",
-    1797733382597
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
