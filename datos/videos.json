@@ -5,7 +5,6 @@
   "10TMZh1WcLY",
   "2PJj4wKWl8k",
   "BSuwmPz1ugo",
-  "CVa50tzmpfI",
   "GXymA9Pj25A",
   "Heye5aNmWo0",
   "IFGfzFwQXR4",
@@ -29,6 +28,8 @@
   "v5x-SHcQm3I",
   "w4RqP96Z6hg",
   "x5h7UMW5fL4",
+  "zJ2EgCUubM0",
+  "CVa50tzmpfI",
   "7UfimtGYHZc",
   "-19bOPsQS6w",
   "VeDQF_rYTu4",
@@ -2467,6 +2468,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "zJ2EgCUubM0",
+    "RESPONDIÓ AL INSTANTE 😳 | MCO vs Olaf #batallasderap #freestyle"
+   ],
    [
     "aJ27IEe141M",
     "TODOS REACCIONARON 🤯 | JOACO vs Perrin #batallasderap #freestyle"
@@ -4934,7 +4939,7 @@
   ],
   "6VHyv_dt7UY": [
    "2026-12-19T16:43:00Z",
-   569
+   602
   ],
   "6YS76y5UL5g": [
    "2025-11-27T20:18:32Z",
@@ -5134,7 +5139,7 @@
   ],
   "IQizd2tcRUc": [
    "2026-12-19T16:38:40Z",
-   225
+   246
   ],
   "ISCVRl3Px3I": [
    "2025-08-19T23:37:00Z",
@@ -5222,7 +5227,7 @@
   ],
   "OFzI-mNjgsE": [
    "2026-12-19T14:04:45Z",
-   2399
+   2401
   ],
   "OaLecf0BaRU": [
    "2025-11-25T00:42:55Z",
@@ -5330,7 +5335,7 @@
   ],
   "W9ONn6guKMk": [
    "2026-12-19T15:58:41Z",
-   113
+   122
   ],
   "WWjRVL1-Eno": [
    "2025-10-18T19:15:54Z",
@@ -5362,7 +5367,7 @@
   ],
   "Y6MbiVqR_18": [
    "2026-12-19T00:23:44Z",
-   63
+   65
   ],
   "Y7S-YKqzDls": [
    "2026-12-03T09:00:26Z",
@@ -5434,7 +5439,7 @@
   ],
   "aJ27IEe141M": [
    "2026-12-20T00:23:47Z",
-   27
+   28
   ],
   "aJg8zbpgHxc": [
    "2026-11-16T08:38:03Z",
@@ -5470,7 +5475,7 @@
   ],
   "cJ07yUd3kQ0": [
    "2026-12-19T17:39:31Z",
-   90
+   89
   ],
   "cmdUltDn1L8": [
    "2026-12-02T17:58:04Z",
@@ -5562,7 +5567,7 @@
   ],
   "h2XqO9l67fg": [
    "2026-12-19T15:48:36Z",
-   40
+   41
   ],
   "hJCWaddQgw0": [
    "2026-12-06T06:53:51Z",
@@ -5758,7 +5763,7 @@
   ],
   "ub19Xe_Soho": [
    "2026-12-19T17:39:51Z",
-   225
+   284
   ],
   "v5x-SHcQm3I": [
    "2026-12-18T22:23:10Z",
@@ -5807,6 +5812,10 @@
   "ymvQjtU1t3E": [
    "2026-12-05T23:54:05Z",
    13
+  ],
+  "zJ2EgCUubM0": [
+   "2026-12-20T17:24:11Z",
+   0
   ],
   "zjrXqcYY5cg": [
    "2026-12-13T20:23:44Z",
@@ -6293,6 +6302,7 @@
    "Oo6u4f60rfc"
   ],
   "MCO": [
+   "zJ2EgCUubM0",
    "pU6527iVFqU",
    "Naj16Z5qPvU",
    "0lHOIit4l_A",
@@ -6420,6 +6430,7 @@
    "iuAwCwT3XPM"
   ],
   "Olaf": [
+   "zJ2EgCUubM0",
    "nX-hl1H-HPI",
    "BHKKJbVnXyQ",
    "Jr5GYvosSwE",
@@ -6430,8 +6441,7 @@
    "mA8AX_TLBk0",
    "iCwO4xrEFOI",
    "eRXISXsJma4",
-   "UOQDYrewmQk",
-   "wZZ8KB5xbQ4"
+   "UOQDYrewmQk"
   ],
   "Over": [
    "xWNCqUwVyfk"
@@ -11802,6 +11812,14 @@
     "Olaf"
    ]
   ],
+  "zJ2EgCUubM0": [
+   "RESPONDIÓ AL INSTANTE 😳 | MCO vs Olaf #batallasderap #freestyle",
+   "DRA",
+   [
+    "MCO",
+    "Olaf"
+   ]
+  ],
   "zLVwho9il6A": [
    "KALED VS ANDY - CUARTOS DE FINAL - D3ATHROW CHAMPS VOL 26",
    "CH",
@@ -11857,5 +11875,5 @@
    ]
   ]
  },
- "visto": "2026-12-20T17:13:21+00:00"
+ "visto": "2026-12-20T17:27:04+00:00"
 }
