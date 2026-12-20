@@ -10786,6 +10786,13 @@
      0,
      0
     ],
+    "ANTROPOMORFO 🇨🇱": [
+     1,
+     0,
+     16,
+     0,
+     0
+    ],
     "AREZ": [
      1,
      0,
@@ -10850,7 +10857,7 @@
      0
     ],
     "Andres": [
-     0,
+     1,
      0,
      16,
      0,
@@ -10871,7 +10878,7 @@
      0
     ],
     "Ariaxer": [
-     0,
+     1,
      0,
      16,
      0,
@@ -10990,7 +10997,7 @@
      0
     ],
     "Cronox": [
-     2,
+     3,
      0,
      1,
      0,
@@ -11025,7 +11032,7 @@
      0
     ],
     "Deuxs": [
-     1,
+     2,
      0,
      1,
      0,
@@ -11115,6 +11122,13 @@
      0,
      0
     ],
+    "Eremita 🇦🇷": [
+     1,
+     0,
+     16,
+     0,
+     0
+    ],
     "Erian": [
      1,
      0,
@@ -11165,7 +11179,7 @@
      0
     ],
     "Geoka": [
-     1,
+     2,
      0,
      1,
      0,
@@ -11217,6 +11231,13 @@
      1,
      0,
      8,
+     0,
+     0
+    ],
+    "JCREYES 🇻🇪": [
+     1,
+     0,
+     16,
      0,
      0
     ],
@@ -11494,7 +11515,7 @@
      0
     ],
     "Mathhias": [
-     0,
+     1,
      0,
      1,
      0,
@@ -11564,7 +11585,7 @@
      1
     ],
     "Molusco": [
-     1,
+     2,
      0,
      1,
      0,
@@ -11607,6 +11628,13 @@
     ],
     "Nemi": [
      0,
+     0,
+     16,
+     0,
+     0
+    ],
+    "Neo": [
+     1,
      0,
      16,
      0,
@@ -11696,6 +11724,13 @@
      0,
      0
     ],
+    "Pcyka": [
+     1,
+     0,
+     16,
+     0,
+     0
+    ],
     "PichulaMc": [
      1,
      0,
@@ -11752,6 +11787,13 @@
      0,
      0
     ],
+    "SAELMK 🇩🇴": [
+     1,
+     0,
+     16,
+     0,
+     0
+    ],
     "SAIDEM": [
      1,
      0,
@@ -11788,6 +11830,13 @@
      0
     ],
     "Sankabel": [
+     1,
+     0,
+     16,
+     0,
+     0
+    ],
+    "Santi": [
      1,
      0,
      16,
@@ -12033,7 +12082,7 @@
      0
     ],
     "Zignos": [
-     1,
+     2,
      0,
      2,
      0,
@@ -12137,6 +12186,13 @@
      0,
      0
     ],
+    "ojo 🇵🇾": [
+     1,
+     0,
+     16,
+     0,
+     0
+    ],
     "ojos melancólicos 🇨🇱": [
      0,
      0,
@@ -12225,11 +12281,14 @@
    "pts": {
     "1200": 1000,
     "23": 600,
+    "ANTROPOMORFO 🇨🇱": 300,
     "AREZ": 300,
     "AbrahamH": 600,
     "Abyssus": 1000,
     "Agente sombra": 300,
     "Akuseru": 300,
+    "Andres": 300,
+    "Ariaxer": 300,
     "Assuan": 1000,
     "BLITZ": 300,
     "BNA": 900,
@@ -12247,6 +12306,7 @@
     "Dyzz": 300,
     "EIDP": 900,
     "EmiZor": 1000,
+    "Eremita 🇦🇷": 300,
     "Erian": 300,
     "Flash": 1000,
     "Garzxi": 300,
@@ -12254,6 +12314,7 @@
     "Gus": 300,
     "Inhuman": 300,
     "Izaya": 300,
+    "JCREYES 🇻🇪": 300,
     "Julda": 300,
     "Keplatoo🇪🇸": 600,
     "Kyss": 1300,
@@ -12266,7 +12327,7 @@
     "Majiztral": 1600,
     "Makmah": 300,
     "Mark98": 1600,
-    "Mathhias": 1000,
+    "Mathhias": 1300,
     "Mau KC": 600,
     "MauzzitoEmeces": 300,
     "Mc arepa": 600,
@@ -12277,6 +12338,7 @@
     "Molusco": 1300,
     "Mosquitrap 🦟": 1000,
     "NC": 300,
+    "Neo": 300,
     "OG": 300,
     "OKAM": 300,
     "ORIGI 🇦🇷": 300,
@@ -12284,14 +12346,17 @@
     "PRAISERIZA": 1300,
     "Panchok": 1000,
     "Paria": 300,
+    "Pcyka": 300,
     "PichulaMc": 1300,
     "Provenza": 300,
     "Puppy": 1000,
     "Raizer": 600,
     "Revo": 1300,
+    "SAELMK 🇩🇴": 300,
     "SAIDEM": 300,
     "SULTAN": 300,
     "Sankabel": 300,
+    "Santi": 300,
     "Sin Limites": 300,
     "Six": 300,
     "Soulb": 300,
@@ -12313,6 +12378,7 @@
     "doble h": 300,
     "mats": 1000,
     "mityar": 300,
+    "ojo 🇵🇾": 300,
     "pipisitoflow🇻🇪": 300,
     "rodrilp": 600,
     "romeo": 300,
@@ -12551,6 +12617,16 @@
       "CH"
      ]
     },
+    "Deuxs": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "FFA",
+      "URBF"
+     ]
+    },
     "Dios": {
      "d": [
       3,
@@ -12588,6 +12664,15 @@
      "s": [
       "FFA",
       "WOF"
+     ]
+    },
+    "EIDP": {
+     "d": [
+      6
+     ],
+     "s": [
+      "FFA",
+      "DDF"
      ]
     },
     "Efimero": {
@@ -12632,6 +12717,16 @@
      "s": [
       "FFA",
       "CEU"
+     ]
+    },
+    "Gus": {
+     "d": [
+      2,
+      5
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
      ]
     },
     "Inhuman": {
@@ -13252,7 +13347,7 @@
     "Zignos": {
      "d": [
       0,
-      4
+      6
      ],
      "s": [
       "FFA",
@@ -13410,6 +13505,12 @@
      null,
      0
     ],
+    "ANTROPOMORFO 🇨🇱": [
+     "Revo",
+     "escena",
+     null,
+     0
+    ],
     "AREZ": [
      "Revo",
      "escena",
@@ -13561,7 +13662,7 @@
      0
     ],
     "Assuan": [
-     "Magic",
+     "Gus",
      "escena",
      null,
      0
@@ -13607,7 +13708,7 @@
      0
     ],
     "BLITZ": [
-     "Magic",
+     "Deuxs",
      "escena",
      null,
      0
@@ -14107,6 +14208,12 @@
      null,
      0
     ],
+    "Eremita 🇦🇷": [
+     "Revo",
+     "escena",
+     null,
+     0
+    ],
     "Erian": [
      "Makmah",
      "escena",
@@ -14287,7 +14394,7 @@
      0
     ],
     "Gus": [
-     "Ariaxer",
+     "Assuan",
      "escena",
      null,
      0
@@ -14390,6 +14497,12 @@
     ],
     "Izaya": [
      "Agente sombra",
+     "escena",
+     null,
+     0
+    ],
+    "JCREYES 🇻🇪": [
+     "Revo",
      "escena",
      null,
      0
@@ -15157,6 +15270,12 @@
      null,
      0
     ],
+    "Neo": [
+     "EIDP",
+     "escena",
+     null,
+     0
+    ],
     "Nestor": [
      "Simon",
      "escena",
@@ -15271,6 +15390,12 @@
       "21/11",
       "cuartos"
      ],
+     0
+    ],
+    "Pcyka": [
+     "Revo",
+     "escena",
+     null,
      0
     ],
     "Perro": [
@@ -15434,6 +15559,12 @@
      ],
      0
     ],
+    "SAELMK 🇩🇴": [
+     "Revo",
+     "escena",
+     null,
+     0
+    ],
     "SAIDEM": [
      "Thaniel",
      "escena",
@@ -15511,6 +15642,12 @@
     ],
     "Sankabel": [
      "Revo",
+     "escena",
+     null,
+     0
+    ],
+    "Santi": [
+     "Luzzano",
      "escena",
      null,
      0
@@ -16210,6 +16347,12 @@
     ],
     "nebu": [
      "Efimero",
+     "escena",
+     null,
+     0
+    ],
+    "ojo 🇵🇾": [
+     "Revo",
      "escena",
      null,
      0
@@ -18134,7 +18277,9 @@
      ]
     },
     "Ariaxer": {
-     "d": [],
+     "d": [
+      6
+     ],
      "s": [
       "FFA"
      ]
@@ -18289,16 +18434,6 @@
       "DDF"
      ]
     },
-    "Dyzz": {
-     "d": [
-      0,
-      5
-     ],
-     "s": [
-      "FFA",
-      "WOF"
-     ]
-    },
     "EIDP": {
      "d": [
       5,
@@ -18350,7 +18485,7 @@
     "Geoka": {
      "d": [
       0,
-      1
+      6
      ],
      "s": [
       "FFA",
@@ -18727,6 +18862,14 @@
       "CH"
      ]
     },
+    "Pcyka": {
+     "d": [
+      6
+     ],
+     "s": [
+      "FFA"
+     ]
+    },
     "PichulaMc": {
      "d": [
       2,
@@ -19084,6 +19227,12 @@
       "28/11",
       "cuartos"
      ],
+     0
+    ],
+    "ANTROPOMORFO 🇨🇱": [
+     "Sankabel",
+     "escena",
+     null,
      0
     ],
     "AREZ": [
@@ -19479,9 +19628,14 @@
      0
     ],
     "DarnBless": [
-     "Dyzz",
-     "escena",
-     null,
+     "Pcyka",
+     "revancha",
+     [
+      728,
+      "FFA",
+      "29/11",
+      "octavos"
+     ],
      0
     ],
     "Daulinov": [
@@ -19666,6 +19820,12 @@
     ],
     "Enzinho": [
      "Minis",
+     "escena",
+     null,
+     0
+    ],
+    "Eremita 🇦🇷": [
+     "Sankabel",
      "escena",
      null,
      0
@@ -19917,6 +20077,12 @@
     ],
     "Izaya": [
      "Thaniel",
+     "escena",
+     null,
+     0
+    ],
+    "JCREYES 🇻🇪": [
+     "Sankabel",
      "escena",
      null,
      0
@@ -20599,6 +20765,12 @@
      null,
      0
     ],
+    "Neo": [
+     "Ariaxer",
+     "escena",
+     null,
+     0
+    ],
     "Nestor": [
      "tato",
      "escena",
@@ -20873,6 +21045,12 @@
      ],
      0
     ],
+    "SAELMK 🇩🇴": [
+     "Sankabel",
+     "escena",
+     null,
+     0
+    ],
     "SAIDEM": [
      "Thaniel",
      "escena",
@@ -20960,7 +21138,13 @@
      0
     ],
     "Sankabel": [
-     "Ruvick",
+     "Pcyka",
+     "escena",
+     null,
+     0
+    ],
+    "Santi": [
+     "Luzzano",
      "escena",
      null,
      0
@@ -21599,6 +21783,12 @@
     ],
     "nasir catriel🇦🇷": [
      "Tmax Turbo [PN]",
+     "escena",
+     null,
+     0
+    ],
+    "ojo 🇵🇾": [
+     "Sankabel",
      "escena",
      null,
      0
@@ -23519,7 +23709,9 @@
      ]
     },
     "Andres": {
-     "d": [],
+     "d": [
+      6
+     ],
      "s": [
       "FFA"
      ]
@@ -24538,7 +24730,7 @@
      0
     ],
     "BTRX": [
-     "Drexx",
+     "Cronox",
      "escena",
      null,
      0
@@ -27912,7 +28104,9 @@
      ]
     },
     "Andres": {
-     "d": [],
+     "d": [
+      6
+     ],
      "s": [
       "FFA",
       "SGR"
@@ -31448,6 +31642,7 @@
   "ALTER 🇨🇱": 300,
   "ANTONIO🇵🇾": 300,
   "ANTORCHA": 300,
+  "ANTROPOMORFO 🇨🇱": 300,
   "ARDEAN": 300,
   "AREZ": 600,
   "Abraham": 300,
@@ -31463,9 +31658,9 @@
   "Aldre": 3900,
   "Alexi": 300,
   "Anderbarra": 300,
-  "Andres": 5100,
+  "Andres": 5400,
   "Andy": 600,
-  "Ariaxer": 1800,
+  "Ariaxer": 2100,
   "Aritmetico": 300,
   "Artezzy": 600,
   "Asika": 1600,
@@ -31553,6 +31748,7 @@
   "Emilio Alva": 600,
   "Emily Family": 300,
   "Enkil": 300,
+  "Eremita 🇦🇷": 300,
   "Erian": 12800,
   "Erik": 2200,
   "Erizo": 300,
@@ -31609,6 +31805,7 @@
   "Izaya": 300,
   "J.r": 600,
   "J19": 1000,
+  "JCREYES 🇻🇪": 300,
   "JD": 1000,
   "JEIXDER": 1200,
   "JHEYSON": 300,
@@ -31703,7 +31900,7 @@
   "Marley🇦🇷": 300,
   "Marto AR": 3500,
   "Masino": 2800,
-  "Mathhias": 5300,
+  "Mathhias": 5600,
   "Matias": 300,
   "Mato": 300,
   "Mau KC": 900,
@@ -31735,7 +31932,7 @@
   "NYCO": 300,
   "NZ": 1000,
   "Nemi": 600,
-  "Neo": 3800,
+  "Neo": 4100,
   "Nerick": 600,
   "NewCharacter🇦🇷": 300,
   "Nickinicolebana 🇦🇷": 300,
@@ -31760,7 +31957,7 @@
   "PUNISHER": 600,
   "Panchok": 13100,
   "Paria": 3000,
-  "Pcyka": 2200,
+  "Pcyka": 2500,
   "Personality": 300,
   "PichulaMc": 11300,
   "Pipe": 300,
@@ -31794,6 +31991,7 @@
   "Rodas": 1200,
   "Ruvick": 600,
   "Ryuk": 300,
+  "SAELMK 🇩🇴": 300,
   "SAEVA": 300,
   "SAIDEM": 3200,
   "SC": 600,
@@ -31809,7 +32007,7 @@
   "Sami": 300,
   "Sanito": 3200,
   "Sankabel": 900,
-  "Santi": 1300,
+  "Santi": 1600,
   "Santo Trinidad 🇨🇴": 300,
   "Saz": 1600,
   "Scot": 1200,
@@ -31908,6 +32106,7 @@
   "mityar": 300,
   "nebu": 300,
   "nemmii_as": 1200,
+  "ojo 🇵🇾": 300,
   "oriuz": 1200,
   "pelota🇵🇾": 300,
   "pibe": 600,

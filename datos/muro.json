@@ -555,7 +555,7 @@
 ]
 },
 "neo": {
-"rg": "B",
+"rg": "C",
 "c": []
 },
 "prosu": {
@@ -614,6 +614,10 @@
 "rg": "C",
 "c": []
 },
+"monet": {
+"rg": "C",
+"c": []
+},
 "lilnano": {
 "rg": "C",
 "c": [
@@ -621,10 +625,6 @@
 "servidor",
 "temporada"
 ]
-},
-"monet": {
-"rg": "C",
-"c": []
 },
 "polosport": {
 "rg": "C",
@@ -6473,15 +6473,6 @@
 ],
 "rk": "temporada",
 "pos": 10
-},
-{
-"tipo": "rango",
-"t": "2026-12-19T06:20:16Z",
-"quien": [
-"Neo"
-],
-"rg": "B",
-"primero": false
 },
 {
 "tipo": "tarjeta",

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T05:27:00+00:00",
+ "cuando": "2026-12-20T05:56:35+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -427,35 +427,6 @@
    "premios": "aura",
    "staff": {},
    "autor": "𓂀",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
-  },
-  {
-   "nombre": "HEINEKEN FREE",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1583180194443956497",
-   "cuando": "2026-12-17T17:52:52",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "@nachonc_",
-   "orgs": [
-    {
-     "n": "nachonc_",
-     "id": ""
-    }
-   ],
-   "autor_h": "46b9d2f4c4b6ec95",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "bronce",
-   "modalidad": "DUPLAS",
-   "horario": "en 1 hora",
-   "fecha": "5",
-   "premios": "aura",
-   "staff": {},
-   "autor": "nc",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -1100,6 +1071,35 @@
    "premios": "RESPETO",
    "staff": {},
    "autor": "Crakero_1312",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
+  },
+  {
+   "nombre": "Backtime",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1574629037370777691",
+   "cuando": "2026-11-24T03:33:37",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "Julda",
+   "orgs": [
+    {
+     "n": "Julda",
+     "id": ""
+    }
+   ],
+   "autor_h": "cc48e77308129e54",
+   "cupos_texto": "16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "Bronce",
+   "modalidad": "1v1",
+   "horario": "30 Minutos",
+   "fecha": "",
+   "premios": "Aura",
+   "staff": {},
+   "autor": "Julda 💤",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -9892,6 +9892,34 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1400122840606441603",
+   "msg_id": "1584085228912377967",
+   "cuando": "2026-12-20T05:49:09"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "494965289042182164",
+   "msg_id": "1584085166698266656",
+   "cuando": "2026-12-20T05:48:54"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "698611862031433779",
+   "msg_id": "1584085132455841894",
+   "cuando": "2026-12-20T05:48:46"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1508623564285149357",
+   "msg_id": "1584085092496834683",
+   "cuando": "2026-12-20T05:48:36"
+  },
   {
    "servidor": "FDS",
    "canal": "│🔵📋┆inscripciones",
@@ -37863,34 +37891,6 @@
    "discord_id": "1487658663148785734",
    "msg_id": "1569943076007452734",
    "cuando": "2026-11-11T05:13:17"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "938630042764845107",
-   "msg_id": "1569941339867582546",
-   "cuando": "2026-11-11T05:06:23"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1458311513667276830",
-   "msg_id": "1569940735275438123",
-   "cuando": "2026-11-11T05:03:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "852667585593868288",
-   "msg_id": "1569940689243082864",
-   "cuando": "2026-11-11T05:03:48"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1564834243039731832",
-   "msg_id": "1569940404705566849",
-   "cuando": "2026-11-11T05:02:40"
   }
  ]
 }
