@@ -65,6 +65,9 @@ import * as RQ from './regreso_equipo.js';
 import * as PG from './pings.js';
 // 📋 el tablero de la Directiva: tareas de la semana y ranking del staff (15/12/2026). Ver bot/directiva.js
 import * as DIR from './directiva.js';
+// 📸🗳️ las fotos de los raperos para los videos (sólo el dueño) y la votación de las rimas (19/12/2026)
+import * as FV from './fotos_video.js';
+import * as RV from './voto_rimas.js';
 // 🎟️ el sorteo, también desde Discord: el mismo de la página (15/12/2026). Ver bot/sorteos_dc.js
 import * as STD from './sorteos_dc.js';
 // 🚪 el recibidor de DRA (28/11/2026): la ruta del grabador y el botón «Lo recibo yo». Todo vive en bot/recibidor.js
@@ -5906,6 +5909,10 @@ export default {
     // y el aviso al toque del Premium (POST /plazas/aviso, con la sesión) y las fechas nuevas del motor (POST /plazas/nuevas, con la clave)
     // y los envíos de la página (agrega tu plaza, sube tu fecha) con lo que el motor lee y contesta (06/12/2026)
     if (camino === '/plazas' || camino.startsWith('/plazas/')) return PZ.ruta(req, env, sesionDe, esCiclo);
+    // 📸 las fotos para los videos: la sesión del dueño y nadie más. bot/fotos_video.js
+    if (camino === '/fotos-video') return FV.ruta(req, env, sesionDe, DUENO);
+    // 🗳️ votar las rimas de un video: el staff de la página y la Directiva, con su sesión. bot/voto_rimas.js
+    if (camino === '/voto' || camino.startsWith('/voto/')) return RV.ruta(req, env, sesionDe, DUENO);
     // 🔁 los que vuelven (28/11/2026): lo de quien mira y el llamado (con la sesión), y lo del ciclo (con la clave). bot/regreso.js
     if (camino === '/regreso' || camino.startsWith('/regreso/')) return RG.ruta(req, env, ctx, esCiclo, sesionDe);
     // ✅ el panel de verificación de DRA (herramientas/verificar_dc_panel.py): publicarlo y sembrar los AKA, con la clave del ciclo

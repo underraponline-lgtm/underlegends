@@ -62,6 +62,10 @@ import * as RQ from './regreso_equipo.js';
 import * as DCH from './drops_chat.js';
 // 📋 el tablero de la Directiva (15/12/2026). Ver bot/directiva.js
 import * as DIR from './directiva.js';
+// 📸 las fotos de los raperos para los videos, sólo del dueño (19/12/2026). bot/fotos_video.js
+import * as FV from './fotos_video.js';
+// 🗳️ la votación de las rimas de un video: el staff y la Directiva, en ciego (19/12/2026). bot/voto_rimas.js
+import * as RV from './voto_rimas.js';
 // 🔔 quién usó el panel de avisos (15/12/2026). Ver bot/pings.js y bot/avisos_diario.py
 import * as PG from './pings.js';
 // 🎁 el sorteo sorpresa en dinámicas y retos (15/12/2026). Ver bot/sorteos_dc.js
@@ -6384,6 +6388,10 @@ export function leerFiltro(texto) {
   return { v: 'ok', si, quizas };
 }
 
+//: 📸 lo que bot/fotos_video.js usa de acá (no lo importa: sería una vuelta en círculo)
+export const FV_H = { pub: R2_PUB, modelo: OCR_MODELO, cartas: CARTAS_FOTO, claveFoto, tipoImagen, limpiarMetadatos, tieneMetadatos,
+  filtrarImagen: (env, b64, tipo) => filtrarImagen(env, b64, tipo), filtroTexto: FILTRO_TEXTO };
+
 /** Pasa la imagen (`b64`, ya en base64) por la IA y devuelve el veredicto de `leerFiltro()`, con lo que contestó. */
 export async function filtrarImagen(env, b64, tipo) {
   const sal = await env.AI.run(OCR_MODELO, {
@@ -8545,11 +8553,11 @@ export async function rutaAvisos(req, env, ruta) {
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
     if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token))) ||
-        (d.ocultar !== undefined && typeof d.ocultar !== 'boolean')) return json({ error: 'faltan datos' }, 400);
+        (d.ocultar !== undefined && typeof d.ocultar !== 'boolean') || (d.video !== undefined && typeof d.video !== 'boolean')) return json({ error: 'faltan datos' }, 400);
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     return elObjeto(env).fetch('https://avisos/mi-foto', {
-      method: 'POST', body: JSON.stringify({ quien: q.id, ocultar: d.ocultar }),
+      method: 'POST', body: JSON.stringify({ quien: q.id, ocultar: d.ocultar, video: d.video }),
       headers: { 'content-type': 'application/json' },
     });
   }
@@ -12352,6 +12360,9 @@ export class Avisos {
       // 🗺️ las plazas: «¿es Premium?», el aviso al toque (prenderlo con tu punto) y las fechas nuevas del motor. bot/plazas.js
       if (ruta === '/plazas-premium' || ruta === '/plazas-aviso' || ruta === '/plazas-nuevas' || ruta === '/plazas-enviar'
         || ruta === '/plazas-mis-envios' || ruta === '/plazas-envios' || ruta === '/plazas-envios-hecho') return PZ.rutaObjeto(this, req, ruta);
+      // 📸🗳️ las fotos para los videos y la votación de las rimas (19/12/2026): el Worker ya comprobó quién pide
+      if (ruta === '/fotos-video') return FV.rutaObjeto(this, req, FV_H);
+      if (ruta.startsWith('/rv-')) return RV.rutaObjeto(this, req, ruta, DUENO);
       if (ruta.startsWith('/regreso-')) return RG.rutaObjeto(this, req, ruta, { empujar, cuerpoPersonal, MUERTA });
       // ⚙️ los ajustes para el ciclo, y con ellos los servidores que corrieron /setup (`setup_altas`, 19/11/2026): así
       // `bot/tiers.py` los da de alta en la misma lectura, sin otra ruta. ⚠️ `setup_altas` NO es un ajuste de Dlx: no se
@@ -17556,6 +17567,9 @@ export class Avisos {
     try { BZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🎙️ y sus batallas grabadas (28/11/2026): su ID sale del índice y esas batallas se retiran (tienen su voz). bot/grabados.js
     try { await GR.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
+    // 📸🗳️ y la foto que le pusieron para los videos, sus votos de las rimas y las rimas suyas que se votaban (19/12/2026)
+    try { await FV.olvidar(this, String(d.quien), String(d.clave || '') || this.claveDe(String(d.quien)), FV_H); } catch (e) { /* lo que no se borró de R2 queda en `foto_video_resto` */ }
+    try { await RV.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // ✅ y lo de verificarse en Discord (28/11/2026): su AKA tomado, su historia, sus invitaciones y sus saludos
     try { VD.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🔑 Y SU BILLETERA: lo cobrado se borra; lo que puso queda SIN NOMBRE —si
@@ -19051,11 +19065,18 @@ export class Avisos {
         // 📸 al instante (13/11/2026): la lista va a KV ya —el redibujo la lee de ahí— y se piden tus cartas. Las
         // escrituras quedan acotadas por el tope de arriba (10 cambios por persona y día)
         await this.espejarOcultas(true);
+        // 📸 y la que Dlx le puso para los videos se borra: ocultarla vale en todos lados (bot/fotos_video.js)
+        if (d.ocultar) await FV.alOcultar(this, quien, FV_H);
         await this.redibujarFoto(quien);
       }
     }
+    // 📸 «que los videos no usen una foto mía»: la quita y no deja poner otra; con `true`, lo vuelve a permitir
+    if (typeof d.video === 'boolean') {
+      if (!this.cuentaCambio(quien, 'foto_video_mia', 10)) return json({ error: 'espera' }, 429);
+      await FV.permitir(this, quien, d.video, FV_H);
+    }
     const oculta = !!this.sql.exec('SELECT 1 FROM foto_oculta WHERE quien = ?', quien).toArray()[0];
-    return json({ ok: true, oculta });
+    return json({ ok: true, oculta, video: FV.mia(this, quien) });
   }
 
   /** La lista para el ciclo, en KV. ⚠️ Como mucho cada 15 minutos (`ya` falso): si se escribió hace menos, queda
@@ -19748,6 +19769,9 @@ export class Avisos {
     try { BZ.mudar(this, viejo, nuevo); } catch (e) { fallas.push('buzon'); }
     // 🎙️ «tu batalla» grabada sigue a la cuenta (bot/grabados.js)
     try { GR.mudar(this, viejo, nuevo); } catch (e) { fallas.push('grabados'); }
+    // 📸🗳️ y su foto para los videos y sus votos de las rimas
+    try { await FV.mudar(this, viejo, nuevo, FV_H); } catch (e) { fallas.push('foto_video'); }
+    try { RV.mudar(this, viejo, nuevo); } catch (e) { fallas.push('voto_rimas'); }
     try { this.sql.exec('UPDATE inscritos SET autor_id = ? WHERE autor_id = ?', nuevo, viejo); } catch (e) { fallas.push('inscritos'); }
     this.inscMem = null;
     this.sql.exec('DELETE FROM sesiones WHERE quien = ?', viejo);

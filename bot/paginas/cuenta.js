@@ -130,10 +130,11 @@ function pedirMiFoto() {
     pintaPopCuenta();
   }).catch(function () { MIFOTO_PIDE = false; MIFOTO = { error: 'red' }; pintaPopCuenta(); });
 }
-function cuentaMiFoto(ocultar) {
+function cuentaMiFoto(ocultar, video) {
+  // 📸 `video` (19/12/2026): la foto que la Liga le puso para los videos, quitarla (false) o volver a permitirla (true)
   MIFOTO_EST = { va: true };
   pintaPopCuenta();
-  conCuenta('/api/avisos/mi-foto', { ocultar: !!ocultar }, 's').then(function (j) {
+  conCuenta('/api/avisos/mi-foto', video === undefined ? { ocultar: !!ocultar } : { video: !!video }, 's').then(function (j) {
     if (!j) { MIFOTO_EST = {}; pintaPopCuenta(); return; }
     if (j.status === 200) { MIFOTO = j; MIFOTO_EST = { ok: true }; }
     else MIFOTO_EST = { error: errorCuenta(j.error) || 'No pude guardarlo. Prueba de nuevo en un rato.' };

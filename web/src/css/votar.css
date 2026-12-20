@@ -1,0 +1,62 @@
+/* 🗳️ VOTAR LAS RIMAS DE UN VIDEO (19/12/2026, votar.jsx). Una rima por pantalla, pensada para el pulgar: el audio arriba, la
+   letra, las diez notas en dos filas de cinco (52 px cada una) y «No la pondría» aparte. En la compu, tus notas al costado */
+.vt{padding-top:28px;padding-bottom:48px}
+.vt-cab{display:grid;gap:8px;margin-bottom:20px}
+.vt-kick{font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--magenta-tx)}
+.vt-cab h1{font:400 clamp(38px,9vw,68px)/.92 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.vt-cab p:last-child{color:var(--gris);font-size:15px}
+.vt-tuya{margin-bottom:16px;padding:10px 12px;background:var(--caja);font-size:14px;line-height:1.45}
+.vt-g{display:grid;gap:20px;align-items:start}
+.vt-una{display:grid;gap:16px;min-width:0;padding:16px;border:2px solid var(--linea);border-radius:4px;background:var(--fondo);scroll-margin-top:72px}
+.vt-una-c{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.vt h2{font:900 24px/1 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase}
+.vt h2 small{font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--gris);text-transform:none}
+.vt-una-c span{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--gris)}
+.vt-son{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;background:var(--escenario);color:var(--esc-tinta);border-radius:4px}
+.app .vt-play{width:64px;height:64px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--verde);color:#030304;cursor:pointer}
+.app .vt-play:active{transform:scale(.97)}
+.vt-son input{width:100%;min-width:0;height:44px;accent-color:var(--verde);cursor:pointer}
+.vt-t{font:700 15px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--esc-gris);white-space:nowrap}
+.vt-son .vt-mal{grid-column:1/-1;color:#FF5FA2}
+.vt-letra{white-space:pre-line;font:500 17px/1.5 Archivo,sans-serif;max-width:56ch;overflow-wrap:anywhere}
+.vt-notas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.app :is(.vt-notas button,.vt-no){min-height:52px;padding:0 8px;border:2px solid var(--linea);border-radius:4px;background:var(--fondo);color:var(--tinta);font:900 20px/1 Archivo,sans-serif;cursor:pointer;touch-action:manipulation}
+.app .vt-no{font-size:15px;font-weight:800}
+.app .vt-notas button.on{background:var(--verde);border-color:var(--verde);color:#030304}
+.app .vt-no.on{background:var(--inv);border-color:var(--inv);color:var(--inv-tinta)}
+.app :is(.vt-notas button,.vt-no,.vt-lado li button):active{transform:scale(.97)}
+.vt :is(button,input):focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.vt-notas button.on:focus-visible{outline-color:var(--tinta)}
+@media (hover: hover) and (pointer: fine){.app :is(.vt-notas button,.vt-no):not(.on):hover{background:var(--caja)}}
+.vt-mal{color:var(--magenta-tx);font:700 14.5px/1.4 Archivo,sans-serif}
+.vt-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vt-ya{font:700 15px/1.4 Archivo,sans-serif}
+.vt-lado{display:grid;gap:14px}
+.vt-lado h2{font-size:18px}
+.vt-lado ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.app .vt-lado li button{width:100%;min-height:52px;display:grid;place-items:center;align-content:center;gap:3px;padding:4px;border:0;border-radius:4px;background:var(--caja);color:var(--tinta);cursor:pointer}
+.vt-lado li small{font:700 13px/1 "Barlow Condensed",sans-serif;color:var(--gris)}
+.vt-lado li b{font:900 17px/1 Archivo,sans-serif}
+.app .vt-lado li button.falta b{color:var(--gris)}
+.app .vt-lado li button.on{background:var(--inv);color:var(--inv-tinta)}
+.app .vt-lado li button.on :is(small,b){color:inherit}
+.vt-lado p{color:var(--gris);font-size:14px;line-height:1.45}
+.vt-lado .btn{width:100%}
+.vt-aviso{display:grid;gap:14px;justify-items:start;max-width:52ch;padding:24px 0 60px;font-size:16px}
+.vt-aviso h1{font:400 clamp(38px,9vw,60px)/.95 Anton,Impact,sans-serif;text-transform:uppercase}
+.vt-res{display:grid;gap:12px;max-width:760px}
+.vt-res>p{color:var(--gris);font-size:15px;max-width:62ch}
+.vt-res ol{list-style:none;margin:0;padding:0}
+.vt-res li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-top:1.5px solid var(--suave)}
+.vt-res li small{display:block;margin-top:3px;color:var(--gris);font-size:13px;line-height:1.3}
+.vt-pos{font:400 28px/1 Anton,Impact,sans-serif}
+.vt-prom{text-align:right}
+.vt-prom>b{font:900 22px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+@media (min-width: 900px){
+  .vt-g{grid-template-columns:minmax(0,1fr) 300px;gap:32px}
+  .vt-una{padding:24px;gap:20px}
+  .vt-notas{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .vt-letra{font-size:19px}
+  .vt-nav{justify-self:end;min-width:320px}
+  .vt-lado{position:sticky;top:90px}
+}

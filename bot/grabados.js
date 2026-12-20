@@ -589,7 +589,7 @@ export async function linkAdjunto(u, size, secreto, ahora = Date.now()) {
 const SEGURO = { 'x-content-type-options': 'nosniff', 'content-disposition': 'inline', 'cross-origin-resource-policy': 'same-site' };
 
 /** 🔊 Sirve un sello: el pedazo pedido de R2 (Range) o del adjunto de Discord. Nunca decodifica nada. */
-export async function servir(req, env, sello, ahora = Date.now(), pedir = fetch) {
+export async function servir(req, env, sello, ahora = Date.now(), pedir = fetch, claves = CLAVE_R2) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('', { status: 405 });
   const x = await abrir(sello, env.DISCORD_TOKEN, ahora);
   if (!x) return new Response('vencido', { status: 410, headers: { 'cache-control': 'no-store' } });
@@ -606,7 +606,7 @@ export async function servir(req, env, sello, ahora = Date.now(), pedir = fetch)
     return new Response(req.method === 'HEAD' ? null : z.body, { status: z.status === 206 ? 206 : 200, headers: cab });
   }
   const B = bucketDe(env, x.b);
-  if (!B || !CLAVE_R2.test(String(x.k || ''))) return new Response('', { status: 404 });
+  if (!B || !claves.test(String(x.k || ''))) return new Response('', { status: 404 });
   const t = tramo(r, Number(x.s) || 0);
   if (!t) return new Response('', { status: 416, headers: Object.assign(cab, { 'content-range': 'bytes */' + (Number(x.s) || 0) }) });
   const parcial = !!(r && r !== 'mal');

@@ -216,6 +216,8 @@ const Dashboard = lazy(() => import('./dashboard.jsx').then((m) => ({ default: m
 // 🏠 y en el Inicio, sólo para Dlx (el mismo archivo: se baja una vez)
 const PanelDueno = lazy(() => import('./dashboard.jsx').then((m) => ({ default: m.PanelDueno })));
 // 🛠️ la página Mods (20/11/2026): sólo para quien tiene algo para hacer ahí; la puerta de verdad la pone el Worker en cada pedido
+// 🗳️ votar las rimas de un video (19/12/2026): el link que Dlx le pasa al staff y a la Directiva
+const Votar = pag(() => import('./votar.jsx').then((m) => ({ default: m.Votar })));
 const ModsPagina = pag(() => import('./mods_pag.jsx').then((m) => ({ default: m.ModsPagina })));
 
 // 📣 EL AVISO DE LA PÁGINA (el Dashboard de Dlx, 04/10/2026): viaja con `/api/avisos/vivo`, que datos.js ya pide al
@@ -947,7 +949,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
       : crewT ? limpio(crewT.crew)
       : pagina === 'pais' && liga && (liga.d.tabla || []).some((f) => String(f.cc).toLowerCase() === String(partes[1]).toLowerCase())
         ? nombrePais(String(partes[1]).toLowerCase())
-      : pagina === 'cuenta' || pagina === 'ajustes' ? 'Tu cuenta' : pagina === 'dashboard' ? 'Dashboard' : pagina === 'mods' ? 'Mods'
+      : pagina === 'cuenta' || pagina === 'ajustes' ? 'Tu cuenta' : pagina === 'dashboard' ? 'Dashboard' : pagina === 'votar' ? 'Votación' : pagina === 'mods' ? 'Mods'
       // 🔎 el Ranking global, con lo que se escribe en Google («ranking freestyle 2026», autocompletado del 21/11/2026)
       : pagina === 'ranking' && partes[1] === 'global' ? 'Ranking global de freestyle 2026'
       : pagina === 'ranking' || pagina === 'duelos' ? 'Los rankings'
@@ -1127,6 +1129,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
         // verificarse desde la página (01/10/2026), y Mi cuenta entera desde el 02/10 (Dlx: «me gusta cómo lo propusiste»)
         : pagina === 'cuenta' && partes[1] === 'verificar' ? <Aislada reinicio={reinicio} key="Verificar" n="Verificar" pagina><Suspense fallback={<Cargando />}><PaginaVerificar liga={liga} dc={yo.dc} /></Suspense></Aislada>
         : pagina === 'dashboard' ? <Aislada reinicio={reinicio} key="Dashboard" n="Dashboard" pagina><Suspense fallback={<Cargando />}><Dashboard dc={yo.dc} liga={liga} /></Suspense></Aislada>
+        : pagina === 'votar' ? <Aislada reinicio={reinicio} key={'Votar' + (partes[1] || '')} n="Votar" pagina><Suspense fallback={<Cargando />}><Votar dc={yo.dc} v={partes[1] || ''} /></Suspense></Aislada>
         : pagina === 'mods' ? <Aislada reinicio={reinicio} key="Mods" n="Mods" pagina><Suspense fallback={<Cargando />}><ModsPagina dc={yo.dc} liga={liga} /></Suspense></Aislada>
         : pagina === 'cuenta' ? <Aislada reinicio={reinicio} key="Cuenta" n="Cuenta" pagina><Suspense fallback={<Cargando />}><Cuenta liga={liga} dc={yo.dc} parte={partes[1] || null} tema={tema} onTema={elegirTema} temaSv={temaSv} onTemaSv={elegirSv} /></Suspense></Aislada>
         : pagina === 'ajustes' ? <Aislada reinicio={reinicio} key="Ajustes" n="Ajustes" pagina><Suspense fallback={<Cargando />}><Cuenta liga={liga} dc={yo.dc} parte={partes[1] || null} tema={tema} onTema={elegirTema} temaSv={temaSv} onTemaSv={elegirSv} /></Suspense></Aislada> : <div className={'pg-entra pg-ini' + (va ? ' va-' + va : '')} key="inicio">

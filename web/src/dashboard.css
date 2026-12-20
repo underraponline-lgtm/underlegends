@@ -1299,3 +1299,79 @@ button.dz-cu-b:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 .db-am-q .db-am-err{color:var(--rojo,#c0392b);font-weight:700}
 .db-am-e{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .db-am .db-chip.mal{border-color:var(--rojo,#c0392b);color:var(--rojo,#c0392b)}
+
+/* 📸 LAS FOTOS DE LOS RAPEROS (19/12/2026, dash_fotos.jsx): el recorte con la guía de la cara, de quién es y lo que hay */
+.fr-elegir{cursor:pointer;position:relative}
+.fr-elegir input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.fr-elegir:focus-within{outline:2px solid var(--verde);outline-offset:2px}
+:is(.fr-cola,.fr-faltan,.fr-hay,.dv-unas,.dv-l,.dv-van){list-style:none;margin:0;padding:0}
+.fr-cola{display:grid;gap:14px}
+.fr-item{display:grid;gap:14px;padding:14px;border-radius:4px;background:var(--fondo);min-width:0}
+.fr-rec{display:grid;gap:8px;align-content:start;min-width:0}
+.fr-caja{position:relative;width:100%;max-width:340px;aspect-ratio:1;overflow:hidden;background:#18181e;border-radius:4px;touch-action:none;cursor:grab;user-select:none}
+.fr-caja:active{cursor:grabbing}
+.fr-caja:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.fr-caja img{position:absolute;max-width:none;pointer-events:none}
+.fr-caja svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fr-caja ellipse{fill:none;stroke:#fff;stroke-width:.8;stroke-dasharray:2.4 1.8;opacity:.9}
+.fr-zoom{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;max-width:340px;font:700 14px/1 Archivo,sans-serif}
+.fr-zoom input{width:100%;height:40px;accent-color:var(--verde)}
+.fr-ojo{margin:0;color:var(--magenta-tx);font:700 13.5px/1.4 Archivo,sans-serif}
+.fr-der{display:grid;gap:12px;align-content:start;min-width:0}
+.fr-hoy{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.fr-hoy>div{display:grid;gap:6px;min-width:0}
+.fr-hoy b{font:900 19px/1.15 Archivo,sans-serif;overflow-wrap:anywhere}
+.fr-hoy small{color:var(--gris);font-size:13px}
+.fr-hoy .fr-carta{width:112px;height:auto;display:block}
+.fr-hoy-f{display:flex;gap:12px}
+.fr-hoy-f>span{display:grid;gap:4px;justify-items:center}
+.fr-cara,.fr-mini{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;object-fit:cover;background:var(--caja);font:900 20px/1 Archivo,sans-serif}
+.fr-mini{width:34px;height:34px;font-size:14px}
+:is(.fr-cara,.fr-mini) img{width:100%;height:100%;object-fit:cover}
+.fr-der .dz-bus li button{justify-content:flex-start;gap:10px;min-height:48px}
+.fr-btns{display:flex;flex-wrap:wrap;gap:8px}
+.fr-duda{display:grid;gap:10px;justify-items:start;padding:12px;border:2px solid var(--magenta);border-radius:4px;background:var(--fondo)}
+.fr-duda p{margin:0;font-size:14px;line-height:1.45}
+.fr-faltan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 24px}
+.fr-faltan li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-top:1.5px solid var(--suave)}
+.fr-faltan b{display:block;font:800 15.5px/1.2 Archivo,sans-serif;overflow-wrap:anywhere}
+.fr-faltan small,.fr-hay small{color:var(--gris);font-size:13px;line-height:1.35}
+.fr-faltan .sil,.fr-hoy .sil,.fr-der .sil{background:#c9c9c4}
+.fr-hay{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.fr-hay li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:12px;background:var(--fondo);border-radius:4px}
+.fr-hay li>img{width:112px;height:112px;object-fit:cover;border-radius:4px;background:#18181e}
+.fr-hay li>div{display:grid;gap:8px;align-content:start;min-width:0}
+.fr-hay b{font:900 17px/1.15 Archivo,sans-serif;overflow-wrap:anywhere}
+.fr-tar{display:flex;align-items:center;gap:8px;min-height:32px;font-size:13.5px;line-height:1.3;cursor:pointer}
+.fr-tar input,.dv-va input{width:20px;height:20px;flex:none;accent-color:var(--verde)}
+@media (min-width: 760px){.fr-item{grid-template-columns:300px minmax(0,1fr);gap:22px}}
+/* 🗳️ LA VOTACIÓN DE LOS VIDEOS (19/12/2026, dash_voto.jsx) */
+.dv-unas{display:grid;gap:14px}
+.dv-una{display:grid;gap:12px;padding:14px;border-radius:4px;background:var(--fondo);min-width:0}
+.dv-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dv-cab b{font:900 19px/1.15 Archivo,sans-serif}
+.dv-abrir{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:700 14px/1 Archivo,sans-serif}
+.dv-abrir .db-opc button{min-height:40px;border-radius:4px}
+.dv-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.dv-link code{flex:1 1 240px;min-width:0;padding:11px 12px;background:var(--caja);font:500 13.5px/1.3 "Space Mono",monospace;overflow-wrap:anywhere}
+.dv-van{display:grid;gap:6px;max-width:460px}
+.dv-van li{display:grid;grid-template-columns:minmax(0,1fr) 110px 62px;align-items:center;gap:10px;font-size:14px}
+.dv-van i{height:8px;background:var(--suave)}
+.dv-van u{display:block;height:100%;background:var(--verde)}
+.dv-van small{color:var(--gris);font-size:13px;text-align:right}
+.dv-res,.dv-ciego{display:grid;gap:12px;padding-top:12px;border-top:2px solid var(--linea)}
+.dv-l li{display:grid;grid-template-columns:28px 26px minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 0;border-top:1.5px solid var(--suave)}
+.dv-l li:first-child{border-top:0}
+.dv-l li.no :is(.dv-pos,.dv-q,.dv-nota,.dv-chips){opacity:.5}
+.dv-va{display:grid;place-items:center;min-height:44px;cursor:pointer}
+.dv-pos{font:400 24px/1 Anton,Impact,sans-serif}
+.dv-q{display:grid;gap:3px;min-width:0;min-height:44px;align-content:center;padding:0;border:0;background:none;color:var(--tinta);text-align:left;cursor:pointer}
+.dv-q b{font:800 16px/1.2 Archivo,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.dv-q:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.dv-q small,.dv-nota small{color:var(--gris);font-size:12.5px;line-height:1.3}
+.dv-nota{display:grid;justify-items:end;gap:2px}
+.dv-nota b{font:900 22px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.dv-chips{grid-column:3/-1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--gris)}
+.dv-chips .mal{color:var(--magenta-tx);font-weight:700}
+.dv-chips .ojo{color:var(--tinta);font-weight:700}
+.dv-letra{grid-column:3/-1;margin:0;white-space:pre-line;font-size:14.5px;line-height:1.5}

@@ -1091,6 +1091,11 @@ function OcultarFoto({ dc }) {
         <input type="checkbox" checked={!!M.oculta} disabled={!est.MIFOTO || !!M.error || !!e.va}
           onChange={(ev) => { if (W.cuentaMiFoto) W.cuentaMiFoto(ev.target.checked); }} />
         <i aria-hidden="true" /></label>
+      {/* 📸 la foto que la Liga le puso para los videos (19/12/2026, bot/fotos_video.js): sólo si hay una, o si ya la quitó */}
+      {M.video ? <label className="cu-sw"><span><b>Usar una foto mía en los videos</b><small>{M.video.no ? 'La quitaste: los videos no usan ninguna foto que te haya puesto la Liga.'
+        : 'La Liga te puso una foto para los videos de tus batallas. Si la apagas, se borra y no se te pone otra.'}</small></span>
+        <input type="checkbox" checked={!M.video.no} disabled={!!e.va} onChange={(ev) => { if (W.cuentaMiFoto) W.cuentaMiFoto(undefined, ev.target.checked); }} />
+        <i aria-hidden="true" /></label> : null}
     </Caja>
   );
 }

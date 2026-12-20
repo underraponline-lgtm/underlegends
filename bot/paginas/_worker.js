@@ -1195,7 +1195,7 @@ export default {
       const r = await fetch(ORIGEN + '/grabados' + url.search, { method: 'GET', headers: hs });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
-    if (url.pathname.indexOf('/api/grabados/a/') === 0) {
+    if (url.pathname.indexOf('/api/grabados/a/') === 0 || url.pathname.indexOf('/api/voto/a/') === 0) {
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('no', { status: 405 });
       const hs = { 'x-lg-ip': ipDe(req) };
       if (req.headers.get('range')) hs.range = req.headers.get('range');
@@ -1242,6 +1242,29 @@ export default {
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       const r = await fetch(ORIGEN + url.pathname.slice(4), { method: 'POST', body: (await req.text()).slice(0, 800), headers: hs });
       return new Response(r.body, { status: r.status, headers: cab });
+    }
+
+    // 📸 LAS FOTOS PARA LOS VIDEOS (19/12/2026, bot/fotos_video.js): sólo el dueño, y lo comprueba el Worker con la sesión. La
+    // imagen viaja en el cuerpo, ya recortada: el mismo tope que las demás (el Worker la vuelve a medir)
+    if (url.pathname === '/api/fotos-video') {
+      if (req.method !== 'POST') return new Response('no', { status: 405 });
+      const cuerpo = await req.text();
+      if (cuerpo.length > 1000000) return new Response('demasiado grande', { status: 413 });
+      const hs = { 'content-type': 'application/json', accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      const r = await fetch(ORIGEN + '/fotos-video', { method: 'POST', body: cuerpo, headers: hs });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+    // 🗳️ VOTAR LAS RIMAS DE UN VIDEO (19/12/2026, bot/voto_rimas.js): con la sesión, así que NUNCA por el borde. El audio
+    // llega sellado (vence a las 2 h) y se reenvía con su Range, como el de los eventos grabados
+    if (url.pathname === '/api/voto' || /^\/api\/voto\/(votar|enviar|dueno)$/.test(url.pathname)) {
+      const post = url.pathname !== '/api/voto';
+      if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await fetch(ORIGEN + url.pathname.slice(4) + (post ? '' : url.search), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 20000) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
     // 🎯 «BUSCO BATALLA» (29/11/2026, bot/busco.js): lo que ve quien mira, y entrar o salir de la cola. Con la sesión, así que

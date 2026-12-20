@@ -76,6 +76,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'drops_chat.js',
            # 📋 el tablero de la Directiva (15/12/2026)
            'directiva.js',
+           # 📸🗳️ las fotos de los raperos para los videos y la votación de las rimas (19/12/2026)
+           'fotos_video.js', 'voto_rimas.js',
            # 🎟️ el sorteo desde Discord (15/12/2026)
            'sorteos_dc.js',
            # 🎁 `premium_regalos.js` desde el 28/11/2026 (la prueba del Premium y la temporada de los eventos de nuevos): avisos.js

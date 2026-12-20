@@ -13,6 +13,9 @@ import { pedirCrews, useCrews } from './crews.js';
 import { AjEventosEstilo } from './dash_estilos.jsx';
 // 🐣 los eventos de nuevos (28/11/2026): jugarlos da el Pase Premium de la temporada
 import { AjEventosNuevos } from './dash_nuevos.jsx';
+// 📸🗳️ las fotos de los raperos para los videos y la votación de las rimas (19/12/2026): sólo el dueño
+import { FotosRaperos } from './dash_fotos.jsx';
+import { VotacionDueno } from './dash_voto.jsx';
 import { useNumero } from './anima.js';
 import { textoRol } from './roles.js';
 
@@ -4841,14 +4844,18 @@ const AREAS = [
   ['roles', 'Roles', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M3 21v-1a6 6 0 0 1 12 0v1M17 11l2 2 4-4'],
   // ✋ «A MANO» (01/12/2026): dar Puntos, una insignia, cambiar país o nombre, sumar un ganador. Sólo el owner
   ['amano', 'A mano', 'M4 4h16v16H4zM12 8v8M8 12h8'],
+  // 📸🗳️ PARA LOS VIDEOS (19/12/2026): la foto de cada rapero, y que el staff y la Directiva voten las rimas. Sólo el owner
+  ['fotos', 'Fotos', 'M4 7h4l2-3h4l2 3h4v13H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7'],
+  ['votacion', 'Votación', 'M4 12h16v8H4zM8 12V4h8v8M10 8l1.5 1.5L14 7'],
 ];
-// 🗂️ LAS NUEVE ÁREAS EN TRES GRUPOS CON NOMBRE (21/11/2026, la maqueta «Mods y paneles», Dlx: «para los dashboard me
+// 🗂️ LAS ÁREAS EN GRUPOS CON NOMBRE (21/11/2026, la maqueta «Mods y paneles», Dlx: «para los dashboard me
 // gustan los tableros»). En la compu, la barra de la izquierda con el nombre de cada grupo; en el teléfono, un solo botón
 // «<área> ▾» que abre una hoja con los tres grupos (antes eran cuatro áreas y «Más…»). El orden de `AREAS` no cambia:
 // lo siguen usando Ctrl+K y `lg:db-area`
 const GRUPOS_AREA = [
   ['Hoy', ['resumen', 'pendientes', 'salud']],
   ['La Liga', ['servidores', 'control', 'roles', 'amano']],
+  ['Los videos', ['fotos', 'votacion']],
   ['La página', ['web', 'numeros', 'historial']],
 ];
 // 🎨 la tinta que se lee sobre el color de un servidor (sale del payload): negra sobre los claros, blanca sobre el resto
@@ -4890,6 +4897,7 @@ const msDe = (t) => (typeof t === 'number' ? t : Date.parse(t || '') || 0);
 // 🔎 LO QUE ENCUENTRA «BUSCAR» (Ctrl+K): cada ajuste y cada lugar, con el área donde vive y el ancla a la que baja
 const BUSCABLES = [
   ['A mano: dar Puntos, una insignia, cambiar país o nombre, Puntos de Temporada', 'amano', 'am-nuevo'],
+  ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
   ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['ULAYA opina: quién gana cada batalla y cómo aprende', 'web', 'aj-ulaya'], ['El aviso de cada evento', 'web', 'aj-avisos'],
@@ -6836,7 +6844,7 @@ export function Dashboard({ dc, liga }) {
     numeros: ve('ajustes'), salud: ve('ajustes'), historial: ve('ajustes'), roles: ve('roles'),
     control: ve('reportes') || ve('ajustes') || ve('fondos'),
     // ✋ sólo si el objeto lo mandó: lo manda sólo al owner (un Worker de antes no lo trae, y el área no aparece)
-    amano: !!d.a_mano };
+    amano: !!d.a_mano, fotos: !!d.a_mano, votacion: !!d.a_mano };
   const areaV = visibles[area] ? area : 'resumen';
   const subV = verSub[sub] ? sub : (SUBP.find(([k]) => verSub[k] && nSub0(k)) || SUBP.find(([k]) => verSub[k]) || ['quien'])[0];
   // lo que espera algo de ti, por cola
@@ -7109,6 +7117,10 @@ export function Dashboard({ dc, liga }) {
           <DirectoExtra />)}
       </>
     );
+  } else if (areaV === 'fotos') {
+    vista = <FotosRaperos liga={liga} dir={(d.roles || {}).dir || []} lista={(d.decidir || {}).lista || []} sec={sec} />;
+  } else if (areaV === 'votacion') {
+    vista = <VotacionDueno sec={sec} />;
   } else if (areaV === 'roles') {
     vista = (
       <>
