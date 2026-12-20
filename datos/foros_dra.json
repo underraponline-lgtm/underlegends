@@ -492,13 +492,13 @@
    "titulo": "[CYH] Cypherhood"
   },
   "CHZ": {
-   "firma": "20e42ff1817b41bc",
+   "firma": "0506fe6e36bf7bdc",
    "hilo": "1576365835658731723",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/chz-3afb1c564b.png",
    "img_h": "3afb1c564b",
    "mas": [],
    "msg": "1576365835658731723",
-   "t": "2026-12-16T00:36:42Z",
+   "t": "2026-12-20T17:46:41Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-20T16:46:52Z"
+ "t": "2026-12-20T17:46:42Z"
 }
