@@ -1,6 +1,14 @@
-# 🔗 Los links cortos de las redes (Dlx, 20/12/2026): /ig en la bio de Instagram y /yt en el canal de YouTube.
+# 🔗 Los links cortos de las redes (Dlx, 20/12/2026): /ig, /yt, /fb, /tt, /th y /x. `twitter` y no `x`: el canal pide 2 letras (CANAL de avisos.js)
 # 302 y no 301: un 301 queda guardado en el teléfono para siempre y no se podría cambiar
 /ig /links?de=instagram 302
 /yt /links?de=youtube 302
 /ig/ /links?de=instagram 302
 /yt/ /links?de=youtube 302
+/fb /links?de=facebook 302
+/fb/ /links?de=facebook 302
+/tt /links?de=tiktok 302
+/tt/ /links?de=tiktok 302
+/x /links?de=twitter 302
+/x/ /links?de=twitter 302
+/th /links?de=threads 302
+/th/ /links?de=threads 302
