@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-19T23:46:28+00:00",
+ "cuando": "2026-12-20T00:01:41+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -1220,30 +1220,6 @@
    "premios": "BOOSTER",
    "staff": {},
    "autor": "EseÉfe",
-   "staff_cuentas": {},
-   "categoria_id": "863207988251852820"
-  },
-  {
-   "nombre": "SNAKE CHAMPIONS LEAGUE (SCL)",
-   "servidor": "SR",
-   "canal": "[📢]anuncios",
-   "msg_id": "1452373735897043028",
-   "cuando": "2025-12-21T18:54:42",
-   "canal_id": "863208009503997952",
-   "guild_id": "492346406976356374",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "8247cb1fc50596ee",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "<t:1766347200:F>",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "IroníaZka | Los Culeanizadores",
    "staff_cuentas": {},
    "categoria_id": "863207988251852820"
   },
@@ -7246,7 +7222,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "Papacito",
+     "n": "Last",
      "id": "846870712950194196"
     }
    ],
@@ -9655,6 +9631,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SR",
+   "canal": "[📢]anuncios",
+   "tit": "🔓 BATALLA OPENER 🔓",
+   "tx": "⮞ La JORNADA DEL AÑO abre sus puertas con dos nombres que dan mucho de que hablar, siendo ambos de los MCs más destacados en el panorama actual 🌟. ⮞ Por un lado, 🇦🇷 SIX 🇦🇷, que ya sabe lo que es demostrar el rap puro que",
+   "cuando": "2026-12-20T00:00:02",
+   "msg_id": "1583997371677933731",
+   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1583997371677933731"
+  },
+  {
    "servidor": "WOF",
    "canal": "🔔・vs・Anuncios-de-eventos",
    "tit": "FORMATO",
@@ -9914,15 +9899,6 @@
    "cuando": "2026-12-12T00:42:18",
    "msg_id": "1581108903591153735",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1581108903591153735"
-  },
-  {
-   "servidor": "DW",
-   "canal": "「🔔」ANUNCIOS",
-   "tit": "TABLA DE LA JORNADA 4",
-   "tx": "¡NO OLVIDEN SEGUIRNOS EN INSTAGRAM!",
-   "cuando": "2026-12-08T13:56:06",
-   "msg_id": "1579859120553463961",
-   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1579859120553463961"
   }
  ],
  "inscripciones": [
