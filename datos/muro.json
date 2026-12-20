@@ -431,7 +431,7 @@
 "temporada"
 ]
 },
-"sanito": {
+"zafeyn": {
 "rg": "A",
 "c": []
 },
@@ -1417,6 +1417,10 @@
 "c": [
 "servidor"
 ]
+},
+"sanito": {
+"rg": "A",
+"c": []
 },
 "chuwin": {
 "rg": "",
@@ -8933,8 +8937,8 @@
 "guess"
 ],
 [
-"Sanito",
-"sanito"
+"Zafeyn",
+"zafeyn"
 ]
 ]
 }
@@ -9307,7 +9311,8 @@
 "ceim": 0,
 "sosa": 0,
 "globalhustler": 0,
-"saz": 3
+"saz": 3,
+"zafeyn": 2
 },
 "sem": {
 "id": "2026-12-14",

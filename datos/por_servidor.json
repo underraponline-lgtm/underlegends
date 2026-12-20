@@ -17632,33 +17632,6 @@
     "racha": "0/0"
    }
   },
-  "Sanito": {
-   "CH": {
-    "duelos": "",
-    "ev": 4,
-    "oro": 1,
-    "ovr": 47,
-    "pod": 2,
-    "pts": 27562,
-    "racha": "0/2",
-    "tg": {
-     "fin": 2
-    }
-   },
-   "FFA": {
-    "duelos": "8/9",
-    "ev": 6,
-    "oro": 4,
-    "ovr": 51,
-    "pod": 4,
-    "pts": 79688,
-    "racha": "2/2",
-    "tg": {
-     "dv": true,
-     "fin": 4
-    }
-   }
-  },
   "Sankabel": {
    "FDS": {
     "duelos": "",
@@ -20968,6 +20941,32 @@
     "pod": 0,
     "pts": 3000,
     "racha": "0/0"
+   }
+  },
+  "Zafeyn": {
+   "CH": {
+    "duelos": "",
+    "ev": 4,
+    "oro": 1,
+    "ovr": 47,
+    "pod": 2,
+    "pts": 27562,
+    "racha": "0/2",
+    "tg": {
+     "fin": 2
+    }
+   },
+   "FFA": {
+    "duelos": "8/9",
+    "ev": 6,
+    "oro": 4,
+    "ovr": 51,
+    "pod": 4,
+    "pts": 79688,
+    "racha": "2/2",
+    "tg": {
+     "fin": 4
+    }
    }
   },
   "Zafka": {

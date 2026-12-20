@@ -20457,121 +20457,6 @@
    ]
   }
  },
- "sanito": {
-  "competitivo": {
-   "🐉 MATADRAGONES": [
-    "🐉 MATADRAGONES",
-    "t1",
-    1797735147407
-   ],
-   "🗡️ MATAGIGANTES": [
-    "🗡️ MATAGIGANTES",
-    "t1",
-    1797735147407
-   ]
-  },
-  "pais": {
-   "INTERNACIONAL": [
-    "INTERNACIONAL",
-    "t1",
-    1797735147407
-   ]
-  },
-  "servidor": {
-   "⚔️ DUELISTA": [
-    "⚔️ DUELISTA",
-    "t1",
-    1797661257616
-   ],
-   "🏅 PODIOS": [
-    "🏅 PODIOS",
-    "t1",
-    1796544392223
-   ],
-   "🏆 CAMPEÓN": [
-    "🏆 CAMPEÓN",
-    "t1",
-    1796426397861
-   ],
-   "🏟️ FINALISTA DE CASA": [
-    "🏟️ FINALISTA DE CASA",
-    "t1",
-    1797661257616
-   ],
-   "🏰 FORTALEZA": [
-    "🏰 FORTALEZA",
-    "t1",
-    1797661257616
-   ],
-   "📆 HABITUÉ": [
-    "📆 HABITUÉ",
-    "t1",
-    1797661257616
-   ],
-   "🪓 VERDUGO DEL DUEÑO": [
-    "🪓 VERDUGO DEL DUEÑO",
-    "t1",
-    1796545115265
-   ]
-  },
-  "temporada": {
-   "⚡ RELÁMPAGO": [
-    "⚡ RELÁMPAGO",
-    "t1",
-    1796544392223
-   ],
-   "⭐ PENTACAMPEÓN": [
-    "⭐ PENTACAMPEÓN",
-    "t1",
-    1797735147407
-   ],
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1796112310968
-   ],
-   "🎯 CAZARRECOMPENSAS": [
-    "🎯 CAZARRECOMPENSAS",
-    "t1",
-    1796545115265
-   ],
-   "🐺 LOBO SOLITARIO": [
-    "🐺 LOBO SOLITARIO",
-    "t1",
-    1796544392223
-   ],
-   "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x5",
-    "t1",
-    1796506608954
-   ],
-   "💀 REGICIDA": [
-    "💀 REGICIDA",
-    "t1",
-    1796544392223
-   ],
-   "💯 CENTENARIO": [
-    "💯 CENTENARIO",
-    "t1",
-    1797661257616
-   ],
-   "🔟 DOBLE DÍGITO": [
-    "🔟 DOBLE DÍGITO",
-    "t1",
-    1797735147407
-   ],
-   "🗺️ CONQUISTADOR": [
-    "🗺️ CONQUISTADOR",
-    "t1",
-    1796776415032
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1796426397861
-   ]
-  }
- },
  "santi": {
   "servidor": {
    "📆 HABITUÉ": [
@@ -25491,6 +25376,121 @@
     "🥉 AL PODIO",
     "t1",
     1796769444143
+   ]
+  }
+ },
+ "zafeyn": {
+  "competitivo": {
+   "🐉 MATADRAGONES": [
+    "🐉 MATADRAGONES",
+    "t1",
+    1797735147407
+   ],
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1797735147407
+   ]
+  },
+  "pais": {
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1797735147407
+   ]
+  },
+  "servidor": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1797661257616
+   ],
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1796544392223
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796426397861
+   ],
+   "🏟️ FINALISTA DE CASA": [
+    "🏟️ FINALISTA DE CASA",
+    "t1",
+    1797661257616
+   ],
+   "🏰 FORTALEZA": [
+    "🏰 FORTALEZA",
+    "t1",
+    1797661257616
+   ],
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1797661257616
+   ],
+   "🪓 VERDUGO DEL DUEÑO": [
+    "🪓 VERDUGO DEL DUEÑO",
+    "t1",
+    1796545115265
+   ]
+  },
+  "temporada": {
+   "⚡ RELÁMPAGO": [
+    "⚡ RELÁMPAGO",
+    "t1",
+    1796544392223
+   ],
+   "⭐ PENTACAMPEÓN": [
+    "⭐ PENTACAMPEÓN",
+    "t1",
+    1797735147407
+   ],
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1796112310968
+   ],
+   "🎯 CAZARRECOMPENSAS": [
+    "🎯 CAZARRECOMPENSAS",
+    "t1",
+    1796545115265
+   ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1796544392223
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x5",
+    "t1",
+    1796506608954
+   ],
+   "💀 REGICIDA": [
+    "💀 REGICIDA",
+    "t1",
+    1796544392223
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1797661257616
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1797735147407
+   ],
+   "🗺️ CONQUISTADOR": [
+    "🗺️ CONQUISTADOR",
+    "t1",
+    1796776415032
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1796426397861
    ]
   }
  },

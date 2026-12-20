@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T07:55:42+00:00",
+ "cuando": "2026-12-20T16:30:58+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -7260,7 +7260,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VILCA",
+     "n": "VALKI",
      "id": "846870712950194196"
     }
    ],
@@ -8982,31 +8982,6 @@
    "staff": {},
    "autor": "MC Glock",
    "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
-  },
-  {
-   "nombre": "CICLO UFL COMPE DUO",
-   "servidor": "UFLUC",
-   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
-   "msg_id": "1582893022352511206",
-   "cuando": "2026-12-16T22:51:45",
-   "canal_id": "1540168801407078450",
-   "guild_id": "1538596086644736041",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "2c4aecba3c758f1e",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "6:00 PM:  MÉXICO",
-   "fecha": "ESTE SÁBADO                      SÁBADO POR LA NOCHE",
-   "premios": "",
-   "staff": {},
-   "autor": "Matito",
-   "staff_cuentas": {},
-   "de_imagen": true,
    "categoria_id": "1540168156914655325"
   },
   {

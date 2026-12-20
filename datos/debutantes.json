@@ -4580,19 +4580,6 @@
    "vence": "2026-12-04T01:38:43+00:00",
    "vencido": false
   },
-  "Sanito": {
-   "avisado": "2026-11-20",
-   "chat": "2026-11-21",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-20T02:47:21+00:00",
-   "did": "1566423995677679750",
-   "evento": "CHOP COMPE NOCTURNA V.1",
-   "n": 666,
-   "sv": "CH",
-   "vence": "2026-11-27T02:47:21+00:00",
-   "vencido": true
-  },
   "Sankabel": {
    "avisado": "2026-11-24",
    "avisado_cumplido": "2026-12-20",
@@ -5441,6 +5428,17 @@
    "n": 770,
    "sv": "FDS",
    "vence": "2026-12-15T21:30:07+00:00",
+   "vencido": true
+  },
+  "Zafeyn": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-20T02:47:21+00:00",
+   "did": "1566423995677679750",
+   "evento": "CHOP COMPE NOCTURNA V.1",
+   "n": 666,
+   "sv": "CH",
+   "vence": "2026-11-27T02:47:21+00:00",
    "vencido": true
   },
   "Zamo": {
