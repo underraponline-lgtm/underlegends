@@ -6,8 +6,9 @@
 #   · TEMATICO_PUBLICA = si     además, deja publicar. Y aun así se niega sin el OK de Dlx, de 3 a 11 AM ET o sin cuota
 #
 #   · juntar   — baja lo usado, mide la temporada y deja las candidatas en R2
-#   · armar    — CUATRO robots dibujan cada uno su parte a la vez y un quinto la pega, le pone el sonido y la revisa (sin
-#                silencios en los cambios, sin saltos en la barra). Después: python tematico.py bajar <tema> <N>
+#   · armar    — uno elige las imágenes de contexto (una vez), CUATRO dibujan cada uno su parte a la vez y separan la voz del
+#                beat, y el último la pega, le pone el sonido y la revisa (sin silencios en los cambios, sin saltos en la
+#                barra, los pedazos parejos). Después: python tematico.py bajar <tema> <N>
 #   · publicar — sube el que ya se armó
 # ⚠️ Nada va como artefacto: este repo es público y un artefacto lo baja cualquiera con cuenta. El registro dice pasos y
 # cuentas, nada más.
@@ -48,7 +49,37 @@ env:
   TEMATICO_R2: '1'
 
 jobs:
+  imagenes:
+    if: vars.TEMATICO_ENCENDIDO == 'si' && inputs.paso == 'armar'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: underraponline-lgtm/motor
+          ssh-key: ${{ secrets.MOTOR_KEY }}
+          path: m
+      - name: elegir las imágenes de contexto
+        run: |
+          case "$N" in ""|*[!0-9]*) echo "✗ el número tiene que ser 1, 2…"; exit 1;; esac
+          pip install -q numpy pillow requests scipy wordfreq > /dev/null 2>&1
+          export UL_RAIZ="$GITHUB_WORKSPACE" TEMATICO_SAL="$RUNNER_TEMP/tematico"
+          cd m
+          R="$RUNNER_TEMP/registro.txt"
+          falla() { echo "✗ $1: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$R" | tail -1)"; exit 1; }
+          python tematico.py traer "$TEMA" "$N" >> "$R" 2>&1 || falla "no se leyó el estado"
+          # sin IA o sin bancos, el video sale igual: con menos imágenes
+          python tematico.py imagenes "$TEMA" "$N" >> "$R" 2>&1 || echo "  las imágenes quedaron a medias: sigue con las que hay"
+          python tematico.py guardar "$TEMA" "$N" >> "$R" 2>&1 || falla "no se guardó"
+          echo "  $(grep -oE ': [0-9]+ imágenes en' "$R" | grep -oE '[0-9]+' | awk '{s+=$1} END {print s+0}') imágenes nuevas"
+
   dibujar:
+    needs: imagenes
     if: vars.TEMATICO_ENCENDIDO == 'si' && inputs.paso == 'armar'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -70,12 +101,17 @@ jobs:
         run: |
           sudo apt-get update -qq > /dev/null 2>&1
           sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
-          pip install -q numpy pillow requests > /dev/null 2>&1
+          pip install -q -r m/requirements.txt > /dev/null 2>&1 && echo "librerías listas"
           ffmpeg -version > /dev/null && echo "ffmpeg listo"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/torch
+          key: demucs-htdemucs-v1
       - name: las fotos (el espejo de R2)
         run: python bot/fotos.py --espejo > /dev/null 2>&1 && echo "fotos listas" || echo "sin el espejo, van las de Discord"
-      - name: dibujar su parte
+      - name: dibujar su parte, y separar la voz del beat
         env:
+          BT_PY: python
           ROBOT: ${{ matrix.robot }}
         run: |
           case "$N" in ""|*[!0-9]*) echo "✗ el número tiene que ser 1, 2…"; exit 1;; esac
@@ -116,6 +152,7 @@ jobs:
         run: python bot/fotos.py --espejo > /dev/null 2>&1 && echo "fotos listas" || echo "sin el espejo, van las de Discord"
       - name: el paso
         env:
+          BT_PY: python
           YOUTUBE_TOKEN: ${{ inputs.paso == 'publicar' && secrets.YOUTUBE_TOKEN || '' }}
         run: |
           case "$N" in ""|*[!0-9]*) echo "✗ el número tiene que ser 1, 2…"; exit 1;; esac
