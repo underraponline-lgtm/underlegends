@@ -106,8 +106,8 @@ jobs:
           [ -n "$INSTAGRAM_TOKEN" ] || { echo "instagram: sin permiso"; exit 0; }
           export UL_RAIZ="$GITHUB_WORKSPACE"
           cd m && python instagram_calendario.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
-      # 🎵 Y UNO POR DÍA A TIKTOK, POR BUFFER (Dlx, 20/12/2026; m/tiktok.py): de 6 a 10 PM ET, a otra hora cada día. 🔴 Apagado
-      # hasta que Dlx lo prenda (`tiktok` en datos/ig_interruptores.json). Nunca hace fallar el trabajo
+      # 🎵 Y A TIKTOK, POR BUFFER (Dlx, 20/12/2026; m/tiktok.py): 6 por día, a otras horas que YouTube, hasta ponerse al día. Sale
+      # sólo si está prendido (`tiktok` en datos/ig_interruptores.json). Nunca hace fallar el trabajo
       - name: TikTok, si es su turno
         if: success() || failure()
         timeout-minutes: 9
