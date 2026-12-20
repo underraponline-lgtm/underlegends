@@ -3,7 +3,7 @@
  "grilla": [
   ["✅  DECIDIR", "", "", "", "", "", "", ""],
   ["Lo que el sistema no pudo resolver solo. Elige una respuesta en la columna amarilla ✍️ —si es alguien que ya está en la Lista de Raperos, escribe su nombre como figura ahí— y el ciclo la aplica en menos de media hora. La fila se pone verde cuando está contestada. Para aclarar algo, 📝 NOTA: se guarda.", "", "", "", "", "", "", ""],
-  ["147 para decidir   —   🏆 33 eventos   ·   📣 2 📣 Reporte   ·   ⚔️ 15 batallas   ·   👤 46 nombres   ·   🪪 41 de identidad   ·   🏆 10 🏆 Ligas   ·   actualizado 20/12 03:51 PM ET", "", "", "", "", "", "", ""],
+  ["148 para decidir   —   🏆 33 eventos   ·   📣 2 📣 Reporte   ·   ⚔️ 15 batallas   ·   👤 46 nombres   ·   🪪 41 de identidad   ·   🏆 11 🏆 Ligas   ·   actualizado 20/12 04:07 PM ET", "", "", "", "", "", "", ""],
   ["", "", "", "", "", "", "", ""],
   ["#", "Tipo", "Qué hay que decidir", "Pistas", "✍️ RESPUESTA", "📝 NOTA", "Estado", "id"],
   ["▸  FVS UNDER · FVS · 26/09 · #461   ·   ver la llave ↗", "", "", "", "", "", "", ""],
@@ -239,6 +239,7 @@
   ["145", "🏆 Ligas", "¿Terminó FDS México? Lleva 36 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º CrisZJ, 2º Soulb, 3º TøKīØ🦠🧠", "", "", "", "414520a686"],
   ["146", "🏆 Ligas", "¿Terminó FDS Perú? Lleva 35 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º giansito, 2º SOL, 3º Artezzy", "", "", "", "96f3f93b99"],
   ["147", "🏆 Ligas", "¿Terminó FMS Coliseo? Lleva 28 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º Mito, 2º TøKīØ🦠🧠, 3º LAST", "", "", "", "70c0de1acf"],
+  ["148", "🏆 Ligas", "¿Terminó FMH Carimex? Lleva 52 días sin batallas y sin una fecha anunciada. Si terminó, ¿quién la ganó? El campeón entra al Salón de campeones, con su insignia", "1º Campoy, 2º MCO, 3º Guess", "", "", "", "edbae78f34"],
   ["", "", "", "", "", "", "", ""],
   ["✔️  Lo último que se aplicó", "", "", "", "", "", "", ""],
   ["", "👤 Nombre", "Rapder 🇲🇽 + }", "evento #774", "fragmento de equipo: sus integrantes ya están por separado", "", "✔️ aplicado", ""],
