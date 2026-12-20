@@ -19,7 +19,7 @@
 // ⚠️ SI ALGO FALLA, EL CLIP SALE COMO ANTES (cortado de la mezcla de todos) y la entrega dice por qué: nunca un evento sin
 // entrega. Lo decide index.js (`entregarBatallas()`); `CLIP_PISTAS=0` en Railway lo apaga entero.
 import fs from 'node:fs';
-import { medirTramo, mezclarTramo, sonoridadDe, duracion, CUADRO_S, BLOQUE_S } from './mezcla.js';
+import { medirTramo, mezclarTramo, sonoridadDe, duracion, CUADRO_S, BLOQUE_S, FINO_S } from './mezcla.js';
 import { vozEnergia, presentadoresDe, musicaDe, HOST_MIN_S } from './batallas.js';
 
 //: ⚖️ voz sobre beat, en LU: adentro de esta banda el beat no se toca. Valores de arranque (06/12/2026): los ajusta el
@@ -56,6 +56,38 @@ export const PISTA_MIN_S = 0.5;
 export const DURA_TOLERANCIA_S = 0.25;
 //: con menos de esto de turnos encima del beat, se compara en todos los turnos (y si no, en la voz de los MCs)
 const COMPARAR_MIN_S = 10;
+
+// 🚪 LA COMPUERTA DEL MICRÓFONO ABIERTO (19/12/2026; Dlx: «que las voces se detecten muy bien, a pesar de que uno esté en
+// micrófono encendido todo el tiempo»). Desde el 12/12 la voz por energía (`voz_e`) ya dice quién rapea —el rival que
+// «sonaba» en el 80 % o más de los turnos del otro pasó de 27 batallas de 128 a ninguna—, pero su pista seguía entera en la
+// mezcla: respiración, cuarto y teclado debajo de todo el verso del otro. La de quien transmite `ABIERTO_PAQ` o más de la
+// batalla y habla `ABIERTO_VOZ` o menos de eso queda `COMPUERTA_DB` abajo fuera de su voz, con aire antes y después (la
+// primera y la última sílaba de cada frase son bajas). Nunca se calla del todo. `CLIP_COMPUERTA=0` lo apaga
+export const ABIERTO_PAQ = 0.5;
+export const ABIERTO_VOZ = 0.75;
+export const COMPUERTA_DB = -20;
+export const AIRE_ANTES_S = 0.4;
+export const AIRE_DESPUES_S = 0.6;
+// 🕰️ EL DELAY, MEDIDO Y NO SUPUESTO (19/12/2026; Dlx: «poner la voz del MC que tiene delay en su parte correcta»). Cada MC
+// oye el beat tarde y su voz llega tarde, así que en la grabación queda corrida su ida y vuelta. El ritmo NO alcanza para
+// medirla: en 265 MC-batalla (200 palabras o más cada uno) sólo 5 caen en una fase fija del golpe, lo mismo que daría el azar, y
+// la entrada al turno varía ±1 golpe por estilo. Lo que sí la mide es el beat que se cuela por su micrófono (parlante):
+// suena en su pista en el instante en que ÉL lo oye. Su retraso contra la pista del bot es su ida y vuelta exacta, y rapear
+// atrás del tiempo a propósito no la cambia. Se mide sólo donde no habla (`FUGA_MIN_S` o más), tiene que ganarle claro a
+// cualquier otro retraso (`FUGA_CLARO`, si no es el dibujo del beat que se repite), y dar lo mismo en las dos mitades. Se
+// corrige de `ATRASO_MIN_S` a `ATRASO_MAX_S`; si no hay fuga o no es clara, no se toca nada. `CLIP_DELAY=0` lo apaga
+export const FUGA_MIN_S = 20;
+export const FUGA_R = 0.15;
+export const FUGA_CLARO = 1.3;
+export const FUGA_IGUAL_S = 0.02;
+export const ATRASO_MIN_S = 0.08;
+export const ATRASO_MAX_S = 0.5;
+//: hasta dónde se busca un retraso (la ida y vuelta, o el eco del rival por el parlante)
+export const RETRASO_MAX_S = 1;
+//: 🪞 y el eco del RIVAL: si lo que «dice» uno mientras rapea el otro es la voz del otro, retrasada, con esto de parecido
+export const ECO_R = 0.4;
+export const ECO_MIN_S = 4;
+const si = (n) => process.env[n] !== '0';
 
 const r1 = (x) => (x == null || !Number.isFinite(x) ? null : Math.round(x * 10) / 10);
 const largo = (tr) => (tr || []).reduce((s, [a, z]) => s + Math.max(0, z - a), 0);
@@ -129,6 +161,81 @@ export function rangoVoz(rms, voz) {
   return niveles.length >= 5 ? percentil(niveles, 0.9) - percentil(niveles, 0.1) : null;
 }
 
+/** `tr` menos `quitar` (los dos, `[[a, z]]`). */
+function restar(tr, quitar) {
+  let out = unirTr(tr);
+  for (const [x, y] of quitar || []) out = out.flatMap(([a, z]) => (y <= a || x >= z ? [[a, z]] : [[a, x], [y, z]].filter(([p, q]) => q - p > 0.001)));
+  return out;
+}
+const ancho = (tr, antes, despues) => unirTr((tr || []).map(([a, z]) => [a - antes, z + despues]));
+
+/**
+ * 🕰️ ¿Cuánto después suena `fuente` en `pista`? (los `fino` de `medirTramo()`: el nivel cada `FINO_S`). Se comparan los
+ * GOLPES —cuánto sube el nivel— sólo en `tramos`. `{s, r, claro}`: el retraso, el parecido (−1 a 1) y cuántas veces le gana
+ * al mejor retraso lejos de ése; `null` si no hay con qué.
+ */
+export function retraso(fuente, pista, tramos, maxS = RETRASO_MAX_S) {
+  const n = Math.min(fuente ? fuente.length : 0, pista ? pista.length : 0), M = Math.round(maxS / FINO_S);
+  const sube = (f) => { const o = new Float32Array(n); for (let j = 2; j < n; j++) o[j] = Math.min(20, Math.max(0, f[j] - f[j - 2])); return o; };
+  const idx = [];
+  for (const [a, z] of tramos || []) for (let j = Math.max(M, Math.ceil(a / FINO_S)); j < Math.min(n, Math.floor(z / FINO_S)); j++) idx.push(j);
+  if (idx.length < 100) return null;
+  const F = sube(fuente), P = sube(pista);
+  let mp = 0; for (const j of idx) mp += P[j]; mp /= idx.length;
+  let vp = 0; for (const j of idx) vp += (P[j] - mp) ** 2;
+  if (!(vp > 0)) return null;
+  const c = new Float64Array(M + 1);
+  for (let L = 0; L <= M; L++) {
+    let mf = 0, ff = 0, pf = 0;
+    for (const j of idx) { const x = F[j - L]; mf += x; ff += x * x; pf += x * (P[j] - mp); }
+    const vf = ff - mf * mf / idx.length;
+    c[L] = vf > 0 ? pf / Math.sqrt(vf * vp) : 0;
+  }
+  let k = 0; for (let L = 1; L <= M; L++) if (c[L] > c[k]) k = L;
+  let otro = 0.01; for (let L = 0; L <= M; L++) if (Math.abs(L - k) > 4 && c[L] > otro) otro = c[L];
+  return { s: Math.round(k * FINO_S * 1000) / 1000, r: Math.round(c[k] * 1000) / 1000, claro: Math.round(c[k] / otro * 100) / 100 };
+}
+
+/** 🕰️ La ida y vuelta de un MC por el beat que se cuela en su micrófono: `{s, r, claro, medido_s}` o `null` (ver arriba). */
+export function atrasoDe({ beat, mc, paquetes, voz, suena }) {
+  const libre = restar(cruce(unirTr(paquetes), unirTr(suena)), ancho(voz, 0.4, 0.8)).filter(([a, z]) => z - a >= 1);
+  const s = largo(libre);
+  if (s < FUGA_MIN_S) return null;
+  const x = retraso(beat, mc, libre);
+  if (!x || x.r < FUGA_R || x.claro < FUGA_CLARO) return null;
+  const m = []; let va = 0;                              // de a 5 s: un silencio largo también tiene dos mitades
+  for (const [a, z] of libre) for (let x0 = a; x0 < z; x0 += 5) { const y0 = Math.min(z, x0 + 5); m.push([x0, y0, va < s / 2]); va += y0 - x0; }
+  const [p, q] = [true, false].map((l) => retraso(beat, mc, m.filter((t) => t[2] === l)));
+  if (!p || !q || Math.abs(p.s - x.s) > FUGA_IGUAL_S || Math.abs(q.s - x.s) > FUGA_IGUAL_S) return null;
+  return { ...x, medido_s: Math.round(s) };
+}
+
+/** 🪞 La voz de uno (`mia`) sin lo que es el eco de la voz del otro que entra por su parlante. `{voz, eco_s}`. */
+export function sinEco(mia, finoMio, deOtro, finoOtro) {
+  const encima = cruce(mia, deOtro).filter(([a, z]) => z - a >= 0.3);
+  if (largo(encima) < ECO_MIN_S) return { voz: mia, eco_s: 0 };
+  const x = retraso(finoOtro, finoMio, encima);
+  if (!x || x.r < ECO_R || x.claro < FUGA_CLARO || x.s < 0.05) return { voz: mia, eco_s: 0 };
+  // se va el tramo entero que cae casi todo encima del otro; el que sigue solo es suyo
+  const voz = mia.filter(([a, z]) => largo(cruce([[a, z]], ancho(deOtro, 0, x.s))) < 0.8 * (z - a));
+  return { voz, eco_s: Math.round((largo(mia) - largo(voz)) * 10) / 10, eco_ms: Math.round(x.s * 1000) };
+}
+
+/** 🕰️ El guion con la voz y los turnos de quien llegaba tarde, corridos igual que su pista (`Map(id → segundos)`). */
+export function correrGuion(g, corridas) {
+  if (!g || !corridas || !corridas.size) return g;
+  const d1 = (x) => Math.round(x * 10) / 10, mv = (tr, s) => (tr || []).map(([a, z]) => [d1(Math.max(0, a - s)), d1(Math.max(0, z - s))]).filter(([a, z]) => z > a);
+  (g.personas || []).forEach((ps, k) => {
+    const s = Math.min(...ps.map((p) => corridas.get(p.id) || 0));
+    for (const p of ps) if (corridas.has(p.id)) { p.voz = mv(p.voz, corridas.get(p.id)); p.atraso_ms = Math.round(corridas.get(p.id) * 1000); }
+    if (!(s > 0)) return;                               // (en un equipo, el lado se corre sólo si llegan tarde todos)
+    if (g.voz) g.voz[k] = mv(g.voz[k], s);
+    for (const t of g.turnos || []) if (t.lado === k) { t.i = d1(Math.max(0, t.i - s)); t.f = d1(Math.max(0, t.f - s)); }
+  });
+  (g.turnos || []).sort((x, y) => x.i - y.i);
+  return g;
+}
+
 /** 🎵 ¿Esta pista es el beat que alguien pone por su micrófono? `{mediana, rango, huecos, parte}` o `null`. */
 export function esBeatPersona(rms, paquetes, dur) {
   const parte = dur > 0 ? largo(paquetes) / dur : 0;
@@ -199,12 +306,17 @@ export function elegirPistas({ b, habla, musica, ruta, candidatosHost = new Set(
   (b.lados || []).forEach((ids, lado) => {
     for (const id of ids || []) if (id && hay(id) && segEn(habla.get(id), desde, hasta) >= PISTA_MIN_S) mcs.push({ id: String(id), lado });
   });
-  const hosts = presentadoresDe(b, habla, candidatosHost).filter((h) => hay(h.id));
+  const inv = new Set((b.invitados || []).map((x) => String(x.id)));
+  const hosts = presentadoresDe(b, habla, candidatosHost).filter((h) => hay(h.id) && !inv.has(String(h.id)));
   const bots = [...(musica ? musica.keys() : [])].filter((id) => hay(id) && segEn(musica.get(id), desde, hasta) >= 1);
   const deEsta = new Set(mcs.map((m) => m.id));
+  // 🔇 quien rapeó en un hueco sin que se sepa de qué lado es (batallas.js `asignarVacios()`): entra, sólo en sus turnos
+  const invitados = (b.invitados || []).filter((x) => hay(x.id) && !deEsta.has(String(x.id)))
+    .map((x) => ({ id: String(x.id), n: x.n || '', turnos: x.turnos }));
+  for (const x of invitados) deEsta.add(x.id);
   const candidatosBeat = bots.length ? [] : [...habla.keys()].filter((id) => !deEsta.has(String(id)) && hay(id)
     && segEn(habla.get(id), desde, hasta) >= BEAT_PERSONA_PARTE * T);
-  return { mcs, hosts, bots, candidatosBeat };
+  return { mcs, hosts, bots, candidatosBeat, invitados };
 }
 
 /**
@@ -226,7 +338,19 @@ export async function clipDeBatalla({ b, habla, musica, ruta, nombreDe = () => '
     const x = await medida(m.id);
     const e = vozEnergia(x.rms, enClip(habla.get(m.id), desde, hasta));
     energia.set(m.id, e.tramos);
-    mcs.push({ ...m, rms: x.rms, k: x.k, voz: e.tramos });
+    mcs.push({ ...m, rms: x.rms, k: x.k, voz: e.tramos, fino: x.fino, paq: enClip(habla.get(m.id), desde, hasta) });
+  }
+  // 🪞 lo que entra por el parlante de uno mientras rapea el otro no es su voz
+  if (si('CLIP_COMPUERTA')) for (const m of mcs) {
+    for (const o of mcs) if (o !== m && o.lado !== m.lado) {
+      const x = sinEco(m.voz, m.fino, o.voz, o.fino);
+      if (x.eco_s) { m.voz = x.voz; m.eco_s = r1((m.eco_s || 0) + x.eco_s); energia.set(m.id, x.voz); }
+    }
+  }
+  const invitados = [];
+  for (const v of sel.invitados) {
+    const x = await medida(v.id);
+    invitados.push({ ...v, rms: x.rms, k: x.k, voz: v.turnos });
   }
   // 🎤 el presentador entra si de verdad habla: `HOST_MIN_S` de voz por ENERGÍA (un micrófono abierto con ruido, no)
   const sinVoz = [];
@@ -249,9 +373,23 @@ export async function clipDeBatalla({ b, habla, musica, ruta, nombreDe = () => '
     const i = hosts.findIndex((h) => h.id === porMic.id);
     if (i >= 0) hosts.splice(i, 1);
   }
-  const niv = decidirNiveles({ turnos: (b.guion && b.guion.turnos) || [], mcs, hosts, beats });
+  // 🕰️ cuánto tarde llega cada MC, si el beat se le cuela (`atrasoDe()`); y 🚪 la compuerta del micrófono abierto
+  const corridas = new Map(), B = beats.length === 1 && !beats[0].persona ? await medida(beats[0].id) : null;
+  for (const m of mcs) {
+    if (B && B.fino && m.fino && si('CLIP_DELAY')) {
+      m.fuga = atrasoDe({ beat: B.fino, mc: m.fino, paquetes: m.paq, voz: m.voz, suena: beats[0].tramos });
+      if (m.fuga && m.fuga.s >= ATRASO_MIN_S && m.fuga.s <= ATRASO_MAX_S) corridas.set(m.id, m.fuga.s);
+    }
+    if (si('CLIP_COMPUERTA') && largo(m.paq) >= ABIERTO_PAQ * T && largo(m.voz) <= ABIERTO_VOZ * largo(m.paq)) m.abierto = true;
+  }
+  const corre = (tr, s) => (s ? tr.map(([a, z]) => [a - s, z - s]).filter(([, z]) => z > 0).map(([a, z]) => [Math.max(0, r1(a)), r1(z)]) : tr);
+  const niv = decidirNiveles({ turnos: (b.guion && b.guion.turnos) || [], mcs, hosts: [...hosts, ...invitados], beats });
   const entradas = [
-    ...mcs.map((m) => ({ ruta: ruta(m.id), db: niv.voces.get(m.id).db, comp: niv.voces.get(m.id).comp || null })),
+    ...mcs.map((m) => ({ ruta: ruta(m.id), db: niv.voces.get(m.id).db, comp: niv.voces.get(m.id).comp || null,
+      ...(corridas.has(m.id) ? { atraso: corridas.get(m.id) } : {}),
+      ...(m.abierto ? { compuerta: { tramos: corre(ancho(m.voz, AIRE_ANTES_S, AIRE_DESPUES_S), corridas.get(m.id)), piso_db: COMPUERTA_DB } } : {}) })),
+    ...invitados.map((v) => ({ ruta: ruta(v.id), db: niv.voces.get(v.id).db, comp: null,
+      compuerta: { tramos: ancho(v.turnos, 0.3, 0.3), piso_db: -90 } })),
     ...hosts.map((h) => ({ ruta: ruta(h.id), db: niv.voces.get(h.id).db, comp: niv.voces.get(h.id).comp || null })),
     ...beats.map((x) => ({ ruta: ruta(x.id), db: niv.beat_db, musica: true })),
   ];
@@ -260,7 +398,10 @@ export async function clipDeBatalla({ b, habla, musica, ruta, nombreDe = () => '
   if (!(Math.abs(d - T) <= DURA_TOLERANCIA_S)) throw new Error(`el clip salió de ${d.toFixed(2)} s y la batalla dura ${T.toFixed(2)} s`);
   const voz = (id) => { const v = niv.voces.get(id); return { db: v.db, nivel_db: v.nivel_db, ...(v.comp ? { comp: true } : {}) }; };
   const pistas = [
-    ...mcs.map((m) => ({ id: m.id, rol: 'mc', lado: m.lado, n: nombreDe(m.id), ...voz(m.id) })),
+    ...mcs.map((m) => ({ id: m.id, rol: 'mc', lado: m.lado, n: nombreDe(m.id), ...voz(m.id),
+      ...(m.abierto ? { abierto: true } : {}), ...(m.eco_s ? { eco_s: m.eco_s } : {}),
+      ...(m.fuga ? { fuga: m.fuga } : {}), ...(corridas.has(m.id) ? { atraso_ms: Math.round(corridas.get(m.id) * 1000) } : {}) })),
+    ...invitados.map((v) => ({ id: v.id, rol: 'invitado', n: nombreDe(v.id) || v.n, ...voz(v.id), turnos: v.turnos })),
     ...hosts.map((h) => ({ id: h.id, rol: 'host', n: nombreDe(h.id), ...voz(h.id), voz_e: h.voz })),
     ...beats.map((x) => ({ id: x.id, rol: 'beat', n: nombreDe(x.id), db: niv.beat_db, ...(x.persona ? { por_mic: true } : {}) })),
   ];
@@ -270,5 +411,9 @@ export async function clipDeBatalla({ b, habla, musica, ruta, nombreDe = () => '
   const notas = [];
   if (porMic) notas.push(`🎵 beat por el micrófono de ${nombreDe(porMic.id) || 'alguien de la llamada'}`);
   if (!beats.length) notas.push('🎵 sin beat en la ventana');
-  return { pistas, niveles, energia, nota: notas.join(' · '), sinVoz, medidas: med };
+  for (const [id, seg] of corridas) {
+    energia.set(id, corre(energia.get(id), seg));
+    notas.push(`🕰️ la voz de ${nombreDe(id) || 'un MC'} llegaba ${Math.round(seg * 1000)} ms tarde: puesta en su lugar`);
+  }
+  return { corridas, pistas, niveles, energia, nota: notas.join(' · '), sinVoz, medidas: med };
 }

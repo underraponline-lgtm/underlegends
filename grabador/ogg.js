@@ -13,6 +13,22 @@
 // otro) se escriben seguidos aunque lleguen con saltos: un corte de red de 200 ms trae después los paquetes atrasados
 // todos juntos, y si se anclaran a su llegada la pista quedaría corrida para siempre. Cada ráfaga nueva se vuelve a
 // anclar a la hora de llegada, así que el error no se acumula: dura como mucho hasta la próxima pausa.
+//
+// 🕳️ LO QUE SE PIERDE ADENTRO DE UNA RÁFAGA DEJA SU HUECO (19/12/2026; Dlx: «alguien habla encima de otro en sí porque
+// piensa que está bien, pero en realidad no está: tiene como un problema de delay»). Lo de arriba vale para los paquetes
+// que llegan TARDE, no para los que no llegan nunca: escritos seguidos, cada paquete perdido le sacaba 20 ms a la pista y
+// la voz se ADELANTABA al beat y al rival, más y más hasta la próxima pausa. Quien rapea 20 s sin parar, o tiene el
+// micrófono abierto toda la batalla, no tiene pausas. Medido del 13 al 19/12 (la llegada contra la voz por energía de la
+// pista, 128 batallas): 10 de 103 raperos se adelantaban entre un 3 y un 34 % del tiempo que rapeaban, en 19 batallas; a
+// quien pierde un 7 % la voz le terminaba ~1 s antes al cabo de 15 s. Ahora:
+//   · con la marca de tiempo del paquete (`p.rtp`, de recepcion.js) cada uno va en SU lugar: lo que falta se rellena y el
+//     que llega tarde y desordenado ocupa su hueco (o se descarta si ya se escribió a disco)
+//   · y con marca o sin ella, la llegada tiene la última palabra (si la marca salta más de `RTP_MARGEN_MS`, sólo ella): si en los últimos `DERIVA_PAQ` paquetes
+//     NINGUNO llegó a menos de `DERIVA_MS` de donde la pista dice, no es un atraso de la red: falta audio, y se rellena
+//   · ⏩ UN CORTE DE MÁS DE `RAFAGA_MS` NO ES UNA PAUSA si lo que sigue llega todo junto: un wifi trabado 400 ms se escribía
+//     como 400 ms de silencio y la voz quedaba TARDE hasta la próxima pausa. El silencio de una pausa corta se escribe en
+//     su propia página, y si lo que sigue llega `SOBRA_MS` antes de donde la pista va, se le saca lo que sobró
+// `PISTA_HUECOS=0` en Railway vuelve a lo de antes.
 
 import fs from 'node:fs';
 
@@ -22,6 +38,15 @@ export const SILENCIO = Buffer.from([0xfc, 0xff, 0xfe]);
 export const HZ = 48000;
 //: menos que esto entre dos paquetes es la misma ráfaga (ver arriba)
 export const RAFAGA_MS = 300;
+//: 🕳️ ver arriba. Un atraso de la red pasa en un segundo; lo que falta de verdad no vuelve
+export const DERIVA_PAQ = 50;
+export const DERIVA_MS = 60;
+//: la marca del paquete vale mientras su lugar quede a menos de esto de su llegada (una cuenta que salta no corre la pista)
+export const RTP_MARGEN_MS = 1500;
+//: ⏩ hasta este corte puede ser la red trabada; más largo ya es una pausa (y no entra en una página)
+export const TRABADO_MS = 1500;
+export const SOBRA_MS = 60;
+const HUECOS = process.env.PISTA_HUECOS !== '0';
 //: cuántos paquetes entran como mucho en una página (~1 s de audio): cada página es una escritura a disco
 export const POR_PAGINA = 50;
 
@@ -82,7 +107,7 @@ export class PistaOpus {
    * @param {string} ruta  el .ogg que se escribe
    * @param {number} serie el número de serie del flujo (cualquiera, distinto por pista)
    */
-  constructor(ruta, serie = (Math.random() * 0xffffffff) >>> 0) {
+  constructor(ruta, serie = (Math.random() * 0xffffffff) >>> 0, { huecos = HUECOS } = {}) {
     this.ruta = ruta;
     this.serie = serie;
     this.fd = fs.openSync(ruta, 'w');
@@ -92,6 +117,12 @@ export class PistaOpus {
     this.cola = [];
     this.bytes = 0;
     this.paquetes = 0;          // paquetes de voz (sin contar el relleno)
+    this.huecos = huecos;
+    this.perdidos = 0;          // 🕳️ muestras rellenadas adentro de una ráfaga (lo que se perdió en el camino)
+    this.ancla = null;          // { ssrc, ts, m }: la marca de tiempo del paquete que está en la muestra `m`
+    this.relleno = [];          // [{ m, k }] los rellenos que siguen en `cola` (su muestra y su lugar), por si el suyo llega tarde
+    this.pausa = null;          // ⏩ { k, n }: el silencio de la última pausa corta, si sigue en `cola`
+    this.atrasos = [];          // los últimos `DERIVA_PAQ` atrasos (ms de llegada − ms de la pista)
     const cabeza = Buffer.alloc(19);
     cabeza.write('OpusHead', 0, 'latin1');
     cabeza[8] = 1;              // versión
@@ -119,6 +150,8 @@ export class PistaOpus {
     if (!this.cola.length && tipo !== 4) return;
     this._escribir(pagina(this.serie, this.nro++, this.muestras, this.cola, tipo));
     this.cola = [];
+    this.relleno = [];
+    this.pausa = null;
   }
 
   _meter(p) {
@@ -135,11 +168,83 @@ export class PistaOpus {
     for (let i = 0; i < n; i++) this._meter(SILENCIO);
   }
 
-  /** Un paquete de Discord que llegó a los `ms` del arranque. */
+  /** 🕳️ Rellena `falta` muestras perdidas adentro de una ráfaga (de a 20 ms). */
+  _tapar(falta) {
+    for (let n = Math.floor(falta / 960); n > 0; n--) {
+      const m = this.muestras;
+      this._meter(SILENCIO);
+      this.relleno.push({ m, k: this.cola.length - 1 });
+      this.perdidos += 960;
+    }
+  }
+
+  /** 🕳️ Antes de escribir `p` en medio de una ráfaga: ¿falta audio? `false` si `p` ya no va al final (llegó tarde). */
+  _enSuLugar(p, ms) {
+    const r = p.rtp, A = this.ancla;
+    if (r && A && A.ssrc === r.ssrc) {
+      const va = A.m + ((r.ts - A.ts) | 0);                  // la resta con vuelta de 32 bits, con signo
+      if (Math.abs(ms * HZ / 1000 - va) <= RTP_MARGEN_MS * HZ / 1000) {
+        if (va >= this.muestras) { this._tapar(va - this.muestras); this._deriva(ms); return true; }
+        // ya pasó su lugar: si sigue siendo un relleno de la página sin escribir, es suyo; si no, se descarta
+        const x = this.relleno.findIndex((h) => Math.abs(h.m - va) < 480);
+        if (x < 0 || muestrasDe(p) !== 960) return va > this.muestras - 480;
+        const { k } = this.relleno[x];
+        const lazos = this.cola.reduce((n, q) => n + lazosDe(q), 0);
+        if (lazos - 1 + lazosDe(p) <= 255) { this.cola[k] = Buffer.from(p); this.paquetes++; this.perdidos -= 960; }
+        this.relleno.splice(x, 1);
+        return false;
+      }
+      this.ancla = null;                                     // la cuenta saltó: hasta la próxima ráfaga manda la llegada
+    }
+    this._deriva(ms);
+    return true;
+  }
+
+  /** 🕳️ La red de seguridad, con marca o sin ella: lo que ninguno de los últimos `DERIVA_PAQ` paquetes recuperó, falta. */
+  _deriva(ms) {
+    this.atrasos.push(ms - this.muestras * 1000 / HZ);
+    if (this.atrasos.length > DERIVA_PAQ) this.atrasos.shift();
+    if (this.atrasos.length < DERIVA_PAQ) return;
+    const menos = Math.min(...this.atrasos);
+    if (menos < DERIVA_MS) return;
+    const antes = this.muestras;
+    this._tapar(menos * HZ / 1000);
+    if (this.ancla) this.ancla.m += this.muestras - antes;
+    this.atrasos = [];
+  }
+
+  /** ⏩ La pausa que no era: si este paquete llega antes de donde va la pista, le saca a la pausa lo que sobra. */
+  _sobra(ms) {
+    const h = this.pausa, de = this.muestras * 1000 / HZ - ms;
+    if (!h || de < SOBRA_MS) return;
+    const n = Math.min(h.n, Math.floor(de / 20));
+    this.cola.splice(h.k, n);
+    h.n -= n;
+    this.muestras -= n * 960;
+    if (this.ancla) this.ancla.m -= n * 960;
+    for (const x of this.relleno) { x.k -= n; x.m -= n * 960; }
+    if (h.n <= 0) this.pausa = null;
+  }
+
+  /** Un paquete de Discord que llegó a los `ms` del arranque. `p.rtp` (`{ssrc, seq, ts}`), si se sabe, dice su lugar. */
   agregar(p, ms) {
     if (!p || !p.length) return;
-    if (ms - this.ultimo > RAFAGA_MS) this.silencioHasta(ms);
+    const nueva = ms - this.ultimo > RAFAGA_MS;
+    if (nueva) {
+      const corta = this.huecos && ms - this.ultimo <= TRABADO_MS;
+      if (corta) this._volcar();
+      this.silencioHasta(ms);
+      this.pausa = corta && this.cola.length ? { k: 0, n: this.cola.length } : null;
+      this.ancla = null;
+      this.atrasos = [];
+    }
     this.ultimo = ms;
+    if (this.huecos) {
+      if (!nueva) this._sobra(ms);
+      if (!nueva && !this._enSuLugar(p, ms)) return;
+      const r = p.rtp;
+      if (r && (!this.ancla || this.ancla.ssrc !== r.ssrc) && (nueva || this.ancla)) this.ancla = { ssrc: r.ssrc, ts: r.ts, m: this.muestras };
+    }
     this.paquetes++;
     this._meter(Buffer.from(p));
   }

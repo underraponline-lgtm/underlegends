@@ -121,6 +121,8 @@ export async function mezclar(rutas, salida, cada = []) {
 //: los cuadros del RMS y los bloques de la sonoridad (BS.1770 integra bloques de 400 ms que avanzan de a 100)
 export const CUADRO_S = 0.05;
 export const BLOQUE_S = 0.1;
+//: 🕰️ y los cuadros finos (19/12/2026): con 50 ms no se mide un desfase de 80 (clip.js `retraso()`)
+export const FINO_S = 0.01;
 // ⚡ A 16 kHz Y NO A 48 (06/12/2026): un tercio de las muestras en JS. El filtro K se recalcula para esa frecuencia (las
 // fórmulas de libebur128, que dan los coeficientes de la norma a 48 kHz) y, medido contra ebur128 de ffmpeg, la voz da lo
 // mismo (±0,05 LU) y los beats ±0,3 LU: lo que se pierde arriba de 8 kHz casi no suma sonoridad. Para una banda de 3 a 7
@@ -153,11 +155,11 @@ export function medirTramo(ruta, desde, dur) {
       '-ac', '1', '-ar', String(HZ_MEDIR), '-f', 's16le', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
     const reloj = colgado(p, TRAMO_TOPE_S(dur) * 1000, mal);
     const porCuadro = Math.round(HZ_MEDIR * CUADRO_S), porBloque = Math.round(HZ_MEDIR * BLOQUE_S);
-    const rms = [], k = [], zcr = [];
+    const rms = [], k = [], zcr = [], fino = [], porFino = Math.round(HZ_MEDIR * FINO_S);
     const [a0, a1, a2, a3, a4] = K1, [b0, b1, b2, b3, b4] = K2;
     // el estado de los dos filtros (forma directa I) y las sumas, entre un pedazo y el siguiente (`xs`: el signo de la
     // muestra anterior, `cC`: los cruces del cuadro)
-    const e = { x1: 0, x2: 0, y1: 0, y2: 0, w1: 0, w2: 0, z1: 0, z2: 0, sC: 0, nC: 0, sB: 0, nB: 0, xs: 0, cC: 0 };
+    const e = { x1: 0, x2: 0, y1: 0, y2: 0, w1: 0, w2: 0, z1: 0, z2: 0, sC: 0, nC: 0, sB: 0, nB: 0, xs: 0, cC: 0, sF: 0, nF: 0 };
     let resto = null, err = '';
     p.stdout.on('data', (d) => {
       let b = resto ? Buffer.concat([resto, d]) : d;
@@ -166,7 +168,7 @@ export function medirTramo(ruta, desde, dur) {
       if (b.byteOffset & 1) b = Buffer.from(b.subarray(0, n * 2));
       const s16 = new Int16Array(b.buffer, b.byteOffset, n);
       // ⚡ todo en variables locales: leer y escribir las de afuera en cada muestra era 3 veces más lento (medido)
-      let { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB, xs, cC } = e;
+      let { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB, xs, cC, sF, nF } = e;
       for (let i = 0; i < n; i++) {
         const x = s16[i] / 32768;
         const y = a0 * x + a1 * x1 + a2 * x2 - a3 * y1 - a4 * y2;
@@ -175,18 +177,20 @@ export function medirTramo(ruta, desde, dur) {
         w2 = w1; w1 = y; z2 = z1; z1 = z;
         sB += z * z;
         sC += x * x;
+        sF += x * x;
+        if (++nF === porFino) { fino.push(sF > 0 ? Math.max(-90, 10 * Math.log10(sF / nF)) : -90); sF = 0; nF = 0; }
         // el cero exacto (el relleno de silencio) no es un cruce: sin esto el silencio sería «ruido»
         if (x !== 0) { const sg = x > 0 ? 1 : -1; if (xs && sg !== xs) cC++; xs = sg; }
         if (++nC === porCuadro) { rms.push(sC > 0 ? 10 * Math.log10(sC / nC) : -120); zcr.push(cC / nC); sC = 0; nC = 0; cC = 0; }
         if (++nB === porBloque) { k.push(2 * sB / nB); sB = 0; nB = 0; }
       }
-      Object.assign(e, { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB, xs, cC });
+      Object.assign(e, { x1, x2, y1, y2, w1, w2, z1, z2, sC, nC, sB, nB, xs, cC, sF, nF });
     });
     p.stderr.on('data', (d) => { err += d; if (err.length > 4000) err = err.slice(-2000); });
     p.on('error', (e) => { clearTimeout(reloj); mal(e); });
     p.on('close', (c) => {
       clearTimeout(reloj);
-      c === 0 ? ok({ rms: Float32Array.from(rms), k: Float64Array.from(k), zcr: Float32Array.from(zcr) }) : mal(new Error('ffmpeg ' + c + ': ' + err.slice(-300)));
+      c === 0 ? ok({ rms: Float32Array.from(rms), k: Float64Array.from(k), zcr: Float32Array.from(zcr), fino: Float32Array.from(fino) }) : mal(new Error('ffmpeg ' + c + ': ' + err.slice(-300)));
     });
   });
 }
@@ -211,16 +215,29 @@ export function sonoridadDe(k, adentro = () => true) {
 }
 
 /**
- * La mezcla de una batalla: `entradas` = `[{ruta, db, musica, comp}]` (la ganancia de cada pista, si es música, y el
- * compresor `{umbral_db, makeup_db}` o nada), de `desde` a `desde + dur`, a `salida` (Opus estéreo a `KBPS`). Las voces
+ * 🚪 La compuerta de una pista: `tramos` (`[[a, z]]`, segundos del clip) a su volumen y lo demás `piso_db` abajo, con
+ * rampas de `RAMPA_S` (sin clics). Para el micrófono abierto y para quien sólo entra en sus turnos (clip.js).
+ */
+export const RAMPA_S = 0.12;
+export function compuerta(tramos, piso_db = -90) {
+  const n = (x) => x.toFixed(3), piso = piso_db <= -90 ? 0 : 10 ** (piso_db / 20);
+  const abre = (tramos || []).map(([a, z]) => `clip(min((t-${n(a)})/${RAMPA_S}+1,(${n(z)}-t)/${RAMPA_S}+1),0,1)`).join('+') || '0';
+  return `asetnsamples=n=480,volume=volume='${piso.toFixed(5)}+${(1 - piso).toFixed(5)}*min(1,${abre})':eval=frame`;
+}
+
+/**
+ * La mezcla de una batalla: `entradas` = `[{ruta, db, musica, comp, compuerta, atraso}]` (la ganancia de cada pista, si es
+ * música, el compresor `{umbral_db, makeup_db}` o nada, 🚪 `{tramos, piso_db}` o nada, y 🕰️ los segundos que esa voz llega
+ * tarde: se lee desde más adelante, sin tocar velocidad ni tono), de `desde` a `desde + dur`, a `salida` (Opus estéreo a `KBPS`). Las voces
  * se suman primero y llevan UN pasa-altos a 80 Hz (el de `mezclar()`, uno solo y no uno por voz: medido, cada uno
  * cuesta como decodificar otra pista); la música no. Al final el mismo limitador que la grabación entera.
  */
 export async function mezclarTramo(entradas, desde, dur, salida) {
   if (!entradas.length) throw new Error('no hay pistas');
-  const ins = entradas.flatMap((e) => ['-ss', String(Math.max(0, desde)), '-t', String(dur), '-i', e.ruta]);
+  const ins = entradas.flatMap((e) => ['-ss', String(Math.max(0, desde + (e.atraso || 0))), '-t', String(dur), '-i', e.ruta]);
   const cad = (e, i) => {
     const f = [];
+    if (e.compuerta) f.push(compuerta(e.compuerta.tramos, e.compuerta.piso_db));
     if (e.db) f.push(`volume=${e.db.toFixed(1)}dB`);
     if (e.comp) {
       f.push(`acompressor=threshold=${Math.min(1, Math.max(0.001, 10 ** (e.comp.umbral_db / 20))).toFixed(4)}:ratio=3:attack=15`

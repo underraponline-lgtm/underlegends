@@ -959,6 +959,100 @@ export function detectados(b, g, habla, excluir = new Set(), voces = new Map()) 
   return out.sort((x, y) => y.turnos.length - x.turnos.length || y.voz_s - x.voz_s);
 }
 
+// 🔇 EL RAPERO QUE NO SE OÍA (19/12/2026; Dlx: «llegó un rapero que no sé si no se le escuchó nada, porque el beat seguía y
+// el cambio de turno le llegó perfecto al otro rival»). Desde que el clip se mezcla de las pistas de SUS MCs (clip.js, 12/12),
+// quien rapea sin que se sepa su cuenta queda afuera de la mezcla: en su turno se oye el beat solo. En los filtros de
+// FLB del 14/12 «ihan» de la llave era «Iahn 🇲🇽» de la llamada (dos letras cambiadas) y «Number VE» se llama 𝒩ᵤₘ𝒷ₑᵣ: sus
+// turnos salieron mudos en un reel publicado. Del 13 al 19/12, 14 de 128 batallas tenían a alguien así. `detectados()` no
+// alcanzaba: pide tres turnos, sólo lo anota, y no lo mete en el audio. Ahora, quien tiene un TURNO DE VERDAD en un hueco:
+//   · `LIBRE_MIN_S`–`LIBRE_MAX_S` de voz seguida, con el beat sonando, casi sin pisar a los MCs (`LIBRE_PISADO`) y pegado a un
+//     turno de ellos (`LIBRE_PEGADO_S`): el que espera su turno entra ahí. El público y el presentador hablan en cualquier lado
+//   · y no está hablando siempre (`LIBRE_PARTE`): un micrófono abierto «llena» todos los huecos
+// Si la llave tiene un lado que no habló, es ése: por el nombre (`nombreCerca()`) o porque hay un solo lado y una sola persona
+// así. Su cuenta entra en la batalla y sale con su nombre, su turno y su voz. Si no se sabe de qué lado es, va como
+// `invitados` ({id, n, turnos}): clip.js mezcla su voz sólo en esos turnos. `LADOS_LIBRES=0` en Railway lo apaga
+const LADOS_LIBRES = process.env.LADOS_LIBRES !== '0';
+export const LIBRE_MIN_S = 6;
+export const LIBRE_MAX_S = 75;
+export const LIBRE_PISADO = 0.25;
+export const LIBRE_PEGADO_S = 3;
+export const LIBRE_PARTE = 0.6;
+
+/** ¿Dos nombres son el mismo, escrito de otra manera? Lo de `completarIds()`, más dos letras cambiadas de lugar («ihan» e
+ *  «Iahn»), el número del final («tho 2»),
+ *  los números que son letras («Than1el») y uno adentro del otro desde 4 letras («tavo» en «Gustavoquintanaprime»). Sólo se
+ *  usa entre quienes rapearon en el hueco de ESA batalla: ahí adivinar es barato, en toda la llamada no. */
+export function nombreCerca(a, b) {
+  const limpio = (n) => normVoz(n).replace(/(?<=[a-z]{2})\d{1,2}$/, '').replace(/[0134]/g, (c) => ({ 0: 'o', 1: 'i', 3: 'e', 4: 'a' })[c]);
+  const x = limpio(a), y = limpio(b);
+  if (x.length < 2 || y.length < 2) return false;
+  if (x === y || casiIgual(x, y) || parecido(x, y)) return true;
+  if (x.length >= 4 && x.length === y.length && [...x].sort().join('') === [...y].sort().join('')) return true;
+  const [c, l] = x.length <= y.length ? [x, y] : [y, x];
+  return c.length >= 4 && l.includes(c);
+}
+
+/** Los turnos de quien no es de la batalla en los huecos de los que sí: `Map(id → [[a, z]])`, en segundos del clip. */
+export function turnosLibres(b, g, habla, excluir = new Set()) {
+  const mus = unir((g && g.musica) || [], 1.5), dur = b.hasta - b.desde;
+  const abiertos = new Set((g.lados || []).flatMap((l, k) => (l.abierto ? [k] : [])));
+  // (un lado con el micrófono abierto no dice dónde rapea: sus turnos no cuentan ni para pisar ni para pegar)
+  const suyos = unir((g.turnos || []).filter((t) => !abiertos.has(t.lado)).map((t) => [t.i, t.f]), 0.5);
+  const out = new Map();
+  if (!mus.length || !suyos.length) return out;
+  const deEsta = new Set((g.personas || []).flat().map((p) => p.id).filter(Boolean).map(String));
+  for (const [id, tr] of habla) {
+    if (deEsta.has(String(id)) || excluir.has(String(id))) continue;
+    const v = unir(recortar(tr, b.desde, b.hasta), 0.6);
+    if (v.reduce((s, [a, z]) => s + z - a, 0) > LIBRE_PARTE * dur) continue;
+    const ts = v.filter(([a, z]) => z - a >= LIBRE_MIN_S && z - a <= LIBRE_MAX_S && cubre(mus, a, z) >= 0.9 * (z - a)
+      && cubre(suyos, a, z) <= LIBRE_PISADO * (z - a)
+      && suyos.some(([x, y]) => Math.abs(a - y) <= LIBRE_PEGADO_S || Math.abs(x - z) <= LIBRE_PEGADO_S)).map(([a, z]) => [a, z]);
+    if (ts.length) out.set(String(id), ts);
+  }
+  return out;
+}
+
+/**
+ * Le da a cada lado que no habló la persona de la llamada que rapeó en su lugar, y deja en `b.invitados` a los que rapearon
+ * en un hueco sin que se sepa de qué lado son. Cambia `b` (`lados`, `ids`, `personas`, `notas`) y devuelve si cambió algún
+ * lado (el guion hay que rehacerlo). `fijos`: el presentador y el staff, que hablan en los huecos de todas las batallas: sólo
+ * pueden ser un lado si se llaman como él.
+ */
+export function asignarVacios(b, g, habla, fijos = new Set(), voces = new Map()) {
+  const libres = turnosLibres(b, g, habla);
+  if (!libres.size) return false;
+  const nombres = (id) => voces.get(String(id)) || [];
+  const callado = (p, k) => !p.id || !(((g.personas[k] || []).find((q) => q.id === p.id) || {}).voz || []).length;
+  const vacios = [];
+  (b.personas || []).forEach((ps, k) => (ps || []).forEach((p, j) => { if (p && !p.suplente && callado(p, k)) vacios.push({ k, j, p }); }));
+  let cambio = false;
+  const dar = (v, id, porque) => {
+    const n = nombres(id)[0] || 'alguien de la llamada';
+    if (v.p.id) { v.p.id_llave = v.p.id_llave || v.p.id; b.lados[v.k] = (b.lados[v.k] || []).filter((x) => x !== v.p.id); }
+    v.p.id = id;
+    (b.lados[v.k] = b.lados[v.k] || []).push(id);
+    b.ids = b.lados.flat();
+    (b.notas = b.notas || []).push(`${v.p.n || 'el lado ' + (v.k + 1)} es ${n} de la llamada, ${porque}`);
+    libres.delete(id);
+    vacios.splice(vacios.indexOf(v), 1);
+    cambio = true;
+  };
+  for (const v of [...vacios]) {
+    const c = [...libres.keys()].filter((id) => nombres(id).some((n) => nombreCerca(v.p.n, n)));
+    if (c.length === 1 && vacios.filter((w) => nombres(c[0]).some((n) => nombreCerca(w.p.n, n))).length === 1) dar(v, c[0], 'por el nombre y su turno');
+  }
+  const quedan = [...libres.keys()].filter((id) => !fijos.has(id));
+  // (y un lado de una persona: en un equipo, el que no habló puede no haber entrado)
+  if (vacios.length === 1 && quedan.length === 1 && (b.personas[vacios[0].k] || []).length === 1) dar(vacios[0], quedan[0], 'el único que rapeó en su turno');
+  // un solo turno en una batalla donde todos los lados hablaron es casi siempre alguien comentando entre rondas: no entra
+  const inv = [...libres].filter(([id, ts]) => !fijos.has(id) && (ts.length >= 2 || vacios.length));
+  if (inv.length) {
+    b.invitados = inv.map(([id, ts]) => ({ id, n: nombres(id)[0] || '', turnos: ts.map(([a, z]) => [decima(a), decima(z)]) }));
+  } else delete b.invitados;
+  return cambio;
+}
+
 // 🔊 LA VOZ POR ENERGÍA (06/12/2026; Dlx: «que el bot detecte bien quién está rapeando», P1). «Habla» era «llegan
 // paquetes», y un micrófono abierto con ruido o el beat por el parlante manda paquetes igual que alguien rapeando. Al
 // entregar, cada pista de la batalla se decodifica en su ventana (clip.js) y da su RMS cada `ENERGIA_PASO_S`; con eso:
@@ -1048,6 +1142,10 @@ export function armarBatallas({ llaves, habla, musica = null, seg, aSeg = null, 
   const excluir = new Set([...fijos, ...staff]);
   for (const b of bs) {
     try { b.guion = guion(b, habla, musica); } catch (e) { b.guion = null; b.guionError = String(e.message || e).slice(0, 100); }
+    // 🔇 quién rapeó en el lugar de un lado sin cuenta (`asignarVacios()`); si falla, la batalla queda como estaba
+    if (LADOS_LIBRES && b.guion) {
+      try { if (asignarVacios(b, b.guion, habla, excluir, voces)) b.guion = guion(b, habla, musica); } catch (e) { b.guionError = 'lados libres: ' + String(e.message || e).slice(0, 80); }
+    }
     const gl = ganoLados(b, voces);
     if (gl) b.gano_lados = gl;
     const det = b.guion ? detectados(b, b.guion, habla, excluir, voces) : [];
@@ -1068,7 +1166,7 @@ export function filaBatalla(b) {
     nombres: b.nombres, gano: b.gano, ...(b.gano_lados ? { gano_lados: b.gano_lados } : {}),
     desde: decima(b.desde), hasta: decima(b.hasta), ...(b.reloj ? { reloj: b.reloj } : {}),
     guion: b.guion || null, personas: b.personas,
-    ...(b.detectados ? { detectados: b.detectados } : {}),
+    ...(b.detectados ? { detectados: b.detectados } : {}), ...(b.invitados ? { invitados: b.invitados } : {}),
     ...(b.pistas ? { pistas: b.pistas } : {}), ...(b.niveles ? { niveles: b.niveles } : {}),
     ...(b.mezcla ? { mezcla: b.mezcla } : {}), ...(b.mezcla_por ? { mezcla_por: b.mezcla_por } : {}),
     ...(nota ? { nota } : {}), ...(b.anclada ? { anclada: true } : {}),
