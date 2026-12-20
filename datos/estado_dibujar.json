@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-20T17:26:48Z",
+ "cuando": "2026-12-20T17:36:30Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 178.3,
+ "dur_s": 125.7,
  "pasos": [
   {
    "n": "2f",
@@ -27,13 +27,13 @@
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 25.0
+   "s": 22.1
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 150.1
+   "s": 100.6
   }
  ],
  "fallas": [],
@@ -45,25 +45,25 @@
  },
  "cuotas": {
   "kv": {
-   "write": 372,
-   "read": 17782
+   "write": 379,
+   "read": 18700
   },
   "objeto": {
-   "leidas": 2671742,
-   "escritas": 34517,
-   "pedidos": 19043
+   "leidas": 2709767,
+   "escritas": 34709,
+   "pedidos": 19236
   },
   "worker": {
-   "pedidos": 25911,
+   "pedidos": 25696,
    "errores": 0,
-   "sub": 32542,
+   "sub": 32227,
    "cortados": 0,
    "p50_ms": 1.12,
-   "p99_ms": 17.14,
+   "p99_ms": 17.16,
    "cpu": {
-    "total": 58168,
-    "objeto_10": 2241,
-    "worker_10": 1231
+    "total": 57628,
+    "objeto_10": 2237,
+    "worker_10": 1233
    }
   },
   "r2": {
