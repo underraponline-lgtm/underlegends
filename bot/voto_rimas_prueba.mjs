@@ -28,6 +28,18 @@ const S = 'secreto', V = 'minutazos-1', T0 = Date.UTC(2026, 11, 20, 18);
   ok(RV.ranking(cs, vs('poco', [10, 1])).every((x) => x.n === 0 && x.nota === null), 'con dos notas no se sabe cómo puntúa: no cuenta');
   ok(RV.ranking(cs, []).length === 4, 'sin votos no se rompe');
 }
+// ── ✍️ las notas pegadas de un mensaje ──
+{
+  const cs = ['Chico', 'Pancho', 'Six', 'Makmah', 'Six'].map((quien, i) => ({ id: 'c' + (i + 1), quien, num: i + 1 }));
+  const lee = (t, al) => { const r = RV.leerNotas(t, cs, al); return cs.map((c) => (c.id in r.notas ? r.notas[c.id] : '-')).join(' ') + (r.sobra.length ? ' | ' + r.sobra.join(';') : ''); };
+  for (const [t, va, al] of [
+    ['1. 8\n2. 9\n3. 7.5\n4. 10\n5. 6', '8 9 7.5 10 6'], ['1.8\n2.9\n3.7\n4.10\n5.6', '8 9 7 10 6'], ['1) 8/10\n2) 9/10\n3) 7,5/10', '8 9 7.5 - -'],
+    ['Minuto 1: 8\nMinuto 2: 9', '8 9 - - -'], ['#1 = 8\n#5 - 10', '8 - - - 10'], ['1: 8, 2: 9, 3: 7', '8 9 7 - -'], ['1 8\n2 9\n3 10\n4 5\n5 6', '8 9 10 5 6'],
+    ['Chico 9\nPancho: 8,5\nmakmah - 10/10', '9 8.5 - 10 -'], ['1. Chico: 9\n2. Pancho 8', '9 8 - - -'], ['Six 9', '- - - - - | Six 9'], ['4: no la pondría\n1: 3', '3 - - 0 -'],
+    ['8 9 7 10 6', '8 9 7 10 6'], ['8, 9, 7, 10, 6', '8 9 7 10 6'], ['8,9,7,10,6', '8 9 7 10 6'], ['8\n9.5\n7\n10\n6', '8 9.5 7 10 6'], ['8 9 7 10 6', '6 10 7 9 8', true], ['8/10 9/10 7/10', '8 9 7 - -'],
+    ['Bro te mando las notas\n1: 8\nese estuvo durísimo\n2: 9', '8 9 - - - | Bro te mando las notas;ese estuvo durísimo'], ['1: 85\n2: 11', '- - - - - | 1: 85;2: 11'], ['9: 8', '- - - - - | 9: 8'], ['', '- - - - -'],
+  ]) ok(lee(t, al) === va, 'leer «' + t.replace(/\n/g, ' / ') + '»', lee(t, al));
+}
 // ── el documento del motor ──
 const aud = (x) => 'motor/tematico/voto/' + x.repeat(40).slice(0, 40) + '.m4a';
 const cand = (id, quien, ids, l) => ({ id, quien, ids, ev: 'Final de prueba', letra: 'línea de ' + id, dur: 60.4, audio: aud(l), s: 1000, nota: 9.9 });
@@ -130,6 +142,30 @@ const pon = async (o, quien, notas, ahora = T0) => { const x = await RV.ver(o, {
   o.r2.set(await RV.claveIndice(S), JSON.stringify({ v: 1, videos: [{ id: V, nombre: DOC.nombre, n: 3, t: 9 }] }));
   ok((await RV.lista(o, DLX, T0)).votaciones[0].nueva && (await RV.abrir(o, { v: V, dias: 2 }, T0)).error === 'cambiaron' && o.sql.exec('SELECT * FROM rv_voto').toArray().length, 'si cambiaron, avisa antes de borrar votos');
   ok((await RV.abrir(o, { v: V, dias: 2, denuevo: true }, T0)).ok && !o.sql.exec('SELECT * FROM rv_voto').toArray().length && !o.sql.exec('SELECT * FROM rv_listo').toArray().length, 'de nuevo: de cero');
+}
+// ── ✍️ a mano, y los que saben contra los que no ──
+{
+  const o = await objeto();
+  await RV.abrir(o, { v: V, dias: 3 }, T0);
+  await pon(o, BEA, (x) => ({ a: 9, b: 8, c: 3, d: 2 }[x.letra.slice(-3, -2)]));
+  const t = '1: 10\n2: 8\n3: 4\n4: 3\nsaludos';
+  const p = RV.aMano(o, { v: V, nombre: 'Amigo Rapero', texto: t }, T0);
+  ok(p.ok && p.n === 4 && p.filas[0].quien === 'Ana' && p.sobra.join() === 'saludos' && !o.sql.exec("SELECT * FROM rv_voto WHERE quien LIKE 'm:%'").toArray().length, 'primero se ve cómo se leyó, sin guardar', p);
+  ok(RV.aMano(o, { v: V, nombre: 'x', texto: t }, T0).error === 'nombre' && RV.aMano(o, { v: V, nombre: 'Uno', texto: '1: 8', guardar: true }, T0).error === 'pocas', 'sin nombre o con una nota sola, no');
+  RV.aMano(o, { v: V, nombre: 'Amigo Rapero', texto: t, sabe: true, guardar: true }, T0);
+  RV.aMano(o, { v: V, nombre: 'Primo', texto: '1 2\n2 3\n3 9.5\n4 10', sabe: false, guardar: true }, T0);
+  RV.aMano(o, { v: V, nombre: 'Primo', texto: '1 2\n2 3\n3 9\n4 10', sabe: false, guardar: true }, T0);
+  const R = RV.resultado(o, { v: V, ver: true }, DLX, T0), ana = R.filas.find((x) => x.quien === 'Ana'), dan = R.filas.find((x) => x.quien === 'Dante');
+  ok(R.votaron === 3 && R.saben === 2 && R.no_saben === 1 && ana.sab.puesto === 1 && ana.nos.puesto === 4 && dan.nos.puesto === 1 && dan.sab.puesto === 4 && ana.n === 3, 'cuentan en el mismo ranking, y se separa a los que saben', R.filas);
+  const L = (await RV.lista(o, DLX, T0)).votaciones[0].votantes;
+  ok(L.length === 3 && L.filter((x) => x.mano).length === 2 && L.find((x) => x.n === 'Primo').sabe === false && L.every((x) => x.envio !== undefined && x.sabe !== undefined), 'en la lista se ve quién es quién', L);
+  RV.votante(o, { v: V, q: BEA, sabe: false }, T0);
+  ok(RV.resultado(o, { v: V }, DLX, T0).no_saben === 2, 'Dlx dice quién sabe, también de los que votaron en la página');
+  RV.aMano(o, { v: V, nombre: 'Ana', texto: t, guardar: true }, T0);
+  ok(!o.sql.exec("SELECT * FROM rv_voto WHERE quien = 'm:ana' AND c = 'ev1/a@1'").toArray().length && RV.resultado(o, { v: V }, DLX, T0).votaron === 4, 'a mano tampoco se vota a sí mismo');
+  o.nombrePor = (q) => (q === BEA ? 'Primo 🇨🇱' : 'x');
+  ok(RV.aMano(o, { v: V, nombre: 'primo', texto: t, guardar: true }, T0).error === 'ya_voto' && RV.resultado(o, { v: V }, DLX, T0).votaron === 3, 'quien votó en la página y las mandó a mano cuenta una vez');
+  ok(RV.votante(o, { v: V, q: BEA, quitar: true }, T0).error && RV.votante(o, { v: V, q: 'm:amigorapero', quitar: true }, T0).ok && !o.sql.exec("SELECT * FROM rv_gente WHERE quien = 'm:amigorapero'").toArray().length, 'se pueden sacar sólo las cargadas a mano');
 }
 // ── sus datos ──
 {

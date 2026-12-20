@@ -17,6 +17,52 @@ export const linkVoto = (v) => location.origin + (W.urlLG ? W.urlLG('#/votar/' +
 const cuando = (ms) => { const f = new Date(ms); return f.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' }) + ' a las ' + hora(f); };
 const coma = (x) => (x == null ? '' : x.toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 const DIAS = [1, 2, 3, 5, 7];
+const MANO = { nombre: 'Escribe quién las mandó.', pocas: 'Hacen falta al menos tres notas.', ya_voto: 'Esa persona ya votó en la página: valen las de ahí.' };
+
+/** ✍️ Las notas que alguien mandó por mensaje: se pegan, se mira cómo se leyeron y recién ahí se cargan */
+function AMano({ v, alUsar, cerrar }) {
+  const [f, setF] = useState({ nombre: '', sabe: null, texto: '', alreves: false });
+  const [p, setP] = useState(null);
+  const [msg, setMsg] = useState('');
+  const [ocup, setOcup] = useState(false);
+  const pon = (x) => { setF(Object.assign({}, f, x)); setP(null); setMsg(''); };
+  const mandar = async (guardar, y) => {
+    setOcup(true); setMsg('');
+    try {
+      const j = await pedirVoto(Object.assign({ op: 'a_mano', v, guardar }, f, y));
+      if (guardar) { alUsar(j); cerrar('Cargadas las ' + j.guardadas + ' notas de ' + j.nombre + '.'); return; }
+      setP(j);
+    } catch (e) { setMsg(MANO[e.message] || 'No se pudo: ' + e.message + '.'); }
+    setOcup(false);
+  };
+  const falta = f.nombre.trim().length < 2 ? MANO.nombre : f.sabe === null ? 'Di si sabe de rap.' : !f.texto.trim() ? 'Pega sus notas.' : '';
+  return (
+    <div className="dv-mano">
+      <label className="db-campo"><span>Quién las mandó</span>
+        <input type="text" className="db-sel" value={f.nombre} maxLength={40} placeholder="Su nombre" autoComplete="off" onChange={(e) => pon({ nombre: e.target.value })} /></label>
+      <div className="dv-abrir"><span id={'dv-s-' + v}>¿Sabe de rap?</span>
+        <div className="db-opc" role="group" aria-labelledby={'dv-s-' + v}>{[[true, 'Sí, sabe'], [false, 'No sabe']].map(([k, t]) => (
+          <button key={t} type="button" className={f.sabe === k ? 'on' : ''} aria-pressed={f.sabe === k} onClick={() => setF(Object.assign({}, f, { sabe: k }))}>{t}</button>))}</div></div>
+      <label className="db-campo"><span>Sus notas, pegadas como las mandó<small>el número es el que se ve en el video</small></span>
+        <textarea className="db-sel" rows={6} value={f.texto} placeholder={'1. 8\n2. 9\n3. 7,5\n4. no la pondría'} onChange={(e) => pon({ texto: e.target.value })} /></label>
+      {p ? <div className="dv-leido">
+        <p className="db-tx"><b>Así las leí: {p.n} {p.n === 1 ? 'nota' : 'notas'}.</b> Revísalas antes de cargarlas.</p>
+        {p.pelada ? <div className="dv-abrir"><span id={'dv-o-' + v}>Mandó sólo los números. ¿En qué orden?</span>
+          <div className="db-opc" role="group" aria-labelledby={'dv-o-' + v}>{[[false, 'Del 1 para abajo'], [true, 'Como salen en el video, el 1 al final']].map(([k, t]) => (
+            <button key={t} type="button" className={f.alreves === k ? 'on' : ''} aria-pressed={f.alreves === k} disabled={ocup} onClick={() => { setF(Object.assign({}, f, { alreves: k })); mandar(false, { alreves: k }); }}>{t}</button>))}</div></div> : null}
+        <ol>{p.filas.map((x) => <li key={x.num} className={x.nota == null || x.suya ? 'no' : ''}><span>{x.num}</span><span>{x.quien}</span><b>{x.suya ? 'es suya' : x.nota == null ? 'sin nota' : x.nota === 0 ? 'no la pondría' : x.nota.toLocaleString('es')}</b></li>)}</ol>
+        {p.sobra.length ? <p className="fr-ojo">No entendí: {p.sobra.map((x) => '«' + x + '»').join(', ')}</p> : null}
+      </div> : null}
+      {msg ? <p className="fr-ojo" role="alert">{msg}</p> : null}
+      <div className="fr-btns">
+        {p ? <button type="button" className="btn verde chico" disabled={ocup || !!falta || !p.n} onClick={() => mandar(true)}>Cargar las {p.n}</button>
+          : <button type="button" className="btn verde chico" disabled={ocup || !!falta} onClick={() => mandar(false)}>Ver cómo se leen</button>}
+        <button type="button" className="btn borde2 chico" onClick={() => cerrar('')}>Cancelar</button>
+        {falta ? <small className="db-tx">{falta}</small> : null}
+      </div>
+    </div>
+  );
+}
 
 function Abrir({ v, txt, hacer, ocup }) {
   const [dias, setDias] = useState(3);
@@ -36,6 +82,7 @@ function Resultado({ v, alUsar, alVer }) {
   const [msg, setMsg] = useState('');
   const [ocup, setOcup] = useState(false);
   const [abierta, setAbierta] = useState('');
+  const [por, setPor] = useState('');
   const traer = async (ver) => {
     try { const j = await pedirVoto({ op: 'resultado', v, ver }); setR(j); setVa(Object.fromEntries((j.filas || []).map((x) => [x.id, x.va]))); if (ver) alVer(); } catch (e) { setMsg('No pude leerlo: ' + e.message + '.'); }
   };
@@ -48,7 +95,9 @@ function Resultado({ v, alUsar, alVer }) {
           <DosToques className="btn borde2 chico" confirmar="¿Verlo sin votar?" onClick={() => traer(true)}>Ver el resultado igual</DosToques></span></div>
     );
   }
-  const orden = r.filas.filter((x) => va[x.id]).map((x) => x.id);
+  // 🎓 el mismo resultado, ordenado por todos, por los que saben de rap o por los que no
+  const filas = por ? r.filas.slice().sort((a, b) => (a[por] ? a[por].puesto : 999) - (b[por] ? b[por].puesto : 999)) : r.filas;
+  const orden = filas.filter((x) => va[x.id]).map((x) => x.id), dos = r.saben > 0 && r.no_saben > 0;
   const usar = async () => {
     setOcup(true); setMsg('');
     try {
@@ -63,15 +112,21 @@ function Resultado({ v, alUsar, alVer }) {
     <div className="dv-res">
       <p className="db-tx">{r.votaron === 1 ? 'Votó 1 persona' : 'Votaron ' + r.votaron + ' personas'}. La nota está ajustada por votante: cada uno cuenta según cómo puntúa, así el que le pone 10 a todo no pesa más que el exigente.
         Desmarca las que no quieras en el video.</p>
-      <ol className="dv-l">{r.filas.map((x, i) => (
+      {dos ? <div className="dv-abrir"><span id={'dv-g-' + v}>Ordenar por</span>
+        <div className="db-opc" role="group" aria-labelledby={'dv-g-' + v}>{[['', 'Todos (' + r.votaron + ')'], ['sab', 'Los que saben (' + r.saben + ')'], ['nos', 'Los que no saben (' + r.no_saben + ')']].map(([k, t]) => (
+          <button key={t} type="button" className={por === k ? 'on' : ''} aria-pressed={por === k} onClick={() => setPor(k)}>{t}</button>))}</div></div> : null}
+      <ol className="dv-l">{filas.map((x, i) => (
         <li key={x.id} className={va[x.id] ? '' : 'no'}>
           <label className="dv-va"><input type="checkbox" checked={!!va[x.id]} aria-label={'Usar la de ' + x.quien} onChange={(e) => setVa(Object.assign({}, va, { [x.id]: e.target.checked }))} /></label>
           <b className="dv-pos">{i + 1}</b>
           <button type="button" className="dv-q" aria-expanded={abierta === x.id} onClick={() => setAbierta(abierta === x.id ? '' : x.id)}><b>{x.quien}</b><small>{x.ev}</small></button>
-          <span className="dv-nota">{x.nota == null ? <small>sin votos</small> : <><b>{coma(x.nota)}</b><small>{coma(x.cruda)} sin ajustar</small></>}</span>
+          <span className="dv-nota">{por ? (x[por] ? <><b>{coma(x[por].nota)}</b><small>{coma(x.nota)} entre todos</small></> : <small>sin votos</small>)
+            : x.nota == null ? <small>sin votos</small> : <><b>{coma(x.nota)}</b><small>{coma(x.cruda)} sin ajustar</small></>}</span>
           <span className="dv-chips">
             <span>{x.n === 1 ? '1 voto' : x.n + ' votos'}</span>
             {x.no ? <span className="mal">{x.no === 1 ? '1 no la pondría' : x.no + ' no la pondrían'}</span> : null}
+            {dos ? <span>Los que saben: <b>{x.sab ? coma(x.sab.nota) + ' (puesto ' + x.sab.puesto + ')' : 'sin votos'}</b></span> : null}
+            {dos ? <span>Los que no: <b>{x.nos ? coma(x.nos.nota) + ' (puesto ' + x.nos.puesto + ')' : 'sin votos'}</b></span> : null}
             {x.dividida ? <span className="ojo">No se ponen de acuerdo</span> : null}
           </span>
           {abierta === x.id ? <p className="dv-letra">{x.letra}</p> : null}
@@ -87,6 +142,9 @@ function Una({ x, hacer, ocup, alUsar }) {
   const [ver, setVer] = useState(false);
   const [mas, setMas] = useState(false);
   const [copio, setCopio] = useState('');
+  const [mano, setMano] = useState(false);
+  const [dijo, setDijo] = useState('');
+  const [vez, setVez] = useState(0);
   const link = linkVoto(x.v);
   const copiar = async () => {
     try { await navigator.clipboard.writeText(link); setCopio('Copiado: pégalo donde quieras.'); } catch (e) { setCopio('Cópialo a mano: ' + link); }
@@ -101,17 +159,22 @@ function Una({ x, hacer, ocup, alUsar }) {
         {copio ? <small role="status">{copio}</small> : <small className="db-tx">Sólo puede abrirlo el staff de la página y la Directiva. El bot no lo manda a ningún lado: compártelo tú.</small>}
       </>}
       {x.votantes.length ? <ul className="dv-van" aria-label="Quién va por dónde">{x.votantes.map((y, i) => (
-        <li key={i}><span>{y.n}</span><i><u style={{ width: (100 * y.hechas) / Math.max(1, y.de) + '%' }} /></i><small>{y.envio ? 'envió' : y.hechas + ' de ' + y.de}</small></li>
+        <li key={y.q || i}><span>{y.n}</span><i><u style={{ width: (100 * y.hechas) / Math.max(1, y.de) + '%' }} /></i><small>{y.mano ? 'a mano' : y.envio ? 'envió' : y.hechas + ' de ' + y.de}</small>
+          <label className="fr-tar"><input type="checkbox" checked={y.sabe} disabled={ocup} onChange={(e) => hacer({ op: 'votante', v: x.v, q: y.q, sabe: e.target.checked }).then(() => setVez(vez + 1))} />Sabe de rap</label>
+          {y.mano ? <DosToques className="dz-lnk" confirmar="¿Quitar sus notas?" disabled={ocup} onClick={() => hacer({ op: 'votante', v: x.v, q: y.q, quitar: true }).then(() => setVez(vez + 1))}>Quitar</DosToques> : null}</li>
       ))}</ul> : <p className="db-tx">Todavía no votó nadie.</p>}
       <div className="fr-btns">
         {!x.cerrada && !x.listo ? <a className="btn verde chico" href={'#/votar/' + x.v}>Votar yo</a> : null}
         <button type="button" className="btn borde2 chico" aria-expanded={ver} onClick={() => setVer(!ver)}>{ver ? 'Ocultar el resultado' : 'Ver el resultado' + (enviaron ? ' (' + enviaron + ')' : '')}</button>
+        <button type="button" className="btn borde2 chico" aria-expanded={mano} onClick={() => { setMano(!mano); setDijo(''); }}>Cargar notas a mano</button>
         <button type="button" className="btn borde2 chico" aria-expanded={mas} onClick={() => setMas(!mas)}>Cambiar el cierre</button>
         {x.cerrada ? null : <DosToques className="btn borde2 chico" confirmar="¿Cerrar ya?" disabled={ocup} onClick={() => hacer({ op: 'cerrar', v: x.v })}>Cerrar ahora</DosToques>}
       </div>
       {x.nueva ? <p className="fr-ojo">El motor dejó las candidatas de nuevo. Para traerlas, toca «Cambiar el cierre» y guarda.</p> : null}
       {mas ? <Abrir v={x.v} txt="Guardar el cierre" hacer={(c) => { setMas(false); hacer(c); }} ocup={ocup} /> : null}
-      {ver ? <Resultado v={x.v} alUsar={alUsar} alVer={() => pedirVoto({ op: 'lista' }).then(alUsar).catch(() => { /* queda como estaba */ })} /> : null}
+      {dijo ? <p className="db-ok" role="status">{dijo}</p> : null}
+      {mano ? <AMano v={x.v} alUsar={alUsar} cerrar={(t) => { setMano(false); setDijo(t); if (t) setVez(vez + 1); }} /> : null}
+      {ver ? <Resultado key={vez} v={x.v} alUsar={alUsar} alVer={() => pedirVoto({ op: 'lista' }).then(alUsar).catch(() => { /* queda como estaba */ })} /> : null}
     </li>
   );
 }
@@ -128,7 +191,7 @@ export function VotacionDueno({ sec }) {
     try {
       const j = await pedirVoto(c);
       if (j.error === 'cambiaron') setCambio(Object.assign({ votos: j.votos }, c));
-      else { setD(j); setMsg(c.op === 'cerrar' ? 'Cerrada.' : 'Lista: copia el link y compártelo.'); }
+      else { setD(j); if (c.op !== 'votante') setMsg(c.op === 'cerrar' ? 'Cerrada.' : 'Lista: copia el link y compártelo.'); }
     } catch (e) { setMsg('No se pudo: ' + e.message + '.'); }
     setOcup(false);
   };

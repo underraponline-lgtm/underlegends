@@ -14,6 +14,10 @@
 //   · no viaja ni el puesto, ni la nota de la máquina, ni de quién es, ni el id de la rima (lleva el nombre de la batalla)
 //   · los votos de los demás, recién cuando envió los suyos (y ahí ya no los puede cambiar) o cuando cerró
 //   · sin autovoto: la de uno no se le muestra y, si la pidiera a mano, no se guarda
+// ✍️ LAS NOTAS QUE LLEGAN A MANO (19/12/2026): Dlx ya les pidió notas de los 15 primeros minutazos a la Directiva, a un amigo rapero y
+// a alguien que no sabe de rap, por mensaje. Las pega tal cual (`leerNotas()`), dice quién es y si sabe de rap, y cuentan en el
+// mismo ranking. El resultado se ve entero y separado: los que saben y los que no (`rv_gente.sabe`; quien vota en la página es de
+// los que saben, salvo que Dlx diga otra cosa).
 // QUIÉN VOTA (`puede()`): el dueño, el staff de la página (los que tienen un rol del Dashboard y los 🌐 Staff Web) y la Directiva
 // de DRA (su rol en Discord, que pregunta el Worker).
 import * as GR from './grabados.js';
@@ -45,6 +49,8 @@ export function tablas(sql) {
     + "orden TEXT NOT NULL DEFAULT '')");
   // `nota`: de 1 a 10, o 0 = «no la pondría»
   sql.exec('CREATE TABLE IF NOT EXISTS rv_voto (v TEXT NOT NULL, quien TEXT NOT NULL, c TEXT NOT NULL, nota INTEGER NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (v, quien, c))');
+  // ✍️ los de las notas a mano (`quien`: «m:<nombre plegado>», con su `nombre`) y lo que Dlx dijo de cada votante: si sabe de rap
+  sql.exec("CREATE TABLE IF NOT EXISTS rv_gente (v TEXT NOT NULL, quien TEXT NOT NULL, nombre TEXT NOT NULL DEFAULT '', sabe INTEGER NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (v, quien))");
   // quien ya envió (o, en el caso de Dlx, miró el resultado sin votar: `miro`)
   sql.exec('CREATE TABLE IF NOT EXISTS rv_listo (v TEXT NOT NULL, quien TEXT NOT NULL, t INTEGER NOT NULL, miro INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (v, quien))');
 }
@@ -83,17 +89,58 @@ export function ranking(cs, votos) {
   }).sort((a, b) => (b.nota == null ? -1 : b.nota) - (a.nota == null ? -1 : a.nota) || a.no - b.no || (b.cruda || 0) - (a.cruda || 0));
 }
 
+/**
+ * ✍️ Las notas que alguien mandó por mensaje, pegadas tal cual → `{notas: {<id>: nota}, sobra: [renglones que no se entendieron]}`.
+ * Vale «1. 8», «#1: 8/10», «Minuto 1 = 8,5», «1: 8, 2: 9», «Chico 9» (por el nombre, si tiene una sola), «3: no la pondría» y la
+ * lista pelada «8 9 7…», que va en el orden `alreves` (como salen en el video, del último al #1) o del #1 para abajo. `num` es el
+ * número que se ve en el video. Nunca adivina: lo que no se entiende vuelve en `sobra`. Pura.
+ */
+export function leerNotas(texto, cs, alreves = false) {
+  const porNum = new Map(cs.map((c) => [c.num, c])), notas = {}, sobra = [];
+  const NO = /\bno\s+(?:la|lo)\s+pon(?:dria|dría|go)\b|\bno\s+va\b/i, N = '(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:\\/\\s*10)?';
+  const nota = (s) => { const x = Number(String(s).replace(',', '.')); return x >= 0 && x <= 10 ? Math.round(x * 10) / 10 : null; };
+  // «1: 8, 2: 9» en un renglón son dos
+  const ls = String(texto || '').replace(/[,;]\s*(?=#?\d{1,2}\s*[:=)])/g, '\n').split(/[\n;]/).map((x) => x.replace(/[*_~`|]/g, '').replace(/[–—]|->|→/g, '-').trim()).filter(Boolean);
+  // la lista pelada: sólo números
+  const solos = ls.every((l) => /^[\d\s.,/]+$/.test(l)) ? ls : null;
+  const pegados = solos && solos.length > 2 && solos.every((l, i) => new RegExp('^' + (i + 1) + '\\s*[.,]\\s*\\d{1,2}(?:[.,]\\d)?(?:\\/10)?$').test(l));
+  if (solos && !pegados && !solos.some((l) => /^\d{1,2}[.,]?\s+\d/.test(l) && solos.length > 2)) {
+    const t = solos.join('\n').replace(/\/\s*10\b/g, '');
+    const xs = (/\s/.test(t) ? t.replace(/,(?=\s)/g, ' ').split(/\s+/) : t.split(',')).filter(Boolean);
+    const orden = cs.slice().sort((a, b) => (alreves ? b.num - a.num : a.num - b.num));
+    xs.forEach((x, i) => { const y = /^\d{1,2}(?:[.,]\d{1,2})?$/.test(x) ? nota(x) : null; if (orden[i] && y !== null) notas[orden[i].id] = y; else sobra.push(x); });
+    return { notas, sobra, pelada: true };
+  }
+  for (const l of ls) {
+    const no = NO.test(l), fin = new RegExp('(?:^|[^\\d.,])' + N + '\\s*(?:pts?|puntos)?\\.?\\s*$', 'i').exec(l);
+    const m = /^(?:[a-záéíóúñ]+\s*)?(?:n[°º.]?\s*)?#?\s*(\d{1,2})\s*(?:[°º]\s*)?(?:[.,:=)\-]|\s)\s*(.*)$/i.exec(l);
+    let c = null, y = null;
+    if (m && porNum.has(Number(m[1])) && m[2]) {
+      c = porNum.get(Number(m[1]));
+      const solo = new RegExp('^[\\s:=)\\-.]*' + N).exec(m[2]);
+      y = no ? 0 : solo ? nota(solo[1]) : fin ? nota(fin[1]) : null;
+    } else {
+      // por el nombre: sólo si hay una única rima de alguien que se llame así en el renglón
+      const de = plegar(l.replace(/[\d.,/]+/g, ' ')), xs = cs.filter((x) => plegar(x.quien).length > 1 && de.includes(plegar(x.quien)));
+      const largo = Math.max(0, ...xs.map((x) => plegar(x.quien).length)), ys = xs.filter((x) => plegar(x.quien).length === largo);
+      if (ys.length === 1) { c = ys[0]; y = no ? 0 : fin ? nota(fin[1]) : null; }
+    }
+    if (c && y !== null) notas[c.id] = y; else sobra.push(l.slice(0, 120));
+  }
+  return { notas, sobra };
+}
+
 /** El documento del motor, como se guarda, o `{error}`. Pura. */
 export function limpiarDoc(d, v) {
   if (!d || typeof d !== 'object' || d.v !== 1 || d.id !== v || !Array.isArray(d.candidatas)) return { error: 'formato' };
   const cs = [], vistos = new Set();
-  for (const c of d.candidatas.slice(0, MAX_CANDIDATAS)) {
+  for (const [i, c] of d.candidatas.slice(0, MAX_CANDIDATAS).entries()) {
     const id = String((c && c.id) || '');
     if (!id || id.length > 200 || vistos.has(id) || !CLAVE_AUDIO.test(String(c.audio || '')) || !(Number(c.s) > 0)) continue;
     vistos.add(id);
     cs.push({ id, quien: String(c.quien || '').slice(0, 60), ids: (Array.isArray(c.ids) ? c.ids : []).map(String).filter((x) => ID.test(x)).slice(0, 8),
       ev: String(c.ev || '').slice(0, 120), letra: String(c.letra || '').slice(0, 700), dur: Math.max(0, Math.round(Number(c.dur) || 0)),
-      audio: String(c.audio), s: Math.round(Number(c.s)) });
+      audio: String(c.audio), s: Math.round(Number(c.s)), num: Number.isInteger(c.num) && c.num > 0 ? c.num : i + 1 });
   }
   return cs.length < 2 ? { error: 'vacia' } : { v: 1, id: v, nombre: String(d.nombre || v).slice(0, 90), t: Number(d.t) || 0, candidatas: cs };
 }
@@ -111,11 +158,19 @@ const filaDe = (o, v) => { const f = uno(o, 'SELECT * FROM rv WHERE v = ?', v); 
 /** ¿es suya? Por su cuenta o, si el motor no la supo, por su nombre en la Liga */
 export function esSuya(o, c, quien) {
   if ((c.ids || []).includes(quien)) return true;
-  const k = o.claveDe ? o.claveDe(quien) : '', dir = ((o.leer('roles_dir') || {}).dir || []).find((x) => x.id === quien);
   const de = plegar(c.quien);
+  if (quien.startsWith('m:')) return !!de && quien === 'm:' + de;
+  const k = o.claveDe ? o.claveDe(quien) : '', dir = ((o.leer('roles_dir') || {}).dir || []).find((x) => x.id === quien);
   return !!de && [k, dir && dir.k, dir && dir.n].some((x) => x && plegar(x) === de);
 }
-const votosDe = (o, v) => o.sql.exec('SELECT quien, c, nota FROM rv_voto WHERE v = ?', v).toArray();
+/** Los votos que cuentan. Si alguien mandó sus notas a mano y además votó en la página, valen las de la página. */
+function votosDe(o, v) {
+  const vs = o.sql.exec('SELECT quien, c, nota FROM rv_voto WHERE v = ?', v).toArray();
+  const web = new Set([...new Set(vs.map((x) => x.quien))].filter((q) => ID.test(q)).map((q) => 'm:' + plegar(o.nombrePor ? o.nombrePor(q) : '')));
+  return vs.filter((x) => !web.has(x.quien));
+}
+/** Quiénes no saben de rap, según Dlx */
+const noSaben = (o, v) => new Set(o.sql.exec('SELECT quien FROM rv_gente WHERE v = ? AND sabe = 0', v).toArray().map((x) => x.quien));
 const listoDe = (o, v, quien) => !!uno(o, 'SELECT 1 AS x FROM rv_listo WHERE v = ? AND quien = ?', v, quien);
 
 /** Lo que ve quien vota. Con la clave de R2 del audio adentro (`a`): el Worker la sella antes de contestar. */
@@ -134,7 +189,7 @@ export async function ver(o, d, ahora = Date.now()) {
     const por = Object.fromEntries(cs.map((c) => [c.id, c]));
     out.resultado = ranking(cs, votosDe(o, d.v)).map((x) => ({ quien: por[x.id].quien, ev: por[x.id].ev, nota: x.nota, n: x.n, no: x.no,
       tuya: x.id in notas ? notas[x.id] : null }));
-    out.votaron = uno(o, 'SELECT COUNT(*) AS n FROM rv_listo WHERE v = ? AND miro = 0', d.v).n;
+    out.votaron = new Set(votosDe(o, d.v).map((x) => x.quien)).size;
   }
   return out;
 }
@@ -179,8 +234,11 @@ const guardarJson = (o, k, x) => o.env.CARTAS.put(k, JSON.stringify(x), { httpMe
 /** Quién votó y por dónde va, sin qué puso. `miro`: Dlx, que eligió ver el resultado sin votar, no cuenta */
 const progreso = (o, v, f) => {
   const envio = new Set(o.sql.exec('SELECT quien FROM rv_listo WHERE v = ? AND miro = 0', v).toArray().map((x) => x.quien));
+  const g = new Map(o.sql.exec('SELECT quien, nombre, sabe FROM rv_gente WHERE v = ?', v).toArray().map((x) => [x.quien, x]));
   return o.sql.exec('SELECT quien, COUNT(*) AS n FROM rv_voto WHERE v = ? GROUP BY quien', v).toArray()
-    .map((x) => ({ n: o.nombrePor ? o.nombrePor(x.quien) : '', hechas: x.n, de: f.doc.candidatas.filter((c) => !esSuya(o, c, x.quien)).length, envio: envio.has(x.quien) }))
+    .map((x) => { const y = g.get(x.quien), mano = x.quien.startsWith('m:');
+      return { q: x.quien, n: mano ? (y || {}).nombre || '' : o.nombrePor ? o.nombrePor(x.quien) : '', mano, sabe: !y || !!y.sabe, hechas: x.n,
+        de: f.doc.candidatas.filter((c) => !esSuya(o, c, x.quien)).length, envio: mano || envio.has(x.quien) }; })
     .sort((a, b) => b.envio - a.envio || b.hechas - a.hechas);
 };
 export async function lista(o, dueno, ahora = Date.now()) {
@@ -211,11 +269,45 @@ export async function abrir(o, d, ahora = Date.now()) {
     if (d.denuevo !== true) return { error: 'cambiaron', votos: hay };
     o.sql.exec('DELETE FROM rv_voto WHERE v = ?', d.v);
     o.sql.exec('DELETE FROM rv_listo WHERE v = ?', d.v);
+    o.sql.exec('DELETE FROM rv_gente WHERE v = ?', d.v);
   }
   const cierra = ahora + dias * DIA;
   o.sql.exec('INSERT INTO rv (v, doc, abre, cierra) VALUES (?, ?, ?, ?) ON CONFLICT(v) DO UPDATE SET doc = excluded.doc, cierra = excluded.cierra',
     d.v, JSON.stringify(doc), ahora, cierra);
   return { ok: true, cierra };
+}
+
+/**
+ * ✍️ Las notas de alguien que las mandó por mensaje: `{nombre, sabe, texto, alreves, guardar}`. Sin `guardar` sólo dice cómo se
+ * leyeron, para que Dlx las mire antes. Volver a cargarlas reemplaza las de esa persona.
+ */
+export function aMano(o, d, ahora = Date.now()) {
+  const f = filaDe(o, String(d.v));
+  if (!f) return { error: 'no_existe' };
+  const nombre = String(d.nombre || '').replace(/\s+/g, ' ').trim().slice(0, 40), quien = 'm:' + plegar(nombre);
+  if (quien.length < 4) return { error: 'nombre' };
+  const { notas, sobra, pelada } = leerNotas(String(d.texto || '').slice(0, 6000), f.doc.candidatas, d.alreves === true);
+  const filas = f.doc.candidatas.slice().sort((a, b) => a.num - b.num).map((c) => ({ num: c.num, quien: c.quien, nota: c.id in notas ? notas[c.id] : null, suya: esSuya(o, c, quien), id: c.id }));
+  const van = filas.filter((x) => x.nota !== null && !x.suya), leido = { ok: true, nombre, pelada: !!pelada, sobra: sobra.slice(0, 12), filas: filas.map(({ id, ...x }) => x), n: van.length };
+  if (d.guardar !== true) return leido;
+  if (van.length < Math.min(MIN_NOTAS, filas.length)) return { error: 'pocas' };
+  if (o.sql.exec('SELECT DISTINCT quien FROM rv_voto WHERE v = ?', f.v).toArray().some((x) => ID.test(x.quien) && o.nombrePor && 'm:' + plegar(o.nombrePor(x.quien)) === quien)) return { error: 'ya_voto' };
+  o.sql.exec('DELETE FROM rv_voto WHERE v = ? AND quien = ?', f.v, quien);
+  for (const x of van) o.sql.exec('INSERT INTO rv_voto (v, quien, c, nota, t) VALUES (?, ?, ?, ?, ?)', f.v, quien, x.id, x.nota, ahora);
+  o.sql.exec('INSERT OR REPLACE INTO rv_gente (v, quien, nombre, sabe, t) VALUES (?, ?, ?, ?, ?)', f.v, quien, nombre, d.sabe === false ? 0 : 1, ahora);
+  return Object.assign(leido, { guardadas: van.length });
+}
+/** Si un votante sabe o no de rap (`sabe`), o sacar unas notas cargadas a mano (`quitar`) */
+export function votante(o, d, ahora = Date.now()) {
+  const v = String(d.v), q = String(d.q || '');
+  if (!uno(o, 'SELECT 1 AS x FROM rv_voto WHERE v = ? AND quien = ?', v, q)) return { error: 'no_existe' };
+  if (d.quitar === true) {
+    if (!q.startsWith('m:')) return { error: 'ése votó en la página' };
+    for (const t of ['rv_voto', 'rv_gente']) o.sql.exec(`DELETE FROM ${t} WHERE v = ? AND quien = ?`, v, q);
+    return { ok: true };
+  }
+  o.sql.exec("INSERT INTO rv_gente (v, quien, sabe, t) VALUES (?, ?, ?, ?) ON CONFLICT(v, quien) DO UPDATE SET sabe = excluded.sabe", v, q, d.sabe === false ? 0 : 1, ahora);
+  return { ok: true };
 }
 
 /** 📊 El resultado. También para Dlx es en ciego: si no votó, tiene que elegir verlo igual (`ver`), y ahí ya no vota. */
@@ -229,9 +321,13 @@ export function resultado(o, d, dueno, ahora = Date.now()) {
   }
   const por = Object.fromEntries(f.doc.candidatas.map((c) => [c.id, c])), vs = votosDe(o, f.v);
   const antes = f.orden ? JSON.parse(f.orden) : null;
-  return { ok: true, v: f.v, nombre: f.doc.nombre, cerrada: ahora >= f.cierra, usado: f.usado, votaron: new Set(vs.map((x) => x.quien)).size,
+  // 🎓 el mismo ranking, separado: los que saben de rap y los que no. Cada grupo se ajusta contra sí mismo
+  const no = noSaben(o, f.v), cuantos = (xs) => new Set(xs.map((x) => x.quien)).size, A = vs.filter((x) => !no.has(x.quien)), B = vs.filter((x) => no.has(x.quien));
+  const grupo = (xs) => Object.fromEntries(ranking(f.doc.candidatas, xs).map((x, i) => [x.id, x.nota == null ? null : { nota: x.nota, puesto: i + 1 }]));
+  const gA = grupo(A), gB = grupo(B);
+  return { ok: true, v: f.v, nombre: f.doc.nombre, cerrada: ahora >= f.cierra, usado: f.usado, votaron: cuantos(vs), saben: cuantos(A), no_saben: cuantos(B),
     // de entrada queda afuera la que la mitad o más «no la pondría»
-    filas: ranking(f.doc.candidatas, vs).map((x) => Object.assign(x, { quien: por[x.id].quien, ev: por[x.id].ev, letra: por[x.id].letra, dur: por[x.id].dur,
+    filas: ranking(f.doc.candidatas, vs).map((x) => Object.assign(x, { quien: por[x.id].quien, ev: por[x.id].ev, letra: por[x.id].letra, dur: por[x.id].dur, sab: gA[x.id], nos: gB[x.id],
       va: antes ? antes.includes(x.id) : !(x.n && x.no * 2 >= x.n) })) };
 }
 
@@ -260,6 +356,12 @@ export async function olvidar(o, quien) {
   tablas(o.sql);
   o.sql.exec('DELETE FROM rv_voto WHERE quien = ?', quien);
   o.sql.exec('DELETE FROM rv_listo WHERE quien = ?', quien);
+  o.sql.exec('DELETE FROM rv_gente WHERE quien = ?', quien);
+  // y las que Dlx cargó a mano con su nombre
+  const dir = ((o.leer('roles_dir') || {}).dir || []).find((x) => x.id === quien);
+  for (const m of new Set([o.claveDe && o.claveDe(quien), dir && dir.k, dir && dir.n].map(plegar).filter(Boolean).map((x) => 'm:' + x))) {
+    for (const t of ['rv_voto', 'rv_gente']) o.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, m);
+  }
   for (const { v } of o.sql.exec('SELECT v FROM rv').toArray()) {
     const f = filaDe(o, v), suyas = f.doc.candidatas.filter((c) => esSuya(o, c, quien));
     if (!suyas.length) continue;
@@ -274,7 +376,7 @@ export async function olvidar(o, quien) {
 }
 export function mudar(o, viejo, nuevo) {
   tablas(o.sql);
-  for (const t of ['rv_voto', 'rv_listo']) {
+  for (const t of ['rv_voto', 'rv_listo', 'rv_gente']) {
     o.sql.exec(`UPDATE OR IGNORE ${t} SET quien = ? WHERE quien = ?`, nuevo, viejo);
     o.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, viejo);
   }
@@ -289,8 +391,11 @@ export async function rutaObjeto(o, req, camino, dueno) {
   if (camino === '/rv-dueno') {
     if (d.quien !== dueno) return json({ error: 'no' }, 403);
     if (d.op === 'resultado') return json(resultado(o, d, dueno));
+    if (d.op === 'a_mano' && d.guardar !== true) return json(aMano(o, d));
     let r = null;
-    if (d.op === 'abrir') r = await abrir(o, d);
+    if (d.op === 'a_mano') r = aMano(o, d);
+    else if (d.op === 'votante') r = votante(o, d);
+    else if (d.op === 'abrir') r = await abrir(o, d);
     else if (d.op === 'usar') r = await usar(o, d);
     else if (d.op === 'cerrar') { o.sql.exec('UPDATE rv SET cierra = ? WHERE v = ? AND cierra > ?', Date.now(), String(d.v), Date.now()); r = { ok: true }; }
     else if (d.op !== 'lista') return json({ error: 'faltan datos' }, 400);
@@ -346,7 +451,9 @@ export async function ruta(req, env, sesionDe, dueno, pedir = fetch) {
     return json({ error: 'no' }, 403);
   }
   const va = p === '/voto/dueno'
-    ? { op: String(d.op || 'lista'), v: String(d.v || ''), dias: Number(d.dias), denuevo: d.denuevo === true, ver: d.ver === true, orden: d.orden }
+    ? { op: String(d.op || 'lista'), v: String(d.v || ''), dias: Number(d.dias), denuevo: d.denuevo === true, ver: d.ver === true, orden: d.orden,
+      nombre: String(d.nombre || ''), sabe: d.sabe !== false, texto: String(d.texto || ''), alreves: d.alreves === true, guardar: d.guardar === true,
+      q: String(d.q || ''), quitar: d.quitar === true }
     : { v: String(d.v || ''), c: String(d.c || ''), nota: d.nota === null ? null : Number(d.nota), dir: quien === dueno ? false : await esDirectiva(env, quien, Date.now(), pedir) };
   const r = await env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos' + x[1], { method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify(Object.assign(va, { quien })) });
