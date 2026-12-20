@@ -2112,12 +2112,6 @@
   [764, "06/12", "FFA", "semifinales", "Lambroggini", "Molusco", "Lambroggini", "Molusco"],
   [764, "06/12", "FFA", "semifinales", "lil monja", "Sin Limites", "lil monja", "Sin Limites"],
   [764, "06/12", "FFA", "final", "lil monja", "Lambroggini", "lil monja", "Lambroggini"],
-  [771, "08/12", "FVS", "cuartos", "Assuan", "MCO", "Assuan", "MCO"],
-  [771, "08/12", "FVS", "cuartos", "Refran", "Leyenda", "Refran", "Leyenda"],
-  [771, "08/12", "FVS", "cuartos", "Blaxx", "Noah", "Blaxx", "Noah"],
-  [771, "08/12", "FVS", "semifinales", "Assuan", "Refran", "Assuan", "Refran"],
-  [771, "08/12", "FVS", "final", "bloody prosu y saz", "Assuan", "bloody prosu y saz", "Assuan"],
-  [771, "08/12", "FVS", "semifinales", "Bloody prosu saz la conciencia", "Blaxx", "Bloody prosu saz la conciencia", "Blaxx", "ganador: ✅ Decidir"],
   [776, "09/12", "FFA", "semifinales", "Agus", "Kaizz", "Agus", "Kaizz"],
   [776, "09/12", "FFA", "semifinales", "Oasis", "Nemi", "Oasis", "Nemi"],
   [776, "09/12", "FFA", "final", "Oasis", "Agus", "Oasis", "Agus"],
@@ -2219,6 +2213,10 @@
   [825, "19/12", "DDF", "cuartos", "MCO", "ROBINMC", "MCO", "ROBINMC"],
   [825, "19/12", "DDF", "semifinales", "Walker", "MCNadie", "Walker", "MCNadie"],
   [825, "19/12", "DDF", "semifinales", "Crk", "MCO", "Crk", "MCO"],
-  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"]
+  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"],
+  [771, "08/12", "FVS", "cuartos", "Assuan", "MCO", "Assuan", "MCO"],
+  [771, "08/12", "FVS", "cuartos", "Refran", "Leyenda", "Refran", "Leyenda"],
+  [771, "08/12", "FVS", "cuartos", "Blaxx", "Noah", "Blaxx", "Noah"],
+  [771, "08/12", "FVS", "semifinales", "Assuan", "Refran", "Assuan", "Refran"]
  ]
 }

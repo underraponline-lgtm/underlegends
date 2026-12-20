@@ -79030,6 +79030,14 @@
      ],
      [
       [
+       "Prosu, Colesito, Bloody",
+       "Dios"
+      ],
+      "Prosu, Colesito, Bloody",
+      "ganador: ✅ Decidir"
+     ],
+     [
+      [
        "Prosu + colesito + bloody",
        "Dios 🇲🇽"
       ],
@@ -79051,11 +79059,11 @@
      ],
      [
       [
-       "Bloody prosu saz la conciencia",
+       "Bloody, Prosu, Saz",
        "Blaxx"
       ],
-      "Bloody prosu saz la conciencia",
-      "ganador: ✅ Decidir"
+      "Bloody, Prosu, Saz",
+      "ganador: ✅ Decidir; Equipo: Bloody prosu saz la conciencia"
      ]
     ],
     "r": "Semifinales"
@@ -79064,11 +79072,11 @@
     "b": [
      [
       [
-       "bloody prosu y saz",
+       "Bloody, Prosu, Saz",
        "Assuan"
       ],
-      "bloody prosu y saz",
-      ""
+      "Bloody, Prosu, Saz",
+      "Equipo: bloody prosu y saz"
      ]
     ],
     "r": "Final"
@@ -79076,11 +79084,6 @@
   ],
   "sv": "FVS",
   "tabla": [
-   [
-    "bloody prosu y saz",
-    "Campeón",
-    7500
-   ],
    [
     "Assuan",
     "Subcampeón",
@@ -79097,6 +79100,26 @@
     3500
    ],
    [
+    "Bloody",
+    "Campeón",
+    2500
+   ],
+   [
+    "Prosu",
+    "Campeón",
+    2500
+   ],
+   [
+    "Saz",
+    "Campeón",
+    2500
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
     "Leyenda",
     "Cuartos",
     2000
@@ -79110,6 +79133,11 @@
     "Noah",
     "Cuartos",
     2000
+   ],
+   [
+    "Colesito",
+    "Cuartos",
+    666
    ]
   ],
   "ver": {
