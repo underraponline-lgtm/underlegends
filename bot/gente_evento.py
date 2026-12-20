@@ -279,6 +279,8 @@ def _quien_jugo(ins, L, F):
         for m in re.split(r'[,+&]', str(r[0])):
             if _norm(m):
                 gente.setdefault(_norm(m), m.strip())
+    # 🔒 sin su texto (una copia cerrada, bot/insc_privadas.py) no hay con qué volver a decidirlo: queda como estaba
+    todas, ins = ins, [x for x in ins if 't' in x]
     for x in ins:
         x.pop('es', None)
         x.pop('por', None)
@@ -317,7 +319,7 @@ def _quien_jugo(ins, L, F):
             continue
         x['es'], x['por'] = gente[_norm(dueno)], 'cuenta'
         ya.add(_norm(dueno))
-    return ins
+    return todas
 
 
 def armar(F, viejo=None):
@@ -360,7 +362,7 @@ def para_web(g):
     if g.get('jur'):
         w['jur'] = g['jur']
     if g.get('ins'):
-        w['ins'] = [[x['t'], x.get('es') or '', x.get('por') or ''] for x in g['ins']]
+        w['ins'] = [[x['t'], x.get('es') or '', x.get('por') or ''] for x in g['ins'] if 't' in x]
     return w or None
 
 
@@ -454,6 +456,9 @@ def main():
         pass
     if '--auto' in sys.argv:
         return _self_check()
+    # 🔒 los textos de las inscripciones viven en R2; adentro del ciclo ya están abiertos
+    import insc_privadas
+    insc_privadas.abrir()
     viejo = _json('datos', 'gente_eventos.json', defecto={}) or {}
     res = armar(Fuentes(), viejo)
     if '--ver' in sys.argv:

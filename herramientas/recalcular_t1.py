@@ -684,6 +684,11 @@ def main():
         return _auto()
     if '--hijo' in sys.argv:
         return _hijo(sys.argv[sys.argv.index('--hijo') + 1])
+    # 🔒 los textos de las inscripciones viven en R2 (bot/insc_privadas.py); adentro del ciclo ya están abiertos
+    if os.path.join(BASE, 'bot') not in sys.path:
+        sys.path.append(os.path.join(BASE, 'bot'))
+    import insc_privadas
+    insc_privadas.abrir()
     detalle = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
     # el informe otra vez, de un detalle ya guardado: sin volver a leer Discord (tarda y son ~1.500 pedidos)
     if '--informe' in sys.argv:

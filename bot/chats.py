@@ -937,8 +937,12 @@ def correr(aplicar=False, ya=False):
         return 0
     import escuchar
     cursor = _j(CURSOR, {}) or {}
-    pid = por_id()
-    pnom = por_nombre()
+    # 🗑️ quien pidió salir no cuenta por su nombre, ni se guarda lo que escribe (bot/bajas.py)
+    fuera = _olvidados()
+    pid = {d: k for d, k in por_id().items() if d not in fuera}
+    afuera = {k for d, k in por_id().items() if d in fuera} - set(pid.values())
+    rx_n, por_n = por_nombre()
+    pnom = (rx_n, {n: k for n, k in por_n.items() if k not in afuera})
     si = _si()
     dias = estado.get('dias') or {}
     marcados, por_sv, leidos = [], {}, []
@@ -968,12 +972,12 @@ def correr(aplicar=False, ya=False):
         cs_sv = {}
         nuevos = contar(ms, pid, si=si, nombres=pnom, citas=cs_sv, nombre_de=nombre_de)
         for dia, v in cs_sv.items():
-            citas_n.setdefault(dia, {})[sv] = _podar(v)
+            citas_n.setdefault(dia, {})[sv] = _podar([c for c in v if str(c.get('u') or '') not in fuera])
         for dia, x in nuevos.items():
             _sumar(dias.setdefault(dia, {}).setdefault(sv, _vacio()), x)
         imp = []
         for m in ms:
-            mot = '' if m['bot'] else importante(m['texto'])
+            mot = '' if m['bot'] or str(m['autor']) in fuera else importante(m['texto'])
             if mot:
                 imp.append({'sv': sv, 'g': gid, 'c': canal, 'id': m['id'], 'autor': m['autor'], 'n': m['nombre'][:40],
                             'k': pid.get(m['autor'], ''), 't': _ms(m['id']), 'texto': m['texto'][:400], 'motivo': mot})

@@ -1059,6 +1059,9 @@ def _lo_barato(correr):
             _n_olv = _OLV.traer()
             if _n_olv:
                 print('      %d baja(s) de la Liga (`/borrar-mis-datos`)' % _n_olv)
+                # 🗑️ y lo suyo que quedó guardado: inscripciones, frases, votos de jurado (bot/bajas.py)
+                import bajas as _BJ
+                _BJ.correr()
         except Exception as e:                           # noqa: BLE001
             print('      ⚠️ no pude traer las bajas: %s' % str(e)[:60])
 
@@ -1852,6 +1855,10 @@ def main():
     correr = '--correr' in sys.argv
     t0 = time.time()
     print('\n══ EL CICLO %s ══' % ('' if correr else '(simulacro)'))
+    # 🔒 los textos de las inscripciones no están en el repo: se traen de R2 antes de que nadie los lea, y los vuelve a guardar
+    # `guardar.sh` (o este programa al terminar, en una PC). Sin ellos no se sigue: ver bot/insc_privadas.py
+    import insc_privadas as _INSC
+    _INSC.abrir(estricto=correr)
     # 🔑 EL ID DEL OPERATIVO, UNA VEZ: los scripts que se lanzan abajo lo
     # heredan en `ID_OPERATIVO` en vez de preguntarle cada uno a Apps
     # Script. Ver `explorar_operativo.id_operativo()`. Si falla, cada uno

@@ -3343,9 +3343,9 @@ inglés, y `/borrar-mis-datos`.
 **Qué hace Dlx, cuando quiera:**
 1. *General Information*: Privacy Policy URL `https://underlegends.pages.dev/privacidad` y
    Terms of Service URL `https://underlegends.pages.dev/terminos`.
-2. *Bot*: apagar «Public Bot» y «Presence Intent» (no lo usa nada).
+2. *Bot*: apagar «Presence Intent» (no lo usa nada). «Public Bot» queda prendido: el link de los socios lo necesita.
 3. El formulario: marcar **Server Members** y **Message Content** (Presence no). Las
-   respuestas están en el chat del 27/09 y en `docs/revision_discord.md`; faltan
+   respuestas, reescritas el 19/12, y la guía de clics están en `docs/revision_discord.md`; faltan
    los links a capturas que pide para cada permiso.
 
 ## ❓ Esperando a Dlx

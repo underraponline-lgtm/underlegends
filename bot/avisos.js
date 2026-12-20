@@ -10646,6 +10646,9 @@ export class Avisos {
       // 🎙️📣 QUIÉN ANUNCIÓ CADA EVENTO (22/11/2026, Dlx: «ulaya will join their events channel when an event is announced
       // and the organizer joins»): el grabador entra a la llamada donde está esa persona. Aparte del cuerpo del aviso, que
       // va a los navegadores: el ID de quien anuncia no tiene por qué viajar ahí. Ver `anunciadosCiclo()`
+      // 🗑️ QUIENES PIDIERON SALIR (19/12/2026), para no volver a guardar lo que escriben: la marca que manda es
+      // `olvido:<id>` de KV, y esto es su copia. Ver `olvidar()`, `esBaja()` y `bajasSync()`
+      this.sql.exec('CREATE TABLE IF NOT EXISTS bajas (quien TEXT PRIMARY KEY, t INTEGER NOT NULL) WITHOUT ROWID');
       this.sql.exec('CREATE TABLE IF NOT EXISTS anuncio_autor (id TEXT PRIMARY KEY, g TEXT NOT NULL, ini INTEGER NOT NULL, ' +
         'autor TEXT NOT NULL, t INTEGER NOT NULL) WITHOUT ROWID');
       // 🔑 UN ERROR EN UNA LLAVE (28/09/2026): ver `reportar()`
@@ -13327,6 +13330,8 @@ export class Avisos {
     }
     // lo avisado se guarda dos días: alcanza para no repetir y no crece
     if (!previo.limpio || ahora - previo.limpio > HORA) {
+      // 🗑️ las bajas de KV, una vez por hora: ver `bajasSync()`. Nunca frena al vigía
+      try { await this.bajasSync(ahora); } catch (e) { this.guardar('bajas_error', { t: ahora, error: String(e).slice(0, 160) }); }
       this.sql.exec('DELETE FROM avisos WHERE creado < ?', ahora - 2 * 24 * HORA);
       this.sql.exec('DELETE FROM cancelados WHERE t < ?', ahora - 3 * 24 * HORA);
       this.sql.exec('DELETE FROM estados WHERE pub < ?', ahora - 3 * 24 * HORA);
@@ -14239,7 +14244,7 @@ export class Avisos {
       const texto = largo.slice(0, 400);
       const pub = Number(e.pub) || ahora;
       const ed = Math.max(pub, Number(e.ed) || pub);
-      const autor = /^[0-9]{5,25}$/.test(String(e.autor || '')) ? String(e.autor) : '';
+      const autor = /^[0-9]{5,25}$/.test(String(e.autor || '')) ? this.autorDe(e.autor) : '';
       this.sql.exec('INSERT OR IGNORE INTO veredictos_hist (id, canal, sv, autor, pub, ed, texto, visto) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
         id, c.id, c.sv || '', autor, pub, ed, largo.slice(0, 4000), ahora);
       this.sql.exec('INSERT OR IGNORE INTO veredictos_ver (id, canal, autor, pub, ed, texto) VALUES (?, ?, ?, ?, ?, ?)', id, c.id, autor, pub, ed, largo.slice(0, 4000));
@@ -14563,18 +14568,19 @@ export class Avisos {
           const ed = m.edited_timestamp ? Date.parse(String(m.edited_timestamp).slice(0, 19) + 'Z') : pub;
           if (Number.isNaN(pub) || ahora - pub > VIVO_HORAS * HORA) continue;
           const texto = conNombres(m).slice(0, 400);
+          const autor = this.autorDe(m.author && m.author.id);
           // 🗳️ cada versión, entera y para siempre (ver `veredictos_hist`)
           this.sql.exec('INSERT OR IGNORE INTO veredictos_hist (id, canal, sv, autor, pub, ed, texto, visto) ' +
-            'VALUES (?, ?, ?, ?, ?, ?, ?, ?)', m.id, c.id, c.sv || '', (m.author && m.author.id) || '', pub,
+            'VALUES (?, ?, ?, ?, ?, ?, ?, ?)', m.id, c.id, c.sv || '', autor, pub,
           Math.max(pub, ed || 0), conNombres(m).slice(0, 4000), ahora);
-          this.sql.exec('INSERT OR IGNORE INTO veredictos_ver (id, canal, autor, pub, ed, texto) VALUES (?, ?, ?, ?, ?, ?)', m.id, c.id, (m.author && m.author.id) || '', pub, Math.max(pub, ed || 0),
+          this.sql.exec('INSERT OR IGNORE INTO veredictos_ver (id, canal, autor, pub, ed, texto) VALUES (?, ?, ?, ?, ?, ?)', m.id, c.id, autor, pub, Math.max(pub, ed || 0),
             conNombres(m).slice(0, 4000));
           const fila = this.sql.exec('SELECT texto FROM veredictos WHERE id = ?', m.id).toArray()[0];
           if (fila && (fila.texto === texto || pisaConNada(fila.texto, texto))) continue;
           this.sql.exec('INSERT INTO veredictos (id, canal, sv, g, autor, pub, ed, texto) ' +
             'VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
             'texto = excluded.texto', m.id, c.id, c.sv || '', c.g || '',
-          (m.author && m.author.id) || '', pub, Math.max(pub, ed || 0), texto);
+          autor, pub, Math.max(pub, ed || 0), texto);
           nuevos++;
         }
       }
@@ -14634,6 +14640,8 @@ export class Avisos {
           if (m.mention_everyone || (m.mention_roles || []).length || /^\s*#{1,3}\s/.test(String(m.content || ''))) {
             try { this.anotarEstado(m, c, ahora); } catch (e) { /* sigue */ }
           }
+          // 🗑️ quien pidió salir: lo que escribe no se guarda
+          if (this.esBaja(m.author && m.author.id)) { recordar(); continue; }
           if (this.inscMem) delete this.inscMem[c.sv || ''];
           this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) ' +
             'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
@@ -17438,8 +17446,70 @@ export class Avisos {
     return { ok: true };
   }
 
+  // ── 🗑️ QUIENES PIDIERON SALIR (19/12/2026) ─────────────────────────────────────────────────────
+  /** ¿Pidió salir? De la tabla `bajas`, en memoria. */
+  esBaja(id) {
+    if (!this.bajasMem) this.bajasMem = new Set(this.sql.exec('SELECT quien FROM bajas').toArray().map((r) => r.quien));
+    return this.bajasMem.has(String(id || ''));
+  }
+
+  /** Con qué se guarda el autor de un veredicto: su ID o, si pidió salir, un código que no dice quién es (los votos de la
+   *  batalla se siguen contando, uno por jurado). La sal es de este objeto y no sale de acá. */
+  autorDe(id) {
+    const q = String(id || '');
+    if (!q || !this.esBaja(q)) return q;
+    let sal = this.leer('sal_baja');
+    if (!sal) { sal = { v: crypto.randomUUID() }; this.guardar('sal_baja', sal); }
+    return 'x' + codigoDe(sal.v + q);
+  }
+
+  /** Las bajas de KV (`olvido:<id>`) contra las de acá, una vez por hora. La que falta —la anotó `bot/olvidar.py` desde la
+   *  PC, o es de antes de esta tabla— se olvida entera; la que ya no está en KV, volvió. ⚠️ Las de hace menos de 10 minutos
+   *  no se sacan: la lista de KV llega con retraso. */
+  async bajasSync(ahora = Date.now()) {
+    if (!this.env.KV || typeof this.env.KV.list !== 'function') return null;
+    const kv = new Set();
+    let cursor;
+    do {
+      const r = await this.env.KV.list({ prefix: 'olvido:', ...(cursor ? { cursor } : {}) });
+      for (const k of (r && r.keys) || []) if (/^[0-9]{5,25}$/.test(k.name.slice(7))) kv.add(k.name.slice(7));
+      cursor = r && !r.list_complete ? r.cursor : undefined;
+    } while (cursor);
+    let nuevas = 0;
+    for (const q of kv) if (!this.esBaja(q) && nuevas < 20) { await this.olvidar({ quien: q }); nuevas++; }
+    let vuelven = 0;
+    for (const f of this.sql.exec('SELECT quien, t FROM bajas').toArray()) {
+      if (kv.has(f.quien) || ahora - Number(f.t) < 10 * MIN) continue;
+      this.sql.exec('DELETE FROM bajas WHERE quien = ?', f.quien);
+      vuelven++;
+    }
+    if (vuelven) this.bajasMem = null;
+    return { nuevas, vuelven };
+  }
+
   async olvidar(d) {
     if (!/^[0-9]{5,25}$/.test(String(d.quien || ''))) return json({ error: 'falta quién' }, 400);
+    // 🗑️ LO QUE ESCRIBIÓ EN DISCORD Y QUEDÓ GUARDADO (19/12/2026; antes se iban sólo sus inscripciones de los últimos 3 días,
+    // y se volvían a guardar al minuto): de acá en más no se guarda. Sus votos de jurado quedan para la batalla, con un
+    // código; las versiones viejas (14 días: el ciclo lee 12 h) se borran. Y los mensajes marcados de los chats
+    const q = String(d.quien);
+    this.sql.exec('INSERT OR REPLACE INTO bajas (quien, t) VALUES (?, ?)', q, Date.now());
+    this.bajasMem = null;
+    const cod = this.autorDe(q);
+    this.sql.exec('DELETE FROM veredictos_hist WHERE autor = ? AND ed < ?', q, Date.now() - 14 * DIA_MS);
+    for (const t of ['veredictos', 'veredictos_ver', 'veredictos_hist']) this.sql.exec(`UPDATE ${t} SET autor = ? WHERE autor = ?`, cod, q);
+    const ch = this.leer('chats');
+    if (ch && (ch.marcados || []).some((m) => m.autor === q)) this.guardar('chats', Object.assign({}, ch, { marcados: ch.marcados.filter((m) => m.autor !== q) }));
+    // 🎙️ y lo que anotó el bot en vivo: quién era cada lado por su micrófono y lo que no cuadraba con la llamada
+    for (const [t, c] of [['mic_pista', 'did'], ['vivo_pista', 'did'], ['anuncio_autor', 'autor'], ['srv_gente', 'id']]) this.sql.exec(`DELETE FROM ${t} WHERE ${c} = ?`, q);
+    // 🎲 lo apostado en una batalla abierta queda en el pozo, con el código: si se borrara, les cambia el pago a los demás
+    this.sql.exec('UPDATE OR REPLACE apostado SET quien = ? WHERE quien = ?', cod, q);
+    try { this.sql.exec('DELETE FROM crew_ped WHERE quien = ?', q); } catch (e) { /* sin crews */ }
+    // 👤 y lo de su cuenta que se había quedado afuera de acá: su frase y sus emblemas, su carta principal, sus looks, los
+    // votos de «¿quién gana?», las notas que puso a los eventos, las misiones de nuevo y las marcas de «ya se le avisó»
+    for (const t of ['perfil_mio', 'carta_principal', 'looks', 'qg_voto', 'ev_nota', 'nuevo', 'nuevo_hecho', 'nuevo_titulo', 'drops_aviso', 'buzon_lejos', 'pings_uso']) {
+      try { this.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, q); } catch (e) { /* sin la tabla */ }
+    }
     // 🧠 y sus datos de /card (`persona`), que viven acá desde el 06/10/2026: los busca por su clave, que manda el
     // Worker (`borrarMisDatos()`)
     if (d.clave && typeof d.clave === 'string') this.sql.exec('DELETE FROM persona WHERE k = ?', 'p:' + d.clave.slice(0, 100));
@@ -17936,7 +18006,8 @@ export class Avisos {
   chatsCiclo(d) {
     if (!d || typeof d !== 'object' || !Array.isArray(d.marcados) || d.marcados.length > 200) return { error: 'datos' };
     const id = (x) => /^\d{5,25}$/.test(String(x || ''));
-    const nuevos = d.marcados.filter((m) => m && id(m.id) && id(m.c) && id(m.g) && /^[A-Z]{2,6}$/.test(String(m.sv || '')))
+    const nuevos = d.marcados.filter((m) => m && id(m.id) && id(m.c) && id(m.g) && /^[A-Z]{2,6}$/.test(String(m.sv || ''))
+      && !this.esBaja(m.autor))
       .map((m) => ({ sv: String(m.sv), g: String(m.g), c: String(m.c), id: String(m.id), autor: id(m.autor) ? String(m.autor) : '',
         n: String(m.n || '').slice(0, 40), k: claveValida(String(m.k || '')) ? String(m.k) : '', t: Number(m.t) || 0,
         texto: String(m.texto || '').slice(0, 400), motivo: String(m.motivo || '').slice(0, 30) }));

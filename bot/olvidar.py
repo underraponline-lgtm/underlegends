@@ -67,6 +67,8 @@ except Exception:
     pass
 
 OLVIDADOS = os.path.join(BASE, 'datos', 'olvidados.json')
+#: 🗨️ las bajas cuyas frases de KV todavía no se sacaron (`bot/bajas.py`): lo dice la metadata de su clave. Lo llena `traer()`
+PENDIENTES = []
 ESPEJO = os.path.join(BASE, 'comun', 'fotos')
 
 
@@ -147,26 +149,51 @@ def traer(s=None):
     por una caída de red.
     """
     s = s or sesion()
-    ids, cursor = [], None
-    try:
-        while True:
-            r = s.get('%s/keys' % kv_api(), params=dict(
-                prefix='olvido:', limit=1000, **({'cursor': cursor} if cursor else {})),
-                timeout=30).json()
-            if not r.get('success', True):
-                raise RuntimeError(str(r.get('errors'))[:80])
-            ids += [k['name'][len('olvido:'):] for k in (r.get('result') or [])]
-            cursor = ((r.get('result_info') or {}).get('cursor')) or None
-            if not cursor:
-                break
-    except Exception as e:                               # noqa: BLE001
-        print('   ⚠️ no pude leer las bajas de KV (%s): sigo con las de antes' % str(e)[:60])
-        return None
+    import time
+    # 🔁 TRES VECES (19/12/2026): en un runner limpio no hay «las de antes», y una corrida sin las bajas volvería a guardar
+    # en el repo público la inscripción de alguien que pidió salir
+    for intento in (1, 2, 3):
+        ids, cursor = [], None
+        del PENDIENTES[:]
+        try:
+            while True:
+                r = s.get('%s/keys' % kv_api(), params=dict(
+                    prefix='olvido:', limit=1000, **({'cursor': cursor} if cursor else {})),
+                    timeout=30).json()
+                if not r.get('success', True):
+                    raise RuntimeError(str(r.get('errors'))[:80])
+                for k in r.get('result') or []:
+                    ids.append(k['name'][len('olvido:'):])
+                    if not (k.get('metadata') or {}).get('kv'):
+                        PENDIENTES.append(ids[-1])
+                cursor = ((r.get('result_info') or {}).get('cursor')) or None
+                if not cursor:
+                    break
+            break
+        except Exception as e:                           # noqa: BLE001
+            if intento == 3:
+                print('   ⚠️ no pude leer las bajas de KV (%s): sigo con las de antes' % str(e)[:60])
+                return None
+            time.sleep(2 * intento)
     g = olvidados()
     for did in ids:
         g.setdefault(did, {'quien': '', 'cuando': ''})
     _guardar(g)
     return len(g)
+
+
+def marcar_kv(ids, s=None):
+    """🗨️ Sus frases ya se sacaron de KV (`bajas.limpiar_kv()`): queda en la metadata de su clave, así no se releen esos
+    archivos en cada corrida. Si no se puede marcar, se limpia otra vez en la próxima: no hace daño."""
+    import time
+    s = s or sesion()
+    for did in ids:
+        try:
+            s.put('%s/values/olvido:%s' % (kv_api(), did),
+                  files={'value': (None, json.dumps({'t': int(time.time() * 1000)})),
+                         'metadata': (None, json.dumps({'kv': 1}))}, timeout=30)
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ no pude marcar una baja (%s)' % str(e)[:60])
 
 
 def _guardar(g):

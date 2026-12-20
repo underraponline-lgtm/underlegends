@@ -97,6 +97,11 @@ def limpio(s):
 
 def main():
     aplicar = '--aplicar' in sys.argv
+    # 🔒 los textos de las inscripciones viven en R2 (bot/insc_privadas.py); adentro del ciclo ya están abiertos
+    if os.path.join(BASE, 'bot') not in sys.path:
+        sys.path.append(os.path.join(BASE, 'bot'))
+    import insc_privadas
+    insc_privadas.abrir()
     pool = _j('datos', 'temporada_pool.json') or []
     pool = pool.get('pool', pool) if isinstance(pool, dict) else pool
     pad = _j('datos', 'padron.json') or []

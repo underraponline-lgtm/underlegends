@@ -269,11 +269,15 @@ def main():
     pad = PAD.cargar()
     ids_padron = {str(p['discord_id']) for p in pad if p.get('discord_id')}
 
+    # 🗑️ quien pidió salir (`/borrar-mis-datos`) y no está en la Lista no se guarda, tampoco de DRA ni de FFA
+    sys.path.insert(0, os.path.join(BASE, 'bot'))
+    import bajas as BJ
+    bajas = BJ.ids()
     # {discord_id -> [servidores, en orden de prioridad]}
     mapa = {}
     for sv, _ in GUILDS:
         for did in dentro[sv]:
-            if sv in SOLO_PADRON and did not in ids_padron:
+            if (sv in SOLO_PADRON or did in bajas) and did not in ids_padron:
                 continue
             mapa.setdefault(did, []).append(sv)
 

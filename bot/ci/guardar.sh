@@ -139,6 +139,16 @@ done
 # repite el trabajo. Esto no decide nada; sólo lo pone en el log.
 # ⚠️ Los `entrada_*.json` no son estado: son la copia del día de lo
 # que ya está en `Resultados`, y se rehacen de Discord.
+# 🗑️ Y LO DE QUIEN PIDIÓ SALIR, AFUERA ANTES DE COMMITEAR (19/12/2026, `bot/bajas.py`): el ciclo lo saca al arrancar, pero
+# un paso del medio puede haberlo vuelto a leer de Discord, y este repo es público y no olvida. Sin `datos/olvidados.json`
+# (nadie pidió salir, o este trabajo no trajo las bajas) no hace nada. Nunca frena el guardado
+if [ -f datos/olvidados.json ]; then
+  python bot/bajas.py --datos || echo "⚠️ bot/bajas.py falló: lo de quien pidió salir no se revisó"
+fi
+# 🔒 Y LO QUE CADA UNO ESCRIBIÓ AL INSCRIBIRSE, A R2 (19/12/2026, `bot/insc_privadas.py`): en el repo quedan la cuenta, la hora y
+# el servidor. ⚠️ DESPUÉS de las bajas (lo sacado no sube) y ANTES de mirar qué cambió: abiertos, los dos archivos cuentan como
+# cambiados. Si algo falla, vuelven a como estaban en el repo: nunca se commitean abiertos
+python bot/insc_privadas.py --cerrar || git checkout -q HEAD -- datos/anuncios.json datos/gente_eventos.json
 SUELTOS=""
 for f in $(git diff --name-only -- datos/; \
            git ls-files --others --exclude-standard -- datos/); do
