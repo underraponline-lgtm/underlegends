@@ -67,12 +67,16 @@ jobs:
       - name: elegir las imágenes de contexto
         run: |
           case "$N" in ""|*[!0-9]*) echo "✗ el número tiene que ser 1, 2…"; exit 1;; esac
+          sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
           pip install -q numpy pillow requests scipy wordfreq > /dev/null 2>&1
           export UL_RAIZ="$GITHUB_WORKSPACE" TEMATICO_SAL="$RUNNER_TEMP/tematico"
           cd m
           R="$RUNNER_TEMP/registro.txt"
           falla() { echo "✗ $1: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$R" | tail -1)"; exit 1; }
           python tematico.py traer "$TEMA" "$N" >> "$R" 2>&1 || falla "no se leyó el estado"
+          # 🔒 la lista y los audios, una sola vez para los cuatro robots: ver fijar() en tematico.py (19/12/2026)
+          python tematico.py fijar "$TEMA" "$N" >> "$R" 2>&1 || falla "no se fijó la lista"
+          grep -oE '^fijados: .*' "$R" | tail -1
           # sin IA o sin bancos, el video sale igual: con menos imágenes
           python tematico.py imagenes "$TEMA" "$N" >> "$R" 2>&1 || echo "  las imágenes quedaron a medias: sigue con las que hay"
           python tematico.py guardar "$TEMA" "$N" >> "$R" 2>&1 || falla "no se guardó"
