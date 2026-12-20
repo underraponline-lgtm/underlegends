@@ -65,6 +65,16 @@ def plan(deberia, roles_de, ids_escalon):
     return sorted(out, key=lambda x: x[2] != 'sacar')
 
 
+def por_id(elos, ids, minimo):
+    """`{id de Discord: su ELO}` de quien tiene `minimo` batallas o más; con dos nombres en una cuenta, el más alto. Pura."""
+    out = {}
+    for clave, x in elos.items():
+        did = ids(clave)
+        if did and (x.get('n') or 0) >= minimo and x.get('elo') is not None:
+            out[str(did)] = max(int(x['elo']), out.get(str(did), 0))
+    return out
+
+
 def correr(aplicar):
     import json
     import requests
@@ -82,16 +92,14 @@ def correr(aplicar):
     if len(ids_escalon) != len(ESCALONES):
         print('   ⚠️ roles de ELO: faltan %d en DRA (ver herramientas/roles_remake.py)' % (len(ESCALONES) - len(ids_escalon)))
         return 1
-    elos = EL.calcular(EL._llaves())
     ids = INA.mapa_ids(INA._json(os.path.join(BASE, 'datos', 'padron.json'), []), RK.canon)
-    deberia = {}
-    for clave, x in elos.items():
-        did = ids(clave)
-        if not did or (x.get('n') or 0) < EL.PROVISIONAL:
-            continue
-        e = escalon(x.get('elo'))
-        if e and (did not in deberia or e > deberia[did]):
-            deberia[did] = e
+    nivel = por_id(EL.calcular(EL._llaves()), ids, EL.PROVISIONAL)
+    if aplicar:
+        # 📈 el mismo número, para «Busco batalla» y las escritas (`eloDe()` del Worker): una sola clave, y sólo si cambió
+        import subir_web as SW
+        r = SW._subir_crudo('web:nivel', json.dumps(nivel, sort_keys=True, separators=(',', ':')))
+        print('   📈 el nivel de %d para juntar parejos: %s' % (len(nivel), 'igual' if r is None else 'subido' if r else '⚠️ no se subió'))
+    deberia = {q: escalon(e) for q, e in nivel.items() if escalon(e)}
     roles_de, after = {}, '0'
     while True:
         r = s.get('%s/guilds/%s/members' % (API, G), params={'limit': 1000, 'after': after}, timeout=60)
@@ -134,6 +142,9 @@ def _self_check():
     ids = {e: 'r%d' % e for e in ESCALONES}
     p = plan({'a': 1100, 'b': 900}, {'a': ['r1000', 'x'], 'b': ['r900'], 'c': ['r800']}, ids)
     ok(p == [('a', 'r1000', 'sacar'), ('c', 'r800', 'sacar'), ('a', 'r1100', 'poner')], 'plan(): sube, se queda y se va: %s' % p)
+    q = por_id({'a': {'elo': 1010, 'n': 9}, 'b': {'elo': 1120, 'n': 5}, 'c': {'elo': 1300, 'n': 4}, 'd': {'elo': 990, 'n': 9}},
+               {'a': '1', 'b': '1', 'c': '2'}.get, 5)
+    ok(q == {'1': 1120}, 'por_id(): el más alto de la cuenta, con las batallas que hacen falta y con cuenta: %s' % q)
     if mal:
         print('  🔴 roles de ELO: ' + ', '.join(mal))
         return 1

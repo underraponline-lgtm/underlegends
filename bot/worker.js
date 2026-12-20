@@ -4403,13 +4403,16 @@ async function personaPresentate(env, id) {
   return { aka: String(g.n || ''), pais, ev: Number(g.ev) || 0, rg: String(g.rg || ''), clave: String(yo.clave || '') };
 }
 /** Lo que bot/presentate.js le pide al Worker: la carta y el padrón */
-/** ✍️ El nivel para juntar impoescritas parejas: el rango (SSS 8 … E 1), o null sin rango */
-const nivelEscrita = (rg) => { const i = ['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'].indexOf(String(rg || '').replace(/[+-]$/, '')); return i >= 0 ? (i + 1) * 100 : null; };
+/** 📈 El nivel para juntar parejos: su ELO histórico (1000 = el de arranque), o null con menos de 5 batallas. Hasta el 19/12/2026
+ * era el rango, que pide 10 eventos: casi nadie tenía. `web:nivel` ({id: elo}) lo sube bot/roles_elo.py en cada ciclo */
+async function eloDe(env, id) {
+  try { return Number((JSON.parse((await env.KV.get('web:nivel', { cacheTtl: 300 })) || '{}') || {})[String(id)]) || null; } catch (e) { return null; }
+}
 /** ✍️ Lo del ciclo para las impoescritas (`/escritas`): `{accion: 'prender' | 'apagar' | 'tabla' | 'estado'}` */
 const elObjetoEsc = (env, d) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/escritas', {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: String((d && d.accion) || 'estado') }) });
 /** 🎯 Lo que bot/busco.js le pide al Worker: quién es (su AKA y su rango) y el nivel para juntar parejos */
-const ayudaBB = (env) => ({ persona: (id) => personaPresentate(env, id), nivel: nivelEscrita });
+const ayudaBB = (env) => ({ persona: (id) => personaPresentate(env, id), nivel: (id) => eloDe(env, id) });
 const ayudaPRS = (env) => ({ carta: (id) => cartaPresentate(env, id), persona: (id) => personaPresentate(env, id) });
 
 // 🃏 QUÉ CARTA ABRE `/card` (y el botón «Cartas» de `/perfil` y `/vitrina`): una sola regla para los dos lugares
@@ -6560,7 +6563,7 @@ export default {
       if (que === 'ecr') {
         const esperarEc = frenado(idDe(i), 'click');
         if (esperarEc) return espera(esperarEc);
-        return ESC.componente(i, env, ctx, { elo: async (id) => nivelEscrita((await personaPresentate(env, id)).rg) });
+        return ESC.componente(i, env, ctx, { elo: (id) => eloDe(env, id) });
       }
       // ── 🌐 la respuesta a una pregunta de ULAYA al Staff de la página (`sw:<id>:<r>`, en su hilo 📬). Ver bot/staff_web.js
       if (que === 'sw') {

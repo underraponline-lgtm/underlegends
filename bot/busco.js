@@ -49,12 +49,12 @@ export function tablas(sql) {
 export const TABLAS_QUIEN = ['busco_cola', 'busco_log'];
 export const estadoDe = (o) => Object.assign({ on: false, panel: '', n: -1 }, o.leer(ESTADO) || {});
 
-/** El cypher de voz que les toca a dos: por el nivel promedio (E–D primeros pasos, C–B intermedio, A o más avanzado). Pura. */
+/** El cypher de voz que les toca a dos: por el ELO promedio, con los cortes de los Tiers de DRA (menos de 1000, de 1000 a 1099, 1100 o más). Pura. */
 export function vozDe(a, b) {
   const xs = [a, b].map(Number).filter((x) => x > 0);
   if (!xs.length) return VOZ.general;
   const m = xs.reduce((s, x) => s + x, 0) / xs.length;
-  return m < 250 ? VOZ.primeros : m < 450 ? VOZ.intermedio : VOZ.avanzado;
+  return m < 1000 ? VOZ.primeros : m < 1100 ? VOZ.intermedio : VOZ.avanzado;
 }
 const nCola = (o) => Number((fila(o, 'SELECT COUNT(*) AS n FROM busco_cola') || {}).n || 0);
 const nEscrita = (o) => { try { return Number((fila(o, 'SELECT COUNT(*) AS n FROM escrita_cola') || {}).n || 0); } catch (e) { return 0; } };
@@ -235,7 +235,7 @@ export function txt(r) {
   if (x.estado === 'no_estaba') return 'No estabas en la cola.';
   return 'No pude: prueba de nuevo en un rato.';
 }
-/** Los botones del panel: `bb:voz`, `bb:esc`, `bb:salir`. `H.persona(id)` → `{aka, rg}`, `H.nivel(rg)` → número o null */
+/** Los botones del panel: `bb:voz`, `bb:esc`, `bb:salir`. `H.persona(id)` → `{aka, rg}`, `H.nivel(id)` → su ELO o null */
 export function componente(i, env, ctx, H = {}) {
   const p = String((i.data && i.data.custom_id) || '').split(':')[1] || '';
   const yo = idDe(i);
@@ -244,7 +244,7 @@ export function componente(i, env, ctx, H = {}) {
     if (p === 'salir') return txt(await alObjeto(env, 'busco-salir', { quien: yo }));
     let per = {};
     try { per = H.persona ? (await H.persona(yo)) || {} : {}; } catch (e) { per = {}; }
-    const nivel = H.nivel ? H.nivel(per.rg) : null;
+    const nivel = H.nivel ? await H.nivel(yo) : null;
     return txt(await alObjeto(env, 'busco-entrar', { quien: yo, nombre: per.aka || nombreI(i), nivel, modo: p === 'esc' ? 'escrita' : 'voz', desde: 'dc' }));
   };
   const pr = (async () => {
@@ -274,7 +274,7 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
     let per = {};
     try { per = H.persona ? (await H.persona(quien)) || {} : {}; } catch (e) { per = {}; }
     if (!per.aka) return json({ error: 'verificate' }, 403);
-    return json(await alObjeto(env, 'busco-entrar', { quien, nombre: per.aka, nivel: H.nivel ? H.nivel(per.rg) : null,
+    return json(await alObjeto(env, 'busco-entrar', { quien, nombre: per.aka, nivel: H.nivel ? await H.nivel(quien) : null,
       modo: d && d.modo === 'escrita' ? 'escrita' : 'voz', desde: 'web' }));
   }
   if (p === '/busco/ciclo') {

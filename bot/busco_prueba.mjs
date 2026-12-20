@@ -14,8 +14,9 @@ const entra = (m) => { const r = V.medir(m); return r.problemas.length ? r.probl
 const A = '600000000000000801', B = '600000000000000802', C = '600000000000000803', X = '600000000000000804';
 
 // puras
-ok(BB.vozDe(100, 200) === BB.VOZ.primeros && BB.vozDe(300, 400) === BB.VOZ.intermedio && BB.vozDe(500, 800) === BB.VOZ.avanzado
-  && BB.vozDe(null, null) === BB.VOZ.general, 'el cypher por nivel: primeros pasos, intermedio, avanzado; sin rango, el general');
+ok(BB.vozDe(950, 1010) === BB.VOZ.primeros && BB.vozDe(1000, 1150) === BB.VOZ.intermedio && BB.vozDe(1100, 1250) === BB.VOZ.avanzado
+  && BB.vozDe(null, 1120) === BB.VOZ.avanzado
+  && BB.vozDe(null, null) === BB.VOZ.general, 'el cypher por nivel: primeros pasos, intermedio, avanzado; sin ELO, el general');
 const pm = BB.panelMsg(2, 1, true);
 ok(!entra(pm) && JSON.stringify(pm.allowed_mentions) === '{"parse":[]}' && /bb:voz/.test(JSON.stringify(pm)) && /bb:esc/.test(JSON.stringify(pm))
   && V.textoV2(pm).includes('**2** buscan'), 'el panel: cuántos buscan, voz y escrita, sin sonar a nadie', entra(pm));
@@ -51,7 +52,7 @@ else {
   await BB.rutaObjeto(o, '/busco', { accion: 'prender' }, T0);
   ok(dc.some((x) => x.metodo === 'POST' && x.u === '/channels/' + BB.CANAL + '/messages') && dc.some((x) => x.metodo === 'PUT' && x.u.includes('/pins/')),
     'prender: publica el panel en buscar-batalla y lo fija');
-  let r = await BB.rutaObjeto(o, '/busco-entrar', { quien: A, nombre: 'Nube', nivel: 300, modo: 'voz', desde: 'web' }, T0);
+  let r = await BB.rutaObjeto(o, '/busco-entrar', { quien: A, nombre: 'Nube', nivel: 1010, modo: 'voz', desde: 'web' }, T0);
   ok(r.estado === 'en_cola' && r.n === 1 && BB.ver(o, A, T0).yo === 'voz', 'desde la página: a la cola de voz, y la página lo ve');
   ok(BB.entrar(o, { quien: A, modo: 'voz' }, T0).estado === 'en_cola', 'dos veces no duplica');
   ok(BB.entrar(o, { quien: X, modo: 'escrita' }, T0).estado === 'apagado', 'la escrita, con las impoescritas apagadas: apagada');
@@ -64,7 +65,7 @@ else {
   v = await BB.vuelta(o, T0 + BB.AVISO_MS + 120000);
   ok(v.avisos === 0, 'y no se les repite el mismo día');
   const n0 = dc.length;
-  await BB.rutaObjeto(o, '/busco-entrar', { quien: B, nombre: 'Zurdo', nivel: 400, modo: 'voz', desde: 'dc' }, T0 + 700000);
+  await BB.rutaObjeto(o, '/busco-entrar', { quien: B, nombre: 'Zurdo', nivel: 1060, modo: 'voz', desde: 'dc' }, T0 + 700000);
   v = await BB.vuelta(o, T0 + 720000);
   const nuevos = dc.slice(n0);
   const hilo = nuevos.find((x) => x.u === '/channels/' + BB.CANAL + '/threads');
@@ -80,7 +81,7 @@ else {
   ok(BB.salir(o, { quien: A }).estado === 'no_estaba', 'salir sin estar');
   // con las impoescritas prendidas, «escrita» va a esa cola
   await ESC.rutaObjeto(o, '/escritas', { accion: 'prender' }, T0);
-  r = BB.entrar(o, { quien: C, nombre: 'Sol', nivel: 200, modo: 'escrita' }, T0 + 950000);
+  r = BB.entrar(o, { quien: C, nombre: 'Sol', nivel: 990, modo: 'escrita' }, T0 + 950000);
   ok(r.modo === 'escrita' && r.estado === 'en_cola' && db.prepare('SELECT COUNT(*) AS n FROM escrita_cola WHERE quien = ?').get(C).n === 1
     && BB.ver(o, C, T0 + 950000).yo === 'escrita', '«escrita»: la cola de las impoescritas, y la página lo ve');
   ok(BB.salir(o, { quien: C }).estado === 'fuera' && !db.prepare('SELECT COUNT(*) AS n FROM escrita_cola').get().n, 'salir saca de las dos colas');
@@ -99,7 +100,7 @@ else {
   } }) } };
   const esperas = [];
   const ctx = { waitUntil: (p) => esperas.push(p) };
-  const H = { persona: async (id) => (id === X ? {} : { aka: 'Nube', rg: 'B' }), nivel: (rg) => (rg === 'B' ? 400 : null) };
+  const H = { persona: async (id) => (id === X ? {} : { aka: 'Nube', rg: 'B' }), nivel: async (id) => (id === A ? 1060 : null) };
   const btn = (q, cid) => ({ application_id: 'app', token: 'tok', member: { user: { id: q, username: 'u' } }, data: { custom_id: cid } });
   let w = JSON.parse(await BB.componente(btn(A, 'bb:voz'), env, ctx, H).text());
   await Promise.all(esperas.splice(0));
