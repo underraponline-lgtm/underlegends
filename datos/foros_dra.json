@@ -189,13 +189,13 @@
    "titulo": "[DDF] Dimension Word Series 26"
   },
   "fds-mexico": {
-   "firma": "b5ccbdcf134e3c71",
+   "firma": "97ca8d6ba1002256",
    "hilo": "1576364427283005613",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fdsmexico-2ad3ed4dcb.png",
    "img_h": "2ad3ed4dcb",
    "mas": [],
    "msg": "1576364427283005613",
-   "t": "2026-11-29T20:04:16Z",
+   "t": "2026-12-20T03:35:53Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721726",
@@ -559,13 +559,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "3d1fea2aa1a5dde8",
+   "firma": "f25f48d03c1da027",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-19T06:35:06Z",
+   "t": "2026-12-20T02:38:42Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-20T01:34:00Z"
+ "t": "2026-12-20T03:35:55Z"
 }
