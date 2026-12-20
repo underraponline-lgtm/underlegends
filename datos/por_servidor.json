@@ -847,6 +847,19 @@
     "pod": 0,
     "pts": 9900,
     "racha": "0/0"
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 7500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "Adrianex": {
@@ -1400,6 +1413,20 @@
     "pod": 0,
     "pts": 3281,
     "racha": "0/0"
+   }
+  },
+  "Apotheosis 🇵🇦": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Ariaxer": {
@@ -4270,11 +4297,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 15,
+    "ev": 16,
     "oro": 1,
     "ovr": 49,
     "pod": 1,
-    "pts": 34375,
+    "pts": 37875,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -6413,6 +6440,20 @@
     "racha": "0/0"
    }
   },
+  "Feen 🇦🇷": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Feliposo": {
    "WOF": {
     "duelos": "",
@@ -6953,50 +6994,6 @@
     "pod": 0,
     "pts": 2812,
     "racha": "0/0"
-   }
-  },
-  "Ganador batalla 4": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 1750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
-  "Ganador semifinal 1": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 1,
-    "ovr": 43,
-    "pod": 1,
-    "pts": 1875,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
-   }
-  },
-  "Ganador semifinal 2": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 1,
-    "pts": 1250,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
    }
   },
   "Garxzii": {
@@ -8868,6 +8865,18 @@
     "tg": {
      "fin": 1
     }
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Julix🇧🇴": {
@@ -10166,12 +10175,12 @@
     "duelos": "",
     "ev": 5,
     "oro": 2,
-    "ovr": 47,
-    "pod": 2,
-    "pts": 25388,
-    "racha": "1/1",
+    "ovr": 48,
+    "pod": 3,
+    "pts": 26138,
+    "racha": "3/3",
     "tg": {
-     "fin": 2
+     "fin": 3
     }
    }
   },
@@ -13009,6 +13018,18 @@
     "pod": 0,
     "pts": 5625,
     "racha": "0/0"
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "MetriOdin": {
@@ -13381,12 +13402,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 1,
     "ovr": 46,
     "pod": 2,
-    "pts": 12554,
-    "racha": "2/2",
+    "pts": 16054,
+    "racha": "0/2",
     "tg": {
      "fin": 1
     }
@@ -15677,6 +15698,18 @@
     "racha": "3/3",
     "tg": {
      "fin": 2
+    }
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },

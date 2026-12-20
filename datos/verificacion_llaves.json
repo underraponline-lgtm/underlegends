@@ -159,6 +159,10 @@
    "min": 12820,
    "v": 1
   },
+  "(sin titulo)|WOF|16/12": {
+   "min": 82,
+   "v": 1
+  },
   "(sin titulo)|WOF|24/10": {
    "min": 76,
    "v": 1
@@ -474,7 +478,7 @@
    "v": 1
   },
   "CUADRO DEL TORNEO|WOF|14/12": {
-   "org": "juega",
+   "min": 68,
    "v": 1
   },
   "CUPO A LA MULTIVERS|ACAD|12/11": {

@@ -81,7 +81,7 @@
     "mult": 1.3,
     "estado": "cazado",
     "ev": 1,
-    "fase": "",
+    "fase": "Cuartos",
     "valor": 11750,
     "caza": {
      "n": 824,
@@ -122,9 +122,9 @@
     "sv": "DDF",
     "cc": "ni",
     "estado": "cazado",
-    "ev": 1,
-    "fase": "Cuartos",
-    "valor": 6000,
+    "ev": 2,
+    "fase": "Campeón",
+    "valor": 7250,
     "caza": {
      "n": 799,
      "evento": "HIPNOSIS BATTELS",
@@ -133,7 +133,7 @@
      "por": [
       {
        "n": "Vilca",
-       "cobra": 6250
+       "cobra": 7500
       }
      ]
     }

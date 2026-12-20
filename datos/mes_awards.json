@@ -13915,7 +13915,7 @@
        "id": "987149314591719474"
       },
       {
-       "n": "VALKI",
+       "n": "Yohanssy",
        "id": "846870712950194196"
       }
      ],
@@ -17200,6 +17200,20 @@
       }
      ],
      "organizador": "𓂀",
+     "cuentas": {}
+    },
+    "1584007060977098812": {
+     "sv": "FFA",
+     "nombre": "Anything Goes",
+     "mo": "2026-12-20T00:38:32Z",
+     "staff": {},
+     "orgs": [
+      {
+       "n": "Xubaru",
+       "id": ""
+      }
+     ],
+     "organizador": "Xubaru",
      "cuentas": {}
     }
    },

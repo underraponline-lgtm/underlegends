@@ -29005,7 +29005,7 @@
       "29/11",
       "octavos"
      ],
-     0
+     1
     ],
     "Julix": [
      "Bau",
@@ -30189,7 +30189,7 @@
     "Adriagner": [
      0,
      0,
-     8,
+     1,
      0,
      0
     ],
@@ -30197,6 +30197,13 @@
      0,
      0,
      4,
+     0,
+     0
+    ],
+    "Apotheosis 🇵🇦": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -30389,6 +30396,13 @@
      0,
      0
     ],
+    "Feen 🇦🇷": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Fin": [
      0,
      2,
@@ -30400,27 +30414,6 @@
      0,
      0,
      1,
-     0,
-     0
-    ],
-    "Ganador batalla 4": [
-     0,
-     0,
-     4,
-     0,
-     0
-    ],
-    "Ganador semifinal 1": [
-     0,
-     0,
-     1,
-     0,
-     0
-    ],
-    "Ganador semifinal 2": [
-     0,
-     0,
-     2,
      0,
      0
     ],
@@ -30648,6 +30641,13 @@
      0,
      0
     ],
+    "Meta": [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
     "Miniboy": [
      0,
      1,
@@ -30658,7 +30658,7 @@
     "Mito": [
      0,
      0,
-     8,
+     4,
      0,
      0
     ],
@@ -30785,6 +30785,13 @@
      0,
      0,
      4,
+     0,
+     0
+    ],
+    "PichulaMc": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -31063,6 +31070,7 @@
     ]
    },
    "pts": {
+    "Adriagner": 1000,
     "Bloody": 600,
     "CJ": 1000,
     "Cinexfilo": 300,
@@ -31072,9 +31080,9 @@
     "Dynoco": 1600,
     "Fin": 1000,
     "Force 🇲🇽": 1000,
-    "Ganador semifinal 1": 1000,
     "JOACO 🇨🇱": 1000,
     "Juasmio": 1000,
+    "Julda": 600,
     "LAST": 1300,
     "Lambroggini": 600,
     "MCO": 600,
@@ -31115,7 +31123,7 @@
   "Abraham": 300,
   "AbrahamH": 4000,
   "Abyssus": 8000,
-  "Adriagner": 7400,
+  "Adriagner": 8400,
   "Adrianex": 300,
   "Agente sombra": 600,
   "Agus": 11200,
@@ -31236,7 +31244,6 @@
   "Fritz": 600,
   "GHV": 300,
   "Gamma": 300,
-  "Ganador semifinal 1": 1000,
   "Garzxi": 300,
   "Gcnehitor": 300,
   "Geoka": 8500,
@@ -31284,7 +31291,7 @@
   "Joven shenlong": 300,
   "Juanpa": 600,
   "Juasmio": 2900,
-  "Julda": 2100,
+  "Julda": 2700,
   "Julix": 900,
   "Julix🇧🇴": 1000,
   "Jult": 600,

@@ -463,6 +463,17 @@
    "vence": "2026-10-25T20:57:26+00:00",
    "vencido": false
   },
+  "Apotheosis": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-14T21:42:22+00:00",
+   "did": "",
+   "evento": "CUADRO DEL TORNEO",
+   "n": 795,
+   "sv": "WOF",
+   "vence": "2026-12-21T21:42:22+00:00",
+   "vencido": false
+  },
   "Aritmetico": {
    "avisado": "2026-11-23",
    "chat": "2026-11-23",
@@ -1775,6 +1786,17 @@
    "vence": "2026-11-08T23:44:14+00:00",
    "vencido": true
   },
+  "Feen": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-19T16:41:48+00:00",
+   "did": "",
+   "evento": "COMPE DE FREESTYLE",
+   "n": 824,
+   "sv": "WOF",
+   "vence": "2026-12-26T16:41:48+00:00",
+   "vencido": false
+  },
   "Feliposo": {
    "con": null,
    "cumplido": "",
@@ -1974,45 +1996,6 @@
    "sv": "FFA",
    "vence": "2026-12-13T20:19:24+00:00",
    "vencido": true
-  },
-  "Ganador batalla 4": {
-   "avisado": "2026-12-14",
-   "chat": "2026-12-14",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-14T21:42:22+00:00",
-   "did": "",
-   "evento": "CUADRO DEL TORNEO",
-   "n": 795,
-   "sv": "WOF",
-   "vence": "2026-12-21T21:42:22+00:00",
-   "vencido": false
-  },
-  "Ganador semifinal 1": {
-   "avisado": "2026-12-14",
-   "chat": "2026-12-14",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-14T21:42:22+00:00",
-   "did": "",
-   "evento": "CUADRO DEL TORNEO",
-   "n": 795,
-   "sv": "WOF",
-   "vence": "2026-12-21T21:42:22+00:00",
-   "vencido": false
-  },
-  "Ganador semifinal 2": {
-   "avisado": "2026-12-14",
-   "chat": "2026-12-14",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-14T21:42:22+00:00",
-   "did": "",
-   "evento": "CUADRO DEL TORNEO",
-   "n": 795,
-   "sv": "WOF",
-   "vence": "2026-12-21T21:42:22+00:00",
-   "vencido": false
   },
   "Garzxi": {
    "avisado": "2026-12-17",

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T00:25:34+00:00",
+ "cuando": "2026-12-20T00:49:03+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -371,6 +371,35 @@
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
    "categoria_id": "1497457390637809837"
+  },
+  {
+   "nombre": "Anything Goes",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1584007060977098812",
+   "cuando": "2026-12-20T00:38:32",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "Xubaru",
+   "orgs": [
+    {
+     "n": "Xubaru",
+     "id": ""
+    }
+   ],
+   "autor_h": "c44a52a56521ed66",
+   "cupos_texto": "12/16",
+   "inscriptos": 12,
+   "cupo_total": 16,
+   "rango": "",
+   "modalidad": "",
+   "horario": "D' one",
+   "fecha": "",
+   "premios": "Aura",
+   "staff": {},
+   "autor": "xxxxxx.fl",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "Huzz",
@@ -1071,35 +1100,6 @@
    "premios": "RESPETO",
    "staff": {},
    "autor": "Crakero_1312",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
-  },
-  {
-   "nombre": "Backtime",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1574629037370777691",
-   "cuando": "2026-11-24T03:33:37",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "Julda",
-   "orgs": [
-    {
-     "n": "Julda",
-     "id": ""
-    }
-   ],
-   "autor_h": "cc48e77308129e54",
-   "cupos_texto": "16",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "Bronce",
-   "modalidad": "1v1",
-   "horario": "30 Minutos",
-   "fecha": "",
-   "premios": "Aura",
-   "staff": {},
-   "autor": "Julda 💤",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -6256,7 +6256,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -6285,7 +6287,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RANKED",
@@ -6314,7 +6318,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -6343,7 +6349,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RANKED",
@@ -6372,7 +6380,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RANKED",
@@ -6401,7 +6411,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "5 VIDAS",
@@ -6430,7 +6442,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RANKED",
@@ -6459,7 +6473,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -6488,7 +6504,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "REGIONAL RED BUL",
@@ -6523,7 +6541,9 @@
    "staff_cuentas": {
     "Abraham": "1489469731168845894"
    },
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -6558,7 +6578,9 @@
    "staff_cuentas": {
     "Abraham": "1489469731168845894"
    },
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RANKED",
@@ -6587,7 +6609,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -6622,7 +6646,9 @@
    "staff_cuentas": {
     "Abraham": "1489469731168845894"
    },
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -6657,7 +6683,9 @@
    "staff_cuentas": {
     "Abraham": "1489469731168845894"
    },
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -6690,7 +6718,9 @@
    },
    "autor": "Abraham",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RAP SIN GROSERIAS",
@@ -6723,7 +6753,9 @@
    },
    "autor": "Abraham",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "RAP SIN GROSERIAS (Venezuela version)",
@@ -6756,7 +6788,9 @@
    },
    "autor": "Abraham",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -6785,7 +6819,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "GG SANGRERAP",
@@ -6814,7 +6850,9 @@
    "staff": {},
    "autor": "Artezzy",
    "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
+   "categoria_id": "1489848582189224103",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-20T00:36:01"
   },
   {
    "nombre": "COMPE SORPRESA",
@@ -7222,7 +7260,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VALKI",
+     "n": "Yohanssy",
      "id": "846870712950194196"
     }
    ],
@@ -8554,7 +8592,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
@@ -8580,7 +8618,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
@@ -8606,7 +8644,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
@@ -8684,7 +8722,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinPapá",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712",
    "inscripciones": "abiertas",
@@ -9902,6 +9940,132 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Miniboy 🇨🇱",
+   "quien": "min_g16m",
+   "discord_id": "950011515434573824",
+   "msg_id": "1584009408302678098",
+   "cuando": "2026-12-20T00:47:52"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Trot🇪🇸",
+   "quien": "eresmatrot",
+   "discord_id": "1347663033949880360",
+   "msg_id": "1584008182009700396",
+   "cuando": "2026-12-20T00:43:00"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Black Dmon 🇪🇨",
+   "quien": "bidi8812",
+   "discord_id": "698611862031433779",
+   "msg_id": "1584008171415142532",
+   "cuando": "2026-12-20T00:42:57"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Jahno Volvío a Compes 🇦🇷",
+   "quien": "jahnoesremelomaniaco",
+   "discord_id": "653011056184000513",
+   "msg_id": "1584008151596793994",
+   "cuando": "2026-12-20T00:42:52"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Sosa🇦🇷",
+   "quien": "sosa.1417",
+   "discord_id": "1338912904614903849",
+   "msg_id": "1584008150397231186",
+   "cuando": "2026-12-20T00:42:52"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Mc uchiha 🇨🇱",
+   "quien": "maxz41fortyseven",
+   "discord_id": "1250930515670728996",
+   "msg_id": "1584007727359852627",
+   "cuando": "2026-12-20T00:41:11"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Thaniel 🇻🇪",
+   "quien": "than1el__",
+   "discord_id": "1400122840606441603",
+   "msg_id": "1584007723039596735",
+   "cuando": "2026-12-20T00:41:10"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Julda 🇨🇴",
+   "quien": "juldaaaa",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1584007716463186097",
+   "cuando": "2026-12-20T00:41:09"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "0223 🇧🇧",
+   "quien": "goksito_8",
+   "discord_id": "1325042155819106324",
+   "msg_id": "1584007567162613912",
+   "cuando": "2026-12-20T00:40:33"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "MetriOdin🇪🇸",
+   "quien": "metriodin",
+   "discord_id": "1500611274722115736",
+   "msg_id": "1584007508291358853",
+   "cuando": "2026-12-20T00:40:19"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Guess 🇦🇷",
+   "quien": "sinergiabreak",
+   "discord_id": "1515482513106272366",
+   "msg_id": "1584007502012350566",
+   "cuando": "2026-12-20T00:40:17"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "texto": "Sin límites 🇵🇪",
+   "quien": "sinlimites2026",
+   "discord_id": "1508623564285149357",
+   "msg_id": "1584007494315806913",
+   "cuando": "2026-12-20T00:40:16"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "│🔵📋┆inscripciones",
+   "texto": "Artezzy 🇵🇪",
+   "quien": "h6itam29",
+   "discord_id": "1435531540472795240",
+   "msg_id": "1584006864289403133",
+   "cuando": "2026-12-20T00:37:45"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "│🔵📋┆inscripciones",
+   "texto": "O.E.P 🇵🇪",
+   "quien": "puto_si_me_mencionas.",
+   "discord_id": "817432890807156756",
+   "msg_id": "1584006522013351949",
+   "cuando": "2026-12-20T00:36:24"
+  },
   {
    "servidor": "CHZ",
    "canal": "⍣🎙️┋inscripciónvc",
@@ -45775,132 +45939,6 @@
    "discord_id": "1548906948307451906",
    "msg_id": "1569927952953639013",
    "cuando": "2026-11-11T04:13:11"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "texto": "L 🇨🇴",
-   "quien": "l.rap",
-   "discord_id": "1317231402697363507",
-   "msg_id": "1569927309434290289",
-   "cuando": "2026-11-11T04:10:38"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Lobo estepario 🇲🇽 (soy yo)",
-   "quien": "mc_glock_",
-   "discord_id": "1520281483309224017",
-   "msg_id": "1569905092109533185",
-   "cuando": "2026-11-11T02:42:21"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Bootrax Humilde🇵🇪",
-   "quien": "gianfraxruizescor11",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1569904540906688523",
-   "cuando": "2026-11-11T02:40:09"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Nekroos🇵🇪",
-   "quien": "gianfraxruizescor11",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1569903852768206879",
-   "cuando": "2026-11-11T02:37:25"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Motosierraa Humilde🇵🇪",
-   "quien": "gianfraxruizescor11",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1569903713793876161",
-   "cuando": "2026-11-11T02:36:52"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Mecha🇦🇷",
-   "quien": "last5724",
-   "discord_id": "483070865081237505",
-   "msg_id": "1569903630708903947",
-   "cuando": "2026-11-11T02:36:32"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Rife 🇦🇷",
-   "quien": "3decopas.",
-   "discord_id": "1494178897908990136",
-   "msg_id": "1569903618134507634",
-   "cuando": "2026-11-11T02:36:29"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Fat N🇨🇴",
-   "quien": "ander074883",
-   "discord_id": "1026746712779395113",
-   "msg_id": "1569903549473890457",
-   "cuando": "2026-11-11T02:36:13"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "SKONE 🇪🇸",
-   "quien": "tenacious_dragon_23394",
-   "discord_id": "1548906948307451906",
-   "msg_id": "1569903494318788760",
-   "cuando": "2026-11-11T02:36:00"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Papo🇦🇷",
-   "quien": "last5724",
-   "discord_id": "483070865081237505",
-   "msg_id": "1569898241942626385",
-   "cuando": "2026-11-11T02:15:08"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "SKONE 🇪🇸",
-   "quien": "tenacious_dragon_23394",
-   "discord_id": "1548906948307451906",
-   "msg_id": "1569897931316662424",
-   "cuando": "2026-11-11T02:13:54"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "El titi (El freestyler down de España) 🇪🇸",
-   "quien": "numbyng",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1569897793550815334",
-   "cuando": "2026-11-11T02:13:21"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Mecha 🇦🇷",
-   "quien": "martinez4080",
-   "discord_id": "756958777126682674",
-   "msg_id": "1569897762156314685",
-   "cuando": "2026-11-11T02:13:13"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "texto": "Larrix 🇦🇷",
-   "quien": "danix9827",
-   "discord_id": "1498441174728577025",
-   "msg_id": "1569892121438330961",
-   "cuando": "2026-11-11T01:50:48"
   }
  ]
 }

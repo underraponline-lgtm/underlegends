@@ -279,6 +279,9 @@
   [782, "- RED BULL ARGENTINA -", "FRZ", "11/12", 16, "16+", "✅"],
   [762, "HEINEKEN FREE", "FFA", "06/12", 25, "16+", "✅"],
   [771, "FVS MATHIAS CUP SOCOPO", "FVS", "08/12", 13, "8-15", "✅"],
+  [822, "Darnbless vVSEfimero", "WOF", "16/12", 9, "8-15", "✅"],
+  [824, "COMPE DE FREESTYLE", "WOF", "19/12", 9, "8-15", "✅"],
+  [795, "CUADRO DEL TORNEO", "WOF", "14/12", 9, "8-15", "✅"],
   [363, "__ RAP EXHIBITION 1 8 __", "SR", "22/09", 31, "16+", "✅"],
   [568, "EL ONMITRIX VOL 1", "CH", "23/09", 29, "16+", "✅"],
   [360, "__ GENESIS BATTLES __", "SR", "25/09", 13, "8-15", "✅"],
@@ -444,7 +447,6 @@
   [799, "HIPNOSIS BATTELS", "UFLUC", "15/12", 9, "8-15", "✅"],
   [800, "- RED BULL PERÚ -", "FRZ", "15/12", 11, "8-15", "✅"],
   [821, "Opening Especial Pashion 3", "ACAD", "16/12", 7, "4-7", "✅"],
-  [822, "Darnbless vVSEfimero", "WOF", "16/12", 9, "8-15", "✅"],
   [803, "DISCORD TIENE LETRA BORN AGAIN IV", "FFA", "16/12", 22, "16+", "✅"],
   [823, "Opening Especial Pashion 4", "ACAD", "17/12", 8, "8-15", "✅"],
   [806, "LIGA FENIX", "UFLUC", "17/12", 9, "8-15", "✅"],
@@ -454,8 +456,6 @@
   [808, "(sin titulo)", "FRZ", "18/12", 8, "8-15", "✅"],
   [810, "FACTS O NO FACTS", "UFLUC", "18/12", 9, "8-15", "✅"],
   [811, "HUZZ", "FFA", "18/12", 18, "16+", "✅"],
-  [825, "19 CUP VALENCIA", "DDF", "19/12", 8, "8-15", "✅"],
-  [824, "COMPE DE FREESTYLE", "WOF", "19/12", 9, "8-15", "✅"],
-  [795, "CUADRO DEL TORNEO", "WOF", "14/12", 9, "8-15", "✅"]
+  [825, "19 CUP VALENCIA", "DDF", "19/12", 8, "8-15", "✅"]
  ]
 }

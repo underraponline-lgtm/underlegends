@@ -1,7 +1,13 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-19 7:35 PM ET",
- "listas": {},
+ "cuando": "2026-12-19 7:58 PM ET",
+ "listas": {
+  "cda1045f79": {
+   "porque": "el modelo da 90 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · en Discord se llama parecido · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Joven shenlong (en este evento)",
+   "regla": "R38"
+  }
+ },
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
@@ -377,6 +383,10 @@
   "79014d2886": {
    "porque": "la cuenta de Provenza se anotó sola como «xx» en 2 eventos y nunca coincidieron en una ronda",
    "r": "Es la misma persona"
+  },
+  "7dc6bf4187": {
+   "porque": "el modelo da 98 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · es la única cuenta del servidor que se llama así en Discord · una cuenta suya se llama así en Discord · NO: la bandera coincide con su país · su cuenta está en el servidor del evento · ya está en esa llave con su nombre (no la contesté sola: ya compitió en el #795 con su nombre)",
+   "r": "Es Adriagner"
   },
   "84fcd1de52": {
    "porque": "el modelo da 63 de 100: se anotó sola con ese nombre · en Discord se llama parecido · la bandera coincide con su país · su cuenta está en el servidor del evento",
