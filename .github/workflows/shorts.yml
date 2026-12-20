@@ -95,7 +95,7 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: |
-          grep -qE '"(historias|noches_reel|noches_mixto|semana_beat|tiktok|facebook)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
+          grep -qE '"(historias|noches_reel|noches_mixto|semana_beat|tiktok|facebook|x)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
           command -v ffmpeg > /dev/null && echo "ffmpeg: listo" || echo "ffmpeg: no se pudo"
       - name: Instagram, si es su turno
@@ -108,9 +108,9 @@ jobs:
           cd m && python instagram_calendario.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
       # 🎵 Y A TIKTOK, POR BUFFER (Dlx, 20/12/2026; m/tiktok.py): 6 por día, a otras horas que YouTube, hasta ponerse al día. Sale
       # sólo si está prendido (`tiktok` en datos/ig_interruptores.json). Nunca hace fallar el trabajo
-      - name: TikTok y Facebook, si es su turno
+      - name: TikTok, Facebook y X, si es su turno
         if: success() || failure()
-        timeout-minutes: 12
+        timeout-minutes: 16
         continue-on-error: true
         env:
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
@@ -121,6 +121,7 @@ jobs:
           cd m
           python tiktok.py --turno 2>/dev/null | grep -E '^tiktok:' || echo "tiktok: no anduvo"
           python tiktok.py --turno --facebook 2>/dev/null | grep -E '^facebook:' || echo "facebook: no anduvo"
+          python tiktok.py --turno --x 2>/dev/null | grep -E '^x:' || echo "x: no anduvo"
       # 🔗 MEJORES RIMAS CON EL LINK DE YOUTUBE (Dlx, 13/12/2026: «en mejores rimas, no quiero que el bot publique el video
       # en sí, sino el link de YouTube del canal de la misma batalla; así el bot se ahorra duplicar un video y hacemos más
       # visibilidad»). Al armar un evento, sus shorts quedan esperando en R2 (m/publicar_rimas.py); esta vuelta publica en

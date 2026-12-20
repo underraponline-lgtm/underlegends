@@ -20,7 +20,7 @@ on:
         required: true
         default: tiktok
         type: choice
-        options: [tiktok, facebook]
+        options: [tiktok, facebook, x]
 
 concurrency:
   group: tiktok
@@ -53,4 +53,4 @@ jobs:
           export UL_RAIZ="$GITHUB_WORKSPACE"
           # 🖼️ para ponerle su portada al video
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
-          cd m && python tiktok.py "--$QUE" "--$RED" 2> "$RUNNER_TEMP/e.txt" | grep -E '^(tiktok|facebook):' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"
+          cd m && python tiktok.py "--$QUE" "--$RED" 2> "$RUNNER_TEMP/e.txt" | grep -E '^(tiktok|facebook|x):' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"
