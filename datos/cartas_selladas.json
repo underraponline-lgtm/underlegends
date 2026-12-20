@@ -782,7 +782,7 @@
   },
   "Hades": {
    "competitivo": "00ebadf8592b:37b7a3f35f59",
-   "pais": "116521887974:0692d60fefa4",
+   "pais": "64fb36c967b9:0692d60fefa4",
    "servidor": "87b309ad184a:d5821bf6a6ae:980594",
    "temporada": "1ec2c4120108:34c540c53821"
   },
@@ -1410,7 +1410,7 @@
   },
   "Molusco": {
    "competitivo": "a27074a8cbb9:37b7a3f35f59",
-   "pais": "ddc9296753ad:0692d60fefa4",
+   "pais": "3a16a091c4d1:0692d60fefa4",
    "servidor": "f16310445aee:d5821bf6a6ae:9b22bf",
    "temporada": "72fbf4e5bcac:34c540c53821"
   },
@@ -1575,7 +1575,7 @@
   },
   "Oasis": {
    "competitivo": "a41f6e374e80:37b7a3f35f59",
-   "pais": "fe148f140c05:0692d60fefa4",
+   "pais": "a1f7dc6951bd:0692d60fefa4",
    "servidor": "8f32c6dc2ba4:d5821bf6a6ae:40a77e",
    "temporada": "bcd5984a497e:34c540c53821"
   },
@@ -1694,7 +1694,7 @@
   },
   "Prosu": {
    "competitivo": "8b5300a5dbd8:a8cac9f8e10a",
-   "pais": "68ab336fdb02:0692d60fefa4",
+   "pais": "957e28ba652f:0692d60fefa4",
    "servidor": "7bf73e514a36:d5821bf6a6ae:132451",
    "temporada": "d210da371719:fc80e10c1b4e"
   },
@@ -1797,7 +1797,7 @@
    "servidor": "abf97d64bf9b:d5821bf6a6ae:055f77"
   },
   "Rojaxxx Rapero": {
-   "servidor": "989bedd36963:d5821bf6a6ae:055f77"
+   "servidor": "459b9e19640a:d5821bf6a6ae:9e75da"
   },
   "Ronin": {
    "servidor": "be3ce96eb68f:d5821bf6a6ae:9e75da"
@@ -2523,5 +2523,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-20T17:03:20+00:00"
+ "cuando": "2026-12-20T17:19:46+00:00"
 }
