@@ -161,6 +161,7 @@ jobs:
           # 🏟️ las batallas de liga en el grabador (19/12/2026): 16 batallas reales de LKR y Ceuta, cuándo entra y cuándo sale, y (con
           # ffmpeg) la entrega por round. Sólo si ya está: entra con el grabador, que se sube de madrugada
           if [ -f grabador/ligas_prueba.js ]; then node grabador/ligas_prueba.js; fi
+          if [ -f grabador/voces_prueba.js ]; then node grabador/voces_prueba.js; fi
           # 👋 la bienvenida de DRA (28/11/2026): el texto de Dlx palabra por palabra, a quién suena, los botones, las sueltas, la
           # de varios y la oleada (la regla del anti-raid), y la memoria de discord.js (paquetes tirados y caché con tope)
           # (usa el discord.js de verdad, sin conectarse: 47 paquetes, sin nada que compilar)
