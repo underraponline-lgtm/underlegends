@@ -3384,6 +3384,8 @@ export const ZONA_BANDERA = {
   PA: 'America/Panama', PE: 'America/Lima', PR: 'America/Puerto_Rico',
   PY: 'America/Asuncion', SV: 'America/El_Salvador', UY: 'America/Montevideo',
   VE: 'America/Caracas',
+  // 🗽 «9 PM ET», «9 PM EST», «hora del este»: ver `cuando.ZONA_BANDERA`. No es una bandera (la 🇺🇸 sola sigue sin hora)
+  '*ESTE': 'America/New_York',
 };
 // 🔑 EL PAÍS ESCRITO, CUANDO NO HAY BANDERA (04/10/2026): «4 PM COLOMBIA» (el Red Bull de Urban salió sin hora en la
 // página) y «ARRANCA 7PM CHILE» (la ACADEMIA). Sin tildes y en mayúsculas. El mismo mapa que `cuando.PAIS_NOMBRE`
@@ -3392,7 +3394,10 @@ export const PAIS_NOMBRE = {
   'COSTA RICA': 'CR', CUBA: 'CU', 'REPUBLICA DOMINICANA': 'DO', ECUADOR: 'EC', ESPANA: 'ES',
   GUATEMALA: 'GT', HONDURAS: 'HN', MEXICO: 'MX', NICARAGUA: 'NI', PANAMA: 'PA', PERU: 'PE',
   'PUERTO RICO': 'PR', PARAGUAY: 'PY', 'EL SALVADOR': 'SV', URUGUAY: 'UY', VENEZUELA: 'VE',
+  MEX: 'MX', COL: 'CO',
 };
+/** La hora del este escrita. La misma que `cuando._ESTE` */
+const ESTE_RE = /\bHORA DEL ESTE\b|\bNUEVA YORK\b|\bNEW YORK\b|(?<=[\dMS.])\s*\(?\s*(?:ET|EST|EDT)\b/;
 /** El código del primer país escrito con todas las letras («4 PM COLOMBIA» -> `CO`), o `null` */
 export function paisEscrito(texto) {
   const t = sinTildes(texto);
@@ -3401,6 +3406,8 @@ export function paisEscrito(texto) {
     const m = new RegExp('\\b' + nombre + '\\b').exec(t);
     if (m && (!mejor || m.index < mejor[0])) mejor = [m.index, cc];
   }
+  const e = ESTE_RE.exec(t);
+  if (e && (!mejor || e.index < mejor[0])) mejor = [e.index, '*ESTE'];
   return mejor ? mejor[1] : null;
 }
 const BANDERA_RE = /([\u{1F1E6}-\u{1F1FF}])([\u{1F1E6}-\u{1F1FF}])/u;

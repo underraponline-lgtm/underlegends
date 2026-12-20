@@ -132,6 +132,9 @@ ZONA_BANDERA = {
     'PA': 'America/Panama', 'PE': 'America/Lima', 'PR': 'America/Puerto_Rico',
     'PY': 'America/Asuncion', 'SV': 'America/El_Salvador', 'UY': 'America/Montevideo',
     'VE': 'America/Caracas',
+    # 🗽 «9 PM ET», «9 PM EST» o «hora del este» (20/12/2026): así escribe DRA sus horas, y no entraban al calendario. No es
+    # una bandera: la 🇺🇸 sola sigue sin hora, porque tiene varios husos
+    '*ESTE': 'America/New_York',
 }
 _BANDERA = re.compile('([\U0001F1E6-\U0001F1FF])([\U0001F1E6-\U0001F1FF])')
 #: 🔑 EL PAÍS ESCRITO, CUANDO NO HAY BANDERA (04/10/2026): Urban anunció su Red Bull con «4 PM COLOMBIA» y la
@@ -142,7 +145,10 @@ PAIS_NOMBRE = {
     'COSTA RICA': 'CR', 'CUBA': 'CU', 'REPUBLICA DOMINICANA': 'DO', 'ECUADOR': 'EC', 'ESPANA': 'ES',
     'GUATEMALA': 'GT', 'HONDURAS': 'HN', 'MEXICO': 'MX', 'NICARAGUA': 'NI', 'PANAMA': 'PA', 'PERU': 'PE',
     'PUERTO RICO': 'PR', 'PARAGUAY': 'PY', 'EL SALVADOR': 'SV', 'URUGUAY': 'UY', 'VENEZUELA': 'VE',
+    'MEX': 'MX', 'COL': 'CO',
 }
+#: la hora del este escrita: con palabras, o ET / EST / EDT pegado a la hora («est» y «et» sueltos no dicen nada)
+_ESTE = re.compile(r'\bHORA DEL ESTE\b|\bNUEVA YORK\b|\bNEW YORK\b|(?<=[\dMS.])\s*\(?\s*(?:ET|EST|EDT)\b')
 
 
 def _pais_escrito(texto):
@@ -150,6 +156,9 @@ def _pais_escrito(texto):
     t = _sin_tildes(texto)
     hallados = [(m.start(), cc) for nombre, cc in PAIS_NOMBRE.items()
                 for m in [re.search(r'\b%s\b' % nombre, t)] if m]
+    e = _ESTE.search(t)
+    if e:
+        hallados.append((e.start(), '*ESTE'))
     return min(hallados)[1] if hallados else None
 #: «22:30», «22.30», «22h30» / «23 HS», «23hs», y «8 pm» o «8:30 PM»
 _HHMM = re.compile(r'(?<![\d/])(\d{1,2})[:.h](\d{2})(?!\d)\s*(?:([ap])\.?\s*m\b\.?)?', re.I)
@@ -612,6 +621,10 @@ def _self_check():
        'sin bandera, como siempre: sin hora')
     ok(hora_bandera('21:00 🇺🇸', '2026-09-26T00:57:15', '') is None,
        'EE.UU. tiene varios husos: sin hora')
+    for h in ('9 PM ET', '9 pm est', '21:00 ET', '9 PM (ET)', '9:00 p. m. hora del este', '9 PM, hora de Nueva York', '9 pm est, 8 pm 🇲🇽'[:8]):
+        ok(hora_bandera(h, '2026-12-20T19:00:00', 'lunes 21 de diciembre') == '2026-12-22T02:00:00', '«%s» es la hora del este' % h)
+    ok(hora_bandera('9 PM este lunes', '2026-12-20T19:00:00', '') is None, '«este lunes» no es una zona')
+    ok(hora_bandera('4 PM mex,5 PM Col', '2026-12-20T19:00:00', '') == '2026-12-20T22:00:00', '«4 PM mex»: la de México')
     ok(hora_bandera('RANGO 1/8 🇨🇱', '2026-09-26T00:57:15', '') is None,
        'un «1/8» no es una hora')
 
