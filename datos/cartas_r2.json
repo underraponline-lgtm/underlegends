@@ -434,6 +434,14 @@
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ayurveda/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ayurveda/sv-dra.webp"
  },
+ "bandaky": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bandaky/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bandaky/sv-ch.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bandaky/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bandaky/sv-ffa.webp",
+  "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bandaky/sv-sr.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/bandaky/temporada.webp"
+ },
  "basik": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/basik/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/basik/sv-acad.webp",
@@ -1045,6 +1053,14 @@
   "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/david/sv-fvs.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/david/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/david/temporada.webp"
+ },
+ "dbeze": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dbeze/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dbeze/sv-ch.webp",
+  "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dbeze/sv-ddf.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dbeze/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dbeze/sv-ffa.webp",
+  "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dbeze/sv-urbf.webp"
  },
  "dcet": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dcet/bloq-competitivo.webp",
@@ -1732,6 +1748,11 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/gero/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/gero/temporada.webp"
  },
+ "gerson": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/gerson/servidor.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/gerson/sv-ch.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/gerson/sv-dra.webp"
+ },
  "gezelmp": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/gezelmp/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/gezelmp/sv-ch.webp",
@@ -1745,6 +1766,10 @@
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ghost/sv-ch.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ghost/sv-dra.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ghost/temporada.webp"
+ },
+ "giannn": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/giannn/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/giannn/sv-dra.webp"
  },
  "giovik": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/giovik/servidor.webp",
@@ -2062,6 +2087,10 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/itohimo/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/itohimo/temporada.webp"
  },
+ "itsluis": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/itsluis/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/itsluis/sv-dra.webp"
+ },
  "ivareldeshuesado": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ivareldeshuesado/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ivareldeshuesado/sv-dra.webp"
@@ -2172,6 +2201,11 @@
   "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/jobaking/sv-fvs.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/jobaking/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/jobaking/temporada.webp"
+ },
+ "johant": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/johant/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/johant/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/johant/sv-ffa.webp"
  },
  "johao": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/johao/bloq-competitivo.webp",
