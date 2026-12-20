@@ -11690,7 +11690,7 @@
      0
     ],
     "Oasis": [
-     1,
+     2,
      0,
      1,
      0,
@@ -12263,13 +12263,6 @@
      0,
      0
     ],
-    "w/ Park Ji-Sung🇰🇷": [
-     1,
-     0,
-     4,
-     0,
-     0
-    ],
     "yinn": [
      1,
      0,
@@ -12382,7 +12375,6 @@
     "pipisitoflow🇻🇪": 300,
     "rodrilp": 600,
     "romeo": 300,
-    "w/ Park Ji-Sung🇰🇷": 300,
     "yinn": 300
    }
   },
@@ -14215,10 +14207,10 @@
      0
     ],
     "Erian": [
-     "Makmah",
+     "Oasis",
      "escena",
      null,
-     1
+     0
     ],
     "Erik": [
      "crakero",
@@ -16437,12 +16429,6 @@
      ],
      0
     ],
-    "w/ Park Ji-Sung🇰🇷": [
-     "Revo",
-     "escena",
-     null,
-     0
-    ],
     "wolffe": [
      "Jupiter",
      "escena",
@@ -18027,7 +18013,7 @@
     "EIDP": 900,
     "Eber": 300,
     "EmiZor": 300,
-    "Erian": 900,
+    "Erian": 300,
     "Flash": 300,
     "Flow real": 300,
     "Focox": 300,
@@ -21790,12 +21776,6 @@
      ],
      0
     ],
-    "w/ Park Ji-Sung🇰🇷": [
-     "Sankabel",
-     "escena",
-     null,
-     0
-    ],
     "yinn": [
      "Snow",
      "revancha",
@@ -24167,8 +24147,8 @@
     },
     "Oasis": {
      "d": [
-      1,
-      4
+      4,
+      6
      ],
      "s": [
       "FFA",
@@ -31602,7 +31582,7 @@
   "Emily Family": 300,
   "Enkil": 300,
   "Eremita 🇦🇷": 300,
-  "Erian": 12800,
+  "Erian": 12200,
   "Erik": 2200,
   "Erizo": 300,
   "Evangeline": 2700,
@@ -31972,7 +31952,6 @@
   "tato": 300,
   "tierra sin atmosfera": 300,
   "viper": 600,
-  "w/ Park Ji-Sung🇰🇷": 300,
   "wei shenlong": 300,
   "wosito": 300,
   "yinn": 8900,

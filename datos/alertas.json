@@ -38,15 +38,8 @@
   "2v2 2 · FDS · 23/10 · cuartos · Revo🇻🇪 + xubaru🇻🇪 🆚 Scot 🇵🇪 - Sosa 🇺🇾 + mientras": "2026-10-26T05:32:19.335316+00:00",
   "BATALLA 1 · WOF · 09/12 · cuartos · Juanki 🇪🇸 🆚 Ojitos canábicos 🇨🇱": "2026-12-19T21:08:23.733040+00:00",
   "BATALLA 1 · WOF · 09/12 · cuartos · Xplicit🇨🇱 🆚 Krish 🇪🇸": "2026-12-19T21:08:23.733040+00:00",
-  "Backtime · FFA · 25/11 · cuartos · Drakm 🇭🇳 🆚 apolo🇦🇷": "2026-12-20T05:43:09.127836+00:00",
-  "Backtime · FFA · 25/11 · octavos · McK 🇨🇴 🆚 Deko 🇦🇷": "2026-12-20T05:43:09.127836+00:00",
-  "Backtime · FFA · 25/11 · octavos · Miniboy🇨🇱 🆚 1001 el porno en persona 🇨🇴": "2026-12-20T05:43:09.127836+00:00",
   "CHOP COMPE x LA CREW · ACAD · 28/11 · octavos · GCNEHITOR 🇻🇪 🆚 Domi🇵🇪": "2026-11-28T22:19:10.809709+00:00",
   "Crisz vsMi lidel · WOF · 01/12 · cuartos · Sin límites 🇵🇪 🆚 Vice 🇨🇷": "2026-12-19T21:08:23.733040+00:00",
-  "__ DESGRACIAS EN TOKYO VOL 34 2vs2 __ · FFA · 22/11 · octavos · ARIAXER 🇦🇷 + JCREYES 🇻🇪 🆚 MOLUSCO 🇦🇷 + MATHIAS 🇻🇪": "2026-12-20T05:43:09.127836+00:00",
-  "__ DESGRACIAS EN TOKYO VOL 34 2vs2 __ · FFA · 22/11 · octavos · FAMILIAFORTUNAYEXITO 🇨🇱 + NHP 🇨🇱 🆚 ANTROPOMORFO 🇨🇱 + CRONOX 🇨🇱": "2026-12-20T05:43:09.127836+00:00",
-  "__ DESGRACIAS EN TOKYO VOL 34 2vs2 __ · FFA · 22/11 · octavos · Santi 🇦🇷 + Eremita 🇦🇷 🆚 GEOKA 🇦🇷 + SAELMK 🇩🇴": "2026-12-20T05:43:09.127836+00:00",
-  "__ DESGRACIAS EN TOKYO VOL 34 2vs2 __ · FFA · 22/11 · octavos · ojo 🇵🇾 + CyK 🇦🇷 🆚 ZIGNOS 🇩🇴 + NEO 🇦🇷": "2026-12-20T05:43:09.127836+00:00",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM · WOF · 25/11 · cuartos · Mayeuti 🆚 player🇻🇪": "2026-12-19T21:08:23.733040+00:00",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 25/11 · cuartos · Molusco 🇦🇷 🆚 gus 🇺🇾": "2026-12-19T21:08:23.733040+00:00",
   "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 · WOF · 28/11 · semifinales · fabris + Rflow 🆚 Vice + Marcos": "2026-12-01T08:05:31.612276+00:00"
@@ -58,6 +51,10 @@
  "ciclo:dibujar": {
   "t": "2026-12-20T07:43:42.861747+00:00",
   "texto": "El ciclo, en «dibujar», se cortó antes de terminar (20/12 2:43 AM ET): llegó a su tiempo máximo o alguien la canceló. Lo que alcanzó a sellar queda; el resto sigue en la próxima corrida.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/50585559616"
+ },
+ "filas": {
+  "t": "2026-12-20T08:05:33.602488+00:00",
+  "texto": "El objeto lleva 2.3 millones de filas leídas hoy, de 5 millones, y a este ritmo se acaban cerca de las 20/12 12:54 PM ET (el día de Cloudflare se renueva a las 20/12 7:00 PM ET). Si se acaban se cae entrar con Discord, lo en vivo y los avisos. Lo que más lee: `python herramientas/uso.py`."
  },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",

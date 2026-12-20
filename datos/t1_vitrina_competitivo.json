@@ -3,7 +3,7 @@
  "cabecera": ["#", "Rapero", "Sv", "Rango", "Ev", "Score", "Confianza", "⚡ Eficiencia", "🎯 Consistencia", "👑 Dominancia", "🔥 Racha", "🌍 Diversidad", "Posición # Temporada"],
  "filas": [
   [1, "Over", "FFA", "SS", 19, 79.3, 0.98, 99, 99, 95, 69, 28, "12º"],
-  [2, "Oasis", "FFA", "SS", 59, 77.8, 1, 89, 98, 100, 100, 5, "2º"],
+  [2, "Oasis", "FFA", "SS", 60, 77.5, 1, 88, 98, 100, 100, 5, "2º"],
   [3, "PRAISERIZA", "FFA", "SS", 30, 75.8, 1, 89, 100, 100, 69, 8, "7º"],
   [4, "Panchok", "WOF", "S", 30, 70.2, 1, 84, 86, 73, 62, 35, "4º"],
   [5, "Liberia", "FFA", "S", 27, 69.9, 1, 75, 100, 59, 92, 28, "21º"],
