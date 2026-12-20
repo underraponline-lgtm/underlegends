@@ -2034,17 +2034,6 @@
    "vence": "2026-12-09T02:56:28+00:00",
    "vencido": true
   },
-  "Geremy": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-26T03:39:52+00:00",
-   "did": "695434161108025354",
-   "evento": "Backtime",
-   "n": 697,
-   "sv": "FFA",
-   "vence": "2026-12-03T03:39:52+00:00",
-   "vencido": true
-  },
   "Ghost": {
    "con": null,
    "cumplido": "",
@@ -2113,17 +2102,6 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
-   "vencido": true
-  },
-  "HJT": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-26T03:39:52+00:00",
-   "did": "1517375729946333292",
-   "evento": "Backtime",
-   "n": 697,
-   "sv": "FFA",
-   "vence": "2026-12-03T03:39:52+00:00",
    "vencido": true
   },
   "HOTU": {
@@ -6144,7 +6122,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-11-22T22:47:46+00:00",
-   "did": "",
+   "did": "1455134630171639931",
    "evento": "DESGRACIAS EN TOKYO VOL 34 2vs2",
    "n": 828,
    "sv": "FFA",

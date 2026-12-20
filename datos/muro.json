@@ -160,19 +160,19 @@
 "temporada"
 ]
 },
-"dios": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "provenza": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"dios": {
+"rg": "B",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -592,7 +592,7 @@
 "rg": "",
 "c": []
 },
-"leonart": {
+"julda": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -601,7 +601,7 @@
 "temporada"
 ]
 },
-"julda": {
+"leonart": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -613,18 +613,6 @@
 "eidp": {
 "rg": "C",
 "c": []
-},
-"monet": {
-"rg": "C",
-"c": []
-},
-"lilnano": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "polosport": {
 "rg": "C",
@@ -671,6 +659,18 @@
 },
 "1200": {
 "rg": "E",
+"c": []
+},
+"lilnano": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"monet": {
+"rg": "C",
 "c": []
 },
 "ariaxer": {
@@ -813,19 +813,19 @@
 "temporada"
 ]
 },
-"gus": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "trelok": {
 "rg": "B",
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"gus": {
+"rg": "D",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1261,13 +1261,6 @@
 "temporada"
 ]
 },
-"lalox": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "tho": {
 "rg": "",
 "c": [
@@ -1354,6 +1347,13 @@
 "rg": "",
 "c": []
 },
+"lalox": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "inku": {
 "rg": "",
 "c": [
@@ -1374,13 +1374,6 @@
 "rg": "",
 "c": []
 },
-"kochi": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "compare": {
 "rg": "",
 "c": []
@@ -1388,6 +1381,13 @@
 "rt": {
 "rg": "",
 "c": []
+},
+"kochi": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
 },
 "19": {
 "rg": "",
@@ -9070,7 +9070,7 @@
 "vandu": 2,
 "panchok": 1,
 "carlosss": 3,
-"liberia": 0,
+"liberia": 1,
 "colesito": 1,
 "agus": 3,
 "mrstillballin": 5,

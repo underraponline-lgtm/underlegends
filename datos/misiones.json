@@ -15458,7 +15458,7 @@
       "09/10",
       "cuartos"
      ],
-     1
+     0
     ],
     "Puppy": [
      "Player",
@@ -16515,13 +16515,6 @@
      0,
      0
     ],
-    "AbrahamSRRL": [
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Adriagner": [
      0,
      1,
@@ -16763,7 +16756,7 @@
     "Dios": [
      1,
      4,
-     9,
+     7,
      0,
      0
     ],
@@ -16783,8 +16776,8 @@
     ],
     "Drexx": [
      1,
-     3,
-     3,
+     1,
+     1,
      0,
      0
     ],
@@ -16900,13 +16893,6 @@
      0,
      0
     ],
-    "Geremy": [
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "Gian": [
      1,
      0,
@@ -16929,20 +16915,13 @@
      0
     ],
     "Gus": [
-     1,
-     1,
-     1,
      0,
-     0
-    ],
-    "HAT": [
-     1,
      0,
      0,
      0,
      0
     ],
-    "HJT": [
+    "HAT": [
      1,
      0,
      0,
@@ -17034,7 +17013,7 @@
      0
     ],
     "Kochi": [
-     1,
+     0,
      0,
      0,
      0,
@@ -17152,17 +17131,10 @@
      0,
      0
     ],
-    "Liberia": [
-     1,
-     1,
-     1,
-     0,
-     0
-    ],
     "Lilñaño": [
      1,
-     3,
-     3,
+     2,
+     2,
      0,
      0
     ],
@@ -17329,8 +17301,8 @@
     ],
     "Monet": [
      1,
+     2,
      3,
-     5,
      0,
      0
     ],
@@ -18024,7 +17996,6 @@
    "pts": {
     "19 FLEIVA WACK": 600,
     "AbrahamH": 900,
-    "AbrahamSRRL": 300,
     "Agus": 300,
     "Akuseru": 300,
     "Andres": 300,
@@ -18050,7 +18021,7 @@
     "Dios": 2900,
     "Dominick": 600,
     "Drakm": 300,
-    "Drexx": 900,
+    "Drexx": 300,
     "Dynoco": 300,
     "Dyzz": 300,
     "EIDP": 900,
@@ -18061,13 +18032,10 @@
     "Flow real": 300,
     "Focox": 300,
     "Geoka": 300,
-    "Geremy": 300,
     "Gian": 300,
     "Gocho": 900,
     "Guess": 300,
-    "Gus": 300,
     "HAT": 300,
-    "HJT": 300,
     "Inku": 300,
     "Itohimo": 600,
     "Ivan": 300,
@@ -18076,7 +18044,6 @@
     "Julix": 300,
     "Kaizz": 300,
     "Keider": 300,
-    "Kochi": 300,
     "Konan": 300,
     "Kronos": 300,
     "Kuni": 300,
@@ -18086,8 +18053,7 @@
     "Lalox": 300,
     "Leiter": 300,
     "Leonart": 300,
-    "Liberia": 300,
-    "Lilñaño": 900,
+    "Lilñaño": 300,
     "LitKunai": 300,
     "Lobatn": 300,
     "Lord Viruzz": 300,
@@ -18105,7 +18071,7 @@
     "Miniboy": 300,
     "Minis": 300,
     "Mito": 900,
-    "Monet": 2900,
+    "Monet": 300,
     "NC": 300,
     "NXUZ": 300,
     "Nickinicolebana 🇦🇷": 300,
@@ -18120,7 +18086,7 @@
     "PichulaMc": 300,
     "Player": 300,
     "Prosu": 300,
-    "Provenza": 900,
+    "Provenza": 300,
     "Pulido": 300,
     "Raxo": 300,
     "Respetadorde mujeres 🇨🇽": 300,
@@ -18368,6 +18334,16 @@
       "WOF"
      ]
     },
+    "DarnBless": {
+     "d": [
+      5,
+      6
+     ],
+     "s": [
+      "WOF",
+      "CH"
+     ]
+    },
     "Deko": {
      "d": [
       0,
@@ -18436,8 +18412,8 @@
     },
     "EIDP": {
      "d": [
-      5,
-      6
+      0,
+      5
      ],
      "s": [
       "FFA",
@@ -18455,6 +18431,15 @@
      "s": [
       "ACAD",
       "DDF"
+     ]
+    },
+    "Efimero": {
+     "d": [
+      5
+     ],
+     "s": [
+      "WOF",
+      "CH"
      ]
     },
     "EmiZor": {
@@ -18504,16 +18489,6 @@
      ],
      "s": [
       "FFA"
-     ]
-    },
-    "Gus": {
-     "d": [
-      2,
-      5
-     ],
-     "s": [
-      "FFA",
-      "ACAD"
      ]
     },
     "Inku": {
@@ -18590,16 +18565,6 @@
       "CEU"
      ]
     },
-    "LRS": {
-     "d": [
-      0,
-      3
-     ],
-     "s": [
-      "FFA",
-      "CH"
-     ]
-    },
     "Lalox": {
      "d": [
       3,
@@ -18612,7 +18577,6 @@
     },
     "Lilñaño": {
      "d": [
-      2,
       5
      ],
      "s": [
@@ -18850,16 +18814,6 @@
      "s": [
       "WOF",
       "ACAD"
-     ]
-    },
-    "Paria": {
-     "d": [
-      3,
-      6
-     ],
-     "s": [
-      "FFA",
-      "CH"
      ]
     },
     "Pcyka": {
@@ -19123,16 +19077,6 @@
       "FFA"
      ]
     },
-    "crakero": {
-     "d": [
-      1,
-      4
-     ],
-     "s": [
-      "FFA",
-      "ACAD"
-     ]
-    },
     "doble h": {
      "d": [],
      "s": [
@@ -19252,17 +19196,6 @@
      ],
      0
     ],
-    "AbrahamSRRL": [
-     "Lilñaño",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
-     0
-    ],
     "Abyssus": [
      "Lalox",
      "revancha",
@@ -19293,7 +19226,7 @@
      0
     ],
     "Agus": [
-     "Soulb",
+     "MaYeuTyK",
      "escena",
      null,
      0
@@ -19938,17 +19871,6 @@
      ],
      0
     ],
-    "Geremy": [
-     "Monet",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
-     0
-    ],
     "Gian": [
      "BLITZ",
      "escena",
@@ -19984,24 +19906,13 @@
      0
     ],
     "Gus": [
-     "Dios",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "cuartos"
-     ],
+     "Ariaxer",
+     "escena",
+     null,
      1
     ],
     "HAT": [
      "Sanito",
-     "escena",
-     null,
-     0
-    ],
-    "HJT": [
-     "Lalox",
      "escena",
      null,
      0
@@ -20088,7 +19999,7 @@
      0
     ],
     "JEIXDER": [
-     "Gus",
+     "Deuxs",
      "escena",
      null,
      0
@@ -20122,7 +20033,7 @@
      0
     ],
     "Juanpa": [
-     "Kourier",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -20230,14 +20141,9 @@
      0
     ],
     "Kochi": [
-     "Drexx",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
+     "Efimero",
+     "escena",
+     null,
      0
     ],
     "Konan": [
@@ -20334,7 +20240,7 @@
      0
     ],
     "LRS": [
-     "OKAM",
+     "Dios",
      "escena",
      null,
      0
@@ -20396,27 +20302,11 @@
      null,
      0
     ],
-    "Liberia": [
-     "Drexx",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "cuartos"
-     ],
-     0
-    ],
     "Lilñaño": [
-     "Monet",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "cuartos"
-     ],
-     0
+     "Kuni",
+     "escena",
+     null,
+     1
     ],
     "LitKunai": [
      "SONIC_DORADITO",
@@ -20454,7 +20344,7 @@
      0
     ],
     "Lvel": [
-     "LRS",
+     "Dios",
      "escena",
      null,
      0
@@ -20550,7 +20440,7 @@
      0
     ],
     "Marcos": [
-     "Chop",
+     "LAST",
      "escena",
      null,
      0
@@ -20882,10 +20772,10 @@
      0
     ],
     "Paria": [
-     "Keider",
+     "DarnBless",
      "escena",
      null,
-     1
+     0
     ],
     "Pcyka": [
      "OG",
@@ -21023,7 +20913,7 @@
      0
     ],
     "Rodas": [
-     "crakero",
+     "Julda",
      "escena",
      null,
      0
@@ -21332,7 +21222,7 @@
      0
     ],
     "Tenor": [
-     "Paria",
+     "Player",
      "escena",
      null,
      0
@@ -22237,7 +22127,7 @@
     "DANCOLL": [
      0,
      1,
-     3,
+     2,
      0,
      0,
      0
@@ -23548,7 +23438,7 @@
     "Lambroggini": 1300,
     "Leiter": 300,
     "Leonart": 1500,
-    "Lilñaño": 300,
+    "Lilñaño": 900,
     "Lvel": 300,
     "MCO": 2900,
     "MD": 300,
@@ -23574,7 +23464,7 @@
     "OKAM": 300,
     "Oasis": 900,
     "PRAISERIZA": 300,
-    "Paria": 900,
+    "Paria": 300,
     "Pcyka": 1900,
     "Provenza": 900,
     "Refran": 1000,
@@ -23872,6 +23762,16 @@
       "CH"
      ]
     },
+    "EIDP": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
+     ]
+    },
     "EmiZor": {
      "d": [
       6
@@ -24055,12 +23955,11 @@
     },
     "Lilñaño": {
      "d": [
-      2,
       5
      ],
      "s": [
-      "FFA",
-      "ACAD"
+      "ACAD",
+      "DDS"
      ]
     },
     "Lord Viruzz": {
@@ -24572,17 +24471,6 @@
      ],
      0
     ],
-    "AbrahamSRRL": [
-     "Lilñaño",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
-     0
-    ],
     "Abyssus": [
      "Sanito",
      "revancha",
@@ -24797,7 +24685,7 @@
      0
     ],
     "CJ": [
-     "Julda",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -25366,17 +25254,6 @@
      ],
      0
     ],
-    "Geremy": [
-     "Monet",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
-     0
-    ],
     "Gian": [
      "Six",
      "revancha",
@@ -25424,12 +25301,6 @@
     ],
     "HAT": [
      "Leiter",
-     "escena",
-     null,
-     0
-    ],
-    "HJT": [
-     "Lalox",
      "escena",
      null,
      0
@@ -25520,7 +25391,7 @@
      0
     ],
     "Juanpa": [
-     "Julda",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -25578,14 +25449,9 @@
      0
     ],
     "Kochi": [
-     "Drexx",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "octavos"
-     ],
+     "Kuni",
+     "escena",
+     null,
      0
     ],
     "Konan": [
@@ -25720,19 +25586,8 @@
      ],
      0
     ],
-    "Liberia": [
-     "Drexx",
-     "revancha",
-     [
-      697,
-      "FFA",
-      "25/11",
-      "cuartos"
-     ],
-     0
-    ],
     "Lilñaño": [
-     "ONZASS",
+     "Julda",
      "escena",
      null,
      0
@@ -26152,7 +26007,7 @@
      0
     ],
     "ONZASS": [
-     "Lilñaño",
+     "MTZ",
      "escena",
      null,
      0
@@ -26237,7 +26092,7 @@
      0
     ],
     "Player": [
-     "Andres",
+     "EIDP",
      "escena",
      null,
      0
@@ -26626,7 +26481,7 @@
      0
     ],
     "Tuca": [
-     "Player",
+     "EIDP",
      "escena",
      null,
      0
@@ -26684,7 +26539,7 @@
      0
     ],
     "Volk": [
-     "Julda",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -28283,7 +28138,6 @@
     },
     "Gus": {
      "d": [
-      2,
       5
      ],
      "s": [
@@ -29618,7 +29472,7 @@
      0
     ],
     "Lalox": [
-     "Rbk",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -29896,7 +29750,7 @@
      0
     ],
     "NC": [
-     "Dios",
+     "Agus",
      "escena",
      null,
      0
@@ -31647,7 +31501,6 @@
   "AREZ": 600,
   "Abraham": 300,
   "AbrahamH": 4000,
-  "AbrahamSRRL": 300,
   "Abyssus": 8000,
   "Adriagner": 7600,
   "Adrianex": 300,
@@ -31729,7 +31582,7 @@
   "Dominick": 7100,
   "Drakm": 600,
   "Drelain": 300,
-  "Drexx": 6100,
+  "Drexx": 5500,
   "Drezz🇵🇪": 300,
   "Drope": 600,
   "Dynoco": 5900,
@@ -31774,17 +31627,15 @@
   "Garzxi": 300,
   "Gcnehitor": 300,
   "Geoka": 8500,
-  "Geremy": 300,
   "Gero": 300,
   "Gian": 300,
   "Global Hustler": 1600,
   "Gocho": 3700,
   "Guess": 6400,
-  "Gus": 2400,
+  "Gus": 2100,
   "HAT": 300,
   "HAT 🇦🇷": 600,
   "HH": 300,
-  "HJT": 300,
   "HOTU": 1000,
   "Hades": 300,
   "Hardcore": 300,
@@ -31837,7 +31688,7 @@
   "Keozz": 1000,
   "Keplatoo🇪🇸": 600,
   "Kminant": 900,
-  "Kochi": 600,
+  "Kochi": 300,
   "Kochi2011": 2900,
   "Konan": 300,
   "Koppakidd": 300,
@@ -31868,7 +31719,7 @@
   "Leonart": 4900,
   "Leyenda": 1200,
   "Liam": 300,
-  "Liberia": 8300,
+  "Liberia": 8000,
   "Lilñaño": 3000,
   "LitKunai": 900,
   "Lobatn": 300,
@@ -31919,7 +31770,7 @@
   "Mochi DG": 600,
   "Molt": 900,
   "Molusco": 9000,
-  "Monet": 5700,
+  "Monet": 3100,
   "Mony": 300,
   "Mosquitrap 🦟": 5600,
   "Motera": 4500,
@@ -31956,7 +31807,7 @@
   "PROMETHEUS BIB 🇨🇴": 300,
   "PUNISHER": 600,
   "Panchok": 13100,
-  "Paria": 3000,
+  "Paria": 2400,
   "Pcyka": 2500,
   "Personality": 300,
   "PichulaMc": 11300,
@@ -31968,7 +31819,7 @@
   "Presagio": 5100,
   "Prodigy": 300,
   "Prosu": 4400,
-  "Provenza": 8100,
+  "Provenza": 7500,
   "Pulido": 300,
   "Puppy": 1000,
   "ROSMEL 🇻🇪": 300,
