@@ -83141,7 +83141,7 @@
   ],
   "n": 795,
   "nombre": "CUADRO DEL TORNEO",
-  "participantes": 14,
+  "participantes": 9,
   "rondas": [
    {
     "b": [
@@ -83163,19 +83163,19 @@
      ],
      [
       [
+       "8Ball pool🇨🇨",
+       "Apotheosis 🇵🇦"
+      ],
+      "8Ball pool🇨🇨",
+      ""
+     ],
+     [
+      [
        "MCO",
        "EmiZor"
       ],
       "MCO",
       "ganador: ✅ Decidir"
-     ],
-     [
-      [
-       "8Ball pool🇨🇨",
-       "Apotheosis 🇵🇦"
-      ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -83184,19 +83184,19 @@
     "b": [
      [
       [
-       "Meta",
-       "LAST"
+       "LAST",
+       "Meta"
       ],
-      "Meta",
-      "ganador: ✅ Decidir; Walk-in 1: Last🇺🇾"
+      "LAST",
+      "Walk-in 1: Last🇺🇾"
      ],
      [
       [
-       "DarnBless",
-       "Ganador batalla 4"
+       "8Ball pool🇨🇨",
+       "DarnBless"
       ],
-      "DarnBless",
-      "ganador: ✅ Decidir; Walk-in 1: Ganador batalla 4"
+      "8Ball pool🇨🇨",
+      ""
      ]
     ],
     "r": "Semifinales"
@@ -83205,11 +83205,11 @@
     "b": [
      [
       [
-       "Ganador semifinal 1",
-       "Ganador semifinal 2"
+       "8Ball pool🇨🇨",
+       "LAST"
       ],
-      "Ganador semifinal 1",
-      "ganador: ✅ Decidir; Walk-in 2: Ganador semifinal 1; Walk-in 2: Ganador semifinal 2"
+      "8Ball pool🇨🇨",
+      ""
      ]
     ],
     "r": "Final"
@@ -83217,6 +83217,31 @@
   ],
   "sv": "WOF",
   "tabla": [
+   [
+    "8Ball pool🇨🇨",
+    "Campeón",
+    7500
+   ],
+   [
+    "DarnBless",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Meta",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LAST",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Apotheosis 🇵🇦",
+    "Cuartos",
+    2000
+   ],
    [
     "EmiZor",
     "Cuartos",
@@ -83231,26 +83256,6 @@
     "hvnzo",
     "Cuartos",
     2000
-   ],
-   [
-    "Ganador semifinal 1",
-    "Campeón",
-    1875
-   ],
-   [
-    "Ganador batalla 4",
-    "Semifinal",
-    1750
-   ],
-   [
-    "LAST",
-    "Semifinal",
-    1750
-   ],
-   [
-    "Ganador semifinal 2",
-    "Subcampeón",
-    1250
    ]
   ],
   "ver": {

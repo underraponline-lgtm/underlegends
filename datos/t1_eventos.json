@@ -231,7 +231,6 @@
   [658, "MULTIVERS VIDA O MUERTE", "LKR", "12/11", 9, "8-15", "✅"],
   [778, "COMPETENCIA 1 VS 1", "LKR", "12/11", 9, "8-15", "✅"],
   [775, "SNAKE INSIGNIA", "SR", "08/12", 8, "8-15", "✅"],
-  [795, "CUADRO DEL TORNEO", "WOF", "14/12", 14, "8-15", "✅"],
   [491, "FATS BATTLES PALOOZA FECHA 7", "ACAD", "19/10", 32, "16+", "✅"],
   [792, "(sin titulo) 9:34 PM", "LKR", "16/11", 8, "8-15", "✅"],
   [504, "FATS BATTLES PALOOZA FECHA 8", "ACAD", "23/10", 34, "16+", "✅"],
@@ -456,6 +455,7 @@
   [810, "FACTS O NO FACTS", "UFLUC", "18/12", 9, "8-15", "✅"],
   [811, "HUZZ", "FFA", "18/12", 18, "16+", "✅"],
   [825, "19 CUP VALENCIA", "DDF", "19/12", 8, "8-15", "✅"],
-  [824, "COMPE DE FREESTYLE", "WOF", "19/12", 9, "8-15", "✅"]
+  [824, "COMPE DE FREESTYLE", "WOF", "19/12", 9, "8-15", "✅"],
+  [795, "CUADRO DEL TORNEO", "WOF", "14/12", 9, "8-15", "✅"]
  ]
 }
