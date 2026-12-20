@@ -1,4 +1,4 @@
-// 🎤 La prueba de las salas de cypher (bot/salas.js, 14/12/2026): el turno en el apodo («🎤1 · Valen», sólo a quien le cambia
+// 🎤 La prueba de las salas de cypher (bot/salas.js, 14/12/2026): el turno en el apodo («🎤 1 · Valen», sólo a quien le cambia
 // y de vuelta al suyo al salir), el panel fijo (dentro de los topes de Discord, sin que suene nadie, publicado una vez), lo que
 // puede el líder y lo que no, la votación por mayoría (sale y no puede volver por un rato) y que el permiso se saque solo.
 // Con una base de verdad (node:sqlite) y un Discord de mentira.
@@ -17,8 +17,8 @@ const CANAL = '710000000000000001';
 // ── lo puro ───────────────────────────────────────────────────────────────────────────────────────────────────────
 ok(SA.reordenar([], [{ q: B, t: 2 }, { q: A, t: 1 }]).join() === [A, B].join(), 'el orden es el de llegada: el primero es el líder');
 ok(SA.reordenar([A, B, C], [{ q: A, t: 1 }, { q: C, t: 3 }, { q: D, t: 9 }]).join() === [A, C, D].join(), 'si alguien se va, los de atrás suben; el nuevo, al final');
-ok(SA.APODO(1, 'Valen') === '🎤1 · Valen' && [...SA.APODO(12, 'x'.repeat(60))].length <= 32, 'el apodo «🎤1 · Valen», nunca más de 32');
-ok(SA.sinTurno('🎤3 · Dash') === 'Dash' && SA.sinTurno('Dash') === 'Dash', 'el apodo sin el turno');
+ok(SA.APODO(1, 'Valen') === '🎤 1 · Valen' && [...SA.APODO(12, 'x'.repeat(60))].length <= 32, 'el apodo «🎤 1 · Valen», nunca más de 32');
+ok(SA.sinTurno('🎤 3 · Dash') === 'Dash' && SA.sinTurno('🎤3 · Dash') === 'Dash' && SA.sinTurno('Dash') === 'Dash', 'el apodo sin el turno');
 ok(SA.limpio('【🎧】cypher intermedio') === 'Cypher intermedio', 'el nombre del canal sin la decoración');
 const panel = SA.panelMsg({ nombre: '【🎙️】cypher general', limite: 6 });
 ok(!entra(panel) && JSON.stringify(panel).includes('cyp:vot') && JSON.stringify(panel.allowed_mentions) === '{"parse":[]}'
@@ -44,10 +44,10 @@ else {
   ok((await SA.ciclo(o, { c: CANAL, gente: [] })).apagado === true, 'con el interruptor apagado no toca nada');
   SA.PRENDIDO.si = true;
   const T = Date.UTC(2026, 11, 20, 2);
-  const gente = [{ q: A, n: 'Uno', k: '', t: 1 }, { q: B, n: 'Dos', k: 'Doscito', t: 2 }, { q: C, n: 'Tres', k: '🎤7 · Trecito', t: 3 }, { q: D, n: 'Cuatro', t: 4 }];
+  const gente = [{ q: A, n: 'Uno', k: '', t: 1 }, { q: B, n: 'Dos', k: 'Doscito', t: 2 }, { q: C, n: 'Tres', k: '🎤 7 · Trecito', t: 3 }, { q: D, n: 'Cuatro', t: 4 }];
   const r = await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente }, T);
   let ap = apodosDe();
-  ok(r.ok && ap[A] === '🎤1 · Uno' && ap[B] === '🎤2 · Doscito' && ap[C] === '🎤3 · Trecito' && ap[D] === '🎤4 · Cuatro',
+  ok(r.ok && ap[A] === '🎤 1 · Uno' && ap[B] === '🎤 2 · Doscito' && ap[C] === '🎤 3 · Trecito' && ap[D] === '🎤 4 · Cuatro',
     'al entrar: cada uno con su número en el apodo (sobre su apodo de siempre)', JSON.stringify(ap));
   ok(pedidos.filter((p) => p[0] === 'POST' && p[1] === '/channels/' + CANAL + '/messages').length === 1, 'el panel se publica una vez');
   pedidos.length = 0;
@@ -56,7 +56,7 @@ else {
   pedidos.length = 0;
   await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente: gente.filter((g) => g.q !== B) }, T + 2000);
   ap = apodosDe();
-  ok(ap[B] === 'Doscito' && ap[C] === '🎤2 · Trecito' && ap[D] === '🎤3 · Cuatro' && !(A in ap),
+  ok(ap[B] === 'Doscito' && ap[C] === '🎤 2 · Trecito' && ap[D] === '🎤 3 · Cuatro' && !(A in ap),
     'se va el 2: recupera su apodo, los de atrás suben y al 1 no se lo toca', JSON.stringify(ap));
   ok(!pedidos.some((p) => p[0] !== 'PATCH' || !p[1].includes('/members/')), 'el panel no se edita con las entradas y salidas');
   await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente }, T + 3000);   // vuelve el 2: al final
@@ -66,7 +66,7 @@ else {
   ok((await SA.accion(o, { accion: 'lim', canal: CANAL, quien: A, valor: '6' }, T)).texto.includes('6')
     && pedidos.some((p) => p[0] === 'PATCH' && p[1] === '/channels/' + CANAL && p[2].user_limit === 6), 'el líder pone el límite y el canal cambia');
   pedidos.length = 0;
-  ok((await SA.accion(o, { accion: 'sal', canal: CANAL, quien: A }, T)).texto.includes('🎤4') && apodosDe()[A] === '🎤4 · Uno',
+  ok((await SA.accion(o, { accion: 'sal', canal: CANAL, quien: A }, T)).texto.includes('🎤 4') && apodosDe()[A] === '🎤 4 · Uno',
     '«Saltar mi turno»: pasa al final y su apodo lo dice', JSON.stringify(apodosDe()));
   ok((await SA.accion(o, { accion: 'sal', canal: CANAL, quien: '799999999999999999' }, T)).texto.includes('Entra al canal'), 'quien no está en la sala no toca nada');
   // la votación: 4 en la sala, para sacar a D hacen falta 3 (la mayoría de los otros 3, y al menos 3)

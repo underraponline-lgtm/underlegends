@@ -4,13 +4,13 @@
 // alguien del canal temporalmente, lo hace… el líder es el número 1, el segundo que se une es el 2… un botón de randomizar
 // turnos… limitar el canal… para que la misma gente modere sus canales sin la necesidad de un mod… reportar, ayuda»*. Y al ver
 // el primer panel: *«que detecte en vivo quién es el siguiente, eso va a ocupar bastante. No hace eso. Me refería en el apodo…
-// dentro del canal de voz»* → el turno va en el APODO, «🎤1 · Valen», y el panel no se edita con cada entrada.
+// dentro del canal de voz»* → el turno va en el APODO, «🎤 1 · Valen», y el panel no se edita con cada entrada.
 //
 // CÓMO ANDA:
 //   · EL GRABADOR (grabador/salas.js) manda, cuando cambia quién está, la gente de cada sala con su hora de llegada y su apodo
 //     (`/sala` → `ciclo()`). Acá se guarda el orden y se le pone a cada uno su número en el apodo (`APODO`), sólo a quien le
 //     cambió. Quien sale recupera el apodo que tenía al entrar (`b`). Si alguien se va, los de atrás suben un número.
-//   · 👑 EL 🎤1 ES EL LÍDER: elige el límite y mezcla los turnos. El staff (`STAFF`) puede todo.
+//   · 👑 EL 🎤 1 ES EL LÍDER: elige el límite y mezcla los turnos. El staff (`STAFF`) puede todo.
 //   · EL PANEL es UN mensaje fijo por sala, en el chat del canal de voz: se publica la primera vez y sólo se edita si cambia el
 //     límite. Los botones (`cyp:<acción>`, en bot/worker.js) llegan a `accion()`.
 //   · 🗳️ VOTAR PARA SACAR: cada uno de la sala vota una vez por persona; con la mayoría de los demás (y al menos `VOTOS_MIN`),
@@ -38,10 +38,10 @@ const SNOW = /^[0-9]{15,22}$/;
 const CONECTAR = 1 << 20;
 const esc = (s) => String(s || '').replace(/([\\*_~|`>])/g, '\\$1');
 
-/** 🎤 El apodo con el turno (Dlx eligió «🎤1 · Valen»), dentro de los 32 de Discord. Pura. */
-export const APODO = (n, nombre) => { const p = '🎤' + n + ' · '; return p + [...String(nombre || 'MC')].slice(0, 32 - [...p].length).join('').trim(); };
+/** 🎤 El apodo con el turno (Dlx eligió «🎤 1 · Valen»), dentro de los 32 de Discord. Pura. */
+export const APODO = (n, nombre) => { const p = '🎤 ' + n + ' · '; return p + [...String(nombre || 'MC')].slice(0, 32 - [...p].length).join('').trim(); };
 /** El apodo sin el turno, por si ya lo traía (un reinicio, o el que puso ULAYA). Pura. */
-export const sinTurno = (k) => String(k || '').replace(/^🎤\d+ · /u, '').trim();
+export const sinTurno = (k) => String(k || '').replace(/^🎤 ?\d+ · /u, '').trim();
 
 export function tablas(sql) {
   sql.exec("CREATE TABLE IF NOT EXISTS sala (canal TEXT PRIMARY KEY, nombre TEXT NOT NULL DEFAULT '', msg TEXT NOT NULL DEFAULT '', "
@@ -177,7 +177,7 @@ const esStaff = (roles, dueno) => !!dueno || (roles || []).some((r) => STAFF.inc
 export async function accion(o, d, ahora = Date.now()) {
   const s = leer(o, String((d && d.canal) || ''));
   const quien = String((d && d.quien) || '');
-  if (!s || !(s.orden || []).length) return { texto: 'Esta sala está vacía: entra al canal de voz y te toca el 🎤1.' };
+  if (!s || !(s.orden || []).length) return { texto: 'Esta sala está vacía: entra al canal de voz y te toca el 🎤 1.' };
   const staff = esStaff(d.roles, d.dueno);
   const adentro = s.orden.includes(quien);
   const lider = s.orden[0] === quien;
@@ -185,23 +185,23 @@ export async function accion(o, d, ahora = Date.now()) {
   const a = String(d.accion || '');
   if (!adentro && !staff) return { texto: '🎤 Entra al canal de voz para usar el panel de esta sala.' };
   if (a === 'mez') {
-    if (!lider && !staff) return { texto: '🔀 Mezclar los turnos es del 👑 líder (el 🎤1).' };
+    if (!lider && !staff) return { texto: '🔀 Mezclar los turnos es del 👑 líder (el 🎤 1).' };
     const ord = s.orden.slice();
     for (let k = ord.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [ord[k], ord[j]] = [ord[j], ord[k]]; }
     s.orden = ord;
     await apodos(o, s); guardar(o, s, ahora);
-    return { texto: '🔀 Turnos mezclados: ahora el 🎤1 es **' + esc(nom(s.orden[0])) + '**.' };
+    return { texto: '🔀 Turnos mezclados: ahora el 🎤 1 es **' + esc(nom(s.orden[0])) + '**.' };
   }
   if (a === 'sal') {
     if (!adentro) return { texto: 'No estás en la sala.' };
     s.orden.splice(s.orden.indexOf(quien), 1); s.orden.push(quien);
     await apodos(o, s); guardar(o, s, ahora);
-    return { texto: '✋ Listo: pasaste al final, ahora eres el 🎤' + s.orden.length + '.' };
+    return { texto: '✋ Listo: pasaste al final, ahora eres el 🎤 ' + s.orden.length + '.' };
   }
   if (a === 'lim') {
     const n = Number(d.valor);
     if (!LIMITES.includes(n)) return { texto: 'Ese límite no existe.' };
-    if (!lider && !staff) return { texto: '👥 El límite lo elige el 👑 líder (el 🎤1).' };
+    if (!lider && !staff) return { texto: '👥 El límite lo elige el 👑 líder (el 🎤 1).' };
     const r = await pedir(o, `/channels/${s.canal}`, 'PATCH', { user_limit: n });
     if (!r.ok) return { texto: '⚠️ No pude cambiar el límite (' + r.status + ').' };
     s.limite = n; guardar(o, s, ahora); await pintar(o, s, true);

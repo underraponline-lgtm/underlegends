@@ -86,7 +86,7 @@ def mensaje(que):
         txt = ('## 🎙️ Hoy hay cypher en DRA\nA las **9 PM ET**, en el canal de voz **【🎙️】cypher general**. Entra, rapea y '
                'pásala bien: el turno sale en tu apodo y la sala se cuida sola.')
     else:
-        txt = '## 🔥 ¡Arrancó el cypher!\nEstamos en **【🎙️】cypher general**. El primero que entra es el 🎤1: ¡te esperamos!'
+        txt = '## 🔥 ¡Arrancó el cypher!\nEstamos en **【🎙️】cypher general**. El primero que entra es el 🎤 1: ¡te esperamos!'
     return {'flags': 32768, 'allowed_mentions': {'roles': [ROL]}, 'components': [
         {'type': 10, 'content': '<@&%s>' % ROL},
         {'type': 17, 'accent_color': 0xF01C8A, 'components': [{'type': 10, 'content': txt}]}]}
