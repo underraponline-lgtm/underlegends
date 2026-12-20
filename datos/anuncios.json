@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T22:26:14+00:00",
+ "cuando": "2026-12-20T22:55:52+00:00",
  "anuncios": [
   {
    "nombre": "LA APERTURA",
@@ -67,30 +67,6 @@
    "modalidad": "",
    "horario": "16:00",
    "fecha": "Hoy, Lunes 20 Jul.",
-   "premios": "",
-   "staff": {},
-   "autor": "MMC.",
-   "staff_cuentas": {},
-   "categoria_id": "1511754900026032139"
-  },
-  {
-   "nombre": "¡TRAP SEASON vol.3!",
-   "servidor": "DRA",
-   "canal": "✦⭐・competenciasMIx",
-   "msg_id": "1523460494764019792",
-   "cuando": "2026-07-05T22:48:06",
-   "canal_id": "1501086026729521202",
-   "guild_id": "841017460341604382",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "ab84ec002bc2ec18",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "🇨🇷 17:00",
-   "fecha": "Hoy, Domingo 5 Jul.",
    "premios": "",
    "staff": {},
    "autor": "MMC.",

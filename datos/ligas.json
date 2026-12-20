@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-20T22:33:22Z",
+ "t": "2026-12-20T23:03:12Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -2282,10 +2282,10 @@
     ]
    ],
    "flyer": {
-    "id": "1584333584700018769",
-    "t": "2026-12-20T22:16:02Z",
-    "tit": "VARGAS vs PROSU",
-    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1584333584700018769.webp",
+    "id": "1584344701572751512",
+    "t": "2026-12-20T23:00:12Z",
+    "tit": "JUASMIO vs JUPITER",
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1584344701572751512.webp",
     "w": 1200,
     "h": 799
    },
@@ -2360,6 +2360,23 @@
     ]
    },
    "flyers": [
+    {
+     "id": "1584344701572751512",
+     "t": "2026-12-20T23:00:12Z",
+     "tit": "JUASMIO vs JUPITER",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1584344701572751512.webp",
+     "w": 1200,
+     "h": 799
+    },
+    {
+     "id": "1584340682972069899",
+     "msg": "1584340682972069899",
+     "t": "2026-12-20T22:44:14Z",
+     "tit": "PLAYER vs COLESITO",
+     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1584340682972069899.webp",
+     "w": 1200,
+     "h": 799
+    },
     {
      "id": "1584333584700018769",
      "t": "2026-12-20T22:16:02Z",
@@ -2444,24 +2461,6 @@
      "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1557806299759124574.webp",
      "w": 720,
      "h": 900
-    },
-    {
-     "id": "1557591789949419590",
-     "msg": "1557591789949419590",
-     "t": "2026-10-08T03:13:41Z",
-     "tit": "BLOODY vs PROSU",
-     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1557591789949419590.webp",
-     "w": 720,
-     "h": 900
-    },
-    {
-     "id": "1557589112691884085",
-     "msg": "1557589112691884085",
-     "t": "2026-10-08T03:03:03Z",
-     "tit": "INSTINTO vs COLESITO",
-     "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ligas/fmh-tricolor/1557589112691884085.webp",
-     "w": 720,
-     "h": 900
     }
    ],
    "staff": [
@@ -2492,6 +2491,13 @@
      0,
      6,
      "2026-11-08T18:19:14Z"
+    ],
+    [
+     "884190151180447744",
+     "ꫀρᦔᠻ_ᧁꪮꪮᦔ",
+     5,
+     0,
+     "2026-12-20T23:00:12Z"
     ],
     [
      "681588123699904563",
@@ -2541,13 +2547,6 @@
      0,
      2,
      "2026-09-26T23:33:29Z"
-    ],
-    [
-     "884190151180447744",
-     "ꫀρᦔᠻ_ᧁꪮꪮᦔ",
-     2,
-     0,
-     "2026-12-20T22:16:02Z"
     ]
    ],
    "tn": 5,
@@ -14704,7 +14703,7 @@
     "K": 41,
     "FF": 48
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": true
   },
   "ffs-ffs-league-argentina": {
@@ -14727,7 +14726,7 @@
     "K": 81,
     "FF": 78
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": true
   },
   "ffs-ffs-league-chile": {
@@ -14750,7 +14749,7 @@
     "K": 78,
     "FF": 64
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": true
   },
   "ffs-ffs-league-caribe": {
@@ -14773,7 +14772,7 @@
     "K": 89,
     "FF": 87
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": true
   },
   "ffs-ffs-league-sur-america": {
@@ -14796,7 +14795,7 @@
     "K": 44,
     "FF": 42
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": true
   },
   "lkr-fms-coliseo": {
@@ -14842,7 +14841,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": false
   },
   "ufluc-ufl-premier": {
@@ -14890,7 +14889,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": false
   },
   "lkr-champions-league": {
@@ -14959,7 +14958,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": false
   },
   "fvs-fvs-primera-division": {
@@ -14982,7 +14981,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": false
   },
   "ffa-a-super-league": {
@@ -15005,7 +15004,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": false
   },
   "fds-liga-fds-argentina-t1": {
@@ -15028,7 +15027,7 @@
     "K": 0,
     "FF": 0
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": false
   },
   "fms-fms-arg": {
@@ -15144,7 +15143,7 @@
     "K": 1,
     "FF": 0
    },
-   "probado": "2026-12-20T16:44:11Z",
+   "probado": "2026-12-20T23:03:12Z",
    "quieta": false
   }
  },
@@ -15268,7 +15267,7 @@
    "ver": "1540456567155982336",
    "vis": "1540456674639224892",
    "beat": "",
-   "voz": ""
+   "voz": "1540516425641230336"
   },
   {
    "id": "lkr-champions-league",
