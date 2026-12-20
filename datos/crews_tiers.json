@@ -20,15 +20,6 @@
    0,
    0
   ],
-  "apotheosis": [
-   2000,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   "ariaxer": [
    0,
    0,
@@ -392,6 +383,15 @@
   "joshema": [
    0,
    6750,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "jovenshenlong": [
+   2000,
+   0,
    0,
    0,
    0,
@@ -1551,7 +1551,6 @@
  "pts": {
   "adriagner": 15100,
   "alberion": 4950,
-  "apotheosis": 2000,
   "ariaxer": 22312,
   "bdf": 1875,
   "bloody": 12412,
@@ -1593,6 +1592,7 @@
   "joaco": 12375,
   "jobaking": 5775,
   "joshema": 6750,
+  "jovenshenlong": 2000,
   "juanpa": 4125,
   "juasmio": 42719,
   "julda": 18000,

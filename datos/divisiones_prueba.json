@@ -1303,7 +1303,7 @@
       ],
       [
        11,
-       "Apotheosis 🇵🇦"
+       "Joven shenlong"
       ]
      ]
     ],
@@ -4823,19 +4823,6 @@
      []
     ],
     [
-     "Apotheosis 🇵🇦",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -11,
-       "Adriagner"
-      ]
-     ]
-    ],
-    [
      "BDF",
      0,
      1,
@@ -5306,6 +5293,19 @@
       [
        -18,
        "Yor"
+      ]
+     ]
+    ],
+    [
+     "Joven shenlong",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -11,
+       "Adriagner"
       ]
      ]
     ],
@@ -6705,9 +6705,6 @@
   "Alberion": [
    804
   ],
-  "Apotheosis 🇵🇦": [
-   795
-  ],
   "Ariaxer": [
    803,
    809,
@@ -6850,6 +6847,9 @@
   ],
   "Joshema": [
    800
+  ],
+  "Joven shenlong": [
+   795
   ],
   "Juanpa": [
    793
@@ -7216,7 +7216,6 @@
   "Antis antis": 997,
   "Apertickz": 981,
   "Apolo": 988,
-  "Apotheosis 🇵🇦": 975,
   "Ariaxer": 938,
   "Artezzy": 905,
   "Arven": 962,
@@ -7487,6 +7486,7 @@
   "Jose": 974,
   "Joshema": 888,
   "Jotap": 1000,
+  "Joven shenlong": 975,
   "Juanpa": 1082,
   "Juasmio": 1113,
   "Julda": 1021,
@@ -9621,15 +9621,6 @@
    0,
    0
   ],
-  "Apotheosis 🇵🇦": [
-   2000,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   "Ariaxer": [
    0,
    0,
@@ -9975,6 +9966,15 @@
   "Joshema": [
    0,
    6750,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Joven shenlong": [
+   2000,
+   0,
    0,
    0,
    0,
@@ -10741,7 +10741,6 @@
  "pts_sem": {
   "Adriagner": 15100,
   "Alberion": 4950,
-  "Apotheosis 🇵🇦": 2000,
   "Ariaxer": 22312,
   "BDF": 1875,
   "Bloody": 12412,
@@ -10781,6 +10780,7 @@
   "Jaber": 5000,
   "Jobaking": 5775,
   "Joshema": 6750,
+  "Joven shenlong": 2000,
   "Juanpa": 4125,
   "Juasmio": 42719,
   "Julda": 18000,

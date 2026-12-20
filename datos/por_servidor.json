@@ -1415,20 +1415,6 @@
     "racha": "0/0"
    }
   },
-  "Apotheosis 🇵🇦": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "Ariaxer": {
    "ACAD": {
     "duelos": "0/1",
@@ -8724,6 +8710,18 @@
     "pod": 0,
     "pts": 21250,
     "racha": "0/0"
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Juanpa": {
