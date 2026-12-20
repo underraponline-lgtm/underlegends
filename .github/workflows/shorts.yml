@@ -151,7 +151,7 @@ jobs:
           export UL_RAIZ="$GITHUB_WORKSPACE"
           cd m
           python historias_ig.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: historias: no anduvo"
-          python responder_ig.py --borradores 2>/dev/null | grep -E '^instagram:' || echo "instagram: borradores: no anduvo"
+          python responder_ig.py --responder 2>/dev/null | grep -E '^instagram:' || echo "instagram: respuestas: no anduvo"
       # 🚨 Y SI UNA DE LAS DOS SE TRABÓ, UN DM A DLX (Dlx, 13/12/2026: «Me gusta todo», sobre «una alarma si YouTube o
       # Instagram dejan de publicar»): los dos pasos de arriba no fallan a propósito, así que un permiso vencido dejaba el
       # trabajo en verde y sin publicar, sin que nadie se enterara. Una vez por día, de tarde (nunca de madrugada): si hay un

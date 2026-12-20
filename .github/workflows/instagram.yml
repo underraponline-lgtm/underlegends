@@ -16,7 +16,7 @@ on:
         required: true
         default: ver
         type: choice
-        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, comentarios, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
+        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, comentarios, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
 
 concurrency:
   group: instagram
@@ -99,6 +99,7 @@ jobs:
           case "$QUE" in
             probar_historias) cd m && python historias_ig.py --probar 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
             comentarios) cd m && python responder_ig.py --ver 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
+            responder) cd m && python responder_ig.py --responder 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
             borradores) cd m && python responder_ig.py --borradores 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
             historia_*)
               command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
