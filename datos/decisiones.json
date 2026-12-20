@@ -990,6 +990,27 @@
    "por": "el ciclo (R31)",
    "nota": "se llama «TORNEO DE PRUEBA»",
    "cuando": "2026-12-19 2:37 PM ET"
+  },
+  "__ DESGRACIAS EN TOKYO VOL 34 2vs2 __ · FFA · 22/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "BNA 🇦🇷 + AGUSTÍN LA RELIQUIA 🇺🇾",
+      "SIX 🇦🇷 + LZZ 🇦🇷"
+     ],
+     [
+      "nc🇲🇿+origi🇦🇷",
+      "Rizas🇻🇪 + w/ Park Ji-Sung🇰🇷"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-20 12:04 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -2900,6 +2921,27 @@
    "cuando": "2026-12-19 7:16 PM ET",
    "por": "la llave",
    "nota": "Bloody y Prosu siguen en la semifinal y en la final, y la llave los pone campeones; Dios no vuelve a aparecer"
+  },
+  "sintitulo|LKR|22/11|octavos|dominick|miniboy": {
+   "ganador": "(nadie siguió)",
+   "batalla": "(sin titulo) · LKR · 22/11 · octavos · Dominick 🇵🇪 🆚 Miniboy🇨🇱",
+   "cuando": "2026-12-20 12:04 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "sintitulo|LKR|22/11|octavos|onzas|xervo": {
+   "ganador": "(nadie siguió)",
+   "batalla": "(sin titulo) · LKR · 22/11 · octavos · XERVO 🇨🇱 🆚 onzas 🇻🇪",
+   "cuando": "2026-12-20 12:04 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "sintitulo|LKR|22/11|octavos|caliz|ismel": {
+   "ganador": "(nadie siguió)",
+   "batalla": "(sin titulo) · LKR · 22/11 · octavos · ISMEL 🇻🇪 🆚 Calíz 🇲🇽",
+   "cuando": "2026-12-20 12:04 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
  },
  "anuncios_fuera": {

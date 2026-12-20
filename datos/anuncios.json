@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T04:26:26+00:00",
+ "cuando": "2026-12-20T04:56:14+00:00",
  "anuncios": [
   {
    "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
@@ -9623,20 +9623,29 @@
   {
    "servidor": "SR",
    "canal": "[📢]anuncios",
+   "tit": "🏟️ BATALLA ESTELAR 🏟️",
+   "tx": "⮞ Llegamos al MAIN EVENT de la JORNADA DEL AÑO , y trajimos dos nombres que representan el trascender de Discord a grandes escenarios. ⮞ Por un lado, 🇲🇽 KYSS 🇲🇽, más agresivo que nunca 💉, buscando cerrar una historia que",
+   "cuando": "2026-12-20T04:45:37",
+   "msg_id": "1584069238572982302",
+   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1584069238572982302"
+  },
+  {
+   "servidor": "SR",
+   "canal": "[📢]anuncios",
+   "tit": "🌃 BATALLA CO-ESTELAR 🌃",
+   "tx": "⮞ Estamos más cerca del final, y la JORNADA DEL AÑO ofrece lo mejor de lo mejor, siendo en este caso, 🗨️ UNA CONVERSA ENTRE BICAMPEONES 🏆. ⮞ Por un lado, 🇨🇱 SCORPIO 🇨🇱, que también vuelve a batallar en Snake Rap 🔙, con s",
+   "cuando": "2026-12-20T04:30:02",
+   "msg_id": "1584065319046217759",
+   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1584065319046217759"
+  },
+  {
+   "servidor": "SR",
+   "canal": "[📢]anuncios",
    "tit": "🎴 BATALLA MAIN CARD 🎴",
    "tx": "⮞ Seguimos anunciado batallas para la JORNADA DEL AÑO , y al igual que las otras, esta dará mucho de que hablar. ⮞ Por un lado, 🇦🇷 FAZER 🇦🇷, ahora renovado, buscando salpicar sangre 🩸 por cada lugar que pise, junto con u",
    "cuando": "2026-12-20T03:40:03",
    "msg_id": "1584052739342729257",
    "link": "https://discord.com/channels/492346406976356374/863208009503997952/1584052739342729257"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📢]anuncios",
-   "tit": "🔓 BATALLA OPENER 🔓",
-   "tx": "⮞ La JORNADA DEL AÑO abre sus puertas con dos nombres que dan mucho de que hablar, siendo ambos de los MCs más destacados en el panorama actual 🌟. ⮞ Por un lado, 🇦🇷 SIX 🇦🇷, que ya sabe lo que es demostrar el rap puro que",
-   "cuando": "2026-12-20T00:00:02",
-   "msg_id": "1583997371677933731",
-   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1583997371677933731"
   },
   {
    "servidor": "WOF",
@@ -9655,15 +9664,6 @@
    "cuando": "2026-12-19T10:54:39",
    "msg_id": "1583799724891185294",
    "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1583799724891185294"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📢]anuncios",
-   "tit": "LA JORNADA DEL AÑO: UN NUEVO BAILE 💃",
-   "tx": "⮞ Muchos lo habrán conocido como 🎙️ FU: Snake Rap Edition 💚, ahora vuelve con otro nombre para despedir el 2026 por todo lo alto 🔝. ⮞ Las batallas contarán una historia entre sus contendientes, los cuales pueden ser LEYE",
-   "cuando": "2026-12-19T04:40:17",
-   "msg_id": "1583705510102831209",
-   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1583705510102831209"
   },
   {
    "servidor": "FRZ",
