@@ -837,11 +837,13 @@
    "t": "2026-12-17T05:50",
    "como": "reintento",
    "run": 50553305819,
-   "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
+   "falla": "salió mal dos veces: llegaban batallas al piso pero no se eligió ninguna para short",
    "dia": "2026-12-16",
    "avisado": true,
-   "causa": "frenados",
-   "run1": 49987205602
+   "causa": "sin-plan",
+   "run1": 49987205602,
+   "res": "mal",
+   "listos": 0
   },
   "1583182999925825637": {
    "t": "2026-12-17T18:04",
@@ -929,15 +931,13 @@
   },
   "1583746725145743521": {
    "t": "2026-12-19T07:24",
-   "como": "pedido",
-   "run": 50478514288,
-   "res": "mal",
-   "listos": 0,
-   "causa": "frenados",
+   "como": "reintento",
+   "run": 50558928238,
    "falla": "los 2 frenados por los revisores (0 por la letra, 2 por el video): vuelve a probar sola cuando cambie el código",
-   "avisado": true,
    "dia": "2026-12-18",
-   "rehacer": true
+   "avisado": true,
+   "causa": "frenados",
+   "run1": 50478514288
   },
   "1583951381306282216": {
    "t": "2026-12-19T20:57",
@@ -973,7 +973,7 @@
   }
  },
  "motor": {
-  "run": 50550325787,
-  "sha": "4e31a8832d9aa61c5c82bd4c8d27507c512cc887"
+  "run": 50553305819,
+  "sha": "ca690f5c089235a66b1b4ece9e4bb6bedd588554"
  }
 }
