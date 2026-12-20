@@ -15,6 +15,12 @@ on:
         default: ver
         type: choice
         options: [ver, borrador, ya]
+      red:
+        description: a qué red
+        required: true
+        default: tiktok
+        type: choice
+        options: [tiktok, facebook]
 
 concurrency:
   group: tiktok
@@ -41,9 +47,10 @@ jobs:
         env:
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
           QUE: ${{ inputs.que }}
+          RED: ${{ inputs.red }}
           PYTHONIOENCODING: utf-8
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
           # 🖼️ para ponerle su portada al video
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
-          cd m && python tiktok.py "--$QUE" 2> "$RUNNER_TEMP/e.txt" | grep -E '^tiktok:' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"
+          cd m && python tiktok.py "--$QUE" "--$RED" 2> "$RUNNER_TEMP/e.txt" | grep -E '^(tiktok|facebook):' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"
