@@ -1,18 +1,7 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-20 4:59 PM ET",
- "listas": {
-  "d61249063f": {
-   "alta": {
-    "cc": "",
-    "id": "1544304154451779704",
-    "n": "Chompi"
-   },
-   "porque": "es Miembro de DRA, usó /card y nadie de la Lista se llama así",
-   "r": "Entra a la Lista como «Chompi»",
-   "regla": "R39"
-  }
- },
+ "cuando": "2026-12-20 5:16 PM ET",
+ "listas": {},
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
