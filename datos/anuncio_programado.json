@@ -65,6 +65,38 @@
      ]
     }
    ]
+  },
+  {
+   "id": "la-apertura-21-12",
+   "_por": "Dlx, 19/12/2026: «sí» al texto y al afiche, para mandarlo el domingo a las 2 PM ET en competencias MIX de DRA",
+   "desde": "2026-12-20T14:00:00-05:00",
+   "hasta": "2026-12-20T21:00:00-05:00",
+   "servidores": [
+    "DRA"
+   ],
+   "canal": "1501086026729521202",
+   "mensajes": [
+    {
+     "todos": true,
+     "marca": "LA APERTURA",
+     "imagen": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/la-apertura-61202b9d06.jpg",
+     "lineas": [
+      "# 🔓 LA APERTURA",
+      "**Lunes 21 de diciembre, 9 PM ET** (11 PM Argentina y Chile, 8 PM México, 9 PM Colombia y Perú)",
+      "",
+      "DRA abre sus puertas y lo festejamos rapeando. **1 contra 1, 16 cupos, todos los niveles.**",
+      "",
+      "🐣 **Cuatro cupos son para gente que nunca compitió.** Si siempre quisiste y te dio vergüenza, es ésta.",
+      "",
+      "🏆 **Campeón:** un Dragón Drop épico y 2.000 Puntos de Tienda",
+      "🎤 **Todos los que completen su primera batalla:** 300 Puntos de Tienda",
+      "🎬 ULAYA graba todo, y **el mejor minuto sale en nuestro YouTube**",
+      "",
+      "✍️ **Para inscribirte**, escribe aquí abajo tu AKA y tu bandera. Si es tu primera vez, agrega 🐣",
+      "-# ¿No puedes escribir? Verifícate primero en <#1506094409438199988>, es un minuto."
+     ]
+    }
+   ]
   }
  ],
  "mandados": {

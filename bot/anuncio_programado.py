@@ -49,7 +49,7 @@ def _json(ruta, defecto=None):
 def texto(m):
     """El texto de un mensaje: sus líneas, y `@here` arriba si lo lleva."""
     t = '\n'.join(m.get('lineas') or [])
-    return ('@here\n\n' + t) if m.get('aqui') else t
+    return ('@everyone\n\n' + t) if m.get('todos') else ('@here\n\n' + t) if m.get('aqui') else t
 
 
 def en_ventana(a, ahora):
@@ -99,7 +99,8 @@ def mandar(aplicar=True):
     yo = requests.get(API + '/users/@me', headers=h, timeout=20).json().get('id')
     hechos = 0
     for a in tocar:
-        ch_de = dict(canales(a.get('servidores') or []))
+        # `canal`: uno puntual en vez del de novedades (La Apertura, 20/12/2026, en competencias MIX de DRA)
+        ch_de = {s: a['canal'] for s in a.get('servidores') or []} if a.get('canal') else dict(canales(a.get('servidores') or []))
         # 🛡️ si un mensaje no salió en un canal, los que siguen en ESE canal esperan a la corrida siguiente: si no, el
         # segundo saldría antes que el primero, el del @here (la revisión del 19/10/2026)
         trabados = set()
@@ -115,7 +116,9 @@ def mandar(aplicar=True):
             ult = requests.get('%s/channels/%s/messages?limit=30' % (API, ch), headers=h, timeout=20)
             mid = ya_esta(ult.json() if ult.status_code == 200 else [], m.get('marca'), yo)
             if not mid:
-                cuerpo = {'content': texto(m), 'allowed_mentions': {'parse': ['everyone'] if m.get('aqui') else []}}
+                cuerpo = {'content': texto(m), 'allowed_mentions': {'parse': ['everyone'] if m.get('aqui') or m.get('todos') else []}}
+                if m.get('imagen'):
+                    cuerpo['embeds'] = [{'color': 0xE5006E, 'image': {'url': m['imagen']}}]
                 r = requests.post('%s/channels/%s/messages' % (API, ch), headers=h, data=json.dumps(cuerpo), timeout=30)
                 if r.status_code not in (200, 201):
                     print('   🔴 %s → %s: Discord contestó %s %s' % (a['id'], s, r.status_code, r.text[:160]))
@@ -147,6 +150,7 @@ def _auto():
     ok(pendientes(a, {}) == [('DRA', 0), ('DRA', 1), ('FFA', 0), ('FFA', 1)]
        and pendientes(a, {'x': {'DRA': {'0': '1', '1': '2'}}}) == [('FFA', 0), ('FFA', 1)], 'lo anotado no se vuelve a mandar')
     ok(texto(a['mensajes'][0]).startswith('@here\n\n') and texto(a['mensajes'][1]) == 'chau', '@here sólo en el primero')
+    ok(texto({'todos': True, 'lineas': ['x']}) == '@everyone\n\nx', '@everyone si lo pide')
     ok(ya_esta([{'author': {'id': 'B'}, 'content': 'algo M1 algo', 'id': '9'}], 'M1', 'B') == '9'
        and ya_esta([{'author': {'id': 'otro'}, 'content': 'M1', 'id': '9'}], 'M1', 'B') is None, 'si el bot ya lo publicó, no se repite')
     # los de verdad: que entren en un mensaje y tengan marca
