@@ -3777,7 +3777,7 @@ const ok = (cond, que, det) => {
         } finally { o.pxpSuave = false; }
         o.pxpParche(ANA, c);
         const xpA1 = o.paseXP(ANA, c);
-        ok(/pxpSuave = true/.test(String(o.paseRevisar)) && /pxpParche\(quien, cfg\)/.test(String(o.paseRevisar)),
+        ok(/pxpSuave = true/.test(String(o.paseRevisarYa)) && /pxpParche\(quien, cfg\)/.test(String(o.paseRevisarYa)),
           'paseRevisar() anota las Tareas sin tirar la XP guardada y después se la arregla a esa persona');
         const hay1 = !!o.leer('pase_xps');
         const g1 = guardada(), f1 = fresca();

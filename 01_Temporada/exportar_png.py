@@ -172,7 +172,8 @@ async def varias(quienes, patron):
             html = armar_html(q, pool)
             if html is None:
                 faltan.append(q); continue
-            sal = patron % q
+            # «w/ Park Ji-Sung» (20/12/2026): una barra en el nombre era una carpeta que no existe
+            sal = patron % str(q).replace('/', '').replace('\\', '')
             os.makedirs(os.path.dirname(sal) or '.', exist_ok=True)
             await _capturar(pg, html, sal)
             hechas.append(sal)

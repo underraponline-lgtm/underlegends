@@ -508,7 +508,7 @@ def _self_check():
         pool = []
     nombres = [c.get('raw') for c in pool if c.get('raw')]
     malos = [n for n in nombres for carta in ('temporada', 'competitivo')
-             if (leer_nombre('%s_%s.png' % (carta, n)) or ('',))[0] != norm(n)]
+             if (leer_nombre('%s_%s.png' % (carta, n.replace('/', '').replace('\\', ''))) or ('',))[0] != norm(n)]
     ok(not malos, 'los %d del pool, con el nombre que les ponen los exportadores, van a su clave%s'
        % (len(nombres), (': ' + ', '.join(sorted(set(malos))[:5])) if malos else ''))
     print('')

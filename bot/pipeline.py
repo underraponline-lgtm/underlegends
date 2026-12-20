@@ -501,7 +501,7 @@ def no_salieron(carta, quienes, corte, camis=None):
             esperados = base + [(sv, p) for sv, p in todas if sv in suyas]
         for sv, p in esperados:
             hay = False
-            for n in (CL(quien), str(quien)):
+            for n in (CL(quien), str(quien).replace('/', '').replace('\\', '')):
                 f = os.path.join(d, '%s%s.png' % (p, n))
                 if os.path.exists(f) and os.path.getmtime(f) >= corte:
                     hay = True

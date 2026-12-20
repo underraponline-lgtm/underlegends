@@ -239,7 +239,8 @@ async def varias(quienes, patron):
                 D[q] = _dueno_sin_jugar(q)
             if q not in D:
                 malas.append((q,'no esta en el pool')); continue
-            sal = patron % q
+            # «w/ Park Ji-Sung» (20/12/2026): una barra en el nombre era una carpeta que no existe
+            sal = patron % str(q).replace('/', '').replace('\\', '')
             armar_html(q, D, callado=True)
             await _capturar(pg, sal, callado=True)
             if not _revisar(sal, callado=True):

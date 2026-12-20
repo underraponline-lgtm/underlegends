@@ -106,5 +106,59 @@ const M = o.aplPorK();
 ok(['ana', 'bea', 'cami', 'nadie'].every((k) => (M[k] || 0) === viejo(k)), 'las felicitaciones de cada perfil: las mismas que la consulta de antes',
   JSON.stringify({ mapa: M, antes: { ana: viejo('ana'), bea: viejo('bea'), cami: viejo('cami') } }));
 
+// ── ⚡ 20/12/2026: las cinco que más leían el 19/12 (4,4 de 5 millones) ──
+{
+  const ahora = Date.now();
+  const exec0 = sql.exec;
+  let qs = [];
+  sql.exec = function (q, ...ps) { qs.push(String(q)); return exec0.call(sql, q, ...ps); };
+  // 1. la cola personal: terminada, no se vuelve a preguntar; cuando cambia, sale lo nuevo y lo viejo no se repite
+  let cola = [1, 2, 3].map((n) => ({ id: 'a' + n, quien: ANA, titulo: 'T' + n, cuerpo: 'c', url: '', t: new Date(ahora - 1000).toISOString() }));
+  const get0 = o.env.KV.get;
+  o.env.KV.get = async (k) => (k === 'avisos:personal' || /personal/.test(k) ? JSON.stringify(cola) : get0(k));
+  const enBandeja = () => exec0.call(sql, "SELECT COUNT(*) AS n FROM bandeja WHERE clave LIKE 'yo:a%'").toArray()[0].n;
+  await o.personales(ahora);
+  ok(enBandeja() === 3, 'la cola personal sale entera la primera vez', enBandeja());
+  qs = []; if (o.hechosMem) o.hechosMem.clear();
+  await o.personales(ahora + 60000);
+  ok(!qs.some((q) => /FROM hechos/.test(q)), 'la misma cola, ya mandada: ni una pregunta a `hechos`', qs.length);
+  cola = cola.concat([{ id: 'a4', quien: BEA, titulo: 'T4', cuerpo: 'c', url: '', t: new Date(ahora).toISOString() }]);
+  await o.personales(ahora + 120000);
+  ok(enBandeja() === 4, 'cuando el ciclo agrega uno, sale ése y los otros no se repiten', enBandeja());
+  ok(A.firmaTxt('ab') !== A.firmaTxt('ba') && A.firmaTxt('ab') === A.firmaTxt('ab'), 'la firma distingue dos colas');
+  o.env.KV.get = get0;
+  // 2. borrar lo que pagó un precio por su clave saca lo mismo que por `ref`, y no toca el 12 cuando es el 1
+  for (const [id, ref] of [['caza:1:' + ANA, 1], ['caza:1:' + BEA, 1], ['caza:12:' + ANA, 12], ['rdia:x:' + ANA, 0]]) {
+    exec0.call(sql, 'INSERT OR REPLACE INTO tienda (id, ref, quien, monto, t) VALUES (?, ?, ?, 5, ?)', id, ref, ANA, ahora);
+  }
+  const porRef = exec0.call(sql, 'SELECT id FROM tienda WHERE ref = 1 ORDER BY id').toArray().map((x) => x.id).join();
+  const porId = exec0.call(sql, 'SELECT id FROM tienda WHERE id >= ? AND id < ? ORDER BY id', 'caza:1:', 'caza:1;').toArray().map((x) => x.id).join();
+  ok(porRef && porRef === porId, 'los pagos de un precio, por su clave: los mismos que por `ref`', porRef + ' | ' + porId);
+  // 3. lo que cuenta el Pase, leído una vez por revisión, da lo mismo que pregunta por pregunta
+  const P = { cfg: { temp: 't1' }, sem: [], hechas: {}, miembros: new Set([ANA]) };
+  for (let i = 0; i < 40; i++) {
+    exec0.call(sql, 'INSERT OR IGNORE INTO pase_log (quien, temp, que, ref, t) VALUES (?, ?, ?, ?, ?)', ANA, 't1', i % 2 ? 'fel' : 'vivo', 'r' + i, ahora - i * 43200000);
+    exec0.call(sql, 'INSERT OR IGNORE INTO votos (enc, quien, op, t) VALUES (?, ?, ?, ?)', 'e' + i, ANA, 'x', ahora - i * 43200000);
+    exec0.call(sql, 'INSERT OR IGNORE INTO activo (quien, dia) VALUES (?, ?)', ANA, dia(i));
+  }
+  const rangos = [];
+  for (let s = 0; s < 4; s++) rangos.push([ahora - (s + 1) * 7 * 86400000, ahora - s * 7 * 86400000]);
+  rangos.push([ahora - 86400000, ahora], [ahora - 60 * 86400000, 8640000000000000 / 2]);
+  const contar = () => JSON.stringify(['activo', 'fel', 'vivo', 'voto', 'precio', 'sigue', 'apuesta'].map((m) => rangos.map(([a, b]) => o.paseCuenta(ANA, m, a, b, P))));
+  qs = []; const suelto = contar(), n1 = qs.length;
+  o.paseMemo = { quien: ANA, l: {} };
+  qs = []; const junto = contar(), n2 = qs.length;
+  const ajeno = o.paseCuenta(BEA, 'fel', rangos[0][0], rangos[0][1], P);
+  o.paseMemo = null;
+  ok(suelto === junto && /[1-9]/.test(suelto), 'el Pase cuenta lo mismo leyendo una sola vez', suelto + ' | ' + junto);
+  ok(n2 === 7 && n1 > 30, 'y pregunta 7 veces en vez de ' + n1, n2);
+  ok(ajeno === 0, 'lo leído de una persona no se le cuenta a otra', ajeno);
+  // 4. los números de control: se cuentan una vez y después salen de lo guardado
+  o.estadoAplausos(); o.estadoSeguidos();
+  qs = []; const ea = o.estadoAplausos(), es = o.estadoSeguidos();
+  ok(!qs.some((q) => /COUNT\(DISTINCT/.test(q)) && Number.isInteger(ea.filas) && Number.isInteger(es.filas), 'aplausos y seguidores: de lo guardado', JSON.stringify([ea, es]));
+  sql.exec = exec0;
+}
+
 console.log((fallas ? '🔴 ' : '✅ ') + bien + ' de ' + (bien + fallas) + ' bien · las filas del objeto');
 process.exit(fallas ? 1 : 0);

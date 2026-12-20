@@ -10061,6 +10061,14 @@ export async function rutaAvisos(req, env, ruta) {
 export const COLA_PERSONAL = 'avisos:personales';
 
 /** La cola que dejó el ciclo, con sólo lo que se puede mandar. */
+/** La firma corta de un texto (FNV-1a y el largo), para saber si cambió sin guardarlo. Pura. */
+export function firmaTxt(txt) {
+  const x = String(txt || '');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36) + ':' + x.length;
+}
+
 export function colaPersonal(crudo, ahora) {
   let c = null;
   try { c = JSON.parse(crudo || 'null'); } catch (e) { c = null; }
@@ -12508,9 +12516,14 @@ export class Avisos {
       }
       if (ruta === '/mic-ciclo') {
         // las de la temporada: 120 días alcanzan y la tabla no crece sin fin
-        this.sql.exec('DELETE FROM mic_pista WHERE t < ?', Date.now() - 120 * DIA_MS);
+        // ⚡ una vez por día: sin índice en `t`, cada limpieza lee la tabla entera (84.660 filas el 19/12)
+        const limpiar = this.leer('pistas_limpias') !== diaET(Date.now());
+        if (limpiar) this.sql.exec('DELETE FROM mic_pista WHERE t < ?', Date.now() - 120 * DIA_MS);
         // 🕵️ y lo que no cuadró en vivo entre la llamada y la llave (`pistasVivo()`): la misma ruta, la misma clave
-        this.sql.exec('DELETE FROM vivo_pista WHERE t < ?', Date.now() - 120 * DIA_MS);
+        if (limpiar) {
+          this.sql.exec('DELETE FROM vivo_pista WHERE t < ?', Date.now() - 120 * DIA_MS);
+          this.guardar('pistas_limpias', diaET(Date.now()));
+        }
         return json({ filas: this.sql.exec('SELECT sv, lado, did, llave, bat, t FROM mic_pista').toArray()
           .map((f) => [f.sv, f.lado, f.did, f.llave, f.bat, f.t]),
         pistas: pistasCiclo(this.sql.exec('SELECT sv, llave, bat, tipo, did, lados, dato, n, t FROM vivo_pista ' +
@@ -19528,8 +19541,7 @@ export class Avisos {
   /** Para `estado()`, con try como `estadoPersonales()`. */
   estadoSeguidos() {
     try {
-      const r = this.sql.exec('SELECT COUNT(*) AS n, COUNT(DISTINCT quien) AS p, COUNT(DISTINCT a) AS a FROM sigue')
-        .toArray()[0];
+      const r = this.cuentaLenta('sigue_cuenta', 'SELECT COUNT(*) AS n, COUNT(DISTINCT quien) AS p, COUNT(DISTINCT a) AS a FROM sigue');
       return { filas: r.n, siguen: r.p, seguidos: r.a, ultima: this.leer('seguidos'),
         nuevos: this.leer('seguidores_nuevos') };
     } catch (e) {
@@ -22648,11 +22660,19 @@ export class Avisos {
     return json({ ok: true, items, nuevas: d.visto === true ? 0 : nuevas, eran: nuevas });
   }
 
+  /** Un número de control que sale de leer una tabla entera: se cuenta cada 6 horas y mientras tanto vale el guardado */
+  cuentaLenta(k, consulta, ahora = Date.now()) {
+    let c = this.leer(k);
+    if (!c || !c.b || ahora - (c.t || 0) > 6 * HORA) {
+      c = { t: ahora, b: this.sql.exec(consulta).toArray()[0] };
+      this.guardar(k, c);
+    }
+    return c.b;
+  }
+
   /** Para `estado()`, con try como `estadoSeguidos()`. */
   estadoAplausos() {
     try {
-      const r = this.sql.exec('SELECT COUNT(*) AS n, COUNT(DISTINCT quien) AS p, COUNT(DISTINCT id) AS a FROM aplausos')
-        .toArray()[0];
       // ⚡ son miles de filas por un número de control, y la página pide este estado al abrirse: era la consulta que más
       // leía de todas (04/11/2026). Cada 15 minutos alcanza… y no alcanzó: el 09/11, con ~2.600 filas, seguía siendo el
       // 9 % de todo lo leído (250.000). Cada 2 horas: es un número de control, no lo mira nadie en vivo
@@ -22667,6 +22687,8 @@ export class Avisos {
         this.guardar('bandeja_cuenta', bm);
       }
       const b = bm.b;
+      // ⚡ y los aplausos, igual: se contaban en cada pedido de estado (144.334 filas el 19/12)
+      const r = this.cuentaLenta('aplausos_cuenta', 'SELECT COUNT(*) AS n, COUNT(DISTINCT quien) AS p, COUNT(DISTINCT id) AS a FROM aplausos', ahora);
       return { filas: r.n, felicitan: r.p, publicaciones: r.a, ultima: this.leer('aplausos'),
         bandeja: { filas: b.n, personas: b.p } };
     } catch (e) {
@@ -22972,7 +22994,9 @@ export class Avisos {
       const txt = JSON.stringify(por);
       if (fila.estado === x.e && fila.por === txt) continue;
       this.sql.exec('UPDATE precios SET estado = ?, por = ? WHERE id = ?', x.e, txt, n);
-      this.sql.exec('DELETE FROM tienda WHERE ref = ?', n);
+      // ⚡ por el principio de su id, que es la clave: `ref` no tiene índice y leía la tabla entera por precio cerrado (128.611
+      // filas el 19/12). Los únicos con `ref` son los de acá abajo, `caza:<n>:<quien>` (`;` es lo que sigue a `:`)
+      this.sql.exec('DELETE FROM tienda WHERE id >= ? AND id < ?', 'caza:' + n + ':', 'caza:' + n + ';');
       for (const [quien, monto] of por) {
         this.sql.exec('INSERT OR REPLACE INTO tienda (id, ref, quien, monto, t) VALUES (?, ?, ?, ?, ?)',
           'caza:' + n + ':' + quien, n, String(quien), monto, Number(x.t) || ahora);
@@ -23173,8 +23197,13 @@ export class Avisos {
     if (this.pausada()) return 0;  // 🔔 la campana pausada desde el Dashboard: esperan
     const crudo = await this.env.KV.get(COLA_PERSONAL);
     if (!crudo) return 0;
+    // ⚡ LA MISMA COLA YA TERMINADA NO SE VUELVE A PREGUNTAR (20/12/2026): cada minuto se miraban en `hechos` los 600 últimos
+    // avisos, todos mandados ya: 309.792 filas el 19/12, lo que más leía de todo. Cuando una vuelta no deja a nadie
+    // pendiente (ni por el tope ni por un envío a reintentar) se anota la firma de la cola; cambia cuando el ciclo la escribe
+    const firma = firmaTxt(crudo);
+    if ((this.leer('personales_ok') || {}).f === firma) return 0;
     const cola = colaPersonal(crudo, ahora);
-    let enviados = 0, sinVinculo = 0, pedidos = 0, quedan = 0;
+    let enviados = 0, sinVinculo = 0, pedidos = 0, quedan = 0, reintentos = 0;
     // 🔔 lo que ya había salido antes de que existiera la bandeja entra UNA vez, ya visto: así el panel no nace vacío
     const rellenar = !this.leer('bandeja_relleno');
     for (const a of cola) {
@@ -23216,13 +23245,14 @@ export class Avisos {
         // Un 400 o un 403 no: repetirlo daría lo mismo durante una semana.
         else if (e === 0 || e === 429 || e >= 500) reintentar = true;
       });
-      if (reintentar && !llego) this.hechoDeshacer(id);
+      if (reintentar && !llego) { this.hechoDeshacer(id); reintentos++; }
     }
     this.sql.exec('DELETE FROM hechos WHERE t < ?', ahora - 30 * 24 * HORA);
     if (rellenar) this.guardar('bandeja_relleno', { t: ahora });
     // 🔴 LA COLA YA NO SE BORRA: si el ciclo la reescribía entre la lectura y el
     // borrado, lo nuevo se perdía (revisión del 25/09/2026). `hechos` evita
     // repetir, y lo de más de una semana no sale (`colaPersonal()`).
+    if (!quedan && !reintentos) this.guardar('personales_ok', { f: firma, t: ahora });
     this.guardar('personales', { t: ahora, cola: cola.length, enviados, sin_vinculo: sinVinculo,
       quedan });
     return enviados;
@@ -24070,26 +24100,47 @@ export class Avisos {
    * Cuánto lleva alguien de algo que el Pase sabe contar (`PASE_MIDE`) en `[ini, fin)`. Los días son los de la racha:
    * un día cuenta en el período que contiene su mediodía, como en las semanas (que cambian a las 11 AM ET)
    */
+  /**
+   * ⚡ Lo de una persona que el Pase cuenta, leído UNA vez por revisión (20/12/2026): `paseRevisar()` pregunta lo mismo por
+   * el día, por cada semana y por la temporada, y cada pregunta leía todo de nuevo (~400.000 filas por día entre los
+   * días activos y `pase_log`). Vale sólo adentro de una revisión, que no se corta en el medio; afuera, `null`
+   */
+  paseLeido(quien, k, consulta, ...args) {
+    const M = this.paseMemo;
+    if (!M || M.quien !== String(quien)) return null;
+    if (!M.l[k]) M.l[k] = this.sql.exec(consulta, ...args).toArray();
+    return M.l[k];
+  }
+
   paseCuenta(quien, mide, ini, fin, P) {
+    const entre = (xs) => xs.filter((x) => x.t >= ini && x.t < fin).length;
     if (mide === 'activo') {
       const mediodia = (dia) => Date.UTC(+dia.slice(0, 4), +dia.slice(5, 7) - 1, +dia.slice(8, 10), 16, 30);
-      return this.sql.exec('SELECT dia FROM activo WHERE quien = ? AND dia >= ? AND dia <= ?', quien, diaET(ini - DIA_MS),
-        diaET(Math.min(fin, Date.now() + DIA_MS) + DIA_MS)).toArray().filter((x) => {
+      const ds = this.paseLeido(quien, 'activo', 'SELECT dia FROM activo WHERE quien = ?', quien)
+        || this.sql.exec('SELECT dia FROM activo WHERE quien = ? AND dia >= ? AND dia <= ?', quien, diaET(ini - DIA_MS),
+          diaET(Math.min(fin, Date.now() + DIA_MS) + DIA_MS)).toArray();
+      return ds.filter((x) => {
         const t = mediodia(x.dia);
         return t >= ini && t < fin;
       }).length;
     }
     if (mide === 'fel' || mide === 'vivo' || mide === 'promo' || mide === 'cm') {
+      const ls = this.paseLeido(quien, mide, 'SELECT t FROM pase_log WHERE quien = ? AND temp = ? AND que = ?', quien, P.cfg.temp, mide);
+      if (ls) return entre(ls);
       return this.sql.exec('SELECT COUNT(*) AS n FROM pase_log WHERE quien = ? AND temp = ? AND que = ? AND t >= ? AND t < ?',
         quien, P.cfg.temp, mide, ini, fin).toArray()[0].n;
     }
     if (mide === 'precio') {
+      const ps = this.paseLeido(quien, mide, 'SELECT t FROM precios WHERE quien = ?', quien);
+      if (ps) return entre(ps);
       return this.sql.exec('SELECT COUNT(*) AS n FROM precios WHERE quien = ? AND t >= ? AND t < ?', quien, ini, fin)
         .toArray()[0].n;
     }
     // 🏠 las que reemplazan a las de DRA (`pase.SIN_DRA`): votar en una encuesta, apostar en vivo y seguir raperos
     if (mide === 'voto' || mide === 'apuesta' || mide === 'sigue') {
       const tabla = { voto: 'votos', apuesta: 'apostado', sigue: 'sigue' }[mide];
+      const vs = this.paseLeido(quien, mide, 'SELECT t FROM ' + tabla + ' WHERE quien = ?', quien);
+      if (vs) return entre(vs);
       return this.sql.exec('SELECT COUNT(*) AS n FROM ' + tabla + ' WHERE quien = ? AND t >= ? AND t < ?', quien, ini, fin)
         .toArray()[0].n;
     }
@@ -24253,6 +24304,12 @@ export class Avisos {
   }
 
   paseRevisar(quien) {
+    const antes = this.paseMemo;
+    this.paseMemo = { quien: String(quien), l: {} };
+    try { return this.paseRevisarYa(quien); } finally { this.paseMemo = antes; }
+  }
+
+  paseRevisarYa(quien) {
     const P = this.paseDatos();
     if (!P.cfg || !P.miembros.has(quien) || !P.sem.length) return 0;
     const cfg = P.cfg, ahora = Date.now();
