@@ -122,6 +122,8 @@ jobs:
           python tiktok.py --turno 2>/dev/null | grep -E '^tiktok:' || echo "tiktok: no anduvo"
           python tiktok.py --turno --facebook 2>/dev/null | grep -E '^facebook:' || echo "facebook: no anduvo"
           python tiktok.py --turno --x 2>/dev/null | grep -E '^x:' || echo "x: no anduvo"
+          # 💬 y contesta los comentarios de TikTok y Facebook (m/comentarios_buffer.py; interruptor `responder`)
+          python comentarios_buffer.py --responder 2>/dev/null | grep -E '^comentarios:' || echo "comentarios: no anduvo"
       # 🔗 MEJORES RIMAS CON EL LINK DE YOUTUBE (Dlx, 13/12/2026: «en mejores rimas, no quiero que el bot publique el video
       # en sí, sino el link de YouTube del canal de la misma batalla; así el bot se ahorra duplicar un video y hacemos más
       # visibilidad»). Al armar un evento, sus shorts quedan esperando en R2 (m/publicar_rimas.py); esta vuelta publica en

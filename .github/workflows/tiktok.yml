@@ -14,7 +14,7 @@ on:
         required: true
         default: ver
         type: choice
-        options: [ver, borrador, ya]
+        options: [ver, borrador, ya, comentarios]
       red:
         description: a qué red
         required: true
@@ -53,4 +53,5 @@ jobs:
           export UL_RAIZ="$GITHUB_WORKSPACE"
           # 🖼️ para ponerle su portada al video
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
+          if [ "$QUE" = comentarios ]; then cd m && python comentarios_buffer.py --responder --ya 2>/dev/null | grep -E '^comentarios:' || echo "comentarios: no anduvo"; exit 0; fi
           cd m && python tiktok.py "--$QUE" "--$RED" 2> "$RUNNER_TEMP/e.txt" | grep -E '^(tiktok|facebook|x):' || echo "tiktok: no anduvo: $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"
