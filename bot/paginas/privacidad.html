@@ -89,7 +89,7 @@
           armó, con el nombre de quien lo escribió</strong> (sin links); esas frases se guardan 40 días para las historias y
           toda la temporada en el archivo de la Liga. Si un mensaje denuncia un evento falso, una trampa, un raid o una
           estafa, o una queja sobre la Liga, se guarda ese mensaje para el staff de la Liga toda la temporada, con su link.
-          Si pides salir de la Liga, tus frases dejan de salir; para borrarlas también del archivo, escríbenos. El resto de la
+          Si pides salir de la Liga, tus frases y esos mensajes se borran, y no se guardan más. El resto de la
           conversación se lee y no se guarda. El staff de cada servidor lo puede apagar desde el panel de su servidor. Aparte,
           para soltar un drop cuando el chat se mueve, el bot cuenta los mensajes de los últimos minutos, sin su texto. No lee
           mensajes directos, y de los demás canales sólo lo que dice esta página.</li>
@@ -194,14 +194,20 @@
           organización y en el repositorio de GitHub donde corre el proceso que arma la Liga. <strong>Ese repositorio
           es público</strong>: además de los resultados y los rankings, ahí quedan las listas con las que se arma la
           Liga, con tu nombre de rapero, tu país, en qué servidores de la Liga estás y tu ID de Discord; los números del chat
-          general; y las últimas 4.000 inscripciones, con lo que escribiste, tu nombre de usuario y tu ID.</li>
+          general; y tus inscripciones, con el nombre con el que te anotaste, tu bandera, la hora y tu ID. El mensaje que
+          escribiste y tu nombre de usuario ya no van ahí, van a Cloudflare; los de antes del 20 de diciembre de 2026 siguen en
+          el historial del repositorio.</li>
           <li><strong>Las grabaciones</strong>: mientras dura el evento, en el servidor que corre a ULAYA (Railway). Después, la
           grabación entera en un canal privado del staff en Discord, y las batallas y su letra en Cloudflare.</li>
           <li><strong>Las IA de otras empresas</strong>: la de Cloudflare, para lo que dice esta página, y Groq, que recibe sólo
           texto: la letra de una batalla para corregirla y titular el video, o el final de una batalla y datos del evento
           (nombres, quién se inscribió, lo que dice la llave) para resolver quién ganó o de quién es un nombre. Nunca tu voz
-          ni tu ID. Además, un programa nuestro aprendió de respuestas que ya dio una persona a reconocer de quién es un nombre
-          en una llave, con pistas como quién se inscribió así.</li>
+          ni tu ID.</li>
+          <li><strong>Dos programas nuestros que aprenden</strong>: uno reconoce de quién es un nombre escrito en una llave, con
+          pistas como cuántas veces una cuenta se anotó así, y aprende de las respuestas que ya dio una persona. El otro
+          calcula quién ganó una batalla con medidas de la grabación (cuánta gente reacciona, cuánto rapea cada uno) y aprende
+          de los ganadores que marcó el organizador. Son cálculos chicos: no guardan tus mensajes ni tu voz, no escriben
+          textos, y no entrenamos con tus datos ninguna IA de ese tipo.</li>
           <li><strong>En tu navegador</strong>: una cookie de sesión (<code>lg_ses</code>, 30 días), sólo si entras con
           Discord, para no tener que autorizar en cada acción; y en su almacenamiento local, tus ajustes, quién eres, a
           quién sigues si no entraste, tus avisos de ese dispositivo, lo que ya viste (historias, novedades, el recorrido
@@ -239,8 +245,8 @@
           de la tarjeta se guarda por temporada, porque la tarjeta Histórica muestra la cara de cada una.</li>
           <li>Las batallas grabadas se oyen en la página 30 días (el adelanto, 90) y los videos cortos, 30. La grabación entera, la
           letra y los videos de YouTube e Instagram no tienen fecha de borrado: se quitan si lo pides.</li>
-          <li>Lo que se publica en los canales de votaciones y resultados se guarda con cada cambio, mientras exista la Liga. Las
-          inscripciones nuevas reemplazan a las más viejas en la lista, pero siguen en el historial del repositorio.</li>
+          <li>Lo que se publica en los canales de votaciones y resultados se guarda con cada cambio, mientras exista la Liga. También
+          las inscripciones: son el registro de quién se anotó a cada evento, y se ven en la página de ese evento.</li>
           <li>La suscripción a los avisos se borra cuando la desactivas, o cuando el servicio de notificaciones dice que ya
           no existe.</li>
           <li>Tus redes guardadas se borran si las quitas, y dejan de mostrarse si pasan 120 días sin revisarlas.</li>
@@ -264,10 +270,14 @@
         <p>Usa <code>/borrar-mis-datos</code> en Discord (en inglés, <code>/delete-my-data</code>). Te muestra qué se
         borra y, si confirmas, borra en el acto tu perfil, tus tarjetas, tu foto, tus redes, tus votos, tus
         felicitaciones, tus postulaciones, tus pedidos de videos y tus reportes, a qué organizadores sigues, las historias que viste, tus Puntos de Tienda, lo que tienes de la Tienda, tu lista y tus regalos, y el vínculo de tus avisos. Los precios que pusiste y los eventos que agendaste quedan sin tu nombre.
-        Guardamos sólo tu ID de Discord en una lista de bajas, para que el sistema no te vuelva a sumar solo.</p>
-        <p>También salen de la página tus batallas grabadas. Los resultados de los eventos en los que competiste son parte del
-        historial de la Liga. Si quieres que cambiemos tu nombre ahí, que borremos tus inscripciones, tus frases del archivo o
-        un video donde apareces, o si no puedes usar el comando, escríbenos a <a href="mailto:underlegendscontacto@gmail.com">underlegendscontacto@gmail.com</a> o a un admin de la Liga en
+        Guardamos tu ID de Discord en una lista de bajas, para que el sistema no te vuelva a sumar solo.</p>
+        <p>Lo que escribiste en Discord también se borra, solo y en la corrida siguiente (cada media hora, salvo de
+        madrugada): tus inscripciones, tus frases de las historias, los mensajes guardados para el staff y tus números del chat.
+        Desde ahí, ni tus inscripciones ni lo que escribas en el chat se guardan. Si fuiste jurado, el voto queda sin tu nombre.
+        Si organizaste, tus anuncios y tus llaves quedan: son del evento. Y tus batallas grabadas salen de la página.</p>
+        <p>Los resultados de los eventos en los que competiste son parte del historial de la Liga, y por eso quedan tu nombre de
+        rapero, tu país y tu ID en la Lista. Si quieres que cambiemos tu nombre ahí, que quitemos un video donde apareces, una
+        grabación o su letra, o algo del historial del repositorio, o si no puedes usar el comando, escríbenos a <a href="mailto:underlegendscontacto@gmail.com">underlegendscontacto@gmail.com</a> o a un admin de la Liga en
         <a href="https://discord.gg/SFVnEmVnKz">Discord Rap Español</a>: lo hacemos en un plazo de 30 días. Lo mismo si
         quieres saber qué tenemos de ti o corregir algo.</p>
       </section>
@@ -343,8 +353,8 @@
           names), and <strong>a story can quote the message behind it, with the name of who wrote it</strong> (no links);
           those quotes are kept 40 days for the stories and for the whole season in the league's archive. If a message
           reports a fake event, cheating, a raid or a scam, or a complaint about the league, that message is kept for the
-          league staff for the whole season, with its link. If you ask to leave the league, your quotes stop showing; to have them deleted from the
-          archive too, write to us. The rest of the conversation is read and not stored. Each server's staff can turn this off
+          league staff for the whole season, with its link. If you ask to leave the league, your quotes and those messages are deleted and
+          no longer stored. The rest of the conversation is read and not stored. Each server's staff can turn this off
           from their server panel. Separately, to release a drop when the chat is busy, the bot counts the messages of the last
           few minutes, without their text. It does not read direct messages, and of the other channels only what this page
           says.</li>
@@ -450,15 +460,19 @@
           <li>On Cloudflare's infrastructure (Workers, KV, R2 and Durable Objects), in the organization's Google Sheets and
           in the GitHub repository that runs the league's processing. <strong>That repository is public</strong>:
           besides results and rankings, it holds the lists the league is built from, with your rapper name, your
-          country, which league servers you are in and your Discord ID; the general chat numbers; and the latest 4,000
-          sign-ups, with what you wrote, your username and your ID.</li>
+          country, which league servers you are in and your Discord ID; the general chat numbers; and your
+          sign-ups, with the name you signed up with, your flag, the time and your ID. The message you wrote and your username no
+          longer go there, they go to Cloudflare; those from before December 20, 2026 remain in the repository's history.</li>
           <li><strong>The recordings</strong>: while the event lasts, on the server that runs ULAYA (Railway). Afterwards, the
           full recording in a private staff channel on Discord, and the battles and their lyrics on Cloudflare.</li>
           <li><strong>Other companies' AI</strong>: Cloudflare's, for what this page says, and Groq, which receives only text:
           the lyrics of a battle, to correct them and title the video, or the end of a battle and event data (names, who signed
-          up, what the bracket says), to settle who won or whose name it is. Never your voice or your ID. Also, a program of our
-          own learned, from answers a person had already given, to recognize whose name is in a bracket, with clues such as who
-          signed up with it.</li>
+          up, what the bracket says), to settle who won or whose name it is. Never your voice or your ID.</li>
+          <li><strong>Two programs of our own that learn</strong>: one recognizes whose name is written in a bracket, with clues
+          such as how many times an account signed up with it, and learns from answers a person already gave. The other works out
+          who won a battle from measurements of the recording (how many people react, how long each one raps) and learns from the
+          winners the organizer marked. They are small calculations: they don't store your messages or your voice, they don't
+          write text, and we don't train any AI of that kind with your data.</li>
           <li><strong>In your browser</strong>: a session cookie (<code>lg_ses</code>, 30 days), only if you log in with
           Discord, so you don't have to authorize every action; and in its local storage, your settings, who you are,
           who you follow if you didn't log in, your alerts on that device, what you've already seen (stories,
@@ -495,8 +509,8 @@
           photo is kept per season, because the all-time card shows each season's face.</li>
           <li>Recorded battles can be heard on the website for 30 days (the preview, 90) and short videos for 30. The full
           recording, the lyrics and the YouTube and Instagram videos have no deletion date: they are removed if you ask.</li>
-          <li>What is posted in the voting and results channels is kept with every change, for as long as the league exists. New
-          sign-ups replace the oldest ones in the list, but those stay in the repository's history.</li>
+          <li>What is posted in the voting and results channels is kept with every change, for as long as the league exists. So are
+          sign-ups: they are the record of who signed up for each event, and they show on that event's page.</li>
           <li>A push subscription is deleted when you turn notifications off, or when the push service reports it no
           longer exists.</li>
           <li>Saved socials are deleted when you remove them, and stop being shown after 120 days without review.</li>
@@ -519,9 +533,15 @@
         <p>Use <code>/delete-my-data</code> in Discord (<code>/borrar-mis-datos</code> in Spanish). It shows what will be
         deleted and, if you confirm, immediately deletes your profile, cards, photo, socials, votes, congratulations, applications, video requests and reports, the organizers you follow, the stories you saw, Shop Points, what you own from the Shop, your wishlist and your gifts, and the link to your
         alerts. The bounties you put and the events you scheduled stay, without your name.
-        We keep only your Discord ID on an opt-out list, so the system does not add you back automatically.</p>
-        <p>Your recorded battles also leave the website. Results of events you competed in are part of the league's history. If
-        you want your name replaced there, or your sign-ups, your archived quotes or a video you appear in deleted, or you
+        We keep your Discord ID on an opt-out list, so the system does not add you back automatically.</p>
+        <p>What you wrote on Discord is also deleted, automatically and on the next run (every half hour, except late at night):
+        your sign-ups, your quotes in the stories, the messages kept for staff and your chat numbers. From then on, neither your
+        sign-ups nor what you write in the chat are stored. If you were a judge, the vote stays without your name. If you were an
+        organizer, your announcements and brackets stay: they belong to the event. And your recorded battles leave the
+        website.</p>
+        <p>Results of events you competed in are part of the league's history, and that is why your rapper name, your country and
+        your ID stay on the List. If you want your name replaced there, or a video you appear in, a recording, its lyrics or
+        something in the repository's history removed, or you
         can't use the command, write to <a href="mailto:underlegendscontacto@gmail.com">underlegendscontacto@gmail.com</a> or to a league admin in <a href="https://discord.gg/SFVnEmVnKz">Discord Rap Español</a>;
         we do it within 30 days. The same if you want to know what we have about you, or to correct something.</p>
       </section>

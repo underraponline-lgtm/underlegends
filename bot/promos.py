@@ -352,7 +352,10 @@ def correr(aplicar=False, ahora=None):
     canales, t_can = viejo.get('canales') or {}, viejo.get('canales_t') or ''
     if not canales or not t_can or (ahora - dt.datetime.fromisoformat(t_can.replace('Z', '+00:00'))).total_seconds() > HORAS_CANALES * 3600:
         canales, t_can = buscar_canales(s, svs), ahora.strftime('%Y-%m-%dT%H:%M:%SZ')
-    ids = _padron_ids()
+    # 🗑️ menos quien pidió salir (bot/bajas.py)
+    import bajas
+    fuera = bajas.ids()
+    ids = {d: n for d, n in _padron_ids().items() if str(d) not in fuera}
     ult = dict(viejo.get('ult') or {})
     items = {x['id']: x for x in viejo.get('items') or []}
     cache = dict(viejo.get('oembed') or {})
