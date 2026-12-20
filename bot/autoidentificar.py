@@ -361,6 +361,9 @@ def main():
         return _auto()
     if '--sembrar' in sys.argv:
         return sembrar()
+    # 🔒 los textos de las inscripciones viven en R2 (bot/insc_privadas.py); adentro del ciclo ya están abiertos
+    import insc_privadas
+    insc_privadas.abrir()
     correr(aplicar='--aplicar' in sys.argv)
 
 

@@ -1855,6 +1855,10 @@ def main():
     correr = '--correr' in sys.argv
     t0 = time.time()
     print('\n══ EL CICLO %s ══' % ('' if correr else '(simulacro)'))
+    # 🔒 los textos de las inscripciones no están en el repo: se traen de R2 antes de que nadie los lea, y los vuelve a guardar
+    # `guardar.sh` (o este programa al terminar, en una PC). Sin ellos no se sigue: ver bot/insc_privadas.py
+    import insc_privadas as _INSC
+    _INSC.abrir(estricto=correr)
     # 🔑 EL ID DEL OPERATIVO, UNA VEZ: los scripts que se lanzan abajo lo
     # heredan en `ID_OPERATIVO` en vez de preguntarle cada uno a Apps
     # Script. Ver `explorar_operativo.id_operativo()`. Si falla, cada uno

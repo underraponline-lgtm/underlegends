@@ -10163,6 +10163,9 @@ def main():
         print('\n══ LLAVE -> `Entrada` ══')
         return 1 if _self_check() else 0
 
+    # 🔒 los textos de las inscripciones viven en R2 (bot/insc_privadas.py); adentro del ciclo ya están abiertos
+    import insc_privadas
+    insc_privadas.abrir()
     aplicar = '--aplicar' in sys.argv
     # 🏁 LO QUE CONTESTARON LOS ORGANIZADORES CON LOS BOTONES, antes de leer ninguna decisión: entra como una batalla
     # decidida en ✅ Decidir (`bot/finales.py`, 12/10/2026). Sólo de verdad: el simulacro no escribe nada

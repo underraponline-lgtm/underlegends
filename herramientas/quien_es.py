@@ -214,6 +214,11 @@ def main():
     if not args or args[0] in ('-h', '--help'):
         print(__doc__)
         return
+    # 🔒 los textos de las inscripciones viven en R2 (bot/insc_privadas.py); adentro del ciclo ya están abiertos
+    if os.path.join(BASE, 'bot') not in sys.path:
+        sys.path.append(os.path.join(BASE, 'bot'))
+    import insc_privadas
+    insc_privadas.abrir()
     D = Datos()
     if args[0] == '--cuenta' and len(args) > 1:
         s = _sesion()

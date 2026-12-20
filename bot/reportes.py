@@ -1157,6 +1157,9 @@ def _nombres_del_objeto():
 def main():
     if '--auto' in sys.argv:
         return _self_check()
+    # 🔒 los textos de las inscripciones viven en R2 (bot/insc_privadas.py); adentro del ciclo ya están abiertos
+    import insc_privadas
+    insc_privadas.abrir()
     if '--corregir' in sys.argv:
         # 🪪 los nombres que puso el staff de cada servidor (16/11/2026), a `akas_a_mano.json` (`por_servidor`); y quién es
         # quién de Mods (20/11/2026, `ident_mods()`), a `pares` y `no_confundir`. Un solo pedido para las dos

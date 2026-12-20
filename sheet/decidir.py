@@ -11319,6 +11319,11 @@ def _self_check():
 def main():
     if '--auto' in sys.argv:
         return _self_check()
+    # 🔒 los textos de las inscripciones viven en R2 (bot/insc_privadas.py); adentro del ciclo ya están abiertos
+    if os.path.join(BASE, 'bot') not in sys.path:
+        sys.path.append(os.path.join(BASE, 'bot'))
+    import insc_privadas
+    insc_privadas.abrir()
     return correr(dry='--aplicar' not in sys.argv)
 
 
