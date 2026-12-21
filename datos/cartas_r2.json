@@ -2816,7 +2816,9 @@
  },
  "lion": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lion/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lion/sv-dra.webp"
+  "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lion/sv-acad.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lion/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lion/sv-ffa.webp"
  },
  "litkunai": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/litkunai/bloq-competitivo.webp",
@@ -4878,6 +4880,7 @@
  "thaixnova": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/thaixnova/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/thaixnova/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/thaixnova/sv-ffa.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/thaixnova/temporada.webp"
  },
  "therando": {
