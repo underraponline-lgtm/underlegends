@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-21T20:10:07Z",
+ "t": "2026-12-21T20:34:09Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -12044,17 +12044,6 @@
      "2026-12-13T10:17:09Z"
     ]
    ],
-   "nov": [
-    {
-     "id": "r:ceu-fms-ceuta:1576656424287608863",
-     "t": "2026-12-19T20:11:47Z",
-     "que": "res",
-     "ids": [
-      "1576553545497313463",
-      "1576656424287608863"
-     ]
-    }
-   ],
    "temps": [
     {
      "t": "2026-11-11T13:59:23Z",
@@ -12794,16 +12783,6 @@
      1,
      "2026-10-10T04:21:13Z"
     ]
-   ],
-   "nov": [
-    {
-     "id": "r:ufluc-ufl-premier:1556394432004231269",
-     "t": "2026-12-19T20:11:50Z",
-     "que": "res",
-     "ids": [
-      "1556394432004231269"
-     ]
-    }
    ]
   },
   "lkr-champions-league": {
@@ -13136,17 +13115,6 @@
      66,
      "2026-12-18T20:43:58Z"
     ]
-   ],
-   "nov": [
-    {
-     "id": "r:lkr-champions-league:1581859788562763809",
-     "t": "2026-12-19T20:11:52Z",
-     "que": "res",
-     "ids": [
-      "1581858158064828458",
-      "1581859788562763809"
-     ]
-    }
    ]
   },
   "lkr-fms-argentina": {
@@ -13569,14 +13537,6 @@
     ]
    ],
    "nov": [
-    {
-     "id": "r:lkr-fms-argentina:1581798151017209920",
-     "t": "2026-12-19T20:11:53Z",
-     "que": "res",
-     "ids": [
-      "1581798151017209920"
-     ]
-    },
     {
      "id": "r:lkr-fms-argentina:1584304808893096118",
      "t": "2026-12-20T20:47:29Z",
@@ -14577,8 +14537,8 @@
      1,
      "Thiflow",
      "Lizeninn",
-     "",
-     "",
+     "Thiflow",
+     "replica",
      ""
     ],
     [
@@ -14616,6 +14576,18 @@
      3
     ],
     [
+     "Thiflow",
+     1,
+     1,
+     2
+    ],
+    [
+     "Lizeninn",
+     1,
+     0,
+     1
+    ],
+    [
      "marcos",
      1,
      0,
@@ -14636,6 +14608,10 @@
     "1583221367485112465": [
      85.0,
      97.5
+    ],
+    "1583205524529487943": [
+     85.0,
+     77.5
     ]
    },
    "staff": [
@@ -14646,6 +14622,16 @@
      5,
      "2026-12-17T20:36:28Z"
     ]
+   ],
+   "nov": [
+    {
+     "id": "r:fre-fms-argentina:1583205524529487943",
+     "t": "2026-12-21T20:35:04Z",
+     "que": "res",
+     "ids": [
+      "1583205524529487943"
+     ]
+    }
    ]
   }
  },
