@@ -23,6 +23,12 @@
    "sv-urbf": "2026-12-16",
    "temporada": "2026-12-16"
   },
+  "felipinho23": {
+   "servidor": "2026-12-21",
+   "sv-dra": "2026-12-21",
+   "sv-ffa": "2026-12-21",
+   "sv-urbf": "2026-12-21"
+  },
   "gocho": {
    "bloq-competitivo": "2026-12-20",
    "bloq-pais": "2026-12-20",
@@ -71,8 +77,8 @@
    "temporada": "2026-12-16"
   }
  },
- "pasaban": 507,
- "cuando": "2026-12-21T17:35:52Z",
+ "pasaban": 506,
+ "cuando": "2026-12-21T18:07:07Z",
  "borradas": [
   [
    "fazer",
