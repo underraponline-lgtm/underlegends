@@ -2090,6 +2090,7 @@
     "pts": 21500,
     "racha": "0/2",
     "tg": {
+     "bcasa": true,
      "fin": 2,
      "llave": true
     }
@@ -7830,6 +7831,7 @@
     "pts": 30225,
     "racha": "0/1",
     "tg": {
+     "bcasa": true,
      "fin": 1
     }
    }
@@ -19511,6 +19513,7 @@
     "pts": 51638,
     "racha": "2/2",
     "tg": {
+     "bcasa": true,
      "fin": 4
     }
    },
