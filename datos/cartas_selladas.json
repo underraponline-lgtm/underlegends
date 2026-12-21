@@ -1113,6 +1113,9 @@
    "servidor": "b27268d041f2:d5821bf6a6ae:c0bf45",
    "temporada": "6c394908b44b:34c540c53821"
   },
+  "LL_54": {
+   "servidor": "43f11328bfc0:d5821bf6a6ae:055f77"
+  },
   "LRS": {
    "competitivo": "751ea7ba4e52:37b7a3f35f59",
    "pais": "4fe94775c07f:0692d60fefa4",
@@ -2528,5 +2531,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-21T21:22:25+00:00"
+ "cuando": "2026-12-21T21:26:49+00:00"
 }
