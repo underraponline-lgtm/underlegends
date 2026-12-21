@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-21T01:56:05+00:00",
+ "cuando": "2026-12-21T02:25:35+00:00",
  "anuncios": [
   {
    "nombre": "LA APERTURA",
@@ -4171,7 +4171,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "| ¿-📿-? Lizeninn. - 🪆",
+     "n": "| ¿--? Lizeninn. - 🪆",
      "id": "1493416945037611140"
     }
    ],
@@ -4186,10 +4186,10 @@
    "premios": "RESPETO Y PUNTOS RANKING",
    "staff": {
     "jurado": [
-     "| ¿-📿-? Lizeninn. - 🪆"
+     "| ¿--? Lizeninn. - 🪆"
     ],
     "host": [
-     "| ¿-📿-? Lizeninn. - 🪆",
+     "| ¿--? Lizeninn. - 🪆",
      "Y",
      "Drexx"
     ],
@@ -4197,9 +4197,9 @@
      "Lízeninn"
     ]
    },
-   "autor": "| ¿-📿-? Lizeninn. - 🪆",
+   "autor": "| ¿--? Lizeninn. - 🪆",
    "staff_cuentas": {
-    "| ¿-📿-? Lizeninn. - 🪆": "1493416945037611140",
+    "| ¿--? Lizeninn. - 🪆": "1493416945037611140",
     "Drexx": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
@@ -9508,6 +9508,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "ACAD",
+   "canal": "📝┇inscripciones-1",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1584389980124618756",
+   "cuando": "2026-12-21T02:00:07"
+  },
   {
    "servidor": "FDS",
    "canal": "│🔵📋┆inscripciones",
@@ -37500,13 +37507,6 @@
    "discord_id": "1385452830684614697",
    "msg_id": "1569948109490884669",
    "cuando": "2026-11-11T05:33:17"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1065844469762641960",
-   "msg_id": "1569943710240874537",
-   "cuando": "2026-11-11T05:15:48"
   }
  ]
 }
