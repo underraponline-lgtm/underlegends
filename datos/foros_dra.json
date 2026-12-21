@@ -169,7 +169,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "6bdfdc1a75ee9a59",
+ "info_h": "05120bb76ae3c606",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -341,13 +341,13 @@
    "titulo": "[FMS] FMS España"
   },
   "fre-fms-argentina": {
-   "firma": "6edb55171bdf2fed",
+   "firma": "b2d5eaa5268f05c4",
    "hilo": "1583531971290599445",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/frefmsargentina-1a63c364fc.png",
-   "img_h": "1a63c364fc",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/frefmsargentina-75cd74af30.png",
+   "img_h": "75cd74af30",
    "mas": [],
    "msg": "1583531971290599445",
-   "t": "2026-12-21T20:37:16Z",
+   "t": "2026-12-21T23:38:48Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729",
@@ -707,16 +707,15 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "2aab795653b39d27",
+   "firma": "5d5dc2df43ccae15",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-12-21T16:28:56Z",
+   "t": "2026-12-21T23:38:52Z",
    "tags": [
-    "1501024626937954375",
-    "1576364121161732117"
+    "1501024626937954375"
    ],
    "titulo": "[URB] Urban Freestyle"
   },
@@ -747,5 +746,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-21T22:36:57Z"
+ "t": "2026-12-21T23:38:53Z"
 }
