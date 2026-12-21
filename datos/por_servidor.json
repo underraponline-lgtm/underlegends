@@ -3032,8 +3032,7 @@
     "racha": "1/1",
     "tg": {
      "dv": true,
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "UFLUC": {
@@ -7322,10 +7321,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "SR": {
     "duelos": "0/1",
@@ -10188,11 +10184,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 5,
+    "ev": 6,
     "oro": 2,
     "ovr": 48,
     "pod": 3,
-    "pts": 26138,
+    "pts": 28338,
     "racha": "3/3",
     "tg": {
      "fin": 3
@@ -14823,10 +14819,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 5500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "UFLUC": {
     "duelos": "",
@@ -15974,8 +15967,7 @@
     "pts": 16500,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -20393,10 +20385,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Wil": {
@@ -21905,6 +21894,17 @@
      "dv": true,
      "fin": 4
     }
+   }
+  },
+  "guanche🇮🇨": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2200,
+    "racha": "0/0"
    }
   },
   "hello kitty": {
