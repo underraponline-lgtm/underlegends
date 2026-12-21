@@ -535,8 +535,7 @@ function Ajustes({ sv, tier }) {
             <Canal {...sel} cual="avisos" vacio="Apagado" /><Probar cual="avisos" /></Fila>
           <Fila label t="El ascenso de tus ligas" sello={sello === 'ascenso'} ayuda="Mantiene ahí su ranking de ascenso al día.">
             <Canal {...sel} cual="ascenso" vacio="Apagado" /><Probar cual="ascenso" /></Fila>
-          <Fila label t="El resumen de la semana" sello={sello === 'resumen'} ayuda="Cada lunes al mediodía: tus eventos, tu gente, los que más puntos hicieron y cuántos vuelven. Sin mencionar a nadie.">
-            <Canal {...sel} cual="resumen" vacio="No mandar" /><Probar cual="resumen" /></Fila>
+          {/* 🚫 el resumen de la semana se apagó el 21/12/2026 (Dlx: «se ve feo… no hagas eso»): ver resumenesSemana() de avisos.js */}
           {/* 👋 la bienvenida (20/11/2026): sólo llega gente por «Unirme a los Tier 1» a los Tier 1 */}
           {tier === 1 ? <Fila label t="La bienvenida" sello={sello === 'bienvenida'} ayuda="Cuando alguien entra a tu servidor con «Unirme a los Tier 1», el bot lo saluda ahí. Apagada hasta que elijas un canal.">
             <Canal {...sel} cual="bienvenida" vacio="Apagada" /></Fila> : null}

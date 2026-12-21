@@ -6747,6 +6747,8 @@ export function perfilBotQuiere(sv, g, G, p, info) {
  * semana que cerró es la anterior a la del lunes `lunes` (`semanas` del panel: `[lunes, eventos, gente, nuevos]`). Sin
  * eventos esa semana y sin gente en la temporada, `''`: no se manda un resumen vacío. ⚠️ Nunca menciona a nadie.
  */
+export const RESUMEN_APAGADO = true;
+
 export function resumenTexto(x, lunes) {
   const p = (x && x.panel) || {};
   const sem = (p.semanas || []).filter((s) => Array.isArray(s) && s[0] < lunes);
@@ -21843,6 +21845,10 @@ export class Avisos {
    * ciclo (`tiers`), así que no le pide nada a nadie más que a Discord para mandarlo.
    */
   async resumenesSemana(ahora = Date.now()) {
+    // 🚫 APAGADO (Dlx, 21/12/2026, sobre el de Cypherhood en su #ranking: «elimina estos mensajes que se ve feo… y no hagas
+    // eso»). Salió del 30/11 al 21/12 en Cypherhood y UFL, cuatro lunes cada uno. El texto (`resumenTexto()`) queda por si
+    // vuelve con otra forma; el panel del socio ya no ofrece el canal
+    if (RESUMEN_APAGADO) return 0;
     const dia = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date(ahora));
     if (dia !== 'Mon' || Number(horaET(ahora).slice(0, 2)) < 12 || this.pausada()) return 0;
     const lunes = diaET(ahora);

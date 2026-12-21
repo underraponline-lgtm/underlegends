@@ -4726,8 +4726,9 @@ const ok = (cond, que, det) => {
       const r13 = await o.resumenesSemana(lunes13);
       const r13b = await o.resumenesSemana(lunes13 + 3600000);
       const rMa = await o.resumenesSemana(martes);
-      ok(r11 === 0 && r13 === 0 && r13b === 0 && rMa === 0 && pedidos.filter((u) => /channels\/777777\/messages/.test(u)).length === mandadosA + 1,
-        'el resumen sale el lunes desde las 12 PM, una sola vez; ni antes, ni otro día', JSON.stringify([r11, r13, r13b, rMa]));
+      // 🚫 apagado desde el 21/12/2026 (Dlx: «se ve feo… no hagas eso»): con el canal elegido, igual no sale nada
+      ok(A.RESUMEN_APAGADO && r11 === 0 && r13 === 0 && r13b === 0 && rMa === 0 && pedidos.filter((u) => /channels\/777777\/messages/.test(u)).length === mandadosA,
+        'el resumen de la semana está apagado: aunque el socio haya elegido un canal, no se manda', JSON.stringify([r11, r13, r13b, rMa]));
     } finally { globalThis.fetch = fetch0; o.env = env0; }
     ok(A.socioAjusteValido('ligas', 'no', []) === 'no' && A.socioAjusteValido('liga:fmh-x', '', [], ['fmh-x']) === ''
       && A.socioAjusteValido('liga:fmh-y', '', [], ['fmh-x']) === undefined && A.socioAjusteValido('resumen', '9', [{ id: '9' }]) === '9',
