@@ -2926,7 +2926,7 @@
   "raw": "Mito",
   "cc": "ar",
   "sv": "FFA",
-  "crew": "",
+  "crew": "Los Mentalistas",
   "discord_id": "1493416945037611140",
   "verificado": true,
   "ev": 62,
@@ -2959,6 +2959,7 @@
   "arc_pais": 82,
   "pos_sv": "29/178",
   "arc_sv": 84,
+  "pos_crew": "",
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
@@ -10268,7 +10269,7 @@
   "raw": "Calíz",
   "cc": "mx",
   "sv": "LKR",
-  "crew": "",
+  "crew": "Los Mentalistas",
   "discord_id": "1546111597343146044",
   "verificado": true,
   "ev": 33,
@@ -10301,6 +10302,7 @@
   "arc_pais": 77,
   "pos_sv": "4/10",
   "arc_sv": 70,
+  "pos_crew": "",
   "tg_c": {
    "bestia": 2,
    "clasico": 3,

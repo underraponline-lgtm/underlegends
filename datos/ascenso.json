@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-21T08:04:20Z",
+ "t": "2026-12-21T16:26:24Z",
  "sv": {
   "SR": {
    "filas": [
@@ -673,8 +673,8 @@
     [
      "Park Ji Sung",
      "cl",
-     17420,
-     2800,
+     16770,
+     2150,
      "Oasis"
     ],
     [
@@ -692,13 +692,6 @@
      "Snow"
     ],
     [
-     "PRAISERIZA",
-     "ve",
-     7965,
-     1600,
-     "PRAISERIZA"
-    ],
-    [
      "Makma",
      "ve",
      7485,
@@ -706,10 +699,17 @@
      "Makmah"
     ],
     [
+     "PRAISERIZA",
+     "ve",
+     7465,
+     1100,
+     "PRAISERIZA"
+    ],
+    [
      "SIX",
      "ar",
-     7290,
-     660,
+     7140,
+     510,
      "Six"
     ],
     [
@@ -771,8 +771,8 @@
     [
      "Abyssus",
      "pa",
-     4725,
-     400,
+     4325,
+     0,
      "Abyssus"
     ],
     [
@@ -781,13 +781,6 @@
      3980,
      0,
      "Hassan"
-    ],
-    [
-     "agus",
-     "ar",
-     3920,
-     435,
-     "Agus"
     ],
     [
      "Mr still ballin",
@@ -804,13 +797,6 @@
      "Molusco"
     ],
     [
-     "colesito",
-     "ca",
-     3630,
-     450,
-     "Colesito"
-    ],
-    [
      "nc",
      "",
      3620,
@@ -823,6 +809,20 @@
      3565,
      0,
      "Guess"
+    ],
+    [
+     "agus",
+     "ar",
+     3545,
+     60,
+     "Agus"
+    ],
+    [
+     "colesito",
+     "ca",
+     3480,
+     300,
+     "Colesito"
     ],
     [
      "Neo",
@@ -853,13 +853,6 @@
      "Presagio"
     ],
     [
-     "Trrrr",
-     "jm",
-     2785,
-     450,
-     "BNA"
-    ],
-    [
      "Andres",
      "cl",
      2670,
@@ -888,6 +881,13 @@
      "Panchok"
     ],
     [
+     "Trrrr",
+     "jm",
+     2335,
+     0,
+     "BNA"
+    ],
+    [
      "tenor",
      "ve",
      2310,
@@ -909,18 +909,18 @@
      "Paria"
     ],
     [
-     "vandu",
-     "ca",
-     1850,
-     200,
-     "Vandu"
-    ],
-    [
      "MCO",
      "ar",
      1725,
      400,
      "MCO"
+    ],
+    [
+     "vandu",
+     "ca",
+     1650,
+     0,
+     "Vandu"
     ],
     [
      "okam",
@@ -932,16 +932,9 @@
     [
      "Ax",
      "ve",
-     1620,
-     410,
+     1510,
+     300,
      "Xubaru"
-    ],
-    [
-     "Gocho",
-     "ve",
-     1500,
-     900,
-     "Gocho"
     ],
     [
      "Nacioenmilan",
@@ -963,20 +956,6 @@
      1370,
      0,
      "Benjixo"
-    ],
-    [
-     "AGUSTIN LA RELIQUIA",
-     "uy",
-     1290,
-     340,
-     "EIDP"
-    ],
-    [
-     "Eze",
-     "ar",
-     1275,
-     375,
-     "Eze"
     ],
     [
      "Park Sung-jong",
@@ -1021,6 +1000,13 @@
      "Delux"
     ],
     [
+     "AGUSTIN LA RELIQUIA",
+     "uy",
+     1050,
+     100,
+     "EIDP"
+    ],
+    [
      "Kain",
      "pr",
      1024,
@@ -1035,13 +1021,6 @@
      "Trot"
     ],
     [
-     "Kibak",
-     "ar",
-     950,
-     200,
-     "Valen"
-    ],
-    [
      "Mau KC en Spotify",
      "co",
      935,
@@ -1054,6 +1033,13 @@
      935,
      485,
      "BLITZ"
+    ],
+    [
+     "Eze",
+     "ar",
+     900,
+     0,
+     "Eze"
     ],
     [
      "Mati Cerna",
@@ -1133,6 +1119,20 @@
      "MCNadie"
     ],
     [
+     "Kibak",
+     "ar",
+     750,
+     0,
+     "Valen"
+    ],
+    [
+     "Gocho",
+     "ve",
+     750,
+     150,
+     "Gocho"
+    ],
+    [
      "EYOU SIPY",
      "co",
      740,
@@ -1166,13 +1166,6 @@
      675,
      0,
      "Chop"
-    ],
-    [
-     "Ezze",
-     "ar",
-     675,
-     300,
-     "Ezze"
     ],
     [
      "seko boy",
@@ -1210,13 +1203,6 @@
      "Sin Limites"
     ],
     [
-     "Lizeninn",
-     "ar",
-     650,
-     350,
-     "Mito"
-    ],
-    [
      "Jupiter",
      "mx",
      615,
@@ -1231,25 +1217,11 @@
      "Warap"
     ],
     [
-     "Trelok",
-     "co",
-     610,
-     200,
-     "Trelok"
-    ],
-    [
      "onzas.s",
      "ve",
      600,
      0,
      "ONZASS"
-    ],
-    [
-     "kyss",
-     "ye",
-     575,
-     200,
-     "Kyss"
     ],
     [
      "CJ",
@@ -1271,6 +1243,13 @@
      540,
      0,
      "EmiZor"
+    ],
+    [
+     "Lizeninn",
+     "ar",
+     540,
+     240,
+     "Mito"
     ],
     [
      "Miniboy",
@@ -1392,6 +1371,13 @@
      "1200"
     ],
     [
+     "Trelok",
+     "co",
+     410,
+     0,
+     "Trelok"
+    ],
+    [
      "Monet",
      "mx",
      410,
@@ -1455,6 +1441,13 @@
      "Nmb"
     ],
     [
+     "kyss",
+     "ye",
+     375,
+     0,
+     "Kyss"
+    ],
+    [
      "",
      "",
      375,
@@ -1467,6 +1460,13 @@
      375,
      0,
      "Tuca"
+    ],
+    [
+     "Ezze",
+     "ar",
+     375,
+     0,
+     "Ezze"
     ],
     [
      "marto",
@@ -1553,13 +1553,6 @@
      "Ariaxer"
     ],
     [
-     "crakero",
-     "ar",
-     300,
-     300,
-     "crakero"
-    ],
-    [
      "Inhuman",
      "",
      300,
@@ -1635,13 +1628,6 @@
      220,
      0,
      "Cinexfilo"
-    ],
-    [
-     "Deleted user",
-     "ar",
-     220,
-     110,
-     "rodrilp"
     ],
     [
      "Reyes",
@@ -1882,6 +1868,13 @@
      ""
     ],
     [
+     "Deleted user",
+     "ar",
+     110,
+     0,
+     "rodrilp"
+    ],
+    [
      "MALBORO",
      "ar",
      110,
@@ -1946,161 +1939,6 @@
     ]
    ],
    "sumado": [
-    {
-     "n": null,
-     "evento": "qcyo rapeen 15",
-     "dia": "2026-11-14",
-     "rango": "plata iii",
-     "puntos": [
-      [
-       "Oasis",
-       "Campeón",
-       500
-      ],
-      [
-       "Gocho",
-       "Subcampeón",
-       375
-      ],
-      [
-       "crakero",
-       "Tercero",
-       300
-      ],
-      [
-       "Ezze",
-       "Tercero",
-       300
-      ]
-     ],
-     "fuera": []
-    },
-    {
-     "n": null,
-     "evento": "qcyo rapeen 17",
-     "dia": "2026-11-15",
-     "rango": "plata iii",
-     "puntos": [
-      [
-       "PRAISERIZA",
-       "Campeón",
-       500
-      ],
-      [
-       "Eze",
-       "Subcampeón",
-       375
-      ],
-      [
-       "Agus",
-       "Subcampeón",
-       375
-      ],
-      [
-       "Gocho",
-       "Subcampeón",
-       375
-      ]
-     ],
-     "fuera": []
-    },
-    {
-     "n": null,
-     "evento": "New Genesis",
-     "dia": "2026-11-18",
-     "rango": "bronce iii",
-     "puntos": [
-      [
-       "Valen",
-       "Campeón",
-       200
-      ],
-      [
-       "Oasis",
-       "Subcampeón",
-       150
-      ],
-      [
-       "rodrilp",
-       "Tercero",
-       110
-      ]
-     ],
-     "fuera": []
-    },
-    {
-     "n": null,
-     "evento": "Griselda Time Vol. 7",
-     "dia": "2026-11-19",
-     "rango": "bronce iii",
-     "puntos": [
-      [
-       "Trelok",
-       "Campeón",
-       200
-      ],
-      [
-       "Kyss",
-       "Campeón",
-       200
-      ],
-      [
-       "Vandu",
-       "Campeón",
-       200
-      ],
-      [
-       "Six",
-       "Subcampeón",
-       150
-      ],
-      [
-       "BNA",
-       "Subcampeón",
-       150
-      ],
-      [
-       "Colesito",
-       "Subcampeón",
-       150
-      ],
-      [
-       "Mito",
-       "Tercero",
-       110
-      ],
-      [
-       "Xubaru",
-       "Tercero",
-       110
-      ]
-     ],
-     "fuera": []
-    },
-    {
-     "n": null,
-     "evento": "Desgracias en Tokyo Vol. 32 1 Vs 1",
-     "dia": "2026-11-21",
-     "rango": "plata ii",
-     "puntos": [
-      [
-       "Abyssus",
-       "Campeón",
-       400
-      ],
-      [
-       "BNA",
-       "Subcampeón",
-       300
-      ],
-      [
-       "EIDP",
-       "Tercero",
-       240
-      ]
-     ],
-     "fuera": []
-    },
     {
      "n": null,
      "evento": "Desgracias en Tokyo Vol. 33 Pandillas",
@@ -2631,7 +2469,7 @@
     "dia": "2026-11-13",
     "nota": "base de las 12 páginas",
     "filas": 170,
-    "top": 10
+    "top": 0
    },
    "no_coincide": [],
    "n": "Freestyle For All",

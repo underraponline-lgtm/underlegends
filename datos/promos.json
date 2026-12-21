@@ -22,7 +22,7 @@
 },
 "canales_t": "2026-12-21T06:16:22Z",
 "ult": {
-"1498327465251045418": "1583552692335280130",
+"1498327465251045418": "1584593980686078034",
 "937392432276992010": "1579868369379659799",
 "1511963131880931338": "1582531921605300416",
 "1445948805710352514": "1530074145402912861",
@@ -30,6 +30,18 @@
 "1344154215924371508": "1510087018569404436"
 },
 "items": [
+{
+"id": "1584593980686078034-0",
+"t": "2026-12-21T15:30:45Z",
+"sv": "DRA",
+"quien": "Capp1900",
+"url": "https://youtu.be/QJ2qfo6hNUw?is=I4OkimTt6lft_OG2",
+"plat": "yt",
+"vid": "QJ2qfo6hNUw",
+"tit": "“Hatin on me” - Capp.19 | Shot by IwantJuan",
+"de": "Capp.19",
+"img": "https://i.ytimg.com/vi/QJ2qfo6hNUw/hqdefault.jpg"
+},
 {
 "id": "1582531921605300416-0",
 "t": "2026-12-15T22:56:52Z",
@@ -1743,6 +1755,22 @@
 "img": "https://i.ytimg.com/vi/xWNCqUwVyfk/hqdefault.jpg"
 },
 {
+"id": "v-MlUDY7ftGtU",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-02T17:58:04Z",
+"sv": "DRA",
+"quien": [
+"Jaber"
+],
+"url": "https://www.youtube.com/watch?v=MlUDY7ftGtU",
+"plat": "yt",
+"vid": "MlUDY7ftGtU",
+"tit": "Jaber vs OG · Cuartos · DISCORD TIENE LETRA BORN AGAIN III #shorts",
+"de": "",
+"img": "https://i.ytimg.com/vi/MlUDY7ftGtU/hqdefault.jpg"
+},
+{
 "id": "v-SZinswYEUuQ",
 "o": "liga",
 "por": "socio",
@@ -1989,74 +2017,6 @@
 "tit": "RAEZER vs CEKO | SEMIFINAL | Champions League 2026 | #freestylezone",
 "de": "",
 "img": "https://i.ytimg.com/vi/0f65wMOtDoM/hqdefault.jpg"
-},
-{
-"id": "v-jmPuGYGSMP4",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-21T11:02:56Z",
-"sv": "FRZ",
-"quien": [
-"Céim",
-"SOL"
-],
-"url": "https://www.youtube.com/watch?v=jmPuGYGSMP4",
-"plat": "yt",
-"vid": "jmPuGYGSMP4",
-"tit": "CEIM vs SOL | FINAL | Conference League 2026 | #freestylezone",
-"de": "",
-"img": "https://i.ytimg.com/vi/jmPuGYGSMP4/hqdefault.jpg"
-},
-{
-"id": "v-K1tSqIiyMo4",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-21T11:00:35Z",
-"sv": "FRZ",
-"quien": [
-"SOL",
-"BM"
-],
-"url": "https://www.youtube.com/watch?v=K1tSqIiyMo4",
-"plat": "yt",
-"vid": "K1tSqIiyMo4",
-"tit": "SOL vs BM | SEMIFINAL | Conference League 2026 | #freestylezone",
-"de": "",
-"img": "https://i.ytimg.com/vi/K1tSqIiyMo4/hqdefault.jpg"
-},
-{
-"id": "v-XEFrMVWZw_o",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-21T10:39:25Z",
-"sv": "FRZ",
-"quien": [
-"Ceko",
-"BM"
-],
-"url": "https://www.youtube.com/watch?v=XEFrMVWZw_o",
-"plat": "yt",
-"vid": "XEFrMVWZw_o",
-"tit": "CEKO vs BM | #FMSDISCORD 2026 | Jornada 9 | #freestylezone",
-"de": "",
-"img": "https://i.ytimg.com/vi/XEFrMVWZw_o/hqdefault.jpg"
-},
-{
-"id": "v-rORYLmdh8Vs",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-21T10:37:30Z",
-"sv": "FRZ",
-"quien": [
-"Céim",
-"SOL"
-],
-"url": "https://www.youtube.com/watch?v=rORYLmdh8Vs",
-"plat": "yt",
-"vid": "rORYLmdh8Vs",
-"tit": "CEIM vs SOL | #FMSDISCORD 2026 | Jornada 9 | #freestylezone",
-"de": "",
-"img": "https://i.ytimg.com/vi/rORYLmdh8Vs/hqdefault.jpg"
 }
 ],
 "extra": {},
@@ -2093,6 +2053,11 @@
 "tit": "Soñar Despierto [Video Lyric] - Catarsis - prod. By Gaxillic",
 "de": "Catarsis",
 "img": "https://i.ytimg.com/vi/-1xtnDiaGDU/hqdefault.jpg"
+},
+"https://youtu.be/QJ2qfo6hNUw?is=I4OkimTt6lft_OG2": {
+"tit": "“Hatin on me” - Capp.19 | Shot by IwantJuan",
+"de": "Capp.19",
+"img": "https://i.ytimg.com/vi/QJ2qfo6hNUw/hqdefault.jpg"
 },
 "https://www.youtube.com/playlist?list=PLJuSY6CKY1sI": {
 "tit": "ACHIMEGA 21 - DJ BOOTRAX",

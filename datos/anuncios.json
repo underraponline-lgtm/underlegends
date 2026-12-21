@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-21T07:56:05+00:00",
+ "cuando": "2026-12-21T16:11:10+00:00",
  "anuncios": [
   {
    "nombre": "LA APERTURA",
@@ -9237,6 +9237,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦⚡—novedades",
+   "tit": "LA TEMPORADA 2 A INICIADO SISTEMA LO PUEDEN LEER EN EL CANAL O TAMBIEN EN EL CANAL Y EN EL",
+   "tx": "",
+   "cuando": "2026-12-21T15:51:14",
+   "msg_id": "1584599135527510119",
+   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1584599135527510119"
+  },
+  {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "No hay palabras para definir el camino que hemos construido durante estos últimos años. An",
+   "tx": "Y los que aún no se han suscrito, vayan a hacerlo, porque vamos a seguir rompiéndola en 2027 🔥",
+   "cuando": "2026-12-21T14:38:52",
+   "msg_id": "1584580925126217850",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1584580925126217850"
+  },
+  {
    "servidor": "FRZ",
    "canal": "➣「📩」anuncios",
    "tit": "FINAL INTERNACIONAL 2026 - EDICIÓN 12",
@@ -9399,15 +9417,6 @@
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1583488759159193670"
   },
   {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "FINAL INTERNACIONAL 2026",
-   "tx": "🇦🇷 ESTARA PRESENTE EN LA FINAL INTERNACIONAL 2026 DE DICIEMBRE. LUEGO DE LA BAJA DE CEKO, BM QUE QUEDO PODIO EN LA ANTERIOR EDICION ESTARA SUSTITUYENDOLO.",
-   "cuando": "2026-12-18T02:54:37",
-   "msg_id": "1583316530051948578",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583316530051948578"
-  },
-  {
    "servidor": "FRE",
    "canal": "📢・anuncios",
    "tit": "📢 ANUNCIO OFICIAL — FMS ARGENTINA | FREESTYLE MASTER 🇦🇷🔥",
@@ -9460,15 +9469,6 @@
    "cuando": "2026-12-15T19:32:22",
    "msg_id": "1582480459059961988",
    "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1582480459059961988"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📢—anuncios",
-   "tit": "🍺🔥 HEINEKEN FREE | FECHA 4 🔥🍺",
-   "tx": "¡Finalizó la cuarta jornada y el liderato sigue al rojo vivo! 🏆 PODIO Y DESTACADOS DE LA FECHA 4 🥇 Campeones: Lambrogini 🇦🇷 + Park-Ji Sung 🇰🇷 + six 🇦🇷 + lzz 🇦🇷 + agus 🇦🇷 🥈 Subcampeones: hvnzo 🇨🇱 + KEIDER 🇻🇪 + gus 🇺🇾 + ma",
-   "cuando": "2026-12-15T17:02:53",
-   "msg_id": "1582442839214919721",
-   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1582442839214919721"
   },
   {
    "servidor": "CEU",

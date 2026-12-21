@@ -546,9 +546,9 @@
   "tg_t": {
    "busc": 2,
    "dobles": 18,
+   "fcrew": true,
    "perf": 1,
    "rev": 2,
-   "sube": true,
    "svc": 3,
    "trios": 7
   }
@@ -1061,6 +1061,7 @@
    "infalt": true,
    "rev": 3,
    "solo": 2,
+   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -1180,6 +1181,7 @@
    "dobles": 11,
    "perf": 1,
    "solo": 1,
+   "sube": true,
    "svc": 2,
    "trios": 4
   }
@@ -1501,7 +1503,6 @@
    "dobles": 8,
    "perf": 2,
    "relampago": true,
-   "sube": true,
    "suelto": true,
    "svc": 2,
    "trios": 5
@@ -2076,6 +2077,7 @@
    "cobro": 1,
    "dobles": 2,
    "relampago": true,
+   "sube": true,
    "svc": 2
   }
  },
@@ -2150,6 +2152,7 @@
    "dobles": 7,
    "relampago": true,
    "rev": 2,
+   "sube": true,
    "svc": 2,
    "svtag": "campeon",
    "trios": 2
@@ -3105,7 +3108,6 @@
   "rango": "C",
   "tg_t": {
    "dobles": 1,
-   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -3143,6 +3145,7 @@
   "tg_t": {
    "busc": 4,
    "dobles": 2,
+   "sube": true,
    "svc": 2,
    "trios": 1
   }
@@ -3439,6 +3442,7 @@
    "dobles": 2,
    "relampago": true,
    "solo": 1,
+   "sube": true,
    "svc": 2,
    "svtag": "campeon"
   }
@@ -3476,6 +3480,7 @@
   "tg_t": {
    "busc": 1,
    "dobles": 1,
+   "sube": true,
    "svc": 1
   }
  },
@@ -3843,6 +3848,7 @@
    "dobles": 2,
    "rey": true,
    "solo": 1,
+   "sube": true,
    "svc": 1,
    "trios": 3
   }
@@ -4244,7 +4250,8 @@
   "total": 296,
   "rango": "C",
   "tg_t": {
-   "solo": 1
+   "solo": 1,
+   "sube": true
   }
  },
  {
@@ -5327,7 +5334,6 @@
    "dcor": true,
    "relampago": true,
    "solo": 1,
-   "sube": true,
    "svc": 3,
    "trios": 1
   }
@@ -5475,6 +5481,7 @@
   "tg_t": {
    "dcor": true,
    "relampago": true,
+   "sube": true,
    "svc": 2,
    "trios": 1
   }
@@ -6160,7 +6167,6 @@
   "rango": "E",
   "tg_t": {
    "solo": 1,
-   "sube": true,
    "svc": 1,
    "trios": 1
   }
@@ -6266,6 +6272,7 @@
   "total": 296,
   "rango": "E",
   "tg_t": {
+   "sube": true,
    "svc": 1
   }
  },
@@ -6565,7 +6572,6 @@
   "rango": "E",
   "tg_t": {
    "dobles": 1,
-   "sube": true,
    "svc": 1,
    "svtag": "campeon"
   }
@@ -6892,6 +6898,7 @@
   "tg_t": {
    "busc": 1,
    "dobles": 1,
+   "sube": true,
    "svc": 1
   }
  },
@@ -6930,6 +6937,7 @@
    "fenix": 1,
    "rev": 1,
    "solo": 1,
+   "sube": true,
    "svc": 1,
    "svtag": "campeon"
   }
@@ -7601,6 +7609,7 @@
   "total": 296,
   "rango": "E",
   "tg_t": {
+   "sube": true,
    "trios": 1
   }
  },
@@ -7917,8 +7926,7 @@
   "rango": "E",
   "tg_t": {
    "busc": 1,
-   "dobles": 1,
-   "sube": true
+   "dobles": 1
   }
  },
  {
@@ -8268,6 +8276,7 @@
   "total": 296,
   "rango": "E",
   "tg_t": {
+   "sube": true,
    "trios": 2
   }
  },
@@ -8336,7 +8345,10 @@
   "o": 224,
   "pos": 151,
   "total": 296,
-  "rango": "E"
+  "rango": "E",
+  "tg_t": {
+   "sube": true
+  }
  },
  {
   "full": "Keozz",
@@ -8760,7 +8772,6 @@
   "total": 296,
   "rango": "E",
   "tg_t": {
-   "sube": true,
    "trios": 1
   }
  },
@@ -9926,7 +9937,10 @@
   "pos": 405,
   "fc": true,
   "total": 296,
-  "rango": "E"
+  "rango": "E",
+  "tg_t": {
+   "sube": true
+  }
  },
  {
   "full": "fleivaman",
@@ -11590,8 +11604,7 @@
   "total": 296,
   "rango": "E",
   "tg_t": {
-   "reciente": true,
-   "sube": true
+   "reciente": true
   }
  },
  {
@@ -13011,10 +13024,7 @@
   "pos": 466,
   "fc": true,
   "total": 296,
-  "rango": "E",
-  "tg_t": {
-   "sube": true
-  }
+  "rango": "E"
  },
  {
   "full": "setesfifi",

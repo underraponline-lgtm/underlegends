@@ -431,6 +431,35 @@
     "ev": 0
    },
    "fund": "ariaxer"
+  },
+  {
+   "id": "Los Mentalistas",
+   "nombre": "Los Mentalistas",
+   "sigla": "LMTS",
+   "entrada": "pedido",
+   "oficial": false,
+   "creada": 1797864245874,
+   "reps": [],
+   "gente": [
+    [
+     "mito",
+     "lider",
+     1797864245874
+    ],
+    [
+     "caliz",
+     "miembro",
+     1797864589673
+    ]
+   ],
+   "vence": 0,
+   "logo": "",
+   "desc": "The fking mentalist. De todo el mundo",
+   "req": {
+    "rg": "",
+    "ev": 0
+   },
+   "fund": "mito"
   }
  ]
 }

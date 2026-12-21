@@ -1,7 +1,7 @@
 {
  "_leeme": "Las misiones de la semana: las arma bot/misiones.py en el paso 1c, enteras en cada corrida. Las reglas y los números viven en ese archivo. `suma` es lo que cada uno lleva sumado a la Temporada; `semanas`, qué tocó cada semana y quién cumplió.",
  "bono": 1000,
- "sem": "2026-12-14",
+ "sem": "2026-12-21",
  "semanas": {
   "2026-10-05": {
    "fin": "2026-10-12T15:00:00Z",
@@ -31478,6 +31478,2347 @@
     "Zafeyn": 1600,
     "Zanti": 1600
    }
+  },
+  "2026-12-21": {
+   "fin": "2026-12-28T16:00:00Z",
+   "lista": [
+    [
+     "multi",
+     "Compite en un evento del servidor con el multiplicador más alto",
+     "facil",
+     1,
+     300
+    ],
+    [
+     "eventos4",
+     "Compite en 4 eventos",
+     "media",
+     4,
+     600
+    ],
+    [
+     "podios2",
+     "Haz podio en 2 eventos",
+     "dificil",
+     2,
+     1000
+    ],
+    [
+     "caza",
+     "Gánale un duelo a Dios",
+     "caza",
+     1,
+     800,
+     "Dios"
+    ],
+    [
+     "dorado",
+     "Compite en el evento dorado de Freestyle Zone",
+     "dorado",
+     1,
+     600,
+     null,
+     "FRZ"
+    ]
+   ],
+   "pistas": {
+    "Ariaxer": {
+     "d": [
+      4
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
+    "Bloody": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "DW",
+      "FFA"
+     ]
+    },
+    "Calíz": {
+     "d": [
+      4
+     ],
+     "s": [
+      "FFA",
+      "FVS"
+     ]
+    },
+    "Cinexfilo": {
+     "d": [
+      2,
+      4
+     ],
+     "s": [
+      "UFLUC",
+      "CH"
+     ]
+    },
+    "Colesito": {
+     "d": [
+      5
+     ],
+     "s": [
+      "ACAD",
+      "CH"
+     ]
+    },
+    "Crk": {
+     "d": [
+      5,
+      6
+     ],
+     "s": [
+      "FFA",
+      "DDF"
+     ]
+    },
+    "Céim": {
+     "d": [],
+     "s": [
+      "FRZ"
+     ]
+    },
+    "DarnBless": {
+     "d": [
+      2,
+      4
+     ],
+     "s": [
+      "FFA",
+      "WOF"
+     ]
+    },
+    "Dios": {
+     "d": [
+      0,
+      2
+     ],
+     "s": [
+      "FVS",
+      "UFLUC"
+     ]
+    },
+    "Dominick": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "ACAD",
+      "DDF"
+     ]
+    },
+    "Dynoco": {
+     "d": [
+      3,
+      4
+     ],
+     "s": [
+      "FRZ",
+      "CH"
+     ]
+    },
+    "Fin": {
+     "d": [],
+     "s": [
+      "ACAD",
+      "WOF"
+     ]
+    },
+    "Force 🇲🇽": {
+     "d": [],
+     "s": [
+      "UFLUC",
+      "FVS"
+     ]
+    },
+    "Global Hustler": {
+     "d": [
+      4
+     ],
+     "s": [
+      "CH"
+     ]
+    },
+    "Guess": {
+     "d": [
+      6
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
+    "Gus": {
+     "d": [
+      0
+     ],
+     "s": [
+      "FFA",
+      "DW"
+     ]
+    },
+    "Howlz": {
+     "d": [],
+     "s": [
+      "FRZ"
+     ]
+    },
+    "Joshema": {
+     "d": [],
+     "s": [
+      "FRZ"
+     ]
+    },
+    "Juasmio": {
+     "d": [
+      4
+     ],
+     "s": [
+      "FRZ",
+      "DW"
+     ]
+    },
+    "Julda": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
+    "Jult": {
+     "d": [],
+     "s": [
+      "FFA"
+     ]
+    },
+    "Keider": {
+     "d": [
+      2,
+      5
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
+     ]
+    },
+    "Krish": {
+     "d": [
+      4,
+      5
+     ],
+     "s": [
+      "ACAD",
+      "WOF"
+     ]
+    },
+    "LAST": {
+     "d": [
+      0,
+      2
+     ],
+     "s": [
+      "WOF",
+      "LKR"
+     ]
+    },
+    "Lambroggini": {
+     "d": [
+      5
+     ],
+     "s": [
+      "CH",
+      "FFA"
+     ]
+    },
+    "Leonart": {
+     "d": [
+      3,
+      6
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
+     ]
+    },
+    "Leyenda": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "UFLUC",
+      "FVS"
+     ]
+    },
+    "Lilñaño": {
+     "d": [
+      2,
+      5
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
+     ]
+    },
+    "MCO": {
+     "d": [
+      1,
+      4
+     ],
+     "s": [
+      "FFA",
+      "FRZ"
+     ]
+    },
+    "Majiztral": {
+     "d": [
+      5
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
+     ]
+    },
+    "Makmah": {
+     "d": [
+      4,
+      5
+     ],
+     "s": [
+      "FFA",
+      "UFLUC"
+     ]
+    },
+    "Meta": {
+     "d": [],
+     "s": [
+      "FFA",
+      "FRZ"
+     ]
+    },
+    "Miniboy": {
+     "d": [
+      1,
+      3
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
+     ]
+    },
+    "Mito": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
+    "Molt": {
+     "d": [],
+     "s": [
+      "CH",
+      "FRZ"
+     ]
+    },
+    "Molusco": {
+     "d": [
+      1,
+      4
+     ],
+     "s": [
+      "FVS",
+      "FFA"
+     ]
+    },
+    "OG": {
+     "d": [
+      1,
+      6
+     ],
+     "s": [
+      "CH",
+      "FFA"
+     ]
+    },
+    "ONZASS": {
+     "d": [
+      4
+     ],
+     "s": [
+      "WOF",
+      "ACAD"
+     ]
+    },
+    "Oasis": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
+    "Over": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
+    "Panchok": {
+     "d": [
+      5
+     ],
+     "s": [
+      "ACAD",
+      "WOF"
+     ]
+    },
+    "PichulaMc": {
+     "d": [
+      5
+     ],
+     "s": [
+      "FFA",
+      "FVS"
+     ]
+    },
+    "Player": {
+     "d": [
+      0,
+      2
+     ],
+     "s": [
+      "ACAD",
+      "LKR"
+     ]
+    },
+    "Prosu": {
+     "d": [
+      1,
+      6
+     ],
+     "s": [
+      "DW",
+      "FFA"
+     ]
+    },
+    "Rbk": {
+     "d": [
+      0
+     ],
+     "s": [
+      "FRZ",
+      "FFA"
+     ]
+    },
+    "Ruvick": {
+     "d": [
+      2,
+      4
+     ],
+     "s": [
+      "WOF",
+      "FFA"
+     ]
+    },
+    "Saiko": {
+     "d": [
+      4,
+      5
+     ],
+     "s": [
+      "FVS",
+      "SGR"
+     ]
+    },
+    "Sainos": {
+     "d": [
+      4
+     ],
+     "s": [
+      "FRZ",
+      "SGR"
+     ]
+    },
+    "Senticide": {
+     "d": [],
+     "s": [
+      "FRZ"
+     ]
+    },
+    "Sin Limites": {
+     "d": [
+      0,
+      6
+     ],
+     "s": [
+      "FFA",
+      "FRZ"
+     ]
+    },
+    "Six": {
+     "d": [],
+     "s": [
+      "FFA"
+     ]
+    },
+    "Sosa": {
+     "d": [
+      3
+     ],
+     "s": [
+      "DDF",
+      "FFA"
+     ]
+    },
+    "Soulb": {
+     "d": [
+      0,
+      3
+     ],
+     "s": [
+      "FRZ",
+      "CH"
+     ]
+    },
+    "Thaniel": {
+     "d": [
+      1,
+      2
+     ],
+     "s": [
+      "FFA",
+      "UFLUC"
+     ]
+    },
+    "Tmax Turbo [PN]": {
+     "d": [
+      2
+     ],
+     "s": [
+      "WOF"
+     ]
+    },
+    "TøKīØ🦠🧠": {
+     "d": [
+      2,
+      5
+     ],
+     "s": [
+      "ACAD",
+      "LKR"
+     ]
+    },
+    "Vandu": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "FFA",
+      "ACAD"
+     ]
+    },
+    "Vilca": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "LKR",
+      "FFA"
+     ]
+    },
+    "Zafeyn": {
+     "d": [
+      4,
+      5
+     ],
+     "s": [
+      "FFA",
+      "CH"
+     ]
+    },
+    "hvnzo": {
+     "d": [],
+     "s": [
+      "FFA",
+      "WOF"
+     ]
+    }
+   },
+   "presas": {
+    "ALEXXX 🇦🇷": [
+     "Player",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
+     0
+    ],
+    "ARON": [
+     "MCO",
+     "escena",
+     null,
+     0
+    ],
+    "Adriagner": [
+     "LAST",
+     "escena",
+     null,
+     0
+    ],
+    "Afinnpapa": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Agus": [
+     "Oasis",
+     "revancha",
+     [
+      776,
+      "FFA",
+      "09/12",
+      "final"
+     ],
+     0
+    ],
+    "Akus": [
+     "Meta",
+     "escena",
+     null,
+     0
+    ],
+    "Alberion": [
+     "Force 🇲🇽",
+     "escena",
+     null,
+     0
+    ],
+    "Alessan": [
+     "Krish",
+     "escena",
+     null,
+     0
+    ],
+    "Andres": [
+     "Molusco",
+     "revancha",
+     [
+      764,
+      "FFA",
+      "06/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Ariaxer": [
+     "Lilñaño",
+     "escena",
+     null,
+     0
+    ],
+    "Artezzy": [
+     "Krish",
+     "escena",
+     null,
+     0
+    ],
+    "Assuan": [
+     "Leyenda",
+     "escena",
+     null,
+     0
+    ],
+    "BDF": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Bau": [
+     "Sainos",
+     "escena",
+     null,
+     0
+    ],
+    "Bishop": [
+     "Sainos",
+     "escena",
+     null,
+     0
+    ],
+    "Blaxx": [
+     "Leyenda",
+     "escena",
+     null,
+     0
+    ],
+    "Bledox": [
+     "Saiko",
+     "revancha",
+     [
+      787,
+      "FVS",
+      "12/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Bloody": [
+     "LAST",
+     "escena",
+     null,
+     0
+    ],
+    "Bloody La Limerencia 🇪🇸": [
+     "hvnzo",
+     "escena",
+     null,
+     0
+    ],
+    "Bohemio": [
+     "Over",
+     "revancha",
+     [
+      809,
+      "CH",
+      "18/12",
+      "final"
+     ],
+     0
+    ],
+    "Btrece": [
+     "Leonart",
+     "revancha",
+     [
+      823,
+      "ACAD",
+      "17/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "CJ": [
+     "Thaniel",
+     "escena",
+     null,
+     0
+    ],
+    "Calíz": [
+     "Vilca",
+     "escena",
+     null,
+     0
+    ],
+    "Campoy": [
+     "Saiko",
+     "escena",
+     null,
+     0
+    ],
+    "Cancer": [
+     "hvnzo",
+     "escena",
+     null,
+     0
+    ],
+    "Carlosmo": [
+     "Saiko",
+     "escena",
+     null,
+     0
+    ],
+    "Cast": [
+     "hvnzo",
+     "escena",
+     null,
+     0
+    ],
+    "Cesar": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Chop": [
+     "Over",
+     "escena",
+     null,
+     0
+    ],
+    "Chuwin": [
+     "Miniboy",
+     "revancha",
+     [
+      823,
+      "ACAD",
+      "17/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Cinexfilo": [
+     "Mito",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "tercer lugar"
+     ],
+     0
+    ],
+    "Colesito": [
+     "Vandu",
+     "escena",
+     null,
+     0
+    ],
+    "CrisZJ": [
+     "Molusco",
+     "escena",
+     null,
+     0
+    ],
+    "Crk": [
+     "Krish",
+     "escena",
+     null,
+     0
+    ],
+    "Cronox": [
+     "Keider",
+     "revancha",
+     [
+      752,
+      "FFA",
+      "05/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Céim": [
+     "Sainos",
+     "revancha",
+     [
+      808,
+      "FRZ",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "DG4": [
+     "Majiztral",
+     "revancha",
+     [
+      821,
+      "ACAD",
+      "16/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "DIRE": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "DarnBless": [
+     "Over",
+     "revancha",
+     [
+      811,
+      "FFA",
+      "18/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Demon 🇨🇱": [
+     "Sainos",
+     "escena",
+     null,
+     0
+    ],
+    "Deuxs": [
+     "OG",
+     "revancha",
+     [
+      803,
+      "FFA",
+      "16/12",
+      "octavos"
+     ],
+     0
+    ],
+    "DiegoM": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Dios": [
+     "Ariaxer",
+     "revancha",
+     [
+      803,
+      "FFA",
+      "16/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Dominick": [
+     "Vandu",
+     "escena",
+     null,
+     0
+    ],
+    "Drakm": [
+     "Sosa",
+     "escena",
+     null,
+     0
+    ],
+    "Drexx": [
+     "TøKīØ🦠🧠",
+     "revancha",
+     [
+      753,
+      "ACAD",
+      "05/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Dynoco": [
+     "Julda",
+     "revancha",
+     [
+      826,
+      "ACAD",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "EIDP": [
+     "Leonart",
+     "escena",
+     null,
+     0
+    ],
+    "Eber": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Efimero": [
+     "ONZASS",
+     "escena",
+     null,
+     0
+    ],
+    "El Motor V8 🇫🇷": [
+     "Saiko",
+     "escena",
+     null,
+     0
+    ],
+    "El nahuelito": [
+     "Ruvick",
+     "escena",
+     null,
+     0
+    ],
+    "Elinge_TIMP": [
+     "Lambroggini",
+     "revancha",
+     [
+      648,
+      "CH",
+      "15/11",
+      "cuartos"
+     ],
+     0
+    ],
+    "EmiZor": [
+     "DarnBless",
+     "escena",
+     null,
+     0
+    ],
+    "Erickkarma 🇲🇽": [
+     "Jult",
+     "escena",
+     null,
+     0
+    ],
+    "Erik": [
+     "Sosa",
+     "escena",
+     null,
+     0
+    ],
+    "Eskerry": [
+     "Juasmio",
+     "revancha",
+     [
+      800,
+      "FRZ",
+      "15/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Eze": [
+     "Sosa",
+     "escena",
+     null,
+     0
+    ],
+    "FIYU1212": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Fazer": [
+     "MCO",
+     "revancha",
+     [
+      775,
+      "SR",
+      "08/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Feen 🇦🇷": [
+     "Fin",
+     "escena",
+     null,
+     0
+    ],
+    "Fin": [
+     "Tmax Turbo [PN]",
+     "escena",
+     null,
+     0
+    ],
+    "Force 🇲🇽": [
+     "Saiko",
+     "escena",
+     null,
+     0
+    ],
+    "Galaby": [
+     "Cinexfilo",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Garxzii": [
+     "Vandu",
+     "revancha",
+     [
+      595,
+      "FFA",
+      "09/11",
+      "octavos"
+     ],
+     0
+    ],
+    "Garzxi 🇲🇽": [
+     "Force 🇲🇽",
+     "escena",
+     null,
+     0
+    ],
+    "Global Hustler": [
+     "Mito",
+     "revancha",
+     [
+      674,
+      "CH",
+      "21/11",
+      "cuartos"
+     ],
+     0
+    ],
+    "Gocho": [
+     "ONZASS",
+     "escena",
+     null,
+     0
+    ],
+    "Guess": [
+     "Makmah",
+     "revancha",
+     [
+      790,
+      "FVS",
+      "13/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Gus": [
+     "Six",
+     "revancha",
+     [
+      737,
+      "FFA",
+      "30/11",
+      "semifinales"
+     ],
+     0
+    ],
+    "HAT 🇦🇷": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Hayabusa": [
+     "Senticide",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Howlz": [
+     "Dynoco",
+     "revancha",
+     [
+      808,
+      "FRZ",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "JEIXDER": [
+     "Julda",
+     "escena",
+     null,
+     0
+    ],
+    "JJ": [
+     "Saiko",
+     "escena",
+     null,
+     0
+    ],
+    "JOACO 🇨🇱": [
+     "Saiko",
+     "revancha",
+     [
+      391,
+      "ACAD",
+      "26/09",
+      "octavos"
+     ],
+     0
+    ],
+    "JORDYN": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "JZ🇸🇻": [
+     "Calíz",
+     "escena",
+     null,
+     0
+    ],
+    "Jaber": [
+     "OG",
+     "revancha",
+     [
+      736,
+      "FFA",
+      "30/11",
+      "cuartos"
+     ],
+     0
+    ],
+    "Joaco Zeo": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Jobaking": [
+     "Leonart",
+     "escena",
+     null,
+     0
+    ],
+    "Jose": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Joshema": [
+     "Mito",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Joven shenlong": [
+     "hvnzo",
+     "escena",
+     null,
+     0
+    ],
+    "Juanpa": [
+     "Juasmio",
+     "escena",
+     null,
+     0
+    ],
+    "Juasmio": [
+     "MCO",
+     "revancha",
+     [
+      808,
+      "FRZ",
+      "18/12",
+      "tercer lugar"
+     ],
+     0
+    ],
+    "Julda": [
+     "Fin",
+     "revancha",
+     [
+      826,
+      "ACAD",
+      "18/12",
+      "final"
+     ],
+     0
+    ],
+    "Jult": [
+     "MCO",
+     "revancha",
+     [
+      811,
+      "FFA",
+      "18/12",
+      "octavos"
+     ],
+     0
+    ],
+    "KAIZ 2 🇦🇷": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "KZAONE": [
+     "Makmah",
+     "revancha",
+     [
+      790,
+      "FVS",
+      "13/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Kaizz": [
+     "Makmah",
+     "revancha",
+     [
+      784,
+      "CH",
+      "11/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Karma": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Keider": [
+     "Majiztral",
+     "revancha",
+     [
+      821,
+      "ACAD",
+      "16/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Kminant": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Kourier": [
+     "OG",
+     "revancha",
+     [
+      823,
+      "ACAD",
+      "17/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Krish": [
+     "Crk",
+     "revancha",
+     [
+      825,
+      "DDF",
+      "19/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Kusoh": [
+     "PichulaMc",
+     "revancha",
+     [
+      780,
+      "FVS",
+      "11/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Kyss": [
+     "Juasmio",
+     "escena",
+     null,
+     0
+    ],
+    "LAST": [
+     "Player",
+     "revancha",
+     [
+      821,
+      "ACAD",
+      "16/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Lambroggini": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Launok": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Leiter": [
+     "Thaniel",
+     "escena",
+     null,
+     0
+    ],
+    "Leonart": [
+     "Panchok",
+     "revancha",
+     [
+      823,
+      "ACAD",
+      "17/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Leyenda": [
+     "Prosu",
+     "escena",
+     null,
+     0
+    ],
+    "Lil supadrastro 🇨🇴": [
+     "Zafeyn",
+     "revancha",
+     [
+      811,
+      "FFA",
+      "18/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Lil zana": [
+     "Sin Limites",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Lilñaño": [
+     "Thaniel",
+     "escena",
+     null,
+     0
+    ],
+    "Luzzano": [
+     "Lambroggini",
+     "escena",
+     null,
+     0
+    ],
+    "MANEL 2 🇪🇸": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "MANEL 🇪🇸": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "MAT MC": [
+     "Thaniel",
+     "escena",
+     null,
+     0
+    ],
+    "MCNadie": [
+     "Crk",
+     "escena",
+     null,
+     0
+    ],
+    "MCO": [
+     "Crk",
+     "revancha",
+     [
+      825,
+      "DDF",
+      "19/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "MTZ": [
+     "Céim",
+     "revancha",
+     [
+      805,
+      "FRZ",
+      "17/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "MaYeuTyK": [
+     "Soulb",
+     "escena",
+     null,
+     0
+    ],
+    "Majiztral": [
+     "Player",
+     "revancha",
+     [
+      821,
+      "ACAD",
+      "16/12",
+      "final"
+     ],
+     0
+    ],
+    "Makmah": [
+     "Panchok",
+     "revancha",
+     [
+      823,
+      "ACAD",
+      "17/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Marcos": [
+     "Majiztral",
+     "escena",
+     null,
+     0
+    ],
+    "Mathhias": [
+     "Prosu",
+     "revancha",
+     [
+      790,
+      "FVS",
+      "13/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Mc Glock": [
+     "Rbk",
+     "escena",
+     null,
+     0
+    ],
+    "Meta": [
+     "Cinexfilo",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "MetriOdin": [
+     "Sosa",
+     "escena",
+     null,
+     0
+    ],
+    "Miniboy": [
+     "OG",
+     "revancha",
+     [
+      823,
+      "ACAD",
+      "17/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Mito": [
+     "MCO",
+     "revancha",
+     [
+      809,
+      "CH",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Mknoli": [
+     "MCO",
+     "revancha",
+     [
+      790,
+      "FVS",
+      "13/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Molt": [
+     "Céim",
+     "escena",
+     null,
+     0
+    ],
+    "Molusco": [
+     "LAST",
+     "escena",
+     null,
+     0
+    ],
+    "Monet": [
+     "Ariaxer",
+     "revancha",
+     [
+      803,
+      "FFA",
+      "16/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Mosquitrap 🦟": [
+     "Gus",
+     "escena",
+     null,
+     0
+    ],
+    "Mr Ballin🇺🇾": [
+     "Sosa",
+     "escena",
+     null,
+     0
+    ],
+    "Mr.Kude": [
+     "Juasmio",
+     "revancha",
+     [
+      808,
+      "FRZ",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "NC": [
+     "OG",
+     "escena",
+     null,
+     0
+    ],
+    "Nemi": [
+     "Oasis",
+     "revancha",
+     [
+      776,
+      "FFA",
+      "09/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Neo": [
+     "Over",
+     "revancha",
+     [
+      811,
+      "FFA",
+      "18/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Noah": [
+     "Leyenda",
+     "escena",
+     null,
+     0
+    ],
+    "Nobucito": [
+     "Force 🇲🇽",
+     "escena",
+     null,
+     0
+    ],
+    "Number": [
+     "Rbk",
+     "escena",
+     null,
+     0
+    ],
+    "Number VE": [
+     "Bloody",
+     "escena",
+     null,
+     0
+    ],
+    "OEP": [
+     "Sin Limites",
+     "revancha",
+     [
+      803,
+      "FFA",
+      "16/12",
+      "octavos"
+     ],
+     0
+    ],
+    "OG": [
+     "Dios",
+     "escena",
+     null,
+     0
+    ],
+    "OKAM": [
+     "Molusco",
+     "revancha",
+     [
+      692,
+      "FRZ",
+      "24/11",
+      "cuartos"
+     ],
+     0
+    ],
+    "ONZASS": [
+     "Julda",
+     "revancha",
+     [
+      826,
+      "ACAD",
+      "18/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "ORIGI 🇦🇷": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Oasis": [
+     "Over",
+     "revancha",
+     [
+      809,
+      "CH",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Olaf": [
+     "MCO",
+     "revancha",
+     [
+      808,
+      "FRZ",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Over": [
+     "Zafeyn",
+     "revancha",
+     [
+      811,
+      "FFA",
+      "18/12",
+      "final"
+     ],
+     0
+    ],
+    "PRAISERIZA": [
+     "Over",
+     "revancha",
+     [
+      698,
+      "CH",
+      "24/11",
+      "semifinales"
+     ],
+     0
+    ],
+    "PUNTOIKOMA": [
+     "Global Hustler",
+     "escena",
+     null,
+     0
+    ],
+    "Panchok": [
+     "Fin",
+     "revancha",
+     [
+      826,
+      "ACAD",
+      "18/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Paria": [
+     "Cinexfilo",
+     "escena",
+     null,
+     0
+    ],
+    "Perrin": [
+     "Force 🇲🇽",
+     "escena",
+     null,
+     0
+    ],
+    "PichulaMc": [
+     "Panchok",
+     "escena",
+     null,
+     0
+    ],
+    "Player": [
+     "Sainos",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "final"
+     ],
+     0
+    ],
+    "Pomberito": [
+     "Saiko",
+     "escena",
+     null,
+     0
+    ],
+    "Prosu": [
+     "Zafeyn",
+     "revancha",
+     [
+      811,
+      "FFA",
+      "18/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "REKE 🇲🇽": [
+     "Jult",
+     "escena",
+     null,
+     0
+    ],
+    "ROBINMC": [
+     "MCO",
+     "revancha",
+     [
+      825,
+      "DDF",
+      "19/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Ragna": [
+     "Sainos",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Ram": [
+     "Jult",
+     "escena",
+     null,
+     0
+    ],
+    "Rbk": [
+     "Juasmio",
+     "escena",
+     null,
+     0
+    ],
+    "Refran": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Rodas": [
+     "Molusco",
+     "escena",
+     null,
+     0
+    ],
+    "Ruvick": [
+     "Lambroggini",
+     "escena",
+     null,
+     0
+    ],
+    "Rysak": [
+     "Force 🇲🇽",
+     "escena",
+     null,
+     0
+    ],
+    "SOL": [
+     "Juasmio",
+     "revancha",
+     [
+      800,
+      "FRZ",
+      "15/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "SONIC_DORADITO": [
+     "Meta",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Sadik": [
+     "Sainos",
+     "escena",
+     null,
+     0
+    ],
+    "Saiko": [
+     "Prosu",
+     "escena",
+     null,
+     0
+    ],
+    "Sainos": [
+     "Dynoco",
+     "revancha",
+     [
+      808,
+      "FRZ",
+      "18/12",
+      "final"
+     ],
+     0
+    ],
+    "Salmón": [
+     "Saiko",
+     "escena",
+     null,
+     0
+    ],
+    "Sami": [
+     "Panchok",
+     "revancha",
+     [
+      403,
+      "FFA",
+      "05/10",
+      "cuartos"
+     ],
+     0
+    ],
+    "Sankabel": [
+     "Leyenda",
+     "escena",
+     null,
+     0
+    ],
+    "Saz": [
+     "Ruvick",
+     "escena",
+     null,
+     0
+    ],
+    "Scroleo": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Senticide": [
+     "Mito",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Shadow": [
+     "DarnBless",
+     "escena",
+     null,
+     0
+    ],
+    "Shaggy 🇵🇷": [
+     "Force 🇲🇽",
+     "escena",
+     null,
+     0
+    ],
+    "Sin Limites": [
+     "OG",
+     "escena",
+     null,
+     0
+    ],
+    "Six": [
+     "Sin Limites",
+     "revancha",
+     [
+      811,
+      "FFA",
+      "18/12",
+      "octavos"
+     ],
+     0
+    ],
+    "Smallizal": [
+     "hvnzo",
+     "escena",
+     null,
+     0
+    ],
+    "Snow": [
+     "Zafeyn",
+     "revancha",
+     [
+      761,
+      "FFA",
+      "05/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Sosa": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Soulb": [
+     "LAST",
+     "escena",
+     null,
+     0
+    ],
+    "Subzero": [
+     "Force 🇲🇽",
+     "escena",
+     null,
+     0
+    ],
+    "THO": [
+     "Lambroggini",
+     "revancha",
+     [
+      809,
+      "CH",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Tam": [
+     "Over",
+     "escena",
+     null,
+     0
+    ],
+    "Thaniel": [
+     "Makmah",
+     "revancha",
+     [
+      758,
+      "FVS",
+      "05/12",
+      "semifinales"
+     ],
+     0
+    ],
+    "Tmax Turbo [PN]": [
+     "Mito",
+     "revancha",
+     [
+      635,
+      "URBF",
+      "14/11",
+      "cuartos"
+     ],
+     0
+    ],
+    "Twenty": [
+     "Joshema",
+     "escena",
+     null,
+     0
+    ],
+    "TøKīØ🦠🧠": [
+     "Molt",
+     "revancha",
+     [
+      805,
+      "FRZ",
+      "17/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "VR": [
+     "Saiko",
+     "revancha",
+     [
+      787,
+      "FVS",
+      "12/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Vandu": [
+     "Dios",
+     "escena",
+     null,
+     0
+    ],
+    "Vargas": [
+     "Crk",
+     "escena",
+     null,
+     0
+    ],
+    "Vilca": [
+     "Howlz",
+     "revancha",
+     [
+      805,
+      "FRZ",
+      "17/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Vince": [
+     "Rbk",
+     "escena",
+     null,
+     0
+    ],
+    "Vlade": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Volk": [
+     "Juasmio",
+     "escena",
+     null,
+     0
+    ],
+    "Walker": [
+     "Colesito",
+     "revancha",
+     [
+      664,
+      "CH",
+      "19/11",
+      "cuartos"
+     ],
+     0
+    ],
+    "West": [
+     "Force 🇲🇽",
+     "escena",
+     null,
+     0
+    ],
+    "Xplicit": [
+     "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "Yor": [
+     "Makmah",
+     "revancha",
+     [
+      784,
+      "CH",
+      "11/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Yunque la Ataraxia": [
+     "hvnzo",
+     "escena",
+     null,
+     0
+    ],
+    "ZEKROM": [
+     "Guess",
+     "revancha",
+     [
+      780,
+      "FVS",
+      "11/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Zaamei": [
+     "Krish",
+     "escena",
+     null,
+     0
+    ],
+    "ZackChess": [
+     "Krish",
+     "escena",
+     null,
+     0
+    ],
+    "Zafeyn": [
+     "Juasmio",
+     "escena",
+     null,
+     0
+    ],
+    "Zanti": [
+     "Vandu",
+     "revancha",
+     [
+      798,
+      "ACAD",
+      "15/12",
+      "cuartos"
+     ],
+     0
+    ],
+    "Zignos": [
+     "Dominick",
+     "revancha",
+     [
+      657,
+      "CH",
+      "15/11",
+      "octavos"
+     ],
+     0
+    ],
+    "Zoro": [
+     "Meta",
+     "escena",
+     null,
+     0
+    ],
+    "crakero": [
+     "Gus",
+     "escena",
+     null,
+     0
+    ],
+    "dxg": [
+     "OG",
+     "revancha",
+     [
+      790,
+      "FVS",
+      "13/12",
+      "octavos"
+     ],
+     0
+    ],
+    "giansito": [
+     "Leyenda",
+     "escena",
+     null,
+     0
+    ],
+    "hvnzo": [
+     "Meta",
+     "escena",
+     null,
+     0
+    ],
+    "ihan 🇲🇽": [
+     "Juasmio",
+     "escena",
+     null,
+     0
+    ],
+    "nueve7": [
+     "Jult",
+     "escena",
+     null,
+     0
+    ],
+    "ojos": [
+     "Ruvick",
+     "escena",
+     null,
+     0
+    ],
+    "oriuz": [
+     "Lambroggini",
+     "escena",
+     null,
+     0
+    ],
+    "romeo": [
+     "Jult",
+     "escena",
+     null,
+     0
+    ],
+    "tadeo": [
+     "Over",
+     "revancha",
+     [
+      803,
+      "FFA",
+      "16/12",
+      "octavos"
+     ],
+     0
+    ]
+   },
+   "prog": {},
+   "pts": {}
   }
  },
  "suma": {
