@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T23:56:16+00:00",
+ "cuando": "2026-12-21T00:23:36+00:00",
  "anuncios": [
   {
    "nombre": "LA APERTURA",
@@ -9546,6 +9546,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "│🔵📋┆inscripciones",
+   "discord_id": "1487886377923121243",
+   "msg_id": "1584362786916671681",
+   "cuando": "2026-12-21T00:12:04"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37538,13 +37545,6 @@
    "discord_id": "1413305434881658960",
    "msg_id": "1569943211533799486",
    "cuando": "2026-11-11T05:13:49"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1487658663148785734",
-   "msg_id": "1569943076007452734",
-   "cuando": "2026-11-11T05:13:17"
   }
  ]
 }

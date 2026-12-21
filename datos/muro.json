@@ -1263,11 +1263,7 @@
 },
 "tho": {
 "rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
+"c": []
 },
 "sainos": {
 "rg": "",
@@ -8870,7 +8866,7 @@
 "n": "MAT MC",
 "k": "matmc",
 "de": 140,
-"a": 131
+"a": 130
 },
 {
 "n": "Player",
