@@ -266,13 +266,13 @@
    "titulo": "[URB] FMH Andes"
   },
   "fmh-carimex": {
-   "firma": "58e9d0a4e8a3ef9d",
+   "firma": "50867e1adc90b19b",
    "hilo": "1576364710796984401",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhcarimex-8bba9cb0fa.png",
    "img_h": "8bba9cb0fa",
    "mas": [],
    "msg": "1576364710796984401",
-   "t": "2026-12-19T20:37:30Z",
+   "t": "2026-12-21T21:38:19Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -747,5 +747,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-21T20:37:18Z"
+ "t": "2026-12-21T21:38:20Z"
 }
