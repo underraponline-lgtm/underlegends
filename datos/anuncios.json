@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-20T22:55:52+00:00",
+ "cuando": "2026-12-20T23:56:16+00:00",
  "anuncios": [
   {
    "nombre": "LA APERTURA",
@@ -9275,6 +9275,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FRZ",
+   "canal": "➣「📩」anuncios",
+   "tit": "FINAL INTERNACIONAL 2026 - EDICIÓN 12",
+   "tx": "La Red Bull Batalla volvió a demostrar por qué es el evento más mediático dentro de Freestyle Zone. La batalla entre MCO y Juasmio superó la barrera de las 1,000 views, convirtiéndose en la única batalla de 2026 en alcan",
+   "cuando": "2026-12-20T23:17:40",
+   "msg_id": "1584349098163568841",
+   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1584349098163568841"
+  },
+  {
    "servidor": "ACAD",
    "canal": "📢┇anuncios・",
    "tit": "Por una emergencia familiar, tendré que posponer la compe. Una disculpa enorme, para todos",
@@ -9435,15 +9444,6 @@
    "cuando": "2026-12-18T02:54:37",
    "msg_id": "1583316530051948578",
    "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583316530051948578"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📩」anuncios",
-   "tit": "El flamante Campeón de Sudamérica 🏆",
-   "tx": "🇨🇱 se consagro Campeón de Sudamérica y competirá en la Final Internacional de Red Bull Batalla 2026 en Freestyle Zone el viernes 18 de diciembre",
-   "cuando": "2026-12-18T02:48:38",
-   "msg_id": "1583315023588229152",
-   "link": "https://discord.com/channels/838593179187544064/850777668386291712/1583315023588229152"
   },
   {
    "servidor": "FRE",
