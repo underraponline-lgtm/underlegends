@@ -15364,57 +15364,6 @@
   }
  },
  "llaves": {
-  "1576835828498309331": {
-   "id": "1576835828498309331",
-   "sv": "[FFA] Freestyle For All 👾",
-   "g": "1468472442925092958",
-   "canal": "1487206164864438513",
-   "pub": 1796017357707,
-   "ed": 1796018710812,
-   "texto": "`[ SEMIFINALES ]`\n⌞LRS PELOTA⌝ 🆚 ⌞GIAN SNOW⌝\n`[ FINAL ]`\n⌞GIAN SNOW PELOTA 🇦🇷⌝ 🆚 ⌞FOKOX PARK JI SUNG DEUXS 🇨🇱⌝\n⌞PARK JI SUNG DEUXS⌝ 🆚 ⌞GIAN SNOW⌝\n⌞PELOTA⌝ 🆚 ⌞FOKOX⌝",
-   "batallas": [
-    [
-     "SEMIFINALES",
-     [
-      "LRS PELOTA",
-      "GIAN SNOW"
-     ],
-     "GIAN SNOW",
-     "veredicto",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "GIAN SNOW PELOTA 🇦🇷",
-      "FOKOX PARK JI SUNG DEUXS 🇨🇱"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "PARK JI SUNG DEUXS",
-      "GIAN SNOW"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ],
-    [
-     "FINAL",
-     [
-      "PELOTA",
-      "FOKOX"
-     ],
-     null,
-     "última ronda y no dice campeón",
-     []
-    ]
-   ]
-  },
   "1577121196602953812": {
    "id": "1577121196602953812",
    "sv": "[FFA] Freestyle For All 👾",

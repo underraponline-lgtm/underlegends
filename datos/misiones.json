@@ -17838,6 +17838,13 @@
      0,
      0
     ],
+    "alvarz": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "araya": [
      1,
      0,
@@ -17888,13 +17895,6 @@
      0
     ],
     "epil": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "guanche🇮🇨": [
      0,
      0,
      0,
@@ -21504,6 +21504,12 @@
      ],
      0
     ],
+    "alvarz": [
+     "Rbk",
+     "escena",
+     null,
+     0
+    ],
     "angelo": [
      "Lalox",
      "revancha",
@@ -21602,12 +21608,6 @@
     ],
     "giansito": [
      "AbrahamH",
-     "escena",
-     null,
-     0
-    ],
-    "guanche🇮🇨": [
-     "Rbk",
      "escena",
      null,
      0
@@ -26646,6 +26646,12 @@
      null,
      0
     ],
+    "alvarz": [
+     "Rbk",
+     "escena",
+     null,
+     0
+    ],
     "araya": [
      "Agus",
      "revancha",
@@ -26730,12 +26736,6 @@
       "26/11",
       "cuartos"
      ],
-     0
-    ],
-    "guanche🇮🇨": [
-     "Rbk",
-     "escena",
-     null,
      0
     ],
     "hello kitty": [

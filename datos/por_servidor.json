@@ -21339,6 +21339,17 @@
     "racha": "0/0"
    }
   },
+  "alvarz": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2200,
+    "racha": "0/0"
+   }
+  },
   "angelo": {
    "CH": {
     "duelos": "0/1",
@@ -21894,17 +21905,6 @@
      "dv": true,
      "fin": 4
     }
-   }
-  },
-  "guanche🇮🇨": {
-   "WOF": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2200,
-    "racha": "0/0"
    }
   },
   "hello kitty": {
