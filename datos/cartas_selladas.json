@@ -1114,7 +1114,7 @@
    "temporada": "6c394908b44b:34c540c53821"
   },
   "LL_54": {
-   "servidor": "43f11328bfc0:d5821bf6a6ae:055f77"
+   "servidor": "d52cd709809d:d5821bf6a6ae:9e75da"
   },
   "LRS": {
    "competitivo": "751ea7ba4e52:37b7a3f35f59",
@@ -2399,6 +2399,9 @@
   "joakko": {
    "servidor": "17505f71e7f1:d5821bf6a6ae:3d792e"
   },
+  "juniorpr9529": {
+   "servidor": "8bcbe5db6091:d5821bf6a6ae:055f77"
+  },
   "kerkoide": {
    "competitivo": "f4f3ebcf743d:37b7a3f35f59",
    "pais": "f4e5e720532d:0692d60fefa4",
@@ -2531,5 +2534,5 @@
    "servidor": "7f8885a35a6d:d5821bf6a6ae:71cf5a"
   }
  },
- "cuando": "2026-12-21T21:26:49+00:00"
+ "cuando": "2026-12-21T21:41:13+00:00"
 }
