@@ -169,7 +169,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "07d9be10f43db59e",
+ "info_h": "6a2055a306926f7a",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -371,13 +371,13 @@
    "titulo": "[LKR] Champions League"
   },
   "lkr-fms-argentina": {
-   "firma": "569a3ed1551de1a9",
+   "firma": "1bcbc73c823b4a1e",
    "hilo": "1577822576695189576",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-a8f0c5c0ec.png",
-   "img_h": "a8f0c5c0ec",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-2ae270cc6b.png",
+   "img_h": "2ae270cc6b",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-21T05:05:49Z",
+   "t": "2026-12-21T18:36:29Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -747,5 +747,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-21T17:35:03Z"
+ "t": "2026-12-21T18:36:30Z"
 }
