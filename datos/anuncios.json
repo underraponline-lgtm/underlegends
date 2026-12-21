@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-21T20:26:09+00:00",
+ "cuando": "2026-12-21T20:56:25+00:00",
  "anuncios": [
   {
    "nombre": "LA APERTURA",
@@ -22,30 +22,6 @@
    "premios": "Dragón Drop épico y 2.000 Puntos de Tienda al campeón",
    "staff": {},
    "autor": "ULAYA",
-   "staff_cuentas": {},
-   "categoria_id": "1511754900026032139"
-  },
-  {
-   "nombre": "¡SE LLEGÓ LA GRAN NOCHE!",
-   "servidor": "DRA",
-   "canal": "✦⭐・competenciasMIx",
-   "msg_id": "1531067513863934142",
-   "cuando": "2026-07-26T22:35:41",
-   "canal_id": "1501086026729521202",
-   "guild_id": "841017460341604382",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "ab84ec002bc2ec18",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "19:30",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "MMC.",
    "staff_cuentas": {},
    "categoria_id": "1511754900026032139"
   },
@@ -9484,6 +9460,55 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1564093948027215953",
+   "msg_id": "1584675244134899946",
+   "cuando": "2026-12-21T20:53:40"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1501320596485701642",
+   "msg_id": "1584675242826006683",
+   "cuando": "2026-12-21T20:53:39"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1584675192611934241",
+   "cuando": "2026-12-21T20:53:27"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "846870712950194196",
+   "msg_id": "1584675180259844168",
+   "cuando": "2026-12-21T20:53:24"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1294600140815990858",
+   "msg_id": "1584675174035365912",
+   "cuando": "2026-12-21T20:53:23"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "817387658656874536",
+   "msg_id": "1584675165525123143",
+   "cuando": "2026-12-21T20:53:21"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1584675150098465002",
+   "cuando": "2026-12-21T20:53:17"
+  },
   {
    "servidor": "ACAD",
    "canal": "📝┇inscripciones-1",
@@ -37434,55 +37459,6 @@
    "discord_id": "1055474244089286706",
    "msg_id": "1569951401164144752",
    "cuando": "2026-11-11T05:46:22"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "913652602208649226",
-   "msg_id": "1569950628086681665",
-   "cuando": "2026-11-11T05:43:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1307749776887910431",
-   "msg_id": "1569949343207784531",
-   "cuando": "2026-11-11T05:38:11"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1508771760709963930",
-   "msg_id": "1569949282520539209",
-   "cuando": "2026-11-11T05:37:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "853130894663745549",
-   "msg_id": "1569948686568525836",
-   "cuando": "2026-11-11T05:35:35"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "848995686098927677",
-   "msg_id": "1569948276151554049",
-   "cuando": "2026-11-11T05:33:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1569948240487383122",
-   "cuando": "2026-11-11T05:33:48"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1569948109490884669",
-   "cuando": "2026-11-11T05:33:17"
   }
  ]
 }
