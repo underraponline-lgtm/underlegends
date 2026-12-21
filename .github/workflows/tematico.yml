@@ -72,7 +72,7 @@ jobs:
           export UL_RAIZ="$GITHUB_WORKSPACE" TEMATICO_SAL="$RUNNER_TEMP/tematico"
           cd m
           R="$RUNNER_TEMP/registro.txt"
-          falla() { echo "✗ $1: $(grep -oE '^[A-Za-z_.]*(Error|Exception)(: (R2|.Errno)[^/"]{0,60})?' "$R" | tail -1)"; exit 1; }
+          falla() { echo "✗ $1: $(grep -oE '^[A-Za-z_.]*(Error|Exception)(: (R2|.Errno)[^/"]{0,60})?' "$R" | tail -1) · $(grep -oE '[a-z_0-9]+[.]py", line [0-9]+' "$R" | tail -1 | tr -d '"')"; exit 1; }
           python tematico.py traer "$TEMA" "$N" >> "$R" 2>&1 || falla "no se leyó el estado"
           # 🔒 la lista y los audios, una sola vez para los cuatro robots: ver fijar() en tematico.py (19/12/2026)
           python tematico.py fijar "$TEMA" "$N" >> "$R" 2>&1 || falla "no se fijó la lista"
@@ -88,6 +88,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
+      fail-fast: false                   # uno que se cae no cancela a los otros: después alcanza con «re-run failed jobs»
       matrix:
         robot: [1, 2, 3, 4]
     steps:
@@ -122,7 +123,7 @@ jobs:
           export UL_RAIZ="$GITHUB_WORKSPACE" TEMATICO_SAL="$RUNNER_TEMP/tematico"
           cd m
           R="$RUNNER_TEMP/registro.txt"
-          falla() { echo "✗ $1: $(grep -oE '^[A-Za-z_.]*(Error|Exception)(: (R2|.Errno)[^/"]{0,60})?|^faltan audios[^:]*' "$R" | tail -1)"; exit 1; }
+          falla() { echo "✗ $1: $(grep -oE '^[A-Za-z_.]*(Error|Exception)(: (R2|.Errno)[^/"]{0,60})?|^faltan audios[^:]*' "$R" | tail -1) · $(grep -oE '[a-z_0-9]+[.]py", line [0-9]+' "$R" | tail -1 | tr -d '"')"; exit 1; }
           python tematico.py traer "$TEMA" "$N" >> "$R" 2>&1 || falla "no se leyó el estado"
           python tematico.py trozo "$TEMA" "$N" "$ROBOT/4" >> "$R" 2>&1 || falla "no se dibujó"
           grep -E '^trozo [0-9]+ de [0-9]+: [0-9]+ pedazos en [0-9.]+ min$' "$R" | tail -1
@@ -163,7 +164,7 @@ jobs:
           export UL_RAIZ="$GITHUB_WORKSPACE" TEMATICO_SAL="$RUNNER_TEMP/tematico"
           cd m
           R="$RUNNER_TEMP/registro.txt"
-          falla() { echo "✗ $1: $(grep -oE '^[A-Za-z_.]*(Error|Exception)(: (R2|.Errno)[^/"]{0,60})?|^(Dlx no dio|de 3 a 11|sin cuota|faltan audios|faltan pedazos)[^:]*|^el video no pasó la revisión: .{0,300}' "$R" | tail -1)"; exit 1; }
+          falla() { echo "✗ $1: $(grep -oE '^[A-Za-z_.]*(Error|Exception)(: (R2|.Errno)[^/"]{0,60})?|^(Dlx no dio|de 3 a 11|sin cuota|faltan audios|faltan pedazos)[^:]*|^el video no pasó la revisión: .{0,300}' "$R" | tail -1) · $(grep -oE '[a-z_0-9]+[.]py", line [0-9]+' "$R" | tail -1 | tr -d '"')"; exit 1; }
           python tematico.py traer "$TEMA" "$N" >> "$R" 2>&1 || falla "no se leyó el estado"
           if [ "$PASO" = juntar ]; then
             echo "· juntar $TEMA $N ($(date -u +%H:%M) UTC)"
