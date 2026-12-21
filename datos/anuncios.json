@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-21T16:34:49+00:00",
+ "cuando": "2026-12-21T16:48:01+00:00",
  "anuncios": [
   {
    "nombre": "LA APERTURA",
@@ -3910,10 +3910,10 @@
    "cuando": "2026-03-15T01:46:34",
    "canal_id": "1416914076545581179",
    "guild_id": "1367688812892913774",
-   "organizador": "@DJ Bootrax D Carabayllo",
+   "organizador": "@DJ Bootrax",
    "orgs": [
     {
-     "n": "DJ Bootrax D Carabayllo",
+     "n": "DJ Bootrax",
      "id": "1122273746099638354"
     }
    ],
@@ -3927,7 +3927,7 @@
    "fecha": "ahora",
    "premios": "",
    "staff": {},
-   "autor": "DJ Bootrax D Carabayllo",
+   "autor": "DJ Bootrax",
    "staff_cuentas": {},
    "categoria_id": "1373343272482902127"
   },
@@ -4005,15 +4005,15 @@
    "premios": "",
    "staff": {
     "host": [
-     "DJ Bootrax D Carabayllo"
+     "DJ Bootrax"
     ],
     "dj": [
-     "DJ Bootrax D Carabayllo"
+     "DJ Bootrax"
     ]
    },
-   "autor": "DJ Bootrax D Carabayllo",
+   "autor": "DJ Bootrax",
    "staff_cuentas": {
-    "DJ Bootrax D Carabayllo": "1122273746099638354"
+    "DJ Bootrax": "1122273746099638354"
    },
    "categoria_id": "1373343272482902127"
   },
