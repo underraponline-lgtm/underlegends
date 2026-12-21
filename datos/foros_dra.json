@@ -269,13 +269,13 @@
    "titulo": "[URB] FMH Carimex"
   },
   "fmh-tricolor": {
-   "firma": "497b1111c1e46565",
+   "firma": "bad9afc519666679",
    "hilo": "1576364614826991770",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-d714c006a1.png",
-   "img_h": "d714c006a1",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-c7c387f755.png",
+   "img_h": "c7c387f755",
    "mas": [],
    "msg": "1576364614826991770",
-   "t": "2026-12-21T00:06:08Z",
+   "t": "2026-12-21T01:05:43Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -734,5 +734,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-21T00:06:12Z"
+ "t": "2026-12-21T01:05:44Z"
 }
