@@ -307,6 +307,56 @@
     ]
    ],
    "terminada": false
+  },
+  "1585026236579840172": {
+   "id": "1585026236579840172",
+   "canal": "1570225300472860783",
+   "sv": "🔥LKR (Champios Legue)🐉",
+   "g": "1558611504046153750",
+   "pub": 1797970103164,
+   "ed": 1797970843499,
+   "n": 3,
+   "vidas": 5,
+   "ronda": "5 vidas",
+   "batallas": [
+    [
+     [
+      "TFL ❤️🖤",
+      "TAKKERS ❤️🖤"
+     ],
+     "",
+     "réplica",
+     "1585026236579840172"
+    ],
+    [
+     [
+      "TFL ❤️🖤",
+      "TAKKERS ❤️🖤"
+     ],
+     "TAKKERS ❤️🖤",
+     "siguió peleando",
+     "1585026808162680914"
+    ],
+    [
+     [
+      "TAKKERS ❤️🖤",
+      "FREESTYLE ART 🩵 🤍"
+     ],
+     "TAKKERS ❤️🖤",
+     "siguió peleando",
+     "1585027409118232647"
+    ],
+    [
+     [
+      "TFL ❤️🖤",
+      "TAKKERS ❤️🖤"
+     ],
+     "",
+     "",
+     "1585027831715598471"
+    ]
+   ],
+   "terminada": false
   }
  },
  "batallas": {
@@ -17243,8 +17293,8 @@
    "g": "1469009547971526659",
    "canal": "1498009509036163173",
    "pub": 1797969232206,
-   "ed": 1797970062000,
-   "texto": "`[ CUARTOS ]`\n⌞LEITER🇧🇴⌝ 🆚 ⌞19🇻🇪⌝ 🆚 ⌞JEIXDER🇦🇷⌝\n⌞XCLUSIVO🇻🇪⌝ 🆚 ⌞RODA🇵🇦⌝ 🆚 ⌞DRAKM🇳🇮⌝ 🆚 ⌞MAKMA🇻🇪⌝\n⌞JOBA🇨🇱⌝ 🆚 ⌞OKAM🇨🇷⌝ 🆚 ⌞MCNADIE🇦🇷⌝",
+   "ed": 1797970991484,
+   "texto": "`[ CUARTOS ]`\n⌞LEITER🇧🇴⌝ 🆚 ⌞19🇻🇪⌝ 🆚 ⌞JEIXDER🇦🇷⌝\n⌞XCLUSIVO🇻🇪⌝ 🆚 ⌞RODA🇵🇦⌝ 🆚 ⌞DRAKM🇳🇮⌝ 🆚 ⌞MAKMA🇻🇪⌝\n⌞JOBA🇨🇱⌝ 🆚 ⌞OKAM🇨🇷⌝ 🆚 ⌞MCNADIE🇦🇷⌝\n⌞DOMINIK🇵🇪⌝ 🆚 ⌞MATITO🇧🇴⌝ 🆚 ⌞JUASMIO🇨🇴⌝ 🆚 ⌞SOULB🇨🇱⌝\n`[ SEMIFINALES ]`\n⌞MCNADIE🇦🇷 + JOBA🇨🇱⌝ 🆚 ⌞JUASMIO🇨🇴 + SOULB🇨🇱⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17277,6 +17327,28 @@
       "MCNADIE🇦🇷"
      ],
      "MCNADIE🇦🇷",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "DOMINIK🇵🇪",
+      "MATITO🇧🇴",
+      "JUASMIO🇨🇴",
+      "SOULB🇨🇱"
+     ],
+     "JUASMIO🇨🇴",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "MCNADIE🇦🇷 + JOBA🇨🇱",
+      "JUASMIO🇨🇴 + SOULB🇨🇱"
+     ],
+     "JUASMIO🇨🇴 + SOULB🇨🇱",
      "veredicto",
      []
     ]
