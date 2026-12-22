@@ -11,7 +11,7 @@
 // ⚠️ LA PLATA LA SIGUE MANEJANDO bot/paginas/tienda.js, como en tienda.jsx: `BILL`, `pedirBilletera()`, `valorCabezas()`,
 // `ponerPrecio()`, `errorPrecio()` y `PR_EST`. Se redibuja con `lg:precios`. Afuera se ve cuánto vale cada cabeza, nunca quién puso.
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { limpio, norm, num, utc } from './liga.js';
+import { limpio, norm, num, utc, rachaDe } from './liga.js';
 import { Alguien, Algunos, Bandera, Cara, DosToques, Ico } from './piezas.jsx';
 import { Prenda, Stickers } from './abajo.jsx';
 import { ROPA_REAL } from './ropa.js';
@@ -149,17 +149,19 @@ function Fila({ liga, n, f: f0, v, on, onSel, cara, info }) {
 // 🏷️ «RECOMPENSA» Y NO «SE BUSCA» (02/12/2026, Dlx: el nombre chocaba con el Most Wanted, que ya es «Se busca»). Y el cartel
 // SIN precio (`libre`): alguien del ranking que todavía no tiene, con «Ponle el primero». Llena la fila con gente de verdad
 // cuando hay pocas recompensas (con una sola quedaba un cartel y dos tercios en blanco)
-function Cartel({ liga, n, f: f0, v, on, onSel, primero, libre }) {
+// `racha`: lo que puso la Liga por su racha (`rachaDe()`), que ya viene sumado en `v`
+function Cartel({ liga, n, f: f0, v, on, onSel, primero, libre, racha }) {
   const f = f0 || liga.fila(n);
   const nom = limpio(f ? f.n : n);
   return (
     <button type="button" className={'tn-cartel' + (on ? ' on' : '') + (libre ? ' libre' : '')} aria-expanded={on} onClick={onSel}
-      aria-label={libre ? nom + ': sin precio todavía. Ponle el primero' : 'Recompensa: ' + nom + ', ' + num(v) + ' Puntos de Tienda al que le gane'}>
+      aria-label={libre ? nom + ': sin precio todavía. Ponle el primero' : 'Recompensa: ' + nom + ', ' + num(v) + ' Puntos de Tienda al que le gane' + (racha ? '. ' + num(racha.monto) + ' los pone la Liga por su racha de ' + racha.racha : '')}>
       <span className="tn-cartel-se" aria-hidden="true">{libre ? 'Sin precio' : 'Recompensa'}</span>
       <Cara liga={liga} k={f ? f.k : ''} nombre={f ? f.n : n} cls="tn-cartel-cara" grande />
       <b className="tn-cartel-n">{nom}{f && f.cc ? <Bandera cc={f.cc} cls="tn-flag" /> : null}</b>
       {libre ? <b className="tn-cartel-v tn-cartel-pon">Ponle el primero</b> : <b className="tn-cartel-v">{num(v)}</b>}
       <small className="tn-cartel-r">{libre ? (f && f.pos ? '#' + f.pos + ' de la Temporada' : 'de la Temporada') : 'Puntos al que le gane'}</small>
+      {racha ? <small className="tn-cartel-ra">{racha.monto === v ? 'Los pone la Liga' : num(racha.monto) + ' de la Liga'} · racha de {racha.racha}</small> : null}
       {primero ? <em className="tn-sello">La más cara</em> : null}
     </button>
   );
@@ -172,6 +174,7 @@ function Panel({ liga, n, f: f0, dc }) {
   const est = (window.PR_EST || {})[n] || {};
   const saldo = window.BILL && window.BILL.ok ? window.BILL.saldo : null;
   const queda = T.tope - v;
+  const r = rachaDe(liga, n);
   const f = f0 || liga.fila(n);
   const esYo = !!(f && liga.yo && liga.yo.k === f.k);
   const msg = est.va ? 'Poniendo ' + num(est.va) + '…'
@@ -180,7 +183,8 @@ function Panel({ liga, n, f: f0, dc }) {
         : dc ? 'Toca un monto y confírmalo.' : 'Para poner un precio entras con Discord: toca un monto.';
   return (
     <div className="tn-panel">
-      <p className="tn-panel-t"><b>{limpio(f ? f.n : n)}</b>{v ? <> vale <b>{num(v)}</b></> : ' no tiene precio todavía'}
+      <p className="tn-panel-t"><b>{limpio(f ? f.n : n)}</b>{v || r ? <> vale <b>{num(v + (r ? r.monto : 0))}</b></> : ' no tiene precio todavía'}
+        {r ? <> · {v ? <b>{num(r.monto)}</b> : 'todo'} lo pone la Liga por su racha de {r.racha}: lo cobra quien se la corte en un evento de 8 o más</> : null}
         {v < T.tope ? (v ? <> · se le pueden poner {num(queda)} más</> : null) : <> · ya vale lo máximo</>}
         {saldo != null ? <> · tienes <b>{num(saldo)}</b></> : null}</p>
       {esYo ? <p className="tn-nota">Eres tú: no te puedes poner precio.</p> : (
@@ -193,7 +197,7 @@ function Panel({ liga, n, f: f0, dc }) {
                 <div key={m} className="tn-monto">
                   <DosToques className="btn borde2 chico" disabled={tope || falta2 || !!est.va}
                     confirmar={'¿' + num(m) + '? Toca de nuevo'} onClick={() => window.ponerPrecio(n, m)}>+{num(m)}</DosToques>
-                  <small>{tope ? 'pasa el tope' : falta2 ? 'no te alcanza' : v ? '→ vale ' + num(v + m) : ''}</small>
+                  <small>{tope ? 'pasa el tope' : falta2 ? 'no te alcanza' : v || r ? '→ vale ' + num(v + (r ? r.monto : 0) + m) : ''}</small>
                 </div>
               );
             })}
@@ -249,7 +253,9 @@ function Cabezas({ liga, dc }) {
   const [sel, setSel] = useState({ n: '', d: '' });
   const [q, setQ] = useState('');
   const busca = useRef(null);
-  const v = valores();
+  // lo que puso la gente y, encima, lo que pone la Liga sobre quien viene en racha (22/12/2026)
+  const v = Object.assign({}, valores());
+  (T.rachas || []).forEach(([n, , m]) => { v[n] = (v[n] || 0) + m; });
   const qq = norm(q).trim();
   const enTabla = (n) => (liga.d.tabla || []).some((x) => x.n === n);
   const [fuera, fueraListo] = useFuera(liga, !!qq || Object.keys(v).some((c) => v[c] > 0 && !enTabla(c)));
@@ -322,12 +328,12 @@ function Cabezas({ liga, dc }) {
                 // lo que no entra en una fila llena del celular o de la compu, no va ahí
                 <li key={n} className={i >= P.pc ? 'solo-cel' : i >= P.cel ? 'solo-pc' : undefined}>
                   <Cartel liga={liga} n={n} f={fila(n)} v={v[n] || 0} on={sel.n === n && sel.d === 'muro'} onSel={() => elegir(n, 'muro')}
-                    primero={!libre && i === 0 && top.length > 1} libre={libre} />
+                    primero={!libre && i === 0 && top.length > 1} libre={libre} racha={libre ? null : rachaDe(liga, n)} />
                 </li>
               ))}
             </ul>
             {sel.d === 'muro' && sel.n && pared.some(([n]) => n === sel.n) ? <Panel liga={liga} n={sel.n} f={fila(sel.n)} dc={dc} />
-              : <p className="tn-pp-pista">Toca un cartel para ponerle precio o subirle la recompensa.</p>}
+              : <p className="tn-pp-pista">Toca un cartel para ponerle precio o subirle la recompensa. Con una racha de 3 eventos o más, la primera la pone la Liga.</p>}
           </div>
         ) : null}
       </div>

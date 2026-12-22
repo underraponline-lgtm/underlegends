@@ -65,7 +65,8 @@ export const GRUPOS = [
   ['Eventos', '#/eventos', [['Calendario', '#/eventos', 'Todos los torneos y la campana', 'eventos'], ['Competencias', '#/competencias', 'La Copa, la Liga de 10 y la Rapid', 'competencias'],
     ['Ligas', '#/ligas', 'Las ligas de cada servidor', 'ligas'],
     // 🗺️ Plazas cerca de ti (05/12/2026, Dlx: «1, ambos»): dentro de Eventos Y como sección propia, abajo
-    ['Plazas cerca de ti', '#/plazas', 'Las plazas y ligas a menos de 150 km de ti', 'plazas']]],
+    ['Plazas cerca de ti', '#/plazas', 'Las plazas y ligas a menos de 150 km de ti', 'plazas'],
+    ['Eventos pro', '#/pro', 'FMS, BDM Gold y DEM, con sus fechas', 'plazas']]],
   ['Plazas', '#/plazas'],
   ['Pase rapero', '#/pase'],
   ['Publicaciones', '#/publicaciones'],
@@ -186,7 +187,7 @@ function MenuArriba({ pagina, nuevas }) {
 export const QUE_ES = {
   '#/': 'Lo que pasa ahora en la Liga', '#/eventos': 'Cuándo se compite, y la campana para enterarte',
   '#/ranking': 'Las tablas de la temporada', '#/videos': 'Los momentos de las batallas, cortos y largos', '#/competencias': 'La Copa, la Liga de 10 y la Rapid de la semana', '#/publicaciones': 'Campeones, rangos nuevos y anuncios',
-  '#/plazas': 'Las plazas y ligas a 150 km de ti', '#/tarjetas': 'Las tarjetas de cada rapero', '#/ligas': 'Las ligas de los servidores, con su tabla',
+  '#/plazas': 'Las plazas y ligas a 150 km de ti', '#/pro': 'FMS, BDM Gold y DEM, con sus fechas', '#/tarjetas': 'Las tarjetas de cada rapero', '#/ligas': 'Las ligas de los servidores, con su tabla',
   '#/crews': 'Arma tu crew o súmate a una, con su tier',
   '#/salon': 'Los campeones, los récords y lo más difícil de la Liga',
   '#/pase': 'Premios por participar en la temporada',

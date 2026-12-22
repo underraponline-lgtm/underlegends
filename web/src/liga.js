@@ -1232,3 +1232,9 @@ export function aQuienSigo() {
   if (s && typeof s === 'object') return Object.keys(s);
   return [];
 }
+
+// 🔥 lo que la Liga pone sola sobre quien viene en racha (`D.tienda.rachas`, bot/precios.py): `{ racha, monto }` o `null`
+export const rachaDe = (liga, n) => {
+  const x = (((liga.d || {}).tienda || {}).rachas || []).find((r) => r[0] === n);
+  return x ? { racha: x[1], monto: x[2] } : null;
+};

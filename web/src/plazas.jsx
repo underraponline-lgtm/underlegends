@@ -1638,6 +1638,7 @@ export function Plazas({ liga, dc }) {
             ) : <h1 className="plc-h1"><span>Plazas</span> <span>cerca de ti</span></h1>}
             <p className="plc-sub">Las plazas, ligas y colectivos de freestyle cerca de ti y de toda la región, con sus próximas fechas.
               Salen de lo que publican en Instagram: si una no publicó en 4 meses, no aparece.</p>
+            <p className="plc-prev"><a href="#/pro">¿Buscas las FMS o la BDM Gold? Eventos pro</a></p>
             {/* 📍 DOS MANERAS DE UBICARTE (06/12/2026, Dlx: «que hayan 2 opciones, y que con las 2 funcione: la aproximada por
                 defecto y la que pide permiso de tu ubicación exacta»). La APROXIMADA sale sola de tu conexión (la ciudad que da
                 Cloudflare, a ~11 km) y no pide nada; la EXACTA pide permiso al navegador y mide a ~1 km. Elegir la aproximada

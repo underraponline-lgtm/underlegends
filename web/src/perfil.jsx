@@ -9,7 +9,7 @@
 // lo que le falta, `ins` sus insignias, `mw` su cacería; `e` los eventos y `dmp` el promedio de la Liga). Las acciones
 // —seguir, el precio por cabeza, el visor de cartas y de llaves— son las de app.js.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MESES, diaISO, limpio, minutosDelDia, norm, num, siglaDe } from './liga.js';
+import { MESES, diaISO, limpio, minutosDelDia, norm, num, siglaDe, rachaDe } from './liga.js';
 import { Alguien, Algunos, Bandera, Cara, Compartir, DosToques, FaltaLista, Ico, Medalla, PUESTO_MEDALLA, QueEsBoton, silueta, QueEsTexto, Rango, accion, diaET, enlace, https, nombrePais, reintentarPerfiles, usePerfiles } from './piezas.jsx';
 import { LigaTeSigue, ligaSigue } from './sugeridos.jsx';
 import { CapaPerfilT, CartaFx, FondoT, NombreT } from './puesto.js';
@@ -96,6 +96,7 @@ function Precio({ liga, f, esYo, dc }) {
   const T = liga.d.tienda;
   if (!T || f.fc || !f.pos || typeof window.ponerPrecio !== 'function') return null;
   const v = (typeof window.valorCabezas === 'function' ? window.valorCabezas() : {})[f.n] || 0;
+  const r = rachaDe(liga, f.n);
   const est = (window.PR_EST || {})[f.n] || {};
   const saldo = window.BILL && window.BILL.ok ? window.BILL.saldo : null;
   const queda = T.tope - v;
@@ -107,7 +108,8 @@ function Precio({ liga, f, esYo, dc }) {
     <section className="sec pf-sec pf8-pr">
       <div className="sec-t"><h2>Su recompensa</h2><a href="#/tienda">Cómo funciona <Ico n="flecha" t={16} /></a></div>
       <p className="pf-bajada">El primero que le gane en un evento de la Liga se lleva lo que vale, en Puntos de Tienda y en su Temporada.</p>
-      <p className="pf-pr"><b><NombreT k={f.k} n={limpio(f.n)} /></b> vale <span className="pf-pr-v">{num(v)}</span>
+      <p className="pf-pr"><b><NombreT k={f.k} n={limpio(f.n)} /></b> vale <span className="pf-pr-v">{num(v + (r ? r.monto : 0))}</span>
+        {r ? <> · {v ? num(r.monto) : 'todo'} lo pone la Liga por su racha de {r.racha}</> : null}
         {v < T.tope ? <> · se le pueden poner {num(queda)} más</> : <> · ya vale lo máximo</>}</p>
       {esYo ? <p className="pf-bajada">Eres tú: no te puedes poner precio.</p> : (
         <>

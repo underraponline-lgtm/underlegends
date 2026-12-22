@@ -129,7 +129,8 @@ async function imagenBytes(sal) {
 // así usan sólo lo que el OCR de los afiches no gastó; si no alcanza, ese día falla y no pasa nada más. Van a R2
 // `fondos_ia/` y a Logs, para que Dlx elija cuáles entran a la Tienda. Phoenix a 1536×896 ≈ 3.400 neuronas cada una
 export const FIA_MODELO = '@cf/leonardo/phoenix-1.0';
-export const FIA_POR_DIA = 2;
+// ⛔ APAGADO el 22/12/2026 (Dlx: «la idea era simplemente generar unos, no generar como 100»): en 0 no pide nada ni avisa.
+export const FIA_POR_DIA = 0;
 export const FIA_MINUTO = 25;
 const FIA_ESTILO = ', anime illustration, one young adult woman, stylish streetwear, fully clothed, tasteful, cel-shaded, cinematic lighting, ' +
   'highly detailed background, vibrant magenta and teal neon accents against deep blacks, wide 16:9 composition with the woman on the right third ' +
@@ -13139,7 +13140,7 @@ export class Avisos {
   /** 🎨 Los fondos del día (ver `FIA_ESCENAS`): a las 23:25 UTC, dos escenas que van rotando, a R2 y a Logs. Se marca el día
    *  ANTES de pedirlas: un vigía que se repite no las hace dos veces, y si fallan (sin cuota) se prueba mañana */
   async fondosIA(ahora) {
-    if (!this.env.AI || !this.env.CARTAS) return null;
+    if (!FIA_POR_DIA || !this.env.AI || !this.env.CARTAS) return null;
     const d = new Date(ahora);
     if (d.getUTCHours() !== 23 || d.getUTCMinutes() < FIA_MINUTO) return null;
     const dia = d.toISOString().slice(0, 10);

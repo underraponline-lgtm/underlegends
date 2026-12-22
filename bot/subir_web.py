@@ -4503,6 +4503,9 @@ def _tienda():
             'fin': _PR._iso(fin),
             # lo que el Most Wanted paga además en Tienda (Dlx: «b»)
             'mw': _MWT.TIENDA,
+            # 🔥 lo que la Liga pone sola sobre quien viene en racha (22/12/2026, Dlx: que la Tienda lo muestre):
+            # `[[cabeza, racha, monto]]`. Se cobraba desde el 07/12 y en la página no lo decía ningún lado
+            'rachas': [[x['cabeza'], x['racha'], x['monto']] for x in (d.get('rachas') or {}).get('activas') or []],
             'cazas': [{'cabeza': x['cabeza'], 'monto': x['monto'], 'por': x['por'],
                        'ev': x['ev'].get('nombre') or '', 't': x['ev'].get('t') or ''} for x in cazas[-10:]]}
 

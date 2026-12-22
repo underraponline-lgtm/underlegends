@@ -29,6 +29,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
 
 SCR = os.path.dirname(os.path.abspath(__file__))
@@ -56,6 +57,12 @@ def _x(v):
 
 def _mil(n):
     return '{:,}'.format(int(n)).replace(',', '.')
+
+
+#: los lugares de una llave que se leyeron como persona: «Ganador batalla 4», «Semifinal 1». El lunes 21/12/2026 dos de
+#: esos salieron saludados como debutantes. Con nombre en el pool, se queda: ahí hay alguien
+LUGAR_DE_LLAVE = re.compile(r'ganadora?(?:de)?(?:la)?(?:batalla|semi|cuartos|octavos|llave|final)|perdedora?(?:de)?(?:la)?(?:batalla|semi)|'
+                            r'^\w*ganador\w+$|semifinal\d|batalla\d|^(?:cuartos|octavos|semifinal(?:es)?|final|finalistas?)\d*$')
 
 
 def debutantes(semana, vistos=None, pool=None):
@@ -88,7 +95,7 @@ def debutantes(semana, vistos=None, pool=None):
         if c not in primera or iso < primera[c]:
             primera[c] = iso
     return sorted((nombre.get(c) or c for c, iso in primera.items()
-                   if ini <= MU._de_iso(iso) < fin), key=lambda s: s.lower())
+                   if ini <= MU._de_iso(iso) < fin and (c in nombre or not LUGAR_DE_LLAVE.search(c))), key=lambda s: s.lower())
 
 
 def armar(d=None, ahora=None, mw=None):
@@ -263,6 +270,12 @@ def _self_check():
                     en(10, 13, 12), mw={})
     ok('SNK sale con ×2 como mínimo (12 de 30 votos)' in '\n'.join(ls3) and 'Vota en la página' in todo,
        'el ×2 que votó la gente, y la invitación a votar')
+    # 🪧 los lugares de la llave no son gente (21/12/2026, «ganadorbatalla4»); alguien del pool con un nombre así, sí
+    fecha = MU._iso(en(10, 14, 20))
+    vs = {k: [fecha, 'WOF'] for k in ('ganadorbatalla4', 'ganadorsemifinal1', 'kuniganadorkuni', 'batalla2mco', 'cuartos',
+                                      'nuevito', 'elganador', 'semifinal2')}
+    deb = debutantes(d['semanas'][1], vs, [{'raw': 'Semifinal 2', 'cc': ''}])
+    ok(deb == ['elganador', 'nuevito', 'Semifinal 2'], 'los debutantes, sin los lugares de la llave  %s' % deb)
     # publicar: una vez por semana, y se edita sólo si cambió
     import tempfile
     ruta = os.path.join(tempfile.mkdtemp(), 'lunes.json')
