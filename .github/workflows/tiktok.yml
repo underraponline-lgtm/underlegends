@@ -3,6 +3,7 @@
 #   · ver       ¿la clave entra y hay un TikTok conectado? No publica
 #   · borrador  sube un video a Buffer y lo deja sin publicar: prueba el camino entero
 #   · ya        publica el que toca, PÚBLICO y en el acto
+#   · medir     lee las vistas de las cuatro redes (m/redes_medir.py). No publica; el detalle va a R2
 # El registro dice sólo cuentas: este repo es público
 name: tiktok
 
@@ -14,7 +15,7 @@ on:
         required: true
         default: ver
         type: choice
-        options: [ver, borrador, ya, comentarios]
+        options: [ver, borrador, ya, comentarios, medir]
       red:
         description: a qué red
         required: true
@@ -43,6 +44,7 @@ jobs:
           repository: underraponline-lgtm/motor
           ssh-key: ${{ secrets.MOTOR_KEY }}
           path: m
+          ref: claude/medir-redes
       - name: tiktok
         env:
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
@@ -52,6 +54,7 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
+          if [ "$QUE" = medir ]; then cd m && python redes_medir.py 2>/dev/null | grep -E '^numeros:' || echo "numeros: no anduvo"; exit 0; fi
           # 🖼️ para ponerle su portada al video
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
           if [ "$QUE" = comentarios ]; then cd m && python comentarios_buffer.py --responder --ya 2>/dev/null | grep -E '^comentarios:' || echo "comentarios: no anduvo"; exit 0; fi
