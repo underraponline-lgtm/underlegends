@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T01:26:23+00:00",
+ "cuando": "2026-12-22T01:56:14+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -4168,7 +4168,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "8Ball Pool",
+     "n": "John pork",
      "id": "1316490165836972104"
     }
    ],
@@ -4183,18 +4183,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "8Ball Pool"
+     "John pork"
     ],
     "host": [
-     "8Ball Pool"
+     "John pork"
     ],
     "dj": [
-     "8Ball Pool"
+     "John pork"
     ]
    },
-   "autor": "8Ball Pool",
+   "autor": "John pork",
    "staff_cuentas": {
-    "8Ball Pool": "1316490165836972104"
+    "John pork": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4209,7 +4209,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "8Ball Pool",
+     "n": "John pork",
      "id": "1316490165836972104"
     }
    ],
@@ -4224,18 +4224,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "8Ball Pool"
+     "John pork"
     ],
     "host": [
-     "8Ball Pool"
+     "John pork"
     ],
     "dj": [
-     "8Ball Pool"
+     "John pork"
     ]
    },
-   "autor": "8Ball Pool",
+   "autor": "John pork",
    "staff_cuentas": {
-    "8Ball Pool": "1316490165836972104"
+    "John pork": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4617,7 +4617,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "8Ball Pool",
+     "n": "John pork",
      "id": "1316490165836972104"
     }
    ],
@@ -4632,18 +4632,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "8Ball Pool"
+     "John pork"
     ],
     "host": [
-     "8Ball Pool"
+     "John pork"
     ],
     "dj": [
-     "8Ball Pool"
+     "John pork"
     ]
    },
-   "autor": "8Ball Pool",
+   "autor": "John pork",
    "staff_cuentas": {
-    "8Ball Pool": "1316490165836972104"
+    "John pork": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -9165,6 +9165,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "DDS",
+   "canal": "🚨〕ANUNCIOS",
+   "tit": "Bueno, quería tomarme un momento para decirles que he decidido dejar de organizar competen",
+   "tx": "La verdad es que últimamente ya no cuento con el mismo tiempo ni las mismas energías para seguir haciéndolo. Organizar todo esto puede parecer sencillo desde fuera, pero detrás hay bastante trabajo, tiempo y paciencia. Y",
+   "cuando": "2026-12-22T01:30:11",
+   "msg_id": "1584744832516235315",
+   "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1584744832516235315"
+  },
+  {
+   "servidor": "DDS",
+   "canal": "🚨〕ANUNCIOS",
+   "tit": "ANUNCIO FUTURO DSTYLE 2027",
+   "tx": "",
+   "cuando": "2026-12-22T01:28:37",
+   "msg_id": "1584744438050066483",
+   "link": "https://discord.com/channels/1443770831598649528/1443789190012604436/1584744438050066483"
+  },
+  {
    "servidor": "URBF",
    "canal": "⋆📢│Anuncios",
    "tit": "Lo bueno que no me mencionan a mi",
@@ -9415,27 +9433,16 @@
    "cuando": "2026-12-14T01:22:45",
    "msg_id": "1581843859103817728",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581843859103817728"
-  },
-  {
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "tit": "MULTIVERSE inscripción individual, duos, o tríos , abro en 20 minutos",
-   "tx": "",
-   "cuando": "2026-12-12T00:42:18",
-   "msg_id": "1581108903591153735",
-   "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1581108903591153735"
-  },
-  {
-   "servidor": "DW",
-   "canal": "「🔔」ANUNCIOS",
-   "tit": "TABLA DE LA JORNADA 4",
-   "tx": "¡NO OLVIDEN SEGUIRNOS EN INSTAGRAM!",
-   "cuando": "2026-12-08T13:56:06",
-   "msg_id": "1579859120553463961",
-   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1579859120553463961"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "discord_id": "483070865081237505",
+   "msg_id": "1584746574985039904",
+   "cuando": "2026-12-22T01:37:06"
+  },
   {
    "servidor": "FDS",
    "canal": "✅╏inscripciones-express",
@@ -37428,13 +37435,6 @@
    "discord_id": "1493416945037611140",
    "msg_id": "1570085773242409051",
    "cuando": "2026-11-11T14:40:19"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1458603256292053037",
-   "msg_id": "1570076534033743968",
-   "cuando": "2026-11-11T14:03:36"
   }
  ]
 }

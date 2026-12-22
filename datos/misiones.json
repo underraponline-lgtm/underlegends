@@ -9109,13 +9109,6 @@
      0,
      0
     ],
-    "El padre de tu padre 🇻🇪": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "Elinge_TIMP": [
      0,
      0,
@@ -9985,6 +9978,13 @@
      0
     ],
     "Player": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Prodigy": [
      0,
      0,
      0,
@@ -14147,12 +14147,6 @@
      ],
      0
     ],
-    "El padre de tu padre 🇻🇪": [
-     "crakero",
-     "escena",
-     null,
-     0
-    ],
     "Elbesaabuelas": [
      "Julda",
      "escena",
@@ -15431,6 +15425,17 @@
       371,
       "FFA",
       "28/09",
+      "cuartos"
+     ],
+     0
+    ],
+    "Prodigy": [
+     "Deko",
+     "revancha",
+     [
+      517,
+      "FFA",
+      "25/10",
       "cuartos"
      ],
      0

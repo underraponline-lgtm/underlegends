@@ -15361,6 +15361,17 @@
    "b": "CRK",
    "ganador": "WALKER 🇨🇴",
    "votos": "1–0"
+  },
+  "1584747454405025896": {
+   "id": "1584747454405025896",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1797903636314,
+   "a": "Mato",
+   "b": "MayanMC",
+   "ganador": "Mato",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -16968,6 +16979,80 @@
      ],
      "ARIAXER REYES",
      "veredicto",
+     []
+    ]
+   ]
+  },
+  "1584740570725752984": {
+   "id": "1584740570725752984",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1500675902042931280",
+   "pub": 1797901995117,
+   "ed": 1797904019871,
+   "texto": "`[ CUARTOS ]`\n⌞Showsero 🇵🇪⌝ 🆚 ⌞Dios 🇲🇽⌝\n⌞Lizeninn 🇦🇷⌝ 🆚 ⌞Dominick 🇵🇪⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞CrisZJ 🇵🇪⌝\n⌞MAYANMC🇭🇳⌝ 🆚 ⌞Mato 🇧🇴⌝\n`[ SEMIFINALES ]`\n⌞Dios 🇲🇽⌝ 🆚 ⌞Mato 🇧🇴⌝\n⌞Artezzy 🇵🇪⌝ 🆚 ⌞Showsero 🇵🇪⌝\n`[ FINAL ]`",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Showsero 🇵🇪",
+      "Dios 🇲🇽"
+     ],
+     null,
+     "pasan 2, no hay un ganador",
+     [
+      "Showsero 🇵🇪",
+      "Dios 🇲🇽"
+     ]
+    ],
+    [
+     "CUARTOS",
+     [
+      "Lizeninn 🇦🇷",
+      "Dominick 🇵🇪"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Artezzy 🇵🇪",
+      "CrisZJ 🇵🇪"
+     ],
+     "Artezzy 🇵🇪",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "MAYANMC🇭🇳",
+      "Mato 🇧🇴"
+     ],
+     "Mato 🇧🇴",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Dios 🇲🇽",
+      "Mato 🇧🇴"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Artezzy 🇵🇪",
+      "Showsero 🇵🇪"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]
