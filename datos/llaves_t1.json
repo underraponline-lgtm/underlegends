@@ -88842,5 +88842,177 @@
   "ver": {
    "v": 1
   }
+ },
+ "832": {
+  "dia": "2026-12-22",
+  "escala": "8-15",
+  "fecha": "22/12",
+  "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1585020440701567117"
+  ],
+  "n": 832,
+  "nombre": "ULTIMO INTENTO DE DDF",
+  "participantes": 15,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "19 FLEIVA WACK",
+       "JEIXDER",
+       "Leiter"
+      ],
+      "19 FLEIVA WACK, JEIXDER",
+      "triple (3 bandas, pasan 2); también pasa: JEIXDER🇦🇷"
+     ],
+     [
+      [
+       "Xclusivo",
+       "Rodas",
+       "Drakm",
+       "Makmah"
+      ],
+      "Xclusivo",
+      "triple (4 bandas)"
+     ],
+     [
+      [
+       "Jobaking",
+       "MCNadie",
+       "OKAM"
+      ],
+      "Jobaking, MCNadie",
+      "triple (3 bandas, pasan 2); también pasa: MCNADIE🇦🇷"
+     ],
+     [
+      [
+       "Juasmio",
+       "Soulb",
+       "Dominick",
+       "MAT MC"
+      ],
+      "Juasmio, Soulb",
+      "triple (4 bandas, pasan 2); también pasa: Soul B 🇨🇱"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Masino, Xclusivo",
+       "19 FLEIVA WACK, JEIXDER"
+      ],
+      "Masino, Xclusivo",
+      "Drafteado: JEIXDER🇦🇷"
+     ],
+     [
+      [
+       "Juasmio, Soulb",
+       "MCNadie, Jobaking"
+      ],
+      "Juasmio, Soulb",
+      "Drafteado: MCNADIE🇦🇷"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Soulb, Juasmio, MCNadie",
+       "Masino, Xclusivo, JEIXDER"
+      ],
+      "Soulb, Juasmio, MCNadie",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DDF",
+  "tabla": [
+   [
+    "MCNadie",
+    "Campeón",
+    4250
+   ],
+   [
+    "JEIXDER",
+    "Subcampeón",
+    3416
+   ],
+   [
+    "Juasmio",
+    "Campeón",
+    2500
+   ],
+   [
+    "Soulb",
+    "Campeón",
+    2500
+   ],
+   [
+    "19 FLEIVA WACK",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jobaking",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Leiter",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Masino",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "OKAM",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rodas",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Xclusivo",
+    "Subcampeón",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 78,
+   "v": 1
+  }
  }
 }

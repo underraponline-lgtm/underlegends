@@ -287,6 +287,7 @@
   [738, "FMS CONCEPCION", "WOF", "23/11", 11, "8-15", "✅"],
   [521, "GG SANGRERAP 1", "FDS", "14/10", 16, "16+", "✅"],
   [737, "SERVER MUERTO RAIDEENLO", "FFA", "30/11", 11, "8-15", "✅"],
+  [734, "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪", "WOF", "25/11", 17, "16+", "✅"],
   [363, "__ RAP EXHIBITION 1 8 __", "SR", "22/09", 31, "16+", "✅"],
   [568, "EL ONMITRIX VOL 1", "CH", "23/09", 29, "16+", "✅"],
   [360, "__ GENESIS BATTLES __", "SR", "25/09", 13, "8-15", "✅"],
@@ -397,7 +398,6 @@
   [691, "UFL BATTLES V3", "UFLUC", "24/11", 9, "8-15", "✅"],
   [692, "- DEM BATTLES -", "FRZ", "24/11", 8, "8-15", "✅"],
   [693, "INICIO DEL FIN VOL.2", "DW", "24/11", 17, "16+", "✅"],
-  [734, "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪", "WOF", "25/11", 17, "16+", "✅"],
   [694, "- SHAOLIN BATTLES -", "FRZ", "25/11", 8, "8-15", "✅"],
   [712, "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM", "WOF", "25/11", 14, "8-15", "✅"],
   [696, "NOCTURNA STYLE", "DDS", "25/11", 12, "8-15", "✅"],
@@ -461,6 +461,7 @@
   [827, "Anything Goes", "FFA", "19/12", 13, "8-15", "✅"],
   [829, "BDM TRICOLOR", "LKR", "20/12", 8, "8-15", "✅"],
   [831, "SNAKE NAVIRAP", "SR", "21/12", 16, "16+", "✅"],
-  [830, "HEINEKEN FREE", "FFA", "22/12", 26, "16+", "✅"]
+  [830, "HEINEKEN FREE", "FFA", "22/12", 26, "16+", "✅"],
+  [832, "ULTIMO INTENTO DE DDF", "DDF", "22/12", 15, "8-15", "✅"]
  ]
 }

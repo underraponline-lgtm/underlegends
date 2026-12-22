@@ -83366,5 +83366,244 @@
    ]
   ],
   "v": 2
+ },
+ "832": {
+  "antes": {
+   "19 FLEIVA WACK": [
+    317,
+    72,
+    true
+   ],
+   "Dominick": [
+    38,
+    41,
+    false
+   ],
+   "Drakm": [
+    162,
+    263,
+    false
+   ],
+   "JEIXDER": [
+    328,
+    110,
+    true
+   ],
+   "Jobaking": [
+    100,
+    130,
+    false
+   ],
+   "Juasmio": [
+    63,
+    80,
+    false
+   ],
+   "Leiter": [
+    135,
+    200,
+    false
+   ],
+   "MAT MC": [
+    130,
+    188,
+    false
+   ],
+   "MCNadie": [
+    76,
+    99,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Masino": [
+    64,
+    81,
+    false
+   ],
+   "OKAM": [
+    34,
+    36,
+    false
+   ],
+   "Rodas": [
+    93,
+    121,
+    false
+   ],
+   "Soulb": [
+    27,
+    29,
+    false
+   ],
+   "Xclusivo": [
+    313,
+    60,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "19 FLEIVA WACK",
+    "Leiter",
+    "19 FLEIVA WACK"
+   ],
+   [
+    "Xclusivo",
+    "Rodas",
+    "Xclusivo"
+   ],
+   [
+    "Xclusivo",
+    "Drakm",
+    "Xclusivo"
+   ],
+   [
+    "Xclusivo",
+    "Makmah",
+    "Xclusivo"
+   ],
+   [
+    "Jobaking",
+    "OKAM",
+    "Jobaking"
+   ],
+   [
+    "Juasmio",
+    "Dominick",
+    "Juasmio"
+   ],
+   [
+    "Juasmio",
+    "MAT MC",
+    "Juasmio"
+   ],
+   [
+    "Masino, Xclusivo",
+    "19 FLEIVA WACK, JEIXDER",
+    "Masino, Xclusivo"
+   ],
+   [
+    "Juasmio, Soulb",
+    "MCNadie, Jobaking",
+    "Juasmio, Soulb"
+   ],
+   [
+    "Soulb, Juasmio, MCNadie",
+    "Masino, Xclusivo, JEIXDER",
+    "Soulb, Juasmio, MCNadie"
+   ]
+  ],
+  "ev_antes": {
+   "19 FLEIVA WACK": 11,
+   "Dominick": 74,
+   "Drakm": 7,
+   "JEIXDER": 14,
+   "Jobaking": 19,
+   "Juasmio": 10,
+   "Leiter": 3,
+   "MAT MC": 10,
+   "MCNadie": 12,
+   "Makmah": 152,
+   "Masino": 17,
+   "OKAM": 43,
+   "Rodas": 21,
+   "Soulb": 51,
+   "Xclusivo": 29
+  },
+  "fecha": "22/12",
+  "noche": true,
+  "nombre": "ULTIMO INTENTO DE DDF",
+  "num": 832,
+  "participantes": 15,
+  "sello": {
+   "Juasmio": "dd13447c9510:91320f70c1cf",
+   "MCNadie": "7da640535d7d:91320f70c1cf",
+   "Soulb": "9a7676d1dbe3:91320f70c1cf"
+  },
+  "sv": "DDF",
+  "t": "2026-12-22T21:11:44Z",
+  "tabla": [
+   [
+    "MCNadie",
+    "Campeón",
+    4250
+   ],
+   [
+    "JEIXDER",
+    "Subcampeón",
+    3416
+   ],
+   [
+    "Soulb",
+    "Campeón",
+    2500
+   ],
+   [
+    "Juasmio",
+    "Campeón",
+    2500
+   ],
+   [
+    "Masino",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "Xclusivo",
+    "Subcampeón",
+    2000
+   ],
+   [
+    "19 FLEIVA WACK",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Jobaking",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Leiter",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rodas",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2000
+   ],
+   [
+    "OKAM",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

@@ -2,6 +2,15 @@
  "_leeme": "Los tiers de las crews: el de cada una, la semana en curso (la última foto de los puntos de cada persona) y los últimos cambios. Lo escribe bot/crews_tiers.py en el paso 1c; las reglas viven en ese archivo.",
  "avisado": "2026-12-14",
  "dia": {
+  "19fleivawack": [
+   0,
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "akus": [
    1250,
    0,
@@ -29,9 +38,18 @@
    0,
    0
   ],
+  "dominick": [
+   0,
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "drakm": [
    1250,
-   0,
+   4500,
    0,
    0,
    0,
@@ -56,9 +74,45 @@
    0,
    0
   ],
+  "jeixder": [
+   0,
+   7686,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "jobaking": [
+   0,
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "juasmio": [
+   0,
+   5625,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "last": [
    1250,
    0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "leiter": [
+   0,
+   4500,
    0,
    0,
    0,
@@ -74,9 +128,45 @@
    0,
    0
   ],
+  "makmah": [
+   0,
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "masino": [
+   0,
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "matmc": [
+   0,
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "mcleandro": [
    3750,
    0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "mcnadie": [
+   0,
+   9562,
    0,
    0,
    0,
@@ -119,6 +209,15 @@
    0,
    0
   ],
+  "okam": [
+   0,
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "paup": [
    1250,
    0,
@@ -139,7 +238,7 @@
   ],
   "rodas": [
    1875,
-   0,
+   4500,
    0,
    0,
    0,
@@ -167,6 +266,15 @@
   "snow": [
    2625,
    0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "soulb": [
+   0,
+   5625,
    0,
    0,
    0,
@@ -203,6 +311,15 @@
   "vandu": [
    1250,
    0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "xclusivo": [
+   0,
+   4500,
    0,
    0,
    0,
@@ -268,10 +385,6 @@
   ],
   "METRICOS": [
    [
-    "luck",
-    "mierdaavi"
-   ],
-   [
     "dlx",
     "bishop"
    ],
@@ -315,8 +428,20 @@
  },
  "elo_corregido": "2026-11-17",
  "ev": {
+  "dominick": [
+   832
+  ],
+  "juasmio": [
+   832
+  ],
+  "makmah": [
+   832
+  ],
   "oasis": [
    830
+  ],
+  "okam": [
+   832
   ],
   "prosu": [
    830
@@ -622,29 +747,42 @@
   ]
  ],
  "pts": {
+  "19fleivawack": 4500,
   "akus": 1250,
   "coyo": 3750,
   "darnbless": 1250,
-  "drakm": 1250,
+  "dominick": 4500,
+  "drakm": 5750,
   "eidp": 2625,
   "gocho": 5000,
+  "jeixder": 7686,
+  "jobaking": 4500,
+  "juasmio": 5625,
   "last": 1250,
+  "leiter": 4500,
   "lemolia": 1250,
+  "makmah": 4500,
+  "masino": 4500,
+  "matmc": 4500,
   "mcleandro": 3750,
+  "mcnadie": 9562,
   "mco": 2625,
   "monet": 1250,
   "nueve7": 1250,
   "oasis": 5000,
+  "okam": 4500,
   "paup": 1250,
   "prosu": 2562,
-  "rodas": 1875,
+  "rodas": 6375,
   "romeo": 1250,
   "sineditsr": 2500,
   "snow": 2625,
+  "soulb": 5625,
   "tadeo": 1250,
   "tam": 2500,
   "thaixnova": 1250,
   "vandu": 1250,
+  "xclusivo": 4500,
   "yisus": 1250
  },
  "sem": "2026-12-21",
