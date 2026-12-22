@@ -1,6 +1,6 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-22 11:24 AM ET",
+ "cuando": "2026-12-22 11:41 AM ET",
  "listas": {},
  "podios": {
   "1559254374419529891": {
@@ -401,8 +401,8 @@
    "r": "Es la misma persona"
   },
   "84fcd1de52": {
-   "porque": "el modelo da 63 de 100: se anotó sola con ese nombre · en Discord se llama parecido · la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es Mito"
+   "porque": "el modelo da 73 de 100: se anotó sola con ese nombre · en Discord se llama parecido · un nombre está dentro del otro (50 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Lizeninn"
   },
   "8a8a34915e": {
    "porque": "la cuenta de Colo el rojito se anotó sola como «Colo» en 2 eventos y nunca coincidieron en una ronda",
@@ -499,6 +499,10 @@
   "fc81296a08": {
    "porque": "el modelo da 62 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (93 %) · un nombre está dentro del otro (88 %) · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
    "r": "Es Abraham"
+  },
+  "fd8ff0a5d3": {
+   "porque": "el modelo da 59 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (88 %) · la bandera coincide con su país · su cuenta está en el servidor del evento · se anotó a ese evento y no aparece en la llave",
+   "r": "Es Lizeninn"
   },
   "fe475952e4": {
    "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",

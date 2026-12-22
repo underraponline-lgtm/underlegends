@@ -4201,6 +4201,13 @@
      0,
      0
     ],
+    "Lizeninn": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "Lord Viruzz": [
      0,
      0,
@@ -4385,7 +4392,7 @@
     ],
     "Mito": [
      0,
-     1,
+     0,
      4,
      0,
      0
@@ -4742,7 +4749,7 @@
     ],
     "Sin Limites": [
      1,
-     2,
+     1,
      1,
      0,
      0
@@ -6035,6 +6042,13 @@
      0,
      0
     ],
+    "Lizeninn": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "Lord Viruzz": [
      0,
      3,
@@ -6219,7 +6233,7 @@
     ],
     "Mito": [
      0,
-     12,
+     11,
      1,
      0,
      0
@@ -7109,11 +7123,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a PichulaMc",
+     "Gánale un duelo a Calíz",
      "caza",
      1,
      800,
-     "PichulaMc"
+     "Calíz"
     ],
     [
      "dorado",
@@ -7763,6 +7777,13 @@
      0,
      0
     ],
+    "Lizeninn": [
+     1,
+     0,
+     2,
+     0,
+     0
+    ],
     "Lizzenin🇨🇴": [
      1,
      0,
@@ -7890,7 +7911,7 @@
      0
     ],
     "Mito": [
-     8,
+     7,
      0,
      1,
      0,
@@ -7935,7 +7956,7 @@
      4,
      0,
      1,
-     0,
+     1,
      0
     ],
     "Nitro🇨🇱": [
@@ -8285,7 +8306,7 @@
      5,
      0,
      1,
-     0,
+     1,
      0
     ],
     "Vilca": [
@@ -8512,7 +8533,7 @@
     "Mochi DG": 300,
     "Molusco": 300,
     "Monet": 300,
-    "NXUZ": 1300,
+    "NXUZ": 2100,
     "Number VE": 300,
     "OKAM": 900,
     "Oasis": 1300,
@@ -8540,7 +8561,7 @@
     "VR": 300,
     "Vandu": 1900,
     "Velatz": 600,
-    "Verc": 1300,
+    "Verc": 2100,
     "Vilca": 300,
     "Xclusivo": 1300,
     "Yor": 600,
@@ -8581,11 +8602,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a Erian",
+     "Gánale un duelo a Mito",
      "caza",
      1,
      800,
-     "Erian"
+     "Mito"
     ],
     [
      "dorado",
@@ -8838,7 +8859,7 @@
     ],
     "Bloody": [
      0,
-     3,
+     2,
      3,
      1,
      1
@@ -9013,9 +9034,9 @@
     ],
     "Desio": [
      1,
-     2,
+     1,
      0,
-     0,
+     1,
      0
     ],
     "Deuxs": [
@@ -9190,7 +9211,7 @@
      0,
      3,
      1,
-     1,
+     0,
      1
     ],
     "Feliposo": [
@@ -9405,9 +9426,9 @@
     ],
     "Jupiter": [
      0,
+     0,
+     0,
      1,
-     0,
-     0,
      0
     ],
     "K1NGT0": [
@@ -9600,6 +9621,13 @@
      0
     ],
     "Lilñaño": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "Lizeninn": [
      0,
      0,
      0,
@@ -9804,7 +9832,7 @@
     ],
     "Mito": [
      1,
-     4,
+     0,
      2,
      0,
      0
@@ -10676,22 +10704,23 @@
     "99 🇨🇱": 1000,
     "Adriagner": 1300,
     "B.DEMON🇪🇨": 300,
-    "Bloody": 3000,
+    "Bloody": 2400,
     "Calíz": 1000,
     "Carlosss": 2900,
     "Colesito": 2200,
-    "Desio": 300,
+    "Desio": 1100,
     "Dios": 1000,
     "Dominick": 300,
     "Dynoco": 600,
     "Dyzz": 1000,
     "Eclipsito": 300,
     "Erian": 1600,
-    "Fazer": 2000,
+    "Fazer": 1200,
     "Fritz": 600,
     "Gocho": 1600,
     "Humildad": 600,
     "Juanpa": 600,
+    "Jupiter": 800,
     "Keider": 300,
     "Lord Viruzz": 600,
     "MTZ": 600,
@@ -10701,7 +10730,7 @@
     "Masino": 300,
     "Mc arepa": 1000,
     "Miniboy": 2900,
-    "Mito": 2900,
+    "Mito": 1300,
     "Monet": 1000,
     "NXUZ": 300,
     "Noone": 600,
@@ -11420,6 +11449,13 @@
      1,
      0,
      8,
+     0,
+     0
+    ],
+    "Lizeninn": [
+     0,
+     0,
+     4,
      0,
      0
     ],
@@ -12863,6 +12899,16 @@
       "CEU"
      ]
     },
+    "Lizeninn": {
+     "d": [
+      0,
+      1
+     ],
+     "s": [
+      "LKR",
+      "URBF"
+     ]
+    },
     "Lord Viruzz": {
      "d": [
       3,
@@ -12990,7 +13036,7 @@
      ],
      "s": [
       "FFA",
-      "LKR"
+      "DDF"
      ]
     },
     "Monet": {
@@ -13912,7 +13958,7 @@
      0
     ],
     "CrisZJ": [
-     "Colesito",
+     "Mito",
      "escena",
      null,
      0
@@ -13986,7 +14032,7 @@
      0
     ],
     "Deuxs": [
-     "Mito",
+     "Lizeninn",
      "revancha",
      [
       564,
@@ -14861,6 +14907,12 @@
      null,
      0
     ],
+    "Lizeninn": [
+     "Fin",
+     "escena",
+     null,
+     0
+    ],
     "Lizzenin 🇦🇷": [
      "crakero",
      "escena",
@@ -15113,7 +15165,7 @@
      0
     ],
     "Mc dl": [
-     "Monet",
+     "Lizeninn",
      "escena",
      null,
      0
@@ -17136,6 +17188,13 @@
      0,
      0
     ],
+    "Lizeninn": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Lobatn": [
      1,
      0,
@@ -17271,7 +17330,7 @@
     ],
     "Mito": [
      1,
-     3,
+     0,
      3,
      0,
      0
@@ -17782,7 +17841,7 @@
     ],
     "Xervoe": [
      1,
-     3,
+     2,
      7,
      1,
      0
@@ -18068,7 +18127,7 @@
     "Millonari-O": 300,
     "Miniboy": 300,
     "Minis": 300,
-    "Mito": 900,
+    "Mito": 300,
     "Monet": 300,
     "NC": 300,
     "NXUZ": 300,
@@ -18116,7 +18175,7 @@
     "Vandu": 300,
     "Vilca": 300,
     "WAYO": 300,
-    "Xervoe": 3700,
+    "Xervoe": 2100,
     "Xplicit": 300,
     "Yeyox": 300,
     "Zafeyn": 300,
@@ -18590,6 +18649,15 @@
       "FFA"
      ]
     },
+    "Lizeninn": {
+     "d": [
+      1
+     ],
+     "s": [
+      "LKR",
+      "DW"
+     ]
+    },
     "Luzzano": {
      "d": [
       6
@@ -18687,7 +18755,7 @@
      ],
      "s": [
       "FFA",
-      "LKR"
+      "DDS"
      ]
     },
     "Molusco": {
@@ -20031,7 +20099,7 @@
      0
     ],
     "Juanpa": [
-     "Lilñaño",
+     "Lizeninn",
      "escena",
      null,
      0
@@ -20310,6 +20378,17 @@
      "SONIC_DORADITO",
      "escena",
      null,
+     0
+    ],
+    "Lizeninn": [
+     "Mr.Kude",
+     "revancha",
+     [
+      685,
+      "FRZ",
+      "23/11",
+      "cuartos"
+     ],
      0
     ],
     "Lobatn": [
@@ -22594,6 +22673,14 @@
      0,
      0
     ],
+    "Lizeninn": [
+     0,
+     1,
+     0,
+     0,
+     1,
+     0
+    ],
     "Lord Viruzz": [
      0,
      1,
@@ -22740,10 +22827,10 @@
     ],
     "Mito": [
      5,
-     7,
+     6,
      0,
      0,
-     1,
+     0,
      0
     ],
     "Mknoli": [
@@ -22973,7 +23060,7 @@
     "Pcyka": [
      1,
      2,
-     1,
+     0,
      0,
      1,
      0
@@ -23437,6 +23524,7 @@
     "Leiter": 300,
     "Leonart": 1500,
     "Lilñaño": 900,
+    "Lizeninn": 600,
     "Lvel": 300,
     "MCO": 2900,
     "MD": 300,
@@ -23444,7 +23532,7 @@
     "Makmah": 1700,
     "Marcos": 900,
     "Mathhias": 600,
-    "Mito": 1500,
+    "Mito": 900,
     "Mochi DG": 300,
     "Molt": 900,
     "Molusco": 2300,
@@ -23463,7 +23551,7 @@
     "Oasis": 900,
     "PRAISERIZA": 300,
     "Paria": 300,
-    "Pcyka": 1900,
+    "Pcyka": 900,
     "Provenza": 900,
     "Refran": 1000,
     "Riolu": 300,
@@ -23656,16 +23744,6 @@
       "WOF"
      ]
     },
-    "Colesito": {
-     "d": [
-      3,
-      5
-     ],
-     "s": [
-      "FFA",
-      "CH"
-     ]
-    },
     "Crk": {
      "d": [
       3,
@@ -23789,16 +23867,6 @@
      "d": [],
      "s": [
       "FRZ"
-     ]
-    },
-    "Gus": {
-     "d": [
-      2,
-      5
-     ],
-     "s": [
-      "FFA",
-      "ACAD"
      ]
     },
     "Hades": {
@@ -23960,6 +24028,16 @@
       "DDS"
      ]
     },
+    "Lizeninn": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "LKR",
+      "FRZ"
+     ]
+    },
     "Lord Viruzz": {
      "d": [
       2,
@@ -24065,7 +24143,7 @@
      ],
      "s": [
       "FFA",
-      "LKR"
+      "CH"
      ]
     },
     "Molt": {
@@ -24191,6 +24269,16 @@
      "s": [
       "FFA",
       "CH"
+     ]
+    },
+    "Pcyka": {
+     "d": [
+      5,
+      6
+     ],
+     "s": [
+      "FFA",
+      "FRZ"
      ]
     },
     "Player": {
@@ -25389,7 +25477,7 @@
      0
     ],
     "Juanpa": [
-     "Lilñaño",
+     "Lizeninn",
      "escena",
      null,
      0
@@ -25594,6 +25682,17 @@
      "SONIC_DORADITO",
      "escena",
      null,
+     0
+    ],
+    "Lizeninn": [
+     "Pcyka",
+     "revancha",
+     [
+      756,
+      "FRZ",
+      "05/12",
+      "cuartos"
+     ],
      0
     ],
     "Lobatn": [
@@ -25886,7 +25985,7 @@
      0
     ],
     "NC": [
-     "Colesito",
+     "Mito",
      "escena",
      null,
      0
@@ -26050,8 +26149,8 @@
      0
     ],
     "Panchok": [
-     "Mito",
-     "escena",
+     "NXUZ",
+     "cerca",
      null,
      0
     ],
@@ -26174,7 +26273,7 @@
      0
     ],
     "Rbk": [
-     "Gus",
+     "Lizeninn",
      "escena",
      null,
      0
@@ -26531,7 +26630,7 @@
      0
     ],
     "Volk": [
-     "Lilñaño",
+     "Lizeninn",
      "escena",
      null,
      0
@@ -27432,7 +27531,7 @@
      0
     ],
     "Mito": [
-     3,
+     0,
      0,
      1,
      0,
@@ -27614,7 +27713,7 @@
      0
     ],
     "Sainos": [
-     4,
+     3,
      0,
      2,
      0,
@@ -27874,7 +27973,7 @@
     "MCO": 300,
     "Makmah": 1900,
     "Meta": 300,
-    "Mito": 900,
+    "Mito": 600,
     "Mknoli": 1100,
     "Mosquitrap 🦟": 600,
     "NC": 600,
@@ -28034,16 +28133,6 @@
      "s": [
       "UFLUC",
       "FFA"
-     ]
-    },
-    "Colesito": {
-     "d": [
-      3,
-      5
-     ],
-     "s": [
-      "FFA",
-      "CH"
      ]
     },
     "CrisZJ": {
@@ -28819,7 +28908,7 @@
      0
     ],
     "Carlosss": [
-     "Colesito",
+     "Mito",
      "cerca",
      null,
      0
@@ -29532,6 +29621,12 @@
      "escena",
      null,
      0
+    ],
+    "Lizeninn": [
+     "Dynoco",
+     "escena",
+     null,
+     1
     ],
     "Lord Viruzz": [
      "Player",
@@ -30951,6 +31046,13 @@
      0,
      0
     ],
+    "Lizeninn": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "MAT MC": [
      0,
      0,
@@ -31465,6 +31567,7 @@
     "Juasmio": 1000,
     "Julda": 600,
     "LAST": 1300,
+    "Lizeninn": 600,
     "MCO": 600,
     "MaYeuTyK": 300,
     "Monet": 600,
@@ -32924,6 +33027,17 @@
      null,
      0
     ],
+    "Lizeninn": [
+     "MCO",
+     "revancha",
+     [
+      809,
+      "CH",
+      "18/12",
+      "cuartos"
+     ],
+     0
+    ],
     "Luzzano": [
      "Lambroggini",
      "escena",
@@ -33056,13 +33170,13 @@
      0
     ],
     "Mito": [
-     "MCO",
+     "Sainos",
      "revancha",
      [
-      809,
-      "CH",
-      "18/12",
-      "cuartos"
+      782,
+      "FRZ",
+      "11/12",
+      "semifinales"
      ],
      0
     ],
@@ -33187,7 +33301,7 @@
      0
     ],
     "OG": [
-     "Dios",
+     "Mito",
      "escena",
      null,
      0
@@ -34054,7 +34168,7 @@
   "Benjixo": 2200,
   "Berrun": 600,
   "Blaxx": 300,
-  "Bloody": 6700,
+  "Bloody": 6100,
   "Blue": 300,
   "Blurryface": 1000,
   "Bocto": 300,
@@ -34095,7 +34209,7 @@
   "Deko": 900,
   "Delux": 3400,
   "Denik": 300,
-  "Desio": 600,
+  "Desio": 1400,
   "Deuxs": 2500,
   "Dios": 8200,
   "Dominic 🇲🇽": 600,
@@ -34133,7 +34247,7 @@
   "FAT PENIS": 300,
   "FanDAbel": 1000,
   "FanDeAbel": 800,
-  "Fazer": 2000,
+  "Fazer": 1200,
   "Fin": 1600,
   "Fisics": 1000,
   "Flash": 1300,
@@ -34196,7 +34310,7 @@
   "Julix": 900,
   "Julix🇧🇴": 1000,
   "Jult": 600,
-  "Jupiter": 2200,
+  "Jupiter": 3000,
   "KAIZ 2 🇦🇷": 600,
   "KIRITO": 300,
   "KSAI 🇪🇸": 300,
@@ -34242,6 +34356,7 @@
   "Liberia": 8000,
   "Lilñaño": 3000,
   "LitKunai": 900,
+  "Lizeninn": 1200,
   "Lobatn": 300,
   "Lord Viruzz": 5300,
   "Lucky": 900,
@@ -34285,7 +34400,7 @@
   "Milo": 1000,
   "Miniboy": 11600,
   "Minis": 300,
-  "Mito": 10900,
+  "Mito": 7800,
   "Mknoli": 1100,
   "Mochi DG": 600,
   "Molt": 900,
@@ -34299,7 +34414,7 @@
   "N1k": 600,
   "NC": 8900,
   "NUMBER TDH 🇻🇪": 300,
-  "NXUZ": 6200,
+  "NXUZ": 7000,
   "NYCO": 300,
   "NZ": 1000,
   "Nemi": 600,
@@ -34328,7 +34443,7 @@
   "PUNISHER": 600,
   "Panchok": 13100,
   "Paria": 2400,
-  "Pcyka": 2500,
+  "Pcyka": 1500,
   "Personality": 300,
   "PichulaMc": 11300,
   "Pipe": 300,
@@ -34420,7 +34535,7 @@
   "Valen": 2900,
   "Vandu": 14700,
   "Velatz": 5800,
-  "Verc": 8000,
+  "Verc": 8800,
   "Vilca": 3700,
   "Volk": 1000,
   "WAYO": 300,
@@ -34430,7 +34545,7 @@
   "XXX 🇻🇪": 300,
   "XXXX 🇻🇪": 300,
   "Xclusivo": 5400,
-  "Xervoe": 3700,
+  "Xervoe": 2100,
   "Xplicit": 1200,
   "Xubaru": 4500,
   "YIN-SON 🇺🇸": 1000,

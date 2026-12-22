@@ -2696,10 +2696,12 @@
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 8
+     "FFA": 8,
+     "SR": 1
     },
     "gente": {
-     "FFA": 23
+     "FFA": 23,
+     "SR": 1
     },
     "gana": "FFA"
    },
@@ -2719,7 +2721,7 @@
     "FVS": 0,
     "LKR": 0,
     "SGR": 0,
-    "SR": 0,
+    "SR": 1,
     "UFLUC": 0,
     "URBF": 0,
     "WOF": 0

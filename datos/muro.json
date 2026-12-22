@@ -116,15 +116,6 @@
 "temporada"
 ]
 },
-"mito": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "colesito": {
 "rg": "B",
 "c": [
@@ -159,6 +150,10 @@
 "servidor",
 "temporada"
 ]
+},
+"mito": {
+"rg": "B",
+"c": []
 },
 "dios": {
 "rg": "B",
@@ -1005,6 +1000,10 @@
 "temporada"
 ]
 },
+"lizeninn": {
+"rg": "E",
+"c": []
+},
 "jult": {
 "rg": "E",
 "c": [
@@ -1798,10 +1797,6 @@
 },
 "maticerna": {
 "rg": "",
-"c": []
-},
-"lizeninn": {
-"rg": "C",
 "c": []
 },
 "lizen": {
@@ -3040,14 +3035,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-01T00:05:38Z",
-"quien": [
-"Mito"
-],
-"carta": "pais"
-},
 {
 "tipo": "rango",
 "t": "2026-11-01T05:34:07Z",
@@ -6667,6 +6654,15 @@
 ],
 "rg": "E",
 "primero": true
+},
+{
+"tipo": "rango",
+"t": "2026-12-22T16:40:35Z",
+"quien": [
+"Mito"
+],
+"rg": "B",
+"primero": false
 }
 ],
 "noche_antes": {
@@ -9196,7 +9192,8 @@
 "sosa": 0,
 "globalhustler": 0,
 "saz": 3,
-"zafeyn": 2
+"zafeyn": 2,
+"lizeninn": 0
 },
 "sem": {
 "id": "2026-12-21",
