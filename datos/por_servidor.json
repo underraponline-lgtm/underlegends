@@ -868,8 +868,7 @@
     "pts": 7500,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -4263,10 +4262,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "UFLUC": {
     "duelos": "",
@@ -4729,8 +4725,7 @@
     "pts": 21000,
     "racha": "2/2",
     "tg": {
-     "fin": 2,
-     "nuevo": true
+     "fin": 2
     }
    },
    "UFLUC": {
@@ -7364,10 +7359,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1031,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "FFA": {
     "duelos": "2/6",
@@ -8725,10 +8717,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Juanpa": {
@@ -10033,10 +10022,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4125,
-    "racha": "1/1",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "1/1"
    },
    "FFA": {
     "duelos": "0/1",
@@ -11543,10 +11529,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 6000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "UFLUC": {
     "duelos": "",
@@ -13021,10 +13004,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "MetriOdin": {
@@ -14669,10 +14649,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1031,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "FFA": {
     "duelos": "0/2",
@@ -19827,10 +19804,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4125,
-    "racha": "1/1",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "1/1"
    },
    "FDS": {
     "duelos": "",
@@ -21941,10 +21915,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "ihan 🇲🇽": {
@@ -21955,10 +21926,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1031,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "ikonoxx": {
