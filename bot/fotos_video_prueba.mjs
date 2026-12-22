@@ -3,6 +3,7 @@
 // cuenta, quién la necesita más, y la puerta: sólo el dueño. node bot/fotos_video_prueba.mjs
 import { FV_H, Avisos } from './avisos.js';
 import * as FV from './fotos_video.js';
+import * as MA from './mods_accion.js';
 import worker from './worker.js';
 
 let mal = 0, bien = 0;
@@ -34,6 +35,7 @@ function objeto() {
   sql.exec("CREATE TABLE fotos_carta (quien TEXT, carta TEXT, k TEXT, estado TEXT, pend TEXT, motivo TEXT, t INTEGER, PRIMARY KEY (quien, carta))");
   sql.exec("CREATE TABLE grab_b (ev TEXT, k INTEGER, ids TEXT, nombres TEXT, retirada INTEGER NOT NULL DEFAULT 0)");
   FV.tablas(sql);
+  MA.tablas(sql);
   const r2 = new Map(), kv = new Map(), ia = [];
   const o = { sql, r2, kv, ia, dice: LIMPIA, r2Roto: false, redibujos: [], hechos: {},
     datos: { roles_dir: { dir: [{ id: ANA, k: 'ana', n: 'Ana 🇦🇷' }, { id: BEA, k: 'bea', n: 'Bea' }, { id: CAM, k: 'cam', n: 'Cam' }] },

@@ -154,7 +154,10 @@ function Hecho() {
       : D.tipo === 'ident' ? pedirMods('ident', 'quitar', { id: D.id })
         : D.tipo === 'fijar' ? pedirMods('fijar', 'soltar')
           : D.tipo === 'estilo' ? (D.dlx ? pedirMods('estilo', 'quitar', { ids: D.ids }) : pedirStaff(D.sv, 'estilo', 'quitar', { id: (D.ids || [])[0] }))
-            : pedirLlave(D.sv, 'corregir', { fix: D.fix });
+            // 🔇📷💬 una persona y ⏸ el aviso de un evento (22/12/2026): el silencio se quita; la foto y la frase se devuelven
+            : D.tipo === 'persona' ? pedirMods(D.que, D.que === 'silencio' ? 'quitar' : 'poner', D.com ? { com: D.com } : { k: D.k })
+              : D.tipo === 'aviso' ? pedirMods('aviso', 'reanudar', { ids: D.ids })
+                : pedirLlave(D.sv, 'corregir', { fix: D.fix });
     p.then((j) => {
       setVa(0);
       if (j && j.ok) deshechaMods(x.t); else setErr('No se pudo deshacer: prueba de nuevo en un rato.');
@@ -230,7 +233,7 @@ export function ModsPagina({ liga, dc }) {
   const tab = TABS.some(([x]) => x === tab0) ? tab0 : 'corregir';
   // 🗂️ el costado, sólo con algo hecho (21/11/2026, la revisión visual G6#6): con «Todavía nada» quedaba una caja de
   // 140 px y debajo cientos de px vacíos; ese «Todavía nada» ya vive en Registro
-  const costado = tab !== 'registro' && (Q.owner || Q.admin) && historial.length > 0;
+  const costado = tab !== 'registro' && (Q.owner || Q.admin || deLiga) && historial.length > 0;
   const elegir = (x) => {
     setTab0(x);
     try { localStorage.setItem('lg:mods-tab', x); } catch (e) { /* sin almacenamiento */ }
@@ -337,6 +340,8 @@ export function ModsPagina({ liga, dc }) {
                 {Q.admin ? <a className="md-fl" href="#/crews"><span className="md-ic"><Ico n="crews" t={18} /></span><span><h3>Las crews</h3><p>Sus Ajustes, rangos y pedidos, como su Líder.</p></span><i>›</i></a> : null}
                 {Q.admin ? <a className="md-fl" href="#/competencias"><span className="md-ic"><Ico n="competencias" t={18} /></span><span><h3>Competencias</h3><p>Todas las llaves de la Copa y la Rapid, también donde no compites.</p></span><i>›</i></a> : null}
                 {owner || deLiga ? <a className="md-fl" href="#/publicaciones"><span className="md-ic"><Ico n="publicaciones" t={18} /></span><span><h3>Publicaciones</h3><p>Ocultar una publicación de cualquier servidor, o fijar una arriba: sale de titular por 3 días. Las dos, en la próxima vuelta del ciclo.</p></span><i>›</i></a> : null}
+                {owner || deLiga ? <a className="md-fl" href="#/ranking"><span className="md-ic"><Ico n="perfil" t={18} /></span><span><h3>Moderar a alguien</h3><p>En su perfil: silenciar por 1, 7 o 30 días, o quitar la foto o la frase. También desde un comentario. Todo vuelve atrás.</p></span><i>›</i></a> : null}
+                {owner || deLiga ? <a className="md-fl" href="#/eventos"><span className="md-ic"><Ico n="campana" t={18} /></span><span><h3>El aviso de un evento</h3><p>En cada evento que viene: pausar sólo su aviso. La campana entera se pausa en el Dashboard.</p></span><i>›</i></a> : null}
                 {owner ? <a className="md-fl" href="#/ranking"><span className="md-ic"><Ico n="perfil" t={18} /></span><span><h3>Los perfiles</h3><p>Quién es quién, arriba de cada perfil: juntar a dos nombres que son la misma persona, o separarlos.</p></span><i>›</i></a> : null}
                 {owner ? <a className="md-fl" href="#/eventos"><span className="md-ic"><Ico n="micro" t={18} /></span><span><h3>Los eventos de estilo</h3><p>En cada evento: marcarlo de un estilo, como en tu Dashboard. Competir en él da nivel en ese estilo.</p></span><i>›</i></a> : null}
                 {owner ? <a className="md-fl" href="#/publicaciones"><span className="md-ic"><Ico n="globo" t={18} /></span><span><h3>Los comentarios</h3><p>Borrar cualquier comentario, desde el comentario. Siempre, sin prender nada.</p></span><i>›</i></a> : null}
@@ -369,14 +374,14 @@ export function ModsPagina({ liga, dc }) {
           {/* 🗂️ Registro a lo ancho (21/11/2026, la revisión visual: en la compu la columna de al lado quedaba vacía):
               lo hecho a la izquierda y «Quién puede qué» y los atajos a la derecha */}
           {tab === 'registro' ? <div className="md-reg">
-            {Q.owner || Q.admin ? <Hecho /> : null}
+            {Q.owner || Q.admin || deLiga ? <Hecho /> : null}
           <div className="md-reg-d">
           <details className="md-caja">
             <summary><h3>Quién puede qué</h3><i aria-hidden="true">›</i></summary>
             <table className="md-mtz">
               <thead><tr><th /><th>Owner</th><th>Admin</th><th>Mod</th><th>Socio</th></tr></thead>
               <tbody>
-                {[['Cómo ves la página', 1, 1, 0, 0], ['Probar sin gastar', 1, 0, 0, 0], ['Corregir llaves y ligas', 1, 1, 1, 2], ['Crews y Competencias', 1, 1, 0, 0], ['Ocultar publicaciones', 1, 1, 1, 2], ['Ver como alguien', 1, 0, 0, 0], ['El Dashboard', 1, 1, 1, 0], ['Su servidor', 1, 0, 0, 1]]
+                {[['Cómo ves la página', 1, 1, 0, 0], ['Probar sin gastar', 1, 0, 0, 0], ['Corregir llaves y ligas', 1, 1, 1, 2], ['Crews y Competencias', 1, 1, 0, 0], ['Ocultar publicaciones', 1, 1, 1, 2], ['Silenciar, y quitar foto o frase', 1, 1, 1, 0], ['Pausar el aviso de un evento', 1, 1, 1, 0], ['Ver como alguien', 1, 0, 0, 0], ['El Dashboard', 1, 1, 1, 0], ['Su servidor', 1, 0, 0, 1]]
                   .map(([t, ...v]) => <tr key={t}><td>{t}</td>{v.map((x, i) => <td key={i}><span className={'md-pt' + (x === 2 ? ' m' : x ? '' : ' n')} aria-label={x === 2 ? 'sólo su servidor' : x ? 'sí' : 'no'} /></td>)}</tr>)}
               </tbody>
             </table>

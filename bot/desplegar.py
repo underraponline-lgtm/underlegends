@@ -92,6 +92,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'dinamicas.js',
            # 🎮 `juegos_ulaya.js` desde el 29/11/2026 (los juegos que hostea ULAYA): avisos.js y worker.js
            'juegos_ulaya.js',
+           # ⏰ `anotado.js` y 🛠️ `mods_accion.js` desde el 22/12/2026 (15 minutos antes a quien se anotó, y Mods): avisos.js
+           'anotado.js', 'mods_accion.js',
            # 💼 `postulaciones.js` desde el 29/11/2026 (las postulaciones al staff, de DRA a toda la Liga): avisos.js y worker.js
            'postulaciones.js',
            # 🎫 `tickets.js` desde el 29/11/2026 (los tickets de soporte de DRA): avisos.js y worker.js

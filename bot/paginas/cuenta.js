@@ -64,6 +64,7 @@ function conCuenta(ruta, cuerpo, modo, clave, pendiente) {
 function errorCuenta(e) {
   return e === 'discord_ocupado' ? 'Discord no contesta ahora: prueba de nuevo en un minuto.'
     : e === 'discord' || e === 'sin_sesion' ? 'Discord no confirmó tu cuenta. Prueba entrar de nuevo desde Mi cuenta.'
+    : e === 'foto_mods' ? 'Tu foto la quitó el equipo de la Liga: escríbenos por Reportar un problema.'
     : '';
 }
 

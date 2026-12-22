@@ -32,6 +32,7 @@ import { bajarGlobal, globalListo } from './global_datos.js';
 import { deAfuera, esDeAfuera } from './sigo_global.js';
 import { siluetaDe } from './sin_foto.js';
 import { ParteBuzon } from './buzon_ajuste.jsx';
+import { ParteAnotado } from './anotado_ajuste.jsx';
 import { BotonSeguir, GenteParaSeguir, LigaTeSigue, ligaSigue, sugeridos, useComparten } from './sugeridos.jsx';
 
 // 🎨 su CSS, con su pedazo (web/src/css/cuenta.css)
@@ -1083,12 +1084,13 @@ function OcultarFoto({ dc }) {
     : e.error ? e.error
     : M.error ? ((W.errorCuenta && W.errorCuenta(M.error)) || 'No pude leerlo. Prueba en un rato.')
     : e.va ? 'Guardando…'
+    : M.mods ? 'La quitó el equipo de la Liga. Si crees que fue un error, escríbenos por «Reportar un problema».'
     : M.oculta ? (e.ok ? '✓ Oculta. ' : '') + 'Tus tarjetas se vuelven a dibujar con tu inicial en unos minutos.'
     : (e.ok ? '✓ Visible. ' : '') + 'Tu foto se ve en la página y en tus tarjetas.';
   return (
     <Caja t="Tu foto" d={d}>
       <label className="cu-sw"><span><b>Ocultar mi foto</b><small role="status">{nota}</small></span>
-        <input type="checkbox" checked={!!M.oculta} disabled={!est.MIFOTO || !!M.error || !!e.va}
+        <input type="checkbox" checked={!!M.oculta} disabled={!est.MIFOTO || !!M.error || !!M.mods || !!e.va}
           onChange={(ev) => { if (W.cuentaMiFoto) W.cuentaMiFoto(ev.target.checked); }} />
         <i aria-hidden="true" /></label>
       {/* 📸 la foto que la Liga le puso para los videos (19/12/2026, bot/fotos_video.js): sólo si hay una, o si ya la quitó */}
@@ -1518,6 +1520,8 @@ export function Parte({ id, liga, dc, tema, onTema, temaSv, onTemaSv, sinServido
       </Caja>
       {/* 📬 el buzón en hilos privados de DRA (28/11/2026): ver web/src/buzon_ajuste.jsx */}
       <ParteBuzon Caja={Caja} dc={dc} />
+      {/* ⏰ 15 minutos antes de un evento al que te anotaste (22/12/2026) */}
+      <ParteAnotado Caja={Caja} dc={dc} />
     </>);
   }
   if (id === 'apariencia') {

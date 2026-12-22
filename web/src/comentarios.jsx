@@ -12,6 +12,7 @@ import { Cara, accion } from './piezas.jsx';
 import { usePases } from './pase.js';
 import { SelloPremium, esPremium } from './sello.jsx';
 import { NombreT } from './puesto.js';
+import { SilenciarMods } from './mods_persona.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const E = { por: null, pidiendo: false, t: 0, oyentes: new Set(), mios: {} };
@@ -73,7 +74,7 @@ export async function comentar(it, tx) {
     avisar();
     return { ok: true };
   }
-  return { ok: false, msg: ERR[j.error] || (j.status === 401 ? 'Entra con Discord de nuevo.' : 'No se pudo: prueba de nuevo.') };
+  return { ok: false, msg: errTx(j) || (j.status === 401 ? 'Entra con Discord de nuevo.' : 'No se pudo: prueba de nuevo.') };
 }
 
 /**
@@ -128,6 +129,9 @@ const ERR = { vacio: 'Escribe algo.', largo: 'Es muy largo: hasta 200 letras.', 
   mencion: 'Sin @everyone ni @here.', sin_verificar: 'Para comentar necesitas tu cuenta verificada.',
   nueva: 'Tu cuenta de Discord es muy nueva para comentar.', espera: 'Ya comentaste mucho hoy: sigue mañana.',
   no_existe: 'Esa publicación ya no está.' };
+// 🔇 en silencio (Mods, 22/12/2026): el Worker dice hasta cuándo
+const errTx = (j) => (j && j.error === 'silenciado' ? 'El equipo de la Liga te silenció: puedes volver a comentar el '
+  + new Date(j.hasta).toLocaleString('es', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + '.' : ERR[j && j.error]);
 
 function hace(t, ahora) {
   const m = Math.max(1, Math.round((ahora - t) / 60000));
@@ -162,6 +166,7 @@ function Comentario({ liga, c, ahora, yo, dueno, onResponder, onBorrar, onReport
           <button type="button" onClick={() => onResponder(c)}>Responder</button>
           {c.c && (c.k === yo || dueno) ? <button type="button" onClick={() => onBorrar(c)}>Borrar</button> : null}
           {c.c && yo && c.k !== yo && !dueno ? <button type="button" onClick={() => onReportar(c)}>Reportar</button> : null}
+          {c.c && c.k !== yo ? <SilenciarMods com={Number(c.c)} nombre={autorDe(liga, c)} /> : null}
         </div>
       </div>
     </li>
@@ -246,7 +251,7 @@ export function Hilo({ liga, it, chico, ver: verN = 1, rapidas = false }) {
         setTx('');
         setResp(null);
         avisar();
-      } else setMsg(ERR[j.error] || (j.status === 401 ? 'Entra con Discord de nuevo.' : 'No se pudo: prueba de nuevo.'));
+      } else setMsg(errTx(j) || (j.status === 401 ? 'Entra con Discord de nuevo.' : 'No se pudo: prueba de nuevo.'));
     } catch (e) {
       // 📵 el mismo agujero que borrar y reportar (arriba), en comentar: el botón volvía y no decía nada
       setMsg(SIN_RED);

@@ -89,6 +89,9 @@ import * as ESC from './escritas.js';
 import * as BB from './busco.js';
 // 📬 el buzón en hilos privados de DRA (28/11/2026): lee la bandeja de la campana. Ver bot/buzon.js
 import * as BZ from './buzon.js';
+// ⏰ el aviso de 15 minutos antes a quien se anotó (22/12/2026, apagado) y 🛠️ lo de Mods sobre una persona o un aviso
+import * as AN from './anotado.js';
+import * as MA from './mods_accion.js';
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): el índice, quién oye qué y el foro. bot/grabados.js
 import * as GR from './grabados.js';
@@ -6542,6 +6545,7 @@ const TI_H = { DUENO, diaET, rangoDiaET, semanaDeDia, claveValida };
 // objeto (`ajustes()`), los escribe `/avisos/dueno/ajuste` (sólo Dlx) y los leen el vigía, el ciclo (`/avisos/ajustes`,
 // con su clave) y la página (sólo el aviso, adentro de `/avisos/vivo`)
 //   campana_pausada   bool: no sale ningún aviso (los de eventos de ese rato se descartan; los personales esperan)
+//   aviso_anotado     bool: 15 minutos antes, a quien se anotó a ese evento (bot/anotado.js). Sin tocar, apagado
 //   multiplicadores   {semana, sv: {SV: factor}}: los de la semana a mano, encima del sorteo (los aplica el ciclo)
 //   aviso_web         {texto, hasta}: un aviso arriba de la página, para todos, hasta esa hora. Viaja con `/vivo`,
 //                     que la página ya pide al abrir y cada pocos minutos: no suma ningún pedido
@@ -6780,6 +6784,8 @@ export const BENEFICIOS_SV = ['pagina', 'calendario', 'ligas', 'panel', 'suma', 
 export function ajusteValido(cual, valor) {
   // ↩️ `null` vale en todos (25/10/2026): «Deshacer» del historial vuelve a poner lo de antes, y antes de tocarlo por
   // primera vez lo de antes es `null`; estos cuatro lo rechazaban con un 400 «valor»
+  // ⏰ el aviso 15 minutos antes a quien se anotó (22/12/2026): apagado mientras no sea `true` (bot/anotado.js)
+  if (cual === AN.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === 'campana_pausada') return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   // 🎟️ el sorteo del Pase premium (25/10/2026): `{id, cierra, sorteo}` (ISO), o `null` para sacarlo. Cierra antes de sortear
   if (cual === 'pase_sorteo') {
@@ -7245,6 +7251,15 @@ export const VIVO_LEE = 4;
 // 🔔 el estado de un aviso que no salió —la campana estaba pausada, o el evento ya había empezado— pero que ES un
 // evento: no lo toma la alarma (sólo el 0) y no lo filtra nadie que pregunte `estado != 2` (ver `lote()`)
 export const NO_SALIO = 4;
+//: lo de Mods sobre una persona o un aviso (bot/mods_accion.js): `persona` sólo mira
+const MODS_ACCION = ['persona', 'silencio', 'foto', 'frase', 'aviso'];
+//: ⏰ lo de acá que usa bot/anotado.js (importarlo desde allá daría un ciclo)
+const AN_H = { empujar: (...x) => empujar(...x), claveTurno, claveDeNombre: (...x) => claveDeNombre(...x), muerta: (e) => MUERTA(e), DC, UA };
+/** La hora de un anuncio contada desde `base` (su publicación o su edición), o null: ver `horaEditada()` de bot/anotado.js */
+export function horaDeAnuncio(m, base) {
+  const a = parsearAnuncio(m);
+  return a ? momentoMs(a.horario, base, fechaConNombre(a.fecha, a.nombre)) : null;
+}
 
 // 📏 CÓMO SE ANOTA UNA CLAVE DE KV EN `medidas`, que es público (`/avisos/estado`): las globales con su nombre y las
 // de alguien —una persona o un servidor— sólo por su prefijo. Al revés que antes, que era una lista de prefijos
@@ -8903,7 +8918,9 @@ export async function rutaAvisos(req, env, ruta) {
     return elObjeto(env).fetch('https://avisos/bandeja', {
       // 📬 `buzon`: el interruptor de los hilos de DRA en Ajustes (true · false · 'ver'). Ver `BZ.pagina()`
       method: 'POST', body: JSON.stringify({ quien: q.id, visto: d.visto === true,
-        buzon: d.buzon === true || d.buzon === false || d.buzon === 'ver' ? d.buzon : undefined }), headers: { 'content-type': 'application/json' },
+        buzon: d.buzon === true || d.buzon === false || d.buzon === 'ver' ? d.buzon : undefined,
+        // ⏰ `anotado`: el de 15 minutos antes (bot/anotado.js), con los mismos tres valores
+        anotado: d.anotado === true || d.anotado === false || d.anotado === 'ver' ? d.anotado : undefined }), headers: { 'content-type': 'application/json' },
     });
   }
   // 🔥 TU RACHA Y TU NIVEL, con tu sesión. Pedirla ya cuenta el día: pasa por `quienPide()`, que lo anota
@@ -9887,7 +9904,9 @@ export async function rutaAvisos(req, env, ruta) {
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
     const corto = (x, n) => x === undefined || (typeof x === 'string' && x.length <= n);
     if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))
-        || !['registro', 'alguien', 'ident', 'fijar', 'estilo'].includes(d.que)
+        || !['registro', 'alguien', 'ident', 'fijar', 'estilo', ...MODS_ACCION].includes(d.que)
+        || (d.k !== undefined && MODS_ACCION.includes(d.que) && !claveValida(String(d.k)))
+        || (d.com !== undefined && !Number.isInteger(d.com)) || (d.dias !== undefined && !Number.isInteger(d.dias))
         || (d.que === 'alguien' && !/^[a-z0-9._-]{1,60}$/.test(String(d.k || '')))
         || !/^[a-z]{2,10}$/.test(String(d.accion || 'ver')) || !corto(d.a, 80) || !corto(d.b, 80) || !corto(d.pub, 20) || !corto(d.es, 20)
         || (d.id !== undefined && !Number.isInteger(Number(d.id)))
@@ -9910,6 +9929,14 @@ export async function rutaAvisos(req, env, ruta) {
       if (!rol) return json({ error: 'no' }, 403);
       return elObjeto(env).fetch('https://avisos/mods-fijar', { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ quien: q.id, rol, accion: d.accion || 'ver', pub: d.pub }) });
+    }
+    // 🔇📷💬⏸ SILENCIAR, QUITAR UNA FOTO O UNA FRASE, Y PAUSAR EL AVISO DE UN EVENTO (22/12/2026): los mismos que fijan una
+    // publicación. Ver bot/mods_accion.js
+    if (MODS_ACCION.includes(d.que)) {
+      const rol = dueno ? 'dlx' : (await puede(q.id, 'reportes')) ? 'liga' : '';
+      if (!rol) return json({ error: 'no' }, 403);
+      return elObjeto(env).fetch('https://avisos/mods-accion', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ quien: q.id, rol, que: d.que, accion: d.accion || 'ver', k: d.k, com: d.com, dias: d.dias, ids: d.ids }) });
     }
     if (d.que === 'alguien') {
       if (!dueno) return json({ error: 'no' }, 403);
@@ -11069,6 +11096,9 @@ export class Avisos {
       PRG.regalosTablas(this.sql);
       // 📬 EL BUZÓN EN HILOS PRIVADOS DE DRA (28/11/2026): qué hilo se abrió, qué salió y quién no quiere. Ver bot/buzon.js
       BZ.buzonTablas(this.sql);
+      // ⏰ A QUIÉN SE LE AVISÓ 15 MINUTOS ANTES Y 🛠️ LO QUE HIZO MODS (22/12/2026). Ver bot/anotado.js y bot/mods_accion.js
+      AN.tablas(this.sql);
+      MA.tablas(this.sql);
       // 🎧 «AHORA MISMO» (28/11/2026): una fila por socio con llamadas públicas, sin nada de nadie. Ver bot/ahora.js
       AH.ahoraTablas(this.sql);
       // 🎙️💎 LOS EVENTOS GRABADOS (28/11/2026): qué batallas, quién rapeó en cada una y dónde está cada archivo. bot/grabados.js
@@ -12892,6 +12922,11 @@ export class Avisos {
       // 👤 la tanda 2 del perfil (27/10/2026): tu frase y tus emblemas a la vista, lo público de un perfil, y quitar una frase
       if (ruta === '/perfil-mio') { const v = this.perfilMio(d); return json(v, v.error ? (v.estado || 400) : 200); }
       if (ruta === '/perfil-extra') { const v = this.perfilExtra(String((d && d.k) || '')); return json(v, v.error ? 400 : 200, 60); }
+      // 🛠️ Mods: el silencio, la foto, la frase y el aviso de un evento (bot/mods_accion.js)
+      if (ruta === '/mods-accion') {
+        const v = await MA.hacer(this, d, { DUENO, despertar: (t) => this.despertar(t) });
+        return json(v, v.error ? 400 : 200);
+      }
       if (ruta === '/dueno-frase') { const v = this.duenoFrase(d); return json(v, v.error ? 400 : 200); }
       if (ruta === '/tags-mios') return json(this.tagsMios(String(d.quien || '')));
       // 🏆 tus Pases premium de campeón de liga, y usar uno (15/11/2026)
@@ -13366,6 +13401,10 @@ export class Avisos {
       try { await this.anotados(ahora); } catch (e) {
         this.guardar('anotados', { ...(this.leer('anotados') || {}), error: String(e).slice(0, 160) });
       }
+      // ⏰ y el aviso a cada anotado, 15 minutos antes (apagado: `aviso_anotado`). Nunca frena al vigía: ver bot/anotado.js
+      try { await AN.vuelta(this, this.anotadosPor, AN_H, ahora); } catch (e) {
+        this.guardar('anotado_error', { t: ahora, error: String(e).slice(0, 160) });
+      }
       // 🔥 y el evento flojo, una hora antes. Nunca frena al vigía: ver `eventoFlojo()`
       try { this.eventoFlojo(ahora); } catch (e) {
         this.guardar('flojo_error', { t: ahora, error: String(e).slice(0, 160) });
@@ -13381,6 +13420,8 @@ export class Avisos {
       this.sql.exec('DELETE FROM llaves_raras WHERE t < ?', ahora - 3 * 24 * HORA);
       this.sql.exec('DELETE FROM claves WHERE t < ?', ahora - 2 * 24 * HORA);
       this.sql.exec('DELETE FROM repetidos WHERE t < ?', ahora - 2 * 24 * HORA);
+      AN.limpiar(this, ahora);
+      MA.limpiar(this, ahora);
       this.sql.exec('DELETE FROM posts WHERE creado < ?', ahora - 7 * 24 * HORA);
       // 🎟️ las llaves en vivo que miró cada uno: a esa altura la Tarea ya quedó anotada (`pase_hecho`)
       this.sql.exec('DELETE FROM pase_vivo WHERE t < ?', ahora - 14 * 24 * HORA);
@@ -15555,6 +15596,7 @@ export class Avisos {
     // borró a las 6:26 y salió otro igual). Las inscripciones eran del primero, y al primero se lo da por cancelado: la
     // página mostraba el nuevo sin un solo anotado. El cancelado no es un evento, y su hora de publicación pasa al que lo
     // reemplaza —mismo servidor, mismo nombre, hasta 12 horas después—, así lo que se anotó antes vale para el nuevo
+    this.anotadosPor = null;     // ⏰ lo de esta vuelta, para el aviso de 15 minutos antes (bot/anotado.js)
     const tit = (t) => String(t || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
     const cxs = this.sql.exec('SELECT id, sv, cuerpo FROM cancelados WHERE t > ?', ahora - 2 * 24 * HORA).toArray().map((r) => {
       let c = {};
@@ -15581,6 +15623,7 @@ export class Avisos {
     const insc = [...svs].flatMap((sv) => this.sql.exec('SELECT autor_id, sv, pub, texto FROM inscritos WHERE sv = ? AND pub > ? ORDER BY pub',
       sv, desdeInsc).toArray()).sort((a, b) => a.pub - b.pub);
     const por = anotadosDe(evs, insc);
+    this.anotadosPor = { evs, por };
     // 🪑 los suplentes y su aviso (`suplentes()`). Nunca frena lo demás
     try { this.suplentes(evs, por, ahora); } catch (e) { /* sigue */ }
     // ⚠️ LA CARA DE LA CUENTA, SÓLO A QUIEN SE ANOTÓ UNA VEZ: quien anota a otros en varios mensajes no le presta la
@@ -15709,6 +15752,8 @@ export class Avisos {
           else if (estado === 404) { try { m = { code: (await r.json()).code }; } catch (e) { m = null; } }
         } catch (e) { estado = 0; }
         por = cancelado(estado, m, c, f.creado);
+        // ⏰ y si le editaron la hora, para el aviso a los anotados (sólo con ese aviso prendido): sin un pedido de más
+        if (!por && estado === 200 && m) { try { AN.mirarAnuncio(this, f.id, c.ini, m, horaDeAnuncio); } catch (e) { /* sigue */ } }
       }
       if (!por) continue;
       // 🔴 BORRADO Y VUELTO A PUBLICAR NO ES CANCELADO (LA REDENCION, FFA, 03/10/2026, 6:26 PM: le llegó «cancelado» a
@@ -17671,6 +17716,9 @@ export class Avisos {
     this.sql.exec('DELETE FROM cuenta_nombre WHERE quien = ?', String(d.quien));
     // 🔔 y su bandeja
     this.sql.exec('DELETE FROM bandeja WHERE quien = ?', String(d.quien));
+    // ⏰ de qué eventos se le avisó, y 🛠️ lo que Mods le quitó
+    AN.olvidar(this, d.quien);
+    MA.olvidar(this, d.quien);
     // 🖼️ y su fondo, con las imágenes (13/10/2026)
     for (const f of this.sql.exec('SELECT url, pend FROM fondos WHERE quien = ?', String(d.quien)).toArray()) {
       for (const u of [f.url, f.pend]) {
@@ -19088,6 +19136,8 @@ export class Avisos {
     if (!/^[0-9]{5,25}$/.test(quien)) return json({ error: 'faltan datos' }, 400);
     if (typeof d.ocultar === 'boolean') {
       const antes = !!this.sql.exec('SELECT 1 FROM foto_oculta WHERE quien = ?', quien).toArray()[0];
+      // 🛠️ la que quitó Mods no vuelve desde acá: la devuelve quien la quitó
+      if (!d.ocultar && antes && MA.fotoDeMods(this, quien)) return json({ error: 'foto_mods' }, 403);
       if (d.ocultar !== antes) {
         // 🔴 CON TOPE (revisión del 03/10/2026): cada cambio escribía la lista en KV, y quien prendía y apagaba mil
         // veces se gastaba las mil escrituras del día de TODA la cuenta —el ciclo, el payload— como el 24/09
@@ -19108,7 +19158,8 @@ export class Avisos {
       await FV.permitir(this, quien, d.video, FV_H);
     }
     const oculta = !!this.sql.exec('SELECT 1 FROM foto_oculta WHERE quien = ?', quien).toArray()[0];
-    return json({ ok: true, oculta, video: FV.mia(this, quien) });
+    // `mods`: la quitó el equipo; no vuelve desde «Tu cuenta»
+    return json({ ok: true, oculta, mods: MA.fotoDeMods(this, quien), video: FV.mia(this, quien) });
   }
 
   /** La lista para el ciclo, en KV. ⚠️ Como mucho cada 15 minutos (`ya` falso): si se escribió hace menos, queda
@@ -19762,6 +19813,8 @@ export class Avisos {
       ...PG.TABLAS_QUIEN,
       // ⚖️ y sus votos y comentarios a El Jurado
       ...JUR.TABLAS_QUIEN,
+      // ⏰ de qué eventos se le avisó y si apagó ese aviso; 🛠️ y un silencio o una foto quitada, que siguen a la persona
+      ...AN.TABLAS_QUIEN, ...MA.TABLAS_QUIEN,
       // 🎁 y su prueba del Pase Premium: una por cuenta, también después de mudarse
       ...PRG.TABLAS_QUIEN];
     const movidas = {}, fallas = [];
@@ -19917,6 +19970,9 @@ export class Avisos {
     // por el camino normal cuando trae `t`)
     const igual = this.sql.exec('SELECT id, k, n, tx, resp, t FROM comentario WHERE pub = ? AND quien = ? AND tx = ? AND borrado = 0 LIMIT 1',
       p.id, quien, l.tx).toArray()[0];
+    // 🔇 en silencio (Mods, 22/12/2026): no comenta hasta esa hora
+    const callado = MA.silenciado(this, quien, ahora);
+    if (callado) return json({ error: 'silenciado', hasta: callado }, 403);
     if (igual) return json({ ok: true, ya: true, c: igual.id, k: igual.k, n: igual.n, tx: igual.tx, resp: igual.resp, t: igual.t });
     if (!this.cuentaCambio(quien, 'comentario', COMENT_DIA)) return json({ error: 'espera' }, 429);
     let n = '';
@@ -22676,6 +22732,8 @@ export class Avisos {
     if (!/^[0-9]{5,25}$/.test(quien)) return json({ error: 'faltan datos' }, 400);
     // 📬 el interruptor de los hilos de DRA (Ajustes → Avisos): sólo eso, sin la bandeja. Ver `pagina()` de bot/buzon.js
     if (d.buzon !== undefined) return json(BZ.pagina(this, quien, d.buzon === 'ver' ? null : d.buzon));
+    // ⏰ y el de «15 minutos antes, si me anoté», igual
+    if (d.anotado !== undefined) return json(AN.pagina(this, quien, d.anotado === 'ver' ? null : d.anotado));
     const items = this.sql.exec('SELECT clave, t, tipo, titulo, cuerpo, url, cara, visto FROM bandeja WHERE quien = ? ' +
       'ORDER BY t DESC LIMIT 40', quien).toArray();
     const nuevas = items.filter((x) => !x.visto).length;
@@ -25230,6 +25288,9 @@ export class Avisos {
       const f = fraseValida(d.frase);
       if (f === null) return { error: 'frase', max: FRASE_MAX };
       if (f !== frase) {
+        // 🔇 en silencio puede quitarla, no poner otra
+        const callado = f ? MA.silenciado(this, quien) : 0;
+        if (callado) return { error: 'silenciado', hasta: callado, estado: 403 };
         if (!this.cuentaCambio(quien, 'frase', 10)) return { error: 'tope', estado: 429 };
         frase = f;
         cambio = true;

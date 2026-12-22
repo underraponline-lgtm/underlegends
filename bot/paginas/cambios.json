@@ -11,6 +11,16 @@
   ],
   "cambios": [
     {
+     "version": "9.37",
+     "dia": "2026-12-22",
+     "cuando": "2026-12-22T07:50:00-05:00",
+     "titulo": "Moderar es más fácil para el equipo",
+     "items": [
+      "El equipo de la Liga puede **silenciar a alguien** en los comentarios por 1, 7 o 30 días. Sigue compitiendo y votando como siempre.",
+      "También puede **quitar una foto o una frase** que no va en un perfil. No se borra: si fue un error, se devuelve."
+     ]
+    },
+    {
      "version": "9.36",
      "dia": "2026-12-22",
      "cuando": "2026-12-22T07:00:00-05:00",

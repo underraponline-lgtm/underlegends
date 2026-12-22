@@ -280,6 +280,10 @@ jobs:
           node bot/app_tesoro_prueba.mjs
           # ✋ «A mano» del Dashboard (01/12/2026): sólo el owner, lo que vale, los Puntos al toque y una vez, la cola del ciclo
           node bot/a_mano_prueba.mjs
+          # ⏰ 15 minutos antes, a quien se anotó (22/12/2026): a quién, una sola vez, la hora que cambia, y apagado de fábrica
+          node bot/anotado_prueba.mjs
+          # 🔇📷💬⏸ Mods: silenciar, quitar una foto o una frase y pausar el aviso de un evento, con su deshacer
+          node bot/mods_accion_prueba.mjs
           # 📡 el directo de los eventos (01/12/2026): Tier 1, día por medio, varias plataformas, apagado sin DIRECTO=1
           node bot/directo_prueba.mjs
           # la prueba del grabador hace un directo de 10 s de verdad, y el runner no trae ffmpeg (el 01/12 dio ENOENT)

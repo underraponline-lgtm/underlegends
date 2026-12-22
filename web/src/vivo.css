@@ -7643,6 +7643,19 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .ed-fija{margin-right:8px;color:var(--magenta-tx,#E41373)}
 @media (max-width: 899.98px){.md-qe-in input,.md-est select{min-height:44px;font-size:16px}}
 @media (max-width: 899.98px){.app .om-b{min-height:44px}}
+/* 🔇📷💬⏸ moderar a una persona y el aviso de un evento (mods_persona.jsx y mods_aviso.jsx, 22/12/2026) */
+.md-mo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.md-mo-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:12px 0;border-top:1px solid var(--linea)}
+.md-mo-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 180px}
+.md-mo-f:has(.md-mo-p) .md-mo-t{flex-basis:100%}
+.md-mo-t b{font:800 15px/1.2 Archivo,sans-serif;color:var(--tinta)}
+.md-mo-t small{font:500 13.5px/1.4 Archivo,sans-serif;color:var(--gris,var(--tinta));overflow-wrap:anywhere}
+.md-mo-t small.ojo{color:var(--magenta-tx,#E41373)}
+.md-mo-p{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1 1 100%;max-width:62ch;margin:4px 0 2px;padding:12px;border:1.4px solid var(--magenta-tx,#E41373);border-radius:4px}
+.md-mo-p p{margin:0;font:500 14px/1.45 Archivo,sans-serif;color:var(--tinta)}
+.md-mo-p .om{margin:0}
+.cmh-acc .md-sil{color:var(--magenta-tx,#E41373)}
+.cmh-acc:has(.md-mo-p){flex-wrap:wrap}
 
 /* 🛠️ LAS HERRAMIENTAS DE MODS EN CADA PÁGINA (21/11/2026, mods_herramientas.jsx). Dlx: «un botón sobresaliente en el menú
    también en la PC… dependiendo de la página», y la M en el celular. El panel es el mismo en los dos (`.modt-panel`), con

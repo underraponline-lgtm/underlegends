@@ -17,6 +17,7 @@ import CSS_PAGINA from './css/eventos.css?inline';
 import { usarCss } from './css.js';
 import { useAplausos } from './aplausos.js';
 import { EstiloMods } from './mods_estilo.jsx';
+import { AvisoMods } from './mods_aviso.jsx';
 import { NombreT } from './puesto.js';
 // 🎯 «Busco batalla» (29/11/2026): la misma cola que el panel de buscar-batalla en DRA (bot/busco.js). Apagado hasta los 3.000
 import { BuscoBatalla } from './busco.jsx';
@@ -679,6 +680,8 @@ function Elegido({ liga, it, sig, pub, Ap, grab }) {
       {est === 'prox' || (est === 'vivo' && !it.L) ? <Anotados liga={liga} e={e} /> : null}
       {/* 🎭 marcarlo de estilo, con los lápices de Mods (20/11/2026): Dlx, o el staff de su servidor si es Tier 1 o 2 */}
       <EstiloMods e={e} />
+      {/* ⏸ y pausar sólo su aviso, mientras no empezó (22/12/2026) */}
+      {est === 'prox' ? <AvisoMods e={e} /> : null}
       <div className="evs-acc">
         {/* 🎙️▶ terminado y grabado: se ve desde acá, sin entrar a la llave (del resumen de la visita, sin otro pedido) */}
         {est === 'hecho' ? <BotonVerEvento ll={e.ll} grab={grab} /> : null}

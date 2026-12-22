@@ -35,6 +35,7 @@ import { CrewsParaVos, InvitarACrew, RolCrew } from './crewpanel.jsx';
 import { Banda, Rivalidades, SuCamino, SuForma, SuMejorNoche, SuMuro, SusHistorias, SusRecords, usePerfilDatos } from './perfil_bandas.jsx';
 import { EloNum, PerfilV10, PlacasVitrina } from './perfil_v10.jsx';
 import { QuienEsMods } from './mods_perfil.jsx';
+import { ModerarMods } from './mods_persona.jsx';
 import { TeEspera } from './te_espera.jsx';
 import CSS_PAGINA from './css/perfil.css?inline';
 import { usarCss } from './css.js';
@@ -1804,6 +1805,8 @@ export function Perfil({ liga, dc, k: k0, tab }) {
           los logros (con el inventario, en el tuyo). `key={k}`: al pasar a otro perfil, nada se queda con el filtro del anterior */}
       {/* 🪪 quién es quién, con los lápices de Mods (20/11/2026, sólo Dlx): juntar este nombre con otro o separarlos */}
       <QuienEsMods liga={liga} k={k} nombre={f.n} />
+      {/* 🔇📷💬 silenciar, quitar la foto o la frase (22/12/2026): Dlx y los Admin y Moderadores */}
+      {esYo ? null : <ModerarMods k={k} nombre={f.n} />}
       {P === false ? <PerfilesFallaron /> : !P ? <div className="cargando">Cargando…</div> : (
         <PerfilV10 key={k} liga={liga} k={k} f={f} p={p} P={P} esYo={esYo} tab0={t}
           piezas={{

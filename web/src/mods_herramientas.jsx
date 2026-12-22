@@ -85,11 +85,16 @@ export function herramientasDe(partes, Q, deLiga) {
   }
   if (p === 'eventos') {
     if (owner) xs.push({ t: 'Marcar un evento de estilo', d: 'Abre un evento: sale «De estilo» arriba de sus datos', lapiz: '' });
+    if (corrige) xs.push({ t: 'Pausar el aviso de un evento', d: 'Abre un evento que viene: «Su aviso» frena sólo el de ése', lapiz: '.md-av' });
     if (corrige) xs.push({ t: 'Corregir una llave', d: 'Abre la llave de un evento disputado: un lápiz en cada batalla', lapiz: '' });
   }
   if (p === 'publicaciones' && corrige) {
     xs.push({ t: 'Ocultar o fijar una publicación', d: 'En cada publicación: ocultarla del muro o ponerla de titular por 3 días', lapiz: '.om' });
+    xs.push({ t: 'Silenciar desde un comentario', d: 'En cada comentario de verdad: 1, 7 o 30 días sin comentar', lapiz: '.md-sil' });
     if (owner) xs.push({ t: 'Borrar un comentario', d: 'Desde el comentario mismo, siempre: no hace falta prender nada' });
+  }
+  if (p === 'r' && corrige) {
+    xs.push({ t: 'Moderar', d: 'Silenciar a esta persona, o quitarle la foto o la frase', lapiz: '.md-mo-abre' });
   }
   if (p === 'r' && owner) {
     xs.push({ t: 'Quién es quién', d: 'Juntar a dos nombres que son la misma persona, o separarlos', lapiz: '.md-qe' });
@@ -289,7 +294,7 @@ export function BotonModsCab({ dc, k }) {
  * siguiente (lo marca un momento) y los apaga ahí mismo. Sin ninguno en la página, dice dónde sí hay.
  * Lo que cuenta: lo mismo que el panel busca con `lapiz` en `herramientasDe()`.
  */
-const LAPICES = '.lk-lapiz, .om-b.lapiz, .lp3-mods, .md-qe, .om';
+const LAPICES = '.lk-lapiz, .om-b.lapiz, .lp3-mods, .md-qe, .md-sil, .om';
 function raizApp() {
   const app = document.querySelector('#inicio-nuevo');
   return app && app.shadowRoot ? app.shadowRoot : document;

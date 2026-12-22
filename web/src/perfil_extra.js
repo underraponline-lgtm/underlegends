@@ -52,6 +52,7 @@ export function guardarPerfilMio(cuerpo) {
 export const FRASE_MAX = 80;
 export const errorPerfilTx = (e) => (e === 'sin_verificar' ? 'Para esto tienes que estar verificado.'
   : e === 'frase' ? 'Esa frase no vale: hasta 80 caracteres, sin links ni @.'
+    : e === 'silenciado' ? 'El equipo de la Liga te silenció: por ahora no puedes cambiar tu frase.'
     : e === 'tope' ? 'Ya la cambiaste varias veces hoy: prueba mañana.'
       : e === 'sin_sesion' || e === 'discord' ? 'Entra con Discord para cambiarlo.'
         : e === 'red' ? 'Sin conexión: prueba de nuevo.' : 'No pude guardarlo. Prueba de nuevo en un rato.');

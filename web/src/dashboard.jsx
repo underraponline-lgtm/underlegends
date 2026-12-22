@@ -698,7 +698,7 @@ function useCambios(activo) {
   return c;
 }
 const lunesDe = (dia) => { const d = new Date(String(dia).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
-const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
+const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', aviso_anotado: '15 minutos antes', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
 // ⚠️ LAS VERSIONES VAN CONTADAS, NO UNA POR UNA: hay semanas con 30 a 100, y una lista así no se lee. Los títulos
 // quedan al pasar el mouse; los ajustes a mano, que son pocos, van con su nombre
 function marcasPorSemana(cambios, hist) {
@@ -2760,7 +2760,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
 
 // ── 🕓 LOS ÚLTIMOS CAMBIOS, CON «DESHACER» (13/10/2026): lo anota el objeto en cada ajuste (`ajuste()` en avisos.js), con
 // lo que había antes. «Deshacer» sólo en el último cambio de cada ajuste: deshacer uno más viejo pisaría los de después
-const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
+const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
   en_vivo: 'El bot en vivo', en_vivo_nivel: 'Cuánto habla el bot en vivo', ritmo: 'El ritmo del bot en vivo', silencio: 'El horario de silencio',
   jurado: 'ULAYA opina en vivo',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
@@ -6155,6 +6155,11 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis }) {
           accion={p ? <button type="button" className="btn verde chico" disabled={ocup} onClick={() => hacer('campana_pausada', false, 'La campana vuelve a sonar.')}>Reanudar</button>
             : <DosToques className="btn borde2 chico" disabled={ocup} confirmar={sis && sis.suscripciones ? 'Toca de nuevo: ' + num(sis.suscripciones) + ' dispositivos dejan de recibir avisos' : 'Toca de nuevo para pausar'}
               onClick={() => hacer('campana_pausada', true, 'La campana quedó en pausa.')}>Pausar</DosToques>} />
+        {/* ⏰ a quien se anotó, 15 minutos antes (22/12/2026, bot/anotado.js). Apagado hasta que Dlx lo prenda */}
+        <Fila {...f('aj-anotado')} t="15 minutos antes, a quien se anotó" que="Sólo a la gente anotada en ese evento, y sólo si se sabe quién es: su campana, su celular y su hilo de Discord."
+          val={aj.aviso_anotado === true ? '● Prendido' : 'Apagado'} tono={aj.aviso_anotado === true ? 'ok' : ''}
+          accion={aj.aviso_anotado === true ? <button type="button" className="btn borde2 chico" disabled={ocup} onClick={() => hacer('aviso_anotado', false, 'El aviso de 15 minutos antes quedó apagado.')}>Apagar</button>
+            : <DosToques className="btn verde chico" disabled={ocup} confirmar="Toca de nuevo: empieza a avisarle a la gente" onClick={() => hacer('aviso_anotado', true, 'Prendido: sale desde el próximo evento con hora.')}>Prender</DosToques>} />
         <Fila {...f('aj-aviso')} t="Aviso en la página" que="Un mensaje arriba de todas las páginas, hasta la hora que elijas."
           val={vig ? '«' + corte(vig.texto, 34) + '» · hasta ' + liga.dia(vig.hasta) : 'Ninguno'} tono={vig ? 'ojo' : ''}>
           <AjAviso liga={liga} aj={aj} hacer={hacer} ocup={ocup} /></Fila>
@@ -6369,6 +6374,7 @@ const VAL_SV = {
 function enPalabras(cual, v, liga) {
   if (v === null || v === undefined) return 'lo de siempre';
   if (cual === 'campana_pausada') return v ? 'en pausa' : 'suena';
+  if (cual === 'aviso_anotado') return v ? 'prendido' : 'apagado';
   if (cual === 'avisos_nivel') return ((NIVELES_AVISO[v] || [v])[0] || '').toLowerCase();
   if (cual === 'silencio') return 'de ' + v.desde + ' a ' + v.hasta;
   if (cual === 'aviso_web') return '«' + corte(v.texto, 40) + '»';

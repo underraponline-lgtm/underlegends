@@ -61,7 +61,8 @@ function armar(d) {
       .filter(Boolean).join(' · ');
     return {
       titulo: (d.tipo === 'antes' ? '⏰ ' : '🏆 ') + (d.t || 'Nuevo evento'),
-      cuerpo: linea.filter(Boolean).join(' · ') + (extra ? '\n' + extra : ''),
+      // ⏰ `mio` (22/12/2026, bot/anotado.js): a quien se anotó a ese evento, 15 minutos antes
+      cuerpo: linea.filter(Boolean).join(' · ') + (d.mio ? '\nEstás en la lista' + (extra ? ' · ' + extra : '') : extra ? '\n' + extra : ''),
       url: d.url || '/', tag: 'ev' + (d.id || ''),
     };
   }
@@ -81,9 +82,9 @@ function armar(d) {
   if (d.tipo === 'estado') {
     const pausa = d.est === 'pausado';
     return {
-      titulo: (pausa ? '⏸ En pausa: ' : '⏰ Se atrasó: ') + (d.t || 'el evento'),
+      titulo: (pausa ? '⏸ En pausa: ' : d.mio ? '⏰ Cambió la hora: ' : '⏰ Se atrasó: ') + (d.t || 'el evento'),
       cuerpo: [d.svn || d.sv, d.nueva ? (pausa ? 'sigue ' + dia(d.nueva) + ' a las ' : 'ahora a las ') + hora(d.nueva) : ''].filter(Boolean).join(' · ') +
-        (pausa ? '\nEl organizador avisó que sigue otro día.' : d.nueva ? '' : '\nEl organizador avisó que empieza más tarde.'),
+        (pausa ? '\nEl organizador avisó que sigue otro día.' : d.nueva ? '' : d.mio ? '\nTodavía sin hora nueva: mira el anuncio.' : '\nEl organizador avisó que empieza más tarde.'),
       url: d.url || '/', tag: 'ev' + (d.id || ''),
     };
   }

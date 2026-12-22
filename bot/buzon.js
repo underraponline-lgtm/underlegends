@@ -87,7 +87,9 @@ export const ITEMS_MAX = BV.ITEMS_MAX;           // avisos por mensaje (el resto
 export const HORAS = [12, 22];                   // de 12 PM a 10 PM, hora del este
 export const DROPS_RECORDAR = true;              // 🐉 los drops sin abrir, una vez por semana, a la bandeja
 export const NO_PASA = ['aplauso', 'comentario', 'seguidor', 'seguido', 'organiza', 'servidor', 'flojo', 'socio', 'consejo',
-  'liga', 'nuevo'];
+  'liga', 'nuevo',
+  // ⏰ el de 15 minutos antes (bot/anotado.js) entra al hilo por su cuenta, a la hora justa: acá sería un hilo tarde
+  'anotado'];
 //: qué avisos de la campana van a Discord y con qué botón. Lo que no está acá, sólo en la página (los aplausos, quién
 //: te sigue, los anuncios de los servidores que sigues: no son «para ti», son ruido en un hilo)
 export const TIPOS = {
