@@ -15372,6 +15372,39 @@
    "b": "MayanMC",
    "ganador": "Mato",
    "votos": "1–0"
+  },
+  "1584812790676332586": {
+   "id": "1584812790676332586",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797919213695,
+   "a": "COYO+MC LEANDRO",
+   "b": "SNOW+PROSU",
+   "ganador": "COYO+MC LEANDRO",
+   "votos": "1–0"
+  },
+  "1584817027678347385": {
+   "id": "1584817027678347385",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797920223875,
+   "a": "MC LEANDRO",
+   "b": "PARK JI SUNG",
+   "ganador": "PARK JI SUNG",
+   "votos": "1–0"
+  },
+  "1584817478566150195": {
+   "id": "1584817478566150195",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797920331375,
+   "a": "AZILLMOYTA",
+   "b": "COYO",
+   "ganador": "AZILLMOYTA",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17063,8 +17096,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1797916930971,
-   "ed": 1797918431943,
-   "texto": "`[ CUARTOS ]`\n⌞MONET+LAST⌝ 🆚 ⌞COYO+MCLEANDRO⌝ 🆚 ⌞VOLG+YISUS⌝\n⌞PROSU+ALEFH⌝ 🆚 ⌞VOLG+PAUP⌝ 🆚 ⌞AZZILMOYTA+MCO⌝\n⌞AKUS+NUEVE7⌝ 🆚 ⌞DARNBLES+DAKM⌝ 🆚 ⌞SNOW+PROSU⌝ 🆚 ⌞THAIMC+ROMEO⌝",
+   "ed": 1797920314047,
+   "texto": "`[ CUARTOS ]`\n⌞MONET+LAST⌝ 🆚 ⌞COYO+MCLEANDRO⌝ 🆚 ⌞VOLG+YISUS⌝\n⌞PROSU+ALEFH⌝ 🆚 ⌞VOLG+PAUP⌝ 🆚 ⌞AZZILMOYTA+MCO⌝\n⌞AKUS+NUEVE7⌝ 🆚 ⌞DARNBLES+DAKM⌝ 🆚 ⌞SNOW+PROSU⌝ 🆚 ⌞THAIMC+ROMEO⌝\n`[ SEMIFINALES ]`\n⌞COYO+MC LEANDRO⌝ 🆚 ⌞SNOW+PROSU⌝\n`[ FINAL ]`\n⌞MC LEANDRO+COYO⌝ 🆚 ⌞PARK JI SUNG+AZILLMOYTA⌝\n⌞MC LEANDRO⌝ 🆚 ⌞PARK JI SUNG⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17097,6 +17130,36 @@
       "THAIMC+ROMEO"
      ],
      "SNOW+PROSU",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "COYO+MC LEANDRO",
+      "SNOW+PROSU"
+     ],
+     "COYO+MC LEANDRO",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "MC LEANDRO+COYO",
+      "PARK JI SUNG+AZILLMOYTA"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "MC LEANDRO",
+      "PARK JI SUNG"
+     ],
+     "PARK JI SUNG",
      "veredicto",
      []
     ]
