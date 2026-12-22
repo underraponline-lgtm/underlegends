@@ -5528,6 +5528,13 @@ export function tocaCiclo(fecha) {
   return MADRUGADA.horas.includes(h) && m >= 30;
 }
 
+/** 🌙 ¿Toca intentar subir el grabador? A las 5, 6, 7 y 8 AM ET, en el latido de después de la media (herramientas/grabador_noche.py
+ *  decide si está todo quieto). Pura. */
+export function tocaGrabador(fecha) {
+  const { h, m } = horaEsteDe(fecha);
+  return h >= 5 && h <= 8 && m >= 30;
+}
+
 export function horaEste(iso) {
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return '';
@@ -5760,6 +5767,16 @@ export default {
           headers: { 'User-Agent': 'liga-global-bot', 'Accept': 'application/vnd.github+json',
             'Authorization': `Bearer ${env.GH_TOKEN}`, 'Content-Type': 'application/json' } });
       } catch (e) { /* el próximo latido lo vuelve a pedir */ }
+    }
+    // 🎙️ EL GRABADOR DE MADRUGADA, IGUAL QUE LOS SHORTS (22/12/2026): su cron de GitHub se atrasó 5 horas dos días —con un evento
+    // en vivo no sube— y el tercero ni salió, así que lo guardado desde el 19/12 seguía esperando. Nunca frena lo de abajo.
+    if (env.GH_TOKEN && env.GH_REPO && tocaGrabador(new Date(evento.scheduledTime || Date.now()))) {
+      try {
+        await fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/grabador_noche.yml/dispatches`, {
+          method: 'POST', body: JSON.stringify({ ref: 'main' }),
+          headers: { 'User-Agent': 'liga-global-bot', 'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${env.GH_TOKEN}`, 'Content-Type': 'application/json' } });
+      } catch (e) { /* en una hora lo vuelve a pedir */ }
     }
     // 🌙 DE MADRUGADA, DOS CORRIDAS Y NO DIECISÉIS. Ver `tocaCiclo()`. Se va
     // antes de las marcas de KV: una madrugada quieta no gasta escrituras.

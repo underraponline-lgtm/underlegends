@@ -1671,8 +1671,8 @@ console.log('\nEL DISPARADOR DEL CICLO: LAS MARCAS VAN AL OBJETO, NO A KV\n');
     },
   };
   // 🎬 el latido también dispara shorts.yml (26/11/2026), a toda hora: ése se cuenta aparte
-  let disparos = 0, shorts = 0;
-  globalThis.fetch = async (u) => { if (/shorts\.yml/.test(String(u))) shorts++; else disparos++; return new Response(null, { status: 204 }); };
+  let disparos = 0, shorts = 0, grab = 0;
+  globalThis.fetch = async (u) => { if (/shorts\.yml/.test(String(u))) shorts++; else if (/grabador_noche\.yml/.test(String(u))) grab++; else disparos++; return new Response(null, { status: 204 }); };
   // 2:22 PM ET: fuera de la madrugada, así que toca ciclo
   await worker.scheduled({ cron: '22,52 * * * *', scheduledTime: Date.parse('2026-09-25T18:22:00Z') },
     envD, ctx);
@@ -1692,6 +1692,11 @@ console.log('\nEL DISPARADOR DEL CICLO: LAS MARCAS VAN AL OBJETO, NO A KV\n');
     envD, ctx);
   ok('de madrugada no dispara ni gasta', disparos === 0 && !marcas.length && !kvPuestas.length, disparos + ' ' + marcas + ' ' + kvPuestas);
   ok('pero los shorts sí (no tocan el ciclo)', shorts === 1, shorts);
+  ok('y el grabador no: ni de tarde ni en el latido de antes de la media', grab === 0, grab);
+  for (const h of ['08', '09', '10', '11', '12', '13', '14']) {   // 4:52 a 10:52 AM ET (25/09, hora de verano)
+    await worker.scheduled({ cron: '22,52 * * * *', scheduledTime: Date.parse('2026-09-25T' + h + ':52:00Z') }, envD, ctx);
+  }
+  ok('🎙️ el grabador se intenta a las 5, 6, 7 y 8 AM ET', grab === 4, grab);
   globalThis.fetch = antesFetch;
 }
 
