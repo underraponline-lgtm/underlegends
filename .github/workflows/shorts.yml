@@ -106,6 +106,8 @@ jobs:
         run: |
           [ -n "$INSTAGRAM_TOKEN" ] || { echo "instagram: sin permiso"; exit 0; }
           export UL_RAIZ="$GITHUB_WORKSPACE"
+          # 📌 los posts con hora de datos/ig_fijados.json (22/12/2026): cada uno una vez, a su hora
+          MOTOR_DIR="$GITHUB_WORKSPACE/m" python bot/ig_fijados.py --turno 2>/dev/null | grep -E '^fijados:' || true
           cd m && python instagram_calendario.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"
       # 🎵 Y A TIKTOK, POR BUFFER (Dlx, 20/12/2026; m/tiktok.py): 6 por día, a otras horas que YouTube, hasta ponerse al día. Sale
       # sólo si está prendido (`tiktok` en datos/ig_interruptores.json). Nunca hace fallar el trabajo
