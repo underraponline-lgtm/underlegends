@@ -124,7 +124,7 @@ const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, descr
   ok(!bs2.some((b) => b.label === 'Para los nuevos') && !textos(m2).includes('primera vez'), 'con 5 eventos: «Para los nuevos» no va');
   const m3 = P.listoMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: ['aprender', 'cypher'], links: LINKS, ev: 1 });
   ok(textos(m3).includes('<#' + LINKS.primeros + '>') && (textos(m3).match(/cypher de voz/g) || []).length === 1
-    && todos(m3).some((c) => c.label === 'Cypher boombap'), 'aprender o cypher: el cypher de boombap, una sola vez aunque digan los dos');
+    && todos(m3).some((c) => c.label === 'Boombap 24/7'), 'aprender o cypher: el cypher de boombap, una sola vez aunque digan los dos');
   const m4 = P.listoMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: ['comunidad'], links: LINKS, ev: 9 });
   ok(textos(m4).includes('<#' + LINKS.conversacion + '>') && textos(m4).includes('<#' + LINKS.crews + '>') && todos(m4).some((c) => c.label === 'Las crews'),
     'comunidad: #conversacion y las crews');
@@ -556,7 +556,7 @@ if (!DatabaseSync) {
     let nMsg = 0;
     const CANALES = [{ id: '1574673466144202873', name: '•「🙋」preséntate', type: 0 }, { id: '1575818748399714375', name: '•「🚪」recibidor', type: 0 },
       { id: '1506094409438199988', name: '•「✅」verificate-aqui', type: 0 }, { id: '1500690475089399858', name: '〢🔥〉eventos-hoy', type: 5 },
-      { id: '1516285712805265519', name: '✦🐣・evento-nuevos', type: 0 }, { id: '1575818733174136842', name: '【🌱】cypher boombap 24/7', type: 2 },
+      { id: '1516285712805265519', name: '✦🐣・evento-nuevos', type: 0 }, { id: '1575818733174136842', name: '【🌱】boombap 24/7', type: 2 },
       { id: '882088482284122212', name: '💬˚┊conversacion', type: 0 }, { id: '1576284627239182387', name: '🛡️˚┊crews', type: 15 }];
     globalThis.fetch = async (url, op = {}) => {
       const u = String(url), metodo = op.method || 'GET';

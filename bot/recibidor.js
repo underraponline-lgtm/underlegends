@@ -121,8 +121,8 @@ const BOTONES = {
   vincular: ['Verificarme', '🔗', V.URL_VINCULAR],
   llamada: ['Entrar a la llamada', '🔴'], competencias: ['Anotarme', '✍️'], llave: ['Ver la llave', '⚔️'],
   busco: ['Buscar batalla', '🎯', 'https://discord.com/channels/' + GUILD_DRA + '/1516367700648136814'],
-  cypher: ['Cypher boombap', '📻', 'https://discord.com/channels/' + GUILD_DRA + '/' + SALA],
-  primeros: ['Cypher boombap', '📻'], ligas_canal: ['El foro de ligas', '🏟️'], postulaciones: ['Postulaciones', '💼'],
+  cypher: ['Boombap 24/7', '📻', 'https://discord.com/channels/' + GUILD_DRA + '/' + SALA],
+  primeros: ['Boombap 24/7', '📻'], ligas_canal: ['El foro de ligas', '🏟️'], postulaciones: ['Postulaciones', '💼'],
   ligas_web: ['Las ligas', '🏆', PAGINA + '/freestyle-rap/ligas'], ascenso: ['El ascenso', '📈', PAGINA + '/freestyle-rap/ranking/ascensos'],
 };
 //: 🎀 el título de cada respuesta y su emoji de DRA (bot/deco.js; afuera de DRA, el unicode): el texto sigue siendo

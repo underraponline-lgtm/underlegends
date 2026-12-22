@@ -21,7 +21,7 @@ ok(SA.APODO(1, 'Valen') === '🎤 1 · Valen' && [...SA.APODO(12, 'x'.repeat(60)
 ok(SA.sinTurno('🎤 3 · Dash') === 'Dash' && SA.sinTurno('🎤3 · Dash') === 'Dash' && SA.sinTurno('Dash') === 'Dash', 'el apodo sin el turno');
 ok(SA.limpio('【🎧】cypher intermedio') === 'Cypher intermedio', 'el nombre del canal sin la decoración');
 const deLados = (m) => { const r = V.medir(m, { filasAdentro: true }); return r.problemas.join(', '); };
-const SALAS4 = [['【📻】cypher boombap 24/7', 'boombap'], ['【⏱️】cypher doble tempo 24/7', 'tempo'], ['【🧊】cypher drill 24/7', 'drill'], ['【🎛️】cypher mix 24/7', 'mix'], ['【🎤】cypher', 'mix']];
+const SALAS4 = [['【🔥】boombap 24/7', 'boombap'], ['【🎙️】doble tempo 24/7', 'tempo'], ['【🎧】drill 24/7', 'drill'], ['【🌱】mix 24/7', 'mix'], ['【🎤】cypher', 'mix']];
 for (const [n, k] of SALAS4) {
   const p = SA.panelMsg({ nombre: n, limite: 6 }), t = JSON.stringify(p);
   ok(!deLados(p) && SA.estiloDe(n)[1] === k && t.includes('/p_sala_' + k + '-') && ['mez', 'sal', 'ayu', 'lim', 'vot'].every((a) => t.includes('"cyp:' + a + '"'))
@@ -60,7 +60,7 @@ else {
   await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente }, T + 1000);
   ok(pedidos.length === 0, 'si nada cambió, no se toca nada (ni apodos ni panel)', JSON.stringify(pedidos.map((p) => p.slice(0, 2))));
   pedidos.length = 0;
-  const rp = await SA.ciclo(o, { c: CANAL, n: '【🧊】cypher drill 24/7', gente: [], panel: true }, T + 1500);
+  const rp = await SA.ciclo(o, { c: CANAL, n: '【🎧】drill 24/7', gente: [], panel: true }, T + 1500);
   ok(rp.panel === 200 && pedidos.length === 1 && pedidos[0][0] === 'PATCH' && pedidos[0][1].includes('/channels/' + CANAL + '/messages/') && JSON.stringify(pedidos[0][2]).includes('p_sala_drill'),
     'poner al día el panel: edita el que hay y no le toca el turno a nadie', JSON.stringify(pedidos.map((p) => p.slice(0, 2))));
   pedidos.length = 0;

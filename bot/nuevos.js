@@ -796,7 +796,7 @@ export function modalEditar(id) {
     max_length: max, required: req, placeholder: ph } });
   return { type: 9, data: { custom_id: 'evn:edm-' + Number(id), title: ('✏️ Cambiar el #' + Number(id)).slice(0, 45), components: [
     campo('dia', 'Día nuevo (día/mes)', 'Ej: 21/12', true, 10), campo('hora', 'Hora nueva, en hora del este (ET)', 'Ej: 8 PM', true, 10),
-    campo('donde', '¿Dónde? (vacío: el mismo)', 'Ej: cypher boombap', false, 60),
+    campo('donde', '¿Dónde? (vacío: el mismo)', 'Ej: boombap 24/7', false, 60),
   ] } };
 }
 
@@ -809,7 +809,7 @@ export function modalAgendar(act, nombreHost = '') {
     components: [
       campo('dia', 'Día (día/mes)', 'Ej: 20/12', true, 10),
       campo('hora', 'Hora, en hora del este (ET)', 'Ej: 9 PM', true, 10),
-      campo('donde', '¿Dónde?', 'Ej: cypher boombap', false, 60),
+      campo('donde', '¿Dónde?', 'Ej: boombap 24/7', false, 60),
       campo('host', '¿Quién conduce?', 'Tu nombre, o el de otro del equipo', false, 60, nombreHost),
     ] } };
 }

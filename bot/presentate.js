@@ -268,9 +268,9 @@ export function pasos(busca, links = {}, ev = 0, g = GUILD_DRA) {
       botones: [enl('Eventos de hoy', L.eventos, '📅'), nuevo ? enl('Para los nuevos', L.nuevos, '🐣') : null] });
     } else if (grupo === 'aprender') {
       out.push({ linea: '🌱 ' + D.fuerte(k === 'cypher' ? 'Para rapear en cypher' : 'Para aprender') + ': entra al cypher de voz '
-        + canal(L.primeros || SALA, 'cypher boombap') + ' y súmate a quien esté. En ' + canal(L.nuevos, 'evento-nuevos')
+        + canal(L.primeros || SALA, 'boombap 24/7') + ' y súmate a quien esté. En ' + canal(L.nuevos, 'evento-nuevos')
         + ' también se arman cyphers con gente que recién empieza.',
-      botones: [enl('Cypher boombap', L.primeros || SALA, '📻'), enl('Para los nuevos', L.nuevos, '🐣')] });
+      botones: [enl('Boombap 24/7', L.primeros || SALA, '📻'), enl('Para los nuevos', L.nuevos, '🐣')] });
     } else if (grupo === 'comunidad') {
       out.push({ linea: '💬 ' + D.fuerte('Para conocer gente') + ': charla en ' + canal(L.conversacion, 'conversacion')
         + ' y busca una crew en ' + canal(L.crews, 'crews') + '.',
