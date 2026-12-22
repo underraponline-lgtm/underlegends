@@ -17236,6 +17236,51 @@
      []
     ]
    ]
+  },
+  "1585022583517085870": {
+   "id": "1585022583517085870",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1797969232206,
+   "ed": 1797970062000,
+   "texto": "`[ CUARTOS ]`\n⌞LEITER🇧🇴⌝ 🆚 ⌞19🇻🇪⌝ 🆚 ⌞JEIXDER🇦🇷⌝\n⌞XCLUSIVO🇻🇪⌝ 🆚 ⌞RODA🇵🇦⌝ 🆚 ⌞DRAKM🇳🇮⌝ 🆚 ⌞MAKMA🇻🇪⌝\n⌞JOBA🇨🇱⌝ 🆚 ⌞OKAM🇨🇷⌝ 🆚 ⌞MCNADIE🇦🇷⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "LEITER🇧🇴",
+      "19🇻🇪",
+      "JEIXDER🇦🇷"
+     ],
+     "JEIXDER🇦🇷",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "XCLUSIVO🇻🇪",
+      "RODA🇵🇦",
+      "DRAKM🇳🇮",
+      "MAKMA🇻🇪"
+     ],
+     "MAKMA🇻🇪",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "JOBA🇨🇱",
+      "OKAM🇨🇷",
+      "MCNADIE🇦🇷"
+     ],
+     "MCNADIE🇦🇷",
+     "veredicto",
+     []
+    ]
+   ]
   }
  }
 }

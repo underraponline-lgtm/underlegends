@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T19:56:15+00:00",
+ "cuando": "2026-12-22T20:11:12+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9201,6 +9201,15 @@
  "oficiales": [
   {
    "servidor": "LKR",
+   "canal": "『🔔』Anuncios",
+   "tit": "MCO 🇦🇷 🆚 MAKMAH 🇻🇪",
+   "tx": "La batalla que decide un posible campeonato así que si quieren ver este batallón vayan entrando que en 5 minutos empezaran el MAIN EVENT ( no sé cómo se dice )",
+   "cuando": "2026-12-22T20:03:25",
+   "msg_id": "1585024989382312170",
+   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1585024989382312170"
+  },
+  {
+   "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
    "tit": "CHICOS SE CANCELA LAS LIGAS",
    "tx": "",
@@ -9216,15 +9225,6 @@
    "cuando": "2026-12-22T17:20:46",
    "msg_id": "1584984055055908907",
    "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1584984055055908907"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "Porque después se me va la idea",
-   "tx": "",
-   "cuando": "2026-12-22T17:19:52",
-   "msg_id": "1584983827946676420",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1584983827946676420"
   },
   {
    "servidor": "DW",
@@ -9471,6 +9471,20 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1237192883535216715",
+   "msg_id": "1585026556017905735",
+   "cuando": "2026-12-22T20:09:39"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "645308964141137952",
+   "msg_id": "1585026272528957632",
+   "cuando": "2026-12-22T20:08:31"
+  },
   {
    "servidor": "DDF",
    "canal": "『📑』Inscripciones",
@@ -37456,20 +37470,6 @@
    "discord_id": "645308964141137952",
    "msg_id": "1570228762967281765",
    "cuando": "2026-11-12T00:08:30"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1492228152691396720",
-   "msg_id": "1570226456926093423",
-   "cuando": "2026-11-11T23:59:20"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "915051512575717457",
-   "msg_id": "1570226267628900458",
-   "cuando": "2026-11-11T23:58:35"
   }
  ]
 }
