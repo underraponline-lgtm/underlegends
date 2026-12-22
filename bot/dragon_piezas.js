@@ -11,7 +11,7 @@ export const IMG = {
  "c_postulaciones": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_postulaciones-933b878b.webp",
  "c_promo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_promo-3c87e9b8.webp",
  "c_publicaciones": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_publicaciones-dec8f405.webp",
- "c_quienes": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_quienes-0df17433.webp",
+ "c_quienes": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_quienes-05736ea4.webp",
  "c_regreso": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_regreso-8f86caea.webp",
  "c_soporte": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_soporte-4946608b.webp",
  "c_tienda": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_tienda-664b4318.webp",
