@@ -11,6 +11,16 @@
   ],
   "cambios": [
     {
+     "version": "9.35",
+     "dia": "2026-12-22",
+     "cuando": "2026-12-22T06:10:00-05:00",
+     "titulo": "Si te anotas y no vas, se corta tu racha",
+     "items": [
+      "En **FFA** y **DDF**, el organizador puede marcar a quien **se anotó y no vino sin avisar**. A esa persona se le corta la **racha de eventos**. No pierde puntos y no cuenta como derrota.",
+      "¿No puedes ir? **Avisa antes** y tu racha sigue igual. Si te marcaron por error, el organizador lo cambia ahí mismo."
+     ]
+    },
+    {
      "version": "9.34",
      "dia": "2026-12-22",
      "cuando": "2026-12-22T05:10:00-05:00",

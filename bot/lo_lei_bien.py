@@ -31,7 +31,7 @@ encuentra el mensaje y pregunta de nuevo en el mismo hilo.
 
 🚫 ¿ALGUIEN NO VINO? (22/12/2026, `bot/no_vino.py`): entre el recuadro y los botones, un menú opcional con los que se
 anotaron y no están en la llave. A quien marcan se le corta la racha. Lo contestado queda en `falta` de ese evento, con la
-última elección (se puede corregir), y vale para cualquier versión de la llave. ⚠️ Apagado: `MENU_NO_VINO`.
+última elección (se puede corregir), y vale para cualquier versión de la llave. Prendido el 22/12/2026 en FFA y DDF (`MENU_NO_VINO`).
 
 ⚠️ NO FRENA LOS PUNTOS: la llave paga como siempre y la corrección entra como cualquier reporte. Retener hasta que
 confirmen castigaría a los servidores donde el organizador no contesta.
@@ -76,7 +76,7 @@ EDITAR_DIAS = 14
 #: cuántos mensajes (nuevos o editados) por corrida: cada uno dibuja una imagen
 TOPE = 4
 #: 🚫 el menú de «no vino». ⚠️ Se prende con el Worker YA desplegado (`lb:falta`): antes, tocarlo dice «ya no anda»
-MENU_NO_VINO = False
+MENU_NO_VINO = True
 
 
 def _cargar():
