@@ -30,7 +30,8 @@ import {
   VoiceConnectionStatus, EndBehaviorType, NoSubscriberBehavior,
 } from '@discordjs/voice';
 import { PistaOpus, muestrasDe, HZ } from './ogg.js';
-import { MedidorVoz, TEXTOS, VOZ_MIN_S } from './calidad.js';
+import { MedidorVoz, TEXTOS, VOZ_MIN_S, COLADO, creditoDe, resumenTurno } from './calidad.js';
+import { beatColado, pcmDe } from './beat_colado.js';
 
 const VOZ = path.join(path.dirname(fileURLToPath(import.meta.url)), 'voz');
 export const VOZ_OBJETIVO_S = 8;      // con esto de voz ya alcanza para medir
@@ -40,6 +41,13 @@ const OCUPADO_CADA = 30 * 60000;      // el «estoy grabando» por escrito, como
 //: las frases que tiene que haber en voz/ (las revisa prueba.js)
 export const FRASES = ['hola', 'hola_beat', 'cuenta', 'noteoigo', 'bien', 'bajo', 'satura', 'corta', 'telefono', 'escucha',
   'otravez', 'deauno'];
+//: 🗣️ las de «PRUEBA TU MIC» (prueba_mic.js, 22/12/2026) que tienen su texto en frases.json y todavía no su .ogg: sin él, eso
+//: va sólo por escrito. Se hacen con voz/hacer_voz.py --solo <clave>, y empiezan a sonar sin tocar nada más
+export const OPCIONALES = ['siguiente', 'cierro', 'cerrada', 'colado'];
+//: buscar el beat adentro del micrófono (beat_colado.js) no puede hacer esperar a nadie: si tarda más, no se dice nada
+const COLADO_TOPE_MS = 5000;
+//: con menos voz que esto, todavía no contestó (un clic no es una respuesta)
+const CONTESTA_S = 0.6;
 
 // ── 🚦 LOS LÍMITES (Dlx, 21/11/2026: «tenemos que añadir pruebas para evitar que la gente abuse o cooldowns») ──
 // Por persona: `POR_PERSONA_HORA` pruebas por hora y `ENTRE_PRUEBAS_S` entre una y otra; por servidor,
@@ -89,6 +97,179 @@ export function beats() {
     return l.filter((b) => b && b.archivo && typeof b.entra_s === 'number' && fs.existsSync(path.join(VOZ, 'beats', b.archivo)));
   } catch (e) {
     return [];
+  }
+}
+
+/**
+ * 🎧 LA CABINA: el bot adentro de una llamada, probando micros. La usan la prueba de siempre (`PruebaMicro`: entra detrás de
+ * una persona y sale) y «PRUEBA TU MIC» (`prueba_mic.js`: se queda media hora y pasan de a uno). `salir()` se puede llamar en
+ * cualquier momento, también a mitad de un turno: corta el audio, suelta la llamada en el acto y borra la voz.
+ */
+export class Cabina {
+  constructor({ canal, grupo = 'default', alCaerse = () => {} }) {
+    Object.assign(this, { canal, grupo, alCaerse });
+    this.fuera = false;
+    this.escuchando = null;
+  }
+
+  async entrar() {
+    const canal = this.canal;
+    const con = this.con = joinVoiceChannel({
+      channelId: canal.id, guildId: canal.guild.id, adapterCreator: canal.guild.voiceAdapterCreator,
+      selfDeaf: false, selfMute: false, group: this.grupo,
+    });
+    await entersState(con, VoiceConnectionStatus.Ready, 20000);
+    if (this.fuera) throw new Error('salió mientras entraba');
+    con.on('error', () => {});
+    // la sacaron o la movieron: no pelea por volver, lo decide quien la abrió
+    con.on(VoiceConnectionStatus.Disconnected, async () => {
+      try {
+        await Promise.race([entersState(con, VoiceConnectionStatus.Signalling, 5000),
+          entersState(con, VoiceConnectionStatus.Connecting, 5000)]);
+      } catch (e) {
+        if (!this.fuera) { this.salir(); this.alCaerse(); }
+      }
+    });
+    this.player = createAudioPlayer({ behaviors: { noSubscriber: NoSubscriberBehavior.Play } });
+    this.player.on('error', () => {});
+    con.subscribe(this.player);
+  }
+
+  async decir(archivo) {
+    if (this.fuera) return;
+    const player = this.player;
+    player.play(createAudioResource(fs.createReadStream(archivo), { inputType: StreamType.OggOpus }));
+    await entersState(player, AudioPlayerStatus.Playing, 5000);
+    await entersState(player, AudioPlayerStatus.Idle, 30000);
+  }
+
+  /** Una frase de voz/. `false` si todavía no tiene su .ogg (las de `OPCIONALES`: entonces va sólo por escrito). */
+  async frase(k) {
+    const f = path.join(VOZ, k + '.ogg');
+    if (this.fuera || !fs.existsSync(f)) return false;
+    await this.decir(f);
+    return true;
+  }
+
+  /** Suelta la llamada YA. Se puede llamar dos veces. */
+  salir() {
+    this.fuera = true;
+    try { this.escuchando?.(); } catch (e) { /* ya estaba */ }
+    try { this.player?.stop(true); } catch (e) { /* ya estaba */ }
+    try { this.con?.destroy(); } catch (e) { /* ya estaba */ }
+  }
+
+  /**
+   * Un turno de punta a punta. `sigue()`: si la persona sigue ahí. `saludo`: la explicación (sin ella, directo al beat).
+   * `sinVozS`: a los cuántos segundos sin nada de voz se da por que no contesta. `alMedir(r, t)`: apenas se sabe, antes de
+   * decirlo en voz. Devuelve `{r, beat, medida, colado}`; `r`: 'bien', un problema de calidad.js, 'silencio' o 'sefue' (se fue la
+   * persona, o el bot soltó la llamada). `colado`: su micrófono agarra el beat. Va aparte de `r` a propósito: está probado sólo con
+   * micrófonos simulados, así que un falso aviso agrega una frase con su porqué, y nunca cambia el «suenas bien» ni el turno.
+   * 🔒 La voz vive en memoria y en una carpeta temporal que se borra acá mismo, pase lo que pase.
+   */
+  async probar(id, { sigue: esta, saludo = true, sinVozS = ESCUCHAR_MAX_S, alMedir = async () => {} }) {
+    const sigue = () => !this.fuera && esta();
+    const con = this.con, player = this.player;
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'micro-'));
+    const lista = beats();
+    const beat = lista.length ? lista[Math.floor(Math.random() * lista.length)] : null;
+    const sale = (r, medida, colado = false) => ({ r, beat, medida, colado });
+    // la voz, y aparte todo lo que mandó desde que arrancó el beat (con la intro): eso es sólo para buscar el beat adentro
+    const paquetes = [], desdeBeat = [];
+    let st = null, voz = 0, t0 = null, arranco = null, fin = () => {};
+    const oir = () => {
+      st = con.receiver.subscribe(id, { end: { behavior: EndBehaviorType.Manual } });
+      st.once('error', () => fin());
+      st.on('data', (p) => {
+        const t = performance.now(), b = Buffer.from(p);
+        if (arranco != null) desdeBeat.push({ p: b, ms: t - arranco });
+        if (t0 == null) return;                      // la intro no cuenta como voz
+        paquetes.push({ p: b, ms: t - t0 });
+        voz += muestrasDe(b) / HZ;
+        if (voz >= VOZ_OBJETIVO_S) fin();
+      });
+    };
+    try {
+      if (saludo) await this.frase(beat ? 'hola_beat' : 'hola');
+      if (!sigue()) return sale('sefue');
+      if (beat) {
+        // el beat trae la cuenta adentro: se espera hasta el 1 donde entra el MC (250 ms antes, por si arranca justo)
+        player.play(createAudioResource(fs.createReadStream(path.join(VOZ, 'beats', beat.archivo)), { inputType: StreamType.OggOpus }));
+        await entersState(player, AudioPlayerStatus.Playing, 5000).catch(() => {});
+        arranco = performance.now();
+        oir();
+        while (performance.now() - arranco < beat.entra_s * 1000 - 250) {
+          if (!sigue()) { player.stop(true); return sale('sefue'); }
+          await new Promise((r) => setTimeout(r, 200));
+        }
+      } else {
+        await this.frase('cuenta');
+      }
+      if (!sigue()) return sale('sefue');
+
+      // ── escuchar (con el beat sonando, si hay) ──
+      if (!st) oir();
+      t0 = performance.now();
+      await new Promise((listo) => {
+        const reloj = setInterval(() => {
+          const s = (performance.now() - t0) / 1000;
+          if (!sigue() || s > ESCUCHAR_MAX_S || (s > sinVozS && voz < CONTESTA_S)) fin();
+        }, 250);
+        fin = this.escuchando = () => { clearInterval(reloj); this.escuchando = null; fin = () => {}; st.destroy(); listo(); };
+      });
+      if (beat && !this.fuera) {
+        player.stop(true);
+        await entersState(player, AudioPlayerStatus.Idle, 3000).catch(() => {});
+      }
+      if (!sigue()) return sale('sefue');
+      if (voz < VOZ_MIN_S) {
+        await alMedir('silencio', sale('silencio'));
+        await this.frase('noteoigo');
+        return sale('silencio');
+      }
+
+      // ── medir: lo mismo que mide el grabador ──
+      const m = new MedidorVoz(id);
+      paquetes.forEach(({ p, ms }) => m.agregar(p, ms));
+      const v = await m.ventana(dir);
+      const t = sale(v.problema || 'bien', v.medida, !v.problema && await this.agarraElBeat(dir, beat, desdeBeat, v.medida?.db));
+      if (!sigue()) return t;
+      await alMedir(t.r, t);
+      await this.frase(t.r);
+      if (t.colado) await this.frase('colado');
+      if (!sigue()) return t;
+
+      // ── el eco: los últimos segundos de tu voz, tal como llegaron ──
+      const eco = path.join(dir, 'eco.ogg');
+      const pista = new PistaOpus(eco);
+      let n = 0;
+      const desde = Math.max(0, paquetes.length - Math.round(ECO_S * 50));
+      paquetes.slice(desde).forEach(({ p }) => pista.agregar(p, (n++) * 20));
+      pista.cerrar();
+      await this.frase('escucha');
+      await this.decir(eco);
+      await this.frase('otravez');
+      return t;
+    } finally {
+      try { st?.destroy(); } catch (e) { /* ya estaba */ }
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+
+  /** ¿Su micrófono agarra el beat que puso ULAYA? Los dos audios cuentan desde que arrancó el beat. Ante cualquier duda, no. */
+  async agarraElBeat(dir, beat, desdeBeat, vozDb) {
+    if (!beat || !desdeBeat.length) return false;
+    try {
+      const f = path.join(dir, 'desde-beat.ogg');
+      const pista = new PistaOpus(f);
+      desdeBeat.forEach(({ p, ms }) => pista.agregar(p, ms));
+      pista.cerrar();
+      const mirar = async () => beatColado(await pcmDe(f), await pcmDe(path.join(VOZ, 'beats', beat.archivo)), { voz_db: vozDb ?? null });
+      let tope;
+      const x = await Promise.race([mirar(), new Promise((s) => { tope = setTimeout(s, COLADO_TOPE_MS, null); })]);
+      clearTimeout(tope);
+      return !!(x && x.colado);
+    } catch (e) { return false; }
   }
 }
 
@@ -153,96 +334,24 @@ export class PruebaMicro {
   async probar(canal, miembro) {
     const humanos = () => [...canal.members.values()].filter((m) => !m.user.bot);
     const sigue = () => canal.members.has(miembro.id);
-    const con = joinVoiceChannel({
-      channelId: canal.id, guildId: canal.guild.id, adapterCreator: canal.guild.voiceAdapterCreator,
-      selfDeaf: false, selfMute: false, group: this.grupo,
-    });
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'micro-'));
+    const cabina = new Cabina({ canal, grupo: this.grupo });
     try {
-      await entersState(con, VoiceConnectionStatus.Ready, 20000);
-      const player = createAudioPlayer({ behaviors: { noSubscriber: NoSubscriberBehavior.Play } });
-      con.subscribe(player);
-      const decir = async (archivo) => {
-        player.play(createAudioResource(fs.createReadStream(archivo), { inputType: StreamType.OggOpus }));
-        await entersState(player, AudioPlayerStatus.Playing, 5000);
-        await entersState(player, AudioPlayerStatus.Idle, 30000);
-      };
-      const frase = (k) => decir(path.join(VOZ, k + '.ogg'));
+      await cabina.entrar();
       this.anotar(`🎙️ prueba de micro en ${canal.guild.name} / ${canal.name}`);
-
-      if (humanos().length > 1) { await frase('deauno'); return; }
-      const lista = beats();
-      const beat = lista.length ? lista[Math.floor(Math.random() * lista.length)] : null;
-      const credito = beat ? `\n🎵 Beat: «${beat.titulo}» de **${beat.beatmaker}**` : '';
-      await frase(beat ? 'hola_beat' : 'hola');
-      if (!sigue()) return;
-      if (beat) {
-        // el beat trae la cuenta adentro: se espera hasta el 1 donde entra el MC (250 ms antes, por si arranca justo)
-        player.play(createAudioResource(fs.createReadStream(path.join(VOZ, 'beats', beat.archivo)), { inputType: StreamType.OggOpus }));
-        await entersState(player, AudioPlayerStatus.Playing, 5000).catch(() => {});
-        const arranco = performance.now();
-        while (performance.now() - arranco < beat.entra_s * 1000 - 250) {
-          if (!sigue()) { player.stop(true); return; }
-          await new Promise((r) => setTimeout(r, 200));
-        }
-      } else {
-        await frase('cuenta');
-      }
-
-      // ── escuchar (con el beat sonando, si hay) ──
-      const paquetes = [];
-      const t0 = performance.now();
-      let voz = 0;
-      const st = con.receiver.subscribe(miembro.id, { end: { behavior: EndBehaviorType.Manual } });
-      await new Promise((listo) => {
-        const fin = () => { clearInterval(reloj); st.destroy(); listo(); };
-        st.on('data', (p) => {
-          paquetes.push({ p: Buffer.from(p), ms: performance.now() - t0 });
-          voz += muestrasDe(p) / HZ;
-          if (voz >= VOZ_OBJETIVO_S) fin();
-        });
-        st.once('error', fin);
-        const reloj = setInterval(() => {
-          if (!sigue() || performance.now() - t0 > ESCUCHAR_MAX_S * 1000) fin();
-        }, 250);
-      });
-      if (beat) {
-        player.stop(true);
-        await entersState(player, AudioPlayerStatus.Idle, 3000).catch(() => {});
-      }
-      if (!sigue()) return;
-      if (voz < VOZ_MIN_S) {
-        await frase('noteoigo');
+      if (humanos().length > 1) { await cabina.frase('deauno'); return; }
+      const t = await cabina.probar(miembro.id, { sigue });
+      if (t.r === 'sefue') return;
+      const credito = creditoDe(t.beat);
+      if (t.r === 'silencio') {
         await this.escribir(canal, `🎙️ <@${miembro.id}> no te escuché: revisa que tu micrófono no esté silenciado y que `
           + 'en Ajustes de usuario → Voz y video esté elegido el correcto.' + credito, miembro.id);
         return;
       }
-
-      // ── medir: lo mismo que mide el grabador ──
-      const m = new MedidorVoz(miembro.id);
-      paquetes.forEach(({ p, ms }) => m.agregar(p, ms));
-      const r = await m.ventana(dir);
-      const problema = r.problema;
-      this.anotar(`🎙️ prueba de micro: ${problema || 'bien'}`
-        + (r.medida ? ` (${r.medida.db?.toFixed(1)} dB · ${(r.medida.perdida * 100).toFixed(1)} % perdido)` : ''));
-      await frase(problema || 'bien');
-      if (!sigue()) return;
-
-      // ── el eco: los últimos segundos de tu voz, tal como llegaron ──
-      const eco = path.join(dir, 'eco.ogg');
-      const pista = new PistaOpus(eco);
-      let n = 0;
-      const desde = Math.max(0, paquetes.length - Math.round(ECO_S * 50));
-      paquetes.slice(desde).forEach(({ p }) => pista.agregar(p, (n++) * 20));
-      pista.cerrar();
-      await frase('escucha');
-      await decir(eco);
-      await frase('otravez');
-      await this.escribir(canal, (problema ? TEXTOS[problema](miembro.id)
-        : `🎙️ <@${miembro.id}> se te escucha **perfecto**. Estás listo para competir.`) + credito, miembro.id);
+      this.anotar(resumenTurno(t));
+      await this.escribir(canal, (t.r !== 'bien' ? TEXTOS[t.r](miembro.id)
+        : `🎙️ <@${miembro.id}> se te escucha **perfecto**. Estás listo para competir.` + (t.colado ? COLADO : '')) + credito, miembro.id);
     } finally {
-      try { con.destroy(); } catch (e) { /* ya estaba */ }
-      fs.rmSync(dir, { recursive: true, force: true });
+      cabina.salir();
     }
   }
 

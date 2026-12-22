@@ -10,20 +10,21 @@
 //
 // LO QUE NI SE MIRA (barato, en este orden): otro servidor, otro canal, bots, webhooks y mensajes del sistema, vacío o de
 // más de 300 letras, lo que no pasa el prefiltro, lo que menciona al bot (eso es de mencion.js), quien está en DRA hace
-// 60 días o más, y los frenos: una consulta por persona cada 10 min, una respuesta por persona cada 24 h y por canal
-// cada 90 s (el Worker además tiene los suyos, que sobreviven a un reinicio).
+// 60 días o más, y los frenos: una consulta por persona cada 2 min y una respuesta por canal
+// cada 90 s (el Worker lleva los de verdad: la misma respuesta una vez por día, y hasta 3 por persona).
 // ⚠️ ANTES DE CONTESTAR SE MIRAN LOS PERMISOS DEL CANAL (como mencion.js): cada 403 cuenta contra la IP de Railway.
 // ⚠️ EN EL LOG, SÓLO NÚMEROS Y LA ETIQUETA: nunca el texto ni el nombre de nadie.
 
 export const GUILD_DRA = '841017460341604382';
 export const MAX_LARGO = 300;
 export const NUEVO_DIAS = 60;
-export const PERSONA_MS = 24 * 3600 * 1000;
+export const PERSONA_MS = 2 * 60 * 1000;     // el de verdad (la misma respuesta, una por día) lo lleva el Worker
 export const CANAL_MS = 90 * 1000;
-export const CONSULTA_MS = 10 * 60 * 1000;
+export const CONSULTA_MS = 2 * 60 * 1000;
 const API = 'https://discord.com/api/v10';
 // ver el canal, escribir y leer el historial (para responder a un mensaje); en el aviso alcanza con los dos primeros
 const PERMISOS = [1n << 10n, 1n << 11n, 1n << 16n];
+const PERM_STAFF = 1n << 13n;       // gestionar mensajes: es del staff, no un nuevo que pregunta
 const PERMISOS_AVISO = [1n << 10n, 1n << 11n];
 
 /** El nombre de un canal como se compara: NFKD, minúsculas, sólo letras y números (`•「🚪」recibidor` → `recibidor`) */
@@ -35,11 +36,17 @@ export const norma = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g
  * Sólo de texto (0) o de anuncios (5).
  */
 export function resolver(canales) {
-  const r = { escucha: new Set(), aviso: '', eventos: '', nuevos: '', verificar: '' };
+  const r = { escucha: new Set(), claras: new Set(), aviso: '', eventos: '', nuevos: '', verificar: '', competencias: '' };
   let eventosHoy = '';
   for (const c of canales || []) {
-    if (!c || (c.type !== 0 && c.type !== 5)) continue;
+    if (!c) continue;
     const n = norma(c.name);
+    // 💬 el chat de las arenas y «comentarios», donde está la gente DURANTE un evento: ahí sólo lo que es una pregunta clara
+    // (21/12/2026: «puedo rapear?», «donde me anoto» y «no me deja mandar msj» quedaron sin respuesta del bot)
+    if ((c.type === 2 || c.type === 13) && n.startsWith('arena')) { r.claras.add(String(c.id)); continue; }
+    if (c.type !== 0 && c.type !== 5) continue;
+    if (n.endsWith('comentarios')) r.claras.add(String(c.id));
+    if (!r.competencias && n.includes('competenciasmix')) r.competencias = String(c.id);
     // 🚪 y •「🚪」recibidor, que es para que los nuevos hablen con los recibidores (Dlx, 28/11: «es para que la gente nueva
     // interactúe con los recibidores, aparte de conversación»): ahí también se contesta, pero sin aviso (ya están ahí)
     if (n.endsWith('chatgeneral') || n.endsWith('conversacion') || n.endsWith('dudas') || n.endsWith('recibidor')) r.escucha.add(String(c.id));
@@ -59,11 +66,15 @@ export function resolver(canales) {
 // ⚠️ EL PREFILTRO ES EL DE bot/recibidor.js, COPIADO (el grabador se despliega sin bot/). `bot/recibidor_prueba.mjs`
 // revienta si los dos contestan distinto. Si se toca uno, se toca el otro.
 const sinTilde = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-export const TEMA = /inscri[bvp]|anot[aeo]|regist|rejist|particip|partisip|\bentr[aeo]|\bun[io]r|\bme uno\b|\bjug|\bjueg|compet|compit|event|ivent|torne|batall|bataya|\bliga\b|\bcart[ai]|tarjet|\bcard\b|verifi|berifi|\brol\b|miembro|\bnuev[oa]s?\b|primer|empez|empie|\bsum[oa]r?me\b|\bsumo\b|\btir[ao]r?\b|\bcompe\b|cypher|llamada|\bcanal|\bbracket|\blista\b|\bcupo\b|perfil|\bficha\b|winrate|\brango|\bpuntos\b|\btiers?\b|formato|reglas|jurad|\bpase\b|\bnivel\b|calendario|horario|\bfinal\b|playoff|\bserver\b|servidor|under legends|ulaya|dinamica|microfono|\bstats\b|\bdrops?\b/;
-export const PREGUNTA = /[?¿]|\bc?omo\b|\bkomo\b|\bcmo\b|\bdonde\b|\bdnd\b|\bcuando\b|\bkuando\b|\bse puede\b|\bpuedo\b|\bsabe\b|\bquiero\b|\bkiero\b|\bhay\b|\bay\b|\bque es\b|\bque hora\b|\bhago\b|\bago\b|\binfo\b|\bayuda\b|\bnunca\b|\bsoy nuev|\bprimera vez\b|\bq hay\b|\bque hay\b|\bq hora\b|\bno me deja\b|\bque trata\b|\bq\b|\bonde\b|\bquien\b|\bpasen\b|\bcuale?s?\b|\bpor que\b|\bme da\b|\balguien\b|\bnecesito\b|\bya empezo\b|\bdias de\b|\bpa ver\b|\bhoy se\b|\bahorita\b|\bahora mismo\b|\blink\b|\bformulario\b|\bno me sale\b|\bno aparece\b|\bno veo\b|\bcomando\b|\bexplica\b/;
+export const TEMA = /inscri[bvp]|anot[aeo]|regist|rejist|particip|partisip|\bentr[aeo]|\bun[io]r|\bme uno\b|\bjug|\bjueg|compet|compit|event|ivent|torne|batall|bataya|\bliga\b|\bcart[ai]|tarjet|\bcard\b|verifi|berifi|\brol\b|miembro|\bnuev[oa]s?\b|primer|empez|empie|\bsum[oa]r?me\b|\bsumo\b|\btir[ao]r?\b|\bcompe\b|cypher|llamada|\bcanal|\bbracket|\blista\b|\bcupo\b|perfil|\bficha\b|winrate|\brango|\bpuntos\b|\btiers?\b|formato|reglas|jurad|\bpase\b|\bnivel\b|calendario|horario|\bfinal\b|playoff|\bserver\b|servidor|under legends|ulaya|dinamica|microfono|\bstats\b|\bdrops?\b|\bpractic|\brapear\b|\brival\b|\bno me deja\b|\bme pide\b|\bescuch/;
+export const PREGUNTA = /[?¿]|\bc?omo\b|\bkomo\b|\bcmo\b|\bdonde\b|\bdnd\b|\bcuando\b|\bkuando\b|\bse puede\b|\bpuedo\b|\bsabe\b|\bquiero\b|\bkiero\b|\bhay\b|\bay\b|\bque es\b|\bque hora\b|\bhago\b|\bago\b|\binfo\b|\bayuda\b|\bnunca\b|\bsoy nuev|\bprimera vez\b|\bq hay\b|\bque hay\b|\bq hora\b|\bno me deja\b|\bque trata\b|\bq\b|\bonde\b|\bquien\b|\bpasen\b|\bcuale?s?\b|\bpor que\b|\bme da\b|\balguien\b|\bnecesito\b|\bya empezo\b|\bdias de\b|\bpa ver\b|\bhoy se\b|\bahorita\b|\bahora mismo\b|\blink\b|\bformulario\b|\bno me sale\b|\bno aparece\b|\bno veo\b|\bcomando\b|\bexplica\b|\bbusco\b|\bbuscando\b|\bno me escuch|\bno se escuch|\bno puedo\b|\bme pide\b|\bno me anda\b/;
+// largo y sin un «?»: está contando algo, no preguntando (21/12/2026: el bot le contestó a Banda, que explicaba)
+export const explica = (texto) => { const t = String(texto || '').trim(); return t.length > 90 && !/[?¿]/.test(t); };
+// 🛠️ «no me deja entrar», «no me escuchan»: eso se contesta también a quien lleva tiempo en DRA (La Apertura, 21/12/2026)
+export const PROBLEMA = /\bno me deja\b|\bno puedo (?:entrar|hablar|unirme|escribir)\b|\bno (?:me|se) escuch|\bme pide\b/;
 export function prefiltro(texto) {
   const t = sinTilde(texto);
-  if (!t.trim() || t.length > MAX_LARGO) return false;
+  if (!t.trim() || t.length > MAX_LARGO || explica(texto)) return false;
   return TEMA.test(t) && PREGUNTA.test(t);
 }
 
@@ -120,7 +131,7 @@ export class Recibidor {
   /** Un mensaje del Gateway. Nunca tira: lo que falla queda anotado, sin el texto */
   async recibir(m) {
     try {
-      if (!m || !m.guild || m.guild.id !== GUILD_DRA || !m.channel || !this.c.escucha.has(m.channel.id)) return;
+      if (!m || !m.guild || m.guild.id !== GUILD_DRA || !m.channel || !(this.c.escucha.has(m.channel.id) || this.c.claras.has(m.channel.id))) return;
       if (!m.author || m.author.bot || m.webhookId || m.system) return;
       const texto = String(m.content || '');
       if (!texto.trim() || texto.length > MAX_LARGO || !prefiltro(texto)) return;
@@ -128,7 +139,10 @@ export class Recibidor {
       if (yo && m.mentions && m.mentions.users && m.mentions.users.has(yo)) return;
       const ahora = Date.now();
       const unido = m.member && m.member.joinedTimestamp;
-      if (!esNuevo(unido, ahora)) return;
+      if (!esNuevo(unido, ahora) && !(unido && PROBLEMA.test(sinTilde(texto)))) return;
+      // le está contestando a alguien (sin preguntar nada), o es del staff: no es una pregunta para el bot
+      if (m.reference && !/[?¿]/.test(texto) && !PROBLEMA.test(sinTilde(texto))) return;
+      if (m.member.permissions && m.member.permissions.has && m.member.permissions.has(PERM_STAFF)) return;
       const quien = m.author.id;
       if (!this.consulta.puede(quien, ahora) || !this.persona.puede(quien, ahora) || !this.canal.puede(m.channel.id, ahora)) return;
       const me = m.guild.members.me;
@@ -139,7 +153,10 @@ export class Recibidor {
       const r = await fetch(this.vigia + '/recibidor', {
         method: 'POST', headers: { 'content-type': 'application/json', 'x-lg-ciclo': this.clave },
         body: JSON.stringify({ texto, g: m.guild.id, canal: m.channel.id, autor: quien, msg: m.id, unido,
-          links: { eventos: this.c.eventos, nuevos: this.c.nuevos, verificar: this.c.verificar } }),
+          ...(this.c.claras.has(m.channel.id) ? { estricto: true } : {}),
+          links: { eventos: this.c.eventos, nuevos: this.c.nuevos, verificar: this.c.verificar, competencias: this.c.competencias,
+            // 🔴 la llamada que está grabando en DRA: es la del evento
+            llamada: (me && me.voice && me.voice.channelId) || '' } }),
         signal: AbortSignal.timeout(15000),
       });
       const d = r.ok ? await r.json().catch(() => null) : null;

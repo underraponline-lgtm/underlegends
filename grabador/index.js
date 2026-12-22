@@ -49,14 +49,16 @@ import {
   joinVoiceChannel, EndBehaviorType, VoiceConnectionStatus, entersState, generateDependencyReport,
 } from '@discordjs/voice';
 import { PistaOpus } from './ogg.js';
+import { Recepcion, escucharConMarca } from './recepcion.js';
 import { mezclar, partir, duracion, sonoridad, ganancia, cortar } from './mezcla.js';
 import { MedidorVoz, VENTANA_S, TEXTOS, NOMBRE_PROBLEMA } from './calidad.js';
-import { PruebaMicro } from './microfono.js';
+import { PruebaMicro, Cabina } from './microfono.js';
+import { PruebaTuMic, esCanalPrueba } from './prueba_mic.js';
 import { LlamadasVivo, claveCiclo } from './vivo.js';
 import { JuradoVivo } from './jurado.js';
 import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, CAMPEON } from './reserva.js';
 import { Habla, resumenGuion, lineaBatalla, MIN_CLIP_S, armarBatallas, filaBatalla, conEnergia, relojDe } from './batallas.js';
-import { clipDeBatalla } from './clip.js';
+import { clipDeBatalla, correrGuion } from './clip.js';
 import { armarOyentes, resumenOyentes } from './oyentes.js';
 import { Menciones } from './mencion.js';
 import { AhoraMismo } from './ahora.js';
@@ -137,6 +139,8 @@ export const MAX_H = num(E.MAX_H, 6);
 //: ⚔️🎚️ el clip de cada batalla, mezclado de SUS pistas (clip.js, 06/12/2026): `CLIP_PISTAS=0` en Railway vuelve al corte de
 //: la mezcla de todos, como hasta el 12/12
 export const CLIP_PISTAS = E.CLIP_PISTAS !== '0';
+//: 📡 la marca de cada paquete, el salvavidas de la voz que no se puede abrir y lo que no llegó (recepcion.js, 19/12/2026)
+export const RECEPCION = E.RECEPCION !== '0';
 //: ⏱️ cuánto puede tardar, en total, mezclar los clips de sus pistas en una entrega (lo normal son segundos por batalla)
 export const CLIP_PISTAS_TOPE_S = num(E.CLIP_PISTAS_TOPE_S, 900);
 //: 😂 los que no rapean, oídos en su pista (oyentes.js, 13/12/2026): su nivel y sus cruces por cero de cada 50 ms, en
@@ -158,6 +162,8 @@ export const AVISOS_MAX = num(E.AVISOS_MAX, 12);
 //: los canales de voz de la prueba de micro (vacío = apagada). Los crea cada servidor y se cargan en Railway
 export const PRUEBA_MICRO = lista(E.PRUEBA_MICRO);
 let prueba = null;
+//: 🎙️ «PRUEBA TU MIC» (prueba_mic.js): media hora antes de cada evento de DRA. Se prende en datos/prueba_mic.json
+let pruebaTuMic = null;
 //: 🎙️👀 los micrófonos y el público de las llamadas en vivo (vivo.js). `VIVO=0` en Railway lo apaga
 let llamadas = null;
 //: 📺 el directo de los eventos (directo.js): APAGADO salvo `DIRECTO=1` en Railway
@@ -279,6 +285,7 @@ async function llavesEnJuego(paraEntrar = false) {
       }
       vivo.aviso = aviso;
       vivo.cerrada = new Map([...ult].map(([gg, x]) => [gg, CAMPEON.test(x.texto)]));
+      if (!d.dormido) vivo.crudo = { anuncios: d.anuncios || [], cancelados: d.cancelados || [], estados: d.estados || [] };
       vivo.g = g;
       vivo.viva = viva;
       vivo.ed = ultima;
@@ -330,7 +337,7 @@ function conOrganizador(guild, autores) {
   if (!autores || !autores.size) return null;
   const solo = canalesDe(guild.id);
   for (const c of guild.channels.cache.values()) {
-    if (!c.isVoiceBased() || c.id === guild.afkChannelId || (solo && !solo.includes(c.id))) continue;
+    if (!c.isVoiceBased() || c.id === guild.afkChannelId || esCanalPrueba(c) || (solo && !solo.includes(c.id))) continue;
     if ([...c.members.keys()].some((id) => autores.has(String(id)))) return { canal: c, ...gente(c), org: true };
   }
   return null;
@@ -350,7 +357,7 @@ function candidata(guild) {
   let mejor = null;
   const solo = canalesDe(guild.id);
   for (const c of guild.channels.cache.values()) {
-    if (!c.isVoiceBased() || c.id === guild.afkChannelId || (solo && !solo.includes(c.id))) continue;
+    if (!c.isVoiceBased() || c.id === guild.afkChannelId || esCanalPrueba(c) || (solo && !solo.includes(c.id))) continue;
     const g = gente(c);
     if (!mejor || g.n > mejor.n) mejor = { canal: c, ...g };
   }
@@ -372,6 +379,8 @@ class Grabacion {
     this.quien = new Map();      // id -> { nombre, bot }
     this.medidores = new Map();  // id -> MedidorVoz (sólo personas: la música de un bot no recibe avisos)
     this.habla = new Habla();     // ⚔️ cuándo habló cada uno (sólo personas): para ubicar cada batalla (batallas.js)
+    this.recepcion = new Recepcion();  // 📡 lo que llegó y no se pudo abrir (recepcion.js)
+    this.estados = new Map();     // 🔇 id -> [[ms, 'm'|'a'|'s']]: silenciado, micrófono abierto, salió de la llamada
     this.musica = new Habla();    // 🎵 cuándo sonó la música de un bot (el beat): va al guion, no ubica batallas
     this.avisos = 0;
     this.midiendo = false;
@@ -521,6 +530,11 @@ class Grabacion {
     this.con = con;
     await entersState(con, VoiceConnectionStatus.Ready, 30000);
     await this.ponerApodo(true);
+    if (RECEPCION && !escucharConMarca(con.receiver, this.recepcion, () => this.ms(),
+      (id, e) => anotar('📡 un paquete que no se pudo abrir (la voz sigue):', String((e && e.message) || 'DAVE').slice(0, 80)))) {
+      anotar('⚠️ recepción: la librería de voz cambió; sin la marca de los paquetes');
+    }
+    for (const v of this.canal.guild?.voiceStates?.cache?.values() || []) if (v.channelId === this.canal.id) this.estado(v);
     con.receiver.speaking.on('start', (id) => this.escuchar(id));
     clearInterval(this.reloj);
     this.reloj = setInterval(() => this.medirVoces().catch((e) => anotar('⚠️ medir:', String(e.message || e).slice(0, 100))),
@@ -540,6 +554,15 @@ class Grabacion {
       }
     });
     con.on('error', (e) => anotar('⚠️ la conexión de voz:', String(e.message || e).slice(0, 120)));
+  }
+
+  /** 🔇 Un cambio en la llamada (`VoiceState`): sin esto, de un turno sin voz no se puede decir si se silenció o no llegó. */
+  estado(v) {
+    if (!v || this.t0 === undefined && !this.canal) return;
+    const q = v.channelId !== this.canal.id ? 's' : (v.selfMute || v.serverMute || v.suppress) ? 'm' : 'a';
+    let l = this.estados.get(v.id);
+    if (!l) { if (q === 's') return; this.estados.set(v.id, (l = [])); }
+    if ((l[l.length - 1] || [])[1] !== q && l.length < 400) l.push([Math.round(this.ms()), q]);
   }
 
   /** ✂️ lo que avisó el organizador desde que empezó esta grabación (con 30 min de margen), o null */
@@ -643,7 +666,12 @@ class Grabacion {
       if (directo) directo.paquete(this.guild.id, id, p, !medidor);
     });
     // un error de descifrado corta el flujo: se suelta y el próximo «empezó a hablar» lo vuelve a abrir
-    st.once('error', (e) => { anotar('⚠️ una voz se cortó:', String(e.message || e).slice(0, 100)); this.subs.delete(id); });
+    // (🛟 y sin esperarlo: con el micrófono abierto no hay próximo «empezó a hablar», 19/12/2026)
+    st.once('error', (e) => {
+      anotar('⚠️ una voz se cortó:', String(e.message || e).slice(0, 100));
+      this.subs.delete(id);
+      if (RECEPCION) setTimeout(() => this.escuchar(id), 500).unref?.();
+    });
     st.once('close', () => { if (this.subs.get(id) === st) this.subs.delete(id); });
   }
 
@@ -857,6 +885,8 @@ class Grabacion {
           }
           fs.writeFileSync(hj, JSON.stringify({ v: 1, servidor: this.guild?.id || '', inicio: this.inicio.toISOString(),
             seg: Math.round(seg), habla: Object.fromEntries(this.habla.t), musica: Object.fromEntries(this.musica.t), nombres,
+            recepcion: this.recepcion.json(),
+            estados: Object.fromEntries([...this.estados].filter(([id]) => this.habla.t.has(id))),
             ...(this.cortes.length ? { cortes: this.cortes } : {}) }));
           await canal.send({ files: [{ attachment: hj, name: 'habla.json' }], allowedMentions: { parse: [] } });
         } catch (e) { anotar('⚠️ habla.json:', String(e.message || e).slice(0, 120)); }
@@ -953,7 +983,7 @@ class Grabacion {
           if (x.nota) b.notaAudio = x.nota;
           hecho = true;
           porPistas++;
-          try { if (b.guion) conEnergia(b.guion, x.energia); } catch (e) { anotar('⚠️ voz por energía:', String(e.message || e).slice(0, 100)); }
+          try { if (b.guion) { correrGuion(b.guion, x.corridas); conEnergia(b.guion, x.energia); } } catch (e) { anotar('⚠️ voz por energía:', String(e.message || e).slice(0, 100)); }
         } catch (e) {
           delete b.pistas; delete b.niveles;
           b.mezcla_por = String(e.message || e).slice(0, 160);
@@ -1063,6 +1093,12 @@ async function vuelta(client) {
     const porOrg = !porGente && !!c.org;
     const enJuego = !porGente && !porOrg && c.n >= MIN_VIVO && (await llavesEnJuego(true)).has(gid);
     if (!porGente && !porOrg && !enJuego) { pendiente.delete(gid); continue; }
+    // 🎙️ la grabación manda: «PRUEBA TU MIC» suelta la llamada antes de los 60 s de `ESPERA_ENTRAR` (con el segundo bot no estorba)
+    if (pruebaTuMic && pruebaTuMic.client === client) {
+      if (porOrg && pruebaTuMic.aguanta(gid) && !(await llavesEnJuego(true)).has(gid)) { pendiente.delete(gid); continue; }
+      // (en la espera después de una falla al entrar no hay qué ceder todavía)
+      if (fallas.puede(gid)) pruebaTuMic.ceder(gid);
+    }
     const p = pendiente.get(gid);
     if (!p || p.canal !== c.canal.id) { pendiente.set(gid, { canal: c.canal.id, desde: Date.now() }); continue; }
     if (Date.now() - p.desde < ESPERA_ENTRAR) continue;
@@ -1087,6 +1123,7 @@ async function vuelta(client) {
       continue;
     }
     pendiente.delete(gid);
+    if (pruebaTuMic && pruebaTuMic.client === client) pruebaTuMic.soltar(gid);
     const nueva = new Grabacion(client, guild, c.canal, motivo);
     grabando.set(gid, nueva);
     // 🚪 SIN `await`: entrar puede tardar los 30 s de `entersState` y, esperándolo, la vuelta frenaba a los demás servidores
@@ -1284,6 +1321,13 @@ async function revisarYSalir(client) {
     const entra = c && !c.otro && ((GRABAR_EN.includes(gid) && c.n >= MIN_SIN) || (c.n >= MIN_VIVO && llaves.has(gid)));
     console.log(`  → ${entra ? `entraría a ${c.canal.name} en ${ESPERA_ENTRAR / 1000} s` : 'no entraría a ninguna'}`);
   }
+  for (const guild of client.guilds.cache.values()) {
+    const c = [...guild.channels.cache.values()].find((x) => x.type === 2 && esCanalPrueba(x));
+    if (!c) continue;
+    const puede = c.permissionsFor(guild.members.me)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect,
+      PermissionFlagsBits.Speak, PermissionFlagsBits.SendMessages]);
+    console.log(`prueba tu mic: ${guild.name} / ${c.name}${puede ? '' : ' · ⚠️ sin permiso para entrar, hablar o escribir'}`);
+  }
   for (const id of PRUEBA_MICRO) {
     const c = await client.channels.fetch(id).catch(() => null);
     const yo = c?.guild?.members.me;
@@ -1380,7 +1424,8 @@ client.once(Events.ClientReady, async () => {
       const voz = new Map([...g.medidores].map(([id, m]) => [id, m.ventanas]));
       return { habla: g.habla.t, musica: g.musica.t, ms: g.ms(), voz };
     };
-    llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, hablaDe, anotar });
+    llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, hablaDe, anotar,
+      aparte: esCanalPrueba });
     llamadas.arrancar();
     anotar('🎙️👀 micrófonos y público de las llamadas en vivo: prendido');
   }
@@ -1489,12 +1534,21 @@ client.once(Events.ClientReady, async () => {
   setInterval(medir, 300000);
   medir();
 });
+// 🔇 quién se silencia o se va mientras se graba (para saber por qué un turno quedó sin voz)
+if (RECEPCION) client.on(Events.VoiceStateUpdate, (a, v) => { try { grabando.get(v.guild.id)?.estado(v); } catch (e) { /* un dato menos */ } });
 client.on('error', (e) => anotar('⚠️ discord:', String(e.message || e).slice(0, 150)));
 
 /** La prueba de micro: con el segundo bot si hay `PRUEBA_TOKEN`, si no con éste. */
 function arrancarPrueba(principal) {
-  if (!PRUEBA_MICRO.length) return;
+  if (!PRUEBA_MICRO.length && E.PRUEBA_TU_MIC === '0') return;
   const con = (cli, grupo, ocupado) => {
+    if (E.PRUEBA_TU_MIC !== '0') {
+      pruebaTuMic = new PruebaTuMic({ client: cli, ocupado, anotar, cabina: (canal, alCaerse) => new Cabina({ canal, grupo, alCaerse }),
+        datos: () => ({ ev: anun.ev, ...vivo.crudo }) });
+      pruebaTuMic.arrancar();
+      anotar('🎙️ prueba tu mic: lista, según datos/prueba_mic.json (PRUEBA_TU_MIC=0 la saca)');
+    }
+    if (!PRUEBA_MICRO.length) return;
     prueba = new PruebaMicro({ client: cli, canales: PRUEBA_MICRO, grupo, ocupado, anotar });
     cli.on(Events.VoiceStateUpdate, (a, b) => { prueba.cambio(a, b); });
     anotar(`🎙️ prueba de micro en ${PRUEBA_MICRO.length} canal(es), con ${cli.user.tag}`);
