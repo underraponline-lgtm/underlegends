@@ -33,6 +33,10 @@ usarCss('sumar2', CSS);
 
 // el bot entra como administrador, con su propio rol (Dlx, 17/11/2026): el mismo link que el kit de cada servidor
 export const BOT_LINK = 'https://discord.com/oauth2/authorize?client_id=1550026808404217926&permissions=8&integration_type=0&scope=bot+applications.commands';
+// 🔐 la segunda opción, SIN Administrador (Dlx, 07/12/2026: «a link that doesn't have admin perms but everything else that is
+// needed so we have 2 options»): lo que revisa /setup (ver, historial, enviar, invitar, apodos, servidor, eventos), los hilos
+// y la voz. Sin expulsar, banear, roles ni canales, que sólo los usa el anti-raid y él los pide aparte (`linkPermisos()`)
+export const BOT_LINK_SIN = BOT_LINK.replace('permissions=8', 'permissions=2269795864398945');
 // DRA es la sede: no compite como los demás socios (`CASA` de bot/tiers.py)
 const CASA = new Set(['DRA']);
 const COLOR_TIER = { 1: 'var(--stv-oro)', 2: 'var(--stv-plata)', 3: 'var(--stv-bronce)' };
@@ -150,6 +154,7 @@ function Pretemporada({ rec3 }) {
           <p>Entra como administrador, con su propio rol: así lee tus llaves y pone el #N en los apodos. Sube su rol por encima de los de tu gente.</p>
           <BotonBot negro />
           <div className="stv-copia"><code>{BOT_LINK.replace('https://', '')}</code><Copiar texto={BOT_LINK} /></div>
+          <p className="stv-pie">¿Prefieres no darle Administrador? <a href={BOT_LINK_SIN} target="_blank" rel="noopener noreferrer">Agrégalo con permisos justos ↗</a> Sirve para casi todo: si tienes canales privados, dale acceso tú.</p>
           <div className="stv-nunca"><b>Lo que nunca hace</b><span>Expulsar ni banear, borrar los mensajes de tu gente ni mandarle privados. Lo sacas cuando quieras.</span></div>
         </li>
         <li className="stv-jor">

@@ -64,6 +64,8 @@
 .stv-lista li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px}
 .stv-lista li::before{content:"";width:9px;height:9px;margin-top:6px;background:#29B298}
 .stv-jor .stv-pie{margin-top:auto;padding-top:10px;border-top:1px solid var(--esc-linea);font-size:13.5px;color:var(--esc-gris)}
+.stv-jor.tuya .stv-pie{margin-top:0;border-color:#C9C9C4;color:#3A3A36}
+.stv-jor.tuya .stv-pie a{color:#D0106A;font-weight:800}
 .stv-nunca{display:grid;gap:4px;border-left:4px solid #E41373;padding:2px 0 2px 10px;margin-top:auto}
 .stv-nunca b{font:700 12.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#D0106A}
 .stv-nunca span{font:600 13.5px/1.4 Archivo,sans-serif;color:#3A3A36}
