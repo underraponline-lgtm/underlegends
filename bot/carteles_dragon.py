@@ -86,11 +86,10 @@ MENSAJES = {
         _r('copa_d', 'Un ranking', 'Compites en **cualquier servidor socio** y todo suma.', _b('👀 Ver más', 'faq:puntos', 1)),
         _r('corazon_m', 'Todos de cero', 'Aquí se **aprende compitiendo**, lleves un día o diez años.', _b('👀 Ver más', 'faq:v2', 1)),
         _r('tilde_v', 'Voto limpio', 'El jurado vota **lo que oyó**. No se compra ni se regala.', _b('👀 Ver más', 'faq:v3', 1)),
-        _im('c_quienes', 'La cola del dragón'),
-        _t('## ¿Cómo llegas hoy?'),
-        _fila(_b('🌱 Soy nuevo', 'faq:nuevo', 3), _b('🎤 Ya rapeo', 'faq:rapeo', 3), _b('🎧 Vengo a oír', 'faq:oir', 3), _b('🏆 Organizo', 'faq:organizo', 3),
-              _b('🌐 La página', WEB)),
-        _t('-# Te contesto sólo a ti.')]),
+        # la página, como una opción más. Aquí hubo un «¿Cómo llegas hoy?» con cinco botones: lo mismo que ya preguntan la
+        # verificación («¿Planeas competir?») y Preséntate («¿Qué buscas?»). Dlx, 22/12/2026: «fíjate las cosas que ya tenemos»
+        _r('brujula_a', 'La página', 'Tu **perfil**, el **ranking** y los **eventos de hoy**, en un solo lugar.', _b('🌐 Abrir', WEB)),
+        _im('c_quienes', 'La cola del dragón')]),
     'guia': ('tutorialguia', 0x7CB518, [
         _im('p_tutorial', 'Cómo funciona'), _im('t_tutorial', 'La Liga en cinco pasos'),
         _r('choque_m', 'Compite', 'En cualquier servidor socio. **Cuanto más lejos llegas** en la llave, más puntos.', _b('👀 Ver más', 'faq:puntos', 1)),

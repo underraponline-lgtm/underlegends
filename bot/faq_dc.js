@@ -19,7 +19,7 @@ const LAM = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/';
 
 export const ACCIONES = ['faq:puntos', 'faq:verif', 'faq:cartas', 'faq:promo',
   // 🐉 «Ver más» en los mensajes del dragón (22/12/2026, Dlx: «que algunos tengan botones para saber más información»)
-  'faq:nuevo', 'faq:rapeo', 'faq:oir', 'faq:organizo', 'faq:v1', 'faq:v2', 'faq:v3', 'faq:v4', 'faq:v5',
+  'faq:v1', 'faq:v2', 'faq:v3', 'faq:v4', 'faq:v5',
   'faq:rango', 'faq:tienda', 'faq:estilos', 'faq:muro'];
 
 const TXT = {
@@ -54,38 +54,6 @@ const TXT = {
       + '- **Gana**: los campeones, las rachas y los récords salen solos en Publicaciones.\n'
       + '-# Y acá, comparte tu música, tus videos y tus redes.',
     botones: [V.enlace('Mis redes', WEB + '/cuenta', '🔗'), V.enlace('Mejores rimas', CANAL.rimas, '🎬'), V.enlace('Publicaciones', WEB + '/publicaciones', '🌟')],
-  },
-  // ── 💙 Quiénes somos: «¿Cómo llegas hoy?». A cada uno, un solo paso ──────────────────────────────────────────
-  nuevo: {
-    color: 0xE41373,
-    texto: '### 👋 Qué bueno que llegaste\n'
-      + 'Aquí al que llega se le saluda, y todos empezamos de cero. No tienes que saber rapear para quedarte.\n'
-      + '- **Hoy, sólo una cosa:** di quién eres y de dónde rapeas. Así ya no entras solo.\n'
-      + '- ¿Ganas de probar? Entra a **cypher primeros pasos**: ahí todos están empezando.',
-    botones: [V.enlace('Presentarme', CANAL.presentate, '👋'), V.enlace('Cypher primeros pasos', CANAL.pasos, '🌱'), V.enlace('Verificarme', CANAL.verificar, '✅')],
-  },
-  rapeo: {
-    color: 0xE41373,
-    texto: '### 🎤 Aquí tienes con quién\n'
-      + 'Compites en cualquiera de los servidores socios y todo suma al mismo ranking: la **Liga Global**.\n'
-      + '- El voto es honesto: el jurado vota lo que oyó, y no se compra ni se regala.\n'
-      + '- ¿Hoy no hay evento a tu hora? Busca a alguien y rapeen igual.',
-    botones: [V.enlace('Eventos de hoy', CANAL.eventos, '🔥'), V.enlace('Buscar batalla', CANAL.batalla, '🎯'), V.enlace('El ranking', WEB + '/ranking', '🏆')],
-  },
-  oir: {
-    color: 0xE41373,
-    texto: '### 🎧 También eres de aquí\n'
-      + 'Puedes quedarte a escuchar o sólo a entrenar. Nadie te va a obligar a prender el micro.\n'
-      + '- Y si un día te dan ganas, hay un cypher para cada nivel.',
-    botones: [V.enlace('Entrar a escuchar', CANAL.cypher, '🎧'), V.enlace('Entrenar', CANAL.entrenar, '🧠'), V.enlace('Ver batallas', WEB + '/reels', '🎬')],
-  },
-  organizo: {
-    color: 0xE41373,
-    texto: '### 🏠 Tu casa, tus reglas\n'
-      + 'No queremos ser el único servidor: crecemos todos. Tus eventos pueden sumar al ranking de la **Liga Global**, y te damos '
-      + 'herramientas, no órdenes.\n'
-      + '- Organizar cansa, y no tienes que hacerlo solo.',
-    botones: [V.enlace('Presentar mi servidor', CANAL.servidores, '🌎'), V.enlace('Los socios', WEB + '/socios', '🤝')],
   },
   // ── 🐉 los cinco valores, con su lámina y «Siguiente» ────────────────────────────────────────────────────────
   v1: { color: 0xE41373, img: 'valor-1', sig: 'v2',
