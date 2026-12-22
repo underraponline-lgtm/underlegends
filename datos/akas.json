@@ -503,7 +503,7 @@
   "tomyhilfiger": "crakero",
   "lizenim": "Mito",
   "elcolesito": "Colesito",
-  "lizeninn": "Mito",
+  "lizeninn": "Lizeninn",
   "ztr": "Shadow",
   "nxux": "NXUZ",
   "nexux": "NXUZ",
@@ -524,7 +524,8 @@
   "magicog": "Magic",
   "theog": "OG",
   "khalil": "LRS",
-  "eldinoco": "Dynoco"
+  "eldinoco": "Dynoco",
+  "mito": "Mito"
  },
  "pares": [
   [
@@ -2650,6 +2651,10 @@
   [
    "Eldinoco",
    "Dynoco"
+  ],
+  [
+   "Mito",
+   "Lizeninn"
   ]
  ],
  "no_confundir": [

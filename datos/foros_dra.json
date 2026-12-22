@@ -2,13 +2,13 @@
  "_leeme": "Las publicaciones del bot en los foros de DRA (servidores-rap, crews y ligas): de cada una, su hilo, su mensaje, su firma y su imagen en R2. Las escribe bot/foros_dra.py --aplicar (paso 2c2f del ciclo) y con esto EDITA en vez de publicar otra. `info_h`: la huella de paneles/foros/info.json (lo que leen los botones). Vacío hasta que Dlx apruebe la vista previa.",
  "crews": {
   "CFM": {
-   "firma": "cdc141a99b0f6f82",
+   "firma": "c50465028943af4b",
    "hilo": "1582142140316647547",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-98fc54f139.png",
-   "img_h": "98fc54f139",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/cfm-e0dc86a15b.png",
+   "img_h": "e0dc86a15b",
    "mas": [],
    "msg": "1582142140316647547",
-   "t": "2026-12-21T16:28:23Z",
+   "t": "2026-12-22T16:23:45Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "d4349e6e440808e6",
+   "firma": "9fc17a58a955beb1",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-22T07:32:50Z",
+   "t": "2026-12-22T16:23:39Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -67,13 +67,13 @@
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los Mentalistas": {
-   "firma": "e21b68604b42d6ea",
+   "firma": "fa4dfefa485fa71e",
    "hilo": "1584608497624940665",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losmentalistas-4c8f6c72e0.png",
-   "img_h": "4c8f6c72e0",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losmentalistas-c3b4abc940.png",
+   "img_h": "c3b4abc940",
    "mas": [],
    "msg": "1584608497624940665",
-   "t": "2026-12-22T02:07:19Z",
+   "t": "2026-12-22T16:23:42Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -169,7 +169,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "eaf26e1717ad80ae",
+ "info_h": "3c1d2774d5b4a5a3",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -679,13 +679,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "242f816f55b27af4",
+   "firma": "2275a35e55b25f64",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-21T16:29:09Z",
+   "t": "2026-12-22T16:23:48Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -746,5 +746,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-22T07:32:55Z"
+ "t": "2026-12-22T16:23:49Z"
 }

@@ -6404,8 +6404,7 @@
     "pts": 52875,
     "racha": "0/1",
     "tg": {
-     "fin": 2,
-     "llave": true
+     "fin": 2
     }
    }
   },
@@ -11794,8 +11793,7 @@
     "tg": {
      "bcasa": true,
      "fin": 2,
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "URBF": {
@@ -17131,6 +17129,20 @@
     "racha": "0/0"
    }
   },
+  "SINEDITSR": {
+   "SR": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "SINTEXT": {
    "FFA": {
     "duelos": "",
@@ -21132,8 +21144,7 @@
     "tg": {
      "bcasa": true,
      "fin": 2,
-     "fund": true,
-     "llave": true
+     "fund": true
     }
    },
    "WOF": {

@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-22T08:05:12Z",
+ "t": "2026-12-22T16:21:59Z",
  "sv": {
   "SR": {
    "filas": [
@@ -439,7 +439,16 @@
      ""
     ]
    ],
-   "sumado": [],
+   "sumado": [
+    {
+     "n": 831,
+     "evento": "SNAKE NAVIRAP",
+     "dia": "2026-12-21",
+     "rango": "2",
+     "puntos": [],
+     "fuera": []
+    }
+   ],
    "pendiente": [],
    "oficial": {
     "dia": "2026-11-14",
@@ -678,18 +687,18 @@
      "Oasis"
     ],
     [
+     "Snow",
+     "co",
+     8155,
+     485,
+     "Snow"
+    ],
+    [
      "Pichulamc",
      "ar",
      8130,
      490,
      "PichulaMc"
-    ],
-    [
-     "Snow",
-     "co",
-     8045,
-     375,
-     "Snow"
     ],
     [
      "Makma",
@@ -911,8 +920,8 @@
     [
      "MCO",
      "ar",
-     1725,
-     400,
+     1835,
+     510,
      "MCO"
     ],
     [
@@ -986,6 +995,13 @@
      "Mark"
     ],
     [
+     "AGUSTIN LA RELIQUIA",
+     "uy",
+     1160,
+     210,
+     "EIDP"
+    ],
+    [
      "kminant",
      "ar",
      1150,
@@ -1000,13 +1016,6 @@
      "Delux"
     ],
     [
-     "AGUSTIN LA RELIQUIA",
-     "uy",
-     1050,
-     100,
-     "EIDP"
-    ],
-    [
      "Kain",
      "pr",
      1024,
@@ -1019,6 +1028,13 @@
      985,
      0,
      "Trot"
+    ],
+    [
+     "Gocho",
+     "ve",
+     950,
+     350,
+     "Gocho"
     ],
     [
      "Mau KC en Spotify",
@@ -1040,13 +1056,6 @@
      900,
      0,
      "Eze"
-    ],
-    [
-     "Gocho",
-     "ve",
-     900,
-     300,
-     "Gocho"
     ],
     [
      "Mati Cerna",
@@ -1259,6 +1268,13 @@
      "Miniboy"
     ],
     [
+     "Prosu",
+     "co",
+     510,
+     110,
+     "Prosu"
+    ],
+    [
      "Richard",
      "ec",
      500,
@@ -1383,13 +1399,6 @@
      410,
      300,
      "Monet"
-    ],
-    [
-     "Prosu",
-     "co",
-     400,
-     0,
-     "Prosu"
     ],
     [
      "Luzzano",
@@ -1726,6 +1735,13 @@
      150,
      0,
      "BastyRetro"
+    ],
+    [
+     "Ellocoesedeahi",
+     "",
+     150,
+     150,
+     ""
     ],
     [
      "Leandro Katana",
@@ -2482,14 +2498,39 @@
        200
       ],
       [
+       "Gocho",
+       "Campeón",
+       200
+      ],
+      [
+       "Ellocoesedeahi",
+       "Subcampeón",
+       150
+      ],
+      [
        "Leandro Katana",
        "Subcampeón",
        150
       ],
       [
-       "Gocho",
-       "Subcampeón",
-       150
+       "Prosu",
+       "Tercero",
+       110
+      ],
+      [
+       "MCO",
+       "Tercero",
+       110
+      ],
+      [
+       "Snow",
+       "Tercero",
+       110
+      ],
+      [
+       "EIDP",
+       "Tercero",
+       110
       ]
      ],
      "fuera": []
@@ -2515,7 +2556,8 @@
   "478": "2",
   "496": "2",
   "553": "2",
-  "631": "2"
+  "631": "2",
+  "831": "2"
  },
  "nombres": {
   "1476311763912757420": "SCazulo",
@@ -2528,6 +2570,7 @@
   "1574183742329852005": "nc",
   "1271260378654969947": "Lrs la sustancia💫",
   "1523082259870257315": "Nc",
-  "1573638520981954641": "Kuni"
+  "1573638520981954641": "Kuni",
+  "789533985172619305": "Ellocoesedeahi"
  }
 }

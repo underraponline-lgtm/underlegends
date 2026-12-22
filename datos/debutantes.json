@@ -4460,6 +4460,17 @@
    "vence": "2026-11-20T22:23:00+00:00",
    "vencido": true
   },
+  "SINEDITSR": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-21T23:13:43+00:00",
+   "did": "",
+   "evento": "SNAKE NAVIRAP",
+   "n": 831,
+   "sv": "SR",
+   "vence": "2026-12-28T23:13:43+00:00",
+   "vencido": false
+  },
   "SKONE": {
    "con": null,
    "cumplido": "",

@@ -531,7 +531,31 @@
   [
    "Park ji sunk",
    "Oasis"
-  ], ["w/ Park Ji-Sung", "Oasis"], ["nachonc", "NC"], ["nachonc_", "NC"], ["nc02467", "NC"], ["Zafe", "Zafeyn"], ["SAFEYN", "Zafeyn"],
+  ],
+  [
+   "w/ Park Ji-Sung",
+   "Oasis"
+  ],
+  [
+   "nachonc",
+   "NC"
+  ],
+  [
+   "nachonc_",
+   "NC"
+  ],
+  [
+   "nc02467",
+   "NC"
+  ],
+  [
+   "Zafe",
+   "Zafeyn"
+  ],
+  [
+   "SAFEYN",
+   "Zafeyn"
+  ],
   [
    "Magic OG",
    "Magic"
@@ -547,6 +571,10 @@
   [
    "Eldinoco",
    "Dynoco"
+  ],
+  [
+   "Mito",
+   "Lizeninn"
   ]
  ],
  "no_confundir": [
@@ -662,8 +690,15 @@
   ]
  ],
  "por_bandera": {
-  "dante": {"ar": "Delux", "mx": "Dantemx"},
-  "nexus": {"co": "SONIC_DORADITO", "pe": "NXUZ", "": "NXUZ"}
+  "dante": {
+   "ar": "Delux",
+   "mx": "Dantemx"
+  },
+  "nexus": {
+   "co": "SONIC_DORADITO",
+   "pe": "NXUZ",
+   "": "NXUZ"
+  }
  },
  "por_servidor": {
   "DDF": {
