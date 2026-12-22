@@ -11,6 +11,15 @@
   ],
   "cambios": [
   {
+   "version": "9.45",
+   "dia": "2026-12-22",
+   "cuando": "2026-12-22T12:09:00-05:00",
+   "titulo": "Los mensajes de DRA, con títulos grandes",
+   "items": [
+    "Cada mensaje abre con su título centrado y cada opción se lee de un vistazo."
+   ]
+  },
+  {
    "version": "9.44",
    "dia": "2026-12-22",
    "cuando": "2026-12-22T11:57:00-05:00",

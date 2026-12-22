@@ -22,8 +22,8 @@ const pn = P.panelMsg();
 ok(!V.medir(pn, { filasAdentro: true }).problemas.length && (pn.flags & V.V2) && !(pn.flags & V.EFIMERO), 'el panel: V2, público y dentro de los topes', entra(pn));
 ok(todos(pn).filter((c) => String(c.custom_id).startsWith('pos:p:')).map((c) => c.custom_id.slice(6)).join() === 'org,jur,host,dj,web',
   'cada puesto con su botón: Organizador, Jurado, Host, DJ y Staff de la página');
-ok(todos(pn).some((c) => c.custom_id === 'pos:como') && todos(pn).some((c) => c.custom_id === 'pos:ben') && todos(pn).filter((c) => c.type === 12).length === 2,
-  '«¿Cómo funciona?», «Beneficios», la portada y una sola cola');
+ok(todos(pn).some((c) => c.custom_id === 'pos:como') && todos(pn).some((c) => c.custom_id === 'pos:ben') && todos(pn).filter((c) => c.type === 12).length === 3,
+  '«¿Cómo funciona?», «Beneficios», la portada, el título y una sola cola');
 ok(textos(pn).includes('todos los servidores que buscan staff') && !/—/.test(textos(pn)), 'el texto dice lo de «a todos» y sin rayas largas');
 for (const [que, m] of [['cómo', P.comoMsg(6)], ['beneficios', P.beneficiosMsg()]]) ok(!entra(m) && (m.flags & V.EFIMERO), que + ': efímero y dentro de los topes', entra(m));
 ok(textos(P.comoMsg(6)).includes('<#' + P.CANAL_VERIFICAR + '>') && textos(P.panelMsg()).includes('<#' + P.CANAL_TICKETS + '>') && textos(P.comoMsg(6)).includes('6 servidores más') && textos(P.beneficiosMsg()).includes('promocionar la página') && textos(P.beneficiosMsg()).includes('Pase Premium'),

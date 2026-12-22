@@ -45,7 +45,7 @@ export function panelMsg() {
   const menu = (id, ph, min, max, xs) => V.fila({ type: 3, custom_id: id, placeholder: ph, min_values: min, max_values: max,
     options: xs.map((p) => Object.assign({ label: p.n, value: p.id, emoji: { name: p.e } }, p.d ? { description: p.d } : {})) });
   return DR.panel(DR.COL.avisos, [DR.im('p_avisos', 'Qué quieres saber'),
-    V.T('## Tú eliges qué te suena\nMarca sólo lo que te interesa: lo que no marques, **no te llega**.\n**⚔️\u00a0Eventos**  **🎤\u00a0Cyphers**  **🎲\u00a0Dinámicas**'), DR.AIRE,
+    DR.titulo('avisos', 'Tú eliges qué te suena'), V.T('Marca sólo lo que te interesa: lo que no marques, **no te llega**.'),
     menu('pg:sel', '🔔 Marca tus avisos', 0, PINGS.length, PINGS),
     menu('pg:perfil', '🎭 Tu perfil', 0, PERFIL.length, PERFIL),
     menu('pg:genero', '👤 Hombre o mujer (una sola vez)', 1, 1, GENERO),

@@ -4534,7 +4534,7 @@ console.log('\n✅ VERIFICARSE EN DISCORD\n');
   const p = VD.panelMsg();
   const sel = PZ(p, 3)[0] || {};
   ok('el panel: la portada y la cola del dragón, y el menú con los 21 países y su bandera', (p.flags & 32768) && !(p.flags & 64)
-    && PZ(p, 12).length === 2 && sel.custom_id === 'vdc:pais' && sel.options.length === 21 && sel.options[2].emoji.name === '🇦🇷'
+    && PZ(p, 12).length === 3 && sel.custom_id === 'vdc:pais' && sel.options.length === 21 && sel.options[2].emoji.name === '🇦🇷'
     && !/\bvos\b|ten[ée]s|pod[ée]s/.test(TX(p)), JSON.stringify(sel).slice(0, 120));
   ok('una imagen que no es de R2 no entra al panel', PZ(VD.panelMsg('https://otro.com/x.png'), 12)
     .every((g) => g.items[0].media.url.startsWith('https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/')));

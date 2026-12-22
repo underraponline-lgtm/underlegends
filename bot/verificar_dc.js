@@ -146,10 +146,10 @@ export const imgValida = (u) => typeof u === 'string' && u.startsWith(R2_PANELES
  * (bot/paneles_img/verificate.png, 16:9) arriba de todo, como galería: un banner se lee mejor que una miniatura
  */
 export function panelMsg() {
-  return DR.panel(DR.COL.verificate, [DR.im('p_verificate', 'Verifícate'), V.T('## Entra a la Liga en un minuto'),
-    DR.fila('n1', 'Elige tu país', 'En el menú de abajo. Es la **bandera** que lleva tu tarjeta.', null, ['🌎 21 países']),
-    DR.fila('n2', 'Sigue los pasos', 'Escribes tu **AKA** y el bot te va guiando. Sólo lo ves tú.', null, ['🎤 Tu AKA', '🔒 Sólo tú']),
-    DR.fila('n3', 'Sale tu tarjeta', 'La de Servidor, con tu foto y tu nombre. Desde ahí, lo que compitas queda a tu nombre.', null, ['🃏 Tarjeta', '🏆 Ranking', '🌐 Página']),
+  return DR.panel(DR.COL.verificate, [DR.im('p_verificate', 'Verifícate'), DR.titulo('verificate', 'Entra en un minuto'),
+    DR.fila('n1', 'Elige tu país', 'En el menú de abajo. Es la **bandera** que lleva tu tarjeta.'),
+    DR.fila('n2', 'Sigue los pasos', 'Escribes tu **AKA** y el bot te va guiando. Sólo lo ves tú.'),
+    DR.fila('n3', 'Sale tu tarjeta', 'La de Servidor, con tu foto. Desde ahí, lo que compitas **queda a tu nombre**.'),
     DR.im('c_verificate'), V.fila(menuPaises('vdc:pais', '🌎 Elige tu país')),
     V.T('-# ¿Tu país no está en la lista? Avísale a un admin.')]);
 }

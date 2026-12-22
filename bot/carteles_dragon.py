@@ -70,85 +70,84 @@ def _fila(*b):
 
 
 def _r(ico, titulo, que, boton=None, palabras=()):
-    """Una fila: su ícono, el título, qué es (letra normal: en gris chiquito el medio se veía vacío, Dlx, 22/12/2026) y sus
-    palabras con emoji, que un espacio duro mantiene juntas en el celular. Con `boton`, el botón va a la derecha."""
-    s = '### <:dr_%s:%s> %s\n%s' % (ico, P['emo'].get(ico, '0'), titulo, que)
+    """Una fila: su ícono, el título grande y qué es, con lo importante en negrita. `palabras` con emoji, sólo si
+    son un dato (Dlx, 22/12/2026: «no todo tiene que tener mini tag»). Con `boton`, el botón va a la derecha."""
+    s = '## <:dr_%s:%s> %s\n%s' % (ico, P['emo'].get(ico, '0'), titulo, que)
     if palabras:
         s += '\n**' + '**  **'.join(x.replace(' ', '\u00a0') for x in palabras) + '**'
     return {'type': 9, 'components': [_t(s)], 'accessory': boton} if boton else _t(s)
 
 
-AIRE = {'type': 14, 'divider': False, 'spacing': 1}
-
-
 #: `clave (la misma de datos/dra_hub.json): (canal, color, [piezas])`
 MENSAJES = {
     'somos': ('quienessomos', 0xE41373, [
-        _im('p_quienes', 'Faltas tú: un dragón hecho con la gente de la Liga'),
-        _t('## Somos Under Legends\nArmamos la **Liga Global de Freestyle en Español**. DRA es su casa 🏠'), AIRE,
-        _r('copa_d', 'Un solo ranking', 'Compites en cualquier servidor socio y todo suma.', _b('👀 Ver más', 'faq:puntos', 1), ('🌎 Muchos servidores', '🏆 Un ranking')),
-        _r('corazon_m', 'Todos de cero', 'Aquí se aprende compitiendo, lleves un día o diez años.', _b('👀 Ver más', 'faq:v2', 1), ('🌱 Nuevos', '🔥 Con experiencia')),
-        _r('tilde_v', 'Voto limpio', 'El jurado vota lo que oyó. No se compra ni se regala.', _b('👀 Ver más', 'faq:v3', 1), ('👂 Se escucha', '🚫 No se vende')),
+        _im('p_quienes', 'Faltas tú: un dragón hecho con la gente de la Liga'), _im('t_quienes', 'Somos Under Legends'),
+        _t('Armamos la **Liga Global de Freestyle en Español**. DRA es su casa 🏠'),
+        _r('copa_d', 'Un ranking', 'Compites en **cualquier servidor socio** y todo suma.', _b('👀 Ver más', 'faq:puntos', 1)),
+        _r('corazon_m', 'Todos de cero', 'Aquí se **aprende compitiendo**, lleves un día o diez años.', _b('👀 Ver más', 'faq:v2', 1)),
+        _r('tilde_v', 'Voto limpio', 'El jurado vota **lo que oyó**. No se compra ni se regala.', _b('👀 Ver más', 'faq:v3', 1)),
         _im('c_quienes', 'La cola del dragón'),
-        _t('### ¿Cómo llegas hoy?'),
+        _t('## ¿Cómo llegas hoy?'),
         _fila(_b('🌱 Soy nuevo', 'faq:nuevo', 3), _b('🎤 Ya rapeo', 'faq:rapeo', 3), _b('🎧 Vengo a oír', 'faq:oir', 3), _b('🏆 Organizo', 'faq:organizo', 3),
               _b('🌐 La página', WEB)),
         _t('-# Te contesto sólo a ti.')]),
     'guia': ('tutorialguia', 0x7CB518, [
-        _im('p_tutorial', 'Cómo funciona'), _t('## La Liga en cinco pasos'), AIRE,
-        _r('choque_m', 'Compite', 'En cualquier servidor socio. Cuanto más lejos llegas en la llave, más puntos.', _b('👀 Ver más', 'faq:puntos', 1), ('⚔️ Llaves', '🌎 Un ranking')),
-        _r('cartas_a', 'Tu tarjeta crece', 'La primera sale al verificarte. Las otras se ganan.', _b('👀 Ver más', 'faq:cartas', 1), ('🃏 Son cuatro', '📈 Cambian contigo')),
-        _r('copa_d', 'Tu rango', 'Mide qué tan bien compites, no cuánto.', _b('👀 Ver más', 'faq:rango', 1), ('🎯 Desde 10 eventos', '👑 De E a SSS')),
-        _r('estrella_p', 'Sube tu Pase', 'Cumple las Tareas del día, de la semana y de la temporada.', _b('⭐ Mi Pase', 'pse:pase', 3), ('✅ Tareas', '🎁 Premios')),
-        _r('moneda_v', 'Tus Puntos', 'Los gastas en tu carta y en tu perfil.', _b('👀 Ver más', 'faq:tienda', 1), ('🖼️ Marcos', '🎨 Fondos', '🏷️ TAGs')),
+        _im('p_tutorial', 'Cómo funciona'), _im('t_tutorial', 'La Liga en cinco pasos'),
+        _r('choque_m', 'Compite', 'En cualquier servidor socio. **Cuanto más lejos llegas** en la llave, más puntos.', _b('👀 Ver más', 'faq:puntos', 1)),
+        _r('cartas_a', 'Tu tarjeta', 'Son **cuatro**. La primera sale al verificarte; las otras se ganan.', _b('👀 Ver más', 'faq:cartas', 1)),
+        _r('copa_d', 'Tu rango', 'Mide **qué tan bien** compites. De E a SSS, desde los 10 eventos.', _b('👀 Ver más', 'faq:rango', 1)),
+        _r('estrella_p', 'Sube tu Pase', 'Cumple las **Tareas** del día, de la semana y de la temporada.', _b('⭐ Mi Pase', 'pse:pase', 3)),
+        _r('moneda_v', 'Tus Puntos', 'Los gastas en **marcos, fondos y TAGs** para tu carta y tu perfil.', _b('👀 Ver más', 'faq:tienda', 1)),
         _im('c_tutorial', 'La cola del dragón'),
         _fila(_b('📖 Abrir la Guía', WEB + '/guia'), _b('🔥 Eventos de hoy', DRA + '1500690475089399858'),
               _b('🐣 Para los nuevos', DRA + '1516285712805265519')),
         _t('-# Pide tu tarjeta cuando quieras con `/card`.')]),
     'pase': ('paserapero', 0x6A35FF, [
-        _im('p_pase', 'Pase rapero'),
-        _t('## Sube de nivel rapeando\nCada nivel trae algo. Con el **nivel 1** sale tu tarjeta de Temporada 🃏'), AIRE,
-        _r('estrella_p', 'Tu nivel', 'Mira dónde vas y qué premio te toca.', _b('⭐ Mi Pase', 'pse:pase', 3), ('📈 Tu nivel', '🎁 Lo que sigue')),
-        _r('tilde_v', 'Tus Tareas', 'Cada una que cumples te sube.', _b('✅ Ver', 'pse:tareas', 3), ('☀️ Del día', '📅 De la semana', '🏁 De la temporada')),
-        _r('brujula_a', 'El camino', 'Todos los niveles y lo que trae cada uno.', _b('🗺️ Ver', 'pse:track', 1), ('🔓 Niveles', '🎁 Premios')),
+        _im('p_pase', 'Pase rapero'), _im('t_pase', 'Sube de nivel rapeando'),
+        _t('Cada nivel trae algo. Con el **nivel 1** sale tu tarjeta de Temporada 🃏'),
+        _r('estrella_p', 'Tu nivel', 'Mira **dónde vas** y qué premio te toca.', _b('⭐ Mi Pase', 'pse:pase', 3)),
+        _r('tilde_v', 'Tus Tareas', 'Las del **día**, la **semana** y la **temporada**. Cada una te sube.', _b('✅ Ver', 'pse:tareas', 3)),
+        _r('brujula_a', 'El camino', '**Todos los niveles** y lo que trae cada uno.', _b('🗺️ Ver', 'pse:track', 1)),
         _im('c_pase', 'La cola del dragón'), _fila(_b('🎫 Abrir mi Pase', WEB + '/pase')),
         _t('-# Te contesto sólo a ti. Primero verifícate en {#verificateaqui}.')]),
     'dudas': ('dudas', 0xF0900C, [
-        _im('p_dudas', 'Pregunta sin miedo'),
-        _t('## Escribe tu duda aquí ✍️\nTe responden la comunidad o el staff. Lo de siempre ya tiene respuesta:'), AIRE,
-        _r('copa_d', '¿Cómo sumo puntos?', 'Compitiendo en cualquier servidor de la Liga.', _b('👀 Ver', 'faq:puntos', 1), ('⚔️ Llaves', '🏆 Temporada')),
-        _r('tilde_v', '¿Cómo me verifico?', 'Eliges tu país y el bot te guía. Es lo primero.', _b('👀 Ver', 'faq:verif', 1), ('🌎 Tu país', '🎤 Tu AKA')),
-        _r('cartas_m', '¿Y mis tarjetas?', 'La primera sale al verificarte. Mira cómo ganar las otras.', _b('👀 Ver', 'faq:cartas', 1), ('🃏 Son cuatro',)),
+        _im('p_dudas', 'Pregunta sin miedo'), _im('t_dudas', 'Escribe tu duda aquí'),
+        _t('Te responden la comunidad o el staff. Lo de siempre **ya tiene respuesta**:'),
+        _r('copa_d', 'Sumar puntos', 'Compitiendo en **cualquier servidor** de la Liga.', _b('👀 Ver', 'faq:puntos', 1)),
+        _r('tilde_v', 'Verificarme', 'Eliges **tu país** y el bot te guía. Es lo primero.', _b('👀 Ver', 'faq:verif', 1)),
+        _r('cartas_m', 'Mis tarjetas', 'La primera sale al verificarte. Mira cómo **ganar las otras**.', _b('👀 Ver', 'faq:cartas', 1)),
         _im('c_dudas', 'La cola del dragón'), _fila(_b('📖 La Guía', WEB + '/guia'), _b('🎟️ Abrir un ticket', DRA + '1498326838576156904')),
         _t('-# Las respuestas de los botones te llegan sólo a ti.')]),
     'estilos': ('objetivos', 0xC2185B, [
-        _im('p_objetivos', 'Elige tu estilo'),
-        _t('## Muestra cómo rapeas\nHay **18 estilos** y tu tarjeta Competitiva lleva hasta tres 🎭'), AIRE,
-        _r('mascara_m', 'Los 18 estilos', 'Elige los que mejor te describen.', _b('👀 Ver', 'faq:estilos', 1), ('⚔️ Ataque', '🎯 Foco', '🧠 Cabeza')),
+        _im('p_objetivos', 'Elige tu estilo'), _im('t_objetivos', 'Muestra cómo rapeas'),
+        _t('Hay **18 estilos** y tu tarjeta Competitiva lleva hasta tres 🎭'),
+        _r('mascara_m', 'Los 18 estilos', 'De **ataque**, de **foco** y de **cabeza**. Elige los que mejor te describen.', _b('👀 Ver', 'faq:estilos', 1)),
         _r('cartas_a', 'Los espacios', 'Cada uno se abre cuando llegas a sus eventos.', None, ('1️⃣ A los 10', '2️⃣ A los 20', '3️⃣ A los 40')),
-        _r('copa_d', 'El nivel, del 1 al 3', 'Compite en los eventos de estilo de DRA.', None, ('🥉 Uno te da el 1', '🥈 Tres te dan el 2', '🏆 El podio te sube uno más')),
+        _r('copa_d', 'El nivel, del 1 al 3', 'Compite en los **eventos de estilo** de DRA: uno te da el 1 y tres te dan el 2. El podio te sube uno más.'),
         _im('c_objetivos', 'La cola del dragón'),
         _fila(_b('🎭 Elegir mi estilo', WEB + '/inventario/competitivo/juego'), _b('🔥 Los eventos', WEB + '/eventos'))]),
     'publicaciones': ('publicaciones', 0x2F7FD0, [
-        _im('p_publicaciones', 'Lo que pasa hoy'), _t('## El muro de toda la Liga\nSales solo, no hay que pedirlo: **sólo compite** 🎤'), AIRE,
-        _r('copa_d', 'Campeones', 'Quién ganó, en qué evento y en qué servidor.', None, ('🏆 Títulos', '🥇 Récords')),
-        _r('huevo_m', 'Debuts', 'Los que compiten por primera vez. Felicítalos.', None, ('🐣 Primer evento', '👏 Felicitar')),
-        _r('estrella_p', 'Rachas y crews', 'Los que vienen subiendo, solos o con su gente.', None, ('🔥 Rachas', '🛡️ Crews')),
+        _im('p_publicaciones', 'Lo que pasa hoy'), _im('t_publicaciones', 'El muro de la Liga'),
+        _t('Sales solo, no hay que pedirlo: **sólo compite** 🎤'),
+        _r('copa_d', 'Campeones', 'Quién ganó, en **qué evento** y en **qué servidor**.'),
+        _r('huevo_m', 'Debuts', 'Los que compiten **por primera vez**. Felicítalos.'),
+        _r('estrella_p', 'Rachas y crews', 'Los que **vienen subiendo**, solos o con su gente.'),
         _im('c_publicaciones', 'La cola del dragón'),
         _fila(_b('💡 ¿Cómo salgo aquí?', 'faq:muro', 1), _b('🌟 Ver Publicaciones', WEB + '/publicaciones'))]),
     'promo': ('promocionate', 0x00A6FB, [
-        _im('p_promo', 'Que te oigan'), _t('## Comparte lo tuyo aquí\n**🎵\u00a0Tu música**  **🎬\u00a0Tus videos**  **📱\u00a0Tus redes**'), AIRE,
-        _r('mega_o', 'Que te vean', 'Consejos para que la Liga te encuentre.', _b('💡 ¿Cómo?', 'faq:promo', 1), ('👤 Tu perfil', '🎬 Tus clips')),
-        _r('corazon_m', 'Tus redes', 'En tu perfil las ve todo el que entra.', _b('🔗 Ponerlas', WEB + '/cuenta'), ('📸 Instagram', '🎵 TikTok', '▶️ YouTube')),
-        _r('micro_a', 'Compite grabado', 'Los mejores momentos salen en nuestras redes.', _b('🎬 Ver', DRA + '1574674136167354470'), ('🎥 Grabado', '🔥 Mejores rimas')),
+        _im('p_promo', 'Que te oigan'), _im('t_promo', 'Comparte lo tuyo aquí'),
+        _t('Tu **música** 🎵 tus **videos** 🎬 y tus **redes** 📱'),
+        _r('mega_o', 'Que te vean', 'Consejos para que la Liga **te encuentre**.', _b('💡 ¿Cómo?', 'faq:promo', 1)),
+        _r('corazon_m', 'Tus redes', 'En **tu perfil** las ve todo el que entra.', _b('🔗 Ponerlas', WEB + '/cuenta')),
+        _r('micro_a', 'Sal en video', 'Los **mejores momentos** salen en nuestras redes.', _b('🎬 Ver', DRA + '1574674136167354470')),
         _im('c_promo', 'La cola del dragón')]),
     # 🛍️ la presentación de la Tienda; la vitrina de cada día y «Todo lo de la Tienda» son otros mensajes (bot/buzon_dc.py)
     'tienda': ('tienda', 0xE7B622, [
-        _im('p_tienda', 'La Tienda'),
-        _t('## Ponle estilo a tu carta\nTodos arrancan con **5.000 Puntos de Tienda** 🪙'), AIRE,
-        _r('huevo_m', 'Las tapadas', 'Destápalas gratis: puede salir algo sólo para ti.', _b('🥚 Mis ofertas', 'bzn:vit', 3), ('🎁 Gratis', '✨ Sorpresa')),
-        _r('moneda_v', 'Tus Puntos', 'Cómo se ganan y en qué se gastan. No cambian tu ranking.', _b('👀 Ver más', 'faq:tienda', 1), ('🎯 Caza', '🔥 Racha', '🏅 Awards')),
-        _r('cartas_a', 'Lo tuyo', 'Lo que ya tienes: póntelo o quítatelo cuando quieras.', _b('🎒 Inventario', WEB + '/inventario'), ('🖼️ Marcos', '🎨 Fondos', '🏷️ TAGs')),
+        _im('p_tienda', 'La Tienda'), _im('t_tienda', 'Ponle estilo a tu carta'),
+        _t('Todos arrancan con **5.000 Puntos de Tienda** 🪙'),
+        _r('huevo_m', 'Las tapadas', 'Destápalas **gratis**: puede salir algo sólo para ti.', _b('🥚 Mis ofertas', 'bzn:vit', 3)),
+        _r('moneda_v', 'Tus Puntos', 'Cómo se **ganan** y en qué se **gastan**. No cambian tu ranking.', _b('👀 Ver más', 'faq:tienda', 1)),
+        _r('cartas_a', 'Lo tuyo', 'Tus **marcos, fondos y TAGs**: póntelos cuando quieras.', _b('🎒 Inventario', WEB + '/inventario')),
         _im('c_tienda', 'La cola del dragón'), _fila(_b('🛍️ Abrir la Tienda', WEB + '/tienda')),
         _t('-# Abajo está la vitrina de hoy: cambia todos los días a las 12 AM ET.')]),
 }
@@ -160,11 +159,11 @@ def cuerpo_mw(archivo):
     al entrar (Dlx, 06/12/2026)."""
     return {'flags': V2, 'content': None, 'embeds': [], 'attachments': [{'id': 0, 'filename': archivo}], 'allowed_mentions': {'parse': []},
             'components': [{'type': 17, 'accent_color': 0xC98A3A, 'components': [
-                _im('p_mw', 'Se busca'),
-                _t('## Los más buscados\nCada semana hay nuevos. Le ganas a uno y te llevas su **recompensa** 💰'), AIRE,
-                _r('mira_m', '¿Te buscan?', 'Mira tu precio y a quién puedes cazar.', _b('🎯 Mi caza', 'mw:yo', 3), ('💰 Tu precio', '👀 Tus presas')),
-                _r('moneda_v', 'Ponle precio', 'Pon Puntos de Tienda sobre quien quieras. Nadie ve que fuiste tú.', _b('🪙 Ir', WEB + '/tienda'), ('🤫 En secreto',)),
-                _r('copa_d', 'Los cazadores', 'Quién ha cobrado más recompensas.', _b('🏆 Ver', WEB + '/ranking/mw')),
+                _im('p_mw', 'Se busca'), _im('t_mw', 'Los más buscados'),
+                _t('Cada semana hay nuevos. Le ganas a uno y te llevas su **recompensa** 💰'),
+                _r('mira_m', '¿Te buscan?', 'Mira **tu precio** y a quién puedes cazar.', _b('🎯 Mi caza', 'mw:yo', 3)),
+                _r('moneda_v', 'Ponle precio', 'Pon Puntos de Tienda sobre quien quieras, **en secreto**.', _b('🪙 Ir', WEB + '/tienda')),
+                _r('copa_d', 'Los cazadores', 'Quién ha cobrado **más recompensas**.', _b('🏆 Ver', WEB + '/ranking/mw')),
                 {'type': 12, 'items': [{'media': {'url': 'attachment://' + archivo}, 'description': 'Los cazadores'}]},
                 _im('c_mw', 'La cola del dragón')]}]}
 
@@ -216,7 +215,7 @@ def subir(carpeta):
             Image.open(f).save(r, quality=88, method=5)
         h = hashlib.sha256(open(r, 'rb').read()).hexdigest()[:8]
         return n, kit.subir(r, 'dragon/%s-%s.webp' % (n, h), 'image/webp')
-    fs = [f for g in ('p_*.png', 'p_*.webp', 'c_*.png', 'o_*.png') for f in glob.glob(os.path.join(carpeta, g))]
+    fs = [f for g in ('p_*.png', 'p_*.webp', 't_*.png', 'c_*.png', 'o_*.png') for f in glob.glob(os.path.join(carpeta, g))]
     with ThreadPoolExecutor(4) as ex:
         for n, u in ex.map(una, fs):
             d['img'][n] = u
@@ -274,7 +273,7 @@ def _self_check():
            and all(len(f['components']) <= 5 for f in todas(c, 1)),
            '%s: entra en 40 piezas, y sus %d botones los contesta el bot sin repetirse' % (k, len(ids)))
     largos = [m for x in MENSAJES.values() for y in x[2] if y['type'] == 9
-              for m in re.findall(r'### <:\w+:\d+> (.+)', y['components'][0]['content']) if len(m) > 18]
+              for m in re.findall(r'## <:\w+:\d+> (.+)', y['components'][0]['content']) if len(m) > 15]
     ok(not largos, 'los títulos de las filas con botón entran en el celular %s' % (largos or ''))
     import paneles_dra as PD
     ok(not set(MENSAJES) & {x[0] for x in PD.CARTELES}, 'ninguno está también en CARTELES (los dos escribirían el mismo mensaje)')

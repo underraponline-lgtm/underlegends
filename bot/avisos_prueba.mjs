@@ -6726,7 +6726,7 @@ const ok = (cond, que, det) => {
   const tx0 = JSON.stringify(p0);
   // 14/12/2026: el panel es de control (una sección por actividad y un menú con «Ya no puedo»), ya no «3 de 8»
   ok((p0.flags & 32768) && !(p0.flags & 64) && /Para los nuevos/.test(tx0) && /Competencia\\n[^\"]*?👥 3 anotados\*\* · Faltan 5 para el grupo/.test(tx0)
-    && /Cypher\\n[^\"]*?👥 4 anotados\*\* · ✅ ¡Hay grupo!/.test(tx0) && /Entrenamiento\\n[^\"]*?👥 0 anotados\*\* · Faltan 3/.test(tx0)
+    && /Cypher\\n[^\"]*?👥 4 anotados\*\* · ✅ ¡Hay grupo!/.test(tx0) && /Entrenar\\n[^\"]*?👥 0 anotados\*\* · Faltan 3/.test(tx0)
     && ['evn:comp', 'evn:cypher', 'evn:din', 'evn:entr', 'evn:menu'].every((c) => tx0.includes('"' + c + '"')) && /"value":"no"/.test(tx0),
   'el panel: V2, público, un contador y un botón por actividad, y «Ya no puedo» en el menú', tx0.slice(0, 300));
   ok(/Competencia\\n[^\"]*?👥 9 anotados\*\* · ✅ ¡Hay grupo!/.test(JSON.stringify(NU.panelMsg({ comp: 9 }))), 'pasado el primer grupo, dice que hay grupo');

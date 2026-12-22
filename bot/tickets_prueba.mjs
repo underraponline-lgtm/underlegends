@@ -21,7 +21,7 @@ const pn = T.panelMsg();
 ok(!entra(pn) && (pn.flags & V.V2) && T.FILAS.map((f) => f[0]).sort().join() === Object.keys(T.TIPOS).sort().join()
   && todos(pn).filter((c) => c.type === 2 && c.custom_id).map((c) => c.custom_id).join() === 'tk:p:rep,tk:p:duda,tk:p:web,tk:p:col,tk:p:ape'
   && todos(pn).some((c) => c.type === 2 && String(c.url).endsWith('/' + T.CANAL_QUEJAS)), 'el panel: los seis tipos, cada uno con su botón (las quejas de eventos, a su canal)', entra(pn));
-ok(todos(pn).filter((c) => c.type === 12).length === 2 && T.FILAS.every((f) => f[1].length <= 18), 'la portada y una sola cola; y los títulos entran en el celular');
+ok(todos(pn).filter((c) => c.type === 12).length === 3 && T.FILAS.every((f) => f[1].length <= 18), 'la portada, el título y una sola cola; y los títulos entran en el celular');
 ok(!/—/.test(textos(pn)) && textos(pn).includes('hilo privado'), 'el texto: un hilo privado, sin rayas largas');
 ok(textos(pn).includes('<#' + T.CANAL_QUEJAS + '>') && textos(pn).includes('<#' + T.CANAL_DUDAS + '>') && textos(pn).includes('<#' + T.CANAL_GUIA + '>'),
   'el panel nombra los canales: quejas (Salón), dudas y la guía');

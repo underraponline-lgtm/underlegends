@@ -185,7 +185,7 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
     const n = Number(c[a.id]) || 0;
     const hay = n >= a.grupo;
     const estado = hay ? '✅ ¡Hay grupo! Estamos armando el día' : 'Faltan ' + (meta(n, a.grupo) - n) + ' para el grupo';
-    return DR.fila(DR.ACT[a.id], a.nombre, CORTO[a.id] + '\n**👥 ' + n + (n === 1 ? ' anotado' : ' anotados') + '** · ' + estado,
+    return DR.fila(DR.ACT[a.id], a.id === 'entr' ? 'Entrenar' : a.nombre, CORTO[a.id] + '\n**👥 ' + n + (n === 1 ? ' anotado' : ' anotados') + '** · ' + estado,
       DR.bot('✋', hay ? 'Sumarme' : 'Anotarme', 'evn:' + k.pre + a.id));
   });
   const p0 = (prox || [])[0];
@@ -204,7 +204,7 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
     ] }] }]
     : [V.fila(DR.bot('🚪', 'Ya no puedo', 'evn:' + k.pre + 'no', 2))];
   // 🔔 al costado de la fecha, «Avísame» (Dlx, 14/12/2026): un privado 30 minutos antes, sólo a quien lo toca
-  return DR.panel(DR.COL[c0], [DR.im('p_' + c0, k.nombre), V.T(intro), DR.AIRE, ...secs,
+  return DR.panel(DR.COL[c0], [DR.im('p_' + c0, k.nombre), DR.titulo(c0, c0 === 'nuevos' ? 'Empieza con gente como tú' : 'Te guardamos un lugar'), V.T(intro), ...secs,
     prox0 ? (p0.id ? V.seccion(prox0, V.boton('Avísame', 'evn:av-' + p0.id, 2, { emoji: { name: '🔔' } })) : V.T(prox0)) : null,
     DR.im('c_' + c0), ...filas, V.T('-# ' + pie)]);
 }
@@ -217,13 +217,13 @@ export function conImagen(m, url, que) {
 
 /** 🐣 El panel del canal, en V2 y público: `cuentas` es `{actividad: anotados}`. Lo arma el objeto al publicarlo y en cada cambio. */
 export function panelMsg(cuentas, prox = []) {
-  return panelDe(TIPOS.nuevos, cuentas, '## Empieza con gente como tú\nPara quienes tienen ' + MAX_EVENTOS + ' eventos o menos. Anótate y, cuando se arme el grupo, te avisamos aquí con el día.',
+  return panelDe(TIPOS.nuevos, cuentas, 'Para quienes tienen ' + MAX_EVENTOS + ' eventos o menos. Anótate y, cuando se arme el grupo, te avisamos aquí con el día.',
   'Toca otra vez para salir. La anotación dura ' + DIAS + ' días.', prox);
 }
 
 /** 🔁 El panel «De regreso», igual de público, con sus actividades y sus botones `evn:v-…` */
 export function panelVuelveMsg(cuentas) {
-  return panelDe(TIPOS.vuelve, cuentas, '## Te guardamos un lugar\nVolver es más fácil con otros que también vuelven. Anótate y te avisamos el día y la hora.',
+  return panelDe(TIPOS.vuelve, cuentas, 'Volver es más fácil con otros que también vuelven. Anótate y te avisamos el día y la hora.',
     'Toca otra vez para salir. La anotación dura ' + DIAS + ' días.');
 }
 const panelMsgDe = (k, c, o = null) => (k.tipo === 'vuelve' ? panelVuelveMsg(c) : panelMsg(c, o ? proximos(o) : []));

@@ -45,16 +45,16 @@ export const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev';
 
 //: los puestos: clave, nombre, emoji, de qué se trata, la pregunta propia (etiqueta ≤45, ejemplo ≤100) y el rol de DRA
 export const PUESTOS = {
-  org: { n: 'Organizador', e: '🏆', d: 'Arma y lleva los eventos', i: 'copa_d', t: 'Armas la compe y llevas la llave hasta el campeón.', x: ['📋 Formato', '👥 Cupos', '⏰ Hora'], rol: '1504250873566597303',
+  org: { n: 'Organizador', e: '🏆', d: 'Arma y lleva los eventos', i: 'copa_d', t: 'Armas la compe: el **formato**, los **cupos** y la **hora**. Llevas la llave hasta el campeón.', rol: '1504250873566597303',
     q: ['¿Cómo armarías una compe?', 'Formato, cupos, horarios y qué haces si alguien no llega'] },
-  jur: { n: 'Jurado', e: '⚖️', d: 'Vota las batallas', i: 'jur_a', t: 'Oyes cada batalla y votas quién ganó.', x: ['🧠 Técnica', '🌊 Flow', '⚔️ Respuestas'], rol: '1504250938871906496',
+  jur: { n: 'Jurado', e: '⚖️', d: 'Vota las batallas', i: 'jur_a', t: 'Oyes cada batalla y votas quién ganó por su **técnica**, su **flow** y sus **respuestas**.', rol: '1504250938871906496',
     q: ['¿Qué miras al votar?', 'Qué pesa más para ti (técnica, flow, respuestas…) y cómo desempatas'] },
-  host: { n: 'Host', e: '🎙️', d: 'Presenta y le da vida al evento', i: 'micro_m', t: 'Presentas a cada rapero y mantienes arriba el ambiente.', x: ['📣 Voz', '🔄 Turnos', '🔥 Energía'], rol: '1504250934195388526',
+  host: { n: 'Host', e: '🎙️', d: 'Presenta y le da vida al evento', i: 'micro_m', t: 'Presentas a cada rapero, das los turnos y mantienes **arriba el ambiente**.', rol: '1504250934195388526',
     q: ['¿Cómo mantienes el ambiente arriba?', 'Qué haces en un momento muerto, o si dos se pelean'] },
-  dj: { n: 'DJ', e: '🎧', d: 'Pone los beats', i: 'dj', t: 'Eliges el beat de cada batalla y lo pones sin cortes.', x: ['🎧 Beats', '⏱️ Tiempos', '🔊 Sonido'], rol: '1504250936368038019',
+  dj: { n: 'DJ', e: '🎧', d: 'Pone los beats', i: 'dj', t: 'Eliges el **beat** de cada batalla y lo pones a tiempo, sin cortes.', rol: '1504250936368038019',
     q: ['¿Qué beats pones?', 'Cómo eliges el beat de cada batalla y desde dónde lo pasas'] },
   // 🌐 el rol lo creó el bot el 29/11/2026 (Dlx: «sí, crea el staff web»), debajo de DJ
-  web: { n: 'Staff de la página', e: '🌐', d: 'Cuida underlegends.pages.dev', i: 'web', c: 'Staff web', t: 'Ayudas a que todo salga bien en la página de la Liga.', x: ['🔎 Llaves', '🎬 Videos', '💎 Pase Premium'], rol: '1576498304693440562',
+  web: { n: 'Staff de la página', e: '🌐', d: 'Cuida underlegends.pages.dev', i: 'web', c: 'Staff web', t: 'Cuidas las llaves y los videos de la página. Mientras ayudes, tienes el **Pase Premium** 💎', rol: '1576498304693440562',
     q: ['¿Qué harías en la página?', 'Quién es quién en las llaves, revisar videos, AKAs y banderas, errores, comentarios, difundirla'] },
 };
 //: lo que hace el Staff de la página (Dlx, 29/11: «me gustan todas, y promocionar la página web, claro»)
@@ -87,11 +87,11 @@ export const MENU = 'pos:p';
 /** El panel, con el dragón (22/12/2026): la portada, un puesto por fila con su botón (`pos:p:<puesto>`) y los dos de saber más. Pura. */
 export function panelMsg() {
   return DR.panel(DR.COL.postulaciones, [DR.im('p_postulaciones', 'Únete al equipo'),
-    V.T('## ¿Qué te gustaría hacer?\nEs un formulario corto. Si es tu primera vez, dilo: **también buscamos gente nueva** 🙌\nAl final eliges si va sólo a DRA o a todos los servidores que buscan staff.'),
-    ...Object.entries(PUESTOS).map(([k, p]) => DR.fila(p.i, p.c || p.n, p.t, DR.bot('🙋', 'Postularme', MENU + ':' + k), p.x)),
+    DR.titulo('postulaciones', '¿Qué te gustaría hacer?'), V.T('Es un formulario corto. Si es tu primera vez, dilo: **también buscamos gente nueva** 🙌'),
+    ...Object.entries(PUESTOS).map(([k, p]) => DR.fila(p.i, p.c || p.n, p.t, DR.bot('🙋', 'Postularme', MENU + ':' + k))),
     DR.im('c_postulaciones'),
     V.fila(DR.bot('💡', '¿Cómo funciona?', 'pos:como', 1), DR.bot('🎁', 'Beneficios', 'pos:ben', 2)),
-    V.T('-# Primero verifícate en <#' + CANAL_VERIFICAR + '>. ¿Dudas? <#' + CANAL_TICKETS + '>.')]);
+    V.T('-# Al final eliges si va sólo a DRA o a todos los servidores que buscan staff. Primero verifícate en <#' + CANAL_VERIFICAR + '>. ¿Dudas? <#' + CANAL_TICKETS + '>.')]);
 }
 /** «¿Cómo postularse?» (efímero). `n`: a cuántos servidores más llega hoy. Pura. */
 export function comoMsg(n = 0) {
