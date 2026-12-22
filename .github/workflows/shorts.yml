@@ -127,6 +127,20 @@ jobs:
           python tiktok.py --turno --threads 2>/dev/null | grep -E '^threads:' || echo "threads: no anduvo"
           # 💬 y contesta los comentarios de TikTok y Facebook (m/comentarios_buffer.py; interruptor `responder`)
           python comentarios_buffer.py --responder 2>/dev/null | grep -E '^comentarios:' || echo "comentarios: no anduvo"
+      # 📏 CUÁNTAS VISTAS JUNTA CADA VIDEO EN CADA RED (Dlx, 22/12/2026: una portada y un título para cada red): m/tres_versiones.py lee
+      # las de YouTube, Instagram y TikTok a las 24 y a las 72 h de publicado y las guarda en R2. De las redes sólo lee. Va antes de
+      # prender las portadas nuevas (`abc_redes`) para tener el «antes» con qué comparar. Nunca hace fallar el trabajo
+      - name: las vistas de cada video en cada red
+        if: success() || failure()
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          export UL_RAIZ="$GITHUB_WORKSPACE" YT_TOKEN="$RUNNER_TEMP/yt.json"
+          cd m && python tres_versiones.py --medir 2>/dev/null | grep -E '^versiones:' || echo "versiones: no anduvo"
       # 🔗 MEJORES RIMAS CON EL LINK DE YOUTUBE (Dlx, 13/12/2026: «en mejores rimas, no quiero que el bot publique el video
       # en sí, sino el link de YouTube del canal de la misma batalla; así el bot se ahorra duplicar un video y hacemos más
       # visibilidad»). Al armar un evento, sus shorts quedan esperando en R2 (m/publicar_rimas.py); esta vuelta publica en
