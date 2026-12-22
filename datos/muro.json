@@ -207,6 +207,15 @@
 "temporada"
 ]
 },
+"soulb": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "yinn": {
 "rg": "C",
 "c": [
@@ -227,15 +236,6 @@
 },
 "molusco": {
 "rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"soulb": {
-"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -426,6 +426,10 @@
 "temporada"
 ]
 },
+"xclusivo": {
+"rg": "C",
+"c": []
+},
 "zafeyn": {
 "rg": "A",
 "c": []
@@ -438,10 +442,6 @@
 "servidor",
 "temporada"
 ]
-},
-"xclusivo": {
-"rg": "C",
-"c": []
 },
 "marcos": {
 "rg": "D",
@@ -527,6 +527,15 @@
 "rg": "C",
 "c": []
 },
+"juasmio": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "lordviruzz": {
 "rg": "D",
 "c": [
@@ -569,15 +578,6 @@
 "19fleivawack": {
 "rg": "A",
 "c": []
-},
-"juasmio": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "kourier": {
 "rg": "",
@@ -8873,16 +8873,16 @@
 ],
 "suben": [
 {
+"n": "Juasmio",
+"k": "juasmio",
+"de": 64,
+"a": 56
+},
+{
 "n": "MCNadie",
 "k": "mcnadie",
 "de": 77,
 "a": 69
-},
-{
-"n": "Juasmio",
-"k": "juasmio",
-"de": 64,
-"a": 59
 },
 {
 "n": "Leiter",

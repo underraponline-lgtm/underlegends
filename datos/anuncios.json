@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T21:12:50+00:00",
+ "cuando": "2026-12-22T21:30:56+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9202,6 +9202,15 @@
   {
    "servidor": "LKR",
    "canal": "║📢Anuncios-Generales",
+   "tit": "DJ",
+   "tx": "BOOTRAX 🇵🇪 JURADOS ZORO 🇦🇷 SHADOW 🇨🇴 BOOTRAX 🇵🇪",
+   "cuando": "2026-12-22T21:14:04",
+   "msg_id": "1585042767728480327",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1585042767728480327"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
    "tit": "AL PRIVADO PA INSCRIBIRSE",
    "tx": "",
    "cuando": "2026-12-22T21:06:16",
@@ -9216,15 +9225,6 @@
    "cuando": "2026-12-22T21:05:58",
    "msg_id": "1585040729305251883",
    "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1585040729305251883"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "║📢Anuncios-Generales",
-   "tit": "HOY 5 VIDAS A LAS 6 y 30 pm",
-   "tx": "",
-   "cuando": "2026-12-22T21:05:46",
-   "msg_id": "1585040677232713950",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1585040677232713950"
   },
   {
    "servidor": "DW",
@@ -9471,6 +9471,27 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1585044438164701185",
+   "cuando": "2026-12-22T21:20:42"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "756958777126682674",
+   "msg_id": "1585044087302791199",
+   "cuando": "2026-12-22T21:19:19"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "333716770210840586",
+   "msg_id": "1585043728995852409",
+   "cuando": "2026-12-22T21:17:53"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37449,27 +37470,6 @@
    "discord_id": "1150099153238630410",
    "msg_id": "1570239346622341151",
    "cuando": "2026-11-12T00:50:33"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "750718442050551858",
-   "msg_id": "1570238504607424545",
-   "cuando": "2026-11-12T00:47:13"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1071185986366742630",
-   "msg_id": "1570238502451417190",
-   "cuando": "2026-11-12T00:47:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1570237838094635069",
-   "cuando": "2026-11-12T00:44:34"
   }
  ]
 }
