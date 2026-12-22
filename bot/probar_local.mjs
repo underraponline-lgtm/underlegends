@@ -4530,12 +4530,14 @@ console.log('\n✅ VERIFICARSE EN DISCORD\n');
     VD.validarAka('a').error === 'largo' && VD.validarAka('abcdefghij').error === 'largo' && VD.validarAka('x@y').error === 'caracteres'
     && VD.validarAka('  ItsDlx ').error === 'reservado' && VD.validarAka('LIL  DRAKO').error === 'reservado' && VD.validarAka(' Nyl ').aka === 'Nyl'
     && VD.normAka('𝐍𝐲𝐥') === 'nyl');
-  const p = VD.panelMsg('https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/verificate-abc.png');
+  // 🐉 desde el 22/12/2026 la portada y la cola son del dragón (bot/dragon.js): ya no recibe una imagen de afuera
+  const p = VD.panelMsg();
   const sel = PZ(p, 3)[0] || {};
-  ok('el panel: el banner arriba, y el menú con los 21 países y su bandera', (p.flags & 32768) && !(p.flags & 64)
-    && PZ(p, 12).length === 1 && sel.custom_id === 'vdc:pais' && sel.options.length === 21 && sel.options[2].emoji.name === '🇦🇷'
+  ok('el panel: la portada y la cola del dragón, y el menú con los 21 países y su bandera', (p.flags & 32768) && !(p.flags & 64)
+    && PZ(p, 12).length === 2 && sel.custom_id === 'vdc:pais' && sel.options.length === 21 && sel.options[2].emoji.name === '🇦🇷'
     && !/\bvos\b|ten[ée]s|pod[ée]s/.test(TX(p)), JSON.stringify(sel).slice(0, 120));
-  ok('una imagen que no es de R2 no entra al panel', PZ(VD.panelMsg('https://otro.com/x.png'), 12).length === 0);
+  ok('una imagen que no es de R2 no entra al panel', PZ(VD.panelMsg('https://otro.com/x.png'), 12)
+    .every((g) => g.items[0].media.url.startsWith('https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/')));
 
   if (!DatabaseSync) {
     console.log('  ⓘ sin node:sqlite (Node ' + process.version + '): el camino entero no se prueba');
@@ -4752,7 +4754,7 @@ console.log('\n✅ VERIFICARSE EN DISCORD\n');
     ok('sin la clave del ciclo: 403 y sin tocar Discord', q.status === 403 && !DC.length);
     q = await ruta({ accion: 'panel', canal: '1506094409438199988', img: IMG });
     const pub = DC.find((c) => c.m === 'POST');
-    ok('con la clave: publica UNO, con el banner de R2 y el menú', q.j.ok && q.j.nuevo && pub && PZ(pub.b, 12)[0]?.items[0].media.url === IMG
+    ok('con la clave: publica UNO, con la portada del dragón y el menú', q.j.ok && q.j.nuevo && pub && /\/dragon\/p_verificate-/.test(PZ(pub.b, 12)[0]?.items[0].media.url)
       && PZ(pub.b, 3)[0]?.options.length === 21, JSON.stringify(q.j));
     q = await ruta({ accion: 'panel', canal: '1506094409438199988', msg: '1506094409438199989', img: IMG });
     ok('con el mensaje que ya está: lo EDITA', q.j.editado && DC.some((c) => c.m === 'PATCH') && !DC.some((c) => c.m === 'POST'));
