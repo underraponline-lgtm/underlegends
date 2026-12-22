@@ -15,6 +15,9 @@ una carta que ya esperaba su redibujo por otra cosa, y lo sigue esperando.
 ⚠️ CUÁNDO: con el código ya mezclado con el `main` de ese momento —el ciclo escribe ese mismo archivo— y entre corridas,
 no a las :22 ni a las :52. El archivo se commitea junto con el código: si el código llega solo, el ciclo que corra en el
 medio ve cambiadas las cartas de todos.
+
+↩️ PARA VOLVER ATRÁS también: después del `git revert`, con `--base <el commit que estaba publicado>`, pasa los sellos al
+código de antes. El revert borra este archivo: guardarse una copia y ponerla en `herramientas/` para correrla.
 """
 import io
 import json
@@ -42,7 +45,11 @@ def huellas_de(ref):
 
 def main():
     import que_cambio as QC
-    from comun import estilos_juego as EJ
+    try:
+        from comun import estilos_juego as EJ
+    except ImportError:                     # al volver atrás: hasta el 22/12/2026 vivía en la carpeta de la Competitiva
+        sys.path.append(os.path.join(BASE, '02_Competitivo', 'v2'))
+        import estilos_juego as EJ
     from comun import huella_codigo as HC
     from comun.claves import clave
     ref = sys.argv[sys.argv.index('--base') + 1] if '--base' in sys.argv else 'origin/main'
