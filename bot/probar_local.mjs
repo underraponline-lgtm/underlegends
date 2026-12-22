@@ -4187,7 +4187,7 @@ console.log('\n«EL PASE DE RAPERO»\n');
     const u = String(url);
     if (u.endsWith('/llave-conf')) {
       const b = JSON.parse(opc.body);
-      const ya = conf.find((c) => c.k === b.k);
+      const ya = b.que !== 'falta' && conf.find((c) => c.k === b.k && c.que !== 'falta');
       conf.push(b);
       return new Response(JSON.stringify(ya ? { ya: true, que: ya.que, quien: ya.quien } : { ok: true }));
     }
@@ -4252,6 +4252,25 @@ console.log('\n«EL PASE DE RAPERO»\n');
      && conf.filter((c) => c.que === 'mal').length === 1);
   r = await tocar(O, '0', `lb:ok:${N}:${O}:x`);
   ok('un botón con la versión rota no anota nada', r.json?.type === 4 && conf.length === 3);
+  // 🚫 «¿alguien no vino?» (22/12/2026): el menú va al objeto, el mensaje dice a quién y sigue ahí para corregirlo
+  const menu = [{ type: 10, content: '🚫 **¿Alguien se anotó y no vino sin avisar?**' }, { type: 1, components: [{ type: 3, custom_id: `lb:falta:${N}:${O}:2`,
+    min_values: 0, max_values: 2, options: [{ label: 'Eze', value: 'Eze', default: false }, { label: 'Van_du', value: 'Van_du', default: false }] }] }];
+  const conMenu = Object.assign({}, msg, { components: [...msg.components.slice(0, 2), ...menu, msg.components[2]] });
+  const elegir = (quien, valores) => pedir({ type: 3, guild_id: G, message: conMenu, member: { user: { id: quien }, permissions: '0' },
+    data: { component_type: 3, custom_id: `lb:falta:${N}:${O}:2`, values: valores } });
+  r = await elegir(OTRO, ['Eze']);
+  ok('no vino: quien no publicó la llave ni es del staff no marca a nadie', r.json?.type === 4 && conf.length === 3);
+  r = await elegir(O, ['Van_du']);
+  d = r.json?.data || {};
+  ok('no vino: el organizador marca, el mensaje dice a quién, el menú queda elegido y los botones siguen',
+     r.json?.type === 7 && conf.at(-1)?.que === 'falta' && conf.at(-1)?.k === '740:2' && conf.at(-1)?.nombres?.[0] === 'Van_du'
+     && d.components.length === 5 && d.components[2].content.includes('no vino **Van\\_du**') && d.components[3].components[0].options[1].default === true
+     && d.components[3].components[0].options[0].default === false && JSON.stringify(d).includes(`lb:ok:${N}:${O}:2`), JSON.stringify(d.components?.[2]));
+  r = await elegir(O, []);
+  ok('… y sin elegir a nadie se corrige', r.json?.type === 7 && conf.at(-1)?.nombres?.length === 0 && r.json.data.components[2].content.includes('no faltó nadie'));
+  r = await pedir({ type: 3, guild_id: G, message: conMenu, member: { user: { id: O }, permissions: '0' }, data: { component_type: 2, custom_id: `lb:ok:${N}:${O}:2` } });
+  ok('… y al confirmar la llave, el menú y su texto se van', r.json?.type === 7 && !JSON.stringify(r.json.data).includes('🚫') && !JSON.stringify(r.json.data).includes('lb:'),
+     JSON.stringify(r.json?.data?.components).slice(0, 200));
   // 📋 la plantilla de llave
   r = await pedir({ type: 3, guild_id: G, member: { user: { id: OTRO } }, data: { component_type: 2, custom_id: 'pl:ver' } });
   d = r.json?.data || {};

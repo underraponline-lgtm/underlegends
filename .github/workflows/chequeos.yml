@@ -218,6 +218,9 @@ jobs:
           python herramientas/pase_premios_png.py --auto
           # 🎨 los colores de bandera de la página de Plazas (06/12/2026) salen de 04_Pais/banderas: que el json esté al día
           python herramientas/colores_pais.py --auto
+          # 👀 «¿Lo leí bien?» y su menú de «no vino» (22/12/2026)
+          python bot/lo_lei_bien.py --auto
+          python bot/no_vino.py --auto
           python bot/generaciones.py --auto
           python bot/roles_elo.py --auto
           python bot/roles_divisores.py --auto

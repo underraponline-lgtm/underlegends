@@ -11324,10 +11324,17 @@ export class Avisos {
    */
   llaveConf(d) {
     const k = String((d && d.k) || ''), que = String((d && d.que) || ''), quien = String((d && d.quien) || '');
-    if (!/^\d{1,7}:\d{1,3}$/.test(k) || !['ok', 'mal'].includes(que) || !/^\d{5,25}$/.test(quien)) return { error: 'datos' };
+    if (!/^\d{1,7}:\d{1,3}$/.test(k) || !['ok', 'mal', 'falta'].includes(que) || !/^\d{5,25}$/.test(quien)) return { error: 'datos' };
     const f = this.leer('llaves_conf') || {};
-    if (f[k]) return { ya: true, que: f[k].que, quien: f[k].quien };
-    f[k] = { que, quien, t: Date.now() };
+    if (que === 'falta') {
+      // 🚫 «no vino» (22/12/2026, bot/no_vino.py): aparte de la respuesta (`<evento>:<versión>:f`), y vale la ÚLTIMA: el
+      // organizador se puede corregir, y una lista vacía es «no faltó nadie»
+      const nombres = [...new Set((Array.isArray(d.nombres) ? d.nombres : []).map((x) => String(x || '').slice(0, 100)).filter(Boolean))].slice(0, 25);
+      f[k + ':f'] = { que, nombres, quien, t: Date.now() };
+    } else {
+      if (f[k]) return { ya: true, que: f[k].que, quien: f[k].quien };
+      f[k] = { que, quien, t: Date.now() };
+    }
     const ks = Object.keys(f).sort((x, y) => f[x].t - f[y].t);
     for (const x of ks.slice(0, Math.max(0, ks.length - 300))) delete f[x];
     this.guardar('llaves_conf', f);

@@ -1490,9 +1490,24 @@ export function lbPuede(i, autor) {
 export function lbContestado(msg, linea) {
   const comps = ((msg && msg.components) || []).map((c) => (c.type === COMP.FILA
     ? Object.assign({}, c, { components: (c.components || []).filter((b) => !String(b.custom_id || '').startsWith('lb:')) })
-    : c)).filter((c) => c.type !== COMP.FILA || c.components.length);
+    : c)).filter((c) => (c.type !== COMP.FILA || c.components.length) && !(c.type === 10 && String(c.content || '').startsWith('🚫')));
   const f = comps.findIndex((c) => c.type === COMP.FILA);
   comps.splice(f < 0 ? comps.length : f, 0, V.T(linea));
+  return { flags: V2, components: comps, allowed_mentions: { parse: [] } };
+}
+/** 🚫 El mismo mensaje con lo que se marcó en «¿alguien no vino?» (22/12/2026, `menu_falta()` de bot/lo_lei_bien.py): el
+ *  texto de arriba del menú dice a quién, y el menú queda con eso elegido, para poder corregirlo. */
+export function lbFalto(msg, nombres) {
+  const md = (s) => String(s).replace(/([*_`~|>\\])/g, '\\$1');
+  const t = nombres.length
+    ? `🚫 Anotado: no vino ${nombres.map((n) => `**${md(n)}**`).join(', ')}. Se le corta la racha. ¿Te equivocaste? Cámbialo aquí mismo.`
+    : '🚫 Listo: no faltó nadie. Si alguien no vino, elígelo aquí.';
+  const comps = ((msg && msg.components) || []).map((c) => {
+    if (c.type === 10 && String(c.content || '').startsWith('🚫')) return V.T(t);
+    if (c.type !== COMP.FILA || !(c.components || []).some((b) => String(b.custom_id || '').startsWith('lb:falta:'))) return c;
+    return Object.assign({}, c, { components: c.components.map((b) => Object.assign({}, b,
+      { options: (b.options || []).map((o) => Object.assign({}, o, { default: nombres.includes(o.value) })) })) });
+  });
   return { flags: V2, components: comps, allowed_mentions: { parse: [] } };
 }
 /** `[evento, organizador, versión]` de un `custom_id` de «¿Lo leí bien?», o `null` si no vale. */
@@ -6827,6 +6842,14 @@ export default {
         if (!p) return aviso('Ese botón ya no anda.');
         const [n, autor, ver] = p;
         if (!lbPuede(i, autor)) return lbNoEsTuyo(autor);
+        // 🚫 «¿alguien no vino?»: el menú. Se puede cambiar las veces que haga falta: vale lo último
+        if (quien === 'falta') {
+          const nombres = ((i.data && i.data.values) || []).map((x) => String(x || '').slice(0, 100)).filter(Boolean).slice(0, 25);
+          const jf = await alObjeto(env, 'llave-conf', { k: `${n}:${ver}`, que: 'falta', nombres, quien: idDe(i) });
+          if (!jf.ok) return aviso('No pude anotarlo: prueba de nuevo en un rato.');
+          return new Response(JSON.stringify({ type: RESPONDE.ACTUALIZAR, data: lbFalto(i.message, nombres) }),
+            { headers: { 'content-type': 'application/json' } });
+        }
         // ✏️ «Algo está mal»: el formulario. Lo que se escribe llega a ✅ Decidir como un 📣 Reporte de ese evento
         if (quien === 'mal') {
           return new Response(JSON.stringify({ type: 9, data: { custom_id: `lb:m:${n}:${autor}:${ver}`, title: '¿Qué está mal en la llave?',

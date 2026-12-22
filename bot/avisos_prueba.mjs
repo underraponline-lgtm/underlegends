@@ -7071,6 +7071,14 @@ const ok = (cond, que, det) => {
     ok(malos.every((d) => o.llaveConf(d).error === 'datos'), '¿lo leí bien?: sin versión, otra respuesta o sin cuenta, no se anota');
     const g = await (await o.fetch(new Request('https://avisos/llaves-conf'))).json();
     ok(g['740:1']?.que === 'ok' && g['740:2']?.que === 'mal' && Object.keys(g).length === 2, '¿lo leí bien?: el ciclo lo lee entero', JSON.stringify(g));
+    // 🚫 «no vino» (22/12/2026): aparte de la respuesta, vale lo último, y vacío es «no faltó nadie»
+    const f1 = o.llaveConf({ k: '740:1', que: 'falta', quien: ORG, nombres: ['Eze', 'Eze', '', 'Vandu'] });
+    const g1 = await (await o.fetch(new Request('https://avisos/llaves-conf'))).json();
+    o.llaveConf({ k: '740:1', que: 'falta', quien: ORG, nombres: [] });
+    const g2 = await (await o.fetch(new Request('https://avisos/llaves-conf'))).json();
+    ok(f1.ok && JSON.stringify(g1['740:1:f']?.nombres) === '["Eze","Vandu"]' && g1['740:1']?.que === 'ok' && g2['740:1:f']?.nombres.length === 0
+      && o.llaveConf({ k: '740', que: 'falta', quien: ORG, nombres: ['Eze'] }).error === 'datos',
+    'no vino: se guarda aparte de la respuesta, sin repetidos, y se puede corregir', JSON.stringify([g1, g2]));
     const r = await (await o.fetch(new Request('https://avisos/reportar', { method: 'POST',
       body: JSON.stringify({ quien: STF, llave: '740', que: 'organizador', texto: 'en cuartos ganó Mito', batalla: 'Cuartos' }) }))).json();
     const cola = JSON.parse(kv.get('reportes') || '[]');

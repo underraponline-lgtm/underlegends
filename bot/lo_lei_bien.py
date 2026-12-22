@@ -29,6 +29,10 @@ Worker al tocar ✅ (el hilo entero si es un hilo de la pregunta, «👀 ¿Lo le
 SÓLO la pregunta: el hilo tiene sus otros avisos). Si la llave cambia después, `_editar()` no
 encuentra el mensaje y pregunta de nuevo en el mismo hilo.
 
+🚫 ¿ALGUIEN NO VINO? (22/12/2026, `bot/no_vino.py`): entre el recuadro y los botones, un menú opcional con los que se
+anotaron y no están en la llave. A quien marcan se le corta la racha. Lo contestado queda en `falta` de ese evento, con la
+última elección (se puede corregir), y vale para cualquier versión de la llave. ⚠️ Apagado: `MENU_NO_VINO`.
+
 ⚠️ NO FRENA LOS PUNTOS: la llave paga como siempre y la corrección entra como cualquier reporte. Retener hasta que
 confirmen castigaría a los servidores donde el organizador no contesta.
 
@@ -71,6 +75,8 @@ DIAS = 3
 EDITAR_DIAS = 14
 #: cuántos mensajes (nuevos o editados) por corrida: cada uno dibuja una imagen
 TOPE = 4
+#: 🚫 el menú de «no vino». ⚠️ Se prende con el Worker YA desplegado (`lb:falta`): antes, tocarlo dice «ya no anda»
+MENU_NO_VINO = False
 
 
 def _cargar():
@@ -168,6 +174,33 @@ def para_editar(llaves, estado, hoy):
     return out
 
 
+# ── 🚫 ¿alguien no vino? ──────────────────────────────────────────────────────────────────────────────────────────────
+def menu_falta(k, autor, v, nombres, marcados=()):
+    """El texto y el menú, o `[]` si no hay a quién mostrar. ⚠️ El texto empieza con 🚫: así lo encuentra el Worker
+    (`lbFalto()` y `lbContestado()`) para cambiarlo por lo que se marcó, o para sacarlo al confirmar la llave."""
+    nombres = [str(n)[:100] for n in dict.fromkeys(list(marcados) + list(nombres)) if n][:25]
+    if not nombres:
+        return []
+    t = ('🚫 Anotado: no vino %s. Se le corta la racha. ¿Te equivocaste? Cámbialo aquí mismo.' % ', '.join('**%s**' % _md(n) for n in marcados)
+         if marcados else '🚫 **¿Alguien se anotó y no vino sin avisar?** Opcional: se le corta la racha. Si nadie faltó, no toques nada.')
+    return [{'type': 10, 'content': t},
+            {'type': 1, 'components': [{'type': 3, 'custom_id': 'lb:falta:%s:%s:%d' % (k, autor or '0', v), 'min_values': 0,
+                                        'max_values': len(nombres), 'placeholder': 'Elige a quien no vino',
+                                        'options': [{'label': n, 'value': n, 'default': n in marcados} for n in nombres]}]}]
+
+
+def _menu(k, L, f=None):
+    """`(nombres, marcados)` de la llave `k`. Nunca frena la pregunta: si algo falla, sin menú."""
+    if not MENU_NO_VINO:
+        return (), ()
+    try:
+        import no_vino as NV
+        return NV.de_la_llave(k, _j(LLAVES, {})), tuple(((f or {}).get('falta') or {}).get('nombres') or ())
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ #%s: sin el menú de «no vino» (%r)' % (k, e))
+        return (), ()
+
+
 # ── el mensaje ───────────────────────────────────────────────────────────────────────────────────────────────────────
 def _md(s):
     return re.sub(r'([*_`~|>\\])', r'\\\1', str(s or '')).strip()
@@ -178,10 +211,10 @@ def nombre_de(L):
     return n if n and not n.lower().startswith('(sin t') else 'tu llave del %s' % ((L or {}).get('fecha') or 'último evento')
 
 
-def mensaje(k, L, autor, url, v, color, staff_link='', cambio=''):
+def mensaje(k, L, autor, url, v, color, staff_link='', cambio='', falta=((), ())):
     """El mensaje, en Componentes V2: la mención afuera del recuadro (adentro no suena), la imagen y los dos botones
     con la versión de la llave en su `custom_id`. `staff_link`: va al chat de staff, con el link a la llave. `cambio`:
-    la llave cambió después de preguntar (una edición: no menciona a nadie)."""
+    la llave cambió después de preguntar (una edición: no menciona a nadie). `falta`: lo de `_menu()`."""
     autor = str(autor or '') if str(autor or '').isdigit() else ''
     nom = nombre_de(L)
     arriba = []
@@ -203,7 +236,7 @@ def mensaje(k, L, autor, url, v, color, staff_link='', cambio=''):
         {'type': 2, 'style': 2, 'label': 'Algo está mal', 'emoji': {'name': '✏️'}, 'custom_id': 'lb:mal:%s:%s:%d' % (k, a, v)},
         {'type': 2, 'style': 5, 'label': 'La llave', 'emoji': {'name': '📋'}, 'url': '%s/freestyle-rap/llave/%s' % (WEB, k)}]}
     # ⚠️ `replied_user: False`, como `finales.py`: la mención de arriba ya le suena, y contestar a la llave no suma otra
-    m = {'flags': 32768, 'components': arriba + [{'type': 17, 'accent_color': color, 'components': dentro}, fila],
+    m = {'flags': 32768, 'components': arriba + [{'type': 17, 'accent_color': color, 'components': dentro}] + menu_falta(k, a, v, *falta) + [fila],
          'allowed_mentions': {'users': [autor] if autor and not cambio else [], 'parse': [], 'replied_user': False}}
     if m['allowed_mentions']['users']:
         m['allowed_mentions'].pop('parse')
@@ -215,9 +248,17 @@ def aplicar(estado, resp, observados=frozenset(), huella_de=None):
     """Pura sobre `estado` (lo cambia). `resp`: `{'<evento>:<versión>': {que: 'ok'|'mal', quien, t}}` del objeto. Sólo
     cuenta lo de la versión que se está mostrando. Devuelve cuántas cosas nuevas anotó."""
     n = 0
-    for kv, x in (resp or {}).items():
+    for kv, x in sorted((resp or {}).items(), key=lambda y: (y[1] or {}).get('t') or 0 if isinstance(y[1], dict) else 0):
         k, _, v = str(kv).partition(':')
         f = (estado or {}).get(k)
+        # 🚫 «no vino»: la última elección, de la versión que sea (la llave puede cambiar; quién faltó, no)
+        if v.endswith(':f') and isinstance(f, dict) and isinstance(x, dict):
+            t, quien = int(x.get('t') or 0), str(x.get('quien') or '')
+            if t > int((f.get('falta') or {}).get('t') or 0):
+                obs = bool(huella_de and quien and huella_de(quien) in observados)
+                f['falta'] = {'nombres': [str(y)[:100] for y in x.get('nombres') or []][:25], 'quien': quien, 't': t, 'prueba': not obs}
+                n += 1
+            continue
         if not isinstance(f, dict) or not isinstance(x, dict) or str(f.get('v')) != v:
             continue
         quien = str(x.get('quien') or '')
@@ -457,7 +498,8 @@ def _preguntar(s, k, L, hoy):
         return {'n': int(k), 'sv': L.get('sv'), 'sin': 'mensaje %s' % cod, 'dia_pregunta': hoy.isoformat()}
     url = _imagen(k, L)
     color = _color(L.get('sv'))
-    m = mensaje(k, L, autor, url, 1, color)
+    falta = _menu(k, L)
+    m = mensaje(k, L, autor, url, 1, color, falta=falta)
     # 🧵 EN SU HILO, NO EN EL CANAL DE LLAVES (Dlx, 06/12/2026: «que cree eso en el hilo del organizador y le envíe eso
     # ahí, no en el canal de llaves»): un hilo sobre el mensaje de la llave, y la pregunta adentro. La mención de arriba
     # suma al organizador al hilo, así que le suena igual. Sin permiso para el hilo, el chat de staff: nunca el canal
@@ -486,7 +528,7 @@ def _preguntar(s, k, L, hoy):
             cs = []
         for c in FIN.canales_staff(cs if isinstance(cs, list) else []):
             _c, mid = _postear(s, c, mensaje(k, L, autor, url, 1, color,
-                                             staff_link='https://discord.com/channels/%s/%s/%s' % (g, canal, msg)))
+                                             staff_link='https://discord.com/channels/%s/%s/%s' % (g, canal, msg), falta=falta))
             if mid:
                 canal_p, donde = c, 'staff'
                 break
@@ -508,7 +550,7 @@ def _editar(s, k, L, f):
     v = int(f.get('v') or 1) + 1
     m = mensaje(k, L, f.get('autor'), url, v, _color(L.get('sv')),
                 staff_link=('https://discord.com/channels/%s' % '/'.join(partes_link((L.get('links') or [''])[-1]) or ())
-                            if f.get('donde') == 'staff' else ''), cambio=_ahora_et())
+                            if f.get('donde') == 'staff' else ''), cambio=_ahora_et(), falta=_menu(k, L, f))
     try:
         r = s.patch('%s/channels/%s/messages/%s' % (API, f['canal'], f['msg']), data=json.dumps(m), timeout=20)
     except Exception as e:                               # noqa: BLE001
@@ -755,6 +797,20 @@ def self_check():
         malos.append('la página muestra ✓ sólo en lo confirmado que vale (%s)' % confirmadas(est))
     if aplicar(est, resp, set(), None):
         malos.append('lo ya anotado no se vuelve a anotar')
+    # 🚫 «no vino»: entre el recuadro y los botones, sin nadie no sale, lo marcado queda elegido, y vale la última elección
+    mf = mensaje('740', L, '5', 'u', 3, 1, falta=(['Eze', 'Vandu'], ('Vandu',)))['components']
+    sel = mf[3]['components'][0] if len(mf) == 5 else {}
+    if len(mf) != 5 or not mf[2]['content'].startswith('🚫 Anotado: no vino **Vandu**') or sel.get('custom_id') != 'lb:falta:740:5:3' \
+            or [(o['value'], o['default']) for o in sel['options']] != [('Vandu', True), ('Eze', False)] or sel['min_values'] != 0 or sel['max_values'] != 2:
+        malos.append('el menú de «no vino» (%s)' % mf[2:4])
+    if menu_falta('740', '5', 1, ()) or len(m['components']) != 3:
+        malos.append('sin nadie que mostrar, el menú no sale')
+    est = {'740': {'v': 2, 'autor': '5'}, '741': {'v': 1, 'autor': '5'}}
+    resp = {'740:1:f': {'que': 'falta', 'nombres': ['Eze'], 'quien': '5', 't': 9}, '740:2:f': {'que': 'falta', 'nombres': [], 'quien': '5', 't': 12},
+            '741:1:f': {'que': 'falta', 'nombres': ['Eze'], 'quien': '7', 't': 3}}
+    if aplicar(est, dict(resp, **{'740:2:f': dict(resp['740:2:f'], t=1)}), {'h7'}, lambda q: 'h' + q) != 3 or est['740']['falta']['nombres'] != ['Eze'] \
+            or est['741']['falta']['prueba'] or aplicar(est, resp, set(), None) != 1 or est['740']['falta']['nombres'] != [] or aplicar(est, resp, set(), None):
+        malos.append('quién no vino: la última elección de cualquier versión, se puede corregir y el observado no vale (%s)' % est)
     if batallas(L)[-1] != ('Final', ['Ana', 'Cami'], 'Ana') or not tiene_campeon(L) or tiene_campeon(sin):
         malos.append('las batallas para la imagen y el campeón')
     return malos

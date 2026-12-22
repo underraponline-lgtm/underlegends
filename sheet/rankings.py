@@ -794,7 +794,25 @@ def duelos_de_ligas():
         return []
 
 
-def agregar(filas_res, filas_uno, instantes=None, factor=None, duelos_extra=None):
+def _faltas_marcadas():
+    """`[(evento, nombre)]`: quienes se anotaron y no fueron, marcados por el organizador (`bot/no_vino.py`). Sin eso, nadie."""
+    if _FALTAS[0] is None:
+        try:
+            _b = os.path.join(BASE, 'bot')
+            if _b not in sys.path:
+                sys.path.append(_b)
+            import no_vino as _NV
+            _FALTAS[0] = _NV.faltas()
+        except Exception as e:                           # noqa: BLE001  nunca frena el ranking
+            print('  ⚠️ sin las faltas marcadas: %r' % e)
+            _FALTAS[0] = []
+    return _FALTAS[0]
+
+
+_FALTAS = [None]
+
+
+def agregar(filas_res, filas_uno, instantes=None, factor=None, duelos_extra=None, faltas=None):
     """Las filas crudas -> {rapero: {columna: valor}}.
 
     `factor(servidor, instante, evento, rapero) -> multiplicador` multiplica
@@ -937,9 +955,16 @@ def agregar(filas_res, filas_uno, instantes=None, factor=None, duelos_extra=None
     # eventos del servidor de cada uno y a las 6:30 AM ET aclaró: *«creo que
     # es algo muy complicado de aplicar, entonces mejor no. A lo que me
     # refería era de que si un usuario SE INSCRIBE a un evento pero luego
-    # no va, a eso se le quita racha»*. Eso pide saber quién se anotó, y los
-    # servidores vacían sus inscripciones después de cada evento: queda para
-    # cuando se guarden (ver NOVEDADES, pendiente).
+    # no va, a eso se le quita racha»*.
+    #
+    # 🚫 Y ESO LO MARCA EL ORGANIZADOR DESDE EL 22/12/2026 (`bot/no_vino.py`):
+    # con las inscripciones solas se castigaba a quien quedó afuera. Entra
+    # como un evento al que no llegó, en su lugar por fecha. Sólo a quien ya
+    # tiene historia, y nunca si sí está en los resultados de ese evento.
+    for n, nombre in (_faltas_marcadas() if faltas is None else faltas):
+        q = canon(nombre)
+        if q in jugo and n in fecha_ev and all(x[1] != n for x in jugo[q]):
+            jugo[q].append((cuando(n, fecha_ev[n]), n, 'No vino'))
     for quien, lista in jugo.items():
         oks = [LLEGO.get(pos, 999) <= _umbral(tamano.get(n, 0))
                for _k, n, pos in sorted(lista)]
@@ -3170,6 +3195,13 @@ def _self_check():
     res8 = res7 + [R(4, '25/09', 'Zed', 'Octavos'), R(5, '26/09', 'Ana', 'Semifinal'),
                    R(5, '26/09', 'Zed', 'Octavos')]
     ag8 = agregar(res8, [], instantes={})
+    # 🚫 PERO ANOTARSE Y NO IR SÍ, si el organizador lo marcó: corta en su fecha, no suma un evento ni toca los puntos;
+    # y no hace nada a quien sí está en los resultados ni a quien no tiene historia
+    ag9 = agregar(res8, [], instantes={}, faltas=[(4, 'Ana'), (5, 'Zed'), (4, 'Nadie'), (99, 'Ana')])
+    ok = ag9['Ana'].get('🔥') == '1/2' and ag9['Ana']['Ev'] == ag8['Ana']['Ev'] and ag9['Ana']['Puntos'] == ag8['Ana']['Puntos'] \
+        and ag9['Zed'].get('🔥') == ag8['Zed'].get('🔥') and 'Nadie' not in ag9
+    mal += not ok
+    print('   %s anotarse y no ir, marcado por el organizador, corta la racha en su fecha (%s)' % ('✅' if ok else '🔴', ag9['Ana'].get('🔥')))
     # 🔑 FALTAR NO CORTA (Dlx, 25/09/2026: «mejor no»): sólo los que jugó
     ok = ag7['Ana'].get('🔥') == '2/2' and ag8['Ana'].get('🔥') == '3/3'
     mal += not ok
