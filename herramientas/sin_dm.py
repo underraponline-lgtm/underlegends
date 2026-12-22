@@ -33,6 +33,7 @@ pone rojo a CI (`.github/workflows/chequeos.yml`) antes de llegar al bot.
 """
 import os
 import re
+import subprocess
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,11 +46,28 @@ PEDIDO_OK = re.compile(r"recipient_id['\"]?\s*:\s*pidio\b")
 YO = os.path.abspath(__file__)
 
 
+def _carpetas():
+    """`(raiz, archivos)` de todo lo que puede llegar al repo: lo que git ya sigue y lo nuevo que no está ignorado
+    (22/12/2026: recorrer el disco entraba en copias de trabajo ignoradas y pasaba del minuto). Sin git, el disco entero."""
+    r = None
+    try:
+        r = subprocess.run(['git', 'ls-files', '-z', '-co', '--exclude-standard'], cwd=BASE, capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    if r is None or r.returncode or not r.stdout:
+        for raiz, dirs, arcs in os.walk(BASE):
+            dirs[:] = [d for d in dirs if d not in SALTAR]
+            yield raiz, arcs
+        return
+    for x in r.stdout.decode('utf-8', 'replace').split('\0'):
+        if x and not set(x.split('/')[:-1]) & set(SALTAR):
+            yield os.path.join(BASE, *x.split('/')[:-1]), [x.split('/')[-1]]
+
+
 def lugares():
     """`[(ruta, línea, texto, ok)]` de cada DM que el código abre."""
     out = []
-    for raiz, dirs, arcs in os.walk(BASE):
-        dirs[:] = [d for d in dirs if d not in SALTAR]
+    for raiz, arcs in _carpetas():
         for a in arcs:
             if not a.endswith(('.py', '.js', '.mjs')):
                 continue

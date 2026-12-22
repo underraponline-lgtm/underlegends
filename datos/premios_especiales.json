@@ -1,0 +1,63 @@
+{
+ "que": "Premios prometidos por la Liga que no salen de una llave. Los paga el ciclo UNA vez por persona y `o` (bot/premios_especiales.py). `pdt`: Puntos de Tienda; `k`: el drop (los tipos de MERITO_TIPOS; star = épico o mejor).",
+ "premios": [
+  {
+   "o": "apertura-dra-2026-12-21-campeon",
+   "d": "2026-12-22",
+   "a": [
+    "528573847339925524"
+   ],
+   "pdt": 2300,
+   "k": "star",
+   "titulo": "🏆 Ganaste La Apertura de DRA",
+   "texto": "Tu premio: 2.000 Puntos de Tienda, 300 más por competir y un Dragón Drop épico. ¡Felicidades, campeón!"
+  },
+  {
+   "o": "apertura-dra-2026-12-21-compitio",
+   "d": "2026-12-22",
+   "a": [
+    "659687894587277322",
+    "1571998474067648537",
+    "1508771760709963930",
+    "1487886377923121243",
+    "597257327464284163",
+    "717528015696822292",
+    "1194813613786026136",
+    "1498441174728577025",
+    "1468995046161256706"
+   ],
+   "pdt": 300,
+   "titulo": "🎤 Gracias por competir en La Apertura",
+   "texto": "300 Puntos de Tienda por subirte a la arena de DRA. Nos vemos en el próximo evento."
+  },
+  {
+   "o": "apertura-dra-2026-12-21-inscrito",
+   "d": "2026-12-22",
+   "a": [
+    "938525117296812052",
+    "1487658663148785734",
+    "869238779498606662",
+    "1477726481315663893",
+    "811227619067953204",
+    "1257834603906072590",
+    "1513620494199558295",
+    "317372344622514177",
+    "1095893775383023708",
+    "897942226955563068",
+    "1577706142665015471",
+    "1499821857732427987",
+    "1310075576991875144",
+    "718364425744154676",
+    "554330098812059679",
+    "729439360545587291",
+    "546856091942912001",
+    "1531514653593567424",
+    "1510753967649587411",
+    "1048744067313451050"
+   ],
+   "pdt": 150,
+   "titulo": "🎁 Gracias por anotarte en La Apertura",
+   "texto": "Esta vez no te tocó rapear, así que van 150 Puntos de Tienda. En el próximo evento de DRA te esperamos en la arena."
+  }
+ ]
+}

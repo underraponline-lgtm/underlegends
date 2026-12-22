@@ -438,6 +438,17 @@ try {
     ANA).toArray()[0].n === 1, 'el Star del domingo sale de Vinilo para arriba', JSON.stringify([sx7, cx7]));
   AHORA = lunD + 7 * DIA;
   ok(o.paseDe(ANA).dia.semana.filter(Boolean).length === 0 && o.paseDe(ANA).dia.star_semana, 'el lunes siguiente la semana arranca vacía');
+
+  // ── 🎁 los premios que promete la Liga (22/12/2026, La Apertura): una vez por persona, con su drop y su aviso ──
+  const DADO = [{ q: ANA, o: 'prueba-campeon', p: 2300, k: 'star', ti: '🏆 Ganaste', tx: 'x' }, { q: BEA, o: 'prueba-compitio', p: 300, k: '', ti: '🎤 Gracias', tx: 'x' },
+    { q: CAMI, o: 'prueba-mucho', p: 99999, k: '', ti: 'no', tx: '' }, { q: CAMI, o: 'prueba-raro', p: 5, k: 'oro', ti: 'no', tx: '' }];
+  const plataDe = (q) => sql.exec("SELECT COUNT(*) AS n, COALESCE(SUM(monto), 0) AS s FROM tienda WHERE quien = ? AND id LIKE 'dado:%'", q).toArray()[0];
+  ciclo({ dados: DADO }); AHORA += 60000; ciclo({ dados: DADO });
+  ok(plataDe(ANA).n === 1 && plataDe(ANA).s === 2300 && plataDe(BEA).s === 300 && plataDe(CAMI).n === 0,
+    'un premio especial se paga una vez aunque el ciclo lo repita, y lo mal escrito no se paga', JSON.stringify([plataDe(ANA), plataDe(BEA), plataDe(CAMI)]));
+  ok(sql.exec("SELECT COUNT(*) AS n FROM drops WHERE quien = ? AND origen = 'star:merito:prueba-campeon' AND min = 2", ANA).toArray()[0].n === 1
+    && sql.exec("SELECT COUNT(*) AS n FROM bandeja WHERE quien = ? AND clave = 'dado:prueba-campeon'", ANA).toArray()[0].n === 1,
+  'el campeón recibe un drop épico o mejor, y un solo aviso en la campana');
 } finally {
   Date.now = relojReal;
 }

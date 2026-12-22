@@ -589,6 +589,8 @@ def armar(ahora=None):
            'nuevos_prem': _nuevos_prem(),
            # 🥚 los Dragón Drops por ganar (la tanda 1 del rework, 17/11/2026): ver bot/drops_merito.py
            'drops': drops_por_ganar(),
+           # 🎁 los premios que prometió la Liga (La Apertura, 22/12/2026): bot/premios_especiales.py
+           'dados': _dados(),
            # 🔔 quién puede votar los MES AWARDS abiertos, para los avisos de la campana: ver `mes_votan()`
            'mes_votan': mes_votan(ahora)}
     out['v'] = hashlib.sha256(json.dumps(out, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:16]
@@ -685,6 +687,16 @@ def mes_votan(ahora=None, d=None):
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ los avisos de los MES AWARDS no salen en esta vuelta: %s' % str(e)[:120])
         return None
+
+
+def _dados():
+    """🎁 Los premios especiales de hoy (`premios_especiales.premios()`). Nunca frena el Pase."""
+    try:
+        import premios_especiales as PE
+        return PE.premios()
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ los premios especiales no salen en esta vuelta: %s' % str(e)[:120])
+        return []
 
 
 def drops_por_ganar():
