@@ -15,13 +15,13 @@
    "titulo": "[CFM] CFM"
   },
   "Desierto de Atacama": {
-   "firma": "f8d856ff8c75499e",
+   "firma": "2b06da977dbd6afd",
    "hilo": "1576364869786279948",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/desiertodeatacama-93ec96a421.png",
    "img_h": "93ec96a421",
    "mas": [],
    "msg": "1576364869786279948",
-   "t": "2026-12-21T16:28:17Z",
+   "t": "2026-12-22T07:32:52Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "81135b4263752db8",
+   "firma": "d4349e6e440808e6",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-21T16:28:09Z",
+   "t": "2026-12-22T07:32:50Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -169,7 +169,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "05120bb76ae3c606",
+ "info_h": "eaf26e1717ad80ae",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -572,13 +572,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "7014858d6ef1c7a3",
+   "firma": "62251837b9b08606",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-22T06:33:15Z",
+   "t": "2026-12-22T07:32:54Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -746,5 +746,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-22T06:33:16Z"
+ "t": "2026-12-22T07:32:55Z"
 }
