@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T21:30:56+00:00",
+ "cuando": "2026-12-22T21:56:46+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6466,6 +6466,35 @@
    "categoria_id": "1489848582189224103"
   },
   {
+   "nombre": "Red Bull",
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "msg_id": "1585050082699513920",
+   "cuando": "2026-12-22T21:43:08",
+   "canal_id": "1558611505040064604",
+   "guild_id": "1558611504046153750",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "a326477c2928f8fd",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "16 HRS MX | 17 HRS COL/PE | 19 HRS ARG/CL | 23 HRS ESP",
+   "fecha": "22 DE DICIEMBRE",
+   "premios": "",
+   "staff": {
+    "dj": [
+     "BOOTRAX 🇵🇪"
+    ]
+   },
+   "autor": "Nobucito",
+   "staff_cuentas": {},
+   "de_imagen": true,
+   "categoria_id": "1558611505040064602"
+  },
+  {
    "nombre": "COMPE SORPRESA",
    "servidor": "CH",
    "canal": "📢—anuncios",
@@ -9202,29 +9231,29 @@
   {
    "servidor": "LKR",
    "canal": "║📢Anuncios-Generales",
+   "tit": "MINIATURA PARA EL VIDEO EN YOUTUBE",
+   "tx": "",
+   "cuando": "2026-12-22T21:43:53",
+   "msg_id": "1585050270461726812",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1585050270461726812"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "tit": "HOY 5 VIDAS A LAS 6 y 30 pm",
+   "tx": "PARTICIPANTES NOBU 🇻🇪 LAST 🇺🇾 ADRIAGNER 🇳🇮 MARTÍNEZ 🇺🇾 AGUSTÍN 🇺🇾",
+   "cuando": "2026-12-22T21:42:51",
+   "msg_id": "1585050011446677654",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1585050011446677654"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
    "tit": "DJ",
    "tx": "BOOTRAX 🇵🇪 JURADOS ZORO 🇦🇷 SHADOW 🇨🇴 BOOTRAX 🇵🇪",
    "cuando": "2026-12-22T21:14:04",
    "msg_id": "1585042767728480327",
    "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1585042767728480327"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "║📢Anuncios-Generales",
-   "tit": "AL PRIVADO PA INSCRIBIRSE",
-   "tx": "",
-   "cuando": "2026-12-22T21:06:16",
-   "msg_id": "1585040805960356090",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1585040805960356090"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "║📢Anuncios-Generales",
-   "tit": "PARTICIPANTES",
-   "tx": "NOBU 🇻🇪 LAST 🇺🇾 ADRIAGNER 🇳🇮 MARTÍNEZ 🇺🇾 AGUSTÍN 🇺🇾",
-   "cuando": "2026-12-22T21:05:58",
-   "msg_id": "1585040729305251883",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1585040729305251883"
   },
   {
    "servidor": "DW",
@@ -9471,6 +9500,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1476071368150880286",
+   "msg_id": "1585052037903810651",
+   "cuando": "2026-12-22T21:50:54"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37463,13 +37499,6 @@
    "discord_id": "975881475528491058",
    "msg_id": "1570239504751796337",
    "cuando": "2026-11-12T00:51:11"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1570239346622341151",
-   "cuando": "2026-11-12T00:50:33"
   }
  ]
 }

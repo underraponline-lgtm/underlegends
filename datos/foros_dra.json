@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "9fc17a58a955beb1",
+   "firma": "54f2e36e161588be",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-22T16:23:39Z",
+   "t": "2026-12-22T22:06:32Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -80,13 +80,13 @@
    "titulo": "[LMTS] Los Mentalistas"
   },
   "Los norteños": {
-   "firma": "ba120a919646e9a3",
+   "firma": "4ce71c7004e0ce6c",
    "hilo": "1576720242493755402",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f7cfaf2334.png",
    "img_h": "f7cfaf2334",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-12-21T16:28:45Z",
+   "t": "2026-12-22T22:06:38Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -106,26 +106,26 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "e89cca75fe99cc73",
+   "firma": "fac8ef6b402a4e08",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-09817a6cb9.png",
    "img_h": "09817a6cb9",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-21T16:28:33Z",
+   "t": "2026-12-22T22:06:34Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "1ba0d3a064441b3d",
+   "firma": "9479b663a5b848fd",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-98ef16ae2a.png",
    "img_h": "98ef16ae2a",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-21T16:28:40Z",
+   "t": "2026-12-22T22:06:36Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -169,7 +169,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "aeae2e09d6741048",
+ "info_h": "60718d5b0ad1419b",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -518,13 +518,13 @@
    "titulo": "[CHZ] Chezztyle"
   },
   "DDF": {
-   "firma": "65dd930e1889a5c2",
+   "firma": "a0f646432b8fa67d",
    "hilo": "1576365158119379016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ddf-6e8ec1404d.png",
    "img_h": "6e8ec1404d",
    "mas": [],
    "msg": "1576365158119379016",
-   "t": "2026-12-21T16:28:50Z",
+   "t": "2026-12-22T22:06:40Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -746,5 +746,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-22T21:07:02Z"
+ "t": "2026-12-22T22:06:41Z"
 }
