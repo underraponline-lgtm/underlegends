@@ -614,6 +614,10 @@
 "rg": "C",
 "c": []
 },
+"gocho": {
+"rg": "C",
+"c": []
+},
 "polosport": {
 "rg": "C",
 "c": [
@@ -657,10 +661,6 @@
 "temporada"
 ]
 },
-"1200": {
-"rg": "E",
-"c": []
-},
 "lilnano": {
 "rg": "C",
 "c": [
@@ -702,10 +702,6 @@
 "temporada"
 ]
 },
-"gocho": {
-"rg": "C",
-"c": []
-},
 "mcarepa": {
 "rg": "",
 "c": [
@@ -730,6 +726,10 @@
 "servidor",
 "temporada"
 ]
+},
+"1200": {
+"rg": "E",
+"c": []
 },
 "deuxs": {
 "rg": "C",
@@ -849,7 +849,7 @@
 ]
 },
 "romeo": {
-"rg": "",
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -1022,13 +1022,6 @@
 "rg": "E",
 "c": []
 },
-"presagio": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "magic": {
 "rg": "E",
 "c": []
@@ -1070,6 +1063,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"presagio": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -1197,13 +1197,6 @@
 "temporada"
 ]
 },
-"bau": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "soneto": {
 "rg": "E",
 "c": [
@@ -1284,6 +1277,13 @@
 "rg": "",
 "c": [
 "pais",
+"servidor",
+"temporada"
+]
+},
+"bau": {
+"rg": "",
+"c": [
 "servidor",
 "temporada"
 ]
@@ -3040,14 +3040,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-01T00:05:38Z",
-"quien": [
-"Keider"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-01T00:05:38Z",
@@ -6666,6 +6658,15 @@
 "de": 115,
 "a": 97,
 "sem": "2026-12-14"
+},
+{
+"tipo": "rango",
+"t": "2026-12-22T06:47:42Z",
+"quien": [
+"romeo"
+],
+"rg": "E",
+"primero": true
 }
 ],
 "noche_antes": {
@@ -7701,108 +7702,6 @@
 }
 },
 "noches": {
-"2026-12-06": {
-"tipo": "resnoche",
-"t": "2026-12-07T08:00:00Z",
-"dia": "2026-12-06",
-"eventos": 3,
-"part": 51,
-"campeones": [
-{
-"ev": "HEINEKEN FREE",
-"sv": "FFA",
-"ll": 762,
-"quien": [
-[
-"Leonart",
-"leonart"
-],
-[
-"Tam",
-"tam"
-],
-[
-"Neo",
-"neo"
-],
-[
-"Oasis",
-"oasis"
-]
-]
-},
-{
-"ev": "KOM VOL.14",
-"sv": "FFA",
-"ll": 764,
-"quien": [
-[
-"lil monja",
-""
-]
-]
-},
-{
-"ev": "- RED BULL MÉXICO -",
-"sv": "FRZ",
-"ll": 763,
-"quien": [
-[
-"Raezer",
-""
-]
-]
-}
-],
-"suman": [
-{
-"n": "Leonart",
-"k": "leonart",
-"pts": 10500,
-"ev": 3
-},
-{
-"n": "lil monja",
-"k": "",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "Assuan",
-"k": "assuan",
-"pts": 7750,
-"ev": 3
-}
-],
-"suben": [
-{
-"n": "Daulinov",
-"k": "",
-"de": 706,
-"a": 566
-},
-{
-"n": "tadeo",
-"k": "",
-"de": 588,
-"a": 465
-},
-{
-"n": "GHV",
-"k": "",
-"de": 595,
-"a": 474
-}
-],
-"sorpresas": [
-{
-"n": "lil monja",
-"k": "",
-"que": "debut",
-"ev": "KOM VOL.14"
-}
-]
-},
 "2026-12-07": {
 "tipo": "resnoche",
 "t": "2026-12-08T08:00:00Z",
@@ -8900,6 +8799,79 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-21": {
+"tipo": "resnoche",
+"t": "2026-12-22T08:00:00Z",
+"dia": "2026-12-21",
+"eventos": 1,
+"part": 26,
+"campeones": [
+{
+"ev": "HEINEKEN FREE",
+"sv": "FFA",
+"ll": 830,
+"quien": [
+[
+"Gocho",
+"gocho"
+],
+[
+"Oasis",
+"oasis"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Gocho",
+"k": "gocho",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Oasis",
+"k": "oasis",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Coyo 🇦🇷",
+"k": "",
+"pts": 3750,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "tadeo",
+"k": "",
+"de": 475,
+"a": 199
+},
+{
+"n": "Drakm",
+"k": "",
+"de": 172,
+"a": 162
+},
+{
+"n": "Akus",
+"k": "",
+"de": 160,
+"a": 153
+}
+],
+"sorpresas": [
+{
+"n": "Gocho",
+"k": "gocho",
+"que": "primer",
+"ev": "HEINEKEN FREE",
+"desde": 317
+}
+]
 }
 },
 "extra": {
@@ -8976,7 +8948,7 @@
 },
 "racha": {
 "makmah": 0,
-"oasis": 0,
+"oasis": 1,
 "pichulamc": 0,
 "erian": 1,
 "praiseriza": 1,
@@ -9048,7 +9020,7 @@
 "marcos": 1,
 "jupiter": 0,
 "eidp": 0,
-"gocho": 0,
+"gocho": 1,
 "neo": 1,
 "onzass": 0,
 "eclipsito": 0,
@@ -9113,7 +9085,7 @@
 "leyenda": 0,
 "blitz": 3,
 "assuan": 0,
-"prosu": 1,
+"prosu": 0,
 "rt": 0,
 "juasmio": 0,
 "mosquitrap": 0,

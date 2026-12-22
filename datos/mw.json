@@ -181,10 +181,26 @@
     "o": 5,
     "sv": "FFA",
     "cc": "ar",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 7500
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Semifinal",
+    "valor": 7500,
+    "caza": {
+     "n": 830,
+     "evento": "HEINEKEN FREE",
+     "sv": "FFA",
+     "t": "2026-12-22T05:17:07Z",
+     "por": [
+      {
+       "n": "Gocho",
+       "cobra": 7500
+      },
+      {
+       "n": "Oasis",
+       "cobra": 3750
+      }
+     ]
+    }
    },
    {
     "n": "Guess",
@@ -274,10 +290,26 @@
     "o": 121,
     "sv": "FFA",
     "cc": "pr",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 830,
+     "evento": "HEINEKEN FREE",
+     "sv": "FFA",
+     "t": "2026-12-22T05:17:07Z",
+     "por": [
+      {
+       "n": "Coyo",
+       "cobra": 5000
+      },
+      {
+       "n": "MC leandro",
+       "cobra": 5000
+      }
+     ]
+    }
    }
   ],
   "snap": {

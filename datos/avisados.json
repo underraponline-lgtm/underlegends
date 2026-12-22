@@ -83075,5 +83075,268 @@
    ]
   ],
   "v": 2
+ },
+ "830": {
+  "antes": {
+   "Akus": [
+    161,
+    265,
+    false
+   ],
+   "DarnBless": [
+    74,
+    94,
+    false
+   ],
+   "Drakm": [
+    172,
+    297,
+    false
+   ],
+   "EIDP": [
+    313,
+    77,
+    true
+   ],
+   "Gocho": [
+    319,
+    91,
+    true
+   ],
+   "LAST": [
+    43,
+    46,
+    false
+   ],
+   "MCO": [
+    5,
+    5,
+    false
+   ],
+   "Monet": [
+    317,
+    86,
+    true
+   ],
+   "Oasis": [
+    2,
+    2,
+    false
+   ],
+   "Prosu": [
+    59,
+    70,
+    false
+   ],
+   "Rodas": [
+    94,
+    121,
+    false
+   ],
+   "Snow": [
+    8,
+    8,
+    false
+   ],
+   "nueve7": [
+    238,
+    552,
+    false
+   ],
+   "romeo": [
+    87,
+    110,
+    false
+   ],
+   "tadeo": [
+    199,
+    376,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "MC leandro 🇧🇹, Coyo 🇦🇷",
+    "Monet, LAST",
+    "MC leandro 🇧🇹, Coyo 🇦🇷"
+   ],
+   [
+    "MC leandro 🇧🇹, Coyo 🇦🇷",
+    "Rodas, Yisus",
+    "MC leandro 🇧🇹, Coyo 🇦🇷"
+   ],
+   [
+    "MCO, Gocho",
+    "Paup 🇦🇷, Rodas",
+    "MCO, Gocho"
+   ],
+   [
+    "MCO, Gocho",
+    "tadeo, Prosu",
+    "MCO, Gocho"
+   ],
+   [
+    "Prosu, Snow",
+    "ThaiMC 🇵🇷, romeo",
+    "Prosu, Snow"
+   ],
+   [
+    "Prosu, Snow",
+    "DarnBless, Drakm",
+    "Prosu, Snow"
+   ],
+   [
+    "Prosu, Snow",
+    "Akus, nueve7",
+    "Prosu, Snow"
+   ],
+   [
+    "MC leandro 🇧🇹, Coyo 🇦🇷",
+    "Prosu, Snow",
+    "MC leandro 🇧🇹, Coyo 🇦🇷"
+   ],
+   [
+    "Oasis, Gocho",
+    "MCO, EIDP",
+    "Oasis, Gocho"
+   ],
+   [
+    "Oasis, Gocho",
+    "MC leandro 🇧🇹, Coyo 🇦🇷",
+    "Oasis, Gocho"
+   ]
+  ],
+  "ev_antes": {
+   "Akus": 4,
+   "DarnBless": 46,
+   "Drakm": 6,
+   "EIDP": 20,
+   "Gocho": 18,
+   "LAST": 47,
+   "MCO": 78,
+   "Monet": 22,
+   "Oasis": 60,
+   "Prosu": 15,
+   "Rodas": 20,
+   "Snow": 53,
+   "nueve7": 2,
+   "romeo": 11,
+   "tadeo": 3
+  },
+  "fecha": "22/12",
+  "noche": true,
+  "nombre": "HEINEKEN FREE",
+  "num": 830,
+  "participantes": 26,
+  "sello": {
+   "Gocho": "",
+   "Oasis": "2135c8caf139:34c540c53821"
+  },
+  "sv": "FFA",
+  "t": "2026-12-22T06:36:58Z",
+  "tabla": [
+   [
+    "Oasis",
+    "Campeón",
+    5000
+   ],
+   [
+    "Gocho",
+    "Campeón",
+    5000
+   ],
+   [
+    "MC leandro 🇧🇹",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "Coyo 🇦🇷",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "Snow",
+    "Semifinal",
+    2625
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    2625
+   ],
+   [
+    "EIDP",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    2562
+   ],
+   [
+    "Rodas",
+    "Cuartos",
+    1875
+   ],
+   [
+    "Monet",
+    "Cuartos",
+    1250
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Yisus",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Paup 🇦🇷",
+    "Cuartos",
+    1250
+   ],
+   [
+    "tadeo",
+    "Cuartos",
+    1250
+   ],
+   [
+    "ThaiMC 🇵🇷",
+    "Cuartos",
+    1250
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Akus",
+    "Cuartos",
+    1250
+   ],
+   [
+    "nueve7",
+    "Cuartos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }
