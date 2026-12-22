@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T19:37:33+00:00",
+ "cuando": "2026-12-22T19:56:15+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -877,6 +877,35 @@
    "categoria_id": "863207988251852820"
   },
   {
+   "nombre": "SNAKE NAVIRAPPP",
+   "servidor": "SR",
+   "canal": "[🏆]eventos",
+   "msg_id": "1585022481645961360",
+   "cuando": "2026-12-22T19:53:27",
+   "canal_id": "863208020900184084",
+   "guild_id": "492346406976356374",
+   "organizador": "@ivan",
+   "orgs": [
+    {
+     "n": "ivan",
+     "id": "206800559372632064"
+    }
+   ],
+   "autor_h": "2de69906b5957e57",
+   "cupos_texto": "ILIMITADOS",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "NAVIDAD",
+   "modalidad": "1v1",
+   "horario": "MIERCOLES, 23 de DICIEMBRE de 2026 16:00 HORA COL",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "ivan",
+   "staff_cuentas": {},
+   "categoria_id": "863207988739309600"
+  },
+  {
    "nombre": "SNAKE INSIGNIA",
    "servidor": "SR",
    "canal": "[🏆]eventos",
@@ -1576,39 +1605,6 @@
    "premios": "PTS PARA EL RANKING+PTS PARA LA TABLA+TROFEOS",
    "staff": {},
    "autor": "Nc",
-   "staff_cuentas": {},
-   "categoria_id": "863207988739309600"
-  },
-  {
-   "nombre": "GENESIS BATTLES",
-   "servidor": "SR",
-   "canal": "[🏆]eventos",
-   "msg_id": "1543299639883862117",
-   "cuando": "2026-08-29T16:41:47",
-   "canal_id": "863208020900184084",
-   "guild_id": "492346406976356374",
-   "organizador": "",
-   "orgs": [
-    {
-     "n": "POR",
-     "id": ""
-    },
-    {
-     "n": "Velatz",
-     "id": "1426686911908675628"
-    }
-   ],
-   "autor_h": "c36f9caea613c5c9",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "4",
-   "modalidad": "MULTIVERSE",
-   "horario": "21:30 🇨🇱",
-   "fecha": "5",
-   "premios": "PTS TABLA",
-   "staff": {},
-   "autor": "Velatz",
    "staff_cuentas": {},
    "categoria_id": "863207988739309600"
   },
@@ -9475,6 +9471,41 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1095893775383023708",
+   "msg_id": "1585022659941498971",
+   "cuando": "2026-12-22T19:54:10"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1512148565890306153",
+   "msg_id": "1585022613841903698",
+   "cuando": "2026-12-22T19:53:59"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1456416455405863038",
+   "msg_id": "1585021031620546771",
+   "cuando": "2026-12-22T19:47:42"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1585020649733103799",
+   "cuando": "2026-12-22T19:46:11"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1375242152518357066",
+   "msg_id": "1585018305993900075",
+   "cuando": "2026-12-22T19:36:52"
+  },
   {
    "servidor": "DDF",
    "canal": "『📑』Inscripciones",
@@ -37439,41 +37470,6 @@
    "discord_id": "915051512575717457",
    "msg_id": "1570226267628900458",
    "cuando": "2026-11-11T23:58:35"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "578697503130779649",
-   "msg_id": "1570226094265860198",
-   "cuando": "2026-11-11T23:57:54"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1570225861976916121",
-   "cuando": "2026-11-11T23:56:58"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1570224986302455840",
-   "cuando": "2026-11-11T23:53:30"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "711076230857752627",
-   "msg_id": "1570224556231360575",
-   "cuando": "2026-11-11T23:51:47"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1570224354812493936",
-   "cuando": "2026-11-11T23:50:59"
   }
  ]
 }
