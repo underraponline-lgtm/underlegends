@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T05:26:01+00:00",
+ "cuando": "2026-12-22T05:55:45+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6911,6 +6911,10 @@
     {
      "n": "Versekiz",
      "id": "987149314591719474"
+    },
+    {
+     "n": "VALKI",
+     "id": "846870712950194196"
     }
    ],
    "autor_h": "6c949290e75b4291",
@@ -9484,6 +9488,34 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1065844469762641960",
+   "msg_id": "1584806466727182347",
+   "cuando": "2026-12-22T05:35:05"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1428530147526578277",
+   "msg_id": "1584806267078320251",
+   "cuando": "2026-12-22T05:34:18"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1529613468850716719",
+   "msg_id": "1584806030271840277",
+   "cuando": "2026-12-22T05:33:21"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1324178951119175711",
+   "msg_id": "1584805030798688259",
+   "cuando": "2026-12-22T05:29:23"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37455,34 +37487,6 @@
    "discord_id": "950011515434573824",
    "msg_id": "1570158177977368715",
    "cuando": "2026-11-11T19:28:01"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1542676805826125926",
-   "msg_id": "1570157921839489106",
-   "cuando": "2026-11-11T19:27:00"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1570153621394558988",
-   "cuando": "2026-11-11T19:09:55"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1448692821170061374",
-   "msg_id": "1570153335749873698",
-   "cuando": "2026-11-11T19:08:47"
-  },
-  {
-   "servidor": "CEU",
-   "canal": "inscripciones🖊️",
-   "discord_id": "1385452830684614697",
-   "msg_id": "1570142713045713049",
-   "cuando": "2026-11-11T18:26:34"
   }
  ]
 }

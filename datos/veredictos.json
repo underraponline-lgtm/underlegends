@@ -17056,6 +17056,51 @@
      []
     ]
    ]
+  },
+  "1584803216237793425": {
+   "id": "1584803216237793425",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797916930971,
+   "ed": 1797918431943,
+   "texto": "`[ CUARTOS ]`\n⌞MONET+LAST⌝ 🆚 ⌞COYO+MCLEANDRO⌝ 🆚 ⌞VOLG+YISUS⌝\n⌞PROSU+ALEFH⌝ 🆚 ⌞VOLG+PAUP⌝ 🆚 ⌞AZZILMOYTA+MCO⌝\n⌞AKUS+NUEVE7⌝ 🆚 ⌞DARNBLES+DAKM⌝ 🆚 ⌞SNOW+PROSU⌝ 🆚 ⌞THAIMC+ROMEO⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "MONET+LAST",
+      "COYO+MCLEANDRO",
+      "VOLG+YISUS"
+     ],
+     "COYO+MCLEANDRO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "PROSU+ALEFH",
+      "VOLG+PAUP",
+      "AZZILMOYTA+MCO"
+     ],
+     "AZZILMOYTA+MCO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "AKUS+NUEVE7",
+      "DARNBLES+DAKM",
+      "SNOW+PROSU",
+      "THAIMC+ROMEO"
+     ],
+     "SNOW+PROSU",
+     "veredicto",
+     []
+    ]
+   ]
   }
  }
 }
