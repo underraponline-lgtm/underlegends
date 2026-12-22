@@ -337,7 +337,7 @@ caso»*).
   del ELO de temporada, **sólo si el lobby los trae** (`a`, `et`: desde la T2). Está en el código y **no construido**:
   sale con el próximo build sin cambiar nada de la T1 (el lobby de la T1 no los trae).
 
-**El día del cambio** (después de la gala, el 1/1 desde las 11 AM ET): lo de siempre de `nueva_temporada()`. Las
+**El día del cambio** (en febrero de 2027, no el 1/1: Dlx, 19/12/2026; y siempre después de la gala): lo de siempre de `nueva_temporada()`. Las
 piedras se prenden solas con `ACTUAL = 't2'`.
 
 - **El histórico, para lo que hoy usa `bot/elo.py`**: desde la T2, `elo.calcular()` —los grupos y las simulaciones de

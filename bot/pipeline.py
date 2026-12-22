@@ -1291,6 +1291,10 @@ def _lo_barato(correr):
                 return 1
             if hay != hubo:
                 print('      %-42s %d -> %d' % (n, hubo, hay))
+        # 📦 la copia de los dos pools al cerrar la temporada (`sheet/cerrar_pools.py`): sólo el último día y esa noche.
+        # Nunca frena el ciclo
+        if not corre(['sheet/cerrar_pools.py', '--aplicar'], callado=True, mostrar=('📦 t', '⚠️')):
+            print('      ⚠️ la copia de los pools falló')
 
     # ── 2b · Most Wanted: los buscados del período y quién los cazó ─
     #

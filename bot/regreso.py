@@ -35,7 +35,8 @@ LAS SEIS (cada una con su interruptor en `ENCENDIDO`, todas en False):
       prefiere batallas con un inactivo y un activo, cerradas, con nombres conocidos y bien grabadas. Fuentes: los eventos
       grabados (el adelanto de 30 s que es para todos, bot/grabados.js) y los videos de las batallas en los canales de los
       socios (datos/videos.json). Nunca alguien que pidió olvidarse, ni una batalla retirada.
-  5 · 🗓️ LA T2 (`t2`): «Temporada nueva, todos desde 0», el 1/1 después de las 11 AM ET y DESPUÉS de que se nominó la gala
+  5 · 🗓️ LA T2 (`t2`): «Temporada nueva, todos desde 0», el día que arranca (`FECHAS['t2']` de comun/temporada.py: sin fecha
+      no sale; Dlx, 19/12/2026: en febrero y no el 1/1), desde las 11 AM ET y DESPUÉS de que se nominó la gala
       (`t1-sin-corte`, `mes-awards`), mencionando al rol Inactivo. Una vez.
   6 · 🔔 PUSH (`push`): «mañana hay un evento a tu hora» a los inactivos que ya prendieron los avisos en la página, como
       mucho una vez por semana por persona (lo cuenta el objeto). Nunca por DM. 🎤 Desde el 12/12/2026 va también a la campana
@@ -83,9 +84,10 @@ NOSTALGIA_HORAS = (19, 22)
 NOSTALGIA_REPITE_DIAS = 30
 #: lo más nuevo que cuenta como recuerdo: una batalla de la semana pasada no es nostalgia
 NOSTALGIA_MIN_DIAS = 21
-#: la T2: desde cuándo (ET) y con la gala ya nominada
-T2_DESDE = (2027, 1, 1, 11, 0)
-T2_TEMP = 't1'
+#: la T2: a qué hora (ET) del día que arranca, y con la gala de la T1 ya nominada. El DÍA no se escribe acá: sale de `FECHAS`
+#: de comun/temporada.py (`t2_desde()`). Estuvo atado al 1/1 y quedó viejo cuando Dlx pasó la T2 a febrero (19/12/2026)
+T2_HORA = 11
+T2_NUEVA, T2_TEMP = 't2', 't1'
 #: el push: una vez por semana por persona como mucho (lo vuelve a contar el objeto, `PUSH_DIAS` de bot/regreso.js)
 PUSH_DIAS = 7
 #: qué tan cerca de su hora: ±1 hora del turno en que más jugaba
@@ -418,17 +420,17 @@ def msg_evento(cuando, sv, proximos=(), g=GUILD):
 
 
 def msg_t2(g=GUILD):
-    """🗓️ El anuncio de la T2, el 1/1 después de la gala: mención al rol Inactivo y nada más."""
+    """🗓️ El anuncio de la T2, el día que arranca: mención al rol Inactivo y nada más."""
     D = _D()
     lineas = [
-        'La Temporada 1 cerró con su gala. Desde hoy se juega la %s.' % D.fuerte('Temporada 2'),
+        'La Temporada 1 cerró con su gala. Hoy arranca la %s.' % D.fuerte('Temporada 2'),
         'Los puntos de temporada y el Competitivo %s para todos: nadie te lleva ventaja.' % D.fuerte('vuelven a 0'),
-        'Si te habías ido, este es el mejor momento para volver. Mira qué se juega hoy y anótate.',
+        'Si te habías ido, este es el mejor momento para volver. Mira los eventos de hoy y anótate.',
     ]
     dentro = [_galeria(url_img('t2'), 'Under Legends · Temporada 2'),
               _T(D.titulo('Temporada nueva', g, emoji='🗓️') + '\n' + D.saludo('¡Todos desde 0!')),
               _T(D.puntos(lineas, g)), _T(D.linea(g)),
-              _T('-# Te mencionamos porque tienes el rol Inactivo: se va solo cuando vuelves a jugar.')]
+              _T('-# Te mencionamos porque tienes el rol Inactivo: se va solo cuando vuelves a competir.')]
     return _msg(VERDE, dentro, [_enlace('Los eventos de hoy', WEB_LG + '/eventos', '📅'), _enlace('La Guía', WEB_LG + '/guia', '📖')],
                 arriba=['<@&%s>' % ROL_INACTIVO], menciones={'parse': [], 'roles': [ROL_INACTIVO]})
 
@@ -874,13 +876,24 @@ def gala_nominada(temp=T2_TEMP):
     return bool(g.get('nominado'))
 
 
-def puede_t2(estado, ahora=None, gala=None):
-    """`(sí, motivo)`: el 1/1 desde las 11 AM ET, con la gala nominada, una sola vez. Pura salvo `gala`."""
+def t2_desde(fechas=None):
+    """🗓️ Desde cuándo puede salir el anuncio: las 11 AM ET del primer día de la T2, o `None` si todavía no tiene fecha."""
+    if fechas is None:
+        from comun.temporada import FECHAS as fechas
+    f = (fechas or {}).get(T2_NUEVA)
+    return dt.datetime.fromisoformat(f[0]).replace(hour=T2_HORA, tzinfo=_et()) if f else None
+
+
+def puede_t2(estado, ahora=None, gala=None, fechas=None):
+    """`(sí, motivo)`: el día que arranca la T2, desde las 11 AM ET, con la gala nominada, una sola vez. Pura salvo `gala` y
+    `fechas`."""
     if ((estado or {}).get('t2') or {}).get('enviado'):
         return False, 'ya salió'
-    y, mo, d, h, mi = T2_DESDE
-    if (ahora or ahora_utc()) < dt.datetime(y, mo, d, h, mi, tzinfo=_et()):
-        return False, 'todavía no es el 1/1 a las 11 AM ET'
+    desde = t2_desde(fechas)
+    if desde is None:
+        return False, 'la T2 todavía no tiene fecha en comun/temporada.py'
+    if (ahora or ahora_utc()) < desde:
+        return False, 'todavía no arrancó la T2 (%s a las 11 AM ET)' % desde.strftime('%d/%m')
     if not (gala_nominada() if gala is None else gala):
         return False, 'la gala de la T1 todavía no se nominó'
     return True, ''
@@ -1289,11 +1302,13 @@ def _self_check():
        and not puede_nostalgia({'nostalgia': {'dia': '2026-11-28'}}, dt.datetime(2026, 11, 28, 20, 30, tzinfo=et))[0],
        'una por día, en su franja')
     # 5 · la T2
-    ok(not puede_t2({}, dt.datetime(2027, 1, 1, 10, 59, tzinfo=et), gala=True)[0]
-       and not puede_t2({}, dt.datetime(2027, 1, 1, 11, 5, tzinfo=et), gala=False)[0]
-       and puede_t2({}, dt.datetime(2027, 1, 1, 11, 5, tzinfo=et), gala=True)[0]
-       and not puede_t2({'t2': {'enviado': 'x'}}, dt.datetime(2027, 1, 2, tzinfo=et), gala=True)[0],
-       'la T2: el 1/1 desde las 11 AM ET, con la gala nominada y una vez')
+    f2 = {'t2': ('2030-02-04', '2030-05-05')}    # una fecha de mentira: la de verdad la pone comun/temporada.py
+    ok(not puede_t2({}, dt.datetime(2030, 2, 4, 10, 59, tzinfo=et), gala=True, fechas=f2)[0]
+       and not puede_t2({}, dt.datetime(2030, 2, 4, 11, 5, tzinfo=et), gala=False, fechas=f2)[0]
+       and puede_t2({}, dt.datetime(2030, 2, 4, 11, 5, tzinfo=et), gala=True, fechas=f2)[0]
+       and not puede_t2({'t2': {'enviado': 'x'}}, dt.datetime(2030, 2, 5, tzinfo=et), gala=True, fechas=f2)[0]
+       and not puede_t2({}, dt.datetime(2030, 2, 5, tzinfo=et), gala=True, fechas={'t1': ('2026-09-22', '2026-12-31')})[0],
+       'la T2: el día que arranca desde las 11 AM ET, con la gala nominada y una vez; sin fecha, nunca')
     m2 = msg_t2()
     ok(m2['allowed_mentions'] == {'parse': [], 'roles': [ROL_INACTIVO]} and not suena_afuera(m2), 'la T2 menciona sólo al rol Inactivo, afuera del recuadro')
     # 6 · push

@@ -1628,7 +1628,8 @@ function CabFinal({ liga, tag, titulo, bajada, nums, id }) {
 
 // 🗓️ (30/11/2026, Dlx: «después de la gala. La superliga será durante la temporada 2, pero eso de PRE-T2 me gusta también
 // para intentar otras cosas»): la T2 arranca después de la gala del 1/1 y la Superliga se juega en ella. Hasta ese día
-// decía «es parte de la T1 y la T2 arranca cuando termina» (16/10)
+// decía «es parte de la T1 y la T2 arranca cuando termina» (16/10). 📅 Desde el 19/12/2026 la T2 arranca en febrero de 2027
+// (Dlx: «la T2 iniciará en febrero, no enero, para que haya un mes de descanso»): los textos ya no dicen el 1/1
 function Superliga({ liga }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const top = topCierre(liga, 'competitivo');
@@ -1636,7 +1637,7 @@ function Superliga({ liga }) {
   return (
     <>
       <CabFinal liga={liga} id="superliga" tag={'LIGA GLOBAL · AL CIERRE DE LA ' + (liga.temp || 'T1')} titulo="Superliga"
-        bajada={<>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al cierre de la temporada, el {diaSin(fin)}</> : null}. Se disputa después de la Clausura, ya en la Temporada 2, que arranca después de la gala del 1/1.</>}
+        bajada={<>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al cierre de la temporada, el {diaSin(fin)}</> : null}. Se disputa después de la Clausura, ya en la Temporada 2, que arranca en febrero.</>}
         nums={[[dias === 0 ? 'CIERRA' : 'DÍAS AL CIERRE', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['DIRECTOS', 4], ['FECHAS', 9]]} />
       <Sec id="lgf-como" titulo="Cómo se compite">
         <ol className="lgf-pasos">
@@ -1691,7 +1692,7 @@ function Clausura({ liga }) {
       <Sec id="lgf-premios" titulo="Los premios"><Premios items={PREMIOS_CLAUSURA} /></Sec>
       <Sec id="lgf-otra" titulo="Después, la Superliga">
         <p className="lgf-p0">Cuando termina la Clausura, los 16 primeros del <b>Competitivo</b> compiten en la Superliga: los 4 primeros directo y los otros
-          12, un duelo a muerte por 6 lugares. Se disputa durante la Temporada 2, que arranca después de la gala del 1/1.</p>
+          12, un duelo a muerte por 6 lugares. Se disputa durante la Temporada 2, que arranca en febrero.</p>
         <a className="btn borde2 chico" href="#/ligas/superliga">Ver la Superliga</a>
       </Sec>
     </>
