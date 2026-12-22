@@ -169,7 +169,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "2ea6b0c9e63ee830",
+ "info_h": "1dda494b00ce4965",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -492,13 +492,13 @@
    "titulo": "[CEU] FMS Ceuta"
   },
   "CH": {
-   "firma": "ff53b2ead1b4b2e9",
+   "firma": "f2adc2d5afb9b354",
    "hilo": "1576365198757859348",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ch-1c4c60e7d5.png",
    "img_h": "1c4c60e7d5",
    "mas": [],
    "msg": "1576365198757859348",
-   "t": "2026-12-21T16:28:54Z",
+   "t": "2026-12-22T18:38:30Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -545,13 +545,13 @@
    "titulo": "[DDS] Discord Style"
   },
   "DW": {
-   "firma": "5dad4b05092e8708",
+   "firma": "74356d411021583e",
    "hilo": "1576365746517311569",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dw-9db9050283.png",
    "img_h": "9db9050283",
    "mas": [],
    "msg": "1576365746517311569",
-   "t": "2026-12-21T16:29:21Z",
+   "t": "2026-12-22T18:38:32Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -746,5 +746,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-22T17:36:31Z"
+ "t": "2026-12-22T18:38:33Z"
 }
