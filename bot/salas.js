@@ -13,6 +13,10 @@
 //   · 👑 EL 🎤 1 ES EL LÍDER: elige el límite y mezcla los turnos. El staff (`STAFF`) puede todo.
 //   · EL PANEL es UN mensaje fijo por sala, en el chat del canal de voz: se publica la primera vez y sólo se edita si cambia el
 //     límite. Los botones (`cyp:<acción>`, en bot/worker.js) llegan a `accion()`.
+//   · ⬇️ EL PANEL BAJA SOLO (22/12/2026, `bajar()`): Dlx, por los avisos de los bots de música: *«el panel se va a quedar atrás,
+//     nadie lo va a usar»*. Discord no deja FIJAR mensajes en el chat de un canal de voz (50019), así que cuando ENTRA alguien y el
+//     panel tiene `TAPADO` mensajes o más debajo, se publica de nuevo al final y se borra el viejo. No hay reloj ni se revisa
+//     nada solo: es una lectura por entrada, y ninguna si el panel tiene menos de `BAJAR_MIN` minutos.
 //   · 🗳️ VOTAR PARA SACAR: cada uno de la sala vota una vez por persona; con la mayoría de los demás (y al menos `VOTOS_MIN`),
 //     ULAYA la desconecta y no puede volver a ESA sala por `BAN_MIN` minutos (un permiso del canal que `vuelta()` saca solo).
 //     Queda anotado en el canal de ayuda. Al staff no se lo saca por votos.
@@ -32,10 +36,14 @@ export const PRENDIDO = { si: true };
 export const BAN_MIN = 15;
 export const VOTOS_MIN = 3;
 export const LIMITES = [0, 4, 6, 8, 10];
+//: ⬇️ cuántos mensajes debajo del panel ya lo tapan, y cada cuántos minutos, como mucho, se lo baja
+export const TAPADO = 3;
+export const BAJAR_MIN = 10;
 const DC = 'https://discord.com/api/v10';
 const UA = 'DiscordBot (https://underlegends.pages.dev, 1)';
 const SNOW = /^[0-9]{15,22}$/;
 const CONECTAR = 1 << 20;
+const SIN_AVISO = 1 << 12;   // SUPPRESS_NOTIFICATIONS
 const esc = (s) => String(s || '').replace(/([\\*_~|`>])/g, '\\$1');
 
 /** 🎤 El apodo con el turno (Dlx eligió «🎤 1 · Valen»), dentro de los 32 de Discord. Pura. */
@@ -57,6 +65,8 @@ const leerJ = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } 
 const pedir = (o, ruta, metodo = 'GET', cuerpo) => fetch(DC + ruta, { method: metodo,
   headers: { Authorization: 'Bot ' + o.env.DISCORD_TOKEN, 'User-Agent': UA, 'Content-Type': 'application/json' },
   body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+/** Cuándo se publicó un mensaje, de su ID (los snowflakes de Discord llevan la hora). Pura. */
+export const horaDe = (id) => (SNOW.test(String(id || '')) ? Number(BigInt(id) >> 22n) + 1420070400000 : 0);
 /** El nombre del canal sin la decoración («【🎧】cypher intermedio» → «Cypher intermedio»). Pura. */
 export const limpio = (n) => { const x = String(n || 'sala').replace(/^[^\p{L}\p{N}]+/u, '').trim() || 'sala'; return x[0].toUpperCase() + x.slice(1); };
 
@@ -90,17 +100,26 @@ function leer(o, canal) {
   const f = o.sql.exec('SELECT * FROM sala WHERE canal = ?', String(canal)).toArray()[0];
   return f ? Object.assign({}, f, { orden: leerJ(f.orden, []), nombres: leerJ(f.nombres, {}) }) : null;
 }
+// ⚠️ `msg` no se pisa acá, sólo en `anotarPanel()`: un botón que tarda (los apodos van de a uno) guardaría el ID de un panel que
+// mientras tanto se bajó, y la próxima vez habría dos paneles
 function guardar(o, s, ahora = Date.now()) {
   o.sql.exec('INSERT INTO sala (canal, nombre, msg, orden, nombres, turno, limite, t) VALUES (?, ?, ?, ?, ?, 0, ?, ?) '
-    + 'ON CONFLICT(canal) DO UPDATE SET nombre = excluded.nombre, msg = excluded.msg, orden = excluded.orden, nombres = excluded.nombres, '
+    + 'ON CONFLICT(canal) DO UPDATE SET nombre = excluded.nombre, orden = excluded.orden, nombres = excluded.nombres, '
     + 'limite = excluded.limite, t = excluded.t', String(s.canal), String(s.nombre || ''), String(s.msg || ''),
   JSON.stringify(s.orden || []), JSON.stringify(s.nombres || {}), Number(s.limite) || 0, ahora);
+}
+
+function anotarPanel(o, s, id) {
+  s.msg = String(id);
+  guardar(o, s);
+  o.sql.exec('UPDATE sala SET msg = ? WHERE canal = ?', s.msg, String(s.canal));
 }
 
 /** ✏️ El panel: lo publica si no hay (o lo borraron) y lo edita si se le pide (el límite). */
 async function pintar(o, s, editar = false) {
   if (!o.env || !o.env.DISCORD_TOKEN) return 0;
   const m = panelMsg(s);
+  s.msg = (leer(o, s.canal) || s).msg || '';
   if (s.msg) {
     if (!editar) return 0;
     const r = await pedir(o, `/channels/${s.canal}/messages/${s.msg}`, 'PATCH', m);
@@ -108,8 +127,33 @@ async function pintar(o, s, editar = false) {
   }
   const r = await pedir(o, `/channels/${s.canal}/messages`, 'POST', m);
   const j = r.ok ? await r.json().catch(() => ({})) : {};
-  if (j.id) { s.msg = String(j.id); guardar(o, s); }
+  if (j.id) anotarPanel(o, s, j.id);
   return r.status;
+}
+
+const bajando = new Set();
+/**
+ * ⬇️ Si el panel quedó tapado, uno nuevo al final (sin aviso) y afuera el viejo. Devuelve si lo bajó. Primero publica y después
+ * borra: si Discord no deja publicar, queda el que estaba.
+ */
+export async function bajar(o, s, ahora = Date.now()) {
+  if (!o.env || !o.env.DISCORD_TOKEN || bajando.has(s.canal)) return false;
+  const viejo = (leer(o, s.canal) || {}).msg || '';
+  if (!viejo || ahora - horaDe(viejo) < BAJAR_MIN * 60000) return false;
+  bajando.add(s.canal);
+  try {
+    const r = await pedir(o, `/channels/${s.canal}/messages?after=${viejo}&limit=${TAPADO}`);
+    const abajo = r.ok ? await r.json().catch(() => []) : [];
+    if (!Array.isArray(abajo) || abajo.length < TAPADO) return false;
+    const m = panelMsg(s);
+    m.flags = (Number(m.flags) || 0) | SIN_AVISO;
+    const p = await pedir(o, `/channels/${s.canal}/messages`, 'POST', m);
+    const j = p.ok ? await p.json().catch(() => ({})) : {};
+    if (!j.id) return false;
+    anotarPanel(o, s, j.id);
+    await pedir(o, `/channels/${s.canal}/messages/${viejo}`, 'DELETE');
+    return true;
+  } catch (e) { return false; } finally { bajando.delete(s.canal); }
 }
 
 /** ¿Está en otra sala ahora? (entonces su apodo lo maneja esa, no se le devuelve el de antes) */
@@ -161,11 +205,13 @@ export async function ciclo(o, d, ahora = Date.now()) {
   o.sql.exec('DELETE FROM sala_voto WHERE canal = ? AND (contra NOT IN (SELECT value FROM json_each(?)) OR quien NOT IN (SELECT value FROM json_each(?)))',
     c, JSON.stringify(s.orden), JSON.stringify(s.orden));
   guardar(o, s, ahora);
+  const llego = s.orden.some((q) => !antes[q]);
   const cambiados = await apodos(o, s, salieron);
   guardar(o, s, ahora);
   // `panel: true` (herramientas/salas_canales.py): se publica aunque la sala esté vacía, para que se vea desde el primer día
   const panel = (s.orden.length || d.panel) && !s.msg ? await pintar(o, s) : 0;
-  return { ok: true, gente: s.orden.length, apodos: cambiados, panel };
+  const bajo = llego && s.msg && !panel ? await bajar(o, s, ahora) : false;
+  return { ok: true, gente: s.orden.length, apodos: cambiados, panel, bajo };
 }
 
 const esStaff = (roles, dueno) => !!dueno || (roles || []).some((r) => STAFF.includes(String(r)));

@@ -5,7 +5,7 @@
     python herramientas/salas_canales.py --aplicar   lo hace (se puede correr de nuevo)
 
 Dlx, 14/12/2026: *«no veo los paneles de los canales de voz de cyphers… la idea es que no escriba nadie, que solamente se vea
-el panel»*. Para cada sala (las de `esSala()` de grabador/salas.js: voz de DRA con «cypher» en el nombre, sin la reunión):
+el panel»*. Para cada sala (las de `esSala()` de grabador/salas.js: voz de DRA con «cypher» o «24/7» en el nombre, sin la reunión):
   1. @everyone NO puede escribir en el chat del canal de voz (ver, conectarse y hablar, igual que antes).
   2. El panel de la sala (bot/salas.js) se publica ya, aunque esté vacía: por el Worker (`/sala` con `panel`), así el objeto
      sabe cuál es y no publica otro cuando entre el primero.
@@ -33,7 +33,7 @@ ESCRIBIR = 1 << 11
 
 def es_sala(c):
     n = unicodedata.normalize('NFKD', c.get('name') or '')
-    return c.get('type') in (2, 13) and re.search('cypher', n, re.I) and not re.search('reuni', n, re.I)
+    return c.get('type') in (2, 13) and re.search(r'cypher|24\s*/\s*7', n, re.I) and not re.search('reuni', n, re.I)
 
 
 def main(argv):

@@ -82,6 +82,51 @@ else {
   ok((await SA.vuelta(o, T + 5 * 60000)) === 0 && (await SA.vuelta(o, T + (SA.BAN_MIN + 1) * 60000)) === 1
     && pedidos.some((p) => p[0] === 'DELETE' && p[1] === '/channels/' + CANAL + '/permissions/' + D), 'a los ' + SA.BAN_MIN + ' minutos vuelve a poder entrar (y no antes)');
   ok((await SA.accion(o, { accion: 'ayu', canal: CANAL, quien: B }, T)).texto.includes('staff'), '«Pedir ayuda» avisa al staff');
+
+  // ── ⬇️ el panel baja solo (22/12/2026): sólo cuando ENTRA alguien, está tapado y ya tiene un rato
+  const snow = (t, n = 0) => String((BigInt(t - 1420070400000) << 22n) + BigInt(n));
+  const C2 = '710000000000000002', min = 60000;
+  let debajo = 0, publica = true, k = 0, reloj = T;
+  globalThis.fetch = async (u, op = {}) => {
+    const ruta = String(u).replace('https://discord.com/api/v10', ''), met = op.method || 'GET';
+    pedidos.push([met, ruta, op.body ? JSON.parse(op.body) : null]);
+    if (met === 'GET' && ruta.includes('/messages?after=')) return new Response(JSON.stringify(Array.from({ length: Math.min(debajo, SA.TAPADO) }, (_, i) => ({ id: String(i) }))));
+    if (met === 'POST') return publica ? new Response(JSON.stringify({ id: snow(reloj, ++k) })) : new Response('{}', { status: 500 });
+    return new Response(met === 'DELETE' ? null : '{}', { status: met === 'DELETE' ? 204 : 200 });
+  };
+  const deSala = () => pedidos.filter((p) => p[1].startsWith('/channels/' + C2)).map((p) => p[0]).join();
+  const pasa = async (g, t) => { reloj = t; pedidos.length = 0; return SA.ciclo(o, { c: C2, n: 'boombap 24/7', gente: g }, t); };
+  const [gA, gB, gC, gD] = [A, B, C, D].map((q, i) => ({ q, n: 'M' + i, k: '', t: i + 1 }));
+  const msgDe = () => db.prepare('SELECT msg FROM sala WHERE canal = ?').get(C2).msg;
+  ok(SA.horaDe(snow(T)) === T && SA.horaDe('') === 0, 'la hora de un mensaje sale de su ID');
+  await pasa([gA], T);
+  const primero = msgDe();
+  debajo = 9;
+  ok(!(await pasa([gA, gB], T + 5 * min)).bajo && deSala() === '', 'panel de hace 5 minutos: ni se mira, aunque esté tapado', deSala());
+  ok(!(await pasa([gA], T + 30 * min)).bajo && deSala() === '', 'cuando alguien SALE no se mira', deSala());
+  debajo = SA.TAPADO - 1;
+  ok(!(await pasa([gA, gB], T + 31 * min)).bajo && deSala() === 'GET' && msgDe() === primero, 'entra alguien y casi no hay nada debajo: una lectura y queda donde está', deSala());
+  debajo = SA.TAPADO; publica = false;
+  ok(!(await pasa([gA, gB, gC], T + 32 * min)).bajo && deSala() === 'GET,POST' && msgDe() === primero, 'si Discord no deja publicar, no se borra el que estaba', deSala());
+  publica = true;
+  const b = await pasa([gA, gB, gC, gD], T + 33 * min);
+  const post = pedidos.find((p) => p[0] === 'POST');
+  ok(b.bajo && deSala() === 'GET,POST,DELETE' && pedidos.some((p) => p[0] === 'DELETE' && p[1].endsWith('/' + primero)) && msgDe() !== primero,
+    'tapado y entra alguien: uno nuevo al final y afuera el viejo', deSala());
+  ok(post && (post[2].flags & (1 << 12)) && (post[2].flags & (1 << 15)) && JSON.stringify(post[2].allowed_mentions) === '{"parse":[]}' && JSON.stringify(post[2]).includes('cyp:mez'),
+    'y sale sin aviso ni menciones, con sus botones', post && post[2].flags);
+  // un botón que tarda no devuelve el panel viejo: la sala se leyó antes de que bajara y se guarda después
+  const segundo = msgDe();
+  await pasa([gA, gB, gC], T + 60 * min);
+  const antesFetch = globalThis.fetch;
+  let suelta; const espera = new Promise((x) => { suelta = x; });
+  globalThis.fetch = async (u, op = {}) => { if (String(u).includes('/members/') && op.method === 'PATCH') await espera; return antesFetch(u, op); };
+  const lento = SA.accion(o, { accion: 'sal', canal: C2, quien: A }, T + 61 * min);
+  globalThis.fetch = antesFetch; reloj = T + 61 * min;
+  ok(await SA.bajar(o, { canal: C2, nombre: 'boombap 24/7', orden: [A, B, C], nombres: {}, limite: 0 }, T + 61 * min), 'baja mientras un botón está a medias');
+  const tercero = msgDe();
+  suelta(); await lento;
+  ok(tercero !== segundo && msgDe() === tercero, 'el botón que terminó después no devolvió el panel viejo', msgDe());
 }
 
 // ── ⏰ la cuenta atrás de DRA (bot/cuenta_atras.js) ─────────────────────────────────────────────────────────────────
