@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T16:56:18+00:00",
+ "cuando": "2026-12-22T17:26:14+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -4168,7 +4168,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "John pork remastered",
+     "n": "adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4183,18 +4183,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "John pork remastered"
+     "adriagner"
     ],
     "host": [
-     "John pork remastered"
+     "adriagner"
     ],
     "dj": [
-     "John pork remastered"
+     "adriagner"
     ]
    },
-   "autor": "John pork remastered",
+   "autor": "adriagner",
    "staff_cuentas": {
-    "John pork remastered": "1316490165836972104"
+    "adriagner": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4209,7 +4209,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "John pork remastered",
+     "n": "adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4224,18 +4224,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "John pork remastered"
+     "adriagner"
     ],
     "host": [
-     "John pork remastered"
+     "adriagner"
     ],
     "dj": [
-     "John pork remastered"
+     "adriagner"
     ]
    },
-   "autor": "John pork remastered",
+   "autor": "adriagner",
    "staff_cuentas": {
-    "John pork remastered": "1316490165836972104"
+    "adriagner": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4617,7 +4617,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "John pork remastered",
+     "n": "adriagner",
      "id": "1316490165836972104"
     }
    ],
@@ -4632,18 +4632,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "John pork remastered"
+     "adriagner"
     ],
     "host": [
-     "John pork remastered"
+     "adriagner"
     ],
     "dj": [
-     "John pork remastered"
+     "adriagner"
     ]
    },
-   "autor": "John pork remastered",
+   "autor": "adriagner",
    "staff_cuentas": {
-    "John pork remastered": "1316490165836972104"
+    "adriagner": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },
@@ -9165,6 +9165,33 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "CHICOS SE CANCELA LAS LIGAS",
+   "tx": "",
+   "cuando": "2026-12-22T17:21:25",
+   "msg_id": "1584984218637832326",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1584984218637832326"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "INTENTE NO CANCELAR SU FMS POR FAVOR EN ESPECIAL EL BIPOLAR DE",
+   "tx": "",
+   "cuando": "2026-12-22T17:20:46",
+   "msg_id": "1584984055055908907",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1584984055055908907"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "Porque después se me va la idea",
+   "tx": "",
+   "cuando": "2026-12-22T17:19:52",
+   "msg_id": "1584983827946676420",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1584983827946676420"
+  },
+  {
    "servidor": "DW",
    "canal": "「🔔」ANUNCIOS",
    "tit": "DL 5 VIDAS PRIMERA EDICIÓN ❤️ ❤️ ❤️ ❤️ ❤️",
@@ -9172,15 +9199,6 @@
    "cuando": "2026-12-22T16:17:50",
    "msg_id": "1584968217619599495",
    "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1584968217619599495"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "║📢Anuncios-Generales",
-   "tit": "BUENAS NOCHES PERDÓN POR LA INACTIVIDAD MANDE A ARREGLAR EL CELULAR AHORA SI ESTOY DISPONI",
-   "tx": "",
-   "cuando": "2026-12-22T02:30:47",
-   "msg_id": "1584760082187427862",
-   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1584760082187427862"
   },
   {
    "servidor": "DDS",
@@ -9325,24 +9343,6 @@
    "cuando": "2026-12-19T00:11:45",
    "msg_id": "1583637932357718209",
    "link": "https://discord.com/channels/1467763447117778989/1512133105954328727/1583637932357718209"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "QUIEN PA VOTAR LA BATALLA DE LARRIX VS EL MENOR, PARA SUBIRLO A MI CANAL DE YOUTUBE XD",
-   "tx": "",
-   "cuando": "2026-12-19T00:08:18",
-   "msg_id": "1583637065336103043",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583637065336103043"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "EL CAMPEÓN MAS JUSTO DE LA FMS INTER🗣️",
-   "tx": "",
-   "cuando": "2026-12-19T00:04:58",
-   "msg_id": "1583636224122429490",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583636224122429490"
   },
   {
    "servidor": "FFA",

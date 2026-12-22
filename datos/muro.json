@@ -936,6 +936,10 @@
 "temporada"
 ]
 },
+"lizeninn": {
+"rg": "E",
+"c": []
+},
 "lucky": {
 "rg": "",
 "c": []
@@ -999,10 +1003,6 @@
 "servidor",
 "temporada"
 ]
-},
-"lizeninn": {
-"rg": "E",
-"c": []
 },
 "jult": {
 "rg": "E",

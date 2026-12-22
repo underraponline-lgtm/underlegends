@@ -17164,6 +17164,47 @@
      []
     ]
    ]
+  },
+  "1584812680462602314": {
+   "id": "1584812680462602314",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1797919187418,
+   "ed": 1797920314047,
+   "texto": "`[ SEMIFINALES ]`\n⌞COYO+MC LEANDRO⌝ 🆚 ⌞SNOW+PROSU⌝\n`[ FINAL ]`\n⌞MC LEANDRO+COYO⌝ 🆚 ⌞PARK JI SUNG+AZILLMOYTA⌝\n⌞MC LEANDRO⌝ 🆚 ⌞PARK JI SUNG⌝",
+   "batallas": [
+    [
+     "SEMIFINALES",
+     [
+      "COYO+MC LEANDRO",
+      "SNOW+PROSU"
+     ],
+     "COYO+MC LEANDRO",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "MC LEANDRO+COYO",
+      "PARK JI SUNG+AZILLMOYTA"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "MC LEANDRO",
+      "PARK JI SUNG"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ]
+   ]
   }
  }
 }

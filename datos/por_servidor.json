@@ -11091,15 +11091,12 @@
   "Lizeninn": {
    "CH": {
     "duelos": "0/1",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "pts": 5812,
+    "racha": "0/0"
    },
    "DW": {
     "duelos": "",
@@ -12586,6 +12583,17 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
+    "racha": "0/0"
+   }
+  },
+  "Mark": {
+   "CH": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2062,
     "racha": "0/0"
    }
   },

@@ -67,13 +67,13 @@
    "titulo": "[KWS] Knowledge Sombrío"
   },
   "Los Mentalistas": {
-   "firma": "fa4dfefa485fa71e",
+   "firma": "4e07e784433501e6",
    "hilo": "1584608497624940665",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losmentalistas-c3b4abc940.png",
-   "img_h": "c3b4abc940",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losmentalistas-9320e434c0.png",
+   "img_h": "9320e434c0",
    "mas": [],
    "msg": "1584608497624940665",
-   "t": "2026-12-22T16:23:42Z",
+   "t": "2026-12-22T17:36:30Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -169,7 +169,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "3c1d2774d5b4a5a3",
+ "info_h": "2ea6b0c9e63ee830",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -298,13 +298,13 @@
    "titulo": "[URB] FMH Tricolor"
   },
   "fms-fms-arg": {
-   "firma": "2efb1a6acd9a5988",
+   "firma": "5c4c0d94956608f5",
    "hilo": "1581348838973644981",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmsfmsarg-6e87f1946e.png",
    "img_h": "6e87f1946e",
    "mas": [],
    "msg": "1581348838973644981",
-   "t": "2026-12-14T18:07:31Z",
+   "t": "2026-12-22T17:36:22Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -341,13 +341,13 @@
    "titulo": "[FMS] FMS España"
   },
   "fre-fms-argentina": {
-   "firma": "b2d5eaa5268f05c4",
+   "firma": "518e83f51c32e4ac",
    "hilo": "1583531971290599445",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/frefmsargentina-75cd74af30.png",
    "img_h": "75cd74af30",
    "mas": [],
    "msg": "1583531971290599445",
-   "t": "2026-12-21T23:38:48Z",
+   "t": "2026-12-22T17:36:20Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729",
@@ -387,13 +387,13 @@
    "titulo": "[LKR] FMS Argentina"
   },
   "lkr-fms-coliseo": {
-   "firma": "01de43403664cb45",
+   "firma": "d413b8f9e6c43e81",
    "hilo": "1576364193266012330",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmscoliseo-08cdb955c1.png",
-   "img_h": "08cdb955c1",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmscoliseo-131f524a8a.png",
+   "img_h": "131f524a8a",
    "mas": [],
    "msg": "1576364193266012330",
-   "t": "2026-12-02T16:53:49Z",
+   "t": "2026-12-22T17:36:26Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -746,5 +746,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-22T16:23:49Z"
+ "t": "2026-12-22T17:36:31Z"
 }
