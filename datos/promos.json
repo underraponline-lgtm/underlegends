@@ -125,6 +125,22 @@
 ],
 "liga": [
 {
+"id": "v-K34J8WloqGI",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-22T23:24:10Z",
+"sv": "DRA",
+"quien": [
+"Masino"
+],
+"url": "https://www.youtube.com/watch?v=K34J8WloqGI",
+"plat": "yt",
+"vid": "K34J8WloqGI",
+"tit": "SACÓ UNA LISTA DE DISPAROS PAÍSES APUESTAS 🤯 | 19 y JEIXDER vs Masino y Xclusivo #batallasderap",
+"de": "",
+"img": "https://i.ytimg.com/vi/K34J8WloqGI/hqdefault.jpg"
+},
+{
 "id": "v-ZFLAVQgSb8w",
 "o": "liga",
 "por": "socio",
@@ -2000,57 +2016,6 @@
 "tit": "Masino vs mats · Final · WORLD OF FREE TOURNAMENT #shorts",
 "de": "",
 "img": "https://i.ytimg.com/vi/iunwALNi7Yg/hqdefault.jpg"
-},
-{
-"id": "v-Qw_9VxH6Ngs",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-22T23:08:30Z",
-"sv": "FRZ",
-"quien": [
-"Juasmio",
-"Ceko"
-],
-"url": "https://www.youtube.com/watch?v=Qw_9VxH6Ngs",
-"plat": "yt",
-"vid": "Qw_9VxH6Ngs",
-"tit": "JUASMIO vs CEKO | FINAL | Champions League 2026 | #freestylezone",
-"de": "",
-"img": "https://i.ytimg.com/vi/Qw_9VxH6Ngs/hqdefault.jpg"
-},
-{
-"id": "v-axNu2hr-fDc",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-22T23:08:28Z",
-"sv": "FRZ",
-"quien": [
-"Mr.Kude",
-"Juasmio"
-],
-"url": "https://www.youtube.com/watch?v=axNu2hr-fDc",
-"plat": "yt",
-"vid": "axNu2hr-fDc",
-"tit": "KUDE vs JUASMIO | SEMIFINAL | Champions League 2026 | #freestylezone",
-"de": "",
-"img": "https://i.ytimg.com/vi/axNu2hr-fDc/hqdefault.jpg"
-},
-{
-"id": "v-0f65wMOtDoM",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-22T23:08:25Z",
-"sv": "FRZ",
-"quien": [
-"Raezer",
-"Ceko"
-],
-"url": "https://www.youtube.com/watch?v=0f65wMOtDoM",
-"plat": "yt",
-"vid": "0f65wMOtDoM",
-"tit": "RAEZER vs CEKO | SEMIFINAL | Champions League 2026 | #freestylezone",
-"de": "",
-"img": "https://i.ytimg.com/vi/0f65wMOtDoM/hqdefault.jpg"
 }
 ],
 "extra": {},
