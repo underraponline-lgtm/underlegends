@@ -105,7 +105,8 @@ ARCHIVOS="datos/rachas_precio.json datos/dinamicas_abiertas.json datos/llaves_co
           datos/pase_niveles.json datos/pase_premium.json datos/conservan.json datos/fases_llaves.json datos/debutantes.json datos/avisos_ganadores.json datos/videos.json datos/liga_shorts_fuente.json datos/global_clips.json datos/ligas.json datos/ligas_grabar.json datos/ascenso.json datos/ascenso_msgs.json datos/videos_propios.json datos/agenda.json datos/decidir_solas.json datos/decidir_ia.json datos/decidir_examen.json datos/decidir_modelo.json datos/vigilancia.json datos/grabadas.json datos/writing.json \
           datos/t1_resultados.json datos/t1_1v1.json datos/t1_eventos.json datos/t1_contador.json \
           datos/t1_vitrina_temporada.json datos/t1_vitrina_competitivo.json datos/t1_vitrina_podios.json datos/t1_vitrina_duelos.json datos/t1_vitrina_mundial.json \
-          datos/t1_lista.json datos/t1_akas.json datos/t1_pendientes.json datos/t1_decidir.json datos/t1_config.json"
+          datos/t1_lista.json datos/t1_akas.json datos/t1_pendientes.json datos/t1_decidir.json datos/t1_config.json \
+          datos/t1_temporada_pool.json datos/t1_competitivo_pool.json"
 # 🔴 CADA PALABRA DE LA LISTA TIENE QUE SER UN `datos/*.json`, Y SE MIRA.
 # El 24/09/2026 a las 5:22 PM ET entró un `\n` literal —una edición con
 # heredoc se comió la barra— y `bash -n` dio bien, porque es sintaxis
