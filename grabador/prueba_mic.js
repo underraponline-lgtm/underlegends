@@ -11,6 +11,9 @@
 //     le toca lo menciona otro mensaje, que se borra con el turno siguiente.
 //   · 2 intentos por evento, y un tercero sólo si no espera nadie. Para repetir se sale y se vuelve a entrar (es lo que dicen
 //     las frases grabadas), y vas al final de la fila. Quien no contesta pierde el turno a los pocos segundos.
+//   · UNA PERSONA A LA VEZ (Dlx, 22/12/2026: «que sea sólo 1 persona de límite»): el canal tiene tope 2, porque ULAYA también ocupa
+//     un lugar. Con el canal lleno, quien ya no tiene turno sale solo a los `SALIR_S`: si se queda, no entra nadie más. Con lugar
+//     de sobra no se saca a nadie.
 //   · el turno (saludo, beat con la cuenta, medir, decirlo en voz, el eco) es el de siempre: `Cabina` de microfono.js.
 //
 // 🔴 LA GRABACIÓN SIEMPRE MANDA. Un bot está en una sola llamada por servidor. Cuando `vuelta()` (index.js) ve una llamada
@@ -38,6 +41,8 @@ export const AJUSTES_CADA_S = 300;
 export const INTENTOS = 2, INTENTOS_MAX = 3;
 //: silenciado al empezar su turno: tiene esto para abrir el micrófono; y sin nada de voz desde que entra el beat, esto
 export const SILENCIADO_S = 10, SIN_VOZ_S = 8;
+//: con el canal lleno, cuánto se queda quien ya no tiene turno (para leer cómo le fue, o activar el micrófono)
+export const SALIR_S = 20;
 //: con menos de esto para el cierre no empieza otro turno (uno largo dura cerca de 70 s), y si uno se pasa, se corta
 export const TURNO_MIN_S = 80, GRACIA_S = 30;
 export const AVISO_CIERRE_S = 120;
@@ -196,7 +201,7 @@ export function panel({ estado, w = null, k = null, ahora, turno = null, fila = 
     p.push('**Ya pasaron**\n' + lista([...hechos].reverse(), ([id, r]) => `${resultado(r)[0]} <@${id}> ${resultado(r)[1]} · intento ${intentos.get(id) || 1}`, 25));
   }
   return { title: '🎙️ PRUEBA TU MIC', url: PAGINA + '#mic-' + (k || 0), color: COLOR, description: p.filter(Boolean).join('\n\n').slice(0, 4000),
-    footer: { text: 'Tienes 2 intentos. Para repetir, sal y vuelve a entrar. Tu voz no se guarda.' } };
+    footer: { text: 'Tienes 2 intentos. Para repetir, sal y vuelve a entrar. Al terminar, sales solo para que pase el siguiente. Tu voz no se guarda.' } };
 }
 
 /** Del panel publicado, lo que había: `{k, fila: [ids], intentos, hechos}`, o `null` si ese mensaje no es el panel. */
@@ -462,7 +467,27 @@ export class PruebaTuMic {
       const id = fila[0] || extra[0];
       if (id && s.w.cierra - t >= TURNO_MIN_S * 1000) this.turno(s, id);
     }
+    this.hacerLugar(s, t);
     this.pintar(s);
+  }
+
+  /** ¿Entró todo el que cabe? Sin tope (0) nunca está lleno. */
+  lleno(s) { return s.canal.userLimit > 0 && s.canal.members.size >= s.canal.userLimit; }
+
+  /** Con el canal lleno, saca a quien ya no tiene turno: tapa la entrada. Puede volver a entrar. */
+  hacerLugar(s, t) {
+    const lleno = this.lleno(s), { fila, extra } = filaDe(s.llegadas, s.intentos);
+    for (const [id, x] of s.llegadas) {
+      if (!lleno || id === s.turno || fila.includes(id) || extra.includes(id)) { x.sobra = 0; continue; }
+      if (!x.sobra) { x.sobra = t; continue; }
+      if (t - x.sobra < SALIR_S * 1000) continue;
+      x.sobra = t;                                         // si no se pudo, prueba de nuevo en otros `SALIR_S`
+      const v = s.canal.members.get(id)?.voice;
+      if (v && v.disconnect) {
+        Promise.resolve(v.disconnect('Prueba tu mic: deja pasar al siguiente'))
+          .catch((e) => this.anotar('⚠️ prueba tu mic: no pude hacer lugar:', String((e && e.message) || e).slice(0, 100)));
+      }
+    }
   }
 
   async abrir(s) {

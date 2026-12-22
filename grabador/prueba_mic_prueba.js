@@ -33,14 +33,16 @@ class Reloj {
 }
 
 /** Un DRA simulado. `guion[id]`: cómo salen sus turnos, en orden. */
-function mundo({ t, ev = [], anuncios = [], cancelados = [], estados = [], prendida = true, cede = true, mensajes = new Map(), nMsg = { n: 0 } }) {
+function mundo({ t, ev = [], anuncios = [], cancelados = [], estados = [], prendida = true, cede = true, mensajes = new Map(), nMsg = { n: 0 }, tope = 0 }) {
   const rel = new Reloj(t);
   const w = { rel, datos: { ev, anuncios, cancelados, estados }, log: [], turnos: [], cabinas: [], guion: {}, grabando: false, mensajes, prendida, fallaEntrar: 0,
-    maxAdentro: 0, borrados: 0, frases: [] };
+    maxAdentro: 0, borrados: 0, frases: [], sacados: [] };
   const voz = new Map();                 // id -> estado
   const guild = { id: G, name: 'DRA', members: { me: {} }, channels: { cache: new Map() } };
   const canal = { id: '1', type: 2, name: '【🎙️】𝐏𝐑𝐔𝐄𝐁𝐀 𝐓𝐔 𝐌𝐈𝐂', guild, permissionsFor: () => ({ has: () => true }),
-    get members() { return new Map([...voz].filter(([, v]) => v.channelId === '1').map(([id, v]) => [id, { id, user: { bot: false }, voice: v }])); },
+    get members() { return new Map([...voz].filter(([, v]) => v.channelId === '1').map(([id, v]) => [id, { id, user: { bot: false },
+      voice: { ...v, disconnect: async () => { if (w.noSaca) throw new Error('Missing Permissions'); w.sacados.push([id, rel.t]); w.sale(id); } } }])
+      .concat(w.cabinas.some((c) => !c.fuera && c.adentro) ? [['yo', { id: 'yo', user: { bot: true }, voice: {} }]] : [])); },
     messages: { fetch: async () => new Map([...mensajes].reverse()) },
     send: async (c) => {
       const id = String(++nMsg.n);
@@ -51,6 +53,7 @@ function mundo({ t, ev = [], anuncios = [], cancelados = [], estados = [], prend
       w.enviados = (w.enviados || 0) + 1;
       return m;
     } };
+  canal.userLimit = tope;
   // 🔒 el candado: arranca cerrado, como lo crea herramientas/prueba_mic_canal.py
   w.cerrado = true; w.candados = []; w.estados = [];
   canal.permissionOverwrites = { cache: new Map([[G, { deny: { has: (k) => k === 'Connect' && w.cerrado } }]]),
@@ -380,6 +383,33 @@ const fila = (ini) => [G, ini, '900000000000000001'];
   y.fallaCandado = true; await y.a(A8 - 26 * M);
   ok(y.adentro() && y.log.filter((l) => l.includes('candado')).length === 1, 'sin permiso para el candado la prueba sigue, y lo avisa una vez');
   y.fallaCandado = false; await y.a(A8 - 24 * M); ok(!y.cerrado, 'y cuando puede, abre');
+}
+
+// ── 10 · una persona a la vez ──
+{
+  const w = mundo({ t: A8 - 29 * M, ev: [fila(A8)], tope: 2 });
+  await w.a(A8 - 28 * M);
+  w.entra('11'); await w.a(A8 - 28 * M + 40 * S);
+  ok(!w.sacados.length, 'en su turno no se saca a nadie');
+  await w.a(A8 - 26 * M - 20 * S);
+  igual(w.sacados.map((x) => x[0]), ['11'], 'con el canal lleno, el que terminó sale solo');
+  const f = w.sacados[0][1] - w.turnos[0].fin;
+  ok(f >= P.SALIR_S * S && f <= (P.SALIR_S + 12) * S, `a los ${P.SALIR_S} s de su resultado (${f / S})`);
+  w.entra('22'); await w.a(A8 - 24 * M - 30 * S);
+  igual(w.turnos.map((x) => x.id), ['11', '22'], 'y pasa el siguiente');
+  w.entra('11'); await w.a(A8 - 22 * M - 30 * S); w.entra('11'); await w.a(A8 - 20 * M - 30 * S);
+  igual(w.turnos.filter((x) => x.id === '11').length, 3, 'puede volver a entrar: hasta 3 veces');
+  w.entra('11'); await w.a(A8 - 19 * M);
+  ok(w.turnos.filter((x) => x.id === '11').length === 3 && !w.voz.get('11').channelId, 'sin intentos no se queda tapando la entrada');
+  w.guion['33'] = ['bien'];
+  w.entra('33', { selfMute: true }); await w.a(A8 - 19 * M + 18 * S); w.pone('33', { selfMute: false }); await w.a(A8 - 17 * M - 30 * S);
+  ok(w.turnos.some((x) => x.id === '33'), 'al silenciado le da tiempo de activarlo');
+  const x = mundo({ t: A8 - 29 * M, ev: [fila(A8)], tope: 15 });
+  await x.a(A8 - 28 * M); x.entra('11'); await x.a(A8 - 20 * M);
+  ok(!x.sacados.length && x.voz.get('11').channelId === '1', 'con lugar de sobra no se saca a nadie');
+  const y = mundo({ t: A8 - 29 * M, ev: [fila(A8)], tope: 2 });
+  y.noSaca = true; await y.a(A8 - 28 * M); y.entra('11'); await y.a(A8 - 25 * M);
+  ok(y.adentro() && y.log.some((l) => l.includes('no pude hacer lugar')), 'sin permiso para sacarlo lo dice, y la prueba sigue');
 }
 
 console.log(mal ? `🔴 prueba tu mic: ${mal} mal, ${bien} bien` : `✅ prueba tu mic: ${bien} comprobaciones`);
