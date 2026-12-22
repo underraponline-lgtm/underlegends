@@ -391,7 +391,7 @@ export async function ruta(req, env, h) {
     x = revisar(t, q, P.ctx, en);
     // la IA también se equivoca en esto («¿hay límite de invitados?»): sólo si tampoco nombra nada de la Liga
     if (!x && /"liga"\s*:\s*false/.test(t) && !deLaLiga(q)) por = 'tema';
-  } catch (e) { por = 'error'; }
+  } catch (e) { por = 'error'; console.warn('[ulaya] la IA no contestó:', String((e && e.message) || e).slice(0, 200)); }
   let c = {};
   try { c = (await h.objeto('ulaya-fin', { ...suyo, dia: P.dia, neu, nose: !x && por === 'nose' ? 1 : 0, ajena: !x && por === 'tema' ? 1 : 0, q })) || {}; } catch (e) { c = {}; }
   if (x) return json({ ok: true, x });

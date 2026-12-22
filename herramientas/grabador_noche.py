@@ -39,7 +39,8 @@ REPOSO_MIN = 30
 WORKER = 'https://liga-global-bot.liga-global-ul.workers.dev'
 API = 'https://discord.com/api/v10'
 QUIEN = ['-c', 'user.name=underraponline-lgtm', '-c', 'user.email=underraponline-lgtm@users.noreply.github.com']
-PRUEBAS = ('jurado_prueba.js', 'mencion_prueba.js', 'oyentes_prueba.js', 'ligas_prueba.js', 'voces_prueba.js')
+PRUEBAS = ('jurado_prueba.js', 'mencion_prueba.js', 'oyentes_prueba.js', 'ligas_prueba.js', 'voces_prueba.js',
+           'prueba_mic_prueba.js', 'beat_colado_prueba.js')
 
 
 def git(*a, env=None, ok=False):
