@@ -11,6 +11,17 @@
   ],
   "cambios": [
     {
+     "version": "9.42",
+     "dia": "2026-12-22",
+     "cuando": "2026-12-22T11:12:00-05:00",
+     "titulo": "El dragón llega a los canales de DRA",
+     "items": [
+      "Siete canales de DRA estrenan mensaje: **Quiénes somos, el tutorial, el Pase, los objetivos, Dudas, Publicaciones y Promociónate**. Cada uno con su portada y su color.",
+      "Toca **Ver más** y el bot te lo explica ahí mismo, sólo a ti: cómo se suman puntos, qué es tu rango, los 18 estilos o para qué sirven los Puntos de Tienda.",
+      "En Quiénes somos, dile **cómo llegas hoy** (soy nuevo, ya rapeo, vengo a oír u organizo) y te dice por dónde empezar."
+     ]
+    },
+    {
      "version": "9.41",
      "dia": "2026-12-22",
      "cuando": "2026-12-22T09:50:00-05:00",

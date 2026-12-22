@@ -1,0 +1,252 @@
+# -*- coding: utf-8 -*-
+"""🐉 LOS MENSAJES DE INFORMACIÓN DE DRA, CON EL DRAGÓN (22/12/2026).
+
+    python bot/carteles_dragon.py                     el self-check, sin red
+    python bot/carteles_dragon.py --subir <carpeta>   sube las piezas a R2 y los íconos al bot (una vez, o si se redibujan)
+
+🔑 Dlx: *«rehagas todos los embeds, o bueno, de información principalmente»*, y al ver las muestras *«cambia los mensajes…
+asegúrate que algunos tengan botones para saber más información»*. Cada mensaje es una portada, sus filas con ícono y botón,
+y la cola del dragón que termina en el objeto del canal. Los botones `faq:` y `pse:` contestan sólo a quien toca
+(bot/faq_dc.js y bot/pase_dc.js).
+
+⚠️ LOS PONE Y LOS CUIDA `bot/paneles_dra.py` (`aplicar()`): editan el mensaje que ya estaba, nunca uno nuevo, y sólo si
+cambió. Un canal que está acá NO va también en `CARTELES`: los dos escribirían el mismo mensaje.
+⚠️ LAS IMÁGENES VIVEN EN R2 (`dragon/…`), no en el repo: la portada de Quiénes somos lleva fotos de gente de la Liga. La
+dirección de cada una lleva la huella del archivo, así que redibujar una cambia la dirección y Discord no muestra la vieja.
+⚠️ LOS NOMBRES LARGOS SE PARTEN EN EL CELULAR: el título de una fila con botón, hasta 18 letras.
+"""
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+
+SCR = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(SCR)
+for _p in (BASE, SCR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+except AttributeError:
+    pass
+
+WEB = 'https://underlegends.pages.dev/freestyle-rap'
+DRA = 'https://discord.com/channels/841017460341604382/'
+PIEZAS = os.path.join(BASE, 'datos', 'dragon_piezas.json')      # {img: {nombre: url}, emo: {nombre: id}}
+V2 = 1 << 15
+
+
+def _piezas():
+    try:
+        return json.load(io.open(PIEZAS, encoding='utf-8'))
+    except (OSError, ValueError):
+        return {'img': {}, 'emo': {}}
+
+
+P = _piezas()
+
+
+def _t(s):
+    return {'type': 10, 'content': s}
+
+
+def _im(nombre, que):
+    return {'type': 12, 'items': [{'media': {'url': P['img'].get(nombre, '')}, 'description': que}]}
+
+
+def _b(texto, a, estilo=2):
+    """Un botón: link si `a` es una dirección; si no, uno que contesta el bot."""
+    if a.startswith('https://'):
+        return {'type': 2, 'style': 5, 'label': texto, 'url': a}
+    return {'type': 2, 'style': estilo, 'label': texto, 'custom_id': a}
+
+
+def _fila(*b):
+    return {'type': 1, 'components': list(b)}
+
+
+def _r(ico, titulo, que, boton=None):
+    """Una fila: su ícono, el título y una línea. Con `boton`, el botón va a la derecha."""
+    s = '### <:dr_%s:%s> %s\n-# %s' % (ico, P['emo'].get(ico, '0'), titulo, que)
+    return {'type': 9, 'components': [_t(s)], 'accessory': boton} if boton else _t(s)
+
+
+AIRE = {'type': 14, 'divider': False, 'spacing': 1}
+
+
+#: `clave (la misma de datos/dra_hub.json): (canal, color, [piezas])`
+MENSAJES = {
+    'somos': ('quienessomos', 0xE41373, [
+        _im('p_quienes', 'Faltas tú: un dragón hecho con la gente de la Liga'),
+        _t('## Somos Under Legends\nArmamos la **Liga Global de Freestyle en Español**. DRA es su casa.'), AIRE,
+        _r('copa_d', 'Un solo ranking', 'Compites en cualquier servidor socio y todo suma.', _b('Ver más', 'faq:puntos')),
+        _r('corazon_m', 'Todos de cero', 'Aquí se aprende compitiendo.', _b('Ver más', 'faq:v2')),
+        _r('tilde_v', 'Voto limpio', 'El jurado vota lo que oyó.', _b('Ver más', 'faq:v3')),
+        _im('c_quienes', 'La cola del dragón'),
+        _t('### ¿Cómo llegas hoy?'),
+        _fila(_b('Soy nuevo', 'faq:nuevo', 1), _b('Ya rapeo', 'faq:rapeo'), _b('Vengo a oír', 'faq:oir'), _b('Organizo', 'faq:organizo'),
+              _b('La página', WEB)),
+        _t('-# Te contesto sólo a ti.')]),
+    'guia': ('tutorialguia', 0x7CB518, [
+        _im('p_tutorial', 'Cómo funciona'), _t('## La Liga en cinco pasos'), _im('o_a0', 'El dragón'),
+        _r('choque_m', 'Compite', 'En cualquier servidor socio: todo suma al mismo ranking.', _b('Ver más', 'faq:puntos')),
+        _r('cartas_a', 'Tu tarjeta crece', 'La primera sale al verificarte. Las otras se ganan.', _b('Ver más', 'faq:cartas')),
+        _r('copa_d', 'Tu rango', 'De E a SSS. Aparece a los 10 eventos.', _b('Ver más', 'faq:rango')),
+        _r('estrella_p', 'Sube tu Pase', 'Con Tareas del día, de la semana y de la temporada.', _b('Mi Pase', 'pse:pase')),
+        _r('moneda_v', 'Tus Puntos', 'En marcos, fondos y TAGs para tu carta y tu perfil.', _b('Ver más', 'faq:tienda')),
+        _im('c_tutorial', 'La cola del dragón'),
+        _fila(_b('Abrir la Guía', WEB + '/guia'), _b('Eventos de hoy', DRA + '1500690475089399858'),
+              _b('Para los nuevos', DRA + '1516285712805265519')),
+        _t('-# Pide tu tarjeta cuando quieras con `/card`.')]),
+    'pase': ('paserapero', 0x6A35FF, [
+        _im('p_pase', 'Pase rapero'),
+        _t('## Sube de nivel rapeando\nCada nivel trae algo. Con el **nivel 1** sale tu tarjeta de Temporada.'), _im('o_b1', 'El dragón'),
+        _r('estrella_p', 'Tu nivel', 'Dónde vas y qué te toca.', _b('Mi Pase', 'pse:pase', 1)),
+        _r('tilde_v', 'Tus Tareas', 'Las del día, la semana y la temporada.', _b('Ver', 'pse:tareas')),
+        _r('brujula_a', 'El camino', 'Todos los niveles y sus premios.', _b('Ver', 'pse:track')),
+        _im('c_pase', 'La cola del dragón'), _fila(_b('Abrir mi Pase', WEB + '/pase')),
+        _t('-# Te contesto sólo a ti. Primero verifícate en {#verificateaqui}.')]),
+    'dudas': ('dudas', 0xF0900C, [
+        _im('p_dudas', 'Pregunta sin miedo'),
+        _t('## Escribe tu duda aquí\nTe responden la comunidad o el staff. Lo de siempre ya tiene respuesta:'), _im('o_a0', 'El dragón'),
+        _r('copa_d', '¿Cómo sumo puntos?', 'Cómo se arma el ranking.', _b('Ver', 'faq:puntos')),
+        _r('tilde_v', '¿Cómo me verifico?', 'Es lo primero.', _b('Ver', 'faq:verif')),
+        _r('cartas_m', '¿Y mis tarjetas?', 'Cuándo sale cada una.', _b('Ver', 'faq:cartas')),
+        _im('c_dudas', 'La cola del dragón'), _fila(_b('La Guía', WEB + '/guia'), _b('Abrir un ticket', DRA + '1498326838576156904')),
+        _t('-# Las respuestas de los botones te llegan sólo a ti.')]),
+    'estilos': ('objetivos', 0xC2185B, [
+        _im('p_objetivos', 'Elige tu estilo'),
+        _t('## Muestra cómo rapeas\nHay **18 estilos** y tu tarjeta Competitiva lleva hasta tres.'), _im('c_objetivos', 'La cola del dragón'),
+        _r('mascara_m', 'Los 18 estilos', 'Ataque, foco y cabeza.', _b('Ver', 'faq:estilos')),
+        _r('cartas_a', 'Los espacios', 'Se abren a los 10, 20 y 40 eventos.'),
+        _r('copa_d', 'El nivel, del 1 al 3', 'Compite en los eventos de estilo de DRA: uno te da el 1 y tres te dan el 2. El podio te sube uno más.'),
+        _fila(_b('Elegir mi estilo', WEB + '/inventario/competitivo/juego'), _b('Los eventos', WEB + '/eventos'))]),
+    'publicaciones': ('publicaciones', 0x2F7FD0, [
+        _im('p_publicaciones', 'Lo que pasa hoy'), _t('## El muro de toda la Liga'), AIRE,
+        _r('copa_d', 'Campeones', 'Quién ganó y dónde.'), _r('huevo_m', 'Debuts', 'Los que compiten por primera vez.'),
+        _r('estrella_p', 'Rachas y crews', 'Los que vienen subiendo.'), _im('c_publicaciones', 'La cola del dragón'),
+        _fila(_b('¿Cómo salgo aquí?', 'faq:muro'), _b('Ver Publicaciones', WEB + '/publicaciones'))]),
+    'promo': ('promocionate', 0x00A6FB, [
+        _im('p_promo', 'Que te oigan'), _t('## Comparte lo tuyo aquí\nTu música, tus videos y tus redes.'), AIRE,
+        _r('mega_o', 'Que te vean', 'Consejos para que la Liga te encuentre.', _b('¿Cómo?', 'faq:promo')),
+        _r('corazon_m', 'Tus redes', 'En tu perfil las ve todo el que entra.', _b('Ponerlas', WEB + '/cuenta')),
+        _r('micro_a', 'Compite grabado', 'Los eventos grabados salen en nuestras redes.', _b('Ver', DRA + '1574674136167354470')),
+        _im('c_promo', 'La cola del dragón')]),
+}
+
+
+def cuerpo(clave, menciones=lambda x: x):
+    """El mensaje entero, para editar el que ya está: `content`, `embeds` y `attachments` vacíos, que es lo que pide Discord
+    para pasar un mensaje de los de antes a éstos."""
+    _, color, piezas = MENSAJES[clave]
+    m = {'flags': V2, 'content': None, 'embeds': [], 'attachments': [], 'allowed_mentions': {'parse': []},
+         'components': [{'type': 17, 'accent_color': color, 'components': piezas}]}
+    return json.loads(menciones(json.dumps(m, ensure_ascii=False)))
+
+
+def firma(c):
+    return hashlib.sha256(json.dumps(c, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()[:16]
+
+
+def faltan_piezas():
+    """Los nombres de imagen o de ícono que usa algún mensaje y no están subidos. Sin esto saldría un mensaje roto."""
+    s = json.dumps([x[2] for x in MENSAJES.values()], ensure_ascii=False)
+    return sorted(set(re.findall(r'<:dr_(\w+):0>', s))) + (['una imagen'] if '"url": ""' in s else [])
+
+
+def subir(carpeta):
+    """`p_*.png`, `c_*.png` y `o_*.png` a R2 en WebP, `valor-*.webp` tal cual, y `k_*.png` como emojis del bot."""
+    import base64
+    import glob
+    from concurrent.futures import ThreadPoolExecutor
+    from PIL import Image
+    import alertar as A
+    import kit
+    d = {'_leeme': 'Las piezas de los mensajes del dragón (bot/carteles_dragon.py): las imágenes viven en R2 y los íconos son '
+                   'emojis del bot. Lo escribe `python bot/carteles_dragon.py --subir <carpeta>`.', 'img': dict(P['img']), 'emo': dict(P['emo'])}
+    tmp = os.path.join(carpeta, '_webp')
+    os.makedirs(tmp, exist_ok=True)
+
+    def una(f):
+        n = os.path.splitext(os.path.basename(f))[0]
+        r = os.path.join(tmp, n + '.webp')
+        Image.open(f).save(r, quality=88, method=5)
+        h = hashlib.sha256(open(r, 'rb').read()).hexdigest()[:8]
+        return n, kit.subir(r, 'dragon/%s-%s.webp' % (n, h), 'image/webp')
+    fs = [f for g in ('p_*.png', 'c_*.png', 'o_*.png') for f in glob.glob(os.path.join(carpeta, g))]
+    with ThreadPoolExecutor(4) as ex:
+        for n, u in ex.map(una, fs):
+            d['img'][n] = u
+    for f in glob.glob(os.path.join(carpeta, 'valor-*.webp')):
+        print('   ', kit.subir(f, 'dragon/' + os.path.basename(f), 'image/webp'))
+    s = A._discord()
+    app = s.get(A.API + '/oauth2/applications/@me', timeout=20).json()['id']
+    ya = {e['name']: e['id'] for e in s.get('%s/applications/%s/emojis' % (A.API, app), timeout=20).json().get('items', [])}
+    for f in sorted(glob.glob(os.path.join(carpeta, 'k_*.png'))):
+        k = os.path.basename(f)[2:-4]
+        if 'dr_' + k not in ya:
+            r = s.post('%s/applications/%s/emojis' % (A.API, app), timeout=30, json={
+                'name': 'dr_' + k, 'image': 'data:image/png;base64,' + base64.b64encode(open(f, 'rb').read()).decode()})
+            if r.status_code not in (200, 201):
+                print('   ✗', k, r.status_code, r.text[:140])
+                continue
+            ya['dr_' + k] = r.json()['id']
+        d['emo'][k] = ya['dr_' + k]
+    with io.open(PIEZAS, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(d, fh, ensure_ascii=False, indent=1, sort_keys=True)
+        fh.write('\n')
+    print('   %d imágenes y %d íconos' % (len(d['img']), len(d['emo'])))
+    return 0
+
+
+def _self_check():
+    mal = 0
+
+    def ok(c, que):
+        nonlocal mal
+        mal += not c
+        print('   %s %s' % ('ok' if c else '🔴', que))
+
+    def todas(x, tipo):
+        if isinstance(x, dict):
+            return ([x] if x.get('type') == tipo and ('label' in x or tipo != 2) else []) + [y for v in x.values() for y in todas(v, tipo)]
+        return [y for v in x for y in todas(v, tipo)] if isinstance(x, list) else []
+
+    def cuenta(c):
+        return 1 + sum(cuenta(x) for x in c.get('components', [])) + (1 if c.get('accessory') else 0)
+    print('\n  carteles_dragon.py — self-check, sin red\n')
+    js = io.open(os.path.join(SCR, 'faq_dc.js'), encoding='utf-8').read()
+    pjs = io.open(os.path.join(SCR, 'pase_dc.js'), encoding='utf-8').read()
+    sabe = set(re.findall(r"'(faq:\w+)'", js[js.index('export const ACCIONES'):js.index('const TXT')])) | \
+        set(re.findall(r"'(pse:\w+)'", pjs[pjs.index('export const ACCIONES'):][:200]))
+    ok(not faltan_piezas(), 'cada imagen y cada ícono está subido %s' % (faltan_piezas() or ''))
+    for k in MENSAJES:
+        c = cuerpo(k)
+        bs = todas(c, 2)
+        ids = [b['custom_id'] for b in bs if 'custom_id' in b]
+        ok(sum(cuenta(x) for x in c['components']) <= 40 and len(set(ids)) == len(ids) and set(ids) <= sabe
+           and all(len(f['components']) <= 5 for f in todas(c, 1)),
+           '%s: entra en 40 piezas, y sus %d botones los contesta el bot sin repetirse' % (k, len(ids)))
+    largos = [m for x in MENSAJES.values() for y in x[2] if y['type'] == 9
+              for m in re.findall(r'### <:\w+:\d+> (.+)', y['components'][0]['content']) if len(m) > 18]
+    ok(not largos, 'los títulos de las filas con botón entran en el celular %s' % (largos or ''))
+    import paneles_dra as PD
+    ok(not set(MENSAJES) & {x[0] for x in PD.CARTELES}, 'ninguno está también en CARTELES (los dos escribirían el mismo mensaje)')
+    ok(all(not PD.re_vos(y['content']) for x in MENSAJES.values() for y in todas(x[2], 10)) and not PD.re_vos(js.replace('verificate-aqui', '')), 'en tú, no en vos')
+    sys.path.insert(0, os.path.join(BASE, 'comun'))
+    import rangos
+    rg = js[js.index('  rango: {'):js.index('  tienda: {')]
+    ok(all('**%s** desde %d' % (r, u) in rg for r, u in rangos.UMBRAL), 'los cortes del rango son los de comun/rangos.py')
+    es = js[js.index('  estilos: {'):js.index('  muro: {')]
+    nom = [x[1] for x in json.load(io.open(os.path.join(BASE, 'web', 'src', 'estilos_juego.json'), encoding='utf-8'))['estilos']]
+    ok(len(nom) == 18 and all(x in es for x in nom), 'los 18 estilos son los de la página')
+    import juegos
+    ok(tuple(juegos.LUGAR_EVENTOS) == (10, 20, 40) and juegos.JUGAR_PARA_2 == 3, 'los espacios (10, 20 y 40) y el nivel 2 (tres eventos) no cambiaron')
+    print('\n   %s\n' % ('todo bien' if not mal else '🔴 %d mal' % mal))
+    return 1 if mal else 0
+
+
+if __name__ == '__main__':
+    sys.exit(subir(sys.argv[sys.argv.index('--subir') + 1]) if '--subir' in sys.argv else _self_check())

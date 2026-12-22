@@ -4,6 +4,7 @@
     python bot/paneles_dra.py --vista [carpeta]   dibuja los PNG, sin tocar Discord ni R2
     python bot/paneles_dra.py --aplicar            los actualiza en DRA (sólo de 11 AM a 3 AM ET; lo corre el ciclo)
     python bot/paneles_dra.py --aplicar --prender  la primera vez, con el sí de Dlx a la vista previa
+    python bot/paneles_dra.py --aplicar --dragon   sólo los mensajes del dragón (bot/carteles_dragon.py), sin redibujar nada
     python bot/paneles_dra.py --auto               el self-check, sin red ni navegador
 
 🔑 Dlx: *«acá irían los paneles con el ranking, paneles de most wanted… que DRA sea el centro de la Liga Global»*, y a
@@ -701,34 +702,20 @@ ENCAJAR = """() => { for (const g of document.querySelectorAll('[data-fit]')) {
 #: `vitrinaDelDia()` de bot/tienda.js; las tarjetas en dos pasos, `verificados.puede()`; 18 estilos, el 1.º lo eliges y el
 #: tres espacios que se abren a los 10/20/40 eventos y el nivel en los eventos de estilo de DRA, `bot/juegos.py`; el nivel 1 del Pase son 300 XP, `pase.umbrales()`).
 #: Si cambia la regla, se cambia acá.
+# 🐉 Los otros siete (Quiénes somos, el tutorial, el Pase, los estilos, Publicaciones, Dudas y Promociónate) son del dragón
+# desde el 22/12/2026: bot/carteles_dragon.py. Los pone `poner_dragon()`, con el mismo mensaje de siempre
 CARTELES = [
-    ('guia', 'tutorialguia', '¿Recién llegas?', 'La Guía', 'Todo en una página',
-     '**¿Recién llegas?** En la Guía están los puntos, los rangos, las tarjetas y los TAGs, explicados en una página.\n'
-     'Ahí también tienes el tutorial completo de la página.',
-     [('Abrir la Guía', WEB + '/guia'), ('Los eventos de hoy', WEB + '/eventos')], ''),
     ('empieza', 'empiezaaqui', 'Tus primeros pasos', 'Empieza aquí', 'Verifícate · compite · sube',
      '**1.** Verifícate en {#verificateaqui}: eliges tu país y tu AKA.\n'
      '**2.** Anótate a tu primer evento en {#eventonuevos}, sólo para los que empiezan.\n'
      '**3.** Mira qué se compite hoy en toda la Liga en {#eventoshoy}.',
      [('Entrar a la página', WEB), ('La Guía', WEB + '/guia'), ('Eventos de hoy', WEB + '/eventos')], ''),
-    ('somos', 'quienessomos', 'Quiénes', 'Somos', 'La Liga Global de freestyle',
-     '**Under Legends** arma la **Liga Global de Freestyle en Español**: los eventos de todos los servidores socios suman a '
-     'un mismo ranking.\nDRA es la casa de la Liga: acá están los rankings, los eventos de hoy y tu tarjeta.',
-     [('Conocer a los socios', WEB + '/socios'), ('Entrar a la página', WEB)], ''),
     ('tarjeta', 'tutarjeta', 'Consigue', 'Tu tarjeta', 'En dos pasos',
      '**1.** Verifícate en {#verificateaqui} y te llega la de **Servidor**.\n'
      '**2.** Llega al nivel 1 del Pase y sale la de **Temporada**. La Competitiva y la de País se ganan jugando.\n'
      'Escribe `/card` acá para mostrar las tuyas, o toca **Mi tarjeta** para verla sólo tú.',
      # 🃏 «Mi tarjeta» es el botón del buzón (`bzn:card`, bot/buzon_botones.js): la misma carta de `/card`, sólo para quien toca
      [('Mi tarjeta', 'cid:bzn:card', '🃏'), ('Ver las tarjetas', WEB + '/tarjetas'), ('Personalizar la mía', WEB + '/inventario')], ''),
-    # 🎫 EL PASE SE MIRA ACÁ MISMO (28/11/2026, Dlx: «incluso la opción de ver en qué track estás ahora y recompensas
-    # cercanas, y ver tus misiones de ahí mismo»): tres botones que contesta el Worker sólo a quien toca (bot/pase_dc.js)
-    ('pase', 'paserapero', 'Sube de nivel', 'El Pase', 'Tareas · XP · premios',
-     'Cumple **Tareas** diarias, semanales y de temporada, gana XP y sube de nivel.\n'
-     'Con el **nivel 1** desbloqueas tu tarjeta de Temporada. Es para los Miembros de DRA: verifícate primero en {#verificateaqui}.\n'
-     'Toca un botón y te contesto sólo a ti: **tu nivel**, **tus Tareas** y **dónde estás en el track**.',
-     [('Mi Pase', 'cid:pse:pase', '🎫'), ('Mis Tareas', 'cid:pse:tareas', '🎯'), ('El track', 'cid:pse:track', '🗺️'),
-      ('Abrir mi Pase', WEB + '/pase')], ''),
     ('tienda', 'tienda', 'Gasta tus Puntos', 'Tienda', 'La vitrina cambia cada día',
      'Marcos, fondos, TAGs y más para tu carta y tu perfil, con tus **Puntos de Tienda**.\n'
      'La vitrina cambia cada día y sus primeras piezas llegan tapadas: destápalas gratis, puede salir algo sólo para ti.\n'
@@ -737,18 +724,6 @@ CARTELES = [
      'cada una con **Comprar**, **Más opciones** y **Probarme**. Toca **Mis ofertas** para ver lo tuyo.',
      # 🛍️ «La vitrina de hoy» es el botón del buzón (`bzn:vit`, bot/buzon_botones.js): cuatro piezas de verdad, sólo a quien toca
      [('Mis ofertas', 'cid:bzn:vit', '🎁'), ('Ir a la Tienda', WEB + '/tienda'), ('Mi inventario', WEB + '/inventario')], ''),
-    ('estilos', 'objetivos', '¿Cómo rapeas?', 'Estilos', 'De juego · elige el tuyo',
-     # 🔓 los umbrales salen de `LUGAR_EVENTOS` de bot/juegos.py, el único lugar donde viven (28/11/2026)
-     ('Hay **18 estilos de juego** y tu tarjeta Competitiva lleva hasta tres. Los espacios se abren jugando: el 1.º a los '
-      '**%d eventos** (junto con la carta), el 2.º a los **%d** y el 3.º a los **%d**, y en cada uno pones el estilo que quieras.\n'
-      'El nivel sube en los **eventos de estilo de DRA**: jugar uno te da el 1, jugar **%d** te da el 2 y el podio te sube '
-      'uno, hasta el 3.')
-     % (tuple(getattr(__import__('juegos'), 'LUGAR_EVENTOS', (10, 20, 40)))
-        + (getattr(__import__('juegos'), 'JUGAR_PARA_2', 3),)),
-     [('Elegir mi estilo', WEB + '/inventario/competitivo/juego'), ('Los eventos', WEB + '/eventos')], ''),
-    ('publicaciones', 'publicaciones', 'Lo que pasa en la Liga', 'Publicaciones', 'Campeones · rachas · récords',
-     'Campeones, debuts, rachas y crews que suben: el muro de todos los servidores de la Liga, al día en la página.',
-     [('Ver Publicaciones', WEB + '/publicaciones')], ''),
     ('rimas', 'mejoresrimas', 'Las mejores', 'Rimas', 'Los videos de cada evento',
      'Los mejores momentos de las batallas de cada evento, en video y con quién es quién.',
      [('Ver los videos', WEB + '/reels')], ''),
@@ -756,17 +731,6 @@ CARTELES = [
      'Las ligas de los servidores socios: sus fechas, su tabla y sus campeones, al día en la página.\n'
      'Cada publicación de este foro es una liga, para seguirla y comentarla.',
      [('Ver las ligas', WEB + '/ligas')], '📌 Cómo funcionan las ligas'),
-    # 💡🚀 (06/12/2026, Dlx: «haz paneles para los que faltan… y que sean interactuables»): los botones `faq:<qué>` contestan
-    # ahí mismo, sólo a quien toca (bot/faq_dc.js), con las reglas de verdad
-    ('dudas', 'dudas', '¿Tienes una', 'Duda?', 'Pregunta acá · o toca un botón',
-     '**¿Tienes una duda?** Escríbela acá y la comunidad o el staff te responden.\n'
-     'Las de siempre tienen respuesta en los botones de abajo, al toque y sólo para ti.',
-     [('¿Cómo sumo puntos?', 'cid:faq:puntos', '🏆'), ('¿Cómo me verifico?', 'cid:faq:verif', '✅'),
-      ('¿Cómo consigo mis tarjetas?', 'cid:faq:cartas', '🃏'), ('La Guía', WEB + '/guia')], ''),
-    ('promo', 'promocionate', 'Muestra lo tuyo', 'Promociónate', 'Tu música · tus videos · tus redes',
-     '**Comparte acá tu música, tus videos y tus redes.**\n'
-     'Y para que la Liga te vea: pon tus redes en tu perfil de la página y compite en los eventos grabados.',
-     [('¿Cómo me hago ver?', 'cid:faq:promo', '🚀'), ('Mis redes', WEB + '/cuenta')], ''),
 ]
 
 
@@ -936,6 +900,33 @@ def firma_de(htm, texto='', botones=None):
 PIDEN_SI = {x[0] for x in CARTELES} | {'mw_caz', 'mw_pre'}   # los de Most Wanted (06/12/2026), con el sí de Dlx
 
 
+def poner_dragon(estado, canales, hm, api):
+    """🐉 Los mensajes de información (bot/carteles_dragon.py): edita el que ya está, y sólo si cambió. ⚠️ Nunca manda uno
+    nuevo: si no está, lo dice. Y si falta subir una pieza no toca nada (saldría un mensaje roto)."""
+    import requests
+    import carteles_dragon as CD
+    falta = CD.faltan_piezas()
+    if falta:
+        print('  🐉 faltan piezas (%s): no toco ninguno' % ', '.join(falta))
+        return
+    for clave, (nombre, _, _) in CD.MENSAJES.items():
+        antes = estado.get(clave) or {}
+        c = canal_de(canales, nombre)
+        if not c or not antes.get('msg') or antes.get('canal') != c['id']:
+            print('  🐉 %-13s sin canal o sin mensaje: no se toca' % clave)
+            continue
+        cuerpo = CD.cuerpo(clave, lambda x: menciones(x, canales))
+        firma = CD.firma(cuerpo)
+        if antes.get('firma') == firma:
+            print('  🐉 %-13s igual: no se toca' % clave)
+            continue
+        r = requests.patch('%s/channels/%s/messages/%s' % (api, c['id'], antes['msg']), headers=hm, json=cuerpo, timeout=60)
+        if r.status_code == 200:
+            estado[clave] = dict(antes, firma=firma, t=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+        print('  🐉 %-13s %s' % (clave, '✓ ' + antes['msg'] if r.status_code == 200 else '✗ %s %s' % (r.status_code, r.text[:300])))
+        time.sleep(0.5)
+
+
 def aplicar():
     """Pone cada imagen en su canal, como adjunto: edita su mensaje si está, o manda uno. Sólo si cambió."""
     import requests
@@ -964,9 +955,11 @@ def aplicar():
         canales = []
     if not canales:
         print('  ⚠️ no pude leer los canales de DRA: sólo los paneles con id fijo')
+    if canales:
+        poner_dragon(estado, canales, hm, api)
     import tempfile
     d = tempfile.mkdtemp()
-    for clave, canal_k, htm, botones, texto, foro in paneles():
+    for clave, canal_k, htm, botones, texto, foro in ([] if '--dragon' in sys.argv else paneles()):
         tipo = 0
         if canal_k.startswith('sfx:'):
             c = canal_de(canales, canal_k[4:]) if canales else None
@@ -1064,15 +1057,14 @@ def _self_check():
     ok([b['n'] for b in _s['b']] == ['B', 'C'] and [b['n'] for b in _c['b']] == ['A', 'D'],
        'Se busca en dos: los sueltos y los que cayeron, cada uno del que más vale al que menos')
     ok(len({p[1] for p in ps if p[0].startswith('mw')}) == 1, 'los tres de Most Wanted van en el mismo canal, uno debajo del otro')
-    ok(len(carteles) == len(CARTELES) == 12 and len({p[0] for p in ps}) == len(ps), 'los doce carteles, cada uno con su clave')
+    ok(len(carteles) == len(CARTELES) == 5 and len({p[0] for p in ps}) == len(ps), 'los cinco carteles que quedan, cada uno con su clave (los otros siete son del dragón)')
     ok(all(1 <= len(p[3]) <= 5 and all(b[1].startswith('https://underlegends.pages.dev/') or (es_accion(b) and b[1][4:] in ACCIONES)
                                        for b in p[3]) for p in ps),
        'cada uno con 1 a 5 botones: links a la página o acciones que el Worker conoce (ACCIONES)')
     ok(all(len(b[0]) <= 80 for p in ps for b in p[3]), 'cada botón entra en las 80 letras de Discord')
     ok(all(not es_accion(p[3][-1]) for p in ps), 'el link a la página va siempre último')
-    pb = dict((p[0], p[3]) for p in ps)['pase']
-    ok([b[1] for b in pb[:3]] == ['cid:pse:pase', 'cid:pse:tareas', 'cid:pse:track'] and pb[3][1] == WEB + '/pase',
-       'el Pase: Mi Pase, Mis Tareas y El track, y el link a la página al final (Dlx, 28/11: «más interactuable»)')
+    # el Pase es del dragón desde el 22/12 (bot/carteles_dragon.py): acá quedan sus botones, para probar cómo se arman
+    pb = [('Mi Pase', 'cid:pse:pase', '🎫'), ('Mis Tareas', 'cid:pse:tareas', '🎯'), ('El track', 'cid:pse:track', '🗺️'), ('Abrir mi Pase', WEB + '/pase')]
     dp = dict((p[0], p[3]) for p in ps)
     ok(dp['tienda'][0][1] == 'cid:bzn:vit' and dp['tarjeta'][0][1] == 'cid:bzn:card',
        'la Tienda lleva «La vitrina de hoy» y Tu tarjeta «Mi tarjeta» (los botones del buzón, sin copiar lo que hacen)')
