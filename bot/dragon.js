@@ -12,8 +12,13 @@ import { IMG, EMO } from './dragon_piezas.js';
 export const im = (n, que = 'El dragón de Under Legends') => (IMG[n] ? V.galeria({ media: { url: IMG[n] }, description: que }) : null);
 /** El ícono de una fila. Pura. */
 export const ico = (n) => (EMO[n] ? '<:dr_' + n + ':' + EMO[n] + '> ' : '');
-/** Una fila: ícono, título, una línea y su botón al costado. Pura. */
-export const fila = (n, titulo, que, boton) => V.seccion('### ' + ico(n) + titulo + '\n-# ' + que, boton);
+/** Las palabras de una fila, cada una con su emoji («📋 Formato»). El espacio duro las mantiene juntas en el celular. Pura. */
+export const palabras = (xs) => (xs && xs.length ? '\n**' + xs.map((x) => x.replace(/ /g, '\u00a0')).join('**  **') + '**' : '');
+/** Una fila: ícono, título, qué es (letra normal: en gris chiquito el medio se veía vacío, Dlx, 22/12/2026), sus palabras con
+ *  emoji y el botón al costado. ⚠️ `que` hasta ~90 letras: dos renglones en la PC. Pura. */
+export const fila = (n, titulo, que, boton, xs) => V.seccion('### ' + ico(n) + titulo + '\n' + que + palabras(xs), boton);
+/** Un botón con su emoji. Verde: haces algo · azul: lees más · rojo: reportas · los links, grises (Discord no deja otro). Pura. */
+export const bot = (emoji, label, id, estilo = 3) => V.boton(label, id, estilo, { emoji: { name: emoji } });
 /** Todo en una caja: la portada, lo de adentro y nada afuera. `piezas` puede traer huecos. Pura. */
 export const panel = (color, piezas) => ({ flags: V.V2, allowed_mentions: { parse: [] }, components: [V.caja(color, piezas.filter(Boolean))] });
 export const AIRE = { type: 14, divider: false, spacing: 1 };

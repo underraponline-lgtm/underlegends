@@ -45,12 +45,12 @@ export function panelMsg() {
   const menu = (id, ph, min, max, xs) => V.fila({ type: 3, custom_id: id, placeholder: ph, min_values: min, max_values: max,
     options: xs.map((p) => Object.assign({ label: p.n, value: p.id, emoji: { name: p.e } }, p.d ? { description: p.d } : {})) });
   return DR.panel(DR.COL.avisos, [DR.im('p_avisos', 'Qué quieres saber'),
-    V.T('## Tú eliges qué te suena\nLo que no marques, no te llega.'), DR.AIRE,
+    V.T('## Tú eliges qué te suena\nMarca sólo lo que te interesa: lo que no marques, **no te llega**.\n**⚔️\u00a0Eventos**  **🎤\u00a0Cyphers**  **🎲\u00a0Dinámicas**'), DR.AIRE,
     menu('pg:sel', '🔔 Marca tus avisos', 0, PINGS.length, PINGS),
     menu('pg:perfil', '🎭 Tu perfil', 0, PERFIL.length, PERFIL),
     menu('pg:genero', '👤 Hombre o mujer (una sola vez)', 1, 1, GENERO),
     DR.im('c_avisos'),
-    V.fila(V.boton('Listo', 'pg:ok', 3, { emoji: { name: '✅' } }), V.boton('Ver los míos', 'pg:ver', 2)),
+    V.fila(V.boton('Listo', 'pg:ok', 3, { emoji: { name: '✅' } }), V.boton('Ver los míos', 'pg:ver', 2, { emoji: { name: '👀' } })),
     V.T('-# Al tocar Listo, este canal se cierra para ti.')]);
 }
 

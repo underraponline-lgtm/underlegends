@@ -11,6 +11,16 @@
   ],
   "cambios": [
   {
+   "version": "9.44",
+   "dia": "2026-12-22",
+   "cuando": "2026-12-22T11:57:00-05:00",
+   "titulo": "Los mensajes de DRA explican más",
+   "items": [
+    "Cada opción te cuenta de qué se trata antes de tocarla.",
+    "Los botones ahora tienen color: verde para hacer algo, azul para saber más."
+   ]
+  },
+  {
    "version": "9.43",
    "dia": "2026-12-22",
    "cuando": "2026-12-22T11:35:00-05:00",

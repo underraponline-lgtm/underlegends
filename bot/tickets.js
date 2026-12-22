@@ -91,19 +91,19 @@ export const horaET = (ms) => new Intl.DateTimeFormat('es', { timeZone: 'America
 export const MENU = 'tk:p';
 //: 🐉 las filas del panel (22/12/2026): `[tipo, título, una línea, el botón, estilo]`. Cada una abre su formulario (`tk:p:<tipo>`)
 export const FILAS = [
-  ['rep', 'Reportar a alguien', 'Por su conducta, sea usuario o staff.', 'Reportar', 4],
-  ['duda', 'Tengo una duda', 'Del servidor o de la Liga.', 'Preguntar', 2],
-  ['ev', 'Un evento', 'Una llave, un voto o la organización. Va en <#' + CANAL_QUEJAS + '>.', 'Ir a quejas', 2],
-  ['web', 'La página o el bot', 'Algo falla: dinos qué viste.', 'Avisar', 2],
-  ['col', 'Quiero colaborar', 'Alianzas, ideas y propuestas.', 'Proponer', 2],
-  ['ape', 'Apelar una sanción', 'Pide que la revisemos.', 'Apelar', 2],
+  ['rep', 'Un reporte', 'Alguien te molestó o se pasó de la raya, sea usuario o staff.', '🚨', 'Reportar', 4, ['🔒 Privado', '📸 Con pruebas']],
+  ['duda', 'Una duda', 'Lo que no entiendas del servidor o de la Liga.', '💬', 'Preguntar', 3, ['🏆 Ranking', '🃏 Tarjetas']],
+  ['ev', 'Un evento', 'Algo salió mal en una competencia. Va en <#' + CANAL_QUEJAS + '>.', '📢', 'Ir a quejas', 2, ['⚔️ Llaves', '⚖️ Jurados']],
+  ['web', 'La página o el bot', 'Algo falla o se ve raro: dinos qué viste.', '🛠️', 'Avisar', 3, ['🌐 Página', '🤖 Bot']],
+  ['col', 'Colaborar', 'Trae tu idea, tu servidor o tu marca y lo hablamos.', '💡', 'Proponer', 3, ['🤝 Alianzas', '💡 Ideas']],
+  ['ape', 'Una sanción', 'Cuéntanos tu versión y la revisamos.', '✋', 'Apelar', 3, ['📅 Cuál y cuándo']],
 ];
 /** El panel, con el dragón: la portada, una fila por tipo con su botón y los topes al pie. Pura. */
 export function panelMsg() {
   return DR.panel(DR.COL.soporte, [DR.im('p_soporte', 'Te damos una mano'),
-    V.T('## ¿En qué te ayudamos?\nToca lo tuyo y cuéntanos. Se abre un **hilo privado**: sólo lo ven tú y el staff.'), DR.im('o_b0'),
-    ...FILAS.map(([k, n, d, b, st]) => DR.fila(k, n, d, TIPOS[k].canal
-      ? V.enlace(b, 'https://discord.com/channels/' + GUILD_DRA + '/' + TIPOS[k].canal) : V.boton(b, MENU + ':' + k, st))),
+    V.T('## ¿En qué te ayudamos?\nToca lo tuyo y cuéntanos. Se abre un **hilo privado**: sólo lo ven tú y el staff.'),
+    ...FILAS.map(([k, n, d, e, b, st, xs]) => DR.fila(k, n, d, TIPOS[k].canal
+      ? V.enlace(b, 'https://discord.com/channels/' + GUILD_DRA + '/' + TIPOS[k].canal, e) : DR.bot(e, b, MENU + ':' + k, st), xs)),
     DR.im('c_soporte'),
     V.T('-# ¿Algo rápido? Pregunta en <#' + CANAL_DUDAS + '> o mira <#' + CANAL_GUIA + '>. Un ticket cada 10 minutos, hasta ' + DIA_MAX + ' por día.')]);
 }

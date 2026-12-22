@@ -174,6 +174,9 @@ export function nombreDe(i) {
 /** «de 8», «de 16»…: el próximo grupo que se completa (con 0, el primero) */
 export const meta = (n, grupo) => Math.max(grupo, Math.ceil(n / grupo) * grupo);
 
+//: qué es cada una, en un renglón (lo largo, en `QUE_ES`)
+const CORTO = { comp: 'Una llave uno contra uno, con jurado.', cypher: 'Rapear en ronda, sin eliminaciones.',
+  din: 'Juegos de rima en grupo, sin presión.', entr: 'Alguien del equipo te enseña lo básico.' };
 function panelDe(k, cuentas, intro, pie, prox = []) {
   // 🎛️ COMO PANEL DE CONTROL (14/12/2026, Dlx al ver el de antes: «se ve feo»): cada actividad es una fila con su estado y su
   // botón al costado (se ve igual de ordenado en el celular que en la PC), lo demás en un menú, y la imagen adentro de la tarjeta
@@ -182,8 +185,8 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
     const n = Number(c[a.id]) || 0;
     const hay = n >= a.grupo;
     const estado = hay ? '✅ ¡Hay grupo! Estamos armando el día' : 'Faltan ' + (meta(n, a.grupo) - n) + ' para el grupo';
-    return DR.fila(DR.ACT[a.id], a.nombre, n + (n === 1 ? ' anotado' : ' anotados') + ' · ' + estado,
-      V.boton(hay ? 'Sumarme' : 'Anotarme', 'evn:' + k.pre + a.id, hay ? 3 : 1));
+    return DR.fila(DR.ACT[a.id], a.nombre, CORTO[a.id] + '\n**👥 ' + n + (n === 1 ? ' anotado' : ' anotados') + '** · ' + estado,
+      DR.bot('✋', hay ? 'Sumarme' : 'Anotarme', 'evn:' + k.pre + a.id));
   });
   const p0 = (prox || [])[0];
   const a0 = p0 ? (k.act(p0.act) || { emoji: '🐣', nombre: p0.act }) : null;
@@ -199,7 +202,7 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
       { label: '¿Qué es cada una?', value: 'que', description: 'Competencia, cypher, dinámica y entrenamiento', emoji: { name: '❓' } },
       { label: 'Ya no puedo', value: 'no', description: 'Salir de todas las actividades', emoji: { name: '🚪' } },
     ] }] }]
-    : [V.fila(V.boton('Ya no puedo', 'evn:' + k.pre + 'no', 2))];
+    : [V.fila(DR.bot('🚪', 'Ya no puedo', 'evn:' + k.pre + 'no', 2))];
   // 🔔 al costado de la fecha, «Avísame» (Dlx, 14/12/2026): un privado 30 minutos antes, sólo a quien lo toca
   return DR.panel(DR.COL[c0], [DR.im('p_' + c0, k.nombre), V.T(intro), DR.AIRE, ...secs,
     prox0 ? (p0.id ? V.seccion(prox0, V.boton('Avísame', 'evn:av-' + p0.id, 2, { emoji: { name: '🔔' } })) : V.T(prox0)) : null,

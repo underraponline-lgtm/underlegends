@@ -171,10 +171,10 @@ export function panelMsg(voz, escrita, escritaOn = true) {
     : 'Nadie en la cola ahora: sé el primero y el bot te avisa.';
   return DR.panel(DR.COL.batalla, [DR.im('p_batalla', 'Busca rival'),
     V.T('## Rapea ahora mismo\nEl bot te junta con alguien de tu nivel.'), DR.AIRE,
-    DR.fila('micro_m', 'Con voz', 'Te abre un hilo y te dice a qué cypher ir.', V.boton('Buscar', 'bb:voz', 3)),
-    escritaOn ? DR.fila('duda_a', 'Escrita', 'Por turnos, en el hilo.', V.boton('Buscar', 'bb:esc', 1)) : null,
+    DR.fila('micro_m', 'Con voz', 'Te abre un hilo con tu rival y te dice a qué cypher entrar.', DR.bot('🎤', 'Buscar', 'bb:voz'), ['🎧 En llamada', '🎯 De tu nivel']),
+    escritaOn ? DR.fila('duda_a', 'Escrita', 'Rapean escribiendo, en el hilo.', DR.bot('✍️', 'Buscar', 'bb:esc'), ['🤫 Sin micro', '🔄 Por turnos']) : null,
     V.T('👥 ' + ahora), DR.im('c_batalla'),
-    V.fila(V.boton('Salir de la cola', 'bb:salir', 2), V.enlace('En la página', PAGINA)),
+    V.fila(DR.bot('🚪', 'Salir de la cola', 'bb:salir', 2), V.enlace('En la página', PAGINA, '🌐')),
     V.T('-# Es amistosa: no suma en la Liga.')]);
 }
 export async function editarPanel(o, forzar = false) {
