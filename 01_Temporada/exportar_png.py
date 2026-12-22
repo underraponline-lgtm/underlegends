@@ -138,11 +138,23 @@ async def _capturar(pg, html, salida):
     # sin la sombra: si no, el PNG sale rectangular
     await pg.add_style_tag(content='.card{box-shadow:none!important}')
     await pg.wait_for_timeout(300)
-    el = await pg.query_selector('.card')
-    await el.screenshot(path=salida, omit_background=True)
+    el, caja = await pg.query_selector('.card'), None
+    # 🎭 CON ESTILOS DE JUEGO LA CARTA SOBRESALE POR LA IZQUIERDA: la foto se agranda lo que diga `SALE`, siempre lo mismo,
+    # para que todas las que llevan insignias salgan del mismo tamaño. Sin estilos, el camino de siempre
+    con = await pg.query_selector('.con-est')
+    if con:
+        from comun.estilos_juego import SALE
+        izq, der = SALE['temporada']
+        # en la raíz y en línea, no en el CSS: la armable se lleva el CSS y la carta quedaba corrida dos veces
+        await pg.evaluate("(x) => { document.documentElement.style.paddingLeft = x + 'px'; }", izq)
+        b = await el.bounding_box()
+        caja = {'x': b['x'] - izq, 'y': b['y'], 'width': b['width'] + izq + der, 'height': b['height']}
+        await pg.screenshot(path=salida, omit_background=True, clip=caja)
+    else:
+        await el.screenshot(path=salida, omit_background=True)
     # 🧩 y la carta armable, para que el Inventario la vista en vivo (`comun/armable.py`)
     from comun import armable
-    await armable.guardar(el, salida)
+    await armable.guardar(con or el, salida, caja)
     os.remove(tmp)
 
 

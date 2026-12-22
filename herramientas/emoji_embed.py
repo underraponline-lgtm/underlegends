@@ -173,7 +173,7 @@ NO_DIBUJAN = ('bot/perfil.py', 'bot/cuotas.py', 'bot/verificar.py',
               # por uno al correr `--armar`. Lo que dibujan sale de FUENTES (los TAG, de comun/titulos.py y comun/piezas.py)
               'comun/armable.py', 'comun/bloqueada.py', 'comun/crews.py', 'comun/foco_carga.py', 'comun/logo_crew.py',
               'comun/nacional.py', 'comun/respaldo.py', 'comun/servidor_elegido.py', 'comun/sin_foto.py',
-              'comun/tag_elegido.py', 'comun/temporada.py', '02_Competitivo/v2/estilos_juego.py',
+              'comun/tag_elegido.py', 'comun/temporada.py', 'comun/estilos_juego.py',
               '03_Servidor/disenos/los_nueve.py', '03_Servidor/disenos/marmol.py')
 
 

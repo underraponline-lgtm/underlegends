@@ -487,13 +487,10 @@ def huellas():
 
     from comun.claves import clave as _CL
     from comun import tag_elegido as _TE
-    # 🎭 los estilos de juego viven en la carpeta de la Competitiva (ver el docstring de ese módulo: en `comun/` entraban
-    # en la huella de las cuatro cartas). Si no se puede leer, el sello sigue sin ellos y se avisa
+    # 🎭 los estilos de juego (`comun/estilos_juego.py`): los dibujan las cuatro desde el 22/12/2026. Si no se puede leer,
+    # el sello sigue sin ellos y se avisa
     try:
-        import importlib.util as _ilu
-        _sp = _ilu.spec_from_file_location('estilos_juego', os.path.join(BASE, '02_Competitivo', 'v2', 'estilos_juego.py'))
-        _EJ = _ilu.module_from_spec(_sp)
-        _sp.loader.exec_module(_EJ)
+        from comun import estilos_juego as _EJ
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude leer los estilos de juego (%s): el sello va sin ellos' % str(e)[:60])
         _EJ = None
@@ -608,9 +605,9 @@ def huellas():
             _te = _TE.para(carta, _CL(quien))
             if _te:
                 crudo.append('tag=%r' % (_te,))
-            # 🎭 y sus ESTILOS DE JUEGO, en la Competitiva (16/11/2026, `02_Competitivo/v2/estilos_juego.py`): elegir uno
-            # o subirlo de nivel la redibuja. Como el TAG, sólo a quien tiene: los demás conservan su huella
-            if carta == 'competitivo' and _EJ is not None:
+            # 🎭 y sus ESTILOS DE JUEGO, en las cuatro (en la Competitiva desde el 16/11/2026, en todas desde el 22/12): elegir
+            # uno o subirlo de nivel las redibuja. Como el TAG, sólo a quien tiene: los demás conservan su huella
+            if _EJ is not None:
                 _ej = _EJ.sello(_CL(quien))
                 if _ej:
                     crudo.append('est=%r' % (_ej,))

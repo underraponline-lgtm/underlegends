@@ -12,14 +12,14 @@
 //     su cambio por temporada (`juegoElige()` en bot/avisos.js, con `lugar`).
 //   · LOS NIVELES 0 A 3 son del ESTILO y se ganan en los eventos de estilo: jugar uno da el 1 y el podio sube uno.
 //   · 🎨 LA PÁGINA ES DE COLORES, LA CARTA NO. Cada estilo tiene su color y cada familia el suyo (`COLOR`, `FAM`): acá
-//     ayudan a reconocerlos. En la carta Competitiva van con el color de tu rango y la familia es la FORMA (CLAUDE.md: el
+//     ayudan a reconocerlos. En las cuatro cartas cada una pone su acabado y la familia es la FORMA (CLAUDE.md: el
 //     rojo ya es el rango A). Por eso los colores viven sólo acá y no en el catálogo de la carta.
 //   · LOS ESTADOS: sin cuenta (entra con Discord), sin verificar (verifícate), con menos de 10 eventos (lo que te falta, y
 //     qué jugar hoy: con 2 o menos, los eventos para los nuevos), y con 10, 20 o 40 (los espacios abiertos). Ninguno es un
 //     callejón: siempre hay un paso siguiente.
 //
 // Lo de antes que sigue: «Lo usan» con las caras, el estilo grande con los rayos, el próximo evento de estilo y la escalera.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import CAT from './estilos_juego.json';
 import REG from './juegos_reglas.json';
 import { pasePost } from './pase.js';
@@ -42,7 +42,8 @@ const COLOR = {
   respuesta: '#B678FF', ingenio: '#E86BFF', coherencia: '#9D8CFF', conceptos: '#CF8BFF', referencias: '#FF7AD9', frio: '#9EDCFF',
 };
 const colorDe = (k) => COLOR[k] || FAM[(ESTILO[k] || {}).f] || '#29B298';
-const OSC = 'rgba(10,10,18,.94)';
+const OSC = 'rgba(8,8,14,.9)';
+const BORDE = 8; // el de la Competitiva (`CARTAS` en comun/estilos_juego.py)
 const TINTA = '#0b0b12';
 // 🐣 el canal de los eventos para los nuevos de DRA (bot/premium_nuevos.py, `CANAL_NUEVOS`; DRA es bot/paneles_dra.py `GUILD`)
 const NUEVOS_URL = 'https://discord.com/channels/841017460341604382/1516285712805265519';
@@ -50,46 +51,37 @@ const UM = Array.isArray(REG.lugar_ev) && REG.lugar_ev.length === 3 ? REG.lugar_
 // 🔁 cuántos eventos de un estilo jugados dan el nivel 2 sin podio (Dlx, 28/11/2026: «jugar varias veces suma»)
 const J2 = Number(REG.jugar_2) || 3;
 
-/** Un estilo dibujado como en la carta: la forma de su familia y el nivel por luz y aros. `c` es el color. Con `vivo`, la
- * forma llena de su color y el ícono oscuro (la grilla de la página: se reconoce de lejos) */
+/** Un estilo dibujado como en las cartas (`comun/estilos_juego.py`, de donde sale la geometría): la forma de su familia y el
+ * nivel por el borde y los aros, que van hacia ADENTRO: 0 borde punteado · 1 borde entero · 2 un aro por dentro · 3 encendida
+ * con el aro blanco. El cuerpo es el de la Competitiva, con `c` de color. Con `vivo`, la forma llena de su color y el ícono
+ * oscuro (la grilla de la página: se reconoce de lejos) */
 export function Insignia({ k, nivel = 1, tam = 52, c = '#F4F4F6', vivo = false }) {
+  const id = 'ji' + useId().replace(/[^a-zA-Z0-9]/g, '');
   const e = ESTILO[k];
   if (!e) return null;
   const forma = FORMA_DE[e.f];
   const d = CAT.formas[forma];
   const m = CAT.margen;
-  const j = { strokeLinejoin: 'round' };
-  let cuerpo, op = 1, col = '#fff';
-  if (vivo) {
-    cuerpo = <path d={d} fill={c} stroke={c} strokeWidth="5" {...j} />;
-    col = TINTA;
-  } else if (nivel === 0) {
-    // 🔆 como en la carta (19/11/2026, Dlx: «que no sea transparente, que se note un poco más»): el cuerpo oscuro, el borde
-    // punteado y el ícono un poco apagado
-    cuerpo = <path d={d} fill="#15151F" stroke={c} strokeWidth="4.5" strokeDasharray="8 5" {...j} />;
-    op = 0.8;
-  } else if (nivel === 1) {
-    cuerpo = <path d={d} fill="#15151F" stroke={c} strokeWidth="5" {...j} />;
-  } else if (nivel === 2) {
-    cuerpo = (<>
-      <path d={d} fill="none" stroke={c} strokeWidth="14" {...j} /><path d={d} fill="none" stroke={OSC} strokeWidth="8" {...j} />
-      <path d={d} fill="#15151F" /><path d={d} fill={c} fillOpacity=".42" stroke={c} strokeWidth="5" {...j} />
-    </>);
-  } else {
-    cuerpo = (<>
-      <path d={d} fill="none" stroke={c} strokeWidth="24" {...j} /><path d={d} fill="none" stroke={OSC} strokeWidth="18" {...j} />
-      <path d={d} fill="none" stroke="#fff" strokeWidth="14" {...j} /><path d={d} fill="none" stroke={OSC} strokeWidth="8" {...j} />
-      <path d={d} fill={c} stroke="#fff" strokeWidth="5" {...j} />
-    </>);
-    col = TINTA;
-  }
+  const j = { d, strokeLinejoin: 'round' };
+  const dentro = (w, color, i) => <path key={i} {...j} fill="none" stroke={color} strokeWidth={w} clipPath={`url(#${id}c)`} />;
+  const llena = !vivo && nivel >= 3;
+  const s0 = CAT.ico[forma] * (!vivo && nivel >= 2 ? CAT.ico_aro[forma] : 1);
+  const cuerpo = vivo ? <path {...j} fill={c} stroke={c} strokeWidth="5" /> : (<>
+    <defs><clipPath id={id + 'c'}><path d={d} /></clipPath></defs>
+    <path {...j} fill={llena ? c : '#15151F'} />
+    {nivel === 2 ? <path {...j} fill={c} fillOpacity=".32" /> : null}
+    {nivel === 1 ? dentro(BORDE + 5, 'rgba(8,8,14,.75)') : null}
+    {(CAT.aros[nivel] || []).map(([w, que], i) => dentro(2 * (BORDE + w), que === 'osc' ? OSC : que === 'claro' ? '#fff' : c, i))}
+    <path {...j} fill="none" stroke={c} strokeWidth={BORDE}
+      {...(nivel === 0 ? { pathLength: 100 * CAT.puntos[forma], strokeDasharray: '62 38', strokeDashoffset: 31 } : {})} />
+  </>);
   const L = tam / (1 + (2 * m) / 100);            // el lado del viewBox de 100, dentro de la caja con margen
-  const s = (CAT.ico[forma] * L) / 100;
+  const s = (s0 * L) / 100;
   const cx = ((50 + m) * L) / 100, cy = ((CAT.ico_y[forma] + m) * L) / 100;
   return (
     <span className="jg-ins" style={{ width: tam, height: tam }} aria-hidden="true">
       <svg viewBox={`-${m} -${m} ${100 + 2 * m} ${100 + 2 * m}`}>{cuerpo}</svg>
-      <i style={{ left: cx - s / 2, top: cy - s / 2, width: s, height: s, opacity: op, background: col,
+      <i style={{ left: cx - s / 2, top: cy - s / 2, width: s, height: s, opacity: !vivo && nivel === 0 ? 0.88 : 1, background: vivo || llena ? TINTA : '#fff',
         WebkitMaskImage: `url(${e.ic})`, maskImage: `url(${e.ic})` }} />
     </span>
   );
@@ -195,7 +187,7 @@ export default function EstiloJuego({ liga, dc, k, Titulo }) {
       setPide(null);
       if (r && r._ok) {
         setD(r);
-        setMsg('Listo: ' + ESTILO[juego].n + ' va en tu espacio ' + lugar + '. Tu carta Competitiva lo muestra con la próxima corrida del ciclo.');
+        setMsg('Listo: ' + ESTILO[juego].n + ' va en tu espacio ' + lugar + '. Tus cartas lo muestran con la próxima corrida del ciclo.');
       } else {
         setMsg(ERROR[r && r.error] || 'No se pudo guardar. Prueba de nuevo en un rato.');
       }
@@ -210,7 +202,7 @@ export default function EstiloJuego({ liga, dc, k, Titulo }) {
     cta = <button type="button" className="ves-btn negro" onClick={accion.entrar}>Entrar con Discord</button>;
   } else if (!verificado) {
     cab = <>Primero, <b>verifícate</b></>;
-    sub = 'Los estilos van en tu carta Competitiva, y las cartas son de los Miembros de DRA. Verifícate y acá vas a ver cuántos eventos llevas y cuánto te falta.';
+    sub = 'Los estilos van en tus cuatro cartas, y las cartas son de los Miembros de DRA. Verifícate y acá vas a ver cuántos eventos llevas y cuánto te falta.';
     cta = <a className="ves-btn negro" href="#/cuenta/verificar">Cómo me verifico</a>;
   } else if (dueno) {
     cab = <>Los tres espacios, <b>abiertos</b></>;
@@ -457,7 +449,7 @@ export default function EstiloJuego({ liga, dc, k, Titulo }) {
       {detalle}
       {grilla}
       {pie}
-      <p className="ves-nota jg-nota">En tu carta Competitiva tus estilos van en la columna izquierda, con el color de tu rango: ahí la familia es la forma. Los colores de esta página son para reconocerlos.</p>
+      <p className="ves-nota jg-nota">Tus estilos van en tus cuatro cartas y cada una les pone lo suyo: la Temporada su color, la Competitiva el metal de tu rango, la Servidor el fondo de tu servidor y la de País tu bandera. La familia es la forma. Los colores de esta página son para reconocerlos.</p>
     </div>
   );
 }

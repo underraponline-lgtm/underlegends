@@ -378,12 +378,19 @@ async def dibujar(gente, prefijo='sv'):
     # el de la vuelta anterior. Con 3 cartas no llega a pasar; con 138 se
     # corto a las 18 y el resto no se genero. El numero de vuelta en el nombre
     # lo resuelve sin cambiar nada de lo que se dibuja.
-    hechos, temporales = [], []
+    hechos, temporales, con_est = [], [], []
+    izq = TS.EJ.SALE['servidor'][0]
     async with async_playwright() as pw:
         b = await pw.chromium.launch(args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': TS.W, 'height': TS.ALTO},
                               device_scale_factor=TS.ESCALA)
         for i, p in enumerate(gente):
+            # 🎭 con estilos de juego la carta sobresale por la izquierda: se le hace lugar (el mismo a todas, `SALE`) y
+            # se recorta con una caja más ancha. Sin estilos, la hoja y el recorte de siempre
+            est = bool(TS.estilos_de(i))
+            if est:
+                await TS.fondo_insignia(b, p['sv'])
+            await pg.set_viewport_size({'width': TS.W + (izq if est else 0), 'height': TS.ALTO})
             # ⚠️ EL PID TAMBIEN, NO SOLO EL NUMERO DE VUELTA. Con `_sv_0.html`
             # a secas, DOS CORRIDAS A LA VEZ escriben el mismo archivo y en
             # Windows eso revienta con `[Errno 22] Invalid argument` mientras
@@ -394,7 +401,8 @@ async def dibujar(gente, prefijo='sv'):
             temporales.append(tmp)
             with open(tmp, 'w', encoding='utf-8') as f:
                 f.write('<!DOCTYPE html><html><head><meta charset="UTF-8">'
-                        '<style>' + fuentes + TS.CSS + '</style></head><body>'
+                        '<style>' + fuentes + TS.CSS + '</style></head><body%s>'
+                        % (' style="margin-left:%dpx"' % izq if est else '')
                         + TS.carta(i, 'g%d' % i) + '</body></html>')
             await pg.goto('file://' + tmp.replace(os.sep, '/'))
             # ⚠️ SE ESPERA LO QUE IMPORTA, NO UN NUMERO. Aca habia un
@@ -422,11 +430,14 @@ async def dibujar(gente, prefijo='sv'):
             # 🧩 y la carta armable: acá la página ES la carta, del tamaño de la foto (`comun/armable.py`)
             from comun import armable
             # ⚠️ con la MISMA caja con que `TS.recortar()` corta el PNG después (en píxeles a escala `ESCALA`)
-            _cx0, _cy0, _cx1, _cy1 = TS.CAJA_SET
+            _cx0, _cy0, _cx1, _cy1 = _caja = TS.CAJA_SET if not est else (
+                TS.CAJA_SET[0], TS.CAJA_SET[1], TS.CAJA_SET[2] + izq * TS.ESCALA, TS.CAJA_SET[3])
             await armable.guardar(await pg.query_selector('body'), d, {
                 'x': _cx0 / TS.ESCALA, 'y': _cy0 / TS.ESCALA,
                 'width': (_cx1 - _cx0) / TS.ESCALA, 'height': (_cy1 - _cy0) / TS.ESCALA})
             hechos.append(d)
+            if est:
+                con_est.append((d, _caja))
         await b.close()
     for t in temporales:
         try:
@@ -439,7 +450,10 @@ async def dibujar(gente, prefijo='sv'):
     # todos_sv.recortar(), que ademas usa una caja COMUN para las que se pidan
     # juntas: si cada una se recorta a su borde salen de tamaños distintos y
     # dejan de verse como un set.
-    TS.recortar(hechos)
+    anchas = dict(con_est)
+    TS.recortar([d for d in hechos if d not in anchas])
+    for d, caja in con_est:
+        TS.recortar([d], caja)
     return hechos
 
 

@@ -6164,7 +6164,7 @@ export function nombreLook(s) {
   return String(s || '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24);
 }
 // 🎭 LOS ESTILOS DE JUEGO DE LA COMPETITIVA (16/11/2026): las 18 claves de `CATALOGO` en
-// `02_Competitivo/v2/estilos_juego.py`. ⚠️ Es una copia: el self-check de ese módulo revienta si se separan. Cada uno
+// `comun/estilos_juego.py`. ⚠️ Es una copia: el self-check de ese módulo revienta si se separan. Cada uno
 // elige el suyo en el Inventario: la primera vez libre y después UN cambio por temporada; el que deja queda desbloqueado
 // (Dlx, 16/11/2026: «una vez por temporada… si eliges una nueva empieza desde 0, pero tienes el playstyle desbloqueado»)
 export const JUEGOS = ['punchline', 'burla', 'agresividad', 'showman', 'delivery', 'poeta', 'flow', 'doble_tempo', 'metrica',

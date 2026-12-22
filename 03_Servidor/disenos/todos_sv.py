@@ -53,7 +53,7 @@ sys.path.insert(0, SCR)
 from comun.siluetas import PICO
 from comun import emblema, divisor as DIV, brillo as BRI, nombre as NOM
 from comun import rangos as RG, pie as PIE, iconos as ICO
-from comun import marco as MK, titulos as TIT
+from comun import marco as MK, titulos as TIT, estilos_juego as EJ
 from los_nueve import defs
 # 🌌 LA LÍNEA —el marco y la curva— de un servidor que la lleva de OTRO color que su base. Sólo DDF
 # (Dlx, 03/10/2026: «debería aún tener el color morado en la línea… no todo celeste, porque el color
@@ -619,6 +619,39 @@ CASA = None
 ELEGIDO = None
 #: 🧩 la clave de cada uno, para las piezas del Inventario (`comun/piezas.py`); None en las hojas de diseño
 CLAVES = None
+#: 🎭 los estilos de juego (Dlx, 22/12/2026): {sv: un pedazo del fondo de esa carta, `data:`}. Lo llena `generar.py` con
+#: `fondo_insignia()`; vacío, la insignia sale con el cuerpo oscuro
+FONDOS_EJ = {}
+#: qué pedazo, en px de 600×974 (la carta a escala 2): donde está el dibujo de ese servidor y no sólo su degradé
+CORTE_EJ = {'FFA': (246, 792, 354, 900), 'CH': (10, 630, 240, 860), 'DDS': (0, 590, 250, 840),
+            'ACAD': (0, 560, 270, 830), 'FVS': (10, 640, 200, 830)}
+CORTE_EJ_RESTO = (40, 300, 560, 820)
+
+
+async def fondo_insignia(navegador, sv):
+    """Un pedazo del fondo REAL de la carta de `sv`, para adentro de sus insignias. Se saca del fondo de hoy y no de un
+    archivo guardado: si mañana cambia el fondo de un servidor, sus insignias cambian con él."""
+    import io
+    from PIL import Image
+    if sv not in FONDOS_EJ:
+        _, _, fondo, extra, _, _ = DEFS[sv]
+        pg = await navegador.new_page(viewport={'width': W, 'height': 487}, device_scale_factor=2)
+        await pg.set_content('<style>body{margin:0;background:#111}.f{position:absolute;inset:0;width:%dpx;height:487px}'
+                             '</style><div class="f" style="background:%s"></div>%s'
+                             % (W, fondo, '<div class="f" style="%s"></div>' % extra if extra else ''))
+        await pg.wait_for_timeout(150)
+        foto = await pg.screenshot()
+        await pg.close()
+        im = Image.open(io.BytesIO(foto)).convert('RGB').crop(CORTE_EJ.get(sv, CORTE_EJ_RESTO))
+        b = io.BytesIO()
+        im.resize((180, 180), Image.LANCZOS).save(b, 'JPEG', quality=90)
+        FONDOS_EJ[sv] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
+    return FONDOS_EJ[sv]
+
+
+def estilos_de(i):
+    """Los estilos de juego del de la fila `i`; en las hojas de diseño, ninguno."""
+    return EJ.de((CLAVES or {}).get(i))
 
 
 def estilo_img(k):
@@ -1044,7 +1077,7 @@ def carta(i, sufijo):
     #
     # 🗑️ Y DESDE EL 29/11/2026 NO VA (lo propuse el 16/11 y Dlx: «como tú decidas»; lo encontró la revisión de
     # pendientes): un dato inventado en la carta es peor que no tenerlo, la regla de siempre: **sin dato no hay pieza**.
-    # Los estilos de verdad son los de juego (02_Competitivo/v2/estilos_juego.py) y van en la Competitiva. La
+    # Los estilos de verdad son los de juego (comun/estilos_juego.py) y van en su columna, abajo. La
     # Competitiva ya había sacado su círculo así (gencomp.py). `ESTILO_MUESTRA` queda para las hojas de diseño
     if crew:
         piezas.append(('aro', crew_img(crew), pos_crew, tot_crew, True))
@@ -1140,7 +1173,8 @@ def carta(i, sufijo):
   <img class="ul" src="{UL}">
   {emblema.estrellas(int(_EST.get(sv, 0)), W, sufijo=sufijo)}
   {emblema.pieza(sv, A, B, b64(os.path.join(BASE, 'comun', 'escudos_cuad',
-                                            f'sv_{sv.lower()}.png')))}
+                                            f'sv_{sv.lower()}.png')))}{EJ.columna(
+      'servidor', estilos_de(i), sufijo, acento=MK.claro(LINEA.get(sv, A)), textura=FONDOS_EJ.get(sv))}
 </div>"""
 
 

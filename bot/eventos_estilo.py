@@ -87,8 +87,8 @@ def marcar(calendario, aj=None, escribir=True):
     """Lo de arriba, desde `bot/subir_web.py`. `aj` son los ajustes del Dashboard; sin ellos se piden, y si el Worker no
     contesta se usa lo último que se supo y no se escribe nada. `escribir` es el `--aplicar` de subir_web: sin él,
     sólo se marca el calendario."""
-    sys.path.insert(0, os.path.join(BASE, '02_Competitivo', 'v2'))
-    import estilos_juego as EJ
+    sys.path.insert(0, BASE)
+    from comun import estilos_juego as EJ
     if aj is None:
         try:
             import multiplicadores as MU
@@ -117,8 +117,8 @@ def marcar(calendario, aj=None, escribir=True):
 
 
 def _self_check():
-    sys.path.insert(0, os.path.join(BASE, '02_Competitivo', 'v2'))
-    import estilos_juego as EJ
+    sys.path.insert(0, BASE)
+    from comun import estilos_juego as EJ
     mal = 0
 
     def ok(c, que):

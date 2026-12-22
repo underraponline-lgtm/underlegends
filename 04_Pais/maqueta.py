@@ -100,6 +100,7 @@ from comun.siluetas import PAIS
 from comun import rangos as RG, nombre as NOM
 from comun import banderas as comun_banderas
 from comun import piezas as _PZ
+from comun import estilos_juego as _EJ
 # ⚠️ SOLO POR EL GRIS. `bloqueada.TINTA` es el tono que se eligió para «está
 # antes de los ocho niveles»; importarlo en vez de copiar el hex es lo que
 # evita que dentro de un mes haya dos grises distintos que quieren decir lo
@@ -1979,6 +1980,9 @@ def carta(i, LW, marco, tag_centro=True, acorta=0, remate='punta',
     # porque hasta ahora el acento solo se usaba ahi; los chips viven afuera de
     # la carta y no lo heredaban, asi que el de casa salia blanco en vez de con
     # el color del rango. Una variable declarada en un hijo no llega a sus tios.
+    # 🎭 los estilos de juego (Dlx, 22/12/2026): acá van en el borde DERECHO, porque a la izquierda está la columna, y
+    # AL LADO de `.card` como los chips: adentro el clip-path los cortaría. Sin estilos, una cadena vacía
+    _est = _EJ.columna('pais', _EJ.de(_clave), 'p%d' % i, acento=acc, cc=cc)
     return f'''<div class="fuera" style="--acc:{acc}">
 <div class="card{' ovrder' if ovr_der else ''}" style="{_fcss}">
   <div class="panel" style="width:{LW}px;{_bg_panel}"></div>
@@ -2001,7 +2005,7 @@ def carta(i, LW, marco, tag_centro=True, acorta=0, remate='punta',
        style="left:{LW / 2 + 2.5 if ul == 'panel' else (LW + W) / 2:.1f}px">
   {panel_svg(i, LW, acc, remate, acorta)}
   {mk}
-</div>{_chips}{_pz}</div>'''
+</div>{_chips}{_est}{_pz}</div>'''
 
 
 def CSSF(H, SIL, num='tinta'):

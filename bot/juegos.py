@@ -63,7 +63,7 @@ import os
 import sys
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for _p in (BASE, os.path.join(BASE, 'bot'), os.path.join(BASE, 'sheet'), os.path.join(BASE, '02_Competitivo', 'v2')):
+for _p in (BASE, os.path.join(BASE, 'bot'), os.path.join(BASE, 'sheet')):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -86,9 +86,9 @@ ARCH = os.path.join(BASE, 'datos', 'estilos.json')
 NIVELES = os.path.join(BASE, 'datos', 'estilos_niveles.json')
 EVENTOS = os.path.join(BASE, 'datos', 'eventos_estilo.json')
 WEB = os.path.join(BASE, 'web', 'src', 'juegos_reglas.json')
-LEEME = ('🎭 Los estilos de juego de la Competitiva, por clave: [[estilo, nivel], …] en el orden de los lugares (los tres '
+LEEME = ('🎭 Los estilos de juego de las cuatro cartas, por clave: [[estilo, nivel], …] en el orden de los lugares (los tres '
          'los elige cada uno en la página; cada lugar se abre con eventos: `LUGAR_EVENTOS` de bot/juegos.py). Lo escribe '
-         'bot/juegos.py; lo lee 02_Competitivo/v2/estilos_juego.py')
+         'bot/juegos.py; lo lee comun/estilos_juego.py')
 LEEME_N = ('🎭 Lo que no se ve en la carta: el nivel de cada estilo que jugó (`niveles`, de los eventos de estilo: jugar 1, '
            'podio +1, hasta 3), los eventos de esta temporada que abren los lugares (`exp`) y lo acumulado de las que '
            'cerraron (`antes` y `exp_antes`: se acumula todo, Dlx 20/11/2026). Lo escribe bot/juegos.py')
@@ -281,7 +281,7 @@ def para_la_web():
 
 
 def correr(aplicar):
-    import estilos_juego as EJ
+    from comun import estilos_juego as EJ
     import rankings as RK
     from comun.claves import clave as _CL
     from comun.temporada import ACTUAL
@@ -329,7 +329,7 @@ def correr(aplicar):
 
 
 def _self_check():
-    import estilos_juego as EJ
+    from comun import estilos_juego as EJ
     mal = 0
 
     def ok(c, que):

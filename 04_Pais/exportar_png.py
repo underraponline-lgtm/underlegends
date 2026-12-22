@@ -44,6 +44,7 @@ LAS CUATRO TRAMPAS
 """
 import argparse
 import asyncio
+import math
 import os
 import sys
 
@@ -82,7 +83,12 @@ async def exportar(gente):
         return out
     from playwright.async_api import async_playwright
 
-    html, alto, ancho = G.montar(gente, cols=min(len(gente), 6))
+    # 🎭 las insignias de estilo de juego sobresalen 27 px por la derecha: con el hueco de siempre (26) se meterían en la
+    # foto de la carta de al lado
+    from comun import estilos_juego as EJ
+    from comun.claves import clave as _K
+    sep = 56 if any(EJ.de(_K(p['nombre'])) for p in gente) else 26
+    html, alto, ancho = G.montar(gente, cols=min(len(gente), 6), sep=sep)
     html = G.fuentes(html)    # vive en generar.py: la hoja de control también la usa
     tmp = os.path.join(SCR, '_export.html')
     with open(tmp, 'w', encoding='utf-8') as f:
@@ -156,6 +162,13 @@ async def exportar(gente):
                 x0 = min(x0, k['x']); y0 = min(y0, k['y'])
                 x1 = max(x1, k['x'] + k['width'])
                 y1 = max(y1, k['y'] + k['height'])
+            # 🎭 las insignias viven al lado de `.card`, adentro de `.fuera`. El borde se redondea para arriba: así todas
+            # las que las llevan miden lo mismo
+            fuera = await c.evaluate_handle("n => n.closest('.fuera')")
+            con = await fuera.query_selector_all('.est .eb')
+            for e in con:
+                k = await e.bounding_box()
+                x1 = max(x1, cb['x'] + math.ceil(k['x'] + k['width'] - cb['x']))
             sale = (cb['x'] - x0, x1 - (cb['x'] + cb['width']),
                     cb['y'] - y0, y1 - (cb['y'] + cb['height']))
 
@@ -164,7 +177,7 @@ async def exportar(gente):
             await pg.screenshot(path=os.path.join(G.SALIDA, nombre), omit_background=True, clip=caja)
             # 🧩 y la carta armable, corrida en su caja como en la foto (`comun/armable.py`)
             from comun import armable
-            await armable.guardar(c, os.path.join(G.SALIDA, nombre), caja)
+            await armable.guardar(fuera.as_element() if con else c, os.path.join(G.SALIDA, nombre), caja)
             hechos.append((p['nombre'], nombre, sale))
         await br.close()
     os.remove(tmp)

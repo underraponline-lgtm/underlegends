@@ -21,6 +21,7 @@ import sys as _sys
 if _osruta.path.dirname(RAIZ) not in _sys.path:
     _sys.path.insert(0, _osruta.path.dirname(RAIZ))
 import json
+import re as _re
 C = []
 
 # Se sumaron SS y SSS: antes el rango S abarcaba 35 puntos (65-100) y el B
@@ -168,6 +169,7 @@ from comun import servidor_elegido as _SE  # noqa: E402
 from comun import tag_elegido as _TE  # noqa: E402
 from comun import piezas as _PZ  # noqa: E402
 from comun.claves import clave as _K  # noqa: E402
+from comun import estilos_juego as _EJ  # noqa: E402
 
 
 def chip_servidor(nombre):
@@ -424,8 +426,13 @@ def card(c):
     # izquierda de las cifras (`.c-hash`, fuera de la caja), así la letra queda en el medio de «1», «14» o «145»
     ps = puesto(c)
     ps = '<i class="c-hash">#</i>' + ps[1:] if ps.startswith('#') else ps
+    # 🎭 los estilos de juego (Dlx, 22/12/2026), en el borde izquierdo. Van AL LADO de `.card` y no adentro: la carta
+    # recorta a sus hijos y las insignias sobresalen. El envoltorio existe sólo si hay estilos: sin ellos no cambia nada
+    est = _EJ.columna('temporada', _EJ.de(_K(c.get('raw') or '')), _K(c.get('raw') or ''),
+                      degrade=tuple(_re.findall(r'#[0-9A-Fa-f]{6}', g)))
+    abre, cierra = ('<div class="con-est" style="position:relative;width:300px;height:438px">\n', est + '</div>\n') if est else ('', '')
     return """  <div>
-  <div class="card%s %s %s" style="--grad:%s">
+  %s<div class="card%s %s %s" style="--grad:%s">
     <div class="c-bg"></div>
     <div class="c-tex"></div><div class="c-shine"></div><div class="c-vig"></div>
     <div class="c-photo">%s</div>
@@ -448,12 +455,12 @@ def card(c):
     <div class="c-stats"><div class="c-vdiv"></div>%s</div>
     <div class="c-frame"></div>
   </div>
-  <div class="tag">Rango %s · %s</div>
+  %s<div class="tag">Rango %s · %s</div>
   %s
   </div>
-""" % (' bright' if bright else '', tg[1], clase_nombre(c['raw']), g, foto, ps, rk, TEMPORADA, pieza_tag(tg), UL,
+""" % (abre, ' bright' if bright else '', tg[1], clase_nombre(c['raw']), g, foto, ps, rk, TEMPORADA, pieza_tag(tg), UL,
        '—' if c.get('sinjugar') else c['ovr'],
-       chip_bandera(c['cc']), chip_servidor(c['raw']), chip_crew(c.get('raw') or ''), c['raw'].upper(), filas, rg,
+       chip_bandera(c['cc']), chip_servidor(c['raw']), chip_crew(c.get('raw') or ''), c['raw'].upper(), filas, cierra, rg,
        _SE.de(c['raw']) or '—', piezas)
 
 

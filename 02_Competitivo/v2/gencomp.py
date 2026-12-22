@@ -28,6 +28,7 @@ ACC = {
  # bronce de E: no es el peor, es que no hay Score. Mismo gris que la Temporada «sin jugar» (`GRAD_SIN_JUGAR`)
  '—'  : ('#9C9C97', ['#EDEDEB','#9C9C97','#3E3E3B','#D6D6D3','#6E6E6A','#EDEDEB'], '#121211'),
 }
+PARADAS = ('0', '0.20', '0.42', '0.60', '0.80', '1')       # dónde cae cada una de las seis en el degradé
 # El escudo vive en comun/escudos.py, compartido con las otras dos cartas.
 # Antes esta carta hacia LOGO[sv] directo y sin fallback: URBF tiraba KeyError
 # y tumbaba las 138 por 2 personas. Ver el docstring de ese modulo.
@@ -43,7 +44,7 @@ DIMS = ['EFI','CON','DOM','RCH','DIV','WR']    # RCH = Racha (rework A5: era TCH
 
 # ══ LOS ÍCONOS ════════════════════════════════════════════════════════
 # La columna izquierda son los ESTILOS DE JUEGO desde el 16/11/2026 (antes, los eventos con medalla): ver
-# `columna_izquierda()`. Acá se cargan los íconos de las crews y de los estilos.
+# `columna_izquierda()`; sus íconos los carga `comun/estilos_juego.py`. Acá, los de las crews.
 import os, base64
 
 def _b64(ruta, mime):
@@ -58,20 +59,9 @@ for _n, _f, _m in [('interserver', 'ev_bl.png', 'image/png'),
     if os.path.exists(_ruta_ic):
         ICONOS[_n] = _b64(_ruta_ic, _m)
 
-# Los estilos ahora son PNG, no SVG: se extraen del rombo dorado de las
-# tarjetas originales con extraer_estilos.py, que los recorta y normaliza.
-ESTILOS = {}
-_e = os.path.join(_DIR, 'estilos')
-if os.path.isdir(_e):
-    for _f in sorted(os.listdir(_e)):
-        if _f.endswith('.png'):
-            ESTILOS[_f[:-4]] = _b64(os.path.join(_e, _f), 'image/png')
-        elif _f.endswith('.svg'):
-            ESTILOS[_f[:-4]] = _b64(os.path.join(_e, _f), 'image/svg+xml')
-
 # ══ LOS EVENTOS YA NO VAN EN ESTA CARTA (16/11/2026) ════════════════════
 # Acá se cargaba `datos/eventos.json` para la columna de rombos con medalla. Dlx los reemplazó por los estilos
-# de juego (ver `columna_izquierda()` y `estilos_juego.py`); el JSON queda en `datos/` con su historia.
+# de juego (ver `columna_izquierda()` y `comun/estilos_juego.py`); el JSON queda en `datos/` con su historia.
 
 # a que crew pertenece cada uno. Los que no estan, no llevan rombo de crew.
 # ⚠️ SALE DE datos/crews.json, NO DE UN DICT ACA. Habia uno escrito a mano con
@@ -98,7 +88,7 @@ _PUESTO_CREW = {}
 # 🎭 LOS ESTILOS DE JUEGO VAN EN LA COLUMNA IZQUIERDA, EN LUGAR DE LOS EVENTOS (Dlx, 16/11/2026: «la idea de los
 # playstyles es reemplazar los eventos del competitivo»). Catálogo, de quién es cada uno y el dibujo: `estilos_juego.py`.
 # Antes acá había un `ESTILO_DE = {}` que nunca se llenó y un círculo en la fila de abajo que nunca se dibujó.
-import estilos_juego as _EJ
+from comun import estilos_juego as _EJ
 
 
 # UMBRALES con SSS y SS. Antes el rango S abarcaba 35 puntos (65-100) y el
@@ -194,9 +184,11 @@ def columna_izquierda(c, i):
 
     Hasta el 16/11 acá iban los eventos (`datos/eventos.json`), ordenados por importancia y cortados por medalla. Dlx:
     «es complicado detectar cuáles son los mejores eventos de cada servidor» → la columna pasa a decir CÓMO rapeas, no
-    DÓNDE ganaste. Los eventos siguen en el perfil de la página. Todo lo de los estilos —catálogo, lugares, niveles y
-    la posición medida— vive en `estilos_juego.py`. Sin estilos no se dibuja nada: sin dato no hay pieza."""
-    return _EJ.columna(_EJ.de(_K(c.get('raw') or '')), str(i), ESTILOS)
+    DÓNDE ganaste. Los eventos siguen en el perfil de la página. Todo lo de los estilos —catálogo, lugares, niveles, la
+    posición medida y el dibujo de las cuatro cartas— vive en `comun/estilos_juego.py`. Esta pone el metal de su marco.
+    Sin estilos no se dibuja nada: sin dato no hay pieza."""
+    acc, met, _base = ACC['—' if c.get('sinjugar') else rango_metal(c['score'])]
+    return _EJ.columna('competitivo', _EJ.de(_K(c.get('raw') or '')), str(i), acento=acc, metal=tuple(zip(PARADAS, met)))
 
 
 def clase_nombre(n):
@@ -372,7 +364,7 @@ def card(c,i):
     from comun import sin_foto as _SF
     foto = ('<img src="%s" onerror="%s">' % (av, _SF.onerror('sil', c['raw']))) if _hay_foto(av) else _SF.img('sil', c['raw'])
     stops = ''.join('<stop offset="%s" stop-color="%s"/>' % (o,c_)
-                    for o,c_ in zip(['0','0.20','0.42','0.60','0.80','1'], met))
+                    for o,c_ in zip(PARADAS, met))
     vals = ['—'] * 6 if c.get('sinjugar') else [c['E'],c['C'],c['Dm'],c['T'],c['V'],_wr(c)]
     lbls = ''.join('<span>%s</span>' % d for d in DIMS)
     # un 100 en una dimension = lidera esa dimension en todo el pool -> .top

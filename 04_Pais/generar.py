@@ -379,13 +379,15 @@ def fila(p):
 
 
 # ══ DIBUJAR ══
-def montar(gente, cols=0):
+def montar(gente, cols=0, sep=26):
     """Pone la gente en maqueta y devuelve (html, alto, ancho).
 
     ⚠️ `.rack` es un flex de UNA fila, que es lo que las hojas comparativas
     necesitan. Con 138 cartas eso da 45.000 px de ancho, o sea 135.000 al
     escalar por 3, y Chromium no captura eso: hay que envolver. Por eso el
     ancho de la grilla se escribe acá y no se toca el CSS de la maqueta.
+
+    `sep`: el hueco entre una carta y la de su derecha. El exportador lo agranda cuando alguien lleva insignias de estilo, que sobresalen.
     """
     MQ.GENTE = [fila(p) for p in gente]
     MQ.NAC = {p['nombre'].upper(): p['stats'] for p in gente}
@@ -407,12 +409,12 @@ def montar(gente, cols=0):
     cuerpo = ''.join(MQ.carta_preset(i, LW) for i in range(len(MQ.GENTE)))
     cols = cols or len(gente)
     filas = -(-len(gente) // cols)
-    extra = ('.rack{display:flex;flex-wrap:wrap;gap:26px;width:%dpx}'
-             % (cols * (MQ.W + 26)))
+    extra = ('.rack{display:flex;flex-wrap:wrap;gap:26px %dpx;width:%dpx}'
+             % (sep, cols * (MQ.W + sep)))
     html = ('<!DOCTYPE html><meta charset="utf-8"><style>'
             + MQ.CSSF(h, sil, 'combo-r2') + extra
             + '</style><div class="rack">' + cuerpo + '</div>')
-    return html, filas * (h + 26) + 60, cols * (MQ.W + 26) + 40
+    return html, filas * (h + 26) + 60, cols * (MQ.W + sep) + 40
 
 
 # ══ CUANTAS SALIERON DE VERDAD ══

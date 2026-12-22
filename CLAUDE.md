@@ -272,35 +272,43 @@ de las 138, así que le toca carta negra, y su letra dice **A** porque su Score 
 56.5. **No es un bug**, es la consecuencia asumida de que el color diga *qué
 hiciste esta temporada* y la letra *quién sos*.
 
-### 🎭 La columna izquierda de la Competitiva son los ESTILOS DE JUEGO (16/11/2026)
+### 🎭 Los ESTILOS DE JUEGO: en la Competitiva desde el 16/11/2026, en las cuatro desde el 22/12
 
 Dlx: *«es complicado detectar cuáles son los mejores eventos de cada servidor»*
 y *«la idea de los playstyles es reemplazar los eventos del competitivo»*. Los
 rombos de eventos con medalla **se fueron de esta carta**; en su lugar van
-**hasta tres estilos**. Todo vive en **`02_Competitivo/v2/estilos_juego.py`**,
+**hasta tres estilos**. Todo vive en **`comun/estilos_juego.py`**,
 con su self-check.
+
+🃏 **DESDE EL 22/12/2026 VAN EN LAS CUATRO** (Dlx, a la maqueta: la opción A). El
+ícono y la forma son los mismos; **cada carta pone su acabado**: Temporada, su
+degradé con rayas y borde plateado · Competitiva, el metal del marco · Servidor,
+un pedazo del fondo real de ese servidor (`TS.fondo_insignia()`, sacado al
+dibujar) · País, la bandera, en el borde **derecho** porque a la izquierda está
+la columna. ⚠️ **Sobresalen**: van al lado del elemento recortado, y la foto de
+quien tiene estilos es más ancha (`SALE`). La de quien no tiene no cambia ni un
+píxel: *sin dato no hay pieza*.
 
 | | |
 |---|---|
 | **18 estilos, 3 familias** | ATAQUE = **rombo** · FOCO (el medio campo) = **círculo** · CABEZA = **escudo**. Técnicas y Estructuras van separadas; Cazaflá se queda |
-| **3 lugares** | 🔓 **desde el 28/11/2026 se abren con eventos y los tres se eligen** (Dlx: *«que se desbloquee por cantidad de eventos, o sea experiencia… la primera… con la tarjeta competitiva a los 10 eventos, la segunda a 20… y la tercera a 40»*): `LUGAR_EVENTOS = (10, 20, 40)` en **`bot/juegos.py`** —el único lugar; el 1.º atado a `comun/requisitos.py`—, eventos del Competitivo (`evc`) de **toda la carrera** (`exp_antes`), un cambio por temporada en cada lugar (`juegoElige()` con `lugar`, tabla `juego_lugar`). Medido: hoy 119 / 58 / 20 de 933 llegan a 10 / 20 / 40. ⚠️ Las reglas no van en `estilos_juego.py`: está en la huella de la Competitiva. Hasta ese día el 2.º y el 3.º se ganaban solos en los eventos de estilo. 🎟️ **Quien ya había elegido antes conserva su 1.º** (Dlx, 28/11): la lista la arma la primera vuelta con la regla, de lo que había en `datos/estilos.json`, y queda en `herencia` de `datos/estilos_niveles.json` (sin nombres en el código). **Competencias no da estilos** |
-| **niveles 0 a 3** | 0 punteado · 1 oscuro · 2 media luz + un aro · 3 lleno + aro blanco y aro del rango. Vuelven a 0 cada temporada. ⏳ **Dlx, 20/11/2026: desde la T2 se quedan, estilos y niveles** (*«que la gente acumule los estilos y que los mejoren es la meta»*): ✅ en `bot/juegos.py` (`cerrar_temporada()` y `calcular(base=…)`): la primera vuelta de cada temporada guarda lo de la anterior en `antes` de `datos/estilos_niveles.json` |
-| **el color** | siempre `--acc`, el del rango: la familia es la **forma**, nunca el color (el rojo ya es el rango A) |
-| **de dónde sale** | `datos/estilos.json`, `{clave: [[estilo, nivel], …]}` en orden de lugar. Entra al sello de la Competitiva sólo para quien tiene |
+| **3 lugares** | 🔓 **desde el 28/11/2026 se abren con eventos y los tres se eligen** (Dlx: *«que se desbloquee por cantidad de eventos, o sea experiencia… la primera… con la tarjeta competitiva a los 10 eventos, la segunda a 20… y la tercera a 40»*): `LUGAR_EVENTOS = (10, 20, 40)` en **`bot/juegos.py`** —el único lugar; el 1.º atado a `comun/requisitos.py`—, eventos del Competitivo (`evc`) de **toda la carrera** (`exp_antes`), un cambio por temporada en cada lugar (`juegoElige()` con `lugar`, tabla `juego_lugar`). Medido: hoy 119 / 58 / 20 de 933 llegan a 10 / 20 / 40. ⚠️ Las reglas no van en `estilos_juego.py`: está en la huella de las cuatro cartas. Hasta ese día el 2.º y el 3.º se ganaban solos en los eventos de estilo. 🎟️ **Quien ya había elegido antes conserva su 1.º** (Dlx, 28/11): la lista la arma la primera vuelta con la regla, de lo que había en `datos/estilos.json`, y queda en `herencia` de `datos/estilos_niveles.json` (sin nombres en el código). **Competencias no da estilos** |
+| **niveles 0 a 3** | 0 borde punteado · 1 borde entero · 2 un aro por dentro · 3 encendida con aro blanco; los aros van hacia **adentro** (22/12: así son 1,16 veces más grandes). Vuelven a 0 cada temporada. ⏳ **Dlx, 20/11/2026: desde la T2 se quedan, estilos y niveles** (*«que la gente acumule los estilos y que los mejoren es la meta»*): ✅ en `bot/juegos.py` (`cerrar_temporada()` y `calcular(base=…)`): la primera vuelta de cada temporada guarda lo de la anterior en `antes` de `datos/estilos_niveles.json` |
+| **el color** | el de cada carta (en la Competitiva y la de País, el del rango; en la Servidor, el del servidor; en la Temporada, su degradé): la familia es la **forma**, nunca el color (el rojo ya es el rango A) |
+| **de dónde sale** | `datos/estilos.json`, `{clave: [[estilo, nivel], …]}` en orden de lugar. Entra al sello de las cuatro cartas sólo para quien tiene |
 | **cómo se elige** | Inventario → «Estilo de juego» (`web/src/juego.jsx`) → el objeto (`juegoElige()`, tabla `juego_elige`: la primera vez libre, un cambio por temporada, los viejos desbloqueados) → el ciclo, paso 2f3 (`bot/juegos.py`) → `datos/estilos.json`. ⚠️ Internamente se llama **«juego»**: «estilo» ya era la camiseta/cadena de la Servidor |
 | **los niveles y el 2.º y 3.º lugar** | Dlx marca eventos en el Dashboard («Eventos de estilo», ajuste `eventos_estilo`: por número o por `a:<id del anuncio>`, antes de jugarse) → `bot/eventos_estilo.py` (adentro de `subir_web.py`: `je` en el calendario y `datos/eventos_estilo.json` resuelto a número) → `bot/juegos.py` con los resultados: jugar = nivel 1, el **podio** (`PODIO`: 1.º, 2.º, 3.º o semifinal; desde el 28/11, antes el cuarto de arriba) +1 hasta 3, y **jugar `JUGAR_PARA_2` (3) de un estilo da el 2** sin podio (Dlx, 28/11: *«jugar varias veces suma»*; de toda la carrera). El nivel es **del estilo**, lo hayas puesto en un lugar o no (ya no hay `desde`). ⚠️ Un `ll` de más de 6 cifras es el registro de una llave de un servidor que no suma (`datos/llaves_sin_sumar.json`), no un evento: va por su anuncio |
 | **las dos copias** | la lista de 18 vive en `CATALOGO` y está copiada en `JUEGOS` (bot/avisos.js) y en `web/src/estilos_juego.json` (`estilos_juego.py --web`): el self-check revienta si se separan |
 
 ⚠️ **POSICIÓN MEDIDA, NO A OJO** (Dlx: *«bien posicionado, acuérdate»*): banda
 libre entre la pastilla del rango (y=143,2) y la fila de stats (y=299,2), 6 px
-de aire → 144 px; tres lugares fijos con el tamaño sacado del **peor caso**
-(tres en nivel 3: 3 px entre uno y otro); cada forma centrada **por su tinta**
-sobre la línea del marco (x=10,5); los aros son **corrimiento parejo** del
-contorno, no la forma escalada.
+de aire → 144 px; tres lugares fijos de 46 px con 3 entre uno y otro; cada forma
+centrada **por su tinta** sobre la línea del marco (x=10,5). Dónde va en las
+otras tres está en `CARTAS`.
 
-⚠️ **NO VA EN `comun/` A PROPÓSITO**, ni sus dos íconos nuevos (Showman y Frío,
-SVG en el módulo) en `v2/estilos/`: las dos carpetas entran en la huella de
-las **cuatro** cartas y las habrían redibujado sin cambiarles un píxel.
+⚠️ **ESTÁ EN LA HUELLA DE LAS CUATRO CARTAS**: tocar ese archivo le mueve el sello
+a todo el pool. Antes de pushearlo, medir viejo contra nuevo y resellar a quien
+no cambia: `herramientas/resellar_estilos.py`.
 
 ⚠️ **NUNCA TOCA EL SCORE**: es la regla de abajo, *el número de cada carta mide
 lo que esa carta mide*.
@@ -1673,7 +1681,7 @@ columna griega. Filosófico reemplazó a *actitud*.
 
 ⚠️ El cargador de `gencomp.py` acepta PNG y SVG. Si vuelve a leer solo `.svg`,
 los estilos desaparecen **en silencio**. Desde el 16/11/2026 el self-check de
-`02_Competitivo/v2/estilos_juego.py` revisa que cada estilo del catálogo tenga
+`comun/estilos_juego.py` revisa que cada estilo del catálogo tenga
 su ícono; **Showman** (una galera) y **Frío** (un copo) están dibujados como
 SVG adentro de ese módulo, no en esta carpeta.
 

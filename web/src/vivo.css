@@ -4550,6 +4550,9 @@ li.nt-f{cursor:default}
    (el `font-size` lo pone el componente con el ancho medido) */
 .mk{position:relative;display:block;width:fit-content;max-width:100%;line-height:0}
 .mk-img{display:block}
+/* 🎭 la caja de la carta sola, sin las insignias que le salen por un costado (`ANCHA` en marcos.jsx) */
+.mk-cu{position:absolute;top:0;bottom:0;pointer-events:none}
+.mk .mk-cu > .mk-cad{z-index:0}
 /* 📐 el marco sale de la carta: en una fila apretada (la Servidor de Tarjetas, 10 px entre cartas) la cadena de una
    pisaba la de al lado. Un margen del ancho del marco, salvo en la mini, donde es una línea */
 .mk:not(.mini){margin-inline:.6em}
@@ -4591,6 +4594,8 @@ li.nt-f{cursor:default}
 .mk .mk-est{width:21em;left:50%;transform:translateX(-50%);top:calc(100% + 1em)}
 /* Servidor: el brazalete de capitán */
 .mk .mk-bra{width:7em;left:-2.6em;top:50%;transform:rotate(-6deg);z-index:3}
+/* con estilos de juego, el brazalete baja: a media altura tapaba la tercera insignia */
+.mk .mk-cu > .mk-bra{top:81%}
 /* 🏟️ Liga (27/10/2026): la PNG trae su margen —el papel empieza 2.4 em a la derecha y 2.8 em abajo y mide 15.5 × 21.7
    em—, así que las piezas se ubican contra el papel y no contra la imagen. Las chinches, en las dos puntas de arriba (la
    de la derecha antes de la pestaña de la franja); la pegatina, centrada en la esquina de abajo a la izquierda, lejos
@@ -7984,7 +7989,7 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 /* 👑 Y CON CORONA, MÁS (06/12/2026, Dlx con una captura: «arregla esta posición de la tarjeta»): la corona sale 69 px por
    arriba de la carta y sus destellos hasta 86, y con los 34 de arriba se montaba sobre COMPETITIVO. Medido en la compu:
    con 84 el destello más alto queda debajo de la raya de las pestañas */
-.mn:has(> .mn-uno .mk:not(.chica) > .mk-cor){margin-top:84px}
+.mn:has(> .mn-uno .mk:not(.chica) > .mk-cor,> .mn-uno .mk:not(.chica) > .mk-cu > .mk-cor){margin-top:84px}
 /* 🎁 LA PRUEBA DEL PREMIUM, FLOTANDO (premium_flot.jsx, 01/12/2026, Dlx: «un pop-up flotante que esté ahí como volando»). Un
    aviso, no una ventana: abajo a la izquierda en la compu (a la derecha están la flecha de subir y el aviso de versión) y en el
    celular arriba de la barra, a lo ancho (la flecha de subir se corre arriba de ella: `data-pie-fijo`). El escenario negro con la sombra corrida verde de las
