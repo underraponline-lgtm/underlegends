@@ -101,6 +101,8 @@ jobs:
           node ulaya_prueba.mjs
           # 📚 y la Guía que lee su IA en el Worker (bot/ulaya_guia.js), igual a la de la página
           node ulaya_guia.mjs --auto
+          # 🔁 los beats se reparten como un mazo: nadie oye el mismo dos veces hasta pasar por todos (22/12/2026)
+          node ../herramientas/probar_beats_turno.mjs
 
       # 🔔 EL WORKER, SIN CLOUDFLARE. `avisos_prueba.mjs` cifra contra el
       # ejemplo del RFC 8291 y lee los anuncios igual que Python —con
@@ -166,9 +168,6 @@ jobs:
           # ffmpeg) la entrega por round. Sólo si ya está: entra con el grabador, que se sube de madrugada
           if [ -f grabador/ligas_prueba.js ]; then node grabador/ligas_prueba.js; fi
           if [ -f grabador/voces_prueba.js ]; then node grabador/voces_prueba.js; fi
-          # 🎙️ PRUEBA TU MIC (22/12/2026): cuándo abre y cierra, la fila, y que la grabación siempre mande (sin red, con reloj de
-          # mentira). Sólo si ya está: va con el grabador
-          if [ -f grabador/prueba_mic_prueba.js ]; then node grabador/prueba_mic_prueba.js; fi
           # 👋 la bienvenida de DRA (28/11/2026): el texto de Dlx palabra por palabra, a quién suena, los botones, las sueltas, la
           # de varios y la oleada (la regla del anti-raid), y la memoria de discord.js (paquetes tirados y caché con tope)
           # (usa el discord.js de verdad, sin conectarse: 47 paquetes, sin nada que compilar)
@@ -305,10 +304,8 @@ jobs:
           fi
           if command -v ffmpeg >/dev/null; then
             node grabador/directo_prueba.js
-            # 🎧 el beat que se cuela por el micrófono (22/12/2026), con micrófonos simulados
-            if [ -f grabador/beat_colado_prueba.js ]; then node grabador/beat_colado_prueba.js; fi
           else
-            echo "::warning::sin ffmpeg (apt no llegó en 4 min): grabador/directo_prueba.js y beat_colado_prueba.js no se probaron"
+            echo "::warning::sin ffmpeg (apt no llegó en 4 min): grabador/directo_prueba.js no se probó"
           fi
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que

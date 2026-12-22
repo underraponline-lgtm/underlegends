@@ -24,6 +24,7 @@ Lo que hace con cada uno de `ELEGIDOS`:
 Los estilos son los de las historias (`beatDe()` de web/src/arriba.jsx): boom bap para lo que se festeja, drill para lo
 que es pelea, trap para el chat que explota, el rango y tu servidor.
 """
+import concurrent.futures as futuros
 import io
 import json
 import os
@@ -51,7 +52,6 @@ ELEGIDOS = [
     # 🏆 boom bap: lo que se festeja (campeón, títulos, premios, debut, felicitaciones)
     ('ldB0NsRR7FI', 'boombap', 'Mamma Mia', 'Azerbeats', False),
     ('Xj2mSVi8nuU', 'boombap', 'Ghetto Boyz', 'Denek Beats', True),
-    ('yjfmSl-zrBQ', 'boombap', 'Cell Phones', 'LethalNeedleBeats', True),
     ('n8pcg_I3_6Y', 'boombap', 'Love and Shit', 'Viruz Beatmaker', True),
     ('AWVhgT_6U5k', 'boombap', '1938', 'Lauto Beats', True),
     ('u2jc4sovPMQ', 'boombap', 'Achimega', 'DJ Bootrax', False),
@@ -64,7 +64,6 @@ ELEGIDOS = [
     ('eoSW8pn3_54', 'drill', 'Hollow', 'Deejay Santy', False),
     ('Tgg0ukxgsUA', 'drill', 'Chernobyl', 'Denek Beats', True),
     ('7bkwA2n_8VA', 'drill', 'Devil Drill', "Alejandre's Beats", True),
-    ('Q-bNIYK7k2w', 'drill', 'No Importa', 'Dominio Music', False),
     ('vlhkUfakt6Y', 'drill', 'Barras', 'ChessBeats', False),
     # 🔥 trap: el chat que explota, el raid, el rango, tu servidor y tu crew
     ('6H87vrztX8Y', 'trap', 'Surf', 'Aelat Beats', True),
@@ -100,7 +99,6 @@ ELEGIDOS = [
     ('MENO49B4jlI', 'trap', 'Rum Rum', 'GianBeatz', False),
     ('K0cOftejzM4', 'trap', 'Barnard', 'Lauto Beats', False),
     ('fckn0R1VLfw', 'trap', 'Wars', 'Versey', False),
-    ('Jga-sqAHi6o', 'trap', 'Tundra', 'Viruz Beatmaker', False),
     ('vSlqiuumESw', 'trap', 'Beat Trap #1', 'ZkN', True),
     ('0hMAlzK_FD0', 'trap', 'Snake Fury', "Alejandre's Beats", True),
     # ⚔️ drill
@@ -111,7 +109,87 @@ ELEGIDOS = [
     ('4BOEFuFzRdk', 'drill', 'Gloria Eterna', 'Jd Beats', True),
     ('zgJeeSZH9WA', 'drill', 'White City', 'Jd Beats', True),
     ('dLMX9gEwB_E', 'drill', 'Beauty Death', 'Dominio Music', False),
-    ('nGc8tJXATcg', 'drill', 'Sauce Black', 'Viruz Beatmaker', False),
+    # ── tanda 3 (22/12/2026): Dlx, «hay poca variedad de beats que tenemos en la librería… se repiten casi siempre los mismos».
+    # De los últimos 150 videos de cada canal con permiso, los que dicen su estilo en el título. Afuera: los que cuentan que
+    # llevan un sample o música de otro (dos de GianBeatz sobre «Ours Samplus», varios de ShadowBeats y Jd Beats), los que
+    # prohíben las competencias o sólo dejan las de la calle (Cervecero, y «No Importa», «Tundra» y «Sauce Black», que ya
+    # estaban), los que piden licencia o son sólo para ensayar (Skills, Feel Good, Flamenco, Dropping, Traport, Arabic), los
+    # remixes y los de una canción o serie conocida
+    ('BRjyeeW6MPQ', 'boombap', 'Aleluya', '7mobeats', True),
+    ('Q0OoTIiTV08', 'boombap', 'Aventurero', '7mobeats', True),
+    ('rnJMShUuM6Q', 'boombap', 'Uppercut', '7mobeats', True),
+    ('VsP6C6UPaSk', 'boombap', 'Antaño', '7mobeats', True),
+    ('1yJhEY6kI9A', 'boombap', 'Sneaky', "Alejandre's Beats", True),
+    ('K6HatnEGBIg', 'boombap', 'Si Tengo Tu Magia', "Alejandre's Beats", True),
+    ('0jnacdSsl_A', 'boombap', 'City', 'Deejay Santy', True),
+    ('Anj7zDNnKcU', 'boombap', 'Símil', 'Deejay Santy', True),
+    ('k5mwSdcRI5g', 'boombap', 'Coffee', 'Deejay Santy', True),
+    ('SNGMRjoP1ao', 'boombap', 'Rest', 'Denek Beats', True),
+    ('4lm-vv3vqO4', 'boombap', 'Clarinet', 'Denek Beats', True),
+    ('VUPDNy3iCe8', 'boombap', 'Rappaz', 'Denek Beats', True),
+    ('76pmNyZd-JQ', 'boombap', 'Venezia', 'Denek Beats', True),
+    ('xlW6AGLfPKw', 'boombap', 'Tyrone', 'Denek Beats', True),
+    ('_FbciQPVaVA', 'boombap', 'Attack', 'Denzel Beats', True),
+    ('OiE5yRSxpsA', 'boombap', 'Assyrian', 'Denzel Beats', True),
+    ('ieGjvN1t6U0', 'boombap', 'Impares', 'Denzel Beats', True),
+    ('J7RFZR6iAps', 'boombap', 'Buenas Tardes', 'Dominio Music', True),
+    ('NR1-76Yr2ng', 'boombap', 'Pesado', 'Dominio Music', True),
+    ('2tmAf7uVXbI', 'boombap', 'Musical Box', 'Dominio Music', True),
+    ('l_BLZrRqh0A', 'boombap', 'Pájaro Sin Alas', 'Dominio Music', True),
+    ('2-BHgG1ZH4A', 'boombap', 'Sea', 'Eznar Beats', True),
+    ('9ZPQiNtms-8', 'boombap', 'Magic Boy', 'Eznar Beats', True),
+    ('o40qKOagfZo', 'boombap', 'War', 'Eznar Beats', True),
+    ('_Jzhq7mjSHk', 'boombap', 'Niebla', 'Lauto Beats', True),
+    ('nWvbKWGAny4', 'boombap', 'Chill Fight', 'Lauto Beats', True),
+    ('kLdTxguvB_s', 'boombap', 'Tardaste', 'MaxiBeats', True),
+    ('j4ON1b3qvKg', 'boombap', 'Dominus', 'MaxiBeats', True),
+    ('3qPcmOMN_pU', 'boombap', 'Bobi', 'MaxiBeats', True),
+    ('uR1tCsznxs0', 'boombap', 'Sumatra', 'MaxiBeats', True),
+    ('587DWpaZ_BY', 'boombap', 'Again', 'P4nteraa', True),
+    ('1X3efVBCED0', 'boombap', 'Puertas de Desamor', 'ProxerBeats', False),
+    ('JDBW4Ie6Bkg', 'boombap', 'Selva', 'ShadowBeats', True),
+    ('hSyj3HzPXz0', 'boombap', 'Capoeira', 'Versey', False),
+    ('ajXbKkMkJHo', 'boombap', 'Chinese', 'Versey', False),
+    ('l1-zkbW4XK4', 'boombap', 'Krater', 'Viruz Beatmaker', True),
+    ('wqpU5jZlWvg', 'boombap', 'Inferno', 'Viruz Beatmaker', True),
+    ('Z1Q06QdWKRc', 'trap', 'Summer Time', "Alejandre's Beats", True),
+    ('xUa57veaFHE', 'trap', 'Magic Night', "Alejandre's Beats", True),
+    ('3IFV7AvHcyk', 'trap', 'El Bajista', 'Deejay Santy', True),
+    ('kQoeaJwowm4', 'trap', 'Massacre', 'Denek Beats', True),
+    ('GlE2HDwUDBc', 'trap', 'Strain', 'Denek Beats', True),
+    ('XoBmYrbTM_k', 'trap', 'Hung Up', 'Denzel Beats', True),
+    ('PMJLK6wPAzs', 'trap', 'Siniestro', 'Denzel Beats', True),
+    ('Szz2WFDjm8A', 'trap', 'Black Eagle', 'Dominio Music', True),
+    ('8qXTHQkyCic', 'trap', 'Esto Es Guerra', 'Dominio Music', True),
+    ('qNsUHc4rwTc', 'trap', 'Nebula', 'Eznar Beats', True),
+    ('iH-VFZlc6CE', 'trap', 'Oldies', 'Eznar Beats', True),
+    ('ly-j-ZJlYYQ', 'trap', 'Ritual', 'Eznar Beats', True),
+    ('uIFDlp_gtsw', 'trap', 'Spaces', 'Eznar Beats', True),
+    ('aZZ0hIuGYuY', 'trap', 'Bandos', 'Eznar Beats', True),
+    ('4tj5QUjnppY', 'trap', 'Ring', 'Jd Beats', True),
+    ('3JNFBPMa1JI', 'trap', 'Orquestal', 'Jd Beats', True),
+    ('froNru9Lp3E', 'trap', 'Box', 'Jd Beats', True),
+    ('762DAJ3PTgY', 'trap', 'Gravity', 'Jd Beats', True),
+    ('j7sC10_YeYE', 'trap', 'Cueca Trap', 'Mancillador', True),
+    ('pxnlR9ryTIw', 'trap', 'Trance', 'ProxerBeats', False),
+    ('IUtF60w4Qhg', 'trap', 'Bacán', 'ShadowBeats', True),
+    ('uB3lqnqo7BA', 'trap', 'Ilution', 'Viruz Beatmaker', True),
+    ('Cjq4Hps8PYk', 'drill', 'Ángeles', '7mobeats', True),
+    ('L9JBx-btIEk', 'drill', 'Yakuza', '7mobeats', True),
+    ('4Se1oT4Y6w4', 'drill', 'Criminal Orchesta', 'Dominio Music', True),
+    ('VbzhzdWQuOE', 'drill', 'Juggernaut', 'Jd Beats', True),
+    ('JQyz-b19Low', 'drill', 'Invictus', 'Jd Beats', True),
+    ('sN8tg5nsEDA', 'drill', 'Dojo', 'Jd Beats', True),
+    ('SuPnY4oCeDk', 'drill', 'Valhalla', 'Jd Beats', True),
+    ('DIEcWSGUzU0', 'drill', 'Acorazado', 'Jd Beats', True),
+    ('7HioWCnDqVA', 'drill', 'The Bloop', 'Jd Beats', True),
+    ('Ytv1AiTkE5g', 'drill', 'Knight', 'Jd Beats', True),
+    ('V_z7QoV0rlc', 'drill', 'Fusca', 'ShadowBeats', True),
+    ('pYVIwmZl5lQ', 'drill', 'Wena', 'ShadowBeats', True),
+    ('KznGraClpxI', 'drill', 'Keta', 'ShadowBeats', True),
+    ('rOu_JIz7tZU', 'drill', 'Honor', 'ShadowBeats', True),
+    ('goa3ITlmMiM', 'drill', 'Yeca', 'ShadowBeats', True),
+    ('SVrf7fFVnqw', 'drill', 'Death Boy', 'Versey', False),
 ]
 
 
@@ -137,9 +215,10 @@ def _ficha(beatmaker):
 
 def con_permiso(beatmaker, libre=True):
     """El nombre como figura en datos/beatmakers.json, o None si no está. ⚠️ De los que tienen `solo_uso_libre` (MaxiBeats:
-    Dlx, 21/11/2026, «sólo los que dicen uso libre»), sólo con un beat de uso libre."""
+    Dlx, 21/11/2026, «sólo los que dicen uso libre»), sólo con un beat de uso libre. 🚫 Y de los que tienen `no_usar`
+    (LethalNeedle: Dlx, 22/12/2026), ninguno, tampoco los que dicen «Free»."""
     b = _ficha(beatmaker)
-    if not b or (b.get('solo_uso_libre') and not libre):
+    if not b or b.get('no_usar') or (b.get('solo_uso_libre') and not libre):
         return None
     return b['nombre']
 
@@ -216,15 +295,20 @@ def correr(hacer=False):
     os.makedirs(CARPETA, exist_ok=True)
     tmp = tempfile.mkdtemp(prefix='beats_')
     try:
-        for vid, estilo, titulo, bm, libre in faltan:
+        def uno(x):
+            vid, estilo, titulo, bm, _libre = x
             try:
                 origen = bajar(vid, tmp)
                 desde = donde_arranca(origen, LARGO)
                 salida = os.path.join(CARPETA, archivo_de(bm, titulo, clave))
-                recortar(origen, salida, desde)
-                print('   ✅ %-34s %-8s desde %5.1f s · %4.0f KB' % (os.path.basename(salida), estilo, desde, os.path.getsize(salida) / 1e3))
+                recortar(origen, salida + '.tmp.m4a', desde)
+                os.replace(salida + '.tmp.m4a', salida)      # cortado a la mitad no queda un recorte roto con nombre bueno
+                return '   ✅ %-34s %-8s desde %5.1f s · %4.0f KB' % (os.path.basename(salida), estilo, desde, os.path.getsize(salida) / 1e3)
             except Exception as e:                       # noqa: BLE001
-                print('   ⚠️ %s (%s): %s' % (titulo, vid, str(e)[:120]))
+                return '   ⚠️ %s (%s): %s' % (titulo, vid, str(e)[:120])
+        with futuros.ThreadPoolExecutor(4) as ex:            # de a cuatro: casi todo es esperar a YouTube
+            for linea in ex.map(uno, faltan):
+                print(linea, flush=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     hechos = [e for e in ELEGIDOS if os.path.exists(os.path.join(CARPETA, archivo_de(e[3], e[2], clave)))]
@@ -247,6 +331,8 @@ def _self_check():
        'todos con permiso: el beatmaker en datos/beatmakers.json (y de uso libre si lo pide) o un beat de uso libre de otro')
     ok(con_permiso('MaxiBeats', False) is None and con_permiso('MaxiBeats', True) == 'MaxiBeats',
        'de MaxiBeats, sólo los beats de uso libre (Dlx, 21/11/2026)')
+    ok(con_permiso('LethalNeedleBeats', True) is None and not any('lethal' in clave(e[3]) for e in ELEGIDOS),
+       'de LethalNeedle, ninguno: lo suyo gratis no dice para qué se puede usar (Dlx, 22/12/2026)')
     ok(clave("Alejandre's Beats (ex)") == 'alejandresbeats' and con_permiso('AZERBEATS') == 'Azerbeats' and con_permiso('nadie raro') is None,
        'el permiso compara nombres como la prueba de micro: sin tildes, mayúsculas ni signos')
     ok(len({e[0] for e in ELEGIDOS}) == len(ELEGIDOS), 'ningún beat dos veces')

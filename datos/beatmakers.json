@@ -6,7 +6,9 @@
   "Lo usa la prueba de micro (grabador/microfono.js) para el beat que pone ULAYA, y cada beat se acredita a su",
   "beatmaker en el mensaje. Si alguien pide salir, se saca de acá, de grabador/voz/beats/ y de las historias (ELEGIDOS de herramientas/beats_historias.py).",
   "`canal`: su canal de YouTube, buscado y mirado el 21/11/2026 (herramientas/beats_historias.py usa estos). `canal_nota`:",
-  "lo que hay que saber, o por qué todavía no tiene canal confirmado (Dlx pasa el link). `solo_uso_libre`: de ése, sólo los beats que dicen «uso libre»."
+  "lo que hay que saber, o por qué todavía no tiene canal confirmado (Dlx pasa el link). `solo_uso_libre`: de ése, sólo los beats que dicen «uso libre».",
+  "`no_usar`: ninguno de los suyos, tampoco los que dicen «Free». `sin_monetizar`: sus videos dicen que el uso gratis es sin ganar plata (mirado el",
+  "22/12/2026): hoy vale, ni la página ni nuestro Instagram cobran; antes de poner uno en un video que gane plata, preguntarle."
  ],
  "tambien_vale": "todo beat con «Free» o «Uso libre» en el título o la descripción, y los beats del canal de YouTube de Under Legends",
  "beatmakers": [
@@ -18,7 +20,8 @@
   {
    "nombre": "Aelat Beats",
    "nota": "",
-   "canal": "https://www.youtube.com/@aelat3231"
+   "canal": "https://www.youtube.com/@aelat3231",
+   "sin_monetizar": true
   },
   {
    "nombre": "AKA Lirika",
@@ -29,7 +32,8 @@
   {
    "nombre": "Alejandre's Beats",
    "nota": "",
-   "canal": "https://www.youtube.com/@alejandresbeats3774"
+   "canal": "https://www.youtube.com/@alejandresbeats3774",
+   "sin_monetizar": true
   },
   {
    "nombre": "Azerbeats",
@@ -65,7 +69,8 @@
   {
    "nombre": "Denek Beats",
    "nota": "",
-   "canal": "https://www.youtube.com/@DENEKBEATS"
+   "canal": "https://www.youtube.com/@DENEKBEATS",
+   "sin_monetizar": true
   },
   {
    "nombre": "Denzel Beats",
@@ -85,7 +90,8 @@
   {
    "nombre": "Dominio Music",
    "nota": "",
-   "canal": "https://www.youtube.com/@DOMINIOBEATS"
+   "canal": "https://www.youtube.com/@DOMINIOBEATS",
+   "sin_monetizar": true
   },
   {
    "nombre": "Duva Beats",
@@ -106,12 +112,14 @@
   {
    "nombre": "Eznar Beats",
    "nota": "",
-   "canal": "https://www.youtube.com/@EznarBeats"
+   "canal": "https://www.youtube.com/@EznarBeats",
+   "sin_monetizar": true
   },
   {
    "nombre": "GianBeatz",
    "nota": "",
-   "canal": "https://www.youtube.com/@ganfrancocz15"
+   "canal": "https://www.youtube.com/@ganfrancocz15",
+   "sin_monetizar": true
   },
   {
    "nombre": "HB Beats",
@@ -157,7 +165,8 @@
   {
    "nombre": "Lauto Beats",
    "nota": "",
-   "canal": "https://www.youtube.com/@lau-tobeats6371"
+   "canal": "https://www.youtube.com/@lau-tobeats6371",
+   "sin_monetizar": true
   },
   {
    "nombre": "LeanBeat",
@@ -167,7 +176,8 @@
   {
    "nombre": "LethalNeedleBeats",
    "nota": "",
-   "canal_nota": "«LethalNeedle» (@lethalneedle, 291 mil, en inglés): ¿es ése? (sus beats dicen FREE: valen igual)"
+   "canal_nota": "«LethalNeedle» (@lethalneedle, en inglés). Dlx, 22/12/2026: no se usa. Sus videos dicen FREE sin decir para qué; en su tienda (BeatStars) las licencias son de pago, desde 15 USD, y para grabar música",
+   "no_usar": true
   },
   {
    "nombre": "Louki Beats",
@@ -189,7 +199,8 @@
    "nota": "",
    "canal_nota": "SÓLO los beats que dicen «uso libre» (Dlx, 21/11/2026)",
    "canal": "https://www.youtube.com/@MaxiBeatzzz",
-   "solo_uso_libre": true
+   "solo_uso_libre": true,
+   "sin_monetizar": true
   },
   {
    "nombre": "MC'GS",
@@ -237,7 +248,8 @@
   {
    "nombre": "ShadowBeats",
    "nota": "",
-   "canal": "https://www.youtube.com/@ShadowBeatsEc"
+   "canal": "https://www.youtube.com/@ShadowBeatsEc",
+   "sin_monetizar": true
   },
   {
    "nombre": "TD Prods",

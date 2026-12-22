@@ -1,8 +1,0 @@
-{
- "_leeme": "🎙️ PRUEBA TU MIC (grabador/prueba_mic.js; Dlx, 22/12/2026): ULAYA espera en el canal de voz «PRUEBA TU MIC» desde `antes_min` antes de cada evento con hora hasta `margen_min` antes. A MANO: `prendida` en true la prende y en false la apaga; se commitea y en unos 5 a 10 minutos vale, sin reiniciar nada. `servidores`: guild y sigla (por ahora sólo DRA). `cede_al_organizador`: true, si quien anunció el evento ya está en otra llamada con alguien más, ULAYA deja la prueba y se va a grabar; false, esa grabación espera a que cierre la prueba (con una llave en juego, la grabación va primero siempre). Sólo `true` prende; cualquier otra cosa es apagado.",
- "prendida": true,
- "servidores": { "841017460341604382": "DRA" },
- "antes_min": 30,
- "margen_min": 5,
- "cede_al_organizador": false
-}

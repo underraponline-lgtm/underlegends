@@ -19,8 +19,8 @@
 // permitidos… puedes usar beats así… pero también intenta integrar bien las instrumentales en las historias»*. Los
 // recortes de los beatmakers con permiso (`datos/beatmakers.json`) viven en `bot/paginas/beats/` y su lista con el
 // crédito en `beats_lista.json` (los hace `herramientas/beats_historias.py`). Cómo se integran:
-//   · cada estilo tiene varios; el círculo elige uno (por su id: siempre el mismo para ese círculo, distinto entre
-//     círculos) y, si la historia siguiente es del MISMO estilo, el beat sigue sonando: no vuelve a arrancar
+//   · cada estilo tiene varios y se reparten como un mazo: a cada círculo, uno que esta persona no haya escuchado (desde el
+//     22/12/2026, beats_turno.js; antes, siempre el mismo para ese círculo) y, si la historia siguiente es del MISMO estilo, el beat sigue sonando: no vuelve a arrancar
 //   · de un estilo a otro, y cuando un recorte se termina, se CRUZAN (`CRUCE` s): uno baja mientras el otro sube
 //   · mantener apretada la historia pausa el beat (como la historia); la pestaña oculta, también
 //   · lo que suena se dice en la historia, con el link a su video (`alCambiar()`): el crédito es parte del permiso
@@ -49,6 +49,7 @@
 //     React termina de abrir el visor antes de que ese click llegue a `window`, así que ya hay qué prender
 
 import LISTA from './beats_lista.json';
+import { hacerTurno } from './beats_turno.js';
 import { mudo as sinSonidos } from './sonidos.js';
 
 const VOL = 0.3;
@@ -396,7 +397,9 @@ const lista = (estilo) => {
 };
 /** De dónde se baja un recorte: R2 (los de las promos) o `/beats/` de la página */
 const url = (p) => p.src || RAIZ + p.a;
-const hashS = (s) => { let h = 7; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+// 🔁 a qué beat le toca (beats_turno.js): lo escuchado se guarda en este navegador
+const OIDOS = 'lg:beats-oidos';
+const turnos = hacerTurno(() => localStorage.getItem(OIDOS), (x) => localStorage.setItem(OIDOS, x));
 export const hayReales = (estilo) => lista(estilo).length > 0;
 /** ¿Ese video de una promo tiene su recorte para sonar? */
 export const hayPista = (id) => !!(id && extras && extras.promos && extras.promos[id]);
@@ -453,7 +456,7 @@ export function precargar(estilo, semilla) {
   const xs = lista(estilo);
   if (!xs.length || mudo()) return;
   try { if (navigator.connection && navigator.connection.saveData) return; } catch (e) { /* sin el dato */ }
-  bajar(url(xs[hashS(semilla) % xs.length])).catch(() => {});
+  bajar(url(xs[turnos.elegir(estilo, semilla, xs)])).catch(() => {});
 }
 
 /** ⏳ ¿La historia pidió un beat que todavía no se oye? (bajando, decodificando o con el audio sin encender). El visor
@@ -497,9 +500,12 @@ async function ponerReal(estilo, i) {
   src.start(t);
   sonando = estilo;
   real = { estilo, i, src, g, fin: t + buf.duration };
+  if (xs.length > 1) turnos.sono(p);
   avisar({ t: p.t, b: p.b, u: p.u });
   // el que sigue de este estilo, bajando de antes
-  if (xs.length > 1) cargar(url(xs[(i + 1) % xs.length])).catch(() => {});
+  const sig = turnos.siguiente(xs, i);
+  real.sig = sig;
+  if (xs.length > 1) cargar(url(xs[sig])).catch(() => {});
   // ⏱️ cuando éste se termina, se cruza con el siguiente. Con la hora del audio y no con un `setTimeout`: pausado (la
   // historia apretada, la pestaña oculta) el audio no avanza, y un reloj de pared cruzaría a destiempo
   if (!vigia) {
@@ -507,14 +513,14 @@ async function ponerReal(estilo, i) {
       if (!real || !ctx) { clearInterval(vigia); vigia = 0; return; }
       if (ctx.currentTime >= real.fin - CRUCE - 0.2 && quiere === real.estilo && !real.cruzando) {
         real.cruzando = true;
-        ponerReal(real.estilo, real.i + 1);
+        ponerReal(real.estilo, real.sig);
       }
     }, 250);
   }
 }
 
 /** Toca ese estilo (o lo deja sonando si ya es ese): uno de verdad si hay, el sintetizado si no. `semilla` elige cuál
- * (el id del círculo). Sin estilo, o silenciado, para. */
+ * (el id del círculo; ver `turnos`). Sin estilo, o silenciado, para. */
 export function tocar(estilo, semilla) {
   const promo = String(estilo || '').startsWith('p:');
   if (!estilo || (!ESTILOS[estilo] && !promo) || mudo()) { parar(); return; }
@@ -527,7 +533,7 @@ export function tocar(estilo, semilla) {
   if (!xs.length) { if (promo) { parar(); return; } soltarReal(CRUCE); avisar(null); sintesis(estilo); return; }
   // el mismo estilo que ya suena: sigue, no vuelve a arrancar
   if (real && real.estilo === estilo) return;
-  ponerReal(estilo, hashS(semilla) % xs.length);
+  ponerReal(estilo, turnos.elegir(estilo, semilla, xs));
 }
 
 /** Baja el volumen y para, con el audio encendido: la historia que sigue puede traer otro beat (ver la tanda 3, arriba). */
@@ -576,6 +582,7 @@ export function callarPublicacion() { if (dueno) apagar(); }
 /** Al cerrar el visor: para y apaga el audio, que no gaste nada con la página quieta. */
 export function apagar() {
   parar();
+  turnos.soltar();
   encendido = false;
   ponerDueno('');
   soltarSesion();

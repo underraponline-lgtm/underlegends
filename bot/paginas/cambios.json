@@ -11,6 +11,16 @@
   ],
   "cambios": [
     {
+     "version": "9.40",
+     "dia": "2026-12-22",
+     "cuando": "2026-12-22T09:40:00-05:00",
+     "titulo": "Más beats en las historias",
+     "items": [
+      "Hay **121 beats** para las historias y las publicaciones: antes eran 50. Todos con el nombre de su beatmaker y el link a su canal.",
+      "**Ya no se repiten**: cada vez suena uno que no escuchaste, hasta que los pasas todos."
+     ]
+    },
+    {
      "version": "9.39",
      "dia": "2026-12-22",
      "cuando": "2026-12-22T09:30:00-05:00",
