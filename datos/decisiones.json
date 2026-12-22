@@ -2977,6 +2977,13 @@
    "cuando": "2026-12-21 12:06 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "heinekenfree|FFA|22/12|cuartos|agustinlareliquialemolia|tam|vanduparkjisung": {
+   "ganador": "vandu 🇨🇦+Park-Ji Sung 🇰🇷",
+   "batalla": "HEINEKEN FREE · FFA · 22/12 · cuartos · tam🇻🇪 🆚 vandu 🇨🇦+Park-Ji Sung 🇰🇷 🆚 Agustín la reliquia 🇺🇾+Lemolia 🇦🇷",
+   "cuando": "2026-12-22 2:36 AM ET",
+   "por": "el organizador, con el botón (<@1574183742329852005>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {
@@ -4830,6 +4837,13 @@
    "cuando": "2026-12-22 1:48 AM ET",
    "por": "el ciclo (R21)",
    "nota": "la cuenta @papu08945 (en Discord: «🐉 | ThaiMC») · en la Lista: ThaiXNova se anotó como «ThaiMC» para ese evento, no es staff de FFA y esa noche no jugó con su nombre"
+  },
+  "HEINEKEN FREE · FFA · 22/12 · Lemolia 🇦🇷": {
+   "es": "lion",
+   "antes": "Lemolia",
+   "cuando": "2026-12-22 2:49 AM ET",
+   "por": "el ciclo (R21)",
+   "nota": "la cuenta @lion062811 (en Discord: «🐉 | Lemolia») · en la Lista: lion se anotó como «Lemolia» para ese evento, no es staff de FFA y esa noche no jugó con su nombre"
   }
  },
  "sacados_quien": {

@@ -1,7 +1,13 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-22 2:33 AM ET",
- "listas": {},
+ "cuando": "2026-12-22 2:49 AM ET",
+ "listas": {
+  "75bc0d851a": {
+   "porque": "el modelo da 99 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · es la única cuenta del servidor que se llama así en Discord · una cuenta suya se llama así en Discord · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es lion (en este evento)",
+   "regla": "R38"
+  }
+ },
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
