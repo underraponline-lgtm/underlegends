@@ -167,7 +167,6 @@ jobs:
           # 🏟️ las batallas de liga en el grabador (19/12/2026): 16 batallas reales de LKR y Ceuta, cuándo entra y cuándo sale, y (con
           # ffmpeg) la entrega por round. Sólo si ya está: entra con el grabador, que se sube de madrugada
           if [ -f grabador/ligas_prueba.js ]; then node grabador/ligas_prueba.js; fi
-          if [ -f grabador/voces_prueba.js ]; then node grabador/voces_prueba.js; fi
           # 🎙️ PRUEBA TU MIC (22/12/2026): cuándo abre y cierra, la fila, y que la grabación siempre mande (sin red, con reloj de
           # mentira). Sólo si ya está: va con el grabador
           if [ -f grabador/prueba_mic_prueba.js ]; then node grabador/prueba_mic_prueba.js; fi
@@ -307,10 +306,12 @@ jobs:
           fi
           if command -v ffmpeg >/dev/null; then
             node grabador/directo_prueba.js
+            # 🎤 las voces de verdad: corta audio, así que va acá y no arriba (22/12/2026: ENOENT en cuanto entró a main)
+            if [ -f grabador/voces_prueba.js ]; then node grabador/voces_prueba.js; fi
             # 🎧 el beat que se cuela por el micrófono (22/12/2026), con micrófonos simulados
             if [ -f grabador/beat_colado_prueba.js ]; then node grabador/beat_colado_prueba.js; fi
           else
-            echo "::warning::sin ffmpeg (apt no llegó en 4 min): grabador/directo_prueba.js y beat_colado_prueba.js no se probaron"
+            echo "::warning::sin ffmpeg (apt no llegó en 4 min): grabador/directo_prueba.js, voces_prueba.js y beat_colado_prueba.js no se probaron"
           fi
 
       # 🗺️ `herramientas/que_pide_cada_carta.py --auto` (04/11/2026) dibuja las cuatro cartas y da rojo si una pide un dato que
