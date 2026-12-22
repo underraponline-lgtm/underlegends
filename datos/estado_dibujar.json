@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-22T08:14:39Z",
+ "cuando": "2026-12-22T18:12:44Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 6096.7,
+ "dur_s": 6403.5,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 1.1
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.4
+   "s": 0.6
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 24.1
+   "s": 17.7
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 33.0
+   "s": 40.7
   },
   {
    "n": "5",
    "que": "tanda 1 de 4 · 40 persona(s)",
    "ok": true,
-   "s": 5789.6
+   "s": 6013.4
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 176.1
+   "s": 222.4
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 70.2
+   "s": 105.6
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "829",
-  "nombre": "BDM TRICOLOR",
-  "sv": "LKR",
-  "dia": "2026-12-20"
+  "n": "831",
+  "nombre": "SNAKE NAVIRAP",
+  "sv": "SR",
+  "dia": "2026-12-21"
  },
  "cuotas": {
   "kv": {
-   "write": 298,
-   "read": 17673
+   "write": 421,
+   "read": 22276
   },
   "objeto": {
-   "leidas": 1895293,
-   "escritas": 32565,
-   "pedidos": 16328
+   "leidas": 3512487,
+   "escritas": 48294,
+   "pedidos": 25263
   },
   "worker": {
-   "pedidos": 23844,
+   "pedidos": 27530,
    "errores": 0,
-   "sub": 31523,
+   "sub": 34618,
    "cortados": 0,
-   "p50_ms": 1.29,
-   "p99_ms": 21.67,
+   "p50_ms": 1.21,
+   "p99_ms": 21.11,
    "cpu": {
-    "total": 55349,
-    "objeto_10": 2239,
-    "worker_10": 1954
+    "total": 62041,
+    "objeto_10": 2458,
+    "worker_10": 1969
    }
   },
   "r2": {
