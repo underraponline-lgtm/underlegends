@@ -18,8 +18,8 @@ const CANALES = [
   { id: '882088482284122212', type: 0, name: '💬˚┊conversacion' }, { id: '1498326090169712812', type: 0, name: '•「📮」empieza-aqui' },
   { id: '1506094409438199988', type: 0, name: '•「✅」verificate-aqui' }, { id: '1506094465691947038', type: 0, name: '•「🧭」tutorial-guia' },
   { id: '1516285712805265519', type: 0, name: '✦🐣・evento-nuevos' }, { id: '1575818681055846420', type: 0, name: '💡˚┊dudas' },
-  { id: '1575818727922999296', type: 2, name: '【🌱】cypher primeros pasos' }, { id: '1575818748399714375', type: 0, name: '•「🚪」recibidor' },
-  { id: '1575818700000000000', type: 0, name: 'primeros-pasos-texto' }, { id: '1501046162025611285', type: 0, name: '💼˚┊postulaciones' },
+  { id: '1575818733174136842', type: 2, name: '【📻】cypher boombap 24/7' }, { id: '1575818748399714375', type: 0, name: '•「🚪」recibidor' },
+  { id: '1575818700000000000', type: 0, name: 'boombap-texto' }, { id: '1501046162025611285', type: 0, name: '💼˚┊postulaciones' },
   { id: '1575826038351593573', type: 15, name: '〢🏟️〉ligas' }, { id: '1500690475089399858', type: 5, name: '〢🔥〉eventos-hoy' },
   { id: '1498326749748924416', type: 5, name: '〢📣〉liga-global' },
 ];
@@ -32,19 +32,19 @@ const botonesDe = (m) => comps(m).filter((c) => c.type === 2);
 console.log('\nlos canales y el texto\n');
 ok(C.bienvenida === '1498326090169712812' && C.aviso === '1575818748399714375' && C.verificar === '1506094409438199988'
   && C.nuevos === '1516285712805265519' && C.guia === '1506094465691947038' && C.dudas === '1575818681055846420'
-  && C.primeros === '1575818727922999296' && C.postulaciones === '1501046162025611285' && C.ligas === '1575826038351593573'
-  && C.eventos === '1500690475089399858', 'cada canal por cómo termina su nombre (el de primeros pasos sólo de voz, el de ligas sólo foro)', JSON.stringify(C));
+  && C.primeros === '1575818733174136842' && C.postulaciones === '1501046162025611285' && C.ligas === '1575826038351593573'
+  && C.eventos === '1500690475089399858', 'cada canal por cómo termina su nombre (el de boombap sólo de voz, el de ligas sólo foro)', JSON.stringify(C));
 const APROBADO = 'Bienvenido a DRA 🐉\nAquí se rapea en serio pero sin malas vibras, y no importa si llevas tres días o tres años improvisando, '
   + 'todos empezamos alguna vez y pues, nadie se va a burlar de ti.\n\nPrimero verifícate en #verificate-aqui, eliges tu país y tu AKA y el '
   + 'bot te pone el apodo solo. Con eso ya tienes tu tarjeta de Servidor y puedes guardar todo lo que vas ganando.\n\nSi es tu primera vez, '
   + 'anótate en #evento-nuevos, que es sólo para los que jugaron 2 eventos o menos. Puedes elegir competencia, cypher, dinámica o '
   + 'entrenamiento, y se arma solo cuando se junta el grupo. Y si sólo quieres soltarte un rato, entra a los cyphers de voz, hay uno de '
-  + 'primeros pasos.\n\nCualquier duda la escribes en #dudas y alguien del equipo te contesta. Nos vemos en la llamada.';
+  + 'boombap.\n\nCualquier duda la escribes en #dudas y alguien del equipo te contesta. Nos vemos en la llamada.';
 ok(B.texto({}).replace(/^## /, '') === APROBADO, 'sin canales: el texto de Dlx, palabra por palabra (con sus saltos de línea)');
 const tx = B.texto(C);
 ok(tx.includes('verifícate en <#1506094409438199988>,') && tx.includes('anótate en <#1516285712805265519>,')
-  && tx.includes('hay uno de <#1575818727922999296>.') && tx.includes('en <#1575818681055846420> y alguien'),
-  'con los canales: cada #canal es una mención de verdad, también el de voz de primeros pasos');
+  && tx.includes('hay uno de <#1575818733174136842>.') && tx.includes('en <#1575818681055846420> y alguien'),
+  'con los canales: cada #canal es una mención de verdad, también el de voz de boombap');
 ok(!/[—–]/.test(JSON.stringify([B.texto(C), B.mensajeUno({ id: NUEVO, n: 2942 }, C), B.mensajeTanda([{ id: NUEVO, n: 1 }, { id: '700000000000000002', n: 2 }], C),
   B.avisoRecibidores([{ id: NUEVO, n: 1 }], C, true)])), 'ni una raya larga en nada de lo que se publica');
 ok(!/\b(vos|tenés|podés|querés|sabés|anotate|fijate|mirá|entrá|sos|verificate)\b/i.test(B.texto({}).replace('#verificate-aqui', '')), 'en «tú», nunca «vos»');
@@ -60,7 +60,7 @@ ok(textos(m1).startsWith(`👋 <@${NUEVO}> · Eres el **#2942**`) && textos(m1).
 const sinDeco = (t) => t.replace(/<a?:\w+:\d+>/g, '').replace(/\*\*__|__\*\*|\*__|__\*/g, '').split('\n')
   .filter((l) => l.startsWith('> ')).map((l) => l.slice(2).replace(/^\s*(?:[^\p{L}\p{N}¡¿«(#<\s]+\s+)?/u, '').trim()).join('\n\n');
 ok(sinDeco(B.textoDeco({})) === B.PARRAFOS.map((p) => p.replace(/\{(\w+)\}/g, (_, k) => ({ verificar: '#verificate-aqui', nuevos: '#evento-nuevos',
-  dudas: '#dudas', primeros: 'primeros pasos' })[k])).join('\n\n'), 'decorada: sacando los emojis, los puntos y el énfasis, es el texto de Dlx palabra por palabra', sinDeco(B.textoDeco({})));
+  dudas: '#dudas', primeros: 'boombap' })[k])).join('\n\n'), 'decorada: sacando los emojis, los puntos y el énfasis, es el texto de Dlx palabra por palabra', sinDeco(B.textoDeco({})));
 const td = B.textoDeco(C);
 ok(td.includes('<:D_PuntoBlanco_UL:991475664358219857>') && td.includes('▬▬▬') && td.includes('**__sin malas vibras__**') && td.includes('*__nadie se va a burlar de ti__*')
   && td.split('\n').filter((l) => l.startsWith('> <:D_PuntoBlanco_UL:')).length === B.PARRAFOS.length,
@@ -86,7 +86,7 @@ ok(menu && menu.custom_id === 'bvd:faq' && menu.placeholder === '¿Tienes una du
 ok(menu.options.map((o) => o.label).join(' · ') === 'Cómo compito en un evento · Cuándo hay eventos · Cuándo son los cyphers · Cómo funcionan las ligas y cómo asciendo · Cómo me verifico · Cómo me postulo al staff · Qué es la Liga',
   'con las siete preguntas');
 ok(menu.options.find((o) => o.value.startsWith('staff:')).value.endsWith(':1501046162025611285')
-  && menu.options.find((o) => o.value.startsWith('cyphers:')).value.endsWith(':1575818727922999296')
+  && menu.options.find((o) => o.value.startsWith('cyphers:')).value.endsWith(':1575818733174136842')
   && menu.options.find((o) => o.value.startsWith('ligas:')).value.endsWith(':1575826038351593573')
   && menu.options.find((o) => o.value.startsWith('competir:')).value === 'competir:1500690475089399858:1516285712805265519:1506094409438199988:',
 'cada valor lleva los canales de su respuesta (eventos-hoy, nuevos, verificar y el suyo: postulaciones, el cypher, el foro de ligas)');
@@ -140,9 +140,9 @@ if (fs.existsSync(RCP)) {
   'las cuatro que ya tenía el recibidor son las MISMAS (`RESPUESTAS`, decoradas igual)');
   ok(urls('competir').includes(`https://discord.com/channels/${DRA}/1500690475089399858`) && urls('competir').includes(`https://discord.com/channels/${DRA}/1516285712805265519`)
     && urls('staff').join() === `https://discord.com/channels/${DRA}/1501046162025611285`
-    && urls('cyphers').join() === `https://discord.com/channels/${DRA}/1575818727922999296,https://discord.com/channels/${DRA}/1516285712805265519`
+    && urls('cyphers').join() === `https://discord.com/channels/${DRA}/1575818733174136842,https://discord.com/channels/${DRA}/1516285712805265519`
     && urls('ligas').join() === `https://underlegends.pages.dev/freestyle-rap/ligas,https://underlegends.pages.dev/freestyle-rap/ranking/ascensos,https://discord.com/channels/${DRA}/1575826038351593573`,
-  'y sus links: eventos-hoy y nuevos, postulaciones, el cypher de primeros pasos, las ligas y el ascenso de la página y el foro', JSON.stringify(urls('ligas')));
+  'y sus links: eventos-hoy y nuevos, postulaciones, el cypher de boombap, las ligas y el ascenso de la página y el foro', JSON.stringify(urls('ligas')));
   ok((RC.dudaMsg('nada:1:2:3:4').flags & 64) && textos(RC.dudaMsg('x')).includes('No pude'), 'una opción que no existe: el aviso de siempre, sólo para quien tocó');
   const fin = Date.UTC(2026, 11, 12, 18);
   const P = (j) => textos(RC.premioMsg(j, '1506094409438199988'));

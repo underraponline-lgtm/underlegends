@@ -81,7 +81,7 @@ export const PARRAFOS = [
     + 'un rato, entra a los cyphers de voz, hay uno de {primeros}.',
   'Cualquier duda la escribes en {dudas} y alguien del equipo te contesta. Nos vemos en la llamada.',
 ];
-const SIN_CANAL = { verificar: '#verificate-aqui', nuevos: '#evento-nuevos', dudas: '#dudas', primeros: 'primeros pasos' };
+const SIN_CANAL = { verificar: '#verificate-aqui', nuevos: '#evento-nuevos', dudas: '#dudas', primeros: 'boombap' };
 
 /**
  * Los canales de DRA que hacen falta, de la lista del servidor (`[{id, name, type}]`), por cómo termina el nombre (como
@@ -94,7 +94,7 @@ export function resolver(canales) {
   for (const c of canales || []) {
     if (!c) continue;
     const n = norma(c.name);
-    if (c.type === 2 || c.type === 13) { if (!r.primeros && n.endsWith('primerospasos')) r.primeros = String(c.id); continue; }
+    if (c.type === 2 || c.type === 13) { if (!r.primeros && n.includes('boombap')) r.primeros = String(c.id); continue; }
     if (c.type === 15) { if (!r.ligas && n.endsWith('ligas')) r.ligas = String(c.id); continue; }
     if (c.type !== 0 && c.type !== 5) continue;
     if (!r.bienvenida && n.endsWith('empiezaaqui')) r.bienvenida = String(c.id);
