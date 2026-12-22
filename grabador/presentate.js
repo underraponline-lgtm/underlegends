@@ -49,7 +49,7 @@ export function resolver(canales) {
   for (const c of canales || []) {
     if (!c) continue;
     const n = norma(c.name);
-    if (c.type === 2 || c.type === 13) { if (!r.primeros && n.includes('boombap')) r.primeros = String(c.id); continue; }
+    if (c.type === 2 || c.type === 13) { if (!r.primeros && n.endsWith('primerospasos')) r.primeros = String(c.id); continue; }
     if (c.type === 15) { if (!r.crews && n.endsWith('crews')) r.crews = String(c.id); continue; }
     if (c.type !== 0 && c.type !== 5) continue;
     if (!r.escucha && n.endsWith('presentate')) r.escucha = String(c.id);
