@@ -361,6 +361,22 @@ def para_la_web():
     }
 
 
+def _sin_iconos(w):
+    return dict(w, estilos=[e[:4] for e in w['estilos']])
+
+
+def _mismo_icono(a, b):
+    """¿Es el mismo dibujo? ⚠️ Se comparan los píxeles y no los bytes: el mismo PNG se comprime distinto en Windows y en
+    Linux, y comparando bytes el chequeo daba rojo en GitHub con el catálogo al día (22/12/2026)."""
+    if a == b:
+        return True
+    if not (a.startswith('data:image/png') and b.startswith('data:image/png')):
+        return False
+    from PIL import Image, ImageChops
+    x, y = (Image.open(io.BytesIO(base64.b64decode(u.split(',', 1)[1]))).convert('LA') for u in (a, b))
+    return x.size == y.size and max(m for _, m in ImageChops.difference(x, y).getextrema()) <= 2
+
+
 def _juegos_del_worker():
     """La copia de la lista que tiene el Worker (`JUEGOS` en `bot/avisos.js`), o None si no se encuentra."""
     import re
@@ -443,8 +459,9 @@ def _self_check():
     try:
         with io.open(WEB, encoding='utf-8') as f:
             w = json.load(f)
-        igual = w == json.loads(json.dumps(para_la_web()))
-    except (OSError, ValueError):
+        h = json.loads(json.dumps(para_la_web()))
+        igual = _sin_iconos(w) == _sin_iconos(h) and all(_mismo_icono(x[4], y[4]) for x, y in zip(w['estilos'], h['estilos']))
+    except (OSError, ValueError, KeyError, IndexError):
         igual = False
     ok(igual, 'el catálogo de la página (`web/src/estilos_juego.json`) está al día — si no: `python %s --web`'
        % os.path.relpath(os.path.abspath(__file__), RAIZ).replace('\\', '/'))
