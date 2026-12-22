@@ -10,7 +10,7 @@ function listaTrozos() {
   return {
     name: 'lista-trozos',
     generateBundle(_, bundle) {
-      const fuera = /^inicio-(dashboard|socio2|panelsocio|verificar|votar)-/;
+      const fuera = /^inicio-(dashboard|socio2|panelsocio|verificar|votar|ulaya)-/;
       const p = Object.values(bundle).filter((c) => c.type === 'chunk' && !c.isEntry && !fuera.test(c.fileName)).map((c) => c.fileName).sort();
       this.emitFile({ type: 'asset', fileName: 'trozos.json', source: JSON.stringify(p) });
     },

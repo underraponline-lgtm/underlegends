@@ -192,7 +192,7 @@ export function Cambios({ liga, ver, antes: antes0 }) {
   const franja = lista && lista.length ? [
     { l: 'Hoy', v: porDia[hoy] || 0, em: (porDia[hoy] || 0) === 1 ? 'versión' : 'versiones', c: porDia[hoy] && ultima.cuando ? 'la última a las ' + hora(ultima.cuando) : 'la última fue ' + liga.cuando(instante(ultima)) },
     { l: 'Esta semana', v: semana, em: semana === 1 ? 'versión' : 'versiones', c: 'desde el lunes' },
-    racha ? { l: 'Días seguidos con algo nuevo', v: racha, em: racha === 1 ? 'día' : 'días', c: 'desde el ' + liga.fechaLarga(desdeRacha + 'T12:00:00') } : null,
+    racha ? { l: 'Días seguidos con algo nuevo', v: racha, em: racha === 1 ? 'día' : 'días', c: ('desde el ' + liga.fechaLarga(desdeRacha + 'T12:00:00')).replace(/ el (hoy|ayer)$/, ' $1') } : null,
     { l: 'En total', v: lista.length, em: 'versiones', c: 'desde el ' + liga.fechaLarga(instante(lista[lista.length - 1])) },
   ].filter(Boolean) : [];
   const alternar = (set, v) => { const n = new Set(set || []); if (n.has(v)) n.delete(v); else n.add(v); return n; };

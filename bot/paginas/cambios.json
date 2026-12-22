@@ -11,6 +11,17 @@
   ],
   "cambios": [
     {
+     "version": "9.38",
+     "dia": "2026-12-22",
+     "cuando": "2026-12-22T08:00:00-05:00",
+     "titulo": "Pregúntale a ULAYA",
+     "items": [
+      "**ULAYA te contesta en la página**: toca su cara, abajo a la izquierda, y pregúntale cómo te verificas, qué es el Pase o cuándo es el próximo evento. Contesta con la Guía y te lleva a la parte exacta.",
+      "**Si no sabe, te lo dice** y te manda al canal de dudas. ¿No la quieres ver? Puedes esconder el botón.",
+      "La Guía ya dice bien cuántos niveles tiene el Pase: son **50**."
+     ]
+    },
+    {
      "version": "9.37",
      "dia": "2026-12-22",
      "cuando": "2026-12-22T07:50:00-05:00",

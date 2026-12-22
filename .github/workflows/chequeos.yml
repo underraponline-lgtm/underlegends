@@ -97,6 +97,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx eslint src eslint.config.js vite.config.js
+          # 💬 ULAYA, la burbuja (22/12/2026): cada tema con su respuesta y 321 preguntas; ninguna mal contestada
+          node ulaya_prueba.mjs
 
       # 🔔 EL WORKER, SIN CLOUDFLARE. `avisos_prueba.mjs` cifra contra el
       # ejemplo del RFC 8291 y lee los anuncios igual que Python —con

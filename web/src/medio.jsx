@@ -904,7 +904,7 @@ export function Puertas({ liga, dc }) {
   const mw = liga.d.mw || {};
   const bus = (mw.b || []).length;
   const se = bus ? bus + ' buscados · vencen ' + liga.dia(mw.fin) : 'Quién cazó a quién';
-  const pa = dc && P && P.listo && P.miembro ? 'Vas en el nivel ' + P.nivel + ' de ' + P.niveles : '30 niveles con premios';
+  const pa = dc && P && P.listo && P.miembro ? 'Vas en el nivel ' + P.nivel + ' de ' + P.niveles : '50 niveles con premios';
   const tj = yo ? 'La tuya y las de todos' : 'Las de cada rapero';
   const puertas = [
     ['eventos', '#/eventos', 'Eventos', ev],

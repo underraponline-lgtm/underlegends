@@ -18,6 +18,10 @@
 /* la × azul del navegador repetía el «Borrar» de los resultados */
 .gx-busca input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .gx-busca:focus-within{outline:2px solid #FF4FA3;outline-offset:3px}
+.gx-ula{justify-self:start;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 0;border:1.5px solid var(--verde);border-radius:4px;background:none;color:var(--esc-tinta);font:800 15px/1.2 Archivo,sans-serif;cursor:pointer}
+.gx-ula img{width:36px;height:36px;margin-left:8px;border-radius:50%}
+.gx-ula:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+@media (hover: hover) and (pointer: fine){.gx-ula:hover{background:var(--verde);color:#030304}}
 .gx-atajos{display:flex;flex-wrap:wrap;gap:6px}
 .gx-atajos button{min-height:36px;padding:0 10px;border:1.5px solid var(--esc-linea);background:none;color:var(--esc-tinta);font:700 13px/1.2 Archivo,sans-serif;text-align:left;cursor:pointer}
 @media (hover: hover) and (pointer: fine){.gx-atajos button:hover{border-color:var(--esc-tinta)}}

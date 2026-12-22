@@ -135,3 +135,13 @@ vertical a horizontal, los filtros por canal, el vacío.
   Empty State Kit (laziekiki); Magic UI: Avatar Circles, Hero Video Dialog, Backlight.
 - Maqueta privada A «La cartelera» (caras arriba + lista tipo «A continuación») / B «El estante» (riel de caras + uno
   grande y grilla), con datos reales de `bot/paginas/global_clips.json`.
+
+## ULAYA, la burbuja (22/12/2026, sólo búsquedas, cero código)
+
+Dos búsquedas: «floating help chat widget with suggested questions» y «support assistant popover answer card with link to
+article».
+- Mirados: Chat Suggestions (Alwurts), Message Thread con fuentes (hirael), Suggestions (nexus-ui), Chat (joyco), Follow Ups
+  (aadixc0de), Feedback Widget (starc007), Answer Router FAQ (ziegfiroyt), Ask AI (AdiKodez), Help Popper (serafimcloud),
+  Source Rail (louisstudios), FAQ Accordion.
+- Lo que quedó: la respuesta con «de dónde sale» al pie, opciones cuando duda, sugeridas por página y la salida a una
+  persona. El dibujo es de la página: escenario negro, trama y sombra corrida verde.

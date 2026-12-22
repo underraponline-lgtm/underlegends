@@ -368,7 +368,25 @@ export function Pie({ liga }) {
 // correr cada una, la flecha mira cuál de esas está en su columna y sube lo justo para quedar 10 px arriba (`--subir-sube`)
 // 👣 y de los links del pie (revisión 21/11: al final de la página tapaba el ícono de Kick de las redes). Cada link por
 // separado y no el pie entero, que es de lado a lado: sube sólo si alguno cae en su columna
-const PIES = '.rk-lugar, .lk-barra, .ves-guardar, .iv9-guardar, .sp-toast-z, [data-pie-fijo], .pie2-redes a, .pie nav a';
+export const PIES = '.rk-lugar, .lk-barra, .ves-guardar, .iv9-guardar, .sp-toast-z, [data-pie-fijo], .pie2-redes a, .pie nav a';
+/** Cuánto tiene que subir `b` (un botón flotante, a la derecha o a la izquierda) para no quedar debajo de lo pegado abajo:
+    sus medidas de base (`bottom`, `right`, ancho y alto del estilo, que no cambian con lo que ya subió) contra cada barra
+    visible (`sel`) que cae en su columna. La usan «Volver arriba» y la burbuja de ULAYA */
+export function cuantoSube(b, sel) {
+  if (!b) return 0;
+  const cs = getComputedStyle(b);
+  const H = window.innerHeight, W = window.innerWidth;
+  const der = W - parseFloat(cs.right), izq = der - parseFloat(cs.width);
+  const piso = H - parseFloat(cs.bottom), techo = piso - parseFloat(cs.height);
+  let s = 0;
+  const raiz = b.getRootNode();
+  for (const el of raiz.querySelectorAll ? raiz.querySelectorAll(sel) : []) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.top >= H || r.bottom <= 0 || r.left >= der || r.right <= izq) continue;
+    if (r.top < piso + 10 && r.bottom > techo) s = Math.max(s, piso - r.top + 10);
+  }
+  return Math.round(s);
+}
 export function Subir() {
   const [ver, setVer] = useState(false);
   const yo = useRef(null);
@@ -376,31 +394,13 @@ export function Subir() {
   useEffect(() => {
     let cuadro = 0;
     let quieto = 0;
-    // cuánto tiene que subir para no quedar debajo de lo pegado abajo: sus medidas de base (`bottom`, `right`, ancho y
-    // alto del estilo, que no cambian con lo que ya subió) contra cada barra visible que cae en su columna
-    const sube = () => {
-      const b = yo.current;
-      if (!b) return 0;
-      const cs = getComputedStyle(b);
-      const H = window.innerHeight, W = window.innerWidth;
-      const der = W - parseFloat(cs.right), izq = der - parseFloat(cs.width);
-      const piso = H - parseFloat(cs.bottom), techo = piso - parseFloat(cs.height);
-      let s = 0;
-      const raiz = b.getRootNode();
-      for (const el of raiz.querySelectorAll ? raiz.querySelectorAll(PIES) : []) {
-        const r = el.getBoundingClientRect();
-        if (!r.width || !r.height || r.top >= H || r.bottom <= 0 || r.left >= der || r.right <= izq) continue;
-        if (r.top < piso + 10 && r.bottom > techo) s = Math.max(s, piso - r.top + 10);
-      }
-      return Math.round(s);
-    };
     const mirar = () => {
       cuadro = 0;
       const d = document.documentElement;
       const alto = Math.max(1, d.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, (window.scrollY || d.scrollTop) / alto));
       if (va.current) va.current.style.strokeDashoffset = String(100 - p * 100);
-      if (yo.current) yo.current.style.setProperty('--subir-sube', sube() + 'px');
+      if (yo.current) yo.current.style.setProperty('--subir-sube', cuantoSube(yo.current, PIES) + 'px');
       // ⬆️ apenas bajaste una pantalla y media no: a 0,6 de pantalla (Dlx, 18/10/2026: «que aparezca más antes»)
       setVer(window.scrollY > window.innerHeight * 0.6);
     };

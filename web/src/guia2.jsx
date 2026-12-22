@@ -22,6 +22,7 @@ import { MW_TIENDA, NOMBRE_EV, PALABRAS, PREGUNTAS, PUESTOS, SEMANA, pideLargo, 
 import { Franja } from './ranking_a.jsx';
 import CSS_PAGINA from './css/guia2.css?inline';
 import { usarCss } from './css.js';
+import { abrirUlaya } from './ulaya_boton.jsx';
 
 usarCss('guia2', CSS_PAGINA);
 
@@ -35,7 +36,7 @@ const CIFRA = {
   'Multiplicador': ['×0,5 a ×5', 'Lunes 11 AM'], 'Evento dorado': ['×3', 'Cada semana'], 'Guerra de servidores': ['×1,5', 'Cada semana'],
   'Copa de la Liga': ['×2', 'Cada semana'], 'Semillero': ['×1,5', 'Cada semana'], 'Meta de comunidad': ['+10 %', 'Lunes'],
   'Bonos': ['+1.500', 'Al competir'], 'Clásico': ['+10 %', 'Al cruzarse'], 'Misiones': ['3 misiones', 'Lunes 11 AM'],
-  'Ranking ELO': ['6 piedras', 'Cada lunes'], 'Pase de rapero': ['30 niveles', 'La temporada'], 'Premios de la semana': ['4 premios', 'Al cerrar la semana'],
+  'Ranking ELO': ['6 piedras', 'Cada lunes'], 'Pase de rapero': ['50 niveles', 'La temporada'], 'Premios de la semana': ['4 premios', 'Al cerrar la semana'],
 };
 // 📅 en qué carril de la semana va cada cosa: lo que dice su propio texto. Lo que no está acá va a «Toda la temporada»
 const CARRIL = {
@@ -449,6 +450,16 @@ export function Guia({ liga, dc, sub }) {
       }
     }));
   };
+  // 💬 «Verlo en la Guía», de ULAYA (ulaya.jsx): deja a qué renglón ir en `__lgGuiaIr` y avisa. Si la Guía ya estaba abierta
+  // llega el aviso; si se abre recién ahora, lo encuentra acá
+  const llevarA = useRef(null);
+  llevarA.current = llevar;
+  useEffect(() => {
+    const f = () => { const a = window.__lgGuiaIr; if (a) { window.__lgGuiaIr = null; setQ(''); llevarA.current(a[0], a[1]); } };
+    const t = setTimeout(f, 60);
+    window.addEventListener('lg:guia-ir', f);
+    return () => { clearTimeout(t); window.removeEventListener('lg:guia-ir', f); };
+  }, []);
   const pregunta = (i) => llevar('preguntas', { id: 'gx-faq-' + i });
   return (
     <>
@@ -484,6 +495,7 @@ export function Guia({ liga, dc, sub }) {
                   {PREGUNTAS.slice(0, 3).map(([t], i) => <button key={t} type="button" onClick={() => pregunta(i)}>{t}</button>)}
                 </div>
               )}
+              <button type="button" className="gx-ula" onClick={abrirUlaya}><img src="/pj/ulaya.webp" alt="" width="128" height="128" /><span>Pregúntale a ULAYA</span><Ico n="flecha" t={18} /></button>
             </div>
           </div>
           <Franja items={franja} />

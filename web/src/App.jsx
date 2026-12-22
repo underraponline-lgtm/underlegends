@@ -266,6 +266,7 @@ import { VentanaVideo } from './video.jsx';
 import { claseTema, guardarTemas, leerTemas } from './temas.js';
 import { useCalma, useTapado } from './anima.js';
 import { useAccesible } from './accesible.js';
+import { BotonUlaya } from './ulaya_boton.jsx';
 // 🐞 los errores de la página, al Dashboard (19/10/2026): los de cada sección y los que no agarra ninguna
 import { escucharErrores, noEsGente, reportarError } from './errores.js';
 import { esDeVersion, recargarPorVersion } from './version.js';
@@ -1180,6 +1181,8 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
       <Aislada reinicio={reinicio} n="Pie"><Pie liga={liga} /></Aislada>
       <Aislada reinicio={reinicio} n="Tabbar"><Tabbar liga={liga} dc={yo.dc} pagina={paginaMenu} /></Aislada>
       {pagina && !sv ? <Aislada reinicio={reinicio} n="Subir"><Subir key={paginaMenu} /></Aislada> : null}
+      {/* 💬 ULAYA, la burbuja que contesta con la Guía (22/12/2026). En Videos no: ahí los botones del video van abajo */}
+      {pagina !== 'reels' && pagina !== 'bienvenida' ? <Aislada reinicio={reinicio} n="Ulaya"><BotonUlaya liga={liga} pagina={sv ? 'socios' : paginaMenu} /></Aislada> : null}
       <Aislada reinicio={reinicio} n="Menu"><Menu liga={liga} abierto={menu} onCerrar={() => setMenu(false)} tema={tema} onTema={elegirTema} temaSv={temaSv} pagina={paginaMenu} /></Aislada>
       {historia !== null ? <Aislada reinicio={reinicio} n="Visor"><Visor liga={liga} grupos={grupos} abierto={historia} onCerrar={() => { setDesde(''); cerrarHistoria(); }} onVisto={visto} vistos={vistos || {}} raiz={raiz} desde={desde} /></Aislada> : null}
       {hojaCm ? <Aislada reinicio={reinicio} key={'hcm' + hojaCm.id} n="HojaComentarios"><Suspense fallback={null}><HojaComentarios liga={liga} it={hojaCm} onCerrar={() => setHojaCm(null)} /></Suspense></Aislada> : null}

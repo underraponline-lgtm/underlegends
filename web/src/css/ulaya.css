@@ -1,0 +1,83 @@
+/* 💬 EL PANEL DE ULAYA (22/12/2026, ulaya.jsx). La cabecera es el escenario negro con su cara y la trama de las piezas del
+   Inicio; adentro, papel: lo que preguntaste en verde, la respuesta en una ficha con su borde. En la compu, una columna
+   abajo a la izquierda, donde estaba el botón; en el celular, a lo ancho y arriba de la barra */
+.ulb-p{position:fixed;z-index:45;left:24px;bottom:24px;width:400px;max-height:min(640px,calc(100vh - 48px));box-sizing:border-box;
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--fondo);color:var(--tinta);border:2px solid var(--linea);border-radius:4px;
+  box-shadow:6px 6px 0 var(--verde);transform-origin:0 100%;opacity:0;transform:translateY(8px) scale(.96);outline:0;
+  transition:opacity .16s var(--ease-out),transform .22s cubic-bezier(.23,1,.32,1)}
+.ulb-p.ya{opacity:1;transform:none}
+.ulb-p h2,.ulb-p h3,.ulb-p p,.ulb-p ul,.ulb-p ol,.ulb-p dl,.ulb-p dd{margin:0}
+.ulb-p ul,.ulb-p ol{padding:0;list-style:none}
+.ulb-p button{font-family:inherit;cursor:pointer}
+.ulb-cab{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:10px 6px 10px 12px;background:#030304;color:#F6F6F6;overflow:hidden}
+.ulb-cab::before{content:"";position:absolute;inset:0 0 0 58%;background:repeating-linear-gradient(-45deg,#29B298 0 2px,transparent 2px 7px);opacity:.22}
+.ulb-cab>*{position:relative}
+.ulb-cab img{width:52px;height:52px;display:block;border-radius:50%}
+.ulb-cab h2{font:400 26px/1 Anton,sans-serif;letter-spacing:.02em}
+.ulb-cab p{margin-top:4px;font:600 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:#C9C9C4}
+.ulb-c{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:#030304;color:#F6F6F6}
+.ulb-h{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:grid;gap:16px;align-content:start}
+.ulb-hola{font:700 17px/1.35 Archivo,sans-serif}
+.ulb-t{display:grid;gap:10px;padding-bottom:16px}
+.ulb-t:last-child{padding-bottom:0}
+.ulb-h>div:empty{display:none}
+.ulb-tu{justify-self:end;max-width:88%;padding:8px 12px;background:#29B298;color:#030304;font:700 15px/1.3 Archivo,sans-serif;border-radius:4px;overflow-wrap:anywhere}
+.ulb-r{display:grid;gap:10px;padding:14px;background:var(--caja);border:1.5px solid var(--linea);border-radius:4px}
+.ulb-r h3{font:800 17px/1.2 Archivo,sans-serif;text-wrap:balance}
+.ulb-r>p{font:400 15px/1.5 Archivo,sans-serif;overflow-wrap:anywhere}
+.ulb-r.nose{border-style:dashed}
+.ulb-acc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.ulb-l{display:inline-flex;align-items:center;min-height:44px;font:700 15px/1.2 Archivo,sans-serif;color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
+.ulb-r .ulb-de{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 -14px -14px;padding:10px 14px;border-top:1.5px solid var(--suave);font:600 15px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--gris);text-decoration:none}
+.ulb-de b{font-weight:700;color:var(--tinta)}
+.ulb-r a.ulb-de{min-height:44px;box-sizing:border-box}
+.ulb-r a.ulb-de span{text-decoration:underline;text-underline-offset:3px;color:var(--tinta)}
+.ulb-s{display:grid}
+.ulb-s h3{margin-bottom:6px;font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--magenta-tx)}
+.ulb-s button,.ulb-ops button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:8px 2px;border:0;border-top:1.5px solid var(--suave);background:none;color:var(--tinta);font:700 15px/1.3 Archivo,sans-serif;text-align:left;border-radius:0}
+.ulb-s button:last-child{border-bottom:1.5px solid var(--suave)}
+.ulb-s .ico,.ulb-ops .ico{flex:none;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ulb-ops button.otra{color:var(--gris);font-weight:500}
+.ulb-oc{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--gris);font:500 14px/1.2 Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.ulb-li{display:grid;gap:8px}
+.ulb-li li{position:relative;padding-left:18px;font:400 15px/1.45 Archivo,sans-serif}
+.ulb-li li::before{content:"";position:absolute;left:0;top:.48em;width:8px;height:8px;background:var(--verde)}
+.ulb-ev li+li,.ulb-ge li+li{border-top:1.5px solid var(--suave)}
+.ulb-ev a{display:grid;gap:3px;padding:10px 0;color:inherit;text-decoration:none}
+.ulb-ev b{font:800 15px/1.25 Archivo,sans-serif;overflow-wrap:anywhere}
+.ulb-ev small{display:flex;gap:8px;font:600 15px/1.2 "Barlow Condensed",sans-serif;color:var(--gris)}
+.ulb-ev i,.ulb-ge i{font-style:normal;font-weight:700;color:var(--magenta-tx)}
+.ulb-ge a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.ulb-ge i{font:700 17px/1 "Barlow Condensed",sans-serif}
+.ulb-ge b{font:800 15px/1.2 Archivo,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ulb-ge small{font:600 15px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.ulb-ch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px}
+.ulb-ch li{display:grid;gap:4px;justify-items:center}
+.ulb-ch b{width:100%;padding:7px 0;text-align:center;font:400 17px/1 Anton,sans-serif;color:#030304;border-radius:3px}
+.ulb-ch small{font:600 14px/1 "Barlow Condensed",sans-serif;color:var(--tinta)}
+.ulb-pa{display:grid;gap:10px}
+.ulb-pa dt{font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:var(--magenta-tx)}
+.ulb-pa dd{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font:400 15px/1.3 Archivo,sans-serif}
+.ulb-pa dd+dd{border-top:1px solid var(--suave)}
+.ulb-pa dd b{font-variant-numeric:tabular-nums}
+.ulb-f{display:grid;grid-template-columns:minmax(0,1fr) 52px;border-top:2px solid var(--linea);background:var(--fondo)}
+.ulb-f input{min-width:0;height:52px;padding:0 14px;border:0;border-radius:0;background:none;color:var(--tinta);font:500 16px/1 Archivo,sans-serif}
+.ulb-f input::placeholder{color:var(--gris);opacity:1}
+.ulb-f button{display:grid;place-items:center;border:0;border-radius:0;background:#29B298;color:#030304;transition:background-color .15s}
+.ulb-f button:disabled{background:var(--suave);color:var(--gris);cursor:default}
+.ulb-p :is(a,button,input):focus-visible{outline:3px solid var(--magenta-tx);outline-offset:-3px}
+.ulb-p .btn:focus-visible,.ulb-p .ulb-oc:focus-visible,.ulb-p .ulb-l:focus-visible{outline-offset:2px}
+.ulb-c:focus-visible{outline-color:#29B298 !important}
+@media (hover: hover) and (pointer: fine){
+  .ulb-s button:hover .ico,.ulb-ops button:hover .ico{transform:translateX(4px)}
+  .ulb-s button:hover span,.ulb-ops button:hover span,.ulb-ev a:hover b,.ulb-ge a:hover b{text-decoration:underline;text-underline-offset:3px}
+  .ulb-c:hover{background:#232326}
+  .ulb-oc:hover{color:var(--tinta)}
+}
+@media (max-width: 899px){
+  .ulb-p{left:10px;right:14px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);max-height:min(600px,calc(var(--ulb-alto,100vh) - 150px))}
+  /* con el teclado abierto no hay barra que respetar: va justo arriba de él, con todo el alto que queda */
+  .ulb-p.teclado{bottom:calc(var(--ulb-tecla,0px) + 10px);max-height:calc(var(--ulb-alto,100vh) - 20px)}
+}
+@media (prefers-reduced-motion: reduce){.ulb-p{transform:none;transition:opacity .12s linear}.ulb-s .ico,.ulb-ops .ico{transition:none}}
+.app.calma .ulb-p{transform:none;transition:none}

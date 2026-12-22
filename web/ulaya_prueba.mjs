@@ -1,0 +1,91 @@
+// 🧪 ULAYA EN LA PÁGINA, MEDIDA (22/12/2026; chequeos.yml). Tres cosas:
+//   1. cada tema tiene respuesta: sus textos se traen de la Guía, del tutorial y del bot, y si allá cambia la frase que se
+//      buscaba, acá la respuesta queda vacía sin que nada falle
+//   2. las preguntas de ulaya_preguntas.json: cuántas contesta bien, en cuántas ofrece la buena entre opciones, en cuántas
+//      dice que no sabe y cuántas contesta MAL. 🔴 Mal, ninguna: es peor que «no sé»
+//   3. cada ejemplo de un tema llega a su tema (o a una duda que lo ofrece)
+// Correr: `node web/ulaya_prueba.mjs` (con `-v`, cada una que no salió bien). Necesita `npm ci` en web/
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const AQUI = dirname(fileURLToPath(import.meta.url));
+const { buildSync } = createRequire(join(AQUI, 'package.json'))('esbuild');
+const V = process.argv.includes('-v');
+
+const r = buildSync({
+  stdin: { contents: "export * from './src/ulaya_temas.js'; export { preparar, puntuar } from './src/ulaya_motor.js';", resolveDir: AQUI },
+  bundle: true, write: false, format: 'cjs', platform: 'node', jsx: 'automatic', loader: { '.css': 'text', '.woff2': 'empty' }, logLevel: 'error',
+});
+const tmp = join(tmpdir(), 'ulaya_prueba_' + process.pid + '.cjs');
+writeFileSync(tmp, r.outputFiles[0].text);
+let U;
+try { U = (await import(pathToFileURL(tmp).href)).default; } finally { rmSync(tmp, { force: true }); }
+
+let mal = 0;
+const falla = (t) => { mal += 1; console.log('🔴 ' + t); };
+
+// una liga de mentira: lo que miran las respuestas y nada más
+const ahora = Date.parse('2026-12-22T18:00:00Z');
+const liga = {
+  ahora, d: {
+    mw: 'x', guia: { mw: 'diez', puntos: { tablas: { '16+': [['Campeón', 10]], '8-15': [['Campeón', 7]] } } }, div: null, calendario: [],
+    requisitos: ['temporada', 'servidor', 'pais'].map((id) => ({ id, pide: ['x'] })), rangos: [{ r: 'S', min: 62, color: '#fff' }],
+    svs: [['FFA', 'Freestyle For All'], ['DRA', 'Discord Rap Español'], ['SR', 'Snake Rap'], ['URBF', 'Urban'], ['CH', 'Cypherhood']].map(([sv, nombre]) => ({ sv, nombre, sigla: sv, invita: 'https://discord.gg/x' })),
+    tabla: [{ n: 'Fulano Prueba', k: 'fulano prueba' }],
+  },
+  vivo: () => [], luego: () => [], oficiales: () => [{ pos: 1, n: 'Fulano Prueba', k: 'fulano prueba', pts: 1 }], sigla: (s) => s, dia: () => 'hoy', cuandoDe: () => ahora, canceladoCal: () => false,
+};
+
+// 1
+for (const t of U.TEMAS) {
+  const a = U.responder(t.id, liga, '');
+  if (!a) falla('el tema «' + t.id + '» se quedó sin respuesta: ¿cambió su frase en la Guía, el tutorial o el bot?');
+  else if (/\{|\[object|undefined|NaN|\*\*|`/.test(a.x + (a.y || ''))) falla('el tema «' + t.id + '» trae algo sin armar: ' + a.x);
+}
+for (const p of U.PAGINAS_SUG) for (const id of U.sugeridas(p)) if (!U.POR_ID[id]) falla('la sugerida «' + id + '» de «' + p + '» no existe');
+
+// 2
+const P = JSON.parse(readFileSync(join(AQUI, 'ulaya_preguntas.json'), 'utf8'));
+const ix = U.preparar(U.TODOS);
+const S = { bien: 0, ofrece: 0, 'no sabe': 0, 'otras opciones': 0, mal: 0 }, F = { 'no sabe': 0, opciones: 0, mal: 0 };
+for (const [q, e] of P.sabe) {
+  const buenas = e.split('|');
+  const x = U.entender(ix, q, liga);
+  const k = x.tipo === 'si' ? (buenas.includes(x.ids[0]) ? 'bien' : 'mal') : x.tipo === 'duda' ? (buenas.some((b) => x.ids.includes(b)) ? 'ofrece' : 'otras opciones') : 'no sabe';
+  S[k] += 1;
+  if (!U.POR_ID[buenas[0]]) falla('«' + q + '» espera el tema «' + e + '», que no existe');
+  if (k === 'mal') falla('«' + q + '» es «' + e + '» y contesta «' + x.ids[0] + '»');
+  else if (V && k !== 'bien') console.log('   ' + k + ': «' + q + '» (' + e + ') ' + x.ids.join(', '));
+}
+for (const q of P.no) {
+  const x = U.entender(ix, q, liga);
+  const k = x.tipo === 'si' ? 'mal' : x.tipo === 'duda' ? 'opciones' : 'no sabe';
+  F[k] += 1;
+  if (k === 'mal') falla('«' + q + '» no está en la Guía y contesta «' + x.ids[0] + '»');
+  else if (V && k !== 'no sabe') console.log('   ' + k + ': «' + q + '» ' + x.ids.join(', '));
+}
+console.log('la Guía lo dice (' + P.sabe.length + '):', JSON.stringify(S));
+console.log('la Guía no lo dice (' + P.no.length + '):', JSON.stringify(F));
+if (S.bien / P.sabe.length < 0.75) falla('contesta bien menos de 3 de cada 4');
+if ((S.bien + S.ofrece) / P.sabe.length < 0.9) falla('llega a la respuesta buena en menos de 9 de cada 10');
+
+// 3
+for (const t of U.TODOS) for (const e of t.ej) {
+  const x = U.entender(ix, e, liga);
+  if (t.nose ? x.tipo === 'si' : x.tipo === 'si' ? x.ids[0] !== t.id : !x.ids.includes(t.id)) falla('el ejemplo «' + e + '» de «' + t.id + '» da ' + x.tipo + ' ' + x.ids.join(', '));
+}
+// el próximo evento, con y sin algo anunciado
+const con = { ...liga, d: { ...liga.d, calendario: [{ n: 'Copa de Prueba', sv: 'FFA', t: '2026-12-22T22:00:00Z' }, { n: 'Ya pasó', sv: 'FFA', t: '2026-12-22T10:00:00Z' }] } };
+const prox = U.responder('cuando', con, '');
+if (!prox || prox.filas.length !== 1 || prox.filas[0].n !== 'Copa de Prueba') falla('«¿cuándo es el próximo evento?» no muestra el que viene (y sólo el que viene)');
+if (U.responder('cuando', con, 'DRA').filas.length) falla('preguntado por un servidor, muestra eventos de otro');
+if (U.responder('cuando', liga, '').filas.length) falla('sin nada anunciado muestra un evento');
+// un rapero nombrado: no se sabe, y se ofrece su perfil
+const per = U.entender(ix, 'cuántos puntos tiene Fulano Prueba', liga);
+if (per.tipo === 'si' || !per.per) falla('con un rapero nombrado no ofrece su perfil');
+
+console.log(mal ? '🔴 ' + mal + ' fallas' : '✅ ulaya: ' + U.TEMAS.length + ' temas con respuesta y ninguna pregunta mal contestada');
+process.exit(mal ? 1 : 0);
