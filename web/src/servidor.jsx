@@ -9,7 +9,7 @@ import { Pub, useAplausos } from './publicaciones.jsx';
 import { Nominado, reparto, useSalon } from './mesawards.jsx';
 import { CatsSv, Franja, PREMIO_SV, QUIEN_VOTA, mayus } from './mesvoto.jsx';
 
-export const REDES = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', twitch: 'Twitch', x: 'X', twitter: 'X', kick: 'Kick' };
+export const REDES = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', twitch: 'Twitch', x: 'X', twitter: 'X', kick: 'Kick', facebook: 'Facebook', threads: 'Threads' };
 
 export function ir(d) {
   if (!d) return;

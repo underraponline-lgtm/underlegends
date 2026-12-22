@@ -5173,7 +5173,7 @@ export function semanaDeDia(dia) {
 // que la persona hizo por cualquier camino (la página, el bot). Sólo tres las cuenta la página, porque no dejan rastro
 // acá: los dos tutoriales y mirar una historia antes de entrar con Discord.
 //: las redes de la Liga (las de `datos/` → `lobby.redes`): una vez cada una
-export const REDES_LIGA = ['instagram', 'tiktok', 'youtube', 'x', 'twitch', 'kick'];
+export const REDES_LIGA = ['instagram', 'tiktok', 'youtube', 'x', 'twitch', 'kick', 'facebook', 'threads'];
 //: lo que la página puede decir que hizo
 export const NUEVO_CLIENTE = new Set(['corto', 'completo', 'historia']);
 //: los siete días: [nombre, premio del día, [[id, texto, premio], …]]. Un premio: ['pdt', n] · ['drop', n] · ['star', n] ·

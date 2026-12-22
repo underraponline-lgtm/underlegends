@@ -124,7 +124,7 @@ DA = {
 ORDEN_DA = ('suma', 'competitivo', 'duelos', 'estilos', 'unirse', 'pases_t1', 'tarea_t1', 'carta', 'mes_awards', 'redes2',
             'redes5', 'consejo', 'bienvenida', 'perfil', 'lo_nuevo', 'prendas', 'pagina', 'calendario', 'ligas', 'panel')
 REDES = {'instagram': 'Instagram', 'youtube': 'YouTube', 'tiktok': 'TikTok', 'x': 'X', 'twitch': 'Twitch',
-         'kick': 'Kick', 'facebook': 'Facebook', 'discord': 'Discord', 'web': 'Web'}
+         'kick': 'Kick', 'facebook': 'Facebook', 'threads': 'Threads', 'discord': 'Discord', 'web': 'Web'}
 MEDALLA = {1: '🥇', 2: '🥈', 3: '🥉'}
 
 
