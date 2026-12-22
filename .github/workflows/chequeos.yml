@@ -99,6 +99,8 @@ jobs:
           npx eslint src eslint.config.js vite.config.js
           # 💬 ULAYA, la burbuja (22/12/2026): cada tema con su respuesta y 321 preguntas; ninguna mal contestada
           node ulaya_prueba.mjs
+          # 📚 y la Guía que lee su IA en el Worker (bot/ulaya_guia.js), igual a la de la página
+          node ulaya_guia.mjs --auto
 
       # 🔔 EL WORKER, SIN CLOUDFLARE. `avisos_prueba.mjs` cifra contra el
       # ejemplo del RFC 8291 y lee los anuncios igual que Python —con
@@ -286,6 +288,8 @@ jobs:
           node bot/anotado_prueba.mjs
           # 🔇📷💬⏸ Mods: silenciar, quitar una foto o una frase y pausar el aviso de un evento, con su deshacer
           node bot/mods_accion_prueba.mjs
+          # 🧠 la IA de ULAYA (22/12/2026), simulada: sólo la Liga, nada inventado, los topes y el freno a quien trolea
+          node bot/ulaya_ia_prueba.mjs
           # 📡 el directo de los eventos (01/12/2026): Tier 1, día por medio, varias plataformas, apagado sin DIRECTO=1
           node bot/directo_prueba.mjs
           # la prueba del grabador hace un directo de 10 s de verdad, y el runner no trae ffmpeg (el 01/12 dio ENOENT)

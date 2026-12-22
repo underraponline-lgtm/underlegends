@@ -11,6 +11,18 @@
   ],
   "cambios": [
     {
+     "version": "9.39",
+     "dia": "2026-12-22",
+     "cuando": "2026-12-22T09:30:00-05:00",
+     "titulo": "ULAYA contesta más cosas",
+     "items": [
+      "**Si la Guía no lo dice, ULAYA busca mejor con IA** y te avisa cuando contestó así, porque puede equivocarse. Sólo habla de la Liga, y si no lo sabe te lo dice.",
+      "**Pregúntale por alguien**: escribe su nombre y ves sus números.",
+      "También te cuenta cómo conseguir el **Pase Premium**. De momento no tiene precio.",
+      "Su botón ya no tapa los enlaces del final de la página."
+     ]
+    },
+    {
      "version": "9.38",
      "dia": "2026-12-22",
      "cuando": "2026-12-22T08:00:00-05:00",

@@ -378,13 +378,16 @@ export function cuantoSube(b, sel) {
   const H = window.innerHeight, W = window.innerWidth;
   const der = W - parseFloat(cs.right), izq = der - parseFloat(cs.width);
   const piso = H - parseFloat(cs.bottom), techo = piso - parseFloat(cs.height);
-  let s = 0;
   const raiz = b.getRootNode();
+  const L = [];
   for (const el of raiz.querySelectorAll ? raiz.querySelectorAll(sel) : []) {
     const r = el.getBoundingClientRect();
-    if (!r.width || !r.height || r.top >= H || r.bottom <= 0 || r.left >= der || r.right <= izq) continue;
-    if (r.top < piso + 10 && r.bottom > techo) s = Math.max(s, piso - r.top + 10);
+    if (r.width && r.height && r.top < H && r.bottom > 0 && r.left < der + 8 && r.right > izq - 8) L.push(r);
   }
+  // 🪜 de abajo para arriba, y otra vez desde donde quedó (22/12/2026): en una página corta el pie se ve entero, y al subir
+  // por la última fila de links caía encima de la de arriba («Publicaciones», a 511 px)
+  let s = 0;
+  L.sort((x, y) => y.top - x.top).forEach((r) => { if (r.top < piso - s + 10 && r.bottom > techo - s) s = piso - r.top + 10; });
   return Math.round(s);
 }
 export function Subir() {

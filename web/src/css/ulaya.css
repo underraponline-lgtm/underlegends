@@ -26,6 +26,12 @@
 .ulb-r h3{font:800 17px/1.2 Archivo,sans-serif;text-wrap:balance}
 .ulb-r>p{font:400 15px/1.5 Archivo,sans-serif;overflow-wrap:anywhere}
 .ulb-r.nose{border-style:dashed}
+.ulb-r .ulb-ia{padding-left:10px;border-left:4px solid var(--magenta-tx);font:600 15px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--gris)}
+/* mientras contesta la IA: una barra que se llena por pasos, como un medidor */
+.ulb-va{gap:12px}
+.ulb-va i{display:block;height:6px;background:var(--suave);overflow:hidden}
+.ulb-va i::before{content:"";display:block;height:100%;background:var(--verde);transform-origin:0 50%;transform:scaleX(.04);animation:ulb-va 9s steps(18,end) forwards}
+@keyframes ulb-va{to{transform:scaleX(.96)}}
 .ulb-acc{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
 .ulb-l{display:inline-flex;align-items:center;min-height:44px;font:700 15px/1.2 Archivo,sans-serif;color:var(--tinta);text-decoration:underline;text-underline-offset:3px}
 .ulb-r .ulb-de{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 -14px -14px;padding:10px 14px;border-top:1.5px solid var(--suave);font:600 15px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--gris);text-decoration:none}
@@ -79,5 +85,6 @@
   /* con el teclado abierto no hay barra que respetar: va justo arriba de él, con todo el alto que queda */
   .ulb-p.teclado{bottom:calc(var(--ulb-tecla,0px) + 10px);max-height:calc(var(--ulb-alto,100vh) - 20px)}
 }
-@media (prefers-reduced-motion: reduce){.ulb-p{transform:none;transition:opacity .12s linear}.ulb-s .ico,.ulb-ops .ico{transition:none}}
+@media (prefers-reduced-motion: reduce){.ulb-va i::before{animation:none;transform:scaleX(.5)}.ulb-p{transform:none;transition:opacity .12s linear}.ulb-s .ico,.ulb-ops .ico{transition:none}}
 .app.calma .ulb-p{transform:none;transition:none}
+.app.calma .ulb-va i::before{animation:none;transform:scaleX(.5)}

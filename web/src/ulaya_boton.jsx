@@ -26,7 +26,7 @@ function NoBajo({ onCerrar }) {
 }
 const Panel = lazy(() => import('./ulaya.jsx').then((m) => ({ default: m.Ulaya })).catch(() => ({ default: NoBajo })));
 
-const ENCIMA = PIES + ', .pfl, .modt-lap';
+const ENCIMA = PIES + ', .pie-marca, .pfl, .modt-lap';
 
 export function BotonUlaya({ liga, pagina }) {
   const [oculta, setOculta] = useState(escondida);

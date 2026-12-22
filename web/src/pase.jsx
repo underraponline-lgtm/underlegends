@@ -24,6 +24,7 @@ import { Objeto } from './pase_objetos.jsx';
 import { Cielo, cieloDePrueba } from './pase_cielo.jsx';
 // 🎁 la prueba de 14 días del Premium (28/11/2026)
 import { PruebaPremium } from './premium_prueba.jsx';
+import { PREMIUM_COMO } from './premium_como.js';
 import CSS_PAGINA from './css/pase.css?inline';
 import { usarCss } from './css.js';
 
@@ -355,9 +356,7 @@ function Premium({ liga, dc, P, prem, nivel, miembro }) {
       <section className="ps-pasos-w">
         <div className="ps-blk"><h3>Cómo se desbloquea<small>T1</small></h3></div>
         <ol className="ps-pasos">
-          <li><b>1</b><div><strong>El rol «Pase Premium» de DRA</strong><span>Es lo que lo desbloquea en la T1. Lo tienes o no lo tienes: el Pase se entera solo, en la próxima vuelta del ciclo.</span></div></li>
-          <li><b>2</b><div><strong>Se sortea acá</strong><span>El sorteo es para quien todavía no tiene el Premium: entrar es gratis y se sortea en vivo en esta página. Más abajo.</span></div></li>
-          <li><b>3</b><div><strong>Se gana en eventos</strong><span>Algunos eventos de la Liga lo dan como premio.</span></div></li>
+          {PREMIUM_COMO.map(([t, x], i) => <li key={t}><b>{i + 1}</b><div><strong>{t}</strong><span>{x}</span></div></li>)}
         </ol>
       </section>
       {/* 🖼️ los marcos se eligen en tu Inventario (Dlx, 26/10/2026: «debería estar en inventario»): acá, el atajo */}

@@ -698,7 +698,7 @@ function useCambios(activo) {
   return c;
 }
 const lunesDe = (dia) => { const d = new Date(String(dia).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
-const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', aviso_anotado: '15 minutos antes', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
+const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', aviso_anotado: '15 minutos antes', ulaya_ia: 'la IA de ULAYA', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
 // ⚠️ LAS VERSIONES VAN CONTADAS, NO UNA POR UNA: hay semanas con 30 a 100, y una lista así no se lee. Los títulos
 // quedan al pasar el mouse; los ajustes a mano, que son pocos, van con su nombre
 function marcasPorSemana(cambios, hist) {
@@ -2760,7 +2760,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
 
 // ── 🕓 LOS ÚLTIMOS CAMBIOS, CON «DESHACER» (13/10/2026): lo anota el objeto en cada ajuste (`ajuste()` en avisos.js), con
 // lo que había antes. «Deshacer» sólo en el último cambio de cada ajuste: deshacer uno más viejo pisaría los de después
-const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
+const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', ulaya_ia: 'La IA de ULAYA', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
   en_vivo: 'El bot en vivo', en_vivo_nivel: 'Cuánto habla el bot en vivo', ritmo: 'El ritmo del bot en vivo', silencio: 'El horario de silencio',
   jurado: 'ULAYA opina en vivo',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
@@ -4900,7 +4900,7 @@ const BUSCABLES = [
   ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
-  ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['ULAYA opina: quién gana cada batalla y cómo aprende', 'web', 'aj-ulaya'], ['El aviso de cada evento', 'web', 'aj-avisos'],
+  ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['ULAYA opina: quién gana cada batalla y cómo aprende', 'web', 'aj-ulaya'], ['La IA de ULAYA: prenderla, apagarla y lo que no supo', 'web', 'aj-ulaya-ia'], ['El aviso de cada evento', 'web', 'aj-avisos'],
   ['Las crews: precios, ranking y tiers', 'web', 'aj-crews'], ['MES AWARDS: sacar un nominado', 'web', 'aj-mes'], ['Promos a mano', 'web', 'aj-promos'],
   ['Comentarios simulados: a quién le preguntaste', 'web', 'aj-comentarios'],
   ['El multiplicador de la semana', 'servidores', 'sv-cada'], ['Bot en vivo, apuestas y aviso de cada servidor', 'servidores', 'sv-cada'],
@@ -6128,6 +6128,45 @@ function Fila({ id, t, que, val, tono, abierta, alAbrir, accion, children }) {
   );
 }
 
+// 🧠 LA IA DE ULAYA (22/12/2026, bot/ulaya_ia.js): contesta en la burbuja lo que la Guía no dice. El Worker sólo le contesta
+// a Dlx: a otro, o antes de desplegarlo, la fila no se dibuja. A quién se le frenó sale con un número, nunca con quién es
+const MOTIVO_UL = { ajena: 'temas de afuera', otra: 'la usó para otra cosa', insulto: 'insultos', repite: 'repite lo mismo', seguidas: 'muchas seguidas', mano: 'a mano' };
+function UlayaIA({ liga, aj, hacer, ocup, ...f }) {
+  const [d, setD] = useState(null);
+  const [va, setVa] = useState(false);
+  const pedir = (x) => {
+    setVa(true);
+    fetch('/api/avisos/dueno-ulaya', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(x || {}) })
+      .then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && Array.isArray(j.xs)) setD(j); }).catch(() => {}).then(() => setVa(false));
+  };
+  useEffect(() => { pedir(); }, []);
+  if (!d) return null;
+  const si = aj.ulaya_ia !== false;
+  return (
+    <Fila {...f} t="La IA de ULAYA" que="Contesta en la burbuja lo que la Guía no dice, con la IA de Cloudflare. Apagada, manda al canal de dudas."
+      val={si ? '● Prendida · ' + num(d.hoy) + ' hoy' : 'Apagada'} tono={si ? 'ok' : ''}>
+      <div className="db-aj">
+        <div>{si ? <button type="button" className="btn borde2 chico" disabled={ocup} onClick={() => hacer('ulaya_ia', false, 'ULAYA contesta sólo con la Guía.')}>Apagar</button>
+        : <button type="button" className="btn verde chico" disabled={ocup} onClick={() => hacer('ulaya_ia', true, 'La IA de ULAYA quedó prendida.')}>Prender</button>}</div>
+        <p className="db-tx">Hoy: <b>{num(d.hoy)}</b> preguntas con IA y <b>{num(d.sin)}</b> que no hizo falta mandarle. Gastó <b>{num(d.neu)}</b> de sus <b>{num(d.tope)}</b> neuronas; al llegar, manda al canal de dudas hasta las 7 PM (hora del este).</p>
+        <p className="db-tx"><b>{num(d.frenados)}</b> con la IA en pausa ahora. La Guía les sigue contestando.</p>
+        {d.fr.length ? <ul className="db-hist db-hist-ia">{d.fr.map((x) => {
+          const en = x.hasta > Date.now();
+          return (
+            <li key={x.f}><div><b>#{x.f.slice(0, 6)} · {x.c ? 'con cuenta' : 'visitante'}</b>
+              <small>{en ? 'En pausa hasta ' + liga.dia(x.hasta) : 'Con avisos, sin pausa'} · {MOTIVO_UL[x.mot] || x.mot}</small></div>
+            <button type="button" className="btn borde2 chico" disabled={va} onClick={() => pedir({ f: x.f, que: en ? 'quitar' : 'poner' })}>{en ? 'Quitar pausa' : 'Pausar 24 h'}</button></li>
+          );
+        })}</ul> : null}
+        {d.xs.length ? <>
+          <p className="db-tx">Lo que no supo contestar en {d.dias} días. No se guarda quién preguntó.</p>
+          <ul className="db-hist db-hist-ia">{d.xs.map((x) => <li key={x.q}><div><b>{x.q}</b><small>{new Date(x.t).toISOString().slice(8, 10) + '/' + new Date(x.t).toISOString().slice(5, 7)}{x.n > 1 ? ' · ' + num(x.n) + ' veces' : ''}</small></div></li>)}</ul>
+        </> : <p className="db-tx">Todavía no hay preguntas sin respuesta.</p>}
+      </div>
+    </Fila>
+  );
+}
+
 function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis }) {
   const [ab, setAb] = useState(abrir || '');
   // `pedido`: la misma fila pedida otra vez (cerrada con «Cerrar») se vuelve a abrir (18/11/2026)
@@ -6166,6 +6205,7 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis }) {
         <Fila {...f('aj-avisos')} t="El aviso de cada evento" que="Lo que cuenta el bot en el chat cuando el ciclo carga un evento."
           val={NIVELES_AVISO[nv][0]} tono="ok">
           <AjAvisos liga={liga} aj={aj} hacer={hacer} ocup={ocup} chat={chat} general /></Fila>
+        <UlayaIA {...f('aj-ulaya-ia')} liga={liga} aj={aj} hacer={hacer} ocup={ocup} />
       </ul>
       <h3 className="dz-h">El bot en vivo</h3>
       <ul>
@@ -6375,6 +6415,7 @@ function enPalabras(cual, v, liga) {
   if (v === null || v === undefined) return 'lo de siempre';
   if (cual === 'campana_pausada') return v ? 'en pausa' : 'suena';
   if (cual === 'aviso_anotado') return v ? 'prendido' : 'apagado';
+  if (cual === 'ulaya_ia') return v ? 'prendida' : 'apagada';
   if (cual === 'avisos_nivel') return ((NIVELES_AVISO[v] || [v])[0] || '').toLowerCase();
   if (cual === 'silencio') return 'de ' + v.desde + ' a ' + v.hasta;
   if (cual === 'aviso_web') return '«' + corte(v.texto, 40) + '»';

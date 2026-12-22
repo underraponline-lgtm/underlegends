@@ -16,7 +16,7 @@ const { buildSync } = createRequire(join(AQUI, 'package.json'))('esbuild');
 const V = process.argv.includes('-v');
 
 const r = buildSync({
-  stdin: { contents: "export * from './src/ulaya_temas.js'; export { preparar, puntuar } from './src/ulaya_motor.js';", resolveDir: AQUI },
+  stdin: { contents: "export * from './src/ulaya_temas.js'; export { preparar, puntuar } from '../bot/ulaya_motor.js';", resolveDir: AQUI },
   bundle: true, write: false, format: 'cjs', platform: 'node', jsx: 'automatic', loader: { '.css': 'text', '.woff2': 'empty' }, logLevel: 'error',
 });
 const tmp = join(tmpdir(), 'ulaya_prueba_' + process.pid + '.cjs');
@@ -31,10 +31,10 @@ const falla = (t) => { mal += 1; console.log('🔴 ' + t); };
 const ahora = Date.parse('2026-12-22T18:00:00Z');
 const liga = {
   ahora, d: {
-    mw: 'x', guia: { mw: 'diez', puntos: { tablas: { '16+': [['Campeón', 10]], '8-15': [['Campeón', 7]] } } }, div: null, calendario: [],
+    mw: 'x', temporada: 'T1', fase: { termina: '2026-12-31' }, guia: { mw: 'diez', puntos: { tablas: { '16+': [['Campeón', 10]], '8-15': [['Campeón', 7]] } } }, div: null, calendario: [],
     requisitos: ['temporada', 'servidor', 'pais'].map((id) => ({ id, pide: ['x'] })), rangos: [{ r: 'S', min: 62, color: '#fff' }],
     svs: [['FFA', 'Freestyle For All'], ['DRA', 'Discord Rap Español'], ['SR', 'Snake Rap'], ['URBF', 'Urban'], ['CH', 'Cypherhood']].map(([sv, nombre]) => ({ sv, nombre, sigla: sv, invita: 'https://discord.gg/x' })),
-    tabla: [{ n: 'Fulano Prueba', k: 'fulano prueba' }],
+    tabla: [{ n: 'Fulano Prueba', k: 'fulano prueba', pos: 3, pts: 12500, ev: 14, rg: 'A', oro: 2, cc: 'mx' }, { n: 'Mengano', k: 'mengano', pts: 9 }],
   },
   vivo: () => [], luego: () => [], oficiales: () => [{ pos: 1, n: 'Fulano Prueba', k: 'fulano prueba', pts: 1 }], sigla: (s) => s, dia: () => 'hoy', cuandoDe: () => ahora, canceladoCal: () => false,
 };
@@ -86,6 +86,15 @@ if (U.responder('cuando', liga, '').filas.length) falla('sin nada anunciado mues
 // un rapero nombrado: no se sabe, y se ofrece su perfil
 const per = U.entender(ix, 'cuántos puntos tiene Fulano Prueba', liga);
 if (per.tipo === 'si' || !per.per) falla('con un rapero nombrado no ofrece su perfil');
+
+// y con sus números a la vista: los contesta, y sólo los que se preguntan
+const suyo = (t) => { const x = U.entender(ix, t, liga); const r = x.per ? U.dePersona(t, x.per, liga) : null; return r ? r.datos.map((y) => y.join(': ')).join(', ') : ''; };
+for (const [t, e] of [['cuántos puntos tiene Fulano Prueba', 'Puntos de Temporada: 12.500'], ['qué rango tiene fulano prueba?', 'Rango: A'], ['cuántos eventos ganó Fulano Prueba', 'Eventos ganados: 2'], ['de qué país es Fulano Prueba', 'País: México'],
+  ['Fulano Prueba', 'Puesto en la Temporada: #3, Puntos de Temporada: 12.500, Rango: A, Eventos en la temporada: 14'],
+  // esto no es un número escrito: no se contesta con otro
+  ['cuántos puntos hizo Fulano Prueba ayer', ''], ['cuántos eventos le faltan a Fulano Prueba', ''], ['quién tiene más puntos, Fulano Prueba o Mengano', ''], ['dónde vive Fulano Prueba', '']]) {
+  if (suyo(t) !== e) falla('«' + t + '» contesta «' + suyo(t) + '» y es «' + e + '»');
+}
 
 console.log(mal ? '🔴 ' + mal + ' fallas' : '✅ ulaya: ' + U.TEMAS.length + ' temas con respuesta y ninguna pregunta mal contestada');
 process.exit(mal ? 1 : 0);
