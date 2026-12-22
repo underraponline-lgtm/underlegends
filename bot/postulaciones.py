@@ -3,7 +3,6 @@
 
     python bot/postulaciones.py --sv           a qué servidores llega «a todos» (KV `postula:sv`), una vez por día
     python bot/postulaciones.py --sv --ver     la lista, sin escribir nada
-    python bot/postulaciones.py --imagenes     la franja y el cartel del panel, a R2 (y su dirección a postulaciones.js)
     python bot/postulaciones.py --hilo         el hilo POSTULACIONES en reportes del staff (una vez)
     python bot/postulaciones.py --panel        publica o edita el panel en 💼˚┊postulaciones de DRA
     python bot/postulaciones.py --estado       lo que hay
@@ -19,7 +18,6 @@ abiertas: no los incluyamos hasta que los activen»):
 La lista va a KV sólo si cambió (el cupo de escrituras es de 1.000 por día) y a `datos/postulaciones_sv.json` (los IDs
 de canales y servidores no son secretos). Por pantalla, sólo números.
 """
-import hashlib
 import io
 import json
 import os
@@ -43,9 +41,6 @@ KV_SV = 'postula:sv'
 ACTIVO_DIAS = 60
 SALIDA = os.path.join(RAIZ, 'datos', 'postulaciones_sv.json')
 JS = os.path.join(AQUI, 'postulaciones.js')
-#: el cartel y la franja del panel, con el estilo de los carteles de DRA (bot/paneles_dra.py, bot/buzon_img.py)
-CARTEL = ('¿Quieres ser staff?', 'Postúlate', 'En el menú de abajo')
-FRANJA = ('Centro de', 'Postulaciones', 'Únete al equipo')
 EPOCA = 1420070400000
 
 
@@ -183,37 +178,6 @@ def _ciclo_sv():
     return 0
 
 
-def imagenes():
-    """La franja y el cartel, a R2 con su huella en el nombre (Discord guarda por dirección), y las direcciones a
-    `IMG` de bot/postulaciones.js."""
-    import tempfile
-    import requests
-    import paneles_dra as PD
-    import buzon_img as BI
-    import subir_cartas as SC
-    s = SC.sesion()
-    urls = {}
-    with tempfile.TemporaryDirectory() as tmp:
-        hechos = {'franja': BI.foto(BI.html_franja(*FRANJA), os.path.join(tmp, 'f.png')),
-                  'cartel': PD.foto(PD.html_cartel(*CARTEL), os.path.join(tmp, 'c.png'))}
-        for k, ruta in hechos.items():
-            with open(ruta, 'rb') as f:
-                png = f.read()
-            clave = 'paneles/postula-%s-%s.png' % (k, hashlib.sha256(png).hexdigest()[:10])
-            url = '%s/%s' % (SC.PUBLICA, clave)
-            if requests.head(url, timeout=20).status_code != 200:
-                r = s.put('%s/objects/%s' % (SC.API, clave), data=png, headers={'Content-Type': 'image/png'}, timeout=60)
-                if SC._ok(r, clave) is None:
-                    raise SystemExit('🔴 no subió a R2: %s' % clave)
-            urls[k] = url
-    js = io.open(JS, encoding='utf-8').read()
-    nuevo = re.sub(r"export const IMG = \{[^\n]*\};", "export const IMG = { franja: '%s', cartel: '%s' };" % (urls['franja'], urls['cartel']), js, count=1)
-    with io.open(JS, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(nuevo)
-    print('   🖼️ franja y cartel en R2; IMG de postulaciones.js %s' % ('al día' if nuevo != js else 'igual'))
-    return 0
-
-
 def _pedir(cuerpo):
     import requests
     import clave_ciclo as CC
@@ -264,8 +228,6 @@ def main():
         return sv(ver='--ver' in a)
     if '--ciclo' in a:
         return _ciclo_sv()
-    if '--imagenes' in a:
-        return imagenes()
     if '--borrar' in a:
         # la postulación de alguien (de prueba): `--borrar <discord id> [puesto]`; los mensajes de las fichas, Dlx
         quien = next((x for x in a if x.isdigit()), '')

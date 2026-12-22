@@ -17,6 +17,7 @@
 //     la página no dibuja nada y el panel no se publica.
 //   · ⚠️ Nunca DM. Las menciones que suenan van AFUERA del recuadro. En el estado sólo hay ids y nombres de la cola.
 import * as V from './vista.js';
+import * as DR from './dragon.js';
 import * as ESC from './escritas.js';
 
 export const CANAL = '1516367700648136814';              // 【🎯】buscar-batalla
@@ -167,14 +168,14 @@ export async function vuelta(o, ahora = Date.now()) {
 // ═══ 📌 EL PANEL DE buscar-batalla ═════════════════════════════════════════════════════════════════════════════════
 export function panelMsg(voz, escrita, escritaOn = true) {
   const ahora = voz + escrita ? '**' + voz + '** ' + (voz === 1 ? 'busca' : 'buscan') + ' batalla de voz' + (escritaOn ? ' · **' + escrita + '** escrita' : '')
-    : 'Nadie en la cola ahora: sé el primero y el bot te avisa cuando aparezca alguien.';
-  const botones = [V.boton('Batalla de voz', 'bb:voz', 3, { emoji: { name: '🎙️' } })];
-  if (escritaOn) botones.push(V.boton('Escrita', 'bb:esc', 1, { emoji: { name: '✍️' } }));
-  botones.push(V.boton('Salir de la cola', 'bb:salir', 2), V.enlace('En la página', PAGINA, '🌐'));
-  return { flags: V.V2, allowed_mentions: { parse: [] }, components: [
-    V.caja(V.COLOR.mag, [V.T('## 🎯 Busco batalla\nToca un botón y el bot te junta solo con alguien de tu nivel. Con la de voz abre un hilo y te dice a qué '
-      + 'cypher ir; la escrita se juega por turnos, en el hilo.\n\n' + ahora + '\n-# También desde Eventos, en la página. Es amistosa: no suma en la Liga.')]),
-    V.fila(...botones)] };
+    : 'Nadie en la cola ahora: sé el primero y el bot te avisa.';
+  return DR.panel(DR.COL.batalla, [DR.im('p_batalla', 'Busca rival'),
+    V.T('## Rapea ahora mismo\nEl bot te junta con alguien de tu nivel.'), DR.AIRE,
+    DR.fila('micro_m', 'Con voz', 'Te abre un hilo y te dice a qué cypher ir.', V.boton('Buscar', 'bb:voz', 3)),
+    escritaOn ? DR.fila('duda_a', 'Escrita', 'Por turnos, en el hilo.', V.boton('Buscar', 'bb:esc', 1)) : null,
+    V.T('👥 ' + ahora), DR.im('c_batalla'),
+    V.fila(V.boton('Salir de la cola', 'bb:salir', 2), V.enlace('En la página', PAGINA)),
+    V.T('-# Es amistosa: no suma en la Liga.')]);
 }
 export async function editarPanel(o, forzar = false) {
   const st = estadoDe(o);

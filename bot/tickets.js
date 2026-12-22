@@ -16,6 +16,7 @@
 //   · ELIMINAR es del staff, con confirmación, y guarda la transcripción antes de borrar el hilo.
 // La prueba: bot/tickets_prueba.mjs.
 import * as V from './vista.js';
+import * as DR from './dragon.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const CANAL = '1498326838576156904';              // 🎟️˚┊ticket-soporte
@@ -37,8 +38,6 @@ export const DIA_MAX = 4;
 export const HORA_MAX_TODOS = 20;
 export const TR_ENTRE_MS = 10 * 60 * 1000;
 export const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev';
-//: la franja del panel (la dibuja `bot/tickets.py --imagenes`, con el estilo de los carteles de DRA)
-export const IMG = { franja: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/ticket-franja-44e9586d91.png' };
 
 //: los tipos: nombre, emoji, de qué se trata y las preguntas del formulario `[id, etiqueta, ejemplo, estilo, max, obligatoria]`
 //: (`usuario`: un menú de personas del servidor, no un texto)
@@ -90,20 +89,23 @@ export const horaET = (ms) => new Intl.DateTimeFormat('es', { timeZone: 'America
 
 // ═══ 🖼️ EL PANEL ═══════════════════════════════════════════════════════════════════════════════════════════════════
 export const MENU = 'tk:p';
-export const TXT_PANEL = '## 🎫 Centro de soporte de DRA\n'
-  + '¿Necesitas ayuda del staff? Elige abajo de qué se trata y cuéntanos en un formulario corto. Se abre un **hilo privado** '
-  + 'sólo para ti y el staff.\n\n'
-  + Object.values(TIPOS).map((t) => '- ' + t.e + ' **' + t.n + '**: ' + (t.canal ? 'van en <#' + t.canal + '>, en la categoría del Salón'
-    : t.d.charAt(0).toLowerCase() + t.d.slice(1))).join('\n')
-  + '\n\n-# ¿Una duda rápida? Pregunta en <#' + CANAL_DUDAS + '> o mira <#' + CANAL_GUIA + '>. Un ticket cada 10 minutos, hasta ' + DIA_MAX + ' por día.';
-/** El panel: la franja, el texto, el menú de los tipos y el link a la Guía. Pura. */
-export function panelMsg(img = IMG) {
-  return { flags: V.V2, allowed_mentions: { parse: [] }, components: [
-    V.caja(V.COLOR.mag, [V.galeria(img.franja), V.T(TXT_PANEL)].filter(Boolean)),
-    V.fila({ type: 3, custom_id: MENU, placeholder: '✅ Elige de qué se trata', min_values: 1, max_values: 1,
-      options: Object.entries(TIPOS).map(([k, t]) => ({ label: t.n, value: k, description: t.d.slice(0, 100), emoji: { name: t.e } })) }),
-    V.fila(V.enlace('La Guía', V.PAGINAS + '/freestyle-rap/guia', '📖')),
-  ] };
+//: 🐉 las filas del panel (22/12/2026): `[tipo, título, una línea, el botón, estilo]`. Cada una abre su formulario (`tk:p:<tipo>`)
+export const FILAS = [
+  ['rep', 'Reportar a alguien', 'Por su conducta, sea usuario o staff.', 'Reportar', 4],
+  ['duda', 'Tengo una duda', 'Del servidor o de la Liga.', 'Preguntar', 2],
+  ['ev', 'Un evento', 'Una llave, un voto o la organización. Va en <#' + CANAL_QUEJAS + '>.', 'Ir a quejas', 2],
+  ['web', 'La página o el bot', 'Algo falla: dinos qué viste.', 'Avisar', 2],
+  ['col', 'Quiero colaborar', 'Alianzas, ideas y propuestas.', 'Proponer', 2],
+  ['ape', 'Apelar una sanción', 'Pide que la revisemos.', 'Apelar', 2],
+];
+/** El panel, con el dragón: la portada, una fila por tipo con su botón y los topes al pie. Pura. */
+export function panelMsg() {
+  return DR.panel(DR.COL.soporte, [DR.im('p_soporte', 'Te damos una mano'),
+    V.T('## ¿En qué te ayudamos?\nToca lo tuyo y cuéntanos. Se abre un **hilo privado**: sólo lo ven tú y el staff.'), DR.im('o_b0'),
+    ...FILAS.map(([k, n, d, b, st]) => DR.fila(k, n, d, TIPOS[k].canal
+      ? V.enlace(b, 'https://discord.com/channels/' + GUILD_DRA + '/' + TIPOS[k].canal) : V.boton(b, MENU + ':' + k, st))),
+    DR.im('c_soporte'),
+    V.T('-# ¿Algo rápido? Pregunta en <#' + CANAL_DUDAS + '> o mira <#' + CANAL_GUIA + '>. Un ticket cada 10 minutos, hasta ' + DIA_MAX + ' por día.')]);
 }
 
 // ═══ 📝 EL FORMULARIO ══════════════════════════════════════════════════════════════════════════════════════════════
@@ -448,9 +450,10 @@ export async function componente(i, env, ctx) {
   const [, que, hilo, n] = cid.split(':');
   const yo = idDe(i);
   if (String(i.guild_id) !== GUILD_DRA) return responder(4, V.avisoMsg('Los tickets son de DRA.'));
-  if (cid === MENU) {
-    const tipo = String(((i.data && i.data.values) || [])[0] || '');
-    if (!esTipo(tipo)) return responder(4, V.avisoMsg('Elige un tipo del menú.'));
+  // el botón de cada fila (`tk:p:rep`), o el menú de antes si alguien todavía lo tiene abierto
+  if (que === 'p') {
+    const tipo = String(hilo || ((i.data && i.data.values) || [])[0] || '');
+    if (!esTipo(tipo)) return responder(4, V.avisoMsg('Elige de qué se trata en el panel.'));
     // 📢 las quejas de eventos: a su canal, sin ticket
     if (TIPOS[tipo].canal) {
       return responder(4, V.avisoMsg(TIPOS[tipo].e + ' Las **' + TIPOS[tipo].n.toLowerCase() + '** tienen su propio canal: <#' + TIPOS[tipo].canal

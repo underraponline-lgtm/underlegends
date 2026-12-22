@@ -72,6 +72,8 @@ MODULOS = ('worker.js', 'avisos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js',
            'regreso_equipo.js',
            # 🔔 el panel de avisos de DRA (15/12/2026)
            'pings.js',
+           # 🐉 las piezas de los mensajes del dragón (22/12/2026): las usan los paneles de DRA
+           'dragon.js', 'dragon_piezas.js',
            # 🐉 los drops salvajes de los chats (15/12/2026)
            'drops_chat.js',
            # 📋 el tablero de la Directiva (15/12/2026)

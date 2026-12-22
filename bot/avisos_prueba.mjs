@@ -6725,15 +6725,15 @@ const ok = (cond, que, det) => {
   const p0 = NU.panelMsg({ comp: 3, cypher: 4 });
   const tx0 = JSON.stringify(p0);
   // 14/12/2026: el panel es de control (una sección por actividad y un menú con «Ya no puedo»), ya no «3 de 8»
-  ok((p0.flags & 32768) && !(p0.flags & 64) && /Para los nuevos/.test(tx0) && /Competencia\*\*\\n-# 3 anotados · Faltan 5 para el grupo/.test(tx0)
-    && /Cypher\*\*\\n-# 4 anotados · ✅ ¡Hay grupo!/.test(tx0) && /Entrenamiento\*\*\\n-# 0 anotados · Faltan 3/.test(tx0)
+  ok((p0.flags & 32768) && !(p0.flags & 64) && /Para los nuevos/.test(tx0) && /Competencia\\n-# 3 anotados · Faltan 5 para el grupo/.test(tx0)
+    && /Cypher\\n-# 4 anotados · ✅ ¡Hay grupo!/.test(tx0) && /Entrenamiento\\n-# 0 anotados · Faltan 3/.test(tx0)
     && ['evn:comp', 'evn:cypher', 'evn:din', 'evn:entr', 'evn:menu'].every((c) => tx0.includes('"' + c + '"')) && /"value":"no"/.test(tx0),
   'el panel: V2, público, un contador y un botón por actividad, y «Ya no puedo» en el menú', tx0.slice(0, 300));
-  ok(/Competencia\*\*\\n-# 9 anotados · ✅ ¡Hay grupo!/.test(JSON.stringify(NU.panelMsg({ comp: 9 }))), 'pasado el primer grupo, dice que hay grupo');
+  ok(/Competencia\\n-# 9 anotados · ✅ ¡Hay grupo!/.test(JSON.stringify(NU.panelMsg({ comp: 9 }))), 'pasado el primer grupo, dice que hay grupo');
   {
     const VV = await import('./vista.js');
     const largos = Array.from({ length: 60 }, (_, k) => ({ quien: '7000000000000' + String(k).padStart(5, '0'), nombre: 'Un_nombre*largo de verdad ' + k }));
-    const mp = VV.medir(NU.panelMsg({ comp: 120, cypher: 99, din: 54, entr: 33 })), ms = VV.medir(NU.staffMsg(largos, 56, 'comp'));
+    const mp = VV.medir(NU.panelMsg({ comp: 120, cypher: 99, din: 54, entr: 33 }), { filasAdentro: true }), ms = VV.medir(NU.staffMsg(largos, 56, 'comp'));
     ok(!mp.problemas.length && !ms.problemas.length && /y 20 más/.test(VV.textoV2(NU.staffMsg(largos, 56, 'comp')))
       && /Un\\_nombre\\\*largo/.test(VV.textoV2(NU.staffMsg(largos, 56, 'comp'))),
     'el panel y el aviso al staff entran en los topes de Discord, aun con 60 nombres raros', JSON.stringify([mp.problemas, ms.problemas]));
@@ -6796,7 +6796,7 @@ const ok = (cond, que, det) => {
     const pub = await (await o.fetch(new Request('https://avisos/nuevos-panel', { method: 'POST',
       body: JSON.stringify({ canal: CANAL, staff: STAFF, publicar: true }) }))).json();
     const post0 = pedidos.filter((x) => x.m === 'POST /channels/' + CANAL + '/messages');
-    ok(pub.ok && pub.nuevo && post0.length === 1 && /Competencia\*\*\\n-# 0 anotados/.test(JSON.stringify(post0[0].body)), 'publicar: un panel nuevo, en 0', JSON.stringify(pub));
+    ok(pub.ok && pub.nuevo && post0.length === 1 && /Competencia\\n-# 0 anotados/.test(JSON.stringify(post0[0].body)), 'publicar: un panel nuevo, en 0', JSON.stringify(pub));
     const pub2 = await NU.panel(o, { canal: CANAL, staff: STAFF, publicar: true });
     ok(pub2.ok && pub2.editado && pedidos.filter((x) => x.m.startsWith('POST /channels/' + CANAL)).length === 1,
       'publicar otra vez: edita el que está, no deja dos', JSON.stringify(pub2));
@@ -6805,7 +6805,7 @@ const ok = (cond, que, det) => {
     let r = await clic(1, 'cypher');
     const patch = pedidos.filter((x) => x.m === 'PATCH /channels/' + CANAL + '/messages/' + pub.msg);
     ok(r.ok && r.estado === 'anotado' && r.act === 'cypher' && r.cuentas.cypher === 1 && patch.length === 1
-      && /Cypher\*\*\\n-# 1 anotado/.test(JSON.stringify(patch[0].body)), 'con 2 eventos se anota, y el contador del panel se EDITA', JSON.stringify(r));
+      && /Cypher\\n-# 1 anotado/.test(JSON.stringify(patch[0].body)), 'con 2 eventos se anota, y el contador del panel se EDITA', JSON.stringify(r));
     r = await clic(1, 'si');
     ok(r.estado === 'anotado' && r.act === 'comp' && r.mias.join() === 'comp,cypher', 'en varias a la vez (y `evn:si` es la Competencia)', JSON.stringify(r));
     r = await clic(1, 'cypher');
@@ -6858,7 +6858,7 @@ const ok = (cond, que, det) => {
     pedidos.length = 0;
     const luego = Date.now() + 22 * 24 * 3600 * 1000;
     ok((await NU.vencerYEditar(o, luego, A.DUENO)) >= 1 && NU.lista(o, luego).n === 0
-      && pedidos.some((x) => x.m.startsWith('PATCH') && /Competencia\*\*\\n-# 0 anotados/.test(JSON.stringify(x.body))), 'a los 21 días se van solas, y el panel vuelve a 0');
+      && pedidos.some((x) => x.m.startsWith('PATCH') && /Competencia\\n-# 0 anotados/.test(JSON.stringify(x.body))), 'a los 21 días se van solas, y el panel vuelve a 0');
     ok((await NU.vencerYEditar(o, luego, A.DUENO)) === 0, 'y si no venció nada, no toca a Discord');
     for (let n = 40; n < 48; n++) await clic(n, 'comp', luego);
     ok(alStaff().length === 1, 'un grupo nuevo de 8, otro aviso');

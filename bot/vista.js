@@ -223,7 +223,7 @@ export function medir(m, o = {}) {
       ids.add(String(c.custom_id));
     }
     if (c.type === 1) {
-      // (`o.filasAdentro`: el buzón pone el botón de cada aviso debajo de ese aviso, a pedido de Dlx: bot/buzon_vista.js)
+      // (`o.filasAdentro`: el buzón pone el botón de cada aviso debajo de ese aviso, a pedido de Dlx: bot/buzon_vista.js; y los paneles del dragón las llevan entre las filas y la cola: bot/dragon.js)
       if (adentro && !o.filasAdentro) problemas.push('una fila de botones adentro del recuadro');
       if ((c.components || []).length > TOPES.porFila) problemas.push('más de 5 en una fila');
     }

@@ -38,6 +38,7 @@
 //   · EL DÍA QUE ALGUIEN CRUZA LOS 45, UN aviso en su campana (una vez: la clave lleva el día de su último evento), que
 //     el buzón de hilos privados de DRA lee (bot/buzon.js). Nunca por DM.
 import * as V from './vista.js';
+import * as DR from './dragon.js';
 // 🎀 la decoración de DRA (28/11/2026): el título, el punto blanco de cada actividad, la línea (bot/deco.js). Los dos
 // paneles viven en DRA
 import * as D from './deco.js';
@@ -181,20 +182,16 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
     const n = Number(c[a.id]) || 0;
     const hay = n >= a.grupo;
     const estado = hay ? '✅ ¡Hay grupo! Estamos armando el día' : 'Faltan ' + (meta(n, a.grupo) - n) + ' para el grupo';
-    return V.seccion('**' + a.emoji + ' ' + a.nombre + '**\n-# ' + n + (n === 1 ? ' anotado' : ' anotados') + ' · ' + estado,
+    return DR.fila(DR.ACT[a.id], a.nombre, n + (n === 1 ? ' anotado' : ' anotados') + ' · ' + estado,
       V.boton(hay ? 'Sumarme' : 'Anotarme', 'evn:' + k.pre + a.id, hay ? 3 : 1));
   });
   const p0 = (prox || [])[0];
   const a0 = p0 ? (k.act(p0.act) || { emoji: '🐣', nombre: p0.act }) : null;
   const s0 = p0 ? Math.floor(Number(p0.cuando) / 1000) : 0;
-  const proxTxt = p0 ? '📅 **Próximo:** ' + a0.emoji + ' ' + a0.nombre + ' · <t:' + s0 + ':F> (<t:' + s0 + ':R>)'
+  const prox0 = p0 ? '📅 **Próximo:** ' + a0.emoji + ' ' + a0.nombre + ' · <t:' + s0 + ':F> (<t:' + s0 + ':R>)'
     + (p0.donde ? '\n-# 📍 ' + esc(p0.donde) : '') + ((prox || []).length > 1 ? '\n-# y ' + (prox.length - 1) + ' más en «Próximos»' : '') : '';
-  const ban = k.tipo === 'nuevos' ? BANNERS.nuevos : '';
-  // 🔔 al costado de la fecha, «Avísame» (Dlx, 14/12/2026): un privado 30 minutos antes, sólo a quien lo toca
-  const dentro = [V.T('## ' + k.emoji + ' ' + k.nombre + '\n' + intro), V.sep(), ...secs, V.sep(),
-    ...(proxTxt ? [p0.id ? V.seccion(proxTxt, V.boton('Avísame', 'evn:av-' + p0.id, 2, { emoji: { name: '🔔' } })) : V.T(proxTxt)] : []),
-    V.T('-# ' + pie)];
-  if (ban) dentro.push(V.galeria({ media: { url: ban }, description: k.nombre }));
+  // 🐉 con el dragón (22/12/2026): la portada, las filas, la cola y al final el menú o «Ya no puedo»
+  const c0 = k.tipo === 'nuevos' ? 'nuevos' : 'regreso';
   const filas = k.tipo === 'nuevos'
     ? [{ type: 1, components: [{ type: 3, custom_id: 'evn:menu', placeholder: '☰ Más opciones…', min_values: 1, max_values: 1, options: [
       { label: 'Mis anotaciones', value: 'mias', description: 'En cuáles estás y cuándo es', emoji: { name: '🙋' } },
@@ -202,8 +199,11 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
       { label: '¿Qué es cada una?', value: 'que', description: 'Competencia, cypher, dinámica y entrenamiento', emoji: { name: '❓' } },
       { label: 'Ya no puedo', value: 'no', description: 'Salir de todas las actividades', emoji: { name: '🚪' } },
     ] }] }]
-    : [[V.boton('Ya no puedo', 'evn:' + k.pre + 'no', 2)]];
-  return V.mensaje({ color: V.COLOR.verde, efimero: false, filas, dentro });
+    : [V.fila(V.boton('Ya no puedo', 'evn:' + k.pre + 'no', 2))];
+  // 🔔 al costado de la fecha, «Avísame» (Dlx, 14/12/2026): un privado 30 minutos antes, sólo a quien lo toca
+  return DR.panel(DR.COL[c0], [DR.im('p_' + c0, k.nombre), V.T(intro), DR.AIRE, ...secs,
+    prox0 ? (p0.id ? V.seccion(prox0, V.boton('Avísame', 'evn:av-' + p0.id, 2, { emoji: { name: '🔔' } })) : V.T(prox0)) : null,
+    DR.im('c_' + c0), ...filas, V.T('-# ' + pie)]);
 }
 
 /** 🎨 La imagen abajo de todo (después de los botones), como el anuncio de los 3.000. Sin imagen, el mensaje igual. Pura. */
@@ -214,16 +214,14 @@ export function conImagen(m, url, que) {
 
 /** 🐣 El panel del canal, en V2 y público: `cuentas` es `{actividad: anotados}`. Lo arma el objeto al publicarlo y en cada cambio. */
 export function panelMsg(cuentas, prox = []) {
-  return panelDe(TIPOS.nuevos, cuentas, 'Sólo para quienes tienen ' + MAX_EVENTOS + ' eventos o menos. Anótate y, cuando se arme el grupo, te avisamos acá con el día.',
+  return panelDe(TIPOS.nuevos, cuentas, '## Empieza con gente como tú\nPara quienes tienen ' + MAX_EVENTOS + ' eventos o menos. Anótate y, cuando se arme el grupo, te avisamos aquí con el día.',
   'Toca otra vez para salir. La anotación dura ' + DIAS + ' días.', prox);
 }
 
 /** 🔁 El panel «De regreso», igual de público, con sus actividades y sus botones `evn:v-…` */
 export function panelVuelveMsg(cuentas) {
-  return panelDe(TIPOS.vuelve, cuentas, 'Hace un tiempo que no juegas y te guardamos un lugar. Actividades sólo para los que'
-    + ' vuelven: anótate en las que quieras y cuando se arme el grupo te avisamos con el día y la hora. Volver es más fácil'
-    + ' con otros que también vuelven.',
-  'Toca una para entrar o salir. La anotación dura ' + DIAS + ' días.');
+  return panelDe(TIPOS.vuelve, cuentas, '## Te guardamos un lugar\nVolver es más fácil con otros que también vuelven. Anótate y te avisamos el día y la hora.',
+    'Toca otra vez para salir. La anotación dura ' + DIAS + ' días.');
 }
 const panelMsgDe = (k, c, o = null) => (k.tipo === 'vuelve' ? panelVuelveMsg(c) : panelMsg(c, o ? proximos(o) : []));
 

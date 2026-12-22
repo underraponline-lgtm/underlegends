@@ -18,8 +18,8 @@ ok(BB.vozDe(950, 1010) === BB.VOZ.primeros && BB.vozDe(1000, 1150) === BB.VOZ.in
   && BB.vozDe(null, 1120) === BB.VOZ.avanzado
   && BB.vozDe(null, null) === BB.VOZ.general, 'el cypher por nivel: primeros pasos, intermedio, avanzado; sin ELO, el general');
 const pm = BB.panelMsg(2, 1, true);
-ok(!entra(pm) && JSON.stringify(pm.allowed_mentions) === '{"parse":[]}' && /bb:voz/.test(JSON.stringify(pm)) && /bb:esc/.test(JSON.stringify(pm))
-  && V.textoV2(pm).includes('**2** buscan'), 'el panel: cuántos buscan, voz y escrita, sin sonar a nadie', entra(pm));
+ok(!V.medir(pm, { filasAdentro: true }).problemas.length && JSON.stringify(pm.allowed_mentions) === '{"parse":[]}' && /bb:voz/.test(JSON.stringify(pm)) && /bb:esc/.test(JSON.stringify(pm))
+  && V.textoV2(pm).includes('**2** buscan'), 'el panel: cuántos buscan, voz y escrita, sin sonar a nadie', V.medir(pm, { filasAdentro: true }).problemas);
 ok(!/bb:esc/.test(JSON.stringify(BB.panelMsg(0, 0, false))) && V.textoV2(BB.panelMsg(0, 0, false)).includes('Nadie'), 'sin las impoescritas prendidas, sólo voz');
 const hm = BB.hiloMsg({ quien: A, nombre: 'Nube' }, { quien: B, nombre: 'Zurdo' }, BB.VOZ.intermedio);
 ok(hm.components[0].content === '<@' + A + '> vs <@' + B + '>' && hm.allowed_mentions.users.join() === A + ',' + B

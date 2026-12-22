@@ -20,6 +20,7 @@
 //   · Una postulación abierta por puesto; las respuestas se guardan 90 días y se van con «olvidarme».
 // La prueba: bot/postulaciones_prueba.mjs.
 import * as V from './vista.js';
+import * as DR from './dragon.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const CANAL_DRA = '1501046162025611285';          // 💼˚┊postulaciones
@@ -41,8 +42,6 @@ export const HORA_MAX_TODOS = 30;
 export const CANAL_VERIFICAR = '1506094409438199988';    // •「✅」verificate-aqui
 export const CANAL_TICKETS = '1498326838576156904';      // 🎟️˚┊ticket-soporte
 export const R2 = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev';
-//: las imágenes del panel (las dibuja `bot/postulaciones.py --imagenes`, con el estilo de los carteles de DRA)
-export const IMG = { franja: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/postula-franja-d707c4b72b.png', cartel: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/postula-cartel-de971d69ba.png' };
 
 //: los puestos: clave, nombre, emoji, de qué se trata, la pregunta propia (etiqueta ≤45, ejemplo ≤100) y el rol de DRA
 export const PUESTOS = {
@@ -85,30 +84,21 @@ export function puedeDecidir(i) {
 
 // ═══ 🖼️ EL PANEL ═══════════════════════════════════════════════════════════════════════════════════════════════════
 export const MENU = 'pos:p';
-export const TXT_PANEL = '## 📋 Centro de postulaciones de DRA\n'
-  + '¿Quieres ser parte del equipo que hace la Liga? Elige abajo a qué te postulas: es un formulario corto.\n\n'
-  + Object.values(PUESTOS).map((p) => '- ' + p.e + ' **' + p.n + '**: ' + p.d.toLowerCase()).join('\n') + '\n\n'
-  + '🌎 **Una postulación, todos los servidores.** Al final eliges si la mandas sólo a DRA o también a los servidores de la '
-  + 'Liga que tienen las postulaciones abiertas. Cada uno decide la suya.\n'
-  + '-# Primero verifícate en <#' + CANAL_VERIFICAR + '>. ¿Dudas? <#' + CANAL_TICKETS + '>.';
-/** El mensaje del panel: la franja, el texto, el cartel, el menú de los puestos y los dos botones. Pura. */
-export function panelMsg(img = IMG) {
-  return {
-    flags: V.V2, allowed_mentions: { parse: [] },
-    components: [
-      V.caja(V.COLOR.mag, [V.galeria(img.franja), V.T(TXT_PANEL), V.galeria(img.cartel)].filter(Boolean)),
-      V.fila({ type: 3, custom_id: MENU, placeholder: '✅ Elige a qué te postulas', min_values: 1, max_values: 1,
-        options: Object.entries(PUESTOS).map(([k, p]) => ({ label: p.n, value: k, description: p.d, emoji: { name: p.e } })) }),
-      V.fila(V.boton('¿Cómo postularse?', 'pos:como', 1, { emoji: { name: '📝' } }),
-        V.boton('Beneficios', 'pos:ben', 3, { emoji: { name: '🌟' } })),
-    ],
-  };
+/** El panel, con el dragón (22/12/2026): la portada, un puesto por fila con su botón (`pos:p:<puesto>`) y los dos de saber más. Pura. */
+export function panelMsg() {
+  return DR.panel(DR.COL.postulaciones, [DR.im('p_postulaciones', 'Únete al equipo'),
+    V.T('## ¿Qué te gustaría hacer?\nEs un formulario corto. **Una postulación, todos los servidores**: al final eliges si va sólo a DRA o también a los que buscan gente.'),
+    DR.im('o_c0'),
+    ...Object.entries(PUESTOS).map(([k, p]) => DR.fila(k, p.n, p.d + '.', V.boton('Postularme', MENU + ':' + k, 2))),
+    DR.im('c_postulaciones'),
+    V.fila(V.boton('¿Cómo funciona?', 'pos:como', 1), V.boton('Beneficios', 'pos:ben', 2)),
+    V.T('-# Primero verifícate en <#' + CANAL_VERIFICAR + '>. ¿Dudas? <#' + CANAL_TICKETS + '>.')]);
 }
 /** «¿Cómo postularse?» (efímero). `n`: a cuántos servidores más llega hoy. Pura. */
 export function comoMsg(n = 0) {
   return V.mensaje({ color: V.COLOR.mag, efimero: true, dentro: [V.T('### 📝 ¿Cómo postularse?\n'
     + '1. Verifícate en <#' + CANAL_VERIFICAR + '> (el rol Miembro): la postulación va con tu AKA y tu país del padrón.\n'
-    + '2. Elige el puesto en el menú y responde el formulario: tu experiencia, tu disponibilidad, por qué quieres entrar y '
+    + '2. Toca «Postularme» en tu puesto y responde el formulario: tu experiencia, tu disponibilidad, por qué quieres entrar y '
     + 'una pregunta del puesto.\n'
     + '3. Al final eliges **sólo DRA** o **DRA y ' + (n > 0 ? n + ' servidores más' : 'los demás servidores') + '** de la Liga '
     + 'con postulaciones abiertas.\n'
@@ -494,7 +484,7 @@ export function bienvenidaMsg(p) {
   const P = PUESTOS[p.puesto] || { n: 'staff', e: '📝' };
   return { flags: V.V2, allowed_mentions: { users: [String(p.quien)] }, components: [V.T('🎉 <@' + p.quien + '>'),
     V.caja(V.COLOR.verde, [V.T('### ' + P.e + ' ¡Bienvenido al staff de DRA!\n**' + seguro(p.aka || p.nombre || 'Alguien', 40) + '** entra como **' + P.n
-      + '**. ¿Tú también quieres? Elige tu puesto en el menú del panel de arriba.'
+      + '**. ¿Tú también quieres? Toca «Postularme» en el panel de arriba.'
       + (p.puesto === 'jur' ? '\n-# 📋 Para juzgar: la hoja oficial de puntuación de Under Legends (seis patrones por ronda y réplica).' : ''))])]
     // 📋 al Jurado, la hoja de Krish (29/11/2026, Dlx: «que alguna funcionalidad nuestra lleve a eso»): no guarda nada, es su planilla
     .concat(p.puesto === 'jur' ? [V.fila(V.enlace('Hoja de puntuación', HOJA_JURADO, '📋'))] : []) };
@@ -545,9 +535,10 @@ export async function componente(i, env, ctx, H = {}) {
   const yo = idDe(i);
   if (que === 'como') return responder(4, comoMsg((await destinos(env)).length));
   if (que === 'ben') return responder(4, beneficiosMsg());
-  if (cid === MENU) {
-    const puesto = String(((i.data && i.data.values) || [])[0] || '');
-    if (!esPuesto(puesto)) return responder(4, V.avisoMsg('Elige un puesto del menú.'));
+  // el botón de cada puesto (`pos:p:jur`), o el menú de antes si alguien todavía lo tiene abierto
+  if (que === 'p') {
+    const puesto = String(id || ((i.data && i.data.values) || [])[0] || '');
+    if (!esPuesto(puesto)) return responder(4, V.avisoMsg('Elige un puesto en el panel.'));
     if (String(i.guild_id) !== GUILD_DRA) return responder(4, V.avisoMsg('Las postulaciones se mandan desde DRA.'));
     const roles = ((i.member && i.member.roles) || []).map(String);
     if (!roles.includes(ROL_MIEMBRO)) {

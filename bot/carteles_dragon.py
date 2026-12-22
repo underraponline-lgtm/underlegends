@@ -35,6 +35,7 @@ except AttributeError:
 WEB = 'https://underlegends.pages.dev/freestyle-rap'
 DRA = 'https://discord.com/channels/841017460341604382/'
 PIEZAS = os.path.join(BASE, 'datos', 'dragon_piezas.json')      # {img: {nombre: url}, emo: {nombre: id}}
+PIEZAS_JS = os.path.join(SCR, 'dragon_piezas.js')               # lo mismo, para el Worker (bot/dragon.js)
 V2 = 1 << 15
 
 
@@ -134,7 +135,31 @@ MENSAJES = {
         _r('corazon_m', 'Tus redes', 'En tu perfil las ve todo el que entra.', _b('Ponerlas', WEB + '/cuenta')),
         _r('micro_a', 'Compite grabado', 'Los eventos grabados salen en nuestras redes.', _b('Ver', DRA + '1574674136167354470')),
         _im('c_promo', 'La cola del dragón')]),
+    # 🛍️ la presentación de la Tienda; la vitrina de cada día y «Todo lo de la Tienda» son otros mensajes (bot/buzon_dc.py)
+    'tienda': ('tienda', 0xE7B622, [
+        _im('p_tienda', 'La Tienda'),
+        _t('## Ponle estilo a tu carta\nMarcos, fondos y TAGs con tus **Puntos de Tienda**.'), _im('o_c1', 'El dragón'),
+        _r('huevo_m', 'Las tapadas', 'Destápalas gratis: puede salir algo sólo para ti.', _b('Mis ofertas', 'bzn:vit', 1)),
+        _r('moneda_v', 'Tus Puntos', 'Cómo se ganan y en qué se gastan.', _b('Ver más', 'faq:tienda')),
+        _r('cartas_a', 'Lo que ya tienes', 'Póntelo cuando quieras.', _b('Inventario', WEB + '/inventario')),
+        _im('c_tienda', 'La cola del dragón'), _fila(_b('Abrir la Tienda', WEB + '/tienda')),
+        _t('-# Abajo está la vitrina de hoy: cambia todos los días a las 12 AM ET.')]),
 }
+
+
+def cuerpo_mw(archivo):
+    """💀 El mensaje de arriba de Most Wanted: la portada, qué se puede hacer y, adentro, la imagen de los cazadores (`archivo`,
+    que va adjunta y cambia con el ranking). ⚠️ No es un mensaje nuevo abajo: ahí va Se busca, que es lo primero que se ve
+    al entrar (Dlx, 06/12/2026)."""
+    return {'flags': V2, 'content': None, 'embeds': [], 'attachments': [{'id': 0, 'filename': archivo}], 'allowed_mentions': {'parse': []},
+            'components': [{'type': 17, 'accent_color': 0xC98A3A, 'components': [
+                _im('p_mw', 'Se busca'),
+                _t('## Los más buscados\nCada semana hay nuevos. Le ganas a uno y te llevas su recompensa.'), AIRE,
+                _r('mira_m', '¿Te buscan?', 'Mira tu precio y a quién puedes cazar.', _b('Mi Most Wanted', 'mw:yo', 1)),
+                _r('moneda_v', 'Ponle precio', 'A la cabeza que quieras.', _b('Ir', WEB + '/tienda')),
+                _r('copa_d', 'Los cazadores', 'Quién ha cobrado más.', _b('Ver', WEB + '/ranking/mw')),
+                {'type': 12, 'items': [{'media': {'url': 'attachment://' + archivo}, 'description': 'Los cazadores'}]},
+                _im('c_mw', 'La cola del dragón')]}]}
 
 
 def cuerpo(clave, menciones=lambda x: x):
@@ -156,8 +181,16 @@ def faltan_piezas():
     return sorted(set(re.findall(r'<:dr_(\w+):0>', s))) + (['una imagen'] if '"url": ""' in s else [])
 
 
+def js_de(d):
+    """Las piezas para el Worker. Pura."""
+    return ('// 🐉 LO ESCRIBE `python bot/carteles_dragon.py --subir <carpeta>` (no se edita a mano): las imágenes y los íconos de los\n'
+            '// mensajes del dragón. Lo usa bot/dragon.js\n'
+            'export const IMG = %s;\nexport const EMO = %s;\n') % tuple(json.dumps(d[k], ensure_ascii=False, indent=1, sort_keys=True) for k in ('img', 'emo'))
+
+
 def subir(carpeta):
-    """`p_*.png`, `c_*.png` y `o_*.png` a R2 en WebP, `valor-*.webp` tal cual, y `k_*.png` como emojis del bot."""
+    """`p_*.png`, `c_*.png` y `o_*.png` a R2 en WebP; los `p_*.webp` (las portadas que se mueven) y `valor-*.webp`, tal cual;
+    y `k_*.png` como emojis del bot. Deja las direcciones en `PIEZAS` y en `PIEZAS_JS`."""
     import base64
     import glob
     from concurrent.futures import ThreadPoolExecutor
@@ -171,11 +204,12 @@ def subir(carpeta):
 
     def una(f):
         n = os.path.splitext(os.path.basename(f))[0]
-        r = os.path.join(tmp, n + '.webp')
-        Image.open(f).save(r, quality=88, method=5)
+        r = f if f.endswith('.webp') else os.path.join(tmp, n + '.webp')
+        if r != f:
+            Image.open(f).save(r, quality=88, method=5)
         h = hashlib.sha256(open(r, 'rb').read()).hexdigest()[:8]
         return n, kit.subir(r, 'dragon/%s-%s.webp' % (n, h), 'image/webp')
-    fs = [f for g in ('p_*.png', 'c_*.png', 'o_*.png') for f in glob.glob(os.path.join(carpeta, g))]
+    fs = [f for g in ('p_*.png', 'p_*.webp', 'c_*.png', 'o_*.png') for f in glob.glob(os.path.join(carpeta, g))]
     with ThreadPoolExecutor(4) as ex:
         for n, u in ex.map(una, fs):
             d['img'][n] = u
@@ -197,6 +231,7 @@ def subir(carpeta):
     with io.open(PIEZAS, 'w', encoding='utf-8', newline='\n') as fh:
         json.dump(d, fh, ensure_ascii=False, indent=1, sort_keys=True)
         fh.write('\n')
+    io.open(PIEZAS_JS, 'w', encoding='utf-8', newline='\n').write(js_de(d))
     print('   %d imágenes y %d íconos' % (len(d['img']), len(d['emo'])))
     return 0
 
@@ -220,8 +255,10 @@ def _self_check():
     js = io.open(os.path.join(SCR, 'faq_dc.js'), encoding='utf-8').read()
     pjs = io.open(os.path.join(SCR, 'pase_dc.js'), encoding='utf-8').read()
     sabe = set(re.findall(r"'(faq:\w+)'", js[js.index('export const ACCIONES'):js.index('const TXT')])) | \
-        set(re.findall(r"'(pse:\w+)'", pjs[pjs.index('export const ACCIONES'):][:200]))
+        set(re.findall(r"'(pse:\w+)'", pjs[pjs.index('export const ACCIONES'):][:200])) | {'bzn:vit'}
+    ok(io.open(PIEZAS_JS, encoding='utf-8').read() == js_de(P), 'las piezas del Worker (dragon_piezas.js) son las mismas')
     ok(not faltan_piezas(), 'cada imagen y cada ícono está subido %s' % (faltan_piezas() or ''))
+    ok('"url": ""' not in json.dumps(cuerpo_mw('x.png')) and sum(cuenta(x) for x in cuerpo_mw('x.png')['components']) <= 40, 'Most Wanted: con todas sus piezas y dentro de los topes')
     for k in MENSAJES:
         c = cuerpo(k)
         bs = todas(c, 2)

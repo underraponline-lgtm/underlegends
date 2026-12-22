@@ -716,14 +716,6 @@ CARTELES = [
      'Escribe `/card` acá para mostrar las tuyas, o toca **Mi tarjeta** para verla sólo tú.',
      # 🃏 «Mi tarjeta» es el botón del buzón (`bzn:card`, bot/buzon_botones.js): la misma carta de `/card`, sólo para quien toca
      [('Mi tarjeta', 'cid:bzn:card', '🃏'), ('Ver las tarjetas', WEB + '/tarjetas'), ('Personalizar la mía', WEB + '/inventario')], ''),
-    ('tienda', 'tienda', 'Gasta tus Puntos', 'Tienda', 'La vitrina cambia cada día',
-     'Marcos, fondos, TAGs y más para tu carta y tu perfil, con tus **Puntos de Tienda**.\n'
-     'La vitrina cambia cada día y sus primeras piezas llegan tapadas: destápalas gratis, puede salir algo sólo para ti.\n'
-     # 🛒 (28/11/2026) abajo, la vitrina de hoy: las piezas que no vienen tapadas, con Comprar, Más opciones y Probarme
-     'Abajo está **la vitrina de hoy** (las piezas que no vienen tapadas) y **dos más del catálogo** que cambian cada día: '
-     'cada una con **Comprar**, **Más opciones** y **Probarme**. Toca **Mis ofertas** para ver lo tuyo.',
-     # 🛍️ «La vitrina de hoy» es el botón del buzón (`bzn:vit`, bot/buzon_botones.js): cuatro piezas de verdad, sólo a quien toca
-     [('Mis ofertas', 'cid:bzn:vit', '🎁'), ('Ir a la Tienda', WEB + '/tienda'), ('Mi inventario', WEB + '/inventario')], ''),
     ('rimas', 'mejoresrimas', 'Las mejores', 'Rimas', 'Los videos de cada evento',
      'Los mejores momentos de las batallas de cada evento, en video y con quién es quién.',
      [('Ver los videos', WEB + '/reels')], ''),
@@ -880,7 +872,10 @@ def boton_dc(b):
 def cuerpo_panel(clave, botones, texto=''):
     """El mensaje de un panel, sin la imagen (va como adjunto, `files[0]`): su texto (los carteles; los de datos, ninguno),
     SIN EMBED y con sus botones. `embeds: []` saca el embed de un mensaje que ya lo tenía, y `attachments` deja sólo la
-    imagen nueva."""
+    imagen nueva. 🐉 El de los cazadores de Most Wanted lleva además la portada del dragón (bot/carteles_dragon.py)."""
+    if clave == 'mw_caz':
+        import carteles_dragon as CD
+        return CD.cuerpo_mw(clave + '.png')
     return {'content': texto or '', 'embeds': [], 'attachments': [{'id': 0, 'filename': clave + '.png'}],
             'allowed_mentions': {'parse': []},
             'components': [{'type': 1, 'components': [boton_dc(b) for b in botones[:5]]}]}
@@ -898,6 +893,11 @@ def firma_de(htm, texto='', botones=None):
 #: los carteles NUEVOS salen la primera vez sólo con el sí de Dlx a la vista previa (`--aplicar --prender`), igual que los
 #: paneles el 13/10: sin esto, el ciclo siguiente al push los mandaba solos. Una vez que tienen su mensaje, se editan solos
 PIDEN_SI = {x[0] for x in CARTELES} | {'mw_caz', 'mw_pre'}   # los de Most Wanted (06/12/2026), con el sí de Dlx
+
+
+def CD_firma(c):
+    import carteles_dragon as CD
+    return CD.firma(c)
 
 
 def poner_dragon(estado, canales, hm, api):
@@ -977,6 +977,8 @@ def aplicar():
         # ⚠️ CON LA FORMA EN LA FIRMA: los que salieron en un embed tienen que volver a mandarse como adjunto aunque la
         # imagen sea la misma (`FORMA`). Y con el canal: si el panel se mudó (la semana, 28/11), se manda en el nuevo
         firma = firma_de(htm, texto, botones)
+        if clave == 'mw_caz':
+            firma += '-' + CD_firma(cuerpo_panel(clave, botones))
         if antes.get('firma') == firma and antes.get('msg') and antes.get('canal') == canal:
             print('  %-13s igual: no se toca' % clave)
             continue
@@ -1057,7 +1059,7 @@ def _self_check():
     ok([b['n'] for b in _s['b']] == ['B', 'C'] and [b['n'] for b in _c['b']] == ['A', 'D'],
        'Se busca en dos: los sueltos y los que cayeron, cada uno del que más vale al que menos')
     ok(len({p[1] for p in ps if p[0].startswith('mw')}) == 1, 'los tres de Most Wanted van en el mismo canal, uno debajo del otro')
-    ok(len(carteles) == len(CARTELES) == 5 and len({p[0] for p in ps}) == len(ps), 'los cinco carteles que quedan, cada uno con su clave (los otros siete son del dragón)')
+    ok(len(carteles) == len(CARTELES) == 4 and len({p[0] for p in ps}) == len(ps), 'los cuatro carteles que quedan, cada uno con su clave (los otros ocho son del dragón)')
     ok(all(1 <= len(p[3]) <= 5 and all(b[1].startswith('https://underlegends.pages.dev/') or (es_accion(b) and b[1][4:] in ACCIONES)
                                        for b in p[3]) for p in ps),
        'cada uno con 1 a 5 botones: links a la página o acciones que el Worker conoce (ACCIONES)')
@@ -1066,8 +1068,7 @@ def _self_check():
     # el Pase es del dragón desde el 22/12 (bot/carteles_dragon.py): acá quedan sus botones, para probar cómo se arman
     pb = [('Mi Pase', 'cid:pse:pase', '🎫'), ('Mis Tareas', 'cid:pse:tareas', '🎯'), ('El track', 'cid:pse:track', '🗺️'), ('Abrir mi Pase', WEB + '/pase')]
     dp = dict((p[0], p[3]) for p in ps)
-    ok(dp['tienda'][0][1] == 'cid:bzn:vit' and dp['tarjeta'][0][1] == 'cid:bzn:card',
-       'la Tienda lleva «La vitrina de hoy» y Tu tarjeta «Mi tarjeta» (los botones del buzón, sin copiar lo que hacen)')
+    ok(dp['tarjeta'][0][1] == 'cid:bzn:card', 'Tu tarjeta lleva «Mi tarjeta» (el botón del buzón, sin copiar lo que hace)')
     cp = cuerpo_panel('pase', pb)['components'][0]['components']
     ok([c['style'] for c in cp] == [2, 2, 2, 5] and cp[0]['custom_id'] == 'pse:pase' and cp[0]['emoji'] == {'name': '🎫'}
        and 'url' not in cp[0] and 'custom_id' not in cp[3], 'los botones que actúan van grises y con su custom_id; el link, link')

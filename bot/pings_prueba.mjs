@@ -9,7 +9,7 @@ const ok = (c, t, extra) => {
   else { fallas += 1; console.log('  🔴 ' + t + (extra !== undefined ? '\n     ' + String(extra).slice(0, 400) : '')); }
 };
 const p = PG.panelMsg();
-const r = V.medir(p);
+const r = V.medir(p, { filasAdentro: true });
 ok(!r.problemas.length && JSON.stringify(p.allowed_mentions) === '{"parse":[]}' && JSON.stringify(p).includes('pg:sel') && JSON.stringify(p).includes('pg:ok'),
   'el panel: entra en Discord, nadie suena, con el menú y «Listo»', r.problemas.join(', '));
 const [A, B, C] = PG.PINGS.map((x) => x.id);

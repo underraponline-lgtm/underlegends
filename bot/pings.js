@@ -9,7 +9,7 @@
 // ⚠️ Lo hace el Worker sin el objeto: los roles se ponen y se sacan con la API de Discord, y los que la persona ya tiene
 // vienen en la interacción (`i.member.roles`). ⚠️ Sólo toca los roles de esta lista y el temporal: nada más.
 import * as V from './vista.js';
-import { BANNERS } from './banners_dra.js';
+import * as DR from './dragon.js';
 
 export const GUILD = '841017460341604382';
 //: el rol temporal que deja ver el canal (lo reparte Dlx con Dyno)
@@ -42,18 +42,16 @@ const UA = 'DiscordBot (https://underlegends.pages.dev, 1)';
 
 /** 🎛️ El panel (V2, público y fijo): el banner, el menú y «Listo». Pura. */
 export function panelMsg() {
-  const dentro = [V.T('## 🔔 Elige tus avisos y tu perfil\n-# Marca de qué quieres enterarte en DRA (lo que no marques no te va a sonar) y quién eres.')];
-  if (BANNERS['elegir-avisos']) dentro.push(V.galeria({ media: { url: BANNERS['elegir-avisos'] }, description: 'Elige tus avisos' }));
-  dentro.push(V.T('-# 1. Marca tus avisos y tu perfil en los menús.\n-# 2. Hombre o mujer se elige una sola vez.\n-# 3. Toca **✅ Listo** y este canal se cierra para ti.'));
-  return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro, filas: [
-    { type: 1, components: [{ type: 3, custom_id: 'pg:sel', placeholder: '🔔 Marca tus avisos', min_values: 0, max_values: PINGS.length,
-      options: PINGS.map((p) => ({ label: p.n, value: p.id, description: p.d, emoji: { name: p.e } })) }] },
-    { type: 1, components: [{ type: 3, custom_id: 'pg:perfil', placeholder: '🎭 Tu perfil', min_values: 0, max_values: PERFIL.length,
-      options: PERFIL.map((p) => ({ label: p.n, value: p.id, description: p.d, emoji: { name: p.e } })) }] },
-    { type: 1, components: [{ type: 3, custom_id: 'pg:genero', placeholder: '👤 Hombre o mujer (se elige una sola vez)', min_values: 1, max_values: 1,
-      options: GENERO.map((p) => ({ label: p.n, value: p.id, emoji: { name: p.e } })) }] },
-    [V.boton('Listo', 'pg:ok', 3, { emoji: { name: '✅' } }), V.boton('Ver los míos', 'pg:ver', 2, { emoji: { name: '👀' } })],
-  ] });
+  const menu = (id, ph, min, max, xs) => V.fila({ type: 3, custom_id: id, placeholder: ph, min_values: min, max_values: max,
+    options: xs.map((p) => Object.assign({ label: p.n, value: p.id, emoji: { name: p.e } }, p.d ? { description: p.d } : {})) });
+  return DR.panel(DR.COL.avisos, [DR.im('p_avisos', 'Qué quieres saber'),
+    V.T('## Tú eliges qué te suena\nLo que no marques, no te llega.'), DR.AIRE,
+    menu('pg:sel', '🔔 Marca tus avisos', 0, PINGS.length, PINGS),
+    menu('pg:perfil', '🎭 Tu perfil', 0, PERFIL.length, PERFIL),
+    menu('pg:genero', '👤 Hombre o mujer (una sola vez)', 1, 1, GENERO),
+    DR.im('c_avisos'),
+    V.fila(V.boton('Listo', 'pg:ok', 3, { emoji: { name: '✅' } }), V.boton('Ver los míos', 'pg:ver', 2)),
+    V.T('-# Al tocar Listo, este canal se cierra para ti.')]);
 }
 
 /** Lo que cambia para quedar con `elegidos`: `{poner, sacar}` (sólo roles de la lista). Pura. */

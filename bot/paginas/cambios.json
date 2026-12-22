@@ -10,6 +10,16 @@
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+  {
+   "version": "9.43",
+   "dia": "2026-12-22",
+   "cuando": "2026-12-22T11:35:00-05:00",
+   "titulo": "Más mensajes de DRA con el dragón",
+   "items": [
+    "Soporte, Verifícate, Postulaciones, Buscar batalla, la Tienda, Most Wanted y los avisos de DRA estrenan diseño, con un botón al lado de cada opción.",
+    "«Quiénes somos» muestra a más gente de la Liga: ahora también en la cola del dragón."
+   ]
+  },
     {
      "version": "9.42",
      "dia": "2026-12-22",

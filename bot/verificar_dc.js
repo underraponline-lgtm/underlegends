@@ -27,6 +27,7 @@
 // ⚠️ NADA DE ESTO TRABA CHATEAR NI JUGAR: sólo pone roles.
 // ⚠️ El texto público va en «tú» (YAGPDB usaba «vos» en algunos lados).
 import * as V from './vista.js';
+import * as DR from './dragon.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const ROL_MIEMBRO = '1101257512273055745';   // ◢◤🏴◥◣ Miembro (= `verificados.ROL_MIEMBRO`)
@@ -144,14 +145,13 @@ export const imgValida = (u) => typeof u === 'string' && u.startsWith(R2_PANELES
  * 🎤 El panel del canal, público, en V2. Un solo mensaje: la herramienta lo edita si ya está. `img`: el banner de Dlx
  * (bot/paneles_img/verificate.png, 16:9) arriba de todo, como galería: un banner se lee mejor que una miniatura
  */
-export function panelMsg(img = '') {
-  return V.mensaje({ color: V.COLOR.mag, efimero: false, dentro: [
-    imgValida(img) ? V.galeria(img) : null,
-    V.T('## 🎤 Entrada al Flow 🔥'),
-    V.T('¡Te damos la bienvenida a **Under Legends**! Para entrar a este reino de rimas y beats, verifícate: elige tu país '
-      + 'en el menú de abajo y sigue los pasos. Es un minuto.'),
-    V.T('-# ¿Tu país no está en la lista? Avísale a un admin.'),
-  ], filas: [[menuPaises('vdc:pais', '🌎 Elige tu país')]] });
+export function panelMsg() {
+  return DR.panel(DR.COL.verificate, [DR.im('p_verificate', 'Verifícate'), V.T('## Entra a la Liga en un minuto'),
+    DR.fila('n1', 'Elige tu país', 'En el menú de abajo. Es la bandera que lleva tu tarjeta.'),
+    DR.fila('n2', 'Sigue los pasos', 'El bot te los va mostrando, sólo a ti.'),
+    DR.fila('n3', 'Sale tu tarjeta', 'La de Servidor, con tu foto y tu nombre.'),
+    DR.im('c_verificate'), V.fila(menuPaises('vdc:pais', '🌎 Elige tu país')),
+    V.T('-# ¿Tu país no está en la lista? Avísale a un admin.')]);
 }
 export const menuPaises = (id, ph) => ({ type: 3, custom_id: id, placeholder: ph, min_values: 1, max_values: 1,
   options: PAISES.map(([cc, , n]) => ({ label: n, value: cc, emoji: { name: bandera(cc) } })) });
@@ -620,7 +620,7 @@ export async function ruta(req, env) {
   const c = await fetch(`${API}/channels/${d.canal}`, { headers: bot(env) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (!c || c.guild_id !== GUILD_DRA) return json({ error: 'canal' }, 400);
   if (d.img && !imgValida(d.img)) return json({ error: 'img' }, 400);
-  const cuerpo = JSON.stringify(panelMsg(d.img || ''));
+  const cuerpo = JSON.stringify(panelMsg());
   const h = bot(env, { 'content-type': 'application/json' });
   if (d.msg) {
     const r = await fetch(`${API}/channels/${d.canal}/messages/${d.msg}`, { method: 'PATCH', headers: h, body: cuerpo }).catch(() => null);

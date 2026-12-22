@@ -2,7 +2,7 @@
 """✅ EL PANEL DE VERIFICACIÓN DE DRA, CON NUESTRO BOT (28/11/2026).
 
     python herramientas/verificar_dc_panel.py             qué haría, sin tocar nada (sólo lee Discord)
-    python herramientas/verificar_dc_panel.py --publicar  sube el banner a R2 (si cambió) y publica el panel UNA vez,
+    python herramientas/verificar_dc_panel.py --publicar  publica el panel UNA vez,
                                                           o pone al día el que ya está
     python herramientas/verificar_dc_panel.py --sembrar   los AKA de los Miembros de DRA («X | AKA») al objeto, para
                                                           que nadie nuevo tome el de alguien que ya está
@@ -25,7 +25,6 @@ QUÉ MIRA SIN FLAGS
 tener una segunda copia de la lista de países.
 ⚠️ Sin flags sólo LEE. Lo que escribe (R2, el mensaje, el objeto) es sólo con `--publicar` o `--sembrar`.
 """
-import hashlib
 import json
 import os
 import re
@@ -47,7 +46,6 @@ GUILD = '841017460341604382'
 API = 'https://discord.com/api/v10'
 UA = 'DiscordBot (https://underlegends.pages.dev, 1)'
 FIN = 'verificate-aqui'
-IMG = os.path.join(BASE, 'bot', 'paneles_img', 'verificate.png')
 ID_YAGPDB = 'templates-verification_country_select'
 ADMIN, GESTIONAR_ROLES = 1 << 3, 1 << 28
 
@@ -123,24 +121,6 @@ def _token():
         return tok
     import fotos as F
     return F.env('DISCORD_TOKEN')
-
-
-def subir_banner():
-    """El banner a R2, con su huella en el nombre (Discord guarda lo que bajó de una URL). Si ya está, no se sube."""
-    import requests
-    import subir_cartas as SC
-    with open(IMG, 'rb') as f:
-        png = f.read()
-    clave = 'paneles/verificate-%s.png' % hashlib.sha1(png).hexdigest()[:10]
-    url = '%s/%s' % (SC.PUBLICA, clave)
-    if requests.head(url, timeout=20).status_code == 200:
-        print('   🖼️ el banner ya está en R2: %s' % url)
-        return url
-    r = SC.sesion().put('%s/objects/%s' % (SC.API, clave), data=png, headers={'Content-Type': 'image/png'}, timeout=60)
-    if SC._ok(r, clave) is None:
-        raise SystemExit('🔴 el banner no subió a R2')
-    print('   🖼️ banner subido: %s' % url)
-    return url
 
 
 def main(publicar, sembrar):
@@ -244,8 +224,7 @@ def main(publicar, sembrar):
         r = requests.post(WORKER + '/verificar-dc', headers=cab, data=json.dumps({'accion': 'sembrar', 'akas': ak}), timeout=60)
         print(('✅ sembrados: %s' if r.status_code == 200 else '🔴 no se pudo sembrar (%s)') % (r.json() if r.status_code == 200 else r.status_code))
     if publicar:
-        url = subir_banner()
-        cuerpo = {'accion': 'panel', 'canal': canal['id'], 'img': url}
+        cuerpo = {'accion': 'panel', 'canal': canal['id']}
         if nuestro:
             cuerpo['msg'] = nuestro
         r = requests.post(WORKER + '/verificar-dc', headers=cab, data=json.dumps(cuerpo), timeout=60)
