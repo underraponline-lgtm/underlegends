@@ -621,6 +621,18 @@ def _objeto(metodo, ruta, cuerpo=None):
         return None
 
 
+def del_repo(ctx):
+    """📝 LO QUE DLX PIDIÓ POR CHAT (22/12/2026, «sí, dale», a los que se verificaron con un AKA y quedaron con su nombre viejo de
+    Discord): datos/a_mano_repo.json, con el formato de la cola del Dashboard. Sólo los que siguen llamándose `n`: así uno ya
+    hecho, o alguien que después se cambió el nombre, no se vuelve a tocar aunque `hechos` lo haya olvidado."""
+    out = []
+    for p in (_leer(ctx.datos, 'a_mano_repo.json', {}) or {}).get('pedidos') or []:
+        d = p.get('datos') or {}
+        if p.get('tipo') == 'renombrar' and ctx.nombre(d.get('id')) == d.get('n'):
+            out.append(p)
+    return out
+
+
 def main_ciclo(aplicar):
     print('\n══ ✋ A MANO ══')
     x = _objeto('GET', '/avisos/a-mano-ciclo')
@@ -631,6 +643,7 @@ def main_ciclo(aplicar):
     ctx = Ctx(aplicar)
     print('   %d esperando' % len(pedidos))
     estados = correr(pedidos, ctx)
+    correr(del_repo(ctx), ctx)
     if not aplicar:
         print('   (simulacro: no escribí nada ni le avisé al objeto — `--aplicar`)')
         return 0

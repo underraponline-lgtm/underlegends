@@ -1,0 +1,375 @@
+{
+"_leeme": "Lo de «A mano» que Dlx pidió por chat (el mismo formato que la cola del Dashboard). Lo aplica bot/a_mano.py UNA vez y sólo si el nombre de la Lista sigue siendo `n`; se puede vaciar cuando ya pasó.",
+"pedidos": [
+{
+"id": "am-dra221242912001",
+"tipo": "renombrar",
+"datos": {
+"id": "546856091942912001",
+"n": "mierda.avi",
+"nuevo": "PSIKO",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221285898496",
+"tipo": "renombrar",
+"datos": {
+"id": "447189111585898496",
+"n": "mateo27",
+"nuevo": "Ampere",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221223415396",
+"tipo": "renombrar",
+"datos": {
+"id": "1576387570223415396",
+"n": "Veco__02",
+"nuevo": "Veco",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221281755437",
+"tipo": "renombrar",
+"datos": {
+"id": "1297072152381755437",
+"n": "stephan",
+"nuevo": "xeto",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221252926352",
+"tipo": "renombrar",
+"datos": {
+"id": "1463380468152926352",
+"n": "Edu_xhill",
+"nuevo": "DYNO",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221232380756",
+"tipo": "renombrar",
+"datos": {
+"id": "1575149237732380756",
+"n": "Arthur.exe",
+"nuevo": "Arthur",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221271820338",
+"tipo": "renombrar",
+"datos": {
+"id": "663825705271820338",
+"n": "ErGanfo",
+"nuevo": "GANFO",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221240753039",
+"tipo": "renombrar",
+"datos": {
+"id": "1432211232940753039",
+"n": "Ayurveda",
+"nuevo": "Casa8",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221238405232",
+"tipo": "renombrar",
+"datos": {
+"id": "1580269606038405232",
+"n": "v.c.b.a_",
+"nuevo": "L1BIAK",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221247013417",
+"tipo": "renombrar",
+"datos": {
+"id": "720341475447013417",
+"n": "IVAR EL DESHUESADO",
+"nuevo": "DEPRIMIDO",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221228328192",
+"tipo": "renombrar",
+"datos": {
+"id": "952073467128328192",
+"n": "eddie",
+"nuevo": "M4sk",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221209915136",
+"tipo": "renombrar",
+"datos": {
+"id": "424192597309915136",
+"n": "RodrigoLarios97",
+"nuevo": "Rodlario",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221294045204",
+"tipo": "renombrar",
+"datos": {
+"id": "768618201294045204",
+"n": "Pacocinar",
+"nuevo": "PYRM",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221221575268",
+"tipo": "renombrar",
+"datos": {
+"id": "795787981821575268",
+"n": "Sebastian Garcia",
+"nuevo": "Sangria",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221229592392",
+"tipo": "renombrar",
+"datos": {
+"id": "1576681195729592392",
+"n": "Gerson",
+"nuevo": "SSJ",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221218081460",
+"tipo": "renombrar",
+"datos": {
+"id": "1135388298618081460",
+"n": "gnote_2_33307",
+"nuevo": "Big H",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221257785866",
+"tipo": "renombrar",
+"datos": {
+"id": "345929894657785866",
+"n": "PRIME CHASER",
+"nuevo": "Yung SLSS",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221240481036",
+"tipo": "renombrar",
+"datos": {
+"id": "634833771140481036",
+"n": "El Feo",
+"nuevo": "Mazkra",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221217757808",
+"tipo": "renombrar",
+"datos": {
+"id": "1288944085817757808",
+"n": "Vicky10",
+"nuevo": "Kiyu",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221230690725",
+"tipo": "renombrar",
+"datos": {
+"id": "1389295566730690725",
+"n": "dulux",
+"nuevo": "duluxiito",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221221659463",
+"tipo": "renombrar",
+"datos": {
+"id": "752954256121659463",
+"n": "ItsLuis",
+"nuevo": "BASZ",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221215663893",
+"tipo": "renombrar",
+"datos": {
+"id": "1477726481315663893",
+"n": "lion",
+"nuevo": "Lemolia",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221205765450",
+"tipo": "renombrar",
+"datos": {
+"id": "1583202685505765450",
+"n": "GIANNN",
+"nuevo": "Giann",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221298606662",
+"tipo": "renombrar",
+"datos": {
+"id": "869238779498606662",
+"n": "! cex martimdark",
+"nuevo": "martimdar",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221204224000",
+"tipo": "renombrar",
+"datos": {
+"id": "1366660583604224000",
+"n": "Loky Rt",
+"nuevo": "Loky gmr",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221267648537",
+"tipo": "renombrar",
+"datos": {
+"id": "1571998474067648537",
+"n": "Capp1900",
+"nuevo": "Capp",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221255474473",
+"tipo": "renombrar",
+"datos": {
+"id": "600177264755474473",
+"n": "ok5irra",
+"nuevo": "Okayra",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221206072590",
+"tipo": "renombrar",
+"datos": {
+"id": "1257834603906072590",
+"n": "Rojaxxx Rapero",
+"nuevo": "Rojax",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221244154676",
+"tipo": "renombrar",
+"datos": {
+"id": "718364425744154676",
+"n": "juniorpr9529",
+"nuevo": "Marti",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221205455893",
+"tipo": "renombrar",
+"datos": {
+"id": "1239372052805455893",
+"n": "LL_54",
+"nuevo": "LL",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221284857396",
+"tipo": "renombrar",
+"datos": {
+"id": "1286158771084857396",
+"n": "bigmonkey",
+"nuevo": "j1",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221298466058",
+"tipo": "renombrar",
+"datos": {
+"id": "954848994398466058",
+"n": "pehupe10",
+"nuevo": "Paup",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221265860392",
+"tipo": "renombrar",
+"datos": {
+"id": "957034820565860392",
+"n": "AAED",
+"nuevo": "RaphoneMC",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221255378758",
+"tipo": "renombrar",
+"datos": {
+"id": "1018249591755378758",
+"n": "YuoExel",
+"nuevo": "MoskyTrap",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221211183676",
+"tipo": "renombrar",
+"datos": {
+"id": "1490179345011183676",
+"n": "thiaguzz._60827",
+"nuevo": "MeteoroTG",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221261159251",
+"tipo": "renombrar",
+"datos": {
+"id": "1542976048961159251",
+"n": "Fabrircion12",
+"nuevo": "Brix",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+},
+{
+"id": "am-dra221228504854",
+"tipo": "renombrar",
+"datos": {
+"id": "1575355412528504854",
+"n": "Nariz del Diablo",
+"nuevo": "N del D",
+"motivo": "el AKA que eligió al verificarse en DRA"
+}
+}
+]
+}
