@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T17:55:50+00:00",
+ "cuando": "2026-12-22T18:14:55+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -7943,6 +7943,31 @@
    "autor": "テオ🐈",
    "staff_cuentas": {},
    "categoria_id": "1518542367907647498"
+  },
+  {
+   "nombre": "DENIK OG",
+   "servidor": "DW",
+   "canal": "「🔔」ANUNCIOS",
+   "msg_id": "1584968402513166478",
+   "cuando": "2026-12-22T16:18:34",
+   "canal_id": "1394902437990629437",
+   "guild_id": "1300152346189496330",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "e9b3cad8d98f0921",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "7 PM PE/COL | 6 PM MEX",
+   "fecha": "23 DE DICIEMBRE",
+   "premios": "",
+   "staff": {},
+   "autor": "DANGER WORLD",
+   "staff_cuentas": {},
+   "de_imagen": true,
+   "categoria_id": "1300152346537496619"
   },
   {
    "nombre": "COMPE 1V1 CON FILTROS",
