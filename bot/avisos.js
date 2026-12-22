@@ -5113,6 +5113,8 @@ export const COFRE_SUBE = 0.1;
 //: 🏆 lo que el ciclo puede dar por ganar (`pase.drops_merito()` → `paseCiclo()`): qué es cada cosa y desde qué rareza
 export const MERITO_TIPOS = { drop: ['', 0], star: ['star:', 2], nido: ['nido:', 1], 'cofre:0': ['cofre5:0:', 0],
   'cofre:1': ['cofre5:1:', 0], 'cofre:2': ['cofre5:2:', 0], 'cofre:3': ['cofre5:3:', 0], 'cofre:4': ['cofre5:4:', 0] };
+//: 🎁 el tope de Puntos de un premio especial (el mismo que `MAX` de bot/premios_especiales.py)
+export const DADOS_MAX = 10000;
 /** El tipo de un drop por su origen. Pura. */
 export function tipoDrop(origen) {
   const o = String(origen || '');
@@ -23989,6 +23991,16 @@ export class Avisos {
       const q = String((x && x.q) || ''), o = String((x && x.o) || ''), k = String((x && x.k) || '');
       if (!id(q) || !/^[\w.:-]{3,60}$/.test(o) || !MERITO_TIPOS[k]) continue;
       this.dropDar(q, MERITO_TIPOS[k][0] + 'merito:' + o, MERITO_TIPOS[k][1]);
+    }
+    // 🎁 LOS PREMIOS QUE PROMETIÓ LA LIGA (22/12/2026, los de La Apertura; bot/premios_especiales.py): Puntos de Tienda y un
+    // drop, una sola vez por persona y premio (la fila de la billetera es la llave), con su aviso en la campana
+    for (const x of (Array.isArray(d.dados) ? d.dados : []).slice(0, 400)) {
+      const q = String((x && x.q) || ''), o = String((x && x.o) || ''), k = String((x && x.k) || ''), p = Number(x && x.p);
+      if (!id(q) || !/^[a-z0-9-]{5,50}$/.test(o) || !Number.isInteger(p) || p < 0 || p > DADOS_MAX || (k && !MERITO_TIPOS[k])) continue;
+      const nuevo = this.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)',
+        'dado:' + o + ':' + q, q, p, Date.now()).rowsWritten;
+      if (k) this.dropDar(q, MERITO_TIPOS[k][0] + 'merito:' + o, MERITO_TIPOS[k][1]);
+      if (nuevo) this.aBandeja(q, 'dado:' + o, 'tienda', String(x.ti || '🎁 Un premio de la Liga'), String(x.tx || ''), '#/tienda', '', Date.now());
     }
     // 🔔 quién puede votar los MES AWARDS abiertos (`pase.mes_votan()`): lo usa `avisosMes()` para la campana
     const mv = d.mes_votan;

@@ -2690,16 +2690,16 @@
    "organizadores": [
     [
      "NC",
-     20,
+     23,
      1
     ]
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 6
+     "FFA": 7
     },
     "gente": {
-     "FFA": 20
+     "FFA": 23
     },
     "gana": "FFA"
    },
@@ -2712,7 +2712,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 20,
+    "FFA": 23,
     "FFS": 0,
     "FRE": 0,
     "FRZ": 0,
