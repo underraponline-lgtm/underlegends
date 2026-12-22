@@ -30,6 +30,13 @@ jobs:
         with:
           creds_json: ${{ secrets.CREDS_JSON }}
           env_file: ${{ secrets.ENV_FILE }}
+      # voces_prueba.js corta audio de verdad y el runner no trae ffmpeg: sin esto no subía nunca (21/12/2026, ENOENT)
+      - if: steps.hay.outputs.si == '1'
+        name: ffmpeg para las pruebas
+        timeout-minutes: 5
+        run: |
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
+          command -v ffmpeg > /dev/null && echo "ffmpeg: listo"
       - if: steps.hay.outputs.si == '1'
         name: subir si está todo quieto
         env:
