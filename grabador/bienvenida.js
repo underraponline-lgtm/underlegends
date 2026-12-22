@@ -25,16 +25,13 @@
 // ⚠️ EN EL LOG, SÓLO NÚMEROS: nunca el nombre ni el ID de nadie.
 
 import { norma } from './recibidor.js';
-// 🎀 la decoración de DRA (28/11/2026, Dlx: «sólo hazlo más bonito; mira cómo este mensaje… las decoraciones, las
-// líneas»): la copia del grabador de bot/deco.js (el grabador se despliega sin bot/; bot/deco_prueba.mjs mira que sean iguales)
+// 🎀 la decoración de los avisos a los Recibidores (la copia del grabador de bot/deco.js: el grabador se despliega sin bot/)
 import * as D from './deco.js';
 
 export const GUILD_DRA = '841017460341604382';
-export const PAGINA = 'https://underlegends.pages.dev/freestyle-rap';
 //: 🎁 «Reclamar premio»: el de Sapphire era un premio por entrar; el nuestro es la PRUEBA DEL PASE PREMIUM (Dlx, 28/11/2026:
 //: «básicamente lo haremos con el pase premium»): 14 días, una por cuenta, sólo verificados (bot/premium_regalos.js). El
 //: botón es `bvp:<canal de verificar>` y lo contesta el Worker (bot/recibidor.js `premioBoton()`), para QUIEN TOCA
-export const PASE_PREMIUM = PAGINA + '/pase/premium';
 //: 👋 «¿Tienes una duda?» (lo que era el menú de Sapphire): la clave (la de `DUDAS` de bot/recibidor.js), el texto y el emoji.
 //: La respuesta la da el Worker (`bvd:faq`), fija y sólo para quien pregunta
 export const DUDAS = [
@@ -44,9 +41,16 @@ export const DUDAS = [
 ];
 //: el canal propio de cada respuesta, el 4.º lugar del valor (`dudaMsg()` de bot/recibidor.js)
 const EXTRA = { cyphers: 'primeros', ligas: 'ligas', staff: 'postulaciones' };
-//: el cartel con el estilo de los de DRA (bot/paneles_dra.py `html_cartel()`), servido por Pages. Vacío = sin imagen
-export const BANNER = 'https://underlegends.pages.dev/discord/bienvenida-dra.png?v=1';
-export const COLOR = 0xE41373;          // el magenta de DRA (V.COLOR.mag de bot/vista.js)
+//: 🐉 las piezas del dragón (22/12/2026), COPIADAS de bot/dragon_piezas.js: grabador/bienvenida_prueba.js mira que sean iguales
+export const PIEZAS = {
+  p_bienvenida: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_bienvenida-37df9037.webp',
+  t_bienvenida: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/t_bienvenida-9ba819ff.webp',
+  c_bienvenida: 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/c_bienvenida-ce47b190.webp',
+};
+export const ICONOS = { n1: '1584969952912216286', n2: '1584969954548256859', n3: '1584969955810480179', huevo_m: '1584965666908274911' };
+//: la portada: `revisarBanner()` la mira al arrancar, y sin ella la bienvenida sale igual, sin imágenes
+export const BANNER = PIEZAS.p_bienvenida;
+export const COLOR = 0x7B3FF2;          // el violeta de la portada
 export const COLOR_AVISO = 0x29B298;    // el verde de los avisos del recibidor
 export const SUELTAS_MIN = 3;
 export const VENTANA_MS = 60 * 1000;
@@ -67,21 +71,19 @@ const V2 = 1 << 15;
 // ver el canal y escribir
 const PERMISOS = [1n << 10n, 1n << 11n];
 
-// ═══ ✏️ LO QUE DICE. El texto es el que aprobó Dlx (28/11/2026), palabra por palabra ═════════════════════════════════
-//: `{verificar}`, `{nuevos}`, `{dudas}` y `{primeros}` son canales de DRA (se buscan por nombre); si alguno no está,
-//: queda el nombre escrito
-export const TITULO = 'Bienvenido a DRA 🐉';
-export const PARRAFOS = [
-  'Aquí se rapea en serio pero sin malas vibras, y no importa si llevas tres días o tres años improvisando, todos empezamos '
-    + 'alguna vez y pues, nadie se va a burlar de ti.',
-  'Primero verifícate en {verificar}, eliges tu país y tu AKA y el bot te pone el apodo solo. Con eso ya tienes tu tarjeta '
-    + 'de Servidor y puedes guardar todo lo que vas ganando.',
-  'Si es tu primera vez, anótate en {nuevos}, que es sólo para los que jugaron 2 eventos o menos. Puedes elegir '
-    + 'competencia, cypher, dinámica o entrenamiento, y se arma solo cuando se junta el grupo. Y si sólo quieres soltarte '
-    + 'un rato, entra a los cyphers de voz, hay uno de {primeros}.',
-  'Cualquier duda la escribes en {dudas} y alguien del equipo te contesta. Nos vemos en la llamada.',
+// ═══ ✏️ LO QUE DICE (Dlx, 22/12/2026, al ver la muestra: «si dale, pon los cinco en DRA así») ═════════════════════════
+// Antes eran cuatro párrafos y seis botones sueltos. Ahora, tres pasos y el regalo, cada uno con su botón al costado.
+// ⚠️ «Compite» lleva a los EVENTOS DE HOY y no al evento de nuevos: había gente anotada ahí y ninguna fecha puesta. Cuando el
+// evento de nuevos tenga quién lo conduzca y un día fijo, vuelve a llevar ahí (`c.nuevos`, que el menú de dudas ya usa).
+export const SALUDO = '**Todos empezamos de cero.** Aquí se rapea en serio y sin malas vibras 🎤';
+/** Las filas: `[ícono, título (hasta 15 letras: más largo se parte en el celular), qué es, botón]` */
+const FILAS = (c, link) => [
+  ['n1', 'Verifícate', 'Eliges tu **país** y tu **AKA**. Con eso sale tu primera **tarjeta**.', link('verificar') && enlace('Ir', link('verificar'), '✅')],
+  ['n2', 'Compite', 'Mira los **eventos de hoy** y anótate en el que quieras.', link('eventos') && enlace('Ver eventos', link('eventos'), '🔥')],
+  ['n3', 'Suelta la voz', 'Entra a un **cypher de voz**: hay beats **a toda hora**.', link('primeros') && enlace('Entrar', link('primeros'), '🎙️')],
+  ['huevo_m', 'Tu regalo', '**14 días de Pase Premium**, gratis. Se reclama al verificarte.',
+    { type: 2, style: 3, label: 'Reclamar', custom_id: 'bvp:' + (SNOW.test(String(c.verificar || '')) ? c.verificar : ''), emoji: { name: '🎁' } }],
 ];
-const SIN_CANAL = { verificar: '#verificate-aqui', nuevos: '#evento-nuevos', dudas: '#dudas', primeros: 'boombap' };
 
 /**
  * Los canales de DRA que hacen falta, de la lista del servidor (`[{id, name, type}]`), por cómo termina el nombre (como
@@ -114,46 +116,13 @@ export function resolver(canales) {
   return r;
 }
 
-/** Los párrafos de la bienvenida, con los canales como menciones de verdad (`<#id>`) */
-const cuerpoDe = (c = {}) => PARRAFOS.map((p) => p.replace(/\{(\w+)\}/g, (_, k) => (SNOW.test(String(c[k] || '')) ? '<#' + c[k] + '>' : SIN_CANAL[k] || k)));
-/** El texto de la bienvenida, con los canales como menciones de verdad (`<#id>`). Sin rayas largas, a propósito. */
-export function texto(c = {}) {
-  return '## ' + TITULO + '\n' + cuerpoDe(c).join('\n\n');
-}
-
-// ═══ 🎀 LA DECORACIÓN, ALREDEDOR DEL TEXTO DE DLX (28/11/2026). Las PALABRAS son las de `PARRAFOS`, una por una: acá sólo
-// se suman el título en cuadraditos (o `## 🐉`), la línea, el punto blanco de cada párrafo con su emoji, y el énfasis de la
-// bienvenida de DRA en algunas frases (las mismas palabras, en **__negrita subrayada__** o *__cursiva subrayada__*).
-// grabador/bienvenida_prueba.js saca la decoración y compara contra el texto aprobado.
-//: el emoji de DRA de cada párrafo, en orden (el micrófono, el check de verificarse, el pollito de los nuevos y las dudas)
-export const EMOJI_PARRAFO = ['mic', 'check', '', 'info'];
-const EMOJI_UNI_PARRAFO = ['', '', '🐣', ''];
-//: las frases que se resaltan: `[frase exacta, 'fuerte' | 'suave']` (si una no aparece, no pasa nada: sólo no se resalta)
-export const RESALTE = [['sin malas vibras', 'fuerte'], ['nadie se va a burlar de ti', 'suave'], ['verifícate', 'fuerte'],
-  ['tarjeta de Servidor', 'fuerte'], ['primera vez', 'fuerte'], ['cyphers de voz', 'suave'], ['Nos vemos en la llamada.', 'suave']];
-/** El título: la frase en cuadraditos si están subidos (bot/deco.js `fichas`), si no `## <corona> __Bienvenido a DRA__ 🐉` */
-export function tituloDeco(g = GUILD_DRA) {
-  const base = TITULO.replace(/\s*🐉\s*$/, '');
-  return D.titulo(base, { g, emoji: D.e('corona', g) }) + (/🐉\s*$/.test(TITULO) ? ' 🐉' : '');
-}
-/** La bienvenida decorada (lo que va en el recuadro): el título, la línea, cada párrafo como un punto, y la línea */
-export function textoDeco(c = {}, g = GUILD_DRA) {
-  const ps = cuerpoDe(c).map((p, i) => {
-    let t = p;
-    for (const [f, como] of RESALTE) if (t.includes(f)) t = t.replace(f, como === 'suave' ? D.suave(f) : D.fuerte(f));
-    return D.punto(t, { g, emoji: D.e(EMOJI_PARRAFO[i] || '', g) || EMOJI_UNI_PARRAFO[i] || '' });
-  });
-  return D.cabe(tituloDeco(g) + '\n' + D.linea(g) + '\n' + ps.join('\n>\n') + '\n' + D.linea(g)
-    + '\n-# Under Legends · Liga Global', 3900);
-}
-
 const T = (content) => ({ type: 10, content });
 const enlace = (label, url, emoji) => ({ type: 2, style: 5, label, url, emoji: { name: emoji } });
 const canalUrl = (g, c) => 'https://discord.com/channels/' + g + '/' + c;
 const fila = (...b) => ({ type: 1, components: b.filter(Boolean) });
 
 /** 👋 «Saludar»: el MISMO botón del recibidor (`rsal:<nuevo>:<canal>`, bot/recibidor.js `saludarBoton()`): hasta 4 por semana */
-export const botonSaludo = (nuevo, canal) => ({ type: 2, style: 1, label: 'Saludar', custom_id: 'rsal:' + nuevo + ':' + canal, emoji: { name: '👋' } });
+export const botonSaludo = (nuevo, canal) => ({ type: 2, style: 3, label: 'Saludar', custom_id: 'rsal:' + nuevo + ':' + canal, emoji: { name: '👋' } });
 
 /** 👋 El menú «¿Tienes una duda?»: cada valor lleva los canales que su respuesta necesita (`dudaMsg()` de bot/recibidor.js) */
 export function menuDudas(c = {}) {
@@ -163,31 +132,30 @@ export function menuDudas(c = {}) {
       value: [k, id('eventos'), id('nuevos'), id('verificar'), id(EXTRA[k])].join(':') })) };
 }
 
-/** Los botones de la bienvenida. Con `nuevo` (una sola persona) va «Saludar»; en la de varios, no (es de una persona). */
-export function botones(c = {}, nuevo = '', g = GUILD_DRA) {
+const caja = (color, comps) => ({ type: 17, accent_color: color, components: comps.filter(Boolean) });
+const imagen = (url, description) => ({ type: 12, items: [{ media: { url }, description }] });
+
+/** Lo que va debajo de la mención: la caja con los tres pasos y el regalo, y el menú de dudas. Con `banner` vacío, sin imágenes */
+export function cuerpoBienvenida(c = {}, o = {}, g = GUILD_DRA) {
+  const con = (o.banner === undefined ? BANNER : o.banner) !== '';
   const link = (k) => (SNOW.test(String(c[k] || '')) ? canalUrl(g, c[k]) : '');
-  const f1 = [
-    link('verificar') ? enlace('Verificarme', link('verificar'), '✅') : null,
-    link('nuevos') ? enlace('Para los nuevos', link('nuevos'), '🐣') : null,
-    link('guia') ? enlace('Cómo funciona', link('guia'), '📖') : null,
-  ];
-  const f2 = [
-    SNOW.test(String(nuevo)) && SNOW.test(String(c.bienvenida || '')) ? botonSaludo(nuevo, c.bienvenida) : null,
-    { type: 2, style: 3, label: 'Reclamar premio', custom_id: 'bvp:' + (SNOW.test(String(c.verificar || '')) ? c.verificar : ''), emoji: { name: '🎁' } },
-    enlace('La página', PAGINA, '🌐'),
-  ];
-  return [fila(...f1), fila(...f2), fila(menuDudas(c))].filter((r) => r.components.length);
+  return [caja(COLOR, [
+    con && imagen(PIEZAS.p_bienvenida, 'Llegaste a DRA'), con && imagen(PIEZAS.t_bienvenida, 'Empieza en tres pasos'), T(SALUDO),
+    ...FILAS(c, link).map(([ico, titulo, que, boton]) => {
+      const t = T('## <:dr_' + ico + ':' + ICONOS[ico] + '> ' + titulo + '\n' + que);
+      return boton ? { type: 9, components: [t], accessory: boton } : t;
+    }),
+    con && imagen(PIEZAS.c_bienvenida, 'La cola del dragón')]), fila(menuDudas(c))];
 }
 
-const caja = (color, comps) => ({ type: 17, accent_color: color, components: comps.filter(Boolean) });
-const banner = (url) => (url ? { type: 12, items: [{ media: { url }, description: 'Bienvenido a DRA' }] } : null);
-
-/** La bienvenida de UNA persona: `{id, n}` (n = el número de miembro). Suena sólo a esa persona. */
+/** La bienvenida de UNA persona: `{id, n}` (n = el número de miembro). Suena sólo a esa persona. ⚠️ La mención va AFUERA de la
+ *  caja (adentro no suena), con «Saludar» al costado: ese botón es para los demás, no para quien llega. */
 export function mensajeUno(e, c = {}, o = {}) {
-  const img = o.banner === undefined ? BANNER : o.banner;
+  const t = T('👋 <@' + e.id + '> · Eres el **#' + e.n + '**');
+  const saluda = SNOW.test(String(e.id)) && SNOW.test(String(c.bienvenida || ''));
   return {
     flags: V2,
-    components: [T('👋 <@' + e.id + '> · Eres el **#' + e.n + '**'), caja(COLOR, [banner(img), T(textoDeco(c))]), ...botones(c, e.id)],
+    components: [saluda ? { type: 9, components: [t], accessory: botonSaludo(e.id, c.bienvenida) } : t, ...cuerpoBienvenida(c, o)],
     allowed_mentions: { parse: [], users: [String(e.id)] },
   };
 }
@@ -197,7 +165,6 @@ const lista = (xs) => (xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ')
 
 /** La bienvenida de VARIOS (los que pasaron de `SUELTAS_MIN` en un minuto): un solo mensaje, hasta `TANDA_MAX` menciones. */
 export function mensajeTanda(es, c = {}, o = {}) {
-  const img = o.banner === undefined ? BANNER : o.banner;
   const van = es.slice(0, TANDA_MAX);
   const resto = es.length - van.length;
   const ns = es.map((e) => Number(e.n)).filter(Number.isFinite);
@@ -206,7 +173,7 @@ export function mensajeTanda(es, c = {}, o = {}) {
   const num = ns.length ? (desde === hasta ? ' · Eres el **#' + desde + '**' : ' · Son del **#' + desde + '** al **#' + hasta + '**') : '';
   return {
     flags: V2,
-    components: [T('👋 Bienvenidos ' + lista(quienes) + num), caja(COLOR, [banner(img), T(textoDeco(c))]), ...botones(c, '')],
+    components: [T('👋 Bienvenidos ' + lista(quienes) + num), ...cuerpoBienvenida(c, o)],
     allowed_mentions: { parse: [], users: van.map((e) => String(e.id)) },
   };
 }
