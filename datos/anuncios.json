@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T00:56:30+00:00",
+ "cuando": "2026-12-22T01:26:23+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -5869,6 +5869,35 @@
    "categoria_id": "1473458431955304498"
   },
   {
+   "nombre": "GG SANGRERAP",
+   "servidor": "FDS",
+   "canal": "🎉╏eventos",
+   "msg_id": "1584738012330332212",
+   "cuando": "2026-12-22T01:03:05",
+   "canal_id": "1536569364659044402",
+   "guild_id": "1489848581203689535",
+   "organizador": "@Cu?",
+   "orgs": [
+    {
+     "n": "Cu?",
+     "id": "1452005860493492335"
+    }
+   ],
+   "autor_h": "d637fa8d09166f5f",
+   "cupos_texto": "0/8-16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "Artezzy",
+   "staff_cuentas": {},
+   "categoria_id": "1489848582189224103"
+  },
+  {
    "nombre": "5 VIDAS",
    "servidor": "FDS",
    "canal": "🎉╏eventos",
@@ -6403,35 +6432,6 @@
    "canal": "🎉╏eventos",
    "msg_id": "1564383379397288148",
    "cuando": "2026-10-26T21:01:02",
-   "canal_id": "1536569364659044402",
-   "guild_id": "1489848581203689535",
-   "organizador": "@Cu?",
-   "orgs": [
-    {
-     "n": "Cu?",
-     "id": "1452005860493492335"
-    }
-   ],
-   "autor_h": "d637fa8d09166f5f",
-   "cupos_texto": "0/8-16",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "Artezzy",
-   "staff_cuentas": {},
-   "categoria_id": "1489848582189224103"
-  },
-  {
-   "nombre": "GG SANGRERAP",
-   "servidor": "FDS",
-   "canal": "🎉╏eventos",
-   "msg_id": "1563584299612242062",
-   "cuando": "2026-10-24T16:05:47",
    "canal_id": "1536569364659044402",
    "guild_id": "1489848581203689535",
    "organizador": "@Cu?",
@@ -9354,24 +9354,6 @@
    "link": "https://discord.com/channels/765045834647339038/922299202904653844/1583488759159193670"
   },
   {
-   "servidor": "FRE",
-   "canal": "📢・anuncios",
-   "tit": "📢 ANUNCIO OFICIAL — FMS ARGENTINA | FREESTYLE MASTER 🇦🇷🔥",
-   "tx": "¡Arranca una nueva etapa! Dejamos atrás la inactividad y ya tenemos confirmados a los 10 competidores que van a pelear por el título en la primera liga de Freestyle Master. 🎤 ROSTER OFICIAL: MC DL 🇲🇽 Sankabel 🇨🇴 Thiflow ",
-   "cuando": "2026-12-17T19:15:50",
-   "msg_id": "1583201072837558293",
-   "link": "https://discord.com/channels/1582837639525048483/1582843736218542212/1583201072837558293"
-  },
-  {
-   "servidor": "FRE",
-   "canal": "📢・anuncios",
-   "tit": "Como esta nueva liga quiero ir de a poco, sin apresurarme y metiendo gente por que si, cua",
-   "tx": "",
-   "cuando": "2026-12-16T20:27:58",
-   "msg_id": "1582856840734056499",
-   "link": "https://discord.com/channels/1582837639525048483/1582843736218542212/1582856840734056499"
-  },
-  {
    "servidor": "FDS",
    "canal": "📢・anuncios-generales",
    "tit": "GENTE LOS QUE QUIERAN FREE ESTOY HACIENDO COMPE 2 vs 2 EN UN SERVER SI LES DA INTERES ESCR",
@@ -9433,9 +9415,76 @@
    "cuando": "2026-12-14T01:22:45",
    "msg_id": "1581843859103817728",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1581843859103817728"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📢—anuncios",
+   "tit": "MULTIVERSE inscripción individual, duos, o tríos , abro en 20 minutos",
+   "tx": "",
+   "cuando": "2026-12-12T00:42:18",
+   "msg_id": "1581108903591153735",
+   "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1581108903591153735"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「🔔」ANUNCIOS",
+   "tit": "TABLA DE LA JORNADA 4",
+   "tx": "¡NO OLVIDEN SEGUIRNOS EN INSTAGRAM!",
+   "cuando": "2026-12-08T13:56:06",
+   "msg_id": "1579859120553463961",
+   "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1579859120553463961"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "discord_id": "1487886377923121243",
+   "msg_id": "1584742508628418764",
+   "cuando": "2026-12-22T01:20:57"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "discord_id": "1439048698142134436",
+   "msg_id": "1584742110760927424",
+   "cuando": "2026-12-22T01:19:22"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "discord_id": "1462237816829513971",
+   "msg_id": "1584740675256066093",
+   "cuando": "2026-12-22T01:13:40"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "discord_id": "1435531540472795240",
+   "msg_id": "1584740062019715166",
+   "cuando": "2026-12-22T01:11:13"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "discord_id": "1555731451180482560",
+   "msg_id": "1584738779778908332",
+   "cuando": "2026-12-22T01:06:08"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "discord_id": "1493416945037611140",
+   "msg_id": "1584738213312856206",
+   "cuando": "2026-12-22T01:03:53"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "✅╏inscripciones-express",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1584738184586330256",
+   "cuando": "2026-12-22T01:03:46"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37386,55 +37435,6 @@
    "discord_id": "1458603256292053037",
    "msg_id": "1570076534033743968",
    "cuando": "2026-11-11T14:03:36"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1492228152691396720",
-   "msg_id": "1570069234141110386",
-   "cuando": "2026-11-11T13:34:35"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1513620494199558295",
-   "msg_id": "1570064685422743663",
-   "cuando": "2026-11-11T13:16:31"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1558602085698764926",
-   "msg_id": "1570064636022235136",
-   "cuando": "2026-11-11T13:16:19"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1523008096660885505",
-   "msg_id": "1570064472565878845",
-   "cuando": "2026-11-11T13:15:40"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1569964114955214920",
-   "cuando": "2026-11-11T06:36:53"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "748841088676003932",
-   "msg_id": "1569959433084342356",
-   "cuando": "2026-11-11T06:18:17"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1569951401164144752",
-   "cuando": "2026-11-11T05:46:22"
   }
  ]
 }

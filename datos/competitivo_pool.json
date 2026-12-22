@@ -2802,7 +2802,7 @@
   "raw": "TøKīØ🦠🧠",
   "cc": "us",
   "sv": "LKR",
-  "crew": "",
+  "crew": "Los Mentalistas",
   "discord_id": "1249980492951060561",
   "verificado": true,
   "ev": 16,
@@ -2835,6 +2835,7 @@
   "arc_pais": 100,
   "pos_sv": "1/10",
   "arc_sv": 100,
+  "pos_crew": "1/3",
   "tg_c": {
    "bestia": 4,
    "clasico": 4,
@@ -2959,7 +2960,7 @@
   "arc_pais": 82,
   "pos_sv": "29/179",
   "arc_sv": 84,
-  "pos_crew": "",
+  "pos_crew": "2/3",
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
@@ -10302,7 +10303,7 @@
   "arc_pais": 77,
   "pos_sv": "4/10",
   "arc_sv": 70,
-  "pos_crew": "",
+  "pos_crew": "3/3",
   "tg_c": {
    "bestia": 2,
    "clasico": 3,
