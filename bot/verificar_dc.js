@@ -564,7 +564,9 @@ export async function confirmar(i, env, ctx, h, yo) {
   await Promise.all(avisos);
   // 🗂️ como la página (`cuentaVerificar()`): se anota para que la vuelta del ciclo lo encuentre, y esa vuelta, ya
   const u = m.user || {};
-  if (h.anotar) h.anotar(yo, m.nick || '', u.username || '', u.global_name || '');
+  // 🏷️ con el AKA que acaba de elegir (22/12/2026): `m` se leyó antes de ponerle el apodo, así que RaphoneMC entró a la Lista
+  // como «AAED» y MoskyTrap como «YuoExel», sus nombres de Discord de antes
+  if (h.anotar) h.anotar(yo, (genDe(temp) + ' | ' + x.aka).slice(0, 32), u.username || '', u.global_name || '');
   const madrugada = !!(h.enMadrugada && h.enMadrugada(new Date(Date.now())));
   if (!ya && !madrugada && env.AVISOS) {
     luego(ctx, env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/ciclo-verificar', { method: 'POST', body: '{}' })

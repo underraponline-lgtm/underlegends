@@ -562,7 +562,8 @@ function anotar(env, ctx, id, nick, user, glob, guild, por) {
         // escritura más sólo en ese caso.
         let antes = null;
         try { antes = JSON.parse(cola); } catch (e) { antes = null; }
-        if (!(por === 'yo' && (!antes || antes.por !== 'yo'))) return;
+        // 🏷️ y si cambió su apodo mientras esperaba (hizo /card y después se verificó con otro AKA), vale el de ahora
+        if (!(por === 'yo' && (!antes || antes.por !== 'yo' || (nick && antes.nick !== nick)))) return;
       }
       await env.KV.put('reg:' + id, JSON.stringify({
         id, nick: nick || '', user: user || '', glob: glob || '',
