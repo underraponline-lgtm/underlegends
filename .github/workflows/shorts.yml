@@ -77,6 +77,15 @@ jobs:
         run: |
           [ -n "$INSTAGRAM_TOKEN" ] || { echo "estadisticas: sin permiso"; exit 0; }
           MOTOR_DIR="$GITHUB_WORKSPACE/m" python bot/ig_estadisticas.py --semanal 2>/dev/null | grep -E '^estadisticas:' || echo "estadisticas: no anduvo"
+      # ♫ ffmpeg, sólo si Dlx prendió algo que lo necesita (datos/ig_interruptores.json): el runner no lo trae.
+      # Va antes de YouTube desde el 22/12/2026: sin él no se mide cuánto dura el short, y la vigilancia de Content ID mira eso
+      - name: ffmpeg, si hace falta
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          grep -qE '"(historias|noches_reel|noches_mixto|semana_beat|tiktok|facebook|x|threads)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
+          command -v ffmpeg > /dev/null && echo "ffmpeg: listo" || echo "ffmpeg: no se pudo"
       - name: un short a YouTube
         env:
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
@@ -90,14 +99,6 @@ jobs:
       # 📸 Y A INSTAGRAM, CON SU CALENDARIO (Dlx, 26/11: «que se publiquen en diferentes horarios» y «generes ahí un
       # schedule»): reels a la 1 y las 9 PM ET (y a las 4 si hay cola), y a las 6 el carrusel del día —el lunes la semana
       # en la Liga, el resto las noches de ayer— (m/instagram_calendario.py). Público en el acto. Nunca hace fallar el trabajo
-      # ♫ ffmpeg, sólo si Dlx prendió algo que lo necesita (datos/ig_interruptores.json): el runner no lo trae
-      - name: ffmpeg, si hace falta
-        timeout-minutes: 5
-        continue-on-error: true
-        run: |
-          grep -qE '"(historias|noches_reel|noches_mixto|semana_beat|tiktok|facebook|x|threads)": *true' datos/ig_interruptores.json || { echo "ffmpeg: no hace falta"; exit 0; }
-          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
-          command -v ffmpeg > /dev/null && echo "ffmpeg: listo" || echo "ffmpeg: no se pudo"
       - name: Instagram, si es su turno
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}

@@ -3808,5 +3808,32 @@
   "sv": "WOF",
   "t_pregunta": "2026-12-19T20:55:06+00:00"
  },
+ "1584801941987393669": {
+  "autor": "1574183742329852005",
+  "canal": "1487207377601040516",
+  "canal_pregunta": "1487207377601040516",
+  "cuando": "2026-12-22T05:17:07.166000+00:00",
+  "donde": "llave",
+  "evento": "HEINEKEN FREE",
+  "fecha": "22/12",
+  "llave": "1584801941987393669",
+  "pregunta": "1584833948998172795",
+  "preguntada": "2026-12-22 2:24 AM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "tam🇻🇪",
+     "vandu 🇨🇦+Park-Ji Sung 🇰🇷",
+     "Agustín la reliquia 🇺🇾+Lemolia 🇦🇷"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "FFA",
+  "t_pregunta": "2026-12-22T07:24:19+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
