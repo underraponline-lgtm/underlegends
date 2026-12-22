@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-22T05:33:07Z",
+ "t": "2026-12-22T07:04:22Z",
  "sv": {
   "SR": {
    "filas": [
@@ -673,8 +673,8 @@
     [
      "Park Ji Sung",
      "cl",
-     16770,
-     2150,
+     16970,
+     2350,
      "Oasis"
     ],
     [
@@ -1042,6 +1042,13 @@
      "Eze"
     ],
     [
+     "Gocho",
+     "ve",
+     900,
+     300,
+     "Gocho"
+    ],
+    [
      "Mati Cerna",
      "ar",
      875,
@@ -1124,13 +1131,6 @@
      750,
      0,
      "Valen"
-    ],
-    [
-     "Gocho",
-     "ve",
-     750,
-     150,
-     "Gocho"
     ],
     [
      "EYOU SIPY",
@@ -1726,6 +1726,13 @@
      150,
      0,
      "BastyRetro"
+    ],
+    [
+     "Leandro Katana",
+     "ar",
+     150,
+     150,
+     "Leandro Katana"
     ],
     [
      "Roda",
@@ -2459,6 +2466,30 @@
        "PichulaMc",
        "Tercero",
        90
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "Heineken Free",
+     "dia": "2026-12-22",
+     "rango": "bronce iii",
+     "puntos": [
+      [
+       "Oasis",
+       "Campeón",
+       200
+      ],
+      [
+       "Leandro Katana",
+       "Subcampeón",
+       150
+      ],
+      [
+       "Gocho",
+       "Subcampeón",
+       150
       ]
      ],
      "fuera": []

@@ -2687,11 +2687,21 @@
      "guerra"
     ]
    },
-   "organizadores": [],
+   "organizadores": [
+    [
+     "NC",
+     20,
+     1
+    ]
+   ],
    "semillero": {
-    "nuevos": {},
-    "gente": {},
-    "gana": null
+    "nuevos": {
+     "FFA": 4
+    },
+    "gente": {
+     "FFA": 20
+    },
+    "gana": "FFA"
    },
    "meta_va": {
     "ACAD": 0,
@@ -2702,7 +2712,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 0,
+    "FFA": 20,
     "FFS": 0,
     "FRE": 0,
     "FRZ": 0,

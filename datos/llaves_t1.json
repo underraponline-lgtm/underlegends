@@ -88594,5 +88594,201 @@
   "ver": {
    "v": 1
   }
+ },
+ "830": {
+  "dia": "2026-12-22",
+  "escala": "16+",
+  "fecha": "22/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1584801941987393669"
+  ],
+  "n": 830,
+  "nombre": "HEINEKEN FREE",
+  "participantes": 26,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "MC leandro 🇧🇹, Coyo 🇦🇷",
+       "Monet, LAST",
+       "Rodas, Yisus"
+      ],
+      "MC leandro 🇧🇹, Coyo 🇦🇷",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "MCO, Gocho",
+       "pehupe10, Rodas",
+       "tadeo, Prosu"
+      ],
+      "MCO, Gocho",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Prosu, Snow",
+       "ThaiXNova, romeo",
+       "DarnBless, Drakm",
+       "Akus, nueve7"
+      ],
+      "Prosu, Snow",
+      "triple (4 bandas)"
+     ],
+     [
+      [
+       "tam🇻🇪",
+       "vandu 🇨🇦+Park-Ji Sung 🇰🇷",
+       "Agustín la reliquia 🇺🇾+Lemolia 🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MC leandro 🇧🇹, Coyo 🇦🇷",
+       "Prosu, Snow"
+      ],
+      "MC leandro 🇧🇹, Coyo 🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Oasis, Gocho",
+       "MCO, EIDP"
+      ],
+      "Oasis, Gocho",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis, Gocho",
+       "MC leandro 🇧🇹, Coyo 🇦🇷"
+      ],
+      "Oasis, Gocho",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Gocho",
+    "Campeón",
+    5000
+   ],
+   [
+    "Oasis",
+    "Campeón",
+    5000
+   ],
+   [
+    "Coyo 🇦🇷",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "MC leandro 🇧🇹",
+    "Subcampeón",
+    3750
+   ],
+   [
+    "EIDP",
+    "Semifinal",
+    2625
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Snow",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    2562
+   ],
+   [
+    "Rodas",
+    "Cuartos",
+    1875
+   ],
+   [
+    "Akus",
+    "Cuartos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Drakm",
+    "Cuartos",
+    1250
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Monet",
+    "Cuartos",
+    1250
+   ],
+   [
+    "ThaiXNova",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Yisus",
+    "Cuartos",
+    1250
+   ],
+   [
+    "nueve7",
+    "Cuartos",
+    1250
+   ],
+   [
+    "pehupe10",
+    "Cuartos",
+    1250
+   ],
+   [
+    "romeo",
+    "Cuartos",
+    1250
+   ],
+   [
+    "tadeo",
+    "Cuartos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 67,
+   "v": 1
+  }
  }
 }
