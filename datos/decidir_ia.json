@@ -1,18 +1,7 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-22 1:48 AM ET",
- "listas": {
-  "47b89fe26f": {
-   "porque": "el modelo da 99 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · es la única cuenta del servidor que se llama así en Discord · una cuenta suya se llama así en Discord · la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es ThaiXNova (en este evento)",
-   "regla": "R38"
-  },
-  "8d843e5e84": {
-   "porque": "el modelo da 99 de 100: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · es la única cuenta del servidor que se llama así en Discord · una cuenta suya se llama así en Discord · la bandera coincide con su país · su cuenta está en el servidor del evento",
-   "r": "Es pehupe10 (en este evento)",
-   "regla": "R38"
-  }
- },
+ "cuando": "2026-12-22 2:06 AM ET",
+ "listas": {},
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
@@ -231,10 +220,24 @@
    "porque": "",
    "r": ""
   },
+  "6c7146fbf4": {
+   "cuando": "2026-12-22 2:06 AM ET",
+   "h": "6ef34b3df168",
+   "no": "no se puede saber",
+   "porque": "",
+   "r": ""
+  },
   "8e1bb49df9": {
    "cuando": "2026-12-19 2:37 PM ET",
    "h": "76c3d67ae03e",
    "no": "no se puede saber",
+   "porque": "",
+   "r": ""
+  },
+  "9e1460082a": {
+   "cuando": "2026-12-22 2:06 AM ET",
+   "h": "6a315e42aa25",
+   "no": "los dos modelos no coinciden",
    "porque": "",
    "r": ""
   },
@@ -496,6 +499,8 @@
   }
  },
  "uso": {
-  "dia": "2026-12-22"
+  "dia": "2026-12-22",
+  "openai/gpt-oss-120b": 1,
+  "openai/gpt-oss-20b": 1
  }
 }

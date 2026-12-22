@@ -2392,7 +2392,6 @@
     "pts": 35000,
     "racha": "0/1",
     "tg": {
-     "dv": true,
      "fund": true
     }
    },
@@ -8758,7 +8757,6 @@
     "racha": "3/3",
     "tg": {
      "bcasa": true,
-     "dv": true,
      "fin": 2,
      "fund": true
     }
@@ -8802,7 +8800,10 @@
     "ovr": 44,
     "pod": 1,
     "pts": 6000,
-    "racha": "1/1"
+    "racha": "1/1",
+    "tg": {
+     "dv": true
+    }
    },
    "URBF": {
     "duelos": "4/4",
@@ -10961,6 +10962,7 @@
     "pts": 45000,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -15543,20 +15545,6 @@
     "racha": "0/0"
    }
   },
-  "Paup 🇦🇷": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 1250,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "Pcyka": {
    "FFA": {
     "duelos": "1/3",
@@ -15943,6 +15931,7 @@
     "pts": 6000,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fund": true
     }
    },
@@ -16807,10 +16796,7 @@
     "ovr": 44,
     "pod": 0,
     "pts": 19250,
-    "racha": "1/1",
-    "tg": {
-     "dv": true
-    }
+    "racha": "1/1"
    }
   },
   "Rodas": {
@@ -19046,7 +19032,7 @@
     }
    }
   },
-  "ThaiMC 🇵🇷": {
+  "ThaiXNova": {
    "FFA": {
     "duelos": "",
     "ev": 1,
@@ -21279,6 +21265,7 @@
     "pts": 20250,
     "racha": "0/2",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    }
@@ -22680,6 +22667,20 @@
     "racha": "0/0",
     "tg": {
      "fund": true
+    }
+   }
+  },
+  "pehupe10": {
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1250,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },

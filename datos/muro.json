@@ -186,6 +186,23 @@
 "temporada"
 ]
 },
+"abyssus": {
+"rg": "A",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"nxuz": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "geoka": {
 "rg": "C",
 "c": [
@@ -197,23 +214,6 @@
 },
 "yinn": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"abyssus": {
-"rg": "A",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"nxuz": {
-"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -261,15 +261,6 @@
 "temporada"
 ]
 },
-"walker": {
-"rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "nc": {
 "rg": "D",
 "c": [
@@ -291,6 +282,15 @@
 "rg": "C",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"walker": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -567,18 +567,13 @@
 "temporada"
 ]
 },
+"gocho": {
+"rg": "C",
+"c": []
+},
 "19fleivawack": {
 "rg": "A",
 "c": []
-},
-"xubaru": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "kourier": {
 "rg": "",
@@ -614,10 +609,6 @@
 "rg": "C",
 "c": []
 },
-"gocho": {
-"rg": "C",
-"c": []
-},
 "polosport": {
 "rg": "C",
 "c": [
@@ -644,6 +635,15 @@
 "rg": "B",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"xubaru": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -839,15 +839,6 @@
 "temporada"
 ]
 },
-"kuni": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "romeo": {
 "rg": "E",
 "c": [
@@ -899,6 +890,15 @@
 "emizor": {
 "rg": "D",
 "c": []
+},
+"kuni": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "mrkude": {
 "rg": "",
@@ -1022,10 +1022,6 @@
 "rg": "E",
 "c": []
 },
-"magic": {
-"rg": "E",
-"c": []
-},
 "evangeline": {
 "rg": "E",
 "c": [
@@ -1073,6 +1069,10 @@
 "servidor",
 "temporada"
 ]
+},
+"magic": {
+"rg": "E",
+"c": []
 },
 "blitz": {
 "rg": "E",
