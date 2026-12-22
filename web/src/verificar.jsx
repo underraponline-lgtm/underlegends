@@ -43,7 +43,7 @@ const COMPITE = [
   ['✊', 'Quiero empezar', 'Anótate en el Evento de Nuevos: es sólo para los que empiezan, y te avisamos cuando estemos todos.',
     [['Evento de Nuevos', DRA + '1516285712805265519']]],
   ['👀', 'Vengo por la comunidad', 'Preséntate para que te conozcan y entra a escuchar un cypher. No tienes que rapear.',
-    [['Presentarme', DRA + '1574673466144202873'], ['Entrar a escuchar', DRA + '1502947500779372745']]],
+    [['Presentarme', DRA + '1574673466144202873'], ['Entrar a escuchar', DRA + '1575818733174136842']]],
 ];
 function Compites() {
   const [i, setI] = useState(-1);

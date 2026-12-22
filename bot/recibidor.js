@@ -22,6 +22,7 @@
 // ⚠️ NADA SUENA: la respuesta menciona sólo a quien preguntó (es una respuesta a su mensaje) y el aviso, a nadie.
 // ⚠️ NUNCA POR DM.
 import * as V from './vista.js';
+import { SALA } from './salas.js';
 // 🎀 la decoración de DRA (28/11/2026): el título de cada respuesta, el punto blanco, el saludo (bot/deco.js)
 import * as D from './deco.js';
 
@@ -77,7 +78,7 @@ export const RESPUESTAS = {
   },
   practicar: {
     texto: '¡Hola! 🎯 Para encontrar rival está **buscar batalla**: publica ahí cómo quieres batallar y te contesta quien '
-      + 'esté libre. También puedes entrar al cypher general y sumarte a quien esté.',
+      + 'esté libre. También puedes entrar a un cypher y sumarte a quien esté.',
     botones: ['busco', 'cypher'],
   },
   problema: {
@@ -89,7 +90,7 @@ export const RESPUESTAS = {
   // ⚠️ mirado contra lo de hoy (28/11/2026): los canales de voz de CYPHERS Y ENTRENAMIENTO, lo que dice la bienvenida del
   // Evento de Nuevos, bot/ascenso.py y la página (Ligas, Ranking → Ascensos), y la plantilla que usa #postulaciones
   cyphers: {
-    texto: '¡Hola! 🎙️ En DRA hay cyphers de voz: uno general, uno de primeros pasos, uno intermedio y uno avanzado. Entra '
+    texto: '¡Hola! 🎙️ En DRA hay cyphers de voz con beats las 24 horas: boombap, doble tempo, drill y mix. Entra '
       + 'cuando quieras y súmate a quien esté. Si prefieres uno armado con gente que recién empieza, en el **Evento de '
       + 'Nuevos** puedes elegir cypher y se arma solo cuando se junta el grupo.',
     botones: ['primeros', 'nuevos'],
@@ -120,8 +121,8 @@ const BOTONES = {
   vincular: ['Verificarme', '🔗', V.URL_VINCULAR],
   llamada: ['Entrar a la llamada', '🔴'], competencias: ['Anotarme', '✍️'], llave: ['Ver la llave', '⚔️'],
   busco: ['Buscar batalla', '🎯', 'https://discord.com/channels/' + GUILD_DRA + '/1516367700648136814'],
-  cypher: ['Cypher general', '🎙️', 'https://discord.com/channels/' + GUILD_DRA + '/1502947500779372745'],
-  primeros: ['Cypher primeros pasos', '🌱'], ligas_canal: ['El foro de ligas', '🏟️'], postulaciones: ['Postulaciones', '💼'],
+  cypher: ['Cypher boombap', '📻', 'https://discord.com/channels/' + GUILD_DRA + '/' + SALA],
+  primeros: ['Cypher boombap', '📻'], ligas_canal: ['El foro de ligas', '🏟️'], postulaciones: ['Postulaciones', '💼'],
   ligas_web: ['Las ligas', '🏆', PAGINA + '/freestyle-rap/ligas'], ascenso: ['El ascenso', '📈', PAGINA + '/freestyle-rap/ranking/ascensos'],
 };
 //: 🎀 el título de cada respuesta y su emoji de DRA (bot/deco.js; afuera de DRA, el unicode): el texto sigue siendo
@@ -789,12 +790,12 @@ export function saludarBoton(i, env, ctx) {
 /**
  * El valor de cada opción del menú lleva los canales que su respuesta necesita (el Worker no los conoce: los busca el
  * grabador por nombre), así no hace falta guardar nada: `<clave>:<eventos>:<nuevos>:<verificar>:<extra>`, y `extra` es el
- * canal propio de esa respuesta (el cypher de primeros pasos, el foro de ligas o el de postulaciones).
+ * canal propio de esa respuesta (un cypher de voz, el foro de ligas o el de postulaciones).
  */
 export function dudaMsg(valor, g = GUILD_DRA) {
   const [clave, eventos, nuevos, verificar, extra] = String(valor || '').split(':');
   const et = DUDAS[clave];
-  const m = et ? respuesta(et, { eventos, nuevos, verificar, primeros: extra, ligas_canal: extra, postulaciones: extra }, g) : null;
+  const m = et ? respuesta(et, { eventos, nuevos, verificar, primeros: extra || SALA, ligas_canal: extra, postulaciones: extra }, g) : null;
   if (!m) return V.avisoMsg(TXT.fallo);
   m.flags = (Number(m.flags) || 0) | V.EFIMERO;
   return m;

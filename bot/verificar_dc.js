@@ -28,6 +28,7 @@
 // ⚠️ El texto público va en «tú» (YAGPDB usaba «vos» en algunos lados).
 import * as V from './vista.js';
 import * as DR from './dragon.js';
+import { SALA } from './salas.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const ROL_MIEMBRO = '1101257512273055745';   // ◢◤🏴◥◣ Miembro (= `verificados.ROL_MIEMBRO`)
@@ -42,7 +43,7 @@ export const CANAL_NUEVOS = '1516285712805265519';  // ✦🐣・evento-nuevos
 export const CANAL_EMPIEZA = '1498326090169712812'; // •「📮」empieza-aqui
 export const CANAL_EVENTOS = '1500690475089399858';  // 〢🔥〉eventos-hoy
 export const CANAL_BATALLA = '1516367700648136814';  // 【🎯】buscar-batalla
-export const CANAL_CYPHER = '1502947500779372745';   // 【🎙️】cypher general
+export const CANAL_CYPHER = SALA;   // el cypher de voz abierto a todos (bot/salas.js)
 export const CANAL_PRESENTATE = '1574673466144202873';
 export const PAGINA = 'https://underlegends.pages.dev/freestyle-rap';
 //: la marca de la generación en el apodo, por temporada («🐉 | AKA»)

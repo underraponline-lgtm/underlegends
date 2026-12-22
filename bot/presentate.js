@@ -9,7 +9,7 @@
 //   · 📬 EL CANAL SÓLO MUESTRA PRESENTACIONES (28/11/2026, Dlx: «que este mensaje no aparezca en preséntate. La cosa es que la
 //     gente vea las presentaciones de los demás»). Lo personal —su tarjeta (la misma imagen de `/card`; sin carta,
 //     «verifícate y te sale tu tarjeta»), su drop y los próximos pasos según «¿Qué buscas?» (`pasos()`: competir → los
-//     eventos de hoy y «Para los nuevos» si jugó 2 o menos; aprender o cypher → el cypher de voz «primeros pasos» y «Para
+//     eventos de hoy y «Para los nuevos» si jugó 2 o menos; aprender o cypher → el cypher de voz de boombap y «Para
 //     los nuevos»; comunidad → #conversacion y las crews)— va SÓLO a esa persona: escribiendo en el chat, el bot reacciona
 //     (`REACCION`) y lo suyo va a su buzón (`aSuBuzon()`: la campana de la página y su hilo privado); con el formulario, en
 //     el efímero de «¡Listo!» (`listoMsg()`). «hola soy nuevo» recibe sólo una reacción: el panel fijado ya lo explica.
@@ -30,6 +30,7 @@
 // una vez (para medirlo y sacar el AKA y el país del aviso de los recibidores) y se va.
 // ⚠️ NUNCA POR DM. ⚠️ Texto público en español de «tú», sin rayas largas.
 import * as V from './vista.js';
+import { SALA } from './salas.js';
 // 🎀 la decoración de DRA (bot/deco.js): el título, el punto blanco, la línea
 import * as D from './deco.js';
 
@@ -267,9 +268,9 @@ export function pasos(busca, links = {}, ev = 0, g = GUILD_DRA) {
       botones: [enl('Eventos de hoy', L.eventos, '📅'), nuevo ? enl('Para los nuevos', L.nuevos, '🐣') : null] });
     } else if (grupo === 'aprender') {
       out.push({ linea: '🌱 ' + D.fuerte(k === 'cypher' ? 'Para rapear en cypher' : 'Para aprender') + ': entra al cypher de voz '
-        + canal(L.primeros, 'cypher primeros pasos') + ' y súmate a quien esté. En ' + canal(L.nuevos, 'evento-nuevos')
+        + canal(L.primeros || SALA, 'cypher boombap') + ' y súmate a quien esté. En ' + canal(L.nuevos, 'evento-nuevos')
         + ' también se arman cyphers con gente que recién empieza.',
-      botones: [enl('Cypher primeros pasos', L.primeros, '🌱'), enl('Para los nuevos', L.nuevos, '🐣')] });
+      botones: [enl('Cypher boombap', L.primeros || SALA, '📻'), enl('Para los nuevos', L.nuevos, '🐣')] });
     } else if (grupo === 'comunidad') {
       out.push({ linea: '💬 ' + D.fuerte('Para conocer gente') + ': charla en ' + canal(L.conversacion, 'conversacion')
         + ' y busca una crew en ' + canal(L.crews, 'crews') + '.',
@@ -688,8 +689,8 @@ export const BANDEJA_CLAVE = 'presentate';
 //: los próximos pasos en una línea (la campana muestra poco): lo primero que busca, y a dónde lleva el aviso en la página
 const PASO_CORTO = {
   competir: ['Para competir: mira los eventos de hoy de toda la Liga.', PAGINA + '/freestyle-rap/eventos'],
-  aprender: ['Para aprender: súmate al cypher de voz «primeros pasos» de DRA.', PAGINA + '/freestyle-rap/guia'],
-  cypher: ['Para rapear en cypher: entra al cypher de voz «primeros pasos» de DRA.', PAGINA + '/freestyle-rap/guia'],
+  aprender: ['Para aprender: súmate a un cypher de voz de DRA, con beats las 24 horas.', PAGINA + '/freestyle-rap/guia'],
+  cypher: ['Para rapear en cypher: entra a un cypher de voz de DRA, con beats las 24 horas.', PAGINA + '/freestyle-rap/guia'],
   comunidad: ['Para conocer gente: charla en #conversacion y busca una crew.', URL_CREWS],
 };
 /** Lo que dice su aviso: `{titulo, cuerpo, url}` (pagó, o pendiente hasta verificarse). Pura. */

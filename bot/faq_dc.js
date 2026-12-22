@@ -5,13 +5,14 @@
 // ⚠️ LAS REGLAS SON LAS DE VERDAD, escritas donde viven: las cartas en comun/requisitos.py y bot/verificados.py
 // (CLAUDE.md, «las tarjetas se consiguen en dos pasos»); el Pase en bot/pase.py. Si una cambia, se cambia acá también.
 import * as V from './vista.js';
+import { SALA } from './salas.js';
 
 const WEB = 'https://underlegends.pages.dev/freestyle-rap';
 const DRA = 'https://discord.com/channels/841017460341604382/';
 const CANAL = { verificar: DRA + '1506094409438199988', ticket: DRA + '1498326838576156904', eventos: DRA + '1500690475089399858',
   tarjeta: DRA + '1559629631873875998', pase: DRA + '1504106780819722391', rimas: DRA + '1574674136167354470',
-  presentate: DRA + '1574673466144202873', dudas: DRA + '1575818681055846420', pasos: DRA + '1575818727922999296',
-  cypher: DRA + '1502947500779372745', entrenar: DRA + '1516211379063754962', batalla: DRA + '1516367700648136814',
+  presentate: DRA + '1574673466144202873', dudas: DRA + '1575818681055846420', pasos: DRA + SALA,
+  cypher: DRA + SALA, entrenar: DRA + '1516211379063754962', batalla: DRA + '1516367700648136814',
   servidores: DRA + '1501023665024925696' };
 // 🐉 LAS LÁMINAS DE LOS CINCO VALORES (22/12/2026, Dlx eligió «Faltas tú» para Quiénes somos y las de la otra versión quedaron
 // para estas respuestas). Viven en R2, no en el repo: alguna lleva fotos de gente de la Liga

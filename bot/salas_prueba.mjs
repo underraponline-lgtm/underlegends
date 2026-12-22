@@ -20,9 +20,15 @@ ok(SA.reordenar([A, B, C], [{ q: A, t: 1 }, { q: C, t: 3 }, { q: D, t: 9 }]).joi
 ok(SA.APODO(1, 'Valen') === '🎤 1 · Valen' && [...SA.APODO(12, 'x'.repeat(60))].length <= 32, 'el apodo «🎤 1 · Valen», nunca más de 32');
 ok(SA.sinTurno('🎤 3 · Dash') === 'Dash' && SA.sinTurno('🎤3 · Dash') === 'Dash' && SA.sinTurno('Dash') === 'Dash', 'el apodo sin el turno');
 ok(SA.limpio('【🎧】cypher intermedio') === 'Cypher intermedio', 'el nombre del canal sin la decoración');
-const panel = SA.panelMsg({ nombre: '【🎙️】cypher general', limite: 6 });
-ok(!entra(panel) && JSON.stringify(panel).includes('cyp:vot') && JSON.stringify(panel.allowed_mentions) === '{"parse":[]}'
-  && V.textoV2(panel).includes('Hasta 6'), 'el panel fijo: entra en Discord, con el límite, y nadie suena', entra(panel));
+const deLados = (m) => { const r = V.medir(m, { filasAdentro: true }); return r.problemas.join(', '); };
+const SALAS4 = [['【📻】cypher boombap 24/7', 'boombap'], ['【⏱️】cypher doble tempo 24/7', 'tempo'], ['【🧊】cypher drill 24/7', 'drill'], ['【🎛️】cypher mix 24/7', 'mix'], ['【🎤】cypher', 'mix']];
+for (const [n, k] of SALAS4) {
+  const p = SA.panelMsg({ nombre: n, limite: 6 }), t = JSON.stringify(p);
+  ok(!deLados(p) && SA.estiloDe(n)[1] === k && t.includes('/p_sala_' + k + '-') && ['mez', 'sal', 'ayu', 'lim', 'vot'].every((a) => t.includes('"cyp:' + a + '"'))
+    && JSON.stringify(p.allowed_mentions) === '{"parse":[]}' && /"value":"6"[^}]*}?,"default":true/.test(t) && t.match(/"default":true/g).length === 1,
+  'el panel de «' + SA.limpio(n) + '»: su portada, las cinco funciones, el límite puesto y nadie suena', deLados(p) || t);
+}
+ok(new Set(SA.ESTILOS.map((e) => e[2])).size === 4 && new Set(Object.values(SA.SALAS)).size === 4 && SA.SALA === SA.SALAS.boombap, 'cuatro salas, cuatro colores');
 
 let DatabaseSync = null;
 try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
@@ -53,6 +59,10 @@ else {
   pedidos.length = 0;
   await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente }, T + 1000);
   ok(pedidos.length === 0, 'si nada cambió, no se toca nada (ni apodos ni panel)', JSON.stringify(pedidos.map((p) => p.slice(0, 2))));
+  pedidos.length = 0;
+  const rp = await SA.ciclo(o, { c: CANAL, n: '【🧊】cypher drill 24/7', gente: [], panel: true }, T + 1500);
+  ok(rp.panel === 200 && pedidos.length === 1 && pedidos[0][0] === 'PATCH' && pedidos[0][1].includes('/channels/' + CANAL + '/messages/') && JSON.stringify(pedidos[0][2]).includes('p_sala_drill'),
+    'poner al día el panel: edita el que hay y no le toca el turno a nadie', JSON.stringify(pedidos.map((p) => p.slice(0, 2))));
   pedidos.length = 0;
   await SA.ciclo(o, { c: CANAL, n: 'cypher general', gente: gente.filter((g) => g.q !== B) }, T + 2000);
   ap = apodosDe();

@@ -85,7 +85,7 @@ else {
   for (const q of [A, B, C]) sql.exec("INSERT OR REPLACE INTO nuevos_anot (quien, act, nombre, t) VALUES (?, 'cypher', ?, ?)", q, 'N' + q.slice(-1), AHORA);
   est.set('nuevos_tablero', { canal: '700000000000000003', msg: '700000000000000004' });
   posts.length = 0;
-  r = await NU.agendar(o, { act: 'cypher', dia: '20/12', hora: '9 PM', donde: 'cypher primeros pasos', host: 'Dash', nombre: 'Dash', quien: A,
+  r = await NU.agendar(o, { act: 'cypher', dia: '20/12', hora: '9 PM', donde: 'cypher boombap', host: 'Dash', nombre: 'Dash', quien: A,
     roles: [HOST] }, AHORA);
   const an = posts.find((x) => x.u.endsWith('/channels/700000000000000001/messages'));
   ok(r.ok && r.avisados === 3 && an && an.cuerpo.allowed_mentions.users.length === 3 && V.textoV2(an.cuerpo).includes('<t:' + t20 / 1000 + ':F>'),

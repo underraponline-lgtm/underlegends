@@ -4,6 +4,7 @@
 import * as BB from './busco.js';
 import * as ESC from './escritas.js';
 import * as V from './vista.js';
+import { SALA } from './salas.js';
 
 let bien = 0, fallas = 0;
 const ok = (c, t, extra) => {
@@ -14,16 +15,13 @@ const entra = (m) => { const r = V.medir(m); return r.problemas.length ? r.probl
 const A = '600000000000000801', B = '600000000000000802', C = '600000000000000803', X = '600000000000000804';
 
 // puras
-ok(BB.vozDe(950, 1010) === BB.VOZ.primeros && BB.vozDe(1000, 1150) === BB.VOZ.intermedio && BB.vozDe(1100, 1250) === BB.VOZ.avanzado
-  && BB.vozDe(null, 1120) === BB.VOZ.avanzado
-  && BB.vozDe(null, null) === BB.VOZ.general, 'el cypher por nivel: primeros pasos, intermedio, avanzado; sin ELO, el general');
 const pm = BB.panelMsg(2, 1, true);
 ok(!V.medir(pm, { filasAdentro: true }).problemas.length && JSON.stringify(pm.allowed_mentions) === '{"parse":[]}' && /bb:voz/.test(JSON.stringify(pm)) && /bb:esc/.test(JSON.stringify(pm))
   && V.textoV2(pm).includes('**2** buscan'), 'el panel: cuántos buscan, voz y escrita, sin sonar a nadie', V.medir(pm, { filasAdentro: true }).problemas);
 ok(!/bb:esc/.test(JSON.stringify(BB.panelMsg(0, 0, false))) && V.textoV2(BB.panelMsg(0, 0, false)).includes('Nadie'), 'sin las impoescritas prendidas, sólo voz');
-const hm = BB.hiloMsg({ quien: A, nombre: 'Nube' }, { quien: B, nombre: 'Zurdo' }, BB.VOZ.intermedio);
+const hm = BB.hiloMsg({ quien: A, nombre: 'Nube' }, { quien: B, nombre: 'Zurdo' }, SALA);
 ok(hm.components[0].content === '<@' + A + '> vs <@' + B + '>' && hm.allowed_mentions.users.join() === A + ',' + B
-  && JSON.stringify(hm).includes(BB.HOJA + '?a=Nube&b=Zurdo') && JSON.stringify(hm).includes('<#' + BB.VOZ.intermedio + '>') && !entra(hm),
+  && JSON.stringify(hm).includes(BB.HOJA + '?a=Nube&b=Zurdo') && JSON.stringify(hm).includes('<#' + SALA + '>') && !entra(hm),
 'el hilo: las menciones afuera, el cypher y la hoja de puntuación de Under Legends');
 ok(BB.txt({ estado: 'tope' }).includes(String(BB.DIA_MAX)) && BB.txt({ modo: 'escrita', estado: 'apagado' }).includes('impoescritas'), 'los textos: el tope, y la escrita habla como las impoescritas');
 

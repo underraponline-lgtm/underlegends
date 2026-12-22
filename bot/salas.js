@@ -12,7 +12,8 @@
 //     cambió. Quien sale recupera el apodo que tenía al entrar (`b`). Si alguien se va, los de atrás suben un número.
 //   · 👑 EL 🎤 1 ES EL LÍDER: elige el límite y mezcla los turnos. El staff (`STAFF`) puede todo.
 //   · EL PANEL es UN mensaje fijo por sala, en el chat del canal de voz: se publica la primera vez y sólo se edita si cambia el
-//     límite. Los botones (`cyp:<acción>`, en bot/worker.js) llegan a `accion()`.
+//     límite. Desde el 22/12/2026, con el estilo del dragón (bot/dragon.js) y la portada, el color y los beats de cada sala
+//     (`ESTILOS`): Dlx, *«un panel especial para ellos… y que la función sea la misma… hay que decorarlo un poco más»*. Los botones (`cyp:<acción>`, en bot/worker.js) llegan a `accion()`.
 //   · ⬇️ EL PANEL BAJA SOLO (22/12/2026, `bajar()`): Dlx, por los avisos de los bots de música: *«el panel se va a quedar atrás,
 //     nadie lo va a usar»*. Discord no deja FIJAR mensajes en el chat de un canal de voz (50019), así que cuando ENTRA alguien y el
 //     panel tiene `TAPADO` mensajes o más debajo, se publica de nuevo al final y se borra el viejo. No hay reloj ni se revisa
@@ -24,7 +25,7 @@
 // ⚠️ A quien tiene un rol más alto que ULAYA (o al dueño del servidor) Discord no deja cambiarle el apodo: se sigue sin él.
 // ⚠️ Nada por DM. ⚠️ Los nombres y los IDs de la sala viven sólo acá (no van a la página ni al repo).
 import * as V from './vista.js';
-import { BANNERS } from './banners_dra.js';
+import * as DR from './dragon.js';
 
 export const GUILD = '841017460341604382';
 //: quién puede todo en una sala: Directiva, Admins, Jefe de Área, Host y el equipo de cyphers (el último, de cyphers_area.py)
@@ -39,6 +40,19 @@ export const LIMITES = [0, 4, 6, 8, 10];
 //: ⬇️ cuántos mensajes debajo del panel ya lo tapan, y cada cuántos minutos, como mucho, se lo baja
 export const TAPADO = 3;
 export const BAJAR_MIN = 10;
+//: 🎧 las cuatro salas con beats las 24 horas (Dlx, 22/12/2026), cada una con su bot de música
+export const SALAS = { boombap: '1575818733174136842', tempo: '1585003420014874674', drill: '1585002446483103774', mix: '1575818727922999296' };
+//: ⚠️ a dónde manda el bot a quien pregunta por «el cypher». Las de niveles (general, primeros pasos, intermedio, avanzado) ya no
+//: existen: quien necesite una sala la toma de acá, no escribe otro ID
+export const SALA = SALAS.boombap;
+//: el estilo sale del NOMBRE del canal: portada (`p_sala_…`, bot/dragon_piezas.js), color y qué suena. La que no dice ninguno, la de mix
+export const ESTILOS = [
+  [/boom ?bap/, 'boombap', 0xF0860C, 'Beats de **boombap** a toda hora.'],
+  [/doble ?t(iem|em)po/, 'tempo', 0x6D3BFF, 'Beats de **doble tempo** a toda hora.'],
+  [/drill/, 'drill', 0x1BA7D8, 'Beats de **drill** a toda hora.'],
+  [/./, 'mix', 0xD6125F, 'Beats de **todos los estilos** a toda hora.'],
+];
+export const estiloDe = (nombre) => ESTILOS.find(([re]) => re.test(limpio(nombre).normalize('NFKD').toLowerCase()));
 const DC = 'https://discord.com/api/v10';
 const UA = 'DiscordBot (https://underlegends.pages.dev, 1)';
 const SNOW = /^[0-9]{15,22}$/;
@@ -80,19 +94,18 @@ export function reordenar(antes, gente) {
 
 /** 🎛️ El panel FIJO de una sala (V2): no dice quién está, eso lo dicen los apodos. Pura. */
 export function panelMsg(s) {
-  const dentro = [
-    V.T('## 🎤 ' + esc(limpio(s.nombre)) + '\n-# ' + (s.limite ? '👥 Hasta ' + s.limite + ' personas' : '👥 Sin límite de gente')),
-    // Dlx, 14/12: las líneas de ayuda se sacan; abajo, directo los botones y los menús
-  ];
-  if (BANNERS['sala-cypher']) dentro.push(V.galeria({ media: { url: BANNERS['sala-cypher'] }, description: 'Sala de cypher' }));
-  const filas = [
-    [V.boton('Mezclar', 'cyp:mez', 2, { emoji: { name: '🔀' } }), V.boton('Saltar', 'cyp:sal', 2, { emoji: { name: '✋' } }),
-      V.boton('Ayuda', 'cyp:ayu', 4, { emoji: { name: '🆘' } })],
-    { type: 1, components: [{ type: 3, custom_id: 'cyp:lim', placeholder: '👥 Límite de la sala (lo elige el líder)', min_values: 1, max_values: 1,
-      options: LIMITES.map((n) => ({ label: n ? 'Hasta ' + n + ' personas' : 'Sin límite', value: String(n), default: Number(s.limite) === n })) }] },
-    { type: 1, components: [{ type: 5, custom_id: 'cyp:vot', placeholder: '🗳️ Votar para sacar a alguien de la sala', min_values: 1, max_values: 1 }] },
-  ];
-  return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro, filas });
+  const [, k, color, suena] = estiloDe(s.nombre);
+  const menu = (c) => ({ type: 1, components: [Object.assign({ min_values: 1, max_values: 1 }, c)] });
+  return DR.panel(color, [
+    DR.im('p_sala_' + k, limpio(s.nombre)),
+    V.T(suena + ' Tu turno es **el número de tu apodo** 🎤'),
+    DR.fila('mezcla', 'Los turnos', 'El 🎤 1 cambia **el orden** al azar.', DR.bot('🔀', 'Mezclar', 'cyp:mez')),
+    DR.fila('salta', 'Tu turno', 'Pasas **al final** y sigue el que viene.', DR.bot('✋', 'Saltar', 'cyp:sal')),
+    DR.fila('rep', '¿Problemas?', 'Viene **el staff** a ayudarte.', DR.bot('🆘', 'Ayuda', 'cyp:ayu', 4)),
+    menu({ type: 3, custom_id: 'cyp:lim', placeholder: '👥 Cuánta gente entra (lo elige el 🎤 1)',
+      options: LIMITES.map((n) => ({ label: n ? 'Entran hasta ' + n + ' personas' : 'Sin límite de gente', value: String(n), emoji: { name: '👥' }, default: (Number(s.limite) || 0) === n })) }),
+    menu({ type: 5, custom_id: 'cyp:vot', placeholder: '🗳️ Votar para sacar a alguien' }),
+  ]);
 }
 
 function leer(o, canal) {
@@ -192,6 +205,9 @@ export async function ciclo(o, d, ahora = Date.now()) {
   const gente = (Array.isArray(d.gente) ? d.gente : []).filter((g) => g && SNOW.test(String(g.q))).slice(0, 99);
   const s = leer(o, c) || { canal: c, nombre: '', msg: '', orden: [], nombres: {}, limite: 0 };
   s.nombre = String(d.n || s.nombre || '').slice(0, 100);
+  // `panel: true` (herramientas/salas_canales.py): publica el panel aunque la sala esté vacía, o pone al día el que hay. No toca a
+  // la gente: ese pedido no sabe quién está
+  if (d.panel) { guardar(o, s, ahora); return { ok: true, panel: await pintar(o, s, true) }; }
   const antes = s.nombres || {};
   s.orden = reordenar(s.orden, gente);
   const nombres = {};
@@ -208,8 +224,7 @@ export async function ciclo(o, d, ahora = Date.now()) {
   const llego = s.orden.some((q) => !antes[q]);
   const cambiados = await apodos(o, s, salieron);
   guardar(o, s, ahora);
-  // `panel: true` (herramientas/salas_canales.py): se publica aunque la sala esté vacía, para que se vea desde el primer día
-  const panel = (s.orden.length || d.panel) && !s.msg ? await pintar(o, s) : 0;
+  const panel = s.orden.length && !s.msg ? await pintar(o, s) : 0;
   const bajo = llego && s.msg && !panel ? await bajar(o, s, ahora) : false;
   return { ok: true, gente: s.orden.length, apodos: cambiados, panel, bajo };
 }

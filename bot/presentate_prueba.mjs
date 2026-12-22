@@ -124,7 +124,7 @@ const CARTA = { media: { url: 'https://pub.r2.dev/fulano/servidor.webp' }, descr
   ok(!bs2.some((b) => b.label === 'Para los nuevos') && !textos(m2).includes('primera vez'), 'con 5 eventos: «Para los nuevos» no va');
   const m3 = P.listoMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: ['aprender', 'cypher'], links: LINKS, ev: 1 });
   ok(textos(m3).includes('<#' + LINKS.primeros + '>') && (textos(m3).match(/cypher de voz/g) || []).length === 1
-    && todos(m3).some((c) => c.label === 'Cypher primeros pasos'), 'aprender o cypher: el cypher «primeros pasos», una sola vez aunque digan los dos');
+    && todos(m3).some((c) => c.label === 'Cypher boombap'), 'aprender o cypher: el cypher de boombap, una sola vez aunque digan los dos');
   const m4 = P.listoMsg({ quien: QUIEN, canal: CANAL, verificado: true, pago: 'nuevo', busca: ['comunidad'], links: LINKS, ev: 9 });
   ok(textos(m4).includes('<#' + LINKS.conversacion + '>') && textos(m4).includes('<#' + LINKS.crews + '>') && todos(m4).some((c) => c.label === 'Las crews'),
     'comunidad: #conversacion y las crews');
@@ -556,7 +556,7 @@ if (!DatabaseSync) {
     let nMsg = 0;
     const CANALES = [{ id: '1574673466144202873', name: '•「🙋」preséntate', type: 0 }, { id: '1575818748399714375', name: '•「🚪」recibidor', type: 0 },
       { id: '1506094409438199988', name: '•「✅」verificate-aqui', type: 0 }, { id: '1500690475089399858', name: '〢🔥〉eventos-hoy', type: 5 },
-      { id: '1516285712805265519', name: '✦🐣・evento-nuevos', type: 0 }, { id: '1575818727922999296', name: '【🌱】cypher primeros pasos', type: 2 },
+      { id: '1516285712805265519', name: '✦🐣・evento-nuevos', type: 0 }, { id: '1575818733174136842', name: '【🌱】cypher boombap 24/7', type: 2 },
       { id: '882088482284122212', name: '💬˚┊conversacion', type: 0 }, { id: '1576284627239182387', name: '🛡️˚┊crews', type: 15 }];
     globalThis.fetch = async (url, op = {}) => {
       const u = String(url), metodo = op.method || 'GET';
@@ -601,7 +601,7 @@ if (!DatabaseSync) {
     const ed = editado();
     ok(ed && JSON.stringify(ed.cuerpo).includes('¡Listo!') && JSON.stringify(ed.cuerpo).includes('/' + PC + '/950000000000000001') && (ed.cuerpo.flags & 64)
       && JSON.stringify(ed.cuerpo).includes(CARTA.media.url) && JSON.stringify(ed.cuerpo).includes('dd:drop:x:' + M1)
-      && JSON.stringify(ed.cuerpo).includes('<#1575818727922999296>') && JSON.stringify(ed.cuerpo.allowed_mentions) === '{"parse":[]}',
+      && JSON.stringify(ed.cuerpo).includes('<#1575818733174136842>') && JSON.stringify(ed.cuerpo.allowed_mentions) === '{"parse":[]}',
     'y a él, sólo para él, TODO lo suyo: «¡Listo!», su carta, «Abrir mi drop», sus pasos y el link a su presentación');
     topes(ed.cuerpo, 'el efímero de «¡Listo!»');
     // otra vez: ni el formulario ni una segunda presentación

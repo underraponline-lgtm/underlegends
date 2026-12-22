@@ -20,7 +20,7 @@ import { respuesta as faq } from '../../bot/faq_dc.js';
 const canal = (id) => 'https://discord.com/channels/' + GUILD_DRA + '/' + id;
 //: 💡 el canal de dudas de DRA: adonde se manda lo que ULAYA no sabe
 export const DUDAS = canal('1575818681055846420');
-const NUEVOS = canal('1516285712805265519'), BUSCO = canal('1516367700648136814'), CYPHER = canal('1502947500779372745'), STAFF = canal('1498326838576156904');
+const NUEVOS = canal('1516285712805265519'), BUSCO = canal('1516367700648136814'), CYPHER = canal('1575818733174136842'), STAFF = canal('1498326838576156904');
 
 // ── de dónde salen los textos ──
 export const plano = (n) => (n == null || typeof n === 'boolean' ? '' : typeof n === 'string' || typeof n === 'number' ? String(n)

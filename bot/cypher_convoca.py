@@ -12,7 +12,7 @@ es solamente en DRA… cuando no hay eventos en DRA»*.
 LA REGLA
   · SÓLO EN DRA, y sólo los días que DRA no tiene un evento (el calendario de la página, `/api/lobby`: lo que viene y lo
     que pasó). Desde la apertura (`APERTURA` de bot/dinamicas.js).
-  · Desde `AVISA` (hora del este): «🎙️ Hoy hay cypher a las `HORA`», en el chat del 【🎙️】cypher general, con el ping
+  · Desde `AVISA` (hora del este): «🎙️ Hoy hay cypher a las `HORA`», en el chat del cypher de boombap, con el ping
     de 「🎙️」Cyphers (la mención va AFUERA del recuadro: adentro no suena). Y a la `HORA`: «¡Arrancó!», el mismo ping.
   · Una vez cada cosa por día (`datos/cyphers_convoca.json`, en guardar.sh): el ciclo corre cada media hora y no repite.
 ⚠️ Las competencias chill con El Jurado de ULAYA (Rey de la Pista) necesitan que ULAYA esté en la llamada: esperan.
@@ -34,7 +34,7 @@ except AttributeError:
     pass
 
 API = 'https://discord.com/api/v10'
-SALA = '1502947500779372745'          # 【🎙️】cypher general: su chat es donde se convoca
+SALA = '1575818733174136842'          # el cypher de boombap (`SALA` de bot/salas.js): su chat es donde se convoca
 ROL = '1582279605757149255'           # 「🎙️」Cyphers, el aviso que cada uno elige (bot/pings.js)
 AVISA, HORA = 18, 21                  # 6 PM y 9 PM, hora del este
 ESTADO = os.path.join(BASE, 'datos', 'cyphers_convoca.json')
@@ -83,10 +83,10 @@ def mensaje(que):
     """El mensaje (V2): la mención afuera del recuadro y el aviso adentro. Pura."""
     hora = '<t:%d:t>'
     if que == 'convoca':
-        txt = ('## 🎙️ Hoy hay cypher en DRA\nA las **9 PM ET**, en el canal de voz **【🎙️】cypher general**. Entra, rapea y '
+        txt = ('## 🎙️ Hoy hay cypher en DRA\nA las **9 PM ET**, en <#' + SALA + '>. Entra, rapea y '
                'pásala bien: el turno sale en tu apodo y la sala se cuida sola.')
     else:
-        txt = '## 🔥 ¡Arrancó el cypher!\nEstamos en **【🎙️】cypher general**. El primero que entra es el 🎤 1: ¡te esperamos!'
+        txt = '## 🔥 ¡Arrancó el cypher!\nEstamos en <#' + SALA + '>. El primero que entra es el 🎤 1: ¡te esperamos!'
     return {'flags': 32768, 'allowed_mentions': {'roles': [ROL]}, 'components': [
         {'type': 10, 'content': '<@&%s>' % ROL},
         {'type': 17, 'accent_color': 0xF01C8A, 'components': [{'type': 10, 'content': txt}]}]}

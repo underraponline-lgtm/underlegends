@@ -35,6 +35,10 @@ export const IMG = {
  "p_publicaciones": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_publicaciones-486e5b64.webp",
  "p_quienes": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_quienes-26828540.webp",
  "p_regreso": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_regreso-186b297d.webp",
+ "p_sala_boombap": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_sala_boombap-05042d2e.webp",
+ "p_sala_drill": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_sala_drill-110c8fc8.webp",
+ "p_sala_mix": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_sala_mix-4f161009.webp",
+ "p_sala_tempo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_sala_tempo-f12da1f4.webp",
  "p_soporte": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_soporte-5c70adae.webp",
  "p_tienda": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_tienda-2575542a.webp",
  "p_tutorial": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/dragon/p_tutorial-538387dd.webp",
@@ -77,6 +81,7 @@ export const EMO = {
  "mascara_m": "1584965668271427645",
  "mascara_p": "1584965669521203366",
  "mega_o": "1584965671178211499",
+ "mezcla": "1585010795710914610",
  "micro_a": "1584965672440561888",
  "micro_m": "1584965673468039203",
  "mira_a": "1584965675078914229",
@@ -87,6 +92,7 @@ export const EMO = {
  "n3": "1584969955810480179",
  "org": "1584969956800471122",
  "rep": "1584969958209753192",
+ "salta": "1585010797057286224",
  "tilde_v": "1584965679692521584",
  "web": "1584969959899930684"
 };

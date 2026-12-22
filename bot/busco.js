@@ -5,7 +5,7 @@
 //
 // LO DECIDIDO, Y POR QUÉ ASÍ:
 //   · DOS MODOS: 🎙️ DE VOZ (lo nuevo de acá: el bot abre un hilo en buscar-batalla con los dos y les dice a qué cypher ir,
-//     según el nivel: primeros pasos, intermedio o avanzado) y ✍️ ESCRITA (la misma cola de las impoescritas, bot/escritas.js:
+//     el de boombap, `SALA` de bot/salas.js) y ✍️ ESCRITA (la misma cola de las impoescritas, bot/escritas.js:
 //     elegir «escrita» acá es tocar «Busco escrita» allá).
 //   · LA DE VOZ ES AMISTOSA: no suma puntos ni da premios, porque el bot no puede saber quién ganó. Para quien juzga, el
 //     hilo trae la hoja oficial de puntuación de Under Legends (la página de Krish, `HOJA`: seis patrones por ronda y réplica).
@@ -18,11 +18,11 @@
 //   · ⚠️ Nunca DM. Las menciones que suenan van AFUERA del recuadro. En el estado sólo hay ids y nombres de la cola.
 import * as V from './vista.js';
 import * as DR from './dragon.js';
+import { SALA } from './salas.js';
 import * as ESC from './escritas.js';
 
 export const CANAL = '1516367700648136814';              // 【🎯】buscar-batalla
 export const GUILD = '841017460341604382';
-export const VOZ = { primeros: '1575818727922999296', intermedio: '1516309437403500654', avanzado: '1575818733174136842', general: '1502947500779372745' };
 export const HOJA = 'https://krishbjaswani-svg.github.io/under-legend-votaciones/';
 export const PAGINA = 'https://underlegends.pages.dev/freestyle-rap/eventos';
 export const ESTADO = 'busco_dc';                         // `{on, panel, n}`
@@ -50,13 +50,6 @@ export function tablas(sql) {
 export const TABLAS_QUIEN = ['busco_cola', 'busco_log'];
 export const estadoDe = (o) => Object.assign({ on: false, panel: '', n: -1 }, o.leer(ESTADO) || {});
 
-/** El cypher de voz que les toca a dos: por el ELO promedio, con los cortes de los Tiers de DRA (menos de 1000, de 1000 a 1099, 1100 o más). Pura. */
-export function vozDe(a, b) {
-  const xs = [a, b].map(Number).filter((x) => x > 0);
-  if (!xs.length) return VOZ.general;
-  const m = xs.reduce((s, x) => s + x, 0) / xs.length;
-  return m < 1000 ? VOZ.primeros : m < 1100 ? VOZ.intermedio : VOZ.avanzado;
-}
 const nCola = (o) => Number((fila(o, 'SELECT COUNT(*) AS n FROM busco_cola') || {}).n || 0);
 const nEscrita = (o) => { try { return Number((fila(o, 'SELECT COUNT(*) AS n FROM escrita_cola') || {}).n || 0); } catch (e) { return 0; } };
 
@@ -115,7 +108,7 @@ export function hiloMsg(x, y, voz) {
 async function armar(o, par, ahora) {
   const [x, y] = par;
   o.sql.exec('DELETE FROM busco_cola WHERE quien IN (?, ?)', x.quien, y.quien);
-  const voz = vozDe(x.nivel, y.nivel);
+  const voz = SALA;
   const h = await jsonDe(await pedirDc(o, `/channels/${CANAL}/threads`, 'POST', { name: ('🎙️ ' + (x.nombre || 'A') + ' vs ' + (y.nombre || 'B')).slice(0, 90),
     type: 11, auto_archive_duration: 1440 }));
   o.sql.exec('INSERT INTO busco (a, b, na, nb, hilo, voz, t) VALUES (?, ?, ?, ?, ?, ?, ?)', x.quien, y.quien, x.nombre || '', y.nombre || '',
