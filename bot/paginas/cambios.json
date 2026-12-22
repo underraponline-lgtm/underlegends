@@ -10,6 +10,7 @@
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+    {"version": "9.33", "dia": "2026-12-22", "cuando": "2026-12-22T02:51:00-05:00", "titulo": "Tus estilos de juego, en tus cuatro tarjetas", "items": ["Los **estilos de juego** que elegiste ya no salen sólo en la Competitiva: también van en tu tarjeta de **Temporada**, de **Servidor** y de **País**.", "En cada tarjeta se ven distinto: con el color de tu temporada, con el fondo de tu servidor o con **la bandera de tu país**.", "Los niveles se notan más: **punteado** al empezar y con **borde blanco** en el máximo.", "¿Todavía no elegiste? Está en tu **Inventario**, en «Estilo de juego»: el primero se abre a los **10 eventos**, el segundo a los 20 y el tercero a los 40."]},
     {
     "version": "9.32",
     "dia": "2026-12-22",

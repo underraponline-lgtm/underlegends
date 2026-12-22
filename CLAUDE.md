@@ -289,6 +289,16 @@ la columna. ⚠️ **Sobresalen**: van al lado del elemento recortado, y la foto
 quien tiene estilos es más ancha (`SALE`). La de quien no tiene no cambia ni un
 píxel: *sin dato no hay pieza*.
 
+⚠️ **Y POR ESO DONDE HAYA DOS CARTAS JUNTAS SE COMPARA EL CUERPO, NO LA IMAGEN**
+(Dlx, 22/12/2026, antes de publicarlas). Ajustada por ancho, la de quien tiene
+estilos salía hasta un 9 % más chica que la de al lado. La regla vive en **un
+solo lugar, `web/src/ancha.js`**: escucha las imágenes que cargan y pinta la
+ancha en el lugar exacto de una carta sin estilos. La página la prende en
+`main.jsx`; las imágenes de Python la llevan con `ancha.script()` y
+`ancha.marcar()` (**`bot/ancha.py`**). Un HTML nuevo con cartas tiene que
+llevarla. Y todo lo que se ubique sobre la carta (un marco, un efecto) va contra
+esa caja, no contra la imagen.
+
 | | |
 |---|---|
 | **18 estilos, 3 familias** | ATAQUE = **rombo** · FOCO (el medio campo) = **círculo** · CABEZA = **escudo**. Técnicas y Estructuras van separadas; Cazaflá se queda |
