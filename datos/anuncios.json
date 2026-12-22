@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T02:22:08+00:00",
+ "cuando": "2026-12-22T02:35:23+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9165,6 +9165,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "║📢Anuncios-Generales",
+   "tit": "BUENAS NOCHES PERDÓN POR LA INACTIVIDAD MANDE A ARREGLAR EL CELULAR AHORA SI ESTOY DISPONI",
+   "tx": "",
+   "cuando": "2026-12-22T02:30:47",
+   "msg_id": "1584760082187427862",
+   "link": "https://discord.com/channels/1558611504046153750/1558611505040064604/1584760082187427862"
+  },
+  {
    "servidor": "DDS",
    "canal": "🚨〕ANUNCIOS",
    "tit": "Bueno, quería tomarme un momento para decirles que he decidido dejar de organizar competen",
@@ -9343,15 +9352,6 @@
    "cuando": "2026-12-18T19:05:02",
    "msg_id": "1583560742911869020",
    "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1583560742911869020"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "con tongos y todo no le sacaron el campeonato",
-   "tx": "",
-   "cuando": "2026-12-18T17:04:08",
-   "msg_id": "1583530318906921115",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1583530318906921115"
   },
   {
    "servidor": "FFA",
