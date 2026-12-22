@@ -1855,6 +1855,35 @@ def _lo_barato(correr):
     return None
 
 
+def _datos_de_ahora(devolver=None):
+    """🕐 LOS DATOS DE ESTE MOMENTO, NO LOS DE CUANDO EMPEZÓ EL DIBUJO (22/12/2026). `dibujar` puede tardar dos horas y sube KV y
+    la web al final: con los `datos/` de su checkout sacaba de KV a quien se verificó mientras tanto. Trae de `main` los que
+    cambiaron ahí y esta corrida no tocó, y devuelve sus nombres; con esa lista (`devolver`) los deja como estaban, porque si no
+    `guardar.sh` los tomaría por cambios de esta corrida y pisaría lo que `escuchar` commitee después. Sólo en Actions."""
+    def git(*a):
+        return subprocess.run(['git', '-C', BASE] + list(a), capture_output=True, text=True, encoding='utf-8')
+    if devolver is not None:
+        if devolver:
+            # lo que esta corrida escribió encima (el sello de la web) se queda como cambio suyo; el resto vuelve
+            tocados = set(git('diff', '--name-only', '--', *devolver).stdout.split('\n')) - {''}
+            if tocados:
+                git('reset', '-q', 'HEAD', '--', *sorted(tocados))
+            quietos = [x for x in devolver if x not in tocados]
+            if quietos:
+                git('checkout', 'HEAD', '--', *quietos)
+        return []
+    if not os.environ.get('GITHUB_ACTIONS') or git('fetch', '-q', '--depth=1', 'origin', 'main').returncode:
+        return []
+    mios = set(git('diff', '--name-only', 'HEAD').stdout.split('\n'))
+    van = [x for x in git('diff', '--name-only', '--diff-filter=M', 'HEAD', 'FETCH_HEAD', '--', 'datos').stdout.split('\n')
+           if x and x not in mios]
+    if van and git('checkout', 'FETCH_HEAD', '--', *van).returncode:
+        git('checkout', 'HEAD', '--', *van)
+        return []
+    print('      🕐 %d archivo(s) de datos al día con main, para no subir los de hace un rato' % len(van))
+    return van
+
+
 def main():
     correr = '--correr' in sys.argv
     t0 = time.time()
@@ -2057,6 +2086,11 @@ def main():
     # que es la clase de acople que se rompe el día que alguien cambia una
     # palabra del mensaje.
     if '--sin-dibujar' in sys.argv:
+        # ✅ KV ANTES DE DIBUJAR (22/12/2026, RaphoneMC: «complete todos los pasos pero no me verifica»). `d:<id>` es lo que le
+        # dice a la página y a `/card` que ya estás verificado, y se escribía sólo al TERMINAR de dibujar: ese día cada dibujo
+        # tardaba casi dos horas, así que quien se verificaba veía «Verificarme» todo ese rato, con su rol de Miembro puesto
+        if correr:
+            corre(['bot/subir_datos.py', '--mismas-cartas'], callado=False)
         print('\n   ✋ --sin-dibujar: %d persona(s) y %d carta(s) quedan '
               'para el próximo paso' % (len(trabajo), n_cartas))
         _avisar_actions(True, len(trabajo), n_cartas)
@@ -2344,6 +2378,7 @@ def main():
     # guarda —que cartas tiene cada uno— queda bien con la ultima.
     if subidas:
         paso(6, 'refrescar KV')
+        frescos_de_origin = _datos_de_ahora()
         corre(['bot/subir_datos.py'], callado=False)
         # 🔴 Y LA WEB OTRA VEZ, CON LAS CARTAS YA NUEVAS. La web se sube al
         # escuchar —antes de dibujar— y marca como «actualizándose» las
@@ -2352,6 +2387,7 @@ def main():
         # estaba bien. Y lleva la versión nueva de cada carta (`?v=`), que
         # es lo que hace que el navegador pida la imagen nueva.
         corre(['bot/subir_web.py', '--aplicar'], callado=False)
+        _datos_de_ahora(frescos_de_origin)
 
     if fallaron:
         print('\n   🔴 %d carta(s) fallaron: %s'
