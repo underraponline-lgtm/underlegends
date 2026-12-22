@@ -194,6 +194,9 @@ h1,h2,h3,p{margin:0}
 @media (min-width: 900px){.app .ir-a a:first-of-type{background:var(--inv);color:var(--inv-tinta)}}
 @media (min-width: 900px){.app .sec{padding:30px var(--gut) 6px}}
 @media (min-width: 900px){.app .sec-t h2{font-size:30px}}
+/* 🎭 con insignias de estilos: la fila que se desliza cortaba las de la primera y la última. El aire va adentro y se compensa
+   afuera, así ninguna carta se mueve (22/12/2026) */
+@media (max-width: 899px){.app .rail:has([data-ancha]){margin-inline:-14px;padding-inline:14px}}
 @media (min-width: 900px){.app .rail{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible}}
 @media (min-width: 900px){.app .notas-g{grid-template-columns:1.25fr 1fr;align-items:stretch;gap:24px}}
 /* ↑ la destacada, del alto de la lista (19/10/2026, Dlx con una captura: «mirá cómo quedó esta parte»): con `start`

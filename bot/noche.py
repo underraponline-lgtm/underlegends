@@ -37,6 +37,7 @@ import sys
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
 sys.path[:0] = [SCR, os.path.join(BASE, 'sheet'), BASE]
+import ancha as AN                                       # noqa: E402
 
 MAG = '#E41373'
 ORO = '#E7B622'
@@ -184,7 +185,8 @@ def carta(nombre, sv):
                 import requests
                 r = requests.get(urls[c], timeout=20)
                 if r.status_code == 200:
-                    out = b64(r.content, 'image/webp')
+                    # 🎭 dice qué carta es: con insignias se ajusta a la medida de las demás (bot/ancha.py)
+                    out = AN.marcar(b64(r.content, 'image/webp'), c)
                     break
             except Exception:                            # noqa: BLE001
                 continue
@@ -630,7 +632,7 @@ def html(ev):
     css = (K._fuentes() + K._css_suelo(ca) + CSS.replace('MAG', MAG).replace('ORO', ORO).replace('COLS', str(max(1, cols)))
            .replace('COLW', str(colw)).replace('FAN', str(FAN_ARRIBA)) + '#c .podio{height:%dpx}' % (418 + libre))
     return ''.join([
-        '<!doctype html><meta charset="utf-8"><style>%s</style><div id="c" class="f">%s<div class="velo"></div>' % (css, fondo),
+        '<!doctype html><meta charset="utf-8"><style>%s</style>%s<div id="c" class="f">%s<div class="velo"></div>' % (css, AN.script(), fondo),
         '<div class="tit"><span class="et">La noche de</span><h1 style="font-size:%s">%s</h1><p>%s</p></div>' % (tam_tit, K._e(titulo), K._e(sub)),
         lados, '<div class="podio">%s</div>' % ''.join(lugar(t, u, x) for (t, u), x in zip(orden, roles)),
         '<div class="tira">%s</div>' % tira,

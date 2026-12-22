@@ -225,19 +225,10 @@ function Destellos() {
   ));
 }
 
-// 🎭 LA CARTA CON ESTILOS DE JUEGO ES MÁS ANCHA (22/12/2026): las insignias salen por un costado, y la imagen de quien tiene
-// mide más que la de quien no. Las piezas del marco van contra la CARTA y no contra la imagen (si no, la corona quedaba
-// corrida y una esquina en el aire). `[proporción sin estilos, cuánto se agrega a la izquierda, a la derecha]`, en fracción
-// de la imagen con estilos: de `SALE` (comun/estilos_juego.py) y, la Competitiva y la de País, medido en su PNG
-const ANCHA = { temporada: [900 / 1314, 30 / 330, 0], competitivo: [957 / 1479, 17 / 336, 0], servidor: [1200 / 1839, 27 / 327, 0], pais: [924 / 1230, 0, 27 / 335] };
-/** `[izquierda, derecha]` que ocupan las insignias en la carta que está adentro de `el`, o `null` si no tiene */
-function costado(el, cual) {
-  const [prop, iz, de] = ANCHA[cual] || [];
-  const x = prop && el && (el.querySelector('.cv') || el.querySelector('img'));
-  if (!x) return null;
-  const w = x.naturalWidth || x.offsetWidth, h = x.naturalHeight || x.offsetHeight;
-  return h && w / h > prop * 1.02 ? [iz, de] : null;
-}
+// 🎭 CON INSIGNIAS DE ESTILOS (22/12/2026): salen por un costado de la carta. La caja de la imagen ya es la de la carta sola
+// (ancha.js), así que las piezas del marco caen en su lugar; lo que cambia es qué va encima de qué: la cadena pasa por
+// detrás y el brazalete baja, porque si no las cruzaban
+const conInsignias = (el) => !!(el && el.querySelector('[data-ancha]'));
 
 const ANILLO = { t: [5.5, 3.5], c: [10, 8.5], p: [13, 11], 's-camiseta': [12, 9], 's-cadena': [9, 3.5], l: [13, 11] };
 
@@ -249,10 +240,10 @@ export function ConMarco({ m, cual, ancho, svColor, cc, children, src, sigla }) 
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const cl = CL[cual];
   const caja = useRef(null);
-  const [lado, setLado] = useState(null);
+  const [lado, setLado] = useState(false);
   useLayoutEffect(() => {
     const el = caja.current, im = el && el.querySelector('img');
-    const mirar = () => setLado((x) => { const n = costado(el, cual); return (x && x.join()) === (n && n.join()) ? x : n; });
+    const mirar = () => setLado(conInsignias(el));
     mirar();
     if (!im || im.closest('.cv')) return undefined;
     im.addEventListener('load', mirar);
@@ -290,7 +281,6 @@ export function ConMarco({ m, cual, ancho, svColor, cc, children, src, sigla }) 
   // 👑 la corona, menos en la Servidor: arriba del escudo va la estrella de los Interserver, y la tapaba (Dlx, 26/10/2026:
   // «¿por qué quitaste la estrella del servidor? Eso es muy importante»)
   if (oro && cl !== 's') piezas.push(<Corona key="cor" c={c} />);
-  const cu = lado ? { left: lado[0] * 100 + '%', right: lado[1] * 100 + '%', fontSize: 1 - lado[0] - lado[1] + 'em' } : null;
   const cadena = cl === 's' && estilo === 'cadena' ? <Cadena c={c} grueso={plata} id={'mkc' + uid} /> : null;
   return (
     <span className={'mk mk-' + cl + ' mk-' + tier + (chica ? ' chica' : '')} style={{ '--mk-c': c, fontSize: (ancho / 20) + 'px' }}>
@@ -301,11 +291,11 @@ export function ConMarco({ m, cual, ancho, svColor, cc, children, src, sigla }) 
         </defs>
       </svg>
       {/* con insignias, la cadena va por detrás de la imagen: por delante las cruzaba */}
-      {lado && cadena ? <span className="mk-cu" style={cu}>{cadena}</span> : null}
+      {lado && cadena ? <span className="mk-cu">{cadena}</span> : null}
       <span className="mk-img" ref={caja} style={{ filter: 'url(#' + fid + ')' }}>{children}</span>
       {lado ? null : cadena}
       {oro && !chica && src ? <img className="mk-bri" src={src} alt="" style={{ filter: 'url(#' + bid + ')' }} /> : null}
-      {lado ? <span className="mk-cu" style={cu}>{piezas}{oro && !chica ? <Destellos /> : null}</span> : <>{piezas}{oro && !chica ? <Destellos /> : null}</>}
+      {lado ? <span className="mk-cu">{piezas}{oro && !chica ? <Destellos /> : null}</span> : <>{piezas}{oro && !chica ? <Destellos /> : null}</>}
     </span>
   );
 }

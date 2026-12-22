@@ -48,6 +48,7 @@ BASE = os.path.dirname(SCR)
 for _p in (SCR, os.path.join(BASE, 'sheet'), BASE):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+import ancha as AN                                       # noqa: E402
 
 ET = zoneinfo.ZoneInfo('America/New_York')
 ARCH = os.path.join(BASE, 'datos', 'redes.json')
@@ -513,8 +514,8 @@ def pie(d):
 def armar(d, story, cont):
     """El post (1080×1350) o la historia (1080×1920): la historia es el MISMO lienzo, corrido a la zona segura."""
     extra = '<div class="cabeza-fondo"></div><div class="sigla">%s</div>' % e(d['sv']) if story else ''
-    return ('<!doctype html><meta charset="utf-8"><style>%s%s</style><div id="c" class="%s" style="%s">%s<div class="lienzo">%s'
-            '</div><div class="grano"></div></div>' % (d['fuentes'], CSS, 'story' if story else 'post', _vars(d), extra, cont))
+    return ('<!doctype html><meta charset="utf-8"><style>%s%s</style>%s<div id="c" class="%s" style="%s">%s<div class="lienzo">%s'
+            '</div><div class="grano"></div></div>' % (d['fuentes'], CSS, AN.script(), 'story' if story else 'post', _vars(d), extra, cont))
 
 
 def html_campeon(d, story=False):

@@ -14,6 +14,7 @@
 // ⚠️ SIN ARMABLE TODAVÍA (la carta se dibujó antes del 16/11/2026, o no subió), va la imagen y la pieza no se ve
 // cambiar: `estado` lo dice para que el Inventario avise. Cada carta la trae en su próximo dibujo.
 import { useEffect, useRef, useState } from 'react';
+import { esAncha } from './ancha.js';
 import { Carta } from './piezas.jsx';
 import { usePases } from './pase.js';
 import { ConMarco } from './marcos.jsx';
@@ -111,11 +112,13 @@ export function CartaViva({ liga, k, cual, ancho, piezas = {}, marco, onEstado, 
     // ⚠️ del ancho pedido: suelta, la imagen sale a su tamaño (1200 px) y tapaba la página desde la barra de guardar
     return <span className={'cv cv-img ' + cls} style={{ width: ancho }}><Carta liga={liga} k={k} cual={cual} cls="cv-im" abre={false} marco={marco} /></span>;
   }
-  const s = ancho / a.w;
+  // 🎭 con insignias, `ancho` es el de la CARTA y ellas asoman por afuera, como en la imagen (ancha.js)
+  const an = esAncha(cual, a.w, a.h);
+  const s = ancho / (a.w * (an ? 1 - an.iz - an.de : 1));
   const caja = (
-    <span className={'cv ' + cls} style={{ width: ancho, height: Math.round(a.h * s) }}>
+    <span className={'cv ' + cls} data-ancha={an ? '1' : undefined} style={{ width: ancho, height: Math.round(a.h * s), overflow: an ? 'visible' : undefined }}>
       <iframe ref={ifr} title={'Tu carta de ' + cual} srcDoc={a.doc} sandbox="allow-same-origin" tabIndex={-1} aria-hidden="true"
-        onLoad={() => setLista(true)} style={{ width: a.w, height: a.h, transform: 'scale(' + s + ')' }} />
+        onLoad={() => setLista(true)} style={{ width: a.w, height: a.h, left: an ? -an.iz * a.w * s : undefined, transform: 'scale(' + s + ')' }} />
       {!lista ? <Carta liga={liga} k={k} cual={cual} cls="cv-tapa" abre={false} /> : null}
     </span>
   );

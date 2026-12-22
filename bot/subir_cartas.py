@@ -321,12 +321,16 @@ def es_chica(clave):
     return clave.endswith('.chica.webp')
 
 
-def a_chica(datos):
-    """La carta chica, de la grande (el PNG del generador o la webp de R2). Con alfa, como la grande."""
+def a_chica(datos, clave=''):
+    """La carta chica, de la grande (el PNG del generador o la webp de R2). Con alfa, como la grande. `clave`: para saber
+    qué carta es: con insignias de estilos, los 300 px son del CUERPO, así se ve igual de nítida que las demás (bot/ancha.py)"""
     from PIL import Image
+    import ancha
     im = Image.open(io.BytesIO(datos)).convert('RGBA')
-    if im.size[0] > CHICA_ANCHO:
-        im = im.resize((CHICA_ANCHO, max(1, round(im.size[1] * CHICA_ANCHO / im.size[0]))), Image.LANCZOS)
+    a = ancha.es_ancha(clave.rpartition('/')[2].partition('.')[0], *im.size)
+    ancho = round(CHICA_ANCHO / (1 - a[1] - a[2])) if a else CHICA_ANCHO
+    if im.size[0] > ancho:
+        im = im.resize((ancho, max(1, round(im.size[1] * ancho / im.size[0]))), Image.LANCZOS)
     b = io.BytesIO()
     im.save(b, 'WEBP', quality=CHICA_CALIDAD, method=6)
     out = b.getvalue()
@@ -432,7 +436,7 @@ def subir(s, ruta, clave, intentos=3):
                 # vuelve a la grande sola y `--chicas` la completa en la próxima corrida
                 if clave.rpartition('/')[2][:-5] in CON_CHICA:
                     try:
-                        s.put('%s/objects/%s' % (API, clave_chica(clave)), data=a_chica(png),
+                        s.put('%s/objects/%s' % (API, clave_chica(clave)), data=a_chica(png, clave),
                               headers={'Content-Type': 'image/webp'}, timeout=60)
                     except Exception:                    # noqa: BLE001
                         pass
@@ -472,7 +476,7 @@ def completar_chicas(s, tope=200):
             g = requests.get('%s/%s' % (PUBLICA, k), timeout=30)
             if g.status_code != 200 or len(g.content) < 1024:
                 return False
-            r = local.s.put('%s/objects/%s' % (API, clave_chica(k)), data=a_chica(g.content),
+            r = local.s.put('%s/objects/%s' % (API, clave_chica(k)), data=a_chica(g.content, k),
                             headers={'Content-Type': 'image/webp'}, timeout=60)
             return _ok(r, clave_chica(k)) is not None
         except Exception:                                # noqa: BLE001

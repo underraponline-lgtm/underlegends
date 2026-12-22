@@ -8,12 +8,15 @@ import estilo from './estilo.css?inline';
 import vivo from './vivo.css?inline';
 import { cssBase } from './css.js';
 import { ruedaDeCostado } from './costado.js';
+import { cartasParejas } from './recorte.js';
 
 const host = document.getElementById('inicio-nuevo');
 if (host && !host.shadowRoot) {
   const sombra = host.attachShadow({ mode: 'open' });
   // el CSS de todos, primero; el de cada página entra después, al bajarse (`usarCss`)
   cssBase(sombra, estilo + '\n' + vivo);
+  // 🎭 la carta con insignias, del mismo tamaño que las demás (ancha.js). Antes de dibujar nada: escucha lo que carga
+  cartasParejas(sombra);
   const raiz = document.createElement('div');
   sombra.appendChild(raiz);
   createRoot(raiz).render(<Respaldo><App /></Respaldo>);

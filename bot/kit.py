@@ -979,14 +979,14 @@ def html_vs_grupos(v, d):
 #c .pie.col b{font-weight:900;font-size:30px;line-height:1;background:rgba(3,3,4,.78);padding:3px 10px}
 #c .pie.col span{font-size:13px;padding:4px 8px}
 """ % ca
-    return ("""<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style></head><body><div id="c" class="f">
+    return ("""<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style>%s</head><body><div id="c" class="f">
 %s
 %s
 %s
 %s
 %s
 %s
-</div></body></html>""" % (_fuentes(), _BASE_CSS, css, _suelo_html(lineas, sombras), arriba, ''.join(partes), medio, _evento_html(v, d), _esquinas_html()))
+</div></body></html>""" % (_fuentes(), _BASE_CSS, css, _script_ancha(), _suelo_html(lineas, sombras), arriba, ''.join(partes), medio, _evento_html(v, d), _esquinas_html()))
 
 
 def _cc_de_bandera(fl):
@@ -1205,6 +1205,12 @@ def _proporcion(u, url):
     return _PROPORCION.get(_clase_carta(url), _PROPORCION['temporada'])
 
 
+def _script_ancha():
+    """🎭 El que deja la carta con insignias del mismo tamaño que la de al lado (bot/ancha.py)"""
+    import ancha
+    return ancha.script()
+
+
 def _usa_tienda(v):
     for c in ('a', 'b'):
         y = v.get(c) or {}
@@ -1312,17 +1318,23 @@ def html_vs(v, d):
             t = _molde(_efecto(y), 'carta')
             if t:
                 u = _como_dato(y['carta'])
-                capa = t.replace('__CARTA__', _e(u)).replace('__FOTO__', '').replace('__N__', _e(y.get('n')))
                 # 📐 CON LA FORMA DE SU CARTA (28/11/2026: Drako, con la Servidor de principal, la vio estirada y con el
                 # holográfico encima). La caja era la de la Temporada (900/1314) para las cuatro: la Servidor, la Competitiva y
                 # la de País salían estiradas adentro del molde. Ahora mide lo que `.carta` mediría sin efecto: entra en
                 # 312 × 456, con su proporción
-                r = _proporcion(u, y['carta'])
+                # 🎭 con insignias, la forma es la del CUERPO de la carta: el efecto va sobre él, su máscara (`--carta`) sale
+                # recortada y las insignias asoman por afuera (bot/ancha.py). Sin esto el efecto se estiraba hasta ellas: la
+                # banda de País quedaba colgando en el aire y lo que va en el centro, corrido
+                import ancha
+                cu, r = ancha.dato_cuerpo(u, _clase_carta(y['carta']))
+                r = r or _proporcion(u, y['carta'])
                 w = min(312.0, 456.0 * r)
+                u = ancha.marcar(u, _clase_carta(y['carta']))
+                capa = t.replace('__CARTA__', _e(u)).replace('__FOTO__', '').replace('__N__', _e(y.get('n')))
                 # 🎨 y los datos de quien es (el color de su rango, de su servidor, su bandera: `_vars_fx()`)
                 vfx, afx = _vars_fx(y, d)
                 return ('<div class="ld %s%s"><div class="ta-raiz ctw" style="width:%.1fpx;height:%.1fpx;--carta:url(&quot;%s&quot;);'
-                        '--dragon:%s;%s"%s>%s</div></div>' % (cls, perdio, w, w / r, _e(u), _dragon(), _e(vfx), afx, capa))
+                        '--dragon:%s;%s"%s>%s</div></div>' % (cls, perdio, w, w / r, _e(cu or u), _dragon(), _e(vfx), afx, capa))
             return '<div class="ld %s%s"><img class="carta" src="%s" alt=""></div>' % (cls, perdio, _e(y['carta']))
         # 📐 el alto de la carta de al lado (`.carta`, 456 px): con `SC_ALTO`, las dos miden lo mismo
         return '<div class="ld %s%s">%s</div>' % (cls, perdio, _carta_sin(y, d, 'sin', 456 / SC_ALTO))
@@ -1413,7 +1425,7 @@ def html_vs(v, d):
         css += ('#c .ld.%s{filter:drop-shadow(0 0 10px %s) drop-shadow(0 0 26px %s) drop-shadow(0 0 54px %s) brightness(1.08);'
                 'transform:rotate(%s) scale(1.06);z-index:15}'
                 '#c .ld.%s{filter:brightness(.5) saturate(.6)}' % (g, col, col, col, '-3deg' if g == 'a' else '3deg', otro))
-    return ("""<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style></head><body><div id="c" class="f">
+    return ("""<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style>%s</head><body><div id="c" class="f">
 %s%s
 %s%s%s
 %s
@@ -1421,7 +1433,7 @@ def html_vs(v, d):
 %s%s%s
 %s
 %s
-</div></body></html>""" % (_fuentes(), _BASE_CSS, css + _css_tienda(v), _suelo_html(), _mitades_html(v), arriba(), lado(v.get('a'), 'a'), lado(v.get('b'), 'b'),
+</div></body></html>""" % (_fuentes(), _BASE_CSS, css + _css_tienda(v), _script_ancha(), _suelo_html(), _mitades_html(v), arriba(), lado(v.get('a'), 'a'), lado(v.get('b'), 'b'),
                             _escudo_html(d, 80, 204), historia(), pie(v.get('a'), 'a'), pie(v.get('b'), 'b'), _evento_html(v, d), _esquinas_html()))
 
 

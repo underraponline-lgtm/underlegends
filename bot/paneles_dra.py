@@ -41,6 +41,7 @@ BASE = os.path.dirname(SCR)
 for _p in (BASE, SCR):
     if _p not in sys.path:
         sys.path.insert(0, _p)
+import ancha as AN                                       # noqa: E402
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except AttributeError:
@@ -167,11 +168,13 @@ def _pagina(cuerpo, titulo, sub, extra_css='', cab_extra=''):
     """El panel de datos horizontal: cabecera (`sub` + `titulo`, y `cab_extra` antes del logo), cuerpo y pie."""
     ul = LOGO_CARTEL                                     # el UL BLANCO (Dlx, 28/11/2026)
     logo = ('data:image/png;base64,' + base64.b64encode(open(ul, 'rb').read()).decode()) if os.path.exists(ul) else ''
-    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style></head><body><div id="c">'
+    return ('<!doctype html><html><head><meta charset="utf-8"><style>%s%s%s</style>%s</head><body><div id="c">'
             '<div class="cab"><div class="tit"><div class="et sub">%s</div><h1>%s</h1></div>%s%s</div>'
             '<div class="cuerpo">%s</div>'
             '<div class="pie"><b>underlegends.pages.dev</b><span class="et">Actualizado %s</span></div><div class="liga"></div>'
-            '</div></body></html>') % (_fuentes(), CSS, extra_css, _e(sub), titulo, cab_extra,
+            '</div></body></html>') % (_fuentes(), CSS, extra_css,
+                                       # 🎭 sólo donde hay cartas: la firma de los demás paneles no cambia
+                                       AN.script() if 'class="carta"' in cuerpo else '', _e(sub), titulo, cab_extra,
                                        ('<img class="ul" src="%s" alt="">' % logo) if logo else '', cuerpo, CUANDO)
 
 
@@ -1087,7 +1090,7 @@ def _self_check():
     s = datos_semana()
     ok('FVS' not in FUERA, 'FVS sale en el panel de la semana (Dlx, 13/10: «FVS debería estar en esto»)')
     ok(_num(273733) == '274K' and _num(9500) == '9.500' and _num(None) == '0', 'los números como en la página')
-    ok('<script' not in ''.join(p[2] for p in ps).lower(), 'el HTML no lleva scripts')
+    ok('<script' not in ''.join(p[2] for p in ps).replace(AN.script(), '').lower(), 'el HTML no lleva más script que el de las cartas (bot/ancha.py)')
     ok(all(CUANDO in p[2] for p in datos_p), 'la hora va aparte: la firma no cambia sólo porque pasó el tiempo')
     ok(all(CUANDO not in p[2] for p in carteles), 'los carteles no llevan hora: su firma cambia sólo si cambia el cartel')
     c = cuerpo_panel('temporada', ps[0][3])

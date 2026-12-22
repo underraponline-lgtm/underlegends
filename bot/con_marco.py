@@ -189,7 +189,14 @@ JS_CAJA = """() => {
           if (r.width < 1 || r.height < 1) continue;
           x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom);
         }
-        const img = ms.querySelector('.ms-img').getBoundingClientRect();
+        const im = ms.querySelector('.ms-img');
+        let img = im.getBoundingClientRect();
+        // con insignias, la caja de la imagen es la de una carta sin ellas y la pinta agrandada (web/src/ancha.js): lo que se
+        // pintó mide su ancho, y el alto que le toca a esa imagen
+        if (im.dataset.ancha) {
+          const al = img.width * im.naturalHeight / im.naturalWidth;
+          img = { left: img.left, top: img.top + (img.height - al) / 2, width: img.width, height: al };
+        }
         const M = 60;
         const x = Math.max(0, x0 - M), y = Math.max(0, y0 - M);
         // y dónde está la carta sola dentro de la foto (para `limitar()`)

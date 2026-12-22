@@ -3,6 +3,7 @@
 // celular. Las usan el Ranking («Mi puesto para historias», 02/10/2026) y Eventos («Para historias», el campeón de
 // cada evento: Dlx, 02/10, «me gusta»). Se arman en el navegador: R2 deja leer las cartas desde la página (CORS), y el
 // CDN de Discord los logos de los servidores, así que el lienzo no queda «manchado»
+import { claseDe, enLienzo, proporcion } from './ancha.js';
 import { limpio } from './liga.js';
 
 export const W = 1080;
@@ -40,6 +41,10 @@ export async function lienzo() {
   return { c, g, letra };
 }
 
+// una imagen en su lugar del lienzo; si es una carta con insignias, su cuerpo ocupa ese lugar y ellas asoman (ancha.js)
+const pintar = (g, im, x, y, w, h) => g.drawImage(im, ...enLienzo(claseDe(im.src), im.naturalWidth, im.naturalHeight, x, y, w, h));
+const alto = (im, w) => Math.round(w / proporcion(claseDe(im.src), im.naturalWidth, im.naturalHeight));
+
 // la carta de verdad de `k`, de `w` de ancho y centrada en `cx` (si pasa de `maxH` de alto, se achica); sin carta, su
 // cara en un círculo grande —o la inicial— con el nombre abajo. Devuelve el alto que ocupó
 export async function carta(g, letra, liga, k, nombre, cual, cx, y, w, maxH) {
@@ -51,9 +56,9 @@ export async function carta(g, letra, liga, k, nombre, cual, cx, y, w, maxH) {
     // producción salía la cara en vez de la carta (02/10/2026); en la prueba local no se veía
     const im = await cargarImg(url + (url.indexOf('?') < 0 ? '?' : '&') + 'lienzo=1');
     let cw = w;
-    let ch = Math.round(cw * im.naturalHeight / im.naturalWidth);
+    let ch = alto(im, cw);
     if (ch > maxH) { cw = Math.round(cw * maxH / ch); ch = maxH; }
-    g.drawImage(im, cx - cw / 2, y, cw, ch);
+    pintar(g, im, cx - cw / 2, y, cw, ch);
     return ch;
   } catch (e) {
     // las medidas son las del Ranking (600 de ancho), a escala
@@ -163,7 +168,7 @@ export async function imagenHistoria(liga, el, s) {
     const col = Math.floor(ancho / 3) - 16;
     // sin carta, la cara en un círculo de tres cuartos de la columna
     const anchoDe = (x) => (x.cara ? Math.round((x.uno ? col + 40 : col) * 0.75) : (x.uno ? col + 40 : col));
-    const altoDe = (x) => (x.cara || !x.im ? anchoDe(x) : Math.round(anchoDe(x) * x.im.naturalHeight / x.im.naturalWidth));
+    const altoDe = (x) => (x.cara || !x.im ? anchoDe(x) : alto(x.im, anchoDe(x)));
     const maxH = Math.max(...piezas.map(altoDe));
     bloques.push({ h: maxH + 40 + 170, draw: (y) => {
       piezas.forEach((x, i) => {
@@ -177,7 +182,7 @@ export async function imagenHistoria(liga, el, s) {
           if (x.im) g.drawImage(x.im, cx - w / 2, top, w, h);
           else { letra(900, Math.round(w / 2), false); g.fillStyle = '#F6F6F6'; g.textAlign = 'center'; g.fillText((x.n.trim()[0] || '?').toUpperCase(), cx, top + h * 0.68); }
           g.restore();
-        } else if (x.im) g.drawImage(x.im, cx - w / 2, top, w, h);
+        } else if (x.im) pintar(g, x.im, cx - w / 2, top, w, h);
         const yb = top + h + 24;
         g.fillStyle = x.uno ? '#29B298' : '#F6F6F6'; g.fillRect(cx - 34, yb, 68, 44);
         letra(900, 32, false); g.fillStyle = '#030304'; g.textAlign = 'center'; g.fillText(x.p, cx, yb + 34);
@@ -194,9 +199,9 @@ export async function imagenHistoria(liga, el, s) {
       const im = await cargar(url);
       if (im) {
         let w = 520;
-        let h = Math.round(w * im.naturalHeight / im.naturalWidth);
+        let h = alto(im, w);
         if (h > caja) { w = Math.round(w * caja / h); h = caja; }
-        bloques.unshift({ h: h + 40, draw: (y) => g.drawImage(im, (W - w) / 2, y, w, h) });
+        bloques.unshift({ h: h + 40, draw: (y) => pintar(g, im, (W - w) / 2, y, w, h) });
       }
     } else {
       const im0 = el ? [...el.querySelectorAll('img')].find((im) => im.naturalWidth > 40) : null;
@@ -204,11 +209,11 @@ export async function imagenHistoria(liga, el, s) {
       if (im) {
         const redonda = !!(im0.closest && im0.closest('.st-cara, .st-logo, .h-c')) || /st-logo|st-cara/.test(im0.className || '');
         let w = redonda ? 360 : Math.min(ancho, im.naturalWidth * 4);
-        let h = redonda ? 360 : Math.round(w * im.naturalHeight / im.naturalWidth);
+        let h = redonda ? 360 : alto(im, w);
         if (h > caja) { w = Math.round(w * caja / h); h = caja; }
         bloques.unshift({ h: h + 40, draw: (y) => {
           if (redonda) { g.save(); g.beginPath(); g.arc(W / 2, y + h / 2, w / 2, 0, 2 * Math.PI); g.closePath(); g.clip(); }
-          g.drawImage(im, (W - w) / 2, y, w, h);
+          pintar(g, im, (W - w) / 2, y, w, h);
           if (redonda) g.restore();
         } });
       }
