@@ -238,5 +238,14 @@ export function juzgar(m) {
   return ORDEN.find((p) => hay[p]) || null;
 }
 
+/** 🎧 Cuando su micrófono agarra el beat (beat_colado.js). Va DESPUÉS del «suenas bien», con su porqué: no lo reemplaza. */
+export const COLADO = '\n🎧 Un detalle: tu micrófono está agarrando el beat. Ponte audífonos o baja el volumen. Lo digo porque el beat que puse '
+  + 'se oye adentro de tu audio.';
+/** El crédito del beat que sonó, para el mensaje (o '' si no hubo). */
+export const creditoDe = (beat) => (beat ? `\n🎵 Beat: «${beat.titulo}» de **${beat.beatmaker}**` : '');
+/** Cómo salió un turno, para el log: sin decir de quién. */
+export const resumenTurno = (t) => `🎙️ prueba de micro: ${t.r}`
+  + (t.medida ? ` (${t.medida.db?.toFixed(1)} dB · ${(t.medida.perdida * 100).toFixed(1)} % perdido)` : '')
+  + (t.colado ? ' · se cuela el beat' : '');
 export const NOMBRE_PROBLEMA = { corta: 'se corta', satura: 'satura', bajo: 'bajito', telefono: 'calidad de teléfono' };
 export const carpetaMedir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'medir-'));

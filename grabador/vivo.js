@@ -154,10 +154,11 @@ export class LlamadasVivo {
    * @param {string} o.token            el DISCORD_TOKEN, para la clave del ciclo
    * @param {(gid: string) => string[]|null} o.canalesDe   las llamadas de competencia conocidas de un servidor
    * @param {(gid: string) => object|null} o.hablaDe   🕵️ la grabación en curso de un servidor (`{habla, musica, ms}`), o null
+   * @param {(canal: object) => boolean} o.aparte   una llamada que no es la del evento, aunque tenga más gente
    * @param {Function} o.anotar         el log
    */
-  constructor({ client, token, canalesDe = () => null, hablaDe = () => null, anotar = console.log, fetch: f = globalThis.fetch }) {
-    Object.assign(this, { client, canalesDe, hablaDe, anotar, fetch: f });
+  constructor({ client, token, canalesDe = () => null, hablaDe = () => null, aparte = () => false, anotar = console.log, fetch: f = globalThis.fetch }) {
+    Object.assign(this, { client, canalesDe, hablaDe, aparte, anotar, fetch: f });
     this.clave = claveCiclo(token);
     this.vivos = {};          // g -> {sv, llave, ed}, con LLAVE_H
     this.vivoT = 0;
@@ -253,7 +254,8 @@ export class LlamadasVivo {
     for (const [g, v] of Object.entries(this.publicoVivos || {})) {
       const guild = this.client.guilds.cache.get(g);
       if (!guild) continue;
-      const est = this.estados(g);
+      // «PRUEBA TU MIC» no es la llamada del evento, aunque tenga más gente
+      const est = this.estados(g).filter((e) => !e.canal || !this.aparte(guild.channels?.cache?.get(e.canal)));
       const quienes = oyentes(est, llamadasDelEvento(est, this.canalesDe(g), guild.afkChannelId));
       if (!quienes.length) continue;
       const k = g + ':' + v.llave;

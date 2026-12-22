@@ -52,7 +52,8 @@ import { PistaOpus } from './ogg.js';
 import { Recepcion, escucharConMarca } from './recepcion.js';
 import { mezclar, partir, duracion, sonoridad, ganancia, cortar } from './mezcla.js';
 import { MedidorVoz, VENTANA_S, TEXTOS, NOMBRE_PROBLEMA } from './calidad.js';
-import { PruebaMicro } from './microfono.js';
+import { PruebaMicro, Cabina } from './microfono.js';
+import { PruebaTuMic, esCanalPrueba } from './prueba_mic.js';
 import { LlamadasVivo, claveCiclo } from './vivo.js';
 import { JuradoVivo } from './jurado.js';
 import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, CAMPEON } from './reserva.js';
@@ -161,6 +162,8 @@ export const AVISOS_MAX = num(E.AVISOS_MAX, 12);
 //: los canales de voz de la prueba de micro (vacío = apagada). Los crea cada servidor y se cargan en Railway
 export const PRUEBA_MICRO = lista(E.PRUEBA_MICRO);
 let prueba = null;
+//: 🎙️ «PRUEBA TU MIC» (prueba_mic.js): media hora antes de cada evento de DRA. Se prende en datos/prueba_mic.json
+let pruebaTuMic = null;
 //: 🎙️👀 los micrófonos y el público de las llamadas en vivo (vivo.js). `VIVO=0` en Railway lo apaga
 let llamadas = null;
 //: 📺 el directo de los eventos (directo.js): APAGADO salvo `DIRECTO=1` en Railway
@@ -282,6 +285,7 @@ async function llavesEnJuego(paraEntrar = false) {
       }
       vivo.aviso = aviso;
       vivo.cerrada = new Map([...ult].map(([gg, x]) => [gg, CAMPEON.test(x.texto)]));
+      if (!d.dormido) vivo.crudo = { anuncios: d.anuncios || [], cancelados: d.cancelados || [], estados: d.estados || [] };
       vivo.g = g;
       vivo.viva = viva;
       vivo.ed = ultima;
@@ -333,7 +337,7 @@ function conOrganizador(guild, autores) {
   if (!autores || !autores.size) return null;
   const solo = canalesDe(guild.id);
   for (const c of guild.channels.cache.values()) {
-    if (!c.isVoiceBased() || c.id === guild.afkChannelId || (solo && !solo.includes(c.id))) continue;
+    if (!c.isVoiceBased() || c.id === guild.afkChannelId || esCanalPrueba(c) || (solo && !solo.includes(c.id))) continue;
     if ([...c.members.keys()].some((id) => autores.has(String(id)))) return { canal: c, ...gente(c), org: true };
   }
   return null;
@@ -353,7 +357,7 @@ function candidata(guild) {
   let mejor = null;
   const solo = canalesDe(guild.id);
   for (const c of guild.channels.cache.values()) {
-    if (!c.isVoiceBased() || c.id === guild.afkChannelId || (solo && !solo.includes(c.id))) continue;
+    if (!c.isVoiceBased() || c.id === guild.afkChannelId || esCanalPrueba(c) || (solo && !solo.includes(c.id))) continue;
     const g = gente(c);
     if (!mejor || g.n > mejor.n) mejor = { canal: c, ...g };
   }
@@ -1089,6 +1093,12 @@ async function vuelta(client) {
     const porOrg = !porGente && !!c.org;
     const enJuego = !porGente && !porOrg && c.n >= MIN_VIVO && (await llavesEnJuego(true)).has(gid);
     if (!porGente && !porOrg && !enJuego) { pendiente.delete(gid); continue; }
+    // 🎙️ la grabación manda: «PRUEBA TU MIC» suelta la llamada antes de los 60 s de `ESPERA_ENTRAR` (con el segundo bot no estorba)
+    if (pruebaTuMic && pruebaTuMic.client === client) {
+      if (porOrg && pruebaTuMic.aguanta(gid) && !(await llavesEnJuego(true)).has(gid)) { pendiente.delete(gid); continue; }
+      // (en la espera después de una falla al entrar no hay qué ceder todavía)
+      if (fallas.puede(gid)) pruebaTuMic.ceder(gid);
+    }
     const p = pendiente.get(gid);
     if (!p || p.canal !== c.canal.id) { pendiente.set(gid, { canal: c.canal.id, desde: Date.now() }); continue; }
     if (Date.now() - p.desde < ESPERA_ENTRAR) continue;
@@ -1113,6 +1123,7 @@ async function vuelta(client) {
       continue;
     }
     pendiente.delete(gid);
+    if (pruebaTuMic && pruebaTuMic.client === client) pruebaTuMic.soltar(gid);
     const nueva = new Grabacion(client, guild, c.canal, motivo);
     grabando.set(gid, nueva);
     // 🚪 SIN `await`: entrar puede tardar los 30 s de `entersState` y, esperándolo, la vuelta frenaba a los demás servidores
@@ -1310,6 +1321,13 @@ async function revisarYSalir(client) {
     const entra = c && !c.otro && ((GRABAR_EN.includes(gid) && c.n >= MIN_SIN) || (c.n >= MIN_VIVO && llaves.has(gid)));
     console.log(`  → ${entra ? `entraría a ${c.canal.name} en ${ESPERA_ENTRAR / 1000} s` : 'no entraría a ninguna'}`);
   }
+  for (const guild of client.guilds.cache.values()) {
+    const c = [...guild.channels.cache.values()].find((x) => x.type === 2 && esCanalPrueba(x));
+    if (!c) continue;
+    const puede = c.permissionsFor(guild.members.me)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect,
+      PermissionFlagsBits.Speak, PermissionFlagsBits.SendMessages]);
+    console.log(`prueba tu mic: ${guild.name} / ${c.name}${puede ? '' : ' · ⚠️ sin permiso para entrar, hablar o escribir'}`);
+  }
   for (const id of PRUEBA_MICRO) {
     const c = await client.channels.fetch(id).catch(() => null);
     const yo = c?.guild?.members.me;
@@ -1406,7 +1424,8 @@ client.once(Events.ClientReady, async () => {
       const voz = new Map([...g.medidores].map(([id, m]) => [id, m.ventanas]));
       return { habla: g.habla.t, musica: g.musica.t, ms: g.ms(), voz };
     };
-    llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, hablaDe, anotar });
+    llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, hablaDe, anotar,
+      aparte: esCanalPrueba });
     llamadas.arrancar();
     anotar('🎙️👀 micrófonos y público de las llamadas en vivo: prendido');
   }
@@ -1521,8 +1540,15 @@ client.on('error', (e) => anotar('⚠️ discord:', String(e.message || e).slice
 
 /** La prueba de micro: con el segundo bot si hay `PRUEBA_TOKEN`, si no con éste. */
 function arrancarPrueba(principal) {
-  if (!PRUEBA_MICRO.length) return;
+  if (!PRUEBA_MICRO.length && E.PRUEBA_TU_MIC === '0') return;
   const con = (cli, grupo, ocupado) => {
+    if (E.PRUEBA_TU_MIC !== '0') {
+      pruebaTuMic = new PruebaTuMic({ client: cli, ocupado, anotar, cabina: (canal, alCaerse) => new Cabina({ canal, grupo, alCaerse }),
+        datos: () => ({ ev: anun.ev, ...vivo.crudo }) });
+      pruebaTuMic.arrancar();
+      anotar('🎙️ prueba tu mic: lista, según datos/prueba_mic.json (PRUEBA_TU_MIC=0 la saca)');
+    }
+    if (!PRUEBA_MICRO.length) return;
     prueba = new PruebaMicro({ client: cli, canales: PRUEBA_MICRO, grupo, ocupado, anotar });
     cli.on(Events.VoiceStateUpdate, (a, b) => { prueba.cambio(a, b); });
     anotar(`🎙️ prueba de micro en ${PRUEBA_MICRO.length} canal(es), con ${cli.user.tag}`);

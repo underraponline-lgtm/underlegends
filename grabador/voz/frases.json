@@ -4,7 +4,8 @@
     "Si se cambia un texto, se vuelve a correr hacer_voz.py: el .ogg viejo seguiría diciendo lo de antes.",
     "Voz: es_AR-daniela-high de Piper (rhasspy/piper-voices), entrenada con el corpus de openslr.org/61, CC BY-SA 4.0.",
     "Español con tú, nunca vos. Los menús se nombran como los muestra Discord en español: Ajustes, Voz y video.",
-    "⚠️ En lo que se DICE va «bit», no «beat»: Piper lo lee como se escribe (Dlx, 21/11: «dice beat en vez de bit»). Escrito, en los mensajes, sigue «beat»."
+    "⚠️ En lo que se DICE va «bit», no «beat»: Piper lo lee como se escribe (Dlx, 21/11: «dice beat en vez de bit»). Escrito, en los mensajes, sigue «beat».",
+    "⏳ siguiente, cierro, cerrada y colado (22/12/2026, prueba_mic.js) TODAVÍA NO TIENEN .ogg: faltaba la voz de Daniela en la PC. Mientras, van por escrito. Para hacerlas: hacer_voz.py --solo <clave>, una por una."
   ],
   "hola": "Hola, soy ULAYA. Voy a revisar cómo se te escucha. Cuando termine la cuenta, habla o rapea unos diez segundos, como en una batalla.",
   "hola_beat": "Hola, soy ULAYA. Voy a revisar cómo se te escucha. Ahora suena un bit. Cuando yo cuente tres, dos, uno, tiempo, entras a rapear unos diez segundos, como en una batalla.",
@@ -16,5 +17,9 @@
   "telefono": "Tu audio llega con calidad de teléfono. Suele ser la conexión, o el ahorro de datos del celular. Si estás en el celular, desactívalo.",
   "escucha": "Así te escuchan los demás.",
   "otravez": "Si cambias algo, sal y vuelve a entrar, y lo pruebo de nuevo.",
-  "deauno": "Hay varias personas en la llamada. Para probar el micrófono, entren de a uno."
+  "deauno": "Hay varias personas en la llamada. Para probar el micrófono, entren de a uno.",
+  "siguiente": "Siguiente. Si es tu turno, prepárate.",
+  "cierro": "Cierro la prueba en dos minutos.",
+  "cerrada": "Hasta aquí la prueba. Nos vemos en el evento.",
+  "colado": "Un detalle: tu micrófono está agarrando el bit. Ponte audífonos, o baja el volumen."
 }
