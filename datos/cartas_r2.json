@@ -6,6 +6,11 @@
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/7po/sv-frz.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/7po/sv-sr.webp"
  },
+ "aaed": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aaed/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aaed/sv-dra.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/aaed/temporada.webp"
+ },
  "abrahamh": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/abrahamh/bloq-competitivo.webp",
   "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/abrahamh/bloq-pais.webp",
@@ -798,7 +803,9 @@
  },
  "cexmartimdark": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cexmartimdark/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cexmartimdark/sv-dra.webp"
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cexmartimdark/sv-ch.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cexmartimdark/sv-dra.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cexmartimdark/temporada.webp"
  },
  "charro": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/charro/servidor.webp",
@@ -5198,6 +5205,12 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-sr.webp",
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/val/sv-urbf.webp"
  },
+ "valcito": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valcito/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valcito/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valcito/sv-ffa.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valcito/temporada.webp"
+ },
  "valen": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valen/bloq-competitivo.webp",
   "competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valen/competitivo.webp",
@@ -5501,6 +5514,10 @@
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/young/sv-ch.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/young/sv-dra.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/young/sv-sr.webp"
+ },
+ "yuoexel": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/yuoexel/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/yuoexel/sv-dra.webp"
  },
  "zaamei": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zaamei/bloq-competitivo.webp",
