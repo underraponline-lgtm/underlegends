@@ -8627,6 +8627,88 @@
    ]
   ]
  },
+ "179840172": {
+  "dia": "2026-12-22",
+  "escala": "4-7",
+  "fecha": "22/12",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1570225300472860783/1585026236579840172"
+  ],
+  "n": 179840172,
+  "nombre": "5 VIDAS 15:08",
+  "ns": 1,
+  "participantes": 5,
+  "personas": 5,
+  "pide": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "TAKKERS ❤️🖤",
+       "TFL ❤️🖤"
+      ],
+      "TAKKERS ❤️🖤",
+      "batalla 2 · siguió peleando"
+     ],
+     [
+      [
+       "TAKKERS ❤️🖤",
+       "FREESTYLE ART 🩵 🤍"
+      ],
+      "TAKKERS ❤️🖤",
+      "batalla 3 · siguió peleando"
+     ],
+     [
+      [
+       "TFL ❤️🖤",
+       "TAKKERS ❤️🖤"
+      ],
+      "",
+      "batalla 4 · sin ganador: ningún juez votó con texto"
+     ],
+     [
+      [
+       "DIMENSIÓN FREESTYLE 💜🖤",
+       "ONLINE RAP LEAGUE ❤️💛"
+      ],
+      "",
+      "batalla 5 · sin ganador: ningún juez votó con texto"
+     ]
+    ],
+    "r": "5 vidas"
+   }
+  ],
+  "sin_terminar": 1,
+  "sv": "LKR",
+  "tabla": [
+   [
+    "DIMENSIÓN FREESTYLE 💜🖤",
+    "En pie",
+    0
+   ],
+   [
+    "ONLINE RAP LEAGUE ❤️💛",
+    "En pie",
+    0
+   ],
+   [
+    "TAKKERS ❤️🖤",
+    "En pie",
+    0
+   ],
+   [
+    "FREESTYLE ART 🩵 🤍",
+    "En pie",
+    0
+   ],
+   [
+    "TFL ❤️🖤",
+    "En pie",
+    0
+   ]
+  ]
+ },
  "180608338": {
   "dia": "2026-09-25",
   "escala": "8-15",

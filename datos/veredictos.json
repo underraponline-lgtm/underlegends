@@ -314,8 +314,8 @@
    "sv": "🔥LKR (Champios Legue)🐉",
    "g": "1558611504046153750",
    "pub": 1797970103164,
-   "ed": 1797970843499,
-   "n": 3,
+   "ed": 1797972097460,
+   "n": 5,
    "vidas": 5,
    "ronda": "5 vidas",
    "batallas": [
@@ -354,6 +354,15 @@
      "",
      "",
      "1585027831715598471"
+    ],
+    [
+     [
+      "DIMENSIÓN FREESTYLE 💜🖤",
+      "ONLINE RAP LEAGUE ❤️💛"
+     ],
+     "",
+     "",
+     "1585034601263407278"
     ]
    ],
    "terminada": false
@@ -17293,8 +17302,8 @@
    "g": "1469009547971526659",
    "canal": "1498009509036163173",
    "pub": 1797969232206,
-   "ed": 1797970991484,
-   "texto": "`[ CUARTOS ]`\n⌞LEITER🇧🇴⌝ 🆚 ⌞19🇻🇪⌝ 🆚 ⌞JEIXDER🇦🇷⌝\n⌞XCLUSIVO🇻🇪⌝ 🆚 ⌞RODA🇵🇦⌝ 🆚 ⌞DRAKM🇳🇮⌝ 🆚 ⌞MAKMA🇻🇪⌝\n⌞JOBA🇨🇱⌝ 🆚 ⌞OKAM🇨🇷⌝ 🆚 ⌞MCNADIE🇦🇷⌝\n⌞DOMINIK🇵🇪⌝ 🆚 ⌞MATITO🇧🇴⌝ 🆚 ⌞JUASMIO🇨🇴⌝ 🆚 ⌞SOULB🇨🇱⌝\n`[ SEMIFINALES ]`\n⌞MCNADIE🇦🇷 + JOBA🇨🇱⌝ 🆚 ⌞JUASMIO🇨🇴 + SOULB🇨🇱⌝",
+   "ed": 1797972254480,
+   "texto": "`[ CUARTOS ]`\n⌞LEITER🇧🇴⌝ 🆚 ⌞19🇻🇪⌝ 🆚 ⌞JEIXDER🇦🇷⌝\n⌞XCLUSIVO🇻🇪⌝ 🆚 ⌞RODA🇵🇦⌝ 🆚 ⌞DRAKM🇳🇮⌝ 🆚 ⌞MAKMA🇻🇪⌝\n⌞JOBA🇨🇱⌝ 🆚 ⌞OKAM🇨🇷⌝ 🆚 ⌞MCNADIE🇦🇷⌝\n⌞DOMINIK🇵🇪⌝ 🆚 ⌞MATITO🇧🇴⌝ 🆚 ⌞JUASMIO🇨🇴⌝ 🆚 ⌞SOULB🇨🇱⌝\n`[ SEMIFINALES ]`\n⌞MCNADIE🇦🇷 + JOBA🇨🇱⌝ 🆚 ⌞JUASMIO🇨🇴 + SOULB🇨🇱⌝\n⌞19🇻🇪 + JEIXDER🇦🇷⌝ 🆚 ⌞MASINO🇨🇱⌝\n`[ FINAL ]`\n⌞MASINO🇨🇱 + XCLUSIVO🇻🇪 + JEIXDER🇦🇷⌝ 🆚 ⌞SOULB🇨🇱 + JUASMIO🇨🇴 + MCNADIE🇦🇷⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17350,6 +17359,26 @@
      ],
      "JUASMIO🇨🇴 + SOULB🇨🇱",
      "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "19🇻🇪 + JEIXDER🇦🇷",
+      "MASINO🇨🇱"
+     ],
+     "MASINO🇨🇱",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "MASINO🇨🇱 + XCLUSIVO🇻🇪 + JEIXDER🇦🇷",
+      "SOULB🇨🇱 + JUASMIO🇨🇴 + MCNADIE🇦🇷"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]

@@ -93,13 +93,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "853029b5c65b8f11",
+   "firma": "a0d483fd6fd178db",
    "hilo": "1576364907388211304",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-bda603b308.png",
-   "img_h": "bda603b308",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-3eb2a753e1.png",
+   "img_h": "3eb2a753e1",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-21T16:28:29Z",
+   "t": "2026-12-22T21:06:56Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -169,7 +169,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "1dda494b00ce4965",
+ "info_h": "aeae2e09d6741048",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -356,13 +356,13 @@
    "titulo": "[FRE] FMS Argentina"
   },
   "lkr-champions-league": {
-   "firma": "3a2baa92943f20ea",
+   "firma": "177eb657dc333c26",
    "hilo": "1580729889902825548",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-ff040e2d56.png",
-   "img_h": "ff040e2d56",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-3401aea703.png",
+   "img_h": "3401aea703",
    "mas": [],
    "msg": "1580729889902825548",
-   "t": "2026-12-19T20:37:15Z",
+   "t": "2026-12-22T21:06:52Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -652,13 +652,13 @@
    "titulo": "[FVS] Freestyle Versus"
   },
   "LKR": {
-   "firma": "359577173470d778",
+   "firma": "3f2fca4ff11c9a54",
    "hilo": "1576365597137182881",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/lkr-0b1f17777a.png",
    "img_h": "0b1f17777a",
    "mas": [],
    "msg": "1576365597137182881",
-   "t": "2026-12-21T16:29:14Z",
+   "t": "2026-12-22T21:07:00Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -679,13 +679,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "2275a35e55b25f64",
+   "firma": "65b7b9c3b379d1c1",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-22T16:23:48Z",
+   "t": "2026-12-22T21:06:58Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -746,5 +746,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-22T19:46:40Z"
+ "t": "2026-12-22T21:07:02Z"
 }

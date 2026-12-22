@@ -1,6 +1,30 @@
 {
  "_leeme": "El reloj de bot/fuera.py: desde qué día le sobra cada tarjeta a cada carpeta de R2 (`verificados.puede()`). A los 7 días seguidos se borra esa tarjeta (Dlx, 27/09/2026). No se edita a mano.",
  "desde": {
+  "arthurexe": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-ffa": "2026-12-22",
+   "sv-sr": "2026-12-22"
+  },
+  "ayurveda": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "bigmonkey": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "capp1900": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "temporada": "2026-12-22"
+  },
+  "cexmartimdark": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
   "dan": {
    "servidor": "2026-12-21",
    "sv-acad": "2026-12-21",
@@ -32,11 +56,59 @@
    "sv-urbf": "2026-12-16",
    "temporada": "2026-12-16"
   },
+  "dulux": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-sr": "2026-12-22"
+  },
+  "eddie": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "eduxhill": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-ffa": "2026-12-22",
+   "temporada": "2026-12-22"
+  },
+  "elfeo": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-sr": "2026-12-22",
+   "temporada": "2026-12-22"
+  },
+  "erganfo": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "fabrircion12": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-ffa": "2026-12-22",
+   "sv-fvs": "2026-12-22",
+   "sv-urbf": "2026-12-22",
+   "temporada": "2026-12-22"
+  },
   "felipinho23": {
    "servidor": "2026-12-21",
    "sv-dra": "2026-12-21",
    "sv-ffa": "2026-12-21",
    "sv-urbf": "2026-12-21"
+  },
+  "gerson": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "giannn": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "gnote233307": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
   },
   "gocho": {
    "bloq-competitivo": "2026-12-20",
@@ -51,9 +123,56 @@
    "sv-sr": "2026-12-20",
    "temporada": "2026-12-20"
   },
+  "itsluis": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "ivareldeshuesado": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "juniorpr9529": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
   "kropsito": {
    "servidor": "2026-12-22",
    "sv-dra": "2026-12-22"
+  },
+  "lion": {
+   "bloq-competitivo": "2026-12-22",
+   "bloq-pais": "2026-12-22",
+   "competitivo": "2026-12-22",
+   "pais": "2026-12-22",
+   "servidor": "2026-12-22",
+   "sv-acad": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-ffa": "2026-12-22",
+   "sv-frz": "2026-12-22",
+   "temporada": "2026-12-22"
+  },
+  "ll54": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "lokyrt": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-urbf": "2026-12-22"
+  },
+  "mateo27": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-frz": "2026-12-22"
+  },
+  "mierdaavi": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "temporada": "2026-12-22"
   },
   "mito": {
    "bloq-competitivo": "2026-12-22",
@@ -74,6 +193,47 @@
    "sv-urbf": "2026-12-22",
    "temporada": "2026-12-22"
   },
+  "narizdeldiablo": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "ok5irra": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-fvs": "2026-12-22"
+  },
+  "pacocinar": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-ffa": "2026-12-22",
+   "temporada": "2026-12-22"
+  },
+  "pehupe10": {
+   "bloq-competitivo": "2026-12-22",
+   "bloq-pais": "2026-12-22",
+   "competitivo": "2026-12-22",
+   "pais": "2026-12-22",
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "sv-ffa": "2026-12-22",
+   "sv-fvs": "2026-12-22",
+   "temporada": "2026-12-22"
+  },
+  "primechaser": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "rodrigolarios97": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "rojaxxxrapero": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
   "rt": {
    "bloq-competitivo": "2026-12-17",
    "bloq-pais": "2026-12-17",
@@ -84,6 +244,18 @@
    "sv-dra": "2026-12-17",
    "sv-ffa": "2026-12-17",
    "temporada": "2026-12-17"
+  },
+  "sebastiangarcia": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "stephan": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "thiaguzz60827": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
   },
   "tho": {
    "bloq-competitivo": "2026-12-20",
@@ -99,14 +271,28 @@
    "servidor": "2026-12-19",
    "sv-dra": "2026-12-19"
   },
+  "vcba": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22",
+   "temporada": "2026-12-22"
+  },
+  "veco02": {
+   "servidor": "2026-12-22",
+   "sv-ch": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
+  "vicky10": {
+   "servidor": "2026-12-22",
+   "sv-dra": "2026-12-22"
+  },
   "vicshow": {
    "servidor": "2026-12-16",
    "sv-dra": "2026-12-16",
    "temporada": "2026-12-16"
   }
  },
- "pasaban": 516,
- "cuando": "2026-12-22T20:35:08Z",
+ "pasaban": 481,
+ "cuando": "2026-12-22T21:07:45Z",
  "borradas": [
   [
    "fin",

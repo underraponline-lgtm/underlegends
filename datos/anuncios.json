@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T20:26:11+00:00",
+ "cuando": "2026-12-22T20:56:40+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9202,6 +9202,15 @@
   {
    "servidor": "LKR",
    "canal": "『🔔』Anuncios",
+   "tit": "LA BATALLA SE POSPONE ASI QUE ESTÉN ATENTOS QUE VA VER UN BATALLÓN DE PRIMERA",
+   "tx": "",
+   "cuando": "2026-12-22T20:35:51",
+   "msg_id": "1585033150336081952",
+   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1585033150336081952"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "『🔔』Anuncios",
    "tit": "MCO 🇦🇷 🆚 MAKMAH 🇻🇪",
    "tx": "La batalla que decide un posible campeonato así que si quieren ver este batallón vayan entrando que en 5 minutos empezaran el MAIN EVENT ( no sé cómo se dice )",
    "cuando": "2026-12-22T20:03:25",
@@ -9216,15 +9225,6 @@
    "cuando": "2026-12-22T17:21:25",
    "msg_id": "1584984218637832326",
    "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1584984218637832326"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "INTENTE NO CANCELAR SU FMS POR FAVOR EN ESPECIAL EL BIPOLAR DE",
-   "tx": "",
-   "cuando": "2026-12-22T17:20:46",
-   "msg_id": "1584984055055908907",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1584984055055908907"
   },
   {
    "servidor": "DW",

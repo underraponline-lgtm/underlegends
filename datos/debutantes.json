@@ -3162,6 +3162,18 @@
    "vence": "2026-12-06T23:23:44+00:00",
    "vencido": false
   },
+  "Lemolia": {
+   "avisado": "2026-12-22",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-22T05:17:07+00:00",
+   "did": "1477726481315663893",
+   "evento": "HEINEKEN FREE",
+   "n": 830,
+   "sv": "FFA",
+   "vence": "2026-12-29T05:17:07+00:00",
+   "vencido": false
+  },
   "Lil supadrastro": {
    "avisado": "2026-12-19",
    "chat": "2026-12-19",
@@ -4109,6 +4121,18 @@
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
   },
+  "Paup": {
+   "avisado": "2026-12-22",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-22T05:17:07+00:00",
+   "did": "954848994398466058",
+   "evento": "HEINEKEN FREE",
+   "n": 830,
+   "sv": "FFA",
+   "vence": "2026-12-29T05:17:07+00:00",
+   "vencido": false
+  },
   "PeneEscrotoPene": {
    "con": null,
    "cumplido": "",
@@ -4461,6 +4485,7 @@
    "vencido": true
   },
   "SINEDITSR": {
+   "avisado": "2026-12-22",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-21T23:13:43+00:00",
@@ -6031,18 +6056,6 @@
    "vence": "2026-12-13T00:29:13+00:00",
    "vencido": false
   },
-  "lion": {
-   "avisado": "2026-12-22",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-22T05:17:07+00:00",
-   "did": "1477726481315663893",
-   "evento": "HEINEKEN FREE",
-   "n": 830,
-   "sv": "FFA",
-   "vence": "2026-12-29T05:17:07+00:00",
-   "vencido": false
-  },
   "lvl": {
    "con": null,
    "cumplido": "",
@@ -6222,18 +6235,6 @@
    "sv": "CH",
    "vence": "2026-11-26T19:39:40+00:00",
    "vencido": true
-  },
-  "pehupe10": {
-   "avisado": "2026-12-22",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-22T05:17:07+00:00",
-   "did": "954848994398466058",
-   "evento": "HEINEKEN FREE",
-   "n": 830,
-   "sv": "FFA",
-   "vence": "2026-12-29T05:17:07+00:00",
-   "vencido": false
   },
   "pelota": {
    "avisado": "2026-12-01",
