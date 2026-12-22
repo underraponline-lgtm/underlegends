@@ -1,6 +1,7 @@
-// 💬 EL PANEL DE ULAYA (22/12/2026): se le pregunta algo y contesta con lo que la Guía ya dice. Sin IA y sin pedirle nada al
-// servidor: busca (ulaya_motor.js) cuando se manda la pregunta, en los temas de ulaya_temas.js y en los datos que la página
-// ya bajó. Tres salidas, y ninguna inventa:
+// 💬 EL PANEL DE ULAYA (22/12/2026): se le pregunta algo y contesta con lo que la Guía ya dice. Primero sin
+// pedirle nada al servidor: busca (ulaya_motor.js) cuando se manda la pregunta, en los temas de ulaya_temas.js y en los datos que la página
+// ya bajó. Lo que ahí no está se lo pregunta a la IA (`preguntarIA()`, bot/ulaya_ia.js), que contesta sólo cosas de la Liga,
+// con la Guía y los datos públicos, y sale marcado. Las salidas:
 //   · la respuesta corta, con su botón y el link a la sección de la Guía de donde sale
 //   · «¿es una de estas?», cuando la pregunta se parece a más de una o no del todo
 //   · «eso no lo sé», con el canal de dudas de DRA
@@ -8,8 +9,8 @@ import { useEffect, useRef, useState } from 'react';
 import CSS from './css/ulaya.css?inline';
 import { usarCss } from './css.js';
 import { Ico } from './piezas.jsx';
-import { preparar } from './ulaya_motor.js';
-import { DUDAS, POR_ID, TODOS, entender, responder, sugeridas } from './ulaya_temas.js';
+import { preparar } from '../../bot/ulaya_motor.js';
+import { DUDAS, POR_ID, TODOS, dePersona, entender, responder, sugeridas } from './ulaya_temas.js';
 
 usarCss('ulaya', CSS);
 
@@ -23,12 +24,40 @@ let N = 0;
 const NOSE = { nose: true, t: 'Eso no lo sé', x: 'No está en la Guía, y prefiero no inventarte nada. En el canal de dudas de Discord Rap Español te contesta una persona.',
   b: ['Canal de dudas', DUDAS], b2: ['Todavía no estoy en ese Discord', '#/cuenta/verificar'] };
 
-/** De una pregunta escrita a lo que se dibuja */
+//: hasta cuándo está en pausa la IA para quien mira: mientras dura, no se pide
+let PAUSA = 0;
+const falta = (t) => {
+  const m = Math.max(1, Math.ceil((t - Date.now()) / 60000));
+  const n = m < 60 ? [m, 'minuto'] : m < 1440 ? [Math.round(m / 60), 'hora'] : [Math.round(m / 1440), 'día'];
+  return n[0] + ' ' + n[1] + (n[0] === 1 ? '' : 's');
+};
+const enPausa = () => ({ nose: true, t: 'Mi IA está en pausa contigo', x: 'Vuelve en ' + falta(PAUSA) + '. Mientras tanto te sigo contestando lo que está en la Guía.', b: ['Ver la Guía', '#/guia'], b2: ['Canal de dudas', DUDAS] });
+const afueraDelTema = (aviso) => ({ nose: true, t: 'Sólo contesto cosas de la Liga', x: 'Pregúntame por los eventos, los puntos, las tarjetas o la gente que compite.',
+  y: aviso ? 'Si seguimos con otra cosa, mi IA se toma una pausa. La Guía te sigue contestando.' : '', ops: true });
+
+/** La IA de Cloudflare, por el Worker. Lo que se dibuja; `sino`, si no supo, no hay cupo, está apagada o algo falló */
+async function preguntarIA(q, sino) {
+  if (PAUSA > Date.now()) return enPausa();
+  const c = new AbortController();
+  const t = W.setTimeout(() => c.abort(), 14000);        // el Worker corta a los 10 s
+  try {
+    const en = document.documentElement.classList.contains('lg-en');
+    const r = await fetch('/api/avisos/ulaya', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(en ? { q, en: 1 } : { q }), signal: c.signal });
+    const j = (r.ok && await r.json()) || {};
+    if (j.ok && typeof j.x === 'string') return { x: j.x, ia: true, b2: ['Canal de dudas', DUDAS] };
+    if (j.por === 'pausa' && j.hasta > Date.now()) { PAUSA = Number(j.hasta); return enPausa(); }
+    return j.por === 'tema' ? afueraDelTema(j.aviso) : sino;
+  } catch (e) { return sino; } finally { W.clearTimeout(t); }
+}
+
+/** De una pregunta escrita a lo que se dibuja. Con `nose`, todavía falta preguntarle a la IA */
 export function contestar(texto, liga) {
   const e = entender(indice(), texto, liga);
   if (e.tipo === 'si') { const r = responder(e.ids[0], liga, e.sv); return r || NOSE; }
   if (e.tipo === 'duda') return { duda: e.ids, sv: e.sv };
   if (e.tipo === 'vacio') return { hola: true, x: '¡Hola! Pregúntame algo de la Liga, o toca una de estas.' };
+  const suyo = e.per ? dePersona(texto, e.per, liga) : null;
+  if (suyo) return suyo;
   return e.per ? { ...NOSE, x: 'En su perfil están sus números, sus eventos y sus tarjetas.', b: ['Ver su perfil', '#/r/' + encodeURIComponent(e.per.k)], b2: ['Canal de dudas', DUDAS] } : NOSE;
 }
 
@@ -39,7 +68,7 @@ function Boton({ b, cls, onIr }) {
   return <a className={cls} href={b[1]} {...afuera(b[1])} onClick={/^https?:/.test(b[1]) ? undefined : onIr}>{b[0]}</a>;
 }
 
-function Respuesta({ r, onIr, onTema, onNinguna }) {
+function Respuesta({ r, sug, onIr, onTema, onNinguna }) {
   if (r.duda) {
     return (
       <div className="ulb-r">
@@ -51,6 +80,7 @@ function Respuesta({ r, onIr, onTema, onNinguna }) {
       </div>
     );
   }
+  if (r.pensando) return <div className="ulb-r ulb-va" role="status"><i aria-hidden="true" /><p>Déjame buscarlo mejor</p></div>;
   const aGuia = () => {
     // la Guía lo lee al abrirse, o al momento si ya está abierta (guia2.jsx)
     W.__lgGuiaIr = r.guia.slice(0, 2);
@@ -60,7 +90,9 @@ function Respuesta({ r, onIr, onTema, onNinguna }) {
   return (
     <div className={'ulb-r' + (r.nose ? ' nose' : '')}>
       {r.t ? <h3>{r.t}</h3> : null}
-      <p>{r.x}</p>
+      {r.x ? <p>{r.x}</p> : null}
+      {r.ia ? <p className="ulb-ia">Contesté con IA, puedo equivocarme.</p> : null}
+      {r.datos ? <div className="ulb-pa"><dl>{r.datos.map(([a, n]) => <dd key={a}><span>{a}</span><b>{n}</b></dd>)}</dl></div> : null}
       {r.filas && r.filas.length ? <ul className="ulb-ev">{r.filas.map((f, i) => (
         <li key={i}><a href={f.link || '#/eventos'} {...afuera(f.link || '')} onClick={f.link ? undefined : onIr}><b>{f.n}</b><small><i>{f.sig}</i><span>{f.cuando}</span></small></a></li>))}</ul> : null}
       {r.gente ? <ol className="ulb-ge">{r.gente.map((g) => <li key={g.h}><a href={g.h} onClick={onIr}><i>{g.k}</i><b>{g.n}</b><small>{g.v}</small></a></li>)}</ol> : null}
@@ -69,6 +101,7 @@ function Respuesta({ r, onIr, onTema, onNinguna }) {
       {r.pares ? <div className="ulb-pa">{r.pares.map((p) => (
         <dl key={p.k}><dt>{p.k}</dt>{p.v.map(([a, n]) => <dd key={a}><span>{a}</span><b>{n}</b></dd>)}</dl>))}</div> : null}
       {r.y ? <p>{r.y}</p> : null}
+      {r.ops && sug.length ? <div className="ulb-ops">{sug.map((id) => <button key={id} type="button" onClick={() => onTema(id, '')}><span>{POR_ID[id].t}</span><Ico n="flecha" t={16} /></button>)}</div> : null}
       {r.b || r.b2 ? <div className="ulb-acc"><Boton b={r.b} cls="btn verde chico" onIr={onIr} /><Boton b={r.b2} cls="ulb-l" onIr={onIr} /></div> : null}
       {r.guia ? <a className="ulb-de" href={r.guia[0] === 'org' ? '#/guia/organizar' : '#/guia'} onClick={aGuia}><Ico n="guia" t={16} /><span>Verlo en la Guía</span><b>{r.guia[2]}</b></a>
         : r.de ? <p className="ulb-de"><span>Sale de</span><b>{r.de}</b></p> : null}
@@ -128,18 +161,30 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar }) {
     if (u) h.scrollTop = u.offsetTop - 12;
   }, [charla]);
 
-  const sumar = (p, r) => { N += 1; const n = N; setCharla((c) => c.concat({ n, p, r }).slice(-12)); };
+  const sumar = (p, r) => { N += 1; const n = N; setCharla((c) => c.concat({ n, p, r }).slice(-12)); return n; };
+  // lo que la Guía no supo: a la IA, con la pregunta de verdad (`q0`) aunque en el hilo diga «No, es otra cosa»
+  const aIA = async (p, q0, sino) => {
+    const n = sumar(p, { pensando: true });
+    const r = await preguntarIA(q0, sino);
+    const poner = (c) => c.map((y) => (y.n === n ? { ...y, r } : y));
+    CHARLA = poner(CHARLA);            // si se cerró el panel mientras tanto, la respuesta queda igual
+    setCharla(poner);
+  };
+  const pensando = charla.some((c) => c.r.pensando);
   const mandar = (e) => {
     e.preventDefault();
     const t = q.trim();
-    if (!t) return;
-    sumar(t, contestar(t, liga));
+    if (!t || pensando) return;
+    const r = contestar(t, liga);
+    if (r.nose) aIA(t, t, r); else sumar(t, r);
     setQ('');
   };
   // lo que se tocó ya dice de qué es: la respuesta no repite el título
   const tema = (id, sv) => { const r = responder(id, liga, sv); const p = POR_ID[id].t; sumar(p, r ? { ...r, t: r.t === p ? '' : r.t } : NOSE); };
   const ir = () => onCerrar(false);
 
+  // con «Sólo contesto cosas de la Liga», las sugeridas ya van en la respuesta
+  const conOps = charla.length && charla[charla.length - 1].r.ops;
   const vistas = new Set(charla.map((c) => c.r.id));
   const sug = sugeridas(pagina).filter((id) => !vistas.has(id)).slice(0, charla.length ? 2 : 4);
 
@@ -147,20 +192,20 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar }) {
     <section ref={caja} tabIndex={-1} className={'ulb-p' + (lista ? ' ya' : '')} role="dialog" aria-label="Pregúntale a ULAYA">
       <header className="ulb-cab">
         <img src="/pj/ulaya.webp" alt="" width="128" height="128" />
-        <div><h2>ULAYA</h2><p>Te contesto con la Guía de la Liga</p></div>
+        <div><h2>ULAYA</h2><p>Te contesto con la Guía y los datos de la Liga</p></div>
         <button type="button" className="ulb-c" aria-label="Cerrar" onClick={() => onCerrar(true)}><Ico n="cerrar" t={22} /></button>
       </header>
       <div className="ulb-h" ref={hilo}>
         {!charla.length ? <p className="ulb-hola">Pregúntame cómo funciona algo. Si no lo sé, te lo digo.</p> : null}
-        <div aria-live="polite" aria-relevant="additions">
+        <div aria-live="polite" aria-relevant="additions text">
           {charla.map((c) => (
             <div className="ulb-t" key={c.n}>
               <p className="ulb-tu">{c.p}</p>
-              <Respuesta r={c.r} onIr={ir} onTema={tema} onNinguna={() => sumar('No, es otra cosa', NOSE)} />
+              <Respuesta r={c.r} sug={sugeridas(pagina).slice(0, 3)} onIr={ir} onTema={tema} onNinguna={() => { if (!pensando) aIA('No, es otra cosa', c.p, NOSE); }} />
             </div>
           ))}
         </div>
-        {sug.length ? (
+        {sug.length && !conOps && !pensando ? (
           <div className="ulb-s">
             <h3>{charla.length ? 'También puedes preguntar' : 'Lo que más se pregunta aquí'}</h3>
             {sug.map((id) => <button key={id} type="button" onClick={() => tema(id, '')}><span>{POR_ID[id].t}</span><Ico n="flecha" t={16} /></button>)}
@@ -170,7 +215,7 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar }) {
       </div>
       <form className="ulb-f" onSubmit={mandar}>
         <input ref={campo} value={q} onChange={(e) => setQ(e.target.value)} maxLength={160} placeholder="Escribe tu pregunta" aria-label="Tu pregunta para ULAYA" enterKeyHint="send" autoComplete="off" />
-        <button type="submit" aria-label="Preguntar" disabled={!q.trim()}><Ico n="flecha" t={22} /></button>
+        <button type="submit" aria-label="Preguntar" disabled={!q.trim() || pensando}><Ico n="flecha" t={22} /></button>
       </form>
     </section>
   );

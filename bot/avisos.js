@@ -92,6 +92,8 @@ import * as BZ from './buzon.js';
 // ⏰ el aviso de 15 minutos antes a quien se anotó (22/12/2026, apagado) y 🛠️ lo de Mods sobre una persona o un aviso
 import * as AN from './anotado.js';
 import * as MA from './mods_accion.js';
+// 🧠 la IA de ULAYA (22/12/2026): los topes, el freno, el contexto y lo que no supo. Ver bot/ulaya_ia.js
+import * as UL from './ulaya_ia.js';
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): el índice, quién oye qué y el foro. bot/grabados.js
 import * as GR from './grabados.js';
@@ -4492,6 +4494,7 @@ const RUTAS = {
   '/avisos/jurado': 'POST',
   // ⚖️ y cómo le va a El Jurado, para el Dashboard (sólo quien puede los ajustes)
   '/avisos/dueno-jurado': 'POST',
+  '/avisos/dueno-ulaya': 'POST',
   // 🧠 ULAYA aprende (13/12/2026), con la clave del ciclo: los pesos vigentes (los pide ULAYA cada hora; los sube
   // `bot/ulaya_aprende.py` cuando una versión acierta más) y las batallas con resultado, para entrenar. Ver bot/jurado.js
   '/avisos/jurado-pesos': 'GET|POST', '/avisos/jurado-datos': 'GET',
@@ -6785,6 +6788,7 @@ export function ajusteValido(cual, valor) {
   // ↩️ `null` vale en todos (25/10/2026): «Deshacer» del historial vuelve a poner lo de antes, y antes de tocarlo por
   // primera vez lo de antes es `null`; estos cuatro lo rechazaban con un 400 «valor»
   // ⏰ el aviso 15 minutos antes a quien se anotó (22/12/2026): apagado mientras no sea `true` (bot/anotado.js)
+  if (cual === UL.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === AN.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === 'campana_pausada') return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   // 🎟️ el sorteo del Pase premium (25/10/2026): `{id, cierra, sorteo}` (ISO), o `null` para sacarlo. Cierra antes de sortear
@@ -7808,6 +7812,8 @@ export async function rutaAvisos(req, env, ruta) {
       console.warn('[seguridad] un ajuste del Dashboard lo pidió alguien que no puede');
       return json({ error: 'no' }, 403);
     }
+    // 🧠 la IA de ULAYA la prende y la apaga sólo Dlx: lo que gasta sale del mismo cupo que el lector de llaves
+    if (d.cual === UL.AJUSTE && q.id !== DUENO) return json({ error: 'no' }, 403);
     const v = ajusteValido(String(d.cual || ''), d.valor);
     if (v === undefined) return json({ error: 'valor' }, 400);
     return elObjeto(env).fetch('https://avisos/ajuste', {
@@ -9440,6 +9446,17 @@ export async function rutaAvisos(req, env, ruta) {
     if (!(await puede(q.id, 'ajustes'))) return json({ error: 'no' }, 403);
     return elObjeto(env).fetch('https://avisos/dueno-jurado', { method: 'POST', body: JSON.stringify({ dias: d.dias }),
       headers: { 'content-type': 'application/json' } });
+  }
+  // 🧠 la IA de ULAYA: cómo va hoy, a quién se le frenó (un código, nunca quién) y lo que nadie supo contestar. Sólo Dlx
+  if (ruta === '/avisos/dueno-ulaya') {
+    const crudo = await req.text();
+    let d = null;
+    try { d = crudo.length <= 1024 ? JSON.parse(crudo || '{}') : null; } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (q.id !== DUENO) return json({ error: 'no' }, 403);
+    return elObjeto(env).fetch('https://avisos/dueno-ulaya', { method: 'POST', body: JSON.stringify({ f: d.f, que: d.que }), headers: { 'content-type': 'application/json' } });
   }
   // ⚔️ las batallas de una grabación (`grabador/batallas.js`, ver `batallasGrabacion()`): con la clave del ciclo
   if (ruta === '/avisos/batallas') {
@@ -11099,6 +11116,7 @@ export class Avisos {
       // ⏰ A QUIÉN SE LE AVISÓ 15 MINUTOS ANTES Y 🛠️ LO QUE HIZO MODS (22/12/2026). Ver bot/anotado.js y bot/mods_accion.js
       AN.tablas(this.sql);
       MA.tablas(this.sql);
+      UL.tablas(this.sql);
       // 🎧 «AHORA MISMO» (28/11/2026): una fila por socio con llamadas públicas, sin nada de nadie. Ver bot/ahora.js
       AH.ahoraTablas(this.sql);
       // 🎙️💎 LOS EVENTOS GRABADOS (28/11/2026): qué batallas, quién rapeó en cada una y dónde está cada archivo. bot/grabados.js
@@ -12927,6 +12945,10 @@ export class Avisos {
         const v = await MA.hacer(this, d, { DUENO, despertar: (t) => this.despertar(t) });
         return json(v, v.error ? 400 : 200);
       }
+      // 🧠 la IA de ULAYA: apartar el cupo y armar el contexto, anotar lo que gastó, y el panel del Dashboard
+      if (ruta === '/ulaya-pide') return json(await UL.pide(this, d));
+      if (ruta === '/ulaya-fin') return json(UL.fin(this, d));
+      if (ruta === '/dueno-ulaya') return json(UL.panel(this, d));
       if (ruta === '/dueno-frase') { const v = this.duenoFrase(d); return json(v, v.error ? 400 : 200); }
       if (ruta === '/tags-mios') return json(this.tagsMios(String(d.quien || '')));
       // 🏆 tus Pases premium de campeón de liga, y usar uno (15/11/2026)
@@ -13422,6 +13444,7 @@ export class Avisos {
       this.sql.exec('DELETE FROM repetidos WHERE t < ?', ahora - 2 * 24 * HORA);
       AN.limpiar(this, ahora);
       MA.limpiar(this, ahora);
+      UL.limpiar(this, ahora);
       this.sql.exec('DELETE FROM posts WHERE creado < ?', ahora - 7 * 24 * HORA);
       // 🎟️ las llaves en vivo que miró cada uno: a esa altura la Tarea ya quedó anotada (`pase_hecho`)
       this.sql.exec('DELETE FROM pase_vivo WHERE t < ?', ahora - 14 * 24 * HORA);

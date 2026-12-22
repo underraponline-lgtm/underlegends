@@ -10,8 +10,10 @@
 import { MW_TIENDA, PALABRAS, PREGUNTAS, SEMANA, pideLargo, textoSemana } from './guia.jsx';
 import { CAPITULOS, CORTO } from './capitulos.js';
 import PL from './plantilla_llave.json';
+import { PREMIUM_LISTA, SIN_PRECIO } from './premium_como.js';
 import { num } from './liga.js';
-import { buscar } from './ulaya_motor.js';
+import { buscar } from '../../bot/ulaya_motor.js';
+import { hechos, quePide, raperosEn, servidorEn } from '../../bot/ulaya_datos.js';
 import { GUILD_DRA, RESPUESTAS } from '../../bot/recibidor.js';
 import { respuesta as faq } from '../../bot/faq_dc.js';
 
@@ -21,12 +23,12 @@ export const DUDAS = canal('1575818681055846420');
 const NUEVOS = canal('1516285712805265519'), BUSCO = canal('1516367700648136814'), CYPHER = canal('1502947500779372745'), STAFF = canal('1498326838576156904');
 
 // ── de dónde salen los textos ──
-const plano = (n) => (n == null || typeof n === 'boolean' ? '' : typeof n === 'string' || typeof n === 'number' ? String(n)
+export const plano = (n) => (n == null || typeof n === 'boolean' ? '' : typeof n === 'string' || typeof n === 'number' ? String(n)
   : Array.isArray(n) ? n.map(plano).join('') : n.props ? plano(n.props.children) : '');
 // un mensaje de Discord como texto de la página: sin negritas, títulos ni el saludo del bot («¡Hola! 👋»)
-const limpio = (t) => String(t || '').split('\n').filter((l) => !/^###/.test(l)).map((l) => l.replace(/^-#?\s*/, '')).join(' ')
+export const limpio = (t) => String(t || '').split('\n').filter((l) => !/^###/.test(l)).map((l) => l.replace(/^-#?\s*/, '')).join(' ')
   .replace(/\*\*|`/g, '').replace(/^¡[^!]{2,24}!\s*[^\p{L}\p{N}¡¿«]*/u, '').replace(/\s+/g, ' ').trim();
-const frases = (t) => String(t || '').replace(/([.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/g, '$1\n').split('\n').map((x) => x.trim()).filter(Boolean);
+export const frases = (t) => String(t || '').replace(/([.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/g, '$1\n').split('\n').map((x) => x.trim()).filter(Boolean);
 /** `cuantas` frases de un texto, desde la que dice `desde`. Sin esa frase, '' (y la prueba lo ve) */
 const trozo = (t, desde, cuantas = 1) => {
   const f = frases(t);
@@ -91,6 +93,12 @@ function porPuesto(liga) {
   const L = ['16+', '8-15', '4-7'].filter((e) => (T[e] || []).length)
     .map((e) => ({ k: e === '16+' ? 'Llave de 16 o más' : 'Llave de ' + e.replace('-', ' a '), v: T[e].slice(0, 3).map(([p, n]) => [p, num(n)]) }));
   return L.length ? { x: 'Depende de cuántos compiten y hasta dónde llegas:', pares: L, guia: ['puntos', { id: 'gx-pts-Campeón' }, 'Puntos por puesto'] } : null;
+}
+// la fecha de cierre, la misma del pie de la página
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function finTemporada(liga) {
+  const f = /^\d{4}-(\d\d)-(\d\d)/.exec((liga.d.fase || {}).termina || '');
+  return f ? { x: 'La temporada de ahora, la ' + (liga.d.temporada || 'T1') + ', cierra el ' + Number(f[2]) + ' de ' + MESES[Number(f[1]) - 1] + '.', y: guia('palabras', 'Temporada')(liga).x, b: ['El Ranking', '#/ranking'], de: 'los datos de la temporada' } : null;
 }
 function primeros(liga) {
   const L = liga.oficiales().slice(0, 3).map((f) => ({ k: '#' + f.pos, n: f.n, v: num(f.pts) + ' pts', h: '#/r/' + encodeURIComponent(f.k) }));
@@ -162,6 +170,7 @@ const SI = [
   ['revivido', '¿Qué es un revivido?', ['qué es un revivido', 'revividos', 'puedo volver después de perder', 'qué es revivir'], guia('palabras', 'Revivido')],
   ['llave', '¿Qué es una llave?', ['qué es una llave', 'qué es la llave', 'dónde veo la llave', 'cómo veo la llave', 'ver la llave'], con(guia('palabras', 'Llave'), { b: ['Los eventos', '#/eventos'] })],
   ['temporada', '¿Qué es una temporada?', ['qué es una temporada', 'qué es la temporada', 'qué es la t1', 'se reinicia el ranking', 'qué pasa cuando termina la temporada', 'se borran los puntos'], guia('palabras', 'Temporada')],
+  ['fin_temporada', '¿Cuándo termina la temporada?', ['cuándo termina la temporada', 'cuándo acaba la temporada', 'cuándo termina la t1', 'cuándo cierra la temporada', 'hasta cuándo es la temporada', 'cuánto falta para que termine la temporada', 'when does the season end'], finTemporada],
   // tú en la Liga
   ['cuenta', '¿Cómo entro a mi cuenta?', ['cómo entro a mi cuenta', 'cómo creo una cuenta', 'cómo creo mi cuenta', 'cómo inicio sesión', 'login', 'entrar con discord', 'cómo entro con discord', 'cómo me hago una cuenta', 'es gratis', 'esto es gratis', 'es gratis la página', 'hay que pagar para entrar', 'log in', 'how do i create an account'],
     () => ({ x: (CORTO.find((c) => c.pSin) || {}).pSin || '', b: ['Mi cuenta', '#/cuenta'], de: DE_TUTO })],
@@ -178,6 +187,10 @@ const SI = [
     con(guia('semana', 'Pase de rapero', /^Las Tareas/), { b: ['El Pase', '#/pase'] })],
   ['premium', '¿Qué trae el Premium?', ['qué es el premium', 'qué trae el premium', 'qué es el pase premium', 'para qué sirve el premium', 'qué da el premium', 'beneficios del premium'],
     fijo(trozo(paso('pase', 'DETRÁS DEL SHOW'), /Premium/), { y: trozo(paso('pase', 'LA GIRA'), /Premium/), b: ['El Pase', '#/pase'], de: DE_TUTO })],
+  // 💎 (Dlx, 22/12/2026: «que de momento no hay precio»)
+  ['premium_precio', '¿Cuánto cuesta el Premium?', ['cuánto cuesta el premium', 'precio del premium', 'cómo compro el premium', 'cómo pago el premium', 'cuánto vale el pase premium', 'cuánto cuesta el pase', 'cómo consigo el premium', 'cómo consigo el pase premium', 'premium gratis', 'cuánto sale el premium por mes',
+    'how much is premium', 'how do i get premium', 'sorteo del premium', 'cómo entro al sorteo del premium', 'dónde compro el premium'],
+    fijo(SIN_PRECIO + ' Hoy se consigue así:', { lista: PREMIUM_LISTA, b: ['El Pase', '#/pase'], de: 'la página del Pase' })],
   ['tienda', '¿Qué hay en la Tienda?', ['qué es la tienda', 'cómo funciona la tienda', 'qué puedo comprar', 'cómo compro en la tienda', 'qué hay en la tienda', 'en qué gasto mis puntos de tienda', 'cómo cambio el fondo de mi tarjeta', 'cómo le pongo un marco a mi tarjeta'],
     fijo(cap('tienda').linea, { b: ['La Tienda', '#/tienda'], de: DE_TUTO })],
   ['pdt', '¿Qué son los Puntos de Tienda?', ['qué son los puntos de tienda', 'cómo consigo puntos de tienda', 'cómo gano puntos de tienda', 'puntos de tienda', 'para qué sirven los puntos de tienda', 'cómo gano monedas', 'cómo consigo monedas', 'qué son los pdt', 'cómo consigo pdt'],
@@ -221,15 +234,14 @@ const SI = [
   ['invitar', '¿Dónde invito a mis amigos?', ['cómo invito a mis amigos', 'invitar a un amigo', 'link para invitar', 'qué gano por invitar', 'invita y gana'], fijo('Tu link para invitar y lo que ganas están en su página.', { b: ['Invita y gana', '#/invitar'], de: 'Invita y gana' })],
   ['plazas', '¿Hay plazas cerca de mí?', ['hay plazas cerca de mí', 'plazas cerca', 'dónde hay plazas', 'plazas de freestyle en mi ciudad', 'eventos presenciales', 'eventos en persona'], fijo('Las plazas que conocemos, por país y ciudad, están en su página.', { b: ['Las plazas', '#/plazas'], de: 'Plazas' })],
   ['ulaya', '¿Quién eres?', ['quién eres', 'qué eres', 'eres una ia', 'eres un bot', 'eres real', 'quién es ulaya', 'cómo te llamas', 'are you a bot'],
-    fijo('Soy ULAYA, el bot de la Liga. Busco en la Guía y en los datos de la página: si algo no está ahí, te lo digo.', { b: ['La Guía', '#/guia'] })],
+    fijo('Soy ULAYA, el bot de la Liga. Busco en la Guía y en los datos de la página. Si no está ahí, pruebo con IA y te lo marco; y si tampoco, te digo que no lo sé.', { b: ['La Guía', '#/guia'] })],
 ];
 
 // ⛔ lo que no está escrito en ninguna de las fuentes
 const NO = [
-  ['no_precio', ['cuánto cuesta el premium', 'precio del premium', 'cómo compro el premium', 'cómo pago el premium', 'cuánto vale el pase premium', 'cuánto cuesta el pase', 'cómo consigo el premium', 'premium gratis', 'how much is premium']],
   ['no_gratis', ['cuánto cuesta inscribirse', 'es gratis inscribirse', 'es gratis competir', 'hay que pagar para competir', 'cuánto cobran por evento']],
   ['no_nombre', ['cómo cambio mi nombre', 'cambiar mi nombre', 'cambiar el nombre de mi tarjeta', 'mi nombre está mal', 'mi nombre está mal escrito', 'cómo cambio mi apodo', 'cambiar mi país', 'cómo cambio mi país']],
-  ['no_t2', ['cuándo empieza la t2', 'cuándo empieza la próxima temporada', 'cuándo termina la temporada', 'cuándo termina la t1', 'cuándo empieza la temporada', 'cuándo acaba la temporada', 'when does the season end']],
+  ['no_t2', ['cuándo empieza la t2', 'cuándo empieza la próxima temporada', 'cuándo empieza la temporada', 'qué viene en la próxima temporada', 'when does the next season start']],
   ['no_quien', ['quién creó la liga', 'quién es el dueño', 'quién hizo la página', 'quién es dlx', 'quién ganó', 'quién ganó ayer', 'quién ganó el último evento', 'quién ganó el evento del servidor', 'quién ganó la copa', 'quién ganó la guerra', 'cuándo nació la liga', 'who won', 'quién es el dueño del servidor']],
   ['no_dinero', ['pagan dinero por ganar', 'hay premio en dinero', 'cuánto dinero pagan', 'pagan con dinero', 'regalan nitro', 'premios en dinero', 'cambiar puntos por dinero']],
   ['no_edad', ['qué edad hay que tener', 'edad mínima', 'puedo entrar siendo menor']],
@@ -265,24 +277,25 @@ export function entender(ix, texto, liga) {
   return { ...r, ...(per ? { tipo: 'no', ids: [] } : null), sv, per };
 }
 
-const simple = (s) => ' ' + String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim() + ' ';
-
 /**
  * El servidor que nombra la pregunta («cuándo hay evento en FFA») y la pregunta con «servidor» en su lugar, que es como lo
  * dicen los ejemplos: así el nombre de un servidor no cuenta como una palabra desconocida
  */
 export function conServidor(texto, liga) {
-  const T = simple(texto);
-  const L = [];
-  ((liga && liga.d && liga.d.svs) || []).forEach((s) => [s.nombre, s.sigla, s.sv].forEach((n) => { const k = simple(n); if (k.length > 3) L.push([k, s.sv]); }));
-  const h = L.sort((a, b) => b[0].length - a[0].length).find(([k]) => T.includes(k));
-  return h ? { sv: h[1], q: T.replace(h[0], ' servidor ').trim() } : { sv: '', q: String(texto || '') };
+  const { s: x, q } = servidorEn(texto, liga && liga.d && liga.d.svs);
+  return { sv: x ? x.sv : '', q };
 }
 
-/** Un rapero nombrado en la pregunta (su nombre entero): cuando no se sabe contestar, al menos su perfil */
-export function rapero(texto, liga) {
-  const T = simple(texto);
-  return ((liga && liga.d && liga.d.tabla) || []).filter((x) => { const n = simple(x.n); return n.length > 5 && T.includes(n); }).sort((a, b) => b.n.length - a.n.length)[0] || null;
+/** Un rapero nombrado en la pregunta (su nombre entero) */
+export const rapero = (texto, liga) => raperosEn(texto, liga && liga.d && liga.d.tabla, 1)[0] || null;
+
+/** «¿Cuántos puntos tiene Fulano?»: sus números, de los que la página ya tiene. `null` si pide otra cosa */
+export function dePersona(texto, f, liga) {
+  // con dos nombrados es una comparación: no la contesta un solo perfil
+  if (raperosEn(texto, liga.d.tabla, 2).length > 1) return null;
+  const ids = quePide(texto, f);
+  const L = ids && hechos(f, { sigla: (sv) => liga.sigla(sv) }, ids);
+  return L && L.length ? { id: 'persona', t: f.n, datos: L.map(([, k, v]) => [k, v]), b: ['Ver su perfil', '#/r/' + encodeURIComponent(f.k)], de: 'el Ranking' } : null;
 }
 
 //: las sugeridas de cada página (la primera parte de su dirección). Sin página en la lista, las del Inicio

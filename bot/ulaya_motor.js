@@ -1,5 +1,5 @@
 // 🔎 CÓMO ENTIENDE ULAYA UNA PREGUNTA, SIN IA (22/12/2026, Dlx: «muy importante. Sí, hay que hacer eso ya»). Compara las
-// palabras de la pregunta con los ejemplos de cada tema (ulaya_temas.js) y contesta sólo si se parecen mucho. Es puro: ni
+// palabras de la pregunta con los ejemplos de cada tema (web/src/ulaya_temas.js) y contesta sólo si se parecen mucho. Es puro: ni
 // red ni pantalla, y `web/ulaya_prueba.mjs` (CI) mide cuántas contesta bien.
 //
 // 🔴 CONTESTAR MAL ES PEOR QUE DECIR «NO SÉ». Por eso:
@@ -9,7 +9,7 @@
 //
 // 🔤 Las palabras salen de `palabras()` de bot/recibidor.js, la del bot de Discord: sin tildes, cómo suena («kuando»,
 // «inscrivo») y la raíz. Acá se le suma lo del inglés (/en), los plurales y un error de tecla.
-import { palabras, sonido } from '../../bot/recibidor.js';
+import { palabras, sonido } from './recibidor.js';
 
 // el inglés y los sinónimos, en la palabra que usan los ejemplos. La clave va como sale de `simple()`
 const IGUAL = {

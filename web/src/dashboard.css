@@ -1387,3 +1387,6 @@ button.dz-cu-b:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 .dv-chips .mal{color:var(--magenta-tx);font-weight:700}
 .dv-chips .ojo{color:var(--tinta);font-weight:700}
 .dv-letra{grid-column:3/-1;margin:0;white-space:pre-line;font-size:14.5px;line-height:1.5}
+/* 🧠 las listas de la IA de ULAYA: con aire a los lados, y en el teléfono el botón baja en vez de apretar el texto */
+.db-hist-ia li{padding:10px 12px;flex-wrap:wrap}
+.db-hist-ia li>div{flex:1 1 190px}

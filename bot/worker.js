@@ -108,6 +108,7 @@ import * as MWD from './mw_dc.js';
 import * as FAQ from './faq_dc.js';
 // 🔁 los que vuelven (28/11/2026): «Mis revanchas», «Revancha» y «Llámalo», y sus rutas. Apagado: bot/regreso.py
 import * as RG from './regreso.js';
+import * as UL from './ulaya_ia.js';
 // 🃏 la ranura de cada pieza: un efecto va en la de SU carta (28/11/2026)
 import { ranuraDe as ranuraPieza } from './tienda.js';
 // ⚖️ El Jurado en vivo (13/12/2026): el largo del comentario de su modal. Ver bot/jurado.js
@@ -5935,6 +5936,16 @@ export default {
     if (camino === '/regreso' || camino.startsWith('/regreso/')) return RG.ruta(req, env, ctx, esCiclo, sesionDe);
     // ✅ el panel de verificación de DRA (herramientas/verificar_dc_panel.py): publicarlo y sembrar los AKA, con la clave del ciclo
     if (camino === '/verificar-dc' && req.method === 'POST') return esCiclo ? VD.ruta(req, env) : new Response('', { status: 403 });
+    // 🧠 lo que la Guía no contesta, con IA (22/12/2026, bot/ulaya_ia.js). Sólo desde la página: es lo que gasta neuronas, y
+    // sin la IP de quien mira (`x-lg-ip`, comprobada arriba) no hay tope que ponerle
+    if (camino === '/avisos/ulaya') {
+      if (!ipPag) return new Response('', { status: 403 });
+      const cuenta = await sesionDe(env, req).catch(() => '');
+      return UL.ruta(req, env, { ip: bloqueIP(ipPag), cuenta, libre: cuenta === DUENO, objeto: async (r, d) => {
+        const x = await env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/' + r, { method: 'POST', body: JSON.stringify(d), headers: { 'content-type': 'application/json' } });
+        return x.ok ? x.json() : null;
+      } });
+    }
     if (camino === '/avisos/numeral') return numeralPagina(req, env);
     if (camino === '/avisos/apodo') return apodoPagina(req, env);
     if (camino.startsWith('/avisos/')) return rutaAvisos(req, env, camino);
