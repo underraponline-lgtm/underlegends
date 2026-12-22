@@ -1,15 +1,13 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "2PJj4wKWl8k",
-  "GXymA9Pj25A",
-  "Heye5aNmWo0",
-  "Ruay8MNgAV4",
-  "w4RqP96Z6hg",
   "-ZqzHcgqFao",
+  "2PJj4wKWl8k",
   "4wOsiOeQ5S8",
   "6QHtp8k47CQ",
   "BSuwmPz1ugo",
+  "GXymA9Pj25A",
+  "Heye5aNmWo0",
   "HfbFYkQ_WwA",
   "IFGfzFwQXR4",
   "JHN1RzmCTmk",
@@ -17,6 +15,7 @@
   "MYvo44IwC74",
   "MeN3EcdIbVc",
   "Q53g1HzZZOc",
+  "Ruay8MNgAV4",
   "Y6MbiVqR_18",
   "_hyQA9t7C8s",
   "aJ27IEe141M",
@@ -26,6 +25,7 @@
   "nEeGrYY20MY",
   "sf3pyb9FUr8",
   "v5x-SHcQm3I",
+  "w4RqP96Z6hg",
   "yh7A89W3i5Y",
   "zJ2EgCUubM0",
   "X_le8Er8a98",
@@ -5012,7 +5012,7 @@
   ],
   "6VHyv_dt7UY": [
    "2026-12-19T16:43:00Z",
-   2565
+   2647
   ],
   "6YS76y5UL5g": [
    "2025-11-27T20:18:32Z",
@@ -5216,7 +5216,7 @@
   ],
   "IQizd2tcRUc": [
    "2026-12-19T16:38:40Z",
-   911
+   906
   ],
   "ISCVRl3Px3I": [
    "2025-08-19T23:37:00Z",
@@ -5280,7 +5280,7 @@
   ],
   "MYvo44IwC74": [
    "2026-12-20T22:53:28Z",
-   47
+   53
   ],
   "MeN3EcdIbVc": [
    "2026-12-18T00:23:52Z",
@@ -5536,7 +5536,7 @@
   ],
   "adwcLNwVL6o": [
    "2026-12-21T11:59:13Z",
-   20
+   21
   ],
   "ahr__F0cddo": [
    "2025-10-29T20:19:13Z",
@@ -5556,7 +5556,7 @@
   ],
   "b8gCKQaF3Rs": [
    "2026-12-21T17:53:26Z",
-   7
+   11
   ],
   "bLHOnPDKXnc": [
    "2026-01-24T16:44:51Z",
@@ -5572,7 +5572,7 @@
   ],
   "cJ07yUd3kQ0": [
    "2026-12-19T17:39:31Z",
-   410
+   420
   ],
   "cmdUltDn1L8": [
    "2026-12-02T17:58:04Z",
@@ -5600,7 +5600,7 @@
   ],
   "dXFfPtNUJ6c": [
    "2026-12-20T16:45:18Z",
-   197
+   194
   ],
   "duiUJ6joXQ4": [
    "2025-06-30T17:53:49Z",
@@ -5756,7 +5756,7 @@
   ],
   "nEeGrYY20MY": [
    "2026-12-21T03:23:41Z",
-   59
+   71
   ],
   "nUslm9zcQ-U": [
    "2026-11-26T07:09:10Z",
@@ -5924,7 +5924,7 @@
   ],
   "yxsS_wiEAf8": [
    "2026-12-20T18:16:07Z",
-   1735
+   1762
   ],
   "zJ2EgCUubM0": [
    "2026-12-20T17:24:11Z",
@@ -12043,5 +12043,5 @@
    ]
   ]
  },
- "visto": "2026-12-22T04:05:22+00:00"
+ "visto": "2026-12-22T04:28:24+00:00"
 }

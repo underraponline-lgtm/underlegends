@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-22T04:01:42+00:00",
+ "cuando": "2026-12-22T04:25:33+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -4168,7 +4168,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "John pork",
+     "n": "Ad",
      "id": "1316490165836972104"
     }
    ],
@@ -4183,18 +4183,18 @@
    "premios": "SALON DE LA FAMA DE GDF",
    "staff": {
     "jurado": [
-     "John pork"
+     "Ad"
     ],
     "host": [
-     "John pork"
+     "Ad"
     ],
     "dj": [
-     "John pork"
+     "Ad"
     ]
    },
-   "autor": "John pork",
+   "autor": "Ad",
    "staff_cuentas": {
-    "John pork": "1316490165836972104"
+    "Ad": "1316490165836972104"
    },
    "categoria_id": "1469944166137073857"
   },
@@ -4209,7 +4209,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "John pork",
+     "n": "Ad",
      "id": "1316490165836972104"
     }
    ],
@@ -4224,18 +4224,18 @@
    "premios": "",
    "staff": {
     "jurado": [
-     "John pork"
+     "Ad"
     ],
     "host": [
-     "John pork"
+     "Ad"
     ],
     "dj": [
-     "John pork"
+     "Ad"
     ]
    },
-   "autor": "John pork",
+   "autor": "Ad",
    "staff_cuentas": {
-    "John pork": "1316490165836972104"
+    "Ad": "1316490165836972104"
    },
    "categoria_id": "1558257515525836950"
   },
@@ -4617,7 +4617,7 @@
    "organizador": "",
    "orgs": [
     {
-     "n": "John pork",
+     "n": "Ad",
      "id": "1316490165836972104"
     }
    ],
@@ -4632,18 +4632,18 @@
    "premios": "AURA",
    "staff": {
     "jurado": [
-     "John pork"
+     "Ad"
     ],
     "host": [
-     "John pork"
+     "Ad"
     ],
     "dj": [
-     "John pork"
+     "Ad"
     ]
    },
-   "autor": "John pork",
+   "autor": "Ad",
    "staff_cuentas": {
-    "John pork": "1316490165836972104"
+    "Ad": "1316490165836972104"
    },
    "categoria_id": "1309234419525222477"
   },

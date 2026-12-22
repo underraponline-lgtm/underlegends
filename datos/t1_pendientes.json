@@ -2324,6 +2324,7 @@
   ["", "Nombre desconocido", "evento #738", "guanche🇮🇨", "", "Resuelto", "Es alvarz — alias de alvarz: se anotó así en inscripciones", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Alias posible", "el ciclo · una cuenta, dos nombres", "DOS NOMBRES: «guanche» → «alvarz» · cuenta 1400844754308042812", "2 prueba(s) · se anotó como «Guanche», «guanche»", "Resuelto", "Es la misma persona — la cuenta de alvarz se anotó sola como «guanche» en 5 eventos y nunca coincidieron en una ronda", "el ciclo (R37)", "", ""],
   ["", "alta", "bot /card", "tadeo = 717528015696822292", "no se pudo agregar solo", "Resuelto", "su Discord ya está en la Lista, como «tadeo»", "el ciclo", "", ""],
-  ["", "alta", "bot /card", "M4QU1A = 1371969975929278464", "no se pudo agregar solo", "Resuelto", "su Discord ya está en la Lista, como «Ritmo»", "el ciclo", "", ""]
+  ["", "alta", "bot /card", "M4QU1A = 1371969975929278464", "no se pudo agregar solo", "Resuelto", "su Discord ya está en la Lista, como «Ritmo»", "el ciclo", "", ""],
+  ["", "conflicto", "bot /card", "👤 | Val = 1499821857732427987", "la fila ya tiene 1391556667841450004", "Pendiente", "", "", "", ""]
  ]
 }
