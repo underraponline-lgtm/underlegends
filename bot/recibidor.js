@@ -165,7 +165,11 @@ export const ETIQUETAS = ['inscribirse', 'cuando', 'primer_evento', 'verificarse
 //: las que no elige nadie: salen de otra etiqueta (`en_vivo`, de inscribirse o cuando con una llave en juego)
 export const DERIVADAS = { en_vivo: ['inscribirse', 'cuando', 'primer_evento'] };
 export const VIVO_MS = 40 * 60 * 1000;           // una llave de DRA sin campeón y tocada hace menos de esto: hay evento
-export const IA_MODELO = '@cf/meta/llama-3.2-1b-instruct';
+// 🧠 el de ULAYA en la página (bot/ulaya_ia.js) desde el 22/12/2026: con llama-3.2-1b Cloudflare contestaba el error 5028 siempre,
+// desde el 1/12 por lo menos, y como un error valía «nada», al que preguntaba no le contestaba nadie
+export const IA_MODELO = '@cf/google/gemma-4-26b-a4b-it';
+export const IA_ESPERA = 8000;                   // el grabador corta a los 15 s
+export const SIN_IA = 0.66;                      // sin la IA (sin cupo o caída), lo del clasificador vale desde acá
 export const IA_POR_DIA = 80;
 export const IA_TOKENS = 8;
 export const MAX_LARGO = 300;
@@ -285,7 +289,7 @@ const TABLA = Object.entries(EJEMPLOS).flatMap(([et, l]) => l.map((e) => ({ et, 
 /**
  * 🏷️ La etiqueta sin IA: cuánto de cada ejemplo está en el mensaje (`|ejemplo ∩ mensaje| / |ejemplo|`), el mejor de cada
  * etiqueta. `seguro` = un ejemplo entero de 2 palabras o más está adentro, y ninguna otra etiqueta empata con uno igual
- * de largo. Si no, `seguro: false` y el Worker le pregunta a la IA (o, sin cupo, usa `etiqueta` si `puntos` llega a .5).
+ * de largo. Si no, `seguro: false` y el Worker le pregunta a la IA (o, sin cupo, usa `etiqueta` si `puntos` llega a `SIN_IA`).
  */
 export function clasificar(texto) {
   const m = palabras(texto);
@@ -326,14 +330,22 @@ export const IA_SISTEMA = 'Clasificas mensajes del chat de Discord de una liga d
   + 'tarjeta = pregunta por su carta o tarjeta\ncomo_funciona = pregunta qué es la liga o cómo funciona\n'
   + 'practicar = busca con quién practicar o batallar\nproblema = no puede entrar o hablar en la llamada\nnada = cualquier otra '
   + 'cosa (charla, otro juego, no es una pregunta)';
-/** La IA elige UNA etiqueta. Cualquier error, `nada`. */
+/** La IA elige UNA etiqueta. Si falla o no contesta, `null`: decide el clasificador (`ruta()`), nunca el silencio. */
 export async function preguntarIA(env, texto) {
-  if (!env || !env.AI) return 'nada';
+  if (!env || !env.AI) return null;
+  let t = null;
   try {
-    const r = await env.AI.run(IA_MODELO, { messages: [{ role: 'system', content: IA_SISTEMA },
-      { role: 'user', content: String(texto || '').slice(0, MAX_LARGO) }], max_tokens: IA_TOKENS, temperature: 0 });
-    return validar((r && (r.response || r.result || '')) || '');
-  } catch (e) { return 'nada'; }
+    const r = await Promise.race([env.AI.run(IA_MODELO, { messages: [{ role: 'system', content: IA_SISTEMA },
+      { role: 'user', content: String(texto || '').slice(0, MAX_LARGO) }], max_tokens: IA_TOKENS, temperature: 0,
+      chat_template_kwargs: { enable_thinking: false } }), new Promise((_, no) => { t = setTimeout(() => no(new Error('tarde')), IA_ESPERA); })]);
+    const m = r && r.choices && r.choices[0] && r.choices[0].message;
+    const x = String((m ? m.content : r && (r.response || r.result)) || '').trim();
+    return x ? validar(x) : null;
+  } catch (e) {
+    // ⚠️ el motivo, nunca el texto de la persona: así una IA caída se ve en el log y no a las tres semanas
+    console.warn('[recibidor] la IA no contestó:', String((e && e.message) || e).slice(0, 160));
+    return null;
+  } finally { clearTimeout(t); }
 }
 
 // ═══ los mensajes ══════════════════════════════════════════════════════════════════════════════════════════════════
@@ -677,9 +689,10 @@ export async function ruta(req, env) {
   let r = await alObjeto(env, 'recibidor-pedir', Object.assign({}, base, et ? { etiqueta: et } : { ia: true }));
   if (!r || r.error) return json({ ok: false, error: 'objeto' }, 502);
   if (r.estado === 'ia') {
-    // sin cupo de IA, lo que dijo el clasificador si llegó a la mitad; si no, nada
-    et = validar(r.permiso ? await preguntarIA(env, texto) : (c.puntos >= 0.5 ? c.etiqueta : 'nada'));
-    if (et === 'nada') return nada(r.permiso ? 'ia' : 'sin_ia');
+    // sin cupo o con la IA caída, lo que dijo el clasificador si llegó a `SIN_IA`; si no, nada
+    const ia = r.permiso ? await preguntarIA(env, texto) : null;
+    et = ia || validar(c.puntos >= SIN_IA ? c.etiqueta : 'nada');
+    if (et === 'nada') return nada(ia ? 'ia' : 'sin_ia');
     r = await alObjeto(env, 'recibidor-pedir', Object.assign({}, base, { etiqueta: et }));
     if (!r || r.error) return json({ ok: false, error: 'objeto' }, 502);
   }

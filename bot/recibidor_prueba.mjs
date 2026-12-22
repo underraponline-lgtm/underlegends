@@ -96,8 +96,9 @@ ok(Object.keys(RC.RESPUESTAS).every((k) => RC.ETIQUETAS.includes(k) || Object.va
   const x = llamadas[0] && llamadas[0][1];
   ok(et === 'tarjeta' && llamadas[0][0] === RC.IA_MODELO && x.max_tokens <= 10 && x.temperature === 0 && x.messages[0].role === 'system',
     'la IA: modelo chico, pocas letras, temperatura 0 y la lista de etiquetas en el sistema');
-  ok(await RC.preguntarIA({ AI: { run: async () => { throw new Error('x'); } } }, 'hola') === 'nada' && await RC.preguntarIA({}, 'x') === 'nada',
-    'si la IA falla o no está: nada');
+  ok(await RC.preguntarIA({ AI: { run: async () => { throw new Error('x'); } } }, 'hola') === null && await RC.preguntarIA({}, 'x') === null
+    && await RC.preguntarIA({ AI: { run: async () => ({ response: '' }) } }, 'x') === null, 'si la IA falla, no está o contesta vacío: null (decide el clasificador)');
+  ok(await RC.preguntarIA({ AI: { run: async () => ({ choices: [{ message: { content: 'cuando' } }] }) } }, 'x') === 'cuando', 'la respuesta de gemma viene en `choices`');
 }
 
 // ── 4. los mensajes ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -394,6 +395,19 @@ if (!DatabaseSync) {
   w = await pedirR({ texto: 'alguien sabe algo del torneo?', canal: C1, autor: NUEVO(33), msg: MSG(33) });
   ok(w.ok && w.nada && !sql.exec('SELECT 1 FROM rcb_pregunta WHERE msg = ?', MSG(33)).toArray().length,
     'si la IA escribe en vez de elegir: nada, y no se anota', JSON.stringify(w));
+  // 🧠 la IA caída (21/12/2026, 9:03 PM: «¿aún me puedo inscribir?» quedó sin respuesta porque el modelo ya no existía)
+  {
+    const corre = env.AI.run, q = 'Pero donde te marco ? Aún soy nuevo no sé dónde entro';
+    env.AI.run = async () => { throw new Error('5028: modelo retirado'); };
+    ok(!RC.clasificar(q).seguro && RC.clasificar(q).puntos >= RC.SIN_IA, 'el caso de prueba está en duda y el clasificador tiene una buena');
+    AHORA += 91000;
+    w = await pedirR({ texto: q, canal: C1, autor: NUEVO(71), msg: MSG(71), links: LINKS });
+    ok(w.ok && w.etiqueta === RC.clasificar(q).etiqueta && w.responder, 'con la IA caída contesta igual, con lo del clasificador', JSON.stringify(w));
+    AHORA += 91000;
+    w = await pedirR({ texto: 'alguien sabe algo del torneo?', canal: C1, autor: NUEVO(72), msg: MSG(72) });
+    ok(w.nada && w.motivo === 'sin_ia', 'y si el clasificador tampoco está seguro, no inventa', JSON.stringify(w));
+    env.AI.run = corre;
+  }
   // 🔴 con una llave de DRA en juego, «como participo» dice que hay evento ahora; con campeón, lo de siempre
   const llave = (texto) => sql.exec('INSERT OR REPLACE INTO veredictos (id, canal, sv, g, autor, pub, ed, texto) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', '777', C2, 'DRA', RC.GUILD_DRA, 'x', AHORA, AHORA, texto);
   AHORA += 91000; llave('LA APERTURA\n`1` ➤ **A** 🆚 **B**');

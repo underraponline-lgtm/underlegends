@@ -11,6 +11,15 @@
   ],
   "cambios": [
     {
+     "version": "9.41",
+     "dia": "2026-12-22",
+     "cuando": "2026-12-22T09:50:00-05:00",
+     "titulo": "ULAYA les contesta a los nuevos",
+     "items": [
+      "Si eres nuevo en DRA y preguntas en el chat cómo inscribirte o cuándo hay evento, ULAYA vuelve a contestarte aunque lo escribas a tu manera. Antes, a veces se quedaba callada."
+     ]
+    },
+    {
      "version": "9.40",
      "dia": "2026-12-22",
      "cuando": "2026-12-22T09:40:00-05:00",
