@@ -1,5 +1,5 @@
 {
-  "_leeme": "🔌 Lo nuevo de Instagram que pidió Dlx el 19/12/2026, apagado hasta que lo prenda: poner true y commitear. `historias`: de 2 a 4 por día con beat (m/historias_ig.py; primero instagram.yml con que=probar_historias). `noches_reel`: «Las noches de ayer» como reel con beat en vez de carrusel (m/noches_reel.py). `noches_mixto`: «Las noches de ayer» como carrusel que suena, el podio de cada evento con su beat y la mejor rima al lado si la hay (m/noches_carrusel.py); le gana a `noches_reel`. `semana_beat`: la primera imagen del carrusel del lunes, quieta y con beat. `borradores`: lee los comentarios de Instagram y guarda las respuestas que daría para que Dlx las lea; NO las publica (m/responder_ig.py). `responder`: contesta solo esos comentarios (el mismo programa; ante la duda se calla). `tiktok`: los shorts a TikTok, por Buffer: 6 por día hasta ponerse al día (m/tiktok.py); `facebook`, lo mismo a la página de Facebook; `x`, a X; `threads`, a Threads (m/hilos.py). Sólo `true` prende; cualquier otra cosa es apagado.",
+  "_leeme": "🔌 Lo nuevo de Instagram que pidió Dlx el 19/12/2026, apagado hasta que lo prenda: poner true y commitear. `historias`: de 2 a 4 por día con beat (m/historias_ig.py; primero instagram.yml con que=probar_historias). `noches_reel`: «Las noches de ayer» como reel con beat en vez de carrusel (m/noches_reel.py). `noches_mixto`: «Las noches de ayer» como carrusel que suena, el podio de cada evento con su beat y la mejor rima al lado si la hay (m/noches_carrusel.py); le gana a `noches_reel`. `semana_beat`: la primera imagen del carrusel del lunes, quieta y con beat. `borradores`: lee los comentarios de Instagram y guarda las respuestas que daría para que Dlx las lea; NO las publica (m/responder_ig.py). `responder`: contesta solo esos comentarios (el mismo programa; ante la duda se calla). `tiktok`: los shorts a TikTok, por Buffer: 6 por día hasta ponerse al día (m/tiktok.py); `facebook`, lo mismo a la página de Facebook; `x`, a X; `threads`, a Threads (m/hilos.py). `orden_redes`: cada red empieza por lo suyo y el mismo short no sale el mismo día en TikTok, Instagram y YouTube (m/orden_redes.py; Dlx, 22/12/2026). Sólo `true` prende; cualquier otra cosa es apagado.",
   "historias": true,
   "noches_reel": false,
   "noches_mixto": true,
@@ -9,5 +9,6 @@
   "tiktok": true,
   "facebook": true,
   "x": true,
-  "threads": true
+  "threads": true,
+  "orden_redes": true
 }
