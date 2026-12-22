@@ -30,6 +30,7 @@ import * as V from './vista.js';
 import * as BV from './buzon_vista.js';
 import * as IMG from './buzon_img.js';
 import * as D from './deco.js';
+import * as DR from './dragon.js';
 import * as TI from './tienda.js';
 
 //: 🛍️˚┊tienda de DRA (`paneles.tienda.canal` de datos/dra_hub.json: lo mira bot/tienda_dc_prueba.mjs)
@@ -353,8 +354,8 @@ export function indiceMsg(cat, ahora) {
   const usadas = new Set(Object.keys(cat.piezas).filter((id) => visible(cat, id))
     .flatMap((id) => marcas(cat, id, ahora).map((m) => m[0]).concat(cat.piezas[id].t.includes('inc') ? ['✨'] : [])));
   const dentro = [
-    V.portada('tienda'),
-    V.T(D.titulo('Todo lo de la Tienda', { g: G, emoji: '🛍️' }) + '\nTodo lo que puedes ponerte con tus **Puntos de Tienda**, por grupo y por colección.'
+    DR.im('p_tiendatodo', 'Todo lo de la Tienda'),
+    V.T('Todo lo que puedes ponerte con tus **Puntos de Tienda**, por grupo y por colección.'
       + ' Debajo de cada grupo, **Ver de cerca** te muestra una pieza grande y tu precio, sólo a ti.\n-# ' + total + ' piezas'
       + (cols ? ' · ' + cols + (cols === 1 ? ' colección' : ' colecciones') : '')),
     V.T(D.puntos(grupos.map(([g, ids]) => g.emoji + ' ' + D.fuerte(g.t) + ' · ' + cuenta(cat, ids))

@@ -25,6 +25,7 @@ import * as V from './vista.js';
 import { SALA } from './salas.js';
 // 🎀 la decoración de DRA (28/11/2026): el título de cada respuesta, el punto blanco, el saludo (bot/deco.js)
 import * as D from './deco.js';
+import { IMG } from './dragon_piezas.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const ROL_RECIBIDOR = '1576263321013723377';
@@ -182,9 +183,9 @@ export const PREMIUM_N = 3;
 export const CUENTA_DIAS = 14;
 export const SALUDOS_MAX = 4;                    // saludos por persona nueva…
 export const SALUDO_DIAS = 7;                    // …en 7 días
-// 👋 la imagen de «Saludar»: NUESTRA, en R2 (la franja `saludo` de bot/buzon_img.py). Era un GIF de Tenor y el 29/11/2026 Discord
-// lo mostró roto («NO CARGA», Dlx): Tenor no deja usar sus GIFs fuera de su sitio. Nada de imágenes de afuera en un mensaje del bot
-export const SALUDO_GIF = 'https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/buzon-franja-saludo-6b81600c24.png';
+// 👋 la imagen de «Saludar»: el dragón (22/12/2026), en R2 (`p_saludo` de bot/dragon_piezas.js). Fue un GIF de Tenor hasta el
+// 29/11/2026 y Discord lo mostró roto: nada de imágenes de afuera en un mensaje del bot
+export const SALUDO_GIF = IMG.p_saludo;
 export const PREGUNTA_DIAS = 30;                // cuánto se guarda una pregunta (sus IDs) para poder recibirla
 const DIA_MS = 24 * 3600 * 1000;
 const SNOW = /^\d{15,22}$/;
@@ -352,7 +353,7 @@ export async function preguntarIA(env, texto) {
 // ═══ los mensajes ══════════════════════════════════════════════════════════════════════════════════════════════════
 const canalUrl = (g, c) => 'https://discord.com/channels/' + g + '/' + c;
 /** 👋 El botón de saludar a `nuevo`; el saludo sale en `canal` (donde preguntó), toque donde se toque */
-export const botonSaludo = (nuevo, canal) => V.boton('Saludar', 'rsal:' + nuevo + ':' + canal, 1, { emoji: { name: '👋' } });
+export const botonSaludo = (nuevo, canal) => V.boton('Saludar', 'rsal:' + nuevo + ':' + canal, 3, { emoji: { name: '👋' } });
 
 /**
  * La respuesta fija de una etiqueta, con sus links. `links`: `{eventos, nuevos, verificar}` (IDs de canales de DRA).

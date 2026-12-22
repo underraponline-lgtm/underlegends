@@ -10,6 +10,7 @@
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+    {"version": "9.48", "dia": "2026-12-22", "cuando": "2026-12-22T15:05:00-05:00", "titulo": "Preséntate, la Tienda y Mejores rimas estrenan dragón en Discord", "items": ["En DRA, **Preséntate** es más corto: un botón para presentarte y otro para cobrar tu Dragón Drop.", "**Mejores rimas** te dice de una qué oyes gratis (tu batalla, entera) y qué viene con el Pase Premium.", "La **Tienda** y el mensaje de **Saludar** a alguien nuevo tienen cartel nuevo.", "La **bienvenida** de quien llega pasa a tres pasos: verifícate, compite y suelta la voz. Sale con la próxima actualización de ULAYA."]},
     {"version": "9.47", "dia": "2026-12-22", "cuando": "2026-12-22T14:20:00-05:00", "titulo": "Cyphers con beats las 24 horas", "items": ["**Cuatro salas de voz en DRA**, cada una con su estilo: boombap, doble tempo, drill y mix. Entra a la hora que quieras: el beat ya está sonando y tu turno sale en tu apodo."]},
     {"version": "9.46", "dia": "2026-12-22", "cuando": "2026-12-22T13:20:00-05:00", "titulo": "Verificado, ¿y ahora qué?", "items": ["**Al verificarte te decimos a dónde ir**: si ya compites, a los eventos de hoy; si quieres empezar, al Evento de Nuevos; si vienes por la comunidad, a presentarte. Igual en la página y en Discord."]},
   {
