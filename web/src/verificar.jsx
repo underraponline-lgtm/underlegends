@@ -9,7 +9,7 @@
 // - LO QUE PIDE DISCORD, también sólo antes de empezar: después ya lo diste. Con un error, queda lo de `/verificar`.
 // ⚠️ VERIFICARTE ABRE TU PERFIL Y LA DE SERVIDOR (2.41); las otras tarjetas tienen su requisito. «Abre tus tarjetas»
 // prometía de más.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Verificar, useVerif } from './cuenta.jsx';
 import { Carta, Ico } from './piezas.jsx';
 import CSS_PAGINA from './css/verificar.css?inline';
@@ -31,6 +31,39 @@ function queMas(pide) {
   if (!r.length) return 'Al verificarte.';
   const cruces = r.some((p) => /cruce/i.test(p)) ? ' Un cruce es un 1 contra 1, o cada rival de un triple, en la llave de un evento.' : '';
   return 'Con ' + (r.length === 1 ? r[0] : r.slice(0, -1).join(', ') + ' y ' + r[r.length - 1]) + '.' + cruces;
+}
+
+// 🎯 «¿PLANEAS COMPETIR?», COMO EN DISCORD (Dlx, 22/12/2026: «hay dos formas de verificarse, por la página o por Discord»). El
+// panel de DRA lo preguntaba y acá no: las mismas tres respuestas, cada una con lo suyo (`finalMsg()` de bot/verificar_dc.js). No
+// se guarda: sólo dice a dónde ir
+const DRA = 'https://discord.com/channels/841017460341604382/';
+const COMPITE = [
+  ['🔥', 'Ya compito', 'Mira qué eventos hay hoy. Si no hay ninguno a tu hora, busca a alguien y batallen igual.',
+    [['Eventos de hoy', '#/eventos'], ['Buscar batalla', DRA + '1516367700648136814']]],
+  ['✊', 'Quiero empezar', 'Anótate en el Evento de Nuevos: es sólo para los que empiezan, y te avisamos cuando estemos todos.',
+    [['Evento de Nuevos', DRA + '1516285712805265519']]],
+  ['👀', 'Vengo por la comunidad', 'Preséntate para que te conozcan y entra a escuchar un cypher. No tienes que rapear.',
+    [['Presentarme', DRA + '1574673466144202873'], ['Entrar a escuchar', DRA + '1502947500779372745']]],
+];
+function Compites() {
+  const [i, setI] = useState(-1);
+  const x = COMPITE[i];
+  return (
+    <section className="vf-comp" aria-labelledby="vf-comp-t">
+      <h2 className="vf-h" id="vf-comp-t">¿Planeas competir?</h2>
+      <div className="vf-ops">{COMPITE.map(([e, t], n) => (
+        <button key={t} type="button" aria-pressed={n === i} onClick={() => setI(n)}><span aria-hidden="true">{e}</span>{t}</button>
+      ))}</div>
+      <div aria-live="polite">{x ? (
+        <div className="vf-res">
+          <p>{x[2]}</p>
+          <div>{x[3].map(([t, u], n) => (
+            <a key={t} className={'btn chico ' + (n ? 'borde2' : 'verde')} href={u} {...(u[0] === '#' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{t}{u[0] === '#' ? '' : ' ↗'}</a>
+          ))}</div>
+        </div>
+      ) : null}</div>
+    </section>
+  );
 }
 
 function Abre({ liga, listo }) {
@@ -71,7 +104,7 @@ export function PaginaVerificar({ liga, dc }) {
         <section className="vf-cab">
           <span className="tag">TU CUENTA</span>
           <h1 className="hero-ev largo">Verificarme</h1>
-          <p className="hero-p">Se hace una vez, desde acá, y abre tu perfil y tu tarjeta de Servidor.</p>
+          <p className="hero-p">Se hace una vez, desde aquí, y abre tu perfil y tu tarjeta de Servidor.</p>
         </section>
       </div>
       <div className="vf-cuerpo">
@@ -90,6 +123,7 @@ export function PaginaVerificar({ liga, dc }) {
             ) : null}
             {v && v.error ? <p className="vf-nota">También puedes verificarte en Discord, con <code>/verificar</code>.</p> : null}
           </section>
+          {listo || (v && v.completo) ? <Compites /> : null}
           {inicio ? (
             <section className="vf-pide" aria-labelledby="vf-pide-t">
               <h2 className="vf-h" id="vf-pide-t"><Ico n="candado" t={20} />Lo que pide Discord</h2>

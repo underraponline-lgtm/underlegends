@@ -40,6 +40,10 @@ export const HILO_VERIF = '1512342566488768542';    // LIGA GLOBAL ID
 export const CANAL_BIENVENIDA = '882088482284122212'; // 💬˚┊conversacion
 export const CANAL_NUEVOS = '1516285712805265519';  // ✦🐣・evento-nuevos
 export const CANAL_EMPIEZA = '1498326090169712812'; // •「📮」empieza-aqui
+export const CANAL_EVENTOS = '1500690475089399858';  // 〢🔥〉eventos-hoy
+export const CANAL_BATALLA = '1516367700648136814';  // 【🎯】buscar-batalla
+export const CANAL_CYPHER = '1502947500779372745';   // 【🎙️】cypher general
+export const CANAL_PRESENTATE = '1574673466144202873';
 export const PAGINA = 'https://underlegends.pages.dev/freestyle-rap';
 //: la marca de la generación en el apodo, por temporada («🐉 | AKA»)
 export const GEN = { t1: '🐉' };
@@ -207,6 +211,10 @@ export function finalMsg(r) {
   const l = [x.ya ? 'Ya estabas verificado, **' + x.aka + '**.' : '¡Bienvenido a **Under Legends**, **' + x.aka + '**!'];
   if (x.comp === 'nuevo') l.push('', '🐣 **¿Recién empiezas?** Anótate en el **Evento de Nuevos**: es sólo para los que empiezan, '
     + 'y te avisamos cuando estemos todos.');
+  // 🎯 cada respuesta de «¿Planeas competir?» con lo suyo (Dlx, 22/12/2026): hasta hoy sólo «Quiero empezar» recibía algo propio.
+  // La página pregunta y contesta lo mismo (web/src/verificar.jsx, `Compites`)
+  if (x.comp === 'activo') l.push('', '🔥 **¿Ya compites?** Mira qué eventos hay hoy. Si no hay ninguno a tu hora, busca a alguien y batallen igual.');
+  if (x.comp === 'no') l.push('', '👀 **¿Vienes por la comunidad?** Preséntate para que te conozcan y entra a escuchar un cypher. No tienes que rapear.');
   if (!x.ya) {
     l.push('', '**Lo que se abre al verificarte:**',
       '🃏 Tu tarjeta de **Servidor**: ' + (x.madrugada ? 'sale a las 11:22 AM (hora del este), cuando el bot vuelve a correr.'
@@ -216,7 +224,9 @@ export function finalMsg(r) {
       '👥 Las **crews**: crea la tuya o únete a una.');
   }
   return efimero([V.T(arriba), V.T(l.join('\n'))],
-    [[V.enlace('Evento de Nuevos', urlCanal(CANAL_NUEVOS), '🐣'), V.enlace('La página', PAGINA, '🌐')]], V.COLOR.verde);
+    [[...(x.comp === 'activo' ? [V.enlace('Eventos de hoy', urlCanal(CANAL_EVENTOS), '🔥'), V.enlace('Buscar batalla', urlCanal(CANAL_BATALLA), '🎯')]
+      : x.comp === 'no' ? [V.enlace('Presentarme', urlCanal(CANAL_PRESENTATE), '👋'), V.enlace('Entrar a escuchar', urlCanal(CANAL_CYPHER), '🎧')]
+        : [V.enlace('Evento de Nuevos', urlCanal(CANAL_NUEVOS), '🐣')]), V.enlace('La página', PAGINA, '🌐')]], V.COLOR.verde);
 }
 
 /** 👋 La bienvenida pública del chat (suena sólo el nuevo) */

@@ -4679,6 +4679,13 @@ console.log('\n✅ VERIFICARSE EN DISCORD\n');
     ok('el último mensaje: verificado, qué se abre, el Evento de Nuevos (contestó «Quiero empezar») y la página', /Verificación completada/.test(r.t)
       && /Evento de Nuevos/.test(r.t) && /tarjeta de \*\*Servidor\*\*/.test(r.t) && /Pase de rapero/.test(r.t)
       && PZ(r.ed, 2).some((x) => x.url && x.url.endsWith(VD.CANAL_NUEVOS)) && PZ(r.ed, 2).some((x) => x.url === VD.PAGINA), r.t);
+    // 🎯 cada respuesta, con lo suyo (22/12/2026)
+    for (const [comp, van, no] of [['activo', [VD.CANAL_EVENTOS, VD.CANAL_BATALLA], VD.CANAL_NUEVOS], ['no', [VD.CANAL_PRESENTATE, VD.CANAL_CYPHER], VD.CANAL_NUEVOS],
+      ['nuevo', [VD.CANAL_NUEVOS], VD.CANAL_BATALLA]]) {
+      const u = PZ(VD.finalMsg({ aka: 'Nyl', comp }), 2).map((x) => x.url || '');
+      ok('el último mensaje de «' + VD.COMP[comp][1] + '» lleva a lo suyo y a la página', van.every((c) => u.some((y) => y.endsWith(c))) && u.includes(VD.PAGINA)
+        && !u.some((y) => y.endsWith(no)), u.join(' '));
+    }
     const madr = (await import('./worker.js')).enMadrugada(new Date(Date.now()));
     ok('y el ciclo se entera (ciclo-verificar); de madrugada, el mensaje dice cuándo', madr ? /11:22 AM/.test(r.t) && !objeto.includes('/ciclo-verificar')
       : objeto.includes('/ciclo-verificar') && /unos minutos/.test(r.t), r.t);

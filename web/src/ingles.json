@@ -5567,5 +5567,17 @@
 "todavía sin rango": "no rank yet",
 "sin crew": "no crew",
 "{n} ahora, {n} la mejor": "{n} now, {n} best",
-"Soy ULAYA, el bot de la Liga. Busco en la Guía y en los datos de la página. Si no está ahí, pruebo con IA y te lo marco; y si tampoco, te digo que no lo sé.": "I'm ULAYA, the League's bot. I search the Guide and the page's data. If it isn't there I try with AI and tell you so; and if that fails too, I tell you I don't know."
+"Soy ULAYA, el bot de la Liga. Busco en la Guía y en los datos de la página. Si no está ahí, pruebo con IA y te lo marco; y si tampoco, te digo que no lo sé.": "I'm ULAYA, the League's bot. I search the Guide and the page's data. If it isn't there I try with AI and tell you so; and if that fails too, I tell you I don't know.",
+"¿Planeas competir?": "Do you plan to compete?",
+"Ya compito": "I already compete",
+"Quiero empezar": "I want to start",
+"Vengo por la comunidad": "I'm here for the community",
+"Mira qué eventos hay hoy. Si no hay ninguno a tu hora, busca a alguien y batallen igual.": "See today's events. If none fits your schedule, find someone and battle anyway.",
+"Anótate en el Evento de Nuevos: es sólo para los que empiezan, y te avisamos cuando estemos todos.": "Sign up for the Newcomers Event: it's only for beginners, and we'll let you know when everyone is in.",
+"Preséntate para que te conozcan y entra a escuchar un cypher. No tienes que rapear.": "Introduce yourself so people know you, and drop in to listen to a cypher. You don't have to rap.",
+"Eventos de hoy": "Today's events",
+"Buscar batalla ↗": "Find a battle ↗",
+"Evento de Nuevos ↗": "Newcomers Event ↗",
+"Presentarme ↗": "Introduce myself ↗",
+"Entrar a escuchar ↗": "Drop in to listen ↗"
 }

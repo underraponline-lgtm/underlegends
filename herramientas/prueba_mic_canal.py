@@ -18,8 +18,8 @@ SCR = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [SCR, os.path.join(os.path.dirname(SCR), 'bot')]
 from cyphers_area import API, CONECTAR, ESCRIBIR, G, HABLAR, HISTORIAL, VER, _n, _sesion  # noqa: E402
 
-NOMBRE = '【🎤】PRUEBA TU MIC'
-TOPE = 15
+NOMBRE = '〘🎤〙prueba tu mic'
+TOPE = 2        # ULAYA y quien prueba: el bot tambien ocupa un lugar (Dlx, 22/12/2026: «solo 1 persona»)
 ULAYA = '1550026808404217926'
 VAD = 1 << 25            # hablar sin tener que pulsar una tecla
 #: lo que no se puede ahí adentro. Discord junta la cámara y la pantalla en un solo permiso (9)

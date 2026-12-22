@@ -47,6 +47,16 @@
 .vf-pide code{font:700 13.5px/1 ui-monospace,Consolas,monospace;color:var(--tinta)}
 .vf-pide .te-link{justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
+/* ── «¿Planeas competir?», ya verificado ── */
+.vf-comp{display:grid;gap:12px;align-content:start;min-width:0}
+.vf-ops{display:grid;gap:8px}
+.vf-ops button{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:2px solid var(--linea);background:var(--caja);
+  color:var(--tinta);font:800 15px/1.2 Archivo,sans-serif;text-align:left;cursor:pointer}
+.vf-ops button[aria-pressed="true"]{background:var(--tinta);color:var(--fondo)}
+.vf-res{display:grid;gap:12px}
+.vf-res p{margin:0;max-width:56ch;font:500 15px/1.45 Archivo,sans-serif}
+.vf-res div{display:flex;flex-wrap:wrap;gap:8px}
+
 @media (max-width: 899px){
   /* con menos de 16 px, el iPhone se acerca al tocar el menú del país */
   .vf .cu-pais select{font-size:16px}
@@ -57,4 +67,5 @@
   /* lo que se abre acompaña al bajar: con los cinco pasos, el trámite mide 800 px y el costado 600 */
   .vf-lado{position:sticky;top:76px}
   .vf-tramite{padding:24px 24px 22px}
+  .vf-ops{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
