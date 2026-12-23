@@ -1,5 +1,5 @@
 {
- "_leeme": "🎭 Los estilos de juego de la Competitiva, por clave: [[estilo, nivel], …] en el orden de los lugares (los tres los elige cada uno en la página; cada lugar se abre con eventos: `LUGAR_EVENTOS` de bot/juegos.py). Lo escribe bot/juegos.py; lo lee 02_Competitivo/v2/estilos_juego.py",
+ "_leeme": "🎭 Los estilos de juego de las cuatro cartas, por clave: [[estilo, nivel], …] en el orden de los lugares (los tres los elige cada uno en la página; cada lugar se abre con eventos: `LUGAR_EVENTOS` de bot/juegos.py). Lo escribe bot/juegos.py; lo lee comun/estilos_juego.py",
  "adriagner": [
   [
    "punchline",
@@ -119,6 +119,10 @@
  "soulb": [
   [
    "cazafla",
+   0
+  ],
+  [
+   "poeta",
    0
   ]
  ],

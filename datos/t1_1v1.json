@@ -2218,6 +2218,9 @@
   [825, "19/12", "DDF", "cuartos", "MCO", "ROBINMC", "MCO", "ROBINMC"],
   [825, "19/12", "DDF", "semifinales", "Walker", "MCNadie", "Walker", "MCNadie"],
   [825, "19/12", "DDF", "semifinales", "Crk", "MCO", "Crk", "MCO"],
-  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"]
+  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"],
+  [834, "23/12", "DDF", "semifinales", "Walker", "Velatz", "Walker", "Velatz"],
+  [834, "23/12", "DDF", "semifinales", "Makmah", "Adriagner", "Makmah", "Adriagner"],
+  [834, "23/12", "DDF", "final", "Makmah", "Walker", "Makmah", "Walker"]
  ]
 }

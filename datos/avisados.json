@@ -83727,5 +83727,213 @@
    ]
   ],
   "v": 2
+ },
+ "834": {
+  "antes": {
+   "Adriagner": [
+    36,
+    38,
+    false
+   ],
+   "BTRX": [
+    37,
+    40,
+    false
+   ],
+   "Dominick": [
+    38,
+    41,
+    false
+   ],
+   "Drexx": [
+    312,
+    57,
+    true
+   ],
+   "Eclipsito": [
+    327,
+    101,
+    true
+   ],
+   "Jobaking": [
+    100,
+    129,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Number VE": [
+    89,
+    113,
+    false
+   ],
+   "Soulb": [
+    21,
+    22,
+    false
+   ],
+   "Velatz": [
+    45,
+    49,
+    false
+   ],
+   "Walker": [
+    32,
+    34,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Walker",
+    "Number VE",
+    "Walker"
+   ],
+   [
+    "Walker",
+    "JVO",
+    "Walker"
+   ],
+   [
+    "Velatz",
+    "Dominick",
+    "Velatz"
+   ],
+   [
+    "Velatz",
+    "BTRX",
+    "Velatz"
+   ],
+   [
+    "Makmah",
+    "Eclipsito",
+    "Makmah"
+   ],
+   [
+    "Makmah",
+    "Drexx",
+    "Makmah"
+   ],
+   [
+    "Adriagner",
+    "Soulb",
+    "Adriagner"
+   ],
+   [
+    "Adriagner",
+    "Jobaking",
+    "Adriagner"
+   ],
+   [
+    "Walker",
+    "Velatz",
+    "Walker"
+   ],
+   [
+    "Makmah",
+    "Adriagner",
+    "Makmah"
+   ],
+   [
+    "Makmah",
+    "Walker",
+    "Makmah"
+   ],
+   [
+    "Adriagner",
+    "Velatz",
+    "Adriagner"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 43,
+   "BTRX": 27,
+   "Dominick": 75,
+   "Drexx": 49,
+   "Eclipsito": 16,
+   "Jobaking": 20,
+   "Makmah": 153,
+   "Number VE": 44,
+   "Soulb": 53,
+   "Velatz": 47,
+   "Walker": 16
+  },
+  "fecha": "23/12",
+  "noche": true,
+  "nombre": "19 CUP X GDF DDF VOL. 1",
+  "num": 834,
+  "participantes": 12,
+  "sello": {
+   "Makmah": "4c0c5bdceb64:91320f70c1cf"
+  },
+  "sv": "DDF",
+  "t": "2026-12-23T23:24:38Z",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    7500
+   ],
+   [
+    "Walker",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Tercero",
+    4000
+   ],
+   [
+    "Velatz",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Number VE",
+    "Cuartos",
+    2000
+   ],
+   [
+    "JVO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "BTRX",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Eclipsito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drexx",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Soulb",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jobaking",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

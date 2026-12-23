@@ -89180,5 +89180,173 @@
    "min": 48,
    "v": 1
   }
+ },
+ "834": {
+  "dia": "2026-12-23",
+  "escala": "8-15",
+  "fecha": "23/12",
+  "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1585427567899443323"
+  ],
+  "n": 834,
+  "nombre": "19 CUP X GDF DDF VOL. 1",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Number VE",
+       "JVO"
+      ],
+      "Walker",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Velatz",
+       "Dominick",
+       "BTRX"
+      ],
+      "Velatz",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Makmah",
+       "Eclipsito",
+       "Drexx"
+      ],
+      "Makmah",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Adriagner",
+       "Soulb",
+       "Jobaking"
+      ],
+      "Adriagner",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Walker",
+       "Velatz"
+      ],
+      "Walker",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Adriagner"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Adriagner",
+       "Velatz"
+      ],
+      "Adriagner",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Walker"
+      ],
+      "Makmah",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DDF",
+  "tabla": [
+   [
+    "Makmah",
+    "Campeón",
+    7500
+   ],
+   [
+    "Walker",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Tercero",
+    4000
+   ],
+   [
+    "Velatz",
+    "Cuarto",
+    3000
+   ],
+   [
+    "BTRX",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Drexx",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Eclipsito",
+    "Cuartos",
+    2000
+   ],
+   [
+    "JVO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jobaking",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Number VE",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Soulb",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 26,
+   "v": 1
+  }
  }
 }
