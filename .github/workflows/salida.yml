@@ -1,0 +1,56 @@
+# 🚀 Un video en todas las redes a la misma hora (m/salida.py del motor; Dlx, 23/12/2026: «quiero que uno salga hoy día en todas las
+# redes sociales al mismo tiempo para ver cuánto rinde»). Es un botón A MANO: `cual` es el nombre del archivo de m/salidas/.
+#   · ver      comprueba las llaves y los archivos. No publica
+#   · ensayo   deja todo listo en las cinco redes y NO publica: prueba el camino entero
+#   · ya       espera la hora escrita en el archivo y publica. Correrlo otra vez sólo publica las que faltaron
+# El registro dice sólo cuentas: este repo es público
+name: salida
+
+on:
+  workflow_dispatch:
+    inputs:
+      cual:
+        description: qué video (el nombre del archivo en m/salidas/)
+        required: true
+      que:
+        description: ver · ensayo (no publica) · ya (público, a su hora)
+        required: true
+        default: ver
+        type: choice
+        options: [ver, ensayo, ya]
+
+# las pruebas en un grupo y la de verdad en otro: un ensayo no puede frenar una salida que está esperando su hora
+concurrency:
+  group: salida-${{ inputs.que == 'ya' && 'ya' || 'prueba' }}
+  cancel-in-progress: false
+
+jobs:
+  salida:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: underraponline-lgtm/motor
+          ssh-key: ${{ secrets.MOTOR_KEY }}
+          path: m
+      - name: salida
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          CUAL: ${{ inputs.cual }}
+          QUE: ${{ inputs.que }}
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -o pipefail
+          export UL_RAIZ="$GITHUB_WORKSPACE"
+          cd m && python salida.py "$CUAL" "--$QUE" 2> "$RUNNER_TEMP/e.txt" | grep --line-buffered -E '^salida:' || { echo "salida: no terminó bien $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"; exit 1; }
