@@ -12,7 +12,7 @@ es solamente en DRA… cuando no hay eventos en DRA»*.
 LA REGLA
   · SÓLO EN DRA, y sólo los días que DRA no tiene un evento (el calendario de la página, `/api/lobby`: lo que viene y lo
     que pasó). Desde la apertura (`APERTURA` de bot/dinamicas.js).
-  · Desde `AVISA` (hora del este): «🎙️ Hoy hay cypher a las `HORA`», en el chat del cypher de boombap, con el ping
+  · Desde `AVISA` (hora del este): «🎙️ Hoy hay cypher a las `HORA`», en el chat de 【🐉】cypher central, con el ping
     de 「🎙️」Cyphers (la mención va AFUERA del recuadro: adentro no suena). Y a la `HORA`: «¡Arrancó!», el mismo ping.
   · Una vez cada cosa por día (`datos/cyphers_convoca.json`, en guardar.sh): el ciclo corre cada media hora y no repite.
 ⚠️ Las competencias chill con El Jurado de ULAYA (Rey de la Pista) necesitan que ULAYA esté en la llamada: esperan.
@@ -34,7 +34,7 @@ except AttributeError:
     pass
 
 API = 'https://discord.com/api/v10'
-SALA = '1575818733174136842'          # el cypher de boombap (`SALA` de bot/salas.js): su chat es donde se convoca
+SALA = '1585183717427642368'          # 【🐉】cypher central (`CENTRAL` de bot/salas.js): su chat es donde se convoca
 ROL = '1582279605757149255'           # 「🎙️」Cyphers, el aviso que cada uno elige (bot/pings.js)
 AVISA, HORA = 18, 21                  # 6 PM y 9 PM, hora del este
 ESTADO = os.path.join(BASE, 'datos', 'cyphers_convoca.json')
@@ -144,6 +144,8 @@ def _self_check():
     ok(que_toca(d(19, '2026-12-20'), {}, False, '2026-12-21') is None, 'antes de la apertura, nada')
     cal = [{'t': '2026-12-23T01:30:00Z', 'sv': 'DRA'}, {'t': '2026-12-22T20:00:00Z', 'sv': 'LKR'}]
     ok(evento_dra(cal, '2026-12-22', tz) and not evento_dra(cal, '2026-12-21', tz), 'el evento de DRA se cuenta en su día del este')
+    with io.open(os.path.join(SCR, 'salas.js'), encoding='utf-8') as f:
+        ok("CENTRAL = '%s'" % SALA in f.read(), 'la sala es la misma que CENTRAL de bot/salas.js')
     m = mensaje('convoca')
     ok(m['components'][0]['content'] == '<@&%s>' % ROL and m['allowed_mentions'] == {'roles': [ROL]}, 'la mención va afuera del recuadro y sólo suena ese rol')
     if mal:
