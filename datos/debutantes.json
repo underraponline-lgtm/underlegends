@@ -1707,7 +1707,7 @@
    "n": 800,
    "sv": "FRZ",
    "vence": "2026-12-23T03:11:25+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Ezze": {
    "avisado": "2026-10-29",
@@ -5099,7 +5099,7 @@
    "n": 800,
    "sv": "FRZ",
    "vence": "2026-12-23T03:11:25+00:00",
-   "vencido": false
+   "vencido": true
   },
   "URKO": {
    "avisado": "2026-11-12",
