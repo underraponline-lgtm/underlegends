@@ -661,7 +661,7 @@
     ],
     [
      "mats",
-     90,
+     89,
      8,
      4,
      1,
@@ -3001,6 +3001,19 @@
       [
        14,
        "Monet"
+      ]
+     ]
+    ],
+    [
+     "Mayeuti",
+     13,
+     1,
+     5,
+     0,
+     [
+      [
+       13,
+       "Tmax Turbo [PN]"
       ]
      ]
     ],
@@ -7446,6 +7459,7 @@
   "Mato 🇵🇪": 908,
   "Mau KC": 1020,
   "MauzzitoEmeces": 998,
+  "Mayeuti": 1016,
   "Mc Glock": 924,
   "Mc arepa": 992,
   "Mc dl": 935,
@@ -8057,6 +8071,7 @@
   "Masino": 1,
   "Mathhias": 0,
   "Mato 🇵🇪": 0,
+  "Mayeuti": 0,
   "Mc Glock": 0,
   "Mc arepa": 0,
   "Mc uchiha": 0,
@@ -8494,6 +8509,7 @@
   "Masino": 5,
   "Mathhias": 5,
   "Mato 🇵🇪": 5,
+  "Mayeuti": 5,
   "Mc Glock": 5,
   "Mc arepa": 5,
   "Mc uchiha": 5,

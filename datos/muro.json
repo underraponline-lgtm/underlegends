@@ -478,7 +478,7 @@
 "temporada"
 ]
 },
-"tenor": {
+"player": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -487,7 +487,7 @@
 "temporada"
 ]
 },
-"player": {
+"tenor": {
 "rg": "C",
 "c": [
 "competitivo",

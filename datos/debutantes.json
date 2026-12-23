@@ -3548,6 +3548,17 @@
    "vence": "2026-11-06T00:12:24+00:00",
    "vencido": false
   },
+  "Mayeuti": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-26T02:28:35+00:00",
+   "did": "",
+   "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪 9:28 PM",
+   "n": 712,
+   "sv": "WOF",
+   "vence": "2026-12-03T02:28:35+00:00",
+   "vencido": true
+  },
   "Mc arepa": {
    "avisado_cumplido": "2026-10-26",
    "con": 527,

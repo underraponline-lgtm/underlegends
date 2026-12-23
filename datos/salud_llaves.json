@@ -2,7 +2,7 @@
  "_leeme": "El número semanal de cómo entran las llaves, para el Dashboard (Llaves y fondos). Lo escribe bot/salud_lector.py --tablero en cada vuelta del ciclo, sólo si cambió. Las categorías son las de la revisión de salud de las llaves del 01/12/2026 (§1): solo · reglas · org (el organizador con los botones) · persona · abierta (una pregunta en ✅ Decidir hoy), por lo más pesado que necesitó cada evento.",
  "ahora": {
   "decidir": {
-   "batalla": 14,
+   "batalla": 9,
    "evento": 36,
    "nombre": 45
   },
@@ -10,7 +10,7 @@
   "esperan": 19,
   "esperan_campeon": 18
  },
- "cuando": "2026-12-23T04:58:27Z",
+ "cuando": "2026-12-23T05:27:34Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -416,16 +416,16 @@
    }
   },
   {
-   "abierta": 9,
+   "abierta": 6,
    "decidir": {
-    "batalla": 8,
-    "evento": 4,
+    "batalla": 3,
+    "evento": 3,
     "nombre": 2
    },
    "desde": "2026-11-23",
    "en_curso": false,
-   "esperan": 3,
-   "esperan_campeon": 3,
+   "esperan": 2,
+   "esperan_campeon": 2,
    "eventos": 33,
    "finales": {
     "cont": 6,
@@ -435,9 +435,9 @@
    "hasta": "2026-11-30",
    "no_cuenta": 2,
    "org": 2,
-   "persona": 7,
+   "persona": 8,
    "recalculados": 3,
-   "reglas": 5,
+   "reglas": 7,
    "sin_campeon": 0,
    "solo": 10,
    "sv": {
@@ -487,11 +487,11 @@
      "solo": 1
     },
     "FFA": {
-     "abierta": 2,
+     "abierta": 1,
      "eventos": 10,
      "nopub": 0,
      "org": 1,
-     "persona": 4,
+     "persona": 5,
      "reglas": 2,
      "solo": 1
     },
@@ -532,12 +532,12 @@
      "solo": 0
     },
     "WOF": {
-     "abierta": 4,
+     "abierta": 2,
      "eventos": 5,
      "nopub": 2,
      "org": 0,
      "persona": 0,
-     "reglas": 1,
+     "reglas": 3,
      "solo": 0
     }
    }
@@ -900,13 +900,13 @@
    "abierta": 1,
    "decidir": {
     "batalla": 0,
-    "evento": 0,
+    "evento": 1,
     "nombre": 2
    },
    "desde": "2026-12-21",
    "en_curso": true,
-   "esperan": 0,
-   "esperan_campeon": 0,
+   "esperan": 1,
+   "esperan_campeon": 1,
    "eventos": 3,
    "finales": {
     "cont": 1,

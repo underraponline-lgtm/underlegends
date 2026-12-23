@@ -69161,10 +69161,10 @@
      [
       [
        "Mayeuti",
-       "player🇻🇪"
+       "Player"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Mayeuti; cobra: player🇻🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -69228,6 +69228,16 @@
    ],
    [
     "CrisZJ",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mayeuti",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Player",
     "Cuartos",
     2000
    ],
@@ -72994,11 +73004,11 @@
      ],
      [
       [
-       "Molusco 🇦🇷",
-       "gus 🇺🇾"
+       "Molusco",
+       "Gus"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Molusco 🇦🇷; cobra: gus 🇺🇾; nadie siguió: ✅ Decidir; Walk-in 1: gus 🇺🇾"
      ]
     ],
     "r": "Cuartos"
@@ -73076,6 +73086,11 @@
     2500
    ],
    [
+    "Molusco",
+    "Cuartos",
+    2500
+   ],
+   [
     "CrisZJ",
     "Octavos",
     1250
@@ -73083,6 +73098,11 @@
    [
     "Efimero",
     "Octavos",
+    1250
+   ],
+   [
+    "Gus",
+    "Cuartos",
     1250
    ],
    [

@@ -6130,10 +6130,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 6750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Evangeline": {
@@ -7408,11 +7405,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 43,
     "pod": 0,
-    "pts": 3788,
+    "pts": 5163,
     "racha": "0/0"
    }
   },
@@ -13007,6 +13004,17 @@
     "racha": "0/0"
    }
   },
+  "Mayeuti": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2200,
+    "racha": "0/0"
+   }
+  },
   "Mc Glock": {
    "ACAD": {
     "duelos": "",
@@ -13676,6 +13684,15 @@
     "tg": {
      "fin": 1
     }
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2750,
+    "racha": "0/0"
    }
   },
   "Monamay": {
@@ -16015,11 +16032,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 1,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 10375,
+    "pts": 12575,
     "racha": "1/1",
     "tg": {
      "fin": 1
@@ -17401,10 +17418,7 @@
     "ovr": 45,
     "pod": 1,
     "pts": 13500,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "SR": {
     "duelos": "",
@@ -19575,10 +19589,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 10125,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "TøKīØ🦠🧠": {

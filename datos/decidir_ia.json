@@ -1,13 +1,7 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-23 12:11 AM ET",
- "listas": {
-  "a71b2e0d20": {
-   "porque": "es del 25/11, no suma puntos y en 28 días nadie dijo que cuente",
-   "r": "Ya no hace falta",
-   "regla": "R32"
-  }
- },
+ "cuando": "2026-12-23 12:36 AM ET",
+ "listas": {},
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
@@ -36,10 +30,6 @@
    "s": "",
    "t": "2026-11-22T23:56:37.172000+00:00",
    "v": 1797732199
-  },
-  "1575275903108251752": {
-   "borrada": true,
-   "v": 1798002658
   },
   "1575604793529999501": {
    "a": "d7f9df6c0dfb479b",

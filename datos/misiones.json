@@ -17312,6 +17312,13 @@
      0,
      0
     ],
+    "Mayeuti": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Millonari-O": [
      1,
      0,
@@ -18911,8 +18918,8 @@
       3
      ],
      "s": [
-      "FFA",
-      "LKR"
+      "WOF",
+      "FFA"
      ]
     },
     "Prosu": {
@@ -19978,10 +19985,10 @@
      0
     ],
     "Gus": [
-     "Ariaxer",
+     "Kuni",
      "escena",
      null,
-     1
+     0
     ],
     "HAT": [
      "Zafeyn",
@@ -20606,6 +20613,12 @@
      null,
      0
     ],
+    "Mayeuti": [
+     "Skala",
+     "escena",
+     null,
+     0
+    ],
     "Mc Glock": [
      "Thaniel",
      "escena",
@@ -20883,7 +20896,7 @@
      0
     ],
     "Player": [
-     "EIDP",
+     "Masino",
      "escena",
      null,
      0
@@ -23509,7 +23522,7 @@
     "Gamma": 300,
     "Gcnehitor": 300,
     "Geoka": 1500,
-    "Gus": 900,
+    "Gus": 300,
     "Hades": 300,
     "Inku": 300,
     "JUANFER 🇦🇷": 300,
@@ -23787,16 +23800,6 @@
      ],
      "s": [
       "FRZ",
-      "FFA"
-     ]
-    },
-    "DarnBless": {
-     "d": [
-      5,
-      6
-     ],
-     "s": [
-      "WOF",
       "FFA"
      ]
     },
@@ -24299,8 +24302,8 @@
       3
      ],
      "s": [
-      "LKR",
-      "WOF"
+      "WOF",
+      "LKR"
      ]
     },
     "Provenza": {
@@ -24518,7 +24521,7 @@
    },
    "presas": {
     "1200": [
-     "Dios",
+     "Molusco",
      "escena",
      null,
      0
@@ -25861,7 +25864,7 @@
      0
     ],
     "Masino": [
-     "DarnBless",
+     "Player",
      "escena",
      null,
      0
@@ -25886,6 +25889,12 @@
       "26/11",
       "cuartos"
      ],
+     0
+    ],
+    "Mayeuti": [
+     "Hades",
+     "escena",
+     null,
      0
     ],
     "Mc Glock": [
@@ -26537,7 +26546,7 @@
      0
     ],
     "Tenor": [
-     "Player",
+     "EIDP",
      "escena",
      null,
      0
@@ -28247,11 +28256,12 @@
     },
     "Gus": {
      "d": [
+      2,
       5
      ],
      "s": [
       "FFA",
-      "CH"
+      "WOF"
      ]
     },
     "JJ": {
@@ -28483,7 +28493,7 @@
      ],
      "s": [
       "LKR",
-      "ACAD"
+      "WOF"
      ]
     },
     "Prosu": {
@@ -31782,11 +31792,12 @@
     },
     "Gus": {
      "d": [
-      0
+      0,
+      2
      ],
      "s": [
       "FFA",
-      "DW"
+      "WOF"
      ]
     },
     "Howlz": {
@@ -32359,7 +32370,7 @@
      0
     ],
     "CJ": [
-     "Thaniel",
+     "Gus",
      "escena",
      null,
      0
@@ -33049,7 +33060,7 @@
      0
     ],
     "Lilñaño": [
-     "Thaniel",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -34374,7 +34385,7 @@
   "Global Hustler": 1600,
   "Gocho": 3700,
   "Guess": 6400,
-  "Gus": 2100,
+  "Gus": 1500,
   "HAT": 300,
   "HAT 🇦🇷": 600,
   "HH": 300,
