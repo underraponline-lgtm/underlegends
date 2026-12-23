@@ -27,8 +27,8 @@
    "temporada": "bfaa76d1e77e:91320f70c1cf"
   },
   "ALEFH": {
-   "competitivo": "0a2c8cae54db:f63914e91299",
-   "pais": "e4ff474291d4:ce10517e9f04",
+   "competitivo": "4275c5f1f1c5:f63914e91299",
+   "pais": "acadb254f947:ce10517e9f04",
    "servidor": "375e37d2d7ac:c08044536140:e4fbfa",
    "temporada": "3c60bd9cb50e:91320f70c1cf"
   },
@@ -142,7 +142,7 @@
   },
   "Andres": {
    "competitivo": "159f9db86cc9:f63914e91299",
-   "pais": "77eeeedd8bd6:ce10517e9f04",
+   "pais": "307c4596188f:ce10517e9f04",
    "servidor": "4d71cb441af7:c08044536140:acc4a5",
    "temporada": "ed03eb907527:91320f70c1cf"
   },
@@ -1655,7 +1655,7 @@
   },
   "Over": {
    "competitivo": "c75d92da61e8:f63914e91299",
-   "pais": "62bacbb494d5:ce10517e9f04",
+   "pais": "e007d31cc020:ce10517e9f04",
    "servidor": "5ebe8d9b4619:c08044536140:9b3a50",
    "temporada": "929b44dcbfe7:91320f70c1cf"
   },
@@ -2584,5 +2584,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-23T02:08:26+00:00"
+ "cuando": "2026-12-23T02:25:42+00:00"
 }
