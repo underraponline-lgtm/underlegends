@@ -54,13 +54,13 @@
    "titulo": "[FLB] Follombia"
   },
   "Full Raper": {
-   "firma": "9781e418285142ae",
+   "firma": "13d65e812bc88363",
    "hilo": "1585402971930493031",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/fullraper-c84ad1608d.png",
    "img_h": "c84ad1608d",
    "mas": [],
    "msg": "1585402971930493031",
-   "t": "2026-12-23T21:05:24Z",
+   "t": "2026-12-23T23:01:48Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "19909312a2243759",
+ "info_h": "d7bd3c830eb472d2",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -446,13 +446,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "74e6f9df1fd2bf13",
+   "firma": "46533d1979636f24",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-2693a21b1b.png",
-   "img_h": "2693a21b1b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-d553922961.png",
+   "img_h": "d553922961",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-12-14T16:56:07Z",
+   "t": "2026-12-23T23:01:46Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -692,13 +692,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "2275a35e55b25f64",
+   "firma": "22ef83b732556c05",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-23T21:05:26Z",
+   "t": "2026-12-23T23:01:51Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -759,5 +759,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-23T22:05:59Z"
+ "t": "2026-12-23T23:01:52Z"
 }
