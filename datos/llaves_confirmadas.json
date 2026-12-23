@@ -224,8 +224,26 @@
    "barrido": true,
    "cambio": "22/12 9:02 PM ET",
    "canal": "1584824180367687791",
+   "conf": {
+    "por": "org",
+    "prueba": true,
+    "quien": "1574183742329852005",
+    "t": 1798058149281
+   },
    "dia_pregunta": "2026-12-22",
    "donde": "buzon",
+   "falta": {
+    "nombres": [
+     "Xclusivo",
+     "Julda",
+     "Drexx",
+     "Vilca",
+     "Calíz"
+    ],
+    "prueba": true,
+    "quien": "1574183742329852005",
+    "t": 1798058144068
+   },
    "huella": "4e92d3ead73e",
    "msg": "1584824188299116555",
    "n": 830,

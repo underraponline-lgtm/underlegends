@@ -109,18 +109,6 @@
 "tit": "efe - nuketown 24/7",
 "de": "efe",
 "img": "https://i.ytimg.com/vi/iWJg14GNxKY/hqdefault.jpg"
-},
-{
-"id": "1574523703692230799-0",
-"t": "2026-11-23T20:35:04Z",
-"sv": "SR",
-"quien": "Jothaze",
-"url": "https://youtu.be/YZzjLcQI3J8?si=Qo42FKmVOMmiiO8N",
-"plat": "yt",
-"vid": "YZzjLcQI3J8",
-"tit": "DHMIS rmx - L.U Ft Sozo",
-"de": "lenguajeuniversal",
-"img": "https://i.ytimg.com/vi/YZzjLcQI3J8/hqdefault.jpg"
 }
 ],
 "liga": [
@@ -2038,11 +2026,6 @@
 "mano": [],
 "quitar": [],
 "oembed": {
-"https://youtu.be/YZzjLcQI3J8?si=Qo42FKmVOMmiiO8N": {
-"tit": "DHMIS rmx - L.U Ft Sozo",
-"de": "lenguajeuniversal",
-"img": "https://i.ytimg.com/vi/YZzjLcQI3J8/hqdefault.jpg"
-},
 "https://youtu.be/iWJg14GNxKY?is=-EharCmBezxx2v4U": {
 "tit": "efe - nuketown 24/7",
 "de": "efe",
