@@ -301,7 +301,7 @@
   },
   "CJ": {},
   "CULT": {
-   "competitivo": "cc8584ab11a6:f63914e91299",
+   "competitivo": "ce6930171bbe:f63914e91299",
    "pais": "b6b14f22adf9:ce10517e9f04",
    "servidor": "9862fc865dd8:c08044536140:e4fbfa"
   },
@@ -333,10 +333,10 @@
    "servidor": "56f7d8a80ee4:c08044536140:055f77"
   },
   "Cast": {
-   "competitivo": "98f6cac40245:f63914e91299",
+   "competitivo": "6dd38bca2a6e:f63914e91299",
    "pais": "ba1020369c84:ce10517e9f04",
    "servidor": "953bdd17e35a:c08044536140:9b3a50",
-   "temporada": "b28d9b7a97a0:91320f70c1cf"
+   "temporada": "342885f0c2a8:91320f70c1cf"
   },
   "Catarsis": {
    "competitivo": "68cbb746ba1a:f63914e91299",
@@ -514,10 +514,10 @@
    "servidor": "a9e63879d519:c08044536140:055f77"
   },
   "DiegoM": {
-   "competitivo": "195eecbf07dc:f63914e91299",
+   "competitivo": "2ad799244252:f63914e91299",
    "pais": "34aecf7e93c3:ce10517e9f04",
    "servidor": "00fbfb1573da:c08044536140:74d240",
-   "temporada": "f7f4d66803bd:91320f70c1cf"
+   "temporada": "3b1a23fe4704:91320f70c1cf"
   },
   "Dios": {
    "competitivo": "5f508c0e6d10:f63914e91299",
@@ -832,7 +832,7 @@
    "servidor": "4468c5be86a7:c08044536140:ca38c9"
   },
   "ICON": {
-   "competitivo": "384925388372:f63914e91299",
+   "competitivo": "6a9b0f1867af:f63914e91299",
    "pais": "b8473ad00022:ce10517e9f04",
    "servidor": "ba4f4597eb1e:c08044536140:10a60f"
   },
@@ -1553,10 +1553,10 @@
    "servidor": "d3eee5e6daa9:c08044536140:9e75da"
   },
   "Nestor": {
-   "competitivo": "c496fa580686:f63914e91299",
+   "competitivo": "5a64a9c8188b:f63914e91299",
    "pais": "5fc29d298f77:ce10517e9f04",
    "servidor": "905e9a035f78:c08044536140:e4fbfa",
-   "temporada": "3276215971a5:91320f70c1cf"
+   "temporada": "b1d40c481da5:91320f70c1cf"
   },
   "Nevon": {
    "servidor": "12592edff6fa:c08044536140:aa8232"
@@ -1633,7 +1633,7 @@
    "competitivo": "1a5a6c3c03eb:f63914e91299",
    "pais": "62fa1339f281:ce10517e9f04",
    "servidor": "8a00f60eb35e:c08044536140:40a77e",
-   "temporada": "971502302b7d:91320f70c1cf"
+   "temporada": "0208f2396a7a:91320f70c1cf"
   },
   "Okayra": {
    "servidor": "f3abf60d24ba:c08044536140:e141ae"
@@ -1891,16 +1891,16 @@
   "SGB": {},
   "SHULIOT": {},
   "SK8": {
-   "competitivo": "3efd1de4e821:f63914e91299",
+   "competitivo": "4bd20dfcc4f6:f63914e91299",
    "pais": "607f5c363de7:ce10517e9f04",
    "servidor": "9fb192378368:c08044536140:afbca9"
   },
   "SMAFF": {},
   "SNE": {
-   "competitivo": "53fa8a55e442:f63914e91299",
+   "competitivo": "11715804978e:f63914e91299",
    "pais": "e8fa6f07fd6f:ce10517e9f04",
    "servidor": "8ac41469c9bd:c08044536140:3eef23",
-   "temporada": "806666e10520:91320f70c1cf"
+   "temporada": "f09848e982b7:91320f70c1cf"
   },
   "SOL": {
    "competitivo": "894bc2400460:f63914e91299",
@@ -2011,10 +2011,10 @@
   },
   "Slasher": {},
   "Smallizal": {
-   "competitivo": "975c1ed0a161:f63914e91299",
+   "competitivo": "d6772506e618:f63914e91299",
    "pais": "6d5241225d33:ce10517e9f04",
    "servidor": "6aa53a676dba:c08044536140:fbc56e",
-   "temporada": "0cfe63c93525:91320f70c1cf"
+   "temporada": "24a1ee899a92:91320f70c1cf"
   },
   "Snow": {
    "competitivo": "4b2334ce0881:f63914e91299",
@@ -2197,9 +2197,9 @@
   },
   "Vandu": {
    "competitivo": "2fb3e570085b:f63914e91299",
-   "pais": "ae9336645d08:ce10517e9f04",
+   "pais": "d03d31492c5d:ce10517e9f04",
    "servidor": "3eb11d4766d7:c08044536140:132451",
-   "temporada": "d42138dbb86a:91320f70c1cf"
+   "temporada": "7d30875ec39e:91320f70c1cf"
   },
   "Vanet": {
    "servidor": "6c8ac408bbf5:c08044536140:055f77"
@@ -2251,10 +2251,10 @@
   },
   "Warriorvid": {},
   "XMILE": {
-   "competitivo": "e500ef13614c:f63914e91299",
+   "competitivo": "9196a3c90e95:f63914e91299",
    "pais": "880db3120c3e:ce10517e9f04",
    "servidor": "16932c429eb0:c08044536140:aa8232",
-   "temporada": "4db8bc73fc39:91320f70c1cf"
+   "temporada": "18255e154dae:91320f70c1cf"
   },
   "Xclusivo": {},
   "Xervoe": {
@@ -2587,5 +2587,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-23T03:35:14+00:00"
+ "cuando": "2026-12-23T04:42:28+00:00"
 }
