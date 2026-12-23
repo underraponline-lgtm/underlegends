@@ -80,7 +80,9 @@ def foto_de_apodos(cache, importan, socios):
     for d in importan:
         if d not in noms and d not in en:
             continue
-        x = {s: n for s, n in (en.get(d) or {}).items() if s in socios and n}
+        # `en` trae LISTAS (el apodo ahí primero, después su nombre visible y su usuario): se guarda el apodo. La prueba
+        # de abajo usaba un texto y por eso no lo vio: el paso se caía cada hora sin guardar nada (22/12/2026)
+        x = {s: n if isinstance(n, str) else n[0] for s, n in (en.get(d) or {}).items() if s in socios and n}
         propios = sorted(set(noms.get(d) or ()) - set(x.values()))
         out[d] = dict(x, **{'': propios[:4], '+': sorted(s for s in sv.get(d) or () if s in socios)})
     return out
@@ -302,7 +304,7 @@ def _self_check():
     a, b = prefijo('tok', 't1'), prefijo('tok', 't2')
     ok(re.fullmatch(r'pruebas/t1-[0-9a-f]{32}/', a) and a != b and prefijo('otro', 't1') != a and prefijo('', 't1') == '',
        'la clave no se adivina, cambia con la temporada y sin token no hay')
-    ca = {'en': {'1': {'FFA': 'Delux', 'XX': 'privado'}, '9': {'FFA': 'nadie'}}, 'nombres': {'1': ['dante', 'Delux'], '9': ['x']},
+    ca = {'en': {'1': {'FFA': ['Delux', 'dante'], 'XX': ['privado']}, '9': {'FFA': ['nadie']}}, 'nombres': {'1': ['dante', 'Delux'], '9': ['x']},
           'servidores': {'1': ['FFA', 'XX'], '9': ['FFA']}}
     f1 = foto_de_apodos(ca, {'1', '2'}, {'FFA', 'DRA'})
     ok(f1 == {'1': {'FFA': 'Delux', '': ['dante'], '+': ['FFA']}}, 'sólo las cuentas que importan y sólo los servidores socios')

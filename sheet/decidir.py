@@ -5201,8 +5201,8 @@ def disfraz_desmentido(quien, akas, deshechos=()):
     dsh = {tuple(x) for x in deshechos or ()}
     out = []
     for kq, v in sorted((quien or {}).items()):
-        v = v or {}
-        if str(v.get('por') or '') != 'el ciclo (disfraz)':
+        # `_leeme` es la nota del archivo, un texto: sin esto se caía entero y no se sacaba nada (22/12/2026)
+        if not isinstance(v, dict) or str(v.get('por') or '') != 'el ciclo (disfraz)':
             continue
         a, b = str(v.get('antes') or ''), str(v.get('es') or '')
         if (norm(_sin_bandera(a)), norm(_sin_bandera(b))) in dsh or AK.son_distintos(a, b, akas or {}):
@@ -9884,7 +9884,7 @@ def _self_check():
                'dos preguntas de «Leopold sedar 🇸🇳» (#563 y #593): el #565, que no tiene pregunta, va con una sola')
             _SOLAS[:] = []
             # 🎭 el «no» de Dlx después: lo que el disfraz escribió se saca (`disfraz_desmentido()`)
-            _qd = {'a · FFA · 01/11 · Leopold sedar 🇸🇳': {'es': 'Verc', 'antes': 'Leopold sedar', 'por': 'el ciclo (disfraz)'},
+            _qd = {'_leeme': 'la nota del archivo, que es un texto', 'a · FFA · 01/11 · Leopold sedar 🇸🇳': {'es': 'Verc', 'antes': 'Leopold sedar', 'por': 'el ciclo (disfraz)'},
                    'b · FFA · 02/11 · Leopold sedar 🇸🇳': {'es': 'Verc', 'antes': 'Leopold sedar', 'por': 'Dlx (✅ Decidir)'},
                    'c · FFA · 03/11 · Showsero': {'es': 'Vilca', 'antes': 'Showsero', 'por': 'el ciclo (disfraz)'}}
             ok(disfraz_desmentido(_qd, {'no_confundir': [['Leopold sedar', 'Verc', 'Dlx']]}) == ['a · FFA · 01/11 · Leopold sedar 🇸🇳']
