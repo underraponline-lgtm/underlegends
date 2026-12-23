@@ -180,9 +180,9 @@
     "sv": "FFA",
     "cc": "cl",
     "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "ev": 1,
+    "fase": "Octavos",
+    "valor": 6000
    },
    {
     "n": "Fin",

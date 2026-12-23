@@ -1060,6 +1060,18 @@
    "vence": "2026-11-21T03:28:31+00:00",
    "vencido": true
   },
+  "ColesCo": {
+   "chat": "2026-12-23",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-23T20:32:07+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 833,
+   "sv": "WOF",
+   "vence": "2026-12-30T20:32:07+00:00",
+   "vencido": false
+  },
   "Colo": {
    "avisado": "2026-10-25",
    "chat": "2026-10-25",
@@ -1571,6 +1583,18 @@
    "vence": "2026-11-19T19:09:35+00:00",
    "vencido": true
   },
+  "El de los ojitos canábicos": {
+   "chat": "2026-12-23",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-23T20:32:07+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 833,
+   "sv": "WOF",
+   "vence": "2026-12-30T20:32:07+00:00",
+   "vencido": false
+  },
   "El felpudo": {
    "avisado": "2026-11-17",
    "chat": "2026-11-18",
@@ -1831,6 +1855,18 @@
    "sv": "WOF",
    "vence": "2026-11-21T22:30:33+00:00",
    "vencido": true
+  },
+  "Filosofico": {
+   "chat": "2026-12-23",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-23T20:32:07+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 833,
+   "sv": "WOF",
+   "vence": "2026-12-30T20:32:07+00:00",
+   "vencido": false
   },
   "Fix 17": {
    "avisado": "2026-10-26",
@@ -2140,6 +2176,18 @@
    "n": 590,
    "sv": "URBF",
    "vence": "2026-11-15T19:50:21+00:00",
+   "vencido": false
+  },
+  "Hamdullibah": {
+   "chat": "2026-12-23",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-23T20:32:07+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 833,
+   "sv": "WOF",
+   "vence": "2026-12-30T20:32:07+00:00",
    "vencido": false
   },
   "Hammer": {
@@ -5123,6 +5171,18 @@
    "n": 620,
    "sv": "LKR",
    "vence": "2026-11-13T03:25:32+00:00",
+   "vencido": false
+  },
+  "Ulda": {
+   "chat": "2026-12-23",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-23T20:32:07+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 833,
+   "sv": "WOF",
+   "vence": "2026-12-30T20:32:07+00:00",
    "vencido": false
   },
   "Un Pibe": {

@@ -435,12 +435,8 @@
 "rg": "C",
 "c": []
 },
-"zafeyn": {
-"rg": "A",
-"c": []
-},
-"dynoco": {
-"rg": "B",
+"marcos": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -448,8 +444,12 @@
 "temporada"
 ]
 },
-"marcos": {
-"rg": "D",
+"zafeyn": {
+"rg": "A",
+"c": []
+},
+"dynoco": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -7712,109 +7712,6 @@
 }
 },
 "noches": {
-"2026-12-08": {
-"tipo": "resnoche",
-"t": "2026-12-09T08:00:00Z",
-"dia": "2026-12-08",
-"eventos": 3,
-"part": 28,
-"campeones": [
-{
-"ev": "FVS MATHIAS CUP SOCOPO",
-"sv": "FVS",
-"ll": 771,
-"quien": [
-[
-"bloody prosu y saz",
-""
-]
-]
-},
-{
-"ev": "RANKED 6",
-"sv": "FDS",
-"ll": 770,
-"quien": [
-[
-"Alessan",
-""
-]
-]
-},
-{
-"ev": "(sin titulo)",
-"sv": "SGR",
-"ll": 773,
-"quien": [
-[
-"Bau",
-"bau"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Alessan",
-"k": "",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Bau",
-"k": "bau",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Assuan",
-"k": "assuan",
-"pts": 5000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "•••CUARTOS•••",
-"k": "",
-"de": 724,
-"a": 524
-},
-{
-"n": "Noah",
-"k": "",
-"de": 695,
-"a": 547
-},
-{
-"n": "Blaxx",
-"k": "",
-"de": 272,
-"a": 217
-}
-],
-"sorpresas": [
-{
-"n": "bloody prosu y saz",
-"k": "",
-"que": "debut",
-"ev": "FVS MATHIAS CUP SOCOPO"
-},
-{
-"n": "Alessan",
-"k": "",
-"que": "debut",
-"ev": "RANKED 6"
-},
-{
-"n": "Bau",
-"k": "bau",
-"que": "primer",
-"ev": "(sin titulo)",
-"desde": 162
-}
-]
-},
 "2026-12-09": {
 "tipo": "resnoche",
 "t": "2026-12-10T08:00:00Z",
@@ -8890,6 +8787,74 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-23": {
+"tipo": "resnoche",
+"t": "2026-12-24T08:00:00Z",
+"dia": "2026-12-23",
+"eventos": 1,
+"part": 10,
+"campeones": [
+{
+"ev": "(sin titulo)",
+"sv": "WOF",
+"ll": 833,
+"quien": [
+[
+"El de los ojitos canábicos🇦🇲",
+""
+]
+]
+}
+],
+"suman": [
+{
+"n": "El de los ojitos canábicos🇦🇲",
+"k": "",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Marcos",
+"k": "marcos",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "K-Oz",
+"k": "",
+"pts": 3500,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "K-Oz",
+"k": "",
+"de": 487,
+"a": 443
+},
+{
+"n": "hvnzo",
+"k": "",
+"de": 217,
+"a": 192
+},
+{
+"n": "Btrece",
+"k": "",
+"de": 208,
+"a": 189
+}
+],
+"sorpresas": [
+{
+"n": "El de los ojitos canábicos🇦🇲",
+"k": "",
+"que": "debut",
+"ev": "(sin titulo)"
+}
+]
 }
 },
 "extra": {
@@ -9035,7 +9000,7 @@
 "leonart": 0,
 "lvel": 0,
 "dynoco": 1,
-"marcos": 1,
+"marcos": 2,
 "jupiter": 0,
 "eidp": 0,
 "gocho": 1,
@@ -9165,7 +9130,7 @@
 "krtman": 0,
 "rbk": 0,
 "ragna": 2,
-"tmaxturbopn": 0,
+"tmaxturbopn": 1,
 "simonhenriksson": 1,
 "bootraxx": 1,
 "araya": 0,

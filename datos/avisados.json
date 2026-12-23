@@ -83610,5 +83610,122 @@
    ]
   ],
   "v": 2
+ },
+ "833": {
+  "antes": {
+   "Btrece": [
+    208,
+    399,
+    false
+   ],
+   "K-Oz": [
+    487,
+    386,
+    true
+   ],
+   "Marcos": [
+    49,
+    55,
+    false
+   ],
+   "Tmax Turbo [PN]": [
+    111,
+    149,
+    false
+   ],
+   "hvnzo": [
+    217,
+    443,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Marcos",
+    "Tmax Turbo [PN]",
+    "Marcos"
+   ],
+   [
+    "El de los ojitos canábicos🇦🇲",
+    "K-Oz",
+    "El de los ojitos canábicos🇦🇲"
+   ],
+   [
+    "El de los ojitos canábicos🇦🇲",
+    "Marcos",
+    "El de los ojitos canábicos🇦🇲"
+   ]
+  ],
+  "ev_antes": {
+   "Btrece": 6,
+   "K-Oz": 4,
+   "Marcos": 35,
+   "Tmax Turbo [PN]": 24,
+   "hvnzo": 2
+  },
+  "fecha": "23/12",
+  "noche": true,
+  "nombre": "(sin titulo)",
+  "num": 833,
+  "participantes": 10,
+  "sello": {
+   "El de los ojitos canábicos🇦🇲": ""
+  },
+  "sv": "WOF",
+  "t": "2026-12-23T21:30:09Z",
+  "tabla": [
+   [
+    "El de los ojitos canábicos🇦🇲",
+    "Campeón",
+    7500
+   ],
+   [
+    "Marcos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Semifinal",
+    3500
+   ],
+   [
+    "K-Oz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Hamdullibah🇪🇸",
+    "Octavos",
+    1333
+   ],
+   [
+    "Btrece",
+    "Octavos",
+    1333
+   ],
+   [
+    "Filosofico",
+    "Octavos",
+    1333
+   ],
+   [
+    "hvnzo",
+    "Octavos",
+    1333
+   ],
+   [
+    "Ulda 🇨🇴",
+    "Octavos",
+    1333
+   ],
+   [
+    "ColesCo 🇪🇸",
+    "Octavos",
+    1333
+   ]
+  ],
+  "v": 2
  }
 }

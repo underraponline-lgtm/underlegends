@@ -89034,5 +89034,151 @@
    "min": 290,
    "v": 1
   }
+ },
+ "833": {
+  "dia": "2026-12-23",
+  "escala": "8-15",
+  "fecha": "23/12",
+  "funa": [
+   [
+    "Marcos",
+    false
+   ],
+   [
+    "Tmax Turbo [PN]",
+    false
+   ],
+   [
+    "El de los ojitos canábicos🇦🇲",
+    false
+   ],
+   [
+    "K-Oz",
+    false
+   ],
+   [
+    "Hamdullibah🇪🇸",
+    true
+   ],
+   [
+    "Btrece",
+    true
+   ],
+   [
+    "Filosofico",
+    true
+   ],
+   [
+    "hvnzo",
+    true
+   ],
+   [
+    "Ulda 🇨🇴",
+    true
+   ],
+   [
+    "ColesCo 🇪🇸",
+    true
+   ]
+  ],
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1585394600535785633"
+  ],
+  "n": 833,
+  "nombre": "(sin titulo)",
+  "participantes": 10,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Marcos",
+       "Tmax Turbo [PN]"
+      ],
+      "Marcos",
+      ""
+     ],
+     [
+      [
+       "El de los ojitos canábicos🇦🇲",
+       "K-Oz"
+      ],
+      "El de los ojitos canábicos🇦🇲",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "El de los ojitos canábicos🇦🇲",
+       "Marcos"
+      ],
+      "El de los ojitos canábicos🇦🇲",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "El de los ojitos canábicos🇦🇲",
+    "Campeón",
+    7500
+   ],
+   [
+    "Marcos",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "K-Oz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Btrece",
+    "Octavos",
+    1333
+   ],
+   [
+    "ColesCo 🇪🇸",
+    "Octavos",
+    1333
+   ],
+   [
+    "Filosofico",
+    "Octavos",
+    1333
+   ],
+   [
+    "Hamdullibah🇪🇸",
+    "Octavos",
+    1333
+   ],
+   [
+    "Ulda 🇨🇴",
+    "Octavos",
+    1333
+   ],
+   [
+    "hvnzo",
+    "Octavos",
+    1333
+   ]
+  ],
+  "ver": {
+   "min": 48,
+   "v": 1
+  }
  }
 }

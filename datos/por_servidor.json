@@ -2555,6 +2555,18 @@
     "tg": {
      "fund": true
     }
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Bull12r": {
@@ -3576,6 +3588,20 @@
     "racha": "0/0",
     "tg": {
      "fund": true
+    }
+   }
+  },
+  "ColesCo 🇪🇸": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -5652,6 +5678,21 @@
     }
    }
   },
+  "El de los ojitos canábicos🇦🇲": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 8438,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
   "El felpudo 974 🇨🇫": {
    "DDS": {
     "duelos": "0/1",
@@ -6461,6 +6502,20 @@
     "pod": 0,
     "pts": 1250,
     "racha": "0/0"
+   }
+  },
+  "Filosofico": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Filozico": {
@@ -7610,6 +7665,20 @@
     "pod": 0,
     "pts": 688,
     "racha": "0/0"
+   }
+  },
+  "Hamdullibah🇪🇸": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Hammer 🇺🇾": {
@@ -9029,12 +9098,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 7812,
-    "racha": "0/0"
+    "pts": 11750,
+    "racha": "1/1"
    }
   },
   "K1NGT0": {
@@ -12602,15 +12671,15 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 10,
+    "ev": 11,
     "oro": 0,
-    "ovr": 48,
-    "pod": 2,
-    "pts": 27375,
-    "racha": "2/2",
+    "ovr": 49,
+    "pod": 3,
+    "pts": 33000,
+    "racha": "3/3",
     "tg": {
      "dv": true,
-     "fin": 2
+     "fin": 3
     }
    }
   },
@@ -19351,12 +19420,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 15,
+    "ev": 16,
     "oro": 0,
     "ovr": 49,
     "pod": 1,
-    "pts": 32862,
-    "racha": "0/2",
+    "pts": 36800,
+    "racha": "1/2",
     "tg": {
      "bcasa": true,
      "fin": 1
@@ -19734,6 +19803,20 @@
     "racha": "0/1",
     "tg": {
      "fin": 1
+    }
+   }
+  },
+  "Ulda 🇨🇴": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
     }
    }
   },
@@ -22122,11 +22205,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3000,
+    "pts": 4500,
     "racha": "0/0"
    }
   },
