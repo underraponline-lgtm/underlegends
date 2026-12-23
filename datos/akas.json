@@ -410,7 +410,6 @@
   "zafe": "Zafeyn",
   "aronelarte": "Mito",
   "yunque": "Yunque la Ataraxia",
-  "alefh": "tadeo",
   "0223": "Geoka",
   "larrix": "Filozico",
   "darblees": "DarnBless",
@@ -562,7 +561,8 @@
   "yuoexel": "MoskyTrap",
   "thiaguzz60827": "MeteoroTG",
   "fabrircion12": "Brix",
-  "narizdeldiablo": "N del D"
+  "narizdeldiablo": "N del D",
+  "tadeo": "ALEFH"
  },
  "pares": [
   [
@@ -2206,10 +2206,6 @@
    "Yunque la Ataraxia"
   ],
   [
-   "Alefh",
-   "tadeo"
-  ],
-  [
    "0223",
    "Geoka"
   ],
@@ -2840,6 +2836,10 @@
   [
    "Nariz del Diablo",
    "N del D"
+  ],
+  [
+   "tadeo",
+   "ALEFH"
   ]
  ],
  "no_confundir": [
