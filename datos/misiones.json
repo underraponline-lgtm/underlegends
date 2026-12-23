@@ -21927,6 +21927,14 @@
      0,
      0
     ],
+    "ALEFH": [
+     1,
+     2,
+     0,
+     0,
+     0,
+     0
+    ],
     "Abyssus": [
      5,
      5,
@@ -23447,14 +23455,6 @@
      0,
      0
     ],
-    "tadeo": [
-     1,
-     2,
-     0,
-     0,
-     0,
-     0
-    ],
     "yinn": [
      1,
      1,
@@ -23474,6 +23474,7 @@
    },
    "pts": {
     "3279 🇧🇭": 300,
+    "ALEFH": 300,
     "Abyssus": 1500,
     "Adriagner": 900,
     "Adrianex": 300,
@@ -23585,7 +23586,6 @@
     "lil monja": 300,
     "manu🇦🇷": 300,
     "melomaniaco": 300,
-    "tadeo": 300,
     "yinn": 300
    }
   },
@@ -23640,6 +23640,12 @@
      "s": [
       "FVS",
       "URBF"
+     ]
+    },
+    "ALEFH": {
+     "d": [],
+     "s": [
+      "FFA"
      ]
     },
     "Abyssus": {
@@ -24508,12 +24514,6 @@
       "CH",
       "FFA"
      ]
-    },
-    "tadeo": {
-     "d": [],
-     "s": [
-      "FFA"
-     ]
     }
    },
    "presas": {
@@ -24539,6 +24539,17 @@
      "Thaniel",
      "escena",
      null,
+     0
+    ],
+    "ALEFH": [
+     "Andres",
+     "revancha",
+     [
+      764,
+      "FFA",
+      "06/12",
+      "octavos"
+     ],
      0
     ],
     "ALUVION🇨🇱": [
@@ -25009,7 +25020,7 @@
      0
     ],
     "DarnBless": [
-     "tadeo",
+     "ALEFH",
      "revancha",
      [
       761,
@@ -25205,7 +25216,7 @@
      0
     ],
     "Elias": [
-     "tadeo",
+     "ALEFH",
      "escena",
      null,
      0
@@ -26946,17 +26957,6 @@
      ],
      0
     ],
-    "tadeo": [
-     "Andres",
-     "revancha",
-     [
-      764,
-      "FFA",
-      "06/12",
-      "octavos"
-     ],
-     0
-    ],
     "tato": [
      "Kaizz",
      "escena",
@@ -28662,6 +28662,17 @@
      "Thaniel",
      "escena",
      null,
+     0
+    ],
+    "ALEFH": [
+     "Andres",
+     "revancha",
+     [
+      764,
+      "FFA",
+      "06/12",
+      "octavos"
+     ],
      0
     ],
     "ALEXXX 🇦🇷": [
@@ -30617,17 +30628,6 @@
      null,
      0
     ],
-    "tadeo": [
-     "Andres",
-     "revancha",
-     [
-      764,
-      "FFA",
-      "06/12",
-      "octavos"
-     ],
-     0
-    ],
     "yinn": [
      "Calíz",
      "escena",
@@ -30642,6 +30642,13 @@
     ]
    },
    "prog": {
+    "ALEFH": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
     "Adriagner": [
      0,
      0,
@@ -31558,13 +31565,6 @@
      8,
      0,
      0
-    ],
-    "tadeo": [
-     0,
-     0,
-     16,
-     0,
-     0
     ]
    },
    "pts": {
@@ -32191,6 +32191,17 @@
     }
    },
    "presas": {
+    "ALEFH": [
+     "Over",
+     "revancha",
+     [
+      803,
+      "FFA",
+      "16/12",
+      "octavos"
+     ],
+     0
+    ],
     "ALEXXX 🇦🇷": [
      "Player",
      "revancha",
@@ -33939,21 +33950,17 @@
      "escena",
      null,
      0
-    ],
-    "tadeo": [
-     "Over",
-     "revancha",
-     [
-      803,
-      "FFA",
-      "16/12",
-      "octavos"
-     ],
-     0
     ]
    },
    "prog": {
     "19 FLEIVA WACK": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "ALEFH": [
      0,
      1,
      0,
@@ -34211,13 +34218,6 @@
      0,
      0,
      0
-    ],
-    "tadeo": [
-     0,
-     1,
-     0,
-     0,
-     0
     ]
    },
    "pts": {}
@@ -34233,6 +34233,7 @@
   "99 🇨🇱": 1000,
   "AGUSTÍN51K": 1900,
   "AKARK": 600,
+  "ALEFH": 300,
   "ALESS": 300,
   "ALTER 🇨🇱": 300,
   "ANTONIO🇵🇾": 300,
@@ -34710,7 +34711,6 @@
   "rodrilp": 1500,
   "romeo": 1500,
   "setesfifi": 300,
-  "tadeo": 300,
   "tato": 300,
   "tierra sin atmosfera": 300,
   "viper": 600,

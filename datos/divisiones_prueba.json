@@ -2431,7 +2431,7 @@
      ]
     ],
     [
-     "tadeo",
+     "ALEFH",
      19,
      4,
      5,
@@ -2759,7 +2759,7 @@
       ],
       [
        17,
-       "tadeo"
+       "ALEFH"
       ],
       [
        -9,
@@ -6869,6 +6869,9 @@
   "19 FLEIVA WACK": [
    832
   ],
+  "ALEFH": [
+   830
+  ],
   "Akus": [
    830
   ],
@@ -6975,9 +6978,6 @@
   ],
   "romeo": [
    830
-  ],
-  "tadeo": [
-   830
   ]
  },
  "fin": "2026-12-28T16:00:00Z",
@@ -6998,6 +6998,7 @@
   "AGUSTÍN51K": 993,
   "AKAPELLA 🇻🇪": 978,
   "AL3": 1020,
+  "ALEFH": 973,
   "ALEXXX 🇦🇷": 974,
   "ALFINPAPA": 994,
   "ALTER 🇨🇱": 976,
@@ -7799,7 +7800,6 @@
   "rudra": 954,
   "setesfifi": 940,
   "stormed": 976,
-  "tadeo": 973,
   "tato": 980,
   "tierra sin atmosfera": 976,
   "tito calderon": 988,
@@ -7823,6 +7823,7 @@
   "23": 0,
   "3279 🇧🇭": 0,
   "AGUSTÍN51K": 0,
+  "ALEFH": 0,
   "ALEXXX 🇦🇷": 0,
   "ALTER 🇨🇱": 0,
   "ALUVION🇨🇱": 0,
@@ -8246,7 +8247,6 @@
   "pipisitoflow🇻🇪": 0,
   "replisan": 0,
   "romeo": 0,
-  "tadeo": 0,
   "tato": 0,
   "tierra sin atmosfera": 0,
   "yinn": 0,
@@ -8260,6 +8260,7 @@
   "23": 5,
   "3279 🇧🇭": 5,
   "AGUSTÍN51K": 5,
+  "ALEFH": 5,
   "ALEXXX 🇦🇷": 5,
   "ALTER 🇨🇱": 5,
   "ALUVION🇨🇱": 5,
@@ -8683,7 +8684,6 @@
   "pipisitoflow🇻🇪": 5,
   "replisan": 5,
   "romeo": 5,
-  "tadeo": 5,
   "tato": 5,
   "tierra sin atmosfera": 5,
   "yinn": 5,
@@ -9895,6 +9895,15 @@
    0,
    0
   ],
+  "ALEFH": [
+   1250,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "Akus": [
    1250,
    0,
@@ -10209,19 +10218,11 @@
    0,
    0,
    0
-  ],
-  "tadeo": [
-   1250,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
   ]
  },
  "pts_sem": {
   "19 FLEIVA WACK": 4500,
+  "ALEFH": 1250,
   "Akus": 1250,
   "Coyo 🇦🇷": 3750,
   "DarnBless": 1250,
@@ -10256,8 +10257,7 @@
   "Xclusivo": 4500,
   "Yisus": 1250,
   "nueve7": 1250,
-  "romeo": 1250,
-  "tadeo": 1250
+  "romeo": 1250
  },
  "sem": "2026-12-21",
  "subidas": [],

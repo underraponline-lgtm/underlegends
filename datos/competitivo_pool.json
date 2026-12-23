@@ -47,8 +47,8 @@
    "venc": 20
   },
   "tg_p": {
-   "paises": 8,
-   "paisesg": 7
+   "paises": 7,
+   "paisesg": 6
   },
   "nac": {
    "evn": 1,
@@ -4876,8 +4876,8 @@
    "venc": 5
   },
   "tg_p": {
-   "paises": 6,
-   "paisesg": 4
+   "paises": 5,
+   "paisesg": 3
   },
   "nac": {
    "evn": 6,
@@ -26057,8 +26057,8 @@
   }
  },
  {
-  "full": "tadeo",
-  "raw": "tadeo",
+  "full": "ALEFH",
+  "raw": "ALEFH",
   "cc": "mx",
   "sv": "FFA",
   "crew": "",
@@ -26094,25 +26094,10 @@
   "arc_pais": 26,
   "pos_sv": "141/184",
   "arc_sv": 24,
-  "tg_c": {
-   "bestia": 1,
-   "clasico": 1,
-   "dg": 1,
-   "riv": 4,
-   "venc": 1
-  },
-  "tg_p": {
-   "paises": 3,
-   "paisesg": 1
-  },
   "nac": {
    "evn": 0,
-   "evi": 3,
-   "com": 0,
-   "top": [
-    14,
-    "co"
-   ]
+   "evi": 1,
+   "com": 0
   }
  },
  {

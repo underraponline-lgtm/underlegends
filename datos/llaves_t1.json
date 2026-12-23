@@ -77286,11 +77286,11 @@
       [
        "DarnBless",
        "Paria",
-       "tadeo",
+       "ALEFH",
        "Hades",
        "GHV"
       ],
-      "DarnBless, Paria, tadeo, Hades",
+      "DarnBless, Paria, ALEFH, Hades",
       "triple (5 bandas, pasan 4); también pasa: Paria🇦🇷 / tadeo🇮🇶 / Hades"
      ],
      [
@@ -77343,10 +77343,10 @@
      ],
      [
       [
-       "tadeo",
+       "ALEFH",
        "DarnBless"
       ],
-      "tadeo",
+      "ALEFH",
       ""
      ],
      [
@@ -77398,7 +77398,7 @@
      [
       [
        "Oasis",
-       "tadeo"
+       "ALEFH"
       ],
       "Oasis",
       ""
@@ -77472,6 +77472,11 @@
     5250
    ],
    [
+    "ALEFH",
+    "Cuartos",
+    2500
+   ],
+   [
     "Abyssus",
     "Cuartos",
     2500
@@ -77483,11 +77488,6 @@
    ],
    [
     "Molusco",
-    "Cuartos",
-    2500
-   ],
-   [
-    "tadeo",
     "Cuartos",
     2500
    ],
@@ -78000,7 +78000,7 @@
      [
       [
        "Andres",
-       "tadeo"
+       "ALEFH"
       ],
       "Andres",
       ""
@@ -78171,6 +78171,11 @@
     2500
    ],
    [
+    "ALEFH",
+    "Octavos",
+    1250
+   ],
+   [
     "Drakm",
     "Octavos",
     1250
@@ -78202,11 +78207,6 @@
    ],
    [
     "Xplicit",
-    "Octavos",
-    1250
-   ],
-   [
-    "tadeo",
     "Octavos",
     1250
    ]
@@ -84321,7 +84321,7 @@
      [
       [
        "Over",
-       "tadeo"
+       "ALEFH"
       ],
       "Over",
       ""
@@ -84463,6 +84463,11 @@
     2500
    ],
    [
+    "ALEFH",
+    "Octavos",
+    1250
+   ],
+   [
     "Deuxs",
     "Octavos",
     1250
@@ -84509,11 +84514,6 @@
    ],
    [
     "Zafeyn",
-    "Octavos",
-    1250
-   ],
-   [
-    "tadeo",
     "Octavos",
     1250
    ]
@@ -88621,7 +88621,7 @@
       [
        "MCO, Gocho",
        "Paup, Rodas",
-       "tadeo, Prosu"
+       "ALEFH, Prosu"
       ],
       "MCO, Gocho",
       "triple (3 bandas)"
@@ -88736,6 +88736,11 @@
     1875
    ],
    [
+    "ALEFH",
+    "Cuartos",
+    1250
+   ],
+   [
     "Akus",
     "Cuartos",
     1250
@@ -88792,11 +88797,6 @@
    ],
    [
     "romeo",
-    "Cuartos",
-    1250
-   ],
-   [
-    "tadeo",
     "Cuartos",
     1250
    ]

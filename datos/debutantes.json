@@ -186,6 +186,18 @@
    "vence": "2026-11-03T02:05:05+00:00",
    "vencido": true
   },
+  "ALEFH": {
+   "avisado_cumplido": "2026-12-22",
+   "con": 764,
+   "cumplido": "2026-12-06T23:29:21+00:00",
+   "debut": "2026-12-05T22:37:38+00:00",
+   "did": "717528015696822292",
+   "evento": "HEINEKEN FREE",
+   "n": 761,
+   "sv": "FFA",
+   "vence": "2026-12-12T22:37:38+00:00",
+   "vencido": false
+  },
   "ALEXXX": {
    "avisado": "2026-12-11",
    "chat": "2026-12-11",
@@ -6359,20 +6371,6 @@
    "sv": "FFA",
    "vence": "2026-11-16T03:16:00+00:00",
    "vencido": true
-  },
-  "tadeo": {
-   "avisado": "2026-12-06",
-   "avisado_cumplido": "2026-12-06",
-   "chat": "2026-12-06",
-   "con": 764,
-   "cumplido": "2026-12-06T23:29:21+00:00",
-   "debut": "2026-12-05T22:37:38+00:00",
-   "did": "717528015696822292",
-   "evento": "HEINEKEN FREE",
-   "n": 761,
-   "sv": "FFA",
-   "vence": "2026-12-12T22:37:38+00:00",
-   "vencido": false
   },
   "tato": {
    "avisado": "2026-11-18",
