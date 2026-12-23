@@ -535,12 +535,41 @@ def _vs_de_vineta(l):
     un podio (`<:1erPuesto:…>`), y la línea no tiene ya un «vs» ni un marco. Con cualquier otra cosa queda como vino.
     """
     m = VINETA_VS.match(l)
-    if not m or m.group(2) == m.group(5) or _CON_MARCO.search(l) or _CONTRA_T.search(l):
+    if not m:
+        return _vs_repetido(l)
+    if m.group(2) == m.group(5) or _CON_MARCO.search(l) or _CONTRA_T.search(l):
         return l
     medio = re.match(r'<a?:(\w+):\d+>', m.group(4))
     if PODIO_PROPIO.match(m.group(4)) or _pais_del_emoji(medio) != medio.group(0):
         return l
     return m.group(1) + m.group(3) + ' 🆚 ' + m.group(6)
+
+
+def _vs_repetido(l):
+    """🔁 `<:viñeta:…> A <:e:…> B <:e:…> C` -> `<:viñeta:…> A 🆚 B 🆚 C`: un triple con el emoji del servidor de «vs».
+
+    🔴 OPENING ESPECIAL PASHION 3 (ACAD, #821, 16/12/2026): los uno contra uno se leían (`_vs_de_vineta()`) y el único
+    triple —`<:emoji_7:…>**Last** <:emoji_4:…>~~ Dominick ~~ <:emoji_4:…> ~~Dios ~~`— no, porque pedía exactamente dos
+    emojis. Dominick y Dios quedaron afuera, Last salió «walk-in» y, con 7 personas en vez de 9, el evento entero se pagó
+    con la escala chica.
+
+    ⚠️ Las mismas condiciones que la de dos, y una más: todos los de después de la viñeta son EL MISMO emoji, con un nombre
+    entre cada uno. Dos emojis distintos entre los nombres son adornos, no separadores."""
+    es = list(re.finditer(r'<a?:(\w+):\d+>', l))
+    if len(es) < 3 or l[:es[0].start()].strip(' \t>*_#') or _CON_MARCO.search(l) or _CONTRA_T.search(l):
+        return l
+    vs = es[1:]
+    if len({m.group(1) for m in vs}) != 1 or vs[0].group(1) == es[0].group(1):
+        return l
+    if PODIO_PROPIO.match(vs[0].group(0)) or _pais_del_emoji(vs[0]) != vs[0].group(0):
+        return l
+    partes, desde = [], 0
+    for m in vs + [None]:
+        partes.append(l[desde:m.start() if m else len(l)])
+        desde = m.end() if m else desde
+    if not all(re.search(r'[^\W_]', re.sub(r'<a?:\w+:\d+>', '', p)) for p in partes):
+        return l
+    return ' 🆚 '.join(p.strip() for p in partes)
 
 
 #: « x » ENTRE NOMBRES, ADENTRO DE UN MARCO (ver `_equipo_con_x()`)
@@ -898,6 +927,16 @@ PODIO_PALABRA = re.compile(r'(?:<a?:|(?<![<\w]):)(primer|segund|tercer)[oa]?_?(?
 INVISIBLES = re.compile('[\u200b\u2060\ufeff]')
 #: y «DarnBless 🇨🇴vs8Ball Pool», «Darnbless 🇨🇴vVSEfimero» (WOF, 14 y 16/12/2026)
 VS_PEGADO = re.compile('([\U0001F1E6-\U0001F1FF])v?vs(?=[^\\W_])', re.I)
+#: 🔗 y el «vs» pegado a una letra: «Crisz vsMi lidel» (WOF, #818, 01/12/2026) era el NOMBRE del evento, y Crisz no estaba en
+#: la llave; «sosaVSquasimoto», «onzas VSmolusco», «Oasis VsNc» (WOF y DDF, noviembre). ⚠️ SÓLO DONDE CAMBIA LA CAJA —`vsM`,
+#: `VSm`, `VsN`, o el VS en mayúsculas entre minúsculas—: «vsauce», «EVSON» y «1VS1» quedan como están. Ver `_vs_pegado()`
+VS_LETRA = re.compile('(?:(\\s)(?:vs(?=[A-ZÁÉÍÓÚÑ])|VS(?=[a-záéíóúñ])|Vs(?=[A-ZÁÉÍÓÚÑ]))'
+                      '|([a-z0-9áéíóúñ])VS(?=[A-Za-zÁÉÍÓÚÑáéíóúñ])'
+                      '|([a-záéíóúñ])VS(?=[ \\t]+[^\\W_]))')             # «onzasVS 1200»: era la final entera (WOF, 26/10)
+#: ✏️ el lugar que la plantilla de Snake Rap trae sin llenar: `[SINEDITAR]<:ins:…>[SINEDITAR]` (SNAKE NAVIRAP, #831,
+#: 21/12/2026) entró como un evento de 16 con «SINEDITSR» eliminado en octavos. Es un lugar vacío, `[ ]`, como los de las
+#: demás plantillas. La palabra entera, con la errata incluida; con espacio, sólo adentro de un marco
+SIN_EDITAR = re.compile(r'(?<![^\W_])sinedit[a-z]{1,3}(?![^\W_])|(?<=[\[⌞「『])[ \t]*sin[ \t]+editar[ \t]*(?=[\]⌝」』])', re.I)
 #: la final por el tercer puesto con otro nombre
 FINAL_BRONCE = re.compile(r'\bFINAL\s+(?:DE|POR(?:\s+EL)?)\s+(?:EL\s+)?(?:BRONCE|TERCER\s+(?:PUESTO|LUGAR)|CONSOLACI[OÓ]N)\b',
                           re.I)
@@ -920,6 +959,49 @@ _DICHO = re.compile(r'^[\W_]*(?:ganador(?:a|es)?|ganan?|gan[oó]|pasa|winner|cam
 #: 🏆 el trofeo adentro del marco del que ganó: `[Fin🏆] 🆚 [SHIKAMARU]`. ⚠️ La 👑 no: ver `CORONA`
 TROFEO_LADO = re.compile(r'([\[⌞])([^\[\]⌞⌝\n]*?[^\W_][^\[\]⌞⌝\n]*?)[ \t]*(?:(?:\U0001F3C6\ufe0f?|:trophy:)[ \t]*)+([\]⌝])')
 _MARCO_LLENO = re.compile(r'\[[^\[\]\n]*[^\W_][^\[\]\n]*\]|⌞[^⌞⌝\n]*[^\W_][^⌞⌝\n]*⌝')
+
+
+def _vs_pegado(l):
+    """«Crisz vsMi lidel» -> «Crisz 🆚 Mi lidel». Ver `VS_LETRA`. Sólo en un renglón sin otro «vs» ni marcos ni un link, y
+    si queda un nombre de cada lado."""
+    if _CONTRA_T.search(l) or _CON_MARCO.search(l) or '://' in l or not VS_LETRA.search(l):
+        return l
+    n = VS_LETRA.sub(lambda m: (m.group(1) or m.group(2) or m.group(3)) + ' 🆚 ', l)
+    return n if all(re.search(r'[^\W_]', x) for x in n.split('🆚')) else l
+
+
+def _vs_que_falta(ls):
+    """`[Makmah] 🆚 [Cinexfilo] [Last]` -> `[Makmah] 🆚 [Cinexfilo] 🆚 [Last]`: el triple al que le falta un «vs».
+
+    🔴 LIGA FENIX (UFLUC, #806, 17/12/2026). Dos marcos juntos son una dupla, y así se leyó en una llave de uno contra uno:
+    el que siguió en semis fue Last SOLO, así que «Cinexfilo + Last» no aparecía después y se preguntó en ✅ Decidir.
+
+    ⚠️ SÓLO SI LA LLAVE LO PRUEBA, y son las cuatro cosas: ese renglón es el único con dos marcos de un lado, todos los demás
+    son de a uno (dos batallas o más), de los dos juntos sigue más abajo UNO SOLO, y el del otro lado no sigue. Con menos es
+    una dupla —las hay de verdad en llaves de a uno: `[Scot] 🆚 [Mathias][Martinez]`— y queda como vino."""
+    bat = [(i, [[x[1:-1].strip() for x in _MARCO_LLENO.findall(s)] for s in SEP.split(l)])
+           for i, l in enumerate(ls) if SEP.search(l) and _MARCO_LLENO.search(l)]
+    raros = [(i, ms) for i, ms in bat if any(len(m) > 1 for m in ms)]
+    if len(raros) != 1 or len(bat) < 3 or any(re.search(r'[+&,]', x) for _i, ms in bat for m in ms for x in m):
+        return ls
+    i, ms = raros[0]
+    if sorted(len(m) for m in ms) != [1, 2]:
+        return ls
+    # ⚠️ de una ronda de más abajo: en la misma ronda no es «el que siguió»
+    prox = next((j for j in range(i + 1, len(ls)) if RONDA.search(ls[j]) and not SEP.search(ls[j])), None)
+    if prox is None:
+        return ls
+    luego = {norm(x) for j, mm in bat if j > prox for m in mm for x in m} - {''}
+    dos = next(m for m in ms if len(m) == 2)
+    uno = next(m for m in ms if len(m) == 1)
+    if norm(uno[0]) in luego or sum(norm(x) in luego for x in dos) != 1:
+        return ls
+    out = list(ls)
+    marcos = list(_MARCO_LLENO.finditer(ls[i]))
+    a = next(k for k, m in enumerate(marcos[:-1])
+             if not SEP.search(ls[i][m.end():marcos[k + 1].start()]))
+    out[i] = ls[i][:marcos[a].end()] + ' 🆚 ' + ls[i][marcos[a + 1].start():]
+    return out
 
 
 def _titulo_con_vs(l):
@@ -1190,6 +1272,9 @@ def traducir(texto):
     t = VS_TEXTO.sub(' 🆚 ', t)
     # 🔗 y el «vs» pegado a la bandera y al nombre: `Dios 🇲🇽vsLast 🇺🇾` (WOF, 16/12/2026) era una persona y la final no estaba
     t = VS_PEGADO.sub(r'\1 🆚 ', t)
+    # ✏️ el lugar sin llenar de la plantilla de Snake Rap (#831), y el «vs» pegado a la letra de al lado (#818)
+    t = SIN_EDITAR.sub(' ', t)
+    t = '\n'.join(_vs_pegado(l) for l in t.split('\n'))
     t = re.sub(r'[〘〙]', ' ', t)
     t = re.sub(r'(?m)^[ \t]*[➢➤]+[ \t]*', '', t)
     t = '\n'.join(_vs_de_vineta(l) for l in t.split('\n'))
@@ -1271,7 +1356,7 @@ def traducir(texto):
         if MARCO_SIN_CERRAR.match(l) and next((x for x in ls[i + 1:] if x.strip()), '').lstrip().startswith('⌞'):
             ls[i] = l.rstrip() + '⌝'
     # 🏁 el título con «VS», el código del cruce, dos batallas en un renglón y quién ganó dicho al final (19/12/2026)
-    ls = _podio_sin_campeon(_podio_con_medallas(_renglones(ls)))
+    ls = _podio_sin_campeon(_podio_con_medallas(_vs_que_falta(_renglones(ls))))
     for i, l in enumerate(ls):
         # 🔑 Y LA MEDALLA SOLA DE ENCABEZADO: `# ••• 🥉 •••` arriba de la batalla
         # por el tercero (ONE PIECE, FFA 30/09/2026). Sin letras ni números:
@@ -1629,6 +1714,11 @@ def unir_continuadas(texto):
             return True
         return False
 
+    def _cuelga(s):
+        """¿Termina en un «vs», con el rival en el renglón de abajo?"""
+        ult = list(SEP.finditer(s))
+        return bool(ult) and not s[ult[-1].end():].strip()
+
     def _completa(s):
         """¿Ya es un cruce entero? Un «vs» con alguien de cada lado, y sin un `+` colgando al final."""
         partes = SEP.split(s, maxsplit=1)
@@ -1661,6 +1751,11 @@ def unir_continuadas(texto):
                 else:
                     salida.append(l)
                 continue
+            # 🔺 el tercero de un triple es un nombre: el podio o un adorno de abajo no se le pega al cruce
+            if len(nombres_de_linea(buf)) >= 2 and _cuelga(buf) and (PODIO.search(l) or not re.search(r'[^\W_]', l)):
+                salida += [buf, l]
+                buf = None
+                continue
             buf = buf.rstrip() + ' ' + l.strip()
             if not _sigue(buf):
                 salida.append(buf)
@@ -1673,7 +1768,9 @@ def unir_continuadas(texto):
         if VS_ADELANTE.match(l) and salida and re.search(r'[^\W_]', salida[-1]) \
                 and not (RONDA.search(salida[-1]) and not nombres_de_linea(salida[-1])):
             buf = salida.pop().rstrip() + ' ' + l.strip()
-            if not _sigue(buf):
+            # 🔺 EL TRIPLE CON CADA UNO EN SU RENGLÓN (WOF, #814, 11/12/2026): «Cast / VS / efimero / vs / porfirio». Con dos ya
+            # era un cruce entero, y al tercero nadie lo juntaba: porfirio y molusco no estaban en la llave
+            if not _sigue(buf) and not _cuelga(buf):
                 salida.append(buf)
                 buf = None
             continue
@@ -2396,7 +2493,13 @@ def _partir_equipo(lado, vistos):
 def es_llave(texto):
     """La firma: dos rondas distintas Y dos lineas de batalla."""
     rs = rondas_de(texto)
-    return len(rs) >= 2 and sum(len(b) for _, b in rs) >= 2
+    # ✏️ la plantilla sin editar: si en la mitad de las batallas o más pelea alguien contra sí mismo («[NOMBRE] 🆚 [NOMBRE]»),
+    # todavía no hay nadie en la llave (la de Snake Rap entró como un evento de 16, #831: ver `SIN_EDITAR`)
+    bats = [b for _, bs in rs for b in bs]
+    solos = sum(1 for b in bats if len(b) >= 2 and norm(b[0]) and len({x.strip().lower() for x in b}) == 1)
+    if solos >= 2 and 2 * solos >= len(bats):
+        return False
+    return len(rs) >= 2 and len(bats) >= 2
 
 
 #: el campeón dicho en su renglón, al principio: `🏆 CAMPEÓN: verc`. ⚠️ Al principio y con los dos puntos: «el campeón
@@ -3650,6 +3753,7 @@ def _resolver(texto, rs, conocidos, ids, quien, separar=None):
                                 'de la batalla'))
             else:
                 out.append((ronda, b, None, 'última ronda y no dice campeón'))
+    out = _gano_la_otra(out, rs)
     # 🥉 la batalla por el 3.º que no es entre los que perdieron las semis, otra semi: ver `_tercero_entre_semis()`
     out = _tercero_entre_semis(out)
     # 🔑 LA NEGRITA, CUANDO NADA MÁS LO DICE. Ver `_por_negrita()`. Va antes del
@@ -3683,6 +3787,41 @@ def _resolver(texto, rs, conocidos, ids, quien, separar=None):
     res = Resueltas(_tercero_del_podio(texto, out, ids))
     res.cambios = cambios
     return res
+
+
+def _gano_la_otra(out, rs):
+    """🔂 El que está en dos batallas de la misma ronda pasó por UNA: si en la otra era el único que podía pasar, en ésta ganó
+    su rival.
+
+    🔴 BATALLA 1 (WOF, #814, 11/12/2026): Cast está en el triple de efimero y porfirio y también en el de Ruvick y molusco, y
+    a semis pasan Cast y Ruvick. En el primero sólo sigue Cast; en el segundo «pasaban 2», y Ruvick quedaba sin su cruce.
+    Es la cuenta que hace una persona al mirar la llave (`quien_paso()` del segundo lector, 22/12/2026), y no usa parecidos:
+    trabaja con lo que `resolver()` ya decidió.
+
+    ⚠️ SÓLO SI PASA UNO POR BATALLA: la ronda siguiente es de a uno y no tiene más lugares que batallas ésta. En un filtro
+    donde pasan dos, o cuando se arman equipos, el que está dos veces no dice nada. Y si después de sacarlo no queda
+    exactamente uno, la batalla sigue sin ganador."""
+    k = lambda x: norm(HISTORIA.sub('', x))                                          # noqa: E731
+    orden = [r for r, _b in rs if r != 'TERCER LUGAR']
+    if len(set(orden)) != len(orden):
+        return out
+    bats = dict(rs)
+    for r, sig in zip(orden, orden[1:]):
+        lados = [x for b in bats[sig] for x in b]
+        if len(lados) > len(bats[r]) or any(_equipo(x) for x in lados) or any(_equipo(x) for b in bats[r] for x in b):
+            continue
+        idx = [i for i, x in enumerate(out) if x[0] == r]
+        for i in idx:
+            pasan = getattr(out[i], 'pasan', None) or ()
+            if len(pasan) < 2:
+                continue
+            otra = [out[j][2] for j in idx if j != i and out[j][2]]
+            # ⚠️ con otra bandera es otra persona («ZETRYKO 🇨🇴» y «ZETRYKO 🇨🇱», ACAD, 09/10/2026), como en el revivido
+            queda = [n for n in pasan if not k(n) or not any(
+                k(m) == k(n) and not (_banderas(m) and _banderas(n) and _banderas(m) != _banderas(n)) for m in otra)]
+            if len(queda) == 1:
+                out[i] = (r, out[i][1], queda[0], 'ronda siguiente: el otro pasó por su otra batalla')
+    return out
 
 
 class Resueltas(list):
@@ -7353,6 +7492,26 @@ def _self_check():
          == [('CUARTOS', [['mati cerna', 'vandu'], ['tuca', 'malasia'], ['soneto', 'makma'], ['agus', 'nc']])]),
         ('y un equipo partido en dos renglones se sigue juntando (`⌞Hassan +` con los otros abajo)',
          unir_continuadas('⌞Hassan 🇪🇬 +\nAna + Bea⌝ vs ⌞C + D + E⌝') == '⌞Hassan 🇪🇬 + Ana + Bea⌝ vs ⌞C + D + E⌝'),
+        # 🥊 22/12/2026: lo que las reglas nuevas NO tocan (lo que sí, en `llaves_casos.json`: #821, #818, #814, #806, #831…)
+        ('el «vs» pegado sólo donde cambia la caja: «vsauce», «EVSON», «1VS1» y un link quedan como están',
+         all(_vs_pegado(x) == x for x in ('vsauce', 'la EVSON cup', 'torneo 1VS1', 'https://x.com/aVSb', 'Ana vs EVSON'))
+         and [' '.join(_vs_pegado(x).split()) for x in ('Crisz vsMi lidel', 'onzasVS 1200')] == ['Crisz 🆚 Mi lidel', 'onzas 🆚 1200']),
+        ('dos emojis distintos entre los nombres son adornos, no un triple',
+         _vs_repetido('<:a:1> Ana <:b:2> Beto <:c:3> Luz') == '<:a:1> Ana <:b:2> Beto <:c:3> Luz'
+         and _vs_repetido('<:a:1> Ana <:b:2> Beto <:b:2> Luz').count('🆚') == 2),
+        ('una dupla de verdad en una llave de a uno sigue siendo una dupla: sin que siga uno solo de los dos, no falta ningún «vs»',
+         _vs_que_falta(['# CUARTOS', '[Scot] 🆚 [Mathias][Luz]', '[Ana] 🆚 [Beto]', '# SEMIFINALES', '[Scot] 🆚 [Ana]'])[1]
+         == '[Scot] 🆚 [Mathias][Luz]'
+         and _vs_que_falta(['# CUARTOS', '[Makmah] 🆚 [Cinex][Last]', '[Ana] 🆚 [Beto]', '# SEMIFINALES', '[Last] 🆚 [Ana]'])[1]
+         == '[Makmah] 🆚 [Cinex] 🆚 [Last]'),
+        ('la plantilla sin editar no es una llave; con los nombres puestos sí',
+         not es_llave(traducir('# OCTAVOS\n[SINEDITAR] 🆚 [SINEDITAR]\n[SINEDITAR] 🆚 [SINEDITSR]\n# FINAL\n[SINEDITAR] 🆚 [SINEDITAR]'))
+         and not es_llave(traducir('# CUARTOS\n[NOMBRE] 🆚 [NOMBRE]\n[NOMBRE] 🆚 [NOMBRE]\n# FINAL\n[NOMBRE] 🆚 [NOMBRE]'))
+         and es_llave(traducir('# CUARTOS\n[Ana] 🆚 [Beto]\n[Luz] 🆚 [Teo]\n# FINAL\n[Ana] 🆚 [SINEDITAR]'))),
+        ('el mismo nombre con otra bandera es otra persona: no pasó por su otra batalla (ZETRYKO, ACAD, 09/10/2026)',
+         [g for r, _b, g, _z in resolver(traducir('# CUARTOS\n[Zet 🇨🇴] vs [Ana]\n[Zet 🇨🇱] vs [Luz]\n[Teo] vs [Kai]\n[Mia] vs [Leo]\n'
+                                                  '# SEMIFINALES\n[Zet 🇨🇴] vs [Teo]\n[Zet 🇨🇱] vs [Mia]')) if r == 'CUARTOS'][:2]
+         == ['Zet 🇨🇴', 'Zet 🇨🇱']),
     ]
     for que, ok in casos:
         mal += not ok

@@ -314,6 +314,38 @@ def clave_batalla(det):
                     + sorted(norm(_sin_bandera(l)) for l in lados))
 
 
+def _integrantes(lado):
+    """Las claves de los que están en ese lado: «Prosu y colesito y bloody» y «Prosu + Colesito + bloody» son los mismos."""
+    return frozenset(k for k in (norm(_sin_bandera(p)) for p in re.split(r'\s*[,+&]\s*|\s+y\s+', str(lado or ''))) if k)
+
+
+def _del_equipo_escrito_distinto(det, bs):
+    """👯 La respuesta a la MISMA batalla con un equipo escrito de otra forma, con el ganador escrito como en `det`; o
+    `None`. Pura.
+
+    🔴 FVS MATHIAS CUP SOCOPO (#771, 08/12/2026): el organizador contestó «Prosu y colesito y bloody 🆚 Dios», y once días
+    después el lector volvió a preguntar «Prosu + colesito + bloody 🆚 Dios». El mismo evento, el mismo día, la misma ronda y
+    exactamente la misma gente de cada lado; y sólo si alguno es un equipo."""
+    x = partes_batalla(det)
+    if not x or len(x[4]) < 2:
+        return None
+    mios = [_integrantes(l) for l in x[4]]
+    if not all(mios) or max(len(m) for m in mios) < 2 or len(set(mios)) != len(mios):
+        return None
+    pre = clave_batalla(det).split('|')[:4]
+    for k2, d2 in bs.items():
+        if k2.split('|')[:4] != pre:
+            continue
+        y = partes_batalla(d2.get('batalla'))
+        if not y or sorted(map(sorted, map(_integrantes, y[4]))) != sorted(map(sorted, mios)):
+            continue
+        g = d2.get('ganador') or ''
+        if _integrantes(g) in mios:
+            return dict(d2, ganador=x[4][mios.index(_integrantes(g))])
+        return d2
+    return None
+
+
 def decision_batalla(det):
     """Quién ganó según ✅ Decidir: un lado del detalle, `''` si no se jugó,
     `None` si todavía no se decidió. Lo lee `llaves_a_entrada.py`."""
@@ -328,6 +360,8 @@ def decision_batalla(det):
             if p[:4] == pre and '|'.join(pre + sorted(_ROTULO_CLAVE.sub('', x) for x in p[4:])) == k:
                 d = dict(d2, ganador=_ROTULO_LADO.sub('', str(d2.get('ganador') or '')))
                 break
+    if d is None:
+        d = _del_equipo_escrito_distinto(det, bs)
     if d is None:
         return None
     # 🧩 y un casillero no es una respuesta: a «Ganador semifinal 1 🆚 Ganador semifinal 2» el staff contestó «Ganador semifinal
@@ -6454,8 +6488,9 @@ def _pregunta(p):
     # suelta «Sí cuenta». Caía en «Algo raro al puntuar» con el nombre del evento y sin ese botón, así que no se podía
     # contestar desde ✅ Decidir
     if t == 'Evento dudoso' and str(p.get('origen') or '').strip().lower() == 'lector: espera a dlx':
+        # ⚠️ «No cuenta» sólo si la pregunta es de sacarlo (#831, la plantilla vacía): en las demás borraría el evento entero
         return ((match or det).strip(), '—',
-                ['Sí cuenta', 'Dejar para después'])
+                ['No cuenta' if '«No cuenta» =' in match else 'Sí cuenta', 'Dejar para después'])
     if t == 'Evento dudoso':
         return ('Algo raro al puntuar: %s' % det, '—',
                 ['Está bien así', 'Hay que revisarlo'])
@@ -8720,6 +8755,14 @@ def _self_check():
     ok(_historial_de_nombre('parkjisung') == {'555': (2, {'FFA', 'SR'})} and _historial_de_nombre('nadie') == {},
        'el historial de un nombre: qué cuenta lo escribió, cuántas veces y en qué servidores')
     _DATOS.pop('inscritos_hist', None)
+    # 👯 la misma batalla con el equipo escrito distinto es la misma pregunta (FVS MATHIAS CUP SOCOPO, #771)
+    _b_soc = {'x|FVS|08/12|cuartos|dios|prosuycolesitoybloody': {
+        'ganador': 'Prosu y colesito y bloody', 'batalla': 'X · FVS · 08/12 · cuartos · Prosu y colesito y bloody 🆚 Dios 🇲🇽'}}
+    _d_soc = lambda *l: (_del_equipo_escrito_distinto(detalle_batalla('X', 'FVS', '08/12', 'cuartos', l), _b_soc)      # noqa: E731
+                         or {}).get('ganador')
+    ok(_d_soc('Prosu + colesito + bloody', 'Dios') == 'Prosu + colesito + bloody' and _d_soc('Prosu + colesito', 'Dios') is None
+       and _d_soc('Prosu', 'Dios') is None,
+       '«Prosu + colesito + bloody 🆚 Dios» ya estaba contestada como «Prosu y colesito y bloody»; con otra gente, no')
     # 🚩🎮 lo decidido por evento (01/12/2026): `quien` con bandera sólo si hace falta, y los pokémon de una ronda
     global _decisiones
     _dec_antes = _decisiones
@@ -8909,6 +8952,8 @@ def _self_check():
     ok(_pregunta(_esp)[2] == ['Sí cuenta', 'Dejar para después'] and 'MARTINES' in _pregunta(_esp)[0]
        and interpretar(_esp, 'Sí cuenta') == ('evento', 'cuenta'),
        '⏸️ la que espera a Dlx dice su pregunta y trae «Sí cuenta»')
+    ok(_pregunta(dict(_esp, match='es una plantilla. «No cuenta» = sacarla'))[2] == ['No cuenta', 'Dejar para después']
+       and interpretar(_esp, 'No cuenta') == ('evento', 'no cuenta'), '⏸️ y si lo que hay que hacer es sacarlo, trae «No cuenta» y no «Sí cuenta»')
     ok(interpretar(dud, 'Dejar para después')[0] == 'esperar',
        '«Dejar para después» la deja abierta')
     ok(clave('A', ' x ') == clave('A', 'x'), 'el id no depende de espacios')

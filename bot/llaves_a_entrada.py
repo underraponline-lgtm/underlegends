@@ -1304,6 +1304,32 @@ ESPERAN_A_DLX = {
         'la batalla «CARLOS vs MARTINES» a la que contestaste «Nadie siguió» el 14/11 (como una semifinal) está debajo de '
         '«••• TERCER LUGAR •••»: la lectura nueva la lee como el tercer puesto, y MARTINES (que en esa llave sólo juega '
         'ahí; MARTINEZ, que es MaYeuTyK, jugó las semis) deja de cobrar 5.250. ¿MARTINES es MARTINEZ? «Sí cuenta» = así'),
+    # 🥊 22/12/2026: los que se cargaron con una batalla sin leer. Las reglas del lector ya los leen bien, pero cargar es
+    # reemplazar y mueven puntos: cada uno espera el «Sí cuenta» de Dlx. Los puntos, medidos en seco con el motor ese día
+    ('Opening Especial Pashion 3', 'ACAD', '16/12'): (
+        'al cargarlo faltó una batalla de tres: Last contra Dominick y Dios. Con ella compitieron 9 personas y no 7, y el '
+        'evento paga más: Player pasa de 5.000 a 7.500, Majiztral de 3.750 a 5.000, DG4 de 2.625 a 3.500, Last de 1.312 a '
+        '3.500, y Krish, Chuwin y Keider de 1.250 a 2.000. Dominick y Dios entran con 2.000. «Sí cuenta» = corregirlo así'),
+    ('BATALLA 1', 'WOF', '11/12'): (
+        'al cargarlo faltaron dos batallas de tres: Cast contra Efimero y Porfirio, y Ruvick contra Cast y Molusco. Porfirio y '
+        'Molusco entran con 2.000 puntos cada uno y Cast pasa de 3.500 a 3.750. «Sí cuenta» = corregirlo así'),
+    ('Crisz vsMi lidel', 'WOF', '01/12'): (
+        'al cargarlo faltó la batalla Crisz contra Mi lidel, que quedó como el nombre del evento. Mi lidel pasa de 2.500 a '
+        '5.000 y CrisZJ entra con 2.000. «Sí cuenta» = corregirlo así'),
+    ('Darnbless vVSEfimero', 'WOF', '16/12'): (
+        'al cargarlo faltó la batalla DarnBless contra Efimero, que quedó como el nombre del evento. DarnBless pasa de 1.500 a '
+        '3.000 y Efimero entra con 2.000. «Sí cuenta» = corregirlo así'),
+    ('LIGA FENIX', 'UFLUC', '17/12'): (
+        '¿la batalla de cuartos con Makmah, Cinexfilo y Last era de tres, o Makmah contra una pareja? Está cargada como pareja '
+        'y ganó Makmah, porque así lo contestó el organizador, pero el menú no le dejaba elegir a Last solo. La llave pone a '
+        'Last solo en la semifinal, así que parece de tres y ganó Last. Si es así, Cinexfilo pasa de 1.000 a 2.000 y Makmah '
+        'entra con 2.000; los demás quedan igual. «Sí cuenta» = era de tres y ganó Last'),
+    ('(sin titulo)', 'SGR', '08/12'): (
+        'en cuartos, Bau contra Rödas quedó sin ganador. En la semifinal está Bau, y Rödas pasó por su otra batalla, contra '
+        'Molusco: ganó Bau. Rödas pasa de 3.500 a 3.750. «Sí cuenta» = corregirlo así'),
+    ('SNAKE NAVIRAP', 'SR', '21/12'): (
+        'se cargó una plantilla vacía, sin ningún nombre: todos los lugares dicen «SINEDITAR». Hay 1.250 puntos a nombre de '
+        '«SINEDITSR», que no es nadie. «No cuenta» = sacarla del ranking'),
 }
 #: el origen de esa pregunta en `Pendientes`. ⚠️ Sin «llaves»: con «llaves», ✅ Decidir la lee como una llave retenida
 ORIGEN_ESPERA = 'lector: espera a Dlx'
@@ -2216,7 +2242,9 @@ def parecido(a, b):
 #: en singular: es el título de la primera ronda de LKR (22/11/2026), no el nombre del evento, que sale del anuncio
 TITULO_GENERICO = re.compile(r'(?:llaves?|brackets?|llaves? oficial(?:es)?|cruces|enfrentamientos?|emparejamientos'
                              # ⚽ y un grupo no es el nombre de nada («Grupo 1», el MUNDIALITO de LCW, 17/10/2026)
-                             r'|(?:fase de )?grupos?(?:\s+[a-z0-9]{1,2})?)',
+                             r'|(?:fase de )?grupos?(?:\s+[a-z0-9]{1,2})?'
+                             # 🥊 ni el rótulo de un cruce: «BATALLA 1» (WOF, #814 y #820, 09 y 11/12/2026) es el primero
+                             r'|(?:batalla|cruce|duelo|combate|match)\s*(?:n[°º]\s*)?#?\s*\d{1,2})',
                              re.I)
 
 
@@ -2240,6 +2268,14 @@ def _renglon_limpio(l):
     return re.sub(r'\s+', ' ', limpio).strip()
 
 
+def _medio_cruce(ls, i):
+    """🥊 ¿El renglón `i` es un lado de una batalla escrita hacia abajo («Onzas.s / VS / Marcosq14», WOF, #814)? El de abajo
+    empieza con el «vs», o el de arriba termina en uno. Pura."""
+    sig = next((x for x in ls[i + 1:] if x.strip()), '')
+    ant = next((x for x in reversed(ls[:i]) if x.strip()), '')
+    return bool(E.VS_ADELANTE.match(sig)) or (bool(E.SEP.search(ant)) and not E.SEP.split(ant)[-1].strip())
+
+
 def titulo(texto):
     """Como se llama el evento. Solo para NOMBRARLO, nunca como clave."""
     # ⚽ con fase de grupos, el título está ANTES del primer grupo: lo de adentro son nombres («* TROT 🇪🇸»), no títulos
@@ -2248,9 +2284,11 @@ def titulo(texto):
         corte = next((i for i, l in enumerate(ls)
                       if E.GRUPO_CAB.match(re.sub(r'<a?:\w+:\d+>', ' ', E.plano(l)).strip())), len(ls))
         texto = '\n'.join(ls[:corte])
-    for l in (texto or '').splitlines()[:6]:
+    ls = (texto or '').splitlines()
+    for i, l in enumerate(ls[:6]):
         limpio = _renglon_limpio(l)
-        if len(limpio) < 3:
+        # 🥊 un renglón que es una batalla, o la mitad de una, nunca es el nombre del evento
+        if len(limpio) < 3 or _medio_cruce(ls, i):
             continue
         # y «LLAVES» no es el nombre de nada: el nombre viene abajo, o del anuncio
         if TITULO_GENERICO.fullmatch(limpio):
@@ -6557,7 +6595,11 @@ def conservar_nombre_cargado(g, nom, inferido, por_hora, fec, ya, nombres_nuevos
     🔴 VIVÍA SUELTO EN `main()` Y NINGÚN CASO LO MIRABA (revisión del frente, 20/11/2026): con el bloque apagado
     (`if _nc and False`), `llaves_a_entrada.py --auto` seguía en 0 rojos, porque el caso del #651 llamaba a la función
     directo. Ahora el self-check prueba ESTO con el grupo del #651 y lo guardado como RED BULL INTERNACIONAL."""
-    if not g.get('llaves') or not (ya or any(str(h.get('msg_id') or '') in nombres_nuevos for h in g['llaves'])):
+    # 🥊 Y SI AHORA NO TIENE TÍTULO (22/12/2026): «BATALLA 1» y «Crisz vsMi lidel» eran el primer cruce, no el nombre
+    # (`TITULO_GENERICO`, `escuchar.VS_LETRA`), y el #814 y el #818 se cargaron así. Sin esto la misma llave volvía como
+    # «(sin titulo)», otro evento, y con una batalla de más `ya_cargada()` tampoco la reconocía: se pagaba dos veces
+    if not g.get('llaves') or not (ya or str(nom or '').startswith(SIN_TITULO)
+                                   or any(str(h.get('msg_id') or '') in nombres_nuevos for h in g['llaves'])):
         return nom, inferido, por_hora
     nc = nombre_de_la_cargada(g, nom, inferido, codigo_servidor(g['llaves'][0].get('guild'))[0], fec, nombres_nuevos,
                               cargadas)
@@ -8334,6 +8376,12 @@ def _self_check():
          and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '09/11', {'n': 597}, 'cuenta') is None
          and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '09/11', None, None) is None
          and espera_a_dlx('RED BULL COLOMBIA', 'LKR', '10/11', {'n': 1}, None) is None
+         # 🥊 y los del 22/12: los mismos que cambian de puntos con las reglas nuevas
+         and all(espera_a_dlx(n, s, f, {'n': 1}, None) for n, s, f in (
+             ('Opening Especial Pashion 3', 'ACAD', '16/12'), ('BATALLA 1', 'WOF', '11/12'), ('Crisz vsMi lidel', 'WOF', '01/12'),
+             ('Darnbless vVSEfimero', 'WOF', '16/12'), ('LIGA FENIX', 'UFLUC', '17/12'), ('(sin titulo)', 'SGR', '08/12'),
+             ('SNAKE NAVIRAP', 'SR', '21/12')))
+         and espera_a_dlx('BATALLA 1', 'WOF', '09/12', {'n': 820}, None) is None
          and 'llaves' not in ORIGEN_ESPERA.lower()),
         # 🏆 #617 (ACAD, 31/10): Dlx contestó «sin campeón» y después la llave se lee con la corona al pie: manda lo
         # contestado, la final queda sin ganador con la nota de R24, y se dice quién dice la llave
@@ -8957,6 +9005,16 @@ def _self_check():
                                       [_c651])[0] == SIN_TITULO
          and conservar_nombre_cargado(_g651, 'RED BULL INTERNACIONAL', None, '', '15/11', False, {}, [_c651])
          == ('RED BULL INTERNACIONAL', None, '')),
+        # 🥊 22/12/2026: el primer cruce no es el nombre del evento, y la que se cargó así lo conserva
+        ('«BATALLA 1», «Crisz vsMi lidel» y «Darnbless 🇨🇴vVSEfimero 🇨🇱» no son un título; «BATALLA DE LOS GALLOS 1» y «vsauce cup» sí',
+         titulo(E.traducir('BATALLA 1\nAna\nVS\nBeto\n# SEMIFINALES\n[Ana] vs [Luz]')) is None
+         and titulo(E.traducir('Crisz vsMi lidel\nAna vs Beto\nSemifinales\nAna vs Luz')) is None
+         and titulo(E.traducir('Darnbless 🇨🇴vVSEfimero 🇨🇱\nAna vs Beto\n⚔️ SEMIFINALES\nAna vs Luz')) is None
+         and titulo(E.traducir('BATALLA DE LOS GALLOS 1\n# CUARTOS\n[Ana] vs [Beto]')) == 'BATALLA DE LOS GALLOS 1'
+         and titulo(E.traducir('vsauce cup\n# CUARTOS\n[Ana] vs [Beto]')) == 'vsauce cup'),
+        ('y la que ya se cargó como «BATALLA 1» (#814) no vuelve como otro evento: conserva su nombre; la que no se cargó, no',
+         conservar_nombre_cargado(_g651, SIN_TITULO, None, '', '15/11', False, {}, [dict(_c651, nombre='BATALLA 1')])[0] == 'BATALLA 1'
+         and conservar_nombre_cargado(_g651, SIN_TITULO, None, '', '15/11', False, {}, [])[0] == SIN_TITULO),
         ('la llave cargada como «(sin titulo)» sigue «(sin titulo)», con el anuncio guardado: lo que ya estaba '
          'guardado con otro nombre y lo que se iba a guardar',
          bool(_r1) and _r1[0] == SIN_TITULO and _nn1 == _bien and bool(_r2) and _r2[0] == SIN_TITULO

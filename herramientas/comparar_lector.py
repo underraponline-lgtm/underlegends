@@ -94,6 +94,21 @@ def _hijo(raiz, salida):
         return f, d, s
 
     L.filas_de = _espia
+    # 🔒 Y LOS TEXTOS DE LAS INSCRIPCIONES SE CIERRAN SIN TOCAR R2 (22/12/2026). `insc_privadas.abrir()` los trae para leer y,
+    # en una PC, deja anotado `cerrar()` para el final, que los VUELVE A GUARDAR en R2: con un árbol atrasado, `unir()` saca
+    # de R2 los de las inscripciones que ese árbol todavía no tiene. Una comparación no escribe: los archivos quedan como
+    # estaban y a R2 no va nada
+    import insc_privadas as IP
+    antes = {p: io.open(p, 'rb').read() for p in (os.path.join(raiz, 'datos', x) for x in (IP.ANUNCIOS, IP.GENTE))
+             if os.path.exists(p)}
+
+    def _como_estaban(*_a, **_k):
+        for p, b in antes.items():
+            with io.open(p, 'wb') as f:
+                f.write(b)
+        return True
+
+    IP.cerrar = _como_estaban
     sys.argv = ['llaves_a_entrada.py']
     L.main()
     for f in filas:

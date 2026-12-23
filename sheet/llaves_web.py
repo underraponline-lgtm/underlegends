@@ -601,6 +601,22 @@ SIN_GANADOR = os.path.join(BASE, 'datos', 'batallas_sin_ganador.json')
 NOTA_DECIDIR = 'sin ganador: espera en ✅ Decidir'
 
 
+def _gente(lados, resolver=None):
+    """👥 Quiénes están en una batalla, sin importar cómo se escribió: un `frozenset` por lado con las claves de sus
+    integrantes, pasados por el motor (que es como quedan los de las filas)."""
+    if resolver is None:
+        if not _RESOLVER:
+            try:
+                import motor
+                _RESOLVER.append(motor._resolvedor()[0])
+            except Exception:                            # noqa: BLE001
+                _RESOLVER.append(lambda x: x)
+        resolver = _RESOLVER[0]
+    sin_b = lambda s: re.sub('[\U0001F1E6-\U0001F1FF]', '', s).strip()                         # noqa: E731
+    return frozenset(frozenset(k for k in (clave_nombre(resolver(sin_b(p))) for p in re.split(r'\s*[,+&]\s*|\s+y\s+', str(x)))
+                               if k) for x in lados)
+
+
 def _sin_ganador(archivo=SIN_GANADOR):
     """`[(evento, sv, fecha, ronda, [lados])]` de las batallas que esperan en ✅ Decidir. `[]` si no se puede leer."""
     try:
@@ -616,7 +632,7 @@ def _sin_ganador(archivo=SIN_GANADOR):
     return out
 
 
-def armar(ev, links=(), pendientes=None, ver=None):
+def armar(ev, links=(), pendientes=None, ver=None, resolver=None):
     """El registro de un evento ya procesado por el motor.
 
     Cada batalla es `[lados, ganador, nota]`.
@@ -675,8 +691,10 @@ def armar(ev, links=(), pendientes=None, ver=None):
             donde[etq] = len(rondas)
             rondas.append({'r': etq, 'b': []})
             orden[etq] = (ORDEN.index(canon) if canon in ORDEN else -1, len(orden) + 10000)
-        ya = {frozenset(b[0]) for b in rondas[donde[etq]]['b']}
-        if frozenset(lados) not in ya:
+        # 👯 Y NO SE DIBUJA DOS VECES LA MISMA: «Feen vs lizennin» era «Feen vs Mito», ya cargada (WOF, #824, 19/12/2026), y
+        #    «Prosu + colesito + bloody vs Dios 🇲🇽» la de «Prosu, Colesito, Bloody vs Dios» (FVS, #771). Se compara la gente
+        ya = {_gente(b[0], resolver) for b in rondas[donde[etq]]['b']}
+        if _gente(lados, resolver) not in ya:
             rondas[donde[etq]]['b'].append([list(lados), '', NOTA_DECIDIR])
     rondas.sort(key=lambda r: orden[r['r']])
     res = sorted(ev.get('resultados') or (),
@@ -1216,6 +1234,15 @@ def _self_check():
        'la de otro evento, o del mismo nombre en otro servidor, no')
     ok(len(armar(ev, [], pendientes=pend + pend[:1])['rondas'][1]['b']) == len(octs),
        'y la misma pregunta dos veces se dibuja una')
+    # 👯 ni la que ya está cargada con otro nombre o con el equipo escrito distinto (WOF #824 y FVS #771)
+    ev2 = dict(ev, duelos=[dict(ronda='Cuartos', a='Mito', b='Feen', ganador='Mito', notas=''),
+                           dict(ronda='Cuartos', a='Prosu, Colesito, Bloody', b='Dios', ganador='Prosu, Colesito, Bloody',
+                                notas='')])
+    p2 = [('__ PRUEBA VOL.2 __', 'FFA', '24/09', 'cuartos', x) for x in (
+        ['Feen 🇦🇷', 'lizennin 🇦🇷'], ['Prosu y colesito y bloody', 'Dios 🇲🇽'], ['Feen 🇦🇷', 'Zeta'])]
+    r2 = armar(ev2, [], pendientes=p2, resolver=lambda x: {'lizennin': 'Mito'}.get(x, x))['rondas'][0]['b']
+    ok(len(r2) == 3 and r2[2][0] == ['Feen 🇦🇷', 'Zeta'],
+       'la batalla que ya está cargada con otro nombre, o con el equipo escrito distinto, no se dibuja dos veces  %s' % r2)
 
     tmp = tempfile.mkdtemp()
     arch = os.path.join(tmp, 'llaves.json')

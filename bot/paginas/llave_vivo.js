@@ -166,9 +166,62 @@
   var VINETA_VS = /^([ \t>*_#]*<a?:(\w+):\d+>[ \t]*)([^<\n]*?[\p{L}\p{N}][^<\n]*?)[ \t]*(<a?:(\w+):\d+>)[ \t]*([^<\n]*?[\p{L}\p{N}][^<\n]*?)[ \t*_]*$/u;
   function vsDeVineta(l) {
     var m = VINETA_VS.exec(l);
-    if (!m || m[2] === m[5] || CON_MARCO.test(l) || CONTRA_T.test(l)) return l;
+    if (!m) return vsRepetido(l);
+    if (m[2] === m[5] || CON_MARCO.test(l) || CONTRA_T.test(l)) return l;
     if (/^<a?:[123][a-zº°]*_?puesto\w*:\d+>$/i.test(m[4]) || paisDelEmoji(m[4], m[5]) !== m[4]) return l;
     return m[1] + m[3] + ' 🆚 ' + m[6];
+  }
+  /* 🔁 el triple con ese mismo emoji repetido (`<:viñeta:…> A <:e:…> B <:e:…> C`, ACAD, #821): `escuchar._vs_repetido()` */
+  function vsRepetido(l) {
+    var es = [], re = /<a?:(\w+):\d+>/g, m;
+    while ((m = re.exec(l))) es.push({ i: m.index, f: m.index + m[0].length, t: m[0], n: m[1] });
+    if (es.length < 3 || /[^ \t>*_#]/.test(l.slice(0, es[0].i)) || CON_MARCO.test(l) || CONTRA_T.test(l)) return l;
+    var vs = es.slice(1);
+    if (vs.some(function (x) { return x.n !== vs[0].n; }) || vs[0].n === es[0].n) return l;
+    if (/^<a?:[123][a-zº°]*_?puesto\w*:\d+>$/i.test(vs[0].t) || paisDelEmoji(vs[0].t, vs[0].n) !== vs[0].t) return l;
+    var partes = [], desde = 0;
+    vs.concat([null]).forEach(function (x) { partes.push(l.slice(desde, x ? x.i : l.length)); if (x) desde = x.f; });
+    if (!partes.every(function (p) { return /[\p{L}\p{N}]/u.test(p.replace(/<a?:\w+:\d+>/g, '')); })) return l;
+    return partes.map(function (p) { return p.trim(); }).join(' 🆚 ');
+  }
+  /* 🔗 el «vs» pegado a la letra de al lado («Crisz vsMi lidel», WOF, #818), sólo donde cambia la caja: `escuchar.VS_LETRA`
+     y `_vs_pegado()`; y ✏️ el lugar sin llenar de la plantilla de Snake Rap (#831): `escuchar.SIN_EDITAR` */
+  var VS_LETRA = /(?:(\s)(?:vs(?=[A-ZÁÉÍÓÚÑ])|VS(?=[a-záéíóúñ])|Vs(?=[A-ZÁÉÍÓÚÑ]))|([a-z0-9áéíóúñ])VS(?=[A-Za-zÁÉÍÓÚÑáéíóúñ])|([a-záéíóúñ])VS(?=[ \t]+[\p{L}\p{N}]))/gu;
+  var SIN_EDITAR = /(^|[^\p{L}\p{N}])sinedit[a-z]{1,3}(?![\p{L}\p{N}])/giu, SIN_EDITAR_M = /([\[⌞「『])[ \t]*sin[ \t]+editar[ \t]*(?=[\]⌝」』])/gi;
+  function vsPegado(l) {
+    if (CONTRA_T.test(l) || CON_MARCO.test(l) || l.indexOf('://') >= 0) return l;
+    var n = l.replace(VS_LETRA, function (_m, a, b, c) { return (a || b || c) + ' 🆚 '; });
+    return n !== l && n.split('🆚').every(function (x) { return /[\p{L}\p{N}]/u.test(x); }) ? n : l;
+  }
+  /* 🔺 el triple de marcos al que le falta un «vs» (`[Makmah] 🆚 [Cinexfilo] [Last]`, UFLUC, #806): `escuchar._vs_que_falta()`,
+     con las mismas cuatro condiciones */
+  function vsQueFalta(ls) {
+    var marcos = function (s) { return (s.match(MARCO_LLENO) || []).map(function (x) { return x.slice(1, -1).trim(); }); };
+    var bat = [];
+    ls.forEach(function (l, i) {
+      if (SEP.test(l) && marcos(l).length) bat.push([i, l.split(SEP_G).map(marcos)]);
+    });
+    var raros = bat.filter(function (b) { return b[1].some(function (m) { return m.length > 1; }); });
+    if (raros.length !== 1 || bat.length < 3 ||
+        bat.some(function (b) { return b[1].some(function (m) { return m.some(function (x) { return /[+&,]/.test(x); }); }); })) return ls;
+    var i = raros[0][0], ms = raros[0][1];
+    if (ms.map(function (m) { return m.length; }).sort().join() !== '1,2') return ls;
+    var prox = -1;
+    for (var j = i + 1; j < ls.length; j++) if (buscarRonda(ls[j]) && !SEP.test(ls[j])) { prox = j; break; }
+    if (prox < 0) return ls;
+    var luego = {};
+    bat.forEach(function (b) { if (b[0] > prox) b[1].forEach(function (m) { m.forEach(function (x) { if (norm(x)) luego[norm(x)] = 1; }); }); });
+    var dos = ms.filter(function (m) { return m.length === 2; })[0], uno = ms.filter(function (m) { return m.length === 1; })[0];
+    if (luego[norm(uno[0])] || dos.filter(function (x) { return luego[norm(x)]; }).length !== 1) return ls;
+    var out = ls.slice(), re = new RegExp(MARCO_LLENO.source, 'gu'), m, ps = [];
+    while ((m = re.exec(ls[i]))) ps.push([m.index, m.index + m[0].length]);
+    for (var k = 0; k + 1 < ps.length; k++) {
+      if (!SEP.test(ls[i].slice(ps[k][1], ps[k + 1][0]))) {
+        out[i] = ls[i].slice(0, ps[k][1]) + ' 🆚 ' + ls[i].slice(ps[k + 1][0]);
+        break;
+      }
+    }
+    return out;
   }
   /* 🥉 `escuchar.TERCER_ENC`, con el `3ERO Y 4RTO` de DDS sin «PUESTO» (#578, 07/10/2026): sin él la batalla por el
      tercero era una tercera semi. Sin «PUESTO» sólo con los dos ordinales escritos: un «3 y 4» suelto no */
@@ -665,6 +718,8 @@
     // 🏛️ la RED BULL CREW de la ACADEMIA: el VS como texto, sin los marcos 〘〙 mal anidados ni la viñeta ➢
     t = t.replace(VS_TEXTO, function (m, off, s) { return pegado(s, off) ? m : ' 🆚 '; })
       .replace(/([\u{1F1E6}-\u{1F1FF}])v?vs(?=[\p{L}\p{N}])/giu, '$1 🆚 ')
+      .replace(SIN_EDITAR, '$1 ').replace(SIN_EDITAR_M, '$1 ')
+      .split('\n').map(vsPegado).join('\n')
       .replace(/[〘〙]/g, ' ').replace(/^[ \t]*[➢➤]+[ \t]*/gm, '');
     t = t.split('\n').map(vsDeVineta).join('\n');
     t = t.replace(/<a?:(\w+):\d+>/g, paisDelEmoji);
@@ -717,7 +772,7 @@
       var sig0 = ls0.slice(i0 + 1).find(function (x) { return x.trim(); }) || '';
       if (sig0.replace(/^\s+/, '').charAt(0) === '⌞') ls0[i0] = ls0[i0].replace(/\s+$/, '') + '⌝';
     }
-    var ls = podioSinCampeon(podioConMedallas(renglones(ls0)));
+    var ls = podioSinCampeon(podioConMedallas(vsQueFalta(renglones(ls0))));
     for (var i = 0; i < ls.length; i++) {
       var l = ls[i];
       // la medalla sola de encabezado (`# ••• 🥉 •••`): abajo va la batalla por el tercero
@@ -868,6 +923,11 @@
       var hay = function (p) { return /[\p{L}\p{N}]/u.test(p.replace(/[⌞⌝[\]]/g, '')); };
       return hay(a) && hay(b);
     };
+    // ¿termina en un «vs», con el rival en el renglón de abajo? (`escuchar._cuelga()`)
+    var cuelga = function (s) {
+      var ps = s.split(SEP_G);
+      return ps.length > 1 && !ps[ps.length - 1].trim();
+    };
     var salida = [], buf = null;
     lineas(texto).forEach(function (l) {
       if (buf !== null) {
@@ -884,6 +944,12 @@
           if (sigue(l)) buf = l; else salida.push(l);
           return;
         }
+        // 🔺 el tercero de un triple es un nombre: el podio de abajo no se le pega
+        if (nombresDeLinea(buf).length >= 2 && cuelga(buf) && (PODIO.test(l) || !/[\p{L}\p{N}]/u.test(l))) {
+          salida.push(buf, l);
+          buf = null;
+          return;
+        }
         buf = buf.replace(/\s+$/, '') + ' ' + l.trim();
         if (!sigue(buf)) { salida.push(buf); buf = null; }
         return;
@@ -892,7 +958,8 @@
       var arriba = salida.length ? salida[salida.length - 1] : '';
       if (VS_ADELANTE.test(l) && /[\p{L}\p{N}]/u.test(arriba) && !(buscarRonda(arriba) && !nombresDeLinea(arriba).length)) {
         buf = salida.pop().replace(/\s+$/, '') + ' ' + l.trim();
-        if (!sigue(buf)) { salida.push(buf); buf = null; }
+        // 🔺 «Cast / VS / efimero / vs / porfirio» (WOF, #814): con dos ya era un cruce entero, y el tercero quedaba afuera
+        if (!sigue(buf) && !cuelga(buf)) { salida.push(buf); buf = null; }
         return;
       }
       if (sigue(l) && !VS_ADELANTE.test(l)) buf = l; else salida.push(l);
@@ -1935,6 +2002,28 @@
   /* Cada batalla sale `[lados, ganador, nota]` y, si el ganador lo dio un parecido que otro lado de la ronda también
      reclama, un cuarto: `'disputado'` (ver abajo). Adentro lleva un cuarto que es un objeto (`via`, `motivo`, `slot`),
      para la negrita y para eso; se saca al final */
+  /* 🔂 `escuchar._gano_la_otra()`: el que está en dos batallas de la ronda pasó por una (WOF, #814: Cast) */
+  function ganoLaOtra(res, arbol) {
+    var noms = arbol.map(function (R) { return R[0]; });
+    if (noms.some(function (n, i) { return noms.indexOf(n) !== i; })) return;
+    for (var q = 0; q + 1 < arbol.length; q++) {
+      var lados = [].concat.apply([], arbol[q + 1][1]), suyos = [].concat.apply([], arbol[q][1]);
+      if (lados.length > arbol[q][1].length || lados.concat(suyos).some(function (x) { return equipo(x).length; })) continue;
+      var R = res.filter(function (x) { return x[0] === arbol[q][0]; })[0];
+      R[1].forEach(function (x, i) {
+        var g = (x[3] && x[3].ganan) || [];
+        if (g.length < 2 || x[1]) return;
+        // ⚠️ con otra bandera es otra persona («ZETRYKO 🇨🇴» y «ZETRYKO 🇨🇱»)
+        var queda = g.filter(function (n) {
+          return !clave(n) || !R[1].some(function (y, j) {
+            var bm = banderasDe(y[1] || '').join(), bn = banderasDe(n).join();
+            return j !== i && y[1] && clave(y[1]) === clave(n) && !(bm && bn && bm !== bn);
+          });
+        });
+        if (queda.length === 1) { x[1] = queda[0]; x[2] = ''; }
+      });
+    }
+  }
   function resolverLlave(rs, texto, quien, sv) {
     if (rs.some(function (R) { return R[0] === DOBLE_P; })) return resolverDoble(rs, texto);
     var arbol = rs.filter(function (R) { return R[0] !== 'TERCER LUGAR'; });
@@ -2111,7 +2200,7 @@
           }
         }
         var gan = ganan.length === 1 ? ganan[0] : '';
-        var info = { motivo: ganan.length ? '' : 'nadie', via: origen[gan] ? 'persona' : via };
+        var info = { ganan: ganan, motivo: ganan.length ? '' : 'nadie', via: origen[gan] ? 'persona' : via };
         if (gan && info.via === 'nombre' && !exacto(gan)) info.slot = porDonde(gan);
         if (gan && info.via === 'crece') info.slot = crecio[1];
         return [b, gan, ganan.length > 1 ? 'pasan ' + ganan.length : '', info];
@@ -2136,6 +2225,7 @@
       });
       return [R[0], bats];
     });
+    ganoLaOtra(res, arbol);
     // 🔑 LA NEGRITA, CUANDO NADA MÁS LO DICE (`porNegrita()`). Como en Python, antes de que el podio diga el tercero: acá
     // el tercero ya viene puesto, y por eso `porNegrita()` no lo cuenta
     if (String(texto || '').indexOf('**') >= 0) {
@@ -2197,6 +2287,13 @@
     return rondas;
   }
 
+  /* `llaves_a_entrada._medio_cruce()`: el renglón `i` es un lado de una batalla escrita hacia abajo */
+  function medioCruce(ls, i) {
+    var sig = ls.slice(i + 1).filter(function (x) { return x.trim(); })[0] || '';
+    var ant = ls.slice(0, i).filter(function (x) { return x.trim(); }).pop() || '';
+    return VS_ADELANTE.test(sig) || (SEP.test(ant) && !ant.split(SEP_G).pop().trim());
+  }
+
   /* el nombre del evento: `llaves_a_entrada.titulo()`, limpio para mostrarlo */
   function titulo(texto) {
     // ⚽ con fase de grupos, el título está ANTES del primer grupo: lo de adentro son nombres («* TROT 🇪🇸»), no títulos.
@@ -2219,7 +2316,9 @@
         .replace(/\s+/g, ' ').trim();
       if (s.length < 3 || !/\p{L}/u.test(s)) continue;
       // ⚽ y un grupo no es el nombre de nada: `llaves_a_entrada.TITULO_GENERICO`
-      if (/^(?:llaves?|brackets?|llaves? oficial(?:es)?|cruces|enfrentamientos?|emparejamientos|(?:fase de )?grupos?(?:\s+[a-z0-9]{1,2})?)$/i.test(s)) continue;
+      if (/^(?:llaves?|brackets?|llaves? oficial(?:es)?|cruces|enfrentamientos?|emparejamientos|(?:fase de )?grupos?(?:\s+[a-z0-9]{1,2})?|(?:batalla|cruce|duelo|combate|match)\s*(?:n[°º]\s*)?#?\s*\d{1,2})$/i.test(s)) continue;
+      // 🥊 ni el primero de una batalla escrita en renglones («Onzas.s / VS / Marcosq14», WOF, #814)
+      if (medioCruce(ls, i)) continue;
       if (buscarRonda(s) || nombresDeLinea(l).length) continue;
       return quitarBordes(s.slice(0, 60), ['_', '*', '~', ' ']).trim();
     }
