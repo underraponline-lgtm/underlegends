@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-23T18:09:37+00:00",
+ "cuando": "2026-12-23T18:26:27+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9229,6 +9229,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "_¡ELIOT & BAU sacaron un tema! ¡Vayan a escucharlo y a dejarles todo el apoyo! ⚡️🩵❤️_",
+   "tx": "",
+   "cuando": "2026-12-23T18:11:19",
+   "msg_id": "1585359163381383240",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585359163381383240"
+  },
+  {
    "servidor": "LKR",
    "canal": "『🔔』Anuncios",
    "tit": "GENTE EN UNA HORA SERÁ LA BATALLA QUE DEFINE EL 90% DE LA LIGA, MCO 🇦🇷 🆚 MAKMAH 🇻🇪, AMBOS ",
@@ -9488,15 +9497,6 @@
    "cuando": "2026-12-15T13:54:55",
    "msg_id": "1582395537708163225",
    "link": "https://discord.com/channels/1513624656538636459/1582395446763069460/1582395537708163225"
-  },
-  {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
-   "tx": "🇲🇽 𝐊𝐘𝐒𝐒 𝐯𝐬 🇪🇸 𝐑𝐎𝐀𝐃_",
-   "cuando": "2026-12-14T17:26:16",
-   "msg_id": "1582086337530437662",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1582086337530437662"
   }
  ],
  "inscripciones": [
