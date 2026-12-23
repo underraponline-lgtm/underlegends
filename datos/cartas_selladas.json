@@ -26,6 +26,12 @@
    "servidor": "90053139bf90:c08044536140:c0bf45",
    "temporada": "bfaa76d1e77e:91320f70c1cf"
   },
+  "ALEFH": {
+   "competitivo": "0a2c8cae54db:f63914e91299",
+   "pais": "e4ff474291d4:ce10517e9f04",
+   "servidor": "375e37d2d7ac:c08044536140:e4fbfa",
+   "temporada": "3c60bd9cb50e:91320f70c1cf"
+  },
   "ARDEAN": {
    "competitivo": "8715b3f4d88e:f63914e91299",
    "pais": "74e62d8be12d:ce10517e9f04",
@@ -136,7 +142,7 @@
   },
   "Andres": {
    "competitivo": "159f9db86cc9:f63914e91299",
-   "pais": "307c4596188f:ce10517e9f04",
+   "pais": "77eeeedd8bd6:ce10517e9f04",
    "servidor": "4d71cb441af7:c08044536140:acc4a5",
    "temporada": "ed03eb907527:91320f70c1cf"
   },
@@ -1649,7 +1655,7 @@
   },
   "Over": {
    "competitivo": "c75d92da61e8:f63914e91299",
-   "pais": "e007d31cc020:ce10517e9f04",
+   "pais": "62bacbb494d5:ce10517e9f04",
    "servidor": "5ebe8d9b4619:c08044536140:9b3a50",
    "temporada": "929b44dcbfe7:91320f70c1cf"
   },
@@ -2546,12 +2552,6 @@
    "servidor": "131cd3a9e63c:c08044536140:aa8232"
   },
   "stormed": {},
-  "tadeo": {
-   "competitivo": "edd2d85b6793:f63914e91299",
-   "pais": "782eac73cd36:ce10517e9f04",
-   "servidor": "2ee1b87519d1:c08044536140:e4fbfa",
-   "temporada": "d938526aa44b:91320f70c1cf"
-  },
   "tito calderon": {
    "competitivo": "62931c7e44a2:f63914e91299",
    "pais": "fda67fe5dce1:ce10517e9f04",
@@ -2584,5 +2584,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-23T00:22:22+00:00"
+ "cuando": "2026-12-23T02:08:26+00:00"
 }
