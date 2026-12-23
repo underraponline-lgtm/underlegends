@@ -2041,10 +2041,10 @@
    "temporada": "2bff038062db:91320f70c1cf"
   },
   "Soulb": {
-   "competitivo": "ccaf0cb29e97:f63914e91299",
-   "pais": "cc3f770fbd29:ce10517e9f04",
-   "servidor": "cffd4c7e12c3:c08044536140:c2a441",
-   "temporada": "f1574416f012:91320f70c1cf"
+   "competitivo": "24d5e70be314:f63914e91299",
+   "pais": "cacd9c03220e:ce10517e9f04",
+   "servidor": "3d1f0b14c198:c08044536140:c2a441",
+   "temporada": "fb8abc63c343:91320f70c1cf"
   },
   "Steven": {},
   "Sunazz57": {
@@ -2551,7 +2551,8 @@
    "servidor": "becbf942ec76:c08044536140:055f77"
   },
   "santiago_yv": {
-   "servidor": "87fd7a3fbf0f:c08044536140:aac4a1"
+   "servidor": "87fd7a3fbf0f:c08044536140:aac4a1",
+   "temporada": "6b716aaca4dc:91320f70c1cf"
   },
   "sergare": {
    "servidor": "56e77dfaaeec:c08044536140:9e75da"
@@ -2592,5 +2593,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-23T09:21:12+00:00"
+ "cuando": "2026-12-23T17:31:49+00:00"
 }
