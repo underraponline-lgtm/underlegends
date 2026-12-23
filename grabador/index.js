@@ -64,6 +64,7 @@ import { Menciones } from './mencion.js';
 import { AhoraMismo } from './ahora.js';
 // 🎤 las salas de cypher (14/12/2026): quién está en cada una y en qué orden llegó, al Worker (el panel vive allá)
 import { Salas } from './salas.js';
+import { Guardia } from './guardia.js';
 // 🐉 los drops salvajes (15/12/2026): cuándo se prende el chat general de un socio (el drop vive en el Worker)
 import { DropsChat } from './drops_chat.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
@@ -1476,6 +1477,11 @@ client.once(Events.ClientReady, async () => {
   if (E.SALAS !== '0') {
     new Salas({ client, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar }).arrancar();
     anotar('🎤 salas de cypher: prendido (SALAS=0 lo apaga)');
+  }
+  // 🛡️ los bots de música de DRA (guardia.js): cada uno de los 24/7 en su sala, y uno solo por sala. `GUARDIA=0` lo apaga
+  if (E.GUARDIA !== '0') {
+    new Guardia({ client, anotar }).arrancar(Events.VoiceStateUpdate);
+    anotar('🛡️ guardia de los bots de música: prendida (GUARDIA=0 la apaga)');
   }
   // 🐉 los drops salvajes: el chat general de cada socio que se prende avisa al Worker. `DROPS_CHAT=0` lo apaga
   if (DROPS_CHAT) {

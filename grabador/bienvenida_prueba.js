@@ -18,66 +18,48 @@ const CANALES = [
   { id: '882088482284122212', type: 0, name: '💬˚┊conversacion' }, { id: '1498326090169712812', type: 0, name: '•「📮」empieza-aqui' },
   { id: '1506094409438199988', type: 0, name: '•「✅」verificate-aqui' }, { id: '1506094465691947038', type: 0, name: '•「🧭」tutorial-guia' },
   { id: '1516285712805265519', type: 0, name: '✦🐣・evento-nuevos' }, { id: '1575818681055846420', type: 0, name: '💡˚┊dudas' },
-  { id: '1575818727922999296', type: 2, name: '【🌱】cypher primeros pasos' }, { id: '1575818748399714375', type: 0, name: '•「🚪」recibidor' },
-  { id: '1575818700000000000', type: 0, name: 'primeros-pasos-texto' }, { id: '1501046162025611285', type: 0, name: '💼˚┊postulaciones' },
+  { id: '1575818733174136842', type: 2, name: '【📻】cypher boombap 24/7' }, { id: '1575818748399714375', type: 0, name: '•「🚪」recibidor' },
+  { id: '1575818700000000000', type: 0, name: 'boombap-texto' }, { id: '1501046162025611285', type: 0, name: '💼˚┊postulaciones' },
   { id: '1575826038351593573', type: 15, name: '〢🏟️〉ligas' }, { id: '1500690475089399858', type: 5, name: '〢🔥〉eventos-hoy' },
   { id: '1498326749748924416', type: 5, name: '〢📣〉liga-global' },
 ];
 const C = B.resolver(CANALES);
 const NUEVO = '700000000000000001';
-const comps = (m) => { const out = []; const ver = (c) => { if (!c) return; out.push(c); for (const x of c.components || []) ver(x); for (const x of c.items || []) ver(x); }; for (const c of m.components) ver(c); return out; };
+const comps = (m) => { const out = []; const ver = (c) => { if (!c) return; out.push(c); for (const x of c.components || []) ver(x); ver(c.accessory); for (const x of c.items || []) ver(x); }; for (const c of m.components) ver(c); return out; };
 const textos = (m) => comps(m).filter((c) => c.type === 10).map((c) => c.content).join('\n');
 const botonesDe = (m) => comps(m).filter((c) => c.type === 2);
 
 console.log('\nlos canales y el texto\n');
 ok(C.bienvenida === '1498326090169712812' && C.aviso === '1575818748399714375' && C.verificar === '1506094409438199988'
   && C.nuevos === '1516285712805265519' && C.guia === '1506094465691947038' && C.dudas === '1575818681055846420'
-  && C.primeros === '1575818727922999296' && C.postulaciones === '1501046162025611285' && C.ligas === '1575826038351593573'
-  && C.eventos === '1500690475089399858', 'cada canal por cómo termina su nombre (el de primeros pasos sólo de voz, el de ligas sólo foro)', JSON.stringify(C));
-const APROBADO = 'Bienvenido a DRA 🐉\nAquí se rapea en serio pero sin malas vibras, y no importa si llevas tres días o tres años improvisando, '
-  + 'todos empezamos alguna vez y pues, nadie se va a burlar de ti.\n\nPrimero verifícate en #verificate-aqui, eliges tu país y tu AKA y el '
-  + 'bot te pone el apodo solo. Con eso ya tienes tu tarjeta de Servidor y puedes guardar todo lo que vas ganando.\n\nSi es tu primera vez, '
-  + 'anótate en #evento-nuevos, que es sólo para los que jugaron 2 eventos o menos. Puedes elegir competencia, cypher, dinámica o '
-  + 'entrenamiento, y se arma solo cuando se junta el grupo. Y si sólo quieres soltarte un rato, entra a los cyphers de voz, hay uno de '
-  + 'primeros pasos.\n\nCualquier duda la escribes en #dudas y alguien del equipo te contesta. Nos vemos en la llamada.';
-ok(B.texto({}).replace(/^## /, '') === APROBADO, 'sin canales: el texto de Dlx, palabra por palabra (con sus saltos de línea)');
-const tx = B.texto(C);
-ok(tx.includes('verifícate en <#1506094409438199988>,') && tx.includes('anótate en <#1516285712805265519>,')
-  && tx.includes('hay uno de <#1575818727922999296>.') && tx.includes('en <#1575818681055846420> y alguien'),
-  'con los canales: cada #canal es una mención de verdad, también el de voz de primeros pasos');
-ok(!/[—–]/.test(JSON.stringify([B.texto(C), B.mensajeUno({ id: NUEVO, n: 2942 }, C), B.mensajeTanda([{ id: NUEVO, n: 1 }, { id: '700000000000000002', n: 2 }], C),
+  && C.primeros === '1575818733174136842' && C.postulaciones === '1501046162025611285' && C.ligas === '1575826038351593573'
+  && C.eventos === '1500690475089399858', 'cada canal por cómo termina su nombre (el de boombap sólo de voz, el de ligas sólo foro)', JSON.stringify(C));
+ok(!/[—–]/.test(JSON.stringify([B.mensajeUno({ id: NUEVO, n: 2942 }, C), B.mensajeTanda([{ id: NUEVO, n: 1 }, { id: '700000000000000002', n: 2 }], C),
   B.avisoRecibidores([{ id: NUEVO, n: 1 }], C, true)])), 'ni una raya larga en nada de lo que se publica');
-ok(!/\b(vos|tenés|podés|querés|sabés|anotate|fijate|mirá|entrá|sos|verificate)\b/i.test(B.texto({}).replace('#verificate-aqui', '')), 'en «tú», nunca «vos»');
+ok(!/\b(vos|tenés|podés|querés|sabés|anotate|fijate|mirá|entrá|sos|verificate)\b/i.test(textos(B.mensajeUno({ id: NUEVO, n: 1 }, C))) && !/jug[aáoóu]|burlar/i.test(textos(B.mensajeUno({ id: NUEVO, n: 1 }, C))), 'en «tú», nunca «vos»');
 
 console.log('\nla bienvenida de una persona\n');
 const m1 = B.mensajeUno({ id: NUEVO, n: 2942 }, C);
 const ids = botonesDe(m1).map((b) => b.custom_id || b.url);
 ok(m1.flags === 32768 && !('content' in m1) && JSON.stringify(m1.allowed_mentions) === `{"parse":[],"users":["${NUEVO}"]}`,
   'Components V2, sin `content`, y suena SÓLO quien entró (ni @everyone ni roles)');
-ok(textos(m1).startsWith(`👋 <@${NUEVO}> · Eres el **#2942**`) && textos(m1).includes(B.tituloDeco()) && /Bienvenido a DRA__ 🐉|🐉$/m.test(textos(m1)),
-  'la mención y «Eres el #N» arriba, y el título');
-// 🎀 la decoración va ALREDEDOR del texto de Dlx: sacándola, quedan sus palabras una por una
-const sinDeco = (t) => t.replace(/<a?:\w+:\d+>/g, '').replace(/\*\*__|__\*\*|\*__|__\*/g, '').split('\n')
-  .filter((l) => l.startsWith('> ')).map((l) => l.slice(2).replace(/^\s*(?:[^\p{L}\p{N}¡¿«(#<\s]+\s+)?/u, '').trim()).join('\n\n');
-ok(sinDeco(B.textoDeco({})) === B.PARRAFOS.map((p) => p.replace(/\{(\w+)\}/g, (_, k) => ({ verificar: '#verificate-aqui', nuevos: '#evento-nuevos',
-  dudas: '#dudas', primeros: 'primeros pasos' })[k])).join('\n\n'), 'decorada: sacando los emojis, los puntos y el énfasis, es el texto de Dlx palabra por palabra', sinDeco(B.textoDeco({})));
-const td = B.textoDeco(C);
-ok(td.includes('<:D_PuntoBlanco_UL:991475664358219857>') && td.includes('▬▬▬') && td.includes('**__sin malas vibras__**') && td.includes('*__nadie se va a burlar de ti__*')
-  && td.split('\n').filter((l) => l.startsWith('> <:D_PuntoBlanco_UL:')).length === B.PARRAFOS.length,
-'🎀 con el estilo de la bienvenida de DRA: un punto blanco por párrafo, la línea y el énfasis (**__negrita subrayada__**, *__cursiva subrayada__*)');
-// (los cuadraditos del título, `t_…` de herramientas/emojis_deco.py, son el título: no cuentan como decoración)
-ok(td.length < 3900 && (td.match(/<a?:(?!t_)\w+:\d+>/g) || []).length <= 12, 'y entra con aire: menos de 3.900 letras y no más de 12 emojis propios (sin el título)', td.length + ' letras');
+ok(textos(m1).startsWith(`👋 <@${NUEVO}> · Eres el **#2942**`) && m1.components[0].type === 9 && m1.components[1].type === 17
+  && !textos({ components: [m1.components[1]] }).includes('<@'), 'la mención y «Eres el #N» arriba y FUERA de la caja (adentro no suena)');
+ok(textos(m1).includes('**Todos empezamos de cero.**') && [...textos(m1).matchAll(/## <:dr_\w+:\d{15,}> (.+)/g)].map((x) => x[1]).join() === 'Verifícate,Compite,Suelta la voz,Tu regalo',
+  'los tres pasos y el regalo, con su ícono');
+if (fs.existsSync(path.join(AQUI, '..', 'bot', 'dragon_piezas.js'))) {
+  const DP = await import('../bot/dragon_piezas.js');
+  if (DP.IMG.p_bienvenida) ok(Object.entries(B.PIEZAS).every(([k, v]) => DP.IMG[k] === v) && Object.entries(B.ICONOS).every(([k, v]) => DP.EMO[k] === v),
+    'las imágenes y los íconos son los de bot/dragon_piezas.js');
+}
 if (fs.existsSync(path.join(AQUI, '..', 'bot', 'deco.js'))) {
   ok(fs.readFileSync(path.join(AQUI, 'deco.js'), 'utf8').replace(/\r\n/g, '\n') === fs.readFileSync(path.join(AQUI, '..', 'bot', 'deco.js'), 'utf8').replace(/\r\n/g, '\n'),
     'grabador/deco.js es la MISMA que bot/deco.js (el grabador se despliega sin bot/)');
 }
-ok(JSON.stringify(ids) === JSON.stringify([`https://discord.com/channels/${DRA}/1506094409438199988`, `https://discord.com/channels/${DRA}/1516285712805265519`,
-  `https://discord.com/channels/${DRA}/1506094465691947038`, `rsal:${NUEVO}:1498326090169712812`, 'bvp:1506094409438199988', B.PAGINA]),
-'los seis botones en orden: Verificarme, Para los nuevos, Cómo funciona, Saludar (el `rsal:` del recibidor), Reclamar premio (`bvp:`) y La página', JSON.stringify(ids));
-ok(botonesDe(m1).map((b) => b.emoji.name + ' ' + b.label).join(' | ') === '✅ Verificarme | 🐣 Para los nuevos | 📖 Cómo funciona | 👋 Saludar | 🎁 Reclamar premio | 🌐 La página',
-  'con sus nombres y emojis');
-ok(botonesDe(m1).filter((b) => b.custom_id).map((b) => b.custom_id.split(':')[0]).join() === 'rsal,bvp',
-  'los únicos que no son links: Saludar y Reclamar premio (los contesta el Worker)');
+ok(JSON.stringify(ids) === JSON.stringify([`rsal:${NUEVO}:1498326090169712812`, `https://discord.com/channels/${DRA}/1506094409438199988`,
+  `https://discord.com/channels/${DRA}/1500690475089399858`, `https://discord.com/channels/${DRA}/1575818733174136842`, 'bvp:1506094409438199988']),
+'los cinco botones en orden: Saludar (el `rsal:` del recibidor), Ir a verificarse, los eventos de hoy, el cypher de voz y Reclamar (`bvp:`)', JSON.stringify(ids));
+ok(botonesDe(m1).map((b) => b.emoji.name + ' ' + b.label).join(' | ') === '👋 Saludar | ✅ Ir | 🔥 Ver eventos | 🎙️ Entrar | 🎁 Reclamar', 'con sus nombres y emojis');
 const menu = comps(m1).find((c) => c.type === 3);
 ok(menu && menu.custom_id === 'bvd:faq' && menu.placeholder === '¿Tienes una duda?' && menu.options.length === 7
   && menu.options.every((o) => o.value.length <= 100 && o.label.length <= 100) && new Set(menu.options.map((o) => o.value)).size === 7
@@ -86,19 +68,17 @@ ok(menu && menu.custom_id === 'bvd:faq' && menu.placeholder === '¿Tienes una du
 ok(menu.options.map((o) => o.label).join(' · ') === 'Cómo compito en un evento · Cuándo hay eventos · Cuándo son los cyphers · Cómo funcionan las ligas y cómo asciendo · Cómo me verifico · Cómo me postulo al staff · Qué es la Liga',
   'con las siete preguntas');
 ok(menu.options.find((o) => o.value.startsWith('staff:')).value.endsWith(':1501046162025611285')
-  && menu.options.find((o) => o.value.startsWith('cyphers:')).value.endsWith(':1575818727922999296')
+  && menu.options.find((o) => o.value.startsWith('cyphers:')).value.endsWith(':1575818733174136842')
   && menu.options.find((o) => o.value.startsWith('ligas:')).value.endsWith(':1575826038351593573')
   && menu.options.find((o) => o.value.startsWith('competir:')).value === 'competir:1500690475089399858:1516285712805265519:1506094409438199988:',
 'cada valor lleva los canales de su respuesta (eventos-hoy, nuevos, verificar y el suyo: postulaciones, el cypher, el foro de ligas)');
 const topes = (m) => comps(m).length <= 40 && m.components.filter((c) => c.type === 1).every((f) => f.components.length <= 5)
   && textos(m).length <= 4000 && botonesDe(m).every((b) => (b.custom_id || '').length <= 100 && b.label.length <= 80);
 ok(topes(m1), 'dentro de los topes de Discord (40 piezas, 5 por fila, 4000 letras, IDs de 100)');
-ok(comps(m1).some((c) => c.type === 12 && c.items[0].media.url === B.BANNER) && !comps(B.mensajeUno({ id: NUEVO, n: 1 }, C, { banner: '' })).some((c) => c.type === 12),
-  'el cartel arriba (y sin él si `banner` va vacío)');
-ok(fs.existsSync(path.join(AQUI, '..', 'bot', 'paginas', 'discord', 'bienvenida-dra.png')) || !fs.existsSync(path.join(AQUI, '..', 'bot')),
-  'el cartel está en bot/paginas/discord/ (lo sirve Pages)');
+ok(comps(m1).filter((c) => c.type === 12).length === 3 && !comps(B.mensajeUno({ id: NUEVO, n: 1 }, C, { banner: '' })).some((c) => c.type === 12),
+  'la portada, el título y la cola (y sin imágenes si `banner` va vacío)');
 const sinC = B.mensajeUno({ id: NUEVO, n: 5 }, {});
-ok(botonesDe(sinC).map((b) => b.custom_id || b.label).join() === 'bvp:,La página' && comps(sinC).some((c) => c.type === 3),
+ok(botonesDe(sinC).map((b) => b.custom_id || b.label).join() === 'bvp:' && comps(sinC).some((c) => c.type === 3),
   'sin canales: sin los links que no se encuentran ni Saludar (no hay dónde); el premio y el menú siguen');
 
 console.log('\nla de varios y el aviso a los Recibidores\n');
@@ -140,9 +120,9 @@ if (fs.existsSync(RCP)) {
   'las cuatro que ya tenía el recibidor son las MISMAS (`RESPUESTAS`, decoradas igual)');
   ok(urls('competir').includes(`https://discord.com/channels/${DRA}/1500690475089399858`) && urls('competir').includes(`https://discord.com/channels/${DRA}/1516285712805265519`)
     && urls('staff').join() === `https://discord.com/channels/${DRA}/1501046162025611285`
-    && urls('cyphers').join() === `https://discord.com/channels/${DRA}/1575818727922999296,https://discord.com/channels/${DRA}/1516285712805265519`
+    && urls('cyphers').join() === `https://discord.com/channels/${DRA}/1575818733174136842,https://discord.com/channels/${DRA}/1516285712805265519`
     && urls('ligas').join() === `https://underlegends.pages.dev/freestyle-rap/ligas,https://underlegends.pages.dev/freestyle-rap/ranking/ascensos,https://discord.com/channels/${DRA}/1575826038351593573`,
-  'y sus links: eventos-hoy y nuevos, postulaciones, el cypher de primeros pasos, las ligas y el ascenso de la página y el foro', JSON.stringify(urls('ligas')));
+  'y sus links: eventos-hoy y nuevos, postulaciones, el cypher de boombap, las ligas y el ascenso de la página y el foro', JSON.stringify(urls('ligas')));
   ok((RC.dudaMsg('nada:1:2:3:4').flags & 64) && textos(RC.dudaMsg('x')).includes('No pude'), 'una opción que no existe: el aviso de siempre, sólo para quien tocó');
   const fin = Date.UTC(2026, 11, 12, 18);
   const P = (j) => textos(RC.premioMsg(j, '1506094409438199988'));
@@ -253,7 +233,7 @@ const anot = pedidos.find((p) => p.url.endsWith('/recibidor-entro'));
 ok(anot && anot.h['x-lg-ciclo'] === 'k' && JSON.stringify(anot.cuerpo) === `{"g":"${DRA}","canal":"1498326090169712812","nuevos":["${NUEVO}"]}`
   && avi && botonesDe(avi.cuerpo).some((b) => b.custom_id === 'rcb:' + NUEVO) && botonesDe(avi.cuerpo).some((b) => /\/1498326090169712812\/9\d+$/.test(b.url || '')),
 'al minuto: el Worker lo anota (con la clave del ciclo) y el aviso trae «Lo recibo yo» y el link a SU bienvenida');
-ok(en(C.bienvenida)[0].cuerpo.components[0].content.includes('#2942') && w.log.every((l) => !l.includes(NUEVO)), 'su #N es el del servidor al entrar, y el log no dice quién es');
+ok(textos(en(C.bienvenida)[0].cuerpo).includes('#2942') && w.log.every((l) => !l.includes(NUEVO)), 'su #N es el del servidor al entrar, y el log no dice quién es');
 
 // otro servidor, un bot
 pedidos.length = 0;

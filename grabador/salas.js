@@ -5,7 +5,7 @@
 // Dlx, 14/12/2026: *«que cada canal de voz tenga su panel… en el cypher, si alguien se une, que se muestre su turno al rapear:
 // el líder es el número 1, el segundo que se une es el 2…»*.
 //
-// ⚠️ SÓLO DRA y sólo sus canales de voz que se llaman «cypher» (`esSala()`): el 1v1, el Rey de la Pista, la charla, los de
+// ⚠️ SÓLO DRA y sólo sus canales de voz que se llaman «cypher» o «24/7» (`esSala()`): el 1v1, el Rey de la Pista, la charla, los de
 // staff y la reunión del equipo de cyphers no son salas. ⚠️ Como mucho un envío por sala cada `ENTRE_MS` (alguien que entra y sale diez veces no son diez
 // envíos), y nada que no cambió. `SALAS=0` en Railway lo apaga.
 import { Events } from 'discord.js';
@@ -13,9 +13,10 @@ import { Events } from 'discord.js';
 export const GUILD_DRA = '841017460341604382';
 export const ENTRE_MS = 4000;
 const TIPOS_VOZ = new Set([2, 13]);
-/** ¿Es una sala de cypher? Un canal de voz de DRA con «cypher» en el nombre. Pura. */
+/** ¿Es una sala de cypher? Un canal de voz de DRA con «cypher» o «24/7» en el nombre. Pura. */
+//: «24/7» desde el 22/12/2026: Dlx le cambió el nombre a «cypher avanzado» por «【🔥】boombap 24/7» y la sala se quedó sin turnos
 //: ⚠️ «🔊 Reunión cyphers» (la del equipo, herramientas/cyphers_area.py) NO es una sala: ahí no se tocan apodos
-export const esSala = (ch) => { const n = String((ch && ch.name) || '').normalize('NFKD'); return !!ch && TIPOS_VOZ.has(ch.type) && /cypher/i.test(n) && !/reuni/i.test(n); };
+export const esSala = (ch) => { const n = String((ch && ch.name) || '').normalize('NFKD'); return !!ch && TIPOS_VOZ.has(ch.type) && /cypher|24\s*\/\s*7/i.test(n) && !/reuni/i.test(n); };
 
 /** La gente de una sala (sin bots), con su hora de llegada (`llegadas`: Map id → ms). Pura sobre lo que se le pasa. */
 export function genteDe(miembros, llegadas, ahora) {
