@@ -406,7 +406,12 @@
 },
 "velatz": {
 "rg": "C",
-"c": []
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "cronox": {
 "rg": "D",
@@ -3040,41 +3045,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-02T03:03:54Z",
-"quien": [
-"SULTAN"
-],
-"rg": "E",
-"primero": true
-},
-{
-"tipo": "rango",
-"t": "2026-11-02T03:03:54Z",
-"quien": [
-"Gus"
-],
-"rg": "E",
-"primero": true
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-02T03:03:54Z",
-"quien": [
-"Gus"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "rango",
-"t": "2026-11-02T06:03:32Z",
-"quien": [
-"EmiZor"
-],
-"rg": "D",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-11-02T07:33:14Z",
@@ -6667,6 +6637,38 @@
 ],
 "rg": "D",
 "primero": false
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-23T09:24:41Z",
+"quien": [
+"Velatz"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-23T09:24:41Z",
+"quien": [
+"Velatz"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-23T09:24:41Z",
+"quien": [
+"Velatz"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-23T09:24:41Z",
+"quien": [
+"Velatz"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
