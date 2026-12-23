@@ -404,6 +404,19 @@ def _url_foto(i):
     return 'https://assets.freestylestats.com/assets/' + i if i and re.match(r'^[0-9a-f-]{20,}$', str(i)) else ''
 
 
+# Las selecciones del Mundial de freestyle. En la gran final (12/12/2026) la llave escribió «Chile» contra «México», un
+# nombre por lado, así que pasaba por un 1 contra 1 y dieciséis países entraron al ranking como si fueran personas.
+SELECCIONES = {_norm(x) for x in (
+    'Argentina', 'Bolivia', 'Brasil', 'Chile', 'Colombia', 'Costa Rica', 'Cuba', 'Ecuador', 'El Salvador', 'España',
+    'Estados Unidos', 'Guatemala', 'Honduras', 'México', 'Nicaragua', 'Panamá', 'Paraguay', 'Perú', 'Puerto Rico',
+    'República Dominicana', 'Uruguay', 'Venezuela')}
+
+
+def _entre_selecciones(lados):
+    """País contra país. Se piden LOS DOS: alguien puede llamarse Cuba, pero no rapea contra Honduras."""
+    return len(lados) == 2 and all(len(x['nombres']) == 1 and _norm(x['nombres'][0]) in SELECCIONES for x in lados)
+
+
 def _quien(lado, perfiles, avisos, donde):
     """El perfil de un lado: por la foto, si no por el nombre, y si no por parecido con los de la jornada."""
     por_foto, por_nombre, freestylers = perfiles
@@ -504,6 +517,9 @@ def jornada(pagina, url, fecha=None):
             continue
         lista = next((v for v in buenas if v[1] == 'li'), buenas[0])
         a, b = lista[2]
+        if _entre_selecciones(lista[2]):
+            raras.setdefault('que no son 1 contra 1', []).append('%s vs %s' % (a['nombres'][0], b['nombres'][0]))
+            continue
         marca = [a['marca'], b['marca']]
         votos = [a['votos'][0] if len(a['votos']) == 1 else None, b['votos'][0] if len(b['votos']) == 1 else None]
         for otra in buenas:     # lo que falte en una vista puede estar en la otra (la llave pinta la barra)
@@ -926,6 +942,12 @@ def _self_check():
         nonlocal mal
         mal += not c
         print('   %s %s%s' % ('✅' if c else '🔴', q, ('  ' + str(extra)[:300]) if extra and not c else ''))
+
+    lado = lambda n: {'nombres': [n]}
+    ok(_entre_selecciones([lado('Chile'), lado('México')]) and _entre_selecciones([lado('República Dominicana'), lado('PERU')]),
+       'país contra país no es una batalla de dos personas')
+    ok(not _entre_selecciones([lado('Cuba'), lado('Aczino')]) and not _entre_selecciones([lado('Mecha'), lado('Chuty')]),
+       'una persona con nombre de país sí cuenta')
 
     def caso(nombre):
         with open(os.path.join(CASOS, nombre), 'rb') as fh:
