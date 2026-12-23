@@ -1574,6 +1574,34 @@ const ok = (cond, que, det) => {
     const sesDe = async (quien, n) => (await (await o.sesion('/sesion/nueva', Object.assign({ quien }, n ? { n } : {}))).json()).ses;
     const sP = await sesDe('5555555', 'Pepe');
     const sD = await sesDe(A.DUENO, 'Dlx');
+    // 🔁 LA SESIÓN NO SE VENCE MIENTRAS ENTRES (22/12/2026): se corre a `SESION_DIAS` desde hoy, una vez por día, y sólo si
+    // se pide alargar; una vencida no revive
+    {
+      const DIA = 86400000, sV = await sesDe('5555556');
+      const vence = () => o.sql.exec('SELECT vence FROM sesiones WHERE quien = ?', '5555556').toArray()[0].vence;
+      const pon = (t) => o.sql.exec('UPDATE sesiones SET vence = ? WHERE quien = ?', t, '5555556');
+      const pide = async (x) => { const r = await o.sesion('/sesion/quien', Object.assign({ ses: sV }, x)); return { s: r.status, j: await r.json() }; };
+      ok(!(await pide({ alarga: 1 })).j.r, 'recién entrado no hace falta alargarla');
+      const vieja = Date.now() + 2 * DIA;
+      pon(vieja);
+      ok(!(await pide({})).j.r && vence() === vieja, 'sin pedirlo, no se alarga (las rutas que no reponen la cookie)');
+      const a1 = await pide({ alarga: 1 });
+      ok(a1.j.quien === '5555556' && a1.j.r === 1 && vence() > Date.now() + (A.SESION_DIAS - 1) * DIA, 'a dos días de vencer, vuelve a durar entera');
+      ok(!(await pide({ alarga: 1 })).j.r, 'y el mismo día no escribe otra vez');
+      pon(Date.now() - 1000);
+      ok((await pide({ alarga: 1 })).s === 404, 'una vencida no revive');
+      o.sql.exec('DELETE FROM sesiones WHERE quien = ?', '5555556');
+      // diez dispositivos: el undécimo cierra el que hace más que no se usa, no el más viejo
+      const once = [];
+      for (let i = 0; i < 10; i++) once.push(await sesDe('5555556'));
+      const hs = o.sql.exec('SELECT h FROM sesiones WHERE quien = ? ORDER BY rowid', '5555556').toArray().map((x) => x.h);
+      o.sql.exec('UPDATE sesiones SET t = t - 999999, vence = vence + 5000 WHERE h = ?', hs[0]);
+      o.sql.exec('UPDATE sesiones SET vence = vence - 9999999 WHERE h = ?', hs[5]);
+      await sesDe('5555556');
+      const quedan = o.sql.exec('SELECT h FROM sesiones WHERE quien = ?', '5555556').toArray().map((x) => x.h);
+      ok(quedan.length === 10 && quedan.includes(hs[0]) && !quedan.includes(hs[5]), 'el undécimo dispositivo cierra el que no se usa, no el celular de siempre');
+      o.sql.exec('DELETE FROM sesiones WHERE quien = ?', '5555556');
+    }
     const st = async (d) => (await o.aqui(d)).status;
     ok(await st({ k: 'pepepestana1', s: 'ranking', ses: sP }) === 200 && await st({ k: 'sincuenta001', s: 'inicio' }) === 200
       && await st({ k: 'pepepestana1', s: 'tienda', ses: sP }) === 200 && await st({ k: 'dlxpestana01', s: 'inicio', ses: sD }) === 200

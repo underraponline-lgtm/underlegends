@@ -324,7 +324,7 @@ function cerrarSesion() {
   BILL = null;
   VERIF = null;
   fetch('/api/cuenta/salir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
-    .catch(function () { /* se cierra sola a los 30 días */ });
+    .catch(function () { /* queda sin usar y se borra sola (ver `SESION_DIAS`) */ });
 }
 /* ⚠️ «SALIR» SUELTA TAMBIÉN LOS AVISOS DE ESTE DISPOSITIVO. En uno compartido,
    el que entraba después seguía recibiendo los avisos del anterior (revisión

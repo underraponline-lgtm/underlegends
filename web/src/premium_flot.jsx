@@ -13,17 +13,21 @@
 // ⚠️ LA × LO GUARDA 3 DÍAS EN ESTE DISPOSITIVO (`lg:prueba-flot`); reclamarla, para siempre.
 // ⚠️ SIN VENTANA AL CENTRO, a propósito: el que llega nuevo ya ve la bienvenida, el tutorial y la pista de nuevos, y el «¡Subiste!»
 // y «Tu batalla ya tiene video» también son ventanas. Una más al verificarse se pisaba con esas; la tarjeta espera su turno.
+// 🔑 Y SI TU SESIÓN SE CERRÓ, ESTO PRIMERO (22/12/2026, Dlx: «no se van a dar cuenta que perdieron su acceso»): la página
+// recuerda tu nombre aunque la sesión ya no valga, así que parecía que seguías adentro. Sale en este mismo lugar, en vez del
+// Premium y no además, también a Dlx. Su × es por un día y no toca la del Premium.
 // 🧪 `?prev=prueba` (queda `lg:prev-prueba`; `?noprev=prueba` lo saca): se ve siempre, también Dlx, sin la × de 3 días y sin
 // reclamar nada de verdad. Para mirarla.
 import { useEffect, useRef, useState } from 'react';
 import { DUENO } from './liga.js';
-import { accion } from './piezas.jsx';
+import { Ico, accion } from './piezas.jsx';
 import { usePase } from './pase.js';
 import { useTapado } from './anima.js';
 import { PRUEBA_DIAS, estadoPrueba, useReclamarPrueba } from './premium_prueba.jsx';
 
 const CLAVE = 'lg:prueba-flot';
 const TRES_DIAS = 3 * 86400000;
+const CLAVE_SES = 'lg:sesion-flot';
 const ESPERA = 4000;
 // lo que ya está encima de la página: con algo de esto, la tarjeta espera (y si sale después, el CSS la esconde)
 const VENTANAS = '.rc, .rc-velo, [aria-modal="true"], dialog[open], .hv-ov, .vk,.x-menu, .tv-velo, .ps-velo, .nvp-velo, .vid-fondo, '
@@ -52,17 +56,18 @@ export function PruebaFlotante({ dc, pagina, sub }) {
   const P = usePase(!!dc);
   const real = estadoPrueba(dc, P);
   // con la vista de prueba: la de quien puede (con cuenta) o la de sin cuenta, pase lo que pase
-  const que = prev ? (dc ? 'puede' : 'entrar') : (dueno || (P && P.sinSesion) ? null : real);
-  const ofrece = que === 'puede' || que === 'verificar' || que === 'entrar';
+  const que = prev ? (dc ? 'puede' : 'entrar') : P && P.sinSesion ? (dc ? 'sesion' : null) : dueno ? null : real;
+  const ofrece = que === 'puede' || que === 'verificar' || que === 'entrar' || que === 'sesion';
   const dias = (P && P.prueba && P.prueba.dias) || PRUEBA_DIAS;
   const [cerrada, setCerrada] = useState(() => !prev && cerradaHasta() > Date.now());
+  const [sesCerrada, setSesCerrada] = useState(() => Number(leer(CLAVE_SES)) > Date.now());
   const [lista, setLista] = useState(false);
   const [hecha, setHecha] = useState(false);
   const [aviso, setAviso] = useState('');
   const { ocup, msg, reclamar } = useReclamarPrueba();
   const marca = useRef(null);
   const fuera = NO_VA(pagina, sub);
-  const quiere = ofrece && !cerrada && !fuera && !tapado;
+  const quiere = ofrece && !(que === 'sesion' ? sesCerrada : cerrada) && !fuera && !tapado;
 
   // 👀 4 s seguidos con la página a la vista y sin otra ventana encima; si aparece una, la cuenta vuelve a empezar
   useEffect(() => {
@@ -92,6 +97,22 @@ export function PruebaFlotante({ dc, pagina, sub }) {
     );
   }
   if (!quiere || !lista) return <span ref={marca} hidden />;
+
+  if (que === 'sesion') {
+    const luego = () => { poner(CLAVE_SES, String(Date.now() + 86400000)); setSesCerrada(true); };
+    return (
+      <aside className="pfl" data-pie-fijo data-prueba-flot="sesion" aria-labelledby="pfl-t" ref={marca}
+        onKeyDown={(ev) => { if (ev.key === 'Escape') luego(); }}>
+        <span className="pfl-ic" aria-hidden="true"><Ico n="candado" t={28} /></span>
+        <div className="pfl-tx">
+          <b id="pfl-t">Tu sesión se cerró</b>
+          <small>Entra otra vez con Discord para ver lo tuyo. Desde ahora queda abierta mientras sigas viniendo.</small>
+          <span className="pfl-acc"><button type="button" className="btn verde chico" onClick={accion.entrar}>Entrar con Discord</button></span>
+        </div>
+        <button type="button" className="pfl-x" aria-label="Cerrar: no mostrar hoy" title="No mostrar hoy" onClick={luego}>×</button>
+      </aside>
+    );
+  }
 
   const cerrar = () => { if (!prev) poner(CLAVE, String(Date.now() + TRES_DIAS)); setCerrada(true); };
   const tomar = async () => {

@@ -345,6 +345,10 @@ async function delBorde(ctx, url, ttl, pedir, cab, fresco) {
   return new Response(cuerpo, { status: r.status, headers: r.status === 200 ? cab : { ...cab, 'cache-control': 'no-store' } });
 }
 
+// 🔁 la sesión que el Worker acaba de alargar: la misma cookie, con su tiempo entero otra vez. ⚠️ Igual que
+// `cookieSesion()` y `SESION_DIAS` de bot/avisos.js (Pages no los puede importar; lo vigila bot/probar_local.mjs)
+const cookieDeNuevo = (ses) => `lg_ses=${ses}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${400 * 86400}`;
+
 function sesion(req) {
   const m = /(?:^|;\s*)lg_ses=([A-Za-z0-9_-]{30,100})/.exec(req.headers.get('cookie') || '');
   return m ? m[1] : '';
@@ -496,6 +500,7 @@ async function avisos(req, url, ctx) {
   if (CREW_ACCION[url.pathname] && r.ok) {
     try { await caches.default.delete(new Request(url.origin + '/__borde/api/avisos/crews', { method: 'GET' })); } catch (e) { /* sin caché */ }
   }
+  if (r.headers.get('x-lg-ses-nueva') === '1' && sesion(req)) cab['set-cookie'] = cookieDeNuevo(sesion(req));
   return new Response(r.body, { status: r.status, headers: cab });
 }
 

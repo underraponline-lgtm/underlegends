@@ -7146,7 +7146,14 @@ export async function discordDe(t) {
 // es un número al azar que sólo existe en el objeto, no una firma. Y el
 // objeto guarda su hash, no el número: una copia de la base no sirve para
 // entrar.
-export const SESION_DIAS = 30;
+//
+// 🔁 Y NO SE VENCE MIENTRAS ENTRES (22/12/2026, Dlx: «yo te dije que no se venza… no se van a dar cuenta que perdieron su
+// acceso»). Eran 30 días fijos desde la entrada, aunque vinieras todos los días, y la página recuerda tu nombre aparte
+// (`lg:dc`, que no vence): te veías adentro y arriba decía «Entrar con Discord». Ahora cada día que la usas vuelve a
+// durar `SESION_DIAS` desde hoy, en el objeto Y en la cookie: el objeto lo dice (`r: 1`, una vez por día), `quienPide()`
+// marca el pedido, `rutaAvisos` sale con `x-lg-ses-nueva` (worker.js) y el proxy de Pages repone la cookie. 400 días es
+// el máximo que un navegador guarda una cookie: se cierra sólo con «Salir» o tras más de un año sin venir.
+export const SESION_DIAS = 400;
 export const COOKIE = 'lg_ses';
 
 /** El `Set-Cookie` de la sesión; con `segundos` 0, la borra. */
@@ -7178,11 +7185,21 @@ const sesDe = (req) => {
   return /^[A-Za-z0-9_-]{30,100}$/.test(s) ? s : '';
 };
 
-/** El Discord ID de la sesión de este pedido, o `''`. */
-export async function sesionDe(env, req) {
+// 🔁 los pedidos cuya sesión se alargó recién: su respuesta lleva la marca para que Pages reponga la cookie
+const ALARGADAS = new WeakSet();
+/** ¿La sesión de este pedido se alargó hoy con él? (ver `SESION_DIAS`) */
+export const sesionAlargada = (req) => ALARGADAS.has(req);
+
+/**
+ * El Discord ID de la sesión de este pedido, o `''`. `alarga`: que además la renueve. ⚠️ Sólo lo pide `quienPide()`: sus
+ * rutas (`/avisos/*`) son las que en Pages reponen la cookie. Si la alargara otra ruta, el objeto daría el día por hecho
+ * y la cookie del navegador vencería igual.
+ */
+export async function sesionDe(env, req, alarga = false) {
   const ses = sesDe(req);
   if (!ses) return '';
-  const r = await alObjetoSesion(env, 'quien', { ses });
+  const r = await alObjetoSesion(env, 'quien', alarga === true ? { ses, alarga: 1 } : { ses });
+  if (r && r.r === 1) ALARGADAS.add(req);
   return r && /^[0-9]{5,25}$/.test(String(r.quien || '')) ? String(r.quien) : '';
 }
 
@@ -7225,7 +7242,7 @@ export async function sesionFin(env, req) {
  */
 export async function quienPide(req, env, d) {
   const t = String((d && d.token) || '');
-  const q = t ? await discordDe(t) : { id: await sesionDe(env, req) };
+  const q = t ? await discordDe(t) : { id: await sesionDe(env, req, true) };
   // 🧾 con QUÉ pidió (23/11/2026): es la puerta de todo lo de la página con cuenta, así que alcanza con anotarlo acá
   if (q.id) { await anotarUso(env, q.id, 'web', accionWeb(req)); return { id: q.id }; }
   if (q.error === 'ocupado') return { error: 'discord_ocupado', estado: 503 };
@@ -22893,9 +22910,10 @@ export class Avisos {
       this.sql.exec('INSERT INTO sesiones (h, quien, t, vence) VALUES (?, ?, ?, ?)', await hash(ses),
         String(d.quien), ahora, vence);
       // 🛡️ COMO MUCHO DIEZ POR PERSONA (04/10/2026, la lista de seguridad): `/cuenta` en un bucle con un permiso bueno
-      // llenaba la tabla. Diez son diez dispositivos; entrar en el undécimo cierra la más vieja
+      // llenaba la tabla. Diez son diez dispositivos; entrar en el undécimo cierra el que hace más que no se usa
+      // (por `vence`, que se corre con el uso: por `t` caía el celular de siempre, 22/12/2026)
       this.sql.exec('DELETE FROM sesiones WHERE quien = ? AND h NOT IN ' +
-        '(SELECT h FROM sesiones WHERE quien = ? ORDER BY t DESC LIMIT 10)', String(d.quien), String(d.quien));
+        '(SELECT h FROM sesiones WHERE quien = ? ORDER BY vence DESC, t DESC LIMIT 10)', String(d.quien), String(d.quien));
       // 🪪 y su nombre de Discord, para «quién está en la página» (23/11/2026, ver `cuenta_nombre`)
       const n = typeof d.n === 'string' ? d.n.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40) : '';
       if (n && !FUERA_DE_NUMEROS.has(String(d.quien))) {
@@ -22907,8 +22925,12 @@ export class Avisos {
     if (!/^[A-Za-z0-9_-]{30,100}$/.test(String(d.ses || ''))) return json({ error: 'faltan datos' }, 400);
     const h = await hash(String(d.ses));
     if (ruta === '/sesion/quien') {
-      const f = this.sql.exec('SELECT quien FROM sesiones WHERE h = ? AND vence > ?', h, ahora).toArray()[0];
-      return f ? json({ quien: f.quien }) : json({ error: 'no' }, 404);
+      const f = this.sql.exec('SELECT quien, vence FROM sesiones WHERE h = ? AND vence > ?', h, ahora).toArray()[0];
+      if (!f) return json({ error: 'no' }, 404);
+      // 🔁 una vez por día y no en cada pedido: es una fila escrita (ver `SESION_DIAS`)
+      const toca = d.alarga === 1 && f.vence < ahora + (SESION_DIAS - 1) * DIA_MS;
+      if (toca) this.sql.exec('UPDATE sesiones SET vence = ? WHERE h = ?', ahora + SESION_DIAS * DIA_MS, h);
+      return json(toca ? { quien: f.quien, r: 1 } : { quien: f.quien });
     }
     if (ruta === '/sesion/fin') {
       this.sql.exec('DELETE FROM sesiones WHERE h = ?', h);

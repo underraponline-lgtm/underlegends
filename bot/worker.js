@@ -43,7 +43,7 @@ import { colorChat, visualRed, DROP_TITULOS, pedirDibujo, conNuevos } from './av
 // 🗳️ votar las encuestas desde Discord con las mismas reglas que la página (15/12/2026). Ver bot/sorteos_dc.js
 import { validarVoto, encuestasMesSv } from './avisos.js';
 import { Avisos, CRON_VIGIA, rutaAvisos, vigilar, marcarDisparo, olvidarAvisos, discordDe, sesionNueva, guardarServidores,
-  sesionFin, sesionDe, cookieSesion, SESION_DIAS } from './avisos.js';
+  sesionFin, sesionDe, cookieSesion, SESION_DIAS, sesionAlargada } from './avisos.js';
 // 🛡️ el anti-raid (18/10/2026): `/antiraid` y sus botones. La vuelta de cada minuto vive en el objeto (avisos.js)
 import * as AR from './antiraid.js';
 import * as AP from './apodo.js';
@@ -2319,7 +2319,7 @@ async function miraDe(env, id) {
 async function cuentaMira(req, env) {
   const h = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
   const id = await sesionDe(env, req);
-  // 🔑 sin sesión (venció a los 30 días) es 401, no «sin perfil»: la página lo guardaba un día y le decía «no encontramos
+  // 🔑 sin sesión (venció o la cerró) es 401, no «sin perfil»: la página lo guardaba un día y le decía «no encontramos
   // tu perfil» a alguien que sí tiene `dn:` (13/11/2026)
   if (!id) return new Response(JSON.stringify({ error: 'sesion' }), { status: 401, headers: h });
   return new Response(JSON.stringify({ mira: await miraDe(env, id) }), { headers: h });
@@ -5966,7 +5966,14 @@ export default {
     }
     if (camino === '/avisos/numeral') return numeralPagina(req, env);
     if (camino === '/avisos/apodo') return apodoPagina(req, env);
-    if (camino.startsWith('/avisos/')) return rutaAvisos(req, env, camino);
+    if (camino.startsWith('/avisos/')) {
+      const ra = await rutaAvisos(req, env, camino);
+      if (!sesionAlargada(req)) return ra;
+      // 🔁 la sesión se alargó con este pedido: se lo dice a Pages, que repone la cookie (ver `SESION_DIAS` en avisos.js)
+      const con = new Response(ra.body, ra);
+      con.headers.set('x-lg-ses-nueva', '1');
+      return con;
+    }
     // 🔑 «MI CUENTA» CON DISCORD: ver `cuentaDiscord()`
     if (camino === '/cuenta' && req.method === 'POST') return cuentaDiscord(req, env);
     // 🔑 «SALIR» CIERRA LA SESIÓN: la borra del objeto y la cookie del navegador

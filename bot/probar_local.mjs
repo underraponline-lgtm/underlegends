@@ -3455,7 +3455,7 @@ console.log('\nLA SESIÓN: ENTRAR CON DISCORD UNA VEZ\n');
 {
   // 🔴 Dlx, 28/09/2026: «cada vez que presiono para votar me redirige a
   // DISCORD… lo hice miles de veces». Ahora entrar deja una sesión (cookie
-  // HttpOnly, 30 días) y un Discord que no contesta NO es un permiso malo.
+  // HttpOnly) y un Discord que no contesta NO es un permiso malo.
   const idDe = (ms, n = 3) => String((BigInt(ms - 1420070400000) << 22n) + BigInt(n));
   const VIEJO = idDe(Date.parse('2018-03-01T00:00:00Z'));
   const SES = 'a'.repeat(43);
@@ -3501,7 +3501,7 @@ console.log('\nLA SESIÓN: ENTRAR CON DISCORD UNA VEZ\n');
   const ck = rc.headers.get('set-cookie') || '';
   ok('entrar con Discord deja la sesión en una cookie HttpOnly, Strict y sólo para /api',
      rc.status === 200 && ck.startsWith('lg_ses=' + SES) && /HttpOnly/.test(ck) && /SameSite=Strict/.test(ck) &&
-     /Path=\/api/.test(ck) && /Max-Age=2592000/.test(ck), ck);
+     /Path=\/api/.test(ck) && /Max-Age=34560000/.test(ck), ck);
   discordDa = 503;
   rc = await worker.fetch(new Request('https://x/cuenta', { method: 'POST',
     body: JSON.stringify({ token: 'permisoBueno1234567890' }) }), env, ctx);
@@ -3529,6 +3529,31 @@ console.log('\nLA SESIÓN: ENTRAR CON DISCORD UNA VEZ\n');
   ok('y el Set-Cookie del Worker le llega al navegador', (rp.headers.get('set-cookie') || '').startsWith('lg_ses='));
   await proxy.fetch(new Request('https://underlegends.pages.dev/api/avisos/votar', { method: 'POST', body: '{}' }), envP);
   ok('sin cookie, no inventa ninguna sesión', fue && !fue.h['x-lg-ses']);
+  // 🔁 LA SESIÓN SE ALARGA SOLA (22/12/2026, Dlx: «que no se venza»): del objeto a la cookie, de punta a punta
+  const avisosM = await import('./avisos.js');
+  let alarga = 1, pidio = null;
+  env.AVISOS = { idFromName: () => 'liga', get: () => ({ fetch: async (url, opc) => {
+    if (String(url).endsWith('/sesion/quien')) {
+      pidio = JSON.parse(opc.body);
+      return new Response(JSON.stringify(alarga ? { quien: VIEJO, r: 1 } : { quien: VIEJO }), { status: 200 });
+    }
+    return new Response('{"ok":true}', { status: 200 });
+  } }) };
+  const alWorker = () => worker.fetch(new Request('https://x/avisos/pase', { method: 'POST', body: '{}', headers: { 'x-lg-ses': SES } }), env, ctx);
+  let rw = await alWorker();
+  ok('el Worker pide alargarla y marca la respuesta', pidio && pidio.alarga === 1 && rw.headers.get('x-lg-ses-nueva') === '1', JSON.stringify(pidio));
+  alarga = 0;
+  rw = await alWorker();
+  ok('si ese día ya se alargó, no hay marca', !rw.headers.get('x-lg-ses-nueva'));
+  const porPages = async (marca, cookie) => {
+    globalThis.fetch = async () => new Response('{"ok":true}', { status: 200, headers: marca ? { 'x-lg-ses-nueva': '1' } : {} });
+    const x = await proxy.fetch(new Request('https://underlegends.pages.dev/api/avisos/pase', { method: 'POST', body: '{}',
+      headers: cookie ? { cookie: 'lg_ses=' + SES } : {} }), envP);
+    return x.headers.get('set-cookie') || '';
+  };
+  ok('Pages repone la cookie, igual a la de entrar (mismo tiempo y mismas defensas)',
+     await porPages(true, true) === avisosM.cookieSesion(SES, avisosM.SESION_DIAS * 86400), await porPages(true, true));
+  ok('sin la marca, o sin cookie, Pages no toca nada', !(await porPages(false, true)) && !(await porPages(true, false)));
   globalThis.fetch = antesF;
   env.AVISOS = antesA;
   delete PUESTO.encuestas;
