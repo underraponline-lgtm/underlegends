@@ -106,13 +106,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "a0d483fd6fd178db",
+   "firma": "902d127e05ee1e48",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-3eb2a753e1.png",
    "img_h": "3eb2a753e1",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-22T21:06:56Z",
+   "t": "2026-12-23T22:05:51Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -158,13 +158,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "198b8c14569fa07c",
+   "firma": "ec8247a4b9869676",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-3614cab08f.png",
    "img_h": "3614cab08f",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-21T16:28:13Z",
+   "t": "2026-12-23T22:05:47Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "bbb6cfe2ebdfec0d",
+ "info_h": "19909312a2243759",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -545,13 +545,13 @@
    "titulo": "[DDF] Dimensión del Freestyle"
   },
   "DDS": {
-   "firma": "54f1b12c4873f96e",
+   "firma": "abfadc636c528049",
    "hilo": "1576365349841010940",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dds-944b4b678f.png",
    "img_h": "944b4b678f",
    "mas": [],
    "msg": "1576365349841010940",
-   "t": "2026-12-23T19:05:15Z",
+   "t": "2026-12-23T22:05:55Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -733,31 +733,31 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "3b6cf3f7c53b21f6",
+   "firma": "3a1a45b3fd0611b5",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-23T21:05:28Z",
+   "t": "2026-12-23T22:05:58Z",
    "tags": [
     "1501024646202523679"
    ],
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "426d6f966282b677",
+   "firma": "7147889bb46e97c5",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-20T19:05:39Z",
+   "t": "2026-12-23T22:05:53Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-23T21:05:30Z"
+ "t": "2026-12-23T22:05:59Z"
 }

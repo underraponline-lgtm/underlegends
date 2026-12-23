@@ -303,6 +303,27 @@
   [
    [
     [
+     "Soulb",
+     180,
+     22,
+     3,
+     1,
+     [
+      [
+       12,
+       "Marcos"
+      ],
+      [
+       10,
+       "K-Oz"
+      ],
+      [
+       10,
+       "Drakm"
+      ]
+     ]
+    ],
+    [
      "Snow",
      133,
      15,
@@ -341,27 +362,6 @@
       [
        9,
        "Shadow"
-      ]
-     ]
-    ],
-    [
-     "Soulb",
-     130,
-     20,
-     4,
-     2,
-     [
-      [
-       10,
-       "Drakm"
-      ],
-      [
-       17,
-       "LAST"
-      ],
-      [
-       11,
-       "Calíz"
       ]
      ]
     ],
@@ -1572,23 +1572,6 @@
      ]
     ],
     [
-     "El de los ojitos canábicos🇦🇲",
-     51,
-     2,
-     5,
-     2,
-     [
-      [
-       17,
-       "Marcos"
-      ],
-      [
-       15,
-       "K-Oz"
-      ]
-     ]
-    ],
-    [
      "Bohemio",
      48,
      5,
@@ -2145,6 +2128,27 @@
      ]
     ],
     [
+     "Marcos",
+     28,
+     10,
+     5,
+     1,
+     [
+      [
+       -12,
+       "Soulb"
+      ],
+      [
+       14,
+       "Tmax Turbo [PN]"
+      ],
+      [
+       -14,
+       "Saz"
+      ]
+     ]
+    ],
+    [
      "AbrahamH",
      27,
      9,
@@ -2204,27 +2208,6 @@
       [
        21,
        "Agus"
-      ]
-     ]
-    ],
-    [
-     "Marcos",
-     25,
-     10,
-     5,
-     1,
-     [
-      [
-       -17,
-       "El de los ojitos canábicos🇦🇲"
-      ],
-      [
-       14,
-       "Tmax Turbo [PN]"
-      ],
-      [
-       -14,
-       "Saz"
       ]
      ]
     ],
@@ -4557,8 +4540,8 @@
      0,
      [
       [
-       -15,
-       "El de los ojitos canábicos🇦🇲"
+       -10,
+       "Soulb"
       ],
       [
        -15,
@@ -6352,7 +6335,7 @@
      []
     ],
     [
-     "ColesCo 🇪🇸",
+     "ColesCo",
      0,
      0,
      5,
@@ -6488,7 +6471,7 @@
      []
     ],
     [
-     "Hamdullibah🇪🇸",
+     "Hamdullibah",
      0,
      0,
      5,
@@ -6776,14 +6759,6 @@
      []
     ],
     [
-     "Ulda 🇨🇴",
-     0,
-     0,
-     5,
-     0,
-     []
-    ],
-    [
      "Vlade",
      0,
      0,
@@ -6944,7 +6919,7 @@
   "Btrece": [
    833
   ],
-  "ColesCo 🇪🇸": [
+  "ColesCo": [
    833
   ],
   "Coyo 🇦🇷": [
@@ -6963,16 +6938,13 @@
   "EIDP": [
    830
   ],
-  "El de los ojitos canábicos🇦🇲": [
-   833
-  ],
   "Filosofico": [
    833
   ],
   "Gocho": [
    830
   ],
-  "Hamdullibah🇪🇸": [
+  "Hamdullibah": [
    833
   ],
   "JEIXDER": [
@@ -6983,6 +6955,9 @@
   ],
   "Juasmio": [
    832
+  ],
+  "Julda": [
+   833
   ],
   "K-Oz": [
    833
@@ -7043,7 +7018,8 @@
    830
   ],
   "Soulb": [
-   832
+   832,
+   833
   ],
   "Tam": [
    830
@@ -7052,9 +7028,6 @@
    830
   ],
   "Tmax Turbo [PN]": [
-   833
-  ],
-  "Ulda 🇨🇴": [
    833
   ],
   "Vandu": [
@@ -7268,7 +7241,6 @@
   "El J": 969,
   "El Motor V8 🇫🇷": 1025,
   "El Wachin": 1023,
-  "El de los ojitos canábicos🇦🇲": 1043,
   "El felpudo 974 🇨🇫": 976,
   "El felpudo 🇨🇳": 989,
   "El nahuelito": 992,
@@ -7413,7 +7385,7 @@
   "Julix🇧🇴": 997,
   "Jult": 920,
   "Jupiter": 957,
-  "K-Oz": 905,
+  "K-Oz": 907,
   "K1NGT0": 972,
   "KAIZ 2 🇦🇷": 988,
   "KARDIOLOGO": 989,
@@ -7532,7 +7504,7 @@
   "Makmah": 1139,
   "Malva": 941,
   "Manolito🇨🇴": 989,
-  "Marcos": 1013,
+  "Marcos": 1014,
   "Marcus": 972,
   "Mark98": 1070,
   "Marley🇦🇷": 1033,
@@ -7734,7 +7706,7 @@
   "Sombra": 1002,
   "Soneto": 996,
   "Sosa": 995,
-  "Soulb": 1036,
+  "Soulb": 1056,
   "Spartan": 975,
   "Status": 1008,
   "Steven🇨🇴": 1000,
@@ -10023,7 +9995,7 @@
    0,
    0
   ],
-  "ColesCo 🇪🇸": [
+  "ColesCo": [
    0,
    0,
    1500,
@@ -10077,15 +10049,6 @@
    0,
    0
   ],
-  "El de los ojitos canábicos🇦🇲": [
-   0,
-   0,
-   8438,
-   0,
-   0,
-   0,
-   0
-  ],
   "Filosofico": [
    0,
    0,
@@ -10104,7 +10067,7 @@
    0,
    0
   ],
-  "Hamdullibah🇪🇸": [
+  "Hamdullibah": [
    0,
    0,
    1500,
@@ -10135,6 +10098,15 @@
    0,
    5625,
    0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "Julda": [
+   0,
+   0,
+   1500,
    0,
    0,
    0,
@@ -10314,7 +10286,7 @@
   "Soulb": [
    0,
    5625,
-   0,
+   8438,
    0,
    0,
    0,
@@ -10342,15 +10314,6 @@
    0,
    0,
    3938,
-   0,
-   0,
-   0,
-   0
-  ],
-  "Ulda 🇨🇴": [
-   0,
-   0,
-   1500,
    0,
    0,
    0,
@@ -10416,19 +10379,19 @@
   "ALEFH": 1250,
   "Akus": 1250,
   "Btrece": 1500,
-  "ColesCo 🇪🇸": 1500,
+  "ColesCo": 1500,
   "Coyo 🇦🇷": 3750,
   "DarnBless": 1250,
   "Dominick": 4500,
   "Drakm": 5750,
   "EIDP": 2625,
-  "El de los ojitos canábicos🇦🇲": 8438,
   "Filosofico": 1500,
   "Gocho": 5000,
-  "Hamdullibah🇪🇸": 1500,
+  "Hamdullibah": 1500,
   "JEIXDER": 7686,
   "Jobaking": 4500,
   "Juasmio": 5625,
+  "Julda": 1500,
   "K-Oz": 3938,
   "LAST": 1250,
   "Leiter": 4500,
@@ -10448,11 +10411,10 @@
   "Rodas": 6375,
   "SINEDITSR": 2500,
   "Snow": 2625,
-  "Soulb": 5625,
+  "Soulb": 14062,
   "Tam": 2500,
   "ThaiXNova": 1250,
   "Tmax Turbo [PN]": 3938,
-  "Ulda 🇨🇴": 1500,
   "Vandu": 1250,
   "Xclusivo": 4500,
   "Yisus": 1250,

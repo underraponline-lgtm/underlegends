@@ -1061,11 +1061,12 @@
    "vencido": true
   },
   "ColesCo": {
+   "avisado": "2026-12-23",
    "chat": "2026-12-23",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-23T20:32:07+00:00",
-   "did": "",
+   "did": "494237451032854549",
    "evento": "(sin titulo)",
    "n": 833,
    "sv": "WOF",
@@ -1583,18 +1584,6 @@
    "vence": "2026-11-19T19:09:35+00:00",
    "vencido": true
   },
-  "El de los ojitos canábicos": {
-   "chat": "2026-12-23",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-23T20:32:07+00:00",
-   "did": "",
-   "evento": "(sin titulo)",
-   "n": 833,
-   "sv": "WOF",
-   "vence": "2026-12-30T20:32:07+00:00",
-   "vencido": false
-  },
   "El felpudo": {
    "avisado": "2026-11-17",
    "chat": "2026-11-18",
@@ -1857,6 +1846,7 @@
    "vencido": true
   },
   "Filosofico": {
+   "avisado": "2026-12-23",
    "chat": "2026-12-23",
    "con": null,
    "cumplido": "",
@@ -2179,11 +2169,12 @@
    "vencido": false
   },
   "Hamdullibah": {
+   "avisado": "2026-12-23",
    "chat": "2026-12-23",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-23T20:32:07+00:00",
-   "did": "",
+   "did": "1526314227864703151",
    "evento": "(sin titulo)",
    "n": 833,
    "sv": "WOF",
@@ -5171,18 +5162,6 @@
    "n": 620,
    "sv": "LKR",
    "vence": "2026-11-13T03:25:32+00:00",
-   "vencido": false
-  },
-  "Ulda": {
-   "chat": "2026-12-23",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-23T20:32:07+00:00",
-   "did": "",
-   "evento": "(sin titulo)",
-   "n": 833,
-   "sv": "WOF",
-   "vence": "2026-12-30T20:32:07+00:00",
    "vencido": false
   },
   "Un Pibe": {

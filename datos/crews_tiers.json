@@ -92,15 +92,6 @@
    0,
    0
   ],
-  "eldelosojitoscanabicos": [
-   0,
-   0,
-   8438,
-   0,
-   0,
-   0,
-   0
-  ],
   "filosofico": [
    0,
    0,
@@ -159,6 +150,15 @@
    0,
    5625,
    0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "julda": [
+   0,
+   0,
+   1500,
    0,
    0,
    0,
@@ -356,7 +356,7 @@
   "soulb": [
    0,
    5625,
-   0,
+   8438,
    0,
    0,
    0,
@@ -384,15 +384,6 @@
    0,
    0,
    3938,
-   0,
-   0,
-   0,
-   0
-  ],
-  "ulda": [
-   0,
-   0,
-   1500,
    0,
    0,
    0,
@@ -523,6 +514,9 @@
   ],
   "juasmio": [
    832
+  ],
+  "julda": [
+   833
   ],
   "makmah": [
    832
@@ -853,7 +847,6 @@
   "dominick": 4500,
   "drakm": 5750,
   "eidp": 2625,
-  "eldelosojitoscanabicos": 8438,
   "filosofico": 1500,
   "gocho": 5000,
   "hamdullibah": 1500,
@@ -861,6 +854,7 @@
   "jeixder": 7686,
   "jobaking": 4500,
   "juasmio": 5625,
+  "julda": 1500,
   "koz": 3938,
   "last": 1250,
   "leiter": 4500,
@@ -882,11 +876,10 @@
   "romeo": 1250,
   "sineditsr": 2500,
   "snow": 2625,
-  "soulb": 5625,
+  "soulb": 14062,
   "tam": 2500,
   "thaixnova": 1250,
   "tmaxturbopn": 3938,
-  "ulda": 1500,
   "vandu": 1250,
   "xclusivo": 4500,
   "yisus": 1250

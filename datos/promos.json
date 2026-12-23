@@ -22,7 +22,7 @@
 },
 "canales_t": "2026-12-23T06:29:14Z",
 "ult": {
-"1498327465251045418": "1584593980686078034",
+"1498327465251045418": "1585416049648730253",
 "937392432276992010": "1584741123916693575",
 "1511963131880931338": "1582531921605300416",
 "1445948805710352514": "1530074145402912861",
@@ -30,6 +30,30 @@
 "1344154215924371508": "1510087018569404436"
 },
 "items": [
+{
+"id": "1585416049648730253-0",
+"t": "2026-12-23T21:57:21Z",
+"sv": "DRA",
+"quien": "IFX",
+"url": "https://www.youtube.com/watch?v=YQmc6cFsyNs",
+"plat": "yt",
+"vid": "YQmc6cFsyNs",
+"tit": "ISLA - INFLOX, REQUIEM",
+"de": "Inflox",
+"img": "https://i.ytimg.com/vi/YQmc6cFsyNs/hqdefault.jpg"
+},
+{
+"id": "1585416025158062243-0",
+"t": "2026-12-23T21:57:16Z",
+"sv": "DRA",
+"quien": "IFX",
+"url": "https://www.youtube.com/watch?v=pF3jBxLElE8",
+"plat": "yt",
+"vid": "pF3jBxLElE8",
+"tit": "EXOTICA - INFLOX",
+"de": "Inflox",
+"img": "https://i.ytimg.com/vi/pF3jBxLElE8/hqdefault.jpg"
+},
 {
 "id": "1584593980686078034-0",
 "t": "2026-12-21T15:30:45Z",
@@ -2056,6 +2080,16 @@
 "tit": "“Hatin on me” - Capp.19 | Shot by IwantJuan",
 "de": "Capp.19",
 "img": "https://i.ytimg.com/vi/QJ2qfo6hNUw/hqdefault.jpg"
+},
+"https://www.youtube.com/watch?v=YQmc6cFsyNs": {
+"tit": "ISLA - INFLOX, REQUIEM",
+"de": "Inflox",
+"img": "https://i.ytimg.com/vi/YQmc6cFsyNs/hqdefault.jpg"
+},
+"https://www.youtube.com/watch?v=pF3jBxLElE8": {
+"tit": "EXOTICA - INFLOX",
+"de": "Inflox",
+"img": "https://i.ytimg.com/vi/pF3jBxLElE8/hqdefault.jpg"
 },
 "https://www.youtube.com/playlist?list=PLJuSY6CKY1sI": {
 "tit": "ACHIMEGA 21 - DJ BOOTRAX",

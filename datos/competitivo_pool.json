@@ -6077,7 +6077,7 @@
   "T": 15,
   "V": 47,
   "wr": "46.7%",
-  "rch_act": 1,
+  "rch_act": 2,
   "rch_max": 3,
   "duel_v": 9,
   "duel_t": 24,
@@ -6102,7 +6102,7 @@
    "bestia": 2,
    "clasico": 4,
    "dg": 36,
-   "fg": 2,
+   "fg": 3,
    "fp": 4,
    "riv": 52,
    "venc": 31,
@@ -8398,12 +8398,12 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
-   "dg": 20,
+   "dg": 21,
    "fg": 1,
    "fp": 4,
    "mata": 1,
-   "riv": 34,
-   "venc": 18,
+   "riv": 36,
+   "venc": 19,
    "vengo": 3
   },
   "tg_p": {
@@ -8411,7 +8411,7 @@
    "paisesg": 7
   },
   "nac": {
-   "evn": 8,
+   "evn": 9,
    "evi": 30,
    "com": 3,
    "top": [
@@ -22723,7 +22723,7 @@
    "clasico": 3,
    "dg": 6,
    "fp": 1,
-   "riv": 22,
+   "riv": 23,
    "venc": 6,
    "vengo": 1
   },
@@ -22732,7 +22732,7 @@
    "paisesg": 4
   },
   "nac": {
-   "evn": 7,
+   "evn": 8,
    "evi": 14,
    "com": 1,
    "top": [

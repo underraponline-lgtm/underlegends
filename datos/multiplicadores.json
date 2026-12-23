@@ -2702,14 +2702,16 @@
    "semillero": {
     "nuevos": {
      "FFA": 8,
-     "SR": 1
+     "SR": 1,
+     "WOF": 4
     },
     "gente": {
      "FFA": 23,
      "SR": 1,
-     "DDF": 15
+     "DDF": 15,
+     "WOF": 10
     },
-    "gana": "FFA"
+    "gana": "WOF"
    },
    "meta_va": {
     "ACAD": 0,
@@ -2730,7 +2732,7 @@
     "SR": 1,
     "UFLUC": 0,
     "URBF": 0,
-    "WOF": 0
+    "WOF": 10
    }
   }
  ]
