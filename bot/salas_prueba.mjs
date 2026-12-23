@@ -21,14 +21,14 @@ ok(SA.APODO(1, 'Valen') === '🎤 1 · Valen' && [...SA.APODO(12, 'x'.repeat(60)
 ok(SA.sinTurno('🎤 3 · Dash') === 'Dash' && SA.sinTurno('🎤3 · Dash') === 'Dash' && SA.sinTurno('Dash') === 'Dash', 'el apodo sin el turno');
 ok(SA.limpio('【🎧】cypher intermedio') === 'Cypher intermedio', 'el nombre del canal sin la decoración');
 const deLados = (m) => { const r = V.medir(m, { filasAdentro: true }); return r.problemas.join(', '); };
-const SALAS4 = [['【🔥】boombap 24/7', 'boombap'], ['【🎙️】doble tempo 24/7', 'tempo'], ['【🎧】drill 24/7', 'drill'], ['【🌱】mix 24/7', 'mix'], ['【🎤】cypher', 'mix']];
+const SALAS4 = [['【🔥】boombap 24/7', 'boombap'], ['【🎙️】doble tempo 24/7', 'tempo'], ['【🎧】drill 24/7', 'drill'], ['【🌱】mix 24/7', 'mix'], ['【🎤】cypher', 'cypher'], ['【🎤】otra', 'mix']];
 for (const [n, k] of SALAS4) {
   const p = SA.panelMsg({ nombre: n, limite: 6 }), t = JSON.stringify(p);
   ok(!deLados(p) && SA.estiloDe(n)[1] === k && t.includes('/p_sala_' + k + '-') && ['mez', 'sal', 'ayu', 'lim', 'vot'].every((a) => t.includes('"cyp:' + a + '"'))
     && JSON.stringify(p.allowed_mentions) === '{"parse":[]}' && /"value":"6"[^}]*}?,"default":true/.test(t) && t.match(/"default":true/g).length === 1,
   'el panel de «' + SA.limpio(n) + '»: su portada, las cinco funciones, el límite puesto y nadie suena', deLados(p) || t);
 }
-ok(new Set(SA.ESTILOS.map((e) => e[2])).size === 4 && new Set(Object.values(SA.SALAS)).size === 4 && SA.SALA === SA.SALAS.boombap, 'cuatro salas, cuatro colores');
+ok(new Set(SA.ESTILOS.map((e) => e[2])).size === 5 && new Set(Object.values(SA.SALAS)).size === 4 && SA.SALA === SA.SALAS.boombap, 'cuatro salas 24/7 y la libre, cinco colores');
 
 let DatabaseSync = null;
 try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }

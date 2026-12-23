@@ -170,6 +170,7 @@ jobs:
           # 🎙️ PRUEBA TU MIC (22/12/2026): cuándo abre y cierra, la fila, y que la grabación siempre mande (sin red, con reloj de
           # mentira). Sólo si ya está: va con el grabador
           if [ -f grabador/prueba_mic_prueba.js ]; then node grabador/prueba_mic_prueba.js; fi
+          if [ -f grabador/guardia_prueba.js ]; then node grabador/guardia_prueba.js; fi
           # 👋 la bienvenida de DRA (28/11/2026): el texto de Dlx palabra por palabra, a quién suena, los botones, las sueltas, la
           # de varios y la oleada (la regla del anti-raid), y la memoria de discord.js (paquetes tirados y caché con tope)
           # (usa el discord.js de verdad, sin conectarse: 47 paquetes, sin nada que compilar)

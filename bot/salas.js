@@ -45,11 +45,14 @@ export const SALAS = { boombap: '1575818733174136842', tempo: '15850034200148746
 //: ⚠️ a dónde manda el bot a quien pregunta por «el cypher». Las de niveles (general, primeros pasos, intermedio, avanzado) ya no
 //: existen: quien necesite una sala la toma de acá, no escribe otro ID
 export const SALA = SALAS.boombap;
+export const PON_BEATS = '1515939185075163216';
 //: el estilo sale del NOMBRE del canal: portada (`p_sala_…`, bot/dragon_piezas.js), color y qué suena. La que no dice ninguno, la de mix
 export const ESTILOS = [
   [/boom ?bap/, 'boombap', 0xF0860C, 'Beats de **boombap** a toda hora.'],
   [/doble ?t(iem|em)po/, 'tempo', 0x6D3BFF, 'Beats de **doble tempo** a toda hora.'],
   [/drill/, 'drill', 0x1BA7D8, 'Beats de **drill** a toda hora.'],
+  // 🎤 la sala libre (Dlx, 22/12/2026): sin bot fijo, cada uno pone su beat con Jockie en 【💿】pon-beats
+  [/cypher/, 'cypher', 0xE0B010, 'Pon **tu beat** en <#' + PON_BEATS + '>: escribe `j!p` y el enlace.'],
   [/./, 'mix', 0xD6125F, 'Beats de **todos los estilos** a toda hora.'],
 ];
 export const estiloDe = (nombre) => ESTILOS.find(([re]) => re.test(limpio(nombre).normalize('NFKD').toLowerCase()));
