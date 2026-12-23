@@ -366,9 +366,6 @@
   "Choloma": {
    "servidor": "d777d545be0a:c08044536140:aa8232"
   },
-  "Chompi": {
-   "servidor": "79605ae09ff9:c08044536140:055f77"
-  },
   "Chop": {},
   "Cinexfilo": {
    "competitivo": "4dbaf801e300:f63914e91299",
@@ -1416,7 +1413,8 @@
    "servidor": "9c7ea13f6285:c08044536140:9397f6"
   },
   "MeteoroTG": {
-   "servidor": "fe03b7ddfaf0:c08044536140:15af16"
+   "servidor": "fe03b7ddfaf0:c08044536140:15af16",
+   "temporada": "c1966f02abf1:91320f70c1cf"
   },
   "MetriOdin": {
    "competitivo": "12a12548587a:f63914e91299",
@@ -2593,5 +2591,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-23T19:42:09+00:00"
+ "cuando": "2026-12-23T20:09:51+00:00"
 }
