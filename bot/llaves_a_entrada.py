@@ -1307,29 +1307,28 @@ ESPERAN_A_DLX = {
     # 🥊 22/12/2026: los que se cargaron con una batalla sin leer. Las reglas del lector ya los leen bien, pero cargar es
     # reemplazar y mueven puntos: cada uno espera el «Sí cuenta» de Dlx. Los puntos, medidos en seco con el motor ese día
     ('Opening Especial Pashion 3', 'ACAD', '16/12'): (
-        'al cargarlo faltó una batalla de tres: Last contra Dominick y Dios. Con ella compitieron 9 personas y no 7, y el '
-        'evento paga más: Player pasa de 5.000 a 7.500, Majiztral de 3.750 a 5.000, DG4 de 2.625 a 3.500, Last de 1.312 a '
-        '3.500, y Krish, Chuwin y Keider de 1.250 a 2.000. Dominick y Dios entran con 2.000. «Sí cuenta» = corregirlo así'),
+        'faltó la batalla de Last contra Dominick y Dios. Con ella son 9 personas y todos cobran más: Player 5.000 → 7.500, '
+        'Majiztral 3.750 → 5.000, DG4 2.625 → 3.500, Last 1.312 → 3.500, Krish, Chuwin y Keider 1.250 → 2.000, y entran '
+        'Dominick y Dios con 2.000. «Sí cuenta» = corregirlo'),
     ('BATALLA 1', 'WOF', '11/12'): (
-        'al cargarlo faltaron dos batallas de tres: Cast contra Efimero y Porfirio, y Ruvick contra Cast y Molusco. Porfirio y '
-        'Molusco entran con 2.000 puntos cada uno y Cast pasa de 3.500 a 3.750. «Sí cuenta» = corregirlo así'),
+        'dos batallas de tres quedaron a medias: Cast contra Efimero y Porfirio, y Ruvick contra Cast y Molusco. Entran '
+        'Porfirio y Molusco con 2.000 puntos, y Cast pasa de 3.500 a 3.750. «Sí cuenta» = corregirlo'),
     ('Crisz vsMi lidel', 'WOF', '01/12'): (
-        'al cargarlo faltó la batalla Crisz contra Mi lidel, que quedó como el nombre del evento. Mi lidel pasa de 2.500 a '
-        '5.000 y CrisZJ entra con 2.000. «Sí cuenta» = corregirlo así'),
+        'faltó la batalla de Crisz contra Mi lidel, que quedó como nombre del evento. Mi lidel pasa de 2.500 a 5.000 y CrisZJ '
+        'entra con 2.000. «Sí cuenta» = corregirlo'),
     ('Darnbless vVSEfimero', 'WOF', '16/12'): (
-        'al cargarlo faltó la batalla DarnBless contra Efimero, que quedó como el nombre del evento. DarnBless pasa de 1.500 a '
-        '3.000 y Efimero entra con 2.000. «Sí cuenta» = corregirlo así'),
+        'faltó la batalla de DarnBless contra Efimero, que quedó como nombre del evento. DarnBless pasa de 1.500 a 3.000 y '
+        'Efimero entra con 2.000. «Sí cuenta» = corregirlo'),
     ('LIGA FENIX', 'UFLUC', '17/12'): (
-        '¿la batalla de cuartos con Makmah, Cinexfilo y Last era de tres, o Makmah contra una pareja? Está cargada como pareja '
-        'y ganó Makmah, porque así lo contestó el organizador, pero el menú no le dejaba elegir a Last solo. La llave pone a '
-        'Last solo en la semifinal, así que parece de tres y ganó Last. Si es así, Cinexfilo pasa de 1.000 a 2.000 y Makmah '
-        'entra con 2.000; los demás quedan igual. «Sí cuenta» = era de tres y ganó Last'),
+        '¿Makmah, Cinexfilo y Last compitieron los tres por separado? El organizador contestó que ganó Makmah, pero el menú no '
+        'le ofrecía a Last solo, y en la semifinal está Last solo. Si fue de tres y ganó Last: Cinexfilo 1.000 → 2.000 y Makmah '
+        'entra con 2.000. «Sí cuenta» = de tres, ganó Last'),
     ('(sin titulo)', 'SGR', '08/12'): (
-        'en cuartos, Bau contra Rödas quedó sin ganador. En la semifinal está Bau, y Rödas pasó por su otra batalla, contra '
-        'Molusco: ganó Bau. Rödas pasa de 3.500 a 3.750. «Sí cuenta» = corregirlo así'),
+        'en cuartos, Bau contra Rödas quedó sin ganador. Ganó Bau: Rödas pasó por su otra batalla, contra Molusco. Rödas pasa '
+        'de 3.500 a 3.750. «Sí cuenta» = corregirlo'),
     ('SNAKE NAVIRAP', 'SR', '21/12'): (
-        'se cargó una plantilla vacía, sin ningún nombre: todos los lugares dicen «SINEDITAR». Hay 1.250 puntos a nombre de '
-        '«SINEDITSR», que no es nadie. «No cuenta» = sacarla del ranking'),
+        'se cargó una plantilla vacía: todos los lugares dicen «SINEDITAR». Hay 1.250 puntos a nombre de «SINEDITSR», que no '
+        'es nadie. «No cuenta» = sacarla del ranking'),
 }
 #: el origen de esa pregunta en `Pendientes`. ⚠️ Sin «llaves»: con «llaves», ✅ Decidir la lee como una llave retenida
 ORIGEN_ESPERA = 'lector: espera a Dlx'
@@ -8382,6 +8381,8 @@ def _self_check():
              ('Darnbless vVSEfimero', 'WOF', '16/12'), ('LIGA FENIX', 'UFLUC', '17/12'), ('(sin titulo)', 'SGR', '08/12'),
              ('SNAKE NAVIRAP', 'SR', '21/12')))
          and espera_a_dlx('BATALLA 1', 'WOF', '09/12', {'n': 820}, None) is None
+         # ⚠️ el Dashboard corta la pregunta a los 400 (`decidir.para_web()`): las del 22/12 entran con el final incluido
+         and all(len(q) <= 350 for k, q in ESPERAN_A_DLX.items() if k[2].endswith('/12'))
          and 'llaves' not in ORIGEN_ESPERA.lower()),
         # 🏆 #617 (ACAD, 31/10): Dlx contestó «sin campeón» y después la llave se lee con la corona al pie: manda lo
         # contestado, la final queda sin ganador con la nota de R24, y se dice quién dice la llave
@@ -10395,6 +10396,7 @@ def main():
     # 🔒 y la que ya está cargada con la de #veredictos y esta corrida cambiaría: ver `traba_de_veredictos()`
     ver_trabadas = []
     esperan_dlx = []
+    para_segunda = []                                    # 🔬 las que mira la segunda lectura
     links_llaves = {}                   # 'evento|servidor|fecha' -> [links]
     podio_ev = {}                       # 'evento|servidor|fecha' -> {nombre: id}
     ident_ev = {}                       # 'evento|servidor|fecha' -> lo de identidad_de_grupo()
@@ -10772,6 +10774,10 @@ def main():
             # frenaba su «No cuenta», que borraba los dos
             retenidos.append((nom, ligas[0], fec, motivo, _lk[-1] if _lk else ''))
             continue
+        # 🔬 y la llave como está en Discord, para la segunda lectura (`bot/segunda_lectura.py`), al final de todo
+        if ligas and not _v and g['llaves']:
+            _u = max(g['llaves'], key=lambda x: str(x.get('cuando') or ''))
+            para_segunda.append((_u, nom, ligas[0], fec, _lk[-1] if _lk else ''))
         # ⚖️ LA DEL ORGANIZADOR Y LA DE #VEREDICTOS DICEN COSAS DISTINTAS (`llave_de_veredictos_para()`): no se carga
         # ninguna hasta que Dlx elija en ✅ Decidir. Cargar una y que después elija la otra pediría un recálculo
         if ligas and _dos_v:
@@ -11385,6 +11391,13 @@ def main():
             print('   🏆 %d pregunta(s) de campeón vuelven a ✅ Decidir' % P.reabrir_varios(_reab))
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ no pude reabrir las preguntas de campeón (%s): quedan para la corrida siguiente' % str(e)[:80])
+    # 🔬 LA SEGUNDA LECTURA, EN SOMBRA (Dlx, 22/12/2026): donde el lector duda, una IA copia la llave y ✅ Decidir pregunta si la
+    # leyó bien. ⚠️ ACÁ, CON TODO YA ESCRITO, y en try: no toca `Entrada` ni nada de lo de arriba. Se apaga con `PRENDIDA`
+    try:
+        import segunda_lectura as SL2
+        SL2.correr(para_segunda, P.anotar_varios)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ la segunda lectura no corrió (%s)' % type(e).__name__)
     # 🔴 ERA `todas_dudas`, QUE NO EXISTE — y la variable de verdad es
     # `dudas`. `NameError` en la ULTIMA linea del camino `--aplicar`, o
     # sea **despues** de escribir en `Entrada` y de anotar en

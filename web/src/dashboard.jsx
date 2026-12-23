@@ -4182,8 +4182,13 @@ const QUE_ES = {
   // ⚖️ (20/11/2026) la del organizador contra la de #veredictos: `llaves_a_entrada.llave_de_veredictos_para()` y, si ya
   // estaba cargado, `traba_de_veredictos()` (#556 y #564)
   'Dos llaves': 'Este evento tiene dos llaves que dicen cosas distintas: la del organizador y la de #veredictos, la que escriben los jueces mientras se juega. Elige cuál vale; hasta entonces no cambia nada.',
+  // 🔬 (22/12/2026) `bot/segunda_lectura.py`: una prueba, en sombra
+  'Segunda lectura': 'Es una prueba: una IA lee los renglones que el bot no entiende. Compara lo que dice el mensaje con lo que entendió la IA. No cambia ningún punto: tu respuesta sirve para saber si acierta.',
 };
 const HACE = [
+  [/^Sí, la leyó bien$/, 'se anota como acierto de la IA. No cambia ningún punto.'],
+  [/^No, la leyó mal$/, 'se anota como error de la IA. No cambia ningún punto.'],
+  [/^Sólo en parte$/, 'se anota que la IA acertó a medias. No cambia ningún punto.'],
   [/^No cuenta$/, 'la llave no suma nada, para nadie.'],
   [/^Sí cuenta$/, 'la llave suma como cualquier evento.'],
   [/^La completo en Discord$/, 'la editas (o el organizador) en Discord con quién ganó, y el bot la lee sola en la próxima vuelta.'],

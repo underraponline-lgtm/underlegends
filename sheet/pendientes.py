@@ -84,7 +84,17 @@ ULTIMA = chr(ord('A') + ANCHO - 1)          # 'H'
 TIPOS = ('Nombre desconocido', 'Alias posible', 'Evento dudoso',
          'Bracket incompleto', 'MW pendiente', 'Llave sin resolver',
          'Batalla sin ganador', 'Vidas cargado', 'alta', 'conflicto', 'ambiguo',
-         'Reporte', 'Evento duplicado', 'Liga terminada', 'Dos llaves')
+         'Reporte', 'Evento duplicado', 'Liga terminada', 'Dos llaves',
+         'Segunda lectura')
+
+
+def _segunda():
+    """`bot/segunda_lectura.py`: la prueba de la IA. Se importa recién cuando hay una pregunta suya."""
+    b = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'bot')
+    if b not in sys.path:
+        sys.path.append(b)
+    import segunda_lectura
+    return segunda_lectura
 
 
 def _es_equipo_con_nombre(detalle):
@@ -1268,6 +1278,9 @@ def _resuelto_ya(fila, resolver):
                   if nombre and nombre != '(sin titulo)' else None)
             return ('el evento ya se cargó: es el #%s (%s)' % ya) if ya else ''
         return _escala_ya_paga(fila)
+    if tipo == 'Segunda lectura':
+        # 🔬 la prueba de la IA (`bot/segunda_lectura.py`): cuando el lector ya lee esa llave, se sabe si la IA había acertado
+        return _segunda().ya_se_sabe(detalle)
     if tipo == 'Dos llaves':
         # ⚖️ LA DEL ORGANIZADOR CONTRA LA DE #VEREDICTOS (19/11/2026): el evento no se carga hasta que Dlx elige
         # (`llaves_a_entrada.llave_de_veredictos_para()`). Si igual se cargó —el organizador o los jueces completaron la

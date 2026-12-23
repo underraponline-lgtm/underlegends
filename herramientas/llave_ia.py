@@ -6,7 +6,7 @@
     python herramientas/llave_ia.py llave.txt --solo-dudas  sin gastar un pedido
     python herramientas/llave_ia.py llave.txt --con groq    con Groq en vez de Workers AI
 
-🔬 NO CAMBIA NADA DE LO REAL: nadie lo llama desde el ciclo, no lee Discord y no escribe en `datos/` ni en el Sheet.
+🔬 NO CAMBIA NADA DE LO REAL: lo usa `bot/segunda_lectura.py`, que sólo pregunta en ✅ Decidir; no lee Discord y no escribe en `datos/` ni en el Sheet.
 Dlx, 22/12/2026: «¿no sería más fácil si una IA revisara esas llaves? Si alguien ve las llaves, yo las entiendo, pero el
 robot no». Esto es la prueba.
 
@@ -427,7 +427,7 @@ def leer_json(txt):
     return d if isinstance(d, dict) and isinstance(d.get('rondas'), list) else None
 
 
-def preguntar(texto, con='cf', env=None):
+def preguntar(texto, con='cf', env=None, espera=120):
     """`(json | None, {'entra', 'sale', 'quedan', 'estado'})`. Un pedido, sin reintentos: el que llama decide."""
     import requests
     if env is None:
@@ -436,11 +436,11 @@ def preguntar(texto, con='cf', env=None):
     m = [{'role': 'system', 'content': SISTEMA}, {'role': 'user', 'content': texto}]
     if con == 'cf':
         import subir_cartas as SC
-        r = requests.post('https://api.cloudflare.com/client/v4/accounts/%s/ai/run/%s' % (SC.CUENTA, MODELOS[con]), timeout=120,
+        r = requests.post('https://api.cloudflare.com/client/v4/accounts/%s/ai/run/%s' % (SC.CUENTA, MODELOS[con]), timeout=espera,
                           headers={'Authorization': 'Bearer ' + env('CLOUDFLARE_API_TOKEN')},
                           json={'messages': m, 'max_tokens': 3000, 'temperature': 0, 'chat_template_kwargs': {'enable_thinking': False}})
     else:
-        r = requests.post(GROQ, timeout=120, headers={'Authorization': 'Bearer ' + env('GROQ_API_KEY')},
+        r = requests.post(GROQ, timeout=espera, headers={'Authorization': 'Bearer ' + env('GROQ_API_KEY')},
                           json={'model': MODELOS[con], 'messages': m, 'max_tokens': 4000, 'temperature': 0, 'reasoning_effort': 'low'})
     info = {'estado': r.status_code, 'quedan': r.headers.get('x-ratelimit-remaining-requests'), 'espera': r.headers.get('retry-after')}
     if not r.ok:

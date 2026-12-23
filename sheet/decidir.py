@@ -109,6 +109,8 @@ GRUPO = {
     # 🏆 una liga de los servidores que paró: ¿terminó, y quién la ganó? (Dlx, 16/10/2026: el Salón de campeones). Ver
     # `ligas_terminadas()`
     'Liga terminada': (3, '🏆 Ligas'),
+    # 🔬 lo que leyó la IA donde el lector duda (Dlx, 22/12/2026): es una prueba y no mueve nada. Ver `bot/segunda_lectura.py`
+    'Segunda lectura': (4, '🔬 Prueba de la IA'),
 }
 
 #: 🔎 CUÁNTO PESA CADA PREGUNTA, para el filtro del Dashboard (Dlx, 13/10/2026: «filtros… nivel de importancia»).
@@ -119,7 +121,7 @@ IMPORTANCIA = {
     'Llave sin resolver': 'alta', 'Dos llaves': 'alta',
     'Batalla sin ganador': 'media', 'Nombre desconocido': 'media',
     'alta': 'baja', 'ambiguo': 'baja', 'conflicto': 'baja', 'Alias posible': 'baja', 'MW pendiente': 'baja',
-    'Liga terminada': 'baja',
+    'Liga terminada': 'baja', 'Segunda lectura': 'baja',
 }
 
 #: 🏆 «LIGA TERMINADA: fzl · FZ League · sin batallas desde el 2026-09-10»: la liga, su nombre y el día que paró
@@ -571,6 +573,8 @@ def _seccion(p):
         partes = [x.strip() for x in det.split(' · ')]
         if len(partes) == 3:
             ev, sv, fecha = partes
+    elif t == 'Segunda lectura' and det.count(' · ') >= 3:
+        ev, sv, fecha, _id = [x.strip() for x in det.rsplit(' · ', 3)]
     if not ev:
         m = re.match(r'#(\d+) · (.+) \((\w+), ([\d/]+)\)$', p.get('donde') or '')
         if m:
@@ -6494,6 +6498,9 @@ def _pregunta(p):
     if t == 'Evento dudoso':
         return ('Algo raro al puntuar: %s' % det, '—',
                 ['Está bien así', 'Hay que revisarlo'])
+    if t == 'Segunda lectura':
+        import pendientes as PE
+        return (match.strip(), '—', list(PE._segunda().RESPUESTAS))
     if t == 'Llave sin resolver':
         return ('No pude leer estas batallas: %s' % (match or det), '—',
                 ['La corrijo en Discord', 'Déjala así'])
@@ -6537,6 +6544,11 @@ def interpretar(p, respuesta):
         return None
     if r in ESPERAN:
         return ('esperar', r)
+    # 🔬 LA PRUEBA DE LA IA NUNCA HACE NADA MÁS QUE CONTAR (22/12/2026): antes que todo lo demás, para que ninguna respuesta
+    # llegue a un evento, una batalla o un nombre. Ver `bot/segunda_lectura.py`
+    if p['tipo'] == 'Segunda lectura':
+        import pendientes as PE
+        return ('segunda', r) if r in PE._segunda().RESPUESTAS else ('error', 'elige una de las tres respuestas')
     # ⚠️ ANTES QUE `CIERRAN`: en un 5 vidas cargado, «Está bien así» no sólo
     # cierra —queda como decisión del evento, y la pregunta no vuelve—
     if p['tipo'] == 'Vidas cargado' and r in ('Está bien así', 'Sí cuenta'):
@@ -7345,6 +7357,11 @@ def aplicar(preguntas, respuestas, repetidas, dry=True, padron=None, akas=None):
             pares.append([dato[0], dato[1], ''])
             cuentas_nuevas.append((p, (dato[1], dato[2], 'en ✅ Decidir: es la misma persona que «%s», y ésa es la cuenta '
                                        'que se anota con su nombre' % dato[0], dato[0])))
+        elif que == 'segunda':
+            if not dry:
+                import pendientes as PE
+                PE._segunda().contestada({PE._segunda().id_de(p['detalle'])}, dato)
+            cierres += [(n, 'anotado para la prueba: %s' % dato.lower()) for n in p['filas']]
         elif que == 'liga_fin':
             ligas_fin.append((p, dato))
         elif que == 'liga_sigue':
@@ -8952,6 +8969,15 @@ def _self_check():
     ok(_pregunta(_esp)[2] == ['Sí cuenta', 'Dejar para después'] and 'MARTINES' in _pregunta(_esp)[0]
        and interpretar(_esp, 'Sí cuenta') == ('evento', 'cuenta'),
        '⏸️ la que espera a Dlx dice su pregunta y trae «Sí cuenta»')
+    # 🔬 la prueba de la IA: su sección es la del evento, y ninguna respuesta toca nada
+    _sl = armar([(77, {'Tipo': 'Segunda lectura', 'Origen': 'lector: segunda lectura (prueba)', 'Detalle': 'COPA · X · WOF · 16/12 · lectura 0123456789ab',
+                       'Posible match': 'Prueba: no cambia puntos. ¿La IA lo leyó bien? · https://discord.com/channels/1/2/3'})])[0]
+    ok(_sl['que'] == 'Prueba: no cambia puntos. ¿La IA lo leyó bien?' and _sl['link'].endswith('/2/3') and _sl['seccion'][1].startswith('COPA · X · WOF · 16/12')
+       and _sl['opciones'] == ['Sí, la leyó bien', 'No, la leyó mal', 'Sólo en parte'] and para_dlx([_sl], {}) == [_sl] and not solo_staff([_sl], [_sl], {}) and not solo_staff([_sl], [], {}),
+       '🔬 la segunda lectura se pregunta en su evento, sólo a Dlx')
+    ok([interpretar(_sl, x)[0] for x in _sl['opciones']] == ['segunda'] * 3 and interpretar(_sl, 'Dejar para después')[0] == 'esperar'
+       and all(interpretar(_sl, x)[0] == 'error' for x in ('No cuenta', 'Sí cuenta', 'Ganó Ana', 'Es Ana', 'Es alguien nuevo', 'Es un troll')),
+       '🔬 …y sólo acepta sus tres respuestas: ninguna mueve un evento, una batalla ni un nombre')
     ok(_pregunta(dict(_esp, match='es una plantilla. «No cuenta» = sacarla'))[2] == ['No cuenta', 'Dejar para después']
        and interpretar(_esp, 'No cuenta') == ('evento', 'no cuenta'), '⏸️ y si lo que hay que hacer es sacarlo, trae «No cuenta» y no «Sí cuenta»')
     ok(interpretar(dud, 'Dejar para después')[0] == 'esperar',
