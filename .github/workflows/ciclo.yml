@@ -212,13 +212,13 @@ jobs:
               print('🖼️ disparé los fondos de hoy')
 
   # ══════════════════════════════════════════════════════════════════
-  # 🌍 EL RANKING GLOBAL, UNA VEZ POR SEMANA (20/11/2026)
+  # 🌍 EL RANKING GLOBAL, UNA VEZ POR DÍA (23/12/2026)
   #
-  # Lo mismo que `fondos`, pero semanal: Dlx, «que se actualice cada
-  # semana, no a diario». Desde el lunes a las 5 PM ET, si esta semana
-  # (desde el lunes 00:00 ET) no hay una corrida de `global.yml` buena
-  # o andando, la dispara. Si esta semana ya fallaron dos, espera a la
-  # que viene. ⚠️ No baja el repo: es una pregunta a la API, segundos.
+  # Lo mismo que `fondos`. Nació semanal (20/11) y el 23/12 Dlx lo pidió
+  # diario. Desde las 5 PM ET, si hoy (desde las 00:00 ET) no hay una
+  # corrida de `global.yml` buena o andando, la dispara. Si hoy ya
+  # fallaron dos, espera a mañana.
+  # ⚠️ No baja el repo: es una pregunta a la API, segundos.
   #
   # ⚠️ Y TAMBIÉN CUANDO CAMBIAN LAS FUENTES: si después de la última
   # corrida buena se commiteó un lector (`bot/global_*.py`) o una lista
@@ -233,7 +233,7 @@ jobs:
       actions: write
       contents: read
     steps:
-      - name: el ranking global de esta semana, si falta
+      - name: el ranking global de hoy, si falta
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -245,7 +245,7 @@ jobs:
           if 3 <= ahora.hour < 11:
               print('de 3 a 11 AM ET no: la madrugada sin ciclo')
               raise SystemExit
-          lunes = (ahora - datetime.timedelta(days=ahora.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+          hoy = ahora.replace(hour=0, minute=0, second=0, microsecond=0)
           crudo = subprocess.run(['gh', 'run', 'list', '--workflow', 'global.yml', '--limit', '20',
                                   '--json', 'createdAt,status,conclusion'], capture_output=True, text=True)
           if crudo.returncode:
@@ -275,21 +275,20 @@ jobs:
                   t = datetime.datetime.fromisoformat(c.replace('Z', '+00:00')).astimezone(ET)
                   if t > ultima and (cambio is None or t > cambio[1]):
                       cambio = (ruta, t)
-          semana = [r for r in corridas if cuando(r) >= lunes]
-          fallas_hoy = [r for r in corridas if cuando(r).date() == ahora.date() and r['conclusion'] != 'success']
+          fallas_hoy = [r for r in corridas if cuando(r) >= hoy and r['conclusion'] != 'success']
           if cambio and len(fallas_hoy) < 2:
               motivo = 'cambió %s (%s), después de la última corrida buena' % (cambio[0], cambio[1].strftime('%d/%m %I:%M %p'))
-          elif ahora.weekday() == 0 and ahora.hour < 17:
-              print('lunes antes de las 5 PM ET: le toca a su propio horario')
+          elif ahora.hour < 17:
+              print('antes de las 5 PM ET: le toca a su propio horario')
               raise SystemExit
-          elif ultima and ultima >= lunes:
-              print('esta semana ya hay una buena (%s)' % ultima.strftime('%d/%m %I:%M %p'))
+          elif ultima and ultima >= hoy:
+              print('hoy ya hay una buena (%s)' % ultima.strftime('%I:%M %p'))
               raise SystemExit
-          elif len(semana) >= 2:
-              print('esta semana ya fallaron %d: hasta la que viene' % len(semana))
+          elif len(fallas_hoy) >= 2:
+              print('hoy ya fallaron %d: hasta mañana' % len(fallas_hoy))
               raise SystemExit
           else:
-              motivo = 'la de esta semana'
+              motivo = 'la de hoy'
           subprocess.run(['gh', 'workflow', 'run', 'global.yml', '--ref', 'main'], check=True)
           print('🌍 disparé el ranking global:', motivo)
 

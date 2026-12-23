@@ -1,11 +1,13 @@
-# 🌍 EL RANKING GLOBAL, UNA VEZ POR SEMANA (20/11/2026).
+# 🌍 EL RANKING GLOBAL, UNA VEZ POR DÍA (23/12/2026).
 #
-# Dlx: «la idea es que sea automatizado y que se actualice cada semana, no a diario». Lee las fuentes (FMS, Freestylestats
+# Nació semanal (Dlx, 20/11: «que se actualice cada semana, no a diario») y el 23/12 pasó a diario: «el ranking global no
+# se está actualizando» → «Sí, y diario». Las flechas siguen siendo DE LA SEMANA: `flechas()` compara contra la última
+# tabla de la semana anterior, no contra la de ayer. Lee las fuentes (FMS, Freestylestats
 # y la Liga), recalcula con `bot/global_ranking.py` y deja `bot/paginas/global.json`, que la página lee como un archivo
 # más: no pasa por el Worker ni por KV.
 #
 # ⚠️ EL HORARIO DE GITHUB ES DE MEJOR ESFUERZO (carga.yml se saltó un día entero). Por eso el ciclo, que sí es confiable
-# porque lo dispara el vigía, revisa los lunes desde las 5 PM ET si esta semana ya hubo una corrida buena y, si no, la
+# porque lo dispara el vigía, revisa cada día desde las 5 PM ET si hoy ya hubo una corrida buena y, si no, la
 # dispara (job `global` de ciclo.yml). Este `schedule:` es el primer intento.
 #
 # ⚠️ LAS FUENTES NO NECESITAN SECRETS (son públicas y la Liga sale de los archivos del repo). El único es el de
@@ -16,8 +18,8 @@ name: global
 on:
   workflow_dispatch:
   schedule:
-    # 22:00 UTC del lunes = 5 PM EST (noviembre–marzo) / 6 PM EDT. Lejos de la madrugada sin ciclo (3 a 11 AM ET).
-    - cron: '0 22 * * 1'
+    # 22:00 UTC = 5 PM EST (noviembre–marzo) / 6 PM EDT. Lejos de la madrugada sin ciclo (3 a 11 AM ET).
+    - cron: '0 22 * * *'
 
 concurrency:
   group: global
@@ -75,7 +77,7 @@ jobs:
             exit 0
           fi
           CUANDO=$(python3 -c "import datetime,zoneinfo;print(datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York')).strftime('%d/%m/%Y %I:%M %p ET'))")
-          git commit -q -m "global: el ranking de la semana ($CUANDO)"
+          git commit -q -m "global: el ranking del día ($CUANDO)"
           for i in 1 2 3 4 5; do
             if git pull -q --rebase origin main && git push -q origin HEAD:main; then
               echo "✅ guardado"

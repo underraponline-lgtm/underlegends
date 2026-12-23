@@ -2,7 +2,7 @@
 """🌍 EL RANKING GLOBAL: TODOS LOS FREESTYLERS, DE LA LIGA A LOS GIGANTES, EN UNA SOLA TABLA.
 
     python bot/global_ranking.py              recalcula con lo guardado (datos/global_batallas.json) y muestra el top
-    python bot/global_ranking.py --leer       lee las fuentes y recalcula: lo corre `global.yml` una vez por semana
+    python bot/global_ranking.py --leer       lee las fuentes y recalcula: lo corre `global.yml` una vez por día
     python bot/global_ranking.py --ver Mecha  por qué esa persona está donde está
     python bot/global_ranking.py --auto       self-check, sin red
 

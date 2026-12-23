@@ -19,7 +19,7 @@ deja Discord, YouTube y nuestro R2), y las fotos de gente real en el historial p
 de quien después se vaya (CLAUDE.md). En el repo queda sólo `datos/global_fotos.json`: de qué foto salió cada archivo de
 R2, así cada foto se baja UNA vez y la semana siguiente no se vuelve a pedir.
 
-⚠️ SUBE SÓLO LA CORRIDA DE LOS LUNES (`global.yml`, con `--leer` y la credencial de Cloudflare en `.env`). Sin
+⚠️ SUBE SÓLO LA CORRIDA DE CADA DÍA (`global.yml`, con `--leer` y la credencial de Cloudflare en `.env`). Sin
 credencial, `aplicar()` pone las que ya están subidas y no baja nada.
 """
 import hashlib

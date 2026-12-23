@@ -6,7 +6,7 @@
 // que te falta y tus 10 batallas como talones), el gigante cara a cara, la tabla entera en papel y, abajo, «¿Cómo
 // funciona?» con una batalla de verdad desarmada y una que armas tú y entra en tus 10 echando a la más chica.
 //
-// 🔑 LOS DATOS SON UN ESTÁTICO: `/global.json`, que escribe `bot/global_ranking.py` cada lunes (global.yml) y Pages sirve
+// 🔑 LOS DATOS SON UN ESTÁTICO: `/global.json`, que escribe `bot/global_ranking.py` cada día (global.yml) y Pages sirve
 // gratis. Se baja sólo al abrir esta pestaña. La página no calcula puntos: los lee, y explica con los mismos números
 // (`formula` viaja en el json: si cambia un peso, la explicación y el bloque que armas cambian solos).
 // ⚠️ La gente de afuera NO es de la Liga: sus claves (`k`) no son las de la tabla de la Liga. Sólo los de la Liga (`esc`
@@ -115,7 +115,7 @@ function useGlobal() {
 
 // ── 📜 LA HISTORIA DE CADA UNO (23/11/2026, Dlx: «crea perfiles para los pros o plazas, y ahí agrega sus historias, como
 // Gazir ganó la FMS World Series… para que todos tengan un perfil al menos»): `/global_historia.json`, que escribe
-// `bot/global_historia.py` cada lunes desde Freestylestats. Se baja recién al abrir una ficha, una vez. NO suma puntos: el
+// `bot/global_historia.py` cada día desde Freestylestats. Se baja recién al abrir una ficha, una vez. NO suma puntos: el
 // ranking cuenta sólo la T1; esto dice quién es quién
 // (el pedido vive en global_datos.js desde el 24/11/2026: lo piden también el buscador y las páginas de competencias)
 function useHistoria() {
@@ -251,9 +251,9 @@ function Mov({ g }) {
   const m = g.mv;
   if (!g.pos || m == null) return null;
   if (m === 'n') return <span className="gl-mov nuevo">Nuevo</span>;
-  if (m > 0) return <span className="gl-mov sube" title={'Subió ' + m + ' desde el lunes anterior'}>▲{m}</span>;
-  if (m < 0) return <span className="gl-mov baja" title={'Bajó ' + -m + ' desde el lunes anterior'}>▼{-m}</span>;
-  return <span className="gl-mov igual" title="Igual que el lunes anterior">=</span>;
+  if (m > 0) return <span className="gl-mov sube" title={'Subió ' + m + ' desde la semana pasada'}>▲{m}</span>;
+  if (m < 0) return <span className="gl-mov baja" title={'Bajó ' + -m + ' desde la semana pasada'}>▼{-m}</span>;
+  return <span className="gl-mov igual" title="Igual que la semana pasada">=</span>;
 }
 const Pos = ({ g }) => (g.pos ? String(g.pos) : '—');
 
@@ -352,7 +352,7 @@ function Afiche({ X, D, liga, abrir, irComo }) {
         ) : null}
         <div className="gl-af-l">
           <p className="gl-lede">{'Los Pro, las plazas y la Liga en una sola tabla. Cuentan las ' + X.mejores + ' mejores batallas de cada uno en la T1 y sus ' + X.mejoresTit + ' mejores títulos.'}</p>
-          <p className="gl-fecha">{(X.flechas ? 'Tabla del ' : 'Primera tabla el ') + ddmm(diaDe(D.t)) + '; se actualiza cada lunes.'} <a className="gl-lnk gl-lnk-c" href="#gl-como" onClick={irComo}>¿Cómo funciona?</a></p>
+          <p className="gl-fecha">{(X.flechas ? 'Tabla del ' : 'Primera tabla el ') + ddmm(diaDe(D.t)) + '; se actualiza cada día.'} <a className="gl-lnk gl-lnk-c" href="#gl-como" onClick={irComo}>¿Cómo funciona?</a></p>
         </div>
       </div>
     </section>
@@ -588,7 +588,7 @@ function Tabla({ X, liga, yo, sesion, movil, abrir, filtro, setFiltro }) {
         <li><span className="gl-ley-g"><span className="gl-ec pro">Pro</span><span className="gl-ec plaza">{GRUPO.plaza}</span><span className="gl-ec liga">Liga</span></span><span>su grupo</span></li>
         {X.liga1 ? <li><Diez g={X.liga1} solo mejores={X.mejores} /><span>{'sus ' + X.mejores + ' batallas: suma, perdida, libre'}</span></li> : null}
         {X.prov ? <li><span className="gl-prov">Provisional</span><span>menos de 3 batallas</span></li> : null}
-        {X.flechas ? <li><span className="gl-mov sube">▲3</span><span className="gl-mov baja">▼2</span><span>puestos desde el lunes anterior</span></li> : null}
+        {X.flechas ? <li><span className="gl-mov sube">▲3</span><span className="gl-mov baja">▼2</span><span>puestos desde la semana pasada</span></li> : null}
         <li><span className="gl-sello ok"><Ico n="ok" t={12} />Verificado</span><span>2 fuentes o más</span></li>
       </ul>
     </div>
@@ -620,7 +620,7 @@ function Herramientas({ X, yo, filtro, setFiltro }) {
 }
 function QueEs({ X }) {
   const C = [
-    ['#', X.flechas ? 'Su puesto en la T1 y, debajo, cuántos puestos subió o bajó desde el lunes anterior. Con 0 pts va «—».' : 'Su puesto en la T1. Con 0 pts va «—».'],
+    ['#', X.flechas ? 'Su puesto en la T1 y, debajo, cuántos puestos subió o bajó desde la semana pasada. Con 0 pts va «—».' : 'Su puesto en la T1. Con 0 pts va «—».'],
     ['Rapero', 'Su grupo (Pro, Under o Liga: puede tener más de uno), su país y su mejor victoria.'],
     ['Batallas', 'Cuántas de sus ' + X.mejores + ' mejores ya llenó. Con menos de 3 es «provisional»: su puesto todavía se mueve mucho.'],
     ['Puntos', 'Sus ' + X.mejores + ' mejores batallas más sus ' + X.mejoresTit + ' mejores títulos.'],
@@ -805,7 +805,6 @@ function Como({ X, D, yo, movil, verGrupo, abierto, setAbierto }) {
   const pesos = [[P.rb_internacional, 'Élite: Red Bull y FMS internacional, World Cup'], [P.fms_jornada, 'Pro nacional: jornadas FMS, finales nacionales de Red Bull'],
     [P.rb_regional, 'Regionales de Red Bull, plazas grandes e internacionales independientes'], [P.plaza, 'Plaza'], [P.liga, 'La Liga: la nuestra y sus socios', 1],
     [P.resto, 'El resto, y los eventos de la Liga de menos de 8']].filter((y) => y[0] != null);
-  const lunes = proximoLunes(D.t);
   const REGLA = {
     pro: <>Compite en una liga <b>FMS</b> 2026/27, compitió en las finales internacionales de <b>FMS o Red Bull 2026</b>, o es <b>campeón nacional de Red Bull</b> 2026/27.</>,
     plaza: <>Todo lo de <b>afuera de la Liga</b> que no es Pro: plazas, torneos independientes, regionales y nacionales de Red Bull sin título. Un Pro o alguien de la Liga que <b>también compite en plazas</b> lleva los dos.</>,
@@ -817,7 +816,7 @@ function Como({ X, D, yo, movil, verGrupo, abierto, setAbierto }) {
           funciona" que se despliega»). El título queda a la vista y todo lo demás se abre al tocarlo; el «¿Cómo funciona?»
           del afiche lo abre y baja hasta acá */}
       <details className="gl-como-det" open={abierto} onToggle={(e) => setAbierto(e.currentTarget.open)}>
-      <summary className="gl-sec-t gl-como-sum"><h2>¿Cómo funciona?</h2><small>{abierto ? 'Cerrar' : 'Ver cómo se calcula · próxima tabla: ' + diaTx(lunes)}</small></summary>
+      <summary className="gl-sec-t gl-como-sum"><h2>¿Cómo funciona?</h2><small>{abierto ? 'Cerrar' : 'Ver cómo se calcula · se actualiza cada día'}</small></summary>
       <div className="gl-como-in">
         <p className="gl-como-lede">Cuenta sólo la T1, del 22/09 al 31/12: todos arrancaron en cero. Cada batalla ganada vale según <b>dónde fue</b>, <b>contra quién</b>, <b>cómo</b> y <b>en qué ronda</b>.</p>
         <Arma X={X} yo={yo} movil={movil} />
@@ -840,8 +839,8 @@ function Como({ X, D, yo, movil, verGrupo, abierto, setAbierto }) {
               <p className="gl-txt">Batallas leídas esta semana. De YouTube se guarda el resultado, nunca las vistas. Con dos fuentes o más, el resultado lleva «verificado».</p></div>
           ) : null}
           <div className="gl-reporte"><h3>¿Ves un error?</h3>
-            <p>Todo resultado lleva su fuente. Si uno está mal, avísale al staff en Discord Rap Español con el video o la llave: sale corregido en la tabla del lunes.</p>
-            <p className="gl-mut2">Tabla del {diaTx(diaDe(D.t))}. Se recalcula cada lunes.</p></div>
+            <p>Todo resultado lleva su fuente. Si uno está mal, avísale al staff en Discord Rap Español con el video o la llave: sale corregido en la tabla del día siguiente.</p>
+            <p className="gl-mut2">Tabla del {diaTx(diaDe(D.t))}. Se recalcula cada día.</p></div>
         </div>
       </div>
       </details>
