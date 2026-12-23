@@ -1363,6 +1363,13 @@
   [737, "30/11", "FFA", "semifinales", "Six", "Gus", "Six", "Gus", "Walk-in 1: six 🇦🇱; Walk-in 1: gus 🇺🇾"],
   [737, "30/11", "FFA", "semifinales", "Oasis", "Provenza", "Oasis", "Provenza"],
   [737, "30/11", "FFA", "final", "Oasis", "Six", "Oasis", "Six"],
+  [821, "16/12", "ACAD", "cuartos", "DG4", "Chuwin", "DG4", "Chuwin"],
+  [821, "16/12", "ACAD", "cuartos", "Majiztral", "Keider", "Majiztral", "Keider"],
+  [821, "16/12", "ACAD", "cuartos", "Player", "Krish", "Player", "Krish"],
+  [821, "16/12", "ACAD", "semifinales", "Majiztral", "DG4", "Majiztral", "DG4"],
+  [821, "16/12", "ACAD", "semifinales", "Player", "LAST", "Player", "LAST", "Walk-in 1: Last🇺🇾"],
+  [821, "16/12", "ACAD", "final", "Player", "Majiztral", "Player", "Majiztral"],
+  [831, "21/12", "SR", "octavos", "SINEDITAR", "SINEDITSR", "SINEDITAR", "SINEDITSR"],
   [363, "22/09", "SR", "cuartos", "Six", "MCO", "Six", "MCO"],
   [363, "22/09", "SR", "cuartos", "Polosport", "Juanpa", "Polosport", "Juanpa"],
   [363, "22/09", "SR", "cuartos", "Luzzano", "MAXIMILIANO CALVO", "Luzzano", "MAXIMILIANO CALVO"],
@@ -2143,12 +2150,6 @@
   [800, "15/12", "FRZ", "semifinales", "Mr.Kude", "Twenty", "Mr.Kude", "Twenty"],
   [800, "15/12", "FRZ", "tercer lugar", "SOL", "Twenty", "SOL", "Twenty"],
   [800, "15/12", "FRZ", "final", "Juasmio", "Mr.Kude", "Juasmio", "Mr.Kude"],
-  [821, "16/12", "ACAD", "cuartos", "DG4", "Chuwin", "DG4", "Chuwin"],
-  [821, "16/12", "ACAD", "cuartos", "Majiztral", "Keider", "Majiztral", "Keider"],
-  [821, "16/12", "ACAD", "cuartos", "Player", "Krish", "Player", "Krish"],
-  [821, "16/12", "ACAD", "semifinales", "Majiztral", "DG4", "Majiztral", "DG4"],
-  [821, "16/12", "ACAD", "semifinales", "Player", "LAST", "Player", "LAST", "Walk-in 1: Last🇺🇾"],
-  [821, "16/12", "ACAD", "final", "Player", "Majiztral", "Player", "Majiztral"],
   [803, "16/12", "FFA", "octavos", "OG", "Deuxs", "OG", "Deuxs"],
   [803, "16/12", "FFA", "octavos", "Sin Limites", "OEP", "Sin Limites", "OEP"],
   [803, "16/12", "FFA", "octavos", "Ariaxer", "Monet", "Ariaxer", "Monet"],
@@ -2217,7 +2218,6 @@
   [825, "19/12", "DDF", "cuartos", "MCO", "ROBINMC", "MCO", "ROBINMC"],
   [825, "19/12", "DDF", "semifinales", "Walker", "MCNadie", "Walker", "MCNadie"],
   [825, "19/12", "DDF", "semifinales", "Crk", "MCO", "Crk", "MCO"],
-  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"],
-  [831, "21/12", "SR", "octavos", "SINEDITAR", "SINEDITSR", "SINEDITAR", "SINEDITSR"]
+  [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"]
  ]
 }
