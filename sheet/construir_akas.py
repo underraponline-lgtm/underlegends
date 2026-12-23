@@ -334,6 +334,13 @@ def main():
         print('   🔁 RETRACTADO el alias de la hoja %s -> %s: Dlx dijo '
               'que son distintos' % (a, r))
 
+    # 🔄 EL MISMO PAR AL REVÉS (22/12/2026): la hoja decía `Alefh -> tadeo` y Dlx dijo que se llama ALEFH. Con las dos filas
+    # el mapa era un círculo y cada una apuntaba a la otra; gana la de acá, por la misma regla
+    al_reves = {(PAD.norm(r), PAD.norm(a)) for a, r in mp if PAD.norm(a) != PAD.norm(r)}
+    for a, r in [x for x in pares if (PAD.norm(x[0]), PAD.norm(x[1])) in al_reves]:
+        print('   🔄 se da vuelta el alias de la hoja %s -> %s' % (a, r))
+    pares = [x for x in pares if (PAD.norm(x[0]), PAD.norm(x[1])) not in al_reves]
+
     # ⚠️ AL FINAL, PARA QUE GANE. Ver `a_mano()`.
     pares = pares + [p for p in mp if p not in pares]
     # ⚠️ POR PAR, NO POR LISTA (18/11/2026): desde `a_la_grilla()` la hoja tiene los mismos pares que el archivo, con

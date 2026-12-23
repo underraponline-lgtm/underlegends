@@ -29,6 +29,7 @@
 import * as V from './vista.js';
 import * as DR from './dragon.js';
 import { SALA } from './salas.js';
+import { claveAka } from './tienda.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const ROL_MIEMBRO = '1101257512273055745';   // ◢◤🏴◥◣ Miembro (= `verificados.ROL_MIEMBRO`)
@@ -276,7 +277,16 @@ function leerBorr(o, quien, ahora) {
   if (!f || ahora - Number(f.t) > BORRADOR_MS) return null;
   try { return JSON.parse(f.b); } catch (e) { return null; }
 }
-const ajeno = (o, aka, quien) => { const f = uno(o, 'SELECT quien FROM vdc_aka WHERE aka = ?', normAka(aka)); return !!(f && f.quien !== quien); };
+/**
+ * ¿Ese AKA ya es de otro? Los que se eligieron acá, y (22/12/2026) los de la Lista de la Liga, sin contar puntos ni espacios:
+ * rusho eligió «JR» y ya había un «J.r». Dlx: «el sistema le debió aparecer que elija otro cuando se verificó»
+ */
+const ajeno = (o, aka, quien) => {
+  const f = uno(o, 'SELECT quien FROM vdc_aka WHERE aka = ?', normAka(aka));
+  if (f && f.quien !== quien) return true;
+  const k = claveAka(aka), dir = k && o.leer ? (o.leer('roles_dir') || {}).dir : null;
+  return Array.isArray(dir) && dir.some((x) => x && String(x.id) !== String(quien) && claveAka(x.n) === k);
+};
 
 /**
  * 📝 Un paso: `{quien, nuevo?, aka?, cc?, estado?, comp?, inv?}`. `nuevo` (el formulario del panel) arranca de cero; los

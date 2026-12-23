@@ -1,4 +1,15 @@
 {
 "_leeme": "Lo de «A mano» que Dlx pidió por chat (el mismo formato que la cola del Dashboard). Lo aplica bot/a_mano.py UNA vez y sólo si el nombre de la Lista sigue siendo `n`; se puede vaciar cuando ya pasó.",
-"pedidos": []
+"pedidos": [
+{
+"id": "am-dra221296822292",
+"tipo": "renombrar",
+"datos": {
+"id": "717528015696822292",
+"n": "tadeo",
+"nuevo": "ALEFH",
+"motivo": "siempre se inscribió como Alefh (Dlx, 22/12/2026)"
+}
+}
+]
 }

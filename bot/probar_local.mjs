@@ -4633,6 +4633,9 @@ console.log('\n✅ VERIFICARSE EN DISCORD\n');
     VD.sembrar(o, { akas: [['🐉 | x', 'nada'], ['tomado', U(9)]] });
     r = await tocar(1, 'vdc:m:ar', { publico: true, modal: { aka: 'TOMADO' } });
     ok('un AKA de otro (sembrado de los apodos de DRA): ya está en uso', /ya está en uso/.test(r.t), r.t);
+    o.leer = (k) => (k === 'roles_dir' ? { dir: [{ id: U(8), n: 'J.r' }, { id: U(1), n: 'N.y.l' }] } : null);
+    r = await tocar(1, 'vdc:m:ar', { publico: true, modal: { aka: 'JR' } });
+    ok('«JR» cuando en la Lista de la Liga ya hay un «J.r»: ya está en uso', /ya está en uso/.test(r.t), r.t);
     r = await tocar(1, 'vdc:m:ar', { publico: true, modal: { aka: 'Nyl' } });
     ok('desde el panel: «un momento» en un mensaje efímero NUEVO, y después la pregunta de competir', r.json?.type === 4
       && (r.json.data.flags & 64) && /¿Planeas competir/.test(r.t) && PZ(r.ed, 2).map((x) => x.custom_id).join() === 'vdc:c:activo,vdc:c:nuevo,vdc:c:no', r.t);
