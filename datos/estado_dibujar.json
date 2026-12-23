@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-22T21:44:09Z",
+ "cuando": "2026-12-23T00:26:42Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 5350.9,
+ "dur_s": 2439.4,
  "pasos": [
   {
    "n": "2f",
@@ -21,7 +21,7 @@
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.9
+   "s": 0.6
   },
   {
    "n": "3",
@@ -33,55 +33,55 @@
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 33.2
+   "s": 34.5
   },
   {
    "n": "5",
-   "que": "tanda 1 de 5 · 40 persona(s)",
+   "que": "tanda 1 de 3 · 40 persona(s)",
    "ok": true,
-   "s": 5033.8
+   "s": 2124.3
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 185.3
+   "s": 185.5
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 77.4
+   "s": 74.1
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "831",
-  "nombre": "SNAKE NAVIRAP",
-  "sv": "SR",
-  "dia": "2026-12-21"
+  "n": "832",
+  "nombre": "ULTIMO INTENTO DE DDF",
+  "sv": "DDF",
+  "dia": "2026-12-22"
  },
  "cuotas": {
   "kv": {
-   "write": 623,
-   "read": 31255
+   "write": 7,
+   "read": 943
   },
   "objeto": {
-   "leidas": 4288218,
-   "escritas": 61508,
-   "pedidos": 32028
+   "leidas": 56410,
+   "escritas": 1282,
+   "pedidos": 593
   },
   "worker": {
-   "pedidos": 28068,
+   "pedidos": 28626,
    "errores": 0,
-   "sub": 35417,
+   "sub": 35636,
    "cortados": 0,
-   "p50_ms": 1.21,
-   "p99_ms": 20.87,
+   "p50_ms": 1.2,
+   "p99_ms": 20.52,
    "cpu": {
-    "total": 63038,
-    "objeto_10": 2566,
-    "worker_10": 1928
+    "total": 63818,
+    "objeto_10": 2617,
+    "worker_10": 1877
    }
   },
   "r2": {
