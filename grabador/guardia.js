@@ -3,7 +3,8 @@
 //
 //   · 🏠 CADA BOT 24/7 EN SU SALA: si aparece en otra porque alguien lo llamó con un comando, ULAYA lo devuelve. Si lo movió una
 //     PERSONA del staff, se respeta (Dlx: *«esas 27 lo moverían por alguna razón, ¿no?»*) y vuelve cuando esa sala queda sin gente.
-//   · 1️⃣ UN SOLO BOT DE MÚSICA POR SALA, sólo en la categoría de los cyphers (en los eventos no se mete): sale el que llegó último.
+//   · 1️⃣ UN SOLO BOT DE MÚSICA POR SALA, sólo en la categoría de los cyphers (en los eventos no se mete): queda el que llegó último,
+//     que es el respaldo cuando el primero falla (Dlx: *«en caso de que uno falle… para tener backup»*).
 //     En una sala 24/7 se queda siempre su bot. Al que puso el staff tampoco se lo saca.
 //
 // Quién lo movió sale del registro de auditoría de DRA («Mover miembro»): un comando no deja nada ahí. ⚠️ Si el registro no
@@ -51,7 +52,7 @@ export function decidir({ bots, gente, cyphers, staff }) {
     const vuelve = out.some((x) => x.a === canal && x.q === duenos.get(canal));
     if (l.length + (vuelve ? 1 : 0) < 2) continue;
     const peso = (b) => (duenos.get(canal) === b.q ? 0 : puesto(b) ? 1 : 2);
-    l.sort((a, b) => peso(a) - peso(b) || a.desde - b.desde);
+    l.sort((a, b) => peso(a) - peso(b) || b.desde - a.desde);
     for (const b of vuelve ? l : l.slice(1)) if (peso(b) === 2) out.push({ q: b.q, a: null, por: 'dos' });
   }
   return out;

@@ -45,11 +45,13 @@ w = mundo(); await w.corre(); w.falla = true; w.va('ana', UNO, false); w.va(MM, 
 w = mundo(); await w.corre(); w.va(MM, null); await w.corre(); ok(es(w), 'se desconectó: no hay nada que mover');
 
 w = mundo(); await w.corre(); w.va('ana', LIBRE, false); w.va(JK, LIBRE); await w.corre(); ok(es(w), 'uno solo en la sala libre: bien');
-w.va(KA, LIBRE); await w.corre(); ok(es(w, [KA, null]) && /otro|Ya hay/.test(w.por), 'llega un segundo: sale el que llegó último');
+w.va(KA, LIBRE); await w.corre(); ok(es(w, [JK, null]) && /otro|Ya hay/.test(w.por), 'llega el respaldo: sale el que estaba ' + JSON.stringify(w.hechos));
+w.va(JK, UNO); await w.corre(); ok(w.hechos.length === 1, 'y el primero puede ir a otra sala');
 w = mundo(); await w.corre(); w.va(JK, casa(BE)); await w.corre(); ok(es(w, [JK, null]), 'otro bot en la sala de mix: sale la visita');
 w = mundo(); await w.corre(); w.va(BE, null); w.va(JK, casa(BE)); await w.corre(); ok(es(w), 'la sala sin su bot: la visita se queda');
 w.va(BE, casa(BE)); await w.corre(); ok(es(w, [JK, null]), 'y cuando el suyo vuelve, sale la visita aunque haya llegado antes');
 w = mundo(); await w.corre(); w.va(JK, LIBRE); await w.corre(); w.staff(KA, LIBRE); await w.corre(); ok(es(w, [JK, null]), 'el staff puso el segundo: se queda el del staff ' + JSON.stringify(w.hechos));
+w = mundo(); await w.corre(); w.va(KA, LIBRE); await w.corre(); w.va(KA, null); w.staff(KA, LIBRE); w.va(JK, LIBRE); await w.corre(); ok(es(w, [JK, null]), 'el staff puso el primero: el que llega después no lo saca ' + JSON.stringify(w.hechos));
 w = mundo(); await w.corre(); w.va(JK, ARENA); w.va(KA, ARENA); await w.corre(); ok(es(w), 'en la arena de los eventos no se mete');
 w = mundo(); await w.corre(); w.va(JK, UNO); w.va(JK1, LIBRE); await w.corre(); ok(es(w), 'dos copias de Jockie en dos salas: bien');
 w = mundo(); await w.corre(); w.va(WV, casa(MM)); await w.corre(); ok(es(w, [WV, casa(WV)]), 'un bot fijo en la sala de otro: a su casa, no afuera');
