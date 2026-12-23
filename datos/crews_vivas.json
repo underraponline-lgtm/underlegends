@@ -467,6 +467,30 @@
     "ev": 0
    },
    "fund": "mito"
+  },
+  {
+   "id": "Full Raper",
+   "nombre": "Full Raper",
+   "sigla": "FRP",
+   "entrada": "invitacion",
+   "oficial": false,
+   "creada": 1798056150188,
+   "reps": [],
+   "gente": [
+    [
+     "meteorotg",
+     "lider",
+     1798056150188
+    ]
+   ],
+   "vence": 0,
+   "logo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/logos-crews/6f88137beef16b4a8e73a41e.webp",
+   "desc": "Si muero,muero en un ecenario",
+   "req": {
+    "rg": "",
+    "ev": 0
+   },
+   "fund": "meteorotg"
   }
  ]
 }
