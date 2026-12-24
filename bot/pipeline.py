@@ -2330,7 +2330,7 @@ def main():
         # mostraría los números de antes. Sólo afecta a quien tiene marco
         try:
             import con_marco as CM
-            CM.avisar(CM.correr([q for q in lote if q not in malos]))
+            CM.avisar(CM.correr([q for q in lote if q not in malos], cambiaron=trabajo))
         except Exception as e:                           # noqa: BLE001
             print('      ⚠️ las fotos con marco no salieron (%s)' % str(e)[:70])
 

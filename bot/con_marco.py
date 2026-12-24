@@ -20,6 +20,7 @@ exportadores de las cartas: un recorte a la caja de la carta se comería justo l
 🔑 EL OBJETO ANOTA CON QUÉ MARCO SE SACÓ (`/avisos/redibujo-listo`, `marcos`): /card usa la `-m` sólo mientras ése siga
 siendo tu marco. Si cambias de marco, vuelve a la carta sin marco hasta la foto nueva, que pide el mismo cambio.
 """
+import contextlib
 import io
 import json
 import os
@@ -71,6 +72,7 @@ FPS_PASOS = 20
 TOPE_LOOP = 6000    # ms
 TOPE_LARGO = 8000   # ms: si una sola animación ya tarda más que TOPE_LOOP (la nebulosa de C14: 16 s)
 ESCALA_ANIM = 2
+VISTA = {'width': 900, 'height': 1100}
 PESO_MAX = 2500000  # bytes: más que esto, baja la calidad; después, la achica lo justo; recién ahí saltea cuadros
 ACHICA_MIN = 0.7    # lo más que se achica el lado antes de saltear cuadros (un cuadro de cada dos: tirones de 10 por segundo)
 
@@ -146,7 +148,17 @@ def datos_de(raw):
 def abrir(pag, k, carta, sv, cc):
     """Abre la carta sola con su marco y deja todo transparente alrededor. Devuelve la caja a fotografiar (con `prop`, el
     alto / ancho de la carta sola), o `None` si no lleva nada puesto."""
+    ir(pag, k, carta, sv, cc)
+    return encuadrar(pag)
+
+
+def ir(pag, k, carta, sv, cc):
+    """La primera mitad de `abrir()`: sólo pide la página. Así dos se cargan a la vez (`filmar_carta()`)."""
     pag.goto('%s/marco/%s/%s/%s/%s' % (WEB, k, carta, sv or '-', cc or '-'), wait_until='domcontentloaded', timeout=45000)
+
+
+def encuadrar(pag):
+    """La otra mitad de `abrir()`: espera a que la carta esté lista y devuelve la caja."""
     # listo: la carta cargó y el marco ya se sabe (ver marco_solo.jsx)
     pag.wait_for_function("""() => { const h = document.querySelector('#inicio-nuevo');
         const m = h && h.shadowRoot && h.shadowRoot.querySelector('.ms');
@@ -207,28 +219,40 @@ JS_CAJA = """() => {
 
 #: 🏎️ cuántas se filman a la vez (19/12/2026). Una animada son de 1 a 3 minutos y se hacían de a una, en el medio de cada tanda:
 #: ese día una tanda de 40 personas tardó 54 min, otra igual 7, y tres corridas seguidas murieron en el tope de 120. El runner
-#: de GitHub tiene 4 núcleos; en una PC, como mucho la mitad de los suyos
+#: de GitHub tiene 4 núcleos; en una PC, como mucho la mitad de los suyos. Con 4 no gana nada (24/12/2026, las mismas 8 cartas:
+#: 120 s con 3, 127 con 4)
 A_LA_VEZ = 3
 
 
-def repartir(trabajos, n):
-    """`trabajos` en hasta `n` partes parejas, sin vacías. Intercaladas: las cuatro cartas de alguien tardan parecido."""
+#: cuánto cuesta una animada contra una quieta (24/12/2026: ~50 s contra ~9)
+PESA_ANIMADA = 5
+
+
+def repartir(trabajos, n, mueven=()):
+    """`trabajos` en hasta `n` partes parejas, sin vacías. Parejas en TIEMPO: primero las animadas (`mueven`), cada una a la
+    parte que menos lleva. Repartidas por cantidad, una parte terminaba con las animadas y las otras la esperaban."""
     n = max(1, min(n, len(trabajos)))
-    return [trabajos[i::n] for i in range(n)]
+    partes, lleva = [[] for _ in range(n)], [0] * n
+    for t in sorted(trabajos, key=lambda t: (t[0], t[1]) not in mueven if mueven else 0):
+        i = lleva.index(min(lleva))
+        partes[i].append(t)
+        lleva[i] += PESA_ANIMADA if mueven and (t[0], t[1]) in mueven else 1
+    return partes
 
 
-def fotos(trabajos):
+def fotos(trabajos, mueven=()):
     """`trabajos`: `[(clave, carta, servidor, país)]`. Devuelve `{(clave, carta): ruta}` de las que salieron, filmando varias a
-    la vez, cada proceso con su navegador. Si un proceso se cae, se pierden sólo las suyas: la vuelta que viene las pide."""
+    la vez, cada proceso con su navegador. Si un proceso se cae, se pierden sólo las suyas: la vuelta que viene las pide.
+    `mueven`: las `(clave, carta)` que seguro se mueven (`se_mueve()`), para repartirlas y abrirlas derecho a filmar."""
     cpu = os.cpu_count() or 2
     n = min(A_LA_VEZ, cpu if os.environ.get('GITHUB_ACTIONS') else max(1, cpu // 2))
-    partes = repartir(list(trabajos), n)
+    partes = repartir(list(trabajos), n, mueven)
     if len(partes) < 2:
-        return _fotos(trabajos)
+        return _fotos(trabajos, mueven)
     import concurrent.futures as futuros
     out = {}
     with futuros.ProcessPoolExecutor(len(partes)) as ex:
-        for f in futuros.as_completed([ex.submit(_fotos, p) for p in partes]):
+        for f in futuros.as_completed([ex.submit(_fotos, p, mueven) for p in partes]):
             try:
                 out.update(f.result())
             except Exception as e:                       # noqa: BLE001
@@ -236,29 +260,40 @@ def fotos(trabajos):
     return out
 
 
-def _fotos(trabajos):
+def _fotos(trabajos, mueven=()):
     """Una parte de `fotos()`, en su proceso: un PNG (quieta) o un WebP animado por carta."""
     from playwright.sync_api import sync_playwright
     os.makedirs(SALIDA, exist_ok=True)
     out = {}
     with sync_playwright() as pw:
         nav = pw.chromium.launch()
-        pag = nav.new_page(viewport={'width': 900, 'height': 1100}, device_scale_factor=ESCALA)
+        pag = nav.new_page(viewport=VISTA, device_scale_factor=ESCALA)
         # 🎞️ la que filma, a `ESCALA_ANIM`: el contorno del marco es un filtro SVG que se vuelve a dibujar en cada cuadro,
         # y a 3× cada uno tardaba 4 s (medido con el de Embajador: 375 s una carta); a 2×, 1,8 s
-        cine = None
+        # 🔥 y el horno, su gemela: ahí se dibuja una sola vez lo que no cambia (ver `hornear()`)
+        cine = horno = None
         for k, carta, sv, cc in trabajos:
             try:
-                caja = abrir(pag, k, carta, sv, cc)
-                if not caja:
-                    print('   · %s/%s: sin marco puesto' % (k, carta))
-                    continue
-                prop, cj = caja.pop('prop'), caja.pop('carta')
-                # 🎞️ si algo se mueve (el efecto de la Tienda, el marco), se filma; si no, la foto de siempre
-                if pag.evaluate(JS_QUIETAS):
-                    cine = cine or nav.new_page(viewport={'width': 900, 'height': 1100}, device_scale_factor=ESCALA_ANIM)
-                    ruta = os.path.join(SALIDA, '%s_%s.webp' % (k, carta))
-                    n = filmar_carta(cine, k, carta, sv, cc, prop, ruta)
+                anim = os.path.join(SALIDA, '%s_%s.webp' % (k, carta))
+
+                def filma(prop=None):
+                    nonlocal cine, horno
+                    cine = cine or nav.new_page(viewport=VISTA, device_scale_factor=ESCALA_ANIM)
+                    horno = horno or nav.new_page(viewport=VISTA, device_scale_factor=ESCALA_ANIM)
+                    return filmar_carta(cine, k, carta, sv, cc, prop, anim, horno)
+
+                # ⚡ la que ya se sabe que se mueve va derecho a filmarse, sin abrirla antes a 3×
+                n = filma() if (k, carta) in mueven else 0
+                if not n:
+                    caja = abrir(pag, k, carta, sv, cc)
+                    if not caja:
+                        print('   · %s/%s: sin marco puesto' % (k, carta))
+                        continue
+                    prop, cj = caja.pop('prop'), caja.pop('carta')
+                    # 🎞️ si algo se mueve (el efecto de la Tienda, el marco), se filma; si no, la foto de siempre
+                    n = filma(prop) if pag.evaluate(JS_QUIETAS) else 0
+                if n:
+                    ruta = anim
                     print('   ✅ %s/%s · animada, %d cuadros, %d KB' % (k, carta, n, os.path.getsize(ruta) // 1024))
                 else:
                     ruta = os.path.join(SALIDA, '%s_%s.png' % (k, carta))
@@ -318,9 +353,177 @@ def bucle(periodos):
     return L, ks, round(mejor[1], 4)
 
 
-def filmar(pag, caja, periodos):
+# 🔥 EL HORNO (24/12/2026): LO QUE NO CAMBIA SE DIBUJA UNA VEZ. Filmar se llevaba tres cuartos de cada corrida de dibujo (86 de
+# los 120 minutos el 22/12, y 14 de las últimas 200 corridas murieron en ese tope). Medido: cada cuadro costaba de 0,35 a 1,4 s, y
+# casi todo era el filtro SVG del contorno (`feMorphology`) rehecho entero, cuando lo único que se mueve en un marco Oro es la
+# franja de brillo (una MÁSCARA que barre) y tres destellos. El contorno de la carta y el anillo que la franja descubre son
+# siempre iguales: se les saca una foto y esa foto toma el lugar del filtro, con la misma máscara y los mismos destellos
+# encima. Queda en unos 100 ms por cuadro. Con eso y con no comprimir de más (`animada()`), las mismas 8 cartas, en GitHub:
+# de 498 y 696 s (dos corridas) a 158.
+#   · ES EL MISMO DIBUJO, y no se da por hecho: antes de poner lo horneado se sacan dos cuadros como siempre y después se
+#     comparan con los mismos dos ya horneados (`iguales()`). Si no son iguales, se filma como antes (`filmar_carta()`)
+#   · SE HORNEA EN OTRA PÁGINA, nunca en la que filma: para sacar la foto hay que esconder los destellos, y Chromium les
+#     rehace la capa al volver: el borde de la estrella salía distinto en ~20 píxeles
+#   · la carta con un efecto ADENTRO (C1, C7…) no se hornea: su contorno sigue a lo que se mueve. Sólo su franja
+#   · y con insignias, al revés: sólo la carta. La página le agranda la imagen del brillo (web/src/ancha.js) y ahí Chromium
+#     calcula el borde del anillo un píxel distinto según cuánto se vea: horneada, a la franja le cambiaban hasta 1.174
+#     píxeles. Se la deja viva: 430 ms por cuadro en vez de 100, y sale idéntica
+JS_MK = "const raiz = document.querySelector('#inicio-nuevo').shadowRoot, mk = raiz.querySelector('.ms .mk');"
+
+#: qué se puede hornear (`img`: la carta con su contorno; `bri`: el anillo del brillo) y dónde está cada cosa: las dos
+#: páginas tienen que decir lo mismo
+JS_HORNO_QUE = """() => {
+    %s
+    if (!mk) return null;
+    const img = mk.querySelector('.mk-img'), bri = mk.querySelector('.mk-bri');
+    const mueve = (e) => window.__lgFilmar.map(([a]) => a).filter((a) => e.contains(a.effect.target));
+    const c = (e) => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; };
+    return { img: !!(img && img.style.filter && !mueve(img).length), bri: !!(bri && bri.style.filter && !bri.dataset.ancha &&
+        mueve(bri).every((a) => a.animationName === 'mk-barre')), cajas: [mk, img, bri].map((e) => (e ? c(e) : 0)) };
+}""" % JS_MK
+
+#: deja a la vista sólo esa pieza (`sel`), con ese estilo de más (`mas`)
+JS_HORNO_SOLO = """([sel, mas]) => {
+    %s
+    let st = raiz.querySelector('#horno');
+    if (!st) { st = document.createElement('style'); st.id = 'horno'; raiz.appendChild(st); }
+    st.textContent = '.ms *{visibility:hidden!important} .ms ' + sel + ',.ms ' + sel + ' *{visibility:visible!important;' + mas + '}';
+}""" % JS_MK
+
+#: pone lo horneado en la página que filma: la foto en el lugar exacto de donde salió, y el filtro, apagado. La máscara del
+#: brillo sigue siendo la de la página: una caja igual, con la misma animación
+JS_HORNO_PONER = """async ([img, bri, x, y, w, h]) => {
+    %s
+    const r = mk.getBoundingClientRect();
+    const foto = async (u) => {
+      const i = new Image();
+      i.src = 'data:image/png;base64,' + u;
+      await i.decode();
+      i.style.cssText = 'position:absolute;max-width:none;pointer-events:none;image-rendering:pixelated;left:' + (x - r.left)
+        + 'px;top:' + (y - r.top) + 'px;width:' + w + 'px;height:' + h + 'px';
+      return i;
+    };
+    const e = mk.querySelector('.mk-img'), b = mk.querySelector('.mk-bri');
+    const ib = bri && await foto(bri), ie = img && await foto(img);
+    if (ib) {
+      const s = document.createElement('span');
+      s.className = 'mk-bri'; s.style.animation = 'none'; s.appendChild(ib);
+      b.after(s);
+      for (const [a] of window.__lgFilmar) if (a.effect.target === b) a.effect.target = s;
+      b.style.visibility = 'hidden'; b.style.filter = 'none';
+    }
+    if (ie) {
+      e.style.filter = 'none';
+      for (const c of e.children) c.style.visibility = 'hidden';
+      e.appendChild(ie);
+    }
+}""" % JS_MK
+
+#: qué animación es la franja y por dónde va (ver `momentos()`)
+JS_FRANJA = "() => { const i = window.__lgFilmar.findIndex(([a]) => a.animationName === 'mk-barre'); return i < 0 ? 0 : [i, window.__lgFilmar[i][1]]; }"
+
+
+def momentos(pag, L, ks):
+    """⚖️ Los dos momentos de la vuelta en que se comprueba lo horneado: con la franja de brillo cruzando el borde de la carta
+    (a los 1.190 y 1.375 ms de los 5.500 de `mk-barre`), que es donde se nota si algo cambió. El resto del tiempo ni se ve."""
+    f = pag.evaluate(JS_FRANJA)
+    if not isinstance(f, list):
+        return [0.0, L * 0.3]
+    return [((x - f[1]) % 5500) / ks[f[0]] for x in (1190, 1375)]
+
+
+def hornear(horno, pag, caja, que):
+    """Lo que no cambia (`que`) de la carta abierta en `horno`, en fotos, puesto en `pag` (la misma carta, la que filma)."""
+    import base64
+    import math
+    # a píxeles enteros, así cada píxel de la foto cae justo sobre el suyo
+    x, y = math.floor(caja['x']), math.floor(caja['y'])
+    w = min(VISTA['width'], math.ceil(caja['x'] + caja['width'])) - x
+    h = min(VISTA['height'], math.ceil(caja['y'] + caja['height'])) - y
+
+    def foto(sel, mas=''):
+        horno.evaluate(JS_HORNO_SOLO, [sel, mas])
+        b = horno.screenshot(clip={'x': x, 'y': y, 'width': w, 'height': h}, omit_background=True, type='png')
+        return base64.b64encode(b).decode('ascii')
+
+    # ⚠️ el anillo entero va con una máscara LLENA, no sin máscara: sin ella Chromium puede calcular el borde un píxel distinto
+    llena = ''.join('%smask-%s:%s!important;' % (p, a, v) for p in ('-webkit-', '') for a, v in (
+        ('image', 'linear-gradient(#000,#000)'), ('size', '100% 100%'), ('position', '0 0')))
+    bri = foto('.mk-bri', llena) if que['bri'] else ''
+    img = foto('.mk-img') if que['img'] else ''
+    pag.evaluate(JS_HORNO_PONER, [img, bri, x, y, w, h])
+
+
+#: segundos que se espera cada foto. `pag.screenshot()` trae este tope de fábrica; pedida derecho a Chromium no hay ninguno, y una
+#: que no llega dejaría colgado el proceso hasta las 2 horas del trabajo
+TOPE_FOTO = 30
+
+
+def pedir(cdp, que, params):
+    """`cdp.send()` con tope de espera (`TOPE_FOTO`). Si no contesta, `NoEsIgual`: esa carta se filma como siempre. El tope lo
+    pone Playwright en sus versiones nuevas (la de GitHub: 1.66); una vieja no lo tiene, y ahí se espera sin tope."""
+    import inspect
+    from playwright.sync_api import TimeoutError as Tarde
+    tope = {'timeout': TOPE_FOTO * 1000} if 'timeout' in inspect.signature(cdp.send).parameters else {}
+    try:
+        return cdp.send(que, params, **tope)
+    except Tarde:
+        raise NoEsIgual('Chromium no contestó en %s s' % TOPE_FOTO)
+
+
+@contextlib.contextmanager
+def camara(pag, caja):
+    """Lo que saca la foto de `caja` en PNG. Lo mismo que `pag.screenshot()`, pidiéndosela derecho a Chromium con el PNG rápido
+    (`optimizeForSpeed`: comprime menos, los píxeles son los mismos): la mitad de tiempo por cuadro."""
+    import base64
+    try:
+        cdp = pag.context.new_cdp_session(pag)
+    except AttributeError:                               # la página de mentira del self-check
+        yield lambda: pag.screenshot(clip=caja, omit_background=True, type='png')
+        return
+    # otra sesión no hereda lo que Playwright le puso a la suya: sin esto la foto sale a 1×
+    cdp.send('Emulation.setDeviceMetricsOverride', dict(VISTA, deviceScaleFactor=ESCALA_ANIM, mobile=False))
+    cdp.send('Emulation.setDefaultBackgroundColorOverride', {'color': {'r': 0, 'g': 0, 'b': 0, 'a': 0}})
+    # el mismo recorte que hace `pag.screenshot()`: a la pantalla, y el tamaño para abajo a un entero (sin eso, un píxel más)
+    x, y = max(0, caja['x']), max(0, caja['y'])
+    clip = {'x': x, 'y': y, 'width': int(min(caja['x'] + caja['width'], VISTA['width']) - x + 1e-3),
+            'height': int(min(caja['y'] + caja['height'], VISTA['height']) - y + 1e-3), 'scale': 1}
+    try:
+        yield lambda: base64.b64decode(pedir(cdp, 'Page.captureScreenshot', {
+            'format': 'png', 'optimizeForSpeed': True, 'clip': clip})['data'])
+    finally:
+        cdp.detach()
+
+
+class NoEsIgual(Exception):
+    """Lo horneado no salió idéntico a la carta de siempre."""
+
+
+#: ⚖️ lo que cambia un cuadro contra SÍ MISMO sacado dos veces como siempre (medido en GitHub, 24/12/2026: hasta 89 píxeles
+#: de un millón, en 8 niveles de 255: el borde de un pedazo de pantalla). Más que esto ya no es el mismo dibujo
+RUIDO_PX, RUIDO_NIVEL = 200, 16
+
+
+def iguales(a, b):
+    """¿Dos PNG se ven igual? El mismo dibujo, salvo el ruido de Chromium (`RUIDO_PX`, `RUIDO_NIVEL`)."""
+    if a == b:
+        return True
+    from PIL import Image, ImageChops
+    # con el color multiplicado por su transparencia: lo que de verdad se ve
+    x, y = (Image.open(io.BytesIO(i)).convert('RGBA').convert('RGBa') for i in (a, b))
+    if x.size != y.size:
+        return False
+    m = None
+    for p, q in zip(x.split(), y.split()):
+        d = ImageChops.difference(p, q)
+        m = ImageChops.lighter(m, d) if m else d
+    return m.getextrema()[1] <= RUIDO_NIVEL and x.width * x.height - m.histogram()[0] <= RUIDO_PX
+
+
+def filmar(pag, caja, periodos, poner=None, lenta=False):
     """Los cuadros de una vuelta, en PNG (bytes), con la página congelada (`JS_QUIETAS`): cada animación avanza a su
-    ritmo de `bucle()`, así la vuelta cierra perfecta. Devuelve (cuadros, ms por cuadro)."""
+    ritmo de `bucle()`, así la vuelta cierra perfecta. Devuelve (cuadros, ms por cuadro). `poner`: lo que pone lo horneado
+    (`hornear()`). Con eso y la cámara rápida tiene que verse igual que siempre, o `NoEsIgual`; `lenta`: como siempre."""
     import time
     L, ks, _ = bucle(periodos)
     fps = FPS if L <= 3000 else FPS_LARGO
@@ -330,20 +533,46 @@ def filmar(pag, caja, periodos):
     if pasos:
         fps = max(fps, FPS_PASOS)
 
-    def cuadro(t):
-        pag.evaluate('([t, ks]) => { window.__lgFilmar.forEach(([a, c], j) => { a.currentTime = c + t * (ks[j] || 1); }); }',
-                     [t, ks])
+    # la foto se saca con ESE cuadro ya pintado: dos vueltas de la pantalla después (sin eso, la cámara rápida a veces se
+    # llevaba el cuadro de antes: medido, hasta 9 de 24 en las cartas con efecto). Con tope: si la pantalla no se mueve, falla
+    def poner_en(t):
+        pag.evaluate("""([t, ks]) => { window.__lgFilmar.forEach(([a, c], j) => { a.currentTime = c + t * (ks[j] || 1); });
+                     return Promise.race([new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))),
+                       new Promise((_, no) => setTimeout(() => no(new Error('la pantalla no se mueve')), 30000))]); }""", [t, ks])
+
+    def de_siempre():
         return pag.screenshot(clip=caja, omit_background=True, type='png')
 
-    # ⏱️ lo que cuesta un cuadro manda sólo si filmarla entera pasa de `TOPE_FILMAR` (un marco caro con una vuelta larga):
-    # se mide con el primero y se bajan los cuadros por segundo hasta `FPS_MIN`, nunca en lo que va a saltos
-    t0 = time.time()
-    primero = cuadro(0.0)
-    costo = time.time() - t0
-    if not pasos and costo * L / 1000.0 * fps > TOPE_FILMAR:
-        fps = max(FPS_MIN, int(TOPE_FILMAR / (costo * L / 1000.0)))
-    n = max(2, int(round(L / 1000.0 * fps)))
-    cuadros = [primero] + [cuadro(i * float(L) / n) for i in range(1, n)]
+    prueba, antes = [], []
+    if not lenta:
+        prueba = momentos(pag, L, ks)
+        # ⚖️ dos cuadros como se sacaron siempre, y abajo los mismos dos ya horneados y con la cámara rápida
+        for t in prueba:
+            poner_en(t)
+            antes.append(de_siempre())
+        try:
+            if poner:
+                poner()
+        except Exception as e:                           # noqa: BLE001
+            raise NoEsIgual(str(e)[:60])
+
+    with contextlib.nullcontext(de_siempre) if lenta else camara(pag, caja) as foto:
+        def cuadro(t):
+            poner_en(t)
+            return foto()
+
+        if not all(iguales(a, cuadro(t)) for a, t in zip(antes, prueba)):
+            raise NoEsIgual()
+
+        # ⏱️ lo que cuesta un cuadro manda sólo si filmarla entera pasa de `TOPE_FILMAR` (un marco caro con una vuelta larga):
+        # se mide con el primero y se bajan los cuadros por segundo hasta `FPS_MIN`, nunca en lo que va a saltos
+        t0 = time.time()
+        primero = cuadro(0.0)
+        costo = time.time() - t0
+        if not pasos and costo * L / 1000.0 * fps > TOPE_FILMAR:
+            fps = max(FPS_MIN, int(TOPE_FILMAR / (costo * L / 1000.0)))
+        n = max(2, int(round(L / 1000.0 * fps)))
+        cuadros = [primero] + [cuadro(i * float(L) / n) for i in range(1, n)]
     return cuadros, int(round(float(L) / n))
 
 
@@ -385,12 +614,56 @@ def desvanecer(im, izq, der, ancho):
     return Image.merge('RGBA', (r, g, b, ImageChops.multiply(a, m)))
 
 
-def filmar_carta(cine, k, carta, sv, cc, prop, ruta):
-    """La carta animada de `k` en `ruta`, filmada en la página `cine` (a `ESCALA_ANIM`). Devuelve cuántos cuadros quedaron."""
+def filmar_carta(cine, k, carta, sv, cc, prop, ruta, horno=None):
+    """La carta animada de `k` en `ruta`, filmada en la página `cine` (a `ESCALA_ANIM`), con lo que no cambia dibujado una
+    vez en `horno` (`hornear()`); sin `horno`, como siempre. `prop`: el alto / ancho de la carta sola, o `None` para tomarlo
+    de `cine`. Devuelve cuántos cuadros quedaron, o 0 si nada se mueve."""
+    if horno:
+        ir(horno, k, carta, sv, cc)                      # las dos se cargan a la vez
     c2 = abrir(cine, k, carta, sv, cc)
-    c2.pop('prop')
-    cj = c2.pop('carta')
-    return animada(filmar(cine, c2, cine.evaluate(JS_QUIETAS)), prop, ruta, [v * ESCALA_ANIM for v in cj])
+    quietas = cine.evaluate(JS_QUIETAS) if c2 else []
+    if not quietas:
+        return 0
+    p2, cj = c2.pop('prop'), c2.pop('carta')
+    que = cine.evaluate(JS_HORNO_QUE) if horno else None
+    if que and (que['img'] or que['bri']):
+        try:
+            # las dos páginas tienen que decir lo mismo, y cada cosa en el mismo lugar
+            encuadrar(horno)
+            horno.evaluate(JS_QUIETAS)
+            que = que if horno.evaluate(JS_HORNO_QUE) == que else None
+        except Exception:                                # noqa: BLE001 — sin horno se filma igual, sólo más lento
+            que = None
+    else:
+        que = None
+    try:
+        filmado = filmar(cine, c2, quietas, (lambda: hornear(horno, cine, c2, que)) if que else None, lenta=not horno)
+    except NoEsIgual as e:
+        print('   · %s/%s: no salió idéntica (%s), se filma como antes' % (k, carta, str(e) or 'los píxeles'))
+        return filmar_carta(cine, k, carta, sv, cc, prop, ruta)
+    return animada(filmado, prop or p2, ruta, [v * ESCALA_ANIM for v in cj])
+
+
+#: de cada cuántos cuadros va uno a la muestra, y cuánto más que `PESO_MAX` tiene que dar (salteados pesan más que seguidos,
+#: porque se parecen menos: medido, un 25 a 33 % más)
+MUESTRA, MUESTRA_PESA = 9, 1.3
+
+
+def parece_pesada(cuadros, ms, comprimir):
+    """¿La vuelta entera va a pasar de `PESO_MAX`? Por una muestra. Sólo decide por qué calidad empezar en `animada()`."""
+    m = cuadros[::MUESTRA]
+    if len(m) < 3:
+        return False
+    return len(comprimir(m, ms, 75)) / float(len(m)) * len(cuadros) > PESO_MAX * MUESTRA_PESA
+
+
+def tampoco_entra(antes, chica, pesa, ms, comprimir):
+    """¿Achicada también va a pasar de `PESO_MAX`? Lo que pesó entera antes de achicar (`pesa`), por lo que cambia una muestra:
+    medido, acierta con menos de 1 % de error. En la duda, que no, y se arma entera."""
+    a, b = antes[::MUESTRA], chica[::MUESTRA]
+    if len(a) < 3:
+        return False
+    return pesa * len(comprimir(b, ms, 60)) / float(len(comprimir(a, ms, 60))) > PESO_MAX * 1.03
 
 
 def animada(filmado, prop, ruta, carta=None, aire=6):
@@ -424,22 +697,35 @@ def animada(filmado, prop, ruta, carta=None, aire=6):
             im = lienzo
         out.append(im)
 
-    def guardar(cs, dur, q):
-        cs[0].save(ruta, save_all=True, append_images=cs[1:], duration=dur, loop=0, quality=q, method=4, lossless=False)
-        return os.path.getsize(ruta)
+    def comprimir(cs, dur, q):
+        b = io.BytesIO()
+        cs[0].save(b, 'WEBP', save_all=True, append_images=cs[1:], duration=dur, loop=0, quality=q, method=4, lossless=False)
+        return b.getvalue()
 
     # 🪶 pesada: primero menos calidad; después, más chica, lo justo para entrar (el peso va con el área; Discord no la
     # muestra a 600 px de ancho en el chat); si igual pasa, un cuadro de cada dos (el ritmo se mantiene: cada uno dura el
     # doble, pero vuelven los tirones). Cada vuelta es volver a comprimir todos los cuadros: no se prueba de a poco
-    if guardar(out, ms, 75) > PESO_MAX:
-        peso = guardar(out, ms, 60)
-        if peso > PESO_MAX:
-            f = max(ACHICA_MIN, min(0.95, (PESO_MAX / float(peso)) ** 0.5 * 0.96))
+    # ⚡ Y SIN COMPRIMIR DE MÁS (24/12/2026): comprimir es lo que más tarda ahora (~30 s la primera vuelta), y las pesadas
+    # —casi la mitad— pagaban la de calidad 75 sólo para tirarla. Una muestra dice por cuál empezar: si parece pesada, va
+    # primero la de 60, y si ésa ya se pasa, la de 75 también. Elige el ORDEN, nunca el resultado: el que queda es el mismo
+    datos = None if parece_pesada(out, ms, comprimir) else comprimir(out, ms, 75)
+    if datos is None or len(datos) > PESO_MAX:
+        de75, datos = datos, comprimir(out, ms, 60)
+        if len(datos) <= PESO_MAX and de75 is None:      # la muestra se equivocó: quizás entraba con más calidad
+            de75 = comprimir(out, ms, 75)
+            datos = de75 if len(de75) <= PESO_MAX else datos
+        if len(datos) > PESO_MAX:
+            f = max(ACHICA_MIN, min(0.95, (PESO_MAX / float(len(datos))) ** 0.5 * 0.96))
             lado = (max(1, int(round(out[0].width * f))), max(1, int(round(out[0].height * f))))
-            out = [im.resize(lado, Image.LANCZOS) for im in out]
-            if guardar(out, ms, 60) > PESO_MAX:
+            chica = [im.resize(lado, Image.LANCZOS) for im in out]
+            # y si achicada tampoco va a entrar, ni se arma entera: derecho a un cuadro de cada dos
+            datos = None if tampoco_entra(out, chica, len(datos), ms, comprimir) else comprimir(chica, ms, 60)
+            out = chica
+            if datos is None or len(datos) > PESO_MAX:
                 out, ms = out[::2], ms * 2
-                guardar(out, ms, 60)
+                datos = comprimir(out, ms, 60)
+    with open(ruta, 'wb') as f:
+        f.write(datos)
     chk = Image.open(ruta)
     if not getattr(chk, 'is_animated', False) or chk.mode != 'RGBA':
         raise ValueError('el WebP no quedó animado con transparencia')
@@ -504,11 +790,30 @@ def subir(hechas):
     return ok
 
 
-def correr(quienes, simulacro=False):
-    """Las fotos de `quienes` (nombres) que tienen marco puesto. Devuelve `{clave: {firma, cartas}}` para el objeto."""
+#: los marcos que se mueven (el brillo y los destellos de web/src/marcos.jsx). Si mañana se mueve otro, igual sale animado:
+#: la página lo dice (`JS_QUIETAS`), sólo que se entera un poco más tarde
+SE_MUEVEN = ('oro', 'embajador')
+
+
+def se_mueve(m, efecto):
+    """¿Se sabe de antemano que esa carta sale animada? Por su marco o por su efecto de la Tienda."""
+    return bool(efecto) or bool(m) and str(m[0]).split(':')[-1] in SE_MUEVEN
+
+
+def hace_falta(carta, cambiaron, valen):
+    """¿Hay que volver a sacarle la foto a `carta`? Si cambió en esta tanda (`cambiaron`, `None` = todas) o si no tiene una
+    que valga con el marco de hoy (`valen`)."""
+    return cambiaron is None or carta in cambiaron or carta not in valen
+
+
+def correr(quienes, simulacro=False, cambiaron=None):
+    """Las fotos de `quienes` (nombres) que tienen marco puesto. Devuelve `{clave: {firma, cartas}}` para el objeto.
+    `cambiaron` (`{nombre: {cartas}}`, lo que redibujó la tanda): sólo esas, y las que no tengan una foto que valga. ⚠️ Hasta
+    el 24/12/2026 se refilmaban las cuatro de cada uno aunque hubiera cambiado una: un tercio de lo que se filmaba. El objeto
+    las suma a las que ya tenía con la misma firma (`redibujoListo()`)"""
     pp = pases_publicos()
-    pub, tp = pp.get('m') or {}, pp.get('tp') or {}
-    trabajos, firma = [], {}
+    pub, tp, valen = pp.get('m') or {}, pp.get('tp') or {}, pp.get('mi') or {}
+    trabajos, firma, mueven = [], {}, set()
     for raw in quienes:
         k, sv, cc, cartas = datos_de(raw)
         m = pub.get(k)
@@ -518,12 +823,20 @@ def correr(quienes, simulacro=False):
         if not (m or tc) or not cartas:
             continue
         firma[k] = firma_de(m, tc)
-        trabajos += [(k, c, sv, cc) for c in cartas if m or efecto_de(t, c)]
+        van = [c for c in cartas if (m or efecto_de(t, c))
+               and hace_falta(c, None if cambiaron is None else cambiaron.get(raw) or (), valen.get(k) or ())]
+        trabajos += [(k, c, sv, cc) for c in van]
+        mueven |= {(k, c) for c in van if se_mueve(m, efecto_de(t, c))}
     if not trabajos:
         print('   🖼️ nadie con marco en esta tanda')
         return {}
     print('   🖼️ %d carta(s) con marco' % len(trabajos))
-    hechas = fotos(trabajos)
+    hechas = fotos(trabajos, mueven)
+    # 🔁 la que falló se prueba una vez más: desde que sólo se filman las que cambiaron, nadie la pediría hasta su próximo cambio
+    # (si no salió ninguna, la página no contesta: insistir es perder el doble)
+    otra = [t for t in trabajos if (t[0], t[1]) not in hechas]
+    if otra and hechas:
+        hechas.update(fotos(otra, mueven))
     if simulacro:
         print('   (simulacro: quedaron en %s)' % SALIDA)
         return {}
@@ -563,6 +876,15 @@ def _self_check():
     ok(ESCALA * 300 == 900, 'la foto sale del mismo ancho que las cartas (900 px)')
     ok(repartir(list('abcde'), 4) == [['a', 'e'], ['b'], ['c'], ['d']] and repartir(['a'], 4) == [['a']] and repartir([], 4) == [[]],
        'se reparten parejo entre los procesos, sin perder ninguna')
+    # ⚖️ y parejo en tiempo: tres animadas en tres procesos, y las quietas donde menos lleva
+    ts = [(x, 'temporada', '', '') for x in 'abcdef']
+    ps = repartir(ts, 3, {('b', 'temporada'), ('d', 'temporada'), ('f', 'temporada')})
+    ok(sorted(sum(ps, [])) == ts and [p[0][0] for p in ps] == ['b', 'd', 'f'] and max(map(len, ps)) == 2,
+       'las animadas, una en cada proceso y primero')
+    ok(se_mueve(['prueba:oro', 'camiseta', 2], '') and se_mueve(['embajador', 'cadena'], '') and se_mueve(None, 'C1')
+       and not se_mueve(['prueba:plata', 'camiseta'], '') and not se_mueve(None, ''), 'se sabe de antemano cuál se mueve')
+    ok(hace_falta('pais', None, ['pais']) and hace_falta('pais', {'pais'}, ['pais']) and hace_falta('pais', set(), [])
+       and not hace_falta('pais', {'temporada'}, ['pais', 'temporada']), 'sólo la que cambió, o la que no tiene foto que valga')
     # 🃏 la firma: igual a la de antes sin efecto (las fotos que ya están siguen valiendo) y con el efecto de la Tienda al final
     ok(firma_de(['plata', 'camiseta'], '') == 'plata|camiseta' and firma_de(['plata', 'camiseta'], 'C1') == 'plata|camiseta|C1'
        and firma_de(None, 'C1') == '-|-|C1' and firma_de(None, '') == '', 'la firma de la foto: el marco y el efecto de carta')
@@ -609,10 +931,62 @@ def _self_check():
     ok(len(filmar(_Pag(), {}, [2200])[0]) == 44 and len(filmar(_Pag(True), {}, [5000])[0]) == 100,
        'las cortas y lo que va a saltos, también a 20')
     ok(FPS_LARGO >= 20 and FPS_MIN >= 12, 'las vueltas largas no vuelven a 10 cuadros por segundo')
+    # 🔥 si lo horneado no sale idéntico, no se usa: se avisa y se filma como antes
+    class _Otra(_Pag):
+        puesto = False
+
+        def screenshot(self, **_):
+            from PIL import Image
+            b = io.BytesIO(); Image.new('RGBA', (2, 2), (9, 9, 9, 9 + 99 * self.puesto)).save(b, 'PNG'); return b.getvalue()
+
+    def horneada(cambia, falla=False):
+        p = _Otra()
+
+        def poner():
+            p.puesto = cambia
+            if falla:
+                raise ValueError('no se pudo')
+        try:
+            return len(filmar(p, {}, [2200], poner)[0])
+        except NoEsIgual:
+            return 'como antes'
+    from PIL import Image
+
+    def cuadrito(px=0, nivel=0, tam=(40, 40)):
+        im = Image.new('RGBA', tam, (90, 90, 90, 255))
+        for i in range(px):
+            im.putpixel((i % 40, i // 40), (90 + nivel, 90, 90, 255))
+        b = io.BytesIO()
+        im.save(b, 'PNG')
+        return b.getvalue()
+    ok(iguales(cuadrito(), cuadrito(RUIDO_PX, RUIDO_NIVEL)) and not iguales(cuadrito(), cuadrito(RUIDO_PX + 1, 1))
+       and not iguales(cuadrito(), cuadrito(1, RUIDO_NIVEL + 1)) and not iguales(cuadrito(), cuadrito(tam=(40, 41))),
+       'dos cuadros son iguales salvo el ruido de siempre')
+    ok(horneada(False) == 44 and horneada(True) == 'como antes' and horneada(False, True) == 'como antes',
+       'lo horneado se usa sólo si sale idéntico')
+    # ⏱️ una cámara que no contesta no cuelga el proceso (y con un Playwright sin tope, la foto sale igual)
+    from playwright.sync_api import TimeoutError as Tarde
+
+    class _Nueva:
+        def send(self, que, params, *, timeout=None):
+            if params or not timeout:
+                raise Tarde('tarde')
+            return 'foto'
+
+    class _Vieja:
+        def send(self, que, params):
+            return 'foto'
+
+    def pedida(cdp, params):
+        try:
+            return pedir(cdp, 'x', params)
+        except NoEsIgual:
+            return 'como antes'
+    ok(pedida(_Nueva(), {}) == pedida(_Vieja(), {}) == 'foto' and pedida(_Nueva(), {'tarda': 1}) == 'como antes',
+       'una foto que no llega se corta, y esa carta se filma como antes')
     # y la animada se arma de verdad: dos cuadros distintos → un WebP animado con transparencia
     try:
         import tempfile
-        from PIL import Image
         cs = []
         for c in ((255, 0, 0, 255), (0, 0, 255, 255), (0, 255, 0, 255)):
             # con un borde suave, como el de una carta de verdad: con transparencia de todo o nada, Pillow (12.3) arma
@@ -625,6 +999,21 @@ def _self_check():
         n = animada((cs[:2], 100), 1.5, ruta)
         im = Image.open(ruta)
         ok(n == 2 and getattr(im, 'is_animated', False) and im.mode == 'RGBA', 'el WebP animado sale con sus cuadros y su transparencia')
+        # ⚡ por dónde empieza a comprimir no cambia el archivo que queda, pese lo que pese
+        def queda(tope, pesada):
+            global PESO_MAX, parece_pesada
+            antes = PESO_MAX, parece_pesada
+            PESO_MAX, parece_pesada = tope, lambda *_: pesada
+            try:
+                animada((cs * 4, 100), 1.5, ruta)
+                with open(ruta, 'rb') as f:
+                    return f.read()
+            finally:
+                PESO_MAX, parece_pesada = antes
+        pesa = [len(queda(t, False)) for t in (10 ** 7, 1)]
+        topes = [10 ** 7, 1] + list(range(min(pesa), max(pesa) + 60, max(1, (max(pesa) - min(pesa)) // 8)))
+        ok(all(queda(t, True) == queda(t, False) for t in topes) and len({queda(t, True) for t in topes}) > 1,
+           'empezar por la calidad 60 o por la 75 deja el mismo archivo')
     except Exception as e:                               # noqa: BLE001
         ok(False, 'el WebP animado: %s' % str(e)[:80])
     print('\n   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))
