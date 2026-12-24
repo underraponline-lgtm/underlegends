@@ -1004,7 +1004,14 @@
   "1585437676897570836": {
    "t": "2026-12-23T23:23",
    "como": "pedido",
-   "run": 51467617381
+   "run": 51467617381,
+   "res": "mal",
+   "listos": 0,
+   "causa": "frenados",
+   "espera": "e461c3faea9669295ee2acd5cdfef0f437945587",
+   "falla": "los 2 frenados por los revisores (0 por la letra, 2 por el video): vuelve a probar sola cuando cambie el código",
+   "avisado": true,
+   "dia": "2026-12-23"
   }
  },
  "partes": {
@@ -1019,10 +1026,14 @@
   "2026-12-19": {
    "c": "1550799370641875045",
    "m": "1583970013638033600"
+  },
+  "2026-12-23": {
+   "c": "1550799370641875045",
+   "m": "1585467759486173338"
   }
  },
  "motor": {
-  "run": 51457624674,
+  "run": 51467617381,
   "sha": "e461c3faea9669295ee2acd5cdfef0f437945587"
  }
 }
