@@ -38,6 +38,12 @@
    "motivo": "su canal"
   },
   {
+   "g": "1467763447117778989",
+   "n": "URB",
+   "canal": "1511962351031685170",
+   "motivo": "su canal"
+  },
+  {
    "g": "1558593868587339868",
    "n": "WOF",
    "canal": "1575294183609073714",
@@ -47,8 +53,8 @@
  "motivos": {
   "sin canal": 8,
   "sin el bot": 6,
-  "su canal": 7,
-  "quieto": 3
+  "su canal": 8,
+  "quieto": 2
  },
- "dia": "2026-12-23"
+ "dia": "2026-12-24"
 }
