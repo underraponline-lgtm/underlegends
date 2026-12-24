@@ -11084,7 +11084,7 @@
   },
   {
    "a": {
-    "id": "yt:abel",
+    "id": "yt:abel-ar",
     "nombre": "ABEL",
     "pais": "ar"
    },
@@ -11219,7 +11219,7 @@
   },
   {
    "a": {
-    "id": "yt:abel",
+    "id": "yt:abel-ar",
     "nombre": "ABEL",
     "pais": "ar"
    },
@@ -11278,7 +11278,7 @@
     "pais": "ar"
    },
    "b": {
-    "id": "yt:abel",
+    "id": "yt:abel-ar",
     "nombre": "ABEL",
     "pais": "ar"
    },
@@ -11327,6 +11327,411 @@
   },
   {
    "a": {
+    "id": "yt:flama",
+    "nombre": "FLAMA",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:kg",
+    "nombre": "KG",
+    "pais": "pe"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:UpgmkJLQEOM",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=UpgmkJLQEOM",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:viti",
+    "nombre": "VITI",
+    "pais": "es"
+   },
+   "b": {
+    "id": "yt:gap23",
+    "nombre": "GAP 23",
+    "pais": "bo"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:xVU11tZxSKw",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=xVU11tZxSKw",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:punisher",
+    "nombre": "PUNISHER",
+    "pais": "py"
+   },
+   "b": {
+    "id": "yt:lozz",
+    "nombre": "LOZZ",
+    "pais": "cr"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:4TAW8k9VjJY",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=4TAW8k9VjJY",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:eros",
+    "nombre": "EROS",
+    "pais": "cr"
+   },
+   "b": {
+    "id": "yt:ar15",
+    "nombre": "AR 15",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:6kdAX-obmO8",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=6kdAX-obmO8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:dino",
+    "nombre": "DINO",
+    "pais": "sv"
+   },
+   "b": {
+    "id": "yt:abel-ec",
+    "nombre": "ABEL",
+    "pais": "ec"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:c4oaqzO_pds",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=c4oaqzO_pds",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:babel",
+    "nombre": "BABEL",
+    "pais": "pa"
+   },
+   "b": {
+    "id": "yt:blackcode",
+    "nombre": "BLACKCODE",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:ZgzbacLPi1g",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=ZgzbacLPi1g",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:blade",
+    "nombre": "BLADE",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:donckan",
+    "nombre": "DONCKAN",
+    "pais": "bo"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:t_wGd0wRVjo",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=t_wGd0wRVjo",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:nahualdexo",
+    "nombre": "NAHUAL DEXO",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:ltf",
+    "nombre": "LTF",
+    "pais": "cr"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:PJq97K3qTQE",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=PJq97K3qTQE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:viti",
+    "nombre": "VITI",
+    "pais": "es"
+   },
+   "b": {
+    "id": "yt:kg",
+    "nombre": "KG",
+    "pais": "pe"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:K7Om-VsE42Q",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=K7Om-VsE42Q",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:eros",
+    "nombre": "EROS",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:lozz",
+    "nombre": "LOZZ",
+    "pais": "cr"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:PL-jN0eYX60",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=PL-jN0eYX60",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:abel-ec",
+    "nombre": "ABEL",
+    "pais": "ec"
+   },
+   "b": {
+    "id": "yt:blackcode",
+    "nombre": "BLACKCODE",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:9dZ1Ot0qoz4",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=9dZ1Ot0qoz4",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:donckan",
+    "nombre": "DONCKAN",
+    "pais": "bo"
+   },
+   "b": {
+    "id": "yt:nahualdexo",
+    "nombre": "NAHUAL DEXO",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:0L9vuR7o1tQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=0L9vuR7o1tQ",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:kg",
+    "nombre": "KG",
+    "pais": "pe"
+   },
+   "b": {
+    "id": "yt:lozz",
+    "nombre": "LOZZ",
+    "pais": "cr"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:s3Z9TYHo1_E",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=s3Z9TYHo1_E",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:nahualdexo",
+    "nombre": "NAHUAL DEXO",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:abel-ec",
+    "nombre": "ABEL",
+    "pais": "ec"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:g6Q_vgK2U0o",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=g6Q_vgK2U0o",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:kg",
+    "nombre": "KG",
+    "pais": "pe"
+   },
+   "b": {
+    "id": "yt:nahualdexo",
+    "nombre": "NAHUAL DEXO",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-supremacia-supremacia-mc-internacional-2026",
+    "nombre": "Supremacía Mc Internacional 2026",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:7dzg7dLl1k8",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=7dzg7dLl1k8",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:nizer",
     "nombre": "NIZER",
     "pais": "cl"
@@ -11337,7 +11742,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-10-02",
+    "fecha": "2026-10-08",
     "id": "yt-dem-dem-puerto-varas-2026",
     "nombre": "DEM PUERTO VARAS 2026",
     "pais": "cl",
@@ -11364,7 +11769,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-11-24",
+    "fecha": "2026-11-22",
     "id": "yt-dem-peru-dem-peru-sub-21-2026",
     "nombre": "DEM Perú Sub 21 2026",
     "pais": "pe",
@@ -11391,7 +11796,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-11-24",
+    "fecha": "2026-11-22",
     "id": "yt-dem-peru-dem-peru-sub-21-2026",
     "nombre": "DEM Perú Sub 21 2026",
     "pais": "pe",
@@ -11418,7 +11823,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-11-24",
+    "fecha": "2026-11-22",
     "id": "yt-dem-peru-dem-peru-sub-21-2026",
     "nombre": "DEM Perú Sub 21 2026",
     "pais": "pe",
@@ -11813,7 +12218,7 @@
   },
   {
    "a": {
-    "id": "yt:abel",
+    "id": "yt:abel-ar",
     "nombre": "ABEL",
     "pais": "ar"
    },
@@ -11921,7 +12326,7 @@
   },
   {
    "a": {
-    "id": "yt:abel",
+    "id": "yt:abel-ar",
     "nombre": "ABEL",
     "pais": "ar"
    },
@@ -13298,87 +13703,6 @@
   },
   {
    "a": {
-    "id": "yt:stewart",
-    "nombre": "Stewart",
-    "pais": "do"
-   },
-   "b": {
-    "id": "yt:yneer",
-    "nombre": "Yneer",
-    "pais": "do"
-   },
-   "evento": {
-    "fecha": "2026-12-06",
-    "id": "yt-combate-mortal-1ra-fecha-clasificatoria",
-    "nombre": "1ra Fecha Clasificatoria",
-    "pais": "do",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:xZdwpZQlyQE",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=xZdwpZQlyQE",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:musico",
-    "nombre": "Músico",
-    "pais": "do"
-   },
-   "b": {
-    "id": "yt:jakob",
-    "nombre": "Jakob",
-    "pais": "do"
-   },
-   "evento": {
-    "fecha": "2026-12-06",
-    "id": "yt-combate-mortal-1ra-fecha-clasificatoria",
-    "nombre": "1ra Fecha Clasificatoria",
-    "pais": "do",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:_SK-90DdPMA",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=_SK-90DdPMA",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:mikylyric",
-    "nombre": "MIKY lyric",
-    "pais": "do"
-   },
-   "b": {
-    "id": "yt:gtx",
-    "nombre": "GTX",
-    "pais": "do"
-   },
-   "evento": {
-    "fecha": "2026-12-06",
-    "id": "yt-combate-mortal-1ra-fecha-clasificatoria",
-    "nombre": "1ra Fecha Clasificatoria",
-    "pais": "do",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:b0lqES6fTpk",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=b0lqES6fTpk",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:reimy",
     "nombre": "Reimy",
     "pais": "do"
@@ -13510,6 +13834,87 @@
    "replica": null,
    "ronda": "octavos",
    "url": "https://www.youtube.com/watch?v=6Zk6ye3S0Cw",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:stewart",
+    "nombre": "Stewart",
+    "pais": "do"
+   },
+   "b": {
+    "id": "yt:yneer",
+    "nombre": "Yneer",
+    "pais": "do"
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-combate-mortal-1ra-fecha-clasificatoria",
+    "nombre": "1ra Fecha Clasificatoria",
+    "pais": "do",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:xZdwpZQlyQE",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=xZdwpZQlyQE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:musico",
+    "nombre": "Músico",
+    "pais": "do"
+   },
+   "b": {
+    "id": "yt:jakob",
+    "nombre": "Jakob",
+    "pais": "do"
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-combate-mortal-1ra-fecha-clasificatoria",
+    "nombre": "1ra Fecha Clasificatoria",
+    "pais": "do",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:_SK-90DdPMA",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=_SK-90DdPMA",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:mikylyric",
+    "nombre": "MIKY lyric",
+    "pais": "do"
+   },
+   "b": {
+    "id": "yt:gtx",
+    "nombre": "GTX",
+    "pais": "do"
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-combate-mortal-1ra-fecha-clasificatoria",
+    "nombre": "1ra Fecha Clasificatoria",
+    "pais": "do",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:b0lqES6fTpk",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=b0lqES6fTpk",
    "votos": null
   },
   {
@@ -14118,9 +14523,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14145,9 +14550,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14172,9 +14577,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14199,9 +14604,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14226,9 +14631,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14253,9 +14658,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14280,9 +14685,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14307,9 +14712,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14324,33 +14729,6 @@
   },
   {
    "a": {
-    "id": "yt:fusok",
-    "nombre": "FUSOK",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:barto",
-    "nombre": "BARTO",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-11-05",
-    "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
-    "pais": "cl",
-    "tipo": "independiente"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:GAsa4xoHn34",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=GAsa4xoHn34",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:destello",
     "nombre": "Destello",
     "pais": "cl"
@@ -14361,9 +14739,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14388,9 +14766,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14415,9 +14793,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14437,14 +14815,41 @@
     "pais": "cl"
    },
    "b": {
+    "id": "yt:barto",
+    "nombre": "BARTO",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-verso-final-verso-final-2026",
+    "nombre": "VERSO FINAL 2026",
+    "pais": "cl",
+    "tipo": "independiente"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:GAsa4xoHn34",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=GAsa4xoHn34",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:fusok",
+    "nombre": "FUSOK",
+    "pais": "cl"
+   },
+   "b": {
     "id": "yt:anubis",
     "nombre": "ANUBIS",
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14469,9 +14874,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14496,9 +14901,9 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-05",
+    "fecha": "2026-11-07",
     "id": "yt-verso-final-verso-final-2026",
-    "nombre": "Verso Final 2026",
+    "nombre": "VERSO FINAL 2026",
     "pais": "cl",
     "tipo": "independiente"
    },
@@ -14513,6 +14918,33 @@
   },
   {
    "a": {
+    "id": "yt:desu",
+    "nombre": "DESU",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:raptor",
+    "nombre": "RAPTOR",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-22",
+    "id": "yt-reyes-del-parque-solo-uno-sobrevive-los-principes-del-parque",
+    "nombre": "SOLO UNO SOBREVIVE · LOS PRÍNCIPES DEL PARQUE",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:s_sOzv3fnAs",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=s_sOzv3fnAs",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:lpz",
     "nombre": "LPZ",
     "pais": "cl"
@@ -14523,7 +14955,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-reyes-del-parque-los-principes-del-parque",
     "nombre": "LOS PRÍNCIPES DEL PARQUE",
     "pais": "cl",
@@ -14550,7 +14982,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-19",
+    "fecha": "2026-12-18",
     "id": "yt-reyes-del-parque-los-problemas-se-solucionan-conversando-los-principes-del-pa",
     "nombre": "LOS PROBLEMAS SE SOLUCIONAN CONVERSANDO · LOS PRÍNCIPES DEL PARQUE",
     "pais": "cl",
@@ -14577,7 +15009,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-29",
+    "fecha": "2026-11-22",
     "id": "yt-reyes-del-parque-gran-final-los-reyes-del-parque-fecha-4-mas-epica-de-la-hist",
     "nombre": "Gran Final, Los Reyes del Parque Fecha 4 · MÁS ÉPICA DE LA HISTORIA",
     "pais": "cl",
@@ -15198,7 +15630,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-20",
+    "fecha": "2026-12-19",
     "id": "yt-srn-final-nacional-son-raperos-natos-temporada-1",
     "nombre": "FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1",
     "pais": "cl",
@@ -15225,14 +15657,14 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-20",
+    "fecha": "2026-12-19",
     "id": "yt-srn-final-nacional-son-raperos-natos-temporada-1",
     "nombre": "FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1",
     "pais": "cl",
     "tipo": "plaza"
    },
    "fuente": "youtube",
-   "gana": null,
+   "gana": "a",
    "id": "yt:ir4fToXFXws",
    "pts": null,
    "replica": null,
@@ -15252,7 +15684,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-20",
+    "fecha": "2026-12-19",
     "id": "yt-srn-final-nacional-son-raperos-natos-temporada-1",
     "nombre": "FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1",
     "pais": "cl",
@@ -15279,14 +15711,14 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-20",
+    "fecha": "2026-12-19",
     "id": "yt-srn-final-nacional-son-raperos-natos-temporada-1",
     "nombre": "FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1",
     "pais": "cl",
     "tipo": "plaza"
    },
    "fuente": "youtube",
-   "gana": null,
+   "gana": "b",
    "id": "yt:vw1ZYLx89OQ",
    "pts": null,
    "replica": null,
@@ -15306,7 +15738,61 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-20",
+    "fecha": "2026-12-19",
+    "id": "yt-srn-final-nacional-son-raperos-natos-temporada-1",
+    "nombre": "FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:nZuFxekWIPQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=nZuFxekWIPQ",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:om",
+    "nombre": "OM",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:rm",
+    "nombre": "RM",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-19",
+    "id": "yt-srn-final-nacional-son-raperos-natos-temporada-1",
+    "nombre": "FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:_n5WXXm9SVw",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=_n5WXXm9SVw",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:om",
+    "nombre": "OM",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:emcigah",
+    "nombre": "EMCIGAH",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-19",
     "id": "yt-srn-final-nacional-son-raperos-natos-temporada-1",
     "nombre": "FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1",
     "pais": "cl",
@@ -15314,11 +15800,38 @@
    },
    "fuente": "youtube",
    "gana": null,
-   "id": "yt:nZuFxekWIPQ",
+   "id": "yt:zbBapXeWZUA",
    "pts": null,
    "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=nZuFxekWIPQ",
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=zbBapXeWZUA",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:ragnar",
+    "nombre": "RAGNAR",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:rm",
+    "nombre": "RM",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-19",
+    "id": "yt-srn-final-nacional-son-raperos-natos-temporada-1",
+    "nombre": "FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:mdkE9d58LX8",
+   "pts": null,
+   "replica": null,
+   "ronda": "tercer",
+   "url": "https://www.youtube.com/watch?v=mdkE9d58LX8",
    "votos": null
   },
   {
@@ -15333,7 +15846,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15360,7 +15873,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15387,7 +15900,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15414,7 +15927,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15441,7 +15954,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15468,7 +15981,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15495,7 +16008,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15522,7 +16035,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15549,7 +16062,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15576,7 +16089,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15603,7 +16116,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15630,7 +16143,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15657,7 +16170,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15684,7 +16197,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -15711,7 +16224,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-srn-batallas-ucm-guau-ucm-grupo-de-unidad-y-accion-universitaria",
     "nombre": "BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA",
     "pais": "cl",
@@ -16273,6 +16786,195 @@
     "pais": "cl"
    },
    "b": {
+    "id": "yt:zapert",
+    "nombre": "ZAPERT",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-22",
+    "id": "yt-gdp-gdp-final-nacional-2026",
+    "nombre": "GDP FINAL NACIONAL 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:QFscf4fRyVU",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=QFscf4fRyVU",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:rody",
+    "nombre": "RODY",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:bestia",
+    "nombre": "BESTIA",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-22",
+    "id": "yt-gdp-gdp-final-nacional-2026",
+    "nombre": "GDP FINAL NACIONAL 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:mnaTDXd3xp8",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=mnaTDXd3xp8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:vuscooh",
+    "nombre": "VUSCOOH",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:gdicht",
+    "nombre": "G DICHT",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-22",
+    "id": "yt-gdp-gdp-final-nacional-2026",
+    "nombre": "GDP FINAL NACIONAL 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:1HULddf0RVU",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=1HULddf0RVU",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:choche",
+    "nombre": "CHOCHE",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:originalg",
+    "nombre": "ORIGINAL G",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-22",
+    "id": "yt-gdp-gdp-final-nacional-2026",
+    "nombre": "GDP FINAL NACIONAL 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:X8gWlsRCC60",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=X8gWlsRCC60",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:csos",
+    "nombre": "CSOS",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:poisoned",
+    "nombre": "POISONED",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-20",
+    "id": "yt-gdp-ultima-oportunidad-a-gdp-final-nacional-2026",
+    "nombre": "ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:Umfibb1bK_8",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=Umfibb1bK_8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:vicho",
+    "nombre": "VICHO",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:marshall",
+    "nombre": "MARSHALL",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-20",
+    "id": "yt-gdp-ultima-oportunidad-a-gdp-final-nacional-2026",
+    "nombre": "ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:vz6jre8dags",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=vz6jre8dags",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:hardysix",
+    "nombre": "HARDY SIX",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:willmc",
+    "nombre": "WILL MC",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-20",
+    "id": "yt-gdp-ultima-oportunidad-a-gdp-final-nacional-2026",
+    "nombre": "ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:W_bQ-9DMj6w",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=W_bQ-9DMj6w",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:pipe",
+    "nombre": "PIPE",
+    "pais": "cl"
+   },
+   "b": {
     "id": "yt:legoshi",
     "nombre": "LEGOSHI",
     "pais": "cl"
@@ -16403,13 +17105,13 @@
   },
   {
    "a": {
-    "id": "yt:csos",
-    "nombre": "CSOS",
+    "id": "yt:galleta",
+    "nombre": "GALLETA",
     "pais": "cl"
    },
    "b": {
-    "id": "yt:poisoned",
-    "nombre": "POISONED",
+    "id": "yt:choche",
+    "nombre": "CHOCHE",
     "pais": "cl"
    },
    "evento": {
@@ -16421,22 +17123,22 @@
    },
    "fuente": "youtube",
    "gana": "a",
-   "id": "yt:Umfibb1bK_8",
+   "id": "yt:56lQzjGm_Jc",
    "pts": null,
    "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=Umfibb1bK_8",
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=56lQzjGm_Jc",
    "votos": null
   },
   {
    "a": {
-    "id": "yt:vicho",
-    "nombre": "VICHO",
+    "id": "yt:kuasar",
+    "nombre": "KUASAR",
     "pais": "cl"
    },
    "b": {
-    "id": "yt:marshall",
-    "nombre": "MARSHALL",
+    "id": "yt:horus-cl",
+    "nombre": "HORUS",
     "pais": "cl"
    },
    "evento": {
@@ -16448,38 +17150,11 @@
    },
    "fuente": "youtube",
    "gana": "b",
-   "id": "yt:vz6jre8dags",
+   "id": "yt:O54vEF2UabM",
    "pts": null,
    "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=vz6jre8dags",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:hardysix",
-    "nombre": "HARDY SIX",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:willmc",
-    "nombre": "WILL MC",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-20",
-    "id": "yt-gdp-ultima-oportunidad-a-gdp-final-nacional-2026",
-    "nombre": "ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:W_bQ-9DMj6w",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=W_bQ-9DMj6w",
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=O54vEF2UabM",
    "votos": null
   },
   {
@@ -16534,60 +17209,6 @@
    "replica": null,
    "ronda": "cuartos",
    "url": "https://www.youtube.com/watch?v=67po71sVbLs",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:galleta",
-    "nombre": "GALLETA",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:choche",
-    "nombre": "CHOCHE",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-20",
-    "id": "yt-gdp-ultima-oportunidad-a-gdp-final-nacional-2026",
-    "nombre": "ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:56lQzjGm_Jc",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=56lQzjGm_Jc",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:kuasar",
-    "nombre": "KUASAR",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:horus-cl",
-    "nombre": "HORUS",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-20",
-    "id": "yt-gdp-ultima-oportunidad-a-gdp-final-nacional-2026",
-    "nombre": "ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:O54vEF2UabM",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=O54vEF2UabM",
    "votos": null
   },
   {
@@ -16700,87 +17321,6 @@
   },
   {
    "a": {
-    "id": "yt:nacioenmilan",
-    "nombre": "NACIOENMILAN",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:choche",
-    "nombre": "CHOCHE",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-09",
-    "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
-    "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:uXf3ldPsNC4",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=uXf3ldPsNC4",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:breaker",
-    "nombre": "BREAKER",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:capmc",
-    "nombre": "CAP MC",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-09",
-    "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
-    "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:RBcN63P6yW4",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=RBcN63P6yW4",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:skiller",
-    "nombre": "SKILLER",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:lilki",
-    "nombre": "LIL KI",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-09",
-    "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
-    "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:rQsbaJfs5LQ",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=rQsbaJfs5LQ",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:poisoned",
     "nombre": "POISONED",
     "pais": "cl"
@@ -16791,7 +17331,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -16818,7 +17358,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -16845,7 +17385,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -16872,7 +17412,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -16899,7 +17439,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -16916,6 +17456,87 @@
   },
   {
    "a": {
+    "id": "yt:nacioenmilan",
+    "nombre": "NACIOENMILAN",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:choche",
+    "nombre": "CHOCHE",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
+    "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:uXf3ldPsNC4",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=uXf3ldPsNC4",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:breaker",
+    "nombre": "BREAKER",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:capmc",
+    "nombre": "CAP MC",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
+    "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:RBcN63P6yW4",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=RBcN63P6yW4",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:skiller",
+    "nombre": "SKILLER",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:lilki",
+    "nombre": "LIL KI",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
+    "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:rQsbaJfs5LQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=rQsbaJfs5LQ",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:vuscooh",
     "nombre": "VUSCOOH",
     "pais": "cl"
@@ -16926,7 +17547,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -16953,7 +17574,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -16980,7 +17601,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -17007,7 +17628,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -17034,7 +17655,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -17061,7 +17682,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -17088,7 +17709,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-09",
+    "fecha": "2026-12-06",
     "id": "yt-gdp-gdp-13-octava-temporada-cierre-ranking-gdp-2026",
     "nombre": "GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026",
     "pais": "cl",
@@ -18276,7 +18897,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-21",
     "id": "yt-titanes-titanes-santiago",
     "nombre": "Titanes Santiago",
     "pais": "cl",
@@ -18303,7 +18924,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-21",
     "id": "yt-titanes-titanes-santiago",
     "nombre": "Titanes Santiago",
     "pais": "cl",
@@ -18330,7 +18951,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-21",
     "id": "yt-titanes-titanes-santiago",
     "nombre": "Titanes Santiago",
     "pais": "cl",
@@ -18357,7 +18978,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-21",
     "id": "yt-titanes-titanes-santiago",
     "nombre": "Titanes Santiago",
     "pais": "cl",
@@ -18384,7 +19005,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-21",
     "id": "yt-titanes-titanes-santiago",
     "nombre": "Titanes Santiago",
     "pais": "cl",
@@ -18401,33 +19022,6 @@
   },
   {
    "a": {
-    "id": "yt:satim",
-    "nombre": "SATIM",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:elemece",
-    "nombre": "ELEMECE",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-22",
-    "id": "yt-titanes-titanes-santiago",
-    "nombre": "Titanes Santiago",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:5XkfsWp6aWs",
-   "pts": null,
-   "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=5XkfsWp6aWs",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:salomon",
     "nombre": "SALOMON",
     "pais": "cl"
@@ -18438,7 +19032,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-21",
     "id": "yt-titanes-titanes-santiago",
     "nombre": "Titanes Santiago",
     "pais": "cl",
@@ -18460,12 +19054,39 @@
     "pais": "cl"
    },
    "b": {
+    "id": "yt:elemece",
+    "nombre": "ELEMECE",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-21",
+    "id": "yt-titanes-titanes-santiago",
+    "nombre": "Titanes Santiago",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:5XkfsWp6aWs",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=5XkfsWp6aWs",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:satim",
+    "nombre": "SATIM",
+    "pais": "cl"
+   },
+   "b": {
     "id": "yt:salomon",
     "nombre": "SALOMON",
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-22",
+    "fecha": "2026-12-21",
     "id": "yt-titanes-titanes-santiago",
     "nombre": "Titanes Santiago",
     "pais": "cl",
@@ -18482,6 +19103,33 @@
   },
   {
    "a": {
+    "id": "yt:belz",
+    "nombre": "BELZ",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:antropomorfo",
+    "nombre": "ANTROPOMORFO",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
+    "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:t3_uATWmGuA",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=t3_uATWmGuA",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:fichu",
     "nombre": "FICHU",
     "pais": "cl"
@@ -18492,7 +19140,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18519,7 +19167,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18546,7 +19194,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18573,7 +19221,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18600,7 +19248,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18627,7 +19275,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18644,33 +19292,6 @@
   },
   {
    "a": {
-    "id": "yt:belz",
-    "nombre": "BELZ",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:antropomorfo",
-    "nombre": "ANTROPOMORFO",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
-    "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:t3_uATWmGuA",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=t3_uATWmGuA",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:marcelo",
     "nombre": "MARCELO",
     "pais": "cl"
@@ -18681,7 +19302,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18708,7 +19329,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18735,7 +19356,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18762,7 +19383,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18789,7 +19410,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18816,7 +19437,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -18843,7 +19464,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-07",
+    "fecha": "2026-10-08",
     "id": "yt-titanes-freestyle-liga-vallenar-x-titanes-liricistas",
     "nombre": "Freestyle Liga Vallenar x Titanes Liricistas",
     "pais": "cl",
@@ -19265,60 +19886,6 @@
   },
   {
    "a": {
-    "id": "yt:mcmadetuhermana",
-    "nombre": "MCMADETUHERMANA",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:deromz",
-    "nombre": "DEROMZ",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-11-29",
-    "id": "yt-kinta-kd-2026-fecha-x-1vs1",
-    "nombre": "KD 2026 · Fecha X · 1vs1",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:QT5ISOuXUdQ",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=QT5ISOuXUdQ",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:espinoza",
-    "nombre": "ESPINOZA",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:sabandijah",
-    "nombre": "SABANDIJAH",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-11-29",
-    "id": "yt-kinta-kd-2026-fecha-x-1vs1",
-    "nombre": "KD 2026 · Fecha X · 1vs1",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:Ozsj0GV0wjo",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=Ozsj0GV0wjo",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:kleo",
     "nombre": "KLEO",
     "pais": "cl"
@@ -19369,6 +19936,60 @@
    "replica": null,
    "ronda": "cuartos",
    "url": "https://www.youtube.com/watch?v=8QLrudcc0IE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:mcmadetuhermana",
+    "nombre": "MCMADETUHERMANA",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:deromz",
+    "nombre": "DEROMZ",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-11-29",
+    "id": "yt-kinta-kd-2026-fecha-x-1vs1",
+    "nombre": "KD 2026 · Fecha X · 1vs1",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:QT5ISOuXUdQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=QT5ISOuXUdQ",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:espinoza",
+    "nombre": "ESPINOZA",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:sabandijah",
+    "nombre": "SABANDIJAH",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-11-29",
+    "id": "yt-kinta-kd-2026-fecha-x-1vs1",
+    "nombre": "KD 2026 · Fecha X · 1vs1",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:Ozsj0GV0wjo",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=Ozsj0GV0wjo",
    "votos": null
   },
   {
@@ -19707,7 +20328,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-6-temporada-2026",
     "nombre": "PARKE VIEJO FREESTYLE FECHA 6 TEMPORADA 2026",
     "pais": "cl",
@@ -19734,7 +20355,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-6-temporada-2026",
     "nombre": "PARKE VIEJO FREESTYLE FECHA 6 TEMPORADA 2026",
     "pais": "cl",
@@ -19761,7 +20382,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-6-temporada-2026",
     "nombre": "PARKE VIEJO FREESTYLE FECHA 6 TEMPORADA 2026",
     "pais": "cl",
@@ -19788,7 +20409,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-6-temporada-2026",
     "nombre": "PARKE VIEJO FREESTYLE FECHA 6 TEMPORADA 2026",
     "pais": "cl",
@@ -19815,7 +20436,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-6-temporada-2026",
     "nombre": "PARKE VIEJO FREESTYLE FECHA 6 TEMPORADA 2026",
     "pais": "cl",
@@ -19842,7 +20463,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-6-temporada-2026",
     "nombre": "PARKE VIEJO FREESTYLE FECHA 6 TEMPORADA 2026",
     "pais": "cl",
@@ -19869,7 +20490,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-6-temporada-2026",
     "nombre": "PARKE VIEJO FREESTYLE FECHA 6 TEMPORADA 2026",
     "pais": "cl",
@@ -19886,384 +20507,6 @@
   },
   {
    "a": {
-    "id": "yt:bala",
-    "nombre": "BALA",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:nebu",
-    "nombre": "NEBU",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:B0iLheyNJvc",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=B0iLheyNJvc",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:basti",
-    "nombre": "BASTI",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:ovver12",
-    "nombre": "OVVER12",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:K4_l1GLH2pM",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=K4_l1GLH2pM",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:gra",
-    "nombre": "G.R.A",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:kenzotenma",
-    "nombre": "KENZO TENMA",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:jQ5EvmRuo5g",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=jQ5EvmRuo5g",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:kaiden",
-    "nombre": "KAIDEN",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:fortyn",
-    "nombre": "FORTYN",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:QPOsprniNlI",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=QPOsprniNlI",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:kastro",
-    "nombre": "KASTRO",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:reiluxito",
-    "nombre": "REILUXITO",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:Vc3dyIeCaPM",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=Vc3dyIeCaPM",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:keyfranco",
-    "nombre": "KEYFRANCO",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:liloda",
-    "nombre": "LIL ODA",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:RX1D0iRipYs",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=RX1D0iRipYs",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:nitan",
-    "nombre": "NITAN",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:juanka",
-    "nombre": "JUANKA",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:UnCR2_NuT94",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=UnCR2_NuT94",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:nizobe",
-    "nombre": "NIZOBE",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:fozz",
-    "nombre": "FOZZ",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:__tIvOs-zQw",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=__tIvOs-zQw",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:nizobe",
-    "nombre": "NIZOBE",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:bala",
-    "nombre": "BALA",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:sJ2RiMAzwAU",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=sJ2RiMAzwAU",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:keyfranco",
-    "nombre": "KEY FRANCO",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:kaiden",
-    "nombre": "KAIDEN",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:1Lzin3-d-a0",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=1Lzin3-d-a0",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:gra",
-    "nombre": "G.R.A",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:nitan",
-    "nombre": "NITAN",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:NGq54fA5RmY",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=NGq54fA5RmY",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:basti",
-    "nombre": "BASTI",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:kastro",
-    "nombre": "KASTRO",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:vc4ieGm3ZTs",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=vc4ieGm3ZTs",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:nizobe",
-    "nombre": "NIZOBE",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:keyfranco",
-    "nombre": "KEYFRANCO",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:dXNeOT7AdtI",
-   "pts": null,
-   "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=dXNeOT7AdtI",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:nizobe",
-    "nombre": "NIZOBE",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:gra",
-    "nombre": "G.R.A",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-parke-viejo-parke-viejo-freestyle-fecha-4-temporada-2026",
-    "nombre": "PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:x8SndslzBhY",
-   "pts": null,
-   "replica": null,
-   "ronda": "final",
-   "url": "https://www.youtube.com/watch?v=x8SndslzBhY",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:fsn",
     "nombre": "FSN",
     "pais": "pe"
@@ -20274,7 +20517,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20301,7 +20544,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20328,7 +20571,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20355,7 +20598,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20382,7 +20625,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20409,7 +20652,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20436,7 +20679,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20463,7 +20706,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20490,7 +20733,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20517,7 +20760,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20544,7 +20787,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20571,7 +20814,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20598,7 +20841,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20625,7 +20868,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -20652,7 +20895,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-21",
+    "fecha": "2026-12-20",
     "id": "yt-lz-lz-tour-2026",
     "nombre": "LZ TOUR 2026",
     "pais": "pe",
@@ -21263,33 +21506,6 @@
   },
   {
    "a": {
-    "id": "yt:jcsnake",
-    "nombre": "JC SNAKE",
-    "pais": "pe"
-   },
-   "b": {
-    "id": "yt:cael",
-    "nombre": "CAEL",
-    "pais": "pe"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-lz-lz-despedida-de-tyler-ft-gino-moto-zapro-luisito-pc-y-mas",
-    "nombre": "LZ DESPEDIDA DE TYLER (ft. GINO, MOTO, ZAPRO, LUISITO PC Y MÁS)",
-    "pais": "pe",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:WcnT_viln7g",
-   "pts": null,
-   "replica": null,
-   "ronda": "final",
-   "url": "https://www.youtube.com/watch?v=WcnT_viln7g",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:sparta",
     "nombre": "SPARTA",
     "pais": "pe"
@@ -21300,7 +21516,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21327,7 +21543,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21354,7 +21570,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21381,7 +21597,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21408,7 +21624,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21435,7 +21651,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21462,7 +21678,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21489,7 +21705,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21516,7 +21732,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21543,7 +21759,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21570,7 +21786,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21597,7 +21813,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21624,7 +21840,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21651,7 +21867,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-11",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -24486,7 +24702,7 @@
     "pais": "ar"
    },
    "evento": {
-    "fecha": "2026-11-19",
+    "fecha": "2026-11-07",
     "id": "yt-corrientes-torneo-2026-decimo-aniversario-fecha-3",
     "nombre": "Torneo 2026 DÉCIMO ANIVERSARIO (Fecha 3)",
     "pais": "ar",
@@ -24513,7 +24729,7 @@
     "pais": "ar"
    },
    "evento": {
-    "fecha": "2026-11-19",
+    "fecha": "2026-11-07",
     "id": "yt-corrientes-torneo-2026-decimo-aniversario-fecha-3",
     "nombre": "Torneo 2026 DÉCIMO ANIVERSARIO (Fecha 3)",
     "pais": "ar",
@@ -24540,7 +24756,7 @@
     "pais": "ar"
    },
    "evento": {
-    "fecha": "2026-11-19",
+    "fecha": "2026-11-07",
     "id": "yt-corrientes-torneo-2026-decimo-aniversario-fecha-3",
     "nombre": "Torneo 2026 DÉCIMO ANIVERSARIO (Fecha 3)",
     "pais": "ar",
@@ -24567,7 +24783,7 @@
     "pais": "ar"
    },
    "evento": {
-    "fecha": "2026-11-19",
+    "fecha": "2026-11-07",
     "id": "yt-corrientes-torneo-2026-decimo-aniversario-fecha-3",
     "nombre": "Torneo 2026 DÉCIMO ANIVERSARIO (Fecha 3)",
     "pais": "ar",
@@ -24594,7 +24810,7 @@
     "pais": "ar"
    },
    "evento": {
-    "fecha": "2026-11-19",
+    "fecha": "2026-11-07",
     "id": "yt-corrientes-torneo-2026-decimo-aniversario-fecha-3",
     "nombre": "Torneo 2026 DÉCIMO ANIVERSARIO (Fecha 3)",
     "pais": "ar",
@@ -24810,7 +25026,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -24837,7 +25053,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -24864,7 +25080,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -24891,7 +25107,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -24918,7 +25134,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -24945,7 +25161,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -24972,7 +25188,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -24999,7 +25215,7 @@
     "pais": "uy"
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -25026,7 +25242,7 @@
     "pais": "br"
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -25053,7 +25269,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -25080,7 +25296,7 @@
     "pais": "uy"
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -25107,7 +25323,7 @@
     "pais": "ar"
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -25134,7 +25350,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -25161,7 +25377,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-25",
+    "fecha": "2026-11-07",
     "id": "yt-kof-rompiendo-fronteiras-internacional",
     "nombre": "Rompiendo Fronteiras (Internacional)",
     "pais": null,
@@ -25188,7 +25404,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25215,7 +25431,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25242,7 +25458,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25269,7 +25485,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25296,7 +25512,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25323,7 +25539,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25350,7 +25566,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25377,7 +25593,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25404,7 +25620,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25431,7 +25647,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25458,7 +25674,7 @@
     "pais": "co"
    },
    "evento": {
-    "fecha": "2026-11-17",
+    "fecha": "2026-11-07",
     "id": "yt-gambito-fecha-2-pretemporada-2026-gambito-freestyle",
     "nombre": "Fecha 2 · Pretemporada 2026 · Gambito Freestyle",
     "pais": "co",
@@ -25836,7 +26052,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -25863,7 +26079,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -25890,7 +26106,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -25917,7 +26133,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -25944,7 +26160,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -25971,7 +26187,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -25998,7 +26214,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26025,7 +26241,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26052,7 +26268,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26079,7 +26295,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26106,7 +26322,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26133,7 +26349,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26160,7 +26376,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26187,7 +26403,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26214,7 +26430,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26241,7 +26457,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26258,33 +26474,6 @@
   },
   {
    "a": {
-    "id": "yt:rodd",
-    "nombre": "RODD",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:zaiko",
-    "nombre": "ZAIKO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:duHc_17ocwM",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=duHc_17ocwM",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:daino",
     "nombre": "DAINO",
     "pais": "ve"
@@ -26295,7 +26484,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26322,7 +26511,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26344,12 +26533,39 @@
     "pais": "ve"
    },
    "b": {
+    "id": "yt:zaiko",
+    "nombre": "ZAIKO",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-octavo-imperio-octavo-imperio",
+    "nombre": "OCTAVO IMPERIO",
+    "pais": "ve",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:duHc_17ocwM",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=duHc_17ocwM",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:rodd",
+    "nombre": "RODD",
+    "pais": "ve"
+   },
+   "b": {
     "id": "yt:pandoravnz",
     "nombre": "PANDORA VNZ",
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26376,7 +26592,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26403,7 +26619,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26430,7 +26646,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26457,7 +26673,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26484,7 +26700,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26511,7 +26727,7 @@
     "pais": "ve"
    },
    "evento": {
-    "fecha": "2026-11-03",
+    "fecha": "2026-11-07",
     "id": "yt-octavo-imperio-octavo-imperio",
     "nombre": "OCTAVO IMPERIO",
     "pais": "ve",
@@ -26528,141 +26744,6 @@
   },
   {
    "a": {
-    "id": "yt:chang",
-    "nombre": "Chang",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:ronin",
-    "nombre": "Ronin",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:c1hN0M-YabY",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=c1hN0M-YabY",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:sidarta",
-    "nombre": "Sidarta",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:clinton",
-    "nombre": "Clinton",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:1sPQbFhdMHk",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=1sPQbFhdMHk",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:asga",
-    "nombre": "Asga",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:nucleo",
-    "nombre": "Núcleo",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:JBBdHlvOd10",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=JBBdHlvOd10",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:bobby",
-    "nombre": "Bobby",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:danbig",
-    "nombre": "Dan Big",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:pZ6CYglW-pQ",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=pZ6CYglW-pQ",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:cosmico",
-    "nombre": "Cósmico",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:veneco",
-    "nombre": "Veneco",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:WsM4fqT9mZE",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=WsM4fqT9mZE",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:yeroemece",
     "nombre": "Yero Eme Ce",
     "pais": "ve"
@@ -26675,7 +26756,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -26702,7 +26783,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -26729,7 +26810,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -26740,6 +26821,141 @@
    "replica": null,
    "ronda": "octavos",
    "url": "https://www.youtube.com/watch?v=qwxXcBlKkOQ",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:chang",
+    "nombre": "Chang",
+    "pais": "ve"
+   },
+   "b": {
+    "id": "yt:ronin",
+    "nombre": "Ronin",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-sueltale-regional-miranda-el-ascenso",
+    "nombre": "Regional Miranda (El ascenso)",
+    "pais": "ve",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:c1hN0M-YabY",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=c1hN0M-YabY",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:sidarta",
+    "nombre": "Sidarta",
+    "pais": "ve"
+   },
+   "b": {
+    "id": "yt:clinton",
+    "nombre": "Clinton",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-sueltale-regional-miranda-el-ascenso",
+    "nombre": "Regional Miranda (El ascenso)",
+    "pais": "ve",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:1sPQbFhdMHk",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=1sPQbFhdMHk",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:asga",
+    "nombre": "Asga",
+    "pais": "ve"
+   },
+   "b": {
+    "id": "yt:nucleo",
+    "nombre": "Núcleo",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-sueltale-regional-miranda-el-ascenso",
+    "nombre": "Regional Miranda (El ascenso)",
+    "pais": "ve",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:JBBdHlvOd10",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=JBBdHlvOd10",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:bobby",
+    "nombre": "Bobby",
+    "pais": "ve"
+   },
+   "b": {
+    "id": "yt:danbig",
+    "nombre": "Dan Big",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-sueltale-regional-miranda-el-ascenso",
+    "nombre": "Regional Miranda (El ascenso)",
+    "pais": "ve",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:pZ6CYglW-pQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=pZ6CYglW-pQ",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:cosmico",
+    "nombre": "Cósmico",
+    "pais": "ve"
+   },
+   "b": {
+    "id": "yt:veneco",
+    "nombre": "Veneco",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-sueltale-regional-miranda-el-ascenso",
+    "nombre": "Regional Miranda (El ascenso)",
+    "pais": "ve",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:WsM4fqT9mZE",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=WsM4fqT9mZE",
    "votos": null
   },
   {
@@ -26756,7 +26972,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -26783,7 +26999,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -26810,7 +27026,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -26837,7 +27053,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -26864,7 +27080,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -26891,7 +27107,7 @@
    "evento": {
     "fecha": "2026-11-07",
     "id": "yt-sueltale-regional-miranda-el-ascenso",
-    "nombre": "Regional Miranda (El Ascenso)",
+    "nombre": "Regional Miranda (El ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -27294,7 +27510,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27321,7 +27537,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27348,7 +27564,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27375,7 +27591,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27402,7 +27618,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27429,7 +27645,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27456,7 +27672,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27483,7 +27699,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27510,7 +27726,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27537,7 +27753,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27564,7 +27780,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27591,7 +27807,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27618,7 +27834,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27645,7 +27861,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -27672,7 +27888,7 @@
     "pais": "do"
    },
    "evento": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-11-29",
     "id": "yt-pila-de-ra-fecha-6-pila-de-ra",
     "nombre": "FECHA 6 · PILA DE RA",
     "pais": "do",
@@ -28634,6 +28850,33 @@
   },
   {
    "a": {
+    "id": "yt:heat",
+    "nombre": "HEAT",
+    "pais": "pr"
+   },
+   "b": {
+    "id": "yt:bjsoto",
+    "nombre": "BJ SOTO",
+    "pais": "pr"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-bvs-bvs-freestyle-fecha-6-season-5",
+    "nombre": "BVS FREESTYLE · FECHA 6 SEASON 5",
+    "pais": "pr",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:ut_Flm2wZYA",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=ut_Flm2wZYA",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:knnon",
     "nombre": "KNNON",
     "pais": "pr"
@@ -28684,33 +28927,6 @@
    "replica": null,
    "ronda": "cuartos",
    "url": "https://www.youtube.com/watch?v=l4VVd244mik",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:heat",
-    "nombre": "HEAT",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:bjsoto",
-    "nombre": "BJ SOTO",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-bvs-bvs-freestyle-fecha-6-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 6 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:ut_Flm2wZYA",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=ut_Flm2wZYA",
    "votos": null
   },
   {
@@ -29120,384 +29336,6 @@
   },
   {
    "a": {
-    "id": "yt:zatur",
-    "nombre": "ZATUR",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:jere",
-    "nombre": "JERE",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:wm8q0nw8bVE",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=wm8q0nw8bVE",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:noface",
-    "nombre": "NOFACE",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:xela",
-    "nombre": "XELA",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:nXvrv06NO8A",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=nXvrv06NO8A",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:taino",
-    "nombre": "TAINO",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:rec",
-    "nombre": "REC",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:kmdP6IiublE",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=kmdP6IiublE",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:reesett",
-    "nombre": "REESETT",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:bjsoto",
-    "nombre": "BJ SOTO",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:cOiitQYvQs0",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=cOiitQYvQs0",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:broly",
-    "nombre": "BROLY",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:jcastri",
-    "nombre": "J CASTRI",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:OZm1tHxutIM",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=OZm1tHxutIM",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:arkane",
-    "nombre": "ARKANE",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:kain",
-    "nombre": "KAIN",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:E3g5Ac84WrU",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=E3g5Ac84WrU",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:gabirey",
-    "nombre": "GABIREY",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:heat",
-    "nombre": "HEAT",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:D1D6eK0-3c4",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=D1D6eK0-3c4",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:jere",
-    "nombre": "JERE",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:noface",
-    "nombre": "NOFACE",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:2oDep_PrnFk",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=2oDep_PrnFk",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:broly",
-    "nombre": "BROLY",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:taino",
-    "nombre": "TAINO",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:s4U1bn5mpfk",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=s4U1bn5mpfk",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:adrian",
-    "nombre": "ADRIAN",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:kain",
-    "nombre": "KAIN",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:iNTfgU118-4",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=iNTfgU118-4",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:reesett",
-    "nombre": "REESETT",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:heat",
-    "nombre": "HEAT",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:GpuVqCD0d7o",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=GpuVqCD0d7o",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:taino",
-    "nombre": "TAINO",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:noface",
-    "nombre": "NOFACE",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:UAtpq3Kdm3k",
-   "pts": null,
-   "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=UAtpq3Kdm3k",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:reesett",
-    "nombre": "REESETT",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:kain",
-    "nombre": "KAIN",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:XQkfCuoH2QU",
-   "pts": null,
-   "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=XQkfCuoH2QU",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:reesett",
-    "nombre": "REESETT",
-    "pais": "pr"
-   },
-   "b": {
-    "id": "yt:taino",
-    "nombre": "TAINO",
-    "pais": "pr"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-bvs-bvs-freestyle-fecha-3-season-5",
-    "nombre": "BVS FREESTYLE · FECHA 3 SEASON 5",
-    "pais": "pr",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:e_r0PlXuwHU",
-   "pts": null,
-   "replica": null,
-   "ronda": "final",
-   "url": "https://www.youtube.com/watch?v=e_r0PlXuwHU",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:estban",
     "nombre": "ESTBAN",
     "pais": "cr"
@@ -29508,7 +29346,7 @@
     "pais": "cr"
    },
    "evento": {
-    "fecha": "2026-12-16",
+    "fecha": "2026-12-15",
     "id": "yt-perros-de-traba-final-2026",
     "nombre": "FINAL · 2026",
     "pais": "cr",
@@ -29589,7 +29427,7 @@
     "pais": "cr"
    },
    "evento": {
-    "fecha": "2026-12-13",
+    "fecha": "2026-12-12",
     "id": "yt-perros-de-traba-4tos-2026",
     "nombre": "4TOS · 2026",
     "pais": "cr",
@@ -29616,7 +29454,7 @@
     "pais": "cr"
    },
    "evento": {
-    "fecha": "2026-12-13",
+    "fecha": "2026-12-12",
     "id": "yt-perros-de-traba-4tos-2026",
     "nombre": "4TOS · 2026",
     "pais": "cr",
@@ -29643,7 +29481,7 @@
     "pais": "cr"
    },
    "evento": {
-    "fecha": "2026-12-13",
+    "fecha": "2026-12-12",
     "id": "yt-perros-de-traba-4tos-2026",
     "nombre": "4TOS · 2026",
     "pais": "cr",
@@ -29670,7 +29508,7 @@
     "pais": "cr"
    },
    "evento": {
-    "fecha": "2026-12-13",
+    "fecha": "2026-12-12",
     "id": "yt-perros-de-traba-4tos-2026",
     "nombre": "4TOS · 2026",
     "pais": "cr",
@@ -31496,33 +31334,6 @@
   },
   {
    "a": {
-    "id": "yt:dosmildiez",
-    "nombre": "DOSMILDIEZ",
-    "pais": "gt"
-   },
-   "b": {
-    "id": "yt:tatoone",
-    "nombre": "TATO ONE",
-    "pais": "gt"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-aqua-aqua-express-ruleta-rusa-rumbo-a-pache-ring",
-    "nombre": "AQUA Express Ruleta Rusa Rumbo a Pache Ring",
-    "pais": "gt",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:OQYXmYnuMzQ",
-   "pts": null,
-   "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=OQYXmYnuMzQ",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:juana",
     "nombre": "JUANA",
     "pais": "gt"
@@ -31546,6 +31357,33 @@
    "replica": null,
    "ronda": "semifinal",
    "url": "https://www.youtube.com/watch?v=MiwcD2DhRdk",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:dosmildiez",
+    "nombre": "DOSMILDIEZ",
+    "pais": "gt"
+   },
+   "b": {
+    "id": "yt:tatoone",
+    "nombre": "TATO ONE",
+    "pais": "gt"
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-aqua-aqua-express-ruleta-rusa-rumbo-a-pache-ring",
+    "nombre": "AQUA Express Ruleta Rusa Rumbo a Pache Ring",
+    "pais": "gt",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:OQYXmYnuMzQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=OQYXmYnuMzQ",
    "votos": null
   },
   {
@@ -31658,60 +31496,6 @@
   },
   {
    "a": {
-    "id": "yt:jhece",
-    "nombre": "Jhece",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:centella",
-    "nombre": "Centella",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-11-27",
-    "id": "yt-gym-tj-fecha-4-noviembre-2026",
-    "nombre": "Fecha 4 · Noviembre 2026",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:fMvkFbXP8NM",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=fMvkFbXP8NM",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:malpack",
-    "nombre": "Malpack",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:cheyenneblindada",
-    "nombre": "Cheyenne Blindada",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-11-27",
-    "id": "yt-gym-tj-fecha-4-noviembre-2026",
-    "nombre": "Fecha 4 · Noviembre 2026",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:gb_7_w4iBOI",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=gb_7_w4iBOI",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:cainef",
     "nombre": "Cainef",
     "pais": "mx"
@@ -31722,7 +31506,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31749,7 +31533,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31776,7 +31560,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31803,7 +31587,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31830,7 +31614,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31857,7 +31641,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31874,6 +31658,60 @@
   },
   {
    "a": {
+    "id": "yt:jhece",
+    "nombre": "Jhece",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:centella",
+    "nombre": "Centella",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-29",
+    "id": "yt-gym-tj-fecha-4-noviembre-2026",
+    "nombre": "Fecha 4 · Noviembre 2026",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:fMvkFbXP8NM",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=fMvkFbXP8NM",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:malpack",
+    "nombre": "Malpack",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:cheyenneblindada",
+    "nombre": "Cheyenne Blindada",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-29",
+    "id": "yt-gym-tj-fecha-4-noviembre-2026",
+    "nombre": "Fecha 4 · Noviembre 2026",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:gb_7_w4iBOI",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=gb_7_w4iBOI",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:cainef",
     "nombre": "Cainef",
     "pais": "mx"
@@ -31884,7 +31722,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31911,7 +31749,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31938,7 +31776,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31965,7 +31803,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -31982,33 +31820,6 @@
   },
   {
    "a": {
-    "id": "yt:mequetrefe",
-    "nombre": "Mequetrefe",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:jhece",
-    "nombre": "Jhece",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-11-27",
-    "id": "yt-gym-tj-fecha-4-noviembre-2026",
-    "nombre": "Fecha 4 · Noviembre 2026",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:i8jvdqVB8Uc",
-   "pts": null,
-   "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=i8jvdqVB8Uc",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:odisea",
     "nombre": "Odisea",
     "pais": "mx"
@@ -32019,7 +31830,7 @@
     "pais": "mx"
    },
    "evento": {
-    "fecha": "2026-11-27",
+    "fecha": "2026-11-29",
     "id": "yt-gym-tj-fecha-4-noviembre-2026",
     "nombre": "Fecha 4 · Noviembre 2026",
     "pais": "mx",
@@ -32032,6 +31843,33 @@
    "replica": null,
    "ronda": "semifinal",
    "url": "https://www.youtube.com/watch?v=1qC6pDkQ3oI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:mequetrefe",
+    "nombre": "Mequetrefe",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:jhece",
+    "nombre": "Jhece",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-29",
+    "id": "yt-gym-tj-fecha-4-noviembre-2026",
+    "nombre": "Fecha 4 · Noviembre 2026",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:i8jvdqVB8Uc",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=i8jvdqVB8Uc",
    "votos": null
   },
   {
@@ -36869,6 +36707,87 @@
   },
   {
    "a": {
+    "id": "yt:art",
+    "nombre": "ART",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:yexxa",
+    "nombre": "YEXXA",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-rml-rml-elepe-battles-2026",
+    "nombre": "RML & ELEPE BATTLES 2026",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:obNPqTf-tbE",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=obNPqTf-tbE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:zoom",
+    "nombre": "ZOOM",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:lc",
+    "nombre": "LC",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-rml-rml-elepe-battles-2026",
+    "nombre": "RML & ELEPE BATTLES 2026",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:hZthfQzGC1A",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=hZthfQzGC1A",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:crazy",
+    "nombre": "CRAZY",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:venom",
+    "nombre": "VENOM",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-rml-rml-elepe-battles-2026",
+    "nombre": "RML & ELEPE BATTLES 2026",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:ZQuTqtRvJu8",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=ZQuTqtRvJu8",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:urbano",
     "nombre": "URBANO",
     "pais": "mx"
@@ -37000,87 +36919,6 @@
    "replica": null,
    "ronda": "octavos",
    "url": "https://www.youtube.com/watch?v=WZFebDbkbOI",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:art",
-    "nombre": "ART",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:yexxa",
-    "nombre": "YEXXA",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-rml-rml-elepe-battles-2026",
-    "nombre": "RML & ELEPE BATTLES 2026",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:obNPqTf-tbE",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=obNPqTf-tbE",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:zoom",
-    "nombre": "ZOOM",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:lc",
-    "nombre": "LC",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-rml-rml-elepe-battles-2026",
-    "nombre": "RML & ELEPE BATTLES 2026",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:hZthfQzGC1A",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=hZthfQzGC1A",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:crazy",
-    "nombre": "CRAZY",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:venom",
-    "nombre": "VENOM",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-11-07",
-    "id": "yt-rml-rml-elepe-battles-2026",
-    "nombre": "RML & ELEPE BATTLES 2026",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:ZQuTqtRvJu8",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=ZQuTqtRvJu8",
    "votos": null
   },
   {
@@ -37274,114 +37112,6 @@
   },
   {
    "a": {
-    "id": "yt:trust",
-    "nombre": "TRUST",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:kuzkomaster",
-    "nombre": "KUZKO MÁSTER",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-colima-club-boitcot-edicion-1",
-    "nombre": "CLUB BOITCOT EDICIÓN 1",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:pvZDVV4CKcw",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=pvZDVV4CKcw",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:kyado",
-    "nombre": "KYADO",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:made",
-    "nombre": "MADE",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-colima-club-boitcot-edicion-1",
-    "nombre": "CLUB BOITCOT EDICIÓN 1",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:qPiK9_Sd8uQ",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=qPiK9_Sd8uQ",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:crater",
-    "nombre": "CRATER",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:makma",
-    "nombre": "MAKMA",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-colima-club-boitcot-edicion-1",
-    "nombre": "CLUB BOITCOT EDICIÓN 1",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:NWO5AIKRzHw",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=NWO5AIKRzHw",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:fer",
-    "nombre": "FER",
-    "pais": "mx"
-   },
-   "b": {
-    "id": "yt:zizu",
-    "nombre": "ZIZU",
-    "pais": "mx"
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-colima-club-boitcot-edicion-1",
-    "nombre": "CLUB BOITCOT EDICIÓN 1",
-    "pais": "mx",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:sUikkfyHRJ4",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=sUikkfyHRJ4",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:gezees",
     "nombre": "GEZEES",
     "pais": "mx"
@@ -37486,6 +37216,114 @@
    "replica": null,
    "ronda": "octavos",
    "url": "https://www.youtube.com/watch?v=m2jgKNZd2w8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:crater",
+    "nombre": "CRATER",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:makma",
+    "nombre": "MAKMA",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-colima-club-boitcot-edicion-1",
+    "nombre": "CLUB BOITCOT EDICIÓN 1",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:NWO5AIKRzHw",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=NWO5AIKRzHw",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:fer",
+    "nombre": "FER",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:zizu",
+    "nombre": "ZIZU",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-colima-club-boitcot-edicion-1",
+    "nombre": "CLUB BOITCOT EDICIÓN 1",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:sUikkfyHRJ4",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=sUikkfyHRJ4",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:trust",
+    "nombre": "TRUST",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:kuzkomaster",
+    "nombre": "KUZKO MÁSTER",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-colima-club-boitcot-edicion-1",
+    "nombre": "CLUB BOITCOT EDICIÓN 1",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:pvZDVV4CKcw",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=pvZDVV4CKcw",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:kyado",
+    "nombre": "KYADO",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:made",
+    "nombre": "MADE",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-colima-club-boitcot-edicion-1",
+    "nombre": "CLUB BOITCOT EDICIÓN 1",
+    "pais": "mx",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:qPiK9_Sd8uQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=qPiK9_Sd8uQ",
    "votos": null
   },
   {
@@ -37716,7 +37554,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -37743,7 +37581,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -37770,7 +37608,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -37797,7 +37635,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -37824,7 +37662,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -37851,7 +37689,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -37878,7 +37716,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -37895,60 +37733,6 @@
   },
   {
    "a": {
-    "id": "yt:furia",
-    "nombre": "FURIA",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:kaos",
-    "nombre": "KAOS",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-10-24",
-    "id": "yt-xamoralarte-xamoralarte-terror-urbano",
-    "nombre": "XAMORALARTE TERROR URBANO",
-    "pais": null,
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:ZuXgMnoIBws",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=ZuXgMnoIBws",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:billzo",
-    "nombre": "BILLZO",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:drask",
-    "nombre": "DRASK",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-10-24",
-    "id": "yt-xamoralarte-xamoralarte-terror-urbano",
-    "nombre": "XAMORALARTE TERROR URBANO",
-    "pais": null,
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:HmpuXesujHA",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=HmpuXesujHA",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:browken",
     "nombre": "BROWKEN",
     "pais": null
@@ -37959,7 +37743,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -37986,7 +37770,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -38003,6 +37787,60 @@
   },
   {
    "a": {
+    "id": "yt:furia",
+    "nombre": "FURIA",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:kaos",
+    "nombre": "KAOS",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-xamoralarte-xamoralarte-terror-urbano",
+    "nombre": "XAMORALARTE TERROR URBANO",
+    "pais": null,
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:ZuXgMnoIBws",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=ZuXgMnoIBws",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:billzo",
+    "nombre": "BILLZO",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:drask",
+    "nombre": "DRASK",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-07",
+    "id": "yt-xamoralarte-xamoralarte-terror-urbano",
+    "nombre": "XAMORALARTE TERROR URBANO",
+    "pais": null,
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:HmpuXesujHA",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=HmpuXesujHA",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:browken",
     "nombre": "BROWKEN",
     "pais": null
@@ -38013,7 +37851,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -38040,7 +37878,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -38067,7 +37905,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -38094,7 +37932,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-10-24",
+    "fecha": "2026-11-07",
     "id": "yt-xamoralarte-xamoralarte-terror-urbano",
     "nombre": "XAMORALARTE TERROR URBANO",
     "pais": null,
@@ -38300,60 +38138,6 @@
   },
   {
    "a": {
-    "id": "yt:nko",
-    "nombre": "NKO",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:emvi",
-    "nombre": "EMVI",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-xamoralarte-xamoralarte-express",
-    "nombre": "XAMORALARTE EXPRESS",
-    "pais": null,
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:PYEo2JuNPaI",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=PYEo2JuNPaI",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:jaben",
-    "nombre": "JABEN",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:billzo",
-    "nombre": "BILLZO",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-xamoralarte-xamoralarte-express",
-    "nombre": "XAMORALARTE EXPRESS",
-    "pais": null,
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:nFAbUeO7Bx8",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=nFAbUeO7Bx8",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:shelonk",
     "nombre": "SHELO NK",
     "pais": null
@@ -38404,6 +38188,60 @@
    "replica": null,
    "ronda": "cuartos",
    "url": "https://www.youtube.com/watch?v=4KkYgjLH_GY",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:nko",
+    "nombre": "NKO",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:emvi",
+    "nombre": "EMVI",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-xamoralarte-xamoralarte-express",
+    "nombre": "XAMORALARTE EXPRESS",
+    "pais": null,
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:PYEo2JuNPaI",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=PYEo2JuNPaI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:jaben",
+    "nombre": "JABEN",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:billzo",
+    "nombre": "BILLZO",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-xamoralarte-xamoralarte-express",
+    "nombre": "XAMORALARTE EXPRESS",
+    "pais": null,
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:nFAbUeO7Bx8",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=nFAbUeO7Bx8",
    "votos": null
   },
   {
@@ -38732,114 +38570,6 @@
   },
   {
    "a": {
-    "id": "yt:elnino",
-    "nombre": "EL NIÑO",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:klave",
-    "nombre": "KLAVE",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-12-07",
-    "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
-    "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
-    "pais": "es",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:nwwzbBHDprs",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=nwwzbBHDprs",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:mate",
-    "nombre": "MATE",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:pentagrama",
-    "nombre": "PENTAGRAMA",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-12-07",
-    "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
-    "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
-    "pais": "es",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:08_twGNPEfY",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=08_twGNPEfY",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:ampare",
-    "nombre": "AMPARE",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:supadre",
-    "nombre": "SUPADRE",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-12-07",
-    "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
-    "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
-    "pais": "es",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:J7xJe0rilgg",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=J7xJe0rilgg",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:juan",
-    "nombre": "JUAN",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:echaide",
-    "nombre": "ECHAIDE",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-12-07",
-    "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
-    "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
-    "pais": "es",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:XfqVacDfsiY",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=XfqVacDfsiY",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:buiza",
     "nombre": "BUIZA",
     "pais": null
@@ -38850,7 +38580,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-06",
     "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
     "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
     "pais": "es",
@@ -38877,7 +38607,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-06",
     "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
     "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
     "pais": "es",
@@ -38904,7 +38634,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-06",
     "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
     "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
     "pais": "es",
@@ -38921,6 +38651,114 @@
   },
   {
    "a": {
+    "id": "yt:elnino",
+    "nombre": "EL NIÑO",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:klave",
+    "nombre": "KLAVE",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
+    "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
+    "pais": "es",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:nwwzbBHDprs",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=nwwzbBHDprs",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:mate",
+    "nombre": "MATE",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:pentagrama",
+    "nombre": "PENTAGRAMA",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
+    "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
+    "pais": "es",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:08_twGNPEfY",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=08_twGNPEfY",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:ampare",
+    "nombre": "AMPARE",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:supadre",
+    "nombre": "SUPADRE",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
+    "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
+    "pais": "es",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:J7xJe0rilgg",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=J7xJe0rilgg",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:juan",
+    "nombre": "JUAN",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:echaide",
+    "nombre": "ECHAIDE",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-12-06",
+    "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
+    "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
+    "pais": "es",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:XfqVacDfsiY",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=XfqVacDfsiY",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:juan",
     "nombre": "JUAN",
     "pais": null
@@ -38931,7 +38769,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-06",
     "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
     "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
     "pais": "es",
@@ -38958,7 +38796,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-06",
     "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
     "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
     "pais": "es",
@@ -38985,7 +38823,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-06",
     "id": "yt-zona-groove-clasificatoria-final-1-000-zona-groove-x-kings-bdc",
     "nombre": "CLASIFICATORIA FINAL 1.000 · ZONA GROOVE X KINGS BDC",
     "pais": "es",
@@ -39012,7 +38850,7 @@
     "pais": null
    },
    "evento": {
-    "fecha": "2026-12-04",
+    "fecha": "2026-12-06",
     "id": "yt-zona-groove-3-y-4-puesto-liga-pfb-2026",
     "nombre": "3º Y 4º PUESTO · LIGA PFB 2026",
     "pais": "es",
@@ -39025,87 +38863,6 @@
    "replica": null,
    "ronda": "final",
    "url": "https://www.youtube.com/watch?v=L7s-1ulc7vs",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:glesh",
-    "nombre": "GLESH",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:villa",
-    "nombre": "VILLA",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-zona-groove-ultima-oportunidad-pfb-2026",
-    "nombre": "ULTIMA OPORTUNIDAD PFB 2026",
-    "pais": "es",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:iT8XDEk-ieI",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=iT8XDEk-ieI",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:elgitano",
-    "nombre": "EL GITANO",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:wini",
-    "nombre": "WINI",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-zona-groove-ultima-oportunidad-pfb-2026",
-    "nombre": "ULTIMA OPORTUNIDAD PFB 2026",
-    "pais": "es",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:33xynVsTEbw",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=33xynVsTEbw",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:casky",
-    "nombre": "CASKY",
-    "pais": null
-   },
-   "b": {
-    "id": "yt:wysespiegel",
-    "nombre": "WYSE SPIEGEL",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-10-08",
-    "id": "yt-zona-groove-ultima-oportunidad-pfb-2026",
-    "nombre": "ULTIMA OPORTUNIDAD PFB 2026",
-    "pais": "es",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:R_D8USdyyGI",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=R_D8USdyyGI",
    "votos": null
   },
   {
@@ -39214,6 +38971,87 @@
    "replica": null,
    "ronda": "octavos",
    "url": "https://www.youtube.com/watch?v=9q4rmooiL-g",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:glesh",
+    "nombre": "GLESH",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:villa",
+    "nombre": "VILLA",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-zona-groove-ultima-oportunidad-pfb-2026",
+    "nombre": "ULTIMA OPORTUNIDAD PFB 2026",
+    "pais": "es",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:iT8XDEk-ieI",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=iT8XDEk-ieI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:elgitano",
+    "nombre": "EL GITANO",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:wini",
+    "nombre": "WINI",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-zona-groove-ultima-oportunidad-pfb-2026",
+    "nombre": "ULTIMA OPORTUNIDAD PFB 2026",
+    "pais": "es",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:33xynVsTEbw",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=33xynVsTEbw",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:casky",
+    "nombre": "CASKY",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:wysespiegel",
+    "nombre": "WYSE SPIEGEL",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-10-08",
+    "id": "yt-zona-groove-ultima-oportunidad-pfb-2026",
+    "nombre": "ULTIMA OPORTUNIDAD PFB 2026",
+    "pais": "es",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:R_D8USdyyGI",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=R_D8USdyyGI",
    "votos": null
   },
   {
@@ -43687,6 +43525,33 @@
    "replica": null,
    "ronda": null,
    "url": "https://urbanstreet.com.pe/noticias/jokker-campeon-copa-circulo-de-honor/",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "us:revivesweetpain",
+    "nombre": "Revive Sweet Pain",
+    "pais": null
+   },
+   "b": {
+    "id": "us:nocre",
+    "nombre": "Nocre",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-12-23",
+    "id": "us-bono-de-la-noche-a-la-mejor-performance-de-fu-iv-apocalipsis-2026-12-23",
+    "nombre": "bono de la noche a la mejor performance de FU IV Apocalipsis",
+    "pais": null,
+    "tipo": "independiente"
+   },
+   "fuente": "urbanstreet",
+   "gana": null,
+   "id": "us:11130:0",
+   "pts": null,
+   "replica": null,
+   "ronda": null,
+   "url": "https://urbanstreet.com.pe/fu-movement/sweet-pain-bono-noche-mejor-performance-fu-iv/",
    "votos": null
   },
   {
@@ -107981,6 +107846,93 @@
    "ronda": "final",
    "url": null,
    "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:walker",
+    "nombre": "Walker",
+    "pais": "co"
+   },
+   "b": {
+    "id": "liga:velatz",
+    "nombre": "Velatz",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-23",
+    "id": "liga-834",
+    "n": 834,
+    "nombre": "19 CUP X GDF DDF VOL. 1",
+    "pais": null,
+    "sv": "DDF",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:834:semifinal:walker|velatz",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:makmah",
+    "nombre": "Makmah",
+    "pais": "ve"
+   },
+   "b": {
+    "id": "liga:adriagner",
+    "nombre": "Adriagner",
+    "pais": "ni"
+   },
+   "evento": {
+    "fecha": "2026-12-23",
+    "id": "liga-834",
+    "n": 834,
+    "nombre": "19 CUP X GDF DDF VOL. 1",
+    "pais": null,
+    "sv": "DDF",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:834:semifinal:makmah|adriagner",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:makmah",
+    "nombre": "Makmah",
+    "pais": "ve"
+   },
+   "b": {
+    "id": "liga:walker",
+    "nombre": "Walker",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-12-23",
+    "id": "liga-834",
+    "n": 834,
+    "nombre": "19 CUP X GDF DDF VOL. 1",
+    "pais": null,
+    "sv": "DDF",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:834:final:makmah|walker",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": null,
+   "votos": null
   }
  ],
  "fu": {
@@ -108042,7 +107994,7 @@
   },
   "liga": {
    "av": [],
-   "n": 2217,
+   "n": 2220,
    "ok": true
   },
   "urbanstreet": {
@@ -108088,25 +108040,27 @@
     "El Jeque venció a Jota Shoy en La Noche Dorada 2 (independiente, —; fecha 2026-11-28 del texto): 2 batalla(s), 2 con ganador · notas 9519",
     "Esurbano Nacional: 3 batalla(s) sin ronda (la nota no dice en cuál fue): Rony Rsk vs Outro, Rony Rsk vs Nazion, Rony Rsk vs Fusok"
    ],
-   "n": 158,
+   "n": 159,
    "ok": true
   },
   "youtube": {
    "av": [
-    "Supremacía MC: no pude leerlo (RuntimeError: la pestaña de videos no trajo nada (HTTP 200))",
-    "mismo nombre con dos países, van como dos personas: ander, ayala, draco, erreka, horus, lazaro, poeta, tenientedxn",
+    "Funko Battles: no pude leerlo (RuntimeError: la pestaña de videos no trajo nada (HTTP 200))",
+    "mismo nombre con dos países, van como dos personas: abel, ander, ayala, draco, erreka, horus, lazaro, poeta, tenientedxn",
     "Red Bull Batalla: 68 batalla(s) en 6 evento(s), 63 con ganador · saltadas: fuera de la ventana 34, no son batallas (clips, compilados, shorts) 21, sin tipo 15, batallón/muerte súbita/exhibición 11",
     "Red Bull Batalla: fecha aproximada (sólo la de la pestaña, sin la exacta): Red Bull Batalla Centroamérica 2026/27 (~2026-11-29, de «hace 3 sem.»); Red Bull Batalla México 2026 (~2026-11-07, de «hace 1 mes»); Red Bull Batalla 2026 · Regional Coquimbo (~2026-11-07, de «hace 1 mes»); Red Bull Batalla 2026 · Regional Concepción (~2026-11-07, de «hace 1 mes»); Red Bull Batalla Colombia 2026 (~2026-10-08, de «hace 2 meses»); Red Bull Batalla Argentina 2026 (~2026-10-08, de «hace 2 meses»)",
+    "Supremacía MC: 15 batalla(s) en 1 evento(s), 14 con ganador · saltadas: fuera de la ventana 25, sin ronda 12, batallón/muerte súbita/exhibición 8",
+    "Supremacía MC: fecha aproximada (sólo la de la pestaña, sin la exacta): Supremacía Mc Internacional 2026 (~2026-11-07, de «hace 1 m»)",
     "DEM Battles: 1 batalla(s) en 1 evento(s), 0 con ganador · saltadas: fuera de la ventana 33, no son batallas (clips, compilados, shorts) 11, de equipos 8",
+    "DEM Battles: fecha aproximada (sólo la de la pestaña, sin la exacta): DEM PUERTO VARAS 2026 (~2026-10-08, de «hace 2 m»)",
     "DEM Perú: 10 batalla(s) en 2 evento(s), 8 con ganador · saltadas: fuera de la ventana 27, de a tres o más 16, de equipos 7",
-    "DEM Perú: fecha aproximada (sólo la de la pestaña, sin la exacta): DEM Perú x LZ · Fecha 8 (~2026-10-08, de «hace 2 m»)",
+    "DEM Perú: fecha aproximada (sólo la de la pestaña, sin la exacta): DEM Perú Sub 21 2026 (~2026-11-22, de «hace 4 sem.»); DEM Perú x LZ · Fecha 8 (~2026-10-08, de «hace 2 m»)",
     "DEM Argentina: 14 batalla(s) en 2 evento(s), 12 con ganador · saltadas: de a tres o más 24, de equipos 22, fuera de la ventana 15, no son batallas (clips, compilados, shorts) 13, sin ronda 1",
     "DEM Argentina: fecha aproximada (sólo la de la pestaña, sin la exacta): DEM JUJUY 2026 (~2026-12-06, de «hace 2 sem.»); DEM SANTA CRUZ 2026 (~2026-10-08, de «hace 2 meses»)",
-    "Liga Inmortal: 18 batalla(s) en 3 evento(s), 15 con ganador · saltadas: fuera de la ventana 72, de a tres o más 29, de equipos 20, batallón/muerte súbita/exhibición 11",
+    "Liga Inmortal: 18 batalla(s) en 3 evento(s), 15 con ganador · saltadas: fuera de la ventana 70, de a tres o más 29, de equipos 22, batallón/muerte súbita/exhibición 11",
     "Liga Inmortal: fecha aproximada (sólo la de la pestaña, sin la exacta): Liga Inmortal Cupo a Batallas Under Final (~2026-12-11, de «hace 11 días»); Liga Inmortal cupo a esurbanofree (~2026-11-07, de «hace 1 mes»); Liga Inmortal X Galpon Free (~2026-10-08, de «hace 2 meses»)",
     "Hypnotic Palace: 0 batalla(s) en 0 evento(s), 0 con ganador · saltadas: fuera de la ventana 30",
     "Raptablo: 0 batalla(s) en 0 evento(s), 0 con ganador · saltadas: fuera de la ventana 60",
-    "Funko Battles: 0 batalla(s) en 0 evento(s), 0 con ganador · saltadas: fuera de la ventana 30",
     "Bienvenido al Underground: 30 batalla(s) en 2 evento(s), 28 con ganador · saltadas: fuera de la ventana 30",
     "Bienvenido al Underground: fecha aproximada (sólo la de la pestaña, sin la exacta): ESPECIAL DE NAVIDAD UNDER 2026 · Viaje a Perú (~2026-12-20, de «hace 2 días»); LA COPA DEL UNDER III (Viaje al Salvador) 2026 (~2026-10-08, de «hace 2 m»)",
     "Colombia Tiene Buena Rima: 0 batalla(s) en 0 evento(s), 0 con ganador · saltadas: fuera de la ventana 30",
@@ -108114,27 +108068,25 @@
     "Combate Mortal Freestyle: 30 batalla(s) en 2 evento(s), 27 con ganador · saltadas: fuera de la ventana 16, de a tres o más 6, no son batallas (clips, compilados, shorts) 5, sin ronda 2",
     "Combate Mortal Freestyle: fecha aproximada (sólo la de la pestaña, sin la exacta): 1ra Fecha Clasificatoria (~2026-12-06, de «hace 2 sem.»); Combate Mortal Freestyle Internacional 2026 (~2026-11-07, de «hace 1 m»)",
     "Verso Final: 15 batalla(s) en 1 evento(s), 14 con ganador · saltadas: fuera de la ventana 11, sin ronda 2, no son batallas (clips, compilados, shorts) 1, de equipos 1",
-    "Los Reyes del Parque: 25 batalla(s) en 9 evento(s), 7 con ganador · saltadas: fuera de la ventana 37, no son batallas (clips, compilados, shorts) 11, de equipos 4, batallón/muerte súbita/exhibición 3, sin ronda 2",
-    "Los Reyes del Parque: fecha aproximada (sólo la de la pestaña, sin la exacta): Gran Final, Los Reyes del Parque Fecha 4 · MÁS ÉPICA DE LA HISTORIA (~2026-11-29, de «hace 3 sem.»); Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); LA MEJOR BATALLA DE TEO DEL AÑO · Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); JOTAKA NO TIENE PIEDAD CON KMC · Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); EL CLÁSICO DEL PARQUE · Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); LA NUEVA CONTRA LA VIEJA ESCUELA · Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); Los Reyes del Parque Fecha 3 (~2026-10-08, de «hace 2 meses»)",
-    "Son Raperos Natos: 40 batalla(s) en 4 evento(s), 34 con ganador · saltadas: fuera de la ventana 41, de a tres o más 9",
-    "Son Raperos Natos: fecha aproximada (sólo la de la pestaña, sin la exacta): LIGA SRN ÚLTIMA FECHA DE LIGA · SRNBET · SON RAPEROS NATOS (~2026-11-07, de «hace 1 m»); SRN X 7MAAURA (~2026-10-08, de «hace 2 meses»)",
-    "Gladiadores del Puerto: 74 batalla(s) en 6 evento(s), 68 con ganador · saltadas: fuera de la ventana 54, de a tres o más 16, batallón/muerte súbita/exhibición 14, no son batallas (clips, compilados, shorts) 12, de equipos 7, sin ronda 1",
-    "Gladiadores del Puerto: fecha aproximada (sólo la de la pestaña, sin la exacta): ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026 (~2026-12-20, de «hace 2 días»); GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026 (~2026-12-09, de «hace 13 días»); GDP CUPO DE PLAZAS 2026 RedBullBatalla FINAL NACIONAL CHILE (~2026-11-07, de «hace 1 mes»); GDP ÚLTIMA OPORTUNIDAD AL CUPO DE PLAZAS RED BULL BATALLA 2026 (~2026-11-07, de «hace 1 mes»); GDP FECHA 11 REGIONAL COQUIMBO A CUPO DE PLAZAS 2026 (~2026-11-07, de «hace 1 mes»); GDP FECHA 9 2026 x TITANES LIRICISTAS (~2026-10-08, de «hace 2 meses»)",
-    "Titanes Liricistas: 23 batalla(s) en 3 evento(s), 20 con ganador · saltadas: fuera de la ventana 73, de a tres o más 15, de equipos 5, batallón/muerte súbita/exhibición 3, sin ronda 1",
-    "Titanes Liricistas: fecha aproximada (sólo la de la pestaña, sin la exacta): Freestyle Liga Vallenar x Titanes Liricistas (~2026-11-07, de «hace 1 m»); Titanes Antofagasta 4 (~2026-10-08, de «hace 2 meses»)",
+    "Verso Final: fecha aproximada (sólo la de la pestaña, sin la exacta): VERSO FINAL 2026 (~2026-11-07, de «hace 1 m»)",
+    "Los Reyes del Parque: 26 batalla(s) en 10 evento(s), 7 con ganador · saltadas: fuera de la ventana 36, no son batallas (clips, compilados, shorts) 11, batallón/muerte súbita/exhibición 4, de equipos 4, sin ronda 2",
+    "Los Reyes del Parque: fecha aproximada (sólo la de la pestaña, sin la exacta): SOLO UNO SOBREVIVE · LOS PRÍNCIPES DEL PARQUE (~2026-12-22, de «hace 3 h»); LOS PRÍNCIPES DEL PARQUE (~2026-12-20, de «hace 2 días»); LOS PROBLEMAS SE SOLUCIONAN CONVERSANDO · LOS PRÍNCIPES DEL PARQUE (~2026-12-18, de «hace 4 días»); Gran Final, Los Reyes del Parque Fecha 4 · MÁS ÉPICA DE LA HISTORIA (~2026-11-22, de «hace 4 sem.»); Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); LA MEJOR BATALLA DE TEO DEL AÑO · Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); JOTAKA NO TIENE PIEDAD CON KMC · Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); EL CLÁSICO DEL PARQUE · Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); LA NUEVA CONTRA LA VIEJA ESCUELA · Los Reyes del Parque Fecha 4 (~2026-11-07, de «hace 1 m»); Los Reyes del Parque Fecha 3 (~2026-10-08, de «hace 2 meses»)",
+    "Son Raperos Natos: 43 batalla(s) en 4 evento(s), 38 con ganador · saltadas: fuera de la ventana 38, de a tres o más 9",
+    "Son Raperos Natos: fecha aproximada (sólo la de la pestaña, sin la exacta): FINAL NACIONAL SON RAPEROS NATOS · TEMPORADA 1 (~2026-12-19, de «hace 3 días»); BATALLAS UCM · GUAU UCM · GRUPO DE UNIDAD Y ACCIÓN UNIVERSITARIA (~2026-11-29, de «hace 3 sem.»); LIGA SRN ÚLTIMA FECHA DE LIGA · SRNBET · SON RAPEROS NATOS (~2026-11-07, de «hace 1 mes»); SRN X 7MAAURA (~2026-10-08, de «hace 2 meses»)",
+    "Gladiadores del Puerto: 78 batalla(s) en 7 evento(s), 68 con ganador · saltadas: fuera de la ventana 73, de a tres o más 22, batallón/muerte súbita/exhibición 14, no son batallas (clips, compilados, shorts) 11, de equipos 7, sin ronda 1",
+    "Gladiadores del Puerto: fecha aproximada (sólo la de la pestaña, sin la exacta): GDP FINAL NACIONAL 2026 (~2026-12-22, de «hace 4 h»); ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026 (~2026-12-20, de «hace 2 días»); GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026 (~2026-12-06, de «hace 2 semanas»); GDP CUPO DE PLAZAS 2026 RedBullBatalla FINAL NACIONAL CHILE (~2026-11-07, de «hace 1 mes»); GDP ÚLTIMA OPORTUNIDAD AL CUPO DE PLAZAS RED BULL BATALLA 2026 (~2026-11-07, de «hace 1 mes»); GDP FECHA 11 REGIONAL COQUIMBO A CUPO DE PLAZAS 2026 (~2026-11-07, de «hace 1 mes»); GDP FECHA 9 2026 x TITANES LIRICISTAS (~2026-10-08, de «hace 2 meses»)",
+    "Titanes Liricistas: 23 batalla(s) en 3 evento(s), 20 con ganador · saltadas: fuera de la ventana 74, de a tres o más 15, de equipos 5, batallón/muerte súbita/exhibición 3",
+    "Titanes Liricistas: fecha aproximada (sólo la de la pestaña, sin la exacta): Titanes Santiago (~2026-12-21, de «hace 1 día»); Freestyle Liga Vallenar x Titanes Liricistas (~2026-10-08, de «hace 2 m»); Titanes Antofagasta 4 (~2026-10-08, de «hace 2 meses»)",
     "Iraki Battles: 7 batalla(s) en 1 evento(s), 6 con ganador · saltadas: de equipos 38, fuera de la ventana 34, de a tres o más 8, no son batallas (clips, compilados, shorts) 3",
     "Iraki Battles: fecha aproximada (sólo la de la pestaña, sin la exacta): IRAKI BATTLES PLAZA HOSPITAL (~2026-11-07, de «hace 1 m»)",
     "Kinta Dimensión: 23 batalla(s) en 2 evento(s), 18 con ganador · saltadas: fuera de la ventana 31, de equipos 24, batallón/muerte súbita/exhibición 11, no son batallas (clips, compilados, shorts) 1",
     "Kinta Dimensión: fecha aproximada (sólo la de la pestaña, sin la exacta): KD 2026 · Fecha X · 1vs1 (~2026-11-29, de «hace 3 sem.»); KD 2026 · Fecha VIII · 1vs1 (~2026-10-08, de «hace 2 m»)",
-    "Parke Viejo Freestyle: 21 batalla(s) en 2 evento(s), 18 con ganador · saltadas: fuera de la ventana 45, de equipos 15, de a tres o más 9",
-    "Parke Viejo Freestyle: fecha aproximada (sólo la de la pestaña, sin la exacta): PARKE VIEJO FREESTYLE FECHA 4 TEMPORADA 2026 (~2026-10-08, de «hace 2 meses»)",
-    "LZ (Límite Zero): 38 batalla(s) en 4 evento(s), 33 con ganador · saltadas: fuera de la ventana 80, de equipos 15, de a tres o más 11, no son batallas (clips, compilados, shorts) 4, batallón/muerte súbita/exhibición 2",
-    "LZ (Límite Zero): fecha aproximada (sólo la de la pestaña, sin la exacta): RAPTÓLICA ALL STARS x LZ 2026 (~2026-11-29, de «hace 3 semanas»); LZ ROOKIES 2026 (~2026-11-07, de «hace 1 mes»); LZ DESPEDIDA DE TYLER (ft. GINO, MOTO, ZAPRO, LUISITO PC Y MÁS) (~2026-10-08, de «hace 2 meses»)",
-    "UNT al Rap: 91 batalla(s) en 8 evento(s), 77 con ganador · saltadas: fuera de la ventana 91, de equipos 58, sin ronda 21, de a tres o más 8, batallón/muerte súbita/exhibición 1",
-    "UNT al Rap: fecha aproximada (sólo la de la pestaña, sin la exacta): FECHA 365 BARRAS · UNT AL RAP (~2026-12-12, de «hace 10 días»); 2DA FECHA LOS 5 ELEGIDOS · UNT AL RAP (~2026-12-11, de «hace 11 días»); FECHA ¿ SERÁ QUE ME EXTRAÑASTE OYE? · UNTALRAP (~2026-11-07, de «hace 1 mes»); FECHA INTERNA LOS 5 ELEGIDOS · UNTALRAP (~2026-11-07, de «hace 1 mes»); FECHA INTERNA EL RESURGIMIENTO DE LA ESENCIA · UNTALRAP (~2026-11-07, de «hace 1 mes»); FECHA ¿DULCE O TE SACO LA MRD? · UNTALRAP (~2026-11-07, de «hace 1 mes»); FECHA PONTE LA CASACA · UNTALRAP (~2026-10-08, de «hace 2 meses»); FECHA RELÁMPAGO · UNTALRAP (~2026-10-08, de «hace 2 meses»)",
-    "Línea 404: 11 batalla(s) en 1 evento(s), 8 con ganador · saltadas: fuera de la ventana 40, de a tres o más 3, batallón/muerte súbita/exhibición 3, no son batallas (clips, compilados, shorts) 2, sin ronda 1"
+    "Parke Viejo Freestyle: 7 batalla(s) en 1 evento(s), 6 con ganador · saltadas: fuera de la ventana 59, de equipos 15, de a tres o más 9",
+    "Parke Viejo Freestyle: fecha aproximada (sólo la de la pestaña, sin la exacta): PARKE VIEJO FREESTYLE FECHA 6 TEMPORADA 2026 (~2026-11-29, de «hace 3 sem.»)",
+    "LZ (Límite Zero): 37 batalla(s) en 3 evento(s), 33 con ganador · saltadas: de equipos 15, no son batallas (clips, compilados, shorts) 4, batallón/muerte súbita/exhibición 2, de a tres o más 2",
+    "LZ (Límite Zero): fecha aproximada (sólo la de la pestaña, sin la exacta): LZ TOUR 2026 (~2026-12-20, de «hace 2 días»); RAPTÓLICA ALL STARS x LZ 2026 (~2026-11-29, de «hace 3 semanas»); LZ ROOKIES 2026 (~2026-11-07, de «hace 1 mes»)"
    ],
-   "n": 1107,
+   "n": 1101,
    "ok": true
   }
  },
@@ -108734,7 +108686,7 @@
   "liga:acry": 981,
   "liga:adeuxe": 984,
   "liga:adeyemi": 1016,
-  "liga:adriagner": 977,
+  "liga:adriagner": 968,
   "liga:agentesombra": 971,
   "liga:agre": 989,
   "liga:agus": 1216,
@@ -109039,10 +108991,10 @@
   "liga:mailo": 985,
   "liga:majiztral": 1028,
   "liga:makdok": 990,
-  "liga:makmah": 1141,
+  "liga:makmah": 1171,
   "liga:malboro": 1013,
   "liga:malva": 972,
-  "liga:marcos": 1007,
+  "liga:marcos": 1002,
   "liga:mark98": 1034,
   "liga:marley": 1001,
   "liga:martoar": 1121,
@@ -109206,7 +109158,7 @@
   "liga:sonicdoradito": 897,
   "liga:sosa": 989,
   "liga:sosaatr": 970,
-  "liga:soulb": 1021,
+  "liga:soulb": 1050,
   "liga:southsideflava": 1018,
   "liga:spartan": 986,
   "liga:status": 996,
@@ -109227,7 +109179,7 @@
   "liga:tier": 999,
   "liga:tierrasinatmosfera": 984,
   "liga:tizi": 983,
-  "liga:tmaxturbopn": 887,
+  "liga:tmaxturbopn": 876,
   "liga:tommy": 994,
   "liga:tony": 999,
   "liga:tormen": 969,
@@ -109246,7 +109198,7 @@
   "liga:vandu": 1064,
   "liga:vargas": 994,
   "liga:veca": 1007,
-  "liga:velatz": 966,
+  "liga:velatz": 961,
   "liga:venus": 984,
   "liga:verc": 1044,
   "liga:vilca": 901,
@@ -109255,7 +109207,7 @@
   "liga:volk": 980,
   "liga:vr": 926,
   "liga:vzir": 1002,
-  "liga:walker": 1255,
+  "liga:walker": 1239,
   "liga:walkersanity": 1049,
   "liga:warap": 988,
   "liga:west": 986,
@@ -109285,5 +109237,5 @@
   "liga:zignos": 1058,
   "liga:zoro": 988
  },
- "t": "2026-12-23T11:30:43-05:00"
+ "t": "2026-12-23T21:29:50-05:00"
 }
