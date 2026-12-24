@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-24T02:56:21+00:00",
+ "cuando": "2026-12-24T03:11:38+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9176,6 +9176,24 @@
   {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
+   "tit": "ORDEN — PRIMERA RONDA",
+   "tx": "_🇦🇷 MCO - 🇵🇷 JERE - 🇦🇷 LOGAN - 🇵🇷 SOMBRA_",
+   "cuando": "2026-12-24T03:10:47",
+   "msg_id": "1585494926500696185",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585494926500696185"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
+   "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
+   "tx": "🇦🇷 𝐌𝐂𝐎 & 🇦🇷 𝐋𝐎𝐆𝐀𝐍 𝐯𝐬 🇵🇷 𝐉𝐄𝐑𝐄 & 🇵🇷 𝐒𝐎𝐌𝐁𝐑𝐀_",
+   "cuando": "2026-12-24T03:05:30",
+   "msg_id": "1585493596822569023",
+   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585493596822569023"
+  },
+  {
+   "servidor": "SGR",
+   "canal": "【📌】Anuncios",
    "tit": "_¡ELIOT & BAU sacaron un tema! ¡Vayan a escucharlo y a dejarles todo el apoyo! ⚡️🩵❤️_",
    "tx": "",
    "cuando": "2026-12-23T18:11:19",
@@ -9408,15 +9426,6 @@
    "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1582760219551731917"
   },
   {
-   "servidor": "SGR",
-   "canal": "【📌】Anuncios",
-   "tit": "_🔴 𝐄𝐍 𝐕𝐈𝐕𝐎",
-   "tx": "🇵🇪 𝐒𝐎𝐋 𝐯𝐬 🇵🇪 𝐌𝐀𝐘𝐍𝐔𝐍_",
-   "cuando": "2026-12-16T02:48:26",
-   "msg_id": "1582590200440168548",
-   "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1582590200440168548"
-  },
-  {
    "servidor": "DDF",
    "canal": "『📢』Anuncios",
    "tit": "COMPE EN TIK TOK POR 1000 MONEDAS INSCRIBETE",
@@ -9433,15 +9442,6 @@
    "cuando": "2026-12-15T19:32:22",
    "msg_id": "1582480459059961988",
    "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1582480459059961988"
-  },
-  {
-   "servidor": "CEU",
-   "canal": "anuncios",
-   "tit": "fms ceuta 2 abre sus puertas",
-   "tx": "Interesados al dm",
-   "cuando": "2026-12-15T13:54:55",
-   "msg_id": "1582395537708163225",
-   "link": "https://discord.com/channels/1513624656538636459/1582395446763069460/1582395537708163225"
   }
  ],
  "inscripciones": [
