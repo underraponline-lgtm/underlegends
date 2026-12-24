@@ -3,10 +3,17 @@
 #   · ver      comprueba las llaves y los archivos. No publica
 #   · ensayo   deja todo listo en las cinco redes y NO publica: prueba el camino entero
 #   · ya       espera la hora escrita en el archivo y publica. Correrlo otra vez sólo publica las que faltaron
+# Y SOLA varias veces al día (`--hoy`): mira si alguna con permiso (`"auto": true` en su archivo) sale en las próximas 5 horas; si no
+# hay, termina en un minuto. Son dos vueltas por franja porque GitHub a veces atrasa o saltea una
 # El registro dice sólo cuentas: este repo es público
 name: salida
 
 on:
+  schedule:
+    - cron: '17 13 * * *'
+    - cron: '47 15 * * *'
+    - cron: '17 21 * * *'
+    - cron: '47 23 * * *'
   workflow_dispatch:
     inputs:
       cual:
@@ -21,7 +28,7 @@ on:
 
 # las pruebas en un grupo y la de verdad en otro: un ensayo no puede frenar una salida que está esperando su hora
 concurrency:
-  group: salida-${{ inputs.que == 'ya' && 'ya' || 'prueba' }}
+  group: salida-${{ (github.event_name == 'schedule' || inputs.que == 'ya') && 'ya' || 'prueba' }}
   cancel-in-progress: false
 
 jobs:
@@ -53,4 +60,5 @@ jobs:
         run: |
           set -o pipefail
           export UL_RAIZ="$GITHUB_WORKSPACE"
-          cd m && python salida.py "$CUAL" "--$QUE" 2> "$RUNNER_TEMP/e.txt" | grep --line-buffered -E '^salida:' || { echo "salida: no terminó bien $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"; exit 1; }
+          if [ -z "$CUAL" ]; then set -- --hoy; else set -- "$CUAL" "--$QUE"; fi
+          cd m && python salida.py "$@" 2> "$RUNNER_TEMP/e.txt" | grep --line-buffered -E '^salida:' || { echo "salida: no terminó bien $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"; exit 1; }
