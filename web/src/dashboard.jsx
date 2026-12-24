@@ -4588,7 +4588,9 @@ const AM_TIPOS = [['pdt', 'Dar Puntos de Tienda', 'Se suman al toque y le llega 
   ['mes', 'Sumar un ganador a los MES AWARDS', 'A un premio de servidor ya cerrado. El que ganó lo conserva; el nuevo cobra su premio.'],
   // ✋ Dlx, 01/12/2026 («haz todos»): lo que una relectura no arregla (una llave vieja sin la final). Una fila «Ajuste» de ese
   // evento (`sheet/ajustes_mano.py`): suma puntos y no cuenta como evento jugado, ni podio, ni duelo, ni Competitivo
-  ['puntos', 'Sumar o restar Puntos de Temporada', 'En un evento que ya está en la temporada. Suma puntos y no cuenta como un evento jugado (ni podio, ni duelos, ni Competitivo). Lo aplica el ciclo en su próxima vuelta y se ve en el ranking una vuelta después.']];
+  ['puntos', 'Sumar o restar Puntos de Temporada', 'En un evento que ya está en la temporada. Suma puntos y no cuenta como un evento jugado (ni podio, ni duelos, ni Competitivo). Lo aplica el ciclo en su próxima vuelta y se ve en el ranking una vuelta después.'],
+  // 📸 Dlx, 23/12/2026: «yo te lo puedo agregar si me das la opción en mi dashboard personal». Va aparte de la cola: ver `IgAMano`
+  ['instagram', 'Poner su Instagram', 'Cuando sale en un reel nuestro, Instagram le manda la invitación para colaborar y decide si la acepta. Sólo lo ves tú: no sale en su perfil ni en el texto del reel. Si conecta el suyo en «Mis redes», vale ése.']];
 const AM_CAT = { rapero: 'Rapero del mes', revelacion: 'Revelación del mes', staff: 'Staff del mes' };
 const AM_EST = { pendiente: ['ESPERA AL CICLO', 'ojo'], aplicado: ['APLICADO', 'ok'], error: ['NO SE PUDO', 'mal'], cancelado: ['CANCELADO', ''] };
 const AM_MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -4683,6 +4685,89 @@ function DirectoExtra() {
     </div>
   );
 }
+// 📸 EL INSTAGRAM DE ALGUIEN, PUESTO A MANO (23/12/2026): se guarda al momento, sin motivo ni dos toques, porque Dlx va
+// llenando de a muchos. Abajo, los que más compiten y todavía no tienen (ni en «Mis redes» ni acá): un toque los elige.
+// 🔒 Es privado: el objeto lo manda sólo al owner (`ig` de `aManoDueno()`), y acá no se guarda en ningún lado
+const IG_FALTAN = 12;
+const igDeRedes = (rr) => {
+  for (const r of rr || []) {
+    const m = r && r[0] === 'instagram' ? /instagram\.com\/([A-Za-z0-9._]{1,30})/i.exec(String(r[1] || '')) : null;
+    if (m) return m[1];
+  }
+  return '';
+};
+function IgAMano({ x, p, dir, liga, elegir, alCambiar }) {
+  const P = usePerfiles();
+  const [ig, setIg] = useState('');
+  const [ocup, setOcup] = useState(false);
+  const [msg, setMsg] = useState('');
+  const [mas, setMas] = useState(false);
+  const caja = useRef(null);
+  const id = p ? p[2] : '';
+  const puestos = x.ig || [];
+  const mano = new Map(puestos.map((y) => [y[0], y[1]]));
+  const suyo = (k) => igDeRedes(((P && P.p && P.p[k]) || {}).redes);
+  const nombre = (q) => { const y = dir.find((z) => z[2] === q); return y ? y[1] : 'alguien que ya no está en la Lista'; };
+  // al elegir a alguien, la caja trae lo que ya tenía puesto y queda lista para escribir
+  useEffect(() => {
+    setIg(mano.get(id) || '');
+    if (id && caja.current) caja.current.focus();
+  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const faltan = P && P.p ? dir.filter((y) => y[0] && !mano.has(y[2]) && !suyo(y[0]))
+    .map((y) => [y, Number(((liga && liga.persona(y[0])) || {}).ev) || 0]).filter((y) => y[1] > 0).sort((a, b) => b[1] - a[1]) : null;
+  const hacer = async (cuerpo, listo) => {
+    setOcup(true); setMsg('');
+    try {
+      const j = await pedirAMano(cuerpo);
+      if (j.a_mano && alCambiar) alCambiar(j.a_mano);
+      setMsg(listo);
+      return true;
+    } catch (e) { setMsg('No se pudo: ' + e.message); return false; } finally { setOcup(false); }
+  };
+  const guardar = async (e) => {
+    e.preventDefault();
+    if (!p || !ig.trim() || ocup) return;
+    if (await hacer({ op: 'ig', id, ig: ig.trim() }, '✅ Listo: ' + p[1] + ' ya tiene su Instagram.')) { setIg(''); elegir(null); }
+  };
+  const propio = p ? suyo(p[0]) : '';
+  return (
+    <>
+      <form className="db-am-ig" onSubmit={guardar}>
+        <label className="db-campo"><span>Su Instagram<small>el usuario o el link de su perfil</small></span>
+          <input ref={caja} type="text" className="db-sel" value={ig} maxLength={200} placeholder="@cuenta" autoComplete="off" autoCapitalize="none"
+            spellCheck={false} onChange={(e) => setIg(e.target.value)} /></label>
+        {propio ? <small>Ya conectó el suyo en «Mis redes» (@{propio}): vale ése.</small> : null}
+        <div className="db-am-btns">
+          <button type="submit" className="btn verde chico" disabled={ocup || !p || !ig.trim()}>Guardar</button>
+        </div>
+        {!p && !msg ? <small>Elige a alguien de la Lista, o tócalo abajo.</small> : null}
+        {msg ? <small role="status">{msg}</small> : null}
+      </form>
+      <div className="db-am-ig">
+        <b>Compiten mucho y no tienen Instagram{faltan ? ' (' + num(faltan.length) + ')' : ''}</b>
+        {!faltan ? <small>Cargando…</small> : faltan.length ? (
+          <>
+            <div className="db-opc">{faltan.slice(0, mas ? IG_FALTAN * 4 : IG_FALTAN).map(([y, n]) => (
+              <button key={y[2]} type="button" className={id === y[2] ? 'on' : ''} aria-pressed={id === y[2]} onClick={() => { setMsg(''); elegir(y[2]); }}>
+                {y[1]} · {num(n)} {n === 1 ? 'evento' : 'eventos'}</button>))}</div>
+            {!mas && faltan.length > IG_FALTAN ? <button type="button" className="dz-lnk" onClick={() => setMas(true)}>Ver más</button> : null}
+          </>
+        ) : <small>Todos los que compitieron ya tienen el suyo.</small>}
+      </div>
+      <div className="db-am-ig">
+        <b>Ya puestos{puestos.length ? ' (' + num(puestos.length) + ')' : ''}</b>
+        {puestos.length ? (
+          <ul className="db-am-l" aria-label="Los Instagram que pusiste">{puestos.map(([q, u, t]) => (
+            <li key={q}>
+              <div className="db-am-q"><b>{nombre(q)}</b><small><a href={'https://www.instagram.com/' + encodeURIComponent(u) + '/'} target="_blank" rel="noopener noreferrer">@{u}</a> · {horaAM(t)}</small></div>
+              <span className="db-am-e"><DosToques className="dz-lnk" disabled={ocup} confirmar="Toca de nuevo para quitarlo"
+                onClick={() => hacer({ op: 'ig_quitar', id: q }, 'Quitado.')}>Quitar</DosToques></span>
+            </li>))}</ul>
+        ) : <small>Todavía no pusiste ninguno.</small>}
+      </div>
+    </>
+  );
+}
 function AMano({ A, dir, liga, alCambiar }) {
   const x = A || {};
   const [tipo, setTipo] = useState('pdt');
@@ -4751,7 +4836,9 @@ function AMano({ A, dir, liga, alCambiar }) {
           : q.length >= 2 ? <small>No hay nadie así en la Lista con Discord.</small> : null}
         {!dir.length ? <small>El ciclo todavía no mandó la lista de la gente: aparece en su próxima vuelta.</small> : null}
         {p ? <span className="db-rep-p">{p[1]}{p[0] ? <> · <a href={'#/r/' + p[0]}>su perfil</a></> : null}</span> : null}
-        {tipo === 'pdt' ? (
+        {tipo === 'instagram' ? (
+          <IgAMano x={x} p={p} dir={dir} liga={liga} alCambiar={alCambiar} elegir={(q) => { setSel(q); setBusca(''); }} />
+        ) : tipo === 'pdt' ? (
           <label className="db-campo"><span>Cuántos<small>de 1 a {num((x.topes || {}).pdt || 100000)}</small></span>
             <input type="number" inputMode="numeric" min="1" max={(x.topes || {}).pdt || 100000} step="1" className="db-sel" value={f.cantidad}
               onChange={(e) => setF('cantidad', e.target.value)} /></label>
@@ -4797,13 +4884,13 @@ function AMano({ A, dir, liga, alCambiar }) {
               </select></label>
           ) : <small>Los premios cerrados llegan con la próxima vuelta del ciclo.</small>
         )}
-        <label className="db-campo"><span>Motivo<small>queda anotado{tipo === 'pdt' ? ' y le llega con el aviso' : ''}</small></span>
+        {tipo === 'instagram' ? null : <><label className="db-campo"><span>Motivo<small>queda anotado{tipo === 'pdt' ? ' y le llega con el aviso' : ''}</small></span>
           <input type="text" className="db-sel" maxLength={200} value={f.motivo} placeholder="por qué" onChange={(e) => setF('motivo', e.target.value)} /></label>
         <p className="db-am-previa" aria-live="polite">{previa ? previa + '.' : falta}</p>
         <div className="db-am-btns">
           <DosToques className="btn verde chico" disabled={ocup || !!falta} confirmar="Toca de nuevo para guardarlo" onClick={guardar}>Guardar</DosToques>
         </div>
-        {msg ? <small role="status">{msg}</small> : null}
+        {msg ? <small role="status">{msg}</small> : null}</>}
       </div>
       <p className="db-tx">{x.ciclo ? 'El ciclo pasó por acá ' + hace(x.ciclo) + ' (' + horaAM(x.ciclo) + ').' : 'El ciclo todavía no pasó por acá.'}</p>
       {(x.pedidos || []).length ? (
@@ -4902,6 +4989,7 @@ const msDe = (t) => (typeof t === 'number' ? t : Date.parse(t || '') || 0);
 // 🔎 LO QUE ENCUENTRA «BUSCAR» (Ctrl+K): cada ajuste y cada lugar, con el área donde vive y el ancla a la que baja
 const BUSCABLES = [
   ['A mano: dar Puntos, una insignia, cambiar país o nombre, Puntos de Temporada', 'amano', 'am-nuevo'],
+  ['Poner el Instagram de alguien (para invitarlo a colaborar en los reels)', 'amano', 'am-nuevo'],
   ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
@@ -7163,7 +7251,7 @@ export function Dashboard({ dc, liga }) {
   } else if (areaV === 'amano') {
     vista = (
       <>
-        {sec('am-nuevo', 'HACER ALGO A MANO', 'sin commitear: los Puntos al toque, lo demás en la próxima vuelta del ciclo',
+        {sec('am-nuevo', 'HACER ALGO A MANO', 'sin commitear: los Puntos y el Instagram al momento, lo demás en la próxima vuelta del ciclo',
           <AMano A={d.a_mano} dir={(d.roles || {}).dir || []} liga={liga} alCambiar={(y) => cambiarD({ a_mano: y })} />)}
         {sec('am-directo', 'TRANSMITIR TAMBIÉN EN INSTAGRAM/TIKTOK', 'la clave de hoy: el grabador la suma al directo y vence a la medianoche ET',
           <DirectoExtra />)}

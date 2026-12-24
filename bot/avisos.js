@@ -4634,6 +4634,8 @@ const RUTAS = {
   // sistema»): sólo el owner pide; lo del objeto se aplica al toque y lo de datos/ lo toma el ciclo, con su clave, y
   // avisa cómo le fue. El mismo camino que ✅ Decidir. Ver `validarAMano()`, `duenoAMano()` y bot/a_mano.py
   '/avisos/dueno/a-mano': 'POST', '/avisos/a-mano-ciclo': 'GET', '/avisos/a-mano-estados': 'POST',
+  // 📸 el Instagram que Dlx puso a mano (23/12/2026): lo lee sólo el motor de los videos, con la clave del ciclo. Ver `igMano()`
+  '/avisos/ig-mano-ciclo': 'GET',
   // 📺 EL DIRECTO (01/12/2026): la clave de Instagram/TikTok del día la pega sólo el owner; el grabador lee la imagen del VS
   // en juego y esa clave con la del ciclo. Ver `validarDirectoExtra()`, `duenoDirectoExtra()` y `directoCiclo()`
   '/avisos/dueno/directo': 'POST', '/avisos/directo-ciclo': 'GET',
@@ -6026,6 +6028,14 @@ export const A_MANO_DIA = 60;
 export const A_MANO_DIAS = 90;
 //: las categorías de servidor a las que se les puede sumar un ganador (la batalla es de dos y lleva su video: no)
 export const A_MANO_CATS_MES = ['rapero', 'revelacion', 'staff'];
+// 📸 EL INSTAGRAM DE ALGUIEN, PUESTO A MANO (23/12/2026). Dlx: «hay algunas personas de la liga que no han puesto su red
+// social… yo te lo puedo agregar si me das la opción en mi dashboard personal». Sirve para UNA cosa: que nuestros reels
+// inviten a esa persona como colaboradora, y ella acepta o no en Instagram.
+// 🔒 NO ES «MIS REDES»: la persona no eligió mostrarlo. Por eso vive en su propia tabla (`ig_mano`, por cuenta de Discord:
+// así la sigue si le cambian el nombre) y sale por dos puertas nada más, el Dashboard del owner y `/avisos/ig-mano-ciclo`
+// con la clave del ciclo. Ni KV, ni `web:perfiles`, ni datos/, ni la cola `a_mano` (su historial guardaría el usuario 90
+// días aunque se quite). Si la persona conecta el suyo en «Mis redes», gana ése: lo decide `coautores_instagram()` del motor
+export const IG_MANO_MAX = 3000;
 /** Un texto que escribió Dlx, sin caracteres de control ni espacios de más, hasta `max`. */
 const textoAMano = (x, max) => String(x == null ? '' : x).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 /**
@@ -9670,7 +9680,7 @@ export async function rutaAvisos(req, env, ruta) {
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
     const op = d && typeof d === 'object' ? String(d.op || 'lista') : '';
-    if (!d || typeof d !== 'object' || !['lista', 'crear', 'cancelar'].includes(op)
+    if (!d || typeof d !== 'object' || !['lista', 'crear', 'cancelar', 'ig', 'ig_quitar'].includes(op)
         || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
@@ -9679,7 +9689,7 @@ export async function rutaAvisos(req, env, ruta) {
       return json({ error: 'no' }, 403);
     }
     const c = { op, por: q.id };
-    for (const k of ['tipo', 'id', 'motivo', 'cantidad', 'insignia', 'cc', 'nuevo', 'mes', 'sv', 'cat', 'ev', 'puntos', 'clave', 'cual']) {
+    for (const k of ['tipo', 'id', 'motivo', 'cantidad', 'insignia', 'cc', 'nuevo', 'mes', 'sv', 'cat', 'ev', 'puntos', 'clave', 'cual', 'ig']) {
       if (d[k] !== undefined && d[k] !== null && (typeof d[k] === 'string' || typeof d[k] === 'number')) c[k] = d[k];
     }
     return elObjeto(env).fetch('https://avisos/dueno-a-mano', { method: 'POST', body: JSON.stringify(c),
@@ -9713,6 +9723,12 @@ export async function rutaAvisos(req, env, ruta) {
     const sv = String(new URL(req.url).searchParams.get('sv') || '').toUpperCase();
     if (sv && !/^[A-Z0-9]{2,6}$/.test(sv)) return json({ error: 'sv' }, 400);
     return elObjeto(env).fetch('https://avisos/directo-ciclo' + (sv ? '?sv=' + sv : ''));
+  }
+  // 📸 los Instagram puestos a mano, para el motor de los videos: con la clave del ciclo (sin ella, «no existe»)
+  if (ruta === '/avisos/ig-mano-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    return elObjeto(env).fetch('https://avisos/ig-mano-ciclo');
   }
   // ✋ y lo que espera al ciclo, y cómo le fue: con su clave
   if (ruta === '/avisos/a-mano-ciclo' || ruta === '/avisos/a-mano-estados') {
@@ -10775,6 +10791,8 @@ export class Avisos {
       this.sql.exec("CREATE TABLE IF NOT EXISTS a_mano (id TEXT PRIMARY KEY, tipo TEXT NOT NULL, datos TEXT NOT NULL DEFAULT '{}', " +
         "estado TEXT NOT NULL DEFAULT 'pendiente', creado INTEGER NOT NULL, aplicado INTEGER NOT NULL DEFAULT 0, " +
         "error TEXT NOT NULL DEFAULT '', quien TEXT NOT NULL DEFAULT '')");
+      // 📸 el Instagram que Dlx le puso a alguien (23/12/2026), por su cuenta de Discord. 🔒 No se publica: ver `igMano()`
+      this.sql.exec('CREATE TABLE IF NOT EXISTS ig_mano (quien TEXT PRIMARY KEY, ig TEXT NOT NULL, t INTEGER NOT NULL)');
       // 🔎 por qué se cerró cada reporte (25/10/2026): aparte de `reportes`, que se borra a los días, para que el conteo de
       // «qué falla más» dure 120. Ver `causasDueno()`
       this.sql.exec('CREATE TABLE IF NOT EXISTS reportes_causas (id INTEGER PRIMARY KEY, causa TEXT NOT NULL, t INTEGER NOT NULL)');
@@ -12570,6 +12588,7 @@ export class Avisos {
       if (ruta === '/decidir-ciclo') return json(this.decidirCiclo(), 200, 0);
       // ✋ lo de «A mano» que espera al ciclo (`bot/a_mano.py`), con su clave
       if (ruta === '/a-mano-ciclo') return json(this.aManoCiclo(), 200, 0);
+      if (ruta === '/ig-mano-ciclo') return json(this.igManoCiclo(), 200, 0);
       // 📺 lo que lee el grabador para el directo (`grabador/directo.js`), con su clave
       if (ruta === '/directo-ciclo') return json(this.directoCiclo(new URL(req.url).searchParams.get('sv') || ''), 200, 0);
       // 📅 lo agendado con /agendar, para el ciclo (`bot/agenda.py`), con su clave
@@ -17635,7 +17654,8 @@ export class Avisos {
     try { this.sql.exec('DELETE FROM crew_ped WHERE quien = ?', q); } catch (e) { /* sin crews */ }
     // 👤 y lo de su cuenta que se había quedado afuera de acá: su frase y sus emblemas, su carta principal, sus looks, los
     // votos de «¿quién gana?», las notas que puso a los eventos, las misiones de nuevo y las marcas de «ya se le avisó»
-    for (const t of ['perfil_mio', 'carta_principal', 'looks', 'qg_voto', 'ev_nota', 'nuevo', 'nuevo_hecho', 'nuevo_titulo', 'drops_aviso', 'buzon_lejos', 'pings_uso']) {
+    // 📸 y el Instagram que se le hubiera puesto a mano (23/12/2026)
+    for (const t of ['perfil_mio', 'carta_principal', 'looks', 'qg_voto', 'ev_nota', 'nuevo', 'nuevo_hecho', 'nuevo_titulo', 'drops_aviso', 'buzon_lejos', 'pings_uso', 'ig_mano']) {
       try { this.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, q); } catch (e) { /* sin la tabla */ }
     }
     // 🧠 y sus datos de /card (`persona`), que viven acá desde el 06/10/2026: los busca por su clave, que manda el
@@ -18910,6 +18930,7 @@ export class Avisos {
     const op = String((d && d.op) || 'lista');
     const ahora = Date.now();
     if (op === 'lista') return { ok: true, a_mano: this.aManoDueno() };
+    if (op === 'ig' || op === 'ig_quitar') return this.igMano(d, ahora);
     if (op === 'cancelar') {
       // sólo lo que todavía espera al ciclo: los Puntos ya se dieron, y lo aplicado no se deshace desde acá
       const n = this.sql.exec("UPDATE a_mano SET estado = 'cancelado', aplicado = ? WHERE id = ? AND estado = 'pendiente'",
@@ -18945,6 +18966,39 @@ export class Avisos {
       this.sql.exec("UPDATE a_mano SET estado = 'aplicado', aplicado = ? WHERE id = ?", ahora, id);
     }
     return { ok: true, id, a_mano: this.aManoDueno() };
+  }
+
+  /**
+   * 📸 Poner (`ig`), cambiar o quitar (`ig_quitar`) el Instagram de alguien de la Lista. Al momento, sin motivo y sin la cola:
+   * no le da nada a nadie, y Dlx va llenando de a muchos. La cuenta se lee como en las plazas (`igDe()`: «@cuenta», «cuenta»
+   * o el link). ⚠️ Una cuenta es de una sola persona: puesta en dos, una de las dos recibe invitaciones a batallas ajenas.
+   */
+  igMano(d, ahora = Date.now()) {
+    const quien = String((d && d.id) || '');
+    if (!/^\d{5,25}$/.test(quien)) return { error: 'elige a alguien de la Lista' };
+    if (d.op === 'ig_quitar') {
+      this.sql.exec('DELETE FROM ig_mano WHERE quien = ?', quien);
+      return { ok: true, a_mano: this.aManoDueno() };
+    }
+    const dir = (this.leer('roles_dir') || {}).dir || [];
+    if (!dir.length) return { error: 'el ciclo todavía no mandó la lista de la gente' };
+    // quien pidió salir no vuelve a tener un dato acá, aunque la Lista del ciclo todavía lo traiga
+    if (!dir.some((x) => x && String(x.id) === quien) || this.esBaja(quien)) return { error: 'esa persona no está en la Lista (o no tiene Discord)' };
+    const ig = PZ.igDe(d.ig);
+    if (!ig) return { error: 'esa cuenta de Instagram no parece válida: escribe el usuario o pega el link de su perfil' };
+    const otro = this.sql.exec('SELECT quien FROM ig_mano WHERE ig = ? AND quien != ?', ig, quien).toArray()[0];
+    if (otro) {
+      const p = dir.find((x) => x && String(x.id) === otro.quien);
+      return { error: 'esa cuenta ya se la pusiste a ' + ((p && p.n) || 'otra persona') };
+    }
+    if (this.sql.exec('SELECT COUNT(*) AS n FROM ig_mano').toArray()[0].n >= IG_MANO_MAX) return { error: 'ya hay ' + IG_MANO_MAX + ' puestos: es el tope' };
+    this.sql.exec('INSERT OR REPLACE INTO ig_mano (quien, ig, t) VALUES (?, ?, ?)', quien, ig, ahora);
+    return { ok: true, a_mano: this.aManoDueno() };
+  }
+
+  /** 📸 `{cuenta de Discord: usuario de Instagram}` para el motor de los videos (`menciones.ig_a_mano()`). */
+  igManoCiclo() {
+    return { ok: true, ig: Object.fromEntries(this.sql.exec('SELECT quien, ig FROM ig_mano').toArray().map((r) => [r.quien, r.ig])) };
   }
 
   /** Lo que espera al ciclo, lo más viejo primero. Los Puntos no: ya se aplicaron acá. */
@@ -19069,6 +19123,7 @@ export class Avisos {
       });
     const o = this.leer('a_mano_opc') || {};
     return { pedidos: xs, ciclo: o.t || null, paises: o.paises || [], mes: o.mes || [], insignias: o.insignias || [],
+      ig: this.sql.exec('SELECT quien, ig, t FROM ig_mano ORDER BY t DESC, rowid DESC').toArray().map((r) => [r.quien, r.ig, r.t]),
       eventos: o.eventos || [], topes: { pdt: A_MANO_PDT_MAX, puntos: A_MANO_PUNTOS_MAX, cola: A_MANO_EN_COLA, dia: A_MANO_DIA } };
   }
 

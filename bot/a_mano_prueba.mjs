@@ -143,6 +143,30 @@ if (!DatabaseSync) {
     && pedir({ tipo: 'puntos', id: ANA, ev: 594, puntos: 312, clave: 'puntos002' }).error === 'ese evento no está en la temporada',
   'los Puntos de Temporada esperan al ciclo (no se aplican en el objeto), con el evento y los puntos', JSON.stringify([rp.error, cp]));
 
+  // 📸 el Instagram a mano (23/12/2026): al momento, por cuenta de Discord, y sin salir de la tabla `ig_mano`
+  const ig = (x) => o.duenoAMano(Object.assign({ op: 'ig', por: A.DUENO, id: ANA }, x));
+  const igs = () => o.igManoCiclo().ig;
+  const antesIg = sql.exec('SELECT COUNT(*) AS n FROM a_mano').toArray()[0].n;
+  r = ig({ ig: '@Ana.Rapea' });
+  ok(r.ok && igs()[ANA] === 'ana.rapea' && r.a_mano.ig[0][0] === ANA && r.a_mano.ig[0][1] === 'ana.rapea' && r.a_mano.ig[0][2] > 0,
+    'se pone al momento: el motor ya lo lee y el Dashboard lo muestra', JSON.stringify(r.a_mano && r.a_mano.ig));
+  ok(ig({ ig: 'https://www.instagram.com/ana_mc/?igsh=abc' }).ok && igs()[ANA] === 'ana_mc' && Object.keys(igs()).length === 1
+    && ig({ ig: 'ana_mc' }).ok, 'vale el link o el usuario solo, y volver a ponerlo lo cambia', JSON.stringify(igs()));
+  ok(['', '@', 'ana mc', 'https://www.instagram.com/p/ABC123/', 'https://www.instagram.com/reel/ABC/', 'https://tiktok.com/@ana', 'x'.repeat(31), '<b>']
+    .every((x) => /no parece válida/.test(ig({ ig: x }).error || '')) && igs()[ANA] === 'ana_mc',
+  'un post, otra red o algo que no es un usuario no vale, y no pisa lo que había');
+  ok(ig({ id: BEA, ig: 'ANA_MC' }).error === 'esa cuenta ya se la pusiste a Ana 🇦🇷' && !igs()[BEA], 'una cuenta es de una sola persona');
+  ok(ig({ id: OTRO, ig: 'otro' }).error && ig({ id: 'abc', ig: 'otro' }).error && Object.keys(igs()).length === 1, 'sólo alguien de la Lista con Discord');
+  ok(sql.exec('SELECT COUNT(*) AS n FROM a_mano').toArray()[0].n === antesIg && !JSON.stringify(o.aManoCiclo()).includes('ana_mc'),
+    'no pasa por la cola ni queda en el historial de «A mano»');
+  // 🔒 lo público del objeto no lo nombra
+  ok(!JSON.stringify([o.roles(), o.leer('roles_dir'), o.leer('a_mano_opc')]).includes('ana_mc'), 'no se cuela en los roles ni en lo que se guarda para la página');
+  ig({ id: BEA, ig: 'bea.rap' });
+  ok(o.duenoAMano({ op: 'ig_quitar', id: BEA }).ok && !igs()[BEA] && igs()[ANA] === 'ana_mc', 'quitarlo lo borra, y sólo ése');
+  ig({ id: BEA, ig: 'bea.rap' });
+  await o.olvidar({ quien: BEA, clave: 'bea' });
+  ok(!igs()[BEA] && ig({ id: BEA, ig: 'bea.rap' }).error, 'quien pide salir de la Liga se va también de acá, y no se le vuelve a poner', JSON.stringify(igs()));
+
   // 🧱 los topes
   for (let i = 0; i < 40; i++) pedir({ tipo: 'insignia', id: BEA, insignia: 'debut', clave: 'cola' + String(i).padStart(5, '0') });
   const enCola = sql.exec("SELECT COUNT(*) AS n FROM a_mano WHERE estado = 'pendiente'").toArray()[0].n;
@@ -199,6 +223,19 @@ if (!DatabaseSync) {
   ok(c1.status === 404 && c2.status === 404 && c3.status === 200 && c4.status === 200 && llego.length === 2
     && llego[0][0] === 'https://avisos/a-mano-ciclo' && llego[1][0] === 'https://avisos/a-mano-estados',
   'lo del ciclo sólo con su clave: sin ella, «no existe»', JSON.stringify(llego));
+  // 📸 el Instagram a mano: lo pone sólo el owner, y lo lee sólo quien tiene la clave del ciclo
+  llego.length = 0;
+  const i1 = await puerta('/avisos/ig-mano-ciclo', 'GET');
+  const i2 = await puerta('/avisos/ig-mano-ciclo', 'GET', undefined, Object.assign({ 'x-lg-ciclo': 'mal' }, ses));
+  quien = BEA;
+  const i3 = await puerta(R, 'POST', JSON.stringify({ op: 'ig', id: ANA, ig: 'ana' }), ses);
+  quien = A.DUENO;
+  ok(i1.status === 404 && i2.status === 404 && i3.status === 403 && llego.length === 0,
+    'el Instagram a mano: sin la clave «no existe» (ni con la sesión del owner), y otra cuenta no lo pone', [i1.status, i2.status, i3.status].join());
+  const i4 = await puerta('/avisos/ig-mano-ciclo', 'GET', undefined, { 'x-lg-ciclo': k });
+  const i5 = await puerta(R, 'POST', JSON.stringify({ op: 'ig', id: ANA, ig: 'ana' }), ses);
+  ok(i4.status === 200 && i5.status === 200 && llego[0][0] === 'https://avisos/ig-mano-ciclo' && JSON.parse(llego[1][1]).ig === 'ana',
+    'con la clave se lee, y el owner lo pone', JSON.stringify(llego));
 
   // 🌐 y el proxy de Pages deja pasar la del Dashboard, y no las del ciclo
   const { default: proxy } = await import('./paginas/_worker.js');
@@ -210,7 +247,9 @@ if (!DatabaseSync) {
   const pasa = fue && fue.startsWith('https://liga-global-bot');
   fue = null;
   await proxy.fetch(new Request('https://underlegends.pages.dev/api/avisos/a-mano-ciclo', { method: 'GET' }), envP);
-  const ciclo = fue && fue.startsWith('https://liga-global-bot');
+  let ciclo = fue && fue.startsWith('https://liga-global-bot');
+  await proxy.fetch(new Request('https://underlegends.pages.dev/api/avisos/ig-mano-ciclo', { method: 'GET' }), envP);
+  ciclo = ciclo || (fue && fue.startsWith('https://liga-global-bot'));
   globalThis.fetch = antes;
   ok(pasa && !ciclo, 'el proxy de Pages deja pasar «A mano» del Dashboard y no lo del ciclo');
 }
