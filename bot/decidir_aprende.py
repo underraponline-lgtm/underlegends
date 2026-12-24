@@ -49,6 +49,7 @@ except AttributeError:
     pass
 import decidir as D                                      # noqa: E402
 import decidir_rasgos as R                               # noqa: E402
+import modelos_permiso as PM                             # noqa: E402
 
 EXAMEN = os.path.join(BASE, 'datos', 'decidir_examen.json')
 MODELO = os.path.join(BASE, 'datos', 'decidir_modelo.json')
@@ -427,7 +428,11 @@ def corrida(ps, frenado, aplicar=False, log=print):
     examen lo que contestó una persona y, cada `CADA` respuestas, vuelve a estudiar.
 
     `frenado(p, persona)`: por qué `decidir.quien_seguro()` no lo deja, o `''`."""
-    ex, mod = _json(EXAMEN, {}) or {}, _json(MODELO, {}) or {}
+    # ⏸️ en pausa: ni se lee lo aprendido, ni se suman respuestas, ni se estudia, ni se guarda. R37 (se anotó solo 3 veces) es una
+    # cuenta y sigue
+    if not PM.PERMISO:
+        log('   ' + PM.AVISO)
+    ex, mod = (_json(EXAMEN, {}) or {}, _json(MODELO, {}) or {}) if PM.PERMISO else ({}, {})
     if mod.get('rasgos') and mod['rasgos'] != R.NOMBRES:
         log('   🧠 el modelo guardado es de otros rasgos: hoy no contesta')
         mod = {}
@@ -455,7 +460,7 @@ def corrida(ps, frenado, aplicar=False, log=print):
         log('   🧠 %d respuesta(s) nueva(s) de una persona al examen; de %d que el modelo se animaba a decir, acertó %d'
             % (len(nuevas), len(con), sum(1 for c in con if c['v'] and n_(c['v']) == n_(c['dijo']))))
     # 2 · ¿toca estudiar?
-    if len(ex.get('casos') or []) - int((mod.get('examen') or {}).get('casos') or 0) >= CADA:
+    if PM.PERMISO and len(ex.get('casos') or []) - int((mod.get('examen') or {}).get('casos') or 0) >= CADA:
         try:
             nuevo, entra, por, e = estudiar(casos_de(ex), mod, alias_final(), D._ahora_et())
             log('   🧠 estudió con %d respuestas: %s — %s' % (len(ex['casos']), 'entra' if entra else 'sigue el de antes', por))
@@ -536,7 +541,7 @@ def corrida(ps, frenado, aplicar=False, log=print):
         sombra.pop(i)
     log('   🧠 ¿quién es?: %d mirada(s) · %d contestada(s) sola(s) · %d sugerida(s) · umbral %s'
         % (len(vivas), len(listas), len(sugiere), mod.get('umbral') or 'ninguno: sólo sugiere'))
-    if aplicar:
+    if aplicar and PM.PERMISO:
         ex['_leeme'] = ('Con qué aprende bot/decidir_aprende.py. «casos»: los nombres que contestó o aprobó una persona (`v`, vacío = alguien '
                         'nuevo), con las pruebas como estaban ANTES de contestar; `f`, quién. «sombra»: lo mismo de las preguntas abiertas, '
                         'con lo que diría el modelo; cuando una persona contesta, pasa a «casos». Nunca lo que contestó una regla. 19/12/2026.')
@@ -620,6 +625,14 @@ def _self_check():
     e_, m_ = _json(EXAMEN, {}), _json(MODELO, {})
     ok(all(c.get('f') != 'regla' for c in e_.get('casos') or []) and (not m_ or len(m_['w']) == len(m_['rasgos']) + 1),
        'el examen guardado no tiene ninguna respuesta de una regla (%d casos)' % len(e_.get('casos') or []))
+    # ⏸️ en pausa no se toca lo guardado, y nada de lo que sale lo dijo el modelo
+    if not PM.PERMISO:
+        leer = lambda q: io.open(q, 'rb').read()                                       # noqa: E731
+        antes, dicho = (leer(EXAMEN), leer(MODELO)), []
+        la, su = corrida([{'id': 'z1', 'tipo': 'Nombre desconocido', 'detalle': 'Zzprueba', 'evento': '', 'llave': ''}], lambda p, r: '',
+                         aplicar=False, log=dicho.append)
+        ok(any('en pausa' in x for x in dicho) and not la and not su and (leer(EXAMEN), leer(MODELO)) == antes,
+           'en pausa: lo dice, el modelo no contesta y lo aprendido queda intacto')
     print('\n   %s\n' % ('todo bien' if not mal else '%d mal' % mal))
     return 1 if mal else 0
 
@@ -627,6 +640,9 @@ def _self_check():
 def main():
     if '--auto' in sys.argv:
         return _self_check()
+    if not PM.PERMISO:
+        print(PM.AVISO)
+        return 0
     ex, mod = _json(EXAMEN, {}) or {}, _json(MODELO, {}) or {}
     cs = casos_de(ex)
     if '--entrenar' in sys.argv:

@@ -479,6 +479,10 @@ def main():
         r = subir_red({'formula': True})
         print('✅ ULAYA vuelve a la fórmula' if r else '🔴 no pude volver a la fórmula')
         return 0 if r else 1
+    import modelos_permiso as PM
+    if not PM.PERMISO:                                   # ⏸️ antes de bajar una sola batalla
+        print(PM.AVISO)
+        return 0
     filas, vig = bajar()
     seco = '--seco' in sys.argv
     sube = (lambda c: (print('   (seco: no subo nada)'), None)[1]) if seco else subir_red
