@@ -2076,7 +2076,12 @@
 "rg": ""
 },
 "1560477107598008355": {
-"cs": [],
+"cs": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+],
 "pos": 119,
 "rg": "E"
 },

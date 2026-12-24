@@ -1192,7 +1192,12 @@
 },
 "sultan": {
 "rg": "E",
-"c": []
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "erik": {
 "rg": "",
@@ -3045,39 +3050,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-03T05:34:06Z",
-"quien": [
-"Tam"
-],
-"rg": "A",
-"primero": false
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-03T06:42:16Z",
-"quien": [
-"Andres"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-03T06:42:16Z",
-"quien": [
-"Andres"
-],
-"carta": "pais"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-03T06:42:16Z",
-"quien": [
-"Andres"
-],
-"carta": "servidor"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-03T06:54:01Z",
@@ -6670,6 +6642,38 @@
 23,
 18
 ]
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-24T20:48:56Z",
+"quien": [
+"SULTAN"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-24T20:48:56Z",
+"quien": [
+"SULTAN"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-24T20:48:56Z",
+"quien": [
+"SULTAN"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-24T20:48:56Z",
+"quien": [
+"SULTAN"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
