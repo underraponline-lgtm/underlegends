@@ -1931,14 +1931,15 @@
   "831": "b4a53eeaeb3550cc",
   "832": "172aed5478053423",
   "833": "74ab78c948af7db5",
-  "834": "d7985054da6abf54"
+  "834": "d7985054da6abf54",
+  "835": "fe964bae1d03619f"
  },
  "pag": {
   "cambios": "67d07d94c5172ca1",
   "competencias": "dec3cc390dc25a39",
   "crews": "766d14de3d70ebd7",
   "cuenta": "1891feb30c93ebb5",
-  "eventos": "13c21a548863683e",
+  "eventos": "ae5fea90ea97231c",
   "guia": "b6d98b7c91aa1622",
   "inicio": "652db5cabc54a0bb",
   "inventario": "8c764a950ae1f8ad",
@@ -1946,17 +1947,17 @@
   "ligas": "5edde1cb7c7ece93",
   "pase": "ef0f89f8e517280b",
   "publicaciones": "b9dfd95d345f24ce",
-  "ranking": "c0939dbcc3a4dc11",
+  "ranking": "a2ce9e43d0d40916",
   "salon": "009b41a9c2d05a10",
   "socio": "505882504df70b87",
-  "socios": "eec1ddef79808684",
+  "socios": "f417963450e0a8fa",
   "tarjetas": "59223357e2d16c4c",
   "tienda": "69ab0ce9f504f61d"
  },
  "pais": {
-  "ar": "b7b8c24775843894",
-  "bo": "bf2c4d18e622db5b",
-  "cl": "876ada16ac618b88",
+  "ar": "991f1d1965e12896",
+  "bo": "c7bd06dcf0e1e255",
+  "cl": "0baff6dfb65a7a35",
   "co": "cb338328729cf418",
   "cr": "99abcc153230e021",
   "cu": "06a6786b61cd6632",
@@ -1964,7 +1965,7 @@
   "ec": "f80d99a225aa1c89",
   "es": "310863dfddff4afe",
   "gt": "98d32face1178c07",
-  "hn": "24e272708c58ab0a",
+  "hn": "37eec358099e6c5d",
   "mx": "5df8ea86a8fccec4",
   "ni": "5364cf0dabbe5b4b",
   "pa": "7aaadf705262b2a9",
@@ -1979,32 +1980,32 @@
  "perfil": {
   "abrahamh": "8c2124ca1dbeb3dc",
   "abyssus": "90644e7116775d88",
-  "adriagner": "e76d77b5e5371a7d",
+  "adriagner": "da241709a36b6863",
   "agentesombra": "d4ac14e0a24354b6",
   "agus": "c6cca66c5f77e399",
-  "agustin51k": "a224b6dadaa4ba71",
+  "agustin51k": "cc5435d884df2bed",
   "akus": "78e2b784a638d2b2",
-  "akuseru": "d12782e5c5dd2065",
-  "aldre": "27fa622f89e956dc",
+  "akuseru": "de0e7fe2da73b123",
+  "aldre": "f459ef235e73cfed",
   "andres": "488b6c904eef1b7e",
-  "andy": "d01343bb8c15adcb",
+  "andy": "fabe22355ed36321",
   "araya": "e53cd4c7d7666a2d",
   "ardean": "d677a4c9f761417d",
   "ariaxer": "e6733b497a784d8a",
   "artezzy": "6e00002fdb32df74",
   "bastyretro": "6d9b41038c4bb8d2",
-  "bau": "64f0023c07356bf9",
+  "bau": "78ad3ad82fb5f723",
   "benjixo": "5825454e8147138a",
   "bloody": "3f008573e03b3d1a",
   "btrx": "195bdef3dfe0b6e9",
   "caliz": "d4b14e2e5f8c0a4e",
-  "carlosmo": "9fc7bc4dd2e2c327",
+  "carlosmo": "feda37d7d9735a0b",
   "carlosss": "5374e9e2905084f5",
   "catarsis": "eccb254943633934",
   "chase": "f64e690a24a13130",
   "cinexfilo": "bb0e747ba3ff3f9d",
-  "colesito": "ab5efb76be176272",
-  "crakero": "77f1ea438d370df9",
+  "colesito": "55ab9bd89526d72e",
+  "crakero": "639e4ee6cc679149",
   "crk": "5b92b8fce4527c18",
   "cronox": "21390253718a8913",
   "dantemx": "8c57396f4caa4c39",
@@ -2018,13 +2019,13 @@
   "drexx": "e62f59310878688c",
   "dxg": "1664ad60397c90f8",
   "dynoco": "108140596e1cf667",
-  "dyzz": "a6a4ee5543e492a5",
+  "dyzz": "1ec8b015a9d9e16a",
   "erian": "0503f52868555ea8",
   "erik": "74926aaaf6567d4b",
   "evangeline": "0a8b19aaf13bf8a9",
-  "eze": "eb2c8ba9d8f899df",
+  "eze": "f347dd9eaacb74f4",
   "ezias": "d43dce9eb59d33b9",
-  "fin": "1d97369f12551e2c",
+  "fin": "8fab567bf3c1b0b9",
   "geoka": "8427c1c1752847d0",
   "globalhustler": "6f97e8e20199a26a",
   "gocho": "11c45a94dcd6e002",
@@ -2032,19 +2033,19 @@
   "gus": "bb31ef7a7361edf7",
   "inku": "f0b16c9176ed96a2",
   "jeixder": "216b204720728bc0",
-  "jobaking": "4faacb081f315b7a",
-  "juanpa": "8282e0a8e97623dc",
+  "jobaking": "cd47d68c6000c0e1",
+  "juanpa": "03cbcdd6d2d8d1a1",
   "juasmio": "5a461fc9fb7665ad",
   "julda": "79207af64c2af9f2",
-  "jult": "0caa099dc09ffc1a",
+  "jult": "385b37aac52b4e1b",
   "jupiter": "16fee9273529d8a8",
   "keider": "30cf7726285ce45a",
   "kochi": "b94a7551889995f4",
-  "kourier": "d895e0d07cb13cd7",
-  "kravitz": "980d11065e09097e",
+  "kourier": "7713bde7a306c9f2",
+  "kravitz": "9c4adbe05909f370",
   "krish": "20a687adf430180f",
   "krtman": "4703b705e089f11b",
-  "kuni": "08e5e9f5e2aca556",
+  "kuni": "b9abf61c7a116766",
   "kyss": "950e858e80805a22",
   "lalox": "62ada05020c9b38d",
   "last": "59ad8f30b43630d8",
@@ -2054,12 +2055,12 @@
   "liam": "82cc6e07b392b46b",
   "liberia": "6d6f50faee93f114",
   "lilnano": "e0a17a84ea511791",
-  "lizeninn": "bffc88c068730ed5",
+  "lizeninn": "6979fea743ce4967",
   "lordviruzz": "40acd20d0375e02f",
   "lrs": "81ed837c6cc64513",
   "lvel": "bb242fb4c1801302",
   "magic": "77c1a1b0d4917433",
-  "majiztral": "3c1788e6ce58565b",
+  "majiztral": "1dc43d8e6c0adb7f",
   "makmah": "44f01bd8c1bd7964",
   "marcos": "304248cfd3d79412",
   "masino": "254751e24803435a",
@@ -2069,7 +2070,7 @@
   "mayeutyk": "185602afed887e99",
   "mcarepa": "c12ec8e46e762dbe",
   "mcnadie": "722110ff63a8614e",
-  "mco": "86bd9e5a040a4a39",
+  "mco": "a0db468d35df9e26",
   "melomaniaco": "59d8bf05b229eb54",
   "miniboy": "d2c0ed182d2a3972",
   "mito": "b58372d677a38d6f",
@@ -2078,24 +2079,24 @@
   "mrstillballin": "920af03c74317f8e",
   "mtz": "b12bbd753a2d27b7",
   "nc": "6d979e0f3f27ad55",
-  "nemmiias": "41685fad5b4137d7",
+  "nemmiias": "ed135e780a14d11c",
   "noone": "aa9ff7b652abd34c",
   "number": "0f496620d9305b59",
   "numberve": "f3ad3313bcda81e3",
   "nxuz": "028d98ae3c818865",
   "oasis": "d339b5222e54f52a",
   "og": "e0d4c41fb328f875",
-  "okam": "27afc4cee23139d9",
-  "onzass": "aaedf3d921f37f95",
+  "okam": "b5b46fd41c46e045",
+  "onzass": "94e25c2e03e129c5",
   "over": "30207f9b74133746",
-  "panchok": "2600fcbe54832cce",
-  "pichulamc": "3626c8c1bbbc02a7",
+  "panchok": "cc52793f7198d85d",
+  "pichulamc": "a19df0fd8fc61924",
   "player": "be19010d6431425e",
   "polosport": "bfc71d951e7027aa",
-  "praiseriza": "a5e865189682bd2f",
-  "presagio": "013b139de2d025b0",
-  "prosu": "e8b189cc0e71b169",
-  "provenza": "6367bc67e038ee8a",
+  "praiseriza": "b1f120057eb6ea7a",
+  "presagio": "0d7300c191475ed0",
+  "prosu": "0f120870de127264",
+  "provenza": "d7bca7364ac14677",
   "raizer": "b8ad6d3bfbb89d6a",
   "rbk": "1129ae7e0c5480ad",
   "refran": "bc1f1eb42a23413e",
@@ -2107,17 +2108,17 @@
   "rt": "acfcdcdf7139c808",
   "saiko": "c0128c82cd5103e9",
   "sami": "0ea5fd50c6e9efe3",
-  "shadow": "42b0333ea0f7aa6d",
+  "shadow": "210f581d76544cc0",
   "sinlimites": "4a9dcd74acb5d103",
   "six": "08241294a6b1c863",
   "snow": "21dca68460cdff04",
-  "sol": "fa8f4321a47e1dd8",
+  "sol": "bcf1932643e30e3d",
   "soneto": "679f858bf8872c76",
-  "sosa": "fc271899f9701710",
-  "sosaatr": "bdd6f09f26d7e79a",
+  "sosa": "e229bd397f061a60",
+  "sosaatr": "996f9090f12899cf",
   "soulb": "a35601f2e032e743",
   "sultan": "ce9237d04538b33f",
-  "t-ki": "f997bc2dabb85bd7",
+  "t-ki": "4973ab69805f86cc",
   "teito": "65134118d56f5d9f",
   "tenor": "f80fb6fee300839a",
   "tho": "24431bbf953f41f4",
@@ -2125,9 +2126,9 @@
   "trelok": "74744a4cd350b5e7",
   "trot": "290370b2f404a305",
   "valen": "c01cfa3199a7ca72",
-  "vandu": "bed9f61185ef347a",
+  "vandu": "35cf886ec23bb953",
   "velatz": "c410adc631d2434b",
-  "verc": "c630d516bd4f26ce",
+  "verc": "980c3cd45e2fd440",
   "vilca": "29d6f55a1fb87650",
   "volk": "49548ded084b4aea",
   "walker": "2bc2c49b66fe7d39",
@@ -2137,10 +2138,10 @@
   "yinn": "8f34891da50b61b7",
   "yor": "92853d3507a9611b",
   "zaik": "7cc18239cef7b6cd",
-  "zekha": "77f4a497d85a52f6",
+  "zekha": "078e6de9a2f67e75",
   "zeta": "1189386174b950e7",
-  "zetryko": "bb9ff556b435d026",
-  "zignos": "6d7e6e8775a1e83c"
+  "zetryko": "2bb94bdb0b6b043b",
+  "zignos": "36226546d2ec7b9b"
  },
  "perfil-img": {
   "abrahamh": [
@@ -2156,8 +2157,8 @@
    "2026-12-23"
   ],
   "adriagner": [
-   "752d9b8ded",
-   "2026-12-23"
+   "63505dab27",
+   "2026-12-24"
   ],
   "adrianex": [
    "ab9626095d",
@@ -2172,8 +2173,8 @@
    "2026-11-28"
   ],
   "agus": [
-   "3090f0ef8f",
-   "2026-12-23"
+   "5fd38e4a1c",
+   "2026-12-24"
   ],
   "agustin51k": [
    "07fb26cb5e",
@@ -2323,6 +2324,10 @@
    "60c92b3b47",
    "2026-12-23"
   ],
+  "brix": [
+   "22e326f58e",
+   "2026-12-24"
+  ],
   "btrece": [
    "1e2edd6efa",
    "2026-12-23"
@@ -2344,8 +2349,8 @@
    "2026-12-24"
   ],
   "carlosss": [
-   "7ac1f3eda6",
-   "2026-12-23"
+   "127fadbc03",
+   "2026-12-24"
   ],
   "casa8": [
    "d9d5b128c9",
@@ -2376,8 +2381,8 @@
    "2026-12-23"
   ],
   "colesito": [
-   "fc302bc4e7",
-   "2026-12-22"
+   "c8aafd7b26",
+   "2026-12-24"
   ],
   "crakero": [
    "c4ab414ade",
@@ -2500,8 +2505,8 @@
    "2026-12-24"
   ],
   "dyzz": [
-   "ca772f3c75",
-   "2026-12-23"
+   "29d8aaa6dc",
+   "2026-12-24"
   ],
   "edu": [
    "c89f17334e",
@@ -2808,8 +2813,8 @@
    "2026-12-23"
   ],
   "kourier": [
-   "b34db0f076",
-   "2026-12-23"
+   "24801ba688",
+   "2026-12-24"
   ],
   "kravitz": [
    "1d6113bfcb",
@@ -2940,12 +2945,12 @@
    "2026-11-21"
   ],
   "majiztral": [
-   "6e4f7492ea",
-   "2026-12-22"
+   "9039128d6b",
+   "2026-12-24"
   ],
   "makmah": [
-   "0c94db1410",
-   "2026-12-23"
+   "eff54afb08",
+   "2026-12-24"
   ],
   "marcos": [
    "0a72c66d47",
@@ -2956,8 +2961,8 @@
    "2026-12-23"
   ],
   "mathhias": [
-   "7e33216a7c",
-   "2026-12-23"
+   "20fc6ab904",
+   "2026-12-24"
   ],
   "mathiasmc": [
    "88d0e07def",
@@ -2976,8 +2981,8 @@
    "2026-12-20"
   ],
   "mayeutyk": [
-   "dcbff24c5a",
-   "2026-12-23"
+   "47a942f58d",
+   "2026-12-24"
   ],
   "mcarepa": [
    "e22f960d1b",
@@ -2988,8 +2993,8 @@
    "2026-12-23"
   ],
   "mco": [
-   "4ddae4ec3b",
-   "2026-12-23"
+   "70e942a3cd",
+   "2026-12-24"
   ],
   "medster": [
    "6723d70961",
@@ -3148,8 +3153,8 @@
    "2026-12-23"
   ],
   "okam": [
-   "a78ade7fb6",
-   "2026-12-23"
+   "c94a30f507",
+   "2026-12-24"
   ],
   "olaf": [
    "097e65b9cd",
@@ -3164,7 +3169,7 @@
    "2026-12-22"
   ],
   "panchok": [
-   "7fa2ec2fba",
+   "f362c3ae93",
    "2026-12-24"
   ],
   "papadetoallin": [
@@ -3188,8 +3193,8 @@
    "2026-12-23"
   ],
   "pichulamc": [
-   "2678a38979",
-   "2026-12-23"
+   "68feaf322b",
+   "2026-12-24"
   ],
   "pipe": [
    "60485d2b22",
@@ -3208,8 +3213,8 @@
    "2026-12-23"
   ],
   "praiseriza": [
-   "02ec4b1dc8",
-   "2026-12-22"
+   "da54a9dadd",
+   "2026-12-24"
   ],
   "presagio": [
    "7b8009ee88",
@@ -3220,11 +3225,11 @@
    "2026-12-24"
   ],
   "prosu": [
-   "9391a0a49c",
-   "2026-12-23"
+   "98bde88343",
+   "2026-12-24"
   ],
   "provenza": [
-   "5137d407cf",
+   "fefb884f35",
    "2026-12-24"
   ],
   "queen": [
@@ -3468,8 +3473,8 @@
    "2026-12-23"
   ],
   "tøkiø": [
-   "77eefcd722",
-   "2026-12-23"
+   "298bf4b9bd",
+   "2026-12-24"
   ],
   "usagi": [
    "af16d00591",
@@ -3488,23 +3493,23 @@
    "2026-12-23"
   ],
   "vandu": [
-   "7543b3ab32",
-   "2026-12-23"
+   "3e0cbf57fa",
+   "2026-12-24"
   ],
   "velatz": [
    "a6533d7f85",
    "2026-12-23"
   ],
   "verc": [
-   "65fb087f68",
-   "2026-12-23"
+   "ba1b06a218",
+   "2026-12-24"
   ],
   "versekiz": [
    "4240f68f6d",
    "2026-12-18"
   ],
   "vilca": [
-   "86fdcf48a1",
+   "c6f8b724bb",
    "2026-12-24"
   ],
   "vixoverso": [
@@ -3592,8 +3597,8 @@
    "2026-12-24"
   ],
   "zignos": [
-   "e3bc12f9a1",
-   "2026-12-22"
+   "0196311ab3",
+   "2026-12-24"
   ],
   "zoro": [
    "d048b5bed2",
@@ -3611,20 +3616,20 @@
  },
  "sv": {
   "acad": "42a1ab1aee426257",
-  "ceu": "c1f166492dd18474",
+  "ceu": "62c9ce481c5447ab",
   "ch": "925672cbdd42c158",
   "chz": "2ec7c9216c8478fc",
   "ddf": "56d1490e22cffcb2",
   "dds": "bade9f5eac53363e",
   "dw": "9bf11e3141128606",
-  "fds": "ba0e230e576ae3f3",
+  "fds": "43eee4178c2d805d",
   "ffa": "1383821be1fedef3",
   "frz": "c8ca27f1db2d6eab",
   "fvs": "f51091438c0d5c1f",
   "lkr": "ec25d7bc174bc8d1",
   "sgr": "49d10e55ce6c3a44",
   "sr": "a8180a1367e1d7f6",
-  "ufluc": "c9ccba688fed0b84",
+  "ufluc": "fea525c9cdd64789",
   "urbf": "d1cbd77eeaed9de7",
   "wof": "a666c8dc748a01b9"
  },
@@ -3642,8 +3647,8 @@
    "2026-12-22"
   ],
   "adriagner": [
-   "b21fad56ba",
-   "2026-12-23"
+   "cfb9b59a42",
+   "2026-12-24"
   ],
   "adrianex": [
    "2ea1820bf0",
@@ -3658,8 +3663,8 @@
    "2026-11-27"
   ],
   "agus": [
-   "9e317c4d3c",
-   "2026-12-22"
+   "9b4f364ed8",
+   "2026-12-24"
   ],
   "agustin51k": [
    "65199cc99a",
@@ -3808,6 +3813,10 @@
   "bohemio": [
    "30fa577dee",
    "2026-12-23"
+  ],
+  "brix": [
+   "3be36c5cd1",
+   "2026-12-24"
   ],
   "btrece": [
    "629a034ff4",
@@ -4430,8 +4439,8 @@
    "2026-12-23"
   ],
   "makmah": [
-   "d938c38b10",
-   "2026-12-23"
+   "b5ab9c4fd1",
+   "2026-12-24"
   ],
   "marcos": [
    "b70669bd2f",
@@ -4462,8 +4471,8 @@
    "2026-12-24"
   ],
   "mayeutyk": [
-   "9de8f811b3",
-   "2026-12-22"
+   "174fab9371",
+   "2026-12-24"
   ],
   "mcarepa": [
    "5a9013ad16",
@@ -4650,8 +4659,8 @@
    "2026-12-22"
   ],
   "panchok": [
-   "e5f353c1cf",
-   "2026-12-22"
+   "4adff89f98",
+   "2026-12-24"
   ],
   "papadetoallin": [
    "8b8a73400b",
@@ -4990,7 +4999,7 @@
    "2026-12-24"
   ],
   "vilca": [
-   "082cc4eab5",
+   "46b9cdac40",
    "2026-12-24"
   ],
   "vixoverso": [
