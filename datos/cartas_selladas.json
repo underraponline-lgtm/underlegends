@@ -773,7 +773,7 @@
    "competitivo": "a8d344ce108d:f63914e91299",
    "pais": "3bb608ed6249:ce10517e9f04",
    "servidor": "f28bcb806129:c08044536140:c0bf45",
-   "temporada": "7be66a97735a:91320f70c1cf"
+   "temporada": "9d18c2b7c07c:91320f70c1cf"
   },
   "Gus": {
    "competitivo": "0afc381290c4:f63914e91299",
@@ -1372,6 +1372,9 @@
    "servidor": "d0bfb45e3b88:c08044536140:edd6d7"
   },
   "Matias": {},
+  "Matiz": {
+   "servidor": "7ca7eb0f5fa4:c08044536140:d3b124"
+  },
   "Matriz": {
    "servidor": "e2e6f3940bb0:c08044536140:055f77"
   },
@@ -2600,5 +2603,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-24T17:12:58+00:00"
+ "cuando": "2026-12-24T17:17:43+00:00"
 }
