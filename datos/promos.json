@@ -137,6 +137,40 @@
 ],
 "liga": [
 {
+"id": "v-VCWHehNUpSg",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-24T16:15:08Z",
+"sv": "FRZ",
+"quien": [
+"Céim",
+"Juasmio"
+],
+"url": "https://www.youtube.com/watch?v=VCWHehNUpSg",
+"plat": "yt",
+"vid": "VCWHehNUpSg",
+"tit": "CEIM vs JUASMIO | #FMSDISCORD 2026/27 | Jornada 2 - Temporada 17 | Freestyle Zone",
+"de": "",
+"img": "https://i.ytimg.com/vi/VCWHehNUpSg/hqdefault.jpg"
+},
+{
+"id": "v-ofdcUYc0Xdo",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-24T16:00:25Z",
+"sv": "FRZ",
+"quien": [
+"Dynoco",
+"Ragna"
+],
+"url": "https://www.youtube.com/watch?v=ofdcUYc0Xdo",
+"plat": "yt",
+"vid": "ofdcUYc0Xdo",
+"tit": "DYNOCO vs RAGNA | #FMSDISCORD 2026/27 | Jornada 2 - Temporada 17 | Freestyle Zone",
+"de": "",
+"img": "https://i.ytimg.com/vi/ofdcUYc0Xdo/hqdefault.jpg"
+},
+{
 "id": "v-Is3v7v_cdwo",
 "o": "liga",
 "por": "socio",
@@ -807,6 +841,22 @@
 "tit": "TODOS CONTRA TODOS 🔥 | Vandu vs Volk vs ihan vs Kyss #batallasderap #freestyle",
 "de": "",
 "img": "https://i.ytimg.com/vi/79nyrY1qg4o/hqdefault.jpg"
+},
+{
+"id": "v--1xtnDiaGDU",
+"o": "liga",
+"por": "canal",
+"t": "2026-12-15T22:00:23Z",
+"sv": "",
+"quien": [
+"Catarsis"
+],
+"url": "https://www.youtube.com/watch?v=-1xtnDiaGDU",
+"plat": "yt",
+"vid": "-1xtnDiaGDU",
+"tit": "Soñar Despierto [Video Lyric] - Catarsis - prod. By Gaxillic",
+"de": "Catarsis",
+"img": "https://i.ytimg.com/vi/-1xtnDiaGDU/hqdefault.jpg"
 },
 {
 "id": "v-HhlIbbuwYvM",

@@ -3829,6 +3829,43 @@
    ]
   ]
  },
+ "139267954": {
+  "dia": "2026-12-24",
+  "escala": "4-7",
+  "fecha": "24/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1585680464239267954"
+  ],
+  "n": 139267954,
+  "nombre": "Equipo 2",
+  "ns": 1,
+  "participantes": 5,
+  "personas": 5,
+  "pide": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Julda",
+       "Guacho"
+      ],
+      "Julda",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Guacho",
+    "Semifinal",
+    0
+   ]
+  ]
+ },
  "139475261": {
   "dia": "2026-10-20",
   "escala": "8-15",
