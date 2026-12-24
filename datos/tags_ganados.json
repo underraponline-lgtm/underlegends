@@ -9526,6 +9526,16 @@
     "EMBAJADOR",
     "t1",
     1794764146474
+   ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1798150498495
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1798150498495
    ]
   },
   "servidor": {
@@ -20419,6 +20429,16 @@
  },
  "ruvick": {
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1798150498495
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1798150498495
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -24434,6 +24454,11 @@
     "⚔️ DUELISTA",
     "t1",
     1795661323968
+   ],
+   "🔁 VENGADOR": [
+    "🔁 VENGADOR",
+    "t1",
+    1798150498495
    ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",

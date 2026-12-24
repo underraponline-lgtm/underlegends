@@ -2703,13 +2703,15 @@
     "nuevos": {
      "WOF": 4,
      "FFA": 8,
-     "SR": 1
+     "SR": 1,
+     "UFLUC": 4
     },
     "gente": {
      "FFA": 23,
      "SR": 1,
      "DDF": 23,
-     "WOF": 10
+     "WOF": 10,
+     "UFLUC": 15
     },
     "gana": "WOF"
    },
@@ -2730,7 +2732,7 @@
     "LKR": 0,
     "SGR": 0,
     "SR": 1,
-    "UFLUC": 0,
+    "UFLUC": 15,
     "URBF": 0,
     "WOF": 10
    }
