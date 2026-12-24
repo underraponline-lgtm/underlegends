@@ -524,6 +524,18 @@
    "vence": "2026-10-25T14:47:38+00:00",
    "vencido": true
   },
+  "Asuann": {
+   "avisado": "2026-12-24",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-24T19:11:59+00:00",
+   "did": "",
+   "evento": "Matito NAVIDAD CUP",
+   "n": 835,
+   "sv": "UFLUC",
+   "vence": "2026-12-31T19:11:59+00:00",
+   "vencido": false
+  },
   "Aszecas": {
    "avisado": "2026-11-06",
    "chat": "2026-11-06",
@@ -809,6 +821,18 @@
    "n": 809,
    "sv": "CH",
    "vence": "2026-12-25T05:41:30+00:00",
+   "vencido": false
+  },
+  "Brix": {
+   "avisado": "2026-12-24",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-24T19:11:59+00:00",
+   "did": "1542976048961159251",
+   "evento": "Matito NAVIDAD CUP",
+   "n": 835,
+   "sv": "UFLUC",
+   "vence": "2026-12-31T19:11:59+00:00",
    "vencido": false
   },
   "Bull12r": {
@@ -2469,6 +2493,18 @@
    "sv": "LKR",
    "vence": "2026-11-08T20:39:59+00:00",
    "vencido": true
+  },
+  "JOBA XD": {
+   "avisado": "2026-12-24",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-24T19:11:59+00:00",
+   "did": "",
+   "evento": "Matito NAVIDAD CUP",
+   "n": 835,
+   "sv": "UFLUC",
+   "vence": "2026-12-31T19:11:59+00:00",
+   "vencido": false
   },
   "JORDYN": {
    "avisado": "2026-12-12",
@@ -4345,6 +4381,18 @@
    "vence": "2026-12-26T20:47:45+00:00",
    "vencido": false
   },
+  "RUbick": {
+   "avisado": "2026-12-24",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-24T19:11:59+00:00",
+   "did": "",
+   "evento": "Matito NAVIDAD CUP",
+   "n": 835,
+   "sv": "UFLUC",
+   "vence": "2026-12-31T19:11:59+00:00",
+   "vencido": false
+  },
   "Raezer": {
    "avisado": "2026-11-23",
    "chat": "2026-11-23",
@@ -5664,6 +5712,18 @@
    "n": 677,
    "sv": "DW",
    "vence": "2026-11-29T23:42:56+00:00",
+   "vencido": false
+  },
+  "adrian": {
+   "avisado": "2026-12-24",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-24T19:11:59+00:00",
+   "did": "",
+   "evento": "Matito NAVIDAD CUP",
+   "n": 835,
+   "sv": "UFLUC",
+   "vence": "2026-12-31T19:11:59+00:00",
    "vencido": false
   },
   "afinn": {

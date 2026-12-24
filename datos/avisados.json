@@ -83935,5 +83935,236 @@
    ]
   ],
   "v": 2
+ },
+ "835": {
+  "antes": {
+   "Agus": [
+    9,
+    9,
+    false
+   ],
+   "Assuan": [
+    325,
+    90,
+    true
+   ],
+   "Chop": [
+    310,
+    45,
+    true
+   ],
+   "MAT MC": [
+    133,
+    186,
+    false
+   ],
+   "MaYeuTyK": [
+    31,
+    33,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Panchok": [
+    6,
+    6,
+    false
+   ],
+   "Rbk": [
+    105,
+    137,
+    false
+   ],
+   "Vilca": [
+    41,
+    44,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Panchok",
+    "Julio 🇧🇴",
+    "Panchok"
+   ],
+   [
+    "MaYeuTyK",
+    "Assuan",
+    "MaYeuTyK"
+   ],
+   [
+    "Adriangamer",
+    "Agus",
+    "Adriangamer"
+   ],
+   [
+    "MAT MC",
+    "Rbk",
+    "MAT MC"
+   ],
+   [
+    "Jobaking",
+    "Brix",
+    "Jobaking"
+   ],
+   [
+    "Asuann 🇨🇱",
+    "Makmah",
+    "Asuann 🇨🇱"
+   ],
+   [
+    "Makmah",
+    "RUbick",
+    "Makmah"
+   ],
+   [
+    "Vilca",
+    "Chop",
+    "Vilca"
+   ],
+   [
+    "Panchok",
+    "MaYeuTyK",
+    "Panchok"
+   ],
+   [
+    "Adrian Gey",
+    "MAT MC",
+    "Adrian Gey"
+   ],
+   [
+    "Jobaking",
+    "Asuann 🇨🇱",
+    "Jobaking"
+   ],
+   [
+    "Vilca",
+    "Makmah",
+    "Vilca"
+   ],
+   [
+    "Panchok",
+    "adrian",
+    "Panchok"
+   ],
+   [
+    "Jobaking",
+    "Vilca",
+    "Jobaking"
+   ],
+   [
+    "Panchok",
+    "JOBA XD",
+    "Panchok"
+   ],
+   [
+    "adrian",
+    "Vilca",
+    "adrian"
+   ]
+  ],
+  "ev_antes": {
+   "Agus": 33,
+   "Assuan": 15,
+   "Chop": 39,
+   "MAT MC": 11,
+   "MaYeuTyK": 50,
+   "Makmah": 154,
+   "Panchok": 45,
+   "Rbk": 16,
+   "Vilca": 45
+  },
+  "fecha": "24/12",
+  "noche": true,
+  "nombre": "Matito NAVIDAD CUP",
+  "num": 835,
+  "participantes": 19,
+  "sello": {
+   "Panchok": "6149599bd5dd:91320f70c1cf"
+  },
+  "sv": "UFLUC",
+  "t": "2026-12-24T21:49:25Z",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    10000
+   ],
+   [
+    "JOBA XD",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "adrian",
+    "Tercero",
+    6000
+   ],
+   [
+    "Vilca",
+    "Cuarto",
+    4500
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Asuann 🇨🇱",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Julio 🇧🇴",
+    "Octavos",
+    1250
+   ],
+   [
+    "Assuan",
+    "Octavos",
+    1250
+   ],
+   [
+    "Agus",
+    "Octavos",
+    1250
+   ],
+   [
+    "Rbk",
+    "Octavos",
+    1250
+   ],
+   [
+    "Brix",
+    "Octavos",
+    1250
+   ],
+   [
+    "RUbick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Chop",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

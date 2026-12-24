@@ -27,6 +27,15 @@
 "temporada"
 ]
 },
+"panchok": {
+"rg": "S",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "mco": {
 "rg": "A",
 "c": [
@@ -38,15 +47,6 @@
 },
 "pichulamc": {
 "rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"panchok": {
-"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -107,15 +107,6 @@
 "temporada"
 ]
 },
-"vandu": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "colesito": {
 "rg": "B",
 "c": [
@@ -127,6 +118,15 @@
 },
 "verc": {
 "rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"vandu": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -282,14 +282,6 @@
 "temporada"
 ]
 },
-"tøkiø": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "okam": {
 "rg": "C",
 "c": [
@@ -317,6 +309,14 @@
 ]
 },
 "adriagner": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"tøkiø": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -550,15 +550,6 @@
 "temporada"
 ]
 },
-"dyzz": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "bna": {
 "rg": "C",
 "c": []
@@ -596,6 +587,15 @@
 "rg": "",
 "c": []
 },
+"dyzz": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "julda": {
 "rg": "C",
 "c": [
@@ -626,6 +626,10 @@
 "servidor",
 "temporada"
 ]
+},
+"assuan": {
+"rg": "C",
+"c": []
 },
 "masino": {
 "rg": "B",
@@ -698,10 +702,6 @@
 "temporada"
 ]
 },
-"assuan": {
-"rg": "C",
-"c": []
-},
 "mcarepa": {
 "rg": "",
 "c": [
@@ -753,15 +753,6 @@
 "temporada"
 ]
 },
-"onzass": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "jj": {
 "rg": "C",
 "c": []
@@ -795,6 +786,15 @@
 "rg": "D",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"onzass": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -878,15 +878,6 @@
 "temporada"
 ]
 },
-"crakero": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "emizor": {
 "rg": "D",
 "c": []
@@ -907,6 +898,15 @@
 "martoar": {
 "rg": "E",
 "c": []
+},
+"crakero": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "valen": {
 "rg": "",
@@ -941,15 +941,6 @@
 "temporada"
 ]
 },
-"lizeninn": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "lucky": {
 "rg": "",
 "c": []
@@ -971,20 +962,21 @@
 "temporada"
 ]
 },
-"andy": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "oriuz": {
 "rg": "D",
 "c": []
 },
 "jobaking": {
 "rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"lizeninn": {
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -1006,6 +998,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"andy": {
+"rg": "",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1043,15 +1043,6 @@
 "rg": "",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"nemmiias": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -1107,6 +1098,15 @@
 "vr": {
 "rg": "D",
 "c": []
+},
+"nemmiias": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "giansito": {
 "rg": "",
@@ -1228,18 +1228,6 @@
 "rg": "",
 "c": []
 },
-"eliot": {
-"rg": "",
-"c": []
-},
-"catarsis": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "aldre": {
 "rg": "",
 "c": [
@@ -1317,6 +1305,14 @@
 "temporada"
 ]
 },
+"matmc": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "liam": {
 "rg": "",
 "c": [
@@ -1344,21 +1340,25 @@
 "rg": "",
 "c": []
 },
-"matmc": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "saz": {
+"rg": "",
+"c": []
+},
+"eliot": {
 "rg": "",
 "c": []
 },
 "hotaruadeyemi": {
 "rg": "",
 "c": []
+},
+"catarsis": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
 },
 "millonario": {
 "rg": "",
@@ -7720,86 +7720,6 @@
 }
 },
 "noches": {
-"2026-12-09": {
-"tipo": "resnoche",
-"t": "2026-12-10T08:00:00Z",
-"dia": "2026-12-09",
-"eventos": 2,
-"part": 30,
-"campeones": [
-{
-"ev": "HEINEKEN FREE",
-"sv": "FFA",
-"ll": 776,
-"quien": [
-[
-"Oasis",
-"oasis"
-]
-]
-},
-{
-"ev": "Matito Under",
-"sv": "UFLUC",
-"ll": 777,
-"quien": [
-[
-"Leiter",
-"leiter"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Oasis",
-"k": "oasis",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "Agus",
-"k": "agus",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Leiter",
-"k": "leiter",
-"pts": 7500,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Kaizz",
-"k": "",
-"de": 451,
-"a": 357
-},
-{
-"n": "Vlade",
-"k": "",
-"de": 278,
-"a": 220
-},
-{
-"n": "Joaco Zeo",
-"k": "",
-"de": 253,
-"a": 199
-}
-],
-"sorpresas": [
-{
-"n": "Leiter",
-"k": "leiter",
-"que": "primer",
-"ev": "Matito Under",
-"desde": 181
-}
-]
-},
 "2026-12-11": {
 "tipo": "resnoche",
 "t": "2026-12-12T08:00:00Z",
@@ -8867,6 +8787,48 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-24": {
+"tipo": "resnoche",
+"t": "2026-12-25T08:00:00Z",
+"dia": "2026-12-24",
+"eventos": 1,
+"part": 19,
+"campeones": [
+{
+"ev": "Matito NAVIDAD CUP",
+"sv": "UFLUC",
+"ll": 835,
+"quien": [
+[
+"Panchok",
+"panchok"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Panchok",
+"k": "panchok",
+"pts": 10000,
+"ev": 1
+},
+{
+"n": "JOBA XD",
+"k": "",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "adrian",
+"k": "",
+"pts": 6000,
+"ev": 1
+}
+],
+"suben": [],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8918,9 +8880,9 @@
 "makmah",
 "oasis",
 "erian",
+"panchok",
 "mco",
 "pichulamc",
-"panchok",
 "praiseriza",
 "snow",
 "agus",
@@ -8944,7 +8906,7 @@
 "competitivo:walker": "2026-12-19T20:35:44Z"
 },
 "racha": {
-"makmah": 1,
+"makmah": 0,
 "oasis": 1,
 "pichulamc": 0,
 "erian": 1,
@@ -8953,11 +8915,11 @@
 "six": 0,
 "verc": 0,
 "vandu": 0,
-"panchok": 1,
+"panchok": 2,
 "carlosss": 3,
 "liberia": 1,
 "colesito": 1,
-"agus": 3,
+"agus": 0,
 "mrstillballin": 5,
 "mco": 0,
 "provenza": 2,
@@ -8999,7 +8961,7 @@
 "dominick": 0,
 "mathhias": 0,
 "tøkiø": 1,
-"mayeutyk": 1,
+"mayeutyk": 0,
 "dyzz": 0,
 "mats": 6,
 "numberve": 0,
@@ -9023,7 +8985,7 @@
 "eclipsito": 0,
 "sosaatr": 0,
 "badterne": 0,
-"vilca": 0,
+"vilca": 1,
 "crakero": 0,
 "crk": 1,
 "cinexfilo": 0,

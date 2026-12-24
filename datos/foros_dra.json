@@ -132,13 +132,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "c540c4ba4267cf7c",
+   "firma": "204e4b378ded3a5f",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-98ef16ae2a.png",
    "img_h": "98ef16ae2a",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-24T00:05:49Z",
+   "t": "2026-12-24T21:59:55Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "e3c5988f8996fae3",
+ "info_h": "de1933b1e47be781",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -679,13 +679,13 @@
    "titulo": "[LKR] LATÍN KING RAP"
   },
   "SGR": {
-   "firma": "25216d241f5b51a0",
+   "firma": "7ca5f6906b6ac6ca",
    "hilo": "1576365793300582561",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sgr-38f8fb4178.png",
    "img_h": "38f8fb4178",
    "mas": [],
    "msg": "1576365793300582561",
-   "t": "2026-12-21T16:29:24Z",
+   "t": "2026-12-24T22:00:00Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -706,13 +706,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "58b92bfac8b847bf",
+   "firma": "b2492bb77e73dd11",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-24T19:34:42Z",
+   "t": "2026-12-24T21:59:57Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -759,5 +759,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-24T20:34:31Z"
+ "t": "2026-12-24T22:00:01Z"
 }
