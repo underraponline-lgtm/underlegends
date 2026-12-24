@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-24T18:26:14+00:00",
+ "cuando": "2026-12-24T18:56:19+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -877,76 +877,6 @@
    "categoria_id": "863207988251852820"
   },
   {
-   "nombre": "Competencia Rango 4.",
-   "servidor": "SR",
-   "canal": "[🏆]eventos",
-   "msg_id": "1585499344595853375",
-   "cuando": "2026-12-24T03:28:20",
-   "canal_id": "863208020900184084",
-   "guild_id": "492346406976356374",
-   "organizador": "@Colesito",
-   "orgs": [
-    {
-     "n": "Colesito",
-     "id": "790016013680771102"
-    }
-   ],
-   "autor_h": "fa8f09cab11e2bb2",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "HORARIO",
-   "premios": "campeonato y el respeto de un rapero muy prestigioso",
-   "staff": {
-    "jurado": [
-     "Colesito"
-    ],
-    "host": [
-     "Colesito"
-    ],
-    "dj": [
-     "Colesito"
-    ]
-   },
-   "autor": "Colesito",
-   "staff_cuentas": {
-    "Colesito": "790016013680771102"
-   },
-   "categoria_id": "863207988739309600"
-  },
-  {
-   "nombre": "SNAKE NAVIRAPPP",
-   "servidor": "SR",
-   "canal": "[🏆]eventos",
-   "msg_id": "1585022481645961360",
-   "cuando": "2026-12-22T19:53:27",
-   "canal_id": "863208020900184084",
-   "guild_id": "492346406976356374",
-   "organizador": "@ivan",
-   "orgs": [
-    {
-     "n": "ivan",
-     "id": "206800559372632064"
-    }
-   ],
-   "autor_h": "2de69906b5957e57",
-   "cupos_texto": "ILIMITADOS",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "NAVIDAD",
-   "modalidad": "1v1",
-   "horario": "MIERCOLES, 23 de DICIEMBRE de 2026 16:00 HORA COL",
-   "fecha": "",
-   "premios": "",
-   "staff": {},
-   "autor": "ivan",
-   "staff_cuentas": {},
-   "categoria_id": "863207988739309600"
-  },
-  {
    "nombre": "SNAKE INSIGNIA",
    "servidor": "SR",
    "canal": "[🏆]eventos",
@@ -1619,6 +1549,63 @@
    "modalidad": "2V2",
    "horario": "18:00 🇨🇱",
    "fecha": "1",
+   "premios": "PTS TABLA",
+   "staff": {},
+   "autor": "Velatz",
+   "staff_cuentas": {},
+   "categoria_id": "863207988739309600"
+  },
+  {
+   "nombre": "FLEIVA FREE",
+   "servidor": "SR",
+   "canal": "[🏆]eventos",
+   "msg_id": "1543407868647055401",
+   "cuando": "2026-08-29T23:51:51",
+   "canal_id": "863208020900184084",
+   "guild_id": "492346406976356374",
+   "organizador": "@nachonc_",
+   "orgs": [],
+   "autor_h": "d83234c3da26ac85",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "4",
+   "modalidad": "2V2",
+   "horario": "en 10",
+   "fecha": "4",
+   "premios": "PTS PARA EL RANKING+PTS PARA LA TABLA+TROFEOS",
+   "staff": {},
+   "autor": "Nc",
+   "staff_cuentas": {},
+   "categoria_id": "863207988739309600"
+  },
+  {
+   "nombre": "GENESIS BATTLES",
+   "servidor": "SR",
+   "canal": "[🏆]eventos",
+   "msg_id": "1543299639883862117",
+   "cuando": "2026-08-29T16:41:47",
+   "canal_id": "863208020900184084",
+   "guild_id": "492346406976356374",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "POR",
+     "id": ""
+    },
+    {
+     "n": "Velatz",
+     "id": "1426686911908675628"
+    }
+   ],
+   "autor_h": "c36f9caea613c5c9",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "4",
+   "modalidad": "MULTIVERSE",
+   "horario": "21:30 🇨🇱",
+   "fecha": "5",
    "premios": "PTS TABLA",
    "staff": {},
    "autor": "Velatz",
@@ -8532,6 +8519,30 @@
    "categoria_id": "1558603971046940712"
   },
   {
+   "nombre": "Matito Duo CUP NAVIDAD",
+   "servidor": "UFLUC",
+   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
+   "msg_id": "1585727492386463805",
+   "cuando": "2026-12-24T18:34:55",
+   "canal_id": "1540168801407078450",
+   "guild_id": "1538596086644736041",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "2c4aecba3c758f1e",
+   "cupos_texto": "/8 /",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "",
+   "horario": "en 20",
+   "fecha": "18/12/2026",
+   "premios": "",
+   "staff": {},
+   "autor": "Matito",
+   "staff_cuentas": {},
+   "categoria_id": "1540168156914655325"
+  },
+  {
    "nombre": "Facts o No facts?",
    "servidor": "UFLUC",
    "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
@@ -9060,30 +9071,6 @@
    "categoria_id": "1540168156914655325"
   },
   {
-   "nombre": "Hood Battels",
-   "servidor": "UFLUC",
-   "canal": "「🎃」ᴇᴠᴇɴᴛᴏꜱ",
-   "msg_id": "1551032678860591206",
-   "cuando": "2026-09-20T00:50:07",
-   "canal_id": "1540168801407078450",
-   "guild_id": "1538596086644736041",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "317bd50868cfdc21",
-   "cupos_texto": "/8/",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "",
-   "fecha": "13/09/2026",
-   "premios": "",
-   "staff": {},
-   "autor": "MC Glock",
-   "staff_cuentas": {},
-   "categoria_id": "1540168156914655325"
-  },
-  {
    "nombre": "ALL STAR I",
    "servidor": "SGR",
    "canal": "【🗓️】Eventos",
@@ -9462,6 +9449,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "SR",
+   "canal": "[📝]inscripciones",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1585729962701226208",
+   "cuando": "2026-12-24T18:44:44"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37454,13 +37448,6 @@
    "discord_id": "1089661639508377630",
    "msg_id": "1570285459832053832",
    "cuando": "2026-11-12T03:53:48"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "711076230857752627",
-   "msg_id": "1570285081342251080",
-   "cuando": "2026-11-12T03:52:17"
   }
  ]
 }
