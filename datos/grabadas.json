@@ -7331,7 +7331,7 @@
     {
      "c": "final-walker-vs-makmah",
      "g": 1,
-     "k": "51467617381",
+     "k": "51638367439",
      "l": [
       "Walker",
       "Makmah"
@@ -7350,7 +7350,7 @@
     {
      "c": "semifinales-walker-vs-velatz",
      "g": 0,
-     "k": "51467617381",
+     "k": "51638367439",
      "l": [
       "Walker",
       "Velatz"
@@ -7369,7 +7369,7 @@
     {
      "c": "cuartos-eclipsito-vs-makmah-vs-drexx",
      "g": 1,
-     "k": "51467617381",
+     "k": "51638367439",
      "l": [
       "Eclipsito",
       "Makmah",
@@ -7392,7 +7392,7 @@
     {
      "c": "cuartos-velatz-vs-dominick-vs-btrx",
      "g": 0,
-     "k": "51467617381",
+     "k": "51638367439",
      "l": [
       "Velatz",
       "Dominick",
@@ -7415,7 +7415,7 @@
     {
      "c": "cuartos-soulb-vs-jobaking-vs-adriagner",
      "g": 2,
-     "k": "51467617381",
+     "k": "51638367439",
      "l": [
       "Soulb",
       "Jobaking",
@@ -7610,6 +7610,7 @@
   "51179448454",
   "51457624674",
   "51467617381",
-  "51628856005"
+  "51628856005",
+  "51638367439"
  ]
 }
