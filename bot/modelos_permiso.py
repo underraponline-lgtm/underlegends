@@ -2,8 +2,8 @@
 """⏸️ LOS DOS PROGRAMAS QUE APRENDEN, EN PAUSA HASTA QUE DISCORD DÉ PERMISO (24/12/2026).
 
 Regla 21 de la política de desarrolladores de Discord: no se entrena un modelo con lo que dicen los mensajes sin permiso
-expreso de ellos. En el formulario de los intents (24/12/2026) se pidió ese permiso y se dijo que mientras tanto están
-apagados. Dlx: «sure turn them off but dont make them lose the intelligence like ur resetting them».
+expreso de ellos. En el formulario de los intents (mandado el 24/12/2026) se contestó que NO se entrena ninguna IA con mensajes, y que
+estos dos están apagados y no se prenden sin permiso de Discord: ese permiso todavía NO se pidió. Dlx: «sure turn them off but dont make them lose the intelligence like ur resetting them».
 
 Son `bot/decidir_aprende.py` (quién es un nombre de una llave) y `bot/ulaya_aprende.py` (quién ganó una batalla).
 ⚠️ EN PAUSA NO SE BORRA NADA: `datos/decidir_modelo.json` y `datos/decidir_examen.json` quedan como estaban y no se leen ni se

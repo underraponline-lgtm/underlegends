@@ -1,5 +1,7 @@
 # La revisión de permisos de Discord: la guía y las respuestas
 
+✅ **MANDADO EL 24/12/2026.** Presence apagado; Server Members y Message Content, prendidos (comprobado con la API ese día).
+
 Discord revisa los *privileged intents* del bot porque pasó los 10.000 usuarios. **Plazo: jueves 24/12/2026.** Si no se
 manda a tiempo, se quitan los permisos (se pueden volver a pedir). Mientras revisan, todo sigue andando. Se repite **una vez
 por año**. Reescrito el 19/12/2026: las respuestas del 27/09 ya no eran verdad.
@@ -48,138 +50,118 @@ Claude, no Dlx):
 3. la página desplegada, con la privacidad y los términos nuevos;
 4. el punto 2 y el 3 de los clics, hechos.
 
-## 2 · Las respuestas
+## 2 · Lo que se mandó (24/12/2026, enviado por Dlx)
+
+El texto exacto, copiado del formulario. **Es el punto de partida de la revisión del año que viene**: primero se compara con
+lo que el bot hace ese día. Lo mandó su cuenta; queda esperar la respuesta de Discord.
 
 ### Application Details
 
 **What does your application do?**
 
-> It is the bot of Liga Global de Freestyle en Español, a Spanish-language freestyle rap league run across about 20 partner
-> Discord servers. In the servers it appears as ULAYA, LIGA GLOBAL or the server's own bot name. It (1) turns the tournament
-> brackets posted in event channels into results, rankings and player cards, (2) builds a public event calendar from the
-> announcements, (3) verifies players and gives league roles, (4) joins the voice call of league events and records the
-> battles, which become clips on our website, YouTube and Instagram, and (5) offers community features in the servers: live
-> bracket messages, tickets, staff applications, an optional anti-raid, drops and a season pass. People use it through slash
-> commands (/card, /versus, /perfil, /verificar, /crew, /website, /borrar-mis-datos to delete their data), buttons, or by
-> mentioning it. It has no prefix commands. In the other servers that added it (about 10), it
-> answers commands and mentions and reads no message text. Website: https://underlegends.pages.dev
+> UL - Liga Global Web is the bot of Liga Global de Freestyle en Español, a freestyle rap league in Spanish that we run with
+> about 20 partner Discord servers. In each server people see it as ULAYA, LIGA GLOBAL or with the server's own bot name.
+>
+> The main thing it does is read the tournament brackets that people post in the event channels, and turn them into results,
+> rankings and player cards. It also makes a public calendar of the events from the announcements, verifies players and gives
+> them their league roles. When there is a league event, it joins the voice call and records the battles, and then those
+> become clips on our website and our social media, like YouTube and Instagram.
+>
+> It has other features for the servers too, like live bracket messages, tickets, staff applications, an optional anti-raid,
+> drops and a season pass. People use it with slash commands like /card, /versus, /perfil, /verificar, /crew and /website, with
+> buttons, or by mentioning it. They can also delete their data with /borrar-mis-datos. It has no prefix commands.
+>
+> There are about 13 other servers that added the bot and are not partners. There it answers commands and mentions, and it
+> does not read any other message. You can see everything at https://underlegends.pages.dev
 
-**Do you have a public Privacy Policy telling your users about their data usage?** → **Yes**
+**Public Privacy Policy?** → **Yes** · **Where?**
 
-**Where is your Privacy Policy available?**
+> It is on our website in Spanish and English, and also in the app's settings in the Developer Portal.
 
-> On our website, in Spanish and English, linked from the site, and in the app's settings in the Developer Portal.
+**Link** → `https://underlegends.pages.dev/privacidad`
 
-**Please share a link to your Privacy Policy.** → `https://underlegends.pages.dev/privacidad`
-
-**Which intents are you applying for?** → **Server Members Intent** y **Message Content Intent**
+**Which intents?** → **Server Members Intent** y **Message Content Intent**. Presence no se pidió, y se apagó el mismo día.
 
 ### Server Members Intent
 
-**Why do you need the Server Members (Guild Members) intent?**
+**Why do you need the Guild Members intent?**
 
-> Brackets and sign-ups are written by people, who type rapper names, not user IDs. To know which account a name belongs to,
-> we compare it with the usernames and nicknames of the members of the partner servers, so looking up one known ID at a time
-> is not enough. We also use the member list to: check on a schedule who has the league's Member role (only verified players
-> get all their cards); read the country role each player chose, shown on their card; know which partner servers a player is
-> in, so /card shows the right one; get the avatar for the card; give and remove league roles (rank, level, division); show
-> server staff and organizers; and count the size of the community. We list members by REST every half hour. Besides the
-> partner servers, we check five other servers the bot is in, only to find the account and country role of someone who already competes. We do
-> not use Presence. We also receive member join events to welcome newcomers in our main server.
+> In our league, the brackets and the sign-ups are written by people, and they type rapper names and not user IDs. So to know
+> which account a name belongs to, we compare it with the usernames and nicknames of the members of the partner servers.
+> Looking up one ID at a time is not enough, because we don't know the ID yet.
+>
+> We also use the member list for other things. We check who has the league's Member role, because only verified players get
+> all their cards. We read the country role that each player picked, because it shows on their card. We check which partner
+> servers a player is in, so /card shows the right one, and we get their avatar for the card. We also give and remove the
+> league roles (rank, level and division), show who is the staff and the organizers of each server, and count how big the
+> community is.
+>
+> The bot gets the member list by REST about every half hour, and it gets the member join events to welcome new people in our
+> main server. Besides the partner servers, we also check five other servers where the bot is, but only to find the account
+> and the country role of someone who already competes. We don't use Presence.
 
-**Please provide links to screenshots and/or videos that demonstrate your use case** → captura 2 (parte 3)
+**Links** → los tres de la parte 3.
 
-**Are you storing any API Data off-platform (outside of Discord)?** → **Yes**
-
-**Are you storing API Data for 30 days or less?** → **No**
-
-Si hay lugar para explicar:
-
-> For league players: user ID, names, avatar, country and league roles, and partner-server membership, while they are part of
-> the league. For two partner servers (Discord Rap Español and Freestyle For All) we also keep the user ID and partner-server
-> membership of members who don't compete, until they ask us to delete it. Stored on Cloudflare (Workers KV, Durable Objects, R2), in the organization's
-> Google Sheets and in our GitHub repository, which is public: it holds rapper names, countries, user IDs and server
-> membership. This is stated in our privacy policy.
+**Off-platform?** → **Yes** · **30 days or less?** → **No** · **Encrypted at rest?** → **Yes**
 
 **How do users contact you to request deletion of their activity data?**
 
-> With the slash command /borrar-mis-datos (/delete-my-data in English), which deletes their profile, cards, photo and linked
-> data right away; by email at underlegendscontacto@gmail.com; or by asking a league admin in our main server
-> (https://discord.gg/SFVnEmVnKz). We answer within 30 days.
-
-**Are you encrypting the data that you store at rest, as is required by our developer policy?** → **Yes**
-
-(Cierto: Cloudflare, Google, GitHub, Railway y Discord cifran lo que guardan. Que el repositorio sea público es otra cosa, y
-por eso se dice arriba.)
+> They can use the slash command /borrar-mis-datos (in English it is /delete-my-data), and it deletes their profile, cards,
+> photo and linked data right away. If they competed, their rapper name, country and ID stay with the results, but they can
+> ask us to replace the name. They can also send us an email at underlegendscontacto@gmail.com, or ask a league admin in our
+> main server (https://discord.gg/SFVnEmVnKz). We answer within 30 days.
 
 ### Message Content Intent
 
-**Can users opt-out of having their message content data tracked?** → **Yes**. Si hay lugar para explicar:
+**Opt-out?** → **Yes** · **Off-platform?** → **Yes** · **30 days or less?** → **No** · **Encrypted at rest?** → **Yes**
 
-> With /borrar-mis-datos a person goes on an opt-out list: their stored sign-ups, quotes and flagged messages are deleted, and
-> their new sign-ups and chat messages are not stored. If they were a judge, the vote stays without their name or ID. Results
-> of events they competed in and brackets they posted as organizers stay in the league's history; on request we replace the
-> name. Each server's staff can also turn off the daily
-> reading of its general chat.
+**How do users contact you to request deletion of their activity data?**
 
-**Are you storing message content data off-platform (outside of Discord)?** → **Yes**
+> They can use the slash command /borrar-mis-datos (in English it is /delete-my-data). It deletes their profile right away and
+> puts them on an opt-out list. Their stored sign-ups, quotes and flagged messages are deleted in the next update, within a
+> day, and we don't store their new sign-ups or chat messages. The results of the events where they competed stay in the
+> history of the league with their name, country and ID, but they can ask us to replace the name. They can also send us an
+> email at underlegendscontacto@gmail.com, or ask a league admin in our main server (https://discord.gg/SFVnEmVnKz). We answer
+> within 30 days.
 
-**Are you storing user message content data for 30 days or less?** → **No**
+**Will the message content data be used to train machine learning or AI Models?** → **No**
 
-Si hay lugar para explicar:
-
-> Event channels: the bracket and its result, the announcement's data, sign-ups and every version of judges' verdicts are kept
-> as the league's record. The text of sign-ups is on Cloudflare; our public GitHub repository only has the name each person
-> signed up with, their flag, the time and their user ID. General chat
-> of the partner servers, read once a day: we keep counts for 40 days, short quotes used in our website's stories (40 days;
-> in a private archive until the season ends), and messages that report cheating, scams, raids or problems with the league,
-> for staff, until the season ends. The rest is discarded after reading.
-
-**How do users contact you to request deletion of their activity data?** → la misma respuesta de arriba.
-
-**Are you encrypting the data that you store at rest, as is required by our developer policy?** → **Yes**
-
-**Will the message content data be used to train machine learning or AI Models?** → **Yes** (lo decidió Dlx: los dos programas se quedan). Si hay lugar para explicar:
-
-> Yes, only for two very small models of our own, and we ask for your permission to keep them. (1) One matches a name written in
-> a bracket to a player in our registry. It has 17 weights and learns from numbers, such as how many times an account signed up
-> with that name; no message text is stored in it. (2) The other estimates who won a battle from measurements of the event's
-> audio, and learns from the winner the organizer marked in the bracket. We never train language or generative models, we never
-> sell message data, and we never give it to anyone to train theirs. We also use AI providers (Cloudflare and Groq) only to get
-> an answer; their terms say they don't use our data for their own purposes. We can turn both models off if you prefer.
-
-Si la pregunta sólo deja marcar **Yes** o **No**, sin lugar para escribir, pega ese texto al final de «Why do you need the
-Message Content intent?», empezando por «About machine learning:».
+🔴 **Ese «No» es verdad mientras `PERMISO = False` en `bot/modelos_permiso.py`.** Usar una IA para contestar no es
+entrenarla. Si alguna vez algo aprende de los mensajes, primero se pide permiso a Discord y se corrige esta respuesta.
 
 **Why do you need the Message Content intent?**
 
-> Organizers, players and other bots post the league's events as normal messages that are not addressed to our bot. We read:
-> (1) tournament brackets and results, often posted by other bots, to record who competed, advanced and won, live; (2) event
-> announcements, for the public calendar; (3) sign-ups, to know who takes part; (4) judges' verdicts and league tables; (5)
-> links in promotion channels; (6) newcomers' questions and introductions in our main server; (7) answers to our writing
-> games; (8) once a day, each partner server's general chat, for activity counts, stories on our website and reports of
-> cheating or scams (server staff can turn this off); and (9) about once a day, the latest 25 messages of each non-staff text
-> channel in partner servers, to find where brackets are posted; anything that isn't a bracket is discarded. Slash commands can't replace this: the content
-> already exists in those channels, is written by people and bots we don't control, and is edited during the event. We never
-> read direct messages, and we only DM the bot's owner and people who pressed a button asking for a reminder.
+> People post our events as normal messages, and those messages are not for our bot. Organizers write them, players write them,
+> and a lot of times another bot posts them. That is why slash commands can't replace this.
+>
+> We read the brackets and the results, so we know live who competed, who advanced and who won. We also read the event
+> announcements for our calendar, the sign-ups, the judges' verdicts, the league tables, the links in the promotion channels,
+> the beats that play in the events, and the answers to the writing games. In our main server we also read the questions and
+> introductions of new people.
+>
+> Once a day we read the general chat of each partner server for activity counts, for the stories on our website, and to find
+> reports of cheating or scams. The staff of each server can turn this off. Also about once a day, we look at the latest 25
+> messages of the text channels that are not for staff, to find where the brackets are posted. If it is not a bracket, we
+> discard it.
+>
+> We don't train AI models with message content. We had made two very small models of our own. One learned to match a name in a
+> bracket with a player, from numbers like how many times an account signed up with that name. The other was made to estimate
+> who won a battle. Both are turned off, and we won't turn them on without Discord's permission.
 
-**Please provide links to screenshots and/or videos that demonstrate your use case** → captura 1 (parte 3)
+**Links** → los dos de la llave (parte 3).
 
-## 3 · Las dos capturas (las saca Dlx con el teléfono)
+## 3 · Los links que se mandaron
 
-No se pudieron preparar desde acá: la de Discord pide una cuenta adentro del servidor, y la página muestra nombres y caras.
+⚠️ **Los dos mensajes de Discord no se borran hasta que contesten.**
 
-1. **Message Content: la misma llave en los dos lados.** Dos capturas, una al lado de la otra o en el mismo álbum:
-   - En Discord, la llave «19 CUP VALENCIA» de Dimensión del Freestyle:
-     <https://discord.com/channels/1469009547971526659/1470097588635176960/1583948980763500565>. Que se vea el nombre del canal.
-   - En la página, la misma: <https://underlegends.pages.dev/freestyle-rap/llave/825>. Baja hasta la llave.
-2. **Server Members: `/verificar` y `/card` tuyos** en Discord Rap Español: que se vea que el bot sabe tu rol Miembro y tu país.
+1. La respuesta del bot a `/card`, en DRA:
+   <https://discord.com/channels/841017460341604382/1501084645138104340/1585595506694951002>
+2. La llave «19 CUP VALENCIA», en Dimensión del Freestyle:
+   <https://discord.com/channels/1469009547971526659/1470097588635176960/1583948980763500565>
+3. La misma llave en la página: <https://underlegends.pages.dev/freestyle-rap/llave/825>
 
-Son nombres de rapero, que ya son públicos. Que no salga el chat de otra gente ni un correo: recorta.
-
-**Dónde subirlas:** a Google Drive, con **Share → General access → Anyone with the link**. No uses el link de una imagen
-mandada por Discord: vence. Antes de pegarlos, ábrelos en una ventana de incógnito. Un video corto de la pantalla (30
-segundos) sirve igual o mejor: Discord dice que «are especially valuable».
+**La verificación de la app es otra cosa** (App Verification: pasar de 100 servidores, con el documento de identidad de Dlx).
+No hace falta para esta revisión. Al verificarla ya no se puede cambiar el nombre sin el soporte de Discord: antes, decidirlo.
 
 ## 4 · De dónde sale cada respuesta (para la revisión del año que viene)
 
@@ -197,7 +179,7 @@ segundos) sirve igual o mejor: Discord dice que «are especially valuable».
 | La voz: cuándo entra, el 🔴, la entrega | `grabador/index.js:14` (la regla), `:30` (no avisa con un mensaje), `:486` y `:796`; cuánto se oye en la página, `bot/grabados.js:54` |
 | Groq | `bot/decidir_ia.py:838` y, en el motor, `ia.py` (sólo texto) |
 | La IA de Cloudflare | `bot/avisos.js:4707` (afiches) y `:6389` (imágenes que sube la gente), `bot/recibidor.js:291` |
-| Los dos programas que aprenden | `bot/decidir_aprende.py`, `bot/ulaya_aprende.py` |
+| Los dos programas que aprenden, **en pausa** | `bot/modelos_permiso.py` (el interruptor), `bot/decidir_aprende.py`, `bot/ulaya_aprende.py` |
 | Borrar lo de alguien | `bot/bajas.py` (archivos y KV), `bot/worker.js:3868`, `bot/avisos.js:17490`, `bot/olvidar.py` |
 | Los recordatorios por privado | `bot/recordatorios.js`, vigilado por `herramientas/sin_dm.py` |
 
