@@ -17418,6 +17418,32 @@
      "orgs": [],
      "organizador": "",
      "cuentas": {}
+    },
+    "1585499344595853375": {
+     "sv": "SR",
+     "nombre": "Competencia Rango 4.",
+     "mo": "2026-12-24T03:28:20Z",
+     "staff": {
+      "jurado": [
+       "Colesito"
+      ],
+      "host": [
+       "Colesito"
+      ],
+      "dj": [
+       "Colesito"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "Colesito",
+       "id": "790016013680771102"
+      }
+     ],
+     "organizador": "@Colesito",
+     "cuentas": {
+      "Colesito": "790016013680771102"
+     }
     }
    },
    "ver": {
