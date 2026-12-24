@@ -61,7 +61,7 @@ Claude, no Dlx):
 > battles, which become clips on our website, YouTube and Instagram, and (5) offers community features in the servers: live
 > bracket messages, tickets, staff applications, an optional anti-raid, drops and a season pass. People use it through slash
 > commands (/card, /versus, /perfil, /verificar, /crew, /website, /borrar-mis-datos to delete their data), buttons, or by
-> mentioning it. It has no prefix commands. In the few other servers that added it, it only
+> mentioning it. It has no prefix commands. In the other servers that added it (about 10), it
 > answers commands and mentions and reads no message text. Website: https://underlegends.pages.dev
 
 **Do you have a public Privacy Policy telling your users about their data usage?** → **Yes**
@@ -84,7 +84,7 @@ Claude, no Dlx):
 > get all their cards); read the country role each player chose, shown on their card; know which partner servers a player is
 > in, so /card shows the right one; get the avatar for the card; give and remove league roles (rank, level, division); show
 > server staff and organizers; and count the size of the community. We list members by REST every half hour. Besides the
-> partner servers, we check two other servers the bot is in, only to find the account of someone who already competes. We do
+> partner servers, we check five other servers the bot is in, only to find the account and country role of someone who already competes. We do
 > not use Presence. We also receive member join events to welcome newcomers in our main server.
 
 **Please provide links to screenshots and/or videos that demonstrate your use case** → captura 2 (parte 3)
