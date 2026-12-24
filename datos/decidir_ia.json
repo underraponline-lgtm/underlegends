@@ -1,6 +1,6 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-23 11:29 PM ET",
+ "cuando": "2026-12-23 11:42 PM ET",
  "listas": {},
  "podios": {
   "1559254374419529891": {
@@ -431,10 +431,6 @@
   "a5d4a803d3": {
    "porque": "el modelo da 66 de 100: se escribe parecido a su nombre de la Lista (86 %) · su cuenta está en el servidor del evento · la llave lo menciona o lo hizo pasar de ronda con ese nombre · ya está en esa llave con su nombre",
    "r": "Es Lvel"
-  },
-  "aa10b82bd7": {
-   "porque": "el modelo da 86 de 100: en Discord se llama parecido · se escribe parecido a su nombre de la Lista (89 %) · su cuenta está en el servidor del evento · ya está en esa llave con su nombre (no la contesté sola: ya compitió en el #362 con su nombre)",
-   "r": "Es leteletras"
   },
   "aa4108de0a": {
    "porque": "el modelo da 61 de 100: en Discord se llama parecido · un nombre está dentro del otro (40 %) · la bandera coincide con su país · su cuenta está en el servidor del evento",
