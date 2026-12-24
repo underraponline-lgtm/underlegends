@@ -1024,6 +1024,11 @@
    "falla": "el único short, frenado por los revisores (1 por la letra, 0 por el video): vuelve a probar sola cuando cambie el código",
    "avisado": true,
    "dia": "2026-12-24"
+  },
+  "1585781123861061682": {
+   "t": "2026-12-24T22:08",
+   "como": "pedido",
+   "run": 51676271515
   }
  },
  "partes": {
