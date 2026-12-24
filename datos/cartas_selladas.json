@@ -1980,10 +1980,10 @@
    "temporada": "f691dc703c68:91320f70c1cf"
   },
   "Sin Limites": {
-   "competitivo": "15294b264990:f63914e91299",
-   "pais": "e4f8f9efc08f:ce10517e9f04",
-   "servidor": "07cfd967b455:c08044536140:26f01b",
-   "temporada": "fb3fd4a1a89f:91320f70c1cf"
+   "competitivo": "968adeb25733:f63914e91299",
+   "pais": "d3563ce56bc9:ce10517e9f04",
+   "servidor": "0b4ca8dec97b:c08044536140:26f01b",
+   "temporada": "f29b6ded069d:91320f70c1cf"
   },
   "Six": {
    "competitivo": "8573d291b352:f63914e91299",
@@ -2592,5 +2592,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-24T02:31:46+00:00"
+ "cuando": "2026-12-24T04:07:47+00:00"
 }
