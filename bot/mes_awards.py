@@ -14,8 +14,8 @@ CÓMO VA
   1. EL 1º DE CADA MES, desde las 11 AM ET (la primera corrida del día), salen los nominados del mes que terminó: los
      `NOMINADOS` mejores de cada categoría, de los números (`numeros()`). Hasta las 6 PM (`ABRE_H`) Dlx puede sacar a
      alguno desde el Dashboard (`mes_sacar`) y entra el siguiente.
-  2. A LAS 6 PM ABRE LA VOTACIÓN y dura `DIAS_VOTO` días: una encuesta por categoría (`encuestas()`), con las mismas
-     reglas que El Elegido y el ×2 —un voto por cuenta de Discord, se cambia hasta que cierra, las cuentas de menos de
+  2. A LAS 6 PM ABRE LA VOTACIÓN y dura `DIAS_VOTO` días (en enero de 2027, hasta el 10: `DIAS_VOTO_DE`): una encuesta
+     por categoría (`encuestas()`), con las mismas reglas que El Elegido y el ×2 —un voto por cuenta de Discord, se cambia hasta que cierra, las cuentas de menos de
      30 días no votan—. Los votos los guarda el objeto (`bot/avisos.js`, tabla `votos`).
   3. AL CERRAR, el más votado gana. Con menos de `encuestas.MIN_VOTOS` votos gana el primero de los números, y se dice.
      El ganador: la insignia de su categoría (`bot/insignias.py`), Puntos de Tienda (`tienda()`, por `bot/precios.py`),
@@ -84,6 +84,9 @@ SOLO_SV_DESDE = '2026-11'
 NOMINADOS = 5
 #: a qué hora (ET) del día 1 salen los nominados, y a qué hora abre la votación; cuántos días dura
 NOMINA_H, ABRE_H, DIAS_VOTO = 11, 18, 3
+#: 🎄 los meses en que se vota más tiempo, por el mes en que ABRE la votación (Dlx, 24/12/2026: «Del 1 al 10»): en enero
+#: abren juntos los de cada servidor de diciembre y la gala de la T1, y mucha gente está de viaje por las fiestas
+DIAS_VOTO_DE = {'2027-01': 9}
 #: (clave, nombre, de qué) en el orden de la página
 CATS = (('rapero', 'Rapero del mes', 'los puntos de Temporada del mes'),
         ('revelacion', 'Revelación del mes', 'los puntos del mes de los que debutaron ese mes'),
@@ -176,13 +179,18 @@ def nombre_mes(mes):
     return MESES[int(mes[5:7]) - 1]
 
 
+def dias_voto(mes):
+    """Cuántos días se vota lo que abre en `mes` ('AAAA-MM'): `DIAS_VOTO`, salvo los de `DIAS_VOTO_DE`."""
+    return DIAS_VOTO_DE.get(mes, DIAS_VOTO)
+
+
 def tiempos_gala(temp):
     """🏆 `(nominados, abre, cierra)` de la gala de una temporada: el día siguiente al que termina, como un mes (los
-    nominados a las `NOMINA_H` ET, la votación a las `ABRE_H` y `DIAS_VOTO` días)."""
+    nominados a las `NOMINA_H` ET, la votación a las `ABRE_H` y `dias_voto()` días)."""
     _a, f = _fechas()[temp]
     d = dt.date.fromisoformat(f) + dt.timedelta(days=1)
     mes = '%04d-%02d' % (d.year, d.month)
-    return en_et(mes, d.day, NOMINA_H), en_et(mes, d.day, ABRE_H), en_et(mes, d.day + DIAS_VOTO, ABRE_H)
+    return en_et(mes, d.day, NOMINA_H), en_et(mes, d.day, ABRE_H), en_et(mes, d.day + dias_voto(mes), ABRE_H)
 
 
 def _iso(t):
@@ -606,7 +614,7 @@ def correr(aplicar=False, ahora=None, datos=None, votos=None, ajustes=None, niv=
         sacar = [str(x) for x in ms.get('quitar') or []]
     if prev >= DESDE and ahora >= en_et(actual, 1, NOMINA_H):
         m = meses.get(prev)
-        abre, cierra = en_et(actual, 1, ABRE_H), en_et(actual, 1 + DIAS_VOTO, ABRE_H)
+        abre, cierra = en_et(actual, 1, ABRE_H), en_et(actual, 1 + dias_voto(actual), ABRE_H)
         # 🔁 HASTA QUE ABRE, SE RECALCULA EN CADA CORRIDA (pasada del 19/10/2026): las llaves del 31 que se procesan
         # después de las 11 AM del 1 también entran (la madrugada no corre), y lo que Dlx saca entra igual
         if m is None or (ahora < _de_iso(m['abre']) and ajustes_ok):
@@ -1171,11 +1179,20 @@ def _self_check():
         w9g = para_web(r9, dt.datetime(2027, 1, 2, tzinfo=utc))['gala']
         ok(not (r8.get('galas') or {}) and [x['op'] for x in g9['cats']['rapero']['nom']] == ['Bea', 'Ana', 'Cid']
            and g9['cats']['rapero']['nom'][0]['pts'] == 55000 and g9['abre'] == '2027-01-01T23:00:00Z'
-           and g9['cierra'] == '2027-01-04T23:00:00Z' and 'mes:t1:rapero' in [e['id'] for e in e9]
+           and g9['cierra'] == '2027-01-10T23:00:00Z' and 'mes:t1:rapero' in [e['id'] for e in e9]
            and not [e for e in e9 if e['id'].startswith('mes:t1') and e.get('sv')] and w9g['votando'] and w9g['temp'] == 'T1',
            'la gala de la T1: nominados el 1/1 a las 11 AM ET con los números de toda la temporada (octubre y noviembre '
-           'sumados), se vota del 1 al 4 y la vota cualquiera (sin `sv`)', str((g9.get('cats', {}).get('rapero'), w9g.get('votando'))))
-        r10 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 5, tzinfo=utc), datos=datosg,
+           'sumados), se vota del 1 al 10 y la vota cualquiera (sin `sv`)', str((g9.get('cats', {}).get('rapero'), w9g.get('votando'))))
+        # 🎄 en enero de 2027 los de cada servidor también cierran el 10, y el 5 no se cerró nada
+        m9 = (r9.get('meses') or {}).get('2026-12') or {}
+        r5 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 5, tzinfo=utc), datos=datosg,
+                    votos={'mes:t1:rapero': {'Ana': 5, 'Bea': 1}}, ajustes={}, niv=niv)
+        ok(m9.get('abre') == '2027-01-01T23:00:00Z' and m9.get('cierra') == '2027-01-10T23:00:00Z'
+           and not r5['galas']['t1'].get('cerrado') and not r5['meses']['2026-12'].get('cerrado')
+           and dias_voto('2027-01') == 9 and dias_voto('2027-03') == DIAS_VOTO == 3,
+           'en enero de 2027 se vota del 1 al 10 (la gala y los de cada servidor); los demás meses, tres días',
+           str((m9.get('abre'), m9.get('cierra'))))
+        r10 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 11, tzinfo=utc), datos=datosg,
                      votos={'mes:t1:rapero': {'Ana': 5, 'Bea': 1}}, ajustes={}, niv=niv)
         g10 = r10['galas']['t1']
         mg = [x for x in muro(r10) if x.get('gala')]
