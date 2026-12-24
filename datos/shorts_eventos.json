@@ -1005,11 +1005,13 @@
    "t": "2026-12-23T23:23",
    "como": "reintento",
    "run": 51638367439,
-   "falla": "los 2 frenados por los revisores (0 por la letra, 2 por el video): vuelve a probar sola cuando cambie el código",
+   "falla": "salió mal dos veces: los 2 frenados por los revisores (0 por la letra, 2 por el video)",
    "dia": "2026-12-23",
    "avisado": true,
    "causa": "frenados",
-   "run1": 51467617381
+   "run1": 51467617381,
+   "res": "mal",
+   "listos": 0
   },
   "1585698342388768911": {
    "t": "2026-12-24T16:39",
@@ -1047,7 +1049,7 @@
   }
  },
  "motor": {
-  "run": 51628856005,
+  "run": 51638367439,
   "sha": "be672900f30e7deed193e7c14f2994e978574689"
  }
 }
