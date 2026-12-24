@@ -22368,17 +22368,6 @@
     "racha": "1/1"
    }
   },
-  "leletras": {
-   "SR": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 41,
-    "pod": 0,
-    "pts": 625,
-    "racha": "0/0"
-   }
-  },
   "leteletras": {
    "CH": {
     "duelos": "2/3",
@@ -22391,11 +22380,11 @@
    },
    "SR": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
     "ovr": 42,
     "pod": 0,
-    "pts": 1250,
+    "pts": 1875,
     "racha": "0/0",
     "tg": {
      "fund": true

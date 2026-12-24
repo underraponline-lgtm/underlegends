@@ -3,7 +3,7 @@
  "cabecera": ["#", "País", "Raperos", "Puntos", "Eventos", "🥇", "Mejor", "Pts del mejor"],
  "filas": [
   [1, "Argentina", 185, 9014027, 1408, 143, "MCO", 637217],
-  [2, "Chile", 104, 5194395, 831, 108, "Oasis", 822548],
+  [2, "Chile", 104, 5195020, 832, 108, "Oasis", 822548],
   [3, "Venezuela", 65, 4655273, 740, 75, "Makmah", 1136084],
   [4, "Colombia", 83, 4291896, 757, 58, "Vandu", 477154],
   [5, "Perú", 64, 2797667, 634, 27, "Sin Limites", 353531],

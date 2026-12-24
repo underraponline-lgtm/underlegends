@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-24T03:56:03+00:00",
+ "cuando": "2026-12-24T04:22:32+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -3509,7 +3509,7 @@
    "organizador": "- 4 Clasificatorias 12-16 Cupos",
    "orgs": [
     {
-     "n": "Catarsis 🩷",
+     "n": "🔻Catarsis🔻",
      "id": "554330098812059679"
     }
    ],
@@ -3523,7 +3523,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Catarsis 🩷",
+   "autor": "🔻Catarsis🔻",
    "staff_cuentas": {},
    "categoria_id": "1511964043647123527"
   },
@@ -9462,6 +9462,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "SR",
+   "canal": "[📝]inscripciones",
+   "discord_id": "1071185986366742630",
+   "msg_id": "1585511337956475003",
+   "cuando": "2026-12-24T04:16:00"
+  },
   {
    "servidor": "SR",
    "canal": "[📝]inscripciones",
@@ -37454,13 +37461,6 @@
    "discord_id": "1538896358679908437",
    "msg_id": "1570282192972546099",
    "cuando": "2026-11-12T03:40:49"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1514844014325796977",
-   "msg_id": "1570282131790499953",
-   "cuando": "2026-11-12T03:40:34"
   }
  ]
 }
