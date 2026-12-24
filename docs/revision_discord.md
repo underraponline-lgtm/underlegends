@@ -10,7 +10,7 @@ Las respuestas van en inglés porque las lee gente de Discord. **Si el bot cambi
 ## 1 · Qué tocar, paso a paso (unos 20 minutos)
 
 Antes: que la privacidad nueva ya esté en línea. Abre <https://underlegends.pages.dev/privacidad> y mira que diga
-«19 de diciembre de 2026».
+«24 de diciembre de 2026».
 
 1. Entra en <https://discord.com/developers/applications> y abre **UL - Liga Global Web**.
 2. Menú de la izquierda, **General Information**. Baja y pega:
@@ -85,10 +85,7 @@ Claude, no Dlx):
 > in, so /card shows the right one; get the avatar for the card; give and remove league roles (rank, level, division); show
 > server staff and organizers; and count the size of the community. We list members by REST every half hour. Besides the
 > partner servers, we check two other servers the bot is in, only to find the account of someone who already competes. We do
-> not use Presence.
-
-(Si en Railway `BIENVENIDA` vale `1`, agrega al final: «We also receive member join events to welcome newcomers in our main
-server.» El código la trae apagada y desde acá no se ve cómo está.)
+> not use Presence. We also receive member join events to welcome newcomers in our main server.
 
 **Please provide links to screenshots and/or videos that demonstrate your use case** → captura 2 (parte 3)
 
