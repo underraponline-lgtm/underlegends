@@ -424,9 +424,9 @@ def main():
             iso_rol[sv_] = dict(PR.ROLES)
             continue
         rr = s.get('%s/guilds/%s/roles' % (API, gid_), timeout=30)
-        iso_rol[sv_] = {x['id']: PR._iso_del_nombre(x['name'])
+        iso_rol[sv_] = {x['id']: PR.pais_del_rol(x['name'])
                         for x in (rr.json() if rr.status_code == 200 else [])
-                        if PR._iso_del_nombre(x['name'])}
+                        if PR.pais_del_rol(x['name'])}
     paises_de = {}
     for sv_, ms_ in cache.items():
         mp = iso_rol.get(sv_) or {}

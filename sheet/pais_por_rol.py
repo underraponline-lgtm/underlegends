@@ -264,6 +264,42 @@ def _iso_del_nombre(nombre):
     return None
 
 
+# 🌎 EL ROL QUE ES UN PAÍS, CON BANDERA O SIN ELLA (24/12/2026). Dlx: las comunidades «tienen a veces sistema de
+# autorroles, que la gente puede seleccionar sus propios roles de países». Leídos los 26 servidores ese día:
+#   · 60 roles de país SIN bandera que nadie miraba: Cypherhood (22), DDS (20) y Cosmic (18);
+#   · 66 roles CON bandera que no dicen de dónde es nadie y contaban como país: «【🇵🇪/🇨🇱】CAMPEON RB ANDES» daba
+#     Perú a un campeón chileno, «《🇦🇷🇺🇾🇪🇸》PARTICIPANTE UFL ARGENSPAÑA» daba Argentina, «CEO FVS CHILE», «EQUIPO…».
+# Por eso la regla no es «tiene bandera» ni «el texto contiene»: el nombre entero del rol ES el país, y nada más.
+_PALABRAS = {
+    'ar': 'argentina argentino', 'cl': 'chile chileno', 'co': 'colombia colombiano', 've': 'venezuela venezolano',
+    'mx': 'mexico mexicano', 'pe': 'peru peruano', 'uy': 'uruguay uruguayo', 'ec': 'ecuador ecuatoriano',
+    'es': 'espana espanol', 'bo': 'bolivia boliviano', 'py': 'paraguay paraguayo', 'cr': 'costarica costarricense',
+    'pa': 'panama panameno', 'gt': 'guatemala guatemalteco', 'hn': 'honduras hondureno',
+    'sv': 'salvador elsalvador salvadoreno', 'ni': 'nicaragua nicaraguense',
+    'do': 'dominicana dominicano republicadominicana repdominicana rdominicana', 'cu': 'cuba cubano',
+    'pr': 'puertorico puertorriqueno', 'us': 'estadosunidos usa eeuu', 'br': 'brasil brazil brasileno'}
+_PAIS_DE = {w: cc for cc, t in _PALABRAS.items() for w in t.split()}
+
+
+def pais_del_rol(nombre):
+    """El código del país si el rol ES un país (`ECUADOR`, `🇻🇪 ⬌ 𝐕𝐄𝐍𝐄𝐙𝐔𝐄𝐋𝐀`, `🇨🇱`), o `''`.
+
+    Con texto manda el texto (el «España» de LIVONIA lleva 🇪🇦, que es Ceuta y Melilla); la bandera sola vale si es una
+    sola y es de un país que sabemos dibujar. Un título, un equipo o una liga nacional no es un país.
+    """
+    import unicodedata
+    plano = unicodedata.normalize('NFKD', str(nombre or '')).encode('ascii', 'ignore').decode().lower()
+    junto = _re.sub('[^a-z0-9]', '', plano)
+    if junto:
+        return _PAIS_DE.get(junto, '')
+    # letras que no se pueden leer (cirílico, versalitas): no se adivina con la bandera sola
+    if any(c.isalpha() for c in str(nombre or '')):
+        return ''
+    bs = {''.join(chr(ord(c) - 0x1F1E6 + 97) for c in b) for b in _BANDERA.findall(str(nombre or ''))}
+    cc = bs.pop() if len(bs) == 1 else ''
+    return cc if cc in _PAIS_DE.values() else ''
+
+
 def roles_de_otros():
     """{servidor: {discord_id: [iso, ...]}} de FFA y LIVONIA.
 
@@ -297,7 +333,7 @@ def roles_de_otros():
             continue
         mapa = {}
         for x in r.json():
-            c = _iso_del_nombre(x['name'])
+            c = pais_del_rol(x['name'])
             if c:
                 mapa[x['id']] = c
         if not mapa:

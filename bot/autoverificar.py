@@ -63,8 +63,9 @@ GUARDAS
 · EL PAÍS SE ESCRIBE SÓLO SI `Bandera` Y `País` SIGUEN VACÍAS EN LA HOJA
   VIVA, releída antes de escribir: el padrón local es de hace media hora.
   Y la fila se busca por su Discord ID; si dos filas lo tienen, ninguna.
-· DE LOS OTROS SERVIDORES SÓLO VALEN LOS ROLES CON BANDERA EN EL NOMBRE.
-  El texto solo engaña: «usa» está adentro de «Pausa», y USA gana todo.
+· DE LOS OTROS SERVIDORES SÓLO VALE EL ROL QUE **ES** UN PAÍS, con bandera o
+  sin ella (`pais_por_rol.pais_del_rol()`, 24/12/2026). Antes se pedía la
+  bandera: Cypherhood, DDS y Cosmic no la usan, y «【🇵🇪/🇨🇱】CAMPEON» contaba.
 · DOS PAÍSES Y NINGUNO ES USA: NO SE TOCA. Elegir sería adivinar.
 · NUNCA TOCA `Rapero`, NUNCA ESCRIBE UN ID Y NUNCA TUMBA EL CICLO.
 · Lo que hace lo cuenta en el canal de Logs (`alertar.normal`).
@@ -93,6 +94,9 @@ TOPE_PAISES, TOPE_VERIFICAR = 15, 5
 RARO_PAISES, RARO_VERIFICAR = 60, 10
 #: quien no tiene país en ningún servidor se vuelve a mirar pasado esto
 REMIRAR_H = 20
+#: sube cuando cambia QUÉ se lee de los roles: la memoria de antes no vale, porque
+#: contestó «sin país» con otra regla. 2 = los roles sin bandera (24/12/2026)
+REGLA = 2
 
 
 def _ahora():
@@ -231,7 +235,7 @@ def _apodo(m):
 
 def mapas_de_roles(s, guilds):
     """{servidor: {rol_id: código}}. DRA por la tabla de IDs; el resto,
-    sólo roles con bandera en el nombre."""
+    los roles que son un país (`pais_por_rol.pais_del_rol()`)."""
     import pais_por_rol as PR
     out = {}
     for sv, gid in guilds:
@@ -242,8 +246,8 @@ def mapas_de_roles(s, guilds):
         if r.status_code != 200:
             print('   ⚠️ %s: no pude leer los roles (%s)' % (sv, r.status_code))
             continue
-        out[sv] = {x['id']: PR._iso_del_nombre(x['name']) for x in r.json()
-                   if cc_bandera(x['name']) and PR._iso_del_nombre(x['name'])}
+        out[sv] = {x['id']: PR.pais_del_rol(x['name']) for x in r.json()
+                   if PR.pais_del_rol(x['name'])}
     return out
 
 
@@ -264,11 +268,14 @@ def roles_de_pais(s, guilds, mapas, did):
             suyos['DRA'] = cs
     # ⚠️ LOS OTROS SE MIRAN AUNQUE DRA YA DIGA UN PAÍS: «si una de las dos
     # es USA, gana USA», y ese USA puede estar en otro servidor.
-    for sv, gid in guilds:
-        if sv == 'DRA' or sv not in mapas:
-            continue
-        cs = sorted({mapas[sv][x] for x in _roles(miembro(s, gid, did))
-                     if x in mapas[sv]})
+    # ⚡ A la vez y sólo donde hay roles de país (24/12/2026): son ~20 servidores por persona, y de a uno 32 personas
+    # pasaban de minuto y medio. Cada servidor tiene su propio cupo en Discord; si uno falla, levanta igual que antes.
+    from concurrent.futures import ThreadPoolExecutor
+    otros = [(sv, gid) for sv, gid in guilds if sv != 'DRA' and mapas.get(sv)]
+    with ThreadPoolExecutor(6) as ex:
+        ms = list(ex.map(lambda g: miembro(s, g[1], did), otros))
+    for (sv, _), m in zip(otros, ms):
+        cs = sorted({mapas[sv][x] for x in _roles(m) if x in mapas[sv]})
         if cs:
             suyos[sv] = cs
     return suyos, apodo
@@ -409,6 +416,8 @@ def correr(aplicar):
     en_dra = {k for k, v in sd.items() if 'DRA' in (v or [])}
     con_miembro = set(ver['ids'])
     memoria = _json('datos', 'autoverificar.json') or {}
+    if memoria.get('regla') != REGLA:
+        memoria = {}
     saltear = _saltear()
     try:
         import autoidentificar as _AI
@@ -536,7 +545,7 @@ def correr(aplicar):
              if k not in con_pais}
         for p, _ in sin + dudas:
             m[str(p['discord_id'])] = ahora.isoformat(timespec='seconds')
-        _guardar({'sin_pais': m})
+        _guardar({'regla': REGLA, 'sin_pais': m})
     print('   %s: %d país(es) · %d verificado(s) · %d sin país en ningún lado'
           % ('hecho' if aplicar else 'haría', len(escritos),
              len(verificados), len(sin)))
@@ -590,6 +599,15 @@ def _self_check():
        'sin nada: sin país (no se inventa)')
     ok(pais_de({'full': 'X ❓', 'pais': ''}, {'DRA': ['co']}, 'Venezuela', iso)[0] == 've',
        'pais_fijado gana sobre el rol')
+
+    import pais_por_rol as PR
+    sies = {'ECUADOR': 'ec', '𝐂𝐎𝐒𝐓𝐀 𝐑𝐈𝐂𝐀': 'cr', '║ ☀️ ✦ 𝖢𝗈𝗅𝗈𝗆𝖻𝗂𝖺 ✦ ☀️ ║': 'co', '🇻🇪 ⬌ 𝐕𝐄𝐍𝐄𝐙𝐔𝐄𝐋𝐀': 've',
+            '⌜🇪🇦⌟╢España': 'es', 'REPUBLICA DOMINICANA': 'do', '⌜🇩🇴⌟╢R. Dominicana': 'do', 'PANAMÁ': 'pa', '🇨🇱': 'cl'}
+    noes = ['【🇵🇪/🇨🇱】CAMPEON RB ANDES', '🇨🇱 CEO FVS CHILE 🇨🇱', 'EQUIPO COLOMBIA 🇨🇴', 'Pausa', 'Espacio', 'CAMPEÓN NACIONAL『🇨🇱』',
+            '𝐅𝐅𝐒 𝐋𝐄𝐀𝐆𝐔𝐄 𝐂𝐇𝐈𝐋𝐄 🇨🇱', '🇵🇪🇨🇱', '🔥', '']
+    mal_r = [k for k, v in sies.items() if PR.pais_del_rol(k) != v] + [k for k in noes if PR.pais_del_rol(k)]
+    ok(not mal_r, 'el rol que ES un país cuenta con o sin bandera; un título, un equipo o una liga, no  %s' % mal_r)
+    ok({v for v in PR.ROLES.values()} <= set(PR._PALABRAS), 'los países de DRA están todos en la tabla de palabras')
 
     ahora = datetime.datetime(2026, 9, 25, 7, 0, tzinfo=datetime.timezone.utc)
     pad = [{'raw': 'Ana', 'full': 'Ana ❓', 'pais': '', 'discord_id': '1'},
