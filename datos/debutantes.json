@@ -420,7 +420,7 @@
    "n": 804,
    "sv": "UFLUC",
    "vence": "2026-12-24T19:40:43+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Alessan": {
    "avisado": "2026-12-08",
@@ -2057,7 +2057,7 @@
    "n": 804,
    "sv": "UFLUC",
    "vence": "2026-12-24T19:40:43+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Gcnehitor": {
    "avisado": "2026-12-02",
@@ -4949,7 +4949,7 @@
    "n": 804,
    "sv": "UFLUC",
    "vence": "2026-12-24T19:40:43+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Surya": {
    "avisado": "2026-11-09",
