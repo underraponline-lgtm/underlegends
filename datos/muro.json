@@ -1175,10 +1175,6 @@
 "temporada"
 ]
 },
-"julix-x": {
-"rg": "",
-"c": []
-},
 "raizer": {
 "rg": "",
 "c": [
@@ -1246,6 +1242,10 @@
 "servidor",
 "temporada"
 ]
+},
+"julix-x": {
+"rg": "",
+"c": []
 },
 "joshu": {
 "rg": "",
@@ -3045,15 +3045,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-03T05:34:06Z",
-"quien": [
-"PRAISERIZA"
-],
-"rg": "SS",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-11-03T05:34:06Z",
@@ -6669,6 +6660,16 @@
 ],
 "rg": "S",
 "primero": false
+},
+{
+"tipo": "svmeta",
+"t": "2026-12-24T00:05:12Z",
+"sv": "DDF",
+"sem": "2026-12-21",
+"meta": [
+23,
+18
+]
 }
 ],
 "noche_antes": {
@@ -8901,7 +8902,9 @@
 },
 "meta": [
 "2026-12-21",
-[]
+[
+"DDF"
+]
 ],
 "top10": {
 "temporada": [

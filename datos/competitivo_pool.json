@@ -476,11 +476,11 @@
   "tg_c": {
    "bestia": 4,
    "clasico": 4,
-   "dg": 34,
+   "dg": 35,
    "fg": 9,
    "fp": 1,
-   "riv": 26,
-   "venc": 23,
+   "riv": 27,
+   "venc": 24,
    "vengo": 1
   },
   "tg_p": {
@@ -1472,13 +1472,13 @@
   "tg_c": {
    "bestia": 3,
    "clasico": 8,
-   "dg": 108,
+   "dg": 110,
    "fg": 10,
    "fp": 17,
-   "mata": 8,
+   "mata": 9,
    "riv": 126,
    "venc": 83,
-   "vengo": 11
+   "vengo": 12
   },
   "tg_p": {
    "paises": 17,
@@ -4197,7 +4197,7 @@
    "clasico": 3,
    "dg": 14,
    "fp": 3,
-   "riv": 25,
+   "riv": 26,
    "venc": 10
   },
   "tg_p": {

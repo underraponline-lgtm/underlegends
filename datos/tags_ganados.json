@@ -6892,30 +6892,6 @@
    ]
   }
  },
- "eldelosojitoscanabicos": {
-  "temporada": {
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1798062140976
-   ],
-   "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
-    "t1",
-    1798062140976
-   ],
-   "🚪 DEBUT CON CORONA": [
-    "🚪 DEBUT CON CORONA",
-    "t1",
-    1798062140976
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1798062140976
-   ]
-  }
- },
  "eliot": {
   "servidor": {
    "🏅 PODIOS": [
@@ -12864,7 +12840,7 @@
     1793138568927
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x13",
+    "👑 CAMPEÓN x14",
     "t1",
     1793029252929
    ],
@@ -22166,6 +22142,11 @@
     "t1",
     1794541228472
    ],
+   "⚡ RELÁMPAGO": [
+    "⚡ RELÁMPAGO",
+    "t1",
+    1798070800875
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
@@ -22212,7 +22193,7 @@
     1794848577430
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1793029252929
    ],
@@ -24767,6 +24748,11 @@
     "t1",
     1795129672620
    ],
+   "MEDALLERO": [
+    "MEDALLERO",
+    "t1",
+    1798070800875
+   ],
    "SIN FRONTERAS": [
     "SIN FRONTERAS",
     "t1",
@@ -24783,6 +24769,11 @@
     "🏅 PODIOS",
     "t1",
     1793029252929
+   ],
+   "🏅 VITRINA LLENA": [
+    "🏅 VITRINA LLENA",
+    "t1",
+    1798070800875
    ],
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",

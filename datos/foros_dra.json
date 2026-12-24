@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "54f2e36e161588be",
+   "firma": "cf09aa04a37e7ccf",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-22T22:06:32Z",
+   "t": "2026-12-24T00:05:44Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -93,13 +93,13 @@
    "titulo": "[LMTS] Los Mentalistas"
   },
   "Los norteños": {
-   "firma": "4ce71c7004e0ce6c",
+   "firma": "53049ec1078e9952",
    "hilo": "1576720242493755402",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f7cfaf2334.png",
    "img_h": "f7cfaf2334",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-12-22T22:06:38Z",
+   "t": "2026-12-24T00:05:51Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -119,26 +119,26 @@
    "titulo": "[MTR] METRICOS"
   },
   "Rap tico": {
-   "firma": "fac8ef6b402a4e08",
+   "firma": "f94adc8a4c92dc2d",
    "hilo": "1576364950174044361",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/raptico-09817a6cb9.png",
    "img_h": "09817a6cb9",
    "mas": [],
    "msg": "1576364950174044361",
-   "t": "2026-12-22T22:06:34Z",
+   "t": "2026-12-24T00:05:47Z",
    "tags": [
     "1576364129797546091"
    ],
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "9479b663a5b848fd",
+   "firma": "c540c4ba4267cf7c",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-98ef16ae2a.png",
    "img_h": "98ef16ae2a",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-22T22:06:36Z",
+   "t": "2026-12-24T00:05:49Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "d7bd3c830eb472d2",
+ "info_h": "e3c5988f8996fae3",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -446,13 +446,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "46533d1979636f24",
+   "firma": "3c3a1c7da99c5c2b",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-d553922961.png",
-   "img_h": "d553922961",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-be83e42be3.png",
+   "img_h": "be83e42be3",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-12-23T23:01:46Z",
+   "t": "2026-12-24T00:05:42Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -531,13 +531,13 @@
    "titulo": "[CHZ] Chezztyle"
   },
   "DDF": {
-   "firma": "a0f646432b8fa67d",
+   "firma": "8f4b98105b96f8e7",
    "hilo": "1576365158119379016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ddf-6e8ec1404d.png",
    "img_h": "6e8ec1404d",
    "mas": [],
    "msg": "1576365158119379016",
-   "t": "2026-12-22T22:06:40Z",
+   "t": "2026-12-24T00:05:53Z",
    "tags": [
     "1501024626937954375",
     "1576364121161732117"
@@ -558,13 +558,13 @@
    "titulo": "[DDS] Discord Style"
   },
   "DW": {
-   "firma": "74356d411021583e",
+   "firma": "5dad4b05092e8708",
    "hilo": "1576365746517311569",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dw-9db9050283.png",
    "img_h": "9db9050283",
    "mas": [],
    "msg": "1576365746517311569",
-   "t": "2026-12-22T18:38:32Z",
+   "t": "2026-12-24T00:05:56Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -759,5 +759,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-23T23:01:52Z"
+ "t": "2026-12-24T00:05:57Z"
 }
