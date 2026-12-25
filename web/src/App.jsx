@@ -665,8 +665,8 @@ export default function App() {
       // 🔗 y de qué link llegó (21/11/2026, el plan de alcance): `?de=<canal>` —o `utm_source`— en el link que se le pasa a
       // un medio, un aliado o un directorio. Va sólo el canal, nunca nada de quien mira; el primero queda en `lg:de` para
       // saber después de dónde llegó la gente que volvió a jugar. ⚠️ La regla del canal es `CANAL` de bot/avisos.js
-      // un botón del bot (`dc-…`) no es un canal de afuera: ése va en su camino (`anotarLlegada()`)
-      const de = LLEGO_DE.startsWith('dc-') ? '' : LLEGO_DE;
+      // un botón del bot (`dc-…`) o una notificación (`push-…`) no es un canal de afuera: ése va en su camino (`anotarLlegada()`)
+      const de = /^(dc|push)-/.test(LLEGO_DE) ? '' : LLEGO_DE;
       if (de && !localStorage.getItem('lg:de')) localStorage.setItem('lg:de', JSON.stringify({ de, dia: hoy }));
       fetch('/api/avisos/visita', { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify(Object.assign(de ? { de } : {}, sem ? { sem: 1 } : {}, vu >= -1 && vu <= 400 ? { vu } : {})), keepalive: true }).catch(() => {});

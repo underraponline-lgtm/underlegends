@@ -148,6 +148,55 @@ ok(!de(Q).length && !o.pasosPersona(Q).hechos.length, 'olvidar lo borra');
 P.limpiar(o, '2027-02-01');
 ok(!sql.exec('SELECT COUNT(*) AS n FROM pasos').toArray()[0].n && !sql.exec('SELECT COUNT(*) AS n FROM confirmado').toArray()[0].n, 'y lo viejo se va');
 
+// ── 5b. 📚 la temporada entera y la foto de cada semana ─────────────────────────────────────────────────────────────
+const ET = (t) => new Date(t - 5 * 3600000).toISOString().slice(0, 10);
+const en = (d, h, q, ps) => P.anotar(o, { quien: q, p: ps.map((x) => [x, 0]) }, { limpia: (x) => x, dia: ET, ahora: Date.parse(d + 'T' + h + ':00:00Z') });
+en('2026-12-22', '20', Q, ['ranking:· abre', 'ranking:ver llave']);
+en('2026-12-27', '20', Q2, ['llega:dc-evento', 'eventos:· abre', 'eventos:anotarme']);
+en('2026-12-28', '20', Q, ['tienda:· abre']);
+const lunes = Date.parse('2026-12-28T21:00:00Z');
+ok(P.lunesDe('2026-12-27') === '2026-12-21' && P.lunesDe('2026-12-28') === '2026-12-28', 'la semana va de lunes a domingo');
+ok(P.guardarSemana(o, { dia: ET, ahora: lunes }) === '2026-12-21' && P.guardarSemana(o, { dia: ET, ahora: lunes }) === '', 'la semana que terminó se guarda, una sola vez');
+const fs = P.semana(o, '2026-12-21');
+ok(fs && fs.camino.pasos === 5 && fs.camino.personas === 2 && !fs.camino.siguen.some((x) => /tienda/.test(x.que)), 'con lo de esos siete días y nada del lunes siguiente', fs && fs.camino);
+const crudo = sql.exec('SELECT j FROM camino_sem').toArray()[0].j;
+ok(!/\b[0-9]{15,25}\b/.test(crudo) && !crudo.includes(Q), 'sin un solo ID de nadie');
+P.olvidar(o, Q);
+P.limpiar(o, '2027-07-01');
+ok(P.semanas(o).length === 1 && o.pasosSemana('2026-12-21').ok && o.pasosSemana('2026-12-14').error && o.pasosSemana("x' OR 1").error, 'y se queda cuando los pasos se borran');
+ok(P.guardarSemana(o, { dia: ET, ahora: lunes + 14 * 86400000 }) === '', 'una semana sin pasos no se guarda');
+const v0 = Date.parse('2027-01-10T15:00:00Z');
+en('2026-09-22', '20', Q, ['a:uno']); en('2027-01-10', '14', Q, ['a:dos', 'a:tres']);
+ok(JSON.stringify(P.persona(o, Q, { dia: ET, ahora: v0 }).pasos.map((x) => x.que)) === '["a:tres","a:dos","a:uno"]', 'el camino de una persona trae la temporada entera, lo nuevo primero');
+ok(P.PASOS_DIAS >= 190 && A.GUARDA_DIAS === P.PASOS_DIAS, 'se guarda una temporada entera');
+P.limpiar(o, '2027-07-01');
+
+// ── 5c. 👥 por grupos de gente, y el cierre de la temporada ─────────────────────────────────────────────────────────
+const ids = Array.from({ length: 8 }, (_, i) => '70097000000000010' + i);
+const visG = ids.flatMap((q, i) => [{ q, xs: [{ dia: 'a', que: 'llega:instagram.com' }, { dia: 'a', que: 'ranking:· abre' }] }].concat(i < 4 ? [{ q, xs: [{ dia: 'b', que: 'drops:abrir' }] }] : []));
+visG.push({ q: 's:abcdefghij', xs: [{ dia: 'a', que: 'inicio:· abre' }] });
+const gr = Object.fromEntries(P.porGrupos(visG, (q) => (ids.indexOf(q) < 6 ? ['tarjeta'] : ['nuevo']), [[ids[0], 'compitio'], [ids[7], 'compitio']]).map((g) => [g.k, g]));
+ok(gr.todos.personas === 8 && gr.todos.visitas === 12 && gr.todos.vuelve === 50 && gr.todos.compitio === 25 && gr.todos.drop === 50, 'todos: cuántos, visitas, vuelven, compiten y abren Drops', gr.todos);
+ok(gr.tarjeta.personas === 6 && gr.tarjeta.hacen[0][0] === 'ranking:· abre' && gr.tarjeta.hacen[0][1] === 100 && gr.tarjeta.llegan[0][0] === 'llega:instagram.com', 'cada grupo con lo suyo', gr.tarjeta);
+ok(gr.nuevo.personas === 2 && !gr.nuevo.hacen && gr.sin.personas === 1 && !gr.sin.hacen, 'con menos de cinco, sólo cuántos: no se puede saber quién');
+sql.exec('DELETE FROM jugo_temp'); sql.exec("INSERT INTO persona (k, v, t) VALUES ('p:ana', ?, 0), ('p:bea', ?, 0)", JSON.stringify({ n: 'Ana', cs: ['servidor'], vs: { t: { pts: 900 } } }), JSON.stringify({ n: 'Bea', cs: [] }));
+o.guardar('roles_dir', { t: 0, dir: [{ id: ids[0], n: 'Ana', k: 'ana' }, { id: ids[1], n: 'Bea', k: 'bea' }] });
+sql.exec("INSERT INTO crew_miembros (k, crew, rol, quien, desde) VALUES ('ana', 'c1', 'miembro', ?, 0)", ids[0]);
+let mg = o.pasosGrupos(ids);
+ok(JSON.stringify(mg.get(ids[0])) === '["tarjeta","mira","top","crew"]' && JSON.stringify(mg.get(ids[1])) === '["nuevo"]' && JSON.stringify(mg.get(ids[5])) === '["nuevo"]', 'cada uno cae en su grupo', [...mg]);
+const colsJ = sql.exec("SELECT name FROM pragma_table_info('jugo_temp')").toArray().map((x) => x.name);
+ok(colsJ.includes('eventos') && colsJ.includes('quien') && colsJ.includes('temp'), 'los eventos salen de jugo_temp', colsJ);
+en('2027-01-30', '20', ids[0], ['ranking:· abre']); en('2027-01-31', '20', ids[0], ['tienda:· abre']);
+const T1 = Date.parse('2027-01-31T21:00:00Z'), DIA = 86400000;
+o.guardar('pasos_temp', null);
+ok(P.cerrarTemporada(o, { dia: ET, ahora: T1, temp: 't1' }) === '' && P.cerrarTemporada(o, { dia: ET, ahora: T1, temp: 't1' }) === '' && !P.semana(o, 't1'), 'con la misma temporada no se cierra nada');
+ok(P.cerrarTemporada(o, { dia: ET, ahora: T1 + DIA, temp: 't2' }) === '' && P.semana(o, 't1').camino.pasos === 2 && P.semana(o, 't1').grupos.length === P.GRUPOS.length, 'al cambiar, queda la foto de la temporada por grupos', P.semana(o, 't1') && P.semana(o, 't1').camino);
+ok(P.cerrarTemporada(o, { dia: ET, ahora: T1 + 20 * DIA, temp: 't2' }) === '' && de(ids[0]).length === 2, 'los 35 días siguientes todavía se puede pedir lo de alguien');
+const corteT = P.cerrarTemporada(o, { dia: ET, ahora: T1 + 37 * DIA, temp: 't2' });
+P.limpiar(o, corteT);
+ok(corteT === '2027-02-01' && !de(ids[0]).length && P.semana(o, 't1').ok !== false && o.pasosSemana('t1').ok && o.pasosSemana('t1').semanas.includes('t1'), 'después lo de cada uno se borra y el resumen se queda', corteT);
+ok(!/\b[0-9]{15,25}\b/.test(sql.exec("SELECT j FROM camino_sem WHERE sem = 't1'").toArray()[0].j), 'la foto de la temporada tampoco trae IDs');
+
 // ── 6. los botones del bot, con su marca ────────────────────────────────────────────────────────────────────────
 ok(V.conOrigen('https://underlegends.pages.dev/?drops=1', 'Ver en la página') === 'https://underlegends.pages.dev/?drops=1&de=dc-ver-en-la-pagina'
   && V.conOrigen('https://underlegends.pages.dev/#/ranking', '🏆 Ranking') === 'https://underlegends.pages.dev/?de=dc-ranking#/ranking'

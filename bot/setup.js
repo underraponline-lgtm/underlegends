@@ -32,7 +32,7 @@ import { DUENO, APP_ID, NIVELES_CHAT, CFG_BASE, chatGeneralDe, categoriasStaff, 
   PATRON_VEREDICTOS, NO_VEREDICTOS, conNuevos } from './avisos.js';
 // 🧱 las piezas V2 (el texto, el separador, el recuadro, la miniatura, la sección) y los colores de la marca viven en
 // `bot/vista.js` desde el 20/11/2026: el resto del bot pasó a V2 con las mismas. Las de acá eran idénticas
-import { T, SEP, caja, mini, seccion, COLOR } from './vista.js';
+import { T, SEP, caja, mini, seccion, COLOR, conOrigen } from './vista.js';
 
 const API = 'https://discord.com/api/v10';
 const UA = 'DiscordBot (https://underlegends.pages.dev, 1)';
@@ -393,7 +393,7 @@ export function estadoLiga(gid, meta, SERVIDORES) {
 // ── 🖼️ LAS PANTALLAS (componentes V2: sin `content`, todo en un contenedor) ────────────────────────────────────────
 const fila = (...c) => ({ type: 1, components: c.filter(Boolean) });
 const boton = (label, a, x, style = 2, extra) => Object.assign({ type: 2, style, label, custom_id: idSu(a, x) }, extra || {});
-const enlace = (label, url) => ({ type: 2, style: 5, label, url });
+const enlace = (label, url) => ({ type: 2, style: 5, label, url: conOrigen(url, label) });
 const canalSel = (a, x, def, placeholder, max = 1) => {
   const dv = (Array.isArray(def) ? def : [def]).filter((d) => /^\d{15,22}$/.test(String(d || ''))).slice(0, max)
     .map((id) => ({ id: String(id), type: 'channel' }));

@@ -20,8 +20,25 @@
 //    activo y no lo hizo, que es lo más cerca que se llega sin una prueba A/B.
 //
 // 💸 Un paso es UNA fila (la clave empieza por el día: leer una semana es un tramo seguido, sin índice aparte). Los de la página
-// viajan con los toques, que ya salían de a tandas: no hay un pedido por paso.
-export const PASOS_DIAS = 35;
+// viajan con los toques, que ya salían de a tandas: no hay un pedido por paso. El segundo índice (`pasos_q`) es para una
+// persona sola: con la temporada entera, buscarla día por día eran 200 consultas.
+//
+// 📚 CUÁNTO DURA (25/12/2026, Dlx: «que dura 35 días… debería de durar la temporada completa. Y también algo histórico»):
+//   · el camino de cada persona, mientras dura la temporada. Al cambiar de temporada quedan `CIERRE_DIAS` para pedir algo de
+//     alguien, y se borra (Dlx, el mismo día: «al final de la temporada no tengamos el dato individual de cada uno… es mejor
+//     que haya como un resumen, y que separemos diferentes people: con tarjeta, competitivas, que están en el top, del crew»)
+//   · y para siempre, una foto de cada semana y una de la temporada (`camino_sem`), por GRUPOS de gente (`porGrupos()`):
+//     sólo números, nunca de quién
+//: el techo, por si una temporada no cierra: son 6 meses. Lo dice /privacidad
+export const PASOS_DIAS = 200;
+//: «qué va junto con qué» y los Drops del chat miran esto: lo de hace medio año ya no dice cómo es la gente hoy
+export const JUNTO_DIAS = 90;
+//: lo que queda después de cerrar la temporada, antes de borrar lo de cada uno (lo que miran las cuentas del Dashboard)
+export const CIERRE_DIAS = 35;
+//: con menos gente que esto, de un grupo se guarda sólo cuántos eran: con tres, «qué hacen» diría quién
+export const MIN_GRUPO = 5;
+//: la foto de la temporada mira hasta acá, de lo más nuevo para atrás: el objeto tiene 128 MB (`r.dias` dice cuántos entraron)
+export const MAX_FOTO = 120000;
 /** pasos por persona (o pestaña) y por día, y de todos: arriba de eso es alguien jugando con la ruta */
 export const MAX_CADENA = 800;
 export const MAX_DIA = 40000;
@@ -36,6 +53,8 @@ export const ENTRA = 'cuenta:· entra con su cuenta';
 export function tablas(sql) {
   sql.exec("CREATE TABLE IF NOT EXISTS pasos (dia TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL, t INTEGER NOT NULL, por TEXT NOT NULL, "
     + "que TEXT NOT NULL, lu TEXT NOT NULL DEFAULT '', PRIMARY KEY (dia, q, n)) WITHOUT ROWID");
+  sql.exec('CREATE INDEX IF NOT EXISTS pasos_q ON pasos (q, dia)');
+  sql.exec('CREATE TABLE IF NOT EXISTS camino_sem (sem TEXT PRIMARY KEY, j TEXT NOT NULL) WITHOUT ROWID');
   sql.exec('CREATE TABLE IF NOT EXISTS pasos_dia (dia TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID');
   sql.exec('CREATE TABLE IF NOT EXISTS confirmado (dia TEXT NOT NULL, que TEXT NOT NULL, quien TEXT NOT NULL, PRIMARY KEY (dia, que, quien)) WITHOUT ROWID');
 }
@@ -191,7 +210,7 @@ export const METAS = [
 export const MIN_GENTE = 10;
 
 /**
- * 🔗 QUÉ VA JUNTO CON QUÉ, por día (pura): `filas` son `[quien, dia, que]` (las `acciones` y los `hechos` de 35 días). Para cada
+ * 🔗 QUÉ VA JUNTO CON QUÉ, por día (pura): `filas` son `[quien, dia, que]` (las `acciones` y los `hechos` de `JUNTO_DIAS`). Para cada
  * meta y cada acción: de los que hicieron la acción por primera vez, cuántos hicieron la meta en los `ventana` días SIGUIENTES
  * (`si`), contra los que estuvieron activos y nunca hicieron esa acción (`no`, desde su primer día). `veces` es cuánto más.
  * Quien no tuvo todavía la ventana entera no cuenta: diría «no lo hizo» de alguien que tiene días por delante.
@@ -253,7 +272,48 @@ export function trasAviso(envios, filas) {
   return [...m.values()].sort((a, b) => b.n - a.n).map((x) => ({ tipo: x.tipo, n: x.n, hizo: pct(x.hizo, x.n), va: mayores(x.va, 3) }));
 }
 
-const filasDe = (o, desde) => o.sql.exec('SELECT dia, q, n, t, por, que, lu FROM pasos WHERE dia > ? ORDER BY dia, q, n', desde).toArray();
+/** los grupos de gente, en el orden en que se leen. Una persona puede estar en varios */
+export const GRUPOS = [['todos', 'Todos, con cuenta'], ['top', 'Top 50 de la Temporada'], ['competitivo', 'Competitivos (10 eventos o más)'], ['tarjeta', 'Con tarjeta'],
+  ['crew', 'En una crew'], ['premium', 'Con Premium'], ['mira', 'Con tarjeta, sin competir todavía'], ['nuevo', 'Sin tarjeta todavía'], ['sin', 'Sin entrar con su cuenta']];
+
+/**
+ * 👥 Lo mismo, por grupos de gente (pura): cuántos son, cuántas visitas, cuántos volvieron otro día, compitieron o abrieron un
+ * Drop, qué hacen más (en % de personas), de dónde llegan y dónde se van. `de(q)` da los grupos de alguien; `hechos` son
+ * `[quien, que]`. Una pestaña sin cuenta va en `sin`.
+ */
+export function porGrupos(vs, de, hechos = []) {
+  const m = new Map(GRUPOS.map(([k]) => [k, { qs: new Map(), vis: 0, pasos: 0, que: new Map(), llega: new Map(), fin: new Map(), drop: new Set() }]));
+  for (const v of vs) {
+    for (const g of v.q.startsWith('s:') ? ['sin'] : ['todos'].concat(de(v.q) || [])) {
+      const x = m.get(g);
+      if (!x) continue;
+      if (!x.qs.has(v.q)) x.qs.set(v.q, new Set());
+      x.vis += 1; x.pasos += v.xs.length;
+      for (const p of v.xs) {
+        x.qs.get(v.q).add(p.dia);
+        const donde = p.que.startsWith('llega:') ? x.llega : x.que;
+        if (p.que === ENTRA) continue;
+        if (!donde.has(p.que)) donde.set(p.que, new Set());
+        donde.get(p.que).add(v.q);
+        if (/^(drops:abrir|discord:btn d[ud]\b)/.test(p.que)) x.drop.add(v.q);
+      }
+      const u = v.xs[v.xs.length - 1];
+      if (u && u.que !== ENTRA) x.fin.set(u.que, (x.fin.get(u.que) || 0) + 1);
+    }
+  }
+  const compitio = new Set(hechos.filter((h) => h[1] === 'compitio').map((h) => h[0]));
+  return GRUPOS.map(([k, nombre]) => {
+    const x = m.get(k), n = x.qs.size;
+    if (n < MIN_GRUPO) return { k, nombre, personas: n };
+    const tops = (mm, c) => mayores(new Map([...mm].map(([q, s]) => [q, s.size])), c).map(([q, c2]) => [q, pct(c2, n)]);
+    return { k, nombre, personas: n, visitas: x.vis, pasos: x.pasos,
+      vuelve: pct([...x.qs.values()].filter((d) => d.size > 1).length, n),
+      compitio: k === 'sin' ? null : pct([...x.qs.keys()].filter((q) => compitio.has(q)).length, n), drop: pct(x.drop.size, n),
+      hacen: tops(x.que, 8), llegan: tops(x.llega, 5), terminan: mayores(x.fin, 4).map(([q, c]) => [q, pct(c, x.vis)]) };
+  });
+}
+
+const filasDe = (o, desde, hasta) => o.sql.exec('SELECT dia, q, n, t, por, que, lu FROM pasos WHERE dia > ? AND dia <= ? ORDER BY dia, q, n', desde, hasta).toArray();
 
 /** 🐉 Los Drops del chat: cuántos cayeron, se reclamaron y se abrieron, y qué hizo después quien se los llevó. Sólo números */
 export function dropsDelChat(o, filas, desdeT) {
@@ -278,9 +338,13 @@ export function dropsDelChat(o, filas, desdeT) {
 }
 
 /** 📊 Todo junto, sólo números (lo guarda media hora quien llama): lo piden el Dashboard y `herramientas/que_lleva_a_que.py` */
-export function resumen(o, { dia, ahora = Date.now() }) {
-  const d7 = dia(ahora - 7 * DIA_MS), d35 = dia(ahora - PASOS_DIAS * DIA_MS);
-  const filas = filasDe(o, d7);
+export function resumen(o, { dia, ahora = Date.now(), dias = 7 }) {
+  const hoy = dia(ahora), d7 = dia(ahora - dias * DIA_MS), dJ = dia(ahora - JUNTO_DIAS * DIA_MS);
+  const filas = filasDe(o, d7, hoy);
+  const vs = visitas(filas);
+  const ids = [...new Set(filas.map((f) => f.q).filter((q) => ID.test(q)))];
+  const de = o.pasosGrupos ? o.pasosGrupos(ids, ahora) : new Map();
+  const hechosSem = o.sql.exec('SELECT quien, que FROM confirmado WHERE dia > ? AND dia <= ?', d7, hoy).toArray().map((f) => [String(f.quien), f.que]);
   let envios = [];
   try {
     // la hora es la del HILO (cuándo le llegó), no la del aviso
@@ -294,23 +358,73 @@ export function resumen(o, { dia, ahora = Date.now() }) {
     }
   } catch (e) { envios = []; }
   // un aviso de antes de que se guardaran los pasos diría «no hizo nada»: sólo los de después
-  const t0 = (o.sql.exec('SELECT MIN(t) AS t FROM pasos').toArray()[0] || {}).t || ahora;
-  const junto = o.sql.exec('SELECT quien, dia, que FROM acciones WHERE dia > ?', d35).toArray().map((f) => [String(f.quien), f.dia, f.que])
-    .concat(o.sql.exec('SELECT quien, dia, que FROM confirmado WHERE dia > ?', d35).toArray().map((f) => [String(f.quien), f.dia, 'hecho:' + f.que]));
-  return { t: ahora, desde: t0, dias: 7, camino: camino(visitas(filas)), avisos: trasAviso(envios.filter((e) => e.t >= t0), filas),
-    chat: dropsDelChat(o, filasDe(o, d35), ahora - PASOS_DIAS * DIA_MS), junto: correlacion(junto, dia(ahora)), junto_dias: PASOS_DIAS };
+  const t0 = (o.sql.exec('SELECT t FROM pasos ORDER BY dia, q, n LIMIT 1').toArray()[0] || {}).t || ahora;
+  const junto = o.sql.exec('SELECT quien, dia, que FROM acciones WHERE dia > ? AND dia <= ?', dJ, hoy).toArray().map((f) => [String(f.quien), f.dia, f.que])
+    .concat(o.sql.exec('SELECT quien, dia, que FROM confirmado WHERE dia > ? AND dia <= ?', dJ, hoy).toArray().map((f) => [String(f.quien), f.dia, 'hecho:' + f.que]));
+  return { t: ahora, desde: t0, dias, camino: camino(vs), grupos: porGrupos(vs, (q) => de.get(q), hechosSem), avisos: trasAviso(envios.filter((e) => e.t >= t0), filas),
+    chat: dropsDelChat(o, filasDe(o, dJ, hoy), ahora - JUNTO_DIAS * DIA_MS), junto: correlacion(junto, hoy), junto_dias: JUNTO_DIAS };
+}
+
+// ── 📚 el histórico: una foto por semana, para siempre ──────────────────────────────────────────────────────────────
+/** El lunes de la semana de un día «2026-12-25». Pura. */
+export function lunesDe(d) {
+  const t = Date.parse(d + 'T12:00:00Z');
+  return new Date(t - ((new Date(t).getUTCDay() + 6) % 7) * DIA_MS).toISOString().slice(0, 10);
+}
+/**
+ * La semana que terminó el domingo, guardada una sola vez: el `resumen()` de esos siete días, más corto. Son números de todos
+ * juntos, sin un solo ID, así que se quedan cuando los pasos se borran. La corre la limpieza de cada hora: un pedido de una
+ * fila, y el lunes a la madrugada, el resumen. Devuelve la semana si la guardó.
+ */
+export function guardarSemana(o, { dia, ahora = Date.now() }) {
+  const lunes = Date.parse(lunesDe(dia(ahora)) + 'T12:00:00Z');
+  const sem = new Date(lunes - 7 * DIA_MS).toISOString().slice(0, 10), dom = new Date(lunes - DIA_MS).toISOString().slice(0, 10);
+  if (o.sql.exec('SELECT 1 AS x FROM camino_sem WHERE sem = ?', sem).toArray().length) return '';
+  if (!o.sql.exec('SELECT 1 AS x FROM pasos_dia WHERE dia >= ? AND dia <= ? LIMIT 1', sem, dom).toArray().length) return '';
+  // el domingo a las 7 PM del este: `dia()` da ese domingo, en invierno y en verano
+  const r = resumen(o, { dia, ahora: Date.parse(dom + 'T23:30:00Z') });
+  r.camino.siguen = r.camino.siguen.slice(0, 25);
+  r.camino.llegan = r.camino.llegan.slice(0, 25);
+  r.camino.terminan = r.camino.terminan.slice(0, 10);
+  r.junto = r.junto.map((m) => Object.assign({}, m, { mas: m.mas.slice(0, 8), menos: m.menos.slice(0, 3) }));
+  o.sql.exec('INSERT OR IGNORE INTO camino_sem (sem, j) VALUES (?, ?)', sem, JSON.stringify(r));
+  return sem;
+}
+/**
+ * 🏁 El cambio de temporada: la foto de la que terminó (`t1`), y desde ese día se cuentan los `CIERRE_DIAS`. Devuelve desde qué
+ * día se puede borrar lo de cada persona, o ''. `temp` es la temporada en curso.
+ */
+export function cerrarTemporada(o, { dia, ahora = Date.now(), temp }) {
+  const st = o.leer('pasos_temp');
+  if (!st || !st.temp) { o.guardar('pasos_temp', { temp }); return ''; }
+  if (st.temp !== temp) {
+    let suma = 0, dias = 0;
+    for (const f of o.sql.exec('SELECT dia, n FROM pasos_dia ORDER BY dia DESC').toArray()) {
+      suma += Number(f.n) || 0;
+      if (suma > MAX_FOTO) break;
+      dias = Math.round((Date.parse(dia(ahora) + 'T12:00:00Z') - Date.parse(f.dia + 'T12:00:00Z')) / DIA_MS) + 1;
+    }
+    const r = resumen(o, { dia, ahora, dias: Math.max(1, dias) });
+    r.avisos = [];
+    o.sql.exec('INSERT OR IGNORE INTO camino_sem (sem, j) VALUES (?, ?)', String(st.temp), JSON.stringify(r));
+    o.guardar('pasos_temp', { temp, corte: dia(ahora), t: ahora });
+    return '';
+  }
+  return st.corte && ahora > Number(st.t) + CIERRE_DIAS * DIA_MS ? String(st.corte) : '';
+}
+/** Las fotos guardadas: las temporadas primero, después las semanas, de la más nueva a la más vieja */
+export const semanas = (o) => o.sql.exec('SELECT sem FROM camino_sem ORDER BY sem DESC LIMIT 300').toArray().map((f) => String(f.sem));
+/** La foto de una semana, o null */
+export function semana(o, sem) {
+  const f = /^(\d{4}-\d{2}-\d{2}|t\d{1,3})$/.test(String(sem || '')) ? o.sql.exec('SELECT j FROM camino_sem WHERE sem = ?', String(sem)).toArray()[0] : null;
+  return f ? Object.assign(JSON.parse(f.j), { sem: String(sem) }) : null;
 }
 
 /** 🔎 El camino de UNA persona, para Dlx (lo dice /privacidad): sus últimos pasos, del más nuevo al más viejo, y lo confirmado */
 export function persona(o, quien, { dia, ahora = Date.now(), tope = 400 } = {}) {
   if (!ID.test(String(quien || ''))) return { error: 'faltan datos' };
-  const pasos = [];
-  for (let i = 0; i < PASOS_DIAS && pasos.length < tope; i++) {
-    const d = dia(ahora - i * DIA_MS);
-    if (pasos.length && pasos[pasos.length - 1].dia === d) continue;
-    for (const f of o.sql.exec('SELECT dia, t, por, que, lu FROM pasos WHERE dia = ? AND q = ? ORDER BY n DESC LIMIT 200', d, String(quien)).toArray()) pasos.push(f);
-  }
-  const d35 = dia(ahora - PASOS_DIAS * DIA_MS);
+  const pasos = o.sql.exec('SELECT dia, t, por, que, lu FROM pasos WHERE q = ? ORDER BY dia DESC, n DESC LIMIT ?', String(quien), tope).toArray();
+  const d35 = dia(ahora - 35 * DIA_MS);
   return { ok: true, pasos: pasos.slice(0, tope),
     // lo de antes de que se guardara el orden: qué hizo cada día
     dias: o.sql.exec('SELECT dia, que, por FROM acciones WHERE quien = ? AND dia > ? ORDER BY dia DESC, que', String(quien), d35).toArray().slice(0, 600),

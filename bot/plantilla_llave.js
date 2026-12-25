@@ -76,7 +76,7 @@ export const PLANTILLA_MSG = {
           "emoji": {
             "name": "📖"
           },
-          "url": "https://underlegends.pages.dev/freestyle-rap/guia/organizar"
+          "url": "https://underlegends.pages.dev/freestyle-rap/guia/organizar?de=dc-plantilla-llave"
         }
       ]
     }

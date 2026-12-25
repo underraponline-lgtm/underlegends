@@ -14,6 +14,7 @@ import * as PRG from './premium_regalos.js';
 import * as VW from './verificar_web.js';
 import * as VD from './verificar_dc.js';
 import * as V from './vista.js';
+V.MARCA.si = false;   // 👣 las direcciones, sin su `?de=dc-…`: la marca la mira pasos_prueba.mjs
 
 let fallas = 0, bien = 0;
 const ok = (c, t, extra) => {

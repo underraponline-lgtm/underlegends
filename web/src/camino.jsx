@@ -16,7 +16,7 @@ const AVISO = { dia: 'Su drop del día', drop: 'Un Drop', racha: 'La racha', gan
 export function nombrePaso(k, A) {
   const i = String(k).indexOf(':');
   const s = i < 0 ? 'otra' : k.slice(0, i), e = i < 0 ? k : k.slice(i + 1);
-  if (s === 'llega') return e.startsWith('dc-') ? 'Llega desde Discord: «' + e.slice(3).replace(/-/g, ' ') + '»' : e === 'directo' ? 'Llega directo' : 'Llega desde ' + e;
+  if (s === 'llega') return e.startsWith('push-') ? 'Llega desde una notificación: «' + e.slice(5) + '»' : e.startsWith('dc-') ? 'Llega desde Discord: «' + e.slice(3).replace(/-/g, ' ') + '»' : e === 'directo' ? 'Llega directo' : 'Llega desde ' + e;
   if (s === 'cuenta' && e.startsWith('· entra')) return 'Entra con su cuenta';
   if (s === 'discord') return DC[e] || (e.startsWith('cmd ') ? '/' + e.slice(4) : A.nombreAccion(e.replace(/^(btn|mod) /, '$1:')).replace(/^(btn|mod):/, 'Discord: '));
   if (e === '· abre') return 'Abre ' + A.nombreSecc(s);
@@ -36,7 +36,7 @@ function Llegan({ xs, A }) {
   );
 }
 
-function Despues({ xs, A }) {
+function Despues({ xs, dias, A }) {
   const [k, setK] = useState('');
   if (!xs.length) return <p className="pronto-p">Todavía no hay pasos guardados.</p>;
   const x = xs.find((y) => y.que === k) || xs[0];
@@ -48,7 +48,7 @@ function Despues({ xs, A }) {
         {x.va.map(([q, n, p]) => <li key={q}><span>{nombrePaso(q, A)}</span><i aria-hidden="true"><u style={{ width: p + '%' }} /></i><b>{pc(p)}</b></li>)}
         <li className="fin"><span>Se va</span><i aria-hidden="true"><u style={{ width: x.fin_p + '%' }} /></i><b>{pc(x.fin_p)}</b></li>
       </ol>
-      <p className="nc-p">{num(x.personas)} {x.personas === 1 ? 'persona o pestaña' : 'personas o pestañas'}, {num(x.n)} {x.n === 1 ? 'vez' : 'veces'} en 7 días.</p>
+      <p className="nc-p">{num(x.personas)} {x.personas === 1 ? 'persona o pestaña' : 'personas o pestañas'}, {num(x.n)} {x.n === 1 ? 'vez' : 'veces'} en {num(dias)} días.</p>
     </div>
   );
 }
@@ -77,13 +77,13 @@ function Junto({ ms, dias, A }) {
   );
 }
 
-function Hacen({ chat, avisos }) {
+function Hacen({ chat, avisos, dias }) {
   const c = chat;
   const pasos = c ? [['Cayeron', c.cayeron], ['Reclamados', c.reclamados], ['Abiertos', c.abiertos], ['Entraron a la página', c.pagina], ['Hicieron otra cosa', c.siguieron], ['Se verificaron', c.verificaron], ['Compitieron', c.compitieron]] : [];
   const tope = Math.max(1, ...pasos.map((p) => p[1] || 0));
   return (
     <div className="cm-2">
-      {c ? <div><h4 className="nc-t">Los Drops de los chats · 35 días</h4>
+      {c ? <div><h4 className="nc-t">Los Drops de los chats · {dias} días</h4>
         <ol className="cm-v">{pasos.map(([t, n]) => <li key={t}><span>{t}</span><i aria-hidden="true"><u style={{ width: ((100 * (n || 0)) / tope).toFixed(1) + '%' }} /></i><b>{num(n)}</b></li>)}</ol>
         <p className="nc-p">La página y lo que hicieron después se saben desde el 25/12.</p></div> : null}
       <div><h4 className="nc-t">Después de un aviso en su hilo</h4>
@@ -94,20 +94,53 @@ function Hacen({ chat, avisos }) {
   );
 }
 
+/** 👥 Lo mismo, por grupos de gente (Dlx, 25/12/2026: «que separemos diferentes people: con tarjeta, competitivas, del top, del crew») */
+function Grupos({ gs, A }) {
+  const con = gs.filter((g) => g.hacen);
+  const [k, setK] = useState('');
+  if (!con.length) return <p className="pronto-p">Todavía falta gente: se piden 5 por grupo.</p>;
+  const x = con.find((g) => g.k === k) || con[0];
+  const lista = (xs) => xs.map(([q, p]) => <li key={q}><span>{nombrePaso(q, A)}</span><i aria-hidden="true"><u style={{ width: p + '%' }} /></i><b>{pc(p)}</b></li>);
+  return (
+    <div className="cm-g">
+      <div className="cm-t" role="table" aria-label="Los grupos de gente">
+        <div className="cm-f cm-cab" role="row"><span role="columnheader">Grupo</span><span role="columnheader">Personas</span><span role="columnheader">Vuelven</span><span role="columnheader">Compiten</span><span role="columnheader">Drops</span></div>
+        {gs.map((g) => <div className="cm-f" role="row" key={g.k}><b role="cell">{g.nombre}</b><span role="cell">{num(g.personas)}</span>
+          <span role="cell">{g.hacen ? pc(g.vuelve) : '—'}</span><span role="cell">{g.hacen && g.compitio != null ? pc(g.compitio) : '—'}</span><span role="cell">{g.hacen ? pc(g.drop) : '—'}</span></div>)}
+      </div>
+      <label className="cm-sel"><span>Qué hacen más</span>
+        <select value={x.k} onChange={(e) => setK(e.target.value)}>{con.map((g) => <option key={g.k} value={g.k}>{g.nombre}</option>)}</select></label>
+      <div className="cm-2">
+        <div><h4 className="nc-t">Lo que más usan</h4><ol className="cm-v">{lista(x.hacen)}</ol></div>
+        <div>{x.llegan.length ? <><h4 className="nc-t">De dónde llegan</h4><ol className="cm-v">{lista(x.llegan)}</ol></> : null}
+          <h4 className="nc-t">Lo último antes de irse</h4><ol className="cm-v">{lista(x.terminan)}</ol></div>
+      </div>
+      <p className="nc-p">Una persona puede estar en varios grupos. Con menos de 5 se dice sólo cuántas son.</p>
+    </div>
+  );
+}
+
 /** Las cuatro preguntas. `A`: `{nombreAccion, nombreSecc, corto}` del Dashboard */
 export function QueLleva({ A }) {
   const [r, setR] = useState(null);
-  useEffect(() => { let v = true; pedir().then((x) => { if (v) setR(x || false); }); return () => { v = false; }; }, []);
+  // 📚 '' es la de ahora; una fecha o «t1», la foto de esa semana o temporada (25/12/2026): sólo números, y no se borra
+  const [sem, setSem] = useState('');
+  const [sems, setSems] = useState([]);
+  useEffect(() => { let v = true; pedir(sem ? { sem } : null).then((x) => { if (!v) return; setR(x || false); if (x && x.semanas) setSems(x.semanas); }); return () => { v = false; }; }, [sem]);
   if (r === null) return <p className="pronto-p">Buscando…</p>;
   if (!r || !r.ok) return <p className="pronto-p">No llegó. Recarga en un momento.</p>;
   const c = r.camino;
   return (
     <div className="cm">
-      <p className="db-tx"><b>{num(c.pasos)}</b> pasos en 7 días, de <b>{num(c.personas)}</b> personas con cuenta y <b>{num(c.sin_cuenta)}</b> pestañas sin cuenta.</p>
+      {sems.length ? <label className="cm-sel"><span>Cuándo</span>
+        <select value={sem} onChange={(e) => setSem(e.target.value)}><option value="">Los últimos 7 días</option>
+          {sems.map((s) => <option key={s} value={s}>{/^t/.test(s) ? 'Toda la temporada ' + s.slice(1) : 'La semana del ' + A.corto(s)}</option>)}</select></label> : null}
+      <p className="db-tx"><b>{num(c.pasos)}</b> pasos en {num(r.dias)} días, de <b>{num(c.personas)}</b> personas con cuenta y <b>{num(c.sin_cuenta)}</b> pestañas sin cuenta.</p>
+      {r.grupos ? <><h4 className="nc-t">Cada grupo de gente</h4><Grupos gs={r.grupos} A={A} /></> : null}
       <h4 className="nc-t">De dónde llegan y qué hacen</h4><Llegan xs={c.llegan} A={A} />
-      <h4 className="nc-t">Qué hacen justo después</h4><Despues xs={c.siguen} A={A} />
+      <h4 className="nc-t">Qué hacen justo después</h4><Despues xs={c.siguen} dias={r.dias} A={A} />
       <h4 className="nc-t">Qué va junto con cada meta</h4><Junto ms={r.junto} dias={r.junto_dias} A={A} />
-      <Hacen chat={r.chat} avisos={r.avisos} />
+      <Hacen chat={r.chat} avisos={r.avisos} dias={r.junto_dias} />
     </div>
   );
 }

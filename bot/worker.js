@@ -1096,7 +1096,7 @@ function ficha(o) {
 // `components` conviven como siempre. Mezclar los dos mundos es lo que hace
 // que Discord rechace el payload entero sin decir cuál de los dos campos
 // sobraba.
-const botonLink = (label, url) => ({ type: 2, style: 5, label, url });
+const botonLink = (label, url) => ({ type: 2, style: 5, label, url: V.conOrigen(url, label) });
 
 // 🔔 LA CAMPANA VA DEBAJO DE LA CARTA. Decidido el 21/09/2026 (ver
 // `ESTADO.md`, «avisarle a la gente fuera de Discord»): *«el cuello de
@@ -6425,7 +6425,7 @@ export default {
           const todo = extra === 'mas';
           const [lTodo, lLlave] = j.ctl || [todo ? 'Ver menos' : 'Ver todo', 'La llave'];
           const fila1 = [{ type: 2, style: 2, label: lTodo, emoji: { name: todo ? '🔼' : '🔽' }, custom_id: 'vx:' + quien + ':' + (todo ? 'menos' : 'mas') },
-            { type: 2, style: 5, label: lLlave, emoji: { name: '🏆' }, url: HUB_URL + '/freestyle-rap/eventos' }];
+            { type: 2, style: 5, label: lLlave, emoji: { name: '🏆' }, url: V.conOrigen(HUB_URL + '/freestyle-rap/eventos', 'vivo llave') }];
           return new Response(JSON.stringify({ type: extra ? 7 : RESPONDE.MENSAJE, data: { flags: EFIMERO | V2,
             components: j.comps.concat([{ type: 1, components: fila1 }], (j.links || []).length ? [{ type: 1, components: j.links }] : []) } }),
           { headers: { 'content-type': 'application/json' } });

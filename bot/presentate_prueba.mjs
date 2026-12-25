@@ -18,6 +18,7 @@ import * as VD from './verificar_dc.js';
 import * as V from './vista.js';
 import * as BZ from './buzon.js';
 import * as BV from './buzon_vista.js';
+V.MARCA.si = false;   // 👣 las direcciones, sin su `?de=dc-…`: la marca la mira pasos_prueba.mjs
 
 let fallas = 0, bien = 0;
 const ok = (c, t, extra) => {

@@ -363,7 +363,7 @@ def embed(sv, R, A, color):
     return {
         # sin liga a la que se sube (FFA): el ranking a secas, y el link a la vista «Ascensos»
         'title': ('📈 Ascenso a la %s · al día' if R.get('destino') else '📈 Ranking de ascenso de %s · al día') % R.get('n', ''),
-        'url': HUB + ('/freestyle-rap/ligas/' + R['destino'] if R.get('destino') else '/freestyle-rap/ranking/ascensos'),
+        'url': HUB + ('/freestyle-rap/ligas/' + R['destino'] if R.get('destino') else '/freestyle-rap/ranking/ascensos') + '?de=dc-ascenso',
         'description': desc[:4000],
         'color': color,
         'fields': campos,

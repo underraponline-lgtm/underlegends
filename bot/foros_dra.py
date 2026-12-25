@@ -1172,7 +1172,7 @@ def texto_liga(L, d):
         for v in vids:
             out.append('▶️ [%s](https://youtu.be/%s)' % (_md(_limpio(v[1] if len(v) > 1 else 'el video'))[:90], v[0]))
     out.append('')
-    out.append('🌐 Todo, en su página: %s' % (WEB + '/ligas/' + L['id']))
+    out.append('🌐 [Todo, en su página](%s)' % (WEB + '/ligas/' + L['id'] + '?de=dc-foro-tabla'))
     return '\n'.join(out)
 
 
@@ -1366,7 +1366,8 @@ def texto_tabla(L, d):
 def _boton(etiqueta, url=None, cid=None, emoji=None):
     b = {'type': 2, 'label': etiqueta[:80]}
     if url:
-        b.update(style=5, url=url)
+        import origen as OR
+        b.update(style=5, url=OR.con(url, 'foro', etiqueta))
     else:
         b.update(style=2, custom_id=cid[:100])
     if emoji:

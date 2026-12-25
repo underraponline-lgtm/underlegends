@@ -1397,6 +1397,7 @@ button.dz-cu-b:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 
 /* 👣 qué lleva a qué (25/12/2026, camino.jsx) */
 .cm{display:grid;gap:14px}
+.cm-g{display:grid;gap:14px}
 .cm h4.nc-t{margin:10px 0 0}
 .cm-t{display:grid;max-width:900px}
 .cm-f{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,84px);align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--suave);font-variant-numeric:tabular-nums}

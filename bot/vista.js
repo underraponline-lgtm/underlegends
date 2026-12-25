@@ -56,7 +56,8 @@ export const fila = (...c) => {
   return cs.length ? { type: 1, components: cs } : null;
 };
 export const boton = (label, custom_id, style = 2, extra) => Object.assign({ type: 2, style, label, custom_id }, extra || {});
-export const enlace = (label, url, emoji) => Object.assign({ type: 2, style: 5, label, url }, emoji ? { emoji: { name: emoji } } : {});
+// 👣 con su marca de origen (`conOrigen()`), también en los mensajes que no pasan por `mensaje()` (25/12/2026)
+export const enlace = (label, url, emoji) => Object.assign({ type: 2, style: 5, label, url: conOrigen(url, label) }, emoji ? { emoji: { name: emoji } } : {});
 
 /** «#C77DFF» o «C77DFF» → número, o null si no es un color. */
 export const deHex = (s) => {

@@ -173,7 +173,8 @@ def cuerpo(clave, menciones=lambda x: x):
     _, color, piezas = MENSAJES[clave]
     m = {'flags': V2, 'content': None, 'embeds': [], 'attachments': [], 'allowed_mentions': {'parse': []},
          'components': [{'type': 17, 'accent_color': color, 'components': piezas}]}
-    return json.loads(menciones(json.dumps(m, ensure_ascii=False)))
+    import origen as OR
+    return OR.marcar(json.loads(menciones(json.dumps(m, ensure_ascii=False))), clave)
 
 
 def firma(c):

@@ -183,7 +183,7 @@ def armar(d=None, ahora=None, mw=None):
     hora = 'la medianoche' if h == 0 else 'las %d %s' % (h if h <= 12 else h - 12, 'AM' if h < 12 else 'PM')
     ls.append('Todo vale para la Temporada; el Competitivo no cambia. Hasta el %s %d a %s (hora del este).'
               % (nombre_dia[fin.weekday()], fin.day, hora))
-    ls.append('👉 ' + PAGINA)
+    ls.append('👉 [underlegends.pages.dev](%s/?de=dc-lunes)' % PAGINA)
     return '🗓️ Lunes de la Liga · semana del %d/%d' % (ini.day, ini.month), ls
 
 

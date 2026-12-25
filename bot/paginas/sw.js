@@ -147,6 +147,15 @@ self.addEventListener('notificationclick', function (e) {
     fetch('/api/avisos/clics', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ c: c }), keepalive: true }).catch(function () {});
   } catch (x) { /* nada */ }
+  // 👣 y la página sabe que vino de una notificación (25/12/2026): `?de=push-eventos`, como los botones del bot (`dc-…`).
+  // Sin parámetro si ya trae uno; un `#/…` de los de antes queda igual, adentro del `#` no se lee
+  try {
+    var pg = new URL(url, self.location.origin);
+    if (pg.origin === self.location.origin && !pg.searchParams.has('de') && !pg.hash) {
+      pg.searchParams.set('de', 'push-' + (dest || 'inicio').slice(0, 24));
+      url = pg.pathname + pg.search;
+    }
+  } catch (x) { /* la dirección de antes */ }
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true })
     .then(function (ventanas) {
       // lo del hub se abre en la pestaña del hub, si hay una. ⚠️ Con red

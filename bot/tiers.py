@@ -451,7 +451,7 @@ def avisar_suma(svs, ben, tok, ahora=None, mandar=None):
         canal = str((x.get('setup') or {}).get('aviso') or '')
         if canal:
             txt = ('✅ **Los eventos de %s ya suman a la Temporada de la Liga Global.** Desde ahora, lo que se juegue acá con '
-                   '%d participantes o más entra al ranking: <https://underlegends.pages.dev/freestyle-rap/ranking>'
+                   '%d participantes o más entra [al ranking](<https://underlegends.pages.dev/freestyle-rap/ranking?de=dc-ya-suma>)'
                    % (re.sub(r'[\\`*_~|>#\[\]<@]', '', str(x.get('nombre') or sv))[:60], MIN_SOLO_TEMPORADA))
             ok = mandar(canal, txt) if mandar else _mandar_canal(canal, txt, tok)
             if not ok:

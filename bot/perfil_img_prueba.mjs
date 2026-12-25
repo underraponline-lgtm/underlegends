@@ -9,7 +9,8 @@
 // imagen, la tarea una vez, la imagen que llega y edita las respuestas, lo que falla, y lo que se le pasa al ciclo.
 import { webcrypto } from 'node:crypto';
 import * as A from './avisos.js';
-import { textoV2 as TX, piezas as PZ, medir as MEDIR, V2, EFIMERO } from './vista.js';
+import { textoV2 as TX, piezas as PZ, medir as MEDIR, V2, EFIMERO, MARCA } from './vista.js';
+MARCA.si = false;   // 👣 las direcciones, sin su `?de=dc-…`: la marca la mira pasos_prueba.mjs
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 const { default: worker } = await import('./worker.js');

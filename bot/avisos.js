@@ -797,7 +797,10 @@ export function cuerpoV2(texto, filas, img, color) {
   const dentro = [{ type: 10, content: ([cab].concat(lineas.slice(1)).join('\n').slice(0, 2400)) || '…' }];
   comps.push({ type: 17, accent_color: color || colorChat(''), components: dentro });
   if (img) comps.push({ type: 12, items: [{ media: { url: String(img) } }] });
-  for (const f of filas || []) if (f && f.type === 1 && Array.isArray(f.components) && f.components.length) comps.push(f);
+  // 👣 copias, no las de `filas`: ésas se guardan en `chat_v2` y se comparan sin marca
+  for (const f of filas || []) if (f && f.type === 1 && Array.isArray(f.components) && f.components.length) {
+    comps.push(Object.assign({}, f, { components: f.components.map((b) => (b && b.style === 5 && b.url ? Object.assign({}, b, { url: V.conOrigen(b.url, 'vivo ' + b.label) }) : b)) }));
+  }
   return { flags: 32768, components: comps, allowed_mentions: { parse: [] } };
 }
 /** Los nombres de `genteChat()`, cada uno con su bandera: «RodriLP 🇦🇷, Velatz 🇨🇱 y Snow 🇨🇴». */
@@ -863,7 +866,7 @@ function cierreChat(L, rondas, fb, tit, opc, gente, rival) {
   if (top && top[1] >= RACHA_CHAT) mejor.push('🔥 La racha: **' + nombresChat([top[0]]) + '** lleva ' + top[1] + ' duelos ganados seguidos.');
   if (mejor.length) lineas.push('', '✨ **Lo mejor de la noche**', ...mejor);
   // 🔗 es cuando más gente está mirando el chat, y el arranque era el único mensaje que llevaba a la página (04/11/2026)
-  lineas.push('', 'La llave entera: <' + WEB_EVENTOS + '>');
+  lineas.push('', '[La llave entera](<' + V.conOrigen(WEB_EVENTOS, 'chat llave') + '>)');
   const img = !varios && camp[0] && camp[0].k && opc.cartaDe ? opc.cartaDe(camp[0].k, opc.sv) : '';
   return Object.assign({ m: 'campeon', texto: lineas.join('\n') }, img ? { img } : {});
 }
@@ -886,7 +889,7 @@ export function momentosChat(L, nombre, fav, nivel = 'normal', opc = {}) {
   const n = (L && L.participantes) || 0;
   out.push({ m: 'llave', texto: '🎤 Arrancó **' + tit + '**' + (n ? ' · ' + n + ' en la llave' : '')
     + ((fav || []).length ? ' · los favoritos: ' + fav.slice(0, 3).map(([q, o]) => escMd(q) + ' (OVR ' + o + ')').join(', ') : '')
-    + '\nSíguela en vivo: <' + WEB_EVENTOS + '>' });
+    + '\n[Síguela en vivo](<' + V.conOrigen(WEB_EVENTOS, 'chat en vivo') + '>)' });
   const F = rondas.find((R) => /^final$/i.test(String(R.r || '')));
   const fb = F ? batallasDe(F)[0] : null;
   if (porBatalla(nivel)) {
@@ -2090,7 +2093,7 @@ export function perfilesComponentes(f) {
     const arriba = av ? { type: 9, components: [texto], accessory: { type: 11, media: { url: av }, description: y.n } } : texto;
     const dentro = [arriba];
     if (y.k) {
-      dentro.push({ type: 1, components: [{ type: 2, style: 5, label: 'Perfil', emoji: { name: '👤' }, url: linkPerfil(y.k) }] });
+      dentro.push({ type: 1, components: [{ type: 2, style: 5, label: 'Perfil', emoji: { name: '👤' }, url: V.conOrigen(linkPerfil(y.k), 'perfil') }] });
     }
     return { type: 17, accent_color: color, components: dentro };
   };
@@ -2632,7 +2635,7 @@ export function mensajeRedCancelado(c, por) {
       type: 1,
       components: [
         ...((por === 'editado' || por === 'mensaje') && c.url ? [{ type: 2, style: 5, label: 'Ir al anuncio', url: c.url }] : []),
-        { type: 2, style: 5, label: 'Avisos en tu teléfono', emoji: { name: '🔔' }, url: HUB_AVISOS },
+        { type: 2, style: 5, label: 'Avisos en tu teléfono', emoji: { name: '🔔' }, url: V.conOrigen(HUB_AVISOS, 'anuncio avisos') },
       ],
     }],
   };
@@ -3436,6 +3439,8 @@ const LIBRE_VENCE_MS = 7 * DIA_MS;
 // cuenta. Es su ID de Discord y el día, nada más, y se borra a los `USO_DIAS`. Las visitas sin cuenta se cuentan sin
 // guardar nada de nadie: el navegador avisa una vez por día (`lg:visita`) y acá sólo sube un número.
 export const USO_DIAS = 35;
+//: 📚 y cuánto se GUARDAN: la temporada entera (Dlx, 25/12/2026; se borran al cerrarla, `PAS.cerrarTemporada()`). `USO_DIAS` sigue siendo la ventana que miran las cuentas
+export const GUARDA_DIAS = PAS.PASOS_DIAS;
 // 👆 dónde queda escrito que alguien HIZO algo en la página (ver `hechosDesde()`), POR TIPO (23/11/2026, Dlx: «dame detalles
 // más específicos, interactuaron divídelos en más secciones»): todas con `quien` (su ID de Discord) y `t` (ms). Si se suma
 // una forma nueva de participar, va acá. ⚠️ SÓLO LO DE VERDAD: los comentarios simulados los arma el ciclo adentro del muro
@@ -4277,8 +4282,8 @@ export function mensajeRed(c, f = {}) {
   // sin invitación al canal de inscripciones, la del servidor; sin ninguna, el anuncio, como antes. Con la llave en
   // juego ya no hay a qué anotarse: lleva a la llave en la página
   const ins = c.ins && c.ins.url ? c.ins : null;
-  const boton = fase === 'vivo' ? { type: 2, style: 5, label: 'Síguela en vivo', emoji: { name: '🔴' }, url: WEB_EVENTOS }
-    : fase === 'fin' ? { type: 2, style: 5, label: 'Ver la llave', emoji: { name: '🏆' }, url: WEB_EVENTOS }
+  const boton = fase === 'vivo' ? { type: 2, style: 5, label: 'Síguela en vivo', emoji: { name: '🔴' }, url: V.conOrigen(WEB_EVENTOS, 'anuncio en vivo') }
+    : fase === 'fin' ? { type: 2, style: 5, label: 'Ver la llave', emoji: { name: '🏆' }, url: V.conOrigen(WEB_EVENTOS, 'anuncio llave') }
       : ins && ins.tipo === 'inscribir' ? { type: 2, style: 5, label: 'Inscríbete ya', emoji: { name: '✍️' }, url: ins.url }
         : ins ? { type: 2, style: 5, label: 'Entrar al servidor', url: ins.url }
           : { type: 2, style: 5, label: 'Ir al anuncio', url: c.url };
@@ -4301,7 +4306,7 @@ export function mensajeRed(c, f = {}) {
       type: 1,
       components: [
         boton,
-        { type: 2, style: 5, label: 'Avisos en tu teléfono', emoji: { name: '🔔' }, url: HUB_AVISOS },
+        { type: 2, style: 5, label: 'Avisos en tu teléfono', emoji: { name: '🔔' }, url: V.conOrigen(HUB_AVISOS, 'anuncio avisos') },
       ],
     }],
   };
@@ -8122,11 +8127,13 @@ export async function rutaAvisos(req, env, ruta) {
     let d = null;
     try { d = crudo.length <= 1024 ? JSON.parse(crudo || '{}') : null; } catch (e) { d = null; }
     if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))
-      || (d.quien && !/^[0-9]{5,25}$/.test(String(d.quien)))) return json({ error: 'faltan datos' }, 400);
+      || (d.quien && !/^[0-9]{5,25}$/.test(String(d.quien)))
+      || (d.sem && !/^(\d{4}-\d{2}-\d{2}|t\d{1,3})$/.test(String(d.sem)))) return json({ error: 'faltan datos' }, 400);
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     if (String(q.id) !== DUENO) return json({ error: 'no' }, 403);
-    return elObjeto(env).fetch('https://avisos/dueno-pasos', { method: 'POST', body: JSON.stringify(d.quien ? { quien: String(d.quien) } : {}),
+    return elObjeto(env).fetch('https://avisos/dueno-pasos', { method: 'POST',
+      body: JSON.stringify(d.quien ? { quien: String(d.quien) } : d.sem ? { sem: String(d.sem) } : {}),
       headers: { 'content-type': 'application/json' } });
   }
   // 🔑 LO QUE SE ANOTÓ, PARA EL CICLO: trae Discord IDs, así que sin la clave
@@ -12615,7 +12622,7 @@ export class Avisos {
         return json(this.paseNiveles());
       }
       if (ruta === '/uso-ciclo') return json(this.usoCiclo());
-      if (ruta === '/pasos-ciclo') return json(Object.assign({ hoy: PAS.cuantos(this, diaET()), mal: this.leer('pasos_mal') || null }, this.pasosResumen()));
+      if (ruta === '/pasos-ciclo') return json(Object.assign({ hoy: PAS.cuantos(this, diaET()), peso: Number(this.sql.databaseSize) || 0, mal: this.leer('pasos_mal') || null }, this.pasosResumen()));
       if (ruta === '/chat-canales') return json(await this.canalesChat());
       if (ruta === '/cierre-vivo') {
         const d = await req.json().catch(() => null);
@@ -13107,7 +13114,7 @@ export class Avisos {
       if (ruta === '/socio-perfil') return json(await this.socioPerfil(d));
       if (ruta === '/clics') { await this.pasosAnotar(d); return this.clics(d); }
       // 👣 qué lleva a qué: los números (Dashboard y herramienta) y el camino de una persona (sólo Dlx)
-      if (ruta === '/dueno-pasos') return json(d && d.quien ? this.pasosPersona(d.quien) : this.pasosResumen());
+      if (ruta === '/dueno-pasos') return json(d && d.quien ? this.pasosPersona(d.quien) : d && d.sem ? this.pasosSemana(d.sem) : this.pasosResumen());
       if (ruta === '/error-pagina') return this.errorPagina(d);
       if (ruta === '/dueno') {
         const p = this.panelDueno(d);
@@ -13556,24 +13563,21 @@ export class Avisos {
       this.sql.exec('DELETE FROM hvistas WHERE t < ?', ahora - HISTORIAS_DIAS * DIA_MS);
       // 🤝 y las postulaciones de /sumate: 90 días
       this.sql.exec('DELETE FROM postulaciones WHERE t < ?', ahora - 90 * DIA_MS);
-      // 📊 el uso: quién, `USO_DIAS` días; las visitas (sólo un número por día), 90
-      this.sql.exec('DELETE FROM uso WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
-      this.sql.exec('DELETE FROM acciones WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
-      PAS.limpiar(this, diaET(ahora - PAS.PASOS_DIAS * DIA_MS));
-      // 👀 y lo de quién está en la página: el último aviso de cada pestaña, un día; por día y por hora, `USO_DIAS`
+      // 📊 el uso de cada uno: la temporada, y `CIERRE_DIAS` más al cambiar. Lo que es sólo un número por día no se borra: es el histórico
+      let corteUso = diaET(ahora - GUARDA_DIAS * DIA_MS);
+      try { PAS.guardarSemana(this, { dia: diaET, ahora }); } catch (e) { this.guardar('pasos_mal', { m: 'semana: ' + String((e && e.message) || e).slice(0, 180), t: ahora }); }
+      try {
+        const c = PAS.cerrarTemporada(this, { dia: diaET, ahora, temp: String(this.env.TEMPORADA || 't1') });
+        if (c > corteUso) corteUso = c;
+      } catch (e) { this.guardar('pasos_mal', { m: 'cierre: ' + String((e && e.message) || e).slice(0, 180), t: ahora }); }
+      this.sql.exec('DELETE FROM uso WHERE dia < ?', corteUso);
+      this.sql.exec('DELETE FROM acciones WHERE dia < ?', corteUso);
+      PAS.limpiar(this, corteUso);
+      // 👀 y lo de quién está en la página: el último aviso de cada pestaña, un día; por día, como el uso; `horas` no trae a nadie y se queda
       this.sql.exec('DELETE FROM aqui WHERE t < ?', ahora - DIA_MS);
-      this.sql.exec('DELETE FROM aqui_dia WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
-      this.sql.exec('DELETE FROM aqui_secc WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
-      this.sql.exec('DELETE FROM horas WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
-      this.sql.exec('DELETE FROM vuelven WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
-      this.sql.exec('DELETE FROM visitas WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
-      this.sql.exec('DELETE FROM visitas_sem WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
-      this.sql.exec('DELETE FROM llegadas WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
-      this.sql.exec('DELETE FROM tutorial WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
-      this.sql.exec('DELETE FROM secciones WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
-      this.sql.exec('DELETE FROM clics WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
+      this.sql.exec('DELETE FROM aqui_dia WHERE dia < ?', corteUso);
+      this.sql.exec('DELETE FROM aqui_secc WHERE dia < ?', corteUso);
       this.sql.exec("DELETE FROM estado WHERE k LIKE 'clicsk:%' AND k < ?", 'clicsk:' + diaET(ahora - 3 * DIA_MS));
-      this.sql.exec('DELETE FROM reels_dia WHERE dia < ?', diaET(ahora - 90 * DIA_MS));
       // 🐞 los errores de la página: 30 días
       this.sql.exec('DELETE FROM errores_pag WHERE dia < ?', diaET(ahora - 30 * DIA_MS));
       this.sql.exec('DELETE FROM errores_avisados WHERE t < ?', ahora - 30 * DIA_MS);
@@ -23331,7 +23335,7 @@ export class Avisos {
         .map((y) => [y.quien, y]));
       const llegan = new Set();
       const corteH = diaET(Date.now() - PAS.PASOS_DIAS * DIA_MS);
-      this.confLleno = !!this.leer('conf_lleno');
+      this.confLleno = !!this.leer('conf_lleno2');
       for (const [quien, x] of Object.entries(r.jugo)) {
         if (!/^[0-9]{5,25}$/.test(quien) || !Array.isArray(x)) continue;
         llegan.add(quien);
@@ -23368,7 +23372,7 @@ export class Avisos {
       }
     }
     this.guardar('precios_v', r.v);
-    if (r.jugo && this.confLleno === false) this.guardar('conf_lleno', 1);
+    if (r.jugo && this.confLleno === false) this.guardar('conf_lleno2', 1);
     this.guardar('precios_ultimo', { t: ahora, cambios });
     return cambios;
   }
@@ -26609,9 +26613,38 @@ export class Avisos {
     }
   }
 
-  /** 👣 Qué lleva a qué, 7 días (y 35 para lo que va junto). Diez minutos guardado: recorre decenas de miles de filas */
+  /** 👣 Qué lleva a qué, 7 días (y `JUNTO_DIAS` para lo que va junto). Diez minutos guardado: recorre decenas de miles de filas */
   pasosResumen(ahora = Date.now()) {
-    return this.delMinuto('resumen:pasos', 600, () => Object.assign({ ok: true }, PAS.resumen(this, { dia: diaET, ahora })));
+    return this.delMinuto('resumen:pasos', 600, () => Object.assign({ ok: true, semanas: PAS.semanas(this) }, PAS.resumen(this, { dia: diaET, ahora })));
+  }
+
+  /** 👥 En qué grupos está cada uno hoy, para `PAS.porGrupos()`: `Map(id → [grupo, …])`. Unas mil filas, y lo llama quien guarda */
+  pasosGrupos(ids, ahora = Date.now()) {
+    const temp = String(this.env.TEMPORADA || 't1');
+    const nom = this.nombresDe(ids);
+    const evs = new Map(this.sql.exec('SELECT quien, eventos FROM jugo_temp WHERE temp = ?', temp).toArray().map((f) => [String(f.quien), Number(f.eventos) || 0]));
+    const crew = new Set(this.sql.exec('SELECT k FROM crew_miembros').toArray().map((f) => String(f.k)));
+    const prem = new Set(this.sql.exec('SELECT quien FROM pase_premium WHERE temp = ? AND (hasta IS NULL OR hasta > ?)', temp, ahora).toArray().map((f) => String(f.quien)));
+    const con = new Set(), pts = [];
+    for (const f of this.sql.exec('SELECT k, v FROM persona').toArray()) {
+      let v = null;
+      try { v = JSON.parse(f.v); } catch (e) { v = null; }
+      const k = String(f.k).slice(2);
+      if (v && Array.isArray(v.cs) && v.cs.length) con.add(k);
+      const n = Number(v && v.vs && v.vs.t && v.vs.t.pts) || 0;
+      if (n > 0) pts.push([k, n]);
+    }
+    const top = new Set(pts.sort((a, b) => b[1] - a[1]).slice(0, 50).map((x) => x[0]));
+    return new Map(ids.map((q) => {
+      const k = (nom[q] && nom[q].k) || '', ev = evs.get(q) || 0, t = !!k && con.has(k);
+      return [q, [t ? 'tarjeta' : 'nuevo', t && !ev && 'mira', ev >= 10 && 'competitivo', k && top.has(k) && 'top', k && crew.has(k) && 'crew', prem.has(q) && 'premium'].filter(Boolean)];
+    }));
+  }
+
+  /** 📚 La foto de una semana o de una temporada que ya pasó */
+  pasosSemana(sem) {
+    const r = PAS.semana(this, sem);
+    return r ? Object.assign({ ok: true, semanas: PAS.semanas(this) }, r) : { error: 'no está' };
   }
 
   /** 🔎 El camino de una persona, con su nombre. Sólo lo pide Dlx (`/avisos/dueno-pasos`) */

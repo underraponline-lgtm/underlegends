@@ -152,7 +152,8 @@ WEB = 'https://underlegends.pages.dev'
 # ✂️ (23/11/2026) Dlx: «el botón de vincularte no se ve completo: en vez de agregar que te toma menos de 1m, simplemente
 # pon el espacio y el signo de aproximación 1m». Discord corta las etiquetas largas en el celular: eran 57 letras.
 TXT_VINCULAR = 'Haz clic aquí para vincularte ≈1m'
-BOTON_VINCULAR = {'type': 2, 'style': 5, 'label': TXT_VINCULAR, 'emoji': {'name': '🔗'}, 'url': WEB + '/cuenta/verificar'}
+BOTON_VINCULAR = {'type': 2, 'style': 5, 'label': TXT_VINCULAR, 'emoji': {'name': '🔗'},
+                  'url': WEB + '/cuenta/verificar?de=dc-ganadores-vincular'}
 
 
 def _logo(sv):
@@ -482,7 +483,8 @@ def fila_noche(ev, con_ficha=True):
     b += [{'type': 2, 'style': 5, 'label': 'La llave', 'emoji': {'name': '📋'}, 'url': '%s/freestyle-rap/llave/%s' % (WEB, ev)},
           {'type': 2, 'style': 5, 'label': 'Ranking', 'emoji': {'name': '🏆'}, 'url': WEB + '/freestyle-rap/ranking'},
           {'type': 2, 'style': 5, 'label': 'Próximos eventos', 'emoji': {'name': '📅'}, 'url': WEB + '/freestyle-rap/eventos'}]
-    return {'type': 1, 'components': b}
+    import origen as OR
+    return OR.marcar({'type': 1, 'components': b}, 'ganadores')
 
 
 def fila_tarjeta():
@@ -491,7 +493,7 @@ def fila_tarjeta():
     imagen ya tiene cinco. Va siempre: la imagen muestra el podio con «SIN TARJETA» y el mensaje lo lee todo el chat. El
     link es el de `filaTarjeta()` del vs (bot/avisos.js): Tarjetas, donde «Las tuyas» le dice a cada uno qué le falta."""
     return {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'Consigue tu tarjeta', 'emoji': {'name': '🃏'},
-                                       'url': WEB + '/freestyle-rap/tarjetas'}]}
+                                       'url': WEB + '/freestyle-rap/tarjetas?de=dc-ganadores-tarjeta'}]}
 
 
 def filas_noche(ev, con_ficha=True):
@@ -913,7 +915,7 @@ def _self_check():
     bots = [b for c in comps if c['type'] == 1 for b in c['components']]
     ok(len(comps) == 2 and len(bots) == 2 and bots[0]['custom_id'] == 'dd:mis' and bots[0]['label'] == 'Abrir mis premios',
        'UN SOLO BOTÓN de premios, «Abrir mis premios», para todos (antes eran seis, uno por ganador y por premio)')
-    ok(bots[1] == BOTON_VINCULAR and bots[1]['style'] == 5 and bots[1]['url'].endswith('/cuenta/verificar')
+    ok(bots[1] == BOTON_VINCULAR and bots[1]['style'] == 5 and '/cuenta/verificar?de=dc-' in bots[1]['url']
        and bots[1]['label'].endswith('≈1m') and len(bots[1]['label']) <= 40,
        '🔗 quien no está vinculado: al lado, el botón para vincularte (un link a la página, corto: «≈1m», ≤40 letras)')
     vista = io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vista.js'), encoding='utf-8').read()
@@ -947,13 +949,14 @@ def _self_check():
     ok(noche(str(NOCHE_DESDE - 1), Q) == ([], None) and noche('abc', Q) == ([], None),
        '🌙 los eventos de antes de NOCHE_DESDE no llevan imagen (Dlx: «NO los actuales y pasados»)')
     pie = pie_noche('La noche de TOKYO: campeón Ana (9,1)', True, '700')
-    fila = [b.get('custom_id') or b.get('url') for b in pie[1]['components']]
+    import origen as OR
+    fila = [b.get('custom_id') or OR.sin(b.get('url')) for b in pie[1]['components']]
     ok(pie[0]['type'] == 12 and pie[0]['items'][0]['media']['url'] == 'attachment://noche.png'
        and pie[0]['items'][0]['description'].startswith('La noche de TOKYO'), 'la imagen va en una Galería, con su descripción')
     ok(len(fila) == 5 and fila[:2] == ['nn:nota:700', 'nn:perf:700'] and fila[2].endswith('/freestyle-rap/llave/700')
        and fila[3].endswith('/freestyle-rap/ranking') and fila[4].endswith('/freestyle-rap/eventos'),
        'cinco botones: Tu nota, Perfiles (del Worker) y La llave, Ranking, Próximos eventos (links)')
-    ok([b.get('url', '')[-6:] for b in fila_noche('700', False)['components']] == ['ve/700', 'anking', 'ventos'],
+    ok([OR.sin(b.get('url', ''))[-6:] for b in fila_noche('700', False)['components']] == ['ve/700', 'anking', 'ventos'],
        'sin la ficha en KV, sólo los tres links (ningún botón que conteste «no está»)')
     cj = cuerpo(comps, ids)
     cm = cuerpo(comps + pie, ids, ('noche.png', b'png'))
@@ -1008,7 +1011,7 @@ def _self_check():
     ok(pv.get('components') == [F], 'en el formato de antes, la fila va como componentes del mensaje')
     # 🃏 «Consigue tu tarjeta», en su propia fila debajo de los cinco (Dlx, 20/11/2026: «agrega el botón consigue tu tarjeta ahí»)
     T = pie[2]['components'] if len(pie) > 2 else []
-    ok(len(pie) == 3 and len(T) == 1 and T[0]['label'] == 'Consigue tu tarjeta' and T[0]['url'].endswith('/freestyle-rap/tarjetas')
+    ok(len(pie) == 3 and len(T) == 1 and T[0]['label'] == 'Consigue tu tarjeta' and OR.sin(T[0]['url']).endswith('/freestyle-rap/tarjetas')
        and all(len(c['components']) <= 5 for c in pie[1:]),
        '🃏 debajo de los cinco botones, una fila con «Consigue tu tarjeta» (Discord no deja más de cinco por fila)')
     F2 = filas_noche('700')

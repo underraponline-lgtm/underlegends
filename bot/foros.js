@@ -20,10 +20,12 @@
  * ⚠️ `QUE` lo compara el self-check de bot/foros_dra.py con lo que publica: un botón que este archivo no conoce no sale.
  * ⚠️ ESTE ARCHIVO NO GUARDA NADA FUERA DE LAS FUNCIONES (la regla de worker.js).
  */
+import { conOrigen } from './vista.js';
+
 export const QUE = ['tiers', 'sumar', 'ev', 'cu', 'cp', 'ct', 'cr', 'lt'];
 export const INFO_R2 = 'paneles/foros/info.json';
 const HUB = 'https://underlegends.pages.dev';
-const enlace = (label, url, emoji) => Object.assign({ type: 2, style: 5, label, url }, emoji ? { emoji: { name: emoji } } : {});
+const enlace = (label, url, emoji) => Object.assign({ type: 2, style: 5, label, url: conOrigen(url, label) }, emoji ? { emoji: { name: emoji } } : {});
 const limpio = (s) => String(s == null ? '' : s).replace(/[*_~`|>]/g, '');
 
 /** `[que, arg]` de un custom_id, o `null` si no es de acá. */

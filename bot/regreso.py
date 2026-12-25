@@ -369,7 +369,8 @@ def _boton(label, cid, emoji=''):
 
 
 def _enlace(label, url, emoji=''):
-    b = {'type': 2, 'style': 5, 'label': label[:80], 'url': url}
+    import origen as OR
+    b = {'type': 2, 'style': 5, 'label': label[:80], 'url': OR.con(url, 'regreso', label)}
     if emoji:
         b['emoji'] = {'name': emoji}
     return b

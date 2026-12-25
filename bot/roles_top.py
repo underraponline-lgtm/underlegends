@@ -88,7 +88,8 @@ def mensaje(cual, entraron, salieron, puesto, ment):
     comps.append({'type': 17, 'accent_color': COLOR[cual], 'components': [
         {'type': 10, 'content': '## %s %s\n%s' % ('🌟' if cual == 'temporada' else '💎', TITULO[cual], '\n'.join(lineas))},
         {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'Ver el ranking', 'url': WEB + ('' if cual == 'temporada' else '/competitivo')}]}]})
-    return {'flags': 32768, 'components': comps, 'allowed_mentions': {'users': ids}}
+    import origen as OR
+    return OR.marcar({'flags': 32768, 'components': comps, 'allowed_mentions': {'users': ids}}, 'top5')
 
 
 def _estado():

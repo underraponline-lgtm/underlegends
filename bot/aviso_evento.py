@@ -319,7 +319,8 @@ def armar(reg, niv, pool=None, insignias=None, muro=None, sellos=None, cartas=No
         e['fields'] = ([notas] if notas else []) + cambios
         if not cambios and not reg.get('al_dia'):
             e['footer']['text'] += ' · lo que cambió llega en unos minutos'
-    return e
+    import origen as OR
+    return OR.marcar(e, 'evento')
 
 
 def retirado(reg, cargados):
@@ -351,7 +352,8 @@ def retirado(reg, cargados):
         e['url'] = url
     if logo:
         e['author']['icon_url'] = logo
-    return e
+    import origen as OR
+    return OR.marcar(e, 'evento')
 
 
 def _cargados():
@@ -423,7 +425,7 @@ def _self_check():
     _carg = {'456': ('Fecha Rempalago Vol. 64', 'FFA', '11/10'), '459': ('X', 'FFA', '12/10')}
     _r1 = retirado({'num': 452, 'nombre': 'Fecha Rempalago Vol. 64', 'sv': 'FFA', 'fecha': '11/10'}, _carg)
     _r2 = retirado({'num': 457, 'nombre': '(sin titulo)', 'sv': 'FFA', 'fecha': '06/10'}, _carg)
-    ok(_r1 and _r1['url'].endswith('/llave/456') and '#456' in _r1['description'],
+    ok(_r1 and _r1['url'].endswith('/llave/456?de=dc-evento') and '#456' in _r1['description'],
        'el evento cargado otra vez con otro número: el aviso apunta al nuevo')
     ok(_r2 and 'url' not in _r2 and 'no cuenta' in _r2['description'], 'el que se sacó: dice que no cuenta y no linkea')
     ok(retirado({'num': 459, 'nombre': 'X', 'sv': 'FFA', 'fecha': '12/10'}, _carg) is None, 'el que sigue, como siempre')

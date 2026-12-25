@@ -863,7 +863,8 @@ def boton_dc(b):
     if es_accion(b):
         c = {'type': 2, 'style': 2, 'label': t[:80], 'custom_id': dest[4:][:100]}
     else:
-        c = {'type': 2, 'style': 5, 'label': t[:80], 'url': dest}
+        import origen as OR
+        c = {'type': 2, 'style': 5, 'label': t[:80], 'url': OR.con(dest, 'panel', t)}
     if emo:
         c['emoji'] = {'name': emo}
     return c

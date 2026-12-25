@@ -234,7 +234,7 @@ def mensaje(k, L, autor, url, v, color, staff_link='', cambio='', falta=((), ())
     fila = {'type': 1, 'components': [
         {'type': 2, 'style': 3, 'label': 'Está bien', 'emoji': {'name': '✅'}, 'custom_id': 'lb:ok:%s:%s:%d' % (k, a, v)},
         {'type': 2, 'style': 2, 'label': 'Algo está mal', 'emoji': {'name': '✏️'}, 'custom_id': 'lb:mal:%s:%s:%d' % (k, a, v)},
-        {'type': 2, 'style': 5, 'label': 'La llave', 'emoji': {'name': '📋'}, 'url': '%s/freestyle-rap/llave/%s' % (WEB, k)}]}
+        {'type': 2, 'style': 5, 'label': 'La llave', 'emoji': {'name': '📋'}, 'url': '%s/freestyle-rap/llave/%s?de=dc-lo-lei-bien' % (WEB, k)}]}
     # ⚠️ `replied_user: False`, como `finales.py`: la mención de arriba ya le suena, y contestar a la llave no suma otra
     m = {'flags': 32768, 'components': arriba + [{'type': 17, 'accent_color': color, 'components': dentro}] + menu_falta(k, a, v, *falta) + [fila],
          'allowed_mentions': {'users': [autor] if autor and not cambio else [], 'parse': [], 'replied_user': False}}
@@ -689,7 +689,7 @@ def self_check():
     if not any(c['type'] == 12 and c['items'][0]['media']['url'].endswith('leida-740-a.png') for c in top[1]['components']):
         malos.append('la imagen va en el recuadro')
     ids = [b.get('custom_id') or b.get('url') for b in top[2]['components']]
-    if ids != ['lb:ok:740:832733202769641554:1', 'lb:mal:740:832733202769641554:1', WEB + '/freestyle-rap/llave/740'] \
+    if ids != ['lb:ok:740:832733202769641554:1', 'lb:mal:740:832733202769641554:1', WEB + '/freestyle-rap/llave/740?de=dc-lo-lei-bien'] \
             or any(len(str(x)) > 100 for x in ids):
         malos.append('los botones: Está bien, Algo está mal (con la versión) y La llave (%s)' % ids)
     if 'COPA X' not in json.dumps(m, ensure_ascii=False) or '__' in top[1]['components'][0]['content']:

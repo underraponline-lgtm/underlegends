@@ -119,7 +119,7 @@ def mensaje():
     fila = {'type': 1, 'components': [
         {'type': 2, 'style': 2, 'label': 'El ejemplo, para copiar', 'emoji': {'name': '📄'}, 'custom_id': 'pl:ej'},
         {'type': 2, 'style': 5, 'label': 'La guía para organizar', 'emoji': {'name': '📖'},
-         'url': WEB + '/freestyle-rap/guia/organizar'}]}
+         'url': WEB + '/freestyle-rap/guia/organizar?de=dc-plantilla-llave'}]}
     return {'flags': 32768, 'components': [{'type': 17, 'accent_color': COLOR, 'components': dentro}, fila],
             'allowed_mentions': {'parse': []}}
 
@@ -338,7 +338,7 @@ def self_check():
     if m['flags'] != 32768 or caja['type'] != 17 or largo > 4000 or m['allowed_mentions'] != {'parse': []}:
         malos.append('el panel: V2, un recuadro, menos de 4.000 letras y sin mencionar a nadie (%d)' % largo)
     if [b.get('custom_id') or b.get('url') for b in m['components'][1]['components']] != \
-            ['pl:ej', WEB + '/freestyle-rap/guia/organizar']:
+            ['pl:ej', WEB + '/freestyle-rap/guia/organizar?de=dc-plantilla-llave']:
         malos.append('los botones del panel')
     if len(REGLAS) != 5 or MARCA not in json.dumps(m, ensure_ascii=False):
         malos.append('las cinco reglas y la marca para reconocerla')

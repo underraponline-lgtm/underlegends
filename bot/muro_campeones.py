@@ -165,11 +165,12 @@ def campeon_msg(p):
     t = [p['titulos'].get(c, 1) for c in camp]
     if len(camp) == 1 and not p.get('equipo'):
         ls.append('🎉 **¡Su primer título!**' if t[0] == 1 else '👑 Su **%s título** de la temporada.' % ordinal(t[0]))
-    return {'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
+    import origen as OR
+    return OR.marcar({'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
         {'type': 17, 'accent_color': MAG, 'components': [{'type': 10, 'content': '\n'.join(ls)}]},
         {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'Ver la llave', 'url': '%s/freestyle-rap/llave/%d' % (WEB, p['ll']),
                                     'emoji': {'name': '🏆'}},
-                                   {'type': 2, 'style': 5, 'label': 'El Salón de la fama', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🏛️'}}]}]}
+                                   {'type': 2, 'style': 5, 'label': 'El Salón de la fama', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🏛️'}}]}]}, 'campeon')
 
 
 def escalon_msg(nombre, n, j):
@@ -181,9 +182,10 @@ def escalon_msg(nombre, n, j):
           '**%d podios** en la Liga, sumando todas sus temporadas. %s' % (n, (
               'Le faltan %d para %s %s.' % (sig[0] - n, sig[2], sig[3]) if sig else 'Es el escalón más alto de la escalera.')),
           '-# 🪜 La escalera: cada podio (campeón, subcampeón o semifinal) sube un escalón, y no se baja nunca.']
-    return {'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
+    import origen as OR
+    return OR.marcar({'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
         {'type': 17, 'accent_color': MAG, 'components': [{'type': 10, 'content': '\n'.join(ls)}]},
-        {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'La escalera', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🪜'}}]}]}
+        {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'La escalera', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🪜'}}]}]}, 'escalera')
 
 
 def linea_escalera(w):
@@ -207,11 +209,12 @@ def tabla_msg(filas, total, esc=None):
     if le:
         ls.append('\n' + le)
     ls.append('\n-# %d eventos con campeón en la temporada. Reacciona para felicitar.' % total)
-    return {'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
+    import origen as OR
+    return OR.marcar({'flags': 1 << 15, 'allowed_mentions': {'parse': []}, 'components': [
         {'type': 17, 'accent_color': MAG, 'components': [{'type': 10, 'content': '\n'.join(ls)}]},
         {'type': 1, 'components': [{'type': 2, 'style': 5, 'label': 'El Salón en la página', 'url': WEB + '/freestyle-rap/salon', 'emoji': {'name': '🏛️'}},
                                    {'type': 2, 'style': 5, 'label': 'El ranking', 'url': WEB + '/freestyle-rap/ranking', 'emoji': {'name': '📊'}},
-                                   {'type': 2, 'style': 5, 'label': 'Los eventos', 'url': WEB + '/freestyle-rap/eventos', 'emoji': {'name': '📅'}}]}]}
+                                   {'type': 2, 'style': 5, 'label': 'Los eventos', 'url': WEB + '/freestyle-rap/eventos', 'emoji': {'name': '📅'}}]}]}, 'salon')
 
 
 def _equipos():
@@ -300,7 +303,7 @@ def _llave_del_mensaje(msg):
     """El número de la llave de un mensaje de campeón (de su botón «Ver la llave»), o None. Pura."""
     for f in (msg or {}).get('components') or []:
         for b in f.get('components') or []:
-            m = re.search(r'/llave/(\d+)$', str(b.get('url') or ''))
+            m = re.search(r'/llave/(\d+)(?:\?|$)', str(b.get('url') or ''))
             if m:
                 return int(m.group(1))
     return None

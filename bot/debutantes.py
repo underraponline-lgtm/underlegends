@@ -199,7 +199,8 @@ def mensaje_chat(gente, sv='', cuentas=None):
              % ('Bienvenidos' if varios else 'Bienvenida', quien, 'jugaron' if varios else 'jugó',
                 'Jueguen' if varios else 'Juega', _dia(vence), 'se llevan' if varios else 'te llevas',
                 '{:,}'.format(PREMIO).replace(',', '.')))
-    boton = {'type': 2, 'style': 5, 'label': 'Próximos eventos', 'emoji': {'name': '📅'}, 'url': _link(sv)}
+    import origen as OR
+    boton = {'type': 2, 'style': 5, 'label': 'Próximos eventos', 'emoji': {'name': '📅'}, 'url': OR.con(_link(sv), 'bienvenida', 'eventos')}
     cuerpo = {'content': texto[:1900], 'components': [{'type': 1, 'components': [boton]}],
               'allowed_mentions': {'parse': [], 'users': ids[:20]}}
     return cuerpo, ids[:20], texto
@@ -391,8 +392,8 @@ def _self_check():
          '@here' not in mensaje_chat([('Beto', r['Beto'])])[2] and '@everyone' not in mensaje_chat([('Beto', r['Beto'])])[2]
          and mensaje_chat([('Beto', r['Beto'])])[0]['allowed_mentions'] == {'parse': [], 'users': ['123456']}),
         ('✂️ (19/11) el link es un BOTÓN «Próximos eventos» con la sigla de su servidor, no un link suelto con vista previa',
-         mensaje_chat([('Beto', r['Beto'])], 'URBF')[0]['components'][0]['components'][0]['url'].endswith('/s/urbf/eventos/')
-         and mensaje_chat([('Beto', r['Beto'])], 'ZZZ')[0]['components'][0]['components'][0]['url'].endswith('/freestyle-rap/eventos')
+         mensaje_chat([('Beto', r['Beto'])], 'URBF')[0]['components'][0]['components'][0]['url'].endswith('/s/urbf/eventos/?de=dc-bienvenida-eventos')
+         and mensaje_chat([('Beto', r['Beto'])], 'ZZZ')[0]['components'][0]['components'][0]['url'].endswith('/freestyle-rap/eventos?de=dc-bienvenida-eventos')
          and 'http' not in mensaje_chat([('Beto', r['Beto'])], 'URBF')[0]['content']),
         ('✂️ dos renglones: la bienvenida y el reto en chico',
          mensaje_chat([('Beto', r['Beto'])])[2].count(chr(10)) == 1 and chr(10) + '-# 🎁' in mensaje_chat([('Beto', r['Beto'])])[2]),

@@ -24,6 +24,8 @@ if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const A = await import('./avisos.js');
+// 👣 las direcciones, sin su `?de=dc-…`: la marca la mira pasos_prueba.mjs
+(await import('./vista.js')).MARCA.si = false;
 
 // 🎨 EL BOT EN VIVO EN COMPONENTES V2 (18/11/2026, `cuerpoV2()`): lo que se manda, visto como antes para poder leer los dos
 // formatos igual. `content` es el texto de ADENTRO del recuadro (sin el `### ` del título), `afuera` la línea de las
@@ -197,7 +199,7 @@ const ok = (cond, que, det) => {
   'con los cuartos cerrados y la final armada: quién pasó y la final');
   const m2 = A.momentosChat(llaveDe(SEMIS + '\nCAMPEÓN: Dora 🇲🇽\n'), 'COPA SOOLAR', []);
   ok(m2[m2.length - 1].m === 'campeon'
-    && /^🏆 \*\*Dora 🇲🇽\*\* es el campeón de \*\*COPA SOOLAR\*\*\nGanó 2 batallas y en la final le ganó a Ana 🇦🇷\.\n\nLa llave entera: <https:\/\/underlegends\.pages\.dev\/freestyle-rap\/eventos>$/.test(m2[m2.length - 1].texto)
+    && /^🏆 \*\*Dora 🇲🇽\*\* es el campeón de \*\*COPA SOOLAR\*\*\nGanó 2 batallas y en la final le ganó a Ana 🇦🇷\.\n\n\[La llave entera\]\(<https:\/\/underlegends\.pages\.dev\/freestyle-rap\/eventos>\)$/.test(m2[m2.length - 1].texto)
     && !m2.some((x) => x.m === 'final'), 'con campeón: el cierre con su noche, y la final ya no', m2[m2.length - 1].texto);
   // los frenos: sólo el último momento, un mensaje nuevo cada 10 minutos, y lo que cambia se edita
   const T = 1790000000000;
