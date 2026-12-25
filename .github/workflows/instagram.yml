@@ -56,7 +56,7 @@ jobs:
           # 💬 «mensajes» (25/12/2026): qué deja hacer Meta con los mensajes privados. Sólo mira; el registro, sólo números
           # «probar_mensaje» manda UN mensaje de prueba a quien acaba de escribir «cómo compito» (m/mensajes_ig.py)
           if [ "$QUE" = probar_mensaje ]; then cd m && python mensajes_ig.py --probar 2>/dev/null | grep -E '^mensajes:' || echo "mensajes: no anduvo"; exit 0; fi
-          if [ "$QUE" = mensajes ]; then cd m && python mensajes_ig.py --ver 2>/dev/null | grep -E '^mensajes:' || echo "mensajes: no anduvo"; exit 0; fi
+          if [ "$QUE" = mensajes ]; then cd m && (python mensajes_ig.py --ver; python mensajes_ig.py --ensayo) 2>/dev/null | grep -E '^mensajes:' || echo "mensajes: no anduvo"; exit 0; fi
           # 📍 «cuentas» (03/12/2026): comprueba un lote de la lista privada del motor (plazas_ig.py) con Business
           # Discovery. Sólo lee Instagram, y el registro dice números, nunca qué cuentas
           # 150 por corrida (06/12/2026): con el directorio de organizadores la lista pasó de 292 a 975; Instagram deja ~200
