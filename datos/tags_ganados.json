@@ -921,6 +921,11 @@
     "t1",
     1793898258653
    ],
+   "🔋 INAGOTABLE": [
+    "🔋 INAGOTABLE",
+    "t1",
+    1798168230128
+   ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
     "t1",
@@ -6853,6 +6858,11 @@
     "t1",
     1795545170527
    ],
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1798168230128
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -6864,6 +6874,11 @@
     "🎖️ CURTIDO",
     "t1",
     1797747681024
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1798168230128
    ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
@@ -9807,6 +9822,11 @@
     "⚔️ DUELISTA",
     "t1",
     1797717257747
+   ],
+   "🐉 MATADRAGONES": [
+    "🐉 MATADRAGONES",
+    "t1",
+    1798168230128
    ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",
@@ -16009,6 +16029,11 @@
     "t1",
     1793029252929
    ],
+   "MEDALLERO": [
+    "MEDALLERO",
+    "t1",
+    1798168230128
+   ],
    "PIONERO": [
     "PIONERO",
     "t1",
@@ -16021,10 +16046,20 @@
    ]
   },
   "servidor": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1798168230128
+   ],
    "🏅 PODIOS": [
     "🏅 PODIOS",
     "t1",
     1793029252929
+   ],
+   "🏅 VITRINA LLENA": [
+    "🏅 VITRINA LLENA",
+    "t1",
+    1798168230128
    ],
    "🏆 CAMPEÓN": [
     "🏆 CAMPEÓN",
@@ -16040,6 +16075,11 @@
     "🏟️ FINALISTA DE CASA",
     "t1",
     1793029252929
+   ],
+   "🏯 CIUDADELA": [
+    "🏯 CIUDADELA",
+    "t1",
+    1798168230128
    ],
    "🏰 FORTALEZA": [
     "🏰 FORTALEZA",
@@ -16063,10 +16103,20 @@
     "t1",
     1792953978519
    ],
+   "⭐ PENTACAMPEÓN": [
+    "⭐ PENTACAMPEÓN",
+    "t1",
+    1798168230128
+   ],
    "🌱 PROMESA": [
     "🌱 PROMESA",
     "t1",
     1793329652300
+   ],
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1798168230128
    ],
    "🎯 CAZARRECOMPENSAS": [
     "🎯 CAZARRECOMPENSAS",
@@ -16074,7 +16124,7 @@
     1796596940918
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x4",
+    "👑 CAMPEÓN x6",
     "t1",
     1793029252929
    ],
@@ -23784,6 +23834,23 @@
   }
  },
  "valen": {
+  "competitivo": {
+   "🐉 MATADRAGONES": [
+    "🐉 MATADRAGONES",
+    "t1",
+    1798168230128
+   ],
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1798168230128
+   ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1798168230128
+   ]
+  },
   "servidor": {
    "⚔️ DUELISTA": [
     "⚔️ DUELISTA",
@@ -23851,6 +23918,16 @@
     "📈 EN ASCENSO",
     "t1",
     1795451950700
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1798168230128
+   ],
+   "🥈 SIEMPRE EN LA FINAL": [
+    "🥈 SIEMPRE EN LA FINAL",
+    "t1",
+    1798168230128
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",

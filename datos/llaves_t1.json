@@ -89596,5 +89596,226 @@
    "min": 113,
    "v": 1
   }
+ },
+ "836": {
+  "dia": "2026-12-24",
+  "escala": "4-7",
+  "fecha": "24/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487206164864438513/1585834586687152221"
+  ],
+  "n": 836,
+  "nombre": "Jardin e Inframundo",
+  "participantes": 4,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Adriagner",
+       "EIDP"
+      ],
+      "Adriagner",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Neo",
+       "Adriagner"
+      ],
+      "Neo",
+      "Walk-in 1: Neo 🇦🇷"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Neo",
+       "Valen"
+      ],
+      "Neo",
+      "ganador según #veredictos; Walk-in 2: Kibak🇦🇷"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Adriagner",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Neo",
+    "Campeón",
+    2500
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Valen",
+    "Subcampeón",
+    937
+   ]
+  ],
+  "ver": {
+   "v": 1
+  }
+ },
+ "837": {
+  "dia": "2026-12-24",
+  "escala": "8-15",
+  "fecha": "24/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487206164864438513/1585834586687152221"
+  ],
+  "n": 837,
+  "nombre": "Persephone Hades",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Adriagner",
+       "EIDP"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "Neo",
+       "Gerónimo Hernández 🇨🇴",
+       "MetriOdin"
+      ],
+      "Neo",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Valen",
+       "Julda"
+      ],
+      "Valen",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Sin Limites",
+       "hvnzo"
+      ],
+      "Makmah",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Neo",
+       "Adriagner"
+      ],
+      "Neo",
+      ""
+     ],
+     [
+      [
+       "Valen",
+       "Makmah"
+      ],
+      "Valen",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Neo",
+       "Valen"
+      ],
+      "Neo",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Neo",
+    "Campeón",
+    7500
+   ],
+   [
+    "Valen",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    3500
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Gerónimo Hernández 🇨🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MetriOdin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 65,
+   "v": 1
+  }
  }
 }

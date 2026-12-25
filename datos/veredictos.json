@@ -15404,6 +15404,28 @@
    "b": "MetroOdin 🇪🇸",
    "ganador": "Neo🇦🇷",
    "votos": "1–0"
+  },
+  "1585844801830395977": {
+   "id": "1585844801830395977",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798165264328,
+   "a": "Adriagner🇳🇮",
+   "b": "Neo🇦🇷",
+   "ganador": "Neo🇦🇷",
+   "votos": "1–0"
+  },
+  "1585850024225407079": {
+   "id": "1585850024225407079",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798166509444,
+   "a": "Neo🇦🇷",
+   "b": "Kibak",
+   "ganador": "Neo🇦🇷",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17160,8 +17182,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1798162828848,
-   "ed": 1798165264328,
-   "texto": "`[ CUARTOS ]`\n⌞Adriagner🇳🇮⌝ 🆚 ⌞Agustin la reliquia 🇺🇾⌝\n⌞Neo🇦🇷⌝ 🆚 ⌞Gerónimo Hernández 🇨🇴⌝ 🆚 ⌞MetroOdin 🇪🇸⌝\n⌞Kibak⌝ 🆚 ⌞julda⌝\n⌞Neo🇦🇷⌝ 🆚 ⌞MetroOdin 🇪🇸⌝\n⌞Makmah 🇻🇪⌝ 🆚 ⌞Sin límites 🇵🇪⌝ 🆚 ⌞hvnzo 🇨🇱⌝\n`[ SEMIFINALES ]`\n⌞Adriagner🇳🇮⌝ 🆚 ⌞Neo🇦🇷⌝",
+   "ed": 1798166702007,
+   "texto": "`[ CUARTOS ]`\n⌞Adriagner🇳🇮⌝ 🆚 ⌞Agustin la reliquia 🇺🇾⌝\n⌞Neo🇦🇷⌝ 🆚 ⌞Gerónimo Hernández 🇨🇴⌝ 🆚 ⌞MetroOdin 🇪🇸⌝\n⌞Kibak⌝ 🆚 ⌞julda⌝\n⌞Neo🇦🇷⌝ 🆚 ⌞MetroOdin 🇪🇸⌝\n⌞Makmah 🇻🇪⌝ 🆚 ⌞Sin límites 🇵🇪⌝ 🆚 ⌞hvnzo 🇨🇱⌝\n`[ SEMIFINALES ]`\n⌞Adriagner🇳🇮⌝ 🆚 ⌞Neo🇦🇷⌝\n⌞Kibak🇦🇷⌝ 🆚 ⌞Makmah 🇻🇪⌝\n`[ FINAL ]`\n⌞Neo🇦🇷⌝ 🆚 ⌞Kibak🇦🇷⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17190,8 +17212,8 @@
       "Kibak",
       "julda"
      ],
-     null,
-     "no aparece nadie después",
+     "Kibak",
+     "ronda siguiente",
      []
     ],
     [
@@ -17211,8 +17233,8 @@
       "Sin límites 🇵🇪",
       "hvnzo 🇨🇱"
      ],
-     null,
-     "no aparece nadie después",
+     "Makmah 🇻🇪",
+     "ronda siguiente",
      []
     ],
     [
@@ -17221,8 +17243,28 @@
       "Adriagner🇳🇮",
       "Neo🇦🇷"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "Neo🇦🇷",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Kibak🇦🇷",
+      "Makmah 🇻🇪"
+     ],
+     "Kibak🇦🇷",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "Neo🇦🇷",
+      "Kibak🇦🇷"
+     ],
+     "Neo🇦🇷",
+     "veredicto",
      []
     ]
    ]

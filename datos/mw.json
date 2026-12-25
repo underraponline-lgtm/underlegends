@@ -127,7 +127,7 @@
      "por": [
       {
        "n": "Juasmio",
-       "cobra": 5750
+       "cobra": 6250
       },
       {
        "n": "Soulb",
@@ -179,10 +179,22 @@
     "o": 440,
     "sv": "FFA",
     "cc": "cl",
-    "estado": "suelto",
-    "ev": 1,
-    "fase": "Octavos",
-    "valor": 6000
+    "estado": "cazado",
+    "ev": 2,
+    "fase": "Cuartos",
+    "valor": 6000,
+    "caza": {
+     "n": 837,
+     "evento": "Persephone Hades",
+     "sv": "FFA",
+     "t": "2026-12-25T01:40:28Z",
+     "por": [
+      {
+       "n": "Makmah",
+       "cobra": 6000
+      }
+     ]
+    }
    },
    {
     "n": "Fin",

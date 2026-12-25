@@ -84166,5 +84166,257 @@
    ]
   ],
   "v": 2
+ },
+ "836": {
+  "antes": {
+   "Adriagner": [
+    35,
+    37,
+    false
+   ],
+   "EIDP": [
+    321,
+    78,
+    true
+   ],
+   "Neo": [
+    317,
+    69,
+    true
+   ],
+   "Valen": [
+    92,
+    119,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Adriagner",
+    "EIDP",
+    "Adriagner"
+   ],
+   [
+    "Neo",
+    "Adriagner",
+    "Neo"
+   ],
+   [
+    "Neo",
+    "Valen",
+    "Neo"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 44,
+   "EIDP": 21,
+   "Neo": 18,
+   "Valen": 8
+  },
+  "fecha": "24/12",
+  "noche": true,
+  "nombre": "Jardin e Inframundo",
+  "num": 836,
+  "participantes": 4,
+  "sello": {
+   "Neo": ""
+  },
+  "sv": "FFA",
+  "t": "2026-12-25T02:55:06Z",
+  "tabla": [
+   [
+    "Adriagner",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Neo",
+    "Campeón",
+    2500
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Valen",
+    "Subcampeón",
+    937
+   ]
+  ],
+  "v": 2
+ },
+ "837": {
+  "antes": {
+   "Adriagner": [
+    35,
+    37,
+    false
+   ],
+   "EIDP": [
+    321,
+    78,
+    true
+   ],
+   "Julda": [
+    62,
+    76,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "MetriOdin": [
+    206,
+    388,
+    false
+   ],
+   "Neo": [
+    317,
+    69,
+    true
+   ],
+   "Sin Limites": [
+    26,
+    27,
+    false
+   ],
+   "Valen": [
+    92,
+    119,
+    false
+   ],
+   "hvnzo": [
+    189,
+    352,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Adriagner",
+    "EIDP",
+    "Adriagner"
+   ],
+   [
+    "Neo",
+    "Gerónimo Hernández 🇨🇴",
+    "Neo"
+   ],
+   [
+    "Neo",
+    "MetriOdin",
+    "Neo"
+   ],
+   [
+    "Valen",
+    "Julda",
+    "Valen"
+   ],
+   [
+    "Makmah",
+    "Sin Limites",
+    "Makmah"
+   ],
+   [
+    "Makmah",
+    "hvnzo",
+    "Makmah"
+   ],
+   [
+    "Neo",
+    "Adriagner",
+    "Neo"
+   ],
+   [
+    "Valen",
+    "Makmah",
+    "Valen"
+   ],
+   [
+    "Neo",
+    "Valen",
+    "Neo"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 44,
+   "EIDP": 21,
+   "Julda": 22,
+   "Makmah": 155,
+   "MetriOdin": 5,
+   "Neo": 18,
+   "Sin Limites": 69,
+   "Valen": 8,
+   "hvnzo": 3
+  },
+  "fecha": "24/12",
+  "noche": true,
+  "nombre": "__ Persephone Hades __",
+  "num": 837,
+  "participantes": 12,
+  "sello": {
+   "Neo": ""
+  },
+  "sv": "FFA",
+  "t": "2026-12-25T02:55:08Z",
+  "tabla": [
+   [
+    "Neo",
+    "Campeón",
+    7500
+   ],
+   [
+    "Valen",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Makmah",
+    "Semifinal",
+    3500
+   ],
+   [
+    "EIDP",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Gerónimo Hernández 🇨🇴",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MetriOdin",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

@@ -132,13 +132,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "204e4b378ded3a5f",
+   "firma": "cb36d45f23eb8204",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-98ef16ae2a.png",
    "img_h": "98ef16ae2a",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-24T21:59:55Z",
+   "t": "2026-12-25T03:09:25Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -158,13 +158,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "ec8247a4b9869676",
+   "firma": "feca5ad7f69b8b19",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-3614cab08f.png",
    "img_h": "3614cab08f",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-23T22:05:47Z",
+   "t": "2026-12-25T03:09:23Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "de1933b1e47be781",
+ "info_h": "37b977a380ed0344",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "74ad8434f0b9ac27",
@@ -585,13 +585,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "62251837b9b08606",
+   "firma": "98c6cf08a59c1d75",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-22T07:32:54Z",
+   "t": "2026-12-25T03:09:27Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -759,5 +759,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-25T02:05:12Z"
+ "t": "2026-12-25T03:09:28Z"
 }

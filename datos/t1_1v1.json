@@ -2221,6 +2221,14 @@
   [825, "19/12", "DDF", "final", "Walker", "Crk", "Walker", "Crk"],
   [834, "23/12", "DDF", "semifinales", "Walker", "Velatz", "Walker", "Velatz"],
   [834, "23/12", "DDF", "semifinales", "Makmah", "Adriagner", "Makmah", "Adriagner"],
-  [834, "23/12", "DDF", "final", "Makmah", "Walker", "Makmah", "Walker"]
+  [834, "23/12", "DDF", "final", "Makmah", "Walker", "Makmah", "Walker"],
+  [836, "24/12", "FFA", "cuartos", "Adriagner", "EIDP", "Adriagner", "EIDP"],
+  [836, "24/12", "FFA", "semifinales", "Neo", "Adriagner", "Neo", "Adriagner", "Walk-in 1: Neo 🇦🇷"],
+  [836, "24/12", "FFA", "final", "Neo", "Valen", "Neo", "Valen", "ganador según #veredictos; Walk-in 2: Kibak🇦🇷"],
+  [837, "24/12", "FFA", "cuartos", "Adriagner", "EIDP", "Adriagner", "EIDP"],
+  [837, "24/12", "FFA", "cuartos", "Valen", "Julda", "Valen", "Julda"],
+  [837, "24/12", "FFA", "semifinales", "Neo", "Adriagner", "Neo", "Adriagner"],
+  [837, "24/12", "FFA", "semifinales", "Valen", "Makmah", "Valen", "Makmah"],
+  [837, "24/12", "FFA", "final", "Neo", "Valen", "Neo", "Valen"]
  ]
 }

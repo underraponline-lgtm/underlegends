@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-25T02:33:56Z",
+ "t": "2026-12-25T03:07:27Z",
  "sv": {
   "SR": {
    "filas": [
@@ -1093,6 +1093,13 @@
      "Xclusivo"
     ],
     [
+     "Kibak",
+     "ar",
+     860,
+     110,
+     "Valen"
+    ],
+    [
      "Lrs",
      "ar",
      850,
@@ -1133,13 +1140,6 @@
      750,
      0,
      "MCNadie"
-    ],
-    [
-     "Kibak",
-     "ar",
-     750,
-     0,
-     "Valen"
     ],
     [
      "EYOU SIPY",
@@ -1749,6 +1749,13 @@
      150,
      150,
      "Leandro Katana"
+    ],
+    [
+     "HatshepsuT",
+     "ar",
+     150,
+     150,
+     "HatshepsuT"
     ],
     [
      "Roda",
@@ -2530,6 +2537,25 @@
       [
        "EIDP",
        "Tercero",
+       110
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "Persephone & Hades",
+     "dia": "2026-12-24",
+     "rango": "bronce ii",
+     "puntos": [
+      [
+       "HatshepsuT",
+       "Campeón",
+       150
+      ],
+      [
+       "Valen",
+       "Subcampeón",
        110
       ]
      ],
