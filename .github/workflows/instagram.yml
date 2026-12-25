@@ -16,7 +16,7 @@ on:
         required: true
         default: ver
         type: choice
-        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
+        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, mensajes, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
       url:
         description: sólo para probar_imagen e historia_imagen · la dirección pública del JPG, ya subido a nuestro R2 (ig/historias/…)
         required: false
@@ -47,11 +47,14 @@ jobs:
       - name: instagram
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_DM_TOKEN: ${{ secrets.INSTAGRAM_DM_TOKEN }}
           QUE: ${{ inputs.que || 'plazas' }}
           URL: ${{ inputs.url }}
           PYTHONIOENCODING: utf-8
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
+          # 💬 «mensajes» (25/12/2026): qué deja hacer Meta con los mensajes privados. Sólo mira; el registro, sólo números
+          if [ "$QUE" = mensajes ]; then cd m && python mensajes_ig.py --ver 2>/dev/null | grep -E '^mensajes:' || echo "mensajes: no anduvo"; exit 0; fi
           # 📍 «cuentas» (03/12/2026): comprueba un lote de la lista privada del motor (plazas_ig.py) con Business
           # Discovery. Sólo lee Instagram, y el registro dice números, nunca qué cuentas
           # 150 por corrida (06/12/2026): con el directorio de organizadores la lista pasó de 292 a 975; Instagram deja ~200
