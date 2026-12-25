@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-24T23:26:37+00:00",
+ "cuando": "2026-12-24T23:56:13+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9178,6 +9178,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "ACAD",
+   "canal": "📢-anuncios-📢",
+   "tit": "FELICES FIESTAS A TODOS LOS MIEMBROS DE LA CREW🎉🎊",
+   "tx": "Les deseamos unas felices fiestas navideñas y un gran año 2027, les deseamos prosperidad y que puedan cumplir todo lo que se proponen, así como también aprovechen cada instante que están juntos a sus familias, amigos, co",
+   "cuando": "2026-12-24T23:55:39",
+   "msg_id": "1585808205936726103",
+   "link": "https://discord.com/channels/765045834647339038/857123098469859328/1585808205936726103"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📢—anuncios",
+   "tit": "🍺🔥 HEINEKEN FREE | FECHA 5 🔥🍺",
+   "tx": "¡Finalizó la quinta jornada y Park-Ji Sung sigue imparable en la cima! 🏆 PODIO Y DESTACADOS DE LA FECHA 5 🥇 Campeones: Park-Ji Sung 🇰🇷 + azzilmoyta 🇰🇷 🥈 Subcampeones: MC leandro 🇧🇹 + Coyo 🇦🇷 ⭐ MVP de la Fecha: azzilmoyta",
+   "cuando": "2026-12-24T23:47:53",
+   "msg_id": "1585806253945528433",
+   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1585806253945528433"
+  },
+  {
    "servidor": "SGR",
    "canal": "【📌】Anuncios",
    "tit": "ORDEN — TERCERA RONDA",
@@ -9403,24 +9421,6 @@
    "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1583560742911869020"
   },
   {
-   "servidor": "FFA",
-   "canal": "✦📢—anuncios",
-   "tit": "⚔️ SHONEN VERSE BATTLES 🌌",
-   "tx": "🔥 Llega a Freestyle For All el torneo donde solo los más fuertes trascienden y el trono se reclama con barras. Aquí rendirse no es una opción. ⚡ 🌀 Formato de temporada: Varias temporadas tematizadas por anime. 10 arcos (",
-   "cuando": "2026-12-18T16:33:12",
-   "msg_id": "1583522534542811377",
-   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1583522534542811377"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📢┇anuncios・",
-   "tit": "ESTOS SON LOS PRIMEROS CAMPEONES DE LA O.E.P",
-   "tx": "1 PRIMER CAMPEÓN 🏆 El primer campeón de la compe fue ganandole la final a @chuwin_ 2 SEGUNDO CAMPEÓN 🏆 El segundo campeón fue aka Javier milei que le gana la final a uno de los bravos de discord como los es \"3 TERCER CAM",
-   "cuando": "2026-12-18T14:18:59",
-   "msg_id": "1583488759159193670",
-   "link": "https://discord.com/channels/765045834647339038/922299202904653844/1583488759159193670"
-  },
-  {
    "servidor": "FDS",
    "canal": "📢・anuncios-generales",
    "tit": "GENTE LOS QUE QUIERAN FREE ESTOY HACIENDO COMPE 2 vs 2 EN UN SERVER SI LES DA INTERES ESCR",
@@ -9449,6 +9449,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1531514653593567424",
+   "msg_id": "1585804314142580820",
+   "cuando": "2026-12-24T23:40:11"
+  },
   {
    "servidor": "UFLUC",
    "canal": "「📋」ɪɴꜱᴄʀɪᴘᴄɪᴏɴᴇꜱ",
@@ -37441,13 +37448,6 @@
    "discord_id": "727573835033083914",
    "msg_id": "1570288331110228142",
    "cuando": "2026-11-12T04:05:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "682072673580351492",
-   "msg_id": "1570288276093542533",
-   "cuando": "2026-11-12T04:04:59"
   }
  ]
 }
