@@ -1011,6 +1011,48 @@
    "cuando": "2026-12-20 12:04 AM ET",
    "por": "el ciclo (R26)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "COMPE POR Q ME PINTO POR Q ANDO AL PEDO · ACAD · 27/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "Corvo 🇧🇴",
+      "Dios 🇲🇽"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-25 12:05 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
+  },
+  "DISCORD TIENE LETRA VOL 1 · FFA · 27/11": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "Dynoco 🇦🇷",
+      "LAST <@&1503288623544401930>"
+     ],
+     [
+      "OG🇻🇪",
+      "SEMIS"
+     ],
+     [
+      "MR STILL",
+      "DYNOCO                                                                                                                                                                                                               CAMPEON: MR STILL BALLIN"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-25 12:05 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -3024,6 +3066,13 @@
    "ganador": "(nadie siguió)",
    "batalla": "Backtime · FFA · 25/11 · octavos · McK 🇨🇴 🆚 deko 🇦🇷",
    "cuando": "2026-12-23 12:11 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "sintitulo|WOF|27/11|octavos|hexalacion|lmp": {
+   "ganador": "(nadie siguió)",
+   "batalla": "(sin titulo) · WOF · 27/11 · octavos · lmp 🆚 hexalacion",
+   "cuando": "2026-12-25 12:05 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
