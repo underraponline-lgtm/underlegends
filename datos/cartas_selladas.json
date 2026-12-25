@@ -205,6 +205,9 @@
    "temporada": "159f6d862063:4d482e573d7e"
   },
   "Badterne": {},
+  "Balisto": {
+   "servidor": "5c89081bcb9b:29728c812814:055f77"
+  },
   "Baltrip": {},
   "Banda ky": {
    "servidor": "6ea6492b4b7d:29728c812814:9b3a50",
@@ -1416,9 +1419,9 @@
    "temporada": "c1966f02abf1:4d482e573d7e"
   },
   "MetriOdin": {
-   "competitivo": "f0b08b6bbbc8:ef5b5efff382",
-   "pais": "4d1703ef52fd:5e240753ce96",
-   "servidor": "53045207afb3:29728c812814:74d3ce",
+   "competitivo": "7710a2d93fa8:ef5b5efff382",
+   "pais": "c0a10a6eb226:5e240753ce96",
+   "servidor": "202fdff6568a:29728c812814:74d3ce",
    "temporada": "e66a53e8712d:4d482e573d7e"
   },
   "Miniboy": {
@@ -2604,5 +2607,5 @@
    "servidor": "7f8885a35a6d:29728c812814:71cf5a"
   }
  },
- "cuando": "2026-12-25T09:57:13+00:00"
+ "cuando": "2026-12-25T16:49:04+00:00"
 }
