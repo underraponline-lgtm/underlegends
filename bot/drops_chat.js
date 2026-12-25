@@ -9,6 +9,9 @@
 //     (`RACHA`: tantos mensajes de tantas personas en pocos minutos), le avisa al Worker (`/drop-chat`, clave del ciclo).
 //   · ACÁ (`aparecer()`): con los topes (`ENTRE_H` horas entre uno y otro en el mismo servidor, `POR_DIA` por servidor y
 //     `TOTAL_DIA` en toda la Liga), publica el drop en ese chat: un mensaje con «🐉 Reclamar».
+//   · 🐉 DESDE EL 25/12/2026 SE ABRE AHÍ MISMO, A TOQUES: de 9 reclamados se abrieron 0, porque la respuesta era un botón a la
+//     página (Dlx: «cuando alguien le da a reclamar, ahí mismo tiene que aparecer… tap para ver tu drop, tap, y así»).
+//     `reclamar()` devuelve el id del Drop y worker.js pone la pantalla (`dropRecienMsg()`, botón `du:<id>`).
 //   · EL PRIMERO QUE TOCA (`reclamar()`): se lo lleva (UNA fila: el UPDATE sólo pasa si nadie lo reclamó, así dos toques a
 //     la vez no dan dos), le cae a su cuenta como cualquier Dragón Drop (`dropDar()`, origen `chat:<id>`) y el mensaje
 //     cambia a «Lo reclamó X», con «Abrir mis drops» y «¿Quieres más drops? Ven acá».
@@ -85,7 +88,7 @@ export async function aparecer(o, d, ahora = Date.now()) {
 }
 
 /**
- * 🎁 `/drop-chat-reclama`, de un toque: `{id, quien}` → `{texto}` para quien tocó. El primero se lo lleva: el UPDATE sólo
+ * 🎁 `/drop-chat-reclama`, de un toque: `{id, quien}` → `{texto}` para quien tocó, y `drop` (el id del suyo) si está para abrir. El primero se lo lleva: el UPDATE sólo
  * pasa si el drop sigue vivo y sin dueño, así que dos toques a la vez no dan dos.
  */
 export async function reclamar(o, d, ahora = Date.now()) {
@@ -96,12 +99,20 @@ export async function reclamar(o, d, ahora = Date.now()) {
     quien, ahora, id, ahora - VENCE_MIN * 60000);
   if (!(r.rowsWritten > 0)) {
     const f = o.sql.exec('SELECT quien FROM drop_chat WHERE id = ?', id).toArray()[0];
-    return { texto: f && f.quien === quien ? '🎁 Ya es tuyo: ábrelo en «Mis drops».' : '💨 Llegaste tarde: alguien lo tocó primero.' };
+    const mio = f && f.quien === quien;
+    return Object.assign({ texto: mio ? '🎁 Ya es tuyo: ábrelo en «Mis drops».' : '💨 Llegaste tarde: alguien lo tocó primero.' }, mio ? suyo(o, id, quien) : {});
   }
   try { if (o.dropDar) o.dropDar(quien, 'chat:' + id, 0, ahora); } catch (e) { /* el drop no frena el mensaje */ }
   const f = o.sql.exec('SELECT c, msg FROM drop_chat WHERE id = ?', id).toArray()[0] || {};
   if (f.msg && o.env && o.env.DISCORD_TOKEN) await pedir(o, `/channels/${f.c}/messages/${f.msg}`, 'PATCH', cerradoMsg(quien));
-  return { texto: '🎁 ¡Es tuyo! El Dragón Drop ya está en tu cuenta: ábrelo en la página, en «Mis drops».', ok: true };
+  return Object.assign({ texto: '🎁 ¡Es tuyo! El Dragón Drop ya está en tu cuenta: ábrelo en la página, en «Mis drops».', ok: true }, suyo(o, id, quien));
+}
+/** `{drop: id}` del Drop que salió de este reclamo, si todavía está cerrado; si no, `{}` (y queda el texto de siempre) */
+function suyo(o, id, quien) {
+  try {
+    const f = o.sql.exec('SELECT id FROM drops WHERE quien = ? AND origen = ? AND abierto = 0', quien, 'chat:' + id).toArray()[0];
+    return f ? { drop: Number(f.id) } : {};
+  } catch (e) { return {}; }
 }
 
 /** ⏰ Desde el vigía (cada 5 min): los que nadie tocó se van. */

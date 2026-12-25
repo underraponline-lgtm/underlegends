@@ -255,6 +255,9 @@ jobs:
           node bot/regreso_equipo_prueba.mjs
           node bot/pings_prueba.mjs
           node bot/drops_chat_prueba.mjs
+          # 👣 el camino de cada uno (25/12/2026): el Drop del chat a toques y sus pasos en orden, con cuenta y sin, y qué lleva a qué
+          node bot/pasos_prueba.mjs
+          python herramientas/que_lleva_a_que.py --auto
           node bot/directiva_prueba.mjs
           # 📸🗳️ las fotos para los videos y la votación de las rimas (19/12/2026): sólo el dueño, en ciego, sin autovoto
           node bot/fotos_video_prueba.mjs

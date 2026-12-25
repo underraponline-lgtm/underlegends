@@ -7,6 +7,8 @@
 //     node bot/recibidor_prueba.mjs
 import * as RC from './recibidor.js';
 import * as G from '../grabador/recibidor.js';
+import { MARCA } from './vista.js';
+MARCA.si = false;   // 👣 las direcciones, sin su `?de=dc-…`: la marca la mira pasos_prueba.mjs
 
 let fallas = 0, bien = 0;
 const ok = (c, t, extra) => {

@@ -582,6 +582,14 @@ def script():
   //   rutaLG()  la ruta pedida, sin «/» adelante: «ranking/temporada». Un `#/…` (un link viejo) gana
   //   urlLG(r)  «#/ranking» -> «/freestyle-rap/ranking»; «#/cuenta» -> «/cuenta» (lo de toda la marca, en la raíz)
   //   lg:dir    el evento de «cambió la dirección»: uno por cambio (ver `avisar()`)
+  // 👣 con qué dirección se abrió (25/12/2026; la lee LLEGO_DE en App.jsx), y el `?de=` afuera ANTES de que nadie lea la ruta:
+  // pegado a ella, `avisos/FFA?de=…` buscaría el servidor «FFA?de=…», y copiada y pasada a otro diría de dónde vino éste
+  window.__lgAbrio = location.search || '';
+  if (/[?&]de=/.test(window.__lgAbrio)) {
+    try {
+      history.replaceState(history.state, '', location.pathname + window.__lgAbrio.replace(/([?&])de=[^&]*(&|$)/, function (m, a, b) { return b ? a : ''; }) + location.hash);
+    } catch (e) { /* queda en la barra */ }
+  }
   var PRE = '%s', RAIZ = {%s};
   function rutaLG() {
     var h = location.hash || '';

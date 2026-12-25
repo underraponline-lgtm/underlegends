@@ -279,14 +279,14 @@ ok(texto(m).includes('Bandera · Dos') && texto(m).includes('Sus versiones'), 'u
   r = await BB.trabajo('tm', Object.assign({ data: { custom_id: 'bzn:tm:A2' } }, quien), env, {}, AHORA);
   const bs = V.piezas(r, 2);
   ok(texto(r).includes('Aro Dos') && bs.some((b) => b.custom_id === 'bzn:tc:A2') && bs.some((b) => b.label === 'Probarme') && bs.some((b) => b.custom_id === 'bzn:tl:A2:1')
-    && bs.some((b) => b.label === 'Regalar' && b.url === TDC.urlVer('A2')) && !entra(r), 'Más opciones: la ficha con comprar, probarme, tu lista y regalar', bs.map((b) => b.label).join());
+    && bs.some((b) => b.label === 'Regalar' && V.sinOrigen(b.url) === TDC.urlVer('A2')) && !entra(r), 'Más opciones: la ficha con comprar, probarme, tu lista y regalar', bs.map((b) => b.label).join());
   // 💰 Mis Puntos de Tienda y 👤 Mi perfil (Dlx, 28/11/2026)
   r = await BB.trabajo('pts', Object.assign({ data: { custom_id: 'bzn:pts' } }, quien), env, {}, AHORA);
   ok((r.flags & V.EFIMERO) && texto(r).includes('10.000') && pedidos[pedidos.length - 1][1].inicial === 5000, 'Mis Puntos de Tienda: tu saldo, sólo a ti', texto(r));
   ok(texto(BB.mensajePuntos(S())).includes('No pude ver tu saldo'), 'sin billetera no se inventa un saldo');
   r = await BB.trabajo('perfil', Object.assign({ data: { custom_id: 'bzn:perfil' } }, quien), env, {}, AHORA);
-  ok((r.flags & V.EFIMERO) && V.piezas(r, 2).some((b) => b.url === V.urlPerfilWeb('clave')), 'Mi perfil: el link a tu página', JSON.stringify(V.piezas(r, 2)));
-  ok(V.piezas(BB.mensajePerfil(''), 2).some((b) => b.url === V.URL_VINCULAR), 'sin perfil: verifícate');
+  ok((r.flags & V.EFIMERO) && V.piezas(r, 2).some((b) => V.sinOrigen(b.url) === V.urlPerfilWeb('clave')), 'Mi perfil: el link a tu página', JSON.stringify(V.piezas(r, 2)));
+  ok(V.piezas(BB.mensajePerfil(''), 2).some((b) => V.sinOrigen(b.url) === V.URL_VINCULAR), 'sin perfil: verifícate');
   ok(['pts', 'perfil', 'card'].every((x) => BB.ACCIONES.includes(x)), 'los tres botones de lo tuyo los contesta el buzón');
   const mia = TDC.deCerca(S({ inv: [{ p: 'A2' }] }), 'A2', AHORA, IMG);
   ok(V.piezas(mia, 2).some((b) => b.custom_id === 'bzn:tpn:A2') && !V.piezas(mia, 2).some((b) => b.custom_id === 'bzn:tc:A2'), 'la tuya: Ponérmela y no Comprar');

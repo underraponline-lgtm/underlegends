@@ -218,7 +218,7 @@ export async function probar(ok) {
   ok(t.includes('Ya reclamaste tu drop de hoy') && t.includes('Vinilo') && t.includes('12:00 AM ET'), 'ya reclamados: lo que salió y cuándo vuelve', t);
   env = envCon({ 'tienda-accion': { error: 'verificate' }, 'pase-dia': { error: 'no_miembro' } });
   r = await BB.reclamarDrop(env, Q, T0, IMG);
-  ok(V.textoV2(r).includes('Miembros de DRA') && V.piezas(r, 2).some((b) => b.url === V.URL_VINCULAR) && (r.flags & V.EFIMERO),
+  ok(V.textoV2(r).includes('Miembros de DRA') && V.piezas(r, 2).some((b) => V.sinOrigen(b.url) === V.URL_VINCULAR) && (r.flags & V.EFIMERO),
     'sin verificar: no se reclama nada y lleva el botón para vincularte');
   env = envCon({ 'tienda-accion': { error: 'ya' }, 'pase-dia': abierto(0, { star: true, titulo: 'Lengua de Fuego', puntos: 0 }) });
   r = await BB.reclamarDrop(env, Q, T0, IMG);
@@ -244,7 +244,7 @@ export async function probar(ok) {
   t = V.textoV2(mv);
   ok(t.includes('~~4.000~~ **3.200** PdT · tu oferta −20 %') && t.includes('**Borde de fuego** · Efecto de carta · Micrófono de Oro: **60.000** PdT')
     && t.includes('4 artículos tapados') && t.includes('12:00 AM ET'), 'nombre, lugar, rareza y precio (con tu oferta), las tapadas y cuándo cambia', t);
-  ok(V.piezas(mv, 2).some((b) => b.url === BB.URL_TIENDA && /Ver más/.test(b.label)) && (mv.flags & V.EFIMERO) && !V.medir(mv).problemas.length,
+  ok(V.piezas(mv, 2).some((b) => V.sinOrigen(b.url) === BB.URL_TIENDA && /Ver más/.test(b.label)) && (mv.flags & V.EFIMERO) && !V.medir(mv).problemas.length,
     '«Ver más en la Tienda», efímero, y entra');
   mv = BB.mensajeVitrina(Object.assign({}, S, { arte_v: 'otro' }), T0, IMG);
   ok(V.piezas(mv, 12).length === 1 && !V.medir(mv).problemas.length && V.textoV2(mv).includes('Aerosol') === false && V.textoV2(mv).includes('Borde de fuego'),
@@ -262,7 +262,7 @@ export async function probar(ok) {
   r = await BB.tarjeta({ tarjeta: async () => comps }, Q);
   ok(r.components === comps && (r.flags & V.EFIMERO) && (r.flags & V.V2), 'con carta: la de /card, sólo para ti');
   r = await BB.tarjeta({ tarjeta: async () => null }, Q);
-  ok(V.textoV2(r).includes('Todavía no tienes tarjeta') && V.piezas(r, 2).some((b) => b.url === V.URL_VINCULAR), 'sin carta: los dos pasos y el botón para vincularte');
+  ok(V.textoV2(r).includes('Todavía no tienes tarjeta') && V.piezas(r, 2).some((b) => V.sinOrigen(b.url) === V.URL_VINCULAR), 'sin carta: los dos pasos y el botón para vincularte');
   ok(V.textoV2(await BB.tarjeta({}, Q)).includes('prueba de nuevo'), 'sin el Worker: «prueba de nuevo»');
 
   // ── 5b. ⭐ «Ponle nota» (el menú de cada aviso de calificar) ───────────────────────────────────────────────────────────

@@ -1394,3 +1394,40 @@ button.dz-cu-b:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 /* 🧠 las listas de la IA de ULAYA: con aire a los lados, y en el teléfono el botón baja en vez de apretar el texto */
 .db-hist-ia li{padding:10px 12px;flex-wrap:wrap}
 .db-hist-ia li>div{flex:1 1 190px}
+
+/* 👣 qué lleva a qué (25/12/2026, camino.jsx) */
+.cm{display:grid;gap:14px}
+.cm h4.nc-t{margin:10px 0 0}
+.cm-t{display:grid;max-width:900px}
+.cm-f{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,84px);align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--suave);font-variant-numeric:tabular-nums}
+.cm-f.j{grid-template-columns:minmax(0,1fr) 84px 84px}
+.cm-f.cm-cab{min-height:32px;color:var(--gris);font-size:12.5px}
+.cm-f>span{text-align:right}
+.cm-f.cm-cab>span:first-child{text-align:left}
+.cm-f b{overflow-wrap:anywhere}
+.cm-f b small{display:block;font-weight:500;font-size:12.5px;color:var(--gris)}
+.cm-sel{display:grid;gap:6px;max-width:560px;margin-bottom:8px}
+.cm-sel select{width:100%;min-height:44px;font-size:16px}
+.cm-v{display:grid;gap:2px;margin:0;padding:0;list-style:none;max-width:900px}
+.cm-v li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(40px,1fr) 64px;align-items:center;gap:12px;min-height:36px}
+.cm-v li span{overflow-wrap:anywhere}
+.cm-v li small{color:var(--gris)}
+.cm-v i{display:block;height:8px;background:var(--suave)}
+.cm-v u{display:block;height:100%;max-width:100%;background:currentColor;text-decoration:none}
+.cm-v b{text-align:right;font-variant-numeric:tabular-nums}
+.cm-v li.fin{color:var(--gris)}
+.cm-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.aq-l li.cm-a{display:block;min-height:0;padding:4px 0 14px}
+.aq-l .cm-b{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cm-p{display:grid;gap:10px;max-height:420px;overflow:auto}
+.cm-p h5{margin:0 0 4px;font-size:13px;color:var(--gris)}
+.cm-p ol{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.cm-p li,.aq-l .cm-p li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;min-height:0;border:0;font-size:14px}
+.cm-p time{color:var(--gris);font-variant-numeric:tabular-nums}
+@media(max-width:640px){
+  .cm-f{grid-template-columns:minmax(0,1fr) repeat(3,56px);gap:8px}
+  .cm-f:not(.j)>:nth-child(5){display:none}
+  .cm-f.j{grid-template-columns:minmax(0,1fr) 64px 64px}
+  .cm-v li{grid-template-columns:minmax(0,1fr) 60px}
+  .cm-v i{display:none}
+}

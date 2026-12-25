@@ -77,12 +77,56 @@ export function etiquetaClic(el) {
   return cl ? '.' + cl.replace(/[^a-z0-9-]/gi, '').slice(0, 30) : '';
 }
 const _CLICS = { c: {}, t: null };
+// 👣 Y LOS MISMOS TOQUES EN ORDEN (25/12/2026, bot/pasos.js; lo dice /privacidad): `[[paso, cuándo], …]`, en el mismo pedido.
+// Ni los robots ni las vistas previas ni Dlx. Quién eres lo sabe el Worker por tu sesión; sin cuenta, va sólo el código al
+// azar de esta pestaña
+const _PASOS = [];
+/** El código al azar de esta pestaña (`sessionStorage`: se olvida al cerrarla), o `''` sin almacenamiento. ⚠️ Los pasos llevan
+ *  OTRO que «estoy en la página» (`lg:aqui`): aquél sí se guarda con tu ID cuando entras, y con el mismo se podría saber de
+ *  quién era un camino sin cuenta, que es lo que /privacidad promete que no */
+function codigoPestana(donde) {
+  try {
+    let k = sessionStorage.getItem(donde) || '';
+    if (!/^[a-z0-9]{10,24}$/.test(k)) {
+      k = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      sessionStorage.setItem(donde, k);
+    }
+    return k;
+  } catch (e) { return ''; }
+}
+function anotarPaso(que) {
+  if (noEsGente() || esDuenoAca()) return;
+  _PASOS.push([String(que).slice(0, 64), Date.now()]);
+  if (_PASOS.length >= 40) mandarClics();
+  else if (!_CLICS.t) _CLICS.t = setTimeout(mandarClics, 15000);
+}
+//: el canal del link, de la dirección con la que se abrió (`__lgAbrio`, web/montar.py): cuando esto corre, el `?de=` de quien
+//: llega por primera vez ya se perdió en el salto a la bienvenida o al pasar de `/?…#/x` a `/freestyle-rap/x`
+const LLEGO_DE = typeof window !== 'undefined' ? canalDe(window.__lgAbrio || window.location.search) : '';
+/** De dónde llegó esta pestaña, una vez por carga: el `?de=` del link, o el sitio de antes (sólo su dominio), o «directo» */
+function anotarLlegada() {
+  let de = LLEGO_DE;
+  if (!de) {
+    try {
+      const h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+      // volver de entrar con Discord o recargar no es llegar
+      if (h === location.hostname || /(^|\.)discord\.com$/.test(h)) return;
+      let nueva = true;
+      try { nueva = performance.getEntriesByType('navigation')[0].type === 'navigate'; } catch (e) { nueva = true; }
+      if (!nueva) return;
+      de = h || 'directo';
+    } catch (e) { de = 'directo'; }
+  }
+  anotarPaso('llega:' + de.slice(0, 40));
+}
 function mandarClics() {
   if (_CLICS.t) { clearTimeout(_CLICS.t); _CLICS.t = null; }
   const c = _CLICS.c;
   _CLICS.c = {};
-  if (!Object.keys(c).length) return;
-  const cuerpo = JSON.stringify({ c });
+  const ps = _PASOS.splice(0, 40), k = ps.length ? codigoPestana('lg:paso') : '';
+  if (!Object.keys(c).length && !k) return;
+  const ya = Date.now();
+  const cuerpo = JSON.stringify(k ? { c, k, p: ps.map(([q, t]) => [q, Math.round((ya - t) / 1000)]) } : { c });
   try {
     if (navigator.sendBeacon && navigator.sendBeacon('/api/avisos/clics', new Blob([cuerpo], { type: 'application/json' }))) return;
   } catch (e) { /* sin beacon, con fetch */ }
@@ -97,6 +141,7 @@ export function contarClic(seccion, el) {
   if (!_CLICS.c[k] && Object.keys(_CLICS.c).length >= 40) mandarClics();
   _CLICS.c[k] = Math.min(200, (_CLICS.c[k] || 0) + 1);
   if (!_CLICS.t) _CLICS.t = setTimeout(mandarClics, 15000);
+  anotarPaso(k);
 }
 if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', mandarClics);
@@ -620,7 +665,8 @@ export default function App() {
       // 🔗 y de qué link llegó (21/11/2026, el plan de alcance): `?de=<canal>` —o `utm_source`— en el link que se le pasa a
       // un medio, un aliado o un directorio. Va sólo el canal, nunca nada de quien mira; el primero queda en `lg:de` para
       // saber después de dónde llegó la gente que volvió a jugar. ⚠️ La regla del canal es `CANAL` de bot/avisos.js
-      const de = canalDe(location.search);
+      // un botón del bot (`dc-…`) no es un canal de afuera: ése va en su camino (`anotarLlegada()`)
+      const de = LLEGO_DE.startsWith('dc-') ? '' : LLEGO_DE;
       if (de && !localStorage.getItem('lg:de')) localStorage.setItem('lg:de', JSON.stringify({ de, dia: hoy }));
       fetch('/api/avisos/visita', { method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify(Object.assign(de ? { de } : {}, sem ? { sem: 1 } : {}, vu >= -1 && vu <= 400 ? { vu } : {})), keepalive: true }).catch(() => {});
@@ -872,6 +918,9 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
   // número: nunca quién. La lista cerrada es `SECC_EV` de bot/avisos.js; lo que no está ahí no se manda
   const seccion = sv ? 'servidor' : pagina === '' ? 'inicio' : pagina === 'r' || pagina === 'global' || pagina === 'competencia' ? 'perfil' : paginaMenu;
   useEffect(() => { anotarUnaVez(seccion); if (sv) anotarUnaVez('sv-' + String(sv).toUpperCase()); }, [seccion, sv]);
+  // 👣 de dónde llegó, y cada parte que abre (el efecto de la llegada va antes: es el primer paso)
+  useEffect(() => { anotarLlegada(); }, []);
+  useEffect(() => { anotarPaso(String(seccion).replace(/[^a-z0-9-]/gi, '').toLowerCase().slice(0, 20) + ':· abre'); }, [seccion]);
   // 👀 «ESTOY EN LA PÁGINA» (23/11/2026, Dlx: «who is on the website right now», con nombre; lo dice /privacidad). La
   // pestaña avisa al abrir, al volver a ella, al cambiar de sección y cada `AQUI_MIN` minutos mientras se ve. Con tu cuenta,
   // la sesión (la cookie, que la página no ve) dice quién eres; sin cuenta, va sólo un código al azar de esta pestaña
@@ -881,13 +930,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
   useEffect(() => {
     if (noEsGente()) return undefined;
     const A = aqui.current;
-    try {
-      A.k = sessionStorage.getItem('lg:aqui') || '';
-      if (!/^[a-z0-9]{10,24}$/.test(A.k)) {
-        A.k = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-        sessionStorage.setItem('lg:aqui', A.k);
-      }
-    } catch (e) { A.k = ''; }
+    A.k = codigoPestana('lg:aqui');
     if (!A.k) return undefined;
     // `fin`: la dejaste de ver (otra pestaña, otra app, cerrar): ⏱️ con eso se sabe cuánto tiempo estuviste (Dlx, 23/11/2026:
     // «cuánto tiempo en la página se quedan usualmente»); sin él, quien se va a los 3 minutos parecería de 0

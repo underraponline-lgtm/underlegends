@@ -106,6 +106,23 @@ export const portada = (familia) => {
  *   menciones el `allowed_mentions`; por defecto no suena nadie
  *   sinVincular  true = sin el botón para vincularte aunque el texto diga `/vincular` (ver BOTON_VINCULAR)
  */
+/**
+ * 👣 Un botón del bot a la página, con su nombre (`?de=dc-abrir-mis-drops`): sin esto no se podía saber cuántos entraron a la
+ * página por un botón de Discord (Dlx, 25/12/2026). La página lo lee, lo anota y lo saca de la dirección. El que ya trae su
+ * `de`, el que va a un archivo y el que va a otro sitio quedan como están. Pura.
+ */
+//: las pruebas que comparan direcciones la apagan (`MARCA.si = false`); lo que marca lo mira pasos_prueba.mjs
+export const MARCA = { si: true };
+export function conOrigen(url, label) {
+  const u = String(url || '');
+  if (!MARCA.si || !/^https:\/\/underlegends\.pages\.dev([/?#]|$)/.test(u) || /[?&](de|utm_source)=/.test(u) || u.startsWith(PAGINAS + '/api/') || /\.\w{2,5}([?#]|$)/.test(u.slice(PAGINAS.length))) return u;
+  const s = String(label || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 26).replace(/-+$/, '');
+  const i = u.indexOf('#'), base = i < 0 ? u : u.slice(0, i), h = i < 0 ? '' : u.slice(i);
+  const r = base + (base === PAGINAS ? '/' : '') + (base.includes('?') ? '&' : '?') + 'de=dc-' + (s || 'boton') + h;
+  return r.length <= 512 ? r : u;
+}
+/** La dirección de un botón sin su marca de origen, para compararla */
+export const sinOrigen = (u) => String(u || '').replace(/([?&])de=dc-[a-z0-9-]*(&|#|$)/, (m, a, b) => (b === '&' ? a : b));
 export function mensaje(o) {
   const x = o || {};
   const comps = [];
@@ -116,9 +133,10 @@ export function mensaje(o) {
     if (r && r.components && r.components.length) comps.push(r);
   }
   const m = { components: comps };
-  if (!x.sinVincular && pideVincular(textoV2(m)) && !piezas(m, 2).some((b) => b.url === URL_VINCULAR)) {
+  if (!x.sinVincular && pideVincular(textoV2(m)) && !piezas(m, 2).some((b) => b.url === URL_VINCULAR || b.url === conOrigen(URL_VINCULAR, b.label))) {
     comps.push(fila(BOTON_VINCULAR));
   }
+  for (const b of piezas(m, 2)) if (b.url) b.url = conOrigen(b.url, b.label);
   return { flags: V2 | (x.efimero ? EFIMERO : 0), components: comps, allowed_mentions: x.menciones || { parse: [] } };
 }
 

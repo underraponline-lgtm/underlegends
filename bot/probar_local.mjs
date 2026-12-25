@@ -25,7 +25,9 @@ import { APP_ID, DUENO } from './avisos.js';
 // ✅ el Miembro de DRA sale de la tabla del panel (bot/verificar_dc.js) también en la página: ver bot/verificar_web.js
 import { ROL_MIEMBRO as MIEMBRO_DRA } from './verificar_dc.js';
 // 🧱 el texto que se ve de un mensaje V2 (los Text Display) y las piezas de un tipo, en cualquier nivel (20/11/2026)
-import { textoV2 as TX, piezas as PZ, medir as MEDIR, mensaje as MSJ, pideVincular, URL_VINCULAR } from './vista.js';
+import { textoV2 as TX, piezas as PZ, medir as MEDIR, mensaje as MSJ, pideVincular, URL_VINCULAR, MARCA } from './vista.js';
+// 👣 las direcciones se comparan sin su `?de=dc-…` (25/12/2026): la marca la mira pasos_prueba.mjs
+MARCA.si = false;
 // lo que contesta Discord con un permiso: `/oauth2/@me` trae de qué app es y quién es; lo demás, el usuario solo
 const comoDiscord = (url, u, app = APP_ID) => new Response(JSON.stringify(String(url).endsWith('/oauth2/@me')
   ? { application: { id: app }, user: u } : u), { status: 200 });

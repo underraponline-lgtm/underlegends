@@ -39,5 +39,15 @@ else {
   for (let k = 0; k < DCH.POR_DIA; k++) sql.exec('INSERT INTO drop_chat (g, c, t) VALUES (?, ?, ?)', '710000000000000005', C, T - 10 * 3600000 - k);
   ok((await DCH.aparecer(o, { g: '710000000000000005', c: C }, T)).no === 'tope del servidor', 'como mucho ' + DCH.POR_DIA + ' por servidor por día');
 }
+// 🔥 cuándo se prende (grabador/drops_chat.js, 25/12/2026): 15 mensajes de 4 personas, y todos los chats que empatan
+let G2 = null;
+try { G2 = await import('../grabador/drops_chat.js'); } catch (e) { G2 = null; }
+if (G2 && G2.chatsGenerales) {
+  const ch = (id, name, extra) => Object.assign({ id, name, type: 0 }, extra);
+  ok(G2.chatsGenerales([ch('1', '💬・general'), ch('2', 'general-2'), ch('3', 'chat'), ch('4', 'general-bots'), ch('9', 'STAFF', { type: 4 }), ch('5', 'general', { parentId: '9' })]).join() === '1,2',
+    'todos los «general» cuentan; los de staff, bots y los peores, no');
+  const ev = (n, p) => Array.from({ length: n }, (_, i) => ({ q: i % p, t: 1000 }));
+  ok(G2.prendido(ev(15, 4), 2000) && !G2.prendido(ev(14, 4), 2000) && !G2.prendido(ev(30, 3), 2000), 'se prende con 15 mensajes de 4 personas');
+}
 console.log(fallas ? `\n  🔴 drops del chat: ${fallas} mal, ${bien} bien\n` : `\n  ✅ drops del chat: ${bien} bien\n`);
 process.exit(fallas ? 1 : 0);

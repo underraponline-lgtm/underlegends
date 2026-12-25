@@ -15,6 +15,7 @@ import { AjEventosEstilo } from './dash_estilos.jsx';
 import { AjEventosNuevos } from './dash_nuevos.jsx';
 // 📸🗳️ las fotos de los raperos para los videos y la votación de las rimas (19/12/2026): sólo el dueño
 import { FotosRaperos } from './dash_fotos.jsx';
+import { CaminoDe, QueLleva } from './camino.jsx';
 import { VotacionDueno } from './dash_voto.jsx';
 import { useNumero } from './anima.js';
 import { textoRol } from './roles.js';
@@ -117,6 +118,8 @@ const ACCION_NOMBRE = {
   'btn:su': '/setup del socio', 'btn:ar': 'El anti-raid', 'btn:baja': 'Borrar sus datos',
 };
 const nombreAccion = (q) => ACCION_NOMBRE[q] || (q.startsWith('cmd:') ? '/' + q.slice(4) : q);
+// 👣 lo que camino.jsx necesita de acá para nombrar cada paso
+const AYUDA_CAMINO = { nombreAccion, nombreSecc: (s) => NOMBRE_SECC_C[s] || nombreSecc(s), corto: (d) => corto(d) };
 const DROP_TIPO = { pase: 'Del Pase', star: 'Star Drops', cofre: 'Cofres', nido: 'Nidos', pdia: 'El Drop del día', dia: 'La barra del día',
   ref: 'Invita y gana', refj: 'Invita y gana', nuevo: 'Misiones de nuevos', nota: 'La nota', mira: 'Mirar en vivo', de: 'De regalo' };
 const RAREZA_DROP = ['Maqueta', 'Mixtape', 'Vinilo', 'Disco de Oro', 'Micrófono de Oro'];
@@ -318,6 +321,7 @@ function SeQuedan({ e, liga }) {
 function AhoraYQuien({ liga }) {
   const [a, setA] = useState(null);
   const [lista, setLista] = useState('entraron');
+  const [camino, setCamino] = useState('');
   useEffect(() => {
     let vivo = true;
     const ir = () => { if (document.visibilityState === 'visible') pedirAhora().then((x) => { if (vivo) setA(x || false); }); };
@@ -396,14 +400,16 @@ function AhoraYQuien({ liga }) {
         ))}{!a.videos.con.length ? <li className="cero">Nadie con su cuenta todavía.</li> : null}
           <li className="cero">{num(a.videos.sin)} {a.videos.sin === 1 ? 'pestaña' : 'pestañas'} sin cuenta: entraron, pero no se sabe quiénes son.</li></ul>
       ) : lista === 'entraron' ? (
-        <ul className="aq-l">{(a.entraron || []).map((x) => (
-          <li key={x.quien}>
-            <span className="aq-q"><b>{persona(x)}</b><small>{x.visto ? 'visto ' + hace(x.visto) : 'último día ' + corto(x.ult)}</small></span>
+        <ul className="aq-l">{(a.entraron || []).map((x) => (<Fragment key={x.quien}>
+          <li>
+            <span className="aq-q"><b>{persona(x)}</b><small>{x.visto ? 'visto ' + hace(x.visto) : 'último día ' + corto(x.ult)}</small>
+              <button type="button" className="cm-b" aria-expanded={camino === x.quien} onClick={() => setCamino(camino === x.quien ? '' : x.quien)}>{camino === x.quien ? 'Cerrar su camino' : 'Ver su camino'}</button></span>
             <span className="aq-n"><b>{x.dias}</b><small>{x.dias === 1 ? 'día' : 'días'} en la página</small></span>
             <span className="aq-n"><b>{x.bot}</b><small>en el bot</small></span>
             <span className="aq-n"><b>{x.acc}</b><small>acciones</small></span>
           </li>
-        ))}{!(a.entraron || []).length ? <li className="cero">Nadie en los últimos 7 días.</li> : null}</ul>
+          {camino === x.quien ? <li className="cm-a"><CaminoDe quien={x.quien} A={AYUDA_CAMINO} /></li> : null}
+        </Fragment>))}{!(a.entraron || []).length ? <li className="cero">Nadie en los últimos 7 días.</li> : null}</ul>
       ) : (
         <ul className="aq-l">{((lista === 'equipo' ? a.equipo : a.staff) || []).map((x) => (
           <li key={x.quien} className={x.punt ? '' : 'cero'}>
@@ -6670,7 +6676,7 @@ function HistorialDeA({ hist, hacer, ocup, liga }) {
 // 🔗 en qué pestaña vive cada sección, para que un atajo (Ctrl+K, un cuadrado del Resumen) abra la pestaña correcta: antes
 // «El tutorial» llevaba a Números y no aparecía si estabas en otra pestaña (11/11/2026). `nu-uso` ya no está en ninguna:
 // son los cinco cuadros de arriba (23/11/2026)
-const TAB_DE = { 'nu-retencion': 'gente', 'nu-vuelta': 'gente', 'nu-lobby': 'gente', 'nu-embudo': 'gente', 'nu-primerizos': 'gente', 'nu-acciones': 'acciones', 'nu-drops': 'acciones',
+const TAB_DE = { 'nu-retencion': 'gente', 'nu-vuelta': 'gente', 'nu-lobby': 'gente', 'nu-embudo': 'gente', 'nu-primerizos': 'gente', 'nu-acciones': 'acciones', 'nu-drops': 'acciones', 'nu-camino': 'acciones',
   'nu-semanas': 'semana', 'nu-clics': 'pagina', 'nu-tuto': 'pagina', 'nu-pase': 'pase', 'nu-puntos': 'puntos', 'nu-crews': 'crews' };
 // 💬 LOS CHATS GENERALES (17/11/2026, `bot/chats.py`): lo que importó en el chat general de cada socio —eventos falsos,
 // fraude, raids y estafas, quejas de la Liga— con el link al mensaje, y cuánto se habló en la última lectura. Lo demás
@@ -7213,6 +7219,7 @@ export function Dashboard({ dc, liga }) {
         // 🧾🐉 qué hace cada uno y dónde, y los Dragón Drops (23/11/2026)
         ['acciones', 'Qué hace la gente', <>
           {sec('nu-acciones', 'QUÉ HACE LA GENTE Y DÓNDE · 7 DÍAS', 'personas distintas · nunca quién', <QueHace a={d.acciones} />)}
+          {sec('nu-camino', 'QUÉ LLEVA A QUÉ', 'cada paso, en orden · sólo lo ves tú', <QueLleva A={AYUDA_CAMINO} />)}
           {sec('nu-drops', 'LOS DRAGÓN DROPS · 7 DÍAS', 'contra los 7 de antes', <DropsNumeros r={d.drops_res} />)}
         </>],
       ]} />

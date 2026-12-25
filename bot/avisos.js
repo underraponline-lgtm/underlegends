@@ -60,6 +60,8 @@ import * as CA from './cuenta_atras.js';
 import * as RQ from './regreso_equipo.js';
 // 🐉 los drops salvajes de los chats activos de los socios (15/12/2026). Ver bot/drops_chat.js
 import * as DCH from './drops_chat.js';
+// 👣 el camino de cada uno: qué acción lleva a cuál (25/12/2026)
+import * as PAS from './pasos.js';
 // 📋 el tablero de la Directiva (15/12/2026). Ver bot/directiva.js
 import * as DIR from './directiva.js';
 // 📸 las fotos de los raperos para los videos, sólo del dueño (19/12/2026). bot/fotos_video.js
@@ -3513,18 +3515,26 @@ export function detalleDiscord(i) {
     const seg = String(d.custom_id).toLowerCase().split(/[:|]/);
     const pre = seg[0].replace(/[^a-z0-9_-]/g, '').slice(0, 12);
     if (!pre) return '';
+    // 🐉 los toques de un Drop, cada uno por su número (25/12/2026): «¿cuántos hicieron el primer toque, el segundo o el
+    // tercero?» no se podía contestar, porque los cuatro eran el mismo «btn dt d»
+    if (pre === 'dt') {
+      const kT = /^dt:[ds]:\d+:([1-5])\./.exec(String(d.custom_id));
+      if (kT) return claveClic('discord:btn dt ' + (kT[1] === '5' ? 'abrir' : 'toque ' + kT[1]));
+    }
     // ⚠️ en `c:`, `l:`, `s:`, `v:` y `jm:` lo que sigue es la CLAVE DE UNA PERSONA (sólo letras): ahí va el prefijo solo
     s = (t === 3 ? 'btn ' : 'mod ') + [pre].concat(PRE_PERSONA.has(pre) ? [] : seg.slice(1).filter((x) => /^[a-z_-]{1,14}$/.test(x)).slice(0, 2)).join(' ');
   }
   return claveClic('discord:' + s.toLowerCase().slice(0, 40));
 }
 /** 📊 Suma ese toque a `clics` (ver `detalleDiscord()`). Dlx y los bots no cuentan, como en `anotarUso()` */
-export async function contarDiscord(env, i, quien) {
+export async function contarDiscord(env, i, quien, lugar = '') {
   const k = detalleDiscord(i);
   if (!k || !env || !env.AVISOS || FUERA_DE_NUMEROS.has(String(quien || ''))) return;
   try {
     await env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/clics', {
-      method: 'POST', body: JSON.stringify({ c: { [k]: 1 } }), headers: { 'content-type': 'application/json' },
+      // 👣 y el paso, con quién, cuándo y en qué servidor (bot/pasos.js), en el MISMO pedido
+      method: 'POST', body: JSON.stringify(Object.assign({ c: { [k]: 1 } }, /^[0-9]{5,25}$/.test(String(quien || ''))
+        ? { quien: String(quien), por: 'bot', lu: String(lugar || ''), p: [[k, 0]] } : {})), headers: { 'content-type': 'application/json' },
     });
   } catch (e) { /* un toque sin contar no frena nada */ }
 }
@@ -4445,7 +4455,7 @@ const RUTAS = {
   '/avisos/visita': 'POST',
   // 👀 «estoy en la página», de cada pestaña cada `AQUI_MIN` minutos, y lo que ve Dlx de eso (23/11/2026). Ver `aqui()` y
   // `numerosAhora()` del objeto
-  '/avisos/aqui': 'POST', '/avisos/dueno-ahora': 'POST',
+  '/avisos/aqui': 'POST', '/avisos/dueno-ahora': 'POST', '/avisos/dueno-pasos': 'POST', '/avisos/pasos-ciclo': 'GET',
   // 🧭 el tutorial (12/10/2026): qué vio y qué terminó un navegador, sin nada de nadie. Ver `tutorial()` del objeto
   '/avisos/tutorial': 'POST',
   // 📊 qué secciones se abren (12/10/2026): una por navegador y por día, sin nada de nadie. Ver `seccion()` del objeto
@@ -8024,14 +8034,28 @@ export async function rutaAvisos(req, env, ruta) {
   if (ruta === '/avisos/clics') {
     const crudo = await req.text();
     let d = null;
-    try { d = crudo.length <= 4000 ? JSON.parse(crudo) : null; } catch (e) { d = null; }
+    // (9.000: desde el 25/12/2026 van los toques sumados y los mismos en orden. El mismo tope que `_worker.js`)
+    try { d = crudo.length <= 9000 ? JSON.parse(crudo) : null; } catch (e) { d = null; }
     const c = {};
     for (const [k, v] of Object.entries((d && d.c) || {}).slice(0, 40)) {
       const kk = claveClic(k);
       if (kk && Number.isInteger(v) && v >= 1 && v <= 200) c[kk] = v;
     }
-    if (!Object.keys(c).length) return json({ error: 'faltan datos' }, 400);
-    return elObjeto(env).fetch('https://avisos/clics', { method: 'POST', body: JSON.stringify({ c }),
+    // 👣 y los mismos toques EN ORDEN (25/12/2026, bot/pasos.js): `p` es `[[nombre, segundos atrás], …]` y `k` el código al
+    // azar de la pestaña. Quién es lo dice la sesión del pedido, nunca el cuerpo; sin sesión, sólo la pestaña
+    const p = [];
+    for (const x of Array.isArray(d && d.p) ? d.p.slice(0, 40) : []) {
+      const kk = Array.isArray(x) ? claveClic(x[0]) : '';
+      if (kk) p.push([kk, Math.max(0, Math.min(3600, Math.round(Number(x[1]) || 0)))]);
+    }
+    const va = { c };
+    if (p.length && /^[a-z0-9]{10,24}$/.test(String(d.k || ''))) {
+      Object.assign(va, { p, k: String(d.k), por: 'web' });
+      const ses = sesDe(req);
+      if (ses) va.ses = ses;
+    }
+    if (!Object.keys(c).length && !va.p) return json({ error: 'faltan datos' }, 400);
+    return elObjeto(env).fetch('https://avisos/clics', { method: 'POST', body: JSON.stringify(va),
       headers: { 'content-type': 'application/json' } });
   }
   // 🐞 un error de la página (19/10/2026): en qué parte, el mensaje y dónde del código; nunca quién
@@ -8091,6 +8115,19 @@ export async function rutaAvisos(req, env, ruta) {
     if (!q.id) return json({ error: q.error }, q.estado);
     if (String(q.id) !== DUENO) return json({ error: 'no' }, 403);
     return elObjeto(env).fetch('https://avisos/dueno-ahora', { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } });
+  }
+  // 👣 qué lleva a qué, y con `quien` el camino de esa persona (25/12/2026; lo dice /privacidad): SÓLO DLX
+  if (ruta === '/avisos/dueno-pasos') {
+    const crudo = await req.text().catch(() => '');
+    let d = null;
+    try { d = crudo.length <= 1024 ? JSON.parse(crudo || '{}') : null; } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))
+      || (d.quien && !/^[0-9]{5,25}$/.test(String(d.quien)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (String(q.id) !== DUENO) return json({ error: 'no' }, 403);
+    return elObjeto(env).fetch('https://avisos/dueno-pasos', { method: 'POST', body: JSON.stringify(d.quien ? { quien: String(d.quien) } : {}),
+      headers: { 'content-type': 'application/json' } });
   }
   // 🔑 LO QUE SE ANOTÓ, PARA EL CICLO: trae Discord IDs, así que sin la clave
   // del ciclo contesta que no existe (ver `claveCiclo()`)
@@ -10094,6 +10131,12 @@ export async function rutaAvisos(req, env, ruta) {
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     return elObjeto(env).fetch('https://avisos/uso-ciclo');
   }
+  // 👣 qué lleva a qué (25/12/2026): sólo números, para `herramientas/que_lleva_a_que.py`
+  if (ruta === '/avisos/pasos-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    return elObjeto(env).fetch('https://avisos/pasos-ciclo');
+  }
   // 🧠 LOS DATOS DE CADA PERSONA, DEL CICLO (`bot/subir_datos.py`) AL OBJETO, y de vuelta para sus auditorías: con su
   // clave. Son ~1.000 personas en un pedido (unos 400 KB), así que no entran por el reenvío de abajo
   if (ruta === '/avisos/personas-ciclo' || ruta === '/avisos/personas-leer') {
@@ -10582,6 +10625,7 @@ export class Avisos {
       // PRIMERA vez que cada uno hizo cada cosa, para siempre —`uso` y `acciones` se borran a los `USO_DIAS`—. `que`: 'web'
       // (entró a la página con su cuenta), 'bot' (usó el bot), 'drop' (abrió un Dragón Drop), 'hace' (interactuó: `HACEN`).
       // Se llena sola desde `usoAnotar()`, `dropAbrir()` y `_usoSemanas()`; la primera vez, con lo que ya había (`historiaLlenar()`)
+      PAS.tablas(this.sql);
       this.sql.exec('CREATE TABLE IF NOT EXISTS historia (quien TEXT NOT NULL, que TEXT NOT NULL, primera TEXT NOT NULL, ' +
         'PRIMARY KEY (quien, que)) WITHOUT ROWID');
       // 📱 y los navegadores DISTINTOS de cada semana (23/11/2026, Dlx: «cuántas personas diferentes han accedido a la
@@ -13060,7 +13104,10 @@ export class Avisos {
       if (ruta === '/dueno-socios') { if (d && d.accion) await this.socioPaginaDlx(d); return json(this.socioRegistro()); }
       if (ruta === '/socio-pagina') return json(await this.socioPagina(d));
       if (ruta === '/socio-perfil') return json(await this.socioPerfil(d));
-      if (ruta === '/clics') return this.clics(d);
+      if (ruta === '/clics') { await this.pasosAnotar(d); return this.clics(d); }
+      // 👣 qué lleva a qué: los números (Dashboard y herramienta) y el camino de una persona (sólo Dlx)
+      if (ruta === '/pasos-ciclo') return json(this.pasosResumen());
+      if (ruta === '/dueno-pasos') return json(d && d.quien ? this.pasosPersona(d.quien) : this.pasosResumen());
       if (ruta === '/error-pagina') return this.errorPagina(d);
       if (ruta === '/dueno') {
         const p = this.panelDueno(d);
@@ -13512,6 +13559,7 @@ export class Avisos {
       // 📊 el uso: quién, `USO_DIAS` días; las visitas (sólo un número por día), 90
       this.sql.exec('DELETE FROM uso WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
       this.sql.exec('DELETE FROM acciones WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
+      PAS.limpiar(this, diaET(ahora - PAS.PASOS_DIAS * DIA_MS));
       // 👀 y lo de quién está en la página: el último aviso de cada pestaña, un día; por día y por hora, `USO_DIAS`
       this.sql.exec('DELETE FROM aqui WHERE t < ?', ahora - DIA_MS);
       this.sql.exec('DELETE FROM aqui_dia WHERE dia < ?', diaET(ahora - USO_DIAS * DIA_MS));
@@ -17781,6 +17829,8 @@ export class Avisos {
     // 🧾 y qué hizo y la primera vez de cada cosa (las dos del 23/11/2026, que se habían quedado afuera de acá), y lo de
     // quién está en la página con su nombre de Discord (`aqui()`): /privacidad dice que se borran al pedirlo
     this.sql.exec('DELETE FROM acciones WHERE quien = ?', String(d.quien));
+    // 👣 y su camino (bot/pasos.js)
+    PAS.olvidar(this, String(d.quien));
     this.sql.exec('DELETE FROM historia WHERE quien = ?', String(d.quien));
     this.sql.exec('DELETE FROM aqui WHERE quien = ?', String(d.quien));
     this.sql.exec('DELETE FROM aqui_dia WHERE quien = ?', String(d.quien));
@@ -19977,6 +20027,7 @@ export class Avisos {
     try { TK.mudar(this, viejo, nuevo); } catch (e) { fallas.push('tickets'); }
     // 📬 y su buzón: lo que ya salió en Discord, si lo apagó y sus hilos (ver `mudar()` en bot/buzon.js)
     try { BZ.mudar(this, viejo, nuevo); } catch (e) { fallas.push('buzon'); }
+    try { PAS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('pasos'); }
     // 🎙️ «tu batalla» grabada sigue a la cuenta (bot/grabados.js)
     try { GR.mudar(this, viejo, nuevo); } catch (e) { fallas.push('grabados'); }
     // 📸🗳️ y su foto para los videos y sus votos de las rimas
@@ -23279,6 +23330,8 @@ export class Avisos {
       const antes = new Map(this.sql.exec('SELECT quien, k, eventos FROM jugo_temp WHERE temp = ?', temp).toArray()
         .map((y) => [y.quien, y]));
       const llegan = new Set();
+      const corteH = diaET(Date.now() - PAS.PASOS_DIAS * DIA_MS);
+      this.confLleno = !!this.leer('conf_lleno');
       for (const [quien, x] of Object.entries(r.jugo)) {
         if (!/^[0-9]{5,25}$/.test(quien) || !Array.isArray(x)) continue;
         llegan.add(quien);
@@ -23287,6 +23340,10 @@ export class Avisos {
         const a = antes.get(quien);
         const cambio = !a || a.k !== kk || Number(a.eventos) !== ev;
         if (cambio) this.sql.exec('INSERT OR REPLACE INTO jugo_temp (quien, temp, k, eventos) VALUES (?, ?, ?, ?)', quien, temp, kk, ev);
+        // ✅ qué días compitió, para «qué lleva a qué» (bot/pasos.js): sólo si sumó algo, y la primera vez a todos
+        if (cambio || !this.confLleno) {
+          for (const dia of (Array.isArray(x[2]) ? x[2] : []).slice(-60)) if (String(dia) > corteH) PAS.hecho(this, quien, 'compitio', String(dia));
+        }
         let nuevos = 0;
         for (const dia of Array.isArray(x[2]) ? x[2].slice(0, 400) : []) {
           if (/^\d{4}-\d{2}-\d{2}$/.test(String(dia))) {
@@ -23311,6 +23368,7 @@ export class Avisos {
       }
     }
     this.guardar('precios_v', r.v);
+    if (r.jugo && this.confLleno === false) this.guardar('conf_lleno', 1);
     this.guardar('precios_ultimo', { t: ahora, cambios });
     return cambios;
   }
@@ -24086,6 +24144,8 @@ export class Avisos {
       return { error: 'faltan datos' };
     }
     if (d.v === this.leer('pase_v')) return { ok: true, cambio: false };
+    let antesM = null;
+    try { antesM = new Set(this.paseDatos().miembros); } catch (e) { antesM = null; }
     const fecha = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s));
     const id = (s) => /^[0-9]{5,25}$/.test(String(s));
     const entero = (x, a, b, def) => (Number.isInteger(x) && x >= a && x <= b ? x : def);
@@ -24228,6 +24288,12 @@ export class Avisos {
       if (r.rowsWritten) valesNuevos.push([o, k, m]);
     }
     this.guardar('pase', { cfg, sem, miembros: d.miembros.map(String).filter(id), hechas });
+    // ✅ quién se verificó hoy (entró a los miembros de DRA), para «qué lleva a qué» (bot/pasos.js). Más de 80 de golpe es la
+    // lista llegando de nuevo, no gente verificándose
+    if (antesM && antesM.size) {
+      const nuevosM = d.miembros.map(String).filter((q) => id(q) && !antesM.has(q));
+      if (nuevosM.length <= 80) for (const q of nuevosM) PAS.hecho(this, q, 'verifico', diaET());
+    }
     this.guardar('pase_v', d.v);
     this._pase = null;
     let nuevas = 0;
@@ -26519,6 +26585,34 @@ export class Avisos {
     this.sql.exec('INSERT INTO secciones (dia, s, n) VALUES (?, ?, 1) ON CONFLICT(dia, s) DO UPDATE SET n = n + 1 ' +
       'WHERE n < 20000', diaET(), s);
     return json({ ok: true });
+  }
+
+  /** 👣 Los pasos de una tanda (bot/pasos.js). La sesión del pedido dice quién es; Dlx y los bots no se anotan. Nunca frena
+   *  el conteo de siempre: si algo falla, se pierde esta tanda de pasos y nada más */
+  async pasosAnotar(d, ahora = Date.now()) {
+    if (!d || !Array.isArray(d.p) || !d.p.length) return 0;
+    try {
+      let quien = String(d.quien || '');
+      if (!quien && /^[A-Za-z0-9_-]{30,100}$/.test(String(d.ses || ''))) {
+        const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', utf8(String(d.ses))))]
+          .map((b) => b.toString(16).padStart(2, '0')).join('');
+        const f = this.sql.exec('SELECT quien FROM sesiones WHERE h = ? AND vence > ?', h, ahora).toArray()[0];
+        quien = f ? String(f.quien) : '';
+      }
+      if (quien && FUERA_DE_NUMEROS.has(quien)) return 0;
+      return PAS.anotar(this, { quien, k: d.k, por: d.por, lu: d.lu, p: d.p }, { limpia: claveClic, dia: diaET, ahora });
+    } catch (e) { return 0; }
+  }
+
+  /** 👣 Qué lleva a qué, 7 días (y 35 para lo que va junto). Media hora guardado: recorre decenas de miles de filas */
+  pasosResumen(ahora = Date.now()) {
+    return this.delMinuto('resumen:pasos', 1800, () => Object.assign({ ok: true }, PAS.resumen(this, { dia: diaET, ahora })));
+  }
+
+  /** 🔎 El camino de una persona, con su nombre. Sólo lo pide Dlx (`/avisos/dueno-pasos`) */
+  pasosPersona(quien, ahora = Date.now()) {
+    const r = PAS.persona(this, String(quien), { dia: diaET, ahora });
+    return r.ok ? Object.assign(r, { quien: String(quien) }, this.nombresDe([String(quien)])[String(quien)]) : r;
   }
 
   /** 👆 Los toques de un navegador (ver `claveClic()`): se suman por día; una etiqueta nueva entra sólo si el día

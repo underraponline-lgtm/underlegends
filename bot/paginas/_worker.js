@@ -210,6 +210,8 @@ const AVISOS = {
   '/api/avisos/visita': 'POST',
   // 👀 «estoy en la página», de cada pestaña, y lo que ve Dlx de eso (23/11/2026): ver `aqui()` en bot/avisos.js
   '/api/avisos/aqui': 'POST', '/api/avisos/dueno-ahora': 'POST',
+  // 👣 qué lleva a qué y el camino de una persona, sólo para Dlx (25/12/2026)
+  '/api/avisos/dueno-pasos': 'POST',
   // 🧭 el tutorial (12/10/2026): qué vio un navegador, sin nada de nadie. Ver `tutorial()` en bot/avisos.js
   '/api/avisos/tutorial': 'POST',
   // 📊 qué secciones se abren (12/10/2026): una por navegador y por día. Ver `seccion()` en bot/avisos.js
@@ -430,7 +432,7 @@ async function avisos(req, url, ctx) {
     // 25/10 —las promos a mano, los links quitados, los beneficios de todos los servidores—. Acá seguía en 4 KB, así que
     // ese arreglo nunca llegó a la página: pasado eso, «⚠️ No se pudo: 413.». ⚠️ Si se mueve uno, se mueve el otro
     const aj = url.pathname === '/api/avisos/dueno/ajuste';
-    if (cuerpo.length > (vsf ? 1700000 : grande ? 900000 : aj ? 16384 : 4096)) return new Response('demasiado grande', { status: 413 });
+    if (cuerpo.length > (vsf ? 1700000 : grande ? 900000 : aj ? 16384 : url.pathname === '/api/avisos/clics' ? 9000 : 4096)) return new Response('demasiado grande', { status: 413 });
     init.body = cuerpo;
     init.headers['content-type'] = 'application/json';
     if (sesion(req)) init.headers['x-lg-ses'] = sesion(req);

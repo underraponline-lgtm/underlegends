@@ -1700,6 +1700,25 @@ async function abrirDropChat(env, did, tipo) {
   return pantallaDrop(e, 0, gifDrop(e.anim, 'entra', base));
 }
 
+/** 🐉 El Drop recién ganado en un chat, cerrado y listo para tocar (25/12/2026, Dlx: «no digamos un botón que diga abrir tu drop,
+ *  sino que de frente mostrarle, presiona tap»). Hasta el primer toque sigue cerrado: si se va, le queda en «Mis drops». Pura */
+export function dropRecienMsg(drop) {
+  return V.mensaje({ color: DROP_COLOR[0], efimero: true, sinVincular: true,
+    dentro: [V.galeria({ media: { url: gifDrop('drop', 'entra', 0) + '?t=' + drop + '.0' }, description: 'Dragón Drop' }),
+      V.T('### 🎁 ¡Es tuyo!\n**Tócalo para abrirlo.** Con cada toque puede subir de rareza.\n-# ' + Array.from({ length: DROP_TOQUES }, () => '○').join(' '))],
+    filas: [[{ type: COMP.BOTON, style: 3, label: 'Toca tu Drop', emoji: { name: '👆' }, custom_id: 'du:' + drop }]] });
+}
+/** El primer toque de ése: el objeto lo abre y lo paga (una vez: pedirlo de nuevo devuelve lo mismo) y sale el toque 1 */
+async function abrirRecien(env, did, drop) {
+  const r = Number.isInteger(drop) && drop > 0 ? await alObjeto(env, 'drop-abrir', { quien: did, id: drop }) : null;
+  if (!r || !r.ok) {
+    return V.avisoMsg('No pude abrirlo: toca de nuevo. Sigue siendo tuyo.', [{ type: COMP.BOTON, style: 3, label: 'Toca tu Drop', emoji: { name: '👆' }, custom_id: 'du:' + drop }]);
+  }
+  const fin = Math.max(0, Math.min(4, Number(r.rareza) || 0));
+  const azar = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
+  return toqueDrop({ anim: 'drop', id: drop, k: 1, base: 0, fin, plan: planDrop(fin, azar) });
+}
+
 /** 🐉 «Abrir», después de los cuatro toques: el premio (el objeto lo devuelve tal cual: ya está abierto), el GIF de la
  *  apertura y lo que queda por abrir */
 async function premioDropChat(env, did, e) {
@@ -1716,7 +1735,7 @@ async function premioDropChat(env, did, e) {
   const cerr = ((j && j.cerrados) || []).filter((y) => (y.tipo || tipoDeDrop(y.origen)) === tipo && !(traba && /merito/.test(String(y.origen || ''))));
   const fin = Math.max(0, Math.min(4, Number(r.rareza) || 0));
   const gif = r.titulo ? gifDrop(e.anim, 'titulo', fin, r.titulo) : gifDrop(e.anim, 'abre', fin);
-  return textoPremioDrop(r, tipo, cerr.length, did, gifUnico(gif, e, DROP_TOQUES + 1));
+  return textoPremioDrop(r, tipo, cerr.length, did, gifUnico(gif, e, DROP_TOQUES + 1), traba);
 }
 
 //: 🌟 desde Vinilo un Drop se puede mostrar en el canal (Dlx, 20/11/2026: «6C»)
@@ -1731,15 +1750,17 @@ const idMostrar = (r, tipo) => {
 };
 /** Lo que te salió (efímero): la apertura arriba, lo que te llevas abajo, y los botones afuera (abrir otro, mostrarlo en el
  *  canal si es bueno, la página). `quedan`: los que siguen cerrados; `gif`: la apertura (sin él, sólo el texto) */
-export function textoPremioDrop(r, tipo, quedan, did, gif) {
+export function textoPremioDrop(r, tipo, quedan, did, gif, sinVerificar = false) {
   const nom = r.nombre || RAREZA_NOMBRE[r.rareza] || '';
   const fin = Math.max(0, Math.min(4, Number(r.rareza) || 0));
   const uno = tipo === 'star' ? 'Star' : 'Drop', varios = tipo === 'star' ? 'Stars' : 'Drops';
   const bots = [];
   if (quedan > 0) bots.push({ type: COMP.BOTON, style: ESTILO.PRIMARIO, label: tipo === 'star' ? 'Abrir otro Star' : 'Abrir otro Drop', custom_id: 'dd:' + tipo + ':x:' + did });
   if (fin >= DROP_MOSTRAR) bots.push(V.boton('Mostrarlo en el canal', idMostrar(r, tipo), ESTILO.SECUNDARIO, { emoji: { name: '📣' } }));
+  // ✅ quien no es Miembro de DRA todavía (25/12/2026): lo que ganó se usa verificado, así que el último botón lo lleva ahí
+  if (sinVerificar) bots.push({ type: 2, style: 5, label: 'Verificarme y usarlos', url: URL_VERIFICAR, emoji: { name: '✅' } });
   bots.push(botonLink('Ver en la página', URL_DROPS));
-  return V.mensaje({ color: DROP_COLOR[fin], efimero: true, filas: [bots],
+  return V.mensaje({ color: DROP_COLOR[fin], efimero: true, sinVincular: sinVerificar, filas: [bots],
     dentro: [gif ? V.galeria({ media: { url: gif }, description: uno + ' abierto: ' + nom }) : null,
       V.T('### 🐉 ' + uno + ' abierto: ' + nom + '\nTe llevas ' + premioDe(r) + '.'
         // 🏷️ dónde quedó el título, y por qué no salió uno si ya lo tenías (27/11/2026: «me salieron TAGs y en Inventario no
@@ -1747,6 +1768,7 @@ export function textoPremioDrop(r, tipo, quedan, did, gif) {
         + (r.titulo ? '\n-# Ya está en tu Inventario de la página, en Colección → Títulos: se pone como el TAG de su carta.' : '')
         + (!r.titulo && r.repe ? '\n-# Te tocó «' + String(r.repe).slice(0, 40) + '», que ya es tuyo: va en Puntos.' : '')
         + (r.sin_tope ? '\n-# Esta semana ya pasaste el tope: lo de arriba de 10.000 va a la mitad.' : '')
+        + (sinVerificar ? '\n**Es tuyo, y se usa con tu cuenta verificada.** Verificarte toma menos de un minuto.' : '')
         + (quedan > 0 ? '\n-# Te ' + (quedan === 1 ? 'queda ' : 'quedan ') + plural(quedan, uno, varios) + '.' : ''))] });
 }
 
@@ -6108,7 +6130,7 @@ export default {
     // 🧾 y con QUÉ tocó (23/11/2026): el comando, o el botón o menú por el prefijo de su custom_id (`accionDiscord()`)
     if (usa && ctx && ctx.waitUntil) ctx.waitUntil(anotarUso(env, usa, 'bot', accionDiscord(i)));
     // 📊 y cuántas veces, con el detalle: el subcomando o el botón exacto (`detalleDiscord()`, 13/12/2026)
-    if (ctx && ctx.waitUntil && i.type !== RECIBE.PING) ctx.waitUntil(contarDiscord(env, i, usa));
+    if (ctx && ctx.waitUntil && i.type !== RECIBE.PING) ctx.waitUntil(contarDiscord(env, i, usa, i.guild_id ? aquiEs(i.guild_id) : ''));
 
     if (i.type === RECIBE.COMANDO) {
       // ⚠️ EL FRENO VA DESPUÉS DE LA FIRMA Y ANTES DE KV. Después, porque una
@@ -6483,8 +6505,16 @@ export default {
       if (que === 'dc') {
         const esperarD = frenado(idDe(i), 'click');
         if (esperarD) return espera(esperarD);
-        return pensandoYEditar(i, ctx, async () => V.avisoMsg(((await alObjeto(env, 'drop-chat-reclama', { id: Number(quien), quien: idDe(i) })) || {}).texto
-          || 'No pude: prueba de nuevo.'));
+        return pensandoYEditar(i, ctx, async () => {
+          const r = (await alObjeto(env, 'drop-chat-reclama', { id: Number(quien), quien: idDe(i) })) || {};
+          return r.drop ? dropRecienMsg(r.drop) : V.avisoMsg(r.texto || 'No pude: prueba de nuevo.');
+        });
+      }
+      // 🐉 el primer toque del Drop que cayó en el chat (25/12/2026): lo abre y ya cuenta como el toque 1 de 4
+      if (que === 'du') {
+        const esperarU = frenado(idDe(i), 'click');
+        if (esperarU) return espera(esperarU);
+        return actualizarLuego(i, ctx, () => abrirRecien(env, idDe(i), Number(quien)));
       }
       if (que === 'pg') {
         const esperarP = frenado(idDe(i), 'click');
