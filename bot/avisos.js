@@ -4636,6 +4636,9 @@ const RUTAS = {
   '/avisos/dueno/a-mano': 'POST', '/avisos/a-mano-ciclo': 'GET', '/avisos/a-mano-estados': 'POST',
   // 📸 el Instagram que Dlx puso a mano (23/12/2026): lo lee sólo el motor de los videos, con la clave del ciclo. Ver `igMano()`
   '/avisos/ig-mano-ciclo': 'GET',
+  // 📸 y varios de una vez (25/12/2026): Dlx exportó sus seguidores y dijo que sí a los que coinciden con un nombre de la
+  // Liga; cargarlos de a uno desde el Dashboard eran 23 vueltas. Con la clave del ciclo. Ver `igManoVarios()`
+  '/avisos/ig-mano-varios': 'POST',
   // 📺 EL DIRECTO (01/12/2026): la clave de Instagram/TikTok del día la pega sólo el owner; el grabador lee la imagen del VS
   // en juego y esa clave con la del ciclo. Ver `validarDirectoExtra()`, `duenoDirectoExtra()` y `directoCiclo()`
   '/avisos/dueno/directo': 'POST', '/avisos/directo-ciclo': 'GET',
@@ -9730,6 +9733,14 @@ export async function rutaAvisos(req, env, ruta) {
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     return elObjeto(env).fetch('https://avisos/ig-mano-ciclo');
   }
+  if (ruta === '/avisos/ig-mano-varios') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 20000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/ig-mano-varios', { method: 'POST', body: crudo,
+      headers: { 'content-type': 'application/json' } });
+  }
   // ✋ y lo que espera al ciclo, y cómo le fue: con su clave
   if (ruta === '/avisos/a-mano-ciclo' || ruta === '/avisos/a-mano-estados') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -12788,6 +12799,7 @@ export class Avisos {
       if (ruta === '/dueno-a-mano') return json(this.duenoAMano(d));
       if (ruta === '/dueno-directo') return json(this.duenoDirectoExtra(d));
       if (ruta === '/a-mano-estados') return json(this.aManoEstados(d));
+      if (ruta === '/ig-mano-varios') return json(this.igManoVarios(d));
       if (ruta === '/reportes-estados') return json(await this.reportesEstados(d));
       if (ruta === '/alta') return await this.alta(d);
       if (ruta === '/baja') return this.baja(d);
@@ -18994,6 +19006,25 @@ export class Avisos {
     if (this.sql.exec('SELECT COUNT(*) AS n FROM ig_mano').toArray()[0].n >= IG_MANO_MAX) return { error: 'ya hay ' + IG_MANO_MAX + ' puestos: es el tope' };
     this.sql.exec('INSERT OR REPLACE INTO ig_mano (quien, ig, t) VALUES (?, ?, ?)', quien, ig, ahora);
     return { ok: true, a_mano: this.aManoDueno() };
+  }
+
+  /**
+   * 📸 Varios de una vez, con las mismas reglas que uno (`igMano()`): tiene que estar en la Lista, la cuenta tiene que
+   * parecer válida y no puede ser de otro. ⚠️ No pisa lo que Dlx ya puso a mano: ése lo eligió él mirando. Devuelve sólo
+   * cuántos entraron y por qué no los demás, por su cuenta de Discord: el usuario de Instagram no viaja de vuelta.
+   */
+  igManoVarios(d) {
+    const lista = Array.isArray(d && d.lista) ? d.lista.slice(0, 60) : [];
+    const ahora = Date.now();
+    const no = [];
+    let puestos = 0;
+    for (const x of lista) {
+      const id = String((x && x[0]) || '');
+      if (this.sql.exec('SELECT 1 AS n FROM ig_mano WHERE quien = ?', id).toArray()[0]) { no.push([id, 'ya tenía uno puesto']); continue; }
+      const r = this.igMano({ op: 'ig', id, ig: String((x && x[1]) || '') }, ahora);
+      if (r && r.ok) puestos += 1; else no.push([id, (r && r.error) || 'no se pudo']);
+    }
+    return { ok: true, puestos, no };
   }
 
   /** 📸 `{cuenta de Discord: usuario de Instagram}` para el motor de los videos (`menciones.ig_a_mano()`). */

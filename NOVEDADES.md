@@ -1512,6 +1512,19 @@ ife-ncnn-vulkan-20221029` (`RIFE_DIR`), fuera del repo. 14 tramos pasan por RIFE
 
 ---
 
+## 📸 9.59 · Varios Instagram de una vez (25/12/2026, 8:55 AM ET)
+
+Dlx exportó sus seguidores de Instagram y dijo que sí a cargar los que coinciden con un nombre de la Liga (*«Yes I think the only ones we need to check are those 4»*). El Dashboard sólo deja poner de a uno con su sesión, así que hay una puerta nueva: `/avisos/ig-mano-varios`, con la clave del ciclo (`igManoVarios()` en `bot/avisos.js`).
+
+- Mismas reglas que uno solo (`igMano()`): en la Lista, cuenta válida, y una cuenta es de una sola persona.
+- **No pisa** lo que Dlx ya puso a mano.
+- Devuelve cuántos entraron y por qué no los demás; el usuario de Instagram no viaja de vuelta.
+- 🔒 Sigue siendo privado: sirve sólo para la invitación de colaborador del reel. La lista vive fuera del repo.
+
+Cargados: 23. Worker desplegado a las 8:54 AM ET.
+
+---
+
 ## 📅 Jueves 01/10 (5:50 PM) — versión 1.66: instalar paso a paso, y las fotos que faltaban
 
 **Instalar la app.** Dlx, con la captura de la parte de Ajustes: *«sé más específico, e incluso si
