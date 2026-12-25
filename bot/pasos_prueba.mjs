@@ -109,7 +109,7 @@ ok((await worker.fetch(new Request('https://x/avisos/pasos-ciclo'), env, ctx)).s
   const rc = await worker.fetch(new Request('https://x/avisos/pasos-ciclo', { headers: { 'x-lg-ciclo': cl } }), env, ctx);
   const jc = await rc.json().catch(() => null);
   ok(rc.status === 200 && jc && jc.ok && jc.camino.pasos > 0, 'con la clave del ciclo, los números', [rc.status, jc]);
-  RELOJ += 1900 * 1000;   // se guarda media hora
+  RELOJ += 1900 * 1000;   // se guarda diez minutos
 }
 
 // ── 3. lo confirmado, el resumen y una persona ───────────────────────────────────────────────────────────────

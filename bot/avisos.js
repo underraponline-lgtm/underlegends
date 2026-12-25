@@ -26604,9 +26604,9 @@ export class Avisos {
     } catch (e) { return 0; }
   }
 
-  /** 👣 Qué lleva a qué, 7 días (y 35 para lo que va junto). Media hora guardado: recorre decenas de miles de filas */
+  /** 👣 Qué lleva a qué, 7 días (y 35 para lo que va junto). Diez minutos guardado: recorre decenas de miles de filas */
   pasosResumen(ahora = Date.now()) {
-    return this.delMinuto('resumen:pasos', 1800, () => Object.assign({ ok: true }, PAS.resumen(this, { dia: diaET, ahora })));
+    return this.delMinuto('resumen:pasos', 600, () => Object.assign({ ok: true }, PAS.resumen(this, { dia: diaET, ahora })));
   }
 
   /** 🔎 El camino de una persona, con su nombre. Sólo lo pide Dlx (`/avisos/dueno-pasos`) */
