@@ -12524,9 +12524,6 @@
   "Filosofico": [
    833
   ],
-  "Gerónimo Hernández 🇨🇴": [
-   837
-  ],
   "Gocho": [
    830
   ],
@@ -12592,6 +12589,9 @@
   ],
   "Masino": [
    832
+  ],
+  "Mau KC": [
+   837
   ],
   "MetriOdin": [
    837
@@ -14332,15 +14332,6 @@
    0,
    0
   ],
-  "Gerónimo Hernández 🇨🇴": [
-   0,
-   0,
-   0,
-   2000,
-   0,
-   0,
-   0
-  ],
   "Gocho": [
    5000,
    0,
@@ -14517,6 +14508,15 @@
    4950,
    0,
    0,
+   0,
+   0,
+   0
+  ],
+  "Mau KC": [
+   0,
+   0,
+   0,
+   2000,
    0,
    0,
    0
@@ -14813,7 +14813,6 @@
   "EIDP": 5875,
   "Eclipsito": 4950,
   "Filosofico": 1500,
-  "Gerónimo Hernández 🇨🇴": 2000,
   "Gocho": 5000,
   "Hamdullibah": 1500,
   "JEIXDER": 8455,
@@ -14834,6 +14833,7 @@
   "Makmah": 35119,
   "Marcos": 5625,
   "Masino": 4950,
+  "Mau KC": 2000,
   "MetriOdin": 2000,
   "Monet": 1250,
   "Neo": 10000,

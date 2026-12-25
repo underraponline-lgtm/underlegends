@@ -142,15 +142,6 @@
 "temporada"
 ]
 },
-"miniboy": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "mito": {
 "rg": "B",
 "c": []
@@ -159,6 +150,15 @@
 "rg": "B",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"miniboy": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -243,10 +243,6 @@
 "temporada"
 ]
 },
-"tam": {
-"rg": "B",
-"c": []
-},
 "walker": {
 "rg": "S",
 "c": [
@@ -281,6 +277,10 @@
 "servidor",
 "temporada"
 ]
+},
+"tam": {
+"rg": "B",
+"c": []
 },
 "okam": {
 "rg": "C",
@@ -346,15 +346,6 @@
 "temporada"
 ]
 },
-"caliz": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "guess": {
 "rg": "C",
 "c": [
@@ -404,8 +395,8 @@
 "temporada"
 ]
 },
-"velatz": {
-"rg": "C",
+"caliz": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -413,8 +404,8 @@
 "temporada"
 ]
 },
-"cronox": {
-"rg": "D",
+"velatz": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -438,6 +429,15 @@
 "zafeyn": {
 "rg": "A",
 "c": []
+},
+"cronox": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "dynoco": {
 "rg": "B",
@@ -673,19 +673,6 @@
 "rg": "C",
 "c": []
 },
-"mcnadie": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"thaniel": {
-"rg": "D",
-"c": []
-},
 "mtz": {
 "rg": "B",
 "c": [
@@ -764,6 +751,19 @@
 },
 "jj": {
 "rg": "C",
+"c": []
+},
+"mcnadie": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"thaniel": {
+"rg": "D",
 "c": []
 },
 "eclipsito": {
@@ -981,15 +981,6 @@
 "temporada"
 ]
 },
-"jult": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "eze": {
 "rg": "C",
 "c": [
@@ -1031,6 +1022,15 @@
 "leyenda": {
 "rg": "E",
 "c": []
+},
+"jult": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "evangeline": {
 "rg": "E",
@@ -1322,13 +1322,6 @@
 "temporada"
 ]
 },
-"leiter": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "scot": {
 "rg": "",
 "c": []
@@ -1399,6 +1392,13 @@
 "rt": {
 "rg": "",
 "c": []
+},
+"leiter": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
 },
 "zanti": {
 "rg": "",
@@ -8855,16 +8855,16 @@
 "a": 50
 },
 {
+"n": "Mau KC",
+"k": "",
+"de": 423,
+"a": 394
+},
+{
 "n": "MetriOdin",
 "k": "",
 "de": 206,
 "a": 183
-},
-{
-"n": "Ruvick",
-"k": "",
-"de": 404,
-"a": 398
 }
 ],
 "sorpresas": []

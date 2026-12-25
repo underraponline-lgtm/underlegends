@@ -191,15 +191,6 @@
    0,
    0
   ],
-  "geronimohernandez": [
-   0,
-   0,
-   0,
-   2000,
-   0,
-   0,
-   0
-  ],
   "gocho": [
    5000,
    0,
@@ -349,6 +340,15 @@
    4950,
    0,
    3750,
+   0,
+   0,
+   0
+  ],
+  "maukc": [
+   0,
+   0,
+   0,
+   2000,
    0,
    0,
    0
@@ -1088,7 +1088,6 @@
   "eclipsito": 4950,
   "eidp": 5875,
   "filosofico": 1500,
-  "geronimohernandez": 2000,
   "gocho": 5000,
   "hamdullibah": 1500,
   "hvnzo": 3500,
@@ -1106,6 +1105,7 @@
   "marcos": 5625,
   "masino": 4950,
   "matmc": 8700,
+  "maukc": 2000,
   "mayeutyk": 3750,
   "mcleandro": 3750,
   "mcnadie": 10519,

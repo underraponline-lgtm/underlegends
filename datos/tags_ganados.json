@@ -16029,6 +16029,11 @@
     "t1",
     1793029252929
    ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1798169187151
+   ],
    "MEDALLERO": [
     "MEDALLERO",
     "t1",
@@ -16043,6 +16048,11 @@
     "PRIMER CAMPEÓN",
     "t1",
     1792953978519
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1798169187151
    ]
   },
   "servidor": {
@@ -23849,6 +23859,13 @@
     "🥈 A UN PASO",
     "t1",
     1798168230128
+   ]
+  },
+  "pais": {
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1798169187151
    ]
   },
   "servidor": {

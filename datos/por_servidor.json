@@ -7258,20 +7258,6 @@
     "racha": "0/0"
    }
   },
-  "Gerónimo Hernández 🇨🇴": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "Ghost": {
    "CH": {
     "duelos": "",
@@ -13136,12 +13122,12 @@
    },
    "FFA": {
     "duelos": "1/2",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 0,
-    "pts": 15787,
-    "racha": "1/1"
+    "pts": 17787,
+    "racha": "0/1"
    }
   },
   "MauzzitoEmeces": {
@@ -14033,7 +14019,7 @@
     "duelos": "",
     "ev": 5,
     "oro": 4,
-    "ovr": 49,
+    "ovr": 48,
     "pod": 4,
     "pts": 34250,
     "racha": "1/3",
@@ -16419,7 +16405,7 @@
     "duelos": "",
     "ev": 1,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 43,
     "pod": 1,
     "pts": 3625,
     "racha": "1/1",
