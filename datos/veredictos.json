@@ -17142,6 +17142,48 @@
      []
     ]
    ]
+  },
+  "1585834586687152221": {
+   "id": "1585834586687152221",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798162828848,
+   "ed": 1798163599789,
+   "texto": "`[ CUARTOS ]`\n⌞Adriagner🇳🇮⌝ 🆚 ⌞Agustin la reliquia 🇺🇾⌝\n⌞Neo🇦🇷⌝ 🆚 ⌞Gerónimo Hernández 🇨🇴⌝ 🆚 ⌞MetroOdin 🇪🇸⌝\n⌞Kibak⌝ 🆚 ⌞julda⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "Adriagner🇳🇮",
+      "Agustin la reliquia 🇺🇾"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Neo🇦🇷",
+      "Gerónimo Hernández 🇨🇴",
+      "MetroOdin 🇪🇸"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Kibak",
+      "julda"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
   }
  }
 }

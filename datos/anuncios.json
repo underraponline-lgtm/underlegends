@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-25T01:25:33+00:00",
+ "cuando": "2026-12-25T01:56:07+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9219,6 +9219,24 @@
  ],
  "oficiales": [
   {
+   "servidor": "URBF",
+   "canal": "⋆📢│Anuncios",
+   "tit": "Eres el más feo de la foto",
+   "tx": "",
+   "cuando": "2026-12-25T01:48:38",
+   "msg_id": "1585836641535271025",
+   "link": "https://discord.com/channels/1467763447117778989/1512133105954328727/1585836641535271025"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "⋆📢│Anuncios",
+   "tit": "FELIZ NAVIDAD",
+   "tx": "Quizá el sv este muerto pero los flojos q lo administran no,les deseamos una feliz navidad a todos,gracias x seguir aquí a pesar de todo,intentaremos revivir el sv a finales de año,pero mientras tanto feliz navidad 1lova",
+   "cuando": "2026-12-25T01:47:28",
+   "msg_id": "1585836345996214356",
+   "link": "https://discord.com/channels/1467763447117778989/1512133105954328727/1585836345996214356"
+  },
+  {
    "servidor": "ACAD",
    "canal": "📢-anuncios-📢",
    "tit": "FELICES FIESTAS A TODOS LOS MIEMBROS DE LA CREW🎉🎊",
@@ -9435,15 +9453,6 @@
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1583653889109131284"
   },
   {
-   "servidor": "URBF",
-   "canal": "⋆📢│Anuncios",
-   "tit": "mola que esto llegue a 500 usuarios aún estando muertos los quiero comunidad de nicho",
-   "tx": "Nos vemos con una inter de rb en 2038 cuando se me quite la flojera vale",
-   "cuando": "2026-12-19T00:11:45",
-   "msg_id": "1583637932357718209",
-   "link": "https://discord.com/channels/1467763447117778989/1512133105954328727/1583637932357718209"
-  },
-  {
    "servidor": "FFA",
    "canal": "✦⚡—novedades",
    "tit": "🎤🔥 ¡FREESTYLE FOR ALL BUSCA NUEVOS HOSTS! 🔥🎤",
@@ -9478,18 +9487,51 @@
    "cuando": "2026-12-16T00:06:53",
    "msg_id": "1582549545412337855",
    "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1582549545412337855"
-  },
-  {
-   "servidor": "CEU",
-   "canal": "anuncios",
-   "tit": "ya tenemos las dos liga abilitadas",
-   "tx": "Fms ceuta primera división Fms melilla segunda division Atencion necesito jornadas , batallas",
-   "cuando": "2026-12-15T19:32:22",
-   "msg_id": "1582480459059961988",
-   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1582480459059961988"
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "595648807920861205",
+   "msg_id": "1585833375904694386",
+   "cuando": "2026-12-25T01:35:40"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1508623564285149357",
+   "msg_id": "1585832242284994612",
+   "cuando": "2026-12-25T01:31:09"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "897942226955563068",
+   "msg_id": "1585831141062217743",
+   "cuando": "2026-12-25T01:26:47"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "393418014135156737",
+   "msg_id": "1585831115107860512",
+   "cuando": "2026-12-25T01:26:41"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "810282040490590298",
+   "msg_id": "1585831098511007826",
+   "cuando": "2026-12-25T01:26:37"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1562255292358725828",
+   "msg_id": "1585830971931099250",
+   "cuando": "2026-12-25T01:26:07"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37447,48 +37489,6 @@
    "discord_id": "1316490165836972104",
    "msg_id": "1570484647601639587",
    "cuando": "2026-11-12T17:05:18"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "846870712950194196",
-   "msg_id": "1570484557835272273",
-   "cuando": "2026-11-12T17:04:56"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "846870712950194196",
-   "msg_id": "1570484469612290090",
-   "cuando": "2026-11-12T17:04:35"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "750718442050551858",
-   "msg_id": "1570484360686207016",
-   "cuando": "2026-11-12T17:04:09"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "817387658656874536",
-   "msg_id": "1570481273846108343",
-   "cuando": "2026-11-12T16:51:53"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1501320596485701642",
-   "msg_id": "1570480975849201665",
-   "cuando": "2026-11-12T16:50:42"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "📋・INSCRIPCIONES",
-   "discord_id": "1503540314948898937",
-   "msg_id": "1570480911781208166",
-   "cuando": "2026-11-12T16:50:27"
   }
  ]
 }
