@@ -17444,6 +17444,32 @@
      "cuentas": {
       "Colesito": "790016013680771102"
      }
+    },
+    "1585827980217684169": {
+     "sv": "FFA",
+     "nombre": "Persephone & Hades",
+     "mo": "2026-12-25T01:14:13Z",
+     "staff": {
+      "jurado": [
+       "Kravitz"
+      ],
+      "host": [
+       "Kravitz"
+      ],
+      "dj": [
+       "Kravitz"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "Kravitz",
+       "id": "1345962362615894027"
+      }
+     ],
+     "organizador": "",
+     "cuentas": {
+      "Kravitz": "1345962362615894027"
+     }
     }
    },
    "ver": {

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-25T00:56:15+00:00",
+ "cuando": "2026-12-25T01:25:33+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -24,6 +24,47 @@
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
    "categoria_id": "1497457390637809837"
+  },
+  {
+   "nombre": "Persephone & Hades",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1585827980217684169",
+   "cuando": "2026-12-25T01:14:13",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "Kravitz",
+     "id": "1345962362615894027"
+    }
+   ],
+   "autor_h": "7cc3316a3e5f345f",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "BRONCE III",
+   "modalidad": "",
+   "horario": "CUANDO TODO ESTÉ LISTO",
+   "fecha": "HOY",
+   "premios": "ROL CAMPEON Y PUNTOS RANKING",
+   "staff": {
+    "jurado": [
+     "Kravitz"
+    ],
+    "host": [
+     "Kravitz"
+    ],
+    "dj": [
+     "Kravitz"
+    ]
+   },
+   "autor": "Kravitz",
+   "staff_cuentas": {
+    "Kravitz": "1345962362615894027"
+   },
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "HEINEKEN FREE",
@@ -9449,6 +9490,41 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1577706142665015471",
+   "msg_id": "1585830061502636134",
+   "cuando": "2026-12-25T01:22:29"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1585829793050664982",
+   "cuando": "2026-12-25T01:21:25"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "894017160756736091",
+   "msg_id": "1585829764223082608",
+   "cuando": "2026-12-25T01:21:19"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1500611274722115736",
+   "msg_id": "1585829753234137179",
+   "cuando": "2026-12-25T01:21:16"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1585829728500060315",
+   "cuando": "2026-12-25T01:21:10"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37413,41 +37489,6 @@
    "discord_id": "1503540314948898937",
    "msg_id": "1570480911781208166",
    "cuando": "2026-11-12T16:50:27"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "578697503130779649",
-   "msg_id": "1570291979986800815",
-   "cuando": "2026-11-12T04:19:42"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "748841088676003932",
-   "msg_id": "1570290238595792987",
-   "cuando": "2026-11-12T04:12:47"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1370860602972569632",
-   "msg_id": "1570289332453900300",
-   "cuando": "2026-11-12T04:09:11"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1374555884868337738",
-   "msg_id": "1570289035782394047",
-   "cuando": "2026-11-12T04:08:00"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "727573835033083914",
-   "msg_id": "1570288331110228142",
-   "cuando": "2026-11-12T04:05:12"
   }
  ]
 }
