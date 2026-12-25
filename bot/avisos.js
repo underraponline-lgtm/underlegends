@@ -12615,7 +12615,7 @@ export class Avisos {
         return json(this.paseNiveles());
       }
       if (ruta === '/uso-ciclo') return json(this.usoCiclo());
-      if (ruta === '/pasos-ciclo') return json(this.pasosResumen());
+      if (ruta === '/pasos-ciclo') return json(Object.assign({ hoy: PAS.cuantos(this, diaET()), mal: this.leer('pasos_mal') || null }, this.pasosResumen()));
       if (ruta === '/chat-canales') return json(await this.canalesChat());
       if (ruta === '/cierre-vivo') {
         const d = await req.json().catch(() => null);
@@ -26601,7 +26601,12 @@ export class Avisos {
       }
       if (quien && FUERA_DE_NUMEROS.has(quien)) return 0;
       return PAS.anotar(this, { quien, k: d.k, por: d.por, lu: d.lu, p: d.p }, { limpia: claveClic, dia: diaET, ahora });
-    } catch (e) { return 0; }
+    } catch (e) {
+      // 🔴 callado era peor (25/12/2026): no se guardaba nada y todo contestaba bien. Queda dicho en `/avisos/pasos-ciclo`
+      const m = String((e && e.message) || e).slice(0, 200);
+      if (this.pasosMal !== m) { this.pasosMal = m; try { this.guardar('pasos_mal', { m, t: ahora }); } catch (x) { /* en memoria */ } }
+      return 0;
+    }
   }
 
   /** 👣 Qué lleva a qué, 7 días (y 35 para lo que va junto). Diez minutos guardado: recorre decenas de miles de filas */

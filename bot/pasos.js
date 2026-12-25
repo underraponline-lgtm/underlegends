@@ -40,6 +40,9 @@ export function tablas(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS confirmado (dia TEXT NOT NULL, que TEXT NOT NULL, quien TEXT NOT NULL, PRIMARY KEY (dia, que, quien)) WITHOUT ROWID');
 }
 
+/** Cuántos pasos van en un día, al momento (una fila) */
+export const cuantos = (o, dia) => Number((o.sql.exec('SELECT n FROM pasos_dia WHERE dia = ?', dia).toArray()[0] || {}).n) || 0;
+
 /**
  * 👣 Anota una tanda de pasos: `{quien, k, por, lu, p: [[que, segundos atrás], …]}`. `limpia` valida cada nombre (la misma
  * regla que los toques) y `dia` da el día del este. Devuelve cuántos entraron.
