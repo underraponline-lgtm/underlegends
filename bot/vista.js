@@ -111,8 +111,9 @@ export const portada = (familia) => {
  * página por un botón de Discord (Dlx, 25/12/2026). La página lo lee, lo anota y lo saca de la dirección. El que ya trae su
  * `de`, el que va a un archivo y el que va a otro sitio quedan como están. Pura.
  */
-//: las pruebas que comparan direcciones la apagan (`MARCA.si = false`); lo que marca lo mira pasos_prueba.mjs
-export const MARCA = { si: true };
+//: las pruebas que comparan direcciones la apagan (`MARCA.si = false`, o `SIN_MARCA=1` para las de grabador/, que no se
+//: tocan de día); lo que marca lo mira pasos_prueba.mjs
+export const MARCA = { si: !(globalThis.process && globalThis.process.env && globalThis.process.env.SIN_MARCA) };
 export function conOrigen(url, label) {
   const u = String(url || '');
   if (!MARCA.si || !/^https:\/\/underlegends\.pages\.dev([/?#]|$)/.test(u) || /[?&](de|utm_source)=/.test(u) || u.startsWith(PAGINAS + '/api/') || /\.\w{2,5}([?#]|$)/.test(u.slice(PAGINAS.length))) return u;
