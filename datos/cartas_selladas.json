@@ -938,10 +938,10 @@
    "temporada": "36ec9f25274b:91320f70c1cf"
   },
   "Jobaking": {
-   "competitivo": "8a98ecd30cd8:f63914e91299",
+   "competitivo": "e13c5f30f5ad:f63914e91299",
    "pais": "a918aadf713f:ce10517e9f04",
    "servidor": "1f660a95f877:c08044536140:afeeb3",
-   "temporada": "cf959dd8aa4a:91320f70c1cf"
+   "temporada": "1c490e09f2e9:91320f70c1cf"
   },
   "Johant": {
    "servidor": "bd8c8a2ebeb0:c08044536140:980594"
@@ -1070,10 +1070,10 @@
    "temporada": "6a3cf47a66f5:91320f70c1cf"
   },
   "Kravitz": {
-   "competitivo": "cb33da2619f5:f63914e91299",
+   "competitivo": "b54c0831078f:f63914e91299",
    "pais": "35168c025b09:ce10517e9f04",
    "servidor": "ff6563490316:c08044536140:5f6472",
-   "temporada": "5db0fb8594c7:91320f70c1cf"
+   "temporada": "4a96ba1adb01:91320f70c1cf"
   },
   "Krish": {
    "competitivo": "1b77242224db:f63914e91299",
@@ -1219,10 +1219,10 @@
    "temporada": "709851737bd7:91320f70c1cf"
   },
   "Lizeninn": {
-   "competitivo": "7642282ee2a7:f63914e91299",
-   "pais": "daacdbfffba4:ce10517e9f04",
-   "servidor": "a5676ace79ee:c08044536140:1b39bc",
-   "temporada": "e9a89334c185:91320f70c1cf"
+   "competitivo": "6f7a7a08cf13:f63914e91299",
+   "pais": "003f9694844c:ce10517e9f04",
+   "servidor": "856785f836aa:c08044536140:1b39bc",
+   "temporada": "e450c94e09b6:91320f70c1cf"
   },
   "Loky gmr": {
    "servidor": "4fc5d065f4ef:c08044536140:4d4f6c"
@@ -2041,10 +2041,10 @@
    "temporada": "70ffe67fd3a8:91320f70c1cf"
   },
   "Sosa": {
-   "competitivo": "e19966785316:f63914e91299",
+   "competitivo": "9a4fb8e0bc29:f63914e91299",
    "pais": "173318f1a8dd:ce10517e9f04",
    "servidor": "024cc38fb6de:c08044536140:9397f6",
-   "temporada": "a0db0731424e:91320f70c1cf"
+   "temporada": "2bff038062db:91320f70c1cf"
   },
   "Soulb": {
    "competitivo": "2d7573906b85:f63914e91299",
@@ -2604,5 +2604,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-25T02:08:50+00:00"
+ "cuando": "2026-12-25T02:45:40+00:00"
 }
