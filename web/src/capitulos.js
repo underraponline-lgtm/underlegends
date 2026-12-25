@@ -75,12 +75,12 @@ export const CAPITULOS = [
       { sel: ['crw-tiers', 'crw-semana'], k: 'LOS TIERS', h: 'De Bronce a Leyenda', p: 'La tabla de la semana, por tier. Cada lunes la crew sube o baja según lo que compitió su gente esa semana.' },
     ] },
   { id: 'competencias', ruta: '#/competencias', pag: ['competencias', 'ligas'], t: 'Competencias y ligas', d: 'La Copa, la Liga de 10, la Rapid y las ligas de cada servidor.',
-    linea: 'Cada semana hay Copa, Rapid y mini eventos, y las ligas de 10 corren toda la temporada.',
+    linea: 'Cada semana hay Copa, Rapid y mini eventos, y las ligas de 10 duran tres semanas.',
     pasos: [
       { sel: 'cm-cab', k: 'LA SEMANA', h: 'Lo de esta semana', p: 'Tu liga, tu Copa y tu Rapid: cómo vas, o lo que te falta para entrar. Toca la Copa o la Rapid para ver tu llave.' },
       // (18/11/2026: «a las 11 AM» sin zona se leía como hora local, y es la del este; como competencias.jsx y la Guía)
       { sel: 'cm-dias', k: 'EL CIERRE', h: 'Cuánto falta', p: 'Qué día de la semana va y cuánto falta para el próximo cierre. Las jornadas de las ligas cierran lunes, miércoles y viernes a las 11 AM (hora del este).' },
-      { sel: 'cm-ligas', k: 'LAS LIGAS', h: 'Ligas de 10', p: 'Tres jornadas por semana y nueve por temporada. Los dos primeros suben de división.' },
+      { sel: 'cm-ligas', k: 'LAS LIGAS', h: 'Ligas de 10', p: 'Tres jornadas por semana y nueve en total. Los dos primeros suben de división y los dos últimos bajan.' },
     ] },
   { id: 'publicaciones', ruta: '#/publicaciones', pag: ['publicaciones'], t: 'Publicaciones e historias', d: 'Felicitar, comentar y seguir lo que pasa.',
     linea: 'Lo que pasa en la Liga: felicita un logro y a quien felicitas le llega el aviso.',

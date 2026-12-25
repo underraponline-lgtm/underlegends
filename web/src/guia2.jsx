@@ -35,7 +35,7 @@ const Capitulos = lazy(() => import('./tutorial.jsx').then((m) => ({ default: m.
 const CIFRA = {
   'Multiplicador': ['×0,5 a ×5', 'Lunes 11 AM'], 'Evento dorado': ['×3', 'Cada semana'], 'Guerra de servidores': ['×1,5', 'Cada semana'],
   'Copa de la Liga': ['×2', 'Cada semana'], 'Semillero': ['×1,5', 'Cada semana'], 'Meta de comunidad': ['+10 %', 'Lunes'],
-  'Bonos': ['+1.500', 'Al competir'], 'Clásico': ['+10 %', 'Al cruzarse'], 'Misiones': ['3 misiones', 'Lunes 11 AM'],
+  'Bonos': ['+1.500', 'Al competir'], 'Clásico': ['+10 %', 'Al cruzarse'], 'Misiones': ['5 misiones', 'Lunes 11 AM'],
   'Ranking ELO': ['6 piedras', 'Cada lunes'], 'Pase de rapero': ['50 niveles', 'La temporada'], 'Premios de la semana': ['4 premios', 'Al cerrar la semana'],
 };
 // 📅 en qué carril de la semana va cada cosa: lo que dice su propio texto. Lo que no está acá va a «Toda la temporada»
@@ -401,7 +401,7 @@ export function Guia({ liga, dc, sub }) {
   const franja = [
     tabla16.length ? { l: 'Ganar una llave de 16 o más', v: primero('16+'), em: 'pts', c: [primero('8-15') ? 'la de 8 a 15, ' + primero('8-15') : '', primero('4-7') ? 'la de 4 a 7, ' + primero('4-7') : ''].filter(Boolean).join('; ') || 'el campeón' } : null,
     rgs.length ? { l: 'Los rangos', v: rgs.length, em: 'de ' + rgs[0].r + ' a ' + rgs[rgs.length - 1].r, c: 'salen del Score competitivo, desde los 10 eventos' } : null,
-    ntag ? { l: 'Los TAG', v: ntag, em: 'en 4 tarjetas', c: 'cada tarjeta muestra uno solo: el primero que cumples' } : null,
+    ntag ? { l: 'Los TAG', v: ntag, em: 'en 4 tarjetas', c: 'cada tarjeta muestra uno solo: el que elijas o el primero que cumples' } : null,
     { l: 'Cada lunes, 11 AM ET', v: CIFRA.Multiplicador[0], c: 'el multiplicador de cada servidor para esa semana' },
   ].filter(Boolean);
   // 🔎 todo lo que se puede buscar, en texto plano, y adónde lleva: [sección, título, texto, {id, tag, lomo, faq}]
@@ -567,7 +567,7 @@ export function Guia({ liga, dc, sub }) {
 
         {tab === 'tags' ? (
           <div className="gx-p" id="gx-tags">
-            <p className="gx-nota">El cartelito de abajo de cada tarjeta. Cada una muestra uno solo: el primero que cumples, de arriba abajo —en la de Servidor,
+            <p className="gx-nota">El cartelito de abajo de cada tarjeta. Cada una muestra uno solo: el que elijas en tu Inventario entre los que ya ganaste o, si no eliges, el primero que cumples, de arriba abajo —en la de Servidor,
               «Visitante ilustre» y «De visita» van antes que todos—, y el mismo hecho no sale en dos tarjetas tuyas.</p>
             <Tags liga={liga} cual={cual} setCual={setCual} sel={sel} setSel={setSel} />
           </div>
