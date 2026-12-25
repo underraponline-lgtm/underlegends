@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-25T07:55:48+00:00",
+ "cuando": "2026-12-25T16:31:40+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6890,7 +6890,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VALKI",
+     "n": "ⱯƆꓶIꓥ",
      "id": "846870712950194196"
     }
    ],
@@ -7972,31 +7972,6 @@
    "autor": "テオ🐈",
    "staff_cuentas": {},
    "categoria_id": "1518542367907647498"
-  },
-  {
-   "nombre": "DENIK OG",
-   "servidor": "DW",
-   "canal": "「🔔」ANUNCIOS",
-   "msg_id": "1584968402513166478",
-   "cuando": "2026-12-22T16:18:34",
-   "canal_id": "1394902437990629437",
-   "guild_id": "1300152346189496330",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "e9b3cad8d98f0921",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "7 PM PE/COL | 6 PM MEX",
-   "fecha": "23 DE DICIEMBRE",
-   "premios": "",
-   "staff": {},
-   "autor": "DANGER WORLD",
-   "staff_cuentas": {},
-   "de_imagen": true,
-   "categoria_id": "1300152346537496619"
   },
   {
    "nombre": "COMPE 1V1 CON FILTROS",
@@ -9219,6 +9194,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "CEU",
+   "canal": "anuncios",
+   "tit": "FELIZ NAVIDAD 🎁🎄",
+   "tx": "Este año han pasado muchas cosas , os deseo una feliz navidad y os prometo que en 2027 revivire el server . Ahora descansad y el 8 de enero volvemos con la T4 DEL SERVER Con esto finalizamos con la temporada 3 con 173 mi",
+   "cuando": "2026-12-25T09:50:29",
+   "msg_id": "1585957901686677656",
+   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1585957901686677656"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦⚡—novedades",
    "tit": "¡Feliz Navidad y próspero Año Nuevo! 🎅🎤",
@@ -9478,15 +9462,6 @@
    "cuando": "2026-12-16T14:04:02",
    "msg_id": "1582760219551731917",
    "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1582760219551731917"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📢』Anuncios",
-   "tit": "COMPE EN TIK TOK POR 1000 MONEDAS INSCRIBETE",
-   "tx": "",
-   "cuando": "2026-12-16T00:06:53",
-   "msg_id": "1582549545412337855",
-   "link": "https://discord.com/channels/1469009547971526659/1469943663332425738/1582549545412337855"
   }
  ],
  "inscripciones": [

@@ -89694,7 +89694,7 @@
   ],
   "n": 837,
   "nombre": "Persephone Hades",
-  "participantes": 12,
+  "participantes": 9,
   "rondas": [
    {
     "b": [
@@ -89708,19 +89708,18 @@
      ],
      [
       [
-       "Neo",
-       "Mau KC",
-       "MetriOdin"
-      ],
-      "Neo",
-      "triple (3 bandas)"
-     ],
-     [
-      [
        "Valen",
        "Julda"
       ],
       "Valen",
+      ""
+     ],
+     [
+      [
+       "Neo",
+       "MetriOdin"
+      ],
+      "Neo",
       ""
      ],
      [
@@ -89799,11 +89798,6 @@
    ],
    [
     "Julda",
-    "Cuartos",
-    2000
-   ],
-   [
-    "Mau KC",
     "Cuartos",
     2000
    ],

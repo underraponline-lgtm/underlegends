@@ -439,6 +439,10 @@
 "rg": "A",
 "c": []
 },
+"neo": {
+"rg": "B",
+"c": []
+},
 "dynoco": {
 "rg": "B",
 "c": [
@@ -456,10 +460,6 @@
 "servidor",
 "temporada"
 ]
-},
-"neo": {
-"rg": "B",
-"c": []
 },
 "valen": {
 "rg": "C",
@@ -8793,7 +8793,7 @@
 "t": "2026-12-25T08:00:00Z",
 "dia": "2026-12-24",
 "eventos": 3,
-"part": 35,
+"part": 32,
 "campeones": [
 {
 "ev": "Matito NAVIDAD CUP",
@@ -8857,16 +8857,16 @@
 "a": 50
 },
 {
-"n": "Mau KC",
-"k": "",
-"de": 423,
-"a": 394
-},
-{
 "n": "MetriOdin",
 "k": "",
 "de": 206,
 "a": 184
+},
+{
+"n": "Ruvick",
+"k": "",
+"de": 404,
+"a": 397
 }
 ],
 "sorpresas": []

@@ -2,34 +2,6 @@
  "_leeme": "El precio por cabeza: lo arma bot/precios.py en el ciclo (paso 2b4). Las reglas y los números viven en ese archivo.",
  "precios": [
   {
-   "id": 58,
-   "cabeza": "Erian",
-   "monto": 5000,
-   "t": "2026-11-25T09:49:51Z",
-   "fin": "2026-11-30T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Bloody",
-     1667
-    ],
-    [
-     "Ivan",
-     1667
-    ],
-    [
-     "Prosu",
-     1666
-    ]
-   ],
-   "ev": {
-    "n": 727,
-    "nombre": "estoy aburrido vol 1",
-    "sv": "FFA",
-    "t": "2026-11-29T16:22:20Z"
-   }
-  },
-  {
    "id": 59,
    "cabeza": "PRAISERIZA",
    "monto": 1000,
@@ -563,9 +535,6 @@
   }
  ],
  "suma": {
-  "Bloody": 1667,
-  "Ivan": 1667,
-  "Prosu": 8166,
   "Xervoe": 500,
   "Zafeyn": 5000,
   "Neo": 3000,
@@ -580,6 +549,7 @@
   "Sainos": 1700,
   "Paria": 1200,
   "Six": 1200,
+  "Prosu": 6500,
   "Volk": 2400,
   "CJ": 1700,
   "Juasmio": 1700,
