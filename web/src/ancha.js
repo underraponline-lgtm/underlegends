@@ -14,7 +14,7 @@
 /** `[proporción sin estilos, lo que se agrega a la izquierda, a la derecha, la línea de los centros de las insignias]`, las
  *  tres últimas en fracción de la imagen CON estilos: de `SALE` y `CARTAS` (comun/estilos_juego.py) y, la Competitiva y la
  *  de País, medido en su PNG */
-export const ANCHA = { temporada: [900 / 1314, 30 / 330, 0, 31 / 330], competitivo: [957 / 1479, 17 / 336, 0, 31.5 / 336], servidor: [1200 / 1839, 27 / 327, 0, 31.5 / 327], pais: [924 / 1230, 0, 27 / 335, 302.5 / 335] };
+export const ANCHA = { temporada: [900 / 1314, 0, 30 / 330, 299.6 / 330], competitivo: [957 / 1479, 17 / 336, 0, 31.5 / 336], servidor: [1200 / 1839, 27 / 327, 0, 31.5 / 327], pais: [924 / 1230, 0, 27 / 335, 302.5 / 335] };
 
 // (la foto con su marco, `-m`, NO: es más ancha por el marco, tenga insignias o no)
 const CLASE = /\/(temporada|competitivo|servidor|pais|sv-[a-z0-9]+)(?:\.chica)?\.(?:webp|png)|;cual=([a-z]+);/;

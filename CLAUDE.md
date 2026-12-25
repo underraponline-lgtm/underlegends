@@ -285,7 +285,12 @@ con su self-check.
 degradé con rayas y borde plateado · Competitiva, el metal del marco · Servidor,
 un pedazo del fondo real de ese servidor (`TS.fondo_insignia()`, sacado al
 dibujar) · País, la bandera, en el borde **derecho** porque a la izquierda está
-la columna. ⚠️ **Sobresalen**: van al lado del elemento recortado, y la foto de
+la columna. ➡️ **En la Temporada también van a la derecha desde el 25/12/2026**
+(Dlx: *«en la derecha, para que no choque con los logotipos de la bandera, crew,
+etc., que están al lado izquierdo»*): a la izquierda quedaban a 14 px del escudo
+del servidor y de la crew, como una segunda columna. Es el espejo de lo pintado
+(`x=299,6`, ver el docstring) y va atado a `ANCHA.temporada` de `web/src/ancha.js`.
+⚠️ **Sobresalen**: van al lado del elemento recortado, y la foto de
 quien tiene estilos es más ancha (`SALE`). La de quien no tiene no cambia ni un
 píxel: *sin dato no hay pieza*.
 

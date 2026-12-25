@@ -125,8 +125,12 @@ def _check():
     import sys
     sys.path.insert(0, BASE)
     from comun import estilos_juego as E
-    di(all(abs(t[c][1] - E.SALE[c][0] / (300.0 + E.SALE[c][0])) < 1e-6 for c in ('temporada', 'servidor')),
-       'lo que sale en la Temporada y la Servidor es lo de comun/estilos_juego.py')
+    # ⚠️ LOS DOS LADOS, y la línea de las insignias: hasta el 25/12/2026 sólo se miraba la izquierda, y al pasar las de la
+    # Temporada a la derecha esto daba verde con la tabla diciendo cualquier cosa del otro lado
+    di(all(abs(t[c][i + 1] - E.SALE[c][i] / (300.0 + sum(E.SALE[c]))) < 1e-6 for c in ('temporada', 'servidor') for i in (0, 1)),
+       'lo que sale en la Temporada y la Servidor, por cada lado, es lo de comun/estilos_juego.py')
+    di(all(abs(t[c][3] - (E.SALE[c][0] + E.CARTAS[c]['x']) / (300.0 + sum(E.SALE[c]))) < 1e-6 for c in ('temporada', 'servidor')),
+       'y la línea de sus insignias pasa por donde las dibuja')
     di('export ' not in s and 'import ' not in re.sub(r'(?m)//.*$', '', s) and s.count('</script>') == 1, 'el script va solo, sin módulos')
     di(es_ancha('temporada', 990, 1314) and not es_ancha('temporada', 900, 1314) and es_ancha('servidor', 1308, 1839)
        and not es_ancha('servidor', 1200, 1839) and es_ancha('pais', 1005, 1230) and not es_ancha('pais', 924, 1230)
@@ -135,12 +139,20 @@ def _check():
     di([cuerpo(Image.new('RGBA', x), c).width for c, x in (('temporada', (990, 1314)), ('servidor', (1308, 1839)), ('pais', (1005, 1230)),
                                                            ('competitivo', (1008, 1479)))] == [900, 1200, 924, 957],
        'el cuerpo recortado mide lo mismo que la carta sin estilos')
+    # la Temporada las lleva a la DERECHA desde el 25/12/2026: el cuerpo va de 0 a 900 y la línea pasa por x=897
     prueba = Image.new('RGBA', (990, 1314))
-    prueba.paste((9, 9, 9, 255), (90, 0, 990, 1314))
-    prueba.paste((200, 0, 0, 255), (30, 500, 157, 620))              # una insignia, a los dos lados del borde
+    prueba.paste((9, 9, 9, 255), (0, 0, 900, 1314))
+    prueba.paste((200, 0, 0, 255), (833, 500, 960, 620))             # una insignia, a los dos lados del borde
     h = cuerpo_sin_insignias(prueba, 'temporada')
-    di(h.getpixel((2, 560))[3] == 0 and h.getpixel((60, 560))[3] == 0 and h.getpixel((75, 560))[3] == 255 and h.getpixel((2, 300))[3] == 255
-       and h.width == 900, 'la máscara de un efecto deja el hueco de las insignias y nada más')
+    di(h.getpixel((897, 560))[3] == 0 and h.getpixel((839, 560))[3] == 0 and h.getpixel((824, 560))[3] == 255
+       and h.getpixel((897, 300))[3] == 255 and h.width == 900, 'la máscara de un efecto deja el hueco de las insignias y nada más')
+    # y la que las lleva a la IZQUIERDA (la Servidor: 27 px, la línea en x=4,5 → 126 de 1308)
+    prueba = Image.new('RGBA', (1308, 1839))
+    prueba.paste((9, 9, 9, 255), (108, 0, 1308, 1839))
+    prueba.paste((200, 0, 0, 255), (63, 500, 190, 620))
+    h = cuerpo_sin_insignias(prueba, 'servidor')
+    di(h.getpixel((2, 560))[3] == 0 and h.getpixel((60, 560))[3] == 0 and h.getpixel((90, 560))[3] == 255 and h.getpixel((2, 300))[3] == 255
+       and h.width == 1200, 'y lo mismo con las insignias a la izquierda')
     di(all(0 < v[3] < 1 for v in t.values()), 'las cuatro dicen por dónde pasa la línea de las insignias')
     di(marcar('data:image/webp;base64,AA', 'sv-dra') == 'data:image/webp;cual=servidor;base64,AA'
        and marcar('https://x/a.webp', 'pais') == 'https://x/a.webp' and marcar('data:x;base64,A', 'liga-x') == 'data:x;base64,A',

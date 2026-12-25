@@ -139,8 +139,9 @@ async def _capturar(pg, html, salida):
     await pg.add_style_tag(content='.card{box-shadow:none!important}')
     await pg.wait_for_timeout(300)
     el, caja = await pg.query_selector('.card'), None
-    # 🎭 CON ESTILOS DE JUEGO LA CARTA SOBRESALE POR LA IZQUIERDA: la foto se agranda lo que diga `SALE`, siempre lo mismo,
-    # para que todas las que llevan insignias salgan del mismo tamaño. Sin estilos, el camino de siempre
+    # 🎭 CON ESTILOS DE JUEGO LA CARTA SOBRESALE POR LA DERECHA (desde el 25/12/2026; antes, por la izquierda): la foto
+    # se agranda lo que diga `SALE` —(izquierda, derecha)—, siempre lo mismo, para que todas las que llevan insignias
+    # salgan del mismo tamaño. Sin estilos, el camino de siempre
     con = await pg.query_selector('.con-est')
     if con:
         from comun.estilos_juego import SALE

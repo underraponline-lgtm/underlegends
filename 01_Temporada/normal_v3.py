@@ -426,7 +426,8 @@ def card(c):
     # izquierda de las cifras (`.c-hash`, fuera de la caja), así la letra queda en el medio de «1», «14» o «145»
     ps = puesto(c)
     ps = '<i class="c-hash">#</i>' + ps[1:] if ps.startswith('#') else ps
-    # 🎭 los estilos de juego (Dlx, 22/12/2026), en el borde izquierdo. Van AL LADO de `.card` y no adentro: la carta
+    # 🎭 los estilos de juego (Dlx, 22/12/2026), en el borde DERECHO desde el 25/12 (Dlx: «en la derecha, para que no
+    # choque con los logotipos de la bandera, crew, etc.»; dónde, en `_EJ.CARTAS`). Van AL LADO de `.card` y no adentro: la carta
     # recorta a sus hijos y las insignias sobresalen. El envoltorio existe sólo si hay estilos: sin ellos no cambia nada
     est = _EJ.columna('temporada', _EJ.de(_K(c.get('raw') or '')), _K(c.get('raw') or ''),
                       degrade=tuple(_re.findall(r'#[0-9A-Fa-f]{6}', g)))

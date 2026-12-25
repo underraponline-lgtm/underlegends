@@ -22,13 +22,25 @@ mismos en las cuatro —así un estilo se reconoce venga de donde venga— y **c
 
   | carta       | adentro                                             | borde                            | dónde            |
   |-------------|-----------------------------------------------------|----------------------------------|------------------|
-  | Temporada   | su degradé, con las rayas del fondo                 | plateado, como el marco          | borde izquierdo  |
+  | Temporada   | su degradé, con las rayas del fondo                 | plateado, como el marco          | borde DERECHO    |
   | Competitiva | oscuro (en el 3, el color del rango)                | el metal del marco de ese rango  | línea del marco  |
   | Servidor    | un pedazo del fondo REAL de la carta de ese servidor | el color del servidor           | borde izquierdo  |
   | País        | la bandera                                          | el color del rango               | borde DERECHO    |
 
   · En la de País van a la derecha porque a la izquierda está la columna (la gema, el escudo, los trofeos), y centradas
     en el alto de la foto.
+  · ➡️ EN LA TEMPORADA TAMBIÉN VAN A LA DERECHA (Dlx, 25/12/2026: «poner los playstyles… en la derecha, para que no
+    choque con los logotipos de la bandera, crew, etc., que están al lado izquierdo»). Medido antes de moverlas: no se
+    PISABAN (0 px² de tinta en común), se AMONTONABAN: quedaban a 14 px del escudo del servidor y del logo de la crew
+    (de 17 a 29 de tinta a tinta), a su misma altura, como una segunda columna. A la derecha lo más cercano es el
+    nombre, a lo mismo que antes (está centrado), y la letra del rango queda a 75 px o más. Alturas, tamaño, orden y
+    colores, los mismos; la foto se agranda 30 px a la derecha en vez de a la izquierda (`SALE`).
+    ⚠️ x=299,6 Y NO 299: ES EL ESPEJO DE LO PINTADO, NO DE LA CUENTA. Chromium apoya el SVG en px enteros: con x=1 la
+    caja caía en -26,6, se pintaba en -27 y la insignia quedaba 0,4 px más afuera de lo que dice la cuenta (el rombo
+    asomaba 22,0 y entraba 23,0). Con 299 pasaba lo mismo hacia el otro lado (asomaba 21, entraba 24); con 299,6 la
+    caja cae justa en 272 y se pinta donde dice: asoma 22,0 y entra 23,0, igual que antes.
+    ⚠️ Va con `ANCHA.temporada` de `web/src/ancha.js` (`bot/ancha.py` lo comprueba): si una se cambia sin la otra, la
+    página y las imágenes armadas ponen la carta corrida 30 px.
   · **Los niveles se leen igual en las cuatro**: 0 borde punteado · 1 borde entero · 2 un aro por dentro · 3 encendida,
     con el aro blanco. Sin números.
   · 🔁 LOS AROS VAN HACIA ADENTRO. Hasta el 22/12 iban hacia afuera y el tamaño salía del peor caso (tres en nivel 3):
@@ -127,7 +139,7 @@ OSC = 'rgba(8,8,14,.9)'
 # carta -> el grosor del borde, dónde va la línea de los centros (x) y a qué altura cada lugar. En px de la carta: de
 # `.card` en Temporada, Competitiva y País, y de `.wrap` en la Servidor (que trae el aire del escudo arriba)
 CARTAS = {
-    'temporada':   {'borde': 5, 'x': 1.0, 'y': CENTRO},
+    'temporada':   {'borde': 5, 'x': 299.6, 'y': CENTRO},
     'competitivo': {'borde': 8, 'x': 10.5, 'y': CENTRO},
     'servidor':    {'borde': 8, 'x': 4.5, 'y': CENTRO},
     'pais':        {'borde': 5, 'x': 298.5, 'y': (80.2, 129.2, 178.2)},
@@ -135,7 +147,7 @@ CARTAS = {
 #: cuánto se agranda la caja del exportador de la carta de quien tiene estilos (izquierda, derecha), en px de carta. Es
 #: FIJO y no la medida de cada uno: todas las de la misma carta salen del mismo tamaño, tenga uno o tres. La Competitiva
 #: y la de País miden la unión solas (sus exportadores ya lo hacían); acá van las dos que no
-SALE = {'temporada': (30, 0), 'servidor': (27, 0)}
+SALE = {'temporada': (0, 30), 'servidor': (27, 0)}
 SOMBRA = 8              # px que se ve la sombra (`drop-shadow(0 2px 3px)`) más allá de la tinta, medido: con 6 quedaba un corte
 
 # ── de quién es cada uno ────────────────────────────────────────────────────────────────────────────────────────────
@@ -430,7 +442,7 @@ def _self_check():
                % (c, y0 + SOMBRA, y1 - SOMBRA))
         if c in SALE:
             ok(-x0 <= SALE[c][0] and x1 <= 300 + SALE[c][1], '%s: la caja del exportador las cubre (salen %.1f, da %d)'
-               % (c, -x0, SALE[c][0]))
+               % (c, max(-x0, x1 - 300), max(SALE[c])))
     ok(MARGEN * f + 4 >= SOMBRA, 'la caja de cada una, más los 4 px que suman esos exportadores, cubre su sombra: Competitiva '
        'y País miden las cajas')
     for c in CARTAS:
