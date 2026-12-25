@@ -104,6 +104,14 @@ ok(sql.exec('SELECT COUNT(*) AS n FROM pasos').toArray()[0].n === n0, 'Dlx no se
 ok((await worker.fetch(new Request('https://x/avisos/dueno-pasos', { method: 'POST', headers: { origin: 'https://underlegends.pages.dev', 'x-lg-ses': SES }, body: '{}' }), env, ctx)).status === 403, 'leerlo es sólo de Dlx');
 ok((await worker.fetch(new Request('https://x/avisos/pasos-ciclo'), env, ctx)).status === 404, 'y sin la clave del ciclo no existe');
 
+{
+  const cl = await A.claveCiclo('x');
+  const rc = await worker.fetch(new Request('https://x/avisos/pasos-ciclo', { headers: { 'x-lg-ciclo': cl } }), env, ctx);
+  const jc = await rc.json().catch(() => null);
+  ok(rc.status === 200 && jc && jc.ok && jc.camino.pasos > 0, 'con la clave del ciclo, los números', [rc.status, jc]);
+  RELOJ += 1900 * 1000;   // se guarda media hora
+}
+
 // ── 3. lo confirmado, el resumen y una persona ───────────────────────────────────────────────────────────────
 ok(P.hecho(o, Q, 'compitio', '2026-12-26') && !P.hecho(o, Q, 'compitio', '2026-12-26') && !P.hecho(o, 'x', 'compitio', '2026-12-26'), 'lo confirmado, una vez por día');
 const R = o.pasosResumen();

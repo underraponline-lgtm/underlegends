@@ -12615,6 +12615,7 @@ export class Avisos {
         return json(this.paseNiveles());
       }
       if (ruta === '/uso-ciclo') return json(this.usoCiclo());
+      if (ruta === '/pasos-ciclo') return json(this.pasosResumen());
       if (ruta === '/chat-canales') return json(await this.canalesChat());
       if (ruta === '/cierre-vivo') {
         const d = await req.json().catch(() => null);
@@ -13106,7 +13107,6 @@ export class Avisos {
       if (ruta === '/socio-perfil') return json(await this.socioPerfil(d));
       if (ruta === '/clics') { await this.pasosAnotar(d); return this.clics(d); }
       // 👣 qué lleva a qué: los números (Dashboard y herramienta) y el camino de una persona (sólo Dlx)
-      if (ruta === '/pasos-ciclo') return json(this.pasosResumen());
       if (ruta === '/dueno-pasos') return json(d && d.quien ? this.pasosPersona(d.quien) : this.pasosResumen());
       if (ruta === '/error-pagina') return this.errorPagina(d);
       if (ruta === '/dueno') {
