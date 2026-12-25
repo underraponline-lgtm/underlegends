@@ -1743,6 +1743,7 @@
    "vencido": true
   },
   "Eric": {
+   "avisado": "2026-12-25",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-20T00:49:05+00:00",
@@ -3595,6 +3596,19 @@
    "vence": "2026-11-26T19:39:40+00:00",
    "vencido": true
   },
+  "Makiabello": {
+   "avisado": "2026-12-25",
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-25T21:56:26+00:00",
+   "did": "",
+   "evento": "dragon fire SHONEN VERSE BATTLES fire dragon",
+   "n": 840,
+   "sv": "FFA",
+   "vence": "2027-01-01T21:56:26+00:00",
+   "vencido": false
+  },
   "Maniak": {
    "avisado": "2026-11-15",
    "chat": "2026-11-16",
@@ -3654,6 +3668,19 @@
    "sv": "CH",
    "vence": "2026-11-21T04:32:52+00:00",
    "vencido": true
+  },
+  "Mate": {
+   "avisado": "2026-12-25",
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-25T21:56:26+00:00",
+   "did": "1477430428376760411",
+   "evento": "dragon fire SHONEN VERSE BATTLES fire dragon",
+   "n": 840,
+   "sv": "FFA",
+   "vence": "2027-01-01T21:56:26+00:00",
+   "vencido": false
   },
   "Matias": {
    "avisado": "2026-10-29",
@@ -4074,6 +4101,19 @@
    "sv": "FFA",
    "vence": "2026-11-06T20:59:18+00:00",
    "vencido": true
+  },
+  "Number TDAH": {
+   "avisado": "2026-12-25",
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-25T21:56:26+00:00",
+   "did": "",
+   "evento": "dragon fire SHONEN VERSE BATTLES fire dragon",
+   "n": 840,
+   "sv": "FFA",
+   "vence": "2027-01-01T21:56:26+00:00",
+   "vencido": false
   },
   "Nxvz": {
    "avisado": "2026-11-26",
@@ -5806,6 +5846,19 @@
    "sv": "CH",
    "vence": "2026-11-27T02:47:21+00:00",
    "vencido": true
+  },
+  "anti fleiva dc": {
+   "avisado": "2026-12-25",
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-25T21:56:26+00:00",
+   "did": "",
+   "evento": "dragon fire SHONEN VERSE BATTLES fire dragon",
+   "n": 840,
+   "sv": "FFA",
+   "vence": "2027-01-01T21:56:26+00:00",
+   "vencido": false
   },
   "arce": {
    "avisado": "2026-11-06",

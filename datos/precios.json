@@ -597,10 +597,22 @@
     "monto": 2400
    },
    {
+    "cabeza": "Panchok",
+    "racha": 3,
+    "maxima": 11,
+    "monto": 2300
+   },
+   {
     "cabeza": "Carlosss",
     "racha": 3,
     "maxima": 5,
     "monto": 1900
+   },
+   {
+    "cabeza": "yinn",
+    "racha": 3,
+    "maxima": 4,
+    "monto": 1800
    },
    {
     "cabeza": "Erik",

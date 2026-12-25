@@ -84748,5 +84748,243 @@
    ]
   ],
   "v": 2
+ },
+ "840": {
+  "antes": {
+   "DarnBless": [
+    75,
+    94,
+    false
+   ],
+   "EIDP": [
+    321,
+    78,
+    true
+   ],
+   "Keider": [
+    51,
+    60,
+    false
+   ],
+   "MCO": [
+    5,
+    5,
+    false
+   ],
+   "Majiztral": [
+    33,
+    35,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Neo": [
+    313,
+    54,
+    true
+   ],
+   "OEP": [
+    177,
+    303,
+    false
+   ],
+   "Panchok": [
+    4,
+    4,
+    false
+   ],
+   "hvnzo": [
+    190,
+    351,
+    false
+   ],
+   "yinn": [
+    25,
+    26,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "EIDP",
+    "Makiabello🇦🇷",
+    "EIDP"
+   ],
+   [
+    "anti fleiva dc🇮🇶",
+    "Neo",
+    "anti fleiva dc🇮🇶"
+   ],
+   [
+    "Makmah",
+    "Number TDAH 🇻🇪",
+    "Makmah"
+   ],
+   [
+    "Andy",
+    "Keider",
+    "Andy"
+   ],
+   [
+    "Panchok",
+    "Mate",
+    "Panchok"
+   ],
+   [
+    "hvnzo",
+    "OEP",
+    "hvnzo"
+   ],
+   [
+    "yinn",
+    "Majiztral",
+    "yinn"
+   ],
+   [
+    "MCO",
+    "DarnBless",
+    "MCO"
+   ],
+   [
+    "EIDP",
+    "anti fleiva dc🇮🇶",
+    "EIDP"
+   ],
+   [
+    "Andy",
+    "Makmah",
+    "Andy"
+   ],
+   [
+    "Panchok",
+    "hvnzo",
+    "Panchok"
+   ],
+   [
+    "yinn",
+    "MCO",
+    "yinn"
+   ],
+   [
+    "EIDP",
+    "MCO",
+    "EIDP"
+   ],
+   [
+    "Panchok",
+    "yinn",
+    "Panchok"
+   ],
+   [
+    "Panchok",
+    "EIDP",
+    "Panchok"
+   ]
+  ],
+  "ev_antes": {
+   "DarnBless": 47,
+   "EIDP": 24,
+   "Keider": 32,
+   "MCO": 79,
+   "Majiztral": 45,
+   "Makmah": 156,
+   "Neo": 20,
+   "OEP": 6,
+   "Panchok": 46,
+   "hvnzo": 4,
+   "yinn": 42
+  },
+  "fecha": "25/12",
+  "noche": true,
+  "nombre": "dragon fire SHONEN VERSE BATTLES fire dragon",
+  "num": 840,
+  "participantes": 16,
+  "sello": {
+   "Panchok": "9feac3b80bb5:4d482e573d7e"
+  },
+  "sv": "FFA",
+  "t": "2026-12-25T23:40:57Z",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    10000
+   ],
+   [
+    "EIDP",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "yinn",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    5125
+   ],
+   [
+    "anti fleiva dc🇮🇶",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2500
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Makiabello🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Neo",
+    "Octavos",
+    1250
+   ],
+   [
+    "Number TDAH 🇻🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "Keider",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mate",
+    "Octavos",
+    1250
+   ],
+   [
+    "OEP",
+    "Octavos",
+    1250
+   ],
+   [
+    "Majiztral",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

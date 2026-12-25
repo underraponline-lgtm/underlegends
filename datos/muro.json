@@ -181,15 +181,6 @@
 "temporada"
 ]
 },
-"soulb": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "abyssus": {
 "rg": "A",
 "c": [
@@ -208,6 +199,15 @@
 ]
 },
 "geoka": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"soulb": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -373,10 +373,6 @@
 "temporada"
 ]
 },
-"chop": {
-"rg": "C",
-"c": []
-},
 "mats": {
 "rg": "A",
 "c": [
@@ -413,14 +409,9 @@
 "temporada"
 ]
 },
-"cronox": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
+"chop": {
+"rg": "C",
+"c": []
 },
 "mathhias": {
 "rg": "C",
@@ -439,9 +430,14 @@
 "rg": "A",
 "c": []
 },
-"neo": {
-"rg": "B",
-"c": []
+"cronox": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "dynoco": {
 "rg": "B",
@@ -460,6 +456,10 @@
 "servidor",
 "temporada"
 ]
+},
+"neo": {
+"rg": "B",
+"c": []
 },
 "valen": {
 "rg": "C",
@@ -558,6 +558,10 @@
 "rg": "C",
 "c": []
 },
+"eidp": {
+"rg": "C",
+"c": []
+},
 "gocho": {
 "rg": "C",
 "c": []
@@ -614,10 +618,6 @@
 "temporada"
 ]
 },
-"eidp": {
-"rg": "C",
-"c": []
-},
 "leonart": {
 "rg": "C",
 "c": [
@@ -661,15 +661,6 @@
 "rg": "D",
 "c": []
 },
-"teito": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "lilnano": {
 "rg": "C",
 "c": [
@@ -681,15 +672,6 @@
 "monet": {
 "rg": "C",
 "c": []
-},
-"ariaxer": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "badterne": {
 "rg": "B",
@@ -736,6 +718,15 @@
 "temporada"
 ]
 },
+"teito": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "1200": {
 "rg": "E",
 "c": []
@@ -746,6 +737,15 @@
 },
 "cinexfilo": {
 "rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"ariaxer": {
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -985,6 +985,14 @@
 "temporada"
 ]
 },
+"andy": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "jobaking": {
 "rg": "D",
 "c": [
@@ -999,14 +1007,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"andy": {
-"rg": "",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1065,14 +1065,6 @@
 "temporada"
 ]
 },
-"juanpa": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "presagio": {
 "rg": "",
 "c": [
@@ -1113,6 +1105,14 @@
 "rg": "E",
 "c": [
 "competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"juanpa": {
+"rg": "",
+"c": [
 "pais",
 "servidor",
 "temporada"
@@ -3048,15 +3048,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-05T17:03:44Z",
-"quien": [
-"Adriagner"
-],
-"rg": "B",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-11-06T01:04:02Z",
@@ -6674,6 +6665,18 @@
 "Xervoe"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "svtop",
+"t": "2026-12-25T23:50:29Z",
+"sv": "WOF",
+"quien": [
+"Marcos"
+],
+"ks": [
+"marcos"
+],
+"pts": 138300
 }
 ],
 "noche_antes": {
@@ -7732,119 +7735,6 @@
 }
 },
 "noches": {
-"2026-12-11": {
-"tipo": "resnoche",
-"t": "2026-12-12T08:00:00Z",
-"dia": "2026-12-11",
-"eventos": 5,
-"part": 74,
-"campeones": [
-{
-"ev": "El torneo de Carlos",
-"sv": "FVS",
-"ll": 780,
-"quien": [
-[
-"PichulaMc",
-"pichulamc"
-]
-]
-},
-{
-"ev": "HIPNOSIS BATTELS",
-"sv": "UFLUC",
-"ll": 781,
-"quien": [
-[
-"OG",
-"og"
-]
-]
-},
-{
-"ev": "CELEBRITY DEATH MATCH Vol. VII",
-"sv": "CH",
-"ll": 784,
-"quien": [
-[
-"Makmah",
-"makmah"
-]
-]
-},
-{
-"ev": "- RED BULL ARGENTINA -",
-"sv": "FRZ",
-"ll": 782,
-"quien": [
-[
-"Sainos",
-"sainos"
-]
-]
-},
-{
-"ev": "(sin titulo)",
-"sv": "SGR",
-"ll": 783,
-"quien": [
-[
-"Zignos",
-"zignos"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Makmah",
-"k": "makmah",
-"pts": 18500,
-"ev": 3
-},
-{
-"n": "Sainos",
-"k": "sainos",
-"pts": 15000,
-"ev": 2
-},
-{
-"n": "OG",
-"k": "og",
-"pts": 10000,
-"ev": 2
-}
-],
-"suben": [
-{
-"n": "Sainos",
-"k": "sainos",
-"de": 784,
-"a": 339
-},
-{
-"n": "DEMON 🇨🇱",
-"k": "",
-"de": 817,
-"a": 595
-},
-{
-"n": "Mc Glock",
-"k": "mcglock",
-"de": 399,
-"a": 344
-}
-],
-"sorpresas": [
-{
-"n": "Sainos",
-"k": "sainos",
-"que": "primer",
-"ev": "- RED BULL ARGENTINA -",
-"desde": 784
-}
-]
-},
 "2026-12-12": {
 "tipo": "resnoche",
 "t": "2026-12-13T08:00:00Z",
@@ -8882,6 +8772,55 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-25": {
+"tipo": "resnoche",
+"t": "2026-12-26T08:00:00Z",
+"dia": "2026-12-25",
+"eventos": 1,
+"part": 16,
+"campeones": [
+{
+"ev": "dragon fire SHONEN VERSE BATTLES fire dragon",
+"sv": "FFA",
+"ll": 840,
+"quien": [
+[
+"Panchok",
+"panchok"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Panchok",
+"k": "panchok",
+"pts": 10000,
+"ev": 1
+},
+{
+"n": "EIDP",
+"k": "eidp",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "yinn",
+"k": "yinn",
+"pts": 5250,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "hvnzo",
+"k": "",
+"de": 190,
+"a": 169
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8896,7 +8835,7 @@
 "DDS": "nxuz",
 "LKR": "mayeutyk",
 "CH": "yeyox",
-"WOF": "panchok"
+"WOF": "marcos"
 },
 "tier": {
 "FFA": 1,
@@ -8968,15 +8907,15 @@
 "six": 0,
 "verc": 0,
 "vandu": 0,
-"panchok": 2,
+"panchok": 3,
 "carlosss": 3,
 "liberia": 1,
 "colesito": 1,
 "agus": 0,
 "mrstillballin": 5,
-"mco": 0,
+"mco": 1,
 "provenza": 2,
-"yinn": 2,
+"yinn": 3,
 "miniboy": 0,
 "tam": 0,
 "og": 0,
@@ -8993,7 +8932,7 @@
 "delux": 0,
 "hassan": 0,
 "sinlimites": 0,
-"majiztral": 2,
+"majiztral": 0,
 "criszj": 0,
 "bloody": 0,
 "tuca": 0,
@@ -9031,9 +8970,9 @@
 "dynoco": 1,
 "marcos": 2,
 "jupiter": 0,
-"eidp": 0,
+"eidp": 1,
 "gocho": 1,
-"neo": 3,
+"neo": 0,
 "onzass": 0,
 "eclipsito": 0,
 "sosaatr": 0,

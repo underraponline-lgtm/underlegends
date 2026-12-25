@@ -90217,5 +90217,240 @@
    "min": 37,
    "v": 1
   }
+ },
+ "840": {
+  "dia": "2026-12-25",
+  "escala": "16+",
+  "fecha": "25/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1586140594810388603"
+  ],
+  "n": 840,
+  "nombre": "dragon fire SHONEN VERSE BATTLES fire dragon",
+  "participantes": 16,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "EIDP",
+       "Makiabello🇦🇷"
+      ],
+      "EIDP",
+      ""
+     ],
+     [
+      [
+       "anti fleiva dc🇮🇶",
+       "Neo"
+      ],
+      "anti fleiva dc🇮🇶",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Number TDAH 🇻🇪"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Andy",
+       "Keider"
+      ],
+      "Andy",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "Mate"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "hvnzo",
+       "OEP"
+      ],
+      "hvnzo",
+      ""
+     ],
+     [
+      [
+       "yinn",
+       "Majiztral"
+      ],
+      "yinn",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "DarnBless"
+      ],
+      "MCO",
+      "Revivido: MCO 🇦🇷"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "EIDP",
+       "anti fleiva dc🇮🇶"
+      ],
+      "EIDP",
+      ""
+     ],
+     [
+      [
+       "Andy",
+       "Makmah"
+      ],
+      "Andy",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "hvnzo"
+      ],
+      "Panchok",
+      ""
+     ],
+     [
+      [
+       "yinn",
+       "MCO"
+      ],
+      "yinn",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "EIDP",
+       "MCO"
+      ],
+      "EIDP",
+      ""
+     ],
+     [
+      [
+       "Panchok",
+       "yinn"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "EIDP"
+      ],
+      "Panchok",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Panchok",
+    "Campeón",
+    10000
+   ],
+   [
+    "EIDP",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "yinn",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    5125
+   ],
+   [
+    "Makmah",
+    "Cuartos",
+    2500
+   ],
+   [
+    "anti fleiva dc🇮🇶",
+    "Cuartos",
+    2500
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2500
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Keider",
+    "Octavos",
+    1250
+   ],
+   [
+    "Majiztral",
+    "Octavos",
+    1250
+   ],
+   [
+    "Makiabello🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Mate",
+    "Octavos",
+    1250
+   ],
+   [
+    "Neo",
+    "Octavos",
+    1250
+   ],
+   [
+    "Number TDAH 🇻🇪",
+    "Octavos",
+    1250
+   ],
+   [
+    "OEP",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 100,
+   "v": 1
+  }
  }
 }

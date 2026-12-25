@@ -2244,6 +2244,21 @@
   [837, "24/12", "FFA", "cuartos", "Neo", "MetriOdin", "Neo", "MetriOdin"],
   [837, "24/12", "FFA", "semifinales", "Neo", "Adriagner", "Neo", "Adriagner"],
   [837, "24/12", "FFA", "semifinales", "Valen", "Makmah", "Valen", "Makmah"],
-  [837, "24/12", "FFA", "final", "Neo", "Valen", "Neo", "Valen"]
+  [837, "24/12", "FFA", "final", "Neo", "Valen", "Neo", "Valen"],
+  [840, "25/12", "FFA", "octavos", "EIDP", "Makiabello🇦🇷", "EIDP", "Makiabello🇦🇷"],
+  [840, "25/12", "FFA", "octavos", "anti fleiva dc🇮🇶", "Neo", "anti fleiva dc🇮🇶", "Neo"],
+  [840, "25/12", "FFA", "octavos", "Makmah", "Number TDAH 🇻🇪", "Makmah", "Number TDAH 🇻🇪"],
+  [840, "25/12", "FFA", "octavos", "Andy", "Keider", "Andy", "Keider"],
+  [840, "25/12", "FFA", "octavos", "Panchok", "Mate", "Panchok", "Mate"],
+  [840, "25/12", "FFA", "octavos", "hvnzo", "OEP", "hvnzo", "OEP"],
+  [840, "25/12", "FFA", "octavos", "yinn", "Majiztral", "yinn", "Majiztral"],
+  [840, "25/12", "FFA", "octavos", "MCO", "DarnBless", "MCO", "DarnBless", "Revivido: MCO 🇦🇷"],
+  [840, "25/12", "FFA", "cuartos", "EIDP", "anti fleiva dc🇮🇶", "EIDP", "anti fleiva dc🇮🇶"],
+  [840, "25/12", "FFA", "cuartos", "Andy", "Makmah", "Andy", "Makmah"],
+  [840, "25/12", "FFA", "cuartos", "Panchok", "hvnzo", "Panchok", "hvnzo"],
+  [840, "25/12", "FFA", "cuartos", "yinn", "MCO", "yinn", "MCO"],
+  [840, "25/12", "FFA", "semifinales", "EIDP", "MCO", "EIDP", "MCO"],
+  [840, "25/12", "FFA", "semifinales", "Panchok", "yinn", "Panchok", "yinn"],
+  [840, "25/12", "FFA", "final", "Panchok", "EIDP", "Panchok", "EIDP"]
  ]
 }

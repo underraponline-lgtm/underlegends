@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-25T23:33:30Z",
+ "t": "2026-12-25T23:49:18Z",
  "sv": {
   "SR": {
    "filas": [
@@ -862,6 +862,13 @@
      "Presagio"
     ],
     [
+     "Panchok",
+     "cl",
+     2860,
+     400,
+     "Panchok"
+    ],
+    [
      "Andres",
      "cl",
      2670,
@@ -881,13 +888,6 @@
      2495,
      0,
      "Velatz"
-    ],
-    [
-     "Panchok",
-     "cl",
-     2460,
-     0,
-     "Panchok"
     ],
     [
      "Trrrr",
@@ -953,6 +953,13 @@
      "Deuxs"
     ],
     [
+     "AGUSTIN LA RELIQUIA",
+     "uy",
+     1460,
+     510,
+     "EIDP"
+    ],
+    [
      "Yo mc",
      "cl",
      1460,
@@ -993,13 +1000,6 @@
      1175,
      0,
      "Mark"
-    ],
-    [
-     "AGUSTIN LA RELIQUIA",
-     "uy",
-     1160,
-     210,
-     "EIDP"
     ],
     [
      "kminant",
@@ -2574,6 +2574,25 @@
        "Makmah",
        "Tercero",
        90
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "Shonen Verse Battles",
+     "dia": "2026-12-25",
+     "rango": "plata ii",
+     "puntos": [
+      [
+       "Panchok",
+       "Campeón",
+       400
+      ],
+      [
+       "EIDP",
+       "Subcampeón",
+       300
       ]
      ],
      "fuera": []

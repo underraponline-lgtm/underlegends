@@ -1,6 +1,6 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-25 6:35 PM ET",
+ "cuando": "2026-12-25 6:51 PM ET",
  "listas": {},
  "podios": {
   "1559254374419529891": {
@@ -310,6 +310,10 @@
   "1e36c7bab7": {
    "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",
    "r": "Es Gocho"
+  },
+  "3f04c768f4": {
+   "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Number VE"
   },
   "5c3a29599d": {
    "porque": "la cuenta de Geoka se anotó sola como «Lautaro la sinceridad» en 2 eventos y nunca coincidieron en una ronda",
