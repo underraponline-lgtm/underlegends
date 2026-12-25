@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-25T01:56:07+00:00",
+ "cuando": "2026-12-25T02:26:43+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9219,6 +9219,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦⚡—novedades",
+   "tit": "¡Feliz Navidad y próspero Año Nuevo! 🎅🎤",
+   "tx": "Un mensaje de parte de toda la familia FREESTYLE FOR ALL, agradeciendo a cada competidor, organizador, juez, host, DJ y miembro que forma parte de esta comunidad. Que esta Navidad esté llena de alegría y que el próximo a",
+   "cuando": "2026-12-25T02:25:36",
+   "msg_id": "1585845942878474372",
+   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1585845942878474372"
+  },
+  {
    "servidor": "URBF",
    "canal": "⋆📢│Anuncios",
    "tit": "Eres el más feo de la foto",
@@ -9451,15 +9460,6 @@
    "cuando": "2026-12-19T01:15:10",
    "msg_id": "1583653889109131284",
    "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1583653889109131284"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦⚡—novedades",
-   "tit": "🎤🔥 ¡FREESTYLE FOR ALL BUSCA NUEVOS HOSTS! 🔥🎤",
-   "tx": "👑 ¿Tienes buena voz, carisma y facilidad para conectar con el público? ¿Te gustaría ser quien le dé vida y emoción a cada competencia? ¡Esta oportunidad es para ti! 💜 Estamos buscando personas con actitud, energía y comp",
-   "cuando": "2026-12-18T19:06:02",
-   "msg_id": "1583560996423864470",
-   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1583560996423864470"
   },
   {
    "servidor": "DW",

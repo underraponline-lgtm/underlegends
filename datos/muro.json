@@ -941,6 +941,15 @@
 "temporada"
 ]
 },
+"lizeninn": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "lucky": {
 "rg": "",
 "c": []
@@ -968,15 +977,6 @@
 },
 "jobaking": {
 "rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"lizeninn": {
-"rg": "E",
 "c": [
 "competitivo",
 "pais",

@@ -15393,6 +15393,17 @@
    "b": "MAKMAH",
    "ganador": "MAKMAH",
    "votos": "1–0"
+  },
+  "1585840712207962184": {
+   "id": "1585840712207962184",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798164289286,
+   "a": "Neo🇦🇷",
+   "b": "MetroOdin 🇪🇸",
+   "ganador": "Neo🇦🇷",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17149,8 +17160,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1798162828848,
-   "ed": 1798163599789,
-   "texto": "`[ CUARTOS ]`\n⌞Adriagner🇳🇮⌝ 🆚 ⌞Agustin la reliquia 🇺🇾⌝\n⌞Neo🇦🇷⌝ 🆚 ⌞Gerónimo Hernández 🇨🇴⌝ 🆚 ⌞MetroOdin 🇪🇸⌝\n⌞Kibak⌝ 🆚 ⌞julda⌝",
+   "ed": 1798165264328,
+   "texto": "`[ CUARTOS ]`\n⌞Adriagner🇳🇮⌝ 🆚 ⌞Agustin la reliquia 🇺🇾⌝\n⌞Neo🇦🇷⌝ 🆚 ⌞Gerónimo Hernández 🇨🇴⌝ 🆚 ⌞MetroOdin 🇪🇸⌝\n⌞Kibak⌝ 🆚 ⌞julda⌝\n⌞Neo🇦🇷⌝ 🆚 ⌞MetroOdin 🇪🇸⌝\n⌞Makmah 🇻🇪⌝ 🆚 ⌞Sin límites 🇵🇪⌝ 🆚 ⌞hvnzo 🇨🇱⌝\n`[ SEMIFINALES ]`\n⌞Adriagner🇳🇮⌝ 🆚 ⌞Neo🇦🇷⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17158,8 +17169,8 @@
       "Adriagner🇳🇮",
       "Agustin la reliquia 🇺🇾"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "Adriagner🇳🇮",
+     "ronda siguiente",
      []
     ],
     [
@@ -17169,8 +17180,8 @@
       "Gerónimo Hernández 🇨🇴",
       "MetroOdin 🇪🇸"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "Neo🇦🇷",
+     "ronda siguiente",
      []
     ],
     [
@@ -17178,6 +17189,37 @@
      [
       "Kibak",
       "julda"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Neo🇦🇷",
+      "MetroOdin 🇪🇸"
+     ],
+     "Neo🇦🇷",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "Makmah 🇻🇪",
+      "Sin límites 🇵🇪",
+      "hvnzo 🇨🇱"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "Adriagner🇳🇮",
+      "Neo🇦🇷"
      ],
      null,
      "última ronda y no dice campeón",
