@@ -12,5 +12,5 @@
   "threads": true,
   "orden_redes": true,
   "arranque_yt": true,
-  "mensajes": false
+  "mensajes": true
 }
