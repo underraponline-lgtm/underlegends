@@ -478,13 +478,13 @@
  "prendido": true,
  "sv": {
   "ACAD": {
-   "firma": "163ba95353056fb5",
+   "firma": "9c421dcad33c15fb",
    "hilo": "1576365303242170518",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/acad-f06234e76c.png",
    "img_h": "f06234e76c",
    "mas": [],
    "msg": "1576365303242170518",
-   "t": "2026-12-21T16:28:59Z",
+   "t": "2026-12-25T05:40:58Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -585,13 +585,13 @@
    "titulo": "[FDS] Freestyle Discord Series"
   },
   "FFA": {
-   "firma": "98c6cf08a59c1d75",
+   "firma": "cc25e1ec10b827a9",
    "hilo": "1576365117333963013",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ffa-3a17d9ac93.png",
    "img_h": "3a17d9ac93",
    "mas": [],
    "msg": "1576365117333963013",
-   "t": "2026-12-25T03:09:27Z",
+   "t": "2026-12-25T05:40:56Z",
    "tags": [
     "1501024626937954375"
    ],
@@ -759,5 +759,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-25T04:33:36Z"
+ "t": "2026-12-25T05:41:00Z"
 }

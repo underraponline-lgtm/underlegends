@@ -63,6 +63,15 @@
 "temporada"
 ]
 },
+"og": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "snow": {
 "rg": "B",
 "c": [
@@ -81,11 +90,10 @@
 "temporada"
 ]
 },
-"og": {
-"rg": "A",
+"over": {
+"rg": "SS",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -95,14 +103,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"over": {
-"rg": "SS",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -364,18 +364,18 @@
 "temporada"
 ]
 },
-"chop": {
-"rg": "C",
-"c": []
-},
 "last": {
-"rg": "E",
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
 "servidor",
 "temporada"
 ]
+},
+"chop": {
+"rg": "C",
+"c": []
 },
 "mats": {
 "rg": "A",
@@ -671,6 +671,10 @@
 },
 "monet": {
 "rg": "C",
+"c": []
+},
+"badterne": {
+"rg": "B",
 "c": []
 },
 "mtz": {
@@ -1002,10 +1006,6 @@
 "rg": "D",
 "c": []
 },
-"badterne": {
-"rg": "",
-"c": []
-},
 "krish": {
 "rg": "E",
 "c": [
@@ -1326,6 +1326,10 @@
 "rg": "",
 "c": []
 },
+"corvo": {
+"rg": "",
+"c": []
+},
 "saz": {
 "rg": "",
 "c": []
@@ -1473,10 +1477,6 @@
 "servidor",
 "temporada"
 ]
-},
-"corvo": {
-"rg": "",
-"c": []
 },
 "mcglock": {
 "rg": "",
@@ -3047,23 +3047,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-05T02:10:17Z",
-"quien": [
-"Raizer"
-],
-"carta": "servidor"
-},
-{
-"tipo": "rango",
-"t": "2026-11-05T03:04:53Z",
-"quien": [
-"Bloody"
-],
-"rg": "B",
-"primero": false
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-05T03:04:53Z",
@@ -6672,6 +6655,24 @@
 "Valen"
 ],
 "carta": "competitivo"
+},
+{
+"tipo": "rango",
+"t": "2026-12-25T05:39:58Z",
+"quien": [
+"LAST"
+],
+"rg": "D",
+"primero": false
+},
+{
+"tipo": "rango",
+"t": "2026-12-25T05:39:58Z",
+"quien": [
+"Badterne"
+],
+"rg": "B",
+"primero": true
 }
 ],
 "noche_antes": {
@@ -8923,9 +8924,9 @@
 "mco",
 "pichulamc",
 "praiseriza",
+"og",
 "snow",
-"agus",
-"og"
+"agus"
 ],
 "competitivo": [
 "over",

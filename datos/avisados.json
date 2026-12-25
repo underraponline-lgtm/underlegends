@@ -6508,7 +6508,7 @@
    "Trot": 13
   },
   "fecha": "11/10",
-  "firma": "8b5accb9d88b03d1",
+  "firma": "81de7019331a03a4",
   "msg": "1558907910707224587",
   "nombre": "RED BULL NACIONAL ESPAÑA T.5",
   "num": 448,
@@ -12549,7 +12549,7 @@
    "Vargas": 1
   },
   "fecha": "14/10",
-  "firma": "b6a3f5efdf856fa1",
+  "firma": "444a684212556cda",
   "msg": "1560070688113688601",
   "nombre": "FF Freestyle Clasico",
   "num": 473,
@@ -24157,7 +24157,7 @@
    "Vandu": 35
   },
   "fecha": "20/10",
-  "firma": "905b7f66cc7ac633",
+  "firma": "4ed4b08c6c9053eb",
   "msg": "1564147704035151906",
   "nombre": "RAP SIN GROSERIAS 2",
   "num": 522,
@@ -24303,7 +24303,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "1ed9f8cee682422d",
+  "firma": "7290ec3976fe3084",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -24581,7 +24581,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "47bc0dbe6c93aea7",
+  "firma": "09a854b3ab1d1b52",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -33795,7 +33795,7 @@
    "OEP": 2
   },
   "fecha": "03/11",
-  "firma": "c3486634910b658b",
+  "firma": "b371fe514cdb4311",
   "msg": "1567309579967144037",
   "nombre": "Rayos y Centellas",
   "num": 564,
@@ -36740,7 +36740,7 @@
    "Yor": 4
   },
   "fecha": "06/11",
-  "firma": "8599450fe71a571d",
+  "firma": "abe93b0050241000",
   "msg": "1568457450267484231",
   "nombre": "FAT BATTLES PALOOZA FECHA 10 FINALS",
   "num": 576,
@@ -39969,7 +39969,7 @@
    "Vilca": 15
   },
   "fecha": "08/11",
-  "firma": "1896ffed514be6a8",
+  "firma": "2ade479c936bbb48",
   "msg": "1569508065508593856",
   "nombre": "RAP SIN GROSERIAS 4",
   "num": 591,
@@ -40637,7 +40637,7 @@
    "black live": 1
   },
   "fecha": "09/11",
-  "firma": "796d3b2bd5b73343",
+  "firma": "a4667f4716a82e1f",
   "msg": "1569508072605618221",
   "nombre": "COMPE MAÑANERA",
   "num": 594,
@@ -42239,7 +42239,7 @@
    "Vilca": 16
   },
   "fecha": "10/11",
-  "firma": "0a90a1c31102abd2",
+  "firma": "f74c5d8847967f0b",
   "msg": "1569848635271680124",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 604,
@@ -45811,7 +45811,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "c616d64fad61b760",
+  "firma": "b1baf74dc45841d7",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -45952,7 +45952,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "fdfb3df3e40b8fa9",
+  "firma": "f16407087971fe3e",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -50017,7 +50017,7 @@
    "compare": 1
   },
   "fecha": "15/11",
-  "firma": "fd6ee17101a906ef",
+  "firma": "b930e71ffbf44fe8",
   "msg": "1571635394460516385",
   "nombre": "FU BATTLE NIGHT",
   "num": 646,
@@ -54895,7 +54895,7 @@
    "Vilca": 26
   },
   "fecha": "21/11",
-  "firma": "667751c873473efe",
+  "firma": "3b24304211e1bbd5",
   "msg": "1573818856223539201",
   "nombre": "RED BULL REGIONAL",
   "num": 668,
@@ -84413,6 +84413,336 @@
    ],
    [
     "hvnzo",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
+ },
+ "838": {
+  "antes": {
+   "Agus": [
+    9,
+    9,
+    false
+   ],
+   "Badterne": [
+    336,
+    131,
+    true
+   ],
+   "Dios": [
+    17,
+    18,
+    false
+   ],
+   "Dynoco": [
+    48,
+    54,
+    false
+   ],
+   "Gian": [
+    381,
+    224,
+    true
+   ],
+   "LAST": [
+    41,
+    45,
+    false
+   ],
+   "Molusco": [
+    27,
+    28,
+    false
+   ],
+   "OG": [
+    10,
+    10,
+    false
+   ],
+   "Over": [
+    12,
+    12,
+    false
+   ],
+   "Teito": [
+    74,
+    92,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Agus",
+    "Dios",
+    "Agus"
+   ],
+   [
+    "LAST",
+    "Teito",
+    "LAST"
+   ],
+   [
+    "Tynoco",
+    "Badterne",
+    "Tynoco"
+   ],
+   [
+    "Dynoco",
+    "Agus",
+    "Dynoco"
+   ],
+   [
+    "LAST",
+    "Agus",
+    "LAST"
+   ],
+   [
+    "OG",
+    "Gian",
+    "OG"
+   ],
+   [
+    "Over",
+    "Molusco",
+    "Over"
+   ],
+   [
+    "STILL",
+    "OG",
+    "STILL"
+   ],
+   [
+    "Dynoco",
+    "LAST, 1503288623544401930>",
+    ""
+   ],
+   [
+    "Over",
+    "DYNOCO CAMPEON: MR STILL BALLIN",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Agus": 34,
+   "Badterne": 9,
+   "Dios": 50,
+   "Dynoco": 30,
+   "Gian": 4,
+   "LAST": 48,
+   "Molusco": 45,
+   "OG": 40,
+   "Over": 19,
+   "Teito": 49
+  },
+  "fecha": "27/11",
+  "nombre": "DISCORD TIENE LETRA VOL 1",
+  "num": 838,
+  "participantes": 27,
+  "sello": {},
+  "sv": "FFA",
+  "t": "2026-12-25T05:25:35Z",
+  "tabla": [
+   [
+    "OG",
+    "Semifinal",
+    5250
+   ],
+   [
+    "STILL",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Dynoco",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Over",
+    "Semifinal",
+    5250
+   ],
+   [
+    "DYNOCO CAMPEON: MR STILL BALLIN",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Agus",
+    "Cuartos",
+    3750
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    2625
+   ],
+   [
+    "1503288623544401930>",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Teito",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Badterne",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Gian",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Molusco",
+    "Cuartos",
+    2500
+   ]
+  ],
+  "v": 2
+ },
+ "839": {
+  "antes": {
+   "Calíz": [
+    44,
+    48,
+    false
+   ],
+   "Corvo": [
+    380,
+    223,
+    true
+   ],
+   "Dios": [
+    17,
+    18,
+    false
+   ],
+   "Dominick": [
+    38,
+    41,
+    false
+   ],
+   "Lilñaño": [
+    68,
+    85,
+    false
+   ],
+   "MaYeuTyK": [
+    31,
+    32,
+    false
+   ],
+   "OG": [
+    10,
+    10,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "mc mecagoentuputamadre🇳🇮",
+    "Dominick",
+    "mc mecagoentuputamadre🇳🇮"
+   ],
+   [
+    "Corvo",
+    "Calíz",
+    "Corvo"
+   ],
+   [
+    "OG",
+    "MaYeuTyK",
+    "OG"
+   ],
+   [
+    "Dios",
+    "Lilñaño",
+    "Dios"
+   ],
+   [
+    "Corvo",
+    "mc mecagoentuputamadre🇳🇮",
+    "Corvo"
+   ],
+   [
+    "Dios",
+    "OG",
+    "Dios"
+   ],
+   [
+    "Corvo",
+    "Dios",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "Calíz": 56,
+   "Corvo": 4,
+   "Dios": 50,
+   "Dominick": 76,
+   "Lilñaño": 16,
+   "MaYeuTyK": 51,
+   "OG": 40
+  },
+  "fecha": "27/11",
+  "nombre": "COMPE POR Q ME PINTO POR Q ANDO AL PEDO",
+  "num": 839,
+  "participantes": 8,
+  "sello": {},
+  "sv": "ACAD",
+  "t": "2026-12-25T05:25:36Z",
+  "tabla": [
+   [
+    "Corvo",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "mc mecagoentuputamadre🇳🇮",
+    "Semifinal",
+    3500
+   ],
+   [
+    "OG",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lilñaño",
     "Cuartos",
     2000
    ]

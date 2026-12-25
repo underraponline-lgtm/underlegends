@@ -27,6 +27,17 @@
    "vence": "2026-11-25T04:56:25+00:00",
    "vencido": true
   },
+  "1503288623544401930>": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-27T18:33:00+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA VOL 1",
+   "n": 838,
+   "sv": "FFA",
+   "vence": "2026-12-04T18:33:00+00:00",
+   "vencido": true
+  },
   "23": {
    "con": null,
    "cumplido": "",
@@ -1274,6 +1285,17 @@
    "n": 469,
    "sv": "FFA",
    "vence": "2026-10-21T02:09:40+00:00",
+   "vencido": true
+  },
+  "DYNOCO CAMPEON: MR STILL BALLIN": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-27T18:33:00+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA VOL 1",
+   "n": 838,
+   "sv": "FFA",
+   "vence": "2026-12-04T18:33:00+00:00",
    "vencido": true
   },
   "Dalia": {
@@ -4680,6 +4702,17 @@
    "vence": "2026-12-06T12:44:16+00:00",
    "vencido": true
   },
+  "STILL": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-27T18:33:00+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA VOL 1",
+   "n": 838,
+   "sv": "FFA",
+   "vence": "2026-12-04T18:33:00+00:00",
+   "vencido": true
+  },
   "SULTAN": {
    "avisado": "2026-10-20",
    "avisado_cumplido": "2026-10-21",
@@ -6051,6 +6084,17 @@
    "vence": "2026-12-07T21:04:31+00:00",
    "vencido": true
   },
+  "hexalacion": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-27T20:37:18+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 812,
+   "sv": "WOF",
+   "vence": "2026-12-04T20:37:18+00:00",
+   "vencido": true
+  },
   "hoke": {
    "con": null,
    "cumplido": "",
@@ -6191,6 +6235,17 @@
    "vence": "2026-12-13T00:29:13+00:00",
    "vencido": false
   },
+  "lmp": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-27T20:37:18+00:00",
+   "did": "",
+   "evento": "(sin titulo)",
+   "n": 812,
+   "sv": "WOF",
+   "vence": "2026-12-04T20:37:18+00:00",
+   "vencido": true
+  },
   "lvl": {
    "con": null,
    "cumplido": "",
@@ -6249,6 +6304,17 @@
    "n": 661,
    "sv": "CH",
    "vence": "2026-11-25T03:02:41+00:00",
+   "vencido": true
+  },
+  "mc mecagoentuputamadre": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-27T18:40:31+00:00",
+   "did": "",
+   "evento": "COMPE POR Q ME PINTO POR Q ANDO AL PEDO",
+   "n": 839,
+   "sv": "ACAD",
+   "vence": "2026-12-04T18:40:31+00:00",
    "vencido": true
   },
   "mesaleelsemenrosa": {

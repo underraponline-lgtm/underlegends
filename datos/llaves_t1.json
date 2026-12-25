@@ -86094,7 +86094,7 @@
        "hexalacion"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: lmp; cobra: hexalacion; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -86240,6 +86240,16 @@
    ],
    [
     "Tmax Turbo [PN]",
+    "Octavos",
+    1250
+   ],
+   [
+    "hexalacion",
+    "Octavos",
+    1250
+   ],
+   [
+    "lmp",
     "Octavos",
     1250
    ]
@@ -89815,6 +89825,352 @@
   ],
   "ver": {
    "min": 65,
+   "v": 1
+  }
+ },
+ "838": {
+  "dia": "2026-11-27",
+  "escala": "16+",
+  "fecha": "27/11",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1575942538362224721"
+  ],
+  "n": 838,
+  "nombre": "DISCORD TIENE LETRA VOL 1",
+  "participantes": 27,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Agus",
+       "Dios"
+      ],
+      "Agus",
+      "ganador según #veredictos; Revivido: Agus🇦🇷"
+     ],
+     [
+      [
+       "LAST",
+       "Teito"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "Tynoco",
+       "Badterne"
+      ],
+      "Tynoco",
+      ""
+     ],
+     [
+      [
+       "Dynoco",
+       "Agus"
+      ],
+      "Dynoco",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Agus"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Gian"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Over",
+       "Molusco"
+      ],
+      "Over",
+      ""
+     ],
+     [
+      [
+       "Adriagner🇳🇮",
+       "Ezias🇵🇾"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "GHV🇨🇷",
+       "ov"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Nexus🇨🇴",
+       "Julda🇨🇴"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "Romeo🇲🇽",
+       "Agustín la reliquia 🇺🇾"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "player🇻🇪",
+       "xervo"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "STILL",
+       "OG"
+      ],
+      "STILL",
+      "ganador según #veredictos; cobra: STILL; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "Dynoco",
+       "LAST, 1503288623544401930>"
+      ],
+      "",
+      "cobra: Dynoco 🇦🇷; cobra: LAST <@&1503288623544401930>; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "Over",
+       "DYNOCO CAMPEON: MR STILL BALLIN"
+      ],
+      "",
+      "cobra: MR STILL; cobra: DYNOCO CAMPEON: MR STILL BALLIN; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "DYNOCO CAMPEON: MR STILL BALLIN",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Dynoco",
+    "Semifinal",
+    5250
+   ],
+   [
+    "OG",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Over",
+    "Semifinal",
+    5250
+   ],
+   [
+    "STILL",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Agus",
+    "Cuartos",
+    3750
+   ],
+   [
+    "1503288623544401930>",
+    "Semifinal",
+    2625
+   ],
+   [
+    "LAST",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Badterne",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Gian",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Molusco",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Teito",
+    "Cuartos",
+    2500
+   ]
+  ],
+  "ver": {
+   "min": 113,
+   "v": 1
+  }
+ },
+ "839": {
+  "dia": "2026-11-27",
+  "escala": "8-15",
+  "fecha": "27/11",
+  "links": [
+   "https://discord.com/channels/765045834647339038/1309234583023124531/1575944427229421670"
+  ],
+  "n": 839,
+  "nombre": "COMPE POR Q ME PINTO POR Q ANDO AL PEDO",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "mc mecagoentuputamadre🇳🇮",
+       "Dominick"
+      ],
+      "mc mecagoentuputamadre🇳🇮",
+      ""
+     ],
+     [
+      [
+       "Corvo",
+       "Calíz"
+      ],
+      "Corvo",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "MaYeuTyK"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "Lilñaño"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Corvo",
+       "mc mecagoentuputamadre🇳🇮"
+      ],
+      "Corvo",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "OG"
+      ],
+      "Dios",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Corvo",
+       "Dios"
+      ],
+      "",
+      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "ACAD",
+  "tabla": [
+   [
+    "Corvo",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    6250
+   ],
+   [
+    "OG",
+    "Semifinal",
+    3500
+   ],
+   [
+    "mc mecagoentuputamadre🇳🇮",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Calíz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lilñaño",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MaYeuTyK",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 37,
    "v": 1
   }
  }
