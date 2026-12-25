@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-25T22:55:37+00:00",
+ "cuando": "2026-12-25T23:25:52+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9435,6 +9435,55 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1400844754308042812",
+   "msg_id": "1586162432609615976",
+   "cuando": "2026-12-25T23:23:13"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1294600140815990858",
+   "msg_id": "1586162370215149621",
+   "cuando": "2026-12-25T23:22:58"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1586161453638099147",
+   "cuando": "2026-12-25T23:19:20"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "703415226611138582",
+   "msg_id": "1586161317461368833",
+   "cuando": "2026-12-25T23:18:47"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1542976048961159251",
+   "msg_id": "1586160768615714978",
+   "cuando": "2026-12-25T23:16:36"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1576297050314641510",
+   "msg_id": "1586158949994856620",
+   "cuando": "2026-12-25T23:09:23"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1512148565890306153",
+   "msg_id": "1586158174535160033",
+   "cuando": "2026-12-25T23:06:18"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37385,55 +37434,6 @@
    "discord_id": "754749179410251847",
    "msg_id": "1570567871292244081",
    "cuando": "2026-11-12T22:36:00"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1249980492951060561",
-   "msg_id": "1570567684926603265",
-   "cuando": "2026-11-12T22:35:15"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "discord_id": "1374555884868337738",
-   "msg_id": "1570567571013509272",
-   "cuando": "2026-11-12T22:34:48"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1570567563644248205",
-   "cuando": "2026-11-12T22:34:46"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "705827090708168714",
-   "msg_id": "1570567503086886912",
-   "cuando": "2026-11-12T22:34:32"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1374555884868337738",
-   "msg_id": "1570567462712246303",
-   "cuando": "2026-11-12T22:34:22"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1570567431574003864",
-   "cuando": "2026-11-12T22:34:15"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1570567419725086811",
-   "cuando": "2026-11-12T22:34:12"
   }
  ]
 }
