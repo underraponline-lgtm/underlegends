@@ -301,7 +301,7 @@
   },
   "CJ": {},
   "CULT": {
-   "competitivo": "100a99efa282:f63914e91299",
+   "competitivo": "edde39044c6a:f63914e91299",
    "pais": "b6b14f22adf9:ce10517e9f04",
    "servidor": "9862fc865dd8:c08044536140:e4fbfa"
   },
@@ -829,7 +829,7 @@
    "servidor": "4468c5be86a7:c08044536140:ca38c9"
   },
   "ICON": {
-   "competitivo": "5e545212eb3e:f63914e91299",
+   "competitivo": "1b51fe629cf6:f63914e91299",
    "pais": "b8473ad00022:ce10517e9f04",
    "servidor": "ba4f4597eb1e:c08044536140:10a60f"
   },
@@ -1550,10 +1550,10 @@
    "servidor": "d3eee5e6daa9:c08044536140:9e75da"
   },
   "Nestor": {
-   "competitivo": "8c7a9ced5d0f:f63914e91299",
+   "competitivo": "928861698f7e:f63914e91299",
    "pais": "8e5ac57f73fa:ce10517e9f04",
    "servidor": "e7ea6033ecd4:c08044536140:e4fbfa",
-   "temporada": "81c98aa3c985:91320f70c1cf"
+   "temporada": "abcb2a01387b:91320f70c1cf"
   },
   "Nevon": {
    "servidor": "12592edff6fa:c08044536140:aa8232"
@@ -1888,16 +1888,16 @@
   "SGB": {},
   "SHULIOT": {},
   "SK8": {
-   "competitivo": "77da4e0ed795:f63914e91299",
+   "competitivo": "e9331d7ab64b:f63914e91299",
    "pais": "607f5c363de7:ce10517e9f04",
    "servidor": "9fb192378368:c08044536140:afbca9"
   },
   "SMAFF": {},
   "SNE": {
-   "competitivo": "db6f767df1a6:f63914e91299",
+   "competitivo": "2350d40fcb52:f63914e91299",
    "pais": "e8fa6f07fd6f:ce10517e9f04",
    "servidor": "8ac41469c9bd:c08044536140:3eef23",
-   "temporada": "44b7ca544249:91320f70c1cf"
+   "temporada": "06969dfcaf1d:91320f70c1cf"
   },
   "SOL": {
    "competitivo": "ef80a63721b9:f63914e91299",
@@ -2262,10 +2262,10 @@
   },
   "Warriorvid": {},
   "XMILE": {
-   "competitivo": "3b56c6a89e2b:f63914e91299",
+   "competitivo": "920693a734dd:f63914e91299",
    "pais": "880db3120c3e:ce10517e9f04",
    "servidor": "16932c429eb0:c08044536140:aa8232",
-   "temporada": "509888faca52:91320f70c1cf"
+   "temporada": "fc566a8acd94:91320f70c1cf"
   },
   "Xclusivo": {},
   "Xervoe": {
@@ -2604,5 +2604,5 @@
    "servidor": "7f8885a35a6d:c08044536140:71cf5a"
   }
  },
- "cuando": "2026-12-25T01:32:19+00:00"
+ "cuando": "2026-12-25T02:08:50+00:00"
 }
