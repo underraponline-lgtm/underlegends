@@ -176,6 +176,18 @@ jobs:
           cd m
           python historias_ig.py --turno 2>/dev/null | grep -E '^instagram:' || echo "instagram: historias: no anduvo"
           python responder_ig.py --responder 2>/dev/null | grep -E '^instagram:' || echo "instagram: respuestas: no anduvo"
+      # 💬 los mensajes privados de Instagram (Dlx, 25/12/2026; m/mensajes_ig.py). Interruptor `mensajes`. Su llave es otra, y va en
+      # su propio paso: si se traba, no frena lo que publica. El registro dice sólo cuentas
+      - name: mensajes privados de Instagram
+        if: success() || failure()
+        timeout-minutes: 6
+        continue-on-error: true
+        env:
+          INSTAGRAM_DM_TOKEN: ${{ secrets.INSTAGRAM_DM_TOKEN }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          export UL_RAIZ="$GITHUB_WORKSPACE"
+          cd m && python mensajes_ig.py --responder 2>/dev/null | grep -E '^mensajes:' || echo "mensajes: no anduvo"
       # 🚨 Y SI UNA DE LAS DOS SE TRABÓ, UN DM A DLX (Dlx, 13/12/2026: «Me gusta todo», sobre «una alarma si YouTube o
       # Instagram dejan de publicar»): los dos pasos de arriba no fallan a propósito, así que un permiso vencido dejaba el
       # trabajo en verde y sin publicar, sin que nadie se enterara. Una vez por día, de tarde (nunca de madrugada): si hay un
