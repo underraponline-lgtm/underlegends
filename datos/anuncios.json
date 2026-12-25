@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-25T22:25:37+00:00",
+ "cuando": "2026-12-25T22:55:37+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9435,6 +9435,27 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "846870712950194196",
+   "msg_id": "1586151770923466893",
+   "cuando": "2026-12-25T22:40:51"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1586149818009387134",
+   "cuando": "2026-12-25T22:33:05"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1228547913240547338",
+   "msg_id": "1586148448380387531",
+   "cuando": "2026-12-25T22:27:39"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37413,27 +37434,6 @@
    "discord_id": "1310075576991875144",
    "msg_id": "1570567419725086811",
    "cuando": "2026-11-12T22:34:12"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1570567406894719138",
-   "cuando": "2026-11-12T22:34:09"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "661752165081284630",
-   "msg_id": "1570567320009441351",
-   "cuando": "2026-11-12T22:33:48"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1570567278834221057",
-   "cuando": "2026-11-12T22:33:39"
   }
  ]
 }
