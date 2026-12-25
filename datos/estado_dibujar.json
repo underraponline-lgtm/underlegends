@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-25T02:47:57Z",
+ "cuando": "2026-12-25T04:54:34Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 636.3,
+ "dur_s": 6160.0,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.1
+   "s": 1.4
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.4
+   "s": 0.8
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 23.9
+   "s": 21.1
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 28.5
+   "s": 23.7
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 4 persona(s)",
+   "que": "tanda 1 de 8 · 40 persona(s)",
    "ok": true,
-   "s": 443.2
+   "s": 5894.5
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 71.3
+   "s": 148.1
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 65.8
+   "s": 68.9
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "835",
-  "nombre": "Matito NAVIDAD CUP",
-  "sv": "UFLUC",
+  "n": "837",
+  "nombre": "Persephone Hades",
+  "sv": "FFA",
   "dia": "2026-12-24"
  },
  "cuotas": {
   "kv": {
-   "write": 79,
-   "read": 8297
+   "write": 146,
+   "read": 15704
   },
   "objeto": {
-   "leidas": 413424,
-   "escritas": 7179,
-   "pedidos": 3721
+   "leidas": 831104,
+   "escritas": 12412,
+   "pedidos": 6745
   },
   "worker": {
-   "pedidos": 22016,
+   "pedidos": 22196,
    "errores": 0,
-   "sub": 28659,
+   "sub": 28523,
    "cortados": 0,
-   "p50_ms": 1.26,
-   "p99_ms": 19.23,
+   "p50_ms": 1.23,
+   "p99_ms": 18.81,
    "cpu": {
-    "total": 50486,
-    "objeto_10": 2815,
-    "worker_10": 1326
+    "total": 50514,
+    "objeto_10": 2807,
+    "worker_10": 1304
    }
   },
   "r2": {
