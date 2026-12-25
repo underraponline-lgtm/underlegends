@@ -12,11 +12,16 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · estadisticas (sólo lee los números de cada publicación, a R2) · reel · semana · noches · fijados (publica eso ya) · probar_historias (¿la cuenta puede? arma una y NO la publica) · historia_… (publica esa historia ya) · comentarios (permisos y cuántos hay; no responde) · borradores (guarda qué respondería; no publica) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
+        description: ver (no publica) · estadisticas (sólo lee los números de cada publicación, a R2) · reel · semana · noches · fijados (publica eso ya) · probar_historias (¿la cuenta puede? arma una y NO la publica) · historia_… (publica esa historia ya) · probar_imagen / historia_imagen (UNA imagen de nuestro R2 como historia, con su dirección en `url`; probar_imagen NO publica) · comentarios (permisos y cuántos hay; no responde) · borradores (guarda qué respondería; no publica) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
         required: true
         default: ver
         type: choice
-        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, comentarios, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
+        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
+      url:
+        description: sólo para probar_imagen e historia_imagen · la dirección pública del JPG, ya subido a nuestro R2 (ig/historias/…)
+        required: false
+        default: ''
+        type: string
 
 concurrency:
   group: instagram
@@ -43,6 +48,7 @@ jobs:
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           QUE: ${{ inputs.que || 'plazas' }}
+          URL: ${{ inputs.url }}
           PYTHONIOENCODING: utf-8
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
@@ -101,6 +107,11 @@ jobs:
             comentarios) cd m && python responder_ig.py --ver 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
             responder) cd m && python responder_ig.py --responder 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
             borradores) cd m && python responder_ig.py --borradores 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
+            # 🖼️ UNA imagen suelta como historia, a mano (25/12/2026, Dlx, la de «Feliz Navidad»: «súbela tú»): un JPG ya subido a
+            # nuestro R2, con su dirección en `url`. `probar_imagen` arma el contenedor y NO publica. Van ANTES de `historia_*`,
+            # que si no se las lleva. No dependen del interruptor `historias`: ése apaga las automáticas
+            probar_imagen) cd m && python historias_ig.py --imagen "$URL" --probar 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
+            historia_imagen) cd m && python historias_ig.py --imagen "$URL" 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
             historia_*)
               command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
               cd m && python historias_ig.py --ya "${QUE#historia_}" 2>/dev/null | grep -E '^instagram:' || echo "instagram: no anduvo"; exit 0;;
