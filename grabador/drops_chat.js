@@ -10,26 +10,29 @@
 import { Events } from 'discord.js';
 
 //: se prende con `MENSAJES` mensajes de `PERSONAS` personas distintas en `VENTANA_MS`
-export const MENSAJES = 25;
-export const PERSONAS = 5;
+// 🔥 25/12/2026, Dlx: «deben haber más drops de los chats activos». Eran 25 de 5: medido sobre los chats de los socios, con
+// 15 de 4 caen casi el doble (17 → 30). Los topes del Worker siguen
+export const MENSAJES = 15;
+export const PERSONAS = 4;
 export const VENTANA_MS = 10 * 60000;
 export const ENTRE_MS = 60 * 60000;
 const STAFF = /staff|moderat|admin|organiz/i;
 const NO_CHAT = /\bbots?\b|comando|clip|meme|media|beat/;
 const norm = (s) => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
-/** El id del chat general entre los canales de un servidor (como `chats.chat_general()`), o ''. Pura. */
-export function chatGeneral(canales) {
+/** Los chats generales de un servidor: todos los que empatan en el mejor puesto. LKR tiene tres canales con «general» y se contaba
+ *  sólo el primero, que no era el que se usa (25/12/2026). Cada uno se cuenta aparte, y el Drop cae en el que se prendió. Pura. */
+export function chatsGenerales(canales) {
   const staff = new Set(canales.filter((c) => c.type === 4 && STAFF.test(String(c.name || '').normalize('NFKD'))).map((c) => String(c.id)));
-  let mejor = '', puntos = 0;
+  let mejores = [], puntos = 0;
   for (const c of canales) {
     if (c.type !== 0 || staff.has(String(c.parentId || c.parent_id || ''))) continue;
     const n = norm(c.name);
     if (STAFF.test(n) || NO_CHAT.test(n)) continue;
     const p = /\bgeneral\b/.test(n) ? 3 : /\bchat\b/.test(n) ? 2 : /\bcharla\b|\bcentral\b/.test(n) ? 1 : 0;
-    if (p > puntos) { mejor = String(c.id); puntos = p; }
+    if (p > puntos) { mejores = [String(c.id)]; puntos = p; } else if (p && p === puntos) mejores.push(String(c.id));
   }
-  return mejor;
+  return mejores;
 }
 
 /** ¿Se prendió? `eventos`: [{q, t}] de ese chat. Pura. */
@@ -43,14 +46,14 @@ export class DropsChat {
     Object.assign(this, { client, vigia, clave, anotar, fetch: f });
     this.eventos = new Map();   // canal → [{q, t}]
     this.ult = new Map();       // guild → último aviso
-    this.chat = new Map();      // guild → [canal general, cuándo se calculó]
+    this.chat = new Map();      // guild → [canales generales, cuándo se calculó]
   }
 
-  generalDe(guild, ahora) {
+  generalesDe(guild, ahora) {
     const x = this.chat.get(guild.id);
     if (x && ahora - x[1] < 3600000) return x[0];
-    let c = '';
-    try { c = chatGeneral([...guild.channels.cache.values()].map((ch) => ({ id: ch.id, type: ch.type, name: ch.name, parentId: ch.parentId }))); } catch (e) { c = ''; }
+    let c = [];
+    try { c = chatsGenerales([...guild.channels.cache.values()].map((ch) => ({ id: ch.id, type: ch.type, name: ch.name, parentId: ch.parentId }))); } catch (e) { c = []; }
     this.chat.set(guild.id, [c, ahora]);
     return c;
   }
@@ -63,7 +66,7 @@ export class DropsChat {
 
   recibir(m, ahora = Date.now()) {
     if (!m || !m.guild || !m.author || m.author.bot || m.webhookId) return;
-    if (m.channelId !== this.generalDe(m.guild, ahora)) return;
+    if (!this.generalesDe(m.guild, ahora).includes(m.channelId)) return;
     const xs = (this.eventos.get(m.channelId) || []).filter((e) => ahora - e.t <= VENTANA_MS);
     xs.push({ q: m.author.id, t: ahora });
     this.eventos.set(m.channelId, xs.slice(-200));
