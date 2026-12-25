@@ -1,20 +1,20 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "JoGeHpRgdtk",
-  "2PJj4wKWl8k",
   "45dcptxTctk",
   "4wOsiOeQ5S8",
   "6QHtp8k47CQ",
-  "GXymA9Pj25A",
-  "Heye5aNmWo0",
   "HfbFYkQ_WwA",
-  "Ruay8MNgAV4",
   "_hyQA9t7C8s",
   "adwcLNwVL6o",
   "bQnArgTqoac",
-  "w4RqP96Z6hg",
   "yh7A89W3i5Y",
+  "JoGeHpRgdtk",
+  "2PJj4wKWl8k",
+  "GXymA9Pj25A",
+  "Heye5aNmWo0",
+  "Ruay8MNgAV4",
+  "w4RqP96Z6hg",
   "-ZqzHcgqFao",
   "9d6l02wWa8M",
   "Is3v7v_cdwo",
@@ -5019,7 +5019,7 @@
   ],
   "45dcptxTctk": [
    "2026-12-23T04:13:04Z",
-   82
+   105
   ],
   "4BgAaw-tnIA": [
    "2025-11-18T05:26:16Z",
@@ -5043,7 +5043,7 @@
   ],
   "4wOsiOeQ5S8": [
    "2026-12-21T12:00:09Z",
-   60
+   61
   ],
   "5S8aayW6nsE": [
    "2025-10-18T19:45:45Z",
@@ -5059,7 +5059,7 @@
   ],
   "6QHtp8k47CQ": [
    "2026-12-21T13:36:07Z",
-   28
+   29
   ],
   "6VHyv_dt7UY": [
    "2026-12-19T16:43:00Z",
@@ -5243,7 +5243,7 @@
   ],
   "HfbFYkQ_WwA": [
    "2026-12-21T00:41:31Z",
-   54
+   55
   ],
   "HhlIbbuwYvM": [
    "2026-12-15T20:23:40Z",
@@ -5375,7 +5375,7 @@
   ],
   "O_Tm41o8U3w": [
    "2026-12-20T18:16:24Z",
-   21
+   24
   ],
   "OaLecf0BaRU": [
    "2025-11-25T00:42:55Z",
@@ -5479,7 +5479,7 @@
   ],
   "VCWHehNUpSg": [
    "2026-12-24T16:15:08Z",
-   1
+   7
   ],
   "VKnxyuyitAs": [
    "2025-11-09T18:23:36Z",
@@ -5611,7 +5611,7 @@
   ],
   "adwcLNwVL6o": [
    "2026-12-21T11:59:13Z",
-   54
+   55
   ],
   "ahr__F0cddo": [
    "2025-10-29T20:19:13Z",
@@ -5639,7 +5639,7 @@
   ],
   "bQnArgTqoac": [
    "2026-12-23T04:57:50Z",
-   21
+   22
   ],
   "bX3kHOUnZFs": [
    "2025-11-12T23:44:54Z",
@@ -5683,7 +5683,7 @@
   ],
   "dXFfPtNUJ6c": [
    "2026-12-20T16:45:18Z",
-   313
+   315
   ],
   "duiUJ6joXQ4": [
    "2025-06-30T17:53:49Z",
@@ -5847,7 +5847,7 @@
   ],
   "nX-hl1H-HPI": [
    "2026-12-20T16:45:03Z",
-   243
+   244
   ],
   "nhGPppbr1Eg": [
    "2023-09-30T20:30:09Z",
@@ -6011,7 +6011,7 @@
   ],
   "yxsS_wiEAf8": [
    "2026-12-20T18:16:07Z",
-   3249
+   3250
   ],
   "zJ2EgCUubM0": [
    "2026-12-20T17:24:11Z",
@@ -12195,5 +12195,5 @@
    ]
   ]
  },
- "visto": "2026-12-25T07:00:00+00:00"
+ "visto": "2026-12-25T07:29:12+00:00"
 }
