@@ -596,7 +596,7 @@
    "n": 809,
    "sv": "CH",
    "vence": "2026-12-25T05:41:30+00:00",
-   "vencido": false
+   "vencido": true
   },
   "BELIKKO": {
    "avisado": "2026-10-23",
@@ -832,7 +832,7 @@
    "n": 809,
    "sv": "CH",
    "vence": "2026-12-25T05:41:30+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Brix": {
    "avisado": "2026-12-24",
@@ -1804,7 +1804,7 @@
    "n": 809,
    "sv": "CH",
    "vence": "2026-12-25T05:41:30+00:00",
-   "vencido": false
+   "vencido": true
   },
   "FOTOSÍNTESIS": {
    "avisado": "2026-10-17",
@@ -4239,7 +4239,7 @@
    "n": 809,
    "sv": "CH",
    "vence": "2026-12-25T05:41:30+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Paja lenta": {
    "avisado": "2026-10-26",
@@ -6435,6 +6435,17 @@
    "n": 664,
    "sv": "CH",
    "vence": "2026-11-26T19:39:40+00:00",
+   "vencido": true
+  },
+  "ov": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-27T18:33:00+00:00",
+   "did": "",
+   "evento": "DISCORD TIENE LETRA VOL 1",
+   "n": 838,
+   "sv": "FFA",
+   "vence": "2026-12-04T18:33:00+00:00",
    "vencido": true
   },
   "pelota": {

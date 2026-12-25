@@ -16571,7 +16571,7 @@
      0
     ],
     "Adriagner": [
-     0,
+     1,
      1,
      1,
      0,
@@ -16927,6 +16927,13 @@
      0,
      0
     ],
+    "Ezias🥈✒️🧢🐍": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Fabris": [
      0,
      0,
@@ -16949,6 +16956,13 @@
      0
     ],
     "Focox": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "GHV": [
      1,
      0,
      0,
@@ -18075,6 +18089,13 @@
      0,
      0
     ],
+    "ov": [
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "pelota🇵🇾": [
      1,
      0,
@@ -18129,6 +18150,7 @@
     "1503288623544401930>": 300,
     "19 FLEIVA WACK": 600,
     "AbrahamH": 900,
+    "Adriagner": 300,
     "Agus": 300,
     "Akuseru": 300,
     "Andres": 300,
@@ -18163,9 +18185,11 @@
     "Eber": 300,
     "EmiZor": 300,
     "Erian": 300,
+    "Ezias🥈✒️🧢🐍": 300,
     "Flash": 300,
     "Flow real": 300,
     "Focox": 300,
+    "GHV": 300,
     "Geoka": 300,
     "Gian": 300,
     "Gocho": 900,
@@ -18270,6 +18294,7 @@
     "jazi": 300,
     "mats": 300,
     "mito del coito 🇵🇦": 300,
+    "ov": 300,
     "pelota🇵🇾": 300,
     "replisan": 300,
     "romeo": 300,
@@ -18305,11 +18330,11 @@
     ],
     [
      "caza",
-     "Gánale un duelo a MaYeuTyK",
+     "Gánale un duelo a MCO",
      "caza",
      1,
      800,
-     "MaYeuTyK"
+     "MCO"
     ],
     [
      "dorado",
@@ -18378,6 +18403,12 @@
      "s": [
       "FFA",
       "WOF"
+     ]
+    },
+    "Andres": {
+     "d": [],
+     "s": [
+      "FFA"
      ]
     },
     "Ariaxer": {
@@ -18622,8 +18653,8 @@
     },
     "Julda": {
      "d": [
-      0,
-      1
+      1,
+      4
      ],
      "s": [
       "FFA",
@@ -18970,8 +19001,8 @@
       3
      ],
      "s": [
-      "WOF",
-      "FFA"
+      "FFA",
+      "WOF"
      ]
     },
     "Prosu": {
@@ -19099,16 +19130,6 @@
       "CH"
      ]
     },
-    "Tam": {
-     "d": [
-      0,
-      6
-     ],
-     "s": [
-      "FFA",
-      "CH"
-     ]
-    },
     "Tenor": {
      "d": [
       0,
@@ -19208,16 +19229,6 @@
       "FFA"
      ]
     },
-    "crakero": {
-     "d": [
-      1,
-      4
-     ],
-     "s": [
-      "FFA",
-      "ACAD"
-     ]
-    },
     "doble h": {
      "d": [],
      "s": [
@@ -19281,7 +19292,7 @@
      0
     ],
     "1503288623544401930>": [
-     "Gian",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -19515,7 +19526,7 @@
      0
     ],
     "Badterne": [
-     "Dynoco",
+     "Xervoe",
      "escena",
      null,
      0
@@ -19707,7 +19718,7 @@
      0
     ],
     "DYNOCO CAMPEON: MR STILL BALLIN": [
-     "Gian",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -19955,6 +19966,12 @@
      null,
      0
     ],
+    "Ezias🥈✒️🧢🐍": [
+     "Gian",
+     "escena",
+     null,
+     0
+    ],
     "Fabris": [
      "DarkoMC",
      "escena",
@@ -20014,6 +20031,12 @@
     ],
     "G meiker": [
      "Minis",
+     "escena",
+     null,
+     0
+    ],
+    "GHV": [
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -20344,10 +20367,10 @@
      0
     ],
     "Kourier": [
-     "Julda",
+     "Lilñaño",
      "escena",
      null,
-     0
+     1
     ],
     "Krish": [
      "Monet",
@@ -20494,7 +20517,7 @@
      1
     ],
     "LitKunai": [
-     "SONIC_DORADITO",
+     "doble h",
      "escena",
      null,
      0
@@ -20950,7 +20973,7 @@
      0
     ],
     "Over": [
-     "Tam",
+     "Adriagner",
      "escena",
      null,
      0
@@ -21007,7 +21030,7 @@
      0
     ],
     "Player": [
-     "Masino",
+     "Andres",
      "escena",
      null,
      0
@@ -21080,7 +21103,7 @@
      0
     ],
     "Raizer": [
-     "Akuseru",
+     "romeo",
      "escena",
      null,
      0
@@ -21120,7 +21143,7 @@
      0
     ],
     "Rodas": [
-     "crakero",
+     "Julda",
      "escena",
      null,
      0
@@ -21190,7 +21213,7 @@
      0
     ],
     "STILL": [
-     "Gian",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -21424,7 +21447,7 @@
      0
     ],
     "Tenor": [
-     "Player",
+     "EIDP",
      "escena",
      null,
      0
@@ -21509,7 +21532,7 @@
      0
     ],
     "Under": [
-     "Shadow",
+     "Player",
      "escena",
      null,
      0
@@ -21932,6 +21955,12 @@
      ],
      0
     ],
+    "ov": [
+     "SONIC_DORADITO",
+     "escena",
+     null,
+     0
+    ],
     "pelota🇵🇾": [
      "Minis",
      "escena",
@@ -22330,7 +22359,7 @@
      0,
      1,
      1,
-     1,
+     0,
      0,
      0
     ],
@@ -22730,7 +22759,7 @@
      0,
      1,
      2,
-     0,
+     1,
      0,
      0
     ],
@@ -22930,7 +22959,7 @@
      3,
      9,
      0,
-     0,
+     1,
      0,
      0
     ],
@@ -23442,7 +23471,7 @@
      0,
      2,
      0,
-     1,
+     0,
      0,
      0
     ],
@@ -23631,7 +23660,7 @@
     "Calíz": 300,
     "Cinexfilo": 300,
     "Colesito": 300,
-    "Corvo": 1800,
+    "Corvo": 1000,
     "Crk": 1300,
     "Cronox": 300,
     "Céim": 600,
@@ -23662,7 +23691,7 @@
     "Keider": 3500,
     "Keozz": 1000,
     "Koppakidd": 300,
-    "Kourier": 1000,
+    "Kourier": 2400,
     "Krish": 300,
     "Kuni": 300,
     "LEOZ": 300,
@@ -23678,7 +23707,7 @@
     "MCO": 2100,
     "MD": 300,
     "Magic": 300,
-    "Makmah": 900,
+    "Makmah": 1700,
     "Marcos": 900,
     "Mathhias": 600,
     "Mito": 900,
@@ -23714,7 +23743,6 @@
     "Thakhedaa": 300,
     "Thaniel": 2900,
     "Valen": 300,
-    "Walker": 800,
     "XEBITA": 300,
     "Xclusivo": 300,
     "Xplicit": 600,
@@ -24058,11 +24086,18 @@
     "Julda": {
      "d": [
       1,
-      6
+      4
      ],
      "s": [
       "FFA",
       "CH"
+     ]
+    },
+    "Julix": {
+     "d": [],
+     "s": [
+      "DDF",
+      "DDS"
      ]
     },
     "Kaizz": {
@@ -24086,6 +24121,12 @@
      "d": [
       0
      ],
+     "s": [
+      "FFA"
+     ]
+    },
+    "Konan": {
+     "d": [],
      "s": [
       "FFA"
      ]
@@ -24430,7 +24471,7 @@
      ],
      "s": [
       "WOF",
-      "LKR"
+      "FFA"
      ]
     },
     "Provenza": {
@@ -24474,8 +24515,18 @@
       "FFA"
      ]
     },
+    "Rodas": {
+     "d": [
+      5
+     ],
+     "s": [
+      "SGR",
+      "FFA"
+     ]
+    },
     "SONIC_DORADITO": {
      "d": [
+      4,
       6
      ],
      "s": [
@@ -24587,6 +24638,7 @@
     },
     "Xervoe": {
      "d": [
+      4,
       6
      ],
      "s": [
@@ -24644,7 +24696,7 @@
      0
     ],
     "1503288623544401930>": [
-     "Dynoco",
+     "GHV",
      "escena",
      null,
      0
@@ -24712,7 +24764,7 @@
      0
     ],
     "Adriagner": [
-     "Bloody",
+     "Abyssus",
      "escena",
      null,
      0
@@ -24819,14 +24871,9 @@
      0
     ],
     "Astral": [
-     "Drexx",
-     "revancha",
-     [
-      461,
-      "FVS",
-      "26/09",
-      "cuartos"
-     ],
+     "Luz",
+     "escena",
+     null,
      0
     ],
     "BLACKLIST": [
@@ -24853,7 +24900,7 @@
      0
     ],
     "Badterne": [
-     "Dynoco",
+     "Xervoe",
      "escena",
      null,
      0
@@ -24920,7 +24967,7 @@
      0
     ],
     "CJ": [
-     "Julda",
+     "Kourier",
      "escena",
      null,
      0
@@ -25145,7 +25192,7 @@
      0
     ],
     "DYNOCO CAMPEON: MR STILL BALLIN": [
-     "Dynoco",
+     "GHV",
      "escena",
      null,
      0
@@ -25403,6 +25450,17 @@
      null,
      0
     ],
+    "Ezias🥈✒️🧢🐍": [
+     "Julix",
+     "revancha",
+     [
+      530,
+      "DDF",
+      "26/10",
+      "semifinales"
+     ],
+     0
+    ],
     "Fabris": [
      "Monet",
      "escena",
@@ -25455,7 +25513,7 @@
      0
     ],
     "GHV": [
-     "Hades",
+     "Pcyka",
      "escena",
      null,
      0
@@ -25643,7 +25701,7 @@
      0
     ],
     "Julda": [
-     "Kourier",
+     "EmiZor",
      "escena",
      null,
      0
@@ -25689,7 +25747,7 @@
      0
     ],
     "Keozz": [
-     "Jaber",
+     "Konan",
      "escena",
      null,
      0
@@ -25718,7 +25776,7 @@
      0
     ],
     "Kourier": [
-     "Julda",
+     "Lilñaño",
      "escena",
      null,
      0
@@ -25833,7 +25891,7 @@
      0
     ],
     "Lilñaño": [
-     "Kourier",
+     "Julda",
      "escena",
      null,
      0
@@ -26275,7 +26333,7 @@
      0
     ],
     "ONZASS": [
-     "Lilñaño",
+     "MTZ",
      "escena",
      null,
      0
@@ -26360,7 +26418,7 @@
      0
     ],
     "Player": [
-     "EIDP",
+     "Masino",
      "escena",
      null,
      0
@@ -26416,7 +26474,7 @@
      0
     ],
     "Raezer": [
-     "SONIC_DORADITO",
+     "Molt",
      "escena",
      null,
      0
@@ -26530,7 +26588,7 @@
      0
     ],
     "STILL": [
-     "Dynoco",
+     "GHV",
      "escena",
      null,
      0
@@ -26870,7 +26928,7 @@
      0
     ],
     "Yunque la Ataraxia": [
-     "GHV",
+     "Sankabel",
      "escena",
      null,
      0
@@ -26985,7 +27043,7 @@
      0
     ],
     "crakero": [
-     "Julda",
+     "Rodas",
      "escena",
      null,
      0
@@ -27115,6 +27173,12 @@
       "29/11",
       "final"
      ],
+     0
+    ],
+    "ov": [
+     "GHV",
+     "escena",
+     null,
      0
     ],
     "pelota🇵🇾": [
@@ -28241,8 +28305,8 @@
       5
      ],
      "s": [
-      "DDF",
-      "FFA"
+      "FFA",
+      "DDF"
      ]
     },
     "Agus": {
@@ -28284,6 +28348,16 @@
      "d": [],
      "s": [
       "SGR"
+     ]
+    },
+    "Bloody": {
+     "d": [
+      1,
+      5
+     ],
+     "s": [
+      "ACAD",
+      "DDF"
      ]
     },
     "Calíz": {
@@ -28427,16 +28501,6 @@
      "d": [],
      "s": [
       "FVS"
-     ]
-    },
-    "Julda": {
-     "d": [
-      1,
-      5
-     ],
-     "s": [
-      "FFA",
-      "CH"
      ]
     },
     "KZAONE": {
@@ -28651,8 +28715,8 @@
       3
      ],
      "s": [
-      "LKR",
-      "WOF"
+      "FFA",
+      "LKR"
      ]
     },
     "Prosu": {
@@ -28878,7 +28942,7 @@
      0
     ],
     "Adriagner": [
-     "OKAM",
+     "Bloody",
      "escena",
      null,
      0
@@ -29416,7 +29480,7 @@
      0
     ],
     "GHV": [
-     "Yunque la Ataraxia",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -30027,7 +30091,7 @@
      1
     ],
     "Mosquitrap 🦟": [
-     "Julda",
+     "Gus",
      "escena",
      null,
      0
@@ -30387,7 +30451,7 @@
      0
     ],
     "Sainos": [
-     "Bau",
+     "SONIC_DORADITO",
      "escena",
      null,
      0
@@ -31982,7 +32046,7 @@
     "Julda": {
      "d": [
       1,
-      5
+      4
      ],
      "s": [
       "FFA",
@@ -32619,7 +32683,7 @@
      0
     ],
     "Crk": [
-     "Krish",
+     "Prosu",
      "escena",
      null,
      0
@@ -33601,7 +33665,7 @@
      0
     ],
     "Paria": [
-     "Cinexfilo",
+     "Julda",
      "escena",
      null,
      0
@@ -33802,7 +33866,7 @@
      0
     ],
     "Shadow": [
-     "DarnBless",
+     "Player",
      "escena",
      null,
      0
@@ -34666,7 +34730,7 @@
   "Abraham": 300,
   "AbrahamH": 4000,
   "Abyssus": 8000,
-  "Adriagner": 7600,
+  "Adriagner": 7900,
   "Adrianex": 300,
   "Agente sombra": 600,
   "Agus": 11200,
@@ -34718,7 +34782,7 @@
   "Cinexfilo": 2700,
   "Ciro": 300,
   "Colesito": 9100,
-  "Corvo": 2800,
+  "Corvo": 2000,
   "CrisZJ": 5700,
   "Crk": 4100,
   "Cronox": 5700,
@@ -34772,7 +34836,7 @@
   "Erizo": 300,
   "Evangeline": 2700,
   "Eze": 600,
-  "Ezias🥈✒️🧢🐍": 900,
+  "Ezias🥈✒️🧢🐍": 1200,
   "Ezze": 1600,
   "F1THER": 300,
   "FAT PENIS": 300,
@@ -34787,7 +34851,7 @@
   "Force 🇲🇽": 1000,
   "Forza": 600,
   "Fritz": 600,
-  "GHV": 300,
+  "GHV": 600,
   "Gamma": 300,
   "Garzxi": 300,
   "Gcnehitor": 300,
@@ -34858,7 +34922,7 @@
   "Konan": 300,
   "Koppakidd": 300,
   "Korey": 300,
-  "Kourier": 1000,
+  "Kourier": 2400,
   "Kravitz": 1200,
   "Krinkross🇪🇸": 300,
   "Krish": 1500,
@@ -34908,7 +34972,7 @@
   "Mad dog": 600,
   "Magic": 900,
   "Majiztral": 6600,
-  "Makmah": 16000,
+  "Makmah": 16800,
   "Malva": 300,
   "Manolito🇨🇴": 300,
   "Manteca mantecosa 🇨🇾": 300,
@@ -35071,7 +35135,7 @@
   "Vilca": 3700,
   "Volk": 1000,
   "WAYO": 300,
-  "Walker": 10000,
+  "Walker": 9200,
   "Warap": 900,
   "XEBITA": 300,
   "XXX 🇻🇪": 300,
@@ -35126,6 +35190,7 @@
   "nemmii_as": 1200,
   "ojo": 300,
   "oriuz": 1200,
+  "ov": 300,
   "pelota🇵🇾": 300,
   "pibe": 600,
   "pipisitoflow🇻🇪": 300,
