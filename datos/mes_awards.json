@@ -17470,6 +17470,19 @@
      "cuentas": {
       "Kravitz": "1345962362615894027"
      }
+    },
+    "1586131901666558044": {
+     "sv": "FFA",
+     "nombre": "SHONEN VERSE BATTLES",
+     "mo": "2026-12-25T21:21:54Z",
+     "staff": {
+      "jurado": [
+       "Las batallas se ganan con rimas"
+      ]
+     },
+     "orgs": [],
+     "organizador": "",
+     "cuentas": {}
     }
    },
    "ver": {
@@ -18224,6 +18237,10 @@
    ],
    [
     "1560477107598008355",
+    3
+   ],
+   [
+    "958103803616444528",
     3
    ]
   ],
