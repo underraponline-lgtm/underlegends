@@ -304,7 +304,7 @@
   },
   "CJ": {},
   "CULT": {
-   "competitivo": "198a7f3d1c08:2655e476fcea",
+   "competitivo": "afc5230ff9ec:2655e476fcea",
    "pais": "b6b14f22adf9:5e240753ce96",
    "servidor": "9862fc865dd8:29728c812814:e4fbfa"
   },
@@ -832,7 +832,7 @@
    "servidor": "4468c5be86a7:29728c812814:ca38c9"
   },
   "ICON": {
-   "competitivo": "c439446607aa:2655e476fcea",
+   "competitivo": "a2aa78766546:2655e476fcea",
    "pais": "b8473ad00022:5e240753ce96",
    "servidor": "ba4f4597eb1e:29728c812814:10a60f"
   },
@@ -1553,10 +1553,10 @@
    "servidor": "d3eee5e6daa9:29728c812814:9e75da"
   },
   "Nestor": {
-   "competitivo": "5d60ba5a9245:2655e476fcea",
+   "competitivo": "b73e78c28062:2655e476fcea",
    "pais": "8e5ac57f73fa:5e240753ce96",
    "servidor": "e7ea6033ecd4:29728c812814:e4fbfa",
-   "temporada": "3271498fecbe:485e52a496d1"
+   "temporada": "8e7fd4ab6a31:485e52a496d1"
   },
   "Nevon": {
    "servidor": "12592edff6fa:29728c812814:aa8232"
@@ -1891,16 +1891,16 @@
   "SGB": {},
   "SHULIOT": {},
   "SK8": {
-   "competitivo": "26601a36ff56:2655e476fcea",
+   "competitivo": "edd883364137:2655e476fcea",
    "pais": "607f5c363de7:5e240753ce96",
    "servidor": "9fb192378368:29728c812814:afbca9"
   },
   "SMAFF": {},
   "SNE": {
-   "competitivo": "23b1501fbd04:2655e476fcea",
+   "competitivo": "c3525c97f4b1:2655e476fcea",
    "pais": "e8fa6f07fd6f:5e240753ce96",
    "servidor": "8ac41469c9bd:29728c812814:3eef23",
-   "temporada": "7cc6966594db:485e52a496d1"
+   "temporada": "59ae178a01e4:485e52a496d1"
   },
   "SOL": {
    "competitivo": "72e01d63624c:ef5b5efff382",
@@ -2265,10 +2265,10 @@
   },
   "Warriorvid": {},
   "XMILE": {
-   "competitivo": "bafca571bb47:2655e476fcea",
+   "competitivo": "714493b745ac:2655e476fcea",
    "pais": "880db3120c3e:5e240753ce96",
    "servidor": "16932c429eb0:29728c812814:aa8232",
-   "temporada": "6c475929d76e:485e52a496d1"
+   "temporada": "6bdae30a9df6:485e52a496d1"
   },
   "Xclusivo": {},
   "Xervoe": {
@@ -2607,5 +2607,5 @@
    "servidor": "7f8885a35a6d:29728c812814:71cf5a"
   }
  },
- "cuando": "2026-12-25T22:23:03+00:00"
+ "cuando": "2026-12-25T22:36:32+00:00"
 }
