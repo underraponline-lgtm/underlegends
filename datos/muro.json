@@ -1199,14 +1199,6 @@
 "temporada"
 ]
 },
-"erik": {
-"rg": "",
-"c": [
-"pais",
-"servidor",
-"temporada"
-]
-},
 "soneto": {
 "rg": "E",
 "c": [
@@ -1290,6 +1282,14 @@
 "rg": "",
 "c": []
 },
+"erik": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "luzzano": {
 "rg": "",
 "c": []
@@ -1315,11 +1315,7 @@
 },
 "liam": {
 "rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
+"c": []
 },
 "volk": {
 "rg": "",
@@ -9038,7 +9034,7 @@
 "mtz": 0,
 "julix-x": 0,
 "alexi": 0,
-"erik": 0,
+"erik": 3,
 "eliot": 2,
 "carlosmo": 5,
 "hotaruadeyemi": 1,

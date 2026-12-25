@@ -1720,6 +1720,17 @@
    "vence": "2026-11-29T22:47:46+00:00",
    "vencido": true
   },
+  "Eric": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-20T00:49:05+00:00",
+   "did": "",
+   "evento": "Anything Goes",
+   "n": 827,
+   "sv": "FFA",
+   "vence": "2026-12-27T00:49:05+00:00",
+   "vencido": false
+  },
   "Erickkarma": {
    "avisado": "2026-12-19",
    "chat": "2026-12-19",

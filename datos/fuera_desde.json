@@ -135,6 +135,17 @@
    "servidor": "2026-12-22",
    "sv-dra": "2026-12-22"
   },
+  "liam": {
+   "bloq-competitivo": "2026-12-24",
+   "bloq-pais": "2026-12-24",
+   "competitivo": "2026-12-24",
+   "pais": "2026-12-24",
+   "servidor": "2026-12-24",
+   "sv-dds": "2026-12-24",
+   "sv-dra": "2026-12-24",
+   "sv-ffa": "2026-12-24",
+   "temporada": "2026-12-24"
+  },
   "lion": {
    "bloq-competitivo": "2026-12-22",
    "bloq-pais": "2026-12-22",
@@ -285,8 +296,8 @@
    "sv-dra": "2026-12-22"
   }
  },
- "pasaban": 524,
- "cuando": "2026-12-25T00:05:32Z",
+ "pasaban": 523,
+ "cuando": "2026-12-25T00:35:54Z",
  "borradas": [
   [
    "fleivacheck",
