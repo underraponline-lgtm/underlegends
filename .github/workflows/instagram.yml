@@ -16,7 +16,7 @@ on:
         required: true
         default: ver
         type: choice
-        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, mensajes, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
+        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, mensajes, probar_mensaje, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
       url:
         description: sólo para probar_imagen e historia_imagen · la dirección pública del JPG, ya subido a nuestro R2 (ig/historias/…)
         required: false
@@ -54,6 +54,8 @@ jobs:
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
           # 💬 «mensajes» (25/12/2026): qué deja hacer Meta con los mensajes privados. Sólo mira; el registro, sólo números
+          # «probar_mensaje» manda UN mensaje de prueba a quien acaba de escribir «cómo compito» (m/mensajes_ig.py)
+          if [ "$QUE" = probar_mensaje ]; then cd m && python mensajes_ig.py --probar 2>/dev/null | grep -E '^mensajes:' || echo "mensajes: no anduvo"; exit 0; fi
           if [ "$QUE" = mensajes ]; then cd m && python mensajes_ig.py --ver 2>/dev/null | grep -E '^mensajes:' || echo "mensajes: no anduvo"; exit 0; fi
           # 📍 «cuentas» (03/12/2026): comprueba un lote de la lista privada del motor (plazas_ig.py) con Business
           # Discovery. Sólo lee Instagram, y el registro dice números, nunca qué cuentas
