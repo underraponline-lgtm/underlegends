@@ -206,7 +206,7 @@
   },
   "Badterne": {},
   "Balisto": {
-   "servidor": "5c89081bcb9b:29728c812814:055f77"
+   "servidor": "dfa6912323be:29728c812814:9e75da"
   },
   "Baltrip": {},
   "Banda ky": {
@@ -258,7 +258,7 @@
    "competitivo": "246815afd8c8:ef5b5efff382",
    "pais": "43e9100b7a0f:5e240753ce96",
    "servidor": "3cb0580bbe9a:29728c812814:132451",
-   "temporada": "7cf17c4503e5:4d482e573d7e"
+   "temporada": "cd8a371b4ad1:4d482e573d7e"
   },
   "Blue": {
    "competitivo": "cb08097ef4f7:ef5b5efff382",
@@ -607,7 +607,7 @@
    "competitivo": "cebed5c3ff3c:ef5b5efff382",
    "pais": "2a3f982ec86b:5e240753ce96",
    "servidor": "b6f1426c32b1:29728c812814:2c83f2",
-   "temporada": "6b300053f591:4d482e573d7e"
+   "temporada": "be496ea248df:4d482e573d7e"
   },
   "EricRJ": {},
   "Erik": {
@@ -1419,8 +1419,8 @@
    "temporada": "c1966f02abf1:4d482e573d7e"
   },
   "MetriOdin": {
-   "competitivo": "7710a2d93fa8:ef5b5efff382",
-   "pais": "c0a10a6eb226:5e240753ce96",
+   "competitivo": "003af1d34345:ef5b5efff382",
+   "pais": "66dd5976ef2e:5e240753ce96",
    "servidor": "202fdff6568a:29728c812814:74d3ce",
    "temporada": "e66a53e8712d:4d482e573d7e"
   },
@@ -1762,7 +1762,7 @@
    "competitivo": "81378873579f:ef5b5efff382",
    "pais": "7b545aa0da98:5e240753ce96",
    "servidor": "42c832410e50:29728c812814:132451",
-   "temporada": "f35d2f632ad7:4d482e573d7e"
+   "temporada": "9132adbe44ad:4d482e573d7e"
   },
   "Provenza": {
    "competitivo": "68a9f55f4dcb:ef5b5efff382",
@@ -2607,5 +2607,5 @@
    "servidor": "7f8885a35a6d:29728c812814:71cf5a"
   }
  },
- "cuando": "2026-12-25T16:49:04+00:00"
+ "cuando": "2026-12-25T17:09:03+00:00"
 }
