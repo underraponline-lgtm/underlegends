@@ -4,7 +4,7 @@
  * El recordatorio que ya había va POR SERVIDOR: suena media hora antes a quien prendió la campana de ese servidor, se
  * haya anotado o no. Éste va POR INSCRIPCIÓN: sólo a la persona que está en la lista de ese evento.
  *
- * ⚠️ APAGADO: sale sólo con el ajuste `aviso_anotado` en `true` (Dashboard → Ajustes → Avisos, sólo Dlx). Sin tocarlo,
+ * 🟢 PRENDIDO DE FÁBRICA desde el 26/12/2026 (Dlx: «Si dale»). Se apaga con `aviso_anotado` en `false` (Dashboard → Ajustes → Avisos): ahí
  * esto no lee ni escribe nada.
  *
  * 🔑 POR DÓNDE LLEGA, y nunca un mensaje privado (`herramientas/sin_dm.py`):
@@ -69,7 +69,7 @@ export function limpiar(o, ahora) {
   o.sql.exec('DELETE FROM anotado_hora WHERE ed < ?', ahora - 3 * 24 * HORA);
 }
 
-export const encendido = (o) => (o.ajustes() || {})[AJUSTE] === true;
+export const encendido = (o) => (o.ajustes() || {})[AJUSTE] !== false;
 const noQuiere = (o, quien) => !!una(o, 'SELECT 1 AS x FROM anotado_no WHERE quien = ?', quien);
 
 /** El interruptor de cada uno (Ajustes → Avisos): `valor` true · false · null = sólo mirar */

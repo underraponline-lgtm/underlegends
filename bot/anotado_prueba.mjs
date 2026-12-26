@@ -129,9 +129,13 @@ else {
   const cAna = cel(ANA), cStaff = cel(STAFF);
   hilo(BEA, '900000000000000002');
 
-  // 🔴 apagado de fábrica
+  // 🟢 prendido de fábrica (26/12/2026); apagado en el Dashboard, nada
+  const deFabrica = o.ajustes.bind(o);
+  ok(AN.encendido(o) === true, 'sin tocar nada está PRENDIDO');
+  o.ajustes = () => Object.assign({}, deFabrica(), { aviso_anotado: false });
   escritas = 0;
-  ok(AN.encendido(o) === false && await AN.vuelta(o, g, H, S(15)) === null && !red.length && escritas === 0, 'sin tocar nada está APAGADO: ni manda ni escribe una fila');
+  ok(AN.encendido(o) === false && await AN.vuelta(o, g, H, S(15)) === null && !red.length && escritas === 0, 'apagado: ni manda ni escribe una fila');
+  o.ajustes = deFabrica;
   ok(A.ajusteValido('aviso_anotado', true) === true && A.ajusteValido('aviso_anotado', false) === false && A.ajusteValido('aviso_anotado', 'si') === undefined
     && A.ajusteValido('aviso_anotado', null) === null, 'el interruptor del Dashboard es sí, no o «como estaba»');
   const viejos = o.ajustes.bind(o);

@@ -6626,7 +6626,7 @@ const TI_H = { DUENO, diaET, rangoDiaET, semanaDeDia, claveValida };
 // objeto (`ajustes()`), los escribe `/avisos/dueno/ajuste` (sólo Dlx) y los leen el vigía, el ciclo (`/avisos/ajustes`,
 // con su clave) y la página (sólo el aviso, adentro de `/avisos/vivo`)
 //   campana_pausada   bool: no sale ningún aviso (los de eventos de ese rato se descartan; los personales esperan)
-//   aviso_anotado     bool: 15 minutos antes, a quien se anotó a ese evento (bot/anotado.js). Sin tocar, apagado
+//   aviso_anotado     bool: 15 minutos antes, a quien se anotó a ese evento (bot/anotado.js). Sin tocar, prendido
 //   invitar_oyentes   {SV: bool}: al cerrar un evento, la invitación a quien escuchó sin competir (bot/invitar_oyentes.js). Sin tocar, apagada
 //   pedir_hora        {SV: bool}: dónde ULAYA le pide la hora al organizador (bot/hora.js). Sin tocar, sólo FFA
 //   multiplicadores   {semana, sv: {SV: factor}}: los de la semana a mano, encima del sorteo (los aplica el ciclo)
@@ -13693,7 +13693,7 @@ export class Avisos {
       try { await this.anotados(ahora); } catch (e) {
         this.guardar('anotados', { ...(this.leer('anotados') || {}), error: String(e).slice(0, 160) });
       }
-      // ⏰ y el aviso a cada anotado, 15 minutos antes (apagado: `aviso_anotado`). Nunca frena al vigía: ver bot/anotado.js
+      // ⏰ y el aviso a cada anotado, 15 minutos antes (se apaga con `aviso_anotado`). Nunca frena al vigía: ver bot/anotado.js
       try { await AN.vuelta(this, this.anotadosPor, AN_H, ahora); } catch (e) {
         this.guardar('anotado_error', { t: ahora, error: String(e).slice(0, 160) });
       }

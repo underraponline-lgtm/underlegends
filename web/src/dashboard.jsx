@@ -6422,10 +6422,10 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis, oye
           accion={p ? <button type="button" className="btn verde chico" disabled={ocup} onClick={() => hacer('campana_pausada', false, 'La campana vuelve a sonar.')}>Reanudar</button>
             : <DosToques className="btn borde2 chico" disabled={ocup} confirmar={sis && sis.suscripciones ? 'Toca de nuevo: ' + num(sis.suscripciones) + ' dispositivos dejan de recibir avisos' : 'Toca de nuevo para pausar'}
               onClick={() => hacer('campana_pausada', true, 'La campana quedó en pausa.')}>Pausar</DosToques>} />
-        {/* ⏰ a quien se anotó, 15 minutos antes (22/12/2026, bot/anotado.js). Apagado hasta que Dlx lo prenda */}
+        {/* ⏰ a quien se anotó, 15 minutos antes (22/12/2026, bot/anotado.js). Prendido de fábrica desde el 26/12/2026 */}
         <Fila {...f('aj-anotado')} t="15 minutos antes, a quien se anotó" que="Sólo a la gente anotada en ese evento, y sólo si se sabe quién es: su campana, su celular y su hilo de Discord."
-          val={aj.aviso_anotado === true ? '● Prendido' : 'Apagado'} tono={aj.aviso_anotado === true ? 'ok' : ''}
-          accion={aj.aviso_anotado === true ? <button type="button" className="btn borde2 chico" disabled={ocup} onClick={() => hacer('aviso_anotado', false, 'El aviso de 15 minutos antes quedó apagado.')}>Apagar</button>
+          val={aj.aviso_anotado !== false ? '● Prendido' : 'Apagado'} tono={aj.aviso_anotado !== false ? 'ok' : ''}
+          accion={aj.aviso_anotado !== false ? <button type="button" className="btn borde2 chico" disabled={ocup} onClick={() => hacer('aviso_anotado', false, 'El aviso de 15 minutos antes quedó apagado.')}>Apagar</button>
             : <DosToques className="btn verde chico" disabled={ocup} confirmar="Toca de nuevo: empieza a avisarle a la gente" onClick={() => hacer('aviso_anotado', true, 'Prendido: sale desde el próximo evento con hora.')}>Prender</DosToques>} />
         <Fila {...f('aj-aviso')} t="Aviso en la página" que="Un mensaje arriba de todas las páginas, hasta la hora que elijas."
           val={vig ? '«' + corte(vig.texto, 34) + '» · hasta ' + liga.dia(vig.hasta) : 'Ninguno'} tono={vig ? 'ojo' : ''}>
