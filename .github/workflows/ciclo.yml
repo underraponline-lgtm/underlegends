@@ -129,6 +129,8 @@ env:
   # del paso 3**, antes de que se dibujara nada. Leer un log asi para
   # entender un fallo hace perder el tiempo en el lugar equivocado.
   PYTHONUNBUFFERED: '1'
+  # 🎙️ lo que se dijo en la llamada, en prueba (bot/decidir_ia.py, 25/12/2026). Sin la variable queda vacío: apagado
+  OIR_HOST: ${{ vars.OIR_HOST }}
 
 jobs:
   # 🔴 `ubuntu-24.04` Y NO `ubuntu-latest`. GitHub anunció en cada corrida

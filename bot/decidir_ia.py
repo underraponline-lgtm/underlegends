@@ -67,6 +67,13 @@ import decidir as D                                      # noqa: E402
 
 ESTADO = D.PROPUESTAS
 GRABADAS = os.path.join(BASE, 'datos', 'grabadas.json')
+#: 🎙️ lo que se dijo en la llamada (`bot/oir_host.py`): el hecho y el minuto, nunca la frase
+OIDOS = os.path.join(BASE, 'datos', 'oidos.json')
+#: ⏸️ APAGADO. `OIR_HOST=1` (variable del repo) lo prende EN MODO PRUEBA: se ve en las Pistas de ✅ Decidir y en el registro, y no contesta
+#: nada, no mueve puntos y la IA no lo ve. Para que decida hay que medirlo antes contra lo que Dlx conteste (`acierto_oido()`)
+OIDO_PRENDIDO = os.environ.get('OIR_HOST') == '1'
+#: debajo de esto no se muestra, y cuántos días se guardan
+OIDO_PISO, OIDO_DIAS = .5, 60
 #: los días que espera lo que no suma antes de cerrarse como está (Dlx, 12/11/2026: «siempre dar un periodo de 28 días»)
 DIAS = D.NADIE_DIAS
 
@@ -302,6 +309,90 @@ def sumar_corrida(g, corrida, guiones, sv_de):
             b['voz'] = vieja['voz']
         L['b'] = [y for y in L['b'] if y.get('c') != b['c']] + [dict(b, k=corrida)]
     g['vistas'] = sorted(set(g.get('vistas') or []) | {corrida})
+
+
+# ── 🎙️ lo que se dijo en la llamada ─────────────────────────────────────
+OIDO_CAMPOS = ('t', 'a', 'aid', 'b', 'bid', 'min', 'seg', 'de', 'r', 'l', 'duda')
+
+
+def sumar_oidos(o, clave, j, sv_de, hoy):
+    """Los hechos de una entrega (`motor/hechos/…json`), en `o` (`datos/oidos.json`), por el mensaje de su llave. Pasa sólo por
+    `OIDO_CAMPOS`: si el motor mandara de más, no llega al repo. Los viejos se van. Pura sobre `o`."""
+    L = o.setdefault('llaves', {})
+    for h in (j or {}).get('hechos') or []:
+        if not str(h.get('m') or '').isdigit():
+            continue
+        x = L.setdefault(str(h['m']), {'sv': sv_de.get(str(j.get('servidor') or ''), ''), 'dia': str(j.get('inicio') or '')[:10], 'h': []})
+        x['h'].append({k: h[k] for k in OIDO_CAMPOS if h.get(k) not in (None, '', [])})
+    o['vistas'] = sorted(set(o.get('vistas') or []) | {clave})
+    piso = (hoy - datetime.timedelta(days=OIDO_DIAS)).isoformat()
+    for k in [k for k, x in L.items() if (x.get('dia') or '9') < piso]:
+        L.pop(k)
+    # la clave trae su fecha adelante (`motor/hechos/<día>-<firma>`)
+    o['vistas'] = [k for k in o['vistas'] if k[:10] >= piso]
+
+
+def actualizar_oidos(o, hoy, tope=30):
+    """Suma a `o` las entregas que faltan. Devuelve cuántas. ⚠️ La firma no se guarda entera: con ella se arma el link de R2."""
+    s, api = _r2()
+    j = s.get(api, params={'prefix': 'motor/hechos/', 'per_page': 1000}, timeout=40).json()
+    if not j.get('success'):
+        raise IOError('R2 no listó motor/hechos')
+    corta = lambda k: k.rsplit('/', 1)[-1][:10] + '-' + hashlib.sha1(k.encode()).hexdigest()[:10]
+    vistas = set(o.get('vistas') or [])
+    nuevas = [x['key'] for x in j.get('result') or [] if corta(x['key']) not in vistas][:tope]
+    for k in nuevas:
+        r = s.get(api + '/' + urllib.parse.quote(k, safe=''), timeout=60)
+        if r.ok:
+            sumar_oidos(o, corta(k), r.json(), _sv_de(), hoy)
+    return len(nuevas)
+
+
+def oido_de(p, o):
+    """`[{r, a_favor, seg, min}]`: lo que se oyó del ganador que pregunta `p`, contra sus opciones. Sólo las dos preguntas de «quién ganó»,
+    y sólo la batalla con esos mismos lados. Pura."""
+    if p['tipo'] not in ('Bracket incompleto', 'Batalla sin ganador'):
+        return []
+    x = D.partes_batalla(p['detalle']) if p['tipo'] == 'Batalla sin ganador' else None
+    lados = x[4] if x else D._candidatos_campeon(p.get('match'))
+    out = []
+    for h in ((o.get('llaves') or {}).get(_mid(p)) or {}).get('h') or []:
+        if h.get('t') != 'gano' or not h.get('a') or h.get('seg', 0) < OIDO_PISO or len(h.get('l') or []) != len(lados):
+            continue
+        if not lados or not all(any(es_lado(l, y) for y in h['l']) for l in lados):
+            continue
+        l = [l for l in lados if es_lado(l, h['a'])]
+        if len(l) == 1:
+            out.append({'r': '%s %s' % ('Ganó' if not x or len(lados) == 2 else 'Pasó', l[0]), 'seg': h['seg'], 'min': h.get('min')})
+    return out
+
+
+def pista_oido(xs):
+    """Lo oído en un renglón para las Pistas, o `''`. Si se oyeron dos ganadores, se dicen los dos: no elige."""
+    if not xs:
+        return ''
+    por = {}
+    for x in xs:
+        if x['seg'] > (por.get(x['r']) or {'seg': 0})['seg']:
+            por[x['r']] = x
+    dice = ' · '.join('%s (min %d, seguridad %d%%)' % (r, x['min'] or 0, round(x['seg'] * 100))
+                      for r, x in sorted(por.items(), key=lambda x: -x[1]['seg']))
+    return '🎙️ En prueba, se oyó en la llamada: %s%s' % (dice, '. Se contradice: mira la llave' if len(por) > 1 else '')
+
+
+def acierto_oido(o, g):
+    """`(coinciden, distintos)`: lo oído contra el ganador que dice la llave, batalla por batalla (`grabadas.json`). Es la vara para
+    decidir algún día si alcanza para contestar solo. Pura."""
+    si = no = 0
+    for mid, x in (o.get('llaves') or {}).items():
+        for b in ((g.get('llaves') or {}).get(mid) or {}).get('b') or []:
+            if b.get('g') is None or len(b['l']) < 2:
+                continue
+            hs = [h for h in x['h'] if h.get('t') == 'gano' and h.get('a') and h.get('l') == b['l'] and h.get('r') == b['r'] and h.get('seg', 0) >= OIDO_PISO]
+            if hs:
+                h = max(hs, key=lambda h: h['seg'])
+                si, no = si + (h['a'] == b['l'][b['g']]), no + (h['a'] != b['l'][b['g']])
+    return si, no
 
 
 def final_dicho(tr, palabras=130):
@@ -1022,6 +1113,21 @@ def correr(aplicar=False, con_ia=False, red=True):
             print('   📜 %d llave(s) releída(s) en Discord' % releer_mensajes(ps, podios))
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ no pude releer las llaves (%s)' % str(e)[:80])
+    # 🎙️ lo que se dijo en la llamada, EN PRUEBA: se muestra al final y no entra en nada de lo que sigue
+    oido = {}
+    if OIDO_PRENDIDO:
+        o = _json(OIDOS, {}) or {}
+        try:
+            n = actualizar_oidos(o, hoy) if red else 0
+            oido = {p['id']: x for p in ps for x in [pista_oido(oido_de(p, o))] if x}
+            print('   🎙️ en prueba: %d llamada(s) nueva(s) oída(s) · %d pregunta(s) con algo dicho · contra la llave: %d coinciden, %d no'
+                  % ((n, len(oido)) + acierto_oido(o, g)))
+            if aplicar and n:
+                o['_leeme'] = ('Lo que se dijo en cada llamada: el hecho (gano, cupo, reemplazo, no_contesta, cancelado), de quién y el minuto. Nunca la '
+                               'frase. Lo escribe bot/decidir_ia.py desde motor/hechos (R2, privado). En prueba: no decide nada. 25/12/2026.')
+                _guardar(OIDOS, o)
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ no pude leer lo que se oyó (%s)' % str(e)[:80])
     vivos = {_mid(p) for p in ps}
     for k in [k for k in podios if k not in vivos]:
         podios.pop(k)
@@ -1101,6 +1207,9 @@ def correr(aplicar=False, con_ia=False, red=True):
                             'Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta '
                             'abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.',
                   'cuando': D._ahora_et(), 'uso': uso, 'listas': listas, 'sugiere': sugiere})
+        d.pop('oido', None)
+        if oido:
+            d['oido'] = oido
         _guardar(ESTADO, d)
     return ps, vis, listas, sugiere, casos
 
@@ -1230,6 +1339,27 @@ def _self_check():
     ok(len(b) == 1 and b[0]['voz'] == [['555'], ['777']] and b[0]['k'] == '2' and g['vistas'] == ['1', '2'],
        'lo grabado: la voz de cada lado (el host no), una vez por batalla aunque el motor la procese dos')
     ok(sorted(D.mic_grabado(g))[0][:4] == ('WOF', 'Dios', '777', '123456789012345678'), 'y ✅ Decidir lo lee como un micrófono más')
+    # 🎙️ lo que se oyó en la llamada
+    hoy_ = datetime.date(2026, 12, 25)
+    o = {'llaves': {'111111111111111111': {'sv': 'X', 'dia': '2026-09-01', 'h': []}}, 'vistas': ['2026-09-01-aaaaaaaaaa']}
+    M = '123456789012345678'
+    H_ = lambda a, seg=.9, **k: dict({'t': 'gano', 'a': a, 'min': 51.2, 'seg': seg, 'de': 'host', 'm': M, 'r': 'Final', 'l': ['JOACO', 'Dios']}, **k)  # noqa: E731
+    sumar_oidos(o, '2026-12-24-bbbbbbbbbb', {'servidor': '7', 'inicio': '2026-12-24T23:00:00Z', 'hechos': [
+        H_('Dios', frase='se la lleva Dios'), {'t': 'cupo', 'aid': '555', 'min': 3, 'seg': .8, 'de': 'host', 'm': M}, H_('JOACO', m='')]}, {'7': 'WOF'}, hoy_)
+    hs = o['llaves'][M]['h']
+    ok(list(o['llaves']) == [M] and o['vistas'] == ['2026-12-24-bbbbbbbbbb'] and len(hs) == 2 and 'frase' not in hs[0] and hs[1]['aid'] == '555',
+       'lo oído: el hecho y el minuto; una frase no entra aunque venga, y lo viejo se va')
+    pf = P_('of', 'Batalla sin ganador', ' · '.join(['COPA', 'WOF', '24/12', 'Final', D.SEP_LADOS.strip().join(['JOACO', 'Dios'])]), 'x', M)
+    lados_ = (D.partes_batalla(pf['detalle']) or [None] * 5)[4]
+    if lados_:
+        ok([x['r'] for x in oido_de(pf, o)] == ['Ganó Dios'] and 'min 51' in pista_oido(oido_de(pf, o)), 'la batalla sin ganador lo muestra en sus Pistas')
+        o2 = {'llaves': {M: {'h': [H_('Dios'), H_('JOACO', .7), H_('JOACO', .3)]}}}
+        ok('Se contradice' in pista_oido(oido_de(pf, o2)), 'dos ganadores dichos: se muestran los dos, no elige')
+        ok(oido_de(dict(pf, tipo='Nombre desconocido'), o) == [] and oido_de(P_('og', 'Batalla sin ganador', ' · '.join(['COPA', 'WOF', '24/12', 'Final', D.SEP_LADOS.strip().join(['Ana', 'Bea'])]), 'x', M), o) == [],
+           'y nunca en otra pregunta ni en otra batalla')
+    ok(bool(lados_), 'la pregunta de prueba se lee')
+    ok(acierto_oido(o, {'llaves': {M: {'b': [{'l': ['JOACO', 'Dios'], 'r': 'Final', 'g': 1}]}}}) == (1, 0), 'cuánto acierta, contra lo que dice la llave')
+    ok(OIDO_PRENDIDO is (os.environ.get('OIR_HOST') == '1') and 'oido' not in FUERTES, 'apagado de fábrica, y no es una fuente que decida')
     # la puerta
     e = {'que': '¿Quién ganó?', 'opciones': ['Ganó Panchok 🇨🇱', 'Ganó Leonart', NADIE_SABE], 'pruebas': [
         dict(_prueba('transcripcion', '…'), texto='tres dos uno por la mínima se lo lleva Pancho bien repido Leonart'),

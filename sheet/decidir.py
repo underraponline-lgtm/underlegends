@@ -499,6 +499,10 @@ def armar(abiertas, eventos=None):
         _ia = _pista_ia(p)
         if _ia:
             p['pistas'] = (p['pistas'] + '\n' if p['pistas'] != '—' else '') + _ia
+        # 🎙️ y lo que se oyó en la llamada (25/12/2026), EN PRUEBA: sólo se muestra. Lo escribe decidir_ia.py con `OIR_HOST=1`
+        _oi = str((_propuestas().get('oido') or {}).get(p['id']) or '')[:300]
+        if _oi:
+            p['pistas'] = (p['pistas'] + '\n' if p['pistas'] != '—' else '') + _oi
         p['seccion'] = _seccion(p)
     return sorted(por.values(), key=lambda p: (p['grupo'][0], p['filas'][0]))
 
