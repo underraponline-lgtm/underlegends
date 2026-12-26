@@ -10982,13 +10982,6 @@
      0,
      0
     ],
-    "Cris": [
-     0,
-     0,
-     16,
-     0,
-     0
-    ],
     "CrisZJ": [
      0,
      0,
@@ -11000,6 +10993,13 @@
      3,
      0,
      1,
+     0,
+     0
+    ],
+    "DNK": [
+     0,
+     0,
+     16,
      0,
      0
     ],
@@ -13905,12 +13905,6 @@
      ],
      0
     ],
-    "Cris": [
-     "Kuni",
-     "escena",
-     null,
-     0
-    ],
     "CrisZJ": [
      "Colesito",
      "escena",
@@ -13937,6 +13931,12 @@
       "28/10",
       "cuartos"
      ],
+     0
+    ],
+    "DNK": [
+     "Kuni",
+     "escena",
+     null,
      0
     ],
     "Dalia🇪🇸": [
@@ -19591,12 +19591,6 @@
      ],
      0
     ],
-    "Cris": [
-     "Agente sombra",
-     "escena",
-     null,
-     0
-    ],
     "CrisZJ": [
      "Xervoe",
      "revancha",
@@ -19649,6 +19643,12 @@
     ],
     "DIANA 🇦🇷": [
      "Zafeyn",
+     "escena",
+     null,
+     0
+    ],
+    "DNK": [
+     "Agente sombra",
      "escena",
      null,
      0

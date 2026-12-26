@@ -1,6 +1,6 @@
 {
  "_leeme": "Cada liga contra la tabla que publicó (bot/ligas_oficial.py, control()). dif: [nombre, sus puntos, los leídos hasta ese día]. sin: las que no se pudieron comprobar y por qué. reclamos: los de una liga, abiertos hace más de 2 días. Lo muestra el Dashboard.",
- "t": "2026-12-26T03:32:52Z",
+ "t": "2026-12-26T04:01:45Z",
  "ligas": [
   {
    "id": "ceu-fms-ceuta",
@@ -454,5 +454,12 @@
    "por": "no ha publicado una tabla con puntos en esta temporada"
   }
  ],
- "reclamos": []
+ "reclamos": [
+  {
+   "id": 21,
+   "que": "liga",
+   "liga": "fms-fms-arg",
+   "dias": 13
+  }
+ ]
 }

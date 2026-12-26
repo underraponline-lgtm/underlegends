@@ -1147,19 +1147,6 @@
    "vence": "2026-12-29T05:17:07+00:00",
    "vencido": false
   },
-  "Cris": {
-   "avisado": "2026-11-26",
-   "chat": "2026-11-26",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-22T00:47:57+00:00",
-   "did": "",
-   "evento": "STREET BARS V1",
-   "n": 707,
-   "sv": "WOF",
-   "vence": "2026-11-29T00:47:57+00:00",
-   "vencido": true
-  },
   "Crizcejotas": {
    "avisado": "2026-11-09",
    "chat": "2026-11-09",
@@ -1263,6 +1250,17 @@
    "n": 784,
    "sv": "CH",
    "vence": "2026-12-19T00:36:23+00:00",
+   "vencido": true
+  },
+  "DNK": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-22T00:47:57+00:00",
+   "did": "1516945861307793491",
+   "evento": "STREET BARS V1",
+   "n": 707,
+   "sv": "WOF",
+   "vence": "2026-11-29T00:47:57+00:00",
    "vencido": true
   },
   "DRAKHN": {
@@ -4087,7 +4085,7 @@
    "n": 810,
    "sv": "UFLUC",
    "vence": "2026-12-26T03:34:56+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Number Laden": {
    "avisado": "2026-10-30",
@@ -4589,7 +4587,7 @@
    "n": 810,
    "sv": "UFLUC",
    "vence": "2026-12-26T03:34:56+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Ryuk": {
    "avisado": "2026-10-27",

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-26T03:26:03+00:00",
+ "cuando": "2026-12-26T03:56:12+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -8377,7 +8377,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "R tranco",
+   "autor": "Yugoslavia",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -9456,6 +9456,34 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1586228893067649075",
+   "cuando": "2026-12-26T03:47:18"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1184273266450370641",
+   "msg_id": "1586226571067523073",
+   "cuando": "2026-12-26T03:38:05"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "897942226955563068",
+   "msg_id": "1586225973253120041",
+   "cuando": "2026-12-26T03:35:42"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1468995046161256706",
+   "msg_id": "1586225558273138811",
+   "cuando": "2026-12-26T03:34:03"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37427,34 +37455,6 @@
    "discord_id": "1249980492951060561",
    "msg_id": "1570644022991781941",
    "cuando": "2026-11-13T03:38:36"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "750718442050551858",
-   "msg_id": "1570643998937325679",
-   "cuando": "2026-11-13T03:38:30"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "846870712950194196",
-   "msg_id": "1570643820658430056",
-   "cuando": "2026-11-13T03:37:47"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "1364747464170668042",
-   "msg_id": "1570643495247679519",
-   "cuando": "2026-11-13T03:36:30"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "⟡・INSCRIPCIONES",
-   "discord_id": "950011515434573824",
-   "msg_id": "1570643059287261287",
-   "cuando": "2026-11-13T03:34:46"
   }
  ]
 }

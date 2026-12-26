@@ -182,16 +182,16 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "1f6fbbf69cb591e9",
+ "info_h": "4a1f20bc330f4985",
  "ligas": {
   "ceu-fms-ceuta": {
-   "firma": "1e136955e71889fc",
+   "firma": "c8c8b0604604694b",
    "hilo": "1576364286765301810",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/ceufmsceuta-469f050faa.png",
    "img_h": "469f050faa",
    "mas": [],
    "msg": "1576364286765301810",
-   "t": "2026-12-25T21:05:00Z",
+   "t": "2026-12-26T04:07:35Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721725",
@@ -231,13 +231,13 @@
    "titulo": "[FDS] FDS México"
   },
   "fds-peru": {
-   "firma": "4d055dc589395a50",
+   "firma": "69442ca3dc052446",
    "hilo": "1576364377030787203",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fdsperu-8f289f61c1.png",
    "img_h": "8f289f61c1",
    "mas": [],
    "msg": "1576364377030787203",
-   "t": "2026-12-25T21:05:06Z",
+   "t": "2026-12-26T04:07:41Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721726",
@@ -247,13 +247,13 @@
    "titulo": "[FDS] FDS Perú"
   },
   "fmh-albiceleste": {
-   "firma": "05bb6670ab8ebc26",
+   "firma": "d1710231a9042c81",
    "hilo": "1576364570082021447",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-ccc5d4174b.png",
-   "img_h": "ccc5d4174b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhalbiceleste-c751e3931f.png",
+   "img_h": "c751e3931f",
    "mas": [],
    "msg": "1576364570082021447",
-   "t": "2026-12-25T21:05:15Z",
+   "t": "2026-12-26T04:07:52Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -263,13 +263,13 @@
    "titulo": "[URB] FMH Albiceleste"
   },
   "fmh-andes": {
-   "firma": "a3de2c6f2c24004c",
+   "firma": "7b7706630af7a4d9",
    "hilo": "1576364665469009982",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhandes-e8f75878a2.png",
-   "img_h": "e8f75878a2",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhandes-f56d501e9a.png",
+   "img_h": "f56d501e9a",
    "mas": [],
    "msg": "1576364665469009982",
-   "t": "2026-12-25T21:05:19Z",
+   "t": "2026-12-26T04:07:56Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -279,13 +279,13 @@
    "titulo": "[URB] FMH Andes"
   },
   "fmh-carimex": {
-   "firma": "be18dc9ef2108f43",
+   "firma": "7815b5182c488765",
    "hilo": "1576364710796984401",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhcarimex-8bba9cb0fa.png",
-   "img_h": "8bba9cb0fa",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhcarimex-49740856c2.png",
+   "img_h": "49740856c2",
    "mas": [],
    "msg": "1576364710796984401",
-   "t": "2026-12-25T21:05:21Z",
+   "t": "2026-12-26T04:07:21Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -295,13 +295,13 @@
    "titulo": "[URB] FMH Carimex"
   },
   "fmh-tricolor": {
-   "firma": "d1cb85098af68729",
+   "firma": "de6f55172cc89b0c",
    "hilo": "1576364614826991770",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-c7c387f755.png",
-   "img_h": "c7c387f755",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fmhtricolor-16de281a32.png",
+   "img_h": "16de281a32",
    "mas": [],
    "msg": "1576364614826991770",
-   "t": "2026-12-25T21:05:17Z",
+   "t": "2026-12-26T04:07:48Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721728",
@@ -368,36 +368,49 @@
    ],
    "titulo": "[FRE] FMS Argentina"
   },
+  "fzl": {
+   "firma": "30c79c9146620b88",
+   "hilo": "1586234009082536027",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-0dc3d7c764.png",
+   "img_h": "0dc3d7c764",
+   "mas": [],
+   "msg": "1586234009082536027",
+   "t": "2026-12-26T04:07:39Z",
+   "tags": [
+    "1576364134860193827",
+    "1576364134868721729"
+   ],
+   "titulo": "[FRZ] FZ League"
+  },
   "lkr-champions-league": {
-   "firma": "2eab5376bf36978f",
+   "firma": "20179af43aad701b",
    "hilo": "1580729889902825548",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-3401aea703.png",
-   "img_h": "3401aea703",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrchampionsleague-c16c1a2662.png",
+   "img_h": "c16c1a2662",
    "mas": [],
    "msg": "1580729889902825548",
-   "t": "2026-12-25T21:04:44Z",
+   "t": "2026-12-26T04:07:17Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
     "1576364134868721729"
    ],
-   "titulo": "[LKR] Champions League"
+   "titulo": "[LKR] FMS Caribe"
   },
   "lkr-fms-argentina": {
-   "firma": "341b2ec0cfd3158d",
+   "firma": "c832ff14b9602287",
    "hilo": "1577822576695189576",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-2ae270cc6b.png",
-   "img_h": "2ae270cc6b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-53f9fdd123.png",
+   "img_h": "53f9fdd123",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-26T03:10:37Z",
+   "t": "2026-12-26T04:07:25Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
-    "1576364134868721729",
-    "1576364134868721732"
+    "1576364134868721729"
    ],
-   "titulo": "[LKR] FMS Argentina"
+   "titulo": "[LKR] La Liga"
   },
   "lkr-fms-coliseo": {
    "firma": "a150091e96415ea7",
@@ -415,13 +428,13 @@
    "titulo": "[LKR] FMS Coliseo"
   },
   "lkr-fms-plaza": {
-   "firma": "462c4a02ec21b0f9",
+   "firma": "83f2bdd6f8d3f71e",
    "hilo": "1576364478147072130",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsplaza-d4e78cd23d.png",
-   "img_h": "d4e78cd23d",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsplaza-3e19f7f58f.png",
+   "img_h": "3e19f7f58f",
    "mas": [],
    "msg": "1576364478147072130",
-   "t": "2026-12-26T03:10:43Z",
+   "t": "2026-12-26T04:07:44Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -431,13 +444,13 @@
    "titulo": "[LKR] FMS Plaza Underground"
   },
   "snake-generations": {
-   "firma": "0d8085b4e5ab09cf",
+   "firma": "4aae29fceaa7e473",
    "hilo": "1576364251445075999",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-fa2d7d7cba.png",
-   "img_h": "fa2d7d7cba",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakegenerations-93a1a881ce.png",
+   "img_h": "93a1a881ce",
    "mas": [],
    "msg": "1576364251445075999",
-   "t": "2026-12-25T21:04:49Z",
+   "t": "2026-12-26T04:07:29Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -446,13 +459,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "68b38c38cf7ef159",
+   "firma": "39a47b7fe84baf22",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-be83e42be3.png",
-   "img_h": "be83e42be3",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-42a1c9880e.png",
+   "img_h": "42a1c9880e",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-12-25T21:04:42Z",
+   "t": "2026-12-26T04:07:13Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -461,13 +474,13 @@
    "titulo": "[SNK] Snake New Chapter"
   },
   "ufluc-ufl-premier": {
-   "firma": "701870c7bb2f220b",
+   "firma": "65fdb651c24a48da",
    "hilo": "1580729909524041861",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/uflucuflpremier-745e258265.png",
-   "img_h": "745e258265",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/uflucuflpremier-ba44ea9a2c.png",
+   "img_h": "ba44ea9a2c",
    "mas": [],
    "msg": "1580729909524041861",
-   "t": "2026-12-25T21:04:51Z",
+   "t": "2026-12-26T04:07:32Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -639,15 +652,16 @@
    "titulo": "[FRE] Freestyle Master"
   },
   "FRZ": {
-   "firma": "7172ff316b987da2",
+   "firma": "d6fb2ab383fdb2ca",
    "hilo": "1576365430279503936",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-2e25df5cad.png",
    "img_h": "2e25df5cad",
    "mas": [],
    "msg": "1576365430279503936",
-   "t": "2026-12-25T21:06:12Z",
+   "t": "2026-12-26T04:08:00Z",
    "tags": [
-    "1501024637276917831"
+    "1501024637276917831",
+    "1576364121161732117"
    ],
    "titulo": "[FRZ] Freestyle Zone"
   },
@@ -665,13 +679,13 @@
    "titulo": "[FVS] Freestyle Versus"
   },
   "LKR": {
-   "firma": "eec40a88018cfee6",
+   "firma": "bd5cb77dc0d4240e",
    "hilo": "1576365597137182881",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/lkr-0b1f17777a.png",
    "img_h": "0b1f17777a",
    "mas": [],
    "msg": "1576365597137182881",
-   "t": "2026-12-25T21:06:23Z",
+   "t": "2026-12-26T04:08:03Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -720,15 +734,16 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "8961c6d74213a7f5",
+   "firma": "6ad7036c302a7dc7",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-12-25T21:06:06Z",
+   "t": "2026-12-26T04:07:58Z",
    "tags": [
-    "1501024626937954375"
+    "1501024626937954375",
+    "1576364121161732117"
    ],
    "titulo": "[URB] Urban Freestyle"
   },
@@ -759,5 +774,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-26T03:10:54Z"
+ "t": "2026-12-26T04:08:04Z"
 }

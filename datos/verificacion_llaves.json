@@ -54,6 +54,10 @@
    "min": 1337,
    "v": 1
   },
+  "(sin titulo)|FFA|04/12": {
+   "min": 74,
+   "v": 1
+  },
   "(sin titulo)|FRZ|18/12": {
    "min": 89,
    "v": 1
@@ -868,6 +872,10 @@
   },
   "HEINEKEN FREE|FFA|22/12": {
    "min": 67,
+   "v": 1
+  },
+  "HEINEKEN FREE|FFA|25/12": {
+   "min": 34,
    "v": 1
   },
   "HIPNOSIS BATTELS|UFLUC|11/12": {

@@ -5173,19 +5173,6 @@
      ]
     ],
     [
-     "Cris",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -13,
-       "Assuan"
-      ]
-     ]
-    ],
-    [
      "DELIRANTE",
      0,
      1,
@@ -5208,6 +5195,19 @@
       [
        -9,
        "MANEL 2 🇪🇸"
+      ]
+     ]
+    ],
+    [
+     "DNK",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -13,
+       "Assuan"
       ]
      ]
     ],
@@ -7545,7 +7545,7 @@
   "Artezzy": 905,
   "Arven": 962,
   "Asika": 1029,
-  "Assuan": 1072,
+  "Assuan": 1071,
   "Astral": 976,
   "Asuann 🇨🇱": 1003,
   "Aszecas": 989,
@@ -7618,7 +7618,6 @@
   "Colesito": 1088,
   "Comosea 🇨🇱": 1004,
   "Corvo": 1041,
-  "Cris": 977,
   "CrisZJ": 949,
   "Crizcejotas": 976,
   "Crk": 892,
@@ -7633,7 +7632,7 @@
   "DIDYER": 976,
   "DIRE": 988,
   "DLX": 991,
-  "DNK": 988,
+  "DNK": 966,
   "DO-C": 918,
   "DRAKHN": 971,
   "Dantemx": 943,
@@ -7933,7 +7932,7 @@
   "MZK": 994,
   "MaYeuTyK": 994,
   "Mad dog": 1000,
-  "Magic": 971,
+  "Magic": 970,
   "Mail O": 969,
   "Majiztral": 1004,
   "Mak Dok": 984,
@@ -8171,7 +8170,7 @@
   "Tmax Turbo [PN]": 857,
   "Tony": 1034,
   "Toretto Mexicano": 988,
-  "Trelok": 1024,
+  "Trelok": 1023,
   "Trot": 1013,
   "Tuca": 1141,
   "Tusicario": 937,
@@ -8284,7 +8283,7 @@
   "kychi": 951,
   "leteletras": 1018,
   "letrao": 1051,
-  "lil monja": 1118,
+  "lil monja": 1117,
   "luisito 🏆": 927,
   "lvl": 976,
   "lykan": 974,
@@ -8401,7 +8400,6 @@
   "Colesito": 2,
   "Comosea 🇨🇱": 0,
   "Corvo": 1,
-  "Cris": 0,
   "CrisZJ": 0,
   "Crk": 0,
   "Cronox": 0,
@@ -8412,6 +8410,7 @@
   "DG4": 0,
   "DIANA 🇦🇷": 0,
   "DIRE": 0,
+  "DNK": 0,
   "DRAKHN": 0,
   "DYNOCO CAMPEON: MR STILL BALLIN": 0,
   "Dantemx": 0,
@@ -8847,7 +8846,6 @@
   "Colesito": 5,
   "Comosea 🇨🇱": 5,
   "Corvo": 5,
-  "Cris": 5,
   "CrisZJ": 5,
   "Crk": 5,
   "Cronox": 5,
@@ -8858,6 +8856,7 @@
   "DG4": 5,
   "DIANA 🇦🇷": 5,
   "DIRE": 5,
+  "DNK": 5,
   "DRAKHN": 5,
   "DYNOCO CAMPEON: MR STILL BALLIN": 5,
   "Dantemx": 5,
