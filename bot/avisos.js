@@ -4492,6 +4492,8 @@ const RUTAS = {
   '/avisos/nuevos-panel': 'POST', '/avisos/nuevos-lista': 'GET',
   // 💬 lo que importó en los chats generales de cada socio (`bot/chats.py`): con texto de gente, sólo al Dashboard
   '/avisos/chats-ciclo': 'POST',
+  // 🪪 los que se inscriben y no están verificados (`bot/sin_verificar.py`): con nombres, sólo al Dashboard
+  '/avisos/sin-verificar-ciclo': 'POST',
   // 🧪 y a quién se avisó y quién quedó sin aviso, para medir si sirve (con su clave)
   '/avisos/vuelve-ciclo': 'GET',
   // 🪪🎙️ quién es el lado desconocido de una batalla, por su micrófono, para ✅ Decidir: con `claveCiclo()`. Ver `pistasMic()`
@@ -9584,6 +9586,14 @@ export async function rutaAvisos(req, env, ruta) {
     if (crudo.length > 512) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/nuevos-panel', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
+  // 🪪 los que se inscriben y no están verificados (25/12/2026, `bot/sin_verificar.py`): con la clave del ciclo y sólo al objeto
+  if (ruta === '/avisos/sin-verificar-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 100000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/sin-verificar-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
+  }
   // 🔁 la lista de primerizos y enfriados, del ciclo: con nombres, así que sólo con su clave y sólo al objeto
   if (ruta === '/avisos/primerizos-ciclo') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -12764,6 +12774,7 @@ export class Avisos {
       if (ruta === '/redibujo-listo') return json(this.redibujoListo(d));
       // 💬 lo que importó en los chats generales (`chatsCiclo()`): sólo para el Dashboard
       if (ruta === '/chats-ciclo') return json(this.chatsCiclo(d));
+      if (ruta === '/sin-verificar-ciclo') return json(this.sinVerificarCiclo(d));
       // 🔁 la lista de primerizos y enfriados: sólo la guarda, tal cual, para el Dashboard (nunca sale a la página)
       // 🐣 el Evento de Nuevos: un clic del panel (sólo del Worker: no está en `RUTAS`) y dónde está el panel (el ciclo)
       if (ruta === '/nuevos-anotar') return json(await NU.anotar(this, d, Date.now(), DUENO));
@@ -17713,6 +17724,8 @@ export class Avisos {
     const cod = this.autorDe(q);
     this.sql.exec('DELETE FROM veredictos_hist WHERE autor = ? AND ed < ?', q, Date.now() - 14 * DIA_MS);
     for (const t of ['veredictos', 'veredictos_ver', 'veredictos_hist']) this.sql.exec(`UPDATE ${t} SET autor = ? WHERE autor = ?`, cod, q);
+    const sv0 = this.leer('sin_verificar');
+    if (sv0 && (sv0.filas || []).some((f) => f[5] === q)) this.guardar('sin_verificar', Object.assign({}, sv0, { filas: sv0.filas.filter((f) => f[5] !== q) }));
     const ch = this.leer('chats');
     if (ch && (ch.marcados || []).some((m) => m.autor === q)) this.guardar('chats', Object.assign({}, ch, { marcados: ch.marcados.filter((m) => m.autor !== q) }));
     // 🎙️ y lo que anotó el bot en vivo: quién era cada lado por su micrófono y lo que no cuadraba con la llamada
@@ -18228,6 +18241,19 @@ export class Avisos {
   // ── 💬 LOS CHATS GENERALES (17/11/2026, `bot/chats.py`) ──────────────────────────────────────────
   /** Lo que importó en los chats generales de cada socio: se suma a lo de antes (sin repetir un mensaje), quedan los de
    *  30 días y como mucho 300, y los números de la última lectura. Con texto de gente: sólo lo ve el Dashboard. */
+  /**
+   * 🪪 Los que se inscriben y no están verificados (`bot/sin_verificar.py`), para el Dashboard. Cada fila: `[nombre, [servidores],
+   * inscripciones, eventos que compitió, último día, cuenta, ¿figura verificado en la Lista?, clave]`. Reemplaza a la de antes.
+   */
+  sinVerificarCiclo(d) {
+    if (!d || !Array.isArray(d.filas) || d.filas.length > 500) return { error: 'datos' };
+    const filas = d.filas.filter((f) => Array.isArray(f) && typeof f[0] === 'string' && f[0] && Array.isArray(f[1]) && !(f[5] && this.esBaja(String(f[5]))))
+      .map((f) => [f[0].slice(0, 40), f[1].map(String).filter((s) => /^[A-Z]{2,6}$/.test(s)).slice(0, 20), Number(f[2]) || 0, Number(f[3]) || 0,
+        String(f[4] || '').slice(0, 10), /^\d{15,22}$/.test(String(f[5] || '')) ? String(f[5]) : '', f[6] ? 1 : 0, claveValida(String(f[7] || '')) ? String(f[7]) : '']);
+    this.guardar('sin_verificar', { filas, n: Math.max(filas.length, Number(d.n) || 0), dias: Number(d.dias) || 90, cuando: String(d.cuando || '').slice(0, 40) });
+    return { ok: true, n: filas.length };
+  }
+
   chatsCiclo(d) {
     if (!d || typeof d !== 'object' || !Array.isArray(d.marcados) || d.marcados.length > 200) return { error: 'datos' };
     const id = (x) => /^\d{5,25}$/.test(String(x || ''));
@@ -27380,6 +27406,8 @@ export class Avisos {
       primerizos: this.leer('primerizos'),
       // 💬 lo que importó en los chats generales (`bot/chats.py`): con texto de gente, para quien ve los reportes
       chats: veT('reportes') ? this.leer('chats') : null,
+      // 🪪 los que se inscriben y no están verificados (`bot/sin_verificar.py`), para quien ve los reportes
+      sin_verificar: veT('reportes') ? this.leer('sin_verificar') : null,
       // 🗂️ las sanciones activas (`{k: hasta}`, 0 sin fecha): la página las marca al lado del nombre
       sanciones: this.sancionesActivas(ahora),
       // 📊 los números del propio Dashboard

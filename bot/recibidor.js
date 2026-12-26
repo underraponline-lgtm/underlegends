@@ -87,6 +87,15 @@ export const RESPUESTAS = {
       + 'Discord que no te deja pasar, cuéntaselo al host o a alguien del staff con una captura.\nYa le avisamos al equipo para que te ayude.',
     botones: ['llamada'],
   },
+  // ✅ el check de las inscripciones (25/12/2026, grabador/check_insc.js). Dlx: «la gente va a preguntar, y quiero que ULAYA sea
+  // inteligente». ⚠️ Copiado en grabador/check_insc.js (`TXT_CHECK`, para «@ULAYA ¿y mi check?»): la prueba los compara
+  check: {
+    texto: '¡Hola! El check que brilla es el sello de los **verificados**. Si el tuyo salió quieto, todavía no estás '
+      + 'verificado o te anotaste con un nombre que no conozco.\nVerificarte es un toque: entra a la página con tu Discord y '
+      + 'elige tu país. En unos minutos el tuyo también brilla, sin anotarte de nuevo.\nOjo: el sello no es tu cupo. Ese te lo '
+      + 'confirma el organizador, y ahí no me meto 😅',
+    botones: ['vincular', 'verificar'],
+  },
   // 👋 las tres que sólo salen del «¿Tienes una duda?» de la bienvenida (`DUDAS`; el clasificador no las elige)
   // ⚠️ mirado contra lo de hoy (28/11/2026): los canales de voz de CYPHERS Y ENTRENAMIENTO, lo que dice la bienvenida del
   // Evento de Nuevos, bot/ascenso.py y la página (Ligas, Ranking → Ascensos), y la plantilla que usa #postulaciones
@@ -114,7 +123,8 @@ export const DUDAS = { competir: 'inscribirse', cuando: 'cuando', cyphers: 'cyph
   staff: 'staff', liga: 'como_funciona' };
 //: cómo se ve cada etiqueta en el aviso de los recibidores
 export const NOMBRE_ETIQUETA = { inscribirse: 'cómo inscribirse', cuando: 'cuándo hay evento', primer_evento: 'su primer evento',
-  verificarse: 'verificarse', tarjeta: 'su tarjeta', como_funciona: 'qué es la Liga', practicar: 'busca con quién practicar', problema: 'no puede entrar o no se escucha' };
+  verificarse: 'verificarse', tarjeta: 'su tarjeta', como_funciona: 'qué es la Liga', practicar: 'busca con quién practicar', problema: 'no puede entrar o no se escucha',
+  check: 'el check de su inscripción' };
 //: los botones: el texto, el emoji y de dónde sale el link
 const BOTONES = {
   eventos: ['Eventos de hoy', '📅'], nuevos: ['Evento de Nuevos', '🐣'], verificar: ['Verificación', '✅'],
@@ -131,7 +141,7 @@ const BOTONES = {
 export const TITULOS = {
   inscribirse: ['mic', 'Cómo te inscribes'], cuando: ['evento', 'Cuándo hay eventos'], primer_evento: ['corona', 'Tu primer evento'],
   verificarse: ['check', 'Cómo te verificas'], tarjeta: ['ul', 'Tu tarjeta'], como_funciona: ['info', 'Qué es la Liga'],
-  en_vivo: ['mic', 'Hay evento ahora'], practicar: ['mic', 'Con quién practicar'], problema: ['info', 'Te ayudamos'],
+  en_vivo: ['mic', 'Hay evento ahora'], practicar: ['mic', 'Con quién practicar'], problema: ['info', 'Te ayudamos'], check: ['check', 'El check que brilla'],
   cyphers: ['mic', 'Los cyphers'], ligas: ['trofeo1', 'Las ligas'], staff: ['usuario', 'Postularte al staff'],
 };
 /**
@@ -163,7 +173,7 @@ export const TXT = {
 };
 
 // ═══ los números ═══════════════════════════════════════════════════════════════════════════════════════════════════
-export const ETIQUETAS = ['inscribirse', 'cuando', 'primer_evento', 'verificarse', 'tarjeta', 'como_funciona', 'practicar', 'problema', 'nada'];
+export const ETIQUETAS = ['inscribirse', 'cuando', 'primer_evento', 'verificarse', 'tarjeta', 'como_funciona', 'practicar', 'problema', 'check', 'nada'];
 //: las que no elige nadie: salen de otra etiqueta (`en_vivo`, de inscribirse o cuando con una llave en juego)
 export const DERIVADAS = { en_vivo: ['inscribirse', 'cuando', 'primer_evento'] };
 export const VIVO_MS = 40 * 60 * 1000;           // una llave de DRA sin campeón y tocada hace menos de esto: hay evento
@@ -196,7 +206,7 @@ const sinTilde = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f
 // ⚠️ EL PREFILTRO ESTÁ COPIADO EN grabador/recibidor.js (el grabador se despliega solo, sin bot/): `recibidor_prueba.mjs`
 // revienta si los dos contestan distinto sobre los ejemplos. Si se toca uno, se toca el otro.
 // Hace falta las dos cosas: un TEMA (inscribirse, jugar, evento, carta…) y algo de PREGUNTA (¿?, cómo, dónde, quiero…)
-export const TEMA = /inscri[bvp]|anot[aeo]|regist|rejist|particip|partisip|\bentr[aeo]|\bun[io]r|\bme uno\b|\bjug|\bjueg|compet|compit|event|ivent|torne|batall|bataya|\bliga\b|\bcart[ai]|tarjet|\bcard\b|verifi|berifi|\brol\b|miembro|\bnuev[oa]s?\b|primer|empez|empie|\bsum[oa]r?me\b|\bsumo\b|\btir[ao]r?\b|\bcompe\b|cypher|llamada|\bcanal|\bbracket|\blista\b|\bcupo\b|perfil|\bficha\b|winrate|\brango|\bpuntos\b|\btiers?\b|formato|reglas|jurad|\bpase\b|\bnivel\b|calendario|horario|\bfinal\b|playoff|\bserver\b|servidor|under legends|ulaya|dinamica|microfono|\bstats\b|\bdrops?\b|\bpractic|\brapear\b|\brival\b|\bno me deja\b|\bme pide\b|\bescuch/;
+export const TEMA = /inscri[bvp]|anot[aeo]|regist|rejist|particip|partisip|\bentr[aeo]|\bun[io]r|\bme uno\b|\bjug|\bjueg|compet|compit|event|ivent|torne|batall|bataya|\bliga\b|\bcart[ai]|tarjet|\bcard\b|verifi|berifi|\brol\b|miembro|\bnuev[oa]s?\b|primer|empez|empie|\bsum[oa]r?me\b|\bsumo\b|\btir[ao]r?\b|\bcompe\b|cypher|llamada|\bcanal|\bbracket|\blista\b|\bcupo\b|perfil|\bficha\b|winrate|\brango|\bpuntos\b|\btiers?\b|formato|reglas|jurad|\bpase\b|\bnivel\b|calendario|horario|\bfinal\b|playoff|\bserver\b|servidor|under legends|ulaya|dinamica|microfono|\bstats\b|\bdrops?\b|\bpractic|\brapear\b|\brival\b|\bno me deja\b|\bme pide\b|\bescuch|\bche[ck]+s?\b|\bsello\b/;
 export const PREGUNTA = /[?¿]|\bc?omo\b|\bkomo\b|\bcmo\b|\bdonde\b|\bdnd\b|\bcuando\b|\bkuando\b|\bse puede\b|\bpuedo\b|\bsabe\b|\bquiero\b|\bkiero\b|\bhay\b|\bay\b|\bque es\b|\bque hora\b|\bhago\b|\bago\b|\binfo\b|\bayuda\b|\bnunca\b|\bsoy nuev|\bprimera vez\b|\bq hay\b|\bque hay\b|\bq hora\b|\bno me deja\b|\bque trata\b|\bq\b|\bonde\b|\bquien\b|\bpasen\b|\bcuale?s?\b|\bpor que\b|\bme da\b|\balguien\b|\bnecesito\b|\bya empezo\b|\bdias de\b|\bpa ver\b|\bhoy se\b|\bahorita\b|\bahora mismo\b|\blink\b|\bformulario\b|\bno me sale\b|\bno aparece\b|\bno veo\b|\bcomando\b|\bexplica\b|\bbusco\b|\bbuscando\b|\bno me escuch|\bno se escuch|\bno puedo\b|\bme pide\b|\bno me anda\b/;
 /**
  * ¿Está CONTANDO algo y no preguntando? Largo y sin un «?»: el 21/12/2026 el bot le contestó «cuándo hay eventos» a Banda,
@@ -223,7 +233,8 @@ const RAIZ = [[/^inskri/, 'inskri'], [/^anot/, 'anot'], [/^re[gj]istr/, 'rejistr
   [/^primer/, 'primer'], [/^nunk/, 'nunk'], [/^komo$|^kmo$|^omo$/, 'komo'], [/^dond|^dnd$/, 'donde'], [/^kuand|^kndo$/, 'kuando'],
   [/^oras?$/, 'ora'], [/^oi$/, 'oi'], [/^funsion/, 'funsion'], [/^trata/, 'trata'], [/^ag[oa]$|^aser$/, 'aser'], [/^pued|^pod/, 'poder'],
   [/^kier|^kere/, 'kerer'], [/^empes|^empies/, 'empesar'], [/^sum[oa]/, 'sumar'], [/^inisi/, 'empesar'],
-  [/^konsig|^obten|^tengo$|^tener$|^sak/, 'sakar'], [/^pid|^pedir/, 'pedir'], [/^gan[oae]/, 'ganar'], [/^miembr/, 'miembro']];
+  [/^konsig|^obten|^tengo$|^tener$|^sak/, 'sakar'], [/^pid|^pedir/, 'pedir'], [/^gan[oae]/, 'ganar'], [/^miembr/, 'miembro'],
+  [/^sek+s?$/, 'chek'], [/^bril/, 'briyar'], [/^mueb|^mob/, 'mover'], [/^anima/, 'animado']];
 const NADA = new Set(['ola', 'olas', 'oli', 'buenas', 'buenos', 'buen', 'dias', 'tardes', 'noches', 'a', 'al', 'de', 'del', 'la', 'el',
   'lo', 'los', 'las', 'me', 'mi', 'mis', 'te', 'tu', 'yo', 'se', 'ke', 'k', 'un', 'una', 'unos', 'unas', 'i', 'e', 'o', 'en',
   'para', 'pa', 'por', 'kon', 'sin', 'es', 'soi', 'esta', 'estoi', 'alguien', 'sabe', 'saben', 'porfa', 'porfabor', 'xfa', 'pls',
@@ -277,6 +288,10 @@ export const EJEMPLOS = {
   problema: ['no me deja entrar a la llamada', 'no puedo entrar a la llamada', 'no me deja unirme a la llamada', 'no me deja entrar al canal de voz',
     'no me deja porque me pide confirmar', 'no me deja me pide confirmar', 'me pide confirmar para entrar', 'no me deja hablar en la llamada', 'no puedo hablar en la llamada',
     'no me escuchan en la llamada', 'no se escucha la llamada', 'no me anda el microfono en la llamada'],
+  check: ['por que mi check no se mueve', 'por que mi check no brilla', 'como consigo el check que brilla', 'como consigo el check animado',
+    'quiero el check que se mueve', 'por que el check de el se mueve y el mio no', 'como hago para tener el check animado', 'que es ese check',
+    'por que el check del otro brilla', 'como tengo el check con gif', 'que significa el check?', 'por que mi sello no brilla', 'como consigo el sello que brilla',
+    'por que me puso el check gris', 'como consigo ese check', 'quiero ese check'],
   nada: ['alguien juega free fire', 'quien juega fortnite', 'alguien para jugar minecraft', 'alguien quiere jugar valorant',
     'jugamos lol', 'quien gano la batalla', 'quien gano el evento', 'como quedo el evento', 'que buena batalla', 'alguien juega roblox',
     'quien gano la liga', 'quien quiere jugar', 'alguien juega cod'],
@@ -285,7 +300,7 @@ export const EJEMPLOS = {
 // no reconocía como su etiqueta o no pasaban el prefiltro quedaron afuera (ver la prueba).
 export const EJEMPLOS_GEMINI = {"inscribirse": ["como me anoto a las batallas", "onde me inscribo bro", "como entro a la compe", "quiero tirar hoy como le hago", "donde me registro pa batallar", "pasen link de inscripcion", "como juego el torneo", "hay cupo pa tirar hoy", "q tengo q hacer pa competir", "como me meto a la lista", "donde mando mis datos pa la liga", "se puede anotar todavia", "quien me anota", "donde me postulo pa tirar free", "q canal es pa inscribirse", "bro quiero entrar a la liga como hago", "como participo en los torneos", "formulario de inscripcion", "como entro al bracket", "hay q pagar pa inscribirse o es gratis"], "como_funciona": ["q es under legends", "de q trata la liga", "alguien me explica la dinamica", "como suman los puntos", "esto es por discord o por donde se tira", "cuales son las reglas de las batallas", "que es el pase de temporada", "hay jurados o vota la gente", "como subo de nivel aqui", "te banean si pierdes o como es el formato"], "cuando": ["cuando hay evento", "a q hora empieza hoy", "hoy se tira", "cuando es la proxima compe", "hay torneo ahorita", "dias de evento", "donde veo el calendario de fechas", "q dias se compite", "estan tirando ahorita en algun canal", "cuando abren inscripciones pa la proxima fecha", "hoy hay cypher o compe oficial", "cuando juega la liga", "ya empezo el evento de hoy", "a que hora abren llamada pa rapear", "en q servidor toca hoy"], "primer_evento": ["como funciona esto bro soy nuevo", "soy nuevo no entiendo nada q hago primero", "cuando es el evento de nuevos", "ya entre al discord y ahora que hago"], "tarjeta": ["como saco mi carta tipo fifa", "como veo mi tarjeta de freestyle", "onde creo mi perfil", "comando pa ver mi tarjeta", "como me pongo foto en la carta", "por que no me sale mi tarjeta en la pagina", "como subo las stats de mi carta", "donde veo mi rango y mis puntos", "como consigo mi card de ulaya", "link de la pagina pa ver mi perfil", "que comando uso en el bot pa ver mis batallas", "como cambio mi aka en la tarjeta", "como se consiguen los drops de la carta", "mi perfil no aparece en la pagina", "donde veo el top ranking de tarjetas", "como personalizo mi ficha", "quien disena las tarjetas o salen solas", "donde sale mi winrate", "como reclamo mi tarjeta"], "verificarse": ["como me verifico", "no puedo escribir donde me verifico", "como me dan el rol de competidor", "reaccione al emoji y no me da rol", "donde esta el canal de verificacion", "como activo mi cuenta en el server", "q comando pongo pa verificarme", "necesito microfono pa verificarme", "alguien me da rol de freestyler porfa", "soy nuevo no me deja hablar en los canales", "donde acepto las reglas", "que rol necesito pa tirar en las salas", "me sale canal bloqueado como entro", "ayuda no veo los canales de voz", "como me registro con el bot ulaya", "hay que pasar prueba de audio pa verificarse", "que hago en el canal de bienvenida pa pasar"]};
 for (const [et, l] of Object.entries(EJEMPLOS_GEMINI)) for (const t of l) if (!EJEMPLOS[et].includes(t)) EJEMPLOS[et].push(t);
-const PRIORIDAD = ['problema', 'primer_evento', 'verificarse', 'tarjeta', 'inscribirse', 'practicar', 'cuando', 'como_funciona', 'nada'];
+const PRIORIDAD = ['check', 'problema', 'primer_evento', 'verificarse', 'tarjeta', 'inscribirse', 'practicar', 'cuando', 'como_funciona', 'nada'];
 const TABLA = Object.entries(EJEMPLOS).flatMap(([et, l]) => l.map((e) => ({ et, p: palabras(e) }))).filter((x) => x.p.size);
 
 /**
@@ -330,7 +345,8 @@ export const IA_SISTEMA = 'Clasificas mensajes del chat de Discord de una liga d
   + 'etiqueta, sin nada más:\ninscribirse = pregunta cómo anotarse o participar en un evento\ncuando = pregunta cuándo o a qué '
   + 'hora hay evento\nprimer_evento = dice que es nuevo o que nunca jugó\nverificarse = pregunta cómo verificarse o sacar el rol\n'
   + 'tarjeta = pregunta por su carta o tarjeta\ncomo_funciona = pregunta qué es la liga o cómo funciona\n'
-  + 'practicar = busca con quién practicar o batallar\nproblema = no puede entrar o hablar en la llamada\nnada = cualquier otra '
+  + 'practicar = busca con quién practicar o batallar\nproblema = no puede entrar o hablar en la llamada\n'
+  + 'check = pregunta por el check o sello que el bot pone en su inscripción (por qué no brilla, cómo conseguirlo)\nnada = cualquier otra '
   + 'cosa (charla, otro juego, no es una pregunta)';
 /** La IA elige UNA etiqueta. Si falla o no contesta, `null`: decide el clasificador (`ruta()`), nunca el silencio. */
 export async function preguntarIA(env, texto) {
@@ -702,7 +718,8 @@ export async function ruta(req, env) {
   const links = d.links && typeof d.links === 'object' ? d.links : {};
   if (r.vivo) links.llave = r.vivo.canal;
   return json({ ok: true, etiqueta: r.etiqueta, responder: respuesta(r.vivo ? 'en_vivo' : r.etiqueta, links, GUILD_DRA, { nuevo: base.nuevo, canal: base.canal }),
-    aviso: avisoMsg({ canal: base.canal, msg: base.msg, texto, etiqueta: r.etiqueta, nuevo: base.nuevo }) });
+    // ✅ por el check pregunta cualquiera, no sólo alguien nuevo: no se le avisa al equipo que recibe
+    aviso: r.etiqueta === 'check' ? null : avisoMsg({ canal: base.canal, msg: base.msg, texto, etiqueta: r.etiqueta, nuevo: base.nuevo }) });
 }
 
 /**

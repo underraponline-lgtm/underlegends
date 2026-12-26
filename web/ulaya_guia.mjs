@@ -53,7 +53,7 @@ for (const [t, x] of M.MW_TIENDA) sumar(t, x.replace('{MW}', ''));
 for (const [t, x] of M.PREGUNTAS) sumar(t, M.plano(x));
 for (const c of M.CAPITULOS) { sumar(c.t, c.linea); for (const p of c.pasos) sumar(c.t + ': ' + p.h, p.p); }
 const DE_BOT = { inscribirse: 'Cómo inscribirse a un evento', cuando: 'Cuándo hay eventos', primer_evento: 'Evento de Nuevos: el primer evento', verificarse: 'Verificarse', tarjeta: 'Pedir la tarjeta', como_funciona: 'Qué es la Liga Global',
-  practicar: 'Practicar y encontrar rival', problema: 'Problemas para entrar o hablar en la llamada', cyphers: 'Los cyphers', ligas: 'Las ligas de los servidores y el ascenso', staff: 'Postularse al staff (DJ, jurado, host)' };
+  practicar: 'Practicar y encontrar rival', problema: 'Problemas para entrar o hablar en la llamada', cyphers: 'Los cyphers', ligas: 'Las ligas de los servidores y el ascenso', staff: 'Postularse al staff (DJ, jurado, host)', check: 'El check que ULAYA pone en una inscripción' };
 for (const k of Object.keys(DE_BOT)) sumar(DE_BOT[k], M.limpio((M.RESPUESTAS[k] || {}).texto));
 for (const a of M.ACCIONES) { const x = String(M.respuesta(a).texto); sumar(x.split('\n')[0].replace(/^#+\s*[^\p{L}¿]*/u, ''), M.limpio(x)); }
 sumar('El Pase Premium: precio y cómo se consigue', M.SIN_PRECIO + ' Hoy se consigue así: ' + M.PREMIUM_LISTA.join(' '));

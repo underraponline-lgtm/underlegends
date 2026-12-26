@@ -33,6 +33,7 @@ const FUERA = [
   ['kuando es el proximo evento', 'cuando'],
   ['soy nuevo, como juego?', 'primer_evento'], ['buenas soy nueva aca, como empiezo?', 'primer_evento'],
   ['nunca he jugado un evento como hago', 'primer_evento'],
+  ['por que el check de mi amigo se mueve y el mio no?', 'check'], ['como consigo el check que brilla?', 'check'],
   ['como me verifico en el server?', 'verificarse'], ['no puedo verificarme ayuda', 'verificarse'],
   ['como saco mi tarjeta?', 'tarjeta'], ['como consigo mi carta', 'tarjeta'],
   ['que es la liga global?', 'como_funciona'], ['como funciona la liga?', 'como_funciona'],
@@ -47,8 +48,8 @@ ok(NO_PASAN.every((t) => !RC.prefiltro(t)), 'la charla no pasa (ni un mensaje de
   NO_PASAN.filter((t) => RC.prefiltro(t)).join(' · '));
 const TODOS = PREGUNTAS.concat(FUERA.map((x) => x[0]), NO_PASAN, RC.EJEMPLOS.nada);
 // 🌙 la copia del grabador sube de madrugada (herramientas/grabador_noche.py), horas después que ésta: hasta que esté la que
-// tiene `PROBLEMA` (21/12/2026) no se comparan, y lo nuevo del grabador no se prueba. Railway corre la vieja, que anda igual
-const GN = !!G.PROBLEMA;
+// tiene `CHECK` (25/12/2026) no se comparan, y lo nuevo del grabador no se prueba. Railway corre la vieja, que anda igual
+const GN = !!G.CHECK;
 if (!GN) console.log('  ⓘ el grabador todavía tiene el prefiltro de antes: la comparación espera a la madrugada');
 ok(!GN || TODOS.every((t) => RC.prefiltro(t) === G.prefiltro(t)) && String(RC.TEMA) === String(G.TEMA) && String(RC.PREGUNTA) === String(G.PREGUNTA),
   'el prefiltro del grabador es el mismo que el del Worker (las dos copias)');
@@ -390,6 +391,9 @@ if (!DatabaseSync) {
   let w = await pedirR({ texto: 'hola, como me inscribo?', g: RC.GUILD_DRA, canal: C1, autor: NUEVO(31), msg: MSG(31), links: LINKS });
   ok(w.ok && w.etiqueta === 'inscribirse' && w.responder && w.aviso && !iaLlamadas.length, 'una pregunta clara: la respuesta fija y el aviso, sin gastar la IA');
   AHORA += 91000;
+  w = await pedirR({ texto: '¿por qué mi check no brilla?', canal: C1, autor: NUEVO(39), msg: MSG(39), links: LINKS });
+  ok(w.ok && w.etiqueta === 'check' && JSON.stringify(w.responder).includes('no es tu cupo') && !w.aviso, '✅ por el check de su inscripción: se le contesta y no se avisa a los recibidores', JSON.stringify(w).slice(0, 200));
+  AHORA += 91000;
   w = await pedirR({ texto: 'quiero jugar', canal: C1, autor: NUEVO(32), msg: MSG(32), links: LINKS });
   ok(w.ok && w.etiqueta === 'primer_evento' && iaLlamadas.length === 1, 'una en duda: elige la IA (una llamada)', JSON.stringify(w));
   AHORA += 91000;
@@ -594,6 +598,9 @@ if (!DatabaseSync) {
   globalThis.fetch = fetchReal;
 }
 
+// ✅ el texto del check, igual en las dos puntas (el del grabador sube de madrugada: hasta que esté, no se compara)
+const CI = await import('../grabador/check_insc.js').catch(() => null);
+ok(!CI || CI.TXT_CHECK === RC.RESPUESTAS.check.texto, 'lo que ULAYA dice del check: lo mismo en el recibidor y en «@ULAYA ¿y mi check?»');
 Date.now = relojReal;
 console.log(fallas ? `\n  🔴 ${fallas} fallo(s), ${bien} bien\n` : `\n  ✅ el recibidor: ${bien} bien\n`);
 process.exit(fallas ? 1 : 0);

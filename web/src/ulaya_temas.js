@@ -117,6 +117,10 @@ const SI = [
   ['verificarse', '¿Cómo me verifico?', ['cómo me verifico', 'dónde me verifico', 'para qué sirve verificarse', 'qué es estar verificado', 'cómo consigo el rol de miembro', 'cómo me verifico en el servidor',
     'no puedo verificarme', 'how do i verify', 'dónde elijo mi país', 'cómo pongo mi país bandera', 'cómo consigo el rol de mi país', 'cómo me hago miembro del servidor'],
   con(guia('palabras', 'Verificado', /Se hace una vez/), { b: VERIFICAR })],
+  // ✅ el check de las inscripciones (grabador/check_insc.js): el mismo texto que ULAYA contesta en Discord
+  ['check', '¿Por qué mi check no brilla?', ['por qué mi check no brilla', 'por qué mi check no se mueve', 'por qué el check de otro se mueve y el mío no', 'cómo consigo el check animado', 'cómo consigo el check que brilla',
+    'qué es el check de mi inscripción', 'qué significa el sello gris', 'por qué me salió el check gris', 'quiero el check con gif'],
+    fijo(bot('check'), { b: VERIFICAR, de: DE_BOT })],
   ['inscribirse', '¿Cómo me inscribo a un evento?', ['cómo me inscribo', 'cómo me inscribo a un evento', 'dónde me inscribo', 'en qué canal me inscribo', 'cómo entro a un evento', 'cómo hago para competir', 'quiero competir', 'cómo compito', 'dónde compito', 'cómo se compite',
     'cómo participo en los eventos', 'dónde son los eventos', 'where are the events', 'puedo competir'],
   fijo(bot('inscribirse', null, 1), { y: trozo(paso('eventos', 'EVENTOS'), /^Compites/), b: ['Los eventos', '#/eventos'], de: DE_BOT })],

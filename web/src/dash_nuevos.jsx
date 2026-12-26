@@ -10,6 +10,41 @@ import { useState } from 'react';
 import { siglaDe } from './liga.js';
 import { clavesDe } from './estilo_claves.js';
 
+// 🪪 LOS QUE SE INSCRIBEN Y NO ESTÁN VERIFICADOS (25/12/2026). Dlx: «quiero que lo añadas a una lista de no verificados, para saber
+// quiénes tenemos que presionar para que se verifiquen». La arma el ciclo (`bot/sin_verificar.py`) y llega sólo al Dashboard.
+// Cada fila: [nombre, [servidores], inscripciones, eventos que compitió, último día, cuenta, ¿figura verificado?, clave]
+const fecha = (d) => Number(String(d).slice(8, 10)) + '/' + Number(String(d).slice(5, 7));
+const sinTilde = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export function SinVerificar({ S, Ficha }) {
+  const [sv, setSv] = useState('');
+  const [q, setQ] = useState('');
+  const [mas, setMas] = useState(false);
+  if (!S) return <p className="pronto-p">La lista llega con la próxima vuelta del ciclo.</p>;
+  const todas = S.filas || [];
+  const svs = [...new Set(todas.flatMap((f) => f[1]))].sort();
+  const xs = todas.filter((f) => (!sv || f[1].includes(sv)) && (!q || sinTilde(f[0]).includes(sinTilde(q))));
+  const n = (v, uno, varios) => v + ' ' + (v === 1 ? uno : varios);
+  return (
+    <div className="dz-prim">
+      <p className="db-tx"><b>{S.n}</b> personas se inscribieron en los últimos {S.dias} días y no están verificadas. Arriba, las que más compiten: son
+        las que más pierden por no verificarse, y las primeras a quienes hablarles. Quien se verifica sale de acá solo.</p>
+      <div className="dz-prim-f">
+        <label className="db-buscar"><input type="search" value={q} placeholder="Buscar un nombre" aria-label="Buscar en los que no están verificados" onChange={(e) => setQ(e.target.value)} /></label>
+        <select value={sv} aria-label="Servidor" onChange={(e) => setSv(e.target.value)}><option value="">Todos los servidores</option>{svs.map((x) => <option key={x} value={x}>{siglaDe(x)}</option>)}</select>
+      </div>
+      <ol className="dz-prim-l">{xs.slice(0, mas ? 400 : 25).map((f, i) => (
+        <li key={(f[5] || f[0]) + i}>
+          <div><b>{f[0]} {f[7] && f[3] ? <Ficha k={f[7]} n={f[0]} /> : null}</b>
+            <small>{f[3] ? 'compitió en ' + n(f[3], 'evento', 'eventos') : 'todavía no compitió'} · {n(f[2], 'inscripción', 'inscripciones')} · la última el {fecha(f[4])} · {f[1].map(siglaDe).join(', ')}</small>
+            {f[6] ? <small>En la Lista figura verificado, pero hoy no tiene el rol Miembro: puede que haya salido de DRA.</small> : null}</div>
+          {f[5] ? <a className="btn borde2 chico" href={'https://discord.com/users/' + f[5]} target="_blank" rel="noopener noreferrer">Su Discord ↗</a> : <span className="dz-prim-ctl">sin cuenta conocida</span>}
+        </li>
+      ))}{!xs.length ? <li className="dz-it-nada">Nadie{q ? ' con «' + q + '»' : ''}.</li> : null}</ol>
+      {xs.length > 25 ? <button type="button" className="dz-lnk" onClick={() => setMas(!mas)}>{mas ? 'Ver menos' : 'Ver los ' + xs.length}</button> : null}
+    </div>
+  );
+}
+
 export function AjEventosNuevos({ liga, aj, hacer, ocup }) {
   const marcados = aj.eventos_nuevos || {};
   const [todos, setTodos] = useState(false);

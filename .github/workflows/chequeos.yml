@@ -157,6 +157,12 @@ jobs:
           node bot/drop_discord_prueba.mjs
           # 💬 @ULAYA card (23/11/2026): qué lee el grabador de cada mención, qué manda al Worker y qué publica (sin red)
           node grabador/mencion_prueba.js
+          # ✅ el check de las inscripciones (25/12/2026): qué es una inscripción, de quién es, un solo sello, los topes, el paso de
+          # quieto a animado y que apagado no haga nada (sin red). Sólo si ya está: va con el grabador
+          if [ -f grabador/check_insc_prueba.js ]; then node grabador/check_insc_prueba.js; fi
+          # 🪪 la lista de los que se inscriben sin verificarse, con gente inventada, y los dos sellos (tamaño, peso, colores)
+          python bot/sin_verificar.py --auto
+          python herramientas/emojis_check.py --auto
           # 😂 los que no rapean, en su pista (13/12/2026): dónde escucha cada uno, el byte del nivel, lo que no se vuelve a
           # decodificar y los topes de tiempo y tamaño de oyentes.json (sin red; los cruces por cero, sólo si hay ffmpeg)
           node grabador/oyentes_prueba.js

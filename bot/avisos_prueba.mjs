@@ -6921,6 +6921,18 @@ const ok = (cond, que, det) => {
     ok(pc.ok && pc.inact.n === 3 && pc.inact.entran === 3 && avisosV.length === 2 && avisosV.every((x) => x.tipo === 'personal')
       && avisosV.map((x) => x.quien).join() === id(60) + ',' + id(62),
     'el ciclo manda los inactivos: entran 3, y se le avisa en la campana sólo a los que cruzaron los 45 hace poco (no al de 90)', JSON.stringify(pc));
+    // 🪪 los que se inscriben y no están verificados (`bot/sin_verificar.py`): se guarda en limpio, reemplaza a la de antes, y
+    // quien pide salir se va
+    {
+      const mandaSV = (filas) => o.fetch(new Request('https://avisos/sin-verificar-ciclo', { method: 'POST', body: JSON.stringify({ filas, n: 9, dias: 90, cuando: 'x' }) })).then((x) => x.json());
+      const D1 = '700000000000000061', D2 = '700000000000000062';
+      let rs = await mandaSV([['Uno', ['FFA', '<b>'], 5, 3, '2026-12-25', D1, 1, 'uno'], ['Dos', ['WOF'], 1, 0, '2026-12-20', 'no-es', 0, ''], 'roto']);
+      const S = o.leer('sin_verificar');
+      ok(rs.ok && rs.n === 2 && S.n === 9 && S.filas[0][1].join() === 'FFA' && S.filas[0][5] === D1 && S.filas[1][5] === '', '🪪 sin verificar: la lista del ciclo, en limpio', JSON.stringify(S));
+      ok((await mandaSV('x')).error === 'datos' && o.leer('sin_verificar').filas.length === 2, 'y algo que no es la lista no la pisa');
+      rs = await mandaSV([['Dos', ['WOF'], 1, 0, '2026-12-20', D2, 0, '']]);
+      ok(o.leer('sin_verificar').filas.length === 1 && !JSON.stringify(o.leer('sin_verificar')).includes(D1), 'quien se verificó sale con la próxima');
+    }
     ok(!JSON.stringify(o.leer('primerizos')).includes(id(61)), 'la lista no queda en el estado de los primerizos: va a su tabla');
     pc = await prim(inact);
     ok(pc.inact.entran === 0 && pc.inact.salen === 0 && pc.inact.avisos === 0

@@ -12,7 +12,7 @@ import { urlFondo } from './fondos.js';
 import { pedirCrews, useCrews } from './crews.js';
 import { AjEventosEstilo } from './dash_estilos.jsx';
 // 🐣 los eventos de nuevos (28/11/2026): jugarlos da el Pase Premium de la temporada
-import { AjEventosNuevos } from './dash_nuevos.jsx';
+import { AjEventosNuevos, SinVerificar } from './dash_nuevos.jsx';
 // 📸🗳️ las fotos de los raperos para los videos y la votación de las rimas (19/12/2026): sólo el dueño
 import { FotosRaperos } from './dash_fotos.jsx';
 import { CaminoDe, QueLleva } from './camino.jsx';
@@ -5000,6 +5000,7 @@ const BUSCABLES = [
   ['El sueldo del staff: quién cobra este lunes', 'amano', 'am-sueldo'],
   ['Poner el Instagram de alguien (para invitarlo a colaborar en los reels)', 'amano', 'am-nuevo'],
   ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
+  ['Los que se inscriben y no están verificados', 'numeros', 'nu-sinver'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
   ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['ULAYA opina: quién gana cada batalla y cómo aprende', 'web', 'aj-ulaya'], ['La IA de ULAYA: prenderla, apagarla y lo que no supo', 'web', 'aj-ulaya-ia'], ['El aviso de cada evento', 'web', 'aj-avisos'],
@@ -6679,7 +6680,7 @@ function HistorialDeA({ hist, hacer, ocup, liga }) {
 // 🔗 en qué pestaña vive cada sección, para que un atajo (Ctrl+K, un cuadrado del Resumen) abra la pestaña correcta: antes
 // «El tutorial» llevaba a Números y no aparecía si estabas en otra pestaña (11/11/2026). `nu-uso` ya no está en ninguna:
 // son los cinco cuadros de arriba (23/11/2026)
-const TAB_DE = { 'nu-retencion': 'gente', 'nu-vuelta': 'gente', 'nu-lobby': 'gente', 'nu-embudo': 'gente', 'nu-primerizos': 'gente', 'nu-acciones': 'acciones', 'nu-drops': 'acciones', 'nu-camino': 'acciones',
+const TAB_DE = { 'nu-retencion': 'gente', 'nu-vuelta': 'gente', 'nu-lobby': 'gente', 'nu-embudo': 'gente', 'nu-primerizos': 'gente', 'nu-sinver': 'gente', 'nu-acciones': 'acciones', 'nu-drops': 'acciones', 'nu-camino': 'acciones',
   'nu-semanas': 'semana', 'nu-clics': 'pagina', 'nu-tuto': 'pagina', 'nu-pase': 'pase', 'nu-puntos': 'puntos', 'nu-crews': 'crews' };
 // 💬 LOS CHATS GENERALES (17/11/2026, `bot/chats.py`): lo que importó en el chat general de cada socio —eventos falsos,
 // fraude, raids y estafas, quejas de la Liga— con el link al mensaje, y cuánto se habló en la última lectura. Lo demás
@@ -7200,6 +7201,7 @@ export function Dashboard({ dc, liga }) {
           {d.primerizos ? sec('nu-embudo', 'EL EMBUDO DEL PRIMERIZO', 'dónde se queda la gente nueva', <Embudo e={d.primerizos.embudo} />) : null}
           {d.primerizos !== undefined ? sec('nu-primerizos', 'A QUIÉN TRAER DE VUELTA', 'con nombre: sólo lo ve el staff',
             <PrimerizosLista P={d.primerizos} vuelve={d.vuelve} liga={liga} alVuelve={(v) => cambiarD({ vuelve: v })} />) : null}
+          {d.sin_verificar !== undefined ? sec('nu-sinver', 'SE INSCRIBEN Y NO ESTÁN VERIFICADOS', 'con nombre: sólo lo ve el staff', <SinVerificar S={d.sin_verificar} Ficha={BotonFicha} />) : null}
         </>],
         ['semana', 'Día por día y semanas', <>
           {/* 🔑 se vuelve a montar cuando llegan las semanas (18/11/2026): sus dos `useState` arrancan con las que hay, y

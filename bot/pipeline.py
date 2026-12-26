@@ -1490,6 +1490,12 @@ def _lo_barato(correr):
         paso('2b8g', 'los primerizos')
         if not corre(['bot/primerizos.py', '--aplicar'], callado=True, mostrar=('🔁', '⚠️')):
             print('      ⚠️ los primerizos fallaron: el Dashboard muestra la lista de antes')
+    # ── 2b8g1 · 🪪 los que se inscriben y no están verificados (`bot/sin_verificar.py`, Dlx 25/12/2026: «para saber quiénes
+    # tenemos que presionar para que se verifiquen»): CON NOMBRE, al Dashboard y nunca al repo. Nunca frena el ciclo
+    if correr:
+        paso('2b8g1', 'los que se inscriben sin verificarse')
+        if not corre(['bot/sin_verificar.py', '--aplicar'], callado=True, mostrar=('🪪', '⚠️')):
+            print('      ⚠️ los sin verificar fallaron: el Dashboard muestra la lista de antes')
     # ── 2b8g2 · 💤 los inactivos (`bot/inactivos.py`, Dlx 28/11/2026): 45 días o más sin jugar. Anota quién volvió
     # (`datos/inactivos.json`) y, sólo con `ENCENDIDO` (el OK de Dlx), pone y saca el rol Inactivo de DRA, de a `TOPE`.
     # Los Discord ID ya viajaron al objeto en el 2b8g, con los primerizos. Nunca frena el ciclo

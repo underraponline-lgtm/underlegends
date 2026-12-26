@@ -2,6 +2,9 @@
  "_": "Preguntas para medir a ULAYA (web/ulaya_prueba.mjs). Escritas para la prueba, con las palabras y las faltas de alguien que recién llega: ninguna es el mensaje de una persona. [pregunta, el tema que la contesta] o 'no' si nada de la Guía la contesta.",
  "sabe": [
   ["komo me berifico", "verificarse"],
+  ["xq mi check no se mueve y el de mi amigo si", "check"],
+  ["como hago para que me salga el check q brilla", "check"],
+  ["que es ese sello gris que me puso el bot", "check"],
   ["hola una pregunta, como hago para verificarme?", "verificarse"],
   ["que gano con verificarme", "verificarse"],
   ["donde me dan el rol de miembro", "verificarse"],
