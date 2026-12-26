@@ -10,6 +10,7 @@
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+    {"version": "9.70", "dia": "2026-12-26", "cuando": "2026-12-26T17:10:00-05:00", "titulo": "ULAYA te responde lo que preguntas", "items": ["En el chat de DRA, ULAYA ya no repite siempre lo mismo: contesta **justo lo que preguntas** y te dice el primer paso, con lo que haya anunciado en ese momento."]},
     {"version": "9.69", "dia": "2026-12-26", "cuando": "2026-12-26T13:50:00-05:00", "titulo": "Probar la página con nosotros", "items": ["Pronto vamos a invitar a algunas personas a probar la página. **Sólo si aceptas**, y puedes salirte cuando quieras. En Privacidad está qué se guarda."]},
 {"version": "9.68", "dia": "2026-12-26", "cuando": "2026-12-26T11:35:00-05:00", "titulo": "Quién está en la Liga hoy", "items": ["En Socios, los servidores que conocemos pero hoy no suman a la Liga tienen su propio lugar al final. **Lo que ya ganaste ahí se queda contigo**."]},
 {"version": "9.67", "dia": "2026-12-26", "cuando": "2026-12-26T10:58:00-05:00", "titulo": "No llegues tarde a tu batalla", "items": ["Si te anotaste a un evento, te avisamos **15 minutos antes**: en la campana, en tu celular y en tu hilo de Discord. Se apaga en Ajustes.", "Si un anuncio de FFA sale sin hora, ULAYA se la pide a quien organiza. Así el calendario y la cuenta atrás dicen cuándo empieza."]},

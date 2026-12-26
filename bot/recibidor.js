@@ -3,8 +3,9 @@
 // Lo decidido (Dlx, 28/11/2026):
 //   · SÓLO DRA por ahora, y sólo el chat general y «💡 dudas». Lo escucha el grabador de Railway (grabador/recibidor.js),
 //     que le manda acá el mensaje con la clave del ciclo (`/recibidor`, como `/mencion`).
-//   · LA RESPUESTA ES FIJA. La IA sólo ELIGE una etiqueta de `ETIQUETAS`, nunca escribe texto: lo que se publica sale de
-//     `RESPUESTAS`, que es lo único que hay que tocar para cambiar lo que dice el bot.
+//   · 🧠 LA RESPUESTA LA ESCRIBE LA IA DESDE EL 26/12/2026 (Dlx: «haz que ULAYA responda de mejor manera y adaptiva»), con
+//     `RESPUESTAS`, la Guía y los eventos de ese momento, y comprobada (bot/recibidor_ia.js). Si no pasa, el texto fijo de
+//     `RESPUESTAS`, que sigue siendo lo que manda. Fijas siempre: `en_vivo`, `problema` y `check` (`FIJAS`).
 //   · Primero un clasificador sin IA (`clasificar()`, con los ejemplos de `EJEMPLOS`); la IA sólo si queda en duda, con un
 //     modelo chico, una respuesta de pocas letras y un tope por día (`IA_POR_DIA`): los 10.000 neuronas gratis por día son
 //     de TODA la cuenta y los comparte el OCR de los afiches.
@@ -26,6 +27,7 @@ import { SALA } from './salas.js';
 // 🎀 la decoración de DRA (28/11/2026): el título de cada respuesta, el punto blanco, el saludo (bot/deco.js)
 import * as D from './deco.js';
 import { IMG } from './dragon_piezas.js';
+import * as RIA from './recibidor_ia.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const ROL_RECIBIDOR = '1576263321013723377';
@@ -67,7 +69,7 @@ export const RESPUESTAS = {
   como_funciona: {
     texto: '¡Bienvenido! 👋 La Liga Global junta los eventos de freestyle de muchos servidores en un solo ranking: cada '
       + 'evento en el que compites suma para tu temporada. En la Guía está todo explicado.',
-    botones: ['guia', 'eventos'],
+    botones: ['guia', 'eventos', 'nuevos'],
   },
   // 🔴 21/12/2026, La Apertura: Andres preguntó «como participo?» con el evento en vivo y el bot le contestó cómo se anuncian
   // los eventos. Con una llave de DRA en juego, «cómo me inscribo» y «cuándo hay» contestan esto (ver `enVivo()`)
@@ -149,10 +151,19 @@ export const TITULOS = {
  * renglón como un punto blanco en una cita, con el saludo en `__***¡Hola!***__` y lo que ya iba en negrita, subrayado.
  * Las PALABRAS no cambian: son las de `RESPUESTAS` (recibidor_prueba.mjs saca la decoración y compara).
  */
-export function textoDeco(etiqueta, g = GUILD_DRA) {
+//: lo que escribió la IA, en dos puntos como los textos fijos, con el nombre de cada botón resaltado
+const partes = (t) => {
+  const F = String(t).replace(/([\\_~|])/g, '\\$1').replace(/«([^»\n]{2,40})»/g, (_, x) => D.fuerte(x)).match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || [t];
+  const L = F.map((x) => x.trim()).filter(Boolean), k = Math.ceil(L.length / 2);
+  return [L.slice(0, k).join(' '), L.slice(k).join(' ')].filter(Boolean);
+};
+export function textoDeco(etiqueta, g = GUILD_DRA, escrito = '') {
   const r = RESPUESTAS[etiqueta];
   if (!r) return '';
-  const [emo, tit] = TITULOS[etiqueta] || ['ul', 'Liga Global'];
+  const [emo, tit0] = TITULOS[etiqueta] || ['ul', 'Liga Global'];
+  // lo que escribió la IA para «cómo funciona» puede ser cualquier cosa de la Liga («¿cuánto cuesta?»)
+  const tit = escrito && etiqueta === 'como_funciona' ? 'Te cuento' : tit0;
+  if (escrito) return D.titulo(tit, { g, emoji: D.e(emo, g), nivel: 3 }) + '\n' + D.puntos(partes(escrito).map((x, i) => (i ? x : D.conSaludo('¡Hola! 👋 ' + x))), { g });
   const ls = String(r.texto).split('\n').map((l) => l.replace(/\*\*([^*\n]+)\*\*/g, (_, x) => D.fuerte(x))).map((l, i) => (i === 0 ? D.conSaludo(l) : l));
   return D.titulo(tit, { g, emoji: D.e(emo, g), nivel: 3 }) + '\n' + D.puntos(ls, { g });
 }
@@ -176,6 +187,8 @@ export const TXT = {
 export const ETIQUETAS = ['inscribirse', 'cuando', 'primer_evento', 'verificarse', 'tarjeta', 'como_funciona', 'practicar', 'problema', 'check', 'nada'];
 //: las que no elige nadie: salen de otra etiqueta (`en_vivo`, de inscribirse o cuando con una llave en juego)
 export const DERIVADAS = { en_vivo: ['inscribirse', 'cuando', 'primer_evento'] };
+//: 🔒 las que no escribe la IA: el evento en vivo, un problema con la llamada y el sello
+export const FIJAS = ['en_vivo', 'problema', 'check'];
 export const VIVO_MS = 40 * 60 * 1000;           // una llave de DRA sin campeón y tocada hace menos de esto: hay evento
 // 🧠 el de ULAYA en la página (bot/ulaya_ia.js) desde el 22/12/2026: con llama-3.2-1b Cloudflare contestaba el error 5028 siempre,
 // desde el 1/12 por lo menos, y como un error valía «nada», al que preguntaba no le contestaba nadie
@@ -220,6 +233,13 @@ export function prefiltro(texto) {
   if (!t.trim() || t.length > MAX_LARGO || explica(texto)) return false;
   return TEMA.test(t) && PREGUNTA.test(t);
 }
+
+/**
+ * 🙋 Quien está perdido y no nombra nada de la Liga: «alguien que me explique qué se hace aquí» (26/12/2026, sin respuesta).
+ * ⚠️ Copiado en grabador/recibidor.js, como el prefiltro. `pregunta()` es lo que deja pasar: esto o el prefiltro
+ */
+export const PERDIDO = /\bexpli(?:ca|que|quen|can)\w*\b.{0,30}\b(?:aqui|aca|esto|server|servidor|hace|va|trata)\b|\b(?:que|q|k) (?:se )?hacen? (?:aqui|aca|en este|en el server)\b|\bde (?:que|q) (?:va|trata)\b|\bno entiendo (?:nada|como|que se)\b/;
+export const pregunta = (texto) => { const t = sinTilde(texto); return prefiltro(texto) || (t.trim().length > 0 && t.length <= MAX_LARGO && !explica(texto) && PERDIDO.test(t)); };
 
 /** Cómo suena una palabra: tolera faltas comunes (inscrivo, ago, kuando, rejistro, berifico) */
 export function sonido(p) {
@@ -309,6 +329,8 @@ const TABLA = Object.entries(EJEMPLOS).flatMap(([et, l]) => l.map((e) => ({ et, 
  * de largo. Si no, `seguro: false` y el Worker le pregunta a la IA (o, sin cupo, usa `etiqueta` si `puntos` llega a `SIN_IA`).
  */
 export function clasificar(texto) {
+  // perdido y sin nombrar nada de la Liga: no quedan palabras que comparar
+  if (PERDIDO.test(sinTilde(texto)) && !TEMA.test(sinTilde(texto))) return { etiqueta: 'como_funciona', seguro: true, puntos: 1 };
   const m = palabras(texto);
   const mejor = {};
   for (const x of TABLA) {
@@ -375,7 +397,7 @@ export const botonSaludo = (nuevo, canal) => V.boton('Saludar', 'rsal:' + nuevo 
  * La respuesta fija de una etiqueta, con sus links. `links`: `{eventos, nuevos, verificar}` (IDs de canales de DRA).
  * `saludo`: `{nuevo, canal}` para sumar «👋 Saludar» (sin eso, no va).
  */
-export function respuesta(etiqueta, links = {}, g = GUILD_DRA, saludo = null) {
+export function respuesta(etiqueta, links = {}, g = GUILD_DRA, saludo = null, escrito = '') {
   const r = RESPUESTAS[etiqueta];
   if (!r) return null;
   const botones = [];
@@ -387,7 +409,7 @@ export function respuesta(etiqueta, links = {}, g = GUILD_DRA, saludo = null) {
   }
   const sal = saludo && SNOW.test(String(saludo.nuevo || '')) && SNOW.test(String(saludo.canal || ''))
     ? [botonSaludo(saludo.nuevo, saludo.canal)] : [];
-  return V.mensaje({ color: V.COLOR.verde, efimero: false, dentro: [V.T(textoDeco(etiqueta, g))], filas: [botones.slice(0, 5 - sal.length).concat(sal)],
+  return V.mensaje({ color: V.COLOR.verde, efimero: false, dentro: [V.T(textoDeco(etiqueta, g, escrito))], filas: [botones.slice(0, 5 - sal.length).concat(sal)],
     sinVincular: true });
 }
 
@@ -698,8 +720,8 @@ export async function ruta(req, env) {
   if (!d || String(d.g || GUILD_DRA) !== GUILD_DRA || !SNOW.test(String(d.canal || '')) || !SNOW.test(String(d.autor || ''))
     || !SNOW.test(String(d.msg || '')) || texto.length > MAX_LARGO) return json({ ok: false, error: 'datos' }, 400);
   const nada = (motivo) => json({ ok: true, nada: true, motivo });
-  if (!prefiltro(texto)) return nada('prefiltro');
-  const c = clasificar(texto);
+  if (!pregunta(texto)) return nada('prefiltro');
+  const t0 = Date.now(), c = clasificar(texto), antes = String(d.antes || '').slice(0, MAX_LARGO);
   const base = { msg: String(d.msg), nuevo: String(d.autor), canal: String(d.canal) };
   let et = c.seguro ? c.etiqueta : null;
   // 💬 en los chats de las competencias (`estricto`) se habla de todo: sólo lo que es una pregunta clara, y sin la IA
@@ -717,9 +739,17 @@ export async function ruta(req, env) {
   if (r.estado !== 'anotado') return nada(r.estado === 'espera' ? 'espera_' + r.por : r.estado);
   const links = d.links && typeof d.links === 'object' ? d.links : {};
   if (r.vivo) links.llave = r.vivo.canal;
-  return json({ ok: true, etiqueta: r.etiqueta, responder: respuesta(r.vivo ? 'en_vivo' : r.etiqueta, links, GUILD_DRA, { nuevo: base.nuevo, canal: base.canal }),
+  const cual = r.vivo ? 'en_vivo' : r.etiqueta;
+  let escrito = '';
+  if (!FIJAS.includes(cual) && env.AI) {
+    const q = RIA.junta(texto, antes), P = RIA.sirve(q) ? await alObjeto(env, 'recibidor-ctx', { q, fijo: RESPUESTAS[cual].texto }) : null;
+    // el grabador corta a los 15 s: lo que quede, y si no alcanza va el texto fijo
+    if (P && P.C) escrito = await RIA.escribir(env, { q, C: P.C, botones: RESPUESTAS[cual].botones.map((b) => (BOTONES[b] || [])[0]).filter(Boolean), espera: Math.min(7000, 12500 - (Date.now() - t0)) });
+  }
+  return json({ ok: true, etiqueta: r.etiqueta, ...(escrito ? { escrito: 1 } : null), responder: respuesta(cual, links, GUILD_DRA, { nuevo: base.nuevo, canal: base.canal }, escrito),
     // ✅ por el check pregunta cualquiera, no sólo alguien nuevo: no se le avisa al equipo que recibe
-    aviso: r.etiqueta === 'check' ? null : avisoMsg({ canal: base.canal, msg: base.msg, texto, etiqueta: r.etiqueta, nuevo: base.nuevo }) });
+    // `viejo`: ya lleva tiempo en DRA (26/12/2026: «¿dónde están las inscripciones?» de alguien del Top 15 quedó sin respuesta)
+    aviso: r.etiqueta === 'check' || d.viejo ? null : avisoMsg({ canal: base.canal, msg: base.msg, texto, etiqueta: r.etiqueta, nuevo: base.nuevo }) });
 }
 
 /**

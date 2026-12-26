@@ -201,9 +201,26 @@ const urls = (m) => JSON.stringify(m).match(/https:\/\/[^"]+/g) || [];
   ok(cuantos() === antes, 'la misma persona otra vez: nada (una consulta cada 10 min, una respuesta cada 24 h)');
   await R.recibir(msj('como me inscribo?', { autor: '700000000000000002' }));
   ok(cuantos() === antes, 'otra persona en el mismo canal enseguida: nada (90 s por canal)');
+  // 🙋 26/12/2026: lo que se dijo en dos mensajes, y las inscripciones para quien ya lleva tiempo (espera a la madrugada en main)
+  if (G.ANOTARSE) {
+    ok(String(RC.PERDIDO) === String(G.PERDIDO), 'PERDIDO es el mismo en las dos copias');
+    const ult = () => pedidos.filter((p) => p.url === 'https://w/recibidor').pop().cuerpo;
+    AHORA += 200000;
+    await R.recibir(msj('Hablense mi gente', { autor: '700000000000000011' }));
+    AHORA += 60000;
+    await R.recibir(msj('Alguien q me explique q se hace aquí', { autor: '700000000000000011' }));
+    ok(ult().antes === 'Hablense mi gente' && ult().texto.startsWith('Alguien') && !ult().viejo, 'va con lo que dijo recién', JSON.stringify(ult()));
+    AHORA += 200000;
+    await R.recibir(msj('Donde estan inscripciones?', { autor: '700000000000000012', unido: AHORA - 400 * DIA }));
+    ok(ult().viejo && ult().estricto && ult().texto === 'Donde estan inscripciones?' && !ult().antes, 'quien lleva tiempo y pregunta dónde anotarse: se le contesta', JSON.stringify(ult()));
+    AHORA += 200000;
+    ok(R.recien('1:x', 'uno', AHORA) === '' && R.recien('1:x', 'dos', AHORA + 1000) === 'uno' && R.recien('1:x', 'tres', AHORA + 500000) === '' && R.dicho.size === 1, 'y lo de hace más de 3 minutos se olvida');
+    ok(!G.pregunta('Vendo nike air talla 42') && !G.ANOTARSE.test('que buen evento'), 'la charla sigue sin pasar');
+    antes = cuantos();
+  }
   AHORA += 91000;
   for (const [t, o, que] of [['como me inscribo?', { bot: true, autor: '7000000000000000a1' }, 'un bot'],
-    ['como me inscribo?', { unido: AHORA - 90 * DIA, autor: '7000000000000000a2' }, 'alguien de hace 90 días'],
+    ['como consigo mi tarjeta?', { unido: AHORA - 90 * DIA, autor: '7000000000000000a2' }, 'alguien de hace 90 días'],
     ['como me inscribo?', { unido: null, autor: '7000000000000000a3' }, 'sin la fecha de entrada'],
     ['como me inscribo?', { canal: '99', autor: '7000000000000000a4' }, 'otro canal'],
     ['como me inscribo?', { guild: { id: '900000000000000001' }, autor: '7000000000000000a5' }, 'otro servidor'],
@@ -389,13 +406,13 @@ if (!DatabaseSync) {
   AHORA += DIA;
   o.guardar('rcb_ia', {});
   let w = await pedirR({ texto: 'hola, como me inscribo?', g: RC.GUILD_DRA, canal: C1, autor: NUEVO(31), msg: MSG(31), links: LINKS });
-  ok(w.ok && w.etiqueta === 'inscribirse' && w.responder && w.aviso && !iaLlamadas.length, 'una pregunta clara: la respuesta fija y el aviso, sin gastar la IA');
+  ok(w.ok && w.etiqueta === 'inscribirse' && w.responder && w.aviso && !iaLlamadas.some((x) => x.max_tokens < 50), 'una pregunta clara: la respuesta fija y el aviso, sin preguntarle a la IA de qué es');
   AHORA += 91000;
   w = await pedirR({ texto: '¿por qué mi check no brilla?', canal: C1, autor: NUEVO(39), msg: MSG(39), links: LINKS });
   ok(w.ok && w.etiqueta === 'check' && JSON.stringify(w.responder).includes('no es tu cupo') && !w.aviso, '✅ por el check de su inscripción: se le contesta y no se avisa a los recibidores', JSON.stringify(w).slice(0, 200));
   AHORA += 91000;
   w = await pedirR({ texto: 'quiero jugar', canal: C1, autor: NUEVO(32), msg: MSG(32), links: LINKS });
-  ok(w.ok && w.etiqueta === 'primer_evento' && iaLlamadas.length === 1, 'una en duda: elige la IA (una llamada)', JSON.stringify(w));
+  ok(w.ok && w.etiqueta === 'primer_evento' && iaLlamadas.filter((x) => x.max_tokens < 50).length === 1, 'una en duda: elige la IA (una llamada)', JSON.stringify(w));
   AHORA += 91000;
   iaDice = 'Claro, te explico: para inscribirte…';
   w = await pedirR({ texto: 'alguien sabe algo del torneo?', canal: C1, autor: NUEVO(33), msg: MSG(33) });
@@ -431,6 +448,36 @@ if (!DatabaseSync) {
   w = await pedirR({ texto: 'alguien sabe algo del torneo?', estricto: true, canal: C2, autor: NUEVO(65), msg: MSG(65) });
   ok(w.nada && w.motivo === 'estricto', 'en las arenas, lo que no es claro no se contesta ni gasta la IA');
   AHORA += 91000;
+  w = await pedirR({ texto: 'donde me anoto?', estricto: true, viejo: true, canal: C2, autor: NUEVO(66), msg: MSG(66), links: LINKS });
+  ok(w.etiqueta === 'inscribirse' && w.responder && w.aviso === null, 'a quien ya lleva tiempo se le contesta, sin avisar «alguien nuevo»', JSON.stringify(w).slice(0, 200));
+  // 🧠 26/12/2026: la respuesta la escribe la IA, y sale sólo si pasa la revisión
+  {
+    const corre = env.AI.run, envO = o.env, vistos = [];
+    o.env = Object.assign({}, envO, { KV: { get: async () => JSON.stringify({ svs: [{ sv: 'FFA', sigla: 'FFA' }], calendario: [{ t: new Date(AHORA + 3600000).toISOString(), n: 'COPA X', sv: 'FFA' }] }) } });
+    let dice = '';
+    env.AI.run = async (m, x) => { vistos.push(x); return { response: x.max_tokens < 50 ? 'nada' : dice }; };
+    const cita = 'Primero toca «Eventos de hoy» y abre el anuncio de un evento', j = (respuesta, mas) => JSON.stringify(Object.assign({ cita, respuesta, liga: true, sabe: true }, mas));
+    dice = j('Aquí se compite en batallas de freestyle. Toca «Eventos de hoy» y anótate.');
+    AHORA += 91000;
+    w = await pedirR({ texto: 'No entiendo como participar', antes: 'Alguien q me explique q se hace aquí', canal: C1, autor: NUEVO(81), msg: MSG(81), links: LINKS });
+    const t = JSON.stringify(w.responder), u = vistos.length ? vistos[vistos.length - 1].messages[1].content : '';
+    ok(w.escrito === 1 && t.includes('Aquí se compite en batallas') && t.includes('**__Eventos de hoy__**') && !t.includes('bienvenido!'), 'la respuesta escrita, con el botón resaltado', t.slice(0, 400));
+    ok(u.includes('COPA X en FFA') && u.includes('Alguien q me explique q se hace aquí. No entiendo como participar'), 'con los eventos de ahora y lo que dijo recién', u.slice(500, 2500));
+    ok(!JSON.stringify(sql.exec('SELECT * FROM rcb_pregunta').toArray()).includes('entiendo') && !JSON.stringify(o.leer('rcb_escribe')).includes('entiendo'), 'y lo que escribió no se guarda');
+    for (const [i, malo, por] of [[82, j('El campeón gana 90.000 puntos.'), 'un número inventado'], [83, j('Escríbele a Pedrito y te anota.'), 'un nombre inventado'],
+      [84, j('Aquí se compite.', { sabe: false }), 'si no lo sabe'], [85, j('Aquí se compite.', { cita: 'esto no está en ningún lado' }), 'una cita que no existe'], [86, 'hola', 'algo que no es JSON']]) {
+      dice = malo; AHORA += 91000;
+      w = await pedirR({ texto: 'como me inscribo?', canal: C1, autor: NUEVO(i), msg: MSG(i), links: LINKS });
+      ok(w.etiqueta === 'inscribirse' && !w.escrito && JSON.stringify(w.responder).includes('Cada evento se anuncia'), por + ': sale el texto fijo', JSON.stringify(w).slice(0, 300));
+    }
+    o.guardar('rcb_escribe', { dia: RC.diaET(AHORA + 91000), n: 80 }); AHORA += 91000;
+    const antes = vistos.length;
+    w = await pedirR({ texto: 'como me inscribo?', canal: C1, autor: NUEVO(87), msg: MSG(87), links: LINKS });
+    ok(w.responder && !w.escrito && vistos.length === antes, 'sin cupo del día: el texto fijo, sin gastar');
+    ok(RC.pregunta('Alguien q me explique q se hace aquí') && RC.clasificar('Alguien q me explique q se hace aquí').etiqueta === 'como_funciona' && !RC.pregunta('Ahí va') && !RC.pregunta('Hablense mi gente')
+      && !RC.pregunta('Podés dentro de unas 2 horas?') && !RC.pregunta('Vendo nike air talla 42'), 'quien está perdido se escucha; la charla no');
+    env.AI.run = corre; o.env = envO;
+  }
   const antesIA = iaLlamadas.length;
   w = await pedirR({ texto: 'jajaja que buena', canal: C1, autor: NUEVO(34), msg: MSG(34) });
   ok(w.nada && w.motivo === 'prefiltro' && iaLlamadas.length === antesIA, 'la charla: ni el objeto ni la IA');

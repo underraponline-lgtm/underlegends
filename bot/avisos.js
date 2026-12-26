@@ -77,6 +77,7 @@ import * as JUR from './jurado.js';
 // 🎁 la prueba del Pase Premium y la temporada por jugar un evento de nuevos (28/11/2026): bot/premium_regalos.js
 import * as PRG from './premium_regalos.js';
 import * as RC from './recibidor.js';
+import * as RIA from './recibidor_ia.js';
 // 🙋 «preséntate» en DRA (28/11/2026): quién se presentó (sin el texto) y su drop, una vez por cuenta. bot/presentate.js
 import * as PRS from './presentate.js';
 // 💼 las postulaciones al staff, de DRA a toda la Liga (29/11/2026). bot/postulaciones.js
@@ -13081,6 +13082,7 @@ export class Avisos {
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
       // 🚪 el recibidor: una pregunta y «Lo recibo yo» (sólo del Worker: no están en `RUTAS`). Ver bot/recibidor.js
       if (ruta === '/recibidor-pedir') return json(RC.pedir(this, d, Date.now()));
+      if (ruta === '/recibidor-ctx') return json(await RIA.pideCtx(this, d, Date.now()));
       // 📬 el buzón: la ronda y lo que salió (el ciclo, por `/avisos/buzon` con su clave) y los botones del hilo (el Worker)
       if (ruta === '/buzon') return json(BZ.objeto(this, d, Date.now()));
       // ✅ los pasos de la verificación en Discord (sólo del Worker: no están en `RUTAS`). Ver bot/verificar_dc.js
