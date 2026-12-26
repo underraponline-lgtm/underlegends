@@ -19,7 +19,7 @@
   {"liga": "ufluc-ufl-premier", "t": "2026-10-28T21:49:57Z", "msg": "1565120467222921319", "canal": "1540456888309784787", "j": 3, "quien": "texto", "grupo": "Andes", "filas": [["Xervœ", 7, null], ["HaC", 7, null], ["Hedorah", 6, null], ["Matito", 5, null], ["Miniboy", 2, null], ["Nash", 0, null]]},
   {"liga": "ufluc-ufl-premier", "t": "2026-10-28T21:55:58Z", "msg": "1565121979227570439", "canal": "1540456888309784787", "j": 3, "quien": "texto", "grupo": "Tricolor", "filas": [["Mathias", 7, null], ["Lvel", 7, null], ["Mochi", 6, null], ["Vince", 3, null], ["Ismel", 2, null], ["Pipelindo", 1, null]]}
  ],
- "uso": {"dia": "2026-12-25", "n": 4},
+ "uso": {"dia": "2026-12-25", "n": 5},
  "vistas": {
   "1558352996574822432": "tabla",
   "1560795209175146578_0": "tabla",

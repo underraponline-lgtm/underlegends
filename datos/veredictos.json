@@ -15448,6 +15448,28 @@
    "b": "masino prosu",
    "ganador": "masino prosu",
    "votos": "1–0"
+  },
+  "1586232068776529952": {
+   "id": "1586232068776529952",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798257595963,
+   "a": "GOCHO",
+   "b": "XPLICIT",
+   "ganador": "GOCHO",
+   "votos": "1–0"
+  },
+  "1586233162248355923": {
+   "id": "1586233162248355923",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798257856667,
+   "a": "YO MC",
+   "b": "MC NADIE",
+   "ganador": "MC NADIE",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17328,8 +17350,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1798255453351,
-   "ed": 1798256396951,
-   "texto": "`[ OCTAVOS ]`\n⌞YO MC⌝ 🆚 ⌞TORMENTA⌝ 🆚 ⌞MONET⌝\n⌞SOUL B⌝ 🆚 ⌞MCO⌝ 🆚 ⌞AZZILMOYTA⌝ 🆚 ⌞BRIX⌝\n⌞OKAM⌝ 🆚 ⌞ANDRES⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞MCNADIE⌝ 🆚 ⌞ALEFH⌝",
+   "ed": 1798257871520,
+   "texto": "`[ OCTAVOS ]`\n⌞YO MC⌝ 🆚 ⌞TORMENTA⌝ 🆚 ⌞MONET⌝\n⌞SOUL B⌝ 🆚 ⌞MCO⌝ 🆚 ⌞AZZILMOYTA⌝ 🆚 ⌞BRIX⌝\n⌞OKAM⌝ 🆚 ⌞ANDRES⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞MCNADIE⌝ 🆚 ⌞ALEFH⌝\n`[ CUARTOS ]`\n⌞GOCHO⌝ 🆚 ⌞XPLICIT⌝\n⌞YO MC⌝ 🆚 ⌞MC NADIE⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -17338,8 +17360,8 @@
       "TORMENTA",
       "MONET"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "YO MC",
+     "ronda siguiente",
      []
     ],
     [
@@ -17363,8 +17385,28 @@
       "MCNADIE",
       "ALEFH"
      ],
-     null,
-     "última ronda y no dice campeón",
+     "MCNADIE",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "GOCHO",
+      "XPLICIT"
+     ],
+     "GOCHO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "YO MC",
+      "MC NADIE"
+     ],
+     "MC NADIE",
+     "veredicto",
      []
     ]
    ]

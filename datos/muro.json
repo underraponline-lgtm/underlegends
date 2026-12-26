@@ -427,10 +427,6 @@
 "temporada"
 ]
 },
-"xclusivo": {
-"rg": "C",
-"c": []
-},
 "marcos": {
 "rg": "D",
 "c": [
@@ -461,6 +457,10 @@
 "servidor",
 "temporada"
 ]
+},
+"xclusivo": {
+"rg": "C",
+"c": []
 },
 "neo": {
 "rg": "B",
@@ -602,14 +602,6 @@
 "rg": "A",
 "c": []
 },
-"masino": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "kourier": {
 "rg": "",
 "c": [
@@ -652,6 +644,14 @@
 "assuan": {
 "rg": "C",
 "c": []
+},
+"masino": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "xubaru": {
 "rg": "C",
@@ -909,6 +909,10 @@
 "rg": "D",
 "c": []
 },
+"under": {
+"rg": "",
+"c": []
+},
 "kuni": {
 "rg": "",
 "c": [
@@ -952,14 +956,6 @@
 "temporada"
 ]
 },
-"artezzy": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "lucky": {
 "rg": "",
 "c": []
@@ -998,6 +994,14 @@
 "temporada"
 ]
 },
+"artezzy": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "eze": {
 "rg": "C",
 "c": [
@@ -1019,10 +1023,6 @@
 "servidor",
 "temporada"
 ]
-},
-"under": {
-"rg": "",
-"c": []
 },
 "leyenda": {
 "rg": "E",
@@ -8953,7 +8953,6 @@
 ]
 },
 "top10_t": {
-"temporada:og": "2026-12-19T04:21:04Z",
 "competitivo:walker": "2026-12-19T20:35:44Z"
 },
 "racha": {

@@ -1763,7 +1763,7 @@
    "n": 811,
    "sv": "FFA",
    "vence": "2026-12-26T04:06:54+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Eskerry": {
    "avisado": "2026-12-15",
@@ -3317,7 +3317,7 @@
    "n": 811,
    "sv": "FFA",
    "vence": "2026-12-26T04:06:54+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Lil zana": {
    "avisado": "2026-12-11",
