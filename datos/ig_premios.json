@@ -1,5 +1,12 @@
 {
  "_leeme": "Las láminas de Instagram ya subidas a R2 (`ig/premios/`): los MES AWARDS que cerraron y la portada de cada noche. Lo escribe bot/ig_premios.py en el ciclo y lo lee el motor. Sin `laminas` (o con `mal`) no se publica.",
- "noche": {},
+ "noche": {
+  "2026-12-25": {
+   "laminas": [
+    "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ig/premios/noche/2026-12-25.jpg?v=1673404d"
+   ],
+   "sello": "f1363750491e561c"
+  }
+ },
  "premios": {}
 }

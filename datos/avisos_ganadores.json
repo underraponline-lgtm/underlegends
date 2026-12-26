@@ -1908,6 +1908,7 @@
   "836": {
    "canal": "1468472443843776659",
    "dia": "2026-12-24",
+   "falta": "2026-12-26",
    "g": {
     "camp": [
      "Neo"
@@ -1982,22 +1983,39 @@
   },
   "842": {
    "canal": "863207986264932372",
+   "corr": {
+    "antes": {
+     "camp": [
+      "masino prosu",
+      "Juanpa"
+     ],
+     "pod": [
+      "MCNadie",
+      "colesito lord"
+     ]
+    },
+    "dia": "2026-12-26",
+    "n": 1,
+    "que": "camp"
+   },
    "dia": "2026-12-25",
    "g": {
     "camp": [
-     "masino prosu",
-     "Juanpa"
+     "Juanpa",
+     "Masino",
+     "Prosu"
     ],
     "pod": [
      "MCNadie",
-     "colesito lord"
+     "Colesito",
+     "Lord Viruzz"
     ]
    },
    "msg": "1586218944904036433",
    "noche": {
     "canal": "863207986264932372",
     "msg": "1586215550701273189",
-    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/noche/842-20e236f5fb.png"
+    "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/noche/842-2184b7df95.png"
    },
    "sv": "SR"
   },

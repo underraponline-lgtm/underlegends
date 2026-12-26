@@ -1,3 +1,312 @@
 {
- "_leeme": "Lo que se dijo en cada llamada: el hecho y el minuto, nunca la frase. Lo llena bot/decidir_ia.py cuando la variable OIR_HOST vale 1. En prueba: no decide nada. 25/12/2026."
+ "_leeme": "Lo que se dijo en cada llamada: el hecho (gano, cupo, reemplazo, no_contesta, cancelado), de quién y el minuto. Nunca la frase. Lo escribe bot/decidir_ia.py desde motor/hechos (R2, privado). En prueba: no decide nada. 25/12/2026.",
+ "llaves": {
+  "1585736822120780068": {
+   "dia": "2026-12-24",
+   "h": [
+    {
+     "a": "Julio",
+     "de": "host",
+     "min": 2.0,
+     "seg": 0.6,
+     "t": "no_contesta"
+    },
+    {
+     "a": "Panchok",
+     "de": "host",
+     "l": [
+      "Julio",
+      "Panchok"
+     ],
+     "min": 8.6,
+     "r": "Octavos",
+     "seg": 0.68,
+     "t": "gano"
+    },
+    {
+     "a": "MaYeuTyK",
+     "de": "host",
+     "l": [
+      "Assuan",
+      "MaYeuTyK"
+     ],
+     "min": 15.1,
+     "r": "Octavos",
+     "seg": 0.57,
+     "t": "gano"
+    },
+    {
+     "a": "Jobaking",
+     "de": "host",
+     "l": [
+      "Brix",
+      "Jobaking"
+     ],
+     "min": 27.5,
+     "r": "Octavos",
+     "seg": 0.81,
+     "t": "gano"
+    },
+    {
+     "a": "Makmah",
+     "de": "host",
+     "l": [
+      "Makmah",
+      "RUbick"
+     ],
+     "min": 42.9,
+     "r": "Octavos",
+     "seg": 0.78,
+     "t": "gano"
+    },
+    {
+     "a": "Asuann",
+     "de": "host",
+     "l": [
+      "Jobaking",
+      "Asuann"
+     ],
+     "min": 80.8,
+     "r": "Cuartos",
+     "seg": 0.9,
+     "t": "gano"
+    }
+   ],
+   "sv": "UFLUC"
+  },
+  "1586140594810388603": {
+   "dia": "2026-12-25",
+   "h": [
+    {
+     "a": "EIDP",
+     "de": "host",
+     "l": [
+      "EIDP",
+      "Makiabello"
+     ],
+     "min": 2.9,
+     "r": "Octavos",
+     "seg": 0.85,
+     "t": "gano"
+    },
+    {
+     "aid": "1363285354442133778",
+     "b": "Number VE",
+     "de": "host",
+     "min": 9.6,
+     "seg": 0.88,
+     "t": "reemplazo"
+    },
+    {
+     "a": "Makmah",
+     "de": "host",
+     "l": [
+      "Number VE",
+      "Makmah"
+     ],
+     "min": 15.3,
+     "r": "Octavos",
+     "seg": 0.72,
+     "t": "gano"
+    },
+    {
+     "a": "Andy",
+     "de": "host",
+     "l": [
+      "Andy",
+      "Keider"
+     ],
+     "min": 19.3,
+     "r": "Octavos",
+     "seg": 0.94,
+     "t": "gano"
+    },
+    {
+     "a": "Panchok",
+     "de": "host",
+     "l": [
+      "Panchok",
+      "Mate"
+     ],
+     "min": 22.1,
+     "r": "Octavos",
+     "seg": 0.81,
+     "t": "gano"
+    },
+    {
+     "a": "Majiztral",
+     "de": "host",
+     "l": [
+      "Majiztral",
+      "yinn"
+     ],
+     "min": 29.9,
+     "r": "Octavos",
+     "seg": 0.64,
+     "t": "gano"
+    },
+    {
+     "a": "yinn",
+     "de": "host",
+     "l": [
+      "Majiztral",
+      "yinn"
+     ],
+     "min": 30.2,
+     "r": "Octavos",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "a": "MCO",
+     "de": "host",
+     "l": [
+      "DarnBless",
+      "MCO"
+     ],
+     "min": 34.9,
+     "r": "Octavos",
+     "seg": 0.75,
+     "t": "gano"
+    },
+    {
+     "a": "Andy",
+     "de": "host",
+     "l": [
+      "Makmah",
+      "Andy"
+     ],
+     "min": 47.6,
+     "r": "Cuartos",
+     "seg": 0.71,
+     "t": "gano"
+    },
+    {
+     "a": "Panchok",
+     "de": "host",
+     "l": [
+      "Panchok",
+      "hvnzo"
+     ],
+     "min": 50.7,
+     "r": "Cuartos",
+     "seg": 0.58,
+     "t": "gano"
+    },
+    {
+     "a": "Andy",
+     "de": "host",
+     "min": 58.9,
+     "seg": 0.72,
+     "t": "no_contesta"
+    },
+    {
+     "a": "EIDP",
+     "de": "host",
+     "l": [
+      "EIDP",
+      "MCO"
+     ],
+     "min": 71.4,
+     "r": "Semifinales",
+     "seg": 0.64,
+     "t": "gano"
+    },
+    {
+     "a": "Panchok",
+     "de": "host",
+     "l": [
+      "Panchok",
+      "yinn"
+     ],
+     "min": 78.1,
+     "r": "Semifinales",
+     "seg": 0.64,
+     "t": "gano"
+    },
+    {
+     "a": "yinn",
+     "de": "host",
+     "l": [
+      "MCO",
+      "yinn"
+     ],
+     "min": 81.4,
+     "r": "Tercer puesto",
+     "seg": 0.52,
+     "t": "gano"
+    },
+    {
+     "a": "Panchok",
+     "de": "host",
+     "l": [
+      "EIDP",
+      "Panchok"
+     ],
+     "min": 92.4,
+     "r": "Final",
+     "seg": 0.89,
+     "t": "gano"
+    }
+   ],
+   "sv": "FFA"
+  },
+  "1586168162569818175": {
+   "dia": "2026-12-26",
+   "h": [
+    {
+     "a": "Julda + Soulb",
+     "de": "otro",
+     "l": [
+      "Julda + Soulb",
+      "Dupla 4"
+     ],
+     "min": 7.4,
+     "r": "Semifinales",
+     "seg": 0.55,
+     "t": "gano"
+    }
+   ],
+   "sv": "WOF"
+  },
+  "1586199807964483646": {
+   "dia": "2026-12-26",
+   "h": [
+    {
+     "a": "MCNadie",
+     "de": "host",
+     "l": [
+      "MCNadie",
+      "Soulb",
+      "Lizeninn"
+     ],
+     "min": 19.6,
+     "r": "Cuartos",
+     "seg": 0.64,
+     "t": "gano"
+    },
+    {
+     "a": "Colesito + Lord Viruzz",
+     "de": "host",
+     "l": [
+      "Colesito + Lord Viruzz",
+      "MCNadie + Soulb"
+     ],
+     "min": 32.5,
+     "r": "Semifinales",
+     "seg": 0.9,
+     "t": "gano"
+    }
+   ],
+   "sv": "SR"
+  }
+ },
+ "vistas": [
+  "2026-12-24-709d127e33",
+  "2026-12-24-dbe7b5677f",
+  "2026-12-26-79add34f87",
+  "2026-12-26-ccbd95a43b",
+  "2026-12-26-db37da9dd2",
+  "2026-12-26-f28dd94523"
+ ]
 }

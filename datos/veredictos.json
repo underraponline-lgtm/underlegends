@@ -15437,7 +15437,8 @@
    "a": "colesito lord",
    "b": "mcnadie soul b",
    "ganador": "colesito lord",
-   "votos": "1–0"
+   "votos": "1–0",
+   "lec": 2
   },
   "1586211844417388595": {
    "id": "1586211844417388595",
@@ -15448,7 +15449,8 @@
    "a": "juanpa mco",
    "b": "masino prosu",
    "ganador": "masino prosu",
-   "votos": "1–0"
+   "votos": "1–0",
+   "lec": 2
   },
   "1586232068776529952": {
    "id": "1586232068776529952",
@@ -15459,7 +15461,8 @@
    "a": "GOCHO",
    "b": "XPLICIT",
    "ganador": "GOCHO",
-   "votos": "1–0"
+   "votos": "1–0",
+   "lec": 2
   },
   "1586233162248355923": {
    "id": "1586233162248355923",
@@ -15470,7 +15473,8 @@
    "a": "YO MC",
    "b": "MC NADIE",
    "ganador": "MC NADIE",
-   "votos": "1–0"
+   "votos": "1–0",
+   "lec": 2
   },
   "1586234973629718529": {
    "id": "1586234973629718529",
@@ -15481,7 +15485,8 @@
    "a": "MCO",
    "b": "PAUP",
    "ganador": "MCO",
-   "votos": "1–0"
+   "votos": "1–0",
+   "lec": 2
   },
   "1586239604070154453": {
    "id": "1586239604070154453",
@@ -15492,7 +15497,8 @@
    "a": "GOCHO",
    "b": "MCO",
    "ganador": "GOCHO",
-   "votos": "1–0"
+   "votos": "1–0",
+   "lec": 2
   },
   "1586240090135466097": {
    "id": "1586240090135466097",
@@ -15503,7 +15509,8 @@
    "a": "PARK JI SUNG",
    "b": "MC NADIE",
    "ganador": "PARK JI SUNG",
-   "votos": "1–0"
+   "votos": "1–0",
+   "lec": 2
   },
   "1586242703711273066": {
    "id": "1586242703711273066",
@@ -15514,7 +15521,8 @@
    "a": "PARK JI SUNG",
    "b": "GOCHO",
    "ganador": "PARK JI SUNG",
-   "votos": "1–0"
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {

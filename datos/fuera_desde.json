@@ -294,10 +294,24 @@
   "yuoexel": {
    "servidor": "2026-12-22",
    "sv-dra": "2026-12-22"
+  },
+  "zoro": {
+   "bloq-competitivo": "2026-12-26",
+   "bloq-pais": "2026-12-26",
+   "competitivo": "2026-12-26",
+   "pais": "2026-12-26",
+   "servidor": "2026-12-26",
+   "sv-ddf": "2026-12-26",
+   "sv-dra": "2026-12-26",
+   "sv-ffa": "2026-12-26",
+   "sv-frz": "2026-12-26",
+   "sv-sr": "2026-12-26",
+   "sv-urbf": "2026-12-26",
+   "temporada": "2026-12-26"
   }
  },
- "pasaban": 526,
- "cuando": "2026-12-26T08:04:33Z",
+ "pasaban": 525,
+ "cuando": "2026-12-26T16:48:17Z",
  "borradas": [
   [
    "focox",

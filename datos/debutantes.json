@@ -27,17 +27,6 @@
    "vence": "2026-11-25T04:56:25+00:00",
    "vencido": true
   },
-  "1503288623544401930>": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-27T18:33:00+00:00",
-   "did": "",
-   "evento": "DISCORD TIENE LETRA VOL 1",
-   "n": 838,
-   "sv": "FFA",
-   "vence": "2026-12-04T18:33:00+00:00",
-   "vencido": true
-  },
   "23": {
    "con": null,
    "cumplido": "",
@@ -1284,17 +1273,6 @@
    "n": 469,
    "sv": "FFA",
    "vence": "2026-10-21T02:09:40+00:00",
-   "vencido": true
-  },
-  "DYNOCO CAMPEON: MR STILL BALLIN": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-27T18:33:00+00:00",
-   "did": "",
-   "evento": "DISCORD TIENE LETRA VOL 1",
-   "n": 838,
-   "sv": "FFA",
-   "vence": "2026-12-04T18:33:00+00:00",
    "vencido": true
   },
   "Dalia": {
@@ -3094,6 +3072,17 @@
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
   },
+  "LENIX": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-27T01:26:36+00:00",
+   "did": "1308942447707164736",
+   "evento": "EL PARAISO DEL INFRAMUNDO",
+   "n": 700,
+   "sv": "DDF",
+   "vence": "2026-12-04T01:26:36+00:00",
+   "vencido": true
+  },
   "LEOZ": {
    "avisado": "2026-12-04",
    "chat": "2026-12-04",
@@ -3801,30 +3790,31 @@
   },
   "Misterioso": {
    "avisado": "2026-10-18",
+   "avisado_cumplido": "2026-12-26",
    "chat": "2026-10-18",
-   "con": null,
-   "cumplido": "",
+   "con": 510,
+   "cumplido": "2026-10-24T20:02:46+00:00",
    "debut": "2026-10-19T01:35:44+00:00",
    "did": "1112754838346928262",
    "evento": "LA MISIÓN DEL MONJE",
    "n": 486,
    "sv": "DDF",
    "vence": "2026-10-26T01:35:44+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Mknoli": {
    "avisado": "2026-12-12",
    "avisado_cumplido": "2026-12-13",
    "chat": "2026-12-12",
-   "con": 790,
-   "cumplido": "2026-12-13T17:41:05+00:00",
-   "debut": "2026-12-12T22:40:39+00:00",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-04T21:15:34+00:00",
    "did": "881053563554504704",
-   "evento": "RED BULL MINUTOS",
-   "n": 787,
+   "evento": "Zamo cup",
+   "n": 749,
    "sv": "FVS",
-   "vence": "2026-12-19T22:40:39+00:00",
-   "vencido": false
+   "vence": "2026-12-11T21:15:34+00:00",
+   "vencido": true
   },
   "Mochi DG": {
    "avisado": "2026-11-09",
@@ -4728,17 +4718,6 @@
    "n": 726,
    "sv": "FFA",
    "vence": "2026-12-06T12:44:16+00:00",
-   "vencido": true
-  },
-  "STILL": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-27T18:33:00+00:00",
-   "did": "",
-   "evento": "DISCORD TIENE LETRA VOL 1",
-   "n": 838,
-   "sv": "FFA",
-   "vence": "2026-12-04T18:33:00+00:00",
    "vencido": true
   },
   "SULTAN": {
@@ -5872,19 +5851,6 @@
    "vence": "2026-11-27T02:47:21+00:00",
    "vencido": true
   },
-  "anti fleiva dc": {
-   "avisado": "2026-12-25",
-   "chat": "2026-12-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-25T21:56:26+00:00",
-   "did": "",
-   "evento": "dragon fire SHONEN VERSE BATTLES fire dragon",
-   "n": 840,
-   "sv": "FFA",
-   "vence": "2027-01-01T21:56:26+00:00",
-   "vencido": false
-  },
   "arce": {
    "avisado": "2026-11-06",
    "chat": "2026-11-06",
@@ -6026,19 +5992,6 @@
    "n": 843,
    "sv": "FFA",
    "vence": "2027-01-02T03:16:22+00:00",
-   "vencido": false
-  },
-  "colesito lord": {
-   "avisado": "2026-12-25",
-   "chat": "2026-12-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-26T01:51:44+00:00",
-   "did": "",
-   "evento": "SNAKE NAVIRAP",
-   "n": 842,
-   "sv": "SR",
-   "vence": "2027-01-02T01:51:44+00:00",
    "vencido": false
   },
   "compare": {
@@ -6355,15 +6308,15 @@
    "avisado": "2026-12-06",
    "avisado_cumplido": "2026-12-08",
    "chat": "2026-12-06",
-   "con": 764,
-   "cumplido": "2026-12-06T23:29:21+00:00",
-   "debut": "2026-12-06T00:29:13+00:00",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-10-26T16:48:55+00:00",
    "did": "225778185369812992",
-   "evento": "CELEBRITY DEATH MATCH Vol. VI",
-   "n": 772,
+   "evento": "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3",
+   "n": 572,
    "sv": "CH",
-   "vence": "2026-12-13T00:29:13+00:00",
-   "vencido": false
+   "vence": "2026-11-02T16:48:55+00:00",
+   "vencido": true
   },
   "lmp": {
    "con": null,
@@ -6421,19 +6374,6 @@
    "n": 720,
    "sv": "WOF",
    "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": false
-  },
-  "masino prosu": {
-   "avisado": "2026-12-25",
-   "chat": "2026-12-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-26T01:51:44+00:00",
-   "did": "",
-   "evento": "SNAKE NAVIRAP",
-   "n": 842,
-   "sv": "SR",
-   "vence": "2027-01-02T01:51:44+00:00",
    "vencido": false
   },
   "masterx": {
