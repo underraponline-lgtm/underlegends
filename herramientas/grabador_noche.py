@@ -36,6 +36,10 @@ except AttributeError:
 RAMA = 'grabador-espera'
 CARPETA = 'grabador'
 REPOSO_MIN = 30
+#: ⏳ cuánto vale la lista de lo que está en vivo. El vigía del Worker duerme de 3 a 11 AM ET: lo que estaba prendido a las 2:56 queda
+#: escrito toda la madrugada, y con un evento de noche ninguna hora servía (26/12/2026: cuatro «hay un evento en vivo» de 5:52 a
+#: 8:53 AM por uno de Snake Rap). Pasado esto decide sólo si ULAYA está en una llamada, que se le pregunta a Discord en el momento
+LISTA_VALE_MIN = 270
 WORKER = 'https://liga-global-bot.liga-global-ul.workers.dev'
 API = 'https://discord.com/api/v10'
 QUIEN = ['-c', 'user.name=underraponline-lgtm', '-c', 'user.email=underraponline-lgtm@users.noreply.github.com']
@@ -64,13 +68,20 @@ def decidir(vivos, en_llamada, min_desde_la_ultima):
     return ''
 
 
+def en_vivo(llamada, ahora):
+    """Cuántos servidores hay en vivo según el vigía, o 0 si su lista ya venció (`LISTA_VALE_MIN`). Pura."""
+    vivos = len((llamada or {}).get('vivos') or [])
+    visto = (llamada or {}).get('mirado') or 0
+    return 0 if vivos and visto and ahora - visto / 1000 > LISTA_VALE_MIN * 60 else vivos
+
+
 def quieto():
     import requests
     import fotos as F
     s = requests.Session()
     s.headers['Authorization'] = 'Bot ' + F.env('DISCORD_TOKEN')
     try:
-        vivos = len((requests.get(WORKER + '/avisos/estado', timeout=30).json()['llamada'].get('vivos')) or [])
+        vivos = en_vivo(requests.get(WORKER + '/avisos/estado', timeout=30).json()['llamada'], time.time())
     except Exception:                                    # noqa: BLE001
         vivos = None
     en = 0
@@ -166,6 +177,11 @@ def _self_check():
     ok('vivo' in decidir(1, 0, None) and 'llamada' in decidir(0, 1, None), 'con un evento o con ULAYA adentro, no')
     ok('mezclando' in decidir(0, 0, 10), 'recién salida de una llamada, no')
     ok(decidir(None, 0, None) and decidir(0, None, None), 'si no se sabe, no')
+    t = 1798271773
+    lista = {'vivos': ['SR'], 'mirado': t * 1000}
+    ok(en_vivo(lista, t + 3 * 3600) == 1, 'en vivo hace 3 h: todavía cuenta')
+    ok(en_vivo(lista, t + 5 * 3600) == 0, 'la lista congelada de las 2:56 no cuenta a las 7:56')
+    ok(en_vivo({'vivos': ['SR']}, t) == 1 and en_vivo({'vivos': [], 'mirado': 1}, t) == 0, 'sin la hora, se le cree')
     print('  🔴 grabador de madrugada: ' + ', '.join(mal) if mal else '  ✅ grabador de madrugada: todo bien')
     return 1 if mal else 0
 
