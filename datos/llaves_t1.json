@@ -27188,7 +27188,7 @@
        "EmiZor"
       ],
       "",
-      "cobra: Sin límites 🇵🇪; cobra: Emi 🇲🇽; nadie siguió: ✅ Decidir"
+      "cobra: Sin límites 🇵🇪; cobra: emi 🇲🇽; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -27280,6 +27280,11 @@
    ],
    [
     "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vandu",
     "Cuartos",
     2000
    ]
@@ -29265,7 +29270,7 @@
        "Erian"
       ],
       "Agus",
-      "triple (3 bandas)"
+      "triple (3 bandas); Revivido: AGUS"
      ],
      [
       [
@@ -29356,11 +29361,11 @@
      ],
      [
       [
-       "Agus",
-       "Over"
+       "Over",
+       "Agus"
       ],
-      "Agus",
-      ""
+      "Over",
+      "cupo cedido: siguió AGUS; cobra: OVER"
      ]
     ],
     "r": "Semifinales"
@@ -29397,7 +29402,7 @@
    [
     "Agus",
     "Campeón",
-    10000
+    10250
    ],
    [
     "Masino",
@@ -31647,7 +31652,7 @@
        "Rodas"
       ],
       "LRS",
-      "Walk-in 1: Lrs🇦🇷"
+      "Walk-in 1: LRS"
      ]
     ],
     "r": "Semifinales"
@@ -31700,6 +31705,11 @@
    ],
    [
     "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Mosquitrap 🦟",
     "Cuartos",
     2000
    ],
@@ -32040,7 +32050,7 @@
        "Dominick"
       ],
       "NXUZ",
-      "Walk-in 1: Nexuz; Walk-in 1: Dominick 🇵🇪"
+      "Walk-in 1: Nexuz; Walk-in 1: DOMINICK 🇵🇪"
      ]
     ],
     "r": "Semifinales"
@@ -32077,6 +32087,11 @@
     3500
    ],
    [
+    "CrisZJ",
+    "Cuartos",
+    2000
+   ],
+   [
     "Elbesaabuelas",
     "Cuartos",
     2000
@@ -32093,6 +32108,11 @@
    ],
    [
     "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Misterioso",
     "Cuartos",
     2000
    ],
@@ -44226,6 +44246,11 @@
     "Zanz",
     "Octavos",
     1250
+   ],
+   [
+    "lil monja",
+    "Octavos",
+    1250
    ]
   ],
   "ver": {
@@ -45014,7 +45039,7 @@
        "Xclusivo"
       ],
       "Drexx",
-      "Walk-in 1: xclusivo🇧🇿"
+      "Walk-in 1: xclusivo🇺🇸"
      ]
     ],
     "r": "Semifinales"
@@ -45052,6 +45077,11 @@
    ],
    [
     "Crk",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jupiter",
     "Cuartos",
     2000
    ],
@@ -48452,10 +48482,10 @@
     "b": [
      [
       [
-       "Mito",
+       "Lizeninn",
        "Keider"
       ],
-      "Mito",
+      "Lizeninn",
       ""
      ],
      [
@@ -48493,7 +48523,7 @@
      [
       [
        "Valen",
-       "0223 🇧🇧",
+       "Geoka",
        "NC"
       ],
       "Valen",
@@ -48549,10 +48579,10 @@
      ],
      [
       [
-       "Mito",
+       "Lizeninn",
        "Dobell"
       ],
-      "Mito",
+      "Lizeninn",
       "ganador: ✅ Decidir"
      ]
     ],
@@ -48568,7 +48598,7 @@
        "Colesito"
       ],
       "Deko",
-      "triple (4 bandas); Walk-in 2: deko 🇦🇷; Walk-in 2: Kravitz 🇨🇷"
+      "triple (4 bandas); Walk-in 2: Deko 🇦🇷; Walk-in 2: Kravitz 🇨🇺"
      ],
      [
       [
@@ -48643,14 +48673,14 @@
     2500
    ],
    [
+    "Lizeninn",
+    "Cuartos",
+    2500
+   ],
+   [
     "Kravitz",
     "Semifinal",
     1312
-   ],
-   [
-    "0223 🇧🇧",
-    "Octavos",
-    1250
    ],
    [
     "ADEUXE🇨🇦",
@@ -48664,6 +48694,11 @@
    ],
    [
     "Garxzii",
+    "Octavos",
+    1250
+   ],
+   [
+    "Geoka",
     "Octavos",
     1250
    ],
@@ -49548,7 +49583,7 @@
      [
       [
        "Jupiter",
-       "Mito"
+       "Lizeninn"
       ],
       "Jupiter",
       ""
@@ -49572,7 +49607,7 @@
      [
       [
        "Verc",
-       "0223 🇧🇧"
+       "Geoka"
       ],
       "Verc",
       ""
@@ -49620,7 +49655,7 @@
        "Deko"
       ],
       "NC",
-      "Walk-in 1: nc🇰🇷; Walk-in 1: deko 🇦🇷"
+      "Walk-in 1: nc🇲🇿; Walk-in 1: Deko 🇦🇷"
      ],
      [
       [
@@ -49727,11 +49762,6 @@
     2250
    ],
    [
-    "0223 🇧🇧",
-    "Octavos",
-    1250
-   ],
-   [
     "AbrahamSRRL",
     "Octavos",
     1250
@@ -49742,17 +49772,32 @@
     1250
    ],
    [
+    "Delux",
+    "Octavos",
+    1250
+   ],
+   [
     "Drexx",
     "Octavos",
     1250
    ],
    [
-    "Miniboy",
+    "Geoka",
     "Octavos",
     1250
    ],
    [
-    "Mito",
+    "Kourier",
+    "Octavos",
+    1250
+   ],
+   [
+    "Lizeninn",
+    "Octavos",
+    1250
+   ],
+   [
+    "Miniboy",
     "Octavos",
     1250
    ],
@@ -49763,6 +49808,11 @@
    ],
    [
     "Sentpa",
+    "Octavos",
+    1250
+   ],
+   [
+    "Soneto",
     "Octavos",
     1250
    ]
@@ -60754,6 +60804,11 @@
     1250
    ],
    [
+    "Mathhias",
+    "Octavos",
+    1250
+   ],
+   [
     "Player",
     "Octavos",
     1250
@@ -66149,8 +66204,8 @@
        "AbrahamH",
        "alejoz"
       ],
-      "",
-      "sin campeón: ✅ Decidir (los dos finalistas cobran el promedio de 1.º y 2.º)"
+      "AbrahamH",
+      "campeón: ✅ Decidir (Dlx eligió a Abraham)"
      ]
     ],
     "r": "Final"
@@ -66160,13 +66215,13 @@
   "tabla": [
    [
     "AbrahamH",
-    "Subcampeón",
-    4375
+    "Campeón",
+    5000
    ],
    [
     "alejoz",
     "Subcampeón",
-    4375
+    3750
    ],
    [
     "Chop",
@@ -67013,6 +67068,11 @@
    ],
    [
     "Dynoco",
+    "Octavos",
+    1250
+   ],
+   [
+    "LENIX",
     "Octavos",
     1250
    ],
@@ -75691,6 +75751,11 @@
     2000
    ],
    [
+    "Mknoli",
+    "Cuartos",
+    2000
+   ],
+   [
     "Astral",
     "Octavos",
     625
@@ -76869,6 +76934,11 @@
    ],
    [
     "Leyenda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MAT MC",
     "Cuartos",
     2000
    ],
@@ -78237,6 +78307,11 @@
    ],
    [
     "Trelok",
+    "Octavos",
+    1250
+   ],
+   [
+    "Valen",
     "Octavos",
     1250
    ],
@@ -80631,6 +80706,11 @@
    ],
    [
     "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Guess",
     "Cuartos",
     2000
    ],
@@ -84523,7 +84603,17 @@
     1250
    ],
    [
+    "Molusco",
+    "Octavos",
+    1250
+   ],
+   [
     "Monet",
+    "Octavos",
+    1250
+   ],
+   [
+    "NC",
     "Octavos",
     1250
    ],
@@ -86235,6 +86325,11 @@
    ],
    [
     "Dominick",
+    "Octavos",
+    1250
+   ],
+   [
+    "Marto AR",
     "Octavos",
     1250
    ],
@@ -88062,6 +88157,11 @@
     2000
    ],
    [
+    "NC",
+    "Cuartos",
+    2000
+   ],
+   [
     "ONZASS",
     "Semifinal",
     1750
@@ -89622,84 +89722,6 @@
    "v": 1
   }
  },
- "836": {
-  "dia": "2026-12-24",
-  "escala": "4-7",
-  "fecha": "24/12",
-  "links": [
-   "https://discord.com/channels/1468472442925092958/1487206164864438513/1585834586687152221"
-  ],
-  "n": 836,
-  "nombre": "Jardin e Inframundo",
-  "participantes": 4,
-  "rondas": [
-   {
-    "b": [
-     [
-      [
-       "Adriagner",
-       "EIDP"
-      ],
-      "Adriagner",
-      ""
-     ]
-    ],
-    "r": "Cuartos"
-   },
-   {
-    "b": [
-     [
-      [
-       "Neo",
-       "Adriagner"
-      ],
-      "Neo",
-      "Walk-in 1: Neo 🇦🇷"
-     ]
-    ],
-    "r": "Semifinales"
-   },
-   {
-    "b": [
-     [
-      [
-       "Neo",
-       "Valen"
-      ],
-      "Neo",
-      "ganador según #veredictos; Walk-in 2: Kibak🇦🇷"
-     ]
-    ],
-    "r": "Final"
-   }
-  ],
-  "sv": "FFA",
-  "tabla": [
-   [
-    "Adriagner",
-    "Semifinal",
-    2625
-   ],
-   [
-    "Neo",
-    "Campeón",
-    2500
-   ],
-   [
-    "EIDP",
-    "Cuartos",
-    1250
-   ],
-   [
-    "Valen",
-    "Subcampeón",
-    937
-   ]
-  ],
-  "ver": {
-   "v": 1
-  }
- },
  "837": {
   "dia": "2026-12-24",
   "escala": "8-15",
@@ -89846,7 +89868,7 @@
   ],
   "n": 838,
   "nombre": "DISCORD TIENE LETRA VOL 1",
-  "participantes": 27,
+  "participantes": 23,
   "rondas": [
    {
     "b": [
@@ -89856,7 +89878,7 @@
        "Dios"
       ],
       "Agus",
-      "ganador según #veredictos; Revivido: Agus🇦🇷"
+      ""
      ],
      [
       [
@@ -89872,38 +89894,6 @@
        "Badterne"
       ],
       "Tynoco",
-      ""
-     ],
-     [
-      [
-       "Dynoco",
-       "Agus"
-      ],
-      "Dynoco",
-      ""
-     ],
-     [
-      [
-       "LAST",
-       "Agus"
-      ],
-      "LAST",
-      ""
-     ],
-     [
-      [
-       "OG",
-       "Gian"
-      ],
-      "OG",
-      ""
-     ],
-     [
-      [
-       "Over",
-       "Molusco"
-      ],
-      "Over",
       ""
      ],
      [
@@ -89944,7 +89934,44 @@
        "Julda"
       ],
       "",
-      "cobra: SONIC_DORADITO; cobra: Julda🇨🇴; nadie siguió: ✅ Decidir"
+      "cobra: SONIC_DORADITO; cobra: Julda 🇨🇴; nadie siguió: ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dynoco",
+       "Agus"
+      ],
+      "Dynoco",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Agus"
+      ],
+      "LAST",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Gian"
+      ],
+      "OG",
+      "Walk-in 1: OG🇻🇪"
+     ],
+     [
+      [
+       "Over",
+       "Molusco"
+      ],
+      "Over",
+      "Walk-in 1: MR STILL; Walk-in 1: Molusco 🇦🇷"
      ]
     ],
     "r": "Cuartos"
@@ -89953,101 +89980,61 @@
     "b": [
      [
       [
-       "STILL",
-       "OG"
-      ],
-      "STILL",
-      "ganador según #veredictos; cobra: STILL; sin final: ✅ Decidir (la llave llega sólo a las semis)"
-     ],
-     [
-      [
        "Dynoco",
-       "LAST, 1503288623544401930>"
+       "LAST"
       ],
-      "",
-      "cobra: Dynoco 🇦🇷; cobra: LAST <@&1503288623544401930>; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+      "Dynoco",
+      ""
      ],
      [
       [
        "Over",
-       "DYNOCO CAMPEON: MR STILL BALLIN"
+       "OG"
       ],
-      "",
-      "cobra: MR STILL; cobra: DYNOCO CAMPEON: MR STILL BALLIN; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+      "Over",
+      ""
      ]
     ],
     "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Over",
+       "Dynoco"
+      ],
+      "Over",
+      ""
+     ]
+    ],
+    "r": "Final"
    }
   ],
   "sv": "FFA",
   "tabla": [
    [
-    "DYNOCO CAMPEON: MR STILL BALLIN",
-    "Semifinal",
-    5250
-   ],
-   [
     "Dynoco",
-    "Semifinal",
-    5250
+    "Subcampeón",
+    7500
    ],
    [
-    "OG",
+    "LAST",
     "Semifinal",
     5250
    ],
    [
     "Over",
-    "Semifinal",
-    5250
+    "Campeón",
+    5000
    ],
    [
-    "STILL",
+    "OG",
     "Semifinal",
-    5250
+    2625
    ],
    [
     "Agus",
-    "Cuartos",
-    3750
-   ],
-   [
-    "1503288623544401930>",
-    "Semifinal",
-    2625
-   ],
-   [
-    "LAST",
-    "Semifinal",
-    2625
-   ],
-   [
-    "Adriagner",
-    "Cuartos",
-    2500
-   ],
-   [
-    "Badterne",
-    "Cuartos",
-    2500
-   ],
-   [
-    "Dios",
-    "Cuartos",
-    2500
-   ],
-   [
-    "EIDP",
-    "Cuartos",
-    2500
-   ],
-   [
-    "Ezias🥈✒️🧢🐍",
-    "Cuartos",
-    2500
-   ],
-   [
-    "GHV",
     "Cuartos",
     2500
    ],
@@ -90057,44 +90044,74 @@
     2500
    ],
    [
+    "Adriagner",
+    "Octavos",
+    1250
+   ],
+   [
+    "Badterne",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dios",
+    "Octavos",
+    1250
+   ],
+   [
+    "EIDP",
+    "Octavos",
+    1250
+   ],
+   [
+    "Ezias🥈✒️🧢🐍",
+    "Octavos",
+    1250
+   ],
+   [
+    "GHV",
+    "Octavos",
+    1250
+   ],
+   [
     "Julda",
-    "Cuartos",
-    2500
+    "Octavos",
+    1250
    ],
    [
     "Molusco",
     "Cuartos",
-    2500
+    1250
    ],
    [
     "Player",
-    "Cuartos",
-    2500
+    "Octavos",
+    1250
    ],
    [
     "SONIC_DORADITO",
-    "Cuartos",
-    2500
+    "Octavos",
+    1250
    ],
    [
     "Teito",
-    "Cuartos",
-    2500
+    "Octavos",
+    1250
    ],
    [
     "Xervoe",
-    "Cuartos",
-    2500
+    "Octavos",
+    1250
    ],
    [
     "ov",
-    "Cuartos",
-    2500
+    "Octavos",
+    1250
    ],
    [
     "romeo",
-    "Cuartos",
-    2500
+    "Octavos",
+    1250
    ]
   ],
   "ver": {
@@ -90256,16 +90273,16 @@
      ],
      [
       [
-       "anti fleiva dc🇮🇶",
+       "Soulb",
        "Neo"
       ],
-      "anti fleiva dc🇮🇶",
+      "Soulb",
       ""
      ],
      [
       [
        "Makmah",
-       "Number VE"
+       "Molusco"
       ],
       "Makmah",
       ""
@@ -90318,7 +90335,7 @@
      [
       [
        "EIDP",
-       "anti fleiva dc🇮🇶"
+       "Soulb"
       ],
       "EIDP",
       ""
@@ -90408,12 +90425,17 @@
     5125
    ],
    [
+    "Andy",
+    "Cuartos",
+    2500
+   ],
+   [
     "Makmah",
     "Cuartos",
     2500
    ],
    [
-    "anti fleiva dc🇮🇶",
+    "Soulb",
     "Cuartos",
     2500
    ],
@@ -90448,12 +90470,12 @@
     1250
    ],
    [
-    "Neo",
+    "Molusco",
     "Octavos",
     1250
    ],
    [
-    "Number VE",
+    "Neo",
     "Octavos",
     1250
    ],

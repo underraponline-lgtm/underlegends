@@ -235,6 +235,12 @@
    "nombre": "LA MISIÓN DEL MONJE",
    "sv": "DDF"
   },
+  "487": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "19/10",
+   "nombre": "__ FREESTYLE LEAGUE __",
+   "sv": "FFA"
+  },
   "488": {
    "cuando": "2026-11-09T23:22:59+00:00",
    "fecha": "19/10",
@@ -265,6 +271,12 @@
    "nombre": "19 CUP - FUTCARD EDITION VOL.3",
    "sv": "DDF"
   },
+  "496": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "21/10",
+   "nombre": "SNAKE INSIGNIA 6 8",
+   "sv": "SR"
+  },
   "497": {
    "cuando": "2026-11-06T00:10:39+00:00",
    "fecha": "21/10",
@@ -287,6 +299,18 @@
    "cuando": "2026-11-05T22:13:05+00:00",
    "fecha": "23/10",
    "nombre": "19 CUP FUTCARD EDICIÓN 5",
+   "sv": "DDF"
+  },
+  "507": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "23/10",
+   "nombre": "GRISELDA RECORDS VOL. 3",
+   "sv": "DDF"
+  },
+  "510": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "24/10",
+   "nombre": "GRISELDA RECORDS VOL. 4",
    "sv": "DDF"
   },
   "514": {
@@ -349,11 +373,23 @@
    "nombre": "PANDILLAS NO VAMOS A TAGUEAR NI A ESPERAR A NADIE VOL 2",
    "sv": "CH"
   },
+  "572": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "26/10",
+   "nombre": "MINUTOS A SANGRE - D3ATHROW EN VIVO VOL 3",
+   "sv": "CH"
+  },
   "573": {
    "cuando": "2026-11-06T01:40:22+00:00",
    "fecha": "02/11",
    "nombre": "COMPE ATERRADORA",
    "sv": "CH"
+  },
+  "577": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "07/11",
+   "nombre": "ZONA MORTAL",
+   "sv": "DDF"
   },
   "580": {
    "cuando": "2026-12-02T19:40:18+00:00",
@@ -361,11 +397,23 @@
    "nombre": "LLAVES PARA LA DISCORD STYLE 17",
    "sv": "DDS"
   },
+  "595": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "09/11",
+   "nombre": "__ JKWODJAKB V.1 __",
+   "sv": "FFA"
+  },
   "597": {
    "cuando": "2026-12-02T19:40:18+00:00",
    "fecha": "09/11",
    "nombre": "RED BULL COLOMBIA",
    "sv": "LKR"
+  },
+  "600": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "09/11",
+   "nombre": "TORNEO CLANDESTINO V.1",
+   "sv": "FFA"
   },
   "617": {
    "cuando": "2026-12-19T23:39:04+00:00",
@@ -403,6 +451,12 @@
    "nombre": "(sin titulo)",
    "sv": "LKR"
   },
+  "664": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "19/11",
+   "nombre": "CHOP COMPE CHILL V.1",
+   "sv": "CH"
+  },
   "670": {
    "cuando": "2026-12-19T19:46:48+00:00",
    "fecha": "27/09",
@@ -420,6 +474,18 @@
    "fecha": "22/11",
    "nombre": "GRAND THEFT AUTO",
    "sv": "UFLUC"
+  },
+  "695": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "05/10",
+   "nombre": "(sin titulo)",
+   "sv": "DDS"
+  },
+  "700": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "26/11",
+   "nombre": "EL PARAISO DEL INFRAMUNDO",
+   "sv": "DDF"
   },
   "713": {
    "cuando": "2026-12-19T19:46:48+00:00",
@@ -475,10 +541,22 @@
    "nombre": "UWC NACIONAL TRICOLOR",
    "sv": "UFLUC"
   },
+  "749": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "04/12",
+   "nombre": "Zamo cup",
+   "sv": "FVS"
+  },
   "754": {
    "cuando": "2026-12-19T19:46:48+00:00",
    "fecha": "05/12",
    "nombre": "𓆩 UWC SUPRANACIONAL PERÚ T1 𓆪",
+   "sv": "UFLUC"
+  },
+  "757": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "05/12",
+   "nombre": "NOMBRE COMPETENCIA",
    "sv": "UFLUC"
   },
   "758": {
@@ -499,10 +577,22 @@
    "nombre": "- RED BULL MÉXICO -",
    "sv": "FRZ"
   },
+  "764": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "06/12",
+   "nombre": "KOM VOL.14",
+   "sv": "FFA"
+  },
   "771": {
    "cuando": "2026-12-20T00:15:00+00:00",
    "fecha": "08/12",
    "nombre": "FVS MATHIAS CUP SOCOPO",
+   "sv": "FVS"
+  },
+  "780": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "11/12",
+   "nombre": "El torneo de Carlos",
    "sv": "FVS"
   },
   "782": {
@@ -553,17 +643,47 @@
    "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
    "sv": "WOF"
   },
+  "803": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "16/12",
+   "nombre": "DISCORD TIENE LETRA BORN AGAIN IV",
+   "sv": "FFA"
+  },
   "804": {
    "cuando": "2026-12-19T19:46:48+00:00",
    "fecha": "17/12",
    "nombre": "REGIONAL LA HABANA CARIMEX T2",
    "sv": "UFLUC"
   },
+  "812": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "27/11",
+   "nombre": "(sin titulo)",
+   "sv": "WOF"
+  },
   "824": {
    "cuando": "2026-12-20T00:38:45+00:00",
    "fecha": "19/12",
    "nombre": "COMPE DE FREESTYLE",
    "sv": "WOF"
+  },
+  "826": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "18/12",
+   "nombre": "Opening Especial Pashion 5",
+   "sv": "ACAD"
+  },
+  "838": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "27/11",
+   "nombre": "DISCORD TIENE LETRA VOL 1",
+   "sv": "FFA"
+  },
+  "840": {
+   "cuando": "2026-12-26T16:10:46+00:00",
+   "fecha": "25/12",
+   "nombre": "dragon fire SHONEN VERSE BATTLES fire dragon",
+   "sv": "FFA"
   },
   "nuevo:- FMS CHILE -|FRZ|01/10": {
    "cuando": "2026-10-15T05:00:11+00:00",

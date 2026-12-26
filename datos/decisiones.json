@@ -5044,7 +5044,7 @@
   }
  },
  "sacados_quien": {
-  "adriagner": 607,
+  "adriagner": 836,
   "goblin": 607,
   "miniboy": 607,
   "sourlate": 605,
@@ -5056,7 +5056,7 @@
   "delux": 534,
   "zignos": 730,
   "verc": 538,
-  "neo": 555,
+  "neo": 836,
   "six": 680,
   "colesito": 730,
   "og": 534,
@@ -5104,7 +5104,9 @@
   "lrs": 730,
   "status": 730,
   "agus": 755,
-  "aron": 755
+  "aron": 755,
+  "eidp": 836,
+  "valen": 836
  },
  "ligas_fin": [
   {

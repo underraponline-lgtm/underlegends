@@ -15785,6 +15785,11 @@
     "Vandu",
     "Guess",
     "Vandu"
+   ],
+   [
+    "Sin Limites",
+    "EmiZor",
+    ""
    ]
   ],
   "ev_antes": {
@@ -15793,7 +15798,7 @@
    "Molusco": 16
   },
   "fecha": "19/10",
-  "firma": "77947f6374c19094",
+  "firma": "6237c39d2be82842",
   "msg": "1561607804798898179",
   "nombre": "__ FREESTYLE LEAGUE __",
   "num": 487,
@@ -15831,6 +15836,21 @@
    ],
    [
     "Guess",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "EmiZor",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vandu",
     "Cuartos",
     2000
    ]
@@ -18496,9 +18516,9 @@
     "Masino"
    ],
    [
-    "Agus",
     "Over",
-    "Agus"
+    "Agus",
+    "Over"
    ],
    [
     "Over",
@@ -18533,7 +18553,7 @@
    "Velatz": 38
   },
   "fecha": "21/10",
-  "firma": "f8d0205aabd976fe",
+  "firma": "8b4f08568fded410",
   "msg": "1562607463755161734",
   "nombre": "SNAKE INSIGNIA 6 8",
   "num": 496,
@@ -18547,7 +18567,7 @@
    [
     "Agus",
     "Campeón",
-    10000
+    10250
    ],
    [
     "Masino",
@@ -36920,7 +36940,7 @@
    "Xclusivo": 23
   },
   "fecha": "07/11",
-  "firma": "727c671b5f2d1af9",
+  "firma": "d4dab1670755f07d",
   "msg": "1568746606562509004",
   "nombre": "ZONA MORTAL",
   "num": 577,
@@ -36963,6 +36983,11 @@
    ],
    [
     "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Jupiter",
     "Cuartos",
     2000
    ],
@@ -40802,9 +40827,9 @@
   "canal": "1468472443843776659",
   "duelos": [
    [
-    "Mito",
+    "Lizeninn",
     "Keider",
-    "Mito"
+    "Lizeninn"
    ],
    [
     "Calíz",
@@ -40828,7 +40853,7 @@
    ],
    [
     "Valen",
-    "0223 🇧🇧",
+    "Geoka",
     "Valen"
    ],
    [
@@ -40902,9 +40927,9 @@
     "Deko"
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Dobell",
-    "Mito"
+    "Lizeninn"
    ]
   ],
   "ev_antes": {
@@ -40928,7 +40953,7 @@
    "Xclusivo": 26
   },
   "fecha": "09/11",
-  "firma": "25d85bd4d21fe542",
+  "firma": "801023700f6cbf2d",
   "msg": "1569448001989251545",
   "nombre": "__ JKWODJAKB V.1 __",
   "num": 595,
@@ -40985,6 +41010,11 @@
     2500
    ],
    [
+    "Lizeninn",
+    "Cuartos",
+    2500
+   ],
+   [
     "Kravitz",
     "Semifinal",
     1312
@@ -41015,7 +41045,7 @@
     1250
    ],
    [
-    "0223 🇧🇧",
+    "Geoka",
     "Octavos",
     1250
    ],
@@ -41453,7 +41483,7 @@
   "duelos": [
    [
     "Jupiter",
-    "Mito",
+    "Lizeninn",
     "Jupiter"
    ],
    [
@@ -41462,13 +41492,13 @@
     "yinn"
    ],
    [
-    "dyz🇨🇱",
+    "Dyzz",
     "Miniboy",
-    "dyz🇨🇱"
+    "Dyzz"
    ],
    [
     "Verc",
-    "0223 🇧🇧",
+    "Geoka",
     "Verc"
    ],
    [
@@ -41500,6 +41530,11 @@
     "Guess",
     "Dyzz",
     "Guess"
+   ],
+   [
+    "Dyzz",
+    "NC",
+    "Dyzz"
    ],
    [
     "yinn",
@@ -41536,7 +41571,7 @@
    "yinn": 33
   },
   "fecha": "09/11",
-  "firma": "8c7ceaa56bdafaa4",
+  "firma": "6140699aadf0c436",
   "msg": "1569560949965197485",
   "nombre": "TORNEO CLANDESTINO V.1",
   "num": 600,
@@ -41559,13 +41594,8 @@
    ],
    [
     "Dyzz",
-    "Semifinal",
-    5250
-   ],
-   [
-    "NC",
-    "Semifinal",
-    2625
+    "Tercero",
+    6000
    ],
    [
     "Jupiter",
@@ -41583,12 +41613,17 @@
     2500
    ],
    [
+    "NC",
+    "Cuarto",
+    2250
+   ],
+   [
     "Deko",
     "Cuartos",
     1250
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Octavos",
     1250
    ],
@@ -41603,7 +41638,7 @@
     1250
    ],
    [
-    "0223 🇧🇧",
+    "Geoka",
     "Octavos",
     1250
    ],
@@ -41619,6 +41654,21 @@
    ],
    [
     "Number VE",
+    "Octavos",
+    1250
+   ],
+   [
+    "Soneto",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kourier",
+    "Octavos",
+    1250
+   ],
+   [
+    "Delux",
     "Octavos",
     1250
    ]
