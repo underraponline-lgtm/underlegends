@@ -70,6 +70,7 @@ import { Guardia } from './guardia.js';
 // 🐉 los drops salvajes (15/12/2026): cuándo se prende el chat general de un socio (el drop vive en el Worker)
 import { DropsChat } from './drops_chat.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
+import { CheckInscripciones } from './check_insc.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
 import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
 import { Presentate, PanelAbajo } from './presentate.js';
@@ -1506,8 +1507,17 @@ client.once(Events.ClientReady, async () => {
     new DropsChat({ client, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar }).arrancar();
     anotar('🐉 drops del chat: prendido (DROPS_CHAT=0 lo apaga)');
   }
+  // ✅ el check de las inscripciones (check_insc.js): APAGADO hasta que `datos/check_insc.json` lo prenda. Necesita leer el texto, que
+  // hoy pide el recibidor: sin él no arranca, y no se suma ningún permiso nuevo
+  let check = null;
+  if (E.CHECK_INSC !== '0' && (RECIBIDOR || PRESENTATE)) {
+    check = new CheckInscripciones({ client, token: E.DISCORD_TOKEN, anotar });
+    client.on(Events.MessageCreate, (m) => { check.recibir(m); });
+    check.arrancar();
+    anotar('✅ check de inscripciones: listo, manda datos/check_insc.json (CHECK_INSC=0 lo saca)');
+  }
   if (MENCION) {
-    const menciones = new Menciones({ client, token: E.DISCORD_TOKEN, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar });
+    const menciones = new Menciones({ client, token: E.DISCORD_TOKEN, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar, check });
     client.on(Events.MessageCreate, (m) => { menciones.recibir(m); });
     anotar('💬 @ULAYA card / vs: prendido (MENCION=0 lo apaga)');
   }

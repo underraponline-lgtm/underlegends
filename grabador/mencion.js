@@ -5,6 +5,7 @@
 //   @ULAYA vs @alguien         tú contra esa persona (como /versus); `@ULAYA vs @a @b`, a contra b
 //   @ULAYA vs @alguien país    con la carta elegida: servidor, temporada, competitiva o país
 //   @ULAYA ayuda               qué se puede pedir
+//   @ULAYA ¿y mi check?        por qué el sello de su inscripción brilla o no (check_insc.js; sólo donde está prendido)
 //
 // ⚠️ SIN MESSAGE CONTENT, A PROPÓSITO. El cliente pide GuildMessages, que no es privilegiado: Discord manda todos los
 // mensajes con el texto vacío, SALVO los que mencionan al bot. Así se escucha sólo lo que le escriben a ULAYA y la
@@ -71,8 +72,8 @@ export function cuerpo(msg, aQue) {
 const aviso = (txt) => ({ flags: 32768, components: [{ type: 17, components: [{ type: 10, content: txt }] }] });
 
 export class Menciones {
-  constructor({ client, token, vigia, clave, anotar }) {
-    Object.assign(this, { client, token, vigia, clave, anotar: anotar || (() => {}) });
+  constructor({ client, token, vigia, clave, anotar, check }) {
+    Object.assign(this, { client, token, vigia, clave, check, anotar: anotar || (() => {}) });
     this.ultima = new Map();
   }
 
@@ -85,7 +86,8 @@ export class Menciones {
       const rol = m.guild.roles.botRoleFor ? m.guild.roles.botRoleFor(yo) : null;
       if (!m.mentions.users.has(yo) && !(rol && m.mentions.roles.has(rol.id))) return;
       const p = leerMencion(m.content, yo, rol && rol.id);
-      if (!p) return;
+      const deCheck = !p && this.check ? await this.check.contestar(m) : null;
+      if (!p && !deCheck) return;
       const yoMiembro = m.guild.members.me;
       const perm = yoMiembro && m.channel && m.channel.permissionsFor ? m.channel.permissionsFor(yoMiembro) : null;
       if (!perm || !perm.has(PERMISOS)) return;
@@ -93,6 +95,7 @@ export class Menciones {
       if (ahora - (this.ultima.get(m.author.id) || 0) < ENTRE_MS) return;
       this.ultima.set(m.author.id, ahora);
       if (this.ultima.size > 5000) this.ultima.delete(this.ultima.keys().next().value);
+      if (deCheck) return this.publicar(m, deCheck, false);
       if (p.cmd === 'ayuda') return this.publicar(m, aviso(AYUDA), true);
       if (p.cmd === 'falta_rival') return this.publicar(m, aviso('¿Contra quién? Menciónalo: `@ULAYA vs @alguien`.'), true);
       const otros = [p.quien, p.rival, p.contra].filter(Boolean).map((id) => {
