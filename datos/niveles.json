@@ -1,5 +1,5 @@
 {
- "_leeme": "El nivel de cada servidor de la Liga (Tier 1: suma al ranking; 2: sólo el calendario; 3: su página, sus ligas y sus eventos promocionados, sin sumar). Lo elige Dlx en el Dashboard; sin elegir, el `tier` de datos/servidores.json, y si no, Tier 1. Lo escribe bot/tiers.py y lo leen el lector de llaves y las ligas. El puntaje de cada uno NO va acá: va al Dashboard.",
+ "_leeme": "El nivel de cada servidor de la Liga (Tier 1: suma al ranking; 2: sólo el calendario; 3: su página, sus ligas y sus eventos promocionados, sin sumar; 4: sólo reconocido, se lee y no se muestra). Lo elige Dlx en el Dashboard; sin elegir, el `tier` de datos/servidores.json, y si no, Tier 1. Lo escribe bot/tiers.py y lo leen el lector de llaves y las ligas. El puntaje de cada uno NO va acá: va al Dashboard.",
  "niveles": {
   "ACAD": 2,
   "CEU": 3,
@@ -11,7 +11,7 @@
   "DW": 3,
   "FDS": 3,
   "FFA": 1,
-  "FFS": 3,
+  "FFS": 4,
   "FMS": 3,
   "FRE": 3,
   "FRZ": 2,
@@ -125,13 +125,13 @@
    "perfil": true
   },
   "FFS": {
-   "pagina": true,
-   "calendario": true,
-   "ligas": true,
-   "panel": true,
-   "suma": true,
+   "pagina": false,
+   "calendario": false,
+   "ligas": false,
+   "panel": false,
+   "suma": false,
    "competitivo": false,
-   "duelos": true,
+   "duelos": false,
    "perfil": false
   },
   "FMS": {
@@ -259,5 +259,26 @@
   "URBF": "2026-09-22",
   "WOF": "2026-11-22"
  },
- "alianza_bonus": []
+ "alianza_bonus": [],
+ "pausas": {
+  "FFS": {
+   "antes": {
+    "pagina": true,
+    "calendario": true,
+    "ligas": true,
+    "panel": true,
+    "suma": true,
+    "competitivo": false,
+    "duelos": true,
+    "perfil": false
+   },
+   "tier": 3,
+   "tramos": [
+    [
+     "2026-12-26T17:31:21Z",
+     null
+    ]
+   ]
+  }
+ }
 }
