@@ -27,6 +27,8 @@ import { PopTuVideo } from './tu_video.jsx';
 import { GrabadosGlobal } from './eventos_grabados.jsx';
 // 🎁 la prueba de 14 días del Premium, flotando abajo para quien puede reclamarla (01/12/2026, premium_flot.jsx)
 import { PruebaFlotante } from './premium_flot.jsx';
+// 🔎 la tarea de quien prueba la página, sólo para quien Dlx añadió (26/12/2026, probador.jsx)
+import { Probador } from './probador.jsx';
 import { FranjaMods } from './mods.jsx';
 import { BotonModsFlot } from './mods_herramientas.jsx';
 import { vistaMods } from './mods.js';
@@ -1239,6 +1241,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
       <Aislada reinicio={reinicio} n="Video"><VentanaVideo /></Aislada>
       <Aislada reinicio={reinicio} n="AvisoPromo"><AvisoPromo /></Aislada>
       <Aislada reinicio={reinicio} n="PruebaFlotante"><PruebaFlotante dc={yo.dc} pagina={pagina} sub={partes[1] || ''} /></Aislada>
+      <Aislada reinicio={reinicio} n="Probador"><Probador dc={yo.dc} pag={seccion} /></Aislada>
       <Aislada reinicio={reinicio} n="FichaHover"><FichaHover liga={liga} /></Aislada>
       {carta ? <Aislada reinicio={reinicio} key={'c' + carta} n="VisorCarta"><Suspense fallback={null}><VisorCarta liga={liga} dc={yo.dc} k={String(carta).split('|')[0]} inicial={String(carta).split('|')[1] || ''} onCerrar={cerrarCarta} /></Suspense></Aislada> : null}
     </div>

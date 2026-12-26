@@ -23,6 +23,7 @@ import { SueldoStaff } from './dash_sueldo.jsx';
 import { ExtraStaff } from './dash_extra.jsx';
 // 🧊 los organizadores y servidores que se frenan, en Pendientes (26/12/2026)
 import { DetalleFreno, FrenoNumeros, lineaFreno } from './dash_frenado.jsx';
+import { Probadores } from './dash_probadores.jsx';
 import { useNumero } from './anima.js';
 import { textoRol } from './roles.js';
 
@@ -5057,6 +5058,8 @@ const AREAS = [
   // 📸🗳️ PARA LOS VIDEOS (19/12/2026): la foto de cada rapero, y que el staff y la Directiva voten las rimas. Sólo el owner
   ['fotos', 'Fotos', 'M4 7h4l2-3h4l2 3h4v13H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7'],
   ['votacion', 'Votación', 'M4 12h16v8H4zM8 12V4h8v8M10 8l1.5 1.5L14 7'],
+  // 🔎 PROBADORES (26/12/2026): quién prueba la página, sus tareas y dónde se traban. Dlx y los admins (dash_probadores.jsx)
+  ['probadores', 'Probadores', 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13M15.5 15.5L20 20M8 10.5l2 2 3.5-3.5'],
 ];
 // 🗂️ LAS ÁREAS EN GRUPOS CON NOMBRE (21/11/2026, la maqueta «Mods y paneles», Dlx: «para los dashboard me
 // gustan los tableros»). En la compu, la barra de la izquierda con el nombre de cada grupo; en el teléfono, un solo botón
@@ -5066,7 +5069,7 @@ const GRUPOS_AREA = [
   ['Hoy', ['resumen', 'pendientes', 'salud']],
   ['La Liga', ['servidores', 'control', 'roles', 'amano']],
   ['Los videos', ['fotos', 'votacion']],
-  ['La página', ['web', 'numeros', 'historial']],
+  ['La página', ['web', 'numeros', 'probadores', 'historial']],
 ];
 // 🎨 la tinta que se lee sobre el color de un servidor (sale del payload): negra sobre los claros, blanca sobre el resto
 const tintaSobre = (hex) => {
@@ -5112,6 +5115,7 @@ const BUSCABLES = [
   ['Poner el Instagram de alguien (para invitarlo a colaborar en los reels)', 'amano', 'am-nuevo'],
   ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
   ['Los que se inscriben y no están verificados', 'numeros', 'nu-sinver'],
+  ['Probadores: a quién añadir y sus fechas', 'probadores', 'pb-hoy'], ['Probadores: dónde se traban', 'probadores', 'pb-res'], ['Las tareas de los probadores', 'probadores', 'pb-tareas'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
   ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['ULAYA opina: quién gana cada batalla y cómo aprende', 'web', 'aj-ulaya'], ['Invitar a quien escucha y no compite', 'web', 'aj-oyentes'], ['La IA de ULAYA: prenderla, apagarla y lo que no supo', 'web', 'aj-ulaya-ia'], ['El aviso de cada evento', 'web', 'aj-avisos'],
@@ -7162,7 +7166,9 @@ export function Dashboard({ dc, liga }) {
     numeros: ve('ajustes'), salud: ve('ajustes'), historial: ve('ajustes'), roles: ve('roles'),
     control: ve('reportes') || ve('ajustes') || ve('fondos'),
     // ✋ sólo si el objeto lo mandó: lo manda sólo al owner (un Worker de antes no lo trae, y el área no aparece)
-    amano: !!d.a_mano, fotos: !!d.a_mano, votacion: !!d.a_mano };
+    amano: !!d.a_mano, fotos: !!d.a_mano, votacion: !!d.a_mano,
+    // 🔎 por el rol y no por la tabla de permisos: el Worker pregunta lo mismo
+    probadores: (d.mis_roles || ['owner']).some((x) => x === 'owner' || x === 'admin') };
   const areaV = visibles[area] ? area : 'resumen';
   const subV = verSub[sub] ? sub : (SUBP.find(([k]) => verSub[k] && nSub0(k)) || SUBP.find(([k]) => verSub[k]) || ['quien'])[0];
   // lo que espera algo de ti, por cola
@@ -7449,6 +7455,8 @@ export function Dashboard({ dc, liga }) {
     vista = <FotosRaperos liga={liga} dir={(d.roles || {}).dir || []} lista={(d.decidir || {}).lista || []} sec={sec} />;
   } else if (areaV === 'votacion') {
     vista = <VotacionDueno sec={sec} />;
+  } else if (areaV === 'probadores') {
+    vista = <Probadores dir={(d.roles || {}).dir || []} sec={sec} nombreSecc={nombreSecc} />;
   } else if (areaV === 'roles') {
     vista = (
       <>

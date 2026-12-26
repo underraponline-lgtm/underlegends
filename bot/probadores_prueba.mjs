@@ -1,0 +1,188 @@
+// 🔎 La prueba de los probadores (26/12/2026, bot/probadores.js): vacío y cerrado de fábrica, aceptar es de cada uno, las tareas de a
+// una, los topes de lo que se guarda, los resultados de peor a mejor, las sugerencias con su razón, «olvidarme», mudar de cuenta y las
+// puertas del Worker: ni un usuario cualquiera ni un Moderador ven la lista ni lo que escribieron. node bot/probadores_prueba.mjs
+import * as P from './probadores.js';
+
+let fallas = 0, bien = 0;
+const ok = (c, t, extra) => {
+  if (c) { bien += 1; console.log('  ✅ ' + t); } else { fallas += 1; console.log('  🔴 ' + t + (extra !== undefined ? '\n     ' + JSON.stringify(extra).slice(0, 700) : '')); }
+};
+const ANA = '700000000000000001', BEA = '700000000000000002', CIRO = '700000000000000003', DANI = '700000000000000004', EVA = '700000000000000005';
+const DIA = 86400000;
+const et = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(t));
+
+// ── lo puro ──
+ok(P.esDelPanel(['owner']) && P.esDelPanel(['admin']) && !P.esDelPanel(['moderador', 'asistente']) && !P.esDelPanel([]) && !P.esDelPanel(null), 'sólo Dlx y los admins');
+ok(P.DE_FABRICA.length === 8 && new Set(P.DE_FABRICA.map((t) => t.id)).size === 8 && P.DE_FABRICA.every((t) => !t.s || P.SENALES.some((s) => s[0] === t.s)), 'ocho tareas de fábrica, y cada una se comprueba con algo que la página mide');
+const publico = JSON.stringify(P.DE_FABRICA);
+ok(!/\bjug|[—–]|beta|tester|fricci/i.test(publico) && !/\b(vos|tenés|podés|encontrá|buscá|abrí|mirá)(?![a-zá-ú])/i.test(publico), 'dichas de tú, sin jerga ni rayas largas, «competir» y no «jugar»');
+ok(P.diceQueCuesta('la página está muy complicada') && P.diceQueCuesta('no entiendo la web') && !P.diceQueCuesta('la página está linda') && !P.diceQueCuesta('ese beat es difícil'),
+  '«le cuesta» pide las dos cosas: que hable de la página y que diga que le cuesta');
+const [v1, m1] = P.validarTareas([{ id: 'llave', t: 'Abre una llave cualquiera.', s: 'llave' }, { id: 'llave', t: 'Otra con el mismo id.' }, { t: 'Una tarea nueva <b>.' }], P.DE_FABRICA, 1e12);
+ok(!m1 && v1[0].id === 'llave' && new Set(v1.map((x) => x.id)).size === 3 && v1[2].t === 'Una tarea nueva b.', 'el id lo pone el servidor: dos iguales no mezclan sus respuestas', v1);
+ok(P.validarTareas([], [])[1] && P.validarTareas([{ t: 'corta' }], [])[1] && P.validarTareas([{ t: 'Una tarea que vale.', s: 'inventada' }], [])[1]
+  && P.validarTareas(Array(13).fill({ t: 'Una tarea que vale.' }), [])[1], 'vacía, corta, con una comprobación que no existe o más de doce: no');
+const res = P.resultados([{ id: 'a', t: 'A' }, { id: 'b', t: 'B' }, { id: 'c', t: 'C' }],
+  [{ tarea: 'a', res: 'si', seg: 10 }, { tarea: 'a', res: 'si', seg: 30 }, { tarea: 'b', res: 'no', seg: 90, pag: 'inicio', quien: 'x' }, { tarea: 'b', res: 'si', seg: 50 }],
+  [{ tarea: 'b', tipo: 'trabo', pag: 'inicio', t: 1, tx: 'x', quien: 'x' }, { tarea: 'b', tipo: 'trabo', pag: 'inicio', t: 2, tx: 'y', quien: 'z' }]);
+ok(res.map((x) => x.id).join('') === 'bac' && res[0].si === 1 && res[0].no === 1 && res[0].seg === 50 && res[0].pags[0].join() === 'inicio,2' && res[1].seg === 20 && !('quien' in res[0].notas[0]), 'de peor a mejor, la que nadie hizo al final, y en cada página cuánta gente, no cuántas veces', res);
+
+let DatabaseSync = null;
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+if (!DatabaseSync) console.log('  ⓘ sin node:sqlite (Node ' + process.version + '): el objeto no se prueba');
+else {
+  const A = await import('./avisos.js');
+  const db = new DatabaseSync(':memory:');
+  let escritas = 0, kv = 0;
+  const sql = { exec(q, ...ps) {
+    const t = String(q).trim();
+    if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [], rowsWritten: 0 }; }
+    const st = db.prepare(t);
+    if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows, rowsWritten: 0 }; }
+    const r = st.run(...ps); escritas += Number(r.changes);
+    return { toArray: () => [], rowsWritten: Number(r.changes) };
+  } };
+  const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; } }, blockConcurrencyWhile: async (f) => f() },
+    { KV: { get: async () => null, put: async () => { kv += 1; } } });
+  await new Promise((r) => setTimeout(r, 5));
+  const pedir = async (ruta, d) => { const r = await o.fetch(new Request('https://avisos/' + ruta, { method: 'POST', body: JSON.stringify(d), headers: { 'content-type': 'application/json' } })); return r.json(); };
+  const due = (d) => pedir('dueno-probadores', Object.assign({ roles: ['owner'] }, d));
+  const yo = (quien, op, x) => pedir('probador', Object.assign({ quien, op }, x));
+  const hoy = et(Date.now()), dia = (n) => et(Date.now() + n * DIA);
+  const DIR = [[ANA, 'Ana'], [BEA, 'Bea'], [CIRO, 'Ciro'], [DANI, 'Dani'], [EVA, 'Eva']].map(([id, n]) => ({ k: n.toLowerCase(), n, id, a: {} }));
+  o.guardar('roles_dir', { t: 'x', dir: DIR });
+
+  // 🔌 de fábrica
+  let r = await due({ op: 'ver' });
+  ok(!r.prob.gente.length && r.prob.grupos.every((g) => !g.abierto && !g.desde) && r.prob.tareas.length === 8 && r.prob.fabrica === 1, 'de fábrica: nadie, los tres grupos cerrados y las ocho tareas', r);
+  ok(Object.values(r.prob.sug).every((x) => !x.length), 'sin datos, no sugiere a nadie: no inventa', r.prob.sug);
+  ok(P.tuyo(o, ANA) === undefined && !P.esProbador(o, ANA) && (await yo(ANA, 'aceptar')).error === 'no', 'quien no está en la lista no ve nada ni puede entrar solo');
+  const racha = await pedir('racha', { quien: ANA });
+  ok(racha.racha && !('prob' in racha), 'y a la página no le viaja nada de esto');
+
+  // ➕ añadir, y las fechas
+  ok((await due({ op: 'sumar', id: '700000000000000099', grupo: 1 })).error && (await due({ op: 'sumar', id: ANA, grupo: 4 })).error, 'sólo gente de la Lista, y un grupo que existe');
+  await due({ op: 'sumar', id: ANA, grupo: 1 }); await due({ op: 'sumar', id: BEA, grupo: 1 }); r = await due({ op: 'sumar', id: CIRO, grupo: 2 });
+  ok(r.prob.gente.length === 3 && r.prob.gente.every((x) => x.e === 'invitado'), 'añadir no activa nada: quedan como invitados', r.prob.gente);
+  ok(P.tuyo(o, ANA).e === 'cerrado' && (await yo(ANA, 'aceptar')).error === 'cerrado', 'con el grupo sin fechas no se puede empezar');
+  ok((await due({ op: 'fechas', grupo: 1, desde: hoy, hasta: '' })).error && (await due({ op: 'fechas', grupo: 1, desde: dia(3), hasta: hoy })).error
+    && (await due({ op: 'fechas', grupo: 1, desde: '2027-02-31', hasta: '2027-03-02' })).error && (await due({ op: 'fechas', grupo: 1, desde: hoy, hasta: dia(60) })).error, 'fechas a medias, al revés, que no existen o de dos meses: no');
+  await due({ op: 'fechas', grupo: 1, desde: hoy, hasta: hoy }); r = await due({ op: 'fechas', grupo: 2, desde: dia(5), hasta: dia(9) });
+  ok(r.prob.grupos[0].abierto && !r.prob.grupos[1].abierto && P.tuyo(o, CIRO).d === dia(5), 'un grupo de un solo día está abierto ese día; al que espera se le dice cuándo', r.prob.grupos);
+
+  // ✋ aceptar es de cada uno
+  ok(P.tuyo(o, ANA).e === 'invitado' && !P.esProbador(o, ANA), 'abierto e invitado: todavía no es probador');
+  r = await yo(ANA, 'aceptar');
+  ok(r.prob.e === 'va' && r.prob.i === 1 && r.prob.n === 8 && r.prob.id === 'proximo' && P.esProbador(o, ANA) && !P.esProbador(o, BEA) && !P.esProbador(o, CIRO), 'al aceptar ve su primera tarea, y sólo entonces es probador', r);
+  ok((await pedir('racha', { quien: ANA })).prob.t === P.DE_FABRICA[0].t, 'su tarea viaja en el pedido que la página ya hace');
+
+  // 📋 las tareas, de a una
+  ok((await yo(ANA, 'si', { tarea: 'llave' })).error === 'otra' && (await yo(ANA, 'trabo', { tarea: 'proximo', tx: ' ' })).error === 'texto', 'una pestaña vieja no contesta otra tarea, y «me trabó» pide texto');
+  o.sql.exec('UPDATE prob_gente SET ini = ini - 60000 WHERE quien = ?', ANA);
+  const e0 = escritas;
+  await yo(ANA, 'trabo', { tarea: 'proximo', pag: 'inicio', tx: 'No sé cuál es <@' + ANA + '> mi servidor' });
+  r = await yo(ANA, 'si', { tarea: 'proximo', seg: 9999, pag: 'eventos' });
+  ok(r.prob.i === 2 && r.prob.id === 'anotarte', 'contesta y pasa a la siguiente', r);
+  ok(escritas - e0 === 3, 'una nota y una respuesta son tres filas', escritas - e0);
+  const f1 = o.sql.exec('SELECT * FROM prob_tarea WHERE quien = ?', ANA).toArray()[0];
+  ok(f1.seg >= 60 && f1.seg <= 62 && f1.pag === 'eventos', 'el tiempo nunca pasa del que transcurrió de verdad', f1);
+  await yo(ANA, 'no', { tarea: 'anotarte', seg: 20, pag: '../r/bea', tx: 'Lo busqué en Socios' });
+  const notas = o.sql.exec('SELECT * FROM prob_nota ORDER BY i').toArray();
+  ok(notas.length === 2 && notas[0].tx === 'No sé cuál es mi servidor' && notas[1].tipo === 'no' && notas[1].pag === '', 'lo escrito se limpia (ni menciones ni IDs) y una dirección entera no se guarda', notas);
+  for (let k = 0; k < 12; k++) await yo(ANA, 'trabo', { tarea: 'llave', tx: 'otra nota ' + k });
+  ok(o.sql.exec('SELECT COUNT(*) AS n FROM prob_nota').toArray()[0].n === P.NOTAS_DIA, 'no más de ' + P.NOTAS_DIA + ' notas por persona y día');
+
+  // 👣 lo que la página comprobó sola
+  await yo(BEA, 'aceptar');
+  await yo(BEA, 'no', { tarea: 'proximo', pag: 'inicio' });
+  r = (await due({ op: 'ver' })).prob;
+  const t1 = r.res.find((x) => x.id === 'proximo');
+  ok(t1.n === 2 && t1.si === 1 && t1.llego === 1 && t1.llego_de === 1 && t1.notas[0].n === 'Ana', 'los resultados: una de dos la logró, y la página vio que llegó', t1);
+  ok(r.res[0].id === 'anotarte' && r.res[r.res.length - 1].n === 0, 'la peor arriba, las que nadie hizo abajo', r.res.map((x) => [x.id, x.n]));
+  ok((await due({ op: 'ver', g_res: 2 })).prob.res.every((x) => !x.n && !x.notas.length), 'por grupo: el 2 todavía no contestó nada');
+
+  // 🚪 salirse, volver, terminar
+  r = await yo(BEA, 'salir');
+  ok(r.prob.e === 'salio' && !P.esProbador(o, BEA), 'se sale cuando quiere, y deja de ver lo nuevo');
+  r = await yo(BEA, 'aceptar');
+  ok(r.prob.e === 'va' && r.prob.i === 2, 'si vuelve, sigue donde estaba');
+  ok((await due({ op: 'premio', id: BEA, si: true })).error, 'el premio no se anota antes de terminar');
+  o.probFreno.clear();
+  for (let k = 0; k < 7; k++) r = await yo(BEA, k % 2 ? 'si' : 'no', { tarea: r.prob.id, seg: 5, pag: 'inicio' });
+  ok(r.prob.e === 'listo' && P.esProbador(o, BEA), 'termina también quien no encontró algunas: se premia terminar', r);
+  r = (await due({ op: 'ver' })).prob.gente.find((x) => x.id === BEA);
+  ok(r.e === 'termino' && r.h === 8 && !r.premio, 'queda como «le toca»: nada se entrega solo', r);
+  r = (await due({ op: 'premio', id: BEA, si: true })).prob.gente.find((x) => x.id === BEA);
+  ok(r.premio > 0 && !(await due({ op: 'premio', id: BEA })).prob.gente.find((x) => x.id === BEA).premio, '«Ya se lo di» se marca y se deshace');
+  const filas = o.sql.exec('SELECT COUNT(*) AS n FROM prob_tarea WHERE quien = ?', BEA).toArray()[0].n + 1;
+  ok(filas === 9, 'un probador que hace las ocho en un día: una fila suya y ocho de tareas', filas);
+
+  // ✍️ cambiar las tareas a mitad
+  r = await due({ op: 'tareas', tareas: P.DE_FABRICA.slice(1).concat([{ t: 'Encuentra las reglas de la Liga.', s: 'guia' }]) });
+  ok(r.prob.tareas.length === 8 && !r.prob.fabrica && P.tuyo(o, ANA).id === 'llave' && P.tuyo(o, BEA).e === 'listo', 'quien terminó, terminó; quien va, sigue en la suya', P.tuyo(o, ANA));
+  r = await due({ op: 'fabrica' });
+  ok(r.prob.fabrica === 1 && r.prob.res.find((x) => x.id === 'proximo').n === 2, 'volver a las de fábrica trae de nuevo sus respuestas');
+
+  await due({ op: 'fechas', grupo: 1, desde: dia(-4), hasta: dia(-1) });
+  ok(P.tuyo(o, ANA).e === 'paso' && !P.esProbador(o, ANA) && (await yo(ANA, 'si', { tarea: 'llave' })).error === 'cerrado' && (await yo(ANA, 'salir')).ok, 'cuando su turno pasa ya no ve nada nuevo ni contesta; salirse, siempre');
+  await due({ op: 'fechas', grupo: 1, desde: hoy, hasta: hoy }); await yo(ANA, 'aceptar');
+
+  // 🧯 freno
+  o.probFreno.clear();
+  for (let k = 0; k < P.TOPE; k++) r = await yo(ANA, 'si', { tarea: 'nada' });
+  ok((await yo(ANA, 'si', { tarea: 'llave' })).error === 'espera', 'tocar sin parar tiene un freno');
+
+  // 💡 las sugerencias, con su razón
+  for (let k = 0; k < 11; k++) o.sql.exec("INSERT INTO uso (dia, quien, por) VALUES (?, ?, 'web')", dia(-k), DANI);
+  for (let k = 0; k < 12; k++) for (const q of [ANA, '996162009412423782']) o.sql.exec("INSERT INTO uso (dia, quien, por) VALUES (?, ?, 'web')", dia(-k), q);
+  o.sql.exec("INSERT INTO historia (quien, que, primera) VALUES (?, 'web', ?)", EVA, dia(-6));
+  o.sql.exec("INSERT INTO historia (quien, que, primera) VALUES (?, 'web', ?)", DANI, dia(-40));
+  o.guardar('chats', { marcados: [{ autor: DANI, t: Date.now() - DIA, texto: 'la página es complicada' }, { autor: EVA, t: Date.now(), texto: 'qué buen evento' }] });
+  o.guardar('socio_repre', { FFA: [{ id: EVA, n: 'Eva' }], WOF: [{ id: EVA, n: 'Eva' }], DRA: [{ id: ANA, n: 'Ana' }] });
+  let s = (await due({ op: 'ver' })).prob.sug;
+  ok(!s.seguido.length && s.cuesta[0].id === DANI && s.cuesta[0].r.seguido === 11, 'cada persona una vez, con todas sus razones: «entró 11 de los últimos 14 días»; ni los que ya están ni los que no son de la Lista', s);
+  ok(s.nuevo.length === 1 && s.nuevo[0].id === EVA && s.nuevo[0].r.nuevo === 6 && !s.repre.length && s.nuevo[0].r.repre.join() === 'FFA,WOF', 'quien entró por primera vez hace 6 días, y quien representa', s);
+  ok(s.cuesta.length === 1 && s.cuesta[0].r.cuesta.tx, 'quien escribió que la página es complicada', s.cuesta);
+  s = (await due({ op: 'ver', roles: ['admin'] })).prob.sug;
+  ok(!JSON.stringify(s).match(/seguido":\d|nuevo":\d/) && s.repre.length === 1, 'cuánto entra alguien lo ve sólo Dlx: es lo que promete /privacidad', s);
+  ok(s.cuesta.length === 1 && !('tx' in s.cuesta[0].r.cuesta), 'a un admin le llega la razón, no el mensaje');
+
+  // 🗑️ olvidarme, mudar de cuenta, limpiar
+  await due({ op: 'sumar', id: EVA, grupo: 1 });
+  const mud = await pedir('mudar-cuenta', { viejo: BEA, nuevo: DANI });
+  ok(mud.movidas && mud.movidas.prob_tarea === 8 && P.tuyo(o, DANI).e === 'listo' && P.tuyo(o, BEA) === undefined, 'al mudar de cuenta, sus tareas lo siguen', mud);
+  await pedir('olvidar', { quien: ANA });
+  ok(P.TABLAS_QUIEN.every((t) => !o.sql.exec(`SELECT 1 AS x FROM ${t} WHERE quien = ?`, ANA).toArray().length), 'al olvidar a alguien no queda ni una fila suya');
+  P.limpiar(o, Date.now() + (P.GUARDA_DIAS + 1) * DIA);
+  ok(P.TABLAS_QUIEN.every((t) => !o.sql.exec(`SELECT 1 AS x FROM ${t}`).toArray().length), 'y a los ' + P.GUARDA_DIAS + ' días se borra solo');
+  ok(kv === 0, 'nada de esto toca KV', kv);
+  ok((await pedir('dueno-probadores', { op: 'ver', roles: ['moderador'] })).error === 'no' && (await pedir('dueno-probadores', { op: 'ver' })).error === 'no', 'el objeto también mira el rol, no sólo la puerta');
+
+  // 🌐 las puertas del Worker
+  const llego = [];
+  let quien = ANA, roles = [];
+  const env = { DISCORD_TOKEN: 'x'.repeat(30), AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async (u, op) => {
+    const x = String(u);
+    if (x.endsWith('/sesion/quien')) return new Response(JSON.stringify({ quien }));
+    if (x.endsWith('/rol-de')) return new Response(JSON.stringify({ roles, tabla: { probadores: ['moderador'], ajustes: ['moderador'] } }));
+    if (x.endsWith('/uso')) return new Response('{"ok":true}');
+    llego.push([x, JSON.parse(op.body)]);
+    return new Response('{"ok":true}');
+  } }) } };
+  const puerta = async (ruta, cuerpo, h) => { const y = await A.rutaAvisos(new Request('https://x' + ruta, { method: 'POST', body: JSON.stringify(cuerpo), headers: h || {} }), env, ruta); return [y.status, await y.text()]; };
+  const ses = { 'x-lg-ses': 'b'.repeat(40) }, D = '/avisos/dueno/probadores', U = '/avisos/probador';
+  const e1 = [(await puerta(D, { op: 'ver' }))[0], (await puerta(D, { op: 'x' }, ses))[0]];
+  for (const x of [[], ['asistente'], ['moderador']]) { roles = x; const y = await puerta(D, { op: 'ver', roles: ['owner'] }, ses); e1.push(y[0]); if (y[1] !== '{"error":"no"}') e1.push(y[1]); }
+  ok(e1.join() === '401,400,403,403,403' && !llego.length, 'sin sesión 401; un usuario común, un Asistente y un Moderador, 403 aunque pidan ser owner: no llega nada al objeto', e1);
+  roles = ['admin'];
+  const e2 = await puerta(D, { op: 'ver', roles: ['owner'], por: 'yo' }, ses);
+  ok(e2[0] === 200 && llego[0][1].roles.join() === 'admin', 'un admin pasa, con el rol que dice el servidor', llego);
+  llego.length = 0; roles = [];
+  const e3 = [(await puerta(U, { op: 'aceptar' }))[0], (await puerta(U, { op: 'ver' }, ses))[0], (await puerta(U, { op: 'sumar', id: ANA, grupo: 1 }, ses))[0], (await puerta(U, { op: 'si', quien: BEA, tarea: 'llave' }, ses))[0]];
+  ok(e3.join() === '401,400,400,200' && llego.length === 1 && llego[0][1].quien === ANA, 'lo del probador: con sesión, sobre lo suyo, y sin nada del Dashboard', [e3, llego]);
+  const fs = await import('node:fs');
+  const w = fs.readFileSync(new URL('./paginas/_worker.js', import.meta.url), 'utf8'), dep = fs.readFileSync(new URL('./desplegar.py', import.meta.url), 'utf8');
+  ok(/'\/api\/avisos\/dueno\/probadores': 'POST'/.test(w) && /'\/api\/avisos\/probador': 'POST'/.test(w) && /'probadores\.js'/.test(dep), 'la página llega a las dos rutas y el desplegador sube el módulo');
+}
+console.log(fallas ? '🔴 probadores_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ probadores_prueba: ' + bien + ' bien');
+process.exit(fallas ? 1 : 0);

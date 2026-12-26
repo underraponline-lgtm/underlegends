@@ -309,6 +309,8 @@ jobs:
           # 🧊 los organizadores y servidores que se frenan (26/12/2026): el ritmo de cada uno, el tope, la memoria y «Ya le escribí»
           node bot/frenado_prueba.mjs
           python bot/frenado.py --auto
+          # 🔎 los probadores de la página (26/12/2026): vacío de fábrica, quién puede verlos, las tareas y lo que se guarda de cada uno
+          node bot/probadores_prueba.mjs
           # ✍️ la tabla de la pluma y las impoescritas (29/11/2026): la cola, el par, los turnos, los votos y los puntos
           node bot/escritas_prueba.mjs
           python bot/escritas.py --auto

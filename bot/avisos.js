@@ -91,6 +91,8 @@ import * as SL from './staff_lunes.js';
 import * as FRE from './frenado.js';
 // 🏅 el extra de cada mes para el staff, uno por área (26/12/2026). bot/staff_mes.js
 import * as SM from './staff_mes.js';
+// 🔎 los probadores de la página (26/12/2026): vacío y cerrado de fábrica. bot/probadores.js
+import * as PB from './probadores.js';
 // 🎧 la invitación a quien escucha y no compite, tras cada campeón (26/12/2026, apagada). bot/invitar_oyentes.js
 import * as INV from './invitar_oyentes.js';
 // ✍️ la tabla de la pluma y las impoescritas (29/11/2026). bot/escritas.js
@@ -4543,6 +4545,8 @@ const RUTAS = {
   '/avisos/primerizos-ciclo': 'POST',
   // 🧊 los que se frenaron, con nombre (`bot/frenado.py`, con su clave), y «Ya le escribí» desde el Dashboard. Ver bot/frenado.js
   '/avisos/frenado-ciclo': 'POST', '/avisos/dueno/frenado': 'POST',
+  // 🔎 los probadores: lo que toca cada uno, con su sesión, y el área del Dashboard (Dlx y los admins). Ver bot/probadores.js
+  '/avisos/probador': 'POST', '/avisos/dueno/probadores': 'POST',
   // 🐣 el Evento de Nuevos (28/11/2026), con la clave del ciclo: dónde está el panel (y publicarlo una vez, ver
   // `herramientas/evento_nuevos_panel.py`) y quiénes se anotaron, para el Dashboard. Ver bot/nuevos.js
   '/avisos/nuevos-panel': 'POST', '/avisos/nuevos-lista': 'GET',
@@ -9687,6 +9691,8 @@ export async function rutaAvisos(req, env, ruta) {
     if (crudo.length > 100000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/frenado-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
+  if (ruta === '/avisos/probador') return PB.ruta(req, env, quienPide);
+  if (ruta === '/avisos/dueno/probadores') return PB.rutaDueno(req, env, quienPide, rolesPanel);
   // 🧊 y «Ya le escribí»: quien ve la lista (`reportes`, como en el panel). Sólo lo anota: no le manda nada a nadie
   if (ruta === '/avisos/dueno/frenado') {
     const crudo = await req.text();
@@ -11327,6 +11333,8 @@ export class Avisos {
       SL.tablas(this.sql);
       // 🏅 Y EL EXTRA DE CADA MES, POR ÁREA (26/12/2026): quién cobró cada una. Ver bot/staff_mes.js
       SM.tablas(this.sql);
+      // 🔎 Y LOS PROBADORES DE LA PÁGINA (26/12/2026): quiénes son, sus tareas y lo que escribieron. Ver bot/probadores.js
+      PB.tablas(this.sql);
       // 🎧 y las invitaciones a quien escucha: cuántas salieron y qué dio cada noche, sin IDs. Ver bot/invitar_oyentes.js
       INV.tablas(this.sql);
       // ✍️ LA TABLA DE LA PLUMA Y LAS IMPOESCRITAS (29/11/2026). Ver bot/escritas.js
@@ -12901,6 +12909,8 @@ export class Avisos {
       if (ruta === '/dueno-viendo') return json(this.duenoViendo(d));
       if (ruta === '/dueno-caso') return json(this.duenoCaso(d));
       if (ruta === '/dueno-vuelve') return json(this.avisoVuelve(d));
+      if (ruta === '/probador') return json(PB.responder(this, d));
+      if (ruta === '/dueno-probadores') return json(PB.dueno(this, d, Date.now(), DUENO));
       if (ruta === '/dueno-frenado') return json(FRE.escribi(this, d, this.nombrePor(d && d.por), Date.now()));
       if (ruta === '/frenado-ciclo') { const r = FRE.ciclo(this, d); return json(r, r.error ? 400 : 200); }
       if (ruta === '/dueno-sorteo') return json(await this.sorteoDueno(d));
@@ -13182,11 +13192,12 @@ export class Avisos {
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);
-          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO) }));
+          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q) }));
         }
         const r = d.cobrar === 'dia' ? this.cobrarDia(q) : this.rachaDe(q);
         // 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
-        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO) }));
+        // 🔎 `prob`: tu tarea de probador, y nada si no lo eres (bot/probadores.js)
+        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q) }));
       }
       // 🔗 lo del Pase para los roles vinculados (worker.js, `cuentaRol()`): sólo el nivel
       if (ruta === '/rol-datos') return json(this.rolDatos(d));
@@ -13767,6 +13778,7 @@ export class Avisos {
       this.sql.exec('DELETE FROM uso WHERE dia < ?', corteUso);
       this.sql.exec('DELETE FROM acciones WHERE dia < ?', corteUso);
       PAS.limpiar(this, corteUso);
+      PB.limpiar(this, ahora);
       // 👀 y lo de quién está en la página: el último aviso de cada pestaña, un día; por día, como el uso; `horas` no trae a nadie y se queda
       this.sql.exec('DELETE FROM aqui WHERE t < ?', ahora - DIA_MS);
       this.sql.exec('DELETE FROM aqui_dia WHERE dia < ?', corteUso);
@@ -18091,6 +18103,7 @@ export class Avisos {
     try { SW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { SL.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { SM.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { PB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20352,7 +20365,9 @@ export class Avisos {
       // 💼 y su sueldo del staff: qué lunes cobró y hasta cuándo va su Premium
       ...SL.TABLAS_QUIEN,
       // 🏅 y los extras del mes que ganó
-      ...SM.TABLAS_QUIEN];
+      ...SM.TABLAS_QUIEN,
+      // 🔎 y sus tareas de probador
+      ...PB.TABLAS_QUIEN];
     const movidas = {}, fallas = [];
     // 🔴 LAS CLAVES DE LA TIENDA LLEVAN EL ID ADENTRO (pasada del 19/10/2026): `rhito:<id>:…`, `racha:<id>:…`,
     // `rdia:<día>:<id>`, `bien:<id>:<paso>`, `pase:…:<id>:<nivel>`… Pasaba la fila a la cuenta nueva con la clave vieja,

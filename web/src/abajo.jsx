@@ -939,7 +939,7 @@ export function Tabbar({ liga, dc, pagina = '' }) {
       const g = V.on ? capaFija(tb).querySelector('.tb-globo') : null;
       const libre = document.visibilityState !== 'hidden' && b.height > 0 && b.top < H && b.bottom > H * 0.5
         // y no mientras hay un panel de la barra abierto (Eventos, Ranking o lo tuyo): se pondría encima de sus filas de abajo
-        && !algoTapa(tb, ['.nvt', '.tb-ev', '.yo-menu']) && !(g && !seVe(g));
+        && !algoTapa(tb, ['.nvt', '.tb-ev', '.yo-menu', '.prb']) && !(g && !seVe(g));
       if (!libre) {
         V.libre = 0; V.ult = 0;
         if (V.on) { V.on = false; setGlobo(null); }
