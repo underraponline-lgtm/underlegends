@@ -1031,7 +1031,7 @@
    "run": 51911826292,
    "falla": "salió mal dos veces: el único short, frenado por los revisores (0 por la letra, 1 por el video)",
    "dia": "2026-12-24",
-   "avisado": false,
+   "avisado": true,
    "causa": "frenados",
    "run1": 51676271515,
    "res": "mal",
