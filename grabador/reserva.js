@@ -49,13 +49,44 @@ export const PAUSA_ORG_COLA_MIN = 30;
 //: lo que dice que una llave terminó: su campeón, en palabras (🏆 y 👑 van de adorno en títulos y canales: no cuentan)
 export const CAMPEON = /campe[oó]n|campeona|ganador(?:a)?\s+del\s+torneo|\b1\s*(?:er|ro|°|º)\s*(?:lugar|puesto)|primer\s+(?:lugar|puesto)/i;
 
+// 🏆 LA PLANTILLA YA DICE «CAMPEÓN» ANTES DE EMPEZAR (26/12/2026). Las llaves se publican con sus renglones vacíos
+// («**__CAMPEON:__**», «🏆 CAMPEONES:», «Ganador SF1 VS Ganador SF2») y se van llenando: buscar la palabra sola daba por
+// terminada una llave recién publicada. En WOF el 25/12 ULAYA salió a las 7:56 PM por «terminó el evento», entregó hasta las
+// 7:20, y la llave se siguió llenando hasta las 8:15. Ahora hace falta un NOMBRE al lado o en el renglón de abajo.
+const MARCA = /(sub\s*-?\s*)?(?:campe[oó]n(?:es|as?)?|ganador(?:a|es)?\s+del\s+torneo|\b1\s*(?:er|ro|°|º)\s*(?:lugar|puesto)|primer\s+(?:lugar|puesto))/i;
+const OTRO_ROTULO = /campe[oó]n|\blugar\b|\bpuesto\b|m\.?\s?v\.?\s?p|ganador|\bfinal|semi|cuartos|octavos|premio|organiza|jurado|\bhost\b/i;
+const SIN_NOMBRE = /^(?:por\s+(?:definir|confirmar|ver)|pendiente|a\s+definir|tbd|nombre|mc|rapero|aqu[ií]|vac[ií]o|x+|sin\s*edit\w*|dupla|equipo|ganador(?:a|es)?(?:\s+\S+)?)$/i;
+/** Lo que queda de un renglón sin emojis, menciones de roles, negritas ni signos (un «<@>» vacío de la plantilla no es nadie). */
+const limpio = (t) => String(t || '').replace(/<a?:\w+:\d+>/g, ' ').replace(/<@&\d+>|@everyone|@here/g, ' ')
+  .replace(/<@!?(\d+)>/g, ' u$1 ').normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// (el rótulo puede ser un emoji del servidor, `<:1erPuesto:…>`, a los dos lados del renglón: queda sólo su palabra)
+const conRotulo = (l) => l.replace(/<a?:(\w+?)\d*:\d+>/g, (e, n) => (MARCA.test(n) ? ` ${n} ` : ' '));
+const esNombre = (t) => { const x = limpio(t); return x.length > 0 && !SIN_NOMBRE.test(x); };
+
+/** ¿La llave ya tiene a su campeón ESCRITO? (`CAMPEON` sólo dice que está el rótulo.) */
+export function tieneCampeon(texto) {
+  const r = String(texto || '').normalize('NFKC').split('\n');
+  // (un rótulo de arriba del primer cruce es el título del evento: «COPA DE CAMPEONES #3»)
+  const cruce = r.findIndex((l) => /\bvs\b|🆚|<a?:\w*vs\w*:\d+>/i.test(l));
+  for (let i = Math.max(0, cruce); i < r.length; i++) {
+    const l = conRotulo(r[i]), m = MARCA.exec(l);
+    if (!m || m[1]) continue;
+    const despues = l.slice(m.index + m[0].length).replace(new RegExp(MARCA, 'gi'), ' ');
+    if (esNombre(despues)) return true;
+    if (limpio(despues)) continue;                       // dice «por definir»: no hay campeón, y abajo tampoco
+    const sig = r.slice(i + 1).find((l) => limpio(l));
+    if (sig && !OTRO_ROTULO.test(conRotulo(sig)) && esNombre(sig)) return true;
+  }
+  return false;
+}
+
 /**
  * Qué hacer en esta vuelta, con: `vacia` (la llamada se vació hace ESPERA_SALIR o más), `quieta` (el evento se dio por
- * terminado: la llave sin tocar `LLAVE_SALIR_MIN`), `aviso` (lo último que avisó el organizador desde que empezó a grabar:
+ * terminado: la llave sin tocar `LLAVE_SALIR_MIN`), `rapeando` (`oido.js`: suena un beat y hay dos o más hablando), `aviso` (lo último que avisó el organizador desde que empezó a grabar:
  * `{tipo, pub, nueva}` o null), `cerrada` (la llave tiene campeón), `llaveVista`, `ahora`. Devuelve
  * `{que: 'seguir' | 'terminar' | 'pausar', razon, hasta, retoma}`.
  */
-export function decidirFin({ vacia = false, quieta = false, aviso = null, cerrada = false, llaveVista = false, ahora = Date.now() } = {}) {
+export function decidirFin({ vacia = false, quieta = false, rapeando = false, aviso = null, cerrada = false, llaveVista = false, ahora = Date.now() } = {}) {
   if (aviso && aviso.tipo === 'cancelado') return { que: 'terminar', razon: 'el organizador avisó que se canceló' };
   const pausaOrg = aviso && aviso.tipo === 'pausado';
   if (pausaOrg) {
@@ -64,6 +95,9 @@ export function decidirFin({ vacia = false, quieta = false, aviso = null, cerrad
     return { que: 'pausar', razon: 'el organizador avisó una pausa', hasta, retoma: false };
   }
   if (!vacia && !quieta) return { que: 'seguir' };
+  // 🎤 LA LLAVE QUIETA Y SIN CAMPEÓN, PERO SIGUEN RAPEANDO: el organizador la llena tarde. Irse a esperar que la toque
+  // perdía justo esas batallas (WOF, 25/12/2026: 40 min sin editarla y la siguió llenando 20 después)
+  if (llaveVista && !cerrada && !vacia && rapeando) return { que: 'seguir' };
   if (llaveVista && !cerrada) {
     return { que: 'pausar', razon: vacia ? 'la llamada se vació con la llave sin terminar' : 'la llave quedó quieta sin campeón',
       hasta: ahora + RETOMA_MAX_MIN * 60000, retoma: true };

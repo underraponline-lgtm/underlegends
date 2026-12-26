@@ -50,6 +50,7 @@ import {
 } from '@discordjs/voice';
 import { PistaOpus } from './ogg.js';
 import { Recepcion, escucharConMarca } from './recepcion.js';
+import { tocaReconectar, siguenRapeando, textoSorda } from './oido.js';
 import { mezclar, partir, duracion, sonoridad, ganancia, cortar } from './mezcla.js';
 import { MedidorVoz, VENTANA_S, TEXTOS, NOMBRE_PROBLEMA } from './calidad.js';
 import { PruebaMicro, Cabina } from './microfono.js';
@@ -58,7 +59,7 @@ import { PruebaTuMic, esCanalPrueba } from './prueba_mic.js';
 import { CypherUlaya } from './cypher.js';
 import { LlamadasVivo, claveCiclo } from './vivo.js';
 import { JuradoVivo } from './jurado.js';
-import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, CAMPEON } from './reserva.js';
+import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, tieneCampeon } from './reserva.js';
 import { Habla, resumenGuion, lineaBatalla, MIN_CLIP_S, armarBatallas, filaBatalla, conEnergia, relojDe } from './batallas.js';
 import { clipDeBatalla, correrGuion } from './clip.js';
 import { armarOyentes, resumenOyentes } from './oyentes.js';
@@ -72,6 +73,7 @@ import { DropsChat } from './drops_chat.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
 import { CheckInscripciones } from './check_insc.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
+import { NoEntro, LlavesDelChat, textoNoEntro } from './no_entro.js';
 import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
 import { Presentate, PanelAbajo } from './presentate.js';
 import { Directo } from './directo.js';
@@ -289,8 +291,9 @@ async function llavesEnJuego(paraEntrar = false) {
         if (!gg || !e.tipo) continue;
         if (!aviso.has(gg) || Number(e.pub) > aviso.get(gg).pub) aviso.set(gg, { tipo: String(e.tipo), pub: Number(e.pub) || 0, nueva: Number(e.nueva) || 0 });
       }
+      if (LLAVE_CHAT) llavesChat.sumar(g, viva, ultima, { entrarMin: LLAVE_ENTRAR_MIN, llaveH: LLAVE_H });
       vivo.aviso = aviso;
-      vivo.cerrada = new Map([...ult].map(([gg, x]) => [gg, CAMPEON.test(x.texto)]));
+      vivo.cerrada = new Map([...ult].map(([gg, x]) => [gg, tieneCampeon(x.texto)]));
       if (!d.dormido) vivo.crudo = { anuncios: d.anuncios || [], cancelados: d.cancelados || [], estados: d.estados || [] };
       vivo.g = g;
       vivo.viva = viva;
@@ -401,6 +404,8 @@ class Grabacion {
     this.cortes = [];            // 🕰️ cada pausa: [ms de la grabación donde se cortó, ms afuera] (la hora de reloj de cada batalla)
     this.pausas = 0;
     this.volviendo = false;
+    // 🔇 (oido.js) el último paquete de cualquiera, los intentos seguidos sin oír nada, y los ratos sordos [ms, ms]
+    this.oyo = 0; this.sordaN = 0; this.sordaT = 0; this.sordaMs = null; this.sordas = [];
     this.finReloj = null;        // 💾 en una recuperada: el instante (reloj) en que terminó lo grabado
   }
 
@@ -542,6 +547,7 @@ class Grabacion {
     }
     for (const v of this.canal.guild?.voiceStates?.cache?.values() || []) if (v.channelId === this.canal.id) this.estado(v);
     con.receiver.speaking.on('start', (id) => this.escuchar(id));
+    this.oyo = performance.now();
     clearInterval(this.reloj);
     this.reloj = setInterval(() => this.medirVoces().catch((e) => anotar('⚠️ medir:', String(e.message || e).slice(0, 100))),
       VENTANA_S * 1000);
@@ -647,6 +653,49 @@ class Grabacion {
     this.reanudar(c.canal);
   }
 
+  /** 🔇 Cada vuelta: ¿hace rato que no llega nada de nadie, con gente hablando? Vuelve a conectarse (oido.js). */
+  revisarOido() {
+    if (this.volviendo || this.cerrando || this.pausa || !this.oyo) return;
+    const ahora = performance.now();
+    const c = this.guild.channels.cache.get(this.canal.id);
+    const abiertos = c ? [...c.members.values()].filter((m) => !m.user.bot && m.voice && !m.voice.selfMute && !m.voice.serverMute).length : 0;
+    if (!tocaReconectar({ callada: (ahora - this.oyo) / 1000, abiertos, intentos: this.sordaN, desde: (ahora - this.sordaT) / 1000 })) return;
+    // (`oyo` se pone al conectar: el rato sordo arranca en el último paquete de verdad, no en el último intento)
+    if (this.sordaMs === null) this.sordaMs = Math.max(0, this.ms() - (ahora - this.oyo));
+    this.sordaN++;
+    this.sordaT = ahora;
+    this.reconectar(abiertos);
+  }
+
+  vuelveAOir(ms) {
+    this.sordas.push([Math.round(this.sordaMs), Math.round(ms)]);
+    anotar(`👂 ${this.guild.name}: volvió a llegar audio después de ${largo((ms - this.sordaMs) / 1000)} (intento ${this.sordaN})`);
+    this.sordaMs = null;
+    this.sordaN = 0;
+  }
+
+  /** 🔇→👂 Suelta la conexión y entra de nuevo a la misma llamada, sin parar el reloj ni cerrar las pistas. */
+  async reconectar(abiertos) {
+    this.volviendo = true;
+    const vieja = this.con;
+    // 🔎 en qué estaba la conexión: lo único que va a decir por qué se corta
+    let red = '?';
+    try { red = `${vieja.state.status}, red ${vieja.state.networking?.state?.code ?? '-'}, usuarios ${vieja.receiver?.ssrcMap?.map?.size ?? '?'}`; } catch (e) { /* sin detalle */ }
+    anotar(`🔇 ${this.guild.name}: ${Math.round((performance.now() - this.oyo) / 1000)} s sin un paquete de nadie con ${abiertos} micrófonos abiertos (${red}): vuelvo a entrar, intento ${this.sordaN}`);
+    for (const st of this.subs.values()) st.destroy();
+    this.subs.clear();
+    try { vieja?.destroy(); } catch (e) { /* ya estaba cerrada */ }
+    try {
+      await this.conectar();
+      // terminó (o se pausó) mientras volvía a entrar: esa conexión nueva no la cierra nadie más
+      if (this.cerrando || this.pausa) { clearInterval(this.reloj); try { this.con.destroy(); } catch (e) { /* ya estaba cerrada */ } }
+    } catch (e) {
+      anotar(`⚠️ ${this.guild.name}: no pude volver a entrar (${String(e.message || e).slice(0, 100)}); pruebo de nuevo`);
+    } finally {
+      this.volviendo = false;
+    }
+  }
+
   escuchar(id) {
     // (sin reloj todavía —entrando— no se escucha: el próximo «empezó a hablar» lo abre, ya con su tiempo de verdad)
     if (this.cerrando || this.pausa || this.t0 === undefined || this.subs.has(id)) return;
@@ -664,6 +713,8 @@ class Grabacion {
     st.on('data', (p) => {
       if (this.cerrando) return;
       const ms = this.ms();
+      this.oyo = performance.now();
+      if (this.sordaMs !== null) this.vuelveAOir(ms);
       pista.agregar(p, ms);
       medidor?.agregar(p, ms);
       if (medidor) this.habla.agregar(id, ms);
@@ -719,10 +770,12 @@ class Grabacion {
     if (this.eventoVisto && !sigue) this.sinEvento ??= Date.now();
     else this.sinEvento = null;
     if (this.ms() >= MAX_H * 3600000) { this.terminar(`llegó a ${MAX_H} h`); return; }
+    this.revisarOido();
     // ✂️⏸️ qué hacer: lo decide `decidirFin()` (reserva.js) con lo que avisó el organizador y si la llave tiene campeón
     const d = decidirFin({
       vacia: !!this.vacia && Date.now() - this.vacia >= ESPERA_SALIR,
       quieta: !!this.sinEvento && Date.now() - this.sinEvento >= ESPERA_SALIR,
+      rapeando: siguenRapeando(this.habla.t, this.musica.t, this.ms()),
       aviso: this.avisoOrg(), cerrada: !!(vivo.cerrada && vivo.cerrada.get(this.guild.id)), llaveVista: this.llaveVista,
     });
     if (d.que === 'terminar') this.terminar(d.razon);
@@ -747,6 +800,7 @@ class Grabacion {
     }
     const fin = this.ms();
     anotar(`⏹️ termina (${razon}) a los ${largo(fin / 1000)}`);
+    if (this.sordaMs !== null) { this.sordas.push([Math.round(this.sordaMs), Math.round(fin)]); this.sordaMs = null; }
     clearInterval(this.reloj);
     clearInterval(this.fotos);
     for (const st of this.subs.values()) st.destroy();
@@ -836,7 +890,8 @@ class Grabacion {
       + (voces.length > gente.length ? ' + la música' : '')
       + `\nEntró porque ${this.motivo}; salió porque ${razon}.`
       + (this.pausas && this.afuera > 0 ? `\n↩️ Se cortó ${this.pausas === 1 ? '1 vez' : this.pausas + ' veces'} y siguió`
-        + ` (${[...new Set(this.razonesPausa || ['me sacaron de la llamada'])].join('; ')}): va todo junto, sin los ${largo(this.afuera / 1000)} del medio.` : '');
+        + ` (${[...new Set(this.razonesPausa || ['me sacaron de la llamada'])].join('; ')}): va todo junto, sin los ${largo(this.afuera / 1000)} del medio.` : '')
+      + textoSorda(this.sordas.filter(([a]) => a < seg * 1000).map(([a, b]) => [a, Math.min(b, seg * 1000)]), largo);
     if (!voces.length) {
       await canal.send({ content: cab + '\nNo habló nadie: no hay audio.', allowedMentions: { parse: [] } });
       return;
@@ -893,7 +948,7 @@ class Grabacion {
             seg: Math.round(seg), habla: Object.fromEntries(this.habla.t), musica: Object.fromEntries(this.musica.t), nombres,
             recepcion: this.recepcion.json(),
             estados: Object.fromEntries([...this.estados].filter(([id]) => this.habla.t.has(id))),
-            ...(this.cortes.length ? { cortes: this.cortes } : {}) }));
+            ...(this.cortes.length ? { cortes: this.cortes } : {}), ...(this.sordas.length ? { sordas: this.sordas } : {}) }));
           await canal.send({ files: [{ attachment: hj, name: 'habla.json' }], allowedMentions: { parse: [] } });
         } catch (e) { anotar('⚠️ habla.json:', String(e.message || e).slice(0, 120)); }
         // ⚔️ y cada batalla por separado, si se puede: nunca frena la entrega de la grabación entera
@@ -1077,7 +1132,28 @@ const grabando = new Map();   // guild -> Grabacion
 const pendiente = new Map();  // guild -> { canal, desde }
 const avisadoSinPermiso = new Set();
 
+// ❔ por qué no se entró, y 📡 la llave en un canal que el vigía no lee (no_entro.js). Los dos apagados hasta `NO_ENTRO=1` y `LLAVE_CHAT=1`
+const NO_ENTRO = E.NO_ENTRO === '1';
+const LLAVE_CHAT = E.LLAVE_CHAT === '1';
+const noEntro = new NoEntro();
+const llavesChat = new LlavesDelChat();
+
+/** Anota por qué esta vuelta no entró a un servidor con señal de evento. Con `NO_ENTRO` apagado no hace nada, y nunca frena la vuelta. */
+async function anotarNoEntro(gid, motivo, c) {
+  if (!NO_ENTRO) return;
+  try {
+    const senal = (await llavesEnJuego(true)).has(gid) ? 'llave' : (await anunciados()).has(gid) ? 'anuncio' : '';
+    noEntro.mira(gid, { senal, motivo, n: c ? c.n : 0, canal: c ? c.canal.id : '' });
+  } catch (e) { /* es sólo el registro */ }
+}
+
 async function vuelta(client) {
+  if (NO_ENTRO) {
+    for (const x of noEntro.cerrados()) {
+      const servidor = client.guilds.cache.get(x.gid)?.name || 'un servidor';
+      editarAviso(client, { aviso: null }, textoNoEntro(x, servidor, horaET));
+    }
+  }
   // los que ya se están grabando siguen en la lista aunque su llave deje de estar «en juego» (si no, nadie los cierra)
   limpiarApodos(client);
   for (const gid of new Set([...(await servidoresAMirar()), ...grabando.keys()])) {
@@ -1085,20 +1161,28 @@ async function vuelta(client) {
     if (!guild) continue;
     const g = grabando.get(gid);
     // la que todavía está entrando (`entrar()` no se espera) no se revisa: mudarla o cerrarla a medio conectar la rompe
-    if (g) { if (g.t0 !== undefined) g.revisar(); continue; }
+    if (g) { if (NO_ENTRO) noEntro.fuera(gid); if (g.t0 !== undefined) g.revisar(); continue; }
     // con el mismo bot haciendo una prueba de micro ahí, entrar a grabar lo sacaría de esa llamada: se espera
-    if (prueba && prueba.client === client && prueba.activa(gid)) continue;
+    if (prueba && prueba.client === client && prueba.activa(gid)) { await anotarNoEntro(gid, 'prueba', null); continue; }
     // 📣 con un evento anunciado ahora, la llamada donde está quien lo anunció manda sobre la que tiene más gente
     const org = GRABAR_TODOS ? conOrganizador(guild, (await anunciados()).get(gid)) : null;
     const c = org && org.n >= MIN_ORG && !org.otro ? org : candidata(guild);
     // el piso es el más bajo de los dos: con MIN_SIN=1 (la prueba de una persona) el de MIN_VIVO lo dejaba afuera
-    if (!c || c.n < Math.min(MIN_VIVO, MIN_SIN, MIN_ORG) || c.otro) { pendiente.delete(gid); continue; }
+    if (!c || c.n < Math.min(MIN_VIVO, MIN_SIN, MIN_ORG) || c.otro) {
+      await anotarNoEntro(gid, !c || !c.n ? 'sin_llamada' : c.otro ? 'otro_grabador' : 'poca_gente', c);
+      pendiente.delete(gid);
+      continue;
+    }
     // 🌎 fuera de `GRABAR_EN`, sólo con una llave viva o con el organizador de un evento anunciado (ver `GRABAR_TODOS`)
     // se entra POR GENTE (sólo los de `GRABAR_EN`, con `MIN_SIN`), POR ORGANIZADOR (`MIN_ORG`) o POR LLAVE viva (`MIN_VIVO`)
     const porGente = GRABAR_EN.includes(gid) && c.n >= MIN_SIN;
     const porOrg = !porGente && !!c.org;
     const enJuego = !porGente && !porOrg && c.n >= MIN_VIVO && (await llavesEnJuego(true)).has(gid);
-    if (!porGente && !porOrg && !enJuego) { pendiente.delete(gid); continue; }
+    if (!porGente && !porOrg && !enJuego) {
+      await anotarNoEntro(gid, c.n < MIN_VIVO ? 'poca_gente' : 'sin_organizador', c);
+      pendiente.delete(gid);
+      continue;
+    }
     // 🎙️ la grabación manda: «PRUEBA TU MIC» suelta la llamada antes de los 60 s de `ESPERA_ENTRAR` (con el segundo bot no estorba)
     if (pruebaTuMic && pruebaTuMic.client === client) {
       if (porOrg && pruebaTuMic.aguanta(gid) && !(await llavesEnJuego(true)).has(gid)) { pendiente.delete(gid); continue; }
@@ -1108,6 +1192,7 @@ async function vuelta(client) {
     // 🎤 y el cypher, en el momento
     if (cypher && fallas.puede(gid)) cypher.ceder(gid);
     const p = pendiente.get(gid);
+    await anotarNoEntro(gid, grabando.size >= MAX_A_LA_VEZ ? 'lleno' : 'corto', c);
     if (!p || p.canal !== c.canal.id) { pendiente.set(gid, { canal: c.canal.id, desde: Date.now() }); continue; }
     if (Date.now() - p.desde < ESPERA_ENTRAR) continue;
     if (grabando.size >= MAX_A_LA_VEZ) {
@@ -1246,6 +1331,7 @@ function alPanel(cuerpo) {
 
 async function reportarFalla(client, guild, canal, n, porque, error, aislada = null) {
   const gid = guild.id;
+  if (NO_ENTRO) noEntro.fuera(gid);   // ésta ya se avisa acá
   // la misma falla repetida dentro de la espera (aislada, sin permiso) no cuenta como otro intento
   if (!fallas.puede(gid)) return fallas.m.get(gid);
   // (después del freno: una vez por intento, no en cada vuelta)
@@ -1515,6 +1601,11 @@ client.once(Events.ClientReady, async () => {
     client.on(Events.MessageCreate, (m) => { check.recibir(m); });
     check.arrancar();
     anotar('✅ check de inscripciones: listo, manda datos/check_insc.json (CHECK_INSC=0 lo saca)');
+  }
+  // 📡 la llave en un canal que el vigía no lee. Usa el texto que ya pide el recibidor: no suma ningún permiso
+  if (LLAVE_CHAT && (RECIBIDOR || PRESENTATE)) {
+    client.on(Events.MessageCreate, (m) => { try { llavesChat.recibir(m, client.user.id); } catch (e) { /* sigue */ } });
+    anotar('📡 llaves de cualquier canal: prendido (LLAVE_CHAT=0 lo apaga)');
   }
   if (MENCION) {
     const menciones = new Menciones({ client, token: E.DISCORD_TOKEN, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar, check });

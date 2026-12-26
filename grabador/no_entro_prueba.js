@@ -1,0 +1,52 @@
+// 🧪 Por qué no entró (no_entro.js), sin red. Los nombres son inventados.
+//
+//     node grabador/no_entro_prueba.js
+import { NoEntro, LlavesDelChat, pareceLlave, textoNoEntro, CIERRE_MIN, MOTIVOS } from './no_entro.js';
+
+let mal = 0;
+const ok = (c, que, det = '') => { console.log((c ? '  ✅ ' : '  ❌ ') + que + (c ? '' : '   ' + JSON.stringify(det))); if (!c) mal++; };
+const G = '900000000000000001', C = '910000000000000001', M = 60000, T = 1766700000000;
+const hora = (d) => d.toISOString().slice(11, 16);
+
+console.log('\n🚪❔ por qué no entró\n');
+let x = new NoEntro();
+for (let k = 0; k < 20; k++) x.mira(G, { senal: 'llave', motivo: 'poca_gente', n: k === 7 ? 2 : 1, canal: C }, T + k * M);
+ok(x.cerrados(T + 25 * M).length === 0, 'mientras puede seguir, no dice nada');
+let r = x.cerrados(T + (20 + CIERRE_MIN) * M);
+ok(r.length === 1 && r[0].motivo === 'poca_gente' && r[0].n === 2 && r[0].canal === C, 'terminó y nunca entró: un renglón, con el motivo', r);
+ok(x.cerrados(T + 99 * M).length === 0, 'una sola vez');
+const t = textoNoEntro(r[0], 'Servidor', hora);
+ok(t.startsWith(`❔ **No entré a grabar** · Servidor (${G}) · <#${C}> · de `) && t.includes('como mucho 2 personas'), 'el renglón de Logs', t);
+x = new NoEntro();
+for (let k = 0; k < 5; k++) x.mira(G, { senal: 'llave', motivo: 'corto', n: 5, canal: C }, T + k * M);
+x.fuera(G, T + 5 * M);
+x.mira(G, { senal: 'llave', motivo: 'poca_gente', n: 1, canal: C }, T + 50 * M / 5);
+ok(x.cerrados(T + 200 * M).length === 0, 'si entró (o la falla ya se avisó), no dice nada aunque la llave siga viva un rato');
+x = new NoEntro();
+for (let k = 0; k < 30; k++) x.mira(G, { senal: 'anuncio', motivo: 'sin_llamada', n: 0 }, T + k * M);
+ok(x.cerrados(T + 200 * M).length === 0, 'un anuncio al que no fue nadie no es una grabación perdida');
+x = new NoEntro();
+x.mira(G, { senal: '', motivo: 'poca_gente', n: 1 }, T);
+ok(x.m.size === 0, 'sin señal de evento no se anota');
+ok(Object.values(MOTIVOS).every((f) => typeof f(3) === 'string'), 'todos los motivos se dicen');
+
+console.log('\n📡 la llave en cualquier canal\n');
+const LL = '# 𝗢𝗖𝗧𝗔𝗩𝗢𝗦\nAnavera 🇦🇷 vs Betov 🇲🇽\nCarito 🇨🇱 vs Dariel 🇵🇪\nElian 🇨🇴 vs Fermin 🇻🇪\nGael 🇺🇾 vs Hernan 🇪🇨\n# CUARTOS\n';
+ok(pareceLlave(LL), 'cuatro cruces');
+ok(pareceLlave('**SEMIFINAL**\n<@700000000000000001> 🆚 <@700000000000000002>\n<@700000000000000003> 🆚 <@700000000000000004>\n**FINAL**\n¿? vs ¿?'), 'dos cruces y dos rondas, con menciones');
+for (const [que, s] of [['un cruce suelto', 'Hoy a las 8 la gran final: Anavera 🇦🇷 vs Betov 🇲🇽, no se la pierdan, va a estar buenísima'],
+  ['el anuncio con el formato', '# TORNEO 1VS1\nOctavos: 4x4\nCuartos: 8x8\nSemifinal: temática\nFinal: libre\nInscripciones abajo, 16 cupos'],
+  ['la charla', 'uh qué buena la final de ayer, mejor que la semifinal, el vs de Betov fue tremendo de verdad']]) ok(!pareceLlave(s), que + ' no es una llave');
+const ch = new LlavesDelChat();
+ok(!ch.recibir({ guildId: G, author: { id: 'yo' }, content: LL, createdTimestamp: T }, 'yo') && ch.recibir({ guildId: G, author: { id: 'a' }, content: LL, createdTimestamp: T }, 'yo'),
+  'la de ULAYA no cuenta; la de otro sí');
+const g = new Set(), viva = new Set(), ed = new Map([[G, T + 9]]);
+ch.sumar(g, viva, ed, { entrarMin: 45, llaveH: 3 }, T + 10 * M);
+ok(g.has(G) && viva.has(G) && ed.get(G) === T + 9, 'cuenta como llave viva, y lo más nuevo del vigía manda');
+const v2 = new Set();
+ch.sumar(new Set(), v2, new Map(), { entrarMin: 45, llaveH: 3 }, T + 50 * M);
+ok(!v2.has(G), 'a los 45 min ya no hace entrar');
+ch.sumar(new Set(), new Set(), new Map(), { entrarMin: 45, llaveH: 3 }, T + 200 * M);
+ok(ch.m.size === 0, 'y a las 3 h se olvida');
+console.log(mal ? `\n❌ ${mal} mal\n` : '\n✅ todo bien\n');
+process.exit(mal ? 1 : 0);
