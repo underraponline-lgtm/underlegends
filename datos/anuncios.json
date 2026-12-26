@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-26T01:55:39+00:00",
+ "cuando": "2026-12-26T02:25:49+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -24,35 +24,6 @@
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
    "categoria_id": "1497457390637809837"
-  },
-  {
-   "nombre": "mesi",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1586173246477303841",
-   "cuando": "2026-12-26T00:06:11",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "@deslanofthemind",
-   "orgs": [
-    {
-     "n": "deslanofthemind",
-     "id": ""
-    }
-   ],
-   "autor_h": "78a9632c77e88d80",
-   "cupos_texto": "12",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "bronce",
-   "modalidad": "1v1",
-   "horario": "YA",
-   "fecha": "",
-   "premios": "PUNTOS DE RANKING",
-   "staff": {},
-   "autor": "Erian 恵理久",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "SHONEN VERSE BATTLES",
@@ -788,6 +759,40 @@
    "premios": "Aura",
    "staff": {},
    "autor": "Julda 💤",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
+  },
+  {
+   "nombre": "DESGRACIAS EN TOKYO VOL 34 1 VS 1",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1574873685745999995",
+   "cuando": "2026-11-24T19:45:46",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "LEWITO",
+   "orgs": [],
+   "autor_h": "211322958af20ae2",
+   "cupos_texto": "16 / 24",
+   "inscriptos": 16,
+   "cupo_total": 24,
+   "rango": "PLATA 3",
+   "modalidad": "",
+   "horario": "EN 30 MINUTOS",
+   "fecha": "",
+   "premios": "RESPETO",
+   "staff": {
+    "jurado": [
+     "LEWITO"
+    ],
+    "host": [
+     "LEWITO"
+    ],
+    "dj": [
+     "LEWITO"
+    ]
+   },
+   "autor": "Lewito",
    "staff_cuentas": {},
    "categoria_id": "1468478330826260500"
   },
@@ -9405,6 +9410,34 @@
   {
    "servidor": "SR",
    "canal": "[📝]inscripciones",
+   "discord_id": "792195339717312512",
+   "msg_id": "1586204860481798257",
+   "cuando": "2026-12-26T02:11:49"
+  },
+  {
+   "servidor": "SR",
+   "canal": "[📝]inscripciones",
+   "discord_id": "1323444294534828104",
+   "msg_id": "1586204848007815200",
+   "cuando": "2026-12-26T02:11:46"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "954848994398466058",
+   "msg_id": "1586204721599746083",
+   "cuando": "2026-12-26T02:11:15"
+  },
+  {
+   "servidor": "SR",
+   "canal": "[📝]inscripciones",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1586204697424039959",
+   "cuando": "2026-12-26T02:11:10"
+  },
+  {
+   "servidor": "SR",
+   "canal": "[📝]inscripciones",
    "discord_id": "1493416945037611140",
    "msg_id": "1586200158595457097",
    "cuando": "2026-12-26T01:53:07"
@@ -9615,15 +9648,15 @@
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1586173527122256046",
+   "discord_id": "717528015696822292",
+   "msg_id": "1586173525843116143",
    "cuando": "2026-12-26T00:07:18"
   },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
-   "discord_id": "717528015696822292",
-   "msg_id": "1586173525843116143",
+   "discord_id": "1150099153238630410",
+   "msg_id": "1586173527122256046",
    "cuando": "2026-12-26T00:07:18"
   },
   {
@@ -37373,34 +37406,6 @@
    "discord_id": "613552853302378527",
    "msg_id": "1570606923969990739",
    "cuando": "2026-11-13T01:11:11"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1489469731168845894",
-   "msg_id": "1570606921151418413",
-   "cuando": "2026-11-13T01:11:10"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1570606815312347157",
-   "cuando": "2026-11-13T01:10:45"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1570606709033009203",
-   "cuando": "2026-11-13T01:10:19"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "653011056184000513",
-   "msg_id": "1570606693707022398",
-   "cuando": "2026-11-13T01:10:16"
   }
  ]
 }

@@ -17236,6 +17236,39 @@
      []
     ]
    ]
+  },
+  "1586203275378827317": {
+   "id": "1586203275378827317",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1798250731082,
+   "ed": 1798251658843,
+   "texto": "`[ CUARTOS ]`\n⌞lord⌝ 🆚 ⌞COLESITO🇨🇴⌝ 🆚 ⌞dranles⌝\n⌞mcnadie⌝ 🆚 ⌞LIZENIN🇦🇷⌝ 🆚 ⌞soul b⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "lord",
+      "COLESITO🇨🇴",
+      "dranles"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "mcnadie",
+      "LIZENIN🇦🇷",
+      "soul b"
+     ],
+     "mcnadie",
+     "veredicto",
+     []
+    ]
+   ]
   }
  }
 }
