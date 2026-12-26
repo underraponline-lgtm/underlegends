@@ -66,12 +66,15 @@ export function resolver(canales) {
 // ⚠️ EL PREFILTRO ES EL DE bot/recibidor.js, COPIADO (el grabador se despliega sin bot/). `bot/recibidor_prueba.mjs`
 // revienta si los dos contestan distinto. Si se toca uno, se toca el otro.
 const sinTilde = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-export const TEMA = /inscri[bvp]|anot[aeo]|regist|rejist|particip|partisip|\bentr[aeo]|\bun[io]r|\bme uno\b|\bjug|\bjueg|compet|compit|event|ivent|torne|batall|bataya|\bliga\b|\bcart[ai]|tarjet|\bcard\b|verifi|berifi|\brol\b|miembro|\bnuev[oa]s?\b|primer|empez|empie|\bsum[oa]r?me\b|\bsumo\b|\btir[ao]r?\b|\bcompe\b|cypher|llamada|\bcanal|\bbracket|\blista\b|\bcupo\b|perfil|\bficha\b|winrate|\brango|\bpuntos\b|\btiers?\b|formato|reglas|jurad|\bpase\b|\bnivel\b|calendario|horario|\bfinal\b|playoff|\bserver\b|servidor|under legends|ulaya|dinamica|microfono|\bstats\b|\bdrops?\b|\bpractic|\brapear\b|\brival\b|\bno me deja\b|\bme pide\b|\bescuch/;
+export const TEMA = /inscri[bvp]|anot[aeo]|regist|rejist|particip|partisip|\bentr[aeo]|\bun[io]r|\bme uno\b|\bjug|\bjueg|compet|compit|event|ivent|torne|batall|bataya|\bliga\b|\bcart[ai]|tarjet|\bcard\b|verifi|berifi|\brol\b|miembro|\bnuev[oa]s?\b|primer|empez|empie|\bsum[oa]r?me\b|\bsumo\b|\btir[ao]r?\b|\bcompe\b|cypher|llamada|\bcanal|\bbracket|\blista\b|\bcupo\b|perfil|\bficha\b|winrate|\brango|\bpuntos\b|\btiers?\b|formato|reglas|jurad|\bpase\b|\bnivel\b|calendario|horario|\bfinal\b|playoff|\bserver\b|servidor|under legends|ulaya|dinamica|microfono|\bstats\b|\bdrops?\b|\bpractic|\brapear\b|\brival\b|\bno me deja\b|\bme pide\b|\bescuch|\bche[ck]+s?\b|\bsello\b/;
 export const PREGUNTA = /[?¿]|\bc?omo\b|\bkomo\b|\bcmo\b|\bdonde\b|\bdnd\b|\bcuando\b|\bkuando\b|\bse puede\b|\bpuedo\b|\bsabe\b|\bquiero\b|\bkiero\b|\bhay\b|\bay\b|\bque es\b|\bque hora\b|\bhago\b|\bago\b|\binfo\b|\bayuda\b|\bnunca\b|\bsoy nuev|\bprimera vez\b|\bq hay\b|\bque hay\b|\bq hora\b|\bno me deja\b|\bque trata\b|\bq\b|\bonde\b|\bquien\b|\bpasen\b|\bcuale?s?\b|\bpor que\b|\bme da\b|\balguien\b|\bnecesito\b|\bya empezo\b|\bdias de\b|\bpa ver\b|\bhoy se\b|\bahorita\b|\bahora mismo\b|\blink\b|\bformulario\b|\bno me sale\b|\bno aparece\b|\bno veo\b|\bcomando\b|\bexplica\b|\bbusco\b|\bbuscando\b|\bno me escuch|\bno se escuch|\bno puedo\b|\bme pide\b|\bno me anda\b/;
 // largo y sin un «?»: está contando algo, no preguntando (21/12/2026: el bot le contestó a Banda, que explicaba)
 export const explica = (texto) => { const t = String(texto || '').trim(); return t.length > 90 && !/[?¿]/.test(t); };
 // 🛠️ «no me deja entrar», «no me escuchan»: eso se contesta también a quien lleva tiempo en DRA (La Apertura, 21/12/2026)
 export const PROBLEMA = /\bno me deja\b|\bno puedo (?:entrar|hablar|unirme|escribir)\b|\bno (?:me|se) escuch|\bme pide\b/;
+// ✅ «¿por qué mi check no brilla?» (check_insc.js) lo pregunta cualquiera, también quien lleva años
+export const CHECK = /\bche[ck]+s?\b|\bsello\b/;
+
 export function prefiltro(texto) {
   const t = sinTilde(texto);
   if (!t.trim() || t.length > MAX_LARGO || explica(texto)) return false;
@@ -139,7 +142,7 @@ export class Recibidor {
       if (yo && m.mentions && m.mentions.users && m.mentions.users.has(yo)) return;
       const ahora = Date.now();
       const unido = m.member && m.member.joinedTimestamp;
-      if (!esNuevo(unido, ahora) && !(unido && PROBLEMA.test(sinTilde(texto)))) return;
+      if (!esNuevo(unido, ahora) && !(unido && (PROBLEMA.test(sinTilde(texto)) || CHECK.test(sinTilde(texto))))) return;
       // le está contestando a alguien (sin preguntar nada), o es del staff: no es una pregunta para el bot
       if (m.reference && !/[?¿]/.test(texto) && !PROBLEMA.test(sinTilde(texto))) return;
       if (m.member.permissions && m.member.permissions.has && m.member.permissions.has(PERM_STAFF)) return;
