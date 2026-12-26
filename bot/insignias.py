@@ -530,7 +530,9 @@ def correr(ahora=None, aplicar=False):
     # 🪪 por persona y no por cómo se escribía su nombre ese día (ver `juntar()`): el registro y lo que se cumple hoy
     real = MW._real()
     registro = juntar(leer(), real)
-    for k in NO_SON_PERSONAS:
+    # 🚫 y «Dupla 4» o un pedazo de bandera, siempre (#841, 25/12/2026): ver `equipos.es_marcador()`
+    from equipos import es_marcador, no_es_persona
+    for k in [k for k in registro if k in NO_SON_PERSONAS or es_marcador(k) or no_es_persona(k)]:
         registro.pop(k, None)
     c = {}
     datos = _datos()

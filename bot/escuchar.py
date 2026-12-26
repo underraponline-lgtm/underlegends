@@ -1211,6 +1211,96 @@ def _podio_sin_campeon(ls, _junto=False):
     return out
 
 
+#: 👯 el marcador de un equipo con su número: «Dupla 4», «Equipo #2», «TEAM 3». Ver `_duplas_numeradas()`. ⚠️ «Grupo N» no: es una
+#: fase de todos contra todos (`GRUPO_CAB`), no los que rapean juntos
+_NUM_EQUIPO = r'(?:duplas?|d[uú]os?|parejas?|equipos?|teams?|bandos?|tr[ií]os?)[ \t]*(?:n[°º][ \t]*)?#?[ \t]*(\d{1,2})(?![^\W_])'
+_NUM_INICIO = re.compile(r'[ \t]*' + _NUM_EQUIPO + r'[ \t]*[:：]?[ \t]*', re.I)
+#: el renglón que dice quiénes son: «Dupla 1: Ana 🇦🇷 + Beto 🇨🇱»
+_NUM_QUIENES = re.compile(r'^[^\w\n(\[⌞]*' + _NUM_EQUIPO + r'[ \t]*[:：.)\-–—=][ \t]*(\S.*)$', re.I)
+#: el adorno de las puntas de un lado, que se queda donde está (el negrito dice quién pasó)
+_PUNTAS = re.compile(r'^([\s*_~`>#•·▪\-–—]*)(.*?)([\s*_~`\-–—]*)$', re.S)
+#: el podio con el equipo detrás de los dos puntos: «🏆 CAMPEONES: Dupla 1 (Ana & Beto)», «🥉tercer puesto: (Ana & Beto)»
+_PODIO_DOS_PUNTOS = re.compile(r'^([^:：\n]*(?:campe[oó]n|ganador|puesto|lugar|finalista)[^:：\n]*[:：][ \t]*)(\S.*)$', re.I)
+
+
+def _entre_parentesis(s):
+    """Lo de adentro si TODO `s` es un paréntesis —con sus paréntesis anidados bien contados—, o `None`."""
+    s = s.strip()
+    if s[:1] != '(' or s[-1:] != ')':
+        return None
+    hondo = 0
+    for i, c in enumerate(s):
+        hondo += (c == '(') - (c == ')')
+        if not hondo and i < len(s) - 1:
+            return None
+    return None if hondo else s[1:-1]
+
+
+def _pareja(s):
+    """«Ana 🇦🇷 & Beto (suplente) 🇨🇱» -> «Ana 🇦🇷 + Beto 🇨🇱», o `None` si ahí no hay dos o más."""
+    ms = [re.sub(r'[ \t]+', ' ', x).strip() for x in re.split(r'[+&]', re.sub(r'\([^()]*\)', ' ', s))]
+    return ' + '.join(ms) if len(ms) > 1 and all(norm(x) for x in ms) else None
+
+
+def _lado_con_numero(s, quienes):
+    """Un lado escrito «Dupla 4 (Ana & Beto)», «(Ana & Beto)» o «Dupla 4», con sus integrantes; o `None` si no es eso.
+
+    ⚠️ Lo que dice el paréntesis manda sobre la lista de arriba: en la final va el suplente, no el que se anotó."""
+    pre, medio, pos = _PUNTAS.match(s).groups()
+    n, resto = None, medio
+    while True:
+        m = _NUM_INICIO.match(resto)
+        if not m:
+            break
+        n, resto, anterior = m.group(1), resto[m.end():], n
+        if anterior and not resto:
+            return None                       # «Dupla 3 Dupla 1» y nada más: no se sabe cuál
+    dentro = _entre_parentesis(resto)
+    e = _pareja(dentro) if dentro is not None else (quienes.get(int(n)) if n and not resto else None)
+    return '%s⌞%s⌝%s' % (pre, e, pos) if e else None
+
+
+def _duplas_numeradas(t):
+    """👯 LA LLAVE DE DUPLAS QUE LAS NOMBRA POR SU NÚMERO, Y LA PAREJA ENTERA ENTRE PARÉNTESIS.
+
+    🔴 PUERTAS TORCIDAS (WOF, #841, 25/12/2026). La lista de arriba dice «Dupla 4: marcos 🇪🇸 + hvnzo 🇨🇱» y los cruces
+    «(Julda 🇨🇴 & Soul B 🇮🇶) VS Dupla 4 (marcos 🇪🇸 & hanzo 🇨🇱)». Para este lector —y para el motor— un paréntesis es
+    historia, «a quién le ganó»: borraba a los integrantes y quedaba el marcador. «Dupla 4» cobró la semifinal como una
+    persona, y de «(Juancito//MCO 🇦🇷 & hanzo (suplente) 🇨🇱)», con un paréntesis adentro del otro, quedó «🇨🇱)», campeón
+    con 7.500. Los ocho que rapearon, en cero.
+
+    Un lado que es ENTERO un paréntesis con dos o más nombres, con o sin el marcador adelante, son sus integrantes; y el
+    marcador solo, los que dice su renglón de la lista. ⚠️ `gekto🇦🇷(chianluka+makma)` no cambia: ahí hay alguien
+    delante, y lo de adentro sigue siendo a quién le ganó. Un marcador que nadie explica queda como vino, y el motor no
+    le paga (`equipos.es_marcador()`)."""
+    ls = t.split('\n')
+    quienes = {}
+    for l in ls:
+        m = _NUM_QUIENES.match(l)
+        if not m or SEP.search(l):
+            continue
+        r = _PUNTAS.match(m.group(2)).group(2)
+        dentro = _entre_parentesis(r)
+        e = _pareja(r if dentro is None else dentro)
+        if e:
+            quienes.setdefault(int(m.group(1)), e)
+    for i, l in enumerate(ls):
+        corte = SEP.search(l)
+        if corte:
+            lados = SEP.split(l)
+            nuevos = [_lado_con_numero(x, quienes) for x in lados]
+            if any(nuevos):
+                # el que ya se entendía va en el mismo marco: un renglón mitad con marco y mitad sin él pierde un lado
+                ls[i] = ' 🆚 '.join(n or (x if re.search(r'[⌞\[]', x) or not norm(x) else
+                                         '%s⌞%s⌝%s' % _PUNTAS.match(x).groups()) for n, x in zip(nuevos, lados))
+            continue
+        m = _PODIO_DOS_PUNTOS.match(l)
+        n = _lado_con_numero(m.group(2), quienes) if m else None
+        if n:
+            ls[i] = m.group(1) + n
+    return '\n'.join(ls)
+
+
 def traducir(texto):
     """La llave escrita en el dialecto de otro servidor, en el que este lector lee.
 
@@ -1344,6 +1434,8 @@ def traducir(texto):
     # Makma 🇻🇪», campeona con 10.000 en la PANDILLAS de Cypherhood, 05/11/2026). Los corchetes de `⌞⌝` ya eran de 80
     t = re.sub(r'\[([^\[\]\n]{1,80})\]',
                lambda m: '[' + _equipo_de_banderas(_equipo_con_x(_equipo_con_ys(m.group(1)))) + ']', t)
+    # 👯 «Dupla 4 (A & B)», «(A & B)» y «Dupla 4»: los integrantes en vez del marcador
+    t = _duplas_numeradas(t)
     # `3er Y 4º PUESTO` como encabezado: sólo si abajo hay una batalla,
     # así la línea del podio (`3ER PUESTO: X`) no cambia.
     # ⚠️ `split` y no `splitlines`: el salto del final se queda donde estaba
@@ -4078,7 +4170,7 @@ def _por_negrita(out, rs, negr):
 #: 15/11/2026), y entre el subrayado y el 3 no hay borde de palabra —los dos son `\w`—: el podio no se leía y los dos
 #: semifinalistas cobraban el promedio. Lo que no puede haber adelante es una letra o un número
 TERCERO = re.compile(
-    r'(?:(?<![^\W_])3\s*(?:ER|RO)|TERC?ER)[\s\-]*(?:PUESTO|LUGAR)(?:\s*\([^)\n]*\))?\s*:?\s*[*_`~|]*\s*'
+    r'(?:(?<![^\W_])3\s*(?:ER|RO)|TERC?ER)[\s\-]*(?:PUESTO|LUGAR)(?:[ \t]*\([^)\n]*\))?\s*:?\s*[*_`~|]*\s*'
     r'([^\n]{1,80})', re.I)
 #: 🥉 lo que FDS escribe al lado del título de la ronda: `TERCER LUGAR | 4x4 - 4 entradas` (RAP SIN GROSERIAS #6, #653,
 #: 13/11/2026), y el `No hubo` de abajo (Shaoling Battles, #519, 27/09). Es el formato, no el nombre del 3.º: tomado como
@@ -7168,6 +7260,7 @@ def _self_check():
         print('   %s %-34s -> %s' % ('✅' if ok else '🔴', que, g or '—'))
 
     mal += _check_dialectos()
+    mal += _check_duplas_numeradas()
     mal += _check_cadencia()
     mal += _check_veredicto_ganador()
     mal += _check_votos_en_vivo()
@@ -8124,6 +8217,32 @@ def _check_tercero():
          _podio_partido('SUBCAMPEÓN 🥈: ANA') == 'SUBCAMPEÓN 🥈: ANA'),
         ('y traducir sigue siendo idempotente', all(traducir(traducir(plano(t))) == traducir(plano(t))
                                                   for t in (t578, t604, t652, fds, t653, t591))),
+    ]
+    for que, ok in casos:
+        mal += not ok
+        print('   %s %s' % ('✅' if ok else '🔴', que))
+    return mal
+
+
+def _check_duplas_numeradas():
+    """👯 «Dupla 4 (A & B)», «(A & B)» y «Dupla 4» solo: PUERTAS TORCIDAS (WOF, #841, 25/12/2026), recortada."""
+    mal = 0
+    print('\n  las duplas por su número y la pareja entre paréntesis (#841)')
+    t = traducir(plano(
+        'Dupla 1: Juancito//MCO 🇦🇷 + Drakm 🇦🇷\nDupla 2: Guanche 🇮🇨 + Sin límites 🇵🇪\n\nSemifinal 1\n'
+        '(Julda 🇨🇴 & Soul B 🇮🇶)   VS Dupla 4 (marcos 🇪🇸 & hanzo 🇨🇱)\nSemifinal 2\nDupla 2 VS Dupla 3 Dupla 1 '
+        '(Juancito//MCO 🇦🇷 & Drakm 🇦🇷)\nGran Final\n (Juancito//MCO 🇦🇷 & hanzo (suplente) 🇨🇱) vs (Julda 🇨🇴 & Soul B 🇮🇶)\n'
+        '🏆 CAMPEONES: Dupla 1 (Juancito//MCO 🇦🇷 & hanzo (suplente) 🇨🇱)  —\n'))
+    bs = [(x[0], x[1], x[2]) for x in resolver(t)]
+    otra = 'SEMIFINALES\n[gekto🇦🇷(chianluka+makma)] vs [Hassan🇮🇶(tam)]\nnhp(a+b) vs Dupla 7\n'
+    casos = [
+        ('las tres batallas con sus parejas, y gana la del suplente', bs == [
+            ('SEMIFINALES', ['Julda 🇨🇴 + Soul B 🇮🇶', 'marcos 🇪🇸 + hanzo 🇨🇱'], 'Julda 🇨🇴 + Soul B 🇮🇶'),
+            ('SEMIFINALES', ['Guanche 🇮🇨 + Sin límites 🇵🇪', 'Juancito//MCO 🇦🇷 + Drakm 🇦🇷'], 'Juancito//MCO 🇦🇷 + Drakm 🇦🇷'),
+            ('FINAL', ['Juancito//MCO 🇦🇷 + hanzo 🇨🇱', 'Julda 🇨🇴 + Soul B 🇮🇶'], 'Juancito//MCO 🇦🇷 + hanzo 🇨🇱')]),
+        ('traducir dos veces da lo mismo', traducir(t) == t),
+        ('a quién le ganó («gekto(chianluka+makma)») y el marcador que nadie explica quedan como vinieron',
+         _duplas_numeradas(otra) == otra),
     ]
     for que, ok in casos:
         mal += not ok

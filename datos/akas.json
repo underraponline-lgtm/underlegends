@@ -565,7 +565,8 @@
   "thiaguzz60827": "MeteoroTG",
   "fabrircion12": "Brix",
   "narizdeldiablo": "N del D",
-  "tadeo": "ALEFH"
+  "tadeo": "ALEFH",
+  "juancitomco": "MCO"
  },
  "pares": [
   [
@@ -2855,6 +2856,10 @@
   [
    "tadeo",
    "ALEFH"
+  ],
+  [
+   "Juancito//MCO",
+   "MCO"
   ]
  ],
  "no_confundir": [

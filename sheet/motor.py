@@ -64,6 +64,7 @@ try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except AttributeError:
     pass
+from equipos import sin_parentesis                       # noqa: E402
 
 # Las tres escalas y de que celdas sale cada tabla. ⚠️ SON RANGOS FIJOS,
 # igual que en `Code.gs`, y por eso `docs/sheet_operativo.md` dice que en
@@ -319,13 +320,13 @@ def escala_de(participantes):
 #: Lo que la llave escribe **al lado** del nombre y no es el nombre:
 #: `(sustituto)`, y los emoji que no son banderas —`👻` marca algo del
 #: torneo—. Las banderas ya las saca `comun/claves.clave()`.
-_ANOTACION = re.compile(r'\([^)]*\)')
+#: 👯 y contando los paréntesis que van uno adentro del otro: ver `equipos.sin_parentesis()` (#841)
 _EMOJI = re.compile('[\U0001F300-\U0001FAFF☀-➿]')
 
 
 def _sin_anotaciones(n):
     """El nombre sin lo que la llave le agrega. Ver `resolver()`."""
-    return _EMOJI.sub('', _ANOTACION.sub('', str(n or ''))).strip()
+    return _EMOJI.sub('', sin_parentesis(n, abierto=False)).strip()
 
 
 def _clave_lado(n):
@@ -501,6 +502,12 @@ def _resolvedor():
         if not n:
             return ''
         hallado = porclave.get(clave(n))
+        if hallado is None and '/' in n:
+            # 🪪 «Juancito//MCO 🇦🇷» (WOF, #841, 25/12/2026): dos nombres con barra, y la Lista dice que los dos son de LA
+            # MISMA persona. Si uno no está, o son dos personas, no se toca
+            _dos = [porclave.get(clave(p)) for p in re.split(r'/+', n) if clave(p)]
+            if len(_dos) > 1 and None not in _dos and len(set(_dos)) == 1:
+                hallado = _dos[0]
         if hallado is None:
             # 🔴 SEGUNDO INTENTO SIN LAS ANOTACIONES DE LA LLAVE, y esto
             # es lo unico que las separa de un nombre desconocido.
@@ -537,7 +544,7 @@ def _resolvedor():
                 # probar primero tal cual. Y sigue anotado como
                 # desconocido, así que va a `Pendientes` igual — con el
                 # nombre que alguien puede buscar.
-                limpio = _ANOTACION.sub('', n).strip() or n
+                limpio = sin_parentesis(n, abierto=False).strip() or n
                 resolver.fallo.add(limpio)
                 return limpio
         return hallado
@@ -582,7 +589,7 @@ def juntos(nombre, resolver, otros_lados=()):
     n = str(nombre or '').strip()
     if not pad or not n or len(equipo(n)) > 1 or clave(n) in pad or clave(_sin_anotaciones(n)) in pad:
         return None
-    ws = [w for w in re.split(r'[\s\[\]]+', _ANOTACION.sub(' ', re.sub(r':[A-Za-z_]+:', ' ', n))) if clave(w)]
+    ws = [w for w in re.split(r'[\s\[\]]+', sin_parentesis(re.sub(r':[A-Za-z_]+:', ' ', n), abierto=False, por=' ')) if clave(w)]
     if len(ws) < 2:
         return None
     partes, i = [], 0
@@ -847,7 +854,7 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
                                   % (x, ' + '.join(j), ', '.join(p for p in j if _cl_j(p) in _ot)))
     # 👥 Y LA LLAVE QUE ESCRIBE SUS EQUIPOS CON « Y » («SOL Y SADIK», la DDS del 10/10, #444), y 🚫 «WALKOVER», que es
     # el lugar vacío y no un rapero (cobraba 1.875). Ver `equipos.con_y()`. Dlx, 12/11/2026: «Sí, arréglalo»
-    from equipos import con_y, no_es_nadie
+    from equipos import con_y, es_marcador, no_es_nadie, no_es_persona
     _ys = con_y([b.get(c) for b in batallas for c in ('ladoA', 'ladoB')])
     for x, e in _ys.items():
         if x not in cambio:
@@ -879,6 +886,26 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
         for x, e in cambio.items():
             if e and not (x in _ys and _ys[x] == e):
                 avisos.append('JUNTOS: «%s» son %s (un equipo escrito sin «+»)' % (x, e))
+    # 🚫 UN LADO SIN NOMBRE NO COBRA NUNCA: «🇨🇱)» —lo que queda de un nombre mal leído— o «Dupla 4» —el lugar de un equipo
+    # que la llave no dice quiénes son—. PUERTAS TORCIDAS (WOF, #841, 25/12/2026) les pagó 7.500 y 3.500, con ficha, nota de
+    # MVP y puesto en la Lista. Es el mismo trato que «Sin integrantes» (`nadie`, abajo), y va a ✅ Decidir con su aviso.
+    # ⚠️ Salvo que esté en la Lista tal cual: ahí es el nombre de alguien
+    def _fantasma(m):
+        return bool(str(m or '').strip()) and (no_es_persona(m) or es_marcador(m)) \
+            and (not _clave_p(m) or _clave_p(m) not in (getattr(resolver, 'padron', None) or {}))
+    _fant = {}
+    for i, b in enumerate(batallas):
+        for c in ('ladoA', 'ladoB'):
+            x = str(b.get(c) or '').strip()
+            ms = [m for m in (equipo(x) or [x]) if _fantasma(m)] if x else []
+            if not ms:
+                continue
+            _fant.setdefault(x, ronda_de(b.get('ronda')))
+            if len(ms) == len(equipo(x) or [x]) and 'sin integrantes: %s' % x.lower() not in str(b.get('notas') or '').lower():
+                b = dict(b, notas='; '.join(n for n in (str(b.get('notas') or '').strip(), 'Sin integrantes: %s' % x) if n))
+                batallas = batallas[:i] + [b] + batallas[i + 1:]
+    for x, r in _fant.items():
+        avisos.append('SIN NOMBRE: «%s» (%s) no dice quién es, y no cobra: hay que decir quiénes son' % (x, r))
     # 👥 EN UN LADO, CADA INTEGRANTE ES OTRA PERSONA (01/12/2026, las pandillas de la T1). DUO STYLE 2 VS 2 (#602, DDS)
     # escribe «VILCA Y DANU» en tres rondas, y desde que un alias unió DANU -> Vilca el lado es Vilca dos veces: Vilca
     # cobra las dos partes. Y «Funk🇦🇷+Funk🇻🇪+gian🇦🇷» (#681, FFA) son dos Funk de dos países que la clave junta.
@@ -993,6 +1020,8 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
         # ⚠️ EL EQUIPO DIVIDE Y REDONDEA PARA ABAJO, como el original.
         cuota = pts // len(ms) if len(ms) > 1 else pts
         for m in ms:
+            if _fantasma(m):                   # 🚫 su parte no la cobra nadie (arriba, «SIN NOMBRE»)
+                continue
             q = resolver(m)
             # la cuota es la del equipo entero; `salvo` sólo saltea a quien
             # ya cobró un puesto más alto. Ver el bucle de `CAIDA`.
@@ -2354,6 +2383,24 @@ def _self_check():
        and _p593.get('GHV', {}).get('posicion') == ETIQUETA['r32']
        and _p593.get('Okam', {}).get('posicion') == ETIQUETA['octavos'] and 'Solo' not in _p593,
        '%s · %s' % (_p593.get('GHV'), _p593.get('Solo')))
+    # 🚫 PUERTAS TORCIDAS (WOF, #841, 25/12/2026): la pareja entre paréntesis son sus dos integrantes, y un lado sin nombre
+    # —«🇨🇱)», «Dupla 4»— no cobra ni es duelo, y se pregunta. Antes: «🇨🇱)» campeón con 7.500 y «Dupla 4», 3.500
+    def _e841(*bs):
+        return procesar([dict(b, evento='X', servidor='WOF', fecha='25/12', participantes=16) for b in bs], 841, '25/12',
+                        'WOF', tab=t16, mods=mods, resolver=lambda x: str(x or '').strip() or None)
+    _x841 = _e841({'ronda': 'semifinales', 'ladoA': '(Ana & Bea)', 'ladoB': 'Dupla 4', 'ganador': '(Ana & Bea)'},
+                  {'ronda': 'final', 'ladoA': '(Cid & Dan (suplente) 🇨🇱)', 'ladoB': '(Ana & Bea)',
+                   'ganador': '(Cid & Dan (suplente) 🇨🇱)'})
+    _y841 = _e841({'ronda': 'semifinales', 'ladoA': 'Ana', 'ladoB': 'Bea', 'ganador': 'Ana'},
+                  {'ronda': 'final', 'ladoA': '🇨🇱)', 'ladoB': 'Ana', 'ganador': '🇨🇱)'})
+    _px = {r['rapero']: r['puntos'] for r in _x841['resultados']}
+    ok('#841: la pareja entre paréntesis cobra por persona; «Dupla 4» no cobra y se pregunta',
+       _px == {'Cid': 5000, 'Dan  🇨🇱': 5000, 'Ana': 3750, 'Bea': 3750}
+       and any(a.startswith('SIN NOMBRE: «Dupla 4»') for a in _x841['avisos']), '%s · %s' % (_px, _x841['avisos']))
+    ok('… y un nombre sin letras ni números no cobra ni es duelo',
+       {r['rapero'] for r in _y841['resultados']} == {'Ana', 'Bea'}
+       and any(a.startswith('SIN NOMBRE: «🇨🇱)»') for a in _y841['avisos']),
+       '%s' % [(r['rapero'], r['puntos']) for r in _y841['resultados']])
     # ⚠️ y al que pasa solo no se le pregunta al resolvedor: si no está en la Lista, no va a `Pendientes` por esto
     _con593 = {'Oasis', 'Romeo', 'Monet', 'Mco', 'Okam', 'Lvel', 'Mini', 'GHV'}
 

@@ -426,7 +426,8 @@ def misma_grafia(nombres, conoce, clave_de=None):
 # «MC1»… «MC12» (dos plantillas de Urban). ⚠️ Su gemela es `esCasillero()` de `bot/paginas/llave_vivo.js`.
 
 _CAS_RONDA = r'(?:semi ?final(?:es)?|semis?|cuartos?|octavos?|dieciseisavos?|final(?:es)?|batallas?|bat|llaves?|match|cruces?|duelos?|rondas?|previas?|grupos?)'
-_CAS_NUM = r'(?:\d{1,2}|un[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|primer[oa]?|segund[oa]|tercer[oa]?|cuart[oa]|quint[oa]|sext[oa]|septim[oa]|octav[oa]|[a-h])'
+#: «Ganador SF1» (WOF, #841, 25/12/2026): la sigla pegada al número
+_CAS_NUM = r'(?:(?:sf|qf) ?\d{1,2}|\d{1,2}|un[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|primer[oa]?|segund[oa]|tercer[oa]?|cuart[oa]|quint[oa]|sext[oa]|septim[oa]|octav[oa]|[a-h])'
 #: «Ganador…», «Perdedor…», «Winner…» y sólo palabras de casillero detrás: «Ganador Kairon» no lo es, es Kairon
 CASILLERO_DE = re.compile(r'^(?:el |la |los |las )?(?P<q>ganador(?:es|as|a)?|winners?|vencedor(?:es|as|a)?|clasificad[oa]s?|perdedor(?:es|as|a)?|losers?)'
                           r'(?P<r>(?: (?:de|del|la|el|los|las|otr[oa]|anterior|pasada|n|no|num|nro|' + _CAS_RONDA + '|' + _CAS_NUM + r'))*) ?$')

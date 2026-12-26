@@ -832,6 +832,10 @@ console.log('\n10 · el parecido del ciclo, el campeón en medio de la línea y 
   ok('cada casillero en su ronda: «Ganador 2» en semis es Dani (la 2.ª de cuartos) y en la final es Hugo (la 2.ª semi)',
     r(B, 'Semifinales')[0][0] === 'Ana / Dani' && js(r(B, 'Final')) === js([['Ganador 1 / Hugo', 'Hugo']]), js(B.rondas));
   const C = de('Cuartos \nJaber 🇪🇸 vs Temax 🇪🇸\n\nFIN 🇨🇱 vs Julda 🇨🇴\n\nSemifinal \n\nGanador (Jaber 🇪🇸) vs Ganador (Julda 🇨🇴)\n');
+  const D = de('Semifinal 1\n(Cami 🇨🇴 & Dani 🇨🇱) VS (Eva 🇪🇸 & Fer 🇨🇱)\nSemifinal 2\n(Ana 🇪🇸 & Bea 🇵🇪) VS (Gala 🇦🇷 & Hugo 🇦🇷)\nGran Final\n' +
+    '(Gala 🇦🇷 & Fer (suplente) 🇨🇱) VS (Cami 🇨🇴 & Dani 🇨🇱)\nGanador SF1 VS Ganador SF2\n🏆 CAMPEONES: (Gala 🇦🇷 & Fer (suplente) 🇨🇱)\n');
+  ok('el renglón de plantilla abajo de la final de verdad no es otra final (WOF, #841)',
+    js(r(D, 'Final')) === js([['Gala 🇦🇷, Fer 🇨🇱 / Cami 🇨🇴, Dani 🇨🇱', 'Gala 🇦🇷, Fer 🇨🇱']]), js(D.rondas));
   ok('COMPE DE FREESTYLE (WOF, 19/12/2026): «Ganador (Jaber 🇪🇸)» es Jaber', r(C, 'Semifinales')[0][0] === 'Jaber 🇪🇸 / Julda 🇨🇴', js(C.rondas));
 }
 

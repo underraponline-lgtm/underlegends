@@ -123,6 +123,51 @@ SEP = '+'                       # el que usa la gente; se deja por claridad
 _PAREN = re.compile(r'[(（][^)）]*[)）]?')
 
 
+def sin_parentesis(s, abierto=True, por=''):
+    """`s` sin sus paréntesis, CONTANDO los que van uno adentro del otro.
+
+    🔴 PUERTAS TORCIDAS (WOF, #841, 25/12/2026): «(Juancito//MCO 🇦🇷 & hanzo (suplente) 🇨🇱)». `[^)]*[)]` cierra en el
+    PRIMER «)», el de «(suplente)», y lo que quedaba de la pareja campeona era « 🇨🇱)»: ésa fue la «persona» que cobró los
+    7.500, con ficha, nota de MVP y puesto en la Lista. `abierto`: el que no cierra nunca se va hasta el final (hay llaves
+    que lo cortan); en falso se queda como vino, que es lo que hace el motor con un nombre."""
+    s, fuera, pend, hondo = str(s or ''), [], [], 0
+    for c in s:
+        if c in '(（':
+            hondo += 1
+        if not hondo:
+            fuera.append(c)
+            continue
+        pend.append(c)
+        if c in ')）':
+            hondo -= 1
+            if not hondo:
+                fuera.append(por)
+                pend = []
+    return ''.join(fuera) + ('' if abierto else ''.join(pend))
+
+
+def _envuelto(s):
+    """Lo de adentro si el lado ENTERO es un paréntesis con dos o más nombres —«(Julda 🇨🇴 & Soul B 🇮🇶)»—; si no, `s`.
+    Ahí no hay nadie delante de quien ser la historia: son la pareja, y borrarlo los dejaba a los dos en cero (#841)."""
+    t = s.strip()
+    if t[:1] not in ('(', '（') or t[-1:] not in (')', '）') or sin_parentesis(t[:-1], abierto=False)[:1] not in ('(', '（'):
+        return s
+    dentro = sin_parentesis(t[1:-1])
+    return dentro if any(x in dentro for x in SEPS) else s
+
+
+#: 🚫 el equipo por su número, sin decir quiénes son: «Dupla 4», «Equipo #2», «TEAM 3», «Grupo 1»
+_MARCADOR = re.compile(r'^[^\w]*(?:(?:duplas?|d[uú]os?|parejas?|equipos?|teams?|bandos?|tr[ií]os?|grupos?)\s*(?:n[°º]\s*)?'
+                       r'#?\s*\d{1,2}[^\w]*)+$', re.I)
+
+
+def es_marcador(lado):
+    """¿«Dupla 4»? El lugar de un equipo en la llave, no una persona: nunca cobra (#841, «Dupla 4» cobró 3.500 de
+    semifinalista). El lector lo cambia por sus integrantes (`escuchar._duplas_numeradas()`); si nadie los dice, se
+    pregunta (`motor.procesar()`, «SIN NOMBRE:»)."""
+    return bool(_MARCADOR.match(limpiar(lado)))
+
+
 #: 😶 el emoji propio de Discord (`<:logocypherhood:1258…>`, `<a:fuego:123>`): adorno o bandera, nunca un nombre
 _EMOJI_PROPIO = re.compile(r'<a?:\w+:\d+>')
 #: 😶 un integrante que es sólo emojis propios, con el separador que lo une: detrás de otro y delante de otro
@@ -210,7 +255,8 @@ def integrantes(lado):
     # que con el chequeo viejo salía como UN nombre llamado
     # `Makma 🇻🇪(vandu)` — y ése también era una persona inventada.
     # 🔴 EL PARENTESIS SE BORRA ENTERO, NO SEPARA. Ver `CIERRA` arriba.
-    s = _PAREN.sub('', s).strip()
+    # 👯 salvo que el lado ENTERO sea el paréntesis con su pareja adentro, y contando los anidados (#841)
+    s = limpiar(sin_parentesis(_envuelto(s)))
     if not s:
         return [], False
     if not any(x in s for x in SEPS):
@@ -324,6 +370,15 @@ def _self_check():
     # 🔴 EL CORTADO NO PUEDE PASAR POR INDIVIDUO. Es el caso que le daría
     # a Hassan el puesto completo de un equipo de tres.
     # 😶 el emoji propio y la arroba no son personas (#636 y #576)
+    # 👯 la pareja envuelta en un paréntesis, con otro adentro, y el marcador (PUERTAS TORCIDAS, WOF, #841)
+    ok = (integrantes('(Juancito//MCO 🇦🇷 & hanzo (suplente) 🇨🇱)') == (['Juancito//MCO 🇦🇷', 'hanzo  🇨🇱'], False)
+          and integrantes('(Julda 🇨🇴 & Soul B 🇮🇶)') == (['Julda 🇨🇴', 'Soul B 🇮🇶'], False)
+          and integrantes('gekto🇦🇷(chianluka+makma (P))') == (['gekto🇦🇷'], False)
+          and integrantes('(Ana) & (Bea)') == ([], True) and integrantes('nhp(a+b') == (['nhp'], False)
+          and es_marcador('Dupla 4') and es_marcador('**Equipo #2**') and es_marcador('Dupla 3 Dupla 1')
+          and not es_marcador('Dupla 4 (Ana + Bea)') and not es_marcador('Dúo Dinámico') and not es_marcador('Team 99 Problemas'))
+    mal += not ok
+    print('   %s la pareja entre paréntesis son sus dos integrantes, y «Dupla 4» es un marcador (#841)' % ('✅' if ok else '🔴'))
     ok = (integrantes('@j.nibbana, <:logocypherhood:1258928534743683176>') == (['j.nibbana'], False)
           and integrantes('OKAM, <:emoji_5:1462319885810925610>') == (['OKAM'], False)
           and integrantes('Ariaxer, }') == (['Ariaxer'], False) and integrantes('Ana, ') == (['Ana'], True)

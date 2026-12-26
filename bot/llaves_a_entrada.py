@@ -1655,7 +1655,8 @@ def plantel(texto, ids=None):
                             adentro.add(E.norm(p))
                 # 👥 y el `&` (01/12/2026): «R-flow & Panchok» son dos. Contado como uno, el DUPLAZO de WOF (#703, 16
                 # personas en 8 duplas) daba 14 y cobraba con la escala 8-15 (ver `sheet/equipos.py`, SEPS)
-                partes = re.split(r'[+,/&]|\s-\s', _PAREN.sub('', n))
+                # 🪪 y «Juancito//MCO» es uno con sus dos nombres (#841): la barra doble no separa
+                partes = re.split(r'[+,&]|(?<!/)/(?!/)|\s-\s', _PAREN.sub('', n))
                 for parte in partes:
                     k = E.norm(parte)
                     if len(k) >= 2 or (k and len(partes) == 1):
@@ -2421,6 +2422,18 @@ def huecos_de(res):
     return {l for b in res for l in b[1] if es_casillero(l) or NB.llano(l) in cupos[b[0]]}
 
 
+def _sin_final_de_plantilla(texto, resolver):
+    """El texto sin el renglón «Ganador SF1 VS Ganador SF2» si la final de verdad ya está escrita: hay UNA final. PUERTAS
+    TORCIDAS (WOF, #841, 25/12/2026) dejó los dos, y el de la plantilla, llenado, era otra final con la dupla de antes del
+    cambio de titular. Si es la única final, se llena como siempre. Pura."""
+    fin = [b[1] for b in resolver(texto) if b[0] == 'FINAL']
+    sobra = [l for l in fin if len(l) == 2 and all(es_casillero(x) for x in l)]
+    if not sobra or len(sobra) == len(fin):
+        return texto
+    return '\n'.join(l for l in texto.split('\n')
+                     if not any(a in l and b in l[l.index(a) + len(a):] for a, b in sobra))
+
+
 def sin_casilleros(texto, resolver, decidida=None):
     """`(texto, pendientes)`: el texto con cada casillero reemplazado por el nombre al que apunta, en las vueltas que haga
     falta (resolver la semi deja resolver la final), y los casilleros que quedaron sin resolver. `resolver(texto)` es
@@ -2430,7 +2443,7 @@ def sin_casilleros(texto, resolver, decidida=None):
 
     ⚠️ CADA CASILLERO EN SU RONDA (19/12/2026): «Ganador 1» en semis es el de la 1.ª de cuartos y en la final el de la 1.ª
     semi. Se cambia el lugar que le toca a cada uno, no el texto en toda la llave."""
-    t = sin_etiquetas_de_cruce(texto)
+    t = _sin_final_de_plantilla(sin_etiquetas_de_cruce(texto), resolver)
     for _ in range(5):
         res = resolver(t)
         huecos = huecos_de(res)
@@ -7183,6 +7196,21 @@ def _self_check():
     mal += not ok
     print('\n  %s un casillero sin llenar («Ganador semifinal 1») nunca es una persona, ni cobra, ni se pregunta: con las semis que '
           'contestó el staff, la final del #795 es Meta contra DarnBless, sin ganador' % ('✅' if ok else '🔴 %s' % ((_r9, _p9, _f9, _d9, len(plantel(E.traducir(_w)))),)))
+    # 👯 PUERTAS TORCIDAS (WOF, #841, 25/12/2026): duplas entre paréntesis, «Dupla 4», un suplente, el renglón de plantilla
+    # abajo de la final de verdad, el 3.º escrito entre paréntesis y «Juancito//MCO», que es uno
+    _wd = E.traducir('Dupla 1: Juancito//MCO 🇦🇷 + Drakm 🇦🇷\nDupla 2: Ana 🇪🇸 + Bea 🇵🇪\nDupla 3: Cami 🇨🇴 + Dani 🇨🇱\nDupla 4: Eva 🇪🇸 + Fer 🇨🇱\n'
+                     'Semifinal 1\n(Cami 🇨🇴 & Dani 🇨🇱) VS Dupla 4 (Eva 🇪🇸 & Fer 🇨🇱)\nSemifinal 2\nDupla 2 (Ana 🇪🇸 & Bea 🇵🇪) VS Dupla 1\n'
+                     'TERCER LUGAR\n(Ana 🇪🇸 & Bea 🇵🇪) Vs (Eva 🇪🇸 & Fer 🇨🇱)\nGanador tercer puesto \n(Eva 🇪🇸 & Fer 🇨🇱)\n\nGran Final\n'
+                     '(Juancito//MCO 🇦🇷 & Fer (suplente) 🇨🇱) VS (Cami 🇨🇴 & Dani 🇨🇱)\nGanador SF1 VS Ganador SF2\n'
+                     '🏆 CAMPEONES: (Juancito//MCO 🇦🇷 & Fer (suplente) 🇨🇱)\n')
+    _td, _pd = sin_casilleros(_wd, E.resolver)
+    _rd = [(b[0], b[2]) for b in E.resolver(_td)]
+    ok = (not _pd and len(plantel(_wd)) == 8
+          and _rd == [('SEMIFINALES', 'Cami 🇨🇴 + Dani 🇨🇱'), ('SEMIFINALES', 'Juancito//MCO 🇦🇷 + Drakm 🇦🇷'),
+                      ('TERCER LUGAR', 'Eva 🇪🇸 + Fer 🇨🇱'), ('FINAL', 'Juancito//MCO 🇦🇷 + Fer 🇨🇱')])
+    mal += not ok
+    print('  %s las duplas entre paréntesis (#841): ocho personas, una sola final, el 3.º y nadie llamado «Dupla 4»'
+          % ('✅' if ok else '🔴 %s' % ((_pd, plantel(_wd), _rd),)))
     _w2 = (_w.replace('3. Hanzo', '3.Hanzo').replace(' vs Ganador batalla 4', 'vs8Ball Pool 🇨🇨')
            .replace('- Ganador semifinal 1 vs Ganador semifinal 2', '- Last vs 8Ball Pool 🇨🇨\n-campeon: 8 ball pool'))
     _hs = [{'texto': E.traducir(_w), 'cuando': '2026-12-14T21:42:22'}, {'texto': E.traducir(_w2), 'cuando': '2026-12-14T21:03:49'}]

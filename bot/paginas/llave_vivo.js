@@ -398,7 +398,7 @@
   // y con guion, `TERCER-PUESTO: Ortiz🇪🇸` (18/11/2026): Python lo lee desde el 14/10 y esta copia no lo había traído
   // 🥉 y sin `\b` adelante del 3, como `escuchar.TERCERO` (allá con lookbehind; acá lo de adelante va en el match):
   // `**__3ER PUESTO:__** Soul B 🇨🇱` (LKR, ALL VALLEY, #650, 15/11/2026) no tiene borde de palabra entre el subrayado y el 3
-  var TERCERO = /(?:(?:^|[^\p{L}\p{N}])3\s*(?:ER|RO)|TERC?ER)[\s-]*(?:PUESTO|LUGAR)(?:\s*\([^)\n]*\))?\s*:?\s*[*_`~|]*\s*([^\n]{1,80})/iu;
+  var TERCERO = /(?:(?:^|[^\p{L}\p{N}])3\s*(?:ER|RO)|TERC?ER)[\s-]*(?:PUESTO|LUGAR)(?:[ \t]*\([^)\n]*\))?\s*:?\s*[*_`~|]*\s*([^\n]{1,80})/iu;
   /* 🥉 `escuchar.FORMATO_RONDA`: `TERCER LUGAR | 4x4 - 4 entradas` y el `No hubo` (FDS, #653 y #519) no nombran al 3.º */
   var FORMATO_RONDA = /^\W*(?:\d+\s*[x×]\s*\d+(?![\p{L}\p{N}])|no\s+hubo\b)/iu;
   /* 🥉 `escuchar._encabezado_tercero()`: sin dos puntos y con una batalla abajo —aunque no tenga «vs»: `》 [ dante ]
@@ -700,6 +700,63 @@
     return ls.join('\n');
   }
 
+  /* 👯 «Dupla 4 (A & B)», «(A & B)» y «Dupla 4» solo (PUERTAS TORCIDAS, WOF, #841, 25/12/2026): los integrantes en vez del
+   * marcador. Las razones, en `escuchar._duplas_numeradas()`; las dos dan lo mismo sobre `bot/llaves_casos.json` */
+  var NUM_EQUIPO = '(?:duplas?|d[uú]os?|parejas?|equipos?|teams?|bandos?|tr[ií]os?)[ \\t]*(?:n[°º][ \\t]*)?#?[ \\t]*(\\d{1,2})(?![\\p{L}\\p{N}])';
+  var NUM_INICIO = new RegExp('^[ \\t]*' + NUM_EQUIPO + '[ \\t]*[:：]?[ \\t]*', 'iu');
+  var NUM_QUIENES = new RegExp('^[^\\p{L}\\p{N}_\\n(\\[⌞]*' + NUM_EQUIPO + '[ \\t]*[:：.)\\-–—=][ \\t]*(\\S.*)$', 'iu');
+  var PUNTAS_LADO = /^([\s*_~`>#•·▪\-–—]*)([\s\S]*?)([\s*_~`\-–—]*)$/;
+  var PODIO_DOS_PUNTOS = /^([^:：\n]*(?:campe[oó]n|ganador|puesto|lugar|finalista)[^:：\n]*[:：][ \t]*)(\S.*)$/i;
+  function entreParentesis(s) {
+    s = s.trim();
+    if (s.charAt(0) !== '(' || s.charAt(s.length - 1) !== ')') return null;
+    var hondo = 0;
+    for (var i = 0; i < s.length; i++) {
+      hondo += (s.charAt(i) === '(' ? 1 : 0) - (s.charAt(i) === ')' ? 1 : 0);
+      if (!hondo && i < s.length - 1) return null;
+    }
+    return hondo ? null : s.slice(1, -1);
+  }
+  function pareja(s) {
+    var ms = s.replace(/\([^()]*\)/g, ' ').split(/[+&]/).map(function (x) { return x.replace(/[ \t]+/g, ' ').trim(); });
+    return ms.length > 1 && ms.every(function (x) { return norm(x); }) ? ms.join(' + ') : null;
+  }
+  function ladoConNumero(s, quienes) {
+    var p = PUNTAS_LADO.exec(s), n = null, resto = p[2], m;
+    while ((m = NUM_INICIO.exec(resto))) {
+      var anterior = n;
+      n = m[1]; resto = resto.slice(m[0].length);
+      if (anterior && !resto) return null;
+    }
+    var dentro = entreParentesis(resto);
+    var e = dentro !== null ? pareja(dentro) : (n && !resto ? quienes[+n] : null);
+    return e ? p[1] + '⌞' + e + '⌝' + p[3] : null;
+  }
+  function duplasNumeradas(t) {
+    var ls = t.split('\n'), quienes = {};
+    ls.forEach(function (l) {
+      var m = NUM_QUIENES.exec(l);
+      if (!m || SEP.test(l)) return;
+      var r = PUNTAS_LADO.exec(m[2])[2], dentro = entreParentesis(r), e = pareja(dentro === null ? r : dentro);
+      if (e && !quienes[+m[1]]) quienes[+m[1]] = e;
+    });
+    return ls.map(function (l) {
+      if (SEP.test(l)) {
+        var lados = l.split(SEP_G), nuevos = lados.map(function (x) { return ladoConNumero(x, quienes); });
+        if (!nuevos.some(Boolean)) return l;
+        return nuevos.map(function (n, i) {
+          if (n) return n;
+          var x = lados[i];
+          if (/[⌞\[]/.test(x) || !norm(x)) return x;
+          var q = PUNTAS_LADO.exec(x);
+          return q[1] + '⌞' + q[2] + '⌝' + q[3];
+        }).join(' 🆚 ');
+      }
+      var m = PODIO_DOS_PUNTOS.exec(l), n = m ? ladoConNumero(m[2], quienes) : null;
+      return n ? m[1] + n : l;
+    }).join('\n');
+  }
+
   function traducir(texto) {
     if (!texto) return texto || '';
     // 👻 los caracteres invisibles que copia el teléfono: `escuchar.INVISIBLES`
@@ -764,6 +821,7 @@
       'gu'), '$1 - ');
     t = t.replace(/⌞([^⌞⌝\n]{1,80})⌝/gu, function (_m, x) { return '⌞' + equipoDeBanderas(equipoConX(equipoConYs(x))) + '⌝'; });
     t = t.replace(/\[([^\[\]\n]{1,80})\]/gu, function (_m, x) { return '[' + equipoDeBanderas(equipoConX(equipoConYs(x))) + ']'; });
+    t = duplasNumeradas(t);
     // 🔧 el `⌝` que falta al final del cruce (FMS Ceuta, 27/10): `escuchar.MARCO_SIN_CERRAR`
     // 🥉 el 2.º y el 3.º en un renglón (`SUBCAMPEÓN: X 🥉 | Y`, DDS, #578): `escuchar._podio_partido()`
     var ls0 = t.split('\n').map(podioPartido).join('\n').split('\n');
@@ -1388,7 +1446,7 @@
   /* 🧩 EL CASILLERO SIN LLENAR NO ES NADIE (19/12/2026): el gemelo de `nombres.es_casillero()`, `codigos_de_ronda()`,
      `a_que_apunta()` y `ganador_con_nombre()`, con sus mismas reglas y los mismos casos (`llave_vivo_prueba.mjs`) */
   var CAS_RONDA = '(?:semi ?final(?:es)?|semis?|cuartos?|octavos?|dieciseisavos?|final(?:es)?|batallas?|bat|llaves?|match|cruces?|duelos?|rondas?|previas?|grupos?)';
-  var CAS_NUM = '(?:\\d{1,2}|un[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|primer[oa]?|segund[oa]|tercer[oa]?|cuart[oa]|quint[oa]|sext[oa]|septim[oa]|octav[oa]|[a-h])';
+  var CAS_NUM = '(?:(?:sf|qf) ?\\d{1,2}|\\d{1,2}|un[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|primer[oa]?|segund[oa]|tercer[oa]?|cuart[oa]|quint[oa]|sext[oa]|septim[oa]|octav[oa]|[a-h])';
   var CASILLERO_DE = new RegExp('^(?:el |la |los |las )?(ganador(?:es|as|a)?|winners?|vencedor(?:es|as|a)?|clasificad[oa]s?|perdedor(?:es|as|a)?|losers?)' +
     '((?: (?:de|del|la|el|los|las|otr[oa]|anterior|pasada|n|no|num|nro|' + CAS_RONDA + '|' + CAS_NUM + '))*) ?$');
   var CASILLERO_COD = /^(?:(?:semi ?final|semis?|llave|batalla|cruce|match|duelo|cuartos?|octavos?)(?: de final)? ?\d{1,2}|(?:sf|qf) ?\d{1,2}|(?:gran )?final)$/;
@@ -1449,10 +1507,19 @@
     });
     return h;
   }
+  /* `llaves_a_entrada._sin_final_de_plantilla()`: «Ganador SF1 VS Ganador SF2» con la final de verdad ya escrita (WOF, #841) */
+  function sinFinalDePlantilla(texto, leer) {
+    var F = leer(texto).filter(function (R) { return R[0] === 'FINAL'; })[0], bs = F ? F[1].map(function (b) { return b[0]; }) : [];
+    var sobra = bs.filter(function (b) { return b.length === 2 && b.every(esCasillero); });
+    if (!sobra.length || sobra.length === bs.length) return texto;
+    return texto.split('\n').filter(function (l) {
+      return !sobra.some(function (b) { var i = l.indexOf(b[0]); return i >= 0 && l.indexOf(b[1], i + b[0].length) >= 0; });
+    }).join('\n');
+  }
   /* `llaves_a_entrada.sin_casilleros()`: el texto con cada casillero cambiado por quien ganó la batalla a la que apunta. Lo que
      no se sabe queda escrito, para la página; `avisos.js` lo saca con `sinHuecos()` */
   function sinCasilleros(texto, leer) {
-    var t = texto;
+    var t = sinFinalDePlantilla(texto, leer);
     for (var v = 0; v < 5; v++) {
       var res = leer(t), hue = huecosDe(res), donde = new Map(), hay = false;
       var arbol = res.filter(function (R) { return R[0] !== 'TERCER LUGAR'; });
