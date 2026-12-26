@@ -6574,8 +6574,9 @@ export default {
         const enEfimero = !!(((i.message && i.message.flags) || 0) & 64);
         if (quien === 'menu') {
           const v = String(valsN[0] || '');
-          if (v === 'no') {
-            return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.respuestaTxt(await alObjeto(env, 'nuevos-anotar', { quien: yo, nombre: NU.nombreDe(i), accion: 'no' }))));
+          // («Me interesa: Cypher»: con un evento agendado, las otras actividades viven en el menú)
+          if (v === 'no' || NU.ACTIVIDADES.some((a) => a.id === v)) {
+            return pensandoYEditar(i, ctx, async () => V.avisoMsg(NU.respuestaTxt(await alObjeto(env, 'nuevos-anotar', { quien: yo, nombre: NU.nombreDe(i), accion: v }))));
           }
           if (!/^(mias|prox|que)$/.test(v)) return aviso('Esa opción ya no anda.');
           return pensandoYEditar(i, ctx, async () => V.avisoMsg(((await alObjeto(env, 'nuevos-info', { accion: v, quien: yo, roles: rolesN,

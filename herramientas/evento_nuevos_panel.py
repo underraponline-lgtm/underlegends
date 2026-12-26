@@ -5,6 +5,10 @@
     python herramientas/evento_nuevos_panel.py --publicar  lo publica UNA vez (o pone al día el que ya está)
     python herramientas/evento_nuevos_panel.py --auto      el self-check, sin red
 
+    📅 UN EVENTO CON DÍA (25/12/2026): el panel muestra ése solo, con su fecha y un botón
+    python herramientas/evento_nuevos_panel.py --agendar comp 4/1 "8 PM"          sólo la fecha en el panel, sin avisar a nadie
+    python herramientas/evento_nuevos_panel.py --anunciar 3 "Quien conduce"       el anuncio, con la mención de los anotados
+
     🔁 EL PANEL «DE REGRESO», para los inactivos (28/11/2026), lo mismo con `--vuelve`:
     python herramientas/evento_nuevos_panel.py --vuelve                     qué haría (el canal, sus permisos y el panel)
     python herramientas/evento_nuevos_panel.py --vuelve --crear             crea el canal «✦🔁・de-regreso» si no está
@@ -122,7 +126,7 @@ def _token():
     return F.env('DISCORD_TOKEN')
 
 
-def main(publicar, vuelve=False, crear=False):
+def main(publicar, vuelve=False, crear=False, fecha=None):
     import requests
     import clave_ciclo as CC
     from alertar import WORKER
@@ -196,9 +200,13 @@ def main(publicar, vuelve=False, crear=False):
         print('   no hay panel anotado en ese canal: se publica UNO')
     else:
         print('   ⚠️ no pude preguntarle al objeto si ya hay panel (¿el Worker sin desplegar?)')
-    if not publicar:
+    if not publicar and not fecha:
         print('\n(sin --publicar no toco nada)')
         return 0
+    if fecha:
+        rf = requests.post(WORKER + '/avisos/nuevos-panel', headers=dict(cab, **{'content-type': 'application/json'}), data=json.dumps(fecha), timeout=30)
+        print('%s %s' % ('✅' if rf.ok and '"ok":true' in rf.text.replace(' ', '') else '🔴', rf.text[:300]))
+        return 0 if rf.ok and '"ok":true' in rf.text.replace(' ', '') else 1
     rp = requests.post(WORKER + '/avisos/nuevos-panel', headers=dict(cab, **{'content-type': 'application/json'}),
                        data=json.dumps(dict({'canal': panel['id'], 'staff': staff['id'], 'publicar': True},
                                             **({'tipo': 'vuelve'} if vuelve else {}))), timeout=30)
@@ -258,4 +266,11 @@ def _self_check():
 if __name__ == '__main__':
     if '--auto' in sys.argv:
         sys.exit(_self_check())
-    sys.exit(main('--publicar' in sys.argv, vuelve='--vuelve' in sys.argv, crear='--crear' in sys.argv))
+    fecha = None
+    if '--agendar' in sys.argv:
+        act, dia, hora = sys.argv[sys.argv.index('--agendar') + 1:][:3]
+        fecha = {'agendar': {'act': act, 'dia': dia, 'hora': hora, 'callado': True}}
+    elif '--anunciar' in sys.argv:
+        num, quien = sys.argv[sys.argv.index('--anunciar') + 1:][:2]
+        fecha = {'anunciar': {'id': int(num), 'host': quien}}
+    sys.exit(main('--publicar' in sys.argv, fecha=fecha, vuelve='--vuelve' in sys.argv, crear='--crear' in sys.argv))

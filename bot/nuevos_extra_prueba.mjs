@@ -114,13 +114,43 @@ else {
     'el recordatorio: no a la hora antes, sí a los 20 minutos, y una sola vez');
   const dms = posts.filter((x) => x.cuerpo && x.cuerpo.recipient_id);
   ok(dms.length === 1 && dms[0].cuerpo.recipient_id === C, 'y el privado le llega sólo a quien tocó «Avísame» (una vez)', JSON.stringify(dms.map((x) => x.cuerpo)));
-  ok(V.textoV2(NU.panelMsg({ cypher: 3 }, NU.proximos(o, AHORA))).includes('Próximo:') && JSON.stringify(NU.panelMsg({ cypher: 3 })).includes('evn:menu'),
+  ok(V.textoV2(NU.panelMsg({ cypher: 3 }, NU.proximos(o, AHORA))).includes('30 minutos antes') && JSON.stringify(NU.panelMsg({ cypher: 3 })).includes('evn:menu'),
     'el panel público muestra el próximo, y el menú «Más opciones…»');
   r = await NU.cerrarAgenda(o, { accion: 'hecho', id: 1, roles: [HOST] });
   ok(r.estado === 'hecho' && !sql.exec("SELECT 1 FROM nuevos_anot WHERE act = 'cypher'").toArray().length,
     '«Se hizo»: los que tuvieron su evento salen de la lista');
   ok((await NU.cerrarAgenda(o, { accion: 'hecho', id: 1, roles: [HOST] })).estado === 'no_esta', 'cerrarlo dos veces no hace nada');
   ok(!entra(NU.tableroMsg(NU.lista(o, AHORA), [])), 'el tablero entra en los topes de Discord');
+
+  // ── 📅 un solo evento con su fecha (25/12/2026): agendado callado, sin vencer, y el anuncio después ──
+  const D = '800000000000000044', D2 = '800000000000000045', D3 = '800000000000000046', DIC = Date.UTC(2026, 11, 26, 3);
+  sql.exec('DELETE FROM nuevos_anot');
+  for (const q of [D, D2]) sql.exec("INSERT INTO nuevos_anot (quien, act, nombre, t) VALUES (?, 'comp', 'Nuevo', ?)", q, DIC - 20 * 86400000);
+  sql.exec("INSERT INTO nuevos_anot (quien, act, nombre, t) VALUES (?, 'cypher', 'Nuevo', ?)", D, DIC - 20 * 86400000);
+  est.set('nuevos_panel', { canal: '700000000000000001', msg: '700000000000000009' });
+  posts.length = 0;
+  r = await NU.panel(o, { agendar: { act: 'comp', dia: '4/1', hora: '8 PM', callado: true } }, DIC);
+  const T4 = Date.UTC(2027, 0, 5, 1);
+  ok(r.ok && r.cuando === T4 && r.avisados === 0 && !posts.some((x) => x.u.endsWith('/channels/700000000000000001/messages')),
+    'agendar callado: el 4 de enero a las 8 PM ET, y no menciona a nadie', JSON.stringify(r));
+  const idC = r.id;
+  const pf = NU.panelMsg({ comp: 17, cypher: 8 }, NU.proximos(o, DIC)), tf = JSON.stringify(pf);
+  ok(tf.includes('<t:' + T4 / 1000 + ':F>') && tf.includes('"evn:comp"') && !tf.includes('"evn:cypher"') && tf.includes('Me interesa: Cypher') && !tf.includes('Estamos armando el día') && !V.medir(pf, { filasAdentro: true }).problemas.length,
+    'el panel: un solo evento con su fecha y un botón; las otras, en el menú', JSON.stringify(V.medir(pf, { filasAdentro: true }).problemas));
+  const viejos = NU.vencer(o, DIC + 9 * 86400000);
+  ok(viejos.join() === 'cypher' && sql.exec("SELECT 1 FROM nuevos_anot WHERE act = 'comp'").toArray().length === 2, 'con día puesto no se vence nadie; lo demás, igual que siempre', viejos.join());
+  r = await NU.anotar(o, { quien: D3, nombre: 'Tarde', accion: 'comp' }, DIC + 9 * 86400000);
+  ok(r.cuando === T4 && NU.respuestaTxt(r).includes('<t:' + T4 / 1000 + ':F>'), 'al anotarse, la respuesta ya dice el día', JSON.stringify(r));
+  posts.length = 0;
+  r = await NU.panel(o, { anunciar: { id: idC, host: 'Alguien' } });
+  const ac = posts.find((x) => x.u.endsWith('/channels/700000000000000001/messages'));
+  ok(r.estado === 'anunciado' && r.avisados === 3 && ac.cuerpo.allowed_mentions.users.includes(D3) && V.textoV2(ac.cuerpo).includes('Conduce Alguien'), 'el anuncio sale después, a los anotados de ese momento', JSON.stringify(r));
+  ok((await NU.panel(o, { anunciar: { id: idC } })).estado === 'ya_anunciado', 'y una sola vez');
+  sql.exec('DELETE FROM nuevos_anot WHERE quien = ?', D);
+  posts.length = 0;
+  await NU.recordar(o, T4 - 20 * 60000);
+  const rc = posts.find((x) => x.u.endsWith('/channels/700000000000000001/messages'));
+  ok(rc && rc.cuerpo.allowed_mentions.users.join() === [D2, D3].join(), 'el recordatorio: el que se sumó después sí, el que salió no', JSON.stringify(rc && rc.cuerpo.allowed_mentions));
 }
 
 console.log(fallas ? `\n  🔴 nuevos (extra): ${fallas} mal, ${bien} bien\n` : `\n  ✅ nuevos (extra): ${bien} bien\n`);
