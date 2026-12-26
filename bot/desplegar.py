@@ -257,6 +257,9 @@ def main():
             # que arranque la T2 una de las dos se queda vieja **sin avisar**
             # y las fotos se guardan en la carpeta equivocada.
             {'type': 'plain_text', 'name': 'TEMPORADA', 'text': TEMPORADA},
+            # 🥀 «PINCHÓ LA COMPE» CANCELA EL EVENTO (Dlx, 25/12/2026): sólo si lo escribió quien publicó ese anuncio
+            # (`dicePincho()` de bot/avisos.js). Con otro valor queda apagado.
+            {'type': 'plain_text', 'name': 'PINCHO', 'text': '1'},
             # 🔴 LA SAL DE LA RUTA DE LAS FOTOS. Sale del mismo lugar que
             # la temporada —`comun/temporada.py`— porque el Worker escribe
             # la foto cuando alguien usa `/foto` y tiene que dar con la
