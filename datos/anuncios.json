@@ -1,6 +1,45 @@
 {
- "cuando": "2026-12-26T18:26:21+00:00",
+ "cuando": "2026-12-26T18:56:38+00:00",
  "anuncios": [
+  {
+   "nombre": "PARTICIPANTES/CUPOS : INFINITOS",
+   "servidor": "DRA",
+   "canal": "✦⭐・competenciasMIx",
+   "msg_id": "1586454000205561978",
+   "cuando": "2026-12-26T18:41:48",
+   "canal_id": "1501086026729521202",
+   "guild_id": "841017460341604382",
+   "organizador": "@the amazing shogun",
+   "orgs": [
+    {
+     "n": "the amazing shogun",
+     "id": "962438373295923280"
+    }
+   ],
+   "autor_h": "3d9346753dd3ddbd",
+   "cupos_texto": "INFINITOS",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "4x4 3 vueltas",
+   "horario": "<t:1798317000:s>",
+   "fecha": "",
+   "premios": "AURA",
+   "staff": {
+    "jurado": [
+     "the amazing shogun"
+    ],
+    "dj": [
+     "LIL DRAKO RAP"
+    ]
+   },
+   "autor": "the amazing shogun",
+   "staff_cuentas": {
+    "the amazing shogun": "962438373295923280",
+    "LIL DRAKO RAP": "1462602972197556237"
+   },
+   "categoria_id": "1511754900026032139"
+  },
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
    "servidor": "FFA",
@@ -9133,6 +9172,15 @@
   {
    "servidor": "CEU",
    "canal": "anuncios",
+   "tit": "📢 ¡FMS CEUTA BUSCA NUEVOS INTEGRANTES! 🇪🇸🔥",
+   "tx": "Desde FMS Ceuta estamos buscando gente para formar parte a una liga que se realizará entre varios servidores. Necesitamos incorporar: 🔹 1 Submaster – Que tenga experiencia, compromiso y ganas de ayudar con la organizació",
+   "cuando": "2026-12-26T18:44:44",
+   "msg_id": "1586454739212570765",
+   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1586454739212570765"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "anuncios",
    "tit": "FELIZ NAVIDAD 🎁🎄",
    "tx": "Este año han pasado muchas cosas , os deseo una feliz navidad y os prometo que en 2027 revivire el server . Ahora descansad y el 8 de enero volvemos con la T4 DEL SERVER Con esto finalizamos con la temporada 3 con 173 mi",
    "cuando": "2026-12-25T09:50:29",
@@ -9390,15 +9438,6 @@
    "cuando": "2026-12-18T19:05:02",
    "msg_id": "1583560742911869020",
    "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1583560742911869020"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "📢・anuncios-generales",
-   "tit": "GENTE LOS QUE QUIERAN FREE ESTOY HACIENDO COMPE 2 vs 2 EN UN SERVER SI LES DA INTERES ESCR",
-   "tx": "",
-   "cuando": "2026-12-16T14:04:02",
-   "msg_id": "1582760219551731917",
-   "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1582760219551731917"
   }
  ],
  "inscripciones": [

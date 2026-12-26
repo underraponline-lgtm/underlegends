@@ -17576,6 +17576,30 @@
      ],
      "organizador": "@nachonc_",
      "cuentas": {}
+    },
+    "1586454000205561978": {
+     "sv": "DRA",
+     "nombre": "PARTICIPANTES/CUPOS : INFINITOS",
+     "mo": "2026-12-26T20:30:00Z",
+     "staff": {
+      "jurado": [
+       "the amazing shogun"
+      ],
+      "dj": [
+       "LIL DRAKO RAP"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "the amazing shogun",
+       "id": "962438373295923280"
+      }
+     ],
+     "organizador": "@the amazing shogun",
+     "cuentas": {
+      "the amazing shogun": "962438373295923280",
+      "LIL DRAKO RAP": "1462602972197556237"
+     }
     }
    },
    "ver": {
