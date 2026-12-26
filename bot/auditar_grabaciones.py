@@ -31,6 +31,18 @@ nada: «sin causa conocida». ⚠️ No se inventa: la caída del Durable Object
 🔑 LOS QUE NO CUENTAN van aparte, como «el bot no está»: las llaves de un servidor que no es socio confirmado, o cuyo
 servidor de Discord no tiene al bot. No son una falla de ULAYA.
 
+🔑 LO QUE PARECE UN EVENTO Y NO ES (26/12/2026, buscando por qué se quedaban eventos sin grabar): de seis, tres no eran. Una plantilla
+sin llenar publicada en el chat del staff («SINEDITAR», SR 21/12) y una llave vuelta a publicar días después con los mismos resultados
+(LKR 20/12, igual a la del 14/12, que sí se grabó). `no_es_evento()` las aparta: ni faltan ni cuentan como grabadas.
+
+🔑 SE GRABÓ Y NO LLEGÓ. ULAYA cambia su apodo a «🔴 | …» al entrar y lo devuelve al salir, y Discord lo guarda en el registro de auditoría:
+con eso se ve que «RED BULL MINUTOS» (FVS 12/12) se grabó entera, de 5:54 a 7:26 PM, y la entrega no llegó nunca. Hace falta que el bot
+pueda ver el registro de ese servidor; donde no puede, no se dice nada.
+
+🎙️ A PENDIENTES DEL DASHBOARD, SIN MENSAJES (Dlx, 26/12/2026: quiere que se graben TODOS). La misma lista va al objeto del Worker
+(`/avisos/sin-grabar-ciclo`, bot/sin_grabar.js) dos veces: en la última vuelta de la noche, desde las `NOCHE_H` AM ET, y al mediodía, que
+la corrige con lo que se entregó de madrugada. Suma lo anunciado que quedó sin llave y sin grabación (`anunciados_sin_nada()`).
+
 📨 LA SALIDA: si al día anterior (hora del este) le faltó algo, UN mensaje al canal de Logs, una línea por evento,
 una vez por día (desde las 12 PM ET, como los chats: el ciclo no corre de 3 a 11 AM). Y si el MISMO servidor perdió 2
 o más en los últimos 3 días, un DM a Dlx con `alertar.alertar()` (que se calla 6 h). Nunca menciona a nadie.
@@ -76,6 +88,10 @@ FALLA_ANTES_MIN, FALLA_DESPUES_MIN = 60, 180
 MEZCLA_MIN = 20
 #: desde qué hora del este se audita el día anterior (las entregas de la madrugada ya llegaron)
 DESDE_H = 12
+#: 🎙️ la última hora con ciclo antes de la madrugada (duerme de 3 a 11 AM ET): ahí se arma la lista de la noche
+NOCHE_H = 2
+#: una llave con los mismos resultados que otra del mismo servidor, con al menos estos raperos, es la misma vuelta a publicar
+MISMA_MIN = 4
 #: la regla de «el canal donde ya hubo una llave se lee en vivo» (`_canales_de_llaves_cargadas()`) existe desde este día
 REGLA_CARGADAS = '2026-11-25'
 #: cuántos días mira la repetición y desde cuántos perdidos del mismo servidor se le avisa a Dlx
@@ -230,6 +246,79 @@ def canales_de(mensajes, autor):
     return out
 
 
+# ── lo que no es un evento, y lo que se grabó y no llegó (puro) ─────────────────────────────────────────────────────────
+RE_PLANTILLA = re.compile(r'^\W*sin\s*edit\w*\W*$', re.I)
+
+
+def no_es_evento(k, ll, todas):
+    """'' si la llave `ll` (de número `k`) es de un evento, o por qué no. `todas`: `{k: llave}` de donde sale (`llaves_t1.json`)."""
+    lados = [str(n) for r in ll.get('rondas') or [] for b in r.get('b') or [] for n in (b[0] if b and isinstance(b[0], list) else [])]
+    if lados and all(RE_PLANTILLA.match(n) for n in lados):
+        return 'es una plantilla sin llenar'
+    tabla = ll.get('tabla') or []
+    if len(tabla) >= MISMA_MIN:
+        for k2, o in (todas or {}).items():
+            if k2 != k and isinstance(o, dict) and o.get('sv') == ll.get('sv') and str(o.get('dia')) < str(ll.get('dia')) and o.get('tabla') == tabla:
+                return 'es la misma llave del %s, publicada de nuevo' % _ddmm(o['dia'])
+    return ''
+
+
+def sesiones(entradas, yo):
+    """`[(ini, fin)]` de cada vez que ULAYA llevó el apodo de grabar, del registro de auditoría de un servidor (cambios de apodo).
+    La que no cerró queda con `fin=None`."""
+    out, ab = [], None
+    for e in sorted(entradas or [], key=lambda x: int(x['id'])):
+        if str(e.get('target_id')) != str(yo):
+            continue
+        for c in e.get('changes') or []:
+            if c.get('key') != 'nick':
+                continue
+            t, graba = hora_de_id(e['id']), str(c.get('new_value') or '').startswith('🔴')
+            if graba and ab is None:
+                ab = t
+            elif not graba and ab is not None:
+                out.append((ab, t))
+                ab = None
+    return out + ([(ab, None)] if ab else [])
+
+
+def grabo_y_no_llego(ll, ses):
+    """La sesión que cubre esa llave (una entrega de ahí ya la habría dado por grabada), o None."""
+    m = dt.timedelta(minutes=MARGEN_MIN)
+    return next(((a, b) for a, b in ses or [] if b and b - a >= dt.timedelta(minutes=5) and any(a - m <= t <= b + m for t in ll['ts'][:1])), None)
+
+
+def anunciados_sin_nada(anuncios, llaves, grabs, svs, dias, hasta):
+    """Lo anunciado esos días en un socio, sin una llave ni una grabación después: `[{k, sv, dia, nombre, guild, canal, ts}]`. Puede que no
+    se haya hecho: lo dice la causa. Dos anuncios seguidos del mismo servidor son uno. `hasta`: los de después todavía pueden estar por empezar."""
+    out = []
+    for a in sorted(anuncios or [], key=lambda x: str(x.get('cuando'))):
+        t, g, sv = _iso(a.get('cuando')), str(a.get('guild_id') or ''), str(a.get('servidor') or '')
+        if not t or not g or not str(a.get('msg_id') or '').isdigit() or not ((svs or {}).get(sv) or {}).get('confirmado'):
+            continue
+        t = t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+        if dia_et(t) not in dias or t > hasta:
+            continue
+        ini, fin = t - dt.timedelta(hours=1), t + dt.timedelta(hours=30)
+        if any(l['guild'] == g and any(ini <= x <= fin for x in l['ts']) for l in llaves) or any(x['guild'] == g and ini <= x['ini'] <= fin for x in grabs):
+            continue
+        if any(x['guild'] == g and t - x['ts'][0] < dt.timedelta(hours=12) for x in out):
+            continue
+        out.append({'k': 'a' + str(a['msg_id']), 'sv': sv, 'dia': dia_et(t), 'nombre': str(a.get('nombre') or '(sin título)'), 'guild': g,
+                    'canal': str(a.get('canal_id') or ''), 'ids': [str(a['msg_id'])], 'ts': [t],
+                    'causas': ['se anunció%s y no hay llave ni grabación: o no se hizo, o ULAYA no tuvo con qué saber que empezaba'
+                               % ('' if a.get('horario') else ' sin hora')]})
+    return out
+
+
+def a_pendientes(dias, faltan, ahora):
+    """Lo que va a `/avisos/sin-grabar-ciclo`: los días que cubre y, de cada uno, qué, dónde, cuándo y por qué. Sin cuentas ni nombres de nadie."""
+    return {'t': int(ahora.timestamp() * 1000), 'dias': list(dias), 'xs': [
+        {'i': x['ids'][0], 'sv': x['sv'], 'g': x['guild'], 'c': x['canal'], 'n': x['nombre'][:80], 'dia': x['dia'],
+         'h': int(x['ts'][0].timestamp() * 1000), 'por': '; '.join(re.sub(r'\s*\(<#\d+>\)', '', c) for c in x['causas'])[:300],
+         's': x['causas'] == ['sin causa conocida']} for x in faltan if x.get('ids')][:60]}
+
+
 # ── las llaves (puro) ──────────────────────────────────────────────────────────────────────────────────────────────────
 RE_LINK = re.compile(r'/channels/(\d{15,22})/(\d{15,22})/(\d{15,22})')
 
@@ -253,23 +342,27 @@ def llaves_de(t1, sin_sumar, dias):
                 continue
             vistos.add(ids)
             out.append({'k': str(k), 'sv': str(v.get('sv') or '?'), 'dia': v['dia'], 'nombre': str(v.get('nombre') or '(sin título)'),
-                        'guild': ms[0].group(1), 'canal': ms[0].group(2), 'ids': list(ids),
+                        'guild': ms[0].group(1), 'canal': ms[0].group(2), 'ids': list(ids), 'no': no_es_evento(k, v, fuente),
+                        'veredictos': bool(sin_sumar and fuente is sin_sumar and [r.get('r') for r in v.get('rondas') or []] == ['5 vidas']),
                         'ts': sorted(hora_de_id(x.group(3)) for x in ms)})
     return sorted(out, key=lambda x: x['ts'][0])
 
 
 # ── la auditoría (pura) ────────────────────────────────────────────────────────────────────────────────────────────────
-def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=None, margen=MARGEN_MIN, clips=()):
+def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=None, margen=MARGEN_MIN, clips=(), ses=None):
     """`{'grabadas': [...], 'faltan': [...], 'sin_bot': [...]}`.
 
     `svs`: `servidores` de `datos/servidores.json` · `bot_guilds`: los servidores donde está el bot (None = no se
     sabe) · `vivo`: `{k: True/False}` si el canal de esa llave se leía en vivo (sin la clave = no se sabe) ·
-    `aisladas`: `{guild: hasta (UTC)}` · `clips`: los ids de los mensajes de llave con batallas ya separadas. Cada falta trae `causas`, nunca vacía.
+    `aisladas`: `{guild: hasta (UTC)}` · `clips`: los ids de los mensajes de llave con batallas ya separadas ·
+    `ses`: `{guild: sesiones()}`. Una llave que `no_es_evento()` no entra en ninguna de las tres listas. Cada falta trae `causas`, nunca vacía.
     """
     vivo, aisladas = vivo or {}, aisladas or {}
     m = dt.timedelta(minutes=margen)
     res = {'grabadas': [], 'faltan': [], 'sin_bot': []}
     for ll in llaves:
+        if ll.get('no'):
+            continue
         conf = (svs or {}).get(ll['sv']) or {}
         if not conf.get('confirmado'):
             res['sin_bot'].append(dict(ll, por='no es socio confirmado'))
@@ -285,9 +378,14 @@ def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=Non
             res['grabadas'].append(dict(ll, grabacion=g))
             continue
         causas = []
+        q = grabo_y_no_llego(ll, (ses or {}).get(ll['guild']))
+        if q:
+            causas.append('ULAYA la grabó, de %s a %s, y la entrega nunca llegó' % (hora_et(q[0]), hora_et(q[1])))
         if busca(ll['ts']):
             causas.append('no hay grabación de cuando se publicó; la de más tarde es de otro momento, cuando se copió la llave')
-        if vivo.get(ll['k']) is False:
+        if ll.get('veredictos'):
+            causas.append('no publicó llave: sólo los veredictos, batalla por batalla')
+        elif vivo.get(ll['k']) is False:
             causas.append('el canal de la llave no se leía en vivo (<#%s>)' % ll['canal'])
         if ll['guild'] in aisladas:
             h = aisladas[ll['guild']]
@@ -339,6 +437,13 @@ def toca(estado, ahora=None):
     """Una vez por día, desde las `DESDE_H` del este."""
     a = (ahora or _ahora()).astimezone(_tz())
     return a.hour >= DESDE_H and (estado or {}).get('auditado') != a.strftime('%Y-%m-%d')
+
+
+def toca_lista(estado, ahora=None):
+    """La clave de la lista para Pendientes que toca ahora ('' si ya salió): una a la noche y otra desde el mediodía."""
+    a = (ahora or _ahora()).astimezone(_tz())
+    clave = a.strftime('%Y-%m-%d') + ('-noche' if a.hour == NOCHE_H else '-dia' if a.hour >= DESDE_H else '')
+    return clave if clave.endswith(('noche', 'dia')) and (estado or {}).get('lista') != clave else ''
 
 
 def dias_atras(hoy, n):
@@ -443,6 +548,39 @@ def aislada_hasta(s, guild, yo):
     return t if t and t > _ahora() else None
 
 
+def apodos(s, guild, desde):
+    """Los cambios de apodo que hizo el bot ahí desde `desde`, o None si no puede ver el registro de auditoría."""
+    out, antes = [], None
+    for _ in range(10):
+        r = _get(s, '%s/guilds/%s/audit-logs' % (API, guild), params=dict({'limit': 100, 'action_type': 24}, **({'before': antes} if antes else {})))
+        if r is None or r.status_code != 200:
+            return None
+        xs = (r.json() or {}).get('audit_log_entries') or []
+        out += [x for x in xs if hora_de_id(x['id']) >= desde]
+        if len(xs) < 100 or hora_de_id(xs[-1]['id']) < desde:
+            break
+        antes = xs[-1]['id']
+    return out
+
+
+def mandar_lista(cuerpo):
+    """La lista al objeto del Worker, con la clave del ciclo. `True` si entró."""
+    import requests
+    import fotos as F
+    import clave_ciclo as CC
+    from alertar import WORKER
+    tok = F.env('DISCORD_TOKEN', obligatorio=False)
+    try:
+        r = requests.post(WORKER + '/avisos/sin-grabar-ciclo', headers={'x-lg-ciclo': CC.clave(tok), 'content-type': 'application/json'},
+                          data=json.dumps(cuerpo, ensure_ascii=False).encode('utf-8'), timeout=25)
+    except requests.RequestException as e:
+        print('⚠️ la lista de lo que no se grabó no llegó a Pendientes (%s)' % type(e).__name__)
+        return False
+    if r.status_code != 200:
+        print('⚠️ la lista de lo que no se grabó no llegó a Pendientes (%d)' % r.status_code)
+    return r.status_code == 200
+
+
 def leido_en_vivo(ll, t1):
     """¿El canal de esta llave estaba entre los que lee el bot en vivo (`subir_datos._canales_llaves()`)?
 
@@ -495,7 +633,8 @@ def correr(ver=False, dia=None):
     estado = _json(ESTADO, {}) or {}
     ahora = _ahora()
     hoy = dia_et(ahora)
-    if not ver and not toca(estado, ahora):
+    manda, lista = toca(estado, ahora), toca_lista(estado, ahora)
+    if not ver and not manda and not lista:
         print('🎙️ la auditoría de grabaciones: hoy ya se hizo, o todavía no son las %d ET' % DESDE_H)
         return 0
     ayer = dia or (dt.date.fromisoformat(hoy) - dt.timedelta(days=1)).isoformat()
@@ -546,7 +685,17 @@ def correr(ver=False, dia=None):
         h = aislada_hasta(s, g, yo)
         if h:
             aisladas[g] = h
-    res = auditar(llaves, grabs, fallas, svs, bot_guilds, vivo, aisladas, clips=clips)
+    ses = {}
+    for g in sorted({x['guild'] for x in base['faltan']}):
+        xs = apodos(s, g, desde_utc)
+        if xs:
+            ses[g] = sesiones(xs, yo)
+    res = auditar(llaves, grabs, fallas, svs, bot_guilds, vivo, aisladas, clips=clips, ses=ses)
+    anuncios = (_json(os.path.join(BASE, 'datos', 'anuncios.json'), {}) or {}).get('anuncios') or []
+    # a la noche, lo anunciado hace menos de 4 h todavía puede estar por empezar o sin entregar
+    solos = [x for x in anunciados_sin_nada(anuncios, llaves, grabs, svs, set(dias), ahora - dt.timedelta(hours=4))
+             if bot_guilds is None or x['guild'] in bot_guilds]
+    pend = a_pendientes(dias, res['faltan'] + solos, ahora)
     del_dia = {k: [x for x in v if x['dia'] == ayer] for k, v in res.items()}
     print('🎙️ %d grabaciones y %d fallas en Logs; %d llaves del %s → %d grabadas, %d sin grabar, %d sin el bot'
           % (len(grabs), len(fallas), sum(len(v) for v in del_dia.values()), _ddmm(ayer),
@@ -556,6 +705,12 @@ def correr(ver=False, dia=None):
     # sólo avisa un servidor que perdió algo AYER: lo de antes ya se avisó el día que pasó
     rep = {sv: xs for sv, xs in rep.items() if any(x['dia'] == ayer for x in xs)}
     if ver:
+        print('\n── lo que mandaría a Pendientes (los %d días) ──' % len(dias))
+        for x in pend['xs']:
+            print('· %s · %s · %s %s — %s' % (x['sv'], x['n'][:50], _ddmm(x['dia']), hora_et(dt.datetime.fromtimestamp(x['h'] / 1000, dt.timezone.utc)), x['por']))
+        for x in llaves:
+            if x['no'] and x['dia'] in dias:
+                print('· (no cuenta) %s · %s · %s — %s' % (x['sv'], x['nombre'][:50], _ddmm(x['dia']), x['no']))
         print('\n── lo que mandaría al canal de Logs ──')
         print(msg or '(nada: no faltó ninguna grabación)')
         for sv, xs in rep.items():
@@ -567,6 +722,12 @@ def correr(ver=False, dia=None):
                 print('· %s · %s · %s (%s)' % (x['sv'], x['nombre'][:50], hora_et(x['ts'][0]),
                                                'grabación de las ' + hora_et(x['grabacion']['ini']) if x['grabacion'] else 'con batallas ya separadas'))
         print('\n(--ver: no mandé ni guardé nada)')
+        return 0
+    if lista and mandar_lista(pend):
+        print('🎙️ %d evento(s) sin grabar a Pendientes' % len(pend['xs']))
+        estado.update({'_leeme': LEEME, 'lista': lista, 'canales': guild_de})
+        _guardar(estado)
+    if not manda:
         return 0
     ok = True
     if msg:
@@ -588,8 +749,8 @@ def correr(ver=False, dia=None):
 def _self_check():
     malos = []
 
-    def ok(c, que):
-        print(('  ok  ' if c else '  MAL ') + que)
+    def ok(c, que, extra=''):
+        print(('  ok  ' if c else '  MAL ') + que + ('' if c or not extra else '   %s' % (extra,)))
         if not c:
             malos.append(que)
 
@@ -689,6 +850,36 @@ def _self_check():
     dos = [dict(frz, dia='2026-11-23'), frz, dw]
     ok(list(repetidos(dos)) == ['FRZ'], 'dos perdidos del mismo servidor en la ventana: se le avisa a Dlx; uno solo no')
     ok('ULAYA no grabó 2 eventos de FRZ' in texto_alerta('FRZ', repetidos(dos)['FRZ'], '2026-11-22', '2026-11-24'), 'el texto del DM')
+
+    # 3b · lo que no es un evento, lo que se grabó y no llegó, y lo anunciado sin nada
+    tab = [['Anavera', 'Campeón', 7500], ['Betov', 'Subcampeón', 5000], ['Carito', 'Semifinal', 3500], ['Dariel', 'Semifinal', 3500]]
+    par = lambda *n: [{'r': 'Octavos', 'b': [[list(n), n[0], '']]}]
+    td = {'5': {'sv': 'LKR', 'dia': '2026-11-14', 'tabla': tab, 'rondas': par('Anavera', 'Betov')},
+          '6': {'sv': 'LKR', 'dia': '2026-11-20', 'tabla': tab, 'rondas': par('Anavera', 'Betov')},
+          '7': {'sv': 'SR', 'dia': '2026-11-21', 'tabla': [['SINEDITSR', 'Octavos', 1250]], 'rondas': par('SINEDITAR', 'SINEDITSR')},
+          '8': {'sv': 'FFA', 'dia': '2026-11-21', 'tabla': tab, 'rondas': par('Anavera', 'Betov')}}
+    ok([bool(no_es_evento(k2, v2, td)) for k2, v2 in td.items()] == [False, True, True, False] and '14/11' in no_es_evento('6', td['6'], td),
+       'la plantilla sin llenar y la misma llave días después no son eventos; la primera, y la de otro servidor, sí')
+    ok(not auditar([dict(tarde[0], no='es una plantilla sin llenar')], [], [], svs)['faltan'], 'lo que no es un evento no falta')
+    nick = lambda x, v, q='U': {'id': snow(x), 'target_id': q, 'changes': [{'key': 'nick', 'new_value': v}]}
+    ses = sesiones([nick(t(0, 26, 25), None), nick(t(22, 54), '🔴 | ULAYA'), nick(t(23), '🔴 | OTRO', 'X')], 'U')
+    fvs = {'k': 'f', 'sv': 'FFA', 'dia': '2026-11-24', 'nombre': 'F', 'guild': '111111111111111111', 'canal': '1', 'ts': [t(22, 40)]}
+    ok(ses == [(t(22, 54), t(0, 26, 25))] and auditar([fvs], [], [], svs, ses={'111111111111111111': ses})['faltan'][0]['causas']
+       == ['ULAYA la grabó, de 5:54 PM ET a 7:26 PM ET, y la entrega nunca llegó'], 'el apodo de grabar dice que se grabó y no llegó (FVS, 12/12)')
+    ok(auditar([dict(fvs, veredictos=True)], [], [], svs, vivo={'f': False})['faltan'][0]['causas']
+       == ['no publicó llave: sólo los veredictos, batalla por batalla'], 'un 5 vidas armado de los veredictos lo dice (FDS, 17/12)')
+    ok(auditar([dict(fvs, ts=[t(12)])], [], [], svs, ses={'111111111111111111': ses})['faltan'][0]['causas'] == ['sin causa conocida'], 'el de otra hora no')
+    an = lambda i, x, sv='FFA', g='111111111111111111': {'msg_id': str(i), 'cuando': x.isoformat(), 'servidor': sv, 'guild_id': g, 'nombre': '5 VIDAS', 'horario': ''}
+    sn = anunciados_sin_nada([an(1, t(2)), an(2, t(3)), an(3, t(2), 'CH'), an(4, t(23))], [], [], svs, {'2026-11-23', '2026-11-24'}, t(20))
+    ok([x['k'] for x in sn] == ['a1'] and 'sin hora' in sn[0]['causas'][0], 'lo anunciado sin llave ni grabación: una vez, sólo de socios y no lo recién anunciado', sn)
+    ok(not anunciados_sin_nada([an(1, t(2))], [dict(fvs, ts=[t(4)])], [], svs, {'2026-11-23'}, t(20))
+       and not anunciados_sin_nada([an(1, t(2))], [], [{'guild': '111111111111111111', 'ini': t(3), 'fin': t(4)}], svs, {'2026-11-23'}, t(20)),
+       'con una llave o una grabación después, no')
+    pe = a_pendientes(['2026-11-24'], [dict(dw, ids=['1585000000000000000'])], t(20))
+    ok(pe['xs'][0]['por'] == 'el canal de la llave no se leía en vivo' and pe['xs'][0]['i'] == '1585000000000000000' and not pe['xs'][0]['s'],
+       'a Pendientes, la causa en palabras, sin el código del canal', pe)
+    ok(toca_lista({}, t(7)) == '2026-11-24-noche' and toca_lista({}, t(18)) == '2026-11-24-dia' and toca_lista({}, t(15)) == '' == toca_lista({}, t(5))
+       and toca_lista({'lista': '2026-11-24-noche'}, t(7, 30)) == '', 'la lista: a las 2 AM ET y desde las 12 PM, una vez cada una')
 
     # 4 · cuándo toca
     ok(not toca({}, t(16)) and toca({}, t(17)) and not toca({'auditado': '2026-11-24'}, t(20)),

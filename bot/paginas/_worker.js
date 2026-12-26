@@ -244,6 +244,8 @@ const AVISOS = {
   '/api/avisos/dueno/vuelve': 'POST',
   // 🧊 «Ya le escribí» a quien se frenó (26/12/2026). ⚠️ `frenado-ciclo` NO va acá: es del ciclo
   '/api/avisos/dueno/frenado': 'POST',
+  // 🎙️ «Listo» en un evento sin grabar (26/12/2026). ⚠️ `sin-grabar-ciclo` NO va acá: es del ciclo y del grabador
+  '/api/avisos/dueno/sin-grabar': 'POST',
   // 🔎 los probadores de la página (26/12/2026): lo de cada uno con su sesión, y el área del Dashboard. Ver bot/probadores.js
   '/api/avisos/probador': 'POST', '/api/avisos/dueno/probadores': 'POST',
   // 🎟️ el sorteo del premium para el Dashboard (12/11/2026): quién entró, los anteriores y volver a sortear

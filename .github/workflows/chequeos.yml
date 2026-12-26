@@ -185,6 +185,8 @@ jobs:
           if [ -f grabador/cypher_prueba.js ]; then node grabador/cypher_prueba.js; fi
           # ❔ por qué no entró a grabar, y la llave en un canal que el vigía no lee (25/12/2026). Sólo si ya está: va con el grabador
           if [ -f grabador/no_entro_prueba.js ]; then node grabador/no_entro_prueba.js; fi
+          # 💽 lo grabado en el disco del contenedor pasa al volumen antes de mezclar y al apagarse (26/12/2026). Sólo si ya está
+          if [ -f grabador/a_salvo_prueba.js ]; then node grabador/a_salvo_prueba.js; fi
           # 🔇 ¿sigue oyendo? (se quedaba sorda en la llamada) y la llave con campeón o con la plantilla vacía (26/12/2026). Sólo si
           # ya está: va con el grabador
           if [ -f grabador/oido_prueba.js ]; then node grabador/oido_prueba.js; fi
@@ -309,6 +311,8 @@ jobs:
           # 🧊 los organizadores y servidores que se frenan (26/12/2026): el ritmo de cada uno, el tope, la memoria y «Ya le escribí»
           node bot/frenado_prueba.mjs
           python bot/frenado.py --auto
+          # 🎙️ los eventos que ULAYA no grabó, a Pendientes (26/12/2026): la lista, el motivo del grabador, «Listo», y que no mande mensajes
+          node bot/sin_grabar_prueba.mjs
           # 🔎 los probadores de la página (26/12/2026): vacío de fábrica, quién puede verlos, las tareas y lo que se guarda de cada uno
           node bot/probadores_prueba.mjs
           # ✍️ la tabla de la pluma y las impoescritas (29/11/2026): la cola, el par, los turnos, los votos y los puntos

@@ -45,7 +45,7 @@ API = 'https://discord.com/api/v10'
 QUIEN = ['-c', 'user.name=underraponline-lgtm', '-c', 'user.email=underraponline-lgtm@users.noreply.github.com']
 PRUEBAS = ('jurado_prueba.js', 'mencion_prueba.js', 'oyentes_prueba.js', 'ligas_prueba.js', 'voces_prueba.js',
            'prueba_mic_prueba.js', 'beat_colado_prueba.js', 'guardia_prueba.js',
-           'cypher_prueba.js', 'oido_prueba.js', 'no_entro_prueba.js', 'check_insc_prueba.js')
+           'cypher_prueba.js', 'oido_prueba.js', 'no_entro_prueba.js', 'check_insc_prueba.js', 'a_salvo_prueba.js')
 
 
 def git(*a, env=None, ok=False):

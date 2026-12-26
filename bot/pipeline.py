@@ -1665,7 +1665,8 @@ def _lo_barato(correr):
     # ── 2b8k · 🎙️ ¿ULAYA grabó cada evento? (`bot/auditar_grabaciones.py`, Dlx 25/11/2026, el #1 de la tanda): una vez por
     # día, desde las 12 PM ET, cruza las llaves del día anterior con las entregas de Logs y, si faltó alguna, UN resumen al
     # canal de Logs con la causa si se sabe; el mismo servidor 2 veces en 3 días, DM a Dlx. Del 22 al 24/11 se perdió casi
-    # la mitad afuera de FFA y se vio a mano dos eventos después. Su recuerdo va en guardar.sh. Nunca frena el ciclo
+    # la mitad afuera de FFA y se vio a mano dos eventos después. Su recuerdo va en guardar.sh. Nunca frena el ciclo.
+    # Desde el 26/12/2026, además, la lista a Pendientes del Dashboard, sin mensajes: a las 2 AM ET y al mediodía (bot/sin_grabar.js)
     if correr:
         paso('2b8k', 'la auditoría de las grabaciones')
         if not corre(['bot/auditar_grabaciones.py', '--aplicar'], callado=True, mostrar=('🎙️', '⚠️', '📨')):

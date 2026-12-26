@@ -89,6 +89,8 @@ import * as SW from './staff_web.js';
 import * as SL from './staff_lunes.js';
 // 🧊 cuando un organizador o un servidor se frena, a Pendientes (26/12/2026). La regla: bot/frenado.py
 import * as FRE from './frenado.js';
+// 🎙️ los eventos que ULAYA no grabó, a Pendientes (26/12/2026). Quien compara: bot/auditar_grabaciones.py
+import * as SGR from './sin_grabar.js';
 // 🏅 el extra de cada mes para el staff, uno por área (26/12/2026). bot/staff_mes.js
 import * as SM from './staff_mes.js';
 // 🔎 los probadores de la página (26/12/2026): vacío y cerrado de fábrica. bot/probadores.js
@@ -4549,6 +4551,8 @@ const RUTAS = {
   '/avisos/primerizos-ciclo': 'POST',
   // 🧊 los que se frenaron, con nombre (`bot/frenado.py`, con su clave), y «Ya le escribí» desde el Dashboard. Ver bot/frenado.js
   '/avisos/frenado-ciclo': 'POST', '/avisos/dueno/frenado': 'POST',
+  // 🎙️ los eventos sin grabar (el ciclo y el grabador, con su clave), y «Listo» desde el Dashboard. Ver bot/sin_grabar.js
+  '/avisos/sin-grabar-ciclo': 'POST', '/avisos/dueno/sin-grabar': 'POST',
   // 🔎 los probadores: lo que toca cada uno, con su sesión, y el área del Dashboard (Dlx y los admins). Ver bot/probadores.js
   '/avisos/probador': 'POST', '/avisos/dueno/probadores': 'POST',
   // 🐣 el Evento de Nuevos (28/11/2026), con la clave del ciclo: dónde está el panel (y publicarlo una vez, ver
@@ -6043,11 +6047,11 @@ const ROLES_PANEL = ['admin', 'moderador', 'asistente'];
 export const PERMISOS_EDITABLES = Object.keys(PERMISOS).filter((k) => k !== 'roles');
 
 /** ✋ Qué permiso pide un caso de Pendientes, por la letra de su clave (`itemsBandeja()` del Dashboard): `q` y `m` son de
- *  ✅ Decidir; `r`, una llave reportada; `f`, `p` y `l`, imágenes; `v`, videos; `d`, pedidos; `o`, alguien que se frenó. Alcanza con uno. */
+ *  ✅ Decidir; `r`, una llave reportada; `f`, `p` y `l`, imágenes; `v`, videos; `d`, pedidos; `o`, alguien que se frenó; `g`, un evento sin grabar. Alcanza con uno. */
 export function permisoDeCaso(k) {
   const c = String(k || '')[0];
   return c === 'q' || c === 'm' ? ['decidir'] : c === 'r' ? ['reportes', 'reportes_cerrar'] : c === 'f' || c === 'p' || c === 'l' ? ['fondos']
-    : c === 'v' ? ['videos', 'fondos'] : c === 'd' ? ['reportes_cerrar'] : c === 'o' ? ['reportes'] : ['ajustes'];
+    : c === 'v' ? ['videos', 'fondos'] : c === 'd' ? ['reportes_cerrar'] : c === 'o' || c === 'g' ? ['reportes'] : ['ajustes'];
 }
 //: la tabla vigente: lo de siempre, con lo que Dlx cambió encima. Sólo roles del Dashboard, sólo permisos que existen
 export function tablaPermisos(cambios) {
@@ -9699,6 +9703,27 @@ export async function rutaAvisos(req, env, ruta) {
     if (crudo.length > 100000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/frenado-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
+  // 🎙️ los eventos sin grabar: la lista del ciclo y el motivo del grabador, con la clave; y «Listo», quien ve la lista. No le manda nada a nadie
+  if (ruta === '/avisos/sin-grabar-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 60000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/sin-grabar-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
+  }
+  if (ruta === '/avisos/dueno/sin-grabar') {
+    const crudo = await req.text();
+    if (crudo.length > 512) return json({ error: 'demasiado grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || typeof d.i !== 'string' || !/^\d{15,22}$/.test(d.i) || (d.no !== undefined && typeof d.no !== 'boolean')) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (!(await puede(q.id, 'reportes'))) return json({ error: 'no' }, 403);
+    return elObjeto(env).fetch('https://avisos/dueno-sin-grabar', {
+      method: 'POST', body: JSON.stringify({ i: d.i, no: d.no, por: q.id }), headers: { 'content-type': 'application/json' },
+    });
+  }
   if (ruta === '/avisos/probador') return PB.ruta(req, env, quienPide);
   if (ruta === '/avisos/dueno/probadores') return PB.rutaDueno(req, env, quienPide, rolesPanel);
   // 🧊 y «Ya le escribí»: quien ve la lista (`reportes`, como en el panel). Sólo lo anota: no le manda nada a nadie
@@ -12987,6 +13012,8 @@ export class Avisos {
       if (ruta === '/probador') return json(PB.responder(this, d));
       if (ruta === '/dueno-probadores') return json(PB.dueno(this, d, Date.now(), DUENO));
       if (ruta === '/dueno-frenado') return json(FRE.escribi(this, d, this.nombrePor(d && d.por), Date.now()));
+      if (ruta === '/dueno-sin-grabar') return json(SGR.listo(this, d, this.nombrePor(d && d.por), Date.now()));
+      if (ruta === '/sin-grabar-ciclo') { const r = SGR.ciclo(this, d, Date.now()); return json(r, r.error ? 400 : 200); }
       if (ruta === '/frenado-ciclo') { const r = FRE.ciclo(this, d); return json(r, r.error ? 400 : 200); }
       if (ruta === '/dueno-sorteo') return json(await this.sorteoDueno(d));
       if (ruta === '/dueno-consejo') return json(this.consejoDueno(d));
@@ -27864,7 +27891,7 @@ export class Avisos {
         fondos: ve('fondos') ? this.fondosDueno() : [], filtro: ve('fondos') ? this.filtroDueno() : null,
         fondos_vistos: ve('fondos') ? this.fondosVistos() : [], llaves_cuenta: ve('reportes') ? this.llavesDueno() : null,
         casos: this.casosDueno(permisos), organizadores: ve('reportes') ? (this.leer('finales_org') || null) : null,
-        frenado: ve('reportes') ? FRE.panel(this) : null,
+        frenado: ve('reportes') ? FRE.panel(this) : null, sin_grabar: ve('reportes') ? SGR.panel(this) : null,
         fotos_carta: ve('fondos') ? this.fotosCartaDueno() : [],
         crews_logos: ve('fondos') ? CW.crewLogosDueno(this) : null,
         pedidos: ve('reportes') || ve('reportes_cerrar') ? this.pedidosDueno() : [],
@@ -27925,6 +27952,8 @@ export class Avisos {
       sin_verificar: veT('reportes') ? this.leer('sin_verificar') : null,
       // 🧊 los que publicaban llaves seguido y se frenaron, a Pendientes (`bot/frenado.py`)
       frenado: veT('reportes') ? FRE.panel(this) : null,
+      // 🎙️ los eventos que ULAYA no grabó, con su causa (`bot/auditar_grabaciones.py`)
+      sin_grabar: veT('reportes') ? SGR.panel(this) : null,
       // 🗂️ las sanciones activas (`{k: hasta}`, 0 sin fecha): la página las marca al lado del nombre
       sanciones: this.sancionesActivas(ahora),
       // 📊 los números del propio Dashboard

@@ -116,6 +116,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'invitar_oyentes.js',
            # 🧊 `frenado.js` desde el 26/12/2026 (los organizadores y servidores que se frenan, a Pendientes): avisos.js
            'frenado.js',
+           # 🎙️ `sin_grabar.js` desde el 26/12/2026 (los eventos que ULAYA no grabó, a Pendientes): avisos.js
+           'sin_grabar.js',
            # 🚀 `lanzar.js` desde el 26/12/2026 (lanzar un video a las redes desde el Dashboard): avisos.js
            'lanzar.js',
            # 📈 `redes_panel.js` desde el 26/12/2026 (los números de las seis redes en el Dashboard): avisos.js
