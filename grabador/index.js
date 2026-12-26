@@ -54,6 +54,8 @@ import { mezclar, partir, duracion, sonoridad, ganancia, cortar } from './mezcla
 import { MedidorVoz, VENTANA_S, TEXTOS, NOMBRE_PROBLEMA } from './calidad.js';
 import { PruebaMicro, Cabina } from './microfono.js';
 import { PruebaTuMic, esCanalPrueba } from './prueba_mic.js';
+// 🎤 ULAYA en el cypher central de DRA, cuando Dlx la llama (25/12/2026): saluda y pone el beat. No escucha ni graba
+import { CypherUlaya } from './cypher.js';
 import { LlamadasVivo, claveCiclo } from './vivo.js';
 import { JuradoVivo } from './jurado.js';
 import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, CAMPEON } from './reserva.js';
@@ -165,6 +167,8 @@ export const PRUEBA_MICRO = lista(E.PRUEBA_MICRO);
 let prueba = null;
 //: 🎙️ «PRUEBA TU MIC» (prueba_mic.js): media hora antes de cada evento de DRA. Se prende en datos/prueba_mic.json
 let pruebaTuMic = null;
+//: 🎤 el cypher (cypher.js): se prende en datos/cypher_ulaya.json. Va último: suelta la llamada por una grabación o por una prueba
+let cypher = null;
 //: 🎙️👀 los micrófonos y el público de las llamadas en vivo (vivo.js). `VIVO=0` en Railway lo apaga
 let llamadas = null;
 //: 📺 el directo de los eventos (directo.js): APAGADO salvo `DIRECTO=1` en Railway
@@ -1100,6 +1104,8 @@ async function vuelta(client) {
       // (en la espera después de una falla al entrar no hay qué ceder todavía)
       if (fallas.puede(gid)) pruebaTuMic.ceder(gid);
     }
+    // 🎤 y el cypher, en el momento
+    if (cypher && fallas.puede(gid)) cypher.ceder(gid);
     const p = pendiente.get(gid);
     if (!p || p.canal !== c.canal.id) { pendiente.set(gid, { canal: c.canal.id, desde: Date.now() }); continue; }
     if (Date.now() - p.desde < ESPERA_ENTRAR) continue;
@@ -1125,6 +1131,7 @@ async function vuelta(client) {
     }
     pendiente.delete(gid);
     if (pruebaTuMic && pruebaTuMic.client === client) pruebaTuMic.soltar(gid);
+    if (cypher) cypher.ceder(gid);
     const nueva = new Grabacion(client, guild, c.canal, motivo);
     grabando.set(gid, nueva);
     // 🚪 SIN `await`: entrar puede tardar los 30 s de `entersState` y, esperándolo, la vuelta frenaba a los demás servidores
@@ -1383,9 +1390,11 @@ const tirados = { n: 0 };
 // 🧠 los miembros, usuarios y presencias en memoria, con tope (antes, los miembros sin tope): ver `cacheMiembros()`.
 // Vale también con la bienvenida apagada; `CACHE_TOPE=0` en Railway vuelve a como era (sin tope)
 const recordado = (gid, id) => { const g = grabando.get(gid); return !!(g && g.quien && g.quien.has(id)); };
+//: ¿llegan los mensajes que mencionan a ULAYA? (con GuildMessages alcanza: Discord manda el texto de los que la mencionan)
+const MENCIONES_LLEGAN = MENCION || RECIBIDOR || PRESENTATE || DROPS_CHAT;
 const client = new Client({
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates]
-    .concat(MENCION || RECIBIDOR || PRESENTATE || DROPS_CHAT ? [GatewayIntentBits.GuildMessages] : [])
+    .concat(MENCIONES_LLEGAN ? [GatewayIntentBits.GuildMessages] : [])
     .concat(RECIBIDOR || PRESENTATE ? [GatewayIntentBits.MessageContent] : [])
     .concat(BIENVENIDA ? [GatewayIntentBits.GuildMembers] : []),
   makeCache: Options.cacheWithLimits({ ...Options.DefaultMakeCacheSettings, MessageManager: 0,
@@ -1416,6 +1425,15 @@ client.once(Events.ClientReady, async () => {
   }
   setInterval(() => vuelta(client).catch((e) => anotar('⚠️ vuelta:', String(e.message || e).slice(0, 150))), 20000);
   arrancarPrueba(client);
+  // 🎤 ULAYA en el cypher: lista, y no hace nada hasta que Dlx la llama con el interruptor prendido. `CYPHER_ULAYA=0` la saca
+  if (E.CYPHER_ULAYA !== '0' && MENCIONES_LLEGAN) {
+    // con un evento por grabar (los 60 s de `pendiente`), grabando, o con una prueba de micro en ese servidor, no entra
+    const ocupado = (gid) => grabando.has(gid) || pendiente.has(gid) || !!(prueba && prueba.client === client && prueba.activa(gid))
+      || !!(pruebaTuMic && pruebaTuMic.client === client && pruebaTuMic.adentro(gid));
+    cypher = new CypherUlaya({ client, ocupado, anotar, cabina: (canal, alCaerse) => new Cabina({ canal, alCaerse, sorda: true }) });
+    cypher.arrancar();
+    anotar('🎤 cypher: lista, según datos/cypher_ulaya.json (CYPHER_ULAYA=0 la saca)');
+  }
   if (E.VIVO !== '0') {
     // 🕵️ y lo que se rapea en la grabación en curso de ese servidor, para las pistas en vivo (`rapeoReciente()` de vivo.js)
     const hablaDe = (gid) => {
@@ -1549,16 +1567,20 @@ function arrancarPrueba(principal) {
   if (!PRUEBA_MICRO.length && E.PRUEBA_TU_MIC === '0') return;
   const con = (cli, grupo, ocupado) => {
     if (E.PRUEBA_TU_MIC !== '0') {
-      pruebaTuMic = new PruebaTuMic({ client: cli, ocupado, anotar, cabina: (canal, alCaerse) => new Cabina({ canal, grupo, alCaerse }),
+      pruebaTuMic = new PruebaTuMic({ client: cli, ocupado, anotar,
+        // el cypher suelta la llamada ANTES de que la prueba entre: con el mismo bot, las dos comparten la conexión
+        cabina: (canal, alCaerse) => { if (cypher && cli === principal) cypher.ceder(canal.guild.id); return new Cabina({ canal, grupo, alCaerse }); },
         datos: () => ({ ev: anun.ev, ...vivo.crudo }) });
       pruebaTuMic.arrancar();
       anotar('🎙️ prueba tu mic: lista, según datos/prueba_mic.json (PRUEBA_TU_MIC=0 la saca)');
     }
     if (!PRUEBA_MICRO.length) return;
-    prueba = new PruebaMicro({ client: cli, canales: PRUEBA_MICRO, grupo, ocupado, anotar });
+    prueba = new PruebaMicro({ client: cli, canales: PRUEBA_MICRO, grupo, anotar,
+      ocupado: (gid) => ocupado(gid) || !!(cypher && cli === principal && cypher.activa(gid)) });
     cli.on(Events.VoiceStateUpdate, (a, b) => { prueba.cambio(a, b); });
     anotar(`🎙️ prueba de micro en ${PRUEBA_MICRO.length} canal(es), con ${cli.user.tag}`);
   };
+  // (la prueba de micro vieja, la de `PRUEBA_MICRO`, espera a que termine el cypher)
   if (!E.PRUEBA_TOKEN) return con(principal, 'default', (gid) => grabando.has(gid));
   const otro = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates] });
   otro.once(Events.ClientReady, () => con(otro, 'prueba', () => false));

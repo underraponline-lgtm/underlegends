@@ -43,7 +43,8 @@ export const FRASES = ['hola', 'hola_beat', 'cuenta', 'noteoigo', 'bien', 'bajo'
   'otravez', 'deauno'];
 //: 🗣️ las de «PRUEBA TU MIC» (prueba_mic.js, 22/12/2026) que tienen su texto en frases.json y todavía no su .ogg: sin él, eso
 //: va sólo por escrito. Se hacen con voz/hacer_voz.py --solo <clave>, y empiezan a sonar sin tocar nada más
-export const OPCIONALES = ['siguiente', 'cierro', 'cerrada', 'colado'];
+//: (`cypher`: el saludo del cypher, cypher.js)
+export const OPCIONALES = ['siguiente', 'cierro', 'cerrada', 'colado', 'cypher'];
 //: buscar el beat adentro del micrófono (beat_colado.js) no puede hacer esperar a nadie: si tarda más, no se dice nada
 const COLADO_TOPE_MS = 5000;
 //: con menos voz que esto, todavía no contestó (un clic no es una respuesta)
@@ -106,8 +107,9 @@ export function beats() {
  * cualquier momento, también a mitad de un turno: corta el audio, suelta la llamada en el acto y borra la voz.
  */
 export class Cabina {
-  constructor({ canal, grupo = 'default', alCaerse = () => {} }) {
-    Object.assign(this, { canal, grupo, alCaerse });
+  //: `sorda`: entra sin escuchar (el cypher, cypher.js: sólo pone el beat)
+  constructor({ canal, grupo = 'default', alCaerse = () => {}, sorda = false }) {
+    Object.assign(this, { canal, grupo, alCaerse, sorda });
     this.fuera = false;
     this.escuchando = null;
   }
@@ -116,7 +118,7 @@ export class Cabina {
     const canal = this.canal;
     const con = this.con = joinVoiceChannel({
       channelId: canal.id, guildId: canal.guild.id, adapterCreator: canal.guild.voiceAdapterCreator,
-      selfDeaf: false, selfMute: false, group: this.grupo,
+      selfDeaf: this.sorda, selfMute: false, group: this.grupo,
     });
     await entersState(con, VoiceConnectionStatus.Ready, 20000);
     if (this.fuera) throw new Error('salió mientras entraba');
@@ -141,6 +143,16 @@ export class Cabina {
     player.play(createAudioResource(fs.createReadStream(archivo), { inputType: StreamType.OggOpus }));
     await entersState(player, AudioPlayerStatus.Playing, 5000);
     await entersState(player, AudioPlayerStatus.Idle, 30000);
+  }
+
+  /** Una corriente de Ogg Opus entera, dure lo que dure (los beats del cypher). `empezo()` cuando ya se oye. Vuelve al terminar o con `salir()`. */
+  async sonar(corriente, empezo = () => {}) {
+    if (this.fuera) return;
+    const player = this.player;
+    player.play(createAudioResource(corriente, { inputType: StreamType.OggOpus }));
+    await entersState(player, AudioPlayerStatus.Playing, 15000);
+    empezo();
+    if (player.state.status !== AudioPlayerStatus.Idle) await new Promise((r) => { player.once(AudioPlayerStatus.Idle, r); });
   }
 
   /** Una frase de voz/. `false` si todavía no tiene su .ogg (las de `OPCIONALES`: entonces va sólo por escrito). */

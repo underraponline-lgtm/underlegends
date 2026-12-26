@@ -295,6 +295,9 @@ export class PruebaTuMic {
     if (s) this.salir(s);
   }
 
+  /** ¿Está en la llamada de la prueba (o entrando)? El cypher (cypher.js) no entra mientras tanto. */
+  adentro(gid) { return !!this.salas.get(gid)?.cabina; }
+
   /** ¿La entrada por organizador, sin llave en juego, espera a que cierre la prueba? Sólo con `cede_al_organizador: false`. */
   aguanta(gid) {
     const s = this.salas.get(gid);
