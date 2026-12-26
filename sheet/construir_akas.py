@@ -296,11 +296,24 @@ def son_distintos(a, b, datos=None):
     return False
 
 
+def sin_circulos(mp, norm):
+    """`(pares, los que se van)`: de `A -> B` y `B -> A` en lo dicho a mano queda el ÚLTIMO, que es la decisión más nueva.
+    Pura. Lizeninn, 25/12/2026: las dos filas a la vez la partían en dos personas, y nada lo decía."""
+    ult = {}
+    for i, (a, r) in enumerate(mp):
+        ult[frozenset((norm(a), norm(r)))] = (i, norm(a), norm(r))
+    bien = [x for x in mp if ult[frozenset((norm(x[0]), norm(x[1])))][1:] == (norm(x[0]), norm(x[1]))]
+    return bien, [x for x in mp if x not in bien]
+
+
 def main():
     import construir_padron as PAD
 
     pares, cuidado = leer()
     mp, mc = a_mano()
+    mp, _al_reves = sin_circulos(mp, PAD.norm)
+    for a, r in _al_reves:
+        print('   🔴 akas_a_mano.json dice %s -> %s y también al revés: vale la última' % (a, r))
 
     # 🔴 LO QUE DLX DIJO POR CHAT LE GANA A LA HOJA EN LAS DOS
     # DIRECCIONES, y hasta el 24/09/2026 ganaba en una sola. Un `pares` a

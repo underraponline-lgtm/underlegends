@@ -339,10 +339,19 @@ def _alias(ctx, viejo, nuevo):
         par = frozenset((ctx.clave(viejo), ctx.clave(nuevo)))
         if par in nc:
             print('      ⚠️ «%s» y «%s» están en NO CONFUNDIR: no escribo el alias' % (viejo, nuevo))
-        elif not any(ctx.clave(a) == ctx.clave(viejo) and ctx.clave(b) == ctx.clave(nuevo) for a, b in pares):
+            return
+        # 🔄 EL NOMBRE NUEVO PODÍA SER ALIAS DEL VIEJO (25/12/2026): Mito compró llamarse Lizeninn, que ya era alias suyo. Con las
+        # dos filas el mapa es un círculo y la persona queda partida en dos. Se va la fila al revés, y los demás alias del nombre
+        # viejo pasan al nuevo.
+        k_v, k_n = ctx.clave(viejo), ctx.clave(nuevo)
+        nuevos = [x for x in pares if not (ctx.clave(x[0]) == k_n and ctx.clave(x[1]) == k_v)]
+        nuevos = [[x[0], nuevo] + list(x[2:]) if ctx.clave(x[1]) == k_v and ctx.clave(x[0]) != k_v else x for x in nuevos]
+        if not any(ctx.clave(x[0]) == k_v and ctx.clave(x[1]) == k_n for x in nuevos):
+            nuevos.append([viejo, nuevo])
+        if nuevos != pares:
             print('      🪪 alias: %s → %s' % (viejo, nuevo))
             if ctx.aplicar:
-                pares.append([viejo, nuevo])
+                ak['pares'] = nuevos
                 _escribir(ctx.datos, AKAS, ak)
 
 
@@ -902,6 +911,16 @@ def _check_aka(ok, T):
         with contextlib.redirect_stdout(io.StringIO()):
             e2 = correr([pedido(9, '700000000000000002', 'Oasis', 'Tigrito')], c())
         ok(e2['am-aka0000009']['error'] == 'Ese nombre ya es de otra persona de la Liga', 'el nombre viejo de alguien sigue siendo suyo (es su alias)')
+        # 🔄 el caso de Mito: compró un nombre que ya era alias suyo
+        with contextlib.redirect_stdout(io.StringIO()):
+            tmp2 = tempfile.mkdtemp(prefix='a_mano_aka2_')
+            _escribir(tmp2, AKAS, {'pares': [['Lizen', 'Mito'], ['Lizeninn', 'Mito'], ['Otro', 'Oasis']], 'no_confundir': []})
+            cx = Ctx(True, datos=tmp2, lista=lista, ahora=T, insignias=['debut'], famoso=lambda n: False, nick=nick)
+            _alias(cx, 'Mito', 'Lizeninn')
+            _alias(cx, 'Mito', 'Lizeninn')
+        ok(_leer(tmp2, AKAS, {})['pares'] == [['Lizen', 'Lizeninn'], ['Otro', 'Oasis'], ['Mito', 'Lizeninn']],
+           '🔄 comprar un nombre que ya era su alias no deja un círculo, y sus otros alias lo siguen', _leer(tmp2, AKAS, {})['pares'])
+        shutil.rmtree(tmp2, ignore_errors=True)
         # 💥 el runner murió después de renombrar en la Lista y antes de commitear los hechos: no se rechaza ni se repite
         os.remove(os.path.join(tmp, HECHOS))
         n_ll = len(lista.llamadas)
