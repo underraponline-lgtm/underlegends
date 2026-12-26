@@ -15470,6 +15470,17 @@
    "b": "MC NADIE",
    "ganador": "MC NADIE",
    "votos": "1–0"
+  },
+  "1586234973629718529": {
+   "id": "1586234973629718529",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798258288534,
+   "a": "MCO",
+   "b": "PAUP",
+   "ganador": "MCO",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17350,8 +17361,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1798255453351,
-   "ed": 1798257871520,
-   "texto": "`[ OCTAVOS ]`\n⌞YO MC⌝ 🆚 ⌞TORMENTA⌝ 🆚 ⌞MONET⌝\n⌞SOUL B⌝ 🆚 ⌞MCO⌝ 🆚 ⌞AZZILMOYTA⌝ 🆚 ⌞BRIX⌝\n⌞OKAM⌝ 🆚 ⌞ANDRES⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞MCNADIE⌝ 🆚 ⌞ALEFH⌝\n`[ CUARTOS ]`\n⌞GOCHO⌝ 🆚 ⌞XPLICIT⌝\n⌞YO MC⌝ 🆚 ⌞MC NADIE⌝",
+   "ed": 1798259090808,
+   "texto": "`[ OCTAVOS ]`\n⌞YO MC⌝ 🆚 ⌞TORMENTA⌝ 🆚 ⌞MONET⌝\n⌞SOUL B⌝ 🆚 ⌞MCO⌝ 🆚 ⌞AZZILMOYTA⌝ 🆚 ⌞BRIX⌝\n⌞OKAM⌝ 🆚 ⌞ANDRES⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞MCNADIE⌝ 🆚 ⌞ALEFH⌝\n`[ CUARTOS ]`\n⌞GOCHO⌝ 🆚 ⌞XPLICIT⌝\n⌞YO MC⌝ 🆚 ⌞MC NADIE⌝\n⌞MCO⌝ 🆚 ⌞PAUP⌝\n⌞TORMENTA⌝ 🆚 ⌞LZZ⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞PARK JI SUNG⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -17360,9 +17371,12 @@
       "TORMENTA",
       "MONET"
      ],
-     "YO MC",
-     "ronda siguiente",
-     []
+     null,
+     "pasan 2, no hay un ganador",
+     [
+      "YO MC",
+      "TORMENTA"
+     ]
     ],
     [
      "OCTAVOS",
@@ -17385,9 +17399,12 @@
       "MCNADIE",
       "ALEFH"
      ],
-     "MCNADIE",
-     "ronda siguiente",
-     []
+     null,
+     "pasan 2, no hay un ganador",
+     [
+      "GUESS",
+      "MCNADIE"
+     ]
     ],
     [
      "CUARTOS",
@@ -17406,6 +17423,28 @@
       "MC NADIE"
      ],
      "MC NADIE",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "MCO",
+      "PAUP"
+     ],
+     "MCO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "TORMENTA",
+      "LZZ",
+      "GUESS",
+      "PARK JI SUNG"
+     ],
+     "PARK JI SUNG",
      "veredicto",
      []
     ]

@@ -1,6 +1,6 @@
 {
  "_leeme": "Cada liga contra la tabla que publicó (bot/ligas_oficial.py, control()). dif: [nombre, sus puntos, los leídos hasta ese día]. sin: las que no se pudieron comprobar y por qué. reclamos: los de una liga, abiertos hace más de 2 días. Lo muestra el Dashboard.",
- "t": "2026-12-26T04:18:54Z",
+ "t": "2026-12-26T04:34:22Z",
  "ligas": [
   {
    "id": "ceu-fms-ceuta",
@@ -17,7 +17,7 @@
     [
      "Trot",
      9,
-     12
+     15
     ],
     [
      "Medster",
@@ -265,7 +265,7 @@
   },
   {
    "id": "lkr-champions-league",
-   "n": "Champions League",
+   "n": "FMS Caribe",
    "sv": "LKR",
    "t": "2026-12-14T03:22:10Z",
    "filas": 10,
@@ -282,6 +282,37 @@
    "fuera": [
     "Carlosss"
    ]
+  },
+  {
+   "id": "lkr-fms-krono",
+   "n": "FMS Krono",
+   "sv": "LKR",
+   "t": "2026-12-14T03:09:22Z",
+   "filas": 10,
+   "dif": [
+    [
+     "Carlosss",
+     16,
+     15
+    ],
+    [
+     "Nobu",
+     9,
+     3
+    ],
+    [
+     "Lizeninn",
+     7,
+     6
+    ],
+    [
+     "Mathhias",
+     4,
+     3
+    ]
+   ],
+   "msg": "1581870693081939978",
+   "canal": ""
   },
   {
    "id": "snake-generations",
@@ -420,7 +451,7 @@
    "id": "lkr-fms-argentina",
    "n": "FMS Argentina",
    "sv": "LKR",
-   "por": "no ha publicado una tabla con puntos en esta temporada"
+   "por": "sus canales ya no están"
   },
   {
    "id": "lkr-fms-coliseo",
@@ -453,8 +484,32 @@
    "por": "sus canales ya no están"
   },
   {
-   "id": "ufluc-ufl-premier",
-   "n": "UFL Premier",
+   "id": "lkr-la-liga-lfv",
+   "n": "La Liga LFV",
+   "sv": "LKR",
+   "por": "no tiene canal de tabla"
+  },
+  {
+   "id": "ufl-andes",
+   "n": "UFL Andes",
+   "sv": "UFLUC",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "ufl-argenspana",
+   "n": "UFL Argenspaña",
+   "sv": "UFLUC",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "ufl-carimex",
+   "n": "UFL Carimex",
+   "sv": "UFLUC",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "ufl-tricolor",
+   "n": "UFL Tricolor",
    "sv": "UFLUC",
    "por": "no ha publicado una tabla con puntos en esta temporada"
   }
