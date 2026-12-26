@@ -5436,6 +5436,17 @@
    "vence": "2026-12-18T21:47:07+00:00",
    "vencido": true
   },
+  "Vize": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-11-28T21:06:10+00:00",
+   "did": "1017990627604041780",
+   "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
+   "n": 724,
+   "sv": "WOF",
+   "vence": "2026-12-05T21:06:10+00:00",
+   "vencido": true
+  },
   "Vlad": {
    "avisado": "2026-11-26",
    "chat": "2026-11-26",

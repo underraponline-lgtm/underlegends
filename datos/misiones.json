@@ -17829,6 +17829,13 @@
      0,
      0
     ],
+    "Vize": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
     "Volk": [
      0,
      0,
@@ -19684,7 +19691,7 @@
      0
     ],
     "DarkoMC": [
-     "Krish",
+     "R-Flow",
      "escena",
      null,
      0
@@ -21518,6 +21525,12 @@
       "10/11",
       "final"
      ],
+     0
+    ],
+    "Vize": [
+     "DarkoMC",
+     "escena",
+     null,
      0
     ],
     "Vlad": [
@@ -25131,7 +25144,7 @@
      0
     ],
     "DarkoMC": [
-     "Monet",
+     "R-Flow",
      "escena",
      null,
      0
@@ -25389,7 +25402,7 @@
      0
     ],
     "Fabris": [
-     "Monet",
+     "R-Flow",
      "escena",
      null,
      0
@@ -25645,7 +25658,7 @@
      0
     ],
     "K-Oz": [
-     "R-Flow",
+     "Xplicit",
      "escena",
      null,
      0
@@ -26785,6 +26798,12 @@
      null,
      0
     ],
+    "Vize": [
+     "R-Flow",
+     "escena",
+     null,
+     0
+    ],
     "Volk": [
      "Kourier",
      "escena",
@@ -26878,7 +26897,7 @@
      0
     ],
     "Zaphyro": [
-     "Monet",
+     "R-Flow",
      "escena",
      null,
      0
@@ -26999,7 +27018,7 @@
      0
     ],
     "hello kitty": [
-     "R-Flow",
+     "Xplicit",
      "escena",
      null,
      0
@@ -34757,7 +34776,7 @@
      0,
      0
     ],
-    "tuntun": [
+    "tuntun:": [
      0,
      1,
      0,

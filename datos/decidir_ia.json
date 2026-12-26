@@ -1,13 +1,7 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-26 12:17 AM ET",
- "listas": {
-  "b27263968b": {
-   "porque": "es de equipos y la final ya se jugó: quien gana y no sigue cobra su parte, así que cualquier respuesta paga lo mismo",
-   "r": "Nadie siguió (cobran la ronda)",
-   "regla": "R33"
-  }
- },
+ "cuando": "2026-12-26 12:35 AM ET",
+ "listas": {},
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
