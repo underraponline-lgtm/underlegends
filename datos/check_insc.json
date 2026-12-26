@@ -1,6 +1,6 @@
 {
  "_leeme": "✅ EL CHECK DE LAS INSCRIPCIONES (grabador/check_insc.js; Dlx, 25/12/2026): ULAYA pone un sello en cada inscripción nueva: el que brilla si todos los anotados están verificados, el gris y quieto si no (o si no se sabe quién es). A MANO: `prendida` en true lo prende; se commitea y en unos 5 a 10 minutos vale, sin reiniciar nada. Sólo `true` prende, y sin los dos emojis o sin servidores queda apagado igual. `servidores`: guild y sigla de los que lo tienen. `emojis`: `nombre:id`, los que imprime `python herramientas/emojis_check.py --aplicar`. `canales`: IDs de canales que cuentan aunque no se llamen «inscripciones» (las competencias de DRA). Para sacarlo del todo, CHECK_INSC=0 en Railway.",
- "prendida": true,
+ "prendida": false,
  "servidores": {
   "841017460341604382": "DRA",
   "1468472442925092958": "FFA",
