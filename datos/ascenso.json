@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-26T04:35:55Z",
+ "t": "2026-12-26T04:56:47Z",
  "sv": {
   "SR": {
    "filas": [
@@ -465,8 +465,8 @@
     [
      "Park Ji Sung",
      "cl",
-     16970,
-     2350,
+     17470,
+     2850,
      "Oasis"
     ],
     [
@@ -694,18 +694,18 @@
      "Geoka"
     ],
     [
+     "MCO",
+     "ar",
+     2135,
+     810,
+     "MCO"
+    ],
+    [
      "Paria",
      "ar",
      2000,
      240,
      "Paria"
-    ],
-    [
-     "MCO",
-     "ar",
-     1835,
-     510,
-     "MCO"
     ],
     [
      "vandu",
@@ -757,6 +757,13 @@
      "Benjixo"
     ],
     [
+     "Gocho",
+     "ve",
+     1325,
+     725,
+     "Gocho"
+    ],
+    [
      "Park Sung-jong",
      "kp",
      1225,
@@ -799,6 +806,13 @@
      "Delux"
     ],
     [
+     "MCNADIE",
+     "ar",
+     1050,
+     300,
+     "MCNadie"
+    ],
+    [
      "Kain",
      "pr",
      1024,
@@ -811,13 +825,6 @@
      985,
      0,
      "Trot"
-    ],
-    [
-     "Gocho",
-     "ve",
-     950,
-     350,
-     "Gocho"
     ],
     [
      "Mau KC en Spotify",
@@ -916,13 +923,6 @@
      800,
      0,
      "Deko"
-    ],
-    [
-     "MCNADIE",
-     "ar",
-     750,
-     0,
-     "MCNadie"
     ],
     [
      "EYOU SIPY",
@@ -2375,6 +2375,35 @@
       [
        "EIDP",
        "Subcampeón",
+       300
+      ]
+     ],
+     "fuera": []
+    },
+    {
+     "n": null,
+     "evento": "Heineken Free",
+     "dia": "2026-12-26",
+     "rango": "plata iii",
+     "puntos": [
+      [
+       "Oasis",
+       "Campeón",
+       500
+      ],
+      [
+       "Gocho",
+       "Subcampeón",
+       375
+      ],
+      [
+       "MCNadie",
+       "Tercero",
+       300
+      ],
+      [
+       "MCO",
+       "Tercero",
        300
       ]
      ],

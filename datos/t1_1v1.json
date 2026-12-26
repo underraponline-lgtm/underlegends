@@ -2259,6 +2259,12 @@
   [840, "25/12", "FFA", "cuartos", "yinn", "MCO", "yinn", "MCO"],
   [840, "25/12", "FFA", "semifinales", "EIDP", "MCO", "EIDP", "MCO"],
   [840, "25/12", "FFA", "semifinales", "Panchok", "yinn", "Panchok", "yinn"],
-  [840, "25/12", "FFA", "final", "Panchok", "EIDP", "Panchok", "EIDP"]
+  [840, "25/12", "FFA", "final", "Panchok", "EIDP", "Panchok", "EIDP"],
+  [843, "25/12", "FFA", "cuartos", "MCNadie", "Cronox", "MCNadie", "Cronox"],
+  [843, "25/12", "FFA", "cuartos", "MCO", "Paup", "MCO", "Paup"],
+  [843, "25/12", "FFA", "cuartos", "Gocho", "Xplicit", "Gocho", "Xplicit"],
+  [843, "25/12", "FFA", "semifinales", "Gocho", "MCO", "Gocho", "MCO"],
+  [843, "25/12", "FFA", "semifinales", "Oasis", "MCNadie", "Oasis", "MCNadie"],
+  [843, "25/12", "FFA", "final", "Oasis", "Gocho", "Oasis", "Gocho"]
  ]
 }

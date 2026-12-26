@@ -252,10 +252,22 @@
     "o": 43,
     "sv": "FFA",
     "cc": "ar",
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 5000
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 5000,
+    "caza": {
+     "n": 843,
+     "evento": "HEINEKEN FREE",
+     "sv": "FFA",
+     "t": "2026-12-26T03:16:22Z",
+     "por": [
+      {
+       "n": "Oasis",
+       "cobra": 5000
+      }
+     ]
+    }
    },
    {
     "n": "Calíz",

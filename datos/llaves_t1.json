@@ -90724,5 +90724,260 @@
    "min": 65,
    "v": 1
   }
+ },
+ "843": {
+  "dia": "2026-12-25",
+  "escala": "16+",
+  "fecha": "25/12",
+  "links": [
+   "https://discord.com/channels/1468472442925092958/1487207377601040516/1586221106581471244"
+  ],
+  "n": 843,
+  "nombre": "HEINEKEN FREE",
+  "participantes": 22,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Cronox",
+       "Tormenta 🇦🇷",
+       "Monet"
+      ],
+      "Cronox, Tormenta 🇦🇷",
+      "triple (3 bandas, pasan 2); también pasa: Tormenta 🇦🇷"
+     ],
+     [
+      [
+       "Gocho",
+       "MCO",
+       "Brix",
+       "Soulb"
+      ],
+      "Gocho, MCO",
+      "triple (4 bandas, pasan 2); también pasa: MCO 🇦🇷"
+     ],
+     [
+      [
+       "Guess",
+       "MCNadie",
+       "ALEFH",
+       "OKAM",
+       "Andres"
+      ],
+      "Guess, MCNadie",
+      "triple (5 bandas, pasan 2); también pasa: MCNADIE🇦🇷"
+     ],
+     [
+      [
+       "Oasis",
+       "izxans🇪🇸",
+       "Pipe",
+       "21division 🇩🇴",
+       "cesardzz🇪🇸",
+       "Makmah"
+      ],
+      "Oasis",
+      "triple (6 bandas)"
+     ],
+     [
+      [
+       "Xplicit",
+       "Paup",
+       "Luzzano",
+       "Andres"
+      ],
+      "Xplicit, Paup, Luzzano",
+      "triple (4 bandas, pasan 3); también pasa: Paup🇦🇷 / viktor v. 🇦🇷"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis",
+       "Tormenta 🇦🇷",
+       "Guess",
+       "Luzzano"
+      ],
+      "Oasis",
+      "triple (4 bandas)"
+     ],
+     [
+      [
+       "MCNadie",
+       "Cronox"
+      ],
+      "MCNadie",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Paup"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Gocho",
+       "Xplicit"
+      ],
+      "Gocho",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Gocho",
+       "MCO"
+      ],
+      "Gocho",
+      ""
+     ],
+     [
+      [
+       "Oasis",
+       "MCNadie"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Oasis",
+       "Gocho"
+      ],
+      "Oasis",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "FFA",
+  "tabla": [
+   [
+    "Oasis",
+    "Campeón",
+    10000
+   ],
+   [
+    "Gocho",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "MCNadie",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Cronox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Guess",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Luzzano",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Paup",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Tormenta 🇦🇷",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Xplicit",
+    "Cuartos",
+    2500
+   ],
+   [
+    "21division 🇩🇴",
+    "Octavos",
+    1250
+   ],
+   [
+    "ALEFH",
+    "Octavos",
+    1250
+   ],
+   [
+    "Andres",
+    "Octavos",
+    1250
+   ],
+   [
+    "Brix",
+    "Octavos",
+    1250
+   ],
+   [
+    "Makmah",
+    "Octavos",
+    1250
+   ],
+   [
+    "Monet",
+    "Octavos",
+    1250
+   ],
+   [
+    "OKAM",
+    "Octavos",
+    1250
+   ],
+   [
+    "Pipe",
+    "Octavos",
+    1250
+   ],
+   [
+    "Soulb",
+    "Octavos",
+    1250
+   ],
+   [
+    "cesardzz🇪🇸",
+    "Octavos",
+    1250
+   ],
+   [
+    "izxans🇪🇸",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 87,
+   "v": 1
+  }
  }
 }

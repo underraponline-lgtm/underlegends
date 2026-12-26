@@ -1,7 +1,13 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-25 11:40 PM ET",
- "listas": {},
+ "cuando": "2026-12-26 12:00 AM ET",
+ "listas": {
+  "a26e59a41a": {
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "r": "Es Zignos (en este evento)",
+   "regla": "R37"
+  }
+ },
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",

@@ -38,6 +38,19 @@
    "vence": "2026-12-04T18:33:00+00:00",
    "vencido": true
   },
+  "21division": {
+   "avisado": "2026-12-25",
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T03:16:22+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 843,
+   "sv": "FFA",
+   "vence": "2027-01-02T03:16:22+00:00",
+   "vencido": false
+  },
   "23": {
    "con": null,
    "cumplido": "",
@@ -836,8 +849,9 @@
   },
   "Brix": {
    "avisado": "2026-12-24",
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-25",
+   "con": 843,
+   "cumplido": "2026-12-26T03:16:22+00:00",
    "debut": "2026-12-24T19:11:59+00:00",
    "did": "1542976048961159251",
    "evento": "Matito NAVIDAD CUP",
@@ -4292,8 +4306,9 @@
   },
   "Paup": {
    "avisado": "2026-12-22",
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-25",
+   "con": 843,
+   "cumplido": "2026-12-26T03:16:22+00:00",
    "debut": "2026-12-22T05:17:07+00:00",
    "did": "954848994398466058",
    "evento": "HEINEKEN FREE",
@@ -5258,6 +5273,19 @@
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
   },
+  "Tormenta": {
+   "avisado": "2026-12-25",
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T03:16:22+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 843,
+   "sv": "FFA",
+   "vence": "2027-01-02T03:16:22+00:00",
+   "vencido": false
+  },
   "Tuto palestina": {
    "con": null,
    "cumplido": "",
@@ -5988,6 +6016,19 @@
    "vence": "2026-12-13T00:29:13+00:00",
    "vencido": true
   },
+  "cesardzz": {
+   "avisado": "2026-12-25",
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T03:16:22+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 843,
+   "sv": "FFA",
+   "vence": "2027-01-02T03:16:22+00:00",
+   "vencido": false
+  },
   "colesito lord": {
    "avisado": "2026-12-25",
    "chat": "2026-12-25",
@@ -6209,6 +6250,19 @@
    "sv": "DW",
    "vence": "2026-12-21T21:49:43+00:00",
    "vencido": true
+  },
+  "izxans": {
+   "avisado": "2026-12-25",
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T03:16:22+00:00",
+   "did": "",
+   "evento": "HEINEKEN FREE",
+   "n": 843,
+   "sv": "FFA",
+   "vence": "2027-01-02T03:16:22+00:00",
+   "vencido": false
   },
   "j.nibbana": {
    "avisado": "2026-11-17",

@@ -19,14 +19,6 @@
 "temporada"
 ]
 },
-"erian": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "panchok": {
 "rg": "S",
 "c": [
@@ -41,6 +33,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"erian": {
+"rg": "B",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -125,15 +125,6 @@
 "temporada"
 ]
 },
-"verc": {
-"rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "vandu": {
 "rg": "C",
 "c": [
@@ -147,6 +138,15 @@
 "rg": "S",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"verc": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -576,6 +576,10 @@
 "rg": "C",
 "c": []
 },
+"gocho": {
+"rg": "C",
+"c": []
+},
 "prosu": {
 "rg": "A",
 "c": [
@@ -584,10 +588,6 @@
 "servidor",
 "temporada"
 ]
-},
-"gocho": {
-"rg": "C",
-"c": []
 },
 "juasmio": {
 "rg": "",
@@ -609,10 +609,6 @@
 "servidor",
 "temporada"
 ]
-},
-"mosquitrap": {
-"rg": "",
-"c": []
 },
 "dyzz": {
 "rg": "D",
@@ -641,10 +637,6 @@
 "temporada"
 ]
 },
-"assuan": {
-"rg": "C",
-"c": []
-},
 "masino": {
 "rg": "B",
 "c": [
@@ -662,6 +654,10 @@
 "temporada"
 ]
 },
+"mosquitrap": {
+"rg": "",
+"c": []
+},
 "paria": {
 "rg": "D",
 "c": []
@@ -675,11 +671,7 @@
 ]
 },
 "monet": {
-"rg": "C",
-"c": []
-},
-"badterne": {
-"rg": "B",
+"rg": "D",
 "c": []
 },
 "mcnadie": {
@@ -699,13 +691,9 @@
 "temporada"
 ]
 },
-"richard": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
+"assuan": {
+"rg": "C",
+"c": []
 },
 "mcarepa": {
 "rg": "",
@@ -767,6 +755,10 @@
 "temporada"
 ]
 },
+"badterne": {
+"rg": "B",
+"c": []
+},
 "jj": {
 "rg": "C",
 "c": []
@@ -775,22 +767,17 @@
 "rg": "D",
 "c": []
 },
-"eclipsito": {
-"rg": "C",
-"c": []
-},
-"jeixder": {
+"richard": {
 "rg": "D",
-"c": []
-},
-"fin": {
-"rg": "",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
+},
+"eclipsito": {
+"rg": "C",
+"c": []
 },
 "sosaatr": {
 "rg": "D",
@@ -827,14 +814,6 @@
 "temporada"
 ]
 },
-"gus": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "romeo": {
 "rg": "E",
 "c": [
@@ -862,7 +841,20 @@
 "temporada"
 ]
 },
+"jeixder": {
+"rg": "D",
+"c": []
+},
 "xervoe": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"fin": {
 "rg": "",
 "c": [
 "competitivo",
@@ -908,6 +900,14 @@
 "emizor": {
 "rg": "D",
 "c": []
+},
+"gus": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "under": {
 "rg": "",
@@ -1250,10 +1250,6 @@
 "rg": "",
 "c": []
 },
-"pomberito": {
-"rg": "",
-"c": []
-},
 "zekha": {
 "rg": "",
 "c": [
@@ -1276,6 +1272,10 @@
 "temporada"
 ]
 },
+"luzzano": {
+"rg": "",
+"c": []
+},
 "senticide": {
 "rg": "",
 "c": []
@@ -1287,10 +1287,6 @@
 "servidor",
 "temporada"
 ]
-},
-"luzzano": {
-"rg": "",
-"c": []
 },
 "alexi": {
 "rg": "",
@@ -1310,10 +1306,6 @@
 "servidor",
 "temporada"
 ]
-},
-"liam": {
-"rg": "",
-"c": []
 },
 "volk": {
 "rg": "",
@@ -1381,6 +1373,10 @@
 "temporada"
 ]
 },
+"pomberito": {
+"rg": "",
+"c": []
+},
 "deko": {
 "rg": "",
 "c": [
@@ -1394,6 +1390,10 @@
 "c": []
 },
 "compare": {
+"rg": "",
+"c": []
+},
+"liam": {
 "rg": "",
 "c": []
 },
@@ -8779,8 +8779,8 @@
 "tipo": "resnoche",
 "t": "2026-12-26T08:00:00Z",
 "dia": "2026-12-25",
-"eventos": 3,
-"part": 38,
+"eventos": 4,
+"part": 60,
 "campeones": [
 {
 "ev": "dragon fire SHONEN VERSE BATTLES fire dragon",
@@ -8822,25 +8822,36 @@
 "juanpa"
 ]
 ]
+},
+{
+"ev": "HEINEKEN FREE",
+"sv": "FFA",
+"ll": 843,
+"quien": [
+[
+"Oasis",
+"oasis"
+]
+]
 }
 ],
 "suman": [
 {
 "n": "MCO",
 "k": "mco",
-"pts": 10875,
-"ev": 3
+"pts": 16125,
+"ev": 4
+},
+{
+"n": "Oasis",
+"k": "oasis",
+"pts": 10000,
+"ev": 1
 },
 {
 "n": "Panchok",
 "k": "panchok",
 "pts": 10000,
-"ev": 1
-},
-{
-"n": "EIDP",
-"k": "eidp",
-"pts": 7500,
 "ev": 1
 }
 ],
@@ -8852,16 +8863,16 @@
 "a": 13
 },
 {
+"n": "Paup",
+"k": "",
+"de": 299,
+"a": 247
+},
+{
 "n": "hvnzo",
 "k": "",
 "de": 190,
 "a": 153
-},
-{
-"n": "alvarz",
-"k": "",
-"de": 278,
-"a": 251
 }
 ],
 "sorpresas": [
@@ -8930,9 +8941,9 @@
 "temporada": [
 "makmah",
 "oasis",
-"erian",
 "panchok",
 "mco",
+"erian",
 "pichulamc",
 "praiseriza",
 "og",
@@ -8957,7 +8968,7 @@
 },
 "racha": {
 "makmah": 0,
-"oasis": 1,
+"oasis": 2,
 "pichulamc": 0,
 "erian": 1,
 "praiseriza": 1,
@@ -8971,7 +8982,7 @@
 "colesito": 0,
 "agus": 0,
 "mrstillballin": 5,
-"mco": 0,
+"mco": 1,
 "provenza": 2,
 "yinn": 3,
 "miniboy": 0,
@@ -8985,7 +8996,7 @@
 "mito": 0,
 "zignos": 1,
 "molusco": 0,
-"guess": 1,
+"guess": 0,
 "walker": 4,
 "delux": 0,
 "hassan": 0,
@@ -8995,7 +9006,7 @@
 "bloody": 0,
 "tuca": 0,
 "drexx": 0,
-"cronox": 1,
+"cronox": 0,
 "chop": 0,
 "geoka": 0,
 "tenor": 1,
@@ -9029,7 +9040,7 @@
 "marcos": 0,
 "jupiter": 0,
 "eidp": 1,
-"gocho": 1,
+"gocho": 2,
 "neo": 0,
 "onzass": 0,
 "eclipsito": 0,
@@ -9050,7 +9061,7 @@
 "dios": 2,
 "presagio": 4,
 "benjixo": 0,
-"mcnadie": 2,
+"mcnadie": 3,
 "mcarepa": 1,
 "richard": 0,
 "1200": 1,
@@ -9198,7 +9209,7 @@
 "leiter": 0,
 "sainos": 3,
 "mcglock": 0,
-"luzzano": 1,
+"luzzano": 0,
 "sami": 1,
 "zanti": 1,
 "ceim": 0,

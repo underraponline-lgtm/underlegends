@@ -131939,6 +131939,264 @@
     "Tiaguño🐅"
    ],
    "escribio": {}
+  },
+  {
+   "id": "64c2e55edf",
+   "tipo": "Batalla sin ganador",
+   "sec": "CHOP COMPE x LA CREW · ACAD · 28/11 · #722",
+   "que": "¿Quién ganó en octavos?\nGCNEHITOR 🇻🇪 🆚 Domi🇵🇪",
+   "r": "Nadie siguió (cobran la ronda)",
+   "regla": "R25 · una batalla sin ganador de dieciseisavos, octavos o cuartos, a los 28 días: «nadie siguió»",
+   "rk": "R25",
+   "por": "el ciclo",
+   "porque": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador",
+   "t": 1798261234033,
+   "filas": [
+    1817
+   ],
+   "variantes": [
+    "CHOP COMPE x LA CREW · ACAD · 28/11 · octavos · GCNEHITOR 🇻🇪 🆚 Domi🇵🇪"
+   ],
+   "escribio": {
+    "batalla": "CHOP COMPE x LA CREW · ACAD · 28/11 · octavos · GCNEHITOR 🇻🇪 🆚 Domi🇵🇪"
+   }
+  },
+  {
+   "id": "a26e59a41a",
+   "tipo": "Nombre desconocido",
+   "sec": "HEINEKEN FREE · FFA · 25/12 · #843",
+   "que": "¿Quién es «21division 🇩🇴»?",
+   "r": "Es Zignos (en este evento)",
+   "regla": "R37 · su cuenta se anotó sola con ese nombre en 3 eventos o más y nunca coincidieron en una ronda (en el examen: 94 bien, ninguna mal)",
+   "rk": "R37",
+   "por": "el ciclo",
+   "porque": "su cuenta se anotó sola con ese nombre 3 o más veces y nunca coincidieron en una ronda: lo anotó una cuenta suya que es staff de ese servidor · se anotó sola con ese nombre · la bandera coincide con su país · su cuenta está en el servidor del evento",
+   "t": 1798261234033,
+   "filas": [
+    2394
+   ],
+   "variantes": [
+    "21division 🇩🇴"
+   ],
+   "escribio": {
+    "quien": [
+     "HEINEKEN FREE · FFA · 25/12 · 21division 🇩🇴"
+    ]
+   }
+  },
+  {
+   "id": "088203c554",
+   "tipo": "Nombre desconocido",
+   "sec": "HEINEKEN FREE · FFA · 25/12 · #843",
+   "que": "¿Quién es «izxans🇪🇸»?",
+   "r": "Es alguien nuevo: alta con su cuenta 432614942420631552",
+   "regla": "Discord · su cuenta de Discord: la inscripción, el podio, la llave o la llamada",
+   "rk": "Discord",
+   "por": "el ciclo (su cuenta de Discord)",
+   "porque": "nuevo: entró a la Lista con la cuenta con que se anotó (432614942420631552)",
+   "t": 1798261234033,
+   "filas": [
+    2397
+   ],
+   "variantes": [
+    "izxans🇪🇸"
+   ],
+   "escribio": {
+    "alta": [
+     "izxans",
+     "432614942420631552"
+    ]
+   }
+  },
+  {
+   "id": "f83e0790d5",
+   "tipo": "Nombre desconocido",
+   "sec": "EL ONMITRIX VOL 1 · CH · 23/09 · #568",
+   "que": "¿Quién es «JAUANAN🇦🇷»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    1074
+   ],
+   "variantes": [
+    "JAUANAN🇦🇷"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "1eed3bdb4e",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «INGE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    1420
+   ],
+   "variantes": [
+    "INGE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "34d7e3c000",
+   "tipo": "Nombre desconocido",
+   "sec": "CHOP COMPE CEO V.3 · CH · 15/11 · #648",
+   "que": "¿Quién es «JUKAN»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    1421
+   ],
+   "variantes": [
+    "JUKAN"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "fb8814ad57",
+   "tipo": "Nombre desconocido",
+   "sec": "COMPE CHOP NUEVO CEO · CH · 13/11 · #656",
+   "que": "¿Quién es «Rizaz»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    1468
+   ],
+   "variantes": [
+    "Rizaz"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "4270be5e8d",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «santiki»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    2208
+   ],
+   "variantes": [
+    "santiki"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "d7b8f1dcf3",
+   "tipo": "Nombre desconocido",
+   "sec": "FACTS O NO FACTS · UFLUC · 18/12 · #810",
+   "que": "¿Quién es «Tiaguño🐅»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798261234033,
+   "filas": [
+    2251
+   ],
+   "variantes": [
+    "Tiaguño🐅"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": [
@@ -131967,7 +132225,6 @@
  "nacidas": {
   "55c2aee142": "",
   "7933f2d7df": "",
-  "64c2e55edf": "",
   "d98977f373": "",
   "b27263968b": "",
   "1a3a52241b": "",
@@ -132334,6 +132591,8 @@
   "f5d69d79fb": "2026-12-25",
   "f6533397c0": "2026-12-25",
   "16819f4fba": "2026-12-25",
+  "fa7785046f": "2026-12-26",
+  "c83fd17ea3": "2026-12-26",
   "8cde8fbc17": "",
   "ab31f9ef01": "",
   "ef62d2d37e": "",
@@ -132379,6 +132638,7 @@
   "4c0b56b5ea": "2026-12-22",
   "e0f769ea45": "2026-12-22",
   "620de6a8c7": "2026-12-23",
+  "7680e01e28": "2026-12-26",
   "0f56b709ec": "",
   "5e2b7e1199": "",
   "fcfca46fdf": "",

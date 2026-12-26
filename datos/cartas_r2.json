@@ -1248,12 +1248,6 @@
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/diablo/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/diablo/sv-dra.webp"
  },
- "diego9z": {
-  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/diego9z/servidor.webp",
-  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/diego9z/sv-ch.webp",
-  "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/diego9z/sv-ddf.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/diego9z/sv-dra.webp"
- },
  "diegom": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/diegom/bloq-competitivo.webp",
   "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/diegom/bloq-pais.webp",
@@ -5445,10 +5439,6 @@
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valen/sv-ffa.webp",
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valen/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valen/temporada.webp"
- },
- "valofree": {
-  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valofree/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/valofree/sv-dra.webp"
  },
  "vandu": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vandu/bloq-competitivo.webp",

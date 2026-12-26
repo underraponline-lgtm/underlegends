@@ -15481,6 +15481,39 @@
    "b": "PAUP",
    "ganador": "MCO",
    "votos": "1–0"
+  },
+  "1586239604070154453": {
+   "id": "1586239604070154453",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798259392517,
+   "a": "GOCHO",
+   "b": "MCO",
+   "ganador": "GOCHO",
+   "votos": "1–0"
+  },
+  "1586240090135466097": {
+   "id": "1586240090135466097",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798259508404,
+   "a": "PARK JI SUNG",
+   "b": "MC NADIE",
+   "ganador": "PARK JI SUNG",
+   "votos": "1–0"
+  },
+  "1586242703711273066": {
+   "id": "1586242703711273066",
+   "sv": "[FFA] Freestyle For All 👾",
+   "g": "1468472442925092958",
+   "canal": "1487206164864438513",
+   "pub": 1798260131529,
+   "a": "PARK JI SUNG",
+   "b": "GOCHO",
+   "ganador": "PARK JI SUNG",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17361,8 +17394,8 @@
    "g": "1468472442925092958",
    "canal": "1487206164864438513",
    "pub": 1798255453351,
-   "ed": 1798259090808,
-   "texto": "`[ OCTAVOS ]`\n⌞YO MC⌝ 🆚 ⌞TORMENTA⌝ 🆚 ⌞MONET⌝\n⌞SOUL B⌝ 🆚 ⌞MCO⌝ 🆚 ⌞AZZILMOYTA⌝ 🆚 ⌞BRIX⌝\n⌞OKAM⌝ 🆚 ⌞ANDRES⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞MCNADIE⌝ 🆚 ⌞ALEFH⌝\n`[ CUARTOS ]`\n⌞GOCHO⌝ 🆚 ⌞XPLICIT⌝\n⌞YO MC⌝ 🆚 ⌞MC NADIE⌝\n⌞MCO⌝ 🆚 ⌞PAUP⌝\n⌞TORMENTA⌝ 🆚 ⌞LZZ⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞PARK JI SUNG⌝",
+   "ed": 1798260157500,
+   "texto": "`[ OCTAVOS ]`\n⌞YO MC⌝ 🆚 ⌞TORMENTA⌝ 🆚 ⌞MONET⌝\n⌞SOUL B⌝ 🆚 ⌞MCO⌝ 🆚 ⌞AZZILMOYTA⌝ 🆚 ⌞BRIX⌝\n⌞OKAM⌝ 🆚 ⌞ANDRES⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞MCNADIE⌝ 🆚 ⌞ALEFH⌝\n`[ CUARTOS ]`\n⌞GOCHO⌝ 🆚 ⌞XPLICIT⌝\n⌞YO MC⌝ 🆚 ⌞MC NADIE⌝\n⌞MCO⌝ 🆚 ⌞PAUP⌝\n⌞TORMENTA⌝ 🆚 ⌞LZZ⌝ 🆚 ⌞GUESS⌝ 🆚 ⌞PARK JI SUNG⌝\n⌞GOCHO⌝ 🆚 ⌞MCO⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞MC NADIE⌝\n⌞PARK JI SUNG⌝ 🆚 ⌞GOCHO⌝",
    "batallas": [
     [
      "OCTAVOS",
@@ -17443,6 +17476,36 @@
       "LZZ",
       "GUESS",
       "PARK JI SUNG"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "GOCHO",
+      "MCO"
+     ],
+     "GOCHO",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "PARK JI SUNG",
+      "MC NADIE"
+     ],
+     "PARK JI SUNG",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "PARK JI SUNG",
+      "GOCHO"
      ],
      "PARK JI SUNG",
      "veredicto",

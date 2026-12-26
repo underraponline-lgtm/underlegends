@@ -1518,6 +1518,15 @@
    ]
   }
  },
+ "alefh": {
+  "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1798261250918
+   ]
+  }
+ },
  "alejoz": {
   "servidor": {
    "🧱 FUNDADOR": [
@@ -8448,6 +8457,11 @@
    ]
   },
   "temporada": {
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1798261250918
+   ],
    "🎯 CAZADOR CAZADO": [
     "🎯 CAZADOR CAZADO",
     "t1",
@@ -17103,7 +17117,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x37",
+    "👑 CAMPEÓN x38",
     "t1",
     1793029252929
    ],
@@ -25465,6 +25479,13 @@
     "SIN FRONTERAS",
     "t1",
     1797701846833
+   ]
+  },
+  "servidor": {
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1798261250918
    ]
   },
   "temporada": {

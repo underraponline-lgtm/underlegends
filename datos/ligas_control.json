@@ -1,6 +1,6 @@
 {
  "_leeme": "Cada liga contra la tabla que publicó (bot/ligas_oficial.py, control()). dif: [nombre, sus puntos, los leídos hasta ese día]. sin: las que no se pudieron comprobar y por qué. reclamos: los de una liga, abiertos hace más de 2 días. Lo muestra el Dashboard.",
- "t": "2026-12-26T04:34:22Z",
+ "t": "2026-12-26T04:55:39Z",
  "ligas": [
   {
    "id": "ceu-fms-ceuta",
@@ -17,7 +17,7 @@
     [
      "Trot",
      9,
-     15
+     18
     ],
     [
      "Medster",
@@ -312,7 +312,7 @@
     ]
    ],
    "msg": "1581870693081939978",
-   "canal": ""
+   "canal": "1566535121224343632"
   },
   {
    "id": "snake-generations",
@@ -376,6 +376,92 @@
     {
      "t": "2026-11-17T23:53:57Z",
      "msg": "1572399427157758114"
+    }
+   ]
+  },
+  {
+   "id": "ufl-andes",
+   "n": "UFL Andes",
+   "sv": "UFLUC",
+   "t": "2026-10-28T21:49:57Z",
+   "filas": 6,
+   "dif": [
+    [
+     "Xervoe",
+     7,
+     1
+    ],
+    [
+     "HaC",
+     7,
+     null
+    ],
+    [
+     "Hedorah",
+     6,
+     2
+    ],
+    [
+     "MAT MC",
+     5,
+     null
+    ],
+    [
+     "Miniboy",
+     2,
+     null
+    ]
+   ],
+   "msg": "1565120467222921319",
+   "canal": "1540456888309784787",
+   "j": 3,
+   "avisos": [
+    {
+     "t": "2026-10-15T04:11:43Z",
+     "msg": "1560143110166675518"
+    }
+   ]
+  },
+  {
+   "id": "ufl-tricolor",
+   "n": "UFL Tricolor",
+   "sv": "UFLUC",
+   "t": "2026-10-28T21:55:58Z",
+   "filas": 6,
+   "dif": [
+    [
+     "Lvel 🇻🇪",
+     7,
+     5
+    ],
+    [
+     "Mochi DG",
+     6,
+     1
+    ],
+    [
+     "Vince",
+     3,
+     null
+    ],
+    [
+     "Rbk",
+     2,
+     1
+    ],
+    [
+     "Pipelindo",
+     1,
+     null
+    ]
+   ],
+   "msg": "1565121979227570439",
+   "canal": "1540456888309784787",
+   "j": 3,
+   "avisos": [
+    {
+     "t": "2026-10-15T04:11:43Z",
+     "msg": "1560143110166675518"
     }
    ]
   }
@@ -487,12 +573,6 @@
    "id": "lkr-la-liga-lfv",
    "n": "La Liga LFV",
    "sv": "LKR",
-   "por": "no tiene canal de tabla"
-  },
-  {
-   "id": "ufl-andes",
-   "n": "UFL Andes",
-   "sv": "UFLUC",
    "por": "no ha publicado una tabla con puntos en esta temporada"
   },
   {
@@ -504,12 +584,6 @@
   {
    "id": "ufl-carimex",
    "n": "UFL Carimex",
-   "sv": "UFLUC",
-   "por": "no ha publicado una tabla con puntos en esta temporada"
-  },
-  {
-   "id": "ufl-tricolor",
-   "n": "UFL Tricolor",
    "sv": "UFLUC",
    "por": "no ha publicado una tabla con puntos en esta temporada"
   }
