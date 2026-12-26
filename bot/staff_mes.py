@@ -28,8 +28,11 @@ En «llena» y «vuelve» cuenta quien ORGANIZÓ (el del anuncio, y quien public
 La gente de un evento es la que tiene resultado en su tabla, como en los MES AWARDS: anotarse y no ir no llena nada.
 
 EMPATES, en orden: lo de cada área (`ORDEN`); más eventos; quien empezó a ayudar antes ese mes; la cuenta de Discord más vieja.
-Siempre queda una sola persona: son 4 premios y nunca más de 4.000. Una misma persona PUEDE ganar varias áreas: se aprobó «al mejor de cada
-área», y dárselo a quien quedó segundo sería decirle que fue lo que no fue.
+Siempre queda una sola persona: son 4 premios y nunca más de 4.000.
+
+UN PREMIO POR PERSONA AL MES (26/12/2026, Dlx lo dejó en manos de Claude: «te diría que decidas»). Se reparten en el orden de `AREAS`; quien
+ya ganó una le deja la siguiente a quien va detrás (`reparto()`; en el objeto, el de bot/staff_mes.js, que es el que paga). En diciembre
+MAT MC y NC se llevaban las cuatro: con esto el premio llega a cuatro personas. Si nadie más cumple el mínimo, esa área no se paga.
 
 CUÁNDO: el mes se cierra a la medianoche del este y se paga desde el día `DIA_PAGO` (2) del siguiente, o en cualquier vuelta de ese
 mes. Medido sobre diciembre: de las 87 llaves que entraron en 23 días, 62 estaban al terminar el día siguiente al evento, y esperar al 3 sumaba
@@ -57,7 +60,7 @@ import staff_lunes as SL                                 # noqa: E402
 ARCHIVO = os.path.join(BASE, 'datos', 'staff_mes.json')
 AREAS = ('constante', 'llena', 'vuelve', 'jurado')
 NOMBRE = {'constante': 'más constancia', 'llena': 'más gente en sus eventos', 'vuelve': 'su gente vuelve', 'jurado': 'jurado más activo'}
-BASE_DIAS, BASE_MIN, VUELVE_MIN, DIA_PAGO, TOP = 90, 5, 10, 2, 3
+BASE_DIAS, BASE_MIN, VUELVE_MIN, DIA_PAGO, TOP = 90, 5, 10, 2, 5
 _MES = re.compile(r'^\d{4}-(0[1-9]|1[0-2])$')
 
 
@@ -142,6 +145,17 @@ def _orden(k, x):
     return tuple(-y for y in ORDEN[k](x['v'])) + (-x['ev'], x['ini'], int(x['q']))
 
 
+def reparto(tops):
+    """`{área: índice de quien se lleva el premio}`: uno por persona, en el orden de `AREAS`. `tops`: `{área: [{q, …}]}`. Pura."""
+    out, ya = {}, set()
+    for k in AREAS:
+        i = next((i for i, x in enumerate(tops.get(k) or ()) if x['q'] not in ya), None)
+        if i is not None:
+            out[k] = i
+            ya.add(tops[k][i]['q'])
+    return out
+
+
 def areas(ays, vots, E, C, prom, persona, min_eventos=4, min_votos=15, **op):
     """`{area: {'top': [{q, n, v}, …], 'ojo': texto}}`, de mejor a peor y ya sin quien no llega al mínimo. Pura."""
     todos, sin = SL.contar(ays, C, **op)
@@ -175,12 +189,12 @@ def areas(ays, vots, E, C, prom, persona, min_eventos=4, min_votos=15, **op):
     for k in AREAS:
         out[k].sort(key=lambda x, k=k: _orden(k, x))
     # 🔎 alguien que ayudó y no se sabe qué cuenta es, con un número igual o mejor que el de quien ganaría: Dlx lo mira antes de que se pague
-    ojo = {k: '' for k in AREAS}
+    ojo, gana = {k: '' for k in AREAS}, reparto(out)
     for k, xs, num, minimo in (('constante', sin, lambda x: constancia(x['evs']), min_eventos), ('jurado', jsin, lambda x: [len(x['evs']), 0], min_votos)):
         xs = [(ORDEN[k](num(x)), SL.NBlimpio(x['n'])) for x in xs.values() if len(x['evs']) >= minimo]
-        xs = [n for v, n in sorted(xs, reverse=True) if not out[k] or v[0] >= ORDEN[k](out[k][0]['v'])[0]]
+        xs = [n for v, n in sorted(xs, reverse=True) if k not in gana or v[0] >= ORDEN[k](out[k][gana[k]]['v'])[0]]
         if xs:
-            ojo[k] = 'No sé qué cuenta es «%s», y tiene tanto como quien va primero.' % xs[0][:40]
+            ojo[k] = 'No sé qué cuenta es «%s», y tiene tanto como quien ganaría.' % xs[0][:40]
     return {k: {'top': [{y: x[y] for y in ('q', 'n', 'v')} for x in out[k][:TOP]], 'ojo': ojo[k]} for k in AREAS}
 
 
@@ -266,6 +280,8 @@ def _self_check():
        'constante: cuatro semanas le ganan a cuatro días de la misma, y a igual semanas y días, más eventos', r['constante'])
     ok({x['q'] for k in AREAS for x in r[k]['top']} <= {'222222', '333333', '444444'}, 'ni Dlx ni alguien en observación')
     ok(not any(areas(ays, [], E, C, pr, per, min_eventos=6, **op)[k]['top'] for k in AREAS), 'sin el mínimo no hay ganador')
+    ok(reparto({'constante': [{'q': 'a'}, {'q': 'b'}], 'llena': [{'q': 'b'}], 'vuelve': [{'q': 'a'}, {'q': 'b'}, {'q': 'c'}], 'jurado': [{'q': 'a'}]})
+       == {'constante': 0, 'llena': 0, 'vuelve': 2}, 'un premio por persona: quien ya ganó le deja el lugar a quien va detrás')
     ok(all(len(areas(ays[::-1], [], E, C, pr, per, **op)[k]['top']) == len(r[k]['top']) and areas(ays[::-1], [], E, C, pr, per, **op)[k] == r[k] for k in AREAS),
        'el resultado no depende del orden en que se lee')
     emp = [{'q': q, 'v': [4, 5, 6], 'ev': 6, 'ini': i} for q, i in (('900000', '2026-12-02'), ('700000', '2026-12-03'), ('800000', '2026-12-02'))]
@@ -310,8 +326,9 @@ def main():
     print('\n🏅 EL EXTRA DEL STAFF · %s desde %s · ensayo, no paga nada' % ('PRENDIDO' if aj['activo'] else 'apagado', aj['desde']))
     for r in ciclo(meses, aj):
         print('\n   %s · %d eventos con campeón, y en %d se sabe quién organizó' % (r['mes'], r['ev'], r['con_org']))
+        gana = reparto({a['k']: a['top'] for a in r['areas']})
         for a in r['areas']:
-            print('   %-26s %s' % (NOMBRE[a['k']], '\n                              '.join('%s: %s' % (x['n'], _texto(a['k'], x['v'])) for x in a['top']) or 'nadie llega al mínimo'))
+            print('   %-26s %s' % (NOMBRE[a['k']], '\n                              '.join('%s%s: %s' % ('🏅 ' if gana.get(a['k']) == i else '   ', x['n'], _texto(a['k'], x['v'])) for i, x in enumerate(a['top'])) or 'nadie llega al mínimo'))
             if a['ojo']:
                 print('                              🔎 ' + a['ojo'])
     return 0

@@ -49,7 +49,7 @@ else {
   let v = 0;
   const g = (q, k) => ({ q, n: 'N' + q.slice(-1) + ' <@' + 5 + '>', v: V[k] });
   const areas = (x) => SM.AREAS.filter((k) => x[k]).map((k) => ({ k, top: x[k].map((q) => g(q, k)), ojo: k === 'jurado' ? 'No sé qué cuenta es «Quien».' : '' }));
-  const BASE = { constante: [ANA, BEA], llena: [BEA, ANA], vuelve: [ANA], jurado: [] };
+  const BASE = { constante: [ANA, BEA], llena: [BEA, ANA], vuelve: [ANA, BEA, CAR], jurado: [ANA] };
   const paq = (x = {}, a = BASE) => Object.assign({ activo: true, puntos: 1000, dia: 2, desde: '2026-12', mes: '2026-12', ev: 75, con_org: 69, areas: areas(a), min_eventos: 4, min_votos: 15,
     va: { mes: '2027-01', ev: 3, con_org: 3, areas: areas({ constante: [CAR] }) } }, x);
   const ciclo = (staff_mes) => o.paseCiclo({ v: 'v' + (++v), cfg: CFG, sem: [['2026-12-28', DOS - 7 * DIA, DOS + 60 * DIA]], miembros: [ANA, BEA], hechas: {}, premium: [], staff_mes });
@@ -61,7 +61,7 @@ else {
   let r = ciclo(paq({ activo: false }));
   ok(r.ok && r.extras.pagados === 0 && total() === 0 && !campana(ANA).length, 'apagado: ni puntos ni avisos', JSON.stringify(r));
   let p = SM.panel(o);
-  ok(p && !p.activo && p.meses.length === 2 && p.meses[0].areas[0].top[1].n === 'N2 5' && !p.meses[0].areas[0].pagado && p.meses[0].areas[3].ojo && p.meses[1].va === 1 && !/7000000000/.test(JSON.stringify(p)),
+  ok(p && !p.activo && p.meses.length === 2 && p.meses[0].areas[0].top[1].n === 'N2 5' && !p.meses[0].areas[0].pagado && p.meses[0].areas[3].ojo && p.meses[0].areas.map((x) => x.gana).join() === '0,0,2,-1' && p.meses[1].va === 1 && !/7000000000/.test(JSON.stringify(p)),
     'pero Dlx ve quién ganaría, quién va atrás y cómo va este mes, sin Discord IDs', JSON.stringify(p));
   AHORA = Date.UTC(2027, 0, 1, 18); ciclo(paq());
   ok(total() === 0, 'el día 1 todavía no: faltan las llaves del último día');
@@ -72,21 +72,21 @@ else {
 
   // ── lo que paga ──
   r = ciclo(paq());
-  ok(r.extras.pagados === 3 && plata(ANA) === 2000 && plata(BEA) === 1000 && plata(CAR) === 0, 'una persona puede ganar dos áreas, el área sin nadie no se paga y el mes que corre tampoco', JSON.stringify(r.extras));
-  ok(campana(ANA).length === 1 && campana(ANA)[0].titulo.includes('diciembre: +2.000') && campana(ANA)[0].cuerpo.includes('más constancia') && campana(ANA)[0].cuerpo.includes('33 %')
+  ok(r.extras.pagados === 3 && plata(ANA) === 1000 && plata(BEA) === 1000 && plata(CAR) === 1000, 'uno por persona: «vuelve» pasa a la tercera, y el jurado, donde sólo está quien ya ganó, no se paga', JSON.stringify(r.extras));
+  ok(campana(ANA).length === 1 && campana(ANA)[0].titulo.includes('diciembre: +1.000') && campana(ANA)[0].cuerpo.includes('más constancia') && campana(CAR)[0].cuerpo.includes('33 %')
     && campana(BEA).length === 1, 'un aviso por persona, con sus áreas y sus números', JSON.stringify(campana(ANA)));
   sql.exec('UPDATE bandeja SET visto = 1');
   ciclo(paq()); AHORA += DIA; r = ciclo(paq());
   ok(r.extras.pagados === 0 && total() === 3 && campana(ANA)[0].visto === 1, 'repetido, no paga ni avisa otra vez');
-  r = ciclo(paq({}, { constante: [BEA], llena: [CAR], vuelve: [CAR], jurado: [DAN] }));
-  ok(r.extras.pagados === 1 && plata(CAR) === 0 && plata(BEA) === 1000 && plata(DAN) === 1000, 'una llave que entró tarde no mueve lo ya pagado; el área que faltaba sí se paga', JSON.stringify(r.extras));
+  r = ciclo(paq({}, { constante: [BEA], llena: [CAR], vuelve: [CAR], jurado: [BEA, DAN] }));
+  ok(r.extras.pagados === 1 && plata(CAR) === 1000 && plata(BEA) === 1000 && plata(DAN) === 1000, 'una llave que entró tarde no mueve lo ya pagado; el área que faltaba sí se paga, y a quien todavía no ganó', JSON.stringify(r.extras));
   p = SM.panel(o);
   ok(p.meses[0].areas[0].pagado.n === 'N1 5' && p.meses[0].areas[0].top[0].n === 'N2 5', 'la lista dice quién cobró de verdad, aunque ahora vaya primero otra persona', JSON.stringify(p.meses[0].areas[0]));
 
   // ── olvidar ──
   sql.exec('DELETE FROM tienda WHERE quien = ?', ANA); SM.olvidar(o, ANA);
   r = ciclo(paq({}, { constante: [BEA], vuelve: [CAR] }));
-  ok(r.extras.pagados === 0 && plata(CAR) === 0 && !sql.exec('SELECT 1 AS x FROM staff_mes WHERE quien = ?', ANA).toArray().length, 'quien ganó pidió que lo olviden: su área no se paga de nuevo');
+  ok(r.extras.pagados === 0 && plata(CAR) === 1000 && !sql.exec('SELECT 1 AS x FROM staff_mes WHERE quien = ?', ANA).toArray().length, 'quien ganó pidió que lo olviden: su área no se paga de nuevo');
   ok(!JSON.stringify(o.leer(SM.ESTADO)).includes(ANA) && SM.panel(o).meses[0].areas[0].pagado.n === 'alguien que ya no está', 'y no queda en ninguna parte');
 
   // ── el mes siguiente ──
@@ -94,7 +94,7 @@ else {
   r = ciclo(paq({ mes: '2027-01', areas: areas({ constante: [BEA] }), va: null }));
   ok(r.extras.pagados === 1 && plata(BEA) === 2000 && campana(BEA).length === 2, 'el mes siguiente se paga aparte, con su aviso', JSON.stringify(r.extras));
   SM.ciclo(o, paq({ mes: '2027-01', areas: areas({ llena: [DUENO, BEA], jurado: [DUENO] }), va: null }), AHORA, DUENO);
-  ok(plata(DUENO) === 0 && plata(BEA) === 3000, 'Dlx nunca cobra, aunque el paquete lo traiga', plata(DUENO) + ' ' + plata(BEA));
+  ok(plata(DUENO) === 0 && plata(BEA) === 2000, 'Dlx nunca cobra, aunque el paquete lo traiga', plata(DUENO) + ' ' + plata(BEA));
 }
 Date.now = reloj;
 console.log(fallas ? `\n  🔴 staff_mes: ${fallas} mal, ${bien} bien\n` : `\n  ✅ staff_mes: ${bien} bien\n`);

@@ -15,17 +15,16 @@ function Mes({ m, S }) {
         {m.con_org * 2 < m.ev ? <b className="db-est ojo"> Son pocos: las dos áreas de quien organiza no dicen mucho.</b> : null}
       </p>
       <div className="db-tabla"><table>
-        <thead><tr><th scope="col">Área</th><th scope="col">{m.va ? 'Va primero' : 'Gana'}</th><th scope="col">Atrás</th><th scope="col">Pago</th></tr></thead>
-        <tbody>{m.areas.map((a) => (
+        <thead><tr><th scope="col">Área</th><th scope="col">{m.va ? 'Va primero' : 'Gana'}</th><th scope="col">Los demás</th><th scope="col">Pago</th></tr></thead>
+        <tbody>{m.areas.map((a) => { const g = a.top[a.gana]; return (
           <tr key={a.k}>
             <td><b>{AREA[a.k][0]}</b><br /><small>{AREA[a.k][1]}</small></td>
-            <td>{a.top[0] ? <><b>{a.top[0].n}</b><br /><small>{a.top[0].d}</small></> : 'Nadie llega al mínimo'}
+            <td>{g ? <><b>{g.n}</b><br /><small>{g.d}</small></> : a.pagado ? '—' : a.top[0] ? 'Los que llegan ya ganaron otra' : 'Nadie llega al mínimo'}
               {a.ojo ? <><br /><span className="db-est ojo">{a.ojo}</span></> : null}</td>
-            <td>{a.top.slice(1).map((x, i) => <div key={i}>{x.n} <small>{x.d}</small></div>)}</td>
+            <td>{a.top.map((x, i) => i !== a.gana && <div key={i}>{x.n} <small>{x.d}{a.gana > i ? ' · ya ganó otra' : ''}</small></div>)}</td>
             <td>{a.pagado ? <><span className="db-est ok">Cobró {a.pagado.n}</span><br /><small>{a.pagado.d}</small></>
-              : m.va || !a.top[0] ? '—' : S.activo ? 'Desde el día ' + S.dia : 'Cobraría'}</td>
-          </tr>
-        ))}</tbody>
+              : m.va || !g ? '—' : S.activo ? 'Desde el día ' + S.dia : 'Cobraría'}</td>
+          </tr>); })}</tbody>
       </table></div>
     </>
   );
@@ -37,7 +36,7 @@ export function ExtraStaff({ S }) {
     <div>
       <p className="db-tx">
         {S.activo ? null : <><b className="db-est ojo">Apagado:</b> esto es lo que saldría, no se paga ni se avisa nada. </>}
-        <b>{num(S.puntos)}</b> Puntos de Tienda a quien gana cada área, desde el día {S.dia} del mes siguiente. Una persona puede ganar varias.
+        <b>{num(S.puntos)}</b> Puntos de Tienda a quien gana cada área, desde el día {S.dia} del mes siguiente. Uno por persona: quien ya ganó una le deja la siguiente a quien va detrás.
       </p>
       {S.meses.map((m) => <Mes key={m.mes} m={m} S={S} />)}
       <p className="db-tx"><small>Para entrar: {num(S.min_eventos)} eventos en el mes, o {num(S.min_votos)} batallas votadas en el del jurado. Una llave que entra después de pagar no cambia quién ganó.</small></p>

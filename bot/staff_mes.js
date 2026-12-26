@@ -7,6 +7,7 @@
 //   · EL PAGO: una vez por mes y área, aunque el ciclo lo mande cien veces y aunque después cambie quién va primero (una llave que
 //     entró tarde). Dos llaves: la fila `(mes, area)` de `staff_mes`, que queda aunque esa persona pida que la olviden (sin eso
 //     cobraría la siguiente), y la fila `extra:<mes>:<area>` de la billetera. No pasa por el tope semanal, que es de los drops.
+//   · UN PREMIO POR PERSONA AL MES (`reparto()`): en el orden de `AREAS`, quien ya ganó una le deja la siguiente a quien va detrás.
 //   · EL AVISO, a la campana y de ahí al hilo del buzón. 🔴 Nunca por DM. Uno por persona y mes, con todas sus áreas.
 const SNOW = /^[0-9]{5,25}$/;
 const MES = /^[0-9]{4}-(0[1-9]|1[0-2])$/;
@@ -49,12 +50,22 @@ export function aviso(mes, xs) {
   return ['🏅 Extra del staff de ' + nombreMes(mes) + ': +' + num(xs.reduce((a, x) => a + x.puntos, 0)) + ' Puntos de Tienda', cabe(true).length <= 240 ? cabe(true) : cabe(false)];
 }
 
+/** Quién se lleva cada área: `Map(área → persona del top)`, uno por persona al mes. `ya`: lo pagado, `[{area, quien}]`. Pura. */
+export function reparto(areas, ya = []) {
+  const out = new Map(), hechas = new Set(ya.map((x) => x.area)), con = new Set(ya.map((x) => x.quien).filter(Boolean));
+  for (const a of areas) {
+    const g = hechas.has(a.k) ? null : a.top.find((x) => !con.has(x.q));
+    if (g) { out.set(a.k, g); con.add(g.q); }
+  }
+  return out;
+}
+
 function mesLimpio(d) {
   if (!d || typeof d !== 'object' || !MES.test(String(d.mes || ''))) return null;
   const de = new Map((Array.isArray(d.areas) ? d.areas : []).filter((a) => a && AREAS.includes(a.k)).map((a) => [a.k, a]));
   return { mes: String(d.mes), ev: Number(d.ev) || 0, con_org: Number(d.con_org) || 0,
     areas: AREAS.map((k) => { const a = de.get(k) || {}; return { k, ojo: texto(a.ojo, 200),
-      top: (Array.isArray(a.top) ? a.top : []).filter((x) => x && SNOW.test(String(x.q))).slice(0, 3)
+      top: (Array.isArray(a.top) ? a.top : []).filter((x) => x && SNOW.test(String(x.q))).slice(0, 5)
         .map((x) => ({ q: String(x.q), n: texto(x.n, 60), v: (Array.isArray(x.v) ? x.v : []).slice(0, 4).map((y) => Number(y) || 0) })) }; }) };
 }
 /** Lo que llega, revisado; `null` si está mal. Pura. */
@@ -74,11 +85,11 @@ export function ciclo(o, d, ahora = Date.now(), dueno = '') {
   for (const m of [est, est.va]) if (m) for (const a of m.areas) a.top = a.top.filter((x) => x.q !== dueno);
   o.guardar(ESTADO, Object.assign({}, est, { t: ahora }));
   if (!est.activo || est.mes !== mesPasado(ahora) || Number(diaDe(ahora).slice(8)) < est.dia) return { pagados: 0 };
-  const ya = new Set(pagados(o, est.mes).map((x) => x.area)), avisar = new Set();
+  const gana = reparto(est.areas, pagados(o, est.mes)), avisar = new Set();
   let n = 0;
   for (const a of est.areas) {
-    const g = a.top[0];
-    if (!g || ya.has(a.k)) continue;
+    const g = gana.get(a.k);
+    if (!g) continue;
     const nuevo = o.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', 'extra:' + est.mes + ':' + a.k, g.q, est.puntos, ahora).rowsWritten;
     if (!nuevo) continue;
     o.sql.exec('INSERT OR IGNORE INTO staff_mes (mes, area, quien, n, v, puntos, t) VALUES (?, ?, ?, ?, ?, ?, ?)', est.mes, a.k, g.q, g.n, JSON.stringify(g.v), est.puntos, ahora);
@@ -95,15 +106,15 @@ export function ciclo(o, d, ahora = Date.now(), dueno = '') {
   return { pagados: n };
 }
 
-/** La lista de Dlx, sin Discord IDs: `{activo, puntos, dia, desde, t, meses: [{mes, ev, con_org, va, areas: [{k, ojo, pagado, top: [{n, d}]}]}]}` */
+/** La lista de Dlx, sin Discord IDs: `{activo, puntos, dia, desde, t, meses: [{mes, ev, con_org, va, areas: [{k, ojo, pagado, gana, top: [{n, d}]}]}]}`; `gana`, el índice en `top`, o -1 */
 export function panel(o) {
   const est = o.leer(ESTADO);
   if (!est || !Array.isArray(est.areas)) return null;
   const uno = (m, va) => {
-    const pg = new Map(pagados(o, m.mes).map((x) => [x.area, x]));
+    const hechos = pagados(o, m.mes), pg = new Map(hechos.map((x) => [x.area, x])), gana = reparto(m.areas, hechos);
     return { mes: m.mes, ev: m.ev, con_org: m.con_org, va: va ? 1 : 0, areas: m.areas.map((a) => {
       const p = pg.get(a.k);
-      return { k: a.k, ojo: a.ojo, pagado: p ? { n: p.n || 'alguien que ya no está', d: detalle(a.k, p.v) } : null, top: a.top.map((x) => ({ n: x.n, d: detalle(a.k, x.v) })) };
+      return { k: a.k, ojo: a.ojo, gana: a.top.indexOf(gana.get(a.k)), pagado: p ? { n: p.n || 'alguien que ya no está', d: detalle(a.k, p.v) } : null, top: a.top.map((x) => ({ n: x.n, d: detalle(a.k, x.v) })) };
     }) };
   };
   return { activo: !!est.activo, puntos: est.puntos, dia: est.dia, desde: est.desde, min_eventos: est.min_eventos, min_votos: est.min_votos, t: est.t || 0,
