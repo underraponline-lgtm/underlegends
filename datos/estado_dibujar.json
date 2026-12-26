@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-26T06:22:31Z",
+ "cuando": "2026-12-26T08:40:24Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 6860.7,
+ "dur_s": 992.0,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 1.1
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.4
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 26.1
+   "s": 17.3
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 25.2
+   "s": 31.1
   },
   {
    "n": "5",
-   "que": "tanda 1 de 7 · 40 persona(s)",
+   "que": "tanda 1 de 3 · 40 persona(s)",
    "ok": true,
-   "s": 6509.8
+   "s": 683.9
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 227.2
+   "s": 189.3
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 69.4
+   "s": 67.3
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "842",
-  "nombre": "SNAKE NAVIRAP",
-  "sv": "SR",
+  "n": "843",
+  "nombre": "HEINEKEN FREE",
+  "sv": "FFA",
   "dia": "2026-12-25"
  },
  "cuotas": {
   "kv": {
-   "write": 341,
-   "read": 21119
+   "write": 375,
+   "read": 26711
   },
   "objeto": {
-   "leidas": 1775686,
-   "escritas": 29956,
-   "pedidos": 13595
+   "leidas": 2093394,
+   "escritas": 34977,
+   "pedidos": 16748
   },
   "worker": {
-   "pedidos": 24191,
+   "pedidos": 24848,
    "errores": 0,
-   "sub": 30153,
+   "sub": 30783,
    "cortados": 0,
-   "p50_ms": 1.03,
-   "p99_ms": 15.89,
+   "p50_ms": 1.02,
+   "p99_ms": 15.88,
    "cpu": {
-    "total": 54180,
-    "objeto_10": 2727,
-    "worker_10": 984
+    "total": 55478,
+    "objeto_10": 2719,
+    "worker_10": 1029
    }
   },
   "r2": {
