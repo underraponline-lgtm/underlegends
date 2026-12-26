@@ -190,7 +190,14 @@ const RUTA_TABLAS = {
   '/fondos': ['fondos'], '/servidores': ['servidor'], '/roles': ['roles_manual'],
   // 🗳️ (24/11/2026) el conteo de las encuestas pasó a 60 s: un voto tiene que verse en la próxima
   '/encuestas': ['votos'],
+  // ⚡ 26/12/2026: las filas iban del 62 al 96 % del tope. Estas copias no vencen por tiempo sino por escritura: la primera
+  // que cambia algo en su tabla las tira, así que nadie ve nada viejo (votar, anotarse, felicitar o poner un precio se ve
+  // en el pedido siguiente). Ver `avisosTodos()`, `veredictosUltimos()`, `subsCuenta()`, `aplAvisables()` y `clavesTemp()`
+  '/precios': ['precios'], '/aplausos': ['aplausos'], avisos: ['avisos'], veredictos: ['veredictos'], subs: ['subs'],
+  apl_avisar: ['aplausos', 'aplaudidas'], claves_temp: ['jugo_temp'], mic_pista: ['mic_pista'],
 };
+//: cuánto dura una copia de ésas si nadie escribe: un tope por las dudas, no lo que la pone al día
+const COPIA_S = 6 * 3600;
 
 //: un anuncio SIN hora se avisa sólo si es de hace menos de esto. Pasado
 //: ese rato ya no se sabe si el evento está por empezar o terminó.
@@ -3643,6 +3650,12 @@ export const XP_FUENTES = {
   foto: [5, 1, 'Ponerle foto a una tarjeta'],
 };
 /** ⭐ La XP de lo que no es jugar ni entrar, con lo que lleva de cada fuente: `{xp, de: {que: [veces, xp]}}` */
+/** 🙌 Suma una fila de `xp_log` (`{quien, que, t}`) a `{mes: {quien: {que: n}}}`, por mes en hora del este (`hinchas()`) */
+export function hinchaSuma(por, r) {
+  const m = diaET(r.t).slice(0, 7);
+  const q = ((por[m] = por[m] || {})[r.quien] = por[m][r.quien] || {});
+  q[r.que] = (q[r.que] || 0) + 1;
+}
 export function xpDeFuentes(cuentas) {
   const de = {};
   let xp = 0;
@@ -10470,8 +10483,10 @@ export class Avisos {
         // lo que no devuelve filas ya se ejecutó entero; lo que sí, se cuenta al leerlo
         if (!/^\s*(SELECT|WITH)\b/i.test(String(q))) {
           // ⚡ y si escribió una tabla, lo que estaba en memoria armado con ella se tira (`memo()`)
+          // (26/12/2026) sólo si de verdad escribió: la limpieza de cada minuto que no borra nada y el `OR IGNORE` que ya
+          // estaba tiraban copias buenas. Un `DELETE` sin `WHERE` vacía la tabla sin contar filas: ése, siempre
           const t = tablaQueEscribe(q);
-          if (t) this.memoOlvidar(t);
+          if (t && (cur.rowsWritten !== 0 || !/\bWHERE\b|\bVALUES\b/i.test(String(q)))) this.memoOlvidar(t);
           filas(cur, q);
           return cur;
         }
@@ -11349,6 +11364,34 @@ export class Avisos {
     for (const [ruta, ts] of Object.entries(RUTA_TABLAS)) if (ts.includes(tabla)) this.rutaOlvidar(ruta);
     // 🎟️ y la XP sumada del Pase (`paseXPs()`), salvo la Tarea que se está cobrando: ésa la arregla `pxpParche()`
     if (tabla === 'pase_premium' || (tabla === 'pase_hecho' && !this.pxpSuave)) this.pxpOlvidar();
+    // ⚡ 26/12/2026: las copias que quien escribe sabe arreglar solo (la bandera «suave»). Cualquier otra escritura de esas
+    // tablas —olvidarme, mudar la cuenta— las tira enteras
+    if (tabla === 'pase_hecho' && !this.pxpSuave) {
+      if (this.paseMemo) this.paseMemo.l = {};
+      this.copiasOlvidar('pcrew:');
+    }
+    if (tabla === 'inscritos' && !this.inscSuave) this.copiasOlvidar('insc:');
+    if (tabla === 'vivo_pista' && !this.pistaSuave) this.pistasOlvidar();
+    if (tabla === 'xp_log' && !this.xpSuave) this.rutaOlvidar('hinchas');
+  }
+
+  /** ⚡ Como `rutaOlvidar()`, para todas las que empiezan con `pref` (las inscripciones de cada servidor, las crews) */
+  copiasOlvidar(pref) {
+    const k = 'ruta:' + pref;
+    for (const x of Object.keys(this.rutaMem || {})) if (x.startsWith(pref)) delete this.rutaMem[x];
+    try { this.sql.exec('DELETE FROM estado WHERE k >= ? AND k < ?', k, k.slice(0, -1) + ';'); } catch (e) { /* vence sola */ }
+    if (this.estadoMem) for (const x of [...this.estadoMem.keys()]) if (x.startsWith(k)) this.estadoMem.set(x, null);
+  }
+
+  /** ⚡ Una copia de `delMinuto()` arreglada en el lugar por quien escribió: `f(copia)` la cambia. Sin copia, nada */
+  copiaArreglar(k, f) {
+    const g = this.leer('ruta:' + k);
+    if (!g || !g.v) { if (this.rutaMem) delete this.rutaMem[k]; return; }
+    f(g.v);
+    try {
+      this.guardar('ruta:' + k, g);
+      if (this.rutaMem) this.rutaMem[k] = g;
+    } catch (e) { this.rutaOlvidar(k); }
   }
 
   /** 🗂️ Tira la copia de una ruta pública, en memoria y en `estado`: la próxima se arma de nuevo (ver `delMinuto()`) */
@@ -11475,16 +11518,18 @@ export class Avisos {
   }
 
   /**
-   * ⚡ Los anuncios de los últimos 2 días, una lectura por minuto (04/11/2026): `veredictos()`, `inscripciones()` y
-   * `llamada()` preguntan lo mismo en la misma vuelta del vigía.
+   * ⚡ LA TABLA `avisos` ENTERA, UNA SOLA COPIA (26/12/2026). Guarda dos días (~100 filas) y la leían entera seis consultas
+   * distintas: cada `/vivo`, cada `/estado` y cada minuto del vigía, ~150.000 filas por día para algo que se escribe unas
+   * decenas de veces. Lo más nuevo primero, como `ORDER BY creado DESC`. ⚠️ Es la misma para todos: no se modifica.
    */
+  avisosTodos() {
+    return this.delMinuto('avisos', COPIA_S, () => this.sql.exec('SELECT id, sv, cuerpo, creado, estado, cursor, enviados, fallos ' +
+      'FROM avisos ORDER BY creado DESC').toArray());
+  }
+
+  /** Los anuncios de los últimos 2 días: los piden `veredictos()`, `inscripciones()` y `llamada()` en cada vuelta */
   cuerposRecientes(ahora) {
-    const min = Math.floor(ahora / MIN);
-    if (!this.cuerposMem || this.cuerposMem.min !== min) {
-      this.cuerposMem = { min, filas: this.sql.exec('SELECT cuerpo FROM avisos WHERE estado != 2 AND creado > ?',
-        ahora - 2 * 24 * HORA).toArray().map((r) => r.cuerpo) };
-    }
-    return this.cuerposMem.filas;
+    return this.avisosTodos().filter((r) => r.estado !== 2 && r.creado > ahora - 2 * 24 * HORA).map((r) => r.cuerpo).reverse();
   }
 
   /**
@@ -12613,19 +12658,20 @@ export class Avisos {
       // ⚡ 60 s y no 20 (24/11/2026): debajo de un minuto la copia vive sólo en memoria, y el objeto se duerme a los ~10 s,
       // así que casi cada pedido contaba la tabla de votos entera (136.000 filas el día del corte). Votar la tira
       // (`RUTA_TABLAS`): quien vota ve su voto en la próxima
-      // ⚡ 5 MINUTOS (25/11/2026): con 60 s eran hasta 1.440 recuentos de `votos` por día
-      if (ruta === '/encuestas') return json(this.delMinuto('/encuestas', 300, () => this.encuestas()), 200, 20);
+      // ⚡ 5 MINUTOS (25/11/2026): con 60 s eran hasta 1.440 recuentos de `votos` por día. Y hasta que alguien vote
+      // (26/12/2026): sin un voto nuevo, contar de nuevo da lo mismo
+      if (ruta === '/encuestas') return json(this.delMinuto('/encuestas', COPIA_S, () => this.encuestas()), 200, 20);
       if (ruta === '/ligas-votos') return json(this.ligasVotos(), 200, 20);
-      if (ruta === '/precios') return json(this.delMinuto('/precios', 20, () => this.precios()), 200, 20);
+      if (ruta === '/precios') return json(this.precios(), 200, 20);
       if (ruta === '/seguidores') return json(this.seguidores(), 200, 60);
-      if (ruta === '/servidores') return json(this.delMinuto('/servidores', 60, () => this.servidoresElegidos()), 200, 60);
+      if (ruta === '/servidores') return json(this.delMinuto('/servidores', COPIA_S, () => this.servidoresElegidos()), 200, 60);
       // 👥 todas las crews, sin ningún Discord ID: la página y el ciclo (`bot/crews_vivas.py`)
       if (ruta === '/crews') { const r = CW.crewsPublico(this); await this.vaciarBasuraCrews(); return json(r, 200, 60); }
       // 🎁 los links cortos: si el de referido está abierto, y de qué crew es el de un código (ver `refLinkPublico()`)
       if (ruta === '/ref-link') return json(this.refLinkPublico(new URL(req.url).searchParams.get('x')), 200, 60);
       if (ruta === '/crew-link') return json(this.crewDeLink(new URL(req.url).searchParams.get('x')), 200, 60);
       if (ruta === '/ref-links') return json({ ok: true, ks: this.refLinksCiclo() }, 200, 0);
-      if (ruta === '/aplausos') return json(this.aplausosCuenta(), 200, 20);
+      if (ruta === '/aplausos') return json(this.delMinuto('/aplausos', COPIA_S, () => this.aplausosCuenta()), 200, 20);
       // 🎬 los votos de un reel (cuántos, y el reparto sólo con 20) y cuánto se mira cada uno, de 7 días. Nunca quién
       if (ruta === '/reels-votos') {
         const v = new URL(req.url).searchParams.get('v') || '';
@@ -12735,10 +12781,9 @@ export class Avisos {
           this.sql.exec('DELETE FROM vivo_pista WHERE t < ?', Date.now() - 120 * DIA_MS);
           this.guardar('pistas_limpias', diaET(Date.now()));
         }
-        return json({ filas: this.sql.exec('SELECT sv, lado, did, llave, bat, t FROM mic_pista').toArray()
-          .map((f) => [f.sv, f.lado, f.did, f.llave, f.bat, f.t]),
-        pistas: pistasCiclo(this.sql.exec('SELECT sv, llave, bat, tipo, did, lados, dato, n, t FROM vivo_pista ' +
-          'ORDER BY t DESC LIMIT 4000').toArray()) }, 200, 0);
+        return json({ filas: this.delMinuto('mic_pista', COPIA_S, () => this.sql.exec('SELECT sv, lado, did, llave, bat, t FROM mic_pista').toArray()
+          .map((f) => [f.sv, f.lado, f.did, f.llave, f.bat, f.t])),
+        pistas: pistasCiclo(this.pistasTodas()) }, 200, 0);
       }
       // 🧠 ULAYA aprende (bot/jurado.js): los pesos vigentes —sin pesos, 404 y ULAYA usa la fórmula— y lo que se entrena
       if (ruta === '/jurado-pesos') {
@@ -13593,6 +13638,7 @@ export class Avisos {
       this.sql.exec('DELETE FROM llaves_raras WHERE t < ?', ahora - 3 * 24 * HORA);
       this.sql.exec('DELETE FROM claves WHERE t < ?', ahora - 2 * 24 * HORA);
       this.sql.exec('DELETE FROM repetidos WHERE t < ?', ahora - 2 * 24 * HORA);
+      this.inscCopiasLimpiar(ahora);
       AN.limpiar(this, ahora);
       MA.limpiar(this, ahora);
       UL.limpiar(this, ahora);
@@ -14780,6 +14826,8 @@ export class Avisos {
       for (const p of pistasVivo(L, voz, sel, gente, { ids, insc })) {
         if (p.did && fijos.has(p.did) && p.tipo !== 'apodo') continue;
         try {
+          this.pistaSuave = true;
+          this.pistaTocada(String(L.id));
           this.sql.exec('INSERT INTO vivo_pista (llave, bat, tipo, did, sv, lados, dato, n, t0, t) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ' +
             'ON CONFLICT(llave, bat, tipo, did) DO UPDATE SET ' +
             'n = CASE WHEN excluded.t - vivo_pista.t >= 50000 THEN vivo_pista.n + 1 ELSE vivo_pista.n END, ' +
@@ -14787,7 +14835,7 @@ export class Avisos {
             'dato = excluded.dato, lados = excluded.lados',
           String(L.id), p.bat, p.tipo, p.did, sv, JSON.stringify(p.lados || []), JSON.stringify(p.dato || {}).slice(0, 400), ahora, ahora);
           n++;
-        } catch (e) { /* una pista menos */ }
+        } catch (e) { /* una pista menos */ } finally { this.pistaSuave = false; }
       }
     }
     this.guardar('pistas_vivo', { t: ahora, n });
@@ -14898,19 +14946,96 @@ export class Avisos {
           }
           // 🗑️ quien pidió salir: lo que escribe no se guarda
           if (this.esBaja(m.author && m.author.id)) { recordar(); continue; }
-          if (this.inscMem) delete this.inscMem[c.sv || ''];
-          this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) ' +
-            'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
-            'texto = excluded.texto', m.id, c.id, c.nombre || '', c.sv || '',
-          (m.author && m.author.id) || '', (m.author && m.author.username) || '', pub,
-          Math.max(pub, ed || 0), texto);
+          this.inscSuave = true;
+          try {
+            this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) ' +
+              'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
+              'texto = excluded.texto', m.id, c.id, c.nombre || '', c.sv || '',
+            (m.author && m.author.id) || '', (m.author && m.author.username) || '', pub,
+            Math.max(pub, ed || 0), texto);
+          } finally { this.inscSuave = false; }
+          this.rutaOlvidar('insc:' + (c.sv || ''));
           recordar();
           nuevos++;
         }
       }
     }
-    this.sql.exec('DELETE FROM inscritos WHERE pub < ?', ahora - INSC_GUARDA);
+    // lo que vence no tira las copias: `inscDe()` ya no lo cuenta
+    this.inscSuave = true;
+    try { this.sql.exec('DELETE FROM inscritos WHERE pub < ?', ahora - INSC_GUARDA); } finally { this.inscSuave = false; }
     this.guardar('inscritos', { t: ahora, canales: leer.length, svs: [...svs], cambiaron: nuevos });
+  }
+
+  /**
+   * ⚡ Las inscripciones de un servidor desde `desde`, por hora de publicación: `[{autor_id, sv, pub, texto}]`. De una copia
+   * por servidor que tira la próxima inscripción que entra o cambia ahí (26/12/2026): `quienes()` y `anotados()` las leían
+   * de nuevo cada minuto, porque la copia en memoria se perdía cada vez que el objeto se dormía.
+   */
+  inscDe(sv, desde, ahora = Date.now()) {
+    const piso = Math.max(desde, ahora - INSC_GUARDA - 1);
+    return this.delMinuto('insc:' + sv, COPIA_S, () => this.sql.exec('SELECT autor_id, sv, pub, texto FROM inscritos WHERE sv = ? ORDER BY pub',
+      sv).toArray()).filter((r) => r.pub > piso);
+  }
+
+  /** 🗑️ Las copias de `inscDe()` que ya vencieron: sin esto, el texto de un servidor donde nadie más se anota se quedaba en
+   *  `estado` pasados sus tres días. Una vez por hora */
+  inscCopiasLimpiar(ahora) {
+    for (const f of this.sql.exec('SELECT k FROM estado WHERE k >= ? AND k < ?', 'ruta:insc:', 'ruta:insc;').toArray()) {
+      const g = this.leer(f.k);
+      if (!g || !(ahora - g.t < COPIA_S * 1000)) this.rutaOlvidar(f.k.slice(5));
+    }
+  }
+
+  /**
+   * 🕵️ Las filas de `vivo_pista` que se lleva el ciclo, lo más nuevo primero (hasta 4.000), como `ORDER BY t DESC LIMIT 4000`.
+   * ⚡ Era la consulta que más leía (26/12/2026: 327.000 filas por día, el 10 %): la tabla entera en cada corrida, y sólo
+   * cambian las llaves de la noche. Se guarda entera una vez por día (`pistas_base`, en trozos: una fila de `estado` no
+   * pasa de 2 MB) y de ahí en más se leen de la tabla sólo las llaves tocadas desde entonces (`pistas_nuevas`), por su clave
+   * primaria. Sin índice en `t`: cada pista en vivo se escribe una vez por minuto y serían miles de escrituras más.
+   */
+  pistasTodas(ahora = Date.now()) {
+    const COLS = 'sv, llave, bat, tipo, did, lados, dato, n, t', TOPE = 4000, TROZO = 800;
+    const orden = (a, b) => b.t - a.t || (a.llave < b.llave ? -1 : a.llave > b.llave ? 1 : 0) || (a.bat < b.bat ? -1 : a.bat > b.bat ? 1 : 0)
+      || (a.tipo < b.tipo ? -1 : a.tipo > b.tipo ? 1 : 0) || (a.did < b.did ? -1 : a.did > b.did ? 1 : 0);
+    const dia = diaET(ahora);
+    const base = this.leer('pistas_base');
+    if (base && base.dia === dia) {
+      const trozos = [];
+      for (let i = 0; i < base.n; i++) trozos.push(this.leer('pistas_base:' + i));
+      if (trozos.every(Array.isArray)) {
+        const nuevas = this.leer('pistas_nuevas') || {};
+        const c = COLS.split(', ');
+        const filas = trozos.flat().map((f) => Object.fromEntries(c.map((k, i) => [k, f[i]]))).filter((f) => !nuevas[f.llave]);
+        for (const l of Object.keys(nuevas)) filas.push(...this.sql.exec('SELECT ' + COLS + ' FROM vivo_pista WHERE llave = ?', l).toArray());
+        return filas.sort(orden).slice(0, TOPE);
+      }
+    }
+    const filas = this.sql.exec('SELECT ' + COLS + ' FROM vivo_pista ORDER BY t DESC LIMIT ' + TOPE).toArray().sort(orden);
+    try {
+      let n = 0;
+      for (let i = 0; i < filas.length; i += TROZO) {
+        this.guardar('pistas_base:' + n, filas.slice(i, i + TROZO).map((f) => [f.sv, f.llave, f.bat, f.tipo, f.did, f.lados, f.dato, f.n, f.t]));
+        n++;
+      }
+      this.guardar('pistas_nuevas', {});
+      this.guardar('pistas_base', { dia, n });
+    } catch (e) { this.pistasOlvidar(); }
+    return filas;
+  }
+
+  /** 🕵️ Una llave con pistas nuevas desde la última copia (ver `pistasTodas()`): se anota una vez */
+  pistaTocada(llave) {
+    const g = this.leer('pistas_nuevas') || {};
+    if (g[llave]) return;
+    g[llave] = 1;
+    this.guardar('pistas_nuevas', g);
+  }
+
+  /** 🕵️ Tira la copia de las pistas, con lo que tiene adentro: se pidió borrar algo de esa tabla */
+  pistasOlvidar() {
+    this.sql.exec('DELETE FROM estado WHERE k >= ? AND k < ?', 'pistas_base', 'pistas_base;');
+    if (this.estadoMem) for (const k of [...this.estadoMem.keys()]) if (k.startsWith('pistas_base:')) this.estadoMem.delete(k);
+    if (this.estadoMem) this.estadoMem.set('pistas_base', null);
   }
 
   /** Para `/avisos/inscritos` (sólo el ciclo): lo que se anotó en los últimos días. */
@@ -15461,13 +15586,20 @@ export class Avisos {
   }
 
   anunciosVistos(ahora, horas = 24, tope = 12) {
-    return this.sql.exec("SELECT id, cuerpo FROM avisos WHERE creado > ? AND estado != 2 AND instr(id, ':') = 0 " +
-      'ORDER BY creado DESC LIMIT ?', ahora - horas * HORA, tope).toArray().map((r) => {
+    return this.avisosTodos().filter((r) => r.creado > ahora - horas * HORA && r.estado !== 2 && !r.id.includes(':'))
+      .slice(0, tope).map((r) => {
       let c = {};
       try { c = JSON.parse(r.cuerpo) || {}; } catch (e) { c = {}; }
       return c.tipo === 'evento' && c.sv !== SV_PRUEBA && c.t ? { id: r.id, sv: c.sv, n: c.t, ini: c.ini || null,
         mod: c.mod || '', cup: c.cup || '', pre: c.pre || '', url: c.url || '', cx: c.cx ? 1 : 0 } : null;
     }).filter(Boolean);
+  }
+
+  /** ⚡ Los votos del jurado de las últimas horas (hasta 400), de una copia que tira el próximo que se escribe: `/vivo` se pide
+   *  ~1.900 veces por día y los leía todos cada vez. Lo que sale de la ventana se saca acá */
+  veredictosUltimos(ahora) {
+    return this.delMinuto('veredictos', COPIA_S, () => this.sql.exec('SELECT id, canal, sv, g, autor, pub, ed, texto FROM veredictos ' +
+      'WHERE pub > ? ORDER BY pub DESC LIMIT 400', ahora - VIVO_HORAS * HORA).toArray()).filter((r) => r.pub > ahora - VIVO_HORAS * HORA);
   }
 
   /** Para `/avisos/vivo`: el texto de las llaves de las últimas horas. */
@@ -15493,8 +15625,7 @@ export class Avisos {
     borradas: this.sql.exec('SELECT id, sv, pub, ed, texto, t FROM vivo_borradas WHERE t > ? ORDER BY t DESC LIMIT 12',
       ahora - VIVO_HORAS * HORA).toArray().map((r) => ({ id: r.id, sv: r.sv, pub: r.pub, ed: r.ed, t: r.t, titulo: titulo(r.texto) })),
     // 🔑 los veredictos, para que la página arme las batallas de un 5 vidas
-    veredictos: anon(this.sql.exec('SELECT id, canal, sv, g, autor, pub, ed, texto FROM veredictos ' +
-      'WHERE pub > ? ORDER BY pub DESC LIMIT 400', ahora - VIVO_HORAS * HORA).toArray()),
+    veredictos: anon(this.veredictosUltimos(ahora)),
     // 🕵️ y quién es cada nombre de esas llaves, por la inscripción, la llamada o la mención: ver `quienes()`
     quien: (this.leer('quien') || {}).svs || {},
     // 🔑 y lo que se canceló en el último día, para que la página lo diga (ver `cancelaciones()`)
@@ -15720,14 +15851,7 @@ export class Avisos {
     const out = {};
     let pedidos = 0, cuentas = 0;
     for (const [sv, s] of Object.entries(porSv)) {
-      // ⚡ cada minuto y por servidor eran el 10 % de las filas que lee el objeto (04/11/2026). Se relee cuando entra o
-      // cambia una inscripción (`inscripciones()` borra esta copia) y, si no, cada 10 minutos
-      const mem = this.inscMem || (this.inscMem = {});
-      if (!mem[sv] || ahora - mem[sv].t > 10 * MIN) {
-        mem[sv] = { t: ahora, filas: this.sql.exec('SELECT autor_id, texto FROM inscritos WHERE sv = ? AND pub > ?', sv,
-          ahora - 36 * HORA).toArray() };
-      }
-      const insc = mem[sv].filas;
+      const insc = this.inscDe(sv, ahora - 36 * HORA, ahora);
       let vc = this.vozCache[sv];
       if (!vc || ahora - vc.t > 5 * MIN) {
         let g = {};
@@ -15781,8 +15905,8 @@ export class Avisos {
       try { c = JSON.parse(r.cuerpo) || {}; } catch (e) { c = {}; }
       return { id: r.id, sv: r.sv, t: tit(c.t), pub: msDeId(r.id) };
     });
-    const evs = this.sql.exec("SELECT id, cuerpo FROM avisos WHERE estado != 2 AND instr(id, ':') = 0 AND creado > ?",
-      ahora - 2 * 24 * HORA).toArray().map((r) => {
+    const evs = this.avisosTodos().filter((r) => r.estado !== 2 && !r.id.includes(':') && r.creado > ahora - 2 * 24 * HORA)
+      .reverse().map((r) => {
       let c = {};
       try { c = JSON.parse(r.cuerpo) || {}; } catch (e) { c = {}; }
       if (!(c.tipo === 'evento' && c.ini != null && c.sv) || cxs.some((x) => x.id === r.id)) return null;
@@ -15798,8 +15922,7 @@ export class Avisos {
     const svs = new Set(evs.map((e) => e.sv));
     // ⚡ por servidor (`inscritos_sv_pub`): leer las de todos para quedarse con las de uno gastaba filas de más
     const desdeInsc = Math.min(...evs.map((e) => e.pub)) - MIN;
-    const insc = [...svs].flatMap((sv) => this.sql.exec('SELECT autor_id, sv, pub, texto FROM inscritos WHERE sv = ? AND pub > ? ORDER BY pub',
-      sv, desdeInsc).toArray()).sort((a, b) => a.pub - b.pub);
+    const insc = [...svs].flatMap((sv) => this.inscDe(sv, desdeInsc, ahora)).sort((a, b) => a.pub - b.pub);
     const por = anotadosDe(evs, insc);
     this.anotadosPor = { evs, por };
     // 🪑 los suplentes y su aviso (`suplentes()`). Nunca frena lo demás
@@ -15899,8 +16022,8 @@ export class Avisos {
    */
   async cancelaciones(ahora) {
     if (Math.floor(ahora / MIN) % 2) return false;
-    const filas = this.sql.exec("SELECT id, sv, cuerpo, estado, cursor, creado FROM avisos WHERE estado IN (0, 1, ?) " +
-      "AND creado > ? AND instr(id, ':') = 0", NO_SALIO, ahora - 2 * 24 * HORA).toArray();
+    const filas = this.avisosTodos().filter((f) => (f.estado === 0 || f.estado === 1 || f.estado === NO_SALIO)
+      && f.creado > ahora - 2 * 24 * HORA && !f.id.includes(':')).reverse();
     let pedidos = 0, hubo = false;
     for (const f of filas) {
       let c = null;
@@ -17938,7 +18061,7 @@ export class Avisos {
     this.sql.exec('DELETE FROM idk WHERE id = ?', String(d.quien));
     this.sql.exec('DELETE FROM inscritos WHERE autor_id = ?', String(d.quien));
     this.sql.exec('DELETE FROM hechos WHERE id LIKE ? OR id LIKE ?', '%:' + String(d.quien), '%:' + String(d.quien) + ':%');
-    this.hechosMem = null; this.inscMem = null; this.inscVistos = null;
+    this.hechosMem = null; this.inscVistos = null;
     return json({ ok: true, soltados: r.rowsWritten || 0, votos: v.rowsWritten || 0, tienda: b.rowsWritten || 0,
       sigue: s.rowsWritten || 0, reportes: rp.rowsWritten || 0, aplausos: ap.rowsWritten || 0 });
   }
@@ -19893,12 +20016,12 @@ export class Avisos {
    */
   hinchas() {
     const ahora = Date.now();
-    const por = {};
-    for (const r of this.sql.exec('SELECT quien, que, t FROM xp_log WHERE t > ?', ahora - 65 * DIA_MS).toArray()) {
-      const m = diaET(r.t).slice(0, 7);
-      const q = ((por[m] = por[m] || {})[r.quien] = por[m][r.quien] || {});
-      q[r.que] = (q[r.que] || 0) + 1;
-    }
+    // ⚡ contado una vez por día; lo que se anota en el medio lo suma `xpVio()` (26/12/2026: la tabla entera en cada corrida)
+    const por = this.delMinuto('hinchas', 24 * 3600, () => {
+      const p = {};
+      for (const r of this.sql.exec('SELECT quien, que, t FROM xp_log WHERE t > ?', ahora - 65 * DIA_MS).toArray()) hinchaSuma(p, r);
+      return p;
+    });
     const meses = {};
     for (const [m, qs] of Object.entries(por)) {
       meses[m] = Object.entries(qs).map(([q, c]) => [q, xpDeFuentes(c).xp]).filter((x) => x[1] > 0)
@@ -20122,7 +20245,6 @@ export class Avisos {
     try { await FV.mudar(this, viejo, nuevo, FV_H); } catch (e) { fallas.push('foto_video'); }
     try { RV.mudar(this, viejo, nuevo); } catch (e) { fallas.push('voto_rimas'); }
     try { this.sql.exec('UPDATE inscritos SET autor_id = ? WHERE autor_id = ?', nuevo, viejo); } catch (e) { fallas.push('inscritos'); }
-    this.inscMem = null;
     this.sql.exec('DELETE FROM sesiones WHERE quien = ?', viejo);
     if (movidas.foto_oculta) await this.espejarOcultas();
     if (movidas.reportes) await this.colaReportes(Date.now());
@@ -20973,14 +21095,26 @@ export class Avisos {
    * ✅ ¿Ya cuenta? Se verificó (es Miembro de DRA) y llegó al nivel 1 del Pase. Lo llama `paseRevisar()` cada vez que le
    * anota una Tarea, y `refLlegue()`. Paga una sola vez: cada pago tiene su clave
    */
+  /** 🎟️ Anota en el Pase algo que no es una Tarea de la lista (una actividad, un invitado), como `anotar()` de
+   *  `paseRevisarYa()`: arregla la XP guardada de esa persona en vez de tirar la de todos. `true` si era nuevo */
+  pasePago(quien, cfg, sem, tarea, t) {
+    let w = 0;
+    this.pxpSuave = true;
+    try {
+      w = this.sql.exec('INSERT OR IGNORE INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, ?, ?, ?, ?)', quien, cfg.temp, sem, tarea, t).rowsWritten || 0;
+    } finally { this.pxpSuave = false; }
+    if (!w) return false;
+    this.nivSucio(quien);
+    this.paseSumado(quien, cfg.temp, sem, tarea, t);
+    this.pxpParche(quien, cfg);
+    return true;
+  }
+
   /** 🎮 La XP de jugar una actividad (`act:<ronda>`, una vez por ronda): sólo Miembros de DRA, como las Tareas. `true` si la dio */
   paseActividad(quien, tarea, ahora = Date.now()) {
     const P = this.paseDatos();
     if (!P || !P.cfg || !P.miembros.has(String(quien)) || !/^act:/.test(String(tarea))) return false;
-    const w = this.sql.exec('INSERT OR IGNORE INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, ?, ?, ?, ?)', String(quien), P.cfg.temp, 'act', String(tarea), ahora);
-    if (!w || !w.rowsWritten) return false;
-    this.nivSucio(String(quien));
-    this.pxpOlvidar();
+    if (!this.pasePago(String(quien), P.cfg, 'act', String(tarea), ahora)) return false;
     try { this.premiarPase(String(quien)); } catch (e) { /* el nivel lo arregla la vuelta */ }
     return true;
   }
@@ -21006,9 +21140,7 @@ export class Avisos {
     pdt(de, 'ref:' + de + ':' + quien, REF_PDT);
     if (P.miembros.has(de)) {
       try {
-        this.sql.exec('INSERT OR IGNORE INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, ?, ?, ?, ?)', de, P.cfg.temp, 'ref', 'ref' + n, ahora);
-        this.nivSucio(de);
-        this.pxpOlvidar();
+        this.pasePago(de, P.cfg, 'ref', 'ref' + n, ahora);
         this.premiarPase(de);
       } catch (e) { /* la XP no frena lo demás */ }
     }
@@ -21127,6 +21259,14 @@ export class Avisos {
       hechas, total, caja, dias, cajaPremio: NUEVO_CAJA, v: !!d.v, recien } };
   }
 
+  /** 👏 Las publicaciones felicitadas que todavía se avisan (`APLAUSO_AVISA_DIAS`), con cuántas llevan (`n`). ⚡ Se miraban
+   *  todas, contando los aplausos de cada una, cada 5 minutos (~72.000 filas por día): una copia hasta el próximo aplauso */
+  aplAvisables(ahora) {
+    return this.delMinuto('apl_avisar', COPIA_S, () => this.sql.exec('SELECT id, quien, ks, motivo, t, primero, avisado, t_avisado FROM aplaudidas')
+      .toArray().filter((p) => ahora - Date.parse(p.t || '') <= APLAUSO_AVISA_DIAS * DIA_MS)
+      .map((p) => Object.assign({}, p, { n: this.sql.exec('SELECT COUNT(*) AS n FROM aplausos WHERE id = ?', p.id).toArray()[0].n })));
+  }
+
   /** Lo público, para `/avisos/aplausos`: cuántos lleva cada publicación. ⚠️ Nunca quién. */
   aplausosCuenta() {
     const n = {};
@@ -21152,9 +21292,7 @@ export class Avisos {
     if (this.pausada()) return 0;  // 🔔 la campana pausada desde el Dashboard: esperan
     const previo = this.leer('aplausos') || {};
     if (!previo.quedan && Math.floor(ahora / MIN) % 5 !== 0) return 0;
-    const filas = this.sql.exec('SELECT p.id, p.quien, p.ks, p.motivo, p.t, p.primero, p.avisado, p.t_avisado, ' +
-      '(SELECT COUNT(*) FROM aplausos a WHERE a.id = p.id) AS n FROM aplaudidas p').toArray();
-    const cands = filas.filter((f) => aplausoParaAvisar(f, ahora));
+    const cands = this.aplAvisables(ahora).filter((f) => aplausoParaAvisar(f, ahora));
     if (!cands.length) {
       if (previo.quedan) this.guardar('aplausos', { ...previo, quedan: 0 });
       return 0;
@@ -23006,10 +23144,11 @@ export class Avisos {
     return json({ ok: true, items, nuevas: d.visto === true ? 0 : nuevas, eran: nuevas });
   }
 
-  /** Un número de control que sale de leer una tabla entera: se cuenta cada 6 horas y mientras tanto vale el guardado */
+  /** Un número de control que sale de leer una tabla entera: se cuenta una vez por día (cada 6 h hasta el 26/12/2026) y
+   *  mientras tanto vale el guardado */
   cuentaLenta(k, consulta, ahora = Date.now()) {
     let c = this.leer(k);
-    if (!c || !c.b || ahora - (c.t || 0) > 6 * HORA) {
+    if (!c || !c.b || ahora - (c.t || 0) > DIA_MS) {
       c = { t: ahora, b: this.sql.exec(consulta).toArray()[0] };
       this.guardar(k, c);
     }
@@ -23025,14 +23164,8 @@ export class Avisos {
       // 🔴 Y EN MEMORIA NO SE GUARDABA (09/11/2026): el objeto se duerme a los ~10 s sin pedidos y se despierta de cero,
       // así que el «cada 2 horas» era «casi cada vez» (80.000 filas en 75 minutos). Va a `estado`: una fila
       const ahora = Date.now();
-      let bm = this.leer('bandeja_cuenta');
-      // (6 h desde el 10/11/2026: con la copia ya en `estado` seguía siendo lo que más leía del día, ~5.000 filas cada
-      // vez; es un número de control)
-      if (!bm || !bm.b || ahora - (bm.t || 0) > 6 * HORA) {
-        bm = { t: ahora, b: this.sql.exec('SELECT COUNT(*) AS n, COUNT(DISTINCT quien) AS p FROM bandeja').toArray()[0] };
-        this.guardar('bandeja_cuenta', bm);
-      }
-      const b = bm.b;
+      // (6 h desde el 10/11/2026, y una vez por día desde el 26/12/2026: ya son 28.000 filas cada vez)
+      const b = this.cuentaLenta('bandeja_cuenta', 'SELECT COUNT(*) AS n, COUNT(DISTINCT quien) AS p FROM bandeja', ahora);
       // ⚡ y los aplausos, igual: se contaban en cada pedido de estado (144.334 filas el 19/12)
       const r = this.cuentaLenta('aplausos_cuenta', 'SELECT COUNT(*) AS n, COUNT(DISTINCT quien) AS p, COUNT(DISTINCT id) AS a FROM aplausos', ahora);
       return { filas: r.n, felicitan: r.p, publicaciones: r.a, ultima: this.leer('aplausos'),
@@ -23225,8 +23358,10 @@ export class Avisos {
   /** Para `/avisos/precios`: los de los últimos 30 días. ⚠️ Nunca quién los puso. */
   precios() {
     const ahora = Date.now();
-    return { t: ahora, precios: this.sql.exec('SELECT id, cabeza, monto, t, fin, estado FROM precios ' +
-      'WHERE t > ? ORDER BY id', ahora - VOTOS_DIAS * DIA_MS).toArray() };
+    // ⚡ de una copia hasta que se escriba uno (`RUTA_TABLAS`); el que cumple los 30 días sale acá
+    const desde = ahora - VOTOS_DIAS * DIA_MS;
+    return { t: ahora, precios: this.delMinuto('/precios', COPIA_S, () => this.sql.exec('SELECT id, cabeza, monto, t, fin, estado FROM precios ' +
+      'WHERE t > ? ORDER BY id', desde).toArray()).filter((p) => p.t > desde) };
   }
 
   /**
@@ -23674,10 +23809,10 @@ export class Avisos {
 
   /** Para `estado()`. ⚠️ Con try: si esto fallara, `/avisos/estado` daría 500
    * y `bot/alertar.py` leería al vigía como caído. */
-  estadoPersonales() {
+  estadoPersonales(vinculados = this.subsCuenta().vinculados) {
     try {
       return {
-        vinculados: this.sql.exec("SELECT COUNT(*) AS n FROM subs WHERE quien != ''").toArray()[0].n,
+        vinculados,
         ultima: this.leer('personales'),
       };
     } catch (e) {
@@ -23845,8 +23980,13 @@ export class Avisos {
   /** ⭐ Anota algo que sube el nivel (`que` de `XP_FUENTES`), una vez por cosa. Devuelve si era nuevo */
   xpVio(quien, que, ref, t = Date.now()) {
     if (!/^[0-9]{5,25}$/.test(String(quien || '')) || !XP_FUENTES[que]) return false;
-    const nuevo = !!this.sql.exec('INSERT OR IGNORE INTO xp_log (quien, que, ref, t) VALUES (?, ?, ?, ?)', String(quien), que,
-      String(ref).slice(0, 80), t).rowsWritten;
+    this.xpSuave = true;
+    let nuevo;
+    try {
+      nuevo = !!this.sql.exec('INSERT OR IGNORE INTO xp_log (quien, que, ref, t) VALUES (?, ?, ?, ?)', String(quien), que,
+        String(ref).slice(0, 80), t).rowsWritten;
+    } finally { this.xpSuave = false; }
+    if (nuevo) this.copiaArreglar('hinchas', (p) => { if (t > Date.now() - 65 * DIA_MS) hinchaSuma(p, { quien: String(quien), que, t }); });
     if (nuevo) this.nivSucio(quien);
     return nuevo;
   }
@@ -24548,8 +24688,16 @@ export class Avisos {
     return 0;
   }
 
+  /** ⚡ Lo anotado de alguien en la temporada, leído una vez por revisión (26/12/2026: se leía entero hasta cuatro veces, y
+   *  una más por cada semana). `anotar()` le suma lo que escribe. Afuera de una revisión, `null` */
+  paseAnotado(quien, temp) {
+    return this.paseLeido(quien, 'hecho:' + temp, 'SELECT sem, tarea, t FROM pase_hecho WHERE quien = ? AND temp = ?', quien, temp);
+  }
+
   /** Lo anotado de alguien en un período (`sem`: el id de la semana, `d:<día>` o `temp`) */
   paseYa(quien, temp, sem) {
+    const h = this.paseAnotado(quien, temp);
+    if (h) return new Set(h.filter((x) => x.sem === sem).map((x) => x.tarea));
     return new Set(this.sql.exec('SELECT tarea FROM pase_hecho WHERE quien = ? AND temp = ? AND sem = ?', quien, temp, sem)
       .toArray().map((x) => x.tarea));
   }
@@ -24596,7 +24744,8 @@ export class Avisos {
   paseXP(quien, cfg) {
     const pr = this.pasePremium(quien, cfg.temp);
     let xp = 0;
-    for (const r of this.sql.exec('SELECT tarea, t FROM pase_hecho WHERE quien = ? AND temp = ?', quien, cfg.temp).toArray()) {
+    for (const r of this.paseAnotado(quien, cfg.temp)
+      || this.sql.exec('SELECT tarea, t FROM pase_hecho WHERE quien = ? AND temp = ?', quien, cfg.temp).toArray()) {
       xp += this.paseVale(cfg, cfg.xp[r.tarea] || (String(r.tarea).startsWith('act:') ? ACT_XP : 0), r.t, pr);
     }
     return xp;
@@ -24649,6 +24798,38 @@ export class Avisos {
     return out;
   }
 
+  /** ⚡ Se anotó una Tarea con `pxpSuave`: se suma a lo leído de la revisión y a la cuenta de su crew, sin tirar ninguna */
+  paseSumado(quien, temp, sem, tarea, t) {
+    const M = this.paseMemo, l = M && M.quien === String(quien) ? M.l['hecho:' + temp] : null;
+    if (l) l.push({ sem, tarea, t });
+    if (tarea === 'crew' || sem === 'ref') return;
+    const m = this.sql.exec('SELECT crew FROM crew_miembros WHERE quien = ? AND pend = 0', String(quien)).toArray()[0];
+    if (m) this.copiaArreglar('pcrew:' + m.crew, (c) => { if (c.temp === temp && c.qs.includes(String(quien)) && t >= c.desde) c.ts.push([String(quien), t]); });
+  }
+
+  /**
+   * ⚡ Cuántas Tareas anotó cada uno de `qs` (los de la crew) en la semana `s`: `{quien: n}`. Sin la de la meta misma ni las
+   * de los invitados. La copia guarda cuándo se anotó cada una desde la semana pasada, y vale mientras la crew sea la misma
+   * (26/12/2026: ~106.000 filas por día, la temporada entera de cada miembro, dos veces por revisión).
+   */
+  crewTareas(crew, qs, s, P) {
+    const temp = P.cfg.temp, ahora = Date.now();
+    const lee = (ini, fin) => this.sql.exec("SELECT quien, t FROM pase_hecho WHERE temp = ? AND t >= ? AND t < ? AND tarea != 'crew' AND sem != 'ref' " +
+      'AND quien IN (' + qs.map(() => '?').join(',') + ')', temp, ini, fin, ...qs).toArray().map((r) => [String(r.quien), r.t]);
+    const prev = P.sem.filter((x) => x[1] <= ahora).slice(-2)[0];
+    let ts;
+    if (prev && s[1] >= prev[1]) {
+      const k = 'pcrew:' + crew, vale = (c) => c && c.temp === temp && c.desde === prev[1] && c.qs.join() === qs.join();
+      const arma = () => ({ temp, desde: prev[1], qs, ts: lee(prev[1], SIEMPRE) });
+      let c = this.delMinuto(k, 24 * 3600, arma);
+      if (!vale(c)) { this.rutaOlvidar(k); c = this.delMinuto(k, 24 * 3600, arma); }
+      ts = c.ts;
+    } else ts = lee(s[1], s[2]);
+    const out = {};
+    for (const [q, t] of ts) if (t >= s[1] && t < s[2]) out[q] = (out[q] || 0) + 1;
+    return out;
+  }
+
   /**
    * 👥 LA META DE LA CREW de alguien en la semana `s` (`[id, ini, fin]`): `{crew, nombre, meta, hechas, mias, n}` o `null`
    * si no está en una crew con al menos otro del Pase. Cuentan las Tareas de los de la crew que son del Pase, sin la
@@ -24664,10 +24845,9 @@ export class Avisos {
     const [xp, porCabeza, piso, techo] = P.cfg.crew;
     const meta = Math.max(piso, Math.min(techo, porCabeza * qs.length));
     let hechas = 0, mias = 0;
-    for (const r of this.sql.exec("SELECT quien, COUNT(*) AS n FROM pase_hecho WHERE temp = ? AND t >= ? AND t < ? AND tarea != 'crew' AND sem != 'ref' " +
-      'AND quien IN (' + qs.map(() => '?').join(',') + ') GROUP BY quien', P.cfg.temp, s[1], s[2], ...qs).toArray()) {
-      hechas += r.n;
-      if (String(r.quien) === quien) mias = r.n;
+    for (const [q, n] of Object.entries(this.crewTareas(m.crew, qs, s, P))) {
+      hechas += n;
+      if (q === quien) mias = n;
     }
     const c = this.sql.exec('SELECT nombre FROM crews WHERE id = ?', m.crew).toArray()[0];
     return { crew: m.crew, nombre: c ? c.nombre : '', meta, hechas, mias, n: qs.length, xp, miembros: qs };
@@ -24718,7 +24898,7 @@ export class Avisos {
         try {
           const w = this.sql.exec('INSERT OR IGNORE INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, ?, ?, ?, ?)',
             quien, cfg.temp, sem, x.id, ahora).rowsWritten || 0;
-          if (w) this.nivSucio(quien);
+          if (w) { this.nivSucio(quien); this.paseSumado(quien, cfg.temp, sem, x.id, ahora); }
           nuevas += w;
         } finally { this.pxpSuave = false; }
       }
@@ -25368,6 +25548,21 @@ export class Avisos {
     return { ok: true, cuenta: true, xp, nuevas: this.paseRevisar(quien) };
   }
 
+  /** ⚡ `{quien: clave}` de los que tienen nivel en el Pase y compitieron alguna temporada, para no preguntar uno por uno en
+   *  `pases()` y `paseNiveles()` (26/12/2026: ~50.000 filas por día). La tira cualquier cambio de `jugo_temp`; quien no
+   *  está acá, por `claveDe()` */
+  clavesTemp() {
+    return this.delMinuto('claves_temp', COPIA_S, () => {
+      const P = this.paseDatos(), out = {};
+      for (const [quien, xp] of P.cfg ? Object.entries(this.paseXPs(P.cfg)) : []) {
+        if (!nivelDeXP(P.cfg, xp)) continue;
+        const j = this.sql.exec('SELECT k FROM jugo_temp WHERE quien = ? ORDER BY temp DESC LIMIT 1', quien).toArray()[0];
+        if (j && j.k) out[quien] = j.k;
+      }
+      return out;
+    });
+  }
+
   /** La clave del perfil de alguien: la de la temporada más nueva en que jugó, y si no, la de su cuenta (`idk`) */
   claveDe(quien) {
     const j = this.sql.exec('SELECT k FROM jugo_temp WHERE quien = ? ORDER BY temp DESC LIMIT 1', quien).toArray()[0];
@@ -25388,8 +25583,9 @@ export class Avisos {
       const n = nivelDeXP(P.cfg, xp);
       if (n > 0) out[q] = n;
     }
+    const kt = this.clavesTemp();
     const hitos = this.sql.exec('SELECT quien, nivel, t FROM pase_hito WHERE temp = ? ORDER BY t', P.cfg.temp).toArray()
-      .map((h) => [h.quien, h.nivel, h.t, this.claveDe(h.quien)]);
+      .map((h) => [h.quien, h.nivel, h.t, kt[h.quien] || this.claveDe(h.quien)]);
     // 🎟️ los sorteos del premium ya hechos, para Publicaciones (`bot/muro.py`): `[id, clave, ms, personas, boletos, semilla]`
     const sorteos = this.sql.exec('SELECT sorteo, ganador, t, n, boletos, semilla FROM sorteo_res ORDER BY t').toArray()
       .map((r) => [r.sorteo, this.kSorteo(r.ganador), r.t, r.n, r.boletos, r.semilla]);
@@ -25411,9 +25607,10 @@ export class Avisos {
       bienvenida: c.bienvenida || [], especiales: c.especiales || [], doble: c.doble || [], boost: c.boost || 0, premium: c.premium || [],
       // ☁️ el CIELO, para mostrar qué hay después del último nivel también a quien no entró
       cielo: c.cielo || null, cielo_cofre: c.cielo ? (COFRES[c.cielo[2]] || COFRES[0]).n : '' };
+    const kt = this.clavesTemp();
     for (const [quien, xp] of Object.entries(this.paseXPs(c))) {
       const nivel = nivelDeXP(c, xp);
-      const k = nivel ? this.claveDe(quien) : '';
+      const k = nivel ? kt[quien] || this.claveDe(quien) : '';
       if (!k) continue;
       const pr = this.pasePremios(c, nivel, quien);
       // 💎 el cuarto y el quinto: si tiene el premium (1) y el marco de su carta ('' sin)
@@ -25429,7 +25626,7 @@ export class Avisos {
     // que llegaron. Por clave de perfil, como todo lo de acá: quien no tiene perfil no sale
     const salon = {};
     for (const h of this.sql.exec('SELECT quien, temp, t FROM pase_hito WHERE nivel = ? ORDER BY temp, t', c.niveles).toArray()) {
-      const k = this.claveDe(h.quien);
+      const k = kt[h.quien] || this.claveDe(h.quien);
       if (k) (salon[h.temp] = salon[h.temp] || []).push([k, h.t]);
     }
     return { t: Date.now(), n: out, cfg, salon, m: this.marcosPublicos(), cp: this.cartasPrincipales(), vr: this.versionesRedibujo(),
@@ -27736,6 +27933,33 @@ export class Avisos {
     });
   }
 
+  /**
+   * 📱 Los dispositivos, contados: `{n, servicios, conPrueba, vinculados}`, sin los de prueba en los dos primeros. ⚡ Eran
+   * cuatro lecturas de `subs` entera en cada `/estado` (~40.000 filas por día, 26/12/2026): una, y se guardan los números.
+   */
+  subsCuenta() {
+    return this.delMinuto('subs', COPIA_S, () => {
+      const solo = '|' + SV_PRUEBA + '|';
+      // 🔑 POR SERVICIO DE PUSH, SIN UN SOLO ENDPOINT: cuántos de Google
+      // (Chrome, Edge, Samsung, Opera), de Mozilla, de Apple, de Windows.
+      // Nació con Opera GX, que se anota y no recibe: así se ve por dónde
+      // entró cada navegador sin saber de quién es.
+      const out = { n: 0, servicios: {}, conPrueba: 0, vinculados: 0 };
+      for (const r of this.sql.exec('SELECT endpoint, svs, quien FROM subs').toArray()) {
+        if (r.quien !== '' && r.quien != null) out.vinculados++;
+        if (String(r.svs).includes(solo)) out.conPrueba++;
+        if (r.svs === solo) continue;
+        out.n++;
+        let h = 'otro';
+        try { h = new URL(r.endpoint).hostname; } catch (e) { h = 'otro'; }
+        const k = /googleapis/.test(h) ? 'google' : /mozilla/.test(h) ? 'mozilla'
+          : /apple/.test(h) ? 'apple' : /windows/.test(h) ? 'windows' : 'otro';
+        out.servicios[k] = (out.servicios[k] || 0) + 1;
+      }
+      return out;
+    });
+  }
+
   estado() {
     const ahora = Date.now();
     const v = this.leer('vigia') || {};
@@ -27743,41 +27967,23 @@ export class Avisos {
     // ⚠️ SIN LO DE PRUEBA: ni los dispositivos de `probar_avisos.py` ni
     // sus simulacros. La página muestra «último aviso» y «N dispositivos»,
     // y un «PRUEBA DEL VIGIA» ahí sería mentirle a quien mira.
-    const n = this.sql.exec("SELECT COUNT(*) AS n FROM subs WHERE svs != ?",
-      '|' + SV_PRUEBA + '|').toArray()[0].n;
-    const dia = this.sql.exec("SELECT COUNT(*) AS n, COALESCE(SUM(enviados), 0) AS e " +
-      "FROM avisos WHERE creado > ? AND cuerpo != '{}' AND sv != ?",
-    ahora - 24 * HORA, SV_PRUEBA).toArray()[0];
-    const ult = this.sql.exec("SELECT id, sv, cuerpo, creado, estado, enviados, fallos " +
-      "FROM avisos WHERE cuerpo != '{}' AND sv != ? ORDER BY creado DESC LIMIT 1",
-    SV_PRUEBA).toArray()[0];
+    const { n, servicios, conPrueba, vinculados } = this.subsCuenta();
+    const avs = this.avisosTodos();
+    const deVerdad = avs.filter((a) => a.cuerpo !== '{}' && a.sv !== SV_PRUEBA);
+    const deHoy = deVerdad.filter((a) => a.creado > ahora - 24 * HORA);
+    const dia = { n: deHoy.length, e: deHoy.reduce((x, a) => x + a.enviados, 0) };
+    const ult = deVerdad[0];
     let tit = '';
     try { tit = ult ? JSON.parse(ult.cuerpo).t || '' : ''; } catch (e) { tit = ''; }
     // ⚠️ EL ULTIMO ERROR SE MUESTRA, no sólo se guarda. Un error que se
     // anota donde nadie lo puede leer es un error callado con más pasos.
     const err = this.leer('ultimo_error');
     const fallo = this.leer('ultimo_fallo');
-    // 🔑 POR SERVICIO DE PUSH, SIN UN SOLO ENDPOINT: cuántos de Google
-    // (Chrome, Edge, Samsung, Opera), de Mozilla, de Apple, de Windows.
-    // Nació con Opera GX, que se anota y no recibe: así se ve por dónde
-    // entró cada navegador sin saber de quién es.
-    const servicios = {};
-    for (const r of this.sql.exec('SELECT endpoint FROM subs WHERE svs != ?',
-      '|' + SV_PRUEBA + '|').toArray()) {
-      let h = 'otro';
-      try { h = new URL(r.endpoint).hostname; } catch (e) { h = 'otro'; }
-      const k = /googleapis/.test(h) ? 'google' : /mozilla/.test(h) ? 'mozilla'
-        : /apple/.test(h) ? 'apple' : /windows/.test(h) ? 'windows' : 'otro';
-      servicios[k] = (servicios[k] || 0) + 1;
-    }
     const post = this.sql.exec('SELECT hecho, msg, error, creado FROM posts ' +
       'ORDER BY creado DESC LIMIT 1').toArray()[0];
     // 🔑 LAS PRUEBAS, APARTE: cuántos dispositivos las reciben y cómo salió la
     // última. Sin esto, una prueba que no llega no deja rastro (25/09/2026).
-    const conPrueba = this.sql.exec('SELECT COUNT(*) AS n FROM subs WHERE instr(svs, ?) > 0',
-      '|' + SV_PRUEBA + '|').toArray()[0].n;
-    const up = this.sql.exec('SELECT creado, estado, enviados, fallos FROM avisos ' +
-      'WHERE sv = ? ORDER BY creado DESC LIMIT 1', SV_PRUEBA).toArray()[0];
+    const up = avs.find((a) => a.sv === SV_PRUEBA);
     return {
       servicios,
       // 🏟️ el vigía de las batallas de liga: sólo cuentas (`ligasVuelta()`)
@@ -27831,7 +28037,7 @@ export class Avisos {
       suscripciones: n,
       // 🔑 los avisos de cada uno: cuántos dispositivos están vinculados a
       // una persona y cómo salió la última cola
-      personales: this.estadoPersonales(),
+      personales: this.estadoPersonales(vinculados),
       // 🔑 seguir raperos: cuántas filas, cuántos siguen y cómo salió el último reparto
       seguidos: this.estadoSeguidos(),
       // 👏 felicitar: cuántos aplausos, de cuántas personas, y cómo salió el último aviso

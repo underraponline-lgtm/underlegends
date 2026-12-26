@@ -3581,7 +3581,7 @@ const ok = (cond, que, det) => {
     // 📝 la fase de inscripciones: desde tres anotados de verdad, UN mensaje, que se edita cuando se suman más
     sql.exec('DELETE FROM vivo');
     const AN = '1557000000000000000';
-    sql.exec('INSERT INTO avisos (id, sv, cuerpo, desde, hasta, creado, estado) VALUES (?, ?, ?, ?, ?, ?, 1)', AN, 'FFA',
+    o.sql.exec('INSERT INTO avisos (id, sv, cuerpo, desde, hasta, creado, estado) VALUES (?, ?, ?, ?, ?, ?, 1)', AN, 'FFA',
       JSON.stringify({ tipo: 'evento', sv: 'FFA', t: 'COPA Y', ini: T + 3 * HORA_P, cup: '8', url: 'https://discord.com/channels/111/2/' + AN }),
       T, T + HORA_P, T + 10 * 60000);
     o.guardar('anotados', { ev: { [AN]: [['Ana 🇦🇷', 'ar', 'ana', 1], ['Bea 🇨🇱', 'cl', 'bea', 1], ['yo', '', '', 0], ['Dora 🇲🇽', 'mx', '', 1]] } });

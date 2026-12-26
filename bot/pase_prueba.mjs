@@ -163,7 +163,7 @@ try {
   let c = o.paseCrew(ANA, s2, o.paseDatos());
   ok(c && c.meta === 15 && c.n === 3 && c.hechas < 15, 'la meta de la crew: 15 Tareas entre los tres', JSON.stringify(c));
   for (let j = 0; j < 15; j++) {
-    sql.exec("INSERT OR IGNORE INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, 'prueba', ?, ?, ?)", CAMI, 'x' + j, 't' + j, i2 + H);
+    o.sql.exec("INSERT OR IGNORE INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, 'prueba', ?, ?, ?)", CAMI, 'x' + j, 't' + j, i2 + H);
   }
   o.paseRevisar(BEA);
   c = o.paseCrew(ANA, s2, o.paseDatos());
