@@ -3,7 +3,7 @@
 
     python sheet/cerrar_pools.py             dice qué haría hoy
     python sheet/cerrar_pools.py --aplicar   lo que corre el ciclo, después de armar los pools (paso 2 de bot/pipeline.py)
-    python sheet/cerrar_pools.py --rehacer   la vuelve a sacar aunque ya haya cerrado (una llave corregida tarde), a mano
+    python sheet/cerrar_pools.py --rehacer   la vuelve a sacar aunque ya haya cerrado, a mano
     python sheet/cerrar_pools.py --auto      el self-check, sin red
 
 `datos/temporada_pool.json` y `datos/competitivo_pool.json` son los números finales de cada carta —OVR, Score, las cinco
@@ -12,9 +12,12 @@ Sin esta copia, la Histórica y la Prime no tienen de dónde sacar la T1. Quedan
 `datos/<temp>_competitivo_pool.json`.
 
 🔑 LA VENTANA: se rehace en cada corrida desde el último día de la temporada hasta las 3 AM ET del día siguiente, que es
-cuando el ciclo para por la madrugada. Así entra lo que se compite la última noche y termina después de la medianoche, y no
-entra lo del primer día de la que viene. Si en esa ventana no corrió ninguna vez, la saca la primera corrida de después, y lo
-dice: tarde es mejor que nunca.
+cuando el ciclo para por la madrugada. Así entra lo que se compite la última noche y termina después de la medianoche. Si en
+esa ventana no corrió ninguna vez, la saca la primera corrida de después, y lo dice: tarde es mejor que nunca.
+
+🏁 Y DESPUÉS, MIENTRAS LA TEMPORADA SIGA SIENDO LA DE AHORA, SIGUE AL POOL (25/12/2026). Desde el cierre lo de enero ya no
+entra al pool (`comun/temporada.fin()`), así que si cambia es porque se corrigió una llave de diciembre o el nombre de
+alguien, y eso es de esta temporada. Al pasar a la siguiente (`ACTUAL`), queda fija.
 
 ⚠️ NUNCA GUARDA UN POOL VACÍO NI ACHICA LA COPIA A MENOS DE LA MITAD: un pool roto esa noche se llevaría la temporada.
 """
@@ -74,9 +77,11 @@ def cerrar(temp=None, ahora=None, base=BASE, aplicar=False, rehacer=False, fecha
         src, dst = os.path.join(base, 'datos', n), os.path.join(base, 'datos', '%s_%s' % (temp, n))
         copia = _leer(dst)
         por = 'a mano' if rehacer and v and ahora >= v[0] else toca(ahora, v, bool(copia))
+        pool = _leer(src)
+        if not por and v and ahora >= v[1] and pool != copia:
+            por = 'corregida'
         if not por:
             continue
-        pool = _leer(src)
         if not pool or len(pool) * 2 < len(copia):
             out.append((os.path.basename(dst), '⚠️ no la toco: el pool trae %d y la copia tiene %d' % (len(pool), len(copia))))
             continue
@@ -85,7 +90,9 @@ def cerrar(temp=None, ahora=None, base=BASE, aplicar=False, rehacer=False, fecha
                 texto = f.read()
             with io.open(dst, 'w', encoding='utf-8', newline='') as f:
                 f.write(texto)
-        out.append((os.path.basename(dst), '%s%d raperos' % ('⚠️ cerró sin copia, la saco tarde: ' if por == 'tarde' else '', len(pool))))
+        out.append((os.path.basename(dst), '%s%d raperos' % ('⚠️ cerró sin copia, la saco tarde: ' if por == 'tarde' else
+                                                             'cambió algo de la temporada cerrada, la copia lo sigue: ' if por == 'corregida'
+                                                             else '', len(pool))))
     return out
 
 
@@ -116,12 +123,16 @@ def _self_check():
             pone(n, [{'raw': 'Ñandú', 'ev': i} for i in range(10)])
         cerrar('t9', u(2027, 1, 1, 1), tmp, True, fechas=F)
         ok(all(len(lee('t9_' + n)) == 10 for n in POOLS), 'la última noche quedan las dos copias')
+        ok(cerrar('t9', u(2027, 1, 1, 17), tmp, True, fechas=F) == [], 'al día siguiente, si el pool no cambió, no hace nada')
         for n in POOLS:
             pone(n, [{'raw': 'Otro'}] * 12)
-        cerrar('t9', u(2027, 1, 1, 17), tmp, True, fechas=F)
-        ok(all(len(lee('t9_' + n)) == 10 for n in POOLS), 'lo del día siguiente no la pisa')
-        cerrar('t9', u(2027, 1, 1, 17), tmp, True, rehacer=True, fechas=F)
-        ok(all(len(lee('t9_' + n)) == 12 for n in POOLS), 'y con --rehacer, sí')
+        cerrar('t9', u(2027, 1, 9, 17), tmp, True, fechas=F)
+        ok(all(len(lee('t9_' + n)) == 12 for n in POOLS), '🏁 una llave de diciembre corregida en enero llega a la copia')
+        ok(len(cerrar('t9', u(2027, 1, 9, 17), tmp, True, rehacer=True, fechas=F)) == 2, 'y con --rehacer, siempre')
+        for n in POOLS:
+            pone(n, [{'raw': 'Uno'}] * 5)
+        cerrar('t9', u(2027, 1, 9, 17), tmp, True, fechas=F)
+        ok(all(len(lee('t9_' + n)) == 12 for n in POOLS), 'un pool a menos de la mitad no la achica')
         for n in POOLS:
             pone(n, [])
         cerrar('t9', u(2026, 12, 31, 20), tmp, True, fechas=F)

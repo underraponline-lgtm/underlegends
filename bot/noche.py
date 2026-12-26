@@ -108,6 +108,14 @@ def cargar(eventos=None, resultados=None, llaves=None, gente=None, cartas=None):
             RES.setdefault(n, []).append({'n': val(f, r0['Rapero']), 'cc': val(f, r0['País']).lower(),
                                           'pos': val(f, r0['Posición']), 'pts': val(f, r0['Puntos'])})
     LL = _j('llaves_t1.json', {}) if llaves is None else llaves
+    # 🏁 lo de después del cierre no suma a la temporada (`comun/temporada.cuenta()`): su tarjeta sale igual, con la nota y
+    # el ELO, pero sin «+500 pts», que sería mentira
+    import llaves_web as LW
+    suman = LW.de_la_temporada(LL)
+    for n in RES:
+        if n in LL and n not in suman:
+            for f in RES[n]:
+                f['pts'] = ''
     _D.clear()
     _D.update({'EV': EV, 'RES': RES, 'LL': LL, 'GENTE': _j('gente_eventos.json', {}) if gente is None else gente,
                'INV': _j('cartas_r2.json', {}) if cartas is None else cartas,

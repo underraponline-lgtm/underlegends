@@ -97,9 +97,47 @@ def _limpio(d):
     return {k: d[k] for k in sorted(d) if d[k]}
 
 
+def hoy_temporada():
+    """🏁 El día contra el que se miden los hechos: hoy, o el último de la temporada si ya cerró. Sin esto, en enero los TAG
+    de unas cartas que ya no cambian se irían venciendo solos («debutó hace poco», «compitió cada semana»)."""
+    from comun import temporada as T
+    fin = (T.FECHAS.get(T.ACTUAL) or ('', ''))[1]
+    return min(hoy_et(), fin) if fin else hoy_et()
+
+
+def de_la_temporada(D):
+    """🏁 `cargar()` sin lo de después del cierre (`comun/temporada.cuenta()`): los TAG son de cartas de la temporada, y una
+    llave, una caza o una misión de enero no puede moverlos. Lo que es de ahora —las crews, los votos del público—
+    queda como está. Antes del cierre no saca nada. Pura."""
+    from comun import temporada as T
+    import llaves_web as LW
+
+    def periodo(p):
+        if not p or not T.cuenta(p.get('inicio')):
+            return {}
+        if all(T.cuenta((b.get('caza') or {}).get('t')) for b in p.get('buscados') or []):
+            return p
+        return dict(p, buscados=[b if T.cuenta((b.get('caza') or {}).get('t')) else
+                                 {k: v for k, v in b.items() if k != 'caza'} for b in p['buscados']])
+    mw, mi, dv = D.get('mw') or {}, D.get('misiones') or {}, D.get('divisiones') or {}
+    out = dict(D)
+    out['llaves'] = LW.de_la_temporada(D.get('llaves') or {})
+    out['rivales'] = [d for d in D.get('rivales') or [] if len(d) < 2 or T.cuenta(d[1])]
+    if mw:
+        out['mw'] = dict(mw, actual=periodo(mw.get('actual')),
+                         historial=[p for p in map(periodo, mw.get('historial') or []) if p])
+    out['precios'] = [x if T.cuenta((x.get('ev') or {}).get('t')) else dict(x, por=[])
+                      for x in D.get('precios') or [] if T.cuenta(x.get('t'))]
+    if mi.get('semanas'):
+        out['misiones'] = dict(mi, semanas={s: v for s, v in mi['semanas'].items() if T.cuenta(s)})
+    if not T.cuenta((dv.get('ult') or {}).get('sem')):
+        out['divisiones'] = dict(dv, ult={})
+    return out
+
+
 def cargar():
     """Todo lo de afuera de la fila, de `datos/`. Lo que falte queda vacío: nunca revienta."""
-    return {
+    return de_la_temporada({
         'llaves': _j('llaves_t1.json', {}) or {},
         'rivales': (_j('rivales.json', {}) or {}).get('duelos') or [],
         'mw': _j('mw.json', {}) or {},
@@ -113,7 +151,7 @@ def cargar():
         # 👥 las crews (lo público del objeto, `bot/crews_vivas.py`) y su tier (`bot/crews_tiers.py`)
         'crews': _j('crews_vivas.json', {}) or {},
         'tiers': (_j('crews_tiers.json', {}) or {}).get('tier') or {},
-    }
+    })
 
 
 # ══ LO QUE SE ARMA UNA VEZ ══════════════════════════════════════════════════
@@ -295,7 +333,7 @@ def temporada(filas, D=None, hoy=None, comp=None):
     otros, y el de los votos, con cada voto.
     """
     D = D or cargar()
-    hoy = hoy or hoy_et()
+    hoy = hoy or hoy_temporada()
     L = D['llaves']
     ev = eventos(L)
     rev, trios, fenix = _notas(L)
@@ -591,7 +629,7 @@ def servidor(ps, filas_c=None, D=None, hoy=None):
     «El Dueño de Casa» de ese servidor en el Most Wanted · `nuevo` su primer evento ahí fue hace 7 días o menos.
     """
     D = D or cargar()
-    hoy = hoy or hoy_et()
+    hoy = hoy or hoy_temporada()
     filas_c = filas_c if filas_c is not None else (_j('competitivo_pool.json', []) or [])
     L = D['llaves']
     ev = eventos(L)
@@ -678,6 +716,23 @@ def _self_check():
         print('   %s %s' % ('✅' if cond else '🔴', que))
 
     print('\n══ LOS HECHOS DE LOS TAGS, con casos armados ══\n')
+    # 🏁 el cierre: lo de enero no mueve los TAG de unas cartas que ya no cambian
+    lk = lambda ms: ['https://discord.com/channels/1/2/%d' % ((ms - 1420070400000) << 22)]  # noqa: E731
+    t0 = 1798779600000                                   # el 01/01/2027 a las 00:00 ET
+    caza = lambda t: {'n': 'Ana', 'caza': {'t': t, 'por': []}}  # noqa: E731
+    Dc = {'llaves': {'1': {'links': lk(t0 - 1000), 'fecha': '31/12'}, '2': {'links': lk(t0), 'fecha': '31/12'},
+                     '3': {'links': lk(t0 - 1000) + lk(t0 + 9000), 'fecha': '31/12'}},
+          'rivales': [[1, '2027-01-01T04:59:59Z', 'A', 'B', 'A', 'x'], [2, '2027-01-01T05:00:00Z', 'A', 'B', 'A', 'x']],
+          'mw': {'actual': {'inicio': '2027-01-04T16:00:00Z', 'buscados': [caza(None)]},
+                 'historial': [{'inicio': '2026-12-28T16:00:00Z', 'buscados': [caza('2026-12-30T00:00:00Z'), caza('2027-01-02T00:00:00Z')]}]},
+          'precios': [{'t': '2026-12-30T00:00:00Z', 'por': [['A', 1]], 'ev': {'t': '2027-01-02T00:00:00Z'}}, {'t': '2027-01-02T00:00:00Z'}],
+          'misiones': {'semanas': {'2026-12-28': {}, '2027-01-04': {}}},
+          'divisiones': {'ult': {'sem': '2027-01-04', 'sube': ['A']}}}
+    dc = de_la_temporada(Dc)
+    ok(sorted(dc['llaves']) == ['1', '3'] and [d[0] for d in dc['rivales']] == [1] and dc['mw']['actual'] == {}
+       and ['caza' in b for b in dc['mw']['historial'][0]['buscados']] == [True, False]
+       and [x['por'] for x in dc['precios']] == [[]] and list(dc['misiones']['semanas']) == ['2026-12-28']
+       and dc['divisiones']['ult'] == {}, '🏁 de la temporada queda lo de antes del cierre; una llave de diciembre corregida en enero, también')
     L = {
         '1': {'n': 1, 'dia': '2026-09-22', 'sv': 'FFA', 'tabla': [['Ana', 'Campeón', 1], ['Beto', 'Subcampeón', 1],
                                                                    ['Cyn', 'Tercero', 1], ['Dan', 'Octavos', 1]],

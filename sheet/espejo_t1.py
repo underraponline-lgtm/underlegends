@@ -272,18 +272,50 @@ CONTROL = True
 _VISTO = {}
 
 
-def fuente(hoja, lector='', base=BASE, ajustes=False):
+def fuente(hoja, lector='', base=BASE, ajustes=False, temporada=False):
     """🗄️ Las filas de `hoja` como las da `Hoja(hoja).filas()`, pero desde datos/: lo que usan los lectores en vez de
     leer el Sheet (etapa 2). Sin archivo, el Sheet. Con `CONTROL`, ver arriba. 🛑 Las de `SIN_SHEET`, sólo del archivo.
 
     ✋ `Resultados` SIN LOS AJUSTES A MANO (`sheet/ajustes_mano.py`, 01/12/2026): una fila que suma puntos y no es haber
     jugado. Cada lector de acá pregunta por eventos —quién jugó, podios, el debut, las misiones—; el único que los pide
-    (`ajustes=True`) es la Temporada de `rankings.py`, que los suma como puntos y nada más."""
+    (`ajustes=True`) es la Temporada de `rankings.py`, que los suma como puntos y nada más.
+
+    🏁 `temporada=True` SÓLO LO QUE SUMA A LA TEMPORADA (`solo_temporada()`, el cierre del 01/01/2027). Lo piden los que
+    calculan sus números: la Temporada, el Competitivo, los Duelos y los dos pools. Los demás leen todo, porque lo de
+    enero se guarda, se ve, se avisa y paga Puntos de Tienda igual."""
     filas_ = _fuente(hoja, lector, base)
     if hoja == 'Resultados' and not ajustes and filas_:
         import ajustes_mano as _AJ
-        return _AJ.sin_ajustes(filas_)
-    return filas_
+        filas_ = _AJ.sin_ajustes(filas_)
+    return solo_temporada(filas_) if temporada else filas_
+
+
+def solo_temporada(filas_, cual=None, instantes=None):
+    """🏁 De unas filas de `Resultados` o de `1v1`, las de los eventos que suman a la temporada (`comun/temporada.cuenta()`).
+
+    Manda cuándo se publicó la llave (`llaves_web.instantes()`), igual que el arranque; sin link, el mediodía de su fecha,
+    igual que `rankings.agregar()`. Un ajuste a mano lleva el número de su evento: sigue la suerte de su evento."""
+    from comun import temporada as T
+    if not filas_ or not T.fin(cual):
+        return filas_
+    import llaves_web as LW
+    if instantes is None:
+        try:
+            instantes = LW.instantes()
+        except Exception:                                # noqa: BLE001  sin las llaves queda la fecha de cada fila
+            instantes = {}
+    va = {}
+
+    def suma(f):
+        k = (_num(f), visible(f[1]).strip() if len(f) > 1 else '')
+        if k not in va:
+            try:
+                n = int(float(k[0] or 0))
+            except ValueError:
+                n = 0
+            va[k] = T.cuenta(instantes.get(n) or LW.ms_de_fecha(k[1]), cual)
+        return va[k]
+    return [f for f in filas_ if suma(f)]
 
 
 def _fuente(hoja, lector, base):
@@ -1556,6 +1588,14 @@ def _self_check():
            and crudas('Resultados', base=tmp)[3] == [473, '16/10', 'Otro', 1]
            and al_escribir('Lista de Raperos', cab, fs, base=tmp) is None,
            'quien escribe deja el archivo: con relleno o sin él es el mismo texto, no lo achica y sólo las tres hojas')
+    # 🏁 el cierre de la temporada: manda cuándo se publicó la llave, y sin link, su fecha
+    ci = [[900, '31/12', 'FFA'], [901, '31/12', 'FFA'], [902, '01/01', 'FFA'], [903, '31/12', 'FFA'], ['904', '01/01', 'FFA'],
+          [905, '05/01', 'FFA'], [906, '', 'FFA']]
+    t0 = 1798779600000                                   # el 01/01/2027 a las 00:00 ET
+    inst = {900: t0 - 1000, 901: t0, 902: t0 - 1000}
+    ok([f[0] for f in solo_temporada(ci, 't1', inst)] == [900, 902, 903, 906],
+       '🏁 lo publicado el 31/12 a las 23:59:59 ET suma aunque diga 01/01; lo de las 00:00 no; sin link, la fecha')
+    ok(solo_temporada(ci, 't99', inst) is ci and solo_temporada([], 't1', inst) == [], '🏁 una temporada sin fechas no corta nada')
     # 🔎 fuente(): con la prueba prendida compara con el Sheet (acá, uno de mentira) y si dan distinto gana el Sheet
     global CONTROL
     import types

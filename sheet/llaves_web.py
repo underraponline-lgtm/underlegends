@@ -459,6 +459,22 @@ def instantes(regs=None):
     return out
 
 
+def de_la_temporada(regs=None, cual=None):
+    """🏁 Las llaves que suman a la temporada, `{n: registro}`: las publicadas antes del cierre (`comun/temporada.fin()`).
+    Para quien arma algo DE LA TEMPORADA con las llaves (los TAG de las cartas, los triples de la de País). La página, los
+    avisos y el ELO histórico siguen con todas."""
+    from comun import temporada as T
+    regs = leer() if regs is None else regs
+    out = {}
+    for n, r in (regs or {}).items():
+        t = _primero(r.get('links')) if isinstance(r, dict) else None
+        if t is None and isinstance(r, dict):
+            t = ms_de_fecha(r.get('fecha'))
+        if T.cuenta(t, cual):
+            out[n] = r
+    return out
+
+
 def ms_de_fecha(fecha):
     """`'23/09'` -> el mediodía de ese día en hora del este, en ms."""
     iso = fecha_iso(fecha)

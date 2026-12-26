@@ -722,6 +722,18 @@ def puntos_de(res, canon=None):
     return out
 
 
+def suma_temporada(suma, evs, dus, ahora, desde=None, mult=None, writing=None, ctx=None):
+    """🏁 Lo que las misiones suman a la Temporada: `suma` tal cual, y desde el cierre (`comun/temporada.fin()`), lo mismo
+    con sólo lo que pasó antes. Las semanas siguen saliendo y cumpliéndose en enero; los puntos de la temporada que terminó
+    ya no se mueven. La semana del cierre cuenta por lo que se hizo hasta la medianoche del 31."""
+    from comun import temporada as T
+    if not T.cerro(ahora):
+        return suma
+    antes = lambda xs, i: [x for x in xs or [] if T.cuenta(x[i])]  # noqa: E731
+    fin = T.instante(T.fin()) - dt.timedelta(seconds=1)
+    return calcular(antes(evs, 2), antes(dus, 1), fin, desde, mult, antes(writing, 0), ctx)['suma']
+
+
 def correr(res=None, uno=None, ahora=None, aplicar=False):
     """Lo de esta temporada desde `Resultados` y `1v1` (si no vienen, se leen); con `aplicar`, a `datos/misiones.json`."""
     import multiplicadores as MU
@@ -744,7 +756,9 @@ def correr(res=None, uno=None, ahora=None, aplicar=False):
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ el Writing Challenge no entra a las misiones: %s' % str(e)[:80])
         wr = None
-    c = calcular(evs, dus, ahora, desde, MU.leer(), wr, contexto(res, evs, desde, RK.canon))
+    ctx = contexto(res, evs, desde, RK.canon)
+    c = calcular(evs, dus, ahora, desde, MU.leer(), wr, ctx)
+    c['suma'] = suma_temporada(c['suma'], evs, dus, ahora, desde, MU.leer(), wr, ctx)
     out = {'_leeme': 'Las misiones de la semana: las arma bot/misiones.py en el paso 1c, enteras en cada corrida. '
                      'Las reglas y los números viven en ese archivo. `suma` es lo que cada uno lleva sumado a la '
                      'Temporada; `semanas`, qué tocó cada semana y quién cumplió.',
@@ -1194,6 +1208,19 @@ def _self_check():
        % (PUNTOS_WRITING, s4.get('pts')))
     ok(calcular(evs3, dus2, dt.datetime(2026, 10, 22, 12, 0, tzinfo=U), None, m3, [])['semanas'] == r3['semanas'],
        'sin fechas del Writing, todo como antes')
+    # 🏁 el cierre: lo del 31/12 a las 23:59 ET suma a la Temporada, y lo del 01/01 a las 00:00 ya no
+    ta, tb = dt.datetime(2027, 1, 1, 4, 59, tzinfo=U), dt.datetime(2027, 1, 1, 5, 0, tzinfo=U)
+    ahora5 = dt.datetime(2027, 1, 5, 12, 0, tzinfo=U)
+    evd = evs3 + [(90, 'FFA', ta, 'Ana', 'campeon')]
+    ene = [(91, 'FFA', tb, 'Bea', 'campeon'), (92, 'SR', dt.datetime(2027, 1, 5, 1, 0, tzinfo=U), 'Cid', 'campeon')]
+    dud, due = dus2 + [(90, ta, 'Ana', 'Bea')], [(91, tb, 'Bea', 'Ana')]
+    wre = wr + [(tb, 9, {'Dan'})]
+    todo = calcular(evd + ene, dud + due, ahora5, None, m3, wre)
+    cie = suma_temporada(todo['suma'], evd + ene, dud + due, ahora5, None, m3, wre)
+    ok(cie == calcular(evd, dud, ta, None, m3, wr)['suma'] and cie != todo['suma'] and '2027-01-04' in todo['semanas'],
+       '🏁 en enero las misiones siguen saliendo, y a la Temporada suma sólo lo de antes del cierre')
+    ok(suma_temporada(todo['suma'], evd + ene, dud + due, ta, None, m3, wre) is todo['suma'],
+       '🏁 y antes del cierre la cuenta es la misma, sin recalcular nada')
     # 🎯 la campana del lunes con tu presa (29/11/2026): sólo a quien tiene Discord ID y todavía no la cazó, con el porqué y
     # la pista en palabras
     dp = {'sem': '2026-11-30', 'semanas': {'2026-11-30': {

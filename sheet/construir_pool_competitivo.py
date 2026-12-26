@@ -494,7 +494,8 @@ def main():
         pais_de = {_PAD.norm(x['raw']): (x.get('pais') or '').strip()
                    for x in _PAD.cargar()}
         import espejo_t1 as _EJ
-        DE_1V1, NAC, INT = clasificar_duelos(_EJ.fuente('1v1', 'pool competitivo'), pais_de)
+        # 🏁 sólo los de la temporada, como los Duelos (`espejo_t1.solo_temporada()`)
+        DE_1V1, NAC, INT = clasificar_duelos(_EJ.fuente('1v1', 'pool competitivo', temporada=True), pais_de)
         # 🤝 y los cruces de los triples, para el requisito de País (ver `cruces_triples()`)
         try:
             with open(os.path.join(RAIZ, 'datos', 'llaves_t1.json'), encoding='utf-8') as _f:
@@ -504,7 +505,8 @@ def main():
                     _al = {norm(a): v for a, v in (json.load(_f).get('alias') or {}).items()}
             except (OSError, ValueError):
                 _al = {}
-            TRI = cruces_triples(_ll, pais_de, _al)
+            import llaves_web as _LW
+            TRI = cruces_triples(_LW.de_la_temporada(_ll), pais_de, _al)
             print('   los triples suman cruces a %d persona(s)' % sum(1 for v in TRI.values() if v[0] or v[1]))
         except (OSError, ValueError) as e:
             print('   ⚠️ sin los triples (%s): el requisito de País cuenta sólo duelos' % str(e)[:60])
@@ -546,8 +548,8 @@ def main():
     # una sola definición del Score y de las cinco dimensiones.
     import espejo_t1 as _EJ
     import rankings as _RK
-    _res = _EJ.fuente('Resultados', 'pool competitivo')
-    _uno = _EJ.fuente('1v1', 'pool competitivo')
+    _res = _EJ.fuente('Resultados', 'pool competitivo', temporada=True)
+    _uno = _EJ.fuente('1v1', 'pool competitivo', temporada=True)
     _ag = _RK.agregar(_res, _uno)
     _por_pts = sorted(_ag.items(), key=lambda kv: -int(kv[1].get('Puntos') or 0))
     _orden = {k: i for i, (k, _v) in enumerate(_por_pts, 1)}

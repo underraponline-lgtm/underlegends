@@ -231,13 +231,14 @@ def arranque(temp=None, base=BASE):
 
 def arranque_de(de, base=BASE, divisiones=None, llaves=None):
     """`{clave: puntos}` con los que arranca la temporada que viene después de `de`. Sin ELO de temporada en `de` (la
-    T1), desde el piso de la piedra más alta de sus divisiones (`datos/divisiones.json` → `mejor`); con él, el reinicio
+    T1), desde el piso de la piedra más alta de sus divisiones (`datos/divisiones.json` → `mejor_fin`, la que tenía al
+    cerrar: lo que subió en la pretemporada no cuenta; sin ella, `mejor`); con él, el reinicio
     según cómo terminó cada uno y su piedra más alta. Sólo los que arrancan arriba de 0."""
     import competencias as CO
     if not prendido(de):
         d = divisiones if divisiones is not None else _leer(os.path.join(base, 'datos', 'divisiones.json'))
         out = {}
-        for q, e in (d.get('mejor') or {}).items():
+        for q, e in ((d['mejor_fin'] if 'mejor_fin' in d else d.get('mejor')) or {}).items():
             k, x = CO.norm(q), primera_vez(e)
             if k and x > out.get(k, 0.0):
                 out[k] = x
@@ -515,6 +516,8 @@ def _self_check():
     ok([primera_vez(e) for e in (17, 15, 12, 9, 6, 0)] == [210.0, 210.0, 135.0, 65.0, 0.0, 0.0],
        'la primera vez, desde el piso de la piedra más alta de las divisiones de la T1')
     import competencias as CO
+    ok(arranque_de('t1', divisiones={'mejor': {'Oasis': 16}, 'mejor_fin': {'Oasis': 12}})
+       == arranque_de('t1', divisiones={'mejor': {'Oasis': 12}}), '🏁 la piedra que cuenta es la del cierre, no la de enero')
     ar = arranque_de('t1', divisiones={'mejor': {'Oasis': 16, 'Bea': 12, 'Cid': 9, 'Dan': 6}})
     ok(ar == {CO.norm('Oasis'): 210.0, CO.norm('Bea'): 135.0, CO.norm('Cid'): 65.0},
        'el arranque de la T2: Mítico a Rubí I, Diamante a Zafiro I, Rubí a Jade I; el resto en 0 y no se anota')

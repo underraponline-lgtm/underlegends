@@ -132,6 +132,54 @@ def arranque(cual=None):
     return _medianoche_et(ini).strftime('%Y-%m-%dT%H:%M:%S+00:00') if ini else ''
 
 
+def fin(cual=None):
+    """🏁 EL CIERRE: el instante —ISO, en UTC— desde el que lo que se compita ya NO suma a la temporada. `''` si no hay.
+
+    🔑 Dlx, 25/12/2026: enero es pretemporada, y desde el 01/01/2027 a las 00:00 ET nada suma a la T1. Hasta ese día el
+    único límite era `INICIO`, el de abajo: la T1 seguía sumando sola hasta que alguien cambiara `ACTUAL` a mano.
+
+    ES LA MISMA REGLA QUE `INICIO`: manda cuándo se PUBLICÓ la llave. La que se publicó el 31 y terminó pasada la
+    medianoche cuenta; una de diciembre que se corrige en enero también, porque su mensaje sigue siendo el de diciembre.
+
+    ⚠️ NO MIRA LA HORA DE AHORA, sólo la de cada evento. Por eso antes del cierre no cambia nada y no hay que prenderlo.
+    ⚠️ UN SOLO LUGAR: sale de `FECHAS`, y quien suma algo a la temporada pregunta acá (`cuenta()`), no escribe la fecha.
+    ⚠️ LO QUE NO SUMA IGUAL SE GUARDA Y SE VE: el evento, los Puntos de Tienda, el ELO histórico y las insignias siguen.
+    """
+    import datetime as _dt
+    ultimo = (FECHAS.get(cual or ACTUAL) or ('', ''))[1]
+    if not ultimo:
+        return ''
+    otro = (_dt.date.fromisoformat(ultimo) + _dt.timedelta(days=1)).isoformat()
+    return _medianoche_et(otro).strftime('%Y-%m-%dT%H:%M:%S+00:00')
+
+
+def instante(t):
+    """`t` como fecha en UTC: ya lo es, o viene en ms (los de Discord) o en ISO. `None` si no se entiende."""
+    import datetime as _dt
+    if t is None or t == '' or isinstance(t, bool):
+        return None
+    if isinstance(t, (int, float)):
+        return _dt.datetime.fromtimestamp(t / 1000.0, _dt.timezone.utc)
+    if not isinstance(t, _dt.datetime):
+        try:
+            t = _dt.datetime.fromisoformat(str(t).replace('Z', '+00:00'))
+        except ValueError:
+            return None
+    return t if t.tzinfo else t.replace(tzinfo=_dt.timezone.utc)
+
+
+def cuenta(t, cual=None):
+    """¿Lo que pasó en `t` (ver `instante()`) es de antes del cierre de la temporada? Sin fecha, sí: como hasta ahora."""
+    f, t = fin(cual), instante(t)
+    return not f or t is None or t < instante(f)
+
+
+def cerro(ahora=None, cual=None):
+    """¿Ya pasó el cierre?"""
+    f = fin(cual)
+    return bool(f) and instante(ahora or _ahora()) >= instante(f)
+
+
 def _ahora():
     import datetime as _dt
     return _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S+00:00')
@@ -283,6 +331,17 @@ def mal_fechas():
          and inicio('2026-12-31T23:00:00+00:00') == INICIO_PRUEBA),
         ('en invierno la medianoche del este es a las 05:00 UTC',
          _medianoche_et('2027-01-15').strftime('%H') == '05'),
+        ('🏁 la T1 cierra el 01/01/2027 a las 00:00 ET',
+         fin('t1') == '2027-01-01T05:00:00+00:00'),
+        ('lo del 31/12 a las 23:59:59 ET suma, y lo del 01/01 a las 00:00 ET ya no',
+         cuenta('2027-01-01T04:59:59Z', 't1') and not cuenta('2027-01-01T05:00:00Z', 't1')),
+        ('el instante puede venir en ms, en ISO o como fecha, y sin fecha suma como siempre',
+         cuenta(1798779599000, 't1') and not cuenta(1798779600000, 't1')
+         and not cuenta(_medianoche_et('2027-01-01'), 't1') and cuenta(None, 't1') and cuenta('', 't1')),
+        ('una temporada sin fechas no cierra nunca',
+         fin('t99') == '' and cuenta('2031-01-01T00:00:00Z', 't99') and not cerro('2031-01-01T00:00:00Z', 't99')),
+        ('y `cerro()` cambia en ese mismo instante',
+         not cerro('2027-01-01T04:59:59+00:00', 't1') and cerro('2027-01-01T05:00:00+00:00', 't1')),
     ]
     mal = 0
     for que, ok in casos:

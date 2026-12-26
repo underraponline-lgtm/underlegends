@@ -3888,13 +3888,15 @@ def para_kv(web):
     return {'lista': lista}
 
 
-def duelos(desde=None, ruta=None, ps=None, r=None):
-    """Para `rankings.agregar()`: `[(instante, a, b, ganador)]` de todas las ligas, con resultado y desde `desde`. Con
+def duelos(desde=None, ruta=None, ps=None, r=None, hasta=None):
+    """Para `rankings.agregar()`: `[(instante, a, b, ganador)]` de todas las ligas, con resultado, desde `desde` y antes de
+    `hasta` (🏁 el cierre de la temporada, `comun/temporada.fin()`). Con
     el nombre de ESE servidor (`por_servidor()`): el «FORCE» de Urban es ForceGP y cuenta en sus duelos.
     `r`: nombre → el de la Lista (`rankings.duelos_de_ligas()` le pasa el del motor). Con él, la batalla cuyas dos
     puntas dan la misma persona no es un duelo (`contra_si()`): «CRIZJ vs PIPAS» (FMS Perú, 13/10) le daba a CrisZJ
     dos jugados y uno ganado contra sí mismo."""
     out = []
+    tope = dt.datetime.fromisoformat(str(hasta).replace('Z', '+00:00')) if hasta else None
     ps = por_servidor() if ps is None else ps
     # 🤝 las ligas de un servidor que no suma no cuentan como duelos (`bot/tiers.py`: «el Tier 2 no suma»; desde el
     # 20/10/2026, el beneficio `duelos` de cada servidor)
@@ -3915,6 +3917,8 @@ def duelos(desde=None, ruta=None, ps=None, r=None):
             try:
                 ti = dt.datetime.fromisoformat(t.replace('Z', '+00:00'))
             except ValueError:
+                continue
+            if tope and ti >= tope:
                 continue
             pa, pb = fin(a), fin(b)
             # 🪞 nadie pelea contra sí mismo: con un AKA de más, ese duelo no es de nadie (`contra_si()`)
@@ -4600,11 +4604,15 @@ def _self_check_contra_si(ok):
                     json.dump({'ligas': {'fms-peru': {'n': 'FMS Perú', 'sv': 'DDF', 'batallas': fp}}}, f, ensure_ascii=False)
                 with contextlib.redirect_stdout(io.StringIO()):
                     du, du0 = duelos(ruta=ruta, ps={}, r=hoy), duelos(ruta=ruta, ps={})
+                    _ts = sorted(x[0] for x in du0)
+                    dh = duelos(ruta=ruta, ps={}, hasta=_ts[-1].isoformat()), duelos(ruta=ruta, ps={}, hasta='2027-01-01T05:00:00+00:00')
         finally:
             _TI.sin = _sin
         ok(len(du0) == 18 and len(du) == 17 and not [x for x in du if clave(x[1]) == clave(x[2])]
            and sum(1 for x in du if 'CrisZJ' in x[1:3]) == 12 and sum(1 for x in du if x[3] == 'CrisZJ') == 4,
            'en los duelos tampoco: 17 de 18, y CrisZJ 4 ganados de 12 en vez de 5 de 14', str(len(du)))
+        ok(len(dh[0]) == sum(1 for t in _ts if t < _ts[-1]) and dh[1] == du0,
+           '🏁 `hasta` deja afuera lo de ese instante en adelante, y con el cierre de la T1 no saca nada de octubre')
         # 📣 y la punta y el invicto del muro (`_hitos_de()`): cuatro ganadas y la de contra sí mismo no son cinco
         cuatro = [[str(i), '2026-10-0%dT20:00:00Z' % i, 1, 'CRISZJ', x, 'CRISZJ', 'directa', '']
                   for i, x in enumerate(('NEXUS', 'DOMINICK', 'DREXX', 'FISICS'), 1)]

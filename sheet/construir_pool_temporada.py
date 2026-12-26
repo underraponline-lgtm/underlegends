@@ -351,7 +351,7 @@ def _calcular_scores(dentro):
     try:
         import espejo_t1 as EJ
         from competitivo import calcular
-        res = EJ.fuente('Resultados', 'pool temporada')
+        res = EJ.fuente('Resultados', 'pool temporada', temporada=True)
         for quien, v in calcular(res).items():
             dentro[norm(quien)] = v.get('score') or 0.0
         print('   ⚠️ la vitrina no dio Scores (puerta de 10 ev): '

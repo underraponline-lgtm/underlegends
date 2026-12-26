@@ -464,14 +464,18 @@ def _de_temporada(d, temp):
 
 def suma(d=None, temp=None, canon=None, es_troll=None):
     """`{persona: puntos}` de Temporada de la temporada `temp` (la de ahora si no viene). Con el nombre canónico
-    (`canon`, el de la vitrina) y sin los troll."""
+    (`canon`, el de la vitrina) y sin los troll. 🏁 Sólo las fechas de antes del cierre (`comun/temporada.cuenta()`): la
+    de enero paga la Tienda (`tienda()`) y no suma a la temporada que terminó."""
     import multiplicadores as MU
+    from comun import temporada as T
     d = leer() if d is None else d
     temp = MU.temporada_actual() if temp is None else temp
     canon = canon or (lambda x: x)
     es_troll = es_troll or (lambda x: False)
     out = {}
     for f in _de_temporada(d, temp):
+        if not T.cuenta(f.get('t')):
+            continue
         for q, e in _de_fecha(f).items():
             q = canon(q)
             if q and not es_troll(q):
@@ -726,6 +730,12 @@ def _self_check():
     ok(r['MOLUSCO'].get('persona') == 'Molusco' and r['MOLUSCO'].get('como') == 'nombre' and r['MOLUSCO'].get('did') == '107',
        'sin rima, el nombre alcanza (Molusco), y la Tienda va a su Discord de la Lista', r['MOLUSCO'])
     ok({x[1] for x in sin} >= {'PERFUME CHAKAL', 'MONY RAP'}, 'lo que no se resolvió se informa', sin)
+    # 🏁 el cierre de la temporada
+    _wd = lambda t: {'fechas': {'9': {'n': 9, 't': t, 'temp': 't1', 'res': [  # noqa: E731
+        {'p': 1, 'n': 'LVEL', 'pts': 3, 'persona': 'Lvel', 'did': '101'}]}}}
+    ok(suma(_wd('2027-01-01T04:59:59Z'), 't1') == {'Lvel': paga(1)[0]} and suma(_wd('2027-01-01T05:00:00Z'), 't1') == {}
+       and len(tienda(_wd('2027-01-01T05:00:00Z'), 't1')) == 1,
+       '🏁 una fecha del 31/12 suma a la Temporada; una del 01/01 no, y paga la Tienda igual')
     # el choque y la bandera
     fs2 = {9: {'fecha': '9', 'n': 9, 't': '2026-10-20T00:00:00Z', 'res': [
         {'p': 1, 'n': 'KRISH', 'b': ['es'], 'pts': 3, 'cuenta': '101', 'cn': False},

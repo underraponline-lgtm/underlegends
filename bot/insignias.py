@@ -414,7 +414,7 @@ def _datos():
         pool = json.load(f) or []
     idx = {MU._clave_persona(p.get('raw'), p.get('cc')): p.get('raw') for p in pool if p.get('raw')}
     raw_de = lambda nombre: idx.get(MU._clave_persona(nombre))
-    mw = MW.suma()[0]
+    mw = MW.suma(todo=True)[0]                           # 🏁 las insignias no son de la temporada: siguen después del cierre
     reyes = set()
     for per in MW.periodos(MW.leer()):
         for b in per.get('buscados') or []:

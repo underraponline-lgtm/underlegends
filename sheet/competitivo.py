@@ -595,7 +595,7 @@ def main():
         return _self_check()
 
     import espejo_t1 as EJ
-    res = EJ.fuente('Resultados', 'competitivo')
+    res = EJ.fuente('Resultados', 'competitivo', temporada=True)
     if not res:
         print('\n   `Resultados` está vacía: no hay de dónde calcular.\n')
         return 0

@@ -932,7 +932,7 @@ def periodos(d):
             if p.get('temporada', 'prueba') == temp]
 
 
-def suma(d=None):
+def suma(d=None, todo=False):
     """Lo de cada uno en la temporada: `({nombre: {pts, caz, czd, sob}}, {evento: cazas})`.
 
     `pts` es lo que cobró: cazando, y la mitad de su recompensa cada vez que
@@ -942,7 +942,15 @@ def suma(d=None):
     columnas Cazó · Cazado · Sobrevivió, y lo que el MW suma a la Temporada
     en las vitrinas (`rankings.sumar_mw()`). Si cada uno contara por su
     lado, un día dirían números distintos.
+
+    🏁 HASTA EL CIERRE (`comun/temporada.cuenta()`): una caza cuenta si la llave en que pasó es de antes, y sobrevivir,
+    si el período terminó antes. El de la semana del cierre termina en enero: sus cazas de diciembre suman y sobrevivirlo
+    no, y así la tabla final queda fija a la medianoche. Los Puntos de Tienda los paga aparte `precios.tienda_mw()`, que
+    no se corta. `todo=True` no corta nada: es para las insignias, que no son de la temporada. Las cazas por evento van
+    siempre todas, porque es lo que muestra cada llave.
     """
+    from comun import temporada as T
+    va = (lambda t: True) if todo else T.cuenta
     d = leer() if d is None else d
     caz, ce = {}, {}
     nuevo = lambda: {'pts': 0, 'caz': 0, 'czd': 0, 'sob': 0}
@@ -954,12 +962,14 @@ def suma(d=None):
                 c = b['caza']
                 ce.setdefault(str(c.get('n')), []).append(
                     [bn, b.get('cn') or '', [real(y['n']) for y in c.get('por') or []]])
+                if not va(c.get('t') or per.get('inicio')):
+                    continue
                 for y in c.get('por') or []:
                     z = caz.setdefault(real(y['n']), nuevo())
                     z['pts'] += y.get('cobra') or 0
                     z['caz'] += 1
                 caz.setdefault(bn, nuevo())['czd'] += 1
-            elif b.get('estado') == 'sobrevivio':
+            elif b.get('estado') == 'sobrevivio' and va(per.get('fin')):
                 z = caz.setdefault(bn, nuevo())
                 z['sob'] += 1
                 z['pts'] += b.get('paga') or 0
@@ -1170,6 +1180,17 @@ def _self_check():
     ok(sm.get('Eli') == {'pts': 5000, 'caz': 1, 'czd': 0, 'sob': 0} and 'Ana' not in sm
        and sm['Cid']['pts'] == 2500 and list(ce) == ['7'],
        'la cuenta de la temporada: lo de la prueba no entra, y sobrevivir también paga')
+    # 🏁 el cierre: la semana del 28/12 termina el 04/01
+    _cz = lambda n, por, t: {'n': n, 'cn': 'El Rey', 'estado': 'cazado',  # noqa: E731
+                             'caza': {'n': 7, 't': t, 'por': [{'n': por, 'cobra': 1000}]}}
+    dc = {'actual': dict(per('t1', [_cz('Ana', 'Eli', '2027-01-01T04:59:59Z'), _cz('Bea', 'Fer', '2027-01-01T05:00:00Z'),
+                                    {'n': 'Cid', 'estado': 'sobrevivio', 'paga': 2500}]),
+                         inicio='2026-12-28T16:00:00Z', fin='2027-01-04T16:00:00Z')}
+    sc, cc_ = suma(dc)
+    st = suma(dc, todo=True)[0]
+    ok(sc == {'Eli': {'pts': 1000, 'caz': 1, 'czd': 0, 'sob': 0}, 'Ana': {'pts': 0, 'caz': 0, 'czd': 1, 'sob': 0}}
+       and len(cc_['7']) == 2 and st['Fer']['caz'] == 1 and st['Cid']['sob'] == 1,
+       '🏁 cazar el 31/12 a las 23:59 ET suma, el 01/01 a las 00:00 ya no; las insignias (`todo`) siguen')
     # 🎯 las condiciones (06/12/2026)
     evc = {'sv': 'FFA', 'rondas': [[([['A'], ['B']], {'A'}, ''), ([['C'], ['D']], {'C'}, '')],
                                    [([['A'], ['C']], {'C'}, '')]]}

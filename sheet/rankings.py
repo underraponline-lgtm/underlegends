@@ -788,7 +788,8 @@ def duelos_de_ligas():
         from comun import temporada as _T
         desde = str(getattr(_T, 'INICIO', '') or '')[:10]
         r, _n = _MO._resolvedor()
-        return _LI.duelos(desde + 'T00:00:00Z' if desde else None, r=r)
+        # 🏁 y hasta el cierre de la temporada: una batalla de liga de enero no es un duelo de la T1
+        return _LI.duelos(desde + 'T00:00:00Z' if desde else None, r=r, hasta=_T.fin())
     except Exception as e:                                # noqa: BLE001
         print('   ⚠️ sin los duelos de las ligas (%s)' % str(e)[:80])
         return []
@@ -1459,6 +1460,24 @@ def sumar_precios(ag, suma=None):
     return tocadas
 
 
+def todas_las_filas():
+    """`(filas, duelos)` como los deja `agregar()`, con TODOS los eventos: también los de después del cierre.
+
+    🏁 Con la temporada cerrada la tabla se calcula sin los de enero (`espejo_t1.solo_temporada()`), pero lo de la semana
+    no es de la tabla: quién vuelve a jugar, las divisiones, las misiones y los tiers de las crews. Con las filas cortadas,
+    en enero no jugaría nadie y todas las crews bajarían de tier cada lunes. Mientras nada se corte son las mismas filas que
+    dejó la tabla, y no se recalcula nada. Deja `agregar.filas` y `agregar.duelos` como estaban."""
+    import espejo_t1 as EJ
+    antes = getattr(agregar, 'filas', None) or [], getattr(agregar, 'duelos', None)
+    res, uno = EJ.fuente('Resultados', 'rankings'), EJ.fuente('1v1', 'rankings')
+    if len(EJ.solo_temporada(res)) == len(res) and len(EJ.solo_temporada(uno)) == len(uno):
+        return antes
+    agregar(res, uno)
+    out = agregar.filas, agregar.duelos
+    agregar.filas, agregar.duelos = antes
+    return out
+
+
 def _semanales(filas):
     """🏟️ Las divisiones de la semana (`bot/divisiones.py`) y 🎯 las misiones (`bot/misiones.py`). Nunca frenan la
     vitrina. Corre también con `Resultados` vacía: es el día que arranca una temporada (ver `--escribir`)."""
@@ -1815,7 +1834,9 @@ def tabla_nueva():
     """
     import espejo_t1 as EJ
     # ✋ con los ajustes a mano para los Puntos (`sheet/ajustes_mano.py`); todo lo demás, sólo los eventos jugados
-    res_aj, uno = EJ.fuente('Resultados', 'rankings', ajustes=True), EJ.fuente('1v1', 'rankings')
+    # 🏁 y sólo lo que suma a la temporada: lo publicado después del cierre no (`espejo_t1.solo_temporada()`)
+    res_aj = EJ.fuente('Resultados', 'rankings', ajustes=True, temporada=True)
+    uno = EJ.fuente('1v1', 'rankings', temporada=True)
     res = _AJ.sin_ajustes(res_aj)
     avisos = []
     if not res:
@@ -2862,7 +2883,9 @@ def escribir_todas(dry=True):
     """
     import espejo_t1 as EJ
     # ✋ con los ajustes a mano para los Puntos (`sheet/ajustes_mano.py`); todo lo demás, sólo los eventos jugados
-    res_aj, uno = EJ.fuente('Resultados', 'rankings', ajustes=True), EJ.fuente('1v1', 'rankings')
+    # 🏁 y sólo lo que suma a la temporada, como `tabla_nueva()`
+    res_aj = EJ.fuente('Resultados', 'rankings', ajustes=True, temporada=True)
+    uno = EJ.fuente('1v1', 'rankings', temporada=True)
     res = _AJ.sin_ajustes(res_aj)
     # los mismos Puntos que la Temporada: con multiplicadores y MW
     ag = agregar_temporada(res_aj, uno)
@@ -3448,6 +3471,29 @@ def _self_check():
     mal += not ok
     print('   %s el multiplicador de la semana: sólo si se lo pide (el Competitivo ve %s, la '
           'Temporada %s)' % ('✅' if ok else '🔴', crudo['Ana']['Puntos'], doble['Ana']['Puntos']))
+    # 🏁 el cierre de la temporada: la tabla sin lo de enero, y lo de la semana (`todas_las_filas()`) con todo
+    import espejo_t1 as _EJc
+    t0 = 1798779600000                                   # el 01/01/2027 a las 00:00 ET
+    resc = [[1, '31/12', 'FFA', '16+', 'Ana', 'ar', 'Campeón', 10000, '', 0, ''],
+            [2, '01/01', 'FFA', '16+', 'Ana', 'ar', 'Campeón', 10000, '', 0, ''],
+            [2, '01/01', 'FFA', '16+', 'Beto', 'ar', 'Subcampeón', 7500, '', 0, '']]
+    unoc = [[1, '31/12', 'FFA', 'Final', 'Ana', 'Beto', 'Ana', '', ''], [2, '01/01', 'FFA', 'Final', 'Ana', 'Beto', 'Ana', '', '']]
+    insc = {1: t0 - 1000, 2: t0}
+    _fuente0, _solo0 = _EJc.fuente, _EJc.solo_temporada
+    _EJc.solo_temporada = lambda f, cual=None, instantes=None: _solo0(f, 't1', insc)
+    _EJc.fuente = lambda h, *a, **k: resc if h == 'Resultados' else unoc
+    try:
+        agc = agregar(_solo0(resc, 't1', insc), _solo0(unoc, 't1', insc), instantes=insc, faltas=[])
+        antes_f = agregar.filas
+        tf, td = todas_las_filas()
+        ok = (agc['Ana']['Puntos'] == 10000 and agc['Ana']['Ev'] == 1 and agc['Ana']['_duelos'] == '1/1'
+              and 'Puntos' not in agc.get('Beto', {}) and len(antes_f) == 1 and agregar.filas is antes_f
+              and [x[0] for x in tf] == [1, 2, 2] and len(td) == 2)
+    finally:
+        _EJc.fuente, _EJc.solo_temporada = _fuente0, _solo0
+    mal += not ok
+    print('   %s 🏁 lo del 31/12 a las 23:59 ET suma, lo del 01/01 a las 00:00 no, y las divisiones y las crews lo ven igual'
+          % ('✅' if ok else '🔴'))
     # 🔑 lo de cada servidor, separado (la carta de Servidor, 03/10/2026): Ana campeona en SR y subcampeona en FFA,
     # con un duelo ganado en SR; Beto sólo en FFA. Cada servidor con lo suyo, y el OVR contra los topes de la temporada
     resp = [[1, '27/09', 'SR', '4-7', 'Ana', 'ar', 'Campeón', 3000, '', 0, ''],
@@ -3768,9 +3814,11 @@ def main():
             return 0
 
         # 🗺️ quién vuelve a jugar, con las mismas filas: no se lee nada más
-        escribir_retencion(getattr(agregar, 'filas', None) or [], getattr(agregar, 'duelos', None))
+        # 🏁 con las de después del cierre también: ver `todas_las_filas()`
+        _filas, _duelos = todas_las_filas()
+        escribir_retencion(_filas, _duelos)
         # 🏟️ las divisiones y 🎯 las misiones de la semana, también con las mismas filas
-        _semanales(getattr(agregar, 'filas', None) or [])
+        _semanales(_filas)
 
         # 🔴 TRES PUERTAS ANTES DE TOCAR UNA HOJA PÚBLICA, y cada una
         # tapa una forma distinta de romperla sin que nada falle.
@@ -3963,7 +4011,8 @@ def main():
         from escribir import Hoja
         print('\n══ EL REGISTRO CRUDO CONTRA LA VITRINA ══\n')
         import espejo_t1 as _EJ
-        res, uno = _EJ.fuente('Resultados', 'rankings --comparar', ajustes=True), _EJ.fuente('1v1', 'rankings --comparar')
+        res = _EJ.fuente('Resultados', 'rankings --comparar', ajustes=True, temporada=True)
+        uno = _EJ.fuente('1v1', 'rankings --comparar', temporada=True)
         print('   `Resultados` %d filas · `1v1` %d filas' % (len(res), len(uno)))
         if not res:
             print('\n   🔴 El registro crudo está VACÍO, así que la vitrina')

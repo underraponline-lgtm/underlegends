@@ -409,11 +409,33 @@ def correr(filas, ahora=None, aplicar=False):
         if _temporada():
             # 🪨 sólo desde la T2: lo que mide cada piedra (ya no son todas de 50), de qué ELO salen y el histórico
             out.update(anchos=list(an), escalera='temporada', historico=getattr(elo_al, 'historico', None) or {})
+        cierre = mejor_al_cierre(filas, semanas, ahora) if _PRUEBA is None else None
+        if cierre is not None:
+            out['mejor_fin'] = cierre
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
             json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
             f.write('\n')
     return out
+
+
+def mejor_al_cierre(filas, semanas, ahora, elos=None):
+    """🏁 El escalón más alto de cada uno HASTA EL CIERRE de la temporada, o `None` si todavía no cerró.
+
+    El premio de fin de temporada (`piedra_fin()`) sale de acá y no de `mejor`: el Ranking ELO sigue moviéndose en enero, y
+    el que llega a Mítico el 10/01 no lo hizo en la T1. La última semana, que cierra el lunes de enero, cuenta con el ELO
+    de la medianoche del 31. `elos`: la fábrica de `elo_al` (el self-check)."""
+    from comun import temporada as T
+    import multiplicadores as MU
+    if not T.cerro(ahora):
+        return None
+    fin_t = fin_temporada()
+    ult = MU.periodo(fin_t - dt.timedelta(seconds=1))[0]
+    elo_al, raw_de = (elos or (_elo_temporada_de if _temporada() else _elo_de))(filas, fin_t)
+    sig = (dt.date.fromisoformat(ult) + dt.timedelta(days=7)).isoformat()
+    c = calcular({s: v for s, v in semanas.items() if s <= ult}, sig,
+                 lambda s: elo_al(None if s is None or s >= ult else s), raw_de)
+    return c.get('mejor') or {}
 
 
 def _elo_de(filas, ahora):
@@ -453,9 +475,12 @@ def _elo_temporada_de(filas, ahora):
         if f[3]:
             raw_de.setdefault(CO.norm(f[3]), f[3])
     lunes = _lunes_desde(_corte(), MU.periodo(ahora)[0])
+    # 🏁 al calcular el cierre (`mejor_al_cierre()`), «ahora» es la medianoche en que terminó: nada de lo de después
+    from comun import temporada as T
+    hasta = dt.date.fromisoformat(T.FECHAS[T.ACTUAL][1]) + dt.timedelta(days=1) if ahora == fin_temporada() else None
     # 🧪 la prueba en sombra: desde su día y todos en 0 (Dlx: «todos inician de 0 ahora»), sin el arranque de nadie
     desde, arr = (_PRUEBA, {}) if _PRUEBA is not None else (ET.inicio(), ET.arranque())
-    r = ET.calcular(ET.todas_las_llaves(), desde=desde, arranque=arr,
+    r = ET.calcular(ET.todas_las_llaves(), desde=desde, arranque=arr, hasta=hasta,
                     cortes=[dt.date.fromisoformat(s) + dt.timedelta(days=7) for s in lunes])
     ya = {k: {'elo': int(round(v['pts'])), 'n': v['n'], 'h': v['h']} for k, v in r['temp'].items()}
 
@@ -511,22 +536,21 @@ def leer(ruta=None):
 
 def fin_temporada(cual=None):
     """El instante en que termina la temporada (la medianoche ET del día después del último), o `None` si no se sabe."""
-    import datetime as _dt
     from comun import temporada as T
-    f = T.FECHAS.get(cual or T.ACTUAL)
-    if not f:
-        return None
-    return T._medianoche_et((_dt.date.fromisoformat(f[1]) + _dt.timedelta(days=1)).isoformat())
+    return T.instante(T.fin(cual))                       # 🏁 un solo lugar: `comun/temporada.fin()`
 
 
 def piedra_fin(d, ahora=None):
     """`{quien: piedra}` (0 Hierro … 5 Mítico, de abajo arriba) de la temporada que TERMINÓ; `{}` antes de que termine.
-    Sale de `mejor`, el escalón más alto: el que llegó a Mítico y cayó a Diamante cobra Mítico."""
+    Sale de `mejor_fin`, el escalón más alto hasta el cierre (`mejor_al_cierre()`): el que llegó a Mítico y cayó a
+    Diamante cobra Mítico, y lo que alguien suba en enero no cambia lo que cobra. Sin él todavía, de `mejor`."""
     fin = fin_temporada()
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
     if fin is None or ahora < fin:
         return {}
-    return {q: min(len(PIEDRAS) - 1, int(e) // 3) for q, e in ((d or {}).get('mejor') or {}).items()}
+    d = d or {}
+    return {q: min(len(PIEDRAS) - 1, int(e) // 3)
+            for q, e in ((d['mejor_fin'] if 'mejor_fin' in d else d.get('mejor')) or {}).items()}
 
 
 def tienda(d, dids, ahora=None):
@@ -672,6 +696,17 @@ def _self_check():
     fin_t = fin_temporada()
     dm = {'mejor': {'m': 16, 'h': 1, 'z': 7}}
     ok(not piedra_fin(dm, fin_t - dt.timedelta(minutes=1)), 'antes de que termine la temporada, no paga nada')
+    ok(piedra_fin(dict(dm, mejor_fin={'m': 13}), fin_t) == {'m': 4} and piedra_fin({'mejor': {'m': 16}, 'mejor_fin': {}}, fin_t) == {},
+       '🏁 al terminar manda `mejor_fin`, lo de antes del cierre: subir en enero no cambia lo que se cobra')
+    # 🏁 el cierre: Ana está en 1040 al empezar la última semana, en 1101 a la medianoche del 31 y en 1160 en enero
+    _pide = []
+
+    def _fab(_filas, _hasta):
+        _pide.append(_hasta)
+        return (lambda s: {'ana': {'elo': 1101 if s is None else 1160 if s > '2026-12-28' else 1040, 'n': 20}}), {'ana': 'Ana'}
+    ok(mejor_al_cierre([], {}, fin_t - dt.timedelta(seconds=1), _fab) is None and not _pide, 'antes del cierre no se calcula nada')
+    ok(mejor_al_cierre([], {}, fin_t + dt.timedelta(days=9), _fab) == {'Ana': escalon(1, subnivel(1101, 1))} and _pide == [fin_t],
+       'después, el escalón más alto hasta la medianoche del 31, con el ELO de ese instante y nunca el de enero')
     tf = tienda(dm, {'m': '1', 'h': '2', 'z': '3'}, fin_t + dt.timedelta(minutes=1))
     ok(tf.get('fin:t1:m', [0, 0])[1] == PREMIO_FIN[5] and tf.get('fin:t1:z', [0, 0])[1] == PREMIO_FIN[2]
        and 'fin:t1:h' not in tf, 'al terminar: Mítico 3.500, Zafiro 600, Hierro nada (paga 0)')

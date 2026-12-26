@@ -260,16 +260,24 @@ def _umbral_de(fases):
     return 2 if (max(t) if t else 0) <= 8 else 4
 
 
-def rachas(pool, evs, estado=None, validas=None, ahora=None, cobra_desde=RACHA_DESDE):
+def rachas(pool, evs, estado=None, validas=None, ahora=None, cobra_desde=RACHA_DESDE, cerrada=None):
     """🔥 Las rachas con precio. Devuelve `(resultado, estado_nuevo)`: `resultado` es `{'activas': [{cabeza, racha,
     maxima, monto}], 'cobradas': [...]}` y `estado_nuevo` lo que se guarda en `ESTADO_RACHAS`.
 
     Las activas salen del pool: la racha oficial de cada uno (`racha_act`) y su mejor (`racha`). Las cobradas se
     ACUMULAN: en cada evento nuevo (que no esté en `vistos`, desde `cobra_desde`), quien en la foto de la vuelta anterior
     tenía `RACHA_MIN` o más y no llegó a la fase de la racha, la cortó; cobra quien lo eliminó ahí
-    (`most_wanted.primera_derrota()`). Sólo cabezas `validas`, en eventos de 8 o más. Pura."""
+    (`most_wanted.primera_derrota()`). Sólo cabezas `validas`, en eventos de 8 o más. Pura.
+
+    🏁 CON LA TEMPORADA CERRADA (`cerrada`; sin pasarla, `comun/temporada.cerro()`) EL POOL YA NO SE ENTERA de que una
+    racha se cortó: lo de enero no entra ahí. Sin anotarlo, la misma racha pagaría otra vez en cada evento que esa persona
+    pierda. Queda en `cortadas` con lo que decía el pool ese día, y vale 0 hasta que el pool diga otra cosa."""
     import most_wanted as MW
+    from comun import temporada as T
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
+    cerrada = T.cerro(ahora) if cerrada is None else cerrada
+    cortadas = {k: list(v) for k, v in (est_cortadas(estado) if cerrada else {}).items()}
+    del_pool = {p['raw']: [int(p.get('racha_act') or 0), int(p.get('racha') or 0)] for p in pool if p.get('raw')}
     desde_cobro = _de_iso(cobra_desde) if cobra_desde else None
     est = dict(estado or {})
     foto = {k: list(v) for k, v in (est.get('foto') or {}).items()}
@@ -289,13 +297,16 @@ def rachas(pool, evs, estado=None, validas=None, ahora=None, cobra_desde=RACHA_D
             if _llego(f) <= umbral or n < RACHA_MIN or (validas is not None and raw not in validas):
                 continue
             foto[raw] = [0, mx]                          # cortada: otro evento nuevo de esta misma vuelta no cobra de nuevo
+            if cerrada and raw in del_pool:
+                cortadas[raw] = del_pool[raw]
             caz = MW.primera_derrota(ev, raw)
             if caz:
                 m = monto_racha(n, mx)
                 cobradas.append({'cabeza': raw, 'racha': n, 'maxima': mx, 'monto': m, 'por': repartir(m, caz),
                                  'ev': {'n': ev['n'], 'nombre': ev['nombre'], 'sv': ev['sv'], 't': _iso(ev['t'])}})
     # la foto nueva: lo que dice el pool ahora (después de esos eventos)
-    nueva = {p['raw']: [int(p.get('racha_act') or 0), int(p.get('racha') or 0)] for p in pool if p.get('raw')}
+    cortadas = {k: v for k, v in cortadas.items() if del_pool.get(k) == v and v[0]}
+    nueva = {k: ([0, v[1]] if k in cortadas else v) for k, v in del_pool.items()}
     activas = []
     if not (desde_cobro and ahora < desde_cobro):        # antes no se muestra: un precio que no se puede cobrar es una trampa
         activas = [{'cabeza': k, 'racha': a, 'maxima': mx, 'monto': monto_racha(a, mx)} for k, (a, mx) in nueva.items()
@@ -304,7 +315,13 @@ def rachas(pool, evs, estado=None, validas=None, ahora=None, cobra_desde=RACHA_D
     estado_nuevo = {'_leeme': ('Las rachas con precio (bot/precios.py, Dlx 06/12/2026): la foto de la racha oficial de cada '
                                'uno en la vuelta anterior, los eventos ya mirados y lo cobrado. Lo guarda bot/ci/guardar.sh.'),
                     'foto': nueva, 'vistos': sorted(vistos), 'cobradas': cobradas}
+    if cortadas:
+        estado_nuevo['cortadas'] = cortadas
     return {'activas': activas, 'cobradas': cobradas}, estado_nuevo
+
+
+def est_cortadas(estado):
+    return (estado or {}).get('cortadas') or {}
 
 
 def tienda_rachas(rch, dids):
@@ -412,19 +429,21 @@ def suma(res, desde=None, rch=None):
     """`{rapero: puntos}`: lo cobrado cazando, para la Temporada (Dlx: *«ambos»*).
 
     Sólo lo de la temporada en curso: con `desde` (el arranque), lo cazado
-    antes no cuenta —lo de la prueba se borra—.
+    antes no cuenta —lo de la prueba se borra—. 🏁 Y lo cazado después del
+    cierre (`comun/temporada.cuenta()`) paga la Tienda y no suma acá.
     """
+    from comun import temporada as T
     out = {}
     for x in res:
         if x['e'] != 'cazado':
             continue
-        if desde and _de_iso(x['ev']['t']) < desde:
+        if (desde and _de_iso(x['ev']['t']) < desde) or not T.cuenta(x['ev']['t']):
             continue
         for n, m in x['por']:
             out[n] = out.get(n, 0) + m
     # 🔥 lo cobrado rompiendo rachas, a la Temporada igual que un precio de la Tienda
     for x in (rch or {}).get('cobradas') or []:
-        if desde and _de_iso(x['ev']['t']) < desde:
+        if (desde and _de_iso(x['ev']['t']) < desde) or not T.cuenta(x['ev']['t']):
             continue
         for n, m in x['por']:
             out[n] = out.get(n, 0) + m
@@ -560,6 +579,21 @@ def _prueba_rachas():
         malos.append('lo cobrado va a la billetera de quien la cortó (%s)' % tr)
     if suma([], None, r) != {'Bea': 4700}:
         malos.append('y lo mismo a su Temporada')
+    # 🏁 con la temporada cerrada el pool sigue diciendo que Ana lleva 7: la corta una vez, y el evento siguiente no paga
+    frio = [{'raw': 'Ana', 'racha_act': 7, 'racha': 7}]
+    ene = [dict(ev, n=950 + i, t=_dt.datetime(2027, 1, 3 + i, 1, tzinfo=_dt.timezone.utc)) for i in range(2)]
+    e5 = {'foto': {'Ana': [7, 7]}, 'vistos': [], 'cobradas': []}
+    r5, e6 = rachas(frio, ene[:1], e5, ahora=ene[0]['t'], cobra_desde=None)
+    r6, e7 = rachas(frio, ene, e6, ahora=ene[1]['t'], cobra_desde=None)
+    if len(r5['cobradas']) != 1 or len(r6['cobradas']) != 1 or r6['activas'] or e7.get('cortadas') != {'Ana': [7, 7]}:
+        malos.append('🏁 en enero una racha se cobra una sola vez aunque el pool ya no se mueva (%s)' % r6)
+    if suma([], None, r6) or not tienda_rachas(r6, {'Bea': '123456789012345678'}):
+        malos.append('🏁 y paga la Tienda pero no suma a la Temporada que cerró')
+    r7, e8 = rachas([{'raw': 'Ana', 'racha_act': 3, 'racha': 7}], ene, e7, ahora=ene[1]['t'], cobra_desde=None)
+    if [x['racha'] for x in r7['activas']] != [3] or 'cortadas' in e8:
+        malos.append('🏁 y cuando el pool vuelve a moverse, manda el pool')
+    if 'cortadas' in e2:
+        malos.append('antes del cierre no se anota nada nuevo')
     return malos
 
 
@@ -610,6 +644,9 @@ def _self_check():
     ok(sm == {'Dan': 3000, 'Fer': 500, 'Gus': 500}, 'lo cobrado suma a la Temporada, lo mismo  %s' % sm)
     ok(suma(list(res.values()), desde=h(6)) == {'Fer': 500, 'Gus': 500},
        'y sólo lo de la temporada en curso')
+    _caz = lambda t: [{'e': 'cazado', 'ev': {'t': t}, 'por': [['Dan', 3000]]}]  # noqa: E731
+    ok(suma(_caz('2027-01-01T04:59:59Z')) == {'Dan': 3000} and suma(_caz('2027-01-01T05:00:00Z')) == {},
+       '🏁 lo cazado el 31/12 a las 23:59 ET suma a la Temporada, y lo del 01/01 a las 00:00 ya no')
     po = para_objeto(list(res.values()), {'Dan': '111111111111111111', 'Fer': '222222222222222222'})
     ok(po['r']['1'] == {'e': 'cazado', 't': _ms(h(5)), 'por': [['111111111111111111', 3000]]}
        and po['r']['2']['por'] == [['222222222222222222', 500]] and po['r']['4'] == {'e': 'devuelto', 'por': []}
