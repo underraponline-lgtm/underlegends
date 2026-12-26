@@ -2198,6 +2198,17 @@ def main():
         anuncios += previos
         print('   ⚠️ sin leer: %s — quedan sus %d anuncio(s) de antes'
               % (', '.join(sorted(leer.fallaron)), len(previos)))
+    # ⏰ la hora que el organizador le contestó a ULAYA (bot/hora.js), en su anuncio: antes de guardar, así el calendario y
+    # todo lo que lee `datos/anuncios.json` la tienen sin una segunda fuente. Nunca frena la lectura
+    try:
+        import agenda as _AG
+        import fotos as _F
+        _tok = _F.env('DISCORD_TOKEN', obligatorio=False)
+        n_h = _AG.con_hora_dicha(anuncios, _AG.traer(_tok).get('horas') if _tok else None, (cargar() or {}).get('anuncios'))
+        if n_h:
+            print('   ⏰ %d anuncio(s) con la hora que contestó su organizador' % n_h)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ sin las horas contestadas (%s)' % str(e)[:60])
     print('\n══ EVENTOS ANUNCIADOS ══\n')
     if canales.sin_acceso:
         print('   ⓘ %d servidor(es) sin acceso: el bot no está invitado\n'

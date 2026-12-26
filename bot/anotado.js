@@ -88,34 +88,78 @@ export function pagina(o, quien, valor, ahora = Date.now()) {
  * dos cuentas no dan lo mismo, la hora no es segura.
  * `leer(m, base)` da la hora de ese mensaje contada desde `base` (ISO), o null.
  */
-export function horaEditada(m, original, leer) {
+export function horaEditada(m, original, leer, hc = 0) {
   const ed = m && m.edited_timestamp;
   if (!ed) return { cambio: false, ini: original || 0 };
+  // ⏰ la hora la contestó el organizador (`hc`, bot/hora.js): el anuncio no la dice, así que editarlo por otra cosa no la
+  // borra. Sólo la cambia una hora escrita ahí después de contestar
+  if (hc) {
+    const n = Date.parse(ed) > hc ? leer(m, ed) : null;
+    return n == null || Math.abs(n - original) < MIN ? { cambio: false, ini: original } : { cambio: true, ini: n };
+  }
   const a = leer(m, m.timestamp), b = leer(m, ed);
   if (a != null && original && Math.abs(a - original) < MIN) return { cambio: false, ini: original };
   if (a == null || b == null || Math.abs(a - b) > MIN) return { cambio: true, ini: 0 };
   return { cambio: true, ini: a };
 }
 /** Lo llama `cancelaciones()` con el anuncio que ya trajo de Discord: ni un pedido de más */
-export function mirarAnuncio(o, ev, original, m, leer) {
+export function mirarAnuncio(o, ev, original, m, leer, hc = 0) {
   if (!encendido(o)) return;
-  const h = horaEditada(m, original, leer), hay = una(o, 'SELECT ini FROM anotado_hora WHERE ev = ?', ev);
+  const h = horaEditada(m, original, leer, hc), hay = una(o, 'SELECT ini FROM anotado_hora WHERE ev = ?', ev);
   if (h.cambio ? !!hay && hay.ini === h.ini : !hay) return;
   if (!h.cambio) o.sql.exec('DELETE FROM anotado_hora WHERE ev = ?', ev);
   else o.sql.exec('INSERT OR REPLACE INTO anotado_hora (ev, ini, ed) VALUES (?, ?, ?)', ev, h.ini, Date.parse(m.edited_timestamp) || Date.now());
 }
-/** `{ini, est}`: la hora que vale hoy (0 = no se sabe) y `ok` · `cancelado` · `pausado` */
+/** `{ini, est, de}`: la hora que vale hoy (0 = no se sabe), `ok` · `cancelado` · `pausado`, y de dónde sale: `estado` (lo
+ *  avisó el organizador aparte: también le llega a todo el servidor), `edicion` o `anuncio` */
 export function horaDe(o, ev, original) {
-  if (una(o, 'SELECT 1 AS x FROM cancelados WHERE id = ?', ev)) return { ini: 0, est: 'cancelado' };
+  if (una(o, 'SELECT 1 AS x FROM cancelados WHERE id = ?', ev)) return { ini: 0, est: 'cancelado', de: 'estado' };
   const es = filas(o, 'SELECT tipo, nueva, mas, pub FROM estados WHERE evento = ? ORDER BY pub DESC', ev);
-  if (es.some((x) => x.tipo === 'cancelado')) return { ini: 0, est: 'cancelado' };
+  if (es.some((x) => x.tipo === 'cancelado')) return { ini: 0, est: 'cancelado', de: 'estado' };
   const ed = una(o, 'SELECT ini, ed FROM anotado_hora WHERE ev = ?', ev);
   const u = es.find((x) => x.tipo === 'atrasado' || x.tipo === 'pausado');
   // lo último que se dijo es lo que vale: el mensaje aparte o la edición del anuncio
-  if (ed && (!u || ed.ed > u.pub)) return { ini: ed.ini, est: 'ok' };
-  if (!u) return { ini: original || 0, est: 'ok' };
+  if (ed && (!u || ed.ed > u.pub)) return { ini: ed.ini, est: 'ok', de: 'edicion' };
+  if (!u) return { ini: original || 0, est: 'ok', de: 'anuncio' };
   const ini = u.nueva || (u.tipo === 'atrasado' && u.mas && original ? original + u.mas : 0);
-  return { ini, est: u.tipo === 'pausado' ? 'pausado' : 'ok' };
+  return { ini, est: u.tipo === 'pausado' ? 'pausado' : 'ok', de: 'estado' };
+}
+
+// ═══ quién se bajó ═══════════════════════════════════════════════════════════
+//: «me bajo», «ya no voy», «sácame»: el mensaje entero dice eso. «No puedo entrar al canal» no es bajarse
+const BAJA = new RegExp('^[^\\p{L}]*(?:(?:perd[oó]n|gente|banda|bro|al final|mejor|yo|ya|no)[\\s,]+){0,3}(?:me (?:bajo|salgo|retiro|quito|doy de baja)|' +
+  'b[aá]j[ae]n?me|qu[ií]t[ae]n?me|s[aá](?:ca|que)n?me|no (?:puedo|voy a poder|voy|podr[eé]|participo|compito)(?: (?:ir|estar|participar|competir|llegar))?)' +
+  '(?: (?:hoy|al final|del? evento|de la compe|de la lista|gente|bro|perd[oó]n|por favor|porfa|gracias))*[^\\p{L}]*$', 'iu');
+export const dijoBaja = (t) => { const s = String(t || '').trim().replace(/[\s,.;:!]+/g, ' '); return s.length <= 90 && BAJA.test(s); };
+
+/**
+ * Lo que hay AHORA en los canales de inscripciones de un servidor, con lo que `inscripciones()` ya pidió: `inscritos` se
+ * queda con los mensajes borrados, y sin esto a quien borró el suyo le llegaba igual. `ids` = «autor|hora»; `desde` = desde
+ * cuándo se sabe (el más viejo de los 50). Vale sólo si se leyeron TODOS los canales de ese servidor.
+ */
+export function apuntarLeidas(L, sv, msgs, canales, ahora) {
+  const x = L[sv] || (L[sv] = { t: ahora, canales, ok: 0, desde: 0, ids: new Set() });
+  if (!Array.isArray(msgs)) return;
+  x.ok++;
+  const pub = (m) => Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z');
+  for (const m of msgs) x.ids.add(((m.author && m.author.id) || '') + '|' + pub(m));
+  if (msgs.length >= 50) x.desde = Math.max(x.desde, Math.min(...msgs.map(pub)));
+}
+/** De la lista de un evento, los que se bajaron: `Set` de «autor|msg». `insc`: los mensajes de ese servidor */
+export function bajaron(l, L, insc, ahora) {
+  const fuera = new Set(), k = (y) => y.autor + '|' + y.msg;
+  if (L && L.ok >= L.canales && ahora - L.t < 3 * MIN) {
+    const no = l.filter((y) => SNOW.test(String(y.autor || '')) && Number(y.msg) > L.desde && !L.ids.has(k(y)));
+    // 🧹 si faltan todos, o muchos de golpe, limpiaron el canal (FFA lo vacía entre evento y evento): nadie se bajó
+    if (no.length < l.length && (no.length < 3 || no.length * 3 <= l.length)) no.forEach((y) => fuera.add(k(y)));
+  }
+  const dijo = {};
+  for (const m of insc || []) if (dijoBaja(m.texto)) dijo[m.autor_id] = Math.max(dijo[m.autor_id] || 0, Number(m.pub));
+  // quien anotó a varios y dice «me bajo» habla de sí, no de los demás: ahí no se sabe a quién sacar
+  const varios = {};
+  for (const y of l) (varios[y.autor] = varios[y.autor] || new Set()).add(y.msg);
+  for (const y of l) if (dijo[y.autor] >= Number(y.msg) && (varios[y.autor].size === 1 || dijo[y.autor] === Number(y.msg))) fuera.add(k(y));
+  return fuera;
 }
 
 // ═══ quién es ════════════════════════════════════════════════════════════════
@@ -215,13 +259,17 @@ export async function vuelta(o, g, H, ahora = Date.now()) {
     if (h.est !== 'ok' || !h.ini || ahora < h.ini - ANTES || ahora > h.ini - YA_TARDE) continue;
     // ⏸ el aviso de ESTE evento, en pausa desde Mods
     if (MA.avisoPausado(o, e0.id)) continue;
-    const l = (g.por || {})[e0.id] || [];
-    const cup = /^\s*\d+\s*$/.test(String(e0.cup || '')) ? Number(e0.cup) : 0;
-    // los suplentes no: todavía no tienen lugar. Si entran antes de que empiece, les llega en la vuelta siguiente
-    const lista = (cup ? l.slice(0, cup) : l).filter((y) => Number(y.msg) <= h.ini - ANTES - MARGEN);
-    if (!lista.length) continue;
+    const l0 = (g.por || {})[e0.id] || [];
+    // 🚪 quien se bajó no está, y su lugar lo toma el que sigue
+    const fuera = bajaron(l0, (o.inscLeidas || {})[e0.sv], (g.insc || []).filter((m) => m.sv === e0.sv), ahora);
+    const l = l0.filter((y) => !fuera.has(y.autor + '|' + y.msg));
     const e = cuerpoDe(o, e0.id);
     if (!e) continue;
+    const cup = /^\s*\d+\s*$/.test(String(e0.cup || '')) ? Number(e0.cup) : 0;
+    // los suplentes no: todavía no tienen lugar. Si entran antes de que empiece, les llega en la vuelta siguiente
+    // ⏰ con la hora contestada por el organizador (`hc`), quien se anotó antes no vio ninguna: a ése sí
+    const lista = (cup ? l.slice(0, cup) : l).filter((y) => Number(y.msg) <= Math.max(h.ini - ANTES - MARGEN, e.hc || 0));
+    if (!lista.length) continue;
     const mensajes = {};
     for (const y of l) (mensajes[y.autor] = mensajes[y.autor] || new Set()).add(y.msg);
     const idx = await o.indiceNombres(ahora);
@@ -323,8 +371,8 @@ async function corregir(o, H, ahora, num) {
     let x = {};
     try { x = JSON.parse(f.datos) || {}; } catch (e) { x = {}; }
     // al celular, salvo el que ya recibe la corrección general de ese servidor (`cx:`/`es:`, ver `lote()`): serían dos.
-    // La del anuncio editado no la manda nadie más
-    const general = est !== 'hora' || !una(o, 'SELECT 1 AS x FROM anotado_hora WHERE ev = ?', f.ev);
+    // La del anuncio editado y la que el organizador cambió en su pregunta no las manda nadie más
+    const general = v.h.de === 'estado';
     const subs = f.push ? filas(o, 'SELECT id, endpoint, p256dh, auth, svs FROM subs WHERE quien = ?', f.quien)
       .filter((s) => !(general && s.id <= v.e._cursor && (!s.svs || s.svs.includes('|' + v.e.sv + '|')))) : [];
     o.sql.exec('UPDATE anotado SET ini = ?, est = ? WHERE ev = ? AND quien = ?', v.h.ini || 0, est, f.ev, f.quien);

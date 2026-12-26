@@ -323,6 +323,8 @@ jobs:
           node bot/a_mano_prueba.mjs
           # ⏰ 15 minutos antes, a quien se anotó (22/12/2026): a quién, una sola vez, la hora que cambia, y apagado de fábrica
           node bot/anotado_prueba.mjs
+          # ⏰ «¿A qué hora empieza?» (26/12/2026): una pregunta por anuncio, quién contesta, y que la hora entre donde va la leída
+          node bot/hora_prueba.mjs
           # 🔇📷💬⏸ Mods: silenciar, quitar una foto o una frase y pausar el aviso de un evento, con su deshacer
           node bot/mods_accion_prueba.mjs
           # 🧠 la IA de ULAYA (22/12/2026), simulada: sólo la Liga, nada inventado, los topes y el freno a quien trolea

@@ -2722,6 +2722,9 @@ function atencion(d, liga, q, logs, ctlLigas) {
 // ── 🏟️ AJUSTES POR SERVIDOR: todo lo de cada uno en su tarjeta —el bot en vivo y cuánto habla, las apuestas, el aviso de
 // cada evento y el multiplicador de la semana— en vez de que cada ajuste repita la lista de servidores. Cada selector
 // guarda con el mismo `ajustar()` y el mismo valor entero que guardaban las cajas de antes
+//: dónde se pide la hora sin tocar nada: `DE_FABRICA` de bot/hora.js
+const HORA_DE_FABRICA = ['FFA'];
+const siNo = (v) => (v === true ? 'si' : v === false ? 'no' : '');
 function AjServidores({ liga, aj, hacer, ocup, chat }) {
   const c = chat || {};
   const svs = svsDe(chat, aj);
@@ -2793,6 +2796,14 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
               </select>
               {(c.evd || {})[sv] ? <small className="db-tx">{(c.evd[sv].creados || 0) + ' en 7 días'
                 + (c.evd[sv].error === 'permiso' ? ' · ⚠️ al bot le falta «Crear eventos» ahí' : c.evd[sv].error ? ' · ⚠️ ' + c.evd[sv].error : '')}</small> : null}</label>
+            {/* ⏰ «¿A qué hora empieza?» (26/12/2026, bot/hora.js): al organizador, si su anuncio no trae hora */}
+            <label><span>Pedir la hora</span>
+              <select value={siNo((aj.pedir_hora || {})[sv])} disabled={ocup}
+                onChange={(e) => cambiar('pedir_hora', aj.pedir_hora || {}, sv, e.target.value === '' ? '' : e.target.value === 'si')}>
+                <option value="">{HORA_DE_FABRICA.includes(sv) ? 'De fábrica: prendido' : 'De fábrica: apagado'}</option>
+                <option value="si">Prendido: le pregunta al organizador</option>
+                <option value="no">Apagado</option>
+              </select></label>
             <label><span>Aviso de cada evento</span>
               <select value={porSv[sv] || ''} disabled={ocup} onChange={(e) => cambiarAviso(sv, e.target.value)}>
                 <option value="">Donde habla el bot en vivo</option>
@@ -2819,7 +2830,7 @@ const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La
   jurado: 'ULAYA opina en vivo', invitar_oyentes: 'La invitación a quien escucha',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
   // 🏷️ y los que salían con el código crudo (25/10/2026)
-  eventos_discord: 'Los eventos de Discord', tiers: 'El tier de los servidores', beneficios: 'Lo que recibe cada servidor', altas: 'Sumar un servidor',
+  eventos_discord: 'Los eventos de Discord', pedir_hora: 'Pedir la hora al organizador', tiers: 'El tier de los servidores', beneficios: 'Lo que recibe cada servidor', altas: 'Sumar un servidor',
   setup_suma: 'Los puntos de los que corrieron /setup',
   socios_duenos: 'El dueño de un servidor socio', promos_mano: 'Las promos a mano', promos_quitar: 'Las promos sacadas', mes_sacar: 'Los nominados de los MES AWARDS',
   crew_precio: 'Lo que cuesta crear una crew', crew_precio_nombre: 'Lo que cuesta cambiarle el nombre a una crew', crew_precio_logo: 'Lo que cuesta cambiarle el logo a una crew',
@@ -6168,7 +6179,7 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
         <table>
           <thead><tr>
             <th scope="col">Servidor</th><th scope="col">Sigla</th><th scope="col">Tier</th>{m.id ? <th scope="col">Multiplicador</th> : null}<th scope="col">Bot en vivo</th>
-            <th scope="col">Cuánto habla</th><th scope="col">Aviso de evento</th><th scope="col">Eventos Discord</th><th scope="col" title="De los que debutaron ahí, cuántos volvieron a competir en 14 días">Vuelven</th><th scope="col"><span className="rk-sr">Ficha</span></th>
+            <th scope="col">Cuánto habla</th><th scope="col">Aviso de evento</th><th scope="col">Eventos Discord</th><th scope="col" title="Si un anuncio sale sin hora, ULAYA se la pregunta a su organizador">Pedir la hora</th><th scope="col" title="De los que debutaron ahí, cuántos volvieron a competir en 14 días">Vuelven</th><th scope="col"><span className="rk-sr">Ficha</span></th>
           </tr></thead>
           <tbody>{svs.map((sv) => {
             const vm = ref[sv] == null ? 1 : ref[sv];
@@ -6202,6 +6213,9 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
                     onChange={(e) => cambiar('eventos_discord', aj.eventos_discord || {}, sv, e.target.value === 'si' ? true : '')}>
                     <option value="">Apagados</option><option value="si">Prendidos</option></select>
                     {evd ? <small className={evd.error ? 'db-mal' : ''}>{(evd.creados || 0) + ' en 7 días' + (evd.error === 'permiso' ? ' · falta permiso' : evd.error ? ' · ' + evd.error : '')}</small> : null}</td>
+                  <td data-t="Pedir la hora"><select aria-label={'Pedir la hora al organizador en ' + siglaDe(sv)} value={siNo((aj.pedir_hora || {})[sv])} disabled={ocup}
+                    onChange={(e) => cambiar('pedir_hora', aj.pedir_hora || {}, sv, e.target.value === '' ? '' : e.target.value === 'si')}>
+                    <option value="">{HORA_DE_FABRICA.includes(sv) ? 'De fábrica: sí' : 'De fábrica: no'}</option><option value="si">Prendido</option><option value="no">Apagado</option></select></td>
                   <td className="dz-num-c" data-t="Vuelven">{(origen || {})[sv] && origen[sv][0] ? <b>{Math.round((100 * origen[sv][1]) / origen[sv][0])} %</b> : '—'}
                     {(origen || {})[sv] && origen[sv][0] ? <small>{num(origen[sv][1])}/{num(origen[sv][0])}</small> : null}</td>
                   <td className="dz-svt-fi"><button type="button" className="dz-lnk" aria-expanded={ficha === sv} disabled={!tiersT.some((y) => y.sv === sv)}
@@ -6616,8 +6630,8 @@ function SaludPiezas({ d, q, logs, ir }) {
 const VAL_SV = {
   en_vivo: (v) => (v === true ? 'prendido' : v === false ? 'apagado' : 'su admin'),
   en_vivo_nivel: (v) => ((NIVELES_VIVO[v] || [v])[0] || '').toLowerCase(),
-  eventos_discord: (v) => (v ? 'prendidos' : 'apagados'),
   invitar_oyentes: (v) => (v ? 'prendida' : 'apagada'),
+  eventos_discord: (v) => (v ? 'prendidos' : 'apagados'), pedir_hora: (v) => (v ? 'prendido' : 'apagado'),
   tiers: (v) => 'Tier ' + v,
   beneficios: () => 'a mano',
 };

@@ -82,6 +82,38 @@ def como_anuncios(anuncios=None, agenda=None):
     return out
 
 
+def con_hora_dicha(anuncios, horas, previos=None):
+    """⏰ La hora que contestó el organizador (`¿A qué hora empieza?`, bot/hora.js), puesta en su anuncio como la marca de
+    Discord: de ahí en más es un anuncio con hora para todos. Devuelve cuántos.
+
+    ⚠️ EL ANUNCIO GANA: si dice una hora que se lee, ésa vale. `horas`: `[{ev, ini, rep}]` de `/avisos/agenda-ciclo`, o
+    `None` si no contestó, y entonces quedan las que ya estaban (`previos`, los de `datos/anuncios.json`)."""
+    import cuando as CU
+    por = {str(a.get('msg_id')): a.get('hora_dicha') for a in previos or [] if a.get('hora_dicha')} if horas is None else {}
+    for h in horas or []:
+        for k in (h.get('ev'), h.get('rep')):
+            if k and h.get('ini'):
+                por[str(k)] = int(h['ini'])
+    n = 0
+    for a in anuncios:
+        ini = por.get(str(a.get('msg_id') or ''))
+        if ini and not CU.momento(a):
+            a['horario'], a['hora_dicha'] = '<t:%d:F>' % (ini // 1000), ini
+            n += 1
+    return n
+
+
+def traer(tok):
+    """`/avisos/agenda-ciclo`: `{agenda, horas}`, o `{}` si no contestó."""
+    import requests
+    try:
+        r = requests.get(WORKER + '/avisos/agenda-ciclo', headers={'x-lg-ciclo': CC.clave(tok)}, timeout=30)
+        return (r.json() or {}) if r.ok else {}
+    except (OSError, ValueError) as e:
+        print('   ⚠️ la agenda no contestó (%s)' % str(e)[:60])
+        return {}
+
+
 def leer(ruta=None):
     try:
         with io.open(ruta or SALIDA, encoding='utf-8') as f:
@@ -91,21 +123,14 @@ def leer(ruta=None):
 
 
 def correr(aplicar=False):
-    import requests
     import fotos as F
     tok = F.env('DISCORD_TOKEN', obligatorio=False)
     if not tok:
         print('   ⚠️ sin DISCORD_TOKEN: no traigo la agenda')
         return 0
-    k = CC.clave(tok)
-    try:
-        r = requests.get(WORKER + '/avisos/agenda-ciclo', headers={'x-lg-ciclo': k}, timeout=30)
-        ag = (r.json() or {}).get('agenda') if r.ok else None
-    except (OSError, ValueError) as e:
-        print('   ⚠️ la agenda no contestó (%s)' % str(e)[:60])
-        return 0
+    ag = traer(tok).get('agenda')
     if ag is None:
-        print('   ⚠️ la agenda no contestó (%s)' % r.status_code)
+        print('   ⚠️ la agenda no contestó')
         return 0
     # sin quién lo agendó: el repo es público
     ag = [{k2: v for k2, v in a.items() if k2 != 'quien'} for a in ag]
@@ -148,6 +173,17 @@ def _self_check():
     pub = dt.datetime.fromisoformat(an[0]['cuando'])
     ok((dt.datetime.fromisoformat(CU.momento(an[0])) - pub).total_seconds() >= MU.DESTACADO_H * 3600,
        'agendado seis días antes: cuenta como anunciado con tiempo')
+    # ⏰ la hora que contestó el organizador
+    def _an(i, h=''):
+        return {'msg_id': i, 'nombre': 'X', 'servidor': 'FFA', 'cuando': '2026-12-26T20:00:00', 'horario': h, 'fecha': ''}
+    xs = [_an('1'), _an('2', 'EN 30 MINUTOS'), _an('3', 'cuando se llene'), _an('4')]
+    n = con_hora_dicha(xs, [{'ev': '1', 'ini': ini, 'rep': ''}, {'ev': '2', 'ini': ini, 'rep': ''}, {'ev': '9', 'ini': ini, 'rep': '3'}])
+    ok(n == 2 and CU.momento(xs[0]) == '2026-10-18T23:00:00' and CU.momento(xs[2]) == '2026-10-18T23:00:00' and not CU.momento(xs[3]),
+       'la hora contestada entra en su anuncio, también en el que se volvió a publicar', str(xs))
+    ok(CU.momento(xs[1]) == '2026-12-26T20:30:00', 'si el anuncio dice una hora que se lee, vale la del anuncio', str(xs[1]))
+    ys = [_an('1'), _an('4')]
+    ok(con_hora_dicha(ys, None, xs) == 1 and CU.momento(ys[0]) == '2026-10-18T23:00:00' and con_hora_dicha([_an('1')], [], xs) == 0,
+       'si el objeto no contesta quedan las de antes; si contesta que no hay, no')
     print('\n  %s\n' % ('todo ok' if not mal else '🔴 %d problema(s)' % mal))
     return 1 if mal else 0
 

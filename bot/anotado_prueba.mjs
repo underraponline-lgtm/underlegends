@@ -43,6 +43,25 @@ ok(r.cambio && r.ini === 0, '«en 45» editado a los 20 minutos: no se sabe desd
 ok(AN.horaEditada({ timestamp: iso(P), edited_timestamp: iso(P + MIN) }, P + HORA, () => null).ini === 0, 'le sacaron la hora: sin hora');
 ok(A.horaDeAnuncio({ id: '1', content: '', timestamp: iso(P), embeds: [] }, iso(P)) === null, 'un mensaje que no es un anuncio no da hora');
 
+// ═══ quién se bajó ═══════════════════════════════════════════════════════════
+ok(['me bajo', 'Me bajo gente, perdón', 'ya no voy', 'sácame de la lista', 'yo me salgo 😢', 'perdon, no voy a poder ir'].every(AN.dijoBaja)
+  && !['no puedo entrar al canal', 'Bajan 🇦🇷', 'No Way 🇨🇱', 'Ana', 'me anoto', ''].some(AN.dijoBaja), 'bajarse es el mensaje entero, no una palabra');
+{
+  const lp = Array.from({ length: 6 }, (x, i) => Y('r' + i, String(300000000000000000n + BigInt(i)), { msg: String(P + i * MIN) }));
+  const msj = (y) => ({ author: { id: y.autor }, timestamp: iso(Number(y.msg)) });
+  const leidas = (l, canales = 1) => { const L = {}; AN.apuntarLeidas(L, 'FFA', l && l.map(msj), canales, P + HORA); return L.FFA; };
+  const van = (L, insc = [], l = lp, t = P + HORA) => [...AN.bajaron(l, L, insc, t)].length;
+  ok(van(leidas(lp)) === 0 && van(leidas(lp.slice(1))) === 1 && van(leidas(lp.slice(2))) === 2, 'quien borró su inscripción ya no está');
+  ok(van(leidas([])) === 0 && van(leidas(lp.slice(4))) === 0 && van(leidas([]), [], lp.slice(0, 1)) === 0, 'si limpiaron el canal, no se bajó nadie');
+  ok(van(leidas(null)) === 0 && van(leidas(lp.slice(1), 2)) === 0 && van(leidas(lp.slice(1)), [], lp, P + 2 * HORA) === 0, 'si no se leyó todo el canal, o fue hace rato, no se sabe: nadie');
+  const muchos = Array.from({ length: 50 }, (x, i) => Y('z' + i, '4', { msg: String(P + (3 + i) * MIN) }));
+  ok(van(leidas(muchos), [], lp.slice(0, 2)) === 0, 'lo que quedó más atrás de los 50 mensajes no cuenta como borrado');
+  const dice = (y, t, min) => ({ autor_id: y.autor, pub: Number(y.msg) + min * MIN, texto: t, sv: 'FFA' });
+  ok(van(null, [dice(lp[2], 'me bajo', 5)]) === 1 && van(null, [dice(lp[2], 'me bajo', -5)]) === 0, '«me bajo» después de anotarse, sí; antes, no');
+  const st = [Y('a', STAFF, { msg: '10' }), Y('b', STAFF, { msg: '20' })];
+  ok([...AN.bajaron(st, null, [{ autor_id: STAFF, pub: 30, texto: 'me bajo' }], P)].length === 0, 'el staff que anotó a varios y dice «me bajo» no saca a los demás');
+}
+
 // ═══ lo que se lee ═══════════════════════════════════════════════════════════
 const EV = '1500000000000000001';
 const E = { v: 1, tipo: 'evento', id: EV, t: 'NOCHE *DE* PRUEBA', sv: 'FFA', svn: 'FFA', ini: P, mod: '1v1', cup: '8', pre: '', url: 'https://discord.com/channels/1/2/' + EV };
@@ -153,6 +172,21 @@ else {
   await AN.vuelta(o, null, H, INI + 16 * MIN);
   ok(red.length === 1 && red[0].m === 'PATCH' && JSON.stringify(red[0].b).includes('Se canceló') && /Se canceló/.test(camp(BEA)[0].titulo), 'se cancela después del aviso: el mismo mensaje lo dice', JSON.stringify(red));
 
+  // ⏰ la hora que contestó el organizador (`hc`, bot/hora.js) y después cambió: nadie más manda esa corrección al celular
+  {
+    const idH = '1500000000000000050', eH = evento(idH, { hc: S(20) });
+    const lH = [anot('Ana', ANA, 21)];
+    limpia(); let nH = await AN.vuelta(o, { evs: [eH], por: { [idH]: lH } }, H, S(15));
+    ok(nH.avisos === 1, 'quien se anotó antes de que el organizador contestara no vio la hora: le llega');
+    evento(idH, { ini: INI + 20 * MIN, hc: S(12) }); limpia();
+    nH = await AN.vuelta(o, null, H, S(12));
+    ok(nH.correcciones === 1 && red.some((x) => x.a === 'cel' && x.d.nueva === INI + 20 * MIN), 'y si la cambia en su pregunta, se le corrige también en el celular', JSON.stringify(red));
+    ok(filas('SELECT 1 FROM anotado WHERE ev = ?', idH).length === 1, 'sin un segundo aviso');
+    sql.exec('INSERT INTO anotado_hora (ev, ini, ed) VALUES (?, 0, ?)', idH, S(11)); limpia();
+    await AN.vuelta(o, null, H, S(11));
+    ok(red.some((x) => x.a === 'cel' && x.d.nueva === 0), 'si el anuncio editado se queda sin hora, también al celular: el resto del servidor no recibe nada de eso', JSON.stringify(red));
+  }
+
   // sin hora segura, cancelado, en pausa: no sale
   const caso = async (nombre, hacer, x = {}, min = 10) => {
     limpia(); const id = String(1500000000000000100n + BigInt(caso.n = (caso.n || 0) + 1));
@@ -173,6 +207,9 @@ else {
   await caso('quien se anotó hace un momento ya vio la hora: no sale', () => {}, { l: [anot('Ana', ANA, 24)] });
   await caso('el suplente no, el titular sí', () => {}, { ev: { cup: '1' }, l: [anot('Ana', ANA), anot('Cio', CIO)], sale: 1 });
   ok(!camp(CIO).length, 'y al suplente no le quedó nada');
+  o.inscLeidas = {}; AN.apuntarLeidas(o.inscLeidas, 'FFA', [{ author: { id: CIO }, timestamp: iso(S(90)) }], 1, S(10));
+  await caso('Ana borró su inscripción: a ella no, y al suplente que toma su lugar, sí', () => {}, { ev: { cup: '1' }, l: [anot('Ana', ANA), anot('Cio', CIO)], sale: 1 });
+  ok(camp(CIO).length === 1, 'le llegó a Cio'); o.inscLeidas = null; sql.exec('DELETE FROM bandeja WHERE quien = ?', CIO);
   ok(AN.pagina(o, ANA, false).anotado.si === false && AN.pagina(o, ANA, null).anotado.si === false, 'cada uno lo apaga en Ajustes → Avisos');
   await caso('y apagado no le llega', () => {});
   ok(AN.pagina(o, ANA, true).anotado.si === true && AN.pagina(o, 'x', true).error, 'y lo vuelve a prender');

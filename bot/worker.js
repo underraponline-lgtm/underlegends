@@ -46,6 +46,8 @@ import { Avisos, CRON_VIGIA, rutaAvisos, vigilar, marcarDisparo, olvidarAvisos, 
   sesionFin, sesionDe, cookieSesion, SESION_DIAS, sesionAlargada } from './avisos.js';
 // 🛡️ el anti-raid (18/10/2026): `/antiraid` y sus botones. La vuelta de cada minuto vive en el objeto (avisos.js)
 import * as AR from './antiraid.js';
+// ⏰ «¿A qué hora empieza?» (26/12/2026): el menú y el formulario de la pregunta al organizador. Ver bot/hora.js
+import * as HR from './hora.js';
 import * as AP from './apodo.js';
 // 👥 las crews (19/10/2026): la forma de comparar nombres, la misma que el objeto
 import { normCrew, puede as puedeCrew } from './crews.js';
@@ -3986,6 +3988,8 @@ async function esStaff(i, env) {
   const roles = await rolesDe(i.guild_id, env);
   return roles.some((r) => mios.has(r.id) && ROLES_STAFF.test(String(r.name || '').normalize('NFKD')));
 }
+//: ⏰ lo de acá que usa bot/hora.js
+const ayudaHR = { idDe, esStaff, alObjeto, aviso, leerModal: (i) => POS.leerModal(i), DUENO };
 async function kit(i, env, ctx, tipo) {
   const sv = await aquiEsCon(env, i.guild_id);
   if (!sv) return aviso('`/' + tipo + '` funciona en los servidores de la Liga.');
@@ -6155,6 +6159,8 @@ export default {
       const [que, qg, lado, ap] = String((i.data && i.data.custom_id) || '').split(':');
       // ✅ el formulario de la verificación (`vdc:m:<país>[:e]`): ver bot/verificar_dc.js
       if (que === 'vdc') return VD.formulario(i, env, ctx, ayudaVD(env, ctx));
+      // ⏰ «Otra hora» de «¿A qué hora empieza?» (`hr:o:<anuncio>:<organizador>:<servidor>`): ver bot/hora.js
+      if (que === 'hr') return HR.interaccion(i, env, ayudaHR);
       // 📋 «Agendar» del tablero de nuevos (`evn:agm-<actividad>`, 14/12/2026): el objeto mira el rol, publica el anuncio y
       // pone al día el tablero y el panel. Ver bot/nuevos.js
       // ✏️ «Cambiar día u hora» de un agendado (`evn:edm-<id>`, 14/12/2026)
@@ -6912,6 +6918,12 @@ export default {
         return aviso(tiene
           ? '🔕 Listo: ya no te aviso de las dinámicas. Toca el botón otra vez si cambias de idea.'
           : '🔔 Listo: te aviso cada vez que arranca una dinámica o un juego en <#' + DIN.CANAL + '>. Para dejar de recibirlo, toca el botón otra vez.');
+      }
+
+      // ── ⏰ «¿A qué hora empieza?» (26/12/2026): el menú (`hr:h:…`). Ver bot/hora.js ──────────────────────────────────────
+      if (que === 'hr') {
+        const esperarHr = frenado(idDe(i), 'click');
+        return esperarHr ? espera(esperarHr) : HR.interaccion(i, env, ayudaHR);
       }
 
       // ── 👀 «¿Lo leí bien?» (01/12/2026): ✅ Está bien y ✏️ Algo está mal. Ver `lbPuede()` y `bot/lo_lei_bien.py` ────────

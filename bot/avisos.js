@@ -102,6 +102,8 @@ import * as BZ from './buzon.js';
 // ⏰ el aviso de 15 minutos antes a quien se anotó (22/12/2026, apagado) y 🛠️ lo de Mods sobre una persona o un aviso
 import * as AN from './anotado.js';
 import * as MA from './mods_accion.js';
+// ⏰ «¿A qué hora empieza?», al organizador, cuando su anuncio sale sin hora (26/12/2026). Ver bot/hora.js
+import * as HR from './hora.js';
 // 🧠 la IA de ULAYA (22/12/2026): los topes, el freno, el contexto y lo que no supo. Ver bot/ulaya_ia.js
 import * as UL from './ulaya_ia.js';
 import * as AH from './ahora.js';
@@ -197,6 +199,8 @@ const RUTA_TABLAS = {
   // en el pedido siguiente). Ver `avisosTodos()`, `veredictosUltimos()`, `subsCuenta()`, `aplAvisables()` y `clavesTemp()`
   '/precios': ['precios'], '/aplausos': ['aplausos'], avisos: ['avisos'], veredictos: ['veredictos'], subs: ['subs'],
   apl_avisar: ['aplausos', 'aplaudidas'], claves_temp: ['jugo_temp'], mic_pista: ['mic_pista'],
+  // ⏰ las preguntas de la hora que siguen abiertas (bot/hora.js)
+  hora_ped: ['hora_ped'],
 };
 //: cuánto dura una copia de ésas si nadie escribe: un tope por las dudas, no lo que la pone al día
 const COPIA_S = 6 * 3600;
@@ -6620,6 +6624,7 @@ const TI_H = { DUENO, diaET, rangoDiaET, semanaDeDia, claveValida };
 //   campana_pausada   bool: no sale ningún aviso (los de eventos de ese rato se descartan; los personales esperan)
 //   aviso_anotado     bool: 15 minutos antes, a quien se anotó a ese evento (bot/anotado.js). Sin tocar, apagado
 //   invitar_oyentes   {SV: bool}: al cerrar un evento, la invitación a quien escuchó sin competir (bot/invitar_oyentes.js). Sin tocar, apagada
+//   pedir_hora        {SV: bool}: dónde ULAYA le pide la hora al organizador (bot/hora.js). Sin tocar, sólo FFA
 //   multiplicadores   {semana, sv: {SV: factor}}: los de la semana a mano, encima del sorteo (los aplica el ciclo)
 //   aviso_web         {texto, hasta}: un aviso arriba de la página, para todos, hasta esa hora. Viaja con `/vivo`,
 //                     que la página ya pide al abrir y cada pocos minutos: no suma ningún pedido
@@ -7094,7 +7099,7 @@ export function ajusteValido(cual, valor) {
     }
     return out;
   }
-  if (cual === 'eventos_discord') {
+  if (cual === 'eventos_discord' || cual === HR.AJUSTE) {
     if (valor === null) return null;
     if (!valor || typeof valor !== 'object') return undefined;
     const out = {};
@@ -7348,6 +7353,10 @@ export const NO_SALIO = 4;
 const MODS_ACCION = ['persona', 'silencio', 'foto', 'frase', 'aviso'];
 //: ⏰ lo de acá que usa bot/anotado.js (importarlo desde allá daría un ciclo)
 const AN_H = { empujar: (...x) => empujar(...x), claveTurno, claveDeNombre: (...x) => claveDeNombre(...x), muerta: (e) => MUERTA(e), DC, UA };
+//: ⏰ y lo de acá que usa bot/hora.js
+export const HR_H = { DC, UA, GRACIA, ANTES, RECORDAR_SI_FALTA, EV_DC_DURA, get CANAL_RED() { return CANAL_RED; }, clavesEvento, momentoMs,
+  horaDeAnuncio: (...x) => horaDeAnuncio(...x), mensajeRed: (...x) => mensajeRed(...x), zona: (cc) => ZONA_BANDERA[String(cc || '').toUpperCase()] || '',
+  pais: (t) => { const b = BANDERA_RE.exec(String(t || '')); return b ? String.fromCharCode(b[1].codePointAt(0) - 0x1F1E6 + 65, b[2].codePointAt(0) - 0x1F1E6 + 65) : paisEscrito(t) || ''; } };
 /** La hora de un anuncio contada desde `base` (su publicación o su edición), o null: ver `horaEditada()` de bot/anotado.js */
 export function horaDeAnuncio(m, base) {
   const a = parsearAnuncio(m);
@@ -11288,6 +11297,7 @@ export class Avisos {
       BZ.buzonTablas(this.sql);
       // ⏰ A QUIÉN SE LE AVISÓ 15 MINUTOS ANTES Y 🛠️ LO QUE HIZO MODS (22/12/2026). Ver bot/anotado.js y bot/mods_accion.js
       AN.tablas(this.sql);
+      HR.tablas(this.sql);
       MA.tablas(this.sql);
       UL.tablas(this.sql);
       // 🎧 «AHORA MISMO» (28/11/2026): una fila por socio con llamadas públicas, sin nada de nadie. Ver bot/ahora.js
@@ -12840,6 +12850,8 @@ export class Avisos {
       if (ruta === '/calificar') return json(this.calificar(d));
       // 📅 /agendar: sólo el Worker llega acá (no está en `RUTAS_AVISOS`), ya con el staff comprobado
       if (ruta === '/agendar') return json(this.agendar(d));
+      // ⏰ la hora que contestó el organizador: ídem, sólo el Worker (`HR.interaccion()`)
+      if (ruta === '/hora-poner') return json(await HR.responder(this, d, HR_H));
       if (ruta === '/video-reportar') return this.videoReportar(d);
       if (ruta === '/videos-estados') return json(this.videosEstados(d));
       if (ruta === '/dueno-video') return json(this.duenoVideo(d));
@@ -13566,6 +13578,12 @@ export class Avisos {
       if (!msgs) { errores.push(`${c.sv} ${c.nombre}: ${estado || 'sin red'}`); continue; }
       leidos += msgs.length;
       for (const m of msgs) if (this.anotar(m, c, ahora)) nuevos++;
+      // ⏰ y si el organizador puso la hora por su cuenta, con lo que ya se leyó. Nunca frena
+      try {
+        const sin = HR.abiertas(this).filter((f) => f.estado < 2 && f.canal === String(c.id));
+        // (vienen de lo más nuevo a lo más viejo: vale lo último que dijo)
+        if (sin.length) for (const m of msgs) { const r = HR.mirar(this, sin, m, HR_H, ahora); if (r && r.ok) break; }
+      } catch (e) { this.guardar('hora_error', { t: ahora, error: String(e).slice(0, 160) }); }
     }
     // 🖼️ si quedó algún afiche esperando, la tarea que lo lee. Nunca frena al vigía
     try { await this.lanzarAfiches(ahora); } catch (e) { this.guardar('afiches', { t: ahora, error: String(e).slice(0, 160) }); }
@@ -13603,6 +13621,8 @@ export class Avisos {
       } catch (e) {
         this.guardar('cancelados', { t: ahora, error: String(e).slice(0, 160) });
       }
+      // ⏰ y la hora que le falta a un anuncio, a su organizador. Nunca frena al vigía: ver bot/hora.js
+      try { await HR.vuelta(this, HR_H, ahora); } catch (e) { this.guardar('hora_error', { t: ahora, error: String(e).slice(0, 160) }); }
       // 📅 y los eventos de Discord: crearlos, ponerlos en vivo, terminarlos. Nunca frena al vigía: ver `eventosDiscord()`
       try { await this.eventosDiscord(ahora); } catch (e) { this.guardar('ev_discord', { t: ahora, error: String(e).slice(0, 160) }); }
       // 🐞 y un error nuevo de la página que se repite, una vez al canal de Logs. Nunca frena al vigía
@@ -13666,6 +13686,7 @@ export class Avisos {
       this.sql.exec('DELETE FROM repetidos WHERE t < ?', ahora - 2 * 24 * HORA);
       this.inscCopiasLimpiar(ahora);
       AN.limpiar(this, ahora);
+      HR.limpiar(this, ahora);
       MA.limpiar(this, ahora);
       UL.limpiar(this, ahora);
       this.sql.exec('DELETE FROM posts WHERE creado < ?', ahora - 7 * 24 * HORA);
@@ -13750,7 +13771,8 @@ export class Avisos {
       pausa: pausa || undefined,
       limpio: (!previo.limpio || ahora - previo.limpio > HORA) ? ahora : previo.limpio,
     });
-    if (nuevos) await this.despertar(ahora);
+    // (y la hora que apareció para un anuncio sin hora trae su recordatorio: bot/hora.js)
+    if (nuevos || this.horaPuesta) { this.horaPuesta = false; await this.despertar(ahora); }
     // 🔑 los avisos de cada uno. Nunca frena al vigía: ver `personales()`
     try { await this.personales(ahora); } catch (e) {
       this.guardar('personales', { t: ahora, error: String(e).slice(0, 120) });
@@ -14936,6 +14958,8 @@ export class Avisos {
     }
     const leer = lista.filter((c) => svs.has(c.sv)).slice(0, INSC_TOPE);
     let nuevos = 0;
+    // ⏰ lo que hay ahora en cada canal, para saber quién borró su inscripción (`bajaron()` de bot/anotado.js)
+    this.inscLeidas = {};
     if (leer.length) {
       const rs = await Promise.all(leer.map(async (c) => {
         try {
@@ -14948,6 +14972,7 @@ export class Avisos {
         }
       }));
       for (const { c, msgs } of rs) {
+        AN.apuntarLeidas(this.inscLeidas, c.sv, msgs, lista.filter((x) => x.sv === c.sv).length, ahora);
         for (const m of msgs || []) {
           if (m.author && m.author.bot) continue;
           const pub = Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z');
@@ -15950,7 +15975,7 @@ export class Avisos {
     const desdeInsc = Math.min(...evs.map((e) => e.pub)) - MIN;
     const insc = [...svs].flatMap((sv) => this.inscDe(sv, desdeInsc, ahora)).sort((a, b) => a.pub - b.pub);
     const por = anotadosDe(evs, insc);
-    this.anotadosPor = { evs, por };
+    this.anotadosPor = { evs, por, insc };
     // 🪑 los suplentes y su aviso (`suplentes()`). Nunca frena lo demás
     try { this.suplentes(evs, por, ahora); } catch (e) { /* sigue */ }
     // ⚠️ LA CARA DE LA CUENTA, SÓLO A QUIEN SE ANOTÓ UNA VEZ: quien anota a otros en varios mensajes no le presta la
@@ -16080,7 +16105,7 @@ export class Avisos {
         } catch (e) { estado = 0; }
         por = cancelado(estado, m, c, f.creado);
         // ⏰ y si le editaron la hora, para el aviso a los anotados (sólo con ese aviso prendido): sin un pedido de más
-        if (!por && estado === 200 && m) { try { AN.mirarAnuncio(this, f.id, c.ini, m, horaDeAnuncio); } catch (e) { /* sigue */ } }
+        if (!por && estado === 200 && m) { try { AN.mirarAnuncio(this, f.id, c.ini, m, horaDeAnuncio, c.hc); } catch (e) { /* sigue */ } }
       }
       if (!por) continue;
       // 🔴 BORRADO Y VUELTO A PUBLICAR NO ES CANCELADO (LA REDENCION, FFA, 03/10/2026, 6:26 PM: le llegó «cancelado» a
@@ -16107,6 +16132,7 @@ export class Avisos {
               if (antes) this.sql.exec('UPDATE avisos SET cuerpo = ? WHERE id = ?', mover(antes.cuerpo), f.id + ':antes');
               this.sql.exec('UPDATE claves SET id = ? WHERE id = ?', rep.id, f.id);
               this.sql.exec('DELETE FROM repetidos WHERE id = ?', rep.id);
+              HR.mudarAnuncio(this, f.id, rep.id);
             });
             continue;
           }
@@ -16226,6 +16252,8 @@ export class Avisos {
       // borrado como un evento cancelado y le mandaba «cancelado» a todos. Ver `cancelaciones()`
       if (prev.id !== m.id) {
         this.sql.exec('INSERT OR REPLACE INTO repetidos (id, de, canal, t) VALUES (?, ?, ?, ?)', m.id, prev.id, c.id, ahora);
+        // ⏰ lo publicó de nuevo, ahora con hora: contesta la pregunta del primero (bot/hora.js)
+        try { HR.repetido(this, prev.id, m, ini, HR_H, ahora); } catch (e) { /* sigue */ }
       }
       return descartar();
     }
@@ -16258,6 +16286,8 @@ export class Avisos {
     } catch (e) { /* sigue */ }
     // 🎧 y a quien tocó «Avísame del próximo» tras escuchar un evento de este servidor (bot/invitar_oyentes.js)
     try { INV.alAnunciar(this, { id: m.id, sv: c.sv, nom: c.svn || c.sv, n: a.nombre, ini, url: cuerpo.url }, ahora); } catch (e) { /* sigue */ }
+    // ⏰ sin hora: se le va a preguntar a quien lo publicó, si ese servidor lo tiene prendido (bot/hora.js)
+    try { if (ini == null && c.id !== CANAL_RED) HR.encolar(this, m, c, cuerpo, ahora); } catch (e) { /* sigue */ }
     // 📣 y a quienes siguen a su organizador —el «Organiza:» o, sin él, quien lo publicó—. Nunca frena
     try {
       const au = m.author || {};
@@ -17761,7 +17791,9 @@ export class Avisos {
   /** Para el ciclo: lo agendado de los últimos 30 días y lo que viene, sin lo borrado. */
   agendaCiclo() {
     return { agenda: this.sql.exec('SELECT id, sv, g, nombre, ini, formato, t, quien FROM agenda WHERE borrado = 0 AND ini > ? ' +
-      'ORDER BY ini', Date.now() - 30 * DIA_MS).toArray() };
+      'ORDER BY ini', Date.now() - 30 * DIA_MS).toArray(),
+      // ⏰ las horas que contestaron los organizadores (bot/hora.js): `bot/anuncios.py` se las pone al anuncio sin hora
+      horas: HR.horasCiclo(this) };
   }
 
   // ── 🎬 TUS BATALLAS EN VIDEO ──────────────────────────────────────────
@@ -18054,6 +18086,7 @@ export class Avisos {
     this.sql.exec('DELETE FROM bandeja WHERE quien = ?', String(d.quien));
     // ⏰ de qué eventos se le avisó, y 🛠️ lo que Mods le quitó
     AN.olvidar(this, d.quien);
+    HR.olvidar(this, d.quien);
     MA.olvidar(this, d.quien);
     // 🖼️ y su fondo, con las imágenes (13/10/2026)
     for (const f of this.sql.exec('SELECT url, pend FROM fondos WHERE quien = ?', String(d.quien)).toArray()) {
@@ -20225,7 +20258,7 @@ export class Avisos {
       // ⚖️ y sus votos y comentarios a El Jurado
       ...JUR.TABLAS_QUIEN,
       // ⏰ de qué eventos se le avisó y si apagó ese aviso; 🛠️ y un silencio o una foto quitada, que siguen a la persona
-      ...AN.TABLAS_QUIEN, ...MA.TABLAS_QUIEN,
+      ...AN.TABLAS_QUIEN, ...MA.TABLAS_QUIEN, ...HR.TABLAS_QUIEN,
       // 🎁 y su prueba del Pase Premium: una por cuenta, también después de mudarse
       ...PRG.TABLAS_QUIEN,
       // 💼 y su sueldo del staff: qué lunes cobró y hasta cuándo va su Premium
