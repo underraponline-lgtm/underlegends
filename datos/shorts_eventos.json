@@ -1027,15 +1027,13 @@
   },
   "1585781123861061682": {
    "t": "2026-12-24T22:08",
-   "como": "pedido",
-   "run": 51676271515,
-   "res": "mal",
-   "listos": 0,
-   "causa": "frenados",
+   "como": "reintento",
+   "run": 51911826292,
    "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
-   "avisado": true,
    "dia": "2026-12-24",
-   "rehacer": true
+   "avisado": true,
+   "causa": "frenados",
+   "run1": 51676271515
   },
   "1585856397055230064": {
    "t": "2026-12-25T03:07",
@@ -1068,7 +1066,9 @@
   "1586258195880353834": {
    "t": "2026-12-26T05:43",
    "como": "pedido",
-   "run": 51908688860
+   "run": 51908688860,
+   "res": "bien",
+   "listos": 0
   }
  },
  "partes": {
@@ -1094,7 +1094,7 @@
   }
  },
  "motor": {
-  "run": 51902451750,
+  "run": 51908688860,
   "sha": "54838a0ba3aecb07d8c7a405ca5d692e5ff1fdda"
  }
 }
