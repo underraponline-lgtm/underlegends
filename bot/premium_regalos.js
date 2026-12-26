@@ -28,6 +28,8 @@
 //    de la temporada, el vale queda SIN usar en su Inventario, para la temporada que elija (como el recibidor). Si lo que
 //    tenía era la prueba, la prueba pasa a ser la temporada entera.
 
+import { esSueldo } from './staff_lunes.js';
+
 export const PRUEBA_DIAS = 14;
 export const PAGINA = 'https://underlegends.pages.dev';
 export const URL_PASE = PAGINA + '/freestyle-rap/pase/premium';
@@ -64,6 +66,9 @@ export function sigue(o, quien, temp, ahora = Date.now()) {
   const pr = o.pasePremium(String(quien), temp);
   if (!pr) return false;
   if (pr[1] == null || pr[1] > ahora) return true;
+  // 💼 el del sueldo del staff (bot/staff_lunes.js) deja de valer al vencer, salvo que antes ya lo hubiera tenido por otra vía
+  const su = esSueldo(o, quien, temp, pr);
+  if (su) return su.previo;
   return !esPrueba(o, quien, temp, pr);
 }
 
@@ -72,7 +77,7 @@ export function deTemporada(o, quien, temp, ahora = Date.now()) {
   const pr = o.pasePremium(String(quien), temp);
   if (!pr) return false;
   if (pr[1] == null) return true;
-  return pr[1] > ahora && !esPrueba(o, quien, temp, pr);
+  return pr[1] > ahora && !esPrueba(o, quien, temp, pr) && !esSueldo(o, quien, temp, pr);
 }
 
 /**
@@ -82,6 +87,8 @@ export function deTemporada(o, quien, temp, ahora = Date.now()) {
 export function paraPagina(o, quien, temp, pr, ahora = Date.now()) {
   if (!pr) return null;
   if (esPrueba(o, quien, temp, pr) && pr[1] > ahora) return { desde: pr[0], hasta: null, prueba: pr[1] };
+  // 💼 el del sueldo del staff, mientras corre: `sueldo` dice hasta cuándo
+  if (pr[1] > ahora && esSueldo(o, quien, temp, pr)) return { desde: pr[0], hasta: null, sueldo: pr[1] };
   return { desde: pr[0], hasta: pr[1] };
 }
 
@@ -103,7 +110,9 @@ export function estado(o, quien, ahora = Date.now(), dueno = '') {
   if (!miembro) return Object.assign(out, { por: 'verificar', verificar: URL_VERIFICAR, canal: CANAL_VERIFICAR });
   const pr = o.pasePremium(quien, temp);
   if (pr && (pr[1] == null || pr[1] > ahora)) return Object.assign(out, { por: 'ya_premium' });
-  if (pr) return Object.assign(out, { por: 'ya_tuviste' });
+  // 💼 haberlo tenido sólo por el sueldo del staff no gasta la prueba
+  const su = esSueldo(o, quien, temp, pr);
+  if (pr && !(su && !su.previo)) return Object.assign(out, { por: 'ya_tuviste' });
   return Object.assign(out, { puede: true });
 }
 
@@ -117,7 +126,8 @@ export function reclamar(o, quien, ahora = Date.now(), dueno = '') {
   const r = o.sql.exec('INSERT OR IGNORE INTO premium_prueba (quien, temp, desde, hasta, aviso) VALUES (?, ?, ?, ?, 0)',
     String(quien), temp, ahora, hasta);
   if (!r.rowsWritten) return Object.assign({ error: 'usada' }, estado(o, quien, ahora, dueno));
-  o.sql.exec('INSERT OR IGNORE INTO pase_premium (quien, temp, desde, hasta) VALUES (?, ?, ?, ?)', String(quien), temp, ahora, hasta);
+  o.sql.exec('INSERT INTO pase_premium (quien, temp, desde, hasta) VALUES (?, ?, ?, ?) ON CONFLICT(quien, temp) ' +
+    'DO UPDATE SET hasta = excluded.hasta WHERE hasta IS NOT NULL AND hasta <= excluded.desde', String(quien), temp, ahora, hasta);
   let nivel = 0;
   try { nivel = (o.premiarPase(String(quien)) || {}).nivel || 0; } catch (er) { /* lo cobra con su próxima Tarea */ }
   o.aBandeja(String(quien), 'prueba-premium', 'pase', '🎁 Tienes ' + PRUEBA_DIAS + ' días de Pase Premium',

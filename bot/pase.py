@@ -591,6 +591,9 @@ def armar(ahora=None):
            'drops': drops_por_ganar(),
            # 🎁 los premios que prometió la Liga (La Apertura, 22/12/2026): bot/premios_especiales.py
            'dados': _dados(),
+           # 💼 el sueldo fijo del staff, cada lunes (25/12/2026): quién ayudó y los sin identificar. bot/staff_lunes.py. Con
+           # Discord IDs: aparte de `cfg`, como `premium`
+           'staff_lunes': _staff_lunes(),
            # 🔔 quién puede votar los MES AWARDS abiertos, para los avisos de la campana: ver `mes_votan()`
            'mes_votan': mes_votan(ahora)}
     out['v'] = hashlib.sha256(json.dumps(out, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:16]
@@ -686,6 +689,19 @@ def mes_votan(ahora=None, d=None):
         return out or None
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ los avisos de los MES AWARDS no salen en esta vuelta: %s' % str(e)[:120])
+        return None
+
+
+def _staff_lunes():
+    """💼 El sueldo de este lunes (`staff_lunes.ciclo()`), o None. Nunca frena el Pase; al log sólo van cantidades."""
+    try:
+        import staff_lunes as SL
+        r = SL.ciclo()
+        print('   💼 el sueldo del staff, lunes %s (%s): %d cobran, %d sin identificar' % (
+            r['lunes'], 'prendido' if r['activo'] else 'apagado', sum(x['cobra'] for x in r['gente']), len(r['sin'])))
+        return r
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ el sueldo del staff no sale en esta vuelta: %s' % str(e)[:120])
         return None
 
 

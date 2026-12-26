@@ -1,0 +1,7 @@
+{
+ "_leeme": "💼 El sueldo fijo del staff (bot/staff_lunes.py y bot/staff_lunes.js, Dlx 25/12/2026): cada lunes, `puntos` Puntos de Tienda y el Pase Premium a quien ayudó en un evento de cualquier servidor en los últimos `dias` días, más el Staff de la página activo. `activo`: false = no paga ni avisa nada, sólo le muestra la lista a Dlx en el Dashboard. `desde`: el primer lunes que se paga.",
+ "activo": false,
+ "desde": "2026-12-28",
+ "puntos": 500,
+ "dias": 28
+}

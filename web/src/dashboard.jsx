@@ -17,6 +17,8 @@ import { AjEventosNuevos } from './dash_nuevos.jsx';
 import { FotosRaperos } from './dash_fotos.jsx';
 import { CaminoDe, QueLleva } from './camino.jsx';
 import { VotacionDueno } from './dash_voto.jsx';
+// 💼 el sueldo fijo del staff, cada lunes (25/12/2026)
+import { SueldoStaff } from './dash_sueldo.jsx';
 import { useNumero } from './anima.js';
 import { textoRol } from './roles.js';
 
@@ -894,7 +896,7 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
 // 💰 LOS PUNTOS DE TIENDA (25/10/2026, el research: «la economía mínima»). Qué entra y qué sale cada día y de dónde, quién
 // tiene cuánto y lo raro de 24 h, del objeto (`economiaDueno()` de bot/avisos.js). El origen es el principio del id de
 // cada movimiento: lo que no está en la lista se muestra tal cual
-const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha',
+const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha', sueldo: 'sueldo del staff',
   bien: 'bienvenida', crew: 'crear una crew', 'crew-nombre': 'nombre de crew', 'crew-logo': 'logo de crew', mw: 'Most Wanted', div: 'divisiones',
   mis: 'misiones', caza: 'cazas', mes: 'MES AWARDS', comp: 'Competencias', promo: 'promos', salon: 'Salón',
   // los que salían con su código (12/11/2026, mirándolo con Dlx): «deb», «promox», «pase»
@@ -4995,6 +4997,7 @@ const msDe = (t) => (typeof t === 'number' ? t : Date.parse(t || '') || 0);
 // 🔎 LO QUE ENCUENTRA «BUSCAR» (Ctrl+K): cada ajuste y cada lugar, con el área donde vive y el ancla a la que baja
 const BUSCABLES = [
   ['A mano: dar Puntos, una insignia, cambiar país o nombre, Puntos de Temporada', 'amano', 'am-nuevo'],
+  ['El sueldo del staff: quién cobra este lunes', 'amano', 'am-sueldo'],
   ['Poner el Instagram de alguien (para invitarlo a colaborar en los reels)', 'amano', 'am-nuevo'],
   ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
@@ -7262,6 +7265,8 @@ export function Dashboard({ dc, liga }) {
           <AMano A={d.a_mano} dir={(d.roles || {}).dir || []} liga={liga} alCambiar={(y) => cambiarD({ a_mano: y })} />)}
         {sec('am-directo', 'TRANSMITIR TAMBIÉN EN INSTAGRAM/TIKTOK', 'la clave de hoy: el grabador la suma al directo y vence a la medianoche ET',
           <DirectoExtra />)}
+        {sec('am-sueldo', 'EL SUELDO DEL STAFF', 'cada lunes · quién cobra, quién está por perderlo y los sin identificar',
+          <SueldoStaff S={d.staff_lunes} />)}
       </>
     );
   } else if (areaV === 'fotos') {

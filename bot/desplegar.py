@@ -104,6 +104,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'tickets.js',
            # 🌐 `staff_web.js` desde el 29/11/2026 (el Staff de la página: acciones, pruebas de ULAYA y Premium): avisos.js y worker.js
            'staff_web.js',
+           # 💼 `staff_lunes.js` desde el 25/12/2026 (el sueldo fijo del staff cada lunes): avisos.js y premium_regalos.js
+           'staff_lunes.js',
            # ✍️ `escritas.js` desde el 29/11/2026 (la tabla de la pluma y las impoescritas): avisos.js, dinamicas.js y worker.js
            'escritas.js',
            # 🎯 `busco.js` desde el 29/11/2026 («Busco batalla» en Discord y en la página): avisos.js y worker.js

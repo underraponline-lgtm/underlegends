@@ -58,9 +58,9 @@ export function anotar(o, ruta, por, dueno = '', ahora = Date.now()) {
   return true;
 }
 /** Lo de una persona en una ventana: `{acciones, porTipo, pruebas, bien, mal, sin}` */
-export function resumenDe(o, quien, desde) {
-  const xs = o.sql.exec('SELECT ruta, COUNT(*) AS n FROM staff_log WHERE por = ? AND t > ? GROUP BY ruta', String(quien), desde).toArray();
-  const pr = o.sql.exec('SELECT ok, r FROM staffweb_prueba WHERE quien = ? AND t > ?', String(quien), desde).toArray();
+export function resumenDe(o, quien, desde, hasta = 9e15) {
+  const xs = o.sql.exec('SELECT ruta, COUNT(*) AS n FROM staff_log WHERE por = ? AND t > ? AND t < ? GROUP BY ruta', String(quien), desde, hasta).toArray();
+  const pr = o.sql.exec('SELECT ok, r FROM staffweb_prueba WHERE quien = ? AND t > ? AND t < ?', String(quien), desde, hasta).toArray();
   const porTipo = {};
   for (const x of xs) porTipo[NOMBRES[x.ruta] || 'otras'] = (porTipo[NOMBRES[x.ruta] || 'otras'] || 0) + x.n;
   return { acciones: xs.reduce((a, x) => a + x.n, 0), porTipo, pruebas: pr.length, bien: pr.filter((x) => x.r != null && x.r === x.ok).length,
