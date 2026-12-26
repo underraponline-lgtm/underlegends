@@ -51,6 +51,7 @@ leyendo el registro de `Config!J2:M22`, y sin ese bloque cada fila sale con
 —la misma que la carta Pais da con `—`— y no un cero disfrazado de dato.
 Cuando se porten, entran en `_mw()` y nada mas cambia.
 """
+import difflib
 import os
 import re
 import sys
@@ -282,6 +283,61 @@ def ronda_de(r):
 
 #: las rondas de una llave, de la primera a la última (para `piso_equipos()`)
 ORDEN_RONDAS = ['r32', 'octavos', 'cuartos', 'semifinal', 'final']
+
+
+def gano_y_no_siguio(batallas, resolver, equipo):
+    """🎟️ `[(persona, lado, batalla)]`: quien ganó su ronda de a uno, no volvió a aparecer, y se sabe que no es otro con apodo.
+
+    Dlx, 25/12/2026, la regla de los cupos: *«quien ganó conserva su victoria y cobra hasta la ronda en que se bajó»*. El
+    motor paga al que PIERDE, así que quien ganaba y no seguía se quedaba en 0 y el que perdió contra él cobraba. Desde el
+    02/10 (Geoka) se pagaba persona por persona (`decidir.cobra_ronda()`), porque quien no vuelve a aparecer también puede
+    ser alguien que siguió con un nombre troll: Oasis jugó octavos como «Park-Ji Sung» y cuartos como Oasis.
+
+    🔑 LO QUE SEPARA LOS DOS CASOS ES QUIÉN ENTRÓ. Si el que ganó está en la Lista y todos los que aparecen nuevos en la ronda
+    siguiente también, ninguno es él. Con un solo nombre sin dueño entre los nuevos podría serlo: no se paga, y sigue la
+    decisión de siempre. Andy (#840, FFA, 25/12): ganó octavos y cuartos, no contestó, y MCO —que ya había perdido— entró
+    en su lugar; el host lo dijo en la llamada. Sin ronda siguiente no se sabe si siguió, y tampoco se paga."""
+    conocidos = set((getattr(resolver, 'padron', None) or {}).values())
+    if not conocidos:
+        return []
+    gente, pasan = {}, {}
+    for b in batallas:
+        r = ronda_de(b.get('ronda'))
+        if r not in ORDEN_RONDAS:
+            continue
+        lados = [str(b.get(k) or '').strip() for k in ('ladoA', 'ladoB')]
+        tambien = [x.strip() for m in re.finditer(r'también pasa\s*:\s*([^;|·]+)', str(b.get('notas') or ''), re.I)
+                   for x in m.group(1).split(' / ')]
+        # con equipos en la ronda no hay uno que entra por uno que sale
+        if any(len(equipo(x) or [x]) > 1 for x in lados + tambien if x):
+            gente[r] = None
+            continue
+        if gente.setdefault(r, set()) is None:
+            continue
+        gente[r] |= {resolver(x) for x in lados + tambien if x}
+        for x in [str(b.get('ganador') or '').strip()] + tambien:
+            if x:
+                pasan.setdefault(r, []).append((resolver(x), x, b))
+    out, orden = [], [r for r in ORDEN_RONDAS if r in gente]
+    for r, sig in zip(orden, orden[1:]):
+        if gente[r] is None or gente[sig] is None:
+            continue
+        nuevos = gente[sig] - {q for q, _x, _b in pasan.get(r) or []}
+        # ⚠️ uno que entra por cada uno que falta: una batalla sin ganador no llega acá (es una pregunta de ✅ Decidir), y
+        # quien está en ella parecería no haber seguido
+        faltan = {q for q, _x, _b in pasan.get(r) or []} - gente[sig]
+        # y alguien de la ronda anterior tiene que estar: si no, es otra llave (#634: la final, con dos que no venían de la semi)
+        if nuevos - conocidos or len(faltan) > len(nuevos) or faltan == {q for q, _x, _b in pasan.get(r) or []}:
+            continue
+        despues = set().union(*(gente[x] or set() for x in orden[orden.index(sig):]))
+        for q, x, b in pasan.get(r) or []:
+            # 🔎 y nadie nuevo se llama parecido: «Noa» y Noah, «MAGMA» y Makmah, «Adriagner» y Adrianex están los dos en la
+            # Lista y son el mismo (medido sobre la T1 el 26/12: 5 de 36)
+            if any(difflib.SequenceMatcher(None, norm(q), norm(n)).ratio() >= .5 for n in nuevos):
+                continue
+            if q in conocidos and q not in despues and q not in {o[0] for o in out}:
+                out.append((q, x, b))
+    return out
 
 
 def piso_equipos(batallas, tab, esc=None):
@@ -1297,6 +1353,16 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
                 if q in res:
                     res[q]['notas'] += 'Ganó en equipo y no siguió '
 
+    # 🎟️ Y DE A UNO, CUANDO SE SABE QUE NO ES OTRO CON APODO: ver `gano_y_no_siguio()` (Dlx, 25/12/2026)
+    if not (doble or vidas):
+        for q, lado, b in gano_y_no_siguio(batallas, resolver, equipo):
+            puesto = COBRA.get(ronda_de(b.get('ronda')))
+            if not puesto or q in res or q in _pk(b) or (nadie and _clave_lado(lado) in nadie):
+                continue
+            sumar(lado, tab.get(puesto, 0) or _paga(b) or pago_fuera_de_escala(esc, puesto), puesto)
+            if q in res:
+                res[q]['notas'] += 'Ganó y no siguió '
+
     # 🔴 EL REVIVIDO: 50 % DE SU PUESTO FINAL + LA PRIMERA DERROTA ENTERA.
     # Guía de formatos de Dlx (23/09/2026, §3.7): «TORNEO DE PLAZAS — RBK
     # pierde octavos vs Ragna, revive vs Ian → 1250 completos + 625 (el
@@ -1821,6 +1887,27 @@ def _self_check():
     con_c, _ = _pp([dict(b, notas='cobra: Geo') if b['ganador'] == 'Geo' else dict(b) for b in _oct])
     ok('ganó su octavo y no siguió: sin la decisión, nada',
        'Geo' not in sin_c and sin_c.get('Rich', {}).get('puntos') == 1250, '%s' % sin_c.get('Geo'))
+    # 🎟️ y sin decisión, si los que entraron son gente de la Lista: Andy en el #840. Con un nombre sin dueño, no
+    def _con_lista(n):
+        return str(n or '').strip()
+    _con_lista.padron = {x: x for x in ('Geo', 'Rich', 'Ana', 'Zig', 'Caro')}
+
+    def _pl(bs):
+        return {r['rapero']: r for r in procesar(bs, num=1, fecha='24/09', servidor='FFA', participantes=16, tab=t16,
+                                                 mods=mods, resolver=_con_lista)['resultados']}
+    _troll = [dict(b, ladoB='Park-Ji Sung') if b['ronda'] == 'cuartos' else dict(b) for b in _oct]
+    _n1, _n2, _n3 = _pl(_oct), _pl(_troll), _pl(_oct[:2])
+    ok('ganó su octavo y no siguió, y entró alguien de la Lista: cobra el octavo solo',
+       _n1.get('Geo', {}).get('puntos') == 1250 and 'no siguió' in _n1['Geo']['notas'], '%s' % _n1.get('Geo'))
+    ok('… si el que entró no tiene dueño, puede ser él con apodo: nada', 'Geo' not in _n2, '%s' % _n2.get('Geo'))
+    _n4 = _pl([dict(b) for b in _oct if b['ronda'] != 'cuartos'] + [
+        {'ronda': 'octavos', 'ladoA': 'Caro', 'ladoB': 'Rich', 'ganador': 'Caro'},
+        {'ronda': 'cuartos', 'ladoA': 'Ana', 'ladoB': 'Caro', 'ganador': 'Ana'}])
+    ok('… y si nadie entró en su lugar, su batalla puede estar en pregunta: nada', 'Geo' not in _n4, '%s' % _n4.get('Geo'))
+    _con_lista.padron['Geos'] = 'Geos'
+    _n5 = _pl([dict(b, ladoB='Geos') if b['ronda'] == 'cuartos' else dict(b) for b in _oct])
+    ok('… y si el que entró se llama parecido, es él: nada', 'Geo' not in _n5, '%s' % _n5.get('Geo'))
+    ok('… y sin ronda siguiente no se sabe si siguió: nada', 'Geo' not in _n3, '%s' % _n3.get('Geo'))
     # dos reemplazos que se cruzan en la misma batalla: los dos son walk-in (DEM UZBEKISTAN, 07/10/2026)
     _dos_w, _ = _pp([{'ronda': 'cuartos', 'ladoA': 'Pro', 'ladoB': 'Saz', 'ganador': 'Pro',
                       'notas': 'Walk-in 1: Pro; Walk-in 1: Saz'},

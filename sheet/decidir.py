@@ -6996,6 +6996,9 @@ def cobra_ronda(ev, sv, fecha):
     ⚠️ NO ES UNA REGLA GENERAL, A PROPÓSITO. Quien gana y no vuelve a aparecer también puede ser un nombre troll que
     el lector no unió con su dueño —Oasis jugó octavos como «Park-Ji Sung»—, y pagarle crearía puntos para alguien
     que no existe. Por eso se decide por persona.
+
+    🎟️ DESDE EL 26/12/2026 ESTO ES PARA LO QUE NO SE SABE. Si los que entraron en la ronda siguiente están en la Lista y ninguno se
+    llama parecido, no es él con apodo y cobra solo: `sheet/motor.py`, `gano_y_no_siguio()`.
     """
     out = {}
     for clave, v in (_decisiones().get('cobra') or {}).items():
