@@ -2708,14 +2708,14 @@
     "nuevos": {
      "UFLUC": 4,
      "FFA": 12,
-     "WOF": 4,
+     "WOF": 5,
      "SR": 1
     },
     "gente": {
      "FFA": 40,
      "SR": 1,
      "DDF": 23,
-     "WOF": 10,
+     "WOF": 12,
      "UFLUC": 15
     },
     "gana": "WOF"
@@ -2739,7 +2739,7 @@
     "SR": 1,
     "UFLUC": 15,
     "URBF": 0,
-    "WOF": 10
+    "WOF": 11
    }
   }
  ]
