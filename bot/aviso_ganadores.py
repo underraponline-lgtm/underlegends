@@ -136,11 +136,17 @@ from notas import NOCHE_DESDE                            # noqa: E402
 NOCHE_DIAS = 30
 
 
+def _plantilla(t):
+    """¿El título es el de muestra, sin llenar? El #845 (DRA, 26/12/2026) salió como «Terminó NOMBRE COMPETENCIA»."""
+    import llaves_web as LW
+    return bool(LW.PLANTILLA.search(str(t or '')))
+
+
 def _titulo(evento):
     """El nombre del evento sin el adorno del organizador: «__ NEW GENESIS __» salía con los guiones a la vista (Dlx,
     18/11/2026, con la captura del aviso de FFA)."""
     t = str(evento or '').strip()
-    if not t or t.startswith('('):
+    if not t or t.startswith('(') or _plantilla(t):
         return ''
     return re.sub(r'^[\s_*~|`]+|[\s_*~|`]+$', '', t).strip()
 
@@ -928,7 +934,9 @@ def _self_check():
     t2j = json.dumps(c2, ensure_ascii=False)
     ok('Terminó el evento' in t2j and 'Star' not in t2j and 'Drop** por el título: <@111111>' in t2j,
        'sin título, «Terminó el evento»; sin batacazos, sin esa línea; el campeón con su Drop')
-    ok(_titulo('**__ NEW GENESIS __**') == 'NEW GENESIS' and _titulo('(sin titulo)') == '', 'el adorno del título se va')
+    ok(_titulo('**__ NEW GENESIS __**') == 'NEW GENESIS' and _titulo('(sin titulo)') == ''
+       and _titulo('NOMBRE COMPETENCIA') == '' and _titulo('NOMBRE DE LA COMPETENCIA: COPA X') != '',
+       'el adorno del título se va, y la plantilla sin llenar no es un nombre (#845)')
     res3 = [['Evento #', 'Fecha', 'Servidor', 'Rapero', 'Posición'],
             ['800', '13/11/2026', 'ACAD', 'Zanti', 'Campeón'], ['800', '13/11/2026', 'ACAD', 'Mayeu', 'Campeón'],
             ['800', '13/11/2026', 'ACAD', 'Mini', 'Campeón'], ['800', '13/11/2026', 'ACAD', 'Chuwin', 'Subcampeón'],

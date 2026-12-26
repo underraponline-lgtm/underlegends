@@ -139,7 +139,7 @@ def limpio(nombre):
 #: (`llaves_a_entrada.TITULO_VACIO`) y la página (`nombre_visible()`)
 PLANTILLA = re.compile(r'inserte\s+(?:aqu[ií]\s+)?(?:el\s+)?nombre|'
                        r'^[\W_]*(?:detalles\s+del\s+evento|orden\s+del?\s+ch?[iy]ph?er|'
-                       r'nombre\s+(?:del?|de\s+la)\s+(?:compe(?:tencia)?|evento|torneo))[\W_]*$', re.I)
+                       r'nombre\s+(?:del?\s+|de\s+la\s+)?(?:compe(?:tencia)?|evento|torneo))[\W_]*$', re.I)
 #: `datos/nombres_llaves.json`, leído una vez (`_nombres_llaves()`)
 _NOMBRES_LLAVES = [None]
 

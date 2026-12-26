@@ -10230,7 +10230,7 @@ def _self_check():
           % ('✅' if ok else '🔴'))
     # 🏷️ LA PLANTILLA SIN LLENAR (punto 36, 19/11/2026), con los cuatro títulos de verdad y lo que los adorna: #470 (FFA,
     # 14/10), #530 (DDF, 26/10), #531 (FFA, 26/10) y #596 (FFA, 05/11); los nombres de sus anuncios, no
-    ok = all(titulo_vacio(t) for t in ('__ Inserte Nombre de la Compe __', 'NOMBRE DE LA COMPETENCIA',
+    ok = all(titulo_vacio(t) for t in ('__ Inserte Nombre de la Compe __', 'NOMBRE DE LA COMPETENCIA', 'NOMBRE COMPETENCIA',
                                        'DETALLES DEL EVENTO', 'ORDEN DEL CHYPHER', '`[ORDEN DEL CYPHER]`', '__ BRACKET __')) \
         and not any(titulo_vacio(t) for t in ('FREESTYLE LEAGUE', 'LA SUPERVIVENCIA DEL MAS FUERTE la vuelta #6',
                                               'GRISELDA RECORDS VOL. 6', 'NOMBRE DE LA COMPETENCIA: COPA X', 'BRACKET 2'))

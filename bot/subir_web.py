@@ -5195,7 +5195,7 @@ def _self_check():
     # «campeón de Inserte Nombre de la Compe» (#470), yinn de «DETALLES DEL EVENTO» (#531), Verc de «ORDEN DEL CHYPHER»
     # (#596), PichulaMc (#530), el «tercero» de Sin Limites y la caza de MCNadie a Makmah en el #530
     _pe = (perf or {}).get('e') or {}
-    _pl = re.compile(r'inserte\s+nombre|detalles del evento|orden del ch|nombre de la competencia', re.I)
+    _pl = re.compile(r'inserte\s+nombre|detalles del evento|orden del ch|nombre (?:de la )?competencia', re.I)
     try:
         import muro as _MRs
         import muro_solos as _MSs

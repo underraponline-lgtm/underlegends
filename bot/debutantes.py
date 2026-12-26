@@ -116,15 +116,15 @@ def avisos_pagina(nuevos, cumplidos):
     for raw, r in nuevos:
         if r.get('did'):
             out.append({'id': _id(r['did'], 'reto', r['debut'][:10]), 'quien': r['did'],
-                        'titulo': '🎤 Jugaste tu primer evento en la Liga',
-                        'cuerpo': 'Reto: juega otro antes del %s y te llevas %s Puntos de Tienda.'
+                        'titulo': '🎤 Competiste en tu primer evento de la Liga',
+                        'cuerpo': 'Reto: compite en otro antes del %s y te llevas %s Puntos de Tienda.'
                                   % (_dia(dt.datetime.fromisoformat(r['vence'])), '{:,}'.format(PREMIO).replace(',', '.')),
                         'url': WEB + 'eventos', 't': ahora})
     for raw, r in cumplidos:
         if r.get('did'):
             out.append({'id': _id(r['did'], 'cumplido', r['debut'][:10]), 'quien': r['did'],
                         'titulo': '✅ Reto cumplido: +%s Puntos de Tienda' % '{:,}'.format(PREMIO).replace(',', '.'),
-                        'cuerpo': 'Volviste a jugar en tu primera semana. Ya están en tu billetera.',
+                        'cuerpo': 'Volviste a competir en tu primera semana. Ya están en tu billetera.',
                         'url': WEB + 'tienda', 't': ahora})
     return out
 
@@ -196,8 +196,8 @@ def mensaje_chat(gente, sv='', cuentas=None):
     varios = len(gente) > 1
     texto = ('🎤 **¡%s a la Liga Global!** %s %s su primer evento.\n'
              '-# 🎁 %s otro antes del %s y %s **%s Puntos de Tienda**: cualquier servidor cuenta.'
-             % ('Bienvenidos' if varios else 'Bienvenida', quien, 'jugaron' if varios else 'jugó',
-                'Jueguen' if varios else 'Juega', _dia(vence), 'se llevan' if varios else 'te llevas',
+             % ('Bienvenidos' if varios else 'Bienvenida', quien, 'compitieron en' if varios else 'compitió en',
+                'Compitan en' if varios else 'Compite en', _dia(vence), 'se llevan' if varios else 'te llevas',
                 '{:,}'.format(PREMIO).replace(',', '.')))
     import origen as OR
     boton = {'type': 2, 'style': 5, 'label': 'Próximos eventos', 'emoji': {'name': '📅'}, 'url': OR.con(_link(sv), 'bienvenida', 'eventos')}
@@ -398,7 +398,7 @@ def _self_check():
         ('✂️ dos renglones: la bienvenida y el reto en chico',
          mensaje_chat([('Beto', r['Beto'])])[2].count(chr(10)) == 1 and chr(10) + '-# 🎁' in mensaje_chat([('Beto', r['Beto'])])[2]),
         ('a varios les habla en plural',
-         'Bienvenidos' in mensaje_chat([('Beto', r['Beto']), ('Caro', r['Caro'])])[2] and 'jugaron' in mensaje_chat([('Beto', r['Beto']), ('Caro', r['Caro'])])[2]
+         'Bienvenidos' in mensaje_chat([('Beto', r['Beto']), ('Caro', r['Caro'])])[2] and 'compitieron en su primer evento' in mensaje_chat([('Beto', r['Beto']), ('Caro', r['Caro'])])[2]
          and 'Bienvenida' in mensaje_chat([('Beto', r['Beto'])])[2] and 'te llevas' in mensaje_chat([('Beto', r['Beto'])])[2]),
         ('la mención de quien se anotó a sí mismo en su evento de debut, aunque no esté en la Lista',
          '<@900>' in mensaje_chat([('Caro', r['Caro'])], '', cuentas_inscritas(

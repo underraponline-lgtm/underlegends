@@ -122,9 +122,14 @@ def _norm(s):
 
 
 def chat_general(canales, fuera=()):
-    """El id del chat general entre los canales de un servidor, o '': «general» antes que «chat» y que «charla» o
-    «central», sólo de texto y nunca del staff (ni de las categorías `fuera`)."""
-    fuera = {str(x) for x in fuera or ()}
+    """El id del chat general entre los canales de un servidor, o '': «general», después «conversación», «chat» y al final
+    «charla» o «central», sólo de texto y nunca del staff (ni de las categorías `fuera`).
+
+    🔴 «CONVERSACION» (Dlx, 26/12/2026: «ULAYA está escribiendo en este chat en vez de conversación»): el chat de DRA se llama
+    así y la regla no lo conocía. Mientras no hubo otro «chat», DRA quedaba sin general; al crear los canales de los equipos,
+    `chat-nuevos` pasó a ser el único y ahí salieron los premios del #845. Los de un equipo («EQUIPO NUEVOS») no son de nadie más."""
+    fuera = {str(x) for x in fuera or ()} | {str(c.get('id')) for c in canales or []
+                                              if c.get('type') == 4 and re.search(r'\bequipo\b', _norm(c.get('name')))}
     mejor, puntos = '', 0
     for c in canales or []:
         if c.get('type') != 0 or str(c.get('parent_id') or '') in fuera:
@@ -132,7 +137,7 @@ def chat_general(canales, fuera=()):
         n = _norm(c.get('name'))
         if STAFF.search(n) or NO_CHAT.search(n):
             continue
-        p = 3 if re.search(r'\bgeneral\b', n) else 2 if re.search(r'\bchat\b', n) else 1 if re.search(r'\bcharla\b|\bcentral\b', n) else 0
+        p = 4 if re.search(r'\bgeneral\b', n) else 3 if re.search(r'\bconversacion\b', n) else 2 if re.search(r'\bchat\b', n) else 1 if re.search(r'\bcharla\b|\bcentral\b', n) else 0
         if p > puntos:
             mejor, puntos = str(c.get('id')), p
     return mejor
@@ -1013,6 +1018,10 @@ def _self_check():
     ok(chat_general(cs) == '4' and chat_general(cs[:3]) == '3' and chat_general([{'id': '9', 'type': 0, 'name': '「🌏」CENTRAL-FFS'}]) == '9'
        and chat_general([{'id': '7', 'type': 0, 'name': 'general', 'parent_id': '8'}], {'8'}) == '' and chat_general([]) == '',
        'el chat general: «general» antes que «chat» y que «central», en negrita matemática también, nunca del staff ni de bots')
+    dra = [{'id': '1', 'type': 4, 'name': '🐣 ╣ EQUIPO NUEVOS ════════'}, {'id': '2', 'type': 0, 'name': '╏💬╏chat-nuevos', 'parent_id': '1'},
+           {'id': '3', 'type': 0, 'name': '╏💬╏chat-representantes'}, {'id': '4', 'type': 0, 'name': '💬˚┊conversacion'}]
+    ok(chat_general(dra) == '4' and chat_general(dra[:2]) == '' and chat_general(dra + [{'id': '5', 'type': 0, 'name': 'chat-general'}]) == '5',
+       'el de DRA es «conversacion», y el chat de un equipo no es el general de nadie (#845, 26/12/2026)')
     ok(importante('ese evento es falso, nunca se jugo') == 'evento falso' and importante('Falsificó los resultados del podio') == 'evento falso'
        and importante('tiene multicuenta para votar') == 'fraude' and importante('NITRO GRATIS click aca') == 'seguridad'
        and importante('en la liga global no me aparece mi carta') == 'queja de la liga'

@@ -254,7 +254,8 @@ export const PATRON_VIGIA = /evento|competenc|torneo/i;
 // 12: el chat general de cada servidor, para el bot en vivo (05/10/2026). Ver `chatGeneralDe()`
 // 13: «anuncios» adentro de una categoría de torneos (FVS, 12/10/2026). Ver `descubrir()`
 // 14: «central» también es el chat general (FVS y FFS, 12/10/2026). Ver `chatGeneralDe()`
-const CANALES_V = 14;
+// 15: «conversacion» es el de DRA, y el de un equipo no (26/12/2026). Ver `chatGeneralDe()`
+const CANALES_V = 15;
 
 //: 🔑 LOS CANALES DE VEREDICTOS. Dlx, 28/09/2026: *«tienes que estar
 //: pendiente de todos los canales de eventos cuando hay un evento en vivo…
@@ -2646,11 +2647,14 @@ export function ladoGanador(L, ronda, a, b, mas = [], unico = false) {
  *  un «chat» le ganen siempre. */
 export function chatGeneralDe(cs, fuera) {
   let mejor = '', puntos = 0;
+  // 💬 «CONVERSACION» es el de DRA, y el chat de un equipo («EQUIPO NUEVOS») no es el general (Dlx, 26/12/2026). La misma regla
+  // que `chat_general()` de bot/chats.py y `chatsGenerales()` de grabador/drops_chat.js
+  const equipos = new Set((cs || []).filter((c) => c.type === 4 && /\bequipo\b/i.test(String(c.name || '').normalize('NFKD'))).map((c) => String(c.id)));
   for (const c of cs || []) {
-    if (c.type !== 0 || (fuera && fuera.has(String(c.parent_id || '')))) continue;
+    if (c.type !== 0 || (fuera && fuera.has(String(c.parent_id || ''))) || equipos.has(String(c.parent_id || ''))) continue;
     const n = String(c.name || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     if (STAFF.test(n) || /\bbots?\b|comando|clip|meme|media|beat/.test(n)) continue;
-    const p = /\bgeneral\b/.test(n) ? 3 : /\bchat\b/.test(n) ? 2 : /\bcharla\b|\bcentral\b/.test(n) ? 1 : 0;
+    const p = /\bgeneral\b/.test(n) ? 4 : /\bconversacion\b/.test(n) ? 3 : /\bchat\b/.test(n) ? 2 : /\bcharla\b|\bcentral\b/.test(n) ? 1 : 0;
     if (p > puntos) { mejor = String(c.id); puntos = p; }
   }
   return mejor;

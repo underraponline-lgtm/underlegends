@@ -493,7 +493,8 @@ def html(ev):
                                                     '<span class="mas-n">+%d</span>' % mas if mas > 0 else '')
 
     titulo = re.sub(r'^[\s_*~|`\-]+|[\s_*~|`\-]+$', '', r['nombre'])
-    if not titulo or titulo.startswith('('):
+    import aviso_ganadores as _AG
+    if not titulo or titulo.startswith('(') or _AG._plantilla(titulo):
         titulo = 'El evento de ' + d['nombre']
     # 🔤 EL TÍTULO: una línea si entra a 26 px o más; si no, dos líneas a lo que entre en el doble de ancho
     px1 = K._px_nombre(titulo.upper(), 600, 38, 12)
