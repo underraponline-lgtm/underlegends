@@ -6679,7 +6679,7 @@ export default {
       if (que === 'faq') {
         const esperarFq = frenado(idDe(i), 'click');
         if (esperarFq) return espera(esperarFq);
-        return FAQ.botonWorker(i, { aviso });
+        return FAQ.botonWorker(i, { aviso, env });
       }
       if (que === 'mw') {
         const esperarMw = frenado(idDe(i), 'click');

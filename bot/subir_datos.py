@@ -1212,8 +1212,14 @@ def _eventos_hoy(ahora=None):
             return _dt.datetime.fromisoformat(str(x).replace('Z', '+00:00'))
         except ValueError:
             return None
-    for sem in reversed(_j('multiplicadores.json').get('semanas') or []):
+    # 🌙 en pretemporada un multiplicador no suma nada: la tarjeta no lo dice, y la última semana llega hasta el cierre
+    from comun import temporada as _T
+    cierre = _t(_T.fin())
+    for sem in [] if _T.descanso(ahora.isoformat()) else reversed(_j('multiplicadores.json').get('semanas') or []):
         ini, fin = _t(sem.get('inicio')), _t(sem.get('fin'))
+        if ini and fin and cierre and ini < cierre < fin:
+            fin = cierre
+            sem = dict(sem, fin=_T.fin())
         if not ini or not fin or not ini <= ahora < fin:
             continue
         out['sem'] = {'desde': sem['inicio'], 'hasta': sem['fin'],

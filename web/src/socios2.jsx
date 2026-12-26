@@ -198,7 +198,7 @@ function Guerra({ liga, mm, ant, ir }) {
   return (
     <div className="rka-caja sk-guerra">
       <h2 className="rka-h">La guerra de esta semana<small>{pares.length} {pares.length === 1 ? 'par' : 'pares'}{d ? ' · cierra ' + (/^(hoy|mañana)/.test(d) ? d : 'el ' + d) : ''}</small></h2>
-      <p className="sk-g-baj">Gana el que más puntos hace por rapero en sus eventos, y la semana siguiente lleva ×1,5.</p>
+      <p className="sk-g-baj">Gana el que más puntos hace por rapero en sus eventos{liga.finT(mm.fin) !== mm.fin ? '' : ', y la semana siguiente lleva ×1,5'}.</p>
       <div className="sk-g">
         {pares.map(([a, b]) => <div className="sk-gp" key={a + b}>{lado(a)}<span className="sk-vs" aria-hidden="true">VS</span>{lado(b, true)}</div>)}
       </div>
@@ -270,7 +270,7 @@ function Cartel({ liga, s, x }) {
         {conCarta ? <span className="sk-ct-cw"><Carta liga={liga} k={mejor.k} cual="servidor" cls="sk-ct-carta" abre={false} /></span> : null}
         {activo ? null : <span className="sk-af-esp">Esperando su primer evento</span>}
         <span className="sk-ct-t"><TierChip s={s} /></span>
-        <span className="sk-ct-x">{mult(x || 1)}</span>
+        {liga.pre ? null : <span className="sk-ct-x">{mult(x || 1)}</span>}
       </a>
       <a className="sk-ct-n" href={href}>{nombre}</a>
       <small className="sk-ct-s">{siglaDe(s.sv)}{s.tag ? ' · ' + String(s.tag).toUpperCase() : ''}{mejor ? ' · su mejor, ' + limpio(mejor.n) : ''}</small>

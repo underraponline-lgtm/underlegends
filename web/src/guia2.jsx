@@ -523,11 +523,13 @@ export function Guia({ liga, dc, sub }) {
           })}
         </div>
 
+        {/* 🌙 la Guía explica las reglas de la temporada: entre una y otra, primero lo que vale ahora (25/12/2026) */}
+        {liga.pre && ['basico', 'puntos', 'semana'].includes(tab) ? <p className="gx-nota">🌙 {liga.preTx} {liga.mwTx}</p> : null}
         {tab === 'basico' ? (
           <div className="gx-p">
             <div className="gx-pista" id="gx-aprende"><Suspense fallback={null}><Capitulos /></Suspense></div>
             <h3 className="gx-sub" id="gx-mw">Most Wanted, encuestas y Tienda</h3>
-            <MwTienda mw={G.mw} />
+            <MwTienda mw={liga.pre ? 0 : G.mw} />
           </div>
         ) : null}
 

@@ -247,11 +247,14 @@ def cabezas(hoy, precios=None, mw=None, ahora=None, clave=None):
     # 🎯 el Most Wanted de la semana
     act = mw.get('actual') or {}
     if act.get('id') and str(act.get('fin') or '') > t:
+        # 🏁 la última lista de la temporada no llega al lunes: cierra con ella
+        from comun import temporada as _T
+        hasta_mw = _T.cierre_txt() + ' (hora del este)' if _T.es_cierre(act.get('fin')) else 'lunes'
         for x in act.get('buscados') or []:
             did = quien(x.get('n')) if x.get('estado') == 'suelto' else None
             if did:
                 poner(did, _id(did, 'mw', str(act['id'])), '🎯 Estás en el Most Wanted de la semana',
-                      'Vales %s puntos: te van a buscar. Aguanta hasta el lunes.' % _pts(x.get('valor') or 0))
+                      'Vales %s puntos: te van a buscar. Aguanta hasta el %s.' % (_pts(x.get('valor') or 0), hasta_mw))
     # 🏹 a quién cazaste en estos dos días
     cazas = [(x.get('cabeza'), x.get('ev') or {}, [(p[0], p[1]) for p in x.get('por') or [] if len(p) > 1], 'Puntos de Tienda')
              for x in list(precios.get('precios') or []) + list(ra.get('cobradas') or []) if x.get('e', 'cazado') == 'cazado']

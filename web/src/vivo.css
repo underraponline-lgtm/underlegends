@@ -4986,6 +4986,7 @@ a.pn-cu:hover{border-color:#F6F6F6}
 .pn-mi-cab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pn-mi h4{color:#E9DFC4}
 .pn-bono{font:800 13px/1 Archivo,sans-serif;color:#E0703A}
+.pn-pre{margin:0 0 10px;font:500 14px/1.45 Archivo,sans-serif}
 .pn-sellos{display:flex;gap:5px}
 .pn-sellos i{width:18px;height:18px;border-radius:50%;border:1.5px dashed #6b4a2a}
 .pn-sellos i.si{background:#E0703A;border:0}

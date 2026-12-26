@@ -357,6 +357,9 @@ def ligas_web():
 def multiplicadores(ahora=None):
     """`{sv: ×}` de la semana en curso (`datos/multiplicadores.json`, que sortea bot/multiplicadores.py)."""
     ahora = ahora or _ahora()
+    from comun import temporada as T
+    if T.descanso(ahora.isoformat()):
+        return {}                                        # 🌙 en pretemporada un multiplicador no suma nada
     for s in reversed((_j('datos', 'multiplicadores.json') or {}).get('semanas') or []):
         a, b = _iso(s.get('inicio')), _iso(s.get('fin'))
         if a and b and a <= ahora < b:

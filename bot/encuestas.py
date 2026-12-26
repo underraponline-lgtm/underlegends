@@ -112,6 +112,11 @@ def x2(ahora=None):
     pid, ini, fin2 = MU.periodo(fin)
     if ini < _de_iso(DESDE):
         return None
+    # 🌙 el ×2 de una semana de pretemporada no sumaría nada: no se vota (Dlx, 25/12/2026). Vuelve sola una semana antes
+    # de la primera de la temporada que sigue. Las Tareas de votar siguen posibles: queda la de la página
+    from comun.temporada import descanso
+    if descanso(_iso(ini)):
+        return None
     svs = MU.servidores()
     if len(svs) < 2:
         return None
@@ -289,6 +294,13 @@ def _self_check():
            % ACTUAL.upper())
     ok(x2(dt.datetime(2026, 9, 20, 15, 0, tzinfo=et)) is None,
        'nada para atrás: la semana del 21/09 no se votó')
+
+    # 🌙 la pretemporada
+    if ACTUAL == 't1':
+        d = lambda a, m, n: dt.datetime(a, m, n, 15, tzinfo=et)  # noqa: E731
+        ok(x2(d(2026, 12, 25))['id'] == 'x2:2026-12-28' and x2(d(2026, 12, 28)) is None and x2(d(2027, 1, 20)) is None
+           and pagina(d(2027, 1, 20)),
+           '🌙 el ×2 se vota hasta el 28/12; de una semana de enero no se vota, y la de la página sigue abierta')
 
     # «¿qué te parece la página?»: la de la semana de ahora, hasta el lunes que viene
     pg = pagina(dt.datetime(2026, 11, 13, 1, 0, tzinfo=et))

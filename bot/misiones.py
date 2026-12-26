@@ -484,6 +484,7 @@ def calcular(evs, dus, ahora, desde=None, mult=None, writing=None, ctx=None):
     """
     ctx = ctx or {}
     import multiplicadores as MU
+    from comun import temporada as TMP
     sem_hoy, ini_hoy, fin_hoy = MU.periodo(ahora)
     semanas = {}
     for e in evs:
@@ -548,6 +549,10 @@ def calcular(evs, dus, ahora, desde=None, mult=None, writing=None, ctx=None):
             sv_chico = servidor_chico(sid, ini, evs, desde, evitar=(dorados.get(sid, ('', None))[0],))
             if not sv_chico:
                 no.add('chico')
+        # 🌙 en pretemporada no se anuncian multiplicadores ni evento dorado: ninguna misión los pide (Dlx, 25/12/2026)
+        pre = TMP.descanso(ini.isoformat())
+        if pre:
+            no.add('multi')
         lista = elegir(sid, anterior, no)
         anterior = [x[0] for x in lista]
         for x in lista:
@@ -557,7 +562,7 @@ def calcular(evs, dus, ahora, desde=None, mult=None, writing=None, ctx=None):
         x_caza = presa(sid, ini, evs, desde)
         if x_caza:
             lista.append(['caza', 'Gánale un duelo a %s' % x_caza, 'caza', 1, PUNTOS_CAZA, x_caza])
-        if sid >= DORADO_DESDE and sid in dorados:
+        if sid >= DORADO_DESDE and sid in dorados and not pre:
             sv_d, n_d = dorados[sid]
             # 🆕 con su servidor al final (`x[6]`): la página pone su escudo
             lista.append(['dorado', 'Compite en el evento dorado de %s' % _nombre_sv(sv_d), 'dorado', 1, PUNTOS_DORADO,
@@ -795,13 +800,16 @@ def _sigla(sv):
         return sv
 
 
-def campanas_presa(d, ids):
+def campanas_presa(d, ids, ahora=None):
     """🎯 La campana del lunes con TU PRESA (29/11/2026; una de las «ideas sin hacer» de la 7.33): `(sid, [[did, título,
     cuerpo]])` de la semana en curso, para los cazadores con Discord ID (`ids`: `{nombre: did}`) que todavía no la cazaron.
     El cuerpo dice por qué es esa persona (la revancha, la escena o que está cerca) y la pista (qué días y dónde juega). Pura."""
     sid = (d or {}).get('sem')
     s = ((d or {}).get('semanas') or {}).get(sid) or {}
     pistas = s.get('pistas') or {}
+    # 🌙 en pretemporada la presa se caza igual, pero no suma: el aviso no promete puntos
+    from comun import temporada as T
+    paga = '.' if T.descanso(ahora) else ': +%d.' % PUNTOS_PRESA
     out = []
     for q, a in sorted((s.get('presas') or {}).items()):
         did = ids.get(q)
@@ -819,7 +827,7 @@ def campanas_presa(d, ids):
         svs = _y([_sigla(x) for x in (p.get('s') or [])[:3]])
         pista = (' Suele competir %s%s.' % (dias, (', en ' + svs) if svs else '')) if dias else (' Suele competir en %s.' % svs if svs else '')
         out.append([did, ('🎯 Tu presa de la semana: %s' % presa)[:120],
-                    ('%s%s Quedar por encima de %s en un evento (o ganarle un duelo): +%d.' % (por, pista, presa, PUNTOS_PRESA))[:240]])
+                    ('%s%s Quedar por encima de %s en un evento (o ganarle un duelo)%s' % (por, pista, presa, paga))[:240]])
     return sid, out
 
 
@@ -845,7 +853,7 @@ def enviar_presas(d, ahora=None):
                     ids.setdefault(canon(p['raw']), str(p['discord_id']))
     except (OSError, ValueError):
         return None
-    sid, items = campanas_presa(d, ids)
+    sid, items = campanas_presa(d, ids, ahora)
     if not sid or not items:
         return {'puestas': 0}
     try:
@@ -1223,11 +1231,26 @@ def _self_check():
        '🏁 y antes del cierre la cuenta es la misma, sin recalcular nada')
     # 🎯 la campana del lunes con tu presa (29/11/2026): sólo a quien tiene Discord ID y todavía no la cazó, con el porqué y
     # la pista en palabras
+    from comun import temporada as T
     dp = {'sem': '2026-11-30', 'semanas': {'2026-11-30': {
         'presas': {'Ana': ['Zurdo', 'revancha', ['COPA', 'FFA', '2026-11-20', 'final'], 0], 'Bea': ['Nube', 'cerca', None, 1],
                    'Cid': ['Sol', 'escena', None, 0]},
         'pistas': {'Zurdo': {'d': [1, 3], 's': ['FFA']}}}}}
-    sid_p, it_p = campanas_presa(dp, {'Ana': '111111111111111111', 'Bea': '222222222222222222'})
+    if T.ACTUAL == 't1':
+        # 🌙 ni la del multiplicador ni la del dorado en las semanas de enero; en la del 28/12, sí
+        en_ = lambda m, d, a: dt.datetime(a, m, d, 17, tzinfo=dt.timezone.utc)  # noqa: E731
+        mg = {'semanas': [{'id': i, 'sv': {'SR': 2}, 'dorado': {'sv': 'SR', 'desde': i + 'T16:00:00Z'}}
+                          for i in ('2026-12-28', '2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25')]}
+        ls = {str(x)[:10]: [y[0] for y in list(calcular([], [], x, None, mg)['semanas'].values())[-1]['lista']]
+              for x in (en_(12, 28, 2026), en_(1, 4, 2027), en_(1, 11, 2027), en_(1, 18, 2027), en_(1, 25, 2027))}
+        ok('dorado' in ls['2026-12-28'] and all(not {'dorado', 'multi'} & set(v) and len(v) >= 3
+                                                for k, v in ls.items() if k > '2027'),
+           '🌙 en enero ninguna misión pide un multiplicador ni el dorado  %s' % ls)
+    quienes = {'Ana': '111111111111111111', 'Bea': '222222222222222222'}
+    sid_p, it_p = campanas_presa(dp, quienes, '2026-11-30T16:00:00Z')
+    it_n = campanas_presa(dp, quienes, '2027-01-04T16:22:00Z')[1]
+    ok(T.ACTUAL != 't1' or ('+' not in it_n[0][2] and it_n[0][2].endswith('(o ganarle un duelo).')),
+       '🌙 en pretemporada la presa se avisa sin prometer puntos  «%s»' % it_n[0][2])
     ok(sid_p == '2026-11-30' and [x[0] for x in it_p] == ['111111111111111111']
        and 'revancha' in it_p[0][2] and 'los martes y los jueves, en FFA' in it_p[0][2] and '+%d' % PUNTOS_PRESA in it_p[0][2],
        'la campana de la presa: a quien tiene ID y no la cazó, con el porqué y la pista')

@@ -1380,10 +1380,10 @@ function historiasTuyas(liga, mm) {
   out.push(Slide('TU SEMANA', <><h3 className="st-h">{mios.length ? (cubre ? 'Competiste en ' + mios.length + (mios.length === 1 ? ' evento' : ' eventos') : 'Tus últimos eventos')
     : jugo ? 'Esta semana ya competiste' : 'Esta semana todavía no competiste'}</h3>
     <div className="hx-tusem"><CartaO liga={liga} k={yo.k} nombre={yo.n} />
-      <div className="hx-tusem-d">{mios.length || !jugo ? <span className="hx-total">{mios.length ? <>+<Numero v={pts} f={num} /></> : '0'}<small>{cubre || !mios.length ? 'PTS ESTA SEMANA' : 'PTS EN TUS ÚLTIMOS'}</small></span> : null}
+      <div className="hx-tusem-d">{!liga.pre && (mios.length || !jugo) ? <span className="hx-total">{mios.length ? <>+<Numero v={pts} f={num} /></> : '0'}<small>{cubre || !mios.length ? 'PTS ESTA SEMANA' : 'PTS EN TUS ÚLTIMOS'}</small></span> : null}
         {mueve ? <span className={'hx-mv ' + (mv > 0 ? 'sube' : 'baja')}>{mueve}{yo.pos ? ' · #' + yo.pos : ''}</span> : yo.pos ? <span className="hx-mv">#{yo.pos} en el Ranking</span> : null}</div></div>
     {mios.length ? <ul className="hx-evs">{mios.slice(-4).map(([ll, p, n], i) => <li key={i}><span>{limpio(ll.nombre)}</span><b>{limpio(String(p || '')).toUpperCase()} · {num(Number(n) || 0)}</b></li>)}</ul>
-      : jugo ? null : <small className="st-s">Compite en uno y sumas para tu Temporada</small>}</>,
+      : jugo ? null : <small className="st-s">{liga.pre ? liga.preCorto : 'Compite en uno y sumas para tu Temporada'}</small>}</>,
   'esta semana', 'Ver tu perfil', { perfil: yo.k }, 'yo:sem:' + (mm.ini || '') + ':' + mios.length, ultimo, { esc: yo.sv, tono: 'oro' }));
   // tu próximo evento: el primero de un servidor donde jugaste; si no, el primero que viene
   const svs = new Set(liga.semanaDe(yo.k).map(([ll]) => ll.sv));
@@ -1432,7 +1432,7 @@ function historiasLiga(liga, mm) {
     out.push(Slide('SE BUSCA · MOST WANTED', <><h3 className="st-h">{sueltos.length === 1 ? 'Un buscado suelto' : sueltos.length + ' buscados sueltos'}</h3>
       <ul className="hx-buscados">{sueltos.slice(0, 6).map((b) => <li key={b.k || b.n}><Cara liga={liga} k={b.k || ''} nombre={b.n} cls="hx-busc-f" /><b>{limpio(b.n)}</b><span className="hx-precio">{num(b.v)}</span></li>)}</ul>
       <small className="st-s">{sueltos.length > 6 ? 'Y ' + (sueltos.length - 6) + ' más. ' : ''}Gánale a uno en un evento y cobras su precio.</small></>,
-    'hasta ' + liga.dia(mw.fin), 'Ver Se busca', { ancla: 'sebusca' }, 'mw:' + mw.id + ':' + sueltos.length, '', { esc: svMas, tono: 'oro', beat: 'drill' }));
+    'hasta ' + liga.vence(mw.fin), 'Ver Se busca', { ancla: 'sebusca' }, 'mw:' + mw.id + ':' + sueltos.length, '', { esc: svMas, tono: 'oro', beat: 'drill' }));
   }
   // ▲ los que más subieron en el Ranking desde el lunes
   const suben = T.filter((f) => (f.mv || 0) > 0).sort((a, b) => b.mv - a.mv).slice(0, 3);
@@ -2463,8 +2463,10 @@ function titularCampeon(liga, ll, misma, f, g0) {
 
 // 🔢 EL CUADRITO DE ABAJO (Dlx: «abajo digamos cuántos puntos suma, o sea qué diferencia va a hacer»): lo que sumó y dónde
 // quedó: a cuánto del de arriba, o cuánto le saca al #2 si es el #1
-function PtsCampeon({ liga, k, sumo, x }) {
+function PtsCampeon({ liga, k, sumo, x, fuera }) {
   const f = k ? liga.T[k] : null;
+  // 🌙 un evento de pretemporada no mueve la tabla
+  if (fuera) return <span className="es-pts"><b>Pretemporada</b><span>este evento no suma a la Temporada</span></span>;
   const T = liga.d.tabla || [];
   const arriba = f && f.pos > 1 ? T.find((t) => t.pos === f.pos - 1) : null;
   const abajo = f && f.pos === 1 ? T.find((t) => t.pos === 2) : null;
@@ -2475,7 +2477,7 @@ function PtsCampeon({ liga, k, sumo, x }) {
   );
 }
 // la carta del campeón: con su marco (lo pone `Carta`) y, desde el nivel 8 del Pase, el brillo dorado que ya tiene en las llaves
-function CampeonVis({ liga, k, nombre, n, sumo, x, sello, corona = true }) {
+function CampeonVis({ liga, k, nombre, n, sumo, x, sello, corona = true, fuera }) {
   const f = k ? liga.T[k] : null;
   const conCarta = !!(f && (f.c || []).includes('temporada'));
   return (
@@ -2485,7 +2487,7 @@ function CampeonVis({ liga, k, nombre, n, sumo, x, sello, corona = true }) {
         {conCarta ? <Carta liga={liga} k={k} cual="temporada" cls="es-carta" /> : <Cara liga={liga} k={k} nombre={nombre} cls="cara es-cara-g" grande />}
         <span className="es-sello">{sello || (n > 1 ? 'Campeón ×' + n : 'Campeón')}</span>
       </span>
-      <PtsCampeon liga={liga} k={k} sumo={sumo} x={x} />
+      <PtsCampeon liga={liga} k={k} sumo={sumo} x={x} fuera={fuera} />
     </div>
   );
 }
@@ -2551,7 +2553,7 @@ function momentosTuyos(liga) {
       tipo: 'tebuscan', et: 'Te buscan', sv: yo.sv, lay: 'B', gig: 'SE BUSCA', hora: 'Hoy', peso: 88,
       txt: <><div className="hero-t"><span className="tag">HOY TE BUSCAN</span></div>
         <Tit c="hero-ev largo">{num(b.v)} PTS POR TU CABEZA</Tit>
-        <p className="hero-p">{b.cn}{b.m ? ' · ' + b.m : ''}. Quien te gane, cobra. Vence {liga.dia(mw.fin)}.</p>
+        <p className="hero-p">{b.cn}{b.m ? ' · ' + b.m : ''}. Quien te gane, cobra. Vence {liga.vence(mw.fin)}.</p>
         <div className="hero-acc"><button type="button" className="btn verde" onClick={() => accion.ir('sebusca')}>Ver Se busca</button>
           <Compartir cls="btn borde" url={enlace('#/r/' + encodeURIComponent(yo.k))} texto={'Hoy me buscan en la Liga Global: ' + num(b.v) + ' pts por mi cabeza'} /></div></>,
       vis: <div className="mo-poster"><Poster liga={liga} b={b} /></div>,
@@ -2573,7 +2575,7 @@ function momentosTuyos(liga) {
         <Camino liga={liga} ll={ll} nombre={yo.n} k={yo.k} />
         <div className="hero-acc"><button type="button" className="btn verde" onClick={() => accion.llave(ll.n)}>Ver la llave</button>
           {carta ? <Compartir cls="btn borde" url={carta} texto="Mi carta de la Liga Global" etiqueta="Compartir mi carta" /> : null}</div></>,
-      vis: <div className="es-camp es-solo"><CampeonVis liga={liga} k={yo.k} nombre={yo.n} n={1} sumo={(Number(pts) || 0) * mx} x={mx} corona={gano} sello={gano ? 'Campeón' : resultado(res)} /></div>,
+      vis: <div className="es-camp es-solo"><CampeonVis liga={liga} k={yo.k} nombre={yo.n} n={1} sumo={(Number(pts) || 0) * mx} x={mx} fuera={!liga.cuentaT(liga.fechaLlave(ll))} corona={gano} sello={gano ? 'Campeón' : resultado(res)} /></div>,
     });
   }
   // ── «Tu próximo» (Dlx, 01/10/2026, la B) vivía acá hasta el 13/10/2026: desde el lobby lo dice su botón grande, con
@@ -2794,7 +2796,7 @@ function momentos(liga, vivoL, ctx = {}) {
           {k ? null : <Compartir cls="btn borde" url={enlace('#/llave/' + ll.n)} texto={'La llave de ' + limpio(ll.nombre) + ' en la Liga Global'} />}</div>
         <Social liga={liga} it={it} ctx={ctx} hilo={hilo} /></>,
       vis: <div className={'es-camp' + (!f && gana.length > 1 ? ' es-team' : '')}>
-        {f ? <CampeonVis liga={liga} k={k} nombre={g0} n={misma.length} sumo={sumo} x={xs.size === 1 ? [...xs][0] : 1} sello={T.sello} />
+        {f ? <CampeonVis liga={liga} k={k} nombre={g0} n={misma.length} sumo={sumo} x={xs.size === 1 ? [...xs][0] : 1} fuera={!liga.cuentaT(liga.fechaLlave(ll))} sello={T.sello} />
           : <div className="es-cw"><CoronaCampeon /><span className="es-equipo">{gana.slice(0, 3).map((x) => <Cara key={x} liga={liga} k={(liga.quien(x) || {}).k} nombre={x} cls="cara es-cara-g" />)}</span><span className="es-sello">{gana.length > 1 ? 'Campeones' : 'Campeón'}</span></div>}
         <div className="es-caminos">{misma.slice(0, 2).map((x) => <Camino key={x.n} liga={liga} ll={x} nombre={g0} k={k} />)}</div>
       </div>,
@@ -2835,12 +2837,12 @@ function momentos(liga, vivoL, ctx = {}) {
       });
     }
     out.push({
-      tipo: 'sebusca', et: 'Se busca', sv: b.sv, lay: 'B', gig: 'SE BUSCA', peso: nuevos || ultimo ? 80 : 50, hora: caz ? 'Cazado' : fin ? 'Vence ' + liga.dia(fin) : '',
+      tipo: 'sebusca', et: 'Se busca', sv: b.sv, lay: 'B', gig: 'SE BUSCA', peso: nuevos || ultimo ? 80 : 50, hora: caz ? 'Cazado' : fin ? 'Vence ' + liga.vence(fin) : '',
       txt: <><div className="hero-t"><span className={'tag' + (nuevos || ultimo ? ' es-nuevos' : '')}>{nuevos ? '¡NUEVOS BUSCADOS!' : ultimo ? '¡ÚLTIMO DÍA!' : 'SE BUSCA · ' + String(b.cn || '').toUpperCase()}</span>
           {nuevos || ultimo ? <span className="hero-meta">{String(b.cn || '').toUpperCase()}</span> : null}</div>
         <Tit c="hero-ev largo">{num(b.v) + ' PTS POR ' + limpio(b.n).toUpperCase()}</Tit>
         <p className="hero-p">{caz ? <>Lo cazó {por || 'alguien'}{((b.c || {}).ev ? ' en ' + limpio(b.c.ev) : '') + ' y cobró ' + num(b.v) + '.'}</>
-          : (b.m ? frase(b.m) + '. ' : '') + 'Quien le gane, cobra.' + (fin ? ' Vence ' + liga.dia(fin) + '.' : '')}</p>
+          : (b.m ? frase(b.m) + '. ' : '') + 'Quien le gane, cobra.' + (fin ? ' Vence ' + liga.vence(fin) + '.' : '')}</p>
         <Libres liga={liga} libres={libres} otros={otros} />
         <div className="hero-acc"><button type="button" className="btn verde" onClick={() => accion.ir('sebusca')}>{nuevos ? 'Ver los buscados' : 'Ver Se busca'}</button>
           {b.k ? <a className="btn borde" href={'#/r/' + encodeURIComponent(b.k)}>Su perfil</a> : null}</div></>,

@@ -311,6 +311,15 @@ def chicos(activos, evs, ahora):
     return sorted(sv for sv in activos if n.get(sv, 0) < DORADO_CHICO) or list(activos)
 
 
+def _hasta(ini, fin):
+    """🏁 Hasta cuándo suma esa semana: su lunes, o el cierre de la temporada si cae adentro (Dlx, 25/12/2026). Con la del
+    28/12/2026 entera, el dorado —y la Misión que lo pide— podía caer un viernes 1 o un sábado 2 de enero, ya sin sumar."""
+    from comun import temporada as T
+    c = T.fin()
+    c = _de_iso(c) if c else None
+    return c if c and ini < c < fin else fin
+
+
 def sortear_dorado(svs, ini, fin, semilla):
     """`{'sv', 'desde'}`: el servidor y desde qué día (00:00 ET), o `None`.
 
@@ -1144,7 +1153,7 @@ def correr(ahora=None, aplicar=False, d=None, eventos=None, org_de=None, vistos=
             # el dorado, en un servidor que juega: uno sin eventos lo desperdiciaría
             activos = sorted({e[1] for e in evs if e[2] and e[2] >= ahora - dt.timedelta(days=14)}
                              & set(svs)) or svs
-            dor = sortear_dorado(chicos(activos, evs, ahora), ini, fin, pid)
+            dor = sortear_dorado(chicos(activos, evs, ahora), ini, _hasta(ini, fin), pid)
             if dor:
                 rec['dorado'] = dor
             if len(svs) >= 2:
@@ -1265,6 +1274,12 @@ def _self_check():
     dd = _de_iso(dor['desde']).astimezone(et)
     ok(dor['sv'] in svs and 1 <= dd.weekday() <= 5 and en(10, 13, 0) <= dd <= en(10, 17, 0) and dd.hour == 0,
        'el dorado cae de martes a sábado, a las 00:00 ET  %s %s' % (dor['sv'], dd.strftime('%a %d')))
+    from comun import temporada as _T
+    if _T.ACTUAL == 't1':
+        _i, _f = dt.datetime(2026, 12, 28, 11, tzinfo=et), dt.datetime(2027, 1, 4, 11, tzinfo=et)
+        dias = {_de_iso(sortear_dorado(svs, _i, _hasta(_i, _f), 's%d' % i)['desde']).astimezone(et).day for i in range(60)}
+        ok(dias == {29, 30} and _hasta(en(10, 12, 11), en(10, 19, 11)) == en(10, 19, 11),
+           '🏁 la semana en que cierra la temporada, el dorado cae el 29 o el 30; las demás, igual  %s' % sorted(dias))
     ok(sortear_dorado(svs, en(9, 27, 12), en(9, 28, 11), 'x') is None,
        'y en una semana de un día no hay dorado (no hay tiempo de anunciarlo)')
     # ✨ el dorado, entre los que juegan poco (Dlx, 12/10/2026: «4. Dale»)

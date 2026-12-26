@@ -111,9 +111,21 @@ def armar(d=None, ahora=None, mw=None):
     nombre_dia = ('lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo')
     ls = []
     pr = s.get('premios') or {}
-    ls.append('**⚡ Multiplicadores** — ' + ' · '.join(
-        '%s %s%s' % (sigla(sv), _x(x), ' (%s)' % ' + '.join(pr[sv]) if pr.get(sv) else '')
-        for sv, x in sorted(s['sv'].items(), key=lambda kv: -kv[1])))
+    # 🌙 LA PRETEMPORADA (Dlx, 25/12/2026): ni multiplicador, ni dorado, ni guerra, ni copa ni meta suman nada hasta la
+    # temporada que sigue, así que el lunes no los promete. ⚠️ Mira cuándo EMPEZÓ la semana, no la hora: la del 28/12 vale
+    # hasta el 31, y si se edita el 2/1 sigue contando lo que fue
+    from comun import temporada as T
+    pre = T.descanso(s['inicio'])
+    # 🏁 la semana en que cierra la temporada vale hasta el cierre, no hasta el lunes
+    cierra = bool(T.fin()) and MU._de_iso(s['inicio']) < MU._de_iso(T.fin()) < MU._de_iso(s['fin'])
+    if pre:
+        ls.append('**🌙 Pretemporada** — ' + T.pre_txt(s['inicio'], solo=True))
+        ls.append('**💀 Most Wanted** — descansa. Vuelve con %s' % T.vuelve(s['inicio']))
+        s = {k: v for k, v in s.items() if k not in ('votado', 'dorado', 'guerra', 'copa', 'metas')}
+    else:
+        ls.append('**⚡ Multiplicadores** — ' + ' · '.join(
+            '%s %s%s' % (sigla(sv), _x(x), ' (%s)' % ' + '.join(pr[sv]) if pr.get(sv) else '')
+            for sv, x in sorted(s['sv'].items(), key=lambda kv: -kv[1])))
     if s.get('votado'):
         v = s['votado']
         ls.append('**🗳️ Lo votó la gente** — %s sale con ×2 como mínimo (%d de %d votos)'
@@ -128,8 +140,10 @@ def armar(d=None, ahora=None, mw=None):
             ls.append('**🌟 Evento dorado** — el primer evento de **%s** desde el %s %d vale ×3'
                       % (sigla(dd['sv']), nombre_dia[dia.weekday()], dia.day))
     if s.get('guerra'):
-        ls.append('**⚔️ Guerra de servidores** — %s · gana el que más puntos hace por persona y lleva ×1,5 '
-                  'la semana que viene' % ' · '.join('%s vs %s' % tuple(sigla(x) for x in p) for p in s['guerra']['pares']))
+        ls.append('**⚔️ Guerra de servidores** — %s · gana el que más puntos hace por persona%s'
+                  % (' · '.join('%s vs %s' % tuple(sigla(x) for x in p) for p in s['guerra']['pares']),
+                     # la que sigue ya es pretemporada: ahí no hay ×1,5 que llevarse
+                     '' if cierra else ' y lleva ×1,5 la semana que viene'))
     if s.get('copa'):
         c = s['copa']
         ls.append('**🏆 Copa de la Liga** — ' + ('fue **%s**, de %s' % (c.get('nombre') or '#%s' % c['n'], c['org'])
@@ -145,9 +159,10 @@ def armar(d=None, ahora=None, mw=None):
         import most_wanted as MW
         m = mw if mw is not None else MW.leer()
         bs = ((m.get('actual') or {}).get('buscados') or [])
-        if bs:
+        if bs and not pre:
             ls.append('**💀 Most Wanted de hoy** — ' + ' · '.join(
-                '%s (%s, %s)' % (b['n'], b.get('cn') or '', _mil(b.get('valor') or 0)) for b in bs))
+                '%s (%s, %s)' % (b['n'], b.get('cn') or '', _mil(b.get('valor') or 0)) for b in bs)
+                      + (' · es la última lista de la temporada: cierra el %s' % T.cierre_txt() if cierra else ''))
     except Exception:                                    # noqa: BLE001
         pass
     ids = [x.get('id') for x in d.get('semanas') or []]
@@ -177,12 +192,19 @@ def armar(d=None, ahora=None, mw=None):
                 ' y %d más' % (len(deb) - 12) if len(deb) > 12 else ''))
     # 🔑 LAS ENCUESTAS DE LA PÁGINA (bot/encuestas.py): el ×2 de la que viene se
     # vota toda la semana, y El Elegido de cada Most Wanted antes de que salga
-    ls.append('**🗳️ Vota en la página** — qué servidor se lleva el ×2 la semana que viene y quién es '
-              'El Elegido del Most Wanted')
+    # 🌙 el ×2 de una semana de pretemporada no suma, y sin lista no hay Elegido: en la última semana y en el descanso no
+    # se invita a votar algo que no va a pasar
+    if not pre and not cierra:
+        ls.append('**🗳️ Vota en la página** — qué servidor se lleva el ×2 la semana que viene y quién es '
+                  'El Elegido del Most Wanted')
     h = fin.hour
     hora = 'la medianoche' if h == 0 else 'las %d %s' % (h if h <= 12 else h - 12, 'AM' if h < 12 else 'PM')
-    ls.append('Todo vale para la Temporada; el Competitivo no cambia. Hasta el %s %d a %s (hora del este).'
-              % (nombre_dia[fin.weekday()], fin.day, hora))
+    if cierra:
+        ls.append('Todo vale para la Temporada; el Competitivo no cambia. Hasta el %s (hora del este), cuando cierra '
+                  'la temporada.' % T.cierre_txt())
+    elif not pre:
+        ls.append('Todo vale para la Temporada; el Competitivo no cambia. Hasta el %s %d a %s (hora del este).'
+                  % (nombre_dia[fin.weekday()], fin.day, hora))
     ls.append('👉 [underlegends.pages.dev](%s/?de=dc-lunes)' % PAGINA)
     return '🗓️ Lunes de la Liga · semana del %d/%d' % (ini.day, ini.month), ls
 
@@ -276,6 +298,29 @@ def _self_check():
                                       'nuevito', 'elganador', 'semifinal2')}
     deb = debutantes(d['semanas'][1], vs, [{'raw': 'Semifinal 2', 'cc': ''}])
     ok(deb == ['elganador', 'nuevito', 'Semifinal 2'], 'los debutantes, sin los lugares de la llave  %s' % deb)
+    # 🏁🌙 la última semana de la temporada y la primera de la pretemporada (Dlx, 25/12/2026)
+    from comun import temporada as T
+    if T.ACTUAL == 't1':
+        sem = lambda i, a, b: dict(d['semanas'][1], id=i, inicio=a, fin=b, dorado={'sv': 'SR', 'desde': a},  # noqa: E731
+                                   guerra={'pares': [['SR', 'FFA']]}, metas={'SR': 20}, copa={'org': 'Ana'})
+        dd = {'semanas': [sem('2026-12-21', '2026-12-21T16:00:00Z', '2026-12-28T16:00:00Z'),
+                          sem('2026-12-28', '2026-12-28T16:00:00Z', '2027-01-04T16:00:00Z'),
+                          sem('2027-01-04', '2027-01-04T16:00:00Z', '2027-01-11T16:00:00Z')]}
+        bus = {'actual': {'buscados': [{'n': 'Zeta', 'cn': 'El Rey', 'valor': 12000}]}}
+        utc = lambda s: dt.datetime.fromisoformat(s)     # noqa: E731
+        l25 = '\n'.join(armar(dd, utc('2026-12-25T20:00:00+00:00'), bus)[1])
+        l28 = '\n'.join(armar(dd, utc('2026-12-28T16:22:00+00:00'), bus)[1])
+        l02 = '\n'.join(armar(dd, utc('2027-01-02T16:22:00+00:00'), {})[1])
+        l04 = '\n'.join(armar(dd, utc('2027-01-04T16:22:00+00:00'), {})[1])
+        ok('Vota en la página' in l25 and 'Hasta el lunes 28 a las 11 AM' in l25 and 'última lista' not in l25,
+           'la semana de ahora, como siempre')
+        ok('última lista de la temporada: cierra el jueves 31/12 a medianoche' in l28 and 'Vota en la' not in l28 and 'semana que viene' not in l28
+           and 'Hasta el jueves 31/12 a medianoche (hora del este), cuando cierra' in l28 and 'Multiplicadores' in l28,
+           '🏁 la del 28/12: la última lista, y todo hasta el 31')
+        ok('Multiplicadores' in l02 and 'Pretemporada' not in l02, '🏁 y editada el 2/1 sigue contando esa semana')
+        ok('Pretemporada' in l04 and 'Vuelve con la Temporada 2, en febrero' in l04 and '×' not in l04
+           and not [x for x in ('Multiplicadores', 'dorado', 'Guerra', 'Copa', 'Meta', 'Vota en', 'Todo vale') if x in l04],
+           '🌙 la del 4/1: pretemporada, sin prometer nada que sume')
     # publicar: una vez por semana, y se edita sólo si cambió
     import tempfile
     ruta = os.path.join(tempfile.mkdtemp(), 'lunes.json')

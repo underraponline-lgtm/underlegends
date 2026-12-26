@@ -748,7 +748,7 @@ def armar():
 
     # 🔑 LA FASE: prueba hasta que arranca la temporada, y sus fechas. La
     # página decide qué mostrar según el día de quien mira. Ver `FECHAS`.
-    from comun.temporada import ACTUAL, FECHAS
+    from comun.temporada import ACTUAL, FECHAS, descanso as _descanso, vuelve as _vuelve
     _f = FECHAS.get(ACTUAL)
     # los perfiles se arman antes: de ahí sale quién debutó esta semana (el «NUEVO» del Ranking, `debutantes()`)
     # 👤 de todos los que jugaron, no sólo de la tabla (13/10/2026: «Todos los que jugaron y los del staff»)
@@ -831,7 +831,8 @@ def armar():
         _lg_det['lobby'] = _lg_lobby
     _lobby = {
         'temporada': SELLO,
-        'fase': {'arranca': _f[0], 'termina': _f[1]} if _f else None,
+        # 🌙 y en pretemporada, cuándo vuelve (`vuelve`): la página sola ya sabe que cerró, por el día (`bot/pretemporada.js`)
+        'fase': dict({'arranca': _f[0], 'termina': _f[1]}, **({'vuelve': _vuelve()} if _descanso() else {})) if _f else None,
         'gente': len(pool),
         # 🔑 cuántos tienen número (los miembros): el «#3 de N» del perfil. ⚠️ Se llamaba `oficiales`, igual que la lista
         # de anuncios oficiales de más abajo (12/11/2026): en un dict literal gana la última y no avisa, y mientras el
@@ -4577,7 +4578,8 @@ def _mw(gente, vis=None):
     """
     d = _mw_leer()
     act = d.get('actual') or {}
-    if not act.get('buscados'):
+    # 🌙 en pretemporada no hay buscados, pero la tabla de cazadores y la última lista siguen (Dlx, 25/12/2026)
+    if not act.get('buscados') and not act.get('descanso'):
         # la primera semana de la temporada: sin buscados, con cuándo salen
         return {'prox': act['proximo']} if act.get('proximo') else None
     por = {p.get('raw'): p for p in gente}
@@ -4615,6 +4617,8 @@ def _mw(gente, vis=None):
     tabla = [dict(persona(n), **v) for n, v in caz.items()]
     tabla.sort(key=lambda x: (-x['pts'], -x['caz'], x['n']))
     ult = (d.get('historial') or [])[-1:] or [{}]
+    if act.get('descanso'):
+        return {'descanso': 1, 'ant': [buscado(b) for b in ult[0].get('buscados') or []][:15], 'caz': tabla[:100], 'ce': ce}
     return {'id': act.get('id'), 'tipo': act.get('tipo'), 'ini': act.get('inicio'), 'fin': act.get('fin'),
             'b': [buscado(b) for b in act['buscados']],
             # el período anterior, cerrado: cómo terminó cada uno

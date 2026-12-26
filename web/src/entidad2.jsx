@@ -262,7 +262,7 @@ export function PerfilSv({ liga, sv, enc }) {
         // (revisión 22/11/2026): «×1 · 0 · 0 · 0» presentaba a la sede de la Liga, con 2.921 miembros, como un servidor muerto
         numeros={!s.ev && !s.pts ? [s.miembros ? ['MIEMBROS', num(s.miembros)] : null, s.tier ? ['TIER', String(s.tier)] : null,
           x > 1 ? ['ESTA SEMANA', mult(x), 'dest sube'] : null, x > 1 ? ['EVENTOS QUE SUMAN', 'Todavía ninguno'] : null].filter(Boolean)
-          : [['ESTA SEMANA', x ? mult(x) : '×1', x > 1 ? 'dest sube' : ''], ['RAPEROS QUE SUMAN', num(s.n || 0)], ['PUNTOS', num(s.pts || 0)], ['EVENTOS QUE SUMAN', num(s.ev || 0)]]}
+          : [liga.pre ? null : ['ESTA SEMANA', x ? mult(x) : '×1', x > 1 ? 'dest sube' : ''], ['RAPEROS QUE SUMAN', num(s.n || 0)], ['PUNTOS', num(s.pts || 0)], ['EVENTOS QUE SUMAN', num(s.ev || 0)]].filter(Boolean)}
         extra={semana.length ? (
           <ul className="ent-semana">
             {semana.map(([t, d, pct]) => (

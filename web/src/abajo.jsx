@@ -28,6 +28,29 @@ import { nombreSv } from './temas.js';
 // ── Se busca ──────────────────────────────────────────────────────────────────────────────────────
 
 
+// 🌙 EL DESCANSO (Dlx, 25/12/2026): entre temporadas no hay lista. Se dice cuándo vuelve, y quedan los cazadores de la que cerró
+function Descanso({ liga, mw, aca }) {
+  const ant = mw.ant || [];
+  return (
+    <Sec id="sebusca" titulo="Se busca" bajada={liga.mwTx} enlace={aca ? undefined : 'Most Wanted'} href={aca ? undefined : '#/ranking/mw'} extra="negra">
+      {ant.length || (mw.caz || []).length ? (
+        <div className={'mw-rail' + (aca ? ' mw-grilla ver-ant' : '')}>
+          {ant.length ? <div className="mw-ant">
+            <div className="mw-div"><span>LA ÚLTIMA LISTA</span></div>
+            {ant.map((b) => <Poster key={'a' + (b.k || 'n:' + b.n)} liga={liga} b={b} />)}
+          </div> : null}
+          {(mw.caz || []).length ? (
+            <article className="poster cazadores"><span className="p-t">CAZADORES</span>
+              <ol>{mw.caz.slice(0, 5).map((c) => <li key={c.k}><Cara liga={liga} k={c.k} nombre={c.n} cls="mono-c" /><b><Alguien liga={liga} nombre={c.n} k={c.k} cara={false} /></b><em>{num(c.pts)}</em></li>)}</ol>
+              <small>lo cobrado en la temporada</small></article>
+          ) : null}
+        </div>
+      ) : null}
+      <p className="p-nota">Mientras tanto, cazar una cabeza con precio te da Puntos de Tienda.</p>
+    </Sec>
+  );
+}
+
 export function SeBusca({ liga, aca }) {
   const mw = liga.d.mw || {};
   const tira = useRef(null);
@@ -65,12 +88,13 @@ export function SeBusca({ liga, aca }) {
     if (ro) ro.observe(g);
     return () => { if (ro) ro.disconnect(); c.style.gridColumn = ''; };
   }, [aca, verAnt, nB]);
+  if (liga.pre) return <Descanso liga={liga} mw={mw} aca={aca} />;
   if (!nB) return null;
   const diario = mw.tipo === 'dia';
   const correr = (d) => { if (tira.current) tira.current.scrollBy({ left: d * tira.current.clientWidth * 0.8, behavior: 'smooth' }); };
   return (
     <Sec id="sebusca" titulo="Se busca" bajada="Los buscados del Most Wanted: si le ganas a uno en un evento, te llevas su recompensa." enlace={aca ? undefined : 'Most Wanted'} href={aca ? undefined : '#/ranking/mw'} extra="negra">
-      <div className="mw-cab"><span>{mw.b.length} buscados {diario ? 'hoy' : 'esta semana'} · vencen {liga.dia(mw.fin)}</span>
+      <div className="mw-cab"><span>{mw.b.length} buscados {diario ? 'hoy' : 'esta semana'} · vencen {liga.vence(mw.fin)}</span>
         <span className="mw-fl"><button type="button" className="mw-b" aria-label="Anteriores" onClick={() => correr(-1)}>←</button>
           <button type="button" className="mw-b" aria-label="Siguientes" onClick={() => correr(1)}>→</button></span></div>
       {/* 🧱 EN EL RANKING, EN LA COMPU, EN GRILLA (revisión 22/11/2026, G2#15 y P2 de la 7.53): la tira medía 5.986 px en una

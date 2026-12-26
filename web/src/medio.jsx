@@ -864,7 +864,7 @@ function Misiones({ liga }) {
   const mio = Object.keys(M.prog || {}).find(esYo);
   return (
     <section className="mis">
-      <div className="mis-cab"><span>MISIONES DE LA SEMANA · SUMAN A TU TEMPORADA</span><em>HASTA {liga.dia(M.fin).toUpperCase()}</em></div>
+      <div className="mis-cab"><span>{'MISIONES DE LA SEMANA · ' + (liga.pre ? 'NO SUMAN EN PRETEMPORADA' : 'SUMAN A TU TEMPORADA')}</span><em>HASTA {liga.dia(liga.finT(M.fin)).toUpperCase()}</em></div>
       <ol>
         {lista.map((x, i) => {
           const v = Math.min(mio ? (M.prog[mio] || [])[i] || 0 : 0, x.m);
@@ -876,12 +876,12 @@ function Misiones({ liga }) {
                 <b>{x.t}</b>
                 {yo ? <><span className="mb"><i style={{ width: Math.round(100 * v / x.m) + '%' }} /></span><small>{v} de {x.m}</small></> : null}
               </div>
-              <span className="mis-pts">+{num(x.p)}<small>PTS</small></span>
+              {liga.pre ? null : <span className="mis-pts">+{num(x.p)}<small>PTS</small></span>}
             </li>
           );
         })}
       </ol>
-      <div className="mis-pie"><small>Fácil, media y difícil juntas: <b>+{num(M.bono)}</b> más.</small><a className="btn borde2 chico" href="#/ranking/misiones">Ver las misiones</a></div>
+      <div className="mis-pie"><small>{liga.pre ? liga.preTx : <>Fácil, media y difícil juntas: <b>+{num(M.bono)}</b> más.</>}</small><a className="btn borde2 chico" href="#/ranking/misiones">Ver las misiones</a></div>
     </section>
   );
 }
@@ -903,7 +903,7 @@ export function Puertas({ liga, dc }) {
   const rk = yo && yo.pos ? 'Vas #' + yo.pos + ' de la temporada' : uno ? '#1: ' + limpio(uno.n) : 'Las tablas de la temporada';
   const mw = liga.d.mw || {};
   const bus = (mw.b || []).length;
-  const se = bus ? bus + ' buscados · vencen ' + liga.dia(mw.fin) : 'Quién cazó a quién';
+  const se = bus ? bus + ' buscados · vencen ' + liga.vence(mw.fin) : liga.pre ? 'Descansa: vuelve con la temporada que sigue' : 'Quién cazó a quién';
   const pa = dc && P && P.listo && P.miembro ? 'Vas en el nivel ' + P.nivel + ' de ' + P.niveles : '50 niveles con premios';
   const tj = yo ? 'La tuya y las de todos' : 'Las de cada rapero';
   const puertas = [
@@ -1058,7 +1058,7 @@ export function TuTemporada({ liga, dc }) {
         <small>{falta ? 'Todavía sin letra: ' + evc + ' de ' + pide + ' eventos en servidores Tier 1 o 2. Te ' + (falta === 1 ? 'falta 1' : 'faltan ' + falta) + ' para tu rango.'
           : f.rg ? 'Ya tienes letra.' : 'Tu letra llega con la próxima corrida.'}</small>
       </div>
-      {bus ? <div className="te-buscan"><b>HOY TE BUSCAN</b><span>{num(bus.v)} pts por tu cabeza · {bus.cn} · hasta {liga.dia(mw.fin)}</span></div> : null}
+      {bus ? <div className="te-buscan"><b>HOY TE BUSCAN</b><span>{num(bus.v)} pts por tu cabeza · {bus.cn} · hasta {liga.vence(mw.fin)}</span></div> : null}
       <div className="tu-acc"><a className="btn negro" href={'#/r/' + encodeURIComponent(f.k)}>Ver mi perfil</a>
         <Compartir cls="btn borde2" url={liga.cartaUrl(f.k, 'temporada') || enlace('#/r/' + encodeURIComponent(f.k))} texto="Mi carta de la Liga Global" etiqueta="Compartir mi carta" /></div>
     </section>

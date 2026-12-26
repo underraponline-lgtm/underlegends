@@ -180,6 +180,69 @@ def cerro(ahora=None, cual=None):
     return bool(f) and instante(ahora or _ahora()) >= instante(f)
 
 
+#: la temporada que viene, mientras no tenga fecha en `FECHAS`: cómo se nombra y cuándo se espera (Dlx, 19/12/2026). El
+#: día que la tenga, `vuelve()` dice esa fecha y esto deja de leerse
+PROXIMA = ('Temporada 2', 'en febrero')
+
+
+def descanso(ahora=None):
+    """🌙 ¿Es pretemporada? Entre el cierre de una temporada y el arranque de la que sigue.
+
+    🔑 Dlx, 25/12/2026: enero es pretemporada, no hay Most Wanted y lo que prometía puntos de Temporada tiene que decirlo.
+    SE PRENDE Y SE APAGA SOLO: sale de `FECHAS` y `ACTUAL`, no de una bandera. La T2 arranca con su fecha en `FECHAS` y
+    `ACTUAL = 't2'`; si alguien cambia `ACTUAL` antes de esa fecha, sigue siendo descanso hasta que llegue.
+
+    ⚠️ Con la fecha de la T2 puesta pero `ACTUAL` todavía en la que cerró, sigue el descanso aunque la fecha pase: hasta
+    que cambie, lo que se compite no suma a ninguna temporada (`cuenta()`), y un texto que dijera otra cosa mentiría.
+    """
+    a = arranque()
+    if a and instante(ahora or _ahora()) < instante(a):
+        return any(cerro(ahora, x) for x in FECHAS if x != ACTUAL)
+    return cerro(ahora)
+
+
+def vuelve(ahora=None):
+    """Cuándo vuelve todo, para los textos del descanso: «la Temporada 2, en febrero», o con su día si ya tiene fecha."""
+    meses = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre',
+             'noviembre', 'diciembre')
+    t = instante(ahora or _ahora())
+    for cual, (ini, _fin) in sorted(FECHAS.items(), key=lambda kv: kv[1][0]):
+        if ini and cual not in SIN_CORTE and _medianoche_et(ini) > t:
+            return 'la Temporada %s, el %d de %s' % (cual[1:], int(ini[8:10]), meses[int(ini[5:7]) - 1])
+    return 'la %s, %s' % PROXIMA
+
+
+#: 🌙 lo que se gana compitiendo en pretemporada, corto. ⚠️ TIENE QUE SER VERDAD (comprobado el 25/12/2026): la racha
+#: (`bot/racha.py`) y las cabezas con precio (`bot/precios.py`) pagan Puntos de Tienda sin mirar la temporada; las
+#: Misiones y los multiplicadores no pagan nada hasta que arranque la que sigue. En la página: `bot/pretemporada.js`
+PRE = 'Pretemporada: ganas Puntos de Tienda'
+
+
+def pre_txt(ahora=None, solo=False):
+    """🌙 La línea entera del descanso, la misma en todos lados. `solo`: sin «Pretemporada:», para debajo de ese título."""
+    s = ('%s con tu racha y con cada cabeza con precio que cazas. Los puntos de Temporada vuelven con %s.'
+         % (PRE, vuelve(ahora)))
+    s = s.split(': ', 1)[1] if solo else s
+    return s[:1].upper() + s[1:]
+
+
+def es_cierre(t):
+    """¿`t` es justo el instante del cierre? (la última semana del Most Wanted termina ahí, no un lunes)"""
+    f, t = fin(), instante(t)
+    return bool(f) and t is not None and t == instante(f)
+
+
+def cierre_txt():
+    """El cierre como se lee: «jueves 31/12 a medianoche». ⚠️ Con el último día que cuenta, no con el 1/1 a las 12 AM."""
+    import datetime as _dt
+    ultimo = (FECHAS.get(ACTUAL) or ('', ''))[1]
+    if not ultimo:
+        return ''
+    d = _dt.date.fromisoformat(ultimo)
+    return '%s %d/%d a medianoche' % (('lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo')[d.weekday()],
+                                      d.day, d.month)
+
+
 def _ahora():
     import datetime as _dt
     return _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S+00:00')
@@ -318,9 +381,40 @@ def clave_foto(nombre, cual=None):
     return '%s%s.webp' % (carpeta_r2(cual), nombre)
 
 
+def _con_t2(cual, ini, f):
+    """Corre `f()` como si la T2 tuviera fecha (`ini`) y la temporada de ahora fuera `cual`. Sólo para las pruebas."""
+    global ACTUAL
+    antes, tenia = ACTUAL, FECHAS.get('t2')
+    ACTUAL, FECHAS['t2'] = cual, (ini, '2027-07-31')
+    try:
+        return f()
+    finally:
+        ACTUAL = antes
+        if tenia is None:
+            del FECHAS['t2']
+        else:
+            FECHAS['t2'] = tenia
+
+
 def mal_fechas():
     """Las fechas, sin red: cuántas cosas dan mal. Lo corre CI (`--auto`)."""
     casos = [
+        ('🌙 el descanso: hoy no, el 31/12 a las 23:59 ET no, y desde el 01/01 a las 00:00 ET sí',
+         ACTUAL != 't1' or [descanso(x) for x in ('2026-12-25T12:00:00Z', '2026-12-28T16:00:00Z', '2027-01-01T04:59:59Z',
+                                                  '2027-01-01T05:00:00Z', '2027-01-04T16:00:00Z')]
+         == [False, False, False, True, True]),
+        ('🌙 y termina solo con la T2: a las 00:00 ET de su primer día, también si `ACTUAL` se cambió antes',
+         _con_t2('t2', '2027-02-08', lambda: [descanso(x) for x in ('2027-01-20T12:00:00Z', '2027-02-08T04:59:59Z',
+                                                                    '2027-02-08T05:00:00Z', '2027-03-01T12:00:00Z')])
+         == [True, True, False, False]),
+        ('🌙 con la fecha puesta y `ACTUAL` sin cambiar sigue el descanso: nada suma todavía',
+         _con_t2('t1', '2027-02-08', lambda: descanso('2027-02-09T12:00:00Z') and not cuenta('2027-02-09T12:00:00Z'))),
+        ('🌙 cuándo vuelve: «en febrero» sin fecha, y con su día cuando la tenga',
+         ('t2' in FECHAS or vuelve('2027-01-04T12:00:00Z') == 'la Temporada 2, en febrero')
+         and _con_t2('t1', '2027-02-08', lambda: vuelve('2027-01-04T12:00:00Z')) == 'la Temporada 2, el 8 de febrero'),
+        ('🏁 el cierre se lee «jueves 31/12 a medianoche» y sólo ese instante lo es',
+         ACTUAL != 't1' or (cierre_txt() == 'jueves 31/12 a medianoche' and es_cierre('2027-01-01T05:00:00Z')
+                            and not es_cierre('2026-12-28T16:00:00Z') and not es_cierre(''))),
         ('la T1 no corta: no tiene arranque, no se vacía nada y empieza el 22/09',
          arranque('t1') == '' and not toca_arranque('2026-12-01T00:00:00+00:00')
          and FECHAS['t1'][0] == INICIO_PRUEBA[:10]),

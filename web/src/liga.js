@@ -1,6 +1,7 @@
 // La Liga, leída del payload público (`/api/lobby`, el mismo `D` de app.js) y del muro (`/api/muro`).
 // Es la traducción de la clase `Liga` de docs/remake/reales.py, el prototipo que se miró con Dlx: si una regla cambia
 // allá, cambia acá.
+import { PRE, cierreMs, cierreTxt, deDescanso, enPretemporada, esCierre, mwTxt, preTxt } from '../../bot/pretemporada.js';
 import { cartaPrincipalDe, versionRedibujo } from './pase.js';
 import CATALOGO_INSIGNIAS from './insignias_catalogo.json';
 
@@ -247,6 +248,11 @@ export class Liga {
     // 📦 el catálogo de insignias viaja con la página y no en el lobby (21/11/2026, ver `WEB` en bot/insignias.py): se pone
     // donde lo leían (`liga.d.insignias`) y nadie más cambia. Un lobby viejo que todavía lo trae, manda el suyo
     if (D && !Array.isArray(D.insignias)) D.insignias = CATALOGO_INSIGNIAS;
+    // 🌙 PRETEMPORADA (Dlx, 25/12/2026): entre el cierre de una temporada y el arranque de la que sigue no hay Most Wanted, y las
+    // Misiones y los multiplicadores no suman. Lo dice `lobby.fase` (bot/pretemporada.js), nada se prende a mano. El sorteo de la
+    // semana entero queda en `multTodo`: lo leen el Dashboard y `multEn()`, que mira la semana de cada evento
+    this.pre = enPretemporada(D && D.fase, ahora || new Date());
+    this.multTodo = (D && D.mult) || {};
     this.d = D;
     this.muro = (muro && muro.items) || [];
     // 📌 la fijada arriba con Mods (20/11/2026, `bot/muro.py`): el `id` de una del muro, o nada
@@ -327,6 +333,8 @@ export class Liga {
     // Para contar, tildar o el botón «Seguir», `sigueTodos` y `sigo(k)`: la lista entera, también los de fuera (18/11/2026)
     this.sigue = (sigue || []).filter((k) => this.T[k]);
     this.sigueTodos = (sigue || []).filter(Boolean);
+    // 🌙 al final: arriba se completan filas adentro de `D` (los cazadores), y la copia del descanso sale con ellas
+    if (this.pre) this.d = deDescanso(D);
   }
 
   // ── QUIÉN ES UNA CLAVE, AUNQUE NO ESTÉ EN LA TABLA (18/11/2026, la pasada de bugs de las páginas) ──
@@ -897,12 +905,28 @@ export class Liga {
   // entienda»): `{x, esta}` con el de ese servidor en la semana de `t` y si es la de ahora, o `null` si esa semana no se
   // sabe (una que todavía no se sorteó). `x` 1 = sin multiplicador
   multEn(sv, t) {
-    const M = this.d.mult || {};
+    const M = this.multTodo;
     const ms = utc(t);
-    if (!ms || !sv) return null;
+    if (!ms || !sv || !this.cuentaT(t)) return null;
     if (M.ini && M.fin && ms >= utc(M.ini) && ms < utc(M.fin)) return { x: (M.sv || {})[sv] || 1, esta: true };
     const h = (M.hist || []).find(([a, b]) => ms >= utc(a) && ms < utc(b));
     return h ? { x: (h[2] || {})[sv] || 1, esta: false } : null;
+  }
+  // 🌙 los textos de la pretemporada (bot/pretemporada.js): la etiqueta, la línea entera y lo del Most Wanted
+  get preCorto() { return PRE; }
+  get preTx() { return preTxt(this.d.fase); }
+  get mwTx() { return mwTxt(this.d.fase); }
+  // ¿lo de ese día suma a la temporada del lobby? Sólo dice que no de lo que pasó después de su cierre
+  cuentaT(t) {
+    const c = this.pre ? cierreMs(this.d.fase) : null;
+    return !c || !(utc(t).getTime() >= c);
+  }
+  // 🏁 cuándo vence una lista del Most Wanted: la última de la temporada cierra con ella, y a las 12:00 AM del 1/1 se leía «1/1»
+  vence(fin) { return esCierre(this.d.fase, fin) ? 'el ' + cierreTxt(this.d.fase) : this.dia(fin); }
+  // y hasta cuándo suman las Misiones de una semana: hasta el lunes, o hasta el cierre si cae antes
+  finT(fin) {
+    const c = cierreMs(this.d.fase);
+    return c && this.ahora.getTime() < c && utc(fin).getTime() > c ? new Date(c).toISOString() : fin;
   }
   dorado() {
     const g = (this.d.mult || {}).dorado;

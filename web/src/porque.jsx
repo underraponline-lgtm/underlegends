@@ -163,7 +163,8 @@ export function explicar(sub, c) {
     }
     const mm = mejorMult(liga);
     if (mm) out.pasos.push(<>Esta semana los eventos de <b>{siglaDe(mm[0])}</b> valen <b>×{String(mm[1]).replace('.', ',')}</b>.</>);
-    if (liga.d.mis) out.pasos.push(<>Cumple las <a className="te-link" href="#/ranking/misiones">misiones de la semana</a>: también suman.</>);
+    if (liga.pre) out.notas.push(<>{liga.preTx}</>);
+    else if (liga.d.mis) out.pasos.push(<>Cumple las <a className="te-link" href="#/ranking/misiones">misiones de la semana</a>: también suman.</>);
   } else if (sub === 'competitivo') {
     const D = G.score || [];
     const pide = reqDe(liga, 'competitivo') || 10;
@@ -262,8 +263,9 @@ export function explicar(sub, c) {
       contra([['Cobró', f.pts || 0, arriba.pts || 0, num], ['Cazó', f.caz || 0, arriba.caz || 0, String]]);
       out.pasos.push(<>Cobra <b>{num((arriba.pts || 0) - (f.pts || 0) + 1)} pts</b> más y pasas a {A}.</>);
     }
-    out.pasos.push(<>Caza a los <b>buscados de esta semana</b>: están arriba de la tabla, con lo que vale cada cabeza.</>);
-    out.notas.push(<>Lo que cobras cazando también suma a tu Temporada.</>);
+    if (liga.pre) out.notas.push(<>{liga.mwTx}</>);
+    else out.pasos.push(<>Caza a los <b>buscados de esta semana</b>: están arriba de la tabla, con lo que vale cada cabeza.</>);
+    if (!liga.pre) out.notas.push(<>Lo que cobras cazando también suma a tu Temporada.</>);
   } else if (sub === 'paises' && f) {
     out.datos = [['Puntos', num(f.pts || 0)], ['Raperos', num(f.n || 0)], ['Por rapero', num(f.n ? Math.round((f.pts || 0) / f.n) : 0)]];
     if (arriba) {

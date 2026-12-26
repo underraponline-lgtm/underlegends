@@ -309,7 +309,7 @@ function Cabezas({ liga, dc }) {
         <div className="tn-pp-intro">
           <div className="sec-t"><h2 id="tn-cab-t">Ponle precio</h2>
             <span className="tn-cierra">{cierra ? 'CIERRA EN ' + cierra : 'CERRADA'}<small>{liga.dia(T.fin)}</small></span></div>
-          <p className="tn-pp-lead">Elige a un rapero y pon Puntos de Tienda sobre él. <b>El primero que le gane en un evento de la Liga se los lleva</b>, y lo mismo suma a su Temporada.</p>
+          <p className="tn-pp-lead">Elige a un rapero y pon Puntos de Tienda sobre él. <b>El primero que le gane en un evento de la Liga se los lleva</b>{liga.pre ? '. En pretemporada no suma a la Temporada.' : ', y lo mismo suma a su Temporada.'}</p>
           <ol className="tn-pasos">
             <li><b>1</b><span>Eliges a quién y cuánto: desde <b>{num(T.min)}</b> Puntos de Tienda.</span></li>
             <li><b>2</b><span>Sale en la pared con su recompensa, y todos saben que ganarle paga.</span></li>
@@ -453,7 +453,7 @@ function SeGanan({ liga }) {
   const P = S && S.premio;
   // [clave, título, la cifra, lo que dice, adónde lleva]
   const items = [
-    ['caza', 'Cazando', ['hasta', num(T.tope)], <>El precio entero de la cabeza que le ganas{T.mw ? <>, y el <b>{Math.round(T.mw * 100)} %</b> de lo que pagan los buscados del Most Wanted</> : null}.</>, '#/ranking/mw'],
+    ['caza', 'Cazando', ['hasta', num(T.tope)], <>El precio entero de la cabeza que le ganas{T.mw && !liga.pre ? <>, y el <b>{Math.round(T.mw * 100)} %</b> de lo que pagan los buscados del Most Wanted</> : null}.</>, '#/ranking/mw'],
     ['racha', 'Entrando cada día', ['', 'Cada día'], <>Tu racha paga cada día que entras —el que no se cobra ese día, no se cobra después— y el domingo es un cofre.</>, '#/'],
     ['promos', 'Abriendo promos', ['', '50'], <>Cada promo que abres con tu cuenta te da <b>50</b>, hasta 3 por día.</>, '#/publicaciones'],
     // 🏟️ desde noviembre los MES AWARDS son de cada servidor (`sv_desde`, 17/11/2026): lo de toda la Liga va a la gala

@@ -2687,7 +2687,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
   const prendido = (sv) => dash[sv] !== false && (!!admin[sv] || dash[sv] === true);
   const ae = aj.aviso_evento || {};
   const porSv = ae.sv || {};
-  const m = liga.d.mult || {};
+  const m = liga.multTodo || {};
   const base = m.sv || {};
   const man = aj.multiplicadores && aj.multiplicadores.semana === m.id ? aj.multiplicadores.sv || {} : null;
   const ref = Object.assign({}, base, man || {});
@@ -5137,7 +5137,7 @@ function desdeVisita(d, prev, logs) {
 // 📅 LO QUE ESTÁ PROGRAMADO O PRENDIDO A MANO (la maqueta), con el área donde se cambia
 function programado(aj, liga) {
   const fecha = (t) => { const x = new Date(t); return diaISO(x).slice(8, 10).replace(/^0/, '') + '/' + diaISO(x).slice(5, 7).replace(/^0/, '') + ' a las ' + hora(x); };
-  const m = liga.d.mult || {};
+  const m = liga.multTodo || {};
   const av = avisoVigente(aj);
   return [
     // ⏳ sólo si todavía no se sorteó: el del 30/10 seguía «programado» el 12/11 (mirándolo con Dlx)
@@ -6039,7 +6039,7 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
   const prendido = (sv) => dash[sv] !== false && (!!admin[sv] || dash[sv] === true);
   const ae = aj.aviso_evento || {};
   const porSv = ae.sv || {};
-  const m = liga.d.mult || {};
+  const m = liga.multTodo || {};
   const man = aj.multiplicadores && aj.multiplicadores.semana === m.id ? aj.multiplicadores.sv || {} : null;
   const ref = Object.assign({}, m.sv || {}, man || {});
   const elegidos = aj.tiers || {};
@@ -7379,7 +7379,7 @@ export function PanelDueno({ liga }) {
   const d = st.d;
   const s = (d && d.uso && d.uso.semana) || {};
   const aj = (d && d.ajustes) || {};
-  const m = liga.d.mult || {};
+  const m = liga.multTodo || {};
   const marcas = d ? [aj.campana_pausada ? '⏸ La campana está en pausa' : '',
     avisoVigente(aj) ? '📣 Hay un aviso publicado' : '',
     aj.multiplicadores && aj.multiplicadores.semana === m.id ? '✍ El multiplicador va a mano' : '',

@@ -1392,7 +1392,8 @@ export function PnMisiones({ liga, chica = false }) {
         cerrar={() => dlg.current.close()} />
       <div className="pn-mis-in">
         {lista.length ? (
-          <section><h5>Las misiones de la semana{M.bono ? <span className="pn-bono">+{num(M.bono)} si haces todas</span> : null}</h5>
+          <section><h5>Las misiones de la semana{M.bono && !liga.pre ? <span className="pn-bono">+{num(M.bono)} si haces todas</span> : null}</h5>
+            {liga.pre ? <p className="pn-pre">{liga.preTx}</p> : null}
             <span className="pop-seg" aria-hidden="true">{lista.map((x, i) => <i key={x.id} className={i < hechas ? 'si' : ''} />)}</span>
             <ul className="pn-mis-l">{lista.map((x, i) => {
               const v = Math.min(x.m, prog[i] || 0);
@@ -1400,7 +1401,7 @@ export function PnMisiones({ liga, chica = false }) {
                 <li key={x.id} className={v >= x.m ? 'hecha' : ''}>
                   <span className="pop-n" aria-hidden="true">{v >= x.m ? '✓' : i + 1}</span>
                   <span><b>{x.t}</b><small>{v >= x.m ? '✓ hecha' : v + ' de ' + x.m}</small></span>
-                  <em>+{num(x.p)}</em>
+                  {liga.pre ? null : <em>+{num(x.p)}</em>}
                   <i aria-hidden="true"><u style={{ width: Math.round((100 * v) / Math.max(1, x.m)) + '%' }} /></i>
                 </li>
               );
@@ -1421,9 +1422,9 @@ export function PnMisiones({ liga, chica = false }) {
     </dialog>
     <a className={'pn-cu pn-mi' + (chica ? ' chica' : '')} href={sueltos.length ? '#/ranking/mw' : '#/ranking/misiones'}
       onClick={(e) => { if (dlg.current && dlg.current.showModal) { e.preventDefault(); dlg.current.showModal(); } }}>
-      <div className="pn-mi-cab"><h4>Misiones</h4>{M.bono ? <span className="pn-bono">+{num(M.bono)} de bono</span> : null}</div>
+      <div className="pn-mi-cab"><h4>Misiones</h4>{liga.pre ? <span className="pn-bono">Pretemporada</span> : M.bono ? <span className="pn-bono">+{num(M.bono)} de bono</span> : null}</div>
       <span className="pn-mi-sub">{lista.length ? <span className="pn-sellos" aria-label={hechas + ' de ' + lista.length}>{lista.map((x, i) => <i key={x.id} className={i < hechas ? 'si' : ''} />)}</span> : null}
-        <small>{teBuscan ? 'Te buscan a ti · ' : ''}{nSueltos} {nSueltos === 1 ? 'sigue suelto' : 'siguen sueltos'}</small></span>
+        <small>{liga.pre ? 'No suman hasta la temporada que sigue' : <>{teBuscan ? 'Te buscan a ti · ' : ''}{nSueltos} {nSueltos === 1 ? 'sigue suelto' : 'siguen sueltos'}</>}</small></span>
       {lista.length ? (
         <span className={'pnx-mi' + (sueltos.length ? '' : ' sin-cartel')}>
           {sueltos.map((b) => (
@@ -1434,7 +1435,7 @@ export function PnMisiones({ liga, chica = false }) {
             return (
               <span key={x.id} className={'pnx-mi-f' + (v >= x.m ? ' hecha' : '')}>
                 <b title={x.t}>{x.t}</b>
-                <small>{v >= x.m ? '✓ hecha' : v + '/' + x.m}<em>+{num(x.p)}</em></small>
+                <small>{v >= x.m ? '✓ hecha' : v + '/' + x.m}{liga.pre ? null : <em>+{num(x.p)}</em>}</small>
                 <i aria-hidden="true"><u style={{ width: Math.round((100 * v) / Math.max(1, x.m)) + '%' }} /></i>
               </span>
             );
@@ -1762,7 +1763,9 @@ export function PnServidor({ liga }) {
   // 👤 sin servidor tuyo (sin cuenta o sin jugar): el servidor de la semana, el del multiplicador más alto, en vez de un hueco
   const delaSemana = () => Object.keys(M.sv || {}).sort((a, b) => (M.sv[b] - M.sv[a]) || (a < b ? -1 : 1))[0] || '';
   const propio = yo ? svElegido(liga, el, yo.k) || yo.sv : '';
-  const sv = propio || delaSemana();
+  // 🌙 en pretemporada no hay multiplicadores: el que más puntos tiene en la temporada
+  const primero = () => (Object.values(liga.svs).sort((a, b) => (b.pts || 0) - (a.pts || 0))[0] || {}).sv || '';
+  const sv = propio || (liga.pre ? primero() : delaSemana());
   if (!sv) return null;
   const x = (M.sv || {})[sv];
   const par = (((M.guerra || {}).pares) || []).find((pp) => pp.includes(sv));
@@ -1787,7 +1790,7 @@ export function PnServidor({ liga }) {
   return (
     <a className="pn-baja-t pn-sv" href={'#/sv/' + encodeURIComponent(sv)}>
       {liga.logo(sv) ? <img className="pn-sv-logo" alt="" src={liga.logo(sv)} /> : <span className="pn-sv-logo">{siglaDe(sv)}</span>}
-      <span className="pn-baja-tx"><b>{propio ? 'Tu servidor' : 'Servidor de la semana'}</b><small>{siglaDe(sv)}{i >= 0 ? ' · tú vas #' + (i + 1) + (nSv ? ' de ' + nSv : '') : ''}</small>
+      <span className="pn-baja-tx"><b>{propio ? 'Tu servidor' : liga.pre ? 'El #1 de la temporada' : 'Servidor de la semana'}</b><small>{siglaDe(sv)}{i >= 0 ? ' · tú vas #' + (i + 1) + (nSv ? ' de ' + nSv : '') : ''}</small>
         {/* ✅ sólo lo que hay (Dlx, 12/11/2026, la regla de «ninguna sección se dibuja vacía»): sin próximo evento, el último;
             los eventos de la semana sólo si hubo, y el dorado si le toca */}
         {/* 🔑 sin hora que se pueda leer (`sin_hora`, 18/11/2026): `luego()` ahora lo trae, con la de publicación, y decía

@@ -100,15 +100,16 @@ function useFalta(fin) {
   const s = Math.max(0, Math.floor((utc(fin) - ahora) / 1000));
   return isNaN(s) ? null : { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s };
 }
-function Reloj({ fin, liga }) {
+// `cierra`: la última semana de la temporada, que suma hasta el cierre y no hasta el lunes
+function Reloj({ fin, liga, cierra }) {
   const f = useFalta(fin);
   if (!f) return null;
   const p2 = (n) => String(n).padStart(2, '0');
   return (
-    <div className="mt-reloj" role="timer" aria-label={'Se renuevan ' + liga.dia(fin)}>
-      <span className="mt-lab">Se renuevan</span>
+    <div className="mt-reloj" role="timer" aria-label={(cierra ? 'Suman hasta ' + liga.vence(fin) : 'Se renuevan ' + liga.dia(fin))}>
+      <span className="mt-lab">{cierra ? 'Suman hasta el cierre' : 'Se renuevan'}</span>
       {f.s ? <span className="mt-dig"><b>{f.d}</b><small>D</small><b>{p2(f.h)}</b><small>H</small><b>{p2(f.m)}</b><small>M</small></span> : <b className="mt-ya">En un rato</b>}
-      <span className="mt-lab">{liga.dia(fin)}</span>
+      <span className="mt-lab">{cierra ? liga.vence(fin) : liga.dia(fin)}</span>
     </div>
   );
 }
@@ -150,7 +151,7 @@ function Boleto({ liga, x, v, n, quienes, pend, prox }) {
         ) : null}
         <Pila liga={liga} quienes={quienes} n={n} />
       </div>
-      <div className="mt-talon"><b>+{num(x.p)}</b>{ok ? <span className="mt-sello">Cumplida</span> : <small>Temporada</small>}</div>
+      <div className="mt-talon">{liga.pre ? null : <b>+{num(x.p)}</b>}{ok ? <span className="mt-sello">Cumplida</span> : <small>{liga.pre ? 'Pretemporada' : 'Temporada'}</small>}</div>
     </article>
   );
 }
@@ -169,7 +170,7 @@ function Presa({ liga, M, mio, esYo, dc }) {
       <span className="mt-sil" aria-hidden="true">?</span>
       <p>{tx}</p>
       {boton}
-      <span className="mt-paga">+{num(paga)} <small>a tu Temporada</small></span>
+      {liga.pre ? null : <span className="mt-paga">+{num(paga)} <small>a tu Temporada</small></span>}
     </div>
   );
   if (antes) {
@@ -194,8 +195,8 @@ function Presa({ liga, M, mio, esYo, dc }) {
       <h3>{f ? <a href={'#/r/' + encodeURIComponent(f.k)}>{limpio(f.n)}</a> : limpio(x)}</h3>
       <p>{porque}</p>
       {dias.length || svs.length ? <p className="mt-pista"><b>La pista:</b> suele competir{dias.length ? ' los ' + yJunto(dias.map((d) => d + (d.endsWith('s') ? '' : 's'))) : ''}{svs.length ? ', en ' + yJunto(svs) : ''}.</p> : null}
-      <p>{hecha ? <b>¡La cazaste! Sumaste +{num(paga)}.</b> : <>Queda <b>por encima en un evento donde estén los dos</b>, o gánale un duelo.</>}</p>
-      <span className="mt-paga">+{num(paga)} <small>a tu Temporada</small></span>
+      <p>{hecha ? <b>¡La cazaste!{liga.pre ? '' : ' Sumaste +' + num(paga) + '.'}</b> : <>Queda <b>por encima en un evento donde estén los dos</b>, o gánale un duelo.</>}</p>
+      {liga.pre ? null : <span className="mt-paga">+{num(paga)} <small>a tu Temporada</small></span>}
     </div>
   );
 }
@@ -234,14 +235,15 @@ function Fila({ liga, raw, pts, i, mx, M, esYo }) {
       <span className="mt-mk" role="img" aria-label={h.filter(Boolean).length + ' de ' + h.length + ' cumplidas'}>
         {h.map((si, j) => <i key={j} className={(si ? 'si' : '') + (M.lista[j].n === 'dorado' ? ' rb' : '')} style={{ '--c': COLOR[M.lista[j].n] }} />)}
       </span>
-      <b className="mt-pt">+{num(pts)}</b>
+      {liga.pre ? null : <b className="mt-pt">+{num(pts)}</b>}
     </li>
   );
 }
 
 export function Misiones({ liga }) {
   const M = liga.d.mis;
-  const [tab, setTab] = useState('carrera');
+  // 🌙 en pretemporada lo que dice algo es lo sumado en la que cerró
+  const [tab, setTab] = useState(liga.pre ? 'temporada' : 'carrera');
   const [todas, setTodas] = useState(false);
   if (!M) return null;
   const yo = liga.yo;
@@ -259,7 +261,7 @@ export function Misiones({ liga }) {
   const tres = lista.map((x, i) => [x, i]).filter(([x]) => DEL_BONO.includes(x.n));
   const hechas = tres.filter(([x, i]) => valor(i) != null && valor(i) >= x.m).length;
   const pend = yo ? (tres.find(([x, i]) => !(valor(i) >= x.m)) || [])[1] : -1;
-  const aparte = lista.map((x, i) => [x, i]).filter(([x]) => !DEL_BONO.includes(x.n));
+  const aparte = lista.map((x, i) => [x, i]).filter(([x]) => !DEL_BONO.includes(x.n) && !(liga.pre && x.n === 'dorado'));
   const iCaza = lista.findIndex((x) => x.n === 'caza');
   const perf = quienesPerfecta(M) || [];
   const pos = mio ? semana.findIndex(([q]) => q === mio) + 1 : 0;
@@ -268,7 +270,7 @@ export function Misiones({ liga }) {
   const mw = (liga.d.mw && liga.d.mw.b) || [];
   // sólo lo que la portada no dice (22/11/2026, la 2.ª revisión · Impeccable distill): «las mismas para todos, se cumplen
   // jugando» salía tres veces en la misma pantalla
-  const cab = !yo ? ['Las misiones de la semana', <>Las tres juntas: <b>+{num(M.bono)}</b> más.</>]
+  const cab = liga.pre ? ['Las misiones, en pretemporada', liga.preTx] : !yo ? ['Las misiones de la semana', <>Las tres juntas: <b>+{num(M.bono)}</b> más.</>]
     : hechas === tres.length ? ['¡Semana perfecta!', <>Cumpliste las tres: sumaste el bono de <b>+{num(M.bono)}</b>.</>]
       : hechas === 0 ? ['Tus tres misiones', <>Ninguna todavía. La {NIVEL[lista[tres[0][1]].n].toLowerCase()} da <b>+{num(lista[tres[0][1]].p)}</b>{cumplieron(tres[0][1]) ? <> y ya la cumplieron {cumplieron(tres[0][1])} esta semana</> : null}.</>]
         : ['Llevas ' + hechas + ' de ' + tres.length, <>Te falta <b>la {NIVEL[lista[pend].n].toLowerCase()}</b>: +{num(lista[pend].p)}, y con ella el bono de <b>+{num(M.bono)}</b>.</>];
@@ -283,7 +285,7 @@ export function Misiones({ liga }) {
             <h2>{cab[0]}</h2>
             <p>{cab[1]}</p>
           </div>
-          {pos ? <div className="mt-lugar"><b>#{pos}</b><span><small>de {semana.length} esta semana</small><small>+{num((M.pts || {})[mio] || 0)}</small></span></div> : null}
+          {pos && !liga.pre ? <div className="mt-lugar"><b>#{pos}</b><span><small>de {semana.length} esta semana</small><small>+{num((M.pts || {})[mio] || 0)}</small></span></div> : null}
           {!dc ? <button type="button" className="btn mt-inv" onClick={accion.entrar}>Entrar con Discord</button> : null}
         </div>
         <div className="mt-mesa">
@@ -291,14 +293,14 @@ export function Misiones({ liga }) {
             {tres.map(([x, i]) => <Boleto key={x.id} liga={liga} x={x} v={valor(i)} n={cumplieron(i)} quienes={quienes(i)} pend={i === pend} prox={prox} />)}
             <div className="mt-bono">
               <span className="mt-ag" aria-hidden="true">{tres.map(([x, i]) => <i key={x.id} className={valor(i) >= x.m ? 'si' : ''} />)}</span>
-              <div><h3>Semana perfecta</h3><p>{!yo ? 'Las tres de arriba juntas: se perfora un agujero por cada una.' : hechas === tres.length ? '¡Las tres! El bono ya se sumó.' : 'Las tres de arriba juntas. Llevas ' + hechas + '.'}</p></div>
-              <b className="mt-mas">+{num(M.bono)}</b>
+              <div><h3>Semana perfecta</h3><p>{!yo ? 'Las tres de arriba juntas: se perfora un agujero por cada una.' : hechas === tres.length ? (liga.pre ? '¡Las tres!' : '¡Las tres! El bono ya se sumó.') : 'Las tres de arriba juntas. Llevas ' + hechas + '.'}</p></div>
+              {liga.pre ? null : <b className="mt-mas">+{num(M.bono)}</b>}
             </div>
           </div>
           <div className="mt-lado">
             <Presa liga={liga} M={M} mio={mio} esYo={esYo} dc={dc} />
             {yo ? <Cazan liga={liga} M={M} esYo={esYo} /> : null}
-            <Reloj fin={M.fin} liga={liga} />
+            <Reloj fin={liga.finT(M.fin)} liga={liga} cierra={liga.finT(M.fin) !== M.fin} />
           </div>
         </div>
         <div className="mt-fila">
@@ -314,7 +316,7 @@ export function Misiones({ liga }) {
                   <h4>{x.n === 'caza' && f ? <>Gánale un duelo a <a href={'#/r/' + encodeURIComponent(f.k)}>{limpio(f.n)}</a></> : x.t}</h4>
                   <p>{ok ? '✓ La cumpliste' : x.n === 'dorado' ? 'Su evento vale ×3 para la Temporada.' : x.n === 'caza' ? (cumplieron(i) ? de(cumplieron(i), '1 la cazó', cumplieron(i) + ' la cazaron') : 'Nadie la cazó todavía.') : ACLARA[x.q] || ''}</p>
                 </div>
-                <b className="mt-p">+{num(x.p)}</b>
+                {liga.pre ? null : <b className="mt-p">+{num(x.p)}</b>}
               </div>
             );
           })}
@@ -343,7 +345,7 @@ export function Misiones({ liga }) {
                   <div className="mt-podio">
                     {[1, 0, 2].map((i) => {
                       const [q, pts] = semana[i];
-                      return <div key={q} className={esYo(q) ? 'yo' : ''}><Quien liga={liga} raw={q} cls="cara mt-pc" /><b>{limpio(q)}</b><small>+{num(pts)}</small><span className="mt-alto">{i + 1}</span></div>;
+                      return <div key={q} className={esYo(q) ? 'yo' : ''}><Quien liga={liga} raw={q} cls="cara mt-pc" /><b>{limpio(q)}</b>{liga.pre ? null : <small>+{num(pts)}</small>}<span className="mt-alto">{i + 1}</span></div>;
                     })}
                   </div>
                 ) : null}
@@ -375,7 +377,7 @@ export function Misiones({ liga }) {
             <ol className="mt-carrera" style={{ '--filas': Math.ceil(perf.length / 2) }}>
               {perf.map((q, k) => <Fila key={q} liga={liga} raw={q} pts={M.pts[q] || 0} i={k + 1} mx={mx} M={M} esYo={esYo} />)}
             </ol>
-          ) : <p className="mt-vacio">Nadie cumplió las tres todavía: la primera persona que lo haga aparece acá, con su bono de +{num(M.bono)}.</p>
+          ) : <p className="mt-vacio">Nadie cumplió las tres todavía: la primera persona que lo haga aparece acá{liga.pre ? '' : ', con su bono de +' + num(M.bono)}.</p>
         ) : null}
         {tab === 'temporada' ? (
           total.length ? (

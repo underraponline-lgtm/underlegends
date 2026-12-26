@@ -108,7 +108,7 @@ function Precio({ liga, f, esYo, dc }) {
   return (
     <section className="sec pf-sec pf8-pr">
       <div className="sec-t"><h2>Su recompensa</h2><a href="#/tienda">Cómo funciona <Ico n="flecha" t={16} /></a></div>
-      <p className="pf-bajada">El primero que le gane en un evento de la Liga se lleva lo que vale, en Puntos de Tienda y en su Temporada.</p>
+      <p className="pf-bajada">El primero que le gane en un evento de la Liga se lleva lo que vale, en Puntos de Tienda{liga.pre ? '' : ' y en su Temporada'}.</p>
       <p className="pf-pr"><b><NombreT k={f.k} n={limpio(f.n)} /></b> vale <span className="pf-pr-v">{num(v + (r ? r.monto : 0))}</span>
         {r ? <> · {v ? num(r.monto) : 'todo'} lo pone la Liga por su racha de {r.racha}</> : null}
         {v < T.tope ? <> · se le pueden poner {num(queda)} más</> : <> · ya vale lo máximo</>}</p>

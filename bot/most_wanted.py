@@ -117,6 +117,8 @@ MIN_PARTICIPANTES = 8
 #: El Muro: al menos 8 duelos y esta parte ganada. Sin piso, el primer día
 #: salió un Muro con 4 de 8 — la mitad no es una pared
 MURO_MIN = 0.6
+#: 🌙 cuánto después del cierre de la temporada se siguen leyendo las llaves de la última noche. Ver `correr()`
+TARDE = dt.timedelta(days=3)
 #: cuántos períodos viejos se guardan (el perfil y los títulos salen de acá)
 HISTORIAL = 400
 
@@ -259,6 +261,20 @@ def temporada_de(ahora=None):
     return ACTUAL if a and ahora >= a else 'prueba'
 
 
+def _descanso(ahora=None):
+    """🌙 ¿Es pretemporada? Entonces no hay buscados, ni lista nueva, ni voto de El Elegido (Dlx, 25/12/2026). Sale de
+    `comun/temporada.descanso()`: vuelve solo con la temporada que sigue."""
+    from comun.temporada import descanso
+    return descanso(_iso(ahora or dt.datetime.now(dt.timezone.utc)))
+
+
+def _cierre():
+    """🏁 El cierre de la temporada, en UTC, o `None`: ver `comun/temporada.fin()`."""
+    from comun.temporada import fin
+    f = fin()
+    return dt.datetime.fromisoformat(f) if f else None
+
+
 def periodo(ahora=None, tipo=None):
     """`(id, inicio, fin)` del período que contiene a `ahora`, en UTC.
 
@@ -266,6 +282,9 @@ def periodo(ahora=None, tipo=None):
     de lunes a lunes a la misma hora. La hora del este de verdad, con el
     cambio de horario: 11 AM es 11 AM en octubre y en diciembre. Y el último
     día de prueba termina con la prueba: ver `_arranque()`.
+
+    🏁 Y LA ÚLTIMA SEMANA TERMINA CON LA TEMPORADA (Dlx, 25/12/2026: «va a cerrar temprano el Most Wanted»): la del
+    28/12/2026 cierra el 31 a medianoche, no el lunes 4/1. Así quien sobrevive cobra adentro de la T1.
     """
     tipo = tipo or tipo_de(ahora)
     ahora = (ahora or dt.datetime.now(dt.timezone.utc)).astimezone(_et())
@@ -283,6 +302,9 @@ def periodo(ahora=None, tipo=None):
     a = _arranque()
     if a and ini_u < a < fin_u:
         fin_u = a
+    c = _cierre()
+    if c and ini_u < c < fin_u:
+        fin_u = c
     return ini.strftime('%Y-%m-%d'), ini_u, fin_u
 
 
@@ -292,14 +314,20 @@ def siguiente(ahora=None):
     Es el que sigue al de ahora; en la espera de la primera semana de la
     temporada, esa primera semana. ⚠️ EL ÚLTIMO DÍA DE LA PRUEBA NO SE VOTA:
     lo que sigue es de la temporada, y lo de la prueba no pasa (Dlx,
-    25/09/2026: *«se borra»*). Se vota desde el arranque.
+    25/09/2026: *«se borra»*). Se vota desde el arranque. 🏁 Y en la última
+    semana de la temporada tampoco: después no hay lista hasta la que sigue.
     """
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
+    if _descanso(ahora):
+        return None
     esp = _espera(ahora)
     if esp:
         pid, ini, fin = periodo(esp, 'semana')
         return pid, ini, fin, 'semana'
     _pid, _ini, fin = periodo(ahora)
+    c = _cierre()
+    if c and fin >= c:
+        return None
     a = _arranque()
     if a and ahora < a <= fin:
         return None
@@ -846,6 +874,7 @@ def _votos_de(pid, votos=None):
 def correr(ahora=None, aplicar=False, votos=None):
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
     tipo, temp, espera = tipo_de(ahora), temporada_de(ahora), _espera(ahora)
+    descanso = _descanso(ahora)
     pid, ini, fin = periodo(ahora, tipo)
     try:
         with io.open(SALIDA, encoding='utf-8') as f:
@@ -857,9 +886,13 @@ def correr(ahora=None, aplicar=False, votos=None):
     pool_cc = {p['raw']: p.get('cc') or '' for p in pool if p.get('raw')}
     hist = viejo.get('historial') or []
     act = viejo.get('actual') or {}
+    # 🏁 la última semana termina con la temporada aunque se haya elegido con el fin de siempre
+    _c = _cierre()
+    if _c and act.get('id') and _de_iso(act['inicio']) < _c < _de_iso(act['fin']):
+        act['fin'] = _iso(_c)
     # 🔑 SE CAMBIÓ DE PERÍODO, o arrancó la temporada: el anterior se cierra
     # con lo que ya se jugó y va al historial. Ver `cerrar_periodo()`.
-    if act.get('id') and (espera or act['id'] != pid):
+    if act.get('id') and (espera or descanso or act['id'] != pid):
         hist = [h for h in hist if h.get('id') != act['id']]
         hist.append(cerrar_periodo(act, evs, pool_o, temp, pool_cc))
         hist = hist[-HISTORIAL:]
@@ -873,7 +906,14 @@ def correr(ahora=None, aplicar=False, votos=None):
         act['buscados'] = []
     # 🔑 LA PRIMERA SEMANA DE LA TEMPORADA NO HAY BUSCADOS: queda escrito
     # cuándo salen, y la página lo dice. Ver `_primera_semana()`.
-    if espera:
+    if descanso:
+        # 🌙 PRETEMPORADA: sin buscados hasta la temporada que sigue. ⚠️ La última semana cierra a la medianoche, no a las
+        # 11 AM: las llaves de esa noche se leen después, así que `TARDE` la vuelve a cerrar con ellas (sólo las de antes
+        # del cierre: `cazar()` mira la hora de cada una)
+        act = {'temporada': temp, 'descanso': True}
+        if hist and hist[-1].get('fin') and dt.timedelta(0) <= ahora - _de_iso(hist[-1]['fin']) < TARDE:
+            hist = hist[:-1] + [cerrar_periodo(hist[-1], evs, pool_o, temp, pool_cc)]
+    elif espera:
         act = {'temporada': temp, 'proximo': _iso(espera)}
     # 🔑 SIN BUSCADOS SE VUELVE A ELEGIR EN CADA CORRIDA: si un período arranca
     # sin nadie activo, no se queda vacío hasta el siguiente.
@@ -944,13 +984,15 @@ def suma(d=None, todo=False):
     lado, un día dirían números distintos.
 
     🏁 HASTA EL CIERRE (`comun/temporada.cuenta()`): una caza cuenta si la llave en que pasó es de antes, y sobrevivir,
-    si el período terminó antes. El de la semana del cierre termina en enero: sus cazas de diciembre suman y sobrevivirlo
-    no, y así la tabla final queda fija a la medianoche. Los Puntos de Tienda los paga aparte `precios.tienda_mw()`, que
-    no se corta. `todo=True` no corta nada: es para las insignias, que no son de la temporada. Las cazas por evento van
+    si el período terminó con ella o antes. La última semana termina justo en el cierre (`periodo()`), así que sobrevivirla
+    suma. Los Puntos de Tienda los paga aparte `precios.tienda_mw()`, que no se corta. `todo=True` no corta nada: es para las insignias, que no son de la temporada. Las cazas por evento van
     siempre todas, porque es lo que muestra cada llave.
     """
     from comun import temporada as T
     va = (lambda t: True) if todo else T.cuenta
+    # ⚠️ un período que termina EXACTO en el cierre es de la temporada: `cuenta()` mira si algo pasó antes, y el final no
+    # es algo que pasó en ese instante
+    hasta = lambda t: va(t) or T.es_cierre(t)            # noqa: E731
     d = leer() if d is None else d
     caz, ce = {}, {}
     nuevo = lambda: {'pts': 0, 'caz': 0, 'czd': 0, 'sob': 0}
@@ -969,7 +1011,7 @@ def suma(d=None, todo=False):
                     z['pts'] += y.get('cobra') or 0
                     z['caz'] += 1
                 caz.setdefault(bn, nuevo())['czd'] += 1
-            elif b.get('estado') == 'sobrevivio' and va(per.get('fin')):
+            elif b.get('estado') == 'sobrevivio' and hasta(per.get('fin')):
                 z = caz.setdefault(bn, nuevo())
                 z['sob'] += 1
                 z['pts'] += b.get('paga') or 0
@@ -998,6 +1040,95 @@ def _real():
 
 
 # ── self-check ───────────────────────────────────────────────────────────
+def _self_check_cierre(ok):
+    """🏁🌙 La última semana y la pretemporada, con el reloj puesto (Dlx, 25/12/2026). Corre `correr()` de verdad sobre un
+    archivo aparte. Las cuentas las lleva `ok`: devuelve 0."""
+    global SALIDA, cargar_todo
+    import tempfile
+    from comun import temporada as T
+    if T.ACTUAL != 't1':
+        return 0
+    et = _et()
+    en = lambda a, m, d, h=0, mi=0: dt.datetime(a, m, d, h, mi, tzinfo=et)  # noqa: E731
+    p = periodo(en(2026, 12, 28, 11, 22))
+    ok(p[0] == '2026-12-28' and _iso(p[1]) == '2026-12-28T16:00:00Z' and _iso(p[2]) == '2027-01-01T05:00:00Z',
+       '🏁 la semana del 28/12 termina el 31/12 a medianoche (hora del este)  %s' % _iso(p[2]))
+    ok(_iso(periodo(en(2026, 12, 25, 21))[2]) == '2026-12-28T16:00:00Z', '🏁 y la de antes sigue de lunes a lunes')
+    ok(siguiente(en(2026, 12, 27, 12))[0] == '2026-12-28' and siguiente(en(2026, 12, 28, 12)) is None
+       and siguiente(en(2027, 1, 10, 12)) is None and candidatos(en(2027, 1, 10, 12)) is None,
+       '🏁 El Elegido se vota hasta el lunes 28: después no hay lista que votar')
+
+    class _R:
+        def lado(self, s):
+            return [s]
+    # P01 a P40, todos con eventos antes del 28; el 30 cae P02 y el 31 a las 11:30 PM (leída tarde) cae P03
+    pool = [{'raw': 'P%02d' % i, 'pos': i, 'o': i, 'sv': 'FFA', 'ev': 5, 'pod': 1, 'cc': 'ar'} for i in range(1, 41)]
+    todos = {'P%02d' % i: 'Cuartos' for i in range(1, 41)}
+    ev = lambda n, t, pares: {'n': n, 't': t.astimezone(dt.timezone.utc), 'nombre': 'E%d' % n, 'sv': 'FFA', 'part': 40,  # noqa: E731
+                              'fase': dict(todos), 'rondas': [[([[a], [b]], {a}, '') for a, b in pares]]}
+    base = [ev(1, en(2026, 12, 20, 20), []), ev(2, en(2026, 12, 22, 20), []), ev(3, en(2026, 12, 26, 20), [])]
+    en_sem = [ev(4, en(2026, 12, 28, 20), []), ev(5, en(2026, 12, 29, 20), []), ev(6, en(2026, 12, 30, 20), [])]
+    antes, antes_c = SALIDA, cargar_todo
+    SALIDA = os.path.join(tempfile.mkdtemp(), 'mw.json')
+    evs = []
+    cargar_todo = lambda: (pool, evs, _R())              # noqa: E731
+    try:
+        evs[:] = base
+        d = correr(en(2026, 12, 28, 11, 22), aplicar=True, votos={})
+        a = d['actual']
+        ok(a['id'] == '2026-12-28' and a['fin'] == '2027-01-01T05:00:00Z' and len(a['buscados']) == CUANTOS['semana'],
+           '🏁 lunes 28/12, 11:22 AM: sale la última lista, con el fin en el 31')
+        # como si la hubiera elegido el código de antes, con el fin del lunes 4/1
+        a['fin'] = '2027-01-04T16:00:00Z'
+        with io.open(SALIDA, 'w', encoding='utf-8') as f:
+            json.dump(d, f)
+        for b in a['buscados']:
+            b.pop('cond', None)
+        caen = [b['n'] for b in a['buscados'] if not b.get('cond')][:2]
+        evs[:] = base + en_sem
+        d = correr(en(2026, 12, 31, 23, 59), aplicar=True)
+        ok(d['actual'].get('id') == '2026-12-28' and d['actual']['fin'] == '2027-01-01T05:00:00Z' and not d['historial'],
+           '🏁 31/12, 11:59 PM: sigue abierta (y un fin viejo en el 4/1 se corrige solo)')
+        with io.open(SALIDA, encoding='utf-8') as f:
+            g = json.load(f)
+        for b in g['actual']['buscados']:
+            b.pop('cond', None)
+        with io.open(SALIDA, 'w', encoding='utf-8') as f:
+            json.dump(g, f)
+        d = correr(en(2027, 1, 1, 0, 0), aplicar=True)
+        h = d['historial'][-1]
+        sob = [b for b in h['buscados'] if b['estado'] == 'sobrevivio']
+        ok(d['actual'] == {'temporada': 'prueba', 'descanso': True} and h['id'] == '2026-12-28' and len(sob) >= 14,
+           '🌙 1/1, 12:00 AM: cerrada, sin lista, y %d sobrevivieron' % len(sob))
+        sm = suma(d)[0]
+        ok(all(sm[b['n']]['pts'] == b['paga'] and sm[b['n']]['sob'] == 1 for b in sob),
+           '🏁 y lo que cobraron por sobrevivir está en la T1')
+        # la llave del 31 a la noche se lee a las 12:52 AM; una del 1/1 no caza a nadie
+        evs[:] = base + en_sem + [ev(7, en(2026, 12, 31, 23, 30), [('P40', caen[0])]),
+                                  ev(8, en(2027, 1, 1, 0, 10), [('P40', caen[1])])]
+        d = correr(en(2027, 1, 1, 0, 52), aplicar=True)
+        e = {b['n']: b['estado'] for b in d['historial'][-1]['buscados']}
+        ok(e[caen[0]] == 'cazado' and e[caen[1]] == 'sobrevivio' and len(d['historial']) == 1,
+           '🌙 una llave del 31 a la noche leída después todavía cuenta; una del 1/1 no')
+        ya = json.dumps(d['historial'], sort_keys=True)
+        evs[:] = []
+        d = correr(en(2027, 1, 4, 11, 22), aplicar=True)
+        ok(d['actual'] == {'temporada': 'prueba', 'descanso': True} and json.dumps(d['historial'], sort_keys=True) == ya,
+           '🌙 lunes 4/1: ni lista nueva ni nada que cambie en lo cerrado')
+        # la T2 inventada: su primera semana espera, y el lunes siguiente sale la lista
+        evs[:] = [ev(9, en(2027, 2, 9, 20), []), ev(10, en(2027, 2, 13, 20), [])]
+        r = T._con_t2('t2', '2027-02-08', lambda: [correr(x, aplicar=True, votos={})['actual'] for x in (
+            en(2027, 2, 7, 20), en(2027, 2, 8, 0, 22), en(2027, 2, 15, 11, 22))])
+        ok(r[0].get('descanso') and r[1] == {'temporada': 't2', 'proximo': '2027-02-15T16:00:00Z'}
+           and r[2].get('id') == '2027-02-15' and r[2]['temporada'] == 't2' and len(r[2]['buscados']) == CUANTOS['semana'],
+           '🌙 con una T2 el 8/2: descanso hasta el 7, su primera semana espera y el 15/2 sale la lista')
+        ok(T._con_t2('t2', '2027-02-08', lambda: siguiente(en(2027, 2, 9, 12)))[0] == '2027-02-15',
+           '🌙 y El Elegido vuelve a votarse')
+    finally:
+        SALIDA, cargar_todo = antes, antes_c
+    return 0
+
+
 def _self_check():
     print('\n══ MOST WANTED ══\n')
     mal = 0
@@ -1180,7 +1311,7 @@ def _self_check():
     ok(sm.get('Eli') == {'pts': 5000, 'caz': 1, 'czd': 0, 'sob': 0} and 'Ana' not in sm
        and sm['Cid']['pts'] == 2500 and list(ce) == ['7'],
        'la cuenta de la temporada: lo de la prueba no entra, y sobrevivir también paga')
-    # 🏁 el cierre: la semana del 28/12 termina el 04/01
+    # 🏁 el cierre: un período que siguiera hasta el 04/01 (no los hay más: `periodo()` lo corta) no paga sobrevivir
     _cz = lambda n, por, t: {'n': n, 'cn': 'El Rey', 'estado': 'cazado',  # noqa: E731
                              'caza': {'n': 7, 't': t, 'por': [{'n': por, 'cobra': 1000}]}}
     dc = {'actual': dict(per('t1', [_cz('Ana', 'Eli', '2027-01-01T04:59:59Z'), _cz('Bea', 'Fer', '2027-01-01T05:00:00Z'),
@@ -1191,6 +1322,10 @@ def _self_check():
     ok(sc == {'Eli': {'pts': 1000, 'caz': 1, 'czd': 0, 'sob': 0}, 'Ana': {'pts': 0, 'caz': 0, 'czd': 1, 'sob': 0}}
        and len(cc_['7']) == 2 and st['Fer']['caz'] == 1 and st['Cid']['sob'] == 1,
        '🏁 cazar el 31/12 a las 23:59 ET suma, el 01/01 a las 00:00 ya no; las insignias (`todo`) siguen')
+    dc['actual']['fin'] = '2027-01-01T05:00:00Z'
+    ok(suma(dc)[0].get('Cid') == {'pts': 2500, 'caz': 0, 'czd': 0, 'sob': 1},
+       '🏁 y sobrevivir la semana que termina con la temporada suma a la temporada')
+    mal += _self_check_cierre(ok)
     # 🎯 las condiciones (06/12/2026)
     evc = {'sv': 'FFA', 'rondas': [[([['A'], ['B']], {'A'}, ''), ([['C'], ['D']], {'C'}, '')],
                                    [([['A'], ['C']], {'C'}, '')]]}
@@ -1234,7 +1369,11 @@ def main():
     out = correr(aplicar='--aplicar' in a)
     act = out['actual']
     if not act.get('id'):
-        # la primera semana de la temporada: sin buscados, con cuándo salen
+        # la primera semana de la temporada: sin buscados, con cuándo salen; o la pretemporada
+        if act.get('descanso'):
+            from comun import temporada as T
+            print('\n══ MOST WANTED · en descanso: vuelve con %s ══\n' % T.vuelve())
+            return 0
         print('\n══ MOST WANTED · sin buscados hasta %s ══\n' % act.get('proximo'))
         return 0
     print('\n══ MOST WANTED · %s %s ══\n' % ('día' if act['tipo'] == 'dia' else 'semana', act['id']))

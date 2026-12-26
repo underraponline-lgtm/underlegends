@@ -185,6 +185,18 @@ SIN_DRA = {
              'en vivo.', 'apuesta', 3, 2000),
     'dra5': ('sigue5', 'Sigue a 5 raperos', 'Desde su perfil, con ⭐ Seguir.', 'sigue', 5, 3000),
 }
+#: 🌙 EN PRETEMPORADA NO HAY BUSCADOS (Dlx, 25/12/2026), así que «Caza a un buscado» sería imposible: se cambia por ésta,
+#: que vale lo mismo y se puede hacer cualquier día. Vuelve sola con la temporada que sigue. Lo ya cumplido no se pierde:
+#: `caza` va al `legado` (`config()`)
+SIN_MW = {
+    'caza': ('comenta10', 'Comenta en 10 publicaciones', 'En toda la temporada: en Publicaciones, con tu cuenta, un '
+             'comentario por publicación.', 'cm', 10, 3000),
+}
+#: y los textos que nombran a El Elegido y al ×2: en pretemporada no se votan (`encuestas.x2()`), y quedan la de la página,
+#: una por semana, y las de los MES AWARDS
+VOTO_PRE = {'voto': 'Cualquiera de las que estén abiertas en la página.',
+            'bvoto': 'Cualquiera de las que estén abiertas en la página.',
+            'voto5': 'En toda la temporada, en la página: cualquiera de las que estén abiertas.'}
 DRA_DIAS = 14
 #: 👋 LA BIENVENIDA (Dlx, 25/10/2026: el informe, cambio 6): tres Tareas de una sola vez que enseñan la página. Como las de
 #: temporada, cuentan desde el arranque: quien ya las hizo las cobra al aparecer
@@ -427,15 +439,19 @@ def dra_activo(evs, ahora):
     return any(ev.get('sv') == 'DRA' and ev.get('t') and desde <= ev['t'] <= ahora for ev in evs or [])
 
 
-def config(temp, dra=True, nuevas=True, curva=True, cm=True):
+def config(temp, dra=True, nuevas=True, curva=True, cm=True, mw=True):
     """Lo que lee el objeto: los números y los textos. La temporada (`temp`) separa un Pase del siguiente. Sin `dra`
     (DRA no está organizando), sus Tareas van cambiadas por las de `SIN_DRA`. Sin `nuevas` (antes de `TAREAS_DESDE`),
-    las diarias y las de temporada de antes.
+    las diarias y las de temporada de antes. Sin `mw` (pretemporada: no hay Most Wanted), la de cazar va cambiada por la
+    de `SIN_MW` y lo que ya se cumplió sigue valiendo.
 
     ⚠️ LAS SEMANALES NO CAMBIAN, y es a propósito: el objeto revisa TODAS las semanas del Pase con la misma lista
     (`paseRevisar()`), así que una semanal nueva se pagaría también en las semanas que ya pasaron. Para sumar una sin
     eso, el objeto tiene que saber desde qué semana vale cada una: es un cambio del Worker, y se despliega aparte."""
-    lista = lambda xs: [list(SIN_DRA[t[0]]) if not dra and t[0] in SIN_DRA else list(t) for t in xs]
+    def una(t):
+        t = SIN_DRA[t[0]] if not dra and t[0] in SIN_DRA else SIN_MW[t[0]] if not mw and t[0] in SIN_MW else t
+        return [t[0], t[1], VOTO_PRE.get(t[0], t[2]) if not mw else t[2]] + list(t[3:])
+    lista = lambda xs: [una(t) for t in xs]              # noqa: E731
     out = {'temp': temp or 'prueba', 'niveles': NIVELES, 'umbrales': umbrales(curva), 'cola': list(COLA), 'drop_cola': DROP_COLA,
            # ☁️ el CIELO: [XP por nivel, cada cuántos un cofre, qué cofre, cuántos niveles como mucho]
            'cielo': [CIELO_XP, CIELO_COFRE_CADA, CIELO_COFRE, CIELO_MAX],
@@ -447,7 +463,7 @@ def config(temp, dra=True, nuevas=True, curva=True, cm=True):
            'publicar': list(PUBLICAR)}
     # 🎟️ lo del 25/10/2026 (Dlx: «haz todo de una»): la bienvenida, la XP doble, la gracia, la crew y la fila premium. Las
     # especiales dependen de la hora: las pone `armar()`
-    out.update({'bienvenida': [list(t) for t in BIENVENIDA], 'especiales': [],
+    out.update({'bienvenida': lista(BIENVENIDA), 'especiales': [],
                 'doble': [[_ms_et(a), _ms_et(b), m] for a, b, m in XP_DOBLE], 'gracia_desde': GRACIA_DESDE,
                 'crew': list(CREW), 'boost': BOOST, 'premium': premios_premium(), 'rol_regalo': ROL_REGALO,
                 'titulo_carta': dict(TITULO_CARTA)})
@@ -455,6 +471,8 @@ def config(temp, dra=True, nuevas=True, curva=True, cm=True):
     # que vale una semanal (si no, a quien sólo tenía ésa se le iba el nivel 1, y con él la tarjeta de Temporada)
     if out['temp'] == 'prueba':
         out['legado'] = {'misiones': SEMANALES[0][5]}
+    if not mw:
+        out['legado'] = dict(out.get('legado') or {}, **{t[0]: t[5] for t in TEMPORADA if t[0] in SIN_MW})
     return out
 
 
@@ -554,6 +572,7 @@ def armar(ahora=None):
     import multiplicadores as MU
     import precios as PR
     import verificados as VE
+    from comun import temporada as T
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
     ids, _cuando = VE.cargar()
     if not ids:
@@ -574,7 +593,9 @@ def armar(ahora=None):
     import zoneinfo
     hoy_et = ahora.astimezone(zoneinfo.ZoneInfo('America/New_York')).strftime('%Y-%m-%d')
     cfg = config(MU.temporada_actual(ahora), dra=dra_activo(evs, ahora), nuevas=nuevas, curva=curva_activa(ahora),
-                 cm=hoy_et >= COMENTAR_DESDE)
+                 cm=hoy_et >= COMENTAR_DESDE,
+                 # 🌙 con el margen de `MW.TARDE`: las llaves de la última noche se leen después, y quien cazó ahí la cumple
+                 mw=not T.descanso((ahora - MW.TARDE).isoformat()))
     cfg['especiales'] = especiales(ahora)
     # 💎 quién tiene el premium: los del rol `ROL_PREMIUM` de DRA (`verificados.refrescar()` los deja en
     # datos/pase_premium.json). Son Discord IDs: van aparte, nunca en `cfg` (que es público)
@@ -898,6 +919,17 @@ def _self_check():
        == sum(t[5] for t in config('t1')['semanales'] + config('t1')['temporada'])
        and all(t[3] in MIDE for t in sd['semanales'] + sd['temporada']),
        'sin DRA organizando, sus tres Tareas cambian por otras que valen lo mismo')
+    # 🌙 y en pretemporada, sin Most Wanted (25/12/2026)
+    for _dra in (True, False):
+        con, sin = config('t1', dra=_dra), config('t1', dra=_dra, mw=False)
+        todas_de = lambda c: c['diarias'] + c['semanales'] + c['temporada'] + c['bienvenida']  # noqa: E731
+        ids_c, ids_s = [t[0] for t in todas_de(con)], [t[0] for t in todas_de(sin)]
+        ok('caza' in ids_c and 'caza' not in ids_s and 'comenta10' in ids_s and len(ids_s) == len(set(ids_s)) == len(ids_c)
+           and sum(t[5] for t in todas_de(con)) == sum(t[5] for t in todas_de(sin))
+           and all(t[3] in MIDE for t in todas_de(sin)) and sin['legado'] == {'caza': 3000} and 'legado' not in con
+           and not [t for t in todas_de(sin) if 'Elegido' in t[2] or 'Most Wanted' in t[2]],
+           '🌙 en pretemporada ninguna Tarea pide cazar ni nombra a El Elegido, la XP es la misma y lo cumplido vale (%s)'
+           % ('con DRA' if _dra else 'sin DRA'))
     _ah = dt.datetime(2026, 10, 12, 23, tzinfo=dt.timezone.utc)
     ok(dra_activo([{'sv': 'DRA', 't': _ah - dt.timedelta(days=3)}], _ah)
        and not dra_activo([{'sv': 'DRA', 't': _ah - dt.timedelta(days=20)}, {'sv': 'FFA', 't': _ah}], _ah)

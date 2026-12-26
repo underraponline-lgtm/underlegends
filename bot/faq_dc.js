@@ -5,6 +5,7 @@
 // ⚠️ LAS REGLAS SON LAS DE VERDAD, escritas donde viven: las cartas en comun/requisitos.py y bot/verificados.py
 // (CLAUDE.md, «las tarjetas se consiguen en dos pasos»); el Pase en bot/pase.py. Si una cambia, se cambia acá también.
 import * as V from './vista.js';
+import { enPretemporada, preTxt } from './pretemporada.js';
 import { SALA } from './salas.js';
 
 const WEB = 'https://underlegends.pages.dev/freestyle-rap';
@@ -119,8 +120,14 @@ export function respuesta(id) {
 
 /** El clic. `ayuda`: `{aviso}` del Worker (efímero, con botones). Las del dragón llevan su color y, si tienen, su lámina.
  * «Siguiente» (y cualquier `faq:` tocado DENTRO de una respuesta privada) cambia ese mismo mensaje: no se apilan. */
-export function botonWorker(i, ayuda) {
-  const r = respuesta(i && i.data && i.data.custom_id);
+export async function botonWorker(i, ayuda) {
+  let r = respuesta(i && i.data && i.data.custom_id);
+  // 🌙 «¿Cómo sumo puntos?» en pretemporada: primero, que ahora no se suma (la única que lee el lobby)
+  if (r && i.data.custom_id === 'faq:puntos' && ayuda.env) {
+    let f = null;
+    try { f = ((await ayuda.env.KV.get('web:lobby', 'json')) || {}).fase; } catch (e) { f = null; }
+    if (enPretemporada(f)) r = Object.assign({}, r, { texto: '🌙 **' + preTxt(f).replace(': ', '**: ') + '\n\n' + r.texto });
+  }
   if (!r) return ayuda.aviso('Ese botón ya no anda.');
   const staff = V.enlace('Hablar con el staff', CANAL.ticket, '🎟️');
   if (r.color === undefined) return ayuda.aviso(r.texto, r.botones.concat([staff]).slice(0, 5));

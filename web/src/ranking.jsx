@@ -584,7 +584,9 @@ const SUBS = {
   },
   mw: {
     et: 'Most Wanted', filas: (L) => (L.d.mw && L.d.mw.caz) || [], orden: 'mwp',
-    hay: (L) => !!(L.d.mw && (L.d.mw.b || []).length),
+    hay: (L) => !!(L.d.mw && ((L.d.mw.b || []).length || (L.pre && (L.d.mw.caz || []).length))),
+    // 🌙 en el descanso entre temporadas (25/12/2026): la tabla de cazadores de la que cerró, y cuándo vuelve
+    bajPre: (L) => <><b>{L.mwTx}</b> Acá están los cazadores de la temporada que cerró.</>,
     siNo: <><b>Most Wanted</b>: quién cazó, quién fue cazado y quién sobrevivió. Suma a tu Temporada y arranca pronto.</>,
     cols: ['i', 'n', 'mwp', 'mwc', 'mwz', 'mws'], movil: ['i', 'n', 'mwp', 'mwc'],
     baj: <>Los <b>cazadores</b>: lo que cobraron cazando buscados y sobreviviendo. Suma a los <b>Puntos</b> de la Temporada; al Competitivo, nunca.</>,
@@ -594,6 +596,7 @@ const SUBS = {
   // lo que todavía no existe: arriba una línea (`corto`) y abajo qué va a ser, sin repetirlo
   // 🎯 las misiones de la semana (05/10/2026): su propia vista (`Misiones`), como las divisiones
   misiones: {
+    bajPre: (L) => L.preTx,
     et: 'Misiones', propia: Misiones, filas: () => [], orden: () => 0, hay: (L) => !!L.d.mis,
     siNo: <><b>Misiones</b>: cinco por semana, las mismas para todos, que se cumplen compitiendo y suman a tu Temporada. Las primeras arrancan el lunes a las 11 AM.</>,
     baj: <>Cinco por semana, las mismas para todos: se cumplen <b>compitiendo</b> y cada una suma a tu <b>Temporada</b>. Las tres sorteadas juntas dan un bono, y cada uno tiene además <b>su presa</b>.</>,
@@ -1299,7 +1302,7 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
   const [modo, setModo] = useState(0);
   const cfg0 = subDe(liga, sub) || SUBS.temporada;
   const cfg = cfg0.modos ? { ...cfg0, ...(cfg0.modos[modo] || cfg0.modos[0])[1] } : cfg0;
-  const pronto = cfg.pronto || (cfg.hay && !cfg.hay(liga) ? cfg.siNo : null);
+  const pronto = cfg.pronto || (cfg.hay && !cfg.hay(liga) ? (liga.pre && cfg.bajPre ? cfg.bajPre(liga) : cfg.siNo) : null);
   const mwOn = !!((liga.d.mw && (liga.d.mw.b || []).length) || (liga.d.tabla || []).some((f) => f.caz || f.czd || f.sob));
   // 👀 tú: el verificado (`liga.yo`) o, si no lo estás, el perfil al que te ata tu Discord (`useMira`, 13/11/2026)
   const [miraF, miraEst] = useMira(liga, dc);
@@ -1619,7 +1622,7 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
           <div className="rk-tx" data-tuto="rk-cab">
             <span className="tag">RANKING · {liga.temp}</span>
             <h1 className="hero-ev largo">{cfg.et}</h1>
-            <p className="hero-p">{pronto ? cfg.corto || 'Arranca pronto.' : cfg.baj}</p>
+            <p className="hero-p">{pronto ? cfg.corto || 'Arranca pronto.' : liga.pre && cfg.bajPre ? cfg.bajPre(liga) : cfg.baj}</p>
             {!pronto && (estado || hace) ? <p className="rk-meta">{estado}{estado && hace ? <br /> : null}{hace ? 'Actualizado ' + hace : ''}</p> : null}
             {!pronto && base.length ? <div className="hero-acc"><Compartir cls="btn borde chico" url={enlace('#/ranking/' + sub)} texto={'El ranking de ' + cfg.et + ' de la Liga Global'} etiqueta="Compartir el ranking" /></div> : null}
           </div>

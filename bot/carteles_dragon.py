@@ -155,11 +155,15 @@ MENSAJES = {
 def cuerpo_mw(archivo):
     """💀 El mensaje de arriba de Most Wanted: la portada, qué se puede hacer y, adentro, la imagen de los cazadores (`archivo`,
     que va adjunta y cambia con el ranking). ⚠️ No es un mensaje nuevo abajo: ahí va Se busca, que es lo primero que se ve
-    al entrar (Dlx, 06/12/2026)."""
+    al entrar (Dlx, 06/12/2026). 🌙 En pretemporada dice que descansa y cuándo vuelve, y no manda a cazar a nadie."""
+    from comun import temporada as T
+    pre = T.descanso()
     return {'flags': V2, 'content': None, 'embeds': [], 'attachments': [{'id': 0, 'filename': archivo}], 'allowed_mentions': {'parse': []},
             'components': [{'type': 17, 'accent_color': 0xC98A3A, 'components': [
                 _im('p_mw', 'Se busca'), _im('t_mw', 'Los más buscados'),
-                _t('Cada semana hay nuevos. Le ganas a uno y te llevas su **recompensa** 💰'),
+                _t('El Most Wanted **descansa**. Vuelve con %s.' % T.vuelve() if pre else
+                   'Cada semana hay nuevos. Le ganas a uno y te llevas su **recompensa** 💰'),
+                _r('mira_m', 'Tu cacería', 'Cuánto **cobraste** en la temporada.', _b('🎯 Mi caza', 'mw:yo', 3)) if pre else
                 _r('mira_m', '¿Te buscan?', 'Mira **tu precio** y a quién puedes cazar.', _b('🎯 Mi caza', 'mw:yo', 3)),
                 _r('moneda_v', 'Ponle precio', 'Pon Puntos de Tienda sobre quien quieras, **en secreto**.', _b('🪙 Ir', WEB + '/tienda')),
                 _r('copa_d', 'Los cazadores', 'Quién ha cobrado **más recompensas**.', _b('🏆 Ver', WEB + '/ranking/mw')),

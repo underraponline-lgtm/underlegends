@@ -18,6 +18,7 @@
 // 💸 TOPES: las 10.000 neuronas gratis por día son de TODA la cuenta y las usan el lector de llaves y el filtro de imágenes
 // (como mucho 2.404 en un día, del 12 al 22/12). Ver `NEURONAS_DIA`. Se cuentan con un código que cambia cada día, nunca con
 // la IP ni la cuenta (`codigo()`), y se borran al otro día.
+import { enPretemporada, mwTxt, preTxt } from './pretemporada.js';
 import { GUIA } from './ulaya_guia.js';
 import { claves } from './ulaya_motor.js';
 import { hechos, miles, paisEs, raperosEn, servidorEn, simple } from './ulaya_datos.js';
@@ -118,19 +119,22 @@ export function vivos(q, d, ahora) {
     const H = hechos(f, { sigla }).map(([, k, v]) => k + ': ' + v);
     if ((f.ult || []).length > 1) H.push('Último evento: ' + fecha(f.ult[0]) + ', quedó ' + f.ult[1]);
     const b = ((d.mw || {}).b || []).find((x) => x.k === f.k);
-    if (b) H.push('Buscado en el Most Wanted de esta semana: ' + miles(b.v) + ' puntos');
+    if (b && !enPretemporada(d.fase, ahora)) H.push('Buscado en el Most Wanted de esta semana: ' + miles(b.v) + ' puntos');
     L.push({ t: 'Números de ' + f.n + ' en toda la temporada, hasta hoy', x: H.join('. ') + '.' });
   });
   const { s } = servidorEn(q, d.svs);
   const viene = (d.calendario || []).filter((c) => !c.can && !c.jugado && Date.parse(c.t) > ahora).sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
   const ev = (c) => c.n + ' (' + sigla(c.sv) + '), ' + hora(c.t);
   if (s) {
-    const m = ((d.mult || {}).sv || {})[s.sv], suyos = viene.filter((c) => c.sv === s.sv).slice(0, 3);
+    const m = enPretemporada(d.fase, ahora) ? 0 : ((d.mult || {}).sv || {})[s.sv], suyos = viene.filter((c) => c.sv === s.sv).slice(0, 3);
     L.push({ t: 'El servidor ' + (s.nombre || s.sigla) + ' (' + (s.sigla || s.sv) + ')', x: ['Tier ' + s.tier, 'Eventos en la temporada: ' + miles(s.ev), 'Raperos que compitieron ahí: ' + miles(s.n),
       s.miembros ? 'Miembros en Discord: ' + miles(s.miembros) : '', m ? 'Multiplicador de esta semana: ×' + dec(m) : '', 'Próximos eventos: ' + (suyos.length ? suyos.map(ev).join('; ') : 'ninguno anunciado')].filter(Boolean).join('. ') + '.' });
   }
   if (si(/ (evento|eventos|event|events|cuando|hoy|manana|proxim\w*|calendario|torneos?|when|today|next) /) && !s) L.push({ t: 'Próximos eventos anunciados', x: viene.length ? viene.slice(0, 5).map(ev).join('; ') + '.' : 'No hay ninguno anunciado ahora.' });
   if (si(/ (temporada|t1|season|termina|acaba|cierra) /) && d.fase) L.push({ t: 'La temporada de ahora', x: 'La ' + d.temporada + ' va del ' + fecha(d.fase.arranca) + ' al ' + fecha(d.fase.termina) + '. Hoy es ' + fecha(new Date(ahora - 5 * 3600 * 1000).toISOString()) + '.' });
+  // 🌙 en pretemporada, que lo sepa antes de hablar de puntos, misiones o buscados
+  const pre = enPretemporada(d.fase, ahora);
+  if (pre && si(/ (puntos?|pts|points?|temporada|season|mision|misiones|missions?|multiplicador\w*|multiplier|x2|x3|dorado|guerra|buscad\w*|wanted|mw|recompensa|bounty|gano|ganar) /)) L.push({ t: 'Ahora es pretemporada', x: preTxt(d.fase) + ' ' + mwTxt(d.fase) + ' Las Misiones y los multiplicadores tampoco suman hasta entonces.' });
   const T = (G.puntos || {}).tablas || {};
   if (si(/ (puntos?|pts|points?|ganar?|gano|win|vale|dan?|campeon|final|semis?|semifinal|cuartos?|octavos|tercero|segundo|subcampeon|perder|pierdo|walk\w*|reviv\w*|repechaje|salt\w*|cobr\w*|pagan?|rondas?|caigo|elimin\w*) /) && T['16+']) {
     L.push({ t: 'Puntos de Temporada por puesto, según cuántos compiten en la llave', x: [['16+', '16 o más'], ['8-15', '8 a 15'], ['4-7', '4 a 7']].filter(([k]) => T[k]).map(([k, n]) => 'Llave de ' + n + ': ' + T[k].map(([a, b]) => a + ' ' + miles(b)).join(', ')).join('. ') + '.' });
@@ -143,13 +147,13 @@ export function vivos(q, d, ahora) {
   }
   if (si(/ ovr /) && G.ovr) L.push({ t: 'De qué sale el OVR de Temporada', x: G.ovr.map(([a, b]) => a + ' ' + b + ' %').join(', ') + '.' });
   if (si(/ (tarjetas?|cartas?|cards?|competitiva|bloquead\w*|desbloque\w*) /)) L.push({ t: 'Lo que pide cada tarjeta', x: (d.requisitos || []).map((r) => r.titulo + ': ' + r.pide.join(', ')).join('. ') + '.' });
-  if (si(/ (multiplicador\w*|multiplier|x2|x3|doble|dorado|guerra|semana) /) && d.mult) {
+  if (si(/ (multiplicador\w*|multiplier|x2|x3|doble|dorado|guerra|semana) /) && d.mult && !pre) {
     L.push({ t: 'Multiplicador de esta semana en cada servidor', x: Object.entries(d.mult.sv || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => sigla(k) + ' ×' + dec(v)).join(', ') + '.' });
     if (d.mult.dorado) L.push({ t: 'El evento dorado de esta semana', x: 'Es de ' + sigla(d.mult.dorado.sv) + ': el primer evento que ese servidor haga a partir del ' + fecha(d.mult.dorado.desde) + '. El día y la hora los pone el servidor cuando lo anuncia.' });
     if (si(/ guerra /) && d.mult.guerra) L.push({ t: 'La Guerra de servidores de esta semana', x: (d.mult.guerra.pares || []).map((x) => x.map(sigla).join(' contra ')).join(', ') + '.' });
   }
-  if (si(/ (buscad\w*|wanted|mw|recompensa|bounty) /) && d.mw) L.push({ t: 'Los buscados de esta semana y su recompensa', x: (d.mw.b || []).slice(0, 16).map((b) => b.n + ' ' + miles(b.v)).join(', ') + ' puntos.' });
-  if (si(/ (mision|misiones|missions?) /) && d.mis) L.push({ t: 'Las Misiones de esta semana', x: (d.mis.lista || []).filter((m) => m.t).map((m) => m.t + ' (' + miles(m.p) + ' puntos)').join('; ') + '. Las tres juntas dan un bono de ' + miles(d.mis.bono) + '.' });
+  if (si(/ (buscad\w*|wanted|mw|recompensa|bounty) /) && d.mw && d.mw.b && !pre) L.push({ t: 'Los buscados de esta semana y su recompensa', x: (d.mw.b || []).slice(0, 16).map((b) => b.n + ' ' + miles(b.v)).join(', ') + ' puntos.' });
+  if (si(/ (mision|misiones|missions?) /) && d.mis && !pre) L.push({ t: 'Las Misiones de esta semana', x: (d.mis.lista || []).filter((m) => m.t).map((m) => m.t + ' (' + miles(m.p) + ' puntos)').join('; ') + '. Las tres juntas dan un bono de ' + miles(d.mis.bono) + '.' });
   if (si(/ (primero|primer|primeros|mejor|mejores|top|lider|record|records|mas|best|most|numero) /)) {
     L.push({ t: 'Los primeros de la Temporada', x: (d.tabla || []).filter((f) => f.pos).sort((a, b) => a.pos - b.pos).slice(0, 5).map((f) => '#' + f.pos + ' ' + f.n + ' con ' + miles(f.pts) + ' puntos').join(', ') + '.' });
     if (d.records) L.push({ t: 'Récords de la temporada', x: d.records.map((r) => r.que + ': ' + r.n + ', ' + (typeof r.v === 'number' ? miles(r.v) : dec(r.v)) + (r.x ? ' ' + r.x : '')).join('. ') + '.' });

@@ -83,7 +83,16 @@ def _et(t=None):
 DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 
 
+def _T():
+    """Las fechas de la temporada (`comun/temporada.py`): el cierre y la pretemporada salen de ahí."""
+    from comun import temporada
+    return temporada
+
+
 def _cuando(t):
+    # 🏁 el cierre es el 31 a medianoche, no «viernes 1/1 · 12 AM»
+    if t and _T().es_cierre(t):
+        return _T().cierre_txt() + ' ET'
     x = _et(t)
     h = x.strftime('%I:%M %p').lstrip('0').replace(':00', '')
     return '%s %d/%d · %s ET' % (DIAS[x.weekday()], x.day, x.month, h)
@@ -242,6 +251,9 @@ def html_temporada(filas):
 # ── 💀 Most Wanted ──────────────────────────────────────────────────────────────────────────────────────────────────
 def datos_mw():
     a = (_json('datos', 'mw.json') or {}).get('actual') or {}
+    if _T().descanso():
+        # 🌙 pretemporada: ni la lista de la última semana, aunque el ciclo todavía no la haya cerrado
+        return {'fin': '', 'b': []}
     return {'fin': a.get('fin') or '', 'b': [{'n': _limpio(b['n']), 'cn': b.get('cn') or '', 'v': b.get('valor') or b.get('base') or 0,
                                               'estado': b.get('estado') or 'suelto', 'motivo': b.get('motivo') or '',
                                               'por': [_limpio(x.get('n')) for x in ((b.get('caza') or {}).get('por') or [])][:2],
@@ -493,7 +505,8 @@ def datos_semana():
     sv = {k: v for k, v in (sem.get('sv') or {}).items() if k not in FUERA}
     gu = [p for p in ((sem.get('guerra') or {}).get('pares') or []) if not (set(p) & FUERA)]
     dor = sem.get('dorado') or {}
-    return {'fin': sem.get('fin') or '', 'sv': sorted(sv.items(), key=lambda kv: -kv[1]),
+    return {'pre': _T().pre_txt(solo=True) if _T().descanso() else '',
+            'fin': sem.get('fin') or '', 'sv': sorted(sv.items(), key=lambda kv: -kv[1]),
             'dorado': dor if dor.get('sv') and dor['sv'] not in FUERA else {}, 'guerra': gu,
             'misiones': [{'t': x[1], 'nivel': x[2], 'pts': x[4]} for x in lista], 'bono': mi.get('bono') or 0}
 
@@ -549,7 +562,13 @@ h2{font-family:'Barlow Condensed';font-weight:700;font-size:30px;letter-spacing:
     NIVEL = {'facil': 'fácil', 'media': 'media', 'dificil': 'difícil', 'caza': 'caza'}
     # ── la izquierda: las Misiones y el evento dorado
     izq = ''
-    if d['misiones']:
+    if d['misiones'] and d.get('pre'):
+        # 🌙 en pretemporada se cumplen igual, pero no pagan puntos: sin el número al lado
+        izq += '<h2>Las Misiones · no suman en pretemporada</h2><div class="mis">'
+        for x in d['misiones']:
+            izq += '<div class="mi"><b>%s</b><small>%s</small></div>' % (_e(x['t']), _e(NIVEL.get(x['nivel'], x['nivel'])))
+        izq += '</div>'
+    elif d['misiones']:
         izq += '<h2>Las Misiones · suman a tu Temporada</h2><div class="mis">'
         for x in d['misiones']:
             # el nivel va debajo de los puntos y no arriba del texto: así cada misión entra en dos líneas
@@ -560,7 +579,7 @@ h2{font-family:'Barlow Condensed';font-weight:700;font-size:30px;letter-spacing:
             izq += '<p class="bono">LAS DE LA SEMANA JUNTAS: +%s DE BONO</p>' % _num(d['bono'])
     else:
         izq += '<h2>Las Misiones</h2><p class="vacio" style="flex:1">Las de esta semana salen el lunes a las 11 AM ET.</p>'
-    if d['dorado']:
+    if d['dorado'] and not d.get('pre'):
         izq += ('<div class="dor"><img src="%s" alt=""><div><b>Evento dorado</b><span>El primer evento de %s desde el %s'
                 ' cuenta triple</span></div><em>×3</em></div>' % (_logo(d['dorado']['sv']), _e(d['dorado']['sv']),
                                                        _e(_cuando(d['dorado'].get('desde')))))
@@ -577,6 +596,8 @@ h2{font-family:'Barlow Condensed';font-weight:700;font-size:30px;letter-spacing:
         for a, b in d['guerra']:
             der += '<div class="g"><img src="%s" alt="">%s <i>VS</i> %s<img src="%s" alt=""></div>' % (_logo(a), _e(a), _e(b), _logo(b))
         der += '</div>'
+    if d.get('pre'):
+        der = '<h2>Pretemporada</h2><p class="vacio" style="font-size:52px;line-height:1.25">%s</p>' % _e(d['pre'])
     cuerpo = '<div class="col izq">%s</div><div class="col der">%s</div>' % (izq, der)
     return _pagina(cuerpo, 'ESTA SEMANA EN LA LIGA', 'Hasta el %s' % _cuando(d['fin']) if d['fin'] else 'Liga Global', css)
 
@@ -727,6 +748,14 @@ CARTELES = [
 
 
 # ── los paneles: qué canal, qué imagen y qué botones ────────────────────────────────────────────────────────────────
+def _mw_vacio(i):
+    """Lo que dicen los dos paneles de Se busca sin lista: el de siempre, o el del descanso."""
+    if _T().descanso():
+        return ('El Most Wanted descansa. Vuelve con %s.' % _T().vuelve(),
+                'La tabla de los cazadores de la temporada quedó arriba.')[i]
+    return ('Esta semana todavía no hay buscados.', 'Esta semana no hay más buscados.')[i]
+
+
 def paneles():
     """`[(clave, canal, html, botones, texto, foro)]`. Los botones son `(texto, url)`: links a la página. `canal` es una
     clave de `datos/dra_hub.json`, un id, o `sfx:<nombre>` (se busca por nombre, `canal_de()`). `texto` va en el
@@ -746,10 +775,10 @@ def paneles():
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Los cazadores', WEB + '/ranking/mw')], '', ''),
         ('mw_pre', '1500262299112439839', html_precios(datos_precios()),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ponerle precio a una cabeza', WEB + '/tienda')], '', ''),
-        ('mw', '1500262299112439839', html_mw(mw_mitad(datos_mw(), 0), sub='Most Wanted · 1 de 2', mitad=True),
+        ('mw', '1500262299112439839', html_mw(mw_mitad(datos_mw(), 0), sub='Most Wanted · 1 de 2', mitad=True, vacio=_mw_vacio(0)),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
         ('mw2', '1500262299112439839', html_mw(mw_mitad(datos_mw(), 1), sub='Most Wanted · 2 de 2', mitad=True,
-                                               vacio='Esta semana no hay más buscados.'),
+                                               vacio=_mw_vacio(1)),
          [('Mi Most Wanted', 'cid:mw:yo', '💀'), ('Ver Se busca', WEB + '/ranking/mw')], '', ''),
         # 📅 `esta-semana` ya no existe (el orden del 27/11 la juntó con eventos-hoy): la semana va ahí, un mensaje editado
         ('semana', 'sfx:eventoshoy', html_semana(datos_semana()),
