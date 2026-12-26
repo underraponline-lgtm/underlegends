@@ -181,7 +181,8 @@ _CUPO = re.compile(r'\b(?:(?:le|te|les) (?:damos|doy|vamos a dar|voy a dar|dio|d
 _PODIO = re.compile(r'\b(?:primer|segundo|tercer|cuarto|1er|2do|3er|4to|quien es el)\w* (?:y \w+ )?(?:puesto|lugar)\b')
 _CUPO_ES = re.compile(r'\b(?:el|ese|este|su) (?:cupo|puesto|lugar) (?:es|va|queda|se lo (?:damos|doy|lleva)) (?:para|a|con)?(.*)$')
 _CAMBIA = re.compile(r'\b(?:cambi(?:a|o|en|ar|amos|e)|reemplaz\w+|remplaz\w+|sustitu\w+)\b (?:a |al )?(.+?) (?:por|con) (.+)$')
-_EN_LUGAR = re.compile(r'^(.*)\b(?:en (?:lugar|vez|reemplazo) de|reemplaza(?: a)?|remplaza(?: a)?|entra por|va por|entra en lugar de)\b(.+)$')
+_EN_LUGAR = re.compile(r'^(.*)\b(?:en (?:lugar|vez|reemplazo) de|reemplaza(?: a)?|remplaza(?: a)?|(?:va a |van a )?entrar? por|va por|entra en lugar de)\b(.+)$')
+_OTRO_POR = re.compile(r'\b(?:met\w+|pon\w+|entra|busc\w+) (?:a )?(?:otro|otra|alguien|un suplente)(?: mas)? (?:por|en lugar de|en vez de) (.+)$')
 _ENTRA = re.compile(r'\b(?:entra|entraria|pon(?:me|gan|emos|es)?|vamos a poner|voy a poner|mete(?:me|mos|n)?|metan|vamos a meter)\b (?:a |al |como suplente a |de suplente a )(.+)$')
 _NO_ESTA = re.compile(r'\b(?:no (?:esta|estan|llego|llega|aparece|aparecio|contesta|contesto|responde|respondio|vino|viene|se presento|se encuentra|entra))\b')
 _FALTA = re.compile(r'\bfalta (?:el |la |que llegue |que venga )?(.+)$')
@@ -319,6 +320,13 @@ def hechos(palabras, batallas=(), gente=None, hosts=(), llave=()):
         # 🔁 reemplazo: los dos nombres, el que sale y el que entra
         m = None if cond else _CAMBIA.search(t)
         l = None if cond or m else _EN_LUGAR.search(t)
+        # «vamos a meter a otro por X»: X sale y todavía no se sabe quién entra
+        fuera = None if cond or m or l else _OTRO_POR.search(t)
+        if fuera:
+            s, ps, ds = quien(fuera.group(1), de_llave)
+            if s or ds:
+                out.append(_uno('reemplazo', '', i, base * (ps if s else .4) * .8, de, b=s, duda=ds or None))
+            continue
         if m or l:
             sale, entra = (m.group(1), m.group(2)) if m else (l.group(2), l.group(1))
             s, ps, ds = quien(sale, de_llave)
@@ -327,7 +335,7 @@ def hechos(palabras, batallas=(), gente=None, hosts=(), llave=()):
                 out.append(_uno('reemplazo', e, i, base * (ps + pe) / 2 if s and e else base * .5, de, b=s, duda=(ds or de_) or None))
                 continue
         # 🎟️ el cupo
-        c = None if cond else (_CUPO.search(t) or _CUPO_ES.search(t))
+        c = None if cond or re.search(r'\b(?:ganador|campeon)', t) else (_CUPO.search(t) or _CUPO_ES.search(t))      # «el ganador, y con su cupo, es X» es su premio
         # «le doy el puesto» del tercer puesto es el podio, no un cupo
         if c and re.search(r'\b(?:puesto|lugar)\b', c.group(0)) and any(_PODIO.search(y['txt']) for y in fs[max(0, n - 12):n + 1] if i - y['i'] < 20):
             continue
@@ -558,6 +566,10 @@ def _self_check():
        'la rima del que está batallando no es el veredicto', H('Se la gana el Magmar en este beat.', 290, q='2'))
     ok(uno('Le falta una a Yinn.', 700) is None and uno('Te deja el cupo, dice.', 700) is None, '«le falta una a X» es una rima que le queda; «te deja el cupo», nadie')
     ok(H('Yo doy el pase y meto el gol, Yinn.', 500, q='3') == [], 'ni «yo doy el pase y meto el gol»', H('Yo doy el pase y meto el gol, Yinn.', 500, q='3'))
+    x = H('Vamos a meter a otro por Yinn, que no habla.', 700)
+    ok(x and x[0]['t'] == 'reemplazo' and x[0]['b'] == 'Yinn' and not x[0]['a'], '«meter a otro por X»: X es el que sale', x)
+    ok(uno('Andi va a entrar por Yinn.', 700) == ('reemplazo', 'Andi', 'Yinn'), '«X va a entrar por Y»', H('Andi va a entrar por Yinn.', 700))
+    ok((uno('El ganador, y con su cupo, es Magmar.') or ['gano'])[0] == 'gano', 'el cupo que se gana no es un cupo que se cede')
     # las formas de los eventos de verdad (25/12/2026), con nombres inventados
     ok(uno('Magmar se lo lleva.') == ('gano', 'Makmar 🇻🇪', ''), '«X se lo lleva»', H('Magmar se lo lleva.'))
     ok(uno('Magmar avanza a la siguiente ronda.') == ('gano', 'Makmar 🇻🇪', ''), '«X avanza a la siguiente ronda»', H('Magmar avanza a la siguiente ronda.'))
