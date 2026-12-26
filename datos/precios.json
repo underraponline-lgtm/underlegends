@@ -561,6 +561,12 @@
  "rachas": {
   "activas": [
    {
+    "cabeza": "Juanpa",
+    "racha": 6,
+    "maxima": 6,
+    "monto": 3900
+   },
+   {
     "cabeza": "mats",
     "racha": 6,
     "maxima": 6,
@@ -568,12 +574,6 @@
    },
    {
     "cabeza": "Carlosmo",
-    "racha": 5,
-    "maxima": 5,
-    "monto": 3100
-   },
-   {
-    "cabeza": "Juanpa",
     "racha": 5,
     "maxima": 5,
     "monto": 3100

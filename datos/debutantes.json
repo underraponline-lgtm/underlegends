@@ -1555,18 +1555,6 @@
    "vence": "2026-10-20T23:17:15+00:00",
    "vencido": false
   },
-  "Dupla 4": {
-   "chat": "2026-12-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-25T23:45:59+00:00",
-   "did": "",
-   "evento": "PUERTAS TORCIDAS Sorteo de Duplas",
-   "n": 841,
-   "sv": "WOF",
-   "vence": "2027-01-01T23:45:59+00:00",
-   "vencido": false
-  },
   "Dynx": {
    "avisado": "2026-12-10",
    "con": null,
@@ -5123,6 +5111,18 @@
    "vence": "2026-11-30T04:50:16+00:00",
    "vencido": true
   },
+  "Tamin": {
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T01:51:44+00:00",
+   "did": "",
+   "evento": "SNAKE NAVIRAP",
+   "n": 842,
+   "sv": "SR",
+   "vence": "2027-01-02T01:51:44+00:00",
+   "vencido": false
+  },
   "Tayo": {
    "con": null,
    "cumplido": "",
@@ -5989,6 +5989,18 @@
    "vence": "2026-12-13T00:29:13+00:00",
    "vencido": true
   },
+  "colesito lord": {
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T01:51:44+00:00",
+   "did": "",
+   "evento": "SNAKE NAVIRAP",
+   "n": 842,
+   "sv": "SR",
+   "vence": "2027-01-02T01:51:44+00:00",
+   "vencido": false
+  },
   "compare": {
    "avisado": "2026-11-14",
    "avisado_cumplido": "2026-11-15",
@@ -6024,6 +6036,18 @@
    "sv": "WOF",
    "vence": "2026-11-01T15:41:26+00:00",
    "vencido": true
+  },
+  "dranles": {
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T01:51:44+00:00",
+   "did": "",
+   "evento": "SNAKE NAVIRAP",
+   "n": 842,
+   "sv": "SR",
+   "vence": "2027-01-02T01:51:44+00:00",
+   "vencido": false
   },
   "edilp": {
    "avisado": "2026-11-30",
@@ -6343,6 +6367,18 @@
    "n": 720,
    "sv": "WOF",
    "vence": "2026-11-04T19:26:17+00:00",
+   "vencido": false
+  },
+  "masino prosu": {
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T01:51:44+00:00",
+   "did": "",
+   "evento": "SNAKE NAVIRAP",
+   "n": 842,
+   "sv": "SR",
+   "vence": "2027-01-02T01:51:44+00:00",
    "vencido": false
   },
   "masterx": {
@@ -6675,6 +6711,18 @@
    "sv": "CH",
    "vence": "2026-11-27T02:47:21+00:00",
    "vencido": true
+  },
+  "tuntun": {
+   "chat": "2026-12-25",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T01:51:44+00:00",
+   "did": "",
+   "evento": "SNAKE NAVIRAP",
+   "n": 842,
+   "sv": "SR",
+   "vence": "2027-01-02T01:51:44+00:00",
+   "vencido": false
   },
   "viper": {
    "con": null,

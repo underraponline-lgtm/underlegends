@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 943
+   "vistas": 944
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,7 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1570
+   "vistas": 1571
   },
   "1576320662232891554": {
    "canal": "1309234583023124531",
@@ -85,7 +85,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "ACAD",
-   "vistas": 1092
+   "vistas": 1093
   },
   "1577773239134851184": {
    "canal": "1558623675224293536",
@@ -113,7 +113,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 265
+   "vistas": 266
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -140,7 +140,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 801
+   "vistas": 802
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -167,7 +167,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 808
+   "vistas": 809
   },
   "1579884522021986358": {
    "canal": "1558623675224293536",
@@ -195,7 +195,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 265
+   "vistas": 266
   },
   "1580305760888291349": {
    "canal": "1558623675224293536",
@@ -223,7 +223,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 265
+   "vistas": 266
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
@@ -275,7 +275,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 265
+   "vistas": 266
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -302,26 +302,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 369
-  },
-  "1586168162569818175": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-26T01:24:54+00:00",
-   "evento": "PUERTAS TORCIDAS Sorteo de Duplas",
-   "fecha": "25/12",
-   "pares": [
-    [
-     "dupla2",
-     "dupla3dupla1"
-    ],
-    [
-     "dupla4",
-     "juldasoulb"
-    ]
-   ],
-   "ronda": "SEMIFINALES",
-   "sv": "WOF",
-   "vistas": 4
+   "vistas": 370
   }
  }
 }

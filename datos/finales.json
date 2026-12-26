@@ -3870,7 +3870,15 @@
     "ronda": "SEMIFINALES"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "org",
+    "t": 1798252874923
+   }
+  },
+  "respondidas": {
+   "0": "Dupla 3 Dupla 1"
+  },
   "sin_permiso": false,
   "staff_probado": true,
   "sv": "WOF",

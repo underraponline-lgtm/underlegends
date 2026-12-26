@@ -3110,6 +3110,13 @@
    "cuando": "2026-12-25 12:41 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "puertastorcidassorteodeduplas|WOF|25/12|semifinales|dupla2|dupla3dupla1": {
+   "ganador": "Dupla 3 Dupla 1",
+   "batalla": "PUERTAS TORCIDAS Sorteo de Duplas · WOF · 25/12 · semifinales · Dupla 2 🆚 Dupla 3 Dupla 1",
+   "cuando": "2026-12-25 9:57 PM ET",
+   "por": "el organizador, con el botón (<@1564093948027215953>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

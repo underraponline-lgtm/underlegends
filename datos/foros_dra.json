@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "3c1e8f1de5978243",
+   "firma": "8f12e46be357a4fa",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-25T21:05:26Z",
+   "t": "2026-12-26T03:10:45Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -106,13 +106,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "f71ff142307b2eae",
+   "firma": "0d094d1778a731aa",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-3eb2a753e1.png",
    "img_h": "3eb2a753e1",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-25T21:05:40Z",
+   "t": "2026-12-26T03:10:50Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -158,13 +158,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "10b8326aba8f7650",
+   "firma": "6286b2e466fc1d47",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-3614cab08f.png",
    "img_h": "3614cab08f",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-25T21:05:28Z",
+   "t": "2026-12-26T03:10:47Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "58ce02b34c9ac0ff",
+ "info_h": "1f6fbbf69cb591e9",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "1e136955e71889fc",
@@ -384,13 +384,13 @@
    "titulo": "[LKR] Champions League"
   },
   "lkr-fms-argentina": {
-   "firma": "0226b4d8b594e9a6",
+   "firma": "341b2ec0cfd3158d",
    "hilo": "1577822576695189576",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsargentina-2ae270cc6b.png",
    "img_h": "2ae270cc6b",
    "mas": [],
    "msg": "1577822576695189576",
-   "t": "2026-12-25T21:04:47Z",
+   "t": "2026-12-26T03:10:37Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -400,13 +400,13 @@
    "titulo": "[LKR] FMS Argentina"
   },
   "lkr-fms-coliseo": {
-   "firma": "43c1b27a4491cd51",
+   "firma": "a150091e96415ea7",
    "hilo": "1576364193266012330",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmscoliseo-131f524a8a.png",
-   "img_h": "131f524a8a",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmscoliseo-a8194a7d96.png",
+   "img_h": "a8194a7d96",
    "mas": [],
    "msg": "1576364193266012330",
-   "t": "2026-12-25T21:05:04Z",
+   "t": "2026-12-26T03:10:41Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -415,13 +415,13 @@
    "titulo": "[LKR] FMS Coliseo"
   },
   "lkr-fms-plaza": {
-   "firma": "935b318b3ee7f03a",
+   "firma": "462c4a02ec21b0f9",
    "hilo": "1576364478147072130",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/lkrfmsplaza-d4e78cd23d.png",
    "img_h": "d4e78cd23d",
    "mas": [],
    "msg": "1576364478147072130",
-   "t": "2026-12-25T21:05:10Z",
+   "t": "2026-12-26T03:10:43Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193830",
@@ -692,13 +692,13 @@
    "titulo": "[SGR] Salgado Records"
   },
   "SR": {
-   "firma": "436deaecf7ed3f33",
+   "firma": "a5b35fc9e8c34d27",
    "hilo": "1576365397785968668",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/sr-65867621b7.png",
    "img_h": "65867621b7",
    "mas": [],
    "msg": "1576365397785968668",
-   "t": "2026-12-25T21:06:15Z",
+   "t": "2026-12-26T03:10:52Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -759,5 +759,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-26T02:03:22Z"
+ "t": "2026-12-26T03:10:54Z"
 }

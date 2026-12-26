@@ -1,28 +1,6 @@
 {
 "_leeme": "Las insignias de cada uno: {id: [cuándo, temporada]}. Las anota bot/insignias.py (paso 2d0) y NO se borran con la temporada.",
 "insignias": {
-")": {
-"campeon": [
-"2026-12-26T01:28:11Z",
-"prueba"
-],
-"debut": [
-"2026-12-26T01:28:11Z",
-"prueba"
-],
-"figura": [
-"2026-12-26T01:28:11Z",
-"prueba"
-],
-"podio": [
-"2026-12-26T01:28:11Z",
-"prueba"
-],
-"revelacion": [
-"2026-12-26T01:28:11Z",
-"prueba"
-]
-},
 ".SosaATR": {
 "debut": [
 "2026-10-06T22:27:12Z",
@@ -454,48 +432,6 @@
 ],
 "podio": [
 "2026-12-08T05:28:49Z",
-"prueba"
-]
-},
-"<:3_KYS:1262380343139241994>": {
-"debut": [
-"2026-10-27T22:26:20Z",
-"prueba"
-],
-"figura": [
-"2026-10-27T22:26:20Z",
-"prueba"
-],
-"revelacion": [
-"2026-10-27T22:26:20Z",
-"prueba"
-]
-},
-"<:emoji_5:1462319885810925610>": {
-"debut": [
-"2026-11-07T02:57:05Z",
-"prueba"
-],
-"figura": [
-"2026-11-07T02:57:05Z",
-"prueba"
-],
-"revelacion": [
-"2026-11-07T02:57:05Z",
-"prueba"
-]
-},
-"<:logocypherhood:1258928534743683176>": {
-"debut": [
-"2026-11-14T22:27:14Z",
-"prueba"
-],
-"figura": [
-"2026-11-14T22:27:14Z",
-"prueba"
-],
-"revelacion": [
-"2026-11-14T22:27:14Z",
 "prueba"
 ]
 },
@@ -4111,12 +4047,6 @@
 "prueba"
 ]
 },
-"Dupla 4": {
-"debut": [
-"2026-12-26T01:28:11Z",
-"prueba"
-]
-},
 "Dynoco": {
 "debut": [
 "2026-09-27T17:50:55Z",
@@ -7042,6 +6972,10 @@
 ],
 "duelista": [
 "2026-12-19T21:28:47Z",
+"prueba"
+],
+"ev25": [
+"2026-12-26T03:01:13Z",
 "prueba"
 ]
 },
@@ -14263,6 +14197,12 @@
 "t1"
 ]
 },
+"Tamin": {
+"debut": [
+"2026-12-26T03:01:13Z",
+"prueba"
+]
+},
 "Tayo": {
 "debut": [
 "2026-10-02T16:56:46Z",
@@ -16439,6 +16379,16 @@
 "prueba"
 ]
 },
+"colesito lord": {
+"debut": [
+"2026-12-26T03:01:13Z",
+"prueba"
+],
+"podio": [
+"2026-12-26T03:01:13Z",
+"prueba"
+]
+},
 "compare": {
 "debut": [
 "2026-11-14T22:27:14Z",
@@ -16502,6 +16452,12 @@
 "doble h": {
 "debut": [
 "2026-10-11T18:25:53Z",
+"prueba"
+]
+},
+"dranles": {
+"debut": [
+"2026-12-26T03:01:13Z",
 "prueba"
 ]
 },
@@ -16715,6 +16671,10 @@
 "podio": [
 "2026-12-12T21:44:44Z",
 "prueba"
+],
+"campeon": [
+"2026-12-26T03:01:13Z",
+"prueba"
 ]
 },
 "ihan": {
@@ -16924,6 +16884,20 @@
 "marco": {
 "debut": [
 "2026-11-27T17:31:44Z",
+"prueba"
+]
+},
+"masino prosu": {
+"campeon": [
+"2026-12-26T03:01:13Z",
+"prueba"
+],
+"debut": [
+"2026-12-26T03:01:13Z",
+"prueba"
+],
+"podio": [
+"2026-12-26T03:01:13Z",
 "prueba"
 ]
 },
@@ -17451,6 +17425,12 @@
 "prueba"
 ]
 },
+"tuntun": {
+"debut": [
+"2026-12-26T03:01:13Z",
+"prueba"
+]
+},
 "viper": {
 "ascenso": [
 "2026-11-27T17:31:44Z",
@@ -17612,20 +17592,6 @@
 "zafay2": {
 "debut": [
 "2026-12-19T19:59:36Z",
-"prueba"
-]
-},
-"}": {
-"debut": [
-"2026-11-16T02:27:12Z",
-"prueba"
-],
-"figura": [
-"2026-11-16T02:27:12Z",
-"prueba"
-],
-"revelacion": [
-"2026-11-16T02:27:12Z",
 "prueba"
 ]
 },

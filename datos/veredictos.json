@@ -15437,6 +15437,17 @@
    "b": "mcnadie soul b",
    "ganador": "colesito lord",
    "votos": "1–0"
+  },
+  "1586211844417388595": {
+   "id": "1586211844417388595",
+   "sv": "ＳＮＡＫＥ 🐍 ＲＡＰ",
+   "g": "492346406976356374",
+   "canal": "863208026508623883",
+   "pub": 1798252774100,
+   "a": "juanpa mco",
+   "b": "masino prosu",
+   "ganador": "masino prosu",
+   "votos": "1–0"
   }
  },
  "llaves": {
@@ -17254,8 +17265,8 @@
    "g": "492346406976356374",
    "canal": "863208026508623883",
    "pub": 1798250731082,
-   "ed": 1798252438479,
-   "texto": "`[ CUARTOS ]`\n⌞lord⌝ 🆚 ⌞COLESITO🇨🇴⌝ 🆚 ⌞dranles⌝\n⌞mcnadie⌝ 🆚 ⌞LIZENIN🇦🇷⌝ 🆚 ⌞soul b⌝\n⌞colesito lord⌝ 🆚 ⌞mcnadie soul b⌝",
+   "ed": 1798252959608,
+   "texto": "`[ CUARTOS ]`\n⌞lord⌝ 🆚 ⌞COLESITO🇨🇴⌝ 🆚 ⌞dranles⌝\n⌞mcnadie⌝ 🆚 ⌞LIZENIN🇦🇷⌝ 🆚 ⌞soul b⌝\n⌞colesito lord⌝ 🆚 ⌞mcnadie soul b⌝\n⌞juanpa mco⌝ 🆚 ⌞masino prosu⌝\n⌞colesito lord mcnadie⌝ 🆚 ⌞masino prosu juanpa⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17287,6 +17298,26 @@
      ],
      "colesito lord",
      "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "juanpa mco",
+      "masino prosu"
+     ],
+     "masino prosu",
+     "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "colesito lord mcnadie",
+      "masino prosu juanpa"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]

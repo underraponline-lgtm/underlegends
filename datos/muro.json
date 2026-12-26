@@ -186,6 +186,15 @@
 "temporada"
 ]
 },
+"soulb": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "abyssus": {
 "rg": "A",
 "c": [
@@ -204,15 +213,6 @@
 ]
 },
 "geoka": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"soulb": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -431,6 +431,15 @@
 "rg": "C",
 "c": []
 },
+"marcos": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "zafeyn": {
 "rg": "A",
 "c": []
@@ -446,15 +455,6 @@
 },
 "dynoco": {
 "rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"marcos": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -559,6 +559,15 @@
 "temporada"
 ]
 },
+"julda": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "bna": {
 "rg": "C",
 "c": []
@@ -567,18 +576,18 @@
 "rg": "C",
 "c": []
 },
-"gocho": {
-"rg": "C",
-"c": []
-},
 "prosu": {
-"rg": "B",
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
 "servidor",
 "temporada"
 ]
+},
+"gocho": {
+"rg": "C",
+"c": []
 },
 "juasmio": {
 "rg": "",
@@ -593,6 +602,14 @@
 "rg": "A",
 "c": []
 },
+"masino": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "kourier": {
 "rg": "",
 "c": [
@@ -606,15 +623,6 @@
 "c": []
 },
 "dyzz": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"julda": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -645,14 +653,6 @@
 "rg": "C",
 "c": []
 },
-"masino": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "xubaru": {
 "rg": "C",
 "c": [
@@ -681,6 +681,15 @@
 "badterne": {
 "rg": "B",
 "c": []
+},
+"mcnadie": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "mtz": {
 "rg": "B",
@@ -765,15 +774,6 @@
 "thaniel": {
 "rg": "D",
 "c": []
-},
-"mcnadie": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "eclipsito": {
 "rg": "C",
@@ -1061,6 +1061,14 @@
 "temporada"
 ]
 },
+"juanpa": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "presagio": {
 "rg": "",
 "c": [
@@ -1101,14 +1109,6 @@
 "rg": "E",
 "c": [
 "competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"juanpa": {
-"rg": "",
-"c": [
 "pais",
 "servidor",
 "temporada"
@@ -3048,15 +3048,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"Masino"
-],
-"rg": "B",
-"primero": true
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-06T01:04:02Z",
@@ -6677,6 +6668,15 @@
 ],
 "rg": "C",
 "primero": false
+},
+{
+"tipo": "rango",
+"t": "2026-12-26T03:09:51Z",
+"quien": [
+"Prosu"
+],
+"rg": "A",
+"primero": false
 }
 ],
 "noche_antes": {
@@ -8777,8 +8777,8 @@
 "tipo": "resnoche",
 "t": "2026-12-26T08:00:00Z",
 "dia": "2026-12-25",
-"eventos": 2,
-"part": 29,
+"eventos": 3,
+"part": 38,
 "campeones": [
 {
 "ev": "dragon fire SHONEN VERSE BATTLES fire dragon",
@@ -8797,13 +8797,38 @@
 "ll": 841,
 "quien": [
 [
-"🇨🇱)",
+"hvnzo",
 ""
+],
+[
+"MCO",
+"mco"
+]
+]
+},
+{
+"ev": "SNAKE NAVIRAP",
+"sv": "SR",
+"ll": 842,
+"quien": [
+[
+"masino prosu",
+""
+],
+[
+"Juanpa",
+"juanpa"
 ]
 ]
 }
 ],
 "suman": [
+{
+"n": "MCO",
+"k": "mco",
+"pts": 10875,
+"ev": 3
+},
 {
 "n": "Panchok",
 "k": "panchok",
@@ -8815,23 +8840,43 @@
 "k": "eidp",
 "pts": 7500,
 "ev": 1
-},
-{
-"n": "yinn",
-"k": "yinn",
-"pts": 5250,
-"ev": 1
 }
 ],
 "suben": [
 {
+"n": "Lizeninn",
+"k": "lizeninn",
+"de": 97,
+"a": 13
+},
+{
 "n": "hvnzo",
 "k": "",
 "de": 190,
-"a": 169
+"a": 153
+},
+{
+"n": "alvarz",
+"k": "",
+"de": 278,
+"a": 251
 }
 ],
-"sorpresas": []
+"sorpresas": [
+{
+"n": "hvnzo",
+"k": "",
+"que": "primer",
+"ev": "PUERTAS TORCIDAS Sorteo de Duplas",
+"desde": 190
+},
+{
+"n": "masino prosu",
+"k": "",
+"que": "debut",
+"ev": "SNAKE NAVIRAP"
+}
+]
 }
 },
 "extra": {
@@ -8921,10 +8966,10 @@
 "panchok": 3,
 "carlosss": 3,
 "liberia": 1,
-"colesito": 1,
+"colesito": 0,
 "agus": 0,
 "mrstillballin": 5,
-"mco": 1,
+"mco": 0,
 "provenza": 2,
 "yinn": 3,
 "miniboy": 0,
@@ -8972,14 +9017,14 @@
 "bna": 3,
 "paria": 0,
 "last": 0,
-"masino": 1,
+"masino": 0,
 "teito": 0,
 "keider": 0,
 "andres": 0,
 "leonart": 0,
 "lvel": 0,
 "dynoco": 1,
-"marcos": 2,
+"marcos": 0,
 "jupiter": 0,
 "eidp": 1,
 "gocho": 1,
@@ -9003,7 +9048,7 @@
 "dios": 2,
 "presagio": 4,
 "benjixo": 0,
-"mcnadie": 1,
+"mcnadie": 2,
 "mcarepa": 1,
 "richard": 0,
 "1200": 1,
@@ -9026,7 +9071,7 @@
 "noone": 0,
 "soneto": 0,
 "dxg": 0,
-"juanpa": 5,
+"juanpa": 6,
 "aldre": 0,
 "lucky": 0,
 "gus": 0,
@@ -9119,7 +9164,7 @@
 "sintext": 0,
 "rodrilp": 3,
 "flash": 3,
-"julda": 0,
+"julda": 1,
 "lalox": 0,
 "beneroo": 0,
 "yeyox": 3,

@@ -90462,25 +90462,25 @@
   ],
   "n": 841,
   "nombre": "PUERTAS TORCIDAS Sorteo de Duplas",
-  "participantes": 13,
+  "participantes": 8,
   "rondas": [
    {
     "b": [
      [
       [
-       "(Julda 🇨🇴 & Soul B 🇮🇶)",
-       "Dupla 4"
+       "Julda, Soulb",
+       "Marcos, hvnzo"
       ],
-      "(Julda 🇨🇴 & Soul B 🇮🇶)",
-      ""
+      "Julda, Soulb",
+      "Revivido: hanzo 🇨🇱"
      ],
      [
       [
-       "Dupla 2",
-       "Dupla 3 Dupla 1"
+       "MCO, Drakm",
+       "alvarz, Sin Limites"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "MCO, Drakm",
+      ""
      ]
     ],
     "r": "Semifinales"
@@ -90489,10 +90489,23 @@
     "b": [
      [
       [
-       "🇨🇱)",
-       "(Julda 🇨🇴 & Soul B 🇮🇶)"
+       "Marcos, hvnzo",
+       "alvarz, Sin Limites"
       ],
-      "🇨🇱)",
+      "Marcos, hvnzo",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO, hvnzo",
+       "Julda, Soulb"
+      ],
+      "MCO, hvnzo",
       ""
      ]
     ],
@@ -90502,18 +90515,213 @@
   "sv": "WOF",
   "tabla": [
    [
-    "🇨🇱)",
+    "hvnzo",
     "Campeón",
-    7500
+    3875
    ],
    [
-    "Dupla 4",
+    "MCO",
+    "Campeón",
+    3750
+   ],
+   [
+    "Julda",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Soulb",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Marcos",
+    "Tercero",
+    2000
+   ],
+   [
+    "Drakm",
     "Semifinal",
-    3500
+    1750
+   ],
+   [
+    "Sin Limites",
+    "Cuarto",
+    1500
+   ],
+   [
+    "alvarz",
+    "Cuarto",
+    1500
    ]
   ],
   "ver": {
    "min": 89,
+   "v": 1
+  }
+ },
+ "842": {
+  "dia": "2026-12-25",
+  "escala": "8-15",
+  "fecha": "25/12",
+  "links": [
+   "https://discord.com/channels/492346406976356374/863208023857823785/1586199807964483646"
+  ],
+  "n": 842,
+  "nombre": "SNAKE NAVIRAP",
+  "participantes": 14,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Juanpa",
+       "MCO",
+       "Tamin🇦🇷"
+      ],
+      "Juanpa, MCO",
+      "triple (3 bandas, pasan 2); también pasa: MCO 🇦🇷; Revivido: Juanpa 🇨🇴"
+     ],
+     [
+      [
+       "Masino",
+       "Prosu",
+       "tuntun🇨🇱"
+      ],
+      "Masino, Prosu",
+      "triple (3 bandas, pasan 2); también pasa: Prosu"
+     ],
+     [
+      [
+       "Lord Viruzz",
+       "Colesito",
+       "dranles"
+      ],
+      "Lord Viruzz, Colesito",
+      "triple (3 bandas, pasan 2); también pasa: colesito🇨🇴"
+     ],
+     [
+      [
+       "MCNadie",
+       "Soulb",
+       "Lizeninn"
+      ],
+      "MCNadie, Soulb",
+      "triple (3 bandas, pasan 2); también pasa: SOULB; Revivido: MCNADIE🇦🇷"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Masino, Prosu",
+       "Juanpa, MCO"
+      ],
+      "Masino, Prosu",
+      ""
+     ],
+     [
+      [
+       "Colesito, Lord Viruzz",
+       "MCNadie, Soulb"
+      ],
+      "Colesito, Lord Viruzz",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "masino prosu, Juanpa",
+       "colesito lord, MCNadie"
+      ],
+      "masino prosu, Juanpa",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "SR",
+  "tabla": [
+   [
+    "masino prosu",
+    "Campeón",
+    3750
+   ],
+   [
+    "Juanpa",
+    "Campeón",
+    3625
+   ],
+   [
+    "MCNadie",
+    "Subcampeón",
+    3000
+   ],
+   [
+    "colesito lord",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "Colesito",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Lizeninn",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lord Viruzz",
+    "Semifinal",
+    2000
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Masino",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Soulb",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Tamin🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "dranles",
+    "Cuartos",
+    2000
+   ],
+   [
+    "tuntun🇨🇱",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 65,
    "v": 1
   }
  }

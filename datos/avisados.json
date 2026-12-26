@@ -31574,7 +31574,7 @@
    "Velatz": 41
   },
   "fecha": "31/10",
-  "firma": "a1b6301e4895b266",
+  "firma": "dedb14fa77b62c6b",
   "msg": "1566227272355020941",
   "nombre": "SNAKE INSIGNIA 7 8",
   "num": 553,
@@ -33795,7 +33795,7 @@
    "OEP": 2
   },
   "fecha": "03/11",
-  "firma": "e1bc1c97c027977c",
+  "firma": "791197969552dc5a",
   "msg": "1567309579967144037",
   "nombre": "Rayos y Centellas",
   "num": 564,
@@ -36655,7 +36655,7 @@
    ],
    [
     "Lord Viruzz",
-    "Mito",
+    "Lizeninn",
     "Lord Viruzz"
    ],
    [
@@ -36740,7 +36740,7 @@
    "Yor": 4
   },
   "fecha": "06/11",
-  "firma": "9b9fea2b27d6ac3a",
+  "firma": "45f34030195f2326",
   "msg": "1568457450267484231",
   "nombre": "FAT BATTLES PALOOZA FECHA 10 FINALS",
   "num": 576,
@@ -36777,7 +36777,7 @@
     2500
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Cuartos",
     2500
    ],
@@ -38421,9 +38421,9 @@
     "Miniboy"
    ],
    [
-    "Mito",
+    "Lizeninn",
     "NONE",
-    "Mito"
+    "Lizeninn"
    ],
    [
     "MCO",
@@ -38452,7 +38452,7 @@
    ],
    [
     "MCO",
-    "Mito",
+    "Lizeninn",
     "MCO"
    ],
    [
@@ -38503,7 +38503,7 @@
    "replisan": 3
   },
   "fecha": "01/11",
-  "firma": "2a5a8a9bff502320",
+  "firma": "eeec0b03472cbb84",
   "msg": "1569508030054142025",
   "nombre": "LLAVES PARA LA DISCORD STYLE 19",
   "num": 584,
@@ -38540,7 +38540,7 @@
     2500
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Cuartos",
     2500
    ],
@@ -39952,7 +39952,7 @@
    ],
    [
     "santiki",
-    "Mito",
+    "Lizeninn",
     "santiki"
    ]
   ],
@@ -39969,7 +39969,7 @@
    "Vilca": 15
   },
   "fecha": "08/11",
-  "firma": "333ceeca02380227",
+  "firma": "d207f1a0d6ff1ec5",
   "msg": "1569508065508593856",
   "nombre": "RAP SIN GROSERIAS 4",
   "num": 591,
@@ -39996,7 +39996,7 @@
     4000
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Cuartos",
     2000
    ],
@@ -48284,7 +48284,7 @@
    "Teito": 39
   },
   "fecha": "14/11",
-  "firma": "af34a144e784d432",
+  "firma": "17b80b0f61a835c9",
   "msg": "1571194503703035995",
   "nombre": "COMPE DEMASIADO MAÑANERA",
   "num": 635,
@@ -51054,9 +51054,9 @@
     "Desio"
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Adriagner",
-    "Mito"
+    "Lizeninn"
    ],
    [
     "NXUZ",
@@ -51080,7 +51080,7 @@
    ],
    [
     "Desio",
-    "Mito",
+    "Lizeninn",
     "Desio"
    ],
    [
@@ -51122,7 +51122,7 @@
    "kychi": 1
   },
   "fecha": "15/11",
-  "firma": "8d6bc5060d55df5f",
+  "firma": "3da006bd35182ecf",
   "msg": "1571954381262295063",
   "nombre": "(sin titulo)",
   "num": 651,
@@ -51164,7 +51164,7 @@
     2500
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Cuartos",
     2500
    ],
@@ -51290,7 +51290,7 @@
    "Mito": 41
   },
   "fecha": "16/11",
-  "firma": "af987f948520add2",
+  "firma": "fee66b2fe2ccc45d",
   "msg": "1571969969833517087",
   "nombre": "SIX SEVEN STYLE 3",
   "num": 652,
@@ -54880,7 +54880,7 @@
     ""
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Miniboy",
     ""
    ]
@@ -54895,7 +54895,7 @@
    "Vilca": 26
   },
   "fecha": "21/11",
-  "firma": "3e5ee284bfb06804",
+  "firma": "5b5e5e0ee827a8ea",
   "msg": "1573818856223539201",
   "nombre": "RED BULL REGIONAL",
   "num": 668,
@@ -54957,7 +54957,7 @@
     625
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Octavos",
     625
    ],
@@ -55343,7 +55343,7 @@
    ],
    [
     "MCO",
-    "Mito",
+    "Lizeninn",
     "MCO"
    ],
    [
@@ -55405,7 +55405,7 @@
    "replisan": 3
   },
   "fecha": "21/11",
-  "firma": "3ff62b0d44f54805",
+  "firma": "28fed65e84234b04",
   "msg": "1573909518906298399",
   "nombre": "BOOM BAP STYLE",
   "num": 671,
@@ -55442,7 +55442,7 @@
     3000
    ],
    [
-    "Mito",
+    "Lizeninn",
     "Cuartos",
     2000
    ],
@@ -85023,6 +85023,188 @@
     "Dupla 4",
     "Semifinal",
     3500
+   ]
+  ],
+  "v": 2
+ },
+ "842": {
+  "antes": {
+   "Colesito": [
+    14,
+    14,
+    false
+   ],
+   "Juanpa": [
+    111,
+    147,
+    false
+   ],
+   "Lizeninn": [
+    13,
+    13,
+    false
+   ],
+   "Lord Viruzz": [
+    59,
+    68,
+    false
+   ],
+   "MCNadie": [
+    78,
+    100,
+    false
+   ],
+   "MCO": [
+    5,
+    5,
+    false
+   ],
+   "Masino": [
+    67,
+    82,
+    false
+   ],
+   "Prosu": [
+    60,
+    72,
+    false
+   ],
+   "Soulb": [
+    25,
+    25,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Juanpa",
+    "Tamin🇦🇷",
+    "Juanpa"
+   ],
+   [
+    "Masino",
+    "tuntun🇨🇱",
+    "Masino"
+   ],
+   [
+    "Lord Viruzz",
+    "dranles",
+    "Lord Viruzz"
+   ],
+   [
+    "MCNadie",
+    "Lizeninn",
+    "MCNadie"
+   ],
+   [
+    "Masino, Prosu",
+    "Juanpa, MCO",
+    "Masino, Prosu"
+   ],
+   [
+    "Colesito, Lord Viruzz",
+    "MCNadie, Soulb",
+    "Colesito, Lord Viruzz"
+   ],
+   [
+    "masino prosu, Juanpa",
+    "colesito lord, MCNadie",
+    "masino prosu, Juanpa"
+   ]
+  ],
+  "ev_antes": {
+   "Colesito": 57,
+   "Juanpa": 6,
+   "Lizeninn": 79,
+   "Lord Viruzz": 33,
+   "MCNadie": 13,
+   "MCO": 80,
+   "Masino": 18,
+   "Prosu": 16,
+   "Soulb": 54
+  },
+  "fecha": "25/12",
+  "noche": true,
+  "nombre": "SNAKE NAVIRAP",
+  "num": 842,
+  "participantes": 14,
+  "sello": {
+   "Juanpa": "4be3325b6a0f:485e52a496d1",
+   "masino prosu": ""
+  },
+  "sv": "SR",
+  "t": "2026-12-26T02:58:54Z",
+  "tabla": [
+   [
+    "masino prosu",
+    "Campeón",
+    3750
+   ],
+   [
+    "Juanpa",
+    "Campeón",
+    3625
+   ],
+   [
+    "MCNadie",
+    "Subcampeón",
+    3000
+   ],
+   [
+    "colesito lord",
+    "Subcampeón",
+    2500
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Soulb",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Tamin🇦🇷",
+    "Cuartos",
+    2000
+   ],
+   [
+    "tuntun🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "dranles",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lizeninn",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Masino",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Prosu",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Colesito",
+    "Semifinal",
+    2000
+   ],
+   [
+    "Lord Viruzz",
+    "Semifinal",
+    2000
    ]
   ],
   "v": 2

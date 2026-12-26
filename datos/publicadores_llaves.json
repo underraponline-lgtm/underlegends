@@ -126,5 +126,6 @@
  "838": {"id": "1471344428064178248", "n": "Mark", "u": "markcastillo_0", "bot": 0, "rol": ["host", "jurado", "organizador", "staff"], "msg": "1575942538362224721"},
  "839": {"id": "1494178897908990136", "n": "Mosquitrap 🦟🇦🇷", "u": "3decopas.", "bot": 0, "rol": ["host", "jurado", "organizador"], "msg": "1575944427229421670"},
  "840": {"id": "1557056218164629535", "n": "Freestyle for All", "u": "Freestyle for All", "bot": 1, "rol": [], "msg": "1586140594810388603"},
- "841": {"id": "1564093948027215953", "n": "El dios joder", "u": "eldiosjoder", "bot": 0, "rol": ["staff"], "msg": "1586168162569818175"}
+ "841": {"id": "1564093948027215953", "n": "El dios joder", "u": "eldiosjoder", "bot": 0, "rol": ["staff"], "msg": "1586168162569818175"},
+ "842": {"id": "206800559372632064", "n": "ivan", "u": "ivandevil", "bot": 0, "rol": ["organizador"], "msg": "1586199807964483646"}
 }
