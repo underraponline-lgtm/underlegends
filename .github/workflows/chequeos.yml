@@ -311,6 +311,7 @@ jobs:
           # 🧊 los organizadores y servidores que se frenan (26/12/2026): el ritmo de cada uno, el tope, la memoria y «Ya le escribí»
           node bot/frenado_prueba.mjs
           python bot/frenado.py --auto
+          python bot/desplegar.py --auto
           # 🎙️ los eventos que ULAYA no grabó, a Pendientes (26/12/2026): la lista, el motivo del grabador, «Listo», y que no mande mensajes
           node bot/sin_grabar_prueba.mjs
           # 🔎 los probadores de la página (26/12/2026): vacío de fábrica, quién puede verlos, las tareas y lo que se guarda de cada uno

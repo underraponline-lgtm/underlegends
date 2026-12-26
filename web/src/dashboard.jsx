@@ -27,6 +27,8 @@ import { SueldoStaff } from './dash_sueldo.jsx';
 import { ExtraStaff } from './dash_extra.jsx';
 // 🧊 los organizadores y servidores que se frenan, en Pendientes (26/12/2026)
 import { DetalleFreno, FrenoNumeros, lineaFreno } from './dash_frenado.jsx';
+// 🎙️ los eventos que ULAYA no grabó, en Pendientes (26/12/2026)
+import { DetalleSinGrabar, lineaSinGrabar } from './dash_singrabar.jsx';
 import { Probadores } from './dash_probadores.jsx';
 import { useNumero } from './anima.js';
 import { textoRol } from './roles.js';
@@ -5109,7 +5111,7 @@ function jugadosDe(liga) {
 // las cuatro colas de Pendientes
 // 📣 LOS REPORTES DE LA GENTE, PRIMERO (20/11/2026, el plan de los tiers: «los reportes de su gente arriba en tu Dashboard»,
 // para todos los servidores y sin orden por tier): en los cuadrados de «Para decidir», en la bandeja y en sus filtros
-const SUBP = [['llaves', 'Reportes de la gente'], ['quien', '¿Quién es quién?'], ['imagenes', 'Imágenes y videos'], ['pedidos', 'Pedidos'], ['frenados', 'Se frenaron']];
+const SUBP = [['llaves', 'Reportes de la gente'], ['quien', '¿Quién es quién?'], ['imagenes', 'Imágenes y videos'], ['pedidos', 'Pedidos'], ['frenados', 'Se frenaron'], ['singrabar', 'Sin grabar']];
 const AREA = 'lg:db-area';
 const leerArea = () => { try { const t = localStorage.getItem(AREA); return AREAS.some(([k]) => k === t) ? t : 'resumen'; } catch (e) { return 'resumen'; } };
 const ponerArea = (t) => { try { localStorage.setItem(AREA, t); } catch (e) { /* sin almacenamiento */ } };
@@ -5138,7 +5140,7 @@ const BUSCABLES = [
   ['Los que corrieron /setup (sus puntos de Temporada)', 'servidores', 'sv-setup'],
   ['Reportes de la gente (errores en las llaves)', 'pendientes', '', 'llaves'], ['¿Quién es quién? (✅ Decidir)', 'pendientes', '', 'quien'],
   ['Fondos, fotos de carta, logos y videos', 'pendientes', '', 'imagenes'], ['Pedidos de la gente', 'pendientes', '', 'pedidos'],
-  ['Los organizadores y servidores que se frenaron', 'pendientes', '', 'frenados'],
+  ['Los organizadores y servidores que se frenaron', 'pendientes', '', 'frenados'], ['Los eventos que ULAYA no grabó', 'pendientes', '', 'singrabar'],
   ['Comparar semanas', 'numeros', 'nu-semanas'], ['La semana en personas', 'numeros', 'nu-uso'], ['El tutorial', 'numeros', 'nu-tuto'],
   ['Qué se toca en la página', 'numeros', 'nu-clics'], ['¿El lobby hace volver a la gente?', 'numeros', 'nu-lobby'], ['La retención (7, 30 y 90 días)', 'numeros', 'nu-retencion'], ['Las crews (números)', 'numeros', 'nu-crews'],
   ['El Pase de rapero (números)', 'numeros', 'nu-pase'], ['Correr el ciclo ahora', 'salud', 'sa-corridas'], ['Lo que gasta Cloudflare hoy', 'salud', 'sa-cuotas'],
@@ -5285,10 +5287,10 @@ function programado(aj, liga) {
 // Lo que ya revisó el filtro automático y lo que se resolvió solo quedan abajo, plegado
 const TIPO_B = {
   quien: ['¿QUIÉN ES QUIÉN?', 'urg'], llave: ['REPORTE DE LA GENTE', 'urg'], imagen: ['IMAGEN', 'ojo'], video: ['VIDEO', 'ojo'], pedido: ['PEDIDO', 'ojo'],
-  freno: ['SE FRENÓ', 'ojo'],
+  freno: ['SE FRENÓ', 'ojo'], grab: ['SIN GRABAR', 'ojo'],
 };
-const SUB_A_FILTRO = { quien: 'quien', llaves: 'llave', imagenes: 'imagen', videos: 'video', pedidos: 'pedido', frenados: 'freno' };
-const FILTROS_B = [['', 'Todo'], ['llave', 'Reportes'], ['quien', '¿Quién es quién?'], ['imagen', 'Imágenes'], ['video', 'Videos'], ['pedido', 'Pedidos'], ['freno', 'Se frenaron']];
+const SUB_A_FILTRO = { quien: 'quien', llaves: 'llave', imagenes: 'imagen', videos: 'video', pedidos: 'pedido', frenados: 'freno', singrabar: 'grab' };
+const FILTROS_B = [['', 'Todo'], ['llave', 'Reportes'], ['quien', '¿Quién es quién?'], ['imagen', 'Imágenes'], ['video', 'Videos'], ['pedido', 'Pedidos'], ['grab', 'Sin grabar'], ['freno', 'Se frenaron']];
 const linea1 = (s) => String(s || '').split('\n').map((x) => x.trim()).find(Boolean) || '';
 
 // todo lo que espera algo de ti, de las cinco colas, en una sola lista: lo urgente primero y, adentro, lo más nuevo
@@ -5324,6 +5326,8 @@ function itemsBandeja(d, ver, sueltas, liga) {
   }
   if (ver.video) for (const v of d.videos || []) xs.push({ k: 'v' + v[0], tipo: 'video', t: 0, titulo: v[2] || v[3], sub: 'lo reclama ' + limpio(v[1]) + ' · ' + v[4], v });
   if (ver.pedido) for (const p of d.pedidos || []) if (p.estado === '') xs.push({ k: 'd' + p.id, tipo: 'pedido', t: msDe(p.t), titulo: PED_TIPO[p.tipo] || p.tipo, sub: p.k ? 'de ' + p.k : '', ped: p });
+  // 🎙️ los eventos sin grabar (`t` es cuándo fue)
+  if (ver.grab) for (const x of (d.sin_grabar || {}).xs || []) { const [titulo, sub] = lineaSinGrabar(x); xs.push({ k: 'g' + x.i, tipo: 'grab', t: x.h, titulo, sub, x }); }
   // 🧊 los que se frenaron, sin hora: no es una cola que envejece (`t: 0`), y van después de lo que alguien pidió
   if (ver.freno) for (const x of (d.frenado || {}).xs || []) { const [titulo, sub] = lineaFreno(x); xs.push({ k: 'o' + x.i, tipo: 'freno', t: 0, titulo, sub, x }); }
   // 📣 los reportes de la gente arriba de todo (20/11/2026); después las dudas de ✅ Decidir; después lo que no apura
@@ -5700,7 +5704,7 @@ const edadDe = (t) => (!t ? '' : Date.now() - t > 3 * 864e5 ? 'mal' : Date.now()
 function Bandeja({ d, liga, ve, cambiarD, sub }) {
   const ver = { quien: ve('decidir'), llave: ve('reportes') || ve('reportes_cerrar'), imagen: ve('fondos'), video: ve('videos') || ve('fondos'), pedido: ve('reportes_cerrar'),
     // 🧊 como el objeto: quien ve los reportes. Un Worker de antes no manda la lista, y el filtro no aparece
-    freno: ve('reportes') && !!d.frenado };
+    freno: ve('reportes') && !!d.frenado, grab: ve('reportes') && !!d.sin_grabar };
   // el cuadrado del Resumen que se tocó abre la bandeja con su filtro puesto
   const [filtro, setFiltro] = useState(SUB_A_FILTRO[sub] || '');
   useEffect(() => { if (sub) { setFiltro(SUB_A_FILTRO[sub] || ''); setSel(''); } }, [sub]);
@@ -5863,6 +5867,7 @@ function Bandeja({ d, liga, ve, cambiarD, sub }) {
               {it.tipo === 'video' ? <DetalleVideo key={it.k} it={it} alCambiar={alCambiar} /> : null}
               {it.tipo === 'pedido' ? <DetallePedido key={it.k} p={it.ped} liga={liga} alCambiar={(y) => alCambiar({ pedidos: y })} /> : null}
               {it.tipo === 'freno' ? <DetalleFreno key={it.k} x={it.x} alCambiar={(y) => alCambiar({ frenado: y })} /> : null}
+              {it.tipo === 'grab' ? <DetalleSinGrabar key={it.k} x={it.x} alCambiar={(y) => alCambiar({ sin_grabar: y })} /> : null}
               <div className="dz-acc dz-acc-pos">{filtro === 'posp'
                 ? <button type="button" className="dz-lnk" onClick={() => despertar(it)}>Devolverlo a la lista</button>
                 : <button type="button" className="dz-lnk" onClick={() => posponer(it)}>💤 Posponer hasta que cambie (o 24 h)</button>}</div>
@@ -7171,9 +7176,10 @@ export function Dashboard({ dc, liga }) {
   const cl0 = d.crews_logos || {};
   const nSub0 = (k) => ({ quien: sinContestar(d.decidir), llaves: (d.reportes || []).filter((x) => x.estado === '' || x.estado === 'no_pude').length,
     imagenes: (d.fondos || []).length + (d.fotos_carta || []).length + (cl0.pend || []).length + (d.videos || []).length,
-    pedidos: (d.pedidos || []).filter((x) => x.estado === '').length, frenados: ((d.frenado || {}).xs || []).length })[k] || 0;
+    pedidos: (d.pedidos || []).filter((x) => x.estado === '').length, frenados: ((d.frenado || {}).xs || []).length,
+    singrabar: ((d.sin_grabar || {}).xs || []).length })[k] || 0;
   const verSub = { quien: ve('decidir'), llaves: ve('reportes') || ve('reportes_cerrar'), imagenes: ve('fondos'), videos: ve('videos') || ve('fondos'), pedidos: ve('reportes_cerrar'),
-    frenados: ve('reportes') && !!d.frenado };
+    frenados: ve('reportes') && !!d.frenado, singrabar: ve('reportes') && !!d.sin_grabar };
   // 📈 de un video en «Lanzar» a sus números en «Redes», y al revés
   const irVideo = (a, v) => { ir(a); setDeVideo(v); };
   const visibles = { resumen: true, pendientes: Object.values(verSub).some(Boolean), servidores: ve('ajustes'), web: ve('ajustes'),
@@ -7198,9 +7204,10 @@ export function Dashboard({ dc, liga }) {
     videos: (d.videos || []).length,
     pedidos: (d.pedidos || []).filter((x) => x.estado === '').length,
     frenados: ((d.frenado || {}).xs || []).length,
+    singrabar: ((d.sin_grabar || {}).xs || []).length,
   };
-  const total = n.quien + n.llaves + n.imagenes + n.videos + n.pedidos + n.frenados;
-  const nSub = { quien: n.quien, llaves: n.llaves, imagenes: n.imagenes + n.videos, pedidos: n.pedidos, frenados: n.frenados };
+  const total = n.quien + n.llaves + n.imagenes + n.videos + n.pedidos + n.frenados + n.singrabar;
+  const nSub = { quien: n.quien, llaves: n.llaves, imagenes: n.imagenes + n.videos, pedidos: n.pedidos, frenados: n.frenados, singrabar: n.singrabar };
   // una sección del Dashboard: el mismo título y la misma caja que lo nuevo (antes la barrita fina del Inicio, con el
   // subtítulo en magenta: dos estilos de título en la misma página)
   const sec = (id, titulo, em, hijo) => <section className="dz-sec" id={id || undefined}><h3 className="dz-h">{titulo}{em ? <small>{em}</small> : null}</h3>{hijo}</section>;
@@ -7217,6 +7224,7 @@ export function Dashboard({ dc, liga }) {
     ['videos', n.videos, 'Videos', 'alguien dice «es mío»', false, 'videos'],
     ['pedidos', n.pedidos, 'Pedidos', primerPed ? PED_TIPO[primerPed.tipo] || primerPed.tipo : 'cuenta perdida, país, un video', false, 'pedidos'],
     ['frenados', n.frenados, 'Se frenaron', n.frenados ? lineaFreno(d.frenado.xs[0])[0] : 'quien publicaba llaves seguido y paró', false, 'frenados'],
+    ['singrabar', n.singrabar, 'Sin grabar', n.singrabar ? lineaSinGrabar(d.sin_grabar.xs[0])[0] : 'los eventos que ULAYA no grabó', false, 'singrabar'],
   ].filter((x) => verSub[x[5]]);
   const hora0 = new Date();
   const saludo = hora0.getHours() < 12 ? 'Buenos días' : hora0.getHours() < 20 ? 'Buenas tardes' : 'Buenas noches';

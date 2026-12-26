@@ -206,8 +206,66 @@ def _faltan_modulos():
     return sorted(falta)
 
 
+#: 🔒 lo único que se le puede pedir. ⚠️ Antes ignoraba lo que no conocía Y DESPLEGABA: el 26/12/2026 un ayudante corrió
+#: `desplegar.py --auto` creyendo que era el self-check, desde una copia vieja, y se cayó el panel de Redes unos minutos
+OPCIONES = ('--ver', '--auto', '--atrasada')
+
+
+def _opciones(args):
+    """'' si se puede seguir, o por qué no. Pura."""
+    raras = [a for a in args if a not in OPCIONES]
+    return ('no conozco %s, así que NO desplegué. Sirven: %s' % (' '.join(raras), ' · '.join(OPCIONES))) if raras else ''
+
+
+def _atrasada(git=None):
+    """Los archivos del Worker que ya cambiaron en origin/main y esta copia no tiene. None si no se pudo preguntar."""
+    import subprocess
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    def _git(*a):
+        r = subprocess.run(('git', '-C', raiz) + a, capture_output=True, text=True, encoding='utf-8', timeout=60)
+        if r.returncode:
+            raise OSError(r.stderr[:120])
+        return r.stdout
+    git = git or _git
+    try:
+        git('fetch', '-q', 'origin', 'main')
+        xs = git('diff', '--name-only', 'HEAD...origin/main', '--', 'bot').split('\n')
+    except Exception:                                        # noqa: BLE001
+        return None
+    van = {'bot/' + RUTA_MODULO.get(m, m).replace(os.sep, '/') for m in MODULOS}
+    return sorted(x.strip() for x in xs if x.strip() in van)
+
+
+def _self_check():
+    """Sin red y sin desplegar."""
+    malas = []
+
+    def ok(c, m):
+        print(('   ✓ ' if c else '   🔴 ') + m)
+        if not c:
+            malas.append(m)
+    ok(not _opciones([]) and not _opciones(['--ver']), 'sin nada y con --ver, sigue')
+    ok('NO desplegué' in _opciones(['--prueba']), 'lo que no conoce lo rechaza, no despliega')
+    ok(_atrasada(lambda *a: 'bot/avisos.js\nbot/pipeline.py\n' if a[0] == 'diff' else '') == ['bot/avisos.js'], 'a una copia atrasada le dice qué le falta del Worker')
+    ok(_atrasada(lambda *a: '') == [], 'al día, sigue')
+    ok(not _faltan_modulos(), 'ningún módulo importa algo que no se sube')
+    print('✅ desplegar: no subí nada' if not malas else '🔴 desplegar')
+    return len(malas)
+
+
 def main():
+    if _opciones(sys.argv[1:]):
+        sys.exit('🔴 ' + _opciones(sys.argv[1:]))
+    if '--auto' in sys.argv:
+        sys.exit(1 if _self_check() else 0)
     solo_ver = '--ver' in sys.argv
+    if not solo_ver and '--atrasada' not in sys.argv:
+        falta = _atrasada()
+        if falta:
+            sys.exit('🔴 NO desplegué: a esta copia le falta lo último de main (%s). Haz `git pull --rebase` y repite; con --atrasada va igual' % ', '.join(falta))
+        if falta is None:
+            print('  repo  ⚠️  no pude preguntar si main tiene algo más nuevo')
     env = entorno()
     token = env.get('CLOUDFLARE_API_TOKEN')
     clave = env.get('DISCORD_PUBLIC_KEY')
