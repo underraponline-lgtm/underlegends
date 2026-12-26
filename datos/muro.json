@@ -387,6 +387,15 @@
 "temporada"
 ]
 },
+"marcos": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "lrs": {
 "rg": "D",
 "c": [
@@ -426,15 +435,6 @@
 "chop": {
 "rg": "C",
 "c": []
-},
-"marcos": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "zafeyn": {
 "rg": "A",
@@ -3048,23 +3048,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"Soulb"
-],
-"rg": "D",
-"primero": false
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"Soulb"
-],
-"carta": "pais"
-},
 {
 "tipo": "rango",
 "t": "2026-11-06T01:04:02Z",
@@ -6683,6 +6666,25 @@
 ],
 "rg": "D",
 "primero": false
+},
+{
+"tipo": "rango",
+"t": "2026-12-26T22:23:29Z",
+"quien": [
+"Marcos"
+],
+"rg": "C",
+"primero": false
+},
+{
+"tipo": "svmeta",
+"t": "2026-12-26T22:23:29Z",
+"sv": "DRA",
+"sem": "2026-12-21",
+"meta": [
+12,
+8
+]
 }
 ],
 "noche_antes": {
@@ -8788,16 +8790,16 @@
 "ll": 845,
 "quien": [
 [
-"marcos el folla panchok",
-""
+"Marcos",
+"marcos"
 ]
 ]
 }
 ],
 "suman": [
 {
-"n": "marcos el folla panchok",
-"k": "",
+"n": "Marcos",
+"k": "marcos",
 "pts": 7500,
 "ev": 1
 },
@@ -8834,14 +8836,7 @@
 "a": 70
 }
 ],
-"sorpresas": [
-{
-"n": "marcos el folla panchok",
-"k": "",
-"que": "debut",
-"ev": "NOMBRE COMPETENCIA"
-}
-]
+"sorpresas": []
 }
 },
 "extra": {
@@ -8886,6 +8881,7 @@
 "2026-12-21",
 [
 "DDF",
+"DRA",
 "SR"
 ]
 ],
@@ -8989,7 +8985,7 @@
 "leonart": 0,
 "lvel": 0,
 "dynoco": 1,
-"marcos": 0,
+"marcos": 1,
 "jupiter": 0,
 "eidp": 1,
 "gocho": 2,

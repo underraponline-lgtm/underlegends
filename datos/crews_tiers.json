@@ -503,15 +503,6 @@
    5625,
    0,
    2250,
-   0,
-   0
-  ],
-  "marcoselfollapanchok": [
-   0,
-   0,
-   0,
-   0,
-   0,
    16500,
    0
   ],
@@ -713,7 +704,7 @@
    0,
    0
   ],
-  "psico": [
+  "psiko": [
    0,
    0,
    0,
@@ -1059,7 +1050,8 @@
   ],
   "marcos": [
    833,
-   841
+   841,
+   845
   ],
   "oasis": [
    830,
@@ -1438,8 +1430,7 @@
   "majiztral": 1250,
   "makiabello": 1250,
   "makmah": 39119,
-  "marcos": 7875,
-  "marcoselfollapanchok": 16500,
+  "marcos": 25375,
   "masino": 10450,
   "mate": 1250,
   "matmc": 8700,
@@ -1462,7 +1453,7 @@
   "paup": 10400,
   "pipe": 1250,
   "prosu": 8062,
-  "psico": 4400,
+  "psiko": 4400,
   "rbk": 1875,
   "rodas": 6825,
   "rojax": 4400,

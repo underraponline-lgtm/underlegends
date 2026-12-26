@@ -4244,6 +4244,18 @@
    "vence": "2026-11-15T03:22:22+00:00",
    "vencido": true
   },
+  "PSIKO": {
+   "avisado": "2026-12-26",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T19:09:52+00:00",
+   "did": "546856091942912001",
+   "evento": "NOMBRE COMPETENCIA",
+   "n": 845,
+   "sv": "DRA",
+   "vence": "2027-01-02T19:09:52+00:00",
+   "vencido": false
+  },
   "PUNISHER": {
    "avisado": "2026-11-13",
    "avisado_cumplido": "2026-12-05",
@@ -4366,19 +4378,6 @@
    "n": 521,
    "sv": "FDS",
    "vence": "2026-10-21T23:10:06+00:00",
-   "vencido": false
-  },
-  "Psico": {
-   "avisado": "2026-12-26",
-   "chat": "2026-12-26",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-26T19:09:52+00:00",
-   "did": "",
-   "evento": "NOMBRE COMPETENCIA",
-   "n": 845,
-   "sv": "DRA",
-   "vence": "2027-01-02T19:09:52+00:00",
    "vencido": false
   },
   "Pulido": {
@@ -6402,19 +6401,6 @@
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
    "vencido": true
-  },
-  "marcos el folla panchok": {
-   "avisado": "2026-12-26",
-   "chat": "2026-12-26",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-26T19:09:52+00:00",
-   "did": "",
-   "evento": "NOMBRE COMPETENCIA",
-   "n": 845,
-   "sv": "DRA",
-   "vence": "2027-01-02T19:09:52+00:00",
-   "vencido": false
   },
   "martines": {
    "avisado_cumplido": "2026-12-19",

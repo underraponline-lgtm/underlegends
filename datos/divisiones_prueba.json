@@ -744,6 +744,27 @@
      ]
     ],
     [
+     "Lizeninn",
+     86,
+     48,
+     4,
+     0,
+     [
+      [
+       15,
+       "Kuni"
+      ],
+      [
+       -19,
+       "Marcos"
+      ],
+      [
+       6,
+       "Lalox"
+      ]
+     ]
+    ],
+    [
      "Fin",
      86,
      5,
@@ -761,27 +782,6 @@
       [
        22,
        "Panchok"
-      ]
-     ]
-    ],
-    [
-     "Lizeninn",
-     85,
-     48,
-     4,
-     0,
-     [
-      [
-       15,
-       "Kuni"
-      ],
-      [
-       -20,
-       "marcos el folla panchok"
-      ],
-      [
-       6,
-       "Lalox"
       ]
      ]
     ],
@@ -1126,6 +1126,27 @@
      ]
     ],
     [
+     "Marcos",
+     100,
+     14,
+     4,
+     1,
+     [
+      [
+       16,
+       "ONZASS"
+      ],
+      [
+       19,
+       "Lizeninn"
+      ],
+      [
+       7,
+       "Meteoro"
+      ]
+     ]
+    ],
+    [
      "Adriagner",
      86,
      28,
@@ -1164,27 +1185,6 @@
       [
        15,
        "Dios"
-      ]
-     ]
-    ],
-    [
-     "marcos el folla panchok",
-     76,
-     4,
-     4,
-     0,
-     [
-      [
-       18,
-       "ONZASS"
-      ],
-      [
-       20,
-       "Lizeninn"
-      ],
-      [
-       8,
-       "Meteoro"
       ]
      ]
     ],
@@ -2212,27 +2212,6 @@
      ]
     ],
     [
-     "Marcos",
-     28,
-     10,
-     5,
-     1,
-     [
-      [
-       -12,
-       "Soulb"
-      ],
-      [
-       14,
-       "Tmax Turbo [PN]"
-      ],
-      [
-       -15,
-       "Saz"
-      ]
-     ]
-    ],
-    [
      "Vilca",
      27,
      17,
@@ -2297,14 +2276,14 @@
     ],
     [
      "ONZASS",
-     25,
+     26,
      12,
      5,
      1,
      [
       [
-       -18,
-       "marcos el folla panchok"
+       -16,
+       "Marcos"
       ],
       [
        21,
@@ -5836,8 +5815,8 @@
      0,
      [
       [
-       -8,
-       "marcos el folla panchok"
+       -7,
+       "Marcos"
       ]
      ]
     ],
@@ -5962,6 +5941,19 @@
      []
     ],
     [
+     "PSIKO",
+     0,
+     1,
+     5,
+     0,
+     [
+      [
+       -7,
+       "Marcos"
+      ]
+     ]
+    ],
+    [
      "Pipe",
      0,
      1,
@@ -5992,19 +5984,6 @@
       [
        -14,
        "Artezzy"
-      ]
-     ]
-    ],
-    [
-     "Psico",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -8,
-       "marcos el folla panchok"
       ]
      ]
     ],
@@ -7430,7 +7409,8 @@
   ],
   "Marcos": [
    833,
-   841
+   841,
+   845
   ],
   "Masino": [
    832,
@@ -7473,6 +7453,9 @@
    830,
    843
   ],
+  "PSIKO": [
+   845
+  ],
   "Panchok": [
    835,
    840
@@ -7488,9 +7471,6 @@
   "Prosu": [
    830,
    842
-  ],
-  "Psico": [
-   845
   ],
   "Rbk": [
    835
@@ -7586,9 +7566,6 @@
   ],
   "izxans": [
    843
-  ],
-  "marcos el folla panchok": [
-   845
   ],
   "nueve7": [
    830
@@ -8022,7 +7999,7 @@
   "Lil zana": 972,
   "Lilñaño": 1054,
   "LitKunai": 959,
-  "Lizeninn": 1022,
+  "Lizeninn": 1023,
   "Lizzenin 🇦🇷": 986,
   "Lord Viruzz": 944,
   "Lover": 1014,
@@ -8063,7 +8040,7 @@
   "Makmah": 1123,
   "Malva": 941,
   "Manolito🇨🇴": 989,
-  "Marcos": 1013,
+  "Marcos": 1046,
   "Marcus": 972,
   "Mark98": 1069,
   "Marley🇦🇷": 1033,
@@ -8082,7 +8059,7 @@
   "Mc uchiha": 991,
   "Medster": 992,
   "Meta": 998,
-  "Meteoro": 988,
+  "Meteoro": 989,
   "MetriOdin": 956,
   "Millonari-O": 954,
   "Milo": 1096,
@@ -8153,6 +8130,7 @@
   "PRAISERIZA": 1247,
   "PROMETHEUS BIB 🇨🇴": 975,
   "PRV": 995,
+  "PSIKO": 988,
   "PUNISHER": 972,
   "PUNTOIKOMA": 978,
   "Paja lenta🇬🇩": 972,
@@ -8176,7 +8154,6 @@
   "Prodigy": 1018,
   "Prosu": 1104,
   "Provenza": 1058,
-  "Psico": 988,
   "Pulido": 993,
   "Puppy": 1068,
   "QUEEN": 993,
@@ -8417,7 +8394,6 @@
   "lykan": 974,
   "maRIHUANATICO": 989,
   "manu🇦🇷": 1028,
-  "marcos el folla panchok": 1065,
   "martines": 995,
   "mats": 1179,
   "mc mecagoentuputamadre🇳🇮": 992,
@@ -11037,7 +11013,7 @@
    5625,
    0,
    2250,
-   0,
+   16500,
    0
   ],
   "Masino": [
@@ -11148,6 +11124,15 @@
    0,
    0
   ],
+  "PSIKO": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   4400,
+   0
+  ],
   "Panchok": [
    0,
    0,
@@ -11182,15 +11167,6 @@
    0,
    5500,
    0,
-   0
-  ],
-  "Psico": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   4400,
    0
   ],
   "Rbk": [
@@ -11445,15 +11421,6 @@
    0,
    0
   ],
-  "marcos el folla panchok": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   16500,
-   0
-  ],
   "nueve7": [
    1250,
    0,
@@ -11545,7 +11512,7 @@
   "Majiztral": 1250,
   "Makiabello": 1250,
   "Makmah": 39119,
-  "Marcos": 7875,
+  "Marcos": 25375,
   "Masino": 10450,
   "Mate": 1250,
   "Meteoro": 4400,
@@ -11558,11 +11525,11 @@
   "OKAM": 6200,
   "ONZASS": 11000,
   "Oasis": 15000,
+  "PSIKO": 4400,
   "Panchok": 25000,
   "Paup": 10400,
   "Pipe": 1250,
   "Prosu": 8062,
-  "Psico": 4400,
   "Rbk": 1875,
   "Rodas": 6825,
   "Rojax": 4400,
@@ -11591,7 +11558,6 @@
   "dranles": 4400,
   "hvnzo": 11359,
   "izxans": 1250,
-  "marcos el folla panchok": 16500,
   "nueve7": 1250,
   "romeo": 1250,
   "tuntun:": 4400,

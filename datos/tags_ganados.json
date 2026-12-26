@@ -10748,6 +10748,11 @@
  },
  "krish": {
   "competitivo": {
+   "🗡️ MATAGIGANTES": [
+    "🗡️ MATAGIGANTES",
+    "t1",
+    1798323870601
+   ],
    "🤝 SIN MIEDO": [
     "🤝 SIN MIEDO",
     "t1",
@@ -13499,6 +13504,11 @@
     "t1",
     1794764146474
    ],
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798323000083
+   ],
    "🎖️ CURTIDO": [
     "🎖️ CURTIDO",
     "t1",
@@ -13510,7 +13520,7 @@
     1795752411302
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x1",
+    "👑 CAMPEÓN x2",
     "t1",
     1794764146474
    ],
@@ -13539,6 +13549,16 @@
     "t1",
     1795752411302
    ],
+   "🗺️ CONQUISTADOR": [
+    "🗺️ CONQUISTADOR",
+    "t1",
+    1798323870601
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1798323000083
+   ],
    "🛫 NÓMADA": [
     "🛫 NÓMADA",
     "t1",
@@ -13563,37 +13583,6 @@
     "🧳 VIAJERO",
     "t1",
     1794596923427
-   ]
-  }
- },
- "marcoselfollapanchok": {
-  "servidor": {
-   "🏆 CAMPEÓN": [
-    "🏆 CAMPEÓN",
-    "t1",
-    1798323000083
-   ],
-   "🧱 FUNDADOR": [
-    "🧱 FUNDADOR",
-    "t1",
-    1798323000083
-   ]
-  },
-  "temporada": {
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1798323000083
-   ],
-   "🚪 DEBUT CON CORONA": [
-    "🚪 DEBUT CON CORONA",
-    "t1",
-    1798323000083
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1798323000083
    ]
   }
  },
@@ -20047,7 +20036,7 @@
    ]
   }
  },
- "psico": {
+ "psiko": {
   "servidor": {
    "🧱 FUNDADOR": [
     "🧱 FUNDADOR",
