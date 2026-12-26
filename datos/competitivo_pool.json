@@ -4820,12 +4820,12 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
-   "dg": 21,
+   "dg": 23,
    "fg": 2,
    "fp": 4,
    "mata": 1,
-   "riv": 36,
-   "venc": 19,
+   "riv": 37,
+   "venc": 20,
    "vengo": 3
   },
   "tg_p": {
@@ -8713,7 +8713,7 @@
    "clasico": 2,
    "dg": 5,
    "fp": 1,
-   "riv": 17,
+   "riv": 16,
    "venc": 5
   },
   "tg_p": {
