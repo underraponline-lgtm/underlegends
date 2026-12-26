@@ -6842,7 +6842,9 @@ def duplicados_cargados(cargadas=None):
     el ranking y los encontró un jugador que se quejaba de otra cosa. `ya_cargada()` frena el que llega; esto busca el
     que ya entró, por la misma regla —casi todas las batallas del más chico en el otro, del mismo servidor, el mismo
     día o el siguiente—, y A DIFERENCIA de `ya_cargada()` también con el mismo nombre: dos números son dos eventos.
-    `dup` es el de número más alto, el que entró después. Pura: la pregunta la hace ✅ Decidir
+    `dup` es el que tiene MENOS batallas; si tienen las mismas, el de número más alto, el que entró después. 🔴 Era siempre
+    el de número más alto, y en la Persephone Hades (FFA, 24/12/2026) la completa era la segunda: la #836 tenía 3 batallas y
+    la #837 las 8, y la pregunta proponía sacar la #837. Pura: la pregunta la hace ✅ Decidir
     (`decidir.duplicados_corrida()`), y nunca se saca nada solo.
     """
     cargadas = _cargadas() if cargadas is None else cargadas
@@ -6865,7 +6867,9 @@ def duplicados_cargados(cargadas=None):
             chico = min(len(pa), len(pb))
             comunes = len(pa & pb)
             if comunes >= YA_PARTE * chico:
-                out.append((max(na, nb), min(na, nb), comunes, chico))
+                # el que se va: el más chico; empatados, el que entró después
+                dup, orig = sorted(((len(pa), -na), (len(pb), -nb)))
+                out.append((-dup[1], -orig[1], comunes, chico))
     return sorted(out)
 
 
@@ -9558,6 +9562,7 @@ def _self_check():
         {'b': [[['familiafortunayexito, Cronox, PRAISERIZA', 'MCO, Erian, Makmah']],
                [['Colesito, LRS, Inhuman', 'Paria, Status, Zignos']]]},
         {'b': [[['familiafortunayexito, Cronox, PRAISERIZA, MCO', 'Colesito, Inhuman, LRS, Zignos']]]}]}
+    _d836 = {'sv': 'FFA', 'fecha': '24/12', 'nombre': 'X', 'rondas': [{'b': [[['Ana', 'Beto']], [['Caro', 'Dani']], [['Ana', 'Caro']]]}]}
     casos = [
         ('la llave que junta sin «+» a gente que jugó suelta (Rempalago, DENME MODERADOR): sí',
          junta_sin_mas([_rem]) and junta_sin_mas([_den])),
@@ -9576,6 +9581,11 @@ def _self_check():
                     cargadas=[{'n': 414, 'sv': 'FFA', 'fecha': '06/10', 'nombre': 'VOL 26 PANDILLAS', 'rondas': [
                         {'b': [[['Beto, Ana', 'Dani, Caro']], [['Fer, Eze', 'Hugo, Gus']]]},
                         {'b': [[['Beto, Ana', 'Fer, Eze']]]}]}]) == 414),
+        # 👯 el #836 y el #837 (24/12/2026): se va el que tiene menos batallas, no el que entró después
+        ('de dos copias del mismo evento se va la más chica; con las mismas batallas, la que entró después',
+         duplicados_cargados([dict(_d836, n=836), dict(_d836, n=837, rondas=_d836['rondas'] + [{'b': [[['Hugo', 'Ivan']]]}])])
+         == [(836, 837, 3, 3)]
+         and duplicados_cargados([dict(_d836, n=836), dict(_d836, n=837)]) == [(837, 836, 3, 3)]),
         # 👯 el #730 (21/11/2026): el pedazo repostado del #675 con el nombre sin los «__» era otro número
         ('el mismo nombre escrito distinto (sin los «__») es otro número: el pedazo repostado es el ya cargado (#730 = '
          '#675); releer el propio #675 no se saltea',

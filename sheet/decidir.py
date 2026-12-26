@@ -3050,8 +3050,17 @@ def numeros_a_sacar():
     return out
 
 
+def mismo_mensaje(a, b):
+    """¿Los dos eventos cargados salen del mismo mensaje de Discord? Pura."""
+    ids = [{str(u).rstrip('/').rsplit('/', 1)[-1] for u in x.get('links') or ()} - {''} for x in (a or {}, b or {})]
+    return bool(ids[0] & ids[1])
+
+
 def duplicados_corrida(dry=True, preguntas=()):
-    """👯 EL MISMO EVENTO CARGADO DOS VECES, a ✅ Decidir. Nunca saca nada solo.
+    """👯 EL MISMO EVENTO CARGADO DOS VECES, a ✅ Decidir.
+
+    🔑 SALE SOLO SI NO HAY DUDA: el mismo mensaje de Discord y todas las batallas del más chico adentro del otro. Dlx,
+    01/12/2026: «obviamente sí… no es necesario que me preguntes eso»; el caso, la #836 y la #837 (FFA, 24/12/2026).
 
     🔑 Dlx, 07/10/2026 (las mejoras, «dale, haz todo»): el #358 y el #409 llevaban dos semanas y un día sumando
     doble, y los encontró un jugador que se quejaba de otra cosa. `llaves_a_entrada.duplicados_cargados()` los busca
@@ -3073,7 +3082,23 @@ def duplicados_corrida(dry=True, preguntas=()):
         except (TypeError, ValueError):
             pass
     nuevos = [(dup, orig, c, t) for dup, orig, c, t in LAE.duplicados_cargados()
-              if (dup, orig) not in ya and dup not in sacar and orig not in sacar]
+              if dup not in sacar and orig not in sacar and (dup, orig) not in ya]
+    dichos = {frozenset(x) for x in d.get('no_duplicados') or []}
+    seguros = [x for x in LAE.duplicados_cargados() if x[0] not in sacar and x[1] not in sacar and x[2] == x[3]
+               and frozenset(x[:2]) not in dichos and mismo_mensaje(por_n.get(x[0]), por_n.get(x[1]))]
+    if seguros:
+        s = d.setdefault('sacar', {})
+        for dup, orig, c, t in seguros:
+            a = por_n.get(dup) or {}
+            print('   👯 el #%d «%s» es el #%d: el mismo mensaje y sus %d batallas, sale solo' % (dup, a.get('nombre', ''), orig, t))
+            s[str(dup)] = {'es': orig, 'nombre': a.get('nombre', ''), 'sv': a.get('sv', ''), 'fecha': a.get('fecha', ''),
+                           'cuando': _ahora_et(), 'por': 'el ciclo (el mismo mensaje)',
+                           'nota': 'sus %d batallas están enteras en el #%d, del mismo mensaje de Discord' % (t, orig)}
+        if not dry:
+            with io.open(DECISIONES, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(d, f, ensure_ascii=False, indent=1)
+                f.write('\n')
+        nuevos = [x for x in nuevos if x not in seguros]
     if not nuevos:
         return nuevos
     print('\n   👯 el mismo evento dos veces: %d a ✅ Decidir' % len(nuevos))
@@ -5491,6 +5516,8 @@ def reglas(preguntas, eventos, dry=True, todas=None, hechas_dlx=()):
             if m and int(m.group(1)) in sacar:
                 sola(p, SACAR_DUP + m.group(1), 'R1', 'el #%s ya se sacó (%s)' % (
                     m.group(1), ((dec.get('sacar') or {}).get(m.group(1)) or {}).get('por') or 'ya no está'))
+            elif m and int(m.group(5)) in sacar:
+                sola(p, YA_NO, 'R1', 'el #%s ya se sacó: queda el #%s' % (m.group(5), m.group(1)))
             # ⚠️ si ya no está, no se «sacó»: la respuesta no dice que lo sacamos
             elif m and eventos and m.group(1) not in eventos:
                 sola(p, YA_NO, 'R1', 'el #%s ya no está en Eventos Procesados' % m.group(1))
@@ -6659,6 +6686,9 @@ def interpretar(p, respuesta):
     # nombre: el #421 se llamaba casi igual que el #419—; «no» los marca distintos y no se vuelve a preguntar
     if p['tipo'] == 'Evento duplicado' and _DUP_RE.match(p['detalle']):
         dup, nd, sv, fe, orig = _DUP_RE.match(p['detalle']).groups()[:5]
+        # 🔴 y si el otro ya salió, éste es el que queda: sacarlo dejaría el evento sin ninguno (#836 y #837, 26/12/2026)
+        if int(orig) in numeros_a_sacar():
+            return ('cerrar', 'el #%s ya salió del ranking: queda el #%s' % (orig, dup))
         if r.startswith(SACAR_DUP):
             return ('sacar_num', (int(dup), int(orig), nd, sv, fe))
         if r == NO_DUP:
@@ -10676,6 +10706,12 @@ def _self_check():
        and interpretar(_qd, SACAR_DUP + '409') == ('sacar_num', (409, 366, '(sin titulo)', 'FFA', '27/09'))
        and interpretar(_qd, NO_DUP) == ('no_duplicado', (409, 366)),
        'el mismo evento dos veces: «sí» saca el #409 por número, «no» los deja y no se vuelve a preguntar')
+    _qd2 = dict(_qd, detalle='DUPLICADO: #837 «Persephone Hades» · FFA · 24/12 = #836 «Jardin e Inframundo» · 3 de 3 batallas')
+    ok(interpretar(_qd2, SACAR_DUP + '837')[0] == 'cerrar',
+       '… y si el otro ya salió, no se saca el que queda (#836 y #837)')
+    ok(mismo_mensaje({'links': ['https://discord.com/channels/1/2/3']}, {'links': ['https://discord.com/channels/1/2/3/']})
+       and not mismo_mensaje({'links': ['https://discord.com/channels/1/2/3']}, {'links': []}) and not mismo_mensaje(None, None),
+       '👯 el mismo mensaje se compara por su número, y sin link no lo es')
     # ⚖️ dos llaves que no coinciden (19/11/2026, `llaves_a_entrada.llave_de_veredictos_para()`): se elige una, o no
     # cuenta; y lo elegido lo encuentra el lector por evento, servidor y fecha, como `decision_evento()`
     _ql = {'tipo': 'Dos llaves', 'detalle': 'DOS · URBF · 03/11', 'origen': 'llaves de Discord', 'sug': '—',
