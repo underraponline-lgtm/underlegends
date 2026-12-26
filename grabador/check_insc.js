@@ -3,6 +3,7 @@
 // inscribió correctamente pero no está verificada… que reacciones con un emoji simple».
 //
 //   verificado(s)      → el sello magenta que gira y brilla (`ul_verificado`, animado)
+//   … y con Pase Premium → el mismo, con borde de oro y corona (`ul_premium`, animado)
 //   no verificado / no se sabe quién es → el mismo sello, gris y quieto (`ul_anotado`)
 //
 // 🔴 NO ES EL ✅ DEL ORGANIZADOR, Y NO SE TIENE QUE PARECER. Medido el 25/12/2026 en los canales de inscripciones de los
@@ -21,6 +22,10 @@
 //   · un nombre que no está en la Lista: de quien escribe si es su usuario o su apodo, o si ya se anotó con él antes; si
 //     no, NO SE SABE, y va el sello quieto. Nunca se adivina
 //   · en equipos, el animado sólo si TODOS están verificados
+//   · 👑 el de la corona: todos verificados y AL MENOS UNO de los anotados con Premium. Tampoco se mira a quien escribe: el staff
+//     (que tiene Premium) anota a otros, y al revés, el Premium no pierde su sello si lo anotó su compañero. Quién lo tiene lo
+//     contesta el Worker (`/avisos/premium-ciclo`, con la clave del ciclo). Si no contesta, o falta el emoji `premium` en el
+//     interruptor, va el de verificado
 // «Verificado» es el Miembro de DRA y nada más: `datos/verificados.json` y, si no está ahí, se le pregunta a Discord por
 // esa cuenta en DRA (el archivo se hace cada media hora y de madrugada no se hace).
 //
@@ -41,6 +46,7 @@ const MIN = 60000, HORA = 60 * MIN;
 export const AJUSTES_CADA = 5 * MIN;
 export const DATOS_CADA = 30 * MIN;
 export const REVISAR_CADA = 5 * MIN;        // los del sello quieto: ¿ya se verificó?
+export const PREMIUM_CADA = 10 * MIN;       // cuánto vale lo que contestó el Worker de una cuenta
 export const REVISAR_TOPE = 40;             // cuentas que se le preguntan a Discord por vuelta
 export const VIGENTE = 48 * HORA;           // una inscripción más vieja que esto ya es de un evento que pasó
 export const POR_MINUTO = 20;
@@ -211,14 +217,16 @@ export function personas(anotados, autor, ix) {
 // sin mención (bot/recibidor.js, etiqueta `check`). ⚠️ `TXT_CHECK` es el texto de allá, COPIADO: bot/recibidor_prueba.mjs los compara
 export const TXT_CHECK = '¡Hola! El check que brilla es el sello de los **verificados**. Si el tuyo salió quieto, todavía no estás '
   + 'verificado o te anotaste con un nombre que no conozco.\nVerificarte es un toque: entra a la página con tu Discord y '
-  + 'elige tu país. En unos minutos el tuyo también brilla, sin anotarte de nuevo.\nOjo: el sello no es tu cupo. Ese te lo '
+  + 'elige tu país. En unos minutos el tuyo también brilla, sin anotarte de nuevo.\nEl de la corona es de quien tiene el Pase Premium.\nOjo: el sello no es tu cupo. Ese te lo '
   + 'confirma el organizador, y ahí no me meto 😅';
 export const TXT_CHECK_VERIFICADO = '¡Tú ya estás verificado! ✨ Tu check brilla solo cuando te anotas con tu AKA de la Liga. Si te salió '
-  + 'quieto, te anotaste con un nombre que no conozco, o a alguien de tu equipo le falta verificarse.\nOjo: el sello no es tu cupo. Ese te '
+  + 'quieto, te anotaste con un nombre que no conozco, o a alguien de tu equipo le falta verificarse.\nEl de la corona es de quien tiene el Pase Premium.\nOjo: el sello no es tu cupo. Ese te '
   + 'lo confirma el organizador, y ahí no me meto 😅';
+/** La frase del de la corona. Está en los dos textos, y se saca mientras el interruptor no tenga ese emoji */
+export const TXT_PREMIUM = 'El de la corona es de quien tiene el Pase Premium.\n';
 export const URL_VERIFICAR = 'https://underlegends.pages.dev/cuenta/verificar';
 /** ¿Le preguntan a ULAYA por el check? (el texto ya la menciona a ella) */
-export const preguntaCheck = (t) => /\bche[ck]+s?\b|\bsello\b|\bul_(?:verificado|anotado)\b|[✅☑✔]/iu.test(String(t || ''));
+export const preguntaCheck = (t) => /\bche[ck]+s?\b|\bsello\b|\bul_(?:verificado|anotado|premium)\b|[✅☑✔]/iu.test(String(t || ''));
 
 // ── el interruptor ───────────────────────────────────────────────────────────
 const ID = /^\d{15,22}$/;
@@ -229,8 +237,9 @@ export function ajustes(d) {
   const e = x.emojis && typeof x.emojis === 'object' ? x.emojis : {};
   const si = EMOJI_ID.test(String(e.verificado || '')) ? String(e.verificado) : '';
   const no = EMOJI_ID.test(String(e.anotado || '')) ? String(e.anotado) : '';
+  const premium = EMOJI_ID.test(String(e.premium || '')) ? String(e.premium) : '';     // opcional
   const servidores = new Map(Object.entries(x.servidores && typeof x.servidores === 'object' ? x.servidores : {}).filter(([g]) => ID.test(g)));
-  return { prendida: x.prendida === true && !!si && !!no && servidores.size > 0, servidores, si, no,
+  return { prendida: x.prendida === true && !!si && !!no && servidores.size > 0, servidores, si, no, premium,
     canales: new Set((Array.isArray(x.canales) ? x.canales : []).map(String).filter((c) => ID.test(c))) };
 }
 
@@ -250,17 +259,19 @@ export class Tope {
 
 // ── la pieza ─────────────────────────────────────────────────────────────────
 export class CheckInscripciones {
-  constructor({ client, token, anotar, pedir, ahora }) {
-    Object.assign(this, { client, token, anotar: anotar || (() => {}), pedir: pedir || ((u, o) => fetch(u, o)), ahora: ahora || Date.now });
+  constructor({ client, token, anotar, pedir, ahora, vigia, clave }) {
+    Object.assign(this, { client, token, vigia: vigia || '', clave: clave || '', anotar: anotar || (() => {}), pedir: pedir || ((u, o) => fetch(u, o)), ahora: ahora || Date.now });
     this.aj = ajustes(null);
     this.ix = null; this.rol = '';
     this.pend = new Map();       // mensaje -> {c, a (los anotados), autor, t}
     this.roles = new Map();      // cuenta -> {si, t}: lo que contestó Discord
+    this.prem = new Map();       // cuenta -> {si, t}: lo que contestó el Worker
+    this.premEspera = 0;         // si no contestó, hasta cuándo no se le vuelve a preguntar
     this.cierre = new Map();     // canal -> cuándo se cerraron sus inscripciones
     this.malos = new Map();      // canal -> {n, hasta}
     this.minuto = new Tope(POR_MINUTO, MIN); this.hora = new Tope(POR_HORA, HORA); this.persona = new Tope(POR_PERSONA, HORA);
     this.vistos = new Set();     // servidores ya releídos desde que arrancó
-    this.n = { animado: 0, simple: 0, paso: 0, tope: 0 };
+    this.n = { animado: 0, premium: 0, simple: 0, paso: 0, tope: 0 };
     this.cola = Promise.resolve(); this.revisando = false;
   }
 
@@ -293,8 +304,8 @@ export class CheckInscripciones {
     await this.revisar();
     const n = this.n;
     if (n.animado + n.simple + n.paso + n.tope) {
-      this.anotar(`✅ check de inscripciones: ${n.animado} animados · ${n.simple} simples · ${n.paso} pasaron a animado · ${n.tope} frenados por el tope · ${this.pend.size} esperan`);
-      this.n = { animado: 0, simple: 0, paso: 0, tope: 0 };
+      this.anotar(`✅ check de inscripciones: ${n.animado} animados (${n.premium} con corona) · ${n.simple} simples · ${n.paso} pasaron a animado · ${n.tope} frenados por el tope · ${this.pend.size} esperan`);
+      this.n = { animado: 0, premium: 0, simple: 0, paso: 0, tope: 0 };
     }
   }
 
@@ -328,11 +339,35 @@ export class CheckInscripciones {
     return true;
   }
 
+  /** ¿Alguno tiene el Pase Premium? Se le pregunta al Worker, y ante cualquier problema es que no: nunca frena el sello */
+  async algunPremium(ids) {
+    if (!this.aj.premium || !this.vigia || !this.clave) return false;
+    const ahora = this.ahora(), vale = (q) => { const g = this.prem.get(q); return g && ahora - g.t < PREMIUM_CADA ? g : null; };
+    const faltan = [...new Set(ids)].filter((q) => !vale(q));
+    if (faltan.length && ahora >= this.premEspera) {
+      try {
+        const r = await this.pedir(this.vigia + '/avisos/premium-ciclo', { method: 'POST', signal: AbortSignal.timeout(4000),
+          headers: { 'content-type': 'application/json', 'x-lg-ciclo': this.clave }, body: JSON.stringify({ ids: faltan }) });
+        const d = r.ok ? await r.json() : null;
+        if (!d || !Array.isArray(d.premium)) throw new Error('contestó ' + r.status);
+        for (const q of faltan) this.prem.set(q, { si: d.premium.map(String).includes(q), t: ahora });
+        while (this.prem.size > 3000) this.prem.delete(this.prem.keys().next().value);
+      } catch (e) {
+        this.premEspera = ahora + 2 * MIN;
+        this.falla('no se pudo saber quién tiene Premium: ' + String((e && e.message) || e).slice(0, 60));
+      }
+    }
+    return ids.some((q) => (vale(q) || {}).si === true);
+  }
+
+  /** El que brilla de estos anotados, que ya están todos verificados: el de la corona o el de siempre */
+  async elQueBrilla(a, autor) { return (await this.algunPremium(personas(a, autor, this.ix))) ? this.aj.premium : this.aj.si; }
+
   esDeInscripciones(canal) {
     return !!canal && (this.aj.canales.has(String(canal.id)) || esCanal(canal.name, canal.parent && canal.parent.name));
   }
 
-  /** Un mensaje nuevo del Gateway. Nunca tira. Devuelve lo que puso: `'animado' | 'simple' | ''` */
+  /** Un mensaje nuevo del Gateway. Nunca tira. Devuelve lo que puso: `'premium' | 'animado' | 'simple' | ''` */
   recibir(m) {
     const t = this.cola.then(() => this.mirar(m)).catch((e) => { this.falla(e); return ''; });
     this.cola = t;
@@ -359,8 +394,9 @@ export class CheckInscripciones {
     if (!this.persona.pasa(String(m.author.id), ahora) || !this.minuto.pasa('', ahora) || !this.hora.pasa('', ahora)) { this.n.tope++; return ''; }
     const autor = { id: String(m.author.id), nombres: [m.author.username, m.author.globalName, m.member && m.member.nickname].filter(Boolean) };
     const si = await this.todosVerificados(a, autor);
-    if (!(await this.poner(c, String(m.id), si ? this.aj.si : this.aj.no))) return '';
-    if (si) { this.n.animado++; return 'animado'; }
+    const emoji = si ? await this.elQueBrilla(a, autor) : this.aj.no;
+    if (!(await this.poner(c, String(m.id), emoji))) return '';
+    if (si) { this.n.animado++; if (emoji === this.aj.si) return 'animado'; this.n.premium++; return 'premium'; }
     this.n.simple++;
     this.esperar(String(m.id), { c, a, autor, t: ahora });
     return 'simple';
@@ -400,7 +436,8 @@ export class CheckInscripciones {
   async contestar(m) {
     if (!this.aj.prendida || !this.ix || !m.guild || !this.aj.servidores.has(String(m.guild.id)) || !preguntaCheck(m.content)) return null;
     const si = (await this.verificado(String(m.author.id)).catch(() => null)) === true;
-    const c = [{ type: 10, content: si ? TXT_CHECK_VERIFICADO : TXT_CHECK }];
+    const t = si ? TXT_CHECK_VERIFICADO : TXT_CHECK;
+    const c = [{ type: 10, content: this.aj.premium ? t : t.replace(TXT_PREMIUM, '') }];
     if (!si) c.push({ type: 1, components: [{ type: 2, style: 5, label: 'Verificarme', url: URL_VERIFICAR, emoji: { name: '🔗' } }] });
     return { flags: 32768, components: [{ type: 17, accent_color: 0xE41373, components: c }] };
   }
@@ -421,7 +458,7 @@ export class CheckInscripciones {
         n++;
         if (!(await this.todosVerificados(x.a, x.autor))) continue;
         this.pend.delete(id);
-        if (!(await this.poner(x.c, id, this.aj.si))) continue;
+        if (!(await this.poner(x.c, id, await this.elQueBrilla(x.a, x.autor)))) continue;
         await this.reaccion('DELETE', x.c, id, this.aj.no);
         this.n.paso++;
       }
@@ -432,7 +469,7 @@ export class CheckInscripciones {
   async releer(gid) {
     const g = this.client.guilds.cache.get(gid);
     if (!g) return;
-    const idNo = this.aj.no.split(':')[1], idSi = this.aj.si.split(':')[1], ahora = this.ahora();
+    const idNo = this.aj.no.split(':')[1], idSi = this.aj.si.split(':')[1], idPr = this.aj.premium.split(':')[1], ahora = this.ahora();
     for (const canal of g.channels.cache.values()) {
       if (!this.esDeInscripciones(canal) || (canal.type !== undefined && ![0, 5].includes(canal.type))) continue;
       const perm = canal.permissionsFor && g.members.me ? canal.permissionsFor(g.members.me) : null;
@@ -442,7 +479,7 @@ export class CheckInscripciones {
       const ms = await r.json();
       for (const m of ms) {
         const t = Date.parse(m.timestamp), mio = (id) => (m.reactions || []).some((x) => x.me && x.emoji && x.emoji.id === id);
-        if (ahora - t > VIGENTE || !mio(idNo) || mio(idSi)) continue;
+        if (ahora - t > VIGENTE || !mio(idNo) || mio(idSi) || (idPr && mio(idPr))) continue;
         const a = leer(m.content, (n) => this.ix.porNombre.has(n), m.type === 19);
         if (a) this.esperar(m.id, { c: String(canal.id), a, autor: { id: m.author.id, nombres: [m.author.username, m.author.global_name].filter(Boolean) }, t });
       }

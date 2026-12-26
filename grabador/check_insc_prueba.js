@@ -53,10 +53,16 @@ ok(!C.ajustes(null).prendida && !C.ajustes({ ...SI, prendida: 'true' }).prendida
 console.log('\nel camino entero, con un Discord de mentira\n');
 let reloj = Date.UTC(2026, 11, 25, 20), pedidos = [], cfg = SI, falla = 0, historial = [];
 const miembros = new Set();
+let premium = [], worker = 'bien', preguntas = [];
 const pedir = async (url, op = {}) => {
   const u = String(url), metodo = op.method || 'GET';
   const J = (x, status = 200) => new Response(JSON.stringify(x), { status });
   if (u.includes('/datos/')) return J({ 'check_insc.json': cfg, 'padron.json': PADRON, 'akas.json': AKAS, 'inscritos_hist.json': HIST, 'verificados.json': VER }[u.split('/').pop()]);
+  if (u.endsWith('/avisos/premium-ciclo')) {
+    preguntas.push({ clave: op.headers['x-lg-ciclo'], ids: JSON.parse(op.body).ids });
+    if (worker === 'caido') throw new Error('sin red');
+    return worker === '404' ? J({ error: 'no existe' }, 404) : J({ premium: JSON.parse(op.body).ids.filter((x) => premium.includes(x)) });
+  }
   pedidos.push(metodo + ' ' + decodeURIComponent(u.replace(/^.*\/v10/, '')));
   if (u.includes('/members/')) { const id = u.split('/').pop(); return miembros.has(id) ? J({ roles: [ROL] }) : id === BETO ? J({ roles: [] }) : J({ code: 10007 }, 404); }
   if (u.includes('/reactions/')) return falla ? J({ code: falla }, falla === 10008 ? 404 : 403) : new Response(null, { status: 204 });
@@ -68,7 +74,7 @@ const guild = { id: G, members: { me: {} }, channels: { cache: new Map([[CANAL, 
 let nMsj = 0;
 const msj = (content, id, x = {}) => ({ id: '95000000000000' + String(1000 + nMsj++), content, type: 0, webhookId: null, guild, channel: canal,
   author: { id, bot: false, username: 'usuario', globalName: null }, member: { nickname: null }, ...x });
-const nueva = async () => { const c = new C.CheckInscripciones({ client: { user: { id: BOT }, guilds: { cache: new Map([[G, guild]]) } }, token: 't', pedir, ahora: () => reloj }); await c.tic(); pedidos = []; return c; };
+const nueva = async () => { const c = new C.CheckInscripciones({ client: { user: { id: BOT }, guilds: { cache: new Map([[G, guild]]) } }, token: 't', pedir, ahora: () => reloj, vigia: 'https://w', clave: 'k' }); await c.tic(); pedidos = []; return c; };
 const reac = () => pedidos.filter((p) => p.includes('/reactions/'));
 
 let K = await nueva();
@@ -119,6 +125,39 @@ pedidos = []; await K.tic();
 ok(K.pend.size === 1 && !reac().length, 'al reiniciar: recuerda los que ya tienen el sello quieto, y a lo viejo sin sello no le pone nada', K.pend.size + ' ' + reac().join());
 miembros.add(BETO); reloj += 6 * 60000; await K.tic();
 ok(reac().length === 2, 'y si se verificó, pasa a la animada también después de un reinicio');
+
+console.log('\nel de la corona (Pase Premium)\n');
+const CP = { ...SI, emojis: { ...E, premium: 'ul_premium:940000000000000003' } }, PR = CP.emojis.premium;
+miembros.clear(); historial = []; premium = [ANA]; preguntas = [];
+K = await nueva();
+ok(await K.recibir(msj('Rayana 🇦🇷', ANA)) === 'animado' && !preguntas.length && !JSON.stringify(await K.contestar(msj('mi check?', ANA))).includes('corona'),
+  'sin ese emoji en el interruptor: todo como antes, ni se pregunta ni se nombra');
+ok(C.ajustes({ ...SI, emojis: { ...E, premium: 'roto' } }).prendida && !C.ajustes({ ...SI, emojis: { ...E, premium: 'roto' } }).premium, 'y uno mal escrito no apaga los otros dos');
+cfg = CP; K = await nueva(); m = msj('Rayana 🇦🇷', ANA);
+ok(await K.recibir(m) === 'premium' && reac().length === 1 && reac()[0].includes(PR) && preguntas[0].clave === 'k', 'verificada y con Premium: UNA reacción, la de la corona', reac().join());
+ok(await K.recibir(msj('Karontte 🇨🇱', CARO)) === 'animado', 'verificada sin Premium: el de siempre');
+n = preguntas.length; await K.recibir(msj('Rayana 🇦🇷', ANA));
+ok(preguntas.length === n, 'y no se vuelve a preguntar por la misma cuenta enseguida');
+premium = [ANA, BETO]; K = await nueva(); n = preguntas.length;
+ok(await K.recibir(msj('Betov 🇲🇽', BETO)) === 'simple' && preguntas.length === n, 'con Premium pero sin verificar: el quieto, y ni se pregunta');
+ok(await K.recibir(msj('Rayana 🇦🇷 + Betov 🇲🇽', ANA)) === 'simple', 'en equipo con alguien sin verificar: el quieto, aunque haya Premium');
+premium = [ANA]; K = await nueva();
+ok(await K.recibir(msj('Rayana 🇦🇷 + Karontte 🇨🇱', CARO)) === 'premium', 'en equipo, todos verificados: basta uno con Premium, lo anote quien lo anote');
+ok(await K.recibir(msj('Karontte 🇨🇱', ANA)) === 'animado', 'quien tiene Premium y anota a otro: no le presta su corona');
+miembros.add(BETO); premium = [BETO]; K = await nueva(); miembros.clear();
+await K.recibir(msj('Betov 🇲🇽', BETO)); miembros.add(BETO); reloj += 6 * 60000; pedidos = []; await K.tic();
+ok(reac().length === 2 && reac()[0].startsWith('PUT') && reac()[0].includes(PR) && reac()[1].startsWith('DELETE') && reac()[1].includes(E.anotado), 'se verificó después y tiene Premium: del quieto a la corona', reac().join(' · '));
+for (const w of ['caido', '404']) {
+  worker = w; premium = [ANA]; preguntas = []; K = await nueva();
+  ok(await K.recibir(msj('Rayana 🇦🇷', ANA)) === 'animado' && await K.recibir(msj('Karontte 🇨🇱', CARO)) === 'animado' && preguntas.length === 1, 'el Worker ' + w + ': el de verificado, y no se insiste en cada mensaje', preguntas.length);
+}
+worker = 'bien';
+historial = [{ ...viejo('Betov 🇲🇽', BETO, true) }]; historial[0].reactions.push({ me: true, emoji: { id: PR.split(':')[1] } });
+K = await nueva();
+ok(K.pend.size === 0, 'al reiniciar: el que ya tiene la corona no espera nada');
+ok(JSON.stringify(await K.contestar(msj('mi check?', ANA))).includes('Pase Premium') && [C.TXT_CHECK, C.TXT_CHECK_VERIFICADO].every((t) => t.includes(C.TXT_PREMIUM) && !/compra|consíguelo|suscr/i.test(t)),
+  'y ULAYA lo explica en una frase, sin vender');
+miembros.clear(); historial = [];
 
 cfg = { ...SI, prendida: false }; K = await nueva();
 ok(await K.recibir(msj('Rayana 🇦🇷', ANA)) === '' && !pedidos.length && await K.contestar(msj('mi check', ANA)) === null, 'apagado: ni una llamada a Discord, ni una respuesta');
