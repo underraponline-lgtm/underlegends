@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import time
 
 SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
@@ -156,8 +157,13 @@ def guardar():
         return len(nuevas)
     _kv_poner(nuevas)
     # comprobar leyendo (ver `escribir.poner()`): el 200 no dice que quedó
-    leidas = _kv_leer() or []
-    if len(leidas) != len(nuevas) or any(str(a[0]) != b[0] for a, b in zip(leidas, nuevas)):
+    # ⏳ y con paciencia: KV muestra lo viejo un rato después de escribir (26/12/2026: «1032 filas de 1033», y estaba bien)
+    for espera in (0, 3, 8, 15):
+        time.sleep(espera)
+        leidas = _kv_leer() or []
+        if len(leidas) == len(nuevas) and all(str(a[0]) == b[0] for a, b in zip(leidas, nuevas)):
+            break
+    else:
         raise RuntimeError('KV no quedó como se mandó (%d filas de %d)' % (len(leidas), len(nuevas)))
     print('   %d personas de la Lista guardadas en KV (privado)' % len(nuevas))
     return len(nuevas)
