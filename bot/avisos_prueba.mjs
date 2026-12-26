@@ -4039,6 +4039,14 @@ const ok = (cond, que, det) => {
     && A.PISTA_ESTADO.test('la RBCW Latam se cambia de fecha') && tipo('la RBCW Latam se cambia de fecha') === 'pausado'
     && tipo('cancelo mi inscripción, perdón') === null,
   '«SE CANCELA», «CANCELO COMPE», «SUSPENDIDA»: cancelado · «se cambia de fecha»: en pausa · «cancelo mi inscripción»: nada');
+  // 🥀 «pinchó» (25/12/2026): mensajes de verdad de FFA, SR, CH, DRA y FRZ, sin nombres
+  const P = ['Pinchó la compe', 'pinchó compe', 're pincho la compe', 'bueno gente pincho compe JAJA', 'Pincho la compe del meteoro', 'igual la compe pincho'];
+  const N = ['Pincho la compe?', 'pincho la compe¿¿', 'la compe pincho no? pregunto para hacer un evento', 'Pincho la compe o q', 'Busquen team sino pincha la compe',
+    'Y la compe puede pinchar', 'activen compe ya que la de ayer se pincho', 'me llega al pincho', 'no te entiendo ni pincho', 'Hoy pincho el barca', 'pincho',
+    'El Pincho 🇨🇱', 'CUARTOS\nAna 🇲🇽 VS PINCHA 🇦🇷', 'pincha el beat', 'Si pincho la compe'];
+  ok(P.every(A.dicePincho), '«pinchó la compe» es que se canceló', P.filter((t) => !A.dicePincho(t)).join(' | '));
+  ok(!N.some(A.dicePincho), 'la pregunta, la condición, la de ayer, «ni pincho» y el DJ: nada', N.filter(A.dicePincho).join(' | '));
+  ok(P.every((t) => tipo(t) === null), 'y apagado (sin `PINCHO=1`) no cambia nada: `estadoDeMensaje()` lee lo mismo que antes');
   const a1 = E('se atrasa 30 minutos la compe');
   const a2 = E('empezamos más tarde, en 20 min arrancamos');
   const a3 = E('nuevo horario <t:1791420000:t>');

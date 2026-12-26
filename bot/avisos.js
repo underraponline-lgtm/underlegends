@@ -329,6 +329,20 @@ export async function claveCiclo(token) {
  */
 export const CANCELADO = /\bcancelad[oa]s?\b|\bsuspendid[oa]s?\b|\bse\s+cancel[aó]\b/i;
 
+/**
+ * 🥀 «PINCHÓ LA COMPE» ES QUE SE CANCELÓ (Dlx, 25/12/2026). Medido en 129 mensajes de 9 servidores que dicen «pincho»: 27 nombran la compe, y
+ * de ésos 11 lo PREGUNTAN; los otros 102 son «me llega al pincho», «no entiendo ni pincho», una rima o un nombre. Por eso pide las dos cosas:
+ * que diga QUÉ pinchó, y que no sea una pregunta, una condición («busquen team, sino pincha»), una duda ni la de ayer.
+ * ⚠️ Aun así lo dice cualquiera y no sólo quien organiza: `anotarEstado()` lo usa sólo con `PINCHO=1` (apagado) y si lo escribió quien
+ * publicó el anuncio de ese evento.
+ */
+export function dicePincho(texto) {
+  const s = String(texto || '').replace(/<(?:@[!&]?|#)\d+>|<a?:\w+:\d+>|https?:\/\/\S+/g, ' ')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ');
+  const que = '(?:compe|competencia|torneo|evento|copa)';
+  if (!new RegExp(`\\b(?:se\\s+)?pincho\\s+(?:(?:la|el|esta|este)\\s+)?${que}\\b|\\b${que}\\s+(?:de\\s+hoy\\s+)?(?:(?:ya|se|re)\\s+)*pincho\\b`).test(s)) return false;
+  return !/[?¿]|\bsino\b|\bsi\s|\bno\b|\bpuede\b|\bayer\b|\bcreo\b|\bmepa\b|\bparece\b|\bcapaz\b|\bo\s+q(?:ue)?\b/.test(s);
+}
 //: sin alguna de estas, `estadoDeMensaje()` no tiene nada que leer: el vigía relee cada minuto los mismos mensajes
 export const PISTA_ESTADO = /cancel|suspend|anulad|pospon|pospuest|aplaz|reprogram|posterg|pausa|atras|retras|demor|tarde|horario|reanud|retom|contin|seguimos|sigue|ma[ñn]ana|otro d[ií]a|no se|<t:\d|cambi\w* (?:de|la) fecha/i;
 /**
@@ -14908,8 +14922,9 @@ export class Avisos {
   anotarEstado(m, c, ahora) {
     if (!m || !c || !c.sv || (this.yo && m.author && m.author.id === this.yo)) return false;
     const pub = Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z');
-    if (Number.isNaN(pub) || ahora - pub > 36 * HORA || !PISTA_ESTADO.test(String(m.content || ''))) return false;
-    const e = estadoDeMensaje(m.content || '', pub);
+    const pincho = !!(this.env && this.env.PINCHO === '1') && dicePincho(m.content);
+    if (Number.isNaN(pub) || ahora - pub > 36 * HORA || !(pincho || PISTA_ESTADO.test(String(m.content || '')))) return false;
+    const e = estadoDeMensaje(m.content || '', pub) || (pincho ? { tipo: 'cancelado', nueva: 0, mas: 0, pincho: true } : null);
     if (!e) return false;
     const texto = conNombres(m).slice(0, 300);
     const ya = this.sql.exec('SELECT texto FROM estados WHERE id = ?', m.id).toArray()[0];
@@ -14920,6 +14935,11 @@ export class Avisos {
     const tp = ' ' + plano(m.content) + ' ';
     const ev = evs.find((a) => plano(a.n).length >= 4 && tp.includes(' ' + plano(a.n) + ' '))
       || evs.sort((x, y) => msDe(y.id) - msDe(x.id))[0] || null;
+    // 🥀 «pinchó la compe» lo puede decir cualquiera (y en chiste): sólo vale de quien publicó el anuncio de ese evento
+    if (e.pincho) {
+      const quien = ev && this.sql.exec('SELECT autor FROM anuncio_autor WHERE id = ?', ev.id).toArray()[0];
+      if (!quien || !quien.autor || quien.autor !== String((m.author && m.author.id) || '')) return false;
+    }
     this.sql.exec('INSERT OR REPLACE INTO estados (id, sv, tipo, nueva, mas, texto, pub, evento, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
       m.id, c.sv, e.tipo, e.nueva || 0, e.mas || 0, texto, pub, ev ? ev.id : '', ahora);
     // 🔔 Y A QUIEN LE LLEGÓ EL AVISO DE ESE EVENTO, que se pausó o se atrasó (Dlx, 07/10/2026, las mejoras: «dale, haz
