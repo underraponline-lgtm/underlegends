@@ -18,7 +18,11 @@ eso avisó: se vio dos eventos después. Esto lo mira solo, una vez por día, y 
     fantasía («𝐖𝐎𝐑𝐋𝐃 𝐎𝐅 𝐅𝐑𝐄𝐄») y cambian.
 
 🔑 GRABADA = mismo servidor y la llave publicada entre el arranque − 45 min y el final + 45 min. Una grabación cubre
-varias llaves del mismo servidor (una noche con dos eventos seguidos).
+varias llaves del mismo servidor (una noche con dos eventos seguidos). Y dos arreglos del 26/12/2026:
+  · si ya hay batallas separadas de esa llave (`datos/grabadas.json`, por el id de su mensaje), se grabó, sin mirar la hora: ULAYA
+    entró 46 min después de publicada la de WOF del 24/12 y se la daba por perdida, con una batalla ya entregada.
+  · una COPIA de la llave publicada más de 2 h después no la salva: el «Regional La Habana» de UFLUC (17/12, 2:40 PM) no se
+    grabó, y su copia de las 6:49 PM caía en la grabación de otro evento. Se daba por grabado y no avisó nadie.
 
 🔑 LA CAUSA, SÓLO SI HAY CON QUÉ DECIRLA: el bot no está en el servidor · el canal de la llave no se leía en vivo ·
 ULAYA aislada AHORA · un aviso de falla cerca de esa hora (con su «Por qué», citado) · una entrega vacía. Si no hay
@@ -64,6 +68,8 @@ ULAYA = '1550026808404217926'
 DESDE = '2026-11-22'
 #: cuánto antes del arranque y después del final de una grabación puede caer su llave
 MARGEN_MIN = 45
+#: una copia de la llave publicada más de esto después de la primera ya no dice cuándo se hizo el evento
+COPIA_MIN = 120
 #: una falla «cerca»: desde 1 h antes de su primer intento hasta 3 h después del último (el evento sigue sin ella)
 FALLA_ANTES_MIN, FALLA_DESPUES_MIN = 60, 180
 #: la entrega sale ~20 min después de terminar (la mezcla)
@@ -247,17 +253,18 @@ def llaves_de(t1, sin_sumar, dias):
                 continue
             vistos.add(ids)
             out.append({'k': str(k), 'sv': str(v.get('sv') or '?'), 'dia': v['dia'], 'nombre': str(v.get('nombre') or '(sin título)'),
-                        'guild': ms[0].group(1), 'canal': ms[0].group(2), 'ts': sorted(hora_de_id(x.group(3)) for x in ms)})
+                        'guild': ms[0].group(1), 'canal': ms[0].group(2), 'ids': list(ids),
+                        'ts': sorted(hora_de_id(x.group(3)) for x in ms)})
     return sorted(out, key=lambda x: x['ts'][0])
 
 
 # ── la auditoría (pura) ────────────────────────────────────────────────────────────────────────────────────────────────
-def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=None, margen=MARGEN_MIN):
+def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=None, margen=MARGEN_MIN, clips=()):
     """`{'grabadas': [...], 'faltan': [...], 'sin_bot': [...]}`.
 
     `svs`: `servidores` de `datos/servidores.json` · `bot_guilds`: los servidores donde está el bot (None = no se
     sabe) · `vivo`: `{k: True/False}` si el canal de esa llave se leía en vivo (sin la clave = no se sabe) ·
-    `aisladas`: `{guild: hasta (UTC)}`. Cada falta trae `causas`, nunca vacía.
+    `aisladas`: `{guild: hasta (UTC)}` · `clips`: los ids de los mensajes de llave con batallas ya separadas. Cada falta trae `causas`, nunca vacía.
     """
     vivo, aisladas = vivo or {}, aisladas or {}
     m = dt.timedelta(minutes=margen)
@@ -270,12 +277,16 @@ def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=Non
         if bot_guilds is not None and ll['guild'] not in bot_guilds:
             res['sin_bot'].append(dict(ll, por='el bot no está en el servidor'))
             continue
-        g = next((g for g in grabs if g['guild'] == ll['guild']
-                  and any(g['ini'] - m <= t <= g['fin'] + m for t in ll['ts'])), None)
-        if g:
+        propias = [t for t in ll['ts'] if t - ll['ts'][0] <= dt.timedelta(minutes=COPIA_MIN)]
+        busca = lambda ts: next((g for g in grabs if g['guild'] == ll['guild']
+                                 and any(g['ini'] - m <= t <= g['fin'] + m for t in ts)), None)
+        g = busca(propias)
+        if g or any(i in clips for i in ll.get('ids') or ()):
             res['grabadas'].append(dict(ll, grabacion=g))
             continue
         causas = []
+        if busca(ll['ts']):
+            causas.append('no hay grabación de cuando se publicó; la de más tarde es de otro momento, cuando se copió la llave')
         if vivo.get(ll['k']) is False:
             causas.append('el canal de la llave no se leía en vivo (<#%s>)' % ll['canal'])
         if ll['guild'] in aisladas:
@@ -522,7 +533,8 @@ def correr(ver=False, dia=None):
     sin_guild = sorted({g['canal'] for g in grabs + fallas if not g['guild']})
     if sin_guild:
         print('⚠️ %d canales de ULAYA sin servidor conocido: lo de ahí no cuenta como grabado' % len(sin_guild))
-    base = auditar(llaves, grabs, fallas, svs, bot_guilds)       # primero sin causas: a quién hay que preguntarle
+    clips = set((_json(os.path.join(BASE, 'datos', 'grabadas.json'), {}) or {}).get('llaves') or {})
+    base = auditar(llaves, grabs, fallas, svs, bot_guilds, clips=clips)       # primero sin causas: a quién hay que preguntarle
     vivo = {}
     for x in base['faltan']:
         try:
@@ -534,7 +546,7 @@ def correr(ver=False, dia=None):
         h = aislada_hasta(s, g, yo)
         if h:
             aisladas[g] = h
-    res = auditar(llaves, grabs, fallas, svs, bot_guilds, vivo, aisladas)
+    res = auditar(llaves, grabs, fallas, svs, bot_guilds, vivo, aisladas, clips=clips)
     del_dia = {k: [x for x in v if x['dia'] == ayer] for k, v in res.items()}
     print('🎙️ %d grabaciones y %d fallas en Logs; %d llaves del %s → %d grabadas, %d sin grabar, %d sin el bot'
           % (len(grabs), len(fallas), sum(len(v) for v in del_dia.values()), _ddmm(ayer),
@@ -552,7 +564,8 @@ def correr(ver=False, dia=None):
         if del_dia['grabadas']:
             print('\n── grabadas ──')
             for x in del_dia['grabadas']:
-                print('· %s · %s · %s (grabación de las %s)' % (x['sv'], x['nombre'][:50], hora_et(x['ts'][0]), hora_et(x['grabacion']['ini'])))
+                print('· %s · %s · %s (%s)' % (x['sv'], x['nombre'][:50], hora_et(x['ts'][0]),
+                                               'grabación de las ' + hora_et(x['grabacion']['ini']) if x['grabacion'] else 'con batallas ya separadas'))
         print('\n(--ver: no mandé ni guardé nada)')
         return 0
     ok = True
@@ -658,6 +671,13 @@ def _self_check():
               'ts': [grabs[0]['fin'] + dt.timedelta(minutes=50)]}]
     ok(auditar(tarde, grabs, [], svs)['faltan'] and not auditar(tarde, grabs, [], svs, margen=60)['faltan'],
        'el margen de 45 min corta: a los 50 min del final ya no es de esa grabación')
+    con_id = [dict(tarde[0], ids=['777'])]
+    ok(not auditar(con_id, grabs, [], svs, clips={'777'})['faltan'] and auditar(con_id, grabs, [], svs, clips={'778'})['faltan'],
+       'con una batalla ya separada de esa llave, se grabó aunque la hora no calce; las de otra llave no cuentan')
+    copia = [dict(tarde[0], ts=[grabs[0]['ini'] - dt.timedelta(hours=4), grabs[0]['ini'] + dt.timedelta(minutes=10)])]
+    cerca = [dict(tarde[0], ts=[grabs[0]['ini'] - dt.timedelta(minutes=80), grabs[0]['ini'] + dt.timedelta(minutes=10)])]
+    ok('se copió la llave' in auditar(copia, grabs, [], svs)['faltan'][0]['causas'][0] and not auditar(cerca, grabs, [], svs)['faltan'],
+       'una copia de la llave 4 h después no la da por grabada con otro evento; vuelta a publicar dentro de las 2 h, sí')
 
     # 3 · el texto y la repetición
     msg = texto('2026-11-24', {k2: [x for x in v if x['dia'] == '2026-11-24'] for k2, v in res.items()})
