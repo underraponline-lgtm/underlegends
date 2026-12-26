@@ -1,0 +1,57 @@
+# 🚀 Lanzar un video a las redes a mano, desde el Dashboard → Lanzar (Dlx, 26/12/2026: «quiero lanzarlo ya manualmente como lo hago, sin
+# la necesidad de ti»). Lo dispara el Worker (bot/lanzar.js) y publica m/lanzar.py del motor, con las llaves de siempre:
+#   · cola      los pedidos que tocan ahora o en los próximos minutos, en las redes de cada uno
+#   · catalogo  la lista de lo que está listo, para el Dashboard. También va al final de shorts.yml, cada media hora
+#   · ver       arma la lista y no la manda. No publica
+# 🔇 QUÉ se pidió no viaja por acá: este repo y sus registros son públicos. El motor se lo pide al Worker con la clave del ciclo, y el
+# registro dice sólo cuentas. Correrlo de más no publica dos veces: cada red se le pide al objeto justo antes
+name: lanzar
+
+on:
+  workflow_dispatch:
+    inputs:
+      que:
+        description: cola (publica lo pedido) · catalogo (la lista del Dashboard) · ver (no publica)
+        required: true
+        default: ver
+        type: choice
+        options: [cola, catalogo, ver]
+
+# la cola en su grupo: actualizar la lista no puede hacer esperar a un «lanzar ahora»
+concurrency:
+  group: lanzar-${{ inputs.que }}
+  cancel-in-progress: false
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: underraponline-lgtm/motor
+          ssh-key: ${{ secrets.MOTOR_KEY }}
+          path: m
+      - name: lanzar
+        env:
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+          QUE: ${{ inputs.que }}
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -o pipefail
+          export UL_RAIZ="$GITHUB_WORKSPACE" YT_TOKEN="$RUNNER_TEMP/yt.json"
+          printf '%s' "$YOUTUBE_TOKEN" > "$YT_TOKEN"
+          pip install -q google-auth > /dev/null 2>&1
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; } > /dev/null 2>&1
+          cd m && python lanzar.py "--$QUE" 2> "$RUNNER_TEMP/e.txt" | grep --line-buffered -E '^lanzar:' || { echo "lanzar: no terminó bien $(grep -oE '^[A-Za-z_.]*(Error|Exception)' "$RUNNER_TEMP/e.txt" | tail -1)"; exit 1; }

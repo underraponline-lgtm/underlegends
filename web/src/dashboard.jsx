@@ -17,6 +17,8 @@ import { AjEventosNuevos, SinVerificar } from './dash_nuevos.jsx';
 import { FotosRaperos } from './dash_fotos.jsx';
 import { CaminoDe, QueLleva } from './camino.jsx';
 import { VotacionDueno } from './dash_voto.jsx';
+// 🚀 lanzar un video a las redes, sin esperar al robot (26/12/2026)
+import { LanzarVideos } from './dash_lanzar.jsx';
 // 💼 el sueldo fijo del staff, cada lunes (25/12/2026)
 import { SueldoStaff } from './dash_sueldo.jsx';
 // 🏅 y el extra de cada mes, uno por área (26/12/2026)
@@ -5060,6 +5062,8 @@ const AREAS = [
   ['votacion', 'Votación', 'M4 12h16v8H4zM8 12V4h8v8M10 8l1.5 1.5L14 7'],
   // 🔎 PROBADORES (26/12/2026): quién prueba la página, sus tareas y dónde se traban. Dlx y los admins (dash_probadores.jsx)
   ['probadores', 'Probadores', 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13M15.5 15.5L20 20M8 10.5l2 2 3.5-3.5'],
+  // 🚀 LANZAR (26/12/2026): un video a las redes, ahora o a una hora. Dlx y los admins, si él los deja
+  ['lanzar', 'Lanzar', 'M4 12l16-8-6 16-3-7z'],
 ];
 // 🗂️ LAS ÁREAS EN GRUPOS CON NOMBRE (21/11/2026, la maqueta «Mods y paneles», Dlx: «para los dashboard me
 // gustan los tableros»). En la compu, la barra de la izquierda con el nombre de cada grupo; en el teléfono, un solo botón
@@ -5068,7 +5072,7 @@ const AREAS = [
 const GRUPOS_AREA = [
   ['Hoy', ['resumen', 'pendientes', 'salud']],
   ['La Liga', ['servidores', 'control', 'roles', 'amano']],
-  ['Los videos', ['fotos', 'votacion']],
+  ['Los videos', ['lanzar', 'fotos', 'votacion']],
   ['La página', ['web', 'numeros', 'probadores', 'historial']],
 ];
 // 🎨 la tinta que se lee sobre el color de un servidor (sale del payload): negra sobre los claros, blanca sobre el resto
@@ -5113,6 +5117,7 @@ const BUSCABLES = [
   ['El sueldo del staff: quién cobra este lunes', 'amano', 'am-sueldo'],
   ['El extra del mes del staff: quién gana cada área', 'amano', 'am-extra'],
   ['Poner el Instagram de alguien (para invitarlo a colaborar en los reels)', 'amano', 'am-nuevo'],
+  ['Lanzar un video a las redes, ahora o a una hora', 'lanzar', 'la-listos'], ['Subir y lanzar un video tuyo', 'lanzar', 'la-sube'], ['Qué sale hoy y mañana en las redes', 'lanzar', 'la-agenda'],
   ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
   ['Los que se inscriben y no están verificados', 'numeros', 'nu-sinver'],
   ['Probadores: a quién añadir y sus fechas', 'probadores', 'pb-hoy'], ['Probadores: dónde se traban', 'probadores', 'pb-res'], ['Las tareas de los probadores', 'probadores', 'pb-tareas'],
@@ -7168,7 +7173,9 @@ export function Dashboard({ dc, liga }) {
     // ✋ sólo si el objeto lo mandó: lo manda sólo al owner (un Worker de antes no lo trae, y el área no aparece)
     amano: !!d.a_mano, fotos: !!d.a_mano, votacion: !!d.a_mano,
     // 🔎 por el rol y no por la tabla de permisos: el Worker pregunta lo mismo
-    probadores: (d.mis_roles || ['owner']).some((x) => x === 'owner' || x === 'admin') };
+    probadores: (d.mis_roles || ['owner']).some((x) => x === 'owner' || x === 'admin'),
+    // 🚀 lo dice el objeto: Dlx, y los admins si él no se lo quitó
+    lanzar: !!d.lanzar };
   const areaV = visibles[area] ? area : 'resumen';
   const subV = verSub[sub] ? sub : (SUBP.find(([k]) => verSub[k] && nSub0(k)) || SUBP.find(([k]) => verSub[k]) || ['quien'])[0];
   // lo que espera algo de ti, por cola
@@ -7453,6 +7460,8 @@ export function Dashboard({ dc, liga }) {
     );
   } else if (areaV === 'fotos') {
     vista = <FotosRaperos liga={liga} dir={(d.roles || {}).dir || []} lista={(d.decidir || {}).lista || []} sec={sec} />;
+  } else if (areaV === 'lanzar') {
+    vista = <LanzarVideos sec={sec} />;
   } else if (areaV === 'votacion') {
     vista = <VotacionDueno sec={sec} />;
   } else if (areaV === 'probadores') {

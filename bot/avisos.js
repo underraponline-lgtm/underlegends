@@ -93,6 +93,8 @@ import * as FRE from './frenado.js';
 import * as SM from './staff_mes.js';
 // 🔎 los probadores de la página (26/12/2026): vacío y cerrado de fábrica. bot/probadores.js
 import * as PB from './probadores.js';
+// 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
+import * as LZ from './lanzar.js';
 // 🎧 la invitación a quien escucha y no compite, tras cada campeón (26/12/2026, apagada). bot/invitar_oyentes.js
 import * as INV from './invitar_oyentes.js';
 // ✍️ la tabla de la pluma y las impoescritas (29/11/2026). bot/escritas.js
@@ -4717,6 +4719,8 @@ const RUTAS = {
   // ✋ «A MANO» (01/12/2026, Dlx: «algo que añadamos manualmente cosas nuevas sin la necesidad de activar todo ese
   // sistema»): sólo el owner pide; lo del objeto se aplica al toque y lo de datos/ lo toma el ciclo, con su clave, y
   // avisa cómo le fue. El mismo camino que ✅ Decidir. Ver `validarAMano()`, `duenoAMano()` y bot/a_mano.py
+  // 🚀 lanzar un video a las redes (26/12/2026): lo del Dashboard, las partes del video que alguien sube, y lo del motor con su clave
+  '/avisos/dueno/lanzar': 'POST', '/avisos/dueno/lanzar-parte': 'POST', '/avisos/lanzar-ciclo': 'POST',
   '/avisos/dueno/a-mano': 'POST', '/avisos/a-mano-ciclo': 'GET', '/avisos/a-mano-estados': 'POST',
   // 📸 el Instagram que Dlx puso a mano (23/12/2026): lo lee sólo el motor de los videos, con la clave del ciclo. Ver `igMano()`
   '/avisos/ig-mano-ciclo': 'GET',
@@ -9838,6 +9842,40 @@ export async function rutaAvisos(req, env, ruta) {
   }
   // ✋ «A MANO» (01/12/2026): SÓLO EL OWNER, por su sesión o un permiso de Discord recién traído. Ni Admin: no está en la
   // tabla de permisos y no se le da a nadie. Lo que vale lo dice el objeto (`validarAMano()`)
+  // 🚀 LANZAR VIDEOS A LAS REDES (Dlx, 26/12/2026: «esto para mí y a los admins»). Sólo Dlx y los admins, y Dlx se lo puede quitar a los
+  // admins: eso lo mira el objeto (`LZ.accion()`). No es un permiso de la tabla, para que no se le pueda dar a un moderador
+  if (ruta === '/avisos/dueno/lanzar' || ruta === '/avisos/dueno/lanzar-parte') {
+    const esParte = ruta.endsWith('-parte');
+    let d = {};
+    if (!esParte) {
+      const crudo = await req.text();
+      if (crudo.length > 24000) return json({ error: 'demasiado grande' }, 413);   // los textos de seis redes. ⚠️ el mismo tope en bot/paginas/_worker.js
+      try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+      if (!d || typeof d !== 'object' || Array.isArray(d) || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
+    }
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (!LZ.nivel(await rolesPanel(q.id), true)) {
+      console.warn('[seguridad] «Lanzar» lo pidió alguien que no es el owner ni admin');
+      return json({ error: 'no' }, 403);
+    }
+    if (esParte) {
+      if (!(Number(req.headers.get('content-length')) <= LZ.PARTE)) return json({ error: 'demasiado grande' }, 413);
+      const u = new URL(req.url).searchParams, buf = await req.arrayBuffer();
+      if (buf.byteLength > LZ.PARTE) return json({ error: 'demasiado grande' }, 413);
+      return elObjeto(env).fetch('https://avisos/lanzar-parte?' + new URLSearchParams({ id: u.get('id') || '', n: u.get('n') || '', por: q.id }), { method: 'POST', body: buf });
+    }
+    delete d.token;
+    return elObjeto(env).fetch('https://avisos/lanzar', { method: 'POST', body: JSON.stringify(Object.assign(d, { por: q.id })), headers: { 'content-type': 'application/json' } });
+  }
+  // 🚀 y lo del motor (`lanzar.py` y los robots de las redes), con la clave del ciclo
+  if (ruta === '/avisos/lanzar-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 900000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/lanzar-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
+  }
   if (ruta === '/avisos/dueno/a-mano') {
     const crudo = await req.text();
     if (crudo.length > 4096) return json({ error: 'demasiado grande' }, 413);
@@ -11335,6 +11373,8 @@ export class Avisos {
       SM.tablas(this.sql);
       // 🔎 Y LOS PROBADORES DE LA PÁGINA (26/12/2026): quiénes son, sus tareas y lo que escribieron. Ver bot/probadores.js
       PB.tablas(this.sql);
+      // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
+      LZ.tablas(this.sql);
       // 🎧 y las invitaciones a quien escucha: cuántas salieron y qué dio cada noche, sin IDs. Ver bot/invitar_oyentes.js
       INV.tablas(this.sql);
       // ✍️ LA TABLA DE LA PLUMA Y LAS IMPOESCRITAS (29/11/2026). Ver bot/escritas.js
@@ -12879,6 +12919,12 @@ export class Avisos {
           desde, BORRADO).toArray();
         return json({ versiones: ver.concat(hist) }, 200, 0);
       }
+      // 🚀 una parte del video que alguien sube para lanzarlo: son bytes, no JSON
+      if (ruta === '/lanzar-parte') {
+        const u = new URL(req.url).searchParams, por = u.get('por') || '';
+        const r = LZ.puede(this, por, DUENO) ? await LZ.parte(this, { por, id: u.get('id'), n: u.get('n') }, await req.arrayBuffer()) : { error: 'no', estado: 403 };
+        return json(r, r.estado || 200);
+      }
       const d = await req.json().catch(() => null);
       if (!d) return json({ error: 'no es JSON' }, 400);
       if (ruta === '/final') return json(this.finalElegir(d));
@@ -13034,6 +13080,9 @@ export class Avisos {
       if (ruta === '/dueno-vs-fondo') return json(await this.duenoVsFondo(d));
       if (ruta === '/dueno-decidir') return json(this.duenoDecidir(d));
       if (ruta === '/dueno-a-mano') return json(this.duenoAMano(d));
+      // 🚀 lanzar videos a las redes (26/12/2026)
+      if (ruta === '/lanzar') { const r = await LZ.accion(this, d, DUENO); return json(r, r.estado || 200); }
+      if (ruta === '/lanzar-ciclo') return json(LZ.ciclo(this, d));
       if (ruta === '/dueno-directo') return json(this.duenoDirectoExtra(d));
       if (ruta === '/a-mano-estados') return json(this.aManoEstados(d));
       if (ruta === '/ig-mano-varios') return json(this.igManoVarios(d));
@@ -13477,6 +13526,8 @@ export class Avisos {
    */
   async vigilar(d) {
     const ahora = Date.now();
+    // 🚀 lo programado a mano para las redes sale a su hora, también de madrugada. Sin nada pendiente es una lectura vacía
+    try { await LZ.vuelta(this, ahora); } catch (e) { console.warn('lanzar: ' + String((e && e.message) || e).slice(0, 120)); }
     if (this.vigiaEn && ahora - this.vigiaEn < 3 * MIN) {
       this.guardar('vigia_salteada', { t: ahora, desde: this.vigiaEn });
       return { ok: true, salteada: true };
@@ -18093,6 +18144,8 @@ export class Avisos {
     try { JUR.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🎁 y su prueba del Pase Premium (28/11/2026)
     try { PRG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    // 🚀 los videos que lanzó a las redes quedan, sin quién
+    try { LZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🚪 y lo del recibidor (28/11/2026): sus preguntas, sus saludos y a quién recibió (ver `olvidar()` en bot/recibidor.js)
     try { RC.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🙋 y su presentación (28/11/2026): la fila que dice que se presentó y si cobró su drop (bot/presentate.js)
@@ -20367,7 +20420,9 @@ export class Avisos {
       // 🏅 y los extras del mes que ganó
       ...SM.TABLAS_QUIEN,
       // 🔎 y sus tareas de probador
-      ...PB.TABLAS_QUIEN];
+      ...PB.TABLAS_QUIEN,
+      // 🚀 y quién lanzó cada video a las redes
+      ...LZ.TABLAS_QUIEN];
     const movidas = {}, fallas = [];
     // 🔴 LAS CLAVES DE LA TIENDA LLEVAN EL ID ADENTRO (pasada del 19/10/2026): `rhito:<id>:…`, `racha:<id>:…`,
     // `rdia:<día>:<id>`, `bien:<id>:<paso>`, `pase:…:<id>:<nivel>`… Pasaba la fila a la cuenta nueva con la clave vieja,
@@ -27770,7 +27825,7 @@ export class Avisos {
     const veT = (k) => roles.includes('owner') || permisos.includes(k);
     if (!veT('ajustes')) {
       const ve = (k) => permisos.includes(k);
-      return { limitado: true, permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien),
+      return { limitado: true, permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien), lanzar: !!LZ.nivel(roles, this.leer('lanzar_admins')),
         reportes: ve('reportes') || ve('reportes_cerrar') ? this.reportesDueno(ahora) : [],
         reportes_causas: ve('reportes') || ve('reportes_cerrar') ? this.causasDueno(ahora) : [],
         decidir: ve('decidir') ? this.decidirDueno() : {}, videos: ve('videos') ? (this.leer('videos_revisar') || []) : [],
@@ -27854,7 +27909,7 @@ export class Avisos {
       // 🏅 el extra de cada mes: quién ganaría cada área, quién va atrás y quién cobró (sólo el owner)
       staff_mes: roles.includes('owner') ? SM.panel(this) : null,
       // 🔐 qué puede quien lo pide (Admin: todo menos Roles)
-      permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien),
+      permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien), lanzar: !!LZ.nivel(roles, this.leer('lanzar_admins')),
       // 🏷️ los roles: el directorio, lo puesto a mano y el historial (13/10/2026)
       roles: this.rolesDueno(),
       // 🎛️ y qué puede cada rol (11/11/2026): la tabla vigente, la de siempre y quién la cambió

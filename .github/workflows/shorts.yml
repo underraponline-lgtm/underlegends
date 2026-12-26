@@ -189,6 +189,17 @@ jobs:
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
           cd m && python mensajes_ig.py --responder 2>/dev/null | grep -E '^mensajes:' || echo "mensajes: no anduvo"
+      # 🚀 la lista de «Lanzar» del Dashboard (26/12/2026; m/lanzar.py): qué está listo, dónde salió y qué harían los robots hoy y mañana.
+      # Después de los que publican, para que ya cuente lo que acaba de salir. No publica, y va al Worker, no a R2. Sólo cuentas acá
+      - name: la lista de Lanzar
+        if: success() || failure()
+        timeout-minutes: 6
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          export UL_RAIZ="$GITHUB_WORKSPACE"
+          cd m && python lanzar.py --catalogo 2>/dev/null | grep -E '^lanzar:' || echo "lanzar: no anduvo"
       # 🚨 Y SI UNA DE LAS DOS SE TRABÓ, UN DM A DLX (Dlx, 13/12/2026: «Me gusta todo», sobre «una alarma si YouTube o
       # Instagram dejan de publicar»): los dos pasos de arriba no fallan a propósito, así que un permiso vencido dejaba el
       # trabajo en verde y sin publicar, sin que nadie se enterara. Una vez por día, de tarde (nunca de madrugada): si hay un

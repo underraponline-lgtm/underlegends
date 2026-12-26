@@ -254,6 +254,8 @@ const AVISOS = {
   '/api/avisos/dueno/decidir': 'POST',
   // ✋ «A mano» desde el Dashboard (01/12/2026, sólo el owner). ⚠️ `a-mano-ciclo` y `a-mano-estados` NO van acá: son del ciclo
   '/api/avisos/dueno/a-mano': 'POST',
+  // 🚀 lanzar un video a las redes (26/12/2026, Dlx y los admins). `lanzar-ciclo` no va acá: es del motor
+  '/api/avisos/dueno/lanzar': 'POST', '/api/avisos/dueno/lanzar-parte': 'POST',
   // 📺 la clave de Instagram/TikTok del directo de hoy (01/12/2026, sólo el owner). ⚠️ `directo-ciclo` NO va acá: es del grabador
   '/api/avisos/dueno/directo': 'POST',
   // 🏷️ los roles de cada perfil (cualquiera) y ponerlos (sólo Dlx), 13/10/2026. ⚠️ `roles-estados` NO va acá
@@ -426,6 +428,20 @@ async function avisos(req, url, ctx) {
       'cache-control': 'no-store' } });
   }
   const init = { method: metodo, headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) } };
+  // 🚀 una parte (6 MB) del video que alguien sube para lanzarlo (26/12/2026): son bytes, así que pasa de largo sin leerla acá. El
+  // Worker mira quién es antes de recibirla, y el tope es el mismo que `PARTE` de bot/lanzar.js
+  if (url.pathname === '/api/avisos/dueno/lanzar-parte') {
+    const largo = Number(req.headers.get('content-length')) || 0;
+    if (!largo || largo > 6 * 1048576) return new Response('demasiado grande', { status: 413 });
+    if (sesion(req)) init.headers['x-lg-ses'] = sesion(req);
+    init.headers['content-length'] = String(largo);
+    init.headers['content-type'] = 'application/octet-stream';
+    init.body = req.body;
+    init.duplex = 'half';
+    const p = new URLSearchParams({ id: String(url.searchParams.get('id') || '').slice(0, 40), n: String(url.searchParams.get('n') || '').slice(0, 4) });
+    const r = await fetch(ORIGEN + '/avisos/dueno/lanzar-parte?' + p, init);
+    return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+  }
   let ttl = 0;
   if (metodo === 'POST') {
     const cuerpo = await req.text();
@@ -440,7 +456,8 @@ async function avisos(req, url, ctx) {
     // 25/10 —las promos a mano, los links quitados, los beneficios de todos los servidores—. Acá seguía en 4 KB, así que
     // ese arreglo nunca llegó a la página: pasado eso, «⚠️ No se pudo: 413.». ⚠️ Si se mueve uno, se mueve el otro
     const aj = url.pathname === '/api/avisos/dueno/ajuste';
-    if (cuerpo.length > (vsf ? 1700000 : grande ? 900000 : aj ? 16384 : url.pathname === '/api/avisos/clics' ? 9000 : 4096)) return new Response('demasiado grande', { status: 413 });
+    const lz = url.pathname === '/api/avisos/dueno/lanzar';                // 🚀 los textos de seis redes: el mismo tope que bot/avisos.js
+    if (cuerpo.length > (vsf ? 1700000 : grande ? 900000 : aj ? 16384 : lz ? 24000 : url.pathname === '/api/avisos/clics' ? 9000 : 4096)) return new Response('demasiado grande', { status: 413 });
     init.body = cuerpo;
     init.headers['content-type'] = 'application/json';
     if (sesion(req)) init.headers['x-lg-ses'] = sesion(req);
