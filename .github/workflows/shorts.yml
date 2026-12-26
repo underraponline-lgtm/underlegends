@@ -140,10 +140,13 @@ jobs:
         env:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           PYTHONIOENCODING: utf-8
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE" YT_TOKEN="$RUNNER_TEMP/yt.json"
           cd m && python tres_versiones.py --medir 2>/dev/null | grep -E '^versiones:' || echo "versiones: no anduvo"
+          # 🔮 qué esperamos de cada video ANTES de tener sus números, y si acertamos a las 24 h y a los 7 días (Dlx, 26/12/2026; m/pronostico.py)
+          python pronostico.py --correr 2>/dev/null | grep -E '^pronosticos:' || echo "pronosticos: no anduvo"
       # 🔗 MEJORES RIMAS CON EL LINK DE YOUTUBE (Dlx, 13/12/2026: «en mejores rimas, no quiero que el bot publique el video
       # en sí, sino el link de YouTube del canal de la misma batalla; así el bot se ahorra duplicar un video y hacemos más
       # visibilidad»). Al armar un evento, sus shorts quedan esperando en R2 (m/publicar_rimas.py); esta vuelta publica en
