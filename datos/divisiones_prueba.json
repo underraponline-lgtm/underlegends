@@ -2891,7 +2891,20 @@
      ]
     ],
     [
-     "MANU",
+     "Vince",
+     17,
+     2,
+     5,
+     0,
+     [
+      [
+       17,
+       "Number"
+      ]
+     ]
+    ],
+    [
+     "manu🇦🇷",
      17,
      2,
      5,
@@ -2904,19 +2917,6 @@
       [
        8,
        "KSAI 🇪🇸"
-      ]
-     ]
-    ],
-    [
-     "Vince",
-     17,
-     2,
-     5,
-     0,
-     [
-      [
-       17,
-       "Number"
       ]
      ]
     ],
@@ -5611,7 +5611,7 @@
      [
       [
        -8,
-       "MANU"
+       "manu🇦🇷"
       ]
      ]
     ],
@@ -7843,7 +7843,6 @@
   "MAGMAHK": 989,
   "MALBORO": 1017,
   "MANEL 2 🇪🇸": 1024,
-  "MANU": 1028,
   "MAT MC": 980,
   "MATICERNA": 1010,
   "MATUK 🇦🇷": 991,
@@ -8217,6 +8216,7 @@
   "lvl": 976,
   "lykan": 974,
   "maRIHUANATICO": 989,
+  "manu🇦🇷": 1028,
   "martines": 995,
   "mats": 1179,
   "mc mecagoentuputamadre🇳🇮": 992,
@@ -8482,7 +8482,6 @@
   "Lvel": 0,
   "MANEL 2 🇪🇸": 0,
   "MANEL 🇪🇸": 0,
-  "MANU": 0,
   "MAT MC": 1,
   "MCNadie": 0,
   "MCO": 6,
@@ -8682,6 +8681,7 @@
   "kardex": 0,
   "lil monja": 3,
   "lmp": 0,
+  "manu🇦🇷": 0,
   "mats": 4,
   "mc mecagoentuputamadre🇳🇮": 0,
   "mi lidel": 0,
@@ -8929,7 +8929,6 @@
   "Lvel": 5,
   "MANEL 2 🇪🇸": 5,
   "MANEL 🇪🇸": 5,
-  "MANU": 5,
   "MAT MC": 5,
   "MCNadie": 5,
   "MCO": 4,
@@ -9129,6 +9128,7 @@
   "kardex": 5,
   "lil monja": 4,
   "lmp": 5,
+  "manu🇦🇷": 5,
   "mats": 4,
   "mc mecagoentuputamadre🇳🇮": 5,
   "mi lidel": 5,
