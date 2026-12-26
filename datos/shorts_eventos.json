@@ -1020,10 +1020,10 @@
    "res": "mal",
    "listos": 0,
    "causa": "frenados",
-   "espera": "be672900f30e7deed193e7c14f2994e978574689",
    "falla": "el único short, frenado por los revisores (1 por la letra, 0 por el video): vuelve a probar sola cuando cambie el código",
    "avisado": true,
-   "dia": "2026-12-24"
+   "dia": "2026-12-24",
+   "rehacer": true
   },
   "1585781123861061682": {
    "t": "2026-12-24T22:08",
@@ -1032,10 +1032,10 @@
    "res": "mal",
    "listos": 0,
    "causa": "frenados",
-   "espera": "be672900f30e7deed193e7c14f2994e978574689",
    "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
    "avisado": true,
-   "dia": "2026-12-24"
+   "dia": "2026-12-24",
+   "rehacer": true
   },
   "1585856397055230064": {
    "t": "2026-12-25T03:07",
@@ -1047,7 +1047,14 @@
   "1586183551144173713": {
    "t": "2026-12-26T00:47",
    "como": "pedido",
-   "run": 51873621089
+   "run": 51873621089,
+   "res": "bien",
+   "listos": 3
+  },
+  "1586189105954553907": {
+   "t": "2026-12-26T01:09",
+   "como": "pedido",
+   "run": 51893016019
   }
  },
  "partes": {
@@ -1073,7 +1080,7 @@
   }
  },
  "motor": {
-  "run": 51716446685,
-  "sha": "be672900f30e7deed193e7c14f2994e978574689"
+  "run": 51873621089,
+  "sha": "54838a0ba3aecb07d8c7a405ca5d692e5ff1fdda"
  }
 }
