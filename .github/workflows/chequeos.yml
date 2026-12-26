@@ -136,6 +136,7 @@ jobs:
           node bot/pase_cielo_prueba.mjs
           # ⚡ las filas del objeto (25/11/2026): sólo se recalcula quien cambió, niveles() guardado y las felicitaciones en un mapa
           node bot/filas_prueba.mjs
+          node bot/buzon_prueba.mjs
           # 🫂 gente de la Liga en tus mismos servidores: huellas sin ID ni nombre, reemplazar, el tope y sin permiso
           node bot/servidores_prueba.mjs
           # 🎭 el estilo de juego: la primera vez libre, un cambio por temporada, los viejos desbloqueados y lo del ciclo

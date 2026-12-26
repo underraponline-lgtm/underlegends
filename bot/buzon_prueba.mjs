@@ -18,6 +18,8 @@ import * as BAN from './buzon_banners.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+// el link sin el `?de=` que cuenta de qué botón vino (25/12/2026)
+const sinDe = (u) => String(u).split('?')[0];
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 
@@ -89,7 +91,7 @@ export async function probar(ok) {
   }
   ok(debajo(2).custom_id === 'dd:mis', 'los drops: «Abrir mis drops» (el de /drops)');
   ok(debajo(3).custom_id === 'pse:pase', 'el Pase: «Mi Pase» (el de #pase-rapero)');
-  ok(debajo(4).url === 'https://underlegends.pages.dev/freestyle-rap/' && /reto/.test(debajo(4).label), 'el reto de una batalla libre: «Ver el reto», a tu Inicio');
+  ok(sinDe(debajo(4).url) === 'https://underlegends.pages.dev/freestyle-rap/' && /reto/.test(debajo(4).label), 'el reto de una batalla libre: «Ver el reto», a tu Inicio');
   ok(!ids.includes('bzn:card') || V.piezas(m.components[m.components.findIndex((c) => c.type === 17) + 1], 2).every((b) => b.custom_id !== 'bzn:card'),
     '«Mi tarjeta» no se repite abajo si un aviso ya la trae (la fila de abajo, sin lo redundante)');
   ok(!(m.components.slice(1).some((f) => (f.components || []).some((b) => b.style === 5))), 'ya no hay una fila de links repetidos abajo de todo');
@@ -98,12 +100,12 @@ export async function probar(ok) {
   const de = (k) => A[Object.keys(A).find((x) => x.endsWith('|sim:' + k))];
   ok(de('cal:512').type === 3 && de('cal:512').custom_id === 'bzn:nota:512' && de('cal:512').options.length === 5
     && de('cal:512').options.map((o) => o.value).join() === '1,2,3,4,5', 'calificar: un menú del 1 al 5 que califica AHÍ (`bzn:nota:<evento>`)');
-  ok(de('tv:ul-ch20261127-1').url === 'https://underlegends.pages.dev/freestyle-rap/videos/ul-ch20261127-1' && /video/i.test(de('tv:ul-ch20261127-1').label),
+  ok(sinDe(de('tv:ul-ch20261127-1').url) === 'https://underlegends.pages.dev/freestyle-rap/videos/ul-ch20261127-1' && /video/i.test(de('tv:ul-ch20261127-1').label),
     'tu batalla con video: «Ver video», a ese video');
   ok(BV.accionDe({ tipo: 'tuvideo', url: 'https://youtu.be/iWJg14GNxKY' }).url === 'https://www.youtube.com/watch?v=iWJg14GNxKY', 'y si el video es de YouTube, a YouTube');
-  ok(/anuncio/.test(de('sup:1574235120339132426:dlx').label) && /llave/.test(de('reporte:512').label) && de('reporte:512').url.endsWith('/llave/512'),
+  ok(/anuncio/.test(de('sup:1574235120339132426:dlx').label) && /llave/.test(de('reporte:512').label) && sinDe(de('reporte:512').url).endsWith('/llave/512'),
     'el cupo: «Ver el anuncio»; la llave corregida: «Ver la llave», a ESA llave');
-  ok(de('tcol:dragon').url.endsWith('/freestyle-rap/inventario') && /colecci/.test(de('tcol:dragon').label), 'la colección completada: «Ver mi colección»');
+  ok(sinDe(de('tcol:dragon').url).endsWith('/freestyle-rap/inventario') && /colecci/.test(de('tcol:dragon').label), 'la colección completada: «Ver mi colección»');
   ok(de('racha') === null, 'la racha no tiene nada que hacer (su link es la portada): sin botón');
   ok(Object.values(A).filter(Boolean).flat().every((b) => (b.type === 3 || b.style === 5) ? (b.type === 3 || /^https:\/\//.test(b.url)) : /^(bzn|dd|pse|evn|rg|pos|sw|ecr):/.test(b.custom_id)),
     'cada acción: un link entero, o un botón que el Worker contesta (bzn:, dd:, pse:, evn:, rg:, pos:, sw:, ecr:)');
