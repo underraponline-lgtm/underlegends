@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-26T22:56:35+00:00",
+ "cuando": "2026-12-26T23:25:53+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9197,6 +9197,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "SR",
+   "canal": "[📢]anuncios",
+   "tit": "LE DERNIER DRUMLESS 💽",
+   "tx": "¨_un final antes del fin...._¨ Hay noches que merecen quedar en vinilo, Bajo el signo de la vieja escuela, Le Dernier Drumless convoca a quienes aún guardan fe en la palabra y su cadencia. Una velada al margen de las dul",
+   "cuando": "2026-12-26T23:12:52",
+   "msg_id": "1586522215116177518",
+   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1586522215116177518"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦📢—anuncios",
    "tit": "🍺🔥 HEINEKEN FREE | FECHA 6 🔥🍺",
@@ -9413,15 +9422,6 @@
    "link": "https://discord.com/channels/492346406976356374/863208009503997952/1584065319046217759"
   },
   {
-   "servidor": "SR",
-   "canal": "[📢]anuncios",
-   "tit": "🎴 BATALLA MAIN CARD 🎴",
-   "tx": "⮞ Seguimos anunciado batallas para la JORNADA DEL AÑO , y al igual que las otras, esta dará mucho de que hablar. ⮞ Por un lado, 🇦🇷 FAZER 🇦🇷, ahora renovado, buscando salpicar sangre 🩸 por cada lugar que pise, junto con u",
-   "cuando": "2026-12-20T03:40:03",
-   "msg_id": "1584052739342729257",
-   "link": "https://discord.com/channels/492346406976356374/863208009503997952/1584052739342729257"
-  },
-  {
    "servidor": "WOF",
    "canal": "🔔・vs・Anuncios-de-eventos",
    "tit": "FORMATO",
@@ -9468,6 +9468,34 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "849765868819972166",
+   "msg_id": "1586521293640040503",
+   "cuando": "2026-12-26T23:09:12"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1586518839418560713",
+   "cuando": "2026-12-26T22:59:27"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1426686911908675628",
+   "msg_id": "1586518633490813030",
+   "cuando": "2026-12-26T22:58:38"
+  },
+  {
+   "servidor": "FFA",
+   "canal": "✦📝—inscripciones",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1586518249594556559",
+   "cuando": "2026-12-26T22:57:06"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37439,34 +37467,6 @@
    "discord_id": "705827090708168714",
    "msg_id": "1570849925837627423",
    "cuando": "2026-11-13T17:16:47"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "817387658656874536",
-   "msg_id": "1570849835924586680",
-   "cuando": "2026-11-13T17:16:25"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1570849641006895206",
-   "cuando": "2026-11-13T17:15:39"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1570849207781433521",
-   "cuando": "2026-11-13T17:13:56"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "984952092529688627",
-   "msg_id": "1570848809120956529",
-   "cuando": "2026-11-13T17:12:21"
   }
  ]
 }
