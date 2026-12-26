@@ -1302,6 +1302,15 @@ def _duplas_numeradas(t):
     return '\n'.join(ls)
 
 
+#: ↩️ UNA TIRA DE ESPACIOS ES UN RENGLÓN (DISCORD TIENE LETRA VOL 1, FFA, #838, 27/11/2026). Quien la escribió separó los
+#: renglones con más de cien espacios en vez de bajar de línea: «MR STILL VS DYNOCO ····· CAMPEON: MR STILL BALLIN» era una
+#: batalla contra «DYNOCO CAMPEON: MR STILL BALLIN», que cobró una semi, y la llave quedó sin campeón. ⚠️ Cuarenta, y no
+#: menos: el lugar vacío de una plantilla (`[              ]`) también son espacios
+TIRA_DE_ESPACIOS = re.compile(r'(?<=\S)[ \t\u00a0\u2000-\u200a\u2800\u3000]{40,}(?=\S)')
+#: 📣 y en la misma, «DYNOCO VS LAST <@&1503…>»: el aviso a un rol al final de una batalla no es parte del nombre
+ROL_AL_FINAL = re.compile(r'(?im)^(.*(?:🆚|\bvs\b).*?\S)[ \t]*(?:<@&\d+>[ \t]*)+$')
+
+
 def traducir(texto):
     """La llave escrita en el dialecto de otro servidor, en el que este lector lee.
 
@@ -1346,6 +1355,8 @@ def traducir(texto):
     # 🔴 Y LA TILDE SUELTA, JUNTA CON SU LETRA: «🪙 𝓒𝓪𝓶𝓹𝓮𝓸́𝓷 : JAVIER MILEI» (Opening Especial Pashion, ACAD, #798, 15/12/2026)
     # queda «Campeo´n», con la tilde en un carácter aparte, y no era la palabra CAMPEÓN: el ciclo le dio el título al
     # subcampeón (por un veredicto), y las otras cuatro ediciones quedaron «sin campeón»
+    # ↩️ y la tira de espacios que hace de renglón, y el rol pegado al nombre: ver `TIRA_DE_ESPACIOS`
+    texto = ROL_AL_FINAL.sub(r'\1', TIRA_DE_ESPACIOS.sub('\n', texto))
     texto = _caja(unicodedata.normalize('NFC', INVISIBLES.sub('', texto)))
     # 🏁 el tercer puesto con otro nombre y la final en un solo renglón (19/12/2026): ver `_renglones()`
     texto = FINAL_EN_MEDIO.sub(r'FINAL\n\1 vs \2', FINAL_BRONCE.sub('TERCER LUGAR', texto))
@@ -2097,7 +2108,7 @@ def _rondas_crudas(texto, _play_off=True):
         # dice que es un play-in, una previa o una preliminar, es la previa (`FILTROS`), que no hace walk-in a nadie
         elif PLAY_IN.search(texto):
             out.insert(0, ('FILTROS', previas))
-    return out
+    return _titulos_repetidos(out)
 
 
 #: 🌲 las rondas de una llave de eliminación, de la primera a la última
@@ -2136,6 +2147,31 @@ def _rondas_por_forma(bloques):
     if i + len(bloques) > len(ESCALERA):
         return []
     return [(ESCALERA[i + k], b) for k, b in enumerate(bloques)]
+
+
+def _titulos_repetidos(out):
+    """🪜 EL MISMO TÍTULO EN DOS RONDAS SEGUIDAS: `out` con la ronda que cada una es, o igual si no es ese caso. Pura.
+
+    DISCORD TIENE LETRA VOL 1 (FFA, #838, 27/11/2026): «[ CUARTOS ]» con 8 batallas, «[ CUARTOS ]» con 4, «[ SEMIS ]» con 2 y
+    «[ SEMIS ]» con 1. Copió el título de arriba y no lo cambió. La escalera la dicen los tamaños, no los títulos: si van de
+    mayor a menor, terminan en UNA batalla y cada ronda tiene gente de la anterior, la última es la final y las demás van
+    hacia atrás.
+
+    ⚠️ Sólo si no hay ninguna FINAL escrita, todas son de la escalera y ninguna se corre más de un escalón de lo que su
+    título decía: un título repetido en una liga, en dos grupos o en una revancha no cumple eso."""
+    rs = [r for r, _b in out]
+    if (not any(a == b for a, b in zip(rs, rs[1:])) or 'FINAL' in rs or not set(rs) <= set(ESCALERA)
+            or len(rs) > len(ESCALERA)):
+        return out
+    tam = [len(b) for _r, b in out]
+    if tam[-1] != 1 or any(b >= a for a, b in zip(tam, tam[1:])):
+        return out
+    if any(not (_gente_de(a) & _gente_de(b)) for (_x, a), (_y, b) in zip(out, out[1:])):
+        return out
+    bien = ESCALERA[-len(rs):]
+    if any(abs(ESCALERA.index(a) - ESCALERA.index(b)) > 1 for a, b in zip(rs, bien)):
+        return out
+    return [(r, b) for r, (_x, b) in zip(bien, out)]
 
 
 def _rondas_por_mitades(bats):
@@ -7706,6 +7742,16 @@ def _self_check():
         ('`⌞Geoka⌝ 🆚 ⌞⌝` espera rival: un cruce de un lado, sin pegarse con el de abajo (Dos Generaciones Vol 2)',
          espera == [('CUARTOS', [['A 🇦🇷', 'B 🇨🇱'], ['Geoka 🇦🇷'], ['Cinexfilo 🇻🇪']])]),
         ('y sigue siendo idempotente', traducir(medal) == medal),
+        ('una tira de espacios es un renglón, el rol no es del nombre, y el título repetido es la ronda siguiente (#838)',
+         [(r, g) for r, _b, g, _z in resolver(traducir(
+             '`[ CUARTOS ]`\nAna vs Bea\nCami vs Dora\nEva vs Flor\nGala vs Hada\nIris vs Juno' + ' ' * 60 + '`[ CUARTOS ]`\n'
+             'Ana vs Cami\nEva vs Gala\nIris vs Zoe\n`[ SEMIS]`\nAna vs Eva <@&15032>\nIris vs Ana' + ' ' * 60 + '`[ SEMIS]` \n'
+             'Iris vs Ana' + ' ' * 60 + '**CAMPEON:** Iris\n**SUBCAMPEON:** Ana'))]
+         == [('OCTAVOS', x) for x in ('Ana', 'Cami', 'Eva', 'Gala', 'Iris')] + [('CUARTOS', 'Ana'), ('CUARTOS', 'Eva'), ('CUARTOS', 'Iris')]
+         + [('SEMIFINALES', 'Ana'), ('SEMIFINALES', 'Iris'), ('FINAL', 'Iris')]),
+        ('dos grupos con el mismo título, o la plantilla sin llenar, quedan como vinieron',
+         [r for r, _b in rondas_de('# CUARTOS\nA1 vs B1\nC1 vs D1\n# CUARTOS\nE1 vs F1\nG1 vs H1\n# FINAL\nA1 vs E1')] == ['CUARTOS', 'CUARTOS', 'FINAL']
+         and traducir('[' + ' ' * 30 + '] 🆚 [' + ' ' * 30 + ']').count('\n') == 0),
         # PUTA CUP (LKR, 10/11/2026): «🎖️ UNDER 🇨🇴» al pie también es el campeón
         ('`🎖️ Cami` al pie también es el campeón (PUTA CUP)',
          [g for r, _b, g, _z in resolver(traducir('# FINAL\n[Ana 🇦🇷] 🆚 [Cami 🇻🇪]\n🎖️ Cami 🇻🇪\n🥈 Ana 🇦🇷'))

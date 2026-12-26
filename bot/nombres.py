@@ -272,6 +272,15 @@ class Reconocer:
         """`(nombre de la Lista, por qué)` —por qué: 'cuenta', 'lista', 'alias', 'discord', 'numeros'— o `('', '')`."""
         if did and str(did) in self.did:
             return self.did[str(did)], 'cuenta'
+        # 🔢 EL QUE SE LLAMA COMO UN NÚMERO (26/12/2026): «1200» y «23» no pasaban `es_nombre()` (sin letras no es un nombre) y a
+        # «19 FLEIVA WACK» `limpio()` le sacaba el 19 como si fuera la numeración de la plantilla. Los tres están en la Lista.
+        # Sólo si lo escrito ENTERO es alguien: «17 | Velatz» y «CUPOS: 16» siguen como siempre
+        n = clave(texto)
+        if len(n) >= 2 and n[0].isdigit() and ':' not in _EMOJI_DC.sub('', str(texto or '')) and not (
+                evento and del_evento(texto, evento)):
+            a = self._por_alias(n)
+            if a or n in self.lista:
+                return (a, 'alias') if a else (self.lista[n], 'lista')
         if not es_nombre(texto) or (evento and del_evento(texto, evento)):
             return '', ''
         k = clave(limpio(texto))
@@ -546,6 +555,11 @@ def _self_check():
     ok(R.quien('L3W1T0') == ('LEWITO', 'numeros') and R.quien('ana') == ('', '') and R.quien('Joel') == ('', '')
        and R.quien('yo') == ('', '') and R.quien('Drexx', evento='DREXX') == ('', ''),
        'los números como letras sólo si da una persona; «ana» es de dos (sin cuenta, nadie); «Joel» no es «Joe»')
+    N = Reconocer(padron=[{'raw': '1200'}, {'raw': '23'}, {'raw': '19 FLEIVA WACK'}, {'raw': 'Velatz'}], alias={'0223': 'Velatz'})
+    ok([N.quien(x)[0] for x in ('1200🇲🇽', '23 🇨🇴', '19 FLEIVA WACK', '0223', '17 | Velatz', '16', 'CUPOS: 23', '3 Ana')]
+       == ['1200', '23', '19 FLEIVA WACK', 'Velatz', 'Velatz', '', '', ''] and N.quien('23', evento='23') == ('', '')
+       and N.nombre('1200') == '1200' and N.nombre('16') == '',
+       'el que se llama como un número es él; un número que no es nadie sigue sin ser nadie')
     ok(R.de_anuncio({'organizador': 'Lewis/Kravitz/TöKīØ', 'nombre': 'X'}) == ['LEWITO', 'Kravitz', 'TøKīØ🦠🧠']
        and R.de_anuncio({'organizador': 'tokio y TöKīØ', 'nombre': 'X'}) == ['TøKīØ🦠🧠']
        and R.de_anuncio({'orgs': [{'n': 'yo', 'id': '3'}], 'organizador': 'yo'}) == ['Drexx']
