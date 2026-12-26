@@ -279,7 +279,20 @@ def puestos(pool):
     return out
 
 
-def resumen_noche(d, llaves, instantes, antes, ahora_pos, tabla):
+def puntos_de(pool):
+    """`{nombre normalizado: puntos}` del pool, una vez por persona."""
+    return {_norm(r.get('raw') or r.get('full')): r.get('pts') or 0 for r in pool or [] if isinstance(r, dict) and r.get('pos')}
+
+
+def sin_esa_noche(q, gano, puntos):
+    """El puesto que tendría `q` sin los puntos `gano` de esa noche (los demás, como están), o `None` si no se sabe."""
+    if not puntos or q not in puntos:
+        return None
+    eran = puntos[q] - gano
+    return 1 + sum(1 for o, p in puntos.items() if o != q and p > eran)
+
+
+def resumen_noche(d, llaves, instantes, antes, ahora_pos, tabla, puntos=None):
     """🌙 El resumen de la noche `d`, o `None` si esa noche no hubo eventos. Pura.
 
     `antes` y `ahora_pos` son `{nombre normalizado: puesto}` al empezar la noche y ahora; `tabla`, la del lobby (para la
@@ -337,6 +350,12 @@ def resumen_noche(d, llaves, instantes, antes, ahora_pos, tabla):
     for q, pos in (ahora_pos or {}).items():
         a = (antes or {}).get(q)
         if a and pos and a - pos >= SUBE_MIN and q in suma:
+            # 🔴 EL SALTO SE TIENE QUE EXPLICAR CON LO QUE GANÓ ESA NOCHE (26/12/2026). La portada de Instagram iba a decir
+            # «Lizeninn venía del #97»: ese día se unieron sus dos nombres, y con sus puntos de la noche no subía ni un puesto.
+            # Una unión o una llave vieja corregida no es una subida
+            sin = sin_esa_noche(q, suma[q][1], puntos)
+            if sin is not None and sin - pos < (a - pos) / 2:
+                continue
             suben.append((a - pos, pos, suma[q][0], a))
     suben.sort(key=lambda x: (-x[0], x[1]))
     return {'tipo': 'resnoche', 't': _iso(hasta), 'dia': d.isoformat(), 'eventos': len(evs),
@@ -345,6 +364,16 @@ def resumen_noche(d, llaves, instantes, antes, ahora_pos, tabla):
             'suman': [{'n': n, 'k': k(n), 'pts': p, 'ev': e} for n, p, e in suman],
             'suben': [{'n': n, 'k': k(n), 'de': a, 'a': p} for _s, p, n, a in suben[:NOCHE_TOPE]],
             'sorpresas': sorpresas[:NOCHE_TOPE]}
+
+
+#: subidas ya guardadas que no fueron de esa noche (ver `resumen_noche()`): `(día, nombre)`. La noche quedó congelada con ésa
+SUBIDAS_FALSAS = {('2026-12-25', 'Lizeninn')}
+
+
+def sin_falsas(r):
+    """La noche guardada sin las `SUBIDAS_FALSAS`; sin ninguna, la misma `r`."""
+    ss = [x for x in r.get('suben') or [] if (r.get('dia'), x.get('n')) not in SUBIDAS_FALSAS]
+    return r if len(ss) == len(r.get('suben') or []) else dict(r, suben=ss)
 
 
 def campeones_vigentes(r, llaves, tabla):
@@ -384,10 +413,10 @@ def noches(guardado, ahora, fuentes, tabla):
         if antes.get('dia') != d.isoformat() and pos:
             antes = {'dia': d.isoformat(), 'pos': pos}
         if antes.get('dia') == d.isoformat():
-            r = resumen_noche(d, fuentes.get('llaves'), fuentes.get('instantes'), antes.get('pos'), pos, tabla)
+            r = resumen_noche(d, fuentes.get('llaves'), fuentes.get('instantes'), antes.get('pos'), pos, tabla, puntos_de(fuentes.get('pool')))
             if r:
                 viejas[d.isoformat()] = r
-        viejas = {q: campeones_vigentes(r, fuentes.get('llaves'), tabla) for q, r in sorted(viejas.items())[-NOCHES_GUARDA:]}
+        viejas = {q: campeones_vigentes(sin_falsas(r), fuentes.get('llaves'), tabla) for q, r in sorted(viejas.items())[-NOCHES_GUARDA:]}
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ el muro sin el resumen de la noche (%s)' % str(e)[:80])
     return list(viejas.values()), antes, viejas
@@ -1284,6 +1313,10 @@ def _self_check():
        'los que más sumaron esa noche, con cuántos eventos jugaron')
     ok([(x['n'], x['de'], x['a']) for x in r['suben']] == [('Eli', 300, 120), ('Bea', 40, 20)],
        'los que más subieron en el Ranking, de 5 puestos para arriba (Ana subió 1: no)')
+    pj = {'bea': 9000, 'eli': 5000, 'ana': 20000, **{'x%d' % i: 8000 - i for i in range(30)}}
+    ok([x['n'] for x in resumen_noche(nd, ll, ins, {'bea': 40, 'eli': 300}, {'bea': 2, 'eli': 33}, tb, pj)['suben']] == ['Bea']
+       and sin_esa_noche('bea', 7500, pj) == 33 and sin_esa_noche('bea', 7500, {}) is None,
+       'un salto que esa noche no explica (dos nombres que se unieron) no es una subida')
     ok([(x['n'], x['que'], x.get('desde')) for x in r['sorpresas']] == [('Bea', 'primer', 40), ('Eli', 'debut', None)],
        'las sorpresas: el primer título de la temporada (Bea, desde el 40) y el campeón en su primer evento (Eli)')
     ok(resumen_noche(dt.date(2026, 11, 5), ll, ins, {}, {}, tb) is None, 'una noche sin eventos no tiene resumen')

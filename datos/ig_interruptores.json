@@ -13,6 +13,6 @@
   "orden_redes": true,
   "arranque_yt": true,
   "mensajes": true,
-  "premios_mes": false,
-  "portada_noche": false
+  "premios_mes": true,
+  "portada_noche": true
 }
