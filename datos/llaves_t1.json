@@ -90452,5 +90452,69 @@
    "min": 100,
    "v": 1
   }
+ },
+ "841": {
+  "dia": "2026-12-25",
+  "escala": "8-15",
+  "fecha": "25/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1586168162569818175"
+  ],
+  "n": 841,
+  "nombre": "PUERTAS TORCIDAS Sorteo de Duplas",
+  "participantes": 13,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "(Julda 🇨🇴 & Soul B 🇮🇶)",
+       "Dupla 4"
+      ],
+      "(Julda 🇨🇴 & Soul B 🇮🇶)",
+      ""
+     ],
+     [
+      [
+       "Dupla 2",
+       "Dupla 3 Dupla 1"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "🇨🇱)",
+       "(Julda 🇨🇴 & Soul B 🇮🇶)"
+      ],
+      "🇨🇱)",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "🇨🇱)",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dupla 4",
+    "Semifinal",
+    3500
+   ]
+  ],
+  "ver": {
+   "min": 89,
+   "v": 1
+  }
  }
 }

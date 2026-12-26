@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-26T00:56:07+00:00",
+ "cuando": "2026-12-26T01:26:51+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -8351,7 +8351,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Jacobo Grinbert ®",
+   "autor": "R tranco",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -9430,6 +9430,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "345317656288559125",
+   "msg_id": "1586188930754158633",
+   "cuando": "2026-12-26T01:08:31"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37422,13 +37429,6 @@
    "discord_id": "1026746712779395113",
    "msg_id": "1570582356803321989",
    "cuando": "2026-11-12T23:33:33"
-  },
-  {
-   "servidor": "FRZ",
-   "canal": "➣「📝」inscripciones",
-   "discord_id": "729439360545587291",
-   "msg_id": "1570582335919755378",
-   "cuando": "2026-11-12T23:33:28"
   }
  ]
 }

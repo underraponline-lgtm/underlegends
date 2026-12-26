@@ -8777,8 +8777,8 @@
 "tipo": "resnoche",
 "t": "2026-12-26T08:00:00Z",
 "dia": "2026-12-25",
-"eventos": 1,
-"part": 16,
+"eventos": 2,
+"part": 29,
 "campeones": [
 {
 "ev": "dragon fire SHONEN VERSE BATTLES fire dragon",
@@ -8788,6 +8788,17 @@
 [
 "Panchok",
 "panchok"
+]
+]
+},
+{
+"ev": "PUERTAS TORCIDAS Sorteo de Duplas",
+"sv": "WOF",
+"ll": 841,
+"quien": [
+[
+"🇨🇱)",
+""
 ]
 ]
 }

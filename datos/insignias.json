@@ -1,6 +1,28 @@
 {
 "_leeme": "Las insignias de cada uno: {id: [cuándo, temporada]}. Las anota bot/insignias.py (paso 2d0) y NO se borran con la temporada.",
 "insignias": {
+")": {
+"campeon": [
+"2026-12-26T01:28:11Z",
+"prueba"
+],
+"debut": [
+"2026-12-26T01:28:11Z",
+"prueba"
+],
+"figura": [
+"2026-12-26T01:28:11Z",
+"prueba"
+],
+"podio": [
+"2026-12-26T01:28:11Z",
+"prueba"
+],
+"revelacion": [
+"2026-12-26T01:28:11Z",
+"prueba"
+]
+},
 ".SosaATR": {
 "debut": [
 "2026-10-06T22:27:12Z",
@@ -4086,6 +4108,12 @@
 ],
 "podio": [
 "2026-12-02T16:33:07Z",
+"prueba"
+]
+},
+"Dupla 4": {
+"debut": [
+"2026-12-26T01:28:11Z",
 "prueba"
 ]
 },

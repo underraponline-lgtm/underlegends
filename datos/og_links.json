@@ -1941,14 +1941,15 @@
   "835": "fe964bae1d03619f",
   "836": "bd33fe5b40391e9f",
   "837": "6499808b12d000fe",
-  "840": "7c87e9c5da63780c"
+  "840": "7c87e9c5da63780c",
+  "841": "0bfcc39804b48d2f"
  },
  "pag": {
   "cambios": "67d07d94c5172ca1",
   "competencias": "dec3cc390dc25a39",
   "crews": "766d14de3d70ebd7",
   "cuenta": "1891feb30c93ebb5",
-  "eventos": "6246281b54fb87ee",
+  "eventos": "4a9dc6a918f2132c",
   "guia": "b6d98b7c91aa1622",
   "inicio": "652db5cabc54a0bb",
   "inventario": "8c764a950ae1f8ad",
@@ -1956,7 +1957,7 @@
   "ligas": "5edde1cb7c7ece93",
   "pase": "ef0f89f8e517280b",
   "publicaciones": "b9dfd95d345f24ce",
-  "ranking": "cabe91822e01684c",
+  "ranking": "f63af530fb0de67a",
   "salon": "009b41a9c2d05a10",
   "socio": "505882504df70b87",
   "socios": "2dcea01ac4a29786",
@@ -1966,7 +1967,7 @@
  "pais": {
   "ar": "e349a9d2c6cfbb6c",
   "bo": "a79f17ea4a4029ae",
-  "cl": "bd2affd087a0d2bf",
+  "cl": "fc80b03ea2ba27b3",
   "co": "44b7b57cea84f520",
   "cr": "88b8d94b23eac17c",
   "cu": "fd36bb8891ba87ce",
@@ -2378,8 +2379,8 @@
    "2026-12-24"
   ],
   "chase": [
-   "cf857c8868",
-   "2026-12-25"
+   "fa2ef04a98",
+   "2026-12-24"
   ],
   "christopher": [
    "e611a9424e",
@@ -3286,7 +3287,7 @@
    "2026-12-25"
   ],
   "rodrilp": [
-   "f20cd6e3e0",
+   "dc690b8f2d",
    "2026-12-25"
   ],
   "romeo": [
@@ -3615,13 +3616,13 @@
   ]
  },
  "ref": {
-  "ariaxer": "7b02f1e15d1ded9a",
-  "dios": "b4b91087d4e296aa",
-  "dlx": "9d85673978a0d737",
-  "krish": "a2f88c2f9c060eea",
-  "lildrako": "eaa3c695208d44bb",
-  "mito": "4787761fc6fa52e3",
-  "trelok": "7c787e707e49ff3e"
+  "ariaxer": "57cb111a3e6a5879",
+  "dios": "ec1c443fca072964",
+  "dlx": "4fddb4baceb6b5c1",
+  "krish": "d4b3f40b92ae2b05",
+  "lildrako": "37e77cb7b780da36",
+  "mito": "e399c66547654114",
+  "trelok": "55fb9989cd4ec65a"
  },
  "sv": {
   "acad": "7fb1ea3365840a41",
@@ -3640,7 +3641,7 @@
   "sr": "98fd66cef2750bb0",
   "ufluc": "4b17203350d19a0a",
   "urbf": "566227584c80fd1e",
-  "wof": "e9bef14fc3d00159"
+  "wof": "b81d594b31657c9a"
  },
  "vitrina-img": {
   "abrahamh": [
@@ -3960,7 +3961,7 @@
    "2026-12-23"
   ],
   "dios": [
-   "b788eaf384",
+   "07a09ba49f",
    "2026-12-25"
   ],
   "djcalambremister": [
@@ -4492,7 +4493,7 @@
    "2026-12-25"
   ],
   "mco": [
-   "5d4c50279a",
+   "1de6e3d71f",
    "2026-12-25"
   ],
   "medster": [

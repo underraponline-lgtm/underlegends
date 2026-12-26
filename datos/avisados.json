@@ -2516,7 +2516,7 @@
    "Zeta": 4
   },
   "fecha": "08/10",
-  "firma": "0186d4c5ee6c0d30",
+  "firma": "0c7e67a838d15457",
   "msg": "1557926456259248232",
   "nombre": "SNAKE INSIGNIA 4 8",
   "num": 430,
@@ -26930,7 +26930,7 @@
    "Teo": 17
   },
   "fecha": "27/10",
-  "firma": "9abd94bc638e5b57",
+  "firma": "4c2b156b626ca8c1",
   "msg": "1564804334967980113",
   "nombre": "PRADERAP VOL.2",
   "num": 535,
@@ -33795,7 +33795,7 @@
    "OEP": 2
   },
   "fecha": "03/11",
-  "firma": "e028c1ce815726bf",
+  "firma": "e1bc1c97c027977c",
   "msg": "1567309579967144037",
   "nombre": "Rayos y Centellas",
   "num": 564,
@@ -38692,7 +38692,7 @@
    "oriuz": 7
   },
   "fecha": "03/11",
-  "firma": "fad5f40d4250d469",
+  "firma": "a69ecb38360d0db8",
   "msg": "1569508038820237324",
   "nombre": "SIX SEVEN STYLE",
   "num": 585,
@@ -38853,7 +38853,7 @@
    "NXUZ": 36
   },
   "fecha": "07/11",
-  "firma": "4ed30033c509092b",
+  "firma": "997975bf5b587b85",
   "msg": "1569508050510028801",
   "nombre": "MF DOOM Y MADLIB EDICION 1",
   "num": 586,
@@ -39488,7 +39488,7 @@
    "Sin Limites": 47
   },
   "fecha": "08/11",
-  "firma": "699b05416d4ce068",
+  "firma": "2fb673cb3f26e794",
   "msg": "1569082568027017278",
   "nombre": "EL ULTIMO DIA DE DDF",
   "num": 589,
@@ -40637,7 +40637,7 @@
    "black live": 1
   },
   "fecha": "09/11",
-  "firma": "5013e17377c1655d",
+  "firma": "87ac8744deb39743",
   "msg": "1569508072605618221",
   "nombre": "COMPE MAÑANERA",
   "num": 594,
@@ -42518,7 +42518,7 @@
    "oriuz": 7
   },
   "fecha": "20/10",
-  "firma": "8ac6db9199a76354",
+  "firma": "bca7cd7d80654ceb",
   "msg": "1570247714254360748",
   "nombre": "MINI COMPE LLAVES",
   "num": 606,
@@ -45952,7 +45952,7 @@
    "crakero": 8
   },
   "fecha": "12/11",
-  "firma": "a684a13a934d0158",
+  "firma": "e3929a742116e239",
   "msg": "1570581400896278600",
   "nombre": "- LIGA INMORTAL -",
   "num": 625,
@@ -47424,7 +47424,7 @@
    "jazi": 2
   },
   "fecha": "13/11",
-  "firma": "3167272e1e4386a9",
+  "firma": "a31edcd5a27050c7",
   "msg": "1570957683136139355",
   "nombre": "SNAKE INSIGNIA 8 8",
   "num": 631,
@@ -54895,7 +54895,7 @@
    "Vilca": 26
   },
   "fecha": "21/11",
-  "firma": "a91bc6fbed514e27",
+  "firma": "3e5ee284bfb06804",
   "msg": "1573818856223539201",
   "nombre": "RED BULL REGIONAL",
   "num": 668,
@@ -55405,7 +55405,7 @@
    "replisan": 3
   },
   "fecha": "21/11",
-  "firma": "988438724786fe44",
+  "firma": "3ff62b0d44f54805",
   "msg": "1573909518906298399",
   "nombre": "BOOM BAP STYLE",
   "num": 671,
@@ -56811,7 +56811,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "a04c7b10a5a632fa",
+  "firma": "5003cf0f945e335b",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -84983,6 +84983,46 @@
     "DarnBless",
     "Octavos",
     1250
+   ]
+  ],
+  "v": 2
+ },
+ "841": {
+  "antes": {},
+  "canal": "",
+  "duelos": [
+   [
+    "(Julda 🇨🇴 & Soul B 🇮🇶)",
+    "Dupla 4",
+    "(Julda 🇨🇴 & Soul B 🇮🇶)"
+   ],
+   [
+    "🇨🇱)",
+    "(Julda 🇨🇴 & Soul B 🇮🇶)",
+    "🇨🇱)"
+   ]
+  ],
+  "ev_antes": {},
+  "fecha": "25/12",
+  "noche": true,
+  "nombre": "PUERTAS TORCIDAS Sorteo de Duplas",
+  "num": 841,
+  "participantes": 13,
+  "sello": {
+   "🇨🇱)": ""
+  },
+  "sv": "WOF",
+  "t": "2026-12-26T01:25:33Z",
+  "tabla": [
+   [
+    "🇨🇱)",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dupla 4",
+    "Semifinal",
+    3500
    ]
   ],
   "v": 2
