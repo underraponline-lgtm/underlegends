@@ -242,6 +242,8 @@ const AVISOS = {
   '/api/avisos/dueno/caso': 'POST',
   // 🔁 avisarle a alguien de la lista de primerizos que vuelva (25/10/2026). ⚠️ `primerizos-ciclo` NO va acá: es del ciclo
   '/api/avisos/dueno/vuelve': 'POST',
+  // 🧊 «Ya le escribí» a quien se frenó (26/12/2026). ⚠️ `frenado-ciclo` NO va acá: es del ciclo
+  '/api/avisos/dueno/frenado': 'POST',
   // 🎟️ el sorteo del premium para el Dashboard (12/11/2026): quién entró, los anteriores y volver a sortear
   '/api/avisos/dueno/sorteo': 'POST',
   // 🗂️ la ficha de una persona para el staff y sus notas (25/10/2026)

@@ -4,6 +4,7 @@
     python bot/publicadores.py              qué le falta, sin escribir
     python bot/publicadores.py --aplicar    lee hasta `POR_VUELTA` mensajes y escribe datos/publicadores_llaves.json (el ciclo, 2b8h3)
     python bot/publicadores.py --todas      lo mismo, sin tope (la primera vez, a mano)
+    python bot/publicadores.py --todas --dias 120   y las de antes: cuanto más atrás, mejor se sabe el ritmo de cada uno (bot/frenado.py)
     python bot/publicadores.py --auto       el self-check, sin red
 
 Dlx, 25/12/2026: «tienes que tener una auditoría bien estricta y detallista de las personas que ayudan en los eventos, a
@@ -49,15 +50,15 @@ def leer():
     return {k: v for k, v in (_json(SALIDA, {}) or {}).items() if isinstance(v, dict)}
 
 
-def faltan(llaves, hechas, hoy):
-    """Los números de las llaves de los últimos `DIAS` días sin publicador, de la más nueva a la más vieja. Pura."""
+def faltan(llaves, hechas, hoy, dias=DIAS):
+    """Los números de las llaves de los últimos `dias` días sin publicador, de la más nueva a la más vieja. Pura."""
     out = []
     for n, L in llaves.items():
         try:
             dia = dt.date.fromisoformat(str((L or {}).get('dia')))
         except ValueError:
             continue
-        if hoy - dt.timedelta(days=DIAS) <= dia and str(n) not in hechas and any(MSG.search(str(x)) for x in L.get('links') or []):
+        if hoy - dt.timedelta(days=dias) <= dia and str(n) not in hechas and any(MSG.search(str(x)) for x in L.get('links') or []):
             out.append((dia, str(n)))
     return [n for _d, n in sorted(out, key=lambda x: (x[0], int(x[1]) if x[1].isdigit() else 0), reverse=True)]
 
@@ -155,6 +156,7 @@ def _self_check():
     ll = {'5': {'dia': '2026-12-20', 'links': [lk(a)]}, '6': {'dia': '2026-12-24', 'links': [lk(a)]}, '7': {'dia': '2026-11-01', 'links': [lk(a)]},
           '8': {'dia': '2026-12-24', 'links': []}, '9': {'dia': '2026-12-23', 'links': [lk(a)]}}
     ok(faltan(ll, {'9': {}}, hoy) == ['6', '5'], 'faltan las nuevas primero; ni las viejas, ni sin link, ni las que ya están', faltan(ll, {'9': {}}, hoy))
+    ok(faltan(ll, {'9': {}}, hoy, 120) == ['6', '5', '7'], '`--dias`: también las viejas')
     base = {'/guilds/' + g: (200, {'owner_id': 'D'}), '/guilds/%s/roles' % g: (200, [
         {'id': '10', 'name': '𝐂𝐄𝐎', 'permissions': '8'}, {'id': '11', 'name': 'ORGANIZADOR︱•', 'permissions': '0'}, {'id': '12', 'name': 'VIP', 'permissions': '0'}]),
         '/channels/%s/messages/%s' % (c, a): (200, {'author': {'id': '77', 'username': 'x.', 'global_name': 'Equis'}}),
@@ -179,7 +181,8 @@ def main():
     import zoneinfo
     hoy = dt.datetime.now(zoneinfo.ZoneInfo('America/New_York')).date()
     llaves, d = _json(os.path.join(BASE, 'datos', 'llaves_t1.json'), {}) or {}, leer()
-    ns = faltan(llaves, d, hoy)
+    dias = int(sys.argv[sys.argv.index('--dias') + 1]) if '--dias' in sys.argv else DIAS
+    ns = faltan(llaves, d, hoy, dias)
     if '--aplicar' not in sys.argv and '--todas' not in sys.argv:
         print('📌 publicadores: %d guardados, faltan %d' % (len(d), len(ns)))
         return 0

@@ -1618,6 +1618,10 @@ def _lo_barato(correr):
         # sueldo del staff para saber quién organizó cuando no hay anuncio. Pocas por vuelta, sólo lee
         if not corre(['bot/publicadores.py', '--aplicar'], callado=True, mostrar=('📌', '⚠️')):
             print('      ⚠️ no se leyó quién publicó las llaves: la próxima vuelta')
+        # 🧊 2b8h4 · los que se frenaron (`bot/frenado.py`, Dlx 26/12/2026): quien publicaba llaves seguido, o un servidor, con un
+        # silencio que no es lo suyo, a Pendientes. Después de los publicadores. El bot no le escribe a nadie; al log, sólo números
+        if not corre(['bot/frenado.py', '--aplicar'], callado=True, mostrar=('🧊', '⚠️')):
+            print('      ⚠️ los frenados no se midieron: queda la lista de antes')
     # ── 2b4c · 🏆 los ganadores de cada evento, en el chat general de su servidor (Discord, tanda 2, 17/11/2026) ──
     # DESPUÉS del 2b4b, que reparte los drops que el aviso nombra, y —desde el 18/11/2026— también del 2b8h2: al pie va
     # la imagen «La noche de…» (`bot/noche.py`), con quién organizó y juzgó, que ese paso guarda. Antes iba entre el
