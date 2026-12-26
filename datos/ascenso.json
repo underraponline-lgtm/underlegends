@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-26T20:05:22Z",
+ "t": "2026-12-26T20:22:27Z",
  "sv": {
   "SR": {
    "filas": [
@@ -439,16 +439,7 @@
      ""
     ]
    ],
-   "sumado": [
-    {
-     "n": 831,
-     "evento": "SNAKE NAVIRAP",
-     "dia": "2026-12-21",
-     "rango": "2",
-     "puntos": [],
-     "fuera": []
-    }
-   ],
+   "sumado": [],
    "pendiente": [],
    "oficial": {
     "dia": "2026-11-14",

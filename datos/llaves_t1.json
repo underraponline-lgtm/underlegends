@@ -84112,131 +84112,6 @@
    "v": 1
   }
  },
- "801": {
-  "dia": "2026-11-18",
-  "escala": "8-15",
-  "fecha": "18/11",
-  "links": [
-   "https://discord.com/channels/1558593868587339868/1558623675224293536/1572680346724728954"
-  ],
-  "n": 801,
-  "nombre": "𓆩⚡𓆪 HUEVOVERSE YUPILAND 3",
-  "participantes": 8,
-  "rondas": [
-   {
-    "b": [
-     [
-      [
-       "jazi",
-       "Krish"
-      ],
-      "jazi",
-      "Revivido: Krish 🇪🇸"
-     ],
-     [
-      [
-       "1200",
-       "MaYeuTyK"
-      ],
-      "1200",
-      ""
-     ],
-     [
-      [
-       "Sosa",
-       "Siaek"
-      ],
-      "Sosa",
-      ""
-     ],
-     [
-      [
-       "Lord Viruzz",
-       "Krish"
-      ],
-      "Lord Viruzz",
-      ""
-     ]
-    ],
-    "r": "Cuartos"
-   },
-   {
-    "b": [
-     [
-      [
-       "1200",
-       "jazi"
-      ],
-      "1200",
-      ""
-     ],
-     [
-      [
-       "Lord Viruzz",
-       "Sosa"
-      ],
-      "Lord Viruzz",
-      ""
-     ]
-    ],
-    "r": "Semifinales"
-   },
-   {
-    "b": [
-     [
-      [
-       "1200",
-       "Lord Viruzz"
-      ],
-      "1200",
-      ""
-     ]
-    ],
-    "r": "Final"
-   }
-  ],
-  "sv": "WOF",
-  "tabla": [
-   [
-    "1200",
-    "Campeón",
-    7500
-   ],
-   [
-    "Lord Viruzz",
-    "Subcampeón",
-    5000
-   ],
-   [
-    "Sosa",
-    "Semifinal",
-    3500
-   ],
-   [
-    "jazi",
-    "Semifinal",
-    3500
-   ],
-   [
-    "Krish",
-    "Cuartos",
-    3000
-   ],
-   [
-    "MaYeuTyK",
-    "Cuartos",
-    2000
-   ],
-   [
-    "Siaek",
-    "Cuartos",
-    2000
-   ]
-  ],
-  "ver": {
-   "v": 1
-  }
- },
  "802": {
   "dia": "2026-11-18",
   "escala": "8-15",
@@ -88597,149 +88472,6 @@
    "v": 1
   }
  },
- "829": {
-  "dia": "2026-12-20",
-  "escala": "8-15",
-  "fecha": "20/12",
-  "links": [
-   "https://discord.com/channels/1558611504046153750/1578162959438446744/1584270058765684817"
-  ],
-  "n": 829,
-  "nombre": "BDM TRICOLOR",
-  "participantes": 8,
-  "rondas": [
-   {
-    "b": [
-     [
-      [
-       "Molusco",
-       "LAST"
-      ],
-      "Molusco",
-      ""
-     ],
-     [
-      [
-       "Dios",
-       "MAT MC"
-      ],
-      "Dios",
-      ""
-     ],
-     [
-      [
-       "Player",
-       "Shadow"
-      ],
-      "Player",
-      ""
-     ],
-     [
-      [
-       "TøKīØ🦠🧠",
-       "Vilca"
-      ],
-      "TøKīØ🦠🧠",
-      ""
-     ]
-    ],
-    "r": "Cuartos"
-   },
-   {
-    "b": [
-     [
-      [
-       "Dios",
-       "Molusco"
-      ],
-      "Dios",
-      ""
-     ],
-     [
-      [
-       "TøKīØ🦠🧠",
-       "Player"
-      ],
-      "TøKīØ🦠🧠",
-      ""
-     ]
-    ],
-    "r": "Semifinales"
-   },
-   {
-    "b": [
-     [
-      [
-       "Player",
-       "Molusco"
-      ],
-      "Player",
-      ""
-     ]
-    ],
-    "r": "Tercer puesto"
-   },
-   {
-    "b": [
-     [
-      [
-       "TøKīØ🦠🧠",
-       "Dios"
-      ],
-      "TøKīØ🦠🧠",
-      ""
-     ]
-    ],
-    "r": "Final"
-   }
-  ],
-  "sv": "LKR",
-  "tabla": [
-   [
-    "TøKīØ🦠🧠",
-    "Campeón",
-    7500
-   ],
-   [
-    "Dios",
-    "Subcampeón",
-    5000
-   ],
-   [
-    "Player",
-    "Tercero",
-    4000
-   ],
-   [
-    "Molusco",
-    "Cuarto",
-    3000
-   ],
-   [
-    "LAST",
-    "Cuartos",
-    2000
-   ],
-   [
-    "MAT MC",
-    "Cuartos",
-    2000
-   ],
-   [
-    "Shadow",
-    "Cuartos",
-    2000
-   ],
-   [
-    "Vilca",
-    "Cuartos",
-    2000
-   ]
-  ],
-  "ver": {
-   "v": 1
-  }
- },
  "830": {
   "dia": "2026-12-22",
   "escala": "16+",
@@ -88948,43 +88680,6 @@
   ],
   "ver": {
    "min": 67,
-   "v": 1
-  }
- },
- "831": {
-  "dia": "2026-12-21",
-  "escala": "16+",
-  "fecha": "21/12",
-  "links": [
-   "https://discord.com/channels/492346406976356374/1379223204953854102/1584710490381357157"
-  ],
-  "n": 831,
-  "nombre": "SNAKE NAVIRAP",
-  "participantes": 16,
-  "rondas": [
-   {
-    "b": [
-     [
-      [
-       "SINEDITAR",
-       "SINEDITSR"
-      ],
-      "SINEDITAR",
-      ""
-     ]
-    ],
-    "r": "Octavos"
-   }
-  ],
-  "sv": "SR",
-  "tabla": [
-   [
-    "SINEDITSR",
-    "Octavos",
-    1250
-   ]
-  ],
-  "ver": {
    "v": 1
   }
  },
@@ -91004,6 +90699,149 @@
   ],
   "ver": {
    "min": 87,
+   "v": 1
+  }
+ },
+ "844": {
+  "dia": "2026-12-20",
+  "escala": "8-15",
+  "fecha": "20/12",
+  "links": [
+   "https://discord.com/channels/1558611504046153750/1578162959438446744/1584270058765684817"
+  ],
+  "n": 844,
+  "nombre": "BDM TRICOLOR",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Molusco",
+       "LAST"
+      ],
+      "Molusco",
+      ""
+     ],
+     [
+      [
+       "Dios",
+       "MAT MC"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "Player",
+       "Shadow"
+      ],
+      "Player",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Vilca"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "Molusco"
+      ],
+      "Dios",
+      ""
+     ],
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Player"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Player",
+       "Molusco"
+      ],
+      "Player",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "TøKīØ🦠🧠",
+       "Dios"
+      ],
+      "TøKīØ🦠🧠",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "LKR",
+  "tabla": [
+   [
+    "TøKīØ🦠🧠",
+    "Campeón",
+    7500
+   ],
+   [
+    "Dios",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Player",
+    "Tercero",
+    4000
+   ],
+   [
+    "Molusco",
+    "Cuarto",
+    3000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "MAT MC",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Shadow",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vilca",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
    "v": 1
   }
  }

@@ -11339,13 +11339,6 @@
      0,
      0
     ],
-    "Krish": [
-     0,
-     0,
-     8,
-     0,
-     0
-    ],
     "Kuni": [
      0,
      0,
@@ -11440,7 +11433,7 @@
     "Lord Viruzz": [
      1,
      0,
-     2,
+     8,
      0,
      0
     ],
@@ -11857,13 +11850,6 @@
      0,
      0
     ],
-    "Siaek": [
-     0,
-     0,
-     8,
-     0,
-     0
-    ],
     "Simon": [
      0,
      0,
@@ -12151,13 +12137,6 @@
      0,
      0
     ],
-    "jazi": [
-     0,
-     0,
-     4,
-     0,
-     0
-    ],
     "masterx🇻🇪": [
      0,
      0,
@@ -12430,7 +12409,7 @@
    "pistas": {
     "1200": {
      "d": [
-      2,
+      0,
       3
      ],
      "s": [
@@ -12803,6 +12782,12 @@
       "FFA"
      ]
     },
+    "King": {
+     "d": [],
+     "s": [
+      "LKR"
+     ]
+    },
     "Kourier": {
      "d": [
       6
@@ -12810,16 +12795,6 @@
      "s": [
       "WOF",
       "CEU"
-     ]
-    },
-    "Krish": {
-     "d": [
-      0,
-      3
-     ],
-     "s": [
-      "WOF",
-      "FFA"
      ]
     },
     "Kuni": {
@@ -13389,15 +13364,6 @@
       "ACAD"
      ]
     },
-    "jazi": {
-     "d": [
-      0
-     ],
-     "s": [
-      "WOF",
-      "CH"
-     ]
-    },
     "mats": {
      "d": [
       0,
@@ -13751,7 +13717,7 @@
      0
     ],
     "Benjixo": [
-     "Krish",
+     "Keider",
      "escena",
      null,
      0
@@ -13889,14 +13855,9 @@
      0
     ],
     "Chuwin": [
-     "Krish",
-     "revancha",
-     [
-      645,
-      "URBF",
-      "15/11",
-      "octavos"
-     ],
+     "Saiko",
+     "escena",
+     null,
      0
     ],
     "Chxrzy": [
@@ -14317,7 +14278,7 @@
      0
     ],
     "Fritz": [
-     "jazi",
+     "Lord Viruzz",
      "escena",
      null,
      0
@@ -14713,7 +14674,7 @@
      0
     ],
     "Krish": [
-     "Keider",
+     "Monet",
      "escena",
      null,
      0
@@ -14766,7 +14727,7 @@
      0
     ],
     "LIZE🇦🇷": [
-     "Mc Glock",
+     "King",
      "escena",
      null,
      0
@@ -15384,7 +15345,7 @@
      0
     ],
     "PUNISHER": [
-     "jazi",
+     "Lord Viruzz",
      "escena",
      null,
      0
@@ -15597,14 +15558,9 @@
      0
     ],
     "SC": [
-     "jazi",
-     "revancha",
-     [
-      631,
-      "SR",
-      "13/11",
-      "octavos"
-     ],
+     "Lord Viruzz",
+     "escena",
+     null,
      0
     ],
     "SINTEXT": [
@@ -15754,9 +15710,14 @@
      0
     ],
     "Sosa": [
-     "jazi",
-     "escena",
-     null,
+     "Colesito",
+     "revancha",
+     [
+      398,
+      "ACAD",
+      "22/09",
+      "cuartos"
+     ],
      0
     ],
     "Soulb": [
@@ -18657,16 +18618,6 @@
       "DW"
      ]
     },
-    "Krish": {
-     "d": [
-      0,
-      4
-     ],
-     "s": [
-      "WOF",
-      "ACAD"
-     ]
-    },
     "Kuni": {
      "d": [
       2,
@@ -19212,15 +19163,6 @@
       "FFA"
      ]
     },
-    "jazi": {
-     "d": [
-      0
-     ],
-     "s": [
-      "CH",
-      "WOF"
-     ]
-    },
     "mats": {
      "d": [
       0,
@@ -19394,14 +19336,9 @@
      0
     ],
     "Andres": [
-     "mats",
-     "revancha",
-     [
-      560,
-      "FFA",
-      "02/11",
-      "cuartos"
-     ],
+     "Cronox",
+     "escena",
+     null,
      0
     ],
     "Andy": [
@@ -19926,7 +19863,7 @@
      0
     ],
     "Evangeline": [
-     "Sosa",
+     "Masino",
      "escena",
      null,
      0
@@ -20482,7 +20419,7 @@
      0
     ],
     "Liam": [
-     "Sosa",
+     "Rbk",
      "escena",
      null,
      0
@@ -20522,7 +20459,7 @@
      0
     ],
     "Lord Viruzz": [
-     "Guess",
+     "DarnBless",
      "escena",
      null,
      0
@@ -21270,12 +21207,6 @@
      null,
      0
     ],
-    "Siaek": [
-     "jazi",
-     "escena",
-     null,
-     0
-    ],
     "Simon": [
      "tato",
      "escena",
@@ -21317,7 +21248,7 @@
      0
     ],
     "Sosa": [
-     "Krish",
+     "Masino",
      "escena",
      null,
      0
@@ -21840,7 +21771,7 @@
      0
     ],
     "jazi": [
-     "compare",
+     "Yeyox",
      "escena",
      null,
      0
@@ -24845,7 +24776,7 @@
      0
     ],
     "BTRX": [
-     "Cronox",
+     "Drexx",
      "escena",
      null,
      0
@@ -26653,7 +26584,7 @@
      0
     ],
     "Sosa": [
-     "Masino",
+     "MAT MC",
      "escena",
      null,
      0
@@ -28803,6 +28734,16 @@
       "LKR"
      ]
     },
+    "Vilca": {
+     "d": [
+      2,
+      5
+     ],
+     "s": [
+      "DDS",
+      "FFA"
+     ]
+    },
     "Xplicit": {
      "d": [
       2,
@@ -28984,9 +28925,14 @@
      0
     ],
     "Artezzy": [
-     "Krish",
-     "escena",
-     null,
+     "Vilca",
+     "revancha",
+     [
+      580,
+      "DDS",
+      "23/10",
+      "octavos"
+     ],
      0
     ],
     "Arven": [
@@ -30195,10 +30141,10 @@
      0
     ],
     "ONZASS": [
-     "Krish",
+     "Gocho",
      "escena",
      null,
-     1
+     0
     ],
     "ORIGI 🇦🇷": [
      "Kaizz",
@@ -31773,7 +31719,6 @@
     "MaYeuTyK": 900,
     "Monet": 600,
     "OG": 1600,
-    "ONZASS": 600,
     "Oasis": 600,
     "Over": 2200,
     "PRAISERIZA": 1000,
@@ -32466,9 +32411,14 @@
      0
     ],
     "Artezzy": [
-     "Krish",
-     "escena",
-     null,
+     "Vilca",
+     "revancha",
+     [
+      580,
+      "DDS",
+      "23/10",
+      "octavos"
+     ],
      0
     ],
     "Assuan": [
@@ -32629,7 +32579,7 @@
      0
     ],
     "Crk": [
-     "Krish",
+     "Prosu",
      "escena",
      null,
      0
@@ -33278,7 +33228,7 @@
      0
     ],
     "MCNadie": [
-     "Crk",
+     "Krish",
      "escena",
      null,
      0
@@ -33938,7 +33888,7 @@
      0
     ],
     "Vargas": [
-     "Crk",
+     "Krish",
      "escena",
      null,
      0
@@ -34611,20 +34561,6 @@
      0,
      0
     ],
-    "SINEDITAR": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "SINEDITSR": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "Sin Limites": [
      0,
      2,
@@ -35146,7 +35082,7 @@
   "OG": 16900,
   "OKAM": 6100,
   "ONDADISKO": 600,
-  "ONZASS": 1800,
+  "ONZASS": 1200,
   "ORIGI 🇦🇷": 900,
   "Oasis": 16800,
   "Ortiz": 600,

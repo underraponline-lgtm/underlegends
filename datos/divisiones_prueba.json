@@ -23,7 +23,7 @@
    [
     [
      "OG",
-     245,
+     244,
      40,
      2,
      1,
@@ -159,7 +159,7 @@
      1,
      [
       [
-       -20,
+       -21,
        "Julda"
       ],
       [
@@ -195,7 +195,7 @@
     ],
     [
      "Walker",
-     165,
+     166,
      14,
      3,
      1,
@@ -237,7 +237,7 @@
     ],
     [
      "TøKīØ🦠🧠",
-     160,
+     161,
      18,
      3,
      1,
@@ -541,7 +541,7 @@
      1,
      [
       [
-       22,
+       21,
        "MTZ"
       ],
       [
@@ -745,7 +745,7 @@
     ],
     [
      "Fin",
-     85,
+     86,
      5,
      4,
      0,
@@ -1066,7 +1066,7 @@
      0,
      [
       [
-       17,
+       16,
        "mi lidel"
       ],
       [
@@ -1458,6 +1458,27 @@
      ]
     ],
     [
+     "Saz",
+     57,
+     3,
+     5,
+     2,
+     [
+      [
+       15,
+       "Marcos"
+      ],
+      [
+       13,
+       "Cast"
+      ],
+      [
+       12,
+       "Krish"
+      ]
+     ]
+    ],
+    [
      "Gocho",
      56,
      7,
@@ -1479,27 +1500,6 @@
      ]
     ],
     [
-     "Saz",
-     56,
-     3,
-     5,
-     2,
-     [
-      [
-       14,
-       "Marcos"
-      ],
-      [
-       13,
-       "Cast"
-      ],
-      [
-       12,
-       "Krish"
-      ]
-     ]
-    ],
-    [
      "Andy",
      56,
      2,
@@ -1513,27 +1513,6 @@
       [
        22,
        "Keider"
-      ]
-     ]
-    ],
-    [
-     "Eclipsito",
-     55,
-     4,
-     5,
-     2,
-     [
-      [
-       -6,
-       "Makmah"
-      ],
-      [
-       -18,
-       "Bloody"
-      ],
-      [
-       18,
-       "Chuwin"
       ]
      ]
     ],
@@ -1572,6 +1551,27 @@
       [
        16,
        "Adriagner"
+      ]
+     ]
+    ],
+    [
+     "Eclipsito",
+     54,
+     4,
+     5,
+     2,
+     [
+      [
+       -6,
+       "Makmah"
+      ],
+      [
+       -18,
+       "Bloody"
+      ],
+      [
+       18,
+       "Chuwin"
       ]
      ]
     ],
@@ -1967,7 +1967,7 @@
      1,
      [
       [
-       14,
+       13,
        "zafay2"
       ],
       [
@@ -2045,13 +2045,13 @@
     ],
     [
      "mito del coito 🇵🇦",
-     34,
+     33,
      4,
      5,
      1,
      [
       [
-       -19,
+       -18,
        "OG"
       ],
       [
@@ -2108,7 +2108,7 @@
     ],
     [
      "Chuwin",
-     32,
+     31,
      6,
      5,
      1,
@@ -2206,7 +2206,7 @@
        "Tmax Turbo [PN]"
       ],
       [
-       -14,
+       -15,
        "Saz"
       ]
      ]
@@ -2907,7 +2907,7 @@
      0,
      [
       [
-       15,
+       16,
        "MaYeuTyK"
       ]
      ]
@@ -4676,7 +4676,7 @@
      0,
      [
       [
-       -17,
+       -16,
        "Chuwin"
       ],
       [
@@ -6011,19 +6011,6 @@
      ]
     ],
     [
-     "SINEDITSR",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -15,
-       "sineditar"
-      ]
-     ]
-    ],
-    [
      "SNK🇻🇪",
      0,
      1,
@@ -6357,7 +6344,7 @@
      0,
      [
       [
-       -17,
+       -16,
        "1200"
       ]
      ]
@@ -6443,7 +6430,7 @@
      0,
      [
       [
-       -14,
+       -13,
        "Masino"
       ]
      ]
@@ -7412,9 +7399,6 @@
   "Ruvick": [
    835
   ],
-  "SINEDITSR": [
-   831
-  ],
   "Sin Limites": [
    837,
    841
@@ -7510,7 +7494,7 @@
  "fin": "2026-12-28T16:00:00Z",
  "historico": {
   ".SosaATR": 953,
-  "1200": 1103,
+  "1200": 1079,
   "123 🇦🇲": 989,
   "19": 1026,
   "19 FLEIVA WACK": 1140,
@@ -7568,7 +7552,7 @@
   "Apertickz": 981,
   "Apolo": 988,
   "Ariaxer": 936,
-  "Artezzy": 905,
+  "Artezzy": 906,
   "Arven": 962,
   "Asika": 1029,
   "Assuan": 1072,
@@ -7883,19 +7867,19 @@
   "Koppakidd": 999,
   "Korey": 944,
   "Koshi🇨🇱": 976,
-  "Kourier": 1122,
+  "Kourier": 1123,
   "Kravitz": 959,
-  "Krish": 770,
+  "Krish": 782,
   "Kronos": 992,
   "Krtman": 1004,
   "Kun Z": 998,
-  "Kuni": 1059,
+  "Kuni": 1060,
   "Kusoh": 979,
   "Kyron": 980,
   "Kyss": 1031,
   "L 🇨🇴": 998,
   "LAST": 1038,
-  "LENIX": 1020,
+  "LENIX": 1021,
   "LEOZ": 993,
   "LEWITO": 950,
   "LGBD": 993,
@@ -7928,7 +7912,7 @@
   "LitKunai": 959,
   "Lizeninn": 1011,
   "Lizzenin 🇦🇷": 986,
-  "Lord Viruzz": 955,
+  "Lord Viruzz": 944,
   "Lover": 1014,
   "Lowen": 969,
   "Luay": 972,
@@ -7957,14 +7941,14 @@
   "MP 🇦🇷": 993,
   "MTZ": 1079,
   "MZK": 994,
-  "MaYeuTyK": 994,
+  "MaYeuTyK": 998,
   "Mad dog": 1000,
   "Magic": 970,
   "Mail O": 969,
   "Majiztral": 1004,
   "Mak Dok": 984,
   "Makiabello": 977,
-  "Makmah": 1122,
+  "Makmah": 1123,
   "Malva": 941,
   "Manolito🇨🇴": 989,
   "Marcos": 1013,
@@ -7989,7 +7973,7 @@
   "MetriOdin": 956,
   "Millonari-O": 954,
   "Milo": 1096,
-  "Miniboy": 934,
+  "Miniboy": 933,
   "Minis": 969,
   "Misterioso": 1026,
   "Mknoli": 1029,
@@ -7998,7 +7982,7 @@
   "Molusco": 1056,
   "Monamay": 977,
   "Monet": 995,
-  "Mosquitrap 🦟": 1143,
+  "Mosquitrap 🦟": 1144,
   "Motera": 1200,
   "Mr.Kude": 987,
   "Musicdum": 933,
@@ -8006,12 +7990,12 @@
   "N1k": 974,
   "NAVAS 🇪🇸": 999,
   "NAW": 976,
-  "NC": 958,
+  "NC": 959,
   "NEXOR": 1028,
   "NITO NANEL 🇵🇪": 961,
   "NONE": 976,
   "NOON🇵🇪": 980,
-  "NXUZ": 1014,
+  "NXUZ": 1015,
   "NYCO": 1012,
   "NZ": 1031,
   "Nain sdp": 991,
@@ -8071,7 +8055,7 @@
   "Pipe": 919,
   "Pipelindo": 1001,
   "Playazo12": 994,
-  "Player": 1024,
+  "Player": 1025,
   "Polosport": 1030,
   "Pomberito": 1116,
   "Poxe": 935,
@@ -8124,7 +8108,6 @@
   "SDK": 991,
   "SGB": 1051,
   "SHULIOT": 1000,
-  "SINEDITSR": 976,
   "SINTEXT": 955,
   "SKONE 🇪🇸": 975,
   "SNE": 976,
@@ -8140,7 +8123,7 @@
   "Saiko": 1024,
   "Sainos": 1134,
   "Saito": 1010,
-  "Sakro": 1072,
+  "Sakro": 1073,
   "Salmón": 989,
   "Sami": 1052,
   "Sankabel": 950,
@@ -8149,13 +8132,13 @@
   "Saz": 1060,
   "Scot": 902,
   "Scritura": 923,
-  "Senticide": 1036,
+  "Senticide": 1037,
   "Sentpa": 976,
   "Sexo": 1000,
   "Shadow": 770,
   "Shaggy 🇵🇷": 1023,
   "Shitka": 975,
-  "Siaek": 948,
+  "Siaek": 973,
   "SikoV": 978,
   "Simon": 976,
   "Sin Limites": 943,
@@ -8169,7 +8152,7 @@
   "Sol 2da 🇵🇪": 972,
   "Sombra": 1002,
   "Soneto": 996,
-  "Sosa": 995,
+  "Sosa": 998,
   "Soulb": 1048,
   "Spartan": 975,
   "Status": 1008,
@@ -8189,12 +8172,12 @@
   "Tenor": 1073,
   "Teo": 967,
   "Terry": 1039,
-  "Thaniel": 1011,
+  "Thaniel": 1012,
   "Tiago Context 🇦🇷": 968,
   "Tiagoms": 990,
   "Tier": 984,
   "Tizi": 973,
-  "Tmax Turbo [PN]": 857,
+  "Tmax Turbo [PN]": 856,
   "Tony": 1034,
   "Toretto Mexicano": 988,
   "Tormenta 🇦🇷": 997,
@@ -8251,7 +8234,7 @@
   "ZASKO 🇪🇸": 976,
   "ZBK": 988,
   "ZEKROM": 980,
-  "Zaamei": 1008,
+  "Zaamei": 1009,
   "ZackChess": 969,
   "Zafeyn": 1128,
   "Zafka": 993,
@@ -8280,7 +8263,7 @@
   "atari": 977,
   "beneroo": 997,
   "benjadsantis": 994,
-  "black live": 935,
+  "black live": 936,
   "blackstar27": 976,
   "boemico": 1041,
   "cardozo": 990,
@@ -8306,7 +8289,7 @@
   "ikonoxx": 908,
   "izxans": 997,
   "j.nibbana": 1024,
-  "jazi": 997,
+  "jazi": 994,
   "joven she long": 976,
   "kata lyrical 🇨🇱": 1039,
   "kychi": 951,
@@ -8324,7 +8307,7 @@
   "melomaniaco": 914,
   "melztube": 987,
   "mesaleelsemenrosa": 976,
-  "mi lidel": 982,
+  "mi lidel": 981,
   "mito del coito 🇵🇦": 1046,
   "nebu": 1023,
   "nemmii_as": 991,
@@ -11066,15 +11049,6 @@
    0,
    0
   ],
-  "SINEDITSR": [
-   2750,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0
-  ],
   "Sin Limites": [
    0,
    0,
@@ -11388,7 +11362,6 @@
   "Rbk": 1875,
   "Rodas": 6825,
   "Ruvick": 1875,
-  "SINEDITSR": 2750,
   "Sin Limites": 3688,
   "Snow": 2625,
   "Soulb": 33038,
