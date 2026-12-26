@@ -139,6 +139,25 @@ def guardar(mensaje):
     return 0
 
 
+def empujar(veces=4):
+    """Sube `main`. Si alguien publicó en el medio, suma lo suyo y prueba de nuevo: la corrida tarda unos 8 minutos y el ciclo
+    publica cada media hora (26/12/2026: un commit de la página en ese rato tiró la subida entera). Sin forzar nada nunca.
+    `False` si lo que entró tocó grabador/: esa mezcla no la probó nadie."""
+    for i in range(veces):
+        if git('push', '-q', 'origin', 'main', ok=True) is not None:
+            return True
+        antes = git('rev-parse', 'origin/main')
+        git('fetch', '-q', 'origin', 'main')
+        if git('rev-parse', 'origin/main') == antes:     # no fue por eso: que se vea el error de verdad
+            git('push', '-q', 'origin', 'main')
+            return True
+        if git('diff', '--name-only', antes, 'origin/main', '--', CARPETA):
+            return False
+        git(*QUIEN, 'merge', '--no-edit', '-q', 'origin/main')
+    git('push', '-q', 'origin', 'main')
+    return True
+
+
 def subir():
     cambia = esperando()
     if not cambia:
@@ -164,7 +183,9 @@ def subir():
     if por:
         print('🌙 grabador: se prendió algo mientras probaba: %s' % por)
         return 0
-    git('push', '-q', 'origin', 'main')
+    if not empujar():
+        print('🌙 grabador: main cambió en grabador/ mientras probaba: lo probado ya no es lo que subiría. Sigue esperando')
+        return 0
     git('push', '-q', 'origin', '--delete', RAMA, ok=True)
     print('🌙 grabador: %d archivos subidos, Railway lo reinicia ahora' % len(cambia))
     return 0
