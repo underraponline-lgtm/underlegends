@@ -81,6 +81,29 @@ def numeros(api, m, tok):
     return {}
 
 
+#: 👤 lo de la CUENTA y no de un post (Dlx, 26/12/2026: «más de 100 personas visitaron nuestro perfil… otros le hicieron mucho clic a
+#: nuestro link»). De a una: si Instagram cambia una, las demás siguen
+PERFIL = ('profile_views', 'profile_links_taps', 'website_clicks', 'reach', 'views', 'accounts_engaged')
+TRAMOS = {'d7': (7, 0), 'd7_antes': (14, 7), 'd28': (28, 0)}
+
+
+def perfil(api, ig, tok, ahora, pide=requests.get):
+    """{tramo: {métrica: número}}. Lo que no contesta no está: sin dato no es cero."""
+    out = {}
+    for t, (a, b) in TRAMOS.items():
+        for m in PERFIL:
+            try:
+                r = pide('%s/%s/insights' % (api, ig), timeout=30, params={
+                    'metric': m, 'period': 'day', 'metric_type': 'total_value', 'access_token': tok,
+                    'since': int((ahora - dt.timedelta(days=a)).timestamp()), 'until': int((ahora - dt.timedelta(days=b)).timestamp())})
+                v = ((r.json().get('data') or [{}])[0].get('total_value') or {}).get('value') if r.status_code == 200 else None
+            except (requests.RequestException, ValueError):
+                v = None
+            if isinstance(v, int):
+                out.setdefault(t, {})[m] = v
+    return out
+
+
 def _fecha(t):
     try:
         x = dt.datetime.fromisoformat(str(t).replace('Z', '+00:00').replace('+0000', '+00:00'))
@@ -136,6 +159,7 @@ def main():
     r = requests.get('%s/%s' % (SI.API, SI.IG), params={'fields': 'username,followers_count,follows_count,media_count',
                                                          'access_token': tok}, timeout=60)
     cuenta = r.json() if r.status_code == 200 else {}
+    pf = perfil(SI.API, SI.IG, tok, ahora)
     filas, reusadas = [], 0
     for m in publicaciones(SI.API, SI.IG, tok):
         n = reusable(m, antes, ahora)
@@ -147,7 +171,7 @@ def main():
             'id': m['id'], 't': m.get('timestamp'), 'tipo': m.get('media_product_type') or m.get('media_type'),
             'formato': m.get('media_type'), 'link': m.get('permalink'), 'texto': (m.get('caption') or '')[:300],
             'likes': m.get('like_count'), 'comentarios': m.get('comments_count'), 'metricas': bool(n)}, **n))
-    datos = {'leido': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'cuenta': cuenta, 'posts': filas}
+    datos = {'leido': dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'), 'cuenta': cuenta, 'perfil': pf, 'posts': filas}
 
     SC.sesion().put('%s/objects/%s' % (SC.API, CLAVE), data=json.dumps(datos, ensure_ascii=False).encode(),
                     headers={'Content-Type': 'application/json'}, timeout=60)
@@ -160,7 +184,7 @@ def main():
     print('estadisticas: %d publicaciones (%d reels) · %s seguidores · vistas: total %d, mediana %s · %d con métricas%s' % (
         len(filas), sum(1 for f in filas if f['tipo'] == 'REELS'), cuenta.get('followers_count', '?'), sum(vistas),
         int(statistics.median(vistas)) if vistas else '?', sum(1 for f in filas if f['metricas']),
-        (' (%d de la lectura anterior)' % reusadas) if reusadas else ''))
+        (' (%d de la lectura anterior)' % reusadas) if reusadas else '') + (' · con el perfil' if pf else ' · sin el perfil'))
 
 
 def _auto():
@@ -184,6 +208,13 @@ def _auto():
     assert reusable(dict(viejo, timestamp=iso(dom - dt.timedelta(days=5))), antes, dom) is None
     assert reusable({'id': 'b', 'timestamp': viejo['timestamp']}, antes, dom) is None
     assert reusable(viejo, {}, dom) is None
+    class R:
+        def __init__(self, c, v): self.status_code, self.v = c, v
+        def json(self): return {'data': [{'total_value': {'value': self.v}}]}
+    dice = lambda u, params, timeout: R(400, None) if params['metric'] == 'website_clicks' else R(200, (params['until'] - params['since']) // 86400)
+    q = perfil('x', '1', 't', dom, dice)
+    assert q['d7']['profile_views'] == 7 and q['d28']['reach'] == 28 and q['d7_antes']['views'] == 7 and 'website_clicks' not in q['d7'], q
+    assert perfil('x', '1', 't', dom, lambda *a, **k: R(500, None)) == {}
     print('ok · ig_estadisticas')
 
 
