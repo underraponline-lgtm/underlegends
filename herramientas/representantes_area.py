@@ -4,6 +4,7 @@
     python herramientas/representantes_area.py                    qué haría, sin tocar nada
     python herramientas/representantes_area.py --aplicar          la crea CERRADA: sólo la ve la Directiva
     python herramientas/representantes_area.py --aplicar --abrir  además la ven los del rol 「🏳️」Representante
+    python herramientas/representantes_area.py --aplicar --mensaje  publica el mensaje de «empieza-aqui», o edita el que ya está
 
 Dlx, 26/12/2026: *«si puedes haz una categoría de eso con todos los canales necesarios»* y *«necesito a los
 representantes»*: es para quien habla por su servidor, sea o no el dueño. El rol ya existía.
@@ -30,6 +31,25 @@ CANALES = (
     ('🔊 Reunión representantes', 2, False, None),
 )
 ETIQUETAS = (('Idea', '💡'), ('Problema', '🐛'), ('Duda del bot', '🛠️'), ('Hecho', '✅'))
+
+
+def mensaje(canal):
+    """🐉 El de «empieza-aqui», con las piezas del dragón. `canal(nombre)` → su mención. El título es de Dlx (26/12/2026).
+
+    🔑 Y EL TONO TAMBIÉN: *«hacer sentir a todos como que estemos trabajando en lo mismo… no que simplemente sea: ayúdeme a la
+    Liga Global, que es nuestra»*. Se habla de las comunidades de ellos y de lo que hacemos juntos; la Liga no se nombra."""
+    import carteles_dragon as CD
+    r = CD._r
+    piezas = [
+        CD._im('p_reps', 'Mejoremos juntos'), CD._im('t_reps', 'Nuestras comunidades'),
+        CD._t('Aquí estamos quienes **llevamos cada comunidad**. Lo que le sirve a una, le puede servir a todas 🤝'),
+        r('micro_a', 'Habla con los demás', 'Cómo llenas tus eventos, **qué te funciona** y qué no. ' + canal('chat-representantes')),
+        r('mira_m', 'Que no choquen', 'Deja el **día y la hora** de tus eventos. Si dos caen juntos, se arregla antes. ' + canal('fechas')),
+        r('estrella_p', 'Propón', 'Una idea para todos, algo que **tu servidor necesite** o una duda del bot. Cada cosa en su tema, y se marca al quedar hecha. ' + canal('propuestas')),
+        r('audifonos', 'Reuniones', 'En la voz de aquí abajo. El día se avisa **con tiempo** en el chat.'),
+        CD._im('c_reps', 'La cola del dragón'), CD._t('-# ¿Falta alguien de tu comunidad? Dilo en el chat.')]
+    return {'flags': CD.V2, 'allowed_mentions': {'parse': []},
+            'components': [{'type': 17, 'accent_color': 0x29B298, 'components': piezas}]}
 
 
 def permisos(leer, abrir):
@@ -73,6 +93,17 @@ def main(argv):
         if tipo == 15:
             d['available_tags'] = [{'name': n, 'emoji_name': e, 'moderated': n == 'Hecho'} for n, e in ETIQUETAS]
         pedir('el canal «%s»' % nombre, 'POST', '/guilds/%s/channels' % G, d)
+    if '--mensaje' in argv and cat['id'] != '(nueva)':
+        de = {NA._n(c['name']): c['id'] for c in s.get('%s/guilds/%s/channels' % (NA.API, G), timeout=30).json() if c.get('parent_id') == cat['id']}
+        m = mensaje(lambda n: '<#%s>' % de[NA._n(n)])
+        if '"url": ""' in json.dumps(m) or ':0>' in json.dumps(m):
+            sys.exit('  🔴 falta subir una pieza: python bot/carteles_dragon.py --subir <carpeta con p_reps, t_reps y c_reps>')
+        ca, yo = de['empiezaaqui'], s.get(NA.API + '/users/@me', timeout=30).json()['id']
+        viejo = next((x for x in s.get('%s/channels/%s/messages?limit=20' % (NA.API, ca), timeout=30).json() if x['author']['id'] == yo), None)
+        if viejo:
+            pedir('el mensaje de «empieza-aqui», al día', 'PATCH', '/channels/%s/messages/%s' % (ca, viejo['id']), m)
+        else:
+            pedir('el mensaje de «empieza-aqui»', 'POST', '/channels/%s/messages' % ca, m)
     if not aplicar:
         print('\n(sin --aplicar no toco nada)')
     return 0
