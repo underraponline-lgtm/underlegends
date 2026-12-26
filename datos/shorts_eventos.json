@@ -1029,11 +1029,13 @@
    "t": "2026-12-24T22:08",
    "como": "reintento",
    "run": 51911826292,
-   "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
+   "falla": "salió mal dos veces: el único short, frenado por los revisores (0 por la letra, 1 por el video)",
    "dia": "2026-12-24",
-   "avisado": true,
+   "avisado": false,
    "causa": "frenados",
-   "run1": 51676271515
+   "run1": 51676271515,
+   "res": "mal",
+   "listos": 0
   },
   "1585856397055230064": {
    "t": "2026-12-25T03:07",
@@ -1094,7 +1096,7 @@
   }
  },
  "motor": {
-  "run": 51908688860,
+  "run": 51911826292,
   "sha": "54838a0ba3aecb07d8c7a405ca5d692e5ff1fdda"
  }
 }
