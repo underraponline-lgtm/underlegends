@@ -312,6 +312,9 @@ def hechos(palabras, batallas=(), gente=None, hosts=(), llave=()):
         if x['preg']:
             continue
         cond = bool(_CONDICION.search(t))
+        # 🎤 lo que dice en plena batalla uno de los que están batallando es su rima: «yo doy el pase y meto el gol» no es un cupo
+        if x['q'] and any(b['desde'] <= i <= b['hasta'] and any(x['q'] in map(str, l.get('ids') or []) for l in b['lados']) for b in bs):
+            continue
         sig = fs[n + 1]['txt'] if n + 1 < len(fs) and fs[n + 1]['i'] - x['f'] < 2.5 and not fs[n + 1]['preg'] else ''
         # 🔁 reemplazo: los dos nombres, el que sale y el que entra
         m = None if cond else _CAMBIA.search(t)
@@ -443,6 +446,10 @@ def entrada(palabras, bat, habla, otros=None):
     return out, bs, {str(k): [str(x) for x in v] for k, v in (habla.get('nombres') or {}).items()}, hosts, list(dict.fromkeys(llave))
 
 
+#: debajo de esto no se guarda: en los eventos leídos a mano, lo de menos de .5 que no es un ganador estaba casi todo mal
+SEG_MIN = .5
+
+
 def guardable(hs, bs, gente, llave):
     """Los hechos listos para `datos/`: cada uno con el mensaje de su llave (`m`), la ronda y los lados. 🔒 De alguien que no está en
     la llave (un suplente de la llamada) va su cuenta y no su nombre: el nombre lo pone quien tiene el padrón."""
@@ -451,6 +458,8 @@ def guardable(hs, bs, gente, llave):
     m0 = collections.Counter(b['m'] for b in bs if b['m']).most_common(1)
     out = []
     for h in hs:
+        if h['seg'] < SEG_MIN:
+            continue
         x = {k: h[k] for k in ('t', 'min', 'seg', 'de') if k in h}
         for k in ('a', 'b'):
             n = h.get(k)
@@ -548,6 +557,7 @@ def _self_check():
     ok(H('Se la gana el Magmar en este beat.', 290, q='2') == [] and uno('Se la lleva Magmar.', 290) == ('gano', 'Makmar 🇻🇪', ''),
        'la rima del que está batallando no es el veredicto', H('Se la gana el Magmar en este beat.', 290, q='2'))
     ok(uno('Le falta una a Yinn.', 700) is None and uno('Te deja el cupo, dice.', 700) is None, '«le falta una a X» es una rima que le queda; «te deja el cupo», nadie')
+    ok(H('Yo doy el pase y meto el gol, Yinn.', 500, q='3') == [], 'ni «yo doy el pase y meto el gol»', H('Yo doy el pase y meto el gol, Yinn.', 500, q='3'))
     # las formas de los eventos de verdad (25/12/2026), con nombres inventados
     ok(uno('Magmar se lo lleva.') == ('gano', 'Makmar 🇻🇪', ''), '«X se lo lleva»', H('Magmar se lo lleva.'))
     ok(uno('Magmar avanza a la siguiente ronda.') == ('gano', 'Makmar 🇻🇪', ''), '«X avanza a la siguiente ronda»', H('Magmar avanza a la siguiente ronda.'))
