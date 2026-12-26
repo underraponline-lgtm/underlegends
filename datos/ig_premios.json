@@ -1,0 +1,5 @@
+{
+ "_leeme": "Las láminas de Instagram ya subidas a R2 (`ig/premios/`): los MES AWARDS que cerraron y la portada de cada noche. Lo escribe bot/ig_premios.py en el ciclo y lo lee el motor. Sin `laminas` (o con `mal`) no se publica.",
+ "noche": {},
+ "premios": {}
+}

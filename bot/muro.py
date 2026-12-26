@@ -347,6 +347,32 @@ def resumen_noche(d, llaves, instantes, antes, ahora_pos, tabla):
             'sorpresas': sorpresas[:NOCHE_TOPE]}
 
 
+def campeones_vigentes(r, llaves, tabla):
+    """🏆 La noche `r` ya guardada, con el campeón que HOY tiene cada llave. Pura; sin cambios devuelve la misma `r`.
+
+    26/12/2026: la noche se congela a las 12 PM del día siguiente, y lo que se corregía después no llegaba nunca. La del
+    14/12 (#795) decía «Ganador semifinal 1» con Adriagner en la llave, y la del 15/12 (#798) y la del 18/12 (#811), a otro.
+    Una llave que ya no está, o que quedó sin campeón, deja lo guardado."""
+    cs, nuevo, fuera = [], {}, set()
+    for c in r.get('campeones') or []:
+        L = (llaves or {}).get(str(c.get('ll'))) or (llaves or {}).get(c.get('ll'))
+        hoy = [f[0] for f in (L.get('tabla') or [] if isinstance(L, dict) else []) if len(f) > 1 and f[1] == 'Campeón']
+        antes = [q[0] for q in c.get('quien') or []]
+        if hoy and hoy != antes:
+            por = {_norm(n): n for n in hoy}
+            for n in antes:                              # el mismo con otra escritura cambia de nombre; otro, sale
+                if n not in hoy:
+                    nuevo[n] = por.get(_norm(n)) if _norm(n) else None
+                    fuera.add(n)
+            c = dict(c, quien=[[n, k_de(n, tabla) or ''] for n in hoy])
+        cs.append(c)
+    if cs == (r.get('campeones') or []):
+        return r
+    so = [dict(s, n=nuevo[s['n']], k=k_de(nuevo[s['n']], tabla) or '') if s.get('n') in fuera else s
+          for s in r.get('sorpresas') or [] if s.get('n') not in fuera or nuevo.get(s['n'])]
+    return dict(r, campeones=cs, sorpresas=so)
+
+
 def noches(guardado, ahora, fuentes, tabla):
     """`(publicaciones, noche_antes, noches)`: el resumen de las últimas noches, con lo que hay que guardar. Si algo
     falla, nada: nunca frena el muro."""
@@ -361,7 +387,7 @@ def noches(guardado, ahora, fuentes, tabla):
             r = resumen_noche(d, fuentes.get('llaves'), fuentes.get('instantes'), antes.get('pos'), pos, tabla)
             if r:
                 viejas[d.isoformat()] = r
-        viejas = dict(sorted(viejas.items())[-NOCHES_GUARDA:])
+        viejas = {q: campeones_vigentes(r, fuentes.get('llaves'), tabla) for q, r in sorted(viejas.items())[-NOCHES_GUARDA:]}
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ el muro sin el resumen de la noche (%s)' % str(e)[:80])
     return list(viejas.values()), antes, viejas
@@ -1253,6 +1279,15 @@ def _self_check():
        and '2026-11-08' in ng2 and 'resnoche' not in DE_ALGUIEN and 'ks' not in its[0],
        'a las 12 PM se guarda cómo empieza la noche nueva y la de ayer queda; no lleva `ks`: no avisa a los seguidores')
     ok(id_de(dict(r, part=99)) == id_de(r), 'el resumen que se rehace sigue siendo la misma publicación')
+    # 🏆 una noche ya guardada toma el campeón que hoy tiene la llave (26/12/2026, la #795)
+    rv = dict(r, campeones=[dict(r['campeones'][0], quien=[['Ganador semifinal 1', '']]), r['campeones'][1]],
+              sorpresas=[{'n': 'Ganador semifinal 1', 'k': '', 'que': 'debut', 'ev': 'K.O.M'}, r['sorpresas'][1]])
+    _i, _a, n3 = noches({'noches': {'2026-11-08': rv}}, dt.datetime(2026, 11, 20, 18, tzinfo=dt.timezone.utc), f6, tb)
+    v3 = n3['2026-11-08']
+    ok(v3['campeones'][0]['quien'] == [['Bea', 'bea']] and [s['n'] for s in v3['sorpresas']] == ['Eli'] and id_de(v3) == id_de(rv)
+       and campeones_vigentes(r, ll, tb) is r and campeones_vigentes(rv, {}, tb) is rv
+       and campeones_vigentes(rv, {11: dict(ll['11'], tabla=[['X', 'Subcampeón', 1]])}, tb) is rv,
+       'una noche guardada toma el campeón vigente de la llave; sin llave o sin campeón, queda lo que estaba')
 
     # 🔄 lo de bot/muro_solos.py, ya dentro del muro (15/11/2026)
     lun = [{'tipo': 'svlunes', 't': '2026-11-09T16:20:00Z', 'sv': s, 'sem': '2026-11-09', 'x': 2} for s in ('FFA', 'SR', 'DDF')]

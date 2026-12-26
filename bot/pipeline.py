@@ -1469,6 +1469,10 @@ def _lo_barato(correr):
         paso('2b8d', 'los MES AWARDS')
         if not corre(['bot/mes_awards.py', '--aplicar'], callado=True, mostrar=('🏆', '⚠️', '✅')):
             print('      ⚠️ los MES AWARDS fallaron: queda lo de la corrida anterior')
+        # 📸 y sus láminas de Instagram (`bot/ig_premios.py`, 26/12/2026): sólo cuando un mes o una gala acaba de cerrar. Las
+        # publica el motor, si `premios_mes` está prendido. Nunca frena el ciclo
+        if not corre(['bot/ig_premios.py', '--ciclo', 'premios'], callado=True, mostrar=('📸', '⚠️')):
+            print('      ⚠️ las láminas de los MES AWARDS fallaron: se reintentan en la próxima corrida')
     # ── 2b8e · 📊 las semanas, para compararlas en el Dashboard (`bot/semanas.py`, Dlx 18/10/2026: «comparar actividad,
     # gente y mejoras de gente o peores… con otras semanas»): la actividad, la gente y la foto del ranking de cada lunes.
     # Después de los pools. Nunca frena el ciclo
@@ -1706,6 +1710,10 @@ def _lo_barato(correr):
     if correr:
         paso('2c', 'la web')
         corre(['bot/subir_web.py', '--aplicar'], callado=False)
+        # 📸 la portada de «Las noches de ayer» para Instagram (`bot/ig_premios.py`, 26/12/2026), después de `datos/muro.json`: una
+        # vez por noche, y otra sólo si cambió algo de lo que se ve. Nunca frena el ciclo
+        if not corre(['bot/ig_premios.py', '--ciclo', 'noche'], callado=True, mostrar=('📸', '⚠️')):
+            print('      ⚠️ la portada de la noche falló: se reintenta en la próxima corrida')
         # ── 2c2 · el aviso de cada evento, al día ─────────────────────────
         # 🔑 Dlx, 07/10/2026 («dale, me gusta», «añade nivel de intensidad»): el aviso sale al cargar el evento, cuando
         # el ranking todavía no se rehízo; acá, después del ranking, las insignias y Publicaciones (2c), se le suma lo

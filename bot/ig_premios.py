@@ -1,16 +1,28 @@
 # -*- coding: utf-8 -*-
-"""📸 LAS IMÁGENES DE INSTAGRAM DE LOS MES AWARDS Y DEL MURO (26/12/2026). Todavía NO se publican solas.
+"""📸 LAS IMÁGENES DE INSTAGRAM DE LOS MES AWARDS Y DEL MURO (26/12/2026). Este programa dibuja y sube; publica el motor.
 
     python bot/ig_premios.py --mes 2026-11 [--dir A|B] [--sv FFA,CH]   las láminas de ese mes en .cache/ig_premios/
     python bot/ig_premios.py --gala t1 [--dir A|B]                     las de la gala de la temporada, cuando cierre
     python bot/ig_premios.py --muro 2026-12-25 [--dir A|B]             lo que pasó esa noche en toda la Liga
     python bot/ig_premios.py --peor                                    los peores casos de las cuatro
     python bot/ig_premios.py --salida <carpeta>                        con cualquiera de las de arriba: dónde dejarlas
+    python bot/ig_premios.py --ciclo premios|noche                     lo del ciclo (pasos 2b8d y 2c): dibuja lo que cambió y lo sube
+    python bot/ig_premios.py --ensayo <carpeta> 2026-11 2026-12-25     lo mismo, a una carpeta: ni sube ni toca datos/
     python bot/ig_premios.py --auto                                    el self-check (sin navegador ni red)
 
 QUÉ HACE FALTA CUBRIR. Hasta hoy los MES AWARDS y el muro no salían en Instagram: el calendario (`instagram_calendario.py`, en el
 repo privado `motor`) publica reels, «La semana en la Liga» y «Las noches de ayer», y los dos quedaron pendientes el 26/11/2026
 porque no tenían imagen. Son todas de 1080×1350 (4:5): Instagram corta un carrusel entero a la medida de la primera.
+
+🔁 EN EL CICLO (Dlx eligió la A de las dos el 26/12/2026; la B queda para otras piezas). `correr_ciclo()` dibuja en A, sube los JPEG
+a R2 (`ig/premios/`) y deja las direcciones y el texto en `datos/ig_premios.json`, que es lo único que lee el motor (`premios_ig.py` y
+`noches_carrusel.py`). Se guarda el sello de lo que se ve (`sello()`): si no cambió, ni se abre el navegador.
+  · LOS PREMIOS, cuando el mes o la gala CIERRA (`cerrado` en datos/mes_awards.json), nunca antes: el día 1 a las 6 PM ET no hay
+    ganadores, ABRE la votación. Los de un mes cierran el 4 a las 6 PM ET; los de diciembre y la gala de la T1, el 10 de enero
+  · LA NOCHE, la de ayer, desde que termina (3 AM ET). Los eventos y los campeones salen de la llave de HOY (`noche_de()`)
+🔌 Publicar está apagado hasta que `premios_mes` y `portada_noche` digan true en datos/ig_interruptores.json. Dibujar no: así se ve
+en la nube antes de prenderlo.
+🧹 A los `DIAS_R2` días se borra solo lo de `ig/premios/`, y nada más que eso: en Instagram ya quedó su copia.
 
 DOS DIRECCIONES PARA CADA UNA
   · MES AWARDS **A, el dragón**: el dragón de la casa enroscado en la tarjeta de quien ganó, sobre la escena de ESE servidor hecha
@@ -59,6 +71,9 @@ WEB = 'underlegends.pages.dev'
 ESTIRA = 3.0
 MAX_LAMINAS = 10                                         # lo que deja un carrusel de la API
 MAX_MURO = 6
+#: ☁️ lo que lee el motor, dónde se suben, cuántos días quedan y hasta cuándo se dibujan los premios que cerraron
+MANIFIESTO = os.path.join(BASE, 'datos', 'ig_premios.json')
+R2_PREFIJO, DIAS_R2, DIAS_PREMIOS = 'ig/premios/', 14, 4
 MESES = ('enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre')
 DIAS = ('lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo')
 e = R.e
@@ -155,9 +170,9 @@ def _juntar(ps):
     return out
 
 
-def datos_mes(mes, d=None):
+def datos_mes(mes, d=None, tope=MAX_LAMINAS - 1):
     """Los grupos de láminas de un mes cerrado (o de una gala): `[{sv, nombre, premios}]`. `sv` '' es toda la Liga. Un mes sin
-    cerrar no da nada."""
+    cerrar no da nada. `tope`: los que entran en el carrusel con la portada; el texto los pide todos."""
     import mes_awards as MA
     d = MA.leer() if d is None else d
     if MA.es_temporada(mes):
@@ -179,15 +194,49 @@ def datos_mes(mes, d=None):
     # el que más se movió, primero: los puntos de su rapero del mes
     for sv, ps in sorted(por.items(), key=lambda x: (-max([p['pts'] for p in x[1]] or [0]), x[0])):
         out.append({'sv': sv, 'nombre': K._sv_datos(sv)['nombre'], 'premios': _juntar(ps)})
-    return out[:MAX_LAMINAS - 1]
+    return [g for g in out if g['premios']][:tope]           # un servidor sin ningún ganador que se pueda nombrar no da lámina
 
 
-def datos_muro(dia, noches=None):
-    """Lo de una noche (`noches` de datos/muro.json, el resumen que arma `muro.resumen_noche()`), limpio; `None` si esa noche no
-    hubo ningún campeón con nombre."""
+def noche_de(dia, noches, llaves):
+    """La noche `dia` con los eventos y los campeones que HOY tiene cada llave. Pura.
+
+    ⚠️ LOS MISMOS EVENTOS QUE LOS PODIOS QUE VIENEN DETRÁS (`historias_ig.noches()` del motor: los de `dia` en la llave). El resumen
+    del muro va de 12 PM a 3 AM y se congela al mediodía: en 6 de las 14 noches guardadas el 26/12/2026 no eran los mismos (una
+    llave cargada tarde, una de la madrugada). De ahí queda el orden, y quién subió. Un campeón que todavía es un lugar de la llave
+    («Ganador semifinal 1») lo cambia el de la llave; si ahí también falta, `datos_muro()` lo saltea."""
+    r = (noches or {}).get(dia) or {}
+    evs = {str(n): L for n, L in (llaves or {}).items() if isinstance(L, dict) and L.get('dia') == dia and str(n).isdigit()}
+    if not evs:
+        return r or None
+    orden = [str(c.get('ll')) for c in r.get('campeones') or []]
+    cs, suma = [], {}
+    for n in sorted(evs, key=lambda n: (orden.index(n) if n in orden else len(orden), -int(evs[n].get('participantes') or 0), int(n))):
+        filas = evs[n].get('tabla') or []
+        camp = [f[0] for f in filas if len(f) > 1 and f[1] == 'Campeón']
+        if camp:
+            cs.append({'ev': evs[n].get('nombre') or '', 'sv': evs[n].get('sv') or '', 'll': int(n), 'quien': [[c, ''] for c in camp]})
+        for f in filas:
+            if len(f) > 2 and isinstance(f[2], (int, float)):
+                suma[f[0]] = suma.get(f[0], 0) + f[2]
+    return {'dia': dia, 'eventos': len(evs), 'campeones': cs, 'suben': r.get('suben') or [],
+            'part': sum(int(L.get('participantes') or len(L.get('tabla') or [])) for L in evs.values()),
+            'suman': [{'n': n, 'pts': p} for n, p in sorted(suma.items(), key=lambda x: (-x[1], x[0]))[:9]]}
+
+
+def _llaves():
+    """Las llaves con el nombre de evento que se muestra, como las usa el muro."""
+    import llaves_web as LW
+    import muro as MU
+    return MU.con_nombre_visible(LW.leer())[0]
+
+
+def datos_muro(dia, noches=None, llaves=None):
+    """Lo de una noche (`noches` de datos/muro.json, el resumen que arma `muro.resumen_noche()`, al día con `llaves`), limpio;
+    `None` si esa noche no hubo ningún campeón con nombre."""
     if noches is None:
         noches = R._j(os.path.join(BASE, 'datos', 'muro.json'), {}).get('noches') or {}
-    r = noches.get(dia)
+        llaves = _llaves() if llaves is None else llaves
+    r = noche_de(dia, noches, llaves)
     if not r:
         return None
     evs = []
@@ -585,7 +634,7 @@ def fila_boletos(ps, sv, y, h, tono):
     for i, p in enumerate(ps):
         w = (W - 2 * m - (n - 1) * gap) * pesos[i] / sum(pesos) if n > 1 else 330
         if n > 2:                                           # con tres, el papel es angosto: «48.250 puntos», sin «… en 9 eventos»
-            p = dict(p, dato=re.split(r' en | · ', p['dato'])[0], titulo=re.sub(r' (del mes|de la temporada)$', '', p['titulo']))
+            p = dict(p, dato=re.split(r' en | de participación| · ', p['dato'])[0], titulo=re.sub(r' (del mes|de la temporada)$', '', p['titulo']))
         s += boleto(p, sv, x, y + (3 if i % 2 else 0), w, h, (-1.1, .9, -.7)[i % 3], tono)
         x += w + gap
     return s
@@ -1036,14 +1085,25 @@ def dibujar(laminas, carpeta, prefijo, tipo='png'):
 
 
 def texto_mes(mes, d=None):
-    """El texto de la publicación."""
-    gs = datos_mes(mes, d)
+    """El texto de la publicación: los ganadores de verdad y qué ganaron. Nombra a todos los servidores, también a los que no
+    entraron en las láminas. Los hashtags los pone el motor."""
+    gs = datos_mes(mes, d, tope=99)
+    if not gs:
+        return ''
     m, a = nombre_mes(mes)
     ls = ['🏆 MES AWARDS · %s' % ('%s %s' % (m, a)).strip(), '']
-    for g in gs:
-        p = g['premios'][0]
-        ls.append('%s: %s' % (g['nombre'] if g['sv'] else p['titulo'], p['n']))
-    return '\n'.join(ls + ['', 'Todos los ganadores en %s' % WEB])[:2100]
+    liga, svs = [p for g in gs if not g['sv'] for p in g['premios']], [g for g in gs if g['sv']]
+    if liga:                                                # la gala: los cuatro primeros con nombre, y cuántos más hay
+        ls += ['Lo mejor del freestyle de la Liga Global en toda la temporada:' if not a else 'Lo mejor del freestyle de la Liga Global este mes:', '']
+        ls += ['🏆 %s: %s' % (p['titulo'], p['n']) for p in liga[:4]]
+        ls += ['', 'Y %d premios más en las láminas. Desliza 👉' % (len(liga) - 4) if len(liga) > 4 else 'Desliza para verlos 👉', '']
+    if svs:
+        ls += ['Lo mejor del freestyle del mes en cada servidor de la Liga Global. El rapero del mes:', '']
+        for g in svs:
+            p = g['premios'][0]
+            ls.append('🎤 %s: %s%s' % (g['nombre'], p['n'], '' if p['cat'] == 'rapero' else ' (%s)' % p['titulo'].lower()))
+        ls += ['', 'Desliza para ver los demás premios de cada uno 👉', '']
+    return '\n'.join(ls + ['Todos los ganadores en %s' % WEB])[:1950]
 
 
 def texto_muro(dia, noches=None):
@@ -1053,6 +1113,179 @@ def texto_muro(dia, noches=None):
     ls = ['🧱 %s %s · %s' % (titular(M) + (fecha_larga(dia),)), '']
     ls += ['🏆 %s · %s' % (x['n'], x['ev']) for x in M['evs']]
     return '\n'.join(ls + ['', 'El ranking entero en %s' % WEB])[:2100]
+
+
+# ── en el ciclo ─────────────────────────────────────────────────────────────────────────
+def leer_manifiesto(ruta=None):
+    d = R._j(ruta or MANIFIESTO, {})
+    return {'premios': dict(d.get('premios') or {}), 'noche': dict(d.get('noche') or {})}
+
+
+def sello(datos):
+    """La huella de lo que se ve: los datos, de qué tarjeta sale cada cara, el color y el nombre de cada servidor y el dibujo."""
+    if 'dib' not in _C:
+        h = hashlib.sha1()
+        for f in (os.path.abspath(__file__), DD.__file__):
+            with io.open(f, encoding='utf-8') as x:           # como texto: el fin de línea de Windows no es otro dibujo
+                h.update(x.read().encode())
+        _C['dib'] = h.hexdigest()[:12]
+    import noche as NO
+    inv = _C.setdefault('inv', R._j(os.path.join(BASE, 'datos', 'cartas_r2.json'), {}))
+    gente, svs = set(), set()
+
+    def ver(x):
+        if isinstance(x, dict):
+            svs.add(x.get('sv') or '')
+            gente.update(q for q in x.get('quien') or [] if isinstance(q, str))
+            for v in x.values():
+                ver(v)
+        elif isinstance(x, list):
+            for v in x:
+                ver(v)
+    ver(datos)
+    todo = [datos, _C['dib'], sorted([q, sorted((inv.get(NO.clave(q)) or {}).items())] for q in gente),
+            [[s, K._sv_datos(s)['color'], K._sv_datos(s)['nombre']] for s in sorted(svs)]]
+    return hashlib.sha1(json.dumps(todo, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def ayer(ahora):
+    """La noche que se publica hoy, o None mientras no terminó (3 AM ET, como el muro). Pura."""
+    import muro as MU
+    et = ahora.astimezone(MU._et())
+    return None if et.hour < MU.NOCHE_TERMINA_H else (et.date() - dt.timedelta(days=1)).isoformat()
+
+
+def premios_para(d, ahora):
+    """`[(clave, cerrado)]` de los meses y las galas que cerraron hace `DIAS_PREMIOS` días o menos. Pura."""
+    import mes_awards as MA
+    out = []
+    for grupo in ('galas', 'meses'):
+        for k, x in sorted((d.get(grupo) or {}).items()):
+            t = MA._de_iso(x.get('cerrado')) if x.get('cerrado') else None
+            if t and dt.timedelta(0) <= ahora - t <= dt.timedelta(days=DIAS_PREMIOS):
+                out.append((k, x['cerrado']))
+    return out
+
+
+def _tarea(M, que, k, datos, laminas, carpeta, subir, extra):
+    """Dibuja y sube UNA pieza si cambió. `subir(ruta, clave)` da su dirección pública. True si cambió el manifiesto."""
+    s = sello([datos, extra.get('texto') or ''])
+    if (M[que].get(k) or {}).get('sello') == s:
+        return False
+    hechas = dibujar(laminas(), carpeta, k, 'jpg')
+    todo = ['%s: %s' % (os.path.basename(r), p) for r, ps in hechas for p in ps]
+    # 🔴 una lámina con un texto cortado o encima de otro no se publica: queda dicho y se mira a mano. Una letra chica sí sale (en el
+    # ensayo con los números de octubre, UN dato de 26 premios dejaba a la gala entera sin publicar)
+    mal = [p for p in todo if ': chico (' not in p]
+    if todo and not mal:
+        print('   ⚠️ %s sale con letra chica: %s' % (k, '; '.join(todo[:3])))
+    urls = [] if mal else [subir(r, '%s%s/%s' % (R2_PREFIJO, 'mes' if que == 'premios' else que, os.path.basename(r))) for r, _p in hechas]
+    M[que][k] = dict(extra, sello=s, laminas=urls, **({'mal': mal[:5]} if mal else {}))
+    print('   %s %s de %s: %s' % ('⚠️' if mal else '📸', 'los MES AWARDS' if que == 'premios' else 'la portada', k,
+                                  '%d lámina%s para Instagram' % (len(urls), '' if len(urls) == 1 else 's') if not mal else 'no sale, %s' % '; '.join(mal[:3])))
+    return True
+
+
+def al_manifiesto(M, que, ahora, carpeta, subir, d=None, noches=None, llaves=None):
+    """Lo que toca de `que` ('premios' o 'noche'), dibujado y anotado en `M`. True si `M` cambió. Una pieza que falla no se lleva a
+    las demás, y se intenta de nuevo en la corrida siguiente: su sello no se anota."""
+    import mes_awards as MA
+    cambio = False
+    if que == 'premios':
+        d = MA.leer() if d is None else d
+        tareas = [(k, datos_mes(k, d), lambda k=k: laminas_mes(k, 'A', d), {'cerrado': c, 'texto': texto_mes(k, d)}) for k, c in premios_para(d, ahora)]
+    else:
+        dia = ayer(ahora)
+        x = datos_muro(dia, noches, llaves) if dia else None
+        tareas = [(dia, x, lambda: [('', muro_a(x))], {})] if x else []
+        if dia and not x and M['noche'].pop(dia, None):     # esa noche se quedó sin ningún campeón que se pueda nombrar
+            cambio = True
+    for k, datos, laminas, extra in tareas:
+        if not datos:
+            continue
+        try:
+            cambio = _tarea(M, que, k, datos, laminas, carpeta, subir, extra) or cambio
+        except Exception as x_:                          # noqa: BLE001
+            print('   ⚠️ las imágenes de Instagram de %s: %s' % (k, str(x_)[:90]))
+    # las de hace `DIAS_R2` días se van del manifiesto con sus archivos
+    corte = (ahora - dt.timedelta(days=DIAS_R2)).strftime('%Y-%m-%d')
+    for k in [k for k, v in M[que].items() if (v.get('cerrado') or k)[:10] < corte]:
+        M[que].pop(k)
+        cambio = True
+    return cambio
+
+
+def viejas(objetos, ahora):
+    """Las claves de `[(clave, subida)]` que ya se pueden borrar: de `R2_PREFIJO` y con más de `DIAS_R2` días. Una fecha que no se
+    entiende, o una clave de otra carpeta, no se toca. Pura."""
+    import mes_awards as MA
+    out = []
+    for k, t in objetos:
+        t = MA._de_iso(t) if t else None
+        if k.startswith(R2_PREFIJO) and t and ahora - t > dt.timedelta(days=DIAS_R2):
+            out.append(k)
+    return out
+
+
+def _limpiar(SC, s, ahora):
+    """🧹 Borra de R2 lo viejo de `ig/premios/`. Sólo cuando se subió algo: a lo sumo un par de veces por día."""
+    j = s.get('%s/objects' % SC.API, params={'prefix': R2_PREFIJO, 'per_page': 1000}, timeout=60).json()
+    van = viejas([(o['key'], o.get('last_modified') or o.get('uploaded') or '') for o in j.get('result') or []], ahora)
+    n = sum(SC._ok(s.delete('%s/objects/%s' % (SC.API, k), timeout=60), 'borrar') is not None for k in van)
+    if n:
+        print('   📸 %d láminas viejas de Instagram, fuera de R2' % n)
+
+
+def correr_ciclo(que):
+    """El paso del ciclo. Nunca lo frena: lo que no salga se intenta en la corrida siguiente."""
+    import tempfile
+    import subir_cartas as SC
+    ahora = dt.datetime.now(dt.timezone.utc)
+    M, S = leer_manifiesto(), {}
+
+    def subir(ruta, clave):
+        s = S.setdefault('s', SC.sesion())
+        with open(ruta, 'rb') as f:
+            b = f.read()
+        if SC._ok(s.put('%s/objects/%s' % (SC.API, clave), data=b, headers={'Content-Type': 'image/jpeg'}, timeout=120), clave) is None:
+            raise RuntimeError('R2 no guardó una lámina')
+        return '%s/%s?v=%s' % (SC.PUBLICA, clave, hashlib.sha1(b).hexdigest()[:8])
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        if al_manifiesto(M, que, ahora, tmp, subir):
+            _escribir(M, MANIFIESTO)
+    if S:
+        try:
+            _limpiar(SC, S['s'], ahora)
+        except Exception as x:                           # noqa: BLE001
+            print('   ⚠️ lo viejo de Instagram quedó en R2: %s' % str(x)[:80])
+    return 0
+
+
+def _escribir(M, ruta):
+    with io.open(ruta, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(dict({'_leeme': 'Las láminas de Instagram ya subidas a R2 (`ig/premios/`): los MES AWARDS que cerraron y la portada de cada noche. '
+                                  'Lo escribe bot/ig_premios.py en el ciclo y lo lee el motor. Sin `laminas` (o con `mal`) no se publica.'}, **M),
+                  f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write('\n')
+
+
+def ensayo(carpeta, claves):
+    """🎭 Lo del ciclo a una carpeta, con las direcciones que tendría: ni sube, ni toca `datos/`, ni mira cuándo cerró."""
+    import subir_cartas as SC
+    import mes_awards as MA
+    os.makedirs(carpeta, exist_ok=True)
+    M = {'premios': {}, 'noche': {}}
+    subir = lambda ruta, clave: '%s/%s' % (SC.PUBLICA, clave)  # noqa: E731
+    for k in claves:
+        if len(k) == 10:                                  # una noche: como si fuera el día siguiente a las 6 PM
+            al_manifiesto(M, 'noche', MA.en_et(k[:7], int(k[8:]), 18) + dt.timedelta(days=1), carpeta, subir)
+        else:
+            d = MA.leer()
+            c = ((d.get('galas') or {}).get(k) or (d.get('meses') or {}).get(k) or {}).get('cerrado')
+            if c:
+                al_manifiesto(M, 'premios', MA._de_iso(c), carpeta, subir, d)
+    _escribir(M, os.path.join(carpeta, 'ig_premios.json'))
+    return 1 if any(v.get('mal') for q in M.values() for v in q.values()) else 0
 
 
 # ── los peores casos ────────────────────────────────────────────────────────────────────
@@ -1132,6 +1365,54 @@ def _self_check():
     ok('colores_sv_marca' in fuente and not re.search(r"'(FFA|DDF|SR)'\s*:\s*'#", fuente), 'ningún color de servidor está escrito acá')
     tx = texto_mes('2026-11', d) + texto_muro('2026-12-14', n)
     ok('jug' not in tx.lower() and '—' not in tx and '–' not in tx and 'Soulb' in tx, 'el texto: sin «jugar» y sin rayas largas')
+    ok(tx.startswith('🏆 MES AWARDS · NOVIEMBRE 2026') and '🎤 FFA' not in texto_mes('2026-12', d) and '%s: Ana y Bea' % K._sv_datos('FFA')['nombre'] in tx
+       and texto_mes('2026-12', d) == '', 'el texto dice qué ganó cada uno, y un mes sin cerrar no tiene texto')
+    tg = texto_mes('t1', G)
+    ok('Y %d premios más' % (len(cats) - 4) in tg and tg.count('🏆') == 5 and len(tg) < 1950 and 'jug' not in tg.lower(), 'el de la gala, corto')
+    vac = {'meses': {'2026-11': {'cerrado': 'x', 'cats': {}, 'sv': {'FFA': {'cats': {'rapero': {'nom': [f('Put0')], 'gana': 'Put0'}}}}}}}
+    ok(datos_mes('2026-11', vac) == [] and texto_mes('2026-11', vac) == '', 'un servidor sin ningún nombre que se pueda decir no da lámina')
+    # la noche, con la llave de hoy
+    LL = {'795': {'dia': '2026-12-14', 'nombre': 'CUADRO', 'sv': 'WOF', 'participantes': 8, 'tabla': [['Adriagner', 'Campeón', 5000], ['Ganador batalla 4', 'Subcampeón', 9000]]},
+          '796': {'dia': '2026-12-14', 'nombre': 'OTRA', 'sv': 'FFA', 'participantes': 20, 'tabla': [['Ganador batalla 4', 'Campeón', 1]]},
+          '797': {'dia': '2026-12-15', 'nombre': 'DESPUÉS', 'sv': 'DDF', 'tabla': [['Otro', 'Campeón', 1]]}}
+    n['2026-12-14']['campeones'][0]['ll'] = 795
+    M2 = datos_muro('2026-12-14', n, LL)
+    ok([x['n'] for x in M2['evs']] == ['Adriagner'] and M2['eventos'] == 2 and M2['hechos'][0][0] == '28' and M2['hechos'][1] == ('+5.000', 'Adriagner, quien más sumó'),
+       'la portada: el campeón que hoy tiene la llave, los eventos de ese día, y un lugar sin llenar se saltea')
+    # el ciclo, sin navegador ni red
+    et = lambda s: dt.datetime.fromisoformat(s + '-05:00')                                                   # noqa: E731
+    ok(ayer(et('2026-12-26T02:30')) is None and ayer(et('2026-12-26T18:00')) == '2026-12-25', 'la noche se dibuja cuando terminó')
+    ok(premios_para(d, et('2026-12-04T18:30')) == [('2026-11', '2026-12-04T23:00:00Z')] and premios_para(d, et('2026-12-04T17:59')) == []
+       and premios_para(d, et('2026-12-20T18:30')) == [] and premios_para(d, et('2027-01-01T18:30')) == [], 'los premios, sólo al cerrar: ni el día 1, ni los de hace semanas')
+    ok([k for k, _c in premios_para(dict(d, galas=G['galas'], meses={'2026-12': {'cerrado': '2027-01-10T23:05:00Z'}}), et('2027-01-10T18:30'))] == ['t1', '2026-12'],
+       'el 10 de enero cierran la gala y los de diciembre')
+    global dibujar
+    veces, de_verdad = [], dibujar
+    try:
+        dibujar = lambda ls, c, p, t='png': veces.append(p) or [(os.path.join(c, '%s%s.jpg' % (p, '_' + k if k else '')), ['se pisan'] if p == 'malo' else []) for k, _h in ls]  # noqa: E731
+        mf = {'premios': {}, 'noche': {}}
+        va = lambda: al_manifiesto(mf, 'noche', et('2026-12-15T18:00'), 'x', lambda r, k: 'U/' + k, noches=n, llaves=LL)   # noqa: E731
+        a = va()
+        b = va()
+        LL['796']['tabla'][0][0] = 'Zafeyn'
+        c = va()
+        ok(a and not b and c and veces == ['2026-12-14'] * 2 and mf['noche']['2026-12-14']['laminas'] == ['U/ig/premios/noche/2026-12-14.jpg'],
+           'sin cambios no se abre el navegador; con otro campeón, se pisa la misma lámina')
+        ok(al_manifiesto(mf, 'premios', et('2026-12-04T18:30'), 'x', lambda r, k: 'U/' + k, d=d) and mf['premios']['2026-11']['cerrado'] == '2026-12-04T23:00:00Z'
+           and [u.split('/')[-1] for u in mf['premios']['2026-11']['laminas']] == ['2026-11_portada.jpg', '2026-11_ddf.jpg', '2026-11_ffa.jpg'], 'los premios, con la portada primero')
+        x = {'premios': {}, 'noche': {}}
+        _tarea(x, 'noche', 'malo', [], lambda: [('', '')], 'x', lambda r, k: 1 / 0, {})
+        ok(x['noche']['malo']['laminas'] == [] and x['noche']['malo']['mal'], 'una lámina que no pasa la medida no se sube')
+        dibujar = lambda ls, c, p, t='png': [(os.path.join(c, 'z.jpg'), ['chico (6.2): 39 puntos'])]          # noqa: E731
+        _tarea(x, 'noche', 'chica', [], lambda: [('', '')], 'x', lambda r, k: 'U', {})
+        ok(x['noche']['chica']['laminas'] == ['U'], 'una letra chica no deja sin publicar a todos')
+        roto = {'premios': {}, 'noche': {}}
+        ok(not al_manifiesto(roto, 'noche', et('2026-12-15T18:00'), 'x', lambda r, k: 1 / 0, noches=n, llaves=LL) and roto['noche'] == {}, 'si R2 falla no se anota, y se reintenta')
+        ok(al_manifiesto(mf, 'noche', et('2027-01-05T18:00'), 'x', None, noches={}, llaves={}) and mf['noche'] == {}, 'a los %d días sale del manifiesto' % DIAS_R2)
+    finally:
+        dibujar = de_verdad
+    ok(viejas([('ig/premios/noche/a.jpg', '2026-12-01T00:00:00Z'), ('ig/premios/noche/b.jpg', '2026-12-25T00:00:00Z'), ('ig/noche/c.jpg', '2026-01-01T00:00:00Z'),
+               ('ig/premios/noche/d.jpg', '')], et('2026-12-26T18:00')) == ['ig/premios/noche/a.jpg'], 'de R2 se borra sólo lo viejo de ig/premios/')
     print('   %s' % ('todo bien' if not mal else '%d mal' % mal))
     return 1 if mal else 0
 
@@ -1140,6 +1421,10 @@ def main():
     arg = lambda k, x=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv and sys.argv.index(k) + 1 < len(sys.argv) else x   # noqa: E731
     if '--auto' in sys.argv:
         return _self_check()
+    if arg('--ciclo') in ('premios', 'noche'):
+        return correr_ciclo(arg('--ciclo'))
+    if arg('--ensayo'):
+        return ensayo(arg('--ensayo'), sys.argv[sys.argv.index('--ensayo') + 2:])
     dirs = [arg('--dir')] if arg('--dir') else ['A', 'B']
     carpeta, solo = arg('--salida', CACHE), arg('--sv')
     hechas = []

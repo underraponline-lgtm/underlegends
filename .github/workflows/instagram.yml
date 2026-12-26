@@ -12,11 +12,11 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: ver (no publica) · estadisticas (sólo lee los números de cada publicación, a R2) · reel · semana · noches · fijados (publica eso ya) · probar_historias (¿la cuenta puede? arma una y NO la publica) · historia_… (publica esa historia ya) · probar_imagen / historia_imagen (UNA imagen de nuestro R2 como historia, con su dirección en `url`; probar_imagen NO publica) · comentarios (permisos y cuántos hay; no responde) · borradores (guarda qué respondería; no publica) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
+        description: ver (no publica) · estadisticas (sólo lee los números de cada publicación, a R2) · reel · semana · noches · premios (los MES AWARDS ya cerrados; pide `premios_mes`) · fijados (publica eso ya) · probar_historias (¿la cuenta puede? arma una y NO la publica) · historia_… (publica esa historia ya) · probar_imagen / historia_imagen (UNA imagen de nuestro R2 como historia, con su dirección en `url`; probar_imagen NO publica) · comentarios (permisos y cuántos hay; no responde) · borradores (guarda qué respondería; no publica) · cuentas · afiches · plazas · imagenes · envios · probar (leen la lista privada; afiches, plazas e imagenes dejan las plazas en la página)
         required: true
         default: ver
         type: choice
-        options: [ver, estadisticas, reel, semana, noches, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, mensajes, probar_mensaje, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
+        options: [ver, estadisticas, reel, semana, noches, premios, fijados, probar_historias, historia_campeon, historia_eventos, historia_video, historia_barra, probar_imagen, historia_imagen, comentarios, mensajes, probar_mensaje, responder, borradores, cuentas, afiches, plazas, imagenes, envios, probar]
       url:
         description: sólo para probar_imagen e historia_imagen · la dirección pública del JPG, ya subido a nuestro R2 (ig/historias/…)
         required: false
