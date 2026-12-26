@@ -55,7 +55,7 @@ COMPAT = '2026-09-16'
 #: ✅ `verificar_dc.js` desde el 28/11/2026 (verificarse en #verificate-aqui): lo importan worker.js y avisos.js
 #: 🎙️ `grabados.js` desde el 28/11/2026 (los eventos grabados con el Premium): lo importan worker.js y avisos.js
 MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js', 'crews.js', 'ligas_vivo.js', 'tienda.js', 'apodo.js', 'setup.js', 'vista.js',
-           'nuevos.js', 'recibidor.js', 'verificar_dc.js', 'ahora.js', 'grabados.js',
+           'lobby_eventos.js', 'nuevos.js', 'recibidor.js', 'verificar_dc.js', 'ahora.js', 'grabados.js',
            # 📬 `buzon.js` y ✅ `verificar_web.js` desde el 28/11/2026 (paso 9: el buzón en hilos y la tabla única de roles)
            'buzon.js', 'verificar_web.js',
            # 🎨🎁 el buzón rehecho (28/11/2026): cómo se ve, los botones que dan algo y sus imágenes de R2. buzon.js los importa
