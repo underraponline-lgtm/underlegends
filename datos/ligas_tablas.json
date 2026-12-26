@@ -19,7 +19,7 @@
   {"liga": "ufl-carimex", "t": "2026-10-10T05:38:27Z", "msg": "1558352996574822432", "canal": "1540456888309784787", "j": 2, "quien": "texto", "filas": [["Last", 15, null], ["Monet", 13, null], ["Emi", 5, null], ["MC Glock", 4, null], ["CRK", 3, null], ["Shaggy", 0, null]]},
   {"liga": "ufl-tricolor", "t": "2026-10-28T21:55:58Z", "msg": "1565121979227570439", "canal": "1540456888309784787", "j": 3, "quien": "texto", "filas": [["Mathias", 7, null], ["Lvel", 7, null], ["Mochi", 6, null], ["Vince", 3, null], ["Ismel", 2, null], ["Pipelindo", 1, null]]}
  ],
- "uso": {"dia": "2026-12-26", "n": 5},
+ "uso": {"dia": "2026-12-26", "n": 6},
  "vistas": {
   "1558352996574822432": "tabla",
   "1560795209175146578_0": "tabla",
