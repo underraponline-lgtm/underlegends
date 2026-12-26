@@ -12,7 +12,7 @@ tenemos»*, y que sólo lo que la IA no sepa quede para una persona.
 
 TRES PARTES, DE LA MÁS BARATA A LA MÁS CARA
 -------------------------------------------
-  1. LAS REGLAS (`reglas_nuevas()`, R27 a R36): donde la prueba ya alcanza, no hace falta una IA. La que más resuelve es
+  1. LAS REGLAS (`reglas_nuevas()`, R27 a R36, y R41 apagada): donde la prueba ya alcanza, no hace falta una IA. La que más resuelve es
      R27: 🔑 LA LLAVE CAMBIÓ DESPUÉS DE LA PREGUNTA. «Opening Especial Pashion 4» (ACAD, 17/12) preguntaba «no dice quién
      ganó» y su mensaje dice «Campeón: OG · Subcampeón: Panchok»: el organizador lo escribió cuando el lector ya no volvía
      a mirar, o con letras que el lector no lee («𝓒𝓪𝓶𝓹𝓮𝓸́𝓷», «1.- Makmah», «Primero: 1200»). Se relee el mensaje.
@@ -224,7 +224,8 @@ def campeon_dicho(lados, camp, sub, nombres_de=lambda did: ()):
 def de_guion(g, sv_de):
     """`(mensaje de la llave, servidor, batalla)` de un `guion.json` del motor, para `datos/grabadas.json`. Pura. `l`: los
     lados; `voz`: en cada lado, las cuentas con su propia pista de voz (`pistas`, rol «mc»: las oyó el grabador; no las
-    que salen de comparar nombres); `g`: el lado que ganó según la llave al grabar; `s`: cuánto duró."""
+    que salen de comparar nombres); `g`: el lado que ganó según la llave al grabar; `s`: cuánto duró; `sup`, si hay: los
+    lados donde el grabador puso a un suplente («entró X por Y»), que no dicen quién es el del nombre (R41)."""
     b = (g or {}).get('batalla') or {}
     ls = [str(x) for x in b.get('nombres') or []]
     if not str(b.get('llave') or '').isdigit() or not ls:
@@ -238,9 +239,10 @@ def de_guion(g, sv_de):
         s = int(float(b.get('hasta') or 0) - float(b.get('desde') or 0))
     except (TypeError, ValueError):
         s = 0
+    sup = [i for i, ps in enumerate((b.get('personas') or [])[:len(ls)]) if any((x or {}).get('suplente') for x in ps or [])]
     return (str(b['llave']), sv_de.get(str(b.get('_servidor') or ''), ''),
-            {'r': b.get('r') or '', 'l': ls, 'voz': voz if any(voz) else [], 'g': gl[0] if len(gl) == 1 else None, 's': s,
-             'c': str(b.get('clip') or '').rsplit('.', 1)[0]})
+            dict({'r': b.get('r') or '', 'l': ls, 'voz': voz if any(voz) else [], 'g': gl[0] if len(gl) == 1 else None, 's': s,
+                  'c': str(b.get('clip') or '').rsplit('.', 1)[0]}, **({'sup': sup} if sup else {})))
 
 
 def _r2():
@@ -307,6 +309,8 @@ def sumar_corrida(g, corrida, guiones, sv_de):
         vieja = next((y for y in L['b'] if y.get('c') == b['c']), None)
         if vieja and not b['voz'] and vieja.get('voz'):
             b['voz'] = vieja['voz']
+            if vieja.get('sup'):
+                b['sup'] = vieja['sup']
         L['b'] = [y for y in L['b'] if y.get('c') != b['c']] + [dict(b, k=corrida)]
     g['vistas'] = sorted(set(g.get('vistas') or []) | {corrida})
 
@@ -604,10 +608,13 @@ def reglas_nuevas(ps, C):
             por = conflicto_sin_nada(nom, nuevo, mv.group(1), C['por_id'], C['svs_de'], C['miembro'], C['anotado']) if mv else ''
             if por:
                 si(p, D.YA_NO, 'R35', por)
-        elif t == 'Nombre desconocido' and PARECIDO_CON_PRUEBA:
-            x = C['parecio'](p)
+        elif t == 'Nombre desconocido' and (PARECIDO_CON_PRUEBA or VOZ_CON_PRUEBA):
+            x = C['parecio'](p) if PARECIDO_CON_PRUEBA else None
+            y = C['voz'](p) if VOZ_CON_PRUEBA and not x else None
             if x:
                 si(p, D.es_en_evento(x[0]), 'R36', x[1])
+            elif y:
+                si(p, D.es_en_evento(y[0]), 'R41', y[1])
     return out
 
 
@@ -642,6 +649,92 @@ def parecio_con_prueba(p, eventos, padron, akas):
     if not otra or not D.quien_seguro(p, real, padron, akas, sigue=True)[0]:
         return None
     return real, 'en la llave del #%s «%s» (%s) pasa de ronda y en la siguiente aparece con este nombre, %s' % (num, antes, real, otra)
+
+
+#: 🎙️ ¿R41 contesta sola? En `False` no hace nada: la enciende Dlx. Medida el 26/12/2026 con `dueno_por_voz()` sobre los
+#: nombres que ya tienen dueño y voz grabada: sin los suplentes (`sup`), 498 bien y 3 mal (0,6 %); con ellos, 491 y 6
+#: (1,2 %). Las 3 —Kourier #823, Karma #809, Snow #811—: la cuenta que habló se llama igual que el nombre y no es la de la
+#: Lista, un homónimo o su otra cuenta. ⚠️ Con el `grabadas.json` de ese día, que todavía no marcaba suplentes, dio 184 y 5
+#: (2,6 %): para encenderla hace falta que `sup` esté. ⚠️ Y es una cuenta optimista: el grabador reparte los lados mirando
+#: la Lista, así que en un nombre conocido la voz confirma más de lo que descubre
+VOZ_CON_PRUEBA = False
+
+
+def dueno_por_voz(k, oidas, anotadas=(), se_llama=None, ajenas=(), staff=None):
+    """🎙️ `(cuenta, por qué)` de quien compitió con el nombre `k` (normalizado), o `None`. Pura.
+
+        `oidas`      `{batalla: [cuentas]}` que se oyeron del lado de ese nombre, en UN evento
+        `anotadas`   las cuentas que se anotaron con ese nombre para ese evento
+        `se_llama`   `f(cuenta) -> bool`: ¿ese nombre es el suyo en Discord?
+        `ajenas`     las cuentas que en esa llave son otro nombre: hablaron de su lado, o se anotaron con él
+        `staff`      `f(cuenta) -> bool`: ¿es organizador, staff o host ahí?
+
+    Pide la misma voz en `D.MIC_BATALLAS` batallas, o en una y otra prueba que no salga del micrófono: se anotó con ese
+    nombre o se llama así. Con dos cuentas que compiten por el nombre no contesta, y una inscripción sola no es prueba
+    (Dlx, 05/11/2026: «es casi siempre alguien anotando a un amigo»).
+
+    🔴 UNA VOZ SOLA NO ALCANZA: cuando el lado no habló, el grabador le da la batalla al único que rapeó («entró X por Y»),
+    y ése es justo el que NO es el del nombre: Molusco por Number VE (#840), Player por Dios, Leyenda por Mathhias.
+    🔴 Y EL STAFF NECESITA LA OTRA PRUEBA SIEMPRE: el host habla en todas. «3279» (#739, FFA) daba NC en dos batallas con
+    112 segundos, y NC era quien presentaba ese evento."""
+    cs = {str(d) for ids in (oidas or {}).values() for d in ids or ()}
+    if len(cs) != 1:
+        return None
+    d = cs.pop()
+    anotadas = {str(x) for x in anotadas or ()}
+    if d in {str(x) for x in ajenas or ()} or (anotadas and d not in anotadas):
+        return None
+    n = len([1 for ids in oidas.values() if ids])
+    otra = 'se anotó a ese evento con ese nombre' if d in anotadas else 'se llama así en Discord' if se_llama and se_llama(d) else ''
+    if not otra and (n < D.MIC_BATALLAS or (staff and staff(d))):
+        return None
+    cuantas = 'en %d batallas' % n if n > 1 else 'en una batalla'
+    return d, 'es su voz la que se grabó de ese lado %s%s' % (cuantas, ', y esa cuenta %s' % otra if otra else '')
+
+
+def voz_con_prueba(p, eventos, padron, akas):
+    """🎙️ R41: `(nombre en la Lista, por qué)` o `None`, sólo para ese evento. Junta lo que pide `dueno_por_voz()`. De una
+    cuenta que no está en la Lista no dice nada: a ésa hay que darla de alta (`decidir.por_discord()`, «microfono»)."""
+    if len(D._nums(p)) != 1 or D.es_fragmento(p['detalle']) or D.parece_equipo(p['detalle']):
+        return None
+    num, k = str(D._nums(p)[0]), n_(p['detalle'])
+    ev, desde, hasta = D._ventana(num, eventos)
+    if not k or not ev:
+        return None
+    oidas, ajenas = _voces_de_llave(num, k)
+    if not oidas:
+        return None
+    de_la_llave = D._nombres_de_llave(D._llaves_t1().get(num) or {})
+    otros = {x for x in de_la_llave if x != k and not D.misma_grafia(x, k)}
+    for (sv, n), xs in D._hist_por_nombre().items():
+        if sv == ev[1] and n in otros and desde is not None:
+            ajenas |= {str(d) for t, d, _m in xs if desde - 12 * 3600000 <= t <= hasta}
+    x = dueno_por_voz(k, oidas, {str(c['id']) for c in D._cuentas_insc(p, hist=True)},
+                      lambda d: D._es_su_nombre_discord(d, k), ajenas, lambda d: D._con_rol_en(d, ev[1]))
+    real = x and (D._lista_por_id().get(x[0]) or D._dueno_de_cuenta(x[0]))
+    # los frenos de siempre: AKAs que los separan, una unión que Dlx deshizo, o que ya compitió en esa llave con su nombre
+    if not real or n_(real) == k or not D.quien_seguro(p, real, padron, akas)[0]:
+        return None
+    return real, x[1]
+
+
+def _voces_de_llave(num, k):
+    """`({batalla: [cuentas]}, {cuentas})` de las llaves grabadas del evento `num`: las que se oyeron del lado del nombre `k`,
+    y las que se oyeron del lado de OTRO nombre. Un lado con suplente (`sup`) no cuenta para nadie. En un equipo no se sabe quién es quién: ese lado no cuenta para `k`."""
+    g, oidas, ajenas = (D._datos('grabadas') or {}).get('llaves') or {}, {}, set()
+    for u in (D._llaves_t1().get(str(num)) or {}).get('links') or []:
+        mid = str(u).rstrip('/').rsplit('/', 1)[-1]
+        for b in (g.get(mid) or {}).get('b') or []:
+            for i, (lado, ids) in enumerate(zip(b.get('l') or [], b.get('voz') or [])):
+                if i in (b.get('sup') or ()):
+                    continue
+                xs = [n_(q) for q in re.split(r'\s*\+\s*', str(lado)) if n_(q)]
+                if xs == [k]:
+                    if ids:
+                        oidas['%s|%s' % (mid, b.get('c'))] = [str(d) for d in ids]
+                elif not any(x == k or D.misma_grafia(x, k) for x in xs):
+                    ajenas |= {str(d) for d in ids or ()}
+    return oidas, ajenas
 
 
 def _voces(p, sv):
@@ -680,6 +773,7 @@ def contexto(podios, eventos, hoy=None):
         'svs_de': lambda d: D._servidores_de(str(d), svs), 'miembro': lambda d: str(d) in dra,
         'anotado': lambda d: bool(D._nombres_de_cuenta(d)),
         'parecio': lambda p: parecio_con_prueba(p, eventos, padron, akas),
+        'voz': lambda p: voz_con_prueba(p, eventos, padron, akas),
         'padron': padron, 'akas': akas, 'letras': _letras_lista(padron, akas),
         'otra_cuenta': lambda d: D._dueno_de_cuenta(str(d)) or '',
     }
@@ -1277,6 +1371,30 @@ def _self_check():
        'R27 con menciones y con equipos escritos con guion')
     ok(not es_lado('PANCHOK FEKA BENJIXO', 'PANCHOK') and es_lado('Panchokas', 'Panchok 🇨🇱') and es_lado('LAST LA BESTIA'[:4], 'Last🇺🇾'),
        'y «PANCHOK FEKA BENJIXO» no es Panchok: es el equipo')
+    # 🎙️ R41 (26/12/2026)
+    dv, si_, no_ = dueno_por_voz, lambda d: True, lambda d: False
+    ok(dv('joaco', {'a': ['7'], 'b': ['7']})[0] == '7' and dv('joaco', {'a': ['7']}) is None
+       and dv('joaco', {'a': ['7']}, se_llama=si_)[0] == '7' and dv('joaco', {'a': ['7']}, {'7'})[0] == '7',
+       'R41: la misma voz en 2 batallas, o en una y otra prueba (se anotó así o se llama así); una voz sola no')
+    ok(dv('x', {'a': ['7'], 'b': ['8']}, se_llama=si_) is None and dv('x', {'a': ['7'], 'b': ['7']}, {'9'}) is None
+       and dv('x', {'a': ['7'], 'b': ['7']}, ajenas={'7'}) is None and dv('x', {}, {'7'}, si_) is None,
+       'R41: dos cuentas que compiten, la que en esa llave es otro, o una inscripción sin voz: nada')
+    ok(dv('3279', {'a': ['7'], 'b': ['7']}, staff=si_) is None and dv('3279', {'a': ['7'], 'b': ['7']}, se_llama=si_, staff=si_)[0] == '7'
+       and dv('3279', {'a': ['7'], 'b': ['7']}, staff=no_)[0] == '7', 'R41: el host habla en todas: al staff se le pide la otra prueba')
+    guarda = {q: D._DATOS.get(q) for q in ('grabadas',)}, list(D._LLAVES_T1)
+    D._DATOS['grabadas'] = {'llaves': {'901': {'b': [
+        {'c': 'c1', 'l': ['JOACO', 'Ana'], 'voz': [['7'], ['1']]}, {'c': 'c2', 'l': ['Bea', 'Joaco 🇨🇱'], 'voz': [['2'], ['7']]},
+        {'c': 'c3', 'l': ['Joaco + Cid', 'Ana'], 'voz': [['7', '3'], ['1']]}, {'c': 'c4', 'l': ['Joaco', 'Cid'], 'voz': []},
+        {'c': 'c5', 'l': ['Joaco', 'Bea'], 'voz': [['9'], ['2']], 'sup': [0]}]}}}
+    D._LLAVES_T1[:] = [{'5': {'links': ['https://discord.com/channels/1/2/901']}}]
+    o, a = _voces_de_llave('5', 'joaco')
+    ok(o == {'901|c1': ['7'], '901|c2': ['7']} and a == {'1', '2'}, 'R41 lee las voces de la llave; un equipo o un suplente no dicen quién es')
+    gs = de_guion({'batalla': {'llave': '901', 'nombres': ['Ana', 'Bea'], 'clip': 'x.ogg', 'pistas': [{'rol': 'mc', 'lado': 0, 'id': '9'}],
+                               'personas': [[{'id': '9', 'suplente': True}], [{'id': '2'}]]}}, {})
+    ok(gs[2]['sup'] == [0] and gs[2]['voz'] == [['9'], []], 'y `grabadas.json` anota de qué lado entró un suplente')
+    D._LLAVES_T1[:] = guarda[1]
+    D._DATOS.pop('grabadas', None)
+    D._DATOS.update({q: v for q, v in guarda[0].items() if v is not None})
     # las reglas
     lk = 'https://discord.com/channels/1/2/%s'
     P_ = lambda i, t, det, match='', mid='', fila=1, origen='llaves de Discord': {                              # noqa: E731
@@ -1296,7 +1414,7 @@ def _self_check():
           P_('k', 'Evento dudoso', '¿Qué hago?', 'espera', '', origen='lector: espera a Dlx')]
     C = {'podios': {'901': {'a': 'h1'}, '904': {'a': 'h9'}, '905': {'a': 'h9'}, '906': {'a': 'h9'}, '907': {'c': c, 's': s}, '910': {'c': c, 's': s}, '911': {'c': c, 's': s}},
          'eventos': {'793': ('COPA', 'DW', '14/12')}, 'llaves': {}, 'hoy': datetime.date(2026, 12, 19), 'autores': {'h1'}, 'grabadas': {},
-         'nombres_de': lambda d: (), 'parecio': lambda p: None, 'jugo': lambda d, n: False, 'con_cuenta': lambda n: n != 'Villa',
+         'nombres_de': lambda d: (), 'parecio': lambda p: None, 'voz': lambda p: None, 'jugo': lambda d, n: False, 'con_cuenta': lambda n: n != 'Villa',
          'parecidos': lambda n: ['Villa'] if 'Villano' in n else ['Delux'] if 'dulux' in n else [], 'por_id': {'1': 'Ana'},
          'miembro': lambda d: d != '7', 'letras': {'delux', 'max'}, 'otra_cuenta': lambda d: 'Mony' if d == '8' else ''}
     R = reglas_nuevas(ps, C)

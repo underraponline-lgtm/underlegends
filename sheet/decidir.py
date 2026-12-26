@@ -3562,6 +3562,8 @@ REGLAS = {
     'R38': 'el modelo que aprendió de lo que contestó Dlx, por encima del umbral sin errores del examen',
     'R39': 'un Miembro de DRA que usó /card: entra a la Lista con su nombre en letras de siempre',
     'R40': 'lo que se vio en vigilancia: dos noches distintas con una prueba firme de la misma persona y ninguna de otra',
+    # 🎙️ apagada hasta que Dlx diga (`decidir_ia.VOZ_CON_PRUEBA`): ver `decidir_ia.voz_con_prueba()`
+    'R41': 'es su voz la que se grabó de ese lado, y además se anotó o se llama así en Discord, o se oyó en 2 batallas',
     'IA': 'la IA, leyendo las pruebas dos veces, con dos pruebas independientes que el programa comprobó',
 }
 
