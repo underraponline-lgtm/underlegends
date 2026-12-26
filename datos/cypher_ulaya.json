@@ -1,0 +1,11 @@
+{
+ "_leeme": "🎤 ULAYA EN EL CYPHER (grabador/cypher.js; Dlx, 25/12/2026): entra a la sala del cypher central de DRA, saluda y pone beats, SÓLO cuando se lo pide alguien de `manda` (hoy, sólo Dlx) con «@ULAYA entra» en cualquier chat de DRA; «@ULAYA sal» y se va. A MANO: `prendida` en true deja llamarla y en false no (y si está adentro, se va); se commitea y en unos 5 a 10 minutos vale, sin reiniciar nada. Con `prendida` en true NO entra sola. Se va con la sala vacía `vacia_min` minutos o a las `tope_h` horas, y siempre que haya algo para grabar. No escucha ni graba. `volumen_db`: más negativo, más bajito. Sólo `true` prende; cualquier otra cosa es apagado.",
+ "prendida": true,
+ "servidor": "841017460341604382",
+ "canal": "1585183717427642368",
+ "manda": ["739338101603696681"],
+ "tope_h": 3,
+ "vacia_min": 5,
+ "minutos_por_beat": 3,
+ "volumen_db": -8
+}
