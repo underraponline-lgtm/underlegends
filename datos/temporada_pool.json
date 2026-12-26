@@ -2869,7 +2869,7 @@
   "crew": "",
   "discord_id": "729439360545587291",
   "verificado": true,
-  "pts": 102474,
+  "pts": 102224,
   "ev": 11,
   "wr": "78.3%",
   "pod": 5,
@@ -3044,8 +3044,7 @@
   "rango": "B",
   "tg_t": {
    "dobles": 1,
-   "svc": 2,
-   "svtag": "llamas"
+   "svc": 2
   }
  },
  {

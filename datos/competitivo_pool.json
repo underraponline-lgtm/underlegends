@@ -5443,8 +5443,8 @@
    "venc": 5
   },
   "tg_p": {
-   "paises": 6,
-   "paisesg": 4
+   "paises": 5,
+   "paisesg": 3
   },
   "nac": {
    "evn": 7,
@@ -25355,7 +25355,7 @@
    "bestia": 1,
    "clasico": 1,
    "dg": 1,
-   "riv": 4,
+   "riv": 3,
    "venc": 1
   },
   "tg_p": {
@@ -25364,7 +25364,7 @@
   },
   "nac": {
    "evn": 0,
-   "evi": 4,
+   "evi": 3,
    "com": 0,
    "top": [
     14,
