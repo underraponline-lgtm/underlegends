@@ -27,8 +27,8 @@
    "temporada": "c0d776055ba9:0b03312bbf93"
   },
   "ALEFH": {
-   "competitivo": "c248ad2c8d26:4de8b9fff522",
-   "pais": "a3180101f6dd:043d1eb40221",
+   "competitivo": "b132530662d3:4de8b9fff522",
+   "pais": "a5e624822178:043d1eb40221",
    "servidor": "fb0469f3bf90:9c7b50660d4d:e4fbfa",
    "temporada": "92aa4615c4f8:0b03312bbf93"
   },
@@ -42,7 +42,7 @@
   "AbrahamH": {
    "competitivo": "eb647fe4e3e9:4de8b9fff522",
    "pais": "786f8ba1df25:043d1eb40221",
-   "servidor": "98bc99ed4993:9c7b50660d4d:54835f",
+   "servidor": "d846445d1edb:9c7b50660d4d:54835f",
    "temporada": "00ab64650349:0b03312bbf93"
   },
   "Aby": {},
@@ -63,7 +63,7 @@
   "Adriagner": {
    "competitivo": "af4a2c8d54aa:4de8b9fff522",
    "pais": "6d6902b1c824:043d1eb40221",
-   "servidor": "1665bc0f9b12:9c7b50660d4d:8af57e",
+   "servidor": "5323cbbaff9b:9c7b50660d4d:8af57e",
    "temporada": "f2daea191416:0b03312bbf93"
   },
   "Adrianex": {
@@ -142,7 +142,7 @@
   },
   "Andres": {
    "competitivo": "59d4b9b2d375:4de8b9fff522",
-   "pais": "bca6d879154e:043d1eb40221",
+   "pais": "ccf2573cd820:043d1eb40221",
    "servidor": "bc891b74bf45:9c7b50660d4d:acc4a5",
    "temporada": "32ed5887273b:0b03312bbf93"
   },
@@ -201,7 +201,7 @@
   "BTRX": {
    "competitivo": "a264907afc1b:4de8b9fff522",
    "pais": "adf0b43b7db7:043d1eb40221",
-   "servidor": "713538e1be13:9c7b50660d4d:42c95f",
+   "servidor": "1b4d53fb2806:9c7b50660d4d:42c95f",
    "temporada": "f00fce9d336b:0b03312bbf93"
   },
   "Badterne": {},
@@ -331,7 +331,7 @@
   "Carlosss": {
    "competitivo": "7a1173fd8429:4de8b9fff522",
    "pais": "213ba7a1376d:043d1eb40221",
-   "servidor": "627541cc6101:9c7b50660d4d:26f01b",
+   "servidor": "429931696caf:9c7b50660d4d:26f01b",
    "temporada": "5c0698bfa988:0b03312bbf93"
   },
   "Casa8": {
@@ -360,7 +360,7 @@
   "Chase": {
    "competitivo": "cb341a1d91e5:4de8b9fff522",
    "pais": "9018cc9e9b53:043d1eb40221",
-   "servidor": "22d4847667a4:9c7b50660d4d:1e792d"
+   "servidor": "7c2204be33af:9c7b50660d4d:1e792d"
   },
   "Cheo": {
    "servidor": "2437553e6551:9c7b50660d4d:e4fbfa"
@@ -524,14 +524,14 @@
   "Dios": {
    "competitivo": "7001c6b8ffe1:4de8b9fff522",
    "pais": "46ed02ef96cd:043d1eb40221",
-   "servidor": "65260e411b2c:9c7b50660d4d:26f01b",
-   "temporada": "1abb85ae34a5:0b03312bbf93"
+   "servidor": "fc709cd768da:9c7b50660d4d:26f01b",
+   "temporada": "9fa30a948cc7:0b03312bbf93"
   },
   "Dobell": {},
   "Dominick": {
    "competitivo": "b333330b71ff:4de8b9fff522",
    "pais": "e998fd4dcedd:043d1eb40221",
-   "servidor": "bc16147bce53:9c7b50660d4d:5f6472",
+   "servidor": "52eb73c3914d:9c7b50660d4d:5f6472",
    "temporada": "b69fbf547134:0b03312bbf93"
   },
   "Dr.Machine": {
@@ -862,6 +862,10 @@
    "pais": "9c55781e8542:043d1eb40221",
    "servidor": "b7e3c21a5f19:9c7b50660d4d:a15b81"
   },
+  "Infernal": {
+   "servidor": "8379a91f8328:9c7b50660d4d:e4fbfa",
+   "temporada": "fa593b85f387:0b03312bbf93"
+  },
   "Inhuman": {
    "competitivo": "09b0b5072f6a:4de8b9fff522",
    "pais": "e986f2a360af:043d1eb40221",
@@ -980,7 +984,7 @@
    "competitivo": "6247632a2d01:4de8b9fff522",
    "pais": "b086b904c326:043d1eb40221",
    "servidor": "fe51df475609:9c7b50660d4d:132451",
-   "temporada": "2d1af9577c20:0b03312bbf93"
+   "temporada": "0449e8865873:0b03312bbf93"
   },
   "Julda": {
    "competitivo": "c353aa4e065a:4de8b9fff522",
@@ -1052,7 +1056,7 @@
   "Kochi2011": {
    "competitivo": "61bd2d225d34:4de8b9fff522",
    "pais": "12750747f0c4:043d1eb40221",
-   "servidor": "8e3da3eaf4e6:9c7b50660d4d:42d399",
+   "servidor": "d1b6bf544d7a:9c7b50660d4d:42d399",
    "temporada": "d2f888fecd41:0b03312bbf93"
   },
   "Konan": {
@@ -1107,7 +1111,7 @@
   "Kuni": {
    "competitivo": "7958fe4533e5:4de8b9fff522",
    "pais": "83b8572ef115:043d1eb40221",
-   "servidor": "d4ede083dee2:9c7b50660d4d:bcd566",
+   "servidor": "fd71edd197a9:9c7b50660d4d:bcd566",
    "temporada": "04fcc65e610e:0b03312bbf93"
   },
   "Kyron": {},
@@ -1287,7 +1291,7 @@
   "MAT MC": {
    "competitivo": "55fcf866ce50:4de8b9fff522",
    "pais": "bf59dcb40afa:043d1eb40221",
-   "servidor": "58e2edc490ef:9c7b50660d4d:24719e",
+   "servidor": "f029af837dc4:9c7b50660d4d:24719e",
    "temporada": "464f537f1343:0b03312bbf93"
   },
   "MATICERNA": {},
@@ -1329,7 +1333,7 @@
   "MaYeuTyK": {
    "competitivo": "16f820cc6409:4de8b9fff522",
    "pais": "75f24236e3f3:043d1eb40221",
-   "servidor": "f0bca1cce9bb:9c7b50660d4d:de63db",
+   "servidor": "424abd5e86a6:9c7b50660d4d:de63db",
    "temporada": "ad70fe463176:0b03312bbf93"
   },
   "Macd": {
@@ -1743,7 +1747,7 @@
   "Player": {
    "competitivo": "d31a4fcb3068:4de8b9fff522",
    "pais": "d8a606dd3ffd:043d1eb40221",
-   "servidor": "3f2c8fc6e8ef:9c7b50660d4d:1b39bc",
+   "servidor": "25e297b48f93:9c7b50660d4d:1b39bc",
    "temporada": "2e1c0454fed7:0b03312bbf93"
   },
   "Polosport": {
@@ -1912,7 +1916,7 @@
   "SOL": {
    "competitivo": "39350df37bc6:4de8b9fff522",
    "pais": "57aca5471ced:043d1eb40221",
-   "servidor": "e9f4ff3c139e:9c7b50660d4d:2c83f2",
+   "servidor": "e42763f5332e:9c7b50660d4d:2c83f2",
    "temporada": "505c0a07e097:0b03312bbf93"
   },
   "SONIC_DORADITO": {
@@ -1999,7 +2003,7 @@
   "Sin Limites": {
    "competitivo": "eef8e4fe51cb:4de8b9fff522",
    "pais": "792a3a97b2b4:043d1eb40221",
-   "servidor": "d5cfa9768b1c:9c7b50660d4d:26f01b",
+   "servidor": "7e664b40bcc2:9c7b50660d4d:26f01b",
    "temporada": "5b685c970185:0b03312bbf93"
   },
   "Six": {
@@ -2059,7 +2063,7 @@
   "Soulb": {
    "competitivo": "c711c9d5ae78:4de8b9fff522",
    "pais": "195f6021295c:043d1eb40221",
-   "servidor": "330ec5ab7072:9c7b50660d4d:c2a441",
+   "servidor": "8f9186a26fd1:9c7b50660d4d:c2a441",
    "temporada": "00d44b6141b0:0b03312bbf93"
   },
   "Steven": {},
@@ -2242,8 +2246,8 @@
   "Vilca": {
    "competitivo": "8ff1d831c9ae:4de8b9fff522",
    "pais": "2a6a28fadb3d:043d1eb40221",
-   "servidor": "604df40a4b43:9c7b50660d4d:9b22bf",
-   "temporada": "43ce6593a81e:0b03312bbf93"
+   "servidor": "1d953e95b71b:9c7b50660d4d:9b22bf",
+   "temporada": "0bd2f56c3b28:0b03312bbf93"
   },
   "Vize": {
    "servidor": "3d355a826430:9c7b50660d4d:5fd551"
@@ -2612,5 +2616,5 @@
    "servidor": "7f8885a35a6d:9c7b50660d4d:71cf5a"
   }
  },
- "cuando": "2026-12-26T18:42:08+00:00"
+ "cuando": "2026-12-26T18:54:21+00:00"
 }
