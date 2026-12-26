@@ -176,6 +176,8 @@ def _hijo(salida):
             return out, info
 
         E.sesion, E.escuchar = _sesion_solo, _escuchar_solo
+    import insc_privadas
+    insc_privadas.solo_lectura()
     import llaves_a_entrada as L
     # 🪓 LO QUE SE RELEE NO ESTÁ «YA CARGADO» CONTRA SÍ MISMO (18/11/2026, el #533). FRZ hizo tres IRLANDA FREESTYLE el
     # 27/10 —tres anuncios, tres llaves, tres campeones— y, con el mismo título el mismo día, cayeron en UN número:
@@ -688,6 +690,7 @@ def main():
     if os.path.join(BASE, 'bot') not in sys.path:
         sys.path.append(os.path.join(BASE, 'bot'))
     import insc_privadas
+    insc_privadas.solo_lectura()      # un recálculo no escribe inscripciones: a R2 no va nada
     insc_privadas.abrir()
     detalle = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
     # el informe otra vez, de un detalle ya guardado: sin volver a leer Discord (tarda y son ~1.500 pedidos)

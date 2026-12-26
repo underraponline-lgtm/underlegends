@@ -1110,6 +1110,16 @@ def procesar(batallas, num, fecha, servidor, participantes=None,
         c4 = _perdedor(tercer)
         if c4 is not None:
             sumar(c4, tab.get('cuarto', 0), 'cuarto', fuera=_pk(tercer))
+        # 🎟️ EL QUE PERDIÓ LA SEMI Y SIGUIÓ NO JUEGA EL TERCER PUESTO (cupo cedido, 26/12/2026): con esa batalla en la llave
+        # nadie le anotaba su semi, y como revivido cobraba sólo la mitad del final. La guía (§3.7) dice que conserva los
+        # puntos de la ronda donde perdió la primera vez. Medido en SNAKE INSIGNIA (#496): Agus cobraba 5.000 siendo campeón
+        jugo3 = {resolver(m) for lado in (tercer.get('ladoA'), tercer.get('ladoB')) if lado for m in equipo(lado) or [lado]}
+        for b in ([] if doble else por('semifinal')):
+            p = _perdedor(b)
+            ms = [resolver(m) for m in equipo(p) or [p]] if p is not None else []
+            if any(m in revividos and m not in jugo3 for m in ms):
+                sumar(p, tab.get('semifinal', 0), 'semifinal',
+                      salvo={m for m in ms if m not in revividos or m in jugo3}, fuera=_pk(b))
     # 🔴 EN LA DOBLE, «SEMIFINAL» ES UNA RONDA DE LA LLAVE DE GANADORES (FFA, 07/10/2026) y quien la pierde no queda
     # afuera: ya cobra por dónde cae (`puesto_doble()`). Pagarla acá le sumaba 5.250 más al 5.º y al 6.º
     elif not doble:
@@ -1789,6 +1799,18 @@ def _self_check():
     ok('el que entra revivido y aparece una vez cobra la mitad de su puesto',
        rr.get('Caro', {}).get('puntos') == 7500 // 2 and rr.get('Ana', {}).get('puntos') == 10000,
        '%s · %s' % (rr.get('Caro', {}).get('puntos'), rr.get('Ana', {}).get('puntos')))
+    # 🎟️ el cupo cedido con tercer puesto (SNAKE INSIGNIA, #496): Over ganó la semi y siguió Agus, que fue campeón
+    _nota = 'cupo cedido: siguió Agus; cobra: Over; Revivido: Agus'
+    _sem = [{'ronda': 'semifinales', 'ladoA': 'Over', 'ladoB': 'Agus', 'ganador': 'Over', 'notas': _nota},
+            {'ronda': 'semifinales', 'ladoA': 'Mas', 'ladoB': 'Road', 'ganador': 'Mas'},
+            {'ronda': 'final', 'ladoA': 'Agus', 'ladoB': 'Mas', 'ganador': 'Agus'}]
+    _ter = [{'ronda': 'tercer puesto', 'ladoA': 'Over', 'ladoB': 'Road', 'ganador': 'Over'}]
+    ced3, _ = _pp([dict(b) for b in _sem + _ter])
+    ced0, _ = _pp([dict(b) for b in _sem])
+    ok('cupo cedido: quien perdió la semi y siguió conserva su semi, haya o no tercer puesto en la llave',
+       ced3['Agus']['puntos'] == ced0['Agus']['puntos'] == 5250 + 5000 and ced3['Over']['puntos'] == 6000
+       and ced0['Over']['puntos'] == 5250 and ced3['Road']['puntos'] == 4500,
+       '%s' % {k: v['puntos'] for k, v in ced3.items()})
     # el que ganó su octavo y no siguió —en cuartos peleó otro en su lugar—: con la decisión de Dlx cobra el octavo;
     # sin ella, nada (Geoka en la DOS GENERACIONES VOL 2, 02/10/2026: «B»)
     _oct = [{'ronda': 'octavos', 'ladoA': 'Geo', 'ladoB': 'Rich', 'ganador': 'Geo'},

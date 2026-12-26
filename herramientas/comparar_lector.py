@@ -99,16 +99,7 @@ def _hijo(raiz, salida):
     # de R2 los de las inscripciones que ese árbol todavía no tiene. Una comparación no escribe: los archivos quedan como
     # estaban y a R2 no va nada
     import insc_privadas as IP
-    antes = {p: io.open(p, 'rb').read() for p in (os.path.join(raiz, 'datos', x) for x in (IP.ANUNCIOS, IP.GENTE))
-             if os.path.exists(p)}
-
-    def _como_estaban(*_a, **_k):
-        for p, b in antes.items():
-            with io.open(p, 'wb') as f:
-                f.write(b)
-        return True
-
-    IP.cerrar = _como_estaban
+    IP.solo_lectura()
     sys.argv = ['llaves_a_entrada.py']
     L.main()
     for f in filas:

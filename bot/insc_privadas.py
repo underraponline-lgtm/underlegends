@@ -214,6 +214,29 @@ def abrir(estricto=False, r2=None, datos=None, marca=None):
     return True
 
 
+def solo_lectura(datos=None):
+    """👀 Para una herramienta que LEE las llaves y no escribe inscripciones (`comparar_lector`, `recalcular_t1`): al terminar,
+    los archivos vuelven a como estaban y A R2 NO VA NADA. Se llama antes de `abrir()`.
+
+    🔴 `abrir()` deja anotado `cerrar()` para el final, que vuelve a guardar en R2: con un árbol atrasado, `unir()` saca de R2
+    los textos de las inscripciones que ese árbol todavía no tiene. `comparar_lector` lo evitaba desde el 22/12/2026 y
+    `recalcular_t1 --leer` no: el 25/12 se llevó cuatro."""
+    datos = datos or DATOS
+    antes = {}
+    for p in (os.path.join(datos, ANUNCIOS), os.path.join(datos, GENTE)):
+        if os.path.exists(p):
+            with io.open(p, 'rb') as f:
+                antes[p] = f.read()
+
+    def como_estaban(*_a, **_k):
+        for p, b in antes.items():
+            with io.open(p, 'wb') as f:
+                f.write(b)
+        return True
+    globals()['cerrar'] = como_estaban
+    return como_estaban
+
+
 def _de_head(nombre):
     r = subprocess.run(['git', 'show', 'HEAD:datos/%s' % nombre], cwd=BASE, capture_output=True)
     return r.stdout if r.returncode == 0 else None
@@ -329,6 +352,15 @@ def _self_check():
         abrir(r2=r2, datos=tmp, marca=marca)
         ok(not cerrar(malo, tmp, marca, de_head=lambda x: c[0 if x == ANUNCIOS else 1].encode('utf-8')) and crudo() == c,
            'y si R2 cae al cerrar, los archivos vuelven a como estaban en el repo: nunca se publican abiertos')
+        # 👀 una herramienta que sólo lee, con un árbol atrasado: sus archivos vuelven a como estaban y R2 ni se toca
+        c, n, de_verdad = crudo(), r2.n, globals()['cerrar']
+        try:
+            fin = solo_lectura(tmp)
+            abrir(r2=r2, datos=tmp, marca=marca)
+            ok(globals()['cerrar'] is fin and crudo() != c and fin() and crudo() == c and r2.n == n,
+               'un recálculo o una comparación: abre los textos, los deja como estaban y no escribe en R2')
+        finally:
+            globals()['cerrar'] = de_verdad
         with io.open(os.path.join(BASE, 'bot', 'ci', 'guardar.sh'), encoding='utf-8') as f:
             sh = f.read()
         ok(0 < sh.find('bot/bajas.py --datos') < sh.find('bot/insc_privadas.py --cerrar') < sh.find('if ! hay_cambios; then'),

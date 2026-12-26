@@ -368,6 +368,7 @@ def _sin_pokemon(lado):
 #: 🔤 LAS LETRAS DE FANTASÍA Y DE OTROS ALFABETOS viven en `bot/nombres.py` desde el 18/10/2026: son el escalón 1 del
 #: reconocimiento de nombres de TODO el sistema, no sólo de las llaves (Dlx: «¿por qué no en general?»). Acá se
 #: importan con los mismos nombres, así que todo lo que usaba `escuchar.plano()` sigue igual
+from nombres import cual_de_dos as _cual_de_dos  # noqa: E402
 from nombres import PARECIDAS, _ADORNOS, _NEGATIVAS, _PARECIDAS, _letra, _negativas, plano  # noqa: E402,F401
 
 
@@ -5783,6 +5784,106 @@ def _voto_de(t):
     return norm(MARCAS.sub('', re.sub(r'^#+\s*', '', ls[0])))
 
 
+#: 🧾 la versión del lector de votos, en cada batalla que se guarda (`lec`): sólo las de ésta sirven para contradecir a una
+#: llave (`veredicto_fuerte()`). Las guardadas antes no contaban las tarjetas de puntaje ni las réplicas
+VER_LECTOR = 2
+_REPLICA_SOLA = re.compile(r'(?:\d+\w{0,2})?replicas?(?:x?\d+)?')
+_TARJETA_NO = re.compile(r'ptb\s+oficial|clasificad|tabla\b', re.I)
+_TARJETA_DICE = re.compile(r'(?<![^\W_])(?:veredicto|ganadora?|gana|pasa)(?![^\W_])\W*(.*)', re.I)
+
+
+def _mal_escrito(v, na, nb):
+    """✍️ `'a'` o `'b'` si el voto `v` es el nombre de uno de los dos escrito a las apuradas, o `''`.
+
+    La réplica CRISZJ vs ABRAHAM (FDS, 04/10/2026) tuvo «Crizj» y «Cris»: no votaban, y quedó 1–0 para Abraham cuando
+    ganó Criszj 2–1. ⚠️ Sólo hay dos respuestas posibles y tiene que parecerse a una y NO a la otra: no sirve para saber
+    quién es alguien."""
+    if min(len(v), len(na), len(nb)) >= 4:
+        pa, pb = (n.startswith(v) or v.startswith(n) for n in (na, nb))
+        if pa != pb:
+            return 'a' if pa else 'b'
+    return _cual_de_dos(v, na, nb) or '' if len(v) >= 4 else ''
+
+
+def _es_replica_sola(t):
+    """¿El mensaje es sólo «RÉPLICA» (`# RÉPLICA X2`, `🇦🇷 REPLICA 🇨🇴`)? Es lo que votó ese juez: todavía no gana nadie."""
+    return bool(_REPLICA_SOLA.fullmatch(norm(MARCAS.sub('', re.sub(r'<a?:\w+:\d+>', '', str(t or ''))))))
+
+
+def _voto_de_tarjeta(t, a, b):
+    """🧾 EL VOTO CON PUNTAJE: `'a'`, `'b'`, `'r'` (réplica) o `''`.
+
+    🔴 Medido el 26/12/2026 en los 24 canales de veredictos: 608 votos de la T1 eran un nombre solo y 261 una tarjeta que
+    no contaba nadie: `LAST: 57 / ANDY: 42 / # LAST`, `> AGUS - 1.5/2/2/2 🟢 … VEREDICTO - AGUS`, `ZIARKI 2 PTS MATS 4,5
+    PTS`. En SNAKE INSIGNIA (#496) FAZER vs AGUS quedó «FAZER 1–0» y habían votado 2–1 por AGUS.
+
+    Manda lo que el juez ESCRIBE (`GANADOR: X`, `VEREDICTO - RÉPLICA`, el nombre solo en un renglón); si no escribe nada,
+    el puntaje más alto, y empatados es réplica. ⚠️ Si lo escrito y el puntaje dicen cosas distintas, no vota: no se
+    elige. El «PTB OFICIAL» y las tablas suman a todos los jueces: no son el voto de uno."""
+    s = re.sub(r'<a?:\w+:\d+>|<[@#][^>]*>', ' ', str(t or ''))
+    na, nb = norm(a), norm(b)
+    if _TARJETA_NO.search(s) or not na or not nb or na in nb or nb in na:
+        return ''
+
+    def quien(x):
+        tok, nx = [norm(w) for w in re.split(r'[^\w]+', x) if norm(w)], norm(x)
+        return {l for l, n in (('a', na), ('b', nb))
+                if n in tok or (len(n) > 2 and n in nx) or any(len(w) > 3 and n.startswith(w) for w in tok)}
+
+    def numero(x):
+        """El puntaje de un renglón: el total después del último `=`, la suma de `1.5/2/2`, o el único número."""
+        x = re.sub(r'(\d)\s*(?:pts?|ptos?|ptb|puntos?)(?![^\W_])', r'\1 ', x, flags=re.I)
+        x = re.sub(r'[^\W\d_]\w*|\w*[^\W\d_]', ' ', x)
+        if '=' in x:
+            x = x.rsplit('=', 1)[1]
+        elif re.search(r'\+\s*\d', x):
+            return None
+        ns = [float(n.replace(',', '.')) for n in re.findall(r'\d+(?:[.,]\d+)?', x)]
+        return sum(ns) if ns and (len(ns) == 1 or '/' in x) else None
+
+    dice, puntos = set(), {'a': set(), 'b': set()}
+    ls = [x.strip() for x in s.splitlines() if x.strip()]
+    for i, l in enumerate(ls):
+        if _es_replica_sola(l):
+            dice.add('r')
+            continue
+        m = _TARJETA_DICE.search(l)
+        if m:
+            resto = m.group(1) if norm(m.group(1)) else (ls[i + 1] if i + 1 < len(ls) and not re.search(r'\d', ls[i + 1]) else '')
+            q = quien(resto)
+            if re.search(r'r[eé]plica', resto, re.I):
+                dice.add('r')
+            elif len(q) == 1:
+                dice |= q
+            continue
+        q = quien(l)
+        if len(q) == 2:
+            # los dos en un renglón, y cada uno con su número atrás: `# MARCOS 3 PTS✅  MOTERA 2 PTS❌`
+            par = re.fullmatch(r'\W*([^\d]*?\w*?)\W+(\d+(?:[.,]\d+)?)(\D+?)(\d+(?:[.,]\d+)?)(\D*)', l)
+            q1, q2 = (quien(par.group(1)), quien(par.group(3))) if par else (set(), set())
+            if len(q1) == 1 and len(q2) == 1 and q1 != q2:
+                puntos[q1.pop()].add(float(par.group(2).replace(',', '.')))
+                puntos[q2.pop()].add(float(par.group(4).replace(',', '.')))
+        elif len(q) == 1:
+            k = next(iter(q))
+            n = numero(l)
+            if n is not None:
+                puntos[k].add(n)
+            elif norm(l) == (na if k == 'a' else nb):
+                dice.add(k)
+    pun = ''
+    if len(puntos['a']) == 1 and len(puntos['b']) == 1:
+        pa, pb = next(iter(puntos['a'])), next(iter(puntos['b']))
+        pun = 'a' if pa > pb else 'b' if pb > pa else 'r'
+    if len(dice) > 1:
+        # los dos nombres solos en su renglón son los títulos de la tarjeta (`LAST` / `57` / `ANDY` / `42`), no un voto
+        return ''
+    d = next(iter(dice), '')
+    if d in ('a', 'b') and pun in ('a', 'b') and d != pun:
+        return ''
+    return d or pun
+
+
 #: 🖼️ los votos que son una imagen se le piden a la IA SÓLO en la corrida de verdad (`llaves_a_entrada --aplicar`
 #: lo prende); el simulacro y comparar_lector usan lo que ya se leyó. Y como mucho estos por corrida
 OCR_VOTOS = [False]
@@ -5950,8 +6051,9 @@ def _tandas(rows):
             tit = _titulo_batalla(t)
             if tit:
                 un = lambda x: tanda['nom'].setdefault(norm(x), x)   # noqa: E731
-                tanda['bs'].append({'a': un(tit[0]), 'b': un(tit[1]), 'votos': {},
-                                    'id': str(m['id'])})
+                # 🔁 «# REPLICA : X VS Y»: la batalla sigue siendo suya, y la anterior de esa pareja ya no es la última palabra
+                tanda['bs'].append({'a': un(tit[0]), 'b': un(tit[1]), 'votos': {}, 'rep': set(),
+                                    'id': str(m['id']), 're': any(_sin_replica(l)[1] for l in _lineas(t))})
                 tanda['multi'] = False
                 continue
             # 🆚 UNA BATALLA DE 3 A 5 MCs CIERRA LA DE DOS QUE VENÍA (FFA, NEW GENESIS, 17/11/2026). Erian votó «PARK JI
@@ -5982,6 +6084,16 @@ def _tandas(rows):
                 continue
             cur = tanda['bs'][-1] if tanda['bs'] else None
             v = _voto_de(t)
+            if cur and m.get('autor') and t.strip():
+                # 🧾 la réplica también es lo que votó un juez, y el voto puede venir en una tarjeta con puntaje
+                k = 'r' if _es_replica_sola(t) else '' if v and not re.search(r'\d', t) else _voto_de_tarjeta(t, cur['a'], cur['b'])
+                if k == 'r':
+                    cur['rep'].add(str(m['autor']))
+                    continue
+                if k:
+                    cur['votos'][str(m['autor'])] = k
+                    cur['rep'].discard(str(m['autor']))
+                    continue
             if cur and not v and m.get('img') and m.get('autor') and not t.strip():
                 v = _voto_de_imagen(m, cur['a'], cur['b'])
             if not cur or not v or not m.get('autor'):
@@ -5999,8 +6111,10 @@ def _tandas(rows):
             na, nb = norm(cur['a']), norm(cur['b'])
             ea = v == na or (len(na) > 2 and na in v)
             eb = v == nb or (len(nb) > 2 and nb in v)
-            if ea != eb:
-                cur['votos'][str(m['autor'])] = 'a' if ea else 'b'
+            k = ('a' if ea else 'b') if ea != eb else '' if ea else _mal_escrito(v, na, nb)
+            if k:
+                cur['votos'][str(m['autor'])] = k
+                cur['rep'].discard(str(m['autor']))
     return tandas
 
 
@@ -6016,17 +6130,27 @@ def batallas_veredicto(rows):
     ⚠️ GANA LA MAYORÍA de los votos que siguen al título (`_tandas()`), y un
     empate —o ningún voto— no es de nadie. La «RÉPLICA» no es un voto: no
     nombra a ninguno de los dos.
+
+    🔁 `sup` ES LA QUE NO FUE LA ÚLTIMA PALABRA (26/12/2026): los jueces pidieron réplica —son más los que la votaron que
+    los que nombraron a alguien— o la misma pareja se volvió a votar enseguida como réplica. SOUL B VS LAST quedaba 1–0
+    para Soul B y tres minutos después, en la réplica, ganó Last. `ganador_por_veredicto()` no la mira. Se guarda igual,
+    para pisar la que se hubiera guardado antes de que hubiera réplica. `lec`: ver `VER_LECTOR`.
     """
     out = []
     for T in _tandas(rows):
-        for b in T['bs']:
+        for i, b in enumerate(T['bs']):
             va = sum(1 for v in b['votos'].values() if v == 'a')
             vb = sum(1 for v in b['votos'].values() if v == 'b')
             if va == vb:
                 continue
             out.append({'id': b['id'], 'sv': T['sv'], 'g': str(T['g'] or ''), 'canal': str(T.get('canal') or ''),
                         'pub': _ms(b['id']), 'a': b['a'], 'b': b['b'], 'ganador': b['a'] if va > vb else b['b'],
-                        'votos': '%d–%d' % (max(va, vb), min(va, vb))})
+                        'votos': '%d–%d' % (max(va, vb), min(va, vb)), 'lec': VER_LECTOR})
+            sig = T['bs'][i + 1] if i + 1 < len(T['bs']) else None
+            rep = len(b['rep'] - set(b['votos']))
+            otra = bool(sig and _clave_par(sig['a'], sig['b']) == _clave_par(b['a'], b['b']) and (sig['re'] or b['rep']))
+            if otra or rep >= va + vb:
+                out[-1]['sup'] = True
     return out
 
 
@@ -6414,13 +6538,19 @@ _VER_BATALLAS = [[]]
 VER_VENTANA_H = 12
 
 
-def ganador_por_veredicto(lados, guild, cuando, quien=None, batallas=None):
+def _es_fuerte(v):
+    """¿El veredicto alcanza para contradecir a la llave? Dos jueces o más de acuerdo, y leído con las tarjetas y las
+    réplicas (`VER_LECTOR`): un 1–0 puede ser un voto suelto."""
+    return int(v.get('lec') or 0) >= VER_LECTOR and int((re.match(r'\d+', str(v.get('votos') or '')) or [0])[0]) >= 2
+
+
+def ganador_por_veredicto(lados, guild, cuando, quien=None, batallas=None, fuerte=False):
     """El lado que ganó según #veredictos, o `None`. Ver `batallas_veredicto()`.
 
     Los DOS lados tienen que ser los dos de la batalla del veredicto —por su
     nombre o, con `quien`, por ser la misma persona— y en el mismo servidor, a
     menos de `VER_VENTANA_H` de la llave. Si dos veredictos de esa pareja dicen
-    cosas distintas (una revancha), no se elige.
+    cosas distintas (una revancha), no se elige. Con `fuerte`, sólo los de `_es_fuerte()`.
     """
     if len(lados) != 2:
         return None
@@ -6441,6 +6571,8 @@ def ganador_por_veredicto(lados, guild, cuando, quien=None, batallas=None):
         if str(v.get('g') or '') != str(guild or ''):
             continue
         if t is None or abs(int(v.get('pub') or 0) - t) > VER_VENTANA_H * 3600000:
+            continue
+        if v.get('sup') or (fuerte and not _es_fuerte(v)):
             continue
         a, b = v.get('a') or '', v.get('b') or ''
         if mismo(lados[0], a) and mismo(lados[1], b):
@@ -8888,6 +9020,33 @@ def _check_veredicto_ganador():
          [b['ganador'] for b in batallas_veredicto([fila(300, '# YOR 🇪🇦 🆚 KOCHI 🇨🇱'), fila(305, '❌', '3d'),
                                                     fila(310, '🫱', '3d')])] == ['KOCHI 🇨🇱']),
         ('una mano con un nombre al lado no es un voto con la mano', _voto_de('🫱 SEKKA') == 'sekka'),
+        # 🧾 las tarjetas con puntaje, la réplica como voto y el nombre mal escrito (26/12/2026)
+        ('SNAKE INSIGNIA (#496): «VEREDICTO - AGUS» con sus puntajes es un voto, y son 2–1 para AGUS',
+         [(b['ganador'], b['votos'], b.get('sup')) for b in batallas_veredicto([
+             fila(700, '# [FAZER] VS [AGUS] - 4TOS DE FINAL'), fila(701, '# SNAKE INSIGNIA `FECHA 6` 🏆\n> AGUS - 5.5 `🟢`\n'
+                  '> FAZER - 4.5 `🔴`\n## VEREDICTO - AGUS 🐍', 'j1'),
+             fila(702, '> AGUS - 1.5/2/2/2 🟢\n> FAZER - 1.5/1.5/2.5/1.5 🔴\n# **VEREDICTO - AGUS**', 'j2'),
+             fila(703, 'FAZER', 'j3')])] == [('AGUS', '2–1', None)]),
+        ('la tarjeta: sólo puntajes, «GANADOR: X», los dos en un renglón, y empatada o «REPLICA» es réplica',
+         [_voto_de_tarjeta(*x) for x in (
+             ('LAST:57\nANDY:42', 'LAST', 'ANDY'), ('TROT: 54\n\nKAOTIKO: 48\n# GANADOR: TROT\n+3 PTOS TROT', 'TROT', 'KAOTIKO'),
+             ('# ZIARKI 2 PTS ❌   MATS 4,5 PTS ✅', 'ZIARKI', 'MATS'), ('A1MC 20\nBETO 20', 'A1MC', 'BETO'),
+             ('> MASINO - 1.5/1/1/1.5/ 🔵\n> NUEVE - 1.5/1/1.5/1/ 🔵\n# **VEREDICTO - REPLICA**', 'MASINO', 'NUEVE7'))]
+         == ['a', 'a', 'b', 'r', 'r']),
+        ('… y no vota si el puntaje dice uno y el nombre otro, ni con el total de todos los jueces',
+         [_voto_de_tarjeta(*x) for x in (('LAST: 50\nANDY: 42\n# ANDY', 'LAST', 'ANDY'),
+                                         ('PTB OFICIAL\nLAST: 150\nANDY: 142', 'LAST', 'ANDY'))] == ['', '']),
+        ('dos jueces piden réplica y uno nombra a alguien: todavía no ganó nadie (FDS, 21/10)',
+         [b.get('sup') for b in batallas_veredicto([fila(710, '# ARTEZZY VS RAIZER'), fila(711, 'Replica', 'j1'),
+                                                    fila(712, 'Raizer', 'j2'), fila(713, '# RÉPLICA X2', 'j3')])] == [True]),
+        ('la réplica es la última palabra: 1–0 para Soul B, y en la réplica gana Last',
+         ganador_por_veredicto(['SOUL B', 'LAST'], '77', _iso(_ms(fila(720, '')['id'])), batallas=[
+             dict(b, g='77') for b in batallas_veredicto([
+                 fila(720, '# SOUL B VS LAST'), fila(721, 'SOUL B', 'j1'), fila(722, '# replica : soul b vs last'),
+                 fila(723, 'soul b', 'j2'), fila(724, 'last', 'j1'), fila(725, 'last', 'j3')])]) == 'LAST'),
+        ('el nombre mal escrito vota si se parece a uno y no al otro: «Crizj» y «Cris» por CRISZJ',
+         [_mal_escrito(*x) for x in (('crizj', 'abraham', 'criszj'), ('cris', 'abraham', 'criszj'),
+                                     ('marie', 'maria', 'mario'), ('buena', 'abraham', 'criszj'))] == ['b', 'b', '', '']),
         # 🏳️ URBF, IDS V.3 (09/11/2026): el voto es la bandera del ganador; la que está en los dos lados no vota
         ('`🇦🇷` debajo de `# NAIN 🇦🇷 🆚 🇻🇪 NUMBER` es un voto por NAIN (2–1)',
          [(b['ganador'], b['votos']) for b in batallas_veredicto([

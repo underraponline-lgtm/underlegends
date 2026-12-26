@@ -2768,6 +2768,22 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hi
         if len(lados) != 2:
             sabidas['batalla de %d, el formato tiene 2 lados' % len(lados)] += 1
             continue
+        # 🎟️ EL CUPO CEDIDO: GANÓ UNO Y SIGUIÓ EL OTRO (Dlx, 25/12/2026: «hay personas que ganan y dejan su cupo»). La
+        # victoria es del que ganó, y el que perdió y siguió cobra como revivido (`marcar_revividos()` lo ve volver en la
+        # ronda de después y `motor` ya sabe pagarlo). SNAKE INSIGNIA (#496, 21/10): los tres jueces dieron la semi a Over y
+        # a la final fue Agus. Es el único de las 335 batallas de la T1 que tienen veredicto y llave.
+        # ⚠️ Sólo con dos jueces o más de acuerdo (`escuchar._es_fuerte()`): un 1–0 puede ser un voto suelto, y las cuatro
+        # batallas de un voto que no coincidían estaban bien en la llave. Nunca en la final —después no hay nadie que siga—,
+        # ni en una doble eliminación —el que pierde vuelve por el reglamento— ni sobre lo que ya contestó una persona
+        cedido = ''
+        if (not por_veredicto and not E.es_doble(E.rondas_de(txt)) and not razon.startswith('podio')
+                and ronda.upper() not in ('FINAL', 'TERCER LUGAR', 'TERCER PUESTO')
+                and ya_contestada(ev, sv, fecha, ronda, [nombre_visible(l, ids) for l in lados]) is None):
+            g_f = E.ganador_por_veredicto(lados, hallazgo.get('guild'), hallazgo.get('cuando'), quien=_q, fuerte=True)
+            if g_f and g_f != ganador:
+                cedido = 'cupo cedido: siguió %s; cobra: %s' % (_v(ganador), _v(g_f))
+                ganador = g_f
+                sabidas['cupo cedido: ganó uno y siguió el otro, según #veredictos'] += 1
         otro = lados[0] if lados[1] == ganador else lados[1]
         filas.append({'evento': ev, 'servidor': sv, 'fecha': fecha,
                       # 🔴 EL PLANTEL DEL GRUPO Y NO EL DEL MENSAJE, y
@@ -2788,7 +2804,7 @@ def filas_de(hallazgo, nombre=None, fecha=None, gente_grupo=None, formato='', hi
                       # afuera de `1v1` y el motor igual paga 3ro y 4to.
                       'notas': ('podio: tercer puesto sin batalla en la llave'
                                 if razon.startswith('podio') else
-                                'ganador según #veredictos' if por_veredicto else '')})
+                                'ganador según #veredictos' if por_veredicto else cedido)})
     # 🔑 LA NAVE DE FUNA (Dlx, 29/09/2026): la fase de eliminación no tiene
     # batallas, así que ninguna fila de arriba la trae. Ver `filas_funa()`.
     fu = E.funa_de(txt)
@@ -7607,6 +7623,20 @@ def _self_check():
             globals()['ya_contestada'] = lambda *a: 'Riferian 🇵🇦'
             fpcd, dpcd, _s = filas_de(dict(h, texto=pc, cuando=_cu))
             globals()['ya_contestada'] = lambda *a: None
+            # 🎟️ el cupo cedido (SNAKE INSIGNIA, #496, 21/10): tres jueces dan la semi a Kochi y a la final va Riferian
+            _cc = {'id': '2', 'g': str(h.get('guild')), 'pub': 1790900887000, 'a': 'Kochi 🇨🇱', 'b': 'Riferian 🇵🇦',
+                   'ganador': 'Kochi 🇨🇱', 'votos': '3–0', 'lec': E.VER_LECTOR}
+            _pcc = pc + 'CAMPEÓN: Riferian 🇵🇦'
+
+            def _ced(v, ya=None):
+                E._VER_BATALLAS[0] = [v]
+                globals()['ya_contestada'] = lambda *a: ya
+                f = next(x for x in marcar_revividos(filas_de(dict(h, texto=_pcc, cuando=_cu))[0], [_pcc])
+                         if x['ronda'].startswith('semi') and 'Kochi' in x['ladoA'] + x['ladoB'])
+                globals()['ya_contestada'] = lambda *a: None
+                return f['ganador'], f['notas']
+            _cedidos = [_ced(_cc), _ced(dict(_cc, votos='1–0')), _ced(dict(_cc, lec=0)), _ced(dict(_cc, sup=True)),
+                        _ced(_cc, 'Riferian 🇵🇦')]
             E._VER_BATALLAS[0] = []
             fpc0, dpc0, _s = filas_de(dict(h, texto=pc, cuando=_cu))
         finally:
@@ -8621,6 +8651,11 @@ def _self_check():
          'para esa decisión (POESÍA CRUDA: el organizador contestó Riferian el 12/10)',
          not any(f['ronda'] == 'final' and 'veredictos' in f['notas'] for f in fpcd)
          and any(str(d[1]).upper() == 'FINAL' for d in dpcd)),
+        ('🎟️ el cupo cedido: la semi es de Kochi, que cobra su ronda, y Riferian —que siguió— queda como revivido',
+         _cedidos[0][0].startswith('Kochi') and 'siguió Riferian' in _cedidos[0][1] and 'cobra: Kochi' in _cedidos[0][1]
+         and 'Revivido: Riferian' in _cedidos[0][1]),
+        ('… y no con un voto suelto, un veredicto del lector viejo, uno que fue a réplica ni si ya lo contestó alguien',
+         all(g.startswith('Riferian') and 'cupo' not in n for g, n in _cedidos[1:])),
         ('la llave de #votaciones es ESTE evento y reemplaza a la del organizador',
          bool(_V) and tiene_campeon(_fver)),
         ('… y manda lo que se jugó: ACH no peleó, y en el de tres pasó Six solo (Abyssus cae ahí)',
