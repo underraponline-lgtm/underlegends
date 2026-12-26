@@ -314,6 +314,10 @@ def lanzar(t):
     import time
     if _gh('workflow', 'run', 'procesar.yml', '-R', REPO, '-f', 'desde=' + t) is None:
         return None
+    # 🎙️ y lo que se dijo en la llamada, en su propia corrida (oir.yml, 25/12/2026). ⏸️ sin `OIR_HOST=1` no se lanza. No se mira si
+    # anduvo: los shorts no dependen de eso, y un evento ya oído termina solo sin hacer nada
+    if os.environ.get('OIR_HOST') == '1':
+        _gh('workflow', 'run', 'oir.yml', '-R', REPO, '-f', 'desde=' + t)
     time.sleep(6)
     j = _gh('run', 'list', '-R', REPO, '-w', 'procesar.yml', '-L', '1', '--json', 'databaseId')
     try:

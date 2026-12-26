@@ -33,6 +33,7 @@ jobs:
         env:
           GH_PROCESAR: ${{ github.token }}
           PYTHONIOENCODING: utf-8
+          OIR_HOST: ${{ vars.OIR_HOST }}      # 🎙️ con 1 lanza además oir.yml; sin la variable, apagado
         run: python bot/shorts_eventos.py --aplicar
       - name: guardar
         run: |

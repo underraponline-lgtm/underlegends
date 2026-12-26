@@ -1,0 +1,59 @@
+# 🎙️ LO QUE SE DICE EN LA LLAMADA, ENTERA (25/12/2026): quién ganó, a quién le dan el cupo, quién no contesta, si la compe pinchó.
+# El código vive en el repo privado (oir_evento.py) y lee las frases con bot/oir_host.py. Las voces se transcriben en esta máquina
+# y no salen de acá; el registro dice cuentas, nada más.
+# ⏸️ APAGADO: corre sólo con la variable `OIR_HOST` = 1 del repo. Lo lanza bot/shorts_eventos.py junto con `procesar`.
+# ⚠️ APARTE DE `procesar` A PROPÓSITO: los shorts esperan a que esa corrida termine ENTERA, y cualquier paso caído cuenta como suyo
+name: oir
+
+on:
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: desde cuándo (UTC, 2026-11-23T21:00), igual que en procesar
+        required: true
+        type: string
+      de_cero:
+        description: volver a oírlo aunque ya esté hecho
+        required: false
+        type: boolean
+        default: false
+
+# por evento: con un solo grupo, GitHub guarda una sola en espera y la tercera de la noche borraba a la segunda
+concurrency:
+  group: oir-${{ inputs.desde }}
+  cancel-in-progress: false
+
+jobs:
+  oir:
+    if: vars.OIR_HOST == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: underraponline-lgtm/motor
+          ssh-key: ${{ secrets.MOTOR_KEY }}
+          path: m
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: m-modelos-v1
+      - name: oír
+        env:
+          DESDE: ${{ inputs.desde }}
+          SEGUIR: ${{ inputs.de_cero && '0' || '1' }}
+        run: |
+          sudo apt-get update -qq > /dev/null 2>&1
+          sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+          pip install -q -r m/requirements.txt > /dev/null 2>&1 || true
+          # 🔇 la salida es pública: sólo los renglones «oír: …», que son cuentas
+          (cd m && UL_RAIZ="$GITHUB_WORKSPACE" timeout 225m python oir_evento.py "$DESDE" 2> /dev/null | grep -a "^oír:") || echo "oír: no terminó"
