@@ -11,10 +11,10 @@ Dlx, 25/12/2026: «que reacciones con un emoji GIF de un check… y si no está 
 entonces la gente va a decir "quiero el check con GIF bonito"».
 
 🔑 ES UN SELLO CON BORDE DE ONDAS, NO UN ✅. Medido el 25/12/2026: en 10 de los 14 servidores con inscripciones a la vista, un
-organizador o un bot ya pone ✅ (o un «check» verde propio) para decir «tienes cupo». El nuestro es magenta con la tilde
-amarilla, y el quieto el mismo dibujo en gris: así nadie lee «la Liga te leyó» como «estás adentro».
+organizador o un bot ya pone ✅ (o un «check» verde propio) para decir «tienes cupo». El nuestro es del celeste de la Liga (#29B298) con el centro negro y la tilde
+blanca, y el quieto el mismo dibujo en gris: así nadie lee «la Liga te leyó» como «estás adentro».
 
-👑 EL DEL PASE PREMIUM (Dlx, 25/12/2026: que los del Pase tengan «uno mejor»): el mismo sello de ondas y el mismo centro magenta, con
+👑 EL DEL PASE PREMIUM (Dlx, 25/12/2026: que los del Pase tengan «uno mejor»): el mismo sello de ondas, con el centro magenta,
 el borde de ORO y una CORONA que sale por arriba. Lo que lo separa a 22 px es la silueta, no el color: es el único que no es
 redondo. Se probó sin corona o cambiando sólo el color, y a ese tamaño parecía el de verificado pintado de otra forma.
 
@@ -49,8 +49,12 @@ CUADROS, MS = 30, 60                # 1,8 s por vuelta
 ONDAS = 10
 OSCURO = (18, 10, 20)
 COLOR = {'claro': (255, 84, 158), 'medio': (228, 19, 115), 'hondo': (150, 8, 76), 'aro': (255, 178, 212), 'tilde': (255, 216, 77), 'sombra': (92, 2, 44)}
+# el de verificado: «el celeste de la liga, el color que tenemos», con negro y blanco (Dlx, 25/12/2026: la B de tres).
+# ⚠️ El centro es negro a propósito: todo celeste, a 22 px se veía casi verde y se confundía con el ✅ de «tienes cupo»
+LIGA = {'claro': (74, 208, 181), 'medio': (41, 178, 152), 'hondo': (24, 134, 114), 'aro': (255, 255, 255), 'tilde': (255, 255, 255), 'sombra': (0, 0, 0),
+        'centro': [(58, 62, 76), (24, 26, 36), (8, 9, 16)]}
 GRIS = {'claro': (150, 154, 164), 'medio': (112, 116, 127), 'hondo': (74, 77, 87), 'aro': (196, 199, 207), 'tilde': (246, 247, 250), 'sombra': (48, 50, 58)}
-CHISPAS = [(0.13, 0.20, 0.125, 0.00, (255, 255, 255)), (0.88, 0.16, 0.10, 0.36, (77, 226, 196)), (0.90, 0.80, 0.13, 0.68, (255, 216, 77)), (0.12, 0.82, 0.09, 0.50, (77, 226, 196))]
+CHISPAS = [(0.13, 0.20, 0.125, 0.00, (255, 255, 255)), (0.88, 0.16, 0.10, 0.36, (110, 226, 202)), (0.90, 0.80, 0.13, 0.68, (255, 255, 255)), (0.12, 0.82, 0.09, 0.50, (110, 226, 202))]
 
 
 def _onda(r, giro, alto):
@@ -89,8 +93,15 @@ def cuadro(col, t=None):
         grad.putpixel((0, y), tuple(round(a[i] + (b[i] - a[i]) * m) for i in range(3)))
     im.paste(grad.resize((n, n)), (0, 0), mas)
     c = n / 2
-    r = 40.5 * X
-    d.ellipse((c - r, c - r, c + r, c + r), outline=col['aro'] + (255,), width=int(2.6 * X))
+    if col.get('centro'):
+        r = 38.5 * X
+        d.ellipse((c - r - 2.4 * X, c - r - 2.4 * X, c + r + 2.4 * X, c + r + 2.4 * X), fill=col['aro'] + (255,))
+        dentro = Image.new('L', (n, n), 0)
+        ImageDraw.Draw(dentro).ellipse((c - r, c - r, c + r, c + r), fill=255)
+        im.paste(_degrade(col['centro'], n), (0, 0), dentro)
+    else:
+        r = 40.5 * X
+        d.ellipse((c - r, c - r, c + r, c + r), outline=col['aro'] + (255,), width=int(2.6 * X))
     if not q and t < .55:                                  # el destello que cruza
         k = t / .55
         luz = Image.new('L', (n, n), 0)
@@ -205,10 +216,10 @@ def cuadro_premium(t):
     return im.resize((LADO, LADO), Image.LANCZOS)
 
 
-def hacer_gif(dibuja=None, desde=.30):
-    """`desde`: en qué momento de la vuelta arranca. Ese cuadro es el que ve quien tiene los emojis animados apagados."""
+def hacer_gif(dibuja=None, desde=.68):
+    """`desde`: en qué momento de la vuelta arranca, siempre con el destello ya pasado (el destello lava el color). Ese cuadro es el que ve quien tiene los emojis animados apagados."""
     from PIL import Image
-    dibuja = dibuja or (lambda t: cuadro(COLOR, t))
+    dibuja = dibuja or (lambda t: cuadro(LIGA, t))
     fs = [dibuja(((k / CUADROS) + desde) % 1) for k in range(CUADROS)]
     # una sola paleta para todos los cuadros: sin eso los colores tiemblan
     tira = Image.new('RGB', (LADO * 6, LADO * 5), OSCURO)
@@ -337,7 +348,12 @@ def auto():
     def croma(im):
         px = [q for q in im.resize((22, 22)).get_flattened_data() if q[3] > 200] if hasattr(im, 'get_flattened_data') else [q for q in im.resize((22, 22)).getdata() if q[3] > 200]
         return sum(max(q[:3]) - min(q[:3]) for q in px) / max(1, len(px))
-    ok(croma(a) > 90 and croma(b) < 20, 'a 22 px se distinguen por el color, aun con los emojis animados apagados (primer cuadro)')
+
+    def vivo(im):   # la parte del sello con color: el de verificado tiene el centro negro, así que el promedio no lo dice
+        px = [q for q in map(im.resize((22, 22)).getpixel, [(x, y) for x in range(22) for y in range(22)]) if q[3] > 200]
+        return sum(max(q[:3]) - min(q[:3]) > 80 for q in px) / max(1, len(px))
+    print('     con color, a 22 px: verificado %.0f %% · gris %.0f %%' % (100 * vivo(a), 100 * vivo(b)))
+    ok(vivo(a) > .25 and vivo(b) == 0, 'a 22 px se distinguen por el color, aun con los emojis animados apagados (primer cuadro)')
     ok(c.getpixel((0, 0))[3] == 0 and croma(c) > 90, 'el del Premium: con el fondo transparente y a color')
     # 👑 la silueta es lo que lo separa a 22 px, no el color: cuánto de la forma de uno no está en la del otro
     fa, fb, fc = ([q > 128 for q in x.getchannel('A').resize((22, 22)).tobytes()] for x in (a, b, c))
