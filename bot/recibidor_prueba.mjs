@@ -598,9 +598,10 @@ if (!DatabaseSync) {
   globalThis.fetch = fetchReal;
 }
 
-// ✅ el texto del check, igual en las dos puntas (el del grabador sube de madrugada: hasta que esté, no se compara)
+// ✅ el texto del check, igual en las dos puntas (el del grabador sube de madrugada: hasta que esté, no se compara:
+// `TXT_PREMIUM` dice que ya es el de la frase de la corona)
 const CI = await import('../grabador/check_insc.js').catch(() => null);
-ok(!CI || CI.TXT_CHECK === RC.RESPUESTAS.check.texto, 'lo que ULAYA dice del check: lo mismo en el recibidor y en «@ULAYA ¿y mi check?»');
+ok(!CI || !CI.TXT_PREMIUM || CI.TXT_CHECK === RC.RESPUESTAS.check.texto, 'lo que ULAYA dice del check: lo mismo en el recibidor y en «@ULAYA ¿y mi check?»');
 Date.now = relojReal;
 console.log(fallas ? `\n  🔴 ${fallas} fallo(s), ${bien} bien\n` : `\n  ✅ el recibidor: ${bien} bien\n`);
 process.exit(fallas ? 1 : 0);

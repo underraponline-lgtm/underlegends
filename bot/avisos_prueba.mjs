@@ -6933,6 +6933,22 @@ const ok = (cond, que, det) => {
       rs = await mandaSV([['Dos', ['WOF'], 1, 0, '2026-12-20', D2, 0, '']]);
       ok(o.leer('sin_verificar').filas.length === 1 && !JSON.stringify(o.leer('sin_verificar')).includes(D1), 'quien se verificó sale con la próxima');
     }
+    // 👑 quién tiene Premium, para el sello de las inscripciones
+    {
+      const pr = (ids) => o.fetch(new Request('https://avisos/premium-ciclo', { method: 'POST', body: JSON.stringify({ ids }) })).then((x) => x.json());
+      const T = String(((o.paseDatos() || {}).cfg || {}).temp || ''), PA = '700000000000000071', PB = '700000000000000072', PC = '700000000000000073';
+      sql.exec('INSERT INTO pase_premium (quien, temp, desde, hasta) VALUES (?, ?, ?, NULL)', PA, T, Date.now() - 1000);
+      sql.exec('INSERT INTO pase_premium (quien, temp, desde, hasta) VALUES (?, ?, ?, ?)', PB, T, Date.now() - 9000, Date.now() - 1000);
+      const rp = await pr([PA, PB, PC, PA, 'x']);
+      ok(JSON.stringify(rp) === JSON.stringify({ premium: [PA] }), '👑 premium-ciclo: sólo el que lo tiene ahora (ni el vencido, ni quien no)', JSON.stringify(rp));
+      ok((await pr([])).error === 'datos' && (await pr(Array(11).fill(PA))).error === 'datos', 'y de a diez como mucho');
+      const llega = [], envP = { DISCORD_TOKEN: 'tk-prem', AVISOS: { idFromName: () => 1, get: () => ({ fetch: async (u, op) => { llega.push([String(u), op.body]); return new Response('{"premium":[]}'); } }) } };
+      const porRuta = async (k, body = '{"ids":[]}') => (await A.rutaAvisos(new Request('https://x/avisos/premium-ciclo', { method: 'POST', headers: k ? { 'x-lg-ciclo': k } : {}, body }), envP, '/avisos/premium-ciclo')).status;
+      const kP = await A.claveCiclo('tk-prem');
+      ok(await porRuta('') === 404 && await porRuta('otra') === 404 && await porRuta(kP, 'x'.repeat(1001)) === 413 && !llega.length && await porRuta(kP) === 200 && llega.length === 1,
+        'sin la clave, como si no existiera; con ella, al objeto', JSON.stringify(llega));
+      sql.exec('DELETE FROM pase_premium WHERE quien IN (?, ?)', PA, PB);
+    }
     ok(!JSON.stringify(o.leer('primerizos')).includes(id(61)), 'la lista no queda en el estado de los primerizos: va a su tabla');
     pc = await prim(inact);
     ok(pc.inact.entran === 0 && pc.inact.salen === 0 && pc.inact.avisos === 0

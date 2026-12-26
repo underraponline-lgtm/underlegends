@@ -4494,6 +4494,9 @@ const RUTAS = {
   '/avisos/chats-ciclo': 'POST',
   // 🪪 los que se inscriben y no están verificados (`bot/sin_verificar.py`): con nombres, sólo al Dashboard
   '/avisos/sin-verificar-ciclo': 'POST',
+  // 👑 cuáles de estas cuentas tienen el Pase Premium ahora (`premiumCiclo()`), para el sello de las inscripciones: lo pide el
+  // grabador con la clave del ciclo. Quién es Premium no se publica en ningún lado
+  '/avisos/premium-ciclo': 'POST',
   // 🧪 y a quién se avisó y quién quedó sin aviso, para medir si sirve (con su clave)
   '/avisos/vuelve-ciclo': 'GET',
   // 🪪🎙️ quién es el lado desconocido de una batalla, por su micrófono, para ✅ Decidir: con `claveCiclo()`. Ver `pistasMic()`
@@ -9594,6 +9597,14 @@ export async function rutaAvisos(req, env, ruta) {
     if (crudo.length > 100000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/sin-verificar-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
+  // 👑 ¿quiénes de éstos tienen el Pase Premium? (25/12/2026, `grabador/check_insc.js`): con la clave del ciclo
+  if (ruta === '/avisos/premium-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 1000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/premium-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
+  }
   // 🔁 la lista de primerizos y enfriados, del ciclo: con nombres, así que sólo con su clave y sólo al objeto
   if (ruta === '/avisos/primerizos-ciclo') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -12775,6 +12786,7 @@ export class Avisos {
       // 💬 lo que importó en los chats generales (`chatsCiclo()`): sólo para el Dashboard
       if (ruta === '/chats-ciclo') return json(this.chatsCiclo(d));
       if (ruta === '/sin-verificar-ciclo') return json(this.sinVerificarCiclo(d));
+      if (ruta === '/premium-ciclo') return json(this.premiumCiclo(d));
       // 🔁 la lista de primerizos y enfriados: sólo la guarda, tal cual, para el Dashboard (nunca sale a la página)
       // 🐣 el Evento de Nuevos: un clic del panel (sólo del Worker: no está en `RUTAS`) y dónde está el panel (el ciclo)
       if (ruta === '/nuevos-anotar') return json(await NU.anotar(this, d, Date.now(), DUENO));
@@ -18252,6 +18264,14 @@ export class Avisos {
         String(f[4] || '').slice(0, 10), /^\d{15,22}$/.test(String(f[5] || '')) ? String(f[5]) : '', f[6] ? 1 : 0, claveValida(String(f[7] || '')) ? String(f[7]) : '']);
     this.guardar('sin_verificar', { filas, n: Math.max(filas.length, Number(d.n) || 0), dias: Number(d.dias) || 90, cuando: String(d.cuando || '').slice(0, 40) });
     return { ok: true, n: filas.length };
+  }
+
+  /** 👑 De estas cuentas (hasta 10), las que tienen el Pase Premium ahora: `{premium: [id]}`. Sólo lee. Cuenta todo lo que da
+   *  Premium (la suscripción, el regalado, el vale, la prueba mientras dure, el equipo), no sólo los roles de DRA */
+  premiumCiclo(d) {
+    if (!d || !Array.isArray(d.ids) || !d.ids.length || d.ids.length > 10) return { error: 'datos' };
+    const ahora = Date.now();
+    return { premium: [...new Set(d.ids.map(String))].filter((q) => GR.premiumObjeto(this, q, ahora)) };
   }
 
   chatsCiclo(d) {

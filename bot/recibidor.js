@@ -92,7 +92,7 @@ export const RESPUESTAS = {
   check: {
     texto: '¡Hola! El check que brilla es el sello de los **verificados**. Si el tuyo salió quieto, todavía no estás '
       + 'verificado o te anotaste con un nombre que no conozco.\nVerificarte es un toque: entra a la página con tu Discord y '
-      + 'elige tu país. En unos minutos el tuyo también brilla, sin anotarte de nuevo.\nOjo: el sello no es tu cupo. Ese te lo '
+      + 'elige tu país. En unos minutos el tuyo también brilla, sin anotarte de nuevo.\nEl de la corona es de quien tiene el Pase Premium.\nOjo: el sello no es tu cupo. Ese te lo '
       + 'confirma el organizador, y ahí no me meto 😅',
     botones: ['vincular', 'verificar'],
   },
@@ -291,7 +291,7 @@ export const EJEMPLOS = {
   check: ['por que mi check no se mueve', 'por que mi check no brilla', 'como consigo el check que brilla', 'como consigo el check animado',
     'quiero el check que se mueve', 'por que el check de el se mueve y el mio no', 'como hago para tener el check animado', 'que es ese check',
     'por que el check del otro brilla', 'como tengo el check con gif', 'que significa el check?', 'por que mi sello no brilla', 'como consigo el sello que brilla',
-    'por que me puso el check gris', 'como consigo ese check', 'quiero ese check'],
+    'por que me puso el check gris', 'como consigo ese check', 'quiero ese check', 'como consigo el check con corona', 'de quien es el check de la corona'],
   nada: ['alguien juega free fire', 'quien juega fortnite', 'alguien para jugar minecraft', 'alguien quiere jugar valorant',
     'jugamos lol', 'quien gano la batalla', 'quien gano el evento', 'como quedo el evento', 'que buena batalla', 'alguien juega roblox',
     'quien gano la liga', 'quien quiere jugar', 'alguien juega cod'],
