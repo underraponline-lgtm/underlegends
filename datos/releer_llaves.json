@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 936
+   "vistas": 937
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,7 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1563
+   "vistas": 1564
   },
   "1576320662232891554": {
    "canal": "1309234583023124531",
@@ -85,38 +85,7 @@
    ],
    "ronda": "OCTAVOS",
    "sv": "ACAD",
-   "vistas": 1085
-  },
-  "1576343469255958791": {
-   "canal": "1558623675224293536",
-   "desde": "2026-11-28T22:10:36+00:00",
-   "evento": "𓆩 𓆪 WORLD OF FREE TOURNAMENT 𓆩 𓆪",
-   "fecha": "28/11",
-   "pares": [
-    [
-     "bloody",
-     "chop",
-     "panchock"
-    ],
-    [
-     "darkomc",
-     "krish",
-     "last"
-    ],
-    [
-     "dominick",
-     "rflow",
-     "zaphyro"
-    ],
-    [
-     "marcosq14",
-     "monet",
-     "vice"
-    ]
-   ],
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 1082
+   "vistas": 1086
   },
   "1577773239134851184": {
    "canal": "1558623675224293536",
@@ -144,7 +113,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 258
+   "vistas": 259
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -171,7 +140,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 794
+   "vistas": 795
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -198,7 +167,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 801
+   "vistas": 802
   },
   "1579884522021986358": {
    "canal": "1558623675224293536",
@@ -226,7 +195,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 258
+   "vistas": 259
   },
   "1580305760888291349": {
    "canal": "1558623675224293536",
@@ -254,7 +223,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 258
+   "vistas": 259
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
@@ -306,7 +275,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 258
+   "vistas": 259
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -333,7 +302,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 362
+   "vistas": 363
   }
  }
 }

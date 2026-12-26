@@ -318,16 +318,17 @@
   "840": {
    "autor": "",
    "barrido": true,
+   "cambio": "25/12 7:01 PM ET",
    "canal": "1586168765328924725",
    "dia_pregunta": "2026-12-25",
    "donde": "hilo",
-   "huella": "c110dd801347",
+   "huella": "2611c65de180",
    "msg": "1586168769913561141",
    "n": 840,
    "preguntada": "25/12 6:48 PM ET",
    "sv": "FFA",
-   "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-840-4d1fd2900e.png",
-   "v": 1
+   "url": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kit/leida-840-26d519a5c7.png",
+   "v": 2
   }
  }
 }

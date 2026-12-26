@@ -3602,7 +3602,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-12-25T21:56:26+00:00",
-   "did": "",
+   "did": "1580267769281384569",
    "evento": "dragon fire SHONEN VERSE BATTLES fire dragon",
    "n": 840,
    "sv": "FFA",
@@ -4101,19 +4101,6 @@
    "sv": "FFA",
    "vence": "2026-11-06T20:59:18+00:00",
    "vencido": true
-  },
-  "Number TDAH": {
-   "avisado": "2026-12-25",
-   "chat": "2026-12-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-25T21:56:26+00:00",
-   "did": "",
-   "evento": "dragon fire SHONEN VERSE BATTLES fire dragon",
-   "n": 840,
-   "sv": "FFA",
-   "vence": "2027-01-01T21:56:26+00:00",
-   "vencido": false
   },
   "Nxvz": {
    "avisado": "2026-11-26",
