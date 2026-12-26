@@ -329,28 +329,41 @@ def hoy_et():
     return dt.datetime.now(zoneinfo.ZoneInfo('America/New_York')).date()
 
 
-def ciclo(lunes=None, aj=None, filas=False, con_pub=True):
-    """El paquete de este lunes con los datos de verdad: `{activo, puntos, dias, lunes, gente, sin, huecos}`. Sin red.
-    `filas`: en vez del paquete, lo de `auditar()`. `con_pub=False`: como era sin quien publicó la llave (para comparar)."""
+def fuentes(con_pub=True):
+    """Lo que se lee para contar, una vez, sin red: `{C, F, gente, autores, pubs, svs, op}`. `op`: a quién no se le cuenta (Dlx
+    y los observados). Lo usa también el extra de cada mes (bot/staff_mes.py): quién ayudó en qué se cuenta en un solo lugar."""
     import anuncios as AN
     import gente_evento as GE
     import publicadores as PU
     import verificar_llaves as VL
+    am = _json('datos', 'akas_a_mano.json', defecto={}) or {}
+    C = Cuentas(_json('datos', 'padron.json', defecto=[]), (_json('datos', 'akas.json', defecto={}) or {}).get('alias'),
+                (_json('.cache', 'apodos_discord.json', defecto={}) or {}).get('nombres'), am.get('cuentas'), am.get('por_servidor'))
+    obs = VL.observados()
+    return {'C': C, 'F': GE.Fuentes(), 'gente': _json('datos', 'gente_eventos.json', defecto={}),
+            'autores': {AN.huella_cuenta(d): d for d in list(C.R.did) + list(C.otras)}, 'pubs': PU.leer() if con_pub else {},
+            'svs': {k: (v or {}).get('nombre') for k, v in ((_json('datos', 'servidores.json', defecto={}) or {}).get('servidores') or {}).items()},
+            'op': {'observado': lambda q: VL.huella_de(q) in obs, 'dueno': AN.DUENO}}
+
+
+def ayudas_de(X, desde, hasta):
+    """`ayudas()` con lo de `fuentes()`."""
+    import gente_evento as GE
+    return ayudas(X['F'].llaves, X['F'], X['gente'], desde, hasta, GE, X['autores'], X['pubs'], X['svs'])
+
+
+def ciclo(lunes=None, aj=None, filas=False, con_pub=True):
+    """El paquete de este lunes con los datos de verdad: `{activo, puntos, dias, lunes, gente, sin, huecos}`. Sin red.
+    `filas`: en vez del paquete, lo de `auditar()`. `con_pub=False`: como era sin quien publicó la llave (para comparar)."""
     aj = ajuste() if aj is None else aj
     hoy = hoy_et()
     lunes = lunes or lunes_de(hoy)
     aj = dict(aj, activo=aj['activo'] and lunes.isoformat() >= aj['desde'])
-    am = _json('datos', 'akas_a_mano.json', defecto={}) or {}
-    C = Cuentas(_json('datos', 'padron.json', defecto=[]), (_json('datos', 'akas.json', defecto={}) or {}).get('alias'),
-                (_json('.cache', 'apodos_discord.json', defecto={}) or {}).get('nombres'), am.get('cuentas'), am.get('por_servidor'))
-    F, obs = GE.Fuentes(), VL.observados()
+    X = fuentes(con_pub)
+    C, F, op = X['C'], X['F'], X['op']
     desde, hasta = lunes - dt.timedelta(days=aj['dias']), max(lunes, hoy + dt.timedelta(days=1))
-    pubs = PU.leer() if con_pub else {}
-    svs = {k: (v or {}).get('nombre') for k, v in ((_json('datos', 'servidores.json', defecto={}) or {}).get('servidores') or {}).items()}
-    ays = ayudas(F.llaves, F, _json('datos', 'gente_eventos.json', defecto={}), desde, hasta, GE,
-                 {AN.huella_cuenta(d): d for d in list(C.R.did) + list(C.otras)}, pubs, svs)
-    op = {'observado': lambda q: VL.huella_de(q) in obs, 'dueno': AN.DUENO}
-    au = auditar(F.llaves, F, ays, C, pubs, desde, hasta, svs, **op)
+    ays = ayudas_de(X, desde, hasta)
+    au = auditar(F.llaves, F, ays, C, X['pubs'], desde, hasta, X['svs'], **op)
     if filas:
         return au
     aj.pop('desde')

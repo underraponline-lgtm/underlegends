@@ -19,6 +19,8 @@ import { CaminoDe, QueLleva } from './camino.jsx';
 import { VotacionDueno } from './dash_voto.jsx';
 // 💼 el sueldo fijo del staff, cada lunes (25/12/2026)
 import { SueldoStaff } from './dash_sueldo.jsx';
+// 🏅 y el extra de cada mes, uno por área (26/12/2026)
+import { ExtraStaff } from './dash_extra.jsx';
 import { useNumero } from './anima.js';
 import { textoRol } from './roles.js';
 
@@ -896,7 +898,7 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
 // 💰 LOS PUNTOS DE TIENDA (25/10/2026, el research: «la economía mínima»). Qué entra y qué sale cada día y de dónde, quién
 // tiene cuánto y lo raro de 24 h, del objeto (`economiaDueno()` de bot/avisos.js). El origen es el principio del id de
 // cada movimiento: lo que no está en la lista se muestra tal cual
-const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha', sueldo: 'sueldo del staff',
+const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha', sueldo: 'sueldo del staff', extra: 'extra del mes del staff',
   bien: 'bienvenida', crew: 'crear una crew', 'crew-nombre': 'nombre de crew', 'crew-logo': 'logo de crew', mw: 'Most Wanted', div: 'divisiones',
   mis: 'misiones', caza: 'cazas', mes: 'MES AWARDS', comp: 'Competencias', promo: 'promos', salon: 'Salón',
   // los que salían con su código (12/11/2026, mirándolo con Dlx): «deb», «promox», «pase»
@@ -5029,6 +5031,7 @@ const msDe = (t) => (typeof t === 'number' ? t : Date.parse(t || '') || 0);
 const BUSCABLES = [
   ['A mano: dar Puntos, una insignia, cambiar país o nombre, Puntos de Temporada', 'amano', 'am-nuevo'],
   ['El sueldo del staff: quién cobra este lunes', 'amano', 'am-sueldo'],
+  ['El extra del mes del staff: quién gana cada área', 'amano', 'am-extra'],
   ['Poner el Instagram de alguien (para invitarlo a colaborar en los reels)', 'amano', 'am-nuevo'],
   ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
   ['Los que se inscriben y no están verificados', 'numeros', 'nu-sinver'],
@@ -7324,6 +7327,8 @@ export function Dashboard({ dc, liga }) {
           <DirectoExtra />)}
         {sec('am-sueldo', 'EL SUELDO DEL STAFF', 'cada lunes · quién cobra, quién está por perderlo y los sin identificar',
           <SueldoStaff S={d.staff_lunes} />)}
+        {sec('am-extra', 'EL EXTRA DEL MES DEL STAFF', 'uno por área, sin votación · quién ganaría y quién va atrás',
+          <ExtraStaff S={d.staff_mes} />)}
       </>
     );
   } else if (areaV === 'fotos') {

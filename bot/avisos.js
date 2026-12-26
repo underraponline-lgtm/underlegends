@@ -87,6 +87,8 @@ import * as TK from './tickets.js';
 import * as SW from './staff_web.js';
 // 💼 el sueldo fijo del staff, cada lunes: los Puntos, el Premium con vencimiento y sus dos avisos (25/12/2026). bot/staff_lunes.js
 import * as SL from './staff_lunes.js';
+// 🏅 el extra de cada mes para el staff, uno por área (26/12/2026). bot/staff_mes.js
+import * as SM from './staff_mes.js';
 // ✍️ la tabla de la pluma y las impoescritas (29/11/2026). bot/escritas.js
 import * as ESC from './escritas.js';
 // 🎯 «Busco batalla» en Discord y en la página (29/11/2026). bot/busco.js
@@ -11241,6 +11243,8 @@ export class Avisos {
       SW.tablas(this.sql);
       // 💼 EL SUELDO FIJO DEL STAFF (25/12/2026): el último lunes pagado y el Premium que dio. Ver bot/staff_lunes.js
       SL.tablas(this.sql);
+      // 🏅 Y EL EXTRA DE CADA MES, POR ÁREA (26/12/2026): quién cobró cada una. Ver bot/staff_mes.js
+      SM.tablas(this.sql);
       // ✍️ LA TABLA DE LA PLUMA Y LAS IMPOESCRITAS (29/11/2026). Ver bot/escritas.js
       ESC.tablas(this.sql);
       // 🎯 «BUSCO BATALLA» (29/11/2026). Ver bot/busco.js
@@ -17811,6 +17815,7 @@ export class Avisos {
     try { TK.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { SW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { SL.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { SM.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20069,7 +20074,9 @@ export class Avisos {
       // 🎁 y su prueba del Pase Premium: una por cuenta, también después de mudarse
       ...PRG.TABLAS_QUIEN,
       // 💼 y su sueldo del staff: qué lunes cobró y hasta cuándo va su Premium
-      ...SL.TABLAS_QUIEN];
+      ...SL.TABLAS_QUIEN,
+      // 🏅 y los extras del mes que ganó
+      ...SM.TABLAS_QUIEN];
     const movidas = {}, fallas = [];
     // 🔴 LAS CLAVES DE LA TIENDA LLEVAN EL ID ADENTRO (pasada del 19/10/2026): `rhito:<id>:…`, `racha:<id>:…`,
     // `rdia:<día>:<id>`, `bien:<id>:<paso>`, `pase:…:<id>:<nivel>`… Pasaba la fila a la cuenta nueva con la clave vieja,
@@ -24412,7 +24419,10 @@ export class Avisos {
     // 💼 el sueldo fijo del staff, una vez por persona y lunes (bot/staff_lunes.py lo cuenta, bot/staff_lunes.js lo paga)
     let sueldos = { pagados: 0, avisados: 0 };
     try { sueldos = SL.ciclo(this, d.staff_lunes, Date.now(), DUENO, (q, t, pr) => PRG.esPrueba(this, q, t, pr)); } catch (e) { /* la próxima vuelta */ }
-    return { ok: true, cambio: true, niveles: nuevas, vales: valesNuevos.length, nuevos_prem: nuevosPrem, sueldos };
+    // 🏅 y el extra de cada mes, una vez por mes y área (bot/staff_mes.py lo cuenta, bot/staff_mes.js lo paga)
+    let extras = { pagados: 0 };
+    try { extras = SM.ciclo(this, d.staff_mes, Date.now(), DUENO); } catch (e) { /* la próxima vuelta */ }
+    return { ok: true, cambio: true, niveles: nuevas, vales: valesNuevos.length, nuevos_prem: nuevosPrem, sueldos, extras };
   }
 
   /** 🔑 La cuenta de Discord de un perfil: la que jugó con esa clave más hace poco, o la que la verificó. `''` si no se sabe */
@@ -27469,6 +27479,8 @@ export class Avisos {
       a_mano: roles.includes('owner') ? this.aManoDueno() : null,
       // 💼 el sueldo fijo del staff: quién cobra, quién está por perderlo y los sin identificar (sólo el owner)
       staff_lunes: roles.includes('owner') ? SL.panel(this, ahora) : null,
+      // 🏅 el extra de cada mes: quién ganaría cada área, quién va atrás y quién cobró (sólo el owner)
+      staff_mes: roles.includes('owner') ? SM.panel(this) : null,
       // 🔐 qué puede quien lo pide (Admin: todo menos Roles)
       permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien),
       // 🏷️ los roles: el directorio, lo puesto a mano y el historial (13/10/2026)

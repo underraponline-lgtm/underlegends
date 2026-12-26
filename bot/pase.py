@@ -615,6 +615,8 @@ def armar(ahora=None):
            # 💼 el sueldo fijo del staff, cada lunes (25/12/2026): quién ayudó y los sin identificar. bot/staff_lunes.py. Con
            # Discord IDs: aparte de `cfg`, como `premium`
            'staff_lunes': _staff_lunes(),
+           # 🏅 el extra de cada mes para el staff, uno por área (26/12/2026): bot/staff_mes.py. También con Discord IDs
+           'staff_mes': _staff_mes(),
            # 🔔 quién puede votar los MES AWARDS abiertos, para los avisos de la campana: ver `mes_votan()`
            'mes_votan': mes_votan(ahora)}
     out['v'] = hashlib.sha256(json.dumps(out, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:16]
@@ -723,6 +725,19 @@ def _staff_lunes():
         return r
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ el sueldo del staff no sale en esta vuelta: %s' % str(e)[:120])
+        return None
+
+
+def _staff_mes():
+    """🏅 El extra del mes (`staff_mes.ciclo()`), o None. Nunca frena el Pase; al log sólo van cantidades."""
+    try:
+        import staff_mes as SM
+        r = SM.ciclo()
+        print('   🏅 el extra del staff, %s (%s): %d de %d áreas con ganador' % (
+            r['mes'], 'prendido' if r['activo'] else 'apagado', sum(bool(a['top']) for a in r['areas']), len(r['areas'])))
+        return r
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ el extra del staff no sale en esta vuelta: %s' % str(e)[:120])
         return None
 
 

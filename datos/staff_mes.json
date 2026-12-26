@@ -1,0 +1,8 @@
+{
+ "_leeme": "🏅 El extra de cada mes para el staff, uno por área y sin votación (bot/staff_mes.py y bot/staff_mes.js, Dlx 26/12/2026: «Si dale»): `puntos` Puntos de Tienda a la persona con mejor número en cada una de las cuatro áreas. `activo`: false = no paga ni avisa nada, sólo le muestra a Dlx en el Dashboard quién ganaría. `desde`: el primer mes que se premia (AAAA-MM); se paga desde el día 2 del mes siguiente. `min_eventos` y `min_votos`: lo mínimo para entrar (los votos, en el área del jurado).",
+ "activo": false,
+ "desde": "2026-12",
+ "puntos": 1000,
+ "min_eventos": 4,
+ "min_votos": 15
+}
