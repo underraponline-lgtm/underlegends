@@ -2,7 +2,7 @@
 // en los canales correspondientes, quiero que reacciones a su mensaje de inscripción con un emoji GIF de un check. Si se
 // inscribió correctamente pero no está verificada… que reacciones con un emoji simple».
 //
-//   verificado(s)      → el sello magenta que gira y brilla (`ul_verificado`, animado)
+//   verificado(s)      → el sello celeste de la Liga, con el centro negro, que gira y brilla (`ul_verificado`, animado)
 //   … y con Pase Premium → el mismo, con borde de oro y corona (`ul_premium`, animado)
 //   no verificado / no se sabe quién es → el mismo sello, gris y quieto (`ul_anotado`)
 //
