@@ -19,6 +19,8 @@ import { CaminoDe, QueLleva } from './camino.jsx';
 import { VotacionDueno } from './dash_voto.jsx';
 // 🚀 lanzar un video a las redes, sin esperar al robot (26/12/2026)
 import { LanzarVideos } from './dash_lanzar.jsx';
+// 📈 los números de las seis redes, y la puerta de cada una (26/12/2026)
+import { RedesNumeros } from './dash_redes.jsx';
 // 💼 el sueldo fijo del staff, cada lunes (25/12/2026)
 import { SueldoStaff } from './dash_sueldo.jsx';
 // 🏅 y el extra de cada mes, uno por área (26/12/2026)
@@ -5064,6 +5066,8 @@ const AREAS = [
   ['probadores', 'Probadores', 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13M15.5 15.5L20 20M8 10.5l2 2 3.5-3.5'],
   // 🚀 LANZAR (26/12/2026): un video a las redes, ahora o a una hora. Dlx y los admins, si él los deja
   ['lanzar', 'Lanzar', 'M4 12l16-8-6 16-3-7z'],
+  // 📈 REDES (26/12/2026): cómo van las seis redes y qué funcionó. Dlx y los admins (dash_redes.jsx)
+  ['redes', 'Redes', 'M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7'],
 ];
 // 🗂️ LAS ÁREAS EN GRUPOS CON NOMBRE (21/11/2026, la maqueta «Mods y paneles», Dlx: «para los dashboard me
 // gustan los tableros»). En la compu, la barra de la izquierda con el nombre de cada grupo; en el teléfono, un solo botón
@@ -5072,7 +5076,7 @@ const AREAS = [
 const GRUPOS_AREA = [
   ['Hoy', ['resumen', 'pendientes', 'salud']],
   ['La Liga', ['servidores', 'control', 'roles', 'amano']],
-  ['Los videos', ['lanzar', 'fotos', 'votacion']],
+  ['Los videos', ['redes', 'lanzar', 'fotos', 'votacion']],
   ['La página', ['web', 'numeros', 'probadores', 'historial']],
 ];
 // 🎨 la tinta que se lee sobre el color de un servidor (sale del payload): negra sobre los claros, blanca sobre el resto
@@ -5118,6 +5122,7 @@ const BUSCABLES = [
   ['El extra del mes del staff: quién gana cada área', 'amano', 'am-extra'],
   ['Poner el Instagram de alguien (para invitarlo a colaborar en los reels)', 'amano', 'am-nuevo'],
   ['Lanzar un video a las redes, ahora o a una hora', 'lanzar', 'la-listos'], ['Subir y lanzar un video tuyo', 'lanzar', 'la-sube'], ['Qué sale hoy y mañana en las redes', 'lanzar', 'la-agenda'],
+  ['Las estadísticas de las redes: seguidores y vistas', 'redes', 're-bien'], ['Los videos con más vistas', 'redes', 're-videos'], ['Entrar a YouTube, Instagram, TikTok, Facebook, X o Threads', 'redes', 're-entrar'],
   ['Subir la foto de un rapero para los videos', 'fotos', 'fo-subir'], ['A quién le falta una foto', 'fotos', 'fo-faltan'], ['Votar las rimas de un video', 'votacion', 'vo-hay'],
   ['Los que se inscriben y no están verificados', 'numeros', 'nu-sinver'],
   ['Probadores: a quién añadir y sus fechas', 'probadores', 'pb-hoy'], ['Probadores: dónde se traban', 'probadores', 'pb-res'], ['Las tareas de los probadores', 'probadores', 'pb-tareas'],
@@ -7097,10 +7102,12 @@ export function Dashboard({ dc, liga }) {
   // la pestaña de Números o la fila del ajuste no volvían a correr (Ctrl+K → «El tutorial», otra pestaña, otra vez)
   const [pedido, setPedido] = useState(0);
   const [buscar, setBuscar] = useState(false);
+  const [deVideo, setDeVideo] = useState('');
   const raiz = useRef(null);
   // ir a un área (y bajar hasta un ajuste, o abrir una cola de Pendientes)
   const ir = (a, ancla, s) => {
     setArea0(a); ponerArea(a);
+    setDeVideo('');
     setSub(s || '');
     setAbrir(ancla || '');
     setPedido((n) => n + 1);
@@ -7167,6 +7174,8 @@ export function Dashboard({ dc, liga }) {
     pedidos: (d.pedidos || []).filter((x) => x.estado === '').length, frenados: ((d.frenado || {}).xs || []).length })[k] || 0;
   const verSub = { quien: ve('decidir'), llaves: ve('reportes') || ve('reportes_cerrar'), imagenes: ve('fondos'), videos: ve('videos') || ve('fondos'), pedidos: ve('reportes_cerrar'),
     frenados: ve('reportes') && !!d.frenado };
+  // 📈 de un video en «Lanzar» a sus números en «Redes», y al revés
+  const irVideo = (a, v) => { ir(a); setDeVideo(v); };
   const visibles = { resumen: true, pendientes: Object.values(verSub).some(Boolean), servidores: ve('ajustes'), web: ve('ajustes'),
     numeros: ve('ajustes'), salud: ve('ajustes'), historial: ve('ajustes'), roles: ve('roles'),
     control: ve('reportes') || ve('ajustes') || ve('fondos'),
@@ -7175,7 +7184,9 @@ export function Dashboard({ dc, liga }) {
     // 🔎 por el rol y no por la tabla de permisos: el Worker pregunta lo mismo
     probadores: (d.mis_roles || ['owner']).some((x) => x === 'owner' || x === 'admin'),
     // 🚀 lo dice el objeto: Dlx, y los admins si él no se lo quitó
-    lanzar: !!d.lanzar };
+    lanzar: !!d.lanzar,
+    // 📈 lo dice el objeto (`RP.puede()`): Dlx y los admins
+    redes: !!d.redes };
   const areaV = visibles[area] ? area : 'resumen';
   const subV = verSub[sub] ? sub : (SUBP.find(([k]) => verSub[k] && nSub0(k)) || SUBP.find(([k]) => verSub[k]) || ['quien'])[0];
   // lo que espera algo de ti, por cola
@@ -7461,7 +7472,9 @@ export function Dashboard({ dc, liga }) {
   } else if (areaV === 'fotos') {
     vista = <FotosRaperos liga={liga} dir={(d.roles || {}).dir || []} lista={(d.decidir || {}).lista || []} sec={sec} />;
   } else if (areaV === 'lanzar') {
-    vista = <LanzarVideos sec={sec} />;
+    vista = <LanzarVideos sec={sec} foco={deVideo} numeros={d.redes ? (v) => irVideo('redes', v) : null} />;
+  } else if (areaV === 'redes') {
+    vista = <RedesNumeros sec={sec} foco={deVideo} lanzarlo={d.lanzar ? (v) => irVideo('lanzar', v) : null} />;
   } else if (areaV === 'votacion') {
     vista = <VotacionDueno sec={sec} />;
   } else if (areaV === 'probadores') {

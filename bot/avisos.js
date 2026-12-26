@@ -95,6 +95,8 @@ import * as SM from './staff_mes.js';
 import * as PB from './probadores.js';
 // 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
 import * as LZ from './lanzar.js';
+// 📈 los números de las seis redes, en el Dashboard (26/12/2026). bot/redes_panel.js
+import * as RP from './redes_panel.js';
 // 🎧 la invitación a quien escucha y no compite, tras cada campeón (26/12/2026, apagada). bot/invitar_oyentes.js
 import * as INV from './invitar_oyentes.js';
 // ✍️ la tabla de la pluma y las impoescritas (29/11/2026). bot/escritas.js
@@ -4721,6 +4723,8 @@ const RUTAS = {
   // avisa cómo le fue. El mismo camino que ✅ Decidir. Ver `validarAMano()`, `duenoAMano()` y bot/a_mano.py
   // 🚀 lanzar un video a las redes (26/12/2026): lo del Dashboard, las partes del video que alguien sube, y lo del motor con su clave
   '/avisos/dueno/lanzar': 'POST', '/avisos/dueno/lanzar-parte': 'POST', '/avisos/lanzar-ciclo': 'POST',
+  // 📈 los números de las redes (26/12/2026): lo del Dashboard, y lo del motor con su clave
+  '/avisos/dueno/redes': 'POST', '/avisos/redes-ciclo': 'POST',
   '/avisos/dueno/a-mano': 'POST', '/avisos/a-mano-ciclo': 'GET', '/avisos/a-mano-estados': 'POST',
   // 📸 el Instagram que Dlx puso a mano (23/12/2026): lo lee sólo el motor de los videos, con la clave del ciclo. Ver `igMano()`
   '/avisos/ig-mano-ciclo': 'GET',
@@ -9876,6 +9880,29 @@ export async function rutaAvisos(req, env, ruta) {
     if (crudo.length > 900000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/lanzar-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
+  // 📈 LOS NÚMEROS DE LAS REDES (Dlx, 26/12/2026: «que tengamos la forma de ver las estadísticas de las redes sociales en el dashboard»). Dlx
+  // y los admins, nadie más. Sólo se lee: acá no hay ninguna llave de ninguna red
+  if (ruta === '/avisos/dueno/redes') {
+    const crudo = await req.text();
+    if (crudo.length > 1000) return json({ error: 'demasiado grande' }, 413);
+    let d; try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || Array.isArray(d) || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (!RP.puede(await rolesPanel(q.id))) {
+      console.warn('[seguridad] «Redes» lo pidió alguien que no es el owner ni admin');
+      return json({ error: 'no' }, 403);
+    }
+    return elObjeto(env).fetch('https://avisos/redes', { method: 'POST', body: JSON.stringify({ por: q.id }), headers: { 'content-type': 'application/json' } });
+  }
+  // 📈 y lo que leyó el motor (`redes_panel.py`), con la clave del ciclo
+  if (ruta === '/avisos/redes-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 900000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/redes-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
+  }
   if (ruta === '/avisos/dueno/a-mano') {
     const crudo = await req.text();
     if (crudo.length > 4096) return json({ error: 'demasiado grande' }, 413);
@@ -11375,6 +11402,8 @@ export class Avisos {
       PB.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
+      // 📈 los seguidores y las vistas de cada red, un número por día. Ver bot/redes_panel.js
+      RP.tablas(this.sql);
       // 🎧 y las invitaciones a quien escucha: cuántas salieron y qué dio cada noche, sin IDs. Ver bot/invitar_oyentes.js
       INV.tablas(this.sql);
       // ✍️ LA TABLA DE LA PLUMA Y LAS IMPOESCRITAS (29/11/2026). Ver bot/escritas.js
@@ -13083,6 +13112,9 @@ export class Avisos {
       // 🚀 lanzar videos a las redes (26/12/2026)
       if (ruta === '/lanzar') { const r = await LZ.accion(this, d, DUENO); return json(r, r.estado || 200); }
       if (ruta === '/lanzar-ciclo') return json(LZ.ciclo(this, d));
+      // 📈 los números de las redes (26/12/2026)
+      if (ruta === '/redes') { const r = RP.panel(this, d.por, DUENO); return json(r, r.estado || 200); }
+      if (ruta === '/redes-ciclo') return json(RP.ciclo(this, d));
       if (ruta === '/dueno-directo') return json(this.duenoDirectoExtra(d));
       if (ruta === '/a-mano-estados') return json(this.aManoEstados(d));
       if (ruta === '/ig-mano-varios') return json(this.igManoVarios(d));
@@ -27825,7 +27857,7 @@ export class Avisos {
     const veT = (k) => roles.includes('owner') || permisos.includes(k);
     if (!veT('ajustes')) {
       const ve = (k) => permisos.includes(k);
-      return { limitado: true, permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien), lanzar: !!LZ.nivel(roles, this.leer('lanzar_admins')),
+      return { limitado: true, permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien), lanzar: !!LZ.nivel(roles, this.leer('lanzar_admins')), redes: RP.puede(roles),
         reportes: ve('reportes') || ve('reportes_cerrar') ? this.reportesDueno(ahora) : [],
         reportes_causas: ve('reportes') || ve('reportes_cerrar') ? this.causasDueno(ahora) : [],
         decidir: ve('decidir') ? this.decidirDueno() : {}, videos: ve('videos') ? (this.leer('videos_revisar') || []) : [],
@@ -27909,7 +27941,7 @@ export class Avisos {
       // 🏅 el extra de cada mes: quién ganaría cada área, quién va atrás y quién cobró (sólo el owner)
       staff_mes: roles.includes('owner') ? SM.panel(this) : null,
       // 🔐 qué puede quien lo pide (Admin: todo menos Roles)
-      permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien), lanzar: !!LZ.nivel(roles, this.leer('lanzar_admins')),
+      permisos, mis_roles: roles, yo: this.nombrePor(d && d.quien), lanzar: !!LZ.nivel(roles, this.leer('lanzar_admins')), redes: RP.puede(roles),
       // 🏷️ los roles: el directorio, lo puesto a mano y el historial (13/10/2026)
       roles: this.rolesDueno(),
       // 🎛️ y qué puede cada rol (11/11/2026): la tabla vigente, la de siempre y quién la cambió

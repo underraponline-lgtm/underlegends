@@ -207,7 +207,7 @@ function Subir({ P, alLanzar }) {
   );
 }
 
-function Listos({ P, abre, setAbre, alLanzar }) {
+function Listos({ P, abre, setAbre, alLanzar, numeros }) {
   const [q, setQ] = useState('');
   const [ver, setVer] = useState(8);
   const k = q.trim().toLowerCase();
@@ -227,7 +227,8 @@ function Listos({ P, abre, setAbre, alLanzar }) {
                 <Donde v={v} />
                 <span className="lz-btns">
                   {on ? null : <button type="button" className="btn verde chico" disabled={!falta} onClick={() => setAbre({ v: v.v })}>{falta ? 'Lanzar' : 'Ya está en camino'}</button>}
-                  {v.video ? <a className="btn borde2 chico" href={v.video} target="_blank" rel="noopener noreferrer">Ver el video</a> : null}</span></div></div>
+                  {v.video ? <a className="btn borde2 chico" href={v.video} target="_blank" rel="noopener noreferrer">Ver el video</a> : null}
+                  {numeros && Object.keys(v.ya || {}).length ? <button type="button" className="btn borde2 chico" onClick={() => numeros(v.v)}>Ver sus números</button> : null}</span></div></div>
             {on ? <Lanzar key={(abre.redes || []).join()} v={v} P={P} redes0={abre.redes} alLanzar={alLanzar} cerrar={() => setAbre(null)} /> : null}
           </li>
         );
@@ -333,12 +334,13 @@ function Resultados({ P, hacer, ocup }) {
 }
 
 /** El área «Lanzar». `sec`: cómo dibuja el Dashboard una sección. */
-export function LanzarVideos({ sec }) {
+/** `foco`: el video que se quiso lanzar desde «Redes». `numeros(v)`: ir a ver cómo le va (dash_redes.jsx) */
+export function LanzarVideos({ sec, foco, numeros }) {
   const [P, setP] = useState(null);
   const [mal, setMal] = useState('');
   const [msg, setMsg] = useState('');
   const [ocup, setOcup] = useState(false);
-  const [abre, setAbre] = useState(null);
+  const [abre, setAbre] = useState(foco ? { v: foco, redes: REDES.map(([r]) => r) } : null);
   const aviso = useRef(null);
   const cargar = useCallback(() => pedir({ op: 'ver' }).then((j) => { setP(j); setMal(''); }, (e) => setMal(e.message)), []);
   useEffect(() => { cargar(); }, [cargar]);
@@ -362,6 +364,16 @@ export function LanzarVideos({ sec }) {
     setAbre({ v, redes });
     requestAnimationFrame(() => { const e = aviso.current && aviso.current.getRootNode().getElementById('lz-' + v.replace(/\W/g, '-')); if (e) e.scrollIntoView({ block: 'start' }); });
   };
+  // venir de «Redes» con un video elegido: se baja hasta él, o se dice por qué no está
+  const listo = !!P;
+  useEffect(() => {
+    if (!listo || !foco) return undefined;
+    const id = setTimeout(() => {
+      const e = aviso.current && aviso.current.getRootNode().getElementById('lz-' + foco.replace(/\W/g, '-'));
+      if (e) e.scrollIntoView({ block: 'start' }); else setMsg('Ese video no está en la lista de los que se pueden lanzar.');
+    }, 120);
+    return () => clearTimeout(id);
+  }, [listo, foco]);
   if (!P) return sec('la-listos', 'LANZAR UN VIDEO', '', mal ? <p className="lz-mal" role="alert">{mal} <button type="button" className="btn borde2 chico" onClick={cargar}>Probar otra vez</button></p> : <p className="db-tx">Cargando…</p>);
   // el que se eligió en la agenda va primero, aunque esté más abajo en la lista
   const Q = abre && abre.redes ? { ...P, videos: [...P.videos].sort((a, b) => (b.v === abre.v) - (a.v === abre.v)) } : P;
@@ -376,7 +388,7 @@ export function LanzarVideos({ sec }) {
       {reciente ? como : null}
       {sec('la-sube', 'LANZAR UN VIDEO TUYO', 'desde el celular o la computadora', <Subir P={P} alLanzar={alLanzar} />)}
       {sec('la-listos', 'LISTOS PARA SALIR', P.t ? 'lista de hace ' + (hace < 2 ? 'un minuto' : hace < 120 ? hace + ' minutos' : Math.round(hace / 60) + ' horas') : '',
-        <><Listos P={Q} abre={abre} setAbre={setAbre} alLanzar={alLanzar} />
+        <><Listos P={Q} abre={abre} setAbre={setAbre} alLanzar={alLanzar} numeros={numeros} />
           <p className="db-tx lz-act">La lista se arma sola cada media hora. <button type="button" className="btn borde2 chico" disabled={ocup} onClick={() => hacer({ op: 'actualizar' }, 'Pedida: la lista nueva llega en unos 3 minutos.')}>Actualizarla</button></p></>)}
       {sec('la-agenda', 'LO QUE SALE HOY Y MAÑANA', 'hora del este', <Agenda P={P} hacer={hacer} ocup={ocup} tomar={tomar} />)}
       {reciente ? null : como}

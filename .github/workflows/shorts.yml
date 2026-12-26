@@ -200,6 +200,21 @@ jobs:
         run: |
           export UL_RAIZ="$GITHUB_WORKSPACE"
           cd m && python lanzar.py --catalogo 2>/dev/null | grep -E '^lanzar:' || echo "lanzar: no anduvo"
+      # 📈 LOS NÚMEROS DE LAS SEIS REDES, al Dashboard → Redes (Dlx, 26/12/2026: «que tengamos la forma de ver las estadísticas de las redes
+      # sociales en el dashboard»; m/redes_panel.py). Lee UNA vez por día cada red, desde las 11 AM ET (de madrugada, nunca); el resto de las
+      # vueltas pregunta si falta algo y termina. Va al objeto del Worker, privado: ni a R2 ni al repo. Sólo cuentas acá. No publica
+      - name: los números de las redes
+        if: success() || failure()
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          export UL_RAIZ="$GITHUB_WORKSPACE" MOTOR_DIR="$GITHUB_WORKSPACE/m" YT_TOKEN="$RUNNER_TEMP/yt.json"
+          cd m && python redes_panel.py 2>/dev/null | grep -E '^redes:' || echo "redes: no anduvo"
       # 🚨 Y SI UNA DE LAS DOS SE TRABÓ, UN DM A DLX (Dlx, 13/12/2026: «Me gusta todo», sobre «una alarma si YouTube o
       # Instagram dejan de publicar»): los dos pasos de arriba no fallan a propósito, así que un permiso vencido dejaba el
       # trabajo en verde y sin publicar, sin que nadie se enterara. Una vez por día, de tarde (nunca de madrugada): si hay un

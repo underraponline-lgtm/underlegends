@@ -118,6 +118,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'frenado.js',
            # 🚀 `lanzar.js` desde el 26/12/2026 (lanzar un video a las redes desde el Dashboard): avisos.js
            'lanzar.js',
+           # 📈 `redes_panel.js` desde el 26/12/2026 (los números de las seis redes en el Dashboard): avisos.js
+           'redes_panel.js',
            # ✍️ `escritas.js` desde el 29/11/2026 (la tabla de la pluma y las impoescritas): avisos.js, dinamicas.js y worker.js
            'escritas.js',
            # 🎯 `busco.js` desde el 29/11/2026 («Busco batalla» en Discord y en la página): avisos.js y worker.js
