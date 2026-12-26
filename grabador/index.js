@@ -59,7 +59,7 @@ import { PruebaTuMic, esCanalPrueba } from './prueba_mic.js';
 import { CypherUlaya } from './cypher.js';
 import { LlamadasVivo, claveCiclo } from './vivo.js';
 import { JuradoVivo } from './jurado.js';
-import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, tieneCampeon } from './reserva.js';
+import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, tieneCampeon, ponerASalvo } from './reserva.js';
 import { Habla, resumenGuion, lineaBatalla, MIN_CLIP_S, armarBatallas, filaBatalla, conEnergia, relojDe } from './batallas.js';
 import { clipDeBatalla, correrGuion } from './clip.js';
 import { armarOyentes, resumenOyentes } from './oyentes.js';
@@ -73,7 +73,7 @@ import { DropsChat } from './drops_chat.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
 import { CheckInscripciones } from './check_insc.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
-import { NoEntro, LlavesDelChat, textoNoEntro } from './no_entro.js';
+import { NoEntro, LlavesDelChat, textoNoEntro, MOTIVOS } from './no_entro.js';
 import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
 import { Presentate, PanelAbajo } from './presentate.js';
 import { Directo } from './directo.js';
@@ -431,8 +431,29 @@ class Grabacion {
     for (const d of [this.dir, this.trabajo]) if (d) fs.rmSync(d, { recursive: true, force: true });
   }
 
+  /** 💽→💾 Si se estaba grabando en el disco del contenedor, la pasa al volumen (reserva.js `ponerASalvo()`). Con las pistas ya cerradas. */
+  aSalvo() {
+    // (si la apagan mientras se copia al terminar, se espera esa copia: dos a la vez se pisan)
+    this.salvando ??= this.copiarASalvo().finally(() => { this.salvando = null; });
+    return this.salvando;
+  }
+
+  async copiarASalvo() {
+    if (!E.CARPETA) return;
+    try {
+      const d = await ponerASalvo(this.dir, BASE, libreEn(BASE));
+      if (d) {
+        const vieja = this.dir;
+        this.dir = d;
+        for (const p of this.pistas.values()) p.ruta = path.join(d, path.basename(p.ruta));
+        fs.rmSync(vieja, { recursive: true, force: true });
+        anotar(`💾 ${this.guild.name}: la pasé al disco propio, ya sobrevive a un reinicio`);
+      } else if (path.dirname(this.dir) !== BASE) anotar(`💽 ${this.guild.name}: no entra en el disco propio (si me reinician antes de entregarla, se pierde)`);
+    } catch (e) { anotar('⚠️ no pude pasarla al disco propio:', String(e.message || e).slice(0, 120)); }
+  }
+
   /** 💾 Railway la apaga: cierra las pistas y deja `estado.json` para el próximo arranque, sin mezclar (no le da el tiempo). */
-  dejarParaDespues() {
+  async dejarParaDespues() {
     // 🧯 SE APAGÓ MEZCLANDO (26/11/2026: «Nocturna Style» de DDS, 25/11). Terminó a las 12:19 AM, la entrega tarda ~20 min y
     // a las 12:31 un push a grabador/ reinició Railway: `terminar()` ya había puesto `cerrando`, esto salía sin dejar nada y
     // la grabación se perdió. Ahora queda la foto con hasta dónde entregar, y `recuperar()` la entrega al volver
@@ -440,6 +461,7 @@ class Grabacion {
       if (this.t0 !== undefined && !this.entregada && this.hastaS > 0 && this.dir && fs.existsSync(this.dir)) {
         this.foto({ cortada: true, seg: this.hastaS });
         anotar(`💾 ${this.guild.name}: me apagaron mezclando: ${largo(this.hastaS)} para entregar al volver a arrancar`);
+        await this.aSalvo();
       }
       return;
     }
@@ -452,6 +474,7 @@ class Grabacion {
     for (const p of this.pistas.values()) { p.silencioHasta(fin); p.cerrar(); }
     this.foto({ cortada: true, seg: fin / 1000 });
     anotar(`💾 ${this.guild.name}: ${largo(fin / 1000)} guardados para entregar al volver a arrancar`);
+    await this.aSalvo();
     return this.ponerApodo(false);
   }
 
@@ -834,6 +857,8 @@ class Grabacion {
       }
       // 🧯 hasta dónde se entrega, por si Railway la apaga mezclando (`dejarParaDespues()`)
       this.hastaS = hasta / 1000;
+      this.foto({ cortada: true, seg: this.hastaS });
+      await this.aSalvo();
       await this.entregar(voces, hasta / 1000, razon);
       this.entregada = true;
     } catch (e) {
@@ -1132,15 +1157,15 @@ const grabando = new Map();   // guild -> Grabacion
 const pendiente = new Map();  // guild -> { canal, desde }
 const avisadoSinPermiso = new Set();
 
-// ❔ por qué no se entró, y 📡 la llave en un canal que el vigía no lee (no_entro.js). Los dos apagados hasta `NO_ENTRO=1` y `LLAVE_CHAT=1`
+// ❔ por qué no se entró, y 📡 la llave en un canal que el vigía no lee o el evento que no la publica (no_entro.js). Lo segundo está prendido
+// (`LLAVE_CHAT=0` lo apaga). El porqué se anota siempre y va a Pendientes del Dashboard, sin mensajes; con `NO_ENTRO=1`, además un renglón en Logs
 const NO_ENTRO = E.NO_ENTRO === '1';
-const LLAVE_CHAT = E.LLAVE_CHAT === '1';
+const LLAVE_CHAT = E.LLAVE_CHAT !== '0';
 const noEntro = new NoEntro();
 const llavesChat = new LlavesDelChat();
 
-/** Anota por qué esta vuelta no entró a un servidor con señal de evento. Con `NO_ENTRO` apagado no hace nada, y nunca frena la vuelta. */
+/** Anota por qué esta vuelta no entró a un servidor con señal de evento. Nunca frena la vuelta. */
 async function anotarNoEntro(gid, motivo, c) {
-  if (!NO_ENTRO) return;
   try {
     const senal = (await llavesEnJuego(true)).has(gid) ? 'llave' : (await anunciados()).has(gid) ? 'anuncio' : '';
     noEntro.mira(gid, { senal, motivo, n: c ? c.n : 0, canal: c ? c.canal.id : '' });
@@ -1148,11 +1173,11 @@ async function anotarNoEntro(gid, motivo, c) {
 }
 
 async function vuelta(client) {
-  if (NO_ENTRO) {
-    for (const x of noEntro.cerrados()) {
-      const servidor = client.guilds.cache.get(x.gid)?.name || 'un servidor';
-      editarAviso(client, { aviso: null }, textoNoEntro(x, servidor, horaET));
-    }
+  for (const x of noEntro.cerrados()) {
+    alPendientes(x);
+    if (!NO_ENTRO) continue;
+    const servidor = client.guilds.cache.get(x.gid)?.name || 'un servidor';
+    editarAviso(client, { aviso: null }, textoNoEntro(x, servidor, horaET));
   }
   // los que ya se están grabando siguen en la lista aunque su llave deje de estar «en juego» (si no, nadie los cierra)
   limpiarApodos(client);
@@ -1161,7 +1186,7 @@ async function vuelta(client) {
     if (!guild) continue;
     const g = grabando.get(gid);
     // la que todavía está entrando (`entrar()` no se espera) no se revisa: mudarla o cerrarla a medio conectar la rompe
-    if (g) { if (NO_ENTRO) noEntro.fuera(gid); if (g.t0 !== undefined) g.revisar(); continue; }
+    if (g) { noEntro.fuera(gid); if (g.t0 !== undefined) g.revisar(); continue; }
     // con el mismo bot haciendo una prueba de micro ahí, entrar a grabar lo sacaría de esa llamada: se espera
     if (prueba && prueba.client === client && prueba.activa(gid)) { await anotarNoEntro(gid, 'prueba', null); continue; }
     // 📣 con un evento anunciado ahora, la llamada donde está quien lo anunció manda sobre la que tiene más gente
@@ -1329,9 +1354,17 @@ function alPanel(cuerpo) {
     .catch((e) => anotar('⚠️ al panel del socio:', String(e.message || e).slice(0, 80)));
 }
 
+/** 🎙️ El motivo de un evento al que no se entró, a Pendientes (`bot/sin_grabar.js`): el servidor, la llamada, la hora y por qué. Sin mensajes. */
+function alPendientes(x) {
+  fetch(VIGIA + '/avisos/sin-grabar-ciclo', { method: 'POST', signal: AbortSignal.timeout(10000),
+    headers: { 'content-type': 'application/json', 'x-lg-ciclo': claveCiclo(E.DISCORD_TOKEN) },
+    body: JSON.stringify({ no: { g: x.gid, desde: x.desde, hasta: x.hasta, por: MOTIVOS[x.motivo](x.n) } }) })
+    .catch((e) => anotar('⚠️ a Pendientes:', String(e.message || e).slice(0, 80)));
+}
+
 async function reportarFalla(client, guild, canal, n, porque, error, aislada = null) {
   const gid = guild.id;
-  if (NO_ENTRO) noEntro.fuera(gid);   // ésta ya se avisa acá
+  noEntro.fuera(gid);   // ésta ya se avisa acá
   // la misma falla repetida dentro de la espera (aislada, sin permiso) no cuenta como otro intento
   if (!fallas.puede(gid)) return fallas.m.get(gid);
   // (después del freno: una vez por intento, no en cada vuelta)

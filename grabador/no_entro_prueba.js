@@ -1,7 +1,7 @@
 // 🧪 Por qué no entró (no_entro.js), sin red. Los nombres son inventados.
 //
 //     node grabador/no_entro_prueba.js
-import { NoEntro, LlavesDelChat, pareceLlave, textoNoEntro, CIERRE_MIN, MOTIVOS } from './no_entro.js';
+import { NoEntro, LlavesDelChat, pareceLlave, cruceSolo, textoNoEntro, CIERRE_MIN, MOTIVOS } from './no_entro.js';
 
 let mal = 0;
 const ok = (c, que, det = '') => { console.log((c ? '  ✅ ' : '  ❌ ') + que + (c ? '' : '   ' + JSON.stringify(det))); if (!c) mal++; };
@@ -48,5 +48,21 @@ ch.sumar(new Set(), v2, new Map(), { entrarMin: 45, llaveH: 3 }, T + 50 * M);
 ok(!v2.has(G), 'a los 45 min ya no hace entrar');
 ch.sumar(new Set(), new Set(), new Map(), { entrarMin: 45, llaveH: 3 }, T + 200 * M);
 ok(ch.m.size === 0, 'y a las 3 h se olvida');
+
+console.log('\n⚔️ el evento sin llave: un cruce por mensaje\n');
+ok(cruceSolo('# ANAVERA VS BETOV') && cruceSolo('betov 🇲🇽 🆚 Anavera 🇦🇷') === cruceSolo('# ANAVERA VS BETOV'), 'un cruce, en cualquier orden');
+ok(cruceSolo('<@700000000000000001> <:VS:700000000000000009> <@700000000000000002>'), 'con menciones y el vs del servidor');
+for (const s of ['¿Anavera vs Betov?', 'hoy mi equipo contra el tuyo, va a estar bueno el vs de la noche eh', 'a vs b vs c', 'vs Betov', 'mira https://x.y/a vs b'])
+  ok(!cruceSolo(s), 'no es un cruce: ' + s);
+const V = '920000000000000001', msj = (content, min, canal = V, name = '🗳️╏veredictos') => ({ guildId: G, channelId: canal, channel: { id: canal, name },
+  author: { id: 'a' }, content, createdTimestamp: T + min * M });
+let e = new LlavesDelChat();
+ok(!e.recibir(msj('# ANAVERA VS BETOV', 0)) && !e.recibir(msj('# Betov vs Anavera', 1)), 'uno solo (o el mismo repetido) no es un evento');
+ok(e.recibir(msj('# CARITO VS DARIEL', 3)) && e.m.get(G) === T + 3 * M, 'el segundo cruce distinto, sí');
+ok(e.recibir(msj('# ELIAN VS FERMIN', 40)) && e.m.get(G) === T + 40 * M, 'y después cada uno lo sostiene, aunque una batalla tarde');
+ok(!e.recibir(msj('# GAEL VS HERNAN', 100)), 'una hora sin cruces: se empieza de nuevo');
+e = new LlavesDelChat();
+ok(!e.recibir(msj('Boca vs River', 0, V, '💬・chat-general')) && !e.recibir(msj('Messi vs Cristiano', 1, V, '💬・chat-general')), 'en un chat general es charla');
+ok(!e.recibir(msj('# ANAVERA VS BETOV', 0)) && !e.recibir(msj('# CARITO VS DARIEL', 1, '920000000000000002')), 'en dos canales distintos no se suman');
 console.log(mal ? `\n❌ ${mal} mal\n` : '\n✅ todo bien\n');
 process.exit(mal ? 1 : 0);
