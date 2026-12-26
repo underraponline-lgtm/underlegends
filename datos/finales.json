@@ -3850,5 +3850,31 @@
   "sv": "FFA",
   "t_pregunta": "2026-12-22T07:24:19+00:00"
  },
+ "1586168162569818175": {
+  "autor": "1564093948027215953",
+  "canal": "1558623675224293536",
+  "canal_pregunta": "1567205822239350945",
+  "cuando": "2026-12-25T23:45:59.536000+00:00",
+  "donde": "staff",
+  "evento": "PUERTAS TORCIDAS Sorteo de Duplas",
+  "fecha": "25/12",
+  "llave": "1586168162569818175",
+  "pregunta": "1586212017843212332",
+  "preguntada": "2026-12-25 9:40 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Dupla 2",
+     "Dupla 3 Dupla 1"
+    ],
+    "ronda": "SEMIFINALES"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": true,
+  "sv": "WOF",
+  "t_pregunta": "2026-12-26T02:40:15+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }

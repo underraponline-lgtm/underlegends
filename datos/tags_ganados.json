@@ -11891,13 +11891,53 @@
  },
  "lizeninn": {
   "competitivo": {
+   "⚔️ DUELISTA": [
+    "⚔️ DUELISTA",
+    "t1",
+    1794261790120
+   ],
+   "🌪️ ARRASADOR": [
+    "🌪️ ARRASADOR",
+    "t1",
+    1795751718747
+   ],
+   "🔁 VENGADOR": [
+    "🔁 VENGADOR",
+    "t1",
+    1795732028691
+   ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",
     "t1",
     1797959314834
+   ],
+   "🤜 CLÁSICO": [
+    "🤜 CLÁSICO",
+    "t1",
+    1794443995306
+   ],
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1794261790120
+   ],
+   "🥈 A UN PASO": [
+    "🥈 A UN PASO",
+    "t1",
+    1796591198214
+   ],
+   "🦁 TEMERARIO": [
+    "🦁 TEMERARIO",
+    "t1",
+    1794473112962
    ]
   },
   "pais": {
+   "CONQUISTA AFUERA": [
+    "CONQUISTA AFUERA",
+    "t1",
+    1795661323968
+   ],
    "DA LA CARA": [
     "DA LA CARA",
     "t1",
@@ -11907,9 +11947,44 @@
     "EMBAJADOR",
     "t1",
     1797957720875
+   ],
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1794261790120
+   ],
+   "KILÓMETROS": [
+    "KILÓMETROS",
+    "t1",
+    1794850332364
+   ],
+   "MEDALLERO": [
+    "MEDALLERO",
+    "t1",
+    1795751107837
+   ],
+   "REY DEL DERBI": [
+    "REY DEL DERBI",
+    "t1",
+    1795325780440
+   ],
+   "SIN FRONTERAS": [
+    "SIN FRONTERAS",
+    "t1",
+    1794285077843
    ]
   },
   "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1796591198214
+   ],
+   "🏛️ PILAR": [
+    "🏛️ PILAR",
+    "t1",
+    1793936281420
+   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -11917,25 +11992,120 @@
    ]
   },
   "temporada": {
+   "⚡ MARATONISTA": [
+    "⚡ MARATONISTA",
+    "t1",
+    1794441713755
+   ],
    "🌍 TROTAMUNDOS": [
     "🌍 TROTAMUNDOS",
     "t1",
     1797957720875
+   ],
+   "🌐 IMPERIO": [
+    "🌐 IMPERIO",
+    "t1",
+    1797712718711
+   ],
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1794848577430
+   ],
+   "🎖️ CURTIDO": [
+    "🎖️ CURTIDO",
+    "t1",
+    1793936281420
+   ],
+   "🎯 CAZADOR CAZADO": [
+    "🎯 CAZADOR CAZADO",
+    "t1",
+    1794958360114
+   ],
+   "🏁 SEMIFINALISTA SERIAL": [
+    "🏁 SEMIFINALISTA SERIAL",
+    "t1",
+    1793936281420
+   ],
+   "🐺 LOBO SOLITARIO": [
+    "🐺 LOBO SOLITARIO",
+    "t1",
+    1794848577430
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x3",
+    "t1",
+    1793491575234
+   ],
+   "👥 FUNDADOR DE CREW": [
+    "👥 FUNDADOR DE CREW",
+    "t1",
+    1797870631331
+   ],
+   "💯 BICENTENARIO": [
+    "💯 BICENTENARIO",
+    "t1",
+    1794778788639
+   ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1793936281420
+   ],
+   "📈 EN ASCENSO": [
+    "📈 EN ASCENSO",
+    "t1",
+    1793637214887
+   ],
+   "📋 SEMANA PERFECTA": [
+    "📋 SEMANA PERFECTA",
+    "t1",
+    1794854430858
+   ],
+   "🔋 INAGOTABLE": [
+    "🔋 INAGOTABLE",
+    "t1",
+    1794850332364
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
     "t1",
     1797957720875
    ],
+   "🔺 REY DE LOS TRÍOS": [
+    "🔺 REY DE LOS TRÍOS",
+    "t1",
+    1795325780440
+   ],
+   "🗺️ CONQUISTADOR": [
+    "🗺️ CONQUISTADOR",
+    "t1",
+    1793999316686
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1796112310968
+   ],
    "🛫 NÓMADA": [
     "🛫 NÓMADA",
     "t1",
     1797957720875
    ],
+   "🥈 SIEMPRE EN LA FINAL": [
+    "🥈 SIEMPRE EN LA FINAL",
+    "t1",
+    1796591198214
+   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
     1797957720875
+   ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1794456441384
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -14778,231 +14948,6 @@
     "🧳 VIAJERO",
     "t1",
     1793029252929
-   ]
-  }
- },
- "mito": {
-  "competitivo": {
-   "⚔️ DUELISTA": [
-    "⚔️ DUELISTA",
-    "t1",
-    1794261790120
-   ],
-   "🌪️ ARRASADOR": [
-    "🌪️ ARRASADOR",
-    "t1",
-    1795751718747
-   ],
-   "🔁 VENGADOR": [
-    "🔁 VENGADOR",
-    "t1",
-    1795732028691
-   ],
-   "🗡️ MATAGIGANTES": [
-    "🗡️ MATAGIGANTES",
-    "t1",
-    1793936281420
-   ],
-   "🤜 CLÁSICO": [
-    "🤜 CLÁSICO",
-    "t1",
-    1794443995306
-   ],
-   "🤝 SIN MIEDO": [
-    "🤝 SIN MIEDO",
-    "t1",
-    1794261790120
-   ],
-   "🥈 A UN PASO": [
-    "🥈 A UN PASO",
-    "t1",
-    1796591198214
-   ],
-   "🦁 TEMERARIO": [
-    "🦁 TEMERARIO",
-    "t1",
-    1794473112962
-   ]
-  },
-  "pais": {
-   "CONQUISTA AFUERA": [
-    "CONQUISTA AFUERA",
-    "t1",
-    1795661323968
-   ],
-   "DA LA CARA": [
-    "DA LA CARA",
-    "t1",
-    1793936281420
-   ],
-   "EMBAJADOR": [
-    "EMBAJADOR",
-    "t1",
-    1793936281420
-   ],
-   "INTERNACIONAL": [
-    "INTERNACIONAL",
-    "t1",
-    1794261790120
-   ],
-   "KILÓMETROS": [
-    "KILÓMETROS",
-    "t1",
-    1794850332364
-   ],
-   "MEDALLERO": [
-    "MEDALLERO",
-    "t1",
-    1795751107837
-   ],
-   "REY DEL DERBI": [
-    "REY DEL DERBI",
-    "t1",
-    1795325780440
-   ],
-   "SIN FRONTERAS": [
-    "SIN FRONTERAS",
-    "t1",
-    1794285077843
-   ]
-  },
-  "servidor": {
-   "🏆 CAMPEÓN": [
-    "🏆 CAMPEÓN",
-    "t1",
-    1796591198214
-   ],
-   "🏛️ PILAR": [
-    "🏛️ PILAR",
-    "t1",
-    1793936281420
-   ],
-   "📆 HABITUÉ": [
-    "📆 HABITUÉ",
-    "t1",
-    1793936281420
-   ]
-  },
-  "temporada": {
-   "⚡ MARATONISTA": [
-    "⚡ MARATONISTA",
-    "t1",
-    1794441713755
-   ],
-   "🌍 TROTAMUNDOS": [
-    "🌍 TROTAMUNDOS",
-    "t1",
-    1793936281420
-   ],
-   "🌐 IMPERIO": [
-    "🌐 IMPERIO",
-    "t1",
-    1797712718711
-   ],
-   "🌱 PROMESA": [
-    "🌱 PROMESA",
-    "t1",
-    1794848577430
-   ],
-   "🎖️ CURTIDO": [
-    "🎖️ CURTIDO",
-    "t1",
-    1793936281420
-   ],
-   "🎯 CAZADOR CAZADO": [
-    "🎯 CAZADOR CAZADO",
-    "t1",
-    1794958360114
-   ],
-   "🏁 SEMIFINALISTA SERIAL": [
-    "🏁 SEMIFINALISTA SERIAL",
-    "t1",
-    1793936281420
-   ],
-   "🐺 LOBO SOLITARIO": [
-    "🐺 LOBO SOLITARIO",
-    "t1",
-    1794848577430
-   ],
-   "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
-    "t1",
-    1793491575234
-   ],
-   "👥 FUNDADOR DE CREW": [
-    "👥 FUNDADOR DE CREW",
-    "t1",
-    1797870631331
-   ],
-   "💯 BICENTENARIO": [
-    "💯 BICENTENARIO",
-    "t1",
-    1794778788639
-   ],
-   "💯 CENTENARIO": [
-    "💯 CENTENARIO",
-    "t1",
-    1793936281420
-   ],
-   "📈 EN ASCENSO": [
-    "📈 EN ASCENSO",
-    "t1",
-    1793637214887
-   ],
-   "📋 SEMANA PERFECTA": [
-    "📋 SEMANA PERFECTA",
-    "t1",
-    1794854430858
-   ],
-   "🔋 INAGOTABLE": [
-    "🔋 INAGOTABLE",
-    "t1",
-    1794850332364
-   ],
-   "🔟 DOBLE DÍGITO": [
-    "🔟 DOBLE DÍGITO",
-    "t1",
-    1793936281420
-   ],
-   "🔺 REY DE LOS TRÍOS": [
-    "🔺 REY DE LOS TRÍOS",
-    "t1",
-    1795325780440
-   ],
-   "🗺️ CONQUISTADOR": [
-    "🗺️ CONQUISTADOR",
-    "t1",
-    1793999316686
-   ],
-   "🚪 DEBUT CON CORONA": [
-    "🚪 DEBUT CON CORONA",
-    "t1",
-    1796112310968
-   ],
-   "🛫 NÓMADA": [
-    "🛫 NÓMADA",
-    "t1",
-    1793936281420
-   ],
-   "🥈 SIEMPRE EN LA FINAL": [
-    "🥈 SIEMPRE EN LA FINAL",
-    "t1",
-    1796591198214
-   ],
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1793491575234
-   ],
-   "🧟 RESUCITADO": [
-    "🧟 RESUCITADO",
-    "t1",
-    1794456441384
-   ],
-   "🧳 VIAJERO": [
-    "🧳 VIAJERO",
-    "t1",
-    1793936281420
    ]
   }
  },

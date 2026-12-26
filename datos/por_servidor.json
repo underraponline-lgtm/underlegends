@@ -11324,14 +11324,50 @@
    }
   },
   "Lizeninn": {
-   "CH": {
-    "duelos": "0/1",
-    "ev": 2,
+   "ACAD": {
+    "duelos": "3/5",
+    "ev": 5,
     "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 5812,
-    "racha": "0/0"
+    "ovr": 47,
+    "pod": 1,
+    "pts": 24126,
+    "racha": "0/1",
+    "tg": {
+     "fin": 1
+    }
+   },
+   "CH": {
+    "duelos": "4/8",
+    "ev": 7,
+    "oro": 0,
+    "ovr": 48,
+    "pod": 1,
+    "pts": 51543,
+    "racha": "0/1",
+    "tg": {
+     "fin": 1
+    }
+   },
+   "DDF": {
+    "duelos": "5/9",
+    "ev": 6,
+    "oro": 1,
+    "ovr": 48,
+    "pod": 1,
+    "pts": 44513,
+    "racha": "0/1"
+   },
+   "DDS": {
+    "duelos": "4/8",
+    "ev": 6,
+    "oro": 0,
+    "ovr": 48,
+    "pod": 2,
+    "pts": 39975,
+    "racha": "0/1",
+    "tg": {
+     "fin": 1
+    }
    },
    "DW": {
     "duelos": "",
@@ -11344,51 +11380,84 @@
    },
    "FDS": {
     "duelos": "",
-    "ev": 1,
+    "ev": 3,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 44,
     "pod": 0,
-    "pts": 3094,
+    "pts": 9219,
     "racha": "0/0"
    },
    "FFA": {
-    "duelos": "0/1",
-    "ev": 5,
+    "duelos": "5/15",
+    "ev": 29,
     "oro": 0,
-    "ovr": 44,
+    "ovr": 55,
     "pod": 0,
-    "pts": 11249,
+    "pts": 116872,
     "racha": "0/1"
    },
    "FRZ": {
-    "duelos": "0/2",
-    "ev": 2,
+    "duelos": "5/10",
+    "ev": 5,
     "oro": 0,
-    "ovr": 44,
-    "pod": 0,
-    "pts": 13200,
-    "racha": "0/0"
+    "ovr": 47,
+    "pod": 1,
+    "pts": 36325,
+    "racha": "1/1"
    },
    "LKR": {
     "duelos": "",
-    "ev": 5,
+    "ev": 8,
     "oro": 0,
-    "ovr": 45,
-    "pod": 0,
-    "pts": 15581,
-    "racha": "0/1"
-   },
-   "URBF": {
-    "duelos": "2/4",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 46,
+    "ovr": 48,
     "pod": 1,
-    "pts": 20250,
+    "pts": 34900,
+    "racha": "0/1",
+    "tg": {
+     "fin": 1
+    }
+   },
+   "SR": {
+    "duelos": "2/2",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 15000,
     "racha": "1/1",
     "tg": {
      "fin": 1
     }
+   },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 2,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 4000,
+    "racha": "0/0"
+   },
+   "URBF": {
+    "duelos": "4/7",
+    "ev": 3,
+    "oro": 0,
+    "ovr": 47,
+    "pod": 2,
+    "pts": 28500,
+    "racha": "2/2",
+    "tg": {
+     "fin": 2
+    }
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 3,
+    "oro": 1,
+    "ovr": 46,
+    "pod": 2,
+    "pts": 16054,
+    "racha": "0/2"
    }
   },
   "Lizzenin 🇦🇷": {
@@ -11985,7 +12054,7 @@
     "oro": 2,
     "ovr": 49,
     "pod": 3,
-    "pts": 59313,
+    "pts": 60100,
     "racha": "4/4",
     "tg": {
      "dv": true,
@@ -13614,140 +13683,6 @@
     "pod": 0,
     "pts": 1875,
     "racha": "0/0"
-   }
-  },
-  "Mito": {
-   "ACAD": {
-    "duelos": "3/5",
-    "ev": 5,
-    "oro": 0,
-    "ovr": 47,
-    "pod": 1,
-    "pts": 24126,
-    "racha": "0/1",
-    "tg": {
-     "fin": 1
-    }
-   },
-   "CH": {
-    "duelos": "4/7",
-    "ev": 5,
-    "oro": 0,
-    "ovr": 48,
-    "pod": 1,
-    "pts": 45731,
-    "racha": "1/2",
-    "tg": {
-     "fin": 1
-    }
-   },
-   "DDF": {
-    "duelos": "5/9",
-    "ev": 6,
-    "oro": 1,
-    "ovr": 48,
-    "pod": 1,
-    "pts": 44513,
-    "racha": "0/1",
-    "tg": {
-     "fin": 1
-    }
-   },
-   "DDS": {
-    "duelos": "4/8",
-    "ev": 6,
-    "oro": 0,
-    "ovr": 48,
-    "pod": 2,
-    "pts": 39975,
-    "racha": "0/1",
-    "tg": {
-     "fin": 1
-    }
-   },
-   "FDS": {
-    "duelos": "",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 6125,
-    "racha": "0/0"
-   },
-   "FFA": {
-    "duelos": "5/14",
-    "ev": 24,
-    "oro": 0,
-    "ovr": 55,
-    "pod": 0,
-    "pts": 105623,
-    "racha": "0/1"
-   },
-   "FRZ": {
-    "duelos": "5/8",
-    "ev": 3,
-    "oro": 0,
-    "ovr": 46,
-    "pod": 1,
-    "pts": 23125,
-    "racha": "1/1"
-   },
-   "LKR": {
-    "duelos": "",
-    "ev": 3,
-    "oro": 0,
-    "ovr": 46,
-    "pod": 1,
-    "pts": 19319,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1
-    }
-   },
-   "SR": {
-    "duelos": "2/2",
-    "ev": 1,
-    "oro": 1,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 15000,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1
-    }
-   },
-   "UFLUC": {
-    "duelos": "",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 4000,
-    "racha": "0/0"
-   },
-   "URBF": {
-    "duelos": "2/3",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 8250,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1
-    }
-   },
-   "WOF": {
-    "duelos": "",
-    "ev": 3,
-    "oro": 1,
-    "ovr": 46,
-    "pod": 2,
-    "pts": 16054,
-    "racha": "0/2",
-    "tg": {
-     "fin": 1
-    }
    }
   },
   "Mknoli": {

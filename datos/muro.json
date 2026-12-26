@@ -107,6 +107,15 @@
 "temporada"
 ]
 },
+"lizeninn": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "colesito": {
 "rg": "B",
 "c": [
@@ -141,10 +150,6 @@
 "servidor",
 "temporada"
 ]
-},
-"mito": {
-"rg": "B",
-"c": []
 },
 "dios": {
 "rg": "B",
@@ -955,15 +960,6 @@
 "temporada"
 ]
 },
-"lizeninn": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "lucky": {
 "rg": "",
 "c": []
@@ -1426,6 +1422,10 @@
 "servidor",
 "temporada"
 ]
+},
+"mito": {
+"rg": "B",
+"c": []
 },
 "chase": {
 "rg": "",
@@ -3048,15 +3048,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"MCO"
-],
-"rg": "B",
-"primero": false
-},
 {
 "tipo": "rango",
 "t": "2026-11-06T01:04:02Z",
@@ -6677,6 +6668,15 @@
 "marcos"
 ],
 "pts": 138300
+},
+{
+"tipo": "rango",
+"t": "2026-12-26T02:54:07Z",
+"quien": [
+"Lizeninn"
+],
+"rg": "C",
+"primero": false
 }
 ],
 "noche_antes": {
