@@ -116,6 +116,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'invitar_oyentes.js',
            # 🧊 `frenado.js` desde el 26/12/2026 (los organizadores y servidores que se frenan, a Pendientes): avisos.js
            'frenado.js',
+           # 🚀 `lanzar.js` desde el 26/12/2026 (lanzar un video a las redes desde el Dashboard): avisos.js
+           'lanzar.js',
            # ✍️ `escritas.js` desde el 29/11/2026 (la tabla de la pluma y las impoescritas): avisos.js, dinamicas.js y worker.js
            'escritas.js',
            # 🎯 `busco.js` desde el 29/11/2026 («Busco batalla» en Discord y en la página): avisos.js y worker.js
