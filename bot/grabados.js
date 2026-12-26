@@ -81,11 +81,16 @@ export function premiumDe({ quien = '', roles = null, rango = null, ahora = Date
 /**
  * La regla. `tipo`: 'previa' | 'entera' | 'evento' | 'mejor'. `b`: la batalla (`{ids, previa, entera, retirada}`), `ev`: el
  * evento (`{hasta_e, hasta_p, sin_partes, partes}`). Devuelve `{ok: true, por}` o `{ok: false, no}`, con `no` en
- * 'no_existe' · 'retirada' · 'vencido' · 'entrar' (sin sesión) · 'premium' (con sesión, sin Premium).
+ * 'no_existe' · 'retirada' · 'privada' (alguien pidió no publicar sus batallas) · 'vencido' · 'entrar' (sin sesión) · 'premium'
+ * (con sesión, sin Premium). `b.privada` y `ev.privado` los pone `marcarPrivadas()`.
  */
 export function acceso({ tipo, quien = '', premium = false, b = null, ev = null, ahora = Date.now(), cfg = CFG0 } = {}) {
   if (!ev) return { ok: false, no: 'no_existe' };
   const sinCuenta = { ok: false, no: quien ? 'premium' : 'entrar' };
+  // 🙈 «no publicar mis batallas»: esa batalla la oyen sólo los que la rapearon, y lo que la lleva adentro, nadie
+  const tuya = !!(quien && b && (b.ids || []).includes(String(quien)));
+  if ((tipo === 'previa' || tipo === 'entera') && b && b.privada && !b.retirada && !tuya) return { ok: false, no: 'privada' };
+  if ((tipo === 'evento' || tipo === 'mejor') && ev.privado) return { ok: false, no: 'privada' };
   if (tipo === 'previa' || tipo === 'mejor') {
     if (tipo === 'previa' && (!b || b.retirada)) return { ok: false, no: b ? 'retirada' : 'no_existe' };
     if (tipo === 'previa' ? !b.previa : !ev.mejor) return { ok: false, no: 'no_existe' };
@@ -249,6 +254,8 @@ export function cfgValida(d) {
 // ── EL OBJETO ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 export function grabadosTablas(sql) {
+  // 🙈 quién pidió que no se publiquen sus batallas (26/12/2026): ver `misBatallas()`
+  sql.exec('CREATE TABLE IF NOT EXISTS batallas_no (quien TEXT PRIMARY KEY, t INTEGER NOT NULL)');
   // un evento grabado: dónde está todo y hasta cuándo. `partes` y `mejor`, JSON. ⚠️ Ni un nombre de quien no rapeó
   sql.exec("CREATE TABLE IF NOT EXISTS grab_ev (ev TEXT PRIMARY KEY, ll TEXT NOT NULL, sv TEXT NOT NULL DEFAULT '', g TEXT NOT NULL DEFAULT '', " +
     "nombre TEXT NOT NULL DEFAULT '', dia TEXT NOT NULL DEFAULT '', ini INTEGER NOT NULL DEFAULT 0, bk TEXT NOT NULL DEFAULT 'c', " +
@@ -277,6 +284,34 @@ const filaEv = (f) => f && Object.assign({}, f, { partes: jp(f.partes, null), me
 const filaB = (f) => Object.assign({}, f, { nombres: jp(f.nombres, []), ids: String(f.ids || '').split(',').filter(Boolean),
   entera: jp(f.entera, null), previa: jp(f.previa, null), det: jp(f.det, null), detp: jp(f.detp, null), retirada: !!f.retirada });
 const bucketDe = (env, bk) => (bk === 'g' ? env.GRABADOS : env.CARTAS) || null;
+
+// ── 🙈 «NO PUBLICAR MIS BATALLAS» (Dlx, 26/12/2026: «hay que crear esa función en ajustes de Tu cuenta») ─────────────
+// En un ticket, alguien nuevo preguntó por sus amigos, que tienen vergüenza de salir en YouTube. Regla: si UNO de los que
+// rapearon lo pidió, esa batalla no se publica en ningún lado (el motor de videos lee la lista por `/avisos/batallas-no-ciclo`)
+// y en la página la oyen sólo ellos. La llave y los resultados siguen contando. Lo ya publicado no se borra solo.
+// ⚠️ Quién lo pidió es un dato suyo: ni al repo, ni al payload, ni a los logs.
+/** Los IDs que lo pidieron. Sin la tabla (un objeto de antes), nadie. */
+export function noPublicar(o) {
+  try { return o.sql.exec('SELECT quien FROM batallas_no ORDER BY quien').toArray().map((f) => String(f.quien)); } catch (e) { return []; }
+}
+/** Lee (sin `no`) o guarda (`no: true | false`) la elección de `quien`. Con tope de cambios al día. */
+export function misBatallas(o, d, ahora = Date.now()) {
+  const quien = String((d && d.quien) || '');
+  if (!SNOW.test(quien)) return { error: 'faltan datos', estado: 400 };
+  const hay = () => !!o.sql.exec('SELECT 1 AS x FROM batallas_no WHERE quien = ?', quien).toArray()[0];
+  if (typeof d.no === 'boolean' && d.no !== hay()) {
+    if (o.cuentaCambio && !o.cuentaCambio(quien, 'batallas_no', 10)) return { error: 'espera', estado: 429 };
+    if (d.no) o.sql.exec('INSERT OR REPLACE INTO batallas_no (quien, t) VALUES (?, ?)', quien, ahora);
+    else o.sql.exec('DELETE FROM batallas_no WHERE quien = ?', quien);
+  }
+  return { ok: true, no: hay() };
+}
+/** Pone `privada` en cada batalla de alguien que lo pidió, y `privado` en su evento. Sobre las filas ya leídas. */
+function marcarPrivadas(o, E, bs) {
+  const no = new Set(noPublicar(o));
+  if (!no.size) return;
+  for (const b of bs) if (b.ids.some((x) => no.has(x))) { b.privada = true; if (E) E.privado = true; }
+}
 
 /** 📥 Guarda (o reemplaza) un evento. Conserva el post del foro si ya había. Devuelve `{ok, ev, batallas}` o `{error}`. */
 export function registrar(o, d, ahora = Date.now()) {
@@ -323,9 +358,11 @@ export function historia(o) {
  *  rapeó y si se retiró («olvidarme»). El adelanto de 30 s es para todos (`acceso()`), así que el post lleva a la llave y la
  *  página decide qué oye cada uno. Sin claves de R2 ni links: sólo lo que hace falta para elegir. */
 export function nostalgia(o, ahora = Date.now()) {
-  const out = [];
+  const out = [], no = new Set(noPublicar(o));
   for (const e of o.sql.exec('SELECT ev, ll, sv, nombre, dia FROM grab_ev WHERE hasta_p > ?', ahora).toArray()) {
     for (const b of o.sql.exec('SELECT k, r, nombres, ids, dur, previa, retirada FROM grab_b WHERE ev = ?', e.ev).toArray()) {
+      // 🙈 «¿Te acuerdas?» es una publicación: la de quien pidió no publicarlas, no
+      if (String(b.ids || '').split(',').some((x) => no.has(x))) continue;
       out.push({ ev: e.ev, ll: e.ll, sv: e.sv, nombre: e.nombre, dia: e.dia, k: b.k, r: b.r, nombres: jp(b.nombres, []),
         ids: String(b.ids || '').split(',').filter(Boolean), dur: b.dur, previa: !!b.previa, retirada: !!b.retirada });
     }
@@ -401,6 +438,7 @@ export async function lista(o, d, ahora = Date.now(), pedir = fetch) {
   const premium = premiumObjeto(o, quien, ahora, Array.isArray(d.roles) ? d.roles : null);
   const yo = !quien ? 'anon' : premium ? 'premium' : 'libre';
   const bs = o.sql.exec('SELECT * FROM grab_b WHERE ev = ? ORDER BY k', E.ev).toArray().map(filaB);
+  marcarPrivadas(o, E, bs);
   const batallas = [];
   for (const b of bs) {
     const x = { k: b.k, r: b.r, nombres: b.nombres, dur: b.dur, tuya: !!quien && b.ids.includes(quien) };
@@ -416,7 +454,7 @@ export async function lista(o, d, ahora = Date.now(), pedir = fetch) {
   const mj = acceso({ tipo: 'mejor', quien, premium, ev: E, ahora, cfg });
   return { ok: true, hay: true, yo, bk: E.bk,
     ev: { ev: E.ev, ll: E.ll, nombre: E.nombre, dia: E.dia, sv: E.sv, hasta_e: E.hasta_e, hasta_p: E.hasta_p },
-    batallas, evento: E.partes && !E.sin_partes ? { n: E.partes.m.length, dur: E.partes.dur, ok: ac.ok, no: ac.no || '' } : null,
+    batallas, evento: E.partes && !E.sin_partes && !E.privado ? { n: E.partes.m.length, dur: E.partes.dur, ok: ac.ok, no: ac.no || '' } : null,
     partes, mejor: mj.ok ? E.mejor : null };
 }
 
@@ -453,10 +491,11 @@ export function resumen(o, d, ahora = Date.now()) {
   for (const f of o.sql.exec('SELECT ev, k, r, nombres, ids, entera, previa, retirada FROM grab_b WHERE ev IN (' + lista0.map(() => '?').join(', ') + ') ORDER BY k',
     ...lista0.map((E) => E.ev)).toArray()) (porEv[f.ev] = porEv[f.ev] || []).push(filaB(f));
   const eventos = lista0.map((E) => {
+    marcarPrivadas(o, E, porEv[E.ev] || []);
     let enteras = 0, previas = 0, n = 0;
     const tuyas = [];
     for (const b of porEv[E.ev] || []) {
-      if (b.retirada) continue;
+      if (b.retirada || (b.privada && !(quien && b.ids.includes(quien)))) continue;
       n += 1;
       if (acceso({ tipo: 'entera', quien, premium, b, ev: E, ahora, cfg }).ok) enteras += 1;
       else if (acceso({ tipo: 'previa', quien, premium, b, ev: E, ahora, cfg }).ok) previas += 1;

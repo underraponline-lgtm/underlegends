@@ -63,12 +63,13 @@ else {
     let cuerpo = null;
     if (op.body instanceof FormData) cuerpo = { form: JSON.parse(op.body.get('payload_json')), archivo: await op.body.get('files[0]').text() };
     else if (op.body) cuerpo = JSON.parse(op.body);
+    if (u === 'https://cdn.x/c.png') return new Response('BYTES');
     dc.push({ u, metodo, cuerpo, h: op.headers || {} });
     if (metodo === 'POST' && u === '/channels/' + T.CANAL + '/threads') return new Response(JSON.stringify({ id: '87000000000000' + String(++nId).padStart(4, '0') }));
     if (metodo === 'POST' && /\/messages$/.test(u)) return new Response(JSON.stringify({ id: '96000000000000' + String(++nId).padStart(4, '0') }));
     if (metodo === 'GET' && /\/messages\?limit=100/.test(u)) {
       return new Response(JSON.stringify([{ id: '2', timestamp: '2026-11-30T18:05:00Z', author: { username: 'staff' }, content: 'Lo vemos', attachments: [] },
-        { id: '1', timestamp: '2026-11-30T18:01:00Z', author: { username: 'nube' }, content: 'Hola, adjunto captura', attachments: [{ url: 'https://cdn.x/c.png' }] }]));
+        { id: '1', timestamp: '2026-11-30T18:01:00Z', author: { username: 'nube' }, content: 'Hola, adjunto captura', attachments: [{ url: 'https://cdn.x/c.png', filename: 'c.png', size: 5, content_type: 'image/png' }] }]));
     }
     if (metodo === 'PUT' || metodo === 'DELETE') return new Response(null, { status: 204 });
     return new Response('{}');
@@ -141,12 +142,24 @@ else {
   const n0 = dc.length;
   r = await json(T.componente(boton(QUIEN, 'tk:c:' + H), env, ctx));
   await quieto();
-  const tr = dc.slice(n0).find((x) => x.u === '/channels/' + T.TRANSCRIPCIONES + '/messages');
-  ok(tr && tr.cuerpo.archivo.includes('Hola, adjunto captura') && tr.cuerpo.archivo.includes('[adjunto] https://cdn.x/c.png') && tr.cuerpo.archivo.indexOf('Hola') < tr.cuerpo.archivo.indexOf('Lo vemos')
+  const alCerrar = dc.slice(n0).filter((x) => x.u === '/channels/' + T.TRANSCRIPCIONES + '/messages');
+  const tr = alCerrar.find((x) => x.cuerpo.form.attachments[0].filename.endsWith('.txt'));
+  const im = alCerrar.find((x) => x.cuerpo.form.attachments[0].filename === '01-c.png');
+  ok(im && im.cuerpo.archivo === 'BYTES' && alCerrar.indexOf(im) < alCerrar.indexOf(tr), '🖼️ la imagen que mandaron se sube al lado de la transcripción', JSON.stringify(alCerrar));
+  ok(tr && tr.cuerpo.archivo.includes('Hola, adjunto captura') && tr.cuerpo.archivo.includes('[adjunto] 01-c.png (guardado con esta transcripción)') && !tr.cuerpo.archivo.includes('cdn.x') && tr.cuerpo.archivo.indexOf('Hola') < tr.cuerpo.archivo.indexOf('Lo vemos')
     && tr.cuerpo.archivo.includes('1:01 PM') && tr.h.Authorization === 'Bot tk', 'al cerrar: la transcripción a TRANSCRIPCIONES (.txt, en orden, con adjuntos y hora del este)', tr && tr.cuerpo.archivo);
   ok(dc.slice(n0).some((x) => x.metodo === 'PATCH' && x.u === '/channels/' + H && x.cuerpo.archived && x.cuerpo.locked)
     && dc.slice(n0).some((x) => x.metodo === 'POST' && x.u === '/channels/' + H + '/messages' && JSON.stringify(x.cuerpo).includes('tk:n:' + H + ':5')),
   'y el hilo: «¿cómo te atendimos?» (⭐ 1 a 5), archivado y bloqueado');
+
+  const ce = dc.slice(n0).find((x) => x.metodo === 'POST' && x.u === '/channels/' + H + '/messages').cuerpo;
+  ok(ce.components[0].type === 10 && ce.components[0].content.includes('<@' + QUIEN + '>') && !JSON.stringify(ce.allowed_mentions).includes(QUIEN), '⭐ la mención va afuera de la caja, y a quien lo cerró él mismo no le suena');
+  ok(T.cerradoMsg({ hilo: H, quien: QUIEN }, STAFF).allowed_mentions.users[0] === QUIEN && !entra(T.cerradoMsg({ hilo: H, quien: QUIEN }, STAFF)), '⭐ si lo cierra el staff, le suena a quien lo abrió');
+  const mm = Array.from({ length: 20 }, (_, k) => ({ author: {}, attachments: [{ url: 'https://a/' + k, filename: 'mi foto ñ.png', size: k === 3 ? T.ADJ_PESO + 1 : 10 }] })).concat({ author: { bot: true }, attachments: [{ url: 'https://a/bot' }] });
+  const ad = T.adjuntosDe(mm);
+  ok(ad.length === 20 && ad.filter((a) => a.va).length === 17 && ad[0].nombre === '01-mi_foto_.png', '🛡️ con topes: ' + T.ADJ_MAX + ' archivos, sin los muy pesados ni los del bot', JSON.stringify(ad.slice(0, 2)));
+  ok(T.enTandas(Array.from({ length: 18 }, () => ({ datos: { byteLength: 3 * 1024 * 1024 } }))).every((x) => x.length === 3), '🛡️ repartidos en mensajes de hasta 9 MB');
+  ok(T.transcripcion({ hilo: H, quien: QUIEN, tipo: 'duda' }, [{ timestamp: 0, attachments: [{ url: 'https://a/9', filename: 'x.mp4' }] }], 0, new Map([['https://a/9', '']])).includes('x.mp4 (no se pudo guardar)'), 'lo que no se pudo guardar, lo dice');
 
   // calificar
   r = await json(T.componente(boton(STAFF, 'tk:n:' + H + ':5'), env, ctx));

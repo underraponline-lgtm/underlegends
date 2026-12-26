@@ -52,7 +52,8 @@ function useCuentaEst() {
     return () => { W.removeEventListener('lg:cuentaest', f); W.removeEventListener('lg:cuenta', f); };
   }, []);
   return { FOTO: W.FOTO || null, REDES: W.REDES_MIAS || null, token: !!W.DC_TOKEN, MISV: W.MISV || null,
-    MISV_EST: W.MISV_EST || {}, ME_SIGUEN: W.ME_SIGUEN || null, MIFOTO: W.MIFOTO || null, MIFOTO_EST: W.MIFOTO_EST || {} };
+    MISV_EST: W.MISV_EST || {}, ME_SIGUEN: W.ME_SIGUEN || null, MIFOTO: W.MIFOTO || null, MIFOTO_EST: W.MIFOTO_EST || {},
+    MIBATS: W.MIBATS || null, MIBATS_EST: W.MIBATS_EST || {} };
 }
 
 // la zona y el formato de hora: los ajustes de app.js (`AJ`, `ZONAS`)
@@ -355,17 +356,18 @@ function Quien({ liga, dc }) {
         {/* cada dato entero en su renglón (22/11/2026, la revisión visual G6#23): partía «FREESTYLE / FOR ALL»; el «·» va
             con el dato que sigue, así no queda colgando al final */}
         <small className="cu-estado">{[
-          dc && dc.rapero ? 'Verificado' : dc ? 'Con Discord' : 'Sin entrar',
+          dc && (dc.rapero || (W.verifHecha && W.verifHecha())) ? 'Verificado' : dc ? 'Con Discord' : 'Sin entrar',
           yo && yo.rg ? 'Rango ' + yo.rg : (yo ? 'Sin rango todavía' : ''),
           s ? limpio(s.nombre || yo.sv) : '',
         ].filter(Boolean).map((t, i) => <Fragment key={i}>{i ? ' ' : ''}<span>{i ? '· ' : ''}{t}</span></Fragment>)}</small>
         {yo ? <span className="cu-datos">{yo.pos ? '#' + yo.pos + ' de la ' + liga.temp : 'Sin puesto todavía'} · OVR {yo.ovr || '—'} · {yo.ev || 0} {yo.ev === 1 ? 'evento' : 'eventos'}</span>
           // 🔴 UN RAPERO QUE TODAVÍA NO JUGÓ LA TEMPORADA NO ES «SIN TARJETA»: el día del arranque es el caso de todos
-          : <span className="cu-datos">{dc && dc.rapero ? 'Todavía no competiste esta temporada.' : 'Todavía sin tarjeta.'}</span>}
+          : <span className="cu-datos">{dc && dc.rapero ? 'Todavía no competiste esta temporada.' : W.verifHecha && W.verifHecha() ? 'Tu tarjeta sale en unos minutos.' : 'Todavía sin tarjeta.'}</span>}
       </div>
       <div className="cu-ver cu-acciones">
         {yo ? <a className="btn verde chico" href={'#/r/' + encodeURIComponent(yo.k)}>Ver mi perfil público</a>
           : dc && dc.clave ? <a className="btn verde chico" href={'#/r/' + encodeURIComponent(dc.clave)}>Ver mi perfil público</a>
+          : W.verifHecha && W.verifHecha() ? null
           : <a className="btn verde chico" href="#/cuenta/verificar">Verificarme</a>}
         {/* ✏️ cambiar tu AKA vive en la Tienda (02/12/2026, Dlx: «muy a mano desde distintos lugares»): abre su ficha */}
         {dc ? <a className="btn borde2 chico" href="#/tienda/aka">Cambiar mi AKA</a> : null}
@@ -1103,6 +1105,32 @@ function OcultarFoto({ dc }) {
   );
 }
 
+// 🙈 «NO PUBLICAR MIS BATALLAS» (Dlx, 26/12/2026, por un ticket: hay a quien le da vergüenza salir en YouTube). Basta con que
+// lo pida uno de los que rapearon. La regla y dónde se aplica: `misBatallas()` en bot/grabados.js
+export function NoPublicarBatallas({ dc }) {
+  const est = useCuentaEst();
+  useEffect(() => { if (dc && W.pedirMisBatallas) W.pedirMisBatallas(); }, [dc && dc.id]);
+  const d = 'Los eventos se graban y algunas batallas salen en YouTube, Instagram y otras redes. Si no quieres salir, enciéndelo.';
+  if (!dc) return <Caja t="Tus batallas" d={d + ' Entra con Discord para usarlo.'}><BotonEntrar /></Caja>;
+  const M = est.MIBATS || {};
+  const e = est.MIBATS_EST || {};
+  const nota = !est.MIBATS ? 'Cargando…'
+    : e.error ? e.error
+    : M.error ? ((W.errorCuenta && W.errorCuenta(M.error)) || 'No pude leerlo. Prueba en un rato.')
+    : e.va ? 'Guardando…'
+    : M.no ? (e.ok ? '✓ Listo. ' : '') + 'Tus batallas no se publican, y en la página sólo las oyen tú y tus rivales.'
+    : (e.ok ? '✓ Listo. ' : '') + 'Tus batallas se pueden publicar.';
+  return (
+    <Caja t="Tus batallas" d={d}>
+      <label className="cu-sw"><span><b>No publicar mis batallas</b><small role="status">{nota}</small></span>
+        <input type="checkbox" checked={!!M.no} disabled={!est.MIBATS || !!M.error || !!e.va}
+          onChange={(ev) => { if (W.cuentaMisBatallas) W.cuentaMisBatallas(ev.target.checked); }} />
+        <i aria-hidden="true" /></label>
+      <small className="cu-nota">Vale desde que lo enciendes. Tus resultados y tus puntos cuentan igual. Si ya hay un video tuyo publicado, escríbenos y lo sacamos.</small>
+    </Caja>
+  );
+}
+
 // 💬 «COMENTARIOS CON MI CARA» (12/11/2026). Los comentarios simulados de Publicaciones pueden salir con tu foto y tu
 // nombre: con la etiqueta «simulado» hasta que le digas que sí a Dlx, sin ella después. Apagado, no apareces nunca.
 // Lo guarda el objeto (`cmMio()`) y llega al ciclo en su próxima vuelta
@@ -1497,6 +1525,7 @@ export function Parte({ id, liga, dc, tema, onTema, temaSv, onTemaSv, sinServido
   if (id === 'privacidad') {
     const xs = [
       <OcultarFoto key="foto" dc={dc} />,
+      <NoPublicarBatallas key="bats" dc={dc} />,
       <CaraComentarios key="cara" dc={dc} />,
       <PublicarSolo key="publ" dc={dc} />,
       <Caja key="datos" t="Tus datos" d="En Discord, /borrar-mis-datos borra todo lo tuyo de la Liga: tus tarjetas, tu foto y lo que el bot sabe de ti." />,
@@ -1613,10 +1642,11 @@ const ERR_VERIF = {
   rol: 'No pude ponerte el país en DRA. Prueba de nuevo en un rato.',
   pais: 'Ese país no está en DRA. Elige otro.',
   espera: 'Fueron muchos intentos seguidos. Espera un minuto y prueba de nuevo.',
+  otra_ventana: 'Discord volvió en otro navegador, o pasó mucho rato. Toca de nuevo desde aquí, o usa /verificar en Discord.',
   red: 'No pude conectarme. Revisa tu internet y prueba de nuevo.',
 };
 // los que piden un permiso nuevo de Discord; el resto se reintenta con el que hay
-const REPERMISO = { cancelado: 1, discord_error: 1, permiso: 1, discord: 1, token: 1 };
+const REPERMISO = { cancelado: 1, discord_error: 1, permiso: 1, discord: 1, token: 1, otra_ventana: 1 };
 
 // (exportada: la página de verificarse, verificar.jsx, mira si ya empezaste)
 export function useVerif() {
@@ -1686,6 +1716,15 @@ export function Verificar({ liga, dc, nota = true }) {
   }
   if (v && v.olvido) {
     return <Caja t="Borraste tus datos de la Liga" d="Con /borrar-mis-datos pediste que no te sumemos solos. Para volver, pídeselo a un admin de la Liga en DRA." />;
+  }
+  // ✅ ya se verificó y falta que el ciclo lo cargue: se dice, en vez de volver a pedirle lo mismo (26/12/2026, `verifHecha()`)
+  const hecha = !v && W.verifHecha ? W.verifHecha() : null;
+  if (hecha) {
+    return (
+      <Caja t="Ya estás verificado" d="No tienes que hacer nada más. El bot te está cargando: tu perfil y tu tarjeta de Servidor salen en unos minutos, y a veces tardan hasta una hora.">
+        <button type="button" className="btn borde2 chico" onClick={() => W.location.reload()}>Ver si ya está</button>
+      </Caja>
+    );
   }
   if (!v || (v.cargando && !v.enDra)) {
     return (

@@ -41,6 +41,10 @@ const T0 = Date.UTC(2026, 10, 28, 22, 0);
   const ret = { ids: [], entera: null, previa: null, retirada: true };
   ok(ac('previa', '', false, { b: ret }).no === 'retirada' && ac('entera', X, true, { b: ret }).no === 'retirada', 'una batalla retirada (olvidarme) no se sirve a nadie');
   ok(ac('evento', X, true, { ev: Object.assign({}, ev, { sin_partes: true }) }).no === 'retirada', 'y la grabación completa de ese evento tampoco');
+  const pv = Object.assign({}, b, { privada: true }), evp = Object.assign({}, ev, { privado: true });
+  ok(ac('previa', '', false, { b: pv }).no === 'privada' && ac('entera', X, true, { b: pv }).no === 'privada', '🙈 «no publicar mis batallas»: ni el adelanto ni el Premium');
+  ok(ac('entera', A, false, { b: pv }).ok && ac('entera', B, false, { b: pv }).ok, '🙈 … y los que la rapearon la siguen oyendo');
+  ok(ac('evento', X, true, { ev: evp }).no === 'privada' && ac('mejor', '', false, { ev: evp }).no === 'privada', '🙈 … ni el evento entero ni lo mejor, que la llevan adentro');
   ok(!GR.acceso({ tipo: 'entera', quien: A, b, ev: null }).ok, 'sin evento: no existe');
   ok(!ac('nada', A, true).ok, 'un tipo que no existe: no');
 
@@ -290,6 +294,23 @@ if (!DatabaseSync) {
   l = await L(X);
   ok(!l.hay && !CARTAS.m.has(CASOS.registro.batallas[0].previa.k) && !sql.exec('SELECT * FROM grab_b').toArray().length, 'a los 91 días: no queda nada');
   AHORA = T0;
+
+  // 🙈 «no publicar mis batallas» (26/12/2026): se guarda, se lee, la lista del motor, y lo que oye cada uno
+  for (const b of CASOS.registro.batallas) for (const q of ['entera', 'previa', 'det', 'detp']) if (b[q]) await CARTAS.put(b[q].k, new Uint8Array(10));
+  await pedirO('grabados-registrar', CASOS.registro);
+  const de = CASOS.registro.batallas[0].ids[0], suyas = CASOS.registro.batallas.map((b) => b.ids.includes(de));
+  ok((await pedirO('mis-batallas', { quien: de })).no === false, '🙈 de entrada: se publican');
+  ok((await pedirO('mis-batallas', { quien: de, no: true })).no === true && JSON.stringify(await pedirO('batallas-no-ciclo', {})) === JSON.stringify({ v: 1, ids: [de] }),
+    '🙈 encendido: queda guardado, y en la lista del motor');
+  l = await L(X);
+  ok(l.batallas.every((b, i) => (suyas[i] ? b.nivel === 'cerrada' && b.no === 'privada' : b.nivel !== 'cerrada')) && !l.evento && !l.mejor && !l.partes.length,
+    '🙈 al Premium, las suyas cerradas y las demás igual', JSON.stringify(l.batallas));
+  l = await L(de);
+  ok(l.batallas.every((b, i) => !suyas[i] || b.nivel === 'entera'), '🙈 y esa persona oye las suyas');
+  ok(!GR.nostalgia(o, AHORA).batallas.some((b) => b.ids.includes(de)), '🙈 «¿Te acuerdas?» no las usa');
+  ok(GR.resumen(o, { lls: [CASOS.registro.ll], quien: X }, AHORA).eventos.every((e) => e.n === suyas.filter((x) => !x).length), '🙈 ni se cuentan en «Eventos grabados»');
+  ok((await pedirO('mis-batallas', { quien: 'x', no: true })).error, '🙈 sin una cuenta de verdad: no');
+  ok((await pedirO('mis-batallas', { quien: de, no: false })).no === false && !(await pedirO('batallas-no-ciclo', {})).ids.length, '🙈 apagado: vuelve todo');
 
   // olvidarme y mudar la cuenta
   for (const b of CASOS.registro.batallas) for (const q of ['entera', 'previa', 'det', 'detp']) if (b[q]) await CARTAS.put(b[q].k, new Uint8Array(10));

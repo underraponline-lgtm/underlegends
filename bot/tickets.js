@@ -187,7 +187,11 @@ export function registroMsg(tk) {
 /** El mensaje de cerrado, en el hilo: quién, la calificación (sólo la persona) y «Reabrir». Pura. */
 export function cerradoMsg(tk, por) {
   const estrellas = [1, 2, 3, 4, 5].map((n) => V.boton(String(n), 'tk:n:' + tk.hilo + ':' + n, 2, { emoji: { name: '⭐' } }));
-  return { flags: V.V2, allowed_mentions: { parse: [] }, components: [
+  // ⭐ LA MENCIÓN, AFUERA DE LA CAJA (Dlx, 26/12/2026: «cuando se cierra el ticket que lo mencione para que nos ponga una estrella»):
+  // adentro no suena. Si lo cerró la misma persona, ya está mirando: se nombra y no se le suena
+  const suena = esId(tk.quien) && String(tk.quien) !== String(por);
+  return { flags: V.V2, allowed_mentions: suena ? { users: [String(tk.quien)] } : { parse: [] }, components: [
+    V.T('⭐ <@' + tk.quien + '>, ¿nos pones una estrella?'),
     V.caja(V.COLOR.verde, [V.T('### 🔒 Ticket cerrado\nLo cerró <@' + por + '>. La transcripción quedó guardada.\n'
       + '**¿Cómo te atendimos?** Califícalo de 1 a 5: nos ayuda a mejorar.')]),
     V.fila(...estrellas),
@@ -197,8 +201,10 @@ export function cerradoMsg(tk, por) {
 /**
  * 📑 La transcripción de un hilo: `mensajes` como los da Discord (los más nuevos primero) → texto plano, con las horas en
  * hora del este, quién escribió, lo que dijo (o lo que decía el mensaje del bot) y los adjuntos. Pura.
+ * `guardados` (Map: link → nombre con que quedó, o '' si no se pudo): el link de Discord muere con el hilo, así que la copia del
+ * staff dice qué archivo es y no a dónde iba. Sin él, el link de siempre (a quien la pide con el ticket todavía abierto).
  */
-export function transcripcion(tk, mensajes, ahora = Date.now()) {
+export function transcripcion(tk, mensajes, ahora = Date.now(), guardados = null) {
   const t = TIPOS[tk.tipo] || { n: tk.tipo };
   const ls = ['Ticket de soporte de DRA · ' + t.n, 'Hilo ' + tk.hilo + ' · abierto por ' + (tk.nombre || tk.quien) + ' (' + tk.quien + ')',
     'Transcripción del ' + horaET(ahora) + ' (hora del este)', '═'.repeat(40), ''];
@@ -206,7 +212,9 @@ export function transcripcion(tk, mensajes, ahora = Date.now()) {
     const quien = (m.author && (m.author.global_name || m.author.username)) || '¿?';
     let txt = String(m.content || '');
     if (!txt && m.components && m.components.length) txt = V.textoV2({ components: m.components });
-    const adj = (m.attachments || []).map((a) => '[adjunto] ' + a.url);
+    const adj = (m.attachments || []).map((a) => (!guardados || !guardados.has(a.url) ? '[adjunto] ' + a.url
+      : guardados.get(a.url) ? '[adjunto] ' + guardados.get(a.url) + ' (guardado con esta transcripción)'
+        : '[adjunto] ' + (a.filename || 'archivo') + ' (no se pudo guardar)'));
     ls.push('[' + horaET(Date.parse(m.timestamp)) + '] ' + quien + ': ' + txt.replace(/\n/g, '\n    ') + (adj.length ? '\n    ' + adj.join('\n    ') : ''));
   }
   return ls.join('\n') + '\n';
@@ -409,6 +417,47 @@ async function discord(env, metodo, ruta, cuerpo) {
     return r.ok ? await r.json().catch(() => ({})) : null;
   } catch (e) { return null; }
 }
+// 🖼️ LOS ADJUNTOS SE GUARDAN CON LA TRANSCRIPCIÓN (Dlx, 26/12/2026: «no guarda las imágenes enviadas… el ticket se borró, y si le
+// doy al link me lleva a nada»). El link de Discord es del mensaje: al borrar el hilo se muere. Se bajan antes de cerrar o eliminar y
+// se suben al lado del .txt. Con topes, para no pasar los del Worker: lo que no entra queda dicho en el texto
+export const ADJ_MAX = 18, ADJ_POR_MENSAJE = 9, ADJ_PESO = 9 * 1024 * 1024;
+/** Qué adjuntos se guardan: los de la gente (no los del bot), del más viejo al más nuevo, con su nombre `01-foto.png`. Pura. */
+export function adjuntosDe(mensajes) {
+  const xs = [...(mensajes || [])].reverse().filter((m) => !(m.author && m.author.bot)).flatMap((m) => m.attachments || []);
+  return xs.map((a, k) => ({ url: String(a.url || ''), tipo: String(a.content_type || 'application/octet-stream'), peso: Number(a.size) || 0,
+    nombre: String(k + 1).padStart(2, '0') + '-' + (String(a.filename || 'archivo').replace(/[^\w.\-]+/g, '_').slice(-60) || 'archivo'),
+    va: k < ADJ_MAX && (Number(a.size) || 0) <= ADJ_PESO }));
+}
+/** En cuántos mensajes van: hasta `ADJ_POR_MENSAJE` archivos y `ADJ_PESO` bytes en cada uno. Pura. */
+export function enTandas(xs) {
+  const out = [];
+  let peso = 0;
+  for (const x of xs) {
+    const n = x.datos.byteLength;
+    if (!out.length || out[out.length - 1].length >= ADJ_POR_MENSAJE || peso + n > ADJ_PESO) { out.push([]); peso = 0; }
+    out[out.length - 1].push(x); peso += n;
+  }
+  return out;
+}
+async function bajarAdjuntos(ms) {
+  const todos = adjuntosDe(ms), hechos = new Map(todos.map((a) => [a.url, '']));
+  const bajados = await Promise.all(todos.filter((a) => a.va && a.url.startsWith('https://')).map(async (a) => {
+    try {
+      const r = await fetch(a.url, { signal: AbortSignal.timeout(15000) });
+      return r.ok ? { ...a, datos: await r.arrayBuffer() } : null;
+    } catch (e) { return null; }
+  }));
+  return { tandas: enTandas(bajados.filter(Boolean)), hechos };
+}
+async function conAdjuntos(url, payload, xs, bot) {
+  const fd = new FormData();
+  fd.append('payload_json', JSON.stringify(Object.assign({}, payload, { attachments: xs.map((x, id) => ({ id, filename: x.nombre })) })));
+  xs.forEach((x, k) => fd.append('files[' + k + ']', new Blob([x.datos], { type: x.tipo }), x.nombre));
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { Authorization: 'Bot ' + bot }, body: fd });
+    return r.ok;
+  } catch (e) { return false; }
+}
 /** Un mensaje con un archivo (multipart): al canal (con el bot) o a un webhook de la interacción (sin token del bot) */
 async function conArchivo(url, payload, nombre, texto, bot = '', metodo = 'POST') {
   const fd = new FormData();
@@ -435,12 +484,20 @@ async function mensajesDe(env, hilo) {
 /** Guarda la transcripción en TRANSCRIPCIONES (un .txt). Devuelve el texto (o '' si no se pudo leer el hilo). */
 async function guardarTranscripcion(env, tk, por, motivo) {
   const ms = await mensajesDe(env, tk.hilo);
-  const txt = transcripcion(tk, ms);
   const t = TIPOS[tk.tipo] || { n: tk.tipo, e: '🎫' };
+  // primero las imágenes: así el texto dice sólo lo que de verdad quedó guardado
+  const { tandas, hechos } = await bajarAdjuntos(ms);
+  for (const [k, xs] of tandas.entries()) {
+    const entro = await conAdjuntos(API + '/channels/' + TRANSCRIPCIONES + '/messages', { allowed_mentions: { parse: [] },
+      content: '🖼️ Lo que mandaron en el ticket de <@' + tk.quien + '>' + (tandas.length > 1 ? ' (' + (k + 1) + ' de ' + tandas.length + ')' : '')
+        + '. La transcripción va abajo.' }, xs, env.DISCORD_TOKEN);
+    if (entro) for (const x of xs) hechos.set(x.url, x.nombre);
+  }
+  const txt = transcripcion(tk, ms, Date.now(), hechos);
   await conArchivo(API + '/channels/' + TRANSCRIPCIONES + '/messages', { allowed_mentions: { parse: [] },
     content: '📑 ' + t.e + ' **' + t.n + '** de <@' + tk.quien + '> · ' + motivo + (esId(por) ? ' por <@' + por + '>' : '') + ' · ' + ms.length + ' mensajes' },
   'ticket-' + tk.tipo + '-' + tk.hilo + '.txt', txt, env.DISCORD_TOKEN);
-  return txt;
+  return transcripcion(tk, ms);   // la de quien la pide, con sus links: su hilo sigue ahí
 }
 const editarLog = (env, tk) => (esId(tk.log) ? discord(env, 'PATCH', '/channels/' + LOG + '/messages/' + tk.log, registroMsg(tk)) : Promise.resolve(null));
 

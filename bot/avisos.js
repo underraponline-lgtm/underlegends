@@ -4611,6 +4611,8 @@ const RUTAS = {
   '/avisos/dueno/ciclo': 'POST',
   // 🙈 «ocultar mi foto»: en Mi cuenta → Privacidad. Ver `miFoto()`
   '/avisos/mi-foto': 'POST',
+  // 🙈 «no publicar mis batallas», en Mi cuenta → Privacidad, y la lista para el motor de videos (con la clave del ciclo): `GR.misBatallas()`
+  '/avisos/mis-batallas': 'POST', '/avisos/batallas-no-ciclo': 'GET',
   // 👏 felicitar un logro de Publicaciones, y cuántos lleva cada uno: ver `validarAplauso()` y `aplaudir()`
   '/avisos/felicitar': 'POST', '/avisos/aplausos': 'GET',
   // 🎬 los Reels (24/11/2026): «¿quién ganó?» con cuenta, cuántos votos lleva cada video, y cuánto se mira cada uno sin
@@ -8757,6 +8759,26 @@ export async function rutaAvisos(req, env, ruta) {
       method: 'POST', body: JSON.stringify({ quien: q.id, ocultar: d.ocultar, video: d.video }),
       headers: { 'content-type': 'application/json' },
     });
+  }
+  // 🙈 «NO PUBLICAR MIS BATALLAS»: igual que la foto, quién es lo dice Discord (o la sesión). Ver bot/grabados.js
+  if (ruta === '/avisos/mis-batallas') {
+    const crudo = await req.text();
+    if (crudo.length > 1024) return json({ error: 'demasiado grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token))) ||
+        (d.no !== undefined && typeof d.no !== 'boolean')) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    return elObjeto(env).fetch('https://avisos/mis-batallas', {
+      method: 'POST', body: JSON.stringify({ quien: q.id, no: d.no }), headers: { 'content-type': 'application/json' },
+    });
+  }
+  // … y la lista, sólo para el motor de videos
+  if (ruta === '/avisos/batallas-no-ciclo') {
+    const kc = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || kc !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    return elObjeto(env).fetch('https://avisos/batallas-no-ciclo');
   }
   // 👏 FELICITAR: quién lo dice Discord (o la sesión); qué publicación, el muro que dejó el ciclo (`web:muro`), nunca
   // la página. ⚠️ Necesita su rama: lo que cae abajo llega al objeto sin preguntar quién es
@@ -13285,6 +13307,8 @@ export class Avisos {
       if (ruta === '/mis-servidores') return this.misServidores(d);
       if (ruta === '/sv-elegido') return json({ sv: this.svElegido(String(d.quien || '')) });
       if (ruta === '/mi-foto') return await this.miFoto(d);
+      if (ruta === '/mis-batallas') { const r = GR.misBatallas(this, d); return json(r, r.estado || 200); }
+      if (ruta === '/batallas-no-ciclo') return json({ v: 1, ids: GR.noPublicar(this) });
       if (ruta.startsWith('/sesion/')) return await this.sesion(ruta, d);
       if (ruta === '/uso') return this.usoAnotar(d);
       if (ruta === '/semanal') {
@@ -18246,6 +18270,7 @@ export class Avisos {
     this.nivSucio(d.quien);
     // 🙈 y si había ocultado su foto: también es un dato suyo (y la lista del ciclo se rehace sin él)
     if (this.sql.exec('DELETE FROM foto_oculta WHERE quien = ?', String(d.quien)).rowsWritten) await this.espejarOcultas();
+    try { this.sql.exec('DELETE FROM batallas_no WHERE quien = ?', String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 🔑 Y SUS REPORTES, y la cola de KV sin ellos: van con su Discord ID
     const rp = this.sql.exec('DELETE FROM reportes WHERE quien = ?', String(d.quien));
     if (rp.rowsWritten) await this.colaReportes(Date.now());
@@ -20446,7 +20471,7 @@ export class Avisos {
   async mudarCuenta(d) {
     const viejo = String((d && d.viejo) || ''), nuevo = String((d && d.nuevo) || '');
     if (!/^[0-9]{5,25}$/.test(viejo) || !/^[0-9]{5,25}$/.test(nuevo) || viejo === nuevo) return { error: 'faltan datos' };
-    const tablas = ['subs', 'votos', 'liga_voto', 'tienda', 'precios', 'sigue', 'servidor', 'activo', 'jugo_temp', 'foto_oculta',
+    const tablas = ['subs', 'votos', 'liga_voto', 'tienda', 'precios', 'sigue', 'servidor', 'activo', 'jugo_temp', 'foto_oculta', 'batallas_no',
       'reportes', 'aplausos', 'pase_hecho', 'pase_vivo', 'pase_log', 'pase_hito', 'xp_log', 'promo_visto', 'promo_extra',
       'uso', 'bandeja', 'fondos', 'fotos_carta', 'postulaciones', 'sigue_org', 'sigue_sv', 'org_cola', 'videos_pedidos',
       'videos_reportes', 'agenda', 'cambios_dia', 'apostado', 'qg_voto', 'roles_manual', 'liga_sigue', 'publico',

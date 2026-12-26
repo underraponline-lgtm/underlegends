@@ -143,6 +143,29 @@ function cuentaMiFoto(ocultar, video) {
   }).catch(function () { MIFOTO_EST = { error: 'Sin conexión: prueba de nuevo.' }; pintaPopCuenta(); });
 }
 
+/* 🙈 «NO PUBLICAR MIS BATALLAS» (Dlx, 26/12/2026): igual que la foto. Lo guarda el objeto (`misBatallas()` en
+   bot/grabados.js) y lo leen el motor de videos y las grabaciones de la página. Se dibuja en Mi cuenta → Privacidad */
+var MIBATS = null, MIBATS_EST = {}, MIBATS_PIDE = false;
+function pedirMisBatallas() {
+  if (!DC || (MIBATS && !MIBATS.error) || MIBATS_PIDE) return;
+  MIBATS_PIDE = true;
+  pedirConCuenta('/api/avisos/mis-batallas', {}, false).then(function (j) {
+    MIBATS_PIDE = false;
+    MIBATS = j && j.status === 200 ? j : { error: (j && j.error) || 'red' };
+    pintaPopCuenta();
+  }).catch(function () { MIBATS_PIDE = false; MIBATS = { error: 'red' }; pintaPopCuenta(); });
+}
+function cuentaMisBatallas(no) {
+  MIBATS_EST = { va: true };
+  pintaPopCuenta();
+  conCuenta('/api/avisos/mis-batallas', { no: !!no }, 's').then(function (j) {
+    if (!j) { MIBATS_EST = {}; pintaPopCuenta(); return; }
+    if (j.status === 200) { MIBATS = j; MIBATS_EST = { ok: true }; }
+    else MIBATS_EST = { error: errorCuenta(j.error) || 'No pude guardarlo. Prueba de nuevo en un rato.' };
+    pintaPopCuenta();
+  }).catch(function () { MIBATS_EST = { error: 'Sin conexión: prueba de nuevo.' }; pintaPopCuenta(); });
+}
+
 /* 🔑 ENTRAR CON DISCORD. Dlx, 25/09/2026: «creo que sería mejor meter el
    login de Discord». Discord devuelve a la página con un permiso que sólo
    lee la identidad; el Worker le pregunta a Discord de quién es
@@ -175,6 +198,8 @@ function urlLogin(modo) {
     modo === 'p' || modo === 'o' || modo === 's' || modo === 'a' || modo === 'u' ? modo : 'i') +
     Math.random().toString(36).slice(2) + Date.now().toString(36);
   try { sessionStorage.setItem('lg:estado', st); } catch (e) { /* sin sesión: igual anda */ }
+  // 🪟 y en el navegador, por si Discord vuelve en OTRA pestaña (26/12/2026, un ticket de DRA: «ya le di 1000 veces»): ver `selloDelViaje()`
+  guardarLS('lg:estado-v', { st: st, t: Date.now() });
   if (modo === 's') {
     try { sessionStorage.setItem('lg:vuelta-s', window.rutaLG ? window.rutaLG() : ''); } catch (e) { /* vuelve a Mi cuenta */ }
   }
@@ -229,6 +254,15 @@ var VERIF = null;
 function avisarVerif() {
   try { window.dispatchEvent(new Event('lg:verif')); } catch (e) { /* navegador viejo */ }
 }
+/* ¿Esta cuenta ya se verificó acá y sólo falta que el ciclo la cargue? `{id, t}`, o null. Vale un día: si para
+   entonces no se cargó, algo pasó y conviene volver a mirar */
+function anotarVerif() {
+  if (DC && VERIF && VERIF.completo && (VERIF.rol || VERIF.dimos)) guardarLS('lg:verif-ok', { id: DC.id, t: Date.now() });
+}
+function verifHecha() {
+  var x = DC && !DC.clave && !DC.rapero ? leerLS('lg:verif-ok', null) : null;
+  return x && x.id === DC.id && Date.now() - Number(x.t) < 86400000 ? x : null;
+}
 function verificarme(pais) {
   if (!DC_TOKEN) {
     // sin el permiso en memoria (se recargó la página): a Discord, que con el
@@ -252,6 +286,9 @@ function verificarme(pais) {
       // un permiso vencido se olvida: el botón de reintentar va a buscar otro
       if (j.error === 'discord' || j.error === 'token' || j.error === 'permiso') DC_TOKEN = null;
       VERIF = j;
+      // ✅ y queda anotado en este navegador: hasta que el ciclo te carga (de unos minutos a una hora), al recargar la página
+      // volvía a decir «Verificarme» a quien ya lo había hecho (el ticket del 26/12/2026). Ver `verifHecha()`
+      anotarVerif();
       avisarVerif();
       // 🔁 VERIFICADO, LA PÁGINA SE ENTERA (17/11/2026, simulando a alguien nuevo): «lo de la cuenta» (`lg:dc`) sólo se
       // escribía al volver de Discord, así que después de verificarse Mi cuenta seguía con «Verificarme · Todavía sin
@@ -273,6 +310,7 @@ function quienSoy(c) {
     clave: c.clave || '', cs: c.cs || [], bl: c.bl || [], ev: c.ev || 0,
     sv: c.sv || '', cc: c.cc || '', svs: c.svs || [] };
   guardarLS('lg:dc', DC);
+  anotarVerif();  // el «ya te verificaste» puede haber llegado antes que la cuenta
   // 👀 quien no está verificado: a quién mira como propio, aparte y sólo para el Ranking (13/11/2026, `cuentaMira()`
   // del Worker). NUNCA en `lg:yo`: eso abriría lo de la cuenta, que es de los verificados
   guardarLS('lg:mira', c.mira ? { id: c.id, k: c.mira } : null);
@@ -382,6 +420,18 @@ function pedirRedes(mostrar) {
 // ⚠️ ANTES DEL ENRUTADO: Discord vuelve con el permiso en el `#`, que es
 // justo lo que usa el enrutado de la página. Se lee, se limpia y recién
 // después se enruta.
+/* 🪟 EL SELLO DEL VIAJE (26/12/2026). `state` prueba que el permiso que llega lo pidió ESTE navegador. Se guardaba sólo en la
+   pestaña (`sessionStorage`), y en el teléfono el permiso se da en la app de Discord, que vuelve en una pestaña nueva: el
+   permiso se tiraba callado y la página volvía a decir «Verificarme», para siempre. Ahora vale también el del navegador,
+   una vez y por 15 minutos. Sigue sin aceptarse uno que este navegador no pidió. */
+var VIAJE_MIN = 15;
+function selloDelViaje(state) {
+  var st = '', v = leerLS('lg:estado-v', null);
+  try { st = sessionStorage.getItem('lg:estado') || ''; sessionStorage.removeItem('lg:estado'); } catch (e) { st = ''; }
+  if (v) guardarLS('lg:estado-v', null);
+  if (st && st === state) return st;
+  return v && v.st && v.st === state && Date.now() - Number(v.t) < VIAJE_MIN * 60000 ? v.st : '';
+}
 function volverDeDiscord() {
   // 🛡️ el permiso ya no está en la dirección: el script del principio lo saca apenas carga y lo deja acá (04/10/2026)
   var h = window.__vueltaDC || location.hash || '';
@@ -424,8 +474,7 @@ function volverDeDiscord() {
     : modo0 === 'd' ? 'cuenta/verificar' : modo0 === 'u' ? 'socios' : modo0 === 'p' ? 'publicaciones' : modo0 === 't'
     ? String((pp && pp.volver) || 'tienda').replace(/^#?\/?/, '') : '');
   try { history.replaceState(null, '', urlDe(destino)); } catch (e) { location.hash = destino; }
-  var st = '';
-  try { st = sessionStorage.getItem('lg:estado') || ''; sessionStorage.removeItem('lg:estado'); } catch (e) { st = ''; }
+  var st = selloDelViaje(String(q.state || ''));
   // quien canceló el permiso de verificarse vuelve a la página y lo lee ahí
   if (modo0 === 'd' && !q.access_token && q.error) {
     VERIF = { error: q.error === 'access_denied' ? 'cancelado' : 'discord_error' };
@@ -437,7 +486,12 @@ function volverDeDiscord() {
     UNIRSE = { error: q.error === 'access_denied' ? 'cancelado' : 'discord_error' };
     avisarUnirse();
   }
-  if (!q.access_token || !st || q.state !== st) return;
+  // 🪟 volvió en otro navegador (o pasó mucho rato): se dice, en vez de mostrar el botón como si nada
+  if (q.access_token && !st) {
+    if (modo0 === 'd') { VERIF = { error: 'otra_ventana' }; avisarVerif(); }
+    else { ENTRAR_ERR = 'Discord volvió en otro navegador y no pude entrar. Prueba de nuevo desde aquí.'; pintaPopCuenta(); }
+  }
+  if (!q.access_token || !st) return;
   var porRedes = st.charAt(0) === 'r';
   var porAvisos = st.charAt(0) === 'v';
   var porFoto = st.charAt(0) === 'f';
@@ -577,6 +631,8 @@ function cuentaSalir() {
   MISV_EST = {};
   MIFOTO = null;
   MIFOTO_EST = {};
+  MIBATS = null;
+  MIBATS_EST = {};
   olvidarVotos();
   // 🚪 (18/11/2026) y el «No pude entrar» de una vuelta anterior: con `lg:dc` guardado no se ve, pero al salir quedaba
   // a la vista encima de «Entrar con Discord», viejo y como si fuera de recién
@@ -624,6 +680,8 @@ function cuentaOlvidarTodo() {
   MISV_EST = {};
   MIFOTO = null;
   MIFOTO_EST = {};
+  MIBATS = null;
+  MIBATS_EST = {};
   olvidarVotos();
   ENTRAR_ERR = '';  // (18/11/2026, ver `cuentaSalir()`)
   AJ = {};

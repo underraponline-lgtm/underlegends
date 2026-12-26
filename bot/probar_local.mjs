@@ -629,6 +629,16 @@ console.log('\nLOS DATOS\n');
   ok('que dice que si no está en DRA, la página lo mete', /te mete/.test(c), c.slice(-120));
 }
 {
+  // ✅ VERIFICADO Y TODAVÍA SIN CARGAR (26/12/2026, un ticket de DRA): con el Miembro y su país, no se le pide verificarse otra vez
+  const con = (roles, nick) => pedir({ type: 2, guild_id: G.DRA, member: { user: { id: '000000' }, nick, roles }, data: { name: 'card' } });
+  const c = TX((await con([MIEMBRO_DRA], 'Nuevo 🇪🇸')).json?.data) || '';
+  ok('con el Miembro de DRA y su país: «ya estás verificado», no «Verifícate»', /Ya estás verificado/.test(c) && !/Verifícate en la página/.test(c), c.slice(0, 120));
+  const s = TX((await con([MIEMBRO_DRA], 'Nuevo')).json?.data) || '';
+  ok('… con el Miembro y sin país, los pasos de siempre (el ciclo no lo carga solo)', /Verifícate en la página/.test(s), s.slice(0, 120));
+  const n = TX((await con([], 'Nuevo 🇪🇸')).json?.data) || '';
+  ok('… y sin el Miembro, también', /Verifícate en la página/.test(n), n.slice(0, 120));
+}
+{
   // ⚠️ EL MISMO CASO PERO PARADO EN DRA: el mismo botón, sin prometerle que
   // lo mete (ya está adentro: la interacción vino de ahí).
   const r = await pedir({ type: 2, guild_id: G.DRA,

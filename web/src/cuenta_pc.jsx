@@ -76,7 +76,7 @@ const PALABRAS = [
   ['redes instagram tiktok youtube', 'perfil', ''], ['videos batallas', 'perfil', ''], ['fondo portada', 'fondos', ''],
   ['estilo de juego tag marco cartas emblemas looks', 'estilo', ''], ['crew invitaciones', 'gente', 'crew'],
   ['servidor representas', 'gente', 'servidor'], ['seguir siguiendo seguidores organizadores', 'gente', 'siguiendo'],
-  ['privacidad datos borrar ocultar comentarios dispositivo', 'privacidad', ''],
+  ['privacidad datos borrar ocultar comentarios dispositivo no publicar mis batallas grabar videos', 'privacidad', ''],
   ['perdí cuenta no soy yo país bandera video soporte ayuda', 'ayuda', 'algo-mal'], ['guía cómo funciona', 'ayuda', 'guia'],
   ['novedades changelog', 'ayuda', 'novedades'], ['introducción bienvenida', 'ayuda', 'introduccion'], ['términos', 'ayuda', 'legal'],
   ['racha nivel xp', 'resumen', ''],

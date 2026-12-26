@@ -103,6 +103,7 @@ const AVISOS = {
   '/api/avisos/dueno/crew': 'POST',
   // 🙈 «ocultar mi foto» (02/10/2026): en Mi cuenta → Privacidad. Ver `miFoto()` en bot/avisos.js
   '/api/avisos/mi-foto': 'POST',
+  '/api/avisos/mis-batallas': 'POST',
   // 👏 felicitar un logro de Publicaciones, y cuántos lleva cada uno (02/10/2026). Ver `validarAplauso()` en
   // bot/avisos.js: quién felicita lo dice Discord; qué publicación, el muro
   '/api/avisos/felicitar': 'POST',

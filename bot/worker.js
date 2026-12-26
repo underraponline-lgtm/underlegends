@@ -1399,7 +1399,7 @@ function dosPasos(o) {
     cuerpo: ['—',
       V.seccion('**1 · Verifícate en la página**\n-# Se desbloquea tu **Servidor**, la de cada servidor donde estás.' +
         (enDra ? '' : ' Si no estás en **Discord Rap Español**, la página te mete.'), V.enlace('Verificarme', URL_VERIFICAR)),
-      V.seccion('**2 · Cumple tu primera Tarea del Pase de rapero**\n-# Se desbloquea tu **Temporada**. Si todavía no jugaste, ' +
+      V.seccion('**2 · Cumple tu primera Tarea del Pase de rapero**\n-# Se desbloquea tu **Temporada**. Si todavía no competiste, ' +
         'sale con «—» y se llena con tu primer evento.', V.enlace('Ver el Pase', URL_PASE)),
       '—',
       '-# La **Competitiva** pide 10 eventos y la de **País**, 3 cruces nacionales y 3 internacionales (en un 1 contra 1 o en ' +
@@ -1408,6 +1408,28 @@ function dosPasos(o) {
 }
 const ANOTE_CORTO = '✍️ Ya te anoté: si Discord sabe tu país (bandera en tu apodo o un rol de país), quedas en la Lista en ' +
   'menos de una hora; si no, te lo pido en la página.';
+/**
+ * ✅ «YA ESTÁS VERIFICADO», A QUIEN EL CICLO TODAVÍA NO CARGÓ (26/12/2026, un ticket de DRA: se verificó 4:54 PM, el bot le dio
+ * el rol en el momento, y `/card` le siguió diciendo «Todavía no tienes tarjeta · 1. Verifícate» hasta las 5:25 PM; lo
+ * intentó «1000 veces» y el staff le contestó que no estaba verificado). `/card` miraba sólo KV, que lo escribe el ciclo;
+ * verificado es tener el Miembro de DRA (`VD.ROL_MIEMBRO`): en DRA viene en la interacción, y desde otro servidor se le
+ * pregunta a Discord una vez, con apuro (Discord espera 3 s): sin respuesta, lo de siempre.
+ */
+async function yaVerificado(i, env, uid) {
+  if (!uid) return false;
+  const suyo = String(i.guild_id || '') === VD.GUILD_DRA && i.member ? i.member : ((await aTiempo(miembroDra(env, VD.GUILD_DRA, uid), 1200, null)) || {}).miembro;
+  if (!suyo || !(suyo.roles || []).map(String).includes(VD.ROL_MIEMBRO)) return false;
+  // ⚠️ y con UN país: el Miembro sin país (los hay de antes) no lo carga el ciclo solo, y «en unos minutos» sería mentira
+  let porton = null;
+  try { porton = VW.porton(JSON.parse((await env.KV.get('meta')) || '{}').porton); } catch (e) { porton = null; }
+  return diagnostico(suyo, porton).paises.length === 1;
+}
+function enCamino(que) {
+  return ficha({ fam: 'cartas', titulo: 'Ya estás verificado ✅', sub: 'No tienes que hacer nada más.',
+    cuerpo: ['El bot te está cargando: ' + que + ' en unos minutos, y a veces tarda hasta una hora. Prueba de nuevo en un rato.', '—',
+      V.seccion('**Mientras tanto: tu primera Tarea del Pase de rapero**\n-# Con ella se desbloquea tu **Temporada**.', V.enlace('Ver el Pase', URL_PASE))],
+    filas: [[botonEventos()]] });
+}
 /** Lo que no puede esperar al objeto dormido (~4 s en frío): lo que llegue antes de `ms`, o `siNo`. Lo que no llegó sigue
  *  en el fondo (y despierta al objeto para lo que viene). */
 const aTiempo = (p, ms, siNo) => Promise.race([Promise.resolve(p).catch(() => siNo),
@@ -3224,7 +3246,7 @@ const AYUDA = {
     '(las últimas 5) y **tu mejor noche**, con a quién le ganaste.',
     '',
     'Con `quien:` ves el de otra persona. Abajo, **Vitrina** y **Cartas** cambian en el mismo mensaje, y «Abrir en la página» ' +
-    'te lleva al perfil entero. Si jugaste hace poco, la imagen se pone al día sola en uno o dos minutos.',
+    'te lleva al perfil entero. Si competiste hace poco, la imagen se pone al día sola en uno o dos minutos.',
   ].join('\n'),
   vitrina: () => [
     '## `/vitrina` — tus trofeos, en una imagen',
@@ -5105,6 +5127,7 @@ const COMANDOS = {
         // ya está en DRA con su país: `bot/autoverificar.py` le da el
         // Miembro solo (#9 de Dlx). Para el resto sigue siendo suyo.
         if (cargado) {
+          if (await yaVerificado(i, env, yo)) return responderV2(RESPONDE.MENSAJE, enCamino('tu tarjeta de **Servidor** sale'));
           // 🔑 DESDE LAS LIBRES (29/09/2026) NO TODO ES VERIFICARSE: quien
           // está en la Lista y todavía no jugó tiene la Temporada y la
           // Servidor en cuanto juegue. Verificarse es para las otras dos.
@@ -5116,9 +5139,10 @@ const COMANDOS = {
         }
         const d = datosDe(i, yo);
         anotar(env, ctx, yo, d.nick, d.user, d.glob, i.guild_id, 'yo');
+        if (await yaVerificado(i, env, yo)) return responderV2(RESPONDE.MENSAJE, enCamino('tu tarjeta de **Servidor** sale'));
         return responderV2(RESPONDE.MENSAJE, dosPasos({ aqui: aquiEs(i.guild_id), titulo: 'Todavía no tienes tarjeta',
           sub: 'Se consiguen en dos pasos, y los dos son tuyos.', eventos: true,
-          nota: ANOTE_CORTO + ' ¿Jugaste con otro nombre? Búscate en la página.' }));
+          nota: ANOTE_CORTO + ' ¿Competiste con otro nombre? Búscate en la página.' }));
       }
     }
     const [crudo, meta] = await Promise.all([
@@ -5228,6 +5252,7 @@ const COMANDOS = {
       if (!pedido) {
         const d = datosDe(i, idDe(i));
         anotar(env, ctx, idDe(i), d.nick, d.user, d.glob, i.guild_id, 'yo');
+        if (await yaVerificado(i, env, idDe(i))) return responderV2(RESPONDE.MENSAJE, enCamino('tu tarjeta sale'));
         return responderV2(RESPONDE.MENSAJE, dosPasos({ aqui: aquiEs(i.guild_id), titulo: 'Todavía no tienes tarjeta',
           sub: 'Para un versus hace falta la tuya: se consigue en dos pasos, y los dos son tuyos.', eventos: true, nota: ANOTE_CORTO }));
       }
@@ -6333,7 +6358,7 @@ export default {
         }
         const tn = tuNotaNoche(f, yo);
         if (!tn) {
-          return aviso(`🎯 No te encuentro en **${mdNoche(f.t)}**. Si jugaste, puede que tu cuenta no esté vinculada: usa **\`/vincular\`**. Las notas de todos están en **La llave**.`, llave);
+          return aviso(`🎯 No te encuentro en **${mdNoche(f.t)}**. Si competiste, puede que tu cuenta no esté vinculada: usa **\`/vincular\`**. Las notas de todos están en **La llave**.`, llave);
         }
         return aviso(tn.texto, tn.botones);
       }

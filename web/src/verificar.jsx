@@ -97,7 +97,7 @@ export function PaginaVerificar({ liga, dc }) {
   const v = useVerif();
   // ¿todavía no empezó? Las condiciones de la primera caja de `Verificar` (cuenta.jsx): si cambian allá, cambian acá
   const listo = (dc && dc.rapero) || (v && v.listo);
-  const inicio = !listo && !(v && v.olvido) && (!v || (v.cargando && !v.enDra));
+  const inicio = !listo && !(!v && W.verifHecha && W.verifHecha()) && !(v && v.olvido) && (!v || (v.cargando && !v.enDra));
   return (
     <div className="vf">
       <div className="escena vf-esc" style={{ '--mo-c': '#29B298', '--mo-o': 0.9, '--mo-c2': '#E41373' }}>
