@@ -169,6 +169,8 @@ if (!DatabaseSync) {
     if (b[q]) await CARTAS.put(b[q].k, Uint8Array.from({ length: b[q].s }, (_, i) => i % 251));
   }
   // el registro: lo que tiene sólo la clave pasa por la puerta del Worker; el objeto lo guarda
+  // como la pide el robot de videos: GET, sin cuerpo
+  const listaNo = async () => (await o.fetch(new Request('https://avisos/batallas-no-ciclo'))).json();
   const pedirO = async (ruta, cuerpo) => (await o.fetch(new Request('https://avisos/' + ruta, { method: 'POST', body: JSON.stringify(cuerpo) }))).json();
   let r = await pedirO('grabados-registrar', CASOS.registro);
   ok(r.ok && r.batallas === 2 && r.partes === 2 && !r.foro, 'el objeto guarda el evento (y el foro está apagado: no publica)', JSON.stringify(r));
@@ -300,7 +302,7 @@ if (!DatabaseSync) {
   await pedirO('grabados-registrar', CASOS.registro);
   const de = CASOS.registro.batallas[0].ids[0], suyas = CASOS.registro.batallas.map((b) => b.ids.includes(de));
   ok((await pedirO('mis-batallas', { quien: de })).no === false, '🙈 de entrada: se publican');
-  ok((await pedirO('mis-batallas', { quien: de, no: true })).no === true && JSON.stringify(await pedirO('batallas-no-ciclo', {})) === JSON.stringify({ v: 1, ids: [de] }),
+  ok((await pedirO('mis-batallas', { quien: de, no: true })).no === true && JSON.stringify(await listaNo()) === JSON.stringify({ v: 1, ids: [de] }),
     '🙈 encendido: queda guardado, y en la lista del motor');
   l = await L(X);
   ok(l.batallas.every((b, i) => (suyas[i] ? b.nivel === 'cerrada' && b.no === 'privada' : b.nivel !== 'cerrada')) && !l.evento && !l.mejor && !l.partes.length,
@@ -310,7 +312,7 @@ if (!DatabaseSync) {
   ok(!GR.nostalgia(o, AHORA).batallas.some((b) => b.ids.includes(de)), '🙈 «¿Te acuerdas?» no las usa');
   ok(GR.resumen(o, { lls: [CASOS.registro.ll], quien: X }, AHORA).eventos.every((e) => e.n === suyas.filter((x) => !x).length), '🙈 ni se cuentan en «Eventos grabados»');
   ok((await pedirO('mis-batallas', { quien: 'x', no: true })).error, '🙈 sin una cuenta de verdad: no');
-  ok((await pedirO('mis-batallas', { quien: de, no: false })).no === false && !(await pedirO('batallas-no-ciclo', {})).ids.length, '🙈 apagado: vuelve todo');
+  ok((await pedirO('mis-batallas', { quien: de, no: false })).no === false && !(await listaNo()).ids.length, '🙈 apagado: vuelve todo');
 
   // olvidarme y mudar la cuenta
   for (const b of CASOS.registro.batallas) for (const q of ['entera', 'previa', 'det', 'detp']) if (b[q]) await CARTAS.put(b[q].k, new Uint8Array(10));

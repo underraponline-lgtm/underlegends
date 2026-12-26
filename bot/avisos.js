@@ -12988,6 +12988,8 @@ export class Avisos {
         return p ? json(p, 200, 0) : json({ error: 'sin pesos', version: 'formula' }, 404);
       }
       if (ruta === '/jurado-datos') return json(JUR.datos(this), 200, 0);
+      // 🙈 el robot la pide con GET, sin cuerpo: va antes de leer el JSON (contestaba 400, 26/12/2026)
+      if (ruta === '/batallas-no-ciclo') return json({ v: 1, ids: GR.noPublicar(this) });
       if (ruta === '/veredictos-canales') return json({ lista: (this.leer('canales') || {}).veredictos || [] }, 200, 0);
       // 🗳️ CADA VERSIÓN de cada mensaje de #veredictos de las últimas 12 h (Dlx, 26/10/2026: «pensé que ya habías
       // añadido una función para que el bot detecte esos veredictos»): la escucha en vivo las guardaba, pero el ciclo leía
@@ -13312,7 +13314,6 @@ export class Avisos {
       if (ruta === '/sv-elegido') return json({ sv: this.svElegido(String(d.quien || '')) });
       if (ruta === '/mi-foto') return await this.miFoto(d);
       if (ruta === '/mis-batallas') { const r = GR.misBatallas(this, d); return json(r, r.estado || 200); }
-      if (ruta === '/batallas-no-ciclo') return json({ v: 1, ids: GR.noPublicar(this) });
       if (ruta.startsWith('/sesion/')) return await this.sesion(ruta, d);
       if (ruta === '/uso') return this.usoAnotar(d);
       if (ruta === '/semanal') {
