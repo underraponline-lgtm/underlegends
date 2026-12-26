@@ -5986,6 +5986,28 @@ function LlavesCambiadas({ C }) {
 // ID) y cada fila de `servidores` trae su guild, si el bot está y en qué listas del código falta (`herramientas/socios.py`).
 // El grabador entra a todo socio con una llave en juego o un evento anunciado; a FFA, siempre (grabador/index.js). El VS en
 // vivo, con la misma regla que «Bot en vivo» de la tabla de abajo. Lo mismo, en docs/servidores.md. Sólo el owner
+// 🔗 «Entrar» (26/12/2026, Dlx: «yo siempre debería tener acceso a los servidores donde está el bot»): la invitación se pide al
+// tocar. La pestaña se abre antes de pedirla, porque después de una espera el navegador la bloquea; si igual la bloqueó, queda el link
+function EntrarServidor({ g, n }) {
+  const [url, setUrl] = useState('');
+  const [msg, setMsg] = useState('');
+  const [ocup, setOcup] = useState(false);
+  const ir = async () => {
+    setOcup(true); setMsg('');
+    const w = window.open('', '_blank');
+    if (w) w.opener = null;
+    try {
+      const r = await fetch('/api/avisos/dueno-invita', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ g }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !/^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/.test(j.url || '')) throw new Error(r.status === 401 ? 'la sesión venció: entra de nuevo' : j.error || 'no contestó');
+      setUrl(j.url);
+      if (w) w.location.href = j.url;
+    } catch (e) { if (w) w.close(); setMsg(e.message); }
+    setOcup(false);
+  };
+  if (url) return <a href={url} target="_blank" rel="noopener noreferrer">{url.replace('https://', '')} ↗</a>;
+  return <><button type="button" className="db-link" disabled={ocup} aria-label={'Entrar a ' + n} onClick={ir}>{ocup ? 'Buscando…' : 'Entrar'}</button>{msg ? <small role="status"> {msg}</small> : null}</>;
+}
 function ListaServidores({ T, aj, chat }) {
   const [q, setQ] = useState('');
   const filas = (T && T.servidores) || [];
@@ -6027,12 +6049,13 @@ function ListaServidores({ T, aj, chat }) {
       <h4 className="db-sub">Todos donde está el bot · {nGuilds.length}</h4>
       {guilds.length ? (
         <div className="dz-tabla"><table>
-          <thead><tr><th scope="col">Servidor</th><th scope="col">ID</th><th scope="col">Socio</th><th scope="col">Miembros</th></tr></thead>
+          <thead><tr><th scope="col">Servidor</th><th scope="col">ID</th><th scope="col">Socio</th><th scope="col">Miembros</th><th scope="col">Invitación</th></tr></thead>
           <tbody>{nGuilds.map((x) => (
             <tr key={x.g}>
               <td>{x.n}</td><td><code>{x.g}</code></td>
               <td>{x.sv ? <b>{siglaDe(x.sv)} · Tier {fila(x).tier || '¿?'}</b> : x.ids ? 'No: sólo para sacar IDs' : <span className="db-est ojo">No es socio</span>}</td>
               <td>{num(x.m)}</td>
+              <td><EntrarServidor g={x.g} n={x.n} /></td>
             </tr>))}</tbody>
         </table></div>) : <p className="db-tx">Llega en la próxima vuelta del ciclo, con el objeto nuevo.</p>}
       <h4 className="db-sub">Los que no son socios (randoms) · {randoms.length}</h4>

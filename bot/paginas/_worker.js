@@ -212,6 +212,8 @@ const AVISOS = {
   '/api/avisos/aqui': 'POST', '/api/avisos/dueno-ahora': 'POST',
   // 👣 qué lleva a qué y el camino de una persona, sólo para Dlx (25/12/2026)
   '/api/avisos/dueno-pasos': 'POST',
+  // 🔗 la invitación a un servidor donde está el bot, sólo para Dlx (26/12/2026)
+  '/api/avisos/dueno-invita': 'POST',
   // 🧭 el tutorial (12/10/2026): qué vio un navegador, sin nada de nadie. Ver `tutorial()` en bot/avisos.js
   '/api/avisos/tutorial': 'POST',
   // 📊 qué secciones se abren (12/10/2026): una por navegador y por día. Ver `seccion()` en bot/avisos.js

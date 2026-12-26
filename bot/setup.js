@@ -1410,6 +1410,27 @@ export async function invitacionPara(env, gid, info = {}) {
   return '';
 }
 
+/** 🔗 `POST /avisos/dueno-invita` `{g}`: la invitación de un servidor donde está el bot, para que Dlx entre desde su Dashboard
+ *  (26/12/2026: «yo siempre debería tener acceso a los servidores donde está el bot»). Sólo su cuenta: `quien` es quien dice
+ *  la sesión, no el pedido. Se busca recién al tocarla, así no hay una lista de invitaciones guardada en ningún lado. */
+export async function invitaDueno(req, env, quienPide) {
+  const di = (o, estado = 200) => new Response(JSON.stringify(o), { status: estado, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  if (req.method !== 'POST') return di({ error: 'no existe' }, 404);
+  const crudo = await req.text();
+  let d = null;
+  try { d = crudo.length > 512 ? null : JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+  const g = String((d && typeof d === 'object' && d.g) || '');
+  if (!/^\d{15,22}$/.test(g)) return di({ error: 'faltan datos' }, 400);
+  const q = await quienPide(req, env, {});
+  if (!q.id) return di({ error: q.error }, q.estado);
+  if (q.id !== DUENO) return di({ error: 'no' }, 403);
+  const r = await dc(env, `/guilds/${g}`);
+  if (r.status === 429) return di({ error: 'Discord está ocupado: prueba en un minuto' }, 503);
+  if (!r.ok) return di({ error: 'el bot no está en ese servidor' }, 404);
+  const url = await invitacionPara(env, g, await r.json());
+  return url ? di({ url }) : di({ error: 'el bot no tiene permiso para invitar ahí: pídesela al dueño' }, 409);
+}
+
 /** 🤖 AGREGARON EL BOT A UN SERVIDOR (19/11/2026): el `APPLICATION_AUTHORIZED` que Discord le manda a
  *  `/eventos-discord` (ver `eventosDiscord()` en worker.js), con `data` = `{integration_type, user, guild}`.
  *  ⚠️ UNA VEZ POR SERVIDOR CADA 6 HORAS (`llego:<gid>` en KV): quien saca y vuelve a poner el bot probando permisos no

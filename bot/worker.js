@@ -5987,6 +5987,8 @@ export default {
       } });
     }
     if (camino === '/avisos/numeral') return numeralPagina(req, env);
+    // 🔗 la invitación a un servidor donde está el bot, sólo para Dlx (26/12/2026). Ver `invitaDueno()` en bot/setup.js
+    if (camino === '/avisos/dueno-invita') return SU.invitaDueno(req, env, quienPide);
     if (camino === '/avisos/apodo') return apodoPagina(req, env);
     if (camino.startsWith('/avisos/')) {
       const ra = await rutaAvisos(req, env, camino);

@@ -541,5 +541,39 @@ if (!DatabaseSync) {
     'sin invitación (o una que no es de Discord), sin botón; sin dueño, sin la línea');
 }
 
+// 🔗 «Entrar» del Dashboard (26/12/2026): la invitación a un servidor donde está el bot, sólo para la cuenta de Dlx
+{
+  const f0 = globalThis.fetch;
+  const vistos = [];
+  let guild = 200, inv = 200, nueva = 200;
+  globalThis.fetch = async (u, op = {}) => {
+    const r = String(u).split('/api/v10')[1] || String(u);
+    vistos.push((op.method || 'GET') + ' ' + r);
+    if (/^\/guilds\/\d+$/.test(r)) return new Response(JSON.stringify({ rules_channel_id: '1700000000000000009' }), { status: guild });
+    if (/^\/guilds\/\d+\/invites$/.test(r)) return new Response(JSON.stringify(inv === 200 ? [{ code: 'vence1', max_age: 60, max_uses: 0 }, { code: 'fija22', max_age: 0, max_uses: 0 }] : {}), { status: inv });
+    return new Response(JSON.stringify({ code: 'nueva3' }), { status: nueva });
+  };
+  const G = '1575253697167106189';
+  const pide = async (cuerpo, quien, metodo = 'POST') => {
+    const r = await SU.invitaDueno(new Request('https://x/avisos/dueno-invita', metodo === 'GET' ? {} : { method: metodo, body: cuerpo }),
+      { DISCORD_TOKEN: 'x' }, async () => (quien ? { id: quien } : { error: 'sin_sesion', estado: 401 }));
+    return [r.status, await r.json()];
+  };
+  const cuerpo = JSON.stringify({ g: G });
+  const no = [await pide(cuerpo, ''), await pide(cuerpo, '222222222222222222'), await pide('{"g":"1/../2"}', A.DUENO), await pide('{mal', A.DUENO), await pide('', A.DUENO, 'GET')].map((x) => x[0]);
+  ok(no.join() === '401,403,400,400,404' && vistos.length === 0, 'sin sesión, otra cuenta o un ID raro: nada, y a Discord ni se le pregunta', no.join() + ' ' + vistos);
+  const [e1, j1] = await pide(cuerpo, A.DUENO);
+  ok(e1 === 200 && j1.url === 'https://discord.gg/fija22' && !vistos.some((x) => x.startsWith('POST')), 'el owner recibe la que no vence, sin crear otra', JSON.stringify(j1));
+  inv = 403;
+  const [e2, j2] = await pide(cuerpo, A.DUENO);
+  ok(e2 === 200 && j2.url === 'https://discord.gg/nueva3', 'sin permiso para verlas, crea una', JSON.stringify(j2));
+  nueva = 403;
+  const [e3, j3] = await pide(cuerpo, A.DUENO);
+  guild = 404;
+  const [e4] = await pide(cuerpo, A.DUENO);
+  ok(e3 === 409 && !j3.url && j3.error && e4 === 404, 'si no puede invitar, o ya no está ahí, lo dice', e3 + ' ' + e4);
+  globalThis.fetch = f0;
+}
+
 console.log(`\n  🧭 /setup: ${bien} bien${mal ? ' · ' + mal + ' mal' : ''}\n`);
 process.exit(mal ? 1 : 0);
