@@ -1,7 +1,38 @@
 {
  "_leeme": "✅ EL CHECK DE LAS INSCRIPCIONES (grabador/check_insc.js; Dlx, 25/12/2026): ULAYA pone un sello en cada inscripción nueva: el que brilla si todos los anotados están verificados, el gris y quieto si no (o si no se sabe quién es). A MANO: `prendida` en true lo prende; se commitea y en unos 5 a 10 minutos vale, sin reiniciar nada. Sólo `true` prende, y sin los dos emojis o sin servidores queda apagado igual. `servidores`: guild y sigla de los que lo tienen. `emojis`: `nombre:id`, los que imprime `python herramientas/emojis_check.py --aplicar`. `canales`: IDs de canales que cuentan aunque no se llamen «inscripciones» (las competencias de DRA). Para sacarlo del todo, CHECK_INSC=0 en Railway.",
- "prendida": false,
- "servidores": {},
- "canales": [],
- "emojis": { "verificado": "", "anotado": "" }
+ "prendida": true,
+ "servidores": {
+  "841017460341604382": "DRA",
+  "1468472442925092958": "FFA",
+  "492346406976356374": "SNK",
+  "838593179187544064": "FRZ",
+  "1467763447117778989": "URB",
+  "1367688812892913774": "FFS",
+  "1469009547971526659": "DDF",
+  "765045834647339038": "LCW",
+  "1283205153624952975": "FVS",
+  "1489848581203689535": "FDS",
+  "1558611504046153750": "LKR",
+  "1074328197400887388": "CYH",
+  "1443770831598649528": "DDS",
+  "1513624656538636459": "CEU",
+  "1300152346189496330": "DNW",
+  "1558593868587339868": "WOF",
+  "1538596086644736041": "UFL",
+  "1343820906358771798": "SGR"
+ },
+ "canales": [
+  "1501079748049240085",
+  "1501079800985554994",
+  "1501079814084493342",
+  "1501086026729521202",
+  "1516285712805265519",
+  "1576340209916838039",
+  "1394903813605032018",
+  "1540440593262714911"
+ ],
+ "emojis": {
+  "verificado": "ul_verificado:1586221526208880783",
+  "anotado": "ul_anotado:1586221531414139050"
+ }
 }
