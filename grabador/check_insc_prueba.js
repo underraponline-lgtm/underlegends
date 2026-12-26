@@ -53,11 +53,12 @@ ok(!C.ajustes(null).prendida && !C.ajustes({ ...SI, prendida: 'true' }).prendida
 console.log('\nel camino entero, con un Discord de mentira\n');
 let reloj = Date.UTC(2026, 11, 25, 20), pedidos = [], cfg = SI, falla = 0, historial = [];
 const miembros = new Set();
+let puestas = [], VISTOS = { vistos: { zorrillo: ['2026-10-01', 'FFA'] } }, ULTIMA = { cuentas: { [ANA]: '2026-12-20', [CARO]: '2026-10-01' } };
 let premium = [], worker = 'bien', preguntas = [];
 const pedir = async (url, op = {}) => {
   const u = String(url), metodo = op.method || 'GET';
   const J = (x, status = 200) => new Response(JSON.stringify(x), { status });
-  if (u.includes('/datos/')) return J({ 'check_insc.json': cfg, 'padron.json': PADRON, 'akas.json': AKAS, 'inscritos_hist.json': HIST, 'verificados.json': VER }[u.split('/').pop()]);
+  if (u.includes('/datos/')) return J({ 'check_insc.json': cfg, 'padron.json': PADRON, 'akas.json': AKAS, 'inscritos_hist.json': HIST, 'verificados.json': VER, 'vistos.json': VISTOS, 'ultima_vez.json': ULTIMA }[u.split('/').pop()]);
   if (u.endsWith('/avisos/premium-ciclo')) {
     preguntas.push({ clave: op.headers['x-lg-ciclo'], ids: JSON.parse(op.body).ids });
     if (worker === 'caido') throw new Error('sin red');
@@ -67,6 +68,7 @@ const pedir = async (url, op = {}) => {
   if (u.includes('/members/')) { const id = u.split('/').pop(); return miembros.has(id) ? J({ roles: [ROL] }) : id === BETO ? J({ roles: [] }) : J({ code: 10007 }, 404); }
   if (u.includes('/reactions/')) return falla ? J({ code: falla }, falla === 10008 ? 404 : 403) : new Response(null, { status: 204 });
   if (u.includes('/messages?')) return J(historial);
+  if (/\/messages\/\d+$/.test(u)) return J({ reactions: puestas });
   return J({});
 };
 const canal = { id: CANAL, name: 'inscripciones', type: 0, permissionsFor: () => ({ has: () => true }) };
@@ -158,6 +160,32 @@ ok(K.pend.size === 0, 'al reiniciar: el que ya tiene la corona no espera nada');
 ok(JSON.stringify(await K.contestar(msj('mi check?', ANA))).includes('Pase Premium') && [C.TXT_CHECK, C.TXT_CHECK_VERIFICADO].every((t) => t.includes(C.TXT_PREMIUM) && !/compra|consíguelo|suscr/i.test(t)),
   'y ULAYA lo explica en una frase, sin vender');
 miembros.clear(); historial = [];
+
+console.log('\nla marca extra: nuevo, regresa, suplente\n');
+const MA = { nuevo: 'ul_nuevo:940000000000000005', regresa: 'ul_regresa:940000000000000006', suplente: 'ul_suplente:940000000000000007' };
+const OTRO = '700000000000000010', que = () => Object.keys(MA).filter((k) => reac().some((x) => x.startsWith('PUT') && x.includes(MA[k]))).join('+') + '/' + reac().length;
+const mando = { member: { permissions: { has: () => true } } };
+premium = []; cfg = SI; K = await nueva();
+await K.recibir(msj('Fulano 🇵🇪', OTRO));
+ok(que() === '/1' && !JSON.stringify(await K.contestar(msj('mi check?', ANA))).includes('otras marcas'), 'sin esos emojis en el interruptor: todo como antes');
+cfg = { ...SI, emojis: { ...E, ...MA } }; K = await nueva();
+await K.recibir(msj('Fulano 🇵🇪', OTRO)); ok(que() === 'nuevo/2' && reac()[0].includes(E.anotado), 'nunca se anotó ni compitió: el sello y la estrella', que());
+pedidos = []; await K.recibir(msj('Fulano 🇵🇪', OTRO)); ok(que() === '/1', 'y la segunda vez ya no es nuevo', que());
+pedidos = []; await K.recibir(msj('Rayana 🇦🇷', ANA)); ok(que() === '/1', 'compitió hace seis días aunque no se anotara: ni nuevo ni regresa', que());
+pedidos = []; await K.recibir(msj('Karontte 🇨🇱', CARO)); ok(que() === 'regresa/2', 'más de 45 días sin aparecer: regresa', que());
+pedidos = []; await K.recibir(msj('Mengano 🇵🇪', DARIO)); ok(que() === '/1', 'quien escribe ya se anotó antes y el nombre no se conoce: no se adivina', que());
+pedidos = []; await K.recibir(msj('Zorrillo7 🇵🇪', OTRO)); ok(que() === '/1', 'un nombre que ya compitió, de una cuenta que no se conoce: tampoco', que());
+pedidos = []; await K.recibir(msj('Perengano 🇵🇪 (me pidió)', OTRO)); ok(que() === '/1', 'anota a un amigo: no se marca', que());
+pedidos = []; m = msj('Suplente Karontte 🇨🇱', CARO); await K.recibir(m); ok(que() === 'suplente/2', 'escribe «suplente»: el boleto, y no otra', que());
+pedidos = []; puestas = [{ me: true, count: 1, emoji: { id: '940000000000000007', name: 'ul_suplente' } }]; await K.suplentes(); ok(!reac().length && K.sup.size === 1, 'sin el ✅ del organizador, el boleto se queda');
+puestas.push({ me: false, count: 1, emoji: { id: null, name: '✅' } }); await K.suplentes();
+ok(reac().length === 1 && reac()[0].startsWith('DELETE') && reac()[0].includes(MA.suplente) && !K.sup.size, 'le dieron su cupo: el boleto se va', reac().join());
+pedidos = []; await K.recibir(msj('CUPOS LLENOS, SUPLENTES ABAJO', BETO)); await K.recibir(msj('Rayana 🇦🇷', ANA)); ok(que() === '/1', '«cupos llenos» de cualquiera no cuenta', que());
+pedidos = []; await K.recibir(msj('CUPOS LLENOS, SUPLENTES ABAJO', BETO, mando)); await K.recibir(msj('Rayana 🇦🇷', ANA)); ok(que() === 'suplente/2', 'el staff avisa que se llenaron: los que siguen, suplentes', que());
+pedidos = []; await K.recibir(msj('INSCRIPCIONES ABIERTAS', BETO, mando)); await K.recibir(msj('Rayana 🇦🇷', ANA)); ok(que() === '/1', 'y con el evento siguiente se acaba', que());
+ok(/primera vez.*vuelve.*suplente/.test(JSON.stringify(await K.contestar(msj('mi check?', ANA)))), 'ULAYA explica las tres');
+VISTOS = null; K = await nueva(); await K.recibir(msj('Fulano 🇵🇪', OTRO)); ok(que() === '/1', 'si falta uno de los archivos: el sello sigue, y no se marca a nadie de nuevo', que());
+VISTOS = { vistos: {} }; cfg = SI; pedidos = [];
 
 cfg = { ...SI, prendida: false }; K = await nueva();
 ok(await K.recibir(msj('Rayana 🇦🇷', ANA)) === '' && !pedidos.length && await K.contestar(msj('mi check', ANA)) === null, 'apagado: ni una llamada a Discord, ni una respuesta');
