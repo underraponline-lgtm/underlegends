@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-26T19:11:26Z",
+ "cuando": "2026-12-26T20:42:21Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 195.6,
+ "dur_s": 969.6,
  "pasos": [
   {
    "n": "2f",
@@ -15,55 +15,73 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.1
+   "s": 1.0
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.5
+   "s": 0.4
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 17.8
+   "s": 20.1
+  },
+  {
+   "n": "4",
+   "que": "las caras, desde R2",
+   "ok": true,
+   "s": 22.8
+  },
+  {
+   "n": "5",
+   "que": "tanda 1 de 1 · 26 persona(s)",
+   "ok": true,
+   "s": 779.1
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 174.2
+   "s": 80.2
+  },
+  {
+   "n": "6",
+   "que": "refrescar KV",
+   "ok": true,
+   "s": 64.4
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "843",
-  "nombre": "HEINEKEN FREE",
-  "sv": "FFA",
-  "dia": "2026-12-25"
+  "n": "844",
+  "nombre": "BDM TRICOLOR",
+  "sv": "LKR",
+  "dia": "2026-12-20"
  },
  "cuotas": {
   "kv": {
-   "write": 484,
-   "read": 38455
+   "write": 530,
+   "read": 43794
   },
   "objeto": {
-   "leidas": 3296509,
-   "escritas": 52126,
-   "pedidos": 26023
+   "leidas": 3627039,
+   "escritas": 58204,
+   "pedidos": 28647
   },
   "worker": {
-   "pedidos": 27260,
+   "pedidos": 27942,
    "errores": 0,
-   "sub": 33799,
+   "sub": 34573,
    "cortados": 0,
    "p50_ms": 1.03,
-   "p99_ms": 16.4,
+   "p99_ms": 16.67,
    "cpu": {
-    "total": 60722,
-    "objeto_10": 2833,
-    "worker_10": 1247
+    "total": 62111,
+    "objeto_10": 2886,
+    "worker_10": 1273
    }
   },
   "r2": {
