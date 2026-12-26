@@ -90606,7 +90606,7 @@
   ],
   "n": 842,
   "nombre": "SNAKE NAVIRAP",
-  "participantes": 14,
+  "participantes": 12,
   "rondas": [
    {
     "b": [
@@ -90617,7 +90617,7 @@
        "Tamin"
       ],
       "Juanpa, MCO",
-      "triple (3 bandas, pasan 2); también pasa: MCO 🇦🇷; Revivido: Juanpa 🇨🇴"
+      "triple (3 bandas, pasan 2); también pasa: MCO 🇦🇷; Drafteado: Juanpa 🇨🇴"
      ],
      [
       [
@@ -90644,7 +90644,7 @@
        "Lizeninn"
       ],
       "MCNadie, Soulb",
-      "triple (3 bandas, pasan 2); también pasa: SOULB; Revivido: MCNADIE🇦🇷"
+      "triple (3 bandas, pasan 2); también pasa: SOULB; Drafteado: MCNADIE🇦🇷"
      ]
     ],
     "r": "Cuartos"
@@ -90674,10 +90674,10 @@
     "b": [
      [
       [
-       "masino prosu, Juanpa",
-       "colesito lord, MCNadie"
+       "Masino, Prosu, Juanpa",
+       "Colesito, Lord Viruzz, MCNadie"
       ],
-      "masino prosu, Juanpa",
+      "Masino, Prosu, Juanpa",
       ""
      ]
     ],
@@ -90687,28 +90687,28 @@
   "sv": "SR",
   "tabla": [
    [
-    "masino prosu",
-    "Campeón",
-    3750
-   ],
-   [
     "Juanpa",
     "Campeón",
-    3625
+    4250
    ],
    [
     "MCNadie",
     "Subcampeón",
-    3000
+    3416
    ],
    [
-    "colesito lord",
-    "Subcampeón",
+    "Masino",
+    "Campeón",
+    2500
+   ],
+   [
+    "Prosu",
+    "Campeón",
     2500
    ],
    [
     "Colesito",
-    "Semifinal",
+    "Subcampeón",
     2000
    ],
    [
@@ -90718,21 +90718,11 @@
    ],
    [
     "Lord Viruzz",
-    "Semifinal",
+    "Subcampeón",
     2000
    ],
    [
     "MCO",
-    "Semifinal",
-    2000
-   ],
-   [
-    "Masino",
-    "Semifinal",
-    2000
-   ],
-   [
-    "Prosu",
     "Semifinal",
     2000
    ],

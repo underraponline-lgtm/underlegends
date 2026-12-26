@@ -451,7 +451,6 @@
   [835, "Matito NAVIDAD CUP", "UFLUC", "24/12", 19, "16+", "✅"],
   [837, "__ Persephone Hades __", "FFA", "24/12", 9, "8-15", "✅"],
   [841, "PUERTAS TORCIDAS Sorteo de Duplas", "WOF", "25/12", 8, "8-15", "✅"],
-  [842, "SNAKE NAVIRAP", "SR", "25/12", 14, "8-15", "✅"],
   [843, "HEINEKEN FREE", "FFA", "25/12", 22, "16+", "✅"],
   [695, "(sin titulo)", "DDS", "05/10", 4, "4-7", "✅"],
   [487, "__ FREESTYLE LEAGUE __", "FFA", "19/10", 9, "8-15", "✅"],
@@ -472,6 +471,7 @@
   [780, "El torneo de Carlos", "FVS", "11/12", 13, "8-15", "✅"],
   [803, "DISCORD TIENE LETRA BORN AGAIN IV", "FFA", "16/12", 22, "16+", "✅"],
   [826, "Opening Especial Pashion 5", "ACAD", "18/12", 9, "8-15", "✅"],
-  [840, "dragon fire SHONEN VERSE BATTLES fire dragon", "FFA", "25/12", 16, "16+", "✅"]
+  [840, "dragon fire SHONEN VERSE BATTLES fire dragon", "FFA", "25/12", 16, "16+", "✅"],
+  [842, "SNAKE NAVIRAP", "SR", "25/12", 12, "8-15", "✅"]
  ]
 }
