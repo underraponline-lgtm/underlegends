@@ -178,6 +178,7 @@ _MARCADOR = re.compile(r'^(?:ganador|perdedor|gan|semifinalista|finalista)\b.{0,
 
 _CUPO = re.compile(r'\b(?:(?:le|te|les) (?:damos|doy|vamos a dar|voy a dar|dio|dieron|cedo|cede|cedio|regalo|regala|regalan)|doy|cedo|cede|dejo|deja|regalo)\b'
                    r'(?:\s+\w+){0,3}?\s+(?:el|mi|su|tu|un|este|ese) (?:cupo|puesto|lugar|pase)\b(.*)$')
+_PODIO = re.compile(r'\b(?:primer|segundo|tercer|cuarto|1er|2do|3er|4to|quien es el)\w* (?:y \w+ )?(?:puesto|lugar)\b')
 _CUPO_ES = re.compile(r'\b(?:el|ese|este|su) (?:cupo|puesto|lugar) (?:es|va|queda|se lo (?:damos|doy|lleva)) (?:para|a|con)?(.*)$')
 _CAMBIA = re.compile(r'\b(?:cambi(?:a|o|en|ar|amos|e)|reemplaz\w+|remplaz\w+|sustitu\w+)\b (?:a |al )?(.+?) (?:por|con) (.+)$')
 _EN_LUGAR = re.compile(r'^(.*)\b(?:en (?:lugar|vez|reemplazo) de|reemplaza(?: a)?|remplaza(?: a)?|entra por|va por|entra en lugar de)\b(.+)$')
@@ -324,10 +325,17 @@ def hechos(palabras, batallas=(), gente=None, hosts=(), llave=()):
                 continue
         # 🎟️ el cupo
         c = None if cond else (_CUPO.search(t) or _CUPO_ES.search(t))
+        # «le doy el puesto» del tercer puesto es el podio, no un cupo
+        if c and re.search(r'\b(?:puesto|lugar)\b', c.group(0)) and any(_PODIO.search(y['txt']) for y in fs[max(0, n - 12):n + 1] if i - y['i'] < 20):
+            continue
         if c:
             a, p, d = quien(c.group(c.lastindex or 1), llamada)
             otro, po, _d = quien(t[:c.start()] + ' ' + t[c.start():c.start(c.lastindex or 1)], llamada)
             a, p, otro = (a, p, otro) if a else (otro, po, '')
+            if p < .75:         # «te deja el cupo, dice»: sin un nombre claro no se sabe de quién
+                a, p = '', 0
+            if not a and not d:
+                continue
             out.append(_uno('cupo', a, i, base * (p if a else .4), de, b=otro if otro != a else '', duda=d or None))
             continue
         m = None if cond else _ENTRA.search(t)
@@ -337,7 +345,7 @@ def hechos(palabras, batallas=(), gente=None, hosts=(), llave=()):
                 out.append(_uno('reemplazo', a, i, base * p * .7, de))
                 continue
         # 📵 no contesta
-        if not cond and (_NO_ESTA.search(t) or _FALTA.search(t)) and len(t.split()) <= 14:
+        if not cond and (_NO_ESTA.search(t) or _FALTA.search(t)) and len(t.split()) <= 14 and not re.search(r'\bles? faltan?\b|\bfaltan? (?:un|una|uno|dos|tres|\d)\b', t):
             m = _FALTA.search(t)
             a, p, d = quien(m.group(1) if m else t, todos)
             if a and p >= .75:
@@ -350,6 +358,9 @@ def hechos(palabras, batallas=(), gente=None, hosts=(), llave=()):
         ant = fs[n - 1]['txt'] if n and i - fs[n - 1]['f'] < 4 and not fs[n - 1]['preg'] and not _VOTO.search(fs[n - 1]['txt']) else ''
         opciones = []
         for j in sorted((j for j, (d, h) in enumerate(vent) if d <= i <= h), key=lambda j: abs(i - bs[j]['hasta'])):
+            # 🎤 quien está batallando no da el veredicto de su batalla: «le gana el Fulano» es su rima
+            if x['q'] and any(x['q'] in map(str, l.get('ids') or []) for l in bs[j]['lados']):
+                continue
             lados = _alias(bs[j], gente)
             if len(lados) >= 2:
                 opciones.append((j,) + _ganador(t, ant, sig, lados, 0 <= i - cuenta <= CUENTA_S))
@@ -360,7 +371,20 @@ def hechos(palabras, batallas=(), gente=None, hosts=(), llave=()):
             out.append(_uno('gano', a, i, s, de, k=j, duda=d or None))
             if a and fuerza > .7:
                 cuenta = -99.0      # ya se dijo: el próximo nombre suelto es charla («hay, Maquiavelo»)
-    return _juntar(out)
+    return _juntar([h for h in out if not (h['t'] == 'no_contesta' and _llego(h, bs, gente))])
+
+
+def _llego(h, bs, gente):
+    """¿El que no contestaba rapeó después? Lo llaman, llega y no pasó nada: en FFA 25/11 fueron los cuatro. Si en su lado rapeó otra cuenta
+    (un suplente con el nombre de la llave) no llegó, y el hecho queda. Pura."""
+    for b in bs:
+        if b['hasta'] <= h['min'] * 60:
+            continue
+        for l in b['lados']:
+            if str(l.get('n')) == h['a']:
+                nombres = [x for k in l.get('ids') or [] for x in (gente or {}).get(str(k)) or []]
+                return not nombres or any(parecido(x, y) >= .62 for x in nombres for y in [h['a']] + list(l.get('alias') or [])[len(l.get('ids') or []):])
+    return False
 
 
 def _juntar(hs):
@@ -516,6 +540,14 @@ def _self_check():
     ok(veredicto(r, 0)[0] == 'Nunber' and veredicto(r, 0)[2], 'dos ganadores dichos: el último, con menos seguridad y el otro en contra', r)
     x = hechos(_w('Se la lleva Magmar.', 305, '9') + _w('Se la lleva Magmar, señores.', 309, '9'), B, G, hosts=['9'])
     ok(len(x) == 1 and x[0]['n'] == 2, 'dicho dos veces es un hecho, y más seguro', x)
+    ok(uno('Quién es el tercer puesto. MCX le doy el puesto.', 610) is None, '«le doy el puesto» del tercer puesto no es un cupo', H('Quién es el tercer puesto. MCX le doy el puesto.', 610))
+    ok(uno('Falta Yinn.', 390) is None and uno('Falta Yinn.', 700) == ('no_contesta', 'Yinn', ''),
+       'al que llaman, llega y rapea no es «no contesta»', H('Falta Yinn.', 390))
+    sup = [{'lados': [{'n': 'Andi', 'ids': ['2'], 'alias': ['Molusko']}, {'n': 'MCX', 'ids': ['3'], 'alias': ['MCX']}], 'desde': 100, 'hasta': 300}]
+    ok([h['t'] for h in hechos(_w('El Andi no está.', 60), sup, G)] == ['no_contesta'], 'si en su lado rapeó otra cuenta, no llegó: el hecho queda')
+    ok(H('Se la gana el Magmar en este beat.', 290, q='2') == [] and uno('Se la lleva Magmar.', 290) == ('gano', 'Makmar 🇻🇪', ''),
+       'la rima del que está batallando no es el veredicto', H('Se la gana el Magmar en este beat.', 290, q='2'))
+    ok(uno('Le falta una a Yinn.', 700) is None and uno('Te deja el cupo, dice.', 700) is None, '«le falta una a X» es una rima que le queda; «te deja el cupo», nadie')
     # las formas de los eventos de verdad (25/12/2026), con nombres inventados
     ok(uno('Magmar se lo lleva.') == ('gano', 'Makmar 🇻🇪', ''), '«X se lo lleva»', H('Magmar se lo lleva.'))
     ok(uno('Magmar avanza a la siguiente ronda.') == ('gano', 'Makmar 🇻🇪', ''), '«X avanza a la siguiente ronda»', H('Magmar avanza a la siguiente ronda.'))
