@@ -1,0 +1,458 @@
+{
+ "_leeme": "Cada liga contra la tabla que publicó (bot/ligas_oficial.py, control()). dif: [nombre, sus puntos, los leídos hasta ese día]. sin: las que no se pudieron comprobar y por qué. reclamos: los de una liga, abiertos hace más de 2 días. Lo muestra el Dashboard.",
+ "t": "2026-12-26T03:32:52Z",
+ "ligas": [
+  {
+   "id": "ceu-fms-ceuta",
+   "n": "FMS Ceuta",
+   "sv": "CEU",
+   "t": "2026-12-09T21:44:28Z",
+   "filas": 10,
+   "dif": [
+    [
+     "Motera",
+     9,
+     3
+    ],
+    [
+     "Medster",
+     9,
+     3
+    ],
+    [
+     "ALFINPAPA",
+     6,
+     3
+    ],
+    [
+     "Shadow",
+     3,
+     null
+    ],
+    [
+     "LAST",
+     0,
+     3
+    ]
+   ],
+   "msg": "1580339374619496642",
+   "canal": "1554210034697769021",
+   "j": 3,
+   "avisos": [
+    {
+     "t": "2026-12-09T21:44:28Z",
+     "msg": "1580339374619496642"
+    }
+   ]
+  },
+  {
+   "id": "fds-peru",
+   "n": "FDS Perú",
+   "sv": "FDS",
+   "t": "2026-12-20T02:35:18Z",
+   "filas": 10,
+   "dif": [
+    [
+     "Sin Limites",
+     10,
+     7
+    ],
+    [
+     "Telmex",
+     10,
+     7
+    ]
+   ],
+   "msg": "1584036446791274757",
+   "canal": "1540180092058210414",
+   "j": 9
+  },
+  {
+   "id": "fmh-albiceleste",
+   "n": "FMH Albiceleste",
+   "sv": "URBF",
+   "t": "2026-10-21T00:54:19Z",
+   "filas": 9,
+   "dif": [
+    [
+     "SOL",
+     7,
+     4
+    ],
+    [
+     "Indígena",
+     1,
+     0
+    ]
+   ],
+   "msg": "1562267761374142557",
+   "canal": "1511968417412939897",
+   "j": 4
+  },
+  {
+   "id": "fmh-andes",
+   "n": "FMH Andes",
+   "sv": "URBF",
+   "t": "2026-10-16T23:22:56Z",
+   "filas": 9,
+   "dif": [
+    [
+     "Zetryko",
+     10,
+     9
+    ],
+    [
+     "Kochi",
+     7,
+     4
+    ],
+    [
+     "Deuxs",
+     3,
+     2
+    ]
+   ],
+   "msg": "1560795209175146578",
+   "canal": "1511969122961850448",
+   "j": 4,
+   "avisos": [
+    {
+     "t": "2026-10-04T01:23:39Z",
+     "msg": "1556114547675373639"
+    },
+    {
+     "t": "2026-10-04T23:34:39Z",
+     "msg": "1556449503471468627"
+    },
+    {
+     "t": "2026-10-11T00:10:11Z",
+     "msg": "1558632776348073994"
+    }
+   ]
+  },
+  {
+   "id": "fmh-carimex",
+   "n": "FMH Carimex",
+   "sv": "URBF",
+   "t": "2026-11-03T02:08:40Z",
+   "filas": 9,
+   "dif": [
+    [
+     "MCO",
+     21,
+     18
+    ],
+    [
+     "Campoy",
+     19,
+     16
+    ],
+    [
+     "Guess",
+     14,
+     11
+    ],
+    [
+     "Yeyox",
+     11,
+     12
+    ],
+    [
+     "ALUVIÓN",
+     9,
+     6
+    ],
+    [
+     "Kasaatx",
+     8,
+     7
+    ]
+   ],
+   "msg": "1566997512454410292",
+   "canal": "1511969454794477598",
+   "j": 8
+  },
+  {
+   "id": "fmh-espana",
+   "n": "FMH España",
+   "sv": "URBF",
+   "t": "2026-11-11T17:23:32Z",
+   "filas": 9,
+   "dif": [
+    [
+     "Ortiz",
+     26,
+     29
+    ]
+   ],
+   "msg": "1570126851467120752",
+   "canal": "1511973442033946644",
+   "j": 9,
+   "avisos": [
+    {
+     "t": "2026-08-30T16:37:31Z",
+     "msg": "1543660953160122458"
+    },
+    {
+     "t": "2026-08-30T21:29:36Z",
+     "msg": "1543734459818442812"
+    },
+    {
+     "t": "2026-09-06T02:57:35Z",
+     "msg": "1545991326837903400"
+    }
+   ]
+  },
+  {
+   "id": "fmh-tricolor",
+   "n": "FMH Tricolor",
+   "sv": "URBF",
+   "t": "2026-10-22T20:15:25Z",
+   "filas": 9,
+   "dif": [],
+   "msg": "1562922348880072755",
+   "canal": "1511972739215261917",
+   "j": 4
+  },
+  {
+   "id": "fmh-under",
+   "n": "FMH Under",
+   "sv": "URBF",
+   "t": "2026-10-23T00:59:43Z",
+   "filas": 8,
+   "dif": [
+    [
+     "DIEGO",
+     8,
+     5
+    ],
+    [
+     "Cinexfilo",
+     5,
+     3
+    ],
+    [
+     "SNE",
+     4,
+     2
+    ]
+   ],
+   "msg": "1562993896374403117",
+   "canal": "1527565426622726236",
+   "j": 5,
+   "avisos": [
+    {
+     "t": "2026-09-09T14:33:08Z",
+     "msg": "1547253533047259216"
+    }
+   ]
+  },
+  {
+   "id": "fzl",
+   "n": "FZ League",
+   "sv": "FRZ",
+   "t": "2026-11-22T04:28:19Z",
+   "filas": 12,
+   "dif": [],
+   "msg": "1573918026984857641",
+   "canal": "845072946829721701",
+   "j": 1
+  },
+  {
+   "id": "lkr-champions-league",
+   "n": "Champions League",
+   "sv": "LKR",
+   "t": "2026-12-14T03:22:10Z",
+   "filas": 10,
+   "dif": [
+    [
+     "LAST",
+     1,
+     0
+    ]
+   ],
+   "msg": "1581873913389121617",
+   "canal": "1577467131153612902",
+   "j": 1,
+   "fuera": [
+    "Carlosss"
+   ]
+  },
+  {
+   "id": "snake-generations",
+   "n": "Snake League Generations",
+   "sv": "SR",
+   "t": "2026-12-20T17:23:40Z",
+   "filas": 10,
+   "dif": [
+    [
+     "Six",
+     13,
+     16
+    ]
+   ],
+   "msg": "1584260008579698708",
+   "canal": "1117080676416638977",
+   "j": 9
+  },
+  {
+   "id": "snake-new-chapter",
+   "n": "Snake New Chapter",
+   "sv": "SR",
+   "t": "2026-12-13T22:28:43Z",
+   "filas": 10,
+   "dif": [
+    [
+     "Juanpa",
+     15,
+     16
+    ],
+    [
+     "Jothaze",
+     14,
+     11
+    ],
+    [
+     "Deluxe",
+     14,
+     11
+    ],
+    [
+     "Humildad",
+     12,
+     10
+    ],
+    [
+     "Number",
+     12,
+     5
+    ],
+    [
+     "ESEEFE",
+     8,
+     6
+    ]
+   ],
+   "msg": "1581800063615770805",
+   "canal": "1544074821506437140",
+   "j": 6,
+   "avisos": [
+    {
+     "t": "2026-11-17T23:53:57Z",
+     "msg": "1572399427157758114"
+    }
+   ]
+  }
+ ],
+ "sin": [
+  {
+   "id": "ddf-dimension-word-series-26",
+   "n": "Dimension Word Series 26",
+   "sv": "DDF",
+   "por": "no tiene canal de tabla"
+  },
+  {
+   "id": "fds-mexico",
+   "n": "FDS México",
+   "sv": "FDS",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "fms-fms-arg",
+   "n": "FMS ARG",
+   "sv": "FMS",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "fms-fms-chile",
+   "n": "FMS Chile",
+   "sv": "FMS",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "fms-fms-espana",
+   "n": "FMS España",
+   "sv": "FMS",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "fms-peru",
+   "n": "FMS Perú",
+   "sv": "DDF",
+   "por": "sus canales ya no están"
+  },
+  {
+   "id": "fms-titans",
+   "n": "FMS Titans",
+   "sv": "DDF",
+   "por": "sus canales ya no están"
+  },
+  {
+   "id": "fms-tricolor",
+   "n": "FMS Tricolor",
+   "sv": "DDF",
+   "por": "todavía no hay batallas con resultado"
+  },
+  {
+   "id": "fms-world-series",
+   "n": "FMS World Series",
+   "sv": "DDF",
+   "por": "todavía no hay batallas con resultado"
+  },
+  {
+   "id": "fre-fms-argentina",
+   "n": "FMS Argentina",
+   "sv": "FRE",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "lkr-champions",
+   "n": "Champions League LKR",
+   "sv": "LKR",
+   "por": "sus canales ya no están"
+  },
+  {
+   "id": "lkr-fms-argentina",
+   "n": "FMS Argentina",
+   "sv": "LKR",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "lkr-fms-coliseo",
+   "n": "FMS Coliseo",
+   "sv": "LKR",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  },
+  {
+   "id": "lkr-fms-espana",
+   "n": "FMS España",
+   "sv": "LKR",
+   "por": "sus canales ya no están"
+  },
+  {
+   "id": "lkr-fms-latam",
+   "n": "FMS LATAM",
+   "sv": "LKR",
+   "por": "sus canales ya no están"
+  },
+  {
+   "id": "lkr-fms-plaza",
+   "n": "FMS Plaza Underground",
+   "sv": "LKR",
+   "por": "no tiene canal de tabla"
+  },
+  {
+   "id": "lkr-fms-tricolor",
+   "n": "FMS Tricolor LKR",
+   "sv": "LKR",
+   "por": "sus canales ya no están"
+  },
+  {
+   "id": "ufluc-ufl-premier",
+   "n": "UFL Premier",
+   "sv": "UFLUC",
+   "por": "no ha publicado una tabla con puntos en esta temporada"
+  }
+ ],
+ "reclamos": []
+}

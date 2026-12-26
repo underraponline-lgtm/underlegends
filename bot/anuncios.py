@@ -1149,12 +1149,13 @@ def _ocr_guardar(mem, ruta=None, leeme=None):
         f.write('\n')
 
 
-def texto_de_imagen(m, mem, cuenta, tipo='afiche', tope=None, clave=None):
+def texto_de_imagen(m, mem, cuenta, tipo='afiche', tope=None, clave=None, ancho=None):
     """El texto del afiche de `m` (de la memoria o del Worker), o `''`.
 
     `cuenta` es `[n]`: cuántos se pidieron en esta corrida, para el tope. `tipo='llave'` le pide a la IA la llave en
     el formato que lee `escuchar.py` (ver `llave_de_imagen()` ahí), con su `tope` y su `clave` de memoria (el mensaje y
-    el adjunto: la llave que se edita cambiando la imagen se vuelve a leer)."""
+    el adjunto: la llave que se edita cambiando la imagen se vuelve a leer). `ancho`: con cuántos píxeles se manda; la
+    tabla de una liga (`ligas._leer_tabla()`) va a su tamaño, que es como se midió su lectura."""
     import datetime as dt
     import requests
     import fotos as F
@@ -1167,7 +1168,7 @@ def texto_de_imagen(m, mem, cuenta, tipo='afiche', tope=None, clave=None):
     a = imagen_de(m)
     url = a.get('proxy_url') or a.get('url') or ''
     # una llave tiene letras chicas: se la manda más grande que un afiche
-    ancho = OCR_ANCHO * 2 if tipo == 'llave' else OCR_ANCHO
+    ancho = ancho or (OCR_ANCHO * 2 if tipo == 'llave' else OCR_ANCHO)
     alto = max(1, round(int(a.get('height') or 1) * ancho / max(1, int(a.get('width') or 1))))
     url += ('&' if '?' in url else '?') + 'width=%d&height=%d&format=jpeg' % (ancho, alto)
     cuenta[0] += 1

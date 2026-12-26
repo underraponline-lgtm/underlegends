@@ -111,6 +111,8 @@ GRUPO = {
     'Liga terminada': (3, '🏆 Ligas'),
     # 🔬 lo que leyó la IA donde el lector duda (Dlx, 22/12/2026): es una prueba y no mueve nada. Ver `bot/segunda_lectura.py`
     'Segunda lectura': (4, '🔬 Prueba de la IA'),
+    # 📋 la tabla que publicó una liga y la IA leyó sin pasar los controles (25/12/2026). Ver `bot/ligas_oficial.py`
+    'Tabla de liga': (3, '🏆 Ligas'),
 }
 
 #: 🔎 CUÁNTO PESA CADA PREGUNTA, para el filtro del Dashboard (Dlx, 13/10/2026: «filtros… nivel de importancia»).
@@ -121,11 +123,13 @@ IMPORTANCIA = {
     'Llave sin resolver': 'alta', 'Dos llaves': 'alta',
     'Batalla sin ganador': 'media', 'Nombre desconocido': 'media',
     'alta': 'baja', 'ambiguo': 'baja', 'conflicto': 'baja', 'Alias posible': 'baja', 'MW pendiente': 'baja',
-    'Liga terminada': 'baja', 'Segunda lectura': 'baja',
+    'Liga terminada': 'baja', 'Segunda lectura': 'baja', 'Tabla de liga': 'media',
 }
 
 #: 🏆 «LIGA TERMINADA: fzl · FZ League · sin batallas desde el 2026-09-10»: la liga, su nombre y el día que paró
 LIGA_FIN_RE = re.compile(r'^LIGA TERMINADA: (\S+) · (.+) · sin batallas desde el (\d{4}-\d{2}-\d{2})$')
+#: 📋 «TABLA DE LIGA: fmh-carimex · FMH Carimex · jornada 8 · mensaje 1566997512454410292»
+TABLA_LIGA_RE = re.compile(r'^TABLA DE LIGA: (\S+) · (.+) · mensaje (\d+)$')
 #: la respuesta de «sigue»: no se vuelve a preguntar hasta que juegue y pare otra vez
 LIGA_SIGUE = 'Todavía no terminó'
 
@@ -3147,6 +3151,73 @@ def ligas_contra_si(dry=True, preguntas=()):
     if filas and not dry:
         import pendientes as PE
         PE.anotar_varios(filas)
+    return filas
+
+
+def _oficial():
+    """`bot/ligas_oficial.py`: las tablas que publican las ligas. Se importa recién cuando hay una pregunta suya."""
+    if os.path.join(BASE, 'bot') not in sys.path:
+        sys.path.append(os.path.join(BASE, 'bot'))
+    import ligas_oficial
+    return ligas_oficial
+
+
+def tablas_de_liga(dry=True, preguntas=(), mem=None, nombres=None):
+    """📋 LAS TABLAS QUE LA IA LEYÓ Y NO PASARON LOS CONTROLES, A ✅ DECIDIR (Dlx, 25/12/2026): lo que leyó, por qué no se
+    publicó y el link a la imagen. Hasta que se conteste, la página sigue con la anterior. Sólo la más nueva de cada liga."""
+    LO = _oficial()
+    mem = mem if mem is not None else LO.leer()
+    if nombres is None:
+        import ligas as LG
+        nombres = {lid: (x.get('n') or lid, x.get('sv')) for lid, x in ((LG.leer() or {}).get('ligas') or {}).items()}
+        svs = json.load(io.open(os.path.join(BASE, 'datos', 'servidores.json'), encoding='utf-8')).get('servidores') or {}
+    else:
+        svs = {}
+    ya = {p.get('detalle') for p in preguntas or () if p.get('tipo') == LO.TIPO}
+    ult = {}
+    for t in sorted(mem['tablas'], key=lambda t: t['t']):
+        if not t.get('otra'):
+            ult[t['liga']] = t
+    filas = []
+    for lid, t in sorted(ult.items()):
+        if not isinstance(t.get('dudosa'), list):
+            continue
+        n, sv = nombres.get(lid) or (lid, '')
+        det = 'TABLA DE LIGA: %s · %s%s · mensaje %s' % (lid, n, ' · jornada %s' % t['j'] if t.get('j') else '', t['msg'])
+        if det in ya:
+            continue
+        g = (svs.get(sv) or {}).get('guild_id')
+        filas.append((LO.TIPO, 'liga ' + n, det, 'No la publiqué porque %s. Leí: %s%s' % (
+            '; '.join(t['dudosa']), ', '.join('%s %s' % (f[0], f[1]) for f in t['filas'][:14]),
+            ' · https://discord.com/channels/%s/%s/%s' % (g, t['canal'], t['msg']) if g and t.get('canal') else '')))
+        print('      📋 pregunta: ¿está bien leída la tabla de %s?' % n)
+    if filas and not dry:
+        import pendientes as PE
+        PE.anotar_varios(filas)
+    return filas
+
+
+def ligas_al_dia(filas, tops=None):
+    """🏆 Las «Liga terminada» que ya estaban escritas, con los tres primeros DE HOY (25/12/2026). La fila guarda el podio del día
+    en que se preguntó, y ése salía de los veredictos: a Carimex le proponía Campoy, y su tabla dice MCO. `filas`: las de
+    `_abiertas_de_pendientes()`, que se tocan en su lugar. No escribe en la hoja."""
+    if tops is None:
+        def tops(lid, ult):
+            _oficial()
+            import ligas as LG
+            return LG.tabla_temporada(lid, ult)[:3]
+    for _n, f in filas or ():
+        m = LIGA_FIN_RE.match(str(f.get('Detalle') or '')) if f.get('Tipo') == 'Liga terminada' else None
+        if not m:
+            continue
+        try:
+            t = tops(m.group(1), m.group(3))
+        except Exception as e:                           # noqa: BLE001  con lo de la hoja se puede contestar igual
+            print('   ⚠️ no pude poner al día el podio de %s (%s)' % (m.group(2), str(e)[:60]))
+            continue
+        if t:
+            link = re.search(r'https?://\S+', str(f.get('Posible match') or ''))
+            f['Posible match'] = ' · '.join(t + ([link.group(0)] if link else []))
     return filas
 
 
@@ -6498,6 +6569,10 @@ def _pregunta(p):
     if t == 'Evento dudoso':
         return ('Algo raro al puntuar: %s' % det, '—',
                 ['Está bien así', 'Hay que revisarlo'])
+    if t == 'Tabla de liga':
+        m = TABLA_LIGA_RE.match(det)
+        return ('Leí la tabla que publicó %s y no estoy seguro. Mira la imagen: ¿está bien?' % (m.group(2) if m else 'la liga'),
+                match.strip() or '—', list(_oficial().RESPUESTAS))
     if t == 'Segunda lectura':
         import pendientes as PE
         return (match.strip(), '—', list(PE._segunda().RESPUESTAS))
@@ -6549,6 +6624,10 @@ def interpretar(p, respuesta):
     if p['tipo'] == 'Segunda lectura':
         import pendientes as PE
         return ('segunda', r) if r in PE._segunda().RESPUESTAS else ('error', 'elige una de las tres respuestas')
+    # 📋 la tabla de una liga: tampoco llega a un evento ni a un nombre
+    if p['tipo'] == 'Tabla de liga':
+        m = TABLA_LIGA_RE.match(p['detalle'])
+        return ('tabla_liga', (m.group(3), r)) if m and r in _oficial().RESPUESTAS else ('error', 'elige una de las tres respuestas')
     # ⚠️ ANTES QUE `CIERRAN`: en un 5 vidas cargado, «Está bien así» no sólo
     # cierra —queda como decisión del evento, y la pregunta no vuelve—
     if p['tipo'] == 'Vidas cargado' and r in ('Está bien así', 'Sí cuenta'):
@@ -7362,6 +7441,10 @@ def aplicar(preguntas, respuestas, repetidas, dry=True, padron=None, akas=None):
                 import pendientes as PE
                 PE._segunda().contestada({PE._segunda().id_de(p['detalle'])}, dato)
             cierres += [(n, 'anotado para la prueba: %s' % dato.lower()) for n in p['filas']]
+        elif que == 'tabla_liga':
+            if dry or _oficial().contestada(*dato):
+                cierres += [(n, {_oficial().SI: 'publicada', _oficial().NO_ES: 'es de otra liga: no se publica'}.get(
+                    dato[1], 'mal leída: queda la anterior')) for n in p['filas']]
         elif que == 'liga_fin':
             ligas_fin.append((p, dato))
         elif que == 'liga_sigue':
@@ -8612,7 +8695,7 @@ def para_dlx(preguntas, eventos, respuestas=None, hoy=None, nacidas=None):
 def correr(dry=True):
     abiertas, repetidas, hechas = _abiertas_de_pendientes()
     eventos = _eventos()
-    preguntas = armar(abiertas, eventos)
+    preguntas = armar(ligas_al_dia(abiertas), eventos)
     respuestas = _respuestas()
     print('\n══ ✅ DECIDIR ══\n')
     print('   %d pregunta(s) abierta(s) · %d fila(s) repetida(s) en '
@@ -8625,7 +8708,7 @@ def correr(dry=True):
         dsh = []
     if dsh and not dry:
         abiertas, repetidas, hechas = _abiertas_de_pendientes()
-        preguntas = armar(abiertas, eventos)
+        preguntas = armar(ligas_al_dia(abiertas), eventos)
     # 🎭 Y LO QUE EL DISFRAZ ESCRIBIÓ Y DLX DESMINTIÓ DESPUÉS: un «no es» suyo o un «Deshacer» (`retirar_disfraz()`)
     try:
         retirar_disfraz(dry=dry)
@@ -8692,6 +8775,11 @@ def correr(dry=True):
         ligas_terminadas(dry=dry, preguntas=preguntas)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ no pude revisar las ligas que pararon (%s)' % str(e)[:80])
+    # 📋 Y LA TABLA DE UNA LIGA QUE LA IA LEYÓ CON DUDAS: ver `tablas_de_liga()`. Sólo pregunta
+    try:
+        tablas_de_liga(dry=dry, preguntas=preguntas)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude revisar las tablas de las ligas (%s)' % str(e)[:80])
     # 🪞 Y LA BATALLA DE LIGA DE ALGUIEN CONTRA SÍ MISMO, que la tabla deja afuera: ver `ligas_contra_si()`. Sólo pregunta
     try:
         ligas_contra_si(dry=dry, preguntas=preguntas)
@@ -8723,7 +8811,7 @@ def correr(dry=True):
     # NO SE RELEE: dos lecturas menos en cada corrida, que es la mayoría.
     if not dry and getattr(aplicar, 'hubo', True):
         abiertas, repetidas, hechas = _abiertas_de_pendientes()
-        preguntas = armar(abiertas, eventos)
+        preguntas = armar(ligas_al_dia(abiertas), eventos)
     # 🙈 y a Dlx, sólo lo que necesita su decisión (`para_dlx()`), con el día que nació cada pregunta (`nacidas()`)
     antes = len(preguntas)
     try:
@@ -8957,6 +9045,19 @@ def _self_check():
        and interpretar(lg, 'termino la gano Ceko')[1][3] == 'Ceko'
        and interpretar(lg, LIGA_SIGUE) == ('liga_sigue', ('fzl', '2026-09-10')),
        '«Terminó: la ganó X» va al Salón (también escrito a mano); «todavía no» espera a que pare otra vez')
+    # 📋 la tabla que la IA leyó con dudas (25/12/2026), y el podio de una pregunta vieja, puesto al día
+    _tm = {'tablas': [{'liga': 'x', 't': '2026-12-01T00:00:00Z', 'msg': '99', 'canal': '5', 'j': 3, 'dudosa': ['hay un nombre dos veces'],
+                       'filas': [['Ana', 9, None], ['Beto', 6, None]]}]}
+    _tf = tablas_de_liga(True, (), _tm, {'x': ('Liga X', 'FFA')})
+    _tq = armar([(78, dict(zip(('Tipo', 'Origen', 'Detalle', 'Posible match'), _tf[0])))])[0]
+    ok('Liga X' in _tq['que'] and len(_tq['opciones']) == 3 and interpretar(_tq, _tq['opciones'][0]) == ('tabla_liga', ('99', _tq['opciones'][0]))
+       and interpretar(_tq, 'Sí cuenta')[0] == 'error' and interpretar(_tq, 'Es Ana')[0] == 'error'
+       and tablas_de_liga(True, [_tq], _tm, {'x': ('Liga X', 'FFA')}) == [],
+       '📋 la tabla dudosa de una liga se pregunta una vez, con sus tres respuestas y ninguna más')
+    _al = ligas_al_dia([(9, {'Tipo': 'Liga terminada', 'Detalle': lg['detalle'], 'Posible match': 'Campoy · MCO · https://discord.com/channels/1/2'})],
+                       lambda lid, ult: ['MCO', 'Campoy', 'Plink'])
+    ok(_al[0][1]['Posible match'] == 'MCO · Campoy · Plink · https://discord.com/channels/1/2',
+       '🏆 la «Liga terminada» que ya estaba escrita propone el podio de hoy (Carimex: MCO y no Campoy)')
     inc = next(p for p in ps if p['tipo'] == 'Bracket incompleto')
     ok(interpretar(inc, 'No cuenta') == ('evento', 'no cuenta'),
        '«No cuenta» queda como decisión del evento')

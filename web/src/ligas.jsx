@@ -491,13 +491,32 @@ function Torneo({ liga, L, h, sinLado = false, corta = 0 }) {
         </ol>
         {/* 📏 las primeras y «Ver los N» (15/11/2026): con las 23 de Plaza abiertas, el costado quedaba vacío a media página */}
         {corta && (L.tabla || []).length > corta ? <button type="button" className="btn borde2 chico lp3-mas" onClick={() => setTodos(!todos)}>{todos ? 'Ver menos' : 'Ver los ' + L.tabla.length}</button> : null}
-        <p className="lg-nota">La tabla sale de los veredictos que se pudieron leer: directa 3 puntos, réplica 2 y 1, sin los invitados.
-          {/* 🏳️ una liga que suma los DF (`df_cuenta` en bot/ligas.py, FMS Ceuta, 16/11/2026): suman puntos, no batallas */}
-          {L.dfc ? ' En esta liga los DF también suman, como en su tabla: 3 al que se presentó, y el punto que dé la liga cuando no vino ninguno. No cuentan como batallas disputadas.' : null}
-          {L.link ? <> La oficial, con sanciones{L.dfc ? '' : ' y defaults'}, está en <a className="te-link" href={L.link} target="_blank" rel="noopener noreferrer">su Discord</a>.</> : null}</p>
+        <NotaTabla L={L} />
         <AvisarLiga key={L.id} L={L} />
       </div>
     </div>
+  );
+}
+
+// 📋 DE DÓNDE SALE LA TABLA (Dlx, 25/12/2026: «muchas quejas de lo mismo»). Si la liga publicó la suya, es ésa, con su fecha y
+// el link (`of`, bot/ligas_oficial.py); si no, la de los veredictos, y dice cuántas batallas faltan. Nunca parece oficial la que no es
+function NotaTabla({ L }) {
+  const o = L.of;
+  if (o) {
+    const d = utc(o.t).toLocaleDateString('es', { day: 'numeric', month: 'long', timeZone: 'America/New_York' });
+    return (
+      <p className="lg-nota"><b>{o.fin ? 'Tabla final' : 'Tabla oficial'}{o.j ? ', jornada ' + o.j : ''}</b>: la que publicó la liga el {d}
+        {o.link ? <> en <a className="te-link" href={o.link} target="_blank" rel="noopener noreferrer">su Discord</a></> : null}.
+        {o.mas ? (o.mas === 1 ? ' Ya suma la batalla' : ' Ya suma las ' + o.mas + ' batallas') + ' con ganador que leímos después.' : null}
+        {o.gr ? ' Cada grupo tiene su tabla: ' + [...new Set(Object.values(o.gr))].join(', ') + '.' : null}</p>
+    );
+  }
+  return (
+    <p className="lg-nota"><b>Tabla armada por el bot</b>: esta liga todavía no publicó la suya, o no pudimos leerla. Sale de los veredictos: directa 3 puntos, réplica 2 y 1, sin los invitados.
+      {L.pend ? ' ' + (L.pend === 1 ? 'Falta el resultado de 1 batalla' : 'Faltan los resultados de ' + L.pend + ' batallas') + ', así que puede cambiar.' : null}
+      {/* 🏳️ una liga que suma los DF (`df_cuenta` en bot/ligas.py, FMS Ceuta, 16/11/2026): suman puntos, no batallas */}
+      {L.dfc ? ' Los DF también suman: 3 al que se presentó, y el punto que dé la liga cuando no vino ninguno. No cuentan como batallas disputadas.' : null}
+      {L.link ? <> Lo que publica la liga está en <a className="te-link" href={L.link} target="_blank" rel="noopener noreferrer">su Discord</a>.</> : null}</p>
   );
 }
 
@@ -875,7 +894,7 @@ function BotonComo({ titulo, children }) {
 const COMO_LIGAS = (
   <ul className="lq3-pop-l">
     <li><b>Cada servidor arma la suya</b><span>Con sus jornadas, su tabla y sus reglas. Arranca y termina cuando la organiza su servidor.</span></li>
-    <li><b>Los puntos</b><span>Ganar directo da 3; en réplica, 2 al que gana y 1 al que pierde. La tabla sale de los veredictos que leyó el bot: la oficial, con sanciones, está en el Discord de cada liga.</span></li>
+    <li><b>Los puntos</b><span>Ganar directo da 3; en réplica, 2 al que gana y 1 al que pierde. Si la liga publica su tabla, mostramos ésa, con su fecha. Si no, la armamos con los veredictos que leyó el bot, y te lo decimos.</span></li>
     <li><b>Qué te suman</b><span>Cada batalla cuenta para tus duelos: el Ranking Duelos y tu Win%. Al Score competitivo, no.</span></li>
     <li><b>¿Quién gana?</b><span>En cada liga se vota quién la gana: un voto por cuenta de Discord, y se cierra cuando lleva tres semanas sin batallas.</span></li>
   </ul>

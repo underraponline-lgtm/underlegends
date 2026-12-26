@@ -2644,9 +2644,37 @@ function Pedidos({ ps, liga, alCambiar }) {
   );
 }
 
+// 📋 LAS LIGAS CONTRA SU TABLA (25/12/2026): lo que dejó `control()` de bot/ligas_oficial.py en datos/ligas_control.json, en cada
+// corrida. Sale lo que hay que mirar: un reclamo viejo, una tabla que no se pudo leer, y dónde faltan batallas por leer
+let ctlLigasP = null;
+function useControlLigas(activo) {
+  const [c, setC] = useState(null);
+  useEffect(() => {
+    if (!activo) return undefined;
+    let vivo = true;
+    ctlLigasP = ctlLigasP || fetch(RAW + 'ligas_control.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    ctlLigasP.then((x) => { if (vivo) setC(x); });
+    return () => { vivo = false; };
+  }, [activo]);
+  return c;
+}
+function deLigas(c) {
+  if (!c) return [];
+  const n = (id) => ((c.ligas || []).concat(c.sin || []).find((x) => x.id === id) || {}).n || id;
+  const out = (c.reclamos || []).map((r) => ['📣', 'Reclamo de ' + n(r.liga) + ' sin contestar hace ' + r.dias + ' días', 'El reporte #' + r.id + ' de su tabla sigue abierto.', 'pendientes', '']);
+  const dud = (c.ligas || []).concat(c.sin || []).filter((x) => x.dudosa);
+  if (dud.length) out.push(['📋', dud.length === 1 ? 'Una tabla de liga espera tu ojo' : dud.length + ' tablas de liga esperan tu ojo', dud.map((x) => x.n + ': ' + (x.dudosa.por || []).join(', ')).join(' · ') + '. Está en Decidir, con el link a la imagen.', 'pendientes', '']);
+  const mal = (c.ligas || []).filter((x) => (x.dif || []).length);
+  if (mal.length) out.push(['📋', mal.length + (mal.length === 1 ? ' liga con batallas que no cuadran' : ' ligas con batallas que no cuadran') + ' con su tabla', mal.map((x) => x.n + ' ' + (x.filas - x.dif.length) + ' de ' + x.filas + ' (' + x.dif.slice(0, 3).map((f) => f[0] + ' ' + f[1] + (f[2] === null ? '' : ' y no ' + f[2])).join(', ') + (x.dif.length > 3 ? '…' : '') + ')').join(' · ') + '. La página ya muestra la oficial: falta leer esas batallas.', 'pendientes', '']);
+  const fu = (c.ligas || []).filter((x) => (x.fuera || []).length);
+  if (fu.length) out.push(['🔁', 'Compitió alguien que no está en la tabla de su liga', fu.map((x) => x.n + ': ' + x.fuera.join(', ')).join(' · ') + '. Puede ser un reemplazo, un cubridor o un invitado.', 'pendientes', '']);
+  if ((c.sin || []).length) out.push(['·', c.sin.length + ' ligas sin tabla para comprobar', c.sin.map((x) => x.n + ' (' + x.por + ')').join(' · ') + '.', 'pendientes', '']);
+  return out;
+}
+
 // 🔔 LO QUE PIDE ATENCIÓN y no es una cola (las colas son los cuadrados de «Para decidir»): `[ícono, título, detalle,
 // área, ancla]`, y el botón «Ir» lleva a donde se arregla (antes decía «Abajo, en…» o «Mira Sistema.» sin link)
-function atencion(d, liga, q, logs) {
+function atencion(d, liga, q, logs, ctlLigas) {
   const aj = d.ajustes || {};
   const ult = (d.corridas || [])[0];
   return [
@@ -2655,6 +2683,7 @@ function atencion(d, liga, q, logs) {
     ult && ult.estado === 'completed' && ult.fin && ult.fin !== 'success' && ult.fin !== 'skipped'
       ? ['⚠️', 'La última vuelta del ciclo ' + String(FIN_CORRIDA[ult.fin] || ult.fin).replace(/^\S+\s/, ''), 'Puedes correrlo de nuevo desde Salud.', 'salud', 'sa-corridas'] : null,
     ...cuotasEnRojo(q).map(([, , t]) => ['⚠️', t + ' casi llenas hoy', 'Se renuevan a las ' + hora(renuevaKV()) + '.', 'salud', 'sa-cuotas']),
+    ...deLigas(ctlLigas),
     ...(d.reportes || []).filter((x) => x.estado === 'no_pude').map((x) => ['⚠️', 'No se pudo corregir la llave #' + x.llave, x.resultado, 'pendientes', '']),
     // 📋 LOS QUE NO LLEGAN A LO QUE PIDE SU TIER (20/11/2026): el `rec` del ciclo (`recomendar()` de bot/tiers.py), el mismo
     // «Te falta» que ve su dueño en la cabina. Avisa y nada más: el tier lo cambias tú. Quien está en su primer tramo no sale
@@ -4190,6 +4219,8 @@ const QUE_ES = {
   // ⚖️ (20/11/2026) la del organizador contra la de #veredictos: `llaves_a_entrada.llave_de_veredictos_para()` y, si ya
   // estaba cargado, `traba_de_veredictos()` (#556 y #564)
   'Dos llaves': 'Este evento tiene dos llaves que dicen cosas distintas: la del organizador y la de #veredictos, la que escriben los jueces mientras se juega. Elige cuál vale; hasta entonces no cambia nada.',
+  // 📋 (25/12/2026) `bot/ligas_oficial.py`: la tabla publicada que no pasó los controles
+  'Tabla de liga': 'Una liga publicó su tabla y el bot no está seguro de haberla leído bien. Abre el mensaje y compara: si está bien, sale en la página; si no, queda la anterior.',
   // 🔬 (22/12/2026) `bot/segunda_lectura.py`: una prueba, en sombra
   'Segunda lectura': 'Es una prueba: una IA lee los renglones que el bot no entiende. Compara lo que dice el mensaje con lo que entendió la IA. No cambia ningún punto: tu respuesta sirve para saber si acierta.',
 };
@@ -6904,6 +6935,7 @@ export function Dashboard({ dc, liga }) {
   const retencion = useRetencion(!!st.d);
   // 📊 las semanas, para «Comparar semanas» (Números)
   const semanas = useSemanas(!!st.d);
+  const ctlLigas = useControlLigas(!!st.d);
   // `ajustar()` devuelve los ajustes y el historial (ver `ajuste()` en avisos.js)
   const onAj = (r) => setSt((x) => (x.d ? { d: Object.assign({}, x.d, { ajustes: r.ajustes }, r.hist ? { ajustes_hist: r.hist } : {}) } : x));
   const { hacer, msg, ocup, aviso, deshacer, cerrarAviso } = useHacer(onAj, () => (st.d && st.d.ajustes) || {});
@@ -7011,7 +7043,7 @@ export function Dashboard({ dc, liga }) {
   // una sección del Dashboard: el mismo título y la misma caja que lo nuevo (antes la barrita fina del Inicio, con el
   // subtítulo en magenta: dos estilos de título en la misma página)
   const sec = (id, titulo, em, hijo) => <section className="dz-sec" id={id || undefined}><h3 className="dz-h">{titulo}{em ? <small>{em}</small> : null}</h3>{hijo}</section>;
-  const at = atencion(d, liga, cuotas, logs);
+  const at = atencion(d, liga, cuotas, logs, ctlLigas);
   const sal = saludDe(d, cuotas);
   const nuevo = desdeVisita(d, prev, logs);
   const prog = programado(aj, liga);

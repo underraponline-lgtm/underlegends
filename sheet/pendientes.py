@@ -85,7 +85,7 @@ TIPOS = ('Nombre desconocido', 'Alias posible', 'Evento dudoso',
          'Bracket incompleto', 'MW pendiente', 'Llave sin resolver',
          'Batalla sin ganador', 'Vidas cargado', 'alta', 'conflicto', 'ambiguo',
          'Reporte', 'Evento duplicado', 'Liga terminada', 'Dos llaves',
-         'Segunda lectura')
+         'Segunda lectura', 'Tabla de liga')
 
 
 def _segunda():
@@ -1278,6 +1278,11 @@ def _resuelto_ya(fila, resolver):
                   if nombre and nombre != '(sin titulo)' else None)
             return ('el evento ya se cargó: es el #%s (%s)' % ya) if ya else ''
         return _escala_ya_paga(fila)
+    if tipo == 'Tabla de liga':
+        # 📋 la liga publicó otra que sí se leyó bien, o la dudosa ya no está (`bot/ligas_oficial.py`)
+        _segunda()
+        import ligas_oficial
+        return ligas_oficial.ya_se_sabe(detalle)
     if tipo == 'Segunda lectura':
         # 🔬 la prueba de la IA (`bot/segunda_lectura.py`): cuando el lector ya lee esa llave, se sabe si la IA había acertado
         return _segunda().ya_se_sabe(detalle)

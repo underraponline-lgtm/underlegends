@@ -110,6 +110,16 @@ def filas(cola, nombres):
     return out
 
 
+def abiertos_liga(cola=None):
+    """Los reportes de una liga que nadie cerró: `[{id, liga, t}]` (`t` en milisegundos), o `None` si la cola no se pudo leer.
+    Sin quién lo mandó ni qué escribió: va a `datos/ligas_control.json`, que es público."""
+    cola = leer() if cola is None else cola
+    if cola is None:
+        return None
+    return [{'id': r['id'], 'liga': str(r['llave'])[5:], 't': int(r.get('t') or 0)} for r in cola if isinstance(r, dict)
+            and r.get('id') and not r.get('estado') and str(r.get('llave') or '').startswith('liga:')]
+
+
 def cerrados(cola=None):
     """Los números de los reportes que Dlx ya decidió desde el Dashboard (`{'4', '7'}`): su fila de ✅ Decidir se
     cierra sola (`pendientes._resuelto_ya()`). Vacío si la cola no se pudo leer."""
