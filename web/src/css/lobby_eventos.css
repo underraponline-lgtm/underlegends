@@ -1,0 +1,46 @@
+/* 🏠 El evento de nuevos y el de regreso, en el Lobby y en Eventos (web/src/lobby_eventos.jsx). El mismo papel blanco con la
+   sombra corrida del botón grande del Lobby (`.lb-boton`): verde, y amarilla cuando ya te anotaste. La fecha va en su bloque
+   negro. Es siempre claro, así que no cambia con el tema */
+.lev-lobby{background:#030304;padding:16px 16px 14px}
+.lev-evs{display:grid;gap:22px;margin:20px 16px 24px}
+.lev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;min-width:0;padding:14px;background:#F6F6F6;color:#030304;
+  border:2px solid #030304;box-shadow:6px 6px 0 #29B298}
+.lev.anotado{box-shadow:6px 6px 0 #F5C542}
+.lev p,.lev h2{margin:0}
+.lev-dia{display:grid;align-content:center;justify-items:center;gap:4px;align-self:start;width:68px;padding:12px 0 11px;background:#030304;color:#F6F6F6;
+  font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.lev-dia b{font:900 36px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:0;font-variant-numeric:tabular-nums}
+.lev-tx{display:grid;gap:8px;min-width:0;align-content:start}
+.lev-et{display:flex;flex-wrap:wrap;gap:6px;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.lev-et span{padding:5px 8px;background:#E41373;color:#fff}
+.lev.anotado .lev-et span{background:#030304}
+.lev-et em{padding:5px 8px;background:#F5C542;color:#030304;font-style:normal}
+.lev h2{font:900 24px/1.02 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
+.lev-f{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font:500 15px/1.35 Archivo,sans-serif}
+.lev-f b{font-weight:800}
+.lev-tu{color:#4A4A46}
+.lev-p{font:500 15px/1.4 Archivo,sans-serif;color:#2B2B28;max-width:52ch}
+.lev-m{display:flex;flex-wrap:wrap;gap:2px 14px;font:600 15px/1.3 "Barlow Condensed",sans-serif;color:#4A4A46}
+.lev-acc{grid-column:1/-1;display:grid;gap:8px;min-width:0}
+.lev-acc .btn{width:100%;white-space:normal;text-align:center}
+.lev-acc .btn[aria-disabled]{opacity:.6;cursor:default}
+.lev-sec{background:transparent;color:#030304;border-color:#030304}
+.lev-con,.lev-nota,.lev-para{font:500 14px/1.4 Archivo,sans-serif;color:#4A4A46;text-align:center}
+.lev-para{color:#030304;font-weight:600}
+.lev-nota{color:#030304;font-weight:700}
+.lev-nota:empty{display:none}
+@media (max-width:380px){.lev{gap:12px;padding:12px}.lev-dia{width:58px}.lev-dia b{font-size:30px}.lev h2{font-size:21px}}
+@media (min-width:900px){
+  .app .lev-lobby{padding:24px var(--gut) 20px}
+  .lev-evs{margin:24px var(--gut,40px) 28px}
+  .lev{gap:22px;padding:18px 22px 18px 18px}
+  .lev-dia{width:104px;padding:20px 0 18px;font-size:18px}
+  .lev-dia b{font-size:58px}
+  .lev h2{font-size:34px}
+  .lev-lobby .lev,.lev-evs:not(.dos) .lev{grid-template-columns:auto minmax(0,1fr) minmax(220px,auto);align-items:center}
+  .lev-lobby .lev-dia,.lev-evs:not(.dos) .lev-dia{align-self:stretch}
+  .lev-lobby .lev-acc,.lev-evs:not(.dos) .lev-acc{grid-column:auto;max-width:280px}
+  .lev-evs.dos{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+  .lev-evs.dos .lev{grid-template-rows:1fr auto}
+  .lev-evs.dos .lev h2{font-size:26px}
+}

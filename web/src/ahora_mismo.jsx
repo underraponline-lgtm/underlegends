@@ -24,26 +24,30 @@ function muestra(liga, ahora) {
     p: 9 - i * 3, m: 4 - i, d: ahora - (i + 1) * 17 * 60000 })) };
 }
 
-/** `{t, ll}` de `/api/ahora`, al día cada minuto mientras la pestaña se ve. `null` hasta la primera respuesta. */
+// ⚡ UN SOLO PEDIDO PARA TODOS LOS QUE LO USAN (26/12/2026): también lo miran las tarjetas de los eventos de nuevos y de regreso
+// (lobby_eventos.jsx, el campo `pr`). Lo que llega queda en `window.AHORA` y se avisa con `lg:ahora`
+let ultAhora = 0;
+function pedirAhora() {
+  if (document.hidden || Date.now() - ultAhora < CADA_MS - 5000) return;
+  ultAhora = Date.now();
+  fetch('/api/ahora', { headers: { accept: 'application/json' } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { if (j && Array.isArray(j.ll)) { window.AHORA = j; window.dispatchEvent(new Event('lg:ahora')); } })
+    .catch(() => {});
+}
+
+/** `{t, ll, pr?}` de `/api/ahora`, al día cada minuto mientras la pestaña se ve. `null` hasta la primera respuesta. */
 export function useAhora() {
   const [d, setD] = useState(() => (typeof window !== 'undefined' && window.AHORA) || null);
   useEffect(() => {
-    let vivo = true;
-    let ult = 0;
-    const pedir = () => {
-      if (document.hidden) return;
-      ult = Date.now();
-      fetch('/api/ahora', { headers: { accept: 'application/json' } })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => { if (vivo && j && Array.isArray(j.ll)) { window.AHORA = j; setD(j); } })
-        .catch(() => {});
-    };
-    pedir();
-    const t = setInterval(pedir, CADA_MS);
+    const f = () => setD(window.AHORA || null);
+    window.addEventListener('lg:ahora', f);
+    f();
+    pedirAhora();
+    const t = setInterval(pedirAhora, CADA_MS);
     // al volver a la pestaña, lo de ahora (si pasó el minuto): no lo de cuando se fue
-    const vis = () => { if (!document.hidden && Date.now() - ult > CADA_MS - 5000) pedir(); };
-    document.addEventListener('visibilitychange', vis);
-    return () => { vivo = false; clearInterval(t); document.removeEventListener('visibilitychange', vis); };
+    document.addEventListener('visibilitychange', pedirAhora);
+    return () => { window.removeEventListener('lg:ahora', f); clearInterval(t); document.removeEventListener('visibilitychange', pedirAhora); };
   }, []);
   return d;
 }

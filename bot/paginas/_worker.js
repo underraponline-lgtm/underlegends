@@ -214,6 +214,8 @@ const AVISOS = {
   '/api/avisos/dueno-pasos': 'POST',
   // 🔗 la invitación a un servidor donde está el bot, sólo para Dlx (26/12/2026)
   '/api/avisos/dueno-invita': 'POST',
+  // 🏠 anotarte al evento de nuevos o al de regreso, con tu sesión (26/12/2026). Ver bot/lobby_eventos.js
+  '/api/avisos/lobby-evento': 'POST',
   // 🧭 el tutorial (12/10/2026): qué vio un navegador, sin nada de nadie. Ver `tutorial()` en bot/avisos.js
   '/api/avisos/tutorial': 'POST',
   // 📊 qué secciones se abren (12/10/2026): una por navegador y por día. Ver `seccion()` en bot/avisos.js

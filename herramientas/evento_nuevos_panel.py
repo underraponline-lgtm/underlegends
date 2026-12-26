@@ -8,11 +8,13 @@
     📅 UN EVENTO CON DÍA (25/12/2026): el panel muestra ése solo, con su fecha y un botón
     python herramientas/evento_nuevos_panel.py --agendar comp 4/1 "8 PM"          sólo la fecha en el panel, sin avisar a nadie
     python herramientas/evento_nuevos_panel.py --anunciar 3 "Quien conduce"       el anuncio, con la mención de los anotados
+    🏠 Con quién lo conduce, `--anunciar` también prende su tarjeta en el Lobby y en Eventos de la página (bot/lobby_eventos.js)
 
     🔁 EL PANEL «DE REGRESO», para los inactivos (28/11/2026), lo mismo con `--vuelve`:
     python herramientas/evento_nuevos_panel.py --vuelve                     qué haría (el canal, sus permisos y el panel)
     python herramientas/evento_nuevos_panel.py --vuelve --crear             crea el canal «✦🔁・de-regreso» si no está
     python herramientas/evento_nuevos_panel.py --vuelve --publicar          publica el panel UNA vez (o lo pone al día)
+    python herramientas/evento_nuevos_panel.py --vuelve --agendar comp 11/1 "8 PM"   sólo la fecha en ese panel, sin avisar
 
 Por qué: el 80 % juega un evento y se va, y cuando Dlx les ofreció a mano a los nuevos «un evento sólo para los que
 empiezan», el 95 % dijo que sí. El panel junta a los interesados solo (`bot/nuevos.js`) en cuatro actividades —Competencia,
@@ -222,6 +224,19 @@ def main(publicar, vuelve=False, crear=False, fecha=None):
     return 0
 
 
+def fecha_de(argv):
+    """Lo que se le manda al objeto por `--agendar` o `--anunciar` (`None` sin ninguno). Con `--vuelve`, el agendado es de los
+    que vuelven; al anunciar no hace falta decirlo: lo sabe la fila. Pura."""
+    if '--agendar' in argv:
+        act, dia, hora = argv[argv.index('--agendar') + 1:][:3]
+        return {'agendar': dict({'act': act, 'dia': dia, 'hora': hora, 'callado': True},
+                                **({'tipo': 'vuelve'} if '--vuelve' in argv else {}))}
+    if '--anunciar' in argv:
+        num, quien = argv[argv.index('--anunciar') + 1:][:2]
+        return {'anunciar': {'id': int(num), 'host': quien}}
+    return None
+
+
 def _self_check():
     fallas = 0
 
@@ -259,6 +274,10 @@ def _self_check():
     ok(ow['55']['type'] == 1 and bool(int(ow['55']['allow']) & ESCRIBIR), 'el bot escribe (el panel)')
     c, _m = elegir(cs2 + [{'id': '22', 'type': 0, 'name': '✦🔁・de-regreso', 'parent_id': '3'}], VUELVE)
     ok(c and c['id'] == '22', 'el canal se encuentra por cómo termina: «de-regreso»')
+    ok(fecha_de(['x', '--agendar', 'comp', '4/1', '8 PM']) == {'agendar': {'act': 'comp', 'dia': '4/1', 'hora': '8 PM', 'callado': True}}
+       and fecha_de(['x', '--vuelve', '--agendar', 'comp', '11/1', '8 PM'])['agendar']['tipo'] == 'vuelve'
+       and fecha_de(['x', '--anunciar', '3', 'Ana']) == {'anunciar': {'id': 3, 'host': 'Ana'}} and fecha_de(['x']) is None,
+       'agendar es callado, y con --vuelve va al panel de los que vuelven')
     print('todo ok' if not fallas else '%d fallas' % fallas)
     return 1 if fallas else 0
 
@@ -266,11 +285,4 @@ def _self_check():
 if __name__ == '__main__':
     if '--auto' in sys.argv:
         sys.exit(_self_check())
-    fecha = None
-    if '--agendar' in sys.argv:
-        act, dia, hora = sys.argv[sys.argv.index('--agendar') + 1:][:3]
-        fecha = {'agendar': {'act': act, 'dia': dia, 'hora': hora, 'callado': True}}
-    elif '--anunciar' in sys.argv:
-        num, quien = sys.argv[sys.argv.index('--anunciar') + 1:][:2]
-        fecha = {'anunciar': {'id': int(num), 'host': quien}}
-    sys.exit(main('--publicar' in sys.argv, fecha=fecha, vuelve='--vuelve' in sys.argv, crear='--crear' in sys.argv))
+    sys.exit(main('--publicar' in sys.argv, fecha=fecha_de(sys.argv), vuelve='--vuelve' in sys.argv, crear='--crear' in sys.argv))

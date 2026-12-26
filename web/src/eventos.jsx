@@ -21,6 +21,7 @@ import { AvisoMods } from './mods_aviso.jsx';
 import { NombreT } from './puesto.js';
 // 🎯 «Busco batalla» (29/11/2026): la misma cola que el panel de buscar-batalla en DRA (bot/busco.js). Apagado hasta los 3.000
 import { BuscoBatalla } from './busco.jsx';
+import { EventosParaTi } from './lobby_eventos.jsx';
 // 🎙️▶ los eventos grabados, arriba y en cada evento (02/12/2026, Dlx: «la gente no sabe que los eventos se graban»)
 import { BotonVerEvento, GrabadosArriba, abrirEvento, useRecientes } from './eventos_grabados.jsx';
 
@@ -1529,6 +1530,8 @@ export function Eventos({ liga, vivoL, dia: diaRuta, avisos }) {
       {/* 🎙️▶ ARRIBA, LO GRABADO (02/12/2026, Dlx: «la gente no sabe que los eventos se graban»): los últimos eventos con
           grabación, y cada uno se escucha sin entrar a la llave. Sin ninguno, no se dibuja */}
       <GrabadosArriba liga={liga} cls="evp-cuerpo" />
+      {/* 🏠 el evento de nuevos y el de regreso, con su fecha, para todos (26/12/2026) */}
+      <EventosParaTi liga={liga} dc={quienMira().dc} />
       <BuscoBatalla />
       <nav data-tuto="ev-dias" className="evp-dias" aria-label="Días">
         <div className="evp-dias-in" ref={tira}>

@@ -288,6 +288,8 @@ jobs:
           node bot/tickets_prueba.mjs
           # 🐣 el Evento de Nuevos (29/11/2026): la rueda de los que conducen y el «¿cómo te fue?»
           node bot/nuevos_extra_prueba.mjs
+          # 🏠 las dos tarjetas del Lobby (26/12/2026): quién ve cuál, sin host ninguna, y anotarse en la misma lista que Discord
+          node bot/lobby_eventos_prueba.mjs
           # 🌐 el Staff de la página (29/11/2026): lo que se anota, las preguntas de ULAYA, el Premium mientras esté activo
           node bot/staff_web_prueba.mjs
           python bot/staff_web.py --auto

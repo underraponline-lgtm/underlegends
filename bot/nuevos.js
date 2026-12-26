@@ -189,7 +189,7 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
     const n = Number(c[af.id]) || 0;
     return [DR.fila(DR.ACT[af.id], af.id === 'entr' ? 'Entrenar' : af.nombre, '**<t:' + sf + ':F>**\n<t:' + sf + ':R>' + (pf.donde ? ' · 📍 ' + esc(pf.donde) : ''),
       DR.bot('✋', 'Anotarme', 'evn:' + k.pre + af.id)),
-    V.T(QUE_ES[af.id] + '\n**👥 ' + n + (n === 1 ? ' anotado' : ' anotados') + '**' + (pf.hostn ? ' · 🎙️ Conduce ' + esc(pf.hostn) : ''))];
+    V.T((k.tipo === 'vuelve' && af.id === 'comp' ? 'Una llave entre gente que también vuelve, uno contra uno, con jurado.' : QUE_ES[af.id]) + '\n**👥 ' + n + (n === 1 ? ' anotado' : ' anotados') + '**' + (pf.hostn ? ' · 🎙️ Conduce ' + esc(pf.hostn) : ''))];
   })() : k.acts.map((a) => {
     const n = Number(c[a.id]) || 0;
     const hay = n >= a.grupo;
@@ -200,9 +200,10 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
   const p0 = (prox || [])[0];
   const a0 = p0 ? (k.act(p0.act) || { emoji: '🐣', nombre: p0.act }) : null;
   const s0 = p0 ? Math.floor(Number(p0.cuando) / 1000) : 0;
-  const prox0 = af ? '¿Quieres que te avise? Un mensaje 30 minutos antes.' + ((prox || []).length > 1 ? '\n-# y ' + (prox.length - 1) + ' más en «Próximos»' : '')
+  const prox0 = af ? '¿Quieres que te avise? Un mensaje 30 minutos antes.' + ((prox || []).length > 1 && k.tipo === 'nuevos' ? '\n-# y ' + (prox.length - 1) + ' más en «Próximos»' : '')
     : p0 ? '📅 **Próximo:** ' + a0.emoji + ' ' + a0.nombre + ' · <t:' + s0 + ':F> (<t:' + s0 + ':R>)'
     + (p0.donde ? '\n-# 📍 ' + esc(p0.donde) : '') + ((prox || []).length > 1 ? '\n-# y ' + (prox.length - 1) + ' más en «Próximos»' : '') : '';
+  // 🔁 «De regreso» no tiene el menú: con un evento agendado, las otras actividades van en botones chicos
   // 🐉 con el dragón (22/12/2026): la portada, las filas, la cola y al final el menú o «Ya no puedo»
   const c0 = k.tipo === 'nuevos' ? 'nuevos' : 'regreso';
   const filas = k.tipo === 'nuevos'
@@ -214,7 +215,8 @@ function panelDe(k, cuentas, intro, pie, prox = []) {
       ...(af ? k.acts.filter((a) => a.id !== af.id).map((a) => ({ label: 'Me interesa: ' + a.nombre, value: a.id, description: CORTO[a.id].slice(0, 95), emoji: { name: a.emoji } })) : []),
       { label: 'Ya no puedo', value: 'no', description: 'Salir de todas las actividades', emoji: { name: '🚪' } },
     ] }] }]
-    : [V.fila(DR.bot('🚪', 'Ya no puedo', 'evn:' + k.pre + 'no', 2))];
+    : [V.fila(...(af ? k.acts.filter((a) => a.id !== af.id).map((a) => DR.bot(a.emoji, a.nombre, 'evn:' + k.pre + a.id, 2)) : []),
+      DR.bot('🚪', 'Ya no puedo', 'evn:' + k.pre + 'no', 2))];
   // 🔔 al costado de la fecha, «Avísame» (Dlx, 14/12/2026): un privado 30 minutos antes, sólo a quien lo toca
   return DR.panel(DR.COL[c0], [DR.im('p_' + c0, k.nombre), DR.titulo(c0, c0 === 'nuevos' ? 'Empieza con gente como tú' : 'Te guardamos un lugar'), V.T(intro), ...secs,
     prox0 ? (p0.id ? V.seccion(prox0, V.boton('Avísame', 'evn:av-' + p0.id, 2, { emoji: { name: '🔔' } })) : V.T(prox0)) : null,
@@ -235,11 +237,13 @@ export function panelMsg(cuentas, prox = []) {
 }
 
 /** 🔁 El panel «De regreso», igual de público, con sus actividades y sus botones `evn:v-…` */
-export function panelVuelveMsg(cuentas) {
-  return panelDe(TIPOS.vuelve, cuentas, 'Volver es más fácil con otros que también vuelven. Anótate y te avisamos el día y la hora.',
-    'Toca otra vez para salir. La anotación dura ' + DIAS + ' días.');
+export function panelVuelveMsg(cuentas, prox = []) {
+  const con = (prox || []).length > 0;
+  return panelDe(TIPOS.vuelve, cuentas, 'Volver es más fácil con otros que también vuelven. ' + (con ? 'Ya tiene día: toca **Anotarme** y te esperamos.'
+    : 'Anótate y te avisamos el día y la hora.'),
+  con ? 'Toca otra vez para salir. Tu lugar queda guardado hasta el evento.' : 'Toca otra vez para salir. La anotación dura ' + DIAS + ' días.', prox);
 }
-const panelMsgDe = (k, c, o = null) => (k.tipo === 'vuelve' ? panelVuelveMsg(c) : panelMsg(c, o ? proximos(o) : []));
+const panelMsgDe = (k, c, o = null) => { const px = o ? proximos(o, Date.now(), k.tipo) : []; return k.tipo === 'vuelve' ? panelVuelveMsg(c, px) : panelMsg(c, px); };
 
 /** 📣 El aviso al staff: los anotados a esa actividad, en orden, con su mención (que no suena: `allowed_mentions` vacío). */
 export function staffMsg(lista, hito, act, tipo, host = null) {
@@ -271,7 +275,8 @@ export function respuestaTxt(j) {
   const estoy = mias.length ? '\n-# Ahora estás en: ' + mias.map(titulo).join(' · ') + '.' : '\n-# Ya no estás en ninguna.';
   if (k.tipo === 'vuelve') {
     switch (x.estado) {
-      case 'anotado': return '🔁 ¡Qué bueno verte! Te anotaste en **' + (a ? titulo(a) : 'la actividad') + '**: cuando se arme el'
+      case 'anotado': if (x.cuando) return '🔁 ¡Qué bueno verte! Te anotaste en **' + (a ? titulo(a) : 'la actividad') + '**. Es el <t:' + Math.floor(x.cuando / 1000) + ':F>, en Discord Rap Español.' + estoy;
+        return '🔁 ¡Qué bueno verte! Te anotaste en **' + (a ? titulo(a) : 'la actividad') + '**: cuando se arme el'
         + ' grupo te avisamos en este canal con el día y la hora.' + estoy;
       case 'quitado': return '👋 Listo, saliste de **' + (a ? titulo(a) : 'la actividad') + '**.' + estoy;
       case 'activo': return '🔁 Esto es para los que vuelven después de ' + VUELVE_DIAS + ' días o más sin jugar, y tú jugaste hace'
@@ -337,7 +342,7 @@ export function vencer(o, ahora, tipo) {
   const k = tipoDe(tipo);
   const hasta = ahora - DIAS * DIA_MS;
   // 📅 con día puesto no se vence: quien se anotó hace 20 días tiene que recibir el recordatorio (25/12/2026)
-  const conDia = k.tipo === 'nuevos' ? new Set(proximos(o, ahora).map((x) => x.act)) : new Set();
+  const conDia = new Set(proximos(o, ahora, k.tipo).map((x) => x.act));
   const acts = [...new Set(o.sql.exec(`SELECT act FROM ${k.tabla} WHERE t < ?`, hasta).toArray().map((f) => f.act))].filter((x) => !conDia.has(x));
   for (const x of acts) o.sql.exec(`DELETE FROM ${k.tabla} WHERE t < ? AND act = ?`, hasta, x);
   return acts;
@@ -405,6 +410,8 @@ async function quizasAvisar(o, act, ahora, dueno, k = TIPOS.nuevos) {
  * `dueno`: el Discord ID de Dlx (`DUENO` de avisos.js), para su campana.
  * `{ok, estado, act, mias, cuentas, eventos}`: anotado · quitado · jugo (más de 2 eventos) · todo_quitado · no_estaba;
  * en «De regreso» (`tipo: 'vuelve'`), en vez de `jugo`: activo (jugó hace poco) · sin_dato (el ciclo todavía no mandó).
+ * 🌐 Desde la página (`poner: true | false`, bot/lobby_eventos.js, 26/12/2026) no es un interruptor: `true` sólo entra y
+ * `false` sólo sale, así un doble toque o dos pestañas no lo sacan. Si ya estaba, `estado: 'ya'` y no se toca nada.
  * Después de cualquier cambio, los contadores del panel y, si toca, el aviso al staff.
  */
 export async function anotar(o, d, ahora = Date.now(), dueno = '') {
@@ -421,7 +428,9 @@ export async function anotar(o, d, ahora = Date.now(), dueno = '') {
   } else {
     act = k.act(accion).id;
     const esta = !!o.sql.exec(`SELECT 1 AS x FROM ${k.tabla} WHERE quien = ? AND act = ?`, quien, act).toArray()[0];
-    if (esta) {
+    if (esta && d.poner === true) estado = 'ya';
+    else if (!esta && d.poner === false) estado = 'no_estaba';
+    else if (esta) {
       o.sql.exec(`DELETE FROM ${k.tabla} WHERE quien = ? AND act = ?`, quien, act);
       estado = 'quitado';
       tocadas.add(act);
@@ -449,7 +458,7 @@ export async function anotar(o, d, ahora = Date.now(), dueno = '') {
   }
   const out = { ok: true, estado, act, mias: misActs(o, quien, k), cuentas: cuentas(o, k.tipo), eventos };
   if (k.tipo === 'vuelve') out.tipo = 'vuelve';
-  else if (estado === 'anotado') { const px = proximos(o, ahora).find((x) => x.act === act); if (px) out.cuando = Number(px.cuando); }
+  if (estado === 'anotado' || estado === 'ya') { const px = proximos(o, ahora, k.tipo).find((x) => x.act === act); if (px) out.cuando = Number(px.cuando); }
   return out;
 }
 
@@ -704,16 +713,27 @@ export const RECORDAR_MIN = 30;
 export const AGENDA_MAX = 3;
 const ESTADOS = { agendado: '📅', hecho: '✅', cancelado: '✖️' };
 
+const CON_TIPO = new WeakSet();
 export function agendaTablas(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS nuevos_agenda (id INTEGER PRIMARY KEY AUTOINCREMENT, act TEXT NOT NULL, cuando INTEGER NOT NULL, '
     + "donde TEXT NOT NULL DEFAULT '', host TEXT NOT NULL DEFAULT '', hostn TEXT NOT NULL DEFAULT '', ids TEXT NOT NULL DEFAULT '[]', "
     + "anuncio TEXT NOT NULL DEFAULT '', estado TEXT NOT NULL DEFAULT 'agendado', recordado INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL)");
   sql.exec('CREATE INDEX IF NOT EXISTS nuevos_agenda_estado ON nuevos_agenda (estado, cuando)');
+  // 🔁 de qué panel es (26/12/2026): 'nuevos' o 'vuelve'. Las filas de antes son todas de los nuevos. Preguntando con un
+  // SELECT, como en `nuevosTablas()`, y una vez por base
+  if (CON_TIPO.has(sql)) return;
+  try { sql.exec('SELECT tipo FROM nuevos_agenda LIMIT 1').toArray(); } catch (e) {
+    sql.exec("ALTER TABLE nuevos_agenda ADD COLUMN tipo TEXT NOT NULL DEFAULT 'nuevos'");
+  }
+  CON_TIPO.add(sql);
 }
+//: el panel de un agendado, y cómo se nombra a quién es («para nuevos», «de regreso»)
+const kDe = (x) => tipoDe(x && x.tipo);
+const paraQuien = (x) => (kDe(x).tipo === 'vuelve' ? 'de regreso' : 'para nuevos');
 const agendados = (o) => { agendaTablas(o.sql); return o.sql.exec("SELECT * FROM nuevos_agenda WHERE estado = 'agendado' ORDER BY cuando").toArray(); };
 const leerIds = (s) => { try { const x = JSON.parse(s || '[]'); return Array.isArray(x) ? x.filter((q) => QUIEN.test(String(q))).map(String) : []; } catch (e) { return []; } };
 /** A quiénes se avisa de un agendado: los anotados de AHORA (los que se sumaron después cuentan, los que salieron no). */
-const genteDe = (o, x) => anotados(o, x.act).map((y) => String(y.quien)).slice(0, 100);
+const genteDe = (o, x) => anotados(o, x.act, kDe(x)).map((y) => String(y.quien)).slice(0, 100);
 export const puedeTablero = (roles, esDueno) => !!esDueno || (roles || []).some((r) => ROLES_TABLERO.includes(String(r)));
 
 /**
@@ -747,9 +767,10 @@ export function aUnixET(dia, hora, ahora = Date.now()) {
   return t;
 }
 
-/** 📅 Los próximos (agendados que no pasaron hace más de 3 h), para el panel público: `[{act, cuando, donde, hostn}]`. */
-export function proximos(o, ahora = Date.now()) {
-  try { return agendados(o).filter((x) => Number(x.cuando) > ahora - 3 * 3600000).slice(0, 6); } catch (e) { return []; }
+/** 📅 Los próximos de un panel (agendados que no pasaron hace más de 3 h): `[{act, cuando, donde, hostn}]`. `tipo`: el de los nuevos o `'vuelve'`. */
+export function proximos(o, ahora = Date.now(), tipo = 'nuevos') {
+  const k = tipoDe(tipo);
+  try { return agendados(o).filter((x) => kDe(x) === k && Number(x.cuando) > ahora - 3 * 3600000).slice(0, 6); } catch (e) { return []; }
 }
 
 /** 📋 El tablero del equipo (V2, privado), como panel de control: cada actividad con «Abrir» (su panel), un menú para abrir
@@ -765,7 +786,7 @@ export function tableroMsg(lista, agenda) {
   const lineas = ag.slice(0, 6).map((x) => {
     const a = actividad(x.act) || { emoji: '🐣', nombre: x.act };
     const t = Math.floor(Number(x.cuando) / 1000);
-    return '**#' + x.id + '** ' + a.emoji + ' ' + a.nombre + ' · <t:' + t + ':f> (<t:' + t + ':R>)';
+    return '**#' + x.id + '** ' + a.emoji + ' ' + a.nombre + (kDe(x).tipo === 'vuelve' ? ' 🔁 de regreso' : '') + ' · <t:' + t + ':f> (<t:' + t + ':R>)';
   });
   const dentro = [V.T('## 📋 Tablero de nuevos\n-# Toca **Abrir** en una actividad para verla y agendarla. Los anotados se avisan solos.'),
     V.sep(), ...secs, V.sep(),
@@ -773,7 +794,7 @@ export function tableroMsg(lista, agenda) {
   if (BANNERS['tablero-nuevos']) dentro.push(V.galeria({ media: { url: BANNERS['tablero-nuevos'] }, description: 'Tablero de nuevos' }));
   const opciones = ag.slice(0, 25).map((x) => {
     const a = actividad(x.act) || { emoji: '🐣', nombre: x.act };
-    return { label: ('#' + x.id + ' ' + a.nombre).slice(0, 100), value: String(x.id), emoji: { name: a.emoji },
+    return { label: ('#' + x.id + ' ' + a.nombre + (kDe(x).tipo === 'vuelve' ? ' · de regreso' : '')).slice(0, 100), value: String(x.id), emoji: { name: a.emoji },
       description: (x.donde ? x.donde + ' · ' : '') + leerIds(x.ids).length + ' avisados' };
   });
   const menu = { type: 1, components: [{ type: 3, custom_id: 'evn:sel-ag', min_values: 1, max_values: 1,
@@ -804,7 +825,7 @@ export function panelAgendadoMsg(x, nota = '') {
   const abierto = x.estado === 'agendado';
   return V.mensaje({ color: abierto ? V.COLOR.verde : V.COLOR.amar, efimero: true, menciones: { parse: [] }, dentro: [
     ...(nota ? [V.T(nota)] : []),
-    V.T('## ' + a.emoji + ' #' + x.id + ' · ' + a.nombre + '\n📅 <t:' + t + ':F> (<t:' + t + ':R>)' + (x.donde ? '\n📍 ' + esc(x.donde) : '')
+    V.T('## ' + a.emoji + ' #' + x.id + ' · ' + a.nombre + (kDe(x).tipo === 'vuelve' ? ' · 🔁 de regreso' : '') + '\n📅 <t:' + t + ':F> (<t:' + t + ':R>)' + (x.donde ? '\n📍 ' + esc(x.donde) : '')
       + (x.host || x.hostn ? '\n🎙️ Conduce ' + (x.host ? '<@' + x.host + '>' : esc(x.hostn)) : '')
       + '\n' + (ESTADOS[x.estado] || '') + ' ' + (abierto ? (x.recordado ? 'agendado · ya se les recordó' : 'agendado') : x.estado)),
     V.sep(), V.T('**Avisados (' + ids.length + '):** ' + (ids.slice(0, 40).map((q) => '<@' + q + '>').join(' ') || '-# nadie')),
@@ -842,18 +863,19 @@ export function anuncioMsg(x, estado = 'agendado') {
   const s = Math.floor(Number(x.cuando) / 1000);
   const ids = leerIds(x.ids);
   const sonar = estado === 'agendado';
-  const titulo = estado === 'hecho' ? '✅ ' + a.emoji + ' ' + a.nombre + ' para nuevos · se hizo'
-    : estado === 'cancelado' ? '✖️ ' + a.emoji + ' ' + a.nombre + ' para nuevos · se canceló' : '🐣 ' + a.emoji + ' ' + a.nombre + ' para nuevos';
+  const pq = paraQuien(x);
+  const titulo = estado === 'hecho' ? '✅ ' + a.emoji + ' ' + a.nombre + ' ' + pq + ' · se hizo'
+    : estado === 'cancelado' ? '✖️ ' + a.emoji + ' ' + a.nombre + ' ' + pq + ' · se canceló' : kDe(x).emoji + ' ' + a.emoji + ' ' + a.nombre + ' ' + pq;
   const cuerpo = estado === 'cancelado' ? 'Siguen anotados: los avisamos con el día nuevo.'
     : estado === 'hecho' ? '¡Gracias a todos los que vinieron! Si quieres otra, anótate de nuevo en el panel.'
       : '📅 <t:' + s + ':F> · <t:' + s + ':R>\n' + (x.donde ? '📍 ' + esc(x.donde) + '\n' : '')
         + (x.host || x.hostn ? '🎙️ Conduce ' + (x.host ? '<@' + x.host + '>' : esc(x.hostn)) + '\n' : '')
         + '\n¿No puedes ir? Toca **Ya no puedo** en el panel y le dejas el lugar a otro.';
-  const ban = BANNERS['nuevos-' + x.act];
+  const ban = BANNERS[(kDe(x).tipo === 'vuelve' ? 'regreso-' : 'nuevos-') + x.act];
   return V.mensaje({ color: estado === 'cancelado' ? V.COLOR.rojo : V.COLOR.verde, efimero: false,
     arriba: sonar && ids.length ? [ids.map((q) => '<@' + q + '>').join(' ')] : [],
     menciones: sonar ? { parse: [], users: ids.slice(0, 100) } : { parse: [] },
-    dentro: [V.T('## ' + titulo + '\n' + cuerpo), ...(ban ? [V.galeria({ media: { url: ban }, description: a.nombre + ' para nuevos' })] : [])],
+    dentro: [V.T('## ' + titulo + '\n' + cuerpo), ...(ban ? [V.galeria({ media: { url: ban }, description: a.nombre + ' ' + pq })] : [])],
     filas: sonar && x.id ? [[V.boton('Avísame por privado', 'evn:av-' + x.id, 1, { emoji: { name: '🔔' } })]] : [] });
 }
 
@@ -886,33 +908,34 @@ export async function publicarTablero(o, d) {
 
 /**
  * 📅 `/nuevos-agendar`: `{act, dia, hora, donde, host, quien, nombre, roles, dueno}` (quién y sus roles los pone el Worker, del
- * formulario firmado). Publica el anuncio en el canal del panel público, anota la fila y pone al día el tablero y el panel.
+ * formulario firmado; `tipo: 'vuelve'`, para los de regreso, sólo desde la herramienta). Publica el anuncio en el canal del panel público, anota la fila y pone al día el tablero y el panel.
  */
 export async function agendar(o, d, ahora = Date.now()) {
   if (!puedeTablero(d && d.roles, d && d.dueno)) return { estado: 'sin_rol' };
-  const a = actividad(String((d && d.act) || ''));
+  const k = tipoDe(d && d.tipo);
+  const a = k.act(String((d && d.act) || ''));
   if (!a) return { error: 'faltan datos' };
   const cuando = aUnixET(d.dia, d.hora, ahora);
   if (!cuando) return { estado: 'fecha' };
   if (cuando < ahora - 5 * 60000 || cuando > ahora + 45 * DIA_MS) return { estado: 'fecha_lejos', cuando };
-  const p = o.leer(TIPOS.nuevos.panelK) || {};
+  const p = o.leer(k.panelK) || {};
   if (!p.canal || !o.env || !o.env.DISCORD_TOKEN) return { estado: 'sin_panel' };
   agendaTablas(o.sql);
-  const ids = anotados(o, a.id).map((x) => String(x.quien)).slice(0, 50);
+  const ids = anotados(o, a.id, k).map((x) => String(x.quien)).slice(0, 50);
   const callado = !!d.callado;             // sólo la fecha en el panel: el anuncio, con sus menciones, sale después (`anunciar()`)
   const hostn = String(d.host || d.nombre || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   const host = !d.host || String(d.host).trim().toLowerCase() === String(d.nombre || '').trim().toLowerCase() ? String(d.quien || '') : '';
-  const fila = { act: a.id, cuando, donde: String(d.donde || '').trim().slice(0, 60), host: QUIEN.test(host) ? host : '', hostn, ids: JSON.stringify(ids) };
+  const fila = { tipo: k.tipo, act: a.id, cuando, donde: String(d.donde || '').trim().slice(0, 60), host: QUIEN.test(host) ? host : '', hostn, ids: JSON.stringify(ids) };
   // primero la fila: el anuncio lleva «Avísame» con su número
-  o.sql.exec('INSERT INTO nuevos_agenda (act, cuando, donde, host, hostn, ids, anuncio, estado, recordado, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?)',
-    fila.act, cuando, fila.donde, fila.host, fila.hostn, fila.ids, '', 'agendado', ahora);
+  o.sql.exec('INSERT INTO nuevos_agenda (tipo, act, cuando, donde, host, hostn, ids, anuncio, estado, recordado, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)',
+    fila.tipo, fila.act, cuando, fila.donde, fila.host, fila.hostn, fila.ids, '', 'agendado', ahora);
   const id = Number((o.sql.exec('SELECT MAX(id) AS id FROM nuevos_agenda').toArray()[0] || {}).id) || 0;
   const r = callado ? null : await pedir(o, `/channels/${p.canal}/messages`, { method: 'POST', body: JSON.stringify(anuncioMsg(Object.assign({ id }, fila))) });
   const j = r && r.ok ? await r.json().catch(() => ({})) : {};
   if (!callado && !j.id) { o.sql.exec('DELETE FROM nuevos_agenda WHERE id = ?', id); return { error: 'discord', estado: r.status }; }
   if (j.id) o.sql.exec('UPDATE nuevos_agenda SET anuncio = ? WHERE id = ?', String(j.id), id);
   await editarTablero(o);
-  await editarPanel(o, 'nuevos');
+  await editarPanel(o, k.tipo);
   return { ok: true, estado: 'agendado', id, cuando, avisados: callado ? 0 : ids.length, act: titulo(a) };
 }
 
@@ -922,7 +945,7 @@ export async function anunciar(o, d) {
   const x = o.sql.exec('SELECT * FROM nuevos_agenda WHERE id = ?', Number(d && d.id) || 0).toArray()[0];
   if (!x || x.estado !== 'agendado') return { estado: 'no_esta' };
   if (x.anuncio) return { estado: 'ya_anunciado', anuncio: x.anuncio };
-  const p = o.leer(TIPOS.nuevos.panelK) || {};
+  const p = o.leer(kDe(x).panelK) || {};
   if (!p.canal || !o.env || !o.env.DISCORD_TOKEN) return { estado: 'sin_panel' };
   const ids = genteDe(o, x);
   const y = Object.assign({}, x, { ids: JSON.stringify(ids), hostn: String(d.host || x.hostn || '').trim().slice(0, 60), donde: String(d.donde || x.donde || '').trim().slice(0, 60) });
@@ -931,7 +954,7 @@ export async function anunciar(o, d) {
   if (!j.id) return { error: 'discord', estado: r.status };
   o.sql.exec('UPDATE nuevos_agenda SET anuncio = ?, ids = ?, hostn = ?, donde = ? WHERE id = ?', String(j.id), y.ids, y.hostn, y.donde, x.id);
   await editarTablero(o);
-  await editarPanel(o, 'nuevos');
+  await editarPanel(o, kDe(x).tipo);
   return { ok: true, estado: 'anunciado', id: x.id, avisados: ids.length };
 }
 
@@ -945,16 +968,16 @@ export async function cerrarAgenda(o, d) {
   o.sql.exec('UPDATE nuevos_agenda SET estado = ? WHERE id = ?', estado, x.id);
   if (estado === 'hecho') {
     // los que tuvieron su evento salen de la lista de esa actividad: el próximo grupo es de los que siguen esperando
-    for (const q of new Set([...leerIds(x.ids), ...genteDe(o, x)])) o.sql.exec('DELETE FROM nuevos_anot WHERE quien = ? AND act = ?', q, x.act);
+    for (const q of new Set([...leerIds(x.ids), ...genteDe(o, x)])) o.sql.exec(`DELETE FROM ${kDe(x).tabla} WHERE quien = ? AND act = ?`, q, x.act);
   }
-  const p = o.leer(TIPOS.nuevos.panelK) || {};
+  const p = o.leer(kDe(x).panelK) || {};
   if (p.canal && x.anuncio && o.env && o.env.DISCORD_TOKEN) {
     try { await pedir(o, `/channels/${p.canal}/messages/${x.anuncio}`, { method: 'PATCH', body: JSON.stringify(anuncioMsg(x, estado)) }); } catch (e) { /* sigue */ }
   }
   // 🔔 a los que pidieron el aviso, que no va (sólo si se canceló y todavía no se les había mandado el recordatorio)
   if (estado === 'cancelado') { try { await REC.mandar(o, 'nuevos:' + x.id, privadoMsg(x, p.canal, true)); } catch (e) { /* sigue */ } }
   await editarTablero(o);
-  await editarPanel(o, 'nuevos');
+  await editarPanel(o, kDe(x).tipo);
   const y = Object.assign({}, x, { estado });
   return { ok: true, estado, id: x.id, m: panelAgendadoMsg(y, estado === 'hecho' ? '✅ **Listo:** quedó como hecho y los que vinieron salieron de la lista.' : '✖️ **Cancelado:** el anuncio lo dice y siguen anotados.') };
 }
@@ -962,9 +985,10 @@ export async function cerrarAgenda(o, d) {
 /** ⏰ Desde el vigía (cada 5 min): a los agendados que empiezan en `RECORDAR_MIN` minutos o menos, UN recordatorio. */
 export async function recordar(o, ahora = Date.now()) {
   let n = 0;
-  const p = o.leer(TIPOS.nuevos.panelK) || {};
-  if (!p.canal || !o.env || !o.env.DISCORD_TOKEN) return 0;
+  if (!o.env || !o.env.DISCORD_TOKEN) return 0;
   for (const x of agendados(o)) {
+    const p = o.leer(kDe(x).panelK) || {};
+    if (!p.canal) continue;
     const falta = Number(x.cuando) - ahora;
     if (x.recordado || falta > RECORDAR_MIN * 60000 || falta < -10 * 60000) continue;
     o.sql.exec('UPDATE nuevos_agenda SET recordado = 1 WHERE id = ?', x.id);
@@ -974,7 +998,7 @@ export async function recordar(o, ahora = Date.now()) {
     try {
       await pedir(o, `/channels/${p.canal}/messages`, { method: 'POST', body: JSON.stringify(V.mensaje({ color: V.COLOR.amar, efimero: false,
         arriba: ids.length ? [ids.map((q) => '<@' + q + '>').join(' ')] : [], menciones: { parse: [], users: ids.slice(0, 100) },
-        dentro: [V.T('### ⏰ ' + a.emoji + ' ' + a.nombre + ' para nuevos · empieza <t:' + s + ':R>' + (x.donde ? '\n📍 ' + esc(x.donde) : ''))] })) });
+        dentro: [V.T('### ⏰ ' + a.emoji + ' ' + a.nombre + ' ' + paraQuien(x) + ' · empieza <t:' + s + ':R>' + (x.donde ? '\n📍 ' + esc(x.donde) : ''))] })) });
       n++;
     } catch (e) { /* el próximo intento, en 5 minutos (ya quedó marcado: mejor uno que dos) */ }
     // 🔔 y el privado a los que tocaron «Avísame»
@@ -987,12 +1011,12 @@ export async function recordar(o, ahora = Date.now()) {
 export function privadoMsg(x, canal, cancelado = false) {
   const a = actividad(x.act) || { emoji: '🐣', nombre: 'Evento' };
   const t = Math.floor(Number(x.cuando) / 1000);
-  const ban = BANNERS['nuevos-' + x.act];
+  const ban = BANNERS[(kDe(x).tipo === 'vuelve' ? 'regreso-' : 'nuevos-') + x.act];
   return V.mensaje({ color: cancelado ? V.COLOR.rojo : V.COLOR.amar, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro: [
-    V.T(cancelado ? '## ✖️ Se canceló: ' + a.emoji + ' ' + a.nombre + ' para nuevos\nTe avisamos cuando tenga día nuevo, en el canal de nuevos de DRA.'
-      : '## ⏰ ' + a.emoji + ' ' + a.nombre + ' para nuevos · <t:' + t + ':R>\n📅 <t:' + t + ':F>' + (x.donde ? '\n📍 ' + esc(x.donde) : '')
+    V.T(cancelado ? '## ✖️ Se canceló: ' + a.emoji + ' ' + a.nombre + ' ' + paraQuien(x) + '\nTe avisamos cuando tenga día nuevo, en el canal ' + (kDe(x).tipo === 'vuelve' ? '«De regreso»' : 'de nuevos') + ' de DRA.'
+      : '## ⏰ ' + a.emoji + ' ' + a.nombre + ' ' + paraQuien(x) + ' · <t:' + t + ':R>\n📅 <t:' + t + ':F>' + (x.donde ? '\n📍 ' + esc(x.donde) : '')
         + '\n-# Me pediste que te avisara en Discord Rap Español. Este aviso es sólo para ti.'),
-    ...(ban && !cancelado ? [V.galeria({ media: { url: ban }, description: a.nombre + ' para nuevos' })] : []),
+    ...(ban && !cancelado ? [V.galeria({ media: { url: ban }, description: a.nombre + ' ' + paraQuien(x) })] : []),
   ], filas: canal ? [[V.enlace('Ir al canal', 'https://discord.com/channels/' + GUILD_DRA + '/' + canal, '🐣')]] : [] });
 }
 
@@ -1094,7 +1118,7 @@ export async function sub(o, d, ahora = Date.now()) {
   if (!x) return { m: V.avisoMsg('Ese evento ya no está.') };
   if (d.accion === 'rec') {
     if (x.estado !== 'agendado') return { m: panelAgendadoMsg(x, 'Ese evento ya no está agendado.') };
-    const p = o.leer(TIPOS.nuevos.panelK) || {};
+    const p = o.leer(kDe(x).panelK) || {};
     const ids = leerIds(x.ids);
     const a = actividad(x.act) || { emoji: '🐣', nombre: x.act };
     const t = Math.floor(Number(x.cuando) / 1000);
@@ -1103,7 +1127,7 @@ export async function sub(o, d, ahora = Date.now()) {
       try {
         const r = await pedir(o, `/channels/${p.canal}/messages`, { method: 'POST', body: JSON.stringify(V.mensaje({ color: V.COLOR.amar, efimero: false,
           arriba: ids.length ? [ids.map((q) => '<@' + q + '>').join(' ')] : [], menciones: { parse: [], users: ids.slice(0, 100) },
-          dentro: [V.T('### ⏰ ' + a.emoji + ' ' + a.nombre + ' para nuevos · <t:' + t + ':F> (<t:' + t + ':R>)' + (x.donde ? '\n📍 ' + esc(x.donde) : ''))] })) });
+          dentro: [V.T('### ⏰ ' + a.emoji + ' ' + a.nombre + ' ' + paraQuien(x) + ' · <t:' + t + ':F> (<t:' + t + ':R>)' + (x.donde ? '\n📍 ' + esc(x.donde) : ''))] })) });
         ok = r.ok;
       } catch (e) { ok = false; }
     }
@@ -1125,7 +1149,7 @@ export async function reprogramar(o, d, ahora = Date.now()) {
   o.sql.exec('UPDATE nuevos_agenda SET cuando = ?, donde = ?, recordado = 0 WHERE id = ?', cuando, donde, x.id);
   REC.reabrir(o, 'nuevos:' + x.id);
   const y = Object.assign({}, x, { cuando, donde, recordado: 0 });
-  const p = o.leer(TIPOS.nuevos.panelK) || {};
+  const p = o.leer(kDe(x).panelK) || {};
   const ids = genteDe(o, x);
   const a = actividad(x.act) || { emoji: '🐣', nombre: x.act };
   if (p.canal && o.env && o.env.DISCORD_TOKEN) {
@@ -1134,10 +1158,10 @@ export async function reprogramar(o, d, ahora = Date.now()) {
     try {
       await pedir(o, `/channels/${p.canal}/messages`, { method: 'POST', body: JSON.stringify(V.mensaje({ color: V.COLOR.amar, efimero: false,
         arriba: ids.length ? [ids.map((q) => '<@' + q + '>').join(' ')] : [], menciones: { parse: [], users: ids.slice(0, 100) },
-        dentro: [V.T('### 📅 Cambió el día · ' + a.emoji + ' ' + a.nombre + ' para nuevos\nAhora es <t:' + t + ':F> (<t:' + t + ':R>)' + (donde ? '\n📍 ' + esc(donde) : ''))] })) });
+        dentro: [V.T('### 📅 Cambió el día · ' + a.emoji + ' ' + a.nombre + ' ' + paraQuien(x) + '\nAhora es <t:' + t + ':F> (<t:' + t + ':R>)' + (donde ? '\n📍 ' + esc(donde) : ''))] })) });
     } catch (e) { /* sigue */ }
   }
   await editarTablero(o);
-  await editarPanel(o, 'nuevos');
+  await editarPanel(o, kDe(x).tipo);
   return { ok: true, estado: 'reprogramado', id: x.id, cuando, act: titulo(a), avisados: ids.length };
 }

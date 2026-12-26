@@ -109,6 +109,7 @@ import * as FAQ from './faq_dc.js';
 // 🔁 los que vuelven (28/11/2026): «Mis revanchas», «Revancha» y «Llámalo», y sus rutas. Apagado: bot/regreso.py
 import * as RG from './regreso.js';
 import * as UL from './ulaya_ia.js';
+import * as LE from './lobby_eventos.js';
 // 🃏 la ranura de cada pieza: un efecto va en la de SU carta (28/11/2026)
 import { ranuraDe as ranuraPieza } from './tienda.js';
 // ⚖️ El Jurado en vivo (13/12/2026): el largo del comentario de su modal. Ver bot/jurado.js
@@ -5991,7 +5992,8 @@ export default {
     if (camino === '/avisos/dueno-invita') return SU.invitaDueno(req, env, quienPide);
     if (camino === '/avisos/apodo') return apodoPagina(req, env);
     if (camino.startsWith('/avisos/')) {
-      const ra = await rutaAvisos(req, env, camino);
+      // 🏠 anotarte al evento de nuevos o al de regreso desde la página (26/12/2026). bot/lobby_eventos.js
+      const ra = camino === '/avisos/lobby-evento' ? await LE.ruta(req, env, quienPide) : await rutaAvisos(req, env, camino);
       if (!sesionAlargada(req)) return ra;
       // 🔁 la sesión se alargó con este pedido: se lo dice a Pages, que repone la cookie (ver `SESION_DIAS` en avisos.js)
       const con = new Response(ra.body, ra);

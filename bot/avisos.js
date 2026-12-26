@@ -93,6 +93,8 @@ import * as SM from './staff_mes.js';
 import * as ESC from './escritas.js';
 // 🎯 «Busco batalla» en Discord y en la página (29/11/2026). bot/busco.js
 import * as BB from './busco.js';
+// 🏠 las dos tarjetas del Lobby: el evento de nuevos y el de regreso (26/12/2026). bot/lobby_eventos.js
+import * as LE from './lobby_eventos.js';
 // 📬 el buzón en hilos privados de DRA (28/11/2026): lee la bandeja de la campana. Ver bot/buzon.js
 import * as BZ from './buzon.js';
 // ⏰ el aviso de 15 minutos antes a quien se anotó (22/12/2026, apagado) y 🛠️ lo de Mods sobre una persona o un aviso
@@ -12807,6 +12809,7 @@ export class Avisos {
       if (ruta === '/premium-ciclo') return json(this.premiumCiclo(d));
       // 🔁 la lista de primerizos y enfriados: sólo la guarda, tal cual, para el Dashboard (nunca sale a la página)
       // 🐣 el Evento de Nuevos: un clic del panel (sólo del Worker: no está en `RUTAS`) y dónde está el panel (el ciclo)
+      if (ruta === '/lobby-evento') return json(await LE.apuntar(this, d, Date.now(), DUENO));
       if (ruta === '/nuevos-anotar') return json(await NU.anotar(this, d, Date.now(), DUENO));
       // 🐣 «¿cómo te fue?» y 🎙️ la rueda de los que conducen (sólo del Worker). Ver bot/nuevos.js
       if (ruta === '/nuevos-fb') return json(await NU.opinion(this, d, Date.now()));
@@ -13052,10 +13055,11 @@ export class Avisos {
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);
-          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error }));
+          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO) }));
         }
         const r = d.cobrar === 'dia' ? this.cobrarDia(q) : this.rachaDe(q);
-        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q) }));
+        // 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
+        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO) }));
       }
       // 🔗 lo del Pase para los roles vinculados (worker.js, `cuentaRol()`): sólo el nivel
       if (ruta === '/rol-datos') return json(this.rolDatos(d));

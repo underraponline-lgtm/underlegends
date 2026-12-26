@@ -17,6 +17,9 @@
 // ⚠️ SE VENCE SOLO: una fila sin latido en `CADUCA_MS` no se muestra (y se borra en el próximo envío). Si Railway se cae,
 // la página deja de mostrar llamadas que quizá ya terminaron en vez de mostrarlas para siempre.
 
+// 🏠 los eventos de nuevos y de regreso que se ven en el Lobby viajan acá (26/12/2026): así no hay un pedido más por visita
+import { publico as eventosLobby } from './lobby_eventos.js';
+
 export const CADUCA_MS = 15 * 60000;
 //: lo que el objeto acepta por envío (un grabador sano manda mucho menos)
 export const MAX_SERVIDORES = 80;
@@ -143,9 +146,17 @@ export function leer(o, ahora = Date.now()) {
   return { t: ahora, ll: ll.slice(0, MAX_PAGINA) };
 }
 
+/** 📤 Lo que contesta `/api/ahora`: las llamadas y, si hay, `pr` (bot/lobby_eventos.js). Un error de lo segundo no tapa lo primero. */
+export function respuesta(o, ahora = Date.now()) {
+  const r = leer(o, ahora);
+  let pr = null;
+  try { pr = eventosLobby(o, ahora); } catch (e) { pr = null; }
+  return pr ? Object.assign(r, { pr }) : r;
+}
+
 /** Las dos rutas del objeto: `/ahora-leer` (GET, la página) y `/ahora-poner` (POST, sólo desde el Worker con la clave). */
 export async function rutaObjeto(o, req, ruta) {
-  if (ruta === '/ahora-leer') return json(leer(o, Date.now()));
+  if (ruta === '/ahora-leer') return json(respuesta(o, Date.now()));
   const d = await req.json().catch(() => null);
   const r = await poner(o, d, Date.now());
   return json(r, r.error ? 400 : 200);

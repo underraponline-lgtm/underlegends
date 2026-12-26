@@ -12,6 +12,7 @@ import { Cabecera, EscenarioPrueba, Hero, Historias, Instalar, IrA, MENU, Tira, 
 import { LosQueMandan, Noticias } from './medio.jsx';
 import { Menu, Merch, Pie, Subir, Tabbar, Visor } from './abajo.jsx';
 import { Lobby } from './lobby.jsx';
+import { EventoLobby } from './lobby_eventos.jsx';
 import { useSorteo } from './panel.jsx';
 import { PistaNuevos } from './nuevos.jsx';
 // (SemanaComp, de semana_comp.jsx, ya no va en el Inicio: la reemplaza PnSemana del panel)
@@ -1179,6 +1180,8 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
         : pagina === 'mods' ? <Aislada reinicio={reinicio} key="Mods" n="Mods" pagina><Suspense fallback={<Cargando />}><ModsPagina dc={yo.dc} liga={liga} /></Suspense></Aislada>
         : pagina === 'cuenta' ? <Aislada reinicio={reinicio} key="Cuenta" n="Cuenta" pagina><Suspense fallback={<Cargando />}><Cuenta liga={liga} dc={yo.dc} parte={partes[1] || null} tema={tema} onTema={elegirTema} temaSv={temaSv} onTemaSv={elegirSv} /></Suspense></Aislada>
         : pagina === 'ajustes' ? <Aislada reinicio={reinicio} key="Ajustes" n="Ajustes" pagina><Suspense fallback={<Cargando />}><Cuenta liga={liga} dc={yo.dc} parte={partes[1] || null} tema={tema} onTema={elegirTema} temaSv={temaSv} onTemaSv={elegirSv} /></Suspense></Aislada> : <div className={'pg-entra pg-ini' + (va ? ' va-' + va : '')} key="inicio">
+        {/* 🏠 el evento de nuevos o el de regreso, si es para ti (26/12/2026): lobby_eventos.jsx. Quien compite seguido no lo ve */}
+        <Aislada reinicio={reinicio} n="EventoLobby"><EventoLobby liga={liga} dc={yo.dc} /></Aislada>
         {/* 🐣 LAS MISIONES PARA NUEVOS, LO PRIMERO DEL INICIO (17/11/2026, Dlx a la maqueta, «Tus elecciones»): antes iban
             dentro del lobby, debajo de las historias, el escenario y la tira, y en un teléfono de 844 empezaban en y=1118.
             Sólo mientras dura tu semana (`pistaDe()` de nuevos.jsx: si no, no se dibuja y el Inicio queda como siempre) */}
