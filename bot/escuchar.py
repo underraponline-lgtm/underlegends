@@ -2592,7 +2592,10 @@ def _equipos_con_espacios(rs):
     vistos, out = set(), []
     for ronda, bats in rs:
         out.append((ronda, [[_partir_equipo(x, vistos) for x in b] for b in bats]))
-        for b in bats:
+        # 🔴 LO YA PARTIDO, NO LO CRUDO (SNAKE NAVIRAP, SR, 25/12/2026, #842): la semi «masino prosu» se partía bien, pero quedaba
+        # anotada entera como si fuera alguien, y la final «masino prosu juanpa» salía `masino prosu + juanpa`: un campeón que no
+        # existe, con Masino y Prosu cobrando sólo la semi
+        for b in out[-1][1]:
             for x in b:
                 if not re.search(r'[+,&]', x):
                     vistos.add(norm(HISTORIA.sub('', x)))
@@ -8612,6 +8615,10 @@ def _check_dialectos():
          ru[-1] == ('FINAL', [['HASSAN + SEBITAS', 'POLLO SPORT']])),
         ('… y la primera ronda no se parte',
          ru[0][1][2] == ['POLLO SPORT', 'NC']),
+        # 🐍 SNAKE NAVIRAP (SR, 25/12/2026, #842): la pareja de la semi no es alguien nuevo para la final
+        ('… y la pareja de la semi se parte también en la final, con el refuerzo',
+         rondas_de('# CUARTOS\nTAMIN 🆚 JUANPA 🆚 MCO\nMASINO 🆚 PROSU 🆚 TUNTUN\n# SEMIFINALES\nJUANPA MCO 🆚 MASINO PROSU\n'
+                   '# FINAL\nTAMIN 🆚 MASINO PROSU JUANPA\n')[-1] == ('FINAL', [['TAMIN', 'MASINO + PROSU + JUANPA']])),
         # 👥 el guion de las pandillas (#724 WOF, #731 CH; Trelok: «PANCHOK-DLX-MAURO significa que es un team»)
         ('👥 `[Panchok-bloody-Lisenin]` y `[TONY - DARNBLESS - THO]`: la ronda es de equipos, se parten por el guion',
          rondas_de('# CUARTOS\n[A] vs [B] vs [C]\n# SEMIFINALES\n[last-lizenin] vs [Panchok-Bloddy]\n'
