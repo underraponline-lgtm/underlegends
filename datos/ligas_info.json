@@ -9,7 +9,14 @@
    "Bajan los últimos de la tabla, a FMH Under. Se entra subiendo desde FMH Under (sus 4 primeros), por fichaje o renovación del organizador, o como reemplazo de alguien que se baja.",
    "El podio (1º, 2º y 3º) va a la FMH Internacional, de 16."
   ],
-  "fuente": "Lo que publicó Urban Freestyle en sus canales"
+  "fuente": "Lo que publicó Urban Freestyle en sus canales",
+  "hist": [
+   [
+    "Una temporada anterior",
+    "Hinjkybesuk",
+    "tiene el rol de campeón en su servidor"
+   ]
+  ]
  },
  "fmh-andes": {
   "fmt": [
@@ -19,7 +26,19 @@
    "Bajan los 2 últimos, a FMH Under. Se entra subiendo desde FMH Under (sus 4 primeros), por fichaje o renovación, o como reemplazo: en Andes el reemplazante hereda los puntos del que se fue.",
    "El podio (1º, 2º y 3º) va a la FMH Internacional, de 16."
   ],
-  "fuente": "Lo que publicó Urban Freestyle en sus canales"
+  "fuente": "Lo que publicó Urban Freestyle en sus canales",
+  "hist": [
+   [
+    "Una temporada anterior",
+    "Medster",
+    "tiene el rol de campeón en su servidor"
+   ],
+   [
+    "Una temporada anterior",
+    "Senticide",
+    "tiene el rol de campeón en su servidor"
+   ]
+  ]
  },
  "fmh-carimex": {
   "fmt": [
@@ -29,7 +48,14 @@
    "Bajan los últimos a FMH Under: esta temporada su staff decía «los 2 últimos» y también «el último», sin cerrarlo. Se entra subiendo desde FMH Under (sus 4 primeros), por fichaje o renovación, o como reemplazo.",
    "El podio (1º, 2º y 3º) va a la FMH Internacional, de 16."
   ],
-  "fuente": "Lo que publicó Urban Freestyle en sus canales"
+  "fuente": "Lo que publicó Urban Freestyle en sus canales",
+  "hist": [
+   [
+    "Una temporada anterior",
+    "Jupiter",
+    "tiene el rol de campeón en su servidor"
+   ]
+  ]
  },
  "fmh-tricolor": {
   "fmt": [
@@ -40,7 +66,24 @@
    "Los 2 últimos están en zona de descenso directo, a FMH Under. Se entra subiendo desde FMH Under (sus 4 primeros), por fichaje o renovación, o como reemplazo.",
    "El podio (1º, 2º y 3º) va a la FMH Internacional, de 16."
   ],
-  "fuente": "Lo que publicó Urban Freestyle en sus canales"
+  "fuente": "Lo que publicó Urban Freestyle en sus canales",
+  "hist": [
+   [
+    "Una temporada anterior",
+    "Bloody",
+    "tiene el rol de campeón en su servidor"
+   ],
+   [
+    "Una temporada anterior",
+    "Altuve",
+    "tiene el rol de campeón en su servidor"
+   ],
+   [
+    "Una temporada anterior",
+    "MCO",
+    "tiene el rol de campeón en su servidor"
+   ]
+  ]
  },
  "fmh-espana": {
   "fmt": [
@@ -51,7 +94,14 @@
    "Bajan los 2 últimos, a FMH Under. Se entra subiendo desde FMH Under (sus 4 primeros), por fichaje o renovación, o como reemplazo. Cambiarse de liga tiene sanción: se arranca con puntos de menos.",
    "El podio (1º, 2º y 3º) va a la FMH Internacional, de 16."
   ],
-  "fuente": "Lo que publicó Urban Freestyle en sus canales"
+  "fuente": "Lo que publicó Urban Freestyle en sus canales",
+  "hist": [
+   [
+    "Una temporada anterior",
+    "Medster",
+    "tiene el rol de campeón en su servidor"
+   ]
+  ]
  },
  "fmh-under": {
   "fmt": [

@@ -1,0 +1,80 @@
+{
+ "_leeme": "📖 Lo que una liga dijo conversando y ningún lector puede sacar de un formato, leído a mano canal por canal (Dlx, 25/12/2026). `campeones`: {liga, t, c, n, msg, canal, por}, el que salió de una definición sin que nadie escriba «campeón». `sin_campeon`: {liga, t, n, msg, por}, la que quedó a medias: se muestra así y no se pregunta quién la ganó (si Dlx contestó en ✅ Decidir, vale lo de Dlx). `puntos`: {liga, t, j, c, pts, msg, por}, una batalla cedida o un default que se dio hablando. `msg` es el mensaje que lo prueba. Lo lee bot/ligas.py (`dichas()`). Sin citar a nadie: el repo es público.",
+ "campeones": [
+  {
+   "liga": "fmh-carimex",
+   "t": "2026-12-21T20:56:50Z",
+   "c": "MCO",
+   "n": 5,
+   "msg": "1584675969749229721",
+   "canal": "1511969585770004532",
+   "por": "La última batalla de la jornada 9 definía el título: MCO y Campoy llegaban empatados arriba y MCO la ganó"
+  },
+  {
+   "liga": "ufl-andes",
+   "t": "2026-10-28T21:52:00Z",
+   "c": "Xervoe",
+   "n": 1,
+   "msg": "1578982006124191875",
+   "canal": "1540456184828399626",
+   "por": "Primero en la tabla de la jornada 3, la última que publicó; su organizador lo confirmó como primero de la liga en el anuncio del 06/12"
+  },
+  {
+   "liga": "fzl",
+   "t": "2026-09-13T09:30:00Z",
+   "c": "Ceko",
+   "n": 16,
+   "msg": "1548626818695831563",
+   "canal": "838599987280609300",
+   "por": "Lo anunció su servidor el 13/09: 9 de 9"
+  }
+ ],
+ "sin_campeon": [
+  {
+   "liga": "fmh-andes",
+   "t": "2026-11-10T23:10:00Z",
+   "n": 5,
+   "msg": "1569851124050170010",
+   "por": "Se quedó en la jornada 5 de 9: se fue quien la organizaba y nadie la tomó. Zetryko y Maxirap iban empatados"
+  },
+  {
+   "liga": "fmh-albiceleste",
+   "t": "2026-12-20T23:59:00Z",
+   "n": 5,
+   "msg": "",
+   "por": "Se quedó en la jornada 5 de 9, el 05/11, y su servidor la dio por muerta el 20/12"
+  },
+  {
+   "liga": "ufl-argenspana",
+   "t": "2026-12-05T23:59:00Z",
+   "n": 1,
+   "msg": "",
+   "por": "Alcanzó a tener dos jornadas y sus competidores pasaron a otras ligas en el ciclo 2"
+  },
+  {
+   "liga": "ddf-dimension-word-series-26",
+   "t": "2026-11-19T00:00:00Z",
+   "n": null,
+   "msg": "",
+   "por": "Tres batallas y nada desde el 18/11"
+  },
+  {
+   "liga": "lkr-fms-coliseo",
+   "t": "2026-12-05T00:00:00Z",
+   "n": null,
+   "msg": "",
+   "por": "Dos batallas y nada desde el 04/12"
+  }
+ ],
+ "puntos": [
+  {
+   "liga": "fmh-andes",
+   "t": "2026-11-02T10:05:00Z",
+   "j": 5,
+   "c": "Maxirap",
+   "pts": 2,
+   "msg": "1566755201224806493",
+   "por": "Kochi no llegó a tiempo y le cedió la batalla; el organizador lo aceptó. En esta liga un default son 2 puntos"
+  }
+ ]
+}

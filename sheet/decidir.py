@@ -132,6 +132,8 @@ LIGA_FIN_RE = re.compile(r'^LIGA TERMINADA: (\S+) · (.+) · sin batallas desde 
 TABLA_LIGA_RE = re.compile(r'^TABLA DE LIGA: (\S+) · (.+) · mensaje (\d+)$')
 #: la respuesta de «sigue»: no se vuelve a preguntar hasta que juegue y pare otra vez
 LIGA_SIGUE = 'Todavía no terminó'
+#: 🕳️ y la que se quedó a medias (25/12/2026: FMH Andes, en la jornada 5 de 9): no se le inventa un campeón al que iba primero
+LIGA_NADIE = 'Quedó a medias: no la ganó nadie'
 
 NUEVO = 'Es alguien nuevo'
 #: la batalla que no se peleó (un walkover sin nadie que pase, una anulada)
@@ -3237,17 +3239,17 @@ def _guardar_ligas(ligas_fin, ligas_sigue, estados, dry=True):
     for p, (lid, n, ult, quien) in ligas_fin:
         # 🏆 la tabla de ESA temporada (11/11/2026): una liga que vuelve a jugar y para otra vez no suma la de antes
         nombres = LG.tabla_temporada(lid, ult, d=lg, decis=d)
-        c = next((x for x in nombres if LG.clave(x) == LG.clave(quien)), None)
-        if not c:
+        c = next((x for x in nombres if quien and LG.clave(x) == LG.clave(quien)), '')
+        if quien and not c:
             estados[p['id']] = '⚠️ «%s» no está en la tabla de %s: elige de la lista' % (quien, n)
             continue
         d.setdefault(LG.FIN, [])
         d[LG.FIN] = [x for x in d[LG.FIN] if not (x.get('liga') == lid and x.get('ult') == ult)]
         d[LG.FIN].append({'liga': lid, 'n': n, 'sv': (LG.LIGAS.get(lid) or {}).get('sv') or '', 'ult': ult,
-                          'temporada': MU.temporada_actual(), 'campeon': c, 'podio': LG.podio(nombres, c),
+                          'temporada': MU.temporada_actual(), 'campeon': c, 'podio': LG.podio(nombres, c) if c else [],
                           'cuando': ahora, 't': t, 'por': POR})
-        cierres += [(f, 'campeón de %s: %s · entra al Salón' % (n, c)) for f in p['filas']]
-        print('      🏆 %s terminó: campeón %s' % (n, c))
+        cierres += [(f, 'campeón de %s: %s · entra al Salón' % (n, c) if c else '%s quedó a medias, sin campeón' % n) for f in p['filas']]
+        print('      🏆 %s terminó: %s' % (n, 'campeón %s' % c if c else 'a medias, sin campeón'))
     for lid, ult in ligas_sigue:
         d.setdefault(LG.SIGUE, {})[lid] = {'ult': ult, 'cuando': ahora, 'por': POR}
     if not dry:
@@ -6391,7 +6393,7 @@ def _pregunta(p):
         return ('¿Terminó %s? Lleva %s. Si terminó, ¿quién la ganó? '
                 'El campeón entra al Salón de campeones, con su insignia' % (m.group(2) if m else det, cuanto),
                 ', '.join('%dº %s' % (i + 1, x) for i, x in enumerate(tops)) or '—',
-                ['Terminó: la ganó %s' % x for x in tops] + [LIGA_SIGUE])
+                ['Terminó: la ganó %s' % x for x in tops] + [LIGA_NADIE, LIGA_SIGUE])
     if t == 'Reporte':
         # `detalle` es «<qué>: <texto> · #<id>» y `match`, quién lo mandó
         que = re.sub(r'\s*·\s*#\d+$', '', det)
@@ -6667,6 +6669,8 @@ def interpretar(p, respuesta):
             return ('error', 'no entiendo esta pregunta de liga')
         if r == LIGA_SIGUE:
             return ('liga_sigue', (m.group(1), m.group(3)))
+        if r == LIGA_NADIE:
+            return ('liga_fin', (m.group(1), m.group(2), m.group(3), ''))
         g = re.match(r'termin[oó]\s*:?\s*(?:la\s+)?gan[oó]\s+(.+)$', r, re.I)
         if g:
             return ('liga_fin', (m.group(1), m.group(2), m.group(3), g.group(1).strip()))
@@ -9038,11 +9042,12 @@ def _self_check():
     lg = {'id': 'lg1', 'tipo': 'Liga terminada', 'detalle': 'LIGA TERMINADA: fzl · FZ League · sin batallas desde el 2026-09-10',
           'match': 'Ceko · Juasmio · Mr.Kude', 'filas': [9]}
     q_, s_, o_ = _pregunta(lg)
-    ok('FZ League' in q_ and o_ == ['Terminó: la ganó Ceko', 'Terminó: la ganó Juasmio', 'Terminó: la ganó Mr.Kude', LIGA_SIGUE]
+    ok('FZ League' in q_ and o_ == ['Terminó: la ganó Ceko', 'Terminó: la ganó Juasmio', 'Terminó: la ganó Mr.Kude', LIGA_NADIE, LIGA_SIGUE]
        and s_.startswith('1º Ceko'),
        'liga que paró: «¿terminó FZ League?», con los tres primeros de su tabla y «todavía no»')
     ok(interpretar(lg, 'Terminó: la ganó Juasmio') == ('liga_fin', ('fzl', 'FZ League', '2026-09-10', 'Juasmio'))
        and interpretar(lg, 'termino la gano Ceko')[1][3] == 'Ceko'
+       and interpretar(lg, LIGA_NADIE) == ('liga_fin', ('fzl', 'FZ League', '2026-09-10', ''))
        and interpretar(lg, LIGA_SIGUE) == ('liga_sigue', ('fzl', '2026-09-10')),
        '«Terminó: la ganó X» va al Salón (también escrito a mano); «todavía no» espera a que pare otra vez')
     # 📋 la tabla que la IA leyó con dudas (25/12/2026), y el podio de una pregunta vieja, puesto al día

@@ -292,7 +292,7 @@ function Fechas({ liga, L, h }) {
                       <span className={g ? (ganoA ? 'pierde' : 'gana') : ''}>{h.nombre(b)}</span>
                     </span>
                     <span className="lpg-res">
-                      {g ? <em className={'lpg-como ' + (como === 'replica' ? 'rep' : 'dir')}>{como === 'replica' ? 'Réplica' : 'Directa'}</em> : <em className="lpg-como sin">Sin veredicto</em>}
+                      {g ? <em className={'lpg-como ' + (como === 'replica' ? 'rep' : 'dir')}>{como === 'replica' ? 'Réplica' : como ? 'Directa' : 'Ganó'}</em> : <em className="lpg-como sin">Sin veredicto</em>}
                       {pa !== '' && pb !== '' && pa != null ? <span className="lpg-ptb" title="PTB de cada lado">{ptbTx(pa)} – {ptbTx(pb)}</span> : null}
                       {vid ? <button type="button" className="lpg-vid" onClick={() => abrirVideo({ vid, tit: h.ak(a) + ' vs ' + h.ak(b), link: 'https://www.youtube.com/watch?v=' + vid })} aria-label={'Ver el video de ' + h.ak(a) + ' contra ' + h.ak(b)}>▶</button> : null}
                       {L.vlink && mid ? <a className="lpg-ver" href={L.vlink + mid} target="_blank" rel="noopener noreferrer" aria-label="El veredicto en Discord">↗</a> : null}
@@ -323,8 +323,8 @@ function diaCorto(d) {
 export function etiquetaTemp(L, liga) {
   if (!L) return '';
   if (L.lt) return 'T' + L.lt;
-  if (!L.hasta && !L.cerrada && !(L.fin && L.fin.c)) return '';
-  const h = L.ult_t || L.hasta || L.cerrada || '';
+  if (!L.hasta && !L.cerrada && !L.cancelada && !(L.fin && L.fin.c)) return '';
+  const h = L.ult_t || L.hasta || L.cerrada || L.cancelada || '';
   // 🗓️ un instante, en el día de quien mira (18/11/2026): cortado del ISO en UTC, la Champions LKR decía «hasta el 21/10»
   // y su última batalla fue el 20/10 a las 8:38 PM ET. Un día suelto (AAAA-MM-DD) va tal cual
   const dia = /T/.test(String(h)) && liga ? liga.diaClave(h) : String(h);
@@ -335,6 +335,9 @@ function estadoLiga(liga, L) {
   // «sin batallas»
   const tt = L.lt ? ' la T' + L.lt : '';
   if (L.fin && L.fin.c) return { c: 'fin', t: 'TERMINÓ · CAMPEÓN ' + limpio(L.fin.c).toUpperCase(), largo: 'Terminó' + tt + ': la ganó ' + limpio(L.fin.c) };
+  // 🕳️ quedó a medias (`medias`) o la cancelaron: no tiene campeón, aunque alguien vaya primero (25/12/2026: FMH Andes se
+  // quedó en la jornada 5 de 9, y la página decía «sin batallas» como si fuera a volver)
+  if (L.cancelada) return { c: 'fin', t: 'SIN CAMPEÓN', largo: (L.medias ? 'Quedó a medias' : 'Se canceló') + tt + ': no tuvo campeón' };
   // 🔚 su servidor ya cerró sus canales (`cerrada`): terminó, y su campeón todavía no se confirmó
   if (L.cerrada) return { c: 'fin', t: 'TERMINÓ', largo: 'Terminó' + tt + ': su campeón se confirma pronto' };
   const P = L.prox;
@@ -455,6 +458,7 @@ function Torneo({ liga, L, h, sinLado = false, corta = 0 }) {
           <div className={'lgt-enc' + (abierta ? '' : ' cerrada')}>
             <p className="lgt-enc-t"><b>🗳️ ¿Quién gana {L.n}?</b>
               {abierta ? <> Toca el % de quien crees que gana: un voto por cuenta de Discord, y lo puedes cambiar hasta que la liga termine.</>
+                : L.cancelada ? <> La encuesta cerró: la liga no llegó al final.</>
                 : (L.fin && L.fin.c) || L.cerrada ? <> La encuesta cerró: la liga terminó.</>
                   : <> La encuesta cerró: la liga lleva tres semanas sin batallas.</>}</p>
             <small>{tot ? num(tot) + (tot === 1 ? ' voto' : ' votos') + (top ? ' · va ganando ' + h.ak(top[0]) : '') : abierta ? 'Todavía nadie votó: ¿eres el primero?' : 'Nadie votó.'}
@@ -831,7 +835,7 @@ function carrera3(L) {
       const [p, q, g, como] = x;
       if (!g) continue;
       for (const n of [a, b]) {
-        if (g === n) acc[n] += como === 'replica' ? 2 : 3;
+        if (g === n) acc[n] += como === 'replica' ? 2 : como ? 3 : 0;
         else if ((p === n || q === n) && como === 'replica') acc[n] += 1;
       }
     }
@@ -1169,7 +1173,7 @@ function LigasPortada({ liga, falta = '' }) {
     // 🪪 con el nombre que resuelve cada liga (`ak`, 21/11/2026): con `limpio` sobre el crudo salía un ID de Discord
     // («MOTERA 1320135304916762695 LE GANÓ A…») y los nombres con letras decorativas
     const ak = hs[L.id].ak;
-    return <span key={L.id}><img alt="" src={liga.logo(L.sv)} />{corto(L.n)} · <b>{ak(g)}</b> le ganó a {ak(g === a ? b : a)} · {como === 'replica' ? 'réplica' : 'directo'} · {desde3(liga, L.ult_t)}</span>;
+    return <span key={L.id}><img alt="" src={liga.logo(L.sv)} />{corto(L.n)} · <b>{ak(g)}</b> le ganó a {ak(g === a ? b : a)}{como ? ' · ' + (como === 'replica' ? 'réplica' : 'directo') : ''} · {desde3(liga, L.ult_t)}</span>;
   });
   return (
     <>
@@ -1233,7 +1237,7 @@ function Jornadas3({ L, h }) {
           <span className={'lp3-ld' + (g === a ? ' g' : '')}>{h.cara(a, 'cara lp3-ld-c')}{h.nombre(a)}<em>{ptbTx(pa)}</em></span>
           <span className="lp3-vs">VS</span>
           <span className={'lp3-ld d' + (g === b ? ' g' : '')}>{h.cara(b, 'cara lp3-ld-c')}{h.nombre(b)}<em>{ptbTx(pb)}</em></span>
-          <small>{g ? (como === 'replica' ? 'Réplica' : 'Directo') + ' · ganó ' + h.ak(g) : 'Sin veredicto todavía'}
+          <small>{g ? (como ? (como === 'replica' ? 'Réplica' : 'Directo') + ' · ganó ' : 'Ganó ') + h.ak(g) : 'Sin veredicto todavía'}
             {vid ? <button type="button" className="lpg-vid" onClick={() => abrirVideo({ vid, tit: h.ak(a) + ' vs ' + h.ak(b), link: 'https://www.youtube.com/watch?v=' + vid })} aria-label={'Ver el video de ' + h.ak(a) + ' contra ' + h.ak(b)}>▶</button> : null}
             {L.vlink && mid ? <a className="lpg-ver" href={L.vlink + mid} target="_blank" rel="noopener noreferrer" aria-label="El veredicto en Discord">↗</a> : null}</small>
         </li>
@@ -1255,7 +1259,7 @@ function Minis3({ liga, L, h }) {
   // una fecha que ya pasó para quien mira no es «la próxima» (18/11/2026, ver `faltan3()`)
   const f3 = L.prox ? faltan3(liga, L.prox) : -1;
   const d = f3 >= 0 ? f3 : null;
-  const fin = !!((L.fin && L.fin.c) || L.cerrada);
+  const fin = !!((L.fin && L.fin.c) || L.cerrada || L.cancelada);
   return (
     <div className="lp3-minis">
       <div className="lp3-mini" style={{ '--c': 'var(--oro3)' }}><span className="ic">{d === null ? '—' : d || 'HOY'}</span><span><small>La próxima fecha</small>
@@ -1263,7 +1267,7 @@ function Minis3({ liga, L, h }) {
         <span>{d !== null ? cap(L.prox.t ? liga.dia(L.prox.t) : diaDe(L.prox.d)) : fin ? 'La próxima temporada, cuando la anuncien' : 'La anuncia ' + siglaDe(L.sv) + ' en su Discord'}</span></span></div>
       <div className="lp3-mini" style={{ '--c': 'var(--verde)' }}><span className="ic">{u ? h.cara(u[2], 'cara lp3-mini-c') : '—'}</span><span><small>La última batalla{L.ult_t ? ' · ' + desde3(liga, L.ult_t) : ''}</small>
         <b>{u ? h.ak(u[2]) + ' le ganó a ' + h.ak(u[2] === u[0] ? u[1] : u[0]) : 'Todavía ninguna'}</b>
-        <span>{u ? (u[3] === 'replica' ? 'En réplica' : 'Directo') + (u[4] ? ' · jornada ' + u[4] : '') : ''}</span></span></div>
+        <span>{u ? (u[3] === 'replica' ? 'En réplica' : u[3] ? 'Directo' : 'Los puntos, con el resumen de la jornada') + (u[4] ? ' · jornada ' + u[4] : '') : ''}</span></span></div>
       <div className="lp3-mini" style={{ '--c': 'var(--magenta)' }}><span className="ic">{mg ? mg[1] : '—'}</span><span><small>El que más gana acá</small>
         <b>{mg ? h.ak(mg[0]) : 'Todavía nadie'}</b><span>{mg ? mg[1] + (mg[1] === 1 ? ' ganada' : ' ganadas') + (N.racha && N.racha[0] === mg[0] && N.racha[1] >= 2 ? ' · racha de ' + N.racha[1] : '') : ''}</span></span></div>
       {/* 🪪 sin saber quién mira (ni `liga.yo` ni una cuenta de Discord) no se afirma «No juegas esta liga»: se invita a
@@ -1322,7 +1326,7 @@ function LigaPerfil({ liga, id }) {
   const sig = siglaDe(L.sv);
   const color = s.color || '#E41373';
   const e = estado3(liga, L);
-  const fin = !!((L.fin && L.fin.c) || L.cerrada);
+  const fin = !!((L.fin && L.fin.c) || L.cerrada || L.cancelada);
   // las de su servidor primero
   const otras = ls.filter((x) => x.id !== L.id).sort((a, b) => (b.sv === L.sv) - (a.sv === L.sv));
   // «Cómo funciona» se mudó a un botón (Dlx, 15/11/2026): no es una pestaña más
@@ -1399,7 +1403,7 @@ function LigaPerfil({ liga, id }) {
               {(L.ult || []).length ? (
                 <div className="lp3-caja"><h3>Lo último<small>{desde3(liga, L.ult_t)}</small></h3>
                   <ul className="lq3-ult">{L.ult.slice(0, 3).map(([a, b, g, como, j], i) => (
-                    <li key={i}>{h.cara(g, 'cara lq3-l-c')}<span><b>{h.nombre(g)}</b> le ganó a {h.nombre(g === a ? b : a)}<small>{como === 'replica' ? 'en réplica' : 'directo'}{j ? ' · jornada ' + j : ''}</small></span></li>
+                    <li key={i}>{h.cara(g, 'cara lq3-l-c')}<span><b>{h.nombre(g)}</b> le ganó a {h.nombre(g === a ? b : a)}<small>{como === 'replica' ? 'en réplica' : como ? 'directo' : 'puntos por confirmar'}{j ? ' · jornada ' + j : ''}</small></span></li>
                   ))}</ul></div>
               ) : null}
               {L.flyer ? <div className="lp3-caja"><h3>El último flyer<small>{sig}</small></h3><Flyer liga={liga} L={L} /></div> : null}

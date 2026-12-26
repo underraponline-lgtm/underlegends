@@ -475,6 +475,20 @@ def buscar(lid, msgs, bats, mem, cuenta, ahora=None, leer_imagen=None, conocido=
     compiten = list(nombres)
     # y los de sus tablas de antes: quien todavía no compitió ya tiene su nombre ahí
     nombres = nombres + [f[0] for t in de_liga for f in t['filas'] if L.clave(f[0]) not in {L.clave(x) for x in nombres}]
+    # ♻️ las que se leyeron cuando ese canal se creía de otra liga («FMS KRONOS» en el canal que fue de FMS España): si son de
+    # ésta, pasan a ésta. Cada imagen se le pide a la IA una sola vez
+    ids = {str(m['id']) for m in msgs or []}
+    # (y las de una que ya no se lee: UFL Premier, que eran cuatro; sus mensajes llegan elegidos por el título)
+    por_titulo = L.LIGAS.get(lid, {}).get('gente') is not None
+    for t in mem['tablas']:
+        # …y las publicadas después de que a la de antes le vaciaron los canales (`desde_nueva`): son de la nueva
+        vieja = L.LIGAS.get(t['liga'])
+        tarde = bool(vieja and vieja.get('desde_nueva') and str(t['t']) >= vieja['desde_nueva'])
+        if t['liga'] != lid and (t.get('otra') or not vieja or tarde) and str(t.get('msg')) in ids and (
+                por_titulo or tarde or len(nombres) >= 4 and de_quien(t, nombres) >= .4):
+            t['liga'] = lid
+            t.pop('otra', None)
+            t.pop('grupo', None)
     nuevas, mias = [], []
     for m in sorted(msgs or [], key=lambda m: int(m['id']), reverse=True):
         if m['t'] <= ultima or m['t'] < corte:
