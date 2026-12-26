@@ -410,7 +410,7 @@ function Paso1({ liga, unirme, cerrar, tit, cofre }) {
   const paginas = [
     // 🔤 «LIGA GLOBAL» cae letra por letra y después se llena con cuadros del mismo montaje (Dlx: «ese estilo para la
     // letra de la Liga Global está buenísimo»); lo lee una sola vez quien usa lector (`aria-label`)
-    { id: 'liga', sello: 'TEMPORADA ' + String(liga.temp || '').replace(/^T/i, '') + ' · EN JUEGO',
+    { id: 'liga', sello: 'TEMPORADA ' + String(liga.temp || '').replace(/^T/i, '') + (liga.pre ? ' · TERMINADA' : ' · EN JUEGO'),
       etiqueta: 'Liga Global de Freestyle',
       titulo: <>
         <span className="bv-t1"><span className="bv-t-bl">{letras('LIGA GLOBAL', 100)}</span>
