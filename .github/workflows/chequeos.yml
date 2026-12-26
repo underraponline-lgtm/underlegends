@@ -301,6 +301,9 @@ jobs:
           node bot/staff_mes_prueba.mjs
           python bot/staff_mes.py --auto
           python bot/publicadores.py --auto
+          # 🎧 la invitación a quien escucha y no compite (26/12/2026): apagada, los topes, sin nombrar a nadie, «Avísame» y la medida
+          node bot/invitar_oyentes_prueba.mjs
+          python bot/invitar_oyentes.py --auto
           # ✍️ la tabla de la pluma y las impoescritas (29/11/2026): la cola, el par, los turnos, los votos y los puntos
           node bot/escritas_prueba.mjs
           python bot/escritas.py --auto

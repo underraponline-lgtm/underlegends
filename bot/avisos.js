@@ -89,6 +89,8 @@ import * as SW from './staff_web.js';
 import * as SL from './staff_lunes.js';
 // 🏅 el extra de cada mes para el staff, uno por área (26/12/2026). bot/staff_mes.js
 import * as SM from './staff_mes.js';
+// 🎧 la invitación a quien escucha y no compite, tras cada campeón (26/12/2026, apagada). bot/invitar_oyentes.js
+import * as INV from './invitar_oyentes.js';
 // ✍️ la tabla de la pluma y las impoescritas (29/11/2026). bot/escritas.js
 import * as ESC from './escritas.js';
 // 🎯 «Busco batalla» en Discord y en la página (29/11/2026). bot/busco.js
@@ -4642,6 +4644,8 @@ const RUTAS = {
   '/avisos/personas-ciclo': 'POST', '/avisos/personas-leer': 'GET',
   // 💬 el chat de cada servidor, donde habla el bot en vivo: el ciclo manda ahí el aviso de cada evento. Ver `canalesChat()`
   '/avisos/chat-canales': 'GET',
+  // 🎧 el evento que acaba de cerrar, por si se invita a quien escuchó: con `claveCiclo()`. Ver bot/invitar_oyentes.js
+  '/avisos/invitar-oyentes': 'POST',
   // 🏆 el cierre del bot en vivo y el aviso del ciclo, en UN mensaje (13/10/2026): con `claveCiclo()`. Ver `cierreVivo()`
   '/avisos/cierre-vivo': 'POST',
   // 🏁 quién ganó cada final que se preguntó con botones, para el ciclo: con `claveCiclo()`. Ver `finalElegir()`
@@ -6615,6 +6619,7 @@ const TI_H = { DUENO, diaET, rangoDiaET, semanaDeDia, claveValida };
 // con su clave) y la página (sólo el aviso, adentro de `/avisos/vivo`)
 //   campana_pausada   bool: no sale ningún aviso (los de eventos de ese rato se descartan; los personales esperan)
 //   aviso_anotado     bool: 15 minutos antes, a quien se anotó a ese evento (bot/anotado.js). Sin tocar, apagado
+//   invitar_oyentes   {SV: bool}: al cerrar un evento, la invitación a quien escuchó sin competir (bot/invitar_oyentes.js). Sin tocar, apagada
 //   multiplicadores   {semana, sv: {SV: factor}}: los de la semana a mano, encima del sorteo (los aplica el ciclo)
 //   aviso_web         {texto, hasta}: un aviso arriba de la página, para todos, hasta esa hora. Viaja con `/vivo`,
 //                     que la página ya pide al abrir y cada pocos minutos: no suma ningún pedido
@@ -6855,6 +6860,7 @@ export function ajusteValido(cual, valor) {
   // primera vez lo de antes es `null`; estos cuatro lo rechazaban con un 400 «valor»
   // ⏰ el aviso 15 minutos antes a quien se anotó (22/12/2026): apagado mientras no sea `true` (bot/anotado.js)
   if (cual === UL.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
+  if (cual === INV.AJUSTE) return INV.valido(valor);
   if (cual === AN.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === 'campana_pausada') return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   // 🎟️ el sorteo del Pase premium (25/10/2026): `{id, cierra, sorteo}` (ISO), o `null` para sacarlo. Cierra antes de sortear
@@ -10161,6 +10167,14 @@ export async function rutaAvisos(req, env, ruta) {
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     return elObjeto(env).fetch('https://avisos/chat-canales');
   }
+  // 🎧 LA INVITACIÓN A QUIEN ESCUCHA, PARA EL CICLO: trae Discord IDs, sin su clave «no existe». Ver bot/invitar_oyentes.js
+  if (ruta === '/avisos/invitar-oyentes') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    if (crudo.length > 400000) return json({ error: 'demasiado grande' }, 413);
+    return elObjeto(env).fetch('https://avisos/invitar-oyentes', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
+  }
   // 🏆 EL CIERRE DEL BOT EN VIVO, PARA EL CICLO (`avisar.evento()`): con su clave. Ver `cierreVivo()`
   if (ruta === '/avisos/cierre-vivo') {
     const k = req.headers.get('x-lg-ciclo') || '';
@@ -11262,6 +11276,8 @@ export class Avisos {
       SL.tablas(this.sql);
       // 🏅 Y EL EXTRA DE CADA MES, POR ÁREA (26/12/2026): quién cobró cada una. Ver bot/staff_mes.js
       SM.tablas(this.sql);
+      // 🎧 y las invitaciones a quien escucha: cuántas salieron y qué dio cada noche, sin IDs. Ver bot/invitar_oyentes.js
+      INV.tablas(this.sql);
       // ✍️ LA TABLA DE LA PLUMA Y LAS IMPOESCRITAS (29/11/2026). Ver bot/escritas.js
       ESC.tablas(this.sql);
       // 🎯 «BUSCO BATALLA» (29/11/2026). Ver bot/busco.js
@@ -12863,7 +12879,17 @@ export class Avisos {
       // 📋 el tablero del equipo de nuevos (14/12/2026): agendar, y cerrar un agendado. Sólo del Worker, que pone quién y sus roles
       if (ruta === '/nuevos-agendar') return json(await NU.agendar(this, d, Date.now()));
       if (ruta === '/nuevos-agenda') return json(await NU.cerrarAgenda(this, d));
-      if (ruta === '/nuevos-recordar') return json({ ok: true, n: await NU.recordar(this, Date.now()) });
+      if (ruta === '/nuevos-recordar') {
+        // 🎧 y los «Avísame del próximo» de quien escuchaba: sin nada en la cola lee una fila. Ver bot/invitar_oyentes.js
+        try { await INV.vuelta(this, Date.now()); } catch (e) { /* la próxima, en 5 minutos */ }
+        return json({ ok: true, n: await NU.recordar(this, Date.now()) });
+      }
+      if (ruta === '/invitar-oyentes') {
+        const ahora = Date.now();
+        return json(await INV.ciclo(this, d, ahora, { color: colorChat, silencio: enSilencio(this.ajustes(), ahora),
+          sinPermiso: (sv, canal, est) => this.chatSinPermiso(sv, canal, est, ahora) }));
+      }
+      if (ruta === '/invitar-avisame') return json(INV.avisame(this, d, Date.now()));
       if (ruta === '/nuevos-info') return json(await NU.info(this, d, Date.now()));
       if (ruta === '/nuevos-sub') return json(await NU.sub(this, d, Date.now()));
       if (ruta === '/nuevos-avisame') return json(NU.avisame(this, d, Date.now()));
@@ -16230,6 +16256,8 @@ export class Avisos {
           m.id, c.sv, String(c.g), a.nombre.slice(0, 100), cuerpo.url, ini, ini + EV_DC_DURA, ahora);
       }
     } catch (e) { /* sigue */ }
+    // 🎧 y a quien tocó «Avísame del próximo» tras escuchar un evento de este servidor (bot/invitar_oyentes.js)
+    try { INV.alAnunciar(this, { id: m.id, sv: c.sv, nom: c.svn || c.sv, n: a.nombre, ini, url: cuerpo.url }, ahora); } catch (e) { /* sigue */ }
     // 📣 y a quienes siguen a su organizador —el «Organiza:» o, sin él, quien lo publicó—. Nunca frena
     try {
       const au = m.author || {};
@@ -27663,6 +27691,8 @@ export class Avisos {
       reportes_causas: veT('reportes') || veT('reportes_cerrar') ? this.causasDueno(ahora) : [],
       // 🔁 quién jugó una sola vez y quién se enfrió (`bot/primerizos.py`), y a quién ya se le avisó
       primerizos: this.leer('primerizos'),
+      // 🎧 los que escuchan y no compiten: qué dio invitarlos. Sólo cantidades (bot/invitar_oyentes.js)
+      oyentes: INV.panel(this, ahora),
       // 💬 lo que importó en los chats generales (`bot/chats.py`): con texto de gente, para quien ve los reportes
       chats: veT('reportes') ? this.leer('chats') : null,
       // 🪪 los que se inscriben y no están verificados (`bot/sin_verificar.py`), para quien ve los reportes

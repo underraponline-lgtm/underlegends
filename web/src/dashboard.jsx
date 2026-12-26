@@ -708,7 +708,7 @@ function useCambios(activo) {
   return c;
 }
 const lunesDe = (dia) => { const d = new Date(String(dia).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
-const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', aviso_anotado: '15 minutos antes', ulaya_ia: 'la IA de ULAYA', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
+const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', aviso_anotado: '15 minutos antes', ulaya_ia: 'la IA de ULAYA', invitar_oyentes: 'la invitación a quien escucha', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
 // ⚠️ LAS VERSIONES VAN CONTADAS, NO UNA POR UNA: hay semanas con 30 a 100, y una lista así no se lee. Los títulos
 // quedan al pasar el mouse; los ajustes a mano, que son pocos, van con su nombre
 function marcasPorSemana(cambios, hist) {
@@ -812,6 +812,21 @@ function Embudo({ e }) {
       </div>
       <p className="db-tx">Cada número es «volvió a competir en 14 días». {veredicto(e.si_gano, e.no_gano).replace('La diferencia', 'Entre ganar alguna y no ganar ninguna, la diferencia')}
         {' '}Los fuertes son el cuarto que más eventos compitió ({num(e.corte_fuerte || 0)} o más). {e.sin_duelos && e.sin_duelos[0] ? num(e.sin_duelos[0]) + ' debutaron en eventos sin duelos leídos (por equipos o sin batallas) y no entran en esas cuentas.' : ''}</p>
+    </div>
+  );
+}
+
+// 🎧 DE ESCUCHAR A COMPETIR (26/12/2026, bot/invitar_oyentes.js): de los que escucharon un evento sin haber competido nunca,
+// cuántos debutaron en los 13 días siguientes, en los servidores donde salió la invitación y en los que no. Sólo cantidades
+function Oyentes({ o }) {
+  if (!o.con[0] && !o.sin[0]) return <p className="pronto-p">Contando: la primera noche se cierra a los 13 días.{o.abiertas ? ' Hay ' + num(o.abiertas) + ' en curso.' : ''}</p>;
+  return (
+    <div className="dz-embudo">
+      <div className="dz-nums">
+        <div className="dz-num"><span>donde salió la invitación</span><b>{pctN(o.con)}</b><RangoTxt par={o.con} /></div>
+        <div className="dz-num"><span>donde no salió</span><b>{pctN(o.sin)}</b><RangoTxt par={o.sin} /></div>
+      </div>
+      <p className="db-tx">De los que escucharon 10 minutos o más sin haber competido en la temporada, cuántos compitieron por primera vez en los 13 días siguientes. {veredicto(o.con, o.sin)} Quien escucha dos noches cuenta dos veces. A quien compite sin tener su Discord en la Lista no se lo reconoce.</p>
     </div>
   );
 }
@@ -2801,7 +2816,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
 // lo que había antes. «Deshacer» sólo en el último cambio de cada ajuste: deshacer uno más viejo pisaría los de después
 const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', ulaya_ia: 'La IA de ULAYA', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
   en_vivo: 'El bot en vivo', en_vivo_nivel: 'Cuánto habla el bot en vivo', ritmo: 'El ritmo del bot en vivo', silencio: 'El horario de silencio',
-  jurado: 'ULAYA opina en vivo',
+  jurado: 'ULAYA opina en vivo', invitar_oyentes: 'La invitación a quien escucha',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
   // 🏷️ y los que salían con el código crudo (25/10/2026)
   eventos_discord: 'Los eventos de Discord', tiers: 'El tier de los servidores', beneficios: 'Lo que recibe cada servidor', altas: 'Sumar un servidor',
@@ -3349,6 +3364,35 @@ function AjUlaya({ aj, hacer, ocup, svs }) {
         </table></div>
       ) : null}
       <ElJurado />
+    </>
+  );
+}
+// 🎧 la invitación a quien escucha y no compite, servidor por servidor (26/12/2026, bot/invitar_oyentes.js). Apagada sin tocar;
+// donde está apagada, la columna dice cuántas veces habría salido con los mismos topes
+function AjOyentes({ aj, hacer, ocup, svs, o }) {
+  const inv = aj.invitar_oyentes || {}, x = (o && o.sv) || {};
+  const cambiar = (sv, si) => {
+    const n = Object.assign({}, inv);
+    if (si) n[sv] = true; else delete n[sv];
+    return hacer('invitar_oyentes', Object.keys(n).length ? n : null, siglaDe(sv) + (si ? ': sale desde el próximo evento que cierre.' : ': apagada.'));
+  };
+  return (
+    <>
+      <p className="db-tx">Sale en el chat donde se anuncia al campeón, sin nombrar a nadie, si 5 personas o más escucharon 10 minutos sin competir. Una por noche y 3 por semana en cada servidor.</p>
+      <div className="db-tabla"><table>
+        <thead><tr><th>Servidor</th><th>La invitación</th><th>En 14 días</th></tr></thead>
+        <tbody>{svs.map((sv) => {
+          const y = x[sv];
+          return (
+            <tr key={sv}><td><b>{siglaDe(sv)}</b></td><td>
+              <select aria-label={'La invitación a quien escucha en ' + siglaDe(sv)} value={inv[sv] === true ? 'si' : ''} disabled={ocup}
+                onChange={(e) => cambiar(sv, e.target.value === 'si')}>
+                <option value="">Apagada</option><option value="si">Prendida</option></select></td>
+            <td>{y ? (y.salio ? 'Salió ' + num(y.salio) : 'Habría salido ' + num(y.habria)) + ' de ' + num(y.ev) + (y.ev === 1 ? ' evento' : ' eventos')
+              + (y.error ? ' · Discord no la dejó ' + num(y.error) : '') : 'Sin eventos contados'}</td></tr>
+          );
+        })}</tbody>
+      </table></div>
     </>
   );
 }
@@ -5037,7 +5081,7 @@ const BUSCABLES = [
   ['Los que se inscriben y no están verificados', 'numeros', 'nu-sinver'],
   ['La campana (pausar los avisos)', 'web', 'aj-campana'], ['El sorteo del premium', 'web', 'aj-sorteo'], ['Eventos de estilo (marcar un evento de DRA)', 'web', 'aj-estilos'],
   ['Aviso arriba de la página', 'web', 'aj-aviso'], ['El bot en vivo', 'web', 'aj-vivo'], ['Cada cuánto habla el bot en vivo', 'web', 'aj-ritmo'],
-  ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['ULAYA opina: quién gana cada batalla y cómo aprende', 'web', 'aj-ulaya'], ['La IA de ULAYA: prenderla, apagarla y lo que no supo', 'web', 'aj-ulaya-ia'], ['El aviso de cada evento', 'web', 'aj-avisos'],
+  ['Horario de silencio', 'web', 'aj-silencio'], ['Las apuestas', 'web', 'aj-apuestas'], ['ULAYA opina: quién gana cada batalla y cómo aprende', 'web', 'aj-ulaya'], ['Invitar a quien escucha y no compite', 'web', 'aj-oyentes'], ['La IA de ULAYA: prenderla, apagarla y lo que no supo', 'web', 'aj-ulaya-ia'], ['El aviso de cada evento', 'web', 'aj-avisos'],
   ['Las crews: precios, ranking y tiers', 'web', 'aj-crews'], ['MES AWARDS: sacar un nominado', 'web', 'aj-mes'], ['Promos a mano', 'web', 'aj-promos'],
   ['Comentarios simulados: a quién le preguntaste', 'web', 'aj-comentarios'],
   ['El multiplicador de la semana', 'servidores', 'sv-cada'], ['Bot en vivo, apuestas y aviso de cada servidor', 'servidores', 'sv-cada'],
@@ -6327,7 +6371,7 @@ function UlayaIA({ liga, aj, hacer, ocup, ...f }) {
   );
 }
 
-function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis }) {
+function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis, oyentes }) {
   const [ab, setAb] = useState(abrir || '');
   // `pedido`: la misma fila pedida otra vez (cerrada con «Cerrar») se vuelve a abrir (18/11/2026)
   useEffect(() => { if (abrir) setAb(abrir); }, [abrir, pedido]);
@@ -6384,6 +6428,11 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis }) {
           val={(svs.length - svs.filter((sv) => (aj.jurado || {})[sv] === false).length) + ' de ' + svs.length + ' servidores'}
           tono={svs.some((sv) => (aj.jurado || {})[sv] !== false) ? 'ok' : ''}>
           <AjUlaya aj={aj} hacer={hacer} ocup={ocup} svs={svs} /></Fila>
+        {/* 🎧 a quien escucha y no compite (26/12/2026): apagada hasta que Dlx la prenda, servidor por servidor */}
+        <Fila {...f('aj-oyentes')} t="Invitar a quien escucha" que="Al cerrar un evento, un mensaje para los que estaban en la llamada y no compitieron."
+          val={svs.filter((sv) => (aj.invitar_oyentes || {})[sv] === true).length + ' de ' + svs.length + ' servidores'}
+          tono={svs.some((sv) => (aj.invitar_oyentes || {})[sv] === true) ? 'ok' : ''}>
+          <AjOyentes aj={aj} hacer={hacer} ocup={ocup} svs={svs} o={oyentes} /></Fila>
         <Fila {...f('aj-apuestas')} t="Las apuestas" que="Los botones y cuánto quedan abiertas. Salen siempre y sin tope."
           val={(a || defA).montos.map(num).join(' · ') + ' · ' + ((a || defA).minutos || 3) + ' min' + (a ? ' · ✍' : '')} tono={a ? 'ojo' : ''}>
           <AjApuestas liga={liga} aj={aj} hacer={hacer} ocup={ocup} chat={chat} general /></Fila>
@@ -6568,6 +6617,7 @@ const VAL_SV = {
   en_vivo: (v) => (v === true ? 'prendido' : v === false ? 'apagado' : 'su admin'),
   en_vivo_nivel: (v) => ((NIVELES_VIVO[v] || [v])[0] || '').toLowerCase(),
   eventos_discord: (v) => (v ? 'prendidos' : 'apagados'),
+  invitar_oyentes: (v) => (v ? 'prendida' : 'apagada'),
   tiers: (v) => 'Tier ' + v,
   beneficios: () => 'a mano',
 };
@@ -6737,7 +6787,7 @@ function HistorialDeA({ hist, hacer, ocup, liga }) {
 // 🔗 en qué pestaña vive cada sección, para que un atajo (Ctrl+K, un cuadrado del Resumen) abra la pestaña correcta: antes
 // «El tutorial» llevaba a Números y no aparecía si estabas en otra pestaña (11/11/2026). `nu-uso` ya no está en ninguna:
 // son los cinco cuadros de arriba (23/11/2026)
-const TAB_DE = { 'nu-retencion': 'gente', 'nu-vuelta': 'gente', 'nu-lobby': 'gente', 'nu-embudo': 'gente', 'nu-primerizos': 'gente', 'nu-sinver': 'gente', 'nu-acciones': 'acciones', 'nu-drops': 'acciones', 'nu-camino': 'acciones',
+const TAB_DE = { 'nu-retencion': 'gente', 'nu-vuelta': 'gente', 'nu-lobby': 'gente', 'nu-embudo': 'gente', 'nu-oyentes': 'gente', 'nu-primerizos': 'gente', 'nu-sinver': 'gente', 'nu-acciones': 'acciones', 'nu-drops': 'acciones', 'nu-camino': 'acciones',
   'nu-semanas': 'semana', 'nu-clics': 'pagina', 'nu-tuto': 'pagina', 'nu-pase': 'pase', 'nu-puntos': 'puntos', 'nu-crews': 'crews' };
 // 💬 LOS CHATS GENERALES (17/11/2026, `bot/chats.py`): lo que importó en el chat general de cada socio —eventos falsos,
 // fraude, raids y estafas, quejas de la Liga— con el link al mensaje, y cuánto se habló en la última lectura. Lo demás
@@ -7238,7 +7288,7 @@ export function Dashboard({ dc, liga }) {
     vista = (
       <>
         {msg ? <p className="db-msg dz-msg" role="status">{msg}</p> : null}
-        <AjustesFilas liga={liga} aj={aj} hacer={hacer} ocup={ocup} chat={d.chat} ir={ir} abrir={abrir} pedido={pedido} sis={d.sistema} />
+        <AjustesFilas liga={liga} aj={aj} hacer={hacer} ocup={ocup} chat={d.chat} ir={ir} abrir={abrir} pedido={pedido} sis={d.sistema} oyentes={d.oyentes} />
       </>
     );
   } else if (areaV === 'numeros') {
@@ -7255,6 +7305,7 @@ export function Dashboard({ dc, liga }) {
           {/* 🎯 a 7, 30 y 90 días, por semana y por servidor (28/11/2026, `bot/retencion.py`): llega con los primerizos */}
           {d.primerizos && d.primerizos.ret ? sec('nu-retencion', 'LOS QUE DEBUTAN, ¿VUELVEN?', 'a 7, 30 y 90 días · el objetivo principal', <RetencionDash r={d.primerizos.ret} liga={liga} />) : null}
           {sec('nu-vuelta', 'LA VUELTA AL SEGUNDO EVENTO', 'el número del 42 %', <VueltaSegundo r={retencion} marcas={marcasPorSemana(cambios, d.ajustes_hist)} />)}
+          {d.oyentes ? sec('nu-oyentes', 'DE ESCUCHAR A COMPETIR', '¿sirve invitarlos?', <Oyentes o={d.oyentes} />) : null}
           {sec('nu-lobby', '¿VUELVE LA GENTE?', 'la meta del research', <MetaLobby r={retencion} />)}
           {d.primerizos ? sec('nu-embudo', 'EL EMBUDO DEL PRIMERIZO', 'dónde se queda la gente nueva', <Embudo e={d.primerizos.embudo} />) : null}
           {d.primerizos !== undefined ? sec('nu-primerizos', 'A QUIÉN TRAER DE VUELTA', 'con nombre: sólo lo ve el staff',

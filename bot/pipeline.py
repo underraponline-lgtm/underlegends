@@ -1626,6 +1626,13 @@ def _lo_barato(correr):
         paso('2b4c', 'el aviso de los ganadores')
         if not corre(['bot/aviso_ganadores.py', '--aplicar'], callado=False):
             print('      ⚠️ el aviso de los ganadores falló: queda para la próxima corrida')
+    # ── 2b4c1 · 🎧 la invitación a quien escuchó y no compitió (`bot/invitar_oyentes.py`, Dlx 26/12/2026: «si dale»). JUSTO
+    # DESPUÉS del campeón, que es cuando el evento terminó y todavía hay gente en la llamada. Apagada salvo en los servidores
+    # prendidos en el Dashboard; en los demás sólo cuenta. Nunca frena el ciclo
+    if correr:
+        paso('2b4c1', 'la invitación a quien escuchó')
+        if not corre(['bot/invitar_oyentes.py', '--aplicar'], callado=True, mostrar=('🎧', '⚠️')):
+            print('      ⚠️ la invitación a quien escuchó falló: la próxima vuelta')
     # ── 2b4c2 · 👀 «¿Lo leí bien?» (`bot/lo_lei_bien.py`, Dlx 01/12/2026: «haz todos»): a cada llave terminada de FFA y DDF,
     # su organizador ve la imagen de cómo la leyó el bot con «Está bien» y «Algo está mal»; si la llave cambia después, se
     # edita el mismo mensaje. Lee lo que contestaron y lo deja en `datos/llaves_confirmadas.json`. No frena los puntos

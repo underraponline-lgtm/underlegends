@@ -108,6 +108,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'staff_lunes.js',
            # 🏅 `staff_mes.js` desde el 26/12/2026 (el extra de cada mes para el staff, por área): avisos.js
            'staff_mes.js',
+           # 🎧 `invitar_oyentes.js` desde el 26/12/2026 (la invitación a quien escucha y no compite): worker.js y avisos.js
+           'invitar_oyentes.js',
            # ✍️ `escritas.js` desde el 29/11/2026 (la tabla de la pluma y las impoescritas): avisos.js, dinamicas.js y worker.js
            'escritas.js',
            # 🎯 `busco.js` desde el 29/11/2026 («Busco batalla» en Discord y en la página): avisos.js y worker.js

@@ -57,6 +57,7 @@ import * as V from './vista.js';
 // 🐣 «Para los nuevos» (28/11/2026): los botones del panel de DRA (`evn:<actividad>` / `evn:no`) y lo que contestan
 import * as NU from './nuevos.js';
 import * as REC from './recordatorios.js';
+import * as INV from './invitar_oyentes.js';
 // 🎤 las salas de cypher: el panel de cada canal de voz (14/12/2026). Ver bot/salas.js
 import * as SA from './salas.js';
 // 🔁 el panel del equipo de regreso (14/12/2026). Ver bot/regreso_equipo.js
@@ -6540,6 +6541,14 @@ export default {
           yo: String(mQ.nick || (mQ.user && (mQ.user.global_name || mQ.user.username)) || '').slice(0, 32) };
         const trabajoQ = async () => { const r = await alObjeto(env, 'regreso-equipo', cuerpoQ); return r && r.components ? r : V.avisoMsg('No pude: prueba de nuevo.'); };
         return (accion === 'ok' || accion === 'no' || accion === 'todos') && esEfimero(i) ? actualizarLuego(i, ctx, trabajoQ) : pensandoYEditar(i, ctx, trabajoQ);
+      }
+      // 🎧 los botones de la invitación a quien escucha (26/12/2026): `inv:como:<sv>`, `inv:av:<sv>` y `inv:ev-<id>:<sv>`
+      if (que === 'inv') {
+        const yoI = idDe(i);
+        const esperarI = frenado(yoI, 'click');
+        if (esperarI) return espera(esperarI);
+        if (quien === 'como') return responderV2(RESPONDE.MENSAJE, INV.comoMsg());
+        return pensandoYEditar(i, ctx, async () => V.avisoMsg(INV.avisameTxt(await alObjeto(env, 'invitar-avisame', { que: quien, sv: extra, quien: yoI }))));
       }
       if (que === 'cyp') {
         const esperarC = frenado(idDe(i), 'click');
