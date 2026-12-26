@@ -250,8 +250,11 @@ def _ganador(t, ant, sig, lados, contado):
         if a:
             return a, q, fuerza, []
         duda = duda or d
-    if contado and len(t.split()) <= 5:
-        a, q, d = quien(t, lados)
+    # «3, 2, 1, Fulano» de corrido es una sola frase: el nombre es lo que queda detrás de la cuenta
+    corrido = re.search(r'^.*\b(?:3|tres) (?:2|dos) (?:1|uno)\b(.+)$', t)
+    suelto = corrido.group(1).strip() if corrido else t if contado else ''
+    if suelto and len(suelto.split()) <= 5:
+        a, q, d = quien(suelto, lados)
         if a and q >= .75:
             return a, q, .7, []
     return '', 0.0, 0.0, duda
@@ -473,8 +476,6 @@ def _self_check():
         if not c:
             malas.append(que)
     print('\n🎙️ oir_host: lo que se decide hablando\n')
-    for b in _CASOS:
-        b()
     ok(suena('Kachabel') == suena('cachavel'), 'se compara por cómo suena')
     B = [{'lados': [{'n': 'Makmar 🇻🇪', 'ids': ['1']}, {'n': 'Nunber', 'ids': ['2']}], 'desde': 100, 'hasta': 300},
          {'lados': [{'n': 'MCX', 'ids': ['3']}, {'n': 'Yinn', 'ids': ['4']}], 'desde': 400, 'hasta': 600}]
@@ -515,13 +516,30 @@ def _self_check():
     ok(veredicto(r, 0)[0] == 'Nunber' and veredicto(r, 0)[2], 'dos ganadores dichos: el último, con menos seguridad y el otro en contra', r)
     x = hechos(_w('Se la lleva Magmar.', 305, '9') + _w('Se la lleva Magmar, señores.', 309, '9'), B, G, hosts=['9'])
     ok(len(x) == 1 and x[0]['n'] == 2, 'dicho dos veces es un hecho, y más seguro', x)
+    # las formas de los eventos de verdad (25/12/2026), con nombres inventados
+    ok(uno('Magmar se lo lleva.') == ('gano', 'Makmar 🇻🇪', ''), '«X se lo lleva»', H('Magmar se lo lleva.'))
+    ok(uno('Magmar avanza a la siguiente ronda.') == ('gano', 'Makmar 🇻🇪', ''), '«X avanza a la siguiente ronda»', H('Magmar avanza a la siguiente ronda.'))
+    ok(uno('Cuenta de 3, 2, 1. Molusco.') == ('gano', 'Nunber', ''), 'el nombre solo, recién contado', H('Cuenta de 3, 2, 1. Molusco.'))
+    ok(uno('Molusco.') is None, 'el nombre solo, sin la cuenta, no dice nada', H('Molusco.'))
+    o_ = {suena('Nunber'): ['La Reliquia']}
+    ok(akas([['Alias', 'Nombre Real'], ['La Reliquia', 'Nunber'], ['', 'x']]) == o_, 'los alias de la hoja AKAs')
+    bat = {'batallas': [{'r': 'Octavos', 'llave': '5', 'clip': 'a.ogg', 'desde': 100, 'hasta': 300, 'nombres': ['Makmar 🇻🇪', 'Nunber'], 'gano_lados': [1],
+                         'personas': [[{'n': 'Makmar', 'id': '1'}], [{'n': 'Molusko', 'id': '2'}]], 'pistas': [{'rol': 'host', 'id': '9'}]},
+                        {'r': 'Octavos', 'llave': '5', 'clip': 'b.ogg', 'desde': 400, 'hasta': 600, 'nombres': ['MCX', 'Ganador 1'],
+                         'personas': [[], []], 'pistas': [{'rol': 'host', 'id': '9'}]}], 'sin_ubicar': [{'nombres': ['Andi', 'Por definir']}]}
+    hab = {'nombres': {'1': ['Makmar'], '2': ['Molusko'], '9': ['El Host'], '7': ['Suplentín']}, 'habla': {'9': [[300000, 330000]], '1': [[325000, 330000]]}}
+    P, bs, ge, ho, ll = entrada([dict(w, q='') for w in _w('Se la lleva La Reliquia, señores.', 310)], bat, hab, o_)
+    ok(P[0]['q'] == '9' and ho == {'9'} and ll == ['Makmar 🇻🇪', 'Nunber', 'MCX', 'Andi'] and bs[0]['g'] == 1,
+       'de la entrega de ULAYA salen quién hablaba, el host y la llave sin los huecos', (P[0], ho, ll))
+    hs = hechos(P, bs, ge, ho, ll)
+    ok(hs and hs[0]['a'] == 'Nunber', 'y el host lo puede llamar por su alias', hs)
+    gu = guardable(hs + [{'t': 'cupo', 'a': 'Suplentín', 'min': 3, 'seg': .8, 'de': 'host', 'k': None}], bs, ge, ll)
+    ok(gu[0]['m'] == '5' and gu[0]['l'] == ['Makmar 🇻🇪', 'Nunber'] and gu[1].get('aid') == '7' and 'a' not in gu[1],
+       '🔒 a datos/ va la llave y los lados; quien no está en la llave, por su cuenta y sin nombre', gu)
     todo = H('Se la lleva Magmar, señoras y señores.') + H('Le damos el cupo a Andi.')
     ok(all(set(h) <= {'t', 'a', 'b', 'min', 'seg', 'de', 'k', 'duda', 'n'} for h in todo), '🔒 un hecho no lleva la frase')
     print('\n%s\n' % ('✅ todo bien' if not malas else '❌ %d mal' % len(malas)))
     return 1 if malas else 0
-
-
-_CASOS = []
 
 
 if __name__ == '__main__':
