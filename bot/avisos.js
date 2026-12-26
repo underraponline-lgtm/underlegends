@@ -8781,7 +8781,8 @@ export async function rutaAvisos(req, env, ruta) {
   // … y la lista, sólo para el motor de videos
   if (ruta === '/avisos/batallas-no-ciclo') {
     const kc = req.headers.get('x-lg-ciclo') || '';
-    if (!env.DISCORD_TOKEN || kc !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    // ⚠️ 403 y no 404: para el motor un 404 es «todavía no hay lista» y publica; con la clave mal, no puede publicar a ciegas
+    if (!env.DISCORD_TOKEN || kc !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'clave' }, 403);
     return elObjeto(env).fetch('https://avisos/batallas-no-ciclo');
   }
   // 👏 FELICITAR: quién lo dice Discord (o la sesión); qué publicación, el muro que dejó el ciclo (`web:muro`), nunca

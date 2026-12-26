@@ -1630,6 +1630,12 @@ def _lo_barato(correr):
         paso('2b4c', 'el aviso de los ganadores')
         if not corre(['bot/aviso_ganadores.py', '--aplicar'], callado=False):
             print('      ⚠️ el aviso de los ganadores falló: queda para la próxima corrida')
+    # ── 2b4c0 · 🔁 la última vez que compitió cada cuenta (`bot/ultima_vez.py`, Dlx 26/12/2026): para la marca de quien regresa
+    # en el check de las inscripciones. Sólo lee las hojas ya bajadas. Nunca frena el ciclo
+    if correr:
+        paso('2b4c0', 'la última vez de cada uno')
+        if not corre(['bot/ultima_vez.py', '--aplicar'], callado=True, mostrar=('🔁', '⚠️')):
+            print('      ⚠️ la última vez de cada uno falló: queda la de antes')
     # ── 2b4c1 · 🎧 la invitación a quien escuchó y no compitió (`bot/invitar_oyentes.py`, Dlx 26/12/2026: «si dale»). JUSTO
     # DESPUÉS del campeón, que es cuando el evento terminó y todavía hay gente en la llamada. Apagada salvo en los servidores
     # prendidos en el Dashboard; en los demás sólo cuenta. Nunca frena el ciclo
