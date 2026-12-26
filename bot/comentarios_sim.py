@@ -28,9 +28,10 @@ seis veces, y nunca más de 3 por publicación. Ahora:
 - **se contestan entre ellos** (`RESPUESTA`): la tupla trae un séptimo valor, a quién le contesta, y la página lo
   muestra como «↪ a …». A una pregunta le contesta a veces la Liga.
 
-⚠️ LO QUE YA SALIÓ NO CAMBIA: las publicaciones de antes de `V2_DESDE` se arman con la versión 1, igual que siempre.
+⚠️ LO QUE YA SALIÓ NO CAMBIA.
 Un comentario que alguien ya vio no cambia de texto ni de persona — y el 14/11 alguien ya le había contestado
-«gracias» a uno. La versión 1 se puede borrar cuando la última de esas publicaciones salga del muro (`muro.DIAS`).
+«gracias» a uno.
+La versión 1 se borró el 26/12/2026: el muro guarda 21 días y la suya terminaba el 15/11.
 
 ⚠️ DETERMINISTA: la misma publicación da los mismos comentarios en cada corrida (la semilla es su `id`), así el
 muro no cambia solo y no gasta escrituras de KV. Los que tienen la hora en el futuro los esconde la página hasta
@@ -92,55 +93,6 @@ VOZ_MSGS = 8
 RISA_TXT = {'jaja': ['jaja', 'jajaja', 'jajajaja'], 'JAJA': ['JAJAJA', 'JAJAJAJA'], 'jsjs': ['jsjs', 'jsjsjs'],
             'jajsj': ['jajsj', 'jajsjsj'], 'xd': ['xd', 'xD', 'XD'], 'jeje': ['jeje', 'jejeje'], 'jiji': ['jiji'],
             'lol': ['lol'], 'kkk': ['kkkk']}
-
-#: 🗓️ desde cuándo vale la versión 2: las 3 AM ET del 15/11/2026, cuando el ciclo para hasta las 11 (lo de antes, con
-#: la 1). En el futuro al publicarla, así ninguna publicación cambia de versión después de haberse visto
-V2_DESDE = '2026-11-15T08:00:00Z'
-
-
-# ══ LA VERSIÓN 1 (hasta el 15/11/2026) ════════════════════════════════════
-# ⚠️ No se toca: arma lo que ya se vio. Se borra entera cuando lo de antes de `V2_DESDE` salga del muro
-
-#: cuántos comentarios como mucho por publicación, según qué es
-CUANTOS_V1 = {'campeon': (2, 3), 'ligahito': (1, 3), 'caza': (1, 2), 'rango': (1, 2), 'pase': (0, 2), 'elegido': (1, 2),
-              'premios': (1, 3), 'resnoche': (1, 2), 'anuncio': (1, 2), 'sobrevivio': (1, 2), 'mesaward': (1, 3)}
-#: ⚠️ las cartas nuevas no: van en un grupo de a muchas y no llevan hilo en la página
-#: en cuáles comenta también un personaje
-CON_PERSONAJE_V1 = {'campeon', 'anuncio', 'resnoche', 'premios', 'caza', 'mesaward'}
-
-# {q} el dueño de la publicación, {ev} el evento, {a} el cazado, {rg} el rango, {ln} la liga, {n} un número
-GENTE_V1 = {
-    'campeon': ['esa final estuvo pesadísima 🔥', '{q} vino con todo hoy', 'lo vi venir desde octavos',
-                'la próxima {ev} los quiero ver contra nosotros 👀', 'qué nivel, felicidades {q}',
-                'se lo merecía, venía entrenando fuerte', 'ese cierre en la final no lo vi venir',
-                'nadie frena a {q} esta semana', 'me perdí la final, ¿alguien la grabó?', 'a esto le decimos nivel'],
-    'ligahito': ['{q} se adueñó de {ln}', 'merecidísimo, la liga entera lo vio venir', 'qué temporada de {q} 🔥',
-                 'el que quiera la corona de {ln} que la venga a buscar'],
-    'caza': ['cazar a {a} no es para cualquiera', 'eso fue una cacería 🎯', '{a} va a querer revancha',
-             'buen botín, {q}', 'la próxima cabeza grande es la tuya, ojo'],
-    'rango': ['merecido, venía subiendo hace rato', 'rango {rg} y va por más', 'se nota el cambio, felicidades',
-              'ahora a cuidar esa letra', 'subiendo como espuma 📈'],
-    'pase': ['nivel {n} ya, qué ritmo', 'el Pase no se completa solo, bien ahí', 'voy atrás tuyo, espérame'],
-    'elegido': ['la gente habló', 'buena elección, a ver si sobrevive 👀', 'esto se pone bueno'],
-    'premios': ['bien merecido lo de {q}', 'semana de {q}, nadie discute', 'a ver quién se lo lleva la que viene'],
-    'resnoche': ['qué noche, {n} eventos', 'me quedé con ganas de más', 'la de anoche estuvo buenísima'],
-    'anuncio': ['me anoto', '¿alguien arma equipo conmigo?', 'ahí estaré', 'esta no me la pierdo',
-                '¿a qué hora arranca de verdad?', 'vamos con todo hoy'],
-    'tarjeta': ['qué buena quedó esa carta', 'la carta te queda bien', 'ya era hora de esa carta'],
-    'sobrevivio': ['sobrevivir al Most Wanted tiene mérito', 'nadie lo pudo cazar', 'escurridizo 👀'],
-    'precio': ['buen precio el de esa cabeza', 'cobró como corresponde'],
-    'mesaward': ['bien merecido', 'el mes fue de {q}', 'nadie discute este premio'],
-}
-LIGA_V1 = {
-    'campeon': ['{q} suma otro título. ¿Quién la frena?', 'Felicita al campeón: le llega al teléfono.',
-                'Ya está la llave completa de {ev}: tócala arriba.'],
-    'anuncio': ['Recuerda activar la campana para que te avise cuando arranque.',
-                'Los que juegan esta suben puntos para la Temporada.', '¿Quién se anota primero?'],
-    'resnoche': ['Noche movida en la Liga. Hoy hay más.', 'Los resultados ya están en el Ranking.'],
-    'premios': ['Los premios de la semana ya están en el Salón.', 'La semana que viene, ¿quién?'],
-    'caza': ['Cabeza cobrada. El Most Wanted se mueve.', 'Ojo: los buscados cambian cada semana.'],
-    'mesaward': ['Los MES AWARDS se votan en la página.', 'Ya está en el Salón de la fama.'],
-}
 
 
 # ══ LA VERSIÓN 2 (desde el 15/11/2026) ════════════════════════════════════
@@ -384,55 +336,6 @@ def _relleno(x):
     n = x.get('nivel') or x.get('eventos') or x.get('votos') or ''
     return {'q': (q[0] if q else '').strip(), 'ev': str(x.get('ev') or '').strip(), 'a': str(x.get('a') or '').strip(),
             'rg': str(x.get('rg') or ''), 'ln': str(x.get('ln') or 'la liga'), 'n': str(n)}
-
-
-def _frase(lista, x, rng, usadas):
-    """⚠️ De la versión 1: no se toca."""
-    r = _relleno(x)
-    ok = []
-    for f in lista:
-        # una frase que pide un dato que esta publicación no tiene no sale
-        if any('{%s}' % c in f and not r[c] for c in r):
-            continue
-        if f in usadas:
-            continue
-        ok.append(f)
-    if not ok:
-        return ''
-    f = rng.choice(ok)
-    usadas.add(f)
-    return f.format(**r)
-
-
-def _cms_v1(x, tipo, t0, rng, cands, pesos, perm, por_dia, dia):
-    """Los de una publicación con la versión 1, tal cual se armaban hasta el 15/11/2026."""
-    lo, hi = CUANTOS_V1[tipo]
-    cuantos = rng.randint(lo, hi)
-    if not cuantos:
-        return []
-    cms, usadas = [], set()
-    personaje = tipo in CON_PERSONAJE_V1 and rng.random() < 0.4
-    t = t0
-    for j in range(cuantos):
-        t = t + dt.timedelta(minutes=rng.randint(12, 90) if j == 0 else rng.randint(30, 300))
-        if personaje and j == cuantos - 1:
-            pk, pn = PERSONAJES[rng.randrange(len(PERSONAJES))]
-            tx = _frase(LIGA_V1.get(tipo) or [], x, rng, usadas)
-            if tx:
-                cms.append([j, pk, pn, tx, _iso(t), 'l'])
-            continue
-        if not cands:
-            break
-        f = rng.choices(cands, weights=pesos, k=1)[0]
-        ix = cands.index(f)
-        cands.pop(ix)
-        pesos.pop(ix)
-        tx = _frase(GENTE_V1.get(tipo) or [], x, rng, usadas)
-        if not tx:
-            continue
-        por_dia[(dia, f['k'])] = por_dia.get((dia, f['k']), 0) + 1
-        cms.append([j, f['k'], f['n'], tx, _iso(t), '' if f['k'] in perm['si'] else 's'])
-    return [[n] + c[1:] for n, c in enumerate(cms)]
 
 
 # ── la versión 2 ─────────────────────────────────────────────────────────
@@ -721,7 +624,6 @@ def poner(items, tabla, perm=None, ahora=None, llaves=None, ocultas=None, chats=
              and _norm(f.get('n')) not in ocultas]
     paises = {f['k']: str(f.get('cc') or '') for f in gente}
     svs = {f['k']: str(f.get('sv') or '') for f in gente}
-    v2 = _de_iso(V2_DESDE)
     v3_desde = _de_iso(V3_DESDE)
     barras_desde = _de_iso(BARRAS_DESDE) if barras else None
     hay_chats = bool(isinstance(chats, dict) and isinstance(chats.get('dias'), dict) and chats['dias'])
@@ -737,8 +639,7 @@ def poner(items, tabla, perm=None, ahora=None, llaves=None, ocultas=None, chats=
         t0 = _de_iso(x.get('t'))
         if not t0 or not x.get('id'):
             continue
-        vieja = t0 < v2
-        if tipo not in (CUANTOS_V1 if vieja else CUANTOS):
+        if tipo not in CUANTOS:
             continue
         rng = random.Random(int(hashlib.sha256(('cm:' + x['id']).encode()).hexdigest()[:12], 16))
         fuera = {k for k in (x.get('ks') or []) if isinstance(x.get('ks'), list) and k}
@@ -758,16 +659,13 @@ def poner(items, tabla, perm=None, ahora=None, llaves=None, ocultas=None, chats=
         # 🎯 primero los de su mismo servidor, y los que más juegan
         sv = x.get('sv')
         pesos = [(3 if sv and f.get('sv') == sv else 1) * (1 + min(int(f.get('ev') or 0), 60) / 20) for f in cands]
-        if vieja:
-            cms = _cms_v1(x, tipo, t0, rng, cands, pesos, perm, por_dia, dia)
-        else:
-            # 🗣️ la versión 3 sólo con los chats, y sólo desde su arranque: si no, la 2 tal cual
-            v3 = _voces(chats, dia, voces) if hay_chats and t0 >= v3_desde else None
-            # 🗞️ cada historia del chat con sus frases (tanda 3); las que no tienen, las del día fuerte
-            tg = (('svchat_pol' if x.get('que') == 'polemica' else 'svchat_' + str(x.get('que')) if 'svchat_' + str(x.get('que')) in GENTE
-                   else 'svchat') if tipo == 'svchat' else tipo)
-            cms = _cms_v2(x, tg, t0, rng, cands, pesos, perm, por_dia, dia, frases_dia, paises, v3, svs,
-                          _barra(sv) if sv and barras_desde and t0 >= barras_desde else None)
+        # 🗣️ la versión 3 sólo con los chats, y sólo desde su arranque: si no, la 2 tal cual
+        v3 = _voces(chats, dia, voces) if hay_chats and t0 >= v3_desde else None
+        # 🗞️ cada historia del chat con sus frases (tanda 3); las que no tienen, las del día fuerte
+        tg = (('svchat_pol' if x.get('que') == 'polemica' else 'svchat_' + str(x.get('que')) if 'svchat_' + str(x.get('que')) in GENTE
+               else 'svchat') if tipo == 'svchat' else tipo)
+        cms = _cms_v2(x, tg, t0, rng, cands, pesos, perm, por_dia, dia, frases_dia, paises, v3, svs,
+                      _barra(sv) if sv and barras_desde and t0 >= barras_desde else None)
         if cms:
             nuevos[i] = cms
     for i, x in enumerate(items):
@@ -803,10 +701,7 @@ def _self_check():
     llaves = {str(900 + i): {'rondas': [{'b': [[['Tam', 'Kminant'], 'Tam', '']]}]} for i in range(30)}
     perm = {'si': {'oasis'}, 'no': {'makmah'}}
 
-    # 🔒 la versión 1 da lo mismo que antes: la huella de lo que armaba el 14/11/2026 sobre esta misma entrada
     a = poner(items, tabla, perm, ahora, llaves, ocultas=['Agus'])
-    huella = hashlib.sha256(json.dumps([x.get('cm') for x in a], ensure_ascii=False).encode()).hexdigest()[:16]
-    ok(huella == HUELLA_V1, 'lo de antes del %s sale igual que siempre (%s)' % (V2_DESDE[:10], huella))
     # 🔒 y la versión 2, sin los chats, también (medida con el código del 17/11/2026, antes de la versión 3)
     its30 = [dict(x, t=_iso(_de_iso(x['t']) + dt.timedelta(days=30))) for x in items]
     tb30 = [dict(f, ult=[_iso(_de_iso(f['ult'][0] + 'T00:00:00Z') + dt.timedelta(days=30))[:10]] + f['ult'][1:]) for f in tabla]
@@ -913,8 +808,6 @@ def _self_check():
     return fallas
 
 
-#: la huella de lo que la versión 1 armaba sobre la entrada del self-check (medida con el código del 14/11/2026)
-HUELLA_V1 = '38b6f92a2f52ed2e'
 #: y la de la versión 2, con las mismas publicaciones 30 días después y sin los chats (medida el 17/11/2026)
 HUELLA_V2 = 'c634ebd1900285b8'
 
