@@ -2690,8 +2690,8 @@
    "organizadores": [
     [
      "NC",
-     23,
-     1
+     44,
+     2
     ],
     [
      "Drexx",
@@ -2707,12 +2707,12 @@
    "semillero": {
     "nuevos": {
      "UFLUC": 4,
-     "FFA": 12,
+     "FFA": 16,
      "WOF": 5,
      "SR": 6
     },
     "gente": {
-     "FFA": 40,
+     "FFA": 54,
      "SR": 15,
      "DDF": 23,
      "WOF": 14,
@@ -2729,7 +2729,7 @@
     "DRA": 0,
     "DW": 0,
     "FDS": 0,
-    "FFA": 40,
+    "FFA": 54,
     "FFS": 0,
     "FRE": 0,
     "FRZ": 0,

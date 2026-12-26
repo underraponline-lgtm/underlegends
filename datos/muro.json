@@ -63,8 +63,8 @@
 "temporada"
 ]
 },
-"og": {
-"rg": "A",
+"snow": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -72,8 +72,8 @@
 "temporada"
 ]
 },
-"snow": {
-"rg": "B",
+"og": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -195,14 +195,6 @@
 "temporada"
 ]
 },
-"abyssus": {
-"rg": "A",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "nxuz": {
 "rg": "B",
 "c": [
@@ -230,11 +222,10 @@
 "temporada"
 ]
 },
-"sinlimites": {
-"rg": "D",
+"abyssus": {
+"rg": "A",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -248,8 +239,8 @@
 "temporada"
 ]
 },
-"walker": {
-"rg": "S",
+"bloody": {
+"rg": "B",
 "c": [
 "competitivo",
 "pais",
@@ -257,8 +248,8 @@
 "temporada"
 ]
 },
-"bloody": {
-"rg": "B",
+"sinlimites": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -286,6 +277,15 @@
 "tam": {
 "rg": "B",
 "c": []
+},
+"walker": {
+"rg": "S",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "okam": {
 "rg": "C",
@@ -695,14 +695,6 @@
 "rg": "C",
 "c": []
 },
-"mcarepa": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "lvel": {
 "rg": "E",
 "c": [
@@ -769,6 +761,14 @@
 },
 "richard": {
 "rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"mcarepa": {
+"rg": "",
 "c": [
 "competitivo",
 "servidor",
@@ -872,14 +872,6 @@
 "temporada"
 ]
 },
-"number": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "numberve": {
 "rg": "D",
 "c": [
@@ -925,6 +917,14 @@
 "mrkude": {
 "rg": "",
 "c": []
+},
+"number": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "martoar": {
 "rg": "E",
@@ -1134,14 +1134,6 @@
 "temporada"
 ]
 },
-"fazer": {
-"rg": "",
-"c": []
-},
-"lambroggini": {
-"rg": "",
-"c": []
-},
 "noone": {
 "rg": "E",
 "c": []
@@ -1173,6 +1165,10 @@
 "temporada"
 ]
 },
+"fazer": {
+"rg": "",
+"c": []
+},
 "raizer": {
 "rg": "",
 "c": [
@@ -1180,6 +1176,10 @@
 "servidor",
 "temporada"
 ]
+},
+"lambroggini": {
+"rg": "",
+"c": []
 },
 "refran": {
 "rg": "",
@@ -1319,10 +1319,6 @@
 "rg": "",
 "c": []
 },
-"corvo": {
-"rg": "",
-"c": []
-},
 "saz": {
 "rg": "",
 "c": []
@@ -1422,6 +1418,10 @@
 "servidor",
 "temporada"
 ]
+},
+"corvo": {
+"rg": "",
+"c": []
 },
 "mito": {
 "rg": "B",
@@ -8946,8 +8946,8 @@
 "erian",
 "pichulamc",
 "praiseriza",
-"og",
 "snow",
+"og",
 "agus"
 ],
 "competitivo": [
@@ -8994,7 +8994,7 @@
 "okam": 0,
 "velatz": 0,
 "mito": 0,
-"zignos": 1,
+"zignos": 0,
 "molusco": 0,
 "guess": 0,
 "walker": 4,

@@ -195,20 +195,6 @@
     "racha": "1/1"
    }
   },
-  "21division 🇩🇴": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 1250,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "23": {
    "CH": {
     "duelos": "1/2",
@@ -1761,10 +1747,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1875,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "BELIKKO": {
@@ -2572,8 +2555,7 @@
     "pts": 11250,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -6235,10 +6217,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Erik": {
@@ -6470,10 +6449,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1875,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "FOTOSÍNTESIS": {
@@ -7197,13 +7173,22 @@
    }
   },
   "Gcnehitor": {
+   "ACAD": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 938,
+    "racha": "0/0"
+   },
    "FFA": {
     "duelos": "",
     "ev": 1,
     "oro": 0,
     "ovr": 42,
     "pod": 0,
-    "pts": 2812,
+    "pts": 4219,
     "racha": "0/0"
    }
   },
@@ -8568,8 +8553,7 @@
     "pts": 12375,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -9057,8 +9041,7 @@
     "pts": 8250,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    },
    "CH": {
@@ -11242,10 +11225,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Lil zana": {
@@ -14799,10 +14779,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3300,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Noone": {
@@ -15398,10 +15375,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 6750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Omiwido": {
@@ -15700,10 +15674,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2812,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Paja lenta🇬🇩": {
@@ -15944,10 +15915,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4950,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Perro": {
@@ -17321,10 +17289,7 @@
     "ovr": 44,
     "pod": 1,
     "pts": 6600,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Ryuk": {
@@ -18603,10 +18568,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3300,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "URBF": {
     "duelos": "",
@@ -21674,11 +21636,11 @@
    },
    "FFA": {
     "duelos": "6/15",
-    "ev": 31,
+    "ev": 32,
     "oro": 5,
     "ovr": 62,
     "pod": 8,
-    "pts": 182459,
+    "pts": 183709,
     "racha": "0/3",
     "tg": {
      "fin": 7
@@ -22535,7 +22497,7 @@
     "racha": "0/0"
    }
   },
-  "izxans🇪🇸": {
+  "izxans": {
    "FFA": {
     "duelos": "",
     "ev": 1,
@@ -23137,10 +23099,7 @@
     "ovr": 43,
     "pod": 0,
     "pts": 5000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "SR": {
     "duelos": "0/1",
@@ -23505,7 +23464,7 @@
     "racha": "0/0"
    }
   },
-  "tuntun🇨🇱": {
+  "tuntun:": {
    "SR": {
     "duelos": "",
     "ev": 1,

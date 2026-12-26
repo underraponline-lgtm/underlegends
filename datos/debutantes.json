@@ -38,19 +38,6 @@
    "vence": "2026-12-04T18:33:00+00:00",
    "vencido": true
   },
-  "21division": {
-   "avisado": "2026-12-25",
-   "chat": "2026-12-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-26T03:16:22+00:00",
-   "did": "",
-   "evento": "HEINEKEN FREE",
-   "n": 843,
-   "sv": "FFA",
-   "vence": "2027-01-02T03:16:22+00:00",
-   "vencido": false
-  },
   "23": {
    "con": null,
    "cumplido": "",
@@ -2131,16 +2118,17 @@
   },
   "Gcnehitor": {
    "avisado": "2026-12-02",
+   "avisado_cumplido": "2026-12-26",
    "chat": "2026-12-01",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-02T02:56:28+00:00",
+   "con": 739,
+   "cumplido": "2026-12-02T02:56:28+00:00",
+   "debut": "2026-11-28T19:35:32+00:00",
    "did": "792578844774891541",
-   "evento": "qcyo rapeen",
-   "n": 739,
-   "sv": "FFA",
-   "vence": "2026-12-09T02:56:28+00:00",
-   "vencido": true
+   "evento": "CHOP COMPE x LA CREW",
+   "n": 722,
+   "sv": "ACAD",
+   "vence": "2026-12-05T19:35:32+00:00",
+   "vencido": false
   },
   "Ghost": {
    "con": null,
@@ -6257,7 +6245,7 @@
    "con": null,
    "cumplido": "",
    "debut": "2026-12-26T03:16:22+00:00",
-   "did": "",
+   "did": "432614942420631552",
    "evento": "HEINEKEN FREE",
    "n": 843,
    "sv": "FFA",
@@ -6768,9 +6756,8 @@
    "vence": "2026-11-27T02:47:21+00:00",
    "vencido": true
   },
-  "tuntun": {
-   "avisado": "2026-12-25",
-   "chat": "2026-12-25",
+  "tuntun:": {
+   "avisado": "2026-12-26",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-26T01:51:44+00:00",

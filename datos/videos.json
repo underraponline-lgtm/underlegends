@@ -1,7 +1,6 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "-ZqzHcgqFao",
   "2PJj4wKWl8k",
   "45dcptxTctk",
   "4wOsiOeQ5S8",
@@ -23,12 +22,14 @@
   "b8gCKQaF3Rs",
   "bQnArgTqoac",
   "bYr6USNDN2c",
+  "jam4VtzuA5k",
   "nEeGrYY20MY",
   "qE7c3LhY6rI",
   "sf3pyb9FUr8",
   "w4RqP96Z6hg",
   "yh7A89W3i5Y",
   "zJ2EgCUubM0",
+  "-ZqzHcgqFao",
   "JHN1RzmCTmk",
   "Y6MbiVqR_18",
   "v5x-SHcQm3I",
@@ -2538,6 +2539,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "jam4VtzuA5k",
+    "LE RESPONDIÓ CON UN CICLO DE FE 🤯 | Panchok vs Mate #batallasderap #freestyle"
+   ],
    [
     "qE7c3LhY6rI",
     "LE CONFUNDIERON EL NÚMERO DE TELÉFONO 🤯 | Adriagner vs EIDP #batallasderap #freestyle"
@@ -5053,7 +5058,7 @@
   ],
   "4wOsiOeQ5S8": [
    "2026-12-21T12:00:09Z",
-   61
+   62
   ],
   "5S8aayW6nsE": [
    "2025-10-18T19:45:45Z",
@@ -5141,7 +5146,7 @@
   ],
   "9QyNHytcGW0": [
    "2026-12-25T17:19:42Z",
-   613
+   886
   ],
   "9Ui-kVstPMk": [
    "2026-11-18T06:33:00Z",
@@ -5441,7 +5446,7 @@
   ],
   "SZOwnXKSbFI": [
    "2026-12-22T19:00:01Z",
-   253
+   255
   ],
   "SZinswYEUuQ": [
    "2026-12-02T17:58:04Z",
@@ -5493,7 +5498,7 @@
   ],
   "VCWHehNUpSg": [
    "2026-12-24T16:15:08Z",
-   30
+   37
   ],
   "VKnxyuyitAs": [
    "2025-11-09T18:23:36Z",
@@ -5557,7 +5562,7 @@
   ],
   "YYTNvgLKcB4": [
    "2026-07-30T18:53:21Z",
-   233
+   234
   ],
   "Yqno0eyTn6U": [
    "2025-12-02T02:04:14Z",
@@ -5661,7 +5666,7 @@
   ],
   "bYr6USNDN2c": [
    "2026-12-25T01:23:34Z",
-   21
+   23
   ],
   "cGFmn_00kS0": [
    "2026-11-20T03:42:25Z",
@@ -5801,11 +5806,15 @@
   ],
   "jUr6wYE_Amw": [
    "2025-11-21T21:23:46Z",
-   719
+   720
   ],
   "jWDSCsGIZik": [
    "2026-12-18T20:23:31Z",
    29
+  ],
+  "jam4VtzuA5k": [
+   "2026-12-26T03:23:46Z",
+   78
   ],
   "jlrB11-Fi4c": [
    "2026-12-12T05:23:54Z",
@@ -5885,7 +5894,7 @@
   ],
   "ofdcUYc0Xdo": [
    "2026-12-24T16:00:25Z",
-   52
+   61
   ],
   "p9jdHZzfD4Q": [
    "2026-12-13T22:23:51Z",
@@ -5909,7 +5918,7 @@
   ],
   "qE7c3LhY6rI": [
    "2026-12-25T22:24:06Z",
-   3
+   19
   ],
   "qfZP45XsPfM": [
    "2026-12-16T18:23:26Z",
@@ -6694,6 +6703,7 @@
    "H1GK1VAB2AM"
   ],
   "Panchok": [
+   "jam4VtzuA5k",
    "MeN3EcdIbVc",
    "dgqNNM0FrO0",
    "oAg9Gp9em8Q",
@@ -10982,6 +10992,13 @@
     "Vilca"
    ]
   ],
+  "jam4VtzuA5k": [
+   "LE RESPONDIÓ CON UN CICLO DE FE 🤯 | Panchok vs Mate #batallasderap #freestyle",
+   "DRA",
+   [
+    "Panchok"
+   ]
+  ],
   "jiZSyVBWjVw": [
    "ROAD vs HEAT || FPC VII - MINUTOS LIBRES",
    "SR",
@@ -12243,5 +12260,5 @@
    ]
   ]
  },
- "visto": "2026-12-26T04:52:44+00:00"
+ "visto": "2026-12-26T05:08:25+00:00"
 }
