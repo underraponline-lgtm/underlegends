@@ -1,5 +1,5 @@
 {
- "_leeme": "📖 Lo que una liga dijo conversando y ningún lector puede sacar de un formato, leído a mano canal por canal (Dlx, 25/12/2026). `campeones`: {liga, t, c, n, msg, canal, por}, el que salió de una definición sin que nadie escriba «campeón». `sin_campeon`: {liga, t, n, msg, por}, la que quedó a medias: se muestra así y no se pregunta quién la ganó (si Dlx contestó en ✅ Decidir, vale lo de Dlx). `puntos`: {liga, t, j, c, pts, msg, por}, una batalla cedida o un default que se dio hablando. `msg` es el mensaje que lo prueba. Lo lee bot/ligas.py (`dichas()`). Sin citar a nadie: el repo es público.",
+ "_leeme": "📖 Lo que una liga dijo conversando y ningún lector puede sacar de un formato, leído a mano canal por canal (Dlx, 25/12/2026). `campeones`: {liga, t, c, n, msg, canal, por}, el que salió de una definición sin que nadie escriba «campeón». `sin_campeon`: {liga, t, n, msg, por}, la que quedó a medias: se muestra así y no se pregunta quién la ganó (si Dlx contestó en ✅ Decidir, vale lo de Dlx). `puntos`: {liga, t, j, c, pts, msg, por}, una batalla cedida o un default que se dio hablando. `msg` es el mensaje que lo prueba. Lo lee bot/ligas.py (`dichas()`). Sin citar a nadie: el repo es público. `retirados`: {liga, ult, por}, el campeón que se confirmó a mano en ✅ Decidir sin que su servidor lo anunciara.",
  "campeones": [
   {
    "liga": "fmh-carimex",
@@ -75,6 +75,33 @@
    "pts": 2,
    "msg": "1566755201224806493",
    "por": "Kochi no llegó a tiempo y le cedió la batalla; el organizador lo aceptó. En esta liga un default son 2 puntos"
+  }
+ ],
+ "retirados": [
+  {
+   "liga": "fms-peru",
+   "ult": "2026-10-15",
+   "por": "Se confirmó a mano el 12/11 y su servidor nunca anunció campeón; sus canales ya no están"
+  },
+  {
+   "liga": "fms-titans",
+   "ult": "2026-10-29",
+   "por": "Se confirmó a mano el 12/11 y su servidor nunca anunció campeón; sus canales ya no están y terminó con dos empatados a 20"
+  },
+  {
+   "liga": "fmh-under",
+   "ult": "2026-10-19",
+   "por": "Se confirmó a mano el 12/11 y su servidor nunca anunció campeón; se dejó de competir en la jornada 5"
+  },
+  {
+   "liga": "lkr-champions",
+   "ult": "2026-10-21",
+   "por": "Se confirmó a mano el 12/11 y su servidor nunca anunció campeón; se dejó de competir en octubre"
+  },
+  {
+   "liga": "lkr-fms-tricolor",
+   "ult": "2026-11-06",
+   "por": "Se confirmó a mano el 12/11 y su servidor nunca anunció campeón; se eliminó en noviembre"
   }
  ]
 }

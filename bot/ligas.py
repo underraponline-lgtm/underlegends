@@ -3928,9 +3928,19 @@ def _decis(decis=None):
         return decis
     try:
         with io.open(os.path.join(BASE, 'datos', 'decisiones.json'), encoding='utf-8') as f:
-            return json.load(f) or {}
+            return _sin_retirados(json.load(f) or {})
     except (OSError, ValueError):
         return {}
+
+
+def _sin_retirados(decis):
+    """🧾 Los campeones que Dlx confirmó en ✅ Decidir y después retiró por no tener prueba (`retirados` de `DICHAS`, 25/12/2026:
+    «yo confirmé algunas cosas para cerrar algunas cosas sin darme cuenta»): la temporada sigue terminada y contestada —no se
+    pregunta otra vez—, pero sin campeón. Lo que contestó queda intacto en `datos/decisiones.json`."""
+    sin = {(x.get('liga'), x.get('ult')) for x in dichas('retirados')}
+    if not sin or not decis.get(FIN):
+        return decis
+    return dict(decis, **{FIN: [dict(x, campeon='', podio=[]) if (x.get('liga'), x.get('ult')) in sin else x for x in decis[FIN]]})
 
 
 def fin_de(decis, lid, ult):
@@ -5513,6 +5523,10 @@ def _self_check_canales(ok):
     t1 = temporadas(bs, cierres_de('q', {}, {}))
     t2 = temporadas(bs, cierres_de('w', {}, {}))
     t3 = temporadas(bs, cierres_de('q', {}, {FIN: [{'liga': 'q', 'ult': '2026-11-05', 'campeon': 'C'}]}))
+    _DICHAS['d'] = {'retirados': [{'liga': 'q', 'ult': '2026-11-05'}]}
+    dr = _sin_retirados({FIN: [{'liga': 'q', 'ult': '2026-11-05', 'campeon': 'C'}, {'liga': 'z', 'ult': '2026-11-05', 'campeon': 'D'}]})
+    ok(not campeones(dr, {'ligas': {}}, desde='')[1:] and campeones(dr, {'ligas': {}}, desde='')[0]['campeon'] == 'D' and fin_de(dr, 'q', '2026-11-05'),
+       'el campeón confirmado sin prueba se retira, y la liga no se vuelve a preguntar', dr)
     _DICHAS['d'] = {}
     ok(t1[-1]['fuente'] == 'medias' and not t1[-1]['c'] and t2[-1]['c'] == 'A' and t2[-1]['fuente'] == 'anuncio' and t3[-1]['c'] == 'C',
        'la que quedó a medias no tiene campeón, la definición sí, y lo que contestó Dlx manda', (t1, t2, t3))

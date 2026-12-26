@@ -337,7 +337,7 @@ function estadoLiga(liga, L) {
   if (L.fin && L.fin.c) return { c: 'fin', t: 'TERMINÓ · CAMPEÓN ' + limpio(L.fin.c).toUpperCase(), largo: 'Terminó' + tt + ': la ganó ' + limpio(L.fin.c) };
   // 🕳️ quedó a medias (`medias`) o la cancelaron: no tiene campeón, aunque alguien vaya primero (25/12/2026: FMH Andes se
   // quedó en la jornada 5 de 9, y la página decía «sin batallas» como si fuera a volver)
-  if (L.cancelada) return { c: 'fin', t: 'SIN CAMPEÓN', largo: (L.medias ? 'Quedó a medias' : 'Se canceló') + tt + ': no tuvo campeón' };
+  if (L.cancelada) return { c: 'fin', t: 'SIN CAMPEÓN', largo: L.medias ? 'Terminó' + tt + ' sin un campeón anunciado' : 'Se canceló' + tt + ': no tuvo campeón' };
   // 🔚 su servidor ya cerró sus canales (`cerrada`): terminó, y su campeón todavía no se confirmó
   if (L.cerrada) return { c: 'fin', t: 'TERMINÓ', largo: 'Terminó' + tt + ': su campeón se confirma pronto' };
   const P = L.prox;
