@@ -110,7 +110,22 @@ class SoloMensajes:
             r = self.s.get('%s/%s' % (url, mid), **k)
             if r.status_code == 200:
                 ms.append(r.json())
-        return _Resp(sorted(ms, key=lambda x: int(x['id']), reverse=True))
+                self.pedidos += 1
+                d = self.s.get(url, params={'limit': 50, 'after': mid}, **k)
+                ms += partes_de(ms[-1], d.json() if d.status_code == 200 else [])
+        # dos llaves pedidas del mismo canal pueden traer el mismo mensaje
+        return _Resp(sorted({x['id']: x for x in ms}.values(), key=lambda x: int(x['id']), reverse=True))
+
+
+def partes_de(m, despues):
+    """🧩 Los otros mensajes de una llave que no entró en uno solo, con la regla del lector (`escuchar.unir_partidas()`).
+
+    🔴 SNAKE INSIGNIA (#496, 26/12/2026): la llave son dos mensajes, el link guardado es el del primero, y la relectura
+    traía ese y nada más: sin semifinales ni final salía «Bracket incompleto», cuando el ciclo la lee entera."""
+    import escuchar as E
+    b = next((x for x in E.unir_partidas([m] + list(despues or [])) if x['id'] == m['id']), None)
+    ids = set((b or {}).get('_ids') or []) - {m['id']}
+    return [x for x in despues or [] if x['id'] in ids]
 
 
 def _hijo(salida):
@@ -672,6 +687,18 @@ def _auto():
     ok('y los puntos por persona no se mueven', 'persona(s) cambian' in txt and txt.count('0 persona(s) cambian') == 1,
        txt[:300])
     a, b = dif_duelos({'uno': [semi, semi]}, {'uno': [semi]})
+    # 🧩 la llave en dos mensajes (#496): viene la segunda mitad, y no la llave de otro ni la que empieza de nuevo
+    sys.path[:0] = [os.path.join(BASE, 'bot'), os.path.join(BASE, 'sheet'), BASE]
+    t0 = 1562572657474412687
+
+    def msj(minutos, autor, texto):
+        return {'id': str(t0 + (minutos * 60000 << 22)), 'author': {'id': autor}, 'content': texto}
+    m1 = msj(0, '7', '# INSIGNIA\nCUARTOS\n[ROAD] vs [GUS]\n[MASINO] vs [NUEVE]\n[AGUS] vs [FAZER]\n[OVER] vs [MCO]')
+    m2 = msj(1, '7', 'SEMIFINAL\n[ROAD] vs [MASINO]\n[AGUS] vs [OVER]\nFINAL\n[AGUS] vs [MASINO]')
+    m3 = msj(2, '8', '# OTRA\nCUARTOS\n[A1] vs [B1]\n[C1] vs [D1]\n[E1] vs [F1]\n[G1] vs [H1]')
+    ok('la llave en dos mensajes se relee entera, y la de otro no entra', partes_de(m1, [m3, m2]) == [m2],
+       [x['id'] for x in partes_de(m1, [m3, m2])])
+    ok('y la de un solo mensaje no trae nada', partes_de(m3, []) == [] and partes_de(m2, [m3]) == [])
     ok('un duelo repetido se cuenta dos veces', a == [tuple(semi)] and not b, '%s %s' % (a, b))
     print('\n   recalcular_t1: %s' % ('todo bien' if not fallas else '%d falla(s)' % len(fallas)))
     return 1 if fallas else 0
