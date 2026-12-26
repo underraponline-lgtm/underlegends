@@ -116,6 +116,8 @@ RE_ENC = re.compile(r'^🎙 \*\*Grabación\*\* · .* · <#(\d+)>')
 RE_HORA = re.compile(r'(\d{1,2}):(\d{2}) (AM|PM) ET · (?:(\d+) h )?(\d+|NaN) min · (\d+) voces')
 RE_SALIO = re.compile(r'salió porque ([^\n]*?)\.?(?:\n|$)')
 RE_FALLA = re.compile(r'^⚠ \*\*(No pude entrar a grabar|Me sacaron de la llamada)\*\* · .* · <#(\d+)>')
+#: ❔ «no entré a grabar» (`grabador/no_entro.js`, 25/12/2026): trae el servidor, así que no hay que buscarlo por el canal
+RE_NO_ENTRO = re.compile(r'^❔ \*\*No entré a grabar\*\* · .* \((\d{15,22})\)(?: · <#(\d+)>)? · de (\d{1,2}):(\d{2}) (AM|PM)')
 RE_PORQUE = re.compile(r'^Por qué: (.*)$', re.M)
 
 
@@ -168,6 +170,12 @@ def leer_logs(mensajes, autor, guild_de):
             grabs.append({'guild': guild_de.get(canal), 'canal': canal, 'ini': ini,
                           'fin': ini + dt.timedelta(minutes=dur), 'voces': voces, 'salio': salio})
             continue
+        x = RE_NO_ENTRO.match(txt)
+        if x:
+            q = re.search(r'Por qué: (.*?)\.?$', txt, re.M)
+            fallas.append({'guild': x.group(1), 'canal': x.group(2) or '', 'desde': _arranque(x.group(3), x.group(4), x.group(5), t_msg, 0) or t_msg,
+                           'hasta': t_msg, 'titulo': 'No entré a grabar', 'porque': q.group(1) if q else ''})
+            continue
         f = RE_FALLA.match(txt)
         if f:
             canal = f.group(2)
@@ -176,6 +184,31 @@ def leer_logs(mensajes, autor, guild_de):
             fallas.append({'guild': guild_de.get(canal), 'canal': canal, 'desde': t_msg,
                            'hasta': _iso(m.get('edited_timestamp')) or t_msg, 'titulo': f.group(1), 'porque': porque})
     return grabs, fallas
+
+
+def sin_servidor(grabs, mensajes, abrir):
+    """Le pone servidor a las grabaciones que no lo tienen, con el adjunto de su propia entrega (`habla.json` o `batallas.json` dicen
+    `servidor` e `inicio`). `abrir(adjunto)` → el json. Devuelve cuántas.
+
+    🔴 25/12/2026: ULAYA dejó de ver dos llamadas (contestan 403) y sus servidores no las listan: tres grabaciones de verdad —Freestyle Zone 17
+    y 18/12, Cypherhood 18/12— quedaron sin servidor, y la auditoría las daba por NO grabadas, «sin causa conocida»."""
+    n = 0
+    faltan = [g for g in grabs if not g['guild']]
+    for m in mensajes or []:
+        if not any(not g['guild'] for g in faltan):
+            break
+        t = _iso(m.get('timestamp')) or hora_de_id(m['id'])
+        # la entrega sale cuando termina: sólo los mensajes de después, y de esa noche
+        cerca = [g for g in faltan if not g['guild'] and dt.timedelta(0) <= t - g['fin'] <= dt.timedelta(hours=3)]
+        for a in (m.get('attachments') or []) if cerca else ():
+            if a.get('filename') not in ('habla.json', 'batallas.json'):
+                continue
+            j = abrir(a) or {}
+            ini, sv = _iso(j.get('inicio')), str(j.get('servidor') or '')
+            for g in cerca:
+                if ini and sv.isdigit() and abs(ini - g['ini']) <= dt.timedelta(minutes=2):
+                    g['guild'], n = sv, n + 1
+    return n
 
 
 def canales_de(mensajes, autor):
@@ -476,6 +509,16 @@ def correr(ver=False, dia=None):
     guild_de = guild_de_canales(s, canales_de(ms, yo), estado.get('canales'),
                                 {x['guild'] for x in llaves} & (bot_guilds or set()))
     grabs, fallas = leer_logs(ms, yo, guild_de)
+    if any(not g['guild'] for g in grabs):
+        def abrir(a):
+            q = _get(s, a.get('url'))
+            try:
+                return q.json() if q is not None and q.ok else None
+            except ValueError:
+                return None
+        print('📎 %d grabación(es) con el servidor de su propia entrega' % sin_servidor(grabs, ms, abrir))
+        # y la próxima vez, sin abrir nada: queda en «canales»
+        guild_de.update({g['canal']: g['guild'] for g in grabs if g['guild']})
     sin_guild = sorted({g['canal'] for g in grabs + fallas if not g['guild']})
     if sin_guild:
         print('⚠️ %d canales de ULAYA sin servidor conocido: lo de ahí no cuenta como grabado' % len(sin_guild))
@@ -568,6 +611,19 @@ def _self_check():
        and 'aislada (timeout)' in next(f['porque'] for f in fallas if f['titulo'] != 'entrega vacía'),
        'la entrega vacía y el «No pude entrar» son fallas, con su por qué')
     ok(canales_de(ms, 'U') == {'100000000000000000', '200000000000000000'}, 'los canales a preguntar salen de las entregas y fallas')
+
+    # 1b · la entrega de un canal que ya no se ve: el servidor sale de su adjunto, y sólo si la hora de arranque es la misma
+    gs, _f = leer_logs(ms, 'U', {})
+    adj = [{'id': snow(t(5, 32, 22)), 'timestamp': t(5, 32, 22).isoformat(), 'attachments': [{'filename': 'habla.json', 'u': 1}]}]
+    ok(sin_servidor(gs, adj, lambda a: {'servidor': '111111111111111111', 'inicio': t(2, 40, 22).isoformat()}) == 0 and gs[0]['guild'] is None
+       and sin_servidor(gs, adj, lambda a: {'servidor': '111111111111111111', 'inicio': t(2, 47, 22).isoformat()}) == 1
+       and gs[0]['guild'] == '111111111111111111', 'una grabación sin servidor lo saca de su propia entrega (y no de la de otra)')
+    # 1c · «no entré a grabar», con su por qué
+    _g, fs = leer_logs([{'id': snow(t(3, 0, 25)), 'author': {'id': 'U'}, 'timestamp': t(3, 0, 25).isoformat(),
+                         'content': '❔ **No entré a grabar** · FRZ (222222222222222222) · <#200000000000000000> · de 9:10 PM a 9:35 PM\n'
+                                    'Había una llave en juego. Por qué: en la llamada había como mucho 2 personas.'}], 'U', {})
+    ok(len(fs) == 1 and fs[0]['guild'] == '222222222222222222' and fs[0]['desde'] == t(2, 10, 25) and '2 personas' in fs[0]['porque'],
+       '«No entré a grabar» trae el servidor, desde cuándo y por qué')
 
     # 2 · las llaves: el link da servidor, canal y hora; la misma llave en las dos fuentes va una vez
     link = lambda g, c, x: 'https://discord.com/channels/%s/%s/%s' % (g, c, snow(x))
