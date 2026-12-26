@@ -18,6 +18,7 @@ import { DIAS, MESES, limpio, num, quienMira, utc } from './liga.js';
 import { Cara, Carta, accion } from './piezas.jsx';
 import CSS from './css/misiones.css?inline';
 import { usarCss } from './css.js';
+import { ver } from './visto.js';
 
 usarCss('misiones', CSS);
 
@@ -278,7 +279,7 @@ export function Misiones({ liga }) {
   const mxc = Math.max(1, ...lista.map((_x, i) => cumplieron(i)));
   return (
     <div className="mt">
-      <section className="mt-esc" aria-label={yo ? 'Tus misiones' : 'Las misiones de la semana'}>
+      <section {...ver('misiones')} className="mt-esc" aria-label={yo ? 'Tus misiones' : 'Las misiones de la semana'}>
         <div className="mt-cab">
           <div className="mt-cab-tx">
             <span className="mt-lab">Semana del {fechaCorta(M.sem)}{yo ? ' · tus misiones' : ''}</span>

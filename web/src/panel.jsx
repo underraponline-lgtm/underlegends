@@ -33,6 +33,7 @@ import { BarraDia } from './drops.jsx';
 import { IR_BIEN, RedesLista, faltanRedes, usePistaVisible } from './nuevos.jsx';
 import { Elegido, Opinion, X2 } from './encuestas.jsx';
 import { PopCab } from './pop.jsx';
+import { ver } from './visto.js';
 import { delHilo, useComentarios } from './comentarios.jsx';
 import { conCrewsVivas, useCrews } from './crews.js';
 
@@ -1392,7 +1393,7 @@ export function PnMisiones({ liga, chica = false }) {
         cerrar={() => dlg.current.close()} />
       <div className="pn-mis-in">
         {lista.length ? (
-          <section><h5>Las misiones de la semana{M.bono && !liga.pre ? <span className="pn-bono">+{num(M.bono)} si haces todas</span> : null}</h5>
+          <section {...ver('misiones')}><h5>Las misiones de la semana{M.bono && !liga.pre ? <span className="pn-bono">+{num(M.bono)} si haces todas</span> : null}</h5>
             {liga.pre ? <p className="pn-pre">{liga.preTx}</p> : null}
             <span className="pop-seg" aria-hidden="true">{lista.map((x, i) => <i key={x.id} className={i < hechas ? 'si' : ''} />)}</span>
             <ul className="pn-mis-l">{lista.map((x, i) => {
@@ -1408,7 +1409,7 @@ export function PnMisiones({ liga, chica = false }) {
             })}</ul></section>
         ) : null}
         {todos.length ? (
-          <section><h5>Most Wanted<small>{nSueltos} {nSueltos === 1 ? 'suelto' : 'sueltos'}</small></h5>
+          <section {...ver('buscados')}><h5>Most Wanted<small>{nSueltos} {nSueltos === 1 ? 'suelto' : 'sueltos'}</small></h5>
             <ul className="pn-mw-l">{todos.map((b) => (
               <li key={b.k} className={b.e}>
                 <Cara liga={liga} k={b.k} nombre={b.n} cls="pn-mw-c" />
@@ -1420,7 +1421,7 @@ export function PnMisiones({ liga, chica = false }) {
         <div className="pn-mis-pie"><a className="btn borde2 chico" href="#/ranking/misiones">Ranking de misiones</a><a className="btn borde2 chico" href="#/ranking/mw">Ranking del Most Wanted</a></div>
       </div>
     </dialog>
-    <a className={'pn-cu pn-mi' + (chica ? ' chica' : '')} href={sueltos.length ? '#/ranking/mw' : '#/ranking/misiones'}
+    <a {...(lista.length ? ver('misiones') : null)} className={'pn-cu pn-mi' + (chica ? ' chica' : '')} href={sueltos.length ? '#/ranking/mw' : '#/ranking/misiones'}
       onClick={(e) => { if (dlg.current && dlg.current.showModal) { e.preventDefault(); dlg.current.showModal(); } }}>
       <div className="pn-mi-cab"><h4>Misiones</h4>{liga.pre ? <span className="pn-bono">Pretemporada</span> : M.bono ? <span className="pn-bono">+{num(M.bono)} de bono</span> : null}</div>
       <span className="pn-mi-sub">{lista.length ? <span className="pn-sellos" aria-label={hechas + ' de ' + lista.length}>{lista.map((x, i) => <i key={x.id} className={i < hechas ? 'si' : ''} />)}</span> : null}
@@ -1428,7 +1429,7 @@ export function PnMisiones({ liga, chica = false }) {
       {lista.length ? (
         <span className={'pnx-mi' + (sueltos.length ? '' : ' sin-cartel')}>
           {sueltos.map((b) => (
-            <span key={b.k} className="pn-cartel"><em>SE BUSCA</em><Cara liga={liga} k={b.k} nombre={b.n} cls="pn-cartel-c" /><b>{limpio(b.n)}</b><span>{num(Number(b.v) || 0)}</span></span>
+            <span key={b.k} {...ver('buscados')} className="pn-cartel"><em>SE BUSCA</em><Cara liga={liga} k={b.k} nombre={b.n} cls="pn-cartel-c" /><b>{limpio(b.n)}</b><span>{num(Number(b.v) || 0)}</span></span>
           ))}
           <span className="pnx-mi-l">{lista.slice(0, 3).map((x, i) => {
             const v = Math.min(x.m, prog[i] || 0);
@@ -1441,7 +1442,7 @@ export function PnMisiones({ liga, chica = false }) {
             );
           })}{lista.length > 3 ? <small className="pnx-mi-mas">y {lista.length - 3} más</small> : null}</span>
         </span>
-      ) : sueltos.length ? <span className="pn-carteles">{sueltos.map((b) => (
+      ) : sueltos.length ? <span {...ver('buscados')} className="pn-carteles">{sueltos.map((b) => (
         <span key={b.k} className="pn-cartel"><em>SE BUSCA</em><Cara liga={liga} k={b.k} nombre={b.n} cls="pn-cartel-c" /><b>{limpio(b.n)}</b><span>{num(Number(b.v) || 0)}</span></span>
       ))}</span> : null}
     </a>

@@ -28,6 +28,7 @@ import { useSalon } from './mesawards.jsx';
 import { useIndice } from './indice.js';
 import CSS_PAGINA from './css/entidad2.css?inline';
 import { usarCss } from './css.js';
+import { ver } from './visto.js';
 import { Movidos, Pelea, PorServidor, peleaDe } from './ranking_a.jsx';
 
 usarCss('entidad2', CSS_PAGINA);
@@ -225,7 +226,7 @@ export function PerfilSv({ liga, sv, enc }) {
   const b3 = D ? { 'sv9-camp': <SvCampeones key="ca" liga={liga} D={D} />, 'sv9-hm': <SvCuando key="hm" D={D} />, 'sv9-recs': <SvRecords key="re" D={D} /> } : {};
   // 🔑 18/11/2026: la key con el nombre de respaldo, como en abajo.jsx: un buscado sin clave (k:'', el nombre no está en
   // `gente`) daba keys repetidas en cuanto dos caían en el mismo servidor
-  const carteles = <div className="mw-rail" style={{ '--cols': Math.ceil(buscados.length / Math.ceil(buscados.length / 6)) }}>{buscados.map((b) => <Poster key={b.k || 'n:' + b.n} liga={liga} b={b} />)}</div>;
+  const carteles = <div {...ver('buscados')} className="mw-rail" style={{ '--cols': Math.ceil(buscados.length / Math.ceil(buscados.length / 6)) }}>{buscados.map((b) => <Poster key={b.k || 'n:' + b.n} liga={liga} b={b} />)}</div>;
   // 🧩 (revisión 21/11/2026) con 3 cartas o menos y 3 buscados o menos, los dos en una banda, lado a lado: separados, CEU
   // dejaba ~700 px vacíos al lado de sus 2 cartas y ~550 al lado de sus 2 carteles
   const juntos = gente.length > 0 && gente.length <= 3 && buscados.length > 0 && buscados.length <= 3;

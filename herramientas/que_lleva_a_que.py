@@ -47,6 +47,9 @@ def texto(r):
     for m in r['junto']:
         out.append('  ' + m['nombre'].upper())
         out += ['    %-28s %4d personas  %6s / %s' % (x['que'][:28], x['personas'], pc(x['si']), pc(x['no'])) for x in m['mas'][:8]] or ['    (falta gente)']
+    if r.get('embudo'):
+        out.append('\nLO MIRAN Y LO HACEN (%d dias)    vio  toco  compitio  lo logro   (hasta 7 dias despues de verlo; +N sin cuenta)' % r['junto_dias'])
+        out += ['  %-28s %5d %5d %9d %9d   +%d' % (x['nombre'], x['vio'], x['toco'], x['compitio'], x['logro'], x['sin']) for x in r['embudo']]
     if r.get('chat'):
         out.append('\nDROPS DEL CHAT  ' + ' · '.join('%s %s' % (k, v) for k, v in r['chat'].items()))
     if r.get('avisos'):
@@ -71,11 +74,13 @@ def _auto():
          'siguen': [{'que': 'inicio:· abre', 'por': 'web', 'personas': 3, 'n': 4, 'va': [['ranking:· abre', 2, 50]], 'fin': 2, 'fin_p': 50}]},
          'junto': [{'meta': 'compitio', 'nombre': 'Competir', 'mas': [{'que': 'web:votar', 'personas': 20, 'si': 75, 'no': 25, 'veces': 3}], 'menos': []},
                    {'meta': 'drop', 'nombre': 'Abrir un Drop', 'mas': [], 'menos': []}],
+         'embudo': [{'k': 'buscados', 'nombre': 'Los Buscados', 'vio': 12, 'sin': 7, 'toco': 5, 'compitio': 4, 'logro': 1}],
          'chat': {'cayeron': 3, 'reclamados': 2}, 'avisos': [{'tipo': 'drop', 'n': 5, 'hizo': 40, 'va': []}]}
     t = '\n'.join(texto(r))
     assert 'ranking:· abre 80 %' in t and '(poca gente)' in t, t
     assert '2 personas con cuenta y 1 pestañas' in t and 'instagram.com' in t and '75,0 %' in t, t
     assert 'ranking:· abre 50 %' in t and 'se va 50 %' in t and 'web:votar' in t and '(falta gente)' in t and 'cayeron 3' in t, t
+    assert t.split('Los Buscados')[1].split('\n')[0].split() == ['12', '5', '4', '1', '+7'], t
     print('✅ que lleva a que: el informe se arma bien')
 
 

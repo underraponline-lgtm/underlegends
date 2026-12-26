@@ -883,6 +883,22 @@ def leer(ruta=None):
         return {}
 
 
+def cumplidas(d, dids, jugo):
+    """`{discord_id: 'YYYY-MM-DD'}`: quién cumplió alguna misión en la última semana con cumplidas, para saber quién las mira y las
+    hace (`embudo()` de bot/pasos.js). `jugo` es `racha.jugo()`. Pura.
+
+    ⚠️ EL DÍA ES EL ÚLTIMO QUE COMPITIÓ ESA SEMANA: las misiones se cuentan por semana y acá no se sabe con qué evento la completó.
+    Sin un día (el Writing no es un evento), el lunes. Las semanas de antes no viajan: ya quedaron anotadas en su corrida.
+    """
+    con = [s for s in sorted((d or {}).get('semanas') or {}) if (d['semanas'][s] or {}).get('pts')]
+    if not con:
+        return {}
+    lunes = dt.date.fromisoformat(con[-1])
+    hasta = (lunes + dt.timedelta(days=6)).isoformat()
+    return {dids[n]: max([x for x in (jugo.get(dids[n]) or ('', 0, ()))[2] if con[-1] <= x <= hasta], default=con[-1])
+            for n in d['semanas'][con[-1]]['pts'] if n in dids}
+
+
 def top_total(suma, n=TOTAL_TOP):
     """Lo sumado en la temporada, sólo de quienes pueden entrar entre los `n` primeros: el `n`.º valor y todo lo que lo
     iguala o lo pasa. ⚠️ CON TODOS LOS EMPATADOS DEL CORTE, no `n` cortados: la página desempata por nombre
@@ -1097,6 +1113,10 @@ def _self_check_nuevas(ok):
     ok([x['q'] for x in L] == ['paises', 'chico', 'paises', 'caza', 'dorado'] and L[1]['sv'] == 'SR' == L[1]['x']
        and L[3]['x'] == 'Dan' and L[4]['sv'] == 'URBF' and L[2]['m'] == 3 and w['prog']['Ana'] == [1, 0, 2, 1, 0],
        'la página recibe qué mide cada una, la presa, el servidor y «2 de 3 países»')
+    cu = {'semanas': {'2026-12-14': {'pts': {'Fer': 300}}, '2026-12-21': {'pts': {'Ana': 300, 'Beto': 900, 'Gus': 300}}, '2026-12-28': {'pts': {}}}}
+    ok(cumplidas(cu, {'Ana': '1', 'Beto': '2', 'Fer': '3'}, {'1': ['ana', 3, ['2026-12-20', '2026-12-22', '2026-12-23', '2026-12-28']]})
+       == {'1': '2026-12-23', '2': '2026-12-21'} and cumplidas({}, {}, {}) == {},
+       'quién cumplió una misión: la última semana con cumplidas, el último día que compitió de esa semana, y sólo con Discord')
 
 
 def _self_check():

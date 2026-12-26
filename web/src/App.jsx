@@ -94,12 +94,14 @@ function codigoPestana(donde) {
     return k;
   } catch (e) { return ''; }
 }
-function anotarPaso(que) {
+/** `calla`: no pone el reloj de los 15 segundos, sale con la tanda que siga o al irse (visto.js) */
+function anotarPaso(que, calla) {
   if (noEsGente() || esDuenoAca()) return;
   _PASOS.push([String(que).slice(0, 64), Date.now()]);
   if (_PASOS.length >= 40) mandarClics();
-  else if (!_CLICS.t) _CLICS.t = setTimeout(mandarClics, 15000);
+  else if (!calla && !_CLICS.t) _CLICS.t = setTimeout(mandarClics, 15000);
 }
+alVer((que) => anotarPaso(que, true));
 //: el canal del link, de la dirección con la que se abrió (`__lgAbrio`, web/montar.py): cuando esto corre, el `?de=` de quien
 //: llega por primera vez ya se perdió en el salto a la bienvenida o al pasar de `/?…#/x` a `/freestyle-rap/x`
 const LLEGO_DE = typeof window !== 'undefined' ? canalDe(window.__lgAbrio || window.location.search) : '';
@@ -314,6 +316,7 @@ import { useAccesible } from './accesible.js';
 import { BotonUlaya } from './ulaya_boton.jsx';
 // 🐞 los errores de la página, al Dashboard (19/10/2026): los de cada sección y los que no agarra ninguna
 import { escucharErrores, noEsGente, reportarError } from './errores.js';
+import { alVer, tocado } from './visto.js';
 import { esDeVersion, recargarPorVersion } from './version.js';
 import Volver, { notarRuta } from './volver.jsx';
 import { useAparecer } from './aparecer.js';
@@ -956,7 +959,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
     const f = (e) => {
       const t = e.composedPath ? e.composedPath()[0] : e.target;
       const el = t && t.closest ? t.closest('a, button, [role="button"], [role="tab"], summary, select') : null;
-      if (el) contarClic(seccion, el);
+      if (el) { contarClic(seccion, el); tocado(t); }
     };
     window.addEventListener('click', f, true);
     return () => window.removeEventListener('click', f, true);

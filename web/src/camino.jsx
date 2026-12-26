@@ -10,6 +10,10 @@ const num = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\
 const pc = (n) => String(n).replace('.', ',') + ' %';
 const DC = { 'btn dc': 'Reclama el Drop del chat', 'btn du': 'Primer toque del Drop del chat', 'btn dt toque 1': 'Toque 1 del Drop', 'btn dt toque 2': 'Toque 2 del Drop',
   'btn dt toque 3': 'Toque 3 del Drop', 'btn dt toque 4': 'Toque 4 del Drop', 'btn dt abrir': 'Abre el Drop', 'btn dd': 'Pide abrir un Drop' };
+//: los bloques que se miran (`EMBUDOS` de bot/pasos.js) y lo confirmado
+const BLOQUE = { buscados: 'los Buscados', misiones: 'las Misiones', tareas: 'las Tareas del Pase' };
+const HECHO = { compitio: ['Competir', 'Compitió'], verifico: ['Verificarse', 'Se verificó'], cazo: ['Cazar a un Buscado', 'Cazó a un Buscado'],
+  mision: ['Cumplir una misión', 'Cumplió una misión'], tarea: ['Cumplir una Tarea', 'Cumplió una Tarea'] };
 const AVISO = { dia: 'Su drop del día', drop: 'Un Drop', racha: 'La racha', gano: 'Su resultado', premio: 'Un premio' };
 
 /** El nombre de un paso, dicho para leerse */
@@ -18,6 +22,7 @@ export function nombrePaso(k, A) {
   const s = i < 0 ? 'otra' : k.slice(0, i), e = i < 0 ? k : k.slice(i + 1);
   if (s === 'llega') return e.startsWith('push-') ? 'Llega desde una notificación: «' + e.slice(5) + '»' : e.startsWith('dc-') ? 'Llega desde Discord: «' + e.slice(3).replace(/-/g, ' ') + '»' : e === 'directo' ? 'Llega directo' : 'Llega desde ' + e;
   if (s === 'cuenta' && e.startsWith('· entra')) return 'Entra con su cuenta';
+  if (s === 'ver' || s === 'toca') return (s === 'ver' ? 'Ve ' : 'Toca ') + (BLOQUE[e] || e);
   if (s === 'discord') return DC[e] || (e.startsWith('cmd ') ? '/' + e.slice(4) : A.nombreAccion(e.replace(/^(btn|mod) /, '$1:')).replace(/^(btn|mod):/, 'Discord: '));
   if (e === '· abre') return 'Abre ' + A.nombreSecc(s);
   return A.nombreSecc(s) + ' · ' + e;
@@ -57,7 +62,7 @@ function Junto({ ms, dias, A }) {
   const [m, setM] = useState((ms[0] || {}).meta);
   const x = ms.find((y) => y.meta === m) || ms[0];
   if (!x) return null;
-  const nombre = (q) => (q === 'hecho:compitio' ? 'Competir' : q === 'hecho:verifico' ? 'Verificarse' : A.nombreAccion(q));
+  const nombre = (q) => (q.startsWith('hecho:') ? (HECHO[q.slice(6)] || [q])[0] : A.nombreAccion(q));
   const fila = (y) => (
     <div className="cm-f j" role="row" key={y.que}><b role="cell">{nombre(y.que)}<small>{num(y.personas)} personas · {/^web:/.test(y.que) ? 'en la página' : /^hecho:/.test(y.que) ? 'confirmado' : 'en Discord'}</small></b>
       <span role="cell">{pc(y.si)}</span><span role="cell">{pc(y.no)}</span></div>
@@ -120,6 +125,19 @@ function Grupos({ gs, A }) {
   );
 }
 
+/** 👀 Los Buscados, las Misiones y las Tareas: quién los ve, los toca, compite y los cumple (`embudo()` de bot/pasos.js) */
+function Miran({ xs, dias }) {
+  return (
+    <>
+      <div className="cm-t" role="table" aria-label="Quién los ve y quién los cumple">
+        <div className="cm-f cm-cab" role="row"><span role="columnheader">Qué</span><span role="columnheader">Lo vieron</span><span role="columnheader">Lo tocaron</span><span role="columnheader">Compitieron</span><span role="columnheader">Lo lograron</span></div>
+        {xs.map((x) => <div className="cm-f" role="row" key={x.k}><b role="cell">{x.nombre}</b><span role="cell">{num(x.vio)}</span><span role="cell">{num(x.toco)}</span><span role="cell">{num(x.compitio)}</span><span role="cell">{num(x.logro)}</span></div>)}
+      </div>
+      <p className="nc-p">Personas con cuenta, {num(dias)} días. Compitieron o lo lograron (cazar a uno, cumplir una) hasta 7 días después de verlo. Se guarda desde el 25/12: quien lo vio esta semana todavía tiene días por delante.</p>
+    </>
+  );
+}
+
 /** Las cuatro preguntas. `A`: `{nombreAccion, nombreSecc, corto}` del Dashboard */
 export function QueLleva({ A }) {
   const [r, setR] = useState(null);
@@ -139,6 +157,7 @@ export function QueLleva({ A }) {
       {r.grupos ? <><h4 className="nc-t">Cada grupo de gente</h4><Grupos gs={r.grupos} A={A} /></> : null}
       <h4 className="nc-t">De dónde llegan y qué hacen</h4><Llegan xs={c.llegan} A={A} />
       <h4 className="nc-t">Qué hacen justo después</h4><Despues xs={c.siguen} dias={r.dias} A={A} />
+      {r.embudo ? <><h4 className="nc-t">Quién mira los Buscados, las Misiones y las Tareas</h4><Miran xs={r.embudo} dias={r.junto_dias} /></> : null}
       <h4 className="nc-t">Qué va junto con cada meta</h4><Junto ms={r.junto} dias={r.junto_dias} A={A} />
       <Hacen chat={r.chat} avisos={r.avisos} dias={r.junto_dias} />
     </div>
@@ -156,7 +175,7 @@ export function CaminoDe({ quien, A }) {
   for (const p of r.pasos.slice(0, 120)) { if (!dias.length || dias[dias.length - 1][0] !== p.dia) dias.push([p.dia, []]); dias[dias.length - 1][1].push(p); }
   return (
     <div className="cm-p">
-      {r.hechos.length ? <p className="nc-p">{r.hechos.slice(0, 6).map((h) => (h.que === 'compitio' ? 'Compitió' : 'Se verificó') + ' el ' + A.corto(h.dia)).join(' · ')}</p> : null}
+      {r.hechos.length ? <p className="nc-p">{r.hechos.slice(0, 6).map((h) => (HECHO[h.que] || [0, h.que])[1] + ' el ' + A.corto(h.dia)).join(' · ')}</p> : null}
       {dias.map(([d, xs]) => (
         <div key={d}><h5>{A.corto(d)}</h5><ol>{xs.map((p, i) => <li key={i}><time>{hora(p.t)}</time><span>{nombrePaso(p.que, A)}{p.lu ? <small> en {p.lu}</small> : null}</span></li>)}</ol></div>
       ))}

@@ -197,6 +197,37 @@ P.limpiar(o, corteT);
 ok(corteT === '2027-02-01' && !de(ids[0]).length && P.semana(o, 't1').ok !== false && o.pasosSemana('t1').ok && o.pasosSemana('t1').semanas.includes('t1'), 'después lo de cada uno se borra y el resumen se queda', corteT);
 ok(!/\b[0-9]{15,25}\b/.test(sql.exec("SELECT j FROM camino_sem WHERE sem = 't1'").toArray()[0].j), 'la foto de la temporada tampoco trae IDs');
 
+// ── 5d. 👀 quién mira los Buscados, las Misiones y las Tareas, y quién los cumple ────────────────────────────────
+sql.exec('DELETE FROM pasos'); sql.exec('DELETE FROM confirmado'); sql.exec('DELETE FROM acciones'); sql.exec('DELETE FROM pase_hecho');
+const tE = (d, h = 20) => Date.parse(d + 'T' + h + ':00:00Z');
+const H = Date.parse('2027-02-20T21:00:00Z');
+en('2027-02-10', '20', Q, ['inicio:· abre', 'ver:buscados', 'toca:buscados', 'inicio:se busca']);
+en('2027-02-10', '20', Q2, ['ver:buscados', 'ver:tareas']);
+en('2027-02-11', '20', ids[0], ['toca:misiones']);
+P.anotar(o, { quien: '', k: 'abcdefghij1', p: [['ver:buscados', 0]] }, { limpia: (x) => x, dia: ET, ahora: tE('2027-02-10') });
+// lo que manda el ciclo: Q cazó el 12; Q2 sobrevivió y rompió una racha, que no son cazar; y una cabeza con precio, el 13
+sql.exec("INSERT INTO precios (id, quien, cabeza, monto, t, fin) VALUES (901, ?, 'Ana', 3000, 1, 2)", Q2);
+kv.set('precios:resolucion', JSON.stringify({ v: 'vE', r: { 901: { e: 'cazado', t: tE('2027-02-13'), por: [[ids[1], 3000]] } }, mis: { [ids[0]]: '2027-02-18' },
+  mw: { 'p1:Bea:Ana': [Q, 950, tE('2027-02-12')], 'p1:Bea:sobrevivio': [Q2, 300, tE('2027-02-12')], 'rch:9:Bea:Q2': [Q2, 100, tE('2027-02-12')] } }));
+await o.resolverPrecios(H);
+const conf = () => sql.exec('SELECT quien, dia, que FROM confirmado ORDER BY que, dia').toArray().map((f) => f.que + ' ' + f.dia + ' ' + f.quien);
+ok(JSON.stringify(conf()) === JSON.stringify(['cazo 2027-02-12 ' + Q, 'cazo 2027-02-13 ' + ids[1], 'mision 2027-02-18 ' + ids[0]]), 'cazar queda confirmado; sobrevivir y romper una racha, no', conf());
+P.hecho(o, Q, 'compitio', '2027-02-12'); P.hecho(o, Q2, 'compitio', '2027-02-18');
+const tarea = (q, sem, id, t) => sql.exec('INSERT INTO pase_hecho (quien, temp, sem, tarea, t) VALUES (?, ?, ?, ?, ?)', q, 't2', sem, id, t);
+tarea(Q2, 'd:2027-02-10', 'entrar', tE('2027-02-10')); tarea(Q2, 'act', 'trivia', tE('2027-02-11'));
+let rE = P.resumen(o, { dia: ET, ahora: H, dias: 20 });
+const deE = (k) => { const x = rE.embudo.find((y) => y.k === k); return [x.vio, x.sin, x.toco, x.compitio, x.logro].join(); };
+ok(deE('buscados') === '2,1,1,1,1', 'los Buscados: 2 lo vieron y 1 sin cuenta, 1 lo tocó, 1 compitió en 7 días (el otro, al octavo) y 1 cazó', deE('buscados'));
+ok(deE('misiones') === '1,0,1,0,1' && deE('tareas') === '1,0,0,0,0', 'tocarlo es haberlo visto; entrar a la página o una actividad no es cumplir una Tarea', rE.embudo);
+tarea(Q2, '2027-02-08', 'votar', tE('2027-02-11'));
+rE = P.resumen(o, { dia: ET, ahora: H, dias: 20 });
+ok(deE('tareas') === '1,0,0,0,1' && rE.junto.some((m) => m.meta === 'cazo') && rE.junto.some((m) => m.meta === 'cumple'), 'una Tarea de verdad, sí; y las dos metas nuevas están', deE('tareas'));
+ok(rE.camino.pasos === 2 && !/"(ver|toca):/.test(JSON.stringify([rE.camino, rE.grupos, rE.avisos, rE.chat, rE.junto])) && !/[0-9]{15,}/.test(JSON.stringify(rE.embudo)), 'mirar no cuenta como un paso en lo demás, y el embudo no trae a nadie', rE.camino);
+sql.exec('INSERT INTO bajas (quien, t) VALUES (?, 0)', Q); o.bajasMem = null; P.olvidar(o, Q);
+kv.set('precios:resolucion', JSON.stringify(Object.assign(JSON.parse(kv.get('precios:resolucion')), { v: 'vF' }))); await o.resolverPrecios(H);
+ok(!conf().some((x) => x.includes(Q)) && !de(Q).length && conf().length === 3, 'a quien borró sus datos el ciclo no se los vuelve a anotar', conf().length);
+sql.exec('DELETE FROM bajas'); o.bajasMem = null;
+
 // ── 6. los botones del bot, con su marca ────────────────────────────────────────────────────────────────────────
 ok(V.conOrigen('https://underlegends.pages.dev/?drops=1', 'Ver en la página') === 'https://underlegends.pages.dev/?drops=1&de=dc-ver-en-la-pagina'
   && V.conOrigen('https://underlegends.pages.dev/#/ranking', '🏆 Ranking') === 'https://underlegends.pages.dev/?de=dc-ranking#/ranking'

@@ -11,7 +11,10 @@
 //   por   'web' (la página) o 'bot' (Discord)
 //   que   el paso: «ranking:ver llave», «eventos:· abre», «llega:instagram.com», «discord:btn dc»
 //   lu    en qué servidor de Discord fue, si fue ahí
-// Y `confirmado`: lo que se confirma de verdad y no es un toque (compitió ese día, lo verificaron ese día).
+// Y `confirmado`: lo que se confirma de verdad y no es un toque (ese día compitió, lo verificaron, cazó a un Buscado o cumplió
+// una misión). Las Tareas del Pase no se copian: ya están en `pase_hecho`, y el resumen las lee de ahí.
+//   👀 `ver:` y `toca:` (web/src/visto.js) dicen qué bloque tuvo a la vista: sólo para `embudo()`. En «qué hacen después», «dónde
+//   se van» y lo demás no entran: mirar no es hacer, y taparían lo que sí.
 //
 // ⚠️ LO QUE NO: lo que alguien escribe (ni en un campo, ni en un chat), ni Dlx, ni los bots, ni los robots de las pruebas.
 // ⚠️ Una pestaña sin cuenta que después entra con Discord NO se junta con su nombre: su camino termina en «cuenta:· entra
@@ -104,8 +107,10 @@ export function anotar(o, d, { limpia, dia, ahora = Date.now() }) {
   return puse;
 }
 
-/** ✅ Algo confirmado de alguien, ese día: 'compitio' (el ciclo) o 'verifico' (entró al directorio de DRA). Una vez por día. */
+/** ✅ Algo confirmado de alguien, ese día: 'compitio', 'cazo' y 'mision' (el ciclo) o 'verifico' (entró al directorio de DRA). Una
+ *  vez por día. ⚠️ De quien pidió salir, nada: el ciclo manda la temporada entera en cada vuelta y se lo volvía a anotar */
 export function hecho(o, quien, que, dia) {
+  if (o.esBaja && o.esBaja(quien)) return false;
   if (!ID.test(String(quien || '')) || !/^[a-z]{3,20}$/.test(que) || !/^\d{4}-\d{2}-\d{2}$/.test(String(dia))) return false;
   return (o.sql.exec('INSERT OR IGNORE INTO confirmado (dia, que, quien) VALUES (?, ?, ?)', String(dia), que, String(quien)).rowsWritten || 0) > 0;
 }
@@ -204,20 +209,26 @@ export const METAS = [
   ['drop', 'Abrir un Drop', ['web:drop-abrir', 'btn:dd', 'btn:du']],
   ['social', 'Seguir, votar o comentar', ['web:seguir', 'web:votar', 'web:comentar', 'web:felicitar', 'web:qg-votar-web']],
   ['tienda', 'Comprar en la Tienda', ['web:tienda-accion']],
+  ['cazo', 'Cazar a un Buscado', ['hecho:cazo']],
+  ['cumple', 'Cumplir una misión o Tarea', ['hecho:mision', 'hecho:tarea']],
   ['vuelve', 'Volver otro día', ['*']],
 ];
+//: 👀 los bloques que se miran (`ver()` de web/src/visto.js): `[clave, cómo se dice, lo que confirma que lo logró]`
+export const EMBUDOS = [['buscados', 'Los Buscados', 'hecho:cazo'], ['misiones', 'Las Misiones', 'hecho:mision'], ['tareas', 'Las Tareas del Pase', 'hecho:tarea']];
+const MIRAR = /^(ver|toca):/;
 /** con menos gente que esto, un porcentaje no dice nada */
 export const MIN_GENTE = 10;
 
+const numDia = (d) => Math.round(Date.parse(d + 'T12:00:00Z') / DIA_MS);
 /**
  * 🔗 QUÉ VA JUNTO CON QUÉ, por día (pura): `filas` son `[quien, dia, que]` (las `acciones` y los `hechos` de `JUNTO_DIAS`). Para cada
  * meta y cada acción: de los que hicieron la acción por primera vez, cuántos hicieron la meta en los `ventana` días SIGUIENTES
  * (`si`), contra los que estuvieron activos y nunca hicieron esa acción (`no`, desde su primer día). `veces` es cuánto más.
- * Quien no tuvo todavía la ventana entera no cuenta: diría «no lo hizo» de alguien que tiene días por delante.
+ * Quien no tuvo todavía la ventana entera no cuenta: diría «no lo hizo» de alguien que tiene días por delante. Una Tarea no es
+ * «volver»: se anota sola, a veces al otro día.
  */
 export function correlacion(filas, hasta, { ventana = 7, min = MIN_GENTE, top = 12 } = {}) {
-  const num = (d) => Math.round(Date.parse(d + 'T12:00:00Z') / DIA_MS);
-  const fin = num(hasta);
+  const num = numDia, fin = num(hasta);
   const de = new Map();            // quien → Map(que → [días en orden])
   for (const [q, dia, que] of filas) {
     if (!de.has(q)) de.set(q, new Map());
@@ -232,7 +243,7 @@ export function correlacion(filas, hasta, { ventana = 7, min = MIN_GENTE, top = 
     const dias = new Map();        // quien → días en que cumplió la meta
     for (const [q, m] of de) {
       const s = new Set();
-      for (const [k, xs] of m) if (cumple[0] === '*' || cumple.includes(k)) xs.forEach((x) => s.add(x));
+      for (const [k, xs] of m) if (cumple[0] === '*' ? k !== 'hecho:tarea' : cumple.includes(k)) xs.forEach((x) => s.add(x));
       dias.set(q, [...s].sort((a, b) => a - b));
     }
     const despues = (q, d) => dias.get(q).some((x) => x > d && x <= d + ventana);
@@ -254,6 +265,30 @@ export function correlacion(filas, hasta, { ventana = 7, min = MIN_GENTE, top = 
     out.push({ meta: clave, nombre, mas: filasM.filter((x) => x.si > x.no).slice(0, top), menos: filasM.filter((x) => x.si < x.no).reverse().slice(0, 5) });
   }
   return out;
+}
+
+/**
+ * 👀 QUIÉN MIRA LOS BUSCADOS, LAS MISIONES Y LAS TAREAS, Y QUIÉN LOS CUMPLE (pura). `filas` son pasos y `hechos`, `[quien, dia, que]`.
+ * De cada bloque, cuántas PERSONAS con cuenta: lo vieron; de ésas, lo tocaron, compitieron y lo lograron en los `ventana` días que
+ * siguen a verlo (el mismo día cuenta: se mira a la tarde y se compite a la noche). `sin`: pestañas sin cuenta que lo vieron, que no
+ * se pueden seguir. Sólo números, nunca quién.
+ */
+export function embudo(filas, hechos, { ventana = 7 } = {}) {
+  const de = new Map();            // «quien|que» → [días]
+  for (const [q, dia, que] of hechos) { const k = q + '|' + que; if (!de.has(k)) de.set(k, []); de.get(k).push(numDia(dia)); }
+  return EMBUDOS.map(([k, nombre, logro]) => {
+    const vio = new Map(), toco = new Set(), sin = new Set();
+    for (const f of filas) {
+      const toca = f.que === 'toca:' + k;
+      if (!toca && f.que !== 'ver:' + k) continue;
+      if (f.q.startsWith('s:')) { sin.add(f.q); continue; }
+      if (!vio.has(f.q)) vio.set(f.q, new Set());
+      vio.get(f.q).add(numDia(f.dia));
+      if (toca) toco.add(f.q);
+    }
+    const luego = (que) => [...vio].filter(([q, ds]) => (de.get(q + '|' + que) || []).some((d) => [...ds].some((v) => d >= v && d <= v + ventana))).length;
+    return { k, nombre, vio: vio.size, sin: sin.size, toco: toco.size, compitio: luego('hecho:compitio'), logro: luego(logro) };
+  });
 }
 
 /** 📬 De cada clase de aviso del hilo: a cuántos les llegó y cuántos hicieron ALGO en las 24 horas siguientes (pura) */
@@ -340,7 +375,8 @@ export function dropsDelChat(o, filas, desdeT) {
 /** 📊 Todo junto, sólo números (lo guarda media hora quien llama): lo piden el Dashboard y `herramientas/que_lleva_a_que.py` */
 export function resumen(o, { dia, ahora = Date.now(), dias = 7 }) {
   const hoy = dia(ahora), d7 = dia(ahora - dias * DIA_MS), dJ = dia(ahora - JUNTO_DIAS * DIA_MS);
-  const filas = filasDe(o, d7, hoy);
+  const todas = filasDe(o, dJ, hoy), haciendo = (f) => !MIRAR.test(f.que);
+  const filas = filasDe(o, d7, hoy).filter(haciendo);
   const vs = visitas(filas);
   const ids = [...new Set(filas.map((f) => f.q).filter((q) => ID.test(q)))];
   const de = o.pasosGrupos ? o.pasosGrupos(ids, ahora) : new Map();
@@ -359,10 +395,14 @@ export function resumen(o, { dia, ahora = Date.now(), dias = 7 }) {
   } catch (e) { envios = []; }
   // un aviso de antes de que se guardaran los pasos diría «no hizo nada»: sólo los de después
   const t0 = (o.sql.exec('SELECT t FROM pasos ORDER BY dia, q, n LIMIT 1').toArray()[0] || {}).t || ahora;
-  const junto = o.sql.exec('SELECT quien, dia, que FROM acciones WHERE dia > ? AND dia <= ?', dJ, hoy).toArray().map((f) => [String(f.quien), f.dia, f.que])
-    .concat(o.sql.exec('SELECT quien, dia, que FROM confirmado WHERE dia > ? AND dia <= ?', dJ, hoy).toArray().map((f) => [String(f.quien), f.dia, 'hecho:' + f.que]));
+  // 🎟️ las Tareas cumplidas, de la tabla del Pase, sin las que se cumplen con sólo entrar, ni la XP de jugar una actividad o de
+  // invitar. El día, con la hora del este de invierno: en verano, lo de 11 PM a medianoche cae un día antes
+  const tareas = o.sql.exec("SELECT quien, date(t / 1000 - 18000, 'unixepoch') AS dia, 'tarea' AS que FROM pase_hecho WHERE t > ? AND t <= ? AND sem NOT IN ('act', 'ref') "
+    + "AND tarea NOT IN ('entrar', 'dias', 'dias30') GROUP BY 1, 2", ahora - JUNTO_DIAS * DIA_MS, ahora).toArray();
+  const hechos = o.sql.exec('SELECT quien, dia, que FROM confirmado WHERE dia > ? AND dia <= ?', dJ, hoy).toArray().concat(tareas).map((f) => [String(f.quien), f.dia, 'hecho:' + f.que]);
+  const junto = o.sql.exec('SELECT quien, dia, que FROM acciones WHERE dia > ? AND dia <= ?', dJ, hoy).toArray().map((f) => [String(f.quien), f.dia, f.que]).concat(hechos);
   return { t: ahora, desde: t0, dias, camino: camino(vs), grupos: porGrupos(vs, (q) => de.get(q), hechosSem), avisos: trasAviso(envios.filter((e) => e.t >= t0), filas),
-    chat: dropsDelChat(o, filasDe(o, dJ, hoy), ahora - JUNTO_DIAS * DIA_MS), junto: correlacion(junto, hoy), junto_dias: JUNTO_DIAS };
+    embudo: embudo(todas, hechos), chat: dropsDelChat(o, todas.filter(haciendo), ahora - JUNTO_DIAS * DIA_MS), junto: correlacion(junto, hoy), junto_dias: JUNTO_DIAS };
 }
 
 // ── 📚 el histórico: una foto por semana, para siempre ──────────────────────────────────────────────────────────────

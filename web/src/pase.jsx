@@ -27,6 +27,7 @@ import { PruebaPremium } from './premium_prueba.jsx';
 import { PREMIUM_COMO } from './premium_como.js';
 import CSS_PAGINA from './css/pase.css?inline';
 import { usarCss } from './css.js';
+import { ver } from './visto.js';
 
 usarCss('pase', CSS_PAGINA);
 
@@ -494,7 +495,7 @@ function TareasC({ P, cfg, miembro, ahora }) {
   const extra = [].concat(esp.map((x) => [x, 'Especial · ' + (x.fin > ahora ? corto(x.fin - ahora) : 'terminó')]),
     bien.filter((x) => !x.hecha).map((x) => [x, 'Para empezar']));
   return (
-    <section className="pc-tareas" id="ps-tareas" aria-label="Tus Tareas">
+    <section {...ver('tareas')} className="pc-tareas" id="ps-tareas" aria-label="Tus Tareas">
       <div className="pc-h"><h2>Tus Tareas</h2><small>Se cumplen solas: el Pase se entera de lo que haces en la página, en el bot y en los eventos.</small></div>
       {extra.length ? (
         <ol className="pc-extra">{extra.map(([x, tag]) => <Fila key={'e' + x.id} x={x} mide={mide[x.id]} tag={tag} />)}</ol>

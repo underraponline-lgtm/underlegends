@@ -23320,6 +23320,7 @@ export class Avisos {
       for (const [quien, monto] of por) {
         this.sql.exec('INSERT OR REPLACE INTO tienda (id, ref, quien, monto, t) VALUES (?, ?, ?, ?, ?)',
           'caza:' + n + ':' + quien, n, String(quien), monto, Number(x.t) || ahora);
+        PAS.hecho(this, quien, 'cazo', diaET(Number(x.t) || ahora));
       }
       cambios++;
     }
@@ -23328,7 +23329,14 @@ export class Avisos {
     // corregida no hace cobrar dos veces. `ref` 0: no es un precio.
     if (r.mw && typeof r.mw === 'object') {
       cambios += this.tiendaIgualar('mw:', r.mw, ahora);
+      // 🎯 y quién cazó a un Buscado, y qué día, para «qué lleva a qué» (bot/pasos.js). En el mapa van también el Buscado que
+      // sobrevivió y las rachas rotas (`tienda_mw()` y `tienda_rachas()` de bot/precios.py): ésos no son cazar
+      for (const [id, x] of Object.entries(r.mw)) {
+        if (Array.isArray(x) && Number(x[2]) && !/^rch:|:sobrevivio$/.test(id)) PAS.hecho(this, x[0], 'cazo', diaET(Number(x[2])));
+      }
     }
+    // 🎯 y quién cumplió una misión de la semana (`cumplidas()` de bot/misiones.py): sólo para lo mismo, acá no se paga nada
+    for (const [quien, dia] of Object.entries((r.mis && typeof r.mis === 'object' && r.mis) || {})) PAS.hecho(this, quien, 'mision', dia);
     // 🏟️ LAS SUBIDAS DE DIVISIÓN TAMBIÉN PAGAN TIENDA (`bot/divisiones.py`): enteras en cada corrida y se REEMPLAZAN,
     // como el MW, así una llave corregida no hace cobrar dos veces. `ref` 0: no es un precio
     if (r.div && typeof r.div === 'object') {

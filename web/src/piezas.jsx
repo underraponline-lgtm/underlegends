@@ -8,6 +8,7 @@ import { usePases } from './pase.js';
 import { ConMarco } from './marcos.jsx';
 import { ConEfecto, capaCara, nombreTienda, tieneAro, usePuesto } from './puesto.js';
 import { topeFoto } from './tope_foto.js';
+import { ver as aLaVista } from './visto.js';
 
 const TRAZOS = {
   // 💬 el globo de los comentarios (13/11/2026, «Lo último»)
@@ -612,9 +613,9 @@ export function QueEsTexto({ k }) {
 // una sección con su título y el link de la derecha
 // 🗣️ `bajada`: una línea en palabras comunes debajo del título, para los nombres propios de la Liga («Se busca», «Los que
 // mandan»). Dlx, 12/10/2026, el research «página sencilla»: quien llega no sabe qué hay detrás de un nombre inventado
-export function Sec({ id, titulo, bajada, enlace, href, onEnlace, extra = '', children, ...resto }) {
+export function Sec({ id, titulo, bajada, enlace, href, onEnlace, extra = '', ver, children, ...resto }) {
   return (
-    <section className={('sec ' + extra).trim()} id={id} {...resto}>
+    <section className={('sec ' + extra).trim()} id={id} {...(ver ? aLaVista(ver) : null)} {...resto}>
       <div className="sec-t">
         <h2>{titulo}</h2>
         {enlace ? (

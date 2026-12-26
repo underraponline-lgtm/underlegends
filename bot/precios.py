@@ -364,7 +364,7 @@ def tienda_mw(mw, dids):
     return out
 
 
-def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr=None, mes=None, comp=None, evg=None, rch=None):
+def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr=None, mes=None, comp=None, evg=None, rch=None, mis=None):
     """Lo que lee el objeto: `{v, r: {id: {e, t, por: [[discord_id, parte]]}}, mw: {…}, jugo, rcfg}`.
 
     Sólo lo resuelto (cazado o devuelto). Quien cazó sin Discord conocido no
@@ -392,7 +392,8 @@ def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr
     m.update(tienda_rachas(rch, dids))
     v = hashlib.sha1(json.dumps([r, m, jugo, rcfg, div] + ([deb] if deb is not None else [])
                                 + ([wr] if wr is not None else []) + ([mes] if mes else [])
-                                + ([comp] if comp else []) + ([evg] if evg else []), sort_keys=True,
+                                + ([comp] if comp else []) + ([evg] if evg else [])
+                                + ([mis] if mis else []), sort_keys=True,
                                 ensure_ascii=False).encode()).hexdigest()[:16]
     out = {'v': v, 'r': r, 'mw': m}
     if jugo is not None:
@@ -418,6 +419,9 @@ def para_objeto(res, dids, mw=None, jugo=None, rcfg=None, div=None, deb=None, wr
     # ⭐ y quién jugó cada evento de los últimos 3 días (`racha.gente_reciente()`): el objeto deja calificarlo sólo a ellos
     if evg is not None:
         out['evg'] = evg
+    # 🎯 y quién cumplió una misión (`misiones.cumplidas()`), para «qué lleva a qué» (bot/pasos.js): acá no se paga nada
+    if mis:
+        out['mis'] = mis
     return out
 
 
@@ -525,8 +529,16 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ quién jugó cada evento no viaja esta vez: %s' % str(e)[:80])
             evg = None
-        _subir(para_objeto(res, dids, MW.leer(), RA.jugo(evs, dids, o), RA.config(o, MU.temporada_actual(ahora)),
-                           DV.tienda(DV.leer(), dids), DB.tienda(DB._leer()), wr, mes, comp, evg, rch),
+        jugo = RA.jugo(evs, dids, o)
+        # 🎯 quién cumplió una misión, para saber quién las mira y las hace (bot/pasos.js)
+        try:
+            import misiones as MI
+            mis = MI.cumplidas(MI.leer(), dids, jugo)
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ quién cumplió misiones no viaja esta vez: %s' % str(e)[:80])
+            mis = None
+        _subir(para_objeto(res, dids, MW.leer(), jugo, RA.config(o, MU.temporada_actual(ahora)),
+                           DV.tienda(DV.leer(), dids), DB.tienda(DB._leer()), wr, mes, comp, evg, rch, mis),
                CLAVE_RES, 'lo cazado, lo devuelto, el MW, los días jugados, las divisiones, los debuts y el Writing')
     return out
 
@@ -672,6 +684,9 @@ def _self_check():
     po3, po4 = para_objeto([], {}, wr=wr), para_objeto([], {})
     ok(po3['wr'] == wr and 'wr' not in po4 and po3['v'] != po4['v'] and para_objeto([], {}, wr={})['v'] != po4['v'],
        'el Writing viaja en `wr` y cambia la huella; sin archivo no viaja, y vacío (otra temporada) sí: el objeto lo borra')
+    po5 = para_objeto([], {}, mis={D1: '2026-12-22'})
+    ok(po5['mis'] == {D1: '2026-12-22'} and po5['v'] != po4['v'] and 'mis' not in para_objeto([], {}, mis={}) and para_objeto([], {}, mis={})['v'] == po4['v'],
+       'quién cumplió una misión viaja en `mis` y cambia la huella; sin nadie, no viaja')
     pool = [{'raw': 'Ana', 'discord_id': '123456789012345678'}, {'raw': 'Bea', 'fc': True},
             {'raw': 'Cid', 'discord_id': ''}]
     ok(cabezas(pool) == ['Ana', 'Cid'] and discords(pool) == {'Ana': '123456789012345678'},
