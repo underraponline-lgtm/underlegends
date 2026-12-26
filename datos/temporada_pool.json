@@ -185,7 +185,7 @@
   "crew": "La Pampa Crew",
   "discord_id": "1048744067313451050",
   "verificado": true,
-  "pts": 654735,
+  "pts": 655335,
   "ev": 82,
   "wr": "57.9%",
   "pod": 23,
@@ -874,7 +874,7 @@
   "crew": "",
   "discord_id": "645308964141137952",
   "verificado": true,
-  "pts": 306944,
+  "pts": 307544,
   "ev": 56,
   "wr": "46.7%",
   "pod": 13,
@@ -2058,7 +2058,7 @@
   "crew": "",
   "discord_id": "1294600140815990858",
   "verificado": true,
-  "pts": 140550,
+  "pts": 141550,
   "ev": 37,
   "wr": "55.6%",
   "pod": 12,
@@ -2906,7 +2906,7 @@
   "crew": "",
   "discord_id": "729439360545587291",
   "verificado": true,
-  "pts": 102224,
+  "pts": 102474,
   "ev": 11,
   "wr": "77.8%",
   "pod": 5,
@@ -3428,7 +3428,7 @@
   "crew": "",
   "discord_id": "792195339717312512",
   "verificado": true,
-  "pts": 109219,
+  "pts": 110219,
   "ev": 14,
   "wr": "50.0%",
   "pod": 5,
@@ -8650,7 +8650,7 @@
   "crew": "",
   "discord_id": "1577706142665015471",
   "verificado": false,
-  "pts": 16609,
+  "pts": 17209,
   "ev": 6,
   "wr": "",
   "pod": 2,
@@ -15017,7 +15017,8 @@
   "tg_t": {
    "dcor": true,
    "reciente": true,
-   "svc": 1
+   "svc": 1,
+   "svtag": "campeon"
   }
  },
  {
@@ -23390,12 +23391,12 @@
   }
  },
  {
-  "full": "Tamin🇦🇷",
+  "full": "Tamin",
   "raw": "Tamin",
   "cc": "ar",
   "sv": "SR",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "1580330994148577505",
   "verificado": false,
   "pts": 4400,
   "ev": 1,

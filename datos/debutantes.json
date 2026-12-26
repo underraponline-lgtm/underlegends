@@ -5112,11 +5112,12 @@
    "vencido": true
   },
   "Tamin": {
+   "avisado": "2026-12-25",
    "chat": "2026-12-25",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-26T01:51:44+00:00",
-   "did": "",
+   "did": "1580330994148577505",
    "evento": "SNAKE NAVIRAP",
    "n": 842,
    "sv": "SR",
@@ -5990,6 +5991,7 @@
    "vencido": true
   },
   "colesito lord": {
+   "avisado": "2026-12-25",
    "chat": "2026-12-25",
    "con": null,
    "cumplido": "",
@@ -6038,6 +6040,7 @@
    "vencido": true
   },
   "dranles": {
+   "avisado": "2026-12-25",
    "chat": "2026-12-25",
    "con": null,
    "cumplido": "",
@@ -6370,6 +6373,7 @@
    "vencido": false
   },
   "masino prosu": {
+   "avisado": "2026-12-25",
    "chat": "2026-12-25",
    "con": null,
    "cumplido": "",
@@ -6713,6 +6717,7 @@
    "vencido": true
   },
   "tuntun": {
+   "avisado": "2026-12-25",
    "chat": "2026-12-25",
    "con": null,
    "cumplido": "",

@@ -2450,6 +2450,7 @@
     "pts": 35000,
     "racha": "0/1",
     "tg": {
+     "dv": true,
      "fund": true
     }
    },
@@ -8949,6 +8950,7 @@
     "racha": "4/4",
     "tg": {
      "bcasa": true,
+     "dv": true,
      "fin": 3,
      "fund": true
     }
@@ -9005,10 +9007,7 @@
     "ovr": 44,
     "pod": 1,
     "pts": 6000,
-    "racha": "1/1",
-    "tg": {
-     "dv": true
-    }
+    "racha": "1/1"
    },
    "URBF": {
     "duelos": "4/4",
@@ -11195,7 +11194,6 @@
     "pts": 45000,
     "racha": "1/1",
     "tg": {
-     "dv": true,
      "fin": 1
     }
    },
@@ -16256,7 +16254,6 @@
     "pts": 6000,
     "racha": "1/1",
     "tg": {
-     "dv": true,
      "fund": true
     }
    },
@@ -17118,7 +17115,10 @@
     "ovr": 44,
     "pod": 0,
     "pts": 19250,
-    "racha": "1/1"
+    "racha": "1/1",
+    "tg": {
+     "dv": true
+    }
    }
   },
   "Rodas": {
@@ -19231,7 +19231,7 @@
     }
    }
   },
-  "Tamin🇦🇷": {
+  "Tamin": {
    "SR": {
     "duelos": "",
     "ev": 1,
@@ -21667,7 +21667,6 @@
     "pts": 20250,
     "racha": "0/2",
     "tg": {
-     "dv": true,
      "fin": 1
     }
    }

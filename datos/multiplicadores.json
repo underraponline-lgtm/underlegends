@@ -2709,16 +2709,16 @@
      "UFLUC": 4,
      "FFA": 12,
      "WOF": 5,
-     "SR": 1
+     "SR": 6
     },
     "gente": {
      "FFA": 40,
-     "SR": 1,
+     "SR": 15,
      "DDF": 23,
-     "WOF": 12,
+     "WOF": 14,
      "UFLUC": 15
     },
-    "gana": "WOF"
+    "gana": "SR"
    },
    "meta_va": {
     "ACAD": 0,
@@ -2736,10 +2736,10 @@
     "FVS": 0,
     "LKR": 0,
     "SGR": 0,
-    "SR": 1,
+    "SR": 15,
     "UFLUC": 15,
     "URBF": 0,
-    "WOF": 11
+    "WOF": 14
    }
   }
  ]
