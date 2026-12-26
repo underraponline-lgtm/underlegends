@@ -55,7 +55,7 @@ else {
     por_dia: 2, semanales: [], temporada: [], premios: [], publicar: [10], bienvenida: [], especiales: [], doble: [], boost: 20, premium: [] };
   let v = 0;
   const G = (q, x = {}) => Object.assign({ q, n: 'N' + q.slice(-1), ev: 2, ult: '2026-12-20', roles: ['org'], cobra: 1, pierde: 0 }, x);
-  const paq = (lunes, gente, x = {}) => Object.assign({ activo: true, puntos: 500, dias: 28, lunes, gente, sin: [{ n: 'benja', ev: 1, ult: '2026-12-13', sv: ['FVS'] }] }, x);
+  const paq = (lunes, gente, x = {}) => Object.assign({ activo: true, puntos: 500, dias: 28, lunes, gente, sin: [{ n: 'benja', ev: 1, ult: '2026-12-13', sv: ['FVS'] }], huecos: [{ n: 'PRUEBA <@1>', sv: 'WOF', dia: '2026-12-14', por: 'No se sabe quién ayudó.' }, { n: 'x' }] }, x);
   const ciclo = (staff_lunes, x = {}) => o.paseCiclo(Object.assign({ v: 'v' + (++v), cfg: CFG, sem: [['2026-12-21', LUN - 7 * DIA, LUN + 60 * DIA]],
     miembros: [ANA, BEA, ROL, WEB, PRU, FUE, NUE, LOS2], hechas: {}, premium: [ROL], staff_lunes }, x));
   const plata = (q) => sql.exec("SELECT COUNT(*) AS n, COALESCE(SUM(monto), 0) AS s FROM tienda WHERE quien = ? AND id LIKE 'sueldo:%'", q).toArray()[0];
@@ -75,7 +75,7 @@ else {
   let r = ciclo(paq('2026-12-28', GENTE, { activo: false }));
   ok(r.ok && r.sueldos.pagados === 0 && plata(ANA).n === 0 && cuantas(ANA) === 0 && o.pasePremium(ANA, 't1') === null, 'apagado: ni puntos, ni Premium, ni avisos', JSON.stringify(r));
   let p = SL.panel(o, AHORA);
-  ok(p && !p.activo && p.gente.length === 9 && p.sin[0].n === 'benja' && !/7000000000/.test(JSON.stringify(p)), 'pero Dlx ve la lista, sin Discord IDs', JSON.stringify(p));
+  ok(p && !p.activo && p.gente.length === 9 && p.sin[0].n === 'benja' && p.huecos.length === 1 && p.huecos[0].n === 'PRUEBA 1' && p.huecos[0].por && !/7000000000/.test(JSON.stringify(p)), 'pero Dlx ve la lista, sin Discord IDs', JSON.stringify(p));
 
   // ── prendido ──
   r = ciclo(paq('2026-12-28', GENTE));

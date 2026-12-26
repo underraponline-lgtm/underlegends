@@ -183,6 +183,13 @@ def limpiar_datos(fuera, datos=None, aplicar=True):
                     del g['ins']
         return n
 
+    def publicadores(d):
+        # su cuenta se va; la llave queda como leída, para que nadie la vuelva a buscar
+        ks = [k for k, v in d.items() if isinstance(v, dict) and str(v.get('id') or '') in fuera]
+        for k in ks:
+            d[k] = {'borrado': 1}
+        return len(ks)
+
     def claves_de(d, quienes):
         ks = [k for k in d if str(k) in quienes]
         for k in ks:
@@ -202,6 +209,7 @@ def limpiar_datos(fuera, datos=None, aplicar=True):
     tocar('anuncios.json', lambda d: lista_en(d, 'inscripciones', 'discord_id'))
     tocar('inscritos_hist.json', lambda d: lista_en(d, 'filas', 2))
     tocar('gente_eventos.json', gente)
+    tocar('publicadores_llaves.json', publicadores)
     tocar('jurados.json', lambda d: jurados(d, fuera))
     tocar('chats_dia.json', lambda d: chats(d.get('dias'), claves))
     tocar('promos.json', promos)

@@ -46,7 +46,15 @@ export function SueldoStaff({ S }) {
           ))}</ul>
         </>
       ) : <p className="db-tx">Todos los que ayudaron están identificados.</p>}
-      <p className="db-tx"><small>Cuenta una llave cerrada con campeón de los últimos {num(S.dias)} días, de cualquier servidor, y a quien está en su anuncio o votó en #veredictos. Un evento sin anuncio en el canal que lee el bot no dice quién ayudó.</small></p>
+      {(S.huecos || []).length ? (
+        <>
+          <p className="db-tx"><b>Eventos por revisar: {num(S.huecos.length)}.</b> En éstos falta saber quién ayudó, o algo no cuadra.</p>
+          <ul className="dz-lista">{S.huecos.map((x, i) => (
+            <li key={i}><span>{x.n} <small>{siglaDe(x.sv)} · {dia(x.dia)}</small></span><b>{x.por}</b></li>
+          ))}</ul>
+        </>
+      ) : null}
+      <p className="db-tx"><small>Cuenta una llave cerrada con campeón de los últimos {num(S.dias)} días, de cualquier servidor. Ayudó quien está en su anuncio, quien votó en #veredictos y quien publicó la llave con rol de organizador, host o staff en ese servidor.</small></p>
     </div>
   );
 }

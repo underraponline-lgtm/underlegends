@@ -3,6 +3,7 @@
 
     python bot/staff_lunes.py                  el ensayo: a quién le tocaría este lunes, sin pagar ni mandar nada
     python bot/staff_lunes.py --lunes FECHA    lo mismo, para otro lunes (AAAA-MM-DD)
+    python bot/staff_lunes.py --auditar        cada evento del período: quién hizo qué, de dónde sale y qué falta (con --lunes, otro)
     python bot/staff_lunes.py --auto           el self-check, sin red
 
 Dlx, 24/12/2026, sobre lo que pide la gente que ayuda: «algo parecido a un salario», «algo seguro». Y el 25/12: «¿por qué
@@ -15,10 +16,17 @@ LA REGLA
   · Ayudar = estar en el anuncio del evento como organizador, host, jurado o DJ, o haber votado una de sus batallas en
     #veredictos. Y sólo cuenta lo que el bot confirma: la llave está cargada (`datos/llaves_t1.json`: una sacada no está)
     y tiene campeón.
+  · Y haber PUBLICADO la llave, con rol de organizador, host o staff (o siendo el dueño) en ese servidor
+    (`datos/publicadores_llaves.json`, bot/publicadores.py): cuenta como organizador aunque el anuncio nombre a otro, porque
+    ayudaron los dos. Sin ese rol, un bot o la cuenta del propio servidor no se paga: queda «por revisar» para Dlx. Medido el
+    25/12/2026: 36 de 76 eventos no decían quién organizó, y a 28 los había publicado alguien de la Lista con rol.
   · Más el Staff de la página que esté activo: eso lo sabe el objeto (bot/staff_web.js) y lo suma él, una sola vez.
   · LA CUENTA, CON CERTEZA O NADA: la del anuncio, la del voto, o un nombre que es UNA persona de la Lista (su nombre, un
     AKA registrado o su usuario de Discord). Si no, no se paga: va a «sin identificar» para que Dlx lo mire.
   · No cuentan los organizadores observados (`datos/organizadores_observados.json`), ni Dlx.
+
+LA AUDITORÍA (Dlx, 25/12/2026: «bien estricta y detallista… para que podamos ver el problema de raíz»): `auditar()` mira evento
+por evento, y lo que no se resuelve viaja en `huecos`, con el motivo en palabras simples, a la lista del Dashboard.
 
 CUÁNDO: la semana del lunes L cuenta los eventos de L menos 28 días al domingo de antes de L. Se paga desde el lunes, en
 la primera vuelta del ciclo, y en cualquiera de esa semana si ese día no corrió o alguien se identificó después: la llave
@@ -65,7 +73,7 @@ def ajuste(d=None):
             'puntos': p if type(p) is int and 0 < p <= 5000 else 500,
             'dias': n if type(n) is int and 7 <= n <= 90 else 28,
             # el primer lunes que se paga: prenderlo un sábado no paga el lunes que ya pasó
-            'desde': d['desde'] if re.match(r'^\d{4}-\d{2}-\d{2}$', str(d.get('desde') or '')) else '2026-12-28'}
+            'desde': d['desde'] if re.match(r'^\d{4}-\d{2}-\d{2}$', str(d.get('desde') or '')) else '2027-01-04'}
 
 
 def lunes_de(dia):
@@ -122,11 +130,36 @@ class Cuentas:
         return self.por_nombre(nombre, sv)
 
 
-def ayudas(llaves, F, gente, desde, hasta, GE, autores=None):
-    """`[{n, sv, dia, rol, nombre, did}]` de los eventos con campeón entre `desde` y `hasta` (el último, afuera).
+#: qué roles de Discord dicen que publicar la llave fue organizar (los de `publicadores.roles_en()`; «jurado» solo no alcanza)
+ORGANIZAN = {'organizador', 'host', 'staff', 'dueño'}
+
+
+def publico(x, sv, servidores=None):
+    """De lo guardado de quien publicó la llave: `(cuenta, nombre, motivo)`. Con cuenta, ayudó; sin ella, por qué no. Pura."""
+    import nombres as NB
+    if not x:
+        return '', '', 'Todavía no se leyó quién publicó la llave.'
+    if x.get('borrado'):
+        return '', '', 'Borraron el mensaje de la llave: no se sabe quién la publicó.'
+    n = NB.limpio(x.get('n')) or str(x.get('u') or '')
+    if x.get('bot'):
+        return '', n, 'La llave la publicó un bot (%s): no dice quién organizó.' % n
+    if NB.clave(n) and NB.clave(n) == NB.clave((servidores or {}).get(sv)):
+        return '', n, 'La publicó la cuenta del servidor (%s), que no es una persona.' % n
+    if x.get('rol') is None:
+        return '', n, 'La publicó %s, que ya no está en el servidor.' % n
+    if not ORGANIZAN & set(x['rol']):
+        return '', n, 'La publicó %s, que no tiene rol de organizador, host ni staff ahí.' % n
+    return str(x.get('id') or ''), n, ''
+
+
+def ayudas(llaves, F, gente, desde, hasta, GE, autores=None, pubs=None, servidores=None):
+    """`[{n, sv, dia, rol, nombre, did, de}]` de los eventos con campeón entre `desde` y `hasta` (el último, afuera).
     `autores`, `{huella: cuenta}` de la Lista: quien escribió «Yo» en su anuncio es quien lo publicó (`autor_h`).
 
+    `pubs`: lo de `publicadores.leer()`. `de`: de dónde salió el dato («anuncio», «guardado», «publicó la llave», «votó»).
     El staff, del anuncio (que trae las cuentas); si el anuncio ya rotó, de lo guardado en `datos/gente_eventos.json`."""
+    import nombres as NB
     out = []
     for n, L in llaves.items():
         try:
@@ -139,14 +172,20 @@ def ayudas(llaves, F, gente, desde, hasta, GE, autores=None):
         g = (gente or {}).get(str(n)) or {}
         p = GE.anuncio(L, F) or F.por_msg.get(str(g.get('an') or '')) or {}
 
-        def suma(rol, nombre, did=''):
+        P = (pubs or {}).get(str(n)) or {}
+        # el que publicó, por sus nombres: «ORGANIZADOR: csgo47» es la cuenta `csgo47.` que publicó esa misma llave
+        suyos = {NB.clave(NB.limpio(P.get(k))) for k in ('n', 'u')} - {'', None} if P.get('id') and not P.get('bot') else set()
+
+        def suma(rol, nombre, did='', de='anuncio' if p else 'guardado'):
             nombre = _sin_numero(nombre)
+            if not did and NB.clave(NB.limpio(nombre)) in suyos:
+                did = P['id']
             if not did and nombre.lower().strip(' .') == 'yo':
                 did = (autores or {}).get(str(p.get('autor_h') or '')) or ''
                 nombre = 'Yo (quien publicó el anuncio)'
             if nombre:
                 out.append({'n': str(n), 'sv': L.get('sv') or '', 'dia': dia, 'rol': rol, 'nombre': nombre,
-                            'did': str(did or '')})
+                            'did': str(did or ''), 'de': de})
         orgs = [(o.get('n'), o.get('id')) for o in p.get('orgs') or [] if o.get('n')]
         for x, d in orgs or ([(p['organizador'], '')] if p.get('organizador') else
                              [(x.get('n'), '') for x in (g.get('staff') or {}).get('org') or []]):
@@ -163,7 +202,10 @@ def ayudas(llaves, F, gente, desde, hasta, GE, autores=None):
         for b in GE.jurado(L, F, con_voto=True):
             jur |= set((F.votos[b['_voto']['i']].get('v') or {}))
         for j in sorted(jur):
-            suma('jurado', F.por_id.get(str(j)) or F.jnombre.get(str(j)) or 'jurado', j)
+            suma('jurado', F.por_id.get(str(j)) or F.jnombre.get(str(j)) or 'jurado', j, 'votó')
+        did, nom, _por = publico(P, L.get('sv') or '', servidores)
+        if did:
+            suma('org', F.por_id.get(did) or nom or 'Sin nombre', did, 'publicó la llave')
     return out
 
 
@@ -217,6 +259,66 @@ def armar(lunes, dias, ays, C, **op):
     return {'lunes': lunes.isoformat(), 'gente': gente[:MAX_GENTE], 'sin': ls[:60]}
 
 
+def auditar(llaves, F, ays, C, pubs, desde, hasta, servidores=None, observado=lambda did: False, dueno=''):
+    """🔎 Evento por evento: `[{n, sv, dia, ev, part, pub, org, host, jurado, dj, notas, faltan}]`. Pura.
+
+    `pub`: `{n, rol}`. En cada cargo, `[(nombre, de dónde salió, por qué no cuenta o '')]`. `notas`: lo que no cuadra pero está
+    resuelto (el anuncio no dice quién organizó, lo publicó otro…). `faltan`: lo que Dlx tiene que mirar."""
+    import nombres as NB
+    de = {}
+    for a in ays:
+        de.setdefault(a['n'], []).append(a)
+    out = []
+    for n, L in llaves.items():
+        try:
+            dia = dt.date.fromisoformat(str((L or {}).get('dia')))
+        except ValueError:
+            continue
+        if not desde <= dia < hasta or not con_campeon(L):
+            continue
+        n, sv = str(n), L.get('sv') or ''
+        x = (pubs or {}).get(n) or {}
+        did, nom, por = publico(x, sv, servidores)
+        r = {'n': n, 'sv': sv, 'dia': dia, 'ev': str(L.get('nombre') or ''), 'part': L.get('participantes') or 0,
+             'pub': {'n': nom, 'rol': x.get('rol') or []}, 'notas': [], 'faltan': [], **{k: [] for k in ROLES}}
+        cuentan, sin, orgs = set(), [], {}
+        for a in de.get(n) or []:
+            if not a['did'] and (not NB.es_nombre(a['nombre']) or not NB.limpio(a['nombre'])):
+                continue
+            q, quien = C.quien(a['nombre'], a['did'], sv)
+            no = ('no se sabe qué cuenta es' if not q else 'eres tú' if q == dueno else 'está en observación' if observado(q) else '')
+            if no.startswith('no se'):
+                sin.append(NB.limpio(a['nombre']) or a['nombre'])
+            r[a['rol']].append((NB.limpio(quien) or quien or a['nombre'], a['de'], no))
+            if q and not no:
+                cuentan.add(q)
+            if a['rol'] == 'org':
+                orgs.setdefault(a['de'], set()).add(q or a['nombre'])
+        dicho = set().union(*(v for k, v in orgs.items() if k != 'publicó la llave')) if orgs else set()
+        if not dicho:
+            r['notas'].append('el anuncio no dice quién organizó' if any(a['de'] == 'anuncio' for a in de.get(n) or []) else 'sin anuncio que diga quién organizó')
+        elif orgs.get('publicó la llave') and not orgs['publicó la llave'] & dicho:
+            r['notas'].append('la publicó alguien que el anuncio no nombra como organizador')
+        if not cuentan and not any(o[2] == 'eres tú' for k in ROLES for o in r[k]):
+            r['faltan'].append('Sólo figura alguien en observación, que no cobra.' if any(o[2] == 'está en observación' for k in ROLES for o in r[k])
+                               else 'No se sabe quién ayudó.')
+        # si el anuncio ya dice quién organizó, quién apretó «publicar» no cambia a quién se le paga
+        if por and not dicho:
+            r['faltan'].append(por)
+        elif por:
+            r['notas'].append(por)
+        for s in dict.fromkeys(sin):
+            r['faltan'].append('No sé qué cuenta es «%s».' % s)
+        out.append(r)
+    return sorted(out, key=lambda r: (r['sv'], r['dia'], int(r['n']) if r['n'].isdigit() else 0))
+
+
+def huecos(filas):
+    """Lo que viaja a la lista de Dlx: `[{n, sv, dia, por}]`, lo más nuevo primero. Pura."""
+    xs = [{'n': (r['ev'] or 'Evento #' + r['n'])[:60], 'sv': r['sv'], 'dia': r['dia'].isoformat(), 'por': ' '.join(r['faltan'])[:240]} for r in filas if r['faltan']]
+    return sorted(xs, key=lambda x: x['dia'], reverse=True)[:60]
+
+
 def NBlimpio(s):
     import nombres as NB
     return NB.limpio(s) or str(s or '')
@@ -227,10 +329,12 @@ def hoy_et():
     return dt.datetime.now(zoneinfo.ZoneInfo('America/New_York')).date()
 
 
-def ciclo(lunes=None, aj=None):
-    """El paquete de este lunes con los datos de verdad: `{activo, puntos, dias, lunes, gente, sin}`. Sin red."""
+def ciclo(lunes=None, aj=None, filas=False, con_pub=True):
+    """El paquete de este lunes con los datos de verdad: `{activo, puntos, dias, lunes, gente, sin, huecos}`. Sin red.
+    `filas`: en vez del paquete, lo de `auditar()`. `con_pub=False`: como era sin quien publicó la llave (para comparar)."""
     import anuncios as AN
     import gente_evento as GE
+    import publicadores as PU
     import verificar_llaves as VL
     aj = ajuste() if aj is None else aj
     hoy = hoy_et()
@@ -240,10 +344,17 @@ def ciclo(lunes=None, aj=None):
     C = Cuentas(_json('datos', 'padron.json', defecto=[]), (_json('datos', 'akas.json', defecto={}) or {}).get('alias'),
                 (_json('.cache', 'apodos_discord.json', defecto={}) or {}).get('nombres'), am.get('cuentas'), am.get('por_servidor'))
     F, obs = GE.Fuentes(), VL.observados()
-    ays = ayudas(F.llaves, F, _json('datos', 'gente_eventos.json', defecto={}), lunes - dt.timedelta(days=aj['dias']),
-                 max(lunes, hoy + dt.timedelta(days=1)), GE, {AN.huella_cuenta(d): d for d in list(C.R.did) + list(C.otras)})
+    desde, hasta = lunes - dt.timedelta(days=aj['dias']), max(lunes, hoy + dt.timedelta(days=1))
+    pubs = PU.leer() if con_pub else {}
+    svs = {k: (v or {}).get('nombre') for k, v in ((_json('datos', 'servidores.json', defecto={}) or {}).get('servidores') or {}).items()}
+    ays = ayudas(F.llaves, F, _json('datos', 'gente_eventos.json', defecto={}), desde, hasta, GE,
+                 {AN.huella_cuenta(d): d for d in list(C.R.did) + list(C.otras)}, pubs, svs)
+    op = {'observado': lambda q: VL.huella_de(q) in obs, 'dueno': AN.DUENO}
+    au = auditar(F.llaves, F, ays, C, pubs, desde, hasta, svs, **op)
+    if filas:
+        return au
     aj.pop('desde')
-    return dict(aj, **armar(lunes, aj['dias'], ays, C, observado=lambda q: VL.huella_de(q) in obs, dueno=AN.DUENO))
+    return dict(aj, huecos=huecos(au), **armar(lunes, aj['dias'], ays, C, **op))
 
 
 def _self_check():
@@ -297,7 +408,26 @@ def _self_check():
                                                            ('org', '111111', '9')],
        'el organizador, el DJ, quien votó y «1-Yo» (quien publicó el anuncio), con su cuenta; la llave sin campeón no cuenta', x)
     ok(not ayudas(lla, F, {}, D(2026, 12, 21), L, GE), 'lo de antes de la ventana no cuenta')
-    ok(ajuste({}) == {'activo': False, 'puntos': 500, 'dias': 28, 'desde': '2026-12-28'} and ajuste({'activo': 1})['activo'] is False
+
+    # ── 📌 quien publicó la llave, y la auditoría ──
+    pb = lambda **x: dict({'id': '888888', 'n': 'Bea', 'u': 'bea.', 'bot': 0, 'rol': ['organizador'], 'msg': '1'}, **x)
+    sv = {'SR': 'Snake Rap'}
+    ok(publico(pb(), 'FFA', sv) == ('888888', 'Bea', '') and publico(pb(rol=['dueño']), 'FFA', sv)[0] == '888888', 'con rol en ese servidor, organizó')
+    ok(not any(publico(pb(**x), 'SR', sv)[0] for x in ({'rol': []}, {'rol': ['jurado']}, {'rol': None}, {'bot': 1}, {'n': 'ＳＮＡＫＥ 🐍 ＲＡＰ'}))
+       and publico({'borrado': 1}, 'SR', sv)[2] and publico(None, 'SR', sv)[2], 'sin rol, sólo jurado, fuera del servidor, un bot, la cuenta del servidor o borrada: no, y dice por qué')
+    y = ayudas(lla, F, {}, D(2026, 11, 30), L, GE, {'hh': '222222'}, {'9': pb(id='333444', n='Dora')}, sv)
+    ok(('org', '333444', 'publicó la llave') in {(q['rol'], q['did'], q['de']) for q in y} and ('org', '111111', 'anuncio') in {(q['rol'], q['did'], q['de']) for q in y},
+       'publicó otro que el organizador del anuncio: cuentan los dos', y)
+    F.por_msg['400']['orgs'] = [{'n': 'csgo47'}]
+    y = ayudas(lla, F, {}, D(2026, 11, 30), L, GE, {}, {'9': pb(id='333444', n='BETELGEUSE', u='csgo47.', rol=[])}, sv)
+    ok(('org', '333444') in {(q['rol'], q['did']) for q in y}, 'el organizador escrito con su usuario de Discord es la cuenta que publicó esa llave', y)
+    F.por_msg['400']['orgs'] = []
+    F.por_msg['400']['staff'], F.votos = {}, []
+    vacia = lambda x: auditar(lla, F, ayudas(lla, F, {}, D(2026, 11, 30), L, GE, {}, {'9': x}, sv), C, {'9': x}, D(2026, 11, 30), L, sv)
+    au = vacia(pb(rol=[], n='Saiko'))
+    ok(len(au) == 1 and len(au[0]['faltan']) == 2 and 'Saiko' in huecos(au)[0]['por'] and huecos(au)[0]['n'] == 'PRUEBA', 'nadie reconocido: va a los huecos, con el motivo', au)
+    ok(not vacia(pb())[0]['faltan'] and vacia(pb())[0]['org'] == [('Bea', 'publicó la llave', '')], 'con quien la publicó, el evento queda resuelto', vacia(pb()))
+    ok(ajuste({}) == {'activo': False, 'puntos': 500, 'dias': 28, 'desde': '2027-01-04'} and ajuste({'activo': 1})['activo'] is False
        and ajuste({'activo': True, 'puntos': 9e9})['puntos'] == 500, 'apagado mientras no diga `true`, y los números raros no pasan')
     with io.open(ARCHIVO, encoding='utf-8') as f:
         ok(isinstance(json.load(f).get('activo'), bool), 'el interruptor de verdad está bien escrito')
@@ -305,10 +435,34 @@ def _self_check():
     return mal[0]
 
 
+def ver_auditoria(filas):
+    ver = lambda xs: ', '.join('%s [%s%s]' % (n, de, ' · ' + no if no else '') for n, de, no in xs) or '—'
+    for r in filas:
+        print('\n%s #%s %-5s %s · %s participantes · %s' % ('🔴' if r['faltan'] else '✅', r['n'], r['sv'], r['dia'], r['part'], r['ev'] or '(sin nombre)'))
+        print('     publicó: %s%s' % (r['pub']['n'] or '—', ' (%s)' % ', '.join(r['pub']['rol']) if r['pub']['rol'] else ''))
+        for k, t in (('org', 'organizó'), ('host', 'host'), ('jurado', 'jurado'), ('dj', 'DJ')):
+            if r[k] or k == 'org':
+                print('     %s: %s' % (t, ver(r[k])))
+        for s in r['notas']:
+            print('     · ' + s)
+        for s in r['faltan']:
+            print('     🔴 ' + s)
+    por = {}
+    for r in filas:
+        x = por.setdefault(r['sv'], [0, 0])
+        x[0] += 1
+        x[1] += not r['faltan']
+    print('\n   resueltos por servidor: ' + ' · '.join('%s %d de %d' % (k, b, a) for k, (a, b) in sorted(por.items())))
+    print('   en total, %d de %d' % (sum(b for _a, b in por.values()), len(filas)))
+    return 0
+
+
 def main():
     lunes = None
     if '--lunes' in sys.argv:
         lunes = lunes_de(dt.date.fromisoformat(sys.argv[sys.argv.index('--lunes') + 1]))
+    if '--auditar' in sys.argv:
+        return ver_auditoria(ciclo(lunes, filas=True))
     r = ciclo(lunes)
     cobran = [x for x in r['gente'] if x['cobra']]
     n = len(cobran)

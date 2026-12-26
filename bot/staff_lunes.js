@@ -114,7 +114,10 @@ export function limpio(d) {
   const sin = (Array.isArray(d.sin) ? d.sin : []).slice(0, 60).filter((x) => x && x.n)
     .map((x) => ({ n: texto(x.n, 60), ev: Math.max(1, Math.min(999, Number(x.ev) || 1)), ult: FECHA.test(String(x.ult)) ? String(x.ult) : '',
       sv: (Array.isArray(x.sv) ? x.sv : []).slice(0, 4).map((s) => texto(s, 10)) }));
-  return { activo: d.activo === true, puntos: d.puntos, dias: Math.max(7, Math.min(90, Number(d.dias) || 28)), lunes: String(d.lunes), gente, sin };
+  // 🔎 los eventos con algo sin resolver (`huecos()` de bot/staff_lunes.py): sólo para la lista de Dlx
+  const huecos = (Array.isArray(d.huecos) ? d.huecos : []).slice(0, 60).filter((x) => x && x.n && x.por)
+    .map((x) => ({ n: texto(x.n, 60), sv: texto(x.sv, 10), dia: FECHA.test(String(x.dia)) ? String(x.dia) : '', por: texto(x.por, 240) }));
+  return { activo: d.activo === true, puntos: d.puntos, dias: Math.max(7, Math.min(90, Number(d.dias) || 28)), lunes: String(d.lunes), gente, sin, huecos };
 }
 /** Los del Staff de la página que estaban activos al empezar ese lunes: la regla de bot/staff_web.js, en sus 14 días */
 export function activosWeb(o, lunes) {
@@ -175,7 +178,7 @@ export function ciclo(o, d, ahora = Date.now(), dueno = '', eraPrueba = () => fa
 }
 
 // ═══ 📋 LA LISTA DE DLX (Dashboard → A mano) ═══════════════════════════════════════════════════
-/** Sin Discord IDs: `{activo, puntos, dias, lunes, proximo, t, gente: [{n, ev, ult, roles, cobra, pierde, web, pagado, premium}], sin}` */
+/** Sin Discord IDs: `{activo, puntos, dias, lunes, proximo, t, gente: [{n, ev, ult, roles, cobra, pierde, web, pagado, premium}], sin, huecos: [{n, sv, dia, por}]}` */
 export function panel(o, ahora = Date.now()) {
   const est = o.leer(ESTADO);
   if (!est || !Array.isArray(est.gente)) return null;
@@ -188,7 +191,7 @@ export function panel(o, ahora = Date.now()) {
     delete y.q;
     return y;
   });
-  return { activo: !!est.activo, puntos: est.puntos, dias: est.dias, lunes: est.lunes, proximo: masDias(est.lunes, 7), t: est.t || 0, gente, sin: est.sin || [] };
+  return { activo: !!est.activo, puntos: est.puntos, dias: est.dias, lunes: est.lunes, proximo: masDias(est.lunes, 7), t: est.t || 0, gente, sin: est.sin || [], huecos: est.huecos || [] };
 }
 export function olvidar(o, quien) {
   o.sql.exec('DELETE FROM staff_lunes WHERE quien = ?', String(quien));

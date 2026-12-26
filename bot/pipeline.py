@@ -1604,6 +1604,10 @@ def _lo_barato(correr):
         paso('2b8h2', 'la gente de cada evento')
         if not corre(['bot/gente_evento.py', '--aplicar'], callado=True, mostrar=('👥', '⚠️')):
             print('      ⚠️ la gente de los eventos falló: queda la de antes')
+        # 📌 2b8h3 · quién publicó cada llave, antes de que borren el mensaje (`bot/publicadores.py`, 25/12/2026): lo usa el
+        # sueldo del staff para saber quién organizó cuando no hay anuncio. Pocas por vuelta, sólo lee
+        if not corre(['bot/publicadores.py', '--aplicar'], callado=True, mostrar=('📌', '⚠️')):
+            print('      ⚠️ no se leyó quién publicó las llaves: la próxima vuelta')
     # ── 2b4c · 🏆 los ganadores de cada evento, en el chat general de su servidor (Discord, tanda 2, 17/11/2026) ──
     # DESPUÉS del 2b4b, que reparte los drops que el aviso nombra, y —desde el 18/11/2026— también del 2b8h2: al pie va
     # la imagen «La noche de…» (`bot/noche.py`), con quién organizó y juzgó, que ese paso guarda. Antes iba entre el
