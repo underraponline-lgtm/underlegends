@@ -160,7 +160,7 @@ export function vivos(q, d, ahora) {
   }
   if (si(/ (paises|pais|country|countries) /) && d.paises) L.push({ t: 'Los países con más puntos en la temporada', x: d.paises.slice(0, 6).map((x, i) => '#' + (i + 1) + ' ' + paisEs(x.cc) + ': ' + miles(x.n) + ' raperos, ' + miles(x.pts) + ' puntos').join('. ') + '.' });
   if (si(/ (crew|crews) /) && d.crews) L.push({ t: 'Las crews con más puntos', x: d.crews.slice(0, 5).map((c, i) => '#' + (i + 1) + ' ' + c.crew + ': ' + miles(c.pts) + ' puntos, ' + c.n + ' raperos').join('. ') + '.' });
-  if (si(/ (cuantos|cuantas|cuanta|many) /) && si(/ (raperos|gente|personas|servidores|eventos|people|servers) /)) L.push({ t: 'La Liga en números', x: 'Raperos que compitieron en la temporada: ' + miles(d.gente) + '. Servidores en la Liga: ' + (d.svs || []).length + '. Eventos en la temporada: ' + miles((d.svs || []).reduce((a, x) => a + (x.ev || 0), 0)) + '.' });
+  if (si(/ (cuantos|cuantas|cuanta|many) /) && si(/ (raperos|gente|personas|servidores|eventos|people|servers) /)) L.push({ t: 'La Liga en números', x: 'Raperos que compitieron en la temporada: ' + miles(d.gente) + '. Servidores en la Liga: ' + (d.svs || []).filter((x) => x.tier).length + '. Eventos en la temporada: ' + miles((d.svs || []).reduce((a, x) => a + (x.ev || 0), 0)) + '.' });
   if (si(/ (tier|tiers) /) && d.tiers_reglas) L.push({ t: 'Los tiers de los servidores', x: [1, 2, 3].map((n) => 'Tier ' + n + ': ' + (d.svs || []).filter((x) => x.tier === n).map((x) => x.sigla).join(', ')).join('. ') + '. Para ser Tier 1: ' + d.tiers_reglas.sube[1] + '. Para ser Tier 2: ' + d.tiers_reglas.sube[2] + '.' });
   return { L, nombra: R.length > 0 || !!s };
 }

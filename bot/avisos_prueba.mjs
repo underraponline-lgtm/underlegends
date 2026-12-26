@@ -4942,10 +4942,10 @@ const ok = (cond, que, det) => {
     && A.validarPedido({ tipo: 'premio', texto: 'no me llegaron los puntos' }).tipo === 'premio' && A.validarPedido({ tipo: 'otro', texto: 'x' }).error === 'texto'
     && A.PEDIDO_CICLO.includes('hackeo') && !A.PEDIDO_CICLO.includes('premio'),
   'los pedidos: tipo conocido, perfil para cuenta, hackeo e identidad, país de dos letras, video de YouTube; los nuevos (23/11) sin perfil');
-  // 🤝 los tiers: {sigla: 1|2|3} y nada más
+  // 🤝 los tiers: {sigla: 1|2|3|4} y nada más (el 4, sólo reconocido: bot/tier4_prueba.mjs)
   ok(JSON.stringify(A.ajusteValido('tiers', { FFA: 1, FVS: 2, NUEVO: 3 })) === '{"FFA":1,"FVS":2,"NUEVO":3}'
-    && A.ajusteValido('tiers', { FFA: 4 }) === undefined && A.ajusteValido('tiers', { ffa: 1 }) === undefined
-    && A.ajusteValido('tiers', null) === null, 'el nivel de cada servidor: siglas en mayúscula y 1, 2 o 3');
+    && A.ajusteValido('tiers', { FFA: 5 }) === undefined && A.ajusteValido('tiers', { FFA: 4 }).FFA === 4 && A.ajusteValido('tiers', { ffa: 1 }) === undefined
+    && A.ajusteValido('tiers', null) === null, 'el nivel de cada servidor: siglas en mayúscula y del 1 al 4');
   // 🏆 MES AWARDS: Dlx saca nominados de las veintitrés —también del staff por rol—, y de nada más
   const ms = A.ajusteValido('mes_sacar', { mes: '2026-10', quitar: ['rapero:Ana', 'organizador:Velatz', 'liga:fmsperu', 'jurado:Flennzs'] });
   ok(ms && ms.quitar.length === 4 && A.ajusteValido('mes_sacar', { mes: '2026-10', quitar: ['otra:x'] }) === undefined

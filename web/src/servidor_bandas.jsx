@@ -359,7 +359,7 @@ export function SvNoche({ liga, D, sv }) {
 export function SvDuelo({ liga, D, sv }) {
   const mm = liga.d.mult || {};
   const par = ((mm.guerra || {}).pares || []).find((p) => p.includes(sv));
-  const orden = Object.values(liga.svs).sort((a, b) => (b.pts || 0) - (a.pts || 0));
+  const orden = Object.values(liga.svs).filter((s) => s.tier || s.sv === sv).sort((a, b) => (b.pts || 0) - (a.pts || 0));
   const i = orden.findIndex((s) => s.sv === sv);
   const rival = par ? (par[0] === sv ? par[1] : par[0]) : (orden[i - 1] || orden[i + 1] || {}).sv;
   if (!rival || !liga.svs[rival]) return null;
@@ -488,7 +488,7 @@ export function SvCampeones({ liga, D }) {
 
 // ── 📋 en la tabla de servidores: su puesto por los puntos de su gente, a quién tiene arriba y cuánto le falta ──
 export function SvTabla({ liga, sv }) {
-  const orden = Object.values(liga.svs).filter((s) => (s.pts || 0) > 0).sort((a, b) => (b.pts || 0) - (a.pts || 0));
+  const orden = Object.values(liga.svs).filter((s) => s.tier && (s.pts || 0) > 0).sort((a, b) => (b.pts || 0) - (a.pts || 0));
   const i = orden.findIndex((s) => s.sv === sv);
   if (i < 0) return null;
   const yo = orden[i];

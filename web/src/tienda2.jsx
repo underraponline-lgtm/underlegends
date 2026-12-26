@@ -488,7 +488,7 @@ function SeGanan({ liga }) {
 // 🧵 desde el 02/12/2026 `ROPA_REAL` vive en ropa.js: un solo lugar para la Tienda y el Inicio
 // ── la ropa de ejemplo (la de abajo.jsx), con «EJEMPLO» una sola vez ──
 function Merch({ liga }) {
-  const svs = Object.values(liga.svs || {}).filter((s) => s.color && s.sv);
+  const svs = Object.values(liga.svs || {}).filter((s) => s.tier && s.color && s.sv);
   const socios = svs.filter((s) => s.logo && !ROPA_REAL[s.sv]).slice(0, 4);
   /* eslint-disable react/jsx-key */
   const reales = Object.entries(ROPA_REAL).map(([sv, r]) => {

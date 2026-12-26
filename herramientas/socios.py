@@ -110,7 +110,7 @@ def tier(sv, x=None, niv=None):
     niv = niveles() if niv is None else niv
     x = (tabla().get(sv) or {}) if x is None else x
     t = niv.get(sv) or x.get('tier')
-    return t if t in (1, 2, 3) else 1
+    return t if t in (1, 2, 3, 4) else 1
 
 
 def sigla(sv, x=None):
@@ -348,7 +348,7 @@ def listas(svs=None, bot=None, niv=None, m=None):
         filas_bot.append(f)
         if not es:
             randoms.append(f)
-    tiers = {1: [], 2: [], 3: []}
+    tiers = {1: [], 2: [], 3: [], 4: []}
     nom = {k: n for k, n, *_ in LISTAS}
     for sv in socios(svs):
         x = svs[sv]
@@ -375,7 +375,7 @@ def doc(L=None, m=None):
     """El texto de docs/servidores.md (sin fecha: así sólo cambia cuando cambia algo)."""
     m = medir() if m is None else m
     L = listas(m=m) if L is None else L
-    T = sum(len(v) for v in L['tiers'].values())
+    T = sum(len(v) for t, v in L['tiers'].items() if t != 4)
     o = ['# Los servidores de la Liga', '',
          '> Generado por `python herramientas/socios.py --doc`. No se edita a mano: la fuente es `datos/servidores.json`',
          '> (los socios, con `confirmado`), `datos/niveles.json` (el tier) y `datos/bot_guilds.json` (dónde está el bot,',
@@ -393,8 +393,10 @@ def doc(L=None, m=None):
     o += ['## 2. Los socios, por tier', '',
           '%d socios. «Bot»: si el bot está adentro. «Graba»: cuándo entra el grabador. «VS»: si el VS en vivo puede leer '
           'y mencionar ahí (se prende o apaga en el Dashboard). «Le falta»: las listas del código donde no está.' % T, '']
-    for t in (1, 2, 3):
+    for t in (1, 2, 3, 4):
         xs = L['tiers'][t]
+        if t == 4 and not xs:
+            continue
         o += ['### Tier %d (%d)' % (t, len(xs)), '', '| Sigla | Servidor | ID | Bot | Graba | VS | Le falta |', '|---|---|---|---|---|---|---|']
         for x in xs:
             o.append('| %s | %s | `%s` | %s | %s | %s | %s |' % (
@@ -457,7 +459,7 @@ def _imprimir(L):
     for f in L['bot']:
         print('   %-6s %-20s %s' % (f['sigla'] or '·', f['g'], f['n']))
     print('\n══ 2. LOS SOCIOS POR TIER ══')
-    for t in (1, 2, 3):
+    for t in (1, 2, 3, 4) if L['tiers'].get(4) else (1, 2, 3):
         print('   Tier %d: %s' % (t, ', '.join('%s%s' % (x['sigla'], '' if x['bot'] is not False else ' (sin bot)')
                                              for x in L['tiers'][t])))
     print('\n══ 3. LOS QUE NO SON SOCIOS ══')
@@ -481,6 +483,7 @@ def _self_check():
          'FFA': {'confirmado': True, 'guild_id': '1468472442925092958', 'sigla': 'FF'}}
     ok(socios(S) == ['DRA', 'NUE', 'FFA'], 'socio = confirmado, en la Liga y con guild (los viejos y los sin ID, no)')
     ok([sv for sv, _ in guilds(S)] == ['DRA', 'FFA', 'NUE'], 'el orden de los DM: PRIORIDAD primero, después el del archivo')
+    ok(tier('NUE', S['NUE'], {'NUE': 4}) == 4 and tier('NUE', S['NUE'], {'NUE': 9}) == 1, 'un Tier 4 es 4, no cae a 1')
     ok(tier('NUE', S['NUE'], {}) == 3 and tier('NUE', S['NUE'], {'NUE': 1}) == 1 and tier('DRA', S['DRA'], {}) == 1
        and sigla('FFA', S['FFA']) == 'FF', 'el tier: lo elegido, el del archivo, 1; la sigla que se lee')
     import tempfile

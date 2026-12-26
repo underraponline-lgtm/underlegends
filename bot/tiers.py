@@ -28,6 +28,16 @@ QUÉ ES CADA UNO
     ⚠️ DECÍA «el directorio, sin el bot» hasta el 20/10/2026, y FDS entró a Tier 3 CON el bot (Dlx: «para cualquier
     TIER meter el bot, así nos beneficiamos de información y de IDs… pero que no necesariamente convierta a tener esos
     beneficios»). El bot adentro es lo que hace posible leerle las ligas y reconocer a su gente.
+  · TIER 4, «SÓLO RECONOCIDO» (Dlx, 26/12/2026): *«me deberías dar la opción también en sacar de la liga global algunos
+    servidores… simplemente sacarlo a los tiers como tier 4, que no existe. Sabemos que ese servidor existe. Tier 4 más
+    sería como reconocimiento, para que tengamos más control, más datos»*. HACIA AFUERA deja de ser de la Liga: sin
+    puntos, sin Competitivo, sin duelos, sin calendario ni campana ni Publicaciones, sin panel, sin perfil del bot, sin
+    MES AWARDS, sin invitación ni kit. HACIA ADENTRO sigue todo: el bot se queda y se siguen leyendo y guardando sus
+    anuncios (`datos/anuncios.json`, clave `reconocidos`), sus llaves (`datos/llaves_sin_sumar.json`, con `pausa`), sus
+    ligas, sus inscripciones y su llamada. En Socios queda su logo y su nombre en una fila aparte, al final.
+    ⚠️ LO YA JUGADO NO SE TOCA: la hora en que bajó queda en `pausas` de `datos/niveles.json` y un evento que empezó antes
+    cuenta como contaba (`sin_contar()`). Lo que empezó mientras estaba en Tier 4 no suma nunca solo, tampoco al volver
+    (`en_pausa()`): vuelve a contar desde que vuelve. Los interruptores que Dlx le había puesto se guardan y vuelven.
 
 🔑 Y LO QUE ES DE TODOS, EN CUALQUIER TIER (Dlx, 20/10/2026: «I want their events to be promoted and social media. I
 think that should be a general benefit… because we provide information to the Liga Global»): sus eventos en el
@@ -35,7 +45,7 @@ calendario, la campana y Publicaciones, y sus redes en Socios. Por eso `bot/anun
 mirar el tier; lo que el tier apaga es que sus llaves cuenten para el Competitivo (desde el 19/11/2026, el Tier 3 también
 cuenta sus ligas como duelos).
 
-DE DÓNDE SALE EL NIVEL: lo elige Dlx en el Dashboard (ajuste `tiers`, `{sigla: 1|2|3}`); sin elegir, el `tier` escrito en
+DE DÓNDE SALE EL NIVEL: lo elige Dlx en el Dashboard (ajuste `tiers`, `{sigla: 1|2|3|4}`); sin elegir, el `tier` escrito en
 `datos/servidores.json`, y si tampoco, Tier 1 quien está en la Liga. El ciclo lo copia a `datos/niveles.json` (público:
 es lo que dice la página) y de ahí lo leen el lector de llaves (`escuchar._guilds_liga()`) y las ligas
 (`ligas.duelos()`), con `bajados()`.
@@ -67,7 +77,11 @@ for _p in (SCR, BASE, os.path.join(BASE, 'sheet')):
         sys.path.insert(0, _p)
 
 NIVELES = os.path.join(BASE, 'datos', 'niveles.json')
-TIERS = (1, 2, 3)
+TIERS = (1, 2, 3, 4)
+#: 🚪 «sólo reconocido»: está el bot y se guarda todo, pero hacia afuera no es de la Liga (ver arriba)
+RECONOCIDO = 4
+#: los tiers de los que SÍ son de la Liga: la escalera, los paneles y lo que promete la página
+DE_LA_LIGA = (1, 2, 3)
 #: las semanas que se miran (y otras tantas antes, para la tendencia)
 SEMANAS = 4
 #: 🏠 la casa de la Liga: no es un socio que se evalúa (DRA abre el lunes 19/10/2026 y no tiene eventos todavía)
@@ -173,7 +187,8 @@ BENEFICIOS = (
 PERFIL_FUERA = set()   # 27/11/2026: DRA también lleva su perfil (con el nombre ULAYA): ver bot/avisos.js
 PRESET = {1: {'pagina', 'calendario', 'ligas', 'panel', 'suma', 'competitivo', 'duelos', 'perfil'},
           2: {'pagina', 'calendario', 'ligas', 'panel', 'suma', 'competitivo', 'duelos'},
-          3: {'pagina', 'calendario', 'ligas', 'panel', 'suma', 'duelos'}}
+          3: {'pagina', 'calendario', 'ligas', 'panel', 'suma', 'duelos'},
+          RECONOCIDO: set()}
 #: 🏟️ Y LAS LIGAS DEL TIER 3 CUENTAN COMO DUELOS, desde el 19/11/2026 (Dlx: «que sus ligas sí cuenten si son tier 3»; a
 #: «¿lo aplico ya?»: «Yes, apply it»). Medido antes: 158 batallas de la T1 (LKR 102, CEU 32, FDS 24; 9 ligas) y 102
 #: personas, que suman al Ranking Duelos y al Win%, nunca al Score (`rankings.duelos_de_ligas()`)
@@ -260,12 +275,16 @@ def en_el_codigo(servidores=None):
 def beneficios(nivel, elegidos=None, codigo=None, pendientes=None):
     """`{sigla: {beneficio: bool}}`: el preset de su tier, con lo que Dlx eligió encima; `suma` y `duelos`, sólo si el
     servidor está en el código. Y `bloq`: los que no se pueden prender todavía, para que el Dashboard diga por qué.
-    🧭 `pendientes`: los del /setup sin aprobar (`pendientes_setup()`): ésos no suman AUNQUE estén en el código."""
+    🧭 `pendientes`: los del /setup sin aprobar (`pendientes_setup()`): ésos no suman AUNQUE estén en el código.
+    🚪 En Tier 4 todo va apagado y los interruptores no mandan: lo elegido se queda guardado para cuando vuelva."""
     codigo = en_el_codigo() if codigo is None else codigo
     pendientes = pendientes_setup() if pendientes is None else pendientes
     out, bloq = {}, {}
     for sv, t in nivel.items():
         b = {k: k in PRESET.get(t, PRESET[3]) for k, _t in BENEFICIOS}
+        if t == RECONOCIDO:
+            out[sv] = b
+            continue
         if sv in PERFIL_FUERA:
             b['perfil'] = False
         for k, v in ((elegidos or {}).get(sv) or {}).items():
@@ -482,16 +501,91 @@ def sin(beneficio, guardado=None):
     g = guardado if guardado is not None else (_j('datos', 'niveles.json') or {})
     ben = g.get('beneficios')
     if not isinstance(ben, dict):
-        return {sv for sv, t in (g.get('niveles') or {}).items() if t == 3} if beneficio == 'competitivo' else set()
+        return {sv for sv, t in (g.get('niveles') or {}).items() if t == RECONOCIDO or (t == 3 and beneficio == 'competitivo')}
     return {sv for sv, b in ben.items() if isinstance(b, dict) and b.get(beneficio) is False}
 
 
-def guilds_sin(beneficio, servidores=None, guardado=None):
+# ── 🚪 EL TIER 4: LO QUE SE MUESTRA Y LO QUE SE CUENTA SON DOS PREGUNTAS (26/12/2026) ─────────────────────────────────────
+# `sin()` contesta «¿esto se muestra o se da HOY?», y para un Tier 4 es siempre no. Pero la puerta de las llaves, el Score
+# y los duelos de las ligas RECALCULAN la temporada entera en cada vuelta: con `sin()`, bajar a un servidor le sacaba a su
+# gente los puntos que ya había ganado. Ésos preguntan con `sin_contar()` (cómo contaba antes de bajar) y con `en_pausa()`
+# (¿este evento empezó mientras estaba en Tier 4?). Los dos salen de `pausas` de `datos/niveles.json`:
+#   {sigla: {'antes': {beneficio: bool}, 'tier': 3, 'tramos': [[desde, hasta | None], …]}}
+# ⚠️ `pausas` SE QUEDA cuando el servidor vuelve: sin sus tramos, lo leído mientras tanto sumaría de golpe.
+def reconocidos(guardado=None):
+    """🚪 Las siglas en Tier 4 (`datos/niveles.json`)."""
+    g = guardado if guardado is not None else (_j('datos', 'niveles.json') or {})
+    return {sv for sv, t in (g.get('niveles') or {}).items() if t == RECONOCIDO}
+
+
+def pausas_de(viejo, nivel, ahora):
+    """Las `pausas` de esta vuelta: abre la del que bajó a Tier 4 y cierra la del que volvió. `ahora`: `AAAA-MM-DDTHH:MM:SSZ`.
+    Uno que entra a la Liga directo en Tier 4 no tiene un antes: nada de lo suyo cuenta hasta que suba (desde `''`). Pura."""
+    out = json.loads(json.dumps((viejo or {}).get('pausas') or {}))
+    vn, vb = (viejo or {}).get('niveles') or {}, (viejo or {}).get('beneficios') or {}
+    for sv, t in nivel.items():
+        p = out.get(sv) or {}
+        tr = p.get('tramos') or []
+        abierta = bool(tr) and tr[-1][1] is None
+        if t == RECONOCIDO and not abierta:
+            era = vn.get(sv)
+            out[sv] = {'antes': dict(vb.get(sv) or {}) if era in DE_LA_LIGA else dict(p.get('antes') or {}),
+                       'tier': era if era in DE_LA_LIGA else p.get('tier'), 'tramos': tr + [[ahora if era else '', None]]}
+        elif t != RECONOCIDO and abierta:
+            tr[-1][1] = ahora
+    return out
+
+
+def sin_contar(beneficio, guardado=None):
+    """Como `sin()`, para lo que RECALCULA la temporada (`suma`, `competitivo`, `duelos`): un Tier 4 vale lo que valía antes
+    de bajar, así lo ya jugado se queda. Lo que empezó durante su Tier 4 lo saca `en_pausa()`."""
+    g = guardado if guardado is not None else (_j('datos', 'niveles.json') or {})
+    rec, pa = reconocidos(g), g.get('pausas') or {}
+    return (sin(beneficio, g) - rec) | {sv for sv in rec if ((pa.get(sv) or {}).get('antes') or {}).get(beneficio) is False}
+
+
+def sin_leer(beneficio, guardado=None):
+    """Como `sin()`, para el que LEE Discord (`calendario`, `ligas`): a un Tier 4 se le sigue leyendo todo —«más datos»—; lo
+    que se apaga es mostrarlo."""
+    g = guardado if guardado is not None else (_j('datos', 'niveles.json') or {})
+    return sin(beneficio, g) - reconocidos(g)
+
+
+def en_tramos(tramos, cuando):
+    """¿`cuando` cae en un tramo? Con hora se compara la hora (UTC); sólo con el día, el mismo día en que bajó o volvió
+    cuenta como afuera (se jugó siendo de la Liga). Sin fecha, no se sabe: `False`. Pura."""
+    c = str(cuando or '')[:19]
+    if len(c) < 10:
+        return False
+    n = 19 if len(c) == 19 else 10
+    for desde, hasta in tramos or ():
+        d = str(desde or '')[:n]
+        if (not d or (d <= c if n == 19 else d < c[:10])) and (hasta is None or c[:n] < str(hasta)[:n]):
+            return True
+    return False
+
+
+def en_pausa(sv, cuando, guardado=None):
+    """🚪 ¿Eso de `sv` empezó mientras estaba en Tier 4? No suma, tampoco cuando el servidor vuelve."""
+    g = guardado if guardado is not None else (_j('datos', 'niveles.json') or {})
+    return en_tramos(((g.get('pausas') or {}).get(sv) or {}).get('tramos'), cuando)
+
+
+def guilds_en_pausa(servidores=None, guardado=None):
+    """`{guild ID: tramos}` de los que están o estuvieron en Tier 4 (para la puerta de las llaves)."""
+    svs, g = _svs(servidores), guardado if guardado is not None else (_j('datos', 'niveles.json') or {})
+    return {str(svs[sv]['guild_id']): p['tramos'] for sv, p in (g.get('pausas') or {}).items()
+            if (p or {}).get('tramos') and (svs.get(sv) or {}).get('guild_id')}
+
+
+def guilds_sin(beneficio, servidores=None, guardado=None, contar=False):
     """Los guild ID de los servidores con ese beneficio apagado (para el lector de llaves: `suma`).
     🧭 Y los del /setup sin aprobar, para `suma`, `competitivo` y `duelos`, leídos de `servidores.json` y no de
-    `niveles.json`: si el ciclo se cortara después de darlo de alta y antes de escribir los niveles, igual no suma."""
+    `niveles.json`: si el ciclo se cortara después de darlo de alta y antes de escribir los niveles, igual no suma.
+    🚪 `contar`: con `sin_contar()`, para el que recalcula la temporada."""
     svs = servidores if servidores is not None else ((_j('datos', 'servidores.json') or {}).get('servidores') or {})
-    out = {str(svs[sv].get('guild_id')) for sv in sin(beneficio, guardado) if svs.get(sv, {}).get('guild_id')}
+    out = {str(svs[sv].get('guild_id')) for sv in (sin_contar if contar else sin)(beneficio, guardado)
+           if svs.get(sv, {}).get('guild_id')}
     if beneficio in PIDEN_CODIGO:
         out |= {str(svs[sv].get('guild_id')) for sv in pendientes_setup(svs) if svs[sv].get('guild_id')}
     return out
@@ -745,6 +839,10 @@ def medir(D, hoy, svs, nivel, miembros=None, desde=None):
         sin = (hoy - ult).days if ult else None
         m['miembros'] = (miembros or {}).get(sv)
         mide = mide_desde(t, (desde or {}).get(sv), arranque, hoy)
+        if t == RECONOCIDO:
+            # 🚪 lo que se le siguió leyendo en Tier 4, para el «volvió a tener eventos» de `recomendar()`
+            m['guardados'] = [sum(1 for s, d, q in D.get('pausa') or [] if s == sv and q == k and d and ini <= d < fin)
+                              for k in ('anuncio', 'llave')]
         rec, porque = ('casa', 'la casa de la Liga: no se evalúa como socio') if sv in CASA else recomendar(t, pts, m, sin, m8, mide)
         out.append({'sv': sv, 'nombre': (svs.get(sv) or {}).get('nombre') or sv, 'tier': t, 'puntos': pts,
                     'antes': pts0, 'compara': compara, 'compara_desde': compara_desde, 'partes': partes, 'm': m, 'm8': m8,
@@ -789,7 +887,8 @@ def alianza_bonus(alianzas, viejos, nuevos, hoy, previo=None):
     for t1, aliados in sorted((alianzas or {}).items()):
         for a in aliados or []:
             de, al = (viejos or {}).get(a), (nuevos or {}).get(a)
-            if de and al and al < de and not any(x.get('t1') == t1 and x.get('aliado') == a and x.get('a') == al for x in out):
+            # 🚪 volver de Tier 4 no es subir: es dejarlo como estaba
+            if de in DE_LA_LIGA and al and al < de and not any(x.get('t1') == t1 and x.get('aliado') == a and x.get('a') == al for x in out):
                 out.append({'t1': t1, 'aliado': a, 'de': de, 'a': al, 'dia': hoy.isoformat(), 'pases': ALIANZA_PASES})
     return out[-40:]
 
@@ -872,6 +971,13 @@ def recomendar(tier, pts, m, sin_jugar, m8=None, mide=None):
     no llegó (`mide_desde()`). Sin `m8` no se mide quedarse: es una medición que no está, no un «no llega».
     🔁 Hasta el 20/11/2026 un Tier 2 o 3 que no llegaba a lo que pide su tier salía «Bien» (FVS con 2 eventos de 4, FFS sin
     un evento en 4 semanas) mientras su panel decía «Te falta»: las dos pantallas tienen que decir lo mismo."""
+    if tier == RECONOCIDO:
+        # 🚪 no se le mide nada ni se recomienda subirlo cada semana: sólo se avisa si volvió a tener eventos
+        an, ll = m.get('guardados') or (0, 0)
+        if an or ll:
+            return 'volvio', 'volvió a tener eventos: %d %s y %d %s en 4 semanas' % (
+                an, 'anuncio' if an == 1 else 'anuncios', ll, 'llave' if ll == 1 else 'llaves')
+        return 'reconocido', 'se sigue leyendo; no suma ni sale en la página'
     gente = m.get('miembros')
     medido = m8 is not None
     m8 = m8 or {}
@@ -1283,7 +1389,16 @@ def datos():
             an[mid] = (a.get('servidor') or '', _dia(a.get('cuando')), bool(a.get('staff')))
     canc = [(x.get('sv') or '', _dia(x.get('t'))) for x in ((_j('datos', 'cancelados.json') or {}).get('eventos') or {}).values()]
     pro = [(x.get('sv') or '', _dia(x.get('t'))) for x in ((_j('datos', 'promos.json') or {}).get('items') or [])]
-    return {'estilos': (_j('datos', 'eventos_estilo.json') or {}).get('eventos') or {},
+    # 🚪 lo que se les siguió leyendo a los Tier 4: sus anuncios (`reconocidos`) y sus llaves (`pausa`)
+    niv = _j('datos', 'niveles.json') or {}
+    pau = []
+    if niv.get('pausas'):
+        pau = [(a.get('servidor') or '', _dia(a.get('cuando')), 'anuncio')
+               for a in (((_j('datos', 'anuncios.json') or {}).get('reconocidos') or {}).get('anuncios') or [])
+               if en_pausa(a.get('servidor') or '', a.get('cuando'), niv)]
+        pau += [(v.get('sv') or '', _dia(v.get('dia')), 'llave') for v in (_j('datos', 'llaves_sin_sumar.json') or {}).values()
+                if isinstance(v, dict) and v.get('pausa')]
+    return {'pausa': pau, 'estilos': (_j('datos', 'eventos_estilo.json') or {}).get('eventos') or {},
             'llaves': _j('datos', 'llaves_t1.json') or {}, 'ayudas': ayudas, 'anuncios': list(an.values()),
             'cancelados': canc, 'promos': pro, 'ligas': (_j('datos', 'ligas.json') or {}).get('ligas') or {}}
 
@@ -1464,20 +1579,27 @@ def correr(aplicar=False, ahora=None):
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ la retención no se midió (%s): los paneles van sin «a 7, 30 y 90 días»' % str(e)[:60])
     desde = desde_de(viejo.get('desde'), nivel, hoy)
-    filas = medir(D, hoy, svs, nivel, gente, desde)
+    # 🚪 los que bajaron a Tier 4 y los que volvieron (`pausas_de()`); el que volvió empieza su primer tramo de nuevo
+    pausas = pausas_de(viejo, nivel, (ahora or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    filas = medir(D, hoy, svs, nivel, gente, {sv: max(d, str(((pausas.get(sv) or {}).get('tramos') or [['', '']])[-1][1] or '')[:10])
+                                              for sv, d in desde.items()})
     # 🔥 quién juega seguido en cada uno, para el aviso de evento flojo (`frecuentes()`): sólo al objeto, con la fila
     try:
         import construir_padron as _PAD
         _idx = {_PAD.norm(x['raw']): str(x.get('discord_id') or '') for x in _PAD.cargar() if x.get('raw')}
         _fr = frecuentes(D.get('llaves'), hoy, lambda n: _idx.get(_PAD.norm(n), ''))
         for f in filas:
-            if _fr.get(f['sv']):
+            if _fr.get(f['sv']) and f['tier'] != RECONOCIDO:
                 f['frec'] = _fr[f['sv']]
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ los que juegan seguido no se armaron (%s): el aviso de evento flojo espera' % str(e)[:60])
     # 🎛️ los beneficios de cada uno van con su fila: el Dashboard dibuja los interruptores y el objeto filtra el panel
     for f in filas:
         f['ben'] = ben.get(f['sv']) or {}
+        if f['tier'] == RECONOCIDO:
+            # desde cuándo y qué era: el Dashboard lo dice en su caja
+            p4 = pausas.get(f['sv']) or {}
+            f['t4'] = {'desde': ((p4.get('tramos') or [['', None]])[-1][0] or '')[:10], 'era': p4.get('tier')}
         if bloq.get(f['sv']):
             f['bloq'] = bloq[f['sv']]
         if (svs.get(f['sv']) or {}).get('alta') == 'dashboard':
@@ -1498,9 +1620,9 @@ def correr(aplicar=False, ahora=None):
             c = DE_CADA_UNO.get(_norm(n))
             if c:
                 crews[_K(n)] = (c, noms.get(c, c))
-        socios = [sv for sv, t in nivel.items() if t in TIERS]
+        socios = [sv for sv, t in nivel.items() if t in DE_LA_LIGA]
         for f in filas:
-            if f['tier'] in TIERS:
+            if f['tier'] in DE_LA_LIGA:
                 f['panel'] = panel(D, hoy, f['sv'], ps, crews, socios)
                 f['panel']['subir'] = como_subir(f['tier'], f['puntos'], f.get('m'), f.get('m8'))
                 f['panel']['pide'] = pide(f['tier'], f.get('m'), f.get('m8'))
@@ -1523,7 +1645,8 @@ def correr(aplicar=False, ahora=None):
         print('   ⚠️ el panel de los socios no se armó (%s): el puntaje va igual' % str(e)[:80])
     if aplicar:
         nuevo = {'_leeme': 'El nivel de cada servidor de la Liga (Tier 1: suma al ranking; 2: sólo el calendario; 3: su '
-                           'página, sus ligas y sus eventos promocionados, sin sumar). Lo elige Dlx en el Dashboard; sin '
+                           'página, sus ligas y sus eventos promocionados, sin sumar; 4: sólo reconocido, se lee y no se '
+                           'muestra). Lo elige Dlx en el Dashboard; sin '
                            'elegir, el `tier` de datos/servidores.json, y si no, Tier 1. Lo escribe bot/tiers.py y lo leen '
                            'el lector de llaves y las ligas. El puntaje de cada uno NO va acá: va al Dashboard.',
                  'niveles': {sv: t for sv, t in sorted(nivel.items())},
@@ -1536,7 +1659,10 @@ def correr(aplicar=False, ahora=None):
                  # 🤝 los bonos de la Alianza (`alianza_bonus()`): +2 Pases al Tier 1 cuando su aliado sube
                  'alianza_bonus': alianza_bonus((aj or {}).get('alianzas'), viejo.get('niveles') or {}, nivel, hoy,
                                                 viejo.get('alianza_bonus'))}
-        if any(nuevo.get(k) != viejo.get(k) for k in ('niveles', 'beneficios', 'beneficios_elegidos', 'desde', 'alianza_bonus')):
+        # 🚪 cuándo bajó y volvió cada Tier 4, y qué tenía antes (`pausas_de()`): sólo si hubo alguno
+        if pausas:
+            nuevo['pausas'] = pausas
+        if any(nuevo.get(k) != viejo.get(k) for k in ('niveles', 'beneficios', 'beneficios_elegidos', 'desde', 'alianza_bonus', 'pausas')):
             with io.open(NIVELES, 'w', encoding='utf-8', newline='\n') as f:
                 json.dump(nuevo, f, ensure_ascii=False, indent=1)
             print('   🤝 los niveles cambiaron: %s' % ', '.join('%s %d' % kv for kv in sorted(nivel.items())))
@@ -1619,6 +1745,65 @@ def _self_check():
        and globals()['sin']('duelos', {'niveles': {'X': 3}}) == set()
        and globals()['sin']('competitivo', {'niveles': {'X': 3}}) == {'X'},
        'el Tier 2 prende lo mismo que el 1 menos el perfil del bot, y el 3 todo menos el Competitivo: sus ligas también son duelos')
+    # 🚪 el Tier 4: afuera todo apagado; lo de antes cuenta como contaba, lo de mientras tanto nunca; al volver, igual que antes
+    n3 = {'AAA': 1, 'BBB': 3, 'CCC': 1}
+    b3, _q = beneficios(n3, {'BBB': {'ligas': False}}, codigo={'AAA', 'BBB', 'CCC'}, pendientes=set())
+    v3 = {'niveles': n3, 'beneficios': b3}
+    n4 = dict(n3, BBB=4, NUE=4)
+    b4, q4 = beneficios(n4, {'BBB': {'ligas': False, 'panel': True}}, codigo={'AAA', 'BBB', 'CCC'}, pendientes=set())
+    p4 = pausas_de(v3, n4, '2026-12-26T20:00:00Z')
+    g4 = {'niveles': n4, 'beneficios': b4, 'pausas': p4}
+    ok(PRESET[4] == set() and not any(b4['BBB'].values()) and b4['AAA'] == b3['AAA'] and 'BBB' not in q4
+       and all({'BBB', 'NUE'} <= globals()['sin'](k, g4) for k, _t in BENEFICIOS) and reconocidos(g4) == {'BBB', 'NUE'},
+       'en Tier 4 está todo apagado, aunque tuviera un interruptor prendido')
+    ok(globals()['sin']('pagina', {'niveles': {'X': 4, 'Y': 3}}) == {'X'} and globals()['sin']('competitivo', {'niveles': {'X': 4, 'Y': 3}}) == {'X', 'Y'},
+       'y sin beneficios guardados, también')
+    ok(p4 == {'BBB': {'antes': b3['BBB'], 'tier': 3, 'tramos': [['2026-12-26T20:00:00Z', None]]},
+              'NUE': {'antes': {}, 'tier': None, 'tramos': [['', None]]}}
+       and sin_contar('suma', g4) == set() and sin_contar('competitivo', g4) == {'BBB'} and sin_contar('duelos', g4) == set()
+       and sin_contar('competitivo', v3) == globals()['sin']('competitivo', v3) and pausas_de(v3, n3, 'x') == {},
+       'lo ya jugado cuenta como contaba antes de bajar; sin nadie en Tier 4 no se guarda nada', str(p4))
+    ok(sin_leer('calendario', g4) == set() and sin_leer('ligas', v3) == {'BBB'}, 'a un Tier 4 se le sigue leyendo; al que tiene las ligas apagadas, no')
+    ok(not en_pausa('BBB', '2026-12-26T19:59:59+00:00', g4) and en_pausa('BBB', '2026-12-26T20:00:00+00:00', g4)
+       and not en_pausa('BBB', '2026-12-26', g4) and en_pausa('BBB', '2026-12-27', g4) and en_pausa('NUE', '2026-10-01', g4)
+       and not en_pausa('AAA', '2027-01-01', g4) and not en_pausa('BBB', '', g4), 'lo que empezó en Tier 4 no suma; lo de antes sí')
+    v5 = dict(v3, pausas=pausas_de(g4, n3, '2027-01-10T20:00:00Z'))
+    ok(v5['pausas']['BBB']['tramos'] == [['2026-12-26T20:00:00Z', '2027-01-10T20:00:00Z']] and en_pausa('BBB', '2027-01-10T19:00:00Z', v5)
+       and not en_pausa('BBB', '2027-01-10T20:00:00Z', v5) and sin_contar('competitivo', v5) == {'BBB'}
+       and beneficios(n3, {'BBB': {'ligas': False}}, codigo={'AAA', 'BBB', 'CCC'}, pendientes=set())[0] == b3,
+       'al volver, sus beneficios son los de antes y sólo cuenta lo que empieza desde entonces', str(v5['pausas']))
+    p6 = pausas_de(v5, n4, '2027-02-01T20:00:00Z')['BBB']
+    ok(len(p6['tramos']) == 2 and p6['tier'] == 3 and pausas_de(dict(g4, pausas=p4), n4, 'z') == p4,
+       'bajarlo otra vez suma un tramo; quedarse en Tier 4 no cambia nada')
+    # 🔗 y los que la usan: los anuncios aparte, la puerta de las llaves y las ligas como se ven desde afuera
+    import anuncios as AN
+    import ligas as LI
+    import llaves_a_entrada as LE
+    _a = [{'servidor': 'BBB', 'cuando': '2026-12-20T20:00:00+00:00'}, {'servidor': 'BBB', 'cuando': '2026-12-28T20:00:00+00:00'},
+          {'servidor': 'AAA', 'cuando': '2026-12-28T20:00:00+00:00'}]
+    _f, _o, _x = AN.apartar_reconocidos(_a, [], g4)
+    ok(_f == [_a[0], _a[2]] and _x == {'anuncios': [_a[1]]} and AN.apartar_reconocidos(_a, [], {'niveles': {'BBB': 3}})[::2] == (_a, {}),
+       'el anuncio nuevo de un Tier 4 se guarda aparte; el de antes y el de los demás siguen en la lista')
+    _h = [{'guild': '2', 'cuando': '2026-12-20T20:00:00+00:00', 'canal_id': '9', 'msg_id': '1', 'texto': ''},
+          {'guild': '2', 'cuando': '2026-12-28T20:00:00+00:00', 'canal_id': '9', 'msg_id': '2', 'texto': ''}]
+    _p = {'2': p4['BBB']['tramos']}
+    ok(LE.en_pausa(_h, _p) == {id(_h[1])} and not LE.en_pausa(_h, {}), 'la llave que empezó en Tier 4 no suma; la de antes sí')
+    _l = {'ligas': {'x': {'sv': 'BBB', 'flyer': 'f', 'batallas': [['1', '2026-12-20T20:00:00Z'], ['2', '2026-12-28T20:00:00Z']]},
+                    'y': {'sv': 'AAA', 'flyer': 'f', 'batallas': []}}}
+    _v = LI.hacia_afuera(_l, g4)['ligas']
+    ok([b[0] for b in _v['x']['batallas']] == ['1'] and _v['x'].get('_rec') and 'flyer' not in _v['x'] and _v['y'] == _l['ligas']['y']
+       and len(_l['ligas']['x']['batallas']) == 2 and LI.hacia_afuera(_l, {'niveles': {'BBB': 3}}) is _l,
+       'la liga de un Tier 4 muestra lo de antes y guarda todo')
+    ok(guilds_en_pausa({'BBB': {'guild_id': '2'}}, g4) == {'2': p4['BBB']['tramos']}
+       and guilds_sin('competitivo', svs, g4, contar=True) == {'2'} and guilds_sin('suma', svs, g4, contar=True) == set()
+       and guilds_sin('suma', svs, g4) == {'2'}, 'la puerta de las llaves pregunta por guild')
+    ok(recomendar(4, 90, {}, 1, {'eventos': 20, 'por_evento': 20})[0] == 'reconocido'
+       and recomendar(4, 0, {'guardados': [3, 1]}, None) == ('volvio', 'volvió a tener eventos: 3 anuncios y 1 llave en 4 semanas')
+       and pide(4, {}) == [] and como_subir(4, 90, {}) is None and mide_desde(4, '2026-12-01', None, dt.date(2026, 12, 26)) is None,
+       'a un Tier 4 no se le recomienda subir: a lo sumo se avisa que volvió a tener eventos')
+    ok(alianza_bonus({'AAA': ['BBB']}, {'BBB': 4}, {'BBB': 3}, dt.date(2027, 1, 10)) == [], 'volver de Tier 4 no paga la Alianza')
+    rg = reglas()
+    ok(set(rg['da']) == set(rg['sube']) | {'3'} == set(rg['rec']) == {'1', '2', '3'}, 'la página no nombra el Tier 4')
     # 🎛️ los beneficios y el alta
     bn, bq = beneficios({'AAA': 1, 'BBB': 3, 'CCC': 1}, {'BBB': {'ligas': False}, 'CCC': {'suma': True}}, codigo={'AAA', 'BBB'})
     ok(bn['AAA']['suma'] and bn['AAA']['competitivo'] and bn['BBB']['suma'] and not bn['BBB']['competitivo']

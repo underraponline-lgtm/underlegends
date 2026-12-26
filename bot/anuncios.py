@@ -1229,7 +1229,8 @@ def canales(s):
     # 🎛️ sin los que tienen apagado `calendario` en el Dashboard (`bot/tiers.py`, 20/10/2026): sus eventos no se promocionan
     try:
         import tiers as _TI
-        sin_cal = _TI.sin('calendario')
+        # 🚪 a los de Tier 4 se les sigue leyendo: `guardar()` los pone aparte (`reconocidos`)
+        sin_cal = _TI.sin_leer('calendario')
     except Exception:                                    # noqa: BLE001
         sin_cal = set()
     for cod, d in (svs.items() if isinstance(svs, dict) else []):
@@ -1658,6 +1659,25 @@ def es_inscripcion(txt):
 TOPE_INSCR = 4000
 
 
+def apartar_reconocidos(anuncios, oficiales, niveles=None):
+    """🚪 `(anuncios, oficiales, aparte)`: lo de los servidores en Tier 4 (26/12/2026) sale de las listas que lee todo lo
+    demás —calendario, campana, Publicaciones, historias, foros— y queda guardado aparte, en `reconocidos`. Sólo lo que
+    pasa DESDE que bajaron (`tiers.en_pausa()`, por la hora del evento): lo de antes se queda donde estaba, así su
+    historial se sigue viendo. `aparte` va vacío si no hay ninguno: el archivo queda igual que siempre."""
+    import cuando as CU
+    import tiers as TI
+    niveles = niveles if niveles is not None else (TI._j('datos', 'niveles.json') or {})
+    rec = TI.reconocidos(niveles)
+    if not rec:
+        return list(anuncios), list(oficiales or []), {}
+    fa = [a for a in anuncios if a.get('servidor') in rec
+          and TI.en_pausa(a['servidor'], CU.momento(a) or a.get('cuando'), niveles)]
+    fo = [o for o in oficiales or [] if o.get('servidor') in rec and TI.en_pausa(o['servidor'], o.get('cuando'), niveles)]
+    ya = {id(x) for x in fa + fo}
+    aparte = {k: v for k, v in (('anuncios', fa), ('oficiales', fo)) if v}
+    return [a for a in anuncios if id(a) not in ya], [o for o in oficiales or [] if id(o) not in ya], aparte
+
+
 def guardar(anuncios, inscr, oficiales=None):
     """Deja el cache en disco. **Las inscripciones se ACUMULAN.**
 
@@ -1745,13 +1765,19 @@ def guardar(anuncios, inscr, oficiales=None):
         # que se perdieron inscripciones
         print('   inscripciones: %d duplicada(s) unificada(s), %d '
               'guardadas' % (len(previas) - len(juntas), len(juntas)))
+    # 📢 los anuncios oficiales de cada servidor (ver `oficial_de()`): se juntan con los de antes
+    # ⚠️ «los de antes» hoy son ninguno: esto se llamaba con el archivo ya abierto para escribir, o sea vacío, y `cargar()` no
+    # traía nada. Se deja igual para no cambiar lo que sale en la página (visto el 26/12/2026; arreglarlo es otra decisión)
+    # 🚪 y lo de los Tier 4, aparte (`apartar_reconocidos()`)
+    anuncios, todos_of, aparte = apartar_reconocidos(anuncios, juntar_oficiales(oficiales, []))
+    if aparte:
+        print('   🚪 de servidores en Tier 4, guardados aparte: %s' % ' · '.join('%d %s' % (len(v), k) for k, v in aparte.items()))
     with io.open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'cuando': time.strftime('%Y-%m-%dT%H:%M:%S+00:00',
-                                           time.gmtime()),
-                   'anuncios': anuncios,
-                   # 📢 los anuncios oficiales de cada servidor (ver `oficial_de()`): se juntan con los de antes
-                   'oficiales': juntar_oficiales(oficiales, (cargar() or {}).get('oficiales')),
-                   'inscripciones': juntas[:TOPE_INSCR]},
+        json.dump(dict({'cuando': time.strftime('%Y-%m-%dT%H:%M:%S+00:00',
+                                                time.gmtime()),
+                        'anuncios': anuncios,
+                        'oficiales': todos_of,
+                        'inscripciones': juntas[:TOPE_INSCR]}, **({'reconocidos': aparte} if aparte else {})),
                   f, ensure_ascii=False, indent=1)
 
 
@@ -2193,7 +2219,8 @@ def main():
     # leer borraba de la web los eventos de ese servidor hasta la corrida
     # siguiente. Se quedan los de antes, sólo de ese servidor.
     if getattr(leer, 'fallaron', None):
-        previos = [a for a in (cargar() or {}).get('anuncios') or []
+        _cg = cargar() or {}
+        previos = [a for a in (_cg.get('anuncios') or []) + ((_cg.get('reconocidos') or {}).get('anuncios') or [])
                    if a.get('servidor') in leer.fallaron]
         anuncios += previos
         print('   ⚠️ sin leer: %s — quedan sus %d anuncio(s) de antes'

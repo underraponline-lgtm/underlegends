@@ -112,8 +112,13 @@ def socios(svs):
     """`{sv: fila}`: los socios de la Liga (confirmados y en la Liga), sin la Liga misma."""
     if not isinstance(svs, dict):
         return {}
+    try:
+        import tiers as TI
+        rec4 = TI.reconocidos()                          # 🚪 un Tier 4 no es socio hacia afuera (26/12/2026)
+    except Exception:                                    # noqa: BLE001
+        rec4 = set()
     return {sv: x for sv, x in svs.items()
-            if isinstance(x, dict) and x.get('confirmado') and x.get('en_la_liga') is not False and sv != LA_LIGA}
+            if isinstance(x, dict) and x.get('confirmado') and x.get('en_la_liga') is not False and sv != LA_LIGA and sv not in rec4}
 
 
 def handle_ig(x):

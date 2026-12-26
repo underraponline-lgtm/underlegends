@@ -124,6 +124,9 @@ def armar(sal, servidores=None, niveles=None, estado=estado_bot):
     for sv, x in sorted(svs.items()):
         if not isinstance(x, dict) or not x.get('confirmado') or not x.get('guild_id') or sv not in tier_de:
             continue
+        # 🚪 en Tier 4 no hay kit (`subir()` borra el que tenía); al volver sale con el mismo link: `codigo()` es del guild
+        if tier_de.get(sv) not in TI.DE_LA_LIGA:
+            continue
         gid = str(x['guild_id'])
         cod = codigo(gid, sal)
         bn = ben_de.get(sv) or {}
@@ -187,6 +190,8 @@ def _self_check():
     svs = {'FFA': {'nombre': 'Freestyle For All', 'guild_id': '111', 'confirmado': True, 'invitacion': 'https://discord.gg/x'},
            'XX': {'nombre': 'Sin confirmar', 'guild_id': '222'},
            'CEU': {'nombre': 'Ceuta', 'guild_id': '333', 'confirmado': True}}
+    ok(armar('s', servidores={'AAA': {'nombre': 'A', 'guild_id': '1', 'confirmado': True}}, niveles={'niveles': {'AAA': 4}},
+             estado=None)[0] == {}, 'uno en Tier 4 no tiene kit')
     nv = {'niveles': {'FFA': 1, 'CEU': 3}, 'beneficios': {'FFA': {'pagina': True, 'suma': True, 'competitivo': True},
                                                           'CEU': {'pagina': True, 'suma': True}}}
     est = {'111': {'en': True, 'admin': False, 'faltan': ['Gestionar apodos (el puesto en el apodo)'], 'arriba': 3},

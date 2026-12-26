@@ -68,8 +68,15 @@ def como_anuncios(anuncios=None, agenda=None):
         t = _ini(x)
         if t:
             reales.append((x.get('servidor'), t, _palabras(x.get('nombre')), str(x.get('nombre') or '').strip().lower()))
+    try:
+        import tiers as TI
+        rec4 = TI.reconocidos()                          # 🚪 lo agendado en un servidor en Tier 4 no va al calendario
+    except Exception:                                    # noqa: BLE001
+        rec4 = set()
     out = []
     for a in agenda:
+        if a.get('sv') in rec4:
+            continue
         ini = dt.datetime.fromtimestamp(a['ini'] / 1000, dt.timezone.utc).replace(tzinfo=None)
         pa, na = _palabras(a['nombre']), a['nombre'].strip().lower()
         if any(sv == a['sv'] and abs((t - ini).total_seconds()) <= MISMO_H * 3600 and (n == na or (pa & p))

@@ -647,7 +647,11 @@ def armar():
         # cargada como #586): mismo nombre, servidor y fecha que una cargada
         _cargadas = {l for _r in regs.values() if isinstance(_r, dict) for l in _r.get('links') or []}
         _mismo = {(_LW.clave_nombre(_r.get('nombre')), _r.get('sv'), _r.get('fecha')) for _r in regs.values() if isinstance(_r, dict)}
+        # 🚪 las de un servidor en Tier 4 se guardan y no se muestran (`pausa`, `llaves_a_entrada.para_ver()`)
+        _r4 = _rec4()
         for _k, _v in (_json('datos', 'llaves_sin_sumar.json') or {}).items():
+            if isinstance(_v, dict) and _v.get('pausa') and _v.get('sv') in _r4:
+                continue
             if (not _k.startswith('_') and isinstance(_v, dict) and _k not in regs
                     and not _cargadas & set(_v.get('links') or [])
                     and (_LW.clave_nombre(_v.get('nombre')), _v.get('sv'), _v.get('fecha')) not in _mismo):
@@ -878,6 +882,8 @@ def armar():
         # ⚠️ con `todos`, no con la tabla (revisión del 04/11/2026): cortados en 200, FRZ y FVS salían «esperando su primer
         # evento» con 8 y 5 jugadores, Snake Rap con 6 de 49 y Argentina con 54 de 141
         'svs': _servidores(todos),
+        # 🚪 «También los conocemos» (Tier 4, 26/12/2026): sólo si hay alguno
+        **({'tambien': _tambien()} if _rec4() else {}),
         # 🏅 lo que pide y da cada tier (19/11/2026), para que la página lo lea en vez de escribirlo: sale de las constantes
         # de `bot/tiers.py`, así cambia solo cuando cambian las reglas. ~140 bytes comprimidos
         'tiers_reglas': _tiers_reglas(),
@@ -1657,8 +1663,9 @@ def _feed(tope=16, por_sv=2):
     """
     svs = ((_json('datos', 'servidores.json') or {}).get('servidores') or {})
     out = []
+    rec4 = _rec4()
     for sv, x in svs.items():
-        if x.get('confirmado') and x.get('youtube_id'):
+        if x.get('confirmado') and x.get('youtube_id') and sv not in rec4:
             # 📺 LOS DOS MÁS NUEVOS DE CADA UNO, no los nueve más nuevos de toda la Liga (13/10/2026): con nueve, el que
             # sube mucho tapaba a los demás —esa tarde eran DRA 3, FFS 3, SR 2 y FFA 1—, y Socios muestra el último
             # de cada socio («Lo que publican», Dlx: «promocionamos los eventos pero también lo que se publica de las
@@ -1962,7 +1969,8 @@ def _comunidad():
     c = _json('datos', 'comunidad.json') or {}
     if c.get('personas'):
         out['personas'] = int(c['personas'])
-        out['servidores'] = len(c.get('servidores') or [])
+        # 🚪 sin los de Tier 4 (26/12/2026): no se cuentan entre los de la Liga
+        out['servidores'] = len([s for s in c.get('servidores') or [] if s not in _rec4()])
     try:
         _sh = os.path.join(BASE, 'sheet')
         if _sh not in sys.path:
@@ -3654,6 +3662,31 @@ def icono_cdn(sv, tam=256, iconos=None):
     return 'https://cdn.discordapp.com/icons/%s.png?size=%d' % (ico, tam)
 
 
+def _rec4():
+    """🚪 Los servidores en Tier 4 (`tiers.reconocidos()`, 26/12/2026); vacío si no se puede leer."""
+    try:
+        import tiers as TI
+        return TI.reconocidos()
+    except Exception:                                    # noqa: BLE001
+        return set()
+
+
+def _tambien():
+    """🚪 «También los conocemos»: los servidores en Tier 4, `[{sv, sigla, nombre, logo}]` en orden de nombre. Ni tier, ni
+    invitación, ni redes: la página muestra el logo y el nombre, nada más."""
+    svs = (_json('datos', 'servidores.json') or {}).get('servidores') or {}
+    out = []
+    for sv in _rec4():
+        x = svs.get(sv) or {}
+        a = {'sv': sv, 'sigla': x.get('sigla') or sv, 'nombre': x.get('nombre') or sv}
+        if os.path.exists(os.path.join(SCR, 'paginas', 'logos', sv.lower() + '.webp')):
+            a['logo'] = 'logos/%s.webp' % sv.lower()
+        elif icono_cdn(sv):
+            a['logo'] = icono_cdn(sv)
+        out.append(a)
+    return sorted(out, key=lambda a: a['nombre'].lower())
+
+
 def _servidores(gente):
     """Los servidores confirmados de la Liga, con su gente en la T1.
 
@@ -3719,14 +3752,20 @@ def _servidores(gente):
     try:
         import tiers as _TI
         _niv = _json('datos', 'niveles.json') or {}
-        nivel = {k: v for k, v in (_niv.get('niveles') or {}).items() if v in _TI.TIERS}
+        nivel = {k: v for k, v in (_niv.get('niveles') or {}).items() if v in _TI.DE_LA_LIGA}
         sin_t, sin_c, min_solo = _TI.sin('suma', _niv), _TI.sin('competitivo', _niv), _TI.MIN_SOLO_TEMPORADA
     except Exception:                                    # noqa: BLE001
         pass
     out = []
+    # 🚪 uno en Tier 4 sale de acá, salvo que tenga gente o eventos de esta temporada: lo jugado sigue con su nombre, su
+    # color y su logo, y nada más (sin tier, sin redes, sin invitación). La página cuenta socios por `tier`
+    rec4 = _rec4()
+    _todos = ((_json('datos', 'servidores.json') or {}).get('servidores') or {}) if rec4 else {}
     for sv in list(svs) + [s for s in acc if s not in svs]:
         a = acc.get(sv) or {'sv': sv, 'n': 0, 'no': 0, 'pts': 0, 'ev': 0}
         x = svs.get(sv) or {}
+        if sv in rec4:
+            x = {k: (_todos.get(sv) or {}).get(k) for k in ('nombre', 'sigla')}
         a['color'] = col.get(sv, '#7E8B89')
         a['est'] = int(est.get(sv) or 0)
         a['nombre'] = x.get('nombre') or sv
@@ -5388,8 +5427,12 @@ def _self_check():
     # 🔑 LOS NUEVE SERVIDORES, con o sin gente en la T1, y cada uno con su
     # nombre y su logo. Ver `_servidores()`.
     _svs = {k: v for k, v in ((_json('datos', 'servidores.json') or {})
-                              .get('servidores') or {}).items() if v.get('confirmado')}
+                              .get('servidores') or {}).items() if v.get('confirmado') and k not in _rec4()}
     _ps = {s['sv']: s for s in p.get('svs') or []}
+    # 🚪 los de Tier 4: en su fila chica y sin nada de socio en la otra (26/12/2026)
+    ok({x['sv'] for x in p.get('tambien') or []} == _rec4()
+       and not [s for s in _rec4() if set(_ps.get(s) or {}) & {'tier', 'cu', 'redes', 'desc', 'miembros'} or (_ps.get(s) or {}).get('invita')],
+       'los de Tier 4, sólo en «También los conocemos» (%d) y sin tier ni invitación' % len(_rec4()))
     ok(set(_svs) <= set(_ps), 'están los %d servidores confirmados  (%d)'
        % (len(_svs), len(_ps)))
     _de_mas = [s for s in _ps if s not in _svs and not _ps[s].get('n')]

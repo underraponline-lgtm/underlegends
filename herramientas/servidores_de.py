@@ -340,7 +340,13 @@ def main():
     # ya están acá, así que la cuenta de verdad no cuesta ni un pedido más.
     #
     # ⚠️ SÓLO EL NÚMERO VA AL REPO, que es público: las listas no son nuestras.
-    todas = set().union(*dentro.values()) if dentro else set()
+    # 🚪 los de Tier 4 (26/12/2026) se bajan igual —de ahí salen los nombres y las cuentas— pero no entran a ese número
+    try:
+        import tiers as TI
+        rec = TI.reconocidos()
+    except Exception:                                    # noqa: BLE001
+        rec = set()
+    todas = set().union(*(v for k, v in dentro.items() if k not in rec)) if dentro else set()
     print('\npersonas distintas en los %d: %d (sumando serían %d)'
           % (len(GUILDS), len(todas), sum(len(v) for v in dentro.values())))
 
@@ -351,7 +357,7 @@ def main():
                                  'Liga (sin bots). Lo escribe herramientas/servidores_de.py '
                                  'en cada corrida; lo muestra «La Liga hoy».',
                        'personas': len(todas),
-                       'servidores': [sv for sv, _ in GUILDS]},
+                       'servidores': [sv for sv, _ in GUILDS if sv not in rec]},
                       f, ensure_ascii=False, indent=1)
         json.dump(mapa, io.open(SALIDA, 'w', encoding='utf-8', newline='\n'),
                   ensure_ascii=False, indent=0, sort_keys=True)

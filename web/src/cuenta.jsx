@@ -1023,9 +1023,10 @@ function VideosCaja({ dc }) {
 export function ServidorCaja({ liga, dc, paso }) {
   const est = useCuentaEst();
   useEffect(() => { if (dc && W.pedirMiServidor) W.pedirMiServidor(); }, [dc && dc.id]);
-  const svs = Object.values(liga.svs || {});
-  if (!dc || !svs.length) return null;
   const M = est.MISV || {};
+  // sólo los socios de hoy, y el tuyo aunque ya no lo sea
+  const svs = Object.values(liga.svs || {}).filter((s) => s.tier || s.sv === M.sv);
+  if (!dc || !svs.length) return null;
   const e = est.MISV_EST || {};
   const hasta = M.libre_hasta && W.fmtFecha ? W.fmtFecha(new Date(M.libre_hasta - 60000).toISOString(), { day: 'numeric', month: 'long' }) : '';
   const nota = !est.MISV ? 'Cargando…'

@@ -1215,7 +1215,14 @@ function CompararSemanas({ S, uso, liga }) {
 // ── 🤝 LOS TIERS (Dlx, 18/10/2026: «3 tier levels of association… el sistema recomienda y muestra qué tan bien los
 // servidores han hecho su trabajo»). Cada servidor con su nivel —que se elige acá: ajuste `tiers`, el ciclo lo copia a
 // datos/niveles.json—, su puntaje de las últimas 4 semanas y lo que recomienda `bot/tiers.py`. El puntaje no sale de acá
-const TIER_QUE = { 1: 'Temporada y Competitivo, todo', 2: 'todo menos «Unirme a los Tier 1» y el perfil del bot', 3: 'su página, sus ligas (como duelos) y la Temporada' };
+const TIER_QUE = { 1: 'Temporada y Competitivo, todo', 2: 'todo menos «Unirme a los Tier 1» y el perfil del bot', 3: 'su página, sus ligas (como duelos) y la Temporada',
+  4: 'sale de la Liga hacia afuera y se sigue leyendo por dentro' };
+// 🚪 EL TIER 4 (26/12/2026, Dlx: «sería como reconocimiento… más control, más datos»): qué pierde y qué sigue. Una copia en
+// palabras de lo que hace `RECONOCIDO` de bot/tiers.py: si cambia allá, cambia acá
+const T4 = 4;
+const tierOp = (t) => 'Tier ' + t + (t === T4 ? ' · sólo reconocido' : '');
+const T4_PIERDE = 'los puntos, el Competitivo y los duelos; el calendario, la campana y las Publicaciones de sus eventos; sus ligas, el panel de su dueño, el perfil del bot, los MES AWARDS, el kit y la invitación';
+const T4_SIGUE = 'el bot adentro, guardando sus anuncios, sus llaves, su gente y quién estuvo. Lo que alguien ya ganó ahí no se toca, y en Socios queda en «También los conocemos»';
 // 👥 los miembros que se recomiendan en cada tier: una copia de `RECOMENDADO` de bot/tiers.py (19/11/2026). No es requisito
 const MIEMBROS_REC = { 1: 1000, 2: 500, 3: 100 };
 // 🎛️ los beneficios de cada servidor (Dlx, 20/10/2026: «qué beneficio dar que no, qué tier, a cada servidor nuevo»). El
@@ -1228,9 +1235,21 @@ const BENEF = [['pagina', 'Su página en Socios'], ['calendario', 'Sus eventos (
 // 🏆 todos los socios suman a la Temporada desde el 26/10/2026; el Competitivo, el Tier 1 y desde el 19/11/2026 también el 2
 // (bot/tiers.py `PRESET`: si se cambia uno, se cambia el otro)
 const PRESET = { 1: ['pagina', 'calendario', 'ligas', 'panel', 'suma', 'competitivo', 'duelos', 'perfil'],
-  2: ['pagina', 'calendario', 'ligas', 'panel', 'suma', 'competitivo', 'duelos'], 3: ['pagina', 'calendario', 'ligas', 'panel', 'suma'] };
+  2: ['pagina', 'calendario', 'ligas', 'panel', 'suma', 'competitivo', 'duelos'], 3: ['pagina', 'calendario', 'ligas', 'panel', 'suma'], 4: [] };
 
 function Beneficios({ x, tier, aj, hacer, ocup }) {
+  // 🚪 un Tier 4 no tiene ninguno: en vez de los interruptores, qué pierde y qué sigue. Lo elegido queda guardado y vuelve al subirlo
+  if (tier === T4) {
+    const t4 = x.t4 || {};
+    return (
+      <div className="ti-ben ti-t4">
+        <p><b>Pierde</b> {T4_PIERDE}.</p>
+        <p><b>Sigue</b> {T4_SIGUE}.</p>
+        <p><b>Si lo vuelves a subir</b>, todo queda como estaba y empieza a contar desde ese día: lo que hizo mientras tanto no suma solo.</p>
+        {t4.desde ? <small>En Tier 4 desde el {corto(t4.desde)}{t4.era ? ' · era Tier ' + t4.era : ''}</small> : null}
+      </div>
+    );
+  }
   const mios = (aj.beneficios || {})[x.sv] || {};
   const bloq = x.bloq || [];
   const val = (b) => (bloq.includes(b) ? false : b in mios ? mios[b] : (x.ben && b in x.ben ? x.ben[b] : PRESET[tier].includes(b)));
@@ -1345,7 +1364,7 @@ function SumarServidor({ T, aj, hacer, ocup }) {
     const nuevo = { n: f.n.trim(), g: f.g.trim(), t: f.t, c: Date.now() };
     if (f.tag.trim()) nuevo.tag = f.tag.trim().toUpperCase();
     const bien = await hacer('altas', Object.assign({}, aj.altas || {}, { [sv]: nuevo }),
-      sv + ' entra en la próxima vuelta del ciclo, como Tier ' + f.t + '. Si el bot está adentro, también su invitación.');
+      sv + ' entra en la próxima vuelta del ciclo, como ' + tierOp(f.t) + '.' + (f.t === T4 ? '' : ' Si el bot está adentro, también su invitación.'));
     if (bien) setF({ sv: '', n: '', g: '', t: 3, tag: '' });
     return null;
   };
@@ -1372,7 +1391,7 @@ function SumarServidor({ T, aj, hacer, ocup }) {
         <input value={f.n} onChange={set('n')} placeholder="Nombre" maxLength={60} aria-label="Nombre" />
         <input value={f.g} onChange={set('g')} placeholder="ID del servidor de Discord" inputMode="numeric" aria-label="ID del servidor" />
         <input value={f.tag} onChange={set('tag')} placeholder="Etiqueta (opcional)" maxLength={24} aria-label="Etiqueta" />
-        <select value={f.t} onChange={set('t')} aria-label="Tier">{[1, 2, 3].map((t) => <option key={t} value={t}>Tier {t}</option>)}</select>
+        <select value={f.t} onChange={set('t')} aria-label="Tier">{[1, 2, 3, T4].map((t) => <option key={t} value={t}>{tierOp(t)}</option>)}</select>
         <button type="submit" className="btn verde chico" disabled={ocup}>Sumar</button>
       </div>
       <small>Entra confirmado y con lo que da su tier; después le cambias los beneficios en su caja. Sumar al ranking pide sumarlo al
@@ -1492,7 +1511,8 @@ function SetupNuevos({ lista, aj, hacer, ocup }) {
     </div>
   );
 }
-const REC = { bien: ['✅', 'Bien'], subir: ['⬆️', 'Puede subir'], revisar: ['⚠️', 'Revisar'], casa: ['🏠', 'La casa'] };
+const REC = { bien: ['✅', 'Bien'], subir: ['⬆️', 'Puede subir'], revisar: ['⚠️', 'Revisar'], casa: ['🏠', 'La casa'],
+  reconocido: ['🤝', 'Sólo reconocido'], volvio: ['👀', 'Volvió a tener eventos'] };
 const PARTES = [['actividad', 'Actividad', 35], ['alcance', 'Alcance', 25], ['calidad', 'Calidad', 25], ['comunidad', 'Comunidad', 15]];
 
 /** 👑 El dueño de un socio para su panel (`#/socio`): el de Discord, que lee el ciclo, o el que pongas acá, que manda. */
@@ -1575,7 +1595,7 @@ function TierCaja({ x, liga, tier, cambiar, ocup, i, aj, hacer }) {
         <span><b>{x.nombre}</b><small>{siglaDe(x.sv)}</small></span>
         <label className="ti-sel"><span className="rk-sr">El tier de {x.nombre}</span>
           <select value={tier} disabled={ocup} onChange={(e) => cambiar(x.sv, Number(e.target.value))}>
-            {[1, 2, 3].map((t) => <option key={t} value={t}>Tier {t}</option>)}
+            {[1, 2, 3, T4].map((t) => <option key={t} value={t}>{tierOp(t)}</option>)}
           </select></label>
       </header>
       <p className="ti-que">Tier {tier}: {TIER_QUE[tier]}</p>
@@ -1594,7 +1614,7 @@ function TierCaja({ x, liga, tier, cambiar, ocup, i, aj, hacer }) {
       {/* con la lista de abajo, el porqué de «no llega» va corto: el detalle está una línea más abajo */}
       <p className="ti-rec"><span>{ic} {et}</span> {((x.panel || {}).pide || []).length ? String(x.porque || '').replace(/^(no llega a lo que pide Tier \d+):.*$/, '$1') : x.porque}</p>
       {/* 📋 lo que pide su tier para quedarse, fila por fila: lo mismo que «En el aire» de su cabina (`pide()` de bot/tiers.py) */}
-      {((x.panel || {}).pide || []).length ? (
+      {tier !== T4 && ((x.panel || {}).pide || []).length ? (
         <div className="ti-pide">
           <small>Para quedarse en Tier {x.tier}{x.mide_desde ? ' · recién llegó: se mide desde el ' + corto(x.mide_desde) : ''}</small>
           <ul>{x.panel.pide.map(([q, c, si, cuenta]) => <li key={q} className={si ? 'ok' : x.mide_desde || cuenta ? '' : 'no'}><b>{si ? 'Hecho' : x.mide_desde || cuenta ? 'Va' : 'Falta'}</b> {q} · {c}{cuenta && !si ? ' · cuenta desde el ' + corto(cuenta) : ''}</li>)}</ul>
@@ -1602,7 +1622,7 @@ function TierCaja({ x, liga, tier, cambiar, ocup, i, aj, hacer }) {
       ) : null}
       {tier === 1 ? <PasesT1 x={x} liga={liga} aj={aj} hacer={hacer} ocup={ocup} /> : null}
       <Beneficios x={x} tier={tier} aj={aj} hacer={hacer} ocup={ocup} />
-      <DuenoSocio x={x} aj={aj} hacer={hacer} ocup={ocup} />
+      {tier === T4 ? null : <DuenoSocio x={x} aj={aj} hacer={hacer} ocup={ocup} />}
     </article>
   );
 }
@@ -1612,7 +1632,7 @@ function Tiers({ T, aj, hacer, ocup, msg, liga }) {
   const elegidos = aj.tiers || {};
   const tierDe = (x) => elegidos[x.sv] || x.tier || 1;
   const cambiar = (sv, t) => hacer('tiers', Object.assign({}, elegidos, { [sv]: t }),
-    siglaDe(sv) + ' pasa a Tier ' + t + '. El ciclo lo aplica en su próxima vuelta' + (t === 3 ? ': deja de contar para el Competitivo.' : ': cuenta para la Temporada y el Competitivo.'));
+    siglaDe(sv) + ' pasa a Tier ' + t + '. El ciclo lo aplica en su próxima vuelta' + (t === T4 ? ': sólo reconocido.' : t === 3 ? ': deja de contar para el Competitivo.' : ': cuenta para la Temporada y el Competitivo.'));
   return (
     <div className="ti">
       <p className="db-tx">Las últimas {T.semanas || 4} semanas. El puntaje recomienda; <b>el nivel lo eliges tú</b>. Tier 1 suma a la Temporada y
@@ -6087,12 +6107,13 @@ function ListaServidores({ T, aj, chat }) {
   const sinBot = filas.filter((x) => x.bot === false);
   const randoms = guilds.length ? guilds.filter((x) => !x.sv) : ((T && T.sin_liga) || []);
   const ve = (campos) => contiene(campos, q);
-  const tiers = [1, 2, 3].map((t) => [t, filas.filter((x) => x.tier === t && ve([x.sv, siglaDe(x.sv), x.nombre, x.g]))]);
+  const nRec = filas.filter((x) => x.tier === T4).length;
+  const tiers = (nRec ? [1, 2, 3, T4] : [1, 2, 3]).map((t) => [t, filas.filter((x) => x.tier === t && ve([x.sv, siglaDe(x.sv), x.nombre, x.g]))]);
   const nGuilds = guilds.filter((x) => ve([x.n, x.g, x.sv, x.sv ? siglaDe(x.sv) : '', x.ids]));
   return (
     <div className="dz-lsv">
       <p className="db-tx">
-        El bot está en <b>{guilds.length || '¿?'}</b> servidores: <b>{guilds.length ? guilds.length - randoms.length : filas.length}</b> socios
+        El bot está en <b>{guilds.length || '¿?'}</b> servidores: <b>{(guilds.length ? guilds.length - randoms.length : filas.length) - nRec}</b> socios{nRec ? <>, <b>{nRec}</b> sólo {nRec === 1 ? 'reconocido' : 'reconocidos'}</> : null}{' '}
         y <b>{randoms.length}</b> que no son socios.{sinBot.length ? <> <span className="db-est ojo">Sin el bot: {sinBot.map((x) => siglaDe(x.sv)).join(', ')}</span></> : null}
       </p>
       <label className="db-buscar"><Ico n="buscar" t={16} />
@@ -6102,7 +6123,7 @@ function ListaServidores({ T, aj, chat }) {
         <thead><tr><th scope="col">Sigla</th><th scope="col">Servidor</th><th scope="col">Bot</th><th scope="col">Graba</th><th scope="col">VS en vivo</th><th scope="col">Le falta</th></tr></thead>
         {tiers.map(([t, xs]) => (
           <tbody key={t}>
-            <tr><th scope="rowgroup" colSpan={6}>Tier {t} · {xs.length}</th></tr>
+            <tr><th scope="rowgroup" colSpan={6}>{tierOp(t)} · {xs.length}</th></tr>
             {xs.map((x) => (
               <tr key={x.sv}>
                 <td><b>{siglaDe(x.sv)}</b></td>
@@ -6143,6 +6164,9 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
   // Hasta el 19/11/2026 se confirmaba al bajar de Tier 1, cuando el Tier 2 no contaba
   // (y el texto decía «dejan de sumar», que no era cierto desde el 26/10: todos suman a la Temporada)
   const [bajar, setBajar] = useState(null);
+  // la confirmación sale debajo de la tabla: se trae a la vista, que con veinte filas no se veía
+  const bajarRef = useRef(null);
+  useEffect(() => { const e = bajarRef.current; if (bajar && e && e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }); }, [bajar]);
   // la ficha, al costado: se cierra con Esc
   useEffect(() => {
     if (!ficha) return undefined;
@@ -6172,7 +6196,13 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
   const cambiarAviso = (sv, v) => { const n = Object.assign({}, porSv); if (v) n[sv] = v; else delete n[sv]; return hacer('aviso_evento', { sv: n, resto: ae.resto || '' }, siglaDe(sv) + ': vale desde el próximo evento.'); };
   const cambiarMult = (sv, x) => hacer('multiplicadores', { semana: m.id, sv: Object.assign({}, ref, { [sv]: x }) }, siglaDe(sv) + ' pasa a ' + mult(x) + ': entra en la próxima vuelta del ciclo.');
   const cambiarTier = (sv, t) => hacer('tiers', Object.assign({}, elegidos, { [sv]: t }),
-    siglaDe(sv) + ' pasa a Tier ' + t + (t === 1 ? ': vuelve a sumar al ranking.' : ': sus llaves dejan de sumar.'));
+    siglaDe(sv) + ' pasa a Tier ' + t + (t === T4 ? ': sólo reconocido desde la próxima vuelta del ciclo.' : t === 3 ? ': sus llaves dejan de contar para el Competitivo.'
+      : ': sus llaves suman al ranking.') + (tierDe(sv) === T4 && t !== T4 ? ' Cuenta desde ahora: lo que hizo en Tier 4 no suma solo.' : ''));
+  // 🛑 lo que saca algo se confirma: pasar a Tier 3 y, desde el 26/12/2026, a Tier 4 (desde la tabla o desde la ficha)
+  const pedirTier = (sv, n) => {
+    const t = tierDe(sv);
+    if ((n === 3 && t !== 3 && t !== T4) || (n === T4 && t !== T4)) { setFicha(''); setBajar([sv, n]); } else { setBajar(null); cambiarTier(sv, n); }
+  };
   const xFicha = tiersT.find((y) => y.sv === ficha);
   // 🔤 las siglas que ya se usan (como sigla o como código), para que no se repita una
   const usadasSig = new Set(svs.flatMap((x) => [x, siglaDe(x)]).map((x) => String(x).toUpperCase()));
@@ -6202,12 +6232,12 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
                 <tr className={ficha === sv ? 'on' : ''}>
                   <th scope="row"><span className="dz-svt-n"><img alt="" src={liga.logo(sv)} /><b>{siglaDe(sv)}</b><i className={prendido(sv) ? 'ok' : ''} title={prendido(sv) ? 'el bot habla ahí' : 'el bot no habla ahí'} />
                     {/* 📋 lo que recomienda el ciclo, en la fila: «Revisar» si no llega a lo que pide su tier, «Puede subir» si llega al de arriba */}
-                    {xT && (xT.rec === 'revisar' || xT.rec === 'subir') ? <em className={'dz-svt-rec rec-' + xT.rec} title={xT.porque}>{xT.rec === 'revisar' ? 'Revisar' : 'Puede subir'}</em> : null}</span></th>
+                    {xT && ['revisar', 'subir', 'volvio'].includes(xT.rec) ? <em className={'dz-svt-rec rec-' + xT.rec} title={xT.porque}>{xT.rec === 'revisar' ? 'Revisar' : xT.rec === 'volvio' ? 'Volvió a tener eventos' : 'Puede subir'}</em> : null}</span></th>
                   <td data-t="Sigla"><SiglaEdit sv={sv} pedida={(aj.siglas || {})[sv]} usadas={usadasSig} ocup={ocup}
                     guardar={(s) => hacer('siglas', Object.assign({}, aj.siglas || {}, { [sv]: s }), siglaDe(sv) + ' se va a leer ' + s + ': entra en la próxima vuelta del ciclo.')} /></td>
                   <td data-t="Tier"><select aria-label={'El tier de ' + siglaDe(sv)} value={bajar && bajar[0] === sv ? String(bajar[1]) : t ? String(t) : ''} disabled={ocup}
-                    onChange={(e) => { const n = Number(e.target.value); if (t !== 3 && n === 3) setBajar([sv, n]); else { setBajar(null); cambiarTier(sv, n); } }}>
-                    {!t ? <option value="">—</option> : null}{[1, 2, 3].map((n) => <option key={n} value={String(n)}>Tier {n}</option>)}</select></td>
+                    onChange={(e) => pedirTier(sv, Number(e.target.value))}>
+                    {!t ? <option value="">—</option> : null}{[1, 2, 3, T4].map((n) => <option key={n} value={String(n)}>{tierOp(n)}</option>)}</select></td>
                   {m.id ? <td data-t="Multiplicador"><select aria-label={'El multiplicador de ' + siglaDe(sv)} value={String(vm)} disabled={ocup} onChange={(e) => cambiarMult(sv, Number(e.target.value))}>
                     {ops.map((x) => <option key={x} value={String(x)}>{mult(x)}</option>)}</select></td> : null}
                   <td data-t="Bot en vivo"><select aria-label={'El bot en vivo en ' + siglaDe(sv)} value={dash[sv] === true ? 'si' : dash[sv] === false ? 'no' : ''} disabled={ocup}
@@ -6243,8 +6273,13 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
       </div>
       {/* la ficha va abajo de la tabla y no adentro: adentro heredaba el ancho de las nueve columnas y quedaba corrida de costado */}
       {bajar ? (
-        <div className="dz-freno" role="alert">
-          <p><b>{siglaDe(bajar[0])} pasa a Tier {bajar[1]}</b>: sus llaves dejan de contar para el Competitivo y los duelos desde la próxima vuelta del ciclo (siguen sumando a la Temporada, con 8 participantes o más){(origen || {})[bajar[0]] ? ' (ahí debutaron ' + num(origen[bajar[0]][0]) + ' personas esta temporada)' : ''}.</p>
+        <div className="dz-freno" role="alert" ref={bajarRef}>
+          {bajar[1] === T4 ? <>
+            <p><b>{siglaDe(bajar[0])} pasa a Tier 4, sólo reconocido</b>, desde la próxima vuelta del ciclo.</p>
+            <p><b>Pierde</b> {T4_PIERDE}.</p>
+            <p><b>Sigue</b> {T4_SIGUE}.</p>
+            <p>Se puede volver atrás: queda como estaba y empieza a contar desde ese día.</p>
+          </> : <p><b>{siglaDe(bajar[0])} pasa a Tier {bajar[1]}</b>: sus llaves dejan de contar para el Competitivo y los duelos desde la próxima vuelta del ciclo (siguen sumando a la Temporada, con 8 participantes o más){(origen || {})[bajar[0]] ? ' (ahí debutaron ' + num(origen[bajar[0]][0]) + ' personas esta temporada)' : ''}.</p>}
           <div className="dz-freno-f">
             <button type="button" className="btn verde chico" disabled={ocup} onClick={() => { cambiarTier(bajar[0], bajar[1]); setBajar(null); }}>Sí, pasarlo a Tier {bajar[1]}</button>
             <button type="button" className="dz-lnk" onClick={() => setBajar(null)}>Cancelar</button>
@@ -6260,7 +6295,7 @@ function ServidoresTabla({ liga, aj, hacer, ocup, chat, T, origen }) {
               <p className="dz-origen">De la gente que <b>debutó en {siglaDe(ficha)}</b> esta temporada, <b>{num(origen[ficha][1])} de {num(origen[ficha][0])}</b>
                 {' '}({Math.round((100 * origen[ficha][1]) / Math.max(1, origen[ficha][0]))} %) volvió a competir en 14 días{origen[ficha][0] < 30 ? ' · pocos: el número se mueve mucho' : ''}.</p>
             ) : null}
-            <TierCaja x={xFicha} liga={liga} tier={tierDe(ficha) || 1} cambiar={cambiarTier} ocup={ocup} i={0} aj={aj} hacer={hacer} />
+            <TierCaja x={xFicha} liga={liga} tier={tierDe(ficha) || 1} cambiar={pedirTier} ocup={ocup} i={0} aj={aj} hacer={hacer} />
           </aside>
         </div>
       ) : null}
@@ -7175,7 +7210,8 @@ export function Dashboard({ dc, liga }) {
     const elegidos = aj.tiers || {};
     const tiersT = ((d.tiers || {}).servidores || []).length ? d.tiers.servidores
       : Object.values(liga.svs || {}).filter((x) => x.tier).map((x) => ({ sv: x.sv, tier: x.tier }));
-    const porTier = [1, 2, 3].map((t) => [t, tiersT.filter((x) => (elegidos[x.sv] || x.tier || 1) === t)]).filter(([, xs]) => xs.length);
+    const nSoc = tiersT.filter((x) => (elegidos[x.sv] || x.tier) !== T4).length;
+    const porTier = [1, 2, 3, T4].map((t) => [t, tiersT.filter((x) => (elegidos[x.sv] || x.tier || 1) === t)]).filter(([, xs]) => xs.length);
     const corr = (d.corridas || []).slice(0, 14).reverse();
     const estCorr = (c) => (c.estado !== 'completed' ? 'va' : !c.fin || c.fin === 'success' || c.fin === 'skipped' || c.fin === 'neutral' ? 'ok' : 'mal');
     const semana = semanaCortaHoy();
@@ -7239,9 +7275,9 @@ export function Dashboard({ dc, liga }) {
           {/* 🏟️ los socios por tier, cada uno con su color */}
           {visibles.servidores && porTier.length ? (
             <section className="dzt-t dzt-svs" aria-label="Servidores">
-              <h3 className="dzt-h">Servidores<small>{num(tiersT.length)} socios</small></h3>
+              <h3 className="dzt-h">Servidores<small>{num(nSoc)} socios</small></h3>
               <ul className="dzt-tiers">{porTier.map(([t, xs]) => (
-                <li key={t}><b>Tier {t}</b><span>{xs.map((x) => {
+                <li key={t}><b>{t === T4 ? 'Sólo reconocidos' : 'Tier ' + t}</b><span>{xs.map((x) => {
                   const c = ((liga.svs || {})[x.sv] || {}).color || '#7E8B89';
                   return <button key={x.sv} type="button" className={'dzt-sv' + (x.rec === 'revisar' ? ' rev' : '')} style={{ background: c, color: tintaSobre(c) }}
                     title={siglaDe(x.sv) + ' · Tier ' + t + (x.rec === 'revisar' ? ' · revisar su tier' : '')} onClick={() => ir('servidores', 'sv-cada')}>{siglaDe(x.sv)}</button>;

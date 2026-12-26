@@ -107,7 +107,7 @@ function primeros(liga) {
 function servidor(liga, sv) {
   const s = sv && (liga.d.svs || []).find((x) => x.sv === sv);
   const compites = trozo(paso('eventos', 'EVENTOS'), /^Compites/);
-  if (!s) return { x: 'Hoy hay ' + (liga.d.svs || []).length + ' servidores en la Liga.', y: compites, b: ['Los servidores', '#/socios'], de: 'Socios' };
+  if (!s) return { x: 'Hoy hay ' + (liga.d.svs || []).filter((x) => x.tier).length + ' servidores en la Liga.', y: compites, b: ['Los servidores', '#/socios'], de: 'Socios' };
   return { t: nombreSv(s), x: compites, b: s.invita ? ['Entrar al servidor', s.invita] : ['Los servidores', '#/socios'], b2: s.invita ? ['Los servidores', '#/socios'] : null, de: 'Socios' };
 }
 

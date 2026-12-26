@@ -340,8 +340,8 @@ def ligas_web():
         import ligas as LG
         out = (LG.para_web() or {}).get('ligas') or []
         ya = {x.get('id') for x in out}
-        for lid, x in ((LG.leer() or {}).get('ligas') or {}).items():
-            if lid in ya or x.get('cerrada') or any(len(b) > 5 and b[5] for b in x.get('batallas') or []):
+        for lid, x in ((LG.hacia_afuera(LG.leer()) or {}).get('ligas') or {}).items():
+            if lid in ya or x.get('_rec') or x.get('cerrada') or any(len(b) > 5 and b[5] for b in x.get('batallas') or []):
                 continue
             if (x.get('prox') or {}).get('d') or (x.get('prox') or {}).get('t'):
                 out.append({'id': lid, 'n': x.get('n'), 'sv': x.get('sv'), 'bat': 0, 'tabla': [], 'prox': x.get('prox'),
@@ -443,7 +443,7 @@ def socios(paginas=None, ligas=None, ahora=None, dc=None):
     paginas = paginas or {}
     out = []
     for sv, t in niv.items():
-        if sv in TI.CASA:
+        if sv in TI.CASA or t not in TI.DE_LA_LIGA:      # 🚪 un Tier 4 no tiene su publicación de socio
             continue
         x = svs.get(sv) or {}
         pg = paginas.get(sv) or {}

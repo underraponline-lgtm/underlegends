@@ -222,8 +222,10 @@ def _par(sem, sv):
     return ''
 
 
-def de_semanas(mult, regs, instantes, svs, ahora):
-    """🗓️ el lunes de cada servidor (`svlunes`) y el cierre de cada semana que ya terminó (`svsemana`)."""
+def de_semanas(mult, regs, instantes, svs, ahora, pausa=None):
+    """🗓️ el lunes de cada servidor (`svlunes`) y el cierre de cada semana que ya terminó (`svsemana`). `pausa(sv, t)`: si
+    ese servidor estaba en Tier 4 en ese momento (`tiers.en_pausa()`); de esas semanas no se publica nada."""
+    pausa = pausa or (lambda _sv, _t: False)
     out = []
     liga = set(svs or [])
     llaves = _ordenadas(regs, instantes, None)
@@ -235,7 +237,7 @@ def de_semanas(mult, regs, instantes, svs, ahora):
         mults, metas, va = sem.get('sv') or {}, sem.get('metas') or {}, sem.get('meta_va') or {}
         dorado = sem.get('dorado') or {}
         for sv, x in mults.items():
-            if liga and sv not in liga:
+            if (liga and sv not in liga) or pausa(sv, _iso(sorteo)):
                 continue
             y = {'tipo': 'svlunes', 't': _iso(sorteo), 'sv': sv, 'sem': sem.get('id') or '', 'x': x}
             if metas.get(sv):
@@ -253,7 +255,7 @@ def de_semanas(mult, regs, instantes, svs, ahora):
             if ini <= t < fin and L.get('sv'):
                 evs.setdefault(L['sv'], []).append(L)
         for sv, ls in evs.items():
-            if liga and sv not in liga:
+            if (liga and sv not in liga) or pausa(sv, _iso(fin)):
                 continue
             camps = []
             for L in reversed(ls):
@@ -322,10 +324,11 @@ def anotar(extra, p, mult, ahora):
     t = _iso(ahora)
     tabla = p.get('tabla') or []
     svs = [s for s in p.get('svs') or [] if isinstance(s, dict) and s.get('sv')]
+    rec4 = {x.get('sv') for x in p.get('tambien') or []}       # 🚪 en Tier 4: sin publicaciones suyas
 
     # 📊 el #1 de cada servidor: el primero de los suyos en el Ranking Temporada
     por_sv = {}
-    for f in sorted((f for f in tabla if f.get('k') and f.get('sv') and f.get('pos')), key=lambda f: f['pos']):
+    for f in sorted((f for f in tabla if f.get('k') and f.get('sv') and f.get('pos') and f['sv'] not in rec4), key=lambda f: f['pos']):
         por_sv.setdefault(f['sv'], []).append(f)
     top = {sv: fs[0]['k'] for sv, fs in por_sv.items() if len(fs) >= TOP_MIN}
     antes = extra.get('top')

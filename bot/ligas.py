@@ -3157,11 +3157,12 @@ def correr(aplicar=False):
     ahora = dt.datetime.now(dt.timezone.utc)
     ahora_s = ahora.strftime('%Y-%m-%dT%H:%M:%SZ')
     # 🎛️ las de un servidor con el beneficio `ligas` apagado en el Dashboard no se leen ni se muestran (`bot/tiers.py`)
+    # 🚪 las de uno en Tier 4 se leen y se guardan igual; lo que no se hace es mostrarlas (`hacia_afuera()`)
     try:
         import tiers as _TI
-        sin_ligas = _TI.sin('ligas')
+        sin_ligas, rec4 = _TI.sin_leer('ligas'), _TI.reconocidos()
     except Exception:                                    # noqa: BLE001
-        sin_ligas = set()
+        sin_ligas, rec4 = set(), set()
     # 🔴 dónde está cada canal hoy (`ubicar()`). Sin la lista, como están escritos, y sin avisar de nada
     mapa = mapa_canales(s, sin=sin_ligas)
     # 🆕 las ligas nuevas: las categorías con forma de liga (`descubrir()`), y la que ya tiene lector entra a `LIGAS` y se
@@ -3214,7 +3215,7 @@ def correr(aplicar=False):
                 u['ver'] = '~' + lid
             L = dict(L, ver=u['ver'], an=u['an'], tabla=u['tabla'], mas=u.get('mas') or [])
             muerto = {L.get(q) for q in u['faltan'] if L.get(q)}
-            if L['fam'] in FAM_VIGIA and 'ver' not in u['faltan']:
+            if L['fam'] in FAM_VIGIA and 'ver' not in u['faltan'] and L['sv'] not in rec4:
                 vigia.append({'id': lid, 'n': L['n'], 'sv': L['sv'], 'g': m_sv['g'], 'fam': L['fam'], 'ver': u['ver'], 'vis': u['vis'],
                               'beat': u['beat'], 'voz': u['voz']})
             if 'ver' not in u['faltan']:
@@ -4168,6 +4169,37 @@ def campeones_hitos(decis=None, d=None, resolver=None, ps=None):
     return out
 
 
+def hacia_afuera(d, niveles=None):
+    """🚪 Las ligas como se ven DESDE AFUERA (`d`: `datos/ligas.json`). Las de un servidor en Tier 4 (26/12/2026) quedan con
+    lo que se jugó antes de bajar —eso es historial—, sin afiche nuevo, sin próxima fecha y sin novedades, y con `_rec`:
+    `para_web()` no las pone entre las que se juegan. Sin ninguno en Tier 4, `d` tal cual."""
+    try:
+        import tiers as TI
+        niveles = niveles if niveles is not None else (TI._j('datos', 'niveles.json') or {})
+        rec = TI.reconocidos(niveles)
+    except Exception:                                    # noqa: BLE001
+        return d
+    ls = (d or {}).get('ligas') or {}
+    if not rec or not any(x.get('sv') in rec for x in ls.values()):
+        return d
+    out = {}
+    for lid, x in ls.items():
+        sv = x.get('sv')
+        if sv in rec:
+            antes = lambda t: not TI.en_pausa(sv, t, niveles)  # noqa: E731,B023
+            y = {k: v for k, v in x.items() if k not in ('flyer', 'prox', 'nov', 'anu')}
+            y['batallas'] = [b for b in x.get('batallas') or [] if antes(b[1])]
+            for k in ('temps', 'of', 'cortes', 'avisos', 'flyers'):
+                if x.get(k):
+                    y[k] = [z for z in x[k] if antes(z.get('t'))]
+            if x.get('cerrada') and not antes(x['cerrada'].get('t')):
+                y.pop('cerrada')
+            y['_rec'] = 1
+            x = y
+        out[lid] = x
+    return dict(d, ligas=out)
+
+
 def para_web(d=None, claves=None, ps=None, ahora=None, resolver=None, decis=None):
     """Lo de la sección Ligas de la web (`#/ligas` y el perfil de cada una, `#/ligas/<id>`; hasta el 16/10/2026 una
     pestaña del Ranking): `{t, ligas: [{id, n, sv, j, bat, pend, tabla, ult, fechas, ks, link, flyer, prox,
@@ -4189,7 +4221,7 @@ def para_web(d=None, claves=None, ps=None, ahora=None, resolver=None, decis=None
     completadas» de la página y sus cartas, que ya no cambian.
     ⚠️ Una liga sin batallas no va: ninguna sección se dibuja vacía."""
     ahora = ahora or dt.datetime.now(dt.timezone.utc)
-    d = d if d is not None else leer()
+    d = d if d is not None else hacia_afuera(leer())
     ls = d.get('ligas') or {}
     if not ls:
         return None
@@ -4365,15 +4397,19 @@ def para_web(d=None, claves=None, ps=None, ahora=None, resolver=None, decis=None
         # campeón, hasta el primer veredicto de la siguiente— y las de antes van a «Ligas completadas»
         ts = [t for t in temporadas(todas, cierres_de(lid, x, decis), x.get('df')) if any(b[5] for b in t['bats'])]
         act = ts[-1] if ts else None
-        y = _una(lid, x, L, r, g, act['bats'] if act else todas, act, ts=ts)
+        # 🚪 la de un Tier 4 (`hacia_afuera()`): sus temporadas terminadas siguen en «Ligas completadas»; no sale como liga
+        fuera = bool(x.get('_rec'))
+        y = None if fuera else _una(lid, x, L, r, g, act['bats'] if act else todas, act, ts=ts)
         viejas = []
-        for t in ts[:-1]:
+        for t in ts if fuera else ts[:-1]:
             if not t['hasta']:
                 continue
             c = _una(lid, x, L, r, g, t['bats'], t, cid='%s~%s' % (lid, t['desde'][:10]), ts=ts)
             comp.append(c)
             viejas.append({k: v for k, v in (('id', c['id']), ('lt', c.get('lt')), ('c', (c.get('fin') or {}).get('c')),
                                              ('d', t['desde'][:10]), ('h', t['hasta'][:10])) if v})
+        if fuera:
+            continue
         if viejas:
             y['temps'] = viejas
         out.append(y)
@@ -4465,17 +4501,19 @@ def duelos(desde=None, ruta=None, ps=None, r=None, hasta=None):
     # 20/10/2026, el beneficio `duelos` de cada servidor)
     try:
         import tiers as _TI
-        bajos = _TI.sin('duelos')
+        # 🚪 a uno que bajó a Tier 4, lo ya batallado le cuenta como le contaba; lo de mientras está ahí, no (26/12/2026)
+        bajos, pausas, en_t = _TI.sin_contar('duelos'), (_TI._j('datos', 'niveles.json') or {}).get('pausas') or {}, _TI.en_tramos
     except Exception:                                    # noqa: BLE001
-        bajos = set()
+        bajos, pausas, en_t = set(), {}, None
     for x in (leer(ruta).get('ligas') or {}).values():
         if x.get('sv') in bajos:
             continue
+        tramos = (pausas.get(x.get('sv')) or {}).get('tramos')
         sv_m = ps.get(x.get('sv')) or {}
         de = lambda n: sv_m.get(clave(n)) or n           # noqa: E731
         fin = (lambda n: r(de(n))) if r else de          # noqa: E731
         for _id, t, _j, a, b, gana, como, _ex in x.get('batallas') or []:
-            if not gana or (desde and t < desde):
+            if not gana or (desde and t < desde) or (tramos and en_t(tramos, t)):
                 continue
             try:
                 ti = dt.datetime.fromisoformat(t.replace('Z', '+00:00'))

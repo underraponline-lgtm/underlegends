@@ -438,6 +438,19 @@ function Publican({ liga, svs }) {
   );
 }
 
+// 🤝 LOS QUE TAMBIÉN CONOCEMOS (26/12/2026, Dlx: el Tier 4 «sería como reconocimiento»): una fila chica, sólo logo y nombre.
+// Sin tier, sin números y sin link: no cuentan en ningún total de esta página. Sin ninguno, no hay fila
+export function Tambien({ liga }) {
+  const xs = Object.values(liga.tambien || {});
+  if (!xs.length) return null;
+  return (
+    <section className="sk-tamb" id="sk-tambien" aria-labelledby="sk-tamb-t">
+      <h2 id="sk-tamb-t">También los conocemos</h2>
+      <ul>{xs.map((s) => <li key={s.sv}><img alt="" src={liga.logo(s.sv)} loading="lazy" decoding="async" width="28" height="28" /><span>{s.nombre || siglaDe(s.sv)}</span></li>)}</ul>
+    </section>
+  );
+}
+
 export function Socios({ liga }) {
   // 🔢 SÓLO LOS SOCIOS: los que tienen tier (25/11/2026, Dlx: «asegúrate de contar bien cuántos tier 1, tier 2 y tier 3
   // tenemos»). `liga.svs` trae también a Cypherhood (CH), que dejó de ser socio y sigue ahí porque lo jugado cuenta: decía
@@ -558,6 +571,7 @@ export function Socios({ liga }) {
       </Sec>
       {/* 📊 la Liga en números, que vivía en el Inicio hasta el 13/10/2026: es de todos los socios juntos */}
       <LaLiga liga={liga} />
+      <Tambien liga={liga} />
     </>
   );
 }

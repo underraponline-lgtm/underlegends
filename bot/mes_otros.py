@@ -847,10 +847,20 @@ def datos(vistas_guardadas=None):
     return {'eventos': evs, 'duelos': duelos, 'pos': pos, 'fuera': fuera, 'cazas': cazas, 'anuncio_de': anuncio_de,
             'sobrevivio': sobrevivio, 'hinchas': hinchas or {}, 'nombre_did': nombre_did, 'dueno': dueno,
             'clave': k, 'raw': raw, 'nombre': lambda kq: canon.get(kq, kq), 'canon': set(canon), 'pais': pais, 'crew': crew,
-            'ligas': (j('datos', 'ligas.json') or {}).get('ligas') or {}, 'vistas': pl,
+            'ligas': _ligas_afuera(j('datos', 'ligas.json')), 'vistas': pl,
             # 🎧 quién publicó los veredictos cada día, con UN nombre por cuenta (`_nombres_staff()`)
             'ver': {kd: sorted({elegido[uid] for uid in ps if elegido.get(uid)}) for kd, ps in (pl.get('ver') or {}).items()},
             'alias_staff': alias_staff}
+
+
+def _ligas_afuera(d):
+    """🚪 Las ligas que se pueden nominar: sin las de un servidor en Tier 4 (sin MES AWARDS desde que bajó)."""
+    try:
+        import ligas as LG
+        d = LG.hacia_afuera(d)
+    except Exception:                                    # noqa: BLE001
+        pass
+    return {lid: x for lid, x in ((d or {}).get('ligas') or {}).items() if not x.get('_rec')}
 
 
 def _hinchas():

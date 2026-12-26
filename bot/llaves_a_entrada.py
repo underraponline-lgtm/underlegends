@@ -96,13 +96,13 @@ def _puerta(fuera=None, solo_temp=None):
     if fuera is None:
         try:
             import tiers as _TI
-            fuera = _TI.guilds_sin('suma')
+            fuera = _TI.guilds_sin('suma', contar=True)
         except Exception:                                # noqa: BLE001
             fuera = set()
     if solo_temp is None:
         try:
             import tiers as _TI
-            solo_temp, minimo, desde = _TI.guilds_sin('competitivo'), _TI.MIN_SOLO_TEMPORADA, _TI.SOLO_TEMPORADA_DESDE
+            solo_temp, minimo, desde = _TI.guilds_sin('competitivo', contar=True), _TI.MIN_SOLO_TEMPORADA, _TI.SOLO_TEMPORADA_DESDE
         except Exception:                                # noqa: BLE001
             solo_temp, minimo, desde = set(), 8, ''
     else:
@@ -110,15 +110,41 @@ def _puerta(fuera=None, solo_temp=None):
     return fuera, solo_temp, minimo, desde
 
 
-def no_suman(hallazgos, fuera=None, solo_temp=None):
+def _pausas():
+    """🚪 `{guild: tramos}` de los que están o estuvieron en Tier 4 (`tiers.guilds_en_pausa()`)."""
+    try:
+        import tiers as _TI
+        return _TI.guilds_en_pausa()
+    except Exception:                                    # noqa: BLE001
+        return {}
+
+
+def en_pausa(hallazgos, pausas=None):
+    """🚪 Los `id()` de las llaves de eventos que EMPEZARON mientras su servidor estaba en Tier 4 (26/12/2026). Por evento y
+    no por mensaje: el que arrancó antes de bajar suma entero, aunque su final se publique después; y el que arrancó en
+    Tier 4 no suma, tampoco cuando el servidor vuelve. Sin nadie que haya pasado por Tier 4, no se agrupa nada."""
+    pausas = _pausas() if pausas is None else pausas
+    out = set()
+    if not pausas:
+        return out
+    import tiers as _TI
+    for g in sorted({str(h.get('guild') or '') for h in hallazgos} & set(pausas)):
+        for grupo in agrupar([h for h in hallazgos if str(h.get('guild') or '') == g]):
+            if _TI.en_tramos(pausas[g], min(str(h.get('cuando') or '') for h in grupo['llaves'])):
+                out |= {id(h) for h in grupo['llaves']}
+    return out
+
+
+def no_suman(hallazgos, fuera=None, solo_temp=None, pausas=None):
     """🤝 `(los que suman, los que no)`: las llaves de un servidor que no suma al ranking (Tier 2 y 3, o `suma` apagado
     en el Dashboard: `tiers.guilds_sin('suma')`) se leen y se siguen en vivo, pero NO entran a `Entrada` (Dlx,
     20/10/2026: «tier 2 y 3 no cuentan para el ranking»). Es la única puerta: lo que no pasa por acá no llega al ranking.
     Sin poder leer los niveles, no entra ninguna de las que ya se sabía que no suman: la lista de antes."""
     fuera, solo_temp, minimo, desde = _puerta(fuera, solo_temp)
     si, no = [], []
+    dormidas = en_pausa(hallazgos, pausas)
     for h in hallazgos:
-        (no if str(h.get('guild') or '') in fuera else si).append(h)
+        (no if str(h.get('guild') or '') in fuera or id(h) in dormidas else si).append(h)
     # 🏆 LOS QUE SUMAN SÓLO A LA TEMPORADA (T2 y T3 desde el 26/10/2026, `tiers.PRESET`) PIDEN 8 PARTICIPANTES: un evento
     # chico no entra. Se cuenta por EVENTO y no por mensaje —una llave se postea por rondas, y la de la final sola son
     # dos nombres—: las llaves del servidor se agrupan como el resto (`agrupar()`) y cuenta el plantel del grupo
@@ -142,7 +168,7 @@ SIN_SUMAR = os.path.join(BASE, 'datos', 'llaves_sin_sumar.json')
 BASE_N = 10 ** 8
 
 
-def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None):
+def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None, pausas=None):
     """👀 Las llaves de los servidores que no suman, armadas como las de `datos/llaves_t1.json` pero en
     `datos/llaves_sin_sumar.json`, que lee SÓLO la página (`subir_web.py`: el calendario y «Ver llave»).
 
@@ -153,10 +179,14 @@ def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None):
 
     Cada registro lleva además su gente y, si no sumó por eso, el mínimo que no alcanzó (`con_personas()`).
 
+    🚪 Las que empezaron con su servidor en Tier 4 se guardan igual, con `pausa`: la página no las muestra mientras siga
+    ahí (`subir_web.py`).
+
     Lo de cada corrida reemplaza a lo anterior, salvo las que Discord ya no muestra: ésas se quedan."""
     import motor
     import llaves_web as LW
     fuera, solo_temp, minimo, _desde = _puerta(fuera, solo_temp)
+    dormidas = en_pausa(sin_sumar, pausas)
 
     def _pide(guild):
         # 👥 lo que la puerta pide a ese servidor: el mínimo si suma sólo a la Temporada, nada si no suma o suma entero
@@ -213,6 +243,8 @@ def para_ver(sin_sumar, aplicar=False, fuera=None, solo_temp=None):
         links = ['https://discord.com/channels/%s/%s/%s' % (h.get('guild'), h.get('canal_id'), h.get('msg_id'))
                  for h in g['llaves'] if h.get('msg_id') and h.get('canal_id')]
         r = dict(LW.armar(ev, links, pendientes=[]), ns=1)
+        if any(id(h) in dormidas for h in g['llaves']):
+            r['pausa'] = 1
         # los puntos del motor ordenan la tabla (el campeón primero) y después se borran: no sumó nada
         r['tabla'] = [[q, pos, 0] for q, pos, _p in r.get('tabla') or []]
         # ❤️ UN 5 VIDAS SIN TERMINAR NO TIENE PODIO (punto 34 de la auditoría de los lectores, 19/11/2026): ver
@@ -5114,7 +5146,9 @@ def _anuncios():
     if _ANUNCIOS[0] is None:
         try:
             with io.open(os.path.join(BASE, 'datos', 'anuncios.json'), encoding='utf-8') as f:
-                _ANUNCIOS[0] = (json.load(f) or {}).get('anuncios') or []
+                _d = json.load(f) or {}
+                # 🚪 y los de los servidores en Tier 4: acá sólo dan el nombre de su llave
+                _ANUNCIOS[0] = (_d.get('anuncios') or []) + ((_d.get('reconocidos') or {}).get('anuncios') or [])
         except (OSError, ValueError):
             _ANUNCIOS[0] = []
     return _ANUNCIOS[0]

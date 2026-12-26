@@ -319,6 +319,13 @@ export class Liga {
     (D.svs || []).forEach((s) => { this.svs[s.sv] = s; });
     SIGLAS = {};
     (D.svs || []).forEach((s) => { if (s.sigla && s.sigla !== s.sv) SIGLAS[s.sv] = s.sigla; });
+    // 🤝 los que sólo conocemos (Tier 4, 26/12/2026; `_tambien()` de bot/subir_web.py): la sigla y el logo, para la fila de
+    // Socios y para que un evento viejo de ahí se siga leyendo bien
+    this.tambien = {};
+    (D.tambien || []).forEach((s) => {
+      this.tambien[s.sv] = s;
+      if (s.sigla && s.sigla !== s.sv && !SIGLAS[s.sv]) SIGLAS[s.sv] = s.sigla;
+    });
     this.rg = {};
     (D.rangos || []).forEach((r) => { this.rg[r.r] = r.color; });
     // 🙋 TU FILA AUNQUE NO ESTÉS ENTRE LOS 200 (12/11/2026: Dlx es #228 y el panel le decía «juega tu primer evento» y el
@@ -435,7 +442,7 @@ export class Liga {
   }
   logo(sv, grande = false) {
     if (!sv) return '';
-    const s = this.svs && this.svs[sv];
+    const s = (this.svs && this.svs[sv]) || (this.tambien && this.tambien[sv]);
     if (s && s.logo) {
       if (!/^https?:/.test(s.logo)) return '/' + String(s.logo).replace(/^\//, '');
       return /cdn\.discordapp\.com/.test(s.logo) ? s.logo.replace(/([?&]size=)\d+/, '$1' + (grande ? 1024 : 512)) : s.logo;

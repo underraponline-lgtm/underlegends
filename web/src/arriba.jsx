@@ -1614,7 +1614,8 @@ export function gruposHistorias(liga) {
     && !(utc(x.t).getTime() < iniSem - 12 * 3600000)).sort((a, b) => utc(b.t) - utc(a.t))[0];
   // 🎮 tu servidor primero (13/10/2026, el research de los lobbies: «las historias por cercanía»), y después por tamaño
   const miSv = liga.yo ? liga.yo.sv : '';
-  Object.values(liga.svs).sort((a, b) => (Number(b.sv === miSv) - Number(a.sv === miSv)) || b.n - a.n).forEach((s) => {
+  // (sólo los socios de hoy: uno sin `tier` sigue en `svs` por lo que ya se compitió ahí, y no publica historias nuevas)
+  Object.values(liga.svs).filter((s) => s.tier).sort((a, b) => (Number(b.sv === miSv) - Number(a.sv === miSv)) || b.n - a.n).forEach((s) => {
     const sv = s.sv;
     const slides = [];
     const m = (mm.sv || {})[sv];

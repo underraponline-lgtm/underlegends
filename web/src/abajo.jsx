@@ -309,7 +309,7 @@ export function Merch({ liga }) {
   // Era la franja corta de la Tienda con la ropa dibujada; ahora es la ropa de la Liga: la camiseta de FFA con su precio y
   // dónde se compra, y la de Under Legends que sale pronto (ropa.js, el mismo lugar que la Tienda). A lo ancho y en una
   // grilla que baja de línea: nada se desliza de costado en la compu. Los marcos y efectos siguen en la Tienda (el link)
-  const svs = liga ? Object.values(liga.svs || {}).filter((s) => s.color && s.sv && s.logo) : [];
+  const svs = liga ? Object.values(liga.svs || {}).filter((s) => s.tier && s.color && s.sv && s.logo) : [];
   const ropa = ropaTodas(liga && liga.svs).filter((x) => !x.stickers || svs.length);
   return (
     <Sec id="merch" titulo="La ropa de la Liga" enlace="Ir a la Tienda" href="#/tienda" extra="negra mqc"

@@ -164,6 +164,13 @@
 /* ── patrocinadores ── */
 .sk-pat{display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:0;list-style:none}
 .sk-pat img{display:block;height:56px;width:auto}
+/* 🤝 «También los conocemos» (26/12/2026): chica a propósito, sólo logo y nombre */
+.sk-tamb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:18px 16px}
+@media (min-width: 900px){.app .sk-tamb{padding-left:var(--gut);padding-right:var(--gut)}}
+.sk-tamb h2{margin:0;font:700 14px/1.2 Archivo,sans-serif;color:var(--gris);text-transform:none;letter-spacing:0}
+.sk-tamb ul{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;padding:0;list-style:none}
+.sk-tamb li{display:flex;align-items:center;gap:8px;min-width:0;font:600 14px/1.25 Archivo,sans-serif}
+.sk-tamb img{flex:none;width:28px;height:28px;border-radius:50%;object-fit:cover}
 
 /* ── suma tu servidor: la tira que lleva a su página (#/socios/sumar, 19/11/2026) ── */
 .sk-sumar-tira{display:grid;gap:16px;align-items:center;margin:0 0 22px;padding:20px;border:2px solid #29B298;box-shadow:5px 5px 0 #29B298;background:var(--caja);color:#F6F6F6;text-decoration:none;transition:transform .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1)}

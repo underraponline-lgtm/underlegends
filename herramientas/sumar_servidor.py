@@ -74,14 +74,14 @@ def _tupla(s, patron, como, sv):
 def plan(sv, g, nombre, tier=None):
     """`[(archivo, contenido nuevo)]` y `[(qué, detalle)]` para mostrar. Con `tier` 3, sin carta de Servidor."""
     cambios, avisos = [], []
-    sin_carta = tier == 3
+    sin_carta = tier in (3, 4)
     d = json.loads(_leer('datos/servidores.json'))
     if sv in (d.get('servidores') or {}):
         raise SystemExit('   🔴 %s ya está en datos/servidores.json: no toco nada' % sv)
     d['servidores'][sv] = {'nombre': nombre, 'guild_id': g, 'en_el_sheet': False, 'confirmado': False, 'sigla': sv,
                            'nota': 'sumado con herramientas/sumar_servidor.py: falta confirmar (Dlx), el tag, la carta, '
                                    'el logo y la invitación'}
-    if tier in (1, 2, 3):
+    if tier in (1, 2, 3, 4):
         d['servidores'][sv]['tier'] = tier
     # 📜 una semana de lectura honda (`escuchar.hondos()`): sus llaves desde el arranque de la temporada, no sólo las
     # últimas 25 de cada canal (Dlx, 15/11/2026: «los eventos de ceuta cargados para q cuente desde el arranque»)

@@ -768,7 +768,7 @@ def _fuentes():
     return {'llaves': llaves, 'vis': vis, 'instantes': LW.instantes(regs), 'mw': _j('datos', 'mw.json'),
             'precios': _j('datos', 'precios.json'), 'mult': _j('datos', 'multiplicadores.json'),
             'anuncios': _j('datos', 'anuncios.json'), 'pase': _j('datos', 'pase_niveles.json'),
-            'ligas': _j('datos', 'ligas.json'), 'promos': _j('datos', 'promos.json'),
+            'ligas': _ligas_afuera(), 'promos': _j('datos', 'promos.json'),
             'crews_tiers': _j('datos', 'crews_tiers.json'), 'crews_vivas': _j('datos', 'crews_vivas.json'),
             # 🌙 el puesto de cada uno, para «quién subió» en el resumen de la noche (`noches()`)
             'pool': _j('datos', 'temporada_pool.json'),
@@ -780,6 +780,25 @@ def _fuentes():
             'shorts': _shorts_r2(),
             # 📲 las redes de los socios (`redes_muro()`): todo de `datos/`, sin red (Instagram lo trae `publicar()`)
             'redes': _redes_fuente()}
+
+
+def _pausa():
+    """🚪 `pausa(sv, cuando)`: si ese servidor estaba en Tier 4 (`tiers.en_pausa()`), o `None` si nadie pasó por ahí."""
+    nv = _j('datos', 'niveles.json') or {}
+    if not nv.get('pausas'):
+        return None
+    import tiers as TI
+    return lambda sv, t: TI.en_pausa(sv, t, nv)
+
+
+def _ligas_afuera():
+    """Las ligas como se ven desde afuera: sin lo de un servidor en Tier 4 desde que bajó (`ligas.hacia_afuera()`)."""
+    d = _j('datos', 'ligas.json')
+    try:
+        import ligas as LG
+        return LG.hacia_afuera(d)
+    except Exception:                                    # noqa: BLE001
+        return d
 
 
 def _redes_fuente():
@@ -929,7 +948,7 @@ def _todo(p, guardado, ahora, fuentes, promos_por=None):
         if primeros.get(x.get('ll')):
             x['primero'] = primeros[x['ll']]
     svs = [s['sv'] for s in p.get('svs') or [] if isinstance(s, dict) and s.get('sv')]
-    solos_fijos = (de_ll + MS.de_semanas(fuentes.get('mult'), fuentes.get('llaves'), fuentes.get('instantes'), svs, ahora)
+    solos_fijos = (de_ll + MS.de_semanas(fuentes.get('mult'), fuentes.get('llaves'), fuentes.get('instantes'), svs, ahora, _pausa())
                    + MS.de_crews(fuentes.get('crews_vivas'), p.get('tabla')))
     todo = (anotados + camps + solos_fijos
             + most_wanted(fuentes.get('mw'), fuentes.get('vis')) + precios_cobrados(fuentes.get('precios'))

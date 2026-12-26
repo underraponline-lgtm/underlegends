@@ -39,7 +39,7 @@
 // Cloudflare busca ahí las clases de los Durable Objects.
 import { anotarUso, accionDiscord, contarDiscord, DUENO, NIVELES_CHAT, CFG_BASE, claveMedida, claveFoto, claveCiclo, APP_ID, claveValida, quienPide } from './avisos.js';
 // 🎨 el color de cada servidor y su ícono, los mismos del bot en vivo y de `eventos-hoy` (nunca escritos acá)
-import { colorChat, visualRed, DROP_TITULOS, pedirDibujo, conNuevos } from './avisos.js';
+import { colorChat, visualRed, DROP_TITULOS, pedirDibujo, conNuevos, reconocidosDe } from './avisos.js';
 // 🗳️ votar las encuestas desde Discord con las mismas reglas que la página (15/12/2026). Ver bot/sorteos_dc.js
 import { validarVoto, encuestasMesSv } from './avisos.js';
 import { Avisos, CRON_VIGIA, rutaAvisos, vigilar, marcarDisparo, olvidarAvisos, discordDe, sesionNueva, guardarServidores,
@@ -746,7 +746,8 @@ function carta(quien, g, cual, sv, dueno, m, aqui, apagado) {
         // ⚠️ SALVO EL QUE SE ESTÁ MOSTRANDO: quien tiene su carta de la pre-temporada en TWR la ve al abrir /card, y
         // sin su opción el menú no marcaba ninguna ni dejaba volver a ella
         // 🎙️ ni los que no tienen carta de Servidor (`sinCarta`: FDS, Tier 3, 20/10/2026)
-        options: SERVIDORES.filter(s => (!s.fuera && !s.sinCarta) || s.sv === svAhora).map(s => {
+        // 🚪 un Tier 4 (`meta.reconocidos`, 26/12/2026) sale sólo para quien ya tiene su carta de ahí
+        options: SERVIDORES.filter(s => (!s.fuera && !s.sinCarta && (!reconocidosDe(m).includes(s.sv) || hayCarta(g, s.sv, m))) || s.sv === svAhora).map(s => {
           const tiene = hayCarta(g, s.sv, m);
           const suyo = (g && g.n) || quien;
           const botAhi = !m || !m.bot_en || m.bot_en.indexOf(s.sv) >= 0;

@@ -345,8 +345,7 @@ def _canales_llaves():
         mem = {}
     can = mem.get('canales') or {}
     elegidos = mem.get('setup_ll') or {}
-    svs = _json_servidores().get('servidores') or {}
-    por_guild = {str(v.get('guild_id')): k for k, v in svs.items() if v.get('confirmado')}
+    por_guild = {str(v.get('guild_id')): k for k, v in _de_la_liga().items()}
     out = []
     for cid, x in can.items():
         sv = por_guild.get(str(x.get('guild') or ''))
@@ -966,8 +965,10 @@ def armar():
         # 🔑 LOS SERVIDORES DE LA LIGA, para que el vigía de avisos escuche sólo
         # ésos (Dlx, 25/09/2026: «Olvida TFC, ya te dije que no está»). La
         # marca es `confirmado` de `datos/servidores.json`; acá sólo viaja.
-        'liga': sorted(k for k, v in ((_json_servidores().get('servidores') or {}).items())
-                       if v.get('confirmado')),
+        'liga': sorted(_de_la_liga()),
+        # 🚪 Y LOS DE TIER 4, sólo si hay (26/12/2026): el vigía los lee callado —para saber quién estuvo y quién se anotó— y
+        # no sale nada de ellos: ni campana, ni eventos-hoy, ni calendario. Sin ninguno, `meta` queda igual que siempre
+        **({'reconocidos': sorted(_rec4())} if _rec4() else {}),
         # 🧭 Y LOS QUE ENTRARON SIN PASAR POR EL CÓDIGO (/setup o el alta del Dashboard, 19/11/2026): su guild y su
         # nombre, porque `SERVIDORES` de worker.js está escrito a mano y sin esto el vigía no sabe dónde leerlos.
         # El Worker los suma al final y lo escrito gana (`conNuevos()` de avisos.js). ~70 bytes por servidor
@@ -983,10 +984,8 @@ def armar():
         # el vigía elige la del evento con `invitacionPara()` de `bot/avisos.js`. ~1 KB.
         'inscribir': {k: [[str(i.get('canal_id')), str(i.get('categoria_id') or ''), i.get('codigo')]
                           for i in (v.get('invitaciones_inscripcion') or []) if i.get('codigo')]
-                      for k, v in ((_json_servidores().get('servidores') or {}).items())
-                      if v.get('confirmado') and v.get('invitaciones_inscripcion')},
-        'invita': {k: v.get('invitacion') for k, v in ((_json_servidores().get('servidores') or {}).items())
-                   if v.get('confirmado') and v.get('invitacion')},
+                      for k, v in _de_la_liga().items() if v.get('invitaciones_inscripcion')},
+        'invita': {k: v.get('invitacion') for k, v in _de_la_liga().items() if v.get('invitacion')},
         # 🔑 LOS CANALES DE LLAVES DE LA LIGA, para las llaves en vivo del vigía
         # (27/09/2026). Salen de `datos/canales_llaves.json`, que arma el lector
         # del ciclo buscando llaves por contenido: el vigía no busca, lee ésos.
@@ -1182,7 +1181,7 @@ def _eventos_hoy(ahora=None):
         except (OSError, ValueError):
             return {}
 
-    liga = sorted(k for k, v in ((_json_servidores().get('servidores') or {}).items()) if v.get('confirmado'))
+    liga = sorted(_de_la_liga())
     col = _j('colores_sv_marca.json').get('usar') or {}
     ico = _j('iconos_sv.json').get('iconos') or {}
 
@@ -1438,6 +1437,23 @@ def _json_servidores():
             return json.load(f) or {}
     except (OSError, ValueError):
         return {}
+
+
+def _rec4():
+    """🚪 Los servidores en Tier 4 (`tiers.reconocidos()`, 26/12/2026); vacío si no se puede leer."""
+    try:
+        import tiers as TI
+        return TI.reconocidos()
+    except Exception:                                    # noqa: BLE001
+        return set()
+
+
+def _de_la_liga(d=None):
+    """`{sv: ficha}` de los servidores de la Liga HACIA AFUERA: los confirmados, sin los de Tier 4. De acá salen los que
+    escucha el vigía en voz alta, las invitaciones y los canales de llaves en vivo."""
+    rec4 = _rec4()
+    return {k: v for k, v in ((d if d is not None else _json_servidores()).get('servidores') or {}).items()
+            if v.get('confirmado') and k not in rec4}
 
 
 def _nuevos(d):

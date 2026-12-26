@@ -487,7 +487,7 @@ def _ligas(raw_de):
     out = {}
     try:
         import ligas as LG
-        d = LG.leer()
+        d = LG.hacia_afuera(LG.leer())                   # 🚪 sin lo de los Tier 4 desde que bajaron
 
         def poner(n, i):
             if n:

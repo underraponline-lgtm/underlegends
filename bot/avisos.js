@@ -273,8 +273,23 @@ const VER_DESPUES = 5 * HORA;
  * 🔑 Si cambia, el vigía vuelve a buscar canales en el momento (ver `vigilar()`).
  */
 export function firmaLiga(meta) {
-  const m = meta || {};
-  return JSON.stringify([Array.isArray(m.liga) ? m.liga : [], (m.fuera && typeof m.fuera === 'object') ? m.fuera : {}]);
+  const m = meta || {}, rec = reconocidosDe(m);
+  return JSON.stringify([Array.isArray(m.liga) ? m.liga : [], (m.fuera && typeof m.fuera === 'object') ? m.fuera : {}].concat(rec.length ? [rec] : []));
+}
+
+/**
+ * 🚪 LOS SERVIDORES EN TIER 4, «sólo reconocido» (26/12/2026): `meta.reconocidos`, que el ciclo manda sólo si hay alguno.
+ * No están en `meta.liga`, así que nada de ellos sale: ni campana, ni calendario, ni /inscribir. Lo que sigue es LEER por
+ * dentro lo que se borra antes de que pase el ciclo: quién se anota y quién está en la llamada. Ver `calladosEv()`. Pura.
+ */
+export function reconocidosDe(meta) {
+  const r = meta && meta.reconocidos;
+  return Array.isArray(r) ? r.map(String).filter((x) => /^[A-Z]{2,6}$/.test(x)) : [];
+}
+
+/** 🚪 `{id: {sv, ini}}` de los eventos de un Tier 4 → como los lee `svsInscribiendo()` y `svsEnVivo()`. Pura */
+export function cuerposCallados(ev) {
+  return Object.values(ev && typeof ev === 'object' ? ev : {}).map((x) => ({ tipo: 'evento', sv: x && x.sv, ini: x && x.ini }));
 }
 
 /**
@@ -6886,7 +6901,8 @@ export function ajusteValido(cual, valor) {
   if (cual === 'crews_ranking') return CW.rankingValido(valor);
   // 🏆 los números de los tiers de las crews (`bot/crews_tiers.py` los lee): `{sube, baja, juegan}`, `null` = los de siempre
   if (cual === 'crews_tiers_num') return CW.tiersValidos(valor);
-  // 🤝 el nivel de cada servidor (`bot/tiers.py`, Dlx 18/10/2026): `{sigla: 1|2|3}`. El ciclo lo copia a datos/niveles.json
+  // 🤝 el nivel de cada servidor (`bot/tiers.py`, Dlx 18/10/2026): `{sigla: 1|2|3|4}`. El ciclo lo copia a datos/niveles.json
+  // 🚪 4 = sólo reconocido (26/12/2026): fuera de la Liga hacia afuera, y se sigue leyendo por dentro. Ver bot/tiers.py
   // 👑 el dueño de cada socio para su panel, cuando el de Discord no es (19/10/2026, «lo corregís vos»): `{sigla: [ids]}`
   if (cual === 'socios_duenos') {
     if (valor === null) return null;
@@ -6956,7 +6972,7 @@ export function ajusteValido(cual, valor) {
     for (const [k, v] of Object.entries(valor)) {
       if (!/^[A-Z]{2,6}$/.test(k) || !v || typeof v !== 'object') return undefined;
       const n = String(v.n || '').trim(), g = String(v.g || ''), tag = String(v.tag || '').trim();
-      if (!n || n.length > 60 || !/^[0-9]{15,22}$/.test(g) || ![1, 2, 3].includes(v.t) || tag.length > 24) return undefined;
+      if (!n || n.length > 60 || !/^[0-9]{15,22}$/.test(g) || ![1, 2, 3, 4].includes(v.t) || tag.length > 24) return undefined;
       out[k] = tag ? { n, g, t: v.t, tag } : { n, g, t: v.t };
       // 🕐 cuándo la cargó Dlx (26/11/2026): con eso el ciclo reactiva a un ex socio sólo si el alta es posterior a su baja
       if (Number.isFinite(v.c) && v.c > 1.7e12 && v.c < 4e12) out[k].c = Math.round(v.c);
@@ -6983,7 +6999,7 @@ export function ajusteValido(cual, valor) {
     if (!valor || typeof valor !== 'object' || Array.isArray(valor) || Object.keys(valor).length > 60) return undefined;
     const out = {};
     for (const [k, v] of Object.entries(valor)) {
-      if (!/^[A-Z]{2,6}$/.test(k) || ![1, 2, 3].includes(v)) return undefined;
+      if (!/^[A-Z]{2,6}$/.test(k) || ![1, 2, 3, 4].includes(v)) return undefined;
       out[k] = v;
     }
     return out;
@@ -13330,6 +13346,9 @@ export class Avisos {
     const ver = [];
     const insc = [];
     const generales = [];
+    // 🚪 los canales de los Tier 4, aparte: nada de esto llega a la campana (ver `calladosEv()`)
+    const callados = { an: [], in: [] };
+    let rec = [];
     let sinAcceso = 0;
     // 🔴 SÓLO LOS SERVIDORES DE LA LIGA. Dlx, 25/09/2026, después de una
     // alerta por un canal de TFC: «Olvida TFC, ya te dije que no está». La
@@ -13344,7 +13363,8 @@ export class Avisos {
       firma = firmaLiga(meta);
       const liga = meta.liga || null;
       if (Array.isArray(liga) && liga.length) {
-        servidores = (servidores || []).filter((s) => liga.indexOf(s.sv) >= 0);
+        rec = reconocidosDe(meta).filter((sv) => liga.indexOf(sv) < 0);
+        servidores = (servidores || []).filter((s) => liga.indexOf(s.sv) >= 0 || rec.indexOf(s.sv) >= 0);
       }
       fueraSv = (meta.fuera && typeof meta.fuera === 'object') ? meta.fuera : {};
     } catch (e) { /* sin meta, la lista entera */ }
@@ -13366,7 +13386,8 @@ export class Avisos {
       const r = await fetch(`${DC}/guilds/${s.guild}/channels`, {
         headers: { Authorization: 'Bot ' + this.env.DISCORD_TOKEN, 'User-Agent': UA },
       });
-      if (r.status !== 200) { sinAcceso++; continue; }
+      const callado = rec.indexOf(s.sv) >= 0;
+      if (r.status !== 200) { if (!callado) sinAcceso++; continue; }
       const cs = await r.json();
       // 🔴 NI LOS DE UNA CATEGORÍA DE STAFF (28/09/2026): FFS LEAGUE tiene
       // «𝔸ℕ𝕌ℕℂ𝕀𝕆𝕊» adentro de «𝒜𝒟𝑀𝐼𝒩𝐼𝒮𝒯𝑅𝒜𝒞𝐼𝒪𝒩», y un anuncio interno
@@ -13382,7 +13403,8 @@ export class Avisos {
       const deTexto = (id) => /^\d{15,22}$/.test(String(id || '')) && cs.find((c) => String(c.id) === String(id) && (c.type === 0 || c.type === 5));
       // 🎤 el chat general, para el bot en vivo cuando lo prende el Dashboard (ver `chatVivo()`)
       const gen = (deTexto(suyo.ge) && String(suyo.ge)) || chatGeneralDe(cs, fuera);
-      if (gen) generales.push({ sv: s.sv, g: s.guild, id: gen });
+      if (gen && !callado) generales.push({ sv: s.sv, g: s.guild, id: gen });
+      const aLista = callado ? callados.an : lista, aInsc = callado ? callados.in : insc, aVer = callado ? [] : ver;
       for (const c of cs) {
         if (c.type !== 0 && c.type !== 5) continue;
         if (fuera.has(String(c.parent_id || ''))) continue;
@@ -13394,20 +13416,20 @@ export class Avisos {
         const n = (c.name || '').normalize('NFKD');
         // 🔑 los de veredictos, aparte: ver `veredictos()`
         if (PATRON_VEREDICTOS.test(n) && !NO_VEREDICTOS.test(n) && !/llave/i.test(n) && !STAFF.test(n)) {
-          ver.push({ id: c.id, nombre: n, sv: s.sv, g: s.guild });
+          aVer.push({ id: c.id, nombre: n, sv: s.sv, g: s.guild });
         }
         // 🔑 los de inscripciones, aparte: ver `inscripciones()`
-        if (PATRON_INSC.test(n) && !STAFF.test(n)) insc.push({ id: c.id, nombre: n, sv: s.sv, g: s.guild, p: String(c.parent_id || '') });
+        if (PATRON_INSC.test(n) && !STAFF.test(n)) aInsc.push({ id: c.id, nombre: n, sv: s.sv, g: s.guild, p: String(c.parent_id || '') });
         // los de staff también dicen «evento», y el bot los lee
         // 🆚 Y «ANUNCIOS» ADENTRO DE UNA CATEGORÍA DE TORNEOS (FVS, 12/10/2026): FVS anuncia en «「📢」Anuncios» de su
         // categoría «🏆〘Torneos〙🏆», y por el nombre del canal solo el vigía no la oía. Medido en los ocho servidores:
         // suma ese canal y ningún otro
         const enTorneos = /anuncio/i.test(n) && PATRON_VIGIA.test(catNombre.get(String(c.parent_id || '')) || '');
         if (STAFF.test(n) || PATRON_INSC.test(n) || (!PATRON_VIGIA.test(n) && !enTorneos)) continue;
-        lista.push({ id: c.id, nombre: n, sv: s.sv, svn: s.nombre || s.sv, g: s.guild, p: String(c.parent_id || '') });
+        aLista.push({ id: c.id, nombre: n, sv: s.sv, svn: s.nombre || s.sv, g: s.guild, p: String(c.parent_id || '') });
       }
       // 🧭 y los del /setup que el nombre no encontró (DESPUÉS de buscar por nombre: así uno que ya está no se duplica)
-      for (const [k, dest] of [['an', lista], ['in', insc], ['ve', ver]]) {
+      for (const [k, dest] of [['an', aLista], ['in', aInsc], ['ve', aVer]]) {
         const c = deTexto(suyo[k]);
         if (!c || fuera.has(String(c.parent_id || '')) || dest.some((x) => String(x.id) === String(c.id))) continue;
         const nom = String(c.name || '').normalize('NFKD');
@@ -13417,7 +13439,7 @@ export class Avisos {
       }
     }
     const canales = { t: ahora, v: CANALES_V, yo, lista, veredictos: ver, inscripciones: insc, generales,
-      sin_acceso: sinAcceso, firma };
+      sin_acceso: sinAcceso, firma, ...(callados.an.length || callados.in.length ? { callados } : {}) };
     // ⚠️ UNA BUSQUEDA QUE NO ENCONTRO NADA NO PISA A UNA QUE SÍ. Si Discord
     // contestó mal a todo, quedarse sin canales es dejar de avisar callado.
     const antes = this.leer('canales');
@@ -13613,6 +13635,8 @@ export class Avisos {
         if (sin.length) for (const m of msgs) { const r = HR.mirar(this, sin, m, HR_H, ahora); if (r && r.ok) break; }
       } catch (e) { this.guardar('hora_error', { t: ahora, error: String(e).slice(0, 160) }); }
     }
+    // 🚪 y los anuncios de los Tier 4, callados. Nunca frena al vigía
+    if (!pausa) { try { await this.calladosEv(canales, ahora); } catch (e) { this.guardar('callados_error', { t: ahora, error: String(e).slice(0, 160) }); } }
     // 🖼️ si quedó algún afiche esperando, la tarea que lo lee. Nunca frena al vigía
     try { await this.lanzarAfiches(ahora); } catch (e) { this.guardar('afiches', { t: ahora, error: String(e).slice(0, 160) }); }
     if (pausa) errores.push('401: el token no sirve; se reintenta en una hora');
@@ -14971,15 +14995,49 @@ export class Avisos {
   }
 
   /**
+   * 🚪 CUÁNDO COMPITE UN TIER 4 (26/12/2026): sus anuncios se leen cada 5 minutos y de cada uno queda sólo la hora y el
+   * servidor (`callados_ev`), nunca el texto. No pasa por `anotar()`: no hay aviso, ni `eventos-hoy`, ni calendario, ni
+   * recordatorio. Sirve para saber cuándo leer sus inscripciones y su llamada, que se borran antes de que pase el ciclo.
+   */
+  async calladosEv(canales, ahora) {
+    const lista = ((canales || {}).callados || {}).an || [];
+    const antes = this.leer('callados_ev') || {};
+    const ev = {};
+    for (const [k, x] of Object.entries(antes)) if (x && x.ini > ahora - 6 * HORA) ev[k] = x;
+    if (lista.length && Math.floor(ahora / MIN) % 5 === 0) {
+      const rs = await Promise.all(lista.slice(0, 6).map(async (c) => {
+        try {
+          const r = await fetch(`${DC}/channels/${c.id}/messages?limit=10`, {
+            headers: { Authorization: 'Bot ' + this.env.DISCORD_TOKEN, 'User-Agent': UA },
+          });
+          return { c, msgs: r.status === 200 ? await r.json() : [] };
+        } catch (e) { return { c, msgs: [] }; }
+      }));
+      for (const { c, msgs } of rs) {
+        for (const m of msgs || []) {
+          if (this.yo && m.author && m.author.id === this.yo) continue;
+          const pub = Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z');
+          if (Number.isNaN(pub) || ahora - pub > EDAD_MAX) continue;
+          const ini = horaDeAnuncio(m, m.timestamp);
+          if (ini != null && ini > ahora - 6 * HORA) ev[m.id] = { sv: c.sv, ini }; else delete ev[m.id];
+        }
+      }
+    }
+    if (JSON.stringify(ev) !== JSON.stringify(antes)) this.guardar('callados_ev', ev);
+  }
+
+  /**
    * Quién se anota: los canales de inscripciones de los servidores con un
    * evento anunciado o en juego, cada minuto. Ver `INSC_ANTES`.
    * ⚠️ SE GUARDA LO QUE DESPUÉS SE BORRA: esa es la gracia. Un mensaje editado
    * se actualiza; uno borrado se queda.
    */
   async inscripciones(ahora) {
-    const lista = (this.leer('canales') || {}).inscripciones || [];
+    const C = this.leer('canales') || {};
+    // 🚪 los de un Tier 4, al final: si no entran en el tope del minuto, primero los de la Liga
+    const lista = (C.inscripciones || []).concat((C.callados || {}).in || []);
     if (!lista.length) return;
-    const svs = svsInscribiendo(this.cuerposRecientes(ahora), ahora);
+    const svs = svsInscribiendo(this.cuerposRecientes(ahora).concat(cuerposCallados(this.leer('callados_ev'))), ahora);
     // también el servidor que tiene una llave que se está tocando
     for (const r of this.sql.exec('SELECT DISTINCT sv FROM vivo WHERE ed > ?', ahora - 3 * HORA).toArray()) {
       if (r.sv) svs.add(r.sv);
@@ -16070,10 +16128,12 @@ export class Avisos {
       if (r.sv) vivos.add(r.sv);
     }
     vivos.delete(SV_PRUEBA);
+    // 🚪 un Tier 4 compitiendo también larga el trabajo que anota quién está en la llamada, pero no figura «en vivo»
+    const callados = [...svsEnVivo(cuerposCallados(this.leer('callados_ev')), ahora)].filter((x) => !vivos.has(x));
     const prev = this.leer('llamada') || {};
     // 🔴 SIN NADA EN VIVO, LA LISTA SE VACÍA (16/12/2026): salía sin escribir, y `/avisos/estado` seguía diciendo «FRZ en
     // vivo» 11 horas después del evento. Quien mira eso para saber si puede reiniciar el grabador esperaba para siempre
-    if (!vivos.size) {
+    if (!vivos.size && !callados.length) {
       if ((prev.vivos || []).length) this.guardar('llamada', Object.assign({}, prev, { vivos: [], mirado: ahora }));
       return;
     }
@@ -21950,7 +22010,8 @@ export class Avisos {
    * la campana de la página —su bandeja y el push—, nunca por DM. Una vez por `clave` y persona (`hechos`).
    */
   async avisarEquipo(sv, clave, titulo, cuerpo, ahora = Date.now()) {
-    if (this.pausada()) return 0;
+    // 🚪 (ni al equipo de un Tier 4: no tiene panel donde verlo)
+    if (this.pausada() || this.tierSv(sv) === 4) return 0;
     const x = (((this.leer('tiers') || {}).servidores) || []).find((s) => s.sv === sv);
     if (!x) return 0;
     const aj = this.ajustes();
@@ -22101,7 +22162,8 @@ export class Avisos {
     const tier = tiers[sv] || x.tier || 1;
     // 🏠 DRA no lo toma de entrada (`PERFIL_FUERA`): sólo si Dlx lo prende en el Dashboard
     const v = (ben[sv] || {}).perfil ?? (PERFIL_FUERA.includes(sv) ? false : (x.ben || {}).perfil);
-    return { x, tier, on: v === undefined ? tier === 1 : v === true };
+    // 🚪 un Tier 4 no lo tiene aunque el beneficio haya quedado prendido de antes (vuelve solo si vuelve a subir)
+    return { x, tier, on: tier !== 4 && (v === undefined ? tier === 1 : v === true) };
   }
 
   /** 🤖 Lo que la bio de siempre sabe del servidor: su sigla, su nombre, su tier, sus números del ciclo y lo que dice su

@@ -139,6 +139,8 @@ jobs:
           node bot/buzon_prueba.mjs
           # 🫂 gente de la Liga en tus mismos servidores: huellas sin ID ni nombre, reemplazar, el tope y sin permiso
           node bot/servidores_prueba.mjs
+          # 🚪 el Tier 4, «sólo reconocido» (26/12/2026): se lee por dentro y no se muestra, no avisa ni abre panel; un 4 nunca cae a 1
+          node bot/tier4_prueba.mjs
           # 🎭 el estilo de juego: la primera vez libre, un cambio por temporada, los viejos desbloqueados y lo del ciclo
           node bot/juego_prueba.mjs
           # 👗 los looks guardados del Inventario: el primero libre, pisar, el tope, borrar y cada uno los suyos

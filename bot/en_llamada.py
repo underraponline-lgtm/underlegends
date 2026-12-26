@@ -422,18 +422,25 @@ def fusionar_sesion(viejo, de_sv, ahora_ms):
     return out
 
 
+def _todos(d):
+    """Los anuncios de `datos/anuncios.json` con los de los servidores en Tier 4 (`reconocidos`, 26/12/2026): quién estuvo en
+    su llamada se sigue guardando, aunque nada de eso se muestre."""
+    d = d or {}
+    return (d.get('anuncios') or []) + ((d.get('reconocidos') or {}).get('anuncios') or [])
+
+
 def anuncios_frescos():
     """Los anuncios del repo: los de GitHub (el ciclo los escribe cada media hora) o los del checkout."""
     try:
         import requests
         r = requests.get(RAW, timeout=15)
         if r.status_code == 200:
-            return (r.json() or {}).get('anuncios') or []
+            return _todos(r.json())
     except Exception:                                    # noqa: BLE001
         pass
     try:
         with io.open(os.path.join(BASE, 'datos', 'anuncios.json'), encoding='utf-8') as f:
-            return (json.load(f) or {}).get('anuncios') or []
+            return _todos(json.load(f))
     except (OSError, ValueError):
         return []
 
@@ -678,7 +685,7 @@ def correr(aplicar=True, foto_sola=False, probar=''):
     ahora = int(time.time() * 1000)
     try:
         with io.open(os.path.join(BASE, 'datos', 'anuncios.json'), encoding='utf-8') as f:
-            anuncios = (json.load(f) or {}).get('anuncios') or []
+            anuncios = _todos(json.load(f))
     except (OSError, ValueError):
         anuncios = []
     if probar:

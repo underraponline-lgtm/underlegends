@@ -242,8 +242,13 @@ def donde(s):
     panel, ese servidor no va: es más seguro no abrir que abrir donde lo apagaron."""
     import chats as CH
     out = {}
+    try:
+        import tiers as TI
+        rec = set(TI.reconocidos())                       # 🚪 en un Tier 4 el bot no escribe (26/12/2026)
+    except Exception:                                     # noqa: BLE001
+        rec = set()
     for sv, gid in CH.servidores():
-        if sv == 'DRA':
+        if sv == 'DRA' or sv in rec:
             continue
         cfg = _cfg(gid)
         if cfg is None or cfg.get('buzon') is False:

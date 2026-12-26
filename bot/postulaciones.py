@@ -112,9 +112,14 @@ def armar(ahora_ms=None):
     ahora_ms = ahora_ms or int(time.time() * 1000)
     S = json.load(io.open(os.path.join(RAIZ, 'datos', 'servidores.json'), encoding='utf-8'))['servidores']
     lista, motivos = [], {}
+    try:
+        import tiers as TI
+        rec = set(TI.reconocidos())                       # 🚪 en un Tier 4 el bot no escribe (26/12/2026)
+    except Exception:                                     # noqa: BLE001
+        rec = set()
     for cod, v in sorted(S.items()):
         g = str((v or {}).get('guild_id') or '')
-        if not re.fullmatch(r'\d{15,22}', g) or g == GUILD_DRA:
+        if not re.fullmatch(r'\d{15,22}', g) or g == GUILD_DRA or cod in rec:
             continue
         r = _get(s, '%s/guilds/%s/channels' % (DC, g), H)
         if not r.ok:

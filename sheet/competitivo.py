@@ -219,7 +219,8 @@ def _entropia(cuentas):
 
 def solo_temporada():
     """🏆 Las siglas cuyos eventos suman SÓLO a la Temporada (T2 y T3, 26/10/2026: `bot/tiers.py`): el Competitivo no
-    los ve. Sin poder leer los tiers, ninguna —como hasta ahora, que no entraban—."""
+    los ve. Sin poder leer los tiers, ninguna —como hasta ahora, que no entraban—.
+    🚪 Con `sin_contar()`: a quien bajó a Tier 4 (26/12/2026) lo ya jugado le cuenta como le contaba."""
     try:
         import os as _os
         import sys as _sys
@@ -227,7 +228,7 @@ def solo_temporada():
         if _b not in _sys.path:
             _sys.path.insert(0, _b)
         import tiers as _TI
-        return _TI.sin('competitivo')
+        return _TI.sin_contar('competitivo')
     except Exception:                                    # noqa: BLE001
         return set()
 

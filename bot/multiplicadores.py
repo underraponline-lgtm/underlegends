@@ -248,7 +248,16 @@ def periodo(ahora=None, a=None):
 
 
 def servidores():
-    """Los servidores que entran al sorteo: donde está el bot."""
+    """Los servidores que entran al sorteo: donde está el bot, sin los de Tier 4 (26/12/2026)."""
+    try:
+        import tiers as TI
+        rec4 = TI.reconocidos()
+    except Exception:                                    # noqa: BLE001
+        rec4 = set()
+    return [s for s in _con_bot() if s not in rec4]
+
+
+def _con_bot():
     try:
         with io.open(os.path.join(BASE, 'datos', 'bot_en.json'), encoding='utf-8') as f:
             svs = [s for s in json.load(f) or [] if isinstance(s, str) and s]

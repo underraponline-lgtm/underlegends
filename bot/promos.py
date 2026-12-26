@@ -167,9 +167,14 @@ def _padron_ids():
 def buscar_canales(s, svs):
     """`{sv: [id del canal]}` de los servidores confirmados."""
     out = {}
+    try:
+        import tiers as TI
+        rec4 = TI.reconocidos()                          # 🚪 las promos de un Tier 4 no se muestran: no se leen
+    except Exception:                                    # noqa: BLE001
+        rec4 = set()
     for sv, d in svs.items():
         g = d.get('guild_id')
-        if not g or not d.get('confirmado'):
+        if not g or not d.get('confirmado') or sv in rec4:
             continue
         r = s.get('%s/guilds/%s/channels' % (API, g), timeout=25)
         if r.status_code != 200:

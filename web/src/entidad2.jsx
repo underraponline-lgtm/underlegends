@@ -216,7 +216,7 @@ export function PerfilSv({ liga, sv, enc }) {
   if (g && g.sv === sv) semana.push(['DORADO ×3', limpio(g.n) + ' · ' + (utc(g.t) <= liga.ahora ? 'se disputa ahora' : liga.dia(g.t))]);
   if (par) semana.push(['GUERRA', 'contra ' + siglaDe(par[0] === sv ? par[1] : par[0]) + ': gana el que más puntos hace por persona']);
   if (meta) semana.push(['META', va + ' de ' + meta + ' personas' + (va >= meta ? ' · cumplida' : ''), Math.min(100, Math.round((100 * va) / meta))]);
-  const otros = Object.values(liga.svs).filter((o) => o.sv !== sv).sort((a, b) => (b.pts || 0) - (a.pts || 0));
+  const otros = Object.values(liga.svs).filter((o) => o.sv !== sv && o.tier).sort((a, b) => (b.pts || 0) - (a.pts || 0));
   // 🎨 EN BANDAS, COMO EL PERFIL DEL RAPERO (17/11/2026, la maqueta privada Y7sWhTvSjVNCRCshPGMXYs: «Sí, pásala»): «Sus
   // eventos» y «Lo último» de antes viven ahora en Su próximo evento, Sus eventos y Su muro
   const items = [['ent-cartas', 'Los que mandan', gente.length], ['sv-muro', 'Muro', null], ['sv-eventos', 'Eventos', D ? D.evs.length : null],

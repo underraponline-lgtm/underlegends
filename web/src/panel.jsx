@@ -1765,7 +1765,7 @@ export function PnServidor({ liga }) {
   const delaSemana = () => Object.keys(M.sv || {}).sort((a, b) => (M.sv[b] - M.sv[a]) || (a < b ? -1 : 1))[0] || '';
   const propio = yo ? svElegido(liga, el, yo.k) || yo.sv : '';
   // 🌙 en pretemporada no hay multiplicadores: el que más puntos tiene en la temporada
-  const primero = () => (Object.values(liga.svs).sort((a, b) => (b.pts || 0) - (a.pts || 0))[0] || {}).sv || '';
+  const primero = () => (Object.values(liga.svs).filter((s) => s.tier).sort((a, b) => (b.pts || 0) - (a.pts || 0))[0] || {}).sv || '';
   const sv = propio || (liga.pre ? primero() : delaSemana());
   if (!sv) return null;
   const x = (M.sv || {})[sv];
