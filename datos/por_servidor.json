@@ -2543,6 +2543,19 @@
    }
   },
   "Brix": {
+   "DRA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "",
     "ev": 1,
@@ -7487,6 +7500,19 @@
     "pts": 4125,
     "racha": "0/0"
    },
+   "DRA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "DW": {
     "duelos": "",
     "ev": 1,
@@ -10117,6 +10143,19 @@
      "fin": 1
     }
    },
+   "DRA": {
+    "duelos": "0/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 6600,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "0/1",
     "ev": 4,
@@ -10758,6 +10797,19 @@
     "pts": 7250,
     "racha": "0/0"
    },
+   "DRA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "0/2",
     "ev": 4,
@@ -11351,6 +11403,19 @@
     "racha": "0/1",
     "tg": {
      "fin": 1
+    }
+   },
+   "DRA": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 8800,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
     }
    },
    "DW": {
@@ -13462,6 +13527,21 @@
     "racha": "0/0"
    }
   },
+  "Meteoro": {
+   "DRA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   }
+  },
   "MetriOdin": {
    "ACAD": {
     "duelos": "",
@@ -15278,6 +15358,20 @@
     "pts": 4125,
     "racha": "0/0"
    },
+   "DRA": {
+    "duelos": "1/2",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 11000,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "2/4",
     "ev": 13,
@@ -15854,6 +15948,19 @@
    }
   },
   "Paup": {
+   "DRA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "0/1",
     "ev": 2,
@@ -16426,6 +16533,21 @@
     "racha": "2/3",
     "tg": {
      "fin": 14
+    }
+   }
+  },
+  "Psico": {
+   "DRA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
     }
    }
   },
@@ -17164,6 +17286,21 @@
     "pod": 0,
     "pts": 6000,
     "racha": "0/0"
+   }
+  },
+  "Rojax": {
+   "DRA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
    }
   },
   "Rubik": {
@@ -22110,6 +22247,21 @@
     "racha": "0/0"
    }
   },
+  "dex": {
+   "DRA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4400,
+    "racha": "0/0",
+    "tg": {
+     "fund": true,
+     "nuevo": true
+    }
+   }
+  },
   "doble h": {
    "FFA": {
     "duelos": "0/1",
@@ -22751,6 +22903,22 @@
     "pod": 0,
     "pts": 2812,
     "racha": "0/0"
+   }
+  },
+  "marcos el folla panchok": {
+   "DRA": {
+    "duelos": "2/2",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 16500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "fund": true,
+     "nuevo": true
+    }
    }
   },
   "martines": {

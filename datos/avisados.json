@@ -85741,5 +85741,188 @@
    ]
   ],
   "v": 2
+ },
+ "845": {
+  "antes": {
+   "Brix": [
+    253,
+    592,
+    false
+   ],
+   "Gus": [
+    91,
+    116,
+    false
+   ],
+   "Kuni": [
+    92,
+    118,
+    false
+   ],
+   "Lalox": [
+    133,
+    189,
+    false
+   ],
+   "Lizeninn": [
+    13,
+    13,
+    false
+   ],
+   "ONZASS": [
+    81,
+    104,
+    false
+   ],
+   "Paup": [
+    247,
+    575,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Lizeninn",
+    "Gus",
+    "Lizeninn"
+   ],
+   [
+    "Lizeninn",
+    "Lalox",
+    "Lizeninn"
+   ],
+   [
+    "marcos el folla panchok",
+    "Psico",
+    "marcos el folla panchok"
+   ],
+   [
+    "marcos el folla panchok",
+    "Meteoro",
+    "marcos el folla panchok"
+   ],
+   [
+    "Kuni",
+    "Brix",
+    "Kuni"
+   ],
+   [
+    "Kuni",
+    "Paup",
+    "Kuni"
+   ],
+   [
+    "ONZASS",
+    "dex",
+    "ONZASS"
+   ],
+   [
+    "ONZASS",
+    "Rojax",
+    "ONZASS"
+   ],
+   [
+    "marcos el folla panchok",
+    "Lizeninn",
+    "marcos el folla panchok"
+   ],
+   [
+    "ONZASS",
+    "Kuni",
+    "ONZASS"
+   ],
+   [
+    "Lizeninn",
+    "Kuni",
+    "Lizeninn"
+   ],
+   [
+    "marcos el folla panchok",
+    "ONZASS",
+    "marcos el folla panchok"
+   ]
+  ],
+  "ev_antes": {
+   "Brix": 2,
+   "Gus": 24,
+   "Kuni": 11,
+   "Lalox": 7,
+   "Lizeninn": 81,
+   "ONZASS": 28,
+   "Paup": 2
+  },
+  "fecha": "26/12",
+  "nombre": "NOMBRE COMPETENCIA",
+  "num": 845,
+  "participantes": 12,
+  "sello": {
+   "marcos el folla panchok": ""
+  },
+  "sv": "DRA",
+  "t": "2026-12-26T21:55:10Z",
+  "tabla": [
+   [
+    "marcos el folla panchok",
+    "Campeón",
+    7500
+   ],
+   [
+    "ONZASS",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Lizeninn",
+    "Tercero",
+    4000
+   ],
+   [
+    "Kuni",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Gus",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lalox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Psico",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Meteoro",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Paup",
+    "Cuartos",
+    2000
+   ],
+   [
+    "dex",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rojax",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

@@ -90844,5 +90844,173 @@
   "ver": {
    "v": 1
   }
+ },
+ "845": {
+  "dia": "2026-12-26",
+  "escala": "8-15",
+  "fecha": "26/12",
+  "links": [
+   "https://discord.com/channels/841017460341604382/1503270617770623066/1586461064604811396"
+  ],
+  "n": 845,
+  "nombre": "NOMBRE COMPETENCIA",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Lizeninn",
+       "Gus",
+       "Lalox"
+      ],
+      "Lizeninn",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "marcos el folla panchok",
+       "Psico",
+       "Meteoro"
+      ],
+      "marcos el folla panchok",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Kuni",
+       "Brix",
+       "Paup"
+      ],
+      "Kuni",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "ONZASS",
+       "dex",
+       "Rojax"
+      ],
+      "ONZASS",
+      "triple (3 bandas)"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "marcos el folla panchok",
+       "Lizeninn"
+      ],
+      "marcos el folla panchok",
+      ""
+     ],
+     [
+      [
+       "ONZASS",
+       "Kuni"
+      ],
+      "ONZASS",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Lizeninn",
+       "Kuni"
+      ],
+      "Lizeninn",
+      ""
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "marcos el folla panchok",
+       "ONZASS"
+      ],
+      "marcos el folla panchok",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DRA",
+  "tabla": [
+   [
+    "marcos el folla panchok",
+    "Campeón",
+    7500
+   ],
+   [
+    "ONZASS",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Lizeninn",
+    "Tercero",
+    4000
+   ],
+   [
+    "Kuni",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Gus",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lalox",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Meteoro",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Paup",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Psico",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Rojax",
+    "Cuartos",
+    2000
+   ],
+   [
+    "dex",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 160,
+   "v": 1
+  }
  }
 }

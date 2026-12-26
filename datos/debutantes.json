@@ -3748,6 +3748,19 @@
    "vence": "2026-12-19T01:31:01+00:00",
    "vencido": false
   },
+  "Meteoro": {
+   "avisado": "2026-12-26",
+   "chat": "2026-12-26",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T19:09:52+00:00",
+   "did": "1392280902997905539",
+   "evento": "NOMBRE COMPETENCIA",
+   "n": 845,
+   "sv": "DRA",
+   "vence": "2027-01-02T19:09:52+00:00",
+   "vencido": false
+  },
   "Mexicano": {
    "avisado": "2026-11-19",
    "chat": "2026-11-19",
@@ -4355,6 +4368,19 @@
    "vence": "2026-10-21T23:10:06+00:00",
    "vencido": false
   },
+  "Psico": {
+   "avisado": "2026-12-26",
+   "chat": "2026-12-26",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T19:09:52+00:00",
+   "did": "",
+   "evento": "NOMBRE COMPETENCIA",
+   "n": 845,
+   "sv": "DRA",
+   "vence": "2027-01-02T19:09:52+00:00",
+   "vencido": false
+  },
   "Pulido": {
    "avisado": "2026-11-29",
    "chat": "2026-11-29",
@@ -4544,6 +4570,19 @@
    "n": 478,
    "sv": "SR",
    "vence": "2026-10-23T17:34:15+00:00",
+   "vencido": false
+  },
+  "Rojax": {
+   "avisado": "2026-12-26",
+   "chat": "2026-12-26",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T19:09:52+00:00",
+   "did": "1257834603906072590",
+   "evento": "NOMBRE COMPETENCIA",
+   "n": 845,
+   "sv": "DRA",
+   "vence": "2027-01-02T19:09:52+00:00",
    "vencido": false
   },
   "Ruby": {
@@ -6017,6 +6056,19 @@
    "vence": "2026-11-01T15:41:26+00:00",
    "vencido": true
   },
+  "dex": {
+   "avisado": "2026-12-26",
+   "chat": "2026-12-26",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T19:09:52+00:00",
+   "did": "",
+   "evento": "NOMBRE COMPETENCIA",
+   "n": 845,
+   "sv": "DRA",
+   "vence": "2027-01-02T19:09:52+00:00",
+   "vencido": false
+  },
   "dranles": {
    "avisado": "2026-12-25",
    "chat": "2026-12-25",
@@ -6350,6 +6402,19 @@
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
    "vencido": true
+  },
+  "marcos el folla panchok": {
+   "avisado": "2026-12-26",
+   "chat": "2026-12-26",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T19:09:52+00:00",
+   "did": "",
+   "evento": "NOMBRE COMPETENCIA",
+   "n": 845,
+   "sv": "DRA",
+   "vence": "2027-01-02T19:09:52+00:00",
+   "vencido": false
   },
   "martines": {
    "avisado_cumplido": "2026-12-19",

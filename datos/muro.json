@@ -670,6 +670,15 @@
 "temporada"
 ]
 },
+"onzass": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "monet": {
 "rg": "D",
 "c": []
@@ -796,8 +805,8 @@
 "temporada"
 ]
 },
-"onzass": {
-"rg": "E",
+"crk": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -805,11 +814,10 @@
 "temporada"
 ]
 },
-"crk": {
+"gus": {
 "rg": "D",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -892,14 +900,6 @@
 "emizor": {
 "rg": "D",
 "c": []
-},
-"gus": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "under": {
 "rg": "",
@@ -1242,6 +1242,13 @@
 "temporada"
 ]
 },
+"lalox": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "tho": {
 "rg": "",
 "c": []
@@ -1357,13 +1364,6 @@
 "pomberito": {
 "rg": "",
 "c": []
-},
-"lalox": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
 },
 "inku": {
 "rg": "",
@@ -3048,14 +3048,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"mats"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "rango",
 "t": "2026-11-06T01:04:02Z",
@@ -6682,6 +6674,15 @@
 ],
 "rk": "temporada",
 "pos": 10
+},
+{
+"tipo": "rango",
+"t": "2026-12-26T22:08:39Z",
+"quien": [
+"ONZASS"
+],
+"rg": "D",
+"primero": false
 }
 ],
 "noche_antes": {
@@ -7745,116 +7746,6 @@
 }
 },
 "noches": {
-"2026-12-12": {
-"tipo": "resnoche",
-"t": "2026-12-13T08:00:00Z",
-"dia": "2026-12-12",
-"eventos": 2,
-"part": 40,
-"campeones": [
-{
-"ev": "HEINEKEN FREE",
-"sv": "FFA",
-"ll": 786,
-"quien": [
-[
-"Six",
-"six"
-],
-[
-"Agus",
-"agus"
-],
-[
-"Luzzano",
-"luzzano"
-],
-[
-"Lambroggini",
-"lambroggini"
-],
-[
-"Oasis",
-"oasis"
-]
-]
-},
-{
-"ev": "RED BULL MINUTOS",
-"sv": "FVS",
-"ll": 787,
-"quien": [
-[
-"Saiko",
-"saiko"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Saiko",
-"k": "saiko",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Mknoli",
-"k": "",
-"pts": 5000,
-"ev": 1
-},
-{
-"n": "Six",
-"k": "six",
-"pts": 5000,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "Salmón",
-"k": "",
-"de": 536,
-"a": 463
-},
-{
-"n": "CUARTOS•••",
-"k": "",
-"de": 533,
-"a": 470
-},
-{
-"n": "Luzzano",
-"k": "luzzano",
-"de": 373,
-"a": 339
-}
-],
-"sorpresas": [
-{
-"n": "Luzzano",
-"k": "luzzano",
-"que": "primer",
-"ev": "HEINEKEN FREE",
-"desde": 373
-},
-{
-"n": "Lambroggini",
-"k": "lambroggini",
-"que": "primer",
-"ev": "HEINEKEN FREE",
-"desde": 336
-},
-{
-"n": "Saiko",
-"k": "saiko",
-"que": "primer",
-"ev": "RED BULL MINUTOS",
-"desde": 92
-}
-]
-},
 "2026-12-13": {
 "tipo": "resnoche",
 "t": "2026-12-14T08:00:00Z",
@@ -8883,6 +8774,74 @@
 "desde": 190
 }
 ]
+},
+"2026-12-26": {
+"tipo": "resnoche",
+"t": "2026-12-27T08:00:00Z",
+"dia": "2026-12-26",
+"eventos": 1,
+"part": 12,
+"campeones": [
+{
+"ev": "NOMBRE COMPETENCIA",
+"sv": "DRA",
+"ll": 845,
+"quien": [
+[
+"marcos el folla panchok",
+""
+]
+]
+}
+],
+"suman": [
+{
+"n": "marcos el folla panchok",
+"k": "",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "ONZASS",
+"k": "onzass",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Lizeninn",
+"k": "lizeninn",
+"pts": 4000,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Brix",
+"k": "",
+"de": 253,
+"a": 213
+},
+{
+"n": "Paup",
+"k": "",
+"de": 247,
+"a": 214
+},
+{
+"n": "ONZASS",
+"k": "onzass",
+"de": 81,
+"a": 70
+}
+],
+"sorpresas": [
+{
+"n": "marcos el folla panchok",
+"k": "",
+"que": "debut",
+"ev": "NOMBRE COMPETENCIA"
+}
+]
 }
 },
 "extra": {
@@ -9035,7 +8994,7 @@
 "eidp": 1,
 "gocho": 2,
 "neo": 0,
-"onzass": 0,
+"onzass": 1,
 "eclipsito": 0,
 "sosaatr": 0,
 "badterne": 0,

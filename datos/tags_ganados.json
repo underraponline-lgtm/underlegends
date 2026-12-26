@@ -3028,6 +3028,15 @@
    ]
   }
  },
+ "brix": {
+  "temporada": {
+   "🧳 VIAJERO": [
+    "🧳 VIAJERO",
+    "t1",
+    1798323000083
+   ]
+  }
+ },
  "bruno": {
   "temporada": {
    "🌱 PROMESA": [
@@ -5703,6 +5712,15 @@
     "🧳 VIAJERO",
     "t1",
     1795326365320
+   ]
+  }
+ },
+ "dex": {
+  "servidor": {
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1798323000083
    ]
   }
  },
@@ -10841,6 +10859,11 @@
  },
  "kuni": {
   "pais": {
+   "DA LA CARA": [
+    "DA LA CARA",
+    "t1",
+    1798323000083
+   ],
    "EMBAJADOR": [
     "EMBAJADOR",
     "t1",
@@ -10887,6 +10910,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1797318326679
+   ],
+   "🛫 NÓMADA": [
+    "🛫 NÓMADA",
+    "t1",
+    1798323000083
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
@@ -10988,6 +11016,11 @@
    ]
   },
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1798323000083
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",
@@ -13533,6 +13566,37 @@
    ]
   }
  },
+ "marcoselfollapanchok": {
+  "servidor": {
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1798323000083
+   ],
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1798323000083
+   ]
+  },
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798323000083
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1798323000083
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798323000083
+   ]
+  }
+ },
  "marcus": {
   "temporada": {
    "🧟 RESUCITADO": [
@@ -14863,6 +14927,15 @@
     "🧳 VIAJERO",
     "t1",
     1797735147407
+   ]
+  }
+ },
+ "meteoro": {
+  "servidor": {
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1798323000083
    ]
   }
  },
@@ -19974,6 +20047,15 @@
    ]
   }
  },
+ "psico": {
+  "servidor": {
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1798323000083
+   ]
+  }
+ },
  "publicenemy": {
   "servidor": {
    "🧱 FUNDADOR": [
@@ -20630,6 +20712,15 @@
     "🧱 FUNDADOR",
     "t1",
     1795661323968
+   ]
+  }
+ },
+ "rojax": {
+  "servidor": {
+   "🧱 FUNDADOR": [
+    "🧱 FUNDADOR",
+    "t1",
+    1798323000083
    ]
   }
  },
