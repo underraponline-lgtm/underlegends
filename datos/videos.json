@@ -7,6 +7,7 @@
   "6QHtp8k47CQ",
   "9QyNHytcGW0",
   "9d6l02wWa8M",
+  "DfEiKJHPwUM",
   "GXymA9Pj25A",
   "HWequHE8CLU",
   "Heye5aNmWo0",
@@ -18,7 +19,6 @@
   "Ruay8MNgAV4",
   "ZFLAVQgSb8w",
   "_hyQA9t7C8s",
-  "aJ27IEe141M",
   "adwcLNwVL6o",
   "b8gCKQaF3Rs",
   "bQnArgTqoac",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "yh7A89W3i5Y",
   "zJ2EgCUubM0",
+  "aJ27IEe141M",
   "sf3pyb9FUr8",
   "-ZqzHcgqFao",
   "JHN1RzmCTmk",
@@ -2540,6 +2541,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "DfEiKJHPwUM",
+    "¿RECHAZÓ LA FMS? 😳 | Valdrax vs Charro #batallasderap #freestyle #fms"
+   ],
    [
     "HWequHE8CLU",
     "RIMÓ UN TANGO CON LA MUERTE 🤯 | MCNadie vs Soulb vs Lizeninn #batallasderap #freestyle"
@@ -5151,7 +5156,7 @@
   ],
   "9QyNHytcGW0": [
    "2026-12-25T17:19:42Z",
-   908
+   913
   ],
   "9Ui-kVstPMk": [
    "2026-11-18T06:33:00Z",
@@ -5204,6 +5209,10 @@
   "DIoy66lmfes": [
    "2026-12-06T06:23:48Z",
    18
+  ],
+  "DfEiKJHPwUM": [
+   "2026-12-26T19:00:12Z",
+   3
   ],
   "EArxcMi3PUs": [
    "2025-11-26T03:26:54Z",
@@ -5263,7 +5272,7 @@
   ],
   "HWequHE8CLU": [
    "2026-12-26T16:24:24Z",
-   1
+   15
   ],
   "Heye5aNmWo0": [
    "2026-03-09T18:09:54Z",
@@ -5619,7 +5628,7 @@
   ],
   "_hyQA9t7C8s": [
    "2026-12-21T12:20:05Z",
-   20
+   22
   ],
   "a-Va_BBxx_M": [
    "2026-11-27T13:37:47Z",
@@ -6234,6 +6243,7 @@
    "ZSvM1lphVHk"
   ],
   "Charro": [
+   "DfEiKJHPwUM",
    "hnoXlKNthGM",
    "MOjeuhsIa-4",
    "j33ubwnKK9Y",
@@ -6244,8 +6254,7 @@
    "2vAn0QhDTe4",
    "ERatrinI150",
    "PFQnQpCHssU",
-   "0AkqQE7nmUY",
-   "aajE_1XM8L4"
+   "0AkqQE7nmUY"
   ],
   "Cinexfilo": [
    "akDQAeENySQ",
@@ -8229,6 +8238,13 @@
    [
     "Henry",
     "Kamui"
+   ]
+  ],
+  "DfEiKJHPwUM": [
+   "¿RECHAZÓ LA FMS? 😳 | Valdrax vs Charro #batallasderap #freestyle #fms",
+   "DRA",
+   [
+    "Charro"
    ]
   ],
   "DipSFp_bQ5A": [
@@ -12285,5 +12301,5 @@
    ]
   ]
  },
- "visto": "2026-12-26T18:59:48+00:00"
+ "visto": "2026-12-26T19:28:53+00:00"
 }

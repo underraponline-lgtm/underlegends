@@ -1,45 +1,6 @@
 {
- "cuando": "2026-12-26T18:56:38+00:00",
+ "cuando": "2026-12-26T19:25:58+00:00",
  "anuncios": [
-  {
-   "nombre": "PARTICIPANTES/CUPOS : INFINITOS",
-   "servidor": "DRA",
-   "canal": "✦⭐・competenciasMIx",
-   "msg_id": "1586454000205561978",
-   "cuando": "2026-12-26T18:41:48",
-   "canal_id": "1501086026729521202",
-   "guild_id": "841017460341604382",
-   "organizador": "@the amazing shogun",
-   "orgs": [
-    {
-     "n": "the amazing shogun",
-     "id": "962438373295923280"
-    }
-   ],
-   "autor_h": "3d9346753dd3ddbd",
-   "cupos_texto": "INFINITOS",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "4x4 3 vueltas",
-   "horario": "<t:1798317000:s>",
-   "fecha": "",
-   "premios": "AURA",
-   "staff": {
-    "jurado": [
-     "the amazing shogun"
-    ],
-    "dj": [
-     "LIL DRAKO RAP"
-    ]
-   },
-   "autor": "the amazing shogun",
-   "staff_cuentas": {
-    "the amazing shogun": "962438373295923280",
-    "LIL DRAKO RAP": "1462602972197556237"
-   },
-   "categoria_id": "1511754900026032139"
-  },
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
    "servidor": "FFA",
