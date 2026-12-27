@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1008
+   "vistas": 1009
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,7 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1635
+   "vistas": 1636
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -73,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 866
+   "vistas": 867
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -100,7 +100,34 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 873
+   "vistas": 874
+  },
+  "1580305760888291349": {
+   "canal": "1558623675224293536",
+   "desde": "2026-12-27T18:24:31+00:00",
+   "evento": "BATALLA 1",
+   "fecha": "09/12",
+   "pares": [
+    [
+     "darnbless",
+     "player"
+    ],
+    [
+     "juanki",
+     "ojoscanabicos"
+    ],
+    [
+     "krish",
+     "xplicit"
+    ],
+    [
+     "lambroggini",
+     "ruvick"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "WOF",
+   "vistas": 1
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
@@ -152,7 +179,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 330
+   "vistas": 331
   },
   "1582861608655261828": {
    "canal": "1558623675224293536",
@@ -179,7 +206,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 10
+   "vistas": 11
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -206,7 +233,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 434
+   "vistas": 435
   }
  }
 }
