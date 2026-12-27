@@ -42,8 +42,9 @@ export function pedirRacha() {
     RACHA_DE = deQuien;
     // 🚪 si a esta cuenta le toca la página nueva: la marca que lee el primer script de la página (web/montar.py)
     try {
-      if (d && d.racha && deQuien) {
-        if (d.nueva) localStorage.setItem('lg:nueva', JSON.stringify({ id: deQuien, t: Date.now() }));
+      const id = W.DC && W.DC.id;
+      if (d && d.racha && id) {
+        if (d.nueva) localStorage.setItem('lg:nueva', JSON.stringify({ id: String(id), t: Date.now() }));
         else localStorage.removeItem('lg:nueva');
       }
     } catch (e) { /* sin almacenamiento */ }

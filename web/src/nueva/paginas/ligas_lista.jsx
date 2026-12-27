@@ -10,7 +10,7 @@ import { nomTexto, useSalon } from '../../mesawards.jsx';
 import { nominadoDe } from '../../mesvoto.jsx';
 import { escena, nombreSv } from './eventos_util.jsx';
 import { Avisame, CIERRE, Car, Faq, Flechas, Lo, Nom, aLiga, aPerfil, cap, cartaLiga, cerradaDe, cierreDe, coma, conDetalle, cuentas, diaDe, diaSin,
-  estadoLiga, fondoH, herramientas, pl, quieto, topCierre, useAhora, useDetalle, useFila } from './ligas_util.jsx';
+  elDia, estadoLiga, fondoH, herramientas, pl, quieto, topCierre, useAhora, useDetalle, useFila } from './ligas_util.jsx';
 
 const INVICTO = 5;
 const largo = (t) => (t.length > 38 ? ' xl' : t.length > 26 ? ' la' : '');
@@ -63,7 +63,7 @@ export function Cuando({ liga, L, e, vivo }) {
       <div>
         <dt>{vivo ? 'Ahora' : 'Lo que viene'}</dt>
         <dd>{vivo ? <span className="viv">En vivo</span> : e.c === 'fin' ? 'Ya terminó' : P ? cap(e.dias === 0 ? 'hoy' : e.dias === 1 ? 'mañana' : diaDe(e.dia)) : 'Todavía sin anunciar'}
-          {P && !vivo ? <small>{[P.j ? 'Jornada ' + P.j : '', P.t ? liga.dia(P.t) : 'La hora la dice su servidor'].filter(Boolean).join('. ')}</small> : null}</dd>
+          {P && !vivo ? <small>{[P.j ? 'Jornada ' + P.j : '', P.t ? elDia(liga, P.t) : 'La hora la dice su servidor'].filter(Boolean).join('. ')}</small> : null}</dd>
       </div>
       {L.ult_t && !vivo ? <div><dt>Última</dt><dd>{cap(liga.cuando(L.ult_t))}{L.bat ? <small>{pl(L.bat, 'batalla', 'batallas')} en la tabla</small> : null}</dd></div> : null}
     </dl>
@@ -129,8 +129,8 @@ export function BandaNominados({ liga }) {
       if (t.k && caras.length < 5 && !caras.includes(t.k)) caras.push(t.k);
     }));
   }
-  const texto = ab ? (ab.votando ? 'Ya se vota. Cierra ' + liga.dia(ab.cierra) + '.' : 'Mira quién está nominado. Se vota desde ' + liga.dia(ab.abre) + '.')
-    : 'Salen ' + liga.dia(nominadoDe(viv)) + '.';
+  const texto = ab ? (ab.votando ? 'Ya se vota. Cierra ' + elDia(liga, ab.cierra) + '.' : 'Mira quién está nominado. Se vota desde ' + elDia(liga, ab.abre) + '.')
+    : 'Salen ' + elDia(liga, nominadoDe(viv)) + '.';
   return (
     <a className="lg-pn" href={'#/salon/awards/' + (ab && ab.votando ? 'votar' : 'nominados')}>
       <span className="an">
@@ -145,6 +145,8 @@ export function BandaNominados({ liga }) {
 /** El estante de campeones de liga. `n`: cuántos (sin `n`, todos y con flechas) */
 export function Estante({ liga, titulo, n, id }) {
   const fila = useFila();
+  // las tarjetas de liga vienen con el detalle: se pide aquí también, porque el Salón no pasa por la portada
+  useDetalle(liga.d.sello);
   const xs = ((liga.d.ligas || {}).salon) || [];
   if (!xs.length) return null;
   return (
@@ -163,7 +165,7 @@ export function Estante({ liga, titulo, n, id }) {
             <li key={x.id + x.ult}>
               <a href={aLiga(cid)}>
                 <span className="tr">{u ? <img src={u} alt="" loading="lazy" decoding="async" /> : <span className="sc"><Car k={k} n={x.c} z={170} /></span>}</span>
-                <b className="gr">{liga.aka(x.c, k)}</b>
+                <b className={'gr' + (liga.aka(x.c, k).length > 14 ? ' xl' : liga.aka(x.c, k).length > 9 ? ' la' : '')}>{liga.aka(x.c, k)}</b>
                 <span>{x.n}{x.lt ? ', Temporada ' + x.lt : ''}</span>
                 {t ? <small>{liga.cuando(t)}</small> : null}
               </a>

@@ -34,10 +34,11 @@
 .pf-zpa i{color:#111}
 .pf-zrs9 a{display:grid;place-items:center;min-width:44px;min-height:44px}
 .pf-zln{display:flex;flex-wrap:wrap;gap:0 22px}
-.pf-zpb1{grid-template-columns:minmax(0,1fr)}
-.pf-zpb1>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
-@media(max-width:900px){.pf-zpb1>div:first-child{grid-template-columns:minmax(0,1fr)}}
+.pf-zpb.pf-zpb1{grid-template-columns:minmax(0,1fr)}
+.pf-zpb.pf-zpb1>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+@media(max-width:900px){.pf-zpb.pf-zpb1>div:first-child{grid-template-columns:minmax(0,1fr)}}
 .pf-z20.pf-zl9 b{font-size:clamp(72px,7.4vw,104px)}
+.pf-zrv{align-content:start}
 .pf-zer9{font-size:16px;font-weight:700;margin-top:6px}
 .pf-zrp9{display:grid;gap:14px;justify-items:start;max-width:560px}
 .pf-zrp9 textarea{width:100%;min-height:120px;padding:12px 14px;font-size:18px;background:#fff;color:#111;border:3px solid #111;border-radius:0}
@@ -1021,3 +1022,5 @@ button.pf-zga{width:100%;height:100%}
 }.pf-cta .pf-zrs9 :is(a,button):not(.pf-lk){width:44px}
 .pf-cta .pf-zvt h3.pf-gr{word-spacing:.12em}
 .pf-cta :is(.pf-zl0,.pf-zl5,.pf-zth) img:is([src*="/s-"],[src*="/crew-"]){border-radius:50%;object-fit:cover}
+/* (27/12) en celular el primer número (más de un millón) ocupa su renglón y no pisa al de al lado */
+@media(max-width:740px){.pf-zst .pf-zsn>div:first-child{grid-column:1/-1}}

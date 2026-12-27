@@ -96,7 +96,7 @@ export default function Salon({ liga }) {
           <div className="an">
             <h2 className="gr">La escalera</h2>
             <p>Cada podio te sube. Con el primero ya estás adentro, y no se baja nunca.</p>
-            <ol style={{ gridTemplateColumns: 'repeat(' + esc.pasos.length + ',minmax(0,1fr))' }}>{esc.pasos.map(([u, , nom, n], i) => (
+            <ol>{esc.pasos.map(([u, , nom, n], i) => (
               <li key={nom} style={{ '--i': i }}>
                 <span className="ca">{enPaso(i).map((x) => <Car key={x[0]} k={kDe(x[0])} n={x[0]} z={56} />)}</span>
                 <div><b className="gr">{nom}</b><small>{pl(u, 'podio', 'podios')}</small><span>{pl(n || 0, 'rapero', 'raperos')}</span></div>

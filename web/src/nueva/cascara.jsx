@@ -40,6 +40,7 @@ export const MENU = [
   ['Plazas', 'plazas'],
   ['Comunidad', 'publicaciones', [
     ['Publicaciones', 'publicaciones', 'Lo que va pasando y lo que dicen'],
+    ['Buscar rival', 'rival', 'Una batalla amistosa, cuando quieras'],
     ['Crews', 'crews', 'Arma la tuya o únete a una'],
     ['Servidores', 'socios', 'Los lugares donde se rapea'],
     ['Tarjetas', 'tarjetas', 'La de cada rapero'],
@@ -56,7 +57,7 @@ export const MENU = [
 ];
 // qué palabra del menú queda marcada en cada página
 const DE_MENU = { '': 'Lobby', eventos: 'Eventos', llave: 'Eventos', ligas: 'Eventos', competencias: 'Eventos', pro: 'Eventos', ranking: 'Ranking',
-  videos: 'Videos', plazas: 'Plazas', publicaciones: 'Comunidad', crews: 'Comunidad', crew: 'Comunidad', socios: 'Comunidad', sv: 'Comunidad',
+  videos: 'Videos', plazas: 'Plazas', publicaciones: 'Comunidad', comunidad: 'Comunidad', rival: 'Comunidad', crews: 'Comunidad', crew: 'Comunidad', socios: 'Comunidad', sv: 'Comunidad',
   tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
 
 const Lupa = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>;

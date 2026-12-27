@@ -16,6 +16,9 @@ import { Boton, Cara, Escudo, Foto, escena } from '../piezas.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 
+/** El nombre de una sala sin sus adornos de adelante («・ Cypher», «⌈⌋ 1vs1»). */
+const canal = (n) => { const t = limpio(n); return t.replace(/^[^\p{L}\p{N}]+/u, '') || t; };
+
 const W = typeof window !== 'undefined' ? window : {};
 const CARTAS = ['temporada', 'competitivo', 'servidor', 'pais'];
 const NOMBRE_CARTA = { temporada: 'Temporada', competitivo: 'Competitiva', servidor: 'Servidor', pais: 'País' };
@@ -294,6 +297,8 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
   const f = verificado ? liga.persona(dc.clave) : null;
   const conCartas = !!(f && (f.c || []).some((c) => CARTAS.includes(c)));
   const crew = liga.yo ? liga.crewDe(liga.yo) : null;
+  const g = crew && Array.isArray(crew.gente) ? crew.gente.map(limpio).filter(Boolean) : [];
+  const son = g.length > 3 ? g.slice(0, 3).join(', ') + ' y ' + (g.length - 3) + ' más' : g.join(', ').replace(/, ([^,]*)$/, ' y $1');
   const nCrews = ((liga.d && liga.d.crews) || []).length;
   const nombre = verificado ? liga.nombreDe(dc.clave, dc.n) : dc && dc.n ? limpio(dc.n) : 'Sigues tú';
   const fondo = escena(liga, 'escena');
@@ -336,7 +341,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
             {crew ? (
               <button type="button" className="vs crw" onClick={() => ir('crew/' + encodeURIComponent(crew.clave || crew.crew))}>
                 <img src="/ul.png" alt="" className="lb-ul" />
-                <span><b>{limpio(crew.crew)}</b><small>Tu crew{crew.rk ? ', puesto ' + crew.rk : ''}{crew.gente ? '. Son ' + crew.gente : ''}</small></span>
+                <span><b>{limpio(crew.crew)}</b><small>Tu crew{crew.rk ? ', puesto ' + crew.rk : ''}{son ? '. Son ' + son : ''}</small></span>
               </button>
             ) : nCrews ? (
               <button type="button" className="vs crw" onClick={() => ir('crews')}>
@@ -363,8 +368,8 @@ function LoTuyo({ liga, ir, dc, salas, P, saldo }) {
     papeles.push(
       <li className="riv" key="riv"><button type="button" onClick={(e) => { if (!bajarA(e.currentTarget, 'lb-aho')) ir('eventos'); }}>
         <b className="gr">Rapear ahora</b>
-        <span className="ob lgs">{salas.slice(0, 2).map((x, i) => <Foto key={i} src={liga.logo(x.sv)} />)}</span>
-        <small>{a.p} en {limpio(a.n || 'la llamada')} de {nombreSv(liga, a.sv)}</small>
+        <span className="ob lgs">{[...new Set(salas.map((x) => x.sv))].slice(0, 2).map((sv) => <Foto key={sv} src={liga.logo(sv)} />)}</span>
+        <small>{a.p} en {canal(a.n || 'la llamada')} de {nombreSv(liga, a.sv)}</small>
       </button></li>,
     );
   }
@@ -477,7 +482,7 @@ function SeBusca({ liga, ir }) {
       {b.v ? <div className="ctl"><span className="gr">{num(b.v)}<small>puntos si le ganas</small></span></div> : null}
       {sueltos.length > 1 ? (
         <div className="otr" role="group" aria-label="Los otros buscados">
-          {sueltos.slice(0, 5).map((x, j) => <button key={x.k || x.n} type="button" aria-pressed={j === Math.min(i, sueltos.length - 1)} aria-label={limpio(x.n)} onClick={() => setI(j)}><Cara k={x.k} n={x.n} t={0} /></button>)}
+          {sueltos.slice(0, 5).map((x, j) => <button key={x.k || x.n} type="button" aria-pressed={j === Math.min(i, sueltos.length - 1)} aria-label={canal(x.n)} onClick={() => setI(j)}><Cara k={x.k} n={x.n} t={0} /></button>)}
         </div>
       ) : null}
       <button type="button" className="lk" onClick={() => ir('ranking/mw')}>{sueltos.length > 1 ? 'Ver los ' + sueltos.length + ' que siguen sueltos' : 'Ver cómo se le gana'}</button>
@@ -595,7 +600,7 @@ function SuenaAhora({ liga, salas, fijas }) {
         <div className="atx">
           <h2>Suena ahora</h2>
           <div className="lb-ati">
-            <p className="gr">{limpio(x.n || 'Llamada')} en {nombreSv(liga, x.sv)}</p>
+            <p className="gr">{canal(x.n || 'Llamada')} en {nombreSv(liga, x.sv)}</p>
             <p className="anu"><b>{x.p}</b> en la llamada{x.m ? <>, <b>{x.m}</b> con el micro abierto</> : null}</p>
           </div>
           {entrar ? <Boton href={entrar}>Unirme</Boton> : null}
@@ -605,8 +610,8 @@ function SuenaAhora({ liga, salas, fijas }) {
           <div className="rms">
             <h3>Salas abiertas ahora</h3>
             <ul>{salas.slice(0, 6).map((s, i) => (
-              <li key={s.g + '/' + s.c}><button type="button" className="rm" aria-pressed={i === Math.min(k, salas.length - 1)} aria-label={limpio(s.n || 'Llamada') + ' en ' + nombreSv(liga, s.sv) + ', ' + s.p + ' personas'} onClick={() => setK(i)}>
-                <Foto src={liga.logo(s.sv)} /><em>{s.p}</em><span>{limpio(s.n || siglaDe(s.sv))}</span>
+              <li key={s.g + '/' + s.c}><button type="button" className="rm" aria-pressed={i === Math.min(k, salas.length - 1)} aria-label={canal(s.n || 'Llamada') + ' en ' + nombreSv(liga, s.sv) + ', ' + s.p + ' personas'} onClick={() => setK(i)}>
+                <Foto src={liga.logo(s.sv)} /><em>{s.p}</em><span>{canal(s.n || siglaDe(s.sv))}</span>
               </button></li>
             ))}</ul>
           </div>

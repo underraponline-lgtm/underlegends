@@ -1,0 +1,122 @@
+// Lo que comparten las cuatro partes de Comunidad (Publicaciones, Buscar rival, Crews e Invita y gana): la fila de
+// pestañas, las preguntas con su respuesta al lado, el escudo de una crew y cuatro ayudas chicas.
+// ⚠️ Crews es otra página (`crews.jsx`) con la misma fila de pestañas: por eso vive aquí y no en `comunidad.jsx`.
+import { useEffect, useState } from 'react';
+import { limpio } from '../../liga.js';
+import { Escudo as EscudoDibujado, escudoDe } from '../../escudo.jsx';
+
+export const W = typeof window !== 'undefined' ? window : {};
+export const HUB = 'https://underlegends.pages.dev';
+export const cls = (...xs) => xs.filter(Boolean).join(' ');
+export const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
+/** Entrar con tu cuenta (`urlLogin` es de bot/paginas/cuenta.js: vuelve a esta misma dirección) */
+export function entrar(modo) { if (W.urlLogin) location.href = W.urlLogin(modo); }
+/** «carta» es la palabra de antes: en la página se dice «tarjeta» */
+export const aTarjeta = (s) => String(s || '').replace(/\bCARTAS\b/g, 'TARJETAS').replace(/\bCARTA\b/g, 'TARJETA')
+  .replace(/\bcartas\b/g, 'tarjetas').replace(/\bcarta\b/g, 'tarjeta').replace(/\bCartas\b/g, 'Tarjetas').replace(/\bCarta\b/g, 'Tarjeta');
+export const mayus = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
+export const llano = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** Copia un texto. `true` si se pudo */
+export async function copiar(t) {
+  try { await navigator.clipboard.writeText(String(t)); return true; } catch (e) { return false; }
+}
+/** Un botón que copia y lo dice un momento en su mismo sitio (no mueve nada: cambia sólo la palabra) */
+export function Copia({ texto, className = 'lk', children = 'Copiar', listo = 'Copiado', ...resto }) {
+  const [e, setE] = useState('');
+  useEffect(() => { if (!e) return undefined; const t = setTimeout(() => setE(''), 2200); return () => clearTimeout(t); }, [e]);
+  return (
+    <button type="button" className={className} onClick={async () => setE((await copiar(texto)) ? 'si' : 'no')} {...resto}>
+      <span role="status">{e === 'si' ? listo : e === 'no' ? 'No se pudo copiar' : children}</span>
+    </button>
+  );
+}
+
+export const Flecha = ({ izq }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d={izq ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'} /></svg>
+);
+
+const PARTES = [['publicaciones', 'Publicaciones'], ['rival', 'Buscar rival'], ['crews', 'Crews'], ['invitar', 'Invita y gana']];
+/** La fila de pestañas de Comunidad. `en`: cuál está abierta */
+export function PartesComunidad({ en, ir }) {
+  return (
+    <nav className="cm-nav" aria-label="Partes de Comunidad"><div className="an">
+      {PARTES.map(([r, t]) => (
+        <a key={r} className="gr" href={'#/' + r} aria-current={en === r ? 'page' : undefined}
+          onClick={(e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); ir(r); }}>{t}</a>
+      ))}
+    </div></nav>
+  );
+}
+
+/** Si la pantalla es ancha (la respuesta va al lado) o angosta (se abre debajo de su pregunta) */
+export function useAncha(px = 741) {
+  const q = '(min-width:' + px + 'px)';
+  const [a, setA] = useState(() => !W.matchMedia || W.matchMedia(q).matches);
+  useEffect(() => {
+    if (!W.matchMedia) return undefined;
+    const m = W.matchMedia(q), f = () => setA(m.matches);
+    f();
+    if (m.addEventListener) m.addEventListener('change', f); else m.addListener(f);
+    return () => { if (m.removeEventListener) m.removeEventListener('change', f); else m.removeListener(f); };
+  }, [q]);
+  return a;
+}
+
+/** Las preguntas de una parte: `lista` es `[[pregunta, respuesta]]`. En pantalla ancha la respuesta va al lado; en el
+ *  celular se abre debajo de la pregunta que tocaste */
+export function Preguntas({ lista }) {
+  const ancha = useAncha();
+  const [n, setN] = useState(0);
+  const L = lista.filter((x) => x && x[0] && x[1]);
+  if (!L.length) return null;
+  const sel = Math.min(n, L.length - 1);
+  return (
+    <div className="cm-fq">
+      <div className="li" role="group">
+        {L.map((q, i) => {
+          const on = i === sel;
+          return [
+            <button key={'b' + i} type="button" onClick={() => setN(ancha ? i : (on ? -1 : i))}
+              {...(ancha ? { 'aria-pressed': on } : { 'aria-expanded': on })}>{q[0]}</button>,
+            <div key={'r' + i} className="rs" hidden={!on}><p>{q[1]}</p></div>,
+          ];
+        })}
+      </div>
+      <div className="re" aria-live="polite">
+        {L.map((q, i) => <div key={i} className={i === (sel < 0 ? 0 : sel) ? 's' : undefined}><h3 className="gr">{q[0]}</h3><p>{q[1]}</p></div>)}
+      </div>
+    </div>
+  );
+}
+
+/** El escudo de una crew: su imagen si subió una; si no, el armado (o el que sale de su nombre). Clase `cm-e`, como en la
+ *  lista, la ficha y la tabla */
+export function EscudoCrew({ logo, nombre, sigla, className = 'cm-e' }) {
+  const [mal, setMal] = useState('');
+  const e = escudoDe(logo, nombre);
+  if (!e && logo && mal !== logo) return <img className={className} src={logo} alt="" loading="lazy" decoding="async" onError={() => setMal(logo)} />;
+  return <span className={cls(className, 'cm-ed0')} aria-hidden="true"><EscudoDibujado e={e || escudoDe('', nombre)} sigla={sigla} /></span>;
+}
+/** El escudo en su baldosa (`cm-ti`) */
+export const Baldosa = ({ c, logo, k = '' }) => (
+  <span className={cls('cm-ti', k)}><EscudoCrew logo={logo || c.logo} nombre={c.nombre} sigla={c.sigla} /></span>
+);
+
+/** Una imagen que, si no carga, no deja el cuadrito roto */
+export function Img({ src, className, alt = '', ...resto }) {
+  const [mal, setMal] = useState('');
+  if (!src || mal === src) return null;
+  return <img className={className} src={src} alt={alt} loading="lazy" decoding="async" onError={() => setMal(src)} {...resto} />;
+}
+
+/** La tarjeta de alguien como imagen suelta (dentro de una publicación va recortada por su caja). Pasa por
+ *  `liga.cartaUrl`, así que es la de su crew si la eligió. Sin tarjeta, o si no carga, nada */
+export function ImgTarjeta({ liga, k, carta = 'temporada', className, alt }) {
+  const u = k ? liga.cartaUrl(k, carta, true) : null;
+  return <Img className={className} src={u || ''} alt={alt === undefined ? 'La tarjeta de ' + liga.nombreDe(k, '') : alt} />;
+}
+/** Si esa persona tiene esa tarjeta (lo dice su fila: `c`) */
+export const tieneTarjeta = (liga, k, carta = 'temporada') => { const f = k ? liga.quienK(k) : null; return !!(f && (f.c || []).includes(carta)); };
+
+export const nombreCrew = (c) => limpio((c && c.nombre) || '');

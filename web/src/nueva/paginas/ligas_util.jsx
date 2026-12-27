@@ -6,7 +6,7 @@
 // chico: si cambia allá, cambia acá.
 // ⚠️ La tabla es la que manda el ciclo: si la liga publicó la suya es ésa (`of`); nada se vuelve a contar acá.
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { DIAS, MESES, limpio, utc } from '../../liga.js';
+import { DIAS, MESES, hora, limpio, utc } from '../../liga.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { Cara, Escudo, useLiga } from '../piezas.jsx';
 
@@ -49,6 +49,14 @@ export function sumaDias(d, n) {
   const [y, m, dd] = partes(d);
   if (!y) return '';
   return new Date(Date.UTC(y, m - 1, dd + n)).toISOString().slice(0, 10);
+}
+/** Un instante dicho en una frase: «hoy a las 6:00 PM», «el viernes 1 a las 11:00 AM» (con el mes si es otro). La hora, con `hora()`, que respeta los ajustes */
+export function elDia(liga, t) {
+  if (!t || isNaN(utc(t))) return '';
+  const k = liga.diaClave(t), hoy = liga.diaClave(liga.ahora);
+  const h = hora(t);
+  const d = k === hoy ? 'hoy' : k === sumaDias(hoy, 1) ? 'mañana' : 'el ' + (k.slice(0, 7) === hoy.slice(0, 7) ? diaDe(k).replace(/ de \S+$/, '') : diaDe(k));
+  return d + (/^1(:|\s|$)/.test(h) ? ' a la ' : ' a las ') + h;
 }
 /** El nombre de una fecha: su jornada si el veredicto la dijo; si no, la semana en que se cerró. No se inventa una jornada */
 export function tituloFecha(f) {

@@ -1,0 +1,650 @@
+// PUBLICACIONES: lo más grande de estos días, «Felicítalos tú primero», todo lo que pasó (con filtros, buscador,
+// felicitar con reacciones y comentarios), lo que se dijo en los chats, lo que subió la gente y los otros días.
+// Los datos son los de hoy: el muro (`liga.muroLimpio()`), los aplausos (`aplausos.js`, `window.felicitar`), los
+// comentarios (`comentarios.jsx`) y los dos votos nuevos de `bot/muro_votos.js` (👍 en un comentario, ⭐ para nominar).
+// ⚠️ Sin dato no hay pieza: cada sección se apaga sola. Lo que la maqueta dibuja y hoy no sale de ningún lado (quién puso
+// cada reacción, la letra del chat de cada servidor, las horas del día de un chat) no se dibuja.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ksDe, limpio, nombreEv, num, quienMira, siglaDe, utc, DUENO } from '../../liga.js';
+import { miReaccion, reaccionesDe, useAplausos } from '../../aplausos.js';
+import { autorDe, delHilo, pjDe, useComentarios } from '../../comentarios.jsx';
+import { usePase } from '../../pase.js';
+import { promoAbierta } from '../../piezas.jsx';
+import { Boton, Cara, Hora } from '../piezas.jsx';
+import { diaCorto, escena } from './eventos_util.jsx';
+import { Copia, Flecha, HUB, Img, ImgTarjeta, W, aTarjeta, cls, entrar, llano, mayus, quieto, tieneTarjeta } from './comunidad_util.jsx';
+
+const Palma = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" aria-hidden="true"><path d="M7 11v9H3v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h6c1 0 2 1 2 2l-2 7c0 1-1 1-2 1H7" /></svg>;
+const Globo = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h18v13H11l-5 4v-4H3z" /></svg>;
+const Play = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor" /></svg>;
+
+// ── qué es cada publicación del muro: su forma (`ty`, la de la maqueta), su filtro y su etiqueta ──
+const FORMA = { campeon: 'cam', ligahito: 'cam', podio: 'cam', mesaward: 'cam', rango: 'ran', top10: 'ran', subio: 'ran', racha: 'ran',
+  caza: 'caz', precio: 'caz', sobrevivio: 'caz', elegido: 'caz', pase: 'pas', sorteo: 'pas', tarjeta: 'car', promo: 'vid', svred: 'vid',
+  crewunion: 'cre', crewnueva: 'cre', crewtier: 'cre', svtop: 'sv', svrecord: 'sv', svmeta: 'sv', svchat: 'sv', svnuevo: 'sv', svtier: 'sv' };
+const FILTRO = { cam: 'campeones', ran: 'rangos', caz: 'busca', pas: 'pase', car: 'cartas', vid: 'videos', cre: 'crews', sv: 'servidores' };
+const FILTROS = [['', 'Todo'], ['campeones', 'Campeones'], ['rangos', 'Rangos'], ['busca', 'Se busca'], ['pase', 'Pase'], ['cartas', 'Tarjetas'],
+  ['videos', 'Videos'], ['servidores', 'Servidores'], ['crews', 'Crews']];
+const ETIQUETA = { cam: 'Campeón', ran: 'Rango nuevo', caz: 'Se busca', pas: 'Pase', car: 'Tarjetas nuevas', vid: 'Video', cre: 'Crews', sv: 'Servidores' };
+// lo que se puede felicitar (lo mismo que `APLAUDIBLES` de bot/avisos.js y `LOGROS` de publicaciones2.jsx)
+const FELICITA = { campeon: 1, rango: 1, caza: 1, sobrevivio: 1, pase: 1, sorteo: 1, ligahito: 1, mesaward: 1, podio: 1, top10: 1, subio: 1, racha: 1, svtop: 1 };
+const FUERTE = (it) => it.tipo === 'campeon' || it.tipo === 'caza' || it.tipo === 'precio' || it.tipo === 'sobrevivio' || it.tipo === 'elegido'
+  || (it.tipo === 'ligahito' && it.que === 'campeon') || (it.tipo === 'rango' && /^S/.test(String(it.rg || '')));
+const RAPIDAS = ['👑 Merecido', '🔥 Qué nivel', '😮 No lo vi venir', '🎤 Quiero revancha'];
+const y = (xs) => (xs.length > 2 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : xs.join(' y '));
+
+/** Una publicación, lista para dibujar: `{ it, id, ty, f, ks, ns, ti, p, sv, bg, et }`. `null` si no hay qué decir */
+function armar(liga, it) {
+  const ty = FORMA[it.tipo];
+  if (!ty) return null;
+  const ks0 = ksDe(it);
+  const fs = (it.quien || []).map((n, i) => liga.quien(n, ks0[i]));
+  const ns = (it.quien || []).map((n, i) => (fs[i] ? limpio(fs[i].n) : limpio(n)));
+  const ks = ns.map((_, i) => ks0[i] || (fs[i] && fs[i].k) || '').concat(ks0.slice(ns.length)).filter(Boolean);
+  const sv = liga.svDe(it) || '';
+  const nsv = sv ? limpio((liga.svs[sv] || {}).nombre || siglaDe(sv)) : '';
+  let ti = '', p = '', et = ETIQUETA[ty];
+  let v = null;
+  try { v = liga.itemMuro(it); } catch (e) { v = null; }
+  if (it.tipo === 'campeon') { ti = y(ns) + (ns.length > 1 ? ' ganaron ' : ' ganó ') + nombreEv(it.ev, it.ll); p = nsv ? 'En ' + nsv + '.' : ''; }
+  else if (it.tipo === 'caza' || it.tipo === 'precio') {
+    ti = y(ns) + (ns.length > 1 ? ' le ganaron a ' : ' le ganó a ') + liga.aka(it.a);
+    p = it.pts ? (it.tipo === 'caza' ? liga.aka(it.a) + ' estaba en Se busca: valía ' : 'Tenía recompensa: valía ') + num(it.pts) + ' puntos.' : '';
+  } else if (it.tipo === 'sobrevivio') { ti = y(ns) + ' sobrevivió a Se busca'; p = it.pts ? 'Nadie le ganó en la semana y se lleva ' + num(it.pts) + ' puntos.' : ''; }
+  else if (it.tipo === 'elegido') { ti = y(ns) + ' es El Elegido'; p = it.de ? 'Lo votó la gente: ' + it.votos + ' de ' + it.de + ' votos.' : ''; }
+  else if (it.tipo === 'pase') {
+    ti = it.completo ? y(ns) + ' completó el Pase' : y(ns) + ' llegó al ' + it.nivel + ' del Pase';
+    p = it.premio ? 'Se lleva «' + limpio(it.premio) + '».' : '';
+  } else if (it.tipo === 'sorteo') { ti = y(ns) + ' ganó el sorteo del Pase'; p = it.personas ? num(it.personas) + ' personas entraron gratis.' : ''; }
+  else if (it.tipo === 'mesaward') {
+    if (it.cat === 'otras' || String(it.cat || '').startsWith('sv:') || !ns.length) return null;
+    ti = y(ns) + ', lo mejor del mes'; et = 'MES AWARDS';
+  } else if (it.tipo === 'crewtier') { ti = limpio(it.nombre) + ' sube a ' + it.tn; p = it.pts ? num(it.pts) + ' puntos en la semana.' : ''; }
+  else if (it.tipo === 'promo') { if (!it.vid && !it.img) return null; ti = limpio(it.tit || ''); p = y(ns); et = 'Lo subieron'; }
+  else if (it.tipo === 'svnuevo') { ti = nsv + ' entró a la Liga'; }
+  else if (it.tipo === 'svtier') return null;
+  else if (v && v[1]) { ti = aTarjeta(v[1]); }
+  if (!ti) return null;
+  return { it, id: it.id || '', ty, f: FILTRO[ty], ks, ns, ti, p, sv, nsv, bg: escena(sv), et, a: it.a ? ((liga.quien(it.a) || {}).k || '') : '' };
+}
+const esPropia = (liga, x) => !!(liga.yo && x.ks.includes(liga.yo.k));
+const seFelicita = (liga, x) => !!(x.id && FELICITA[x.it.tipo] && x.ks.length && !esPropia(liga, x));
+
+// ── los votos nuevos: 👍 en un comentario y ⭐ para nominar (bot/muro_votos.js, `POST /api/avisos/muro-voto`) ──
+const V = { g: null, mio: null, pidio: false, oyentes: new Set() };
+const avisaV = () => V.oyentes.forEach((f) => f());
+function pedirVotos(dc) {
+  if (!V.pidio) {
+    V.pidio = true;
+    // cuántos 👍 tiene cada comentario: viene con la lista pública de comentarios (`g`)
+    fetch('/api/avisos/comentarios', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (j && j.g) { V.g = j.g; avisaV(); } }).catch(() => {});
+  }
+  if (dc && !V.mio && W.conCuenta) {
+    V.mio = { gusta: [], estrella: [], quedan: null, va: true };
+    Promise.resolve(W.conCuenta('/api/avisos/muro-voto', { op: 'ver' }, 'p')).then((j) => {
+      if (j && j.ok) { V.mio = { gusta: j.gusta || [], estrella: j.estrella || [], quedan: j.quedan }; avisaV(); }
+    }).catch(() => {});
+  }
+}
+function useVotos(dc) {
+  const [, set] = useState(0);
+  useEffect(() => { const f = () => set((n) => n + 1); V.oyentes.add(f); pedirVotos(dc); return () => { V.oyentes.delete(f); }; }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  return V;
+}
+async function votar(cuerpo) {
+  if (!W.conCuenta) return null;
+  try { return await W.conCuenta('/api/avisos/muro-voto', cuerpo, 'p'); } catch (e) { return { error: 'red' }; }
+}
+const ERR_CM = { vacio: 'Escribe algo.', largo: 'Es muy largo: hasta 200 letras.', link: 'Sin enlaces en los comentarios.', mencion: 'Sin menciones a todos.',
+  sin_verificar: 'Para comentar necesitas tu cuenta verificada.', nueva: 'Tu cuenta es muy nueva para comentar.', espera: 'Ya comentaste mucho hoy: sigue mañana.',
+  no_existe: 'Esa publicación ya no está.', silenciado: 'El equipo de la Liga te silenció por un tiempo.', red: 'Sin conexión: prueba de nuevo.' };
+
+/** La cara de quien comentó: la suya, o la del personaje de la Liga */
+function CaraCm({ liga, c }) {
+  if (c.et === 'l') {
+    const pj = pjDe(c.k, liga);
+    return pj[3] ? <Img className="cm-c" src={pj[3]} /> : <span className="cm-c cm-in" aria-hidden="true" style={{ background: pj[1], color: pj[2] }}>{pj[0]}</span>;
+  }
+  return <Cara className="cm-c" k={liga.T[c.k] ? c.k : ''} n={autorDe(liga, c)} t={0} />;
+}
+
+/** El hilo de una publicación: lo que se dijo, las respuestas de un toque y la caja para escribir */
+function Hilo({ liga, x, E, redibuja }) {
+  const { dc } = quienMira();
+  const yo = (dc && dc.clave) || '';
+  const dueno = !!dc && String(dc.id) === DUENO;
+  const Vt = useVotos(dc);
+  const [tx, setTx] = useState('');
+  const [resp, setResp] = useState(null);
+  const [msg, setMsg] = useState('');
+  const [va, setVa] = useState(false);
+  const caja = useRef(null), lista = useRef(null);
+  const it = x.it;
+  const todos = delHilo(it, Date.now());
+  useEffect(() => { const l = lista.current; if (l) l.scrollTop = l.scrollHeight; }, [todos.length]);
+  const pide = () => {
+    if (!dc) { entrar(); return false; }
+    if (!yo) { setMsg(ERR_CM.sin_verificar); return false; }
+    return true;
+  };
+  const mandar = async (texto) => {
+    if (!String(texto || '').trim() || va || !W.conCuenta || !pide()) return;
+    setVa(true); setMsg('');
+    try {
+      const j = await W.conCuenta('/api/avisos/comentar', { id: it.id, tx: texto, resp: resp ? resp.id : '' }, 'p');
+      if (!j) return;
+      if (j.ok) {
+        // lo propio se ve enseguida (la lista de todos llega con hasta 30 s de atraso); repetido y sin fila, no se empuja
+        if (j.t) E.mios[it.id] = (E.mios[it.id] || []).concat([[j.c, j.k, j.n, j.tx, j.resp, j.t]]);
+        else setMsg('Ya lo habías enviado: aparece en unos segundos.');
+        setTx(''); setResp(null); redibuja();
+      } else setMsg(ERR_CM[j.error] || (j.status === 401 ? 'Entra con tu cuenta de nuevo.' : 'No se pudo: prueba de nuevo.'));
+    } catch (e) { setMsg(ERR_CM.red); } finally { setVa(false); }
+  };
+  const quitar = async (c, ruta, ok) => {
+    if (!W.conCuenta) return;
+    let j = null;
+    try { j = await W.conCuenta(ruta, { c: c.c }, 'p'); } catch (e) { setMsg(ERR_CM.red); return; }
+    if (j && j.ok) { E.mios.borrados = Object.assign({}, E.mios.borrados, { [c.c]: 1 }); if (ok) setMsg(ok); redibuja(); }
+    else if (j) setMsg(j.error === 'espera' ? 'Ya reportaste mucho hoy.' : 'No se pudo.');
+  };
+  const gusta = async (c) => {
+    if (!pide() || !Vt.mio) return;
+    const ya = Vt.mio.gusta.includes(Number(c.c));
+    const j = await votar({ op: 'gusta', c: Number(c.c), si: !ya });
+    if (j && j.ok) {
+      Vt.mio.gusta = ya ? Vt.mio.gusta.filter((n) => n !== Number(c.c)) : Vt.mio.gusta.concat(Number(c.c));
+      V.g = Object.assign({}, V.g, { [c.c]: j.n });
+      avisaV();
+    } else if (j) setMsg(j.error === 'espera' ? 'Ya diste muchos «Me gusta» hoy.' : 'No se pudo.');
+  };
+  const nominada = !!(Vt.mio && Vt.mio.estrella.includes(it.id));
+  const nominar = async () => {
+    if (!pide() || !Vt.mio) return;
+    const j = await votar({ op: 'estrella', id: it.id, si: !nominada });
+    if (j && j.ok) {
+      Vt.mio.estrella = nominada ? Vt.mio.estrella.filter((p) => p !== it.id) : Vt.mio.estrella.concat(it.id);
+      Vt.mio.quedan = j.quedan;
+      setMsg(nominada ? 'Le sacaste tu estrella.' : 'Nominada a Publicación del mes.' + (typeof j.quedan === 'number' ? ' Te quedan ' + j.quedan + ' este mes.' : ''));
+      avisaV();
+    } else if (j) setMsg(j.error === 'sin_estrellas' ? 'Ya usaste tus estrellas de este mes.' : 'Esa publicación no se puede nominar.');
+  };
+  return (
+    <>
+      <div className="ft-hc">
+        <b>{x.ti}</b>
+        <Copia texto={HUB + '/freestyle-rap/publicaciones/' + it.id}>Copiar enlace</Copia>
+        {/* ⭐ nominar a «Publicación del mes»: con tu cuenta verificada, nunca una tuya, y mientras te queden estrellas */}
+        {yo && Vt.mio && !Vt.mio.va && FELICITA[it.tipo] && !esPropia(liga, x) && (nominada || Vt.mio.quedan !== 0)
+          ? <button type="button" className="lk" aria-pressed={nominada} onClick={nominar}>{nominada ? '⭐ Nominada' : '⭐ Nominar a Publicación del mes'}</button> : null}
+      </div>
+      <ul className="cm-hl" tabIndex={-1} ref={lista}>
+        {todos.length ? todos.map((c) => {
+          const mio = !!c.c && c.k === yo;
+          const a = c.resp ? todos.find((o) => o.id === c.resp) : null;
+          const n = c.c && Vt.g ? Number(Vt.g[c.c] || 0) : 0;
+          const meG = !!(c.c && Vt.mio && Vt.mio.gusta.includes(Number(c.c)));
+          const nombre = autorDe(liga, c);
+          return (
+            <li key={c.id} className={cls('cm-gl', mio && 'mio')}>
+              <CaraCm liga={liga} c={c} />
+              <p>
+                <b>{nombre}{c.et === 's' ? <i>simulado</i> : c.et === 'l' ? <i>Liga</i> : null}{a ? <> <span>a {autorDe(liga, a)}</span></> : null}</b>
+                {c.tx}
+                <span className="mgw">
+                  <button type="button" className="ft-rs" onClick={() => { if (!pide()) return; setResp(c); if (caja.current) caja.current.focus({ preventScroll: true }); }}>
+                    Responder<span className="ocu"> a {nombre}</span></button>
+                  {c.c && !mio && (yo || n) ? (
+                    <button type="button" className="ft-rs mg7" aria-pressed={meG} disabled={!yo} onClick={() => gusta(c)}>{meG ? 'Te gusta' : 'Me gusta'}{n ? ' ' + n : ''}</button>
+                  ) : c.c && n ? <span className="ft-rs mg7">{n === 1 ? 'A 1 le gusta' : 'A ' + n + ' les gusta'}</span> : null}
+                </span>
+              </p>
+              {c.c && (mio || dueno) ? <button type="button" data-bor="" aria-label="Borrar el comentario" onClick={() => quitar(c, '/api/avisos/comentario-borrar')}>Borrar</button>
+                : c.c && yo ? <button type="button" className="cm-rp" aria-label={'Reportar el comentario de ' + nombre}
+                  onClick={() => quitar(c, '/api/avisos/comentario-reportar', 'Gracias: lo vamos a revisar.')}><span>Reportar</span></button> : null}
+            </li>
+          );
+        }) : <li className="no">Nadie dijo nada todavía. Toca una de estas y ya está.</li>}
+      </ul>
+      <div>
+        <div className="cm-ra">{RAPIDAS.map((r) => <button key={r} type="button" disabled={va} onClick={() => mandar(r)}>{r}</button>)}</div>
+        <form className="cm-es" onSubmit={(e) => { e.preventDefault(); mandar(tx); }}>
+          {resp ? <button type="button" className="ft-qr" aria-label={'Dejar de responder a ' + autorDe(liga, resp)} onClick={() => setResp(null)}>A {autorDe(liga, resp)} ×</button> : null}
+          <input ref={caja} maxLength={200} value={tx} onChange={(e) => setTx(e.target.value)} aria-label="Escribe tu comentario"
+            placeholder={!dc ? 'Entra para escribir' : resp ? 'Tu respuesta' : 'O escríbelo tú'} onFocus={() => { if (!dc) entrar(); }} />
+          <button type="submit" disabled={va}>Enviar</button>
+        </form>
+        {msg ? <p className="cm-mu" role="status">{msg}</p> : null}
+      </div>
+    </>
+  );
+}
+
+// ── felicitar con reacciones: la palma es de todos; las demás se ganan en el Pase premium (vienen en `P`) ──
+function reaccionesTodas(P) {
+  const mias = (P && Array.isArray(P.reacciones) && P.reacciones.length) ? P.reacciones : ['👏'];
+  const todas = [['👏', 0]];
+  ((P && P.fila_premium) || []).forEach((p) => { if (p[2] === 'reaccion' && !todas.some((o) => o[0] === p[3])) todas.push([p[3], p[0]]); });
+  return { mias, todas };
+}
+function Bandeja({ x, A, P, ir, alElegir, chica }) {
+  const { mias, todas } = reaccionesTodas(P);
+  const mia = miReaccion(A, x.id);
+  const reac = reaccionesDe(A, x.id);
+  return (
+    <div className={cls('cm-rx', chica && 'ch')} role="group" aria-label="Con qué felicitas">
+      <div className="ops">
+        {todas.map(([e, nv]) => {
+          const tengo = mias.includes(e);
+          return (
+            <button key={e} type="button" className={tengo ? undefined : 'no'} aria-pressed={mia === e} disabled={!!A.va[x.id]}
+              aria-label={tengo ? 'Felicitar con ' + e : e + ', se gana en el nivel ' + nv + ' de Premium'}
+              onClick={() => { if (!tengo) return; if (W.felicitar) W.felicitar(x.id, e); alElegir(); }}>
+              <b>{e}</b><span>{tengo ? (nv ? 'Tuya' : 'De todos') : 'Nivel ' + nv}</span>
+            </button>
+          );
+        })}
+      </div>
+      {todas.every(([e]) => mias.includes(e)) ? null
+        : <p className="don">Las apagadas se ganan con Premium. <button type="button" className="lk" onClick={() => ir('pase')}>Ver el Pase</button></p>}
+      {chica ? null : reac.length ? <ul>{reac.map(([e, n]) => <li key={e}><span className="cm-cs"><b>{e}</b></span>{num(n)}</li>)}</ul> : <p>Nadie todavía. Puedes ser el primero.</p>}
+    </div>
+  );
+}
+function BotonFelicitar({ x, A, abierto, alTocar }) {
+  const n = Number(A.cu[x.id] || 0);
+  const mia = miReaccion(A, x.id);
+  const top = reaccionesDe(A, x.id).slice(0, 2).map((r) => r[0]);
+  return (
+    <button type="button" data-fel="" aria-pressed={!!mia} aria-expanded={abierto} onClick={alTocar}>
+      {top.length ? <em aria-hidden="true">{top.join('')}</em> : <Palma />}
+      <span>{abierto ? 'Cerrar' : mia ? 'Felicitado' : 'Felicitar'}{n && !abierto ? ' ' + num(n) : ''}</span>
+    </button>
+  );
+}
+
+/** Lo de arriba de una publicación: la escena, la tarjeta, las caras o el logo, según qué es */
+function Visual({ liga, x }) {
+  const it = x.it, k = x.ks[0] || '';
+  const caras = x.ks.slice(0, 6).map((q) => <Cara key={q} className="cm-c" k={q} t={0} />);
+  if (x.ty === 'cam') {
+    return (
+      <>
+        <Img className="bg" src={x.bg} /><div className="so" />
+        {x.ks.length === 1 && tieneTarjeta(liga, k) ? <ImgTarjeta liga={liga} k={k} className="kk" /> : caras.length ? <div className="ks">{caras}</div> : null}
+      </>
+    );
+  }
+  if (x.ty === 'ran') return <>{it.rg ? <span className="le" aria-hidden="true">{it.rg}</span> : null}{k ? <Cara className="cm-c" k={k} t={0} /> : null}</>;
+  if (x.ty === 'caz') {
+    const a = x.a || k;
+    return a ? <div className="pz">{tieneTarjeta(liga, a) ? <ImgTarjeta liga={liga} k={a} /> : <Cara className="cm-c" k={a} t={0} />}</div> : null;
+  }
+  if (x.ty === 'pas') {
+    const f = k ? liga.quienK(k) : null;
+    const nivel = it.completo ? 50 : it.nivel;
+    if (x.uno) {
+      return (
+        <>
+          <Img className="bg" src={'/banderas/g/' + String(f.cc).toLowerCase() + '.webp'} /><div className="so" />
+          {nivel ? <div className="cm-nvl" aria-hidden="true"><b className="gr">{nivel}</b></div> : null}
+          <ImgTarjeta liga={liga} k={k} className="kk" />
+          {f.sv ? <Img className="sv" src={liga.logo(f.sv)} alt={siglaDe(f.sv)} /> : null}
+        </>
+      );
+    }
+    return <>{nivel ? <span className="le" aria-hidden="true">{nivel}</span> : null}<div className="cr">{caras}</div></>;
+  }
+  if (x.ty === 'car') {
+    const f = k ? liga.quienK(k) : null;
+    const cs = ((f && f.c) || []).filter((c) => ['servidor', 'temporada', 'competitivo', 'pais'].includes(c));
+    return cs.length ? <div className="ab">{cs.map((c, i) => <ImgTarjeta key={c} liga={liga} k={k} carta={c} alt="" style={{ '--i': i }} />)}</div> : (k ? <Cara className="cm-c" k={k} t={0} /> : null);
+  }
+  if (x.ty === 'vid') {
+    const img = it.vid ? 'https://i.ytimg.com/vi/' + it.vid + '/hqdefault.jpg' : it.img;
+    return <><Img className="bg" src={img} /><div className="so" /><span className="pl" /></>;
+  }
+  if (x.ty === 'cre') return <>{k ? <Cara className="cm-c" k={k} t={0} /> : null}</>;
+  return <>{x.sv ? <Img className="lo" src={liga.logo(x.sv)} /> : null}<div className="so" />{k ? <Cara className="cm-c" k={k} t={0} /> : null}</>;
+}
+
+const urlDe = (it) => (it.url && /^https:\/\//i.test(it.url) ? it.url : it.vid ? 'https://www.youtube.com/watch?v=' + it.vid : it.link && /^https:\/\//i.test(it.link) ? it.link : '');
+
+/** Una publicación de la pared */
+function Tapa({ liga, x, A, P, E, ir, ancho, abierta, alAbrir, bandeja, alBandeja, redibuja }) {
+  const it = x.it;
+  const hilo = x.id ? delHilo(it, Date.now()) : [];
+  const fel = seFelicita(liga, x);
+  const u = x.ty === 'vid' ? urlDe(it) : '';
+  const ult = hilo[hilo.length - 1];
+  const amar = x.ty === 'caz' || x.ty === 'sv' || x.ty === 'cam', negra = x.ty === 'pas' || x.ty === 'ran' || x.ty === 'cre';
+  const color = x.ty === 'ran' && it.rg ? { '--c': liga.colorRg(it.rg), '--t': '#04110e' } : undefined;
+  return (
+    <article className={cls('cm-po', 't-' + x.ty, x.uno && 'uno', ancho)} style={color} id={x.id ? 'pub-' + x.id : undefined}>
+      <div className="cm-pc">
+        <Visual liga={liga} x={x} />
+        <span className={cls('cm-et', amar && 'am', negra && 'ne')}>{x.et}</span>
+        <Hora t={it.t} />
+        {ult && !abierta ? (
+          <div className={cls('cm-vu', /cam|pas|caz/.test(x.ty) && 'u1')} aria-hidden="true">
+            <div className="a"><CaraCm liga={liga} c={ult} /><p><b>{autorDe(liga, ult)}{ult.et === 's' ? <i>simulado</i> : ult.et === 'l' ? <i>Liga</i> : null}</b><span>{ult.tx}</span></p></div>
+          </div>
+        ) : null}
+        <h3 className="gr">{x.ti}</h3>
+        {x.p ? <p>{x.p}</p> : null}
+        {it.ll != null && x.ty === 'cam' ? (
+          <div className="cm-ois"><button type="button" className="cm-oi" onClick={() => ir('llave/' + encodeURIComponent(it.ll))}><Play />Ver la llave</button></div>
+        ) : null}
+      </div>
+      <div className="cm-hi" hidden={!abierta}>{abierta ? <Hilo liga={liga} x={x} E={E} redibuja={redibuja} /> : null}</div>
+      <div className="cm-rz">{bandeja ? <Bandeja x={x} A={A} P={P} ir={ir} alElegir={alBandeja} /> : null}</div>
+      <div className="cm-ab">
+        {u ? <a href={u} target="_blank" rel="noopener" onClick={() => { if (it.tipo === 'promo') promoAbierta(it.id); }}>Ver el video</a>
+          : fel ? <BotonFelicitar x={x} A={A} abierto={bandeja} alTocar={alBandeja} /> : null}
+        {x.id ? (
+          <button type="button" aria-expanded={abierta} className={u || fel ? undefined : 'un'} onClick={alAbrir}>
+            <Globo /><span>{abierta ? 'Cerrar' : hilo.length ? 'Comentar ' + hilo.length : 'Comentar'}</span>
+          </button>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+/** Lo más grande de estos días: hasta cuatro, que pasan solas cada 7 segundos hasta que tocas algo */
+function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja }) {
+  const [n, setN] = useState(0);
+  const [mano, setMano] = useState(quieto);
+  const [encima, setEncima] = useState(false);
+  const [hilo, setHilo] = useState(false);
+  const [band, setBand] = useState(false);
+  const [cam, setCam] = useState(false);
+  const { dc } = quienMira();
+  const i = Math.min(n, xs.length - 1);
+  const x = xs[i] || null;
+  const pon = (j, solo) => { setN(j); setHilo(false); setBand(false); setCam(!!solo); if (!solo) setMano(true); };
+  if (!x) {
+    return (
+      <section className="cm-h cm-p1" aria-label="Lo más grande de hoy"><div className="an"><div className="cm-pg">
+        <div className="cm-pt">
+          <div><span className="cm-et">Publicaciones</span></div>
+          <div className="cm-st"><h1 className="gr">Estos días no pasó nada grande</h1></div>
+          <div className="cm-st"><p>Aquí sale solo lo que hace la gente: quién gana, quién sube y quién saca tarjeta.</p></div>
+        </div>
+        <div className="cm-ac" data-n="2">
+          {dc ? <button type="button" className="go" onClick={() => ir('eventos')}><span>Ver dónde competir</span></button>
+            : <button type="button" className="go" onClick={() => entrar()}><span>Entrar</span></button>}
+          <button type="button" onClick={bajar}><span>Ver qué pasó</span></button>
+        </div>
+      </div></div></section>
+    );
+  }
+  const it = x.it;
+  const com = x.id ? delHilo(it, Date.now()) : [];
+  const fel = seFelicita(liga, x);
+  const k = x.ty === 'caz' ? (x.ks[0] || x.a) : x.ks[0] || '';
+  const botones = [
+    it.ll != null ? <button key="p" type="button" className="go" onClick={() => ir('llave/' + encodeURIComponent(it.ll))}><Play /><span>Ver la llave</span></button>
+      : k ? <button key="p" type="button" className="go" onClick={() => ir('r/' + encodeURIComponent(k))}><span>Ver su perfil</span></button> : null,
+    fel ? <BotonFelicitar key="f" x={x} A={A} abierto={band} alTocar={() => { setMano(true); setBand(!band); setHilo(false); }} /> : null,
+    x.id ? <button key="c" type="button" aria-expanded={hilo} onClick={() => { setMano(true); setHilo(!hilo); setBand(false); }}><Globo /><span>{hilo ? 'Cerrar' : 'Comentar' + (com.length ? ' ' + com.length : '')}</span></button> : null,
+  ].filter(Boolean);
+  const corre = !mano && xs.length > 1;
+  return (
+    <section className={cls('cm-h cm-p1', corre && 'rt', corre && (encima || hilo || band) && 'rt-q', cam && 'cam')} aria-label="Lo más grande de hoy" style={{ '--rt': '7000ms' }}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setEncima(true); }} onPointerLeave={() => setEncima(false)}
+      onAnimationEnd={(e) => { if (e.animationName === 'rt' && corre) pon((i + 1) % xs.length, true); }}>
+      <Img className="cm-fo" src={x.bg} />
+      <div className="an">
+        <div className="cm-pg">
+          <div className="cm-pt">
+            <div><span className={cls('cm-et', x.ty === 'cam' && 'am')}>{x.et}</span></div>
+            <div className="cm-st">{xs.map((s, j) => (j === i ? <h1 key={j} className="gr">{s.ti}</h1> : <span key={j} className="gr cm-h1" aria-hidden="true">{s.ti}</span>))}</div>
+            <div className="cm-st">{xs.map((s, j) => <p key={j} aria-hidden={j === i ? undefined : true}>{[s.p, mayus(liga.cuando(s.it.t) || '')].filter(Boolean).join(' ')}</p>)}</div>
+          </div>
+          <div className="cm-pq">{k ? (tieneTarjeta(liga, k) ? <ImgTarjeta liga={liga} k={k} /> : <Cara className="cm-q" k={k} t={0} lazy={false} />) : null}</div>
+          <div className="cm-ac" data-n={botones.length}>
+            {botones}
+            {band ? <Bandeja x={x} A={A} P={P} ir={ir} alElegir={() => setBand(false)} /> : null}
+          </div>
+          <div className="cm-di">
+            {com.length ? com.slice(-2).reverse().map((c) => (
+              <button key={c.id} type="button" aria-label="Leer los comentarios" onClick={() => { setMano(true); setHilo(true); }}>
+                <CaraCm liga={liga} c={c} /><span><b>{autorDe(liga, c)}</b><i>{c.tx}</i></span>
+              </button>
+            )) : x.id ? <button type="button" onClick={() => { setMano(true); setHilo(true); }}><span><b>Nadie dijo nada todavía</b><i>Toca aquí y empieza tú.</i></span></button> : null}
+          </div>
+          {hilo ? <div className="cm-ht in"><Hilo liga={liga} x={x} E={E} redibuja={redibuja} /></div> : null}
+        </div>
+        {xs.length > 1 ? (
+          <div className="cm-pf" role="group" aria-label="Lo más grande de estos días">
+            {xs.map((s, j) => (
+              <button key={j} type="button" aria-pressed={j === i} onClick={() => pon(j)}>
+                <b className="gr">{s.ns[0] || s.nsv || s.et}</b><span>{s.et}</span>{s.ks[0] ? <Cara className="cm-c" k={s.ks[0]} t={0} /> : null}
+              </button>
+            ))}
+            {quieto() ? null : <button type="button" className="rt-b" onClick={() => setMano(!mano)}>{mano ? 'Pasar solos' : 'Pausar'}</button>}
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}
+
+/** A quién nadie felicitó todavía: cuatro a la vez; cuando felicitas a uno, aparece otro */
+function Felicitalos({ liga, xs, A }) {
+  const cola = useMemo(() => {
+    const vistos = new Set();
+    return xs.filter((x) => seFelicita(liga, x) && !Number(A.cu[x.id] || 0) && !A.mios[x.id] && !vistos.has(x.ks[0]) && vistos.add(x.ks[0]));
+  }, [xs, liga]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [puestos, setPuestos] = useState(null);
+  const [hechos, setHechos] = useState(0);
+  const ids = puestos || cola.slice(0, 4).map((x) => x.id);
+  const porId = (id) => xs.find((x) => x.id === id);
+  const quedan = cola.filter((x) => !A.mios[x.id]).length;
+  if (!ids.length) return null;
+  const felicita = (x, pos) => {
+    if (!W.felicitar) return;
+    W.felicitar(x.id);
+    setHechos((h) => h + 1);
+    const sig = cola.find((c) => !ids.includes(c.id) && !A.mios[c.id]);
+    if (sig) setTimeout(() => setPuestos((p) => { const q = (p || ids).slice(); if (q[pos] === x.id) q[pos] = sig.id; return q; }), 1400);
+    else setPuestos(ids);
+  };
+  return (
+    <section className="cm-a"><div className="an cm-fg">
+      <div>
+        <h2 className="gr">Felicítalos tú primero</h2>
+        <p>No hace falta conocerlos. Cuando felicitas a uno, le llega y aparece otro.</p>
+        <b className="cm-mu" role="status">{quedan ? (hechos ? 'Van ' + hechos + '. Quedan ' + quedan + '.' : 'Hay ' + quedan + ' esperando.') : 'Ya les llegó a todos. Buena esa.'}</b>
+      </div>
+      <ul className="cm-fl">
+        {ids.map((id, pos) => {
+          const x = porId(id);
+          if (!x) return null;
+          const ya = !!A.mios[id];
+          return (
+            <li key={id}>
+              <Cara className="cm-q" k={x.ks[0]} t={0} />
+              <div className="cm-f1"><b>{x.ns[0] || liga.nombreDe(x.ks[0], '')}</b><span>{x.et}</span></div>
+              <div className="cm-rz" />
+              <button type="button" className="cm-fb" aria-pressed={ya} disabled={ya || !!A.va[id]} onClick={() => felicita(x, pos)}>{ya ? '👏 Felicitado' : 'Felicitar'}</button>
+            </li>
+          );
+        })}
+      </ul>
+    </div></section>
+  );
+}
+
+const DIA3 = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+/** «Ayer», «Vie 25»: el día, corto, para la lista de los otros días */
+function diaBreve(k, hoyK) {
+  const c = diaCorto(k, hoyK);
+  if (c === 'Hoy' || c === 'Ayer') return c;
+  const d = new Date(k + 'T12:00:00Z');
+  return DIA3[d.getUTCDay()] + ' ' + d.getUTCDate();
+}
+
+const porPagina = () => (W.innerWidth > 1000 ? 9 : W.innerWidth > 740 ? 6 : 5);
+
+export default function Publicaciones({ liga, ruta, ir }) {
+  const A = useAplausos();
+  const E = useComentarios();
+  const { dc } = quienMira();
+  const P = usePase(!!dc);
+  const [, setV] = useState(0);
+  const redibuja = () => setV((n) => n + 1);
+  const foco = /^[0-9a-f]{12}$/.test(ruta.partes[0] || '') ? ruta.partes[0] : '';
+  const [fil, setFil] = useState('');
+  const [q, setQ] = useState('');
+  const [mas, setMas] = useState(1);
+  const [abierta, setAbierta] = useState(foco);
+  const [band, setBand] = useState('');
+  const [sigoPrimero, setSigoPrimero] = useState(false);
+  const [dias, setDias] = useState({});
+  const pared = useRef(null);
+  const todos = useMemo(() => liga.muroLimpio().filter((it) => it.tipo !== 'anuncio').map((it) => {
+    const x = armar(liga, it);
+    if (!x) return null;
+    const f = x.ty === 'pas' && x.ks.length === 1 ? liga.quienK(x.ks[0]) : null;
+    x.uno = !!(f && f.cc && tieneTarjeta(liga, x.ks[0]));
+    return x;
+  }).filter(Boolean), [liga]);
+  const destacadas = useMemo(() => {
+    const desde = liga.ahora - 3 * 86400000;
+    return todos.filter((x) => FUERTE(x.it) && utc(x.it.t) >= desde).slice(0, 4);
+  }, [todos, liga]);
+  const sigo = liga.sigueTodos || [];
+  const lista = useMemo(() => {
+    const nq = llano(q.trim());
+    let L = todos.filter((x) => (!fil || x.f === fil) && (!nq || llano(x.ti + ' ' + x.p + ' ' + x.ns.join(' ') + ' ' + x.nsv + ' ' + siglaDe(x.sv)).includes(nq)));
+    if (sigoPrimero && sigo.length) L = L.slice().sort((a, b) => (b.ks.some((k) => sigo.includes(k)) ? 1 : 0) - (a.ks.some((k) => sigo.includes(k)) ? 1 : 0));
+    return L;
+  }, [todos, fil, q, sigoPrimero]); // eslint-disable-line react-hooks/exhaustive-deps
+  // la publicación de un enlace (`#/publicaciones/<id>`): se abre su hilo y la pared baja hasta ella
+  useEffect(() => {
+    if (!foco) return undefined;
+    const i = lista.findIndex((x) => x.id === foco);
+    if (i < 0) return undefined;
+    setMas((m) => Math.max(m, Math.ceil((i + 1) / porPagina())));
+    setAbierta(foco);
+    const t = setTimeout(() => { const el = pared.current && pared.current.querySelector('#pub-' + foco); if (el) el.scrollIntoView({ block: 'center' }); }, 120);
+    return () => clearTimeout(t);
+  }, [foco, todos.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cuenta = (k) => (k ? todos.filter((x) => x.f === k).length : todos.length);
+  const pag = porPagina();
+  const L = lista.slice(0, mas * pag), n = L.length, r = n % 3, ancho = W.innerWidth;
+  const anchoDe = (i) => (ancho > 1000 ? (n === 1 ? 'd3' : (r === 2 && i === 0) || (r === 1 && (i === 0 || i === 3)) ? 'd2' : '') : ancho > 740 ? (n % 2 && i === 0 ? 'd2' : '') : '');
+  const bajar = () => { if (pared.current) pared.current.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }); };
+  // lo que se dijo en los chats (los días fuertes de cada servidor) y lo que subió la gente
+  const chats = useMemo(() => liga.muroLimpio().filter((it) => it.tipo === 'svchat').map((it) => { const ct = liga.chatTexto(it, false); return ct && ct.tit ? { it, ct } : null; }).filter(Boolean).slice(0, 4), [liga]);
+  const promos = useMemo(() => todos.filter((x) => x.it.tipo === 'promo').slice(0, 12), [todos]);
+  const tira = useRef(null);
+  // los otros días: de cada día anterior, lo más fuerte y hasta tres cosas más
+  const hoyK = liga.diaClave(liga.ahora);
+  const otros = useMemo(() => {
+    const m = new Map();
+    todos.forEach((x) => { const k = liga.diaClave(x.it.t); if (k === hoyK) return; if (!m.has(k)) m.set(k, []); m.get(k).push(x); });
+    return [...m.entries()].slice(0, 5).map(([k, xs]) => { const a = xs.find((x) => FUERTE(x.it)) || xs[0]; return [k, a.ti, xs.filter((x) => x !== a).slice(0, 3).map((x) => x.ti)]; });
+  }, [todos, liga, hoyK]);
+  return (
+    <>
+      <Entrada liga={liga} xs={destacadas} A={A} P={P} E={E} ir={ir} bajar={bajar} redibuja={redibuja} />
+      <Felicitalos liga={liga} xs={todos} A={A} />
+      <section className="cm-b" ref={pared} aria-labelledby="cmt3"><div className="an">
+        <div className="cm-t"><h2 className="gr" id="cmt3">Todo lo que pasó</h2><div><p>Sale solo, apenas pasa. Nadie tiene que escribir nada: el día que compitas, sales tú.</p></div></div>
+        <div className="cm-mf">
+          <div className="cm-ch" role="group" aria-label="Qué quieres ver">
+            {FILTROS.map(([k, t]) => { const c = cuenta(k); return c ? <button key={k} type="button" aria-pressed={fil === k} onClick={() => { setFil(k); setMas(1); setAbierta(''); }}>{t}<i>{c}</i></button> : null; })}
+          </div>
+          <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setMas(1); setAbierta(''); }} placeholder="Rapero, servidor o evento" aria-label="Busca en las publicaciones" />
+        </div>
+        <div className="cm-w">
+          {n ? L.map((x, i) => (
+            <Tapa key={x.id || x.ti + i} liga={liga} x={x} A={A} P={P} E={E} ir={ir} ancho={anchoDe(i)} redibuja={redibuja}
+              abierta={!!x.id && abierta === x.id} alAbrir={() => { setAbierta(abierta === x.id ? '' : x.id); setBand(''); }}
+              bandeja={!!x.id && band === x.id} alBandeja={() => { if (!dc) { entrar(); return; } setBand(band === x.id ? '' : x.id); }} />
+          )) : (
+            <div className="cm-nada">
+              <h3 className="gr">{q.trim() ? 'Nada con «' + q.trim() + '»' : 'Todavía no hay publicaciones'}</h3>
+              <p>{q.trim() ? 'Prueba con el nombre de un rapero, de un servidor o de un evento.' : 'Apenas alguien gane, suba o saque tarjeta, sale aquí.'}</p>
+              {q.trim() || fil ? <Boton tono="n" chico onClick={() => { setQ(''); setFil(''); }}>Ver todas las publicaciones</Boton> : null}
+            </div>
+          )}
+        </div>
+        <div className="cm-ms">
+          {lista.length > n ? <><Boton tono="n" chico onClick={() => setMas(mas + 1)}>Ver {lista.length - n} más</Boton><span className="cm-mu">Vas por {n} de {lista.length}</span></>
+            : <span className="cm-mu">{lista.length ? (lista.length === 1 ? 'Es la única' : 'Son las ' + lista.length) + (fil || q.trim() ? ' de este tipo' : ' de estos días') : ''}</span>}
+        </div>
+      </div></section>
+      {chats.length ? (
+        <section className="cm-m" aria-labelledby="cmt4"><div className="an">
+          <div className="cm-t"><h2 className="gr" id="cmt4">Lo que dice la gente</h2></div>
+          <div className="cm-c2c">
+            {chats.map(({ it, ct }) => {
+              const hl = it.id ? delHilo(it, Date.now()).slice(0, 2) : [];
+              return (
+                <article key={it.id || ct.tit} className="cm-cc">
+                  <div className="cz"><Img src={liga.logo(it.sv)} /><div><h3 className="gr">{ct.tit}</h3><p><b>{limpio((liga.svs[it.sv] || {}).nombre || siglaDe(it.sv))}</b>, {liga.cuando(it.t)}.{ct.sub ? ' ' + ct.sub : ''}</p></div></div>
+                  {hl.length ? <ul className="cm-gs">{hl.map((c) => <li key={c.id}><CaraCm liga={liga} c={c} /><p><b>{autorDe(liga, c)}{c.et === 's' ? <i>simulado</i> : c.et === 'l' ? <i>Liga</i> : null}</b>{c.tx}</p></li>)}</ul> : null}
+                </article>
+              );
+            })}
+          </div>
+        </div></section>
+      ) : null}
+      {promos.length ? (
+        <section className="cm-n" aria-labelledby="cmt5"><div className="an">
+          <div className="cm-t"><div><h2 className="gr" id="cmt5">Lo que subieron</h2><p style={{ marginTop: 12 }}>Temas y batallas de la gente. Cada uno dura una semana aquí.</p></div></div>
+          <div className="cm-tira" ref={tira} tabIndex={0} role="group" aria-label="Lo que subió la gente esta semana">
+            {promos.map((x) => {
+              const it = x.it, u = urlDe(it);
+              const img = it.vid ? 'https://i.ytimg.com/vi/' + it.vid + '/hqdefault.jpg' : it.img;
+              return u ? (
+                <button key={x.id || x.ti} type="button" className="f-h" onClick={() => { promoAbierta(it.id); W.open(u, '_blank', 'noopener'); }}>
+                  <Img className="im" src={img} /><span className="pl2"><Play /></span><span className="tx"><b>{x.ti}</b><span>{x.p}</span></span>
+                </button>
+              ) : null;
+            })}
+          </div>
+          <div className="cm-ms"><div className="cm-fx">
+            <button type="button" aria-label="Anteriores" onClick={() => tira.current && tira.current.scrollBy({ left: -tira.current.clientWidth * 0.8, behavior: quieto() ? 'auto' : 'smooth' })}><Flecha izq /></button>
+            <button type="button" aria-label="Siguientes" onClick={() => tira.current && tira.current.scrollBy({ left: tira.current.clientWidth * 0.8, behavior: quieto() ? 'auto' : 'smooth' })}><Flecha /></button>
+          </div></div>
+        </div></section>
+      ) : null}
+      {otros.length || dc ? (
+        <section className="cm-b" aria-labelledby="cmt6"><div className="an cm-ot">
+          {otros.length ? (
+            <div>
+              <h2 className="gr" id="cmt6" style={{ marginBottom: 22 }}>Los otros días</h2>
+              <ul className="cm-dl">{otros.map(([k, ti, mas2]) => (
+                <li key={k}>
+                  <button type="button" aria-expanded={!!dias[k]} disabled={!mas2.length} onClick={() => setDias(Object.assign({}, dias, { [k]: !dias[k] }))}>
+                    <b className="gr">{diaBreve(k, hoyK)}</b><span>{ti}</span>{mas2.length ? <i className="cm-fle" /> : null}
+                  </button>
+                  <ul hidden={!dias[k]}>{mas2.map((t, i) => <li key={i}>{t}</li>)}</ul>
+                </li>
+              ))}</ul>
+            </div>
+          ) : <h2 className="gr" id="cmt6">Que salga lo tuyo</h2>}
+          <div className="cm-lt">
+            {otros.length ? <h3 className="gr" style={{ marginBottom: 16 }}>Que salga lo tuyo</h3> : null}
+            <div className="cm-tg">
+              {dc ? (sigo.length ? (
+                <button type="button" role="switch" aria-checked={sigoPrimero} onClick={() => { setSigoPrimero(!sigoPrimero); setMas(1); }}>
+                  <span><b>Primero la gente que sigo</b>Sube arriba lo de las {sigo.length === 1 ? 'persona que sigues' : sigo.length + ' personas que sigues'}.</span><i />
+                </button>
+              ) : <p style={{ fontSize: 18, lineHeight: 1.45 }}>Cuando ganas, subes o sacas tarjeta, sale aquí con tu nombre. Sigue a alguien desde su perfil y lo suyo te sale primero.</p>) : (
+                <p style={{ fontSize: 18, lineHeight: 1.45, marginBottom: 18 }}>Con tu cuenta, lo que ganas sale aquí solo, eliges a quién seguir y te suena cuando te contestan.</p>
+              )}
+            </div>
+            {dc ? null : <Boton chico onClick={() => entrar()}>Entrar</Boton>}
+          </div>
+        </div></section>
+      ) : null}
+    </>
+  );
+}

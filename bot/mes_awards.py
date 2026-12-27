@@ -997,8 +997,10 @@ def gala(d=None, ahora=None):
                  if _de_iso(galas[t].get('cierra')) and ahora < _de_iso(galas[t]['cierra']) + dt.timedelta(days=30)), actual)
     if not temp or temp not in _fechas():
         return None
-    t_nom, _a, _c = tiempos_gala(temp)
-    out = {'temp': temp.upper(), 'nombre': nombre_mes(temp), 'nominados': _iso(t_nom), 'drop': dict(DROP_GALA)}
+    # 📅 cuándo se vota viaja desde antes de los nominados: sin eso la página no puede decir hasta cuándo
+    t_nom, t_abre, t_cierra = tiempos_gala(temp)
+    out = {'temp': temp.upper(), 'nombre': nombre_mes(temp), 'nominados': _iso(t_nom), 'abre': _iso(t_abre), 'cierra': _iso(t_cierra),
+           'drop': dict(DROP_GALA)}
     g = galas.get(temp)
     if g:
         out.update(_sin_did(g))
@@ -1162,8 +1164,9 @@ def _self_check():
         ok(m6.get('cats') == {} and list(m6.get('sv') or {}) == ['FFA'] and [e['id'] for e in e6] == ['mes:2026-11:FFA:rapero']
            and m6['abre'] == '2026-12-01T23:00:00Z' and w6['sv_desde'] == '2026-11' and not muro(r6),
            'desde noviembre se nomina sólo por servidor: la Liga no tiene nominados ni encuestas', str((m6.get('cats'), e6)))
-        ok((w6.get('gala') or {}).get('temp') == 'T1' and w6['gala']['nominados'] == '2027-01-04T16:00:00Z',
-           'la gala de la T1: los nominados el 4/1 a las 11 AM ET', str(w6.get('gala')))
+        ok((w6.get('gala') or {}).get('temp') == 'T1' and w6['gala']['nominados'] == '2027-01-04T16:00:00Z'
+           and w6['gala']['abre'] == '2027-01-04T23:00:00Z' and w6['gala']['cierra'] == '2027-01-10T23:00:00Z' and 'votando' not in w6['gala'],
+           'la gala de la T1: los nominados el 4/1 a las 11 AM ET, y desde ya hasta cuándo se vota (el 10/1 a las 6 PM)', str(w6.get('gala')))
         r7 = correr(aplicar=True, ahora=dt.datetime(2026, 12, 5, tzinfo=utc), datos=datos11,
                     votos={'mes:2026-11:FFA:rapero': {'Bea': 4, 'Ana': 1}}, ajustes={}, niv=niv)
         p7 = r7['meses']['2026-11']['sv']['FFA']['cats']['rapero'].get('premio')
