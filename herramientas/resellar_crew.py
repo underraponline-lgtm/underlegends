@@ -4,6 +4,7 @@
     python herramientas/resellar_crew.py                    cuenta y no escribe nada
     python herramientas/resellar_crew.py --base <commit>    contra qué código (por defecto, `origin/main`)
     python herramientas/resellar_crew.py --aplicar          escribe `datos/cartas_selladas.json`
+    python herramientas/resellar_crew.py --comprobar        antes de subir: ¿este paquete redibuja a alguien? Sale con 1 si sí
 
 `logo_crew.py` vive en `comun/`, así que le mueve la huella de código a las cuatro cartas de todos. Los escudos que ya
 existían salen iguales (medido el 27/12/2026: los de 13 crews, 45 raperos y 843 códigos), así que se pasa el sello de la
@@ -13,8 +14,11 @@ que ya esperaba su redibujo por otra cosa, y lo sigue esperando.
 ⚠️ Si entre la base y lo que hay en disco cambió OTRO archivo que dibuja cartas, se frena: ese cambio no se midió acá, y
 resellarlo dejaría cartas viejas sin que nada avise.
 
-⚠️ CUÁNDO: con `main` ya mezclado y entre corridas del ciclo, que escribe ese mismo archivo. El sello va en el mismo
-commit que el código: si el código llega solo, el ciclo que corra en el medio redibuja las cartas de todos.
+⚠️ CUÁNDO: lo ÚLTIMO antes de subir, con `main` recién mezclado y entre corridas del ciclo (:22 y :52), que escribe ese mismo
+archivo. Parte siempre de los sellos de la base, no de los del disco: correrlo otra vez con un `main` más nuevo da bien. Va en el
+mismo push que el código: si el código llega solo, el ciclo que corra en el medio redibuja las cartas de todos.
+🔁 Si el push se rechaza porque `main` avanzó: mezclar de nuevo (en ese archivo, cualquiera de los dos lados), `--aplicar`,
+`--comprobar` y subir. Nunca acomodar el conflicto a mano.
 
 ↩️ Para volver atrás, después del `git revert`: lo mismo, con `--base <el commit que estaba publicado>`.
 """
@@ -46,14 +50,21 @@ def main():
               + '\n   No resello: hay que ver si esas cartas cambian.')
         return 1
     viejo, nuevo = huellas_de(ref), HC.todas()
-    with io.open(QC.SELLO, encoding='utf-8') as f:
-        d = json.load(f)
+    rel = os.path.relpath(QC.SELLO, BASE).replace('\\', '/')
+    d = json.loads(subprocess.run(['git', 'show', ref + ':' + rel], cwd=BASE, capture_output=True, check=True).stdout.decode('utf-8'))
     antes, despues = d['cartas'], QC.migrar(d['cartas'], viejo, nuevo)
     print('   carta        se resellan   ya esperaban otra cosa')
     for c in nuevo:
         con = [q for q in antes if antes[q].get(c)]
         si = sum(despues[q][c] != antes[q][c] for q in con)
         print('   %-12s %8d %14d   %s -> %s' % (c, si, len(con) - si, viejo.get(c), nuevo[c]))
+    if '--comprobar' in sys.argv:
+        with io.open(QC.SELLO, encoding='utf-8') as f:
+            hoy = json.load(f)['cartas']
+        mal = [(q, c) for q in set(despues) | set(hoy) for c in nuevo if (despues.get(q) or {}).get(c) != (hoy.get(q) or {}).get(c)]
+        print('\n   %s cartas que se redibujarían o cuyo sello no es el de %s: %d%s' % (
+            '❌' if mal else '✅', ref, len(mal), '. Corre `--aplicar` otra vez' if mal else ''))
+        return 1 if mal else 0
     if '--aplicar' in sys.argv:
         d['cartas'] = despues
         with io.open(QC.SELLO, 'w', encoding='utf-8', newline='\n') as f:
