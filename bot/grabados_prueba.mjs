@@ -196,6 +196,18 @@ if (!DatabaseSync) {
   l = await L(A);
   ok(l.batallas.every((b) => b.nivel === 'entera' && b.por === 'tuya'), 'Ana rapeó las dos (la final en 2vs2): las dos enteras');
   ok(l.partes.length === 0, 'pero la grabación completa no: es del Premium');
+  ok(l.batallas.every((b) => b.bajar === 'premium'), 'bajar tu batalla: sin el Pase, le dice que es del Premium');
+  l = await L(X);
+  ok(l.batallas.every((b) => !b.bajar), 'y con el Pase, la de otros se oye pero no se baja');
+  l = await GR.lista(o, { ll: '701', quien: B, roles: ['1563941336531607575'] }, AHORA, dcFalso);
+  ok(l.batallas[0].bajar === 'si' && !l.batallas[1].bajar, 'con el Pase y rapeada por ti: sí, y sólo ésa');
+  {
+    const S = await GR.sellarLista(l, 'x'.repeat(30), AHORA);
+    ok(S.batallas[0].baja.startsWith(GR.RUTA_AUDIO) && !('baja' in S.batallas[1]), 'y viene su link, aparte del de escuchar');
+    const sirve = async (u) => (await GR.servir(new Request('https://w/a', { method: 'HEAD' }), { DISCORD_TOKEN: 'x'.repeat(30), CARTAS: { head: async () => ({ size: 9 }) }, GRABADOS: { head: async () => ({ size: 9 }) } }, u.slice(GR.RUTA_AUDIO.length), AHORA)).headers.get('content-disposition');
+    ok(/^attachment; filename="[a-z0-9-]+-vs-[a-z0-9-]+\.m4a"$/.test(await sirve(S.batallas[0].baja)) && (await sirve(S.batallas[0].url)) === 'inline', 'baja con su nombre, y el de escuchar sigue sonando', await sirve(S.batallas[0].baja));
+    ok(GR.archivoDe({ nombres: ['Ñandú "x"/..', '🇦🇷'], r: 'Final' }, { nombre: 'Copa\r\nX' }) === 'nandu-x-final-copa-x.m4a' && GR.archivoDe({}, null) === 'batalla.m4a', 'un nombre raro no rompe el encabezado', GR.archivoDe({ nombres: ['Ñandú "x"/..', '🇦🇷'], r: 'Final' }, { nombre: 'Copa\r\nX' }));
+  }
   l = await L(X);
   ok(l.yo === 'premium' && l.batallas.every((b) => b.nivel === 'entera' && b.por === 'premium'), 'Premium por el objeto: todo entero');
   ok(l.partes.length === 2 && l.partes.every((p) => p.u.startsWith('https://cdn.discordapp.com/') && /grabacion-/.test(p.u)), 'Premium: las partes de Logs (sólo los grabacion-*.ogg)', JSON.stringify(l.partes));

@@ -6301,8 +6301,9 @@ export default {
         const esperarR = frenado(idDe(i), 'click');
         if (esperarR) return espera(esperarR);
         const yoR = idDe(i), rolesR = (i.member && i.member.roles) || [];
-        if (!DIR.puede(rolesR, yoR === DUENO)) return aviso('🔒 Este tablero es de la Directiva.');
         const acc = String(quien || '');
+        // lo propio (`DIR.PROPIAS`) lo decide el objeto: desde el hilo de otro servidor no viene el rol
+        if (!DIR.puede(rolesR, yoR === DUENO) && !DIR.PROPIAS.includes(acc.split('-')[0])) return aviso('🔒 Este tablero es de la Directiva.');
         if (acc === 'nueva') return pensandoYEditar(i, ctx, async () => DIR.paraQuienMsg());
         if (acc === 'para') {
           const para = String(((i.data && i.data.values) || [])[0] || '');

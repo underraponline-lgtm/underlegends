@@ -13128,7 +13128,7 @@ export class Avisos {
       if (ruta === '/drop-chat-aparece') return json(await DCH.aparecer(this, d, Date.now()));
       if (ruta === '/drop-chat-reclama') return json(await DCH.reclamar(this, d, Date.now()));
       if (ruta === '/salas-vuelta') return json({ ok: true, n: await SA.vuelta(this, Date.now()), cuenta: await CA.vuelta(this, Date.now()),
-        drops: await DCH.vuelta(this, Date.now()), lunes: await DIR.lunes(this, Date.now()),
+        drops: await DCH.vuelta(this, Date.now()), lunes: await DIR.lunes(this, Date.now()), tareas: DIR.recordar(this, Date.now()),
         sorpresa: await STD.anunciarSorpresa(this, DIN.CANAL, DIN.ABRIR.desde, Date.now()),
         encuestas: (await STD.aBandejaEncuestas(this, Date.now())).puestas });
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
