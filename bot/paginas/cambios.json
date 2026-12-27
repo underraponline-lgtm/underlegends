@@ -11,6 +11,18 @@
   ],
   "cambios": [
   {
+      "version": "9.78",
+      "dia": "2026-12-27",
+      "cuando": "2026-12-27T02:45:00-05:00",
+      "titulo": "Los comandos del bot, con cara nueva",
+      "items": [
+        "**Casi todos los comandos tienen el estilo del dragón**: `/drops`, `/billetera`, `/inventario`, `/equipar`, `/apodo`, `/foto`, `/verificar`, `/vincular`, `/notify` y los del staff. Hacen lo mismo de siempre.",
+        "`/billetera` te dice también **cuántos drops tienes sin abrir**.",
+        "`/verificar` muestra **de una vez todo lo que te falta**.",
+        "`/borrar-mis-datos` nombra **todo lo que se borra** antes de que confirmes."
+      ]
+    },
+    {
    "version": "9.77",
    "dia": "2026-12-27",
    "cuando": "2026-12-27T02:40:00-05:00",
