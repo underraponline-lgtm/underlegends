@@ -5,14 +5,19 @@
 // imagen pasa por un filtro y un recorte que hoy viven en `crewpanel.jsx` sin exportar (se sube desde los ajustes de hoy).
 import { useState } from 'react';
 import { num } from '../../liga.js';
-import { accionCrew, errorCrew } from '../../crews.js';
-import { BORDES, COLORES, DIVISIONES, Escudo, FORMAS, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, SIMBOLOS, codigoEscudo, delNombre, sugerirSigla } from '../../escudo.jsx';
+import { accionCrew, crewsAbiertas, errorCrew } from '../../crews.js';
+import { COLORES, Escudo, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, codigoEscudo, delNombre, piezasHoy, sugerirSigla } from '../../escudo.jsx';
 import { Boton } from '../piezas.jsx';
 import { ENTRADA } from './crews_lista.jsx';
 import { cls, entrar, nombreCrew } from './comunidad_util.jsx';
 
-const PIEZAS = { forma: ['Forma', Object.keys(FORMAS), NOMBRE_FORMA], simb: ['Dibujo', Object.keys(SIMBOLOS), NOMBRE_SIMBOLO], div: ['División', Object.keys(DIVISIONES), NOMBRE_DIVISION],
-  a: ['Color de fondo', COLORES], b: ['Color del dibujo', COLORES], c: ['Tercer color', COLORES], borde: ['Borde', BORDES, NOMBRE_BORDE] };
+// las piezas nuevas del escudo se abren con la tarjeta de crew (`tj`, 4 de enero): hasta entonces el servidor no las guarda, así que no se
+// ofrecen. La lista llega después de dibujar: por eso es función
+const piezas = () => {
+  const h = piezasHoy(crewsAbiertas());
+  return { forma: ['Forma', h.forma, NOMBRE_FORMA], simb: ['Dibujo', h.simb, NOMBRE_SIMBOLO], div: ['División', h.div, NOMBRE_DIVISION],
+    a: ['Color de fondo', COLORES], b: ['Color del dibujo', COLORES], c: ['Tercer color', COLORES], borde: ['Borde', h.borde, NOMBRE_BORDE] };
+};
 const azar = (xs) => xs[Math.floor(Math.random() * xs.length)];
 export const textoCrew = (e) => String(e || '').replace(/Discord Rap Español/g, 'DRA').replace(/\blinks\b/g, 'enlaces').replace(/\blink\b/g, 'enlace').replace(/con Discord/g, 'con tu cuenta').replace(/por Discord/g, 'por mensaje');
 
@@ -20,6 +25,7 @@ export const textoCrew = (e) => String(e || '').replace(/Discord Rap Español/g,
 export function ArmaEscudo({ e, setE, sigla }) {
   const [parte, setParte] = useState('simb');
   const color = parte === 'a' || parte === 'b' || parte === 'c';
+  const PIEZAS = piezas();
   const P = PIEZAS[parte];
   return (
     <>
@@ -35,8 +41,8 @@ export function ArmaEscudo({ e, setE, sigla }) {
         ))}
       </div>
       <div className="cm-fa">
-        <button type="button" className="lk" onClick={() => setE({ forma: azar(Object.keys(FORMAS)), simb: azar(Object.keys(SIMBOLOS)), div: azar(Object.keys(DIVISIONES)),
-          a: azar(COLORES), b: azar(COLORES), c: azar(COLORES), borde: azar(BORDES), sigla: '' })}>Otro al azar</button>
+        <button type="button" className="lk" onClick={() => setE({ forma: azar(PIEZAS.forma[1]), simb: azar(PIEZAS.simb[1]), div: azar(PIEZAS.div[1]),
+          a: azar(COLORES), b: azar(COLORES), c: azar(COLORES), borde: azar(PIEZAS.borde[1]), sigla: '' })}>Otro al azar</button>
       </div>
     </>
   );
