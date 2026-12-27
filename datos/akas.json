@@ -449,6 +449,7 @@
   "kaiz2": "Kaizz",
   "kaotiko": "kaotiko 92",
   "bufon": "linkel",
+  "asuann": "Assuan",
   "zetryco": "Zetryko",
   "martynez": "MaYeuTyK",
   "basty": "BastyRetro",
@@ -2374,6 +2375,10 @@
   [
    "BUFON",
    "linkel"
+  ],
+  [
+   "Asuann",
+   "Assuan"
   ],
   [
    "Zetryco",

@@ -1099,7 +1099,7 @@
    "causa": "frenados",
    "espera": "bbe3504ebfd2a00fd162c0fd24ae531d2ef074c5",
    "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
-   "avisado": false,
+   "avisado": true,
    "dia": "2026-12-27"
   }
  },
@@ -1127,6 +1127,10 @@
   "2026-12-26": {
    "c": "1550799370641875045",
    "m": "1586532307622436967"
+  },
+  "2026-12-27": {
+   "c": "1550799370641875045",
+   "m": "1586781416341905439"
   }
  },
  "motor": {

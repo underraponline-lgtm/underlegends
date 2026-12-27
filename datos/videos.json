@@ -1,7 +1,6 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
-  "JoGeHpRgdtk",
   "2PJj4wKWl8k",
   "45dcptxTctk",
   "4wOsiOeQ5S8",
@@ -13,22 +12,26 @@
   "HWequHE8CLU",
   "Heye5aNmWo0",
   "HfbFYkQ_WwA",
+  "In2BFSwzfcQ",
   "Is3v7v_cdwo",
+  "JoGeHpRgdtk",
   "K34J8WloqGI",
   "Ruay8MNgAV4",
+  "VTn9ELuGBBk",
   "ZFLAVQgSb8w",
   "_hyQA9t7C8s",
   "adwcLNwVL6o",
-  "b8gCKQaF3Rs",
   "bQnArgTqoac",
   "bYr6USNDN2c",
   "hDboEtyL8W8",
   "jam4VtzuA5k",
-  "nEeGrYY20MY",
   "qE7c3LhY6rI",
+  "qhk0YQgaEto",
   "w4RqP96Z6hg",
   "yh7A89W3i5Y",
   "yygqYwupCCs",
+  "b8gCKQaF3Rs",
+  "nEeGrYY20MY",
   "MYvo44IwC74",
   "zJ2EgCUubM0",
   "aJ27IEe141M",
@@ -2544,6 +2547,18 @@
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
    [
+    "In2BFSwzfcQ",
+    "LE DIO TACTO DE BUDA 🔥 | Soulb vs HatshepsuT #batallasderap #freestyle"
+   ],
+   [
+    "VTn9ELuGBBk",
+    "RIMÓ QUE SU VOZ ES SU ARMA 🤯 | EIDP vs Julda #batallasderap #freestyle"
+   ],
+   [
+    "qhk0YQgaEto",
+    "FINAL: LE DIO UNA DEFENSA DE BATALLA COMPLETA 🤯 | EIDP vs Lalox #batallasderap #freestyle"
+   ],
+   [
     "hDboEtyL8W8",
     "RESPONDIÓ AL INSTANTE 😳 | Lambroggini vs Lizeninn #batallasderap #freestyle"
    ],
@@ -2602,18 +2617,6 @@
    [
     "nEeGrYY20MY",
     "SACÓ A CRISTIANO RONALDO EN LA JUVENTUS 🔥 | Sosa vs Sin Limites vs Lilñaño #batallasderap #freestyle"
-   ],
-   [
-    "MYvo44IwC74",
-    "TRES EN UNA SOLA RONDA 🔥 | MCO vs FIYU1212 vs Sanito #batallasderap #freestyle"
-   ],
-   [
-    "zJ2EgCUubM0",
-    "RESPONDIÓ AL INSTANTE 😳 | MCO vs Olaf #batallasderap #freestyle"
-   ],
-   [
-    "aJ27IEe141M",
-    "TODOS REACCIONARON 🤯 | JOACO vs Perrin #batallasderap #freestyle"
    ],
    [
     "hzD9tdt_hWg",
@@ -3210,6 +3213,18 @@
    [
     "ZRIX5vr36gQ",
     "Deko 🇦🇷 Vs Tokio 🇲🇽│4tos│La Copa Underap T2J8"
+   ],
+   [
+    "MYvo44IwC74",
+    "TRES EN UNA SOLA RONDA 🔥 | MCO vs FIYU1212 vs Sanito #batallasderap #freestyle"
+   ],
+   [
+    "zJ2EgCUubM0",
+    "RESPONDIÓ AL INSTANTE 😳 | MCO vs Olaf #batallasderap #freestyle"
+   ],
+   [
+    "aJ27IEe141M",
+    "TODOS REACCIONARON 🤯 | JOACO vs Perrin #batallasderap #freestyle"
    ],
    [
     "blVKLmpjpwo",
@@ -5166,7 +5181,7 @@
   ],
   "9QyNHytcGW0": [
    "2026-12-25T17:19:42Z",
-   1032
+   1053
   ],
   "9Ui-kVstPMk": [
    "2026-11-18T06:33:00Z",
@@ -5174,7 +5189,7 @@
   ],
   "9d6l02wWa8M": [
    "2026-12-24T16:22:36Z",
-   1205
+   1212
   ],
   "A2KitNwp1SM": [
    "2026-12-04T05:53:23Z",
@@ -5222,7 +5237,7 @@
   ],
   "DfEiKJHPwUM": [
    "2026-12-26T19:00:12Z",
-   937
+   972
   ],
   "EArxcMi3PUs": [
    "2025-11-26T03:26:54Z",
@@ -5282,7 +5297,7 @@
   ],
   "HWequHE8CLU": [
    "2026-12-26T16:24:24Z",
-   91
+   161
   ],
   "Heye5aNmWo0": [
    "2026-03-09T18:09:54Z",
@@ -5290,7 +5305,7 @@
   ],
   "HfbFYkQ_WwA": [
    "2026-12-21T00:41:31Z",
-   57
+   58
   ],
   "HhlIbbuwYvM": [
    "2026-12-15T20:23:40Z",
@@ -5332,13 +5347,17 @@
    "2026-11-28T09:00:37Z",
    147
   ],
+  "In2BFSwzfcQ": [
+   "2026-12-27T21:54:31Z",
+   0
+  ],
   "Ir8F3a_Hcoo": [
    "2026-11-26T07:08:45Z",
    1
   ],
   "Is3v7v_cdwo": [
    "2026-12-24T02:00:30Z",
-   1044
+   1049
   ],
   "J2gR-3JX2Cw": [
    "2026-12-11T14:40:31Z",
@@ -5370,7 +5389,7 @@
   ],
   "K34J8WloqGI": [
    "2026-12-22T23:24:10Z",
-   73
+   74
   ],
   "K5oDQFn31kg": [
    "2026-12-12T03:54:21Z",
@@ -5422,7 +5441,7 @@
   ],
   "O_Tm41o8U3w": [
    "2026-12-20T18:16:24Z",
-   27
+   29
   ],
   "OaLecf0BaRU": [
    "2025-11-25T00:42:55Z",
@@ -5474,7 +5493,7 @@
   ],
   "SZOwnXKSbFI": [
    "2026-12-22T19:00:01Z",
-   258
+   259
   ],
   "SZinswYEUuQ": [
    "2026-12-02T17:58:04Z",
@@ -5526,11 +5545,15 @@
   ],
   "VCWHehNUpSg": [
    "2026-12-24T16:15:08Z",
-   83
+   148
   ],
   "VKnxyuyitAs": [
    "2025-11-09T18:23:36Z",
    66
+  ],
+  "VTn9ELuGBBk": [
+   "2026-12-27T18:54:50Z",
+   15
   ],
   "VeDQF_rYTu4": [
    "2026-12-17T00:24:06Z",
@@ -5602,7 +5625,7 @@
   ],
   "ZFLAVQgSb8w": [
    "2026-12-22T19:30:39Z",
-   132
+   134
   ],
   "ZSubpERXNgw": [
    "2026-11-27T13:34:04Z",
@@ -5678,7 +5701,7 @@
   ],
   "b8gCKQaF3Rs": [
    "2026-12-21T17:53:26Z",
-   36
+   37
   ],
   "bLHOnPDKXnc": [
    "2026-01-24T16:44:51Z",
@@ -5690,11 +5713,11 @@
   ],
   "bX3kHOUnZFs": [
    "2025-11-12T23:44:54Z",
-   1283
+   1284
   ],
   "bYr6USNDN2c": [
    "2026-12-25T01:23:34Z",
-   35
+   40
   ],
   "cGFmn_00kS0": [
    "2026-11-20T03:42:25Z",
@@ -5778,7 +5801,7 @@
   ],
   "fmtYuKsWJmk": [
    "2025-12-03T01:50:38Z",
-   63
+   64
   ],
   "g4V2xsNiisU": [
    "2026-11-27T17:00:37Z",
@@ -5798,7 +5821,7 @@
   ],
   "hDboEtyL8W8": [
    "2026-12-26T22:54:00Z",
-   3
+   7
   ],
   "hJCWaddQgw0": [
    "2026-12-06T06:53:51Z",
@@ -5846,7 +5869,7 @@
   ],
   "jam4VtzuA5k": [
    "2026-12-26T03:23:46Z",
-   229
+   280
   ],
   "jlrB11-Fi4c": [
    "2026-12-12T05:23:54Z",
@@ -5894,7 +5917,7 @@
   ],
   "nEeGrYY20MY": [
    "2026-12-21T03:23:41Z",
-   97
+   98
   ],
   "nUslm9zcQ-U": [
    "2026-11-26T07:09:10Z",
@@ -5902,7 +5925,7 @@
   ],
   "nX-hl1H-HPI": [
    "2026-12-20T16:45:03Z",
-   248
+   250
   ],
   "nhGPppbr1Eg": [
    "2023-09-30T20:30:09Z",
@@ -5926,7 +5949,7 @@
   ],
   "ofdcUYc0Xdo": [
    "2026-12-24T16:00:25Z",
-   105
+   168
   ],
   "p9jdHZzfD4Q": [
    "2026-12-13T22:23:51Z",
@@ -5950,11 +5973,15 @@
   ],
   "qE7c3LhY6rI": [
    "2026-12-25T22:24:06Z",
-   36
+   41
   ],
   "qfZP45XsPfM": [
    "2026-12-16T18:23:26Z",
    51
+  ],
+  "qhk0YQgaEto": [
+   "2026-12-27T17:54:21Z",
+   1
   ],
   "qz4AZbYhYIY": [
    "2025-11-09T01:35:46Z",
@@ -6038,7 +6065,7 @@
   ],
   "wSLAnvVDz_0": [
    "2026-12-21T16:30:09Z",
-   65
+   68
   ],
   "x5MMGliOdnA": [
    "2026-12-16T16:23:54Z",
@@ -6070,11 +6097,11 @@
   ],
   "yxsS_wiEAf8": [
    "2026-12-20T18:16:07Z",
-   3259
+   3260
   ],
   "yygqYwupCCs": [
    "2026-12-26T20:53:46Z",
-   8
+   15
   ],
   "zJ2EgCUubM0": [
    "2026-12-20T17:24:11Z",
@@ -6364,6 +6391,8 @@
    "YJpVAmGAu3w"
   ],
   "EIDP": [
+   "VTn9ELuGBBk",
+   "qhk0YQgaEto",
    "qE7c3LhY6rI",
    "IlQp20nHneU",
    "MKCXxPJMQfg",
@@ -6492,6 +6521,7 @@
    "Tjp7phYxeng"
   ],
   "Julda": [
+   "VTn9ELuGBBk",
    "Y6MbiVqR_18",
    "3UuGupgQ20s"
   ],
@@ -6548,6 +6578,9 @@
   ],
   "LRS": [
    "kyID3i9F9GA"
+  ],
+  "Lalox": [
+   "qhk0YQgaEto"
   ],
   "Leonart": [
    "9d6l02wWa8M",
@@ -6932,6 +6965,7 @@
    "sEaoJ9OKdO0"
   ],
   "Soulb": [
+   "In2BFSwzfcQ",
    "HWequHE8CLU"
   ],
   "Tuca": [
@@ -7065,7 +7099,7 @@
    "CwXKlQnFYZU"
   ]
  },
- "todo": "2026-12-26T16:38:37+00:00",
+ "todo": "2026-12-27T16:09:46+00:00",
  "videos": {
   "-19bOPsQS6w": [
    "«Pero quisiera vivir en la misma ciudad o se te olvida, sí, sí, porque» | Dios vs TøKīØ · FINAL",
@@ -8715,6 +8749,13 @@
     "Anbeck"
    ]
   ],
+  "In2BFSwzfcQ": [
+   "LE DIO TACTO DE BUDA 🔥 | Soulb vs HatshepsuT #batallasderap #freestyle",
+   "DRA",
+   [
+    "Soulb"
+   ]
+  ],
   "Is3v7v_cdwo": [
    "¿LE PEGÓ? 👊 | MaYeuTyK vs Richard #batallasderap #freestyle",
    "DRA",
@@ -9720,6 +9761,14 @@
    [
     "Erik",
     "Salmón"
+   ]
+  ],
+  "VTn9ELuGBBk": [
+   "RIMÓ QUE SU VOZ ES SU ARMA 🤯 | EIDP vs Julda #batallasderap #freestyle",
+   "DRA",
+   [
+    "EIDP",
+    "Julda"
    ]
   ],
   "VYqT0GOPcXQ": [
@@ -11670,6 +11719,14 @@
     "Oasis"
    ]
   ],
+  "qhk0YQgaEto": [
+   "FINAL: LE DIO UNA DEFENSA DE BATALLA COMPLETA 🤯 | EIDP vs Lalox #batallasderap #freestyle",
+   "DRA",
+   [
+    "EIDP",
+    "Lalox"
+   ]
+  ],
   "qsdkw56FFas": [
    "CEKO vs VENUS | #FMSDISCORD 2026 | Jornada 4 | #freestylezone",
    "FRZ",
@@ -12359,5 +12416,5 @@
    ]
   ]
  },
- "visto": "2026-12-27T07:59:01+00:00"
+ "visto": "2026-12-27T22:04:00+00:00"
 }

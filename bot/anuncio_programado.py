@@ -19,6 +19,9 @@ se miran los últimos mensajes del canal: si el bot ya publicó uno con la `marc
 el runner haya perdido lo anotado—.
 ⚠️ PASADA LA VENTANA NO SALE: si a la 1 PM Discord no contestó, reintenta en la corrida siguiente, pero no a la
 madrugada ni al otro día.
+🤝 EN LOS SERVIDORES QUE NO SON NUESTROS NO SALE, Y NUNCA SUENA (Dlx, 27/12/2026: «recuerda que eso es spam y molesta a la
+gente»). El del cierre fue con `@here` a cuatro servidores socios y un dueño lo borró a los 25 segundos. Afuera de `NUESTRO` sólo
+sale si su dueño lo aceptó y ese servidor está en `acordado` del anuncio; y aun así, sin mención.
 ⚠️ `"pausado": true` en el anuncio lo frena sin borrar nada (se puede cambiar desde github.com, en el archivo).
 """
 import datetime as dt
@@ -36,6 +39,8 @@ for _p in (SCR, BASE):
 RUTA = os.path.join(BASE, 'datos', 'anuncio_programado.json')
 API = 'https://discord.com/api/v10'
 TOPE = 2000
+#: el único servidor nuestro: donde un anuncio puede salir y sonar sin pedirle permiso a nadie
+NUESTRO = ('DRA',)
 
 
 def _json(ruta, defecto=None):
@@ -46,9 +51,21 @@ def _json(ruta, defecto=None):
         return defecto
 
 
-def texto(m):
-    """El texto de un mensaje: sus líneas, y `@here` arriba si lo lleva."""
+def suena(m, sv='DRA'):
+    """¿Este mensaje avisa a todos en ese servidor? Afuera de los nuestros, nunca."""
+    return bool(m.get('aqui') or m.get('todos')) and sv in NUESTRO
+
+
+def destinos(a):
+    """Los servidores a los que va de verdad: los nuestros, y los socios cuyo dueño lo aceptó (`acordado`)."""
+    return [s for s in a.get('servidores') or [] if s in NUESTRO or s in (a.get('acordado') or [])]
+
+
+def texto(m, sv='DRA'):
+    """El texto de un mensaje: sus líneas, y `@here` arriba si lo lleva y el servidor es nuestro."""
     t = '\n'.join(m.get('lineas') or [])
+    if not suena(m, sv):
+        return t
     return ('@everyone\n\n' + t) if m.get('todos') else ('@here\n\n' + t) if m.get('aqui') else t
 
 
@@ -70,7 +87,7 @@ def canales(sv_lista):
 def pendientes(a, mandados):
     """Los `(servidor, número de mensaje)` que faltan de este anuncio, en orden: canal por canal, todos sus mensajes."""
     hechos = (mandados or {}).get(a['id']) or {}
-    return [(s, i) for s in a.get('servidores') or [] for i in range(len(a.get('mensajes') or []))
+    return [(s, i) for s in destinos(a) for i in range(len(a.get('mensajes') or []))
             if str(i) not in (hechos.get(s) or {})]
 
 
@@ -116,7 +133,7 @@ def mandar(aplicar=True):
             ult = requests.get('%s/channels/%s/messages?limit=30' % (API, ch), headers=h, timeout=20)
             mid = ya_esta(ult.json() if ult.status_code == 200 else [], m.get('marca'), yo)
             if not mid:
-                cuerpo = {'content': texto(m), 'allowed_mentions': {'parse': ['everyone'] if m.get('aqui') or m.get('todos') else []}}
+                cuerpo = {'content': texto(m, s), 'allowed_mentions': {'parse': ['everyone'] if suena(m, s) else []}}
                 if m.get('imagen'):
                     cuerpo['embeds'] = [{'color': 0xE5006E, 'image': {'url': m['imagen']}}]
                 r = requests.post('%s/channels/%s/messages' % (API, ch), headers=h, data=json.dumps(cuerpo), timeout=30)
@@ -141,7 +158,7 @@ def _auto():
             mal.append(t)
             print('  🔴 ' + t)
 
-    a = {'id': 'x', 'desde': '2026-10-19T13:00:00-04:00', 'hasta': '2026-10-19T22:00:00-04:00', 'servidores': ['DRA', 'FFA'],
+    a = {'id': 'x', 'desde': '2026-10-19T13:00:00-04:00', 'hasta': '2026-10-19T22:00:00-04:00', 'servidores': ['DRA', 'FFA'], 'acordado': ['FFA'],
          'mensajes': [{'aqui': True, 'marca': 'M1', 'lineas': ['hola']}, {'marca': 'M2', 'lineas': ['chau']}]}
     et = dt.timezone(dt.timedelta(hours=-4))
     ok(not en_ventana(a, dt.datetime(2026, 10, 19, 12, 59, tzinfo=et)) and en_ventana(a, dt.datetime(2026, 10, 19, 13, 7, tzinfo=et))
@@ -149,6 +166,8 @@ def _auto():
     ok(not en_ventana(dict(a, pausado=True), dt.datetime(2026, 10, 19, 13, 7, tzinfo=et)), '«pausado» lo frena')
     ok(pendientes(a, {}) == [('DRA', 0), ('DRA', 1), ('FFA', 0), ('FFA', 1)]
        and pendientes(a, {'x': {'DRA': {'0': '1', '1': '2'}}}) == [('FFA', 0), ('FFA', 1)], 'lo anotado no se vuelve a mandar')
+    ok(pendientes(dict(a, acordado=[]), {}) == [('DRA', 0), ('DRA', 1)], '🤝 sin el sí del dueño, a un socio no le llega')
+    ok(texto(a['mensajes'][0], 'FFA') == 'hola' and not suena({'todos': True}, 'FFA') and suena({'aqui': True}, 'DRA'), '🤝 y con su sí, tampoco suena')
     ok(texto(a['mensajes'][0]).startswith('@here\n\n') and texto(a['mensajes'][1]) == 'chau', '@here sólo en el primero')
     ok(texto({'todos': True, 'lineas': ['x']}) == '@everyone\n\nx', '@everyone si lo pide')
     ok(ya_esta([{'author': {'id': 'B'}, 'content': 'algo M1 algo', 'id': '9'}], 'M1', 'B') == '9'

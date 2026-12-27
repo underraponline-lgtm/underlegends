@@ -2845,7 +2845,7 @@
        "SMAFF"
       ],
       "Colesito, Juanpa",
-      "triple (4 bandas, pasan 2); también pasa: Juanpa 🇨🇴"
+      "triple (4 bandas, pasan 2); también pasa: Juanpa"
      ]
     ],
     "r": "Filtros"
@@ -85607,7 +85607,7 @@
    ]
   ],
   "ver": {
-   "min": 1332,
+   "min": 13157,
    "v": 1
   }
  },
@@ -91620,6 +91620,137 @@
   ],
   "ver": {
    "min": 300,
+   "v": 1
+  }
+ },
+ "848": {
+  "dia": "2026-12-27",
+  "escala": "8-15",
+  "fecha": "27/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1586811066619531367"
+  ],
+  "n": 848,
+  "nombre": "(sin titulo)",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "ColesCo",
+       "alvarz"
+      ],
+      "ColesCo",
+      ""
+     ],
+     [
+      [
+       "DarnBless",
+       "Dios"
+      ],
+      "DarnBless",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "hvnzo"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Under",
+       "Vize"
+      ],
+      "Under",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "DarnBless",
+       "ColesCo"
+      ],
+      "DarnBless",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Under"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "DarnBless"
+      ],
+      "MCO",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    7500
+   ],
+   [
+    "DarnBless",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "ColesCo",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Under",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vize",
+    "Cuartos",
+    2000
+   ],
+   [
+    "alvarz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 49,
    "v": 1
   }
  }

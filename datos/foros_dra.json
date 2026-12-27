@@ -158,13 +158,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "31675fd39493c698",
+   "firma": "72e7391bc6547641",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-3614cab08f.png",
    "img_h": "3614cab08f",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-27T06:11:55Z",
+   "t": "2026-12-27T19:31:44Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "8cdf42ba94bd156a",
+ "info_h": "6ea9e02b5ea07074",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c8c8b0604604694b",
@@ -369,13 +369,13 @@
    "titulo": "[FRE] FMS Argentina"
   },
   "fzl": {
-   "firma": "3622863c664d7b26",
+   "firma": "451241dea4118b9a",
    "hilo": "1586234009082536027",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-1271ebf65b.png",
-   "img_h": "1271ebf65b",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-9b68a8823b.png",
+   "img_h": "9b68a8823b",
    "mas": [],
    "msg": "1586234009082536027",
-   "t": "2026-12-26T05:16:23Z",
+   "t": "2026-12-27T18:35:28Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -603,13 +603,13 @@
    "titulo": "[DDF] Dimensión del Freestyle"
   },
   "DDS": {
-   "firma": "cdc32e587c62952e",
+   "firma": "0fed686426323835",
    "hilo": "1576365349841010940",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/dds-944b4b678f.png",
    "img_h": "944b4b678f",
    "mas": [],
    "msg": "1576365349841010940",
-   "t": "2026-12-25T21:06:10Z",
+   "t": "2026-12-27T16:19:48Z",
    "tags": [
     "1501024637276917831"
    ],
@@ -792,13 +792,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "581acdcdf6486267",
+   "firma": "2d680b776c5d6abd",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-26T21:09:37Z",
+   "t": "2026-12-27T19:31:46Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -818,5 +818,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-27T07:10:26Z"
+ "t": "2026-12-27T21:34:52Z"
 }
