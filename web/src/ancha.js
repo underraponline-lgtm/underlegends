@@ -14,13 +14,21 @@
 /** `[proporción sin estilos, lo que se agrega a la izquierda, a la derecha, la línea de los centros de las insignias]`, las
  *  tres últimas en fracción de la imagen CON estilos: de `SALE` y `CARTAS` (comun/estilos_juego.py) y, la Competitiva y la
  *  de País, medido en su PNG */
-export const ANCHA = { temporada: [900 / 1314, 0, 30 / 330, 299.6 / 330], competitivo: [957 / 1479, 17 / 336, 0, 31.5 / 336], servidor: [1200 / 1839, 27 / 327, 0, 31.5 / 327], pais: [924 / 1230, 0, 27 / 335, 302.5 / 335] };
+export const ANCHA = { temporada: [900 / 1314, 0, 30 / 330, 299.6 / 330], competitivo: [957 / 1479, 17 / 336, 0, 31.5 / 336], servidor: [1200 / 1839, 27 / 327, 0, 31.5 / 327], pais: [924 / 1230, 0, 27 / 335, 302.5 / 335], crewiz: [900 / 1314, 30 / 330, 0, 30.4 / 330] };
 
+// 🃏 LA DE LA CREW (27/12/2026) es la Temporada de quien la eligió, con el mismo cuerpo. A la derecha sus estilos salen igual que
+// en la Temporada, así que es de esa clase; a la izquierda es `crewiz`, y se sabe por la `i` del final de su versión
+// (`crew.webp?v=1a2b3c4d5ei`, bot/cartas_crew.py)
+const CREW = /\/crew(?:-m)?(?:\.chica)?\.webp(?:\?v=[0-9a-f]*(i?))?/;
+/** ¿Es la imagen de una tarjeta de crew? Lleva encima lo mismo que la Temporada, con su forma (web/src/forma.js) */
+export const esDeCrew = (src) => CREW.test(String(src || '').slice(0, 400));
 // (la foto con su marco, `-m`, NO: es más ancha por el marco, tenga insignias o no)
 const CLASE = /\/(temporada|competitivo|servidor|pais|sv-[a-z0-9]+)(?:\.chica)?\.(?:webp|png)|;cual=([a-z]+);/;
 /** Qué carta es una imagen por su dirección, o '' (una de liga). `;cual=servidor;` es la forma de decirlo en un `data:` */
 export function claseDe(src) {
-  const m = CLASE.exec(String(src || '').slice(0, 400));
+  const s = String(src || '').slice(0, 400), w = CREW.exec(s);
+  if (w) return w[1] ? 'crewiz' : 'temporada';
+  const m = CLASE.exec(s);
   return !m ? '' : m[2] || (m[1].slice(0, 3) === 'sv-' ? 'servidor' : m[1]);
 }
 

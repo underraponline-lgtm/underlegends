@@ -4429,6 +4429,7 @@ li.nt-f{cursor:default}
 .cw-h{margin:0;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .cw-lista{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--suave)}
 .cw-lista li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:9px 0;border-bottom:1.5px solid var(--suave)}
+.cw-porque{padding:4px 7px;background:#29B298;color:#030304;font:800 13.5px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.02em}
 .cw-lista a{color:inherit;font-weight:700}
 .cw-cara{width:32px;height:32px;font:900 13px/1 Archivo,sans-serif}
 .cw-acc{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
@@ -4606,11 +4607,11 @@ li.nt-f{cursor:default}
 @media (prefers-reduced-motion: reduce){.mk .mk-bri,.mk .mk-des{animation:none !important}.mk .mk-des{opacity:.9}}
 /* la corona en las cuatro, arriba al centro; los galones de la Competitiva */
 /* 👑 más chica y más pegada (Dlx, 26/10/2026: «quizás acortar la corona un poco»: con ella la carta pasaba el alto que Discord muestra) */
-.mk .mk-cor{width:5.2em;left:50%;transform:translateX(-50%);bottom:calc(100% + .25em);z-index:3}
+.mk .mk-cor{width:5.2em;left:50%;transform:translateX(-50%);bottom:calc(100% + .25em - var(--mk-t,0em));z-index:3}
 .mk .mk-gal{width:3.4em;left:50%;transform:translateX(-50%);bottom:calc(100% + 1.5em)}
 .mk .mk-hom{width:2.9em;top:-3%}
 /* chica (130 a 200 px): la corona y los galones bajan y se apoyan en el borde, para no meterse en lo de arriba */
-.mk.chica .mk-cor{width:5em;bottom:calc(100% - 1em)}
+.mk.chica .mk-cor{width:5em;bottom:calc(100% - 1em - var(--mk-t,0em))}
 .mk.chica.mk-s .mk-cor{bottom:calc(100% - 1.6em)}
 .mk.chica .mk-gal{bottom:calc(100% + .3em)}
 /* en el abanico del álbum las cartas se pisan: sólo el contorno */
@@ -8078,3 +8079,6 @@ a.qn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .app:has(.rc,.rc-velo,[aria-modal="true"],dialog[open],.hv-ov,.vk,.x-menu,.tv-velo,.ps-velo,.nvp-velo,.vid-fondo,.tb-globo,.tb-hoja,.tb-ev,.nvt,.promo-pago,.modt-esconder,.rk-lugar,.lk-barra,.ves-guardar,.iv9-guardar) .pfl{display:none}
 
 /* 📍 Plazas cerca de ti en el Inicio: desde el 06/12/2026 a la noche es su propia sección (css/plazas_inicio.css) */
+/* ✂️ la de crew trae su propia forma (escudo, estandarte, rota…): la sombra y las esquinas de una caja recta le dibujaban un
+   rectángulo alrededor en «Lo que lleva puesto», los botones del perfil y el abanico (27/12/2026) */
+img:is([src*="/crew.webp"],[src*="/crew.chica.webp"]){box-shadow:none!important;border-radius:0!important}

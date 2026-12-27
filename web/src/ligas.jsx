@@ -16,7 +16,8 @@
 // La oficial de cada liga puede tener sanciones o defaults que acá no están; por eso va el link a la suya.
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { DIAS, MESES, limpio, num, siglaDe, utc } from './liga.js';
-import { Bandera, Cara, Compartir, Ico, Sec, accion, enlace, nombrePais, silueta } from './piezas.jsx';
+import { Bandera, Cara, Compartir, Ico, Sec, accion, enlace, nombrePais, silueta, usePerfiles } from './piezas.jsx';
+import { ligasPara, razonesLiga } from './parati.js';
 import { Numero, useDesliza } from './anima.js';
 import { Miniatura, abrirVideo } from './video.jsx';
 import { pedirLigas } from './ligas_datos.js';
@@ -1050,6 +1051,58 @@ function Numeros3({ liga, ls, hs, det, est, top }) {
   );
 }
 
+// 🎴 la ficha de una liga: su miniatura y cómo va. La usan «Todas las ligas» y «Ligas para ti», que le suma el porqué
+function Ficha3({ liga, L, h, e, razon = '' }) {
+  const [x, y] = L.tabla || [];
+  const s = liga.svs[L.sv] || {};
+  const fin = !!(L.fin && L.fin.c);
+  return (
+    <li>
+      <a className={'lq3-c k3-' + e.k} href={aLiga(L)} style={{ '--c': s.color || '#E41373' }}>
+        <span className="lq3-c-img">
+          {L.fl ? <img alt="" src={L.fl} loading="lazy" decoding="async" />
+            : <span className="lq3-c-sin"><img alt="" src={liga.logo(L.sv, true)} loading="lazy" decoding="async" /></span>}
+        </span>
+        <span className="lq3-c-tx">
+          <span className="lq3-c-k"><Tag3 k={e.k} />{L.j && !fin ? <small>Jornada {L.j}</small> : null}</span>
+          <b className="lq3-c-n">{L.n}</b>
+          {razon ? <span className="lq3-c-pq">{razon}</span> : null}
+          <span className="lq3-c-sv"><img alt="" src={liga.logo(L.sv)} />{siglaDe(L.sv)} · {num(L.bat)} {L.bat === 1 ? 'batalla' : 'batallas'} · {(L.tabla || []).length} raperos</span>
+          {x ? (
+            <span className="lq3-c-l">{h.cara(fin ? L.fin.c : x[0], 'cara lq3-c-cara')}<small>{fin ? 'Campeón' : '1º'}</small><b>{h.ak(fin ? L.fin.c : x[0])}</b>{fin ? null : <i>{x[3]} PTS</i>}</span>
+          ) : null}
+          <small className="lq3-c-u">{y && !fin ? (e.gap === 0 ? 'Empatado con ' + h.ak(y[0]) : 'Le saca ' + e.gap + ' a ' + h.ak(y[0])) + ' · ' : ''}{L.ult_t ? 'la última, ' + desde3(liga, L.ult_t) : 'todavía sin batallas'}</small>
+        </span>
+      </a>
+    </li>
+  );
+}
+
+// ── 🧭 LIGAS PARA TI (Dlx, 22/12/2026: «recomendarte crews de tus mismos servidores, sí. Y ligas también»). Las que se
+// disputan en los servidores donde compites y donde todavía no estás, con su porqué (parati.js). Sin cuenta o sin ninguna
+// que sirva, no hay sección ────────────────────────────────────────────────────────────────────────────────────────────
+function LigasParaTi({ liga, ls, hs, est }) {
+  const P = usePerfiles();
+  const yo = liga.yo;
+  const xs = useMemo(() => {
+    if (!P || !P.p || !yo) return [];
+    const du = (P.p[yo.k] && P.p[yo.k].du) || [];
+    return ligasPara({
+      ls: ls.map((L) => ({ L, estado: est[L.id].k, ks: [...new Set((L.tabla || []).map(([raw]) => (hs[L.id].esYo(raw) ? yo.k : hs[L.id].kDe(raw))).filter(Boolean))] })),
+      yo, P, ahora: liga.ahora, sigo: new Set(liga.sigueTodos || []),
+      rivales: new Set(du.map(([, n]) => (liga.quien(n) || {}).k).filter(Boolean)),
+      cc: (k) => (liga.persona(k) || {}).cc || '',
+    });
+  }, [liga, ls, P]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!xs.length) return null;
+  return (
+    <Sec id="lq3-parati" titulo="Ligas para ti">
+      <p className="lq3-pt-p">Se disputan donde tú compites y todavía no estás. Para entrar, pregunta en su servidor: cada uno arma la suya.</p>
+      <ul className="lq3-cs lq3-pt">{xs.map((x) => <Ficha3 key={x.L.id} liga={liga} L={x.L} h={hs[x.L.id]} e={est[x.L.id]} razon={razonesLiga(x, siglaDe).join(' · ')} />)}</ul>
+    </Sec>
+  );
+}
+
 // ── 📋 TODAS LAS LIGAS, cada una con su miniatura GRANDE (Dlx, 16/11/2026: «A mí me gustaba siempre ver las ligas con un
 // thumbnail» y «like a big thumbnail like we had before»): la tarjeta de antes (TarjetaLiga, hasta la 5.55), con el flyer a
 // sangre a la izquierda —o el escudo de su servidor sobre su color— y al lado cómo va, con los datos de la tabla de la D (el
@@ -1069,32 +1122,7 @@ function Todas3({ liga, ls, hs, est }) {
         {chips.map(([k, t, n]) => <button key={k || 'todas'} type="button" className={fil === k ? 'on' : ''} aria-pressed={fil === k} onClick={() => setFil(k)}>{t} <b>{n}</b></button>)}
         {svs.length > 1 ? svs.map((s) => <button key={s} type="button" className={fil === 'sv:' + s ? 'on' : ''} aria-pressed={fil === 'sv:' + s} onClick={() => setFil(fil === 'sv:' + s ? '' : 'sv:' + s)}><img alt="" src={liga.logo(s)} />{siglaDe(s)}</button>) : null}
       </div>
-      <ul className="lq3-cs">{xs.map((L) => {
-        const e = est[L.id];
-        const h = hs[L.id];
-        const [x, y] = L.tabla || [];
-        const s = liga.svs[L.sv] || {};
-        const fin = !!(L.fin && L.fin.c);
-        return (
-          <li key={L.id}>
-            <a className={'lq3-c k3-' + e.k} href={aLiga(L)} style={{ '--c': s.color || '#E41373' }}>
-              <span className="lq3-c-img">
-                {L.fl ? <img alt="" src={L.fl} loading="lazy" decoding="async" />
-                  : <span className="lq3-c-sin"><img alt="" src={liga.logo(L.sv, true)} loading="lazy" decoding="async" /></span>}
-              </span>
-              <span className="lq3-c-tx">
-                <span className="lq3-c-k"><Tag3 k={e.k} />{L.j && !fin ? <small>Jornada {L.j}</small> : null}</span>
-                <b className="lq3-c-n">{L.n}</b>
-                <span className="lq3-c-sv"><img alt="" src={liga.logo(L.sv)} />{siglaDe(L.sv)} · {num(L.bat)} {L.bat === 1 ? 'batalla' : 'batallas'} · {(L.tabla || []).length} raperos</span>
-                {x ? (
-                  <span className="lq3-c-l">{h.cara(fin ? L.fin.c : x[0], 'cara lq3-c-cara')}<small>{fin ? 'Campeón' : '1º'}</small><b>{h.ak(fin ? L.fin.c : x[0])}</b>{fin ? null : <i>{x[3]} PTS</i>}</span>
-                ) : null}
-                <small className="lq3-c-u">{y && !fin ? (e.gap === 0 ? 'Empatado con ' + h.ak(y[0]) : 'Le saca ' + e.gap + ' a ' + h.ak(y[0])) + ' · ' : ''}{L.ult_t ? 'la última, ' + desde3(liga, L.ult_t) : 'todavía sin batallas'}</small>
-              </span>
-            </a>
-          </li>
-        );
-      })}</ul>
+      <ul className="lq3-cs">{xs.map((L) => <Ficha3 key={L.id} liga={liga} L={L} h={hs[L.id]} e={est[L.id]} />)}</ul>
     </Sec>
   );
 }
@@ -1207,6 +1235,8 @@ function LigasPortada({ liga, falta = '' }) {
             <Numeros3 liga={liga} ls={ld} hs={hs} det={det} est={est} top={top} /></> : null}
         </div>
       </section>
+      {/* 🧭 aparte y sólo con cuenta: es la que baja los perfiles */}
+      {liga.yo ? <LigasParaTi liga={liga} ls={ld} hs={hs} est={est} /> : null}
       {/* 🏆 las dos de la Liga Global, arriba de las de los servidores */}
       <section className="sec lgf-dsec" aria-label="Las de la Liga Global"><Destacadas liga={liga} /></section>
       {ld.length ? <Todas3 liga={liga} ls={ld} hs={hs} est={est} /> : <Sec id="lgh-todas" titulo="Todas las ligas"><p className="pronto-p">Todavía ninguna liga tiene batallas: aparecen solas con la primera.</p></Sec>}

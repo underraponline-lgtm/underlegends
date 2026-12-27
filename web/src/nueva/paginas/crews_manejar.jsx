@@ -2,29 +2,26 @@
 // Representantes, Nombre y escudo, Tarjeta de crew y Pasar o cerrar.
 // Cada botón es una acción de hoy (`accionCrew()` de `web/src/crews.js`; las mismas de `crewpanel.jsx`): `link_crear`,
 // `link_borrar`, `decidir`, `entrada`, `req`, `reps`, `nombre`, `desc`, `logo`, `lider` y `salir`.
-// ⚠️ LA PESTAÑA «TARJETA DE CREW» ES SÓLO EL LUGAR: `LugarTarjetaCrew` no dibuja nada y la pestaña no sale hasta que el
-// editor (`<TallerCrew>`, de la rama de Crews) se conecte ahí. Ver el comentario del componente.
 // ⚠️ La portada de la maqueta no existe en el servidor: no se dibuja.
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { num } from '../../liga.js';
 import { accionCrew, armarCrews, diaCrew, errorCrew, linkCrew, pedirMia, useCrews } from '../../crews.js';
 import { codigoEscudo, delNombre, leerEscudo } from '../../escudo.jsx';
-import { Boton, Cara, Vacio } from '../piezas.jsx';
+import { Boton, Cara, Vacio, useLiga } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { ENTRADA } from './crews_lista.jsx';
 import { ArmaEscudo, textoCrew } from './crews_crear.jsx';
 import { Copia, EscudoCrew, cls, entrar, nombreCrew } from './comunidad_util.jsx';
 
 /**
- * 🃏 EL LUGAR DE LA TARJETA DE CREW. Aquí va el editor de la tarjeta (`<TallerCrew crew={crew} />`, de `crewedicion.jsx`,
- * rama `claude/crews-para-ti`). Hasta que se conecte no dibuja nada y su pestaña no aparece (`TARJETA_CONECTADA`).
- * Para conectarlo: importar el editor aquí, devolverlo desde este componente y poner `TARJETA_CONECTADA` en `true`.
+ * 🃏 LA TARJETA DE CREW: el editor de quien lidera (`web/src/crewmandar.jsx`), que se baja recién al abrir la pestaña.
  * `crew`: la crew en vivo (`{ id, nombre, sigla, logo, gente, … }`), la misma que usa el resto de esta pantalla.
  */
-export const TARJETA_CONECTADA = false;
-// eslint-disable-next-line no-unused-vars
+export const TARJETA_CONECTADA = true;
+const EditorCrew = lazy(() => import('../../crewmandar.jsx'));
 export function LugarTarjetaCrew({ crew }) {
-  return null;
+  const liga = useLiga();
+  return <Suspense fallback={<p className="cm-mu" role="status">Cargando la tarjeta de tu crew</p>}><EditorCrew liga={liga} crew={crew} /></Suspense>;
 }
 
 const USOS = [[1, 'Para 1'], [5, 'Para 5'], [10, 'Para 10'], [0, 'Hasta que se llene']];

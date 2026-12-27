@@ -2040,6 +2040,22 @@ const ok = (cond, que, det) => {
       && o.pedirRedibujo('100000099') === null,
     'el redibujo a pedido: pedir dos veces es un pedido, «listo» le pone la versión a /persona, y con el tope del día no se pide más',
     JSON.stringify([rd1, rd2, nrd, conVr.vr, rd3]));
+    // 👥 la imagen de su tarjeta de crew (27/12/2026): llega con «listo» y /persona la lleva mientras la elija y la crew la tenga a la vista
+    {
+      const { desdePlantilla } = await import('./crew_carta.js');
+      const eds = (n) => o.sql.exec('UPDATE crew_miembros SET ed = ? WHERE k = ?', n, 'dlx');
+      const cr = () => JSON.parse(o.persona('p:dlx')).cr;
+      o.sql.exec("INSERT INTO crews (id, nombre, norm, creada, t, carta) VALUES ('CrewImg', 'CrewImg', 'crewimg', 1, 1, ?)", JSON.stringify(desdePlantilla('clasica', 'liga')));
+      const antesM = o.sql.exec("SELECT * FROM crew_miembros WHERE k = 'dlx'").toArray()[0];
+      o.sql.exec("DELETE FROM crew_miembros WHERE k = 'dlx'");
+      for (const k of ['dlx', 'ci1', 'ci2', 'ci3', 'ci4']) o.sql.exec("INSERT INTO crew_miembros (k, crew, rol, desde) VALUES (?, 'CrewImg', 'miembro', 1)", k);
+      const r1 = o.redibujoListo({ quienes: [], crews: { dlx: { crew: 'CrewImg', sello: '0123456789im' }, malo: { crew: 'CrewImg', sello: 'x' } } });
+      const sin = cr(); eds(1); const con = cr(); eds(0); const vuelve = cr();
+      ok(r1.n === 1 && sin === undefined && con === '0123456789im' && vuelve === undefined, 'la imagen de su tarjeta de crew: /persona la lleva sólo si la eligió',
+        JSON.stringify([r1, sin, con, vuelve]));
+      o.sql.exec("DELETE FROM crew_miembros WHERE crew = 'CrewImg'"); o.sql.exec("DELETE FROM crews WHERE id = 'CrewImg'"); o.sql.exec('DELETE FROM crew_img');
+      if (antesM) o.sql.exec('INSERT INTO crew_miembros (k, crew, rol, quien, desde) VALUES (?, ?, ?, ?, ?)', antesM.k, antesM.crew, antesM.rol, antesM.quien, antesM.desde);
+    }
     // 🃏 la carta principal (26/10/2026): una de las cuatro o vacía; otra cosa no
     const cp1 = o.cartaPrincipal({ quien: '100000041', carta: 'pais' });
     const cp2 = o.cartaPrincipal({ quien: '100000041', carta: 'trucha' });

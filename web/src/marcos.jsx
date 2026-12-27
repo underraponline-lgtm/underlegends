@@ -19,6 +19,8 @@
 // ⚠️ LA CARTA NO CAMBIA: el marco es de la página. La de Discord sale igual que siempre.
 import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import { PAIS } from './liga.js';
+import { arribaDe } from './forma.js';
+import { formaDe } from './puesto.js';
 
 // 🎁 y el EMBAJADOR (17/11/2026), el premio final de los referidos (Dlx: «de cosa final pon algo buenísimo… como un marco
 // especial»): todo lo del Oro —la corona, el brillo, los destellos— en aqua, para que se distinga de un vistazo
@@ -234,9 +236,12 @@ const ANILLO = { t: [5.5, 3.5], c: [10, 8.5], p: [13, 11], 's-camiseta': [12, 9]
 
 /**
  * Le pone a `img` (la carta ya armada) el marco `m` (`[marco, estilo, serie]` de `/avisos/pases`, ver
- * `marcosPublicos()` en bot/avisos.js). `ancho`: cuánto mide en pantalla (px CSS); decide chica o completa
+ * `marcosPublicos()` en bot/avisos.js). `ancho`: cuánto mide en pantalla (px CSS); decide chica o completa.
+ * 🃏 La tarjeta de su crew lo lleva por fuera del suyo, que va adentro de la carta: `forma`, su silueta, y `brillo`, lo que recorre
+ * la franja del Oro cuando no hay una imagen (la tarjeta viva, crewedicion.jsx)
  */
-export function ConMarco({ m, cual, ancho, svColor, cc, children, src, sigla }) {
+export function ConMarco({ m, cual, ancho, svColor, cc, children, src, sigla, forma, brillo }) {
+  const pol = forma || formaDe(src);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const cl = CL[cual];
   const caja = useRef(null);
@@ -283,7 +288,7 @@ export function ConMarco({ m, cual, ancho, svColor, cc, children, src, sigla }) 
   if (oro && cl !== 's') piezas.push(<Corona key="cor" c={c} />);
   const cadena = cl === 's' && estilo === 'cadena' ? <Cadena c={c} grueso={plata} id={'mkc' + uid} /> : null;
   return (
-    <span className={'mk mk-' + cl + ' mk-' + tier + (chica ? ' chica' : '')} style={{ '--mk-c': c, fontSize: (ancho / 20) + 'px' }}>
+    <span className={'mk mk-' + cl + ' mk-' + tier + (chica ? ' chica' : '')} style={{ '--mk-c': c, '--mk-t': (arribaDe(pol) / 15).toFixed(2) + 'em', fontSize: (ancho / 20) + 'px' }}>
       <svg className="mk-defs" width="0" height="0" aria-hidden="true">
         <defs>
           <Filtro id={fid} lista={lista} escala={escala} />
@@ -294,7 +299,8 @@ export function ConMarco({ m, cual, ancho, svColor, cc, children, src, sigla }) 
       {lado && cadena ? <span className="mk-cu">{cadena}</span> : null}
       <span className="mk-img" ref={caja} style={{ filter: 'url(#' + fid + ')' }}>{children}</span>
       {lado ? null : cadena}
-      {oro && !chica && src ? <img className="mk-bri" src={src} alt="" style={{ filter: 'url(#' + bid + ')' }} /> : null}
+      {oro && !chica && brillo ? <span className="mk-bri" style={{ filter: 'url(#' + bid + ')' }}>{brillo}</span>
+        : oro && !chica && src ? <img className="mk-bri" src={src} alt="" style={{ filter: 'url(#' + bid + ')' }} /> : null}
       {lado ? <span className="mk-cu">{piezas}{oro && !chica ? <Destellos /> : null}</span> : <>{piezas}{oro && !chica ? <Destellos /> : null}</>}
     </span>
   );

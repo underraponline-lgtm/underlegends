@@ -15,9 +15,10 @@ DE DÓNDE SALE, en el orden en que se pregunta (el mismo de la página, `escudoD
   4. sin logo: el PNG oficial de `comun/logos_crew/<id>.png` si la crew es de las de antes (Follombia, KS);
   5. y si tampoco, el escudo que sale de su nombre (`delNombre()`), siempre el mismo — como en la página.
 
-⚠️ ES UNA COPIA DE web/src/escudo.jsx, Y LO ES A PROPÓSITO: la carta se dibuja en Python y la página en React. Los
-catálogos (formas, símbolos, colores, divisiones) y el hash de `delNombre()` tienen que ser IGUALES, o la misma crew
-lleva un escudo en la página y otro en su carta. El self-check compara los catálogos contra el .jsx.
+⚠️ LAS PIEZAS NO ESTÁN ACÁ (26/12/2026): se leen de bot/escudo_piezas.js, que es el único catálogo. Lo que sí está dos
+veces es el DIBUJO —la carta sale de Python y la página de JavaScript—: el de antes, en `svg()` y en `Escudo` de
+web/src/escudo.jsx, y el de los extras, en `_nuevo()` y en `dibujoNuevo()`, atados por bot/escudo_casos.json. Y el hash de
+`delNombre()`, que tiene que dar igual o la misma crew lleva un escudo en la página y otro en su carta.
 """
 import base64
 import json
@@ -30,67 +31,71 @@ SCR = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(SCR)
 VIVAS = os.path.join(BASE, 'datos', 'crews_vivas.json')
 OFICIALES = os.path.join(SCR, 'logos_crew')
-JSX = os.path.join(BASE, 'web', 'src', 'escudo.jsx')
+PIEZAS = os.path.join(BASE, 'bot', 'escudo_piezas.js')
+CASOS = os.path.join(BASE, 'bot', 'escudo_casos.json')
 
-FORMAS = {
-    'escudo': 'M50 4 L92 16 L92 52 C92 76 72 90 50 98 C28 90 8 76 8 52 L8 16 Z',
-    'circulo': 'M50 4 A46 46 0 1 1 49.9 4 Z',
-    'hexagono': 'M50 3 L92 27 L92 73 L50 97 L8 73 L8 27 Z',
-    'rombo': 'M50 2 L98 50 L50 98 L2 50 Z',
-    'estandarte': 'M12 4 H88 V96 L50 78 L12 96 Z',
-    'octagono': 'M32 4 H68 L96 32 V68 L68 96 H32 L4 68 V32 Z',
-    'redondo': 'M8 6 H92 V46 C92 72 74 88 50 97 C26 88 8 72 8 46 Z',
-    'biselado': 'M20 4 H80 L96 20 V80 L80 96 H20 L4 80 V20 Z',
-}
-SIMBOLOS = {
-    'corona': 'M24 64 L28 36 L40 50 L50 30 L60 50 L72 36 L76 64 Z M26 70 H74 V76 H26 Z',
-    'micro': 'M42 24 a8 8 0 0 1 16 0 V50 a8 8 0 0 1 -16 0 Z M34 46 a16 16 0 0 0 32 0 M50 62 V74 M40 76 H60',
-    'llama': 'M50 22 C60 36 68 42 66 56 C64 68 56 76 50 76 C42 76 34 68 34 58 C34 48 42 46 44 36 C48 44 50 44 50 22 Z',
-    'rayo': 'M56 20 L36 54 H50 L44 80 L66 44 H52 Z',
-    'estrella': 'M50 20 L58 42 L82 42 L62 56 L70 80 L50 66 L30 80 L38 56 L18 42 L42 42 Z',
-    'calavera': 'M30 48 a20 20 0 1 1 40 0 V60 H62 V70 H38 V60 H30 Z M40 46 a5 5 0 1 0 0.1 0 M60 46 a5 5 0 1 0 0.1 0',
-    'diamante': 'M32 34 H68 L80 48 L50 80 L20 48 Z',
-    'ojo': 'M18 50 C30 32 70 32 82 50 C70 68 30 68 18 50 Z M50 41 a9 9 0 1 0 0.1 0',
-    'puno': 'M32 46 V36 a5 5 0 0 1 10 0 V44 M42 44 V32 a5 5 0 0 1 10 0 V44 M52 44 V34 a5 5 0 0 1 10 0 V46 M62 46 V40 a5 5 0 0 1 10 0 V58 C72 70 64 78 52 78 H44 C36 78 30 70 30 60 V50 Z',
-    'alas': 'M50 64 C40 52 26 50 16 36 C30 38 38 40 50 50 C62 40 70 38 84 36 C74 50 60 52 50 64 Z',
-    'espadas': 'M26 26 L74 74 M74 26 L26 74 M22 66 L34 78 M66 78 L78 66',
-    'auriculares': 'M28 62 V50 a22 22 0 0 1 44 0 V62 M24 58 h8 v18 h-8 Z M68 58 h8 v18 h-8 Z',
-    'vinilo': 'M50 22 a28 28 0 1 1 -0.1 0 Z M50 44 a6 6 0 1 0 0.1 0 Z',
-    'ancla': 'M50 30 V78 M38 38 H62 M26 58 C28 72 40 78 50 78 C60 78 72 72 74 58 M50 20 a5 5 0 1 0 0.1 0',
-    'luna': 'M58 20 A30 30 0 1 0 80 64 A24 24 0 1 1 58 20 Z',
-    'sol': 'M50 38 a12 12 0 1 0 0.1 0 M50 20 V28 M50 72 V80 M20 50 H28 M72 50 H80 M29 29 L35 35 M65 65 L71 71 M71 29 L65 35 M35 65 L29 71',
-    'trofeo': 'M34 24 H66 V40 C66 52 58 58 50 58 C42 58 34 52 34 40 Z M46 58 H54 V70 H62 V76 H38 V70 H46 Z',
-    'dado': 'M26 26 H74 V74 H26 Z M38 33 a5 5 0 1 0 0.1 0 Z M62 57 a5 5 0 1 0 0.1 0 Z M50 45 a5 5 0 1 0 0.1 0 Z',
-    'laurel': 'M40 80 C20 70 16 46 28 24 M60 80 C80 70 84 46 72 24 M27 66 l-12 -6 M21 50 l-11 -9 M23 35 l-7 -12 M73 66 l12 -6 M79 50 l11 -9 M77 35 l7 -12',
-    'spray': 'M40 36 H60 V78 H40 Z M44 28 H56 V36 H44 Z M64 22 h4 M66 30 h6 M64 38 h4',
-    'sigla': '',
-}
-TRAZO = {'micro', 'espadas', 'auriculares', 'ancla', 'sol', 'laurel'}
-HUECOS = {'vinilo', 'dado'}
-COLORES = ['e41373', '29b298', 'f2b705', '2f6fdb', 'e5484d', '9b5cff', '0e0e10', 'f6f6f6', 'ff7a1a', '5fc8c0',
-           'c9a227', 'b8bcc4', '7a1f3d', '1b2a4a', '9be22d', 'ff8fc7']
-DIVISIONES = {
-    'liso': '',
-    'partido': 'M0 0 H50 V100 H0 Z',
-    'cortado': 'M0 0 H100 V50 H0 Z',
-    'banda': 'M0 0 H30 L100 70 V100 H70 L0 30 Z',
-    'franja': 'M36 0 H64 V100 H36 Z',
-    'chevron': 'M0 70 L50 40 L100 70 V100 L50 70 L0 100 Z',
-    'cuartelado': 'M0 0 H50 V50 H0 Z M50 50 H100 V100 H50 Z',
-}
-BORDES = ['fino', 'grueso', 'doble']
+
+
+def _catalogo():
+    """Los catálogos de `bot/escudo_piezas.js`, leídos del archivo (26/12/2026: hasta ese día estaban copiados acá). Sin
+    ejecutarlo: cada pieza va en su renglón, `clave: 'trazado',`."""
+    t = open(PIEZAS, encoding='utf-8').read()
+
+    def dic(n):
+        b = t.split('export const %s = {\n' % n, 1)[1].split('\n};', 1)[0]
+        return dict(re.findall(r"^\s*(\w+): '([^']*)',", b + ',', re.M))
+
+    def lista(n):
+        return re.findall(r"'([^']*)'", re.search(r'const %s = (?:new Set\()?\[(.*?)\]' % n, t, re.S).group(1))
+    lugar = dict(re.findall(r"^\s*(\w+): '([^']*)',", t.split('const LUGAR_AD = {\n', 1)[1].split('\n};', 1)[0], re.M))
+    return dic, lista, lugar
+
+
+_dic, _lista, LUGAR_AD = _catalogo()
+FORMAS, SIMBOLOS, DIVISIONES = _dic('FORMAS'), _dic('SIMBOLOS'), _dic('DIVISIONES')
+TEXTURAS, TEXTURA_TAM, ADORNOS = _dic('TEXTURAS'), _dic('TEXTURA_TAM'), _dic('ADORNOS')
+TRAZO, HUECOS, DETRAS = set(_lista('TRAZO')), set(_lista('HUECOS')), set(_lista('DETRAS'))
+COLORES, BORDES = _lista('COLORES'), _lista('BORDES')
+BORDES_ANTES = ['fino', 'grueso', 'doble']
 FORMAS_ANTES = ['escudo', 'circulo', 'hexagono', 'rombo']
 SIMBOLOS_ANTES = ['corona', 'micro', 'llama', 'rayo', 'estrella', 'calavera', 'diamante', 'ojo', 'puno', 'alas']
 COLORES_ANTES = COLORES[:10]
+LUGARES = {'arriba': (50, 20), 'abajo': (50, 80), 'izquierda': (23, 40), 'derecha': (77, 40)}
 
+
+def _ent(a, b, paso):
+    def f(v):
+        if not re.match(r'^-?\d{1,3}$', v) or str(int(v)) != v:
+            return None
+        n = int(v)
+        return n if a <= n <= b and n % paso == 0 else None
+    return f
+
+
+def _una(xs):
+    return lambda v: v if v in xs else None
+
+
+def _color(v):
+    return v if re.match(r'^[0-9a-f]{6}$', v) else None
+
+
+# los mismos `EXTRAS` de bot/escudo_piezas.js: la clave corta, el campo, lo de siempre (no se escribe) y cómo se lee
+EXTRAS = [
+    ('t', 'tex', '', _una(TEXTURAS)), ('f', 'texf', 2, _ent(1, 3, 1)),
+    ('z', 'tam', 100, _ent(60, 130, 5)), ('g', 'giro', 0, _ent(-45, 45, 5)), ('v', 'sube', 0, _ent(-15, 15, 5)),
+    ('m', 'espejo', 0, _ent(1, 1, 1)), ('n', 'contorno', 0, _ent(1, 1, 1)),
+    ('s', 'simb2', '', _una([k for k in SIMBOLOS if k != 'sigla'])), ('l', 'lugar2', 'abajo', _una(LUGARES)), ('k', 'c2', '', _color),
+    ('r', 'cborde', '030304', _color), ('o', 'adorno', '', _una(['cinta'] + list(ADORNOS))), ('q', 'cadorno', '', _color),
+]
 _ESC = re.compile(r'^esc:([a-z]+)\.([a-z]+)\.([0-9a-f]{6})\.([0-9a-f]{6})(?:\.([a-z]+)\.([a-z]+)\.([0-9a-f]{6}))?'
                   r'(?:\.([^\W_a-z]{2,4}))?$')
 
-
 def leer(logo):
     """`{forma, simb, a, b, div, borde, c, sigla}` de un `esc:…`, o None (`leerEscudo()` de escudo.jsx)."""
-    m = _ESC.match(unicodedata.normalize('NFC', str(logo or '')))
-    if not m or m.group(1) not in FORMAS or m.group(2) not in SIMBOLOS or m.group(3) not in COLORES or m.group(4) not in COLORES:
+    cod, tiene_ex, ex = unicodedata.normalize('NFC', str(logo or '')).partition('~')
+    m = _ESC.match(cod)
+    if not m or m.group(1) not in FORMAS or m.group(2) not in SIMBOLOS:
         return None
     sigla = m.group(8) or ''
     if sigla and (sigla.lower() == sigla):          # la sigla va en mayúsculas o números, como en el .jsx (\p{Lu}\p{Lo}\p{N})
@@ -99,10 +104,106 @@ def leer(logo):
     e = {'forma': m.group(1), 'simb': m.group(2), 'a': m.group(3), 'b': m.group(4), 'div': 'liso', 'borde': 'fino',
          'c': m.group(4), 'sigla': sigla}
     if m.group(5) is not None:
-        if m.group(5) not in DIVISIONES or m.group(6) not in BORDES or m.group(7) not in COLORES:
+        if m.group(5) not in DIVISIONES or m.group(6) not in BORDES:
             return None
         e.update(div=m.group(5), borde=m.group(6), c=m.group(7))
+    if not tiene_ex:
+        return e
+    # 🧩 los extras (26/12/2026), en el orden de `EXTRAS` y sin repetir, como `leerPiezas()`
+    i = 0
+    for par in ex.split(','):
+        x = re.match(r'^([a-z])-(-?[a-z0-9]+)$', par)
+        while x and i < len(EXTRAS) and EXTRAS[i][0] != x.group(1):
+            i += 1
+        if not x or i >= len(EXTRAS):
+            return None
+        v = EXTRAS[i][3](x.group(2))
+        if v is None or v == EXTRAS[i][2]:
+            return None
+        e[EXTRAS[i][1]] = v
+        i += 1
     return e
+
+
+def es_nuevo(e):
+    """¿Se dibuja por el camino nuevo (`esNuevo()` de bot/escudo_piezas.js)? Uno de antes, por el de siempre."""
+    return e.get('borde', 'fino') not in BORDES_ANTES or any(e.get(x[1], x[2]) not in (x[2], '', None) for x in EXTRAS)
+
+
+def _luz(h):
+    n = int(h, 16)
+
+    def c(v):
+        x = v / 255
+        return x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4
+    return 0.2126 * c(n >> 16) + 0.7152 * c((n >> 8) & 255) + 0.0722 * c(n & 255)
+
+
+def _simb(simb, col, ancho):
+    return '<path d="%s" fill="%s"%s stroke="#%s" stroke-width="%d" stroke-linejoin="round" stroke-linecap="round"/>' % (
+        SIMBOLOS[simb], 'none' if simb in TRAZO else '#' + col, ' fill-rule="evenodd"' if simb in HUECOS else '', col,
+        (6 if simb in TRAZO else 2) + ancho)
+
+
+def _texto(txt, y, tam, col, orilla):
+    return ('<text x="50" y="%d" dy="0.35em" text-anchor="middle" font-size="%d" font-weight="900" fill="#%s" stroke="#030304" '
+            'stroke-width="%d" paint-order="stroke" style="font-family:Archivo,sans-serif;letter-spacing:-0.02em">%s</text>'
+            % (y, tam, col, orilla, txt.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')))
+
+
+def _nuevo(e, sigla='', uid='k'):
+    """EL ESCUDO CON EXTRAS: escribe EXACTAMENTE lo mismo que `dibujoNuevo()` de bot/escudo_piezas.js. Los ata
+    `bot/escudo_casos.json`: si se toca uno, se toca el otro."""
+    forma, div, borde = FORMAS[e['forma']], DIVISIONES[e.get('div') or 'liso'], e.get('borde') or 'fino'
+    c, orilla, txt = e.get('c') or e['b'], e.get('cborde') or '030304', str(e.get('sigla') or sigla or '?')[:4]
+    p = ['<defs><clipPath id="%s"><path d="%s"/></clipPath>' % (uid, forma)]
+    if e.get('tex'):
+        w, h = TEXTURA_TAM[e['tex']].split(' ')
+        p.append('<pattern id="%st" width="%s" height="%s" patternUnits="userSpaceOnUse"><path d="%s" fill="#%s" fill-rule="evenodd"/></pattern>'
+                 % (uid, w, h, TEXTURAS[e['tex']], '030304' if _luz(e['a']) > 0.4 else 'f6f6f6'))
+    p.append('</defs>')
+    ad = e.get('adorno') or ''
+    adorno = ('<path d="%s" fill="#%s" stroke="#030304" stroke-width="2" stroke-linejoin="round"/>'
+              % (ADORNOS[ad], e.get('cadorno') or c)) if ad and ad != 'cinta' else ''
+    if ad in DETRAS:
+        p.append(adorno)
+    if ad:
+        p.append('<g transform="translate(%s)">' % LUGAR_AD[ad])
+    p.append('<path d="%s" fill="#%s"/>' % (forma, e['a']))
+    if div:
+        p.append('<path d="%s" fill="#%s" clip-path="url(#%s)"/>' % (div, c, uid))
+    if e.get('tex'):
+        p.append('<rect width="100" height="100" fill="url(#%st)" fill-opacity="0.%d" clip-path="url(#%s)"/>'
+                 % (uid, (0, 12, 22, 36)[e.get('texf') or 2], uid))
+    if borde != 'ninguno':
+        p.append('<path d="%s" fill="none" stroke="#%s" stroke-width="%d" stroke-linejoin="round"/>' % (forma, orilla, 8 if borde == 'grueso' else 4))
+        if borde in ('doble', 'punteado'):
+            p.append('<path d="%s" fill="none" stroke="#%s" stroke-width="3" stroke-linejoin="round"%s '
+                     'transform="translate(50 50) scale(0.84) translate(-50 -50)"/>'
+                     % (forma, c, ' stroke-dasharray="1 7" stroke-linecap="round"' if borde == 'punteado' else ''))
+    tam = e.get('tam') or 100
+    ee = ('0.%02d' % tam) if tam < 100 else ('1.%02d' % (tam - 100))
+    p.append('<g transform="translate(50 %d) rotate(%d) scale(%s%s %s) translate(-50 -50)">'
+             % (50 - (e.get('sube') or 0), e.get('giro') or 0, '-' if e.get('espejo') and e['simb'] != 'sigla' else '', ee, ee))
+    if e['simb'] == 'sigla':
+        p.append(_texto(txt, 50, 36 if len(txt) <= 2 else 29 if len(txt) == 3 else 23, e['b'], 6 if e.get('contorno') else 2))
+    else:
+        p.append((_simb(e['simb'], '030304', 7) if e.get('contorno') else '') + _simb(e['simb'], e['b'], 0))
+    p.append('</g>')
+    if e.get('simb2'):
+        x, y = LUGARES[e.get('lugar2') or 'abajo']
+        p.append('<g transform="translate(%d %d) scale(0.32) translate(-50 -50)">%s%s</g>'
+                 % (x, y, _simb(e['simb2'], '030304', 9), _simb(e['simb2'], e.get('c2') or e['b'], 0)))
+    if ad:
+        p.append('</g>')
+    if ad == 'cinta':
+        cc = e.get('cadorno') or c
+        p.append('<path d="M2 74 H14 V92 H2 L7 83 Z M98 74 H86 V92 H98 L93 83 Z" fill="#%s" stroke="#030304" stroke-width="2" stroke-linejoin="round"/>'
+                 '<path d="M10 70 H90 V89 H10 Z" fill="#%s" stroke="#030304" stroke-width="2" stroke-linejoin="round"/>' % (cc, cc))
+        p.append(_texto(txt, 80, 16, '030304' if _luz(cc) > 0.4 else 'f6f6f6', 0))
+    elif adorno and ad not in DETRAS:
+        p.append(adorno)
+    return ''.join(p)
 
 
 def _hash(s):
@@ -128,6 +229,8 @@ def del_nombre(nombre):
 
 def svg(e, sigla=''):
     """El escudo en SVG, 100 × 100 (`Escudo` de escudo.jsx)."""
+    if es_nuevo(e):
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' + _nuevo(e, sigla) + '</svg>'
     trazo = e['simb'] in TRAZO
     div = DIVISIONES.get(e.get('div') or 'liso', '')
     c = '#' + (e.get('c') or e['b'])
@@ -217,24 +320,22 @@ def _self_check():
         if not cond:
             mal.append(que)
 
-    # los catálogos, contra el .jsx
-    try:
-        jsx = open(JSX, encoding='utf-8').read()
-        for nombre, d in (('FORMAS', FORMAS), ('SIMBOLOS', SIMBOLOS), ('DIVISIONES', DIVISIONES)):
-            bloque = jsx.split('export const %s = {' % nombre, 1)[1].split('};', 1)[0]
-            pares = dict(re.findall(r"^\s*(\w+): '([^']*)',", bloque, re.M))
-            ok(pares == d, 'los %s son los mismos que en web/src/escudo.jsx (%d)' % (nombre.lower(), len(d)))
-        cols = re.findall(r"'([0-9a-f]{6})'", jsx.split('export const COLORES = [', 1)[1].split('];', 1)[0])
-        ok(cols == COLORES, 'los %d colores, en el mismo orden' % len(COLORES))
-    except (OSError, IndexError) as e:
-        ok(False, 'no pude leer web/src/escudo.jsx (%s)' % e)
+    ok(len(FORMAS) >= 16 and len(SIMBOLOS) >= 36 and len(DIVISIONES) >= 13 and len(COLORES) == 16 and set(TEXTURAS) == set(TEXTURA_TAM)
+       and TRAZO <= set(SIMBOLOS) and HUECOS <= set(SIMBOLOS) and DETRAS <= set(ADORNOS) and BORDES[:3] == BORDES_ANTES,
+       'las piezas se leen de bot/escudo_piezas.js (%d formas, %d símbolos, %d texturas)' % (len(FORMAS), len(SIMBOLOS), len(TEXTURAS)))
+    # 🔗 el mismo dibujo que la página y el bot: los casos los escribe `node bot/escudo_prueba.mjs --escribir`
+    casos = json.load(open(CASOS, encoding='utf-8'))
+    distintos = [c['cod'] for c in casos if c['svg'] is None and leer(c['cod']) is not None
+                 or c['svg'] is not None and (leer(c['cod']) is None or not es_nuevo(leer(c['cod'])) or _nuevo(leer(c['cod']), 'ABC') != c['svg'])]
+    ok(not distintos, 'los %d casos del escudo con extras se dibujan igual acá y en JavaScript%s' % (len(casos), ': ' + ', '.join(distintos[:3]) if distintos else ''))
     # el hash de delNombre(): el mismo que el de JS (medido con node sobre «follombia» y «KS»)
     ok(_hash('follombia') == 2207283666 and _hash('ñ') == 1946908892, 'el hash del nombre es el FNV-1a de la página')
     e = leer('esc:rombo.micro.29b298.9b5cff')
     ok(e and e['div'] == 'liso' and e['c'] == '9b5cff', 'el código corto: liso, fino y el símbolo como tercer color')
     e2 = leer('esc:escudo.sigla.e41373.f6f6f6.banda.doble.f2b705.MTR')
     ok(e2 and e2['sigla'] == 'MTR' and e2['div'] == 'banda' and 'MTR' in svg(e2), 'el código largo, con su sigla')
-    ok(leer('esc:escudo.nada.e41373.f6f6f6') is None and leer('esc:escudo.micro.123456.f6f6f6') is None,
+    ok(leer('esc:escudo.nada.e41373.f6f6f6') is None and leer('esc:escudo.micro.12345g.f6f6f6') is None
+       and leer('esc:escudo.micro.123456.f6f6f6~t-nada') is None and leer('esc:escudo.micro.123456.f6f6f6~') is None,
        'una pieza que no está en el catálogo no vale')
     d = del_nombre('Follombia')
     ok(d['forma'] in FORMAS_ANTES and d['b'] != d['a'], 'sin logo, el escudo del nombre (sólo con las piezas de antes)')

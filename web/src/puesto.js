@@ -13,6 +13,8 @@
 import { createElement, useEffect, useState } from 'react';
 import { usePases } from './pase.js';
 import { usarCss } from './css.js';
+import { esDeCrew } from './ancha.js';
+import { aLaForma, deLista, filaCss } from './forma.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const LS = 'lg:tienda-uso';
@@ -58,6 +60,22 @@ const CSS_PAGINA = `
 .ct-fx{position:absolute;inset:0;pointer-events:none;z-index:1}
 .ct-fx>.ta-carta{width:100%;height:100%;aspect-ratio:auto}
 .ct-fx.sin-img .ta-carta>img{opacity:0}
+/* 🔥 las llamas y las manchas de atrás son un <svg>, y un <svg> recorta en su caja: salían como cuadraditos, sin la punta */
+.ct-fx .ta-capa-tras{overflow:visible}
+.ct-fx .ta-llama{scale:1 .7}
+/* 🃏 la tarjeta de crew, viva (crew_encima.jsx): lo de atrás, la tarjeta y lo de encima, sin encerrar cada capa, para que la mezcla
+   del efecto (mix-blend-mode) sea con la tarjeta y no con nada. Y lo que se recorta en un rectángulo, con su forma */
+.ct-crew.ct-host{isolation:isolate;width:auto;max-width:none}
+.ct-crew>.ct-viva{position:relative;z-index:1;display:block}
+.ct-crew>.ct-pas>.ct-fx{z-index:0}
+.ct-crew>.ct-fx{z-index:auto}
+.ct-crew>.ct-fx>.ta-carta{transform-style:flat}
+.ct-crew .ct-sonda{visibility:hidden}
+:is(.ct-crew,.ct-crew-im) :is(.ta-confc,.ta-halo){border-radius:0;-webkit-mask:var(--carta) center/100% 100% no-repeat;mask:var(--carta) center/100% 100% no-repeat}
+/* el sello numerado, apenas afuera: en la de crew las estadísticas llegan hasta abajo. Y los puntos, al pie de su foto */
+:is(.ct-crew,.ct-crew-im) .ta-c5 .ta-sello{bottom:auto;top:98.4%}
+:is(.ct-crew,.ct-crew-im) .ta-x1{left:var(--cf-x,0);right:auto;top:var(--cf-y,57.6%);width:var(--cf-w,100%)}
+.app.calma .ct-crew>.ct-viva,.app.tapado .ct-crew>.ct-viva{animation:none!important}
 .vk-gira>.ct-host{height:100%;max-width:100%}
 .vk-gira>.ct-host>img{height:100%}
 .vk-esc>.fondo-tienda{opacity:.6}
@@ -124,14 +142,17 @@ export function usePuesto(k) {
 // La liga la fija App (`ligaFx()`), así llega también a los lugares que dibujan una carta sin tenerla a mano (`CartaFx`)
 let LIGA_FX = null;
 export function ligaFx(l) { LIGA_FX = l || null; }
-const CLAVE_SRC = /\/([^/?#]+)\/(?:temporada|competitivo|servidor|pais|sv-[a-z0-9]+)(?:-m)?(?:\.chica)?\.(?:webp|png)/;
+const CLAVE_SRC = /\/([^/?#]+)\/(?:crew|temporada|competitivo|servidor|pais|sv-[a-z0-9]+)(?:-m)?(?:\.chica)?\.(?:webp|png)/;
 const SV_SRC = /\/sv-([a-z0-9]+)(?:-m)?(?:\.chica)?\.(?:webp|png)/;
+const deQuien = (src) => { const m = CLAVE_SRC.exec(String(src || '')); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return m ? m[1] : ''; } };
+/** ✂️ La forma de una imagen de tarjeta de crew, si no es un rectángulo (`siluetaCrew()` de liga.js); `null` si no hace falta */
+const deCrew = (src) => (esDeCrew(src) && LIGA_FX && LIGA_FX.siluetaCrew ? LIGA_FX.siluetaCrew(deQuien(src)) : null);
+export const formaDe = (src) => deLista((deCrew(src) || {}).p);
 /** `{style, attrs}` para la capa del efecto de `k` (o de quien sea la carta `src`); `sv`/`cc` mandan si vienen (la foto de /card) */
 export function datosFx(k, src, sv0, cc0) {
   const L = LIGA_FX, style = {}, attrs = {};
   if (!L || !L.persona) return { style, attrs };
-  let kk = k || '';
-  if (!kk) { const m = CLAVE_SRC.exec(String(src || '')); try { kk = m ? decodeURIComponent(m[1]) : ''; } catch (e) { kk = m ? m[1] : ''; } }
+  const kk = k || deQuien(src);
   const f = kk ? L.persona(kk) : null;
   const ms = SV_SRC.exec(String(src || ''));
   const sv = String((ms && ms[1]) || (sv0 && sv0 !== '-' ? sv0 : '') || (f && f.sv) || '').toUpperCase();
@@ -160,12 +181,12 @@ export function datosFxTexto(k, src, sv, cc) {
 }
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const llenar = (h, x) => String(h || '').split('__FOTO__').join(esc(x.foto || '')).split('__CARTA__').join(esc(x.carta || '')).split('__N__').join(esc(x.n || ''));
-const molde = (P, ranura, campo) => { const id = P && P.t[ranura]; const a = id && P.A.p[id]; return a && a[campo] ? a[campo] : ''; };
+export const llenar = (h, x) => String(h || '').split('__FOTO__').join(esc(x.foto || '')).split('__CARTA__').join(esc(x.carta || '')).split('__N__').join(esc(x.n || ''));
+export const molde = (P, ranura, campo) => { const id = P && P.t[ranura]; const a = id && P.A.p[id]; return a && a[campo] ? a[campo] : ''; };
 // `--dragon`: el logo que usan algunos moldes (stickers, el sobre); `--carta`: la imagen de la carta, para los efectos que
 // se recortan con su forma (como `envolver()` de tienda3.jsx)
 const sinComillas = (u) => String(u || '').replace(/['"()\\]/g, '');
-const capa = (cls, html, extra, carta, vars) => createElement('span', Object.assign({ className: 'ta-raiz ' + cls, 'aria-hidden': 'true',
+export const capa = (cls, html, extra, carta, vars) => createElement('span', Object.assign({ className: 'ta-raiz ' + cls, 'aria-hidden': 'true',
   style: Object.assign({ '--dragon': "url('/ul-blanco.png')" }, carta ? { '--carta': "url('" + sinComillas(carta) + "')" } : {}, vars || {}),
   dangerouslySetInnerHTML: { __html: html } }, extra || {}));
 
@@ -199,10 +220,11 @@ export const cartaDeFx = (p) => (p && RANURA_FX[p.carta] ? p.carta : 'temporada'
 export const paraTu = (p) => 'Para tu ' + CARTA_FX_N[cartaDeFx(p)];
 // la carta de una imagen, por su dirección (`<clave>/<carta>.webp`, `.chica.webp`, la foto con marco `-m.webp`, la de
 // Servidor de otro socio `sv-<x>.webp`); '' si no es ninguna de las cuatro (una de liga, la muestra de la Tienda)
-const CUAL_SRC = /\/(temporada|competitivo|servidor|pais|sv-[a-z0-9]+)(?:-m)?(?:\.chica)?\.(?:webp|png)/;
+const CUAL_SRC = /\/(crew|temporada|competitivo|servidor|pais|sv-[a-z0-9]+)(?:-m)?(?:\.chica)?\.(?:webp|png)/;
 export function cualDe(src) {
   const m = CUAL_SRC.exec(String(src || ''));
-  return !m ? '' : m[1].slice(0, 3) === 'sv-' ? 'servidor' : m[1];
+  // 👥 la de su crew ES su Temporada en otra edición: lleva lo mismo puesto
+  return !m ? '' : m[1] === 'crew' ? 'temporada' : m[1].slice(0, 3) === 'sv-' ? 'servidor' : m[1];
 }
 
 /** 🃏 el efecto de carta encima de la imagen de una carta (`hijo`); sin efecto, `hijo` tal cual */
@@ -214,9 +236,9 @@ export function ConEfecto({ P, src, cual, sinImg, host, sv, cc, children }) {
   const c = cual || cualDe(src);
   const h = c ? molde(P, RANURA_FX[c], 'carta') : '';
   if (!h || !src) return children;
-  const hp = Object.assign({}, host || {}, { className: 'ct-host' + (host && host.className ? ' ' + host.className : '') });
+  const hp = Object.assign({}, host || {}, { className: 'ct-host' + (esDeCrew(src) ? ' ct-crew-im' : '') + (host && host.className ? ' ' + host.className : '') });
   const d = datosFx(P && P.k, src, sv, cc);
-  return createElement('span', hp, children, capa('ct-fx' + (sinImg ? ' sin-img' : ''), llenar(h, { carta: src }), d.attrs, src, d.style));
+  return createElement('span', hp, children, capa('ct-fx' + (sinImg ? ' sin-img' : ''), aLaForma(llenar(h, { carta: src }), formaDe(src)), d.attrs, src, Object.assign(d.style, filaCss((deCrew(src) || {}).f))));
 }
 
 /**

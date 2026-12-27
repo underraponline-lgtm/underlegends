@@ -327,6 +327,10 @@ def armar():
         'sc': (round(float(_comp.get(p.get('raw'), {}).get('score')
                            or p.get('score') or 0), 1) if _letra(p) else 0),
         'ovr': p.get('ovr') or 0,
+        # 👥 lo que la edición Crew de su Temporada dibuja y no viajaba: sus estilos de juego (`ej`, `[[estilo, nivel], …]`) y
+        # CUÁNTAS misiones cumplió (`mic`, el MIS de la carta: `mis`, abajo, son los puntos). Sólo quien está en una crew y
+        # tiene: el lobby tiene tope de peso
+        **_de_crew(p, _crew_de.get(_crew_norm(p.get('raw') or ''))),
         # 🇦🇷 el OVR Nacional (`_onac`, arriba), para ordenar las cartas de País de cada país
         **({'on': int(_onac[p['raw']])} if p.get('raw') and _onac.get(p['raw']) else {}),
         'wr': p.get('wr') or '',
@@ -912,6 +916,10 @@ def armar():
         'crews': _crews(),
         # 🏆 los tiers de las crews (19/10/2026, `bot/crews_tiers.py`): las reglas, y de cada una su tier y su semana
         'crews_tiers': _crews_tiers(),
+        # 🃏 la versión de la imagen de la tarjeta de crew de quien la eligió (bot/cartas_crew.py), para las listas de la página
+        'crews_im': {k: v for c in (_json('datos', 'crews_vivas.json') or {}).get('crews') or [] for k, v in (c.get('im') or {}).items()} or None,
+        # ✂️ y la forma de cada tarjeta, `[[claves], {p, f}]` (`crewPublica()` de bot/crews.js): el efecto y el marco de cada uno la siguen
+        'crews_sil': [[list(c['im']), c['sil']] for c in (_json('datos', 'crews_vivas.json') or {}).get('crews') or [] if c.get('im') and c.get('sil')] or None,
         # 🏷️ el TAG que hoy muestra cada carta de cada uno, para «los tuyos» del catálogo de la Guía (`sheet/catalogo_tags.py`).
         # ⚠️ NO VIAJA EN EL LOBBY: `main()` lo sube aparte, a `web:tags` (`/api/tags`), y la Guía lo pide al abrirse. En
         # el lobby lo pasaba de su tope (49,2 KB comprimido contra 50)
@@ -4134,12 +4142,25 @@ def _semanas_de(gente):
         return None
 
 
+_TAGS = {}
+
+
+def _los_tags():
+    """Los TAGs de todos, medidos una sola vez: `{clave: [lugar, lugar, lugar, lugar]}`, y sus textos en `_TAGS['textos']`."""
+    if 'de' not in _TAGS:
+        import catalogo_tags as _CAT
+        _TAGS['textos'] = {}
+        _TAGS['de'] = {}                                 # si revienta, no se vuelve a intentar con cada uno
+        _TAGS['de'] = _CAT.de_cada_uno(_TAGS['textos'])
+    return _TAGS['de']
+
+
 def _tags_de():
     """🏷️ `{clave: [temporada, competitivo, servidor, país]}` (el lugar de cada TAG en el catálogo), o `None`. Nunca
     frena el lobby."""
     try:
         import catalogo_tags as _CAT
-        return _CAT.para_web(_CAT.de_cada_uno()) or None
+        return _CAT.para_web(_los_tags()) or None
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ los TAGs de cada uno no entran al lobby: %s' % str(e)[:120])
         return None
@@ -4385,6 +4406,36 @@ def _asc_de(raw):
 
 
 _MIS = {}
+
+
+def _tag_temporada(k):
+    """🏷️ `(el que muestra, el automático)` de la Temporada de `k`, cada uno `[texto, nivel]` o `None`: muestra el que eligió en su
+    Inventario o, si no, el de la cascada."""
+    from comun import tag_elegido as _TE
+    solo = None
+    try:
+        import catalogo_tags as _CAT
+        _los_tags()
+        t = (_TAGS['textos'].get(k) or [''])[0]
+        n = next((c[1] for c in _CAT.CATALOGO['temporada'] if c[0] == _CAT.clave_tag(t)), '') if t else ''
+        solo = [t, n] if n else None
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ el TAG de %s no entra a la tarjeta de su crew: %s' % (k, str(e)[:100]))
+    x = _TE.para('temporada', k)
+    return (list(x) if x else solo), solo
+
+
+def _de_crew(p, crew):
+    """Lo de la edición Crew (`web/src/crewcarta.jsx`) de quien está en una crew: `{'ej': …, 'mic': …, 'tg': [texto, nivel]}`,
+    cada uno si tiene. `tg` es el TAG de su Temporada (27/12/2026, Dlx: «el tag va en todas»); `ta`, abajo."""
+    if not crew:
+        return {}
+    from comun import estilos_juego as _ESJ
+    tg, solo = _tag_temporada(_clave(p))
+    x = {'ej': [list(e) for e in _ESJ.de(_clave(p))], 'mic': p.get('mis') or 0, 'tg': tg}
+    x = {k: v for k, v in x.items() if v}
+    # 🎯 `ta`: el automático, sólo si eligió otro (0: hoy no le sale ninguno), para que el Inventario se lo muestre al probarlo
+    return dict(x, ta=solo or 0) if tg != solo else x
 
 
 def _mis_de(raw):

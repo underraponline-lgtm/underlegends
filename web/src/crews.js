@@ -6,8 +6,12 @@ import { useEffect, useState } from 'react';
 // 🔢 `num()` para los Puntos de Tienda del error (18/11/2026): `toLocaleString('es')` no agrupa los de 4 cifras, y decía
 // «cuesta 2500» al lado del botón «Fundar · 2.500». liga.js no importa este archivo: no se forma un ciclo
 import { num } from './liga.js';
+import { comparten, svsDe } from './parati.js';
 
 const W = typeof window !== 'undefined' ? window : {};
+
+/** Lo que se dice de la tarjeta de crew al lado de los tiers (27/12/2026): la pide la gente, no el tier. */
+export const NOTA_TARJETA = 'Con 5 miembros verificados, la crew tiene su tarjeta y la diseña su Líder.';
 export const ROL_NOMBRE = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' };
 export const ENTRADA_NOMBRE = { abierta: 'Abierta: entra quien quiera', pedido: 'Con pedido: el Líder o un Colíder acepta',
   invitacion: 'Sólo por invitación' };
@@ -122,6 +126,17 @@ export function crewDe(k) {
 }
 
 /**
+ * 🃏 QUÉ TEMPORADA MUESTRA ALGUIEN: `null` si no está en una crew con tarjeta; si no, `{c, usa, prendida}`. `prendida`: la crew
+ * la tiene a la vista hoy; `usa`: esa persona la eligió (`carta_usar`). Se ve la de la crew sólo con las dos.
+ */
+export function edicionDe(k) {
+  const m = k ? crewDe(k) : null;
+  if (!m) return null;
+  const usa = (m.c.ed || []).includes(k), prendida = !!m.c.carta;
+  return usa || prendida ? { c: m.c, usa, prendida } : null;
+}
+
+/**
  * 👥 Una acción (`accion` y lo suyo). Devuelve la respuesta, o `null` si se fue a Discord a entrar. Después, todo de
  * nuevo: lo tuyo y la lista.
  */
@@ -143,12 +158,14 @@ export function linkCrew(id, cod) {
   return 'https://underlegends.pages.dev/c/' + cod;
 }
 
-export function accionCrew(cuerpo) {
+/** `callado`: el borrador de la tarjeta, que se guarda solo mientras se diseña: no vuelve a pedir todo, sólo lo anota en lo tuyo. */
+export function accionCrew(cuerpo, callado = false) {
   if (!W.conCuenta) return Promise.resolve({ error: 'red' });
   // 🛠️ como mod (mods.js), cada acción lleva la crew: el Worker mira si quien pide es Owner o Admin
-  const mod = E.modCrew;
+  const mod = E.modCrew, m = mod ? E.miaMod : E.mia;
+  if (callado && m && m.carta && cuerpo.carta) m.carta.borrador = cuerpo.carta;
   return W.conCuenta('/api/avisos/crew', mod ? Object.assign({}, cuerpo, { mod }) : cuerpo, 's').then((j) => {
-    if (j && j.ok) { pedirCrews(true); if (mod) pedirMiaMod(mod); else pedirMia(true); }
+    if (j && j.ok && !callado) { pedirCrews(true); if (mod) pedirMiaMod(mod); else pedirMia(true); }
     return j;
   });
 }
@@ -224,6 +241,21 @@ export function errorCrew(j) {
     'no es una imagen': 'Eso no es una imagen.',
     'demasiado grande': 'La imagen es muy pesada.',
     sin_crew: 'No estás en ninguna crew.',
+    // 🃏 la tarjeta de crew y los adornos del escudo (bot/crew_carta.js y bot/escudo_piezas.js)
+    adorno: 'Ese adorno todavía no lo ganó la crew.',
+    escudo: 'Ese escudo no vale: que el símbolo se distinga del fondo.',
+    carta: 'Esa tarjeta tiene algo que su plantilla no lleva: ármala de nuevo.',
+    color: 'Ese color no vale.',
+    frase: 'La frase: hasta 60 letras, sin links ni menciones.',
+    placas: 'Son demasiadas piezas con placa: deja alguna suelta.',
+    mal_puesta: 'Con esa forma no entra todo: elige otra, o cambia qué va en los lugares libres.',
+    no_se_lee: 'Ese color no se lee sobre el fondo: elige uno con más contraste.',
+    sin_carta: 'Todavía no hay una tarjeta para mandar.',
+    carta_gente: 'La tarjeta pide ' + ((j && j.pide) || 5) + ' miembros verificados: ' + (j && j.faltan > 1 ? 'faltan ' + j.faltan : 'falta 1') + '. El borrador queda guardado.',
+    carta_cerrada: 'La tarjeta usa algo que la crew todavía no ganó.',
+    carta_espera: 'La tarjeta se cambia una vez cada 30 días: falta ' + ((n) => (n === 1 ? '1 día.' : n + ' días.'))(dias(j && j.faltan_ms)),
+    carta_igual: 'Es la misma tarjeta que ya se ve.',
+    carta_apagada: 'La tarjeta de tu crew no está a la vista ahora: mientras tanto se ve tu Temporada normal.',
     saldo: 'No te alcanzan los Puntos de Tienda: cuesta ' + num((j && j.precio) || 2500)
       + (j && typeof j.saldo === 'number' ? ' y tienes ' + num(j.saldo) : '') + '.',
     llena: 'La crew está llena: son ' + ((j && j.max) || 20) + ' como máximo.',
@@ -264,6 +296,8 @@ export function armarCrews(liga, todas, mia, P) {
   const max = (todas && todas.max) || 20;
   const miId = mia && mia.crew ? mia.crew.id : '';
   const invitado = new Set(((mia && mia.inv) || []).map((x) => x.crew));
+  // 🧭 todos los servidores donde compites, no sólo el tuyo (Dlx, 22/12/2026): ver parati.js
+  const mios = yo ? svsDe(P, yo.k, liga.ahora) : null;
   return ((todas && todas.crews) || []).map((c) => {
     const ks = (c.gente || []).map((g) => g[0]);
     // 🧑 la fila de cada uno aunque esté más allá de los 200 de la tabla (18/11/2026): `persona()` mira también
@@ -284,6 +318,7 @@ export function armarCrews(liga, todas, mia, P) {
     const conozco = ks.filter((k) => sigo.has(k));
     const deMiSv = yo && yo.sv ? filas.filter((f) => f.sv === yo.sv && f.k !== yo.k).length : 0;
     const deMiPais = yo && yo.cc ? filas.filter((f) => f.cc === yo.cc && f.k !== yo.k).length : 0;
+    const { gente: conmigo, donde } = comparten(P, ks, yo && yo.k, mios, liga.ahora);
     const req = c.req || { rg: '', ev: 0 };
     // lo que te falta para lo que pide: con tu fila de la temporada (el objeto lo vuelve a mirar al pedir)
     const falta = [];
@@ -294,12 +329,12 @@ export function armarCrews(liga, todas, mia, P) {
     // 🔢 «Recomendadas»: las que te aceptan, vivas, con gente que conocés; un empujón a las nuevas que buscan gente
     // 🆕 nueva: fundada hace 14 días o menos (hasta el 15/11/2026 era «tiene plazo de primera semana», que ya no existe)
     const nueva = !c.oficial && !!c.creada && liga.ahora - c.creada <= 14 * DIA_C;
-    const reco = (puede ? 30 : 0) + act * 10 + Math.min(conozco.length, 3) * 12 + Math.min(deMiSv, 3) * 6 + Math.min(deMiPais, 3) * 4
+    const reco = (puede ? 30 : 0) + act * 10 + Math.min(conozco.length, 3) * 12 + Math.min(Math.max(deMiSv, conmigo), 4) * 6 + Math.min(deMiPais, 3) * 4
       + (nueva ? 8 : 0) + Math.min(jugaron, 5) * 2 + tier * 3 + (invitado.has(c.id) ? 100 : 0) - (act === 0 ? 40 : 0) - (llena ? 20 : 0);
     const p = pay.get(c.id) || {};
     // el logo: el que subió el Líder (R2) o, en las de la Liga, el del repo (`logos/crews/`, del payload)
     const logo = c.logo || p.logo || '';
-    return { c, logo, ks, filas, tier, semPts, jugaron, dias, act, letra, mejor, ccs, conozco, deMiSv, deMiPais, req, falta, llena, puede,
+    return { c, logo, ks, filas, tier, semPts, jugaron, dias, act, letra, mejor, ccs, conozco, deMiSv, deMiPais, conmigo, donde, req, falta, llena, puede,
       reco, nueva, mia: c.id === miId, invitado: invitado.has(c.id), pts: p.pts || 0, max };
   });
 }

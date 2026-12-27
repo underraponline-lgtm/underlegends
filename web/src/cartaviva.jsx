@@ -24,7 +24,7 @@ const cache = new Map();
 
 /** la dirección de la armable: la de la imagen con `.html` (y su misma versión `?v=`, así no se lee una vieja) */
 function urlDe(liga, k, cual) {
-  const u = liga.cartaUrl(k, cual);
+  const u = liga.cartaUrl(k, cual, false, true);
   return u ? u.replace(/\.webp(\?|$)/, '.html$1') : null;
 }
 
@@ -110,7 +110,7 @@ export function CartaViva({ liga, k, cual, ancho, piezas = {}, marco, onEstado, 
   if (!a) {
     // todavía no (o nunca) hay armable: la imagen, para que no quede un hueco
     // ⚠️ del ancho pedido: suelta, la imagen sale a su tamaño (1200 px) y tapaba la página desde la barra de guardar
-    return <span className={'cv cv-img ' + cls} style={{ width: ancho }}><Carta liga={liga} k={k} cual={cual} cls="cv-im" abre={false} marco={marco} /></span>;
+    return <span className={'cv cv-img ' + cls} style={{ width: ancho }}><Carta liga={liga} k={k} cual={cual} cls="cv-im" abre={false} normal marco={marco} /></span>;
   }
   // 🎭 con insignias, `ancho` es el de la CARTA y ellas asoman por afuera, como en la imagen (ancha.js)
   const an = esAncha(cual, a.w, a.h);
@@ -119,12 +119,12 @@ export function CartaViva({ liga, k, cual, ancho, piezas = {}, marco, onEstado, 
     <span className={'cv ' + cls} data-ancha={an ? '1' : undefined} style={{ width: ancho, height: Math.round(a.h * s), overflow: an ? 'visible' : undefined }}>
       <iframe ref={ifr} title={'Tu carta de ' + cual} srcDoc={a.doc} sandbox="allow-same-origin" tabIndex={-1} aria-hidden="true"
         onLoad={() => setLista(true)} style={{ width: a.w, height: a.h, left: an ? -an.iz * a.w * s : undefined, transform: 'scale(' + s + ')' }} />
-      {!lista ? <Carta liga={liga} k={k} cual={cual} cls="cv-tapa" abre={false} /> : null}
+      {!lista ? <Carta liga={liga} k={k} cual={cual} cls="cv-tapa" abre={false} normal /> : null}
     </span>
   );
   const mk = marco !== undefined ? marco : pub && pub.m && pub.m[k];
   const f = liga.T[k] || (liga.X && liga.X[k]) || {};
   const svc = f.sv && liga.svs && liga.svs[f.sv] ? liga.svs[f.sv].color : '';
-  const conFx = <ConEfecto P={PT} src={liga.cartaUrl(k, cual) || ''} cual={cual} sinImg>{caja}</ConEfecto>;
+  const conFx = <ConEfecto P={PT} src={liga.cartaUrl(k, cual, false, true) || ''} cual={cual} sinImg>{caja}</ConEfecto>;
   return mk ? <ConMarco m={mk} cual={cual} ancho={ancho} svColor={svc} cc={f.cc}>{conFx}</ConMarco> : conFx;
 }

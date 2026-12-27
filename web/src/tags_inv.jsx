@@ -49,6 +49,7 @@ import { FraseEditor } from './frase.jsx';
 import { ConEfecto, RANURA_FX, cartaDeFx, paraTu, pedirArte } from './puesto.js';
 import { RZ } from './tienda_rz.js';
 import { DUENO, num } from './liga.js';
+import { accionCrew, edicionDe, errorCrew, useCrews } from './crews.js';
 import { useModsEstado } from './mods.js';
 
 usarCss('inventario', CSS_PAGINA);
@@ -60,6 +61,8 @@ const Coleccion = lazy(() => import('./coleccion.jsx'));
 const PerfilProbador = lazy(() => import('./perfil_inv.jsx'));
 // 🛍️ lo de la Tienda, todo lo que compraste con su vista grande y ponértelo o sacártelo (02/12/2026). Ver `inv_tienda.jsx`
 const InvTienda = lazy(() => import('./inv_tienda.jsx'));
+// 🃏 tu Temporada en la edición de tu crew (27/12/2026). Ver `crewedicion.jsx`
+const MiCartaCrew = lazy(() => import('./crewedicion.jsx'));
 
 const CARTAS = [['temporada', 'Temporada'], ['competitivo', 'Competitiva'], ['servidor', 'Servidor'], ['pais', 'País']];
 const GRUPO = { siempre: 'para siempre', temporada: 'de temporada', pase: 'edición limitada' };
@@ -320,7 +323,13 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
     return CARTAS.filter(([x]) => c.has(x));
   }, [liga, k, dc, perf]);
   useEffect(() => { if (tienes.length && !tienes.some(([x]) => x === carta)) setCarta(tienes[0][0]); }, [tienes]); // eslint-disable-line react-hooks/exhaustive-deps
-  const nCambios = Object.keys(bor.tags).length + ('marco' in bor || 'estilo' in bor ? 1 : 0) + ('principal' in bor ? 1 : 0) + Object.keys(bor.efx || {}).length;
+  // 🃏 QUÉ TEMPORADA MUESTRAS (27/12/2026): la normal, o la de tu crew si la tiene a la vista. `edL` es lo recién guardado,
+  // hasta que vuelva la lista de crews
+  useCrews(dc ? 'todas' : 'nada');
+  const [edL, setEdL] = useState(null);
+  const EC = edicionDe(k);
+  const edG = EC && (edL === null ? EC.usa : edL) ? 'crew' : 'normal';
+  const nCambios = Object.keys(bor.tags).length + ('marco' in bor || 'estilo' in bor ? 1 : 0) + ('principal' in bor ? 1 : 0) + ('edicion' in bor ? 1 : 0) + Object.keys(bor.efx || {}).length;
   useEffect(() => {
     if (!nCambios) return undefined;
     const f = (e) => { e.preventDefault(); e.returnValue = ''; };
@@ -375,6 +384,10 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
   const estiloAhora = 'estilo' in bor ? bor.estilo : estiloG;
   const principalAhora = 'principal' in bor ? bor.principal : principalG;
   const temp = yo.temp || 't1';
+  // 🃏 la edición de tu Temporada, y si lo que se está viendo es la de tu crew (lleva el mismo TAG, marco y efecto)
+  const edAhora = 'edicion' in bor ? bor.edicion : edG;
+  const hayEd = carta === 'temporada' && !!EC;
+  const verCrew = hayEd && EC.prendida && (ver === 'puesto' ? edG : edAhora) === 'crew';
   // 🛍️ el efecto: el puesto en la Tienda, el del borrador, y el que muestra la carta (`undefined` = el puesto)
   // 🃏 cada carta con SU efecto (28/11/2026): el borrador va por carta, como los TAG (`bor.efx`), y la grilla muestra sólo
   // los efectos de la carta que estás vistiendo
@@ -399,6 +412,12 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
   // 🎭 lo que muestra la carta: lo guardado («Lo puesto»), o el borrador con lo que el mouse está tocando encima
   const tagCarta = ver === 'puesto' ? elG : hov && hov.campo === 'tag' ? hov.v : el;
   const marcoCarta = ver === 'puesto' ? undefined : hov && hov.campo === 'marco' ? marcoDe(hov.v) : marcoVer;
+  // 🃏 el TAG que se está viendo, para la de tu crew (`[texto, nivel]`): el automático es `ta` si hoy muestra otro (subir_web.py)
+  const tgCrew = () => {
+    if (tagCarta !== 'auto') { const o = ops.find((x) => x.tag === tagCarta); return o ? [o.texto, o.nivel] : undefined; }
+    const f = liga.T[k] || (liga.X && liga.X[k]) || {};
+    return f.ta === undefined ? undefined : f.ta || null;
+  };
   const efectoCarta = ver === 'puesto' ? undefined : hov && hov.campo === 'efecto' ? hov.v : carta in bx ? bx[carta] : undefined;
   // pasar por una pieza: un respiro antes de mostrarla, así barrer la grilla con el mouse no hace parpadear la carta
   const verPieza = (campo, v) => (on) => {
@@ -476,6 +495,10 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
       const d = await pasePost('carta-principal', { carta: principalAhora });
       if (d && d._ok) setYo(d); else { ok = false; avisos.push('La carta principal no se pudo guardar.'); }
     }
+    if ('edicion' in bor) {
+      const d = await accionCrew({ accion: 'carta_usar', si: bor.edicion === 'crew' }).catch(() => null);
+      if (d && d.ok) setEdL(!!d.usa); else { ok = false; avisos.push(errorCrew(d)); }
+    }
     // 🛠️ con «Tener todo» de Mods, el efecto que no es tuyo se ve puesto y no se guarda
     // 🃏 uno por carta, cada uno en la ranura de SU carta
     for (const [c, ef] of Object.entries(bx)) {
@@ -493,7 +516,11 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
     // ⚡ en la página, al instante; en /card y en la imagen que ven los demás, cuando se vuelve a dibujar
     // ⛓️ sólo el estilo y sin marco: se guarda, pero no se ve hasta que lleves uno (no prometer «ya se ve»)
     const soloEstilo = 'estilo' in bor && !hayMarco && nCambios === 1 && !('marco' in bor);
-    setMsg(ok && soloEstilo ? 'Guardado. La cadena y la camiseta se ven cuando tu carta lleva un marco: elige uno en Marco.'
+    // 🃏 la edición de tu Temporada tiene su propio aviso: /card y las listas usan la imagen, que sale en el próximo redibujo
+    const soloEd = 'edicion' in bor && nCambios === 1;
+    setMsg(ok && soloEd ? (bor.edicion === 'crew' ? 'Guardado: quien abra tus tarjetas ve la de tu crew. En /card y en las listas cambia en un rato.' : 'Guardado: vuelve a verse tu Temporada normal.')
+      : !ok && nCambios === 1 ? 'No se guardó. ' + [...new Set(avisos)].join(' ')
+      : ok && soloEstilo ? 'Guardado. La cadena y la camiseta se ven cuando tu carta lleva un marco: elige uno en Marco.'
       : ok ? 'Guardado: ya se ve en tu carta. En /card y en la imagen que ven los demás se actualiza en un rato.'
         + ('estilo' in bor && !hayMarco ? ' La cadena y la camiseta se ven cuando tu carta lleva un marco.' : '')
         : 'Se guardó una parte. ' + [...new Set(avisos)].join(' '));
@@ -591,7 +618,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
         <p className="ves-falta">{CAND}<span>Brillos y animaciones para tu carta, en la página y en Discord. Se compran en la Tienda.</span></p></div></div>;
     }
     // «Sin efecto» primero (como «Automático» en los TAG), después los tuyos y los que te faltan, del más barato al más caro
-    const src = liga.cartaUrl(k, carta) || '';
+    const src = liga.cartaUrl(k, carta, false, true) || '';
     const orden = efCarta.slice().sort(([a, pa], [b, pb]) => (efMio(b) - efMio(a)) || (precioEf(pa) - precioEf(pb)));
     return (
       <>
@@ -731,9 +758,26 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
         const irA = (c) => { setCarta(c); setSel(null); setBusca(''); setHov(null); };
         const irPaso = (d) => irA(cartas[(iC + d + cartas.length) % cartas.length][0]);
         const vp = nCambios && ver === 'prob' ? <span className="ves-vp">Probando</span> : null;
-        const viva = (w) => (
+        const viva = (w) => (verCrew ? <Suspense fallback={<span className="cce" style={{ width: w }} />}><MiCartaCrew liga={liga} k={k} ancho={w} marco={marcoCarta} efecto={efectoCarta} arte={arte} tg={tgCrew()} /></Suspense> : (
           <CartaViva liga={liga} k={k} cual={carta} ancho={w} piezas={{ tag: tagCarta }} marco={marcoCarta} efecto={efectoCarta} arte={arte}
             onEstado={setEstado} cls="ves-ci" />
+        ));
+        // 🃏 «Normal» o «De mi crew», sólo en la Temporada y sólo si tu crew tiene su tarjeta: a quien no, no le dice nada
+        const edEl = !hayEd ? null : EC.prendida ? (
+          <div className="vc-ed" role="radiogroup" aria-label="Qué Temporada muestras">
+            {[['normal', 'Normal', 'La de siempre'], ['crew', 'De mi crew', EC.c.nombre || EC.c.id]].map(([id, n, s]) => (
+              <button key={id} type="button" role="radio" aria-checked={edAhora === id} className={edAhora === id ? 'on' : ''}
+                onClick={() => { probar('edicion', id, edG); setHov(null); setSel(null); }}><b>{n}</b><small>{edG === id ? 'La que muestras' : s}</small></button>
+            ))}
+          </div>
+        ) : edG === 'crew' ? (
+          <p className="ves-nota ves-aun">La tarjeta de {EC.c.nombre || EC.c.id} no está a la vista ahora, así que se ve tu Temporada normal. Cuando la crew la recupere, la tuya vuelve sola.</p>
+        ) : null;
+        // quién la diseña, arriba de tus piezas, mientras miras la de tu crew
+        const crewEl = (
+          <div className="vc-vacio vc-edc"><div><b>La diseña el Líder de tu crew</b>
+            <span>Lleva lo mismo que tu Normal: tu TAG, tu marco y tu efecto. El Líder elige dónde va el TAG y su forma.</span></div>
+            <a className="ves-btn" href={'#/crew/' + encodeURIComponent(EC ? EC.c.id : '')}>Ver mi crew</a></div>
         );
         const ranurasEl = (
           <div className="vc-ran" role="tablist" aria-label="Qué le cambias">
@@ -811,7 +855,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
         const esperan = yo.dueno ? [] : (yo.titulos || []).filter((t) => tcM[t] && !cartas.some(([c]) => c === tcM[t]));
         const aun = (
           <>
-            {estado === 'imagen' ? <p className="ves-nota ves-aun">Tu carta se arma en vivo desde su próximo dibujo: hasta entonces, lo que pruebas se ve en su ficha.</p> : null}
+            {estado === 'imagen' && !verCrew ? <p className="ves-nota ves-aun">Tu carta se arma en vivo desde su próximo dibujo: hasta entonces, lo que pruebas se ve en su ficha.</p> : null}
             {esperan.length ? (
               <p className="ves-nota ves-aun">{esperan.length === 1 ? 'Tu título «' + esperan[0] + '» va' : 'Tus ' + esperan.length + ' títulos (' + esperan.map((t) => '«' + t + '»').join(', ') + ') van'} en
                 {' '}{[...new Set(esperan.map((t) => 'tu ' + ((CARTAS.find(([x]) => x === tcM[t]) || [])[1] || '')))].join(' y ')}, que todavía no tienes:
@@ -832,12 +876,13 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
                 <div className="vc-mazo" role="tablist" aria-label="Qué carta vistes">
                   {cartas.map(([c, n]) => (
                     <button key={c} type="button" role="tab" aria-selected={carta === c} className={'vc-mz' + (carta === c ? ' on' : '')} onClick={() => irA(c)}>
-                      <span className="ves-mi"><Carta liga={liga} k={k} cual={c} cls="ves-mci" abre={false} /></span>
+                      <span className="ves-mi"><Carta liga={liga} k={k} cual={c} cls="ves-mci" abre={false} normal /></span>
                       <small>{n}{principalAhora === c ? ' ★' : ''}</small>
-                      {c in bor.tags ? <i className="vc-pt" aria-label="sin guardar" /> : null}
+                      {c in bor.tags || (c === 'temporada' && 'edicion' in bor) ? <i className="vc-pt" aria-label="sin guardar" /> : null}
                     </button>
                   ))}
                 </div>
+                {edEl}
                 <div className="vc-esc">{vp}{viva(ancho)}</div>
                 {aun}
                 {cmpEl}
@@ -845,6 +890,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
                 {nCambios ? barraGuardar('vc-sv') : null}
               </aside>
               <section className="vc-der">
+                {verCrew ? crewEl : null}
                 {ranurasEl}
                 {looksEl}
                 <section className="vc-caj" aria-label="Lo que le pones a tu carta">{titulo}{cajon()}</section>
@@ -858,7 +904,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
           const [c, n] = cartas[(iC + d + cartas.length) % cartas.length];
           return (
             <button type="button" className={'vc-lado ' + lado} onClick={() => irA(c)} aria-label={'Tu carta ' + n}>
-              <Carta liga={liga} k={k} cual={c} cls="vc-li" abre={false} />
+              <Carta liga={liga} k={k} cual={c} cls="vc-li" abre={false} normal />
             </button>
           );
         };
@@ -872,11 +918,13 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
                 <span><b>{nombre}</b><small>{iC + 1} de {cartas.length}{principalAhora === carta ? ' · ★ tu principal' : ''}</small></span>
                 <button type="button" className="vc-fl" onClick={() => irPaso(1)} disabled={cartas.length < 2} aria-label="La carta siguiente">›</button>
               </div>
+              {edEl}
               {ranurasEl}
             </section>
             {aun}
             <div className={tira ? 'vc-tira' : 'vc-caj'}>{tira ? null : titulo}{cajon()}</div>
             {fichaEl('chica')}
+            {verCrew ? crewEl : null}
             {ran === 'tag' ? <button type="button" className="ves-btn vc-ver" onClick={() => setHoja(true)}>Ver los {ops.length + 1} TAGs</button> : null}
             {looksEl}
             {hoja ? (

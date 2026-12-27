@@ -20,7 +20,7 @@ import { seguirSv, useSvsSigo } from './svs_sigo.js';
 import { Algunos, Bandera, Cara, Compartir, Ico, Poster, Sec, aDiscord, accion, banderaSrcSet, enlace, nombrePais, silueta, usePerfiles } from './piezas.jsx';
 import { McPersona } from './medio.jsx';
 import { CrewCirculo } from './arriba.jsx';
-import { crewViva, useCrews } from './crews.js';
+import { NOTA_TARJETA, crewViva, useCrews } from './crews.js';
 import { CasaCrew, EntrarCrew, PanelCrew, RolCrew, SinVerificar, TierChip } from './crewpanel.jsx';
 import { MesSv, PromosSv, REDES } from './servidor.jsx';
 import { Banda, SvCampeones, SvCuando, SvDuelo, SvEventos, SvFieles, SvForma, SvHistorias, SvMuro, SvNoche, SvOrganiza, SvProximo, SvComo, SvRecords, SvTabla, SvVistazo, SvVuelven, B2_FLEX, B3_FLEX, aLaDerecha, useBalanceSv, useSvDatos } from './servidor_bandas.jsx';
@@ -370,7 +370,7 @@ function Escalera({ T, id }) {
       {sube ? <p className="ent-nota">Para subir: {num(sube)} puntos en la semana{juegan > 1 ? ' y que compitan ' + juegan + ' de la crew' : ''}.
         {baja ? <> Con menos de {num(baja)}, baja a {T.nombres[n - 1]}.</> : null}</p>
         : baja ? <p className="ent-nota">Con menos de {num(baja)} puntos en la semana, baja a {T.nombres[n - 1]}.</p> : null}
-      <p className="ent-nota">{n >= T.tarjeta ? 'La crew tiene desbloqueada su tarjeta personalizable.' : 'En ' + T.nombres[T.tarjeta] + ' se desbloquea la tarjeta de la crew.'}</p>
+      <p className="ent-nota">{NOTA_TARJETA}</p>
     </div>
   );
 }

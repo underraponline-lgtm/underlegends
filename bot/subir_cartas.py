@@ -286,6 +286,9 @@ def sincronizar(s):
         if es_chica(clave):
             continue
         quien, _, carta = clave.rpartition('/')
+        # 👥 ni la de su crew: es su Temporada con otro dibujo, y si vale hoy lo sabe el objeto (bot/cartas_crew.py)
+        if carta in ('crew.webp', 'crew-m.webp'):
+            continue
         mapa.setdefault(quien, {})[carta[:-5]] = '%s/%s' % (PUBLICA, clave)
     salida = os.path.join(BASE, 'datos', 'cartas_r2.json')
     with open(salida, 'w', encoding='utf-8') as f:
@@ -309,7 +312,7 @@ def sincronizar(s):
 CHICA_ANCHO = 300
 CHICA_CALIDAD = 82
 #: las cartas que se dibujan en la página (las de servidor `sv-xxx` y las bloqueadas, no)
-CON_CHICA = ('temporada', 'competitivo', 'servidor', 'pais')
+CON_CHICA = ('temporada', 'competitivo', 'servidor', 'pais', 'crew')
 
 
 def clave_chica(clave):

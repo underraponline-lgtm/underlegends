@@ -116,6 +116,13 @@ def correr(quienes, simulacro=False):
         CM.avisar(CM.correr(quienes))
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ la foto con marco no salió (%s)' % str(e)[:70])
+    # 👥 y su tarjeta de crew, si es la que muestra (bot/cartas_crew.py): acá llega quien la acaba de elegir. Antes de cerrar el
+    # pedido, así cuando la página dice «lista», /card ya la manda
+    try:
+        import cartas_crew as KC
+        KC.correr(quienes)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ la de su crew no salió (%s)' % str(e)[:70])
     ok = listo(quienes)
     print('   %s el objeto se enteró' % ('✅' if ok else '⚠️'))
     return 0 if r.returncode == 0 and ok else 1

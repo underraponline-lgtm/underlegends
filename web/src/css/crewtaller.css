@@ -1,0 +1,60 @@
+/* El taller de la tarjeta de crew (web/src/crewtaller.jsx). Con los colores y las letras del kit del remake: bloques planos,
+   esquinas rectas, títulos condensados. Todo empieza con `ct-`: en el shadow root las clases son de todos. */
+.ct{--ct-n:#030304;--ct-b:#f6f6f6;--ct-c:#f3f3f0;--ct-v:#29b298;--ct-m:#e41373;--ct-t:#0b0b0c;display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:28px;align-items:start;color:var(--ct-b);font:500 16px/1.4 Archivo,sans-serif}
+.ct *{box-sizing:border-box}
+.ct button{font:800 15px/1.1 Archivo,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:0;min-height:44px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+.ct button:disabled{opacity:.35;cursor:default}
+.ct button:focus-visible,.ct [role=button]:focus-visible{outline:3px solid var(--ct-v);outline-offset:2px}
+.ct button[aria-pressed=true]{background:var(--ct-b);color:var(--ct-t);border-color:var(--ct-b)}
+.ct-mesa{position:sticky;top:12px;display:grid;gap:12px}
+.ct-lienzo{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:300/438;user-select:none;-webkit-user-select:none}
+.ct-lienzo>svg{display:block;width:100%;height:100%;overflow:visible}
+.ct-lienzo .ct-capa{position:absolute;inset:0}
+.ct-pieza{position:absolute;border:2px dashed transparent;cursor:grab;touch-action:none}
+@media (hover:hover){.ct-pieza:hover{border-color:rgba(246,246,246,.55)}}
+.ct-pieza.ct-si{border:3px solid var(--ct-v)}
+.ct-pieza.ct-va{cursor:grabbing;z-index:3;background:rgba(41,178,152,.3)}
+.ct-pieza.ct-cambia{border:3px solid var(--ct-m);background:rgba(228,19,115,.34)}
+.ct-pieza.ct-espera{border:2px dashed var(--ct-m);background:rgba(228,19,115,.16)}
+.ct-hueco{display:grid;place-items:center;border:2px dashed rgba(246,246,246,.6);background:rgba(3,3,4,.45);color:var(--ct-b);font:900 22px/1 Archivo,sans-serif;cursor:pointer}
+.ct-grupo{display:grid;gap:8px}
+.ct-grupo .ct-porque{font-weight:500}
+.ct-nota{margin:0;padding:10px 12px;border:2px solid var(--ct-b);font-weight:600}
+.ct-grupo p{margin:0;font-weight:800}
+.ct-aviso{min-height:22px;margin:0;font-weight:700;text-align:center}
+.ct-fila{display:flex;flex-wrap:wrap;gap:8px}
+.ct-nombre{margin:0;font:900 26px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
+.ct-herr{background:var(--ct-c);color:var(--ct-t);padding:14px;display:grid;gap:12px}
+.ct-herr button[aria-pressed=true]{background:var(--ct-t);color:var(--ct-b);border-color:var(--ct-t)}
+.ct .ct-cam{background:var(--ct-m);border-color:var(--ct-m);color:#fff}
+.ct-tit{margin:0 0 10px;font:900 30px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
+.ct-panel{display:grid;gap:26px}
+.ct-pest{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.ct-pest button{flex:none}
+.ct-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.ct .ct-op{display:grid;gap:6px;padding:6px;text-align:left;align-content:start;border-color:rgba(246,246,246,.28);font-size:14px}
+.ct .ct-op[aria-pressed=true]{border-color:var(--ct-b)}
+.ct-op svg{width:100%;height:auto;display:block}
+.ct-op small{font:600 12px/1.25 Archivo,sans-serif;opacity:.8}
+.ct-color{display:flex;align-items:center;gap:10px;font-weight:700}
+.ct-herr .ct-frase{background:#fff;color:var(--ct-t);border-color:var(--ct-t)}
+.ct-color input{width:52px;height:44px;padding:0;border:2px solid var(--ct-b);background:none}
+.ct-pal{display:flex;gap:0;height:26px}
+.ct-pal i{flex:1}
+.ct-quien{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:700}
+.ct-quien select{flex:1;min-width:0;min-height:44px;padding:8px 12px;border:2px solid var(--ct-b);border-radius:0;background:#0b0b0c;color:var(--ct-b);font:700 16px/1.2 Archivo,sans-serif}
+.ct-frase{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--ct-b);border-radius:0;background:#0b0b0c;color:var(--ct-b);font:600 16px/1.3 Archivo,sans-serif}
+/* la pestaña del Líder (web/src/crewmandar.jsx): trae su fondo oscuro, porque el panel donde va es claro, y mide su propio ancho */
+.ct-sala{container:ct-sala/inline-size;justify-self:stretch;min-width:0;width:100%;display:grid;gap:14px;padding:clamp(12px,2vw,22px);background:#0b0b0d;color:#f6f6f6;font:500 16px/1.4 Archivo,sans-serif}
+.ct-sala .ct-nota,.ct-sala .ct-gente{max-width:none;font-size:16px;line-height:1.35;color:#f6f6f6}
+.ct-sala .ct-arreglo{border-color:#e41373}
+:has(> .ct-sala){padding:0!important;background:#0b0b0d!important}
+/* debajo de la cabecera fija de la página */
+.ct-sala .ct-mesa{top:84px}
+.ct-sala .ct{scroll-margin-top:96px}
+.ct-guardado{justify-content:center;text-align:center;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0;font-size:15px}
+.ct-sala .ct-guardado{font-size:15px;color:#b9b9c0}
+.ct-guardado button{min-height:44px;padding:8px 12px;border:2px solid currentColor;border-radius:0;background:none;color:#f6f6f6;font:800 15px/1.1 Archivo,sans-serif;cursor:pointer}
+@container ct-sala (max-width:700px){.ct-sala .ct{grid-template-columns:minmax(0,1fr);gap:20px}.ct-sala .ct-mesa{position:static}.ct-sala .ct-lienzo{max-width:300px}.ct-sala .ct-ops{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media (max-width:820px){.ct{grid-template-columns:minmax(0,1fr);gap:20px}.ct-mesa{position:static}.ct-lienzo{max-width:300px}.ct-ops{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ct-gente{margin:0;padding:10px 12px;border:2px solid #f5b400;text-wrap:pretty}

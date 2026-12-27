@@ -8607,7 +8607,7 @@ export async function rutaAvisos(req, env, ruta) {
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
     if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token))) ||
-        !['lider', 'nombre', 'borrar', 'logo'].includes(d.que) || typeof d.crew !== 'string' || d.crew.length > 40 ||
+        !['lider', 'nombre', 'borrar', 'logo', 'carta'].includes(d.que) || typeof d.crew !== 'string' || d.crew.length > 40 ||
         (d.si !== undefined && typeof d.si !== 'boolean') ||
         (d.a !== undefined && !claveValida(d.a)) || (d.nombre !== undefined && (typeof d.nombre !== 'string' || d.nombre.length > 40))) {
       return json({ error: 'faltan datos' }, 400);
@@ -8615,10 +8615,10 @@ export async function rutaAvisos(req, env, ruta) {
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     // 🖼️ el logo lo revisan los que revisan los fondos (Dlx: «vos y los del Dashboard»); lo demás, Ajustes
-    if (!(await puede(q.id, d.que === 'logo' ? 'fondos' : 'ajustes'))) return json({ error: 'no' }, 403);
+    if (!(await puede(q.id, d.que === 'logo' || d.que === 'carta' ? 'fondos' : 'ajustes'))) return json({ error: 'no' }, 403);
     return elObjeto(env).fetch('https://avisos/crew-dueno', {
       method: 'POST', body: JSON.stringify({ que: d.que, crew: d.crew, a: d.a, nombre: d.nombre, si: d.si,
-        motivo: String(d.motivo || '').slice(0, 120), url: typeof d.url === 'string' ? d.url.slice(0, 300) : '', por: q.id }),
+        motivo: String(d.motivo || '').slice(0, 120), url: typeof d.url === 'string' ? d.url.slice(0, 300) : '', v: Number(d.v) || 0, quitar: d.quitar === true, por: q.id }),
       headers: { 'content-type': 'application/json' },
     });
   }
@@ -21865,7 +21865,15 @@ export class Avisos {
    */
   async crewConImagen(d) {
     const a = String(d.accion || '');
-    if (a !== 'crear' && a !== 'logo') return CW.crewAccion(this, d);
+    if (a !== 'crear' && a !== 'logo') {
+      const r = CW.crewAccion(this, d);
+      // 🖼️ eligió la de su crew y todavía no hay imagen: se pide ya, como lo del Inventario, y /card la muestra en minutos
+      if (a === 'carta_usar' && r.usa && !CW.crewImagenDe(this, String(d.de || ''))) {
+        r.redibujo = this.pedirRedibujo(String(d.quien || ''));
+        await this.redibujoYa(r);
+      }
+      return r;
+    }
     const ch = a === 'crear' ? CW.chequeoCrear(this, d) : CW.chequeoLogo(this, d);
     if (ch.error) return ch;
     // 🛡️ el escudo armado (`esc:…`, del catálogo de la Liga: CW.escudoOk) no es una imagen: ni IA ni R2
@@ -24826,8 +24834,11 @@ export class Avisos {
     const vr = this.versionRedibujoDe(kp);
     // 🖼️ y qué cartas tienen su foto con el marco que lleva puesto: /card usa `<carta>-m.webp`
     const mi = this.marcoEnImagenDe(kp, quienes);
-    if (!cp && !vr && !mi) return r.v;
-    try { return JSON.stringify(Object.assign(JSON.parse(r.v), cp ? { cp } : {}, vr ? { vr } : {}, mi ? { mi } : {})); } catch (e) { return r.v; }
+    // 👥 y si eligió la tarjeta de su crew, la versión de su imagen: /card la manda en el lugar de su Temporada
+    let cr = '';
+    try { cr = CW.crewImagenDe(this, kp); } catch (e) { /* su Temporada, como siempre */ }
+    if (!cp && !vr && !mi && !cr) return r.v;
+    try { return JSON.stringify(Object.assign(JSON.parse(r.v), cp ? { cp } : {}, vr ? { vr } : {}, mi ? { mi } : {}, cr ? { cr } : {})); } catch (e) { return r.v; }
   }
 
   /** Varias a la vez, para el ciclo: `{k: v}` de las que están (hasta 200) */
@@ -26978,6 +26989,8 @@ export class Avisos {
         'firma = excluded.firma, cartas = excluded.cartas, t = excluded.t', k, x.firma.slice(0, 80), JSON.stringify(todas), ahora);
       n++;
     }
+    // 👥 y las de crew (`{clave: {crew, sello}}`, de bot/cartas_crew.py)
+    if (d && d.crews) n += CW.crewImagenes(this, d.crews);
     return { ok: true, n };
   }
 
@@ -28169,7 +28182,7 @@ export class Avisos {
         casos: this.casosDueno(permisos), organizadores: ve('reportes') ? (this.leer('finales_org') || null) : null,
         frenado: ve('reportes') ? FRE.panel(this) : null, sin_grabar: ve('reportes') ? SGR.panel(this) : null,
         fotos_carta: ve('fondos') ? this.fotosCartaDueno() : [],
-        crews_logos: ve('fondos') ? CW.crewLogosDueno(this) : null,
+        crews_logos: ve('fondos') ? CW.crewLogosDueno(this) : null, crews_cartas: ve('fondos') ? CW.crewCartasDueno(this) : [],
         pedidos: ve('reportes') || ve('reportes_cerrar') ? this.pedidosDueno() : [],
         sanciones: this.sancionesActivas(ahora) };
     }
@@ -28262,6 +28275,8 @@ export class Avisos {
       fotos_carta: this.fotosCartaDueno(),
       // 👥 los logos de las crews: los que esperan y los que el filtro aprobó hace poco (19/10/2026)
       crews_logos: CW.crewLogosDueno(this),
+      // 🃏 y las tarjetas de crew que esperan (26/12/2026)
+      crews_cartas: CW.crewCartasDueno(this),
       // 🙋 los pedidos de la gente (17/10/2026)
       pedidos: veT('reportes') || veT('reportes_cerrar') ? this.pedidosDueno(roles.includes('owner')) : [],
       dias,

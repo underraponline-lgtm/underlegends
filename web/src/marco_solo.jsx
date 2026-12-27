@@ -3,13 +3,63 @@
 // y la descarga— `bot/con_marco.py` abre esta ruta con Chromium, le saca una foto con fondo transparente y la sube como
 // `<clave>/<carta>-m.webp`. Es la MISMA pieza que se ve en el perfil: lo que se elige y lo que sale en Discord no pueden
 // ser dos dibujos distintos. Sin cabecera, sin menú y sin nada alrededor; `data-listo` le dice al fotógrafo cuándo.
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { edicionDe, pedirCrews, useCrews } from './crews.js';
+import { usePerfiles } from './piezas.jsx';
 import { ConMarco } from './marcos.jsx';
 import { usePases } from './pase.js';
 import { ConEfecto, RANURA_FX, usePuesto } from './puesto.js';
 import { mascara } from './recorte.js';
 
-export function MarcoSolo({ liga, k, cual, sv, cc }) {
+const MiCartaCrew = lazy(() => import('./crewedicion.jsx'));
+
+/**
+ * 🃏 LA TARJETA DE SU CREW, PARA LA FOTO (`#/marco/<clave>/crew/-/-`, 27/12/2026; la saca bot/cartas_crew.py). La misma pieza que
+ * se ve en la página. `crew` es la tarjeta pelada, la de las listas: ahí la página le pone encima el marco y el efecto de cada uno,
+ * como a cualquier otra. `crew-m` los lleva puestos y es la que manda /card. `data-vestida`: si tiene algo que ponerle.
+ * ⚠️ LAS CARAS LAS TRAE EL FOTÓGRAFO (`window.__lgCaras`, `{clave: data:… | ''}`): la foto de la temporada está congelada en una
+ * dirección que la página no conoce, y quien la ocultó va con su silueta. `data-justo`: cuánto asoman sus estilos por cada lado,
+ * así la foto se recorta en el cuerpo exacto. `data-mal`: las imágenes que no cargaron; con una, la foto no sirve.
+ */
+function MarcoCrew({ liga, k, vestida }) {
+  // 🛍️ su marco y el arte de su efecto, también antes de dibujar
+  const pub = usePases(), puesto = usePuesto(k), va = !!pub && (!(pub.tp && pub.tp[k]) || !!puesto);
+  const { todas } = useCrews('nada');
+  // los perfiles, antes de dibujar: quien está más allá de las 200 filas de la tabla (o un compañero suyo) saldría sin números
+  const P = usePerfiles();
+  const caja = useRef(null);
+  const [listo, setListo] = useState(null);
+  useEffect(() => { pedirCrews(); }, []);
+  const e = todas && P && va ? edicionDe(k) : null, esta = !!(e && e.prendida);
+  useEffect(() => {
+    if (!esta) return undefined;
+    let vivo = true;
+    (async () => {
+      let svg = null;
+      while (vivo && !(svg = caja.current && caja.current.querySelector('svg.crew-carta'))) await new Promise((r) => setTimeout(r, 60));
+      if (!vivo) return;
+      const urls = [...new Set([...svg.querySelectorAll('image')].map((x) => x.getAttribute('href')).filter(Boolean))];
+      const mal = (await Promise.all(urls.map((u) => { const im = new Image(); im.src = u; return im.decode().then(() => 0, () => 1); }))).reduce((a, b) => a + b, 0);
+      await document.fonts.ready;
+      const est = (caja.current && caja.current.querySelector('.cce') || { dataset: {} }).dataset.est;
+      if (vivo) setListo({ mal, v: (caja.current.querySelector('.cce') || { dataset: {} }).dataset.vestida, justo: est === 'izq' ? '30,0' : est ? '0,30' : '0,0' });
+    })();
+    return () => { vivo = false; };
+  }, [esta]);
+  const cara = (q) => { const c = window.__lgCaras; return c && q in c ? c[q] : liga.avUrl(q, 512); };
+  return (
+    <div className="ms" ref={caja} data-k={k} data-listo={todas && P && va && (listo || !esta) ? '1' : ''} data-marco={esta ? '1' : '0'}
+      data-vestida={listo ? listo.v : undefined} data-justo={listo && !vestida ? listo.justo : undefined} data-mal={listo ? listo.mal : undefined}>
+      <div className="ms-img" style={{ width: 300, height: 438 }}>
+        {esta ? <Suspense fallback={null}><MiCartaCrew liga={liga} k={k} ancho={300} cara={cara} pelada={!vestida} /></Suspense> : null}
+      </div>
+    </div>
+  );
+}
+
+export function MarcoSolo(p) { return p.cual === 'crew' || p.cual === 'crew-m' ? <MarcoCrew key={p.k} liga={p.liga} k={p.k} vestida={p.cual === 'crew-m'} /> : <MarcoCarta {...p} />; }
+
+function MarcoCarta({ liga, k, cual, sv, cc }) {
   const pub = usePases();
   const [ok, setOk] = useState(false);
   const [t] = useState(() => Date.now().toString(36));

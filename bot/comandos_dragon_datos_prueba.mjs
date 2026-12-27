@@ -166,6 +166,15 @@ j = await pedir({ type: 2, data: { name: 'help' } });
 const ops = V.piezas(j.data, 3)[0].options.map((o) => o.value);
 ok(ops.includes('ranking') && ops.length <= 25, '/help lo muestra y no pasa de 25', ops.length);
 
+// 👥 /card con la tarjeta de su crew (27/12/2026, bot/cartas_crew.py): la quieta, la animada, y su Temporada si el sello no vale
+const urlCard = async (cr, carta = 'temporada') => {
+  P.k4 = { n: 'Rapero 4', sv: 'FFA', cs: ['temporada', 'servidor'], cp: carta, vs: {}, cr };
+  return (JSON.stringify(await pedir({ type: 2, data: { name: 'card' } })).match(/"url":"([^"]*\.webp[^"]*)"/) || [])[1] || '';
+};
+const us = [await urlCard('0123456789i'), await urlCard('0123456789m'), await urlCard(undefined), await urlCard('../x'), await urlCard('0123456789', 'servidor')];
+ok(/\/k4\/crew\.webp\?v=0123456789i$/.test(us[0]) && /\/k4\/crew-m\.webp\?v=0123456789m$/.test(us[1]) && /\/k4\/temporada\.webp/.test(us[2]) && /\/k4\/temporada\.webp/.test(us[3])
+  && /\/k4\/servidor/.test(us[4]), '/card manda la de su crew en el lugar de la Temporada, y sólo ahí', us);
+
 if (process.argv[2] === '--json') writeFileSync(process.argv[3], JSON.stringify(Object.fromEntries(todos)));
 console.log(`\n${bien} bien, ${fallas} mal`);
 process.exit(fallas ? 1 : 0);

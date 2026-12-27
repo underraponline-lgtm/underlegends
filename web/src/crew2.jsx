@@ -16,7 +16,7 @@ import { Cara, Compartir, enlace, usePerfiles } from './piezas.jsx';
 import { FondoPropio } from './fondo_propio.jsx';
 import { CrewCirculo } from './arriba.jsx';
 import { useEffect, useRef, useState } from 'react';
-import { ROL_NOMBRE, cierreCrews, crewViva, faltaCierre, pedirCrews, pedirMia, ponerModCrew, useCrews } from './crews.js';
+import { NOTA_TARJETA, ROL_NOMBRE, cierreCrews, crewViva, faltaCierre, pedirCrews, pedirMia, ponerModCrew, useCrews } from './crews.js';
 import { useModsEstado, useQuienMod } from './mods.js';
 import { Anillo, EntrarCrew, PanelCrew, TierChip, consejosCrew } from './crewpanel.jsx';
 import { Gente, Otros, Portada } from './entidad2.jsx';
@@ -338,7 +338,7 @@ function SemanaCaja({ liga, T, viva, fila, abajo }) {
         <div className="k2-jug"><span>Compitieron</span><span className="k2-caras">{kj.slice(0, 12).map((k) => <a key={k} href={'#/r/' + encodeURIComponent(k)} title={nombreDe(liga, k)}>
           <Cara liga={liga} k={k} nombre={nombreDe(liga, k)} cls="cara k2-c" lazy /></a>)}</span></div>
       ) : null}
-      <p className="k2-nota">{n >= T.tarjeta ? 'La crew ya se ganó su tarjeta: la estamos diseñando y llega pronto.' : 'En ' + T.nombres[T.tarjeta] + ' se desbloquea la tarjeta de la crew.'}</p>
+      <p className="k2-nota">{NOTA_TARJETA}</p>
       {abajo}
     </div>
   );

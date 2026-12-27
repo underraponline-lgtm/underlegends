@@ -196,6 +196,8 @@ def main():
             s = OLV.sesion()
             claves = [c for k in lote
                       for c in claves_r2({x: u for x, u in (inv.get(k) or {}).items() if x in quitar[k]})]
+            # 👥 y con la Temporada, la misma en la edición de su crew (bot/cartas_crew.py): también lleva su foto
+            claves += [c[:-len('temporada.webp')] + n for c in claves if c.endswith('/temporada.webp') for n in ('crew.webp', 'crew-m.webp')]
             # 🃏 y la chica de cada una (la de la página, 19/10/2026): si no, quedaba la carta achicada
             # 🧩 y su armable (la del Inventario, 16/11/2026): lleva su foto adentro, no puede quedar
             claves += [c[:-5] + suf for c in claves if c.endswith('.webp') for suf in ('.chica.webp', '.html')]

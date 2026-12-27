@@ -5,6 +5,7 @@ import { PAIS, capital, limpio, num } from './liga.js';
 import * as RQ from './requisitos.js';
 // 🖼️ el marco de carta del Pase premium, donde se vea tu carta (25/10/2026)
 import { usePases } from './pase.js';
+import { esDeCrew } from './ancha.js';
 import { ConMarco } from './marcos.jsx';
 import { ConEfecto, capaCara, nombreTienda, tieneAro, usePuesto } from './puesto.js';
 import { topeFoto } from './tope_foto.js';
@@ -465,7 +466,10 @@ export function SinCarta({ liga, k, nombre, cc, cls = 'ci', cual = '' }) {
 
 // una carta de verdad (de R2) o, si esa persona no la tiene, su cara con «SIN CARTA». Nunca una carta inventada.
 // `nombre`: el que va en «SIN CARTA» cuando la persona no está en la tabla (si no, sale la clave: «leandrokatana»)
-export function Carta({ liga, k, cual = 'temporada', cls = 'ci', abre = true, marco, nombre }) {
+// `normal`: la Temporada de siempre aunque haya elegido la de su crew (donde se le prueba un marco o un efecto encima)
+export function Carta({ liga, k, cual = 'temporada', cls = 'ci', abre = true, marco, nombre, normal = marco !== undefined }) {
+  // 👥 la dirección de una tarjeta de crew que no cargó: vuelve a su Temporada, nunca a «SIN CARTA»
+  const [sinCrew, setSinCrew] = useState('');
   const [fallo, setFallo] = useState({ src: null, n: 0 });
   const pub = usePases();
   // 🛍️ el efecto de carta de la Tienda (tanda 3): una capa encima de la imagen, adentro del marco del Pase si lo tiene
@@ -478,7 +482,8 @@ export function Carta({ liga, k, cual = 'temporada', cls = 'ci', abre = true, ma
   // 👥 y quien está fuera de las 200 filas con su fila entera (`persona()`: la tabla, un perfil abierto o /api/perfiles,
   // 18/11/2026): `cartaUrl()` ya lo veía ahí y esto no, así que salía «<clave> · SIN CARTA» con la carta subida
   const f = (liga.persona ? liga.persona(k) : liga.T[k] || (liga.X && liga.X[k])) || null;
-  const src0 = f ? liga.cartaUrl(k, cual) : null;
+  const src1 = f ? liga.cartaUrl(k, cual, false, normal) : null, siempre = normal || (!!sinCrew && src1 === sinCrew);
+  const src0 = f && siempre ? liga.cartaUrl(k, cual, false, true) : src1;
   // las fallas cuentan para ESA dirección: una carta nueva (otra `?v=`) se vuelve a intentar
   const fallas = fallo.src === src0 ? fallo.n : 0;
   // 🃏 LA CHICA DONDE SE DIBUJA EN CHICO (Dlx, 19/10/2026: «dale»). Se mide ANTES de pintar (el img todavía sin `src`
@@ -501,11 +506,12 @@ export function Carta({ liga, k, cual = 'temporada', cls = 'ci', abre = true, ma
   // 🔴 una carta que no carga (R2 corta a veces) mostraba el ícono de imagen rota: se reintenta una vez y, si
   // vuelve a fallar, la cara con «SIN CARTA» (revisión del 30/09/2026). Si falla la chica, entra la grande
   const grande = fallas ? src0 + (src0.indexOf('?') < 0 ? '?' : '&') + 'r=1' : src0;
-  const chica = fallas ? null : liga.cartaUrl(k, cual, true);
+  const chica = fallas ? null : liga.cartaUrl(k, cual, true, siempre);
   const src = !ancho ? undefined : chica && ancho > 0 && ancho <= 300 ? chica : grande;
   // (sin `src`, el alt vacío: si no, el navegador dibuja el texto y lo que se mide es el texto)
   const img0 = <img ref={ref} className={cls} alt={src ? 'Carta ' + cual + ' de ' + f.n : ''} src={src} loading="lazy"
-    onError={() => setTimeout(() => setFallo((x) => ({ src: src0, n: (x.src === src0 ? x.n : 0) + 1 })), fallas ? 0 : 1200)} />;
+    onError={() => (fallas && esDeCrew(src0) ? setSinCrew(src0)
+      : setTimeout(() => setFallo((x) => ({ src: src0, n: (x.src === src0 ? x.n : 0) + 1 })), fallas ? 0 : 1200))} />;
   // 🖼️ su marco, si lo tiene (sólo con el ancho ya medido: chica o completa sale de eso)
   // `marco`: el que se está probando en el Inventario (`[marco, estilo, serie]`, o `null` sin marco); si no, el que tiene puesto
   const mk = marco !== undefined ? marco : pub && pub.m && pub.m[k];

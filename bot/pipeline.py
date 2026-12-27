@@ -2095,6 +2095,9 @@ def main():
         # 🎁 y las miniaturas de los links cortos (crews y referidos, bot/og_links.py): sólo las que cambiaron
         if correr:
             corre(['bot/og_links.py', '--subir'], callado=False)
+            # 👥 y la imagen de la tarjeta de crew de quien la eligió (bot/cartas_crew.py): también acá, porque el Líder la
+            # cambia sin que se mueva ninguna carta. Nunca frena el ciclo
+            corre(['bot/cartas_crew.py'], callado=False)
         # 🔴 Y KV SE REFRESCA SIEMPRE, no sólo si hubo Bloqueadas. Quien
         # PIERDE el portón —se le saca la verificación, pide salir— no
         # cambia ninguna carta, así que esta rama no redibujaba nada y KV
@@ -2417,6 +2420,9 @@ def main():
     # 🎁 LAS MINIATURAS DE LOS LINKS CORTOS (17/11/2026): la de cada crew y la de cada link de referido, sólo las que
     # cambiaron (bot/og_links.py). Nunca frena el ciclo: sin la imagen, la vista previa usa el logo o la tarjeta
     corre(['bot/og_links.py', '--subir'], callado=False)
+    # 👥 LA TARJETA DE CREW DE QUIEN LA ELIGIÓ (27/12/2026): su imagen para /card y las listas, sólo las que cambiaron
+    # (bot/cartas_crew.py). Nunca frena el ciclo: sin la nueva queda la de antes, y sin ninguna, su Temporada
+    corre(['bot/cartas_crew.py'], callado=False)
 
     # ── KV, UNA SOLA VEZ AL FINAL ──────────────────────────────────
     # ⚠️ Es un diff-writer y KV da 1.000 escrituras por dia: llamarlo por

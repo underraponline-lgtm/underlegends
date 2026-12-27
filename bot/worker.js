@@ -655,6 +655,9 @@ function urlImagen(quien, g, cual, svAhora, m, lg) {
   const conMarco = (c) => !!(g && Array.isArray(g.mi) && g.mi.includes(c));
   if (lg) return urlCarta(quien, 'liga-' + lg[0], lg[2]);
   if (bloqueada(g, cual)) return urlCarta(quien, 'bloq-' + cual, v);
+  // 👥 su Temporada en la edición de su crew, si la eligió (`cr`, ver `crewImagenDe()` de bot/crews.js): la `m` del final de la
+  // versión dice que hay otra imagen, la que se mueve o lleva su marco y su efecto puestos (bot/cartas_crew.py)
+  if (cual === 'temporada' && g && /^[0-9a-f]{10}i?m?$/.test(g.cr || '')) return urlCarta(quien, g.cr.endsWith('m') ? 'crew-m' : 'crew', g.cr);
   if (cual === 'servidor') {
     const urlSv = urlServidor(quien, svAhora, propiaDe(g), v);
     return conMarco('servidor') && urlSv === urlCarta(quien, 'servidor', v) ? urlCarta(quien, 'servidor-m', v) : urlSv;

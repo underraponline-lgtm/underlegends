@@ -85,10 +85,11 @@ def puntos(pts, modo, n, reps):
 def para_el_repo(pub):
     """Lo público de las crews tal como va a `datos/crews_vivas.json`: sin `t` (la hora del pedido) y sin la `semana` de
     cada crew (los respetos de esta semana, `semanaPublica()` de bot/crews.js), que cambian solos y harían un commit por
-    cada 👊 sin que cambie nada de lo que el repo usa: la gente, los rangos y los representantes."""
+    cada 👊 sin que cambie nada de lo que el repo usa: la gente, los rangos y los representantes. Tampoco `imt`, cuándo se
+    sacó cada imagen de la tarjeta: la versión (`im`) alcanza."""
     out = {k: v for k, v in (pub or {}).items() if k != 't'}
     if isinstance(out.get('crews'), list):
-        out['crews'] = [{k: v for k, v in c.items() if k != 'semana'} if isinstance(c, dict) else c for c in out['crews']]
+        out['crews'] = [{k: v for k, v in c.items() if k not in ('semana', 'imt')} if isinstance(c, dict) else c for c in out['crews']]
     return out
 
 
@@ -288,7 +289,7 @@ def _auto():
        'siglas: sólo la que sigue con la de antes; ni la ya puesta, ni la que cambió su Líder, ni una crew que no existe')
     ok(all(x.get('id') and x.get('sigla') and 'antes' in x for x in (_json(SIGLAS, {}) or {}).get('siglas') or []),
        'datos/crews_siglas.json: cada una con id, antes y sigla')
-    r = para_el_repo({'t': 1, 'max': 20, 'crews': [{'id': 'KS', 'gente': [], 'semana': {'sem': '2026-11-30', 'resp': {'zig': 1}}}]})
+    r = para_el_repo({'t': 1, 'max': 20, 'crews': [{'id': 'KS', 'gente': [], 'imt': {'a': 1}, 'semana': {'sem': '2026-11-30', 'resp': {'zig': 1}}}]})
     ok(r == {'max': 20, 'crews': [{'id': 'KS', 'gente': []}]}, 'al repo: sin la hora ni los respetos de la semana (un commit por 👊 no)')
     # el seguro: un objeto vacío no borra las crews del archivo
     print('   %s' % ('🔴 %d mal' % len(mal) if mal else 'todo bien'))

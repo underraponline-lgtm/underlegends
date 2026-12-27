@@ -24,8 +24,8 @@ LAS REGLAS (los números, acá abajo)
   frenar los «fichajes del domingo»: quien deja una crew espera 7 días para entrar a otra (`bot/crews.js`), así que
   nadie le suma la misma semana a dos crews. (Se probó al revés —sólo quien estaba al arrancar la semana— y dejaba a
   toda crew nueva sin sumar su primera semana: la que se arma un martes no podía subir hasta dos lunes después.)
-- **La tarjeta de crew personalizable** se desbloquea en `TARJETA` (Diamante) y la aprueba un mod. Si la crew baja, la
-  tarjeta deja de verse; si vuelve a subir, vuelve.
+- **La tarjeta de crew personalizable** ya no la da el tier (Dlx, 27/12/2026): pide `GENTE_TARJETA` miembros verificados y la
+  aprueba un mod. Desde `TARJETA` (Diamante) el tier le abre marcos, formas y efectos (`ABRE` de bot/crew_carta.js).
 
 ⚠️ ES UN ESTADO, NO UN CÁLCULO ENTERO: el tier de hoy sale del de la semana pasada, así que vive en
 `datos/crews_tiers.json` (en `ARCHIVOS` de `bot/ci/guardar.sh`: si no, cada runner arrancaría con todas en Bronce).
@@ -44,6 +44,12 @@ AM ET, sin ciclo) se pierde para esa semana.
 - **El tren de la crew**: `TREN_N` de la crew en el mismo evento (o todos, si son 3 o 4). ⚠️ Sólo se ve: la maqueta decía
   «las victorias valen el doble para el cofre», pero el cofre se mide por cuántos jugaron, no por puntos, y doblar los
   puntos de la semana movería el tier. Lo decidí yo y se lo dije a Dlx.
+
+🏆 LOS MÉRITOS (26/12/2026; Dlx, por los efectos de la tarjeta y del logo: «a través de los méritos, o bueno, de los rangos
+y de cómo trabaja una crew unida»). Dos números por crew, en `estado['meritos'][id] = [mejor tier, semanas unidas]`: el
+mejor tier al que llegó y en cuántas semanas abrió el cofre, o sea en cuántas compitió la mitad o más. Ninguno baja nunca.
+Qué abre cada cosa está en bot/crew_carta.js y bot/escudo_piezas.js; acá sólo se cuentan. Viajan al objeto con el tier de
+hoy (`mandar_meritos()`), sólo cuando cambian.
 """
 import datetime as dt
 import io
@@ -71,8 +77,10 @@ SUBE = (15000, 30000, 50000, 80000, 120000, 180000, None)
 BAJA = (None, 5000, 15000, 25000, 40000, 60000, 90000)
 #: cuántos de la crew tienen que haber jugado la semana para ENTRAR a cada tier
 JUEGAN = (0, 1, 2, 3, 4, 5, 6)
-#: el tier que desbloquea la tarjeta de crew personalizable
+#: el tier desde el que se abren marcos, formas y efectos para la tarjeta de crew
 TARJETA = 4
+#: cuántos miembros verificados pide la tarjeta: el mismo `MIN_GENTE` de bot/crew_carta.js (lo cuida su prueba)
+GENTE_TARJETA = 5
 ARRANQUE = '2026-10-19'
 HISTORIA = 200
 #: 🎁 el cofre se abre con la mitad de la crew jugando y, como mínimo, con dos (una crew de uno no se paga a sí misma)
@@ -251,6 +259,35 @@ def mover(tier, total, jugaron):
     return tier
 
 
+#: 🏆 lo que las crews ya habían hecho antes de contar méritos (26/12/2026): sacado de los cierres guardados en el historial
+#: de este archivo, desde el primer cofre (23/11/2026). [mejor tier, semanas unidas]. Se aplica una vez, sólo a las que existen
+MERITOS_DE_ANTES = {
+    'Follombia': [4, 1], 'Desierto de Atacama': [3, 2], 'Zeta': [3, 3], 'KS': [2, 0], 'YOUNG PROSPECTS': [1, 4], 'Rap tico': [1, 2],
+    'VENECOMAFIA': [1, 1], 'Los Mentalistas': [1, 1], 'METRICOS': [1, 0], 'CFM': [1, 0], 'Los norteños': [1, 0],
+}
+
+
+def sembrar_meritos(estado, vivas):
+    """Arranca los méritos con lo de antes, una vez, y les suma a todas su tier de hoy. Devuelve si sembró."""
+    ids = [c.get('id') for c in (vivas or {}).get('crews') or []]
+    if 'meritos' in estado or not ids:
+        return False
+    tiers = estado.get('tier') or {}
+    estado['meritos'] = {cid: [max(int(tiers.get(cid, 0)), MERITOS_DE_ANTES.get(cid, [0, 0])[0]), MERITOS_DE_ANTES.get(cid, [0, 0])[1]]
+                         for cid in ids}
+    return True
+
+
+def sumar_meritos(estado, res, cuenta):
+    """Al cerrar la semana: el mejor tier y una semana unida más a quien abrió el cofre. Las crews que ya no existen, afuera."""
+    mer = estado.setdefault('meritos', {})
+    for cid, x in res.items():
+        tm, u = mer.get(cid) or [0, 0]
+        mer[cid] = [max(tm, x['de'], x['a']), u + (1 if cuenta and x['cofre'][2] else 0)]
+    for cid in [c for c in mer if c not in res]:
+        mer.pop(cid)
+
+
 def cerrar(estado, vivas, sem_nueva, pts_nuevos):
     """Cierra la semana `estado['sem']` con la última foto (`estado['pts']`) y arranca `sem_nueva`. Devuelve los cambios."""
     sem = estado.get('sem') or ''
@@ -294,6 +331,7 @@ def cerrar(estado, vivas, sem_nueva, pts_nuevos):
     vivas_ids = {c.get('id') for c in (vivas or {}).get('crews') or []}
     for cid in [x for x in tiers if x not in vivas_ids]:
         tiers.pop(cid, None)
+    sumar_meritos(estado, res, cuenta)
     estado['ult'] = {'sem': sem, 'crews': res, 'cuenta': cuenta, 'premios': premios}
     estado['hist'] = (cambios + (estado.get('hist') or []))[:HISTORIA]
     estado['sem'], estado['pts'] = sem_nueva, pts_nuevos
@@ -438,6 +476,34 @@ def para_web(estado, vivas):
     }
 
 
+def mandar_meritos(estado):
+    """🏆 Los méritos de cada crew al objeto, `{id: [tier de hoy, mejor tier, semanas unidas]}`, sólo si cambiaron desde la
+    última vez. Se dan por mandados sólo si el objeto dice cuántos anotó: un Worker de antes no los conoce y contesta igual."""
+    tiers = estado.get('tier') or {}
+    van = {cid: [int(tiers.get(cid, 0)), tm, u] for cid, (tm, u) in sorted((estado.get('meritos') or {}).items())}
+    if not van or van == estado.get('meritos_van'):
+        return False
+    try:
+        import requests
+        import clave_ciclo as CC
+        import fotos as F
+        from alertar import WORKER
+        tok = F.env('DISCORD_TOKEN', obligatorio=False)
+        if not tok:
+            return False
+        r = requests.post(WORKER + '/avisos/crews-tiers', headers={'x-lg-ciclo': CC.clave(tok), 'content-type': 'application/json'},
+                          data=json.dumps({'sem': estado.get('sem') or '', 'nombres': [t[0] for t in TIERS], 'tarjeta': TARJETA,
+                                           'cambios': [], 'premios': [], 'meritos': van}, ensure_ascii=False).encode('utf-8'), timeout=25)
+        if r.status_code == 200 and isinstance(r.json().get('meritos'), int):
+            estado['meritos_van'] = van
+            print('   🏆 los méritos de %d crews, mandados' % r.json()['meritos'])
+            return True
+        print('   ⚠️ los méritos de las crews no llegaron (%s): van en la corrida siguiente' % r.status_code)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ los méritos de las crews no llegaron (%s): van en la corrida siguiente' % str(e)[:60])
+    return False
+
+
 def avisar_cierre(estado):
     """🔔 A la campana de la gente de cada crew que subió o bajó, una vez por cierre (`avisado`): lo hace el objeto
     (`/avisos/crews-tiers`), que es quien sabe la cuenta de cada uno. Devuelve si quedó avisado."""
@@ -537,7 +603,7 @@ def _auto():
        'quien está sin verificarse no suma para el tier')
     ok(all(SUBE[i] is None or BAJA[i + 1] is None or BAJA[i + 1] <= SUBE[i] for i in range(len(TIERS) - 1)),
        'subir a un tier nunca pide menos que no bajar de él (si no, se sube y se baja la misma semana)')
-    ok(len(TIERS) == len(SUBE) == len(BAJA) == len(JUEGAN) and TIERS[TARJETA][0] == 'Diamante', 'siete tiers y la tarjeta en Diamante')
+    ok(len(TIERS) == len(SUBE) == len(BAJA) == len(JUEGAN) and TIERS[TARJETA][0] == 'Diamante', 'siete tiers, y lo de lujo de la tarjeta desde Diamante')
     # una semana entera, con quien entró tarde y la semana del arranque
     t0 = inicio_ms('2026-10-19')
     vivas = {'ranking': {'modo': 'todos', 'n': 5}, 'crews': [
@@ -603,6 +669,15 @@ def _auto():
        and reglas_validas(dict(bien, sube=[1, 1, 3, 4, 5, 6])) is None and reglas_validas(dict(bien, baja=[0, 9, 9, 9, 9, 9])) is None
        and reglas_validas(dict(bien, juegan=[0, 1])) is None and reglas_validas(dict(bien, sube=[1, 2, 3, 4, 5, '6'])) is None
        and reglas_validas(None) is None, 'los números del Dashboard: crecen, lo de quedarse no pasa lo de subir, y si no, nada')
+    # 🏆 los méritos: no bajan nunca
+    em = {'tier': {'X': 3, 'KS': 1}}
+    vm = {'crews': [{'id': 'X'}, {'id': 'KS'}]}
+    ok(sembrar_meritos(em, vm) and em['meritos'] == {'X': [3, 0], 'KS': [2, 0]} and not sembrar_meritos(em, vm)
+       and not sembrar_meritos({}, {}), 'los méritos arrancan con lo de antes, una vez, y nunca sin saber qué crews hay')
+    sumar_meritos(em, {'X': {'de': 3, 'a': 2, 'cofre': [4, 2, 1]}}, True)
+    ok(em['meritos'] == {'X': [3, 1]}, 'el cofre abierto suma una semana unida, bajar no le saca el mejor tier, y la crew que se fue sale')
+    sumar_meritos(em, {'X': {'de': 2, 'a': 4, 'cofre': [4, 1, 0]}}, True)
+    ok(em['meritos'] == {'X': [4, 1]}, 'sin cofre no suma; subir sí mueve el mejor tier')
     print('  ✅ tiers de crews: todo bien' if not mal else '\n  🔴 %d mal' % len(mal))
     return not mal
 
@@ -628,6 +703,8 @@ def main():
     if corregir_elo(estado, vivas):
         print('   🔧 los cierres del 02/11 y el 09/11 rehechos con los puntos de Temporada: %s' % ', '.join(
             '%s %s' % (cid, TIERS[t][0]) for cid, t in sorted(CORRECCION_ELO['tier'].items())))
+    if sembrar_meritos(estado, vivas):
+        print('   🏆 méritos de crews: arrancan con lo que ya habían hecho')
     cambios = paso(estado, div, vivas, orden_temporada())
     for sem, cid, de, a, total in cambios:
         print('   🏆 %s: %s %s → %s (%s puntos)' % (sem, cid, TIERS[de][0], TIERS[a][0], format(total, ',').replace(',', '.')))
@@ -637,6 +714,7 @@ def main():
             print('   %-28s %-9s %9s pts · jugaron %d' % (cid, TIERS[int((estado.get('tier') or {}).get(cid, 0))][0], format(p, ',').replace(',', '.'), j))
         return
     avisar_cierre(estado)
+    mandar_meritos(estado)
     if _escribir(estado):
         print('   🏆 tiers de crews: semana %s%s' % (estado.get('sem'), ' · %d cambios' % len(cambios) if cambios else ''))
 
