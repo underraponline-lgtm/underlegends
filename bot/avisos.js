@@ -2899,12 +2899,15 @@ export const REELS_MAX_K = 4;
 export const REELS_LOTE = 30;
 export const REELS_DIA_MAX = 3000;
 
-/** Un voto de `/reels-voto` con forma: `{v, k}`, o `null`. `k: ''` es «sacar mi voto» */
+/** Un voto de `/reels-voto` con forma: `{v, k}`, o `null`. `k: ''` es «sacar mi voto».
+ * 🔴 En los videos de la Liga la página manda `liga:<clave del perfil>` (reels.jsx) y los dos puntos no pasaban por `claveValida()`:
+ * hasta el 27/12/2026 ningún voto de un short de la Liga se guardó, y la página decía «Prueba de nuevo» */
 export function reelVotoValido(d) {
   if (!d || typeof d !== 'object') return null;
   const v = String(d.v || '');
   const k = typeof d.k === 'string' ? d.k : null;
-  if (!REEL_ID.test(v) || k === null || (k !== '' && !(k.length <= 40 && claveValida(k)))) return null;
+  const c = String(k || '').replace(/^liga:/, '');
+  if (!REEL_ID.test(v) || k === null || (k !== '' && !(c.length <= 40 && claveValida(c)))) return null;
   return { v, k };
 }
 

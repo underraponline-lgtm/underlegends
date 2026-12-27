@@ -1738,6 +1738,9 @@ const ok = (cond, que, det) => {
     for (const d of malos) sMalos.push((await votar(d)).s);
     ok(sMalos.every((s) => s === 400), 'reels: un video, una clave o una cuenta sin forma no votan', sMalos.join());
     // la GET del objeto: cuántos y el reparto, nunca quién
+    const vl = 'ul-ffa20261127-1', l1 = await votar({ v: vl, k: 'liga:soulb', quien: '900000000000000101' });
+    ok(l1.s === 200 && l1.j.mio === 'liga:soulb' && o.reelsCuenta(vl).n === 1 && (await votar({ v: vl, k: 'otra:soulb', quien: '900000000000000101' })).s === 400
+      && (await votar({ v: vl, k: '', quien: '900000000000000101' })).j.n === 0, 'reels: el voto en un short de la Liga (`liga:<clave>`) se guarda', l1);
     const g = await o.fetch(new Request('https://avisos/reels-votos?v=' + V));
     const gt = await g.text();
     ok(g.status === 200 && JSON.parse(gt).n === 19 && !gt.includes(id(1)) && /max-age=30/.test(g.headers.get('cache-control') || ''),
