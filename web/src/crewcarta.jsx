@@ -85,13 +85,19 @@ function Texto({ r, lado, txt, col, letra = 'gruesa', alto = 0.82, peso = 900, y
   return t(0, x, cy);
 }
 /** El nombre: en dos líneas si así sale más grande («Rimadores Internacionales» en una sola quedaba en 14 px). */
-function Nombre({ r, lado, txt, col, letra, alto = 0.82, som, eco, hondo }) {
-  const ps = txt.split(' ');
+/** En qué líneas va un nombre y de qué tamaño: `{ls, fs, ancho}`. De los cortes que salen igual de grandes, el más parejo:
+ *  «EL RIMADOR / INTERNACIONAL» y no «EL / RIMADOR INTERNACIONAL». */
+function parte(txt, r, letra, alto) {
+  const ps = txt.split(' '), largo = (xs) => Math.max(...xs.map((x) => [...x].length));
   let ls = [txt], fs = Math.min(r.h * alto, entra(txt, r.w, letra));
   for (let i = 1; i < ps.length; i++) {
     const dos = [ps.slice(0, i).join(' '), ps.slice(i).join(' ')], f = Math.min((r.h * alto) / 1.9, entra(dos[0], r.w, letra), entra(dos[1], r.w, letra));
-    if (f > fs * 1.08) { ls = dos; fs = f; }
+    if (ls.length < 2 ? f > fs * 1.08 : f > fs * 1.01 || (f > fs * 0.99 && largo(dos) < largo(ls))) { ls = dos; fs = f; }
   }
+  return { ls, fs, ancho: largo(ls) * fs * tipo(letra)[1] };
+}
+function Nombre({ r, lado, txt, col, letra, alto = 0.82, som, eco, hondo }) {
+  const { ls, fs } = parte(txt, r, letra, alto);
   return ls.map((l, i) => <Texto key={i} r={r} lado={lado} txt={l} col={col} letra={letra} som={som} eco={eco} hondo={hondo} tam={fs} y={r.y + r.h / 2 + (i - (ls.length - 1) / 2) * fs * 0.94} />);
 }
 /** La frase, en una o dos líneas. */
@@ -117,8 +123,8 @@ function Fondo({ c, id }) {
     case 'rayos': return <>{lleno(a)}{Array.from({ length: 12 }, (_, i) => { const p = (g) => [W / 2 + 460 * Math.cos(g), H * 0.36 + 460 * Math.sin(g)].join(' '); const g = (i * Math.PI) / 6; return <path key={i} d={'M' + W / 2 + ' ' + H * 0.36 + ' L' + p(g) + ' L' + p(g + Math.PI / 12) + ' Z'} fill={b} />; })}</>;
     case 'foco': return <><defs><radialGradient id={id + 'g'} cx="0.5" cy="0.34" r="0.7"><stop offset="0" stopColor={b} /><stop offset="1" stopColor={a} /></radialGradient></defs>{lleno('url(#' + id + 'g)')}</>;
     case 'horizonte': return <>{lleno(a)}<path d={'M0 ' + H * 0.74 + ' L52 ' + H * 0.62 + ' L96 ' + H * 0.71 + ' L158 ' + H * 0.56 + ' L214 ' + H * 0.7 + ' L256 ' + H * 0.61 + ' L300 ' + H * 0.7 + ' V' + H + ' H0 Z'} fill={b} /></>;
-    case 'corte': return <>{lleno(a)}<rect y={H * 0.6} width={W} height={H * 0.4} fill={b} /></>;
-    case 'rasgado': { const ys = (o) => Array.from({ length: 31 }, (_, i) => 'L' + i * 10 + ' ' + (H * 0.58 + o + Math.sin(i * 0.5) * 5 + (((i * 7919) % 13) - 6) * 1.1)).join(' '); return <>{lleno(a)}<path d={'M0 ' + H + ' ' + ys(-7) + ' V' + H + ' Z'} fill="#f6f6f6" opacity="0.85" /><path d={'M0 ' + H + ' ' + ys(0) + ' V' + H + ' Z'} fill={b} /></>; }
+    case 'corte': return <>{lleno(a)}<rect y={H * 0.68} width={W} height={H * 0.32} fill={b} /></>;
+    case 'rasgado': { const ys = (o) => Array.from({ length: 31 }, (_, i) => 'L' + i * 10 + ' ' + (H * 0.545 + o + Math.sin(i * 0.5) * 5 + (((i * 7919) % 13) - 6) * 1.1)).join(' '); return <>{lleno(a)}<path d={'M0 ' + H + ' ' + ys(-7) + ' V' + H + ' Z'} fill="#f6f6f6" opacity="0.85" /><path d={'M0 ' + H + ' ' + ys(0) + ' V' + H + ' Z'} fill={b} /></>; }
     case 'disco': return <>{lleno(a)}<circle cx={W / 2} cy={H * 0.36} r="138" fill={b} /></>;
     case 'aspa': return <>{lleno(a)}<path d={'M0 0 H62 L' + W + ' ' + (H - 62) + ' V' + H + ' H' + (W - 62) + ' L0 62 Z M' + W + ' 0 H' + (W - 62) + ' L0 ' + (H - 62) + ' V' + H + ' H62 L' + W + ' 62 Z'} fill={b} /></>;
     case 'cuadros': return <>{lleno(a)}{Array.from({ length: 24 }, (_, i) => ((i % 4) + Math.floor(i / 4)) % 2 ? <rect key={i} x={(i % 4) * 75} y={Math.floor(i / 4) * 73} width="75" height="73" fill={b} /> : null)}</>;
@@ -182,6 +188,8 @@ function Marco({ c, d, id }) {
     case 'escamas': return <>{linea(10)}{linea(20, { strokeDasharray: '9 5', opacity: 0.85 })}{linea(1.4, dentro(0.925))}</>;
     case 'fuego': return <>{linea(26, { opacity: 0.18 })}{linea(17, { opacity: 0.4, strokeDasharray: '22 7 9 5' })}{linea(8)}{linea(2, { stroke: '#fff', opacity: 0.7 })}</>;
     case 'interior': return linea(2, dentro(0.945));
+    // el talón de la entrada: se corta por ahí, a la altura de los dos mordiscos
+    case 'talon': return <>{linea(5)}<path d="M22 298H278" stroke={col} strokeWidth="3" strokeDasharray="2 8" strokeLinecap="round" /></>;
     case 'punteado': return <>{linea(10)}{linea(2.4, { strokeDasharray: '1 8', strokeLinecap: 'round', ...dentro(0.94) })}</>;
     case 'barras': return <><rect width="300" height="11" fill={col} /><rect y={C.ALTO - 11} width="300" height="11" fill={col} /></>;
     case 'lado': return <rect width="11" height={C.ALTO} fill={col} />;
@@ -222,8 +230,8 @@ function placa(c, p, q, r) {
   const tinta = '#' + c[p.tinta || C.tintaDe(q)], ac = '#' + c.acento, piel = p.piel || 'suelta';
   // de lado a lado: llega a los bordes de la tarjeta, sin sombra, y dos seguidas se ven como una sola
   if (piel === 'pleno') {
-    const f = p.tinta === 'texto' ? c.texto : c.acento, col = '#' + C.sobre(f), v = p.t === 'v', y0 = v || r.y < 40 ? 0 : r.y, y1 = v || r.y + r.h > 398 ? C.ALTO : r.y + r.h, izq = !v || p.x < 4 ? 0 : r.x, der = !v || p.x + 4 > 8 ? C.ANCHO : r.x + r.w;
-    return { col, ac: col, fondo: <><rect x={izq} y={y0} width={der - izq} height={y1 - y0 + 0.4} fill={'#' + f} />{v ? <path d={'M' + (izq ? izq + 5 : der - 5) + ' 0V438'} stroke={col} strokeWidth="1.3" strokeDasharray="5 3.4" opacity="0.6" /> : null}</> };
+    const f = p.tinta === 'texto' ? c.texto : c.acento, col = '#' + C.sobre(f), v = p.t === 'v' || (!!C.BLOQUES[q] && r.h > r.w * 1.5), y0 = v || r.y < 40 ? 0 : r.y, y1 = v || r.y + r.h > 398 ? C.ALTO : r.y + r.h, izq = !v || p.x < 4 ? 0 : r.x, der = !v || r.x + r.w > C.ANCHO - C.AIRE - 1 ? C.ANCHO : r.x + r.w;
+    return { col, ac: col, fondo: <><rect x={izq} y={y0} width={der - izq} height={y1 - y0 + 0.4} fill={'#' + f} />{p.t === 'v' ? <path d={'M' + (izq ? izq + 5 : der - 5) + ' 0V438'} stroke={col} strokeWidth="1.3" strokeDasharray="5 3.4" opacity="0.6" /> : null}</> };
   }
   if (piel === 'papel' || piel === 'bloque' || piel === 'cinta') {
     const f = piel === 'papel' ? 'f6f6f6' : p.tinta === 'texto' ? c.texto : c.acento, x = r.x + 3, y = r.y + 2, w = r.w - 6, h = r.h - 4, n = Math.max(3, Math.round(h / 9)), d = h / n;
@@ -238,10 +246,26 @@ function placa(c, p, q, r) {
 /** El borde de un papel roto alrededor de una caja. */
 const roto = ({ x, y, w, h }) => { const d = (i) => (((i * 7919) % 13) - 6) * 0.55, n = 18, L = Array.from({ length: n + 1 }, (_, i) => i / n);
   return 'M' + [].concat(L.map((a, i) => [x + w * a, y + d(i)]), L.map((a, i) => [x + w + d(i + 5), y + h * a]), L.map((a, i) => [x + w * (1 - a), y + h + d(i + 9)]), L.map((a, i) => [x + d(i + 3), y + h * (1 - a)])).map((q) => q.join(' ')).join(' L') + ' Z'; };
+/** Los bordes de una foto que se deshace en puntos, como en una imprenta: entera adentro y, en los lados que se dicen, tres
+ *  hileras de puntos cada vez más chicos. Reemplazó al borde borroso, que se veía como neblina. */
+function enPuntos({ x, y, w, h }, { izq, der, arriba, abajo }) {
+  const n = 9, F = 4, e = n * F, nx = Math.ceil(w / n), ny = Math.ceil(h / n), px = w / nx, py = h / ny;
+  let d = 'M' + (x + (izq ? e : 0)) + ' ' + (y + (arriba ? e : 0)) + 'H' + (x + w - (der ? e : 0)) + 'V' + (y + h - (abajo ? e : 0)) + 'H' + (x + (izq ? e : 0)) + 'Z';
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const k = Math.min(izq ? i : F, der ? nx - 1 - i : F, arriba ? j : F, abajo ? ny - 1 - j : F);
+    if (k < F) { const R = [1.5, 2.8, 4.2, 5.7][k]; d += 'M' + ((x + (i + 0.5) * px) - R).toFixed(1) + ' ' + (y + (j + 0.5) * py).toFixed(1) + 'a' + R + ' ' + R + ' 0 1 0 ' + 2 * R + ' 0a' + R + ' ' + R + ' 0 1 0 ' + -2 * R + ' 0'; }
+  }
+  return d;
+}
 /** 🧑 Su foto, en la caja `r` y con la piel que eligió el Líder. Sin foto, la silueta de la Liga sobre el color del acento. */
 function Foto({ c, p, r, id, url, sil, forma }) {
   const ac = '#' + c.acento, m = id + 'fm', img = (b, x) => <>{url ? null : <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={ac} {...x} />}
     <image href={url || sil} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio={url ? 'xMidYMid slice' : 'xMidYMax meet'} {...x} /></>;
+  if (p.t === 'fondo' && ['rasgada', 'borde', 'fundida'].includes(p.piel)) {
+    // de fondo, la foto termina en un papel roto, en un corte recto o en puntos
+    const b = { x: 0, y: 0, w: 300, h: 300 }, borde = (y) => 'M0 0H300V' + y + Array.from({ length: 31 }, (_, i) => 'L' + (300 - i * 10) + ' ' + (y + (((i * 7919) % 13) - 6) * 0.8).toFixed(1)).join('') + 'Z';
+    return <><clipPath id={m}><path clipRule="nonzero" d={p.piel === 'fundida' ? enPuntos(b, { abajo: 1 }) : p.piel === 'borde' ? 'M0 0H300V292H0Z' : borde(281)} /></clipPath>{p.piel === 'rasgada' ? <><path d={borde(293)} fill="#030304" opacity="0.4" /><path d={borde(288)} fill="#f6f6f6" /></> : null}{img(b, { clipPath: 'url(#' + m + ')' })}</>;
+  }
   if (p.t === 'fondo') return <><defs><linearGradient id={id + 'fg'} x1="0" y1="0" x2="0" y2="1"><stop offset="0.6" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={m} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300"><rect width="300" height="300" fill={'url(#' + id + 'fg)'} /></mask></defs><g mask={'url(#' + m + ')'}>{img({ x: 0, y: 0, w: 300, h: 300 })}</g></>;
   const piel = p.piel || 'suelta', cuadra = ['redondo', 'blanco', 'escudo'].includes(piel), w = cuadra ? Math.min(r.w, r.h) - 10 : r.w - 10, h = cuadra ? w : r.h - 10;
   const b = { x: p.lado === 'izq' ? r.x + 5 : p.lado === 'der' ? r.x + r.w - w - 5 : r.x + (r.w - w) / 2, y: r.y + (r.h - h) / 2, w, h }, clip = { clipPath: 'url(#' + m + ')' };
@@ -250,7 +274,12 @@ function Foto({ c, p, r, id, url, sil, forma }) {
     const figura = (x) => (piel === 'escudo' ? <path d={FORMAS[forma] || FORMAS.escudo} transform={'translate(' + b.x + ' ' + b.y + ') scale(' + w / 100 + ')'} {...x} /> : <circle cx={cx} cy={cy} r={R - g / 2} {...x} />);
     return <><clipPath id={m}>{figura({})}</clipPath><g transform="translate(3 5)">{figura({ fill: '#030304', opacity: 0.5 })}</g>{img(b, clip)}{figura({ fill: 'none', stroke: borde, strokeWidth: piel === 'escudo' ? 4 : g, strokeLinejoin: 'round' })}</>;
   }
-  if (piel === 'fundida') return <><defs><filter id={id + 'fb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" /></filter><mask id={m} maskUnits="userSpaceOnUse" x={b.x} y={b.y} width={w} height={h}><rect x={b.x + 14} y={b.y + 12} width={w - 28} height={h - 26} fill="#fff" filter={'url(#' + id + 'fb)'} /></mask></defs><g mask={'url(#' + m + ')'}>{img(b)}</g></>;
+  if (piel === 'borde' || piel === 'fundida') {
+    // por los lados que dan al borde de la tarjeta, llega hasta ahí
+    const A = C.AIRE + 1, izq = r.x < A, arriba = r.y < A, der = r.x + r.w > C.ANCHO - A, abajo = r.y + r.h > C.ALTO - A, x = izq ? 0 : r.x, y = arriba ? 0 : r.y;
+    const t = { x, y, w: (der ? C.ANCHO : r.x + r.w) - x, h: (abajo ? C.ALTO : r.y + r.h) - y };
+    return <><clipPath id={m}><path clipRule="nonzero" d={piel === 'borde' ? 'M' + t.x + ' ' + t.y + 'h' + t.w + 'v' + t.h + 'h' + -t.w + 'Z' : enPuntos(t, { izq: !izq, arriba: !arriba, der: !der, abajo: !abajo })} /></clipPath>{img(t, clip)}</>;
+  }
   if (piel === 'rasgada') return <><clipPath id={m}><path d={roto({ x: b.x + 5, y: b.y + 5, w: w - 10, h: h - 10 })} /></clipPath><path d={roto(b)} transform="translate(3 4)" fill="#030304" opacity="0.5" /><path d={roto(b)} fill="#f6f6f6" />{img(b, clip)}</>;
   const e = piel === 'papel' || piel === 'parche' ? 7 : 0, q = piel === 'bloque' ? { x: b.x, y: b.y, w: w - 8, h: h - 8 } : { x: b.x + e, y: b.y + e, w: w - e * 2, h: h - e * (piel === 'parche' ? 2 : 2.6) };
   return <><clipPath id={m}><rect x={q.x} y={q.y} width={q.w} height={q.h} /></clipPath>{e ? <><rect x={b.x + 3} y={b.y + 5} width={w} height={h} fill="#030304" opacity="0.5" /><rect x={b.x} y={b.y} width={w} height={h} fill="#f6f6f6" /></> : piel === 'bloque' ? <rect x={b.x + 8} y={b.y + 8} width={w - 8} height={h - 8} fill={url ? ac : '#' + c.texto} /> : null}{img(q, clip)}{piel === 'parche' ? <rect x={b.x + 3.4} y={b.y + 3.4} width={w - 6.8} height={h - 6.8} fill="none" stroke="#1b1c1f" strokeWidth="1.1" strokeDasharray="4 2.6" /> : null}</>;
@@ -321,8 +350,10 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     const { col: tx, ac } = r, plana = c.letra === 'sello' ? 'gruesa' : c.letra === 'marcador' ? 'condensada' : c.letra, som = p.piel && p.piel !== 'suelta' ? (tx === '#030304' ? '#b9b9b4' : '#030304') : C.luz(tx.slice(1)) < 0.2 ? (tx === ac ? '#b9b9b4' : ac) : undefined; // letra oscura: la sombra no puede ser negra
     if (q === 'ovr') {
       // el número de la Temporada, nunca más chico que ahí (57 px): si con esa letra no llega, va condensado
-      const n = yo.ovr ? String(yo.ovr) : '—', cabe = (l) => Math.min(r.h * 0.74, (r.w - 8) / (n.length * tipo(l)[1])), l = cabe(plana) < 57 ? 'condensada' : plana;
-      return <><Texto r={{ ...r, y: r.y + r.h * 0.03, h: r.h * 0.7 }} lado={p.lado} txt={n} col={tx} letra={l} som={som} eco={ac} hondo={'#' + c.a} tam={cabe(l)} /><Texto r={{ ...r, y: r.y + r.h * 0.74, h: r.h * 0.22 }} lado={p.lado} txt="OVR" col={ac} alto={0.86} peso={800} /></>;
+      const n = yo.ovr ? String(yo.ovr) : '—', eti = Math.min(r.h * 0.19, 17), alto = r.h - eti * 1.3, cabe = (l) => Math.min(alto * 1.16, (r.w - 8) / (Math.max(2, n.length) * tipo(l)[1])), l = cabe(plana) < Math.max(57, cabe('condensada') * 0.8) ? 'condensada' : plana, fs = cabe(l);
+      // el número y su sigla van juntos: si el lugar es más alto que lo que da el ancho, el par queda en el medio
+      const y0 = r.y + Math.max(0, (r.h - fs * 0.74 - eti * 1.5) / 2);
+      return <><Texto r={r} lado={p.lado} txt={n} col={tx} letra={l} som={som} eco={ac} hondo={'#' + c.a} tam={fs} y={y0 + fs * 0.38} /><Texto r={r} lado={p.lado} txt="OVR" col={ac} tam={eti} peso={800} y={y0 + fs * 0.76 + eti * 0.72} /></>;
     }
     if (q === 'rol') return rol ? <Texto r={r} lado={p.lado} txt={(C.ROL_CARTA[rol] || rol).toUpperCase()} col={tx} letra="condensada" alto={0.74} /> : null;
     if (q === 'rango') return yo.rg ? <Texto r={r} lado={p.lado} txt={yo.rg} col={tx} letra={plana} som={som} /> : null;
@@ -366,17 +397,24 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     // las cifras: la que no tiene dato no deja un hueco, las demás se reparten el lugar
     const van = q === 'suyas' ? sus : cifras, blo = c[q], rotulo = (k) => C.rotulo(c, q, k), cs = blo.cuales.filter((k) => van[k]), cols = blo.forma === 'fila' ? cs.length : blo.forma === 'columna' ? 1 : blo.forma === 'tres' || blo.forma === 'doble' ? 3 : 2, fil = Math.ceil(cs.length / cols);
     if (!cs.length) return null;
-    // todas del mismo tamaño: el de la que menos entra
-    const cl = ['condensada', 'sombra', 'doble', 'llena', 'marcador', 'angosta', 'ancha'].includes(c.letra) ? (c.letra === 'ancha' || c.letra === 'angosta' ? c.letra : 'condensada') : 'gruesa';
+    // todas del mismo tamaño, el de la que menos entra; sólo «113/113» y otras así de largas se achican solas, sin llevarse a las demás
+    const cl = ['condensada', 'sombra', 'doble', 'llena', 'marcador', 'angosta', 'ancha'].includes(c.letra) ? (c.letra === 'angosta' || (c.letra === 'ancha' && r.w / cols > 80) ? c.letra : 'condensada') : r.w / cols > 60 ? 'gruesa' : 'condensada';
     // las seis en un renglón: cada una se lleva el ancho que su número pide, y así «148K» no achica a las demás
     // (y de a tres en un lugar angosto, cada columna, lo que pida su número más largo)
     const pesa = cols > 4 || (cols === 3 && r.w < 180), pesos = Array.from({ length: cols }, (_, j) => (pesa ? Math.max(3.2, ...cs.filter((k, i) => i % cols === j).map((k) => [...van[k]].length + 1)) : 1)), todo = pesos.reduce((n, x) => n + x, 0), ancho = (i) => (r.w * pesos[i % cols]) / todo, aireLetra = r.w / cols < 60 ? (p.lado === 'centro' ? 13 : 7) : 6;
-    const tam = Math.min((r.h / fil) * (cl === 'condensada' ? 0.6 : 0.5), ...cs.map((k, i) => entra(van[k], ancho(i) + aireLetra, cl)));
-    const rot = Math.min((r.h / fil) * 0.36 * 0.62, ...cs.map((k, i) => entra(rotulo(k), ancho(i) + 8, 'gruesa')));
+    const cabe = cs.map((k, i) => entra(van[k], ancho(i) + aireLetra, cl)), cortas = cabe.filter((x, i) => [...van[cs[i]]].length < 6), tam = Math.min((r.h / fil) * (cl === 'condensada' ? 0.6 : 0.5), ...(cortas.length ? cortas : cabe));
+    const rot = Math.min((r.h / fil) * 0.27, 14.5, tam * 0.8, ...cs.map((k, i) => entra(rotulo(k), ancho(i) + 8, 'gruesa')));
     return <>{cs.map((k, i) => {
       const w = ancho(i), h = r.h / fil, b = { x: r.x + pesos.slice(0, i % cols).reduce((n, x) => n + x, 0) * (r.w / todo), y: r.y + Math.floor(i / cols) * h, w, h };
-      return <g key={k}><Texto r={{ ...b, h: h * 0.66 }} lado={p.lado} txt={van[k]} col={tx} letra={cl} tam={tam} /><Texto r={{ ...b, y: b.y + h * 0.6, h: h * 0.36 }} lado={p.lado} txt={rotulo(k).toUpperCase()} col={ac} tam={rot} peso={800} /></g>;
+      return <g key={k}><Texto r={{ ...b, h: h * 0.66 }} lado={p.lado} txt={van[k]} col={tx} letra={cl} tam={Math.min(tam, cabe[i])} /><Texto r={{ ...b, y: b.y + h * 0.6, h: h * 0.36 }} lado={p.lado} txt={rotulo(k).toUpperCase()} col={ac} tam={rot} peso={800} /></g>;
     })}</>;
+  };
+  // la placa de un texto mide lo que mide el texto: una más larga se veía como un renglón sin llenar
+  const abraza = (q, p, r) => {
+    const txt = q === 'rol' ? C.ROL_CARTA[rol] || '' : q === 'nombre' ? nombre : q === 'rapero' ? yo.n || k0 : '', letra = q === 'rapero' ? c.letra : 'condensada';
+    if (!txt || !['papel', 'bloque'].includes(p.piel) || p.t === 'v' || ['llena', 'marcador', 'sello'].includes(letra)) return r;
+    const w = Math.min(r.w, parte(txt.toUpperCase(), aire(r, p.lado), letra, 0.74).ancho + 24);
+    return { ...r, w, x: p.lado === 'izq' ? r.x : p.lado === 'der' ? r.x + r.w - w : r.x + (r.w - w) / 2 };
   };
   const F = c.piezas.foto, retrato = <Foto c={c} p={F} r={F.t === 'fondo' ? null : caja('foto')} id={id} url={cara ? cara(k0) : ''} sil={sinFoto(yo.n || k0)} forma={esc ? esc.forma : ''} />;
   // la sombra va sólo detrás de la letra suelta: la que va sobre una placa ya se lee
@@ -385,7 +423,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     const r = caja(q), p = c.piezas[q];
     if (!r) return null;
     if (q === 'foto') return <g key={q} transform={gira(p, r)}>{retrato}</g>;
-    const pl = placa(c, p, q, r), x = dentro(q, { ...aire(r, q === 'suyas' || q === 'cifras' ? 'der' : p.lado), col: pl.col, ac: pl.ac }, p);
+    const pl = placa(c, p, q, abraza(q, p, r)), x = dentro(q, { ...aire(r, q === 'suyas' || q === 'cifras' ? 'der' : p.lado), col: pl.col, ac: pl.ac }, p);
     // sin dato no hay pieza, ni su placa
     return x ? <g key={q} transform={gira(p, r)}>{pl.fondo}{x}</g> : null;
   });
@@ -436,7 +474,7 @@ export function useCarta(inicial, meritos) {
     elegida, elegir, cambiando, pedirCambio: () => { ponCambiando(!cambiando); decir(''); },
     tocar: (q) => (cambiando && elegida && q && q !== elegida ? intercambiar(elegida, q) : elegir(q)),
     soltar: (q, x, y) => hacer(C.soltar(carta, q, x, y)), empujar: (q, dx, dy) => hacer(C.empujar(carta, q, dx, dy)), intercambiar,
-    agrandar: (q, n) => con(C.agrandar(carta, q, n), n > 0 ? 'Más grande no entra' : 'Es lo más chica que va'), vestir: (q, x) => con(C.vestir(carta, q, x)),
+    agrandar: (q, n) => con(C.agrandar(carta, q, n), n > 0 ? 'Más grande no entra' : 'Es lo más chica que va'), vestir: (q, x) => con(C.vestirBien(carta, q, x)),
     cambiar: (x) => con({ ...carta, ...x }), ponerDe: (l, k) => { const n = C.con1(carta, l, k); const ok = con(n); if (C.problemas(n).length) decir('Esa forma corta una pieza: muévela o achícala'); return ok; }, mover: (q, x, y) => con(C.mover(carta, q, x, y)), alinear: (q, l) => con(C.alinear(carta, q, l)),
     poner: (q, t) => con(C.poner(carta, q, t)), sacar: (q) => con(C.sacar(carta, q)), cifras: (xs, f, que) => con(C.ponerCifras(carta, xs, f, que)),
     plantilla: (p, col) => con(C.desdePlantilla(p, col)), alAzar: () => con(C.alAzar(meritos)) };

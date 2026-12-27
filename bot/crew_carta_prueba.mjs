@@ -19,7 +19,10 @@ for (let i = 0; i < 500; i++) { const m = { t: i % 7, u: i % 14 }; const c = C.a
 ok(!azarMal, 'quinientas al azar: todas valen y ninguna usa algo que la crew no abrió (' + azarMal + ' mal)');
 
 // ── la validación ──
-const base = C.desdePlantilla('clasica', 'liga');
+// una guardada con el molde de antes (el del 27/12/2026 a la mañana): tiene que seguir valiendo aunque las plantillas cambien
+const PZ = (x, y, t, lado) => (t ? { x, y, t, lado } : { x, y, lado });
+const base = Object.assign(C.desdePlantilla('clasica', 'liga'), { piezas: { ovr: PZ(0, 0, 'm', 'izq'), logo: PZ(0, 3, 'c', 'izq'), pais: PZ(0, 6, 'm', 'izq'), foto: PZ(4, 0, 'g', 'der'), rapero: PZ(0, 8, 'g', 'centro'),
+  suyas: PZ(0, 10, '', 'centro'), nombre: PZ(0, 12, 'm', 'izq'), tier: PZ(8, 12, 'm', 'der'), gente: PZ(0, 14, 'm', 'centro') } });
 const cambia = (f) => { const c = copia(base); f(c); return C.cartaValida(c); };
 ok(JSON.stringify(C.cartaValida(Object.assign(copia(base), { malo: '<script>', quien: 1 })).carta) === JSON.stringify(C.cartaValida(base).carta), 'lo que venga de más se pierde');
 ok(cambia((c) => { c.silueta = 'constructor'; }).error && cambia((c) => { c.efecto = '__proto__'; }).error && cambia((c) => { c.a = 'red'; }).error === 'color'
@@ -72,13 +75,13 @@ ok(C.cartaValida(C.vestir(base, 'nombre', { piel: 'cinta', giro: -2, tinta: 'ace
   && C.cartaValida(C.vestir(base, 'logo', { piel: 'constructor' })).error && cambia((c) => { c.escena = 'https://x.com/a.png'; }).error && cambia((c) => { c.velo = 0; }).error && igual(C.cartaValida(C.vestir(base, 'nombre', { piel: 'suelta', giro: 0, tinta: 'texto' })).carta, C.cartaValida(base).carta), 'cómo va puesta cada pieza sale del catálogo, y lo de siempre no se guarda');
 
 // ── es de cada rapero (27/12/2026) ──
-ok(plan.every((p) => ['m', 'l', 'g', 'x', 'fondo'].includes(C.PLANTILLAS[p].piezas.foto.t) && C.desdePlantilla(p, 'liga').suyas.cuales.join() === C.SEIS.join()), 'en todas las plantillas están su foto y las seis de la Temporada');
+ok(plan.every((p) => ['m', 'a', 'l', 'g', 'q', 'x', 'fondo'].includes(C.PLANTILLAS[p].piezas.foto.t) && C.desdePlantilla(p, 'liga').suyas.cuales.join() === C.SEIS.join()), 'en todas las plantillas están su foto y las seis de la Temporada');
 const por = C.desdePlantilla('portada', 'liga'), enCara = C.mover(por, 'rol', 4, 4);
 ok(C.cartaValida(enCara).cual === 'tapa' && C.soltar(por, 'rol', 4, 4).hizo !== 'movio' && vale(C.soltar(por, 'rol', 4, 4).carta) && !C.problemas(C.mover(base, 'pais', 0, 5)).some((z) => z[0] === 'tapa'), 'con la foto de fondo nada tapa la cara');
 ok(C.poner(por, 'logo', 'fondo') === null && C.cartaValida(Object.assign(copia(por), { piezas: Object.assign(copia(por.piezas), { logo: { x: 0, y: 0, t: 'fondo', lado: 'centro' } }) })).error === 'mal_puesta', 'de fondo va una sola: la foto o el logo');
 ok(plan.filter((p) => p !== 'mural').every((p) => { const n = C.poner(C.desdePlantilla(p, 'liga'), 'foto', 'fondo'); return !n || C.cartaValida(n).carta; }), 'llevar la foto al fondo acomoda lo demás, o avisa');
 ok(cambia((c) => { c.suyas.cuales = ['gente']; }).cual === 'suyas' && cambia((c) => { c.suyas.cuales = C.SEIS.concat('duelos'); }).error === 'cifras_fila' && C.SEIS.every((k) => cambia((c) => { c.suyas.cuales = C.SEIS.filter((x) => x !== k); }).error === 'falta_pieza') && C.ponerCifras(base, ['duelos'], 'fila', 'suyas') === null, 'las seis de la Temporada no se sacan, y en un renglón no entra otra');
-const dosB = C.ponerCifras(C.desdePlantilla('mitad', 'liga'), ['puntos', 'gente'], 'fila');
+const dosB = C.ponerCifras(C.sacar(base, 'gente'), ['puntos', 'gente'], 'fila');
 ok(C.rotulo(dosB, 'cifras', 'puntos') === 'Puntos crew' && C.rotulo(dosB, 'cifras', 'gente') === 'Gente' && C.rotulo(dosB, 'suyas', 'puntos') === 'PTS', 'los puntos de la crew y los suyos no se confunden');
 ok(JSON.stringify(C.ROL_CARTA) === JSON.stringify(CW.ROL_NOMBRE) && C.DEL_RAPERO.every((q) => q in C.PIEZAS) && Object.keys(C.PIEZAS).every((q) => C.NOMBRE_PIEZA[q] && (C.PIEZAS[q] || C.BLOQUES[q])), 'los roles son los de la crew, y cada pieza tiene nombre y tamaño');
 ok(pal.every((q) => plan.every((p) => !C.noSeLee(C.desdePlantilla(p, q)).length)), 'también sobre una foto cualquiera la letra se lee');

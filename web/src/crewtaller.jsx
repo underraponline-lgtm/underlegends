@@ -50,7 +50,7 @@ export function Lienzo({ ed, datos }) {
 }
 
 const Fichas = ({ de, es, al, nombre }) => <div className="ct-fila">{Object.keys(de).map((k) => <button type="button" key={k} aria-pressed={String(es) === k} onClick={() => al(k)}>{nombre ? nombre(k) : de[k]}</button>)}</div>;
-const TALLAS = { c: 'Chica', m: 'Mediana', l: 'Media grande', g: 'Grande', x: 'Enorme', v: 'De costado', fondo: 'De fondo' };
+const TALLAS = { c: 'Chica', b: 'Angosta', m: 'Mediana', a: 'Alta', l: 'Media grande', g: 'Grande', q: 'Muy grande', x: 'Enorme', v: 'De costado', fondo: 'De fondo' };
 const LADOS = { izq: 'Izquierda', centro: 'Centro', der: 'Derecha' };
 
 /** Lo que se le hace a la pieza elegida. */
@@ -65,7 +65,7 @@ export function Pieza({ ed }) {
         <div className="ct-flechas">{[['←', 'izquierda', -1, 0], ['↑', 'arriba', 0, -1], ['↓', 'abajo', 0, 1], ['→', 'derecha', 1, 0]].map(([s, n, x, y]) => <button type="button" key={n} aria-label={'Mover a la ' + n} onClick={() => ed.empujar(q, x, y)}>{s}</button>)}</div></>}
       {tallas.length > 1 ? <Fichas de={Object.fromEntries(tallas.map((t) => [t, TALLAS[t]]))} es={p.t} al={(t) => ed.poner(q, t)} /> : null}
       {fondo ? null : <Fichas de={LADOS} es={p.lado} al={(l) => ed.alinear(q, l)} />}
-      {fondo || Object.keys(C.pielesDe(q)).length < 2 ? null : <Fichas de={C.pielesDe(q)} es={p.piel || 'suelta'} al={(piel) => ed.vestir(q, { piel })} />}
+      {(fondo && q !== 'foto') || Object.keys(C.pielesDe(q)).length < 2 ? null : <Fichas de={fondo ? { suelta: 'Se apaga abajo', rasgada: 'Papel roto', borde: 'Corte recto', fundida: 'Se deshace en puntos' } : C.pielesDe(q)} es={p.piel || 'suelta'} al={(piel) => ed.vestir(q, { piel })} />}
       {['logo', 'tier', 'foto', 'pais'].includes(q) ? null : <Fichas de={{ texto: 'Color de letra', acento: 'Color de acento' }} es={p.tinta || C.tintaDe(q)} al={(tinta) => ed.vestir(q, { tinta })} />}
       <div className="ct-fila">
         {fondo ? null : <button type="button" onClick={() => ed.vestir(q, { giro: C.GIROS[(C.GIROS.indexOf(p.giro || 0) + 1) % C.GIROS.length] })}>{'Inclinar' + (p.giro ? ' (' + p.giro + '°)' : '')}</button>}

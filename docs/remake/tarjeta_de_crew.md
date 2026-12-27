@@ -38,11 +38,11 @@ su nombre y sus cifras. Lo guardado no nombra a nadie: quién es lo dice `de`. M
 silueta de la Liga. Un dato que la persona no tiene (su letra, su país) no se dibuja. La foto pide el tamaño más grande que haya, y
 nunca se estira.
 
-El Líder elige entre 15 plantillas, 14 paletas (y cinco colores libres), 15 formas, 8 escenas, 17 fondos, textura y su fuerza, 18 marcos,
+El Líder elige entre 15 plantillas, 14 paletas (y cinco colores libres), 15 formas, 8 escenas, 17 fondos, textura y su fuerza, 19 marcos,
 11 letras y sus efectos; qué piezas van, su tamaño, su lado, su piel, su color y su inclinación; y **dónde va cada una**: es una cuadrícula
 de 12 por 16.
 
-- **Del rapero**: su OVR, foto (de fondo o en nueve pieles, una con la forma del logo de la crew), nombre, sus cifras (las seis de la Temporada y hasta dos más de otras 8), rol, rango,
+- **Del rapero**: su OVR, foto (de fondo o en diez pieles, una con la forma del logo de la crew), nombre, sus cifras (las seis de la Temporada y hasta dos más de otras 8), rol, rango,
   país y desde cuándo está.
 - **De la crew**: logo, nombre, sigla, frase, sus cifras (16 para elegir), tier, puesto, semanas unidas, países, fundación, la figura, el
   Líder y los compañeros.
@@ -117,11 +117,15 @@ Si una forma no deja lugar para el nombre de costado, `acomodar()` lo acuesta.
 
 ## La crítica del remake (27/12/2026)
 
-- **La crew primero** en ocho de las quince: Portada, Entrada, Mural, Con los compañeros, El número manda y las tres del remake.
-- **Las cifras no van siempre en la fila de abajo**: siete plantillas las llevan en columna, de a dos, de a tres o a lo ancho.
+- **La crew primero** en siete de las quince: Pared pintada, El número manda, Mural, Mitad y mitad y las tres del remake.
+- **Las cifras no van siempre en la fila de abajo**: cinco plantillas las llevan en columna, de a dos o de a tres.
 - **Con colores claros no hay velo borroso** (`esClara()`, `Papel()`): lavaba la foto y se veía como neblina. Va una placa de papel cortado.
-- `acomodar()` no encuentra lugar en 2 de las 225 combinaciones de plantilla y forma (Mural en diagonal y Con los compañeros en escudo):
+- `acomodar()` no encuentra lugar en 2 de las 225 combinaciones de plantilla y forma (Clásica y Con los compañeros, las dos en escudo):
   el editor lo dice y marca la pieza cortada.
+- **La segunda crítica** (27/12/2026, dos revisores por separado): la foto era chica, los nombres largos se partían mal («EL / RIMADOR
+  INTERNACIONAL»), las siglas medían 8 px y había bordes borrosos. Ahora hay foto Alta y Muy grande, los nombres se parten en dos líneas
+  parejas (`parte()`), una cifra muy larga se achica sola sin llevarse a las demás, las placas miden lo que mide su texto (`abraza()`) y
+  la foto «Se deshace en puntos» (`enPuntos()`) en vez de borrosa. «Hasta el borde» llega al filo de la tarjeta y la corta su forma.
 
 ## Al publicar
 
