@@ -7317,13 +7317,24 @@ export function cookieSesion(ses, segundos) {
   return `${COOKIE}=${ses}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${segundos}`;
 }
 
+/**
+ * 🔴 «NO HAY SESIÓN» NO ES «EL OBJETO NO CONTESTÓ» (27/12/2026). Las dos daban `null` acá, así que con el objeto caído
+ * todos los que tenían su sesión buena recibían 401: la página los mandaba a Discord otra vez, y al volver tampoco se
+ * podía abrir la sesión nueva. Ahora lo segundo es esta falla: `quienPide()` la contesta como 503, y las rutas que
+ * llaman a `sesionDe()` directo la dejan pasar hasta el `fetch` de worker.js, que hace lo mismo para todas.
+ */
+export class SesionCaida extends Error {
+  constructor() { super('el objeto no contestó por la sesión'); this.name = 'SesionCaida'; }
+}
+
+/** Lo que contestó el objeto; `{}` si dijo que no (404: no existe o venció; 400: mal escrita), y `null` si no contestó */
 async function alObjetoSesion(env, sub, cuerpo) {
   if (!env.AVISOS) return null;
   try {
     const r = await elObjeto(env).fetch('https://avisos/sesion/' + sub, {
       method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' },
     });
-    return r.ok ? await r.json() : null;
+    return r.ok ? await r.json() : r.status === 404 || r.status === 400 ? {} : null;
   } catch (e) {
     return null;
   }
@@ -7350,11 +7361,13 @@ export const sesionAlargada = (req) => ALARGADAS.has(req);
  * El Discord ID de la sesión de este pedido, o `''`. `alarga`: que además la renueve. ⚠️ Sólo lo pide `quienPide()`: sus
  * rutas (`/avisos/*`) son las que en Pages reponen la cookie. Si la alargara otra ruta, el objeto daría el día por hecho
  * y la cookie del navegador vencería igual.
+ * 🔴 Si el objeto no contesta tira `SesionCaida`: `''` es sólo «no hay sesión».
  */
 export async function sesionDe(env, req, alarga = false) {
   const ses = sesDe(req);
   if (!ses) return '';
   const r = await alObjetoSesion(env, 'quien', alarga === true ? { ses, alarga: 1 } : { ses });
+  if (!r && env.AVISOS) throw new SesionCaida();
   if (r && r.r === 1) ALARGADAS.add(req);
   return r && /^[0-9]{5,25}$/.test(String(r.quien || '')) ? String(r.quien) : '';
 }
@@ -7394,11 +7407,17 @@ export async function sesionFin(env, req) {
 /**
  * Quién pide: con un permiso de Discord recién traído (`token`), o con su
  * sesión. `{id}` o `{error, estado}`: 401 si hay que entrar con Discord, 503
- * si Discord no contesta (y entonces NO se manda a nadie a autorizar).
+ * si Discord no contesta (y entonces NO se manda a nadie a autorizar) o si el
+ * que no contesta es el objeto (`SesionCaida`): con el mismo `error`, que es
+ * el que la página ya sabe mostrar como «prueba de nuevo en un minuto».
  */
 export async function quienPide(req, env, d) {
   const t = String((d && d.token) || '');
-  const q = t ? await discordDe(t) : { id: await sesionDe(env, req, true) };
+  let q;
+  try { q = t ? await discordDe(t) : { id: await sesionDe(env, req, true) }; } catch (e) {
+    if (!(e instanceof SesionCaida)) throw e;
+    q = { error: 'ocupado' };
+  }
   // 🧾 con QUÉ pidió (23/11/2026): es la puerta de todo lo de la página con cuenta, así que alcanza con anotarlo acá
   if (q.id) { await anotarUso(env, q.id, 'web', accionWeb(req)); return { id: q.id }; }
   if (q.error === 'ocupado') return { error: 'discord_ocupado', estado: 503 };
@@ -9014,7 +9033,8 @@ export async function rutaAvisos(req, env, ruta) {
     const q = await quienPide(req, env, d);
     // 👤 sin cuenta, la pista vacía (la de la página es de quien no entró: todo con candado) — salvo que la página diga
     // que tiene cuenta (`cuenta`): ahí el 401 es el que hace que `conCuenta()` vuelva a pasar por Discord
-    if (!q.id) return d.cuenta ? json({ error: q.error }, q.estado) : json({ ok: true, sin: true, plantilla: NUEVO_PISTA, caja: NUEVO_CAJA, verif: NUEVO_VERIF });
+    // 🔴 y si el objeto no contestó (503) tampoco: tiene sesión, no es alguien sin cuenta
+    if (!q.id) return d.cuenta || q.estado === 503 ? json({ error: q.error }, q.estado) : json({ ok: true, sin: true, plantilla: NUEVO_PISTA, caja: NUEVO_CAJA, verif: NUEVO_VERIF });
     let v = false;
     try { v = !!(await env.KV.get('d:' + q.id)); } catch (e) { v = false; }
     const hechos = (Array.isArray(d.hechos) ? d.hechos : []).filter((h) => typeof h === 'string' && /^[a-z:]{2,24}$/.test(h)).slice(0, 12);
@@ -9210,7 +9230,7 @@ export async function rutaAvisos(req, env, ruta) {
     if (ruta === '/avisos/pase-vivo' && !/^[A-Za-z0-9:_-]{1,60}$/.test(llave)) return json({ error: 'falta la llave' }, 400);
     // 🎟️ el sorteo se puede mirar sin cuenta (entonces no dice si entraste)
     const q = await quienPide(req, env, d);
-    if (!q.id && ruta !== '/avisos/sorteo') return json({ error: q.error }, q.estado);
+    if (!q.id && (ruta !== '/avisos/sorteo' || q.estado === 503)) return json({ error: q.error }, q.estado);
     // 🎭 elegir tu estilo de juego es de los verificados (va en tu carta): `d:` es el Miembro de DRA. El dueño, siempre
     if (ruta === '/avisos/juego-elige' && q.id !== DUENO && !claveValida(await env.KV.get('d:' + q.id))) {
       return json({ error: 'sin_verificar' }, 403);
@@ -13392,15 +13412,13 @@ export class Avisos {
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);
-          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q),
-            nueva: PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) }) }));
+          // 🔴 ya se cobró: si la racha no sale, se contesta igual que se cobró (ver `rachaMas()`)
+          const r = await this.siPuede('racha', () => this.rachaDe(q)) || {};
+          return json(Object.assign(r, { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error }, await this.rachaMas(q)));
         }
         const r = d.cobrar === 'dia' ? this.cobrarDia(q) : this.rachaDe(q);
-        // 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
-        // 🔎 `prob`: tu tarea de probador, y nada si no lo eres (bot/probadores.js)
-        // 🚪 `nueva`: si le toca la versión aparte de la página, y nada si no (bot/probadores.js, `veNueva()`)
-        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q),
-          nueva: PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) }) }));
+        const bien = await this.siPuede('bienvenida', () => this.bienvenidaDe(q));
+        return json(Object.assign(r, { bienvenida: bien === undefined ? null : bien }, await this.rachaMas(q)));
       }
       // 🔗 lo del Pase para los roles vinculados (worker.js, `cuentaRol()`): sólo el nivel
       if (ruta === '/rol-datos') return json(this.rolDatos(d));
@@ -20723,8 +20741,12 @@ export class Avisos {
     try { PRS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('presentate'); }
     try { POS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('postulaciones'); }
     try { TK.mudar(this, viejo, nuevo); } catch (e) { fallas.push('tickets'); }
-    // 🎁 y los drops de seguir nuestras redes (ver `mudar()` en bot/redes_premio.js)
-    try { RDP.mudar(this, viejo, nuevo); } catch (e) { fallas.push('redes_premio'); }
+    // 🎁 y sus Dragón Drops, los cerrados y los abiertos (27/12/2026: quien perdía su cuenta perdía también lo que tenía sin abrir).
+    // El mismo premio en las dos cuentas es uno: si en la vieja ya se abrió, el cerrado de la nueva sobra
+    try {
+      this.sql.exec('DELETE FROM drops WHERE quien = ? AND abierto = 0 AND origen IN (SELECT origen FROM drops WHERE quien = ? AND abierto = 1)', nuevo, viejo);
+      movidas.drops = this.sql.exec('UPDATE OR IGNORE drops SET quien = ? WHERE quien = ?', nuevo, viejo).rowsWritten || 0;
+    } catch (e) { fallas.push('drops'); }
     // 📬 y su buzón: lo que ya salió en Discord, si lo apagó y sus hilos (ver `mudar()` en bot/buzon.js)
     try { BZ.mudar(this, viejo, nuevo); } catch (e) { fallas.push('buzon'); }
     try { PAS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('pasos'); }
@@ -24536,7 +24558,33 @@ export class Avisos {
     const p = x.premios.find((y) => y[0] === hoy);
     if (!p || p[2]) return Object.assign(x, { error: p && p[2] ? 'ya' : 'no' });
     this.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', 'rdia:' + hoy + ':' + quien, quien, p[1], Date.now());
-    return Object.assign(this.rachaDe(quien), { cobrado: p[1] });
+    // ya está pagado: si no se puede volver a leer, va la de recién con el de hoy marcado como cobrado
+    p[2] = 1;
+    p[3] = 0;
+    let y = x;
+    try { y = this.rachaDe(quien); } catch (e) { y = x; }
+    return Object.assign(y, { cobrado: p[1] });
+  }
+
+  /** Lo que devuelve `f`, o `undefined` si falla: queda en `ultimo_error` (el Dashboard), pero no se lleva la respuesta */
+  async siPuede(cual, f) {
+    try { return await f(); } catch (e) {
+      try { this.guardar('ultimo_error', { t: Date.now(), ruta: '/racha ' + cual, error: String(e).slice(0, 200) }); } catch (e2) { /* sin rastro */ }
+      return undefined;
+    }
+  }
+
+  /**
+   * ➕ LO QUE VIAJA CON LA RACHA para ahorrar pedidos, cada uno por su cuenta (27/12/2026): una falla en lo de los
+   * probadores dejaba a todos sin racha, sin nivel y sin el lobby, y a quien tocaba «Cobrar» le decía «No se pudo» con los
+   * puntos ya sumados. Lo que falla no viaja, como cuando no te toca.
+   * 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
+   * 🔎 `prob`: tu tarea de probador, y nada si no lo eres (bot/probadores.js)
+   * 🚪 `nueva`: si le toca la versión aparte de la página, y nada si no (bot/probadores.js, `veNueva()`)
+   */
+  async rachaMas(q) {
+    return { lob: await this.siPuede('lob', () => LE.tuyo(this, q, Date.now(), DUENO)), prob: await this.siPuede('prob', () => PB.tuyo(this, q)),
+      nueva: await this.siPuede('nueva', () => PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) })) };
   }
 
   /**
@@ -24575,7 +24623,13 @@ export class Avisos {
     if (!b.hecha) return Object.assign(b, { error: 'falta' });
     const [monto] = BIENVENIDA[b.paso];
     this.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', 'bien:' + quien + ':' + (b.paso + 1), quien, monto, Date.now());
-    return Object.assign((await this.bienvenidaDe(quien)) || { terminada: true }, { cobrado: monto });
+    // ya está pagado: si no se puede volver a leer, va la de recién con ese paso cobrado
+    let y;
+    try { y = await this.bienvenidaDe(quien); } catch (e) {
+      b.pasos[b.paso][3] = 1;
+      y = b.paso + 1 < BIENVENIDA.length ? Object.assign(b, { paso: b.paso + 1, hecha: false, hoy: true }) : null;
+    }
+    return Object.assign(y || { terminada: true }, { cobrado: monto });
   }
 
   /**

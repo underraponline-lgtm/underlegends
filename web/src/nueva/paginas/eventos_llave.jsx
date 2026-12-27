@@ -36,28 +36,17 @@ function pedirUna(n, r2) {
   }
   return UNA[n];
 }
-// el equipo de cada evento (`staff:[{k, puesto}]`) viaja sólo en `/api/llaves`: se pide una vez, al abrir la primera llave.
-// Si no contesta (un 502, sin red) no se guarda: la próxima llave lo vuelve a pedir
-let TODAS = null;
-function pedirTodas() {
-  if (!TODAS) {
-    TODAS = fetch('/api/llaves', { headers: { accept: 'application/json' } })
-      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then((t) => (t && t.llaves) || t || {})
-      .catch(() => { TODAS = null; return null; });
-  }
-  return TODAS;
-}
+// el equipo del evento (`staff:[{k, puesto}]`) viaja en el archivo de la propia llave, que ya se bajó para dibujarla
 /** El equipo de la llave `n`: `[{k, puesto}]`, o `null` si no hay (o todavía no llegó) */
-export function useEquipo(n) {
+export function useEquipo(n, r2) {
   const [s, setS] = useState(null);
   useEffect(() => {
     setS(null);
     if (n == null || !/^\d+$/.test(String(n))) return undefined;
     let vivo = true;
-    pedirTodas().then((t) => { const x = t && t[n] && t[n].staff; if (vivo && Array.isArray(x) && x.length) setS(x); });
+    pedirUna(n, r2).then((l) => { const x = l && l.staff; if (vivo && Array.isArray(x) && x.length) setS(x); });
     return () => { vivo = false; };
-  }, [n]);
+  }, [n, r2]);
   return s;
 }
 /** La llave `n`: la del payload o la bajada. `undefined` mientras llega, `null` si no existe, `'error'` si no se pudo bajar */
@@ -140,7 +129,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
   const llRef = useRef(null);
   const antes = useRef(null);
   const [L, otraVez] = useLlave(liga, n);
-  const equipo = useEquipo(n);
+  const equipo = useEquipo(n, liga.d.r2);
   const lista = n != null && /^\d+$/.test(String(n));
   const G = useGrabados(lista ? n : '', quienId());
   const F = useMemo(() => filasDe(G, n), [G, n]);

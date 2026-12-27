@@ -8,27 +8,50 @@ import { useEffect, useState } from 'react';
 
 const W = typeof window !== 'undefined' ? window : {};
 
-let pidiendo = null;
+// 🔁 SI EL SERVIDOR TROPIEZA, SE VUELVE A PEDIR SOLA (27/12/2026): con una sola falla te quedabas sin racha hasta recargar.
+// Sólo ante un 5xx o un corte de red, tres veces y no más; un 401 es que no hay sesión, y volver a pedir no la trae.
+// `turno`: si mientras espera cambias de cuenta o cobras, lo que estaba en camino ya no vale
+const ESPERAS = [3000, 8000, 20000];
+let pidiendo = null, turno = 0, deQuien = '', RACHA_DE = '';
+const yoId = () => String((W.DC && W.DC.id) || '');
+const avisar = () => { try { W.dispatchEvent(new Event('lg:racha')); } catch (e) { /* sin aviso */ } };
+
+async function leerRacha(mio) {
+  for (let i = 0; ; i++) {
+    let r = null;
+    try {
+      r = await fetch('/api/avisos/racha', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+      if (r.ok) return await r.json();
+    } catch (e) { r = null; }
+    if (mio !== turno || i >= ESPERAS.length || (r && r.status < 500)) return null;
+    // la de otra cuenta no se queda a la vista mientras se espera
+    if (W.RACHA && RACHA_DE !== deQuien) { W.RACHA = undefined; avisar(); }
+    await new Promise((f) => setTimeout(f, ESPERAS[i]));
+    if (mio !== turno || yoId() !== deQuien) return null;
+  }
+}
+
 /** Tu racha y tu nivel (`W.RACHA`), o `null` si no entraste. Avisa `lg:racha` cuando llega */
 export function pedirRacha() {
-  if (pidiendo) return pidiendo;
-  pidiendo = fetch('/api/avisos/racha', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null)
-    .then((d) => {
-      W.RACHA = d && d.racha && d.nivel ? d : null;
-      // 🚪 si a esta cuenta le toca la página nueva: la marca que lee el primer script de la página (web/montar.py)
-      try {
-        const id = W.DC && W.DC.id;
-        if (d && d.racha && id) {
-          if (d.nueva) localStorage.setItem('lg:nueva', JSON.stringify({ id: String(id), t: Date.now() }));
-          else localStorage.removeItem('lg:nueva');
-        }
-      } catch (e) { /* sin almacenamiento */ }
-      pidiendo = null;
-      try { W.dispatchEvent(new Event('lg:racha')); } catch (e) { /* sin aviso */ }
-      return W.RACHA;
-    });
+  if (pidiendo && deQuien === yoId()) return pidiendo;
+  deQuien = yoId();
+  const mio = ++turno;
+  pidiendo = leerRacha(mio).then((d) => {
+    if (mio !== turno) return W.RACHA;
+    W.RACHA = d && d.racha && d.nivel ? d : null;
+    RACHA_DE = deQuien;
+    // 🚪 si a esta cuenta le toca la página nueva: la marca que lee el primer script de la página (web/montar.py)
+    try {
+      const id = W.DC && W.DC.id;
+      if (d && d.racha && id) {
+        if (d.nueva) localStorage.setItem('lg:nueva', JSON.stringify({ id: String(id), t: Date.now() }));
+        else localStorage.removeItem('lg:nueva');
+      }
+    } catch (e) { /* sin almacenamiento */ }
+    pidiendo = null;
+    avisar();
+    return W.RACHA;
+  });
   return pidiendo;
 }
 
@@ -39,7 +62,11 @@ export async function cobrarRacha(que) {
   const d = await r.json().catch(() => null);
   if (d && d.racha && d.nivel) {
     W.RACHA = d;
-    try { W.dispatchEvent(new Event('lg:racha')); } catch (e) { /* sin aviso */ }
+    // lo que estuviera pidiéndose es de antes de cobrar
+    turno++;
+    pidiendo = null;
+    RACHA_DE = yoId();
+    avisar();
     // el saldo de tu barra se actualiza (avisa `lg:precios`)
     if (typeof W.pedirBilletera === 'function') { try { W.pedirBilletera(); } catch (e) { /* sin saldo */ } }
   }

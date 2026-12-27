@@ -338,16 +338,37 @@ function frescoPermitido(ruta) {
   return true;
 }
 
-async function delBorde(ctx, url, ttl, pedir, cab, fresco) {
+// 🛟 LA ÚLTIMA COPIA BUENA (27/12/2026): con `buena`, cada 200 se guarda además un día, en otra clave que un error nunca
+// pisa, y sale esa cuando lo que hay es un 5xx (o no hubo respuesta). Un tropiezo de KV dejaba a todos en «No pude cargar
+// los datos» los 15 s que el borde guarda el error, aunque un minuto antes hubiera una copia buena. Va con `x-lg-vieja: 1`
+// y `no-store`: el navegador vuelve a preguntar enseguida.
+// ⚠️ SÓLO PARA LO PÚBLICO QUE HACE FALTA PARA ABRIR (`/api/lobby` y `BUENAS`). Nunca para algo con sesión, ni para lo que
+// cambia al minuto (`/api/ahora`): ahí una copia de ayer sería mentira
+const BUENA_S = 86400;
+const BUENAS = new Set(['/api/perfiles', '/api/muro', '/api/caras']);
+async function laBuena(url, cab) {
+  try {
+    const b = await caches.default.match(new Request(url.origin + '/__buena' + url.pathname, { method: 'GET' }));
+    return b ? new Response(b.body, { status: 200, headers: { ...cab, 'cache-control': 'no-store', 'x-lg-vieja': '1' } }) : null;
+  } catch (e) { return null; }
+}
+
+async function delBorde(ctx, url, ttl, pedir, cab, fresco, buena = false) {
   const clave = new Request(url.origin + '/__borde' + url.pathname, { method: 'GET' });
   if (!fresco) {
     try {
       const hay = await caches.default.match(clave);
+      const b = hay && buena && hay.status >= 500 ? await laBuena(url, cab) : null;
+      if (b) return b;
       if (hay) return new Response(hay.body, { status: hay.status, headers: hay.status === 200 ? cab : { ...cab, 'cache-control': 'no-store' } });
     } catch (e) { /* sin caché: se pide */ }
   }
-  const r = await pedir();
-  const cuerpo = await r.arrayBuffer();
+  let r, cuerpo;
+  try { r = await pedir(); cuerpo = await r.arrayBuffer(); } catch (e) {
+    if (!buena) throw e;
+    r = new Response(null, { status: 502 });
+    cuerpo = '{"error":"red"}';
+  }
   // 🔴 UN ERROR DEL WORKER TAMBIÉN SE GUARDA, 15 s (10/11/2026): en la caída del 09/11 cada pestaña siguió preguntando a
   // su ritmo y cada pregunta llegaba al Worker (los 100.000 pedidos del día son de todo: el bot de Discord también).
   // Así, mientras algo está caído, cada ciudad pregunta una vez cada 15 s por ruta; la página se queda con lo que tenía.
@@ -360,6 +381,15 @@ async function delBorde(ctx, url, ttl, pedir, cab, fresco) {
       if (ctx && ctx.waitUntil) ctx.waitUntil(guarda.catch(() => {})); else await guarda.catch(() => {});
     } catch (e) { /* sin caché: sale igual */ }
   }
+  if (buena && r.status === 200) {
+    try {
+      const guarda = caches.default.put(new Request(url.origin + '/__buena' + url.pathname, { method: 'GET' }),
+        new Response(cuerpo, { status: 200, headers: { ...cab, 'cache-control': `public, max-age=${BUENA_S}` } }));
+      if (ctx && ctx.waitUntil) ctx.waitUntil(guarda.catch(() => {})); else await guarda.catch(() => {});
+    } catch (e) { /* sin caché: sale igual */ }
+  }
+  const b = buena && r.status >= 500 ? await laBuena(url, cab) : null;
+  if (b) return b;
   return new Response(cuerpo, { status: r.status, headers: r.status === 200 ? cab : { ...cab, 'cache-control': 'no-store' } });
 }
 
@@ -1449,7 +1479,7 @@ export default {
       // ganancia —la segunda visita sigue siendo instantánea— y deja de
       // mostrar un mundo de hace diez minutos.
       return delBorde(ctx, url, 60, pedir, { 'content-type': 'application/json; charset=utf-8', ...SEGURO,
-        'cache-control': 'public, max-age=60, stale-while-revalidate=120' }, false);
+        'cache-control': 'public, max-age=60, stale-while-revalidate=120' }, false, true);
     }
 
     // 🔑 LOS PERFILES, por el mismo camino que el lobby: el Worker los lee
@@ -1483,7 +1513,8 @@ export default {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       // ⚡ por el borde de verdad: ver `delBorde()`
       return delBorde(ctx, url, 60, () => fetch(ORIGEN + url.pathname.slice(4), { method: 'GET', headers: { accept: 'application/json' } }),
-        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60, stale-while-revalidate=120' }, false);
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60, stale-while-revalidate=120' }, false,
+        BUENAS.has(url.pathname));
     }
 
     // 🧑 LAS CARAS DE QUIENES QUEDAN FUERA DE LA TABLA (29/11/2026): eran `avs` del lobby, y se fueron a su ruta porque el
@@ -1494,7 +1525,7 @@ export default {
     if (url.pathname === '/api/caras') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       return delBorde(ctx, url, 600, () => fetch(ORIGEN + '/caras', { method: 'GET', headers: { accept: 'application/json' } }),
-        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=600' }, false);
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=600' }, false, BUENAS.has(url.pathname));
     }
 
     // `/lobby` era la ruta de antes. Se conserva como redirección: es la

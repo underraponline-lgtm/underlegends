@@ -364,7 +364,10 @@ export async function ruta(req, env, sesionDe, esCiclo = false) {
   if (req.method !== 'GET') return json({ error: 'método' }, 405);
   if (!env.KV) return json({ error: 'sin KV' }, 503);
   const ahora = Date.now();
-  const quien = sesionDe ? await sesionDe(env, req) : '';
+  // 🔴 el mapa sale de KV y es de todos: si el objeto no contesta por la sesión (`SesionCaida`), va igual, como cuando no
+  // contesta por el Premium. Con `cuenta` en sí —trajo su sesión— y sin guardarse, para que no quede como «sin cuenta»
+  let quien = '', caida = false;
+  try { quien = sesionDe ? await sesionDe(env, req) : ''; } catch (e) { caida = true; }
   let premium = false;
   if (quien && env.AVISOS) {
     try {
@@ -375,6 +378,6 @@ export async function ruta(req, env, sesionDe, esCiclo = false) {
   }
   const d = await leer(env, ahora);
   const R = recortar(d || {}, premium, ahora, geoDe(req.headers.get('x-lg-geo'), req.headers.get('x-lg-pais')));
-  R.cuenta = !!quien;
-  return json(R, 200, quien ? 'private, no-store' : 'public, max-age=300');
+  R.cuenta = !!quien || caida;
+  return json(R, 200, R.cuenta ? 'private, no-store' : 'public, max-age=300');
 }

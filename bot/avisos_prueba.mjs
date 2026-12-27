@@ -3866,6 +3866,35 @@ const ok = (cond, que, det) => {
     ok(rd.premios.length === 7 && hoyP && hoyP[3] === 1 && c1.cobrado === hoyP[1] && c2.error === 'ya' && dias.length === 1
       && A.RACHA_DIA.includes(hoyP[1]),
     'el premio de hoy de la racha: se cobra una vez, y es el de ese día de la semana', JSON.stringify([hoyP, c1.cobrado, c2.error]));
+    // 🔴 LO QUE VIAJA CON LA RACHA NO SE LA LLEVA (27/12/2026): con las tablas de los probadores rotas, todos recibían 500, y
+    // quien cobraba leía «No se pudo» con los puntos ya sumados. Cada agregado va por su cuenta (`rachaMas()`)
+    {
+      const pide = async (quien, cobrar) => { const r = await o.fetch(new Request('https://avisos/racha', { method: 'POST', body: JSON.stringify({ quien, cobrar }) })); return { s: r.status, j: await r.json() }; };
+      const LUZ = '555555555555555551', SOL = '555555555555555552', MAR = '555555555555555553', err = o.leer('ultimo_error');
+      for (const x of [LUZ, SOL, MAR]) sql.exec('INSERT INTO activo (quien, dia) VALUES (?, ?)', x, hace(0));
+      const suma = (x) => tienda(x).reduce((n, y) => n + y.monto, 0);
+      const sana = await pide(LUZ);
+      sql.exec('ALTER TABLE prob_gente RENAME TO prob_gente_rota');
+      const rota = await pide(LUZ), dia = await pide(LUZ, 'dia'), bien = await pide(SOL, 'bienvenida'), rastro = o.leer('ultimo_error');
+      sql.exec('ALTER TABLE prob_gente_rota RENAME TO prob_gente');
+      ok(sana.s === 200 && rota.s === 200 && JSON.stringify(rota.j) === JSON.stringify(sana.j) && /^\/racha /.test(rastro && rastro.ruta),
+        'con lo de los probadores roto, la racha sale igual que sana, y la falla queda anotada', JSON.stringify([rota.s, rota.j.error, rastro]));
+      ok(dia.s === 200 && dia.j.cobrado > 0 && !dia.j.error && dia.j.racha && dia.j.cobrado === suma(LUZ) && bien.s === 200 && bien.j.cobrado === 200 && bien.j.racha && suma(SOL) === 200,
+        '… y lo que se cobró se contesta cobrado, en el día y en la bienvenida', JSON.stringify([dia.s, dia.j.cobrado, suma(LUZ), bien.s, bien.j.cobrado, suma(SOL)]));
+      // y si lo que falla es volver a leer la racha después de pagar
+      const de = o.rachaDe.bind(o);
+      let n = 0;
+      o.rachaDe = (x) => { if (++n > 1) throw new Error('tropiezo'); return de(x); };
+      const d2 = await pide(MAR, 'dia');
+      n = 9;
+      const b2 = await pide(MAR, 'bienvenida');
+      delete o.rachaDe;
+      const hoyM = (d2.j.premios || []).find((x) => x[0] === d2.j.hoy) || [];
+      ok(d2.s === 200 && d2.j.cobrado > 0 && hoyM[2] === 1 && hoyM[3] === 0 && b2.s === 200 && b2.j.cobrado === 200 && suma(MAR) === d2.j.cobrado + 200
+        && (await pide(MAR, 'dia')).j.error === 'ya', 'si después de pagar no se puede leer la racha, igual dice cobrado, y no se paga dos veces',
+      JSON.stringify([d2.s, d2.j.cobrado, hoyM, b2.s, b2.j.cobrado, suma(MAR)]));
+      o.guardar('ultimo_error', err);
+    }
     // 🌱 la bienvenida: alguien que entró por primera vez hoy, un paso por día, y cada uno pide lo suyo
     const NUEVO = '555555555555555555';
     sql.exec('INSERT INTO activo (quien, dia) VALUES (?, ?)', NUEVO, hace(0));
@@ -3919,7 +3948,12 @@ const ok = (cond, que, det) => {
     o.xpVio(NUEVA, 'sigue', 'konan');
     sql.exec('INSERT INTO sigue (quien, a, t) VALUES (?, ?, ?)', VIEJA, 'oasis', Date.now());
     sql.exec("INSERT INTO sesiones (h, quien, t, vence) VALUES ('hv', ?, ?, ?)", VIEJA, Date.now(), Date.now() + 864e5);
+    // 🎁 lo que tenía sin abrir también viaja, y un premio que ya abrió no sale dos veces
+    const drop = (q, or, ab) => o.sql.exec("INSERT INTO drops (quien, origen, min, t, abierto) VALUES (?, ?, 0, 1, ?)", q, or, ab);
+    drop(VIEJA, 'dra:x1', 0); drop(VIEJA, 'dra:x2', 1); drop(NUEVA, 'dra:x2', 0);
     const mu = await o.mudarCuenta({ viejo: VIEJA, nuevo: NUEVA });
+    const dm = o.sql.exec("SELECT origen, abierto FROM drops WHERE quien = ? AND origen LIKE 'dra:x%' ORDER BY origen", NUEVA).toArray().map((x) => x.origen + x.abierto).join();
+    ok(dm === 'dra:x10,dra:x21', 'los Dragón Drops se mudan con la cuenta, sin repetir ninguno', dm);
     const de = (t, q) => sql.exec(`SELECT COUNT(*) AS n FROM ${t} WHERE quien = ?`, q).toArray()[0].n;
     ok(mu.ok && de('tienda', VIEJA) === 0 && de('tienda', NUEVA) >= 1 && de('xp_log', VIEJA) === 0 && de('xp_log', NUEVA) >= 1
       && de('sigue', NUEVA) >= 1 && de('sesiones', VIEJA) === 0 && o.pedidosEstados({ estados: { [p1.id]: { ok: true } } }).n === 1,
