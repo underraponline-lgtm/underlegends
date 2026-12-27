@@ -15,18 +15,18 @@
 .ct-pieza.ct-si{border:3px solid var(--ct-v)}
 .ct-pieza.ct-va{cursor:grabbing;z-index:3;background:rgba(41,178,152,.3)}
 .ct-pieza.ct-cambia{border:3px solid var(--ct-m);background:rgba(228,19,115,.34)}
-.ct-pieza.ct-espera{border:2px dashed var(--ct-m)}
-.ct-pieza.ct-mal{border:3px solid #ff5a4d}
-.ct-cae{position:absolute;border:3px solid var(--ct-v);pointer-events:none}
+.ct-pieza.ct-espera{border:2px dashed var(--ct-m);background:rgba(228,19,115,.16)}
+.ct-hueco{display:grid;place-items:center;border:2px dashed rgba(246,246,246,.6);background:rgba(3,3,4,.45);color:var(--ct-b);font:900 22px/1 Archivo,sans-serif;cursor:pointer}
+.ct-grupo{display:grid;gap:8px}
+.ct-grupo .ct-porque{font-weight:500}
+.ct-nota{margin:0;padding:10px 12px;border:2px solid var(--ct-b);font-weight:600}
+.ct-grupo p{margin:0;font-weight:800}
 .ct-aviso{min-height:22px;margin:0;font-weight:700;text-align:center}
 .ct-fila{display:flex;flex-wrap:wrap;gap:8px}
 .ct-nombre{margin:0;font:900 26px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
 .ct-herr{background:var(--ct-c);color:var(--ct-t);padding:14px;display:grid;gap:12px}
 .ct-herr button[aria-pressed=true]{background:var(--ct-t);color:var(--ct-b);border-color:var(--ct-t)}
 .ct .ct-cam{background:var(--ct-m);border-color:var(--ct-m);color:#fff}
-.ct-herr button.ct-cam[aria-pressed=true]{background:#fff;border-color:var(--ct-m);color:#8f0a47}
-.ct-flechas{display:grid;grid-template-columns:repeat(4,44px);gap:6px}
-.ct-flechas button{padding:0;font-size:20px}
 .ct-tit{margin:0 0 10px;font:900 30px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
 .ct-panel{display:grid;gap:26px}
 .ct-pest{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
@@ -37,6 +37,7 @@
 .ct-op svg{width:100%;height:auto;display:block}
 .ct-op small{font:600 12px/1.25 Archivo,sans-serif;opacity:.8}
 .ct-color{display:flex;align-items:center;gap:10px;font-weight:700}
+.ct-herr .ct-frase{background:#fff;color:var(--ct-t);border-color:var(--ct-t)}
 .ct-color input{width:52px;height:44px;padding:0;border:2px solid var(--ct-b);background:none}
 .ct-pal{display:flex;gap:0;height:26px}
 .ct-pal i{flex:1}

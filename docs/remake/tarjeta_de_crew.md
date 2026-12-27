@@ -38,9 +38,9 @@ su nombre y sus cifras. Lo guardado no nombra a nadie: quién es lo dice `de`. M
 silueta de la Liga. Un dato que la persona no tiene (su letra, su país) no se dibuja. La foto pide el tamaño más grande que haya, y
 nunca se estira.
 
-El Líder elige entre 15 plantillas, 14 paletas (y cinco colores libres), 15 formas, 8 escenas, 17 fondos, textura y su fuerza, 19 marcos,
-11 letras y sus efectos; qué piezas van, su tamaño, su lado, su piel, su color y su inclinación; y **dónde va cada una**: es una cuadrícula
-de 12 por 16.
+El Líder elige entre 15 plantillas, 14 paletas (y cuatro que salen del color de su crew), 15 formas, 8 escenas, 17 fondos, textura y su
+fuerza, 19 marcos, 11 letras y sus efectos. **Dónde va cada pieza lo dice la plantilla** (Dlx, 27/12/2026: *«que sigan nuestra plantilla,
+pero no del todo, sino que pueden intercambiar»*): la mitad está decidida y la otra mitad es suya.
 
 - **Del rapero**: su OVR, foto (de fondo o en diez pieles, una con la forma del logo de la crew), nombre, sus cifras (las seis de la Temporada y hasta dos más de otras 8), rol, rango,
   país y desde cuándo está.
@@ -56,21 +56,34 @@ así que ahí no sale ni «desde cuándo está» ni la fundación.
 condensada, el logo en círculo con aro grueso, placas de papel y de cinta. La foto de cada escena la trae la página: `foto={(cual) => url}`.
 Si una escena nueva entra, va con su parte más clara medida (`ESCENAS`): con eso se sabe si la letra se lee.
 
-### Elegir, mover e intercambiar
+### La plantilla manda, y se intercambia
 
-- **«Así le queda a»**: el Líder mira el modelo con cualquiera de su crew, porque es de todos.
-- **Tocar** una pieza la elige. **Arrastrarla** la mueve; soltada encima de otra, **cambian de lugar**, y lo del medio se corre lo justo.
-- **Sin arrastrar** se puede todo: «Cambiar de lugar con otra» y se toca la segunda, o las flechas. Con teclado, Tab y las flechas.
-- Cambiar la forma acomoda las piezas sola. Nunca queda una encima de otra, ni cortada, ni tapando la cara.
+**No se guardan posiciones.** Se guarda la plantilla y lo que el Líder eligió en ella, y `armar()` calcula dónde va todo. Lo que llegue con
+posiciones, tamaños o cifras puestas a mano se ignora. Lo que se puede elegir:
 
-`useCarta(inicial, mia.meritos)` lo resuelve: `carta`, `elegida`, `tocar`, `cambiando`, `pedirCambio`, `soltar`, `empujar`, `intercambiar`,
-`poner`, `sacar`, `alinear`, `vestir`, `cifras`, `cambiar`, `ponerDe`, `plantilla`, `alAzar`, `deshacer`, `rehacer`, `aviso` (lo que pasó, en
-palabras: hay que mostrarlo) y qué está mal (`problemas`, `noSeLee`, `cerradas`, `lista`). Para mostrar un catálogo con lo cerrado y lo
-que falta: `opciones('efecto', mia.meritos)`. Lo próximo que se abre: `proximo(mia.meritos)`.
+- **Cambiar dos de lugar**, si la plantilla las deja: el lugar guarda su tamaño y su placa, y la que entra se viste como la que salió.
+- **Pasar una parte al otro lado** (la foto con lo que la acompaña, o la columna de cifras).
+- **Llenar los lugares libres** con lo que se lee ahí: rol, rango, país, sigla, puesto, la frase… Lo que no cabe con letra legible no se ofrece.
+- **De qué lado van los estilos de juego**: derecha o izquierda, siempre a la altura de la Temporada.
+- **Cómo va puesta cada pieza**, con hasta dos placas además de las que trae la plantilla.
 
-- Las piezas cerradas se pueden probar en el borrador, y no se pueden mandar.
-- El contraste se valida contra los colores del fondo, no contra la textura ni el efecto: un efecto fuerte no puede ir encima de
-  las cifras.
+**Una elección cierra otras, y la página dice cuál y por qué** (`ladoCerrado()`, `avisoDe()`):
+
+- Una columna angosta de cifras, o el nombre de costado, cierra ese lado para los estilos. Si esa parte pasa al otro lado, los estilos se
+  van solos al contrario y sale el aviso.
+- Una escena tapa el fondo (elegir un fondo quita la escena) y deja la textura suave.
+- La línea de corte es sólo de la plantilla Entrada.
+
+**Las ideas** (`sugerencias(carta, méritos, tanda)`): seis maneras de armarla desde la que tiene, con su plantilla y sus colores. Cada una
+junta escena o fondo, textura, marco y letra que ya se probaron juntos, con un cambio de lugar, y sólo usa lo que la crew ya abrió. Un
+conjunto nuevo se agrega en `CONJUNTOS`.
+
+La prueba arma las 352 maneras de ordenar las quince plantillas en las quince formas, y ninguna encima, corta o tapa la cara.
+
+`useCarta(inicial, mia.meritos)` lo resuelve: `carta`, `elegida` (una pieza o un hueco, `h0`), `cambia` (con cuáles puede cambiar), `elegir`,
+`intercambiar`, `darVuelta`, `estilosA`, `huecos`, `llenar`, `vestir`, `frase`, `cambiar`, `ponerDe`, `plantilla`, `alAzar`, `deshacer`,
+`rehacer`, `aviso` (lo que pasó, en palabras: hay que mostrarlo) y qué está mal (`noSeLee`, `cerradas`, `lista`). Para mostrar un catálogo
+con lo cerrado y lo que falta: `opciones('efecto', mia.meritos)`. Lo próximo que se abre: `proximo(mia.meritos)`.
 
 ## Lo que manda la página
 
@@ -120,8 +133,6 @@ Si una forma no deja lugar para el nombre de costado, `acomodar()` lo acuesta.
 - **La crew primero** en siete de las quince: Pared pintada, El número manda, Mural, Mitad y mitad y las tres del remake.
 - **Las cifras no van siempre en la fila de abajo**: cinco plantillas las llevan en columna, de a dos o de a tres.
 - **Con colores claros no hay velo borroso** (`esClara()`, `Papel()`): lavaba la foto y se veía como neblina. Va una placa de papel cortado.
-- `acomodar()` no encuentra lugar en 2 de las 225 combinaciones de plantilla y forma (Clásica y Con los compañeros, las dos en escudo):
-  el editor lo dice y marca la pieza cortada.
 - **La segunda crítica** (27/12/2026, dos revisores por separado): la foto era chica, los nombres largos se partían mal («EL / RIMADOR
   INTERNACIONAL»), las siglas medían 8 px y había bordes borrosos. Ahora hay foto Alta y Muy grande, los nombres se parten en dos líneas
   parejas (`parte()`), una cifra muy larga se achica sola sin llevarse a las demás, las placas miden lo que mide su texto (`abraza()`) y

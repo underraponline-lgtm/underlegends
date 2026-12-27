@@ -6,17 +6,20 @@
 //
 // 🧩 27/12/2026, Dlx: «que dan más opciones, más variedad… que combinen con la estética de los clubs… que los líderes puedan
 // seleccionar y mover las cosas, o intercambiar lugares». Las escenas, la letra condensada, las placas de papel y de cinta y
-// el logo en círculo son el idioma de la página de Crews del remake; `soltar()`, `empujar()` e `intercambiar()`, el mover.
+// el logo en círculo son el idioma de la página de Crews del remake.
 //
 // 🧑 ES LA TARJETA DE CADA RAPERO, NO LA DE LA CREW (27/12/2026, Dlx: «que aparezca el perfil del usuario, así como las demás
 // tarjetas, y aparezca información de la crew, pero sea la cara del usuario y así demuestra que es participante»). El Líder
 // diseña UN modelo y a cada miembro le sale con su foto, su nombre y sus cifras. Lo guardado no nombra a nadie: quién es lo
 // dice quien la dibuja. Los compañeros (`gente`) son una pieza que se puede poner o no.
 //
-// CÓMO ES: la tarjeta es una cuadrícula de 12 columnas por 16 filas y cada pieza —la foto, el nombre, el logo, las cifras…—
-// va donde el Líder la ponga, en el tamaño que elija. Tres reglas de forma, y nada más: ninguna pieza encima de otra, ninguna
-// cortada por la silueta y ninguna tapando la cara. La foto, el OVR y el nombre del rapero, y el logo y el nombre de la crew,
-// van siempre: sin ellos no se sabe de quién es ni de qué crew.
+// 🧱 LA PLANTILLA MANDA (27/12/2026, Dlx: «a menos que nosotros pongamos restricciones de cómo pueden ir las cosas, pero dar
+// personalidad… que sigan como nuestra plantilla, pero no del todo, sino que pueden intercambiar»). Hasta ese día cada pieza iba
+// en cualquier lado y en cualquier tamaño, y cumpliendo las reglas igual se podía desarmar el diseño. Ahora cada plantilla dice sus
+// LUGARES y qué se puede cambiar en ella: `turnos` (piezas que se cambian de lugar), `pila` (renglones que cambian de orden),
+// `bandas` (partes que se dan vuelta) y `huecos` (lugares chicos donde el Líder elige qué va). ⚠️ Lo guardado son esas
+// ELECCIONES, nunca una posición: dónde queda cada pieza lo calcula `armar()`, acá y en el servidor. Así ninguna tarjeta puede
+// quedar desarmada, y si mañana se retoca una plantilla, las que ya la usan se acomodan solas.
 //
 // 🎴 ES LA TEMPORADA, EN EDICIÓN CREW (27/12/2026, acordado con el remake y el chat General): misma medida (300 × 438) y el
 // mismo OVR, que sale de `datos/temporada_pool.json` y acá no se vuelve a calcular. La edición no regala la tarjeta: la tiene
@@ -43,7 +46,6 @@ export const PLAZO_MS = 7 * 86400000;
 /** Cada cuánto se puede cambiar una tarjeta ya aprobada: como el nombre. Un pedido de arreglo no lo gasta. */
 export const CAMBIO_MS = 30 * 86400000;
 export const FRASE_MAX = 60;
-export const CIFRAS_MAX = 6;
 
 // ── las siluetas: polígonos en 300 × 438 (la medida de la Temporada), para poder medir si una pieza se corta ──
 export const SILUETAS = {
@@ -87,16 +89,16 @@ export const PIEZAS = {
   logo: { c: [3, 3], m: [5, 5], g: [8, 7], x: [12, 9], fondo: [12, 16] },
   nombre: { c: [6, 1], b: [6, 2], m: [8, 2], g: [12, 2], x: [12, 3], v: [4, 14] }, // `v`: de costado, de abajo hacia arriba
   hola: { c: [6, 1], m: [12, 1] },
-  sigla: { c: [3, 1], m: [4, 2], g: [8, 4] },
+  sigla: { c: [3, 1], b: [3, 2], m: [4, 2], g: [8, 4] },
   frase: { c: [6, 2], m: [8, 2], g: [12, 2] },
   gente: { c: [6, 2], m: [12, 2], l: [12, 3], g: [12, 4] },
-  tier: { c: [3, 2], m: [4, 2], g: [6, 2] },
+  tier: { m: [4, 2], g: [6, 2] },
   puesto: { c: [3, 2], m: [4, 3], g: [6, 4] },
   figura: { c: [6, 2], m: [6, 3], g: [12, 3] },
   lider: { c: [6, 2], m: [6, 3], g: [12, 3] },
   banderas: { c: [4, 1], m: [6, 1], g: [12, 2] },
   racha: { c: [4, 1], m: [6, 1], g: [12, 2] },
-  fundada: { c: [4, 1], m: [6, 1] },
+  fundada: { m: [6, 1] },
   cifras: null, // su tamaño sale de cuántas son y de su forma: `tamano()`
 };
 export const NOMBRE_PIEZA = { foto: 'Su foto', ovr: 'Su OVR', rapero: 'Su nombre', suyas: 'Sus cifras', rol: 'Su rol', rango: 'Su rango', pais: 'Su país', desde: 'Desde cuándo está',
@@ -105,12 +107,10 @@ export const NOMBRE_PIEZA = { foto: 'Su foto', ovr: 'Su OVR', rapero: 'Su nombre
 /** Las piezas que cambian con cada rapero: las demás salen iguales para toda la crew. */
 export const DEL_RAPERO = ['foto', 'ovr', 'rapero', 'suyas', 'rol', 'rango', 'pais', 'desde'];
 export const OBLIGATORIAS = ['foto', 'ovr', 'rapero', 'suyas', 'logo', 'nombre'];
-/** 🔢 LAS SEIS DE LA TEMPORADA, con sus mismas siglas y en su orden (27/12/2026, Dlx: «al menos necesitamos eso»): van siempre. El
- *  Líder elige dónde y en qué forma, y puede sumar hasta dos más de `SUYAS`. */
+/** 🔢 LAS SEIS DE LA TEMPORADA, con sus mismas siglas y en su orden (27/12/2026, Dlx: «al menos necesitamos eso»): van siempre, en la
+ *  forma que dice la plantilla. */
 export const SEIS = ['puntos', 'eventos', 'podios', 'misiones', 'racha', 'mw'];
-export const SUYAS_MAX = 8;
 export const ROL_CARTA = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' };
-export const LADOS = ['izq', 'centro', 'der'];
 /** Cómo va puesta cada pieza: la letra suelta o sobre una placa. El logo tiene las suyas. La letra de una placa la pone
  *  `sobre()`, así se lee siempre. */
 export const PIELES = { suelta: 'Suelta', papel: 'Papel', bloque: 'Bloque', cinta: 'Cinta', linea: 'Subrayada', caja: 'Caja', pleno: 'De lado a lado' };
@@ -119,7 +119,6 @@ export const PIELES_FOTO = { suelta: 'Entera', borde: 'Hasta el borde', fundida:
 export const pielesDe = (que) => (que === 'logo' ? PIELES_LOGO : que === 'foto' ? PIELES_FOTO : que === 'pais' ? { suelta: 'Suelta' } : que === 'tier' ? { suelta: 'Suelta' } : PIELES);
 /** De qué color va: el de la letra o el del acento, que son los dos que se miran contra el fondo. */
 export const TINTAS = { texto: 'Letra', acento: 'Acento' };
-export const GIROS = [-4, -2, 0, 2, 4];
 /** Blanco o negro, el que mejor se lee sobre una placa de ese color. */
 export const sobre = (hex) => (contraste(hex, '030304') >= contraste(hex, 'f6f6f6') ? '030304' : 'f6f6f6');
 
@@ -137,19 +136,11 @@ export const CIFRAS = {
 export const SUYAS = {
   puntos: ['PTS', 'Sus puntos de la temporada'], eventos: ['EVT', 'En cuántos eventos compitió en la temporada'], podios: ['POD', 'Sus podios de la temporada'],
   misiones: ['MIS', 'Las misiones que cumplió en la temporada'], racha: ['RCH', 'Su racha de eventos: la de hoy y la más larga'], mw: ['MW', 'En el Most Wanted: a cuántos cazó y cuántas veces lo cazaron'],
-  semana: ['Semana', 'Sus puntos de esta semana'],
-  oros: ['Ganados', 'Los eventos que ganó'], duelos: ['Duelos', 'Los duelos que ganó'], porduelos: ['De duelos', 'Cuántos de sus duelos ganó, en porcentaje'],
-  letra: ['Rango', 'Su letra del Competitivo'], lugar: ['En la crew', 'Su lugar en la crew, por puntos'], aporte: ['Aporte', 'Qué parte de los puntos de la crew hizo'], dias: ['Días', 'Hace cuántos días está en la crew'],
 };
 /** Las dos piezas de cifras y de qué catálogo sale cada una. */
 export const BLOQUES = { cifras: CIFRAS, suyas: SUYAS };
 /** El rótulo de una cifra: si la tarjeta lleva las dos piezas, lo que se repite («Puntos») dice cuál es de la crew. */
 export const rotulo = (carta, que, k) => (que === 'cifras' && (carta.piezas || {}).suyas && (tiene(SUYAS, k) || k === 'puesto') ? BLOQUES[que][k][0] + ' crew' : BLOQUES[que][k][0]);
-export const FORMAS_CIFRAS = ['fila', 'columna', 'grilla', 'tres', 'doble'];
-/** Cuántas entran en un renglón: en las del rapero, las seis (sus siglas son cortas). */
-export const EN_FILA = { cifras: 4, suyas: 6 };
-const MAXIMO = { cifras: CIFRAS_MAX, suyas: SUYAS_MAX };
-
 // ── lo que se elige de una lista ──
 export const FONDOS = { liso: 'Liso', degradado: 'Degradado', partido: 'Partido', diagonal: 'Diagonal', franja: 'Franja', rayos: 'Rayos', foco: 'Foco de luz', horizonte: 'Horizonte',
   corte: 'Dos bloques', rasgado: 'Papel roto', disco: 'Disco', aspa: 'Aspa', cuadros: 'Cuadros', escalera: 'Escalera', ondas: 'Ondas', brochazo: 'Brochazo', persiana: 'Persiana pintada' };
@@ -233,23 +224,35 @@ export function tamano(carta, que) {
   if (!p) return null;
   if (!esBloque(que)) return PIEZAS[que][p.t] || null;
   const n = ((carta[que] || {}).cuales || []).length, f = (carta[que] || {}).forma;
-  if (!n) return null;
-  return f === 'fila' ? [n <= 3 ? n * 3 : 12, 2] : f === 'columna' ? [3, n * 2] : f === 'doble' ? [12, Math.ceil(n / 3) * 2] : f === 'tres' ? [que === 'suyas' ? 6 : 9, Math.ceil(n / 3) * 2] : [que === 'suyas' ? 4 : 6, Math.ceil(n / 2) * 2];
+  return !n ? null : f === 'columna' ? [3, n * 2] : f === 'tres' ? [6, Math.ceil(n / 3) * 2] : f === 'grilla' ? [4, Math.ceil(n / 2) * 2] : [que === 'suyas' ? 12 : n * 3, 2];
 }
 /** La caja de una pieza en la cuadrícula: `{x, y, w, h}`. */
 export function caja(carta, que) {
   const p = (carta.piezas || {})[que], t = tamano(carta, que);
   return p && t ? { x: p.x, y: p.y, w: t[0], h: t[1] } : null;
 }
-/** Y en píxeles de la tarjeta (300 × 438). La cuadrícula deja `AIRE` a los costados: es donde vive el marco. */
+/** La cuadrícula deja `AIRE` a los costados: es donde vive el marco. */
 export const AIRE = 10;
-export function enPixeles(c) {
-  const cw = (ANCHO - AIRE * 2) / COLS, ch = (ALTO - AIRE * 2) / FILAS;
-  return { x: AIRE + c.x * cw, y: AIRE + c.y * ch, w: c.w * cw, h: c.h * ch };
+/**
+ * 📐 LA FORMA NO MUEVE LAS PIEZAS (27/12/2026). Cuando la silueta corta alguna, la cuadrícula entera se achica hasta caber: el
+ * diseño queda igual. Antes se corrían las que chocaban y salía otra tarjeta. `[izquierda, arriba, derecha, abajo]`, en píxeles;
+ * la prueba arma cada orden posible de cada plantilla en cada forma y mira que no se corte ninguna.
+ */
+const AIRES = { biselada: [14, 20, 14, 20], pico: [10, 10, 10, 46], estandarte: [10, 10, 10, 46], corona: [10, 30, 10, 10], escudo: [30, 26, 30, 70], rota: [10, 28, 10, 28], rasgada: [10, 12, 10, 12],
+  diagonal: [10, 32, 10, 32], arco: [16, 46, 16, 10], muesca: [18, 26, 18, 26], entrada: [22, 10, 22, 10], punta: [10, 46, 10, 10], tela: [14, 14, 14, 14], etiqueta: [12, 12, 12, 28] };
+const NORMAL = [AIRE, AIRE, AIRE, AIRE];
+/** El aire de esta tarjeta: el de siempre, o el de su forma si con el de siempre algo se corta. */
+export const aireDe = (carta) => (AIRES[carta.silueta] && sueltas(carta).some((q) => !alBorde(carta, q) && seCorta(carta.silueta, caja(carta, q), NORMAL)) ? AIRES[carta.silueta] : NORMAL);
+/** Una caja de la cuadrícula en píxeles de la tarjeta (300 × 438). `aire`: el de `aireDe()`. */
+export function enPixeles(c, aire = NORMAL) {
+  const cw = (ANCHO - aire[0] - aire[2]) / COLS, ch = (ALTO - aire[1] - aire[3]) / FILAS;
+  return { x: aire[0] + c.x * cw, y: aire[1] + c.y * ch, w: c.w * cw, h: c.h * ch };
 }
 const esFondo = (carta, que) => ((carta.piezas || {})[que] || {}).t === 'fondo';
 /** La foto que llega al borde (o se deshace antes) la corta la forma de la tarjeta, y así tiene que ser. */
 const alBorde = (carta, que) => que === 'foto' && ['borde', 'fundida'].includes(((carta.piezas || {}).foto || {}).piel);
+const encima = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const sueltas = (carta) => Object.keys(carta.piezas || {}).filter((q) => !esFondo(carta, q) && caja(carta, q));
 function adentro(poli, x, y) {
   let si = false;
   for (let i = 0, j = poli.length - 1; i < poli.length; j = i++) {
@@ -259,51 +262,31 @@ function adentro(poli, x, y) {
   return si;
 }
 /** ¿La silueta corta esta caja? Se mira el contorno de lo que se ve, con el aire que cada pieza deja a los lados. */
-const CORTES = {};
-export function seCorta(silueta, c) {
-  // arrastrando se pregunta miles de veces por las mismas pocas cajas: cada una se mide una sola vez
-  const de = CORTES[silueta] || (CORTES[silueta] = new Map()), k = ((c.x * 32 + c.y) * 32 + c.w) * 32 + c.h;
-  if (!de.has(k)) de.set(k, corta(silueta, c));
-  return de.get(k);
+const CORTES = new Map();
+export function seCorta(silueta, c, aire = NORMAL) {
+  const k = [silueta, c.x, c.y, c.w, c.h, aire].join();
+  if (!CORTES.has(k)) CORTES.set(k, corta(silueta, enPixeles(c, aire)));
+  return CORTES.get(k);
 }
-function corta(silueta, c) {
-  const poli = SILUETAS[silueta], r = enPixeles(c), a = 2;
-  const x0 = r.x + a, x1 = r.x + r.w - a, y0 = r.y + a, y1 = r.y + r.h - a;
+function corta(silueta, r) {
+  const poli = SILUETAS[silueta], a = 2, x0 = r.x + a, x1 = r.x + r.w - a, y0 = r.y + a, y1 = r.y + r.h - a;
   for (let i = 0; i <= 12; i++) {
     const x = x0 + ((x1 - x0) * i) / 12, y = y0 + ((y1 - y0) * i) / 12;
     if (!adentro(poli, x, y0) || !adentro(poli, x, y1) || !adentro(poli, x0, y) || !adentro(poli, x1, y)) return true;
   }
   return false;
 }
-/** Lo que está mal puesto: `[['choca', 'logo', 'nombre'], ['corta', 'sigla'], ['afuera', 'cifras'], ['tapa', 'rol']]`, o `[]`. */
+/** Lo que está mal puesto, o `[]`. Con las plantillas de hoy nunca hay nada: es la red por si una nueva sale mal medida. */
 export function problemas(carta) {
-  const xs = Object.keys(carta.piezas || {}).filter((q) => !esFondo(carta, q)).map((q) => [q, caja(carta, q)]).filter((x) => x[1]);
-  // de fondo va una sola: la foto o el logo
-  const out = esFondo(carta, 'foto') && esFondo(carta, 'logo') ? [['choca', 'foto', 'logo']] : [];
+  const out = [], aire = aireDe(carta), xs = sueltas(carta).map((q) => [q, caja(carta, q)]);
+  if (esFondo(carta, 'foto') && esFondo(carta, 'logo')) out.push(['choca', 'foto', 'logo']);
   xs.forEach(([q, c], i) => {
-    if (c.x < 0 || c.y < 0 || c.x + c.w > COLS || c.y + c.h > FILAS) { out.push(['afuera', q]); return; }
-    if (!alBorde(carta, q) && seCorta(carta.silueta, c)) out.push(['corta', q]);
+    if (c.x < 0 || c.y < 0 || c.x + c.w > COLS || c.y + c.h > FILAS) out.push(['afuera', q]);
+    else if (!alBorde(carta, q) && seCorta(carta.silueta, c, aire)) out.push(['corta', q]);
     if (esFondo(carta, 'foto') && encima(c, CARA)) out.push(['tapa', q]);
-    for (const [q2, d] of xs.slice(i + 1)) if (c.x < d.x + d.w && d.x < c.x + c.w && c.y < d.y + d.h && d.y < c.y + c.h) out.push(['choca', q, q2]);
+    for (const [q2, d] of xs.slice(i + 1)) if (encima(c, d)) out.push(['choca', q, q2]);
   });
   return out;
-}
-/** El lugar libre más cercano a `(x, y)` donde la pieza entra sin chocar ni cortarse, o `null` si no hay. */
-export function lugarLibre(carta, que, x, y) {
-  let mejor = null, dist = Infinity;
-  const t = tamano(carta, que);
-  if (!t) return null;
-  // se miran sólo ésta y las demás, una vez cada una: con `problemas()` entero, soltar una pieza tardaba demasiado
-  const otras = sueltas(carta).filter((q) => q !== que).map((q) => caja(carta, q)).concat(esFondo(carta, 'foto') ? [CARA] : []);
-  const borde = alBorde(carta, que);
-  for (let f = 0; f + t[1] <= FILAS; f++) {
-    for (let c = 0; c + t[0] <= COLS; c++) {
-      const d = (c - x) * (c - x) + (f - y) * (f - y), k = { x: c, y: f, w: t[0], h: t[1] };
-      if (d >= dist || otras.some((o) => encima(k, o)) || (!borde && seCorta(carta.silueta, k))) continue;
-      mejor = [c, f]; dist = d;
-    }
-  }
-  return mejor;
 }
 
 // ── la frase: lo mismo que la descripción de una crew, más corta ──
@@ -338,53 +321,77 @@ export function noSeLee(carta) {
   return [mal(carta.texto, CONTRASTE_TEXTO) && 'texto', mal(carta.acento, CONTRASTE_ACENTO) && 'acento'].filter(Boolean);
 }
 
+/** Las placas que tapan el fondo. El Líder puede sumar hasta `PLACAS_MAX` a las que ya trae la plantilla: con más, nada manda. */
+const PLACAS = ['papel', 'bloque', 'cinta'];
+export const PLACAS_MAX = 2;
+/** Cómo puede ir puesta una pieza EN ESTA tarjeta: `{clave: nombre}`. De lado a lado, sólo donde ya iba así la plantilla. */
+export function pielesEn(carta, que) {
+  const p = carta.piezas[que], todas = pielesDe(que);
+  if (!p || (que === 'logo' && p.t === 'fondo')) return {};
+  const b = caja(carta, que), pleno = (armar(con0(carta, { ropa: {} })).piezas[que] || {}).piel === 'pleno';
+  const va = que === 'foto' ? (k) => (p.t === 'fondo' ? ['suelta', 'rasgada', 'borde', 'fundida'].includes(k) : k !== 'borde' || b.x === 0 || b.y === 0 || b.x + b.w === COLS)
+    : que === 'logo' ? () => true : esBloque(que) || p.t === 'v' ? (k) => (pleno ? k === 'pleno' : k === 'suelta') : (k) => (k === 'pleno') === pleno;
+  return Object.fromEntries(Object.entries(todas).filter(([k]) => va(k)));
+}
+const con0 = (carta, x) => Object.assign({}, carta, x);
+const sumadas = (carta) => Object.entries(carta.ropa || {}).filter(([q, r]) => q !== 'foto' && q !== 'logo' && PLACAS.includes(r.piel)).length;
+/** ¿`xs` es la misma lista que `de`, en otro orden? */
+const permuta = (xs, de) => Array.isArray(xs) && xs.length === de.length && de.every((x) => xs.includes(x));
+
 /**
  * ✅ LA TARJETA LIMPIA, o `{error, cual}`. Sólo copia lo que conoce: lo que no está en el catálogo no pasa, y lo que venga de
- * más se pierde. NO mira lo que está cerrado (`cerradas()`): un borrador puede probarse todo. Pura.
+ * más se pierde, también las posiciones: las calcula `armar()`. NO mira lo que está cerrado (`cerradas()`): un borrador puede
+ * probarse todo. Pura.
  */
 export function cartaValida(d) {
   if (!d || typeof d !== 'object' || Array.isArray(d)) return { error: 'carta' };
-  const out = { v: 1 };
-  for (const l of QUE_LISTAS) { if (!tiene(LISTAS[l], d[l])) return { error: 'carta', cual: l }; out[l] = d[l]; }
+  if (!tiene(PLANTILLAS, d.molde)) return { error: 'carta', cual: 'molde' };
+  const out = { v: 2, molde: d.molde }, m = PLANTILLAS[d.molde], malo = (cual) => ({ error: 'carta', cual });
+  for (const l of QUE_LISTAS) { if (!tiene(LISTAS[l], d[l])) return malo(l); out[l] = d[l]; }
+  if (!vaCon(d.molde, 'marco', d.marco)) return malo('marco');
   for (const c of ['a', 'b', 'texto', 'acento', 'cmarco']) { if (typeof d[c] !== 'string' || !HEX.test(d[c])) return { error: 'color', cual: c }; out[c] = d[c]; }
-  if (![1, 2, 3].includes(d.fuerza)) return { error: 'carta', cual: 'fuerza' };
-  out.fuerza = d.fuerza;
-  if (![1, 2, 3].includes(d.velo)) return { error: 'carta', cual: 'velo' };
+  if (![1, 2, 3].includes(d.fuerza)) return malo('fuerza');
+  // una sola cosa fuerte detrás: con una escena, la textura va suave
+  out.fuerza = out.escena === 'ninguna' ? d.fuerza : 1;
+  if (![1, 2, 3].includes(d.velo)) return malo('velo');
   out.velo = d.velo;
   if (d.frase !== undefined && typeof d.frase !== 'string') return { error: 'frase' };
   const fr = fraseCarta(d.frase);
   if (fr === null) return { error: 'frase' };
   out.frase = fr;
-  for (const q of Object.keys(BLOQUES)) {
-    const cs = d[q] && Array.isArray(d[q].cuales) ? d[q].cuales : [], forma = (d[q] && d[q].forma) || 'fila';
-    if (cs.length > MAXIMO[q] || new Set(cs).size !== cs.length || !cs.every((x) => tiene(BLOQUES[q], x)) || !FORMAS_CIFRAS.includes(forma)) return { error: 'carta', cual: q };
-    if (q === 'suyas' && !SEIS.every((x) => cs.includes(x))) return { error: 'falta_pieza', cual: q };
-    if (forma === 'fila' && cs.length > EN_FILA[q]) return { error: 'cifras_fila', cual: q };
-    out[q] = { cuales: cs.slice(), forma };
-  }
-  const ps = d.piezas;
-  if (!ps || typeof ps !== 'object' || Array.isArray(ps)) return { error: 'carta', cual: 'piezas' };
-  out.piezas = {};
+  if (!tiene(LADOS_ESTILOS, d.estilos)) return malo('estilos');
+  out.estilos = d.estilos;
+  const ts = losTurnos(m), hs = losHuecos(m), bs = lasBandas(m), pila = laPila(m);
+  if (!Array.isArray(d.turnos) || d.turnos.length !== ts.length || !ts.every((t, i) => permuta(d.turnos[i], t))) return malo('turnos');
+  if (!permuta(d.filas, pila.map((_, i) => i))) return malo('filas');
+  if (!Array.isArray(d.vueltas) || d.vueltas.length !== bs.length || !d.vueltas.every((x) => x === 0 || x === 1)) return malo('vueltas');
+  if (!Array.isArray(d.huecos) || d.huecos.length !== hs.length) return malo('huecos');
+  const puestas = d.huecos.filter(Boolean), cs = d.cifras && Array.isArray(d.cifras.cuales) ? d.cifras.cuales : [];
+  if (new Set(puestas).size !== puestas.length || !hs.every((h, i) => (d.huecos[i] === '' ? !h.fijo : paraHueco(h).includes(d.huecos[i])))) return malo('huecos');
+  const deCifras = hs[d.huecos.indexOf('cifras')];
+  if (new Set(cs).size !== cs.length || !cs.every((x) => tiene(CIFRAS, x)) || (deCifras && (!cs.length || cs.length > cifrasEn(deCifras)))) return malo('cifras');
+  Object.assign(out, { turnos: d.turnos.map((t) => t.slice()), filas: d.filas.slice(), vueltas: d.vueltas.slice(), huecos: d.huecos.map((h) => (h === 'frase' && !out.frase ? '' : h)), cifras: { cuales: deCifras ? cs.slice() : [], forma: 'fila' }, ropa: {} });
+  const limpia = armar(out), ropa = d.ropa && typeof d.ropa === 'object' && !Array.isArray(d.ropa) ? d.ropa : {};
+  // en el orden de las piezas: la misma tarjeta se escribe de una sola manera
   for (const q of Object.keys(PIEZAS)) {
-    const p = tiene(ps, q) ? ps[q] : null;
-    if (!p) { if (OBLIGATORIAS.includes(q)) return { error: 'falta_pieza', cual: q }; continue; }
-    if (!Number.isInteger(p.x) || !Number.isInteger(p.y) || !LADOS.includes(p.lado) || (!esBloque(q) && !tiene(PIEZAS[q], p.t))) return { error: 'carta', cual: q };
-    if ((p.piel !== undefined && !tiene(pielesDe(q), p.piel)) || (p.tinta !== undefined && !tiene(TINTAS, p.tinta)) || (p.giro !== undefined && !GIROS.includes(p.giro))) return { error: 'carta', cual: q };
-    // una pieza sin nada adentro no ocupa lugar
-    if ((esBloque(q) && !out[q].cuales.length) || (q === 'frase' && !out.frase)) continue;
-    out.piezas[q] = esBloque(q) ? { x: p.x, y: p.y, lado: p.lado } : { x: p.x, y: p.y, t: p.t, lado: p.lado };
-    // lo que está como siempre no se guarda: la misma tarjeta se escribe de una sola manera
-    if (p.piel && p.piel !== 'suelta') out.piezas[q].piel = p.piel;
-    if (p.tinta && p.tinta !== tintaDe(q)) out.piezas[q].tinta = p.tinta;
-    if (p.giro) out.piezas[q].giro = p.giro;
+    if (!tiene(ropa, q) || !limpia.piezas[q]) continue;
+    const r = ropa[q] || {}, w = {};
+    if (r.piel !== undefined) { if (typeof r.piel !== 'string' || !tiene(pielesEn(limpia, q), r.piel)) return malo(q); w.piel = r.piel; }
+    if (r.tinta !== undefined) { if (!tiene(TINTAS, r.tinta) || SIN_TINTA.includes(q)) return malo(q); w.tinta = r.tinta; }
+    if (w.piel || w.tinta) out.ropa[q] = w;
   }
-  for (const q of ['foto', 'logo']) if (esFondo(out, q)) Object.assign(out.piezas[q], { x: 0, y: 0 });
-  const mal = problemas(out);
+  if (sumadas(out) > PLACAS_MAX) return { error: 'placas' };
+  const carta = armar(out), mal = problemas(carta);
   if (mal.length) return { error: 'mal_puesta', cual: mal[0][0], piezas: mal[0].slice(1) };
-  const col = noSeLee(out);
+  const col = noSeLee(carta);
   if (col.length) return { error: 'no_se_lee', cual: col[0] };
-  return { carta: out };
+  return { carta };
 }
+/** Las piezas que no llevan color propio. */
+export const SIN_TINTA = ['logo', 'tier', 'foto', 'pais', 'gente'];
+/** Lo que es de una sola plantilla: la línea de corte cae justo entre los nombres de la Entrada. */
+const SOLO = { marco: { talon: ['entrada'] } };
+export const vaCon = (cual, lista, k) => { const s = (SOLO[lista] || {})[k]; return !s || s.includes(cual); };
 /** Lo elegido que la crew todavía no abrió: `[[lista, cual], …]`. */
 export const cerradas = (carta, m) => QUE_LISTAS.filter((l) => !abierto(l, carta[l], m)).map((l) => [l, carta[l]]);
 /** La tarjeta como se ve HOY: lo que se apagó al bajar de tier vuelve a lo de siempre, sin tocar lo guardado. Si la silueta
@@ -405,45 +412,134 @@ export function porGente(n, falta, ahora) {
   return { gente: num(n), pide: MIN_GENTE, faltan, hasta, prendida: !hasta || ahora < hasta };
 }
 
-// ── para arrancar: nadie diseña bien desde una hoja en blanco ──
+// ── 🧱 las plantillas: sus lugares y qué se puede cambiar en cada una ──
 const P = (x, y, t, lado, mas) => Object.assign(t ? { x, y, t, lado: lado || 'centro' } : { x, y, lado: lado || 'centro' }, mas);
-const F = (forma, ...cuales) => ({ cuales, forma });
-const copiaBloque = (b) => ({ cuales: b ? b.cuales.slice() : [], forma: b ? b.forma : 'fila' });
-/** Lo que no dice una plantilla va como en `desdePlantilla()`. En todas manda la cara; las seis del rapero van siempre, y `suyas` dice su forma. */
+/** Un lugar chico donde el Líder elige qué va: su caja, su lado y con qué nace (`''`: vacío). `fijo`: no puede quedar vacío. */
+const H = (x, y, w, h, lado, nace, mas) => ({ x, y, w, h, lado, nace, ...mas });
+/**
+ * Lo que no dice una plantilla va como en `desdePlantilla()`. En todas manda la cara, y `suyas` dice la forma de las seis.
+ *   · `turnos`: piezas que se pueden cambiar de lugar entre ellas. El LUGAR conserva su tamaño, su placa y su color: el que
+ *     entra se viste como el que salió, y así la tarjeta sigue siendo la misma
+ *   · `pila`: renglones seguidos que pueden cambiar de orden (lo que va en el mismo renglón se mueve junto)
+ *   · `bandas`: partes que se dan vuelta de izquierda a derecha
+ *   · `huecos`: `h0`, `h1`… en el orden de la lista; se nombran así también en `pila` y en `bandas`
+ */
 export const PLANTILLAS = {
   portada: { nombre: 'Portada', silueta: 'recta', fondo: 'liso', escena: 'mercado', marco: 'ninguno', textura: 'ninguna',
-    piezas: { foto: P(0, 0, 'fondo'), ovr: P(0, 0, 'm', 'centro', { piel: 'bloque' }), logo: P(9, 0, 'c', 'der', { piel: 'redondo' }), rapero: P(0, 9, 'x', 'izq'), nombre: P(0, 12, 'm', 'izq', { tinta: 'acento' }), rol: P(8, 12, 'c', 'der'), suyas: P(0, 14) } },
+    piezas: { foto: P(0, 0, 'fondo'), ovr: P(0, 0, 'm', 'centro', { piel: 'bloque' }), logo: P(9, 0, 'c', 'der', { piel: 'redondo' }), rapero: P(0, 9, 'x', 'izq'), nombre: P(0, 12, 'm', 'izq', { tinta: 'acento' }), suyas: P(0, 14) },
+    huecos: [H(8, 12, 4, 2, 'der', 'rol'), H(0, 3, 3, 2, 'centro', '')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['rapero'], ['nombre', 'h0'], ['suyas']] },
   cartel: { nombre: 'Cartel', silueta: 'rasgada', fondo: 'liso', marco: 'ninguno', textura: 'ninguna',
-    piezas: { foto: P(0, 0, 'fondo', 'centro', { piel: 'rasgada' }), ovr: P(0, 0, 'm', 'centro', { piel: 'bloque' }), logo: P(9, 0, 'c', 'der', { piel: 'blanco' }), rapero: P(0, 8, 'x', 'centro', { piel: 'cinta', giro: -2 }), nombre: P(0, 11, 'g'), rol: P(3, 13, 'm'), suyas: P(0, 14) } },
+    piezas: { foto: P(0, 0, 'fondo', 'centro', { piel: 'rasgada' }), ovr: P(0, 0, 'm', 'centro', { piel: 'bloque' }), logo: P(9, 0, 'c', 'der', { piel: 'blanco' }), rapero: P(0, 8, 'x', 'centro', { piel: 'cinta', giro: -2 }), nombre: P(0, 11, 'g'), suyas: P(0, 14) },
+    huecos: [H(3, 13, 6, 1, 'centro', 'rol'), H(0, 3, 3, 2, 'centro', '')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['nombre'], ['h0'], ['suyas']] },
   entrada: { nombre: 'Entrada', silueta: 'entrada', fondo: 'corte', marco: 'talon', textura: 'ninguna',
-    piezas: { foto: P(0, 0, 'q', 'izq', { piel: 'borde' }), ovr: P(9, 0, 'm', 'centro'), logo: P(9, 3, 'c', 'centro', { piel: 'redondo' }), rapero: P(1, 9, 'm', 'izq'), nombre: P(1, 12, 'm', 'izq', { tinta: 'acento' }), rol: P(1, 11, 'm', 'izq'), suyas: P(0, 14) } },
+    piezas: { foto: P(0, 0, 'q', 'izq', { piel: 'borde' }), ovr: P(9, 0, 'm', 'centro'), logo: P(9, 3, 'c', 'centro', { piel: 'redondo' }), rapero: P(1, 9, 'm', 'izq'), nombre: P(1, 12, 'm', 'izq', { tinta: 'acento' }), suyas: P(0, 14) },
+    huecos: [H(1, 11, 6, 1, 'izq', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['nombre'], ['suyas']], bandas: [['foto', 'ovr', 'logo'], ['rapero', 'h0', 'nombre']] },
   retrato: { nombre: 'Retrato', silueta: 'diagonal', fondo: 'diagonal', escena: 'plaza', marco: 'barras', textura: 'ninguna',
-    piezas: { foto: P(4, 1, 'g', 'der', { piel: 'fundida' }), ovr: P(0, 1, 'm', 'izq'), rango: P(0, 4, 'c', 'izq'), logo: P(0, 6, 'c', 'izq', { piel: 'pegatina' }), rapero: P(0, 9, 'g', 'izq'), nombre: P(0, 11, 'm', 'izq', { piel: 'papel' }), rol: P(8, 12, 'c', 'der'), suyas: P(0, 13) } },
+    piezas: { foto: P(4, 1, 'g', 'der', { piel: 'fundida' }), ovr: P(0, 1, 'm', 'izq'), logo: P(0, 6, 'c', 'izq', { piel: 'pegatina' }), rapero: P(0, 9, 'g', 'izq'), nombre: P(0, 11, 'm', 'izq', { piel: 'papel' }), suyas: P(0, 13) },
+    huecos: [H(0, 4, 3, 2, 'izq', 'rango'), H(8, 11, 4, 2, 'der', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['rapero'], ['nombre', 'h1'], ['suyas']], bandas: [['foto', 'ovr', 'h0', 'logo']] },
   pared: { nombre: 'Pared pintada', silueta: 'recta', fondo: 'rasgado', textura: 'ladrillo', marco: 'fino', letra: 'sombra',
-    piezas: { nombre: P(0, 0, 'x', 'centro', { tinta: 'acento', giro: -2 }), foto: P(0, 3, 'g', 'izq', { piel: 'papel', giro: -2 }), ovr: P(8, 3, 'g', 'centro'), logo: P(8, 7, 'c', 'der', { piel: 'pegatina' }), rapero: P(0, 11, 'x', 'izq'), suyas: P(0, 14) } },
+    piezas: { nombre: P(0, 0, 'x', 'centro', { tinta: 'acento', giro: -2 }), foto: P(0, 3, 'g', 'izq', { piel: 'papel', giro: -2 }), ovr: P(8, 3, 'g', 'centro'), logo: P(8, 7, 'c', 'der', { piel: 'pegatina' }), rapero: P(0, 11, 'x', 'izq'), suyas: P(0, 14) },
+    turnos: [['nombre', 'rapero'], ['ovr', 'logo']], pila: [['rapero'], ['suyas']], bandas: [['foto', 'ovr', 'logo']] },
   clasica: { nombre: 'Clásica', silueta: 'recta', letra: 'gruesa',
-    piezas: { ovr: P(0, 0, 'm', 'izq'), logo: P(0, 3, 'c', 'izq'), pais: P(0, 6, 'm', 'izq'), foto: P(3, 0, 'q', 'der'), rapero: P(0, 9, 'g'), suyas: P(0, 11), rol: P(3, 13, 'm'), nombre: P(0, 14, 'g', 'centro', { piel: 'pleno' }) } },
+    piezas: { ovr: P(0, 0, 'm', 'izq'), logo: P(0, 3, 'c', 'izq'), foto: P(3, 0, 'q', 'der'), rapero: P(0, 9, 'g'), suyas: P(0, 11), nombre: P(0, 14, 'g', 'centro', { piel: 'pleno' }) },
+    huecos: [H(0, 6, 3, 2, 'izq', 'pais'), H(3, 13, 6, 1, 'centro', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['rapero'], ['suyas']], bandas: [['ovr', 'logo', 'h0', 'foto']] },
   lateral: { nombre: 'De costado', silueta: 'biselada', marco: 'fino', textura: 'ninguna', suyas: 'columna',
-    piezas: { suyas: P(0, 2, '', 'centro', { piel: 'pleno' }), foto: P(3, 0, 'q', 'der', { piel: 'borde' }), ovr: P(3, 9, 'g', 'izq'), logo: P(8, 9, 'c', 'der'), rapero: P(3, 12, 'm', 'izq'), nombre: P(3, 14, 'm', 'izq', { tinta: 'acento' }) } },
+    piezas: { suyas: P(0, 2, '', 'centro', { piel: 'pleno' }), foto: P(3, 0, 'q', 'der', { piel: 'borde' }), ovr: P(3, 9, 'g', 'izq'), logo: P(8, 9, 'c', 'der'), rapero: P(3, 12, 'm', 'izq'), nombre: P(3, 14, 'm', 'izq', { tinta: 'acento' }) },
+    turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['ovr', 'logo'], ['rapero'], ['nombre']], bandas: [['suyas', 'foto', 'ovr', 'logo', 'rapero', 'nombre']] },
   numero: { nombre: 'El número manda', silueta: 'pico', fondo: 'liso', suyas: 'tres',
-    piezas: { ovr: P(0, 0, 'x', 'centro'), nombre: P(0, 5, 'b', 'centro', { tinta: 'acento' }), rol: P(0, 7, 'm', 'centro'), foto: P(6, 0, 'a', 'der', { piel: 'borde' }), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), logo: P(1, 11, 'c', 'centro'), suyas: P(5, 11) } },
+    piezas: { ovr: P(0, 0, 'x', 'centro'), nombre: P(0, 5, 'b', 'centro', { tinta: 'acento' }), foto: P(6, 0, 'a', 'der', { piel: 'borde' }), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), logo: P(1, 11, 'c', 'centro'), suyas: P(5, 11) },
+    huecos: [H(0, 7, 6, 1, 'centro', 'rol')], pila: [['ovr'], ['nombre'], ['h0']], bandas: [['ovr', 'nombre', 'h0', 'foto'], ['logo', 'suyas']] },
   mural: { nombre: 'Mural', silueta: 'recta', fondo: 'disco',
-    piezas: { logo: P(0, 0, 'fondo'), ovr: P(0, 0, 'm', 'izq'), rango: P(0, 3, 'm', 'izq'), pais: P(0, 6, 'm', 'izq'), foto: P(3, 0, 'q', 'der', { piel: 'escudo' }), nombre: P(0, 9, 'g', 'centro', { tinta: 'acento' }), rapero: P(0, 11, 'x'), suyas: P(0, 14) } },
+    piezas: { logo: P(0, 0, 'fondo'), ovr: P(0, 0, 'm', 'izq'), foto: P(3, 0, 'q', 'der', { piel: 'escudo' }), nombre: P(0, 9, 'g', 'centro', { tinta: 'acento' }), rapero: P(0, 11, 'x'), suyas: P(0, 14) },
+    huecos: [H(0, 3, 3, 3, 'izq', 'rango'), H(0, 6, 3, 2, 'izq', 'pais')], turnos: [['nombre', 'rapero']], pila: [['nombre'], ['rapero'], ['suyas']], bandas: [['ovr', 'h0', 'h1', 'foto']] },
   equipo: { nombre: 'Con los compañeros', silueta: 'rasgada', marco: 'ninguno', escena: 'lluvia', fondo: 'liso',
-    piezas: { ovr: P(0, 0, 'g', 'izq'), logo: P(0, 3, 'c', 'izq', { piel: 'redondo' }), foto: P(4, 0, 'l', 'der', { piel: 'blanco' }), gente: P(0, 6, 'l', 'centro'), rapero: P(0, 9, 'x'), nombre: P(0, 12, 'g', 'centro', { tinta: 'acento' }), suyas: P(0, 14) } },
+    piezas: { ovr: P(0, 0, 'g', 'izq'), logo: P(0, 3, 'c', 'izq', { piel: 'redondo' }), foto: P(4, 0, 'l', 'der', { piel: 'blanco' }), rapero: P(0, 9, 'x'), nombre: P(0, 12, 'g', 'centro', { tinta: 'acento' }), suyas: P(0, 14) },
+    huecos: [H(0, 6, 12, 3, 'centro', 'gente', { fijo: true })], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['rapero'], ['nombre'], ['suyas']], bandas: [['ovr', 'logo', 'foto']] },
   bandera: { nombre: 'Bandera', silueta: 'recta', fondo: 'aspa', textura: 'ninguna',
-    piezas: { foto: P(0, 0, 'x', 'centro', { piel: 'rasgada' }), rapero: P(0, 9, 'm', 'izq'), ovr: P(9, 9, 'm', 'centro'), logo: P(0, 11, 'c', 'izq'), rol: P(3, 11, 'c', 'izq'), nombre: P(3, 12, 'm', 'izq', { tinta: 'acento' }), suyas: P(0, 14) } },
+    piezas: { foto: P(0, 0, 'x', 'centro', { piel: 'rasgada' }), rapero: P(0, 9, 'm', 'izq'), ovr: P(9, 9, 'm', 'centro'), logo: P(0, 11, 'c', 'izq'), nombre: P(3, 12, 'm', 'izq', { tinta: 'acento' }), suyas: P(0, 14) },
+    huecos: [H(3, 11, 4, 1, 'izq', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], bandas: [['rapero', 'ovr', 'logo', 'h0', 'nombre']] },
   // de un lado, él; del otro, su crew; y su nombre los une
   mitad: { nombre: 'Mitad y mitad', silueta: 'muesca', fondo: 'partido', marco: 'fino', letra: 'gruesa', textura: 'ninguna', suyas: 'tres',
-    piezas: { foto: P(0, 0, 'a', 'izq', { piel: 'borde' }), logo: P(7, 1, 'm', 'centro', { piel: 'redondo' }), nombre: P(6, 6, 'b', 'centro'), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), ovr: P(0, 10, 'x', 'centro'), suyas: P(6, 11) } },
+    piezas: { foto: P(0, 0, 'a', 'izq', { piel: 'borde' }), logo: P(7, 1, 'm', 'centro', { piel: 'redondo' }), nombre: P(6, 6, 'b', 'centro'), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), ovr: P(0, 10, 'x', 'centro'), suyas: P(6, 11) },
+    bandas: [['foto', 'logo', 'nombre'], ['ovr', 'suyas']] },
   // los tres que dibujó el remake el 27/12/2026: la tela de la tribuna, la etiqueta que se pega en el poste y el mural en la cortina de un local
   tribuna: { nombre: 'Tira de tribuna', silueta: 'tela', fondo: 'liso', marco: 'costura', textura: 'tela', letra: 'llena', suyas: 'tres',
-    piezas: { nombre: P(0, 1, 'v', 'centro', { piel: 'pleno' }), foto: P(4, 0, 'l', 'centro', { piel: 'parche' }), ovr: P(4, 6, 'm', 'izq'), logo: P(8, 6, 'c', 'der', { piel: 'parche' }), rapero: P(4, 9, 'm', 'izq'), suyas: P(5, 11) } },
+    piezas: { nombre: P(0, 1, 'v', 'centro', { piel: 'pleno' }), foto: P(4, 0, 'l', 'centro', { piel: 'parche' }), ovr: P(4, 6, 'm', 'izq'), logo: P(8, 6, 'c', 'der', { piel: 'parche' }), rapero: P(4, 9, 'm', 'izq'), suyas: P(5, 11) },
+    turnos: [['ovr', 'logo']], pila: [['foto'], ['ovr', 'logo'], ['rapero']], bandas: [['nombre', 'foto', 'ovr', 'logo', 'rapero', 'suyas']] },
   hola: { nombre: 'Hola, soy de', silueta: 'etiqueta', fondo: 'liso', marco: 'pegatina', textura: 'ninguna', letra: 'marcador',
-    piezas: { hola: P(0, 0, 'm', 'centro', { piel: 'pleno' }), nombre: P(0, 1, 'x', 'centro', { piel: 'pleno' }), foto: P(0, 4, 'l', 'izq', { piel: 'borde' }), ovr: P(8, 4, 'g', 'centro'), logo: P(8, 7, 'c', 'centro', { piel: 'pegatina' }), rapero: P(0, 10, 'x', 'centro', { giro: -2 }), suyas: P(0, 13, '', 'centro', { piel: 'pleno' }), rol: P(0, 15, 'm', 'izq', { piel: 'pleno' }) } },
+    piezas: { hola: P(0, 0, 'm', 'centro', { piel: 'pleno' }), nombre: P(0, 1, 'x', 'centro', { piel: 'pleno' }), foto: P(0, 4, 'l', 'izq', { piel: 'borde' }), ovr: P(8, 4, 'g', 'centro'), logo: P(8, 7, 'c', 'centro', { piel: 'pegatina' }), rapero: P(0, 10, 'x', 'centro', { giro: -2 }), suyas: P(0, 13, '', 'centro', { piel: 'pleno' }) },
+    huecos: [H(0, 15, 6, 1, 'izq', 'rol', { fijo: true, piel: 'pleno' })], turnos: [['ovr', 'logo']], bandas: [['foto', 'ovr', 'logo']] },
   persiana: { nombre: 'La persiana', silueta: 'recta', fondo: 'persiana', marco: 'riel', textura: 'ninguna', letra: 'llena', suyas: 'grilla',
-    piezas: { logo: P(1, 0, 'm', 'centro', { piel: 'blanco' }), ovr: P(6, 0, 'x', 'centro'), nombre: P(0, 5, 'g', 'centro', { piel: 'pleno' }), suyas: P(0, 7, '', 'izq'), foto: P(4, 7, 'l', 'der', { piel: 'papel', giro: 2 }), rapero: P(0, 13, 'x', 'izq') } },
+    piezas: { logo: P(1, 0, 'm', 'centro', { piel: 'blanco' }), ovr: P(6, 0, 'x', 'centro'), nombre: P(0, 5, 'g', 'centro', { piel: 'pleno' }), suyas: P(0, 7, '', 'izq'), foto: P(4, 7, 'l', 'der', { piel: 'papel', giro: 2 }), rapero: P(0, 13, 'x', 'izq') },
+    turnos: [['nombre', 'rapero']], bandas: [['logo', 'ovr'], ['suyas', 'foto']] },
 };
+const VUELTA = { izq: 'der', der: 'izq', centro: 'centro' };
+/** Los tamaños de una pieza que entran en un lugar, del más grande al más chico. */
+const entran = (que, w, h) => Object.entries(PIEZAS[que] || {}).filter(([t, m]) => t !== 'fondo' && t !== 'v' && m[0] <= w && m[1] <= h).sort((a, b) => b[1][0] * b[1][1] - a[1][0] * a[1][1]).map(([t]) => t);
+/** Lo que puede ir en un hueco: las piezas que no van siempre y entran ahí. Las cifras de la crew, si caben dos: con una sola, su rótulo no se lee. */
+export const paraHueco = (h) => Object.keys(PIEZAS).filter((q) => !OBLIGATORIAS.includes(q) && q !== 'hola' && (q === 'cifras' ? h.w >= 6 && h.h >= 2 : entran(q, h.w, h.h).length > 0));
+/** Cuántas cifras de la crew entran en un hueco. */
+export const cifrasEn = (h) => Math.min(4, Math.floor(h.w / 3));
+const molde = (carta) => PLANTILLAS[carta.molde];
+const laPila = (m) => m.pila || [], losHuecos = (m) => m.huecos || [], losTurnos = (m) => m.turnos || [], lasBandas = (m) => m.bandas || [];
+/** Los lugares de esta tarjeta, ya en su orden y dados vuelta: `{nombre: {x, y, w, h, lado, …}}`. */
+function lugares(carta) {
+  const m = molde(carta), L = {}, base = { piezas: m.piezas, suyas: { cuales: SEIS, forma: m.suyas || 'fila' } };
+  for (const [q, p] of Object.entries(m.piezas)) { const t = tamano(base, q); L[q] = { ...p, w: t[0], h: t[1] }; }
+  losHuecos(m).forEach((h, i) => { L['h' + i] = { ...h }; });
+  // los renglones, en el orden elegido: el primero arranca donde arrancaba la pila
+  const filas = laPila(m).map((qs) => { const y = Math.min(...qs.map((q) => L[q].y)); return { qs, y, h: Math.max(...qs.map((q) => L[q].y + L[q].h)) - y }; });
+  let y = filas.length ? Math.min(...filas.map((f) => f.y)) : 0;
+  for (const i of carta.filas) { const f = filas[i]; for (const q of f.qs) L[q].y += y - f.y; y += f.h; }
+  lasBandas(m).forEach((qs, i) => { if (carta.vueltas[i]) for (const q of qs) Object.assign(L[q], { x: COLS - L[q].x - L[q].w, lado: VUELTA[L[q].lado] }); });
+  return L;
+}
+/**
+ * 🧱 DE LAS ELECCIONES A LA TARJETA: `piezas` (dónde va cada una, su tamaño y cómo va puesta), siempre calculadas desde la
+ * plantilla. `carta` trae `molde`, `turnos` (quién va en cada lugar), `filas` (el orden de los renglones), `vueltas` (qué partes
+ * están dadas vuelta), `huecos` (qué va en cada uno) y `ropa` (la placa y el color que eligió el Líder).
+ */
+export function armar(carta) {
+  const m = molde(carta), suyas = { cuales: SEIS.slice(), forma: m.suyas || 'fila' }, L = lugares(carta);
+  // quién va en cada lugar
+  const va = Object.fromEntries(Object.keys(m.piezas).map((q) => [q, q]));
+  losTurnos(m).forEach((ls, i) => ls.forEach((l, j) => { va[l] = carta.turnos[i][j]; }));
+  losHuecos(m).forEach((h, i) => { if (carta.huecos[i]) va['h' + i] = carta.huecos[i]; });
+  const cifras = { cuales: carta.cifras.cuales.slice(), forma: 'fila' }, piezas = {};
+  for (const [l, q] of Object.entries(va)) {
+    const c = L[l], p = { x: c.x, y: c.y, lado: c.lado }, w = (carta.ropa || {})[q] || {};
+    if (!esBloque(q)) p.t = l === q ? c.t : entran(q, c.w, c.h)[0];
+    if (l !== q) {
+      const t = esBloque(q) ? [cifras.cuales.length * 3, 2] : PIEZAS[q][p.t];
+      p.x += p.lado === 'izq' ? 0 : p.lado === 'der' ? c.w - t[0] : (c.w - t[0]) / 2; p.y += (c.h - t[1]) / 2;
+    }
+    const piel = w.piel || (tiene(pielesDe(q), c.piel) ? c.piel : ''), tinta = w.tinta || c.tinta;
+    if (piel && piel !== 'suelta') p.piel = piel;
+    if (tinta && tinta !== tintaDe(q)) p.tinta = tinta;
+    if (c.giro) p.giro = c.giro;
+    piezas[q] = p;
+  }
+  // se dibujan en el orden del catálogo: «Hola, soy de» va encima de la franja de la crew
+  const out = Object.assign({}, carta, { suyas, cifras, piezas: Object.fromEntries(Object.keys(PIEZAS).filter((q) => piezas[q]).map((q) => [q, piezas[q]])) });
+  if (ladoCerrado(out, out.estilos)) out.estilos = out.estilos === 'izq' ? 'der' : 'izq';
+  return out;
+}
+/** 🎭 Los estilos de juego van en uno de dos lados, siempre a la altura de la Temporada (Dlx, 27/12/2026: «que también tenga la
+ *  opción de mover los playstyles de lado… lados fijos»). El alto que ocupan, en píxeles: lo cuida la prueba. */
+export const LADOS_ESTILOS = { der: 'A la derecha', izq: 'A la izquierda' };
+export const ESTILOS_ZONA = [149, 294];
+/**
+ * Qué pieza cierra ese lado, o `''`: una columna angosta de cifras y el nombre de costado no se leen con los estilos encima. Si
+ * el Líder da vuelta esa parte, los estilos se pasan solos al otro lado: nunca hay una columna de cada lado.
+ */
+export function ladoCerrado(carta, lado) {
+  return ['suyas', 'nombre'].find((q) => {
+    const b = caja(carta, q); if (!b || b.w > 4 || (q === 'nombre' && carta.piezas.nombre.t !== 'v')) return false;
+    const r = enPixeles(b); return (lado === 'izq' ? b.x === 0 : b.x + b.w === COLS) && r.y < ESTILOS_ZONA[1] && r.y + r.h > ESTILOS_ZONA[0];
+  }) || '';
+}
+const con = (carta, x) => armar(Object.assign({}, carta, x));
+
 /** Las combinaciones de color para arrancar: fondo, segundo fondo, letra, acento y marco. */
 export const PALETAS = {
   liga: ['101014', '2a0f22', 'f6f6f6', 'ff4d9d', 'e41373'], verde: ['0b0b0c', '0b4a40', 'f6f6f6', '4fd6ba', '29b298'], magenta: ['8f0a47', '14060d', 'ffffff', 'ffb3d3', 'f6f6f6'],
@@ -452,259 +548,140 @@ export const PALETAS = {
   brasa: ['17100c', '5a2206', 'fff4ea', 'ff9a4d', 'ff7a1a'], selva: ['0c1a10', '1f4422', 'f3ffe9', '9be22d', '5f9a1c'], acero: ['15181c', '39424c', 'ffffff', 'c9d6e2', 'b8bcc4'],
   uva: ['160a26', '3b1a66', 'f8f2ff', 'd3a6ff', '9b5cff'], cielo: ['e9f4fb', 'c3dff0', '0c1c2a', '0b5a8a', '0c1c2a'],
 };
-/** Una tarjeta lista para tocar, de una plantilla y una paleta. */
+/**
+ * 🎨 EL COLOR DE LA CREW: de uno solo salen cuatro juegos de colores que se leen siempre (`[fondo, segundo fondo, letra, acento,
+ * marco]`, como `PALETAS`). Antes se elegían los cinco sueltos, y era la manera más fácil de que quedara fea.
+ */
+export function deUnColor(hex) {
+  const N = '050508', B = 'ffffff', L = 'f6f6f6';
+  // cada fondo cuenta como se ve de verdad: solo, y con una foto o una escena asomando por debajo
+  const velado = (f) => [f, mezcla(B, f, VELO_FOTO), mezcla('000000', f, VELO_FOTO), ...Object.values(ESCENAS).filter((e) => e[2]).map((e) => mezcla(e[2], f, VELOS[3])), mezcla(N, f, VELOS[3])];
+  const lee = (c, min, fs) => fs.flatMap(velado).every((f) => contraste(c, f) >= min);
+  // el primero que se lee, yendo de a poco del color hacia el blanco o hacia el negro
+  const hasta = (de, hacia, min, fs) => { for (let k = 0; k < 1; k += 0.04) { const c = mezcla(de, hacia, k); if (lee(c, min, fs)) return c; } return hacia; };
+  // y el fondo con más color en el que esa letra todavía se lee
+  const fondo = (base, cuanto, letra) => { for (let k = cuanto; k > 0; k -= 0.03) { const f = mezcla(base, hex, k); if (lee(letra, CONTRASTE_TEXTO, [f])) return f; } return base; };
+  const juego = (fs, texto, hacia, marco) => [fs[0], fs[1], texto, hasta(hex, hacia, CONTRASTE_ACENTO + 0.6, fs), marco || hex];
+  const clara = contraste(hex, N) > contraste(hex, L), letra = clara ? N : L, llena = fondo(clara ? B : N, 1, letra);
+  return { negra: juego(['0b0b0d', fondo('0b0b0d', 0.22, L)], L, B), honda: juego([fondo(N, 0.16, L), fondo(N, 0.42, L)], L, B),
+    llena: [llena, mezcla(llena, clara ? B : N, 0.28), letra, mezcla(letra, llena, 0.06), letra], papel: juego([fondo(B, 0.06, '0b0b0d'), fondo(B, 0.2, '0b0b0d')], '0b0b0d', N, hasta(hex, N, 3, ['ffffff'])) };
+}
+export const colores = (p) => ({ a: p[0], b: p[1], texto: p[2], acento: p[3], cmarco: p[4] });
+/** Una tarjeta lista para tocar, de una plantilla y una paleta (su nombre, o los cinco colores). */
 export function desdePlantilla(cual, paleta) {
-  const t = PLANTILLAS[tiene(PLANTILLAS, cual) ? cual : 'portada'], c = PALETAS[tiene(PALETAS, paleta) ? paleta : 'liga'];
-  const carta = { v: 1, silueta: t.silueta, fondo: t.fondo || 'degradado', escena: t.escena || 'ninguna', textura: t.textura || 'puntos', marco: t.marco || 'fino', letra: t.letra || 'condensada', efecto: 'ninguno',
-    a: c[0], b: c[1], texto: c[2], acento: c[3], cmarco: c[4], fuerza: 1, velo: 3, frase: '', cifras: copiaBloque(t.cifras), suyas: { cuales: SEIS.slice(), forma: t.suyas || 'fila' }, piezas: JSON.parse(JSON.stringify(t.piezas)) };
+  const k = tiene(PLANTILLAS, cual) ? cual : 'portada', t = PLANTILLAS[k], c = Array.isArray(paleta) ? paleta : PALETAS[tiene(PALETAS, paleta) ? paleta : 'liga'];
+  const carta = armar({ v: 2, molde: k, silueta: t.silueta, fondo: t.fondo || 'degradado', escena: t.escena || 'ninguna', textura: t.textura || 'puntos', marco: t.marco || 'fino', letra: t.letra || 'condensada', efecto: 'ninguno',
+    ...colores(c), fuerza: 1, velo: 3, frase: '', turnos: losTurnos(t).map((x) => x.slice()), filas: laPila(t).map((_, i) => i), vueltas: lasBandas(t).map(() => 0), huecos: losHuecos(t).map((h) => h.nace), estilos: 'der', ropa: {}, cifras: { cuales: [], forma: 'fila' } });
   return t.escena ? conEscena(carta, t.escena) : carta;
 }
 /** Con esa escena detrás, y el velo más claro con el que la letra se lee: la foto se tiene que ver. */
 export function conEscena(carta, escena) {
-  const c = (velo) => con(carta, { escena, velo });
+  const c = (velo) => con(carta, { escena, velo, fuerza: escena === 'ninguna' ? carta.fuerza : 1 });
   return c([1, 2, 3].find((v) => !noSeLee(c(v)).length) || 3);
 }
+/** Una opción de una lista puesta en la tarjeta. */
+export const con1 = (carta, lista, k) => (lista === 'escena' ? conEscena(carta, k) : con(carta, lista === 'fondo' && carta.escena !== 'ninguna' ? { fondo: k, escena: 'ninguna' } : { [lista]: k }));
+/** Lo que una elección cierra, dicho para quien arma la tarjeta: `''` si ahí no cierra nada. */
+export function avisoDe(carta, lista) {
+  const e = carta.escena !== 'ninguna';
+  return lista === 'fondo' && e ? 'Con una escena puesta el fondo no se ve: si eliges uno, la escena se quita.' : lista === 'textura' && e ? 'Con una escena puesta la textura va suave.'
+    : lista === 'marco' && carta.molde !== 'entrada' ? 'La línea de corte sólo se abre con la plantilla Entrada.' : '';
+}
+/** 💡 Los conjuntos que se sugieren: escena o fondo, textura, marco y letra que ya se probaron juntos. */
+const CONJUNTOS = [
+  ['De noche en la plaza', { escena: 'plaza', textura: 'ninguna', marco: 'barras', letra: 'condensada' }], ['Muro pintado', { fondo: 'rasgado', textura: 'ladrillo', marco: 'fino', letra: 'sombra' }],
+  ['Luces del mercado', { escena: 'mercado', textura: 'ninguna', marco: 'ninguno', letra: 'gruesa' }], ['Afiche de batalla', { fondo: 'diagonal', textura: 'ninguna', marco: 'grueso', letra: 'llena' }],
+  ['Bajo la lluvia', { escena: 'lluvia', textura: 'ninguna', marco: 'fino', letra: 'angosta' }], ['Tela de tribuna', { fondo: 'franja', textura: 'tela', marco: 'costura', letra: 'llena' }],
+  ['Libreta de rimas', { escena: 'libreta', textura: 'ninguna', marco: 'ninguno', letra: 'marcador' }], ['Escudo de club', { fondo: 'disco', textura: 'puntos', marco: 'doble', letra: 'gruesa' }],
+  ['Sesión de estudio', { escena: 'estudio', textura: 'ninguna', marco: 'interior', letra: 'ancha' }], ['Persiana cerrada', { fondo: 'persiana', textura: 'ninguna', marco: 'riel', letra: 'llena' }],
+  ['Luna llena', { escena: 'luna', textura: 'ninguna', marco: 'punteado', letra: 'inclinada' }], ['Dos esquinas', { fondo: 'aspa', textura: 'ninguna', marco: 'grueso', letra: 'gruesa' }],
+  ['Último metro', { escena: 'metro', textura: 'ninguna', marco: 'neon', letra: 'inclinada' }], ['Micrófono abierto', { escena: 'microfono', textura: 'ninguna', marco: 'remaches', letra: 'condensada' }],
+  ['Brochazo', { fondo: 'brochazo', textura: 'salpicado', marco: 'ninguno', letra: 'marcador' }], ['Rayos de campeón', { fondo: 'rayos', textura: 'ninguna', marco: 'metal', letra: 'doble' }],
+];
 /**
- * 📐 Cambiar la forma puede dejar piezas cortadas: ésta las vuelve a acomodar, tocando lo menos posible. Primero sólo las
- * que quedaron mal, después corriendo todo un poco y al final con el logo, los nombres o la foto un tamaño más chicos. `null` si no hay forma.
+ * 💡 MANERAS DE ARMARLA (Dlx, 27/12/2026: «que quizás sugiera maneras»): seis tarjetas listas desde la de ahora, con su
+ * plantilla y sus colores. Cada una trae un conjunto y un cambio de lugar, y sólo usa lo que la crew ya abrió.
+ * `tanda`: 0, 1, 2… para pedir otras. Siempre las mismas para la misma tarjeta.
  */
-export function acomodar(carta) {
-  if (!problemas(carta).length) return carta;
-  // si las seis en un renglón ya no entran (una forma que se angosta abajo), van de a tres o de a dos
-  const s = carta.suyas, otras = s && carta.piezas.suyas ? (s.forma === 'doble' ? ['fila', 'tres', 'grilla'] : ['tres', 'grilla']).filter((f) => f !== s.forma && (f !== 'fila' || s.cuales.length <= EN_FILA.suyas)).map((f) => con(carta, { suyas: con(s, { forma: f }) })) : [];
-  // y si ni así, que una pieza se vaya más lejos: es otra tarjeta, pero entera
-  for (const salto of [3, FILAS]) for (const c of [carta, ...otras]) { const r = acomodarAsi(c, salto); if (r) return r; }
-  // el nombre de la crew de costado pide catorce filas seguidas: si la forma no las tiene, va acostado, con la foto más chica si hace falta
-  if ((carta.piezas.nombre || {}).t === 'v') {
-    for (const f of ['l', 'm']) for (const t of ['m', 'c']) {
-      const ps = con(carta.piezas, { nombre: con(carta.piezas.nombre, { t, x: 2, y: 13 }) });
-      if (!esFondo(carta, 'foto') && f === 'm') ps.foto = con(ps.foto, { t: 'm' });
-      const r = acomodar(con(carta, { piezas: ps }));
-      if (r) return r;
-    }
+export function sugerencias(carta, m, tanda = 0) {
+  const abiertos = CONJUNTOS.filter(([, x]) => Object.entries(x).every(([l, k]) => abierto(l, k, m)) && Object.entries(x).some(([l, k]) => carta[l] !== k));
+  const qs = Object.keys(carta.piezas), cambios = [['Todo en su lugar', carta]];
+  qs.forEach((a, i) => qs.slice(i + 1).forEach((b) => { const n = intercambiar(carta, a, b); if (n && !cambios.some((c) => JSON.stringify(c[1].piezas) === JSON.stringify(n.piezas))) cambios.push([NOMBRE_PIEZA[a] + ' ⇄ ' + NOMBRE_PIEZA[b], n]); }));
+  const otro = con(carta, { estilos: carta.estilos === 'izq' ? 'der' : 'izq' });
+  if (otro.estilos !== carta.estilos) cambios.push(['Los estilos, ' + LADOS_ESTILOS[otro.estilos].toLowerCase(), otro]);
+  const out = [];
+  for (let i = 0; i < abiertos.length && out.length < 6; i++) {
+    const n = tanda * 6 + i, [nombre, x] = abiertos[n % abiertos.length], [que, base] = cambios[(n * 5 + tanda) % cambios.length];
+    const c = x.escena ? conEscena(con(base, x), x.escena) : con(base, { ...x, escena: 'ninguna' });
+    if (cartaValida(c).carta) out.push({ nombre, que, carta: c });
   }
-  return null;
-}
-function acomodarAsi(carta, salto) {
-  if (!problemas(carta).length) return carta;
-  const corre = (c, n) => con(c, { piezas: Object.fromEntries(Object.entries(c.piezas).map(([q, p]) => [q, esFondo(c, q) ? p : con(p, { y: p.y + n })])) });
-  // un tamaño menos, y lo de abajo sube a llenar el hueco
-  const menos = (c, q) => {
-    const ts = Object.keys(PIEZAS[q]), i = c.piezas[q] ? ts.indexOf(c.piezas[q].t) : 0;
-    if (i < 1 || esFondo(c, q) || c.piezas[q].t === 'v') return c;
-    const a = caja(c, q), n = vestir(c, q, { t: ts[i - 1] }), b = caja(n, q), p = n.piezas[q], x = p.lado === 'izq' ? a.x : p.lado === 'der' ? a.x + a.w - b.w : Math.round(a.x + (a.w - b.w) / 2);
-    const solo = sueltas(c).every((k) => { const d = caja(c, k); return k === q || d.y + d.h <= a.y || d.y >= a.y + a.h; });
-    return con(n, { piezas: Object.fromEntries(Object.entries(n.piezas).map(([k, v]) => [k, k === q ? con(v, { x }) : solo && v.y >= a.y + a.h ? con(v, { y: v.y - a.h + b.h }) : v])) });
-  };
-  const bases = [[], ['logo'], ['rapero'], ['nombre'], ['ovr'], ['rapero', 'nombre'], ['ovr', 'rapero'], ['foto'], ['foto', 'rapero', 'nombre'], ['nombre', 'nombre', 'rapero'], ['foto', 'nombre', 'nombre', 'rapero'], ['gente', 'rapero', 'nombre'], ['gente', 'foto', 'rapero', 'nombre'], ['foto', 'ovr', 'logo', 'nombre', 'nombre', 'rapero']].map((qs) => qs.reduce(menos, carta)).filter((c, i) => !i || c !== carta).flatMap((c) => [0, -1, 1, -2, 2].map((n) => corre(c, n)));
-  for (const chicas of [false, true]) {
-    for (const b of bases) {
-      let c = b;
-      for (let i = 0; c && i < 8; i++) {
-        const q = [...new Set(problemas(c).flatMap((p) => p.slice(1)))].filter((k) => c.piezas[k] && !esFondo(c, k)).pop();
-        if (!q) break;
-        const p = c.piezas[q], ts = esBloque(q) ? [] : Object.keys(PIEZAS[q]), l = lugarLibre(c, q, p.x, p.y), t = p.t === 'v' ? '' : ts[ts.indexOf(p.t) - 1];
-        // sin salto grande: una pieza que se va a la otra punta ya es otra tarjeta
-        if (l && Math.abs(l[1] - p.y) <= salto) c = mover(c, q, l[0], l[1]);
-        else c = chicas && t ? vestir(c, q, { t }) : null;
-      }
-      if (c && !problemas(c).length) return c;
-    }
-  }
-  return null;
-}
-/** Una opción puesta en la tarjeta: la forma acomoda las piezas y la escena busca su velo; lo demás sólo cambia. */
-export function con1(carta, lista, k) {
-  if (lista === 'escena') return conEscena(carta, k);
-  const c = con(carta, { [lista]: k });
-  return lista === 'silueta' ? acomodar(c) || c : c;
+  return out;
 }
 /** 🎲 Una al azar, sólo con lo que la crew ya abrió. `r`: de 0 a 1 (para las pruebas). */
 export function alAzar(m, r = Math.random) {
   const de = (xs) => xs[Math.floor(r() * xs.length)];
-  const de0 = de(Object.keys(PLANTILLAS)), c = desdePlantilla(de0, de(Object.keys(PALETAS)));
-  for (const l of ['fondo', 'escena', 'textura', 'marco', 'letra', 'efecto']) c[l] = de(Object.keys(LISTAS[l]).filter((k) => abierto(l, k, m)));
-  c.fuerza = de([1, 2, 3]);
-  for (const q of Object.keys(c.piezas)) c.piezas[q].piel = r() < 0.6 ? 'suelta' : de(Object.keys(pielesDe(q)));
-  // sin su borde, la foto puede quedar cortada por la forma: se corre, o se queda como venía
-  const recta = acomodar(c);
-  if (recta) c.piezas = recta.piezas; else c.piezas.foto.piel = PLANTILLAS[de0].piezas.foto.piel;
-  // y dos piezas cambian de lugar, para que no salga siempre la misma plantilla
-  const qs = Object.keys(c.piezas).filter((q) => !esFondo(c, q));
-  const otra = intercambiar(c, de(qs), de(qs)) || c;
+  let c = desdePlantilla(de(Object.keys(PLANTILLAS)), de(Object.keys(PALETAS)));
+  for (const l of ['silueta', 'fondo', 'escena', 'textura', 'marco', 'letra', 'efecto']) if (r() < 0.6) c = con1(c, l, de(Object.keys(LISTAS[l]).filter((k) => abierto(l, k, m) && vaCon(c.molde, l, k))));
+  if (r() < 0.4) c = con(c, { estilos: 'izq' });
+  for (let i = 0; i < 3; i++) { const q = de(Object.keys(c.piezas)), xs = cambiaCon(c, q); if (xs.length) c = intercambiar(c, q, de(xs)); }
   // si con esos colores no se lee, sin la escena: las paletas se leen solas
-  return noSeLee(otra).length ? Object.assign({}, otra, { escena: 'ninguna' }) : otra;
+  return noSeLee(c).length ? con1(c, 'escena', 'ninguna') : c;
 }
 
-// ── tocar la tarjeta: cada una devuelve otra tarjeta, así deshacer es guardar la anterior ──
-const con = (carta, x) => Object.assign({}, carta, x);
-export const mover = (carta, que, x, y) => (carta.piezas[que] && !esFondo(carta, que) ? con(carta, { piezas: con(carta.piezas, { [que]: con(carta.piezas[que], { x, y }) }) }) : carta);
-/** Cambia cómo va puesta una pieza: `{piel, tinta, giro}`, lo que venga. */
-export const vestir = (carta, que, x) => (carta.piezas[que] ? con(carta, { piezas: con(carta.piezas, { [que]: con(carta.piezas[que], x) }) }) : carta);
-/** Lo mismo, desde el editor: si con esa piel la foto ya no llega al borde y la forma la corta, se acomoda; `null` si no entra. */
-export const vestirBien = (carta, que, x) => acomodar(vestir(carta, que, x));
-export const alinear = (carta, que, lado) => (carta.piezas[que] ? con(carta, { piezas: con(carta.piezas, { [que]: con(carta.piezas[que], { lado }) }) }) : carta);
-export function sacar(carta, que) {
-  if (OBLIGATORIAS.includes(que) || !carta.piezas[que]) return carta;
-  const ps = con(carta.piezas, {});
-  delete ps[que];
-  return con(carta, { piezas: ps });
+// ── 🔀 tocar la tarjeta: cada una devuelve otra, así deshacer es guardar la anterior ──
+const lugarDe = (carta, que) => { const m = molde(carta); for (const [i, t] of carta.turnos.entries()) if (t.includes(que)) return losTurnos(m)[i][t.indexOf(que)]; const h = carta.huecos.indexOf(que); return h >= 0 ? 'h' + h : que; };
+const trueque = (xs, i, j) => { const o = xs.slice(); [o[i], o[j]] = [o[j], o[i]]; return o; };
+/** La parte que se da vuelta donde está esa pieza, o -1. */
+export const bandaDe = (carta, que) => lasBandas(molde(carta)).findIndex((b) => b.includes(lugarDe(carta, que)));
+/** ↔️ Da vuelta la parte de la tarjeta donde está esa pieza, o `null` si la plantilla no lo deja. */
+export function darVuelta(carta, que) {
+  const i = bandaDe(carta, que);
+  return i < 0 ? null : con(carta, { vueltas: carta.vueltas.map((v, j) => (j === i ? 1 - v : v)) });
 }
-/** Pone una pieza (o le cambia el tamaño) y le busca el lugar libre más cercano; `null` si no entra en ningún lado. */
-export function poner(carta, que, t) {
-  const antes = carta.piezas[que] || { x: 0, y: 0, lado: 'centro' };
-  const p = esBloque(que) ? con(antes, {}) : con(antes, { t: t || Object.keys(PIEZAS[que])[0] });
-  const c = con(carta, { piezas: con(carta.piezas, { [que]: p }) });
-  // al irse de fondo puede tapar lo que había: se acomoda lo demás, o no entra
-  if (esFondo(c, que)) return acomodar(con(c, { piezas: con(c.piezas, { [que]: con(p, { x: 0, y: 0 }) }) }));
-  const l = lugarLibre(c, que, antes.x, antes.y);
-  return l ? mover(c, que, l[0], l[1]) : null;
+/**
+ * 🔀 DOS PIEZAS CAMBIAN DE LUGAR, o `null` si en esta plantilla no van. En orden: las de un mismo turno se cambian; dos huecos,
+ * si cada una entra en el del otro; dos renglones cambian de orden; y si están una a cada lado, esa parte se da vuelta.
+ */
+export function intercambiar(carta, a, b) {
+  if (a === b || !carta.piezas[a] || !carta.piezas[b]) return null;
+  const m = molde(carta), la = lugarDe(carta, a), lb = lugarDe(carta, b), i = carta.turnos.findIndex((t) => t.includes(a) && t.includes(b));
+  if (i >= 0) return con(carta, { turnos: carta.turnos.map((t, j) => (j === i ? trueque(t, t.indexOf(a), t.indexOf(b)) : t)) });
+  const ha = carta.huecos.indexOf(a), hb = carta.huecos.indexOf(b), hs = losHuecos(m);
+  if (ha >= 0 && hb >= 0 && paraHueco(hs[ha]).includes(b) && paraHueco(hs[hb]).includes(a)) {
+    const n = con(carta, { huecos: trueque(carta.huecos, ha, hb) });
+    if (!problemas(n).length) return n;
+  }
+  // lo de un hueco que comparte renglón va con su renglón: por él no se mueve
+  const fila = (l) => laPila(m).findIndex((f) => f.includes(l) && (f.length === 1 || !/^h\d$/.test(l))), fa = fila(la), fb = fila(lb);
+  if (fa >= 0 && fb >= 0 && fa !== fb) return con(carta, { filas: trueque(carta.filas, carta.filas.indexOf(fa), carta.filas.indexOf(fb)) });
+  const ca = caja(carta, a), cb = caja(carta, b), k = bandaDe(carta, a);
+  return k >= 0 && k === bandaDe(carta, b) && (ca.x + ca.w <= cb.x || cb.x + cb.w <= ca.x) ? darVuelta(carta, a) : null;
 }
-/** Cambia qué cifras van (`que`: las de la crew o `suyas`) y cómo; les busca lugar si dejaron de entrar. `null` si no entran. */
-export function ponerCifras(carta, cuales, forma, que = 'cifras') {
-  // las seis de la Temporada no se sacan: lo que se elige es lo que va de más
-  const xs = (que === 'suyas' ? SEIS.concat(cuales.filter((k) => !SEIS.includes(k))) : cuales).slice(0, MAXIMO[que]);
-  const c = con(carta, { [que]: { cuales: xs, forma } });
-  if (!xs.length) return sacar(c, que);
-  if (forma === 'fila' && xs.length > EN_FILA[que]) return null;
-  return poner(c, que);
-}
-
-// ── 🔀 elegir, mover e intercambiar ──
-const encima = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
-const sueltas = (carta) => Object.keys(carta.piezas || {}).filter((q) => !esFondo(carta, q) && caja(carta, q));
-const enLugar = (carta, x) => con(carta, { piezas: con(carta.piezas, Object.fromEntries(Object.entries(x).map(([q, p]) => [q, con(carta.piezas[q], p)]))) });
+/** Con cuáles puede cambiar de lugar una pieza: es lo que el editor enciende al tocarla. */
+export const cambiaCon = (carta, que) => Object.keys(carta.piezas).filter((q) => intercambiar(carta, que, q));
 /** Qué pieza hay en un punto de la cuadrícula (con decimales), o `''`. La foto o el logo de fondo, sólo si no hay otra. */
 export function queHay(carta, x, y) {
   const q = sueltas(carta).find((k) => { const c = caja(carta, k); return x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h; });
   return q || ['foto', 'logo'].find((k) => esFondo(carta, k)) || '';
 }
 /** De un punto del dibujo (300 × 438) a la cuadrícula. */
-export const enCuadros = (px, py) => [((px - AIRE) * COLS) / (ANCHO - AIRE * 2), ((py - AIRE) * FILAS) / (ALTO - AIRE * 2)];
-/**
- * 🔀 DOS PIEZAS CAMBIAN DE LUGAR, o `null` si no hay forma. Casi nunca miden lo mismo, así que no alcanza con cambiar las
- * esquinas: si una está arriba de la otra (o al lado), la de abajo sube a donde empezaba la primera, la primera termina
- * donde terminaba la otra y lo que hay en el medio se corre lo justo. Si así no entran, una va un tamaño más chica.
- */
-export function intercambiar(carta, a, b) {
-  if (a === b || !caja(carta, a) || !caja(carta, b) || esFondo(carta, a) || esFondo(carta, b)) return null;
-  const menos = (q) => { const p = carta.piezas[q].t, ts = esBloque(q) ? [] : Object.keys(PIEZAS[q]).filter((k) => k !== 'fondo' && k !== 'v'), i = ts.indexOf(p); return i > 0 ? ts[i - 1] : ''; };
-  const chica = (c, q) => { const t = menos(q); return t ? enLugar(c, { [q]: { t } }) : null; };
-  const tallas = [carta, chica(carta, a), chica(carta, b), chica(carta, a) && chica(chica(carta, a), b)].filter(Boolean);
-  const pruebas = tallas.flatMap((c) => cambios(c, carta, a, b).map((x) => enLugar(c, x)));
-  const quieta = (n) => [a, b].every((q) => n.piezas[q].x === carta.piezas[q].x && n.piezas[q].y === carta.piezas[q].y);
-  const bien = pruebas.find((n) => !problemas(n).length && !quieta(n));
-  if (bien) return bien;
-  // y si ninguna entra justo, la que se arregla corriendo un poco las demás, mientras las dos sigan cambiadas
-  const lejos = (n, q, de) => { const k = caja(n, q), d = caja(carta, de); return Math.abs(k.x + k.w / 2 - d.x - d.w / 2) + Math.abs(k.y + k.h / 2 - d.y - d.h / 2); };
-  for (const n of pruebas.filter((x) => problemas(x).length <= 2)) {
-    let m = n;
-    for (let i = 0; m && i < 3 && problemas(m).length; i++) {
-      // se corre la que no se pidió mover, y sólo a un lugar cercano
-      const mal = [...new Set(problemas(m).flatMap((p) => p.slice(1)))], q = mal.find((k) => k !== a && k !== b && !esFondo(m, k)) || mal.find((k) => !esFondo(m, k));
-      const l = q && lugarLibre(m, q, m.piezas[q].x, m.piezas[q].y);
-      m = l && Math.abs(l[0] - m.piezas[q].x) + Math.abs(l[1] - m.piezas[q].y) <= 5 ? mover(m, q, l[0], l[1]) : null;
-    }
-    if (m && !problemas(m).length && lejos(m, a, b) < lejos(m, a, a) && lejos(m, b, a) < lejos(m, b, b)) return m;
-  }
-  // con la tarjeta llena, que se acomoden (o se achiquen un tamaño) las que haga falta, mientras las dos sigan cambiadas
-  for (const n of pruebas.slice(0, 4)) {
-    const m = acomodar(n);
-    if (m && !quieta(m) && Object.keys(m.piezas).length === Object.keys(carta.piezas).length && lejos(m, a, b) < lejos(m, a, a) && lejos(m, b, a) < lejos(m, b, b)) return m;
-  }
-  return null;
+export const enCuadros = (px, py, aire = NORMAL) => [((px - aire[0]) * COLS) / (ANCHO - aire[0] - aire[2]), ((py - aire[1]) * FILAS) / (ALTO - aire[1] - aire[3])];
+/** Los huecos de esta tarjeta: `{i, caja, fijo, va, puede, cifras}`, con lo que va hoy y lo que podría ir (lo ya puesto en otro no). */
+export function huecosDe(carta) {
+  const L = lugares(carta);
+  return losHuecos(molde(carta)).map((h, i) => ({ i, caja: L['h' + i], fijo: !!h.fijo, cifras: cifrasEn(h), va: carta.huecos[i], puede: paraHueco(h).filter((q) => q === carta.huecos[i] || !carta.piezas[q]) }));
 }
-function cambios(c, antes, a, b) {
-  const A = caja(antes, a), B = caja(antes, b), wa = caja(c, a), wb = caja(c, b), out = [];
-  const tope = (v, w, max) => Math.max(0, Math.min(max - w, Math.round(v)));
-  const lados = { [a]: antes.piezas[b].lado, [b]: antes.piezas[a].lado };
-  const eje = (p, s, o, os, max, omax) => {
-    // `p`: por dónde se ordenan (y, o x); `o`: el otro eje
-    if (!(A[p] + A[s] <= B[p] || B[p] + B[s] <= A[p])) return;
-    const [q1, C1, w1, q2, C2, w2] = A[p] < B[p] ? [a, A, wa, b, B, wb] : [b, B, wb, a, A, wa];
-    const fin = C2[p] + C2[s], corre = w2[s] - C1[s];
-    const medio = {};
-    for (const q of sueltas(c)) { const k = caja(c, q); if (q !== a && q !== b && k[p] >= C1[p] + C1[s] && k[p] + k[s] <= C2[p]) medio[q] = { [p]: k[p] + corre }; }
-    const cruza = C1[o] < C2[o] + C2[os] && C2[o] < C1[o] + C1[os];
-    const enSuLugar = { [q1]: C1[o], [q2]: C2[o] }, enElDelOtro = { [q1]: tope(C2[o] + (C2[os] - w1[os]) / 2, w1[os], omax), [q2]: tope(C1[o] + (C1[os] - w2[os]) / 2, w2[os], omax) };
-    for (const oo of cruza ? [enSuLugar, enElDelOtro] : [enElDelOtro, enSuLugar]) {
-      for (const m of [medio, {}]) out.push({ ...m, [q1]: { [p]: tope(fin - w1[s], w1[s], max), [o]: oo[q1], ...(p === 'x' ? { lado: lados[q1] } : {}) }, [q2]: { [p]: C1[p], [o]: oo[q2], ...(p === 'x' ? { lado: lados[q2] } : {}) } });
-    }
-  };
-  if (wa.w === wb.w && wa.h === wb.h) out.push({ [a]: { x: B.x, y: B.y, lado: lados[a] }, [b]: { x: A.x, y: A.y, lado: lados[b] } });
-  eje('y', 'h', 'x', 'w', FILAS, COLS);
-  eje('x', 'w', 'y', 'h', COLS, FILAS);
-  // si comparte lugar con otras, cambian los dos grupos enteros: la foto pasa a la izquierda y el logo y la bandera, juntos, a
-  // la derecha. Se corta la tarjeta en franjas, después en columnas, y así hasta que las dos quedan en grupos distintos
-  const grupos = (qs, p, s) => qs.map((q) => ({ q, k: caja(c, q) })).sort((m, n) => m.k[p] - n.k[p]).reduce((gs, { q, k }) => { const g = gs[gs.length - 1]; if (g && k[p] < g.fin) { g.qs.push(q); g.fin = Math.max(g.fin, k[p] + k[s]); } else gs.push({ qs: [q], ini: k[p], fin: k[p] + k[s] }); return gs; }, []);
-  for (let qs = sueltas(c), seguir = true; seguir;) {
-    seguir = false;
-    for (const [p, s] of [['y', 'h'], ['x', 'w']]) {
-      const gs = grupos(qs, p, s), [g1, g2] = gs.filter((g) => g.qs.includes(a) || g.qs.includes(b));
-      if (g2) {
-        const x = {}, corre = g2.fin - g2.ini - (g1.fin - g1.ini);
-        for (const q of qs) { const v = caja(c, q)[p]; x[q] = { [p]: g1.qs.includes(q) ? v + g2.fin - g1.fin : g2.qs.includes(q) ? v - g2.ini + g1.ini : v >= g1.fin && v < g2.ini ? v + corre : v }; }
-        out.push(x); seguir = false; break;
-      }
-      if (g1.qs.length < qs.length) { qs = g1.qs; seguir = true; break; }
-    }
-  }
-  // el centro de cada una en el centro de la otra, y si no, lo más cerca que haya lugar
-  const cen = (D, w) => ({ x: tope(D.x + (D.w - w.w) / 2, w.w, COLS), y: tope(D.y + (D.h - w.h) / 2, w.h, FILAS) });
-  out.push({ [a]: cen(B, wa), [b]: cen(A, wb) });
-  const pa = cen(B, wa), pb = cen(A, wb), sin = enLugar(c, { [a]: pa });
-  delete sin.piezas[b];
-  const la = lugarLibre(sin, a, pa.x, pa.y);
-  if (la && Math.abs(la[0] - pa.x) + Math.abs(la[1] - pa.y) <= 3) {
-    const n = enLugar(c, { [a]: { x: la[0], y: la[1] } }), lb = lugarLibre(n, b, pb.x, pb.y);
-    if (lb && Math.abs(lb[0] - pb.x) + Math.abs(lb[1] - pb.y) <= 3) out.push({ [a]: { x: la[0], y: la[1] }, [b]: { x: lb[0], y: lb[1] } });
-  }
-  return out;
+/** Pone una pieza en un hueco (`''`: lo vacía), o `null` si no va. Las cifras de la crew nacen con las que se eligieron, o con sus puntos. */
+export function llenar(carta, i, que, cuales) {
+  const h = losHuecos(molde(carta))[i];
+  if (!h || (que ? !paraHueco(h).includes(que) || (carta.piezas[que] && carta.huecos[i] !== que) : h.fijo) || (que === 'frase' && !carta.frase)) return null;
+  const cifras = que === 'cifras' ? { cuales: (cuales && cuales.length ? cuales : ['puntos', 'gente']).slice(0, cifrasEn(h)), forma: 'fila' } : carta.huecos[i] === 'cifras' ? { cuales: [], forma: 'fila' } : carta.cifras;
+  return con(carta, { huecos: carta.huecos.map((x, j) => (j === i ? que : x)), cifras });
 }
-/** Con cuál choca una pieza puesta en `(x, y)`: la que más tapa, o `''`. */
-function conCual(carta, que, x, y) {
-  const c = Object.assign(caja(carta, que), { x, y });
-  let mejor = '', area = 0;
-  for (const q of sueltas(carta)) {
-    if (q === que) continue;
-    const d = caja(carta, q);
-    if (!encima(c, d)) continue;
-    const s = (Math.min(c.x + c.w, d.x + d.w) - Math.max(c.x, d.x)) * (Math.min(c.y + c.h, d.y + d.h) - Math.max(c.y, d.y));
-    if (s > area) { area = s; mejor = q; }
-  }
-  return mejor;
-}
-/** ✋ Soltar una pieza en `(x, y)`: si el lugar está libre, queda ahí; si hay otra, cambian de lugar; si no se puede, va al
- *  lugar libre más cercano. `{carta, hizo: 'movio' | 'cambio' | 'acomodo' | 'nada', con}`: `con`, con quién cambió. */
-export function soltar(carta, que, x, y) {
-  const t = tamano(carta, que), p = (carta.piezas || {})[que];
-  if (!t || esFondo(carta, que)) return { carta, hizo: 'nada', con: '' };
-  const X = Math.max(0, Math.min(COLS - t[0], Math.round(x))), Y = Math.max(0, Math.min(FILAS - t[1], Math.round(y)));
-  if (X === p.x && Y === p.y) return { carta, hizo: 'nada', con: '' };
-  const ahi = mover(carta, que, X, Y);
-  if (!problemas(ahi).some((z) => z.includes(que))) return { carta: ahi, hizo: 'movio', con: '' };
-  const otra = conCual(carta, que, X, Y), n = otra && intercambiar(carta, que, otra);
-  if (n) return { carta: n, hizo: 'cambio', con: otra };
-  const l = lugarLibre(carta, que, X, Y);
-  return l && (l[0] !== p.x || l[1] !== p.y) ? { carta: mover(carta, que, l[0], l[1]), hizo: 'acomodo', con: '' } : { carta, hizo: 'nada', con: otra };
-}
-/** ⬆️ Las flechas: un cuadro para ese lado (`dx`, `dy`: -1, 0 o 1). Si justo ahí hay otra pieza, cambian de lugar; si la
- *  silueta la corta, sigue hasta donde entre. Lo mismo que devuelve `soltar()`. */
-export function empujar(carta, que, dx, dy) {
-  const t = tamano(carta, que), p = (carta.piezas || {})[que];
-  if (!t || esFondo(carta, que)) return { carta, hizo: 'nada', con: '' };
-  for (let x = p.x + dx, y = p.y + dy; x >= 0 && y >= 0 && x + t[0] <= COLS && y + t[1] <= FILAS && (dx || dy); x += dx, y += dy) {
-    const n = mover(carta, que, x, y);
-    if (!problemas(n).some((z) => z.includes(que))) return { carta: n, hizo: 'movio', con: '' };
-    const otra = conCual(carta, que, x, y), c = otra && intercambiar(carta, que, otra);
-    if (c) return { carta: c, hizo: 'cambio', con: otra };
-  }
-  return { carta, hizo: 'nada', con: '' };
-}
-/** Un tamaño más grande (`1`) o más chico (`-1`), o `null` si no hay o no entra. */
-export function agrandar(carta, que, cuanto) {
-  if (esBloque(que) || !carta.piezas[que] || carta.piezas[que].t === 'v') return null;
-  const ts = Object.keys(PIEZAS[que]), t = ts[ts.indexOf(carta.piezas[que].t) + cuanto];
-  return t ? poner(carta, que, t) : null;
+/** Cómo va puesta una pieza: `{piel, tinta}`. `null` si en esta tarjeta no va, o si ya hay demasiadas placas. */
+export function vestir(carta, que, x) {
+  if (!carta.piezas[que] || (x.piel && !tiene(pielesEn(carta, que), x.piel)) || (x.tinta && SIN_TINTA.includes(que))) return null;
+  const n = con(carta, { ropa: con0(carta.ropa, { [que]: con0(carta.ropa[que] || {}, x) }) });
+  return sumadas(n) > PLACAS_MAX && sumadas(n) > sumadas(carta) ? null : n;
 }
 export { TEXTURAS, luz };

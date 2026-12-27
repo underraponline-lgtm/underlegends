@@ -8,7 +8,7 @@
 //
 //   <CartaCrew carta de="konan" v={…de armarCrews()} cifras={cifrasCrew(v, liga)} suyas={(k) => cifrasSuyas(v, k, liga)}
 //     cara={(k) => url} foto={(escena) => url} tier={{nombre, color}} />
-//   const ed = useCarta(inicial, mia.meritos)   → ed.carta, ed.elegir('logo'), ed.soltar('logo', x, y), ed.deshacer()…
+//   const ed = useCarta(inicial, mia.meritos)   → ed.carta, ed.elegir('logo'), ed.intercambiar('logo', 'ovr'), ed.deshacer()…
 //   El taller para probarlo todo, con el arrastre ya resuelto: web/src/crewtaller.jsx
 import { useId, useMemo, useReducer, useState } from 'react';
 import * as C from '../../bot/crew_carta.js';
@@ -226,11 +226,11 @@ function Efecto({ c, id, logo }) {
 }
 
 /** La placa de una pieza (`PIELES`): dónde se pinta y de qué color va la letra encima. */
-function placa(c, p, q, r) {
+function placa(c, p, q, r, M) {
   const tinta = '#' + c[p.tinta || C.tintaDe(q)], ac = '#' + c.acento, piel = p.piel || 'suelta';
   // de lado a lado: llega a los bordes de la tarjeta, sin sombra, y dos seguidas se ven como una sola
   if (piel === 'pleno') {
-    const f = p.tinta === 'texto' ? c.texto : c.acento, col = '#' + C.sobre(f), v = p.t === 'v' || (!!C.BLOQUES[q] && r.h > r.w * 1.5), y0 = v || r.y < 40 ? 0 : r.y, y1 = v || r.y + r.h > 398 ? C.ALTO : r.y + r.h, izq = !v || p.x < 4 ? 0 : r.x, der = !v || r.x + r.w > C.ANCHO - C.AIRE - 1 ? C.ANCHO : r.x + r.w;
+    const f = p.tinta === 'texto' ? c.texto : c.acento, col = '#' + C.sobre(f), v = p.t === 'v' || (!!C.BLOQUES[q] && r.h > r.w * 1.5), y0 = v || r.y < M[1] + 30 ? 0 : r.y, y1 = v || r.y + r.h > C.ALTO - M[3] - 30 ? C.ALTO : r.y + r.h, izq = !v || p.x < 4 ? 0 : r.x, der = !v || p.x > 7 ? C.ANCHO : r.x + r.w;
     return { col, ac: col, fondo: <><rect x={izq} y={y0} width={der - izq} height={y1 - y0 + 0.4} fill={'#' + f} />{p.t === 'v' ? <path d={'M' + (izq ? izq + 5 : der - 5) + ' 0V438'} stroke={col} strokeWidth="1.3" strokeDasharray="5 3.4" opacity="0.6" /> : null}</> };
   }
   if (piel === 'papel' || piel === 'bloque' || piel === 'cinta') {
@@ -258,7 +258,7 @@ function enPuntos({ x, y, w, h }, { izq, der, arriba, abajo }) {
   return d;
 }
 /** 🧑 Su foto, en la caja `r` y con la piel que eligió el Líder. Sin foto, la silueta de la Liga sobre el color del acento. */
-function Foto({ c, p, r, id, url, sil, forma }) {
+function Foto({ c, p, r, id, url, sil, forma, M }) {
   const ac = '#' + c.acento, m = id + 'fm', img = (b, x) => <>{url ? null : <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={ac} {...x} />}
     <image href={url || sil} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio={url ? 'xMidYMid slice' : 'xMidYMax meet'} {...x} /></>;
   if (p.t === 'fondo' && ['rasgada', 'borde', 'fundida'].includes(p.piel)) {
@@ -276,7 +276,7 @@ function Foto({ c, p, r, id, url, sil, forma }) {
   }
   if (piel === 'borde' || piel === 'fundida') {
     // por los lados que dan al borde de la tarjeta, llega hasta ahí
-    const A = C.AIRE + 1, izq = r.x < A, arriba = r.y < A, der = r.x + r.w > C.ANCHO - A, abajo = r.y + r.h > C.ALTO - A, x = izq ? 0 : r.x, y = arriba ? 0 : r.y;
+    const izq = r.x < M[0] + 1, arriba = r.y < M[1] + 1, der = r.x + r.w > C.ANCHO - M[2] - 1, abajo = r.y + r.h > C.ALTO - M[3] - 1, x = izq ? 0 : r.x, y = arriba ? 0 : r.y;
     const t = { x, y, w: (der ? C.ANCHO : r.x + r.w) - x, h: (abajo ? C.ALTO : r.y + r.h) - y };
     return <><clipPath id={m}><path clipRule="nonzero" d={piel === 'borde' ? 'M' + t.x + ' ' + t.y + 'h' + t.w + 'v' + t.h + 'h' + -t.w + 'Z' : enPuntos(t, { izq: !izq, arriba: !arriba, der: !der, abajo: !abajo })} /></clipPath>{img(t, clip)}</>;
   }
@@ -287,18 +287,20 @@ function Foto({ c, p, r, id, url, sil, forma }) {
 
 // 🎭 SUS ESTILOS DE JUEGO, donde van en la Temporada (27/12/2026): saliendo por el borde DERECHO, a las mismas alturas y del mismo
 // tamaño. Los números son los de `CARTAS['temporada']` y `CENTRO` de comun/estilos_juego.py (los cuida la prueba); la forma, los
-// aros y los íconos, los de estilos_juego.json. No son una pieza: son de cada uno, y el Líder no los mueve ni los saca.
+// aros y los íconos, los de estilos_juego.json. No son una pieza: son de cada uno. El Líder sólo elige
+// de qué lado van (`estilos`), y la plantilla puede cerrar uno.
 export const EST_X = 299.6, EST_Y = [172.2, 221.2, 270.2], EST_LADO = 46;
 const ESTILO = Object.fromEntries(EST.estilos.map(([k, n, f, , ic]) => [k, { n, forma: EST.familias.find((x) => x[0] === f)[1], ic }]));
 /** Lo que se corre hacia adentro una letra que cae debajo de las insignias. */
 const EST_AIRE = 16;
 function Estilos({ c, id, de }) {
+  const X = c.estilos === 'izq' ? C.ANCHO - EST_X : EST_X;
   const f = EST_LADO / 100, ac = '#' + c.acento, osc = 'rgba(8,8,14,.9)', B = 5;
   return de.map(([k, nivel], i) => {
     const e = ESTILO[k]; if (!e) return null;
     const d = EST.formas[e.forma], [x0, y0, x1, y1] = EST.caja[e.forma], m = id + 'e' + i, j = { d, strokeLinejoin: 'round' }, lleno = nivel >= 3 ? ac : 'url(#' + m + 'g)';
     const s = EST.ico[e.forma] * (nivel >= 2 ? EST.ico_aro[e.forma] : 1), dentro = (w, col, q) => <path key={q} {...j} fill="none" stroke={col} strokeWidth={w} clipPath={'url(#' + m + 'c)'} />;
-    return <g key={k} transform={'translate(' + (EST_X - ((x0 + x1) / 2) * f) + ' ' + (EST_Y[i] - ((y0 + y1) / 2) * f) + ') scale(' + f + ')'} style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.65))' }}>
+    return <g key={k} transform={'translate(' + (X - ((x0 + x1) / 2) * f) + ' ' + (EST_Y[i] - ((y0 + y1) / 2) * f) + ') scale(' + f + ')'} style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.65))' }}>
       <title>{e.n + ', nivel ' + nivel}</title>
       <defs><linearGradient id={m + 'g'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={'#' + c.a} /><stop offset="1" stopColor={'#' + c.b} /></linearGradient><clipPath id={m + 'c'}><path d={d} /></clipPath>
         <mask id={m + 'm'} style={{ maskType: 'alpha' }}><image href={e.ic} x={50 - s / 2} y={EST.ico_y[e.forma] - s / 2} width={s} height={s} /></mask></defs>
@@ -320,10 +322,12 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   const nombre = v.c.nombre || v.c.id, sigla = v.c.sigla || '';
   const k0 = de || liderDe(v) || v.ks[0], yo = v.filas.find((f) => f.k === k0) || { k: k0, n: k0 }, rol = ((v.c.gente || []).find((g) => g[0] === k0) || [])[1], desde = desdeDe(v, k0);
   const sus = (typeof suyas === 'function' ? suyas(k0) : suyas) || {}, compas = v.ks.filter((k) => k !== k0), mes = (ms) => { const f = new Date(ms); return MESES[f.getUTCMonth()] + ' ' + f.getUTCFullYear(); };
-  const caja = (q) => { const x = C.caja(c, q); return x ? C.enPixeles(x) : null; };
+  // el aire de los costados: con las formas que cortan, la cuadrícula entera se achica (`aireDe()`)
+  const M = C.aireDe(c), caja = (q) => { const x = C.caja(c, q); return x ? C.enPixeles(x, M) : null; };
   // 🎭 lo que cae debajo de sus estilos se corre hacia adentro; quien no tiene estilos la ve igual que siempre
   const ej = (yo.ej || []).filter(([k]) => ESTILO[k]).slice(0, 3), hasta = ej.length ? EST_Y[ej.length - 1] + EST_LADO / 2 : 0;
-  const aire = (r, lado) => (!ej.length || r.x + r.w < EST_X - EST_LADO / 2 || r.y > hasta || r.y + r.h < EST_Y[0] - EST_LADO / 2 ? r : lado === 'centro' ? { ...r, x: r.x + EST_AIRE, w: r.w - EST_AIRE * 2 } : { ...r, w: r.w - EST_AIRE });
+  const izq = c.estilos === 'izq', tapa = (r) => ej.length && (izq ? r.x < C.ANCHO - EST_X + EST_LADO / 2 : r.x + r.w > EST_X - EST_LADO / 2) && r.y < hasta && r.y + r.h > EST_Y[0] - EST_LADO / 2;
+  const aire = (r, lado) => (!tapa(r) ? r : lado === 'centro' ? { ...r, x: r.x + EST_AIRE, w: r.w - EST_AIRE * 2 } : { ...r, x: izq ? r.x + EST_AIRE : r.x, w: r.w - EST_AIRE });
   const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 24, w: 390, h: 390 } : aire(caja('logo'), 'der');
   const lado = Math.min(rl.w, rl.h) - 10, esc = escudoDe(v.logo, nombre);
   const lx = L.lado === 'izq' ? rl.x + 5 : L.lado === 'der' ? rl.x + rl.w - lado - 5 : rl.x + (rl.w - lado) / 2, ly = rl.y + (rl.h - lado) / 2;
@@ -357,7 +361,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     }
     if (q === 'rol') return rol ? <Texto r={r} lado={p.lado} txt={(C.ROL_CARTA[rol] || rol).toUpperCase()} col={tx} letra="condensada" alto={0.74} /> : null;
     if (q === 'rango') return yo.rg ? <Texto r={r} lado={p.lado} txt={yo.rg} col={tx} letra={plana} som={som} /> : null;
-    if (q === 'desde') return desde ? <Texto r={r} lado={p.lado} txt={'EN LA CREW DESDE ' + mes(desde)} col={tx} letra="condensada" alto={0.6} /> : null;
+    if (q === 'desde') return desde ? <Texto r={r} lado={p.lado} txt={'DESDE ' + mes(desde)} col={tx} letra="condensada" alto={0.6} /> : null;
     if (q === 'pais') { const h = Math.min(r.h - 8, ((r.w - 12) * 2) / 3), w = h * 1.5; return yo.cc ? <image href={bandera(yo.cc)} x={p.lado === 'izq' ? r.x + 7 : p.lado === 'der' ? r.x + r.w - 7 - w : r.x + (r.w - w) / 2} y={r.y + (r.h - h) / 2} width={w} height={h} preserveAspectRatio="xMidYMid slice" /> : null; }
     if (q === 'hola') return <Texto r={r} lado={p.lado} txt="HOLA, SOY DE" col={tx} letra="llena" alto={0.86} />;
     // de costado, de abajo hacia arriba
@@ -372,7 +376,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     if (q === 'puesto') return puesto ? <><Texto r={{ ...r, y: r.y + r.h * 0.08, h: r.h * 0.62 }} lado={p.lado} txt={'#' + puesto} col={tx} letra={plana} som={som} alto={0.98} /><Texto r={{ ...r, y: r.y + r.h * 0.7, h: r.h * 0.24 }} lado={p.lado} txt="CREW" col={ac} alto={0.8} peso={800} /></> : null;
     if (q === 'figura') { const f = figuraDe(v); return f ? persona(f.k, f, 'LA FIGURA', r, p, 'pf') : null; }
     if (q === 'lider') { const k = liderDe(v); return k ? persona(k, v.filas.find((f) => f.k === k) || {}, 'LÍDER', r, p, 'pl') : null; }
-    if (q === 'fundada') return v.c.creada && !v.c.oficial ? <Texto r={r} lado={p.lado} txt={'CREW DESDE ' + mes(v.c.creada)} col={tx} letra="condensada" alto={0.6} /> : null;
+    if (q === 'fundada') return v.c.creada && !v.c.oficial ? <Texto r={r} lado={p.lado} txt={'FUNDADA ' + mes(v.c.creada)} col={tx} letra="condensada" alto={0.6} /> : null;
     if (q === 'banderas' || q === 'racha') {
       // en renglón: las banderas de su gente, o una llama por cada semana unida
       const n0 = q === 'racha' ? Number((v.c.mer || [])[1]) || 0 : v.ccs.length; if (!n0) return null;
@@ -416,14 +420,14 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     const w = Math.min(r.w, parte(txt.toUpperCase(), aire(r, p.lado), letra, 0.74).ancho + 24);
     return { ...r, w, x: p.lado === 'izq' ? r.x : p.lado === 'der' ? r.x + r.w - w : r.x + (r.w - w) / 2 };
   };
-  const F = c.piezas.foto, retrato = <Foto c={c} p={F} r={F.t === 'fondo' ? null : caja('foto')} id={id} url={cara ? cara(k0) : ''} sil={sinFoto(yo.n || k0)} forma={esc ? esc.forma : ''} />;
+  const F = c.piezas.foto, retrato = <Foto c={c} p={F} r={F.t === 'fondo' ? null : caja('foto')} id={id} url={cara ? cara(k0) : ''} sil={sinFoto(yo.n || k0)} forma={esc ? esc.forma : ''} M={M} />;
   // la sombra va sólo detrás de la letra suelta: la que va sobre una placa ya se lee
   const letras = Object.keys(c.piezas).filter((q) => !['logo', 'tier', 'gente', 'foto', 'pais'].includes(q) && !['papel', 'bloque', 'cinta', 'pleno'].includes(c.piezas[q].piel)).map(caja).filter(Boolean);
   const piezas = Object.keys(c.piezas).filter((q) => q !== 'logo' && !(q === 'foto' && c.piezas.foto.t === 'fondo')).map((q) => {
     const r = caja(q), p = c.piezas[q];
     if (!r) return null;
     if (q === 'foto') return <g key={q} transform={gira(p, r)}>{retrato}</g>;
-    const pl = placa(c, p, q, abraza(q, p, r)), x = dentro(q, { ...aire(r, q === 'suyas' || q === 'cifras' ? 'der' : p.lado), col: pl.col, ac: pl.ac }, p);
+    const pl = placa(c, p, q, abraza(q, p, r), M), x = dentro(q, { ...aire(r, q === 'suyas' || q === 'cifras' ? 'der' : p.lado), col: pl.col, ac: pl.ac }, p);
     // sin dato no hay pieza, ni su placa
     return x ? <g key={q} transform={gira(p, r)}>{pl.fondo}{x}</g> : null;
   });
@@ -453,29 +457,34 @@ function paso(s, a) {
   const h = s.h.slice(0, s.i + 1).concat([de]).slice(-PASOS);
   return { h, i: h.length - 1 };
 }
-const HIZO = { movio: '', cambio: 'Cambiaron de lugar', acomodo: 'La acomodamos en el lugar libre más cercano', nada: 'Ahí no entra' };
 /** El editor, sin una sola decisión de cómo se ve: la tarjeta, la pieza elegida, cada cambio posible, deshacer y rehacer, y
  *  qué falta para poder mandarla. `meritos`: lo que trae `mia.meritos`. Lo que no se pudo hacer queda dicho en `aviso`. */
 export function useCarta(inicial, meritos) {
   const [s, dis] = useReducer(paso, null, () => ({ h: [inicial || C.desdePlantilla('portada', 'liga')], i: 0 }));
-  const [sel, ponSel] = useState(''), [cambiando, ponCambiando] = useState(false), [aviso, decir] = useState('');
-  const carta = s.h[s.i], elegida = carta.piezas[sel] ? sel : '';
+  const [sel, ponSel] = useState(''), [aviso, decir] = useState('');
+  // elegido puede estar una pieza o un hueco vacío (`h0`, `h1`…)
+  const carta = s.h[s.i], elegida = carta.piezas[sel] || /^h\d$/.test(sel) ? sel : '';
   const estado = useMemo(() => {
     const r = C.cartaValida(carta);
-    return { error: r.error || '', cual: r.cual || '', problemas: C.problemas(carta), noSeLee: C.noSeLee(carta), cerradas: C.cerradas(carta, meritos), lista: !r.error };
+    return { error: r.error || '', cual: r.cual || '', noSeLee: C.noSeLee(carta), cerradas: C.cerradas(carta, meritos), lista: !r.error, huecos: C.huecosDe(carta) };
   }, [carta, meritos]);
+  const cambia = useMemo(() => (carta.piezas[elegida] ? C.cambiaCon(carta, elegida) : []), [carta, elegida]);
   /** Aplica un cambio; `false` si no se pudo, y lo dice. */
-  const con = (nueva, no = 'No entra: achica o saca otra pieza') => { decir(nueva ? '' : no); if (nueva) dis({ que: 'cambio', f: () => nueva }); return !!nueva; };
-  const hacer = (r) => { con(r.carta); decir(HIZO[r.hizo]); return r.hizo; };
-  const elegir = (q) => { ponSel(q); ponCambiando(false); decir(''); };
-  const intercambiar = (a, b) => { const ok = con(C.intercambiar(carta, a, b), 'Esas dos no entran una en el lugar de la otra'); if (ok) decir(HIZO.cambio); ponCambiando(false); return ok; };
+  const con = (nueva, no = 'En esta plantilla eso no va', si = '') => {
+    // si la columna pasó al lado de los estilos, ellos se fueron al otro: se dice, que no parezca un error
+    const paso2 = nueva && C.ladoCerrado(nueva, carta.estilos) ? 'Los estilos de juego pasaron ' + C.LADOS_ESTILOS[nueva.estilos].toLowerCase() + ', para no taparla' : '';
+    decir(nueva ? paso2 || si : no); if (nueva && JSON.stringify(nueva) !== JSON.stringify(carta)) dis({ que: 'cambio', f: () => nueva }); return !!nueva;
+  };
   return { carta, ...estado, aviso, puedeDeshacer: s.i > 0, puedeRehacer: s.i < s.h.length - 1, deshacer: () => { decir(''); dis({ que: 'deshacer' }); }, rehacer: () => { decir(''); dis({ que: 'rehacer' }); },
-    // elegir y mover. `cambiando`: la próxima pieza que toque cambia de lugar con la elegida
-    elegida, elegir, cambiando, pedirCambio: () => { ponCambiando(!cambiando); decir(''); },
-    tocar: (q) => (cambiando && elegida && q && q !== elegida ? intercambiar(elegida, q) : elegir(q)),
-    soltar: (q, x, y) => hacer(C.soltar(carta, q, x, y)), empujar: (q, dx, dy) => hacer(C.empujar(carta, q, dx, dy)), intercambiar,
-    agrandar: (q, n) => con(C.agrandar(carta, q, n), n > 0 ? 'Más grande no entra' : 'Es lo más chica que va'), vestir: (q, x) => con(C.vestirBien(carta, q, x)),
-    cambiar: (x) => con({ ...carta, ...x }), ponerDe: (l, k) => { const n = C.con1(carta, l, k); const ok = con(n); if (C.problemas(n).length) decir('Esa forma corta una pieza: muévela o achícala'); return ok; }, mover: (q, x, y) => con(C.mover(carta, q, x, y)), alinear: (q, l) => con(C.alinear(carta, q, l)),
-    poner: (q, t) => con(C.poner(carta, q, t)), sacar: (q) => con(C.sacar(carta, q)), cifras: (xs, f, que) => con(C.ponerCifras(carta, xs, f, que)),
-    plantilla: (p, col) => con(C.desdePlantilla(p, col)), alAzar: () => con(C.alAzar(meritos)) };
+    // `cambia`: con cuáles puede cambiar de lugar la elegida
+    elegida, cambia, elegir: (q) => { ponSel(q); decir(''); },
+    intercambiar: (a, b) => con(C.intercambiar(carta, a, b), 'En esta plantilla esas dos no se cambian', 'Cambiaron de lugar'),
+    estilosA: (lado) => con(C.ladoCerrado(carta, lado) ? null : C.con1(carta, 'estilos', lado)),
+    darVuelta: (q) => con(C.darVuelta(carta, q)),
+    /** Llena un hueco (`''`: lo vacía) y deja elegido lo que quedó ahí. */
+    llenar: (i, q, cuales) => { const ok = con(C.llenar(carta, i, q, cuales)); if (ok) ponSel(q || 'h' + i); return ok; },
+    vestir: (q, x) => con(C.vestir(carta, q, x), 'Ya hay ' + C.PLACAS_MAX + ' piezas con placa: deja suelta una de ésas primero'),
+    frase: (i, f) => { const n = C.con1(carta, 'frase', f); if (con(f ? C.llenar(n, i, 'frase') : C.con1(C.llenar(carta, i, 'gente') || carta, 'frase', ''))) ponSel(f ? 'frase' : 'gente'); },
+    cambiar: (x) => con({ ...carta, ...x }), ponerDe: (l, k) => con(C.con1(carta, l, k)),
+    plantilla: (p, col) => { ponSel(''); return con(C.desdePlantilla(p, col)); }, alAzar: () => { ponSel(''); return con(C.alAzar(meritos)); } };
 }
