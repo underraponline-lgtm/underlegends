@@ -162,6 +162,7 @@ jobs:
           node bot/drop_discord_prueba.mjs
           # 💬 @ULAYA card (23/11/2026): qué lee el grabador de cada mención, qué manda al Worker y qué publica (sin red)
           node grabador/mencion_prueba.js
+          if [ -f grabador/tickets_hilo_prueba.js ]; then node grabador/tickets_hilo_prueba.js; fi
           # ✅ el check de las inscripciones (25/12/2026): qué es una inscripción, de quién es, un solo sello, los topes, el paso de
           # quieto a animado y que apagado no haga nada (sin red). Sólo si ya está: va con el grabador
           if [ -f grabador/check_insc_prueba.js ]; then node grabador/check_insc_prueba.js; fi
@@ -295,6 +296,7 @@ jobs:
           # 🎫 los tickets de soporte (29/11/2026): el panel y los formularios en los topes, y abrir, atender, cerrar,
           # calificar, reabrir, la transcripción y eliminar con un Discord de mentira
           node bot/tickets_prueba.mjs
+          node bot/tickets_ulaya_prueba.mjs
           # 🐣 el Evento de Nuevos (29/11/2026): la rueda de los que conducen y el «¿cómo te fue?»
           node bot/nuevos_extra_prueba.mjs
           # 🏠 las dos tarjetas del Lobby (26/12/2026): quién ve cuál, sin host ninguna, y anotarse en la misma lista que Discord

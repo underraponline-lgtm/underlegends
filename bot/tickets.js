@@ -14,9 +14,11 @@
 //     hilo, y le pide a la persona que califique la atención (⭐ 1 a 5, en el registro). «🔓 Reabrir» lo vuelve a abrir.
 //   · LA TRANSCRIPCIÓN, A QUIEN LA PIDE, COMO ARCHIVO EFÍMERO: nunca por DM (bot/buzon.js: el bot no manda DMs).
 //   · ELIMINAR es del staff, con confirmación, y guarda la transcripción antes de borrar el hilo.
+//   · 🤖 LAS DUDAS Y LO DE LA PÁGINA LAS MIRA PRIMERO ULAYA (27/12/2026), con «🙋 Llamar al equipo». Ver bot/tickets_ulaya.js
 // La prueba: bot/tickets_prueba.mjs.
 import * as V from './vista.js';
 import * as DR from './dragon.js';
+import * as TU from './tickets_ulaya.js';
 
 export const GUILD_DRA = '841017460341604382';
 export const CANAL = '1498326838576156904';              // 🎟️˚┊ticket-soporte
@@ -157,19 +159,21 @@ export function bienvenidaMsg(tk) {
   const t = TIPOS[tk.tipo];
   return { flags: V.V2, allowed_mentions: { users: [String(tk.quien)] }, components: [
     V.T('<@' + tk.quien + '>'),
-    V.caja(V.COLOR.mag, [V.T('### ' + t.e + ' ' + t.n + '\nGracias por escribirnos. Alguien del staff lo va a ver lo antes posible: '
-      + 'te va a sonar cuando escriba acá. Mientras tanto, si quieres sumar algo (capturas, links), escríbelo en este hilo.'),
+    V.caja(V.COLOR.mag, [V.T('### ' + t.e + ' ' + t.n + '\nGracias por escribirnos. ' + (TU.SOLA.includes(tk.tipo)
+      ? '**ULAYA** lo mira ahora mismo. Si no te sirve, con un botón viene una persona del equipo.'
+      : 'Alguien del staff lo va a ver lo antes posible: te va a sonar cuando escriba aquí.')
+      + ' Si quieres sumar algo (capturas, links), escríbelo en este hilo.'),
     V.sep(), V.T(detalle(tk.tipo, tk.r || {})),
     V.T('-# 🔒 **Cerrar** cuando esté resuelto · 📑 **Transcripción** te da todo el hilo en un archivo · Sé respetuoso: es un espacio para resolverlo.')]),
     V.fila(V.boton('Cerrar', 'tk:c:' + tk.hilo, 1, { emoji: { name: '🔒' } }), V.boton('Transcripción', 'tk:tr:' + tk.hilo, 2, { emoji: { name: '📑' } }),
       V.boton('Eliminar', 'tk:d:' + tk.hilo, 4, { emoji: { name: '⛔' } })),
   ] };
 }
-const ESTADOS = { a: ['🟡', 'Sin atender'], t: ['🔵', 'Atendido'], c: ['🔒', 'Cerrado'], x: ['⛔', 'Eliminado'] };
+const ESTADOS = { a: ['🟡', 'Sin atender'], u: ['🤖', 'Le contestó ULAYA'], e: ['🙋', 'Espera a una persona'], t: ['🔵', 'Atendido'], c: ['🔒', 'Cerrado'], x: ['⛔', 'Eliminado'] };
 /** La tarjeta del registro (hilo TICKETS de reportes): quién, qué, cómo va, quién lo atiende y la nota. Pura. */
 export function registroMsg(tk) {
   const t = TIPOS[tk.tipo] || { n: tk.tipo, e: '🎫' };
-  const est = tk.estado === 'a' && (tk.staff || []).length ? 't' : tk.estado;
+  const est = tk.estado === 'a' && (tk.staff || []).length ? 't' : tk.estado === 'a' && tk.eq ? 'e' : tk.estado === 'a' && tk.ia ? 'u' : tk.estado;
   const [ic, txt] = ESTADOS[est] || ESTADOS.a;
   const staff = (tk.staff || []).map((s) => '<@' + s + '>').join(', ');
   const ls = ['### ' + t.e + ' ' + t.n, '👤 <@' + tk.quien + '>' + (tk.contra ? ' · reporta a <@' + tk.contra + '>' : '') + ' · <t:' + Math.floor(tk.t / 1000) + ':R>',
@@ -227,6 +231,8 @@ export function tablas(sql) {
   sql.exec('CREATE INDEX IF NOT EXISTS tickets_quien ON tickets (quien, estado)');
   // 🛡️ cuándo se pidió la última transcripción de cada ticket
   try { sql.exec('ALTER TABLE tickets ADD COLUMN trt INTEGER'); } catch (e) { /* ya estaba */ }
+  // 🤖 cuántas veces le contestó ULAYA, y cuándo se llamó al equipo (27/12/2026)
+  for (const c of ['ia', 'eq']) { try { sql.exec('ALTER TABLE tickets ADD COLUMN ' + c + ' INTEGER'); } catch (e) { /* ya estaba */ } }
 }
 const fila1 = (sql, q, ...a) => sql.exec(q, ...a).toArray()[0] || null;
 function uno(o, hilo) {
@@ -295,6 +301,23 @@ export function atender(o, d) {
   if (!ya) o.sql.exec('UPDATE tickets SET staff = ? WHERE hilo = ?', JSON.stringify(tk.staff.concat([String(d.staff)]).slice(-6)), tk.hilo);
   return { ok: true, ya, tk: uno(o, d.hilo) };
 }
+/** `/ticket-llamar`: `{hilo}` → `{ok, tk}`, o `{ya: true}` si ya hay alguien o se llamó hace menos de una hora */
+export function llamar(o, d, ahora = Date.now()) {
+  const tk = uno(o, d.hilo);
+  if (!tk || tk.estado !== 'a') return { error: 'no está' };
+  if (tk.staff.length || (tk.eq && ahora - tk.eq < TU.LLAMAR_ENTRE_MS)) return { ya: true, tk };
+  o.sql.exec('UPDATE tickets SET eq = ? WHERE hilo = ?', ahora, tk.hilo);
+  return { ok: true, tk: uno(o, tk.hilo) };
+}
+/** `/ticket-ia`: `{hilo, quien}` → `{ok, tk}` si a ULAYA le toca contestar (y lo cuenta), o `{no}` */
+export function tocaIA(o, d) {
+  const tk = uno(o, d.hilo);
+  if (!tk || tk.estado !== 'a' || String(tk.quien) !== String(d.quien || '') || !TU.SOLA.includes(tk.tipo)) return { no: 'no es' };
+  if (tk.staff.length || tk.eq) return { no: 'hay alguien' };
+  if ((tk.ia || 0) >= TU.MAX_IA) return { no: 'tope', tk };
+  o.sql.exec('UPDATE tickets SET ia = COALESCE(ia, 0) + 1 WHERE hilo = ?', tk.hilo);
+  return { ok: true, tk: uno(o, tk.hilo) };
+}
 /** `/ticket-estado`: `{hilo, estado: 'a'|'c'|'x', por}` → `{ok, tk}` */
 export function estado(o, d, ahora = Date.now()) {
   if (!['a', 'c', 'x'].includes(d.estado)) return { error: 'faltan datos' };
@@ -345,6 +368,7 @@ export function semanaMsg(xs, sinAtender) {
     xs.length ? Object.entries(porTipo).map(([k, n]) => ((TIPOS[k] || {}).e || '🎫') + ' ' + ((TIPOS[k] || {}).n || k) + ': **' + n + '**').join('\n') : 'Nadie abrió un ticket esta semana.',
     '', '🔒 Cerrados: **' + xs.filter((x) => x.estado === 'c').length + '** · 🟡 abiertos: **' + xs.filter((x) => x.estado === 'a').length + '**',
     '⭐ Calificación: ' + (prom ? '**' + prom + '** de 5 (' + notas.length + (notas.length === 1 ? ' voto)' : ' votos)') : 'nadie calificó todavía'),
+    ...(xs.some((x) => x.ia) ? ['🤖 Los resolvió ULAYA sin llamar a nadie: **' + xs.filter((x) => x.estado === 'c' && x.ia && !x.eq && (!x.staff || x.staff === '[]')).length + '**'] : []),
     sinAtender.length ? '⚠️ **Sin atender hace más de un día:** ' + sinAtender.map((x) => '<#' + x.hilo + '>').join(' ') : '✅ Ninguno sin atender hace más de un día.'];
   return { flags: V.V2, allowed_mentions: { parse: [] }, components: [V.caja(V.COLOR.mag, [V.T(ls.join('\n'))])] };
 }
@@ -371,7 +395,7 @@ export async function vuelta(o, ahora = Date.now()) {
   const est = o.leer(ESTADO) || {};
   if (lunesET(ahora) && horaDe(ahora) >= 12 && est.lunes !== diaDe(ahora)) {
     o.guardar(ESTADO, Object.assign({}, est, { lunes: diaDe(ahora) }));
-    const xs = o.sql.exec('SELECT hilo, tipo, estado, nota, staff, t FROM tickets WHERE t > ?', ahora - 7 * 24 * 3600 * 1000).toArray();
+    const xs = o.sql.exec('SELECT hilo, tipo, estado, nota, staff, t, ia, eq FROM tickets WHERE t > ?', ahora - 7 * 24 * 3600 * 1000).toArray();
     const sin = o.sql.exec("SELECT hilo, staff, t FROM tickets WHERE estado = 'a' AND t < ?", ahora - 24 * 3600 * 1000).toArray()
       .filter((x) => { try { return !JSON.parse(x.staff || '[]').length; } catch (e) { return true; } });
     resumen = !!(await discord(env, 'POST', '/channels/' + LOG + '/messages', semanaMsg(xs, sin)));
@@ -386,6 +410,8 @@ export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
   if (ruta === '/ticket-nuevo') return nuevo(o, d, ahora);
   if (ruta === '/ticket-log') return log(o, d);
   if (ruta === '/ticket-atender') return atender(o, d);
+  if (ruta === '/ticket-llamar') return llamar(o, d, ahora);
+  if (ruta === '/ticket-ia') return tocaIA(o, d);
   if (ruta === '/ticket-estado') return estado(o, d, ahora);
   if (ruta === '/ticket-nota') return calificar(o, d);
   if (ruta === '/ticket-ver') { const tk = uno(o, d.hilo); return tk ? { ok: true, tk } : { error: 'no está' }; }
@@ -501,7 +527,37 @@ async function guardarTranscripcion(env, tk, por, motivo) {
 }
 const editarLog = (env, tk) => (esId(tk.log) ? discord(env, 'PATCH', '/channels/' + LOG + '/messages/' + tk.log, registroMsg(tk)) : Promise.resolve(null));
 
-/** Los botones y el menú: `tk:p` (tipo), `tk:at|c|o|tr|d|dx|n:<hilo>[:<n>]` */
+/** 🙋 Llama al equipo una sola vez: le suena al Staff en su registro y la tarjeta lo dice. `true` si llamó recién */
+async function llamarEquipo(env, hilo) {
+  const r = await alObjeto(env, 'ticket-llamar', { hilo });
+  if (!r || !r.ok) return false;
+  await discord(env, 'POST', '/channels/' + LOG + '/messages', TU.avisoStaffMsg(r.tk, ROL_STAFF, GUILD_DRA));
+  await editarLog(env, r.tk);
+  return true;
+}
+/** 🤖 ULAYA mira el ticket: contesta con su botón, o llama al equipo si no sabe. Si no es de los suyos, nada */
+export async function mirarUlaya(env, hilo, quien, texto) {
+  const t = await alObjeto(env, 'ticket-ia', { hilo, quien });
+  if (!t || !t.ok) {
+    if (t && t.no === 'tope' && await llamarEquipo(env, hilo)) await discord(env, 'POST', '/channels/' + hilo + '/messages', TU.noSeMsg());
+    return { no: (t && t.no) || 'red' };
+  }
+  await discord(env, 'POST', '/channels/' + hilo + '/typing');
+  let r = null;
+  try {
+    r = await TU.contestar(env, texto, await TU.caso(env, quien), (q) => alObjeto(env, 'recibidor-ctx', { q, fijo: '' }));
+  } catch (e) { r = null; }
+  if (r) {
+    await discord(env, 'POST', '/channels/' + hilo + '/messages', TU.respuestaMsg(hilo, r));
+    await editarLog(env, t.tk);
+    return { ok: true, de: r.de };
+  }
+  await llamarEquipo(env, hilo);
+  await discord(env, 'POST', '/channels/' + hilo + '/messages', TU.noSeMsg());
+  return { ok: true, de: 'equipo' };
+}
+
+/** Los botones y el menú: `tk:p` (tipo), `tk:at|av|eq|c|o|tr|d|dx|n:<hilo>[:<n>]` */
 export async function componente(i, env, ctx) {
   const cid = String((i.data && i.data.custom_id) || '');
   const [, que, hilo, n] = cid.split(':');
@@ -527,14 +583,30 @@ export async function componente(i, env, ctx) {
   const tk = v && v.tk;
   if (!tk) return responder(4, V.avisoMsg('No encontré ese ticket.'));
   const dueno = String(tk.quien) === yo, staff = esStaff(i);
-  if (que === 'at') {
+  // 🙋 «Llamar al equipo»: quien lo abrió. Si ya hay alguien o se llamó hace poco, se dice y no suena de nuevo
+  if (que === 'eq') {
+    if (!dueno && !staff) return responder(4, V.avisoMsg('Sólo quien abrió el ticket llama al equipo.'));
+    if (tk.estado !== 'a') return responder(4, V.avisoMsg('Este ticket está cerrado: tócale **Reabrir** y seguimos.'));
+    if (tk.staff.length || (tk.eq && Date.now() - tk.eq < TU.LLAMAR_ENTRE_MS)) {
+      return responder(4, V.avisoMsg(tk.staff.length ? '✋ Ya te atiende una persona del equipo: escríbele aquí mismo.' : '🙋 Ya los llamé. Te va a sonar cuando alguien escriba aquí.'));
+    }
+    luego(ctx, llamarEquipo(env, hilo));
+    return responder(4, TU.llamadoMsg());
+  }
+  // `av`: el mismo «Atender», desde el aviso que le suena al staff (se edita ese mensaje, no la tarjeta del registro)
+  if (que === 'at' || que === 'av') {
     if (!staff) return responder(4, V.avisoMsg('Sólo el staff atiende tickets.'));
     const r = await alObjeto(env, 'ticket-atender', { hilo, staff: yo });
     luego(ctx, (async () => {
       await discord(env, 'PUT', '/channels/' + hilo + '/thread-members/' + yo);
       if (!r.ya) await discord(env, 'POST', '/channels/' + hilo + '/messages', { flags: V.V2, allowed_mentions: { users: [String(tk.quien)] },
         components: [V.T('✋ <@' + yo + '> atiende tu ticket, <@' + tk.quien + '>.')] });
+      if (que === 'av') await editarLog(env, r.tk);
     })());
+    if (que === 'av') {
+      return responder(7, { flags: V.V2, allowed_mentions: { parse: [] }, components: [
+        V.T('✋ <@' + yo + '> atiende a <@' + tk.quien + '> en <#' + hilo + '>.')] });
+    }
     return responder(7, registroMsg(r.tk));
   }
   if (que === 'c') {
@@ -612,13 +684,16 @@ export function enviarModal(i, env, ctx, ahora = Date.now()) {
     method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).catch(() => {});
   luego(ctx, (async () => {
     let data;
-    try { data = await abrir(env, yo, nombreDe(i), tipo, f, ahora); } catch (e) { data = null; }
+    const queda = {};
+    try { data = await abrir(env, yo, nombreDe(i), tipo, f, ahora, queda); } catch (e) { data = null; }
     await editar(data || V.avisoMsg('No pude abrir tu ticket: prueba de nuevo en un minuto.'));
+    // 🤖 y recién ahí ULAYA: quien lo abrió ya tiene su link, y no espera a la IA para verlo
+    if (queda.hilo && TU.SOLA.includes(tipo)) await mirarUlaya(env, queda.hilo, yo, [f.r.que, f.r.donde].filter(Boolean).join('. '));
   })());
   return responder(4, V.momentoMsg(null, true, null, '⏳ Abriendo tu ticket…'));
 }
 /** Lo que hace el formulario: ¿puede? → el hilo privado con la persona → su fila → el registro del staff. */
-export async function abrir(env, yo, nombre, tipo, f, ahora = Date.now()) {
+export async function abrir(env, yo, nombre, tipo, f, ahora = Date.now(), queda = {}) {
   const p = await alObjeto(env, 'ticket-puede', { quien: yo, tipo });
   if (p && p.ya) return V.avisoMsg('Ya tienes un ticket abierto de eso: escribe ahí.', [V.enlace('Ir a mi ticket', 'https://discord.com/channels/' + GUILD_DRA + '/' + p.ya, '🔗')]);
   if (p && !p.ok) return V.avisoMsg(porQueNo(p));
@@ -627,19 +702,31 @@ export async function abrir(env, yo, nombre, tipo, f, ahora = Date.now()) {
   await discord(env, 'PUT', '/channels/' + h.id + '/thread-members/' + yo);
   const n = await alObjeto(env, 'ticket-nuevo', { hilo: h.id, quien: yo, tipo, r: f.r, contra: f.contra, nombre });
   if (!n || !n.tk) return null;
+  queda.hilo = h.id;
   await discord(env, 'POST', '/channels/' + h.id + '/messages', bienvenidaMsg(n.tk));
   const lg = await discord(env, 'POST', '/channels/' + LOG + '/messages', registroMsg(n.tk));
   if (lg && esId(lg.id)) await alObjeto(env, 'ticket-log', { hilo: h.id, log: lg.id });
   const t = TIPOS[tipo];
   return V.mensaje({ color: V.COLOR.verde, efimero: true, dentro: [V.T('### ' + t.e + ' ¡Ticket abierto!\nTu hilo privado está listo: <#' + h.id
-    + '>. El staff lo va a ver ahí y te va a sonar cuando escriba.')], filas: [[V.enlace('Ir a mi ticket', 'https://discord.com/channels/' + GUILD_DRA + '/' + h.id, '🔗')]] });
+    + '>. ' + (TU.SOLA.includes(tipo) ? 'ULAYA te contesta ahí en un momento.' : 'El staff lo va a ver ahí y te va a sonar cuando escriba.'))], filas: [[V.enlace('Ir a mi ticket', 'https://discord.com/channels/' + GUILD_DRA + '/' + h.id, '🔗')]] });
 }
 
-/** 🔁 `/tickets` (clave del ciclo: `bot/tickets.py`). `{accion: 'panel' | 'estado'}` */
+/** 🔁 `/tickets` (clave del ciclo: `bot/tickets.py`, y el grabador). `{accion: 'panel' | 'estado' | 'mensaje' | 'probar'}` */
 export async function ruta(req, env) {
   let d = {};
   try { d = await req.json(); } catch (e) { d = {}; }
   const json = (x, st = 200) => new Response(JSON.stringify(x), { status: st, headers: { 'content-type': 'application/json; charset=utf-8' } });
+  // 💬 lo que quien abrió el ticket sigue escribiendo en su hilo (grabador/tickets_hilo.js): ULAYA otra vez, mientras no haya nadie
+  if (d.accion === 'mensaje') {
+    if (!esId(d.hilo) || !esId(d.quien) || TU.esCortesia(d.texto)) return json({ no: 'nada' });
+    return json(await mirarUlaya(env, String(d.hilo), String(d.quien), String(d.texto || '').slice(0, 1000)));
+  }
+  // 🔎 qué contestaría, sin escribir en ningún lado
+  if (d.accion === 'probar') {
+    if (!esId(d.quien)) return json({ error: 'quién' }, 400);
+    const c = await TU.caso(env, String(d.quien));
+    return json({ caso: c, r: await TU.contestar(env, String(d.texto || ''), c, (q) => alObjeto(env, 'recibidor-ctx', { q, fijo: '' })) });
+  }
   const est = ((await alObjeto(env, 'ticket-panel', {})) || {}).estado || {};
   if (d.accion === 'estado') return json({ ok: true, estado: est });
   if (d.accion === 'panel') {
