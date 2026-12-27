@@ -21,7 +21,7 @@ import { Bandera, Cara, ConMas, Vacio, accion, usePerfiles } from './piezas.jsx'
 import { CrewCirculo } from './arriba.jsx';
 import { escudoDe, tinta } from './escudo.jsx';
 import { razonesCrew } from './parati.js';
-import { notaTarjeta, accionCrew, armarCrews as armar, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, ptsSemana, useCrews } from './crews.js';
+import { crewsAbiertas, notaTarjeta, accionCrew, armarCrews as armar, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, ptsSemana, useCrews } from './crews.js';
 import { Anillo, CrearCrew, EntrarDeNuevo, TierChip, consejosCrew } from './crewpanel.jsx';
 import CSS_PAGINA from './css/crews.css?inline';
 import { usarCss } from './css.js';
@@ -68,7 +68,7 @@ export function CrewsPagina({ liga, dc, qs }) {
   // en frío de Crews nadie lo bajaba ni rearmaba la lista al llegar —faltaban banderas, «De tu servidor/país» y salía
   // «Dormida»—. Con `P`, la lista (y TuCrew con sus consejos) se rearma sola
   const P = usePerfiles();
-  const xs = useMemo(() => armar(liga, todas, mia, P), [liga, todas, mia, P]);
+  const xs = useMemo(() => armar(liga, todas, mia, P && !crewsAbiertas() ? { ...P, e: null } : P), [liga, todas, mia, P]);
   const yo = liga.yo;
   // «Te aceptan» prendido para quien busca crew (como «sólo clanes a los que puedo entrar» de Clash of Clans)
   const fil = filElegido !== null ? filElegido : dc && mia && mia.de && !mia.crew ? 'lugar' : '';
@@ -89,7 +89,8 @@ export function CrewsPagina({ liga, dc, qs }) {
   const mias = xs.find((x) => x.mia);
   // ⭐ `sigueTodos` (18/11/2026): `conozco` (crews.js) ya cuenta a quien sigues fuera de las 200 filas, y con `sigue` el
   // filtro no salía a quien sólo sigue a gente de más abajo
-  const filtros = FILTROS.filter(([v]) => (v === 'servidor' ? yo && yo.sv : v === 'pais' ? yo && yo.cc : v === 'conozco' ? (liga.sigueTodos || liga.sigue || []).length : true));
+  const filtros = FILTROS.filter(([v]) => (v === 'servidor' ? yo && yo.sv : v === 'pais' ? yo && yo.cc : v === 'conozco' ? (liga.sigueTodos || liga.sigue || []).length : true))
+    .map((f) => (f[0] === 'servidor' && !crewsAbiertas() ? [f[0], 'De tu servidor'] : f));
   const enCrews = xs.reduce((a, x) => a + x.ks.length, 0);
   const jugaronSem = xs.filter((x) => x.jugaron > 0).length;
   // ⭐ PARA TI: el MAZO del remake (29/10/2026), sin crew todavía —o sin cuenta—, para que se vea qué hay
@@ -148,7 +149,7 @@ export function CrewsPagina({ liga, dc, qs }) {
         {promo}
         {reco.length ? (
           <section className="crw-sec" id="crw-mazo" aria-labelledby="crw-mazo-h">
-            <div className="crw-tit"><h2 id="crw-mazo-h">Crews para ti</h2><small>{buscando ? 'Desliza. La que te guste: «Unirme» y estás adentro.' : 'Las crews más vivas de la semana.'}</small></div>
+            <div className="crw-tit"><h2 id="crw-mazo-h">{crewsAbiertas() ? 'Crews para ti' : 'Para ti'}</h2><small>{buscando ? 'Desliza. La que te guste: «Unirme» y estás adentro.' : 'Las crews más vivas de la semana.'}</small></div>
             <ul className="crw-mazo">{reco.map((x) => <li key={x.c.id}><CartaCrew liga={liga} x={x} T={T} dc={dc} mia={mia} /></li>)}</ul>
           </section>
         ) : null}
@@ -227,7 +228,7 @@ function CartaCrew({ liga, x, T, dc, mia }) {
   const col = e ? '#' + e.a : '#030304';
   const caras = x.filas.slice().sort((a, b) => (a.pos || 1e9) - (b.pos || 1e9)).slice(0, 5);
   const pct = pctDe(x);
-  const razones = razonesCrew(x, siglaDe);
+  const abiertas = crewsAbiertas(), razones = abiertas ? razonesCrew(x, siglaDe) : [];
   return (
     <article className="crw-carta">
       <a className="crw-banda" href={enlaceCrew(c.id)} style={{ background: col, color: tinta(col) }}>
@@ -248,7 +249,8 @@ function CartaCrew({ liga, x, T, dc, mia }) {
         </div>
         <div className="crw-semana-c">
           <Anillo pct={pct} tam={58} grosor={7}><b>{pct}%</b></Anillo>
-          <span><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana.</span>
+          <span><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana.
+            {!abiertas && x.deMiPais ? <><br />🤝 {x.deMiPais === 1 ? '1 de tu país' : x.deMiPais + ' de tu país'} adentro</> : null}</span>
         </div>
         <div className="crw-pie">
           <Unirme x={x} dc={dc} mia={mia} />

@@ -18,6 +18,7 @@ import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { DIAS, MESES, limpio, num, siglaDe, utc } from './liga.js';
 import { Bandera, Cara, Compartir, Ico, Sec, accion, enlace, nombrePais, silueta, usePerfiles } from './piezas.jsx';
 import { ligasPara, razonesLiga } from './parati.js';
+import { crewsAbiertas, useCrews } from './crews.js';
 import { Numero, useDesliza } from './anima.js';
 import { Miniatura, abrirVideo } from './video.jsx';
 import { pedirLigas } from './ligas_datos.js';
@@ -1081,7 +1082,11 @@ function Ficha3({ liga, L, h, e, razon = '' }) {
 // ── 🧭 LIGAS PARA TI (Dlx, 22/12/2026: «recomendarte crews de tus mismos servidores, sí. Y ligas también»). Las que se
 // disputan en los servidores donde compites y donde todavía no estás, con su porqué (parati.js). Sin cuenta o sin ninguna
 // que sirva, no hay sección ────────────────────────────────────────────────────────────────────────────────────────────
-function LigasParaTi({ liga, ls, hs, est }) {
+function LigasParaTi(p) {
+  useCrews('todas');   // sale el mismo día que lo nuevo de crews (`crewsAbiertas()`)
+  return crewsAbiertas() ? <MisLigas {...p} /> : null;
+}
+function MisLigas({ liga, ls, hs, est }) {
   const P = usePerfiles();
   const yo = liga.yo;
   const xs = useMemo(() => {

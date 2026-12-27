@@ -6,6 +6,7 @@
 //
 // ⚠️ NO SOBRECARGAR (Dlx, 02/10: «la cosa no es sobrecargar las cosas»): las cartas nuevas de un mismo día van en UNA
 // publicación —eran 46 de 80 renglones—, y Felicitar va sólo en los logros de verdad (campeón, rango, Most Wanted).
+import { crewsAbiertas } from './crews.js';
 import { MESES, ksDe, limpio, num, siglaDe } from './liga.js';
 import { Escudo, escudoDe } from './escudo.jsx';
 import { Alguien, Algunos, Cara, Carta, Ico, accion, promoAbierta } from './piezas.jsx';
@@ -100,7 +101,7 @@ export function Pub({ liga, it, A }) {
     cat = 'CREWS · SUBE DE TIER';
     vis = /^esc:/.test(it.logo || '') ? <span className="pub-logo con-esc"><Escudo e={escudoDe(it.logo, it.nombre)} /></span>
       : it.logo ? <img className="pub-logo" alt="" src={it.logo} /> : <span className="pub-rg" style={{ background: col }}>{String(it.tn || '').slice(0, 2)}</span>;
-    txt = <><b>{limpio(it.nombre)}</b> sube a <b style={{ color: col }}>{it.tn}</b>{it.tarjeta ? ' y abre más estilos para su tarjeta de crew' : ''}</>;
+    txt = <><b>{limpio(it.nombre)}</b> sube a <b style={{ color: col }}>{it.tn}</b>{it.tarjeta && crewsAbiertas() ? ' y abre más estilos para su tarjeta de crew' : ''}</>;
     det = it.pts ? num(it.pts) + ' puntos en la semana' : '';
     acc = <a className="pub-a" href={'#/crew/' + encodeURIComponent(it.crew)}>Ver la crew</a>;
   } else if (it.tipo === 'pase') {

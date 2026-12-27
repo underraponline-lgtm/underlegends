@@ -7,9 +7,9 @@ import { limpio, norm, num, siglaDe } from './liga.js';
 import { razonesCrew } from './parati.js';
 import { Cara, DosToques } from './piezas.jsx';
 import { aBase64, achicar } from './imagen.js';
-import { notaTarjeta, ENTRADA_NOMBRE, ROL_NOMBRE, accionCrew, armarCrews, codigoLink, crewDe, diaCrew, errorCrew, linkCrew, pedirMia, ptsSemana, quedan, useCrews } from './crews.js';
-import { BORDES, COLORES, DIVISIONES, Escudo, FORMAS, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, SIMBOLOS, codigoEscudo, delNombre,
-  esTrazo, leerEscudo, sugerirSigla } from './escudo.jsx';
+import { crewsAbiertas, notaTarjeta, ENTRADA_NOMBRE, ROL_NOMBRE, accionCrew, armarCrews, codigoLink, crewDe, diaCrew, errorCrew, linkCrew, pedirMia, ptsSemana, quedan, useCrews } from './crews.js';
+import { COLORES, Escudo, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, SIMBOLOS, codigoEscudo, delNombre,
+  esTrazo, leerEscudo, piezasHoy, sugerirSigla } from './escudo.jsx';
 
 // el orden de las letras para elegir el mínimo (de la mejor a la peor): sólo el orden, los umbrales viven en comun/rangos.py
 const LETRAS = ['SSS', 'SS', 'S', 'A', 'B', 'C', 'D', 'E'];
@@ -280,19 +280,21 @@ export function CrewsParaVos({ liga, max = 3, seccion = '' }) {
   // uno, para la razón que se ve (parati.js)
   const todos = usePerfiles(!!(todas && mia && mia.de && !mia.crew));
   if (!todas || !mia || !mia.de || mia.crew) return null;
-  const xs = armarCrews(liga, todas, mia, todos ? window.PERF : null).filter((x) => x.puede && x.act > 0).sort((a, b) => b.reco - a.reco).slice(0, max);
+  const ab = crewsAbiertas();
+  const xs = armarCrews(liga, todas, mia, todos ? (ab ? window.PERF : { p: todos }) : null).filter((x) => x.puede && x.act > 0).sort((a, b) => b.reco - a.reco).slice(0, max);
   if (!xs.length) return null;
   // `seccion`: envuelta en su sección sólo cuando hay algo (en el perfil, una sección vacía dejaba un hueco)
   const bloque = (
     <div className="cw-bloque cw-paravos">
-      <h3 className="cw-h">Crews para ti</h3>
+      <h3 className="cw-h">{ab ? 'Crews para ti' : 'Recomendadas para ti'}</h3>
       <ul className="cw-lista">{xs.map((x) => (
         <li key={x.c.id}>
           <a href={enlaceCrew(x.c.id)}><b>{limpio(x.c.nombre)}</b></a>
-          {razonesCrew(x, siglaDe).length ? <span className="cw-porque">{razonesCrew(x, siglaDe).join(' · ')}</span> : null}
+          {ab && razonesCrew(x, siglaDe).length ? <span className="cw-porque">{razonesCrew(x, siglaDe).join(' · ')}</span> : null}
           {/* «1 rapero», no «1 raperos» (18/11/2026): una crew con sólo su fundador también sale acá */}
-          <small>{x.ks.length === 1 ? '1 rapero' : x.ks.length + ' raperos'}{x.jugaron ? ' · ' + x.jugaron + (x.jugaron === 1 ? ' compitió' : ' compitieron') + ' esta semana' : ''}
-            {' · '}{x.invitado ? 'entras directo' : x.c.entrada === 'abierta' ? 'entras directo' : 'pides entrar'}</small>
+          <small>{x.ks.length === 1 ? '1 rapero' : x.ks.length + ' raperos'}{ab ? (x.jugaron ? ' · ' + x.jugaron + (x.jugaron === 1 ? ' compitió' : ' compitieron') + ' esta semana' : '')
+            : (x.conozco.length ? ' · ' + x.conozco.length + ' que sigues' : '') + (x.deMiSv ? ' · ' + x.deMiSv + ' de tu servidor' : '')}
+            {' · '}{x.invitado ? (ab ? 'entras directo' : 'te invitaron') : x.c.entrada === 'abierta' ? 'entras directo' : 'pides entrar'}</small>
         </li>
       ))}</ul>
       <a className="btn borde2 chico" href="#/crews">Ver todas las crews</a>
@@ -760,6 +762,7 @@ function ModoLogo({ modo, setModo }) {
 /** 🛡️ Armar el escudo: forma, símbolo, división, borde y tres colores. `e` y `setE` los lleva quien lo usa (la vista
  *  grande, también). `sigla`: la de la crew, para el símbolo de la sigla. */
 export function ArmarEscudo({ e, setE, sigla }) {
+  const HOY = piezasHoy(crewsAbiertas());
   const otro = () => {
     const r = (xs) => xs[Math.floor(Math.random() * xs.length)];
     const a = r(COLORES);
@@ -767,7 +770,7 @@ export function ArmarEscudo({ e, setE, sigla }) {
     while (b === a) b = r(COLORES);
     let c = r(COLORES);
     while (c === a || c === b) c = r(COLORES);
-    setE({ forma: r(Object.keys(FORMAS)), simb: r(Object.keys(SIMBOLOS)), a, b, c, div: r(Object.keys(DIVISIONES)), borde: r(BORDES) });
+    setE({ forma: r(HOY.forma), simb: r(HOY.simb), a, b, c, div: r(HOY.div), borde: r(HOY.borde) });
   };
   const div = e.div || 'liso';
   // ⚠️ el tercer color no puede ser el del símbolo ni el del fondo: el símbolo desaparecía sobre la mitad dividida
@@ -808,16 +811,16 @@ export function ArmarEscudo({ e, setE, sigla }) {
       strokeLinecap="round" strokeLinejoin="round" /></svg>);
   return (
     <div className="ae">
-      {grilla('forma', 'Forma', Object.keys(FORMAS), NOMBRE_FORMA, 'f')}
+      {grilla('forma', 'Forma', HOY.forma, NOMBRE_FORMA, 'f')}
       <div className="ae-fila" role="radiogroup" aria-label="El símbolo">
         <span className="ae-t">Símbolo</span>
-        <span className="ae-grilla s">{Object.keys(SIMBOLOS).map((x) => (
+        <span className="ae-grilla s">{HOY.simb.map((x) => (
           <button key={x} type="button" role="radio" aria-checked={e.simb === x} title={NOMBRE_SIMBOLO[x]} className={e.simb === x ? 'on' : ''}
             onClick={() => elegir({ ...e, simb: x })}>{glifo(x)}</button>
         ))}</span>
       </div>
-      {grilla('div', 'División', Object.keys(DIVISIONES), NOMBRE_DIVISION, 'd')}
-      {grilla('borde', 'Borde', BORDES, NOMBRE_BORDE, 'b')}
+      {grilla('div', 'División', HOY.div, NOMBRE_DIVISION, 'd')}
+      {grilla('borde', 'Borde', HOY.borde, NOMBRE_BORDE, 'b')}
       {color('a', 'Fondo', 'El color del fondo')}
       {div !== 'liso' || e.borde === 'doble' ? color('c', div !== 'liso' ? 'División' : 'Ribete', 'El color de la división y el ribete') : null}
       {color('b', 'Símbolo', 'El color del símbolo')}
