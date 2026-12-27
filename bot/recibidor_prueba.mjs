@@ -6,6 +6,7 @@
 //
 //     node bot/recibidor_prueba.mjs
 import * as RC from './recibidor.js';
+import * as V from './vista.js';
 import * as G from '../grabador/recibidor.js';
 import { MARCA } from './vista.js';
 MARCA.si = false;   // 👣 las direcciones, sin su `?de=dc-…`: la marca la mira pasos_prueba.mjs
@@ -141,6 +142,30 @@ const urls = (m) => JSON.stringify(m).match(/https:\/\/[^"]+/g) || [];
   ok(JSON.stringify(r1).includes('✋ Lo recibe <@3333333333333333333>') && (t2.match(/✋ Lo recibe/g) || []).length === 1
     && t2.includes('"disabled":true') && t2.includes('Ir al mensaje') && JSON.stringify(r1.allowed_mentions) === '{"parse":[]}'
     && t2.includes(ex.slice(0, 20)), 'ya recibido: «✋ Lo recibe <@id>» una sola vez, el botón apagado, el link y el extracto siguen');
+}
+
+// ── 🎯 «¿alguien para rapear?» (26/12/2026): la cola, ahí mismo ──
+{
+  const SI = ['Alguien pa rapear', 'quien para batalla o free?', '¿Quién para un 1v1?', 'alguien para practicar batlla o free?', 'Quien para una batallita rapida', 'quien rapea', 'Alguien pa batallar @everyone'];
+  const NO = ['alguien para dupla', 'Quién ganó en la batalla de Dios vs number', 'necesito alguien para una compe 3v3', 'nadie quiere rapear con vos', 'alguien para jugar minecraft', 'que buena batalla', 'Necesito hablar con alguien q organize compes'];
+  ok(SI.every((t) => RC.pideRival(t) && RC.pregunta(t) && RC.clasificar(t).etiqueta === 'practicar'), 'pide rival', SI.filter((t) => !RC.pideRival(t)).join(' · '));
+  ok(!NO.some((t) => RC.pideRival(t)), 'y esto no es pedir rival', NO.filter((t) => RC.pideRival(t)).join(' · '));
+  const m = RC.respuesta('practicar', {}, RC.GUILD_DRA, null, '', 2), j = JSON.stringify(m);
+  ok(j.includes('"bb:voz"') && j.includes('"bb:esc"') && j.includes('hay 2 esperando') && !j.includes('rsal:') && !V.medir(m).problemas.length, 'los botones de la cola van en la respuesta, y cuántos esperan', j);
+  ok(!JSON.stringify(RC.respuesta('practicar')).includes('esperando.'), 'sin nadie esperando, no lo dice');
+  if (G.pideRival) {
+    ok(String(RC.RIVAL) === String(G.RIVAL) && String(RC.NO_RIVAL) === String(G.NO_RIVAL), 'las dos copias son la misma');
+    const van = [], f0 = globalThis.fetch;
+    globalThis.fetch = async (u, op = {}) => { if (String(u).endsWith('/recibidor')) van.push(JSON.parse(op.body)); return new Response('{"ok":true,"nada":true}', { status: 200 }); };
+    const R = new G.Recibidor({ client: { user: { id: '1550026808404217926' } }, token: 't', vigia: 'https://w', clave: 'k' });
+    R.c.escucha.add('1'); R.c.claras.add('2');
+    const msj = (id, canal, autor) => ({ id, content: 'alguien pa rapear?', author: { id: autor }, guild: { id: G.GUILD_DRA, members: { me: {} } },
+      member: { joinedTimestamp: Date.now() - 900 * 86400000, permissions: { has: () => true } }, channel: { id: canal, permissionsFor: () => ({ has: () => true }) }, mentions: { users: new Map() } });
+    await R.recibir(msj('800000000000000901', '1', '700000000000000901'));
+    await R.recibir(msj('800000000000000902', '2', '700000000000000902'));
+    globalThis.fetch = f0;
+    ok(van.length === 1 && van[0].viejo && van[0].canal === '1', 'lo pide alguien de hace años y del staff: se le contesta; en una arena, con un evento, no', JSON.stringify(van));
+  }
 }
 
 // ── 5. el grabador, con un Discord y un Worker de mentira ───────────────────────────────────────────────────────────

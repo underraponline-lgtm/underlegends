@@ -80,9 +80,9 @@ export const RESPUESTAS = {
     botones: ['llamada', 'competencias', 'llave', 'nuevos'],
   },
   practicar: {
-    texto: '¡Hola! 🎯 Para encontrar rival está **buscar batalla**: publica ahí cómo quieres batallar y te contesta quien '
-      + 'esté libre. También puedes entrar a un cypher y sumarte a quien esté.',
-    botones: ['busco', 'cypher'],
+    texto: '¡Hola! 🎯 Toca **Con voz** y te junto con alguien de tu nivel: te abro un hilo con tu rival y te digo a qué cypher '
+      + 'entrar. Si no tienes micro, toca **Escrita**.\nSi todavía no hay nadie, te guardo el lugar 45 minutos y te aviso apenas aparezca.',
+    botones: ['cola_voz', 'cola_esc', 'cypher'],
   },
   problema: {
     texto: '¡Hola! 🛠️ Prueba esto primero: sal de la llamada, cierra Discord y vuelve a entrar. Si te aparece un aviso de '
@@ -133,6 +133,8 @@ const BOTONES = {
   pagina: ['Calendario', '🗓️', PAGINA_EVENTOS], guia: ['La Guía', '📖', PAGINA_GUIA], tarjetas: ['Tarjetas', '🃏', PAGINA_TARJETAS],
   vincular: ['Verificarme', '🔗', V.URL_VINCULAR],
   llamada: ['Entrar a la llamada', '🔴'], competencias: ['Anotarme', '✍️'], llave: ['Ver la llave', '⚔️'],
+  // 🎯 los dos de la cola, los mismos del panel de buscar-batalla: se entra desde el chat, sin ir a otro canal
+  cola_voz: ['Con voz', '🎤', 'bb:voz'], cola_esc: ['Escrita', '✍️', 'bb:esc'],
   busco: ['Buscar batalla', '🎯', 'https://discord.com/channels/' + GUILD_DRA + '/1516367700648136814'],
   cypher: ['Boombap 24/7', '📻', 'https://discord.com/channels/' + GUILD_DRA + '/' + SALA],
   primeros: ['Boombap 24/7', '📻'], ligas_canal: ['El foro de ligas', '🏟️'], postulaciones: ['Postulaciones', '💼'],
@@ -188,7 +190,7 @@ export const ETIQUETAS = ['inscribirse', 'cuando', 'primer_evento', 'verificarse
 //: las que no elige nadie: salen de otra etiqueta (`en_vivo`, de inscribirse o cuando con una llave en juego)
 export const DERIVADAS = { en_vivo: ['inscribirse', 'cuando', 'primer_evento'] };
 //: 🔒 las que no escribe la IA: el evento en vivo, un problema con la llamada y el sello
-export const FIJAS = ['en_vivo', 'problema', 'check'];
+export const FIJAS = ['en_vivo', 'problema', 'check', 'practicar'];
 export const VIVO_MS = 40 * 60 * 1000;           // una llave de DRA sin campeón y tocada hace menos de esto: hay evento
 // 🧠 el de ULAYA en la página (bot/ulaya_ia.js) desde el 22/12/2026: con llama-3.2-1b Cloudflare contestaba el error 5028 siempre,
 // desde el 1/12 por lo menos, y como un error valía «nada», al que preguntaba no le contestaba nadie
@@ -239,7 +241,17 @@ export function prefiltro(texto) {
  * ⚠️ Copiado en grabador/recibidor.js, como el prefiltro. `pregunta()` es lo que deja pasar: esto o el prefiltro
  */
 export const PERDIDO = /\bexpli(?:ca|que|quen|can)\w*\b.{0,30}\b(?:aqui|aca|esto|server|servidor|hace|va|trata)\b|\b(?:que|q|k) (?:se )?hacen? (?:aqui|aca|en este|en el server)\b|\bde (?:que|q) (?:va|trata)\b|\bno entiendo (?:nada|como|que se)\b/;
-export const pregunta = (texto) => { const t = sinTilde(texto); return prefiltro(texto) || (t.trim().length > 0 && t.length <= MAX_LARGO && !explica(texto) && PERDIDO.test(t)); };
+export const pregunta = (texto) => { const t = sinTilde(texto); return prefiltro(texto) || pideRival(texto) || (t.trim().length > 0 && t.length <= MAX_LARGO && !explica(texto) && PERDIDO.test(t)); };
+
+/**
+ * 🎯 «¿ALGUIEN PARA RAPEAR?» (26/12/2026). Lo pide cualquiera, no sólo los nuevos: en tres semanas de chats, 47 personas lo pidieron
+ * 90 veces y a 61 no les escribió nadie en 15 minutos. En DRA ULAYA ofrece la cola ahí mismo (`bb:voz`, bot/busco.js). Medido
+ * contra esos mensajes: en DRA acierta los 21. ⚠️ SÓLO EN DRA: en los chats de los socios, no hasta que Dlx hable con los dueños
+ * («van a tomarlo como spam»). ⚠️ Copiado en grabador/recibidor.js, como el prefiltro.
+ */
+export const RIVAL = /\b(?:alguien|algien|algun[oa]?|quien|kien|nadie)\b.{0,28}\b(?:pa|para|pal|p|se (?:tira|anima|apunta|suma)|quiere|kiere|disponible|esta)\b.{0,24}\b(?:rap(?:ear|iar|eo)?|batall(?:a|as|ar|ita|itas|ear)|bat?lla|free|freestyl\w*|improvisar|practicar|entrenar|cypher|1 ?vs? ?1|(?:tirar(?:se)?|unas?|hacer) (?:barras|rimas|batall\w*|rounds?|minutos?))\b|\b(?:busco|necesito|falta|buscando)\b.{0,12}\b(?:rival|contrincante|batalla|alguien\b.{0,24}\b(?:rapear|batallar?|batallas|practicar|entrenar))\b|^\W*(?:@\w+ )?(?:quien|kien) (?:rapea|batalla|batallea|practica|entrena|free|batalla o free|free o batalla)\b/;
+export const NO_RIVAL = /\bdupla\b|\bequipo\b|\b[2-5] ?vs? ?[2-5]\b|\bgan[oa]\b|\bnadie quiere\b|\bcompe\b/;
+export const pideRival = (texto) => { const t = sinTilde(texto); return t.length <= 140 && RIVAL.test(t) && !NO_RIVAL.test(t); };
 
 /** Cómo suena una palabra: tolera faltas comunes (inscrivo, ago, kuando, rejistro, berifico) */
 export function sonido(p) {
@@ -329,6 +341,7 @@ const TABLA = Object.entries(EJEMPLOS).flatMap(([et, l]) => l.map((e) => ({ et, 
  * de largo. Si no, `seguro: false` y el Worker le pregunta a la IA (o, sin cupo, usa `etiqueta` si `puntos` llega a `SIN_IA`).
  */
 export function clasificar(texto) {
+  if (pideRival(texto)) return { etiqueta: 'practicar', seguro: true, puntos: 1 };
   // perdido y sin nombrar nada de la Liga: no quedan palabras que comparar
   if (PERDIDO.test(sinTilde(texto)) && !TEMA.test(sinTilde(texto))) return { etiqueta: 'como_funciona', seguro: true, puntos: 1 };
   const m = palabras(texto);
@@ -397,7 +410,7 @@ export const botonSaludo = (nuevo, canal) => V.boton('Saludar', 'rsal:' + nuevo 
  * La respuesta fija de una etiqueta, con sus links. `links`: `{eventos, nuevos, verificar}` (IDs de canales de DRA).
  * `saludo`: `{nuevo, canal}` para sumar «👋 Saludar» (sin eso, no va).
  */
-export function respuesta(etiqueta, links = {}, g = GUILD_DRA, saludo = null, escrito = '') {
+export function respuesta(etiqueta, links = {}, g = GUILD_DRA, saludo = null, escrito = '', esperan = 0) {
   const r = RESPUESTAS[etiqueta];
   if (!r) return null;
   const botones = [];
@@ -405,11 +418,13 @@ export function respuesta(etiqueta, links = {}, g = GUILD_DRA, saludo = null, es
     const [txt, emoji, url] = BOTONES[b] || [];
     if (!txt) continue;
     const u = url || (SNOW.test(String((links || {})[b] || '')) ? canalUrl(g, links[b]) : '');
-    if (u) botones.push(V.enlace(txt, u, emoji));
+    if (u.startsWith('bb:')) botones.push(V.boton(txt, u, 3, { emoji: { name: emoji } }));
+    else if (u) botones.push(V.enlace(txt, u, emoji));
   }
   const sal = saludo && SNOW.test(String(saludo.nuevo || '')) && SNOW.test(String(saludo.canal || ''))
     ? [botonSaludo(saludo.nuevo, saludo.canal)] : [];
-  return V.mensaje({ color: V.COLOR.verde, efimero: false, dentro: [V.T(textoDeco(etiqueta, g, escrito))], filas: [botones.slice(0, 5 - sal.length).concat(sal)],
+  return V.mensaje({ color: V.COLOR.verde, efimero: false, dentro: [V.T(textoDeco(etiqueta, g, escrito)
+    + (esperan > 0 ? '\n🔥 **Ahora mismo ' + (esperan === 1 ? 'hay alguien esperando' : 'hay ' + esperan + ' esperando') + '.**' : ''))], filas: [botones.slice(0, 5 - sal.length).concat(sal)],
     sinVincular: true });
 }
 
@@ -580,7 +595,10 @@ export function pedir(o, d, ahora = Date.now()) {
   if (et) {
     o.sql.exec('INSERT OR IGNORE INTO rcb_pregunta (msg, nuevo, canal, etiqueta, t) VALUES (?, ?, ?, ?, ?)', msg, nuevo, canal, et, ahora);
     const v = DERIVADAS.en_vivo.includes(et) ? enVivo(o, ahora) : null;
-    return v ? { estado: 'anotado', etiqueta: et, vivo: v } : { estado: 'anotado', etiqueta: et };
+    let esperan = 0;
+    // cuántos hay en la cola de voz ahora, sin contar a quien pregunta
+    if (et === 'practicar') { try { esperan = Number((fila(o, 'SELECT COUNT(*) AS n FROM busco_cola WHERE quien != ?', nuevo) || {}).n || 0); } catch (e) { esperan = 0; } }
+    return Object.assign({ estado: 'anotado', etiqueta: et }, v ? { vivo: v } : null, esperan ? { esperan } : null);
   }
   if (!d.ia) return { estado: 'nada' };
   const hoy = diaET(ahora);
@@ -746,7 +764,7 @@ export async function ruta(req, env) {
     // el grabador corta a los 15 s: lo que quede, y si no alcanza va el texto fijo
     if (P && P.C) escrito = await RIA.escribir(env, { q, C: P.C, botones: RESPUESTAS[cual].botones.map((b) => (BOTONES[b] || [])[0]).filter(Boolean), espera: Math.min(7000, 12500 - (Date.now() - t0)) });
   }
-  return json({ ok: true, etiqueta: r.etiqueta, ...(escrito ? { escrito: 1 } : null), responder: respuesta(cual, links, GUILD_DRA, { nuevo: base.nuevo, canal: base.canal }, escrito),
+  return json({ ok: true, etiqueta: r.etiqueta, ...(escrito ? { escrito: 1 } : null), responder: respuesta(cual, links, GUILD_DRA, d.viejo && cual === 'practicar' ? null : { nuevo: base.nuevo, canal: base.canal }, escrito, r.esperan),
     // ✅ por el check pregunta cualquiera, no sólo alguien nuevo: no se le avisa al equipo que recibe
     // `viejo`: ya lleva tiempo en DRA (26/12/2026: «¿dónde están las inscripciones?» de alguien del Top 15 quedó sin respuesta)
     aviso: r.etiqueta === 'check' || d.viejo ? null : avisoMsg({ canal: base.canal, msg: base.msg, texto, etiqueta: r.etiqueta, nuevo: base.nuevo }) });
