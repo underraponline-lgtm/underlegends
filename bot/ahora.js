@@ -19,6 +19,8 @@
 
 // 🏠 los eventos de nuevos y de regreso que se ven en el Lobby viajan acá (26/12/2026): así no hay un pedido más por visita
 import { publico as eventosLobby } from './lobby_eventos.js';
+// 🎧 las cuatro salas 24/7 y su estilo (27/12/2026): ver `ESTILO_SALA`
+import { SALAS, GUILD } from './salas.js';
 
 export const CADUCA_MS = 15 * 60000;
 //: lo que el objeto acepta por envío (un grabador sano manda mucho menos)
@@ -29,6 +31,10 @@ export const MAX_NOMBRE = 60;
 export const MAX_PAGINA = 24;
 //: el servidor de la Liga: aparece siempre, sin interruptor
 export const SIEMPRE = 'DRA';
+//: 🎧 EL ESTILO DE CADA SALA 24/7 (27/12/2026), por el ID de su canal: `boombap`, `tempo`, `drill` o `mix`. Es lo que se sabe de
+//: verdad: qué suena AHORA lo elige el bot de música de cada sala, que no es nuestro, y nadie se lo cuenta al Worker. No se
+//: publica el nombre de ningún beat. Por el ID y no por el nombre: un canal al que le cambian el nombre sigue siendo esa sala
+const ESTILO_SALA = new Map(Object.entries(SALAS).map(([e, c]) => [c, e]));
 //: el envío más grande que el Worker deja pasar
 export const MAX_CUERPO = 60000;
 
@@ -131,7 +137,8 @@ export function borrar(o, g) {
 
 /**
  * 📤 Lo que ve la página: `{t, ll: [{sv, g, c, n, p, m, d}]}`, las llamadas vivas de los socios (con latido en los
- * últimos `CADUCA_MS`), las más llenas primero. Un socio que dejó de serlo no aparece aunque su fila siga.
+ * últimos `CADUCA_MS`), las más llenas primero. Un socio que dejó de serlo no aparece aunque su fila siga. Una sala 24/7
+ * lleva además `e`, su estilo (`ESTILO_SALA`); las demás no lo traen.
  */
 export function leer(o, ahora = Date.now()) {
   const S = socios(o);
@@ -140,15 +147,22 @@ export function leer(o, ahora = Date.now()) {
     if (!S.has(String(f.g))) continue;
     let v = [];
     try { v = JSON.parse(f.v) || []; } catch (e) { v = []; }
-    for (const x of v) ll.push({ sv: S.get(String(f.g)) || String(f.sv), g: String(f.g), c: x.c, n: x.n, p: x.p, m: x.m, d: x.d });
+    for (const x of v) {
+      const y = { sv: S.get(String(f.g)) || String(f.sv), g: String(f.g), c: x.c, n: x.n, p: x.p, m: x.m, d: x.d };
+      if (ESTILO_SALA.has(x.c)) y.e = ESTILO_SALA.get(x.c);
+      ll.push(y);
+    }
   }
   ll.sort((a, b) => b.p - a.p || a.d - b.d);
   return { t: ahora, ll: ll.slice(0, MAX_PAGINA) };
 }
 
-/** 📤 Lo que contesta `/api/ahora`: las llamadas y, si hay, `pr` (bot/lobby_eventos.js). Un error de lo segundo no tapa lo primero. */
+/**
+ * 📤 Lo que contesta `/api/ahora`: las llamadas, `salas` y, si hay, `pr` (bot/lobby_eventos.js; un error de eso no tapa lo
+ * primero). `salas` son las cuatro 24/7, `[{g, c, e}]`, haya gente o no: la llamada de una sala vacía no viaja en `ll`.
+ */
 export function respuesta(o, ahora = Date.now()) {
-  const r = leer(o, ahora);
+  const r = Object.assign(leer(o, ahora), { salas: [...ESTILO_SALA].map(([c, e]) => ({ g: GUILD, c, e })) });
   let pr = null;
   try { pr = eventosLobby(o, ahora); } catch (e) { pr = null; }
   return pr ? Object.assign(r, { pr }) : r;

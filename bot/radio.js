@@ -45,7 +45,12 @@ const sin = (L, fuera) => Object.fromEntries(CANALES.map((c) => [c, L[c].filter(
 export function rutaObjeto(o, ruta, d) {
   if (ruta !== '/radio-estado') return null;
   const e = Object.assign({ on: false, ep: {}, fuera: [] }, o.leer(ESTADO) || {});
-  if (d.pon && typeof d.pon === 'object') { Object.assign(e, d.pon); o.guardar(ESTADO, e); }
+  // se junta acá, donde los pedidos van de a uno: dos «quitar» a la vez sacan las dos
+  if (d.pon && typeof d.pon === 'object') {
+    const { ep, quita, vuelve, ...resto } = d.pon;
+    Object.assign(e, resto, { ep: Object.assign({}, e.ep, ep), fuera: (e.fuera || []).filter((x) => x !== vuelve && x !== quita).concat(quita ? [quita] : []) });
+    o.guardar(ESTADO, e);
+  }
   return { ok: true, on: !!e.on, ep: e.ep || {}, fuera: e.fuera || [] };
 }
 
@@ -66,7 +71,8 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
   if (p === '/radio') {
     if (req.method !== 'GET') return json({ error: 'método' }, 405);
     const e = await estado(env);
-    if (e.error || !e.on) return json({ ok: true, on: 0 }, 200, 'public, max-age=60');
+    if (e.error) return json(e, 502);
+    if (!e.on) return json({ ok: true, on: 0 }, 200, 'public, max-age=60');
     const L = sin(limpia(JSON.parse((await env.KV.get(KV, { cacheTtl: 60 })) || 'null')), e.fuera);
     return json({ ok: true, on: 1, base: H.base + '/' + await carpeta(env.DISCORD_TOKEN), canales: CANALES.filter((c) => L[c].length)
       .map((c) => ({ c, ep: Number(e.ep[c]) || EP0, l: L[c] })) }, 200, 'public, max-age=60');
@@ -87,12 +93,12 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
   else if (a === 'pasar') {
     const s = CANALES.includes(d.canal) ? suena(L[d.canal], ep(d.canal), ahora) : null;
     if (!s) return json({ error: 'canal' }, 400);
-    pon = { ep: Object.assign({}, e.ep, { [d.canal]: epPara(L[d.canal], (s.n + 1) % L[d.canal].length, 0, ahora) }) };
+    pon = { ep: { [d.canal]: epPara(L[d.canal], (s.n + 1) % L[d.canal].length, 0, ahora) } };
   } else if (a === 'quitar' || a === 'volver') {
     const id = String(d.id || '');
     if (!CANALES.some((c) => T[c].some((x) => x[0] === id))) return json({ error: 'no_esta' }, 404);
     const fuera = a === 'quitar' ? [...new Set([...e.fuera, id])] : e.fuera.filter((x) => x !== id), N = sin(T, fuera);
-    pon = { fuera, ep: Object.fromEntries(CANALES.map((c) => [c, seguir(L[c], N[c], ep(c), ahora)])) };
+    pon = { [a === 'quitar' ? 'quita' : 'vuelve']: id, ep: Object.fromEntries(CANALES.filter((c) => T[c].some((x) => x[0] === id)).map((c) => [c, seguir(L[c], N[c], ep(c), ahora)])) };
   } else if (a === 'lista') {
     // bot/radio.py ya escribió la lista nueva en KV y manda la vieja: lo que suena no se corta
     const V = sin(limpia(d.vieja), e.fuera);

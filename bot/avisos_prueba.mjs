@@ -3947,6 +3947,11 @@ const ok = (cond, que, det) => {
     // 🎬 un video que no es suyo, aprobado: se saca de verdad (la lista del «Quitar»)
     const p4 = await (await o.pedir({ quien: OTRA, tipo: 'video', k: 'konan', vid: 'abcdefghijk', texto: 'esa batalla no es mía' })).json();
     const p5 = await (await o.pedir({ quien: OTRA, tipo: 'video', k: 'konan', vid: 'zyxwvutsrqp', texto: 'esta tampoco' })).json();
+    // 📻 dos temas para la radio son dos pedidos; el mismo dos veces, uno
+    const tema = async (u) => (await o.pedir({ quien: '700000000000000909', tipo: 'cancion', url: 'https://youtu.be/' + u, texto: 'Mi tema', prueba: { url: 'https://youtu.be/' + u } })).json();
+    const t1 = await tema('abcdefghijk'), t2 = await tema('zzzzzzzzzzz'), t3 = await tema('abcdefghijk');
+    ok(t1.ok && t2.ok && !t2.ya && t2.id !== t1.id && t3.ya && t3.id === t1.id, 'otra canción no es el mismo pedido', JSON.stringify([t1, t2, t3]));
+    o.sql.exec("DELETE FROM pedidos WHERE quien = '700000000000000909'");
     const dv = o.duenoPedido({ id: p4.id, si: true, por: '739338101603696681' });
     const quit = sql.exec("SELECT 1 AS x FROM videos_quitados WHERE clave = 'konan' AND vid = 'abcdefghijk'").toArray().length;
     ok(p5.id !== p4.id && !p5.ya && dv.estado === 'hecho' && quit === 1 && /Sacamos el video/.test((band(OTRA, 'pedido:' + p4.id) || {}).titulo || ''),
@@ -4740,6 +4745,22 @@ const ok = (cond, que, det) => {
         && g5.error === 'no es una imagen' && o.paginasPublicas().paginas.FFA.desc === g1.desc && o.paginasPublicas().paginas.FFA.redes[0][0] === 'instagram'
         && !('pend' in o.paginasPublicas().paginas.FFA),
       'su página: sólo su equipo; el texto sin links; las redes con su dominio; una imagen de verdad; lo publicado, sin lo que espera', JSON.stringify([g0, g1, g2, g3, g4, g5]).slice(0, 400));
+      // 🎯 «Ideal para…»: un renglón de 80 letras, con las reglas del texto
+      const i0 = await pg('400000000000000009', { ideal: 'hola' });
+      const i1 = await pg('400000000000000006', { ideal: '  Quien recién empieza\n y quiere competir ' });
+      const i2 = await pg('400000000000000006', { ideal: 'x'.repeat(81) });
+      const i3 = await pg('400000000000000006', { ideal: 'entra a discord.gg/abc' });
+      const i4 = await pg('400000000000000006', { ideal: '@everyone vengan' });
+      const iPub = o.paginasPublicas().paginas.FFA;
+      ok(i0.error === 'no' && i1.ok && i1.ideal === 'Quien recién empieza y quiere competir' && i1.desc === g1.desc && [i2, i3, i4].every((x) => x.error === 'ideal')
+        && iPub.ideal === i1.ideal && (await pg('400000000000000006', { ideal: 'x'.repeat(80) })).ideal.length === 80,
+      '«Ideal para…»: sólo su equipo, en un renglón, hasta 80 letras, sin links ni menciones', JSON.stringify([i0, i1, i2, i3, i4]).slice(0, 400));
+      await o.socioPaginaDlx({ accion: 'quitar_ideal', sv: 'FFA', quien: A.DUENO });
+      const iQ = o.paginasPublicas().paginas.FFA;
+      await pg('400000000000000006', { ideal: 'Quien quiere competir' });
+      const iV = await pg('400000000000000006', { ideal: '' });
+      ok(!('ideal' in iQ) && iQ.desc === g1.desc && iV.ideal === '' && !('ideal' in o.paginasPublicas().paginas.FFA),
+        'se saca desde el Dashboard o dejándolo vacío, y sin texto no viaja el campo');
       // 🛠️ lo que espera revisión lo aprueba Dlx desde el Dashboard, y su equipo se entera
       const P0 = o.leer('socio_paginas');
       P0.FFA.pend = R2_PRUEBA + '/bannersv/x.webp';

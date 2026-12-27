@@ -383,9 +383,55 @@ export function mudar(o, viejo, nuevo) {
   o.sql.exec('UPDATE rv SET doc = replace(doc, ?, ?)', '"' + viejo + '"', '"' + nuevo + '"');
 }
 
+// ── 🎬 LAS MEJORES RIMAS DE CADA VIDEO, PARA LA PÁGINA (27/12/2026): `GET /minutazos` ──────────────────────────────────────
+// PÚBLICO Y APAGADO DE FÁBRICA (`POST /minutazos {accion: 'prender' | 'apagar' | 'estado'}`, con la clave del ciclo).
+// Sale sólo `{v: el video de YouTube, ks: [el perfil de quien rapeó], t: el segundo exacto, nota}`: ni la letra, ni el nombre, ni
+// el evento, ni quién votó. Y sólo lo de una votación CERRADA cuyo video ya se publicó.
+// ⚠️ EL SEGUNDO LO SABE EL MOTOR: tiene que dejar en el `decision.json` de R2 `segundos: {<id de la rima>: segundo}`, al lado de
+// `publicado`. Sin eso esa rima no sale, en vez de salir con un segundo inventado.
+export const PUB = 'minutazos_pub';
+export const PUB_VIDEOS = 12;
+//: con menos votos que éstos, una nota deja adivinar qué puso cada uno
+export const PUB_MIN = 3;
+/** ¿Rapeó `nombre` en esa batalla? El id de la rima es `<evento>/<ronda-a-vs-b>@<segundo>`. `null`: el id no dice quiénes. Pura. */
+export function enLaBatalla(id, nombre) {
+  const clip = String(id).split('/').pop().split('@')[0].replace(/\.\w+$/, '').replace(/__\d+$/, '');
+  const [a, b] = clip.split('-vs-').map(plegar), n = plegar(nombre);
+  if (!a || !b) return null;
+  return !!n && (a.endsWith(n) || b === n || (n.length > 3 && (a.includes(n) || b.includes(n))));
+}
+export async function publicas(o, ahora = Date.now()) {
+  if (!(o.leer(PUB) || {}).on) return { on: 0 };
+  const dir = (o.leer('roles_dir') || {}).dir || [], rimas = [];
+  const kDe = (id) => (o.claveDe && o.claveDe(id)) || (dir.find((x) => x.id === id) || {}).k || '';
+  // 🙈 quien pidió no publicar sus batallas: ni las suyas, ni las de quien rapeó contra esa persona. Si el id no dice quiénes
+  // eran, no se puede saber: no sale
+  const no = GR.noPublicar(o), nombres = no.flatMap((id) => [kDe(id), (dir.find((x) => x.id === id) || {}).n]).filter(Boolean);
+  const privada = (c) => no.some((id) => esSuya(o, c, id)) || (no.length > 0 && enLaBatalla(c.id, '') === null) || nombres.some((n) => enLaBatalla(c.id, n));
+  for (const { v } of o.sql.exec('SELECT v FROM rv WHERE cierra <= ? ORDER BY cierra DESC LIMIT ?', ahora, PUB_VIDEOS).toArray()) {
+    let dec = null;
+    try { dec = await leerJson(o, await claveDecision(o.env.DISCORD_TOKEN, v)); } catch (e) { dec = null; }
+    const yt = String(((dec || {}).publicado || {}).id || ''), seg = (dec || {}).segundos;
+    if (!/^[\w-]{11}$/.test(yt) || !seg || typeof seg !== 'object') continue;
+    const f = filaDe(o, v), por = Object.fromEntries(f.doc.candidatas.map((c) => [c.id, c]));
+    for (const x of ranking(f.doc.candidatas, votosDe(o, v))) {
+      const c = por[x.id], t = Object.hasOwn(seg, x.id) ? seg[x.id] : null, ks = [...new Set((c.ids || []).map(kDe).filter(Boolean))];
+      if (x.nota == null || x.n < PUB_MIN || typeof t !== 'number' || !(t >= 0) || !ks.length || privada(c)) continue;
+      rimas.push({ v: yt, ks, t: Math.floor(t), nota: x.nota });
+    }
+  }
+  return { on: 1, rimas };
+}
+
 /** Lo del objeto (`/rv-…`). `quien` ya lo comprobó el Worker; `dir`, lo que Discord dijo de su rol. */
 export async function rutaObjeto(o, req, camino, dueno) {
   const d = await req.json().catch(() => null);
+  // 🎬 lo público de los minutazos: sin nadie detrás. Los dos los pide el Worker, y el interruptor sólo con la clave del ciclo
+  if (camino === '/rv-publicas') { tablas(o.sql); return json(await publicas(o)); }
+  if (camino === '/rv-publicar') {
+    if (d && typeof d.on === 'boolean') o.guardar(PUB, { on: d.on });
+    return json({ ok: true, on: !!(o.leer(PUB) || {}).on });
+  }
   if (!d || typeof d !== 'object' || !ID.test(String(d.quien || ''))) return json({ error: 'faltan datos' }, 400);
   tablas(o.sql);
   if (camino === '/rv-dueno') {
@@ -427,6 +473,22 @@ export async function esDirectiva(env, quien, ahora = Date.now(), pedir = fetch)
 }
 /** Para las pruebas */
 export function olvidarMemo() { _dir.clear(); }
+
+/** `GET /minutazos`, para la página; `POST`, el interruptor, con la clave del ciclo. */
+export async function rutaPublica(req, env, esCiclo) {
+  if (req.method !== 'GET' && req.method !== 'POST') return json({ error: 'método' }, 405);
+  if (req.method === 'POST' && !esCiclo) return json({ error: 'no' }, 403);
+  if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
+  const al = (que, d) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/rv-' + que,
+    { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+  if (req.method === 'GET') {
+    const r = await al('publicas', {});
+    return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': r.ok ? 'public, max-age=300' : 'no-store' } });
+  }
+  const a = String(((await req.json().catch(() => null)) || {}).accion || 'estado');
+  if (!['prender', 'apagar', 'estado'].includes(a)) return json({ error: 'faltan datos' }, 400);
+  return al('publicar', a === 'estado' ? {} : { on: a === 'prender' });
+}
 
 /** `GET /voto?v=` · `POST /voto/votar` · `POST /voto/enviar` · `GET /voto/a/<sello>` · `POST /voto/dueno` (sólo Dlx). */
 export async function ruta(req, env, sesionDe, dueno, pedir = fetch) {

@@ -25,6 +25,8 @@ COSAS = {
                                                        lambda x: (x.get('estado') or {}).get('web'))),
     'tag': ('pedir un tag propio', simple('/tag-propio/ciclo')),
     'radio': ('la radio', simple('/radio/mando')),
+    'premios': ('los premios por seguir nuestras redes', simple('/redes-premio/ciclo')),
+    'minutazos': ('las mejores rimas de cada video, sin la letra', simple('/minutazos')),
 }
 
 
@@ -61,7 +63,7 @@ def mover(ks, si, pedir):
 
 
 def _self_check():
-    base = {'/anotarse/ciclo': False, '/postulaciones': False, '/tag-propio/ciclo': True, '/radio/mando': False}
+    base = {'/anotarse/ciclo': False, '/postulaciones': False, '/tag-propio/ciclo': True, '/radio/mando': False, '/redes-premio/ciclo': False, '/minutazos': False}
 
     def falso(ruta, c):
         if ruta == '/radio/mando' and c['accion'] == 'prender':

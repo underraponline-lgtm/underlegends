@@ -60,13 +60,15 @@ else {
   ok(p1.tags.ana && p1.tags.ana[0] === v4.mio.u && p1.tags.ana[1] === '#ffcc00' && !/Rosario|7000000/.test(JSON.stringify(p1)), 'lo público: la dirección y el color, nada de lo que contó', p1);
   ok((await a('color', { id, color: 'red' })).error === 'color' && (await a('color', { id, color: '#00ff00' })).mio.color === '#00ff00' && (await pedir('tag-propio-publicos', {})).tags.ana[1] === '#00ff00', 'cambiar el color se ve al momento');
 
-  ok((await a('pedir', { texto: 'otro distinto', inicial: 3000 })).error === 'saldo' && (await a('pedir', { texto: 'otro distinto', inicial: undefined })).error === 'todavia', 'el segundo del mes cuesta: sin puntos o sin billetera no se pide');
-  const v5 = await a('pedir', { texto: 'otro distinto' });
+  ok((await a('pedir', { texto: 'otro distinto', precio: 4000, inicial: 3000 })).error === 'saldo' && (await a('pedir', { texto: 'otro distinto', precio: 4000, inicial: undefined })).error === 'todavia', 'el segundo del mes cuesta: sin puntos o sin billetera no se pide');
+  const viejo = await a('pedir', { texto: 'otro distinto' });
+  ok(viejo.error === 'precio' && viejo.precio === 4000 && plata() === 0, 'a quien su pantalla le decía «gratis» no se le cobra: se le dice el precio', viejo);
+  const v5 = await a('pedir', { texto: 'otro distinto', precio: 4000 });
   ok(v5.ok && plata() === -4000, 'y con puntos se cobra', [v5, plata()]);
   const id2 = (await c('cola')).cola[0].id;
   const n1 = await c('no', { id: id2, nota: 'El nombre no salía bien.' });
   ok(n1.devuelto === 4000 && plata() === 0 && (await pedir('tag-propio-ver', { quien: ANA })).pedido === null, 'si no se pudo, vuelve lo pagado', n1);
-  await a('pedir', { texto: 'el tercero' });
+  await a('pedir', { texto: 'el tercero', precio: (await pedir('tag-propio-ver', { quien: ANA })).precio });
   const id3 = (await c('cola')).cola[0].id;
   await c('opciones', { id: id3, ops: cuatro }); await c('revisar', { id: id3, si: [1] });
   const v6 = await a('elegir', { id: id3, n: 1 });

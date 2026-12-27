@@ -1369,6 +1369,18 @@ export default {
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
+    // 🎁 LOS PREMIOS POR SEGUIR NUESTRAS REDES (27/12/2026, bot/redes_premio.js): cuáles sigues y qué escalón cobras. Con la
+    // sesión: NUNCA por el borde. Apagado de fábrica: contesta `on: 0`
+    if (url.pathname === '/api/redes-premio') {
+      const post = req.method === 'POST';
+      if (!post && req.method !== 'GET') return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await fetch(ORIGEN + '/redes-premio', { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
     // 🙋 ANOTARSE A UN EVENTO (27/12/2026, bot/anotarse.js): lo tuyo, anotarte y bajarte. Con la sesión: NUNCA por el borde.
     // Apagado hasta la página nueva: contesta `on: 0`
     if (url.pathname === '/api/anotarse' || url.pathname === '/api/anotarse/anotar' || url.pathname === '/api/anotarse/bajar') {
@@ -1404,6 +1416,14 @@ export default {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       return delBorde(ctx, url, 30, () => fetch(ORIGEN + '/ahora', { method: 'GET', headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=20' }, false);
+    }
+
+    // 🎬 LAS MEJORES RIMAS DE CADA VIDEO (27/12/2026, bot/voto_rimas.js): el video, el segundo, el perfil y la nota. Cambia
+    // cuando se publica un video, así que diez minutos en el borde alcanzan. Apagado contesta `on: 0`
+    if (url.pathname === '/api/minutazos') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 600, () => fetch(ORIGEN + '/minutazos', { method: 'GET', headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=300' }, false);
     }
 
     if (url.pathname === '/api/lobby') {

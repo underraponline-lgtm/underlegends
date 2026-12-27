@@ -126,6 +126,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'tag_propio.js',
            # 📻 `radio.js` desde el 27/12/2026 (la radio de la página): worker.js y avisos.js
            'radio.js',
+           # 🎁 `redes_premio.js` desde el 27/12/2026 (los premios por seguir nuestras redes, por escalones): worker.js y avisos.js
+           'redes_premio.js',
            # 🎧 `invitar_oyentes.js` desde el 26/12/2026 (la invitación a quien escucha y no compite): worker.js y avisos.js
            'invitar_oyentes.js',
            # 🧊 `frenado.js` desde el 26/12/2026 (los organizadores y servidores que se frenan, a Pendientes): avisos.js

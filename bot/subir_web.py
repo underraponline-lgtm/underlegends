@@ -763,8 +763,14 @@ def armar():
     # 🎙️ el staff en el perfil: en cuántos eventos fue jurado, host, DJ u organizador (`staff_por_persona()`)
     try:
         _de_q = _quien(todos)
-        _st = staff_por_persona(_json('datos', 'gente_eventos.json') or {}, _de_q,
-                                {_de_q.norm(x['raw']): x['k'] for x in _staff_rol if x.get('raw') and x.get('k')})
+        _ge = _json('datos', 'gente_eventos.json') or {}
+        _ex = {_de_q.norm(x['raw']): x['k'] for x in _staff_rol if x.get('raw') and x.get('k')}
+        # 👥 el equipo de cada evento, en `/api/llaves` y en su llave suelta. ⚠️ En el lobby no: cada visita lo baja
+        for _n in todas:
+            _eq = equipo_del_evento(_ge.get(str(_n)), _k_del_staff(_de_q, _ex))
+            if _eq:
+                todas[_n] = dict(todas[_n], staff=_eq)
+        _st = staff_por_persona(_ge, _de_q, _ex)
         for _k, _v in _st.items():
             if _k in ((_pf or {}).get('p') or {}):
                 _pf['p'][_k]['st'] = _v
@@ -788,6 +794,10 @@ def armar():
                                         (_json('datos', 'servidores.json') or {}).get('servidores') or {}, _CU.momento, _CU._leer_iso)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ «Cómo se juega acá» no se armó (%s)' % str(e)[:60])
+    # 🎯 «Ideal para…», al lado de lo anterior y por lo mismo: en el lobby pesaría en cada visita
+    _ids_sv = _ideales(_paginas_socios(), _rec4())
+    if _ids_sv and isinstance(_pf, dict):
+        _pf['ideal'] = _ids_sv
     # 🗞️ las imágenes de la semana para las redes de cada socio (`bot/redes.py`, 20/11/2026): qué semana y qué piezas,
     # para que «Tu servidor» las muestre para bajar. Las imágenes viven en R2; acá van sólo sus nombres
     try:
@@ -2164,6 +2174,43 @@ def _perfiles_extra(pf, filas, staff, avs, vdf=None, r2=None, puede=None):
 
 #: 🎙️ los papeles del staff que cuenta el perfil, con su letra en `p[k].st` (`staff_por_persona()`)
 STAFF_ROLES = (('jurado', 'j'), ('host', 'h'), ('dj', 'd'), ('org', 'o'))
+#: 👥 y cómo se llama cada uno en el equipo de un evento (`staff` de cada llave), en el orden en que se muestran
+STAFF_PUESTOS = (('o', 'organizador'), ('h', 'host'), ('j', 'jurado'), ('d', 'dj'))
+
+
+def _staff_claves(x, k_de):
+    """`{(clave, letra del papel)}` de un evento de `datos/gente_eventos.json`. Quien no tiene clave no entra. Pura."""
+    out = set()
+    st = (x or {}).get('staff') or {}
+    for rol, c in STAFF_ROLES:
+        for p in st.get(rol) or []:
+            k = k_de((p or {}).get('n'))
+            if k:
+                out.add((k, c))
+    # ⚖️ quien votó en #veredictos fue jurado de ese evento aunque el anuncio no lo nombrara
+    for b in (x or {}).get('jur') or []:
+        for v in (b or {}).get('v') or []:
+            k = k_de(v[0] if isinstance(v, list) and v else '')
+            if k:
+                out.add((k, 'j'))
+    return out
+
+
+def equipo_del_evento(x, k_de):
+    """👥 EL EQUIPO DE UN EVENTO, CON SU PERFIL (27/12/2026): `[{k, puesto}]`, organizador, host, jurado y DJ, en ese orden.
+
+    Los nombres ya viajaban en `gente.staff`, pero cada página tenía que volver a averiguar de quién era cada uno. Va una fila
+    por papel: quien organizó y conducía sale dos veces. ⚠️ Sólo quien tiene perfil: a quien se dio de baja, o a un nombre
+    que es de dos personas, `k_de` no le encuentra clave y no aparece. Pura."""
+    de = _staff_claves(x, k_de)
+    return [{'k': k, 'puesto': p} for c, p in STAFF_PUESTOS for k in sorted(k for k, l in de if l == c)]
+
+
+def _k_del_staff(de, extra=None):
+    """`f(nombre) -> clave` con `_quien()` y, si no está en la tabla, con el staff que no compite (`extra`)."""
+    extra = extra or {}
+    norm = getattr(de, 'norm', None) or (lambda s: str(s or '').strip().lower())
+    return lambda n: de(n) or extra.get(norm(n))
 
 
 def staff_por_persona(gente_ev, de, extra=None):
@@ -2172,27 +2219,12 @@ def staff_por_persona(gente_ev, de, extra=None):
     anuncio y los que votaron en #veredictos, `jur`); `de(nombre)` da la clave (`_quien()`) y `extra` `{nombre normalizado:
     clave}` suma al staff que no compite. Cada evento cuenta una vez por papel. Devuelve `{clave: {j, h, d, o}}`, sólo lo
     que no es cero. Pura."""
-    extra = extra or {}
-    norm = getattr(de, 'norm', None) or (lambda s: str(s or '').strip().lower())
-
-    def k_de(n):
-        return de(n) or extra.get(norm(n))
+    k_de = _k_del_staff(de, extra)
     vistos = set()
     for ev, x in (gente_ev or {}).items():
         if str(ev).startswith('_') or not isinstance(x, dict):
             continue
-        st = x.get('staff') or {}
-        for rol, c in STAFF_ROLES:
-            for p in st.get(rol) or []:
-                k = k_de((p or {}).get('n'))
-                if k:
-                    vistos.add((k, c, str(ev)))
-        # ⚖️ quien votó en #veredictos fue jurado de ese evento aunque el anuncio no lo nombrara
-        for b in x.get('jur') or []:
-            for v in (b or {}).get('v') or []:
-                k = k_de(v[0] if isinstance(v, list) and v else '')
-                if k:
-                    vistos.add((k, 'j', str(ev)))
+        vistos |= {(k, c, str(ev)) for k, c in _staff_claves(x, k_de)}
     out = defaultdict(dict)
     for k, c, _ev in vistos:
         out[k][c] = out[k].get(c, 0) + 1
@@ -3555,17 +3587,38 @@ def _guild_del_bot(gid):
 
 def _paginas_socios():
     """🏠 Lo que el dueño de cada socio (o su equipo) escribió para su página desde su panel (Dlx, 11/11/2026: «Su
-    página, a su gusto»): `{sv: {desc, redes, banner}}`, sólo lo publicado. Lo guarda el objeto (`socioPagina()` de
-    bot/avisos.js) y es público, como la página. Sin red, `{}`: la página queda con lo de `datos/servidores.json`."""
+    página, a su gusto»): `{sv: {desc, ideal, redes, banner}}`, sólo lo publicado. Lo guarda el objeto (`socioPagina()` de
+    bot/avisos.js) y es público, como la página. Sin red, `{}`: la página queda con lo de `datos/servidores.json`.
+    Se pide una vez por corrida: lo usan los servidores del lobby y «Ideal para…»."""
+    if _PAGINAS:
+        return _PAGINAS[0]
+    pags = {}
     try:
         import requests
         from alertar import WORKER
         r = requests.get(WORKER + '/avisos/socio-paginas', timeout=10)
         if r.status_code == 200:
-            return (r.json() or {}).get('paginas') or {}
+            pags = (r.json() or {}).get('paginas') or {}
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ las páginas de los socios no llegaron (%s): van con lo de siempre' % str(e)[:60])
-    return {}
+    _PAGINAS.append(pags)
+    return pags
+
+
+_PAGINAS = []
+#: 🎯 lo más largo que puede ser «Ideal para…»: el mismo corte que `SOCIO_IDEAL` de bot/avisos.js
+IDEAL_MAX = 80
+
+
+def _ideales(pags, fuera=()):
+    """🎯 «Ideal para…» de cada servidor (27/12/2026): `{sv: texto}`, lo que escribió su equipo. Sin texto no va, y un servidor
+    de `fuera` (Tier 4) tampoco. Pura."""
+    out = {}
+    for sv, p in sorted((pags or {}).items()):
+        t = ' '.join(str((p or {}).get('ideal') or '').split())[:IDEAL_MAX]
+        if t and sv not in fuera:
+            out[sv] = t
+    return out
 
 
 def _tiers_reglas():
@@ -5133,6 +5186,18 @@ def _self_check():
         else:
             _GENTE['c'] = _antes_c
 
+    # 🎯 «Ideal para…»
+    ok(_ideales({'FFA': {'ideal': 'Quien  quiere competir'}, 'SR': {'desc': 'x'}, 'TFC': {'ideal': ' '}, 'EFA': {'ideal': 'a' * 90}, 'X': {'ideal': 'no'}}, {'X'})
+       == {'EFA': 'a' * IDEAL_MAX, 'FFA': 'Quien quiere competir'} and _ideales(None) == {},
+       '«Ideal para…»: sólo el servidor que lo escribió, hasta %d letras, y ninguno de Tier 4' % IDEAL_MAX)
+    # 👥 el equipo de un evento
+    _qe = _k_del_staff(lambda n: {'rubik': 'rubik', 'ana': 'ana'}.get(str(n).lower()), {'por': 'por'})
+    ok(equipo_del_evento({'staff': {'jurado': [{'n': 'Ana'}, {'n': 'Nadie'}], 'host': [{'n': 'Rubik'}], 'org': [{'n': 'POR'}, {'n': 'Rubik'}]},
+                          'jur': [{'v': [['Ana', 0], ['Rubik', 1]]}]}, _qe)
+       == [{'k': 'por', 'puesto': 'organizador'}, {'k': 'rubik', 'puesto': 'organizador'}, {'k': 'rubik', 'puesto': 'host'},
+           {'k': 'ana', 'puesto': 'jurado'}, {'k': 'rubik', 'puesto': 'jurado'}]
+       and equipo_del_evento(None, _qe) == [] and equipo_del_evento({'staff': {'dj': [{'n': 'Nadie'}]}}, _qe) == [],
+       'el equipo de un evento: por papel, sin repetir, y quien no tiene perfil no aparece')
     # 🎙️ el staff en el perfil
     _q = lambda n: {'rubik': 'rubik', 'ana 🇦🇷': 'ana'}.get(str(n).lower())  # noqa: E731
     _stp = staff_por_persona({'1': {'staff': {'host': [{'n': 'Rubik'}], 'jurado': [{'n': 'Rubik'}, {'n': 'Nadie'}], 'org': [{'n': 'POR'}]},
