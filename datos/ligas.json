@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-27T08:02:04Z",
+ "t": "2026-12-27T22:07:03Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -8925,6 +8925,16 @@
      "DYNOCO",
      "",
      ""
+    ],
+    [
+     "1586804034273022064",
+     "2026-12-27T17:52:43Z",
+     3,
+     "SERXINHO",
+     "ITOHIMO",
+     "ITOHIMO",
+     "",
+     ""
     ]
    ],
    "tabla": [
@@ -9169,6 +9179,19 @@
       "1577886876772077681",
       "1585450690094829751",
       "1585454621357244429"
+     ]
+    },
+    {
+     "id": "r:fzl:1586804034273022064",
+     "t": "2026-12-27T18:02:58Z",
+     "que": "res",
+     "ids": [
+      "1576071567354630264",
+      "1577177347142979686",
+      "1577886876772077681",
+      "1585450690094829751",
+      "1585454621357244429",
+      "1586804034273022064"
      ]
     }
    ],
@@ -11390,13 +11413,6 @@
      "2026-10-29T17:05:34Z"
     ],
     [
-     "483070865081237505",
-     "Last",
-     0,
-     2,
-     "2026-11-04T02:15:34Z"
-    ],
-    [
      "1385452830684614697",
      "Lrs la sustancia 💫",
      0,
@@ -11416,6 +11432,13 @@
      0,
      2,
      "2026-11-12T22:32:02Z"
+    ],
+    [
+     "483070865081237505",
+     "⃟",
+     0,
+     2,
+     "2026-11-04T02:15:34Z"
     ]
    ],
    "avisos": [
@@ -12714,7 +12737,7 @@
      "TROT",
      9,
      9,
-     204
+     255
     ],
     [
      "MARCOS",
@@ -12975,6 +12998,125 @@
      "2026-11-28T19:15:20Z",
      3,
      "ADRIANEX",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
      3
     ],
     [
@@ -17604,7 +17746,7 @@
     "K": 41,
     "FF": 48
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": true
   },
   "ffs-ffs-league-argentina": {
@@ -17627,7 +17769,7 @@
     "K": 81,
     "FF": 78
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": true
   },
   "ffs-ffs-league-chile": {
@@ -17650,7 +17792,7 @@
     "K": 78,
     "FF": 64
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": true
   },
   "ffs-ffs-league-caribe": {
@@ -17673,7 +17815,7 @@
     "K": 89,
     "FF": 87
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": true
   },
   "ffs-ffs-league-sur-america": {
@@ -17696,7 +17838,7 @@
     "K": 44,
     "FF": 42
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": true
   },
   "lkr-fms-coliseo": {
@@ -17743,7 +17885,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": false
   },
   "ufluc-ufl-expansion": {
@@ -17768,7 +17910,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": false
   },
   "lkr-champions-league": {
@@ -17840,7 +17982,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": false
   },
   "fvs-fvs-primera-division": {
@@ -17864,7 +18006,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": false
   },
   "ffa-a-super-league": {
@@ -17888,7 +18030,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": false
   },
   "fds-liga-fds-argentina-t1": {
@@ -17912,7 +18054,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": false
   },
   "fms-fms-arg": {
@@ -18029,7 +18171,7 @@
     "FF": 0,
     "G": 1
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": false
   },
   "lkr-fms-krono": {
@@ -18076,7 +18218,7 @@
     "FF": 0,
     "G": 0
    },
-   "probado": "2026-12-27T05:26:00Z",
+   "probado": "2026-12-27T16:14:18Z",
    "quieta": false
   },
   "lkr-la-liga-lfv": {

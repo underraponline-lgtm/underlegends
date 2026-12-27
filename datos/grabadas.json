@@ -8793,6 +8793,194 @@
     }
    ],
    "sv": "FFA"
+  },
+  "1586544222113112256": {
+   "b": [
+    {
+     "c": "octavos-mco-vs-salmon-vs-bna",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "MCO",
+      "Salmón",
+      "BNA"
+     ],
+     "r": "Octavos",
+     "s": 260,
+     "voz": []
+    },
+    {
+     "c": "octavos-ariaxer-vs-gus",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "Ariaxer",
+      "Gus"
+     ],
+     "r": "Octavos",
+     "s": 390,
+     "voz": []
+    },
+    {
+     "c": "octavos-erik-vs-lizeninn",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "Erik",
+      "Lizeninn"
+     ],
+     "r": "Octavos",
+     "s": 155,
+     "voz": []
+    },
+    {
+     "c": "semifinales-mco-vs-kaotiko",
+     "g": 0,
+     "k": "52104448369",
+     "l": [
+      "MCO",
+      "KAOTIKO"
+     ],
+     "r": "Semifinales",
+     "s": 335,
+     "voz": []
+    },
+    {
+     "c": "octavos-kaotiko-vs-darnbless",
+     "g": 0,
+     "k": "52104448369",
+     "l": [
+      "KAOTIKO",
+      "DarnBless"
+     ],
+     "r": "Octavos",
+     "s": 160,
+     "voz": []
+    },
+    {
+     "c": "semifinales-salmon-vs-bufon",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "Salmón",
+      "BUFON"
+     ],
+     "r": "Semifinales",
+     "s": 355,
+     "voz": []
+    },
+    {
+     "c": "final-mco-vs-bufon",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "MCO",
+      "BUFON"
+     ],
+     "r": "Final",
+     "s": 740,
+     "voz": []
+    },
+    {
+     "c": "octavos-aby-vs-kaizz-vs-inhuman-vs-mco",
+     "g": 3,
+     "k": "52104448369",
+     "l": [
+      "Aby",
+      "Kaizz",
+      "Inhuman",
+      "MCO"
+     ],
+     "r": "Octavos",
+     "s": 540,
+     "voz": []
+    },
+    {
+     "c": "octavos-matador-vs-bufon",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "MATADOR",
+      "BUFON"
+     ],
+     "r": "Octavos",
+     "s": 195,
+     "voz": []
+    },
+    {
+     "c": "octavos-29-vs-soulb",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "29",
+      "Soulb"
+     ],
+     "r": "Octavos",
+     "s": 210,
+     "voz": []
+    },
+    {
+     "c": "cuartos-og-vs-mco",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "OG",
+      "MCO"
+     ],
+     "r": "Cuartos",
+     "s": 860,
+     "voz": []
+    },
+    {
+     "c": "cuartos-lizeninn-vs-salmon",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "Lizeninn",
+      "Salmón"
+     ],
+     "r": "Cuartos",
+     "s": 465,
+     "voz": []
+    },
+    {
+     "c": "cuartos-gus-vs-bufon",
+     "g": 1,
+     "k": "52104448369",
+     "l": [
+      "Gus",
+      "BUFON"
+     ],
+     "r": "Cuartos",
+     "s": 210,
+     "voz": []
+    },
+    {
+     "c": "octavos-og-vs-julda",
+     "g": 0,
+     "k": "52104448369",
+     "l": [
+      "OG",
+      "Julda"
+     ],
+     "r": "Octavos",
+     "s": 180,
+     "voz": []
+    },
+    {
+     "c": "cuartos-kaotiko-vs-soulb",
+     "g": 0,
+     "k": "52104448369",
+     "l": [
+      "KAOTIKO",
+      "Soulb"
+     ],
+     "r": "Cuartos",
+     "s": 505,
+     "voz": []
+    }
+   ],
+   "sv": "CH"
   }
  },
  "vistas": [
@@ -8953,6 +9141,7 @@
   "51908688860",
   "51911826292",
   "52017552969",
-  "52043873545"
+  "52043873545",
+  "52104448369"
  ]
 }

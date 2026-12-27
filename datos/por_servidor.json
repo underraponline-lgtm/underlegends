@@ -1658,7 +1658,7 @@
     "oro": 0,
     "ovr": 42,
     "pod": 0,
-    "pts": 1875,
+    "pts": 3750,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -1688,20 +1688,6 @@
     "racha": "0/0",
     "tg": {
      "fund": true
-    }
-   }
-  },
-  "Asuann 🇨🇱": {
-   "UFLUC": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
     }
    }
   },
@@ -3696,11 +3682,11 @@
   "ColesCo": {
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1500,
+    "pts": 7406,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -4392,7 +4378,10 @@
     "ovr": 42,
     "pod": 0,
     "pts": 3094,
-    "racha": "0/0"
+    "racha": "0/0",
+    "tg": {
+     "dv": true
+    }
    },
    "FFA": {
     "duelos": "2/10",
@@ -4423,14 +4412,14 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 16,
+    "ev": 17,
     "oro": 1,
-    "ovr": 49,
-    "pod": 1,
-    "pts": 39375,
-    "racha": "0/1",
+    "ovr": 50,
+    "pod": 2,
+    "pts": 45000,
+    "racha": "1/1",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    }
   },
@@ -4892,12 +4881,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 0,
     "ovr": 47,
     "pod": 2,
-    "pts": 22025,
-    "racha": "1/2",
+    "pts": 24275,
+    "racha": "0/2",
     "tg": {
      "dv": true,
      "fin": 2
@@ -6835,22 +6824,6 @@
     "racha": "1/1"
    }
   },
-  "Force": {
-   "FVS": {
-    "duelos": "2/3",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 8875,
-    "racha": "1/1",
-    "tg": {
-     "dv": true,
-     "fin": 1,
-     "fund": true
-    }
-   }
-  },
   "Force 🇪🇸": {
    "LKR": {
     "duelos": "",
@@ -6862,15 +6835,15 @@
     "racha": "0/0"
    }
   },
-  "Force 🇲🇽": {
+  "ForceGP": {
    "FVS": {
-    "duelos": "0/1",
-    "ev": 1,
+    "duelos": "2/4",
+    "ev": 3,
     "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2750,
-    "racha": "0/0",
+    "ovr": 45,
+    "pod": 1,
+    "pts": 11625,
+    "racha": "0/1",
     "tg": {
      "dv": true,
      "fin": 1,
@@ -6881,9 +6854,9 @@
     "duelos": "",
     "ev": 2,
     "oro": 1,
-    "ovr": 46,
+    "ovr": 45,
     "pod": 1,
-    "pts": 21862,
+    "pts": 15675,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -8568,21 +8541,6 @@
     }
    }
   },
-  "JOBA XD": {
-   "UFLUC": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 11250,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
-   }
-  },
   "JORDYN": {
    "CH": {
     "duelos": "",
@@ -8833,6 +8791,19 @@
     "pod": 0,
     "pts": 43983,
     "racha": "0/1"
+   },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 11250,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "Jodnes": {
@@ -12282,14 +12253,14 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 3,
-    "oro": 1,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 9319,
-    "racha": "1/1",
+    "ev": 4,
+    "oro": 2,
+    "ovr": 46,
+    "pod": 2,
+    "pts": 17757,
+    "racha": "2/2",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    }
   },
@@ -20176,11 +20147,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 5,
+    "ev": 6,
     "oro": 0,
     "ovr": 46,
     "pod": 1,
-    "pts": 14875,
+    "pts": 18813,
     "racha": "0/1",
     "tg": {
      "fin": 1,
@@ -20753,11 +20724,11 @@
   "Vize": {
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2888,
+    "pts": 5138,
     "racha": "0/0"
    }
   },
@@ -21947,11 +21918,11 @@
   "alvarz": {
    "WOF": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
     "ovr": 43,
     "pod": 0,
-    "pts": 3888,
+    "pts": 6138,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -22603,12 +22574,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 1,
     "ovr": 45,
     "pod": 1,
-    "pts": 8859,
-    "racha": "1/1",
+    "pts": 11109,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }

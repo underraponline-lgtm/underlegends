@@ -134,6 +134,56 @@
 ],
 "liga": [
 {
+"id": "v-In2BFSwzfcQ",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-27T21:54:31Z",
+"sv": "DRA",
+"quien": [
+"Soulb"
+],
+"url": "https://www.youtube.com/watch?v=In2BFSwzfcQ",
+"plat": "yt",
+"vid": "In2BFSwzfcQ",
+"tit": "LE DIO TACTO DE BUDA 🔥 | Soulb vs HatshepsuT #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/In2BFSwzfcQ/hqdefault.jpg"
+},
+{
+"id": "v-VTn9ELuGBBk",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-27T18:54:50Z",
+"sv": "DRA",
+"quien": [
+"EIDP",
+"Julda"
+],
+"url": "https://www.youtube.com/watch?v=VTn9ELuGBBk",
+"plat": "yt",
+"vid": "VTn9ELuGBBk",
+"tit": "RIMÓ QUE SU VOZ ES SU ARMA 🤯 | EIDP vs Julda #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/VTn9ELuGBBk/hqdefault.jpg"
+},
+{
+"id": "v-qhk0YQgaEto",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-27T17:54:21Z",
+"sv": "DRA",
+"quien": [
+"EIDP",
+"Lalox"
+],
+"url": "https://www.youtube.com/watch?v=qhk0YQgaEto",
+"plat": "yt",
+"vid": "qhk0YQgaEto",
+"tit": "FINAL: LE DIO UNA DEFENSA DE BATALLA COMPLETA 🤯 | EIDP vs Lalox #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/qhk0YQgaEto/hqdefault.jpg"
+},
+{
 "id": "v-hDboEtyL8W8",
 "o": "liga",
 "por": "socio",
@@ -974,6 +1024,22 @@
 "tit": "TODOS CONTRA TODOS 🔥 | Vandu vs Volk vs ihan vs Kyss #batallasderap #freestyle",
 "de": "",
 "img": "https://i.ytimg.com/vi/79nyrY1qg4o/hqdefault.jpg"
+},
+{
+"id": "v--1xtnDiaGDU",
+"o": "liga",
+"por": "canal",
+"t": "2026-12-15T22:00:23Z",
+"sv": "",
+"quien": [
+"Catarsis"
+],
+"url": "https://www.youtube.com/watch?v=-1xtnDiaGDU",
+"plat": "yt",
+"vid": "-1xtnDiaGDU",
+"tit": "Soñar Despierto [Video Lyric] - Catarsis - prod. By Gaxillic",
+"de": "Catarsis",
+"img": "https://i.ytimg.com/vi/-1xtnDiaGDU/hqdefault.jpg"
 },
 {
 "id": "v-HhlIbbuwYvM",
@@ -2194,56 +2260,6 @@
 "tit": "JUASMIO vs RAGNA | #FMSDISCORD 2026/27 | Jornada 1 - Temporada 17 | Freestyle Zone",
 "de": "",
 "img": "https://i.ytimg.com/vi/q22OQWKPU70/hqdefault.jpg"
-},
-{
-"id": "v-exFg6itwxEI",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-27T20:00:26Z",
-"sv": "DRA",
-"quien": [
-"Adriagner"
-],
-"url": "https://www.youtube.com/watch?v=exFg6itwxEI",
-"plat": "yt",
-"vid": "exFg6itwxEI",
-"tit": "Adriagner vs Sosa · Cuartos · EL PARAISO DEL INFRAMUNDO #shorts",
-"de": "",
-"img": "https://i.ytimg.com/vi/exFg6itwxEI/hqdefault.jpg"
-},
-{
-"id": "v-LZntrBdOs1U",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-27T11:47:34Z",
-"sv": "FRZ",
-"quien": [
-"Céim",
-"SOL"
-],
-"url": "https://www.youtube.com/watch?v=LZntrBdOs1U",
-"plat": "yt",
-"vid": "LZntrBdOs1U",
-"tit": "CEIM vs SOL | #FMSDISCORD 2026/27 | Jornada 1 - Temporada 17 | Freestyle Zone",
-"de": "",
-"img": "https://i.ytimg.com/vi/LZntrBdOs1U/hqdefault.jpg"
-},
-{
-"id": "v--qpIuxVuiiA",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-27T09:00:26Z",
-"sv": "FRZ",
-"quien": [
-"MTZ",
-"Itohimo"
-],
-"url": "https://www.youtube.com/watch?v=-qpIuxVuiiA",
-"plat": "yt",
-"vid": "-qpIuxVuiiA",
-"tit": "MTZ vs ITOHIMO | #FMSDISCORD 2026/27 | Jornada 1 - Temporada 17 | Freestyle Zone",
-"de": "",
-"img": "https://i.ytimg.com/vi/-qpIuxVuiiA/hqdefault.jpg"
 }
 ],
 "extra": {},

@@ -537,18 +537,6 @@
    "vence": "2026-10-25T14:47:38+00:00",
    "vencido": true
   },
-  "Asuann": {
-   "avisado": "2026-12-24",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-24T19:11:59+00:00",
-   "did": "",
-   "evento": "Matito NAVIDAD CUP",
-   "n": 835,
-   "sv": "UFLUC",
-   "vence": "2026-12-31T19:11:59+00:00",
-   "vencido": false
-  },
   "Aszecas": {
    "avisado": "2026-11-06",
    "chat": "2026-11-06",
@@ -1100,9 +1088,10 @@
   },
   "ColesCo": {
    "avisado": "2026-12-23",
+   "avisado_cumplido": "2026-12-27",
    "chat": "2026-12-23",
-   "con": null,
-   "cumplido": "",
+   "con": 848,
+   "cumplido": "2026-12-27T18:20:39+00:00",
    "debut": "2026-12-23T20:32:07+00:00",
    "did": "494237451032854549",
    "evento": "(sin titulo)",
@@ -2506,18 +2495,6 @@
    "sv": "LKR",
    "vence": "2026-11-08T20:39:59+00:00",
    "vencido": true
-  },
-  "JOBA XD": {
-   "avisado": "2026-12-24",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-24T19:11:59+00:00",
-   "did": "",
-   "evento": "Matito NAVIDAD CUP",
-   "n": 835,
-   "sv": "UFLUC",
-   "vence": "2026-12-31T19:11:59+00:00",
-   "vencido": false
   },
   "JORDYN": {
    "avisado": "2026-12-12",

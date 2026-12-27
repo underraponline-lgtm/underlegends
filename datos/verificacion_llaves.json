@@ -190,6 +190,10 @@
    "min": 110,
    "v": 1
   },
+  "(sin titulo)|WOF|27/12": {
+   "min": 49,
+   "v": 1
+  },
   "(sin titulo)|WOF|30/11": {
    "min": 67,
    "v": 1
@@ -629,7 +633,7 @@
    "v": 1
   },
   "ESPECIAL NAVIDEÑO 2026|CH|18/12": {
-   "min": 1332,
+   "min": 13157,
    "v": 1
   },
   "ESPECIAL NAVIDEÑO 2026|CH|26/12": {
@@ -1921,6 +1925,10 @@
   },
   "𓆩⚡𓆪 WORLD OF FREE|WOF|05/11": {
    "min": 58,
+   "v": 1
+  },
+  "𓆩⚡𓆪 WORLD OF FREE|WOF|27/12": {
+   "min": 6,
    "v": 1
   }
  }

@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1001
+   "vistas": 1018
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,62 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1628
-  },
-  "1577424591503237152": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-27T06:58:55+00:00",
-   "evento": "Crisz vsMi lidel",
-   "fecha": "01/12",
-   "pares": [
-    [
-     "1200",
-     "darbles"
-    ],
-    [
-     "crisz",
-     "milidel"
-    ],
-    [
-     "masino",
-     "zafay2"
-    ],
-    [
-     "sinlimites",
-     "vice"
-    ]
-   ],
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 3
-  },
-  "1577773239134851184": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-19T19:37:33+00:00",
-   "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
-   "fecha": "02/12",
-   "pares": [
-    [
-     "1lobat",
-     "kourier"
-    ],
-    [
-     "chop",
-     "rubick"
-    ],
-    [
-     "dominick",
-     "sinlimites"
-    ],
-    [
-     "marcadordemarcos",
-     "mco"
-    ]
-   ],
-   "por": "R27",
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 323
+   "vistas": 1645
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -128,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 859
+   "vistas": 876
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -155,12 +100,12 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 866
+   "vistas": 883
   },
   "1579884522021986358": {
    "canal": "1558623675224293536",
-   "desde": "2026-12-19T19:37:33+00:00",
-   "evento": "BATALLA 1",
+   "desde": "2026-12-27T18:54:27+00:00",
+   "evento": "(sin titulo)",
    "fecha": "08/12",
    "pares": [
     [
@@ -180,14 +125,13 @@
      "ziarki"
     ]
    ],
-   "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 323
+   "vistas": 9
   },
   "1580305760888291349": {
    "canal": "1558623675224293536",
-   "desde": "2026-12-19T19:37:33+00:00",
+   "desde": "2026-12-27T18:24:31+00:00",
    "evento": "BATALLA 1",
    "fecha": "09/12",
    "pares": [
@@ -208,10 +152,9 @@
      "ruvick"
     ]
    ],
-   "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 323
+   "vistas": 10
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
@@ -263,7 +206,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 323
+   "vistas": 340
   },
   "1582861608655261828": {
    "canal": "1558623675224293536",
@@ -290,7 +233,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 3
+   "vistas": 20
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -317,7 +260,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 427
+   "vistas": 444
   }
  }
 }
