@@ -1,5 +1,10 @@
 {
   "paginas": {
+    "comunidad": "comunidad",
+    "publicaciones": "comunidad",
+    "rival": "comunidad",
+    "invitar": "comunidad",
+    "crews": "crews",
     "": "lobby",
     "eventos": "eventos",
     "ranking": "ranking",
@@ -7,7 +12,15 @@
     "sv": "perfiles",
     "crew": "perfiles",
     "pais": "perfiles",
-    "llave": "llave"
+    "llave": "llave",
+    "cuenta": "cuenta",
+    "ajustes": "cuenta",
+    "inventario": "cuenta",
+    "tag": "cuenta",
+    "ligas": "ligas",
+    "competencias": "ligas",
+    "competencia": "ligas",
+    "salon": "ligas"
   },
   "alias": {
     "ranking/ligas": "ligas",

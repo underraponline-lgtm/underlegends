@@ -51,6 +51,8 @@ a.bt{text-decoration:none}
 .nv-escudo{object-fit:cover;flex:none}
 .nv-escudo-s{display:grid;place-items:center;color:#111;font-weight:900;font-stretch:62%;line-height:1;text-transform:uppercase}
 .nv-tj{display:block;padding-inline:22px;line-height:0}
+/* la imagen de una tarjeta nunca lleva caja: las de crew tienen forma propia y les sale un rectángulo alrededor */
+.nv img:is([src*="/crew.webp"],[src*="/crew.chica.webp"]){box-shadow:none!important;border:0!important;border-radius:0!important}
 .nv-tj img{width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 button.nv-tj{cursor:pointer;transition:translate .2s var(--sale)}
 @media(hover:hover){button.nv-tj:hover{translate:0 -4px}}
@@ -354,10 +356,12 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 }
 :where(.nv) footer .leg.leg{flex-wrap:wrap}
 :where(.nv) footer .leg .tmp{flex-basis:100%;margin:6px 0 0;font-size:16px;font-weight:700}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rueda{to{rotate:360deg}}
+}
 
 /* ── la cáscara: lo que la página real cambia respecto de la maqueta ── */
 .cab .ma{color:inherit}
-.cab .nv-on{color:var(--v)}
 .prb{padding:0 16px}
 .yo{display:grid;place-items:center;background:#030304}
 .yo .nv-cara{width:100%!important;height:100%!important}
@@ -370,9 +374,89 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .leg a{min-height:48px;display:inline-flex;align-items:center;font-weight:800}
 .aba .nv-cara,.aba .nv-yo-ul{width:26px!important;height:26px!important;padding:0}
 .aba{padding-bottom:var(--sb)}
-.ula #ulb{position:relative}
 #h-yo .nv-tj{padding-inline:0}
 #h-yo .nv-tj img{rotate:-3deg}
 #h-avi .fi .nv-cara,#h-bus .fi .nv-cara,#h-bus .fi .nv-escudo{width:54px!important;height:54px!important}
 #h-bus .fi .nv-bandera{height:20px}
 @media(max-width:740px){.aba.aba{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) repeat(2,minmax(0,1fr))}}
+
+/* ── la cabecera vigente (la de final_27): el dragón en blanco con el nombre en dos líneas, «Lobby» primero, la raya rosada
+   bajo la página activa y ULAYA arriba junto al buscador; en el celular, el botón blanco «Menú» al final ── */
+.cab .ma img{height:44px;width:auto;object-fit:contain}
+.cab .ma .ma-n{line-height:1.05;color:#fff;white-space:nowrap}
+.cab .ma-n b{display:block;font-weight:600;font-stretch:100%;font-size:16px;margin-top:3px}
+.mam,.lul{display:none}
+#nav .vd-on{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:9px;text-decoration-color:var(--m);color:inherit}
+.cab .ula{position:relative;inset:auto;flex:none;right:auto;bottom:auto;z-index:auto}
+@media(min-width:1320px) and (max-width:1440px){.cab .an{gap:8px 7px}#nav{gap:2px}#nav>button{flex:none;font-size:16px}.cab .ma{flex:none;margin-right:4px;font-size:17px}.cab .ma img{max-width:none}#nav [data-m]:after{margin-left:6px}}
+@media(max-width:740px){
+.cab .an{gap:0!important;padding-right:14px}
+.cab .ma{margin-right:auto!important;gap:0!important;font-size:17px!important}
+.cab .ma .ma-n{display:none}
+.mam{display:block;margin-left:9px;font:900 21px/.86 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.005em;text-align:left;color:#fff}
+.cab .yo,.cab .ula{display:none}
+.cab .ico{width:48px;height:48px}
+.cab .men{order:9;min-width:78px;min-height:44px;margin-left:12px;padding:0 12px;background:#f6f6f6;color:#0b0b0c;font:900 21px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;text-align:center;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.cab .men:active{transform:scale(.96)}
+.cab .men[aria-expanded=true]{background:var(--m);color:#fff}
+.aba.aba button{font-stretch:88%;gap:4px}
+.aba.aba svg{width:26px;height:26px}
+#lis .lul{display:flex;width:100%;align-items:center;gap:14px;text-align:left;margin-top:22px;padding:18px 0 0;border-top:3px solid #2c2c33;min-height:86px}
+.lul img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.lul span{font-size:17px;color:#d8d8de;min-width:0;flex:1}
+.lul b{display:block;color:#fff;font-weight:900;font-size:20px}
+}
+@media(max-width:350px){.mam{display:none}}
+
+/* ── lo que flota abajo (flotantes.jsx) ── */
+.nv-flo{position:fixed;z-index:56;right:22px;bottom:calc(22px + var(--sb));width:66px;height:66px;border-radius:50%;background:#2a123f;border:4px solid #fff;color:#fff;display:grid;place-items:center;box-shadow:4px 5px 0 rgba(3,3,4,.7);transition:scale .15s var(--sale)}
+.nv-flo svg{width:30px;height:30px}
+.nv-flo span{position:absolute;left:50%;top:100%;translate:-50% -9px;background:#08080a;font-weight:800;font-size:16px;line-height:1;padding:3px 7px}
+.nv-flo i{position:absolute;right:-6px;top:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--m);font:900 17px/26px Archivo,sans-serif;text-align:center;padding:0 6px}
+.nv-flo:active{scale:.94}
+.nv-radio{position:fixed;z-index:56;left:22px;bottom:calc(22px + var(--sb));display:flex;align-items:center;max-width:min(300px,calc(100vw - 120px));background:#141418;box-shadow:4px 5px 0 rgba(3,3,4,.7);border-radius:34px 6px 6px 34px}
+.nv-radio-b{width:64px;height:64px;flex:none;border-radius:50%;border:4px solid #fff;background:#030304;color:var(--a);display:grid;place-items:center}
+.nv-radio-b svg{width:28px;height:28px}
+.nv-radio.on .nv-radio-b{background:var(--a);color:#111}
+.nv-radio-t{min-width:0;padding:6px 14px 6px 10px;font-size:16px;line-height:1.2}
+.nv-radio-t b,.nv-radio-t>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nv-radio-t b{font-weight:900}
+.nv-radio-t>span{color:#c9c9d1}
+.nv-radio-t div{display:flex;gap:4px;margin-top:4px}
+.nv-radio-t div button{min-height:44px;padding:0 10px;font-weight:800;font-size:16px}
+.nv-radio-t div [aria-pressed=true]{background:var(--b);color:#111}
+@media(max-width:740px){
+.nv-flo{right:14px;bottom:calc(84px + var(--sb));width:56px;height:56px}
+.nv-radio{left:14px;bottom:calc(84px + var(--sb))}
+.nv-radio:not(.on) .nv-radio-t{display:none}
+.nv-radio-b{width:54px;height:54px}
+}
+
+/* ── lo de Tu cuenta → La app: menos animaciones, letra grande y alto contraste (las clases las pone la app, como hoy) ── */
+.nv.calma *,.nv.calma *:before,.nv.calma *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.nv.ax-l1{zoom:1.12;--ax-z:1.12}
+.nv.ax-l2{zoom:1.25;--ax-z:1.25}
+.nv.ax-alto{--b:#fff}
+.nv.ax-alto :focus-visible{outline:4px solid #fff!important;outline-offset:2px}
+.nv.ax-alto ::placeholder{opacity:1;color:#fff}
+.nv.ax-alto .gra,.nv.ax-alto small,.nv.ax-alto .leg,.nv.ax-alto .exp,.nv.ax-alto .que{color:#fff}
+
+/* ── los premios por seguir las redes (redes_premio.jsx) ── */
+.nv-leg-rp{color:var(--a);font-weight:900}
+.nv-rp-e{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.nv-rp-e li{display:flex;flex-direction:column;gap:4px;padding:14px 14px 12px;background:#1b1b20;border-top:5px solid #44444a;min-height:170px}
+.nv-rp-e li.ok{border-color:var(--a)}
+.nv-rp-e li.ya{border-color:var(--v)}
+.nv-rp-e small{font-size:16px;font-weight:800;color:var(--a)}
+.nv-rp-e b{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:30px;line-height:1}
+.nv-rp-e span{font-size:16px;line-height:1.3;color:#d8d8de}
+.nv-rp-e em{margin-top:auto;font-style:normal;font-weight:800;font-size:16px;padding-top:8px}
+.nv-rp-e button{margin-top:auto;min-height:48px;background:var(--m);color:#fff;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:24px;text-align:center}
+.nv-rp-e button:disabled{opacity:.6}
+.nv-rp-m{font-weight:800;margin:10px 0}
+.nv-rp-r{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin-top:16px}
+.nv-rp-r li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-top:2px solid #34343a}
+.nv-rp-r b{font-weight:900;font-size:18px}
+.nv-rp-r a{min-height:44px;min-width:96px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;background:#fff;color:#111;font-weight:900}
+.nv-rp-r a.si{background:none;color:var(--v);box-shadow:inset 0 0 0 3px var(--v)}
+@media(max-width:740px){.nv-rp-e,.nv-rp-r{grid-template-columns:minmax(0,1fr)}.nv-rp-e li{min-height:0}}

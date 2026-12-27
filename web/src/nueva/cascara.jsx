@@ -3,16 +3,18 @@
 //
 // ⚠️ Un botón sólo se dibuja si lleva a algo que existe. Lo que la página nueva todavía no tiene abre la de hoy: el cruce
 // lo resuelve el primer script de la página, con una recarga.
-// ⚠️ Radio y premios en un botón: la radio no tiene ruta todavía y el botón de premios espera su dibujo; no se dibujan.
+// ⚠️ Lo que flota abajo (`flotantes.jsx`) se dibuja sólo con dato real: un Drop por abrir, la radio si está prendida.
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { limpio, norm, num, siglaDe } from '../liga.js';
 import { RED_NOMBRE, RED_SVG } from '../redes_ico.jsx';
 import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.jsx';
+import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 
 // ── el menú: cada palabra con sus páginas. Las rutas son las de hoy; una que no existe no se escribe ──
 export const MENU = [
+  ['Lobby', ''],
   ['Videos', 'videos'],
   ['Eventos', 'eventos', [
     ['Calendario', 'eventos', 'Qué hay hoy y esta semana'],
@@ -53,7 +55,7 @@ export const MENU = [
   ]],
 ];
 // qué palabra del menú queda marcada en cada página
-const DE_MENU = { eventos: 'Eventos', llave: 'Eventos', ligas: 'Eventos', competencias: 'Eventos', pro: 'Eventos', ranking: 'Ranking',
+const DE_MENU = { '': 'Lobby', eventos: 'Eventos', llave: 'Eventos', ligas: 'Eventos', competencias: 'Eventos', pro: 'Eventos', ranking: 'Ranking',
   videos: 'Videos', plazas: 'Plazas', publicaciones: 'Comunidad', crews: 'Comunidad', crew: 'Comunidad', socios: 'Comunidad', sv: 'Comunidad',
   tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
 
@@ -80,10 +82,10 @@ function rutaDeAviso(u) {
 }
 
 // ── la cabecera ──
-function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu }) {
+function Cabecera({ ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ulaya }) {
   const [mega, setMega] = useState(-1);
   const caja = useRef(null);
-  const marcada = ruta.pagina === '' ? '' : DE_MENU[ruta.pagina] || '';
+  const marcada = DE_MENU[ruta.pagina] || '';
   useEffect(() => { setMega(-1); }, [ruta.pagina, ruta.partes.join('/')]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (mega < 0) return undefined;
@@ -98,14 +100,19 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu }) 
   return (
     <header className="cab" ref={caja}>
       <div className="an">
-        <a className="ma" href="#/" aria-label="Under Legends, al Lobby"><img src="/ul.png" alt="" width="57" height="46" />Under Legends</a>
+        <a className="ma" href="#/" aria-label="Under Legends, al Lobby">
+          <img src="/ul-blanco.png" alt="" width="57" height="46" />
+          <span className="ma-n">Under Legends<b>Rap en español</b></span>
+          <b className="mam" aria-hidden="true">Under<br />Legends</b>
+        </a>
         <nav aria-label="Páginas" id="nav">
           {MENU.map(([t, r, sub], i) => (sub
-            ? <button key={t} type="button" data-m={i} aria-expanded={mega === i} aria-current={marcada === t ? 'page' : undefined} className={marcada === t ? 'nv-on' : undefined} onClick={() => setMega(mega === i ? -1 : i)}>{t}</button>
-            : <button key={t} type="button" aria-current={marcada === t ? 'page' : undefined} className={marcada === t ? 'nv-on' : undefined} onClick={() => va(r)}>{t}</button>))}
+            ? <button key={t} type="button" data-m={i} aria-expanded={mega === i} aria-current={marcada === t ? 'page' : undefined} className={marcada === t ? 'vd-on' : undefined} onClick={() => setMega(mega === i ? -1 : i)}>{t}</button>
+            : <button key={t} type="button" aria-current={marcada === t ? 'page' : undefined} className={marcada === t ? 'vd-on' : undefined} onClick={() => va(r)}>{t}</button>))}
         </nav>
         <button type="button" className="prb" onClick={() => va('pase')}><span>Premium</span></button>
         <button type="button" className="men" aria-expanded={menuAbierto} onClick={onMenu}>{menuAbierto ? 'Cerrar' : 'Menú'}</button>
+        {ulaya}
         <button type="button" className="ico" aria-label="Buscar" onClick={() => onAbrir('bus')}><Lupa /></button>
         {dc ? (
           <button type="button" className="ico" aria-label={nuevas ? 'Avisos, ' + nuevas + (nuevas === 1 ? ' nuevo' : ' nuevos') : 'Avisos'} onClick={() => onAbrir('avi')}>
@@ -126,7 +133,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu }) 
 }
 
 // ── el menú del celular, a pantalla entera ──
-function MenuEntero({ abierto, ir, onCerrar }) {
+function MenuEntero({ abierto, ir, onCerrar, conUlaya }) {
   const [cual, setCual] = useState('');
   useEffect(() => { if (!abierto) setCual(''); }, [abierto]);
   useEffect(() => {
@@ -146,6 +153,12 @@ function MenuEntero({ abierto, ir, onCerrar }) {
         </div>
       ) : <button key={t} type="button" className="gr" onClick={() => va(r)}>{t}</button>))}
       <button type="button" className="gr nv-lin-pre" onClick={() => va('pase')}>Premium</button>
+      {conUlaya ? (
+        <button type="button" className="lul" onClick={() => { onCerrar(); W.dispatchEvent(new Event('lg:ulaya')); }}>
+          <img src="/pj/ulaya.webp" alt="" width="48" height="48" loading="lazy" />
+          <span><b>Pregúntale a ULAYA</b>Cómo funciona todo, en una respuesta</span>
+        </button>
+      ) : null}
     </nav></div>
   );
 }
@@ -266,7 +279,7 @@ function Buscar({ liga, ir, cerrar }) {
 }
 
 // ── el pie ──
-function Pie({ liga, ir }) {
+function Pie({ liga, ir, onRedes }) {
   const redes = ((liga.d && liga.d.redes) || []).filter((r) => r && RED_SVG[r[0]] && /^https:\/\//.test(String(r[1] || '')));
   const fase = (liga.d && liga.d.fase) || null;
   let temporada = '';
@@ -284,6 +297,7 @@ function Pie({ liga, ir }) {
         </nav>
       ) : null}
       <div className="leg">
+        {onRedes ? <button type="button" className="nv-leg-rp" onClick={onRedes}>Síguenos y gana</button> : null}
         <button type="button" onClick={() => ir('guia')}>Guía</button>
         <a href="/privacidad.html">Privacidad</a>
         <a href="/terminos.html">Términos</a>
@@ -320,7 +334,7 @@ function Abajo({ ruta, ir, dc, onYo }) {
 
 // ── ULAYA: su botón, y el panel de hoy (se baja al abrirla) ──
 const PanelUlaya = lazy(() => import('../ulaya.jsx').then((m) => ({ default: m.Ulaya })));
-function Ulaya({ liga, ruta }) {
+function useUlaya() {
   const [oculta, setOculta] = useState(() => { try { return localStorage.getItem('lg:ulaya') === 'no'; } catch (e) { return false; } });
   const [abierta, setAbierta] = useState(false);
   const boton = useRef(null);
@@ -337,25 +351,33 @@ function Ulaya({ liga, ruta }) {
     setAbierta(false);
     if (volver) requestAnimationFrame(() => { if (boton.current) boton.current.focus({ preventScroll: true }); });
   }, []);
+  return { oculta, abierta, boton, esconder, cerrar, abrir: () => setAbierta(true) };
+}
+/** El botón de ULAYA, arriba junto al buscador (en el celular vive en el Menú) */
+function BotonUlaya({ U }) {
+  if (U.oculta) return null;
   return (
-    <>
-      {!oculta && !abierta ? (
-        <div className="ula" id="ula">
-          <button type="button" id="ulb" ref={boton} aria-label="Pregúntale a ULAYA" aria-haspopup="dialog" aria-expanded={abierta} onClick={() => setAbierta(true)}>
-            <img src="/pj/ulaya.webp" alt="" width="128" height="128" loading="lazy" decoding="async" /><i aria-hidden="true">?</i>
-          </button>
-        </div>
-      ) : null}
-      {abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={oculta} onOcultar={esconder} onCerrar={cerrar} /></Suspense></div> : null}
-    </>
+    <div className="ula" id="ula">
+      <button type="button" id="ulb" ref={U.boton} aria-label="Pregúntale a ULAYA" aria-haspopup="dialog" aria-expanded={U.abierta} onClick={U.abrir}>
+        <img src="/pj/ulaya.webp" alt="" width="128" height="128" decoding="async" /><i aria-hidden="true">?</i>
+      </button>
+    </div>
   );
 }
+
+// ── los flotantes de abajo (el Drop por abrir, la radio): sólo para verificados, y se bajan aparte ──
+const Flotantes = lazy(() => import('./flotantes.jsx'));
+// las páginas serias no llevan nada flotando
+const SERIAS = new Set(['cuenta', 'ajustes']);
 
 /** Todo lo que rodea a una página. `children` es la página */
 export function Cascara({ liga, ruta, ir, dc, children }) {
   const [hoja, setHoja] = useState('');
   const [menu, setMenu] = useState(false);
   const B = useBandeja(dc);
+  const U = useUlaya();
+  const RP = useRedesPremio();
+  const hayRedes = !!(RP && RP.on && !SERIAS.has(ruta.pagina));
   const cerrar = useCallback(() => setHoja(''), []);
   const cerrarMenu = useCallback(() => setMenu(false), []);
   const abrir = useCallback((h) => {
@@ -372,14 +394,16 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
   return (
     <>
       <a className="sal0" href="#nv-pagina" onClick={(e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); const el = r.getElementById && r.getElementById('nv-pagina'); if (el) el.focus(); }}>Saltar al contenido</a>
-      <Cabecera liga={liga} ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />
-      <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} />
+      <Cabecera ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />
+      <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} conUlaya={!U.oculta} />
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
-      <Pie liga={liga} ir={ir} />
+      <Pie liga={liga} ir={ir} onRedes={hayRedes ? () => abrir('red') : null} />
       <Abajo ruta={ruta} ir={ir} dc={dc} onYo={() => abrir('yo')} />
-      <Ulaya liga={liga} ruta={ruta} />
+      {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
+      {dc && dc.clave && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <Hoja abierta={hoja === 'yo'} alCerrar={cerrar} etiqueta="Tu cuenta" lado="der" fondo={muro && !dc ? muro : 'negro'}>{hoja === 'yo' ? <Yo liga={liga} dc={dc} ir={ir} cerrar={cerrar} /> : null}</Hoja>
+      <RedesPremio abierta={hoja === 'red'} alCerrar={cerrar} ir={ir} />
       <Hoja abierta={hoja === 'bus'} alCerrar={cerrar} etiqueta="Buscar" lado="arr">{hoja === 'bus' ? <Buscar liga={liga} ir={ir} cerrar={cerrar} /> : null}</Hoja>
     </>
   );

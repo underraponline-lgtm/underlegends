@@ -4,6 +4,8 @@
 // cambia es el dibujo. Cada página recibe `{ liga, ruta, ir }` y se baja al abrirla.
 import { Component, Suspense, useEffect, useMemo, useState } from 'react';
 import { Liga, aQuienSigo, quienMira } from '../liga.js';
+import { useAccesible } from '../accesible.js';
+import { useCalma } from '../anima.js';
 import { pedirLigas } from '../ligas_datos.js';
 import { pedirCalendario, juntarCalendario } from '../calendario_datos.js';
 import { pedirRacha } from '../racha.js';
@@ -87,7 +89,7 @@ class Aislada extends Component {
 
 const Cargando = () => <main className="nv-cargando" role="status"><span>Cargando</span><i aria-hidden="true"><i /></i></main>;
 
-const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking' };
+const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta' };
 
 export default function App() {
   const [D, setD] = useState(() => W.D || null);
@@ -98,6 +100,8 @@ export default function App() {
   const [sigoV, setSigoV] = useState(0);
   const [perfV, setPerfV] = useState(0);
   const [, setUiN] = useState(0);
+  const calma = useCalma();
+  const axCls = useAccesible();
 
   useEffect(() => {
     const datos = () => { setD(W.D || null); setAhora(new Date()); setYo(quienMira()); };
@@ -250,11 +254,13 @@ export default function App() {
     if (!volverALaDeHoy() && W.__sinPagina) W.__sinPagina('Esa parte todavía no está en esta versión.');
   }, [!Pagina, !!D]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ♿ lo de Tu cuenta → La app: letra grande, alto contraste, modo daltónico y «menos animaciones». Las mismas clases que hoy
+  const ax = (calma ? ' calma' : '') + axCls;
   if (!liga) return null;
   const reinicio = ((D && D.sello) || '') + '|' + lugar + '|' + perfV;
   return (
     <LigaCtx.Provider value={liga}>
-      <div className="nv" style={escenasCss(liga)} data-pagina={ruta.nombre || undefined}>
+      <div className={'nv' + ax} style={escenasCss(liga)} data-pagina={ruta.nombre || undefined}>
         <Aislada n="cascara" reinicio={reinicio}>
           <Cascara liga={liga} ruta={ruta} ir={ir} dc={yo.dc}>
             {Pagina ? (

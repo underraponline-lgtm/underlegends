@@ -196,7 +196,7 @@ function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar }) {
 }
 
 /** Tus tarjetas en abanico: la que tocas pasa al frente; la del frente abre tu perfil */
-function Abanico({ liga, k, ir }) {
+function Abanico({ liga, k, ir, tira }) {
   const f = liga.persona(k);
   const tengo = CARTAS.filter((c) => f && (f.c || []).includes(c));
   const [n, setN] = useState(0);
@@ -229,6 +229,7 @@ function Abanico({ liga, k, ir }) {
           </button>
         ))}
       </div>
+      {tira}
       {L > 1 ? (
         <div className="pes" role="group" aria-label="Tus tarjetas">
           {tengo.map((c, i) => <button key={c} type="button" aria-pressed={i === frente} onClick={() => setN(i)}>{NOMBRE_CARTA[c]}</button>)}
@@ -288,7 +289,7 @@ function Noticias({ liga, ir }) {
 
 function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
   const sec = useRef(null);
-  const alMedir = useCallback((z) => { if (sec.current) sec.current.style.setProperty('--en', (z * 0.22).toFixed(1) + 'px'); }, []);
+  const alMedir = useCallback((z) => { if (sec.current) sec.current.style.setProperty('--en', (z * (W.innerWidth < 741 ? 0.05 : 0.22)).toFixed(1) + 'px'); }, []);
   const verificado = !!(dc && dc.clave);
   const f = verificado ? liga.persona(dc.clave) : null;
   const conCartas = !!(f && (f.c || []).some((c) => CARTAS.includes(c)));
@@ -297,6 +298,13 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
   const nombre = verificado ? liga.nombreDe(dc.clave, dc.n) : dc && dc.n ? limpio(dc.n) : 'Sigues tú';
   const fondo = escena(liga, 'escena');
   const e = ev.c && !ev.vivo ? ev.c : null;
+  const tira = e ? (
+    <div className="tir">
+      <Escudo sv={e.sv} t={44} />
+      <span><b>{tituloDe(liga, e, true)}</b>{e.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span>
+      <button type="button" onClick={() => ir('eventos')}>Ver</button>
+    </div>
+  ) : null;
   return (
     <section className={'esn' + (verificado ? '' : ' nueva')} ref={sec}>
       {fondo ? <Foto className="fdo" src={fondo} lazy={false} fetchpriority="high" /> : null}
@@ -318,17 +326,10 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
             ) : null}
           </div>
           <div className="med">
-            {conCartas ? <Abanico liga={liga} k={dc.clave} ir={ir} />
+            {conCartas ? <Abanico liga={liga} k={dc.clave} ir={ir} tira={tira} />
               : !dc ? <SinTarjeta titulo="Entra y empieza la tuya" texto="Entra con tu cuenta y verifícate: ahí sale la primera." />
               : !verificado ? <SinTarjeta titulo="Verifícate y sale la primera" texto="La de Servidor sale al verificarte. La de Temporada, con el nivel 1 del Pase." />
               : <SinTarjeta titulo="Llega al nivel 1 del Pase y es tuya" texto="Sale con el nivel 1 del Pase. Dos Tareas del día alcanzan." />}
-            {e ? (
-              <div className="tir">
-                <Escudo sv={e.sv} t={44} />
-                <span><b>{tituloDe(liga, e, true)}</b>{e.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span>
-                <button type="button" onClick={() => ir('eventos')}>Ver</button>
-              </div>
-            ) : null}
           </div>
           <div className="lad">
             <Noticias liga={liga} ir={ir} />
