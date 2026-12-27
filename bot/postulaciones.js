@@ -177,8 +177,9 @@ export function fichaMsg(p, e = {}, dra = false) {
   const r = p.r || {};
   const cuerpo = ['**Experiencia**\n' + seguro(r.exp), '**Disponibilidad**\n' + seguro(r.disp, 120), '**¿Por qué quiere entrar?**\n' + seguro(r.porq),
     '**' + P.q[0] + '**\n' + seguro(r.extra)].join('\n\n');
-  const donde = p.destino === 'todos' && (p.n || 0) > 1 ? 'Se postuló desde DRA a ' + p.n + ' servidores de la Liga a la vez: cada uno decide la suya.'
-    : 'Se postuló desde DRA.';
+  const de = p.web ? 'Se postuló desde la página' : 'Se postuló desde DRA';
+  const donde = p.destino === 'todos' && (p.n || 0) > 1 ? de + ' a ' + p.n + ' servidores de la Liga a la vez: cada uno decide la suya.'
+    : de + '.';
   const est = e.estado === 'e' ? '📅 **En entrevista**' + (esId(e.por) ? ' con <@' + e.por + '>' : '') + '. Le avisamos que le van a escribir.'
     : e.estado === 'a' ? '✅ **Aceptada**' + (esId(e.por) ? ' por <@' + e.por + '>' : '') + '. Le avisamos: falta que elija dónde toma el rol.'
     : e.estado === 'r' ? '❌ **Rechazada**' + (esId(e.por) ? ' por <@' + e.por + '>' : '') + '.'
@@ -262,7 +263,7 @@ export function tablas(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS postula_envio (id INTEGER NOT NULL, g TEXT NOT NULL, n TEXT, canal TEXT, msg TEXT, '
     + "estado TEXT NOT NULL DEFAULT 'p', por TEXT, t INTEGER, PRIMARY KEY (id, g))");
   // 📅📝 (29/11/2026) lo que trae la persona de la Liga, y la razón del rechazo y las notas del staff de cada servidor
-  for (const q of ['ALTER TABLE postula ADD COLUMN ev INTEGER', 'ALTER TABLE postula ADD COLUMN rg TEXT', 'ALTER TABLE postula ADD COLUMN clave TEXT',
+  for (const q of ['ALTER TABLE postula ADD COLUMN ev INTEGER', 'ALTER TABLE postula ADD COLUMN rg TEXT', 'ALTER TABLE postula ADD COLUMN clave TEXT', 'ALTER TABLE postula ADD COLUMN web INTEGER',
     'ALTER TABLE postula_envio ADD COLUMN razon TEXT', 'ALTER TABLE postula_envio ADD COLUMN notas TEXT']) {
     try { sql.exec(q); } catch (e) { /* ya estaba */ }
   }
@@ -314,9 +315,9 @@ export function nueva(o, d, ahora = Date.now()) {
   const tope = topes(o, quien, ahora);
   if (tope) return tope;
   const s = (x, n) => String(x == null ? '' : x).slice(0, n);
-  o.sql.exec('INSERT INTO postula (quien, puesto, r, destino, nombre, aka, pais, foto, t, ev, rg, clave) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+  o.sql.exec('INSERT INTO postula (quien, puesto, r, destino, nombre, aka, pais, foto, t, ev, rg, clave, web) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     quien, d.puesto, JSON.stringify(d.r || {}).slice(0, 2400), d.destino === 'todos' ? 'todos' : 'dra', s(d.nombre, 80), s(d.aka, 40), s(d.pais, 40),
-    /^https:\/\//.test(String(d.foto || '')) ? s(d.foto, 300) : '', ahora, Number(d.ev) || 0, s(d.rg, 4), s(d.clave, 60));
+    /^https:\/\//.test(String(d.foto || '')) ? s(d.foto, 300) : '', ahora, Number(d.ev) || 0, s(d.rg, 4), s(d.clave, 60), d.web ? 1 : 0);
   const id = Number((fila1(o.sql, 'SELECT last_insert_rowid() AS id') || {}).id || 0);
   return { id };
 }
@@ -365,6 +366,12 @@ export function ver(o, d) {
   const p = una(o, d.id);
   if (!p || String(p.quien) !== String(d.quien || '')) return { error: 'no es tuya' };
   return { ok: true, p };
+}
+/** `/postula-mias`: las de una persona, para la página: sin las notas del staff, sin la razón y sin quién decidió */
+export function mias(o, d) {
+  if (!esId(d.quien)) return { error: 'faltan datos' };
+  return { ok: true, mias: o.sql.exec('SELECT id, puesto, t FROM postula WHERE quien = ? ORDER BY id DESC LIMIT 12', String(d.quien)).toArray()
+    .map((x) => ({ id: x.id, puesto: x.puesto, t: x.t, donde: o.sql.exec('SELECT g, n, estado FROM postula_envio WHERE id = ? ORDER BY t', x.id).toArray() })) };
 }
 /** `/postula-nota`: `{id, g, por, txt}`: una nota del staff de ESE servidor (hasta 10; sólo la ven ellos, en «Ver a la persona») */
 export function nota(o, d, ahora = Date.now()) {
@@ -426,6 +433,7 @@ export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
   if (ruta === '/postula-decidir') return decidir(o, d, ahora);
   if (ruta === '/postula-tomar') return tomar(o, d, ahora);
   if (ruta === '/postula-ver') return ver(o, d);
+  if (ruta === '/postula-mias') return mias(o, d);
   if (ruta === '/postula-topes') return topes(o, d.quien, ahora) || { ok: true };
   if (ruta === '/postula-borrar') return borrar(o, d);
   if (ruta === '/postula-nota') return nota(o, d, ahora);
@@ -654,36 +662,91 @@ async function modalStaff(i, env, cid) {
   return responder(7, fichaMsg(r.p, e, String(i.guild_id) === GUILD_DRA));
 }
 
-/** Lo que hace el formulario: la fila en el objeto → la ficha en DRA (el hilo POSTULACIONES) y en cada servidor → el efímero. */
-export async function mandar(i, env, H, puesto, f, ahora = Date.now()) {
-  const yo = idDe(i);
-  let per = null;
-  try { per = H && typeof H.persona === 'function' ? await H.persona(yo) : null; } catch (e) { per = null; }
-  const otros = f.destino === 'todos' ? await destinos(env) : [];
-  const n = await alObjeto(env, 'postula-nueva', { quien: yo, puesto, r: f.r, destino: f.destino, nombre: nombreDe(i),
-    aka: (per && per.aka) || '', pais: (per && per.pais) || '', foto: fotoDe(i), ev: (per && per.ev) || 0, rg: (per && per.rg) || '',
-    clave: (per && per.clave) || '' });
-  if (!n || n.error) return V.avisoMsg('No pude mandar tu postulación: prueba de nuevo en un minuto.');
-  const P = PUESTOS[puesto];
-  if (n.ya) return V.avisoMsg('Ya tienes una postulación como ' + P.n + ' esperando respuesta. Te avisamos a tu campana y a tu hilo 📬 cuando decidan.');
-  if (n.espera || n.dia || n.lleno) return V.avisoMsg(porQueNo(n));
-  const est = await alObjeto(env, 'postula-panel', {});
-  const hilo = await hiloDRA(env, (est && est.estado) || {});
-  const p = { id: n.id, quien: yo, puesto, r: f.r, nombre: nombreDe(i), aka: (per && per.aka) || '', pais: (per && per.pais) || '', foto: fotoDe(i),
-    destino: f.destino, n: 1 + otros.length };
-  const todos = (esId(hilo) ? [{ g: GUILD_DRA, n: 'DRA', canal: hilo }] : []).concat(otros);
+/**
+ * 📤 Guarda la postulación y manda su ficha a cada servidor. `x`: `{quien, puesto, r, nombre, foto, per, todos: [{g, n, canal}], web}`.
+ * `{ok, id, llego: [nombres]}`, `{ya: id}`, un tope (`{espera|dia|lleno}`) o `{error}`. La usan el formulario de Discord y la página.
+ */
+async function enviar(env, x) {
+  const per = x.per || {}, destino = x.todos.length > 1 ? 'todos' : 'dra';
+  const base = { quien: x.quien, puesto: x.puesto, r: x.r, destino, nombre: x.nombre, aka: per.aka || '', pais: per.pais || '', foto: x.foto, web: x.web ? 1 : 0 };
+  const n = await alObjeto(env, 'postula-nueva', Object.assign({ ev: per.ev || 0, rg: per.rg || '', clave: per.clave || '' }, base));
+  if (!n || n.error) return { error: 'red' };
+  if (!n.id) return n;
+  const p = Object.assign({ id: n.id, n: x.todos.length }, base);
   const llego = [];
-  for (const d of todos) {
+  for (const d of x.todos) {
     const m = await discord(env, 'POST', '/channels/' + d.canal + '/messages', fichaMsg(p, {}, d.g === GUILD_DRA));
     if (m && esId(m.id)) {
       await alObjeto(env, 'postula-envio', { id: n.id, g: d.g, n: d.n, canal: d.canal, msg: m.id });
       llego.push(d.n);
     }
   }
-  if (!llego.length) return V.avisoMsg('No pude mandar tu postulación: prueba de nuevo en un minuto.');
+  return llego.length ? { ok: true, id: n.id, llego } : { error: 'red' };
+}
+/** La de DRA: su hilo POSTULACIONES, como un destino más (o nada, si no se pudo) */
+async function destinoDRA(env, est) {
+  const hilo = await hiloDRA(env, est || ((await alObjeto(env, 'postula-panel', {})) || {}).estado || {});
+  return esId(hilo) ? [{ g: GUILD_DRA, n: 'DRA', canal: hilo }] : [];
+}
+
+/** Lo que hace el formulario: la fila en el objeto → la ficha en DRA (el hilo POSTULACIONES) y en cada servidor → el efímero. */
+export async function mandar(i, env, H, puesto, f, ahora = Date.now()) {
+  const yo = idDe(i);
+  let per = null;
+  try { per = H && typeof H.persona === 'function' ? await H.persona(yo) : null; } catch (e) { per = null; }
+  const otros = f.destino === 'todos' ? await destinos(env) : [];
+  const n = await enviar(env, { quien: yo, puesto, r: f.r, nombre: nombreDe(i), foto: fotoDe(i), per, todos: (await destinoDRA(env)).concat(otros) });
+  if (n.error) return V.avisoMsg('No pude mandar tu postulación: prueba de nuevo en un minuto.');
+  const P = PUESTOS[puesto];
+  if (n.ya) return V.avisoMsg('Ya tienes una postulación como ' + P.n + ' esperando respuesta. Te avisamos a tu campana y a tu hilo 📬 cuando decidan.');
+  if (!n.ok) return V.avisoMsg(porQueNo(n));
   return V.mensaje({ color: V.COLOR.verde, efimero: true, dentro: [V.T('### ' + P.e + ' ¡Postulación enviada!\nTu postulación como **' + P.n
-    + '** llegó a ' + lista(llego.map((x) => '**' + x + '**')) + '.\nCada servidor decide la suya. Te avisamos a tu campana de la página y a tu '
+    + '** llegó a ' + lista(n.llego.map((x) => '**' + x + '**')) + '.\nCada servidor decide la suya. Te avisamos a tu campana de la página y a tu '
     + 'hilo 📬 de avisos, y si te aceptan en varios, ahí eliges dónde tomas el rol.')] });
+}
+
+/**
+ * 🌐 POSTULARSE DESDE LA PÁGINA (27/12/2026), con tu sesión. Lo mismo que el panel de DRA, eligiendo a qué servidores va:
+ *   · `GET /postular` → `{on, dra, destinos: [{g, n}], mias: [{id, puesto, t, donde: [{g, n, estado}]}]}` (`estado`: p espera · e entrevista
+ *     · a aceptada · r no · t tomaste el rol). Ni las notas del staff ni quién decidió.
+ *   · `POST /postular {puesto, r: {exp, disp, porq, extra}, sv: [g]}` → `{ok, id, llego}` o `{error}`: apagado, dra, miembro, faltan
+ *     (`falta`), servidores, ya, espera (`s`), dia, lleno, red. El Staff de la página va sólo a DRA.
+ * ⚠️ APAGADO (`web` en el estado) hasta la página nueva: lo prende el ciclo con `{accion: 'web', on: true}`.
+ */
+export async function rutaWeb(req, env, sesionDe, H = {}) {
+  const json = (x, st = 200) => new Response(JSON.stringify(x), { status: st, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+  if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
+  if (req.method !== 'GET' && req.method !== 'POST') return json({ error: 'método' }, 405);
+  const quien = await sesionDe(env, req);
+  if (!esId(quien)) return json({ error: 'entrar' }, 401);
+  const est = ((await alObjeto(env, 'postula-panel', {})) || {}).estado || {}, on = est.web === true;
+  if (req.method === 'GET') {
+    const mias = ((await alObjeto(env, 'postula-mias', { quien })) || {}).mias || [];
+    return json({ ok: true, on, dra: GUILD_DRA, destinos: on ? (await destinos(env)).map((x) => ({ g: x.g, n: x.n })) : [], mias });
+  }
+  if (!on) return json({ error: 'apagado' }, 409);
+  const crudo = await req.text();
+  let d = null;
+  try { d = crudo.length > 6000 ? null : JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+  if (!d || typeof d !== 'object' || !esPuesto(d.puesto)) return json({ error: 'faltan datos' }, 400);
+  const f = deModal(d.r);
+  if (!f.ok) return json({ error: 'faltan', falta: f.falta }, 400);
+  const pide = new Set(d.puesto === 'web' ? [GUILD_DRA] : (Array.isArray(d.sv) ? d.sv : []).map(String).slice(0, 40));
+  const otros = (await destinos(env)).filter((x) => pide.has(x.g));
+  if (!pide.has(GUILD_DRA) && !otros.length) return json({ error: 'servidores' }, 400);
+  const tp = await alObjeto(env, 'postula-topes', { quien });
+  const tope = (t) => json(t.espera ? { error: 'espera', s: Math.ceil(t.espera / 1000) } : { error: t.dia ? 'dia' : 'lleno' }, 429);
+  if (tp && (tp.espera || tp.dia || tp.lleno)) return tope(tp);
+  // la misma compuerta del panel: Miembro de DRA. De ahí salen también su nombre y su foto
+  const m = await discord(env, 'GET', '/guilds/' + GUILD_DRA + '/members/' + quien);
+  if (!m || !m.user) return json({ error: 'dra' }, 403);
+  if (!(m.roles || []).includes(ROL_MIEMBRO)) return json({ error: 'miembro' }, 403);
+  let per = null;
+  try { per = typeof H.persona === 'function' ? await H.persona(quien) : null; } catch (e) { per = null; }
+  const n = await enviar(env, { quien, puesto: d.puesto, r: f.r, nombre: nombreDe({ member: m }), foto: fotoDe({ member: m }), per, web: true,
+    todos: (pide.has(GUILD_DRA) ? await destinoDRA(env, est) : []).concat(otros) });
+  if (n.ya) return json({ error: 'ya', id: n.ya }, 409);
+  return n.ok ? json(n) : n.error ? json({ error: 'red' }, 502) : tope(n);
 }
 
 /**
@@ -697,6 +760,8 @@ export async function ruta(req, env) {
   try { d = await req.json(); } catch (e) { d = {}; }
   const json = (x, st = 200) => new Response(JSON.stringify(x), { status: st, headers: { 'content-type': 'application/json; charset=utf-8' } });
   const est = ((await alObjeto(env, 'postula-panel', {})) || {}).estado || {};
+  // 🌐 postularse desde la página: `{accion: 'web', on}`
+  if (d.accion === 'web') return json(await alObjeto(env, 'postula-panel', { guardar: { web: d.on === true } }));
   if (d.accion === 'estado') return json({ ok: true, estado: est, destinos: await destinos(env) });
   if (d.accion === 'panel') {
     const cuerpo = panelMsg();

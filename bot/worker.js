@@ -5734,6 +5734,7 @@ export default {
       return esCiclo ? PRS.ruta(req, env) : new Response('', { status: 403 });
     }
     // 💼 las postulaciones (29/11/2026): el panel y el hilo de reportes, con la clave del ciclo (bot/postulaciones.py)
+    if (camino === '/postular') return POS.rutaWeb(req, env, sesionDe, ayudaPRS(env));
     if (camino === '/postulaciones' && req.method === 'POST') return esCiclo ? POS.ruta(req, env) : new Response('', { status: 403 });
     // 🎫 los tickets (29/11/2026): el panel, con la clave del ciclo (bot/tickets.py)
     if (camino === '/tickets' && req.method === 'POST') return esCiclo ? TK.ruta(req, env) : new Response('', { status: 403 });

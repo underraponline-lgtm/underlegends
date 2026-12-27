@@ -251,6 +251,33 @@ else {
   await quieto();
   ok([...dc].reverse().find((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).u.includes('/channels/800000000000000001/'), 'con el hilo POSTULACIONES creado, la de DRA va ahí');
 
+  // 🌐 desde la página
+  {
+    const WEB = '600000000000000777', antes = globalThis.fetch;
+    let miem = { user: { id: WEB, username: 'web', avatar: 'h2' }, roles: [P.ROL_MIEMBRO] };
+    globalThis.fetch = async (u, op = {}) => (String(u).endsWith('/members/' + WEB) && (op.method || 'GET') === 'GET'
+      ? new Response(JSON.stringify(miem || {}), { status: miem ? 200 : 404 }) : antes(u, op));
+    const pide = async (cuerpo, quien = WEB) => { const r1 = await P.rutaWeb(new Request('https://w/postular', cuerpo ? { method: 'POST', body: JSON.stringify(cuerpo) } : {}), env, async () => quien, H);
+      return Object.assign({ st: r1.status }, await r1.json()); };
+    const R = { exp: 'Dos años en FFA', disp: 'Sábados de 8 a 11 PM ET', porq: 'Quiero que haya más jurados', extra: 'El flow y las respuestas' };
+    ok((await pide(null, '')).st === 401 && (await pide(null)).on === false && (await pide({ puesto: 'jur', r: R, sv: [P.GUILD_DRA] })).error === 'apagado', 'la página: sin sesión 401, y apagada de fábrica');
+    P.rutaObjeto(o, '/postula-panel', { guardar: { web: true } });
+    const g0 = await pide(null);
+    ok(g0.on && g0.destinos.map((x) => x.n).join() === 'FFA,SNK' && !JSON.stringify(g0.destinos).includes('canal'), 'la página: a qué servidores se puede, sin sus canales');
+    ok((await pide({ puesto: 'jur', r: { exp: 'x' }, sv: [P.GUILD_DRA] })).error === 'faltan' && (await pide({ puesto: 'jur', r: R, sv: ['123456789012345678'] })).error === 'servidores', 'incompleta o a ningún servidor: no');
+    miem.roles = [];
+    ok((await pide({ puesto: 'jur', r: R, sv: [G2] })).error === 'miembro', 'sin verificar: no');
+    miem.roles = [P.ROL_MIEMBRO];
+    const m0 = dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).length;
+    const v = await pide({ puesto: 'jur', r: R, sv: [G2] });
+    const m1 = dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u));
+    ok(v.ok && v.llego.join() === 'FFA' && m1.length === m0 + 1 && m1[m1.length - 1].u.includes('700000000000000002') && JSON.stringify(m1[m1.length - 1].cuerpo).includes('desde la página'), 'la página: va sólo al servidor que elegiste', JSON.stringify(v));
+    ok((await pide({ puesto: 'dj', r: R, sv: [G2] })).error === 'espera', 'otra enseguida: espera');
+    const y = await pide(null);
+    ok(y.mias.length === 1 && y.mias[0].donde[0].n === 'FFA' && y.mias[0].donde[0].estado === 'p' && !/notas|razon|"por"/.test(JSON.stringify(y.mias)), 'las tuyas: dónde y cómo van, sin las notas del staff');
+    globalThis.fetch = antes;
+  }
+
   // el hilo se adopta, no se duplica: con el objeto sin hilo y uno que ya existe en el foro
   o.guardar(P.ESTADO, {});
   const nHilos = hilos.length;

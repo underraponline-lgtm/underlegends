@@ -4941,6 +4941,10 @@ const ok = (cond, que, det) => {
     && A.validarPedido({ tipo: 'pais', cc: 'CL' }).cc === 'cl' && A.validarPedido({ tipo: 'pais', cc: 'chile' }).error === 'pais'
     && A.validarPedido({ tipo: 'video', vid: 'abcdefghijk', texto: 'no soy yo' }).vid === 'abcdefghijk'
     && A.validarPedido({ tipo: 'inventado', texto: 'xyz' }).error === 'tipo'
+    && A.validarPedido({ tipo: 'colabora', que: 'Una plaza', via: 'ig', con: '@plaza', texto: 'somos 40' }).con === '@plaza'
+    && A.validarPedido({ tipo: 'colabora', que: 'Una plaza', via: 'ig', texto: 'somos 40' }).error === 'contacto'
+    && A.validarPedido({ tipo: 'colabora', via: 'dc', texto: 'somos 40' }).error === 'que'
+    && !('con' in A.validarPedido({ tipo: 'otro', con: 'x@y.z', texto: 'hola a todos' }))
     && A.validarPedido({ tipo: 'hackeo', texto: 'me hackearon' }).error === 'perfil' && A.validarPedido({ tipo: 'hackeo', k: 'nc', texto: 'me hackearon' }).tipo === 'hackeo'
     && A.validarPedido({ tipo: 'premio', texto: 'no me llegaron los puntos' }).tipo === 'premio' && A.validarPedido({ tipo: 'otro', texto: 'x' }).error === 'texto'
     && A.PEDIDO_CICLO.includes('hackeo') && !A.PEDIDO_CICLO.includes('premio'),

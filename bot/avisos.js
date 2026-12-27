@@ -2759,7 +2759,10 @@ export const PEDIDO_TIPOS = { cuenta: 'Perdí mi cuenta de Discord', identidad: 
   // hackearon la cuenta). «Me hackearon» sigue el camino de «perdí mi cuenta» (el ciclo pasa todo a la nueva); los otros
   // los resuelve Dlx o un Moderador a mano, como «ese no soy yo»
   hackeo: 'Me hackearon la cuenta', premio: 'No me llegó un premio', puntos: 'Mis puntos o mi puesto están mal',
-  carta: 'Mi carta está mal', falla: 'Algo de la página o del bot no funciona', otro: 'Otra cosa' };
+  carta: 'Mi carta está mal', falla: 'Algo de la página o del bot no funciona', otro: 'Otra cosa',
+  // 🤝 el formulario de «Colabora» (27/12/2026): qué traes y por dónde te contestamos. El contacto lo ve sólo Dlx (`pedidosDueno()`)
+  colabora: 'Quiero colaborar' };
+export const COLABORA_VIA = { cor: 'Correo', wsp: 'WhatsApp', ig: 'Instagram', tk: 'TikTok', dc: 'Discord', otr: 'Otra' };
 //: los que se aplican solos al aprobarlos (el ciclo: `bot/pedidos.py`); el resto los resuelve una persona
 export const PEDIDO_CICLO = ['cuenta', 'hackeo', 'pais'];
 //: cuántos sin resolver puede tener cada uno, y cuánto se guarda lo resuelto
@@ -2778,7 +2781,12 @@ export function validarPedido(d) {
   if (d.tipo === 'pais' && !/^[a-z]{2}$/.test(cc)) return { error: 'pais' };
   const vid = String(d.vid || '');
   if (d.tipo === 'video' && !/^[A-Za-z0-9_-]{11}$/.test(vid)) return { error: 'video' };
-  return { tipo: d.tipo, k, texto, cc: d.tipo === 'pais' ? cc : '', vid: d.tipo === 'video' ? vid : '' };
+  const base = { tipo: d.tipo, k, texto, cc: d.tipo === 'pais' ? cc : '', vid: d.tipo === 'video' ? vid : '' };
+  if (d.tipo !== 'colabora') return base;
+  const con = String(d.con || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 80), que = String(d.que || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 40);
+  if (!que) return { error: 'que' };
+  if (!COLABORA_VIA[d.via] || (con.length < 2 && d.via !== 'dc')) return { error: 'contacto' };
+  return Object.assign(base, { que, via: d.via, con });
 }
 //: cuántos días de Logs mira el Dashboard
 export const LOGS_DIAS = 3;
@@ -8069,7 +8077,7 @@ export async function rutaAvisos(req, env, ruta) {
       try { de = (await env.KV.get('d:' + q.id)) || ''; } catch (e) { de = ''; }
       if (claveValida(de)) v.k = de;
     }
-    const prueba = {};
+    const prueba = v.tipo === 'colabora' ? { que: v.que, via: v.via, con: v.con } : {};
     if ((v.tipo === 'cuenta' || v.tipo === 'hackeo') && env.DISCORD_TOKEN) {
       try {
         const mm = JSON.parse((await env.KV.get('meta')) || 'null');
@@ -20484,13 +20492,15 @@ export class Avisos {
       t: x.t, estado: x.estado, resuelto: x.resuelto || 0, nota: String(x.nota || '').slice(0, 300) })) };
   }
 
-  pedidosDueno() {
+  pedidosDueno(todo = false) {
     const ahora = Date.now();
     return this.sql.exec("SELECT id, tipo, quien, k, texto, cc, vid, prueba, t, estado, por, resuelto, nota FROM pedidos " +
       "WHERE estado IN ('', 'si') OR resuelto > ? ORDER BY (estado = '') DESC, id DESC LIMIT 40", ahora - 7 * DIA_MS)
       .toArray().map((x) => {
         let p = {};
         try { p = x.prueba ? JSON.parse(x.prueba) : {}; } catch (e) { p = {}; }
+        // 🔒 el correo o el teléfono de quien quiere colaborar, sólo a Dlx: a un Moderador le llega qué trae, sin el contacto
+        if (x.tipo === 'colabora' && !todo) p = { que: p.que || '', via: p.via || '' };
         return Object.assign({}, x, { prueba: p, por: x.por ? this.nombrePor(x.por) : '' });
       });
   }
@@ -20513,7 +20523,7 @@ export class Avisos {
     this.sql.exec('UPDATE pedidos SET estado = ?, por = ?, resuelto = ?, nota = ? WHERE id = ?', est,
       String(d.por || ''), ahora, String(d.nota || '').slice(0, 200), p.id);
     if (est !== 'si') this.avisarPedido(p, est, String(d.nota || ''), ahora);
-    return { ok: true, estado: est, pedidos: this.pedidosDueno() };
+    return { ok: true, estado: est, pedidos: this.pedidosDueno(String(d.por || '') === DUENO) };
   }
 
   /** 🔔 A quien pidió, cuando se resuelve: a su campana (la bandeja), como los reportes y los fondos. Nunca por DM. */
@@ -20523,9 +20533,11 @@ export class Avisos {
       pais: ['✅ Tu país ya está corregido', 'Se ve en tu perfil y en tus tarjetas en la próxima actualización.'],
       identidad: ['✅ Arreglamos lo que pediste', 'Gracias por avisar.'],
       video: ['✅ Sacamos el video de tu perfil', 'Se va en la próxima actualización.'],
+      colabora: ['🤝 Leímos lo que nos propusiste', 'Te escribimos por donde nos dijiste.'],
     };
     const [titulo, cuerpo] = est === 'hecho' ? (T[p.tipo] || T.identidad)
       : est === 'no_pude' ? ['⚠️ Tu pedido está aprobado, pero falta un paso', 'Lo termina Dlx a mano.']
+        : p.tipo === 'colabora' ? ['🤝 Leímos lo que nos propusiste', nota ? nota.slice(0, 160) : 'Por ahora no podemos sumarlo. Gracias por escribirnos.']
         : ['Tu pedido no se aprobó', nota ? nota.slice(0, 160) : 'Si crees que es un error, escríbele a un Moderador.'];
     this.aBandeja(p.quien, 'pedido:' + p.id, 'pedido', titulo, cuerpo, HUB + '/cuenta/algo-mal', '', ahora);
   }
@@ -28129,7 +28141,7 @@ export class Avisos {
       // 👥 los logos de las crews: los que esperan y los que el filtro aprobó hace poco (19/10/2026)
       crews_logos: CW.crewLogosDueno(this),
       // 🙋 los pedidos de la gente (17/10/2026)
-      pedidos: veT('reportes') || veT('reportes_cerrar') ? this.pedidosDueno() : [],
+      pedidos: veT('reportes') || veT('reportes_cerrar') ? this.pedidosDueno(roles.includes('owner')) : [],
       dias,
       sesiones: this.sql.exec('SELECT COUNT(DISTINCT quien) AS n FROM sesiones WHERE vence > ?', ahora).toArray()[0].n,
       sistema: {
