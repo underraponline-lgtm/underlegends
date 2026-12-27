@@ -8,7 +8,8 @@ import { useEffect, useState } from 'react';
 import { limpio, quienMira, siglaDe, utc } from '../../liga.js';
 import { HOJA } from '../../busco.jsx';
 import { Boton, Cara, Hora, Vacio } from '../piezas.jsx';
-import { escena } from './eventos_util.jsx';
+import { useAhora } from '../../ahora_mismo.jsx';
+import { armarCal, escena, tituloDe } from './eventos_util.jsx';
 import { Img, ImgTarjeta, Preguntas, cls, entrar, tieneTarjeta } from './comunidad_util.jsx';
 
 const NO = {
@@ -19,6 +20,8 @@ const MODO = {
   escrita: ['Escrita', 'Dos rondas de cuatro barras, por turnos. No tienen que coincidir en una llamada.'],
   voz: ['Con voz', 'Se abre un hilo para los dos y les dice a qué sala entrar. Es amistosa y nadie la puntúa.'],
 };
+// las salas que suenan todo el día (los mismos nombres que el Lobby)
+const SALA = { boombap: 'Boombap', tempo: 'Doble tempo', drill: 'Drill', mix: 'Mix' };
 const PASOS = [['Ahora', 'Entras a la fila', 'Puedes cerrar la página y te sales cuando quieras.'],
   ['Aparece', 'Te suena a ti', 'Los juntamos por nivel y les abrimos la batalla a los dos.'],
   ['Después', 'Si no hubo nadie', 'Sales solo de la fila y no gastaste nada más que un intento de los seis del día.']];
@@ -44,6 +47,7 @@ export default function Rival({ liga, ir }) {
   const [modo, setModo] = useState('voz');
   const [nota, setNota] = useState('');
   const [yendo, setYendo] = useState(false);
+  const ahora = useAhora();
   const traer = async () => { const j = await pedir('/api/busco'); if (j && j.ok) { setR(j); setFallo(false); } else setFallo(true); };
   useEffect(() => { traer(); }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // en la fila se pregunta cada 20 s con la pestaña a la vista: así ves cuando te juntan
@@ -78,7 +82,11 @@ export default function Rival({ liga, ir }) {
   };
   const cuantos = (R.voz || 0) + (R.escritaOn ? (R.escrita || 0) : 0);
   const yoK = liga.yo ? liga.yo.k : '';
-  const prox = (liga.proximos() || []).filter((p) => utc(p.cuando).getTime() > liga.ahora - 3600000 && !(liga.esCancelado && liga.esCancelado(p)))[0] || null;
+  // lo que hay hoy para competir (lo que viene o está en curso) y las salas que están abiertas todo el día
+  const hoyK = liga.diaClave(liga.ahora);
+  const hoy = armarCal(liga).filter((c) => c && c.t && liga.diaClave(c.t) === hoyK && !c.ll && utc(c.t).getTime() > liga.ahora - 3 * 3600000 && !(liga.esCancelado && liga.esCancelado(c)))
+    .sort((a, b) => utc(a.t) - utc(b.t));
+  const salas = ((ahora && ahora.salas) || []).filter((s) => s && SALA[s.e] && /^\d{15,22}$/.test(String(s.g)) && /^\d{15,22}$/.test(String(s.c)));
   return (
     <>
       <section className="cm-h cm-b1" id="cmbh">
@@ -126,19 +134,28 @@ export default function Rival({ liga, ir }) {
         <h2 className="gr" id="cmr2">Qué pasa cuando te anotas</h2>
         <ol className="cm-ps">{PASOS.map((p) => <li key={p[0]}><b className="gr">{p[0]}</b><strong>{p[1]}</strong><span>{p[2]}</span></li>)}</ol>
       </div></section>
-      {prox || (R.escritaOn && !R.yo) ? (
+      {hoy.length || salas.length || (R.escritaOn && !R.yo) ? (
         <section className="cm-b" aria-labelledby="cmr4"><div className="an">
           <h2 className="gr" id="cmr4">¿No hay nadie ahora?</h2>
           <div className="cm-al">
-            {prox ? (
-              <button type="button" onClick={() => ir('eventos')}>
-                <Img src={escena(prox.sv)} />
-                <span><em className="cm-et am">Evento, <Hora t={prox.cuando} /></em><b className="gr">{limpio(prox.nombre || '') || 'Evento sin nombre'}</b>
-                  Un evento de {limpio((liga.svs[prox.sv] || {}).nombre || siglaDe(prox.sv))}. Se entra gratis.</span>
+            {hoy.slice(0, Math.max(1, 3 - (salas.length ? 1 : 0) - (R.escritaOn && !R.yo ? 1 : 0))).map((c) => (
+              <button key={c.link || c.sv + c.t} type="button" onClick={() => ir('eventos')}>
+                <Img src={escena(c.sv)} />
+                <span><em className="cm-et am">Evento, <Hora t={c.t} /></em><b className="gr">{tituloDe(liga, c, true)}</b>
+                  Un evento de {limpio((liga.svs[c.sv] || {}).nombre || siglaDe(c.sv))}. Se entra gratis.</span>
               </button>
+            ))}
+            {salas.length ? (
+              <div className="cm-al-s">
+                <Img src={escena('dra')} />
+                <span><em className="cm-et ve">Abiertas siempre</em><b className="gr">Salas con base</b>
+                  El beat nunca para. Entras a la llamada y suena.
+                  <i>{salas.map((s) => <a key={s.e} className="lk" href={'https://discord.com/channels/' + s.g + '/' + s.c} target="_blank" rel="noopener">{SALA[s.e]}</a>)}</i></span>
+              </div>
             ) : null}
             {R.escritaOn && !R.yo ? (
               <button type="button" onClick={() => { setModo('escrita'); window.scrollTo({ top: 0 }); }}>
+                <Img src={escena('ffa')} />
                 <span><em className="cm-et">Sin apuro</em><b className="gr">Una escrita</b>No tienen que coincidir en una llamada. Cada uno escribe su turno.</span>
               </button>
             ) : null}

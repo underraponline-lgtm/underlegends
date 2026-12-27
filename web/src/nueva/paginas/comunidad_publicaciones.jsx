@@ -33,6 +33,10 @@ const FUERTE = (it) => it.tipo === 'campeon' || it.tipo === 'caza' || it.tipo ==
 const RAPIDAS = ['👑 Merecido', '🔥 Qué nivel', '😮 No lo vi venir', '🎤 Quiero revancha'];
 const y = (xs) => (xs.length > 2 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : xs.join(' y '));
 
+/** Un título sin sus #etiquetas (los de los videos las traen pegadas) */
+const sinEtiquetas = (s) => limpio(String(s || '').replace(/#[^\s#]+/g, ' ').replace(/\s*\|\s*$/, '')).replace(/\s{2,}/g, ' ').trim();
+const CARTA_N = { temporada: 'Temporada', competitivo: 'Competitiva', servidor: 'Servidor', pais: 'País' };
+
 /** Una publicación, lista para dibujar: `{ it, id, ty, f, ks, ns, ti, p, sv, bg, et }`. `null` si no hay qué decir */
 function armar(liga, it) {
   const ty = FORMA[it.tipo];
@@ -60,10 +64,10 @@ function armar(liga, it) {
     if (it.cat === 'otras' || String(it.cat || '').startsWith('sv:') || !ns.length) return null;
     ti = y(ns) + ', lo mejor del mes'; et = 'MES AWARDS';
   } else if (it.tipo === 'crewtier') { ti = limpio(it.nombre) + ' sube a ' + it.tn; p = it.pts ? num(it.pts) + ' puntos en la semana.' : ''; }
-  else if (it.tipo === 'promo') { if (!it.vid && !it.img) return null; ti = limpio(it.tit || ''); p = y(ns); et = 'Lo subieron'; }
+  else if (it.tipo === 'promo') { if (!it.vid && !it.img) return null; ti = sinEtiquetas(it.tit); p = y(ns); et = 'Lo subieron'; }
   else if (it.tipo === 'svnuevo') { ti = nsv + ' entró a la Liga'; }
   else if (it.tipo === 'svtier') return null;
-  else if (v && v[1]) { ti = aTarjeta(v[1]); }
+  else if (v && v[1]) { ti = it.tipo === 'svred' ? sinEtiquetas(v[1]) : aTarjeta(v[1]); }
   if (!ti) return null;
   return { it, id: it.id || '', ty, f: FILTRO[ty], ks, ns, ti, p, sv, nsv, bg: escena(sv), et, a: it.a ? ((liga.quien(it.a) || {}).k || '') : '' };
 }
@@ -298,7 +302,7 @@ function Visual({ liga, x }) {
   }
   if (x.ty === 'car') {
     const f = k ? liga.quienK(k) : null;
-    const cs = ((f && f.c) || []).filter((c) => ['servidor', 'temporada', 'competitivo', 'pais'].includes(c));
+    const cs = ['servidor', 'temporada', 'competitivo', 'pais'].filter((c) => ((f && f.c) || []).includes(c) && (!(x.cartas || []).length || x.cartas.includes(c)));
     return cs.length ? <div className="ab">{cs.map((c, i) => <ImgTarjeta key={c} liga={liga} k={k} carta={c} alt="" style={{ '--i': i }} />)}</div> : (k ? <Cara className="cm-c" k={k} t={0} /> : null);
   }
   if (x.ty === 'vid') {
@@ -510,8 +514,20 @@ export default function Publicaciones({ liga, ruta, ir }) {
     if (!x) return null;
     const f = x.ty === 'pas' && x.ks.length === 1 ? liga.quienK(x.ks[0]) : null;
     x.uno = !!(f && f.cc && tieneTarjeta(liga, x.ks[0]));
+    // un rango nuevo, un top 10 o una racha: con la escena de su servidor y su tarjeta, como un campeón (sola quedaba vacía)
+    if (x.ty === 'ran' && x.ks[0] && (x.bg || tieneTarjeta(liga, x.ks[0]))) x.ty = 'cam';
+    if (it.tipo === 'tarjeta') x.cartas = it.carta ? [it.carta] : [];
     return x;
-  }).filter(Boolean), [liga]);
+  }).filter(Boolean).reduce((out, x) => {
+    // las tarjetas nuevas de una misma persona en un mismo día van en UNA publicación, con todas
+    const a = x.it.tipo === 'tarjeta' ? out.find((o) => o.it.tipo === 'tarjeta' && o.ks[0] === x.ks[0] && liga.diaClave(o.it.t) === liga.diaClave(x.it.t)) : null;
+    if (!a) { out.push(x); return out; }
+    x.cartas.forEach((c) => { if (!a.cartas.includes(c)) a.cartas.push(c); });
+    const ns = ['temporada', 'competitivo', 'servidor', 'pais'].filter((c) => a.cartas.includes(c)).map((c) => CARTA_N[c]);
+    a.ti = (a.ns[0] || liga.nombreDe(a.ks[0], '')) + ' ya tiene sus tarjetas';
+    a.p = 'De ' + y(ns) + '.';
+    return out;
+  }, []), [liga]);
   const destacadas = useMemo(() => {
     const desde = liga.ahora - 3 * 86400000;
     return todos.filter((x) => FUERTE(x.it) && utc(x.it.t) >= desde).slice(0, 4);

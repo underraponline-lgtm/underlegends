@@ -169,7 +169,7 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
             {ccs.length ? <p className="pf-pai"><span>{ccs.map((cc) => <Ban key={cc} cc={cc} />)}</span></p> : null}
             <div className="pf-ac">
               {viva && !miCrew ? <span className="pf-hoy"><EntrarCrew c={viva} /></span> : null}
-              {miCrew ? <Boton tono="v" onClick={() => ir('crew/' + encodeURIComponent(viva.id) + '/ajustes')}>Ajustes de la crew</Boton> : null}
+              {miCrew ? <Boton tono="v" onClick={() => ir(mia.rol === 'lider' || mia.rol === 'colider' ? 'crews/manejar' : 'crew/' + encodeURIComponent(viva.id) + '/ajustes')}>Ajustes de la crew</Boton> : null}
               <Compartir ruta={'crew/' + encodeURIComponent(clave(c))} texto={nombre + ' en Under Legends'} />
             </div>
           </div>

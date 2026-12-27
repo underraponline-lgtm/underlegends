@@ -3,20 +3,20 @@
 // Sus partes: crews_lista.jsx (la tabla, la ficha y las categorías), crews_crear.jsx (fundar y el escudo) y
 // crews_manejar.jsx. El perfil de cada crew (`#/crew/<id>`) es de `perfiles_crew.jsx`: aquí sólo se enlaza.
 // Comparte la fila de pestañas y el CSS con Comunidad (`comunidad.css`); lo que es sólo de crews va en `crews.css`.
-// ⚠️ «Crews para ti» NO se dibuja todavía: sale de `web/src/parati.js` (rama `claude/crews-para-ti`), que dice qué crews
-// recomendar y por qué (máximo tres, dos razones; sin nada que recomendar, la sección no sale). Su lugar está marcado
-// abajo con «CREWS PARA TI». Aquí no se inventa ninguna recomendación.
+// «Crews para ti» sale de `web/src/parati.js` (qué crews y por qué: máximo tres y dos razones; sin nada que recomendar, la
+// sección no sale). Aquí no se inventa ninguna recomendación.
 import { useMemo, useState } from 'react';
-import { num, quienMira } from '../../liga.js';
+import { num, quienMira, siglaDe } from '../../liga.js';
+import { razonesCrew } from '../../parati.js';
 import { usarCss } from '../../css.js';
 import { accionCrew, armarCrews, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, useCrews } from '../../crews.js';
 import { paraAbrir } from '../../crew_semana.jsx';
 import css from './comunidad.css?inline';
 import cssCrews from './crews.css?inline';
-import { Boton, Vacio } from '../piezas.jsx';
+import { Boton, Cara, Vacio } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { Baldosa, EscudoCrew, PartesComunidad, Preguntas, entrar, nombreCrew, quieto } from './comunidad_util.jsx';
-import { Categorias, Elige, Semana, vaDe } from './crews_lista.jsx';
+import { Categorias, Elige, Entra, Semana, vaDe } from './crews_lista.jsx';
 import { Fundar, textoCrew } from './crews_crear.jsx';
 import { ManejarCrew } from './crews_manejar.jsx';
 
@@ -90,6 +90,32 @@ function Arriba({ liga, xs, T, mia, dc, ir, alFundar }) {
   );
 }
 
+/** «Crews para ti»: hasta tres que te aceptan y están vivas, cada una con su porqué (`razonesCrew()` de parati.js).
+ *  Sólo para quien está verificado y sin crew; sin nada que recomendar, o sin una razón que decir, no hay sección */
+function ParaTi({ liga, xs, mia, dc, ir }) {
+  if (!dc || !mia || !mia.de || mia.crew) return null;
+  const L = xs.filter((x) => x.puede && x.act > 0).sort((a, b) => b.reco - a.reco).map((x) => ({ x, r: razonesCrew(x, siglaDe) })).filter((o) => o.r.length).slice(0, 3);
+  if (!L.length) return null;
+  return (
+    <section className="cm-a" id="cmpt" aria-labelledby="cpt1"><div className="an">
+      <div className="cm-t"><h2 className="gr" id="cpt1">Crews para ti</h2><p>Te aceptan y compitieron hace poco.</p></div>
+      <ul className="cp-g">
+        {L.map(({ x, r }) => (
+          <li key={x.c.id}>
+            <div className="es"><EscudoCrew logo={x.logo} nombre={x.c.nombre} sigla={x.c.sigla} /></div>
+            <div className="tx">
+              <h3 className="gr">{nombreCrew(x.c)}</h3>
+              <p>{r.map((t, i) => (i ? ' ' + t + '.' : <b key="a">{t}.</b>))}</p>
+              <div className="ge">{x.ks.slice(0, 4).map((k) => <Cara key={k} className="cm-c" k={k} t={0} />)}<span>{x.ks.length === 1 ? '1 persona' : x.ks.length + ' personas'}</span></div>
+            </div>
+            <div className="bo"><Entra x={x} mia={mia} dc={dc} ir={ir} /></div>
+          </li>
+        ))}
+      </ul>
+    </div></section>
+  );
+}
+
 export default function Crews({ liga, ruta, ir }) {
   usarCss('n-comunidad', css);
   usarCss('n-crews', cssCrews);
@@ -125,7 +151,7 @@ export default function Crews({ liga, ruta, ir }) {
           ) : (
             <>
               <Arriba liga={liga} xs={xs} T={T} mia={mia} dc={dc} ir={ir} alFundar={alFundar} />
-              {/* ── CREWS PARA TI: aquí va la sección de `parati.js` (sólo para quien no tiene crew). Ver el comentario de arriba ── */}
+              <ParaTi liga={liga} xs={xs} mia={mia} dc={dc} ir={ir} />
               <Semana xs={xs} T={T} ir={ir} cierre={cierre ? faltaCierre(cierre, liga.ahora) : ''} />
               {xs.length ? <Elige liga={liga} xs={xs} T={T} mia={mia} dc={dc} ir={ir} titulo={miax ? 'Las ' + xs.length + ' crews' : 'Elige la tuya'} alFundar={miax ? null : alFundar} /> : null}
               {dc && !mia && miaNo ? null : <Fundar mia={mia} dc={dc} precio={precio} ir={ir} abierto={!!armando} setAbierto={setArmando} />}

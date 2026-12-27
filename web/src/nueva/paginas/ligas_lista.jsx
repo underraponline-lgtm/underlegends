@@ -2,13 +2,14 @@
 // ascenso, todas las ligas con sus afiches, los números de todas juntas, la Clausura, los campeones y las preguntas.
 // ⚠️ Sin dato no hay pieza: cada sección se apaga sola. «Ya no lo alcanzan» y «ya ganó» no se dicen por la cuenta de
 // puntos: campeón es quien su servidor anunció (`fin`).
-// ⚠️ «Ligas para ti» usa `web/src/parati.js`, que todavía no está en esta rama: su lugar está marcado más abajo
-// (PARA_TI) y no dibuja nada hasta que exista. Nunca recomendaciones inventadas.
+// «Ligas para ti» (PARA_TI) sale de `web/src/parati.js`: máximo tres, cada una con su porqué; sin nada que recomendar,
+// la sección no sale. Nunca recomendaciones inventadas.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { limpio, num, siglaDe } from '../../liga.js';
 import { nomTexto, useSalon } from '../../mesawards.jsx';
 import { nominadoDe } from '../../mesvoto.jsx';
-import { escena, nombreSv } from './eventos_util.jsx';
+import { ligasPara, razonesLiga } from '../../parati.js';
+import { escena, nombreSv, usePerfilesLiga } from './eventos_util.jsx';
 import { Avisame, CIERRE, Car, Faq, Flechas, Lo, Nom, aLiga, aPerfil, cap, cartaLiga, cerradaDe, cierreDe, coma, conDetalle, cuentas, diaDe, diaSin,
   elDia, estadoLiga, fondoH, herramientas, pl, quieto, topCierre, useAhora, useDetalle, useFila } from './ligas_util.jsx';
 
@@ -199,6 +200,38 @@ function BandaClausura({ liga }) {
   );
 }
 
+/** PARA_TI · «Ligas para ti»: las que se disputan donde compites y donde todavía no estás, con su porqué (parati.js).
+ *  Sin cuenta, sin perfiles o sin ninguna que sirva, no hay sección */
+function LigasParaTi({ liga, ld, hs, est }) {
+  const P = usePerfilesLiga();
+  const yo = liga.yo;
+  const xs = useMemo(() => {
+    if (!P || !P.p || !yo) return [];
+    const du = (P.p[yo.k] && P.p[yo.k].du) || [];
+    return ligasPara({
+      ls: ld.map((L) => ({ L, estado: est[L.id].k, ks: [...new Set((L.tabla || []).map(([raw]) => (hs[L.id].esYo(raw) ? yo.k : hs[L.id].kDe(raw))).filter(Boolean))] })),
+      yo, P, ahora: liga.ahora, sigo: new Set(liga.sigueTodos || []),
+      rivales: new Set(du.map(([, n]) => (liga.quien(n) || {}).k).filter(Boolean)),
+      cc: (k) => (liga.persona(k) || {}).cc || '',
+    });
+  }, [liga, ld, P]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!xs.length) return null;
+  return (
+    <section className="lg-pt"><div className="an">
+      <h2 className="gr">Ligas para ti</h2>
+      <p>Se disputan donde tú compites y todavía no estás. Para entrar, pregunta en su servidor.</p>
+      <ul>{xs.map((x) => (
+        <li key={x.L.id}>
+          <a href={aLiga(x.L.id)}>
+            <span className="fo" style={fondoH(escena(x.L.sv), 'linear-gradient(rgba(3,3,4,.35),rgba(3,3,4,.6))')}><img src={liga.logo(x.L.sv)} alt="" loading="lazy" /></span>
+            <span className="tx"><b className="gr">{x.L.n}</b><strong>{razonesLiga(x, siglaDe).join(', ')}</strong><small>{nombreSv(liga, x.L.sv)}</small></span>
+          </a>
+        </li>
+      ))}</ul>
+    </div></section>
+  );
+}
+
 export default function Lista({ liga, falta }) {
   const ls = liga.ligas();
   const { det } = useDetalle(liga.d.sello);
@@ -375,9 +408,7 @@ export default function Lista({ liga, falta }) {
           </div>
         </section>
       ) : null}
-      {/* PARA_TI: aquí va «Ligas para ti» (`web/src/parati.js`, del chat de Crews): máximo tres ligas y dos razones cada
-          una, sólo en servidores donde compites y todavía no estás. Sin nada que recomendar, la sección no sale.
-          Su dibujo ya está en el CSS (`.lg-pt`): <section className="lg-pt"><div className="an"><h2 className="gr">Ligas para ti</h2><p/><ul><li><a><span className="fo"/><span className="tx"/></a></li></ul></div></section> */}
+      <LigasParaTi liga={liga} ld={ld} hs={hs} est={est} />
       {ld.length ? (
         <section className="lg-mu" id="lgs-todas">
           <div className="an">

@@ -24,6 +24,7 @@ export function LugarTarjetaCrew({ crew }) {
   return <Suspense fallback={<p className="cm-mu" role="status">Cargando la tarjeta de tu crew</p>}><EditorCrew liga={liga} crew={crew} /></Suspense>;
 }
 
+const ROL = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' };
 const USOS = [[1, 'Para 1'], [5, 'Para 5'], [10, 'Para 10'], [0, 'Hasta que se llene']];
 const LETRAS = ['E', 'D', 'C', 'B', 'A', 'S'];
 const EVENTOS = [0, 1, 5, 10, 25];
@@ -37,6 +38,8 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
   const [usos, setUsos] = useState(10);
   const [cerrar, setCerrar] = useState(false);
   const [aQuien, setAQuien] = useState('');
+  const [quien, setQuien] = useState('');
+  const [sacar, setSacar] = useState(false);
   const [forma, setForma] = useState(null);
   const dc = typeof window !== 'undefined' ? window.DC : null;
   if (!dc || (!mia && miaNo)) return <section className="cm-b"><div className="an"><Vacio titulo="Entra con tu cuenta" texto="Para manejar tu crew hace falta saber quién eres." boton={{ texto: 'Entrar', onClick: () => entrar() }} /></div></section>;
@@ -66,7 +69,7 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
   const maxReps = (todas.ranking && todas.ranking.n) || 5;
   const max = todas.max || x.max || 20;
   const req = c.req || { rg: '', ev: 0 };
-  const TABS = [['inv', 'Invitar'], ['ped', 'Pedidos'], ['ent', 'Cómo se entra'], ['rep', 'Representantes'], lider ? ['nom', 'Nombre y escudo'] : null,
+  const TABS = [['inv', 'Invitar'], ['ped', 'Pedidos'], ['gen', 'Tu gente'], lider ? ['ent', 'Cómo se entra'] : null, ['rep', 'Representantes'], lider ? ['nom', 'Nombre y escudo'] : null,
     TARJETA_CONECTADA ? ['tar', 'Tarjeta de crew'] : null, lider ? ['sal', 'Pasar o cerrar'] : null].filter(Boolean);
   const t = TABS.some((y) => y[0] === tab) ? tab : 'inv';
   const ve = (k) => { setTab(k); setMsg(''); setCerrar(false); const el = document.getElementById('inicio-nuevo'); const r = el && el.shadowRoot && el.shadowRoot.getElementById('cmma'); if (r) r.scrollIntoView({ block: 'start' }); };
@@ -76,7 +79,7 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
     [(gente.length === 1 ? 'Es una' : 'Son ' + gente.length) + ', entran ' + max, 'Mientras más compiten, más fácil abren el cofre.', 'Invitar', 'inv'],
     ({ abierta: ['Está abierta', 'Cualquiera entra al momento.'], pedido: ['Se entra con pedido', 'Si la abres, entran al momento y no esperan.'],
       invitacion: ['Sólo entran invitados', 'Si la abres, te encuentran los que buscan crew.'] }[c.entrada] || ['Cómo se entra', '']).concat('Cambiarlo', 'ent'),
-  ];
+  ].filter((p) => lider || p[3] !== 'ent');
   const esc = forma || leerEscudo(c.logo) || delNombre(c.nombre);
   let panel = null;
   if (t === 'inv') {
@@ -134,6 +137,39 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
         </div>
       </>
     );
+  } else if (t === 'gen') {
+    // los rangos y sacar a alguien: las mismas acciones de hoy (`rol` y `sacar`). Quien lidera toca a todos; un colíder,
+    // sólo a veteranos y miembros. Pasar el mando está en «Pasar o cerrar»
+    const otros = gente.filter(([k]) => k !== mia.de);
+    const g = otros.find(([k]) => k === quien) || null;
+    const puede = g && g[1] !== 'lider' && (lider || g[1] === 'veterano' || g[1] === 'miembro');
+    const roles = lider ? ['colider', 'veterano', 'miembro'] : ['veterano', 'miembro'];
+    panel = otros.length ? (
+      <>
+        <h3 className="gr">Tu gente</h3>
+        <p>Toca a alguien para cambiarle el rango o sacarlo. El colíder hace casi todo; el veterano puede invitar.</p>
+        <div className="cm-rp">
+          {otros.map(([k, r]) => <button key={k} type="button" aria-pressed={quien === k} onClick={() => { setQuien(quien === k ? '' : k); setSacar(false); setMsg(''); }}><Cara className="cm-c" k={k} t={0} /><b>{liga.nombreDe(k, '')}</b><small>{ROL[r] || r}</small></button>)}
+        </div>
+        {g ? (puede ? (sacar ? (
+          <>
+            <p><b>¿Sacas a {liga.nombreDe(g[0], '')}?</b> Sus puntos no se tocan, y puede volver a entrar.</p>
+            <div className="cm-bo"><Boton tono="n" chico onClick={() => setSacar(false)}>No, dejarlo</Boton><Boton chico cargando={va} onClick={() => hacer({ accion: 'sacar', a: g[0] }, 'Ya no está en la crew.').then((j) => { if (j) { setQuien(''); setSacar(false); } })}>Sí, sacarlo</Boton></div>
+          </>
+        ) : (
+          <>
+            <b>El rango de {liga.nombreDe(g[0], '')}</b>
+            <div className="cm-ch" role="group" aria-label={'El rango de ' + liga.nombreDe(g[0], '')}>
+              {roles.map((r) => <button key={r} type="button" aria-pressed={g[1] === r} disabled={va} onClick={() => { if (g[1] !== r) hacer({ accion: 'rol', a: g[0], rol: r }, 'Ahora es ' + ROL[r].toLowerCase() + '.'); }}>{ROL[r]}</button>)}
+            </div>
+            <div className="cm-bo">
+              <button type="button" className="lk" onClick={() => ir('r/' + encodeURIComponent(g[0]))}>Ver su perfil</button>
+              <button type="button" className="lk" onClick={() => setSacar(true)}>Sacar de la crew</button>
+            </div>
+          </>
+        )) : <p className="cm-mu">{g[1] === 'lider' ? 'Es quien lidera.' : 'Su rango sólo lo cambia quien lidera.'}</p>) : null}
+      </>
+    ) : <><h3 className="gr">Todavía estás solo</h3><p>Cuando entre alguien, aquí le cambias el rango.</p><div className="cm-bo"><Boton tono="n" chico onClick={() => ve('inv')}>Invitar</Boton></div></>;
   } else if (t === 'rep') {
     panel = (
       <>
