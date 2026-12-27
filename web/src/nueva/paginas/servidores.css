@@ -9,6 +9,7 @@
 #som h3.gr{line-height:.96}
 #som h2.gr{line-height:.9}
 .so-lo{width:var(--z);height:var(--z);border-radius:50%;object-fit:cover;flex:none;background:#111}
+.so-ini{display:grid;place-items:center;font-size:calc(var(--z)*.42);color:#fff;background:#23232b}
 .so-ca{margin-bottom:26px}
 .so-ca h2,.so-un h2,.so-nl h2,.so-fin h2{font-size:clamp(48px,5.4vw,82px)}
 .so-ca p{max-width:62ch;margin-top:12px}
@@ -251,6 +252,7 @@
 @media(max-width:350px){.so-pp .bt{font-size:25px;padding-inline:16px}}
 @media(max-width:350px){.so-pu .bt{font-size:25px;padding:0 8px}}
 @media(max-width:350px){.so-pu .bt.n{min-width:0;font-size:21px}}
+@media(max-width:350px){.so-ini{font-size:20px!important}}
 @media(max-width:350px){.so-vi :is(button,a),.so-vi :is(button,a):first-child{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.so-fo i{animation:none}}
 @media(max-width:740px){.so-mt h1{font-size:clamp(30px,9.1vw,40px)}}
@@ -548,7 +550,7 @@
 /* ── a mano ── */
 .so{background:#030304}
 .so .an{width:min(1360px,100%)}
-.so .so-lo{border:0;box-shadow:none;background:#111}
+.so .log.so-lo{border:0;box-shadow:none;background:#111}
 .so-vi [aria-current=page]{color:#fff;background:var(--m)}
 .so-vi a{display:inline-flex;align-items:center;white-space:nowrap}
 .so-vi .an{overflow-x:auto;scrollbar-width:none}
@@ -635,10 +637,23 @@
 .so-zg .so-c3 li{padding-left:34px}
 .so-zg .so-c3 li:before{top:16px}
 .so-if .so-vp span b{display:inline;font:inherit;font-weight:800}
-.so .so-cl .so-lo,.so .so-el .so-lo{aspect-ratio:1;height:auto!important;max-width:100%}
 @media(max-width:900px){
 .so-vi .an{gap:0}
 .so-vi a,.so-vi a:first-child{flex:none;font-size:23px;min-height:56px;padding:4px 12px 0;margin-left:0}
 .so-vi .so-vo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .so-vi .so-vo{padding-left:0;min-width:44px}
 }
+/* los logos son siempre un círculo: la medida va en --z y el alto nunca se estira */
+.so img.so-lo,.so span.so-lo{aspect-ratio:1;object-fit:cover;border-radius:50%;flex:none}
+/* la grilla de servidores: el logo arriba y la sigla debajo, sin pisarse */
+.so-mu .so-le:not(.mas){align-content:start;row-gap:2px}
+.so-mu .so-le:not(.g):not(.mas) b{position:relative;left:auto;right:auto;bottom:auto;padding:0;align-self:end;width:100%;z-index:1}
+.so-mu .so-le.d:not(.g) .so-lo{--z:48px!important}
+.so-mu .so-le:not(.g):not(.d):not(.mas) .so-lo{--z:38px!important}
+@media(max-width:740px){.so-mu .so-le.d:not(.g) .so-lo{--z:40px!important}.so-mu .so-le:not(.g):not(.d):not(.mas) .so-lo{--z:32px!important}}
+/* los filtros del muro: cada uno de su ancho, sin salirse */
+.so .so-fi{display:flex!important;flex-wrap:wrap;gap:6px}
+.so .so-fi button{flex:none!important;white-space:nowrap;max-width:100%}
+/* los tiers: el título va arriba y la escalera debajo; los logos nunca suben sobre el texto */
+.so-ti .an{display:block!important}
+.so-ti .so-ca{width:auto!important;margin:0 0 30px!important}

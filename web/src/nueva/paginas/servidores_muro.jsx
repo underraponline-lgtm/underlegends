@@ -10,7 +10,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { limpio, mult, num, quienMira, siglaDe, utc } from '../../liga.js';
 import { seguirSv, useSvsSigo } from '../../svs_sigo.js';
-import { Boton, Cara, Escudo, Foto, Hoja, Tarjeta } from '../piezas.jsx';
+import { Boton, Cara, Escudo, Foto, Hoja, Tarjeta, useLiga } from '../piezas.jsx';
+import { claro } from '../color.js';
 import { conEscena, escena } from './eventos_util.jsx';
 import { entrar } from './cuenta_util.jsx';
 
@@ -70,7 +71,14 @@ function misSvs(liga) {
   return m;
 }
 
-const Logo = ({ s, z }) => <Escudo sv={s.sv} t={z} className="so-lo" />;
+/** El logo de un servidor. Su medida va en `--z`, para que el CSS la cambie en celular; si no carga, su sigla */
+function Logo({ s, z }) {
+  const liga = useLiga();
+  const [mal, setMal] = useState('');
+  const src = liga ? liga.logo(s.sv) : '';
+  if (!src || mal === src) return <span className="so-lo so-ini gr" aria-hidden="true" style={{ '--z': z + 'px' }}>{siglaDe(s.sv)}</span>;
+  return <img className="so-lo" alt="" src={src} loading="lazy" decoding="async" style={{ '--z': z + 'px' }} onError={() => setMal(src)} />;
+}
 
 /** 1a. La puerta del servidor elegido */
 function Puerta({ liga, s, act, prox, mio, ir, dc }) {
@@ -99,7 +107,7 @@ function Puerta({ liga, s, act, prox, mio, ir, dc }) {
   };
   const tag = tagDe(s);
   return (
-    <div className="so-pu" id="sopu" style={{ '--k': s.color || '#29b298' }} aria-live="polite">
+    <div className="so-pu" id="sopu" style={{ '--k': claro(s.color || '#29b298') }} aria-live="polite">
       <div className="so-wa">
         <div className="so-cv">
           {conTarjeta ? <Tarjeta k={mejor.k} carta="servidor" lazy={false} /> : <div className="so-cg" style={conEscena(s.sv)}><Logo s={s} z={170} /></div>}

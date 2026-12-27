@@ -7,7 +7,7 @@
 //   #/socios/sumar            Agrega tu servidor de Discord
 //   #/socio  (#/socio?sv=X)   Tu panel (el que mandan los avisos del bot)
 // La página de cada servidor (`#/sv/<SIGLA>`) es de Perfiles: aquí sólo se enlaza.
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { usarCss } from '../../css.js';
 import css from './servidores.css?inline';
 import TABLA from '../rutas.json';
@@ -29,13 +29,19 @@ export default function Servidores({ liga, ruta, ir }) {
   usarCss('n-servidores', css);
   const vista = ruta.pagina === 'socio' ? 'pa' : ruta.partes[0] === 'sumar' ? 'su' : 'sv';
   useEffect(() => { document.title = TITULO[vista] + ' · Under Legends'; }, [vista]);
+  // la pestaña en la que estás queda a la vista sola (en celular la barra se desliza de costado)
+  const barra = useRef(null);
+  useEffect(() => {
+    const c = barra.current, a = c && c.querySelector('[aria-current=page]');
+    if (c && a) c.scrollLeft = Math.max(0, a.offsetLeft - (c.clientWidth - a.offsetWidth) / 2);
+  }, [vista]);
   const r2 = liga.d.r2 || '';
   const ESC = { tiers: r2 ? r2 + '/' + ESCENAS.tiers : '', fin: r2 ? r2 + '/' + ESCENAS.fin : '' };
   const va = (r) => (e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); ir(r); };
   const parte = (r, v, t) => <a className="gr" href={'#/' + r} aria-current={vista === v ? 'page' : undefined} onClick={va(r)}>{t}</a>;
   return (
     <main className="so" id="som">
-      <nav className="so-vi" aria-label="Las partes de Servidores"><div className="an">
+      <nav className="so-vi" aria-label="Las partes de Servidores"><div className="an" ref={barra}>
         {TABLA.paginas.comunidad ? (
           <a className="gr so-vo" href="#/comunidad" aria-label="Volver a Comunidad" onClick={va('comunidad')}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M21 12H4M11 4.5 3.5 12 11 19.5" /></svg><span>Comunidad</span>
