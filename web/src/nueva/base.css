@@ -34,9 +34,9 @@
 a.bt{text-decoration:none}
 .nv-bt:disabled{cursor:default}
 .nv-bt:disabled:not(.hecho):not(.nv-carga){opacity:.55}
-.nv-t-v:before{background-color:var(--v)}
-.nv-t-n:before{background-color:#0b0b0d}
-.nv-t-b{color:#111}.nv-t-b:before{background-color:#f6f6f6}
+.bt.nv-t-v:before{background-color:var(--v)}
+.bt.nv-t-n:before{background-color:#0b0b0d}
+.bt.nv-t-b{color:#111}.bt.nv-t-b:before{background-color:#f6f6f6}
 .nv-bt-ch{font-size:27px;min-height:54px;padding:0 20px;gap:12px}
 .nv-bt-ch:after{width:22px;height:16px}
 .nv-carga{opacity:.7;cursor:progress}

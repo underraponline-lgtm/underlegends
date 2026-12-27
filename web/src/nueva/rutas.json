@@ -20,7 +20,12 @@
     "ligas": "ligas",
     "competencias": "ligas",
     "competencia": "ligas",
-    "salon": "ligas"
+    "salon": "ligas",
+    "videos": "videos",
+    "socios": "servidores",
+    "socio": "servidores",
+    "tienda": "tienda",
+    "pase": "pase"
   },
   "alias": {
     "ranking/ligas": "ligas",
