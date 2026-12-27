@@ -31,7 +31,7 @@
   "rango": "SSS",
   "tg_t": {
    "busc": 9,
-   "cab": 4,
+   "cab": 5,
    "dobles": 43,
    "fcrew": true,
    "infalt": true,
@@ -166,7 +166,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 5,
-   "cab": 5,
+   "cab": 6,
    "dobles": 24,
    "fenix": 1,
    "infalt": true,
@@ -252,7 +252,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 9,
-   "cab": 7,
+   "cab": 8,
    "dcor": true,
    "dobles": 18,
    "perf": 2,
@@ -379,6 +379,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 3,
+   "cab": 1,
    "cobro": 2,
    "dobles": 8,
    "infalt": true,
@@ -420,7 +421,7 @@
   "rango": "S",
   "tg_t": {
    "busc": 1,
-   "cab": 1,
+   "cab": 2,
    "cobro": 3,
    "dobles": 3,
    "perf": 4,

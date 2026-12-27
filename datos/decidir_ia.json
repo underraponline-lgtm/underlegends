@@ -1,6 +1,6 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-27 11:20 AM ET",
+ "cuando": "2026-12-27 11:34 AM ET",
  "listas": {},
  "podios": {
   "1559254374419529891": {
@@ -223,13 +223,6 @@
    "porque": "",
    "r": ""
   },
-  "75c8ab2e82": {
-   "cuando": "2026-12-26 3:04 AM ET",
-   "h": "e0cf017f6f4c",
-   "no": "no citó dos pruebas distintas que la sostengan",
-   "porque": "En la grabación, la voz de ese lado es la cuenta de TøKīØ🦠🧠",
-   "r": "Es TøKīØ🦠🧠"
-  },
   "8e1bb49df9": {
    "cuando": "2026-12-19 2:37 PM ET",
    "h": "76c3d67ae03e",
@@ -250,13 +243,6 @@
    "no": "los dos modelos no coinciden",
    "porque": "",
    "r": ""
-  },
-  "aaacda389a": {
-   "cuando": "2026-12-27 11:20 AM ET",
-   "h": "67441a6fb92d",
-   "no": "no citó dos pruebas distintas que la sostengan",
-   "porque": "En la grabación, la voz de ese lado es la cuenta de Assuan",
-   "r": "Es Assuan"
   },
   "ca8d7f15ed": {
    "cuando": "2026-12-19 2:37 PM ET",
@@ -312,10 +298,6 @@
    "porque": "la cuenta de ReyexXMC se anotó sola como «Reyes» en 2 eventos y nunca coincidieron en una ronda",
    "r": "Es la misma persona"
   },
-  "75c8ab2e82": {
-   "porque": "lo cree la IA por esto: En la grabación, la voz de ese lado es la cuenta de TøKīØ🦠🧠. No la contestó sola porque no citó dos pruebas distintas que la sostengan",
-   "r": "Es TøKīØ🦠🧠"
-  },
   "79014d2886": {
    "porque": "la cuenta de Provenza se anotó sola como «xx» en 2 eventos y nunca coincidieron en una ronda",
    "r": "Es la misma persona"
@@ -323,10 +305,6 @@
   "8a8a34915e": {
    "porque": "la cuenta de Colo el rojito se anotó sola como «Colo» en 2 eventos y nunca coincidieron en una ronda",
    "r": "Es la misma persona"
-  },
-  "aaacda389a": {
-   "porque": "lo cree la IA por esto: En la grabación, la voz de ese lado es la cuenta de Assuan. No la contestó sola porque no citó dos pruebas distintas que la sostengan",
-   "r": "Es Assuan"
   },
   "ac1938d592": {
    "porque": "su cuenta se anotó sola con ese nombre 2 veces y nunca coincidieron en una ronda: su cuenta se anotó con ese nombre a ese evento · se anotó sola con ese nombre · NO: la bandera coincide con su país · su cuenta está en el servidor del evento",

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-27T16:04:45+00:00",
+ "cuando": "2026-12-27T16:26:00+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -8100,6 +8100,30 @@
    "categoria_id": "1300152346537496623"
   },
   {
+   "nombre": "𓆩⚡𓆪 WORLD OF FREE",
+   "servidor": "WOF",
+   "canal": "🔔・vs・Anuncios-de-eventos",
+   "msg_id": "1586781651965313256",
+   "cuando": "2026-12-27T16:23:46",
+   "canal_id": "1558598645874430013",
+   "guild_id": "1558593868587339868",
+   "organizador": "",
+   "orgs": [],
+   "autor_h": "8890ce3acff272fe",
+   "cupos_texto": "",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "Batallas donde cada MC tendrá 4 entradas individuales 1 vs 1 para demostrar su nivel, ingenio y capacidad de respuesta.",
+   "horario": "",
+   "fecha": "",
+   "premios": "ROL",
+   "staff": {},
+   "autor": "AFinnPapá☁️",
+   "staff_cuentas": {},
+   "categoria_id": "1558603971046940712"
+  },
+  {
    "nombre": "COMPE DE FREESTYLE",
    "servidor": "WOF",
    "canal": "🔔・vs・Anuncios-de-eventos",
@@ -8456,30 +8480,6 @@
    "premios": "ROL",
    "staff": {},
    "autor": "乂 Tmax 乂",
-   "staff_cuentas": {},
-   "categoria_id": "1558603971046940712"
-  },
-  {
-   "nombre": "𓆩⚡𓆪 DUPLAZOS",
-   "servidor": "WOF",
-   "canal": "🔔・vs・Anuncios-de-eventos",
-   "msg_id": "1570815875307675669",
-   "cuando": "2026-11-13T15:01:29",
-   "canal_id": "1558598645874430013",
-   "guild_id": "1558593868587339868",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "adcec46a2f0dc3b1",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "Batallas donde cada MC tendrá 4 entradas individuales 2vs2 para demostrar su nivel, ingenio y capacidad de respuesta.",
-   "horario": "",
-   "fecha": "",
-   "premios": "ROL",
-   "staff": {},
-   "autor": "Elitejobw",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -9414,6 +9414,27 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1586781842592235551",
+   "cuando": "2026-12-27T16:24:32"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1400844754308042812",
+   "msg_id": "1586781473166458951",
+   "cuando": "2026-12-27T16:23:04"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "846870712950194196",
+   "msg_id": "1586781462361931817",
+   "cuando": "2026-12-27T16:23:01"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -10530,15 +10551,15 @@
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
-   "discord_id": "1194813613786026136",
-   "msg_id": "1586163080130334812",
+   "discord_id": "1048744067313451050",
+   "msg_id": "1586163077215166588",
    "cuando": "2026-12-25T23:25:47"
   },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
-   "discord_id": "1048744067313451050",
-   "msg_id": "1586163077215166588",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1586163080130334812",
    "cuando": "2026-12-25T23:25:47"
   },
   {
@@ -37392,27 +37413,6 @@
    "discord_id": "1150099153238630410",
    "msg_id": "1570913700376875072",
    "cuando": "2026-11-13T21:30:12"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "1228547913240547338",
-   "msg_id": "1570913684753092660",
-   "cuando": "2026-11-13T21:30:08"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1282772759902162954",
-   "msg_id": "1570911325922660363",
-   "cuando": "2026-11-13T21:20:46"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1471153954254622774",
-   "msg_id": "1570910240831180892",
-   "cuando": "2026-11-13T21:16:27"
   }
  ]
 }
