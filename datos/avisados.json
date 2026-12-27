@@ -86718,5 +86718,144 @@
    ]
   ],
   "v": 2
+ },
+ "849": {
+  "antes": {
+   "Assuan": [
+    328,
+    82,
+    true
+   ],
+   "Dominick": [
+    39,
+    41,
+    false
+   ],
+   "Galaby": [
+    481,
+    369,
+    true
+   ],
+   "LSO": [
+    452,
+    323,
+    true
+   ],
+   "Majiztral": [
+    34,
+    35,
+    false
+   ],
+   "Monet": [
+    331,
+    89,
+    true
+   ],
+   "hvnzo": [
+    153,
+    231,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Majiztral",
+    "LSO",
+    "Majiztral"
+   ],
+   [
+    "Monet",
+    "Assuan",
+    "Monet"
+   ],
+   [
+    "Solar",
+    "Dominick",
+    "Solar"
+   ],
+   [
+    "hvnzo",
+    "Galaby",
+    "hvnzo"
+   ],
+   [
+    "Majiztral",
+    "Monet",
+    "Majiztral"
+   ],
+   [
+    "Solar",
+    "hvnzo",
+    "Solar"
+   ],
+   [
+    "Majiztral",
+    "Solar",
+    "Majiztral"
+   ]
+  ],
+  "ev_antes": {
+   "Assuan": 16,
+   "Dominick": 78,
+   "Galaby": 3,
+   "LSO": 5,
+   "Majiztral": 46,
+   "Monet": 25,
+   "hvnzo": 7
+  },
+  "fecha": "27/12",
+  "noche": true,
+  "nombre": "Llave 1",
+  "num": 849,
+  "participantes": 8,
+  "sello": {
+   "Majiztral": "18e663ea506f:0b03312bbf93"
+  },
+  "sv": "WOF",
+  "t": "2026-12-27T23:08:51Z",
+  "tabla": [
+   [
+    "Majiztral",
+    "Campeón",
+    7500
+   ],
+   [
+    "Solar",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Monet",
+    "Semifinal",
+    3500
+   ],
+   [
+    "hvnzo",
+    "Semifinal",
+    3500
+   ],
+   [
+    "LSO",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Assuan",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Galaby",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

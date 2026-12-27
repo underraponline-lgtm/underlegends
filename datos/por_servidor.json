@@ -1666,12 +1666,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 1,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 1,
-    "pts": 10000,
-    "racha": "1/1",
+    "pts": 12250,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }
@@ -5074,11 +5074,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 5,
+    "ev": 6,
     "oro": 0,
     "ovr": 46,
     "pod": 1,
-    "pts": 11625,
+    "pts": 13875,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -7085,6 +7085,18 @@
     "pod": 0,
     "pts": 16012,
     "racha": "0/0"
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2250,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Galileo": {
@@ -10706,6 +10718,18 @@
     "pod": 0,
     "pts": 6250,
     "racha": "0/0"
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2250,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "LUIS": {
@@ -12670,6 +12694,19 @@
      "fin": 1,
      "fund": true
     }
+   },
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 8438,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "Mak Dok": {
@@ -14056,11 +14093,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2750,
+    "pts": 6688,
     "racha": "0/0"
    }
   },
@@ -18885,6 +18922,21 @@
     "racha": "0/0"
    }
   },
+  "Solar": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 5625,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
   "Sombra": {
    "ACAD": {
     "duelos": "",
@@ -22574,11 +22626,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 4,
+    "ev": 5,
     "oro": 1,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 11109,
+    "pts": 15047,
     "racha": "0/1",
     "tg": {
      "fin": 1

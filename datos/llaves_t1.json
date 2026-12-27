@@ -91753,5 +91753,136 @@
    "min": 49,
    "v": 1
   }
+ },
+ "849": {
+  "dia": "2026-12-27",
+  "escala": "8-15",
+  "fecha": "27/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1586866816477696142"
+  ],
+  "n": 849,
+  "nombre": "Llave 1",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Majiztral",
+       "LSO"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "Monet",
+       "Assuan"
+      ],
+      "Monet",
+      ""
+     ],
+     [
+      [
+       "Solar",
+       "Dominick"
+      ],
+      "Solar",
+      ""
+     ],
+     [
+      [
+       "hvnzo",
+       "Galaby"
+      ],
+      "hvnzo",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Majiztral",
+       "Monet"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "Solar",
+       "hvnzo"
+      ],
+      "Solar",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Majiztral",
+       "Solar"
+      ],
+      "Majiztral",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Majiztral",
+    "Campeón",
+    7500
+   ],
+   [
+    "Solar",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Monet",
+    "Semifinal",
+    3500
+   ],
+   [
+    "hvnzo",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Assuan",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Galaby",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LSO",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 59,
+   "v": 1
+  }
  }
 }

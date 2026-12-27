@@ -5003,6 +5003,19 @@
    "vence": "2026-10-20T23:50:48+00:00",
    "vencido": false
   },
+  "Solar": {
+   "avisado": "2026-12-27",
+   "chat": "2026-12-27",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-27T22:02:11+00:00",
+   "did": "1155972121848201256",
+   "evento": "Llave 1",
+   "n": 849,
+   "sv": "WOF",
+   "vence": "2027-01-03T22:02:11+00:00",
+   "vencido": false
+  },
   "Status": {
    "avisado": "2026-11-19",
    "avisado_cumplido": "2026-11-21",
