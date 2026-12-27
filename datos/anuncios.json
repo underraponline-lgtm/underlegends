@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-27T01:55:54+00:00",
+ "cuando": "2026-12-27T02:25:53+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6839,7 +6839,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VALKI",
+     "n": "VILCA",
      "id": "846870712950194196"
     }
    ],
@@ -9414,6 +9414,41 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "discord_id": "432983360932020224",
+   "msg_id": "1586570617908502611",
+   "cuando": "2026-12-27T02:25:12"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "discord_id": "575758476245073947",
+   "msg_id": "1586570116999675996",
+   "cuando": "2026-12-27T02:23:12"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "discord_id": "575758476245073947",
+   "msg_id": "1586569758860648499",
+   "cuando": "2026-12-27T02:21:47"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "discord_id": "830271117129809931",
+   "msg_id": "1586569149981794345",
+   "cuando": "2026-12-27T02:19:22"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "discord_id": "1076566237364109412",
+   "msg_id": "1586563329533550605",
+   "cuando": "2026-12-27T01:56:14"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -37378,41 +37413,6 @@
    "discord_id": "950011515434573824",
    "msg_id": "1570909988178894849",
    "cuando": "2026-11-13T21:15:27"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "659687894587277322",
-   "msg_id": "1570909731948724415",
-   "cuando": "2026-11-13T21:14:26"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1570908338986950858",
-   "cuando": "2026-11-13T21:08:54"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1310075576991875144",
-   "msg_id": "1570908280677605480",
-   "cuando": "2026-11-13T21:08:40"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "817387658656874536",
-   "msg_id": "1570907795845288068",
-   "cuando": "2026-11-13T21:06:44"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1363285354442133778",
-   "msg_id": "1570907700517408792",
-   "cuando": "2026-11-13T21:06:21"
   }
  ]
 }
