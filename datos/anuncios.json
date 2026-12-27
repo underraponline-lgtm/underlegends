@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-27T17:27:33+00:00",
+ "cuando": "2026-12-27T17:56:01+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9143,6 +9143,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦📢—anuncios",
+   "tit": "🏆 PARK JI SUNG ES EL CAMPEÓN DE LA PRIMERA EDICIÓN DE HEINEKEN FREE 🇰🇷",
+   "tx": "¡Felicitaciones a por consagrarse campeón de la primera edición de HEINEKEN FREE! Con 63 puntos, aseguró matemáticamente el primer puesto de la tabla general. Las dos fechas restantes se llevarán a cabo con normalidad pa",
+   "cuando": "2026-12-27T17:29:46",
+   "msg_id": "1586798260922614005",
+   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1586798260922614005"
+  },
+  {
    "servidor": "LKR",
    "canal": "║📢Anuncios-Generales",
    "tit": "ME VOY A RETIRAR UNAS SEMANAS O MESES POR UNA ENFERMEDAD QUE TENGO DESDE AYER Y NO E PARAD",
@@ -9213,15 +9222,6 @@
    "cuando": "2026-12-24T23:55:39",
    "msg_id": "1585808205936726103",
    "link": "https://discord.com/channels/765045834647339038/857123098469859328/1585808205936726103"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📢—anuncios",
-   "tit": "🍺🔥 HEINEKEN FREE | FECHA 5 🔥🍺",
-   "tx": "¡Finalizó la quinta jornada y Park-Ji Sung sigue imparable en la cima! 🏆 PODIO Y DESTACADOS DE LA FECHA 5 🥇 Campeones: Park-Ji Sung 🇰🇷 + azzilmoyta 🇰🇷 🥈 Subcampeones: MC leandro 🇧🇹 + Coyo 🇦🇷 ⭐ MVP de la Fecha: azzilmoyta",
-   "cuando": "2026-12-24T23:47:53",
-   "msg_id": "1585806253945528433",
-   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1585806253945528433"
   },
   {
    "servidor": "SGR",
@@ -9414,6 +9414,20 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1395903355909570633",
+   "msg_id": "1586802904990359653",
+   "cuando": "2026-12-27T17:48:13"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "285881921744142339",
+   "msg_id": "1586798095738339440",
+   "cuando": "2026-12-27T17:29:07"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37399,20 +37413,6 @@
    "discord_id": "1399489326701871164",
    "msg_id": "1570915495610163345",
    "cuando": "2026-11-13T21:37:20"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "1055474244089286706",
-   "msg_id": "1570915384310243461",
-   "cuando": "2026-11-13T21:36:53"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "1420965051539390506",
-   "msg_id": "1570915169687576578",
-   "cuando": "2026-11-13T21:36:02"
   }
  ]
 }
