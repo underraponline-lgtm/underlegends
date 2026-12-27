@@ -79619,6 +79619,14 @@
        "Molusco"
       ],
       "Rodas",
+      "Revivido: Rödas🇵🇷"
+     ],
+     [
+      [
+       "Bau",
+       "Rodas"
+      ],
+      "Bau",
       ""
      ]
     ],
@@ -79674,7 +79682,7 @@
    [
     "Rodas",
     "Semifinal",
-    3500
+    3750
    ],
    [
     "Saiko",
@@ -84846,11 +84854,12 @@
      ],
      [
       [
+       "LAST",
        "Makmah",
-       "Cinexfilo, LAST"
+       "Cinexfilo"
       ],
-      "Makmah",
-      "ganador: ✅ Decidir"
+      "LAST",
+      "triple (3 bandas)"
      ]
     ],
     "r": "Cuartos"
@@ -84913,6 +84922,11 @@
     3500
    ],
    [
+    "Cinexfilo",
+    "Cuartos",
+    2000
+   ],
+   [
     "Dios",
     "Cuartos",
     2000
@@ -84923,14 +84937,14 @@
     2000
    ],
    [
-    "Sosa",
+    "Makmah",
     "Cuartos",
     2000
    ],
    [
-    "Cinexfilo",
+    "Sosa",
     "Cuartos",
-    1000
+    2000
    ]
   ],
   "ver": {
@@ -86384,7 +86398,7 @@
   ],
   "n": 814,
   "nombre": "BATALLA 1",
-  "participantes": 9,
+  "participantes": 11,
   "rondas": [
    {
     "b": [
@@ -86399,10 +86413,11 @@
      [
       [
        "Cast",
-       "Efimero"
+       "Efimero",
+       "porfirio"
       ],
       "Cast",
-      ""
+      "triple (3 bandas); Revivido: Cast🇪🇸"
      ],
      [
       [
@@ -86411,6 +86426,15 @@
       ],
       "Saz",
       ""
+     ],
+     [
+      [
+       "Ruvick",
+       "Cast",
+       "Molusco"
+      ],
+      "Ruvick",
+      "triple (3 bandas)"
      ]
     ],
     "r": "Cuartos"
@@ -86465,7 +86489,7 @@
    [
     "Cast",
     "Semifinal",
-    3500
+    3750
    ],
    [
     "Ruvick",
@@ -86483,7 +86507,17 @@
     2000
    ],
    [
+    "Molusco",
+    "Cuartos",
+    2000
+   ],
+   [
     "ONZASS",
+    "Cuartos",
+    2000
+   ],
+   [
+    "porfirio",
     "Cuartos",
     2000
    ]
@@ -86902,10 +86936,18 @@
   ],
   "n": 818,
   "nombre": "Crisz vsMi lidel",
-  "participantes": 8,
+  "participantes": 9,
   "rondas": [
    {
     "b": [
+     [
+      [
+       "mi lidel",
+       "CrisZJ"
+      ],
+      "mi lidel",
+      ""
+     ],
      [
       [
        "Masino",
@@ -86941,7 +86983,7 @@
        "Masino"
       ],
       "mi lidel",
-      "Walk-in 1: mi lidel"
+      ""
      ],
      [
       [
@@ -86976,14 +87018,19 @@
     7500
    ],
    [
+    "mi lidel",
+    "Subcampeón",
+    5000
+   ],
+   [
     "Masino",
     "Semifinal",
     3500
    ],
    [
-    "mi lidel",
-    "Subcampeón",
-    2500
+    "CrisZJ",
+    "Cuartos",
+    2000
    ],
    [
     "DarnBless",
@@ -87273,14 +87320,14 @@
  },
  "821": {
   "dia": "2026-12-16",
-  "escala": "4-7",
+  "escala": "8-15",
   "fecha": "16/12",
   "links": [
    "https://discord.com/channels/765045834647339038/1309234583023124531/1582831410949922858"
   ],
   "n": 821,
   "nombre": "Opening Especial Pashion 3",
-  "participantes": 7,
+  "participantes": 9,
   "rondas": [
    {
     "b": [
@@ -87307,6 +87354,15 @@
       ],
       "Player",
       ""
+     ],
+     [
+      [
+       "LAST",
+       "Dominick",
+       "Dios"
+      ],
+      "LAST",
+      "triple (3 bandas)"
      ]
     ],
     "r": "Cuartos"
@@ -87327,7 +87383,7 @@
        "LAST"
       ],
       "Player",
-      "Walk-in 1: Last🇺🇾"
+      ""
      ]
     ],
     "r": "Semifinales"
@@ -87351,37 +87407,47 @@
    [
     "Player",
     "Campeón",
-    5000
+    7500
    ],
    [
     "Majiztral",
     "Subcampeón",
-    3750
+    5000
    ],
    [
     "DG4",
     "Semifinal",
-    2625
+    3500
    ],
    [
     "LAST",
     "Semifinal",
-    1312
+    3500
    ],
    [
     "Chuwin",
     "Cuartos",
-    1250
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dominick",
+    "Cuartos",
+    2000
    ],
    [
     "Keider",
     "Cuartos",
-    1250
+    2000
    ],
    [
     "Krish",
     "Cuartos",
-    1250
+    2000
    ]
   ],
   "ver": {
@@ -87398,7 +87464,7 @@
   ],
   "n": 822,
   "nombre": "Darnbless vVSEfimero",
-  "participantes": 9,
+  "participantes": 10,
   "rondas": [
    {
     "b": [
@@ -87408,6 +87474,14 @@
        "Ruvick"
       ],
       "Dios",
+      ""
+     ],
+     [
+      [
+       "DarnBless",
+       "Efimero"
+      ],
+      "DarnBless",
       ""
      ],
      [
@@ -87437,7 +87511,7 @@
        "DarnBless"
       ],
       "Dios",
-      "Walk-in 1: DarnBless 🇨🇴"
+      ""
      ]
     ],
     "r": "Semifinales"
@@ -87487,14 +87561,19 @@
     4000
    ],
    [
-    "Ruvick",
+    "DarnBless",
+    "Cuarto",
+    3000
+   ],
+   [
+    "Efimero",
     "Cuartos",
     2000
    ],
    [
-    "DarnBless",
-    "Cuarto",
-    1500
+    "Ruvick",
+    "Cuartos",
+    2000
    ]
   ],
   "ver": {

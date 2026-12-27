@@ -378,15 +378,15 @@
    "e": "cazado",
    "por": [
     [
-     "MaYeuTyK",
+     "Player",
      1000
     ]
    ],
    "ev": {
-    "n": 806,
-    "nombre": "LIGA FENIX",
-    "sv": "UFLUC",
-    "t": "2026-12-17T22:56:40Z"
+    "n": 821,
+    "nombre": "Opening Especial Pashion 3",
+    "sv": "ACAD",
+    "t": "2026-12-16T18:46:55Z"
    }
   },
   {
@@ -544,7 +544,7 @@
   "Over": 6500,
   "OG": 11100,
   "Panchok": 13000,
-  "MaYeuTyK": 1000,
+  "Player": 1000,
   "Rodas": 2400,
   "Sainos": 1700,
   "Paria": 1200,

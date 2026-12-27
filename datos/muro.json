@@ -72,28 +72,19 @@
 "temporada"
 ]
 },
-"over": {
-"rg": "SS",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"lizeninn": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "og": {
 "rg": "A",
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"over": {
+"rg": "SS",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -109,6 +100,15 @@
 },
 "six": {
 "rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"lizeninn": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -369,15 +369,6 @@
 "temporada"
 ]
 },
-"vilca": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "mats": {
 "rg": "A",
 "c": [
@@ -415,6 +406,15 @@
 ]
 },
 "velatz": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"vilca": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -462,14 +462,6 @@
 "rg": "C",
 "c": []
 },
-"eidp": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "valen": {
 "rg": "C",
 "c": [
@@ -488,6 +480,23 @@
 "c": []
 },
 "keider": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"eidp": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"player": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -562,15 +571,6 @@
 "rg": "C",
 "c": []
 },
-"player": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "prosu": {
 "rg": "A",
 "c": [
@@ -644,10 +644,6 @@
 "temporada"
 ]
 },
-"monet": {
-"rg": "D",
-"c": []
-},
 "polosport": {
 "rg": "C",
 "c": [
@@ -691,6 +687,10 @@
 "temporada"
 ]
 },
+"monet": {
+"rg": "D",
+"c": []
+},
 "mcnadie": {
 "rg": "B",
 "c": [
@@ -711,14 +711,6 @@
 "assuan": {
 "rg": "C",
 "c": []
-},
-"richard": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
 },
 "lvel": {
 "rg": "E",
@@ -779,6 +771,14 @@
 "thaniel": {
 "rg": "D",
 "c": []
+},
+"richard": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "mcarepa": {
 "rg": "",
@@ -1097,10 +1097,6 @@
 "temporada"
 ]
 },
-"cj": {
-"rg": "",
-"c": []
-},
 "efimero": {
 "rg": "E",
 "c": []
@@ -1119,6 +1115,10 @@
 ]
 },
 "giansito": {
+"rg": "",
+"c": []
+},
+"cj": {
 "rg": "",
 "c": []
 },
@@ -1357,10 +1357,6 @@
 "temporada"
 ]
 },
-"millonario": {
-"rg": "",
-"c": []
-},
 "ezze": {
 "rg": "",
 "c": []
@@ -1427,15 +1423,19 @@
 "rg": "",
 "c": []
 },
-"mito": {
-"rg": "B",
-"c": []
-},
 "chase": {
 "rg": "",
 "c": [
 "servidor"
 ]
+},
+"millonario": {
+"rg": "",
+"c": []
+},
+"mito": {
+"rg": "B",
+"c": []
 },
 "globalhustler": {
 "rg": "",
@@ -3052,15 +3052,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"BLITZ"
-],
-"rg": "E",
-"primero": true
-},
 {
 "tipo": "rango",
 "t": "2026-11-06T02:08:00Z",
@@ -6690,6 +6681,18 @@
 ],
 "rk": "temporada",
 "pos": 10
+},
+{
+"tipo": "top10",
+"t": "2026-12-27T07:09:49Z",
+"quien": [
+"OG"
+],
+"ks": [
+"og"
+],
+"rk": "temporada",
+"pos": 9
 }
 ],
 "noche_antes": {
@@ -8929,8 +8932,8 @@
 "pichulamc",
 "praiseriza",
 "snow",
-"over",
-"lizeninn"
+"og",
+"over"
 ],
 "competitivo": [
 "over",
@@ -8947,7 +8950,8 @@
 },
 "top10_t": {
 "temporada:over": "2026-12-26T16:46:10Z",
-"temporada:lizeninn": "2026-12-27T06:11:29Z"
+"temporada:lizeninn": "2026-12-27T06:11:29Z",
+"temporada:og": "2026-12-27T07:09:49Z"
 },
 "racha": {
 "makmah": 0,

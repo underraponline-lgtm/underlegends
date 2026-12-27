@@ -3829,6 +3829,15 @@
    ]
   }
  },
+ "cast": {
+  "temporada": {
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1798355470519
+   ]
+  }
+ },
  "catarsis": {
   "temporada": {
    "👑 CAMPEÓN x%d": [
@@ -11347,6 +11356,11 @@
     "🔟 DOBLE DÍGITO",
     "t1",
     1793029252929
+   ],
+   "🔺 REY DE LOS TRÍOS": [
+    "🔺 REY DE LOS TRÍOS",
+    "t1",
+    1798355470519
    ],
    "🗺️ CONQUISTADOR": [
     "🗺️ CONQUISTADOR",
@@ -20774,6 +20788,11 @@
     "🥉 AL PODIO",
     "t1",
     1796529927466
+   ],
+   "🧟 RESUCITADO": [
+    "🧟 RESUCITADO",
+    "t1",
+    1798355470519
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",

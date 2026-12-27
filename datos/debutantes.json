@@ -6631,6 +6631,17 @@
    "vence": "2026-11-29T22:47:46+00:00",
    "vencido": true
   },
+  "porfirio": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-11T16:43:49+00:00",
+   "did": "",
+   "evento": "BATALLA 1",
+   "n": 814,
+   "sv": "WOF",
+   "vence": "2026-12-18T16:43:49+00:00",
+   "vencido": true
+  },
   "publicenemy": {
    "avisado": "2026-10-29",
    "chat": "2026-10-30",
