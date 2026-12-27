@@ -111,10 +111,10 @@ function Fondo({ c, id }) {
     case 'rasgado': { const ys = (o) => Array.from({ length: 31 }, (_, i) => 'L' + i * 10 + ' ' + (H * 0.58 + o + Math.sin(i * 0.5) * 5 + (((i * 7919) % 13) - 6) * 1.1)).join(' '); return <>{lleno(a)}<path d={'M0 ' + H + ' ' + ys(-7) + ' V' + H + ' Z'} fill="#f6f6f6" opacity="0.85" /><path d={'M0 ' + H + ' ' + ys(0) + ' V' + H + ' Z'} fill={b} /></>; }
     case 'disco': return <>{lleno(a)}<circle cx={W / 2} cy={H * 0.36} r="138" fill={b} /></>;
     case 'aspa': return <>{lleno(a)}<path d={'M0 0 H62 L' + W + ' ' + (H - 62) + ' V' + H + ' H' + (W - 62) + ' L0 62 Z M' + W + ' 0 H' + (W - 62) + ' L0 ' + (H - 62) + ' V' + H + ' H62 L' + W + ' 62 Z'} fill={b} /></>;
-    case 'cuadros': return <>{lleno(a)}{Array.from({ length: 24 }, (_, i) => ((i % 4) + Math.floor(i / 4)) % 2 ? <rect key={i} x={(i % 4) * 75} y={Math.floor(i / 4) * 70} width="75" height="70" fill={b} /> : null)}</>;
-    case 'escalera': return <>{lleno(a)}<path d={'M0 ' + H + ' V320 H60 V270 H120 V220 H180 V170 H240 V120 H300 V' + H + ' Z'} fill={b} /></>;
-    case 'ondas': return <>{lleno(a)}<path d={[0, 1, 2, 3, 4].map((i) => 'M-10 ' + (60 + i * 84) + ' q40 -34 80 0 t80 0 t80 0 t80 0 v34 q-40 34 -80 0 t-80 0 t-80 0 t-80 0 Z').join(' ')} fill={b} /></>;
-    case 'brochazo': return <>{lleno(a)}<path d="M-10 196 L38 176 L120 168 L210 150 L312 138 L304 172 L312 196 L298 226 L310 262 L236 272 L150 288 L64 292 L-10 312 L4 280 L-10 252 L6 226 Z M20 164 L180 134 L176 142 L24 172 Z M120 300 L286 280 L282 288 L124 308 Z" fill={b} /></>;
+    case 'cuadros': return <>{lleno(a)}{Array.from({ length: 24 }, (_, i) => ((i % 4) + Math.floor(i / 4)) % 2 ? <rect key={i} x={(i % 4) * 75} y={Math.floor(i / 4) * 73} width="75" height="73" fill={b} /> : null)}</>;
+    case 'escalera': return <>{lleno(a)}<path d={'M0 ' + H + ' V334 H60 V282 H120 V230 H180 V178 H240 V126 H300 V' + H + ' Z'} fill={b} /></>;
+    case 'ondas': return <>{lleno(a)}<path d={[0, 1, 2, 3, 4].map((i) => 'M-10 ' + (62 + i * 88) + ' q40 -34 80 0 t80 0 t80 0 t80 0 v34 q-40 34 -80 0 t-80 0 t-80 0 t-80 0 Z').join(' ')} fill={b} /></>;
+    case 'brochazo': return <>{lleno(a)}<path transform={'scale(1 ' + C.ALTO / 420 + ')'} d="M-10 196 L38 176 L120 168 L210 150 L312 138 L304 172 L312 196 L298 226 L310 262 L236 272 L150 288 L64 292 L-10 312 L4 280 L-10 252 L6 226 Z M20 164 L180 134 L176 142 L24 172 Z M120 300 L286 280 L282 288 L124 308 Z" fill={b} /></>;
     default: return lleno(a);
   }
 }
@@ -137,7 +137,7 @@ function Textura({ c, id }) {
 }
 function Marco({ c, d }) {
   const col = '#' + c.cmarco, linea = (w, x) => <path d={d} fill="none" stroke={col} strokeWidth={w} strokeLinejoin="round" {...x} />;
-  const dentro = (e) => ({ transform: 'translate(150 210) scale(' + e + ' ' + (1 - ((1 - e) * 300) / 420) + ') translate(-150 -210)' });
+  const dentro = (e) => ({ transform: 'translate(150 ' + C.ALTO / 2 + ') scale(' + e + ' ' + (1 - ((1 - e) * C.ANCHO) / C.ALTO) + ') translate(-150 ' + -C.ALTO / 2 + ')' });
   const pol = C.SILUETAS[c.silueta];
   switch (c.marco) {
     case 'ninguno': return null;
@@ -150,9 +150,9 @@ function Marco({ c, d }) {
     case 'fuego': return <>{linea(26, { opacity: 0.18 })}{linea(17, { opacity: 0.4, strokeDasharray: '22 7 9 5' })}{linea(8)}{linea(2, { stroke: '#fff', opacity: 0.7 })}</>;
     case 'interior': return linea(2, dentro(0.945));
     case 'punteado': return <>{linea(10)}{linea(2.4, { strokeDasharray: '1 8', strokeLinecap: 'round', ...dentro(0.94) })}</>;
-    case 'barras': return <><rect width="300" height="11" fill={col} /><rect y="409" width="300" height="11" fill={col} /></>;
-    case 'lado': return <rect width="11" height="420" fill={col} />;
-    case 'cinta': return <>{[[17, 17, -45], [283, 17, 45], [283, 403, -45], [17, 403, 45]].map(([x, y, g], i) => <path key={i} transform={'translate(' + x + ' ' + y + ') rotate(' + g + ')'} d="M-52 -9 L-46 -5 L-52 0 L-46 5 L-52 10 H52 L46 5 L52 0 L46 -5 L52 -9 Z" fill={col} />)}</>;
+    case 'barras': return <><rect width="300" height="11" fill={col} /><rect y={C.ALTO - 11} width="300" height="11" fill={col} /></>;
+    case 'lado': return <rect width="11" height={C.ALTO} fill={col} />;
+    case 'cinta': return <>{[[17, 17, -45], [283, 17, 45], [283, C.ALTO - 17, -45], [17, C.ALTO - 17, 45]].map(([x, y, g], i) => <path key={i} transform={'translate(' + x + ' ' + y + ') rotate(' + g + ')'} d="M-52 -9 L-46 -5 L-52 0 L-46 5 L-52 10 H52 L46 5 L52 0 L46 -5 L52 -9 Z" fill={col} />)}</>;
     case 'neon': return <>{linea(20, { opacity: 0.16, ...dentro(0.965) })}{linea(9, { opacity: 0.35, ...dentro(0.965) })}{linea(3, dentro(0.965))}{linea(1, { stroke: '#fff', ...dentro(0.965) })}</>;
     default: return linea(8);
   }
@@ -165,17 +165,17 @@ function Efecto({ c, id, logo }) {
   const sube = 'from{transform:translateY(0);opacity:0}15%{opacity:.9}to{transform:translateY(-190px);opacity:0}';
   const serie = (n, f) => Array.from({ length: n }, (_, i) => f(i, (i * 67 + 31) % 300));
   switch (c.efecto) {
-    case 'brillo': return <>{css('b', 'from{transform:translateX(-420px)}45%,to{transform:translateX(460px)}')}<path d="M-40 -10 H40 L-60 430 H-140 Z" fill="#fff" opacity="0.16" {...an('b', 5)} /></>;
+    case 'brillo': return <>{css('b', 'from{transform:translateX(-420px)}45%,to{transform:translateX(460px)}')}<path d="M-40 -10 H40 L-60 448 H-140 Z" fill="#fff" opacity="0.16" {...an('b', 5)} /></>;
     case 'pulso': return <>{css('p', '0%,to{transform:scale(1);opacity:0}20%{opacity:.5}80%{transform:scale(1.35);opacity:0}')}<circle cx={logo.x + logo.w / 2} cy={logo.y + logo.h / 2} r={Math.min(logo.w, logo.h) / 2} fill="none" stroke={col} strokeWidth="5" {...an('p', 2.4, 0, { transformOrigin: '50% 50%' })} /></>;
-    case 'chispas': return <>{css('c', sube)}{serie(14, (i, x) => <circle key={i} cx={x} cy={410 - (i % 4) * 40} r={1.4 + (i % 3) * 0.8} fill={col} {...an('c', 3 + (i % 5) * 0.6, i * 0.7)} />)}</>;
-    case 'humo': return <>{css('h', sube)}<g opacity="0.22">{serie(8, (i, x) => <circle key={i} cx={x} cy={430} r={26 + (i % 3) * 12} fill={'#' + c.texto} {...an('h', 9 + (i % 4), i * 1.6)} />)}</g></>;
-    case 'llamas': return <>{css('l', '0%,to{transform:scaleY(1)}50%{transform:scaleY(1.28)}')}<g fill={'#' + c.cmarco} opacity="0.5">{serie(10, (i) => <path key={i} opacity={i % 2 ? 0.55 : 0.85} d={'M' + (i * 32 - 8) + ' 424 q-4 -34 14 -' + (48 + (i % 3) * 16) + ' q4 22 12 26 q12 14 6 ' + (22 + (i % 3) * 16) + ' Z'} {...an('l', 1.1 + (i % 4) * 0.22, i * 0.4)} />)}</g></>;
+    case 'chispas': return <>{css('c', sube)}{serie(14, (i, x) => <circle key={i} cx={x} cy={428 - (i % 4) * 40} r={1.4 + (i % 3) * 0.8} fill={col} {...an('c', 3 + (i % 5) * 0.6, i * 0.7)} />)}</>;
+    case 'humo': return <>{css('h', sube)}<g opacity="0.22">{serie(8, (i, x) => <circle key={i} cx={x} cy={448} r={26 + (i % 3) * 12} fill={'#' + c.texto} {...an('h', 9 + (i % 4), i * 1.6)} />)}</g></>;
+    case 'llamas': return <>{css('l', '0%,to{transform:scaleY(1)}50%{transform:scaleY(1.28)}')}<g fill={'#' + c.cmarco} opacity="0.5">{serie(10, (i) => <path key={i} opacity={i % 2 ? 0.55 : 0.85} d={'M' + (i * 32 - 8) + ' 442 q-4 -34 14 -' + (48 + (i % 3) * 16) + ' q4 22 12 26 q12 14 6 ' + (22 + (i % 3) * 16) + ' Z'} {...an('l', 1.1 + (i % 4) * 0.22, i * 0.4)} />)}</g></>;
     case 'aura': return <>{css('a', '0%,to{opacity:.15}50%{opacity:.55}')}<path d={C.SILUETAS[c.silueta].map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ') + ' Z'} fill="none" stroke={col} strokeWidth="46" {...an('a', 3.2)} /></>;
-    case 'dragon': return <>{css('d', '0%,to{transform:translateX(-30px) scaleX(.9);opacity:.35}50%{transform:translateX(16px) scaleX(1.06);opacity:.8}')}<g fill={'#' + c.cmarco} opacity="0.55">{[0, 1, 2].map((i) => <path key={i} opacity={0.5 - i * 0.12} d={'M-20 ' + (400 - i * 34) + ' C80 ' + (330 - i * 30) + ' 170 ' + (420 - i * 30) + ' 330 ' + (330 - i * 36) + ' C230 ' + (440 - i * 24) + ' 120 ' + (400 - i * 12) + ' -20 440 Z'} {...an('d', 3.6 + i, i)} />)}</g></>;
-    case 'lluvia': return <>{css('r', 'from{transform:translate(20px,-60px)}to{transform:translate(-60px,480px)}')}<g stroke={'#' + c.texto} strokeWidth="1.3" opacity="0.4">{serie(22, (i, x) => <path key={i} d={'M' + (x + 30) + ' -30 l-4 24'} {...an('r', 1.1 + (i % 5) * 0.16, i * 0.31)} />)}</g></>;
+    case 'dragon': return <>{css('d', '0%,to{transform:translateX(-30px) scaleX(.9);opacity:.35}50%{transform:translateX(16px) scaleX(1.06);opacity:.8}')}<g transform="translate(0 18)" fill={'#' + c.cmarco} opacity="0.55">{[0, 1, 2].map((i) => <path key={i} opacity={0.5 - i * 0.12} d={'M-20 ' + (400 - i * 34) + ' C80 ' + (330 - i * 30) + ' 170 ' + (420 - i * 30) + ' 330 ' + (330 - i * 36) + ' C230 ' + (440 - i * 24) + ' 120 ' + (400 - i * 12) + ' -20 440 Z'} {...an('d', 3.6 + i, i)} />)}</g></>;
+    case 'lluvia': return <>{css('r', 'from{transform:translate(20px,-60px)}to{transform:translate(-60px,500px)}')}<g stroke={'#' + c.texto} strokeWidth="1.3" opacity="0.4">{serie(22, (i, x) => <path key={i} d={'M' + (x + 30) + ' -30 l-4 24'} {...an('r', 1.1 + (i % 5) * 0.16, i * 0.31)} />)}</g></>;
     case 'parpadeo': return <>{css('n', '0%,18%,22%,62%,66%,to{opacity:.6}20%,64%{opacity:.08}')}<g {...an('n', 4.5)}><path d={C.SILUETAS[c.silueta].map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ') + ' Z'} fill="none" stroke={col} strokeWidth="30" /></g></>;
-    case 'ondas': return <>{css('o', '0%,to{transform:scaleY(.35)}50%{transform:scaleY(1)}')}<g fill={col} opacity="0.4">{Array.from({ length: 25 }, (_, i) => <rect key={i} x={i * 12 + 3} y={420 - 26 - ((i * 37) % 44)} width="6" height={26 + ((i * 37) % 44)} {...an('o', 0.9 + (i % 5) * 0.17, i * 0.23)} />)}</g></>;
-    case 'confeti': return <>{css('f', 'from{transform:translateY(-40px) rotate(0)}to{transform:translateY(470px) rotate(540deg)}')}<g opacity="0.8">{serie(20, (i, x) => <rect key={i} x={x} y="-10" width="6" height="3.4" fill={i % 3 ? col : '#' + c.cmarco} {...an('f', 4 + (i % 5) * 0.7, i * 0.83, { transformOrigin: '50% 50%' })} />)}</g></>;
+    case 'ondas': return <>{css('o', '0%,to{transform:scaleY(.35)}50%{transform:scaleY(1)}')}<g fill={col} opacity="0.4">{Array.from({ length: 25 }, (_, i) => <rect key={i} x={i * 12 + 3} y={C.ALTO - 26 - ((i * 37) % 44)} width="6" height={26 + ((i * 37) % 44)} {...an('o', 0.9 + (i % 5) * 0.17, i * 0.23)} />)}</g></>;
+    case 'confeti': return <>{css('f', 'from{transform:translateY(-40px) rotate(0)}to{transform:translateY(490px) rotate(540deg)}')}<g opacity="0.8">{serie(20, (i, x) => <rect key={i} x={x} y="-10" width="6" height="3.4" fill={i % 3 ? col : '#' + c.cmarco} {...an('f', 4 + (i % 5) * 0.7, i * 0.83, { transformOrigin: '50% 50%' })} />)}</g></>;
     default: return null;
   }
 }
@@ -214,6 +214,9 @@ function Foto({ c, p, r, id, url, sil, forma }) {
   return <><clipPath id={m}><rect x={q.x} y={q.y} width={q.w} height={q.h} /></clipPath>{piel === 'papel' ? <><rect x={b.x + 3} y={b.y + 5} width={w} height={h} fill="#030304" opacity="0.5" /><rect x={b.x} y={b.y} width={w} height={h} fill="#f6f6f6" /></> : piel === 'bloque' ? <rect x={b.x + 8} y={b.y + 8} width={w - 8} height={h - 8} fill={url ? ac : '#' + c.texto} /> : null}{img(q, clip)}</>;
 }
 
+/** ¿Le toca la edición Crew? La crew tiene su tarjeta y esa persona ya tiene la Temporada (`f.c`, lo que dijo `verificados.puede()`):
+ *  la edición no la regala. */
+export const tieneEdicion = (v, k) => !!v.c.carta && ((v.filas.find((f) => f.k === k) || {}).c || []).includes('temporada');
 /** La tarjeta de `de` (la clave de un miembro; sin decir, el Líder o la figura). `quieta`: sin efecto (para una lista larga). Lo que no tenga dato no se dibuja. */
 export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto = siluetaDe, foto, bandera = (cc) => '/banderas/g/' + cc + '.webp', tier, puesto, quieta }) {
   const id = 'cc' + useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -222,7 +225,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   const k0 = de || liderDe(v) || v.ks[0], yo = v.filas.find((f) => f.k === k0) || { k: k0, n: k0 }, rol = ((v.c.gente || []).find((g) => g[0] === k0) || [])[1], desde = desdeDe(v, k0);
   const sus = (typeof suyas === 'function' ? suyas(k0) : suyas) || {}, compas = v.ks.filter((k) => k !== k0), mes = (ms) => { const f = new Date(ms); return MESES[f.getUTCMonth()] + ' ' + f.getUTCFullYear(); };
   const caja = (q) => { const x = C.caja(c, q); return x ? C.enPixeles(x) : null; };
-  const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 15, w: 390, h: 390 } : caja('logo');
+  const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 24, w: 390, h: 390 } : caja('logo');
   const lado = Math.min(rl.w, rl.h) - 10, esc = escudoDe(v.logo, nombre);
   const lx = L.lado === 'izq' ? rl.x + 5 : L.lado === 'der' ? rl.x + rl.w - lado - 5 : rl.x + (rl.w - lado) / 2, ly = rl.y + (rl.h - lado) / 2;
   const gira = (p, r) => (p.giro ? 'rotate(' + p.giro + ' ' + (r.x + r.w / 2) + ' ' + (r.y + r.h / 2) + ')' : undefined);
@@ -245,6 +248,11 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   };
   const dentro = (q, r, p) => {
     const { col: tx, ac } = r, plana = c.letra === 'sello' ? 'gruesa' : c.letra, som = p.piel && p.piel !== 'suelta' ? (tx === '#030304' ? '#b9b9b4' : '#030304') : undefined;
+    if (q === 'ovr') {
+      // el número de la Temporada, nunca más chico que ahí (57 px): si con esa letra no llega, va condensado
+      const n = yo.ovr ? String(yo.ovr) : '—', cabe = (l) => Math.min(r.h * 0.74, (r.w - 8) / (n.length * tipo(l)[1])), l = cabe(plana) < 57 ? 'condensada' : plana;
+      return <><Texto r={{ ...r, y: r.y + r.h * 0.03, h: r.h * 0.7 }} lado={p.lado} txt={n} col={tx} letra={l} som={som} eco={ac} hondo={'#' + c.a} tam={cabe(l)} /><Texto r={{ ...r, y: r.y + r.h * 0.74, h: r.h * 0.22 }} lado={p.lado} txt="OVR" col={ac} alto={0.86} peso={800} /></>;
+    }
     if (q === 'rol') return rol ? <Texto r={r} lado={p.lado} txt={(C.ROL_CARTA[rol] || rol).toUpperCase()} col={tx} letra="condensada" alto={0.74} /> : null;
     if (q === 'rango') return yo.rg ? <Texto r={r} lado={p.lado} txt={yo.rg} col={tx} letra={plana} som={som} /> : null;
     if (q === 'desde') return desde ? <Texto r={r} lado={p.lado} txt={'EN LA CREW DESDE ' + mes(desde)} col={tx} letra="condensada" alto={0.6} /> : null;
@@ -309,7 +317,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
       <g clipPath={'url(#' + id + 's)'}>
         <Escena c={c} id={id} foto={foto} letras={letras} /><Textura c={c} id={id} />
         {L.t === 'fondo' ? logo : null}
-        {F.t === 'fondo' ? <>{retrato}<filter id={id + 'wb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter><linearGradient id={id + 'wg'} gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="370"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={id + 'wm'} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="420"><g filter={'url(#' + id + 'wb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill={'url(#' + id + 'wg)'} />)}</g></mask>
+        {F.t === 'fondo' ? <>{retrato}<filter id={id + 'wb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter><linearGradient id={id + 'wg'} gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="370"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={id + 'wm'} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height={C.ALTO}><g filter={'url(#' + id + 'wb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill={'url(#' + id + 'wg)'} />)}</g></mask>
           <g mask={'url(#' + id + 'wm)'}><g opacity={C.VELO_FOTO}><Fondo c={c} id={id + 'w'} /></g></g></> : null}
         {quieta ? null : <Efecto c={c} id={id} logo={rl} />}
         {L.t === 'fondo' ? null : logo}{piezas}

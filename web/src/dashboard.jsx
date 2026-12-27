@@ -2347,7 +2347,7 @@ function TiersCrew({ liga, aj, hacer, ocup }) {
         ))}</tbody>
       </table></div>
       <p className="db-tx">Cada número de una columna, igual o más que el de arriba. Lo que pide no bajar en un tier no puede ser más que lo
-        que pidió subir a él. La tarjeta de crew se desbloquea en Diamante.</p>
+        que pidió subir a él. La tarjeta de crew no depende del tier: pide 5 miembros verificados.</p>
       <div className="cu-btns">
         <button type="submit" className="btn verde chico" disabled={ocup}>Guardar los tiers</button>
         {aj.crews_tiers_num ? <button type="button" className="btn borde2 chico" disabled={ocup}

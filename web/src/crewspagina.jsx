@@ -21,7 +21,7 @@ import { Bandera, Cara, ConMas, Vacio, accion, usePerfiles } from './piezas.jsx'
 import { CrewCirculo } from './arriba.jsx';
 import { escudoDe, tinta } from './escudo.jsx';
 import { razonesCrew } from './parati.js';
-import { accionCrew, armarCrews as armar, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, ptsSemana, useCrews } from './crews.js';
+import { NOTA_TARJETA, accionCrew, armarCrews as armar, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, ptsSemana, useCrews } from './crews.js';
 import { Anillo, CrearCrew, EntrarDeNuevo, TierChip, consejosCrew } from './crewpanel.jsx';
 import CSS_PAGINA from './css/crews.css?inline';
 import { usarCss } from './css.js';
@@ -495,7 +495,7 @@ function Tiers({ T, xs }) {
           <b>{cuenta[i]}</b>
         </li>
       ))}</ol>
-      <p className="cw-nota">Cada lunes a las 11 AM (hora del este), por los puntos que sumó la gente de la crew en la semana. Un tier por semana, para arriba o para abajo. En {T.nombres[T.tarjeta]} se desbloquea la tarjeta de la crew.</p>
+      <p className="cw-nota">Cada lunes a las 11 AM (hora del este), por los puntos que sumó la gente de la crew en la semana. Un tier por semana, para arriba o para abajo. {NOTA_TARJETA}</p>
     </section>
   );
 }

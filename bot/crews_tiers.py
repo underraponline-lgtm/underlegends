@@ -24,8 +24,8 @@ LAS REGLAS (los números, acá abajo)
   frenar los «fichajes del domingo»: quien deja una crew espera 7 días para entrar a otra (`bot/crews.js`), así que
   nadie le suma la misma semana a dos crews. (Se probó al revés —sólo quien estaba al arrancar la semana— y dejaba a
   toda crew nueva sin sumar su primera semana: la que se arma un martes no podía subir hasta dos lunes después.)
-- **La tarjeta de crew personalizable** se desbloquea en `TARJETA` (Diamante) y la aprueba un mod. Si la crew baja, la
-  tarjeta deja de verse; si vuelve a subir, vuelve.
+- **La tarjeta de crew personalizable** ya no la da el tier (Dlx, 27/12/2026): pide `GENTE_TARJETA` miembros verificados y la
+  aprueba un mod. Desde `TARJETA` (Diamante) el tier le abre marcos, formas y efectos (`ABRE` de bot/crew_carta.js).
 
 ⚠️ ES UN ESTADO, NO UN CÁLCULO ENTERO: el tier de hoy sale del de la semana pasada, así que vive en
 `datos/crews_tiers.json` (en `ARCHIVOS` de `bot/ci/guardar.sh`: si no, cada runner arrancaría con todas en Bronce).
@@ -77,8 +77,10 @@ SUBE = (15000, 30000, 50000, 80000, 120000, 180000, None)
 BAJA = (None, 5000, 15000, 25000, 40000, 60000, 90000)
 #: cuántos de la crew tienen que haber jugado la semana para ENTRAR a cada tier
 JUEGAN = (0, 1, 2, 3, 4, 5, 6)
-#: el tier que desbloquea la tarjeta de crew personalizable
+#: el tier desde el que se abren marcos, formas y efectos para la tarjeta de crew
 TARJETA = 4
+#: cuántos miembros verificados pide la tarjeta: el mismo `MIN_GENTE` de bot/crew_carta.js (lo cuida su prueba)
+GENTE_TARJETA = 5
 ARRANQUE = '2026-10-19'
 HISTORIA = 200
 #: 🎁 el cofre se abre con la mitad de la crew jugando y, como mínimo, con dos (una crew de uno no se paga a sí misma)
@@ -601,7 +603,7 @@ def _auto():
        'quien está sin verificarse no suma para el tier')
     ok(all(SUBE[i] is None or BAJA[i + 1] is None or BAJA[i + 1] <= SUBE[i] for i in range(len(TIERS) - 1)),
        'subir a un tier nunca pide menos que no bajar de él (si no, se sube y se baja la misma semana)')
-    ok(len(TIERS) == len(SUBE) == len(BAJA) == len(JUEGAN) and TIERS[TARJETA][0] == 'Diamante', 'siete tiers y la tarjeta en Diamante')
+    ok(len(TIERS) == len(SUBE) == len(BAJA) == len(JUEGAN) and TIERS[TARJETA][0] == 'Diamante', 'siete tiers, y lo de lujo de la tarjeta desde Diamante')
     # una semana entera, con quien entró tarde y la semana del arranque
     t0 = inicio_ms('2026-10-19')
     vivas = {'ranking': {'modo': 'todos', 'n': 5}, 'crews': [

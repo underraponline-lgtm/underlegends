@@ -374,6 +374,10 @@ export function crewTablas(sql) {
     "carta_borr TEXT NOT NULL DEFAULT ''", "carta_motivo TEXT NOT NULL DEFAULT ''", 'carta_t INTEGER NOT NULL DEFAULT 0']) {
     try { sql.exec('ALTER TABLE crews ADD COLUMN ' + col); } catch (e) { /* ya estaba */ }
   }
+  // 👥 y desde cuándo le falta gente (0: no le falta), y si ya se apagó por eso (`cartasPorGente()`)
+  for (const col of ['carta_falta_t INTEGER NOT NULL DEFAULT 0', 'carta_apagada INTEGER NOT NULL DEFAULT 0']) {
+    try { sql.exec('ALTER TABLE crews ADD COLUMN ' + col); } catch (e) { /* ya estaba */ }
+  }
   sql.exec('CREATE TABLE IF NOT EXISTS crew_meritos (crew TEXT PRIMARY KEY, t INTEGER NOT NULL DEFAULT 0, tm INTEGER NOT NULL DEFAULT 0, ' +
     'u INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID');
   sql.exec('CREATE TABLE IF NOT EXISTS crew_miembros (k TEXT PRIMARY KEY, crew TEXT NOT NULL, rol TEXT NOT NULL, ' +
@@ -580,6 +584,7 @@ export function crewVencer(o, ahora = Date.now()) {
         '#/crew/' + encodeURIComponent(c.id));
     }
   }
+  cartasPorGente(o, ahora);
   return borradas;
 }
 
@@ -757,16 +762,45 @@ function leerCarta(txt) {
   if (!txt) return null;
   try { return CC.cartaValida(JSON.parse(txt)).carta || null; } catch (e) { return null; }
 }
+/** Cuántos verificados tiene una crew: los que cuentan para la tarjeta, igual que para el ranking y el tier. */
+const verificados = (o, id) => fila(o, 'SELECT COUNT(*) AS n FROM crew_miembros WHERE crew = ? AND pend = 0', id).n;
+/** Cómo está la tarjeta de una crew por su gente: `{gente, pide, faltan, hasta, prendida}`. */
+const cartaGente = (o, c, ahora) => CC.porGente(verificados(o, c.id), c.carta_falta_t || 0, ahora);
+/**
+ * 👥 LA TARJETA PIDE CINCO (27/12/2026, Dlx: «si es que se van de 5 a menos, el líder tiene como una semana para buscar un
+ * miembro»). Con menos, arranca el plazo; si vence, se apaga —el diseño queda guardado— y al volver a ser cinco se prende sola.
+ * Cada paso se avisa una vez a quien manda. Corre en cada acción y en el vigía (`crewVencer()`), así no depende de quién se fue
+ * ni de cómo: salir, que te saquen, no verificarse u olvidar una cuenta pasan todos por acá.
+ */
+function cartasPorGente(o, ahora) {
+  for (const c of filas(o, "SELECT id, nombre, carta_falta_t, carta_apagada FROM crews WHERE carta != ''")) {
+    const g = cartaGente(o, c, ahora), url = '#/crew/' + encodeURIComponent(c.id);
+    const decir = (titulo, cuerpo) => { for (const k of mandan(o, c.id)) avisar(o, k, 'crew-carta-gente:' + c.id, titulo, cuerpo, url); };
+    const falta = g.faltan === 1 ? 'Falta 1 miembro verificado' : 'Faltan ' + g.faltan + ' miembros verificados';
+    if (!g.faltan) {
+      if (!c.carta_falta_t && !c.carta_apagada) continue;
+      o.sql.exec('UPDATE crews SET carta_falta_t = 0, carta_apagada = 0 WHERE id = ?', c.id);
+      if (c.carta_apagada) decir('🃏 La tarjeta de ' + c.nombre + ' volvió', 'Ya son ' + g.gente + ': cada quien vuelve a tener la suya, con el mismo diseño.');
+    } else if (!c.carta_falta_t) {
+      o.sql.exec('UPDATE crews SET carta_falta_t = ? WHERE id = ?', ahora, c.id);
+      decir('⏳ La tarjeta de ' + c.nombre + ' necesita ' + g.pide, falta + '. Tienen una semana para invitar a alguien; si no, la tarjeta se apaga y el diseño queda guardado.');
+    } else if (!g.prendida && !c.carta_apagada) {
+      o.sql.exec('UPDATE crews SET carta_apagada = 1 WHERE id = ?', c.id);
+      decir('🃏 La tarjeta de ' + c.nombre + ' se apagó', falta + '. El diseño está guardado: cuando vuelvan a ser ' + g.pide + ', se prende sola.');
+    }
+  }
+}
 /** Cuánto falta para poder cambiar una tarjeta aprobada, en ms (0: ya se puede). */
 const esperaCarta = (c, ahora) => (c.carta && c.carta_t ? Math.max(0, c.carta_t + CC.CAMBIO_MS - ahora) : 0);
 /** Lo de la tarjeta para su Líder: el borrador, la que espera, lo que se pidió arreglar y cuándo puede cambiarla. */
 function cartaMia(o, c, ahora) {
   return { borrador: leerCarta(c.carta_borr), espera: leerCarta(c.carta_pend), espera_t: c.carta_pend_t || 0, aprobada: leerCarta(c.carta),
-    aprobada_t: c.carta_t || 0, motivo: c.carta_motivo || '', cambio_ms: esperaCarta(c, ahora) };
+    aprobada_t: c.carta_t || 0, motivo: c.carta_motivo || '', cambio_ms: esperaCarta(c, ahora),
+    ...cartaGente(o, c, ahora) };
 }
 /**
  * El Líder y su tarjeta: `carta_guardar` (el borrador: vale con cosas cerradas, así se puede probar todo), `carta_enviar`
- * (a revisar: ahí sí, desde Diamante, sólo con lo que la crew abrió y una vez cada 30 días) y `carta_retirar`. No cuesta nada.
+ * (a revisar: ahí sí, con cinco verificados, sólo con lo que la crew abrió y una vez cada 30 días) y `carta_retirar`. No cuesta nada.
  */
 function crewCarta(o, c, d, yo, por, ahora) {
   if (!puede(yo.rol, 'carta')) return mal('rol', 403);
@@ -784,7 +818,8 @@ function crewCarta(o, c, d, yo, por, ahora) {
     o.sql.exec('UPDATE crews SET carta_borr = ?, t = ? WHERE id = ?', txt, ahora, c.id);
     return { ok: true, cerradas: faltan };
   }
-  if (!CC.seMuestra(m)) return mal('carta_tier', 409);
+  const g = cartaGente(o, c, ahora);
+  if (g.faltan) return mal('carta_gente', 409, { faltan: g.faltan, pide: g.pide });
   if (faltan.length) return mal('carta_cerrada', 409, { cerradas: faltan });
   const falta = yo.mod ? 0 : esperaCarta(c, ahora);
   if (falta) return mal('carta_espera', 409, { faltan_ms: falta });
@@ -803,7 +838,7 @@ function revisarCarta(o, c, d, ahora) {
   if (d.quitar === true) {
     if (!c.carta) return mal('cambio', 409);
     // vuelve al borrador para arreglarla, y sin la espera: quitarla no fue decisión del Líder
-    o.sql.exec("UPDATE crews SET carta_borr = CASE WHEN carta_borr = '' THEN carta ELSE carta_borr END, carta = '', carta_t = 0, carta_motivo = ?, t = ? WHERE id = ?", motivo, ahora, c.id);
+    o.sql.exec("UPDATE crews SET carta_borr = CASE WHEN carta_borr = '' THEN carta ELSE carta_borr END, carta = '', carta_t = 0, carta_falta_t = 0, carta_apagada = 0, carta_motivo = ?, t = ? WHERE id = ?", motivo, ahora, c.id);
     anotar(o, c.id, 'carta_quitada', motivo, 'dueño');
     if (lid) avisar(o, lid.k, 'crew-carta:' + c.id, '🃏 Quitamos la tarjeta de ' + c.nombre, (motivo ? motivo + '. ' : '') + 'Puedes arreglarla y mandarla de nuevo.', url);
     return { ok: true };
@@ -849,8 +884,8 @@ export function crewPublica(o, c) {
     .sort((a, b) => ROLES.indexOf(a.rol) - ROLES.indexOf(b.rol) || a.desde - b.desde);
   let reps = [];
   try { reps = JSON.parse(c.reps || '[]'); } catch (e) { reps = []; }
-  // 🃏 la tarjeta aprobada, como se ve hoy: desde Diamante, y sin lo que se apagó al bajar
-  const mer = meritosDe(o, c.id), carta = CC.seMuestra(mer) ? leerCarta(c.carta) : null;
+  // 🃏 la tarjeta aprobada, como se ve hoy: con su gente (o en su semana de plazo), y sin lo que se apagó al bajar de tier
+  const mer = meritosDe(o, c.id), carta = c.carta && cartaGente(o, c, Date.now()).prendida ? leerCarta(c.carta) : null;
   return { id: c.id, nombre: c.nombre, sigla: c.sigla, entrada: c.entrada, oficial: !!c.oficial, creada: c.creada,
     // 🪪 el cuarto lugar: hasta cuándo tiene para verificarse (sólo quien no lo está). Sin contar para el ranking ni el
     // tier mientras tanto: `crews_vivas.armar()` y `crews_tiers.de_la_semana()` lo saltean, y acá los representantes
@@ -1543,8 +1578,9 @@ export function crewTiersAvisar(o, d) {
     const tn = nombres[a] || 'otro tier';
     const sube = a > de;
     const titulo = sube ? '🏆 ' + c.nombre + ' sube a ' + tn : '📉 ' + c.nombre + ' baja a ' + tn;
-    // 🃏 la tarjeta de crew la diseña su Líder (26/12/2026)
-    const cuerpo = sube ? (a === d.tarjeta ? '¡Se ganaron la tarjeta de crew! La diseña su Líder desde la página de la crew. ' : '') + 'Lo que sumaron la semana pasada los subió.'
+    // 🃏 lo que ese tier le abre a la tarjeta de crew: sale del catálogo
+    const abre = sube ? CC.abreTier(a).map((n) => n.replace(': ', ' ').toLowerCase()).join(', ') : '';
+    const cuerpo = sube ? (abre ? 'Abrieron para su tarjeta: ' + abre + '. ' : '') + 'Lo que sumaron la semana pasada los subió.'
       : 'La semana pasada no alcanzó: esta semana pueden volver a subir.';
     for (const m of filas(o, 'SELECT k FROM crew_miembros WHERE crew = ? AND pend = 0', c.id)) {
       avisar(o, m.k, 'crew-tier:' + c.id + ':' + d.sem, titulo, cuerpo, '#/crew/' + encodeURIComponent(c.id));

@@ -15,11 +15,18 @@
 //
 // CÓMO ES: la tarjeta es una cuadrícula de 12 columnas por 16 filas y cada pieza —la foto, el nombre, el logo, las cifras…—
 // va donde el Líder la ponga, en el tamaño que elija. Tres reglas de forma, y nada más: ninguna pieza encima de otra, ninguna
-// cortada por la silueta y ninguna tapando la cara. La foto y el nombre del rapero, y el logo y el nombre de la crew, van
-// siempre: sin ellos no se sabe de quién es ni de qué crew.
+// cortada por la silueta y ninguna tapando la cara. La foto, el OVR y el nombre del rapero, y el logo y el nombre de la crew,
+// van siempre: sin ellos no se sabe de quién es ni de qué crew.
+//
+// 🎴 ES LA TEMPORADA, EN EDICIÓN CREW (27/12/2026, acordado con el remake y el chat General): misma medida (300 × 438) y el
+// mismo OVR, que sale de `datos/temporada_pool.json` y acá no se vuelve a calcular. La edición no regala la tarjeta: la tiene
+// quien ya tiene la Temporada (`verificados.puede()`), y lo dice `tieneEdicion()` de web/src/crewcarta.jsx.
+//
+// 👥 LA PIDE LA GENTE, NO EL TIER: con cinco miembros verificados. Si bajan, una semana de plazo y se apaga sin borrarse
+// (`porGente()`). Medido el 27/12/2026: con Diamante no la tenía ninguna de las 13 crews; con cinco, tres.
 //
 // 🏆 QUÉ SE GANA (`ABRE`), con dos cosas que ya se miden y que se explican en una frase:
-//   · el TIER de hoy (`t`): la tarjeta se ve desde Diamante, y lo de Maestro y Leyenda se apaga si la crew baja
+//   · el TIER de hoy (`t`): lo de Diamante, Maestro y Leyenda se apaga si la crew baja, y vuelve cuando vuelve
 //   · las SEMANAS UNIDAS (`u`): las semanas en que abrió el cofre, o sea en que compitió la mitad de la crew o más. No se
 //     pierden nunca. Es la medida de «cómo trabaja unida»: no se compra ni la sube una sola persona. Medido el 26/12/2026,
 //     en cuatro semanas la que más lleva tiene 4
@@ -28,29 +35,31 @@
 // ⚠️ Es puro: sin red, sin base y sin página. Lo importan el objeto (bot/crews.js), que es quien decide, y la página.
 import { TEXTURAS, NOMBRE_TEXTURA, contraste, luz } from './escudo_piezas.js';
 
-export const COLS = 12, FILAS = 16, ANCHO = 300, ALTO = 420;
-/** Desde qué tier se ve la tarjeta (Diamante): el mismo `TARJETA` de bot/crews_tiers.py. */
-export const TIER_CARTA = 4;
+export const COLS = 12, FILAS = 16, ANCHO = 300, ALTO = 438;
+/** Cuántos miembros verificados pide (Dlx, 27/12/2026: «creo que 5 es buena»): el mismo `GENTE_TARJETA` de bot/crews_tiers.py. */
+export const MIN_GENTE = 5;
+/** Si bajan de ésos, lo que tiene el Líder para buscar a alguien antes de que la tarjeta se apague. */
+export const PLAZO_MS = 7 * 86400000;
 /** Cada cuánto se puede cambiar una tarjeta ya aprobada: como el nombre. Un pedido de arreglo no lo gasta. */
 export const CAMBIO_MS = 30 * 86400000;
 export const FRASE_MAX = 60;
 export const CIFRAS_MAX = 6;
 
-// ── las siluetas: polígonos en 300 × 420, para poder medir si una pieza se corta ──
+// ── las siluetas: polígonos en 300 × 438 (la medida de la Temporada), para poder medir si una pieza se corta ──
 export const SILUETAS = {
-  recta: [[0, 0], [300, 0], [300, 420], [0, 420]],
-  biselada: [[28, 0], [272, 0], [300, 28], [300, 392], [272, 420], [28, 420], [0, 392], [0, 28]],
-  pico: [[0, 0], [300, 0], [300, 376], [150, 420], [0, 376]],
-  estandarte: [[0, 0], [300, 0], [300, 420], [150, 378], [0, 420]],
-  corona: [[0, 26], [75, 0], [150, 26], [225, 0], [300, 26], [300, 420], [0, 420]],
-  escudo: [[0, 26], [150, 0], [300, 26], [300, 318], [262, 364], [206, 398], [150, 420], [94, 398], [38, 364], [0, 318]],
-  rota: [[0, 0], [214, 0], [228, 20], [300, 20], [300, 420], [86, 420], [72, 400], [0, 400]],
-  rasgada: rasgado(4).concat(rasgado(416).reverse()),
-  diagonal: [[0, 26], [300, 0], [300, 394], [0, 420]],
-  arco: Array.from({ length: 13 }, (_, i) => [150 - 150 * Math.cos((i * Math.PI) / 12), 70 - 70 * Math.sin((i * Math.PI) / 12)].map(Math.round)).concat([[300, 420], [0, 420]]),
-  muesca: [[22, 0], [278, 0], [278, 22], [300, 22], [300, 398], [278, 398], [278, 420], [22, 420], [22, 398], [0, 398], [0, 22], [22, 22]],
-  entrada: [[0, 0], [300, 0]].concat(media(300, 286, -1), [[300, 420], [0, 420]], media(0, 286, 1)),
-  punta: [[0, 44], [150, 0], [300, 44], [300, 420], [0, 420]],
+  recta: [[0, 0], [300, 0], [300, 438], [0, 438]],
+  biselada: [[28, 0], [272, 0], [300, 28], [300, 410], [272, 438], [28, 438], [0, 410], [0, 28]],
+  pico: [[0, 0], [300, 0], [300, 394], [150, 438], [0, 394]],
+  estandarte: [[0, 0], [300, 0], [300, 438], [150, 396], [0, 438]],
+  corona: [[0, 26], [75, 0], [150, 26], [225, 0], [300, 26], [300, 438], [0, 438]],
+  escudo: [[0, 26], [150, 0], [300, 26], [300, 334], [262, 381], [206, 416], [150, 438], [94, 416], [38, 381], [0, 334]],
+  rota: [[0, 0], [214, 0], [228, 20], [300, 20], [300, 438], [86, 438], [72, 418], [0, 418]],
+  rasgada: rasgado(4).concat(rasgado(434).reverse()),
+  diagonal: [[0, 26], [300, 0], [300, 412], [0, 438]],
+  arco: Array.from({ length: 13 }, (_, i) => [150 - 150 * Math.cos((i * Math.PI) / 12), 70 - 70 * Math.sin((i * Math.PI) / 12)].map(Math.round)).concat([[300, 438], [0, 438]]),
+  muesca: [[22, 0], [278, 0], [278, 22], [300, 22], [300, 416], [278, 416], [278, 438], [22, 438], [22, 416], [0, 416], [0, 22], [22, 22]],
+  entrada: [[0, 0], [300, 0]].concat(media(300, 298, -1), [[300, 438], [0, 438]], media(0, 298, 1)),
+  punta: [[0, 44], [150, 0], [300, 44], [300, 438], [0, 438]],
 };
 /** El borde de un papel roto, de lado a lado, alrededor de la altura `y`: siempre el mismo, y adentro del aire del marco. */
 function rasgado(y) { return Array.from({ length: 31 }, (_, i) => [i * 10, y + (((i * 7919) % 13) - 6) * 0.62]); }
@@ -61,9 +70,10 @@ export const NOMBRE_SILUETA = { recta: 'Recta', biselada: 'Biselada', pico: 'Pic
 
 // ── las piezas: cuánto ocupa cada una en cada tamaño (columnas × filas) ──
 export const PIEZAS = {
-  // del rapero
+  // del rapero. ⚠️ La foto, el OVR y su nombre no bajan de acá: más chicos dejaba de leerse como la Temporada de alguien
   foto: { m: [6, 6], g: [8, 8], x: [12, 9], fondo: [12, 16] },
-  rapero: { c: [6, 1], m: [8, 2], g: [12, 2], x: [12, 3] },
+  ovr: { m: [3, 3], g: [4, 3], x: [6, 5] },
+  rapero: { m: [8, 2], g: [12, 2], x: [12, 3] },
   suyas: null, // sus cifras: el tamaño sale de cuántas son, como `cifras`
   rol: { c: [4, 1], m: [6, 1], g: [12, 2] },
   rango: { c: [2, 2], m: [3, 3], g: [4, 4] },
@@ -84,12 +94,12 @@ export const PIEZAS = {
   fundada: { c: [4, 1], m: [6, 1] },
   cifras: null, // su tamaño sale de cuántas son y de su forma: `tamano()`
 };
-export const NOMBRE_PIEZA = { foto: 'Su foto', rapero: 'Su nombre', suyas: 'Sus cifras', rol: 'Su rol', rango: 'Su rango', pais: 'Su país', desde: 'Desde cuándo está',
+export const NOMBRE_PIEZA = { foto: 'Su foto', ovr: 'Su OVR', rapero: 'Su nombre', suyas: 'Sus cifras', rol: 'Su rol', rango: 'Su rango', pais: 'Su país', desde: 'Desde cuándo está',
   logo: 'El logo', nombre: 'La crew', sigla: 'La sigla', frase: 'La frase', gente: 'Los compañeros', tier: 'El tier', puesto: 'El puesto', cifras: 'Las cifras',
   figura: 'La figura', lider: 'El Líder', banderas: 'Los países', racha: 'Las semanas unidas', fundada: 'La fundación' };
 /** Las piezas que cambian con cada rapero: las demás salen iguales para toda la crew. */
-export const DEL_RAPERO = ['foto', 'rapero', 'suyas', 'rol', 'rango', 'pais', 'desde'];
-export const OBLIGATORIAS = ['foto', 'rapero', 'logo', 'nombre'];
+export const DEL_RAPERO = ['foto', 'ovr', 'rapero', 'suyas', 'rol', 'rango', 'pais', 'desde'];
+export const OBLIGATORIAS = ['foto', 'ovr', 'rapero', 'logo', 'nombre'];
 export const ROL_CARTA = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' };
 export const LADOS = ['izq', 'centro', 'der'];
 /** Cómo va puesta cada pieza: la letra suelta o sobre una placa. El logo tiene las suyas. La letra de una placa la pone
@@ -155,7 +165,7 @@ export const ABRE = {
   fondo: { rayos: { u: 2 }, foco: { u: 4 }, horizonte: { u: 6 }, ondas: { u: 3 }, brochazo: { u: 5 } },
   escena: { metro: { u: 3 }, microfono: { u: 5 } },
   textura: { zigzag: { u: 2 }, salpicado: { u: 3 }, cadena: { u: 5 }, escamas: { u: 8 } },
-  marco: { esquinas: { u: 2 }, remaches: { u: 4 }, metal: { t: 5 }, escamas: { u: 8 }, fuego: { t: 6 }, cinta: { u: 3 }, neon: { u: 6 } },
+  marco: { esquinas: { u: 2 }, remaches: { u: 4 }, metal: { t: 4 }, escamas: { u: 8 }, fuego: { t: 6 }, cinta: { u: 3 }, neon: { u: 6 } },
   letra: { contorno: { u: 2 }, sello: { u: 4 }, doble: { u: 3 } },
   efecto: { brillo: { u: 2 }, pulso: { u: 4 }, chispas: { u: 6 }, humo: { u: 8 }, llamas: { u: 12 }, aura: { t: 5 }, dragon: { t: 6 }, lluvia: { u: 3 }, parpadeo: { u: 5 }, ondas: { u: 7 }, confeti: { u: 10 } },
 };
@@ -164,6 +174,7 @@ const NOMBRES = { silueta: NOMBRE_SILUETA, fondo: FONDOS, escena: NOMBRE_ESCENA,
 // lo de cada lista que va cuando lo elegido no está abierto
 const BASE = { silueta: 'recta', fondo: 'liso', escena: 'ninguna', textura: 'ninguna', marco: 'fino', letra: 'gruesa', efecto: 'ninguno' };
 export const QUE_LISTAS = Object.keys(LISTAS);
+const QUE_ES = { silueta: 'Forma', fondo: 'Fondo', escena: 'Escena', textura: 'Textura', marco: 'Marco', letra: 'Letra', efecto: 'Efecto' };
 
 const tiene = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
 const num = (x) => Number(x) || 0;
@@ -216,7 +227,7 @@ export function caja(carta, que) {
   const p = (carta.piezas || {})[que], t = tamano(carta, que);
   return p && t ? { x: p.x, y: p.y, w: t[0], h: t[1] } : null;
 }
-/** Y en píxeles de la tarjeta (300 × 420). La cuadrícula deja `AIRE` a los costados: es donde vive el marco. */
+/** Y en píxeles de la tarjeta (300 × 438). La cuadrícula deja `AIRE` a los costados: es donde vive el marco. */
 export const AIRE = 10;
 export function enPixeles(c) {
   const cw = (ANCHO - AIRE * 2) / COLS, ch = (ALTO - AIRE * 2) / FILAS;
@@ -365,8 +376,16 @@ export function comoSeVe(carta, m) {
   for (const [l] of cerradas(carta, m)) out[l] = BASE[l];
   return out;
 }
-/** ¿Se muestra la tarjeta? Desde Diamante. */
-export const seMuestra = (m) => meritos(m).t >= TIER_CARTA;
+/** Lo que se abre justo al llegar a ese tier, en palabras: `['Marco: Metal']`. */
+export const abreTier = (t) => Object.entries(ABRE).flatMap(([l, g]) => Object.entries(g).filter(([, p]) => p.t === t).map(([k]) => QUE_ES[l] + ': ' + NOMBRES[l][k]));
+/**
+ * 👥 ¿SE VE LA TARJETA? Con `MIN_GENTE` verificados, sí. Con menos, corre una semana desde `falta` (0: todavía nadie anotó que
+ * bajó, así que la semana no empezó) y después se apaga. Apagarla no borra nada: al volver a ser cinco se ve la misma.
+ */
+export function porGente(n, falta, ahora) {
+  const faltan = Math.max(0, MIN_GENTE - num(n)), hasta = faltan && falta ? falta + PLAZO_MS : 0;
+  return { gente: num(n), pide: MIN_GENTE, faltan, hasta, prendida: !hasta || ahora < hasta };
+}
 
 // ── para arrancar: nadie diseña bien desde una hoja en blanco ──
 const P = (x, y, t, lado, mas) => Object.assign(t ? { x, y, t, lado: lado || 'centro' } : { x, y, lado: lado || 'centro' }, mas);
@@ -375,29 +394,29 @@ const copiaBloque = (b) => ({ cuales: b ? b.cuales.slice() : [], forma: b ? b.fo
 /** Lo que no dice una plantilla va como en `desdePlantilla()`. En todas manda la cara; `suyas` son las cifras del rapero. */
 export const PLANTILLAS = {
   portada: { nombre: 'Portada', silueta: 'recta', fondo: 'liso', escena: 'mercado', marco: 'ninguno', textura: 'ninguna', suyas: F('fila', 'puntos', 'eventos', 'podios', 'duelos'),
-    piezas: { foto: P(0, 0, 'fondo'), logo: P(0, 0, 'c', 'izq', { piel: 'redondo' }), puesto: P(9, 0, 'c', 'centro', { piel: 'bloque' }), rol: P(0, 8, 'c', 'izq', { piel: 'bloque' }), rapero: P(0, 9, 'x', 'izq'), nombre: P(0, 12, 'm', 'izq', { tinta: 'acento' }), suyas: P(0, 14, '', 'izq') } },
+    piezas: { foto: P(0, 0, 'fondo'), ovr: P(0, 0, 'm', 'izq'), logo: P(9, 0, 'c', 'der', { piel: 'redondo' }), rol: P(0, 8, 'c', 'izq', { piel: 'bloque' }), rapero: P(0, 9, 'x', 'izq'), nombre: P(0, 12, 'm', 'izq', { tinta: 'acento' }), suyas: P(0, 14, '', 'izq') } },
   cartel: { nombre: 'Cartel', silueta: 'rasgada', fondo: 'corte', marco: 'ninguno', textura: 'ninguna', suyas: F('fila', 'puntos', 'oros', 'duelos'),
-    piezas: { foto: P(2, 1, 'g', 'centro', { piel: 'papel', giro: -2 }), rapero: P(0, 9, 'x', 'centro', { piel: 'cinta', giro: -2 }), logo: P(0, 12, 'c', 'izq', { piel: 'blanco' }), nombre: P(3, 12, 'm', 'izq'), suyas: P(3, 14, '', 'izq') } },
+    piezas: { ovr: P(0, 1, 'g', 'izq', { piel: 'bloque' }), pais: P(0, 5, 'm', 'izq'), foto: P(4, 1, 'g', 'der', { piel: 'papel', giro: 2 }), rapero: P(0, 9, 'x', 'centro', { piel: 'cinta', giro: -2 }), logo: P(0, 12, 'c', 'izq', { piel: 'blanco' }), nombre: P(3, 12, 'm', 'izq'), suyas: P(3, 14, '', 'izq') } },
   entrada: { nombre: 'Entrada', silueta: 'entrada', fondo: 'corte', marco: 'interior', textura: 'ninguna', suyas: F('fila', 'puntos', 'eventos', 'lugar'),
-    piezas: { foto: P(0, 0, 'x'), rapero: P(1, 9, 'm', 'izq'), rango: P(9, 9, 'c'), logo: P(0, 12, 'c', 'izq', { piel: 'redondo' }), nombre: P(3, 12, 'm', 'izq'), suyas: P(3, 14, '', 'izq') } },
+    piezas: { foto: P(0, 0, 'g', 'izq'), ovr: P(8, 0, 'g', 'der'), logo: P(8, 4, 'c', 'der', { piel: 'redondo' }), rapero: P(1, 9, 'm', 'izq'), rango: P(9, 9, 'c'), nombre: P(0, 12, 'm', 'izq'), suyas: P(0, 14, '', 'izq') } },
   retrato: { nombre: 'Retrato', silueta: 'diagonal', fondo: 'diagonal', escena: 'plaza', marco: 'barras', textura: 'ninguna', suyas: F('columna', 'puntos', 'duelos'),
-    piezas: { logo: P(0, 2, 'c', 'izq', { piel: 'pegatina' }), suyas: P(0, 5, '', 'izq'), foto: P(4, 1, 'g', 'der', { piel: 'fundida' }), rapero: P(0, 9, 'x', 'izq'), nombre: P(0, 12, 'm', 'izq', { piel: 'papel' }), racha: P(0, 14, 'm', 'izq') } },
+    piezas: { ovr: P(0, 2, 'm', 'izq'), suyas: P(0, 5, '', 'izq'), foto: P(4, 1, 'g', 'der', { piel: 'fundida' }), rapero: P(0, 9, 'x', 'izq'), nombre: P(0, 12, 'm', 'izq', { piel: 'papel' }), logo: P(9, 12, 'c', 'der', { piel: 'pegatina' }), racha: P(0, 14, 'm', 'izq') } },
   pared: { nombre: 'Pared pintada', silueta: 'recta', fondo: 'rasgado', textura: 'ladrillo', marco: 'fino', letra: 'sombra', suyas: F('fila', 'puntos', 'podios'),
-    piezas: { foto: P(0, 0, 'g', 'izq', { piel: 'papel', giro: -2 }), logo: P(8, 1, 'c', 'der', { piel: 'pegatina' }), tier: P(8, 5, 'm', 'der'), rapero: P(0, 8, 'x', 'izq', { giro: -2 }), nombre: P(0, 11, 'm', 'izq'), suyas: P(0, 13, '', 'izq'), rango: P(9, 11, 'm', 'der') } },
+    piezas: { foto: P(0, 0, 'g', 'izq', { piel: 'papel', giro: -2 }), ovr: P(8, 0, 'g', 'der'), logo: P(8, 4, 'c', 'der', { piel: 'pegatina' }), rapero: P(0, 8, 'x', 'izq', { giro: -2 }), nombre: P(0, 11, 'm', 'izq'), rango: P(9, 11, 'm', 'der'), suyas: P(0, 13, '', 'izq'), tier: P(8, 14, 'm', 'der') } },
   clasica: { nombre: 'Clásica', silueta: 'recta', letra: 'gruesa', suyas: F('fila', 'puntos', 'eventos', 'podios', 'duelos'),
-    piezas: { logo: P(0, 0, 'c', 'izq'), pais: P(0, 4, 'm', 'izq'), foto: P(4, 0, 'g', 'der'), rapero: P(0, 8, 'g'), suyas: P(0, 10), nombre: P(0, 12, 'm', 'izq'), tier: P(8, 12, 'm', 'der'), gente: P(0, 14, 'm') } },
-  lateral: { nombre: 'De costado', silueta: 'biselada', marco: 'lado', suyas: F('columna', 'puntos', 'eventos', 'podios', 'duelos'), cifras: F('fila', 'gente', 'activos', 'unidas'),
-    piezas: { suyas: P(9, 1, '', 'der'), foto: P(1, 1, 'g', 'izq', { piel: 'bloque' }), rapero: P(0, 9, 'g', 'izq'), logo: P(0, 11, 'c', 'izq'), nombre: P(3, 11, 'm', 'izq'), cifras: P(3, 13, '', 'izq') } },
-  numero: { nombre: 'El puesto manda', silueta: 'pico', suyas: F('fila', 'puntos', 'aporte'),
-    piezas: { puesto: P(0, 0, 'm', 'izq'), logo: P(0, 4, 'c', 'izq'), foto: P(4, 0, 'g', 'der'), rapero: P(0, 8, 'x', 'izq'), nombre: P(2, 11, 'm', 'centro'), suyas: P(3, 13) } },
+    piezas: { ovr: P(0, 0, 'm', 'izq'), logo: P(0, 3, 'c', 'izq'), pais: P(0, 6, 'm', 'izq'), foto: P(4, 0, 'g', 'der'), rapero: P(0, 8, 'g'), suyas: P(0, 10), nombre: P(0, 12, 'm', 'izq'), tier: P(8, 12, 'm', 'der'), gente: P(0, 14, 'm') } },
+  lateral: { nombre: 'De costado', silueta: 'biselada', marco: 'lado', suyas: F('columna', 'puntos', 'duelos'), cifras: F('fila', 'gente', 'activos', 'unidas'),
+    piezas: { ovr: P(9, 1, 'm', 'der'), suyas: P(9, 4, '', 'der'), foto: P(1, 1, 'g', 'izq', { piel: 'bloque' }), rapero: P(0, 9, 'g', 'izq'), logo: P(0, 11, 'c', 'izq'), nombre: P(3, 11, 'm', 'izq'), cifras: P(3, 13, '', 'izq') } },
+  numero: { nombre: 'El número manda', silueta: 'pico', suyas: F('fila', 'puntos', 'aporte'),
+    piezas: { ovr: P(0, 0, 'x', 'izq'), foto: P(6, 0, 'm', 'der'), logo: P(0, 5, 'c', 'izq'), puesto: P(3, 5, 'c'), rol: P(6, 6, 'm', 'der'), rapero: P(0, 8, 'x', 'izq'), nombre: P(2, 11, 'm', 'centro'), suyas: P(3, 13) } },
   mural: { nombre: 'Mural', silueta: 'recta', fondo: 'disco', suyas: F('fila', 'puntos', 'oros', 'duelos'),
-    piezas: { logo: P(0, 0, 'fondo'), foto: P(2, 0, 'g', 'centro', { piel: 'escudo' }), rol: P(3, 8, 'm'), rapero: P(0, 9, 'x'), nombre: P(2, 12, 'm'), suyas: P(1, 14) } },
-  equipo: { nombre: 'Con los compañeros', silueta: 'estandarte', escena: 'lluvia', fondo: 'liso', suyas: F('columna', 'puntos', 'eventos'), cifras: F('columna', 'activos', 'unidas'),
-    piezas: { suyas: P(0, 1, '', 'izq'), foto: P(3, 0, 'm', 'centro', { piel: 'blanco' }), cifras: P(9, 1, '', 'der'), rapero: P(0, 6, 'g'), logo: P(0, 8, 'c', 'izq', { piel: 'redondo' }), nombre: P(3, 8, 'm', 'izq'), rol: P(3, 10, 'm', 'izq'), gente: P(0, 11, 'm') } },
+    piezas: { logo: P(0, 0, 'fondo'), ovr: P(0, 0, 'g', 'izq'), rango: P(0, 3, 'm', 'izq'), foto: P(4, 0, 'g', 'der', { piel: 'escudo' }), rol: P(6, 8, 'm', 'der'), rapero: P(0, 9, 'x'), nombre: P(2, 12, 'm'), suyas: P(1, 14) } },
+  equipo: { nombre: 'Con los compañeros', silueta: 'estandarte', escena: 'lluvia', fondo: 'liso', suyas: F('columna', 'puntos', 'eventos'),
+    piezas: { ovr: P(0, 0, 'm', 'izq'), logo: P(0, 3, 'c', 'izq', { piel: 'redondo' }), foto: P(3, 0, 'm', 'centro', { piel: 'blanco' }), suyas: P(9, 1, '', 'der'), rapero: P(0, 6, 'g'), nombre: P(0, 8, 'g'), rol: P(3, 10, 'm'), gente: P(0, 11, 'm') } },
   bandera: { nombre: 'Bandera', silueta: 'recta', fondo: 'aspa', suyas: F('fila', 'puntos', 'eventos', 'podios'),
-    piezas: { foto: P(0, 0, 'x', 'centro', { piel: 'rasgada' }), rapero: P(0, 9, 'x', 'izq'), logo: P(0, 12, 'c', 'izq'), nombre: P(3, 12, 'm', 'izq'), suyas: P(3, 14, '', 'izq') } },
+    piezas: { foto: P(0, 0, 'x', 'centro', { piel: 'rasgada' }), rapero: P(0, 9, 'g', 'izq'), ovr: P(0, 11, 'g', 'izq'), nombre: P(4, 11, 'm', 'der'), logo: P(9, 13, 'c', 'der'), suyas: P(0, 14, '', 'izq') } },
   mitad: { nombre: 'Mitad y mitad', silueta: 'muesca', fondo: 'cuadros', marco: 'doble', letra: 'ancha', textura: 'ninguna', suyas: F('fila', 'puntos', 'podios', 'duelos'), cifras: F('fila', 'gente', 'unidas', 'activos'),
-    piezas: { foto: P(1, 1, 'm', 'izq', { piel: 'redondo' }), logo: P(7, 1, 'm', 'der', { piel: 'redondo' }), rapero: P(0, 7, 'g', 'centro', { piel: 'bloque' }), suyas: P(1, 9), nombre: P(0, 11, 'g', 'centro', { piel: 'papel' }), cifras: P(1, 13) } },
+    piezas: { foto: P(1, 1, 'm', 'izq', { piel: 'redondo' }), ovr: P(7, 1, 'g', 'centro'), logo: P(7, 4, 'c', 'centro', { piel: 'redondo' }), rapero: P(0, 7, 'g', 'centro', { piel: 'bloque' }), suyas: P(1, 9), nombre: P(0, 11, 'g', 'centro', { piel: 'papel' }), cifras: P(1, 13) } },
 };
 /** Las combinaciones de color para arrancar: fondo, segundo fondo, letra, acento y marco. */
 export const PALETAS = {
@@ -434,7 +453,7 @@ export function acomodar(carta) {
     const solo = sueltas(c).every((k) => { const d = caja(c, k); return k === q || d.y + d.h <= a.y || d.y >= a.y + a.h; });
     return con(n, { piezas: Object.fromEntries(Object.entries(n.piezas).map(([k, v]) => [k, k === q ? con(v, { x }) : solo && v.y >= a.y + a.h ? con(v, { y: v.y - a.h + b.h }) : v])) });
   };
-  const bases = [[], ['logo'], ['rapero'], ['nombre'], ['rapero', 'nombre'], ['foto'], ['foto', 'rapero', 'nombre']].map((qs) => qs.reduce(menos, carta)).filter((c, i) => !i || c !== carta).flatMap((c) => [0, -1, 1, -2, 2].map((n) => corre(c, n)));
+  const bases = [[], ['logo'], ['rapero'], ['nombre'], ['ovr'], ['rapero', 'nombre'], ['ovr', 'rapero'], ['foto'], ['foto', 'rapero', 'nombre']].map((qs) => qs.reduce(menos, carta)).filter((c, i) => !i || c !== carta).flatMap((c) => [0, -1, 1, -2, 2].map((n) => corre(c, n)));
   for (const chicas of [false, true]) {
     for (const b of bases) {
       let c = b;
@@ -510,7 +529,7 @@ export function queHay(carta, x, y) {
   const q = sueltas(carta).find((k) => { const c = caja(carta, k); return x >= c.x && x < c.x + c.w && y >= c.y && y < c.y + c.h; });
   return q || ['foto', 'logo'].find((k) => esFondo(carta, k)) || '';
 }
-/** De un punto del dibujo (300 × 420) a la cuadrícula. */
+/** De un punto del dibujo (300 × 438) a la cuadrícula. */
 export const enCuadros = (px, py) => [((px - AIRE) * COLS) / (ANCHO - AIRE * 2), ((py - AIRE) * FILAS) / (ALTO - AIRE * 2)];
 /**
  * 🔀 DOS PIEZAS CAMBIAN DE LUGAR, o `null` si no hay forma. Casi nunca miden lo mismo, así que no alcanza con cambiar las

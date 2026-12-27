@@ -8,7 +8,10 @@ import { useEffect, useState } from 'react';
 import { num } from './liga.js';
 import { comparten, svsDe } from './parati.js';
 
-const W = typeof window !== 'undefined' ? window : {};
+const W = typeof window !== 'undefined' ? window : {};
+
+/** Lo que se dice de la tarjeta de crew al lado de los tiers (27/12/2026): la pide la gente, no el tier. */
+export const NOTA_TARJETA = 'Con 5 miembros verificados, la crew tiene su tarjeta y la diseña su Líder.';
 export const ROL_NOMBRE = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' };
 export const ENTRADA_NOMBRE = { abierta: 'Abierta: entra quien quiera', pedido: 'Con pedido: el Líder o un Colíder acepta',
   invitacion: 'Sólo por invitación' };
@@ -232,11 +235,11 @@ export function errorCrew(j) {
     color: 'Ese color no vale.',
     frase: 'La frase: hasta 60 letras, sin links ni menciones.',
     cifras_fila: 'En una fila entran hasta 4 cifras: quita una o ponlas en columna.',
-    falta_pieza: 'La foto y el nombre del rapero, y el logo y el nombre de la crew, van siempre.',
+    falta_pieza: 'La foto, el OVR y el nombre del rapero, y el logo y el nombre de la crew, van siempre.',
     mal_puesta: 'Hay una pieza encima de otra, cortada por el borde o tapando la cara: muévela.',
     no_se_lee: 'Ese color no se lee sobre el fondo: elige uno con más contraste.',
     sin_carta: 'Todavía no hay una tarjeta para mandar.',
-    carta_tier: 'La tarjeta se manda a revisar cuando la crew llega a Diamante. El borrador queda guardado.',
+    carta_gente: 'La tarjeta pide ' + ((j && j.pide) || 5) + ' miembros verificados: ' + (j && j.faltan > 1 ? 'faltan ' + j.faltan : 'falta 1') + '. El borrador queda guardado.',
     carta_cerrada: 'La tarjeta usa algo que la crew todavía no ganó.',
     carta_espera: 'La tarjeta se cambia una vez cada 30 días: falta ' + ((n) => (n === 1 ? '1 día.' : n + ' días.'))(dias(j && j.faltan_ms)),
     carta_igual: 'Es la misma tarjeta que ya se ve.',

@@ -231,7 +231,7 @@ def _notas(L):
 
 def crews_hechos(vivas, tiers):
     """`(fundadores, elite)`: quién es Líder de una crew que armó él y ya pasó su primera semana (las de la Liga no
-    cuentan: ésas las armó Dlx), y quién está en una crew de Diamante o más —el tier que desbloquea la tarjeta de crew—.
+    cuentan: ésas las armó Dlx), y quién está en una crew de Diamante o más —el tier desde el que se abre lo de lujo de la tarjeta de crew—.
     ⚠️ Quien está sin verificarse (el cuarto lugar de `gente`, `crewVerificar()` de bot/crews.js) no cuenta."""
     try:
         from crews_tiers import TARJETA as diamante

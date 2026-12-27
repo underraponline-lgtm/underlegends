@@ -11,8 +11,8 @@ Discord ID en el padrón. Por tier: Follombia (11) en **Diamante**, KS (2) en Or
 METRICOS (4) en Bronce, y VENECOMAFIA, YOUNG PROSPECTS y Rap tico (3 cada una) sin tier todavía. En DRA no hay ningún
 rol de crew de la gente: el único con «Crew» en el nombre es 𝐂𝐫𝐞𝐰 𝐔𝐋, que es del staff.
 
-LA RECOMENDACIÓN (espera a Dlx): UN ROL SÓLO PARA LAS CREWS EN DIAMANTE O MÁS (`MIN_TIER`), que es donde ya se
-desbloquea la tarjeta de crew (`TARJETA` de bot/crews_tiers.py). Hoy sería 1 rol para 11 personas. Un rol por cada
+LA RECOMENDACIÓN (espera a Dlx): UN ROL SÓLO PARA LAS CREWS EN DIAMANTE O MÁS (`MIN_TIER`), que es donde se
+abre lo de lujo de la tarjeta de crew (`TARJETA` de bot/crews_tiers.py). Hoy sería 1 rol para 11 personas. Un rol por cada
 crew serían 7 hoy y hasta las que se armen (20 personas máx. cada una): la lista de roles de DRA ya tiene 134, y una
 crew de 2 con rol propio no dice nada. Y que el rol se GANE (subir a Diamante) lo hace premio, no trámite.
 
@@ -136,7 +136,7 @@ def _self_check():
 
     print('\n  roles_crew.py — un rol por crew de Diamante o más, sin red\n')
     import crews_tiers as CT
-    ok(CT.TIERS[MIN_TIER][0] == 'Diamante' and MIN_TIER == CT.TARJETA, 'el rol arranca en Diamante, donde se abre la tarjeta')
+    ok(CT.TIERS[MIN_TIER][0] == 'Diamante' and MIN_TIER == CT.TARJETA, 'el rol arranca en Diamante, donde se abre lo de lujo de la tarjeta')
     M = RP.ROL_MIEMBRO
     crews = [{'id': 'A', 'gente': [['ana', 'lider', 0], ['beto', 'miembro', 0]]},
              {'id': 'B', 'gente': [['caro', 'lider', 0]]}, {'id': 'C', 'gente': [['dani', 'lider', 0]]}]

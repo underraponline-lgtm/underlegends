@@ -86,7 +86,15 @@ const PESTANAS = { plantillas: 'Para empezar', piezas: 'Piezas', silueta: 'Forma
 const NIVEL = { 1: 'Suave', 2: 'Medio', 3: 'Fuerte' };
 
 /** `datos`: lo que pide `<CartaCrew>`, sin `de`: acá se elige con quién se mira, porque el modelo es de todos. */
-export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar }) {
+/** Lo que le falta a la crew para tener su tarjeta, en palabras. */
+export function faltaGente(g) {
+  const f = g.faltan === 1 ? 'Falta 1 miembro verificado' : 'Faltan ' + g.faltan + ' miembros verificados', d = g.hasta ? Math.ceil((g.hasta - Date.now()) / 86400000) : 0;
+  if (!g.aprobada) return f + ' para mandarla: puedes ir diseñándola.';
+  if (!g.prendida) return f + '. La tarjeta está apagada y el diseño, guardado: vuelve sola cuando sean ' + g.pide + '.';
+  return f + '.' + (d ? ' Tienen ' + (d === 1 ? '1 día' : d + ' días') + ' antes de que la tarjeta se apague.' : '');
+}
+/** `gente`: `mia.carta`, que trae cuántos verificados hay, cuántos faltan y hasta cuándo (`porGente()` de bot/crew_carta.js). */
+export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente }) {
   const ed = useCarta(inicial, meritos), [pes, ponPes] = useState('plantillas'), [quien, ponQuien] = useState('');
   const { carta } = ed, { v } = datosCrew, de = v.ks.includes(quien) ? quien : liderDe(v) || v.ks[0], datos = { ...datosCrew, de };
   return (
@@ -94,10 +102,11 @@ export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar }) {
       <div className="ct-mesa">
         <label className="ct-quien">Así le queda a <select value={de} onChange={(e) => ponQuien(e.target.value)}>{v.ks.map((k) => <option key={k} value={k}>{(v.filas.find((f) => f.k === k) || {}).n || k}</option>)}</select></label>
         <Lienzo ed={ed} datos={datos} />
+        {gente && gente.faltan ? <p className="ct-gente">{faltaGente(gente)}</p> : null}
         <p className="ct-aviso" role="status">{ed.aviso || (ed.noSeLee.length ? 'Con esos colores la letra no se lee' : ed.cerradas.length ? 'Puedes probarlo. Para mandarla falta ganar: ' + ed.cerradas.map(([l, k]) => C.opciones(l, meritos).find((o) => o.k === k).nombre).join(', ') : '')}</p>
         <div className="ct-fila" style={{ justifyContent: 'center' }}>
           <button type="button" disabled={!ed.puedeDeshacer} onClick={ed.deshacer}>Deshacer</button><button type="button" disabled={!ed.puedeRehacer} onClick={ed.rehacer}>Rehacer</button><button type="button" onClick={ed.alAzar}>Al azar</button>
-          {alMandar ? <button type="button" className="ct-cam" disabled={!ed.lista || ed.cerradas.length > 0} onClick={() => alMandar(carta)}>Mandar a revisar</button> : null}
+          {alMandar ? <button type="button" className="ct-cam" disabled={!ed.lista || ed.cerradas.length > 0 || !!(gente && gente.faltan)} onClick={() => alMandar(carta)}>Mandar a revisar</button> : null}
         </div>
         <Pieza ed={ed} />
       </div>

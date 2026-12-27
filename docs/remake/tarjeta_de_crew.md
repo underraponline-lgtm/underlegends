@@ -14,6 +14,14 @@ archivos, que usan igual el bot y la página: **no se copian ni se vuelven a esc
 
 ## La tarjeta
 
+**Es la Temporada en edición Crew** (acordado el 27/12/2026 con el chat General): la misma medida, **300 × 438**, y el mismo OVR, que sale de
+`datos/temporada_pool.json` y acá no se vuelve a calcular. No es una tarjeta aparte ni se regala: la tiene quien ya tiene la Temporada
+(`tieneEdicion(v, k)` de `crewcarta.jsx`). La persona elige en su Inventario entre «Normal» y «De mi crew»; viene en «Normal».
+
+**La pide la gente, no el tier: 5 miembros verificados.** Si bajan de cinco hay una semana de plazo; pasada, la tarjeta se apaga, el diseño
+queda guardado y vuelve sola con el quinto. La regla es `porGente()` de `bot/crew_carta.js` y los avisos los manda `cartasPorGente()`
+de `bot/crews.js`. En una crew sin su tarjeta, cada uno ve su Temporada normal.
+
 **Es de cada rapero, no de la crew** (Dlx, 27/12/2026: *«que aparezca el perfil del usuario, así como las demás tarjetas… que sea la
 cara del usuario y así demuestra que es participante de la crew»*). El Líder diseña **un modelo** y a cada miembro le sale con su foto,
 su nombre y sus cifras. Lo guardado no nombra a nadie: quién es lo dice `de`. Mostrar a los compañeros es una pieza que el Líder pone o no.
@@ -31,12 +39,13 @@ El Líder elige entre 12 plantillas, 14 paletas (y cinco colores libres), 13 for
 9 letras y sus efectos; qué piezas van, su tamaño, su lado, su piel, su color y su inclinación; y **dónde va cada una**: es una cuadrícula
 de 12 por 16.
 
-- **Del rapero**: foto (de fondo o en ocho pieles, una con la forma del logo de la crew), nombre, sus cifras (11 para elegir), rol, rango,
+- **Del rapero**: su OVR, foto (de fondo o en ocho pieles, una con la forma del logo de la crew), nombre, sus cifras (11 para elegir), rol, rango,
   país y desde cuándo está.
 - **De la crew**: logo, nombre, sigla, frase, sus cifras (16 para elegir), tier, puesto, semanas unidas, países, fundación, la figura, el
   Líder y los compañeros.
 
-La foto y el nombre del rapero, y el logo y el nombre de la crew, van siempre. Con la foto de fondo, nada puede tapar la cara. Si van las
+La foto, el OVR y el nombre del rapero, y el logo y el nombre de la crew, van siempre, y los tres del rapero tienen un tamaño mínimo que el
+taller no deja bajar. Con la foto de fondo, nada puede tapar la cara. Si van las
 dos piezas de cifras, lo que se repite dice «Puntos crew». A las crews que la Liga pasó el 19/10/2026 no se les sabe la fecha de su gente,
 así que ahí no sale ni «desde cuándo está» ni la fundación.
 
@@ -63,9 +72,9 @@ que falta: `opciones('efecto', mia.meritos)`. Lo próximo que se abre: `proximo(
 ## Lo que manda la página
 
 A `/api/avisos/crew`, como las demás acciones de crews: `carta_guardar` y `carta_enviar` con `carta`, y `carta_retirar`. En `crewMia`,
-al Líder le llega `carta: {borrador, espera, aprobada, motivo, cambio_ms}` y a todos `meritos: {t, tm, u}`. En la lista pública, cada crew
-trae `mer: [mejor tier, semanas unidas]` y `carta`, sólo si está aprobada y la crew está en Diamante o más. Los errores ya tienen
-su texto en `errorCrew()`.
+al Líder le llega `carta: {borrador, espera, aprobada, motivo, cambio_ms, gente, pide, faltan, hasta, prendida}` y a todos `meritos: {t, tm, u}`. En la lista pública, cada crew
+trae `mer: [mejor tier, semanas unidas]` y `carta`, sólo si está aprobada y prendida (cinco verificados, o su semana de plazo). Los errores ya tienen
+su texto en `errorCrew()`. Con `<TallerCrew gente={mia.carta}>` el taller dice cuántos faltan y hasta cuándo (`faltaGente()`).
 
 **Dashboard**: `crews_cartas` trae las que esperan. Se contesta a `/avisos/dueno/crew` con `que: 'carta'`, `crew`, `v` (la versión que
 se miró) y `si: true`, o `motivo` para pedir un arreglo, o `quitar: true`. Las ve quien puede revisar los logos.
@@ -81,8 +90,8 @@ y no se pierden al bajar. La cinta es de todas.
 
 ## Lo que decide el remake
 
-El estilo final de cada cosa y del editor; dónde ve cada uno la suya (su perfil, la página de tarjetas, la página de la crew) y si se
-descarga como imagen. Va con quien es miembro: al salir de la crew, deja de verse. En una lista larga, `quieta` apaga los efectos.
+El estilo final de cada cosa y del editor. En el perfil va en el lugar de la Temporada, si la persona la eligió. Falta que Dlx diga si
+`/card` también muestra la edición; la imagen de cada una (WebP a R2, con su sello) la hace el chat de Crews. Va con quien es miembro: al salir de la crew, deja de verse. En una lista larga, `quieta` apaga los efectos.
 
 ## Al publicar
 
