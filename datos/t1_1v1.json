@@ -2268,6 +2268,20 @@
   [845, "26/12", "DRA", "semifinales", "Marcos", "Lizeninn", "Marcos", "Lizeninn"],
   [845, "26/12", "DRA", "semifinales", "ONZASS", "Kuni", "ONZASS", "Kuni"],
   [845, "26/12", "DRA", "tercer lugar", "Lizeninn", "Kuni", "Lizeninn", "Kuni"],
-  [845, "26/12", "DRA", "final", "Marcos", "ONZASS", "Marcos", "ONZASS"]
+  [845, "26/12", "DRA", "final", "Marcos", "ONZASS", "Marcos", "ONZASS"],
+  [846, "26/12", "FFA", "cuartos", "Soulb", "Gus", "Soulb", "Gus"],
+  [846, "26/12", "FFA", "cuartos", "Lalox", "Marcos", "Lalox", "Marcos"],
+  [846, "26/12", "FFA", "cuartos", "DarnBless", "Xplicit", "DarnBless", "Xplicit", "Revivido: DarnBless 🇨🇴"],
+  [846, "26/12", "FFA", "cuartos", "Keider", "NC", "Keider", "NC", "Revivido: KEIDER🇻🇪"],
+  [846, "26/12", "FFA", "cuartos", "3bna🇦🇷", "Prosu", "3bna🇦🇷", "Prosu", "Revivido: 3bna🇦🇷"],
+  [846, "26/12", "FFA", "cuartos", "Ariaxer", "nueve7", "Ariaxer", "nueve7", "Revivido: Ariaxer🇦🇷"],
+  [846, "26/12", "FFA", "cuartos", "EIDP", "Julda", "EIDP", "Julda"],
+  [846, "26/12", "FFA", "cuartos", "Soulb", "3bna🇦🇷", "Soulb", "3bna🇦🇷"],
+  [846, "26/12", "FFA", "cuartos", "Lalox", "Ariaxer", "Lalox", "Ariaxer"],
+  [846, "26/12", "FFA", "cuartos", "EIDP", "DarnBless", "EIDP", "DarnBless"],
+  [846, "26/12", "FFA", "cuartos", "Deuxs", "Keider", "Deuxs", "Keider"],
+  [846, "26/12", "FFA", "semifinales", "EIDP", "Soulb", "EIDP", "Soulb"],
+  [846, "26/12", "FFA", "semifinales", "Lalox", "Deuxs", "Lalox", "Deuxs"],
+  [846, "26/12", "FFA", "final", "EIDP", "Lalox", "EIDP", "Lalox"]
  ]
 }

@@ -24177,7 +24177,7 @@
    "Vandu": 35
   },
   "fecha": "20/10",
-  "firma": "e0dd326941acf07c",
+  "firma": "e9f4f8de71461808",
   "msg": "1564147704035151906",
   "nombre": "RAP SIN GROSERIAS 2",
   "num": 522,
@@ -24323,7 +24323,7 @@
    "Vilca": 1
   },
   "fecha": "21/10",
-  "firma": "3ca60f4bc6e686a9",
+  "firma": "270527a89c1a0ee8",
   "msg": "1564147707952758815",
   "nombre": "- RED BULL TORNEO DE PLAZAS 2026 -",
   "num": 523,
@@ -56861,7 +56861,7 @@
    "Xubaru": 14
   },
   "fecha": "22/11",
-  "firma": "ef4298b4edc3bc35",
+  "firma": "eee8ce769f1a6ba7",
   "msg": "1574226556270936128",
   "nombre": "INICIO DEL FIN VOL.1",
   "num": 677,
@@ -85921,6 +85921,369 @@
     "Rojax",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "846": {
+  "antes": {
+   "Ariaxer": [
+    79,
+    97,
+    false
+   ],
+   "Benshi": [
+    1037,
+    1035,
+    true
+   ],
+   "Brix": [
+    214,
+    405,
+    false
+   ],
+   "DarnBless": [
+    76,
+    92,
+    false
+   ],
+   "Deuxs": [
+    327,
+    94,
+    true
+   ],
+   "EIDP": [
+    60,
+    70,
+    false
+   ],
+   "Erian": [
+    5,
+    5,
+    false
+   ],
+   "Eric": [
+    547,
+    461,
+    true
+   ],
+   "Gus": [
+    84,
+    106,
+    false
+   ],
+   "Julda": [
+    66,
+    79,
+    false
+   ],
+   "Karma": [
+    179,
+    301,
+    false
+   ],
+   "Keider": [
+    52,
+    59,
+    false
+   ],
+   "Lalox": [
+    125,
+    168,
+    false
+   ],
+   "MCO": [
+    4,
+    4,
+    false
+   ],
+   "Marcos": [
+    44,
+    46,
+    false
+   ],
+   "Monet": [
+    325,
+    86,
+    true
+   ],
+   "NC": [
+    30,
+    30,
+    false
+   ],
+   "Prosu": [
+    61,
+    72,
+    false
+   ],
+   "Soulb": [
+    22,
+    22,
+    false
+   ],
+   "Xplicit": [
+    144,
+    209,
+    false
+   ],
+   "nueve7": [
+    236,
+    508,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Soulb",
+    "Gus",
+    "Soulb"
+   ],
+   [
+    "Lalox",
+    "Marcos",
+    "Lalox"
+   ],
+   [
+    "DarnBless",
+    "Xplicit",
+    "DarnBless"
+   ],
+   [
+    "Keider",
+    "NC",
+    "Keider"
+   ],
+   [
+    "3bna🇦🇷",
+    "Prosu",
+    "3bna🇦🇷"
+   ],
+   [
+    "Ariaxer",
+    "nueve7",
+    "Ariaxer"
+   ],
+   [
+    "EIDP",
+    "Julda",
+    "EIDP"
+   ],
+   [
+    "Deuxs",
+    "Brix",
+    "Deuxs"
+   ],
+   [
+    "Deuxs",
+    "Monet",
+    "Deuxs"
+   ],
+   [
+    "Deuxs",
+    "MCO",
+    "Deuxs"
+   ],
+   [
+    "Deuxs",
+    "Erian",
+    "Deuxs"
+   ],
+   [
+    "Deuxs",
+    "Benshi",
+    "Deuxs"
+   ],
+   [
+    "Deuxs",
+    "Eric, Karma",
+    "Deuxs"
+   ],
+   [
+    "Soulb",
+    "3bna🇦🇷",
+    "Soulb"
+   ],
+   [
+    "Lalox",
+    "Ariaxer",
+    "Lalox"
+   ],
+   [
+    "EIDP",
+    "DarnBless",
+    "EIDP"
+   ],
+   [
+    "Deuxs",
+    "Keider",
+    "Deuxs"
+   ],
+   [
+    "EIDP",
+    "Soulb",
+    "EIDP"
+   ],
+   [
+    "Lalox",
+    "Deuxs",
+    "Lalox"
+   ],
+   [
+    "EIDP",
+    "Lalox",
+    "EIDP"
+   ],
+   [
+    "Deuxs",
+    "Soulb",
+    "Deuxs"
+   ]
+  ],
+  "ev_antes": {
+   "Ariaxer": 26,
+   "Benshi": 1,
+   "Brix": 3,
+   "DarnBless": 48,
+   "Deuxs": 19,
+   "EIDP": 24,
+   "Erian": 93,
+   "Eric": 2,
+   "Gus": 25,
+   "Julda": 25,
+   "Karma": 5,
+   "Keider": 33,
+   "Lalox": 8,
+   "MCO": 83,
+   "Marcos": 38,
+   "Monet": 24,
+   "NC": 74,
+   "Prosu": 17,
+   "Soulb": 58,
+   "Xplicit": 11,
+   "nueve7": 3
+  },
+  "fecha": "26/12",
+  "noche": true,
+  "nombre": "__ Hades __",
+  "num": 846,
+  "participantes": 21,
+  "sello": {
+   "EIDP": ""
+  },
+  "sv": "FFA",
+  "t": "2026-12-27T00:54:58Z",
+  "tabla": [
+   [
+    "EIDP",
+    "Campeón",
+    10000
+   ],
+   [
+    "Lalox",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Deuxs",
+    "Tercero",
+    6000
+   ],
+   [
+    "Soulb",
+    "Cuarto",
+    4500
+   ],
+   [
+    "Gus",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Xplicit",
+    "Cuartos",
+    2500
+   ],
+   [
+    "NC",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Prosu",
+    "Cuartos",
+    2500
+   ],
+   [
+    "nueve7",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Brix",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Monet",
+    "Cuartos",
+    2500
+   ],
+   [
+    "MCO",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Erian",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Benshi",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Eric",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Karma",
+    "Cuartos",
+    1250
+   ],
+   [
+    "3bna🇦🇷",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Ariaxer",
+    "Cuartos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Cuartos",
+    1250
+   ],
+   [
+    "Keider",
+    "Cuartos",
+    1250
    ]
   ],
   "v": 2

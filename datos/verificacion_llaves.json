@@ -58,6 +58,9 @@
    "min": 74,
    "v": 1
   },
+  "(sin titulo)|FFA|26/12": {
+   "v": 1
+  },
   "(sin titulo)|FRZ|18/12": {
    "min": 89,
    "v": 1
@@ -1721,7 +1724,7 @@
    "v": 1
   },
   "__ Hades __|FFA|26/12": {
-   "min": 82,
+   "min": 113,
    "v": 1
   },
   "__ Inserte Nombre de la Compe __|FFA|14/10": {

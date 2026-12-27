@@ -130,5 +130,6 @@
  "842": {"id": "206800559372632064", "n": "ivan", "u": "ivandevil", "bot": 0, "rol": ["organizador"], "msg": "1586199807964483646"},
  "843": {"id": "1574183742329852005", "n": "nc", "u": "nc02467", "bot": 0, "rol": ["organizador", "staff"], "msg": "1586221106581471244"},
  "844": {"id": "1577016388894064833", "n": "Nobucito", "u": "nobucito.", "bot": 0, "rol": ["staff"], "msg": "1584270058765684817"},
- "845": {"id": "962438373295923280", "n": "the amazing shogun", "u": "uvesr18", "bot": 0, "rol": ["host", "organizador", "staff"], "msg": "1586461064604811396"}
+ "845": {"id": "962438373295923280", "n": "the amazing shogun", "u": "uvesr18", "bot": 0, "rol": ["host", "organizador", "staff"], "msg": "1586461064604811396"},
+ "846": {"id": "1345962362615894027", "n": "Kravitz", "u": "thekravitz777", "bot": 0, "rol": ["host", "jurado", "organizador", "staff"], "msg": "1586518789485367502"}
 }

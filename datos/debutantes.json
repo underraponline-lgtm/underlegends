@@ -51,6 +51,18 @@
    "vence": "2026-12-09T02:56:28+00:00",
    "vencido": true
   },
+  "3bna": {
+   "chat": "2026-12-26",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T22:59:15+00:00",
+   "did": "",
+   "evento": "Hades",
+   "n": 846,
+   "sv": "FFA",
+   "vence": "2027-01-02T22:59:15+00:00",
+   "vencido": false
+  },
   "4'C": {
    "avisado": "2026-11-13",
    "chat": "2026-11-13",
@@ -3854,7 +3866,7 @@
    "n": 827,
    "sv": "FFA",
    "vence": "2026-12-27T00:49:05+00:00",
-   "vencido": false
+   "vencido": true
   },
   "NAVAS": {
    "avisado": "2026-11-12",
