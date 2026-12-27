@@ -226,7 +226,8 @@
 "t": "2026-12-25T22:24:06Z",
 "sv": "DRA",
 "quien": [
-"Adriagner"
+"Adriagner",
+"EIDP"
 ],
 "url": "https://www.youtube.com/watch?v=qE7c3LhY6rI",
 "plat": "yt",
@@ -949,7 +950,8 @@
 "t": "2026-12-16T00:24:05Z",
 "sv": "DRA",
 "quien": [
-"Jobaking"
+"Jobaking",
+"EIDP"
 ],
 "url": "https://www.youtube.com/watch?v=IlQp20nHneU",
 "plat": "yt",
@@ -2002,6 +2004,22 @@
 "img": "https://i.ytimg.com/vi/3UuGupgQ20s/hqdefault.jpg"
 },
 {
+"id": "v-MKCXxPJMQfg",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-02T17:58:46Z",
+"sv": "DRA",
+"quien": [
+"EIDP"
+],
+"url": "https://www.youtube.com/watch?v=MKCXxPJMQfg",
+"plat": "yt",
+"vid": "MKCXxPJMQfg",
+"tit": "EIDP vs Konan · Final · PURISTAS DEL HIP HOP #shorts",
+"de": "",
+"img": "https://i.ytimg.com/vi/MKCXxPJMQfg/hqdefault.jpg"
+},
+{
 "id": "v-tmNgnaoOTw4",
 "o": "liga",
 "por": "socio",
@@ -2146,6 +2164,22 @@
 "tit": "OLAF vs BM | #FMSDISCORD 2026/27 | Jornada 1 - Temporada 17 | Freestyle Zone",
 "de": "",
 "img": "https://i.ytimg.com/vi/BHKKJbVnXyQ/hqdefault.jpg"
+},
+{
+"id": "v-43x5WAkY_0o",
+"o": "liga",
+"por": "socio",
+"t": "2026-11-29T07:05:50Z",
+"sv": "DRA",
+"quien": [
+"EIDP"
+],
+"url": "https://www.youtube.com/watch?v=43x5WAkY_0o",
+"plat": "yt",
+"vid": "43x5WAkY_0o",
+"tit": "EIDP vs crakero · Octavos · PURISTAS DEL HIP HOP #shorts",
+"de": "",
+"img": "https://i.ytimg.com/vi/43x5WAkY_0o/hqdefault.jpg"
 },
 {
 "id": "v-IlbdqMaNpoA",

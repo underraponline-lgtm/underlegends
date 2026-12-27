@@ -8785,7 +8785,7 @@
 "part": 12,
 "campeones": [
 {
-"ev": "NOMBRE COMPETENCIA",
+"ev": "",
 "sv": "DRA",
 "ll": 845,
 "quien": [
@@ -8821,19 +8821,19 @@
 "n": "Brix",
 "k": "",
 "de": 253,
-"a": 213
+"a": 214
 },
 {
 "n": "Paup",
 "k": "",
 "de": 247,
-"a": 214
+"a": 215
 },
 {
 "n": "ONZASS",
 "k": "onzass",
 "de": 81,
-"a": 70
+"a": 71
 }
 ],
 "sorpresas": []
