@@ -820,8 +820,8 @@ function revisarCarta(o, c, d, ahora) {
   o.sql.exec("UPDATE crews SET carta = carta_pend, carta_t = ?, carta_pend = '', carta_pend_t = 0, carta_motivo = '', t = ? WHERE id = ?", ahora, ahora, c.id);
   anotar(o, c.id, 'carta_si', '', 'dueño');
   for (const g of filas(o, 'SELECT k FROM crew_miembros WHERE crew = ? AND pend = 0', c.id)) {
-    if (primera) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 ' + c.nombre + ' estrenó su tarjeta', 'La ganaron entre todos: ya se ve en la página de la crew.', url);
-    else if (lid && g.k === lid.k) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 La tarjeta nueva de ' + c.nombre + ' ya se ve', 'La aprobamos.', url);
+    if (primera) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 ' + c.nombre + ' estrenó su tarjeta', 'La ganaron entre todos: ya tienes la tuya, con tu foto y tu nombre.', url);
+    else if (lid && g.k === lid.k) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 La tarjeta nueva de ' + c.nombre + ' ya se ve', 'La aprobamos: cada quien la tiene con su foto.', url);
   }
   return { ok: true };
 }

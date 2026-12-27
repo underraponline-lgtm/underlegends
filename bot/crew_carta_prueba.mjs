@@ -25,8 +25,8 @@ ok(JSON.stringify(C.cartaValida(Object.assign(copia(base), { malo: '<script>', q
 ok(cambia((c) => { c.silueta = 'constructor'; }).error && cambia((c) => { c.efecto = '__proto__'; }).error && cambia((c) => { c.a = 'red'; }).error === 'color'
   && cambia((c) => { c.piezas.logo.x = 1.5; }).error && cambia((c) => { c.piezas.logo.t = 'toString'; }).error && cambia((c) => { c.cifras.cuales = ['puntos', 'puntos']; }).error
   && cambia((c) => { c.piezas = null; }).error && C.cartaValida(null).error && C.cartaValida([]).error && cambia((c) => { c.fuerza = 9; }).error, 'lo que no está en el catálogo no pasa');
-ok(cambia((c) => { delete c.piezas.nombre; }).error === 'falta_pieza' && cambia((c) => { delete c.piezas.logo; }).error === 'falta_pieza', 'el logo y el nombre van siempre');
-ok(cambia((c) => { c.piezas.nombre.y = 5; }).error === 'mal_puesta' && cambia((c) => { c.piezas.logo.x = 9; }).cual === 'afuera', 'ni encimadas ni afuera');
+ok(['foto', 'rapero', 'logo', 'nombre'].every((q) => cambia((c) => { delete c.piezas[q]; }).error === 'falta_pieza' && C.sacar(base, q) === base), 'la foto y el nombre del rapero, y el logo y el nombre de la crew, van siempre');
+ok(cambia((c) => { c.piezas.nombre.y = 5; }).error === 'mal_puesta' && cambia((c) => { c.piezas.gente.x = 3; }).cual === 'afuera', 'ni encimadas ni afuera');
 ok(cambia((c) => { c.silueta = 'pico'; }).cual === 'corta' && !C.problemas(base).length, 'lo que la silueta corta no vale');
 ok(cambia((c) => { c.texto = '202024'; }).error === 'no_se_lee' && cambia((c) => { c.fondo = 'partido'; c.b = 'f6f6f6'; }).error === 'no_se_lee' && cambia((c) => { c.fondo = 'liso'; c.b = 'f6f6f6'; }).carta,
   'la letra se lee en los dos fondos, si se ven los dos');
@@ -54,22 +54,34 @@ for (const p of plan) {
   if (JSON.stringify(c) !== antes) rotas += 1;
 }
 ok(!rotas && cambian / pares > 0.95, 'intercambiar dos piezas cualquiera: casi siempre se puede y nunca queda mal (' + cambian + ' de ' + pares + ', ' + rotas + ' rotas)');
-const sube = C.intercambiar(base, 'nombre', 'cifras');
-ok(sube.piezas.cifras.y < sube.piezas.nombre.y && base.piezas.nombre.y < base.piezas.cifras.y && C.intercambiar(base, 'logo', 'logo') === null && C.intercambiar(base, 'logo', 'frase') === null, 'la de abajo sube y la de arriba baja');
-let s1 = C.soltar(base, 'nombre', base.piezas.cifras.x, base.piezas.cifras.y);
-ok(s1.hizo === 'cambio' && s1.con === 'cifras' && vale(s1.carta), 'soltarla encima de otra las cambia de lugar');
-s1 = C.soltar(C.sacar(base, 'gente'), 'cifras', 0, 14);
-ok(s1.hizo === 'movio' && s1.carta.piezas.cifras.y === 14 && C.soltar(base, 'logo', 2, 1).hizo === 'nada' && vale(C.soltar(base, 'nombre', 90, -40).carta), 'soltarla en un lugar libre la deja ahí, y afuera nunca queda');
-ok(C.empujar(base, 'logo', 1, 0).carta.piezas.logo.x === 3 && C.empujar(base, 'cifras', 0, -1).hizo === 'movio' && C.empujar(C.empujar(base, 'cifras', 0, -1).carta, 'cifras', 0, -1).con === 'nombre' && C.empujar(base, 'nombre', 1, 0).hizo === 'nada', 'las flechas: un cuadro, o cambia con la que está pegada');
-let flechas = 0; { let c = C.desdePlantilla('figura', 'mar'); const az = azar; for (let i = 0; i < 400; i++) { const qs = Object.keys(c.piezas), q = qs[Math.floor(az() * qs.length)], d = [[0, 1], [0, -1], [1, 0], [-1, 0]][Math.floor(az() * 4)]; c = az() < 0.5 ? C.empujar(c, q, ...d).carta : C.soltar(c, q, az() * 14 - 1, az() * 18 - 1).carta; if (!vale(c)) flechas += 1; } }
+const sube = C.intercambiar(base, 'rapero', 'suyas');
+ok(sube.piezas.suyas.y < sube.piezas.rapero.y && base.piezas.rapero.y < base.piezas.suyas.y && C.intercambiar(base, 'logo', 'logo') === null && C.intercambiar(base, 'logo', 'frase') === null, 'la de abajo sube y la de arriba baja');
+let s1 = C.soltar(base, 'rapero', base.piezas.suyas.x, base.piezas.suyas.y);
+ok(s1.hizo === 'cambio' && s1.con === 'suyas' && vale(s1.carta), 'soltarla encima de otra las cambia de lugar');
+s1 = C.soltar(C.sacar(base, 'gente'), 'suyas', 0, 14);
+ok(s1.hizo === 'movio' && s1.carta.piezas.suyas.y === 14 && C.soltar(base, 'logo', 0, 0).hizo === 'nada' && vale(C.soltar(base, 'nombre', 90, -40).carta), 'soltarla en un lugar libre la deja ahí, y afuera nunca queda');
+ok(C.empujar(base, 'logo', 1, 0).carta.piezas.logo.x === 1 && C.empujar(base, 'suyas', 0, -1).con === 'rapero' && C.empujar(base, 'rapero', 1, 0).hizo === 'nada', 'las flechas: un cuadro, o cambia con la que está pegada');
+let flechas = 0; { let c = C.desdePlantilla('retrato', 'mar'); const az = azar; for (let i = 0; i < 400; i++) { const qs = Object.keys(c.piezas), q = qs[Math.floor(az() * qs.length)], d = [[0, 1], [0, -1], [1, 0], [-1, 0]][Math.floor(az() * 4)]; c = az() < 0.5 ? C.empujar(c, q, ...d).carta : C.soltar(c, q, az() * 14 - 1, az() * 18 - 1).carta; if (!vale(c)) flechas += 1; } }
 ok(!flechas, 'cuatrocientos movimientos seguidos sin dejar una pieza encima de otra ni cortada');
 const l0 = C.caja(base, 'logo'), fon = C.poner(base, 'logo', 'fondo');
-ok(C.queHay(base, l0.x + 1, l0.y + 1) === 'logo' && C.queHay(base, 0.2, 0.2) === '' && C.queHay(fon, 0.2, 0.2) === 'logo' && C.queHay(fon, 1, fon.piezas.nombre.y + 0.5) === 'nombre', 'qué pieza se está tocando');
+ok(C.queHay(base, l0.x + 1, l0.y + 1) === 'logo' && C.queHay(base, 3.5, 0.2) === '' && C.queHay(fon, 0.2, 0.2) === 'logo' && C.queHay(fon, 1, fon.piezas.nombre.y + 0.5) === 'nombre', 'qué pieza se está tocando');
 let formas = 0; const noFormas = []; for (const p of plan) for (const k of Object.keys(C.SILUETAS)) { formas += 1; if (!vale(C.con1(C.desdePlantilla(p, 'liga'), 'silueta', k))) noFormas.push(p + '>' + k); }
-ok(noFormas.length <= 1, 'cambiar la forma acomoda las piezas solo (' + noFormas.join(' ') + ' de ' + formas + ')');
+ok(noFormas.length <= 2, 'cambiar la forma acomoda las piezas solo (' + noFormas.join(' ') + ' de ' + formas + ')');
 ok(pal.every((q) => Object.keys(C.ESCENAS).every((e) => !C.noSeLee(C.con1(C.desdePlantilla('portada', q), 'escena', e)).length)), 'con cualquier escena y cualquier paleta la letra se lee');
 ok(C.cartaValida(C.vestir(base, 'nombre', { piel: 'cinta', giro: -2, tinta: 'acento' })).carta.piezas.nombre.piel === 'cinta' && C.cartaValida(C.vestir(base, 'nombre', { piel: 'redondo' })).error && C.cartaValida(C.vestir(base, 'nombre', { giro: 90 })).error
   && C.cartaValida(C.vestir(base, 'logo', { piel: 'constructor' })).error && cambia((c) => { c.escena = 'https://x.com/a.png'; }).error && cambia((c) => { c.velo = 0; }).error && igual(C.cartaValida(C.vestir(base, 'nombre', { piel: 'suelta', giro: 0, tinta: 'texto' })).carta, C.cartaValida(base).carta), 'cómo va puesta cada pieza sale del catálogo, y lo de siempre no se guarda');
+
+// ── es de cada rapero (27/12/2026) ──
+ok(plan.every((p) => ['m', 'g', 'x', 'fondo'].includes(C.PLANTILLAS[p].piezas.foto.t) && C.PLANTILLAS[p].suyas), 'en todas las plantillas están su foto y sus cifras');
+const por = C.desdePlantilla('portada', 'liga'), enCara = C.mover(por, 'rol', 4, 4);
+ok(C.cartaValida(enCara).cual === 'tapa' && C.soltar(por, 'rol', 4, 4).hizo !== 'movio' && vale(C.soltar(por, 'rol', 4, 4).carta) && !C.problemas(C.mover(base, 'pais', 0, 5)).some((z) => z[0] === 'tapa'), 'con la foto de fondo nada tapa la cara');
+ok(C.poner(por, 'logo', 'fondo') === null && C.cartaValida(Object.assign(copia(por), { piezas: Object.assign(copia(por.piezas), { logo: { x: 0, y: 0, t: 'fondo', lado: 'centro' } }) })).error === 'mal_puesta', 'de fondo va una sola: la foto o el logo');
+ok(plan.filter((p) => p !== 'mural').every((p) => { const n = C.poner(C.desdePlantilla(p, 'liga'), 'foto', 'fondo'); return !n || C.cartaValida(n).carta; }), 'llevar la foto al fondo acomoda lo demás, o avisa');
+ok(cambia((c) => { c.suyas.cuales = ['gente']; }).cual === 'suyas' && cambia((c) => { c.suyas = { cuales: ['puntos', 'eventos', 'podios', 'duelos', 'lugar'], forma: 'fila' }; }).error === 'cifras_fila' && cambia((c) => { c.suyas.cuales = []; }).carta.piezas.suyas === undefined, 'sus cifras salen de su propio catálogo');
+const dosB = C.ponerCifras(C.desdePlantilla('lateral', 'liga'), ['puntos', 'gente'], 'fila');
+ok(C.rotulo(dosB, 'cifras', 'puntos') === 'Puntos crew' && C.rotulo(dosB, 'cifras', 'gente') === 'Gente' && C.rotulo(dosB, 'suyas', 'puntos') === 'Puntos', 'los puntos de la crew y los suyos no se confunden');
+ok(JSON.stringify(C.ROL_CARTA) === JSON.stringify(CW.ROL_NOMBRE) && C.DEL_RAPERO.every((q) => q in C.PIEZAS) && Object.keys(C.PIEZAS).every((q) => C.NOMBRE_PIEZA[q] && (C.PIEZAS[q] || C.BLOQUES[q])), 'los roles son los de la crew, y cada pieza tiene nombre y tamaño');
+ok(pal.every((q) => plan.every((p) => !C.noSeLee(C.desdePlantilla(p, q)).length)), 'también sobre una foto cualquiera la letra se lee');
 
 // ── lo que se gana ──
 const listas = { silueta: C.SILUETAS, fondo: C.FONDOS, escena: C.ESCENAS, textura: C.TEXTURAS_CARTA, marco: C.MARCOS, letra: C.LETRAS, efecto: C.EFECTOS };

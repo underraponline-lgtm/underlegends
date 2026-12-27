@@ -5,7 +5,7 @@
 // ✋ CÓMO SE MUEVE: tocar una pieza la elige; arrastrarla la mueve, y si se suelta encima de otra, cambian de lugar. Sin
 // arrastrar también se puede: «Cambiar de lugar» y se toca la otra, o las flechas. Con el teclado, Tab y las flechas.
 import { useRef, useState } from 'react';
-import { CartaCrew, useCarta } from './crewcarta.jsx';
+import { CartaCrew, liderDe, useCarta } from './crewcarta.jsx';
 import * as C from '../../bot/crew_carta.js';
 
 const pct = (c) => { const r = C.enPixeles(c); return { left: (r.x * 100) / C.ANCHO + '%', top: (r.y * 100) / C.ALTO + '%', width: (r.w * 100) / C.ANCHO + '%', height: (r.h * 100) / C.ALTO + '%' }; };
@@ -66,7 +66,7 @@ export function Pieza({ ed }) {
       {tallas.length > 1 ? <Fichas de={Object.fromEntries(tallas.map((t) => [t, TALLAS[t]]))} es={p.t} al={(t) => ed.poner(q, t)} /> : null}
       {fondo ? null : <Fichas de={LADOS} es={p.lado} al={(l) => ed.alinear(q, l)} />}
       {fondo || Object.keys(C.pielesDe(q)).length < 2 ? null : <Fichas de={C.pielesDe(q)} es={p.piel || 'suelta'} al={(piel) => ed.vestir(q, { piel })} />}
-      {q === 'logo' || q === 'tier' ? null : <Fichas de={{ texto: 'Color de letra', acento: 'Color de acento' }} es={p.tinta || C.tintaDe(q)} al={(tinta) => ed.vestir(q, { tinta })} />}
+      {['logo', 'tier', 'foto', 'pais'].includes(q) ? null : <Fichas de={{ texto: 'Color de letra', acento: 'Color de acento' }} es={p.tinta || C.tintaDe(q)} al={(tinta) => ed.vestir(q, { tinta })} />}
       <div className="ct-fila">
         {fondo ? null : <button type="button" onClick={() => ed.vestir(q, { giro: C.GIROS[(C.GIROS.indexOf(p.giro || 0) + 1) % C.GIROS.length] })}>{'Inclinar' + (p.giro ? ' (' + p.giro + '°)' : '')}</button>}
         {C.OBLIGATORIAS.includes(q) ? null : <button type="button" onClick={() => ed.sacar(q)}>Sacar</button>}
@@ -85,12 +85,14 @@ const COLORES = { a: 'Fondo', b: 'Segundo fondo', texto: 'Letra', acento: 'Acent
 const PESTANAS = { plantillas: 'Para empezar', piezas: 'Piezas', silueta: 'Forma', escena: 'Escena', fondo: 'Fondo', textura: 'Textura', marco: 'Marco', letra: 'Letra', color: 'Colores', efecto: 'Efecto' };
 const NIVEL = { 1: 'Suave', 2: 'Medio', 3: 'Fuerte' };
 
-export function TallerCrew({ inicial, meritos, datos, alMandar }) {
-  const ed = useCarta(inicial, meritos), [pes, ponPes] = useState('plantillas');
-  const { carta } = ed, cs = carta.cifras;
+/** `datos`: lo que pide `<CartaCrew>`, sin `de`: acá se elige con quién se mira, porque el modelo es de todos. */
+export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar }) {
+  const ed = useCarta(inicial, meritos), [pes, ponPes] = useState('plantillas'), [quien, ponQuien] = useState('');
+  const { carta } = ed, { v } = datosCrew, de = v.ks.includes(quien) ? quien : liderDe(v) || v.ks[0], datos = { ...datosCrew, de };
   return (
     <div className="ct">
       <div className="ct-mesa">
+        <label className="ct-quien">Así le queda a <select value={de} onChange={(e) => ponQuien(e.target.value)}>{v.ks.map((k) => <option key={k} value={k}>{(v.filas.find((f) => f.k === k) || {}).n || k}</option>)}</select></label>
         <Lienzo ed={ed} datos={datos} />
         <p className="ct-aviso" role="status">{ed.aviso || (ed.noSeLee.length ? 'Con esos colores la letra no se lee' : ed.cerradas.length ? 'Puedes probarlo. Para mandarla falta ganar: ' + ed.cerradas.map(([l, k]) => C.opciones(l, meritos).find((o) => o.k === k).nombre).join(', ') : '')}</p>
         <div className="ct-fila" style={{ justifyContent: 'center' }}>
@@ -104,9 +106,9 @@ export function TallerCrew({ inicial, meritos, datos, alMandar }) {
         {pes === 'plantillas' ? <div className="ct-ops">{Object.keys(C.PLANTILLAS).map((k) => { const col = Object.keys(C.PALETAS).find((x) => C.PALETAS[x].join() === [carta.a, carta.b, carta.texto, carta.acento, carta.cmarco].join()) || 'liga'; const c = C.desdePlantilla(k, col);
           return <button type="button" className="ct-op" key={k} onClick={() => ed.plantilla(k, col)}><CartaCrew {...datos} carta={c} quieta />{C.PLANTILLAS[k].nombre}</button>; })}</div> : null}
         {pes === 'piezas' ? <>
-          <section><h2 className="ct-tit">Qué lleva</h2><div className="ct-fila">{Object.keys(C.PIEZAS).filter((q) => !C.OBLIGATORIAS.includes(q) && q !== 'cifras' && q !== 'frase').map((q) => <button type="button" key={q} aria-pressed={!!carta.piezas[q]} onClick={() => { if (carta.piezas[q]) ed.sacar(q); else if (ed.poner(q)) ed.elegir(q); }}>{C.NOMBRE_PIEZA[q]}</button>)}</div></section>
-          <section><h2 className="ct-tit">Las cifras</h2><div className="ct-fila">{Object.keys(C.CIFRAS).map((k) => <button type="button" key={k} title={C.CIFRAS[k][1]} aria-pressed={cs.cuales.includes(k)} onClick={() => ed.cifras(cs.cuales.includes(k) ? cs.cuales.filter((x) => x !== k) : cs.cuales.concat(k), cs.forma)}>{C.CIFRAS[k][0]}</button>)}</div>
-            <div style={{ marginTop: 12 }}><Fichas de={{ fila: 'En fila', columna: 'En columna', grilla: 'De a dos' }} es={cs.forma} al={(f) => ed.cifras(cs.cuales, f)} /></div></section>
+          {[['Del rapero', (q) => C.DEL_RAPERO.includes(q)], ['De la crew', (q) => !C.DEL_RAPERO.includes(q)]].map(([tit, va]) => <section key={tit}><h2 className="ct-tit">{tit}</h2><div className="ct-fila">{Object.keys(C.PIEZAS).filter((q) => va(q) && !C.OBLIGATORIAS.includes(q) && !C.BLOQUES[q] && q !== 'frase').map((q) => <button type="button" key={q} aria-pressed={!!carta.piezas[q]} onClick={() => { if (carta.piezas[q]) ed.sacar(q); else if (ed.poner(q)) ed.elegir(q); }}>{C.NOMBRE_PIEZA[q]}</button>)}</div></section>)}
+          {['suyas', 'cifras'].map((que) => { const cs = carta[que], cat = C.BLOQUES[que]; return <section key={que}><h2 className="ct-tit">{que === 'suyas' ? 'Sus cifras' : 'Las cifras de la crew'}</h2><div className="ct-fila">{Object.keys(cat).map((k) => <button type="button" key={k} title={cat[k][1]} aria-pressed={cs.cuales.includes(k)} onClick={() => ed.cifras(cs.cuales.includes(k) ? cs.cuales.filter((x) => x !== k) : cs.cuales.concat(k), cs.forma, que)}>{cat[k][0]}</button>)}</div>
+            {cs.cuales.length ? <div style={{ marginTop: 12 }}><Fichas de={{ fila: 'En fila', columna: 'En columna', grilla: 'De a dos' }} es={cs.forma} al={(f) => ed.cifras(cs.cuales, f, que)} /></div> : null}</section>; })}
           <section><h2 className="ct-tit">Una frase</h2><input className="ct-frase" aria-label="La frase de la crew" maxLength={C.FRASE_MAX} defaultValue={carta.frase} placeholder="Del barrio pa’l mundo" onBlur={(e) => { const f = C.fraseCarta(e.target.value); if (f === null || f === carta.frase) return; const c = { ...carta, frase: f }; const n = f && !c.piezas.frase ? C.poner(c, 'frase') : c; ed.cambiar(n || c); }} /></section>
         </> : null}
         {['silueta', 'escena', 'fondo', 'textura', 'marco', 'letra', 'efecto'].includes(pes) ? <Opciones ed={ed} datos={datos} lista={pes} meritos={meritos} /> : null}

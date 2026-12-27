@@ -7,17 +7,38 @@ archivos, que usan igual el bot y la página: **no se copian ni se vuelven a esc
 |---|---|
 | `bot/escudo_piezas.js` | todas las piezas del logo, su dibujo y con qué se gana cada adorno |
 | `bot/crew_carta.js` | todo lo que se elige en la tarjeta, la cuadrícula, qué se gana y la validación |
-| `web/src/crewcarta.jsx` | `CartaCrew` (un dibujo neutro, para cambiar), `cifrasCrew()` y `useCarta()` |
+| `web/src/crewcarta.jsx` | `CartaCrew` (un dibujo neutro, para cambiar), `cifrasCrew()`, `cifrasSuyas()` y `useCarta()` |
 | `web/src/crewtaller.jsx` | **el editor entero, funcionando**: `<TallerCrew>` y sus partes, `<Lienzo>` (la tarjeta con el arrastre resuelto) y `<Pieza>` |
 | `web/src/css/crewtaller.css` | la ropa de ese editor, con los colores y letras del kit; es lo que se cambia |
 | `web/src/escudo.jsx` | `Escudo`, `leerEscudo`, `codigoEscudo`: igual que antes, ahora con las piezas nuevas |
 
 ## La tarjeta
 
+**Es de cada rapero, no de la crew** (Dlx, 27/12/2026: *«que aparezca el perfil del usuario, así como las demás tarjetas… que sea la
+cara del usuario y así demuestra que es participante de la crew»*). El Líder diseña **un modelo** y a cada miembro le sale con su foto,
+su nombre y sus cifras. Lo guardado no nombra a nadie: quién es lo dice `de`. Mostrar a los compañeros es una pieza que el Líder pone o no.
+
+```jsx
+<CartaCrew carta={v.c.carta} de="konan" v={v} cifras={cifrasCrew(v, liga, puesto)} suyas={(k) => cifrasSuyas(v, k, liga, semana)}
+  cara={(k) => url} foto={(escena) => url} tier={{ nombre, color }} puesto={puesto} />
+```
+
+`v` es una crew de `armarCrews()`. `semana` son sus puntos de la semana; sin ese dato, esa cifra no sale. Sin foto (`cara` vacío) va la
+silueta de la Liga. Un dato que la persona no tiene (su letra, su país) no se dibuja. La foto pide el tamaño más grande que haya, y
+nunca se estira.
+
 El Líder elige entre 12 plantillas, 14 paletas (y cinco colores libres), 13 formas, 8 escenas, 16 fondos, textura y su fuerza, 15 marcos,
-9 letras y sus efectos; qué piezas van, su tamaño, su lado, si va suelta, en papel, en bloque, en cinta, subrayada o en caja, su color y su
-inclinación; y **dónde va cada una**: es una cuadrícula de 12 por 16. Las piezas son 13: logo, nombre, sigla, frase, su gente, tier,
-puesto, cifras (16 para elegir, hasta 6), la figura, el Líder, los países, las semanas unidas y desde cuándo.
+9 letras y sus efectos; qué piezas van, su tamaño, su lado, su piel, su color y su inclinación; y **dónde va cada una**: es una cuadrícula
+de 12 por 16.
+
+- **Del rapero**: foto (de fondo o en ocho pieles, una con la forma del logo de la crew), nombre, sus cifras (11 para elegir), rol, rango,
+  país y desde cuándo está.
+- **De la crew**: logo, nombre, sigla, frase, sus cifras (16 para elegir), tier, puesto, semanas unidas, países, fundación, la figura, el
+  Líder y los compañeros.
+
+La foto y el nombre del rapero, y el logo y el nombre de la crew, van siempre. Con la foto de fondo, nada puede tapar la cara. Si van las
+dos piezas de cifras, lo que se repite dice «Puntos crew». A las crews que la Liga pasó el 19/10/2026 no se les sabe la fecha de su gente,
+así que ahí no sale ni «desde cuándo está» ni la fundación.
 
 **El idioma es el de la página de Crews del remake**: las mismas escenas (las claves son las de las portadas, sin el `ia-`), Archivo
 condensada, el logo en círculo con aro grueso, placas de papel y de cinta. La foto de cada escena la trae la página: `foto={(cual) => url}`.
@@ -25,9 +46,10 @@ Si una escena nueva entra, va con su parte más clara medida (`ESCENAS`): con es
 
 ### Elegir, mover e intercambiar
 
+- **«Así le queda a»**: el Líder mira el modelo con cualquiera de su crew, porque es de todos.
 - **Tocar** una pieza la elige. **Arrastrarla** la mueve; soltada encima de otra, **cambian de lugar**, y lo del medio se corre lo justo.
 - **Sin arrastrar** se puede todo: «Cambiar de lugar con otra» y se toca la segunda, o las flechas. Con teclado, Tab y las flechas.
-- Cambiar la forma acomoda las piezas sola. Nunca queda una encima de otra ni cortada.
+- Cambiar la forma acomoda las piezas sola. Nunca queda una encima de otra, ni cortada, ni tapando la cara.
 
 `useCarta(inicial, mia.meritos)` lo resuelve: `carta`, `elegida`, `tocar`, `cambiando`, `pedirCambio`, `soltar`, `empujar`, `intercambiar`,
 `poner`, `sacar`, `alinear`, `vestir`, `cifras`, `cambiar`, `ponerDe`, `plantilla`, `alAzar`, `deshacer`, `rehacer`, `aviso` (lo que pasó, en
@@ -59,8 +81,8 @@ y no se pierden al bajar. La cinta es de todas.
 
 ## Lo que decide el remake
 
-El estilo final de cada cosa y del editor; dónde se ve la tarjeta (la página
-de la crew, el ranking) y si se descarga como imagen. En una lista larga, `quieta` apaga los efectos.
+El estilo final de cada cosa y del editor; dónde ve cada uno la suya (su perfil, la página de tarjetas, la página de la crew) y si se
+descarga como imagen. Va con quien es miembro: al salir de la crew, deja de verse. En una lista larga, `quieta` apaga los efectos.
 
 ## Al publicar
 
