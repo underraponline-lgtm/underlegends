@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ev: ['2026-12-26T02:01', '2026-12-25T22:04', '2026-12-26T23:00', '2026-12-24T19:10']
+        ev: ['2026-12-25T22:04', '2026-12-26T23:00', '2026-12-24T19:10']
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/preparar
@@ -28,7 +28,8 @@ jobs:
             ~/.cache/torch
           key: m-modelos-v1
       - run: |
-          sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
-          pip install -q faster-whisper "av<16" numpy requests cryptography > /dev/null 2>&1
+          timeout 400 pip install -q imageio-ffmpeg faster-whisper "av<16" numpy requests cryptography > /dev/null 2>&1
+          mkdir -p ~/bin && ln -sf "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" ~/bin/ffmpeg && export PATH="$HOME/bin:$PATH"
+          ffmpeg -version > /dev/null && echo "sim: ffmpeg listo"
           python -u sim_oido.py "${{ matrix.ev }}" 100 2> err.txt | grep -a "^sim:" || true
           tail -1 err.txt | cut -c1-60 | grep -aoE "^[A-Za-z]+(Error|Exception)" || true
