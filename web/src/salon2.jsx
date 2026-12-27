@@ -494,7 +494,8 @@ function Estante({ liga }) {
   const [tem, comp] = primeros(liga);
   if (!tem && !comp) return null;
   const fin = String((liga.d.fase || {}).termina || '');
-  const cuando = fin ? 'se define el ' + Number(fin.slice(8, 10)) + '/' + Number(fin.slice(5, 7)) : 'al cierre';
+  // 🌙 pasado el cierre ya no «se define» ni nadie «va»: quedó
+  const cuando = fin ? (liga.pre ? 'cerró el ' : 'se define el ') + Number(fin.slice(8, 10)) + '/' + Number(fin.slice(5, 7)) : 'al cierre';
   return (
     <div className="sd-estante">
       <span className="sd-est-t">Campeón de la {tempDe(liga)} · {cuando}</span>
@@ -502,7 +503,7 @@ function Estante({ liga }) {
         {[['#1 de la Temporada', tem, '#/ranking/temporada'], ['#1 del Competitivo', comp, '#/ranking/competitivo']].map(([q, f, href]) => (f ? (
           <figure key={q}>
             <Carta liga={liga} k={f.k} cual="temporada" cls="sd-est-ct" nombre={f.n} />
-            <figcaption><a href={href}>{q} · va primero</a><a href={'#/r/' + encodeURIComponent(f.k)}><b>{limpio(f.n)}</b></a></figcaption>
+            <figcaption><a href={href}>{q} · {liga.pre ? 'terminó primero' : 'va primero'}</a><a href={'#/r/' + encodeURIComponent(f.k)}><b>{limpio(f.n)}</b></a></figcaption>
           </figure>
         ) : null))}
       </div>

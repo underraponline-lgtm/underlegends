@@ -77,6 +77,10 @@ for (const t of U.TODOS) for (const e of t.ej) {
   const x = U.entender(ix, e, liga);
   if (t.nose ? x.tipo === 'si' : x.tipo === 'si' ? x.ids[0] !== t.id : !x.ids.includes(t.id)) falla('el ejemplo «' + e + '» de «' + t.id + '» da ' + x.tipo + ' ' + x.ids.join(', '));
 }
+// 🌙 con la temporada cerrada, «¿cuándo termina?» no puede seguir diciendo que cierra
+const pre = { ...liga, pre: true };
+if (!/cierra el 3 de enero/.test(U.responder('fin_temporada', liga, '').x) || !/cerró el 3 de enero.*vuelve con/.test(U.responder('fin_temporada', pre, '').x))
+  falla('«¿cuándo termina la temporada?» no distingue la pretemporada: ' + U.responder('fin_temporada', pre, '').x);
 // el próximo evento, con y sin algo anunciado
 const con = { ...liga, d: { ...liga.d, calendario: [{ n: 'Copa de Prueba', sv: 'FFA', t: '2026-12-22T22:00:00Z' }, { n: 'Ya pasó', sv: 'FFA', t: '2026-12-22T10:00:00Z' }] } };
 const prox = U.responder('cuando', con, '');
