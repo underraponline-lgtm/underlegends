@@ -1,4 +1,7 @@
-# La tarjeta de crew y el creador de logos: el encargo para el remake
+# La tarjeta de crew y el creador de logos
+
+> **Desde el 27/12/2026 la tarjeta entera es del chat de Crews**, también su estilo, el editor, el selector del Inventario y `/card`
+> (Dlx, al remake: «la idea es que crews se encargue de todo eso, no tú»). Al remake se le avisa lo que toque a la página nueva.
 
 La función está hecha en la rama `claude/crews-para-ti`. Falta cómo se ve y cómo se usa en la página. Las reglas viven en dos
 archivos, que usan igual el bot y la página: **no se copian ni se vuelven a escribir en la interfaz**.
@@ -7,7 +10,7 @@ archivos, que usan igual el bot y la página: **no se copian ni se vuelven a esc
 |---|---|
 | `bot/escudo_piezas.js` | todas las piezas del logo, su dibujo y con qué se gana cada adorno |
 | `bot/crew_carta.js` | todo lo que se elige en la tarjeta, la cuadrícula, qué se gana y la validación |
-| `web/src/crewcarta.jsx` | `CartaCrew` (un dibujo neutro, para cambiar), `cifrasCrew()`, `cifrasSuyas()` y `useCarta()` |
+| `web/src/crewcarta.jsx` | `CartaCrew` (el dibujo), `cifrasCrew()`, `cifrasSuyas()` y `useCarta()` |
 | `web/src/crewtaller.jsx` | **el editor entero, funcionando**: `<TallerCrew>` y sus partes, `<Lienzo>` (la tarjeta con el arrastre resuelto) y `<Pieza>` |
 | `web/src/css/crewtaller.css` | la ropa de ese editor, con los colores y letras del kit; es lo que se cambia |
 | `web/src/escudo.jsx` | `Escudo`, `leerEscudo`, `codigoEscudo`: igual que antes, ahora con las piezas nuevas |
@@ -35,11 +38,11 @@ su nombre y sus cifras. Lo guardado no nombra a nadie: quién es lo dice `de`. M
 silueta de la Liga. Un dato que la persona no tiene (su letra, su país) no se dibuja. La foto pide el tamaño más grande que haya, y
 nunca se estira.
 
-El Líder elige entre 12 plantillas, 14 paletas (y cinco colores libres), 13 formas, 8 escenas, 16 fondos, textura y su fuerza, 15 marcos,
-9 letras y sus efectos; qué piezas van, su tamaño, su lado, su piel, su color y su inclinación; y **dónde va cada una**: es una cuadrícula
+El Líder elige entre 15 plantillas, 14 paletas (y cinco colores libres), 15 formas, 8 escenas, 17 fondos, textura y su fuerza, 18 marcos,
+11 letras y sus efectos; qué piezas van, su tamaño, su lado, su piel, su color y su inclinación; y **dónde va cada una**: es una cuadrícula
 de 12 por 16.
 
-- **Del rapero**: su OVR, foto (de fondo o en ocho pieles, una con la forma del logo de la crew), nombre, sus cifras (las seis de la Temporada y hasta dos más de otras 8), rol, rango,
+- **Del rapero**: su OVR, foto (de fondo o en nueve pieles, una con la forma del logo de la crew), nombre, sus cifras (las seis de la Temporada y hasta dos más de otras 8), rol, rango,
   país y desde cuándo está.
 - **De la crew**: logo, nombre, sigla, frase, sus cifras (16 para elegir), tier, puesto, semanas unidas, países, fundación, la figura, el
   Líder y los compañeros.
@@ -88,10 +91,18 @@ Las formas, símbolos, divisiones y bordes nuevos aparecen solos en el creador d
 segundo símbolo, tamaño, giro, espejo, posición, relieve y adorno (`EXTRAS`). Los adornos se ganan (`ABRE_ADORNO`, `adornoCerrado()`)
 y no se pierden al bajar. La cinta es de todas.
 
-## Lo que decide el remake
+## Lo que falta
 
-El estilo final de cada cosa y del editor. En el perfil va en el lugar de la Temporada, si la persona la eligió. Falta que Dlx diga si
-`/card` también muestra la edición; la imagen de cada una (WebP a R2, con su sello) la hace el chat de Crews. Va con quien es miembro: al salir de la crew, deja de verse. En una lista larga, `quieta` apaga los efectos.
+El selector del Inventario. En el perfil va en el lugar de la Temporada, si la persona la eligió, y `/card` muestra la misma; la imagen de cada una (WebP a R2, con su sello) la hace el chat de Crews. Va con quien es miembro: al salir de la crew, deja de verse. En una lista larga, `quieta` apaga los efectos.
+
+## Las tres que dibujó el remake (27/12/2026)
+
+`tribuna` (una tela colgada, con el nombre de la crew de costado), `hola` (la etiqueta «Hola, soy de…», con el nombre en marcador) y
+`persiana` (el mural en la cortina de un local). Los dibujos traían tres cifras y ningún estilo de juego; acá llevan las seis y el lugar de
+los estilos, y **cada parte se elige suelta**: las formas `tela` y `etiqueta`, el fondo `persiana`, la textura `tela`, los marcos `costura`,
+`pegatina` y `riel`, las letras `llena` (se ensancha hasta ocupar su lugar) y `marcador` (`web/src/marcador.jsx`, un trazo por letra; si a un
+nombre le falta una, va condensado), la placa `pleno` (de lado a lado), la piel `parche`, la pieza `hola` y el nombre de costado (`v`).
+Si una forma no deja lugar para el nombre de costado, `acomodar()` lo acuesta.
 
 ## Al publicar
 

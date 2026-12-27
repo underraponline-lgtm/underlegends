@@ -1,8 +1,8 @@
 // 🃏 LA TARJETA DE CREW EN LA PÁGINA (26/12/2026): el dibujo, las cifras y lo que un editor necesita. Las reglas, las piezas
 // y qué se gana con qué viven en bot/crew_carta.js, el mismo archivo que usa el objeto para validar: acá no hay ni una.
 //
-// ⚠️ EL DIBUJO ES NEUTRO, A PROPÓSITO: sirve para probar que todo lo que se elige se ve. El estilo final es del remake
-// (Dlx: «el estilo eso lo tiene en el otro chat»), que puede cambiar cada `case` de acá sin tocar las reglas.
+// 🎨 Cada cosa que se elige es un `case` de acá: se cambia cómo se ve sin tocar las reglas. La tarjeta entera, también su
+// estilo, es del chat de Crews (Dlx, 27/12/2026: «la idea es que crews se encargue de todo eso»).
 //
 // 🧑 ES DE UN RAPERO: `de` dice de quién (su clave). El modelo es uno por crew y a cada miembro le sale con su foto y sus cifras.
 //
@@ -16,6 +16,7 @@ import { TEXTURAS, TEXTURA_TAM, SIMBOLOS, FORMAS } from '../../bot/escudo_piezas
 import { Escudo, escudoDe } from './escudo.jsx';
 import { siluetaDe } from './sin_foto.js';
 import EST from './estilos_juego.json';
+import { Marcador, puedeMarcador } from './marcador.jsx';
 
 export * from '../../bot/crew_carta.js';
 
@@ -65,8 +66,10 @@ const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'O
 const ANCLA = { izq: 'start', centro: 'middle', der: 'end' };
 /** Cada letra: su ancho (Archivo va de 62 a 125 %) y cuánto mide un signo contra el alto, para que entre siempre. */
 const TIPO = { condensada: ['62%', 0.47], gruesa: ['100%', 0.72], ancha: ['125%', 0.88], angosta: ['78%', 0.56] };
-const tipo = (l) => TIPO[l] || (l === 'sombra' || l === 'doble' ? TIPO.condensada : TIPO.gruesa);
+const tipo = (l) => TIPO[l] || (['sombra', 'doble', 'llena', 'marcador'].includes(l) ? TIPO.condensada : TIPO.gruesa);
 /** Un texto que entra siempre en su caja: se achica hasta entrar (los nombres de crew llegan a 24 letras). */
+/** `llena`: la letra se ensancha hasta ocupar su lugar, entre los dos extremos de Archivo. */
+const estira = (txt, w, fs) => Math.max(62, Math.min(125, 62 + (((w - 16) / (Math.max(1, [...txt].length) * fs) - 0.49) / 0.43) * 63)).toFixed(0) + '%';
 const entra = (txt, w, letra) => (w - 16) / (Math.max(1, [...txt].length) * tipo(letra)[1]);
 function Texto({ r, lado, txt, col, letra = 'gruesa', alto = 0.82, peso = 900, y, tam, som, eco, hondo }) {
   const fs = tam || Math.min(r.h * alto, entra(txt, r.w, letra));
@@ -74,7 +77,7 @@ function Texto({ r, lado, txt, col, letra = 'gruesa', alto = 0.82, peso = 900, y
   const hueco = letra === 'contorno', k = Math.max(1.5, fs * 0.07);
   const t = (n, x2, y2, extra) => <text key={n} x={x2} y={y2} dy="0.35em" textAnchor={ANCLA[lado]} fontSize={fs} fontWeight={peso} fill={col} {...extra}
     fontStyle={letra === 'inclinada' ? 'italic' : undefined} transform={letra === 'inclinada' ? 'translate(' + cy * 0.14 + ' 0) skewX(-8)' : undefined}
-    style={{ fontFamily: 'Archivo,sans-serif', fontStretch: tipo(letra)[0], wordSpacing: '.14em' }}>{txt}</text>;
+    style={{ fontFamily: 'Archivo,sans-serif', fontStretch: letra === 'llena' ? estira(txt, r.w, fs) : tipo(letra)[0], wordSpacing: '.14em' }}>{txt}</text>;
   // las letras variables se dibujan en pedazos que se pisan: el borde va por detrás y el relleno tapa las uniones
   if (hueco) return t(0, x, cy, { fill: hondo || '#030304', stroke: col, strokeWidth: Math.max(2.4, fs * 0.1), strokeLinejoin: 'round', paintOrder: 'stroke' });
   if (letra === 'sombra') return <>{t(1, x + k, cy + k, { fill: som || '#030304' })}{t(0, x, cy)}</>;
@@ -122,9 +125,16 @@ function Fondo({ c, id }) {
     case 'escalera': return <>{lleno(a)}<path d={'M0 ' + H + ' V334 H60 V282 H120 V230 H180 V178 H240 V126 H300 V' + H + ' Z'} fill={b} /></>;
     case 'ondas': return <>{lleno(a)}<path d={[0, 1, 2, 3, 4].map((i) => 'M-10 ' + (62 + i * 88) + ' q40 -34 80 0 t80 0 t80 0 t80 0 v34 q-40 34 -80 0 t-80 0 t-80 0 t-80 0 Z').join(' ')} fill={b} /></>;
     case 'brochazo': return <>{lleno(a)}<path transform={'scale(1 ' + C.ALTO / 420 + ')'} d="M-10 196 L38 176 L120 168 L210 150 L312 138 L304 172 L312 196 L298 226 L310 262 L236 272 L150 288 L64 292 L-10 312 L4 280 L-10 252 L6 226 Z M20 164 L180 134 L176 142 L24 172 Z M120 300 L286 280 L282 288 L124 308 Z" fill={b} /></>;
+    // la cortina pintada: el mural arriba, con las lamas, y abajo lo oscuro del local
+    case 'persiana': return <><defs><clipPath id={id + 'p'}><rect width={W} height={LAMAS} /></clipPath></defs>{lleno(a)}<g clipPath={'url(#' + id + 'p)'}>{Array.from({ length: 8 }, (_, i) => { const p = (g) => [W / 2 + 300 * Math.cos(g), LAMAS / 2 + 300 * Math.sin(g)].join(' '), g = (i * Math.PI) / 4 - 0.2; return <path key={i} d={'M' + W / 2 + ' ' + LAMAS / 2 + ' L' + p(g) + ' L' + p(g + 0.4) + ' Z'} fill={b} />; })}</g></>;
     default: return lleno(a);
   }
 }
+/** Hasta dónde baja la cortina: las cinco primeras filas. */
+const LAMAS = 141;
+/** Las lamas de la cortina, que pasan por encima del logo: así se ve pintado en ella. */
+const Lamas = ({ id }) => <><defs><linearGradient id={id + 'lg'} x1="0" y1="0" x2="0" y2="1">{[[0, '#000', 0.6], [0.09, '#000', 0.6], [0.1, '#fff', 0.3], [0.2, '#fff', 0.12], [0.5, '#000', 0], [1, '#000', 0.36]].map(([o, k, a], i) => <stop key={i} offset={o} stopColor={k} stopOpacity={a} />)}</linearGradient></defs>
+  {Array.from({ length: 6 }, (_, i) => <rect key={i} y={i * (LAMAS / 6)} width={C.ANCHO} height={LAMAS / 6} fill={'url(#' + id + 'lg)'} />)}</>;
 /** La escena: la foto de fondo, con el color de la tarjeta encima como un velo (`VELOS`). Sin foto, sólo el color. */
 function Escena({ c, id, foto, letras }) {
   const url = c.escena !== 'ninguna' && foto ? foto(c.escena) : '';
@@ -135,6 +145,14 @@ function Escena({ c, id, foto, letras }) {
     <mask id={id + 'vm'} maskUnits="userSpaceOnUse" x="0" y="0" width={C.ANCHO} height={C.ALTO}><g filter={'url(#' + id + 'vb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill="#fff" />)}</g></mask>
     <g mask={'url(#' + id + 'vm)'}><g opacity={1 - (1 - C.VELOS[c.velo]) / (1 - C.ASOMA[c.velo])}><Fondo c={c} id={id + 'x'} /></g></g></>;
 }
+/** Los pliegues de la tela: van encima de todo, porque lo que lleva está cosido a ella. */
+function Tela({ c, id }) {
+  if (c.textura !== 'tela') return null;
+  const k = [0, 0.13, 0.2, 0.28][c.fuerza], ps = [0, 0.05, 0.13, 0.19, 0.3, 0.37, 0.46, 0.55, 0.61, 0.72, 0.8, 0.88, 0.95, 1];
+  return <><defs><linearGradient id={id + 'tp'} x1="0" y1="0" x2="1" y2="0.12">{ps.map((o, i) => <stop key={i} offset={o} stopColor={i % 2 ? '#fff' : '#000'} stopOpacity={k * [1, 0.55, 0.8, 0.4, 1, 0.7, 0.5][i % 7]} />)}</linearGradient>
+    <pattern id={id + 'tt'} width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0H1.5V1.5H0ZM1.5 1.5H3V3H1.5Z" fill="#000" /></pattern></defs>
+    <rect width={C.ANCHO} height={C.ALTO} fill={'url(#' + id + 'tp)'} /><rect width={C.ANCHO} height={C.ALTO} fill={'url(#' + id + 'tt)'} opacity={k * 0.6} /></>;
+}
 function Textura({ c, id }) {
   if (!TEXTURAS[c.textura]) return null;
   const t = TEXTURA_TAM[c.textura].split(' '), col = '#' + c.texto;
@@ -142,7 +160,7 @@ function Textura({ c, id }) {
     <path d={TEXTURAS[c.textura]} fill={col} fillRule="evenodd" /></pattern></defs>
     <rect width={C.ANCHO} height={C.ALTO} fill={'url(#' + id + 't)'} opacity={[0, 0.06, 0.12, 0.2][c.fuerza]} /></>;
 }
-function Marco({ c, d }) {
+function Marco({ c, d, id }) {
   const col = '#' + c.cmarco, linea = (w, x) => <path d={d} fill="none" stroke={col} strokeWidth={w} strokeLinejoin="round" {...x} />;
   const dentro = (e) => ({ transform: 'translate(150 ' + C.ALTO / 2 + ') scale(' + e + ' ' + (1 - ((1 - e) * C.ANCHO) / C.ALTO) + ') translate(-150 ' + -C.ALTO / 2 + ')' });
   const pol = C.SILUETAS[c.silueta];
@@ -161,6 +179,10 @@ function Marco({ c, d }) {
     case 'lado': return <rect width="11" height={C.ALTO} fill={col} />;
     case 'cinta': return <>{[[17, 17, -45], [283, 17, 45], [283, C.ALTO - 17, -45], [17, C.ALTO - 17, 45]].map(([x, y, g], i) => <path key={i} transform={'translate(' + x + ' ' + y + ') rotate(' + g + ')'} d="M-52 -9 L-46 -5 L-52 0 L-46 5 L-52 10 H52 L46 5 L52 0 L46 -5 L52 -9 Z" fill={col} />)}</>;
     case 'neon': return <>{linea(20, { opacity: 0.16, ...dentro(0.965) })}{linea(9, { opacity: 0.35, ...dentro(0.965) })}{linea(3, dentro(0.965))}{linea(1, { stroke: '#fff', ...dentro(0.965) })}</>;
+    case 'costura': return <>{linea(1.4, { strokeDasharray: '5 3.4', ...dentro(0.955) })}{[[15, 16], [285, 16], [285, C.ALTO - 16], [15, C.ALTO - 16]].map(([x, y], i) => <g key={i} transform={'translate(' + x + ' ' + y + ')'} fill="none"><circle r="4.6" fill="#0b0c0e" /><circle r="6" stroke="#23262b" strokeWidth="4.6" /><circle r="6" stroke="#c9ccd1" strokeWidth="2.8" /><path d="M-5.6 -2.4A6 6 0 0 1 2 -5.6" stroke="#fff" strokeWidth="1.5" /></g>)}</>;
+    case 'pegatina': return <>{linea(15, { stroke: '#fbfbf9' })}{c.silueta === 'etiqueta' ? <><defs><linearGradient id={id + 'mp'} x1="0" y1="0" x2="1" y2="1"><stop offset="0.1" stopColor="#8f8f8b" /><stop offset="0.32" stopColor="#f4f4f0" /><stop offset="0.6" stopColor="#cfcfca" /></linearGradient></defs>
+      <g transform="translate(300 438) scale(0.66) translate(-300 -438)"><path d="M302 394 L256 440 L260 402 Q261 396 267 396 Z" fill="#000" opacity="0.3" transform="translate(-3 -3)" /><path d="M302 396 L258 440 C263 426 263 414 261 404 C260 399 263 397 268 398 C280 400 292 400 302 396 Z" fill={'url(#' + id + 'mp)'} /></g></> : null}</>;
+    case 'riel': return <><defs><linearGradient id={id + 'mr'}><stop offset="0" stopColor="#3a3d42" /><stop offset="0.35" stopColor="#9a9ea4" /><stop offset="1" stopColor="#26282c" /></linearGradient></defs><rect width="9" height={C.ALTO} fill={'url(#' + id + 'mr)'} /><rect x="291" width="9" height={C.ALTO} fill={'url(#' + id + 'mr)'} /><rect width="300" height="9" fill={'url(#' + id + 'mr)'} /></>;
     default: return linea(8);
   }
 }
@@ -190,6 +212,11 @@ function Efecto({ c, id, logo }) {
 /** La placa de una pieza (`PIELES`): dónde se pinta y de qué color va la letra encima. */
 function placa(c, p, q, r) {
   const tinta = '#' + c[p.tinta || C.tintaDe(q)], ac = '#' + c.acento, piel = p.piel || 'suelta';
+  // de lado a lado: llega a los bordes de la tarjeta, sin sombra, y dos seguidas se ven como una sola
+  if (piel === 'pleno') {
+    const f = p.tinta === 'texto' ? c.texto : c.acento, col = '#' + C.sobre(f), v = p.t === 'v', y0 = v || r.y < 40 ? 0 : r.y, y1 = v || r.y + r.h > 398 ? C.ALTO : r.y + r.h, izq = !v || p.x < 4 ? 0 : r.x, der = !v || p.x + 4 > 8 ? C.ANCHO : r.x + r.w;
+    return { col, ac: col, fondo: <><rect x={izq} y={y0} width={der - izq} height={y1 - y0 + 0.4} fill={'#' + f} />{v ? <path d={'M' + (izq ? izq + 5 : der - 5) + ' 0V438'} stroke={col} strokeWidth="1.3" strokeDasharray="5 3.4" opacity="0.6" /> : null}</> };
+  }
   if (piel === 'papel' || piel === 'bloque' || piel === 'cinta') {
     const f = piel === 'papel' ? 'f6f6f6' : p.tinta === 'texto' ? c.texto : c.acento, x = r.x + 3, y = r.y + 2, w = r.w - 6, h = r.h - 4, n = Math.max(3, Math.round(h / 9)), d = h / n;
     const borde = (de, hacia) => Array.from({ length: n * 2 }, (_, i) => 'l' + (i % 2 ? -hacia : hacia) * 4 + ' ' + (de * d) / 2).join(' ');
@@ -217,8 +244,8 @@ function Foto({ c, p, r, id, url, sil, forma }) {
   }
   if (piel === 'fundida') return <><defs><filter id={id + 'fb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9" /></filter><mask id={m} maskUnits="userSpaceOnUse" x={b.x} y={b.y} width={w} height={h}><rect x={b.x + 14} y={b.y + 12} width={w - 28} height={h - 26} fill="#fff" filter={'url(#' + id + 'fb)'} /></mask></defs><g mask={'url(#' + m + ')'}>{img(b)}</g></>;
   if (piel === 'rasgada') return <><clipPath id={m}><path d={roto({ x: b.x + 5, y: b.y + 5, w: w - 10, h: h - 10 })} /></clipPath><path d={roto(b)} transform="translate(3 4)" fill="#030304" opacity="0.5" /><path d={roto(b)} fill="#f6f6f6" />{img(b, clip)}</>;
-  const e = piel === 'papel' ? 7 : 0, q = piel === 'bloque' ? { x: b.x, y: b.y, w: w - 8, h: h - 8 } : { x: b.x + e, y: b.y + e, w: w - e * 2, h: h - e * 2.6 };
-  return <><clipPath id={m}><rect x={q.x} y={q.y} width={q.w} height={q.h} /></clipPath>{piel === 'papel' ? <><rect x={b.x + 3} y={b.y + 5} width={w} height={h} fill="#030304" opacity="0.5" /><rect x={b.x} y={b.y} width={w} height={h} fill="#f6f6f6" /></> : piel === 'bloque' ? <rect x={b.x + 8} y={b.y + 8} width={w - 8} height={h - 8} fill={url ? ac : '#' + c.texto} /> : null}{img(q, clip)}</>;
+  const e = piel === 'papel' || piel === 'parche' ? 7 : 0, q = piel === 'bloque' ? { x: b.x, y: b.y, w: w - 8, h: h - 8 } : { x: b.x + e, y: b.y + e, w: w - e * 2, h: h - e * (piel === 'parche' ? 2 : 2.6) };
+  return <><clipPath id={m}><rect x={q.x} y={q.y} width={q.w} height={q.h} /></clipPath>{e ? <><rect x={b.x + 3} y={b.y + 5} width={w} height={h} fill="#030304" opacity="0.5" /><rect x={b.x} y={b.y} width={w} height={h} fill="#f6f6f6" /></> : piel === 'bloque' ? <rect x={b.x + 8} y={b.y + 8} width={w - 8} height={h - 8} fill={url ? ac : '#' + c.texto} /> : null}{img(q, clip)}{piel === 'parche' ? <rect x={b.x + 3.4} y={b.y + 3.4} width={w - 6.8} height={h - 6.8} fill="none" stroke="#1b1c1f" strokeWidth="1.1" strokeDasharray="4 2.6" /> : null}</>;
 }
 
 // 🎭 SUS ESTILOS DE JUEGO, donde van en la Temporada (27/12/2026): saliendo por el borde DERECHO, a las mismas alturas y del mismo
@@ -271,6 +298,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   const enCirculo = (borde, w) => <><circle cx={cx + 3} cy={cy + 5} r={R} fill="#030304" opacity="0.5" /><circle cx={cx} cy={cy} r={R} fill={esc ? '#' + esc.a : '#' + c.a} />
     {esc && esc.forma !== 'circulo' ? dib(0.7) : <><clipPath id={id + 'l'}><circle cx={cx} cy={cy} r={R - w / 2} /></clipPath><g clipPath={'url(#' + id + 'l)'}>{dib(esc ? 1.02 : 1)}</g></>}<circle cx={cx} cy={cy} r={R - w / 2} fill="none" stroke={borde} strokeWidth={w} /></>;
   const logo = <g transform={gira(L, rl)}>{piel === 'redondo' ? enCirculo('#030304', Math.max(4, lado * 0.045)) : piel === 'blanco' ? enCirculo('#f6f6f6', Math.max(4, lado * 0.05))
+    : piel === 'parche' ? <><circle cx={cx + 2} cy={cy + 3} r={R} fill="#030304" opacity="0.5" /><circle cx={cx} cy={cy} r={R} fill="#f6f6f3" />{dib(esc ? 0.74 : 0.68)}<circle cx={cx} cy={cy} r={R - 3.2} fill="none" stroke="#1b1c1f" strokeWidth="1.1" strokeDasharray="3.4 2.4" /></>
     : piel === 'bloque' ? <><rect x={lx + 4} y={ly + 5} width={lado} height={lado} fill="#030304" opacity="0.55" /><rect x={lx} y={ly} width={lado} height={lado} fill={'#' + c.acento} />{dib(0.82)}</>
       : piel === 'pegatina' ? <g transform="rotate(-5)" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}><g style={{ filter: 'drop-shadow(2.5px 0 0 #f6f6f6) drop-shadow(-2.5px 0 0 #f6f6f6) drop-shadow(0 2.5px 0 #f6f6f6) drop-shadow(0 -2.5px 0 #f6f6f6) drop-shadow(3px 5px 0 rgba(3,3,4,.6))' }}>{dib(0.88)}</g></g> : dib(1)}</g>;
   // una persona con su foto: la figura y el Líder
@@ -282,7 +310,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
       <Texto r={{ ...b, y: b.y + b.h * 0.14, h: b.h * 0.26 }} lado={lad} txt={que} col={r.ac} alto={0.7} peso={800} /><Nombre r={{ ...b, y: b.y + b.h * 0.38, h: b.h * 0.5 }} lado={lad} txt={(f.n || k).toUpperCase()} col={r.col} letra="condensada" alto={0.9} /></>;
   };
   const dentro = (q, r, p) => {
-    const { col: tx, ac } = r, plana = c.letra === 'sello' ? 'gruesa' : c.letra, som = p.piel && p.piel !== 'suelta' ? (tx === '#030304' ? '#b9b9b4' : '#030304') : undefined;
+    const { col: tx, ac } = r, plana = c.letra === 'sello' ? 'gruesa' : c.letra === 'marcador' ? 'condensada' : c.letra, som = p.piel && p.piel !== 'suelta' ? (tx === '#030304' ? '#b9b9b4' : '#030304') : undefined;
     if (q === 'ovr') {
       // el número de la Temporada, nunca más chico que ahí (57 px): si con esa letra no llega, va condensado
       const n = yo.ovr ? String(yo.ovr) : '—', cabe = (l) => Math.min(r.h * 0.74, (r.w - 8) / (n.length * tipo(l)[1])), l = cabe(plana) < 57 ? 'condensada' : plana;
@@ -292,7 +320,11 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     if (q === 'rango') return yo.rg ? <Texto r={r} lado={p.lado} txt={yo.rg} col={tx} letra={plana} som={som} /> : null;
     if (q === 'desde') return desde ? <Texto r={r} lado={p.lado} txt={'EN LA CREW DESDE ' + mes(desde)} col={tx} letra="condensada" alto={0.6} /> : null;
     if (q === 'pais') { const h = Math.min(r.h - 8, ((r.w - 12) * 2) / 3), w = h * 1.5; return yo.cc ? <image href={bandera(yo.cc)} x={p.lado === 'izq' ? r.x + 7 : p.lado === 'der' ? r.x + r.w - 7 - w : r.x + (r.w - w) / 2} y={r.y + (r.h - h) / 2} width={w} height={h} preserveAspectRatio="xMidYMid slice" /> : null; }
-    if (q === 'nombre' || (q === 'rapero' && c.letra !== 'sello')) return <Nombre r={r} lado={p.lado} txt={(q === 'nombre' ? nombre : yo.n || k0).toUpperCase()} col={tx} letra={q === 'nombre' ? 'condensada' : c.letra} som={som} eco={ac} hondo={'#' + c.a} alto={p.piel && p.piel !== 'suelta' ? 0.74 : q === 'nombre' ? 0.8 : 0.9} />;
+    if (q === 'hola') return <Texto r={r} lado={p.lado} txt="HOLA, SOY DE" col={tx} letra="llena" alto={0.86} />;
+    // de costado, de abajo hacia arriba
+    if (q === 'nombre' && p.t === 'v') { const X = r.x + r.w / 2, Y = r.y + r.h / 2; return <g transform={'rotate(-90 ' + X + ' ' + Y + ')'}><Nombre r={{ x: X - r.h / 2, y: Y - r.w / 2, w: r.h, h: r.w }} lado={p.lado} txt={nombre.toUpperCase()} col={tx} letra="llena" alto={0.92} /></g>; }
+    if (q === 'rapero' && c.letra === 'marcador' && puedeMarcador((yo.n || k0).toUpperCase())) return <Marcador r={r} lado={p.lado} txt={(yo.n || k0).toUpperCase()} col={tx} id={id + 'mk'} />;
+    if (q === 'nombre' || (q === 'rapero' && c.letra !== 'sello')) return <Nombre r={r} lado={p.lado} txt={(q === 'nombre' ? nombre : yo.n || k0).toUpperCase()} col={tx} letra={q === 'nombre' ? (['llena', 'marcador'].includes(c.letra) ? 'llena' : 'condensada') : c.letra} som={som} eco={ac} hondo={'#' + c.a} alto={p.piel && p.piel !== 'suelta' ? 0.74 : q === 'nombre' ? 0.8 : 0.9} />;
     if (q === 'rapero') return c.letra === 'sello'
       ? <g transform={'rotate(-3 ' + (r.x + r.w / 2) + ' ' + (r.y + r.h / 2) + ')'}><rect x={r.x + 9} y={r.y + r.h * 0.1} width={r.w - 18} height={r.h * 0.8} fill="none" stroke={tx} strokeWidth="2.5" /><Nombre r={{ x: r.x + 8, y: r.y, w: r.w - 16, h: r.h }} lado={p.lado} txt={(yo.n || k0).toUpperCase()} col={tx} alto={0.66} /></g>
       : null;
@@ -327,19 +359,20 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     const van = q === 'suyas' ? sus : cifras, blo = c[q], rotulo = (k) => C.rotulo(c, q, k), cs = blo.cuales.filter((k) => van[k]), cols = blo.forma === 'fila' ? cs.length : blo.forma === 'columna' ? 1 : blo.forma === 'tres' ? 3 : 2, fil = Math.ceil(cs.length / cols);
     if (!cs.length) return null;
     // todas del mismo tamaño: el de la que menos entra
-    const cl = ['condensada', 'sombra', 'doble', 'angosta', 'ancha'].includes(c.letra) ? (c.letra === 'ancha' || c.letra === 'angosta' ? c.letra : 'condensada') : 'gruesa';
+    const cl = ['condensada', 'sombra', 'doble', 'llena', 'marcador', 'angosta', 'ancha'].includes(c.letra) ? (c.letra === 'ancha' || c.letra === 'angosta' ? c.letra : 'condensada') : 'gruesa';
     // las seis en un renglón: cada una se lleva el ancho que su número pide, y así «148K» no achica a las demás
-    const pesos = cs.map((k) => (cols > 4 ? Math.max(3.2, [...van[k]].length + 1) : 1)), todo = pesos.reduce((n, x) => n + x, 0) / fil, ancho = (i) => (cols > 4 ? (r.w * pesos[i]) / todo : r.w / cols), aireLetra = r.w / cols < 60 ? 13 : 6;
+    // (y de a tres en un lugar angosto, cada columna, lo que pida su número más largo)
+    const pesa = cols > 4 || (cols === 3 && r.w < 180), pesos = Array.from({ length: cols }, (_, j) => (pesa ? Math.max(3.2, ...cs.filter((k, i) => i % cols === j).map((k) => [...van[k]].length + 1)) : 1)), todo = pesos.reduce((n, x) => n + x, 0), ancho = (i) => (r.w * pesos[i % cols]) / todo, aireLetra = r.w / cols < 60 ? (p.lado === 'centro' ? 13 : 7) : 6;
     const tam = Math.min((r.h / fil) * (cl === 'condensada' ? 0.6 : 0.5), ...cs.map((k, i) => entra(van[k], ancho(i) + aireLetra, cl)));
     const rot = Math.min((r.h / fil) * 0.36 * 0.62, ...cs.map((k, i) => entra(rotulo(k), ancho(i) + 8, 'gruesa')));
     return <>{cs.map((k, i) => {
-      const w = ancho(i), h = r.h / fil, b = { x: r.x + (cols > 4 ? pesos.slice(0, i).reduce((n, x) => n + x, 0) * (r.w / todo) : (i % cols) * w), y: r.y + Math.floor(i / cols) * h, w, h };
+      const w = ancho(i), h = r.h / fil, b = { x: r.x + pesos.slice(0, i % cols).reduce((n, x) => n + x, 0) * (r.w / todo), y: r.y + Math.floor(i / cols) * h, w, h };
       return <g key={k}><Texto r={{ ...b, h: h * 0.66 }} lado={p.lado} txt={van[k]} col={tx} letra={cl} tam={tam} /><Texto r={{ ...b, y: b.y + h * 0.6, h: h * 0.36 }} lado={p.lado} txt={rotulo(k).toUpperCase()} col={ac} tam={rot} peso={800} /></g>;
     })}</>;
   };
   const F = c.piezas.foto, retrato = <Foto c={c} p={F} r={F.t === 'fondo' ? null : caja('foto')} id={id} url={cara ? cara(k0) : ''} sil={sinFoto(yo.n || k0)} forma={esc ? esc.forma : ''} />;
   // la sombra va sólo detrás de la letra suelta: la que va sobre una placa ya se lee
-  const letras = Object.keys(c.piezas).filter((q) => !['logo', 'tier', 'gente', 'foto', 'pais'].includes(q) && !['papel', 'bloque', 'cinta'].includes(c.piezas[q].piel)).map(caja).filter(Boolean);
+  const letras = Object.keys(c.piezas).filter((q) => !['logo', 'tier', 'gente', 'foto', 'pais'].includes(q) && !['papel', 'bloque', 'cinta', 'pleno'].includes(c.piezas[q].piel)).map(caja).filter(Boolean);
   const piezas = Object.keys(c.piezas).filter((q) => q !== 'logo' && !(q === 'foto' && c.piezas.foto.t === 'fondo')).map((q) => {
     const r = caja(q), p = c.piezas[q];
     if (!r) return null;
@@ -357,8 +390,8 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
         {F.t === 'fondo' ? <>{retrato}<filter id={id + 'wb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter><linearGradient id={id + 'wg'} gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="370"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={id + 'wm'} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height={C.ALTO}><g filter={'url(#' + id + 'wb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill={'url(#' + id + 'wg)'} />)}</g></mask>
           <g mask={'url(#' + id + 'wm)'}><g opacity={C.VELO_FOTO}><Fondo c={c} id={id + 'w'} /></g></g></> : null}
         {quieta ? null : <Efecto c={c} id={id} logo={rl} />}
-        {L.t === 'fondo' ? null : logo}{piezas}
-        <Marco c={c} d={d} />
+        {L.t === 'fondo' ? null : logo}{c.fondo === 'persiana' && c.escena === 'ninguna' ? <Lamas id={id} /> : null}{piezas}
+        <Tela c={c} id={id} /><Marco c={c} d={d} id={id} />
       </g>
       <Estilos c={c} id={id} de={ej} />
     </svg>

@@ -72,7 +72,7 @@ ok(C.cartaValida(C.vestir(base, 'nombre', { piel: 'cinta', giro: -2, tinta: 'ace
   && C.cartaValida(C.vestir(base, 'logo', { piel: 'constructor' })).error && cambia((c) => { c.escena = 'https://x.com/a.png'; }).error && cambia((c) => { c.velo = 0; }).error && igual(C.cartaValida(C.vestir(base, 'nombre', { piel: 'suelta', giro: 0, tinta: 'texto' })).carta, C.cartaValida(base).carta), 'cómo va puesta cada pieza sale del catálogo, y lo de siempre no se guarda');
 
 // ── es de cada rapero (27/12/2026) ──
-ok(plan.every((p) => ['m', 'g', 'x', 'fondo'].includes(C.PLANTILLAS[p].piezas.foto.t) && C.desdePlantilla(p, 'liga').suyas.cuales.join() === C.SEIS.join()), 'en todas las plantillas están su foto y las seis de la Temporada');
+ok(plan.every((p) => ['m', 'l', 'g', 'x', 'fondo'].includes(C.PLANTILLAS[p].piezas.foto.t) && C.desdePlantilla(p, 'liga').suyas.cuales.join() === C.SEIS.join()), 'en todas las plantillas están su foto y las seis de la Temporada');
 const por = C.desdePlantilla('portada', 'liga'), enCara = C.mover(por, 'rol', 4, 4);
 ok(C.cartaValida(enCara).cual === 'tapa' && C.soltar(por, 'rol', 4, 4).hizo !== 'movio' && vale(C.soltar(por, 'rol', 4, 4).carta) && !C.problemas(C.mover(base, 'pais', 0, 5)).some((z) => z[0] === 'tapa'), 'con la foto de fondo nada tapa la cara');
 ok(C.poner(por, 'logo', 'fondo') === null && C.cartaValida(Object.assign(copia(por), { piezas: Object.assign(copia(por.piezas), { logo: { x: 0, y: 0, t: 'fondo', lado: 'centro' } }) })).error === 'mal_puesta', 'de fondo va una sola: la foto o el logo');

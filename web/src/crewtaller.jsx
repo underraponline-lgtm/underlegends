@@ -1,6 +1,6 @@
 // 🛠️ EL TALLER DE LA TARJETA DE CREW (27/12/2026, Dlx: «que los líderes puedan seleccionar y mover las cosas, o intercambiar
-// lugares con cosas»). Es el editor entero, funcionando: el remake le cambia la ropa (web/src/css/crewtaller.css) o arma el
-// suyo sobre las mismas dos cosas, `useCarta()` y `<Lienzo>`. Ninguna regla vive acá: las pone bot/crew_carta.js.
+// lugares con cosas»). Es el editor entero, funcionando: su ropa está en web/src/css/crewtaller.css, y todo sale de
+// estas dos cosas, `useCarta()` y `<Lienzo>`. Ninguna regla vive acá: las pone bot/crew_carta.js.
 //
 // ✋ CÓMO SE MUEVE: tocar una pieza la elige; arrastrarla la mueve, y si se suelta encima de otra, cambian de lugar. Sin
 // arrastrar también se puede: «Cambiar de lugar» y se toca la otra, o las flechas. Con el teclado, Tab y las flechas.
@@ -50,7 +50,7 @@ export function Lienzo({ ed, datos }) {
 }
 
 const Fichas = ({ de, es, al, nombre }) => <div className="ct-fila">{Object.keys(de).map((k) => <button type="button" key={k} aria-pressed={String(es) === k} onClick={() => al(k)}>{nombre ? nombre(k) : de[k]}</button>)}</div>;
-const TALLAS = { c: 'Chica', m: 'Mediana', g: 'Grande', x: 'Enorme', fondo: 'De fondo' };
+const TALLAS = { c: 'Chica', m: 'Mediana', l: 'Media grande', g: 'Grande', x: 'Enorme', v: 'De costado', fondo: 'De fondo' };
 const LADOS = { izq: 'Izquierda', centro: 'Centro', der: 'Derecha' };
 
 /** Lo que se le hace a la pieza elegida. */
