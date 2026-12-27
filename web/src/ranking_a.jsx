@@ -63,14 +63,6 @@ export function franjaDe({ sub, liga, cfg, base, clas, sem, numero, pide, nombre
         c: <>eventos seguidos llegando arriba de la llave{larga && larga.k !== viva.k ? <>; la más larga de la temporada, {limpio(larga.n)} con {rch(larga, 1)}</> : null}</> });
     }
   } else if (sub === 'competitivo') {
-    if (clas && clas.length === cfg.final) {
-      const c = clas[clas.length - 1];
-      out.push({ l: 'El corte de la Superliga', v: coma(c.sc), em: '#' + numero(cfg, c), c: <>hoy es <b>{limpio(c.n)}</b>; del 5.º al {cfg.final}.º, al duelo a muerte</> });
-    }
-    if (clas && clas.length > 4) {
-      const c = clas[3];
-      out.push({ l: 'Directo a la Superliga', v: coma(c.sc), em: '#4', c: <>los 4 primeros; hoy el #4 es <b>{limpio(c.n)}</b></> });
-    }
     const R = liga.d.rangos || [];
     const cuenta = {};
     base.forEach((f) => { cuenta[f.rg] = (cuenta[f.rg] || 0) + 1; });
