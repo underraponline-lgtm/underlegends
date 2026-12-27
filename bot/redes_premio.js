@@ -1,5 +1,5 @@
 // 🎁 LOS PREMIOS POR SEGUIR NUESTRAS REDES, POR ESCALONES (27/12/2026). Lo pidió Dlx: por seguir 1 red, un Star Dragon y una pieza
-// Épica o mejor asegurada; por 4, un Nido y una pieza Mítica o mejor; por 7, un Cofre del Campeón, 5.000 Puntos de Tienda y una pieza Legendaria.
+// Épica o mejor asegurada; por 4, un Nido y una pieza Mítica o mejor; por 7, un Cofre del Campeón con 5.000 Puntos de Tienda y una pieza Legendaria.
 //
 // ⚠️ APAGADO DE FÁBRICA. Hasta prenderlo, cada red sigue dando su Star Dragon (`star:red:<red>`, `nuevoDe()` de bot/avisos.js) y nada cambia.
 // Prendido, marcar una red ya no da un drop suelto: suma para los escalones, y cada escalón se cobra con su botón.
@@ -26,9 +26,10 @@ export const REDES = [
   ['threads', 'https://www.threads.com/@underlegendsrap'],
 ];
 export const IDS = REDES.map((r) => r[0]);
-//: cada escalón: cuántas redes, qué drop trae (`cofre: 3` es el del Campeón en `COFRES`), cuántos Puntos aparte y desde qué rareza la pieza
-//: (2 Épica, 3 Mítica, 4 Legendaria: la `r` del catálogo) y hasta cuál. ⚠️ El cofre 3 trae además 5.000 Puntos SUYOS al abrirlo: éstos son otros
-export const ESCALONES = [{ n: 1, star: 1, r: 2, max: 5 }, { n: 4, nido: 1, r: 3, max: 5 }, { n: 7, cofre: 3, puntos: 5000, r: 4, max: 4 }];
+//: cada escalón: cuántas redes, qué drop trae (`cofre: 3` es el del Campeón en `COFRES`) y desde qué rareza la pieza
+//: (2 Épica, 3 Mítica, 4 Legendaria: la `r` del catálogo) y hasta cuál. ⚠️ `trae` son los Puntos que YA vienen en ese cofre:
+//: se dicen, no se pagan aparte (entran al abrirlo; la prueba mira que sea lo de `COFRES`)
+export const ESCALONES = [{ n: 1, star: 1, r: 2, max: 5 }, { n: 4, nido: 1, r: 3, max: 5 }, { n: 7, cofre: 3, trae: 5000, r: 4, max: 4 }];
 export const RAREZA = { 2: 'Épica', 3: 'Mítica', 4: 'Legendaria' };
 const QUIEN = /^[0-9]{5,25}$/;
 const todos = (o, q, ...p) => o.sql.exec(q, ...p).toArray();
@@ -73,7 +74,7 @@ export function queTrae(E) {
   if (E.star) q.push({ k: 'star', tx: 'Un Star Dragon' });
   if (E.nido) q.push({ k: 'nido', tx: 'Un Nido' });
   if (E.cofre !== undefined) q.push({ k: 'cofre', cofre: E.cofre, tx: 'Un Cofre del Campeón' });
-  if (E.puntos) q.push({ k: 'puntos', n: E.puntos, tx: E.puntos.toLocaleString('es-AR') + ' Puntos de Tienda' });
+  if (E.trae) q.push({ k: 'puntos', n: E.trae, en_cofre: 1, tx: 'Con ' + E.trae.toLocaleString('es-AR') + ' Puntos de Tienda adentro' });
   q.push({ k: 'pieza', r: E.r, tx: 'Una pieza ' + RAREZA[E.r] + (E.max > E.r ? ' o mejor' : '') + ' que no tienes' });
   return q;
 }
@@ -124,11 +125,12 @@ export function accion(o, d, H, ahora = Date.now()) {
     if (E.star) drop('star', 'star:redes:' + E.n, H.STAR_MIN);
     if (E.nido) drop('nido', 'nido:redes:' + E.n, H.NIDO_MIN);
     if (E.cofre !== undefined) drop('cofre', 'cofre5:' + E.cofre + ':redes:' + E.n, 0);
-    // el ID va adentro, entre dos puntos: `mudarCuenta()` lo cambia
-    const pdt = (id, monto) => o.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', id, quien, monto, ahora);
-    if (E.puntos) { pdt('redes:' + quien + ':' + E.n, E.puntos); dio.puntos = E.puntos; }
     if (p.pieza) dio.pieza = p.pieza;
-    else { pdt('redes:' + quien + ':' + E.n + ':pieza', p.puntos); dio.en_puntos = p.puntos; }
+    else {
+      // el ID va adentro, entre dos puntos: `mudarCuenta()` lo cambia
+      o.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', 'redes:' + quien + ':' + E.n + ':pieza', quien, p.puntos, ahora);
+      dio.en_puntos = p.puntos;
+    }
     if (p.colecciones && p.colecciones.length) dio.colecciones = p.colecciones;
     o.sql.exec('INSERT INTO redes_premio (quien, n, t, dio) VALUES (?, ?, ?, ?)', quien, E.n, ahora, JSON.stringify(dio));
   });

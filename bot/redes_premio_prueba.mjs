@@ -91,8 +91,12 @@ else {
   ok(d3.drop.tipo === 'nido' && d3.pieza.r >= 3 && ors(ANA).includes('nido:redes:4'), 'escalón 4: el Nido y una Mítica o mejor', d3);
   for (const r of ['twitch', 'facebook', 'threads']) await marcar(ANA, r);
   const v4 = await cobrar(ANA, 7), d4 = v4.escalones[2].dio;
-  ok(v4.n === 7 && d4.drop.tipo === 'cofre' && d4.puntos === 5000 && plata(ANA) === 5000 + (d4.en_puntos || 0) && (d4.pieza ? d4.pieza.r === 4 : d4.en_puntos === 125), 'escalón 7: el cofre, 5.000 Puntos y la Legendaria', d4);
+  ok(v4.n === 7 && d4.drop.tipo === 'cofre' && d4.puntos === undefined && plata(ANA) === (d4.en_puntos || 0) && (d4.pieza ? d4.pieza.r === 4 : d4.en_puntos === 125), 'escalón 7: el cofre y la Legendaria; cobrar no paga Puntos aparte', d4);
+  const total = () => db.prepare('SELECT COALESCE(SUM(monto), 0) AS s FROM tienda WHERE quien = ?').get(ANA).s, t0 = total();
   const cof = o.dropAbrir(ANA, d4.drop.id);
+  o.dropAbrir(ANA, d4.drop.id);
+  const q7 = v4.escalones[2].que.find((q) => q.k === 'puntos');
+  ok(total() - t0 === 5000 && q7.n === A.COFRES[3].puntos && q7.en_cofre === 1, 'al abrirlo entran 5.000 Puntos y no 10.000, y son los que dice la lista', [total() - t0, q7]);
   ok(cof.cofre === 3 && cof.puntos === 5000 && cof.nuevos.length === 1 && cof.nuevos[0].min === 4, 'el cofre es el del Campeón y trae lo suyo', cof);
   ok(new Set(inv(ANA).map((x) => x.pieza)).size === inv(ANA).length && inv(ANA).every((x) => /^A[1-8]$|^B3$/.test(x.pieza)), 'ninguna repetida ni de las que no se ganan', inv(ANA));
 
@@ -117,18 +121,18 @@ else {
   o.dropDar = dd;
   ok(!inv(DAN).length && est(await ver(DAN)) === 'cobrar,falta,falta' && (await cobrar(DAN, 1)).escalones[0].estado === 'cobrado', 'si algo falla a la mitad no queda nada, y se puede volver a cobrar');
 
-  // la falla en el último paso, con la pieza, el cofre y los Puntos ya dados
+  // la falla en el último paso, con la pieza y el cofre ya dados
   for (const r of ['tiktok', 'youtube', 'kick', 'twitch', 'facebook', 'threads']) await marcar(DAN, r);
   const antesD = JSON.stringify([ors(DAN), inv(DAN), plata(DAN)]), ex = sql.exec;
   let cayo = 0;
   sql.exec = (q, ...ps) => { if (/INSERT INTO redes_premio/.test(q)) { cayo += 1; throw new Error('se cayó'); } return ex(q, ...ps); };
   try { await cobrar(DAN, 7); } catch (e) { /* igual */ }
   sql.exec = ex;
-  ok(cayo === 1 && JSON.stringify([ors(DAN), inv(DAN), plata(DAN)]) === antesD && est(await ver(DAN)) === 'cobrado,cobrar,cobrar', 'si falla en el último paso, vuelven la pieza, el cofre y los Puntos', [cayo, ors(DAN), inv(DAN), plata(DAN)]);
+  ok(cayo === 1 && JSON.stringify([ors(DAN), inv(DAN), plata(DAN)]) === antesD && est(await ver(DAN)) === 'cobrado,cobrar,cobrar', 'si falla en el último paso, vuelven la pieza y el cofre', [cayo, ors(DAN), inv(DAN), plata(DAN)]);
   // dos toques a la vez
   const dos = await Promise.all([cobrar(DAN, 7), cobrar(DAN, 7), cobrar(DAN, 7)]);
   ok(dos.filter((x) => x.ok).length === 1 && dos.filter((x) => x.error === 'ya').length === 2 && ors(DAN).filter((x) => x === 'cofre5:3:redes:7').length === 1
-    && inv(DAN).length === 2 && db.prepare("SELECT COUNT(*) AS n FROM tienda WHERE id = ?").get('redes:' + DAN + ':7').n === 1, 'tres toques a la vez: cobra uno solo y los otros dos reciben «ya»', [dos, inv(DAN)]);
+    && inv(DAN).length === 2 && plata(DAN) === 0, 'tres toques a la vez: cobra uno solo y los otros dos reciben «ya»', [dos, inv(DAN)]);
 
   // la mudanza y la salida
   const antes = [3, inv(ANA).length, plata(ANA)];
