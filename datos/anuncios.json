@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-27T16:26:00+00:00",
+ "cuando": "2026-12-27T16:39:13+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9414,6 +9414,27 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1577706142665015471",
+   "msg_id": "1586784761324638369",
+   "cuando": "2026-12-27T16:36:08"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1316490165836972104",
+   "msg_id": "1586784232494342228",
+   "cuando": "2026-12-27T16:34:02"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1542693407275614271",
+   "msg_id": "1586782434307874817",
+   "cuando": "2026-12-27T16:26:53"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37392,27 +37413,6 @@
    "discord_id": "1071185986366742630",
    "msg_id": "1570913803921526856",
    "cuando": "2026-11-13T21:30:37"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "1177668622227886112",
-   "msg_id": "1570913763706544314",
-   "cuando": "2026-11-13T21:30:27"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "1399489326701871164",
-   "msg_id": "1570913725748224121",
-   "cuando": "2026-11-13T21:30:18"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "1150099153238630410",
-   "msg_id": "1570913700376875072",
-   "cuando": "2026-11-13T21:30:12"
   }
  ]
 }
