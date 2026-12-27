@@ -18035,7 +18035,10 @@ export class Avisos {
     return { agenda: this.sql.exec('SELECT id, sv, g, nombre, ini, formato, t, quien FROM agenda WHERE borrado = 0 AND ini > ? ' +
       'ORDER BY ini', Date.now() - 30 * DIA_MS).toArray(),
       // ⏰ las horas que contestaron los organizadores (bot/hora.js): `bot/anuncios.py` se las pone al anuncio sin hora
-      horas: HR.horasCiclo(this) };
+      horas: HR.horasCiclo(this),
+      // 📏 cuántos avisos salieron de verdad (26/12/2026): los de 15 minutos por día, y la última pregunta de la hora. Sólo
+      // cuentas, nadie con nombre: sin esto no había cómo saber si un aviso salió en un evento real
+      cuentas: { anotado: this.leer('anotado') || null, hora: this.leer('hora_ped_n') || null } };
   }
 
   // ── 🎬 TUS BATALLAS EN VIDEO ──────────────────────────────────────────
