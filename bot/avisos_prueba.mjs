@@ -850,6 +850,8 @@ const ok = (cond, que, det) => {
   ok(A.visualRed('SR', metaEh, ahora).dorado && A.visualRed('XX', metaEh, ahora).ban === ''
     && A.visualRed('DDF', metaEh, Date.UTC(2026, 10, 17)).mult === 0 && A.visualRed('ZZ', {}, ahora).col === 0x29B298,
   'el dorado de SR; un banner que no es de la página no entra; la semana vencida no multiplica; sin datos, el verde de antes');
+  ok(A.visualRed('DDF', metaEh, ahora, Date.UTC(2026, 10, 16, 15)).mult === 3 && A.visualRed('DDF', metaEh, ahora, Date.UTC(2026, 10, 16, 16)).mult === 0
+    && !A.visualRed('SR', metaEh, ahora, Date.UTC(2026, 10, 18)).dorado, 'un evento que empieza pasada la semana no promete su multiplicador ni el dorado');
   const cn = { t: 'ZONA MORTAL', sv: 'DDF', svn: 'Dimensión del Freestyle', ini: Date.UTC(2026, 10, 12, 21), mod: '1 VS 1',
     cup: '8', pre: 'PUNTOS', url: 'https://discord.com/channels/9/1/7', ins: { url: 'https://discord.gg/DDF', tipo: 'inscribir' },
     vis: Object.assign({}, vd, { img: '' }) };

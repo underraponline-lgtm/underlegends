@@ -4293,15 +4293,16 @@ export function premioRed(s) {
 /**
  * 🎨 Cómo se ve la tarjeta de ese servidor: `{col, ico, ban, mult, dorado}`. Sale de `meta.eh` (`_eventos_hoy()` de
  * bot/subir_datos.py: el color de `datos/colores_sv_marca.json`, el ícono de `datos/iconos_sv.json`, el banner de
- * `bot/paginas/banners/` y la semana de `datos/multiplicadores.json`), así ningún color vive en el Worker. Pura.
+ * `bot/paginas/banners/` y la semana de `datos/multiplicadores.json`), así ningún color vive en el Worker. `ini`: cuándo
+ * empieza; el que cae después de la semana no lleva su ×N (anunciado el 3/1 para el 4, prometía puntos de la T1). Pura.
  */
-export function visualRed(sv, meta, ahora) {
+export function visualRed(sv, meta, ahora, ini = 0) {
   const eh = (meta && meta.eh) || {};
   const hex = String((eh.col || {})[sv] || '').replace('#', '');
   const ic = String((eh.ico || {})[sv] || '');
   const ban = String((eh.ban || {})[sv] || '');
   const sem = eh.sem || {};
-  const vale = !!sem.hasta && ahora < Date.parse(sem.hasta) && !(ahora < Date.parse(sem.desde || 0));
+  const vale = !!sem.hasta && Math.max(ahora, Number(ini) || 0) < Date.parse(sem.hasta) && !(ahora < Date.parse(sem.desde || 0));
   const mult = vale ? Number((sem.mult || {})[sv]) || 0 : 0;
   const d = sem.dorado || null;
   return {
@@ -16924,7 +16925,7 @@ export class Avisos {
           try { meta = JSON.parse((await this.env.KV.get('meta')) || '{}'); } catch (e) { meta = {}; }
         }
         c.ins = invitacionPara(c, this.leer('canales'), meta);
-        c.vis = visualRed(c.sv, meta, ahora);
+        c.vis = visualRed(c.sv, meta, ahora, c.ini);
         if (c.img) c.vis.img = await this.copiarAfiche(p.id, c.img);
         delete c.img;
         this.sql.exec('UPDATE posts SET cuerpo = ? WHERE id = ?', JSON.stringify(c), p.id);
