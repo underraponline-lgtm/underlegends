@@ -1513,6 +1513,12 @@ def _lo_barato(correr):
         paso('2b8g2b', 'fuera el Invitado a los verificados')
         if not corre(['herramientas/invitados_conocidos.py', '--ciclo'], callado=True, mostrar=('🆕', '⚠️')):
             print('      ⚠️ no pude sacar el Invitado: queda para la vuelta siguiente')
+    # ── 2b8g2b2 · 🐉 el apodo de quien ya está verificado (`bot/apodo_dragon.py`, 27/12/2026): «👤 | AKA» → «🐉 | AKA» a quien
+    # entró hace poco y ya es Miembro (la página, el ciclo, o salir y volver a entrar). Nunca frena el ciclo
+    if correr:
+        paso('2b8g2b2', 'el apodo de los verificados')
+        if not corre(['bot/apodo_dragon.py', '--ciclo'], callado=True, mostrar=('🐉', '⚠️')):
+            print('      ⚠️ no pude mirar los apodos: queda para la vuelta siguiente')
     # ── 2b8g2c · 🧬 las generaciones (`bot/generaciones.py`, Dlx 14/12/2026): desde la persona #3000, cada una que entra a
     # DRA recibe su número para siempre y el rol de su generación (G0 de la 3000 a la 3999, G1…). Nunca frena el ciclo
     if correr:

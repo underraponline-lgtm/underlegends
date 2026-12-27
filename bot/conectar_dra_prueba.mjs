@@ -23,6 +23,9 @@ const ok = (c, t, extra) => {
 };
 const H = 3600000, DIA = 24 * H;
 
+// 🐉 el apodo de quien se verifica sin elegir AKA (27/12/2026)
+ok(VD.apodoDragon('👤 | Leitan') === '🐉 | Leitan', 'el apodo de Koya pasa a verificado', VD.apodoDragon('👤 | Leitan'));
+ok(!VD.apodoDragon('#46 | Agustín') && !VD.apodoDragon('Nyl') && !VD.apodoDragon(null) && !VD.apodoDragon('👤 | '), 'un apodo elegido no se toca');
 // ── 1. verificarse en la página: una sola tabla de roles ────────────────────────────────────────────────────────────
 const portonKV = { guild: VD.GUILD_DRA, rol: VD.ROL_MIEMBRO, invitado: VD.ROL_INVITADO, revisa: ['123456789012345678'],
   paises: Object.fromEntries(VD.PAISES.map((p) => [p[3], p[0]]).concat([[VD.ROL_BRASIL, 'br']])) };

@@ -111,6 +111,16 @@ export function validarEstado(s) {
   if ([...e].some((c) => CARACTERES_MALOS.includes(c))) return { error: 'caracteres' };
   return { estado: e };
 }
+/**
+ * 🐉 El apodo de quien se verifica SIN elegir AKA (en la página o con /verificar): «👤 | Nyl», el que Koya le pone a todo el
+ * que entra, pasa a «🐉 | Nyl», como en el panel. '' = no se toca (lo eligió alguien, o no tiene). 27/12/2026: con el rol
+ * puesto y el «👤» de sin verificar, dos personas abrieron ticket en dos días. La red para lo demás: bot/apodo_dragon.py.
+ */
+export function apodoDragon(nick, temp) {
+  const m = /^👤 \| (.*\S)\s*$/u.exec(String(nick || ''));
+  return m ? (genDe(temp) + ' | ' + m[1]).slice(0, 32) : '';
+}
+
 /** El AKA de un apodo de DRA: lo que va después de la última « | » («🐉 | Nyl», «#4 | CREW | Nyl»). Sin « | », nada */
 export function akaDeApodo(nick) {
   const p = String(nick || '').split(' | ');

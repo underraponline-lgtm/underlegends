@@ -2273,7 +2273,7 @@ async function miembroDra(env, guild, uid) {
 // de `autoverificar._saltear()`)—, lo da el Worker en el momento, desde /verificar y desde la página. Le saca el
 // Invitado, como el ciclo. La tarjeta igual sale con la vuelta siguiente: se dibuja ahí.
 // ⚠️ Sólo si el portón dice qué rol es (`porton.rol`, un ID): sin eso no se le da nada a nadie.
-async function darMiembro(env, P, uid, razon) {
+async function darMiembro(env, P, uid, razon, nick) {
   if (!P || !/^\d{5,25}$/.test(String(P.rol || '')) || !/^\d{5,25}$/.test(String(P.guild || ''))) return false;
   const h = { 'Authorization': 'Bot ' + env.DISCORD_TOKEN, 'X-Audit-Log-Reason': encodeURIComponent(razon) };
   const base = `${DC_API}/guilds/${P.guild}/members/${uid}/roles/`;
@@ -2282,6 +2282,14 @@ async function darMiembro(env, P, uid, razon) {
     if (r.status !== 204) return false;
     if (/^\d{5,25}$/.test(String(P.invitado || ''))) {
       try { await fetch(base + P.invitado, { method: 'DELETE', headers: h }); } catch (e) { /* queda el Invitado */ }
+    }
+    // 🐉 y el apodo, para que se vea: «👤 | Nyl» → «🐉 | Nyl» (`VD.apodoDragon()`). Si falla, la verificación vale igual
+    const apodo = VD.apodoDragon(nick, env.TEMPORADA);
+    if (apodo) {
+      try {
+        await fetch(`${DC_API}/guilds/${P.guild}/members/${uid}`, { method: 'PATCH',
+          headers: Object.assign({ 'content-type': 'application/json' }, h), body: JSON.stringify({ nick: apodo }) });
+      } catch (e) { /* lo arregla el ciclo: bot/apodo_dragon.py */ }
     }
     return true;
   } catch (e) {
@@ -2621,7 +2629,7 @@ export async function cuentaVerificar(req, env, ctx) {
   // lo tuyo está completo: el Miembro en el momento (`darMiembro()`), y el ciclo hace la tarjeta: para eso te anota
   let dimos = false, ya_corre = false;
   if (completo) {
-    if (!dg.rol && await darMiembro(env, P, u.id, 'Liga Global: se verificó en la página (en DRA + país)')) {
+    if (!dg.rol && await darMiembro(env, P, u.id, 'Liga Global: se verificó en la página (en DRA + país)', miembro.nick)) {
       dimos = true;
       dg = Object.assign({}, dg, { rol: true });
     }
@@ -5033,7 +5041,7 @@ const COMANDOS = {
     }
     // ✅ «A»: lo tuyo está completo y te falta el Miembro: te lo damos ahora (`darMiembro()`), no en la vuelta del ciclo
     let dimos = false;
-    if (!dg.rol && await darMiembro(env, P, yo, 'Liga Global: /verificar (en DRA + país)')) {
+    if (!dg.rol && await darMiembro(env, P, yo, 'Liga Global: /verificar (en DRA + país)', miembro && miembro.nick)) {
       dimos = true;
       dg = Object.assign({}, dg, { rol: true });
     }

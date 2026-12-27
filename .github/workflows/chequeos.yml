@@ -253,6 +253,7 @@ jobs:
           python bot/lo_lei_bien.py --auto
           python bot/no_vino.py --auto
           python bot/generaciones.py --auto
+          python bot/apodo_dragon.py --auto
           python bot/roles_elo.py --auto
           python bot/roles_divisores.py --auto
           python bot/roles_top.py --auto
