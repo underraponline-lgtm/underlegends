@@ -4669,7 +4669,9 @@ def pedazo_de(match, sv, fecha, ll, canon):
         return None
     for n, L in ll.items():
         dl = dia(L.get('fecha'))
-        if L.get('sv') != sv or not dl or abs((dl - d0).days) > 1:
+        # el 31/12 y el 1/1 también son días seguidos: las fechas vienen sin año
+        dif = abs((dl - d0).days) if dl else 99
+        if L.get('sv') != sv or min(dif, 365 - dif) > 1:
             continue
         # cada batalla de la llave como (ronda, el conjunto de su gente); una triple viene en filas con el mismo ganador
         bats = []
@@ -10873,6 +10875,9 @@ def _self_check():
         ok(pedazo_de(_mr3, 'FFA', '10/10', _l447, _cn) == ('447', 'LA REDENCION')
            and pedazo_de(_mr3, 'DDF', '10/10', _l447, _cn) is None and pedazo_de(_m22, 'FFA', '10/10', _l447, _cn) is None,
            'R12: un bracket incompleto con las mismas batallas que un evento del mismo servidor y día es un pedazo')
+        ok(pedazo_de(_mr3, 'FFA', '01/01', {'447': dict(_l447['447'], fecha='31/12')}, _cn) == ('447', 'LA REDENCION')
+           and pedazo_de(_mr3, 'FFA', '01/01', {'447': dict(_l447['447'], fecha='29/12')}, _cn) is None,
+           'R12: el 31/12 y el 1/1 son días seguidos')
         # 🔴 «No cuenta» en la pregunta de OTRA llave con la misma clave (LKR, 10/11 y 17/11/2026: la #7 colgaba del #601
         # y la #30 del #659, dos llaves «(sin titulo)» cada día). Ver `borraria_otra()`
         _g = 'https://discord.com/channels/1558611504046153750/'
