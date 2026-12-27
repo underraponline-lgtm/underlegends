@@ -5780,6 +5780,8 @@ export const QUE_REPORTE = {
   // 🚩 REPORTAR USUARIO (Dlx, 21/10/2026, al remake del perfil: «que se pueda reportar… en los 3 puntos, o sea reportar
   // usuario»): su frase, su foto, su nombre o lo que publicó. Llave `perfil:<clave>`, siempre con texto
   perfil: 'Algo de su perfil',
+  // 🐞 LO QUE FALLA EN LA VERSIÓN APARTE (27/12/2026): llave `pagina:<parte>`. Va a Dashboard → Probadores (`PB.falla()`)
+  pagina: 'Algo de la página nueva',
 };
 //: cuántos reportes puede mandar una persona en 24 h
 export const REPORTE_TOPE = 5;
@@ -5798,6 +5800,14 @@ export function validarReporte(d, id, ahora) {
   // 🏟️ y `liga:<id>`, un nombre de una liga (14/10/2026, Dlx: «Sí, a Reportes»): sólo «un nombre» u «otra cosa»
   // 🚩 y `perfil:<clave>` (21/10/2026): un usuario, sólo con `que: 'perfil'`
   const perfil = llave.startsWith('perfil:');
+  if (llave.startsWith('pagina:') || (d && d.que === 'pagina')) {
+    if (!PB.rutaFalla(llave)) return { error: 'llave', estado: 400 };
+    if (d.que !== 'pagina') return { error: 'que', estado: 400 };
+    const t = String(d.texto || '').replace(/\s+/g, ' ').trim();
+    if (t.length > 300) return { error: 'largo', estado: 413 };
+    // una cuenta nueva también: quién puede lo dice el objeto (`PB.veNueva()`), y a esa gente la eligió Dlx
+    return t.length < 3 ? { error: 'texto', estado: 400 } : { llave, que: 'pagina', texto: t, batalla: '' };
+  }
   if (perfil ? !claveValida(llave.slice(7)) : !/^(\d{1,6}|v:\d{15,22}|liga:[a-z0-9-]{2,40})$/.test(llave)) return { error: 'llave', estado: 400 };
   const que = String((d && d.que) || '');
   if (!Object.prototype.hasOwnProperty.call(QUE_REPORTE, que)) return { error: 'que', estado: 400 };
@@ -18583,6 +18593,10 @@ export class Avisos {
       return json({ error: 'faltan datos' }, 400);
     }
     const ahora = Date.now();
+    if (d.que === 'pagina') {
+      const f = PB.falla(this, d, PB.veNueva(this, quien, { dueno: DUENO, roles: () => this.rolesPanelDe(quien), ahora }) === 1, ahora);
+      return json(f, f.estado || 200);
+    }
     const texto = String(d.texto || '').slice(0, 300);
     const batalla = String(d.batalla || '').slice(0, 120);
     const igual = this.sql.exec('SELECT id FROM reportes WHERE quien = ? AND llave = ? AND que = ? ' +

@@ -181,6 +181,19 @@ function Tareas({ d, hacer, ocup }) {
   );
 }
 
+/** 🐞 lo que contó quien usa la versión aparte (`falla()` de bot/probadores.js): quién, en qué parte y qué */
+function Fallas({ xs, hacer, ocup }) {
+  const abiertas = xs.filter((x) => !x.listo), listas = xs.length - abiertas.length;
+  return (
+    <>
+      {abiertas.length ? <ul className="pbd-l">{abiertas.map((x) => <li key={x.i}><b>{x.ruta}</b> <span>«{x.tx}» · {limpio(x.n)}, {new Date(x.t).toLocaleString('es', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</span>
+        <button type="button" className="btn borde2 chico" disabled={ocup} onClick={() => hacer({ op: 'falla', i: x.i, si: true })}>Resuelta</button></li>)}</ul>
+        : <p className="db-tx">Nada por resolver.</p>}
+      {listas ? <p className="db-tx">{cuantos(listas, 'resuelta', 'resueltas')}.</p> : null}
+    </>
+  );
+}
+
 /** Así lo ve un probador: la barra de verdad, con las tareas de ahora. No guarda nada */
 function Vista({ tareas }) {
   const [k, setK] = useState(-1);
@@ -229,6 +242,7 @@ export function Probadores({ dir, sec, nombreSecc }) {
         {msg ? <p className="pbd-msg" role="status">{msg}</p> : null}
       </>)}
       {hay ? res : null}
+      {d.fallas && d.fallas.length ? sec('pb-fallas', 'LO QUE FALLA EN LA PÁGINA NUEVA', 'lo que contó quien la está usando', <Fallas xs={d.fallas} hacer={hacer} ocup={ocup} />) : null}
       {d.nueva ? sec('pb-nueva', 'QUIÉN VE LA PÁGINA NUEVA', d.todo ? 'se abre y se cierra al momento' : 'lo abre Dlx', <>
         <ul className="pbd-l">{PUERTAS.map(([k, t, que]) => <li key={k}><b>{t}</b> <span>{que}</span>
           <button type="button" className={'btn chico ' + (d.nueva[k] ? 'verde' : 'borde2')} aria-pressed={!!d.nueva[k]} disabled={ocup || !d.todo}
