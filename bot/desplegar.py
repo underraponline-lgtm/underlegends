@@ -109,7 +109,7 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            # 💼 `postulaciones.js` desde el 29/11/2026 (las postulaciones al staff, de DRA a toda la Liga): avisos.js y worker.js
            'postulaciones.js',
            # 🎫 `tickets.js` desde el 29/11/2026 (los tickets de soporte de DRA): avisos.js y worker.js
-           'tickets.js',
+           'tickets.js', 'tickets_ulaya.js',
            # 🌐 `staff_web.js` desde el 29/11/2026 (el Staff de la página: acciones, pruebas de ULAYA y Premium): avisos.js y worker.js
            'staff_web.js',
            # 💼 `staff_lunes.js` desde el 25/12/2026 (el sueldo fijo del staff cada lunes): avisos.js y premium_regalos.js
