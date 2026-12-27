@@ -50,6 +50,26 @@ export function casoTxt(c) {
 const VERIF = /\bverifi\w*|\binvitad[oa]\b|\brol (de )?miembro\b/;
 const CARTA = /\b(tarjetas?|cartas?|cards?)\b/;
 const FALLA = /\b(bug\w*|error\w*|fall\w*|problema\w*|trab\w*|sigue\w*|raro|no (me )?(deja\w*|sale\w*|puedo|pude|funciona\w*|anda|aparece\w*|verifica\w*|carga\w*|da|reconoce\w*|tengo)|ya (me |lo |la |estoy )?\w*|como (me |se )?(verifi\w*|teng\w*|tener|consi\w*|sac\w*|ver|veo|obten\w*)|donde (me |se )?(verifi\w*|esta\w*|ve\w*))\b/;
+//: 🧩 y además pregunta por otra cosa: «cómo tener mi tarjeta y cómo va esto de los eventos» no se contesta sólo con la tarjeta
+const OTRO_TEMA = /\b(eventos?|torneos?|llaves?|compet\w*|compit\w*|batall\w*|anotar\w*|inscri\w*|expliq\w*|salas?|cyphers?|crews?|puntos|tienda|rango|liga|jurados?)\b/;
+//: 📌 lo que ya preguntaron en un ticket y la Guía sólo dice en Privacidad, que la IA del chat no lee. `[si, no, texto, botón]`
+const CUENTA_PRIV = 'Abrir mi cuenta';
+export const FRECUENTES = [
+  [/\b(no (quiero |se |me |que )*(publi\w*|sub\w*|sal\w*)|(quit|borr|sac)\w* .{0,20}(video|batalla|grabacion)\w*|verguenza)\b/, /\b(videos?|batallas?|grabacion\w*|youtube|redes)\b/,
+    'Enciende **No publicar mis batallas** en **Tu cuenta**, en Privacidad. Alcanza con que lo pida uno de los que rapearon: desde ahí esas batallas no se publican y sólo las escuchan ustedes.'
+    + '\nSi ya hay un video tuyo publicado, llama al equipo con el botón de abajo y lo sacamos.', [CUENTA_PRIV, URL.cuenta]],
+  [/\b(grab\w*|sub(en|ir|ida\w*)|donde (veo|ver|esc\w*|estan?))\b/, /\b(batallas?|eventos?|grabacion\w*|videos?)\b/,
+    'ULAYA graba los eventos a los que puede entrar, pero **no todos se suben** a las redes. Si rapeaste, escuchas tus batallas gratis en la página durante 30 días.'
+    + '\n¿Prefieres que no se publiquen? En **Tu cuenta**, en Privacidad, está **No publicar mis batallas**.', [CUENTA_PRIV, URL.cuenta]],
+];
+const RECLAMO = /\b(perdi|perdio|mal|error|falta\w*|no (esta\w*|aparece\w*|sale|se (ve|oye|escucha)\w*|puedo|me deja)|desapar\w*|injust\w*|robar\w*|robo)\b/;
+/** Lo que ya preguntaron. Un reclamo («no aparece mi grabación») no: eso lo mira una persona. Pura. */
+export function frecuente(texto) {
+  const q = simple(texto);
+  if (RECLAMO.test(q)) return null;
+  const x = FRECUENTES.find(([a, b]) => a.test(q) && b.test(q));
+  return x ? { texto: x[2], botones: [V.enlace(x[3][0], x[3][1])] } : null;
+}
 const TARDA = (c) => (c.madrugada ? 'De madrugada no se carga a nadie: sale después de las 11 AM (hora del este).' : 'Tarda unos minutos, y a veces hasta una hora.');
 /** Lo que se sabe sin IA: verificarse y las tarjetas, según su caso. `{texto, botones}` o null. Pura. */
 export function directa(texto, c) {
@@ -100,14 +120,17 @@ export const SISTEMA = RIA.SISTEMA.replace(/^Eres ULAYA[\s\S]*?\. Usas SOLO el C
 /** `{texto, botones, de}` o null si no sabe. `ctx(q)`: el contexto del objeto (`/recibidor-ctx`, con su cupo del día) */
 export async function contestar(env, texto, c, ctx) {
   const d = directa(texto, c);
-  if (d) return Object.assign({ de: 'caso' }, d);
+  const solo = d && Object.assign({ de: 'caso' }, d);
+  if (d && !OTRO_TEMA.test(simple(texto))) return solo;
+  const f = !d && frecuente(texto);
+  if (f) return Object.assign({ de: 'fija' }, f);
   const q = String(texto || '').replace(/\s+/g, ' ').trim().slice(0, 600);
-  if (!RIA.sirve(q)) return null;
+  if (!RIA.sirve(q)) return solo;
   const P = await ctx(q);
-  if (!P || !Array.isArray(P.C)) return null;
+  if (!P || !Array.isArray(P.C)) return solo;
   const suyo = casoTxt(c);
   const x = await RIA.escribir(env, { q, C: (suyo ? [suyo] : []).concat(P.C), botones: [LLAMAR], espera: 12000, sistema: SISTEMA });
-  return x ? { texto: x, botones: [], de: 'ia' } : null;
+  return x ? { texto: (d ? d.texto + '\n\n' : '') + x, botones: d ? d.botones : [], de: 'ia' } : solo;
 }
 /** «gracias», «ok», «dale»: ni se contesta ni gasta. Pura. */
 export const esCortesia = (t) => /^((muchas |mil |ok |dale )?(gracias|grax|thanks?)( \w+){0,2}|(ok|oka?y|dale|listo|vale|perfecto|genial|de una|bueno|si|no|ya|hola|jaja\w*)( (dale|ok|listo|gracias|bro|hermano))?)$/.test(simple(t).trim());

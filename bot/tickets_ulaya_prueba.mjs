@@ -23,6 +23,8 @@ ok(TU.directa('¿Cómo me verifico?', TU.casoDe(m(VD.ROL_MIEMBRO), null, DIA_)).
 ok(TU.directa('no me deja verificarme', TU.casoDe(m(VD.ROL_MIEMBRO, AR[3], CL[3]), null, DIA_)).texto.includes('2 países'), 'dos países');
 ok(TU.directa('no me deja verificarme', TU.casoDe({ roles: [], pending: true }, null, DIA_)).texto.includes('reglas'), 'las reglas sin aceptar');
 ok(!TU.directa('Como se usan los voice channels de rap', listo) && !TU.directa('¿Para qué sirve estar verificado?', listo) && !TU.directa(LEITAN, TU.casoDe(null, null, DIA_)), 'lo demás no lo contesta el caso');
+ok(TU.frecuente('Cuando hacen eventos o batallas, siempre las graban y se suben?').texto.includes('no todos se suben') && TU.frecuente('como hago para que no publiquen mis batallas').texto.startsWith('Enciende'), 'lo que ya preguntaron');
+ok(!TU.frecuente('no aparece mi grabacion del evento') && !TU.frecuente('me pusieron que perdi una batalla que gane') && !TU.frecuente('como subo de rango'), 'un reclamo no se contesta con lo fijo');
 ok(TU.casoTxt(listo).x.includes('Ya está verificada') && TU.casoTxt(TU.casoDe(m(), null, DIA_)).x.includes('Todavía no está verificada'), 'el caso, para la IA');
 ok(TU.SISTEMA.includes('abrió un ticket') && !TU.SISTEMA.includes('en el chat') && TU.SISTEMA.includes('lo ve una persona') && TU.SISTEMA.includes('BOTONES'), 'el sistema del chat, dicho para un ticket', TU.SISTEMA.slice(0, 300));
 ok(TU.esCortesia('Gracias!') && TU.esCortesia('ok dale') && !TU.esCortesia('no me deja') && !TU.esCortesia('ya lo hice y sigue igual que antes'), '«gracias» no se contesta');
@@ -68,6 +70,9 @@ if (DatabaseSync) {
   let n = dc.length;
   dice = JSON.stringify({ cita: 'Entra cuando quieras y súmate a quien esté', respuesta: 'Los cyphers tienen beats las 24 horas. Entra cuando quieras y súmate a quien esté.', liga: true, sabe: true });
   ok((await T.mirarUlaya(env, a.h, QUIEN, 'y cómo se usan las salas de rap')).de === 'ia' && ia === 1 && enHilo(dc.slice(n), a.h).join().includes('24 horas'), 'sigue preguntando: la IA, comprobada');
+  const dos = await TU.contestar(env, 'cómo tengo mi tarjeta y cómo va esto de los eventos', listo, async () => ({ C: [{ t: 'Los cyphers', x: 'Entra cuando quieras y súmate a quien esté, con beats las 24 horas.' }] }));
+  ok(dos.texto.includes('Ya estás verificado') && dos.texto.includes('súmate') && ia === 2, 'dos temas en un ticket: su caso y además la IA', dos.texto);
+  ia = 1;
   ok((await T.mirarUlaya(env, a.h, STAFF, 'hola')).no === 'no es' && ia === 1, 'a otro no le contesta');
   n = dc.length;
   const r1 = JSON.parse(await (await T.componente(boton(QUIEN, 'tk:eq:' + a.h), env, ctx)).text()); await quieto();
