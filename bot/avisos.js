@@ -2911,6 +2911,13 @@ export function reelVotoValido(d) {
   return { v, k };
 }
 
+/** 🎬 Los videos de los que alguien pregunta su voto (`{mios: [id, …]}`, hasta 40, sin repetir), o `null` si no es eso. Pura */
+export function reelsMios(d) {
+  if (!d || !Array.isArray(d.mios) || !d.mios.length || d.mios.length > 40) return null;
+  const xs = [...new Set(d.mios.map(String))];
+  return xs.every((v) => REEL_ID.test(v)) ? xs : null;
+}
+
 /** Una tanda de `/reels-vistos` (`{v: {id: [segundos 0-600, salto 0|1, fin 0|1]}}`): lo que tiene forma, hasta
  *  `REELS_LOTE` videos, o `null` si no queda nada */
 export function reelsVistosValidos(d) {
@@ -8901,15 +8908,17 @@ export async function rutaAvisos(req, env, ruta) {
   // la forma (`reelVotoValido()`); el tope de personas por video, el objeto. ⚠️ Necesita su rama, como felicitar
   if (ruta === '/avisos/reels-voto') {
     const crudo = await req.text();
-    if (crudo.length > 1024) return json({ error: 'demasiado grande' }, 413);
+    if (crudo.length > 2048) return json({ error: 'demasiado grande' }, 413);
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
-    const x = reelVotoValido(d);
+    // `{mios: [id, …]}`: lo que ya votaste, para marcarlo al volver (27/12/2026). Por acá y no por `/reels-votos`, que es una
+    // copia del borde para todos: el voto de uno le saldría a otro
+    const mios = reelsMios(d), x = mios ? {} : reelVotoValido(d);
     if (!x || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     return elObjeto(env).fetch('https://avisos/reels-voto', {
-      method: 'POST', body: JSON.stringify({ quien: q.id, v: x.v, k: x.k }), headers: { 'content-type': 'application/json' },
+      method: 'POST', body: JSON.stringify(mios ? { quien: q.id, mios } : { quien: q.id, v: x.v, k: x.k }), headers: { 'content-type': 'application/json' },
     });
   }
   // 🎬 cuántos votos lleva un reel: el video va en la dirección (`?v=`), que el reenvío de abajo no pasa
@@ -27717,8 +27726,13 @@ export class Avisos {
    * a sí mismo). De vuelta, la cuenta del video (`reelsCuenta()`) y tu voto, así la página no vuelve a preguntar
    */
   reelsVoto(d) {
+    const quien = String((d && d.quien) || ''), mios = reelsMios(d);
+    // una fila por video (la clave es `(v, quien)`): nunca recorre la tabla
+    if (mios && /^[0-9]{5,25}$/.test(quien)) {
+      return json({ ok: true, mios: Object.fromEntries(this.sql.exec('SELECT v, k FROM reels_voto WHERE quien = ? AND v IN (' + mios.map(() => '?').join(',') + ')', quien, ...mios)
+        .toArray().map((f) => [f.v, f.k])) });
+    }
     const x = reelVotoValido(d);
-    const quien = String((d && d.quien) || '');
     if (!x || !/^[0-9]{5,25}$/.test(quien)) return json({ error: 'faltan datos' }, 400);
     if (x.k === '') this.sql.exec('DELETE FROM reels_voto WHERE v = ? AND quien = ?', x.v, quien);
     else {

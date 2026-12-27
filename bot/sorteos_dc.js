@@ -84,21 +84,46 @@ export function verTxt(r) {
 // compitió ahí) y se lo pasa al objeto igual que la página (`/votar`). Votar en un lado es votar en el otro.
 
 const TITULO_ENC = { x2: '⚡ El ×2 de la semana: ¿qué servidor?', elegido: '🎯 El Elegido del Most Wanted', pagina: '🌐 ¿Qué te parece la página?' };
+const MENU = 4;
 /** Las encuestas abiertas de `defs` (la clave `encuestas` de KV), en orden estable. Pura. */
 export const abiertas = (defs, ahora) => ((defs && Array.isArray(defs.lista)) ? defs.lista : [])
-  .filter((e) => e && Array.isArray(e.op) && e.op.length && ahora < Date.parse(e.hasta)).slice(0, 4);
+  .filter((e) => e && Array.isArray(e.op) && e.op.length && ahora < Date.parse(e.hasta));
+/** 🏆 LAS CUATRO DEL MENÚ para `quien` (27/12/2026): en enero se votan juntas las 26 de la gala y las de cada servidor, y las cuatro
+ *  primeras de la lista tapaban la gala. Va primero la principal de la gala, después las de siempre, después las de los
+ *  servidores donde esa persona puede votar, y al final el resto de la gala. `{lista, mas}`: `mas`, cuántas quedan para la página. Pura. */
+/* `elegido`: el servidor que puso como suyo, que también vota (`validarVoto()`). */
+export function delMenu(defs, ahora, quien = '', elegido = '') {
+  const puede = (e) => !e.sv || (!!elegido && e.sv === elegido) || ((defs.solo || {})[e.id] || []).map(String).includes(String(quien));
+  const rango = (e) => (e.gala && e.cat === 'rapero' ? 0 : e.tipo !== 'mes' ? 1 : e.sv ? 2 : 3);
+  const xs = abiertas(defs, ahora).filter(puede).map((e, i) => [rango(e), i, e]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+  return { lista: xs.slice(0, MENU), mas: Math.max(0, xs.length - MENU) };
+}
+//: cómo se dice cada categoría (`TODAS` de bot/mes_awards.py; la prueba compara las dos listas)
+export const CATS = { rapero: 'Rapero', revelacion: 'Revelación', batalla: 'Batalla', servidor: 'Servidor', organizador: 'Organizador', staff: 'Staff',
+  duelista: 'Duelista', cazador: 'Cazador', batacazo: 'Batacazo', imparable: 'Imparable', evento: 'Evento', promo: 'Promo', publicacion: 'Publicación',
+  hincha: 'Hincha', clasico: 'Clásico', sobreviviente: 'Sobreviviente', constante: 'Constante', villano: 'Villano', showman: 'Showman', momento: 'Momento',
+  crew: 'Crew', pais: 'País', liga: 'Liga', jurado: 'Jurado', host: 'Host', dj: 'DJ' };
+/** Qué se vota, en una línea. Pura. */
+export function tituloEnc(e, sigla) {
+  if (TITULO_ENC[e.tipo]) return TITULO_ENC[e.tipo];
+  const cat = CATS[e.cat];
+  if (e.gala) return '🏆 La gala: ' + (cat ? cat + ' de la temporada' : 'tu voto');
+  if (e.sv) return '🏟️ ' + (cat ? cat + ' del mes' : 'MES AWARDS') + ' en ' + opNombre(e.sv, sigla);
+  return cat ? '🏆 ' + cat + ' del mes' : '🗳️ Encuesta';
+}
 /** El nombre que se lee de una opción (los servidores, por su sigla). `sigla`: código → sigla. Pura. */
 const opNombre = (op, sigla) => String((sigla && sigla(op)) || op).slice(0, 100);
 
 /** 🗳️ Las encuestas abiertas, cada una con su menú (efímero). Pura. */
-export function encuestasMsg(lista, sigla) {
+export function encuestasMsg(lista, sigla, mas = 0) {
   if (!lista.length) return V.avisoMsg('🗳️ Ahora no hay encuestas abiertas. Cuando haya, las vas a ver acá y en la página.');
   return V.mensaje({ color: V.COLOR.mag, efimero: true, menciones: { parse: [] }, dentro: [
     V.T('### 🗳️ Encuestas abiertas\n-# Es el mismo voto que en la página. ⚡ El ×2 y 🎯 El Elegido se votan una sola vez.'),
-    ...lista.map((e) => V.T('**' + (TITULO_ENC[e.tipo] || (e.sv ? '🏟️ MES AWARDS de ' + opNombre(e.sv, sigla) : '🗳️ Encuesta')) + '**\n-# Cierra <t:'
-      + Math.floor(Date.parse(e.hasta) / 1000) + ':R>')),
-  ], filas: lista.map((e, k) => ({ type: 1, components: [{ type: 3, custom_id: 'enc:v-' + k, placeholder: (TITULO_ENC[e.tipo] || 'Tu voto').slice(0, 100),
-    min_values: 1, max_values: 1, options: e.op.slice(0, 25).map((op) => ({ label: opNombre(op, sigla), value: String(op).slice(0, 100) })) }] })) });
+    ...lista.map((e) => V.T('**' + tituloEnc(e, sigla) + '**\n-# Cierra <t:' + Math.floor(Date.parse(e.hasta) / 1000) + ':R>')),
+    ...(mas ? [V.T('Hay **' + mas + '** más para votar en la página.')] : []),
+  ], filas: [...lista.map((e, k) => ({ type: 1, components: [{ type: 3, custom_id: 'enc:v-' + k, placeholder: tituloEnc(e, sigla).slice(0, 100),
+    min_values: 1, max_values: 1, options: e.op.slice(0, 25).map((op) => ({ label: opNombre(op, sigla), value: String(op).slice(0, 100) })) }] })),
+    ...(mas ? [{ type: 1, components: [V.enlace('Votar las demás', V.PAGINAS + '/freestyle-rap/salon', '🏆')] }] : [])] });
 }
 
 /** La respuesta a un voto (lo que contestó la validación o el objeto). Pura. */
@@ -118,7 +143,8 @@ export function votoTxt(r, op) {
 // Dlx, 15/12/2026: *«que [las encuestas] sean en tus avisos, y que de esta forma llega a todos. Mira cómo están haciendo los
 // hilos hasta ahora»*. Cuando se abre una encuesta, un aviso en la bandeja de CADA miembro de DRA (la misma campana de la
 // página, de donde el buzón la lleva a su hilo privado, con «🗳️ Votar»): el ×2, El Elegido y la de la página, a todos; los
-// MES AWARDS de un servidor, sólo a quien puede votarlos (`defs.solo`). Una vez por encuesta (`enc_bandeja` en `estado`).
+// MES AWARDS y la gala NO (27/12/2026): ya tienen su aviso, uno al abrir y otro el último día (`avisosMes()` de bot/avisos.js), y por
+// acá era uno por CATEGORÍA; en enero, decenas. Una vez por encuesta (`enc_bandeja` en `estado`).
 
 const TITULO_AVISO = { x2: '⚡ Vota el ×2 de la semana', elegido: '🎯 Vota a El Elegido', pagina: '🌐 ¿Qué te parece la página?' };
 /** El aviso de una encuesta para la campana: `[titulo, cuerpo]`. Pura. */
@@ -135,7 +161,7 @@ export async function aBandejaEncuestas(o, ahora = Date.now(), sigla) {
   let defs = null;
   try { defs = JSON.parse((await o.env.KV.get('encuestas', { cacheTtl: 300 })) || 'null'); } catch (e) { defs = null; }
   const ya = new Set(String(o.leer('enc_bandeja') || '').split(',').filter(Boolean));
-  const nuevas = abiertas(defs, ahora).filter((e) => !ya.has(String(e.id)));
+  const nuevas = abiertas(defs, ahora).filter((e) => e.tipo !== 'mes' && !ya.has(String(e.id)));
   if (!nuevas.length) return { puestas: 0 };
   let miembros = [];
   try { miembros = [...(o.paseDatos().miembros || [])].map(String); } catch (e) { miembros = []; }

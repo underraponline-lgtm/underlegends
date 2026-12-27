@@ -1743,6 +1743,10 @@ const ok = (cond, que, det) => {
     const vl = 'ul-ffa20261127-1', l1 = await votar({ v: vl, k: 'liga:soulb', quien: '900000000000000101' });
     ok(l1.s === 200 && l1.j.mio === 'liga:soulb' && o.reelsCuenta(vl).n === 1 && (await votar({ v: vl, k: 'otra:soulb', quien: '900000000000000101' })).s === 400
       && (await votar({ v: vl, k: '', quien: '900000000000000101' })).j.n === 0, 'reels: el voto en un short de la Liga (`liga:<clave>`) se guarda', l1);
+    const m1 = await votar({ quien: id(2), mios: [V, V2, V] }), m2 = await votar({ quien: id(99), mios: [V] });
+    ok(m1.s === 200 && JSON.stringify(m1.j.mios) === JSON.stringify({ [V]: 'konan' }) && JSON.stringify(m2.j.mios) === '{}'
+      && !A.reelsMios({ mios: [] }) && !A.reelsMios({ mios: ['x'] }) && !A.reelsMios({ mios: Array(41).fill(V) }) && (await votar({ quien: id(2), mios: ['x'] })).s === 400,
+    'reels: cada quien pregunta lo que votó, sólo lo suyo', [m1, m2]);
     const g = await o.fetch(new Request('https://avisos/reels-votos?v=' + V));
     const gt = await g.text();
     ok(g.status === 200 && JSON.parse(gt).n === 19 && !gt.includes(id(1)) && /max-age=30/.test(g.headers.get('cache-control') || ''),
