@@ -21,6 +21,8 @@ const SNOW = /^[0-9]{5,25}$/;
 const FECHA = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
 const ROLES = ['org', 'host', 'jurado', 'dj'];
 export const ESTADO = 'staff_lunes';
+//: 🪪 lo de la tarjeta de staff de cada uno, de toda la temporada (`tarjetas()` de bot/staff_lunes.py)
+export const TARJETAS = 'staff_tarjetas';
 export const URL_TIENDA = '#/tienda';
 export const URL_EVENTOS = '/freestyle-rap/eventos';
 export const TABLAS_QUIEN = ['staff_lunes'];
@@ -117,7 +119,9 @@ export function limpio(d) {
   // 🔎 los eventos con algo sin resolver (`huecos()` de bot/staff_lunes.py): sólo para la lista de Dlx
   const huecos = (Array.isArray(d.huecos) ? d.huecos : []).slice(0, 60).filter((x) => x && x.n && x.por)
     .map((x) => ({ n: texto(x.n, 60), sv: texto(x.sv, 10), dia: FECHA.test(String(x.dia)) ? String(x.dia) : '', por: texto(x.por, 240) }));
-  return { activo: d.activo === true, puntos: d.puntos, dias: Math.max(7, Math.min(90, Number(d.dias) || 28)), lunes: String(d.lunes), gente, sin, huecos };
+  const tarjetas = (Array.isArray(d.tarjetas) ? d.tarjetas : []).slice(0, 400).filter((x) => Array.isArray(x) && SNOW.test(String(x[0])) && FECHA.test(String(x[3])) && FECHA.test(String(x[4])))
+    .map((x) => [String(x[0]), ROLES.filter((r) => (x[1] || []).includes(r)), Math.max(1, Math.min(9999, Number(x[2]) || 1)), String(x[3]), String(x[4])]);
+  return { tarjetas, activo: d.activo === true, puntos: d.puntos, dias: Math.max(7, Math.min(90, Number(d.dias) || 28)), lunes: String(d.lunes), gente, sin, huecos };
 }
 /** Los del Staff de la página que estaban activos al empezar ese lunes: la regla de bot/staff_web.js, en sus 14 días */
 export function activosWeb(o, lunes) {
@@ -143,6 +147,10 @@ export function ciclo(o, d, ahora = Date.now(), dueno = '', eraPrueba = () => fa
     else de.set(w.q, { q: w.q, n: w.n, ev: 0, ult: '', roles: [], cobra: 1, pierde: 0, web: 1 });
   }
   est.gente = [...de.values()];
+  // aparte y sólo si cambió: la lista de Dlx se guarda en cada vuelta y ésta casi nunca se mueve
+  const tj = est.tarjetas;
+  delete est.tarjetas;
+  if (Array.isArray(d.tarjetas) && JSON.stringify(tj) !== JSON.stringify(o.leer(TARJETAS) || null)) o.guardar(TARJETAS, tj);
   o.guardar(ESTADO, Object.assign({}, est, { t: ahora }));
   const r = { pagados: 0, avisados: 0 };
   if (!est.activo || est.lunes !== lunesDe(ahora)) return r;
@@ -177,6 +185,27 @@ export function ciclo(o, d, ahora = Date.now(), dueno = '', eraPrueba = () => fa
   return r;
 }
 
+// ═══ 🪪 LO TUYO, PARA LA TARJETA DE STAFF Y TU SUELDO ══════════════════════════════════════════
+/**
+ * Lo de quien pregunta, con su sesión (`POST /avisos/racha {solo: 'staff'}`), o `null` si no es del staff:
+ * `{roles, ev, desde, ult, web, sueldo}`. `roles` y `ev` son de toda la temporada; `web`, 1 si es del Staff de la página.
+ * `sueldo`: `{puntos, cobra, pierde, proximo, veces}` y sólo con el pago prendido. `cobra`: este lunes le toca (o ya cobró).
+ */
+export function tuyo(o, quien, ahora = Date.now()) {
+  const q = String(quien || '');
+  if (!SNOW.test(q)) return null;
+  const t = (o.leer(TARJETAS) || []).find((x) => x[0] === q), est = o.leer(ESTADO) || {};
+  const x = (Array.isArray(est.gente) ? est.gente : []).find((y) => y.q === q);
+  const web = ((o.leer(SW.ESTADO) || {}).miembros || []).some((m) => m && String(m.id) === q);
+  if (!t && !x && !web) return null;
+  const r = { roles: t ? t[1] : (x && x.roles) || [], ev: t ? t[2] : (x && x.ev) || 0, desde: t ? t[3] : '', ult: t ? t[4] : (x && x.ult) || '', web: web ? 1 : 0 };
+  if (est.activo) {
+    const f = fila(o, 'SELECT veces FROM staff_lunes WHERE quien = ?', q);
+    r.sueldo = { puntos: est.puntos, cobra: x && x.cobra ? 1 : 0, pierde: x && x.pierde ? 1 : 0, proximo: masDias(lunesDe(ahora), 7), veces: Number(f && f.veces) || 0 };
+  }
+  return r;
+}
+
 // ═══ 📋 LA LISTA DE DLX (Dashboard → A mano) ═══════════════════════════════════════════════════
 /** Sin Discord IDs: `{activo, puntos, dias, lunes, proximo, t, gente: [{n, ev, ult, roles, cobra, pierde, web, pagado, premium}], sin, huecos: [{n, sv, dia, por}]}` */
 export function panel(o, ahora = Date.now()) {
@@ -197,4 +226,6 @@ export function olvidar(o, quien) {
   o.sql.exec('DELETE FROM staff_lunes WHERE quien = ?', String(quien));
   const est = o.leer(ESTADO);
   if (est && Array.isArray(est.gente)) o.guardar(ESTADO, Object.assign({}, est, { gente: est.gente.filter((x) => x.q !== String(quien)) }));
+  const tj = o.leer(TARJETAS);
+  if (Array.isArray(tj)) o.guardar(TARJETAS, tj.filter((x) => x[0] !== String(quien)));
 }

@@ -9243,7 +9243,7 @@ export async function rutaAvisos(req, env, ruta) {
     if (!q.id) return json({ error: q.error }, q.estado);
     const cobrar = d.cobrar === 'dia' || d.cobrar === 'bienvenida' ? d.cobrar : undefined;
     return elObjeto(env).fetch('https://avisos/racha', {
-      method: 'POST', body: JSON.stringify({ quien: q.id, cobrar, solo: d.solo === 'cruce' ? 'cruce' : undefined }), headers: { 'content-type': 'application/json' },
+      method: 'POST', body: JSON.stringify({ quien: q.id, cobrar, solo: d.solo === 'cruce' || d.solo === 'staff' ? d.solo : undefined }), headers: { 'content-type': 'application/json' },
     });
   }
   // 🎟️ EL PASE: el tuyo (pedirlo ya revisa tus Tareas) y «miré una llave en vivo», con tu sesión. ⚠️ Nunca por el
@@ -13448,6 +13448,7 @@ export class Avisos {
         const q = String(d.quien);
         // ⚔️ sólo tu cruce: lo que la página vuelve a preguntar durante un evento (bot/mi_cruce.js)
         if (d.solo === 'cruce') return json({ cruce: await MC.tuyo(this, MC_H, q) });
+        if (d.solo === 'staff') return json({ staff: SL.tuyo(this, q, Date.now()) });
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);
