@@ -60,7 +60,7 @@ export const MENU = [
 // qué palabra del menú queda marcada en cada página
 const DE_MENU = { '': 'Lobby', eventos: 'Eventos', llave: 'Eventos', ligas: 'Eventos', competencias: 'Eventos', pro: 'Eventos', ranking: 'Ranking',
   videos: 'Videos', plazas: 'Plazas', publicaciones: 'Comunidad', comunidad: 'Comunidad', rival: 'Comunidad', crews: 'Comunidad', crew: 'Comunidad', socios: 'Comunidad', sv: 'Comunidad',
-  tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', soporte: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
+  tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', soporte: 'Comunidad', colabora: 'Comunidad', postula: 'Comunidad', postulaciones: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
 
 const Lupa = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>;
 const Campana = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 17h14l-1.8-2.6V10a5.2 5.2 0 0 0-10.4 0v4.4zM10 20.5h4" /></svg>;
@@ -372,7 +372,7 @@ function BotonUlaya({ U }) {
 // ── los flotantes de abajo (el Drop por abrir, la radio): sólo para verificados, y se bajan aparte ──
 const Flotantes = lazy(() => import('./flotantes.jsx'));
 // las páginas serias no llevan nada flotando
-const SERIAS = new Set(['cuenta', 'ajustes']);
+const SERIAS = new Set(['cuenta', 'ajustes', 'entrada', 'soporte']);
 
 /** Todo lo que rodea a una página. `children` es la página */
 export function Cascara({ liga, ruta, ir, dc, children }) {

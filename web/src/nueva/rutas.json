@@ -6,6 +6,9 @@
     "invitar": "comunidad",
     "crews": "crews",
     "": "lobby",
+    "entrada": "entrada",
+    "guia": "guia",
+    "soporte": "sueltas",
     "eventos": "eventos",
     "ranking": "ranking",
     "r": "perfiles",
@@ -25,7 +28,12 @@
     "socios": "servidores",
     "socio": "servidores",
     "tienda": "tienda",
-    "pase": "pase"
+    "pase": "pase",
+    "plazas": "plazas",
+    "pro": "plazas",
+    "colabora": "colabora",
+    "postula": "postula",
+    "postulaciones": "postula"
   },
   "alias": {
     "ranking/ligas": "ligas",

@@ -16,7 +16,7 @@ import css from './videos.css?inline';
 import { Cara, Escudo, escena } from '../piezas.jsx';
 import { BarraSonando } from './eventos_grabaciones.jsx';
 import { TIPOS, buscaAfuera, esServidor, esTipo, genteDe, llano, mil, pasaTexto, quieto, subDe, useAngosta, useCatalogo, useMios } from './videos_datos.jsx';
-import { Carta, DER, Flecha, IZQ, Mini, Titulo, VentanaCortos, VentanaVideo, nombreDe } from './videos_piezas.jsx';
+import { Carta, DER, Flecha, IZQ, Mini, Titulo, VentanaCortos, VentanaVideo, nombreDe, videosDe } from './videos_piezas.jsx';
 import { Suma, Tuyas } from './videos_tuyos.jsx';
 
 const Equis = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>;
@@ -113,6 +113,7 @@ export default function Videos({ liga, ruta, ir }) {
 
   const L = cat.liga || [];
   const todo = useMemo(() => (cat.fuera ? L.concat(cat.fuera) : L), [L, cat.fuera]);
+  useEffect(() => { videosDe(todo); }, [todo]);
   const porId = useMemo(() => { const m = {}; todo.forEach((x) => { m[x.i] = x; }); return m; }, [todo]);
   const cortosL = useMemo(() => L.filter((x) => x.co), [L]);
   const largos = useMemo(() => L.filter((x) => !x.co), [L]);

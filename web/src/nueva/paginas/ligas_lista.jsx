@@ -122,22 +122,28 @@ export function BandaNominados({ liga }) {
   if (!S) return null;
   const ab = S.abierto && Object.keys(S.abierto.sv || {}).length ? S.abierto : null;
   const viv = !ab && S.vivo ? S.vivo : null;
-  if (!ab && !viv) return null;
+  // la gala de la temporada, nominada o votándose, le gana al mes
+  const g = S.gala && S.gala.cats && S.gala.abre && !S.gala.cerrado ? S.gala : null;
+  if (!ab && !viv && !g) return null;
   const caras = [];
-  if (ab) {
+  if (g) {
+    ((g.cats.rapero || {}).nom || []).slice(0, 5).forEach((y) => { const t = nomTexto(liga, 'rapero', y); if (t.k && !caras.includes(t.k)) caras.push(t.k); });
+  } else if (ab) {
     Object.keys(ab.sv).forEach((sv) => ((((ab.sv[sv].cats || {}).rapero || {}).nom) || []).slice(0, 1).forEach((y) => {
       const t = nomTexto(liga, 'rapero', y);
       if (t.k && caras.length < 5 && !caras.includes(t.k)) caras.push(t.k);
     }));
   }
-  const texto = ab ? (ab.votando ? 'Ya se vota. Cierra ' + elDia(liga, ab.cierra) + '.' : 'Mira quién está nominado. Se vota desde ' + elDia(liga, ab.abre) + '.')
+  const deG = g ? String(g.nombre || g.temp || '') : '';
+  const texto = g ? (g.votando ? 'Ya se vota. Cierra ' + elDia(liga, g.cierra) + '.' : 'Mira quién está nominado. Se vota desde ' + elDia(liga, g.abre) + '.')
+    : ab ? (ab.votando ? 'Ya se vota. Cierra ' + elDia(liga, ab.cierra) + '.' : 'Mira quién está nominado. Se vota desde ' + elDia(liga, ab.abre) + '.')
     : 'Salen ' + elDia(liga, nominadoDe(viv)) + '.';
   return (
-    <a className="lg-pn" href={'#/salon/awards/' + (ab && ab.votando ? 'votar' : 'nominados')}>
+    <a className="lg-pn" href={'#/salon/awards/' + (g ? 'gala' : ab && ab.votando ? 'votar' : 'nominados')}>
       <span className="an">
         {caras.length ? <span className="cs">{caras.map((k) => <Car key={k} k={k} z={64} />)}</span> : null}
-        <span className="tt"><b className="gr">Los nominados de {(ab || viv).nombre}</b><small>{texto}</small></span>
-        <span className="gr ir" aria-hidden="true">{ab && ab.votando ? 'Votar' : 'Ver nominados'}</span>
+        <span className="tt"><b className="gr">{g ? 'La gala de ' + (/^(la|el) /i.test(deG) ? deG : 'la ' + deG) : 'Los nominados de ' + (ab || viv).nombre}</b><small>{texto}</small></span>
+        <span className="gr ir" aria-hidden="true">{(g ? g.votando : ab && ab.votando) ? 'Votar' : 'Ver nominados'}</span>
       </span>
     </a>
   );

@@ -201,6 +201,29 @@ function Acciones({ x, guardado }) {
 export const seVota = (x) => !!x && x.gente.length === 2 && partir(x.t).lados.length === 2 && x.gente[0].k !== x.gente[1].k;
 const claveVoto = (g) => 'liga:' + g.k;
 
+// ── lo que ya votaste (`POST reels-voto {mios:[id…]}`, hasta 40 por pedido): se pide con el primer video que se abre, para ése
+// y los que tiene al lado, y queda en memoria lo que votes después. Sin cuenta no se pide
+const VOTOS = { quien: '', k: {}, pedido: new Set() };
+let aVotar = [];
+/** Los videos de la página, para pedir de una vez los votos de los que se pueden votar */
+export function videosDe(xs) { aVotar = xs.filter(seVota).map((x) => x.i); }
+async function misVotos(vid) {
+  const dc = quienMira().dc;
+  if (!dc || typeof window.conCuenta !== 'function') return '';
+  if (VOTOS.quien !== dc.id) { VOTOS.quien = dc.id; VOTOS.k = {}; VOTOS.pedido = new Set(); }
+  if (!VOTOS.pedido.has(vid)) {
+    const i = Math.max(0, aVotar.indexOf(vid));
+    const mios = [vid].concat(aVotar.slice(i).filter((v) => v !== vid && !VOTOS.pedido.has(v))).slice(0, 40);
+    mios.forEach((v) => VOTOS.pedido.add(v));
+    let j = null;
+    try { j = await window.conCuenta('/api/avisos/reels-voto', { mios }); } catch (e) { j = null; }
+    // lo que votaste mientras llegaba no se pisa
+    if (j && j.ok) VOTOS.k = Object.assign({}, j.mios, VOTOS.k);
+    else mios.forEach((v) => VOTOS.pedido.delete(v));
+  }
+  return VOTOS.k[vid] || '';
+}
+
 /**
  * «¿Quién ganó?»: un voto por cuenta (`POST /api/avisos/reels-voto {v, k}`; el mismo lado otra vez lo saca). Cómo van los
  * votos (`GET /api/avisos/reels-votos?v=`) se ve después de votar, y recién con 20. Nunca se sabe quién votó qué.
@@ -217,6 +240,7 @@ function QuienGano({ x }) {
     setV(null); setMio(''); setEst(''); setUlt('');
     fetch('/api/avisos/reels-votos?v=' + encodeURIComponent(vid), { headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : null)).then((j) => { if (vivo && j) setV(j); }).catch(() => {});
+    misVotos(vid).then((k) => { if (vivo && k) setMio((m) => m || k); });
     return () => { vivo = false; };
   }, [vid]);
   const votar = async (k) => {
@@ -230,6 +254,7 @@ function QuienGano({ x }) {
     // sólo una respuesta buena cuenta: con cualquier otra el voto no se da por hecho
     if (!j || !j.ok) { setEst('mal'); return; }
     setMio(j.mio || '');
+    VOTOS.k[vid] = j.mio || '';
     setV({ n: j.n, r: j.r });
     setEst('');
   };
