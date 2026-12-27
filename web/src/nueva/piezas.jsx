@@ -19,6 +19,8 @@ export const ESCENAS = {
   papel2: 'web/papel2.webp',
   rasgado: 'web/rasgado.webp',
   rasgado2: 'web/rasgado2.webp',
+  'rasgado-am': 'web/rasgado-am.webp',
+  'rasgado2-am': 'web/rasgado2-am.webp',
   muro: 'web/muro.webp',
   escena: 'web/escena.webp',
   premium: 'web/k-insignia-premium.webp',

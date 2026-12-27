@@ -10,19 +10,15 @@ import css from './entrada.css?inline';
 import { limpio, normNombre, num, quienMira, utc } from '../../liga.js';
 import { useAhora } from '../../ahora_mismo.jsx';
 import { Boton, Cara, Escudo, Foto, Tarjeta, escena } from '../piezas.jsx';
-import { Camino, Salas } from './entrada_pasos.jsx';
+import { Salas } from './entrada_pasos.jsx';
+import { Barra, usePortada } from './entrada_portada.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 
-/** Los dibujos de las cuatro puertas, dentro del R2 público. ⚠️ Las fotos de la maqueta (la mano, la capucha y el micro) no van
- *  hasta saber de quién son: el micro de «Tomas el micro» es un dibujo nuestro */
-export const ESCENAS = {
-  rapear: 'web/ia-microfono.webp',
-  batallas: 'web/ia-metro.webp',
-  competir: 'web/ia-mercado.webp',
-  plaza: 'web/ia-plaza.webp',
-};
-const img = (liga, k) => { const r2 = liga && liga.d && liga.d.r2; return r2 ? r2 + '/' + ESCENAS[k] : ''; };
+/** Las fotos y los videos de la maqueta, dentro del R2 público (`web/…`) */
+const img = (liga, k) => { const r2 = liga && liga.d && liga.d.r2; return r2 ? r2 + '/web/' + k : ''; };
+/** Un videíto mudo por puerta: se baja la primera vez que hace falta y corre uno solo a la vez */
+const PUERTA = { rapear: ['rap', '50% 30%'], batallas: ['v-b', '42% 30%'], competir: ['v-m', '45% 30%'], plaza: ['v-p', '50% 30%'] };
 
 const VUELTA = 'lg:en-vuelta';
 /** Entrar con su cuenta. Al volver, quien ya tiene cuenta sigue al Lobby */
@@ -31,40 +27,11 @@ function entrar() {
   if (W.urlLogin) location.href = W.urlLogin('s');
 }
 
-/** La letra gigante: llena el ancho, diga lo que diga. En el celular, cada palabra en su renglón */
-function Letra({ a, b }) {
-  const ref = useRef(null);
-  useLayoutEffect(() => {
-    const L = ref.current;
-    if (!L) return undefined;
-    const cabe = () => {
-      const s = Array.from(L.children);
-      const an = L.clientWidth;
-      if (!an) return;
-      s.forEach((x) => { x.style.fontSize = ''; });
-      L.style.fontSize = '100px';
-      const w = s.map((x) => x.offsetWidth || 1);
-      const chico = W.matchMedia && W.matchMedia('(max-width:680px)').matches;
-      if (chico) {
-        L.style.fontSize = '';
-        s.forEach((x, i) => { x.style.fontSize = Math.min((100 * an) / w[i], W.innerHeight * 0.19) + 'px'; });
-        return;
-      }
-      const junto = w[0] + w[1] + 22;
-      L.style.fontSize = Math.max(40, Math.min((100 * an) / junto, W.innerHeight * 0.3, 330)) + 'px';
-    };
-    cabe();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe).catch(() => {});
-    W.addEventListener('resize', cabe);
-    return () => W.removeEventListener('resize', cabe);
-  }, [a, b]);
-  return <div className="let gr" ref={ref} aria-hidden="true"><span>{a}</span><span className="tu">{b}</span></div>;
-}
-
 // ── 1. la portada ──
 function Portada({ liga, dc, ir, nombre, setNombre }) {
   const ahora = useAhora();
   const [texto, setTexto] = useState('');
+  const [escribe, setEscribe] = useState(false);
   const caja = useRef(null);
   const titulo = useRef(null);
   const llamadas = (ahora && Array.isArray(ahora.ll) ? ahora.ll : []).filter((x) => x && x.p > 0);
@@ -93,12 +60,12 @@ function Portada({ liga, dc, ir, nombre, setNombre }) {
   const otro = () => { setNombre(''); setTexto(''); setTimeout(() => { if (caja.current) caja.current.focus(); }, 0); };
   const sigue = dc ? () => ir('') : entrar;
   const ev = (n) => (n === 1 ? 'un evento' : num(n) + ' eventos');
+  const P = usePortada({ liga, nombre, dice, escribe });
   return (
-    <header className="bat">
-      <div className="esc" aria-hidden="true">
-        <Foto className="fon" src={escena(liga, 'escena')} lazy={false} />
-        <Letra a={nombre ? 'Sigue' : '¿Quién'} b={nombre ? dice : 'sigue?'} />
-      </div>
+    <header className="bat" data-e={P.e} ref={P.caja}>
+      {P.atras}
+      {P.adelante}
+      <Barra dc={dc} ir={ir} entrar={entrar} />
       <div className={'an pie' + (nombre ? ' ya' : '')}>
         <div>
           <h1>Aquí encuentras<br />con quién rapear</h1>
@@ -109,7 +76,7 @@ function Portada({ liga, dc, ir, nombre, setNombre }) {
               <span>{rapean ? <b>{num(rapean)} rapeando ahora. </b> : null}{hoy ? <span className="hh">Evento {hoy}</span> : null}</span>
             </p>
           ) : null}
-          <div className="acc"><Boton onClick={sigue}>{dc ? 'Ir al Lobby' : 'Entrar gratis'}</Boton></div>
+          <div className="acc"><Boton onClick={sigue}>{dc ? 'Ir al Lobby' : 'Entrar gratis'}</Boton>{P.boton}</div>
         </div>
         <div className="hoj"><i className="cin" />
           {nombre ? (
@@ -128,7 +95,7 @@ function Portada({ liga, dc, ir, nombre, setNombre }) {
             <form onSubmit={manda}>
               <label htmlFor="en-nom">¿Sigues tú? Escribe tu nombre</label>
               <div className="cam">
-                <input id="en-nom" ref={caja} placeholder="Tu nombre de rapero" autoComplete="off" maxLength={18} spellCheck={false} value={texto} onChange={(e) => setTexto(e.target.value)} />
+                <input id="en-nom" ref={caja} placeholder="Tu nombre de rapero" autoComplete="off" maxLength={18} spellCheck={false} value={texto} onFocus={() => setEscribe(true)} onBlur={() => setEscribe(false)} onChange={(e) => setTexto(e.target.value)} />
                 <button type="submit">Sigo yo</button>
               </div>
             </form>
@@ -142,6 +109,37 @@ function Portada({ liga, dc, ir, nombre, setNombre }) {
 // ── 2. qué quieres hacer: cuatro carteles, el que miras se abre ──
 function Puertas({ liga, ir }) {
   const [on, setOn] = useState(0);
+  const lista = useRef(null);
+  const [va, setVa] = useState({ ve: false, cen: 0 });
+  const [suena, setSuena] = useState({});
+  const [chico, setChico] = useState(() => !!(W.matchMedia && W.matchMedia('(max-width:740px)').matches));
+  const quieto = useMemo(() => !!((W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches) || (navigator.connection && navigator.connection.saveData)), []);
+  useEffect(() => {
+    const L = lista.current;
+    if (quieto || !L || typeof IntersectionObserver === 'undefined') return undefined;
+    const mq = W.matchMedia('(max-width:740px)');
+    const cambia = () => setChico(mq.matches);
+    mq.addEventListener('change', cambia);
+    const cerca = new IntersectionObserver((a) => setVa((x) => ({ ...x, ve: a[0].isIntersecting })), { rootMargin: '120px' });
+    cerca.observe(L);
+    const medio = new IntersectionObserver((a) => { for (const x of a) if (x.isIntersecting) { const cen = Array.from(L.children).indexOf(x.target); setVa((y) => ({ ...y, cen })); } }, { rootMargin: '-46% 0px -46% 0px' });
+    Array.from(L.children).forEach((x) => medio.observe(x));
+    return () => { cerca.disconnect(); medio.disconnect(); mq.removeEventListener('change', cambia); };
+  }, [quieto]);
+  // sólo el que se mira corre; los demás se pausan donde iban
+  const cual = va.ve ? (chico ? va.cen : on) : -1;
+  useEffect(() => {
+    if (quieto || !lista.current) return;
+    Array.from(lista.current.children).forEach((li, i) => {
+      const v = li.querySelector('video');
+      if (!v) return;
+      if (i !== cual) { v.pause(); return; }
+      if (!v.src) v.src = v.dataset.src;
+      v.muted = true;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => { /* sin permiso para moverse: queda la foto */ });
+    });
+  }, [cual, quieto]);
   const mejor = useMemo(() => (liga.d.tabla || []).reduce((m, f) => ((f.oro || 0) > ((m && m.oro) || 0) ? f : m), null), [liga]);
   const P = [
     ['rapear', 'rival', <>Rapear</>, 'Salas con beat las 24 horas. Entras y le das.'],
@@ -152,10 +150,11 @@ function Puertas({ liga, ir }) {
   return (
     <section className="pue"><div className="an">
       <h2>¿Qué quieres hacer?</h2>
-      <ul className="ops">{P.map(([k, r, t, x], i) => (
+      <ul className="ops" ref={lista}>{P.map(([k, r, t, x], i) => (
         <li key={k} className={on === i ? 'on' : undefined}>
           <button type="button" className="op" onClick={() => ir(r)} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
-            <Foto src={img(liga, k)} className="fo" />
+            <Foto src={img(liga, PUERTA[k][0] + '.webp')} className="fo" style={{ '--p': PUERTA[k][1] }} />
+            {quieto || !img(liga, 'x') ? null : <video className={suena[k] ? 've' : undefined} muted loop playsInline preload="none" tabIndex={-1} style={{ '--p': PUERTA[k][1] }} data-src={img(liga, PUERTA[k][0] + '.mp4')} onPlaying={() => setSuena((x) => (x[k] ? x : { ...x, [k]: true }))} />}
             {k === 'competir' && mejor ? <Tarjeta k={mejor.k} chica className="tar" /> : null}
             <i aria-hidden="true" />
             <span><b className="gr">{t}</b><small>{x}</small></span>
@@ -166,6 +165,27 @@ function Puertas({ liga, ir }) {
   );
 }
 
+/** Una palabra en un renglón, achicada sólo si no entra en su caja */
+function Cabe({ children, className, tag: T = 'span' }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const e = ref.current;
+    if (!e) return undefined;
+    const cabe = () => {
+      e.style.fontSize = '';
+      const p = e.parentElement;
+      const cs = getComputedStyle(p);
+      const an = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (an > 0 && e.offsetWidth > an) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * an) / e.offsetWidth + 'px';
+    };
+    cabe();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe).catch(() => {});
+    W.addEventListener('resize', cabe);
+    return () => W.removeEventListener('resize', cabe);
+  }, [children]);
+  return <T ref={ref} className={className}>{children}</T>;
+}
+
 // ── 3. así de fácil ──
 function Facil({ liga, nombre }) {
   const ahora = useAhora();
@@ -174,56 +194,81 @@ function Facil({ liga, nombre }) {
     <section className="fac"><div className="an">
       <h2>Así de fácil</h2>
       <ol className="pas">
+        <li className="cbl" aria-hidden="true"><svg viewBox="0 0 1200 400" preserveAspectRatio="none" width="100%" height="100%"><path pathLength="1" d="M230 215C225 420 330 440 372 356S420 250 470 270M770 300C836 250 850 90 800 130S820 400 900 372 960 250 1010 330 1120 420 1130 470" /></svg></li>
         <li><span className="gr">Entras</span><p>Un toque y ya estás. No pagas nada.</p>
-          <div className="obj"><div className="pase"><i className="cin x3" /><small>Tu entrada</small><b>{nombre || 'Tu nombre'}</b><em>Gratis</em></div></div></li>
+          <div className="obj"><div className="pase"><i className="cin x3" /><small>Tu entrada</small><i className="sel">Dentro</i><Cabe tag="b">{nombre || 'Tu nombre'}</Cabe><em>Gratis</em></div></div></li>
         <li><span className="gr">Eliges sala</span><p>{salas.length ? 'Suenan las 24 horas. Toca una y oye su ritmo.' : 'Hay salas con beat a toda hora. Entras a la que quieras.'}</p>
           {salas.length ? <div className="obj"><Salas salas={salas} /></div> : null}</li>
         <li><span className="gr">Tomas el micro</span><p>O te quedas a escuchar. Nadie te obliga el primer día.</p>
-          <div className="obj mic" aria-hidden="true"><div className="mq"><b className="gr">{nombre || 'Tu turno'}</b>
-            <svg viewBox="0 0 120 170" fill="none"><rect x="34" y="4" width="52" height="92" rx="26" fill="currentColor" /><path d="M42 30h36M42 46h36M42 62h36" stroke="var(--m)" strokeWidth="6" strokeLinecap="round" /><path d="M14 66v8a46 46 0 0 0 92 0v-8M60 120v30M32 162h56" stroke="currentColor" strokeWidth="13" strokeLinecap="round" /></svg></div></div></li>
+          <div className="obj"><Foto src={img(liga, 'micro-corte.webp')} className="mi" /></div></li>
       </ol>
     </div></section>
   );
 }
 
 // ── 5. esto acaba de pasar ──
+/** «Heineken Free», no «HEINEKEN FREE»: el nombre del evento se lee en una frase */
+const suave = (s) => { const x = limpio(s); return x === x.toUpperCase() ? x.toLowerCase().replace(/(^|[\s("'-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()) : x; };
+/** La última cacería de la semana: quién, a quién y cuánto cobró */
+function caceria(liga) {
+  const xs = (((liga.d || {}).mw || {}).b || []).filter((b) => b && b.e === 'cazado' && b.c && (b.c.por || []).length && b.k);
+  // primero el número uno; si no cayó, la de más puntos
+  xs.sort((p, q) => (q.cat === 'rey') - (p.cat === 'rey') || (q.c.por[0].cobra || q.v || 0) - (p.c.por[0].cobra || p.v || 0));
+  return xs[0] || null;
+}
 function Muro({ liga, ir }) {
-  const filas = useMemo(() => {
-    if (!liga.muroListo) return [];
-    const out = [];
-    for (const it of liga.muroLimpio()) {
-      if (!it || ['anuncio', 'promo', 'liga', 'pase', 'svlunes', 'svchat', 'svsemana', 'svmeta'].includes(it.tipo)) continue;
-      let x = null;
-      try { x = liga.itemMuro(it); } catch (e) { x = null; }
-      if (x && x[1]) out.push({ id: it.id || out.length, t: String(x[1]).replace(/\bcartas\b/g, 'tarjetas').replace(/\bcarta\b/g, 'tarjeta'), v: x[2] || [], c: x[3] || '', d: x[4] || null, sv: it.sv || '' });
-      if (out.length >= 4) break;
-    }
-    return out;
+  const D = useMemo(() => {
+    const ll = liga.llavesPorFecha().filter((x) => x.sv && (x.participantes || 0) > 1 && liga.campeon(x).length && !/sin t[ií]tulo/i.test(liga.nombreLlave(x))).slice(0, 4);
+    const v = (((liga.d || {}).feed) || []).find((x) => x && x.vid && x.tit);
+    return { b: caceria(liga), ll, v };
   }, [liga]);
-  if (filas.length < 2) return null;
-  const abrir = (d) => {
-    if (d && d.carta) return ir('r/' + encodeURIComponent(d.carta));
-    if (d && d.perfil) return ir('r/' + encodeURIComponent(d.perfil));
-    if (d && d.llave != null) return ir('llave/' + encodeURIComponent(d.llave));
-    if (d && d.ruta) return ir(d.ruta);
-    return ir('publicaciones');
+  const { b, ll, v } = D;
+  if (!ll.length) return null;
+  const evento = (x) => {
+    const g = liga.campeon(x);
+    const k = ((x.tabla || []).find((f) => f[1] === 'Campeón') || [])[0];
+    const f = (liga.d.tabla || []).find((q) => normNombre(limpio(q.n)) === normNombre(limpio(k || '')));
+    const n = x.personas || x.participantes || 0;
+    return { g: g.join(' y '), dos: g.length > 1, k: f ? f.k : '', pos: f ? f.pos : 0, n, ev: suave(liga.nombreLlave(x)), sv: limpio((((liga.d || {}).svs || []).find((q) => q && (q.sv === x.sv || q.sigla === x.sv)) || {}).nombre || x.sv), dia: String(liga.dia(liga.fechaLlave(x)) || '').replace(/( ·)? \d{1,2}:\d\d.*$/, '') };
   };
+  // el que tiene tarjeta va en el cartel grande, como en la maqueta; el otro, al lado
+  const con = Math.max(0, ll.findIndex((x) => { const q = evento(x); return q.k && liga.cartaUrl(q.k, 'temporada'); }));
+  const la = ll[con];
+  const lb = ll.filter((x) => x !== la)[0];
+  const A = evento(la);
+  const B = lb ? evento(lb) : null;
+  const caz = b ? b.c.por.map((p) => liga.aka(p.n, p.k)).join(' y ') : '';
+  const pts = b ? b.c.por[0].cobra || b.v : 0;
   return (
     <section className="mur"><div className="an">
-      <div className="tit"><h2>Esto acaba de pasar</h2><button type="button" className="lk" onClick={() => ir('publicaciones')}>Ver todo</button></div>
-      <div className={'afi afi' + filas.length}>{filas.map((f, i) => {
-        const k = f.v[0] === 'carta' || f.v[0] === 'cara' ? f.v[1] : '';
-        return (
-          <button key={f.id} type="button" className={'af a' + (i + 1)} onClick={() => abrir(f.d)}>
-            {i === 0 || i === 2 ? <i className={'cin ' + (i ? 'x1' : 'x3')} /> : null}
-            <span className="gr">{f.t}</span>
-            {f.c ? <small>{f.c.charAt(0).toUpperCase() + f.c.slice(1)}</small> : null}
-            {f.v[0] === 'carta' && k ? <Tarjeta k={k} carta={f.v[2] || 'temporada'} chica className="cao" />
-              : k ? <Cara k={k} t={0} className="car2" /> : null}
-            {f.sv ? <Escudo sv={f.sv} t={58} className="lo" /> : null}
+      <div className="tit"><h2>Esto acaba de pasar</h2><button type="button" className="lk" onClick={() => ir('publicaciones')}>Ver todas<span className="mas"> las noticias</span></button></div>
+      <div className="afi">
+        {b ? (
+          <button type="button" className="af a1" onClick={() => ir('llave/' + encodeURIComponent(b.c.n))}>
+            <span className="gr"><Cabe>{caz}</Cabe><Cabe>{(b.c.por.length > 1 ? 'cazaron a ' : 'cazó a ') + liga.aka(b.n, b.k)}</Cabe></span>
+            <span className="bsc"><b className="gr">Se busca</b><span className="ret"><Cara k={b.k} t={0} /><em className="gr">Cazado</em></span><s className="gr">{num(pts)}</s></span>
+            <span className="se"><b>{(b.c.por.length > 1 ? 'Cobraron ' : 'Cobró ') + num(pts) + ' puntos'}</b>{b.cat === 'rey' ? 'por ganarle al número uno, que tenía recompensa' : 'por ganarle a alguien con recompensa'}</span>
           </button>
-        );
-      })}</div>
+        ) : null}
+        <button type="button" className="af a2" onClick={() => ir('llave/' + encodeURIComponent(la.n))}>
+          <span className="gr">{A.g + (A.dos ? ' se llevaron ' : ' se llevó ') + A.ev}</span>
+          <span className="col">{'Fue en ' + A.sv + (A.dia ? ', ' + A.dia : '') + '.' + (A.n > 2 ? ' Entraron ' + A.n + ' raperos y sólo quedó' + (A.dos ? 'n ellos.' : ' uno.') : '') + (!A.dos && A.pos && A.pos <= 100 ? ' Va en el puesto ' + A.pos + ' del ranking.' : '')}</span>
+          {A.k && liga.cartaUrl(A.k, 'temporada') ? <Tarjeta k={A.k} chica className="cao" /> : null}
+          <Escudo sv={la.sv} t={58} className="lo" />
+        </button>
+        {v ? (
+          <button type="button" className="af a3" onClick={() => ir('videos/' + encodeURIComponent(v.vid))}>
+            <i className="cin x1" /><i className="cin x2" /><span className="fo"><img src={'https://i.ytimg.com/vi/' + encodeURIComponent(v.vid) + '/hqdefault.jpg'} alt="" loading="lazy" decoding="async" /></span>
+            <b>{limpio(String(v.tit).split('|').slice(-1)[0].replace(/#\S+/g, '')).trim() || limpio(v.tit)}</b><small>Mírala aquí mismo</small>
+          </button>
+        ) : null}
+        {B ? (
+          <button type="button" className="af a4" onClick={() => ir('llave/' + encodeURIComponent(lb.n))}>
+            <span className="gr">{B.g + (B.dos ? ' ganaron ' : ' ganó ') + B.ev}</span><b>{B.sv}</b><small>{B.n + ' raperos' + (B.dia ? ', ' + B.dia : '')}</small>
+            <Escudo sv={lb.sv} t={52} className="lo" />
+          </button>
+        ) : null}
+      </div>
     </div></section>
   );
 }
@@ -315,13 +360,15 @@ export default function Entrada({ liga, ir }) {
     <main className="en">
       <Portada liga={liga} dc={dc} ir={ir} nombre={nombre} setNombre={setNombre} />
       <Puertas liga={liga} ir={ir} />
+      <div className="cor"><i className="ras vd" /></div>
       <Facil liga={liga} nombre={nombre} />
-      <Camino liga={liga} dc={dc} ir={ir} entrar={entrar} />
+      <div className="cor"><i className="ras ne" /></div>
       <Muro liga={liga} ir={ir} />
       <Comunidades liga={liga} ir={ir} />
       <Tarjetas liga={liga} dc={dc} ir={ir} nombre={nombre} />
       <Preguntas />
       <section className="fin">
+        <Foto src={img(liga, 'capucha.webp')} className="ff" />
         <div className="an">
           <h2 className="gr">{nombre ? <><span>{nombre},</span><span>sigues tú</span></> : <><span>Te están</span><span>esperando</span></>}</h2>
           <p>El micro ya está prendido. Faltas tú.</p>

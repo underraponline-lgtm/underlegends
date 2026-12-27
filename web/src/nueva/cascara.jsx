@@ -382,6 +382,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
   const U = useUlaya();
   const RP = useRedesPremio();
   const hayRedes = !!(RP && RP.on && !SERIAS.has(ruta.pagina));
+  const sola = ruta.pagina === 'entrada';
   const cerrar = useCallback(() => setHoja(''), []);
   const cerrarMenu = useCallback(() => setMenu(false), []);
   const abrir = useCallback((h) => {
@@ -398,11 +399,12 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
   return (
     <>
       <a className="sal0" href="#nv-pagina" onClick={(e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); const el = r.getElementById && r.getElementById('nv-pagina'); if (el) el.focus(); }}>Saltar al contenido</a>
-      <Cabecera ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />
+      {/* la Entrada trae su propia barra (como en la maqueta): sin la cabecera ni la barra de abajo */}
+      {sola ? null : <Cabecera ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
       <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} conUlaya={!U.oculta} />
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
       <Pie liga={liga} ir={ir} onRedes={hayRedes ? () => abrir('red') : null} />
-      <Abajo ruta={ruta} ir={ir} dc={dc} onYo={() => abrir('yo')} />
+      {sola ? null : <Abajo ruta={ruta} ir={ir} dc={dc} onYo={() => abrir('yo')} />}
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
       {dc && dc.clave && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
