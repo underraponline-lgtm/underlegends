@@ -6165,15 +6165,12 @@
   "Eric": {
    "FFA": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 6000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "pts": 10875,
+    "racha": "0/0"
    }
   },
   "EricRJ": {
@@ -6184,17 +6181,6 @@
     "ovr": 42,
     "pod": 0,
     "pts": 1250,
-    "racha": "0/0"
-   }
-  },
-  "Erickkarma 🇲🇽": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3750,
     "racha": "0/0"
    }
   },
@@ -9505,6 +9491,15 @@
     "pod": 0,
     "pts": 17562,
     "racha": "0/1"
+   },
+   "FFA": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 1875,
+    "racha": "0/0"
    }
   },
   "Karumailafmasha🇹🇼": {

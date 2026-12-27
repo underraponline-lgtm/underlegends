@@ -2255,7 +2255,7 @@
   ["", "Alias posible", "el ciclo · una cuenta, dos nombres", "DOS NOMBRES: «Saico» → «Saiko» · cuenta 942540846685909002", "1 prueba(s) · se anotó como «Saico»", "Resuelto", "Es la misma persona — la misma persona: «Saico» ya es alias de Saiko", "el ciclo (cierre)", "", ""],
   ["", "Alias posible", "el ciclo · dos cuentas, una persona", "DOS CUENTAS: «Nobucito» → «Nobu» · cuentas 1577016388894064833 y 1445803811758276660", "el mismo país, nombres parecidos y nunca jugaron el mismo evento", "Pendiente", "", "", "", ""],
   ["", "Batalla sin ganador", "llaves de Discord", "HUZZ · FFA · 18/12 · octavos · sin limites 🇵🇪 🆚 six 🇦🇪", "no aparece nadie después · https://discord.com/channels/1468472442925092958/1487207377601040516/1583697107863339171", "Resuelto", "decidido: ganó sin limites 🇵🇪", "el ciclo", "", ""],
-  ["", "Nombre desconocido", "evento #811", "Erickkarma 🇲🇽", "", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #811", "Erickkarma 🇲🇽", "", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
   ["", "Nombre desconocido", "evento #811", "Lil supadrastro 🇨🇴", "", "Pendiente", "", "", "", ""],
   ["", "Bracket incompleto", "llaves de Discord", "Opening Especial Pashion 5 · ACAD · 18/12", "sin campeón y sin tocar hace 12 h o más: la guía (Parte 1) lo descarta y NO se sumó nada. Si cuenta, completa la final en la llave | final: FIN 🏳️‍⚧ vs Julda 🇨🇴 · https://discord.com/channels/765045834647339038/1309234583023124531/1583556200208007191", "Resuelto", "la final ya está ganada en el #826 cargado, que es esta misma llave (su link)", "el ciclo", "", ""],
   ["", "alta", "bot /card", "alvarz = 1400844754308042812", "no se pudo agregar solo", "Resuelto", "su Discord ya está en la Lista, como «alvarz»", "el ciclo", "", ""],
@@ -2405,6 +2405,7 @@
   ["", "Nombre desconocido", "evento #815", "Siaek", "", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #845", "Psico", "Saiko, PSIKO", "Resuelto", "Es PSIKO — alias de PSIKO: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #845", "marcos el folla panchok", "", "Resuelto", "Es Marcos — alias de Marcos: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
-  ["", "alta", "bot /card", "👤 | zGhostz 𓆰 𓆪 = 1016611054672945204", "sv DRA · ¿es Ghost?", "Resuelto", "Entra a la Lista como «zGhostz» — es Miembro de DRA, usó /card y nadie de la Lista se llama así", "el ciclo (R39)", "", ""]
+  ["", "alta", "bot /card", "👤 | zGhostz 𓆰 𓆪 = 1016611054672945204", "sv DRA · ¿es Ghost?", "Resuelto", "Entra a la Lista como «zGhostz» — es Miembro de DRA, usó /card y nadie de la Lista se llama así", "el ciclo (R39)", "", ""],
+  ["", "alta", "bot /card", "aka-ziur = 1459978485513846885", "sv FFA · sin país (ni bandera en el apodo ni rol de país)", "Resuelto", "Ya está resuelto — esa cuenta no compitió en la T1 y nadie de la Lista se llama parecido: no hay puntos ni fila en juego", "el ciclo (R34)", "", ""]
  ]
 }

@@ -1721,28 +1721,15 @@
   },
   "Eric": {
    "avisado": "2026-12-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-20T00:49:05+00:00",
-   "did": "",
-   "evento": "Anything Goes",
-   "n": 827,
-   "sv": "FFA",
-   "vence": "2026-12-27T00:49:05+00:00",
-   "vencido": false
-  },
-  "Erickkarma": {
-   "avisado": "2026-12-19",
-   "chat": "2026-12-19",
-   "con": null,
-   "cumplido": "",
+   "con": 827,
+   "cumplido": "2026-12-20T00:49:05+00:00",
    "debut": "2026-12-19T04:06:54+00:00",
    "did": "",
    "evento": "HUZZ",
    "n": 811,
    "sv": "FFA",
    "vence": "2026-12-26T04:06:54+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Eskerry": {
    "avisado": "2026-12-15",

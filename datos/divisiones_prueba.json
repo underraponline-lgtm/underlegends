@@ -216,13 +216,13 @@
     ],
     [
      "Zafeyn",
-     165,
+     164,
      12,
      3,
      1,
      [
       [
-       22,
+       21,
        "MCO"
       ],
       [
@@ -912,27 +912,6 @@
      ]
     ],
     [
-     "Prosu",
-     77,
-     9,
-     4,
-     0,
-     [
-      [
-       17,
-       "Neo"
-      ],
-      [
-       8,
-       "Bloody"
-      ],
-      [
-       8,
-       "Erickkarma 🇲🇽"
-      ]
-     ]
-    ],
-    [
      "Leiter",
      77,
      3,
@@ -1328,6 +1307,27 @@
       [
        18,
        "LAST"
+      ]
+     ]
+    ],
+    [
+     "Prosu",
+     61,
+     7,
+     5,
+     2,
+     [
+      [
+       17,
+       "Neo"
+      ],
+      [
+       -10,
+       "Sami"
+      ],
+      [
+       -22,
+       "Carlosmo"
       ]
      ]
     ],
@@ -2695,14 +2695,10 @@
     [
      "Bloody",
      17,
-     8,
+     7,
      5,
      0,
      [
-      [
-       -8,
-       "Prosu"
-      ],
       [
        -22,
        "Sami"
@@ -2710,6 +2706,10 @@
       [
        18,
        "Vandu"
+      ],
+      [
+       -16,
+       "Bau"
       ]
      ]
     ],
@@ -5299,19 +5299,6 @@
      ]
     ],
     [
-     "Erickkarma 🇲🇽",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -8,
-       "Prosu"
-      ]
-     ]
-    ],
-    [
      "Eskerry",
      0,
      1,
@@ -7676,7 +7663,7 @@
   "Blaax": 974,
   "Blaxx": 1022,
   "Bledox": 1000,
-  "Bloody": 1073,
+  "Bloody": 1079,
   "Bludi🇨🇴": 986,
   "Blue": 988,
   "Blurryface": 972,
@@ -7790,7 +7777,6 @@
   "Enzinho": 988,
   "Erian": 1092,
   "EricRJ": 989,
-  "Erickkarma 🇲🇽": 991,
   "Erik": 968,
   "Erizo": 995,
   "Eseeka": 982,
@@ -8152,7 +8138,7 @@
   "Poxe": 935,
   "Presagio": 1064,
   "Prodigy": 1018,
-  "Prosu": 1104,
+  "Prosu": 1094,
   "Provenza": 1058,
   "Pulido": 993,
   "Puppy": 1068,
@@ -8550,7 +8536,6 @@
   "Eremita 🇦🇷": 0,
   "Erian": 0,
   "Eric": 0,
-  "Erickkarma 🇲🇽": 0,
   "Eskerry": 0,
   "Evangeline": 0,
   "Eze": 0,
@@ -8729,7 +8714,7 @@
   "Player": 5,
   "Pomberito": 0,
   "Poxe": 0,
-  "Prosu": 3,
+  "Prosu": 2,
   "Provenza": 2,
   "Pulido": 0,
   "R-Flow": 0,
@@ -8995,7 +8980,6 @@
   "Eremita 🇦🇷": 5,
   "Erian": 5,
   "Eric": 5,
-  "Erickkarma 🇲🇽": 5,
   "Eskerry": 5,
   "Evangeline": 5,
   "Eze": 5,
@@ -9174,7 +9158,7 @@
   "Player": 4,
   "Pomberito": 5,
   "Poxe": 5,
-  "Prosu": 4,
+  "Prosu": 5,
   "Provenza": 5,
   "Pulido": 5,
   "R-Flow": 5,
@@ -9560,11 +9544,6 @@
    [
     "2026-12-14",
     "PRAISERIZA",
-    4
-   ],
-   [
-    "2026-12-14",
-    "Prosu",
     4
    ],
    [
@@ -11590,7 +11569,6 @@
    "Over",
    "PRAISERIZA",
    "Panchok",
-   "Prosu",
    "Sin Limites",
    "Soulb",
    "Thaniel",
