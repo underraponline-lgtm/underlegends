@@ -509,7 +509,8 @@
 .lb .dia .hj{min-height:0;grid-template:auto/minmax(0,1fr)}
 .lb .dia .hj button{grid-area:auto;padding:16px 14px 10px}
 .lb .ran .an.lb-sin-rey{grid-template-columns:minmax(0,1fr)}
-.lb .rms .rm .nv-foto{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.lb .rms .rm .nv-foto{width:46px;height:46px;object-fit:cover;border-radius:50%}
+.lb .rms .rm{align-content:space-between}
 .lb .ran .rey .nv-foto{width:100%}
 @media(max-width:740px){.lb .cuad.lb-c2{grid-template-columns:minmax(0,1fr)}}
 /* (27/12, la pasada con la página a la vista) */

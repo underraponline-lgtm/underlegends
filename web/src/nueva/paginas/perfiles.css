@@ -34,10 +34,11 @@
 .pf-zpa i{color:#111}
 .pf-zrs9 a{display:grid;place-items:center;min-width:44px;min-height:44px}
 .pf-zln{display:flex;flex-wrap:wrap;gap:0 22px}
-.pf-zpb1{grid-template-columns:minmax(0,1fr)}
-.pf-zpb1>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
-@media(max-width:900px){.pf-zpb1>div:first-child{grid-template-columns:minmax(0,1fr)}}
+.pf-zpb.pf-zpb1{grid-template-columns:minmax(0,1fr)}
+.pf-zpb.pf-zpb1>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+@media(max-width:900px){.pf-zpb.pf-zpb1>div:first-child{grid-template-columns:minmax(0,1fr)}}
 .pf-z20.pf-zl9 b{font-size:clamp(72px,7.4vw,104px)}
+.pf-zrv{align-content:start}
 .pf-zer9{font-size:16px;font-weight:700;margin-top:6px}
 .pf-zrp9{display:grid;gap:14px;justify-items:start;max-width:560px}
 .pf-zrp9 textarea{width:100%;min-height:120px;padding:12px 14px;font-size:18px;background:#fff;color:#111;border:3px solid #111;border-radius:0}

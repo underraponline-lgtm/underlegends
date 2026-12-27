@@ -245,7 +245,7 @@
 .pf-ow button{background:#17171c;border-bottom:6px solid var(--f,#44444c);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;min-height:44px;transition:translate .2s var(--sale)}
 .pf-ow .pf-lo{width:58px;height:58px}
 .pf-ow b{font-size:28px;text-align:center;overflow-wrap:anywhere}
-.pf-ow b.pf-ch2{font-size:19px;font-stretch:100%;text-transform:none;line-height:1.15;font-weight:900}
+.pf-ow b.pf-ch2{font-size:19px;font-stretch:100%;text-transform:none;line-height:1.15;font-weight:900;overflow-wrap:break-word;hyphens:auto}
 .pf-ow small{font-size:16px;line-height:1.2;text-align:center}
 .pf-ow .pf-bn{width:60px;height:40px}
 
@@ -318,7 +318,7 @@
 .pf-hm thead td,.pf-hm tbody th{width:74px}
 .pf-hm td{height:46px;font-size:20px}
 .pf-hm thead th span+span{display:none}
-.pf-ow{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pf-ow{grid-template-columns:repeat(3,minmax(0,1fr))}.pf-ow b.pf-ch2{font-size:17px;font-stretch:80%}
 .pf-fl{display:none}
 }
 @media(max-width:350px){
