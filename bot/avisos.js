@@ -20723,8 +20723,12 @@ export class Avisos {
     try { PRS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('presentate'); }
     try { POS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('postulaciones'); }
     try { TK.mudar(this, viejo, nuevo); } catch (e) { fallas.push('tickets'); }
-    // 🎁 y los drops de seguir nuestras redes (ver `mudar()` en bot/redes_premio.js)
-    try { RDP.mudar(this, viejo, nuevo); } catch (e) { fallas.push('redes_premio'); }
+    // 🎁 y sus Dragón Drops, los cerrados y los abiertos (27/12/2026: quien perdía su cuenta perdía también lo que tenía sin abrir).
+    // El mismo premio en las dos cuentas es uno: si en la vieja ya se abrió, el cerrado de la nueva sobra
+    try {
+      this.sql.exec('DELETE FROM drops WHERE quien = ? AND abierto = 0 AND origen IN (SELECT origen FROM drops WHERE quien = ? AND abierto = 1)', nuevo, viejo);
+      movidas.drops = this.sql.exec('UPDATE OR IGNORE drops SET quien = ? WHERE quien = ?', nuevo, viejo).rowsWritten || 0;
+    } catch (e) { fallas.push('drops'); }
     // 📬 y su buzón: lo que ya salió en Discord, si lo apagó y sus hilos (ver `mudar()` en bot/buzon.js)
     try { BZ.mudar(this, viejo, nuevo); } catch (e) { fallas.push('buzon'); }
     try { PAS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('pasos'); }

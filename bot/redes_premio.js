@@ -43,13 +43,6 @@ export function tablas(sql) {
 export const TABLAS_QUIEN = ['redes_sigue', 'redes_premio'];
 export function olvidar(o, quien) { for (const t of TABLAS_QUIEN) o.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, String(quien)); }
 
-/**
- * Lo que no va en `TABLAS_QUIEN`: los drops de seguir redes, los de antes y los de los escalones, a la cuenta nueva. Sin esto, en la nueva
- * podría cobrar otra vez, y un Nido sin abrir se quedaría en la vieja
- */
-export function mudar(o, viejo, nuevo) {
-  o.sql.exec("UPDATE OR IGNORE drops SET quien = ? WHERE quien = ? AND (origen LIKE 'star:red:%' OR origen LIKE 'star:redes:%' OR origen LIKE 'nido:redes:%' OR origen LIKE 'cofre5:%:redes:%')", nuevo, viejo);
-}
 /** Las redes por las que ya cobró un Star Dragon, con el premio de antes */
 const deAntes = (o, quien) => todos(o, "SELECT origen FROM drops WHERE quien = ? AND origen LIKE 'star:red:%'", quien).map((r) => r.origen.slice('star:red:'.length));
 /** ¿Lo que cobró antes equivale a este escalón? `n` redes ya pagadas de a una. Pura. */

@@ -3919,7 +3919,12 @@ const ok = (cond, que, det) => {
     o.xpVio(NUEVA, 'sigue', 'konan');
     sql.exec('INSERT INTO sigue (quien, a, t) VALUES (?, ?, ?)', VIEJA, 'oasis', Date.now());
     sql.exec("INSERT INTO sesiones (h, quien, t, vence) VALUES ('hv', ?, ?, ?)", VIEJA, Date.now(), Date.now() + 864e5);
+    // 🎁 lo que tenía sin abrir también viaja, y un premio que ya abrió no sale dos veces
+    const drop = (q, or, ab) => o.sql.exec("INSERT INTO drops (quien, origen, min, t, abierto) VALUES (?, ?, 0, 1, ?)", q, or, ab);
+    drop(VIEJA, 'dra:x1', 0); drop(VIEJA, 'dra:x2', 1); drop(NUEVA, 'dra:x2', 0);
     const mu = await o.mudarCuenta({ viejo: VIEJA, nuevo: NUEVA });
+    const dm = o.sql.exec("SELECT origen, abierto FROM drops WHERE quien = ? AND origen LIKE 'dra:x%' ORDER BY origen", NUEVA).toArray().map((x) => x.origen + x.abierto).join();
+    ok(dm === 'dra:x10,dra:x21', 'los Dragón Drops se mudan con la cuenta, sin repetir ninguno', dm);
     const de = (t, q) => sql.exec(`SELECT COUNT(*) AS n FROM ${t} WHERE quien = ?`, q).toArray()[0].n;
     ok(mu.ok && de('tienda', VIEJA) === 0 && de('tienda', NUEVA) >= 1 && de('xp_log', VIEJA) === 0 && de('xp_log', NUEVA) >= 1
       && de('sigue', NUEVA) >= 1 && de('sesiones', VIEJA) === 0 && o.pedidosEstados({ estados: { [p1.id]: { ok: true } } }).n === 1,

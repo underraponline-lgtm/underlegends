@@ -135,7 +135,7 @@ else {
     && inv(DAN).length === 2 && plata(DAN) === 0, 'tres toques a la vez: cobra uno solo y los otros dos reciben «ya»', [dos, inv(DAN)]);
 
   // la mudanza y la salida
-  const antes = [3, inv(ANA).length, plata(ANA)];
+  const antes = [ors(ANA).length, inv(ANA).length, plata(ANA)];
   await o.mudarCuenta({ viejo: ANA, nuevo: NUE });
   const m = await ver(NUE);
   ok(m.n === 7 && est(m) === 'cobrado,cobrado,cobrado' && (await cobrar(NUE, 7)).error === 'ya' && JSON.stringify([ors(NUE).length, inv(NUE).length, plata(NUE)]) === JSON.stringify(antes) && (await ver(ANA)).n === 0,
