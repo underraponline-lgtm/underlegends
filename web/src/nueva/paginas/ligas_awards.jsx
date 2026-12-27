@@ -4,15 +4,16 @@
 // cambia hasta que cierre.
 // ⚠️ TODAS LAS FECHAS SALEN DE LOS DATOS (`abre`, `cierra`, `nominados`): aquí no hay ninguna escrita. Antes de que salgan
 // los nominados de la gala, el servidor sólo manda cuándo salen: cuándo se vota aparece cuando lo manda.
-// ⚠️ Mientras se vota no se ve cuántos votos lleva nadie: el reparto sale al cerrar. Los nombres de los cofres y los
-// premios son los de `web/src/mesvoto.jsx`, para decir lo mismo que el resto de la página.
+// ⚠️ Mientras se vota no se ve cuántos votos lleva nadie: el reparto sale al cerrar.
+// ⚠️ De los premios sólo se nombran los dos Drops que hoy muestra la Tienda (Nido de dragón y Star Dragon, cuando el
+// servidor dice que los da: `drop_sv`). Lo que se gana por votar y los premios de la gala van sin nombre propio.
 import { useState } from 'react';
 import { siglaDe } from '../../liga.js';
 import { nomTexto, useSalon } from '../../mesawards.jsx';
-import { COFRE, COFRE_GALA, PREMIO_SV, deTemporada, nominadoDe, premiosGala, votosGala, votosSv } from '../../mesvoto.jsx';
+import { deTemporada, nominadoDe, votosGala, votosSv } from '../../mesvoto.jsx';
 import { Bandera, Boton } from '../piezas.jsx';
 import { nombreSv } from './eventos_util.jsx';
-import { Car, Faq, Lo, cap, escenaLg, fondoH, pl, useEnc } from './ligas_util.jsx';
+import { Car, Faq, Lo, cap, elDia, escenaLg, fondoH, pl, useEnc } from './ligas_util.jsx';
 
 const LIGA = '__liga';
 const GRAD = 'linear-gradient(90deg,rgba(3,3,4,.9) 0 26%,rgba(3,3,4,.1) 62%),linear-gradient(0deg,#030304 1%,transparent 40%)';
@@ -38,7 +39,7 @@ function Plazo({ liga, m }) {
   if (!m || !m.abre || !m.cierra) return null;
   return (
     <div className="lg-pz2">
-      <dl><div><dt>{m.votando ? 'Abrió' : 'Abre'}</dt><dd>{cap(liga.dia(m.abre))}</dd></div><div><dt>Cierra</dt><dd>{cap(liga.dia(m.cierra))}</dd></div></dl>
+      <dl><div><dt>{m.votando ? 'Abrió' : 'Abre'}</dt><dd>{cap(elDia(liga, m.abre))}</dd></div><div><dt>Cierra</dt><dd>{cap(elDia(liga, m.cierra))}</dd></div></dl>
     </div>
   );
 }
@@ -104,7 +105,9 @@ export default function Awards({ liga }) {
   const galaVota = !!(g && g.cats && g.votando && !g.cerrado);
   const galaNom = !!(g && g.cats && !g.votando && !g.cerrado);
   const galaFin = !!(g && g.cats && g.cerrado);
-  const premio = PREMIO_SV(S);
+  const premio = S.drop_sv ? 'El Rapero del mes gana un Nido de dragón y los demás un Star Dragon: son Drops, sobres con premios.' : '';
+  const galaN = String((g && (g.nombre || g.temp)) || '');
+  const deGala = /^(la|el) /i.test(galaN) ? galaN : 'la ' + galaN;
 
   // ── la boleta del mes: por servidor (el tuyo primero) y la de toda la Liga ──
   const svsB = ab ? svsDe(S, ab).concat(catsDe(S, ab, LIGA).length ? [LIGA] : []) : [];
@@ -127,10 +130,9 @@ export default function Awards({ liga }) {
   const gPrinc = g && g.cats ? (S.cats || []).filter((c) => !c[3] && noms(gx(c[0])).length) : [];
   const gResto = g && g.cats ? (S.cats || []).filter((c) => c[3] && noms(gx(c[0])).length) : [];
   const gEnc = (c) => (galaVota ? 'mes:' + String(g.temp || '').toLowerCase() + ':' + c : '');
-  const pg = g ? premiosGala(g) : [];
 
   const titulo = ab ? (ab.votando ? 'Vota a los mejores de ' + ab.nombre : 'Ya salieron los nominados de ' + ab.nombre)
-    : galaVota ? 'Vota la gala de la ' + (g.nombre || g.temp) : viv ? 'Los nominados de ' + viv.nombre + ' salen ' + liga.dia(nominadoDe(viv))
+    : galaVota ? 'Vota la gala de ' + deGala : viv ? 'Los nominados de ' + viv.nombre + ' salen ' + elDia(liga, nominadoDe(viv))
       : 'Los premios de cada mes';
   return (
     <>
@@ -138,9 +140,9 @@ export default function Awards({ liga }) {
         <div className="an">
           <div className="lg-tx">
             <h1 className="gr la">{titulo}</h1>
-            <p className="q">Cada mes, cada servidor da hasta {(S.cats_sv || []).length || 'cuatro'} premios{(S.cats_sv || []).length ? ': ' + S.cats_sv.map((c) => String(c[1]).replace(/ del mes$/i, '').toLowerCase()).join(', ') : ''}.{premio ? ' Quien gana se lleva ' + premio + '.' : ''}</p>
+            <p className="q">Cada mes, cada servidor da hasta {(S.cats_sv || []).length || 'cuatro'} premios{(S.cats_sv || []).length ? ': ' + S.cats_sv.map((c) => String(c[1]).replace(/ del mes$/i, '').toLowerCase()).join(', ') : ''}.{premio ? ' ' + premio : ''}</p>
             <Plazo liga={liga} m={ab} />
-            {!ab && viv ? <p className="cd"><span>Se vota desde {liga.dia(viv.vota)}.</span></p> : null}
+            {!ab && viv ? <p className="cd"><span>Se vota desde {elDia(liga, viv.vota)}.</span></p> : null}
             <div className="ac">
               {ab && ab.votando ? <Boton href="#/salon/awards/votar">Votar ahora</Boton> : null}
               {ab && !ab.votando ? <a className="lk" href="#/salon/awards/nominados">Ver los nominados</a> : null}
@@ -157,7 +159,7 @@ export default function Awards({ liga }) {
             <h2 className="gr">{ab.votando ? 'Toca a tu favorito' : 'Los nominados de ' + ab.nombre}</h2>
             <Plazo liga={liga} m={ab} />
             <p>{ab.votando ? 'En cada servidor vota quien compitió ahí en el mes o lo tiene como suyo. Es secreto y se puede cambiar hasta que cierre.'
-              : 'Todavía no se vota. La votación abre ' + liga.dia(ab.abre) + '.'}</p>
+              : 'Todavía no se vota. La votación abre ' + elDia(liga, ab.abre) + '.'}</p>
             {svsB.length > 1 ? (
               <div className="lg-sv" role="group" aria-label="Servidor">
                 {svsB.map((s) => <button key={s} type="button" aria-pressed={s === sb} aria-label={nombreDeSv(liga, s)} onClick={() => setSvB(s)}>
@@ -166,7 +168,7 @@ export default function Awards({ liga }) {
             ) : null}
             <div>
               {ab.votando && vB && vB.N ? (
-                <div className="ct"><p><b className="gr">Votaste {vB.n} de {vB.N}</b>{vB.n >= vB.N ? 'Tu ' + COFRE + ' está listo: búscalo en tus Drops.' : 'Vota ' + (vB.N > 1 ? 'las ' + vB.N : 'la única') + ' y ganas un ' + COFRE + '.'}</p>
+                <div className="ct"><p><b className="gr">Votaste {vB.n} de {vB.N}</b>{vB.n >= vB.N ? 'Tu cofre está listo: búscalo en tus Drops.' : 'Vota ' + (vB.N > 1 ? 'las ' + vB.N : 'la única') + ' y ganas un cofre de Drops.'}</p>
                   <span className="bs" aria-hidden="true">{vB.cats.map((c) => <i key={c} className={vB.hechas.includes(c) ? 'si' : ''} />)}</span></div>
               ) : null}
               <Categorias liga={liga} enc={enc} cats={catsDe(S, ab, sb)} x={(c) => xDe(ab, sb, c)} encId={ab.votando ? encIdB : null} />
@@ -214,18 +216,17 @@ export default function Awards({ liga }) {
       {g ? (
         <section className="lg-ga" id="lgs-gala">
           <div className="an">
-            <h2 className="gr">La gala de la {g.nombre || g.temp}</h2>
+            <h2 className="gr">La gala de {deGala}</h2>
             <p>{galaFin ? 'Ya se votó. Estos son los ganadores de toda la Temporada.'
-              : galaVota ? 'Ya salieron los nominados de toda la Temporada. Se vota hasta ' + liga.dia(g.cierra) + '.'
-                : galaNom ? 'Ya salieron los nominados de toda la Temporada. Se vota desde ' + liga.dia(g.abre) + ' hasta ' + liga.dia(g.cierra) + '.'
-                  : g.nominados ? cap(liga.dia(g.nominados)) + ' salen los nominados de toda la Temporada.' + (g.abre && g.cierra ? ' Se vota desde ' + liga.dia(g.abre) + ' hasta ' + liga.dia(g.cierra) + '.' : '') : ''}
-              {galaFin ? '' : ' Vota cualquiera con cuenta.'}{vG && vG.N && !galaFin ? ' Si votas las ' + vG.N + ' principales te llevas un ' + COFRE_GALA + '.' : ''}</p>
-            {pg.length ? <ul>{pg.map(([q, d]) => <li key={q}><b className="gr">{q}</b>{cap(d)}</li>)}</ul> : null}
+              : galaVota ? 'Ya salieron los nominados de toda la Temporada. Se vota hasta ' + elDia(liga, g.cierra) + '.'
+                : galaNom ? 'Ya salieron los nominados de toda la Temporada. Se vota desde ' + elDia(liga, g.abre) + ' hasta ' + elDia(liga, g.cierra) + '.'
+                  : g.nominados ? cap(elDia(liga, g.nominados)) + ' salen los nominados de toda la Temporada.' + (g.abre && g.cierra ? ' Se vota desde ' + elDia(liga, g.abre) + ' hasta ' + elDia(liga, g.cierra) + '.' : '') : ''}
+              {galaFin ? '' : ' Vota cualquiera con cuenta.'}{vG && vG.N && !galaFin ? ' Si votas las ' + vG.N + ' principales te llevas un cofre de Drops.' : ''}</p>
             {galaFin ? (
               <div className="lg-mw lg-gv"><ul>{gPrinc.concat(gResto).map(([c, n]) => <Ganador key={c} liga={liga} c={c} nombre={deTemporada(n)} x={gx(c)} />)}</ul></div>
             ) : gPrinc.length ? (
               <div className="lg-bo lg-gv">
-                {galaVota && vG && vG.N ? <div className="ct"><p><b className="gr">Votaste {vG.n} de {vG.N}</b>{vG.n >= vG.N ? 'Tu ' + COFRE_GALA + ' está listo: búscalo en tus Drops.' : ''}</p>
+                {galaVota && vG && vG.N ? <div className="ct"><p><b className="gr">Votaste {vG.n} de {vG.N}</b>{vG.n >= vG.N ? 'Tu cofre está listo: búscalo en tus Drops.' : ''}</p>
                   <span className="bs" aria-hidden="true">{vG.cats.map((c) => <i key={c} className={vG.hechas.includes(c) ? 'si' : ''} />)}</span></div> : null}
                 <Categorias liga={liga} enc={enc} cats={gPrinc} x={gx} encId={galaVota ? gEnc : null} temporada />
                 {gResto.length ? <p><button type="button" className="lk" aria-expanded={otras} onClick={() => setOtras(!otras)}>{otras ? 'Esconder las otras ' + gResto.length : 'Ver las otras ' + gResto.length}</button></p> : null}
@@ -237,7 +238,7 @@ export default function Awards({ liga }) {
       ) : null}
       <Faq titulo="Cómo se elige" L={[['¿De dónde salen los nominados?', 'De los números del mes: los que más hicieron en cada categoría de ese servidor.'],
         ['¿Y si votan pocos?', 'Si no alcanzan los votos, gana quien tiene los mejores números. En cada premio se dice cómo se decidió.'],
-        ['¿Qué es el ' + COFRE + '?', 'Lo que te llevas por votar todas las categorías de un servidor. Lo abres en la página, en tus Drops.']]} />
+        ['¿Qué gano por votar?', 'Un cofre con Drops, si votas todas las categorías de un servidor. Lo abres en la página, en tus Drops.']]} />
     </>
   );
 }

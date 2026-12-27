@@ -149,7 +149,9 @@ export default function Competencias({ liga, sub }) {
   const nomOp = (k, x) => (k === 'l' ? nombreLiga(C, x) + (mias.includes(x) ? ', estás aquí' : '') : (k === 'c' ? 'Copa ' : 'Rapid ') + x.id + (x.id === mio[k] ? ', estás aquí' : ''));
   const irGrupo = (id) => { setCual('l'); setSel((s) => Object.assign({}, s, { l: id })); };
   const minis = (C.mini || []).filter((x) => (MINIS[x.id] && (x.t || []).length) || x.id === 'revancha');
-  const jurados = Object.entries(C.jur || {}).filter(([, f]) => f && f.co != null && f.v).sort((a, b) => b[1].co - a[1].co).slice(0, 4);
+  // los jurados con mejor nota, como hoy (la nota sale sólo con suficientes votos); a igual nota, el que más votó.
+  // ⚠️ No por «votó como la mayoría»: quien vota solo coincide siempre, y la lista daba 100 de 100 a todos
+  const jurados = Object.entries(C.jur || {}).filter(([, f]) => f && f.nota != null && f.v).sort((a, b) => b[1].nota - a[1].nota || b[1].v - a[1].v).slice(0, 4);
   const cobro = (C.premios && C.premios.u) || [];
   const N = (k) => nombreDe(liga, C, k);
   return (
@@ -213,7 +215,7 @@ export default function Competencias({ liga, sub }) {
         <section className="lg-cj">
           <div className="an">
             <h2 className="gr">Las {nJ} jornadas</h2>
-            <ol style={{ gridTemplateColumns: 'repeat(' + Math.min(nJ, 9) + ',minmax(0,1fr))' }}>{L.cierres.map((d, i) => {
+            <ol>{L.cierres.map((d, i) => {
               const n = i + 1;
               return (
                 <li key={d} className={n < L.jornada ? 'ya' : n === L.jornada ? 'va' : ''}>
@@ -242,9 +244,9 @@ export default function Competencias({ liga, sub }) {
             </div>
             {jurados.length ? (
               <div>
-                <h3 className="gr">Los jurados más parejos</h3>
+                <h3 className="gr">Los jurados con mejor nota</h3>
                 <ul className="lg-iv">{jurados.map(([k, f]) => (
-                  <li key={k}><Car k={liga.existe(k) ? k : ''} n={f.n || N(k)} z={52} /><span><b>{f.n || N(k)}</b><small>Votó como la mayoría {pct(f.co)} de cada 100 veces</small></span></li>
+                  <li key={k}><Car k={liga.existe(k) ? k : ''} n={f.n || N(k)} z={52} /><span><b>{liga.existe(k) ? N(k) : f.n || N(k)}</b><small>Nota {coma(Number(f.nota).toFixed(1))} de 10, en {pl(f.v, 'voto', 'votos')}</small></span></li>
                 ))}</ul>
               </div>
             ) : null}

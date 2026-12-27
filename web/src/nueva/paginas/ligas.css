@@ -674,3 +674,12 @@
 .lg-vv li a,.lg-pl li a{display:block;width:100%}
 .lg-oc li>span:only-child{grid-column:1/-1}
 .lg-tx .vo+.vo{margin-top:-6px}
+.lg-af .t,.lg-af .d{height:auto}
+.lg-af .t{max-height:2.3em}
+.lg-af .d{max-height:2.5em}
+:where(#lgm) .nota .lk,.lg-fq p .lk{display:inline;min-height:0}
+.lg-es b{overflow-wrap:normal;word-break:normal}
+.lg-es b.la{font-size:34px}
+.lg-es b.xl{font-size:26px}
+.lg-fn{overflow-wrap:break-word}
+.lg-es .lg-ro{align-items:flex-start}
