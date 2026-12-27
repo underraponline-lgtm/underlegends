@@ -83,6 +83,8 @@ export async function accion(o, d, ahora = Date.now()) {
     const texto = String(d.texto || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 240);
     if (texto.length < 3) return { error: 'texto' };
     const precio = usoElDelMes(o, quien, ahora) ? PRECIO : 0;
+    // 💰 se cobra lo que la persona vio: con una pantalla vieja que decía «gratis» se le dice el precio y decide
+    if (Number(d.precio || 0) !== precio) return { error: 'precio', precio };
     if (precio) {
       if (!Number.isInteger(d.inicial)) return { error: 'todavia' };
       const s = o.saldo(quien, Number(d.desde) || 0, d.inicial);
@@ -161,6 +163,9 @@ export async function ciclo(o, d, ahora = Date.now()) {
       ops.push({ n: ops.length + 1, e: String(x.e || '').slice(0, 24), k, u: String(d.base || '').replace(/\/$/, '') + '/' + k });
     }
     if (!ops.length) return { error: 'faltan datos' };
+    // 🗑️ si mientras subían la persona pidió que la olviden, o el pedido se cerró, los dibujos no quedan sueltos
+    const sigue = una(o, 'SELECT estado FROM tag_propio WHERE id = ?', f.id);
+    if (!sigue || sigue.estado !== f.estado) { await borraR2(o, ops.map((x) => x.k)); return { error: 'no_esta' }; }
     await borraR2(o, clavesR2(f));
     o.sql.exec("UPDATE tag_propio SET ops = ?, estado = 'revisa' WHERE id = ?", JSON.stringify(ops), f.id);
     return { ok: true, id: f.id, ops: ops.map((x) => ({ n: x.n, e: x.e, u: x.u })) };
@@ -197,13 +202,18 @@ export async function rutaObjeto(o, ruta, d) {
 const json = (x, s = 200, cache = 'no-store') => new Response(JSON.stringify(x), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 const alObjeto = (env, ruta, x) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/' + ruta, { method: 'POST',
   headers: { 'content-type': 'application/json' }, body: JSON.stringify(x || {}) }).then((r) => r.json()).catch(() => ({ error: 'red' }));
-const CODIGO = { apagado: 409, ya: 409, todavia: 409, premium: 403, perfil: 403, saldo: 409, no_esta: 404, red: 502 };
+const CODIGO = { apagado: 409, ya: 409, todavia: 409, premium: 403, perfil: 403, saldo: 409, precio: 409, no_esta: 404, red: 502 };
 
 /** `GET /tag-propio` (lo tuyo) · `POST /tag-propio {accion, …}` · `GET /tag-propio/todos` (público) · `POST /tag-propio/ciclo`. `H.persona(id)` → `{aka}` */
 export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
   const p = new URL(req.url).pathname;
   if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
-  if (p === '/tag-propio/todos') return req.method === 'GET' ? json(await alObjeto(env, 'tag-propio-publicos'), 200, 'public, max-age=60') : json({ error: 'método' }, 405);
+  if (p === '/tag-propio/todos') {
+    if (req.method !== 'GET') return json({ error: 'método' }, 405);
+    // con 200 el borde guardaba el tropiezo cinco minutos: esa ciudad se quedaba sin tags
+    const r = await alObjeto(env, 'tag-propio-publicos');
+    return r.error ? json(r, 502) : json(r, 200, 'public, max-age=60');
+  }
   if (p === '/tag-propio/ciclo') {
     if (!esCiclo) return new Response('', { status: 403 });
     if (req.method !== 'POST') return json({ error: 'método' }, 405);
@@ -219,10 +229,10 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
     try { c = crudo.length > 2048 ? null : JSON.parse(crudo || '{}'); } catch (e) { c = null; }
     if (!c || typeof c !== 'object' || Array.isArray(c)) return json({ error: 'faltan datos' }, 400);
   }
-  const d = { quien, accion: c.accion, texto: c.texto, id: c.id, n: c.n, color: c.color };
+  const d = { quien, accion: c.accion, texto: c.texto, id: c.id, n: c.n, color: c.color, precio: c.precio };
   try { d.de = (await env.KV.get('d:' + quien)) || ''; } catch (e) { d.de = ''; }
   try { d.aka = String(((await H.persona(quien)) || {}).aka || ''); } catch (e) { d.aka = ''; }
-  if (req.method === 'GET') return json(await alObjeto(env, 'tag-propio-ver', d));
+  if (req.method === 'GET') { const v = await alObjeto(env, 'tag-propio-ver', d); return json(v, v.error === 'red' ? 502 : 200); }
   // la billetera: con cuánto arrancó la temporada, como las crews y la Tienda
   if (d.accion === 'pedir') {
     try { const cfg = JSON.parse((await env.KV.get('precios', { cacheTtl: 60 })) || 'null'); if (cfg && Number.isInteger(cfg.inicial)) { d.inicial = cfg.inicial; d.desde = Date.parse(cfg.desde || '') || 0; } } catch (e) { /* sin precios: `todavia` si cuesta */ }

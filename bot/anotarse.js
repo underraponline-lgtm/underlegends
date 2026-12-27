@@ -28,9 +28,16 @@ export function tablas(sql) {
   sql.exec("CREATE TABLE IF NOT EXISTS anot_web (ev TEXT NOT NULL, quien TEXT NOT NULL, sv TEXT NOT NULL, canal TEXT NOT NULL DEFAULT '', msg TEXT NOT NULL DEFAULT '', "
     + 'aka TEXT NOT NULL, cc TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (ev, quien)) WITHOUT ROWID');
   sql.exec('CREATE INDEX IF NOT EXISTS anot_web_q ON anot_web (quien, t)');
+  // `veces`: cuántas te anotaste a ese evento · `baja`: cuándo te bajaste. La fila se queda, así anotarse y bajarse sin parar también se cuenta
+  for (const c of ['veces INTEGER NOT NULL DEFAULT 1', 'baja INTEGER NOT NULL DEFAULT 0']) { try { sql.exec('ALTER TABLE anot_web ADD COLUMN ' + c); } catch (e) { /* ya estaba */ } }
 }
 export const TABLAS_QUIEN = ['anot_web'];
-export function olvidar(o, quien) { o.sql.exec('DELETE FROM anot_web WHERE quien = ?', String(quien)); }
+/** 🗑️ Los mensajes que puso el bot llevan su nombre y su cuenta: se borran de Discord ANTES que las filas (hasta 20, los últimos) */
+export async function olvidar(o, quien) {
+  const fs = todos(o, "SELECT canal, msg FROM anot_web WHERE quien = ? AND msg != '' ORDER BY t DESC LIMIT 20", String(quien));
+  await Promise.all(fs.map((f) => pedirDc(o, '/channels/' + f.canal + '/messages/' + f.msg, 'DELETE').catch(() => null)));
+  o.sql.exec('DELETE FROM anot_web WHERE quien = ?', String(quien));
+}
 export function limpiar(o, ahora = Date.now()) { o.sql.exec('DELETE FROM anot_web WHERE t < ?', ahora - 120 * DIA_MS); }
 
 /** 🔑 De quién es una inscripción: de quien la escribió o, si la puso nuestro bot desde la página, de la cuenta que menciona. Otro bot, ''. */
@@ -42,13 +49,28 @@ export function autorDe(m) {
   return x ? x[1] : '';
 }
 
+/** `{aka, cc}` de una inscripción que puso el bot, tal cual: ahí el nombre no se adivina (uno con « y » no son dos). Si no es de ésas, null. Pura. */
+export function leida(texto) {
+  const m = /^(.{1,40}) ([\u{1F1E6}-\u{1F1FF}])([\u{1F1E6}-\u{1F1FF}]) <@\d{15,22}>\s*$/u.exec(String(texto || ''));
+  return m ? { aka: m[1], cc: String.fromCharCode(m[2].codePointAt(0) - 0x1F1E6 + 97, m[3].codePointAt(0) - 0x1F1E6 + 97), b: true } : null;
+}
+/** De qué evento es un mensaje del bot, para el vigía. Si la fila quedó sin su mensaje (se cortó justo), se completa. */
+export function eventoDe(o, m, canal) {
+  const quien = autorDe(m);
+  if (!quien || !(m.author && m.author.bot)) return '';
+  const f = una(o, "SELECT ev, msg FROM anot_web WHERE quien = ? AND canal = ? AND baja = 0 AND msg IN (?, '') ORDER BY msg DESC, t DESC LIMIT 1", quien, String(canal), String(m.id));
+  if (f && !f.msg) o.sql.exec('UPDATE anot_web SET msg = ? WHERE ev = ? AND quien = ?', String(m.id), f.ev, quien);
+  return f ? f.ev : '';
+}
+
 export const bandera = (cc) => (/^[a-z]{2}$/.test(String(cc || '')) ? [...String(cc).toUpperCase()].map((l) => String.fromCodePoint(127397 + l.charCodeAt(0))).join('') : '');
 export const textoDe = (aka, cc, quien) => aka + ' ' + bandera(cc) + ' <@' + quien + '>';
 
 /** El nombre que escribe alguien que no está en la Lista: `{aka}` o `{error}`. Un nombre, no una frase, un link ni una mención. Pura. */
 export function nombreLimpio(t) {
-  const s = String(t || '').replace(/[\u{1F1E6}-\u{1F1FF}\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200B}-\u{200F}\u{202A}-\u{202E}]/gu, '').replace(/\s+/g, ' ').trim();
-  if (/[<>@#`*_~|\\/:+&,?¿]|https?|www\.|discord\.gg/i.test(s)) return { error: 'nombre' };
+  const s = String(t || '').replace(/[\u{1F1E6}-\u{1F1FF}\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200B}-\u{200F}\u{202A}-\u{202E}\u{115F}\u{1160}\u{3164}\u{FFA0}\u{2800}\u{2060}-\u{206F}\u{00AD}]/gu, '').replace(/\s+/g, ' ').trim();
+  // uno solo: «Ana y Bea» o «Ana - Bea» son dos lugares
+  if (/[<>@#`*_~|\\/:+&,?¿]|https?|www\.|discord\.gg|\s(y|-)\s/i.test(s)) return { error: 'nombre' };
   const n = s.replace(/[^\p{L}\p{N}]/gu, '');
   return n.length < 2 || s.length > 24 || s.split(' ').length > 3 || /^(yo|suplente|primer[oa]?)$/i.test(n) ? { error: 'nombre' } : { aka: s };
 }
@@ -65,15 +87,33 @@ export function canalDe(url, ops, lista) {
   return o ? String(o[0]) : '';
 }
 
-/** ¿Las inscripciones de ese canal están cerradas? Lo último que se dijo ahí después del anuncio. Una pregunta no cierra nada. Pura. */
-export function cerradas(filas) {
+/** Lo que dice un mensaje de las inscripciones: `true` cerradas, `false` abiertas, null si no habla de eso. Una pregunta no dice nada. Pura. */
+export function diceCierre(texto) {
+  const t = String(texto || '');
+  if (/[?¿]/.test(t) || !/inscrip/i.test(t)) return null;
+  return /cerrad|se cierran|cerramos/i.test(t) ? true : /abiert|se abren|abrimos/i.test(t) ? false : null;
+}
+/** ¿Están cerradas? Lo último que dijo ahí, después del anuncio, alguien que manda (`manda`: el que anunció y el staff). Pura. */
+export function cerradas(filas, manda = () => true) {
   let c = false;
-  for (const x of filas || []) {
-    const t = String((x && x.texto) || '');
-    if (/[?¿]/.test(t) || !/inscrip/i.test(t)) continue;
-    if (/cerrad|se cierran|cerramos/i.test(t)) c = true; else if (/abiert|se abren|abrimos/i.test(t)) c = false;
-  }
+  for (const x of filas || []) { const d = diceCierre(x && x.texto); if (d !== null && manda(String(x.autor_id || ''))) c = d; }
   return c;
+}
+// administrar, gestionar el servidor, los roles, los mensajes, los canales o los eventos, y echar o silenciar
+const MANDO = 0x8n | 0x20n | 0x10000000n | 0x2000n | 0x10n | 0x200000000n | 0x2n | 0x4n | 0x10000000000n;
+/** Quiénes de `ids` son del staff de ese servidor: por sus permisos o por el nombre de su rol. Si Discord no contesta, cuentan: mejor no escribir en un canal cerrado. */
+async function delStaff(o, g, ids) {
+  const si = new Set();
+  let roles = null;
+  try { const r = await pedirDc(o, '/guilds/' + g + '/roles'); roles = r.ok ? await r.json() : null; } catch (e) { roles = null; }
+  if (!Array.isArray(roles)) return new Set(ids);
+  const mandan = new Set(roles.filter((r) => { let p = 0n; try { p = BigInt(r.permissions || '0'); } catch (e) { p = 0n; } return String(r.id) !== g && ((p & MANDO) || /organiz|staff|host|admin|moder|encargad/i.test(String(r.name || '').normalize('NFKD'))); }).map((r) => String(r.id)));
+  await Promise.all(ids.slice(0, 5).map(async (id) => {
+    let m = null, s = 0;
+    try { const r = await pedirDc(o, '/guilds/' + g + '/members/' + id); s = r.status; m = r.ok ? await r.json() : null; } catch (e) { m = null; }
+    if (m ? (m.roles || []).some((x) => mandan.has(String(x))) : s !== 404) si.add(id);
+  }));
+  return si;
 }
 
 const evento = (o, id) => {
@@ -89,7 +129,7 @@ const pedirDc = (o, ruta, metodo = 'GET', cuerpo) => fetch(DC + ruta, { method: 
 /** Lo que tienes puesto desde la página y el nombre que usaste la última vez. */
 export function mias(o, quien, ahora = Date.now()) {
   const st = estadoDe(o), u = una(o, 'SELECT aka, cc FROM anot_web WHERE quien = ? ORDER BY t DESC LIMIT 1', quien);
-  return { ok: true, on: st.on ? 1 : 0, ev: todos(o, "SELECT ev FROM anot_web WHERE quien = ? AND t > ? AND msg != ''", quien, ahora - 3 * DIA_MS).map((x) => x.ev), aka: u ? u.aka : '', cc: u ? u.cc : '' };
+  return { ok: true, on: st.on ? 1 : 0, ev: todos(o, "SELECT ev FROM anot_web WHERE quien = ? AND t > ? AND msg != '' AND baja = 0", quien, ahora - 3 * DIA_MS).map((x) => x.ev), aka: u ? u.aka : '', cc: u ? u.cc : '' };
 }
 
 /** 🙋 `{quien, ev, aka, cc, lista}`: `lista` es que el nombre viene de la Lista (lo dice el Worker). */
@@ -111,44 +151,69 @@ export async function anotar(o, d, ahora = Date.now()) {
   const canal = canalDe(e.url, (meta.inscribir || {})[e.sv], (o.leer('canales') || {}).lista);
   if (!canal || !e.g) return { error: 'sin_canal', url: e.url };
   const pub = Number(BigInt(e.id) >> 22n) + 1420070400000;
-  const dichas = todos(o, 'SELECT texto, autor_id FROM inscritos WHERE canal = ? AND pub >= ? ORDER BY pub', canal, pub);
-  if (cerradas(dichas)) return { error: 'cerradas', url: e.url };
+  const dichas = todos(o, "SELECT texto, autor_id FROM inscritos WHERE canal = ? AND pub >= ? AND texto LIKE '%nscrip%' ORDER BY pub", canal, pub).filter((x) => diceCierre(x.texto) !== null);
+  if (dichas.some((x) => diceCierre(x.texto))) {
+    // 🔒 sólo cierra (o reabre) quien anunció el evento o alguien del staff: lo que escriba cualquiera no vale
+    const an = una(o, 'SELECT autor FROM anuncio_autor WHERE id = ?', e.id), otros = [...new Set(dichas.map((x) => String(x.autor_id)))].filter((x) => x && !(an && x === String(an.autor)));
+    const mandan = otros.length ? await delStaff(o, e.g, otros) : new Set();
+    if (an) mandan.add(String(an.autor));
+    if (cerradas(dichas, (x) => mandan.has(x))) return { error: 'cerradas', url: e.url };
+  }
   // ya estás: lo pusiste desde la página, o lo escribiste tú en Discord después de este anuncio
-  const antes = una(o, 'SELECT msg FROM anot_web WHERE ev = ? AND quien = ?', e.id, quien);
-  if (antes || dichas.some((x) => x.autor_id === quien && !/inscrip|[?¿]/i.test(x.texto))) return { ok: true, ya: 1, web: antes && antes.msg ? 1 : 0, url: e.url };
-  if (Number(una(o, 'SELECT COUNT(*) AS n FROM anot_web WHERE quien = ? AND t > ?', quien, ahora - DIA_MS).n) >= DIA_MAX) return { error: 'tope' };
+  const antes = una(o, 'SELECT msg, t, baja, veces FROM anot_web WHERE ev = ? AND quien = ?', e.id, quien);
+  // (una fila sin mensaje de hace más de un minuto es un intento que se cortó: no cuenta)
+  if (antes && !antes.baja && (antes.msg || ahora - antes.t < 60000)) return { ok: true, ya: 1, web: antes.msg ? 1 : 0, url: e.url };
+  if (escrita(o, e, quien, lim.aka, pub, ahora)) return { ok: true, ya: 1, web: 0, url: e.url };
+  if (Number(una(o, 'SELECT SUM(veces) AS n FROM anot_web WHERE quien = ? AND t > ?', quien, ahora - DIA_MS).n) >= DIA_MAX) return { error: 'tope' };
   // la fila va ANTES del mensaje: dos toques seguidos no ponen dos. Si Discord no lo deja, se saca
-  o.sql.exec('INSERT INTO anot_web (ev, quien, sv, canal, aka, cc, t) VALUES (?, ?, ?, ?, ?, ?, ?)', e.id, quien, e.sv, canal, lim.aka, cc, ahora);
+  o.sql.exec('INSERT INTO anot_web (ev, quien, sv, canal, aka, cc, t) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(ev, quien) DO UPDATE SET '
+    + "canal = excluded.canal, aka = excluded.aka, cc = excluded.cc, t = excluded.t, msg = '', baja = 0, veces = veces + 1", e.id, quien, e.sv, canal, lim.aka, cc, ahora);
+  // si no sale, no gasta uno de los del día
+  const deshacer = () => (antes ? o.sql.exec("UPDATE anot_web SET baja = ?, veces = veces - 1 WHERE ev = ? AND quien = ? AND msg = ''", ahora, e.id, quien)
+    : o.sql.exec("DELETE FROM anot_web WHERE ev = ? AND quien = ? AND msg = ''", e.id, quien));
   const tx = textoDe(lim.aka, cc, quien);
   let r = null, m = null;
   try {
     const dentro = await pedirDc(o, '/guilds/' + e.g + '/members/' + quien);
+    const soy = dentro.ok ? await dentro.json() : null, mudo = soy ? Date.parse(soy.communication_disabled_until || '') : NaN;
     if (dentro.status === 404) r = { status: 0, por: 'afuera' };
-    else r = await pedirDc(o, '/channels/' + canal + '/messages', 'POST', { content: tx, allowed_mentions: { parse: [] }, nonce: quien.slice(-10) + e.id.slice(-12), enforce_nonce: true });
+    // 🔇 silenciado EN ESE servidor: allá no podría escribir, por acá tampoco
+    else if (mudo > ahora) { deshacer(); return { error: 'silenciado', hasta: mudo, url: e.url }; }
+    else r = await pedirDc(o, '/channels/' + canal + '/messages', 'POST', { content: tx, allowed_mentions: { parse: [] }, nonce: quien.slice(-10) + e.id.slice(-12) + ((antes ? antes.veces : 0) % 100), enforce_nonce: true });
     m = r.ok ? await r.json() : null;
   } catch (x) { r = null; }
   if (!m || !m.id) {
-    o.sql.exec("DELETE FROM anot_web WHERE ev = ? AND quien = ? AND msg = ''", e.id, quien);
+    deshacer();
     return { error: r && r.por ? r.por : r && r.status === 403 ? 'sin_permiso' : 'discord', url: e.url };
   }
   o.sql.exec('UPDATE anot_web SET msg = ? WHERE ev = ? AND quien = ?', String(m.id), e.id, quien);
   // y a la lista ya, sin esperar a que el vigía relea el canal
   try {
-    o.sql.exec("INSERT OR REPLACE INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES (?, ?, '', ?, ?, 'web', ?, ?, ?)", String(m.id), canal, e.sv, quien, ahora, ahora, tx);
+    // la hora, la de Discord y en segundos: con ésa la busca el vigía para saber si te bajaste
+    const p = Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z') || Math.floor(ahora / 1000) * 1000;
+    o.sql.exec("INSERT OR REPLACE INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto, ev) VALUES (?, ?, '', ?, ?, 'web', ?, ?, ?, ?)", String(m.id), canal, e.sv, quien, p, p, tx, e.id);
     if (o.rutaOlvidar) o.rutaOlvidar('insc:' + e.sv);
   } catch (x) { /* la próxima vuelta la lee del canal */ }
   return { ok: true, ev: e.id, n: e.n, ini: e.ini, url: e.url };
 }
 
+/** ¿Ya lo escribiste tú en Discord, para ESE evento? Hablar en el canal no es anotarse, y quien anotó a otros todavía puede anotarse. */
+function escrita(o, e, quien, aka, pub, ahora) {
+  if (!o.anotadosEn) return false;
+  const l = o.anotadosEn({ id: e.id, sv: e.sv, ini: e.ini, pub, ids: [e.id] }, ahora).filter((y) => y.autor === quien);
+  const n = String(aka || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  return l.length === 1 || l.some((y) => y.n === n);
+}
+
 /** 🚪 Bajarse: borra el mensaje que puso el bot por ti. El que escribiste tú, no. */
 export async function bajar(o, d) {
   const quien = String((d && d.quien) || ''), ev = String((d && d.ev) || '');
-  const f = QUIEN.test(quien) ? una(o, "SELECT canal, msg, sv FROM anot_web WHERE ev = ? AND quien = ? AND msg != ''", ev, quien) : null;
+  const f = QUIEN.test(quien) ? una(o, "SELECT canal, msg, sv FROM anot_web WHERE ev = ? AND quien = ? AND msg != '' AND baja = 0", ev, quien) : null;
   if (!f) return { error: 'no_esta' };
   let r = null;
   try { r = await pedirDc(o, '/channels/' + f.canal + '/messages/' + f.msg, 'DELETE'); } catch (e) { r = null; }
   if (!r || !(r.ok || r.status === 404)) return { error: 'discord' };
-  o.sql.exec('DELETE FROM anot_web WHERE ev = ? AND quien = ?', ev, quien);
+  o.sql.exec("UPDATE anot_web SET baja = ?, msg = '' WHERE ev = ? AND quien = ?", Date.now(), ev, quien);
   try { o.sql.exec('DELETE FROM inscritos WHERE id = ?', f.msg); if (o.rutaOlvidar) o.rutaOlvidar('insc:' + f.sv); } catch (e) { /* vence sola */ }
   return { ok: true, ev };
 }
@@ -210,7 +275,8 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
   if (req.method !== (p === '/anotarse' ? 'GET' : 'POST')) return json({ error: 'método' }, 405);
   const quien = await sesionDe(env, req);
   // sin sesión también se dice si está prendido: quien no entró tiene que saber que puede anotarse acá
-  if (!quien && p === '/anotarse') return json({ ok: true, on: (await alObjeto(env, 'anotarse-ver', { quien: '' })).on ? 1 : 0, ev: [], entrar: 1 });
+  // (un tropiezo del objeto contesta 502: con 200 el borde lo guardaba como «apagado»)
+  if (!quien && p === '/anotarse') { const v = await alObjeto(env, 'anotarse-ver', { quien: '' }); return v.error ? json(v, 502) : json({ ok: true, on: v.on ? 1 : 0, ev: [], entrar: 1 }); }
   if (!quien) return json({ error: 'entrar' }, 401);
   if (p === '/anotarse') return json(await alObjeto(env, 'anotarse-ver', { quien }));
   const crudo = await req.text();

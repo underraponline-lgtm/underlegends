@@ -3947,6 +3947,11 @@ const ok = (cond, que, det) => {
     // 🎬 un video que no es suyo, aprobado: se saca de verdad (la lista del «Quitar»)
     const p4 = await (await o.pedir({ quien: OTRA, tipo: 'video', k: 'konan', vid: 'abcdefghijk', texto: 'esa batalla no es mía' })).json();
     const p5 = await (await o.pedir({ quien: OTRA, tipo: 'video', k: 'konan', vid: 'zyxwvutsrqp', texto: 'esta tampoco' })).json();
+    // 📻 dos temas para la radio son dos pedidos; el mismo dos veces, uno
+    const tema = async (u) => (await o.pedir({ quien: '700000000000000909', tipo: 'cancion', url: 'https://youtu.be/' + u, texto: 'Mi tema', prueba: { url: 'https://youtu.be/' + u } })).json();
+    const t1 = await tema('abcdefghijk'), t2 = await tema('zzzzzzzzzzz'), t3 = await tema('abcdefghijk');
+    ok(t1.ok && t2.ok && !t2.ya && t2.id !== t1.id && t3.ya && t3.id === t1.id, 'otra canción no es el mismo pedido', JSON.stringify([t1, t2, t3]));
+    o.sql.exec("DELETE FROM pedidos WHERE quien = '700000000000000909'");
     const dv = o.duenoPedido({ id: p4.id, si: true, por: '739338101603696681' });
     const quit = sql.exec("SELECT 1 AS x FROM videos_quitados WHERE clave = 'konan' AND vid = 'abcdefghijk'").toArray().length;
     ok(p5.id !== p4.id && !p5.ya && dv.estado === 'hecho' && quit === 1 && /Sacamos el video/.test((band(OTRA, 'pedido:' + p4.id) || {}).titulo || ''),

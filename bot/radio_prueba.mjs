@@ -34,6 +34,11 @@ ok(m2.fuera.length === 1 && m2.fuera[0][0] === id && m2.canales[0].l.length === 
 const m3 = (await hit('/radio/mando', 'POST', { accion: 'volver', id }, 'DUENO'))[1];
 ok(m3.canales[0].l.length === 3 && !m3.fuera.length && m3.canales[0].ahora.id === m2.canales[0].ahora.id, 'y volver no corta la que suena', m3);
 ok((await hit('/radio/mando', 'POST', { accion: 'quitar', id: 'zzzz' }, 'DUENO'))[0] === 404 && (await hit('/radio/mando', 'POST', { accion: 'pasar', canal: 'rimas' }, 'DUENO'))[0] === 400, 'lo que no existe se dice');
+const ids = m3.canales[0].l.map((x) => x[0]);
+await Promise.all([hit('/radio/mando', 'POST', { accion: 'quitar', id: ids[0] }, 'DUENO'), hit('/radio/mando', 'POST', { accion: 'quitar', id: ids[1] }, 'DUENO')]);
+ok(est.fuera.slice().sort().join() === ids.slice(0, 2).sort().join(), 'dos «quitar» a la vez sacan las dos', est);
+const cae = await R.ruta(new Request('https://x/radio'), Object.assign({}, env, { AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async () => { throw new Error('x'); } }) } }), false, async () => '', {});
+ok(cae.status === 502, 'un tropiezo no se guarda como «apagada»', cae.status);
 const w = readFileSync(new URL('./paginas/_worker.js', import.meta.url), 'utf8'), dep = readFileSync(new URL('./desplegar.py', import.meta.url), 'utf8');
 ok(/'\/api\/radio'/.test(w) && /x-lg-ahora/.test(w) && /'radio\.js'/.test(dep), 'la página llega a la ruta con la hora buena y el desplegador sube el módulo');
 console.log(fallas ? '🔴 radio_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ radio_prueba: ' + bien + ' bien');

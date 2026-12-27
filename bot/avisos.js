@@ -7894,9 +7894,11 @@ export function anotadosDe(eventos, inscritos) {
   const out = {};
   for (const x of inscritos || []) {
     // 🔑 una inscripción puede traer a varios: un equipo del MULTIVERSE (ver `personasDeInscripcion()`)
-    const ps = personasDeInscripcion(x && x.texto);
+    // 🙋 la que se puso desde la página ya dice su nombre y su evento: no se adivina ninguno (`y.ids`: también los anuncios que reemplazó)
+    const web = x && x.ev && AW.leida(x.texto);
+    const ps = web ? [web] : personasDeInscripcion(x && x.texto);
     if (!ps) continue;
-    const e = (eventos || []).filter((y) => y.sv === x.sv && y.pub <= x.pub && x.pub <= y.ini + 30 * MIN)
+    const e = x.ev ? (eventos || []).find((y) => (y.ids || [y.id]).includes(x.ev)) : (eventos || []).filter((y) => y.sv === x.sv && y.pub <= x.pub && x.pub <= y.ini + 30 * MIN)
       .sort((a, b) => a.ini - b.ini)[0];
     if (!e) continue;
     const l = out[e.id] = out[e.id] || [];
@@ -11073,6 +11075,8 @@ export class Avisos {
       this.sql.exec('CREATE TABLE IF NOT EXISTS inscritos (id TEXT PRIMARY KEY, canal TEXT NOT NULL, ' +
         "nombre TEXT NOT NULL DEFAULT '', sv TEXT NOT NULL DEFAULT '', autor_id TEXT NOT NULL DEFAULT '', " +
         "autor TEXT NOT NULL DEFAULT '', pub INTEGER NOT NULL, ed INTEGER NOT NULL, texto TEXT NOT NULL DEFAULT '')");
+      // 🙋 de qué evento es la que puso el bot por alguien que se anotó desde la página: ésa se sabe (bot/anotarse.js, 27/12/2026)
+      try { this.sql.exec("ALTER TABLE inscritos ADD COLUMN ev TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
       // 🕵️ QUIÉN ES CADA NOMBRE EN VIVO (02/10/2026): las menciones de cada llave, y de qué perfil es cada cuenta
       // (`d:`/`dn:` de KV, guardado unas horas para no pedirlo cada minuto). Ver `quienes()`
       try { this.sql.exec("ALTER TABLE vivo ADD COLUMN men TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
@@ -15310,11 +15314,11 @@ export class Avisos {
           if (this.esBaja(deQuien)) { recordar(); continue; }
           this.inscSuave = true;
           try {
-            this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) ' +
-              'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
+            this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto, ev) ' +
+              'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
               'texto = excluded.texto', m.id, c.id, c.nombre || '', c.sv || '',
             deQuien, (m.author && !m.author.bot && m.author.username) || '', pub,
-            Math.max(pub, ed || 0), texto);
+            Math.max(pub, ed || 0), texto, AW.eventoDe(this, m, c.id));
           } finally { this.inscSuave = false; }
           this.rutaOlvidar('insc:' + (c.sv || ''));
           recordar();
@@ -15335,7 +15339,7 @@ export class Avisos {
    */
   inscDe(sv, desde, ahora = Date.now()) {
     const piso = Math.max(desde, ahora - INSC_GUARDA - 1);
-    return this.delMinuto('insc:' + sv, COPIA_S, () => this.sql.exec('SELECT autor_id, sv, pub, texto FROM inscritos WHERE sv = ? ORDER BY pub',
+    return this.delMinuto('insc:' + sv, COPIA_S, () => this.sql.exec('SELECT autor_id, sv, pub, texto, ev FROM inscritos WHERE sv = ? ORDER BY pub',
       sv).toArray()).filter((r) => r.pub > piso);
   }
 
@@ -16279,25 +16283,19 @@ export class Avisos {
     this.guardar('quien', { t: ahora, svs: out, cuentas, pedidos });
   }
 
-  /**
-   * 🙋 Quiénes se anotaron a cada evento anunciado, para la página (`anotados` de `/avisos/vivo`). Ver `anotadosDe()`.
-   * La cara: la de la cuenta que se anotó, si esa cuenta anotó UN solo nombre (quien anota a varios es del staff) y su
-   * perfil se llama como lo que escribió —«Una inscripción no siempre es del autor»—. Si no, la página lo busca por el
-   * nombre. Sin Discord IDs: viaja `[nombre, bandera, clave, con bandera]`.
-   */
-  async anotados(ahora) {
+  /** Los eventos que están tomando inscripciones: `[{id, ids, sv, ini, pub, n, url, cup}]`. `lejos`: también los de dentro de más de 12 horas. */
+  evsInsc(ahora, lejos = false) {
     // 🔴 EL ANUNCIO BORRADO Y VUELTO A PUBLICAR ES EL MISMO EVENTO (LA REDENCION, FFA, 03/10/2026: el de las 6:19 se
     // borró a las 6:26 y salió otro igual). Las inscripciones eran del primero, y al primero se lo da por cancelado: la
     // página mostraba el nuevo sin un solo anotado. El cancelado no es un evento, y su hora de publicación pasa al que lo
     // reemplaza —mismo servidor, mismo nombre, hasta 12 horas después—, así lo que se anotó antes vale para el nuevo
-    this.anotadosPor = null;     // ⏰ lo de esta vuelta, para el aviso de 15 minutos antes (bot/anotado.js)
     const tit = (t) => String(t || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
     const cxs = this.sql.exec('SELECT id, sv, cuerpo FROM cancelados WHERE t > ?', ahora - 2 * 24 * HORA).toArray().map((r) => {
       let c = {};
       try { c = JSON.parse(r.cuerpo) || {}; } catch (e) { c = {}; }
       return { id: r.id, sv: r.sv, t: tit(c.t), pub: msDeId(r.id) };
     });
-    const evs = this.avisosTodos().filter((r) => r.estado !== 2 && !r.id.includes(':') && r.creado > ahora - 2 * 24 * HORA)
+    return this.avisosTodos().filter((r) => r.estado !== 2 && !r.id.includes(':') && r.creado > ahora - 2 * 24 * HORA)
       .reverse().map((r) => {
       let c = {};
       try { c = JSON.parse(r.cuerpo) || {}; } catch (e) { c = {}; }
@@ -16305,8 +16303,25 @@ export class Avisos {
       const pub = msDeId(r.id);
       const antes = cxs.filter((x) => x.sv === c.sv && x.t && x.t === tit(c.t) && x.pub < pub && pub - x.pub < 12 * HORA);
       return { id: r.id, sv: c.sv, ini: c.ini, pub: Math.min(pub, ...antes.map((x) => x.pub)), n: c.t || '', url: c.url || '',
-        cup: c.cup || '' };
-    }).filter((e) => e && e.pub && e.ini - INSC_ANTES <= ahora && ahora <= e.ini + INSC_DESPUES);
+        cup: c.cup || '', ids: [r.id, ...antes.map((x) => x.id)] };
+    }).filter((e) => e && e.pub && (lejos || e.ini - INSC_ANTES <= ahora) && ahora <= e.ini + INSC_DESPUES);
+  }
+  /** Quiénes están anotados a UN evento, contando los otros del mismo servidor (bot/anotarse.js) */
+  anotadosEn(e, ahora) {
+    const evs = this.evsInsc(ahora, true).filter((x) => x.sv === e.sv);
+    if (!evs.some((x) => x.id === e.id)) evs.push(e);
+    return anotadosDe(evs, this.inscDe(e.sv, Math.min(...evs.map((x) => x.pub)) - MIN, ahora))[e.id] || [];
+  }
+
+  /**
+   * 🙋 Quiénes se anotaron a cada evento anunciado, para la página (`anotados` de `/avisos/vivo`). Ver `anotadosDe()`.
+   * La cara: la de la cuenta que se anotó, si esa cuenta anotó UN solo nombre (quien anota a varios es del staff) y su
+   * perfil se llama como lo que escribió —«Una inscripción no siempre es del autor»—. Si no, la página lo busca por el
+   * nombre. Sin Discord IDs: viaja `[nombre, bandera, clave, con bandera]`.
+   */
+  async anotados(ahora) {
+    this.anotadosPor = null;     // ⏰ lo de esta vuelta, para el aviso de 15 minutos antes (bot/anotado.js)
+    const evs = this.evsInsc(ahora);
     if (!evs.length) {
       if (Object.keys((this.leer('anotados') || {}).ev || {}).length) this.guardar('anotados', { t: ahora, ev: {} });
       return;
@@ -18381,7 +18396,7 @@ export class Avisos {
     try { SM.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { PB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
-    try { AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { await AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await TP.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20481,11 +20496,13 @@ export class Avisos {
     if (!/^[0-9]{5,25}$/.test(quien) || v.error) return json({ error: v.error || 'faltan datos' }, 400);
     const ahora = Date.now();
     this.sql.exec('DELETE FROM pedidos WHERE resuelto > 0 AND resuelto < ?', ahora - PEDIDO_DIAS * DIA_MS);
-    const abiertos = this.sql.exec("SELECT id, tipo, k, vid FROM pedidos WHERE quien = ? AND estado IN ('', 'si')", quien).toArray();
-    const igual = abiertos.find((x) => x.tipo === v.tipo && x.k === v.k && x.vid === v.vid);
+    const prueba = d.prueba && typeof d.prueba === 'object' ? JSON.stringify(d.prueba).slice(0, 1500) : '';
+    const abiertos = this.sql.exec("SELECT id, tipo, k, vid, prueba FROM pedidos WHERE quien = ? AND estado IN ('', 'si')", quien).toArray();
+    // 📻 otra canción, u otra propuesta para colaborar, no es el mismo pedido: se compara también lo que trae
+    const trae = v.tipo === 'cancion' || v.tipo === 'colabora';
+    const igual = abiertos.find((x) => x.tipo === v.tipo && x.k === v.k && x.vid === v.vid && (!trae || x.prueba === prueba));
     if (igual) return json({ ok: true, id: igual.id, ya: true });
     if (abiertos.length >= PEDIDO_TOPE) return json({ error: 'tope', tope: PEDIDO_TOPE }, 429);
-    const prueba = d.prueba && typeof d.prueba === 'object' ? JSON.stringify(d.prueba).slice(0, 1500) : '';
     this.sql.exec('INSERT INTO pedidos (tipo, quien, k, texto, cc, vid, prueba, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       v.tipo, quien, v.k, v.texto, v.cc, v.vid, prueba, ahora);
     const id = this.sql.exec('SELECT last_insert_rowid() AS id').toArray()[0].id;

@@ -251,6 +251,7 @@ else {
   await quieto();
   ok([...dc].reverse().find((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).u.includes('/channels/800000000000000001/'), 'con el hilo POSTULACIONES creado, la de DRA va ahí');
 
+  ok(P.seguro('[discord.com/staff](https://evil.example/login)') === '\\[discord.com/staff\\](evil.example/login)', 'una ficha no lleva enlaces disfrazados', P.seguro('[discord.com/staff](https://evil.example/login)'));
   // 🌐 desde la página
   {
     const WEB = '600000000000000777', antes = globalThis.fetch;
@@ -268,6 +269,12 @@ else {
     miem.roles = [];
     ok((await pide({ puesto: 'jur', r: R, sv: [G2] })).error === 'miembro', 'sin verificar: no');
     miem.roles = [P.ROL_MIEMBRO];
+    // con Discord caído no gasta el turno: reintentar anda
+    const sano = globalThis.fetch;
+    globalThis.fetch = async (u, op = {}) => ((op.method || 'GET') === 'POST' && /\/messages$/.test(String(u)) ? new Response('{}', { status: 500 }) : sano(u, op));
+    const cae = await pide({ puesto: 'jur', r: R, sv: [G2] });
+    globalThis.fetch = sano;
+    ok(cae.st === 502 && !sql.exec('SELECT 1 AS x FROM postula WHERE quien = ?', WEB).toArray().length, 'la página: si no llegó a ninguno no gasta el turno', JSON.stringify(cae));
     const m0 = dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u)).length;
     const v = await pide({ puesto: 'jur', r: R, sv: [G2] });
     const m1 = dc.filter((x) => x.metodo === 'POST' && /\/messages$/.test(x.u));

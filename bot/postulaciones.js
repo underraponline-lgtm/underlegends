@@ -66,10 +66,11 @@ export const esId = (x) => SNOW.test(String(x || ''));
 const esPuesto = (k) => Object.prototype.hasOwnProperty.call(PUESTOS, k);
 /** Lo que escribió, para mostrarlo: sin menciones, sin @everyone ni markdown que rompa el mensaje, cortado. Pura. */
 export const seguro = (s, n = 400) => {
-  let x = String(s == null ? '' : s).replace(/<(@[!&]?|#)\d{15,22}>/g, '').replace(/@(everyone|here)/gi, '@​$1')
+  // sin `https://` y con los corchetes escapados: «[discord.com](https://otro)» no sale como un enlace disfrazado
+  let x = String(s == null ? '' : s).replace(/https?:\/\//gi, '').replace(/<(@[!&]?|#)\d{15,22}>/g, '').replace(/@(everyone|here)/gi, '@​$1')
     .replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
   if (x.length > n) x = x.slice(0, n - 1).trimEnd() + '…';
-  return x.replace(/([\\*_~|`>#])/g, '\\$1');
+  return x.replace(/([\\*_~|`>#[\]])/g, '\\$1');
 };
 const lista = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1]);
 /** ¿Puede decidir en ese servidor? Quien maneja roles, administra o gestiona el servidor; en DRA, además, el Staff y Dlx. Pura. */
@@ -436,6 +437,8 @@ export function rutaObjeto(o, ruta, d, ahora = Date.now()) {
   if (ruta === '/postula-mias') return mias(o, d);
   if (ruta === '/postula-topes') return topes(o, d.quien, ahora) || { ok: true };
   if (ruta === '/postula-borrar') return borrar(o, d);
+  // la que no llegó a ningún servidor
+  if (ruta === '/postula-anular') { o.sql.exec('DELETE FROM postula WHERE id = ? AND NOT EXISTS (SELECT 1 FROM postula_envio e WHERE e.id = postula.id)', Number(d.id) || 0); return { ok: true }; }
   if (ruta === '/postula-nota') return nota(o, d, ahora);
   if (ruta === '/postula-staff') return staff(o, d);
   // 🚚 las fichas de DRA que están en `canal` (para mudarlas al hilo de reportes)
@@ -681,7 +684,10 @@ async function enviar(env, x) {
       llego.push(d.n);
     }
   }
-  return llego.length ? { ok: true, id: n.id, llego } : { error: 'red' };
+  if (llego.length) return { ok: true, id: n.id, llego };
+  // no llegó a ninguno: la fila se saca, para que reintentar no diga «ya» ni «espera»
+  await alObjeto(env, 'postula-anular', { id: n.id });
+  return { error: 'red' };
 }
 /** La de DRA: su hilo POSTULACIONES, como un destino más (o nada, si no se pudo) */
 async function destinoDRA(env, est) {
@@ -713,7 +719,7 @@ export async function mandar(i, env, H, puesto, f, ahora = Date.now()) {
  *     (`falta`), servidores, ya, espera (`s`), dia, lleno, red. El Staff de la página va sólo a DRA.
  * ⚠️ APAGADO (`web` en el estado) hasta la página nueva: lo prende el ciclo con `{accion: 'web', on: true}`.
  */
-export async function rutaWeb(req, env, sesionDe, H = {}) {
+export async function rutaWeb(req, env, sesionDe, H = {}, ctx = null) {
   const json = (x, st = 200) => new Response(JSON.stringify(x), { status: st, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
   if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
   if (req.method !== 'GET' && req.method !== 'POST') return json({ error: 'método' }, 405);
@@ -743,8 +749,11 @@ export async function rutaWeb(req, env, sesionDe, H = {}) {
   if (!(m.roles || []).includes(ROL_MIEMBRO)) return json({ error: 'miembro' }, 403);
   let per = null;
   try { per = typeof H.persona === 'function' ? await H.persona(quien) : null; } catch (e) { per = null; }
-  const n = await enviar(env, { quien, puesto: d.puesto, r: f.r, nombre: nombreDe({ member: m }), foto: fotoDe({ member: m }), per, web: true,
-    todos: (pide.has(GUILD_DRA) ? await destinoDRA(env, est) : []).concat(otros) });
+  const yendo = (pide.has(GUILD_DRA) ? destinoDRA(env, est) : Promise.resolve([])).then((dra) => enviar(env, { quien, puesto: d.puesto, r: f.r, nombre: nombreDe({ member: m }), foto: fotoDe({ member: m }), per, web: true,
+    todos: dra.concat(otros) }));
+  // aunque cierre la pestaña, llega a todos los que eligió
+  luego(ctx, yendo);
+  const n = await yendo;
   if (n.ya) return json({ error: 'ya', id: n.ya }, 409);
   return n.ok ? json(n) : n.error ? json({ error: 'red' }, 502) : tope(n);
 }
