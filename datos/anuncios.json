@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-27T17:11:13+00:00",
+ "cuando": "2026-12-27T17:27:33+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6839,7 +6839,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "Diego calvo",
+     "n": "VALKI",
      "id": "846870712950194196"
     }
    ],
@@ -9414,6 +9414,41 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1016611054672945204",
+   "msg_id": "1586796275389698082",
+   "cuando": "2026-12-27T17:21:53"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1345623878474403901",
+   "msg_id": "1586794946663293136",
+   "cuando": "2026-12-27T17:16:36"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1542693407275614271",
+   "msg_id": "1586794895794765947",
+   "cuando": "2026-12-27T17:16:24"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1586794210068267232",
+   "cuando": "2026-12-27T17:13:40"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1557215371050876960",
+   "msg_id": "1586794203504189593",
+   "cuando": "2026-12-27T17:13:39"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37378,41 +37413,6 @@
    "discord_id": "1420965051539390506",
    "msg_id": "1570915169687576578",
    "cuando": "2026-11-13T21:36:02"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "897942226955563068",
-   "msg_id": "1570915144022630612",
-   "cuando": "2026-11-13T21:35:56"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "425590804619198464",
-   "msg_id": "1570915122275287231",
-   "cuando": "2026-11-13T21:35:51"
-  },
-  {
-   "servidor": "ACAD",
-   "canal": "📝┇inscripciones-1",
-   "discord_id": "1122273746099638354",
-   "msg_id": "1570915083125530816",
-   "cuando": "2026-11-13T21:35:42"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "776271601221763103",
-   "msg_id": "1570914584917839875",
-   "cuando": "2026-11-13T21:33:43"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "442904380056797195",
-   "msg_id": "1570914217496936549",
-   "cuando": "2026-11-13T21:32:15"
   }
  ]
 }

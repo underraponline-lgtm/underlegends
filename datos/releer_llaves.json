@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1006
+   "vistas": 1007
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,62 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1633
-  },
-  "1577424591503237152": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-27T06:58:55+00:00",
-   "evento": "Crisz vsMi lidel",
-   "fecha": "01/12",
-   "pares": [
-    [
-     "1200",
-     "darbles"
-    ],
-    [
-     "crisz",
-     "milidel"
-    ],
-    [
-     "masino",
-     "zafay2"
-    ],
-    [
-     "sinlimites",
-     "vice"
-    ]
-   ],
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 8
-  },
-  "1577773239134851184": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-19T19:37:33+00:00",
-   "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
-   "fecha": "02/12",
-   "pares": [
-    [
-     "1lobat",
-     "kourier"
-    ],
-    [
-     "chop",
-     "rubick"
-    ],
-    [
-     "dominick",
-     "sinlimites"
-    ],
-    [
-     "marcadordemarcos",
-     "mco"
-    ]
-   ],
-   "por": "R27",
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 328
+   "vistas": 1634
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -128,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 864
+   "vistas": 865
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -155,35 +100,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 871
-  },
-  "1579884522021986358": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-19T19:37:33+00:00",
-   "evento": "BATALLA 1",
-   "fecha": "08/12",
-   "pares": [
-    [
-     "adriagner",
-     "gus"
-    ],
-    [
-     "last",
-     "marcos"
-    ],
-    [
-     "lso",
-     "saz"
-    ],
-    [
-     "xplicit",
-     "ziarki"
-    ]
-   ],
-   "por": "R27",
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 328
+   "vistas": 872
   },
   "1580305760888291349": {
    "canal": "1558623675224293536",
@@ -211,7 +128,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 328
+   "vistas": 329
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
@@ -263,7 +180,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 328
+   "vistas": 329
   },
   "1582861608655261828": {
    "canal": "1558623675224293536",
@@ -290,7 +207,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 8
+   "vistas": 9
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -317,7 +234,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 432
+   "vistas": 433
   }
  }
 }
