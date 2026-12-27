@@ -464,7 +464,11 @@
 },
 "eidp": {
 "rg": "C",
-"c": []
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "valen": {
 "rg": "C",
@@ -3048,33 +3052,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "rango",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"Number"
-],
-"rg": "C",
-"primero": false
-},
-{
-"tipo": "rango",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"DarnBless"
-],
-"rg": "E",
-"primero": true
-},
-{
-"tipo": "rango",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"dxg"
-],
-"rg": "E",
-"primero": true
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-06T01:04:02Z",
@@ -6685,6 +6662,30 @@
 12,
 8
 ]
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-27T02:30:50Z",
+"quien": [
+"EIDP"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-27T02:30:50Z",
+"quien": [
+"EIDP"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-27T02:30:50Z",
+"quien": [
+"EIDP"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {

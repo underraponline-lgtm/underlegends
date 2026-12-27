@@ -408,15 +408,6 @@
    ]
   }
  },
- "3bna": {
-  "temporada": {
-   "🧟 RESUCITADO": [
-    "🧟 RESUCITADO",
-    "t1",
-    1798333701696
-   ]
-  }
- },
  "3kys1262380343139241994": {
   "servidor": {
    "📆 HABITUÉ": [
@@ -2875,11 +2866,6 @@
     "t1",
     1795296797851
    ],
-   "🔁 VENGADOR": [
-    "🔁 VENGADOR",
-    "t1",
-    1798337096992
-   ],
    "🗡️ MATAGIGANTES": [
     "🗡️ MATAGIGANTES",
     "t1",
@@ -2919,11 +2905,6 @@
     "t1",
     1793029252929
    ],
-   "🏛️ PILAR": [
-    "🏛️ PILAR",
-    "t1",
-    1798335634474
-   ],
    "🏟️ FINALISTA DE CASA": [
     "🏟️ FINALISTA DE CASA",
     "t1",
@@ -2945,11 +2926,6 @@
     "🌍 TROTAMUNDOS",
     "t1",
     1794695812317
-   ],
-   "🎖️ CURTIDO": [
-    "🎖️ CURTIDO",
-    "t1",
-    1798335634474
    ],
    "🎯 CAZARRECOMPENSAS": [
     "🎯 CAZARRECOMPENSAS",
@@ -2990,11 +2966,6 @@
     "🥉 AL PODIO",
     "t1",
     1793029252929
-   ],
-   "🧟 RESUCITADO": [
-    "🧟 RESUCITADO",
-    "t1",
-    1798335634474
    ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
@@ -5705,11 +5676,6 @@
     "t1",
     1795325780440
    ],
-   "🏛️ PILAR": [
-    "🏛️ PILAR",
-    "t1",
-    1798333701696
-   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -5722,20 +5688,10 @@
     "t1",
     1796015450315
    ],
-   "🎖️ CURTIDO": [
-    "🎖️ CURTIDO",
-    "t1",
-    1798333701696
-   ],
    "🐺 LOBO SOLITARIO": [
     "🐺 LOBO SOLITARIO",
     "t1",
     1795970440908
-   ],
-   "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x2",
-    "t1",
-    1798333701696
    ],
    "💯 CENTENARIO": [
     "💯 CENTENARIO",
@@ -7000,11 +6956,6 @@
    ]
   },
   "servidor": {
-   "⚔️ DUELISTA": [
-    "⚔️ DUELISTA",
-    "t1",
-    1798333701696
-   ],
    "🏅 PODIOS": [
     "🏅 PODIOS",
     "t1",
@@ -7020,11 +6971,6 @@
     "t1",
     1798168230128
    ],
-   "🏟️ FINALISTA DE CASA": [
-    "🏟️ FINALISTA DE CASA",
-    "t1",
-    1798333701696
-   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -7038,7 +6984,7 @@
     1797747681024
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x2",
+    "👑 CAMPEÓN x1",
     "t1",
     1798168230128
    ],
@@ -10071,11 +10017,6 @@
    ]
   },
   "servidor": {
-   "🏛️ PILAR": [
-    "🏛️ PILAR",
-    "t1",
-    1798333701696
-   ],
    "📆 HABITUÉ": [
     "📆 HABITUÉ",
     "t1",
@@ -10368,11 +10309,6 @@
     "🤝 SIN MIEDO",
     "t1",
     1794261790120
-   ],
-   "🦁 TEMERARIO": [
-    "🦁 TEMERARIO",
-    "t1",
-    1798335634474
    ]
   },
   "pais": {
@@ -10407,11 +10343,6 @@
     "🏆 CAMPEÓN",
     "t1",
     1796544392223
-   ],
-   "🏛️ PILAR": [
-    "🏛️ PILAR",
-    "t1",
-    1798333701696
    ],
    "🏟️ FINALISTA DE CASA": [
     "🏟️ FINALISTA DE CASA",
@@ -25728,11 +25659,6 @@
  },
  "xplicit": {
   "pais": {
-   "DA LA CARA": [
-    "DA LA CARA",
-    "t1",
-    1798333701696
-   ],
    "EMBAJADOR": [
     "EMBAJADOR",
     "t1",
@@ -26358,7 +26284,7 @@
    "📋 SEMANA PERFECTA": [
     "📋 SEMANA PERFECTA",
     "t1",
-    1798333701696
+    1798332750693
    ],
    "🔟 DOBLE DÍGITO": [
     "🔟 DOBLE DÍGITO",
