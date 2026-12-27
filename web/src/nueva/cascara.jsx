@@ -285,7 +285,7 @@ function Pie({ liga, ir, onRedes }) {
   const fase = (liga.d && liga.d.fase) || null;
   let temporada = '';
   if (fase && fase.termina && !liga.pre) {
-    const t = liga.fechaLarga(fase.termina);
+    const t = liga.fechaLarga(/^\d{4}-\d\d-\d\d$/.test(fase.termina) ? fase.termina + 'T17:00:00Z' : fase.termina);
     if (t) temporada = 'Temporada ' + liga.temp.replace(/^T/, '') + ', termina ' + (t === 'hoy' || t === 'ayer' ? t : 'el ' + t);
   }
   return (
