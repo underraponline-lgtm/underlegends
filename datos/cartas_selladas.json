@@ -1000,7 +1000,7 @@
   "Julda": {
    "competitivo": "38a18c81d789:4de8b9fff522",
    "pais": "20220b8f4238:043d1eb40221",
-   "servidor": "7ea796eeec8c:9c7b50660d4d:fce3e6",
+   "servidor": "646f60700920:9c7b50660d4d:fce3e6",
    "temporada": "3f8681def45e:0b03312bbf93"
   },
   "Jult": {
@@ -1031,7 +1031,7 @@
    "competitivo": "5ac742eba0d3:4de8b9fff522",
    "pais": "a42a34d6a22a:043d1eb40221",
    "servidor": "6b339a7d0475:9c7b50660d4d:a9e5db",
-   "temporada": "1ba55de6ab12:0b03312bbf93"
+   "temporada": "5477931aee6b:0b03312bbf93"
   },
   "Kako": {
    "servidor": "f5a4dd6ab7bc:9c7b50660d4d:055f77"
@@ -1101,7 +1101,7 @@
   "Krish": {
    "competitivo": "39d08eced1bb:4de8b9fff522",
    "pais": "6bc01f327ba5:043d1eb40221",
-   "servidor": "73124600a661:9c7b50660d4d:2ea58b",
+   "servidor": "ee2ccc9269ab:9c7b50660d4d:2ea58b",
    "temporada": "8691102a85cd:0b03312bbf93"
   },
   "Krozakeo": {
@@ -1745,7 +1745,7 @@
   "PichulaMc": {
    "competitivo": "58e3f3899554:4de8b9fff522",
    "pais": "63697158a33d:043d1eb40221",
-   "servidor": "f1ee8fb0294b:9c7b50660d4d:839be8",
+   "servidor": "7e99424b4ddb:9c7b50660d4d:839be8",
    "temporada": "d395f268034d:0b03312bbf93"
   },
   "Pipe": {
@@ -2056,7 +2056,7 @@
    "competitivo": "d25dcbb4e9b1:4de8b9fff522",
    "pais": "b1d7ceac710f:043d1eb40221",
    "servidor": "65f7432f34ff:9c7b50660d4d:fbc56e",
-   "temporada": "cd9677714660:0b03312bbf93"
+   "temporada": "4593bcb3adff:0b03312bbf93"
   },
   "Snow": {
    "competitivo": "74d458aa0391:4de8b9fff522",
@@ -2079,7 +2079,7 @@
   "Sosa": {
    "competitivo": "f53fc52747af:4de8b9fff522",
    "pais": "f7bedfda5b0e:043d1eb40221",
-   "servidor": "12e4d9422414:9c7b50660d4d:9397f6",
+   "servidor": "c70a5c2f8a4d:9c7b50660d4d:9397f6",
    "temporada": "5d28ea959ef4:0b03312bbf93"
   },
   "Soulb": {
@@ -2503,7 +2503,7 @@
    "competitivo": "d3b211ae66ae:4de8b9fff522",
    "pais": "949f0ecc0e65:043d1eb40221",
    "servidor": "974925e15a5c:9c7b50660d4d:0deb3e",
-   "temporada": "78eae54df5d3:0b03312bbf93"
+   "temporada": "6450a0e112bb:0b03312bbf93"
   },
   "hz": {
    "servidor": "c9694ff0bafc:9c7b50660d4d:9e75da",
@@ -2624,6 +2624,9 @@
   "wodoz": {
    "servidor": "7291937a1a93:9c7b50660d4d:980594"
   },
+  "xCHONAx": {
+   "servidor": "d80bab580f8d:9c7b50660d4d:055f77"
+  },
   "xeto": {
    "servidor": "0ba7be1ee319:9c7b50660d4d:055f77"
   },
@@ -2645,5 +2648,5 @@
    "servidor": "7f8885a35a6d:9c7b50660d4d:71cf5a"
   }
  },
- "cuando": "2026-12-27T05:06:43+00:00"
+ "cuando": "2026-12-27T05:33:45+00:00"
 }
