@@ -4411,6 +4411,10 @@
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/provenza/temporada.webp"
  },
  "psiko": {
+  "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/psiko/bloq-competitivo.webp",
+  "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/psiko/bloq-pais.webp",
+  "competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/psiko/competitivo.webp",
+  "pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/psiko/pais.webp",
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/psiko/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/psiko/sv-dra.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/psiko/temporada.webp"
@@ -5908,6 +5912,12 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zetryko/sv-sr.webp",
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zetryko/sv-urbf.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zetryko/temporada.webp"
+ },
+ "zghostz": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zghostz/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zghostz/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zghostz/sv-ffa.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zghostz/temporada.webp"
  },
  "ziggy": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ziggy/servidor.webp",
