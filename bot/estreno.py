@@ -26,6 +26,7 @@ COSAS = {
     'tag': ('pedir un tag propio', simple('/tag-propio/ciclo')),
     'radio': ('la radio', simple('/radio/mando')),
     'premios': ('los premios por seguir nuestras redes', simple('/redes-premio/ciclo')),
+    'crew': ('la tarjeta de crew', simple('/avisos/crews-carta')),
     'minutazos': ('las mejores rimas de cada video, sin la letra', simple('/minutazos')),
 }
 
@@ -63,7 +64,8 @@ def mover(ks, si, pedir):
 
 
 def _self_check():
-    base = {'/anotarse/ciclo': False, '/postulaciones': False, '/tag-propio/ciclo': True, '/radio/mando': False, '/redes-premio/ciclo': False, '/minutazos': False}
+    base = {'/anotarse/ciclo': False, '/postulaciones': False, '/tag-propio/ciclo': True, '/radio/mando': False, '/redes-premio/ciclo': False, '/minutazos': False,
+            '/avisos/crews-carta': False}
 
     def falso(ruta, c):
         if ruta == '/radio/mando' and c['accion'] == 'prender':
@@ -77,12 +79,14 @@ def _self_check():
     v = mover(['postular', 'tag'], False, falso)
     from pathlib import Path
     w = Path(SCR, 'worker.js').read_text(encoding='utf-8')
+    av = Path(SCR, 'avisos.js').read_text(encoding='utf-8')      # lo de `/avisos/…` lo atiende él, con la ruta entera
+    esta = lambda ruta: "'%s'" % ruta in av if ruta.startswith('/avisos/') else "'/" + ruta.split('/')[1] + "'" in w  # noqa: E731
     casos = [
         ('prende las que faltan y deja la que ya estaba', (r['anotarse'], r['postular'], r['tag']) == ('ok', 'ok', 'ya')),
         ('la que dice «ok» y no cambió, se denuncia', r['radio'] == 'no cambió'),
         ('y la vuelta atrás', v == {'postular': 'ok', 'tag': 'ok'} and not base['/postulaciones'] and not base['/tag-propio/ciclo']),
         ('un error se dice, no cuenta como apagada', mover(['tag'], True, lambda *_: {'error': 'contestó 500'}) == {'tag': 'contestó 500'}),
-        ('el Worker tiene cada ruta', all("'/" + v[1][0].split('/')[1] + "'" in w for v in COSAS.values())),
+        ('el Worker tiene cada ruta', all(esta(v[1][0]) for v in COSAS.values())),
     ]
     for n, bien in casos:
         print('  %s %s' % ('✅' if bien else '❌', n))

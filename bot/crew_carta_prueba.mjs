@@ -164,14 +164,16 @@ if (!DatabaseSync) console.log('  ⓘ sin node:sqlite (Node ' + process.version 
 else {
   const db = new DatabaseSync(':memory:');
   const sql = { exec(q, ...ps) { const st = db.prepare(String(q).trim()); if (/^\s*(SELECT|WITH)/i.test(q)) { const r = st.all(...ps); return { toArray: () => r }; } st.run(...ps); return { toArray: () => [] }; } };
-  const campana = [];
-  const o = { sql, state: { storage: { transactionSync: (f) => f() } }, ajustes: () => ({}), leer: () => null, cuentaCambio: () => true, saldo: () => 9000,
+  const campana = [], estado = {};
+  const o = { sql, state: { storage: { transactionSync: (f) => f() } }, ajustes: () => ({}), leer: (k) => estado[k] || null, guardar: (k, v) => { estado[k] = v; }, cuentaCambio: () => true, saldo: () => 9000,
     aBandeja: (quien, clave, tipo, titulo, cuerpo) => campana.push({ quien, titulo, cuerpo }) };
   db.exec('CREATE TABLE tienda (id TEXT PRIMARY KEY, ref INTEGER, quien TEXT, monto INTEGER, t INTEGER)');
   db.exec('CREATE TABLE servidor (quien TEXT, temporada TEXT, sv TEXT, de TEXT, t INTEGER, fijo INTEGER)');
   db.exec('CREATE TABLE sigue (quien TEXT, a TEXT, t INTEGER, de TEXT)');
   db.exec('CREATE TABLE persona (k TEXT PRIMARY KEY, v TEXT NOT NULL, t INTEGER NOT NULL)');
   CW.crewTablas(sql); CW.crewTablas(sql);
+  const llave = (accion) => CW.crewCartaCiclo(o, { accion });
+  ok(llave('estado').on === false && llave('x').error && llave('prender').on === true, 'nace apagada, y se prende con la clave del ciclo');
   const id = (n) => String(7000000000 + n);
   const yo = (n, k, x) => CW.crewAccion(o, Object.assign({ quien: id(n), de: k, inicial: 9000, desde: 0 }, x.carta ? CW.validarCrew(x) : x));
   const pub = () => CW.crewsPublico(o).crews.find((c) => c.id === 'Los del Barrio');
@@ -241,6 +243,23 @@ else {
   ok(mira().carta.efecto === 'brillo' && campana.length === 2 && campana[0].titulo.includes('volvió') && !vigia().length && db.prepare('SELECT carta_falta_t AS f, carta_apagada AS a FROM crews').get().f === 0, 'al volver a ser cinco se prende la misma');
   ok(CW.crewImagenDe(o, 'caro') === S1 + 'im', 'y al prenderse sola, su imagen también vuelve');
   ok(pub().ed.join() === 'caro', 'quien la llevaba la vuelve a mostrar sola, y quien se fue y volvió empieza con la normal');
+  // 🔌 apagarla no toca nada de lo guardado, y al prenderla vuelve igual
+  const guardado = () => JSON.stringify([db.prepare('SELECT carta, carta_borr, carta_pend, carta_t FROM crews').all(), db.prepare('SELECT k, ed FROM crew_miembros ORDER BY k').all()]);
+  ok(yo(1, 'ana', { accion: 'carta_guardar', carta: base }).ok && pub().carta && pub().im, 'antes de apagarla, se ve');
+  const antes = guardado(), publica = JSON.stringify(pub().carta);
+  db.exec("DELETE FROM crew_miembros WHERE k = 'eli'"); campana.length = 0;
+  ok(llave('apagar').on === false && llave('estado').aprobadas === 1 && !pub().carta && pub().im === undefined && CW.crewsPublico(o).tj === undefined
+    && CW.crewImagenDe(o, 'caro') === '' && CW.crewMia(o, { quien: id(1), de: 'ana' }).carta === undefined, 'apagada no se ve en la página, ni en /card, ni la encuentra su Líder');
+  ok(['carta_guardar', 'carta_enviar', 'carta_retirar'].every((a) => yo(1, 'ana', { accion: a, ...(a === 'carta_retirar' ? {} : { carta: base }) }).error === 'carta_pronto')
+    && usa(4, 'dani', true).error === 'carta_apagada', 'ni se diseña ni se elige');
+  const pendT = db.prepare("SELECT carta_pend_t AS v FROM crews WHERE carta_pend != ''").get().v;
+  ok(llave('estado').esperan === 1 && !CW.crewCartasDueno(o).length && CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', v: pendT, si: true }).error === 'carta_pronto', 'ni espera en el Dashboard');
+  ok(!vigia().length && !db.prepare('SELECT carta_falta_t AS f FROM crews').get().f, 'y a quien le falta gente no le corre el plazo ni le llega un aviso');
+  tiers({ 'Los del Barrio': [4, 4, 2] }, { nombres: ['Bronce', 'Plata', 'Oro', 'Platino', 'Diamante'], cambios: [['Los del Barrio', 3, 4]] });
+  ok(campana.length === 4 && !campana[0].cuerpo.includes('tarjeta'), 'subir de tier se avisa sin hablar de la tarjeta');
+  tiers({ 'Los del Barrio': [3, 4, 2] });
+  entra('eli', 5);
+  ok(llave('prender').on && guardado() === antes && JSON.stringify(pub().carta) === publica && CW.crewsPublico(o).tj === 1 && CW.crewImagenDe(o, 'caro') === S1 + 'im' && CW.crewCartasDueno(o).length === 1, 'al prenderla vuelve todo igual');
   campana.length = 0;
   tiers({ 'Los del Barrio': [4, 4, 2] }, { nombres: ['Bronce', 'Plata', 'Oro', 'Platino', 'Diamante'], cambios: [['Los del Barrio', 3, 4]] });
   ok(campana.length === 5 && campana[0].cuerpo.startsWith('Abrieron para su tarjeta: marco metal.'), 'al subir a Diamante se dice qué se abrió');

@@ -10,8 +10,6 @@ import { comparten, svsDe } from './parati.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 
-/** Lo que se dice de la tarjeta de crew al lado de los tiers (27/12/2026): la pide la gente, no el tier. */
-export const NOTA_TARJETA = 'Con 5 miembros verificados, la crew tiene su tarjeta y la diseña su Líder.';
 export const ROL_NOMBRE = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' };
 export const ENTRADA_NOMBRE = { abierta: 'Abierta: entra quien quiera', pedido: 'Con pedido: el Líder o un Colíder acepta',
   invitacion: 'Sólo por invitación' };
@@ -115,6 +113,9 @@ export function crewViva(id) {
   const cs = (E.todas && E.todas.crews) || [];
   return cs.find((c) => c.id === id) || cs.find((c) => String(c.nombre).toLowerCase() === String(id).toLowerCase()) || null;
 }
+
+/** Lo que se dice de la tarjeta de crew al lado de los tiers: la pide la gente, no el tier. `''` mientras está apagada (`tj`). */
+export const notaTarjeta = () => (E.todas && E.todas.tj ? 'Con 5 miembros verificados, la crew tiene su tarjeta y la diseña su Líder.' : '');
 
 /** La crew y el rol de un perfil, o `null`. */
 export function crewDe(k) {
@@ -252,6 +253,7 @@ export function errorCrew(j) {
     carta_gente: 'La tarjeta pide ' + ((j && j.pide) || 5) + ' miembros verificados: ' + (j && j.faltan > 1 ? 'faltan ' + j.faltan : 'falta 1') + '. El borrador queda guardado.',
     carta_cerrada: 'La tarjeta usa algo que la crew todavía no ganó.',
     carta_espera: 'La tarjeta se cambia una vez cada 30 días: falta ' + ((n) => (n === 1 ? '1 día.' : n + ' días.'))(dias(j && j.faltan_ms)),
+    carta_pronto: 'Las tarjetas de crew todavía no están abiertas.',
     carta_igual: 'Es la misma tarjeta que ya se ve.',
     carta_apagada: 'La tarjeta de tu crew no está a la vista ahora: mientras tanto se ve tu Temporada normal.',
     saldo: 'No te alcanzan los Puntos de Tienda: cuesta ' + num((j && j.precio) || 2500)

@@ -38,7 +38,7 @@ const yo = {
     AI: { run: async () => { ia.push(1); return { response: respuestaIA }; } },
     CARTAS: { put: async (k, b) => { r2.set(k, b); }, delete: async (k) => { borrados.push(k); r2.delete(k); } },
   },
-  ajustes: () => ({}),
+  ajustes: () => ({}), leer: () => null,
   cuentaCambio: () => true,
   aBandeja: () => {},
   anotarFiltro: () => {},

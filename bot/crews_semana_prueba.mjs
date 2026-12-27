@@ -43,6 +43,7 @@ if (!DatabaseSync) {
     sql,
     state: { storage: { transactionSync: (f) => f() } },
     ajustes: () => ({}),
+    leer: () => null,
     cuentaCambio: () => true,
     aBandeja: (quien, clave, tipo, titulo, cuerpo) => bandeja.push({ quien, clave, titulo, cuerpo }),
     saldo(quien, desde, inicial) {
