@@ -32,6 +32,7 @@ import { DUENO, APP_ID, NIVELES_CHAT, CFG_BASE, chatGeneralDe, categoriasStaff, 
   PATRON_VEREDICTOS, NO_VEREDICTOS, conNuevos } from './avisos.js';
 // 🧱 las piezas V2 (el texto, el separador, el recuadro, la miniatura, la sección) y los colores de la marca viven en
 // `bot/vista.js` desde el 20/11/2026: el resto del bot pasó a V2 con las mismas. Las de acá eran idénticas
+import * as ST from './comandos_dragon_staff.js';
 import { T, SEP, caja, mini, seccion, COLOR, conOrigen } from './vista.js';
 
 const API = 'https://discord.com/api/v10';
@@ -421,27 +422,9 @@ export const avisoV2 = (txt, extra) => mensaje(caja(COLOR.amar, [T(txt), extra |
 
 /** Paso 0: qué es y qué va a pasar. `v` = `{nombre, icono, borr, estado}`. */
 export function paso0(v) {
-  const socio = v.estado && v.estado.es === 'socio';
-  const n = limpiarNombre(v.nombre);
-  const intro = socio
-    ? `### 🏆 ${n} ya es de la Liga Global\nEn 6 pasos dejas el bot a tu gusto: qué lee, dónde habla y qué hace en tu servidor.`
-    : `### 🏆 Bienvenido a la Liga Global, ${n}\nEl ranking de los servidores de freestyle de Discord. En 6 pasos el bot ` +
-      'queda listo: lee tus eventos y llaves, tu gente suma al ranking y tiene su carta.';
   const b = v.borr;
-  const comps = [
-    seccion(intro, mini(v.icono)),
-    SEP,
-    T(['**1** · Revisar los permisos del bot', '**2** · Elegir una plantilla', '-# Liga completa · Lo básico · Sólo leer',
-      '**3** · Tus canales', '-# los busco solo, tú corriges · también tus llaves y tus ligas', '**4** · Lo que hace el bot acá',
-      '**5** · Ver todo y aplicar', socio ? '**6** · Listo, y compruebo que todo ande' : '**6** · Listo: tu servidor entra a la Liga, y compruebo que todo ande']
-      .join('\n')),
-  ];
-  if (b) comps.push(T(`-# Quedó uno a medias en el paso ${Math.min(5, Math.max(1, b.paso || 1))}: puedes retomarlo.`));
-  comps.push(b
-    ? fila(boton('Retomar', 'retomar', '', 1), boton('Empezar de cero', 'nuevo'), enlace('Qué es la Liga', HUB + '/freestyle-rap/guia'))
-    : fila(boton('Empezar', 'nuevo', '', 1), enlace('Qué es la Liga', HUB + '/freestyle-rap/guia')));
-  comps.push(T('-# No se cambia nada en tu servidor hasta el paso 5. Tarda unos 2 minutos.'));
-  return mensaje(caja(COLOR.mag, comps));
+  return ST.setupInicioMsg({ nombre: limpiarNombre(v.nombre), icono: v.icono, socio: !!(v.estado && v.estado.es === 'socio'),
+    medias: b ? Math.min(5, Math.max(1, b.paso || 1)) : 0, nuevo: idSu('nuevo'), retomar: idSu('retomar'), guia: HUB + '/freestyle-rap/guia' });
 }
 
 /** El link que vuelve a meter al bot con Administrador en ESE servidor (Discord sube el permiso de su rol). */
@@ -753,30 +736,15 @@ const malas = (items) => (items || []).filter((x) => x.est === 'no').length;
 
 /** «Comprobar que todo anda» (desde el panel, o «Comprobar de nuevo»). `v` = `{nombre, items}`. */
 export function pasoComprobado(v) {
-  const n = limpiarNombre(v.nombre);
   const items = v.items || [];
-  const mal = malas(items);
-  const ojo = items.filter((x) => x.est === 'ojo' || x.est === 'va').length;
-  const titulo = mal ? `### 🔎 ${n}: ${mal} ${mal === 1 ? 'cosa' : 'cosas'} para arreglar`
-    : ojo ? `### 🔎 ${n}: anda, con ${ojo} ${ojo === 1 ? 'cosa' : 'cosas'} para mirar` : `### ✅ ${n}: todo anda`;
-  return mensaje(caja(mal ? COLOR.amar : COLOR.verde, [
-    T(titulo),
-    T(renglones(items).join('\n') || 'No encontré nada que comprobar.'),
-    mal ? T('-# Arréglalo en Discord (los permisos de cada canal están en Editar canal → Permisos) y vuelve a comprobar.') : null,
-    fila(boton('Comprobar de nuevo', 'comprobar', '', mal ? 1 : 2), boton('Volver', 'ir', 7), enlace('Abrir mi dashboard', HUB + '/freestyle-rap/socio')),
-  ]));
+  return ST.setupComprobadoMsg({ nombre: limpiarNombre(v.nombre), comp: renglones(items), mal: malas(items),
+    ojo: items.filter((x) => x.est === 'ojo' || x.est === 'va').length, panel: HUB + '/freestyle-rap/socio', comprobar: idSu('comprobar'), volver: idSu('ir', 7) });
 }
 
 /** Paso 6: listo. `v` = `{nombre, icono, cfg, estado, aviso, kit, dec, hecho, comp}` (`comp`: lo comprobado). */
 export function paso6(v) {
   const n = limpiarNombre(v.nombre);
   const es = (v.estado && v.estado.es) || 'nuevo';
-  const titulo = es === 'fuera' ? `### 📝 Tu pedido para sumar ${n} le llegó a la Liga`
-    : es === 'socio' && !(v.hecho && v.hecho.alta) ? `### ✅ ${n} quedó configurado` : `### ✅ ${n} ya está en la Liga Global`;
-  const cuerpo = es === 'fuera' ? 'El equipo lo revisa y te aviso acá.'
-    : es === 'socio' && !(v.hecho && v.hecho.alta) ? 'Tus ajustes ya valen: el bot los toma desde ahora.'
-      : 'Desde la próxima vuelta del bot (unos 30 minutos) tus eventos se leen solos, tu gente puede verificarse y tener ' +
-        'su carta, y tu servidor sale en la página.';
   const pend = es !== 'socio' || (v.hecho && v.hecho.alta);
   const nota = pend && !(v.dec && v.dec.si === true)
     ? (v.aviso ? `-# Los puntos de Temporada se prenden cuando el equipo de la Liga revise tu servidor. Te aviso en ${mencion(v.aviso)} apenas pase.`
@@ -785,19 +753,9 @@ export function paso6(v) {
   // 🔎 lo comprobado: si algo no anda, el cierre lo dice arriba de todo lo demás y deja «Comprobar de nuevo»
   const comp = Array.isArray(v.comp) ? v.comp : [];
   const mal = malas(comp);
-  return mensaje(caja(mal ? COLOR.amar : COLOR.verde, [
-    cabeza(6, '', true),
-    seccion(`${titulo}\n${cuerpo}`, mini(v.icono)),
-    T(chips(v)),
-    nota ? T(nota) : null,
-    comp.length ? T(`**🔎 Lo comprobé**${mal ? ` · ${mal} ${mal === 1 ? 'cosa' : 'cosas'} para arreglar` : ''}\n` + renglones(comp).join('\n')) : null,
-    mal ? T('-# Lo aplicado ya quedó. Arregla eso en Discord (Editar canal → Permisos) y toca «Comprobar de nuevo».') : null,
-    SEP,
-    T('Hay más en tu dashboard: horario de silencio, tus ligas, el resumen semanal y tu equipo de admins.\n' +
-      '-# 🛡️ El anti-raid lo prende el dueño del servidor con **`/antiraid`**.'),
-    fila(enlace('Abrir mi dashboard', HUB + '/freestyle-rap/socio'), v.kit ? enlace('Mi kit', v.kit) : null,
-      boton('Cambiar algo', 'ir', 7), mal ? boton('Comprobar de nuevo', 'comprobar', '', 1) : null),
-  ]));
+  return ST.setupListoMsg({ nombre: n, icono: v.icono, cabeza: cabeza(6, '', true), fuera: es === 'fuera',
+    configurado: es === 'socio' && !(v.hecho && v.hecho.alta), chips: chips(v), nota, comp: renglones(comp), mal,
+    panel: HUB + '/freestyle-rap/socio', kit: v.kit || '', cambiar: idSu('ir', 7), comprobar: idSu('comprobar') });
 }
 
 /** Paso 7: si lo vuelven a correr, cómo está todo y entrar a un paso. `v` = `{nombre, hecho, cfg, perm, estado, dec,

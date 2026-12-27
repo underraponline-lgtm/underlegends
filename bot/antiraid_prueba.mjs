@@ -289,7 +289,7 @@ ok(AR.riesgos([perm(0, 1 << 29, '200')], U, PELIG, '1', AR.VENTANA_MS, '300').le
     '🔎 una copia que perdió 3 de 10 canales no pisa a la buena; 2 de 10, sí (es una limpieza)');
   // el panel
   const pnV = AR.panel('DDF', { canal: '555', cerrado: { hasta: new Date(Date.now() - 60e3).toISOString(), nivel: 1 }, canalMal: { t: Date.now() } }, '8');
-  ok(PZ(pnV, 2).some((b) => b.custom_id === 'ar:abrir') && /no lo pude abrir/.test(TX(pnV)) && /No puedo escribir ahí/.test(TX(pnV)) && MEDIR(pnV).problemas.length === 0,
+  ok(PZ(pnV, 2).some((b) => b.custom_id === 'ar:abrir') && /no lo pude abrir/.test(TX(pnV)) && /No puedo escribir ahí/.test(TX(pnV)) && MEDIR(pnV, { filasAdentro: true }).problemas.length === 0,
     '🔎 el panel: un cierre vencido que no se pudo abrir sigue «cerrado» con su botón, y un canal de avisos roto se dice');
   const pnC = AR.panel2('DDF', { canal: '555', staff: false, castigo: 'banear', antibot: true }, '8', null,
     { t: T, canales: 4, roles: 2, restaurando: true, faltan: 3, sospecha: { t: T, canales: 4, roles: 1 } });
@@ -324,14 +324,14 @@ const pnS = AR.panel('DDF', { canal: '1' }, '0', null, AR.linkPermisos('15500268
 const bS = PZ(pnS, 2);
 ok(bS.find((b) => b.custom_id === 'ar:escudo').disabled && bS.find((b) => b.custom_id === 'ar:cerrar').disabled
   && bS.find((b) => b.custom_id === 'ar:escudo').style !== 1 && bS.some((b) => b.style === 5 && /guild_id=123456789012345678/.test(b.url))
-  && /Al bot le falta/.test(TX(pnS).split('**1 ·')[0]) && MEDIR(pnS).problemas.length === 0
+  && /Al bot le falta/.test(TX(pnS).split('**1 ·')[0]) && MEDIR(pnS, { filasAdentro: true }).problemas.length === 0
   && !PZ(AR.panel('DDF', { canal: '1' }, '8', null, 'https://x'), 2).some((b) => b.disabled && b.custom_id === 'ar:escudo'),
   'sin permisos: el escudo y «Cerrar» apagados (y no azules), lo que falta arriba con «Darle los permisos»; con Administrador, todo prendible',
   JSON.stringify(bS.map((b) => [b.custom_id || b.label, b.style, !!b.disabled])));
 // 🧱 en V2 (20/11/2026): la franja del anti-raid, entra en los topes, el canal en una fila afuera y un solo azul
-ok((pn.flags & 32768) && (pn.flags & 64) && PZ(pn, 12).some((g) => /portada-antiraid/.test(g.items[0].media.url))
-  && MEDIR(pn).problemas.length === 0 && pn.components.some((c) => c.type === 1 && c.components[0].custom_id === 'ar:canal'),
-  'el panel en V2: con su franja, dentro de los topes, el canal afuera y un solo azul', JSON.stringify(MEDIR(pn)));
+ok((pn.flags & 32768) && (pn.flags & 64) && PZ(pn, 12).some((g) => /p_antiraid-/.test(g.items[0].media.url))
+  && MEDIR(pn, { filasAdentro: true }).problemas.length === 0 && PZ(pn, 8).some((c) => c.custom_id === 'ar:canal'),
+  'el panel en V2: con su franja, dentro de los topes, el menú del canal y ningún azul de más', JSON.stringify(MEDIR(pn)));
 // 🤝 AUTOMÁTICO prendido por Dlx (20/10/2026): el panel lo dice, y lo que hace lleva la nota (sólo al actuar)
 ok(/lo prendió \*\*Dlx\*\*/.test(TX(AR.panel('DDF', { canal: '1', oleada: true, auto: true, por: 'dlx' }, '8')))
   && !/lo prendió/.test(TX(AR.panel('DDF', { canal: '1', oleada: true, auto: true }, '8')))
@@ -339,7 +339,7 @@ ok(/lo prendió \*\*Dlx\*\*/.test(TX(AR.panel('DDF', { canal: '1', oleada: true,
   'AUTOMÁTICO prendido por Dlx: el panel lo dice y la nota de cuando actúa nombra al propietario y a Dlx');
 const pnA = AR.panel('DDF', { canal: '555', staff: true, auto: true }, '8');
 ok(botonesPn.find((b) => b.custom_id === 'ar:auto').disabled && /AUTOMÁTICO/.test(TX(pnA)) && /Nunca expulsa ni banea/.test(TX(pnA)) && TX(pnA).length < 2400
-  && PZ(pnA, 2).find((b) => b.custom_id === 'ar:auto').label === 'Apagar AUTOMÁTICO' && MEDIR(pnA).problemas.length === 0,
+  && PZ(pnA, 2).find((b) => b.custom_id === 'ar:auto').label === 'Apagar' && MEDIR(pnA, { filasAdentro: true }).problemas.length === 0,
 'AUTOMÁTICO en el panel: sin canal ni avisos prendidos no se prende, y dice que nunca expulsa ni banea');
 ok(AR.faltan('8').length === 0 && AR.faltan(String((1n << 28n) | 128n | 32n)).length === 0, 'con Administrador o los tres permisos, no falta nada');
 ok(AR.puedeResponder({ member: { permissions: '8' } }) && !AR.puedeResponder({ member: { permissions: String(1n << 28n) } }),

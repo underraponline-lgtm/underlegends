@@ -30,6 +30,7 @@
 // ⚠️ NUNCA POR MENSAJE DIRECTO (el bot no manda DMs): al canal que elige el dueño.
 
 import * as V from './vista.js';
+import { antiraidMsg } from './comandos_dragon_staff.js';
 
 export const API = 'https://discord.com/api/v10';
 export const AR_BASE = { canal: '', escudo: [], oleada: false, staff: false, cerrado: null, auto: false, por: '',
@@ -270,48 +271,7 @@ export function panel(nombre, cfg, appPerms, notas, link) {
   const prendido = { escudo: !!(c.escudo && c.escudo.length), oleada: !!c.oleada, staff: !!c.staff, auto: !!c.auto };
   const apagado = { escudo: sinServidor && !prendido.escudo, oleada: sinCanal && !c.oleada, staff: sinCanal && !c.staff,
     auto: !c.auto && (sinCanal || !(c.oleada || c.staff)) };
-  const azul = ['escudo', 'oleada', 'staff', 'auto'].find((k) => !prendido[k] && !apagado[k]) || '';
-  const btn = (k, label, extra = {}) => ({ type: 2, style: k === azul ? 1 : 2, label, custom_id: 'ar:' + k, ...extra });
-  const linea = (t, sub, b) => V.seccion(t + '\n-# ' + sub, b);
-  const dentro = [
-    V.T(`### Anti-raid de ${nombre}\n-# Sólo lo ven y lo cambian **el dueño del servidor y Dlx**. Todo es opcional y, salvo con ` +
-      'AUTOMÁTICO, **nunca actúa solo**: los avisos traen botones y decide el staff. Nada va por mensaje directo.' +
-      (falta.length ? '\n⚠️ **Al bot le falta:** ' + falta.join(' · ') + '. Sin eso, lo que lo necesita queda apagado.' : '')),
-    V.SEP,
-    linea(`**1 · Escudo de Discord** · ${ON(prendido.escudo)}`, 'Reglas de AutoMod que corre Discord, **al instante**: menciones ' +
-      'masivas (5 o más), spam, insultos de odio y links de invitación a otros servidores (los de la Liga pasan). A quien ' +
-      'menciona en masa o pega links lo aísla 10 minutos.', btn('escudo', prendido.escudo ? 'Apagar el escudo' : 'Prender el escudo', { disabled: apagado.escudo })),
-    linea(`**2 · Alarma de oleada** · ${ON(prendido.oleada)}`, 'Si entran muchas cuentas de golpe —o el propio Discord detecta ' +
-      'un raid o spam por mensaje directo—, avisa con un botón para cerrar el servidor. Mira cada minuto, de día y de noche.',
-    btn('oleada', c.oleada ? 'Apagar la alarma' : 'Prender la alarma', { disabled: apagado.oleada })),
-    linea(`**3 · Vigilancia del staff** · ${ON(prendido.staff)}`, 'Si alguien expulsa, banea, aísla, crea o borra canales, o crea ' +
-      'webhooks en masa —o le da un rol con permisos de banear a una cuenta que **no es un bot**, como pasó en DDF—, avisa con ' +
-      'un botón para sacarle los roles. Lee el registro de auditoría cada minuto.', btn('staff', c.staff ? 'Apagar la vigilancia' : 'Prender la vigilancia', { disabled: apagado.staff })),
-    linea(`**4 · Botón de pánico** · ${!cerrado ? 'abierto' : vencido ? '⚠️ **cerrado**: pasó la hora y no lo pude abrir'
-      : `🚨 **cerrado** hasta <t:${Math.floor(Date.parse(c.cerrado.hasta) / 1000)}:t>`}`,
-      `Pausa las invitaciones y los mensajes directos del servidor (hasta ${PANICO_H} h) y pone la verificación al máximo. ` +
-      '**Abrir** lo deja como estaba.', cerrado
-        ? { type: 2, style: 3, label: 'Abrir el servidor', custom_id: 'ar:abrir' }
-        : { type: 2, style: 4, label: 'Cerrar el servidor', custom_id: 'ar:cerrar', disabled: sinServidor }),
-    linea(`**5 · AUTOMÁTICO** _(experimental)_ · ${ON(prendido.auto)}${c.auto && c.por === 'dlx' ? ' · lo prendió **Dlx**' : ''}`,
-      `Si **nadie responde** un aviso en ${ESPERA_AUTO_MS / 60000} minutos, actúa: con una oleada cierra el servidor; si no, ` +
-      'le saca los roles a la cuenta en peligro o a quien hace el daño (se devuelven con un botón). **Nunca expulsa ni banea**.',
-    btn('auto', c.auto ? 'Apagar AUTOMÁTICO' : 'Prender AUTOMÁTICO', { disabled: apagado.auto })),
-    V.SEP,
-    V.T(`**Canal de los avisos** · ${c.canal ? `<#${c.canal}>` : '**elige uno abajo** (sin canal, la 2 y la 3 no pueden avisar)'}` +
-      // 📭 (auditoría del 29/11/2026) un canal borrado o sin permiso dejaba al anti-raid ciego sin que nadie se enterara
-      (c.canal && c.canalMal ? `\n⚠️ **No puedo escribir ahí** desde <t:${Math.floor((Number(c.canalMal.t) || Date.now()) / 1000)}:R> ` +
-        '(lo borraron o me sacaron el permiso): elige otro abajo. Mientras tanto, los avisos no llegan.' : '')),
-    notas && notas.length ? V.T(notas.map((x) => '> ' + x).join('\n')) : null,
-  ];
-  return V.mensaje({ familia: 'antiraid', efimero: true, dentro, filas: [
-    { type: 1, components: [{
-      type: 8, custom_id: 'ar:canal', placeholder: 'El canal de los avisos (uno que vea el staff)',
-      min_values: 0, max_values: 1, channel_types: [0],
-    }] },
-    falta.length && link ? [V.enlace('Darle los permisos', link)] : [],
-    [V.boton('Anti-nuke, anti-bot y copia ▸', 'ar:pag2')],
-  ] });
+  return antiraidMsg({ nombre, c, cerrado, vencido, falta, sinServidor, prendido, apagado, notas, link, horas: PANICO_H, minutos: ESPERA_AUTO_MS / 60000 });
 }
 
 // ── la página 2: el anti-nuke, el anti-bot, la copia y la lista de confianza (29/11/2026) ──

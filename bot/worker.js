@@ -65,6 +65,9 @@ import * as INV from './invitar_oyentes.js';
 import * as SA from './salas.js';
 // 🐉 los comandos en el estilo del dragón (27/12/2026): /help y /hoy
 import * as CD from './comandos_dragon.js';
+import * as ST from './comandos_dragon_staff.js';
+// 🐉 y los de tu cuenta: /apodo, /foto, /verificar, /vincular, /notify, /website y /borrar-mis-datos
+import * as CU from './comandos_dragon_cuenta.js';
 import * as TU from './comandos_dragon_tuyo.js';
 // 🔁 el panel del equipo de regreso (14/12/2026). Ver bot/regreso_equipo.js
 import * as RQ from './regreso_equipo.js';
@@ -2754,37 +2757,8 @@ async function cuentaFoto(req, env) {
 export function panelNotify(aqui, escuchados, elegidos) {
   const lista = (escuchados && escuchados.length ? escuchados : SERVIDORES.filter((x) => !x.fuera).map((x) => x.sv))
     .map((sv) => SERVIDORES.find((x) => x.sv === sv) || { sv, nombre: sv });
-  const nombre = (sv) => (lista.find((x) => x.sv === sv) || SERVIDORES.find((x) => x.sv === sv) ||
-    { nombre: sv }).nombre;
-  const hay = (sv) => lista.some((x) => x.sv === sv);
-  // lo elegido en el menú; si todavía no se tocó, el servidor donde se escribió
-  const sel = Array.isArray(elegidos) ? elegidos.filter(hay) : aqui && hay(aqui) ? [aqui] : [];
-  const todos = !sel.length || sel.length >= lista.length;
-  const botones = [];
-  if (!todos) {
-    botones.push({ type: COMP.BOTON, style: ESTILO.SECUNDARIO, label: 'Todos los servidores',
-      custom_id: 'ntf:todos' });
-  }
-  botones.push(Object.assign(botonLink('Activar', AVISOS_URL + '/' + (todos ? 'todos' : sel.join(','))),
-    { emoji: { name: '🔔' } }));
-  // 🧱 en V2 (20/11/2026): la franja de Eventos, lo que hace en el recuadro y el menú y «Activar» debajo, afuera
-  return V.mensaje({ familia: 'eventos', efimero: true, dentro: [
-    V.T('### Avisos de eventos en tu celular o compu\n-# Cuando un servidor de la Liga anuncia un evento, te llega un aviso ' +
-      'al minuto, aunque no tengas Discord abierto.'),
-    V.SEP,
-    V.T('**Elegidos:** ' + (todos ? 'todos los servidores.' : sel.map((sv) => '**' + nombre(sv) + '**').join(', ') + '.') +
-      '\n1. Cámbialos con el menú si quieres.\n2. Toca **Activar**: se abre la página y aceptas las notificaciones. Listo.'),
-    V.T('-# 📱 **En iPhone**, antes: Safari → **Compartir** → **Agregar a inicio**, y abre la Liga desde ese ícono. Se activa ' +
-      'una vez en cada dispositivo; si ya lo tenías, **Activar** cambia los servidores.'),
-    aqui && !hay(aqui) ? V.T(`⚠️ Todavía no se escuchan los eventos de **${nombre(aqui)}**.`) : null,
-  ], filas: [
-    { type: COMP.FILA, components: [{
-      type: COMP.SELECT, custom_id: 'ntf:svs', placeholder: 'Elige de qué servidores',
-      min_values: 1, max_values: lista.length,
-      options: lista.map((x) => ({ label: x.nombre, value: x.sv, default: !todos && sel.indexOf(x.sv) >= 0 })),
-    }] },
-    botones,
-  ] });
+  const de = SERVIDORES.find((x) => x.sv === aqui);
+  return CU.notifyMsg({ lista, aqui, nombreAqui: de && de.nombre, elegidos });
 }
 
 async function escuchados(env) {
@@ -2846,39 +2820,7 @@ function puedeAjustar(i) {
 // abren al tocar «Elegir» (`panelElegir()`). Un solo azul: lo que está apagado y conviene prender (el bot en vivo). Se usa
 // igual para abrirlo y para redibujarlo después de cada click, así que el estado sale siempre de `cfg` y nunca del
 // `custom_id`.
-function panelAjustes(sv, cfg) {
-  const canales = cfg.canales && cfg.canales.length
-    ? cfg.canales.map(c => `<#${c}>`).join(' ')
-    : '**todos**';
-  const avisos = cfg.avisos ? `<#${cfg.avisos}>` : '**ninguno**';
-  const nivel = NIVELES_CHAT[cfg.vivo_nivel] ? cfg.vivo_nivel : 'normal';
-  const vivo = cfg.vivo ? `<#${cfg.vivo}> · habla: **${NIVELES_CHAT[nivel][0].toLowerCase()}**` : '**apagado**';
-  const linea = (t, sub, b) => V.seccion(t + '\n-# ' + sub, b);
-  return V.mensaje({ familia: 'ajustes', efimero: true, dentro: [
-    V.T(`### Ajustes de la Liga en ${sv}\n-# Lo ven y lo cambian los admins del servidor (o quien tenga *Gestionar roles*).`),
-    V.SEP,
-    linea(`**Las marcas de la Liga en el apodo** · ${cfg.nick ? '🟢 activadas' : '🔴 apagadas'}`, cfg.nick
-      ? 'Quien no eligió nada lleva su #N y su crew (`#23 | FLB | Nombre`). Cada uno lo cambia con `/apodo`.'
-      : 'Quien no eligió nada queda con su nombre solo. Cada uno puede elegir su estilo con `/apodo`.',
-    V.boton(cfg.nick ? 'Apagar' : 'Prender', 'cfg:nick', ESTILO.SECUNDARIO)),
-    linea(`**Dónde se usa \`/card\`** · ${canales}`, 'Vacío = en cualquiera.', V.boton('Elegir', 'cfg:elegir:canales', ESTILO.SECUNDARIO)),
-    linea(`**Avisos de cambio de rango** · ${avisos}`, 'Dónde anunciar cuando alguien sube o baja de rango.',
-      V.boton('Elegir', 'cfg:elegir:avisos', ESTILO.SECUNDARIO)),
-    linea(`**El bot en vivo** · ${vivo}`, 'Durante un evento de la Liga en este servidor, cuenta en ese canal cómo va. ' +
-      'Nunca menciona a nadie.', V.boton(cfg.vivo ? 'Cambiar' : 'Prender', 'cfg:elegir:vivo', cfg.vivo ? ESTILO.SECUNDARIO : ESTILO.PRIMARIO)),
-    linea(`**Contestar cuando lo mencionan** · ${cfg.mencion !== false ? '🟢 prendido' : '🔴 apagado'}`,
-      '`@ULAYA card`, `@ULAYA card @alguien` y `@ULAYA vs @alguien`, en los mismos canales que `/card`.',
-      V.boton(cfg.mencion !== false ? 'Apagar' : 'Prender', 'cfg:mencion', ESTILO.SECUNDARIO)),
-    // 🎲 siempre, en todos los niveles (11/11/2026, ver `hayApuestas()` en avisos.js): no hay botón
-    V.T('**Apuestas** · siempre\n-# Con el bot en vivo, antes de cada batalla se puede apostar con Puntos de Tienda, y el pozo ' +
-      'se reparte entre los que aciertan. Desde la Liga se pueden apagar para un servidor.'),
-    linea(`**El ascenso de sus ligas** · ${cfg.ascenso ? `<#${cfg.ascenso}>` : '**apagado**'}`,
-      'El bot mantiene su ranking de ascenso al día en ese canal.', V.boton('Elegir', 'cfg:asc', ESTILO.SECUNDARIO)),
-  ], filas: [
-    // 📣 lo que hasta el 16/11/2026 estaba sólo en la página (el aviso de cada evento, las ligas, el resumen): su panel
-    [V.boton('Más canales', 'cfg:mas', ESTILO.SECUNDARIO, { emoji: { name: '📣' } })],
-  ] });
-}
+const panelAjustes = (sv, cfg) => ST.ajustesMsg(sv, cfg, NIVELES_CHAT);
 
 // ⚙️ LOS MENÚS DE CANAL, CADA UNO EN SU SUBPANEL (20/11/2026): se abren con «Elegir» y, al elegir, se vuelve al panel.
 // ⚠️ `min_values: 0` ES LO QUE DEJA VOLVER ATRÁS: sin eso no hay manera de sacar la restricción una vez puesta.
@@ -3408,7 +3350,8 @@ const AYUDA = {
 
   'borrar-mis-datos': () => [
     '## `/borrar-mis-datos` — borrar lo tuyo de la Liga',
-    'Borra, ahora y para siempre, tu perfil, tus tarjetas, tu foto, tus redes, tus votos y el vínculo de tus avisos, y ' +
+    'Borra, ahora y para siempre, tu perfil, tus tarjetas, tu foto, tus Puntos de Tienda, tus drops, lo de la Tienda, tu Pase, tu ' +
+    'lugar en tu crew, tus batallas grabadas, tus redes, tus votos y el vínculo de tus avisos, y ' +
     'deja anotado que no te vuelva a sumar solo. Primero te pregunta, con dos botones.',
   ].join('\n'),
 };
@@ -3704,21 +3647,9 @@ async function guardarFoto(env, i, quien, id, hash) {
   // y lo único que no quedó es la marca. 🔴 Y NO SE ANOTA SI LA TEMPORADA NO ARRANCÓ (`res.libre`): quien acomoda su
   // perfil ahora empezaría la T1 con su cambio ya gastado.
   // 🙂 la foto recién guardada, al costado (`?v=` del momento: Discord guarda las imágenes por dirección)
-  const yo = await personaDe(env, id);
-  const f = (titulo, sub, cuerpo) => ficha({ fam: 'cuenta', color: colorRango(yo.m, yo.g && yo.g.rg), titulo, sub, cuerpo,
-    cara: env.CARTAS ? `${R2}/${claveFoto(env, quien)}?v=${Date.now()}` : '' });
-  if (res.libre) {
-    const hasta = libreHastaTexto(env);
-    return f('Tu foto quedó guardada 📸', hasta
-      ? 'Hasta el **' + hasta + '** puedes cambiarla las veces que quieras.'
-      : 'La temporada todavía no arrancó, así que puedes cambiarla las veces que quieras hasta que empiece.');
-  }
-  if (!res.anotado) {
-    return f('Tu foto quedó guardada 📸', null, ['⚠️ Pero no pude anotar que ya usaste tu cambio de la temporada (`' + res.error +
-      '`), así que `/foto` te va a dejar cambiarla de nuevo. Avísale a Dlx.']);
-  }
-  return f('Listo: ésa es tu foto de la ' + temporadaDe(env).toUpperCase() + ' 📸', 'Se ve la próxima vez que se dibujen tus cartas.',
-    ['Queda **congelada**: aunque cambies la de Discord, tus cartas de esta temporada siguen con ésta.']);
+  const cara = env.CARTAS ? `${R2}/${claveFoto(env, quien)}?v=${Date.now()}` : '';
+  return CU.fotoMsg({ paso: res.libre ? 'libre' : res.anotado ? 'lista' : 'sin_anotar', cara, hasta: libreHastaTexto(env),
+    temporada: temporadaDe(env), error: res.error });
 }
 
 // ── /owner — lo GLOBAL, y sólo Dlx ────────────────────────────────────────
@@ -3830,25 +3761,7 @@ function panelEstado(m, disp) {
 // ⚠️ PRIMERO PREGUNTA, CON DOS BOTONES. Borrar no se deshace, y un comando se
 // aprieta sin querer. El estado va entero en el `custom_id`, como en el resto
 // de los botones: `baja:si::<id>` o `baja:no::<id>`.
-export function panelBaja(id) {
-  // 🟥 EL ÚNICO RECUADRO ROJO DEL BOT, Y SIN FRANJA (Dlx, 20/11/2026, la maqueta): es lo único que no se deshace
-  return V.mensaje({ color: V.COLOR.rojo, efimero: true, dentro: [
-    V.T('### Borrar tus datos de la Liga\n-# Ahora y para siempre: no se puede deshacer.'),
-    V.SEP,
-    V.T('Esto borra:\n' +
-      '- tu perfil y tus tarjetas (también las de cada servidor),\n' +
-      '- tu foto de las tarjetas,\n' +
-      '- tus redes guardadas, tus votos en las encuestas, a quién felicitaste y el vínculo de tus avisos,\n' +
-      '- tus inscripciones guardadas y tus frases del chat.\n\n' +
-      'Además queda anotado que **no te vuelva a sumar solo**. Tus resultados en ' +
-      'eventos quedan en el historial de la Liga; si quieres que cambiemos tu ' +
-      'nombre ahí, pídeselo a un admin.\n' +
-      '-# Si después quieres volver, también se lo pides a un admin.'),
-  ], filas: [[
-    { type: COMP.BOTON, style: ESTILO.PELIGRO, label: 'Borrar mis datos', custom_id: `baja:si::${id}` },
-    { type: COMP.BOTON, style: ESTILO.SECUNDARIO, label: 'Cancelar', custom_id: `baja:no::${id}` },
-  ]] });
-}
+export const panelBaja = (id) => CU.borrarMsg(id);
 
 /**
  * Borra lo de esa persona y la anota como baja. Devuelve lo que borró.
@@ -4303,7 +4216,7 @@ async function apodoPanel(i, env, nuevo) {
     todo = a ? JSON.parse(a) : null;
     mio = m ? JSON.parse(m) : null;
   } catch (e) { todo = todo || null; }
-  const [viejo, cfg, meta] = await Promise.all([eleccionNick(env, gid, uid), ajustes(env, gid), leerMeta(env)]);
+  const [viejo, cfg] = await Promise.all([eleccionNick(env, gid, uid), ajustes(env, gid)]);
   const fila = todo && todo.p ? todo.p[uid] : null;
   const p = AP.piezasDe(fila);
   const siglas = (todo && todo.s) || [];
@@ -4356,28 +4269,7 @@ async function apodoPanel(i, env, nuevo) {
     : cfg.nick !== false ? AP.POR_DEFECTO : AP.SOLO_NOMBRE);
   const porque = mio && AP.estiloValido(mio.e) ? 'lo elegiste tú' : viejo ? 'lo elegiste con el `/numeral` de antes'
     : cfg.nick !== false ? 'es el de siempre' : `${sv} apagó las marcas`;
-  // 🔴 (22/11/2026) sin piezas (alguien nuevo: no tiene fila en `apodos`) los seis daban lo mismo, «Nuevito» seis veces: se
-  // muestra el ejemplo de cada estilo con tu nombre, y que todavía no te cambia nada
-  const ejemplo = (n) => String((AP.ESTILOS.find((e) => e[0] === n) || [])[2] || '').replace('Bloody', base || 'Tú');
-  const sale = (n) => (p ? AP.armar(n, base, p) : base);
-  const lineas = AP.ESTILOS.map(([n, t]) => {
-    if (!p) return `${n === rige ? '▶' : '·'} **${n}** · ${t} — \`${n === AP.SOLO_NOMBRE ? (base || '(sin apodo)') : ejemplo(n)}\`` +
-      (n === AP.SOLO_NOMBRE ? '' : ' *(cuando juegues)*');
-    const falta = n !== AP.SOLO_NOMBRE && !AP.adelante(n, p) ? ' *(te falta esa pieza)*' : '';
-    return `${n === rige ? '▶' : '·'} **${n}** · ${t} — \`${sale(n) || '(sin apodo)'}\`${falta}`;
-  });
-  if (!p) lineas.push('-# Todavía no tienes número, crew ni rango: hoy cualquier estilo te deja `' + (base || '(sin apodo)') + '`. Las piezas llegan cuando juegues.');
-  const nombreRige = (AP.ESTILOS.find((e) => e[0] === rige) || [])[1] || '';
-  // 🎨 el color de tu letra: la pieza `r` del apodo (`B-` → B), la misma que sale en el estilo 5
-  const letra = p && p.r ? String(p.r).replace(/[^A-Z]/g, '') : '';
-  return { msg: ficha({ fam: 'apodo', color: colorRango(meta, letra),
-    cabeza: `### Tu apodo en ${sv}\n\`${actual || '(sin apodo)'}\`\n-# Va con el estilo **${rige}** · ${nombreRige} (${porque}). ` +
-      'Vale para todos los servidores de la Liga.',
-    cuerpo: [hecho, '—', lineas.join('\n')],
-    filas: [{ type: COMP.FILA, components: [{ type: COMP.SELECT, custom_id: 'apo:x:x:' + uid, placeholder: 'Cambiar de estilo',
-      min_values: 1, max_values: 1,
-      options: AP.ESTILOS.map(([n, t]) => ({ label: `${n} · ${t}`, value: String(n), default: n === rige,
-        description: String((p || n === AP.SOLO_NOMBRE ? sale(n) : ejemplo(n) + ' (cuando juegues)') || '(sin apodo)').slice(0, 100) })) }] }] }) };
+  return { msg: CU.apodoMsg({ sv, actual, base, p, rige, porque, hecho, uid }) };
 }
 
 /** 📬🃏 «Mi tarjeta» del buzón (bot/buzon_botones.js): los componentes de `/card` de esa cuenta, o `null` si no tiene carta */
@@ -4595,8 +4487,7 @@ const COMANDOS = {
         body: JSON.stringify({ sv, borrar: true, nombre }) });
       const d = await r.json().catch(() => ({}));
       if (!d.ok) return aviso('No encontré **' + nombre + '** agendado en este servidor.');
-      return responderV2(RESPONDE.MENSAJE, ficha({ fam: 'eventos', color: colorChat(sv), titulo: 'Saqué ' + nombre + ' de la agenda',
-        sub: 'Ya no sale en el calendario de la Liga.' }));
+      return responderV2(RESPONDE.MENSAJE, ST.desagendadoMsg({ nombre }));
     }
     const fm = /^\s*(\d{1,2})\s*[\/.-]\s*(\d{1,2})\s*$/.exec(String(op.dia || ''));
     const hm = /^\s*(\d{1,2})(?:\s*[:.h]\s*(\d{2}))?\s*(?:hs?)?\s*$/i.exec(String(op.hora || ''));
@@ -4613,14 +4504,8 @@ const COMANDOS = {
     const d = await r.json().catch(() => ({}));
     if (d.error === 'muchos') return aviso('Este servidor ya tiene 20 eventos agendados: borra alguno con `borrar: True`.');
     if (!d.ok) return aviso('Ahora no puedo agendarlo: prueba en un rato.');
-    const s = Math.floor(ini / 1000);
-    const conTiempo = ini - Date.now() >= 12 * 3600000;
-    // 🧱 la maqueta: el evento como título, la hora de Discord (cada uno la ve en la suya) y el ícono del servidor
     const ico = (visualRed(sv, await leerMeta(env), Date.now()) || {}).ico || '';
-    return responderV2(RESPONDE.MENSAJE, ficha({ fam: 'eventos', color: colorChat(sv), acc: V.mini(ico),
-      cabeza: '### Agendado: ' + nombre + '\n<t:' + s + ':F> · <t:' + s + ':R>',
-      cuerpo: ['—', '-# Cada uno lo ve en su hora. Sale en el calendario de la Liga en la próxima media hora.' +
-        (conTiempo ? ' Con 12 horas o más de anticipación, quienes lo juegan suman **+10 %**.' : '')] }));
+    return responderV2(RESPONDE.MENSAJE, ST.agendadoMsg({ nombre, sv, icono: ico, ini, conTiempo: ini - Date.now() >= 12 * 3600000 }));
   },
   // 🖼️ /perfil y /vitrina (20/11/2026): la imagen sola, como /card. Ver `imgComando()`
   async perfil(i, env, ctx) { return imgComando(i, env, ctx, 'perfil'); },
@@ -4677,20 +4562,16 @@ const COMANDOS = {
       // cuenta sigue siendo de los verificados. «No estás en la Liga» le
       // mentiría.
       if (id && await env.KV.get('dn:' + id)) {
-        return aviso('La foto se cambia estando **verificado en DRA**: ' +
-                     '`/verificar` te dice qué te falta.');
+        return responderV2(RESPONDE.MENSAJE, CU.fotoMsg({ paso: 'sin_verificar' }));
       }
-      return aviso('Todavía no estás en la Liga, así que no hay carta donde ' +
-                   'poner la foto.\n`/verificar` te dice qué te falta.');
+      return responderV2(RESPONDE.MENSAJE, CU.fotoMsg({ paso: 'fuera' }));
     }
     if (!hash) {
       // ⚠️ NO SE GUARDA EL BLOB GRIS. Discord da un avatar por defecto para
       // el que nunca se puso foto; guardarlo haría que la carta dibuje ese
       // gris en vez de la silueta de rapero (comun/sin_foto.py, desde el
       // 03/10/2026), que es mejor carta.
-      return aviso('No tienes foto puesta en Discord: tu carta va con la ' +
-                   'silueta de rapero.\n' +
-                   'Si te pones una, vuelve y corre `/foto`.');
+      return responderV2(RESPONDE.MENSAJE, CU.fotoMsg({ paso: 'sin_foto' }));
     }
     // ⚠️ SI NO HAY BINDING DE R2 EL COMANDO NO PUEDE HACER NADA, y conviene
     // decirlo en vez de fallar adentro del `waitUntil` — ahí el error no lo
@@ -4722,11 +4603,7 @@ const COMANDOS = {
     if (usado && !pase) {
       // ⚠️ SE DICE POR QUÉ Y HASTA CUÁNDO. «No podés» a secas deja a la
       // persona sin saber si es un bug o una regla.
-      return aviso('Ya elegiste tu foto de la **' + temporadaDe(env).toUpperCase() +
-                   '** y va una por temporada 📸\n' +
-                   'Es a propósito: la Histórica necesita la cara que tenías ' +
-                   'en cada temporada, no la última.\n' +
-                   'Se vuelve a abrir cuando arranque la que sigue.');
+      return responderV2(RESPONDE.MENSAJE, CU.fotoMsg({ paso: 'usada', temporada: temporadaDe(env) }));
     }
     // ⚠️ RESPUESTA DIFERIDA: bajar del CDN y escribir en R2 puede pasarse de
     // los 3 segundos que da Discord. Con el tipo 5 hay 15 minutos.
@@ -4859,24 +4736,16 @@ const COMANDOS = {
     let k = '';
     try { k = (await env.KV.get('d:' + did)) || ''; } catch (e) { k = ''; }
     if (k) {
-      // 🎨 el color de tu rango y tu cara, si llegan a tiempo (el objeto puede estar dormido: sin ellos, igual contesta)
-      const [crudo, m, cara] = await Promise.all([aTiempo(leerP(env, k), 1200, null), leerMeta(env), aTiempo(caraDe(env, i, k), 1200, '')]);
+      // 🎨 tu nombre y tu cara, si llegan a tiempo (el objeto puede estar dormido: sin ellos, igual contesta)
+      const [crudo, cara] = await Promise.all([aTiempo(leerP(env, k), 1200, null), aTiempo(caraDe(env, i, k), 1200, '')]);
       let g = null;
       try { g = JSON.parse(crudo || 'null'); } catch (e) { g = null; }
-      return responderV2(RESPONDE.MENSAJE, ficha({ fam: 'cuenta', color: colorRango(m, g && g.rg), cara, titulo: 'Tu cuenta ya está vinculada ✅',
-        sub: 'En la Liga eres **' + nombreDe(g, k) + '**: tus premios y tus drops van directo a ti.',
-        filas: [[botonLink('Tu perfil', HUB_URL + '/freestyle-rap/r/' + encodeURIComponent(k))]] }));
+      return responderV2(RESPONDE.MENSAJE, CU.vincularMsg({ k, nombre: nombreDe(g, k), cara }));
     }
-    return responderV2(RESPONDE.MENSAJE, ficha({ fam: 'cuenta', cara: await caraDe(env, i, ''), titulo: 'Vincula tu cuenta',
-      sub: 'Para que tus premios y tus Dragón Drops sean tuyos.',
-      cuerpo: ['El botón te lleva a la página: entras con Discord y te suma a **DRA**, el servidor de la Liga.\n-# Si después te ' +
-        'vas de DRA, lo que ganaste queda guardado hasta que vuelvas.'],
-      filas: [[botonLink('Vincular mi cuenta', URL_VINCULAR)]] }));
+    return responderV2(RESPONDE.MENSAJE, CU.vincularMsg({ k: '', cara: await caraDe(env, i, '') }));
   },
   ping(i) {
-    return responderV2(RESPONDE.MENSAJE, ficha({ fam: 'ayuda', titulo: 'La Liga responde 🏓',
-      cuerpo: [`Servidor \`${i.guild_id || '(fuera de un servidor)'}\` · la firma Ed25519 validó.\n` +
-        '-# Esto salió de un Worker, sin nada prendido entre comando y comando.'] }));
+    return responderV2(RESPONDE.MENSAJE, ST.pingMsg({ ms: ST.msDe(i.id, Date.now()), guild: i.guild_id || '' }));
   },
 
   // 🔑 Ver `panelNotify()`. Los servidores escuchados salen del estado del
@@ -4892,22 +4761,13 @@ const COMANDOS = {
   async dashboard(i, env) {
     const sv = i.guild_id ? await aquiEsCon(env, i.guild_id) : '';
     const panel = (s) => HUB_URL + '/freestyle-rap/socio' + (s ? '?sv=' + encodeURIComponent(s) : '');
-    if (esDueno(i)) {
-      return responderV2(RESPONDE.MENSAJE, ficha({ fam: 'ayuda', titulo: '¿Adónde vas?',
-        sub: 'El panel de ' + (sv || 'DRA') + ' o el Dashboard de toda la página.',
-        filas: [[botonLink('Panel de ' + (sv || 'DRA'), panel(sv || 'DRA')), botonLink('Dashboard de la página', HUB_URL + '/dashboard')]],
-        efimero: true }));
-    }
-    return responderV2(RESPONDE.MENSAJE, ficha({ fam: 'ayuda', titulo: 'El panel de tu servidor',
-      sub: (sv ? 'Las estadísticas, tus eventos, tu página y tu bot en ' + sv + '.' : 'Las estadísticas, tus eventos, tu página y tu bot.')
-        + ' Lo ven el dueño y el equipo que él suma; entra con Discord.',
-      filas: [[botonLink('Abrir el panel', panel(sv))]], efimero: true }));
+    const dueno = esDueno(i);
+    return responderV2(RESPONDE.MENSAJE, ST.dashboardMsg({ sv: sv || (dueno ? 'DRA' : ''), dueno, panel: panel(sv || (dueno ? 'DRA' : '')),
+      todo: HUB_URL + '/dashboard' }));
   },
 
   async website(i, env, ctx) {
-    return responderV2(RESPONDE.MENSAJE, ficha({ fam: 'ayuda', titulo: 'La Liga Global',
-      sub: 'Los rankings, el perfil de cada rapero, las llaves de cada evento y el calendario.',
-      filas: [[botonLink('Abrir la página', HUB_URL + '/freestyle-rap/')]] }));
+    return responderV2(RESPONDE.MENSAJE, CU.websiteMsg());
   },
 
   async verificar(i, env, ctx) {
@@ -4915,19 +4775,9 @@ const COMANDOS = {
     const [ya, mCrudo] = await Promise.all([env.KV.get('d:' + yo), env.KV.get('meta')]);
     let mm = null;
     try { mm = mCrudo ? JSON.parse(mCrudo) : null; } catch (e) { mm = null; }
-    // 🧱 la ficha de /verificar (la maqueta): los requisitos como una lista que se tilda, y lo que pasa después en letra chica
-    const fv = (titulo, sub, cuerpo, botones, extra) => responderV2(RESPONDE.MENSAJE,
-      ficha(Object.assign({ fam: 'cuenta', titulo, sub, cuerpo, filas: [botones || []] }, extra || {})));
-    if (ya) {
-      const [crudo, cara] = await Promise.all([aTiempo(leerP(env, ya), 1200, null), aTiempo(caraDe(env, i, ya), 1200, '')]);
-      let g = null;
-      try { g = JSON.parse(crudo || 'null'); } catch (e) { g = null; }
-      return fv('Ya estás verificado ✅', 'Tu tarjeta sale con `/card`.', [], [], { color: colorRango(mm, g && g.rg), cara });
-    }
+    const fv = (o) => responderV2(RESPONDE.MENSAJE, CU.verificarMsg(o));
+    if (ya) return fv({ ya: true, cara: await aTiempo(caraDe(env, i, ya), 1200, '') });
     const P = VW.porton(mm && mm.porton);
-    const v0 = comoVerificarse(aquiEs(i.guild_id));
-    // 🧱 sin el «👇» (el botón ya está abajo) y con la lista que se tilda, quedan los tres ✅/❌: como mucho tres emoji
-    const v = Object.assign({}, v0, { texto: v0.texto.replace(/ 👇$/, '.') });
     const d = datosDe(i, yo);
     const cara = await caraDe(env, i, '');
     // ⚠️ SIN EL PORTÓN EN KV O SIN EL TOKEN NO SE PUEDE MIRAR: se hace lo de
@@ -4935,7 +4785,7 @@ const COMANDOS = {
     // que promete igual deja a la persona un paso más cerca.
     if (!P || !P.guild || !env.DISCORD_TOKEN) {
       anotar(env, ctx, yo, d.nick, d.user, d.glob, i.guild_id, 'yo');
-      return fv('Todavía no tienes tarjeta', null, [YA_TE_ANOTE.replace(/^Todavía no tienes tarjeta 🃏 — s/, 'S'), v.texto], v.botones, { cara });
+      return fv({ sinMirar: true, enDra: aquiEs(i.guild_id) === VERIFICA.sv, cara });
     }
     const { estado, miembro } = await miembroDra(env, P.guild, yo);
     if (!miembro && estado !== 404) {
@@ -4943,55 +4793,19 @@ const COMANDOS = {
                    '). Prueba de nuevo en un rato.');
     }
     let dg = diagnostico(miembro, P);
-    // 🔗 «B»: el botón de la página va siempre, también cuando no te falta nada: ahí se ve cómo va
-    const aLaPagina = [botonLink('Síguelo en la página', URL_VERIFICAR)];
-    const unPais = dg.paises.length === 1;
-    const si = (b) => (b ? '✅' : '❌');
-    const lista = [
-      `${si(dg.enDra)} Estar en **Discord Rap Español**`,
-      `${si(dg.rol)} Tener el rol **Miembro** ahí`,
-      `${si(unPais)} Tener un país` + (unPais ? ' ' + emojiBandera(dg.paises[0]) : ''),
-    ].join('\n');
-    if (!dg.enDra) {
-      return fv('Te falta entrar a Discord Rap Español', 'Para verificarte hace falta estar en **Discord Rap Español**, y ahí ' +
-        'no te encuentro.', [lista, '—', v.texto], v.botones, { cara });
-    }
-    if (dg.paises.length > 1) {
-      return fv('Tienes ' + dg.paises.length + ' países en DRA', null, [lista, 'Tienes **' + dg.paises.length + ' países** en DRA (' +
-        dg.paises.map(emojiBandera).join(' ') + '): deja uno solo y vuelve a escribir `/verificar`.'], aLaPagina, { cara });
-    }
-    if (!unPais) {
-      // 🔑 y desde el 01/10/2026 se elige en la página: el bot te pone el rol
-      return fv('Te falta tu país', null, [lista, 'No encuentro tu **país** en DRA. Elígelo en la página y el bot te pone el ' +
-        'rol (o elige tu rol de país en DRA, o pon tu bandera en el apodo, y vuelve a escribir `/verificar`).'], v.botones, { cara });
-    }
-    // las reglas de DRA sin aceptar: Discord no deja darle roles a quien no entró del todo
-    if (miembro && miembro.pending === true) {
-      return fv('Te falta aceptar las reglas de DRA', null, [lista, 'Te falta **aceptar las reglas de DRA**: Discord te las ' +
-        'muestra al abrir el servidor, es un toque. Después vuelve a escribir `/verificar`.'], aLaPagina, { cara });
-    }
-    if ((P.revisa || []).indexOf(String(yo)) >= 0) {
-      return fv('Lo tuyo está completo', null, [lista, 'Lo tuyo está completo. Tu caso lo revisa un admin: no hace falta que ' +
-        'hagas nada más.'], aLaPagina, { cara });
-    }
+    // sin DRA, sin país, con dos o sin aceptar las reglas (Discord no deja darle roles a quien no entró del todo): lo que le falta.
+    // Y el que revisa un admin: ni se le da el rol ni se lo anota
+    const pendiente = !!(miembro && miembro.pending === true), revisa = (P.revisa || []).indexOf(String(yo)) >= 0;
+    if (CU.leFalta(dg, pendiente).length || revisa) return fv({ dg, pendiente, revisa, cara });
     // ✅ «A»: lo tuyo está completo y te falta el Miembro: te lo damos ahora (`darMiembro()`), no en la vuelta del ciclo
     let dimos = false;
     if (!dg.rol && await darMiembro(env, P, yo, 'Liga Global: /verificar (en DRA + país)', miembro && miembro.nick)) {
       dimos = true;
       dg = Object.assign({}, dg, { rol: true });
     }
-    const lista2 = dimos ? lista.replace('❌ Tener el rol **Miembro** ahí', '✅ Tener el rol **Miembro** ahí') : lista;
     anotar(env, ctx, yo, d.nick, d.user, d.glob, i.guild_id, 'yo');
     const vuelta = proximaVuelta(Date.now());
-    const hora = vuelta ? horaEste(vuelta.toISOString()).replace(/^\S+ /, '') : '';
-    const cuando = hora ? `\n-# La próxima vuelta arranca a las **${hora}**.` : '';
-    return fv(dimos || dg.rol ? 'Ya estás verificado' : 'Lo tuyo está completo', null, [lista2, '—', (dimos
-      ? '¡Listo! Te dimos el rol de **Miembro** en DRA: ya estás verificado. Tu tarjeta sale cuando el bot te ' +
-        'cargue, en menos de una hora.'
-      : dg.rol
-        ? 'Estás verificado en DRA. Tu tarjeta sale cuando el bot te cargue: en menos de una hora.'
-        : 'El rol de **Miembro** te lo da el bot solo, y con él sale tu tarjeta: en ' +
-          'menos de una hora.') + cuando], aLaPagina, { cara });
+    return fv({ dg, dimos, vuelta: vuelta ? vuelta.getTime() : 0, cara });
   },
 
   async card(i, env, ctx) {
@@ -7058,26 +6872,15 @@ export default {
         const esperarB = frenado(idDe(i), 'click');
         if (esperarB) return espera(esperarB);
         if (quien !== 'si') {
-          return responderPanel(RESPONDE.ACTUALIZAR,
-            { content: 'Listo, no borré nada.', components: [] }, i);
+          return responderPanel(RESPONDE.ACTUALIZAR, CU.borrarNoMsg(), i);
         }
         let h;
         try {
           h = await borrarMisDatos(env, dueno);
         } catch (e) {
-          return responderPanel(RESPONDE.ACTUALIZAR, { content: 'No pude terminar de ' +
-            'borrar (`' + String(e).slice(0, 60) + '`). Prueba de nuevo en un rato: lo ' +
-            'que ya se borró no vuelve.', components: [] }, i);
+          return responderPanel(RESPONDE.ACTUALIZAR, CU.borrarMalMsg(e), i);
         }
-        return responderPanel(RESPONDE.ACTUALIZAR, {
-          content: '✅ **Listo.** ' + (h.clave
-            ? 'Borré tu perfil, ' + (h.r2 ? h.r2 + ' archivo(s) entre tarjetas y foto' : 'tus tarjetas') +
-              ', tus redes, tus votos y el vínculo de tus avisos. '
-            : 'No tenías perfil en la Liga; igual solté tus avisos y borré tus votos. ') +
-            'Quedó anotado que no te vuelva a sumar solo.\n' +
-            '-# La página se pone al día en la próxima vuelta del ciclo (menos de una hora).',
-          components: [],
-        }, i);
+        return responderPanel(RESPONDE.ACTUALIZAR, CU.borrarHechoMsg(h), i);
       }
 
       // ── /notify: el menú de servidores y «Todos» ───────────────────────

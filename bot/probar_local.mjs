@@ -1537,14 +1537,14 @@ const ADMIN = '8', NADIE = '0', SOLO_ROLES = '268435456';
 {
   const r = await pedir(cmdSettings(G.DRA, ADMIN));
   ok('un admin ve el panel', /Ajustes de la Liga/.test(texto(r)));
-  ok('y arranca con las marcas del apodo activadas', /activadas/.test(texto(r)),
+  ok('y arranca con las marcas del apodo activadas', /El apodo\n\*\*Prendido\*\*/.test(texto(r)),
      'un servidor que nunca lo abrió se comporta como antes de que existiera');
   ok('los canales arrancan en «todos»', /todos/.test(texto(r)));
   ok('es efímero', (r.json?.data?.flags & 64) === 64);
 }
 {
   const r = await pedir(clickCfg(G.DRA, ADMIN, 'cfg:nick'));
-  ok('el botón apaga las marcas del servidor', /apagadas/.test(texto(r)));
+  ok('el botón apaga las marcas del servidor', /El apodo\n\*\*Apagado\*\*/.test(texto(r)));
   ok('y PISA el mismo mensaje en vez de mandar otro', r.json?.type === 7,
      'tres ajustes dejarían tres paneles contradictorios');
 }
@@ -1603,7 +1603,7 @@ console.log('\nLOS CANALES DONDE SE PUEDE PEDIR LA CARTA\n');
 {
   // 🎤 el bot en vivo (05/10/2026): apagado hasta que el admin elige el canal, y vaciarlo lo apaga
   const r0 = await pedir(clickCfg(G.FFA, ADMIN, 'cfg:nick', []));
-  ok('el bot en vivo arranca apagado', /El bot en vivo\*\* · \*\*apagado\*\*/.test(texto(r0))
+  ok('el bot en vivo arranca apagado', /ULAYA en vivo\n\*\*Apagado\*\* ·/.test(texto(r0))
      && JSON.stringify(r0.json).includes('cfg:elegir:vivo'));
   // ⚙️ el menú del canal se abre al tocar «Elegir» (20/11/2026), con el de cuánto habla, y no cambia nada todavía
   const rSub = await pedir(clickCfg(G.FFA, ADMIN, 'cfg:elegir:vivo', []));
@@ -1613,9 +1613,9 @@ console.log('\nLOS CANALES DONDE SE PUEDE PEDIR LA CARTA\n');
   await pedir(clickCfg(G.FFA, ADMIN, 'cfg:nick', []));
   const r = await pedir(clickCfg(G.FFA, ADMIN, 'cfg:vivo', ['777888']));
   const cfgVivo = JSON.parse((await env.KV.get('cfg:' + G.FFA)) || '{}');
-  ok('el admin elige el canal del bot en vivo y se guarda', /El bot en vivo\*\* · <#777888>/.test(texto(r)) && cfgVivo.vivo === '777888');
+  ok('el admin elige el canal del bot en vivo y se guarda', /ULAYA en vivo\nHabla \*\*normal\*\* en <#777888>/.test(texto(r)) && cfgVivo.vivo === '777888');
   const r2 = await pedir(clickCfg(G.FFA, ADMIN, 'cfg:vivo', []));
-  ok('y vaciándolo se apaga', /El bot en vivo\*\* · \*\*apagado\*\*/.test(texto(r2))
+  ok('y vaciándolo se apaga', /ULAYA en vivo\n\*\*Apagado\*\* ·/.test(texto(r2))
      && JSON.parse((await env.KV.get('cfg:' + G.FFA)) || '{}').vivo === '');
 }
 {
@@ -1631,7 +1631,7 @@ console.log('\nLOS CANALES DONDE SE PUEDE PEDIR LA CARTA\n');
      && JSON.parse((await env.KV.get('cfg:' + G.FFA)) || '{}').ascenso === '999333');
   const r2 = await pedir(clickCfg(G.FFA, ADMIN, 'cfg:volver'));
   ok('«Volver» vuelve a los ajustes, con el canal del ascenso a la vista',
-     /Ajustes de la Liga/.test(texto(r2)) && /El ascenso de sus ligas\*\* · <#999333>/.test(texto(r2)));
+     /Ajustes de la Liga/.test(texto(r2)) && /El ascenso\nEn <#999333>/.test(texto(r2)));
   ok('el panel de ajustes, con la línea del ascenso, entra en un mensaje (2.000)', texto(r2).length <= 2000,
      texto(r2).length);
   const r3 = await pedir(clickCfg(G.FFA, ADMIN, 'cfg:asc_canal', []));
@@ -2332,7 +2332,7 @@ console.log('\n/VERIFICAR\n');
   r = await pedirVer('700004', { roles: ['R_AR'], user: {} });
   const bots = PZ(r.json?.data, [2, 3, 5, 6, 7, 8]);
   ok('completo sin Miembro: se lo damos EN EL MOMENTO (Dlx, 12/10/2026: «A»), y dice cuándo sale la tarjeta',
-     /Te dimos el rol de \*\*Miembro\*\*/.test(texto(r)) && /✅ Tener el rol \*\*Miembro\*\*/.test(texto(r))
+     /Te dimos el rol de \*\*Miembro\*\*/.test(texto(r)) && /Eres Miembro/.test(texto(r))
      && /próxima vuelta arranca/.test(texto(r)) && ROLES_PUESTOS.some((u) => u.endsWith('/members/700004/roles/' + P.rol)), texto(r));
   ok('y siempre con el botón para seguirlo en la página («B»)',
      bots.some((b) => b.style === 5 && /\/cuenta\/verificar$/.test(b.url)), JSON.stringify(bots));
@@ -4896,7 +4896,7 @@ console.log('\n🧱 LA FORMA DE CADA RESPUESTA\n');
   for (const a of v2) {
     const setup = JSON.stringify(a.msg).includes('"su:');
     const m = MEDIR(a.msg, { azules: libres.test(a.de) || setup ? Infinity : 1 });
-    const p = m.problemas.filter((x) => !((setup || /\/dragon\/c_(ayuda|hoy)-/.test(JSON.stringify(a.msg))) && /adentro del recuadro/.test(x)));
+    const p = m.problemas.filter((x) => !((setup || /\/dragon\/c_\w+-/.test(JSON.stringify(a.msg))) && /adentro del recuadro/.test(x)));
     if (p.length) malos.push(a.de + ': ' + p.join(', '));
   }
   ok(`las ${v2.length} respuestas en V2 entran en los topes de Discord, sin content, con las filas afuera y un solo azul`,

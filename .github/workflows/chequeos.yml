@@ -330,6 +330,8 @@ jobs:
           # 🐉 /help y /hoy en el estilo del dragón (27/12/2026): qué eventos salen, los topes de Discord y los botones
           node bot/comandos_dragon_prueba.mjs
           node bot/comandos_dragon_tuyo_prueba.mjs
+          node bot/comandos_dragon_cuenta_prueba.mjs
+          node bot/comandos_dragon_staff_prueba.mjs
           # 🎯 la campana del lunes con tu presa (29/11/2026): una vez por semana y por persona, sólo con la clave del ciclo
           node bot/presa_campana_prueba.mjs
           python bot/busco.py --auto
