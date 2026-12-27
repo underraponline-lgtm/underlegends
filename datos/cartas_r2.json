@@ -4821,6 +4821,10 @@
   "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sami/sv-fvs.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sami/temporada.webp"
  },
+ "samjiva": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/samjiva/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/samjiva/sv-dra.webp"
+ },
  "sammi": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sammi/servidor.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sammi/sv-ch.webp",
