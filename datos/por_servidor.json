@@ -2052,21 +2052,6 @@
     }
    }
   },
-  "BUFON 🇦🇷": {
-   "CH": {
-    "duelos": "4/4",
-    "ev": 1,
-    "oro": 1,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 22500,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
-   }
-  },
   "Badterne": {
    "FFA": {
     "duelos": "2/5",
@@ -22868,6 +22853,21 @@
     "racha": "1/1",
     "tg": {
      "fin": 1
+    }
+   }
+  },
+  "linkel": {
+   "CH": {
+    "duelos": "4/4",
+    "ev": 1,
+    "oro": 1,
+    "ovr": 45,
+    "pod": 1,
+    "pts": 22500,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
     }
    }
   },

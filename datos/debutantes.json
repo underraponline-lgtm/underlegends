@@ -698,19 +698,6 @@
    "vence": "2026-11-06T22:52:29+00:00",
    "vencido": true
   },
-  "BUFON": {
-   "avisado": "2026-12-27",
-   "chat": "2026-12-27",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-27T00:40:19+00:00",
-   "did": "",
-   "evento": "ESPECIAL NAVIDEÑO 2026",
-   "n": 847,
-   "sv": "CH",
-   "vence": "2027-01-03T00:40:19+00:00",
-   "vencido": false
-  },
   "Bau": {
    "avisado": "2026-10-31",
    "chat": "2026-10-31",
@@ -6382,6 +6369,18 @@
    "sv": "CH",
    "vence": "2026-11-02T16:48:55+00:00",
    "vencido": true
+  },
+  "linkel": {
+   "avisado": "2026-12-27",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-27T00:40:19+00:00",
+   "did": "149245554826805253",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 847,
+   "sv": "CH",
+   "vence": "2027-01-03T00:40:19+00:00",
+   "vencido": false
   },
   "lmp": {
    "con": null,

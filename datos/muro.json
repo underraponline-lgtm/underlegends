@@ -8817,19 +8817,13 @@
 "ll": 847,
 "quien": [
 [
-"BUFON 🇦🇷",
+"linkel",
 ""
 ]
 ]
 }
 ],
 "suman": [
-{
-"n": "BUFON 🇦🇷",
-"k": "",
-"pts": 10000,
-"ev": 1
-},
 {
 "n": "EIDP",
 "k": "eidp",
@@ -8841,6 +8835,12 @@
 "k": "marcos",
 "pts": 10000,
 "ev": 2
+},
+{
+"n": "linkel",
+"k": "",
+"pts": 10000,
+"ev": 1
 }
 ],
 "suben": [
@@ -8848,7 +8848,7 @@
 "n": "Aby",
 "k": "",
 "de": 488,
-"a": 203
+"a": 204
 },
 {
 "n": "Benshi",
@@ -8860,12 +8860,12 @@
 "n": "Brix",
 "k": "",
 "de": 253,
-"a": 206
+"a": 207
 }
 ],
 "sorpresas": [
 {
-"n": "BUFON 🇦🇷",
+"n": "linkel",
 "k": "",
 "que": "debut",
 "ev": "ESPECIAL NAVIDEÑO 2026"
