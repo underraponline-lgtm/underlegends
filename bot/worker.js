@@ -65,6 +65,7 @@ import * as INV from './invitar_oyentes.js';
 import * as SA from './salas.js';
 // 🐉 los comandos en el estilo del dragón (27/12/2026): /help y /hoy
 import * as CD from './comandos_dragon.js';
+import * as TU from './comandos_dragon_tuyo.js';
 // 🔁 el panel del equipo de regreso (14/12/2026). Ver bot/regreso_equipo.js
 import * as RQ from './regreso_equipo.js';
 // 🔔 el panel de avisos de DRA: cada uno elige sus pings (15/12/2026). Ver bot/pings.js
@@ -1649,8 +1650,6 @@ export function toqueDrop(e) {
 
 const tipoDeDrop = (o) => (/^star:/.test(String(o || '')) ? 'star' : /^nido:/.test(String(o || '')) ? 'nido' : /^cofre5:/.test(String(o || '')) ? 'cofre' : 'drop');
 const plural = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
-//: el arte del Drop que usa la página (los GIF de `herramientas/gif_drops.py`): la llegada del común, en Maqueta
-const ARTE_DROP = () => gifDrop('drop', 'entra', 0);
 
 /** 🐉 Lo de `/drops` (Dlx, 20/11/2026, la maqueta): cada tipo en su fila con su botón al costado, un solo azul (el que
  *  más tienes). El Drop y el Star se abren acá y cambian ESTE mensaje; el Nido y los cofres, en la página */
@@ -1670,40 +1669,9 @@ async function recordarDrops(env, i, did) {
 }
 
 async function panelDrops(env, did, i) {
-  const [j, yo] = await Promise.all([alObjeto(env, 'drops', { quien: did }), personaDe(env, did)]);
+  const j = await alObjeto(env, 'drops', { quien: did });
   if (!j || !j.ok) return V.avisoMsg('No pude ver tus drops: prueba de nuevo en un minuto.');
-  const cerr = (j.cerrados || []).map((x) => Object.assign({}, x, { t: x.tipo || tipoDeDrop(x.origen) }));
-  const cuenta = (t) => cerr.filter((x) => x.t === t).length;
-  const traba = j.miembro === false;
-  const meritos = cerr.filter((x) => /merito/.test(String(x.origen || ''))).length;
-  const color = colorRango(yo.m, yo.g && yo.g.rg);
-  const nom = nombreDe(yo.g, yo.clave);
-  if (!cerr.length) {
-    return ficha({ fam: 'drops', color, titulo: 'No tienes drops para abrir', acc: V.mini(ARTE_DROP()),
-      sub: 'Se ganan con la barra del día en la página, jugando y ganando eventos.',
-      filas: [[V.enlace('Abrir la página', URL_DROPS)]] });
-  }
-  const puede = (t) => cerr.some((x) => x.t === t && !(traba && /merito/.test(String(x.origen || ''))));
-  const nD = cuenta('drop'), nS = cuenta('star'), nN = cuenta('nido'), nC = cuenta('cofre');
-  // un solo azul: el de lo que más tienes para abrir acá
-  const azul = puede('drop') && (nD >= nS || !puede('star')) ? 'drop' : puede('star') ? 'star' : '';
-  const linea = (n, uno, que, acc) => (n ? V.seccion(`**${uno}** × ${n}\n-# ${que}`, acc) : null);
-  const abrir = (t, n) => (puede(t) ? V.boton(n > 1 ? 'Abrir uno' : 'Abrir', 'dd:' + t + ':x:' + did, azul === t ? 1 : 2) : null);
-  // 🔒 (22/11/2026) todo lo que tiene son drops ganados compitiendo y no es de DRA: no hay nada que abrir, ni acá ni en la
-  // página (el objeto contesta `vincula`). Se dice que esperan, y el único camino es vincularse (el botón lo pone V.mensaje)
-  const nada = !puede('drop') && !puede('star') && !nN && !nC;
-  return ficha({ fam: 'drops', color, acc: V.mini(ARTE_DROP()),
-    titulo: nada ? 'Tienes ' + plural(cerr.length, 'drop esperando', 'drops esperando') : plural(cerr.length, 'drop', 'drops') + ' para abrir',
-    sub: nada ? 'Se abren siendo Miembro de DRA' : nom ? 'Los Dragón Drops de ' + nom : 'Tus Dragón Drops',
-    cuerpo: ['—',
-      linea(nD, 'Drop', 'De Maqueta a Micrófono de Oro', abrir('drop', nD)),
-      linea(nS, 'Star', 'La escama azul: desde Vinilo', abrir('star', nS)),
-      linea(nN, 'Nido', 'Se abre en la página, con su animación', V.enlace('Abrir', URL_DROPS)),
-      linea(nC, 'Cofre', 'Se abre en la página, con su animación', V.enlace('Abrir', URL_DROPS)),
-      traba && meritos ? (meritos === 1 ? '🔒 Ése lo ganaste compitiendo: se abre siendo **Miembro de DRA**.'
-        : '🔒 Esos ' + meritos + ' los ganaste compitiendo: se abren siendo **Miembro de DRA**.') +
-        ' Vincula tu cuenta con **`/vincular`** y quedan listos.' : ''],
-    filas: [nada ? [] : [V.enlace('Abrir en la página', URL_DROPS)]] });
+  return TU.dropsMsg({ cerrados: (j.cerrados || []).map((x) => ({ t: x.tipo || tipoDeDrop(x.origen), origen: x.origen })), miembro: j.miembro, did });
 }
 
 /** 🐉 Abre el primer Drop o Star cerrado de quien tocó y dice qué salió */
@@ -1839,18 +1807,12 @@ export function apagarBoton(cs, cid) {
 async function panelBilletera(env, did, i) {
   const [c, yo] = await Promise.all([datosApuesta(env, did), personaDe(env, did)]);
   if (!c) return V.avisoMsg('La billetera todavía no está lista: prueba en un rato.');
-  const [j, cara] = await Promise.all([alObjeto(env, 'billetera', { quien: did, inicial: c.inicial, desde: c.desde }), caraDe(env, i, yo.clave)]);
+  const [j, d] = await Promise.all([alObjeto(env, 'billetera', { quien: did, inicial: c.inicial, desde: c.desde }),
+    (async () => alObjeto(env, 'drops', { quien: did }))().catch(() => null)]);
   if (!j || !j.ok) return V.avisoMsg('No pude ver tu billetera: prueba de nuevo en un minuto.');
-  const ahora = Date.now();
-  const act = (j.mios || []).filter((m) => !m.estado && m.fin > ahora);
-  const enJuego = act.reduce((a, m) => a + (Number(m.monto) || 0), 0);
-  const nom = nombreDe(yo.g, yo.clave);
-  return ficha({ fam: 'tienda', color: colorRango(yo.m, yo.g && yo.g.rg), titulo: milesChat(j.saldo) + ' Puntos de Tienda', cara,
-    sub: nom ? 'La billetera de ' + nom : 'Tu billetera',
-    cuerpo: ['—', ['Cobrado cazando esta temporada: **' + milesChat(j.cobrado) + '**',
-      act.length ? 'En juego: **' + milesChat(enJuego) + '** en ' + plural(act.length, 'cabeza', 'cabezas') + ' (si nadie las caza, vuelven)' : '',
-      '-# Se ganan jugando, entrando cada día, con el Pase, cazando y con los Dragón Drops.'].filter(Boolean).join('\n')],
-    filas: [[botonLink('Ir a la Tienda', URL_TIENDA), V.boton('Mis drops', 'dd:mis:x:' + did, ESTILO.SECUNDARIO)]] });
+  const act = (j.mios || []).filter((m) => !m.estado && m.fin > Date.now());
+  return TU.billeteraMsg({ saldo: j.saldo, cobrado: j.cobrado, enJuego: act.reduce((a, m) => a + (Number(m.monto) || 0), 0), cabezas: act.length,
+    drops: d && d.ok ? (d.cerrados || []).length : null, nombre: nombreDe(yo.g, yo.clave), did });
 }
 
 /** 🎒 `/tienda` del objeto para quien tocó (su clave, si está verificado, y la billetera) */
@@ -1863,71 +1825,25 @@ async function tiendaDe(env, did) {
   if (S && typeof S === 'object') S.vinculado = !!de;
   return S;
 }
-const SIN_VINCULAR_TIENDA = (saldo) => 'Tienes **' + milesChat(saldo) + '** Puntos de Tienda: para gastarlos, primero vincula tu cuenta con **`/vincular`**.';
 
-//: cuántos lugares entran como fila con su botón (cada uno son tres piezas: con todo el resto, 9 entran en las 40)
-const INV_FILAS = 9;
 /** 🎒 Lo de `/inventario` (la maqueta): cada lugar en su fila, con lo puesto y un botón al costado que abre lo de
  *  `/equipar` para ese lugar en ESTE mensaje */
 async function panelInventario(env, did, i) {
-  // 🏷️ y tus títulos (27/11/2026, Drako: «abrí drops… me salieron TAGs y hasta un accesorio, y en Inventario no aparece
-  // ninguno»): este panel mostraba sólo las piezas de la Tienda, y lo que sale de un Dragón Drop es un título. Si el objeto
-  // no contesta, el panel sale igual sin la línea
-  const [S, yo, T] = await Promise.all([tiendaDe(env, did), personaDe(env, did),
-    (async () => alObjeto(env, 'tags-mios', { quien: did }))().catch(() => null)]);
+  // 🏷️ y sus títulos (27/11/2026): lo que sale de un Dragón Drop. Si el objeto no los contesta, el panel sale igual sin ellos
+  const [S, T] = await Promise.all([tiendaDe(env, did), (async () => alObjeto(env, 'tags-mios', { quien: did }))().catch(() => null)]);
   if (!S || !S.ok || !S.yo) return V.avisoMsg(S && S.ok && !S.abierta ? 'La Tienda todavía no abrió.' : 'No pude ver tu inventario: prueba de nuevo en un minuto.');
-  const tits = T && !T.dueno && Array.isArray(T.titulos) ? T.titulos.map(String).filter(Boolean) : [];
-  const lineaTits = tits.length ? '**Títulos** · ' + tits.length + '\n-# ' + tits.slice(0, 6).map((t) => '«' + t.slice(0, 30) + '»').join(' · ')
-    + (tits.length > 6 ? ' y ' + (tits.length - 6) + ' más' : '') + '. Se ponen como el TAG de su carta en la página.' : '';
-  const P = (S.cat && S.cat.piezas) || {};
-  const inv = (S.yo.inv || []).filter((x) => P[x.p]);
-  const puesto = S.yo.puesto || {};
-  const color = colorRango(yo.m, yo.g && yo.g.rg);
-  const cara = await caraDe(env, i, yo.clave);
-  if (!inv.length) {
-    return ficha({ fam: 'tienda', color, cara, titulo: 'Todavía no tienes nada de la Tienda',
-      sub: S.vinculado === false ? SIN_VINCULAR_TIENDA(S.yo.saldo) : 'Tienes **' + milesChat(S.yo.saldo) + '** Puntos de Tienda para estrenar.',
-      cuerpo: lineaTits ? ['—', lineaTits] : undefined,
-      filas: [S.vinculado === false ? (lineaTits ? [botonLink('Tu Inventario', URL_INVENTARIO)] : []) : [lineaTits ? botonLink('Tu Inventario', URL_INVENTARIO) : null, botonLink('Ir a la Tienda', URL_TIENDA)].filter(Boolean)] });
-  }
-  const por = {};
-  for (const x of inv) { const r = ranuraPieza(P[x.p]); por[r] = (por[r] || 0) + 1; }
-  const lugares = Object.keys(RANURA_NOMBRE).filter((r) => por[r]).concat(Object.keys(por).filter((r) => !RANURA_NOMBRE[r]));
-  const filas = lugares.slice(0, INV_FILAS).map((r) => {
-    const p = puesto[r] && P[puesto[r]];
-    const txt = '**' + (RANURA_NOMBRE[r] || r) + '** · ' + por[r] + '\n-# ' + (p ? 'Puesto: **' + p.n + '**' : 'Sin poner');
-    return RANURA_NOMBRE[r] ? V.seccion(txt, V.boton(p ? 'Cambiar' : 'Ponerme uno', 'eq:' + r + ':ver:' + did, ESTILO.SECUNDARIO)) : V.T(txt);
-  });
-  const resto = lugares.slice(INV_FILAS);
-  return ficha({ fam: 'tienda', color, cara, titulo: 'Tu inventario',
-    sub: plural(inv.length, 'pieza', 'piezas') + ' de la Tienda · te quedan **' + milesChat(S.yo.saldo) + '** Puntos',
-    cuerpo: ['—'].concat(filas, resto.length ? ['-# Y también: ' + resto.map((r) => (RANURA_NOMBRE[r] || r) + ' ' + por[r]).join(' · ') + '.'] : [],
-      lineaTits ? [lineaTits] : []),
-    filas: [[botonLink('Tu Inventario', URL_INVENTARIO), botonLink('La Tienda', URL_TIENDA)]] });
+  return TU.inventarioMsg(Object.assign(loTuyo(S, did), { titulos: T && !T.dueno && Array.isArray(T.titulos) ? T.titulos : [] }));
 }
+/** Lo de la Tienda como lo piden `TU.inventarioMsg()` y `TU.equiparMsg()` */
+const loTuyo = (S, did) => Object.assign(TU.porLugar(S.yo.inv, S.cat && S.cat.piezas, ranuraPieza),
+  { puesto: S.yo.puesto || {}, saldo: S.yo.saldo, vinculado: S.vinculado, did });
 
 /** 🎽 Lo de `/equipar que:<ranura>` (la maqueta): el lugar, lo puesto y el menú debajo. Elegir cambia ESTE mensaje (y lo
  *  dice en `nota`) */
 async function panelEquipar(env, did, ranura, i, nota) {
-  const [S, yo] = await Promise.all([tiendaDe(env, did), personaDe(env, did)]);
+  const S = await tiendaDe(env, did);
   if (!S || !S.ok || !S.yo) return V.avisoMsg('No pude ver lo tuyo: prueba de nuevo en un minuto.');
-  const P = (S.cat && S.cat.piezas) || {};
-  const mias = (S.yo.inv || []).filter((x) => P[x.p] && ranuraPieza(P[x.p]) === ranura);
-  const ahora = (S.yo.puesto || {})[ranura] || '';
-  const nombre = RANURA_NOMBRE[ranura] || ranura;
-  const color = colorRango(yo.m, yo.g && yo.g.rg);
-  const cara = await caraDe(env, i, yo.clave);
-  if (!mias.length) {
-    return ficha({ fam: 'tienda', color, cara, titulo: nombre, sub: 'Todavía no tienes nada de **' + nombre + '**.',
-      cuerpo: [nota || '', S.vinculado === false ? SIN_VINCULAR_TIENDA(S.yo.saldo) : ''],
-      filas: [S.vinculado === false ? [] : [botonLink('Ver en la Tienda', URL_TIENDA)]] });
-  }
-  const opciones = mias.slice(0, 24).map((x) => ({ label: String(P[x.p].n).slice(0, 100), value: x.p, default: x.p === ahora }));
-  if (ahora) opciones.push({ label: 'Quitar lo que tengo puesto', value: '-' });
-  return ficha({ fam: 'tienda', color, cara, titulo: nombre,
-    sub: ahora && P[ahora] ? 'Puesto ahora: **' + P[ahora].n + '**' : 'No tienes nada puesto acá.',
-    cuerpo: [nota || ''],
-    filas: [{ type: COMP.FILA, components: [{ type: COMP.SELECT, custom_id: 'eq:' + ranura + ':x:' + did, placeholder: 'Elige qué ponerte', options: opciones }] }] });
+  return TU.equiparMsg(loTuyo(S, did), ranura, nota);
 }
 
 /** 🎽 Ponerse (o sacarse) lo elegido en el menú de `/equipar`: `{ok, texto}` */
@@ -1941,7 +1857,7 @@ async function ponerChat(env, did, ranura, pieza) {
     const por = { verificate: 'Primero verifícate: **`/vincular`**.', no_la_tienes: 'Ésa no es tuya.', ranura: 'Eso no va ahí.' };
     return { ok: false, texto: por[j && j.error] || 'No pude ponértelo: prueba de nuevo en un minuto.' };
   }
-  return { ok: true, texto: pieza === '-' ? '✅ Listo: te lo quité.' : '✅ **Listo, te lo pusiste.** Se ve en la página en unos minutos' + (ranura.startsWith('carta') ? ', y en `/card` cuando se rehaga tu carta.' : '.') };
+  return { ok: true, texto: pieza === '-' ? '✅ Listo: te lo quité.' : '✅ **Listo, te lo pusiste.** Se ve en la página en unos minutos' + (ranura.startsWith('carta') ? ', y en `/card` cuando se rehaga tu tarjeta.' : '.') };
 }
 
 // ── Los botones se apagan solos ───────────────────────────────────────────
@@ -4934,7 +4850,7 @@ const COMANDOS = {
   equipar(i, env, ctx) {
     const did = idDe(i);
     const ranura = String(((i.data.options || []).find((o) => o.name === 'que') || {}).value || '');
-    if (!RANURA_NOMBRE[ranura]) return aviso('Elige un lugar: aro, decoración, nombre, carta, perfil o un fondo.');
+    if (!RANURA_NOMBRE[ranura]) return aviso('Elige un lugar: aro, decoración, nombre, tarjeta, perfil o un fondo.');
     return pensandoYEditar(i, ctx, () => panelEquipar(env, did, ranura, i), 'tienda');
   },
   // 🔗 /vincular — tu cuenta de Discord con tu perfil de la Liga (para que tus premios y drops sean tuyos)
