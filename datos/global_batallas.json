@@ -2310,6 +2310,144 @@
   },
   {
    "a": {
+    "foto": "https://cdn.fms.tv/wp-content/uploads/2023/06/LARRIX-4.png",
+    "id": "fms:5146",
+    "nombre": "Larrix",
+    "pais": "ar"
+   },
+   "b": {
+    "foto": "https://cdn.fms.tv/wp-content/uploads/2026/02/TOBI-2.png",
+    "id": "fms:12603",
+    "nombre": "TOBI",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-11-21",
+    "id": "fms-ar-t8-j2",
+    "nombre": "FMS Argentina 2026/27 · Jornada 2",
+    "pais": "ar",
+    "tipo": "fms_jornada"
+   },
+   "fuente": "fms",
+   "gana": "a",
+   "id": "fms:ar-t8-j2:12603+5146",
+   "pts": [
+    149,
+    141
+   ],
+   "replica": false,
+   "ronda": "jornada",
+   "url": "https://fms.tv/resultados/",
+   "votos": [
+    4,
+    0
+   ]
+  },
+  {
+   "a": {
+    "foto": "https://cdn.fms.tv/wp-content/uploads/2025/11/RIFE-1.png",
+    "id": "fms:12045",
+    "nombre": "Rife",
+    "pais": null
+   },
+   "b": {
+    "id": "fms:nombre:harry",
+    "nombre": "HARRY",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-21",
+    "id": "fms-ar-t8-j2",
+    "nombre": "FMS Argentina 2026/27 · Jornada 2",
+    "pais": "ar",
+    "tipo": "fms_jornada"
+   },
+   "fuente": "fms",
+   "gana": "b",
+   "id": "fms:ar-t8-j2:12045+nombre:harry",
+   "pts": [
+    142,
+    151
+   ],
+   "replica": false,
+   "ronda": "jornada",
+   "url": "https://fms.tv/resultados/",
+   "votos": [
+    0,
+    5
+   ]
+  },
+  {
+   "a": {
+    "foto": "https://cdn.fms.tv/wp-content/uploads/2025/08/SOPHIA-1.png",
+    "id": "fms:11361",
+    "nombre": "Sophia",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "fms:nombre:hammer",
+    "nombre": "HAMMER",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-21",
+    "id": "fms-ar-t8-j2",
+    "nombre": "FMS Argentina 2026/27 · Jornada 2",
+    "pais": "ar",
+    "tipo": "fms_jornada"
+   },
+   "fuente": "fms",
+   "gana": "b",
+   "id": "fms:ar-t8-j2:11361+nombre:hammer",
+   "pts": [
+    131,
+    132
+   ],
+   "replica": false,
+   "ronda": "jornada",
+   "url": "https://fms.tv/resultados/",
+   "votos": [
+    2,
+    3
+   ]
+  },
+  {
+   "a": {
+    "foto": "https://cdn.fms.tv/wp-content/uploads/2023/04/MECHA-3.png",
+    "id": "fms:521",
+    "nombre": "Mecha",
+    "pais": "ar"
+   },
+   "b": {
+    "foto": "https://cdn.fms.tv/wp-content/uploads/2024/12/EXE-3.png",
+    "id": "fms:8986",
+    "nombre": "Exe",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-11-21",
+    "id": "fms-ar-t8-j2",
+    "nombre": "FMS Argentina 2026/27 · Jornada 2",
+    "pais": "ar",
+    "tipo": "fms_jornada"
+   },
+   "fuente": "fms",
+   "gana": "a",
+   "id": "fms:ar-t8-j2:521+8986",
+   "pts": [
+    155,
+    150
+   ],
+   "replica": false,
+   "ronda": "jornada",
+   "url": "https://fms.tv/resultados/",
+   "votos": [
+    4,
+    0
+   ]
+  },
+  {
+   "a": {
     "foto": "https://cdn.fms.tv/wp-content/uploads/2024/12/HDR-2.png",
     "id": "fms:8992",
     "nombre": "Facu HDR",
@@ -2555,144 +2693,6 @@
   },
   {
    "a": {
-    "foto": "https://cdn.fms.tv/wp-content/uploads/2023/06/LARRIX-4.png",
-    "id": "fms:5146",
-    "nombre": "Larrix",
-    "pais": "ar"
-   },
-   "b": {
-    "foto": "https://cdn.fms.tv/wp-content/uploads/2026/02/TOBI-2.png",
-    "id": "fms:12603",
-    "nombre": "TOBI",
-    "pais": "ar"
-   },
-   "evento": {
-    "fecha": "2026-11-21",
-    "id": "fms-ar-t8-j2",
-    "nombre": "FMS Argentina 2026/27 · Jornada 2",
-    "pais": "ar",
-    "tipo": "fms_jornada"
-   },
-   "fuente": "fms",
-   "gana": "a",
-   "id": "fms:ar-t8-j2:12603+5146",
-   "pts": [
-    149,
-    141
-   ],
-   "replica": false,
-   "ronda": "jornada",
-   "url": "https://fms.tv/resultados/",
-   "votos": [
-    4,
-    0
-   ]
-  },
-  {
-   "a": {
-    "foto": "https://cdn.fms.tv/wp-content/uploads/2025/11/RIFE-1.png",
-    "id": "fms:12045",
-    "nombre": "Rife",
-    "pais": null
-   },
-   "b": {
-    "id": "fms:nombre:harry",
-    "nombre": "HARRY",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-11-21",
-    "id": "fms-ar-t8-j2",
-    "nombre": "FMS Argentina 2026/27 · Jornada 2",
-    "pais": "ar",
-    "tipo": "fms_jornada"
-   },
-   "fuente": "fms",
-   "gana": "b",
-   "id": "fms:ar-t8-j2:12045+nombre:harry",
-   "pts": [
-    142,
-    151
-   ],
-   "replica": false,
-   "ronda": "jornada",
-   "url": "https://fms.tv/resultados/",
-   "votos": [
-    0,
-    5
-   ]
-  },
-  {
-   "a": {
-    "foto": "https://cdn.fms.tv/wp-content/uploads/2025/08/SOPHIA-1.png",
-    "id": "fms:11361",
-    "nombre": "Sophia",
-    "pais": "ar"
-   },
-   "b": {
-    "id": "fms:nombre:hammer",
-    "nombre": "HAMMER",
-    "pais": null
-   },
-   "evento": {
-    "fecha": "2026-11-21",
-    "id": "fms-ar-t8-j2",
-    "nombre": "FMS Argentina 2026/27 · Jornada 2",
-    "pais": "ar",
-    "tipo": "fms_jornada"
-   },
-   "fuente": "fms",
-   "gana": "b",
-   "id": "fms:ar-t8-j2:11361+nombre:hammer",
-   "pts": [
-    131,
-    132
-   ],
-   "replica": false,
-   "ronda": "jornada",
-   "url": "https://fms.tv/resultados/",
-   "votos": [
-    2,
-    3
-   ]
-  },
-  {
-   "a": {
-    "foto": "https://cdn.fms.tv/wp-content/uploads/2023/04/MECHA-3.png",
-    "id": "fms:521",
-    "nombre": "Mecha",
-    "pais": "ar"
-   },
-   "b": {
-    "foto": "https://cdn.fms.tv/wp-content/uploads/2024/12/EXE-3.png",
-    "id": "fms:8986",
-    "nombre": "Exe",
-    "pais": "ar"
-   },
-   "evento": {
-    "fecha": "2026-11-21",
-    "id": "fms-ar-t8-j2",
-    "nombre": "FMS Argentina 2026/27 · Jornada 2",
-    "pais": "ar",
-    "tipo": "fms_jornada"
-   },
-   "fuente": "fms",
-   "gana": "a",
-   "id": "fms:ar-t8-j2:521+8986",
-   "pts": [
-    155,
-    150
-   ],
-   "replica": false,
-   "ronda": "jornada",
-   "url": "https://fms.tv/resultados/",
-   "votos": [
-    4,
-    0
-   ]
-  },
-  {
-   "a": {
     "foto": "https://cdn.fms.tv/wp-content/uploads/2023/05/KAISER.png",
     "id": "fms:3791",
     "nombre": "Kaiser",
@@ -2715,15 +2715,15 @@
    "gana": "b",
    "id": "fms:cl-t7-j2:3250+3791",
    "pts": [
-    0,
-    0
+    126,
+    148
    ],
    "replica": false,
    "ronda": "jornada",
    "url": "https://fms.tv/resultados/",
    "votos": [
     0,
-    0
+    5
    ]
   },
   {
@@ -2750,15 +2750,15 @@
    "gana": "b",
    "id": "fms:cl-t7-j2:1658+8833",
    "pts": [
-    0,
-    0
+    120,
+    124
    ],
    "replica": false,
    "ronda": "jornada",
    "url": "https://fms.tv/resultados/",
    "votos": [
-    0,
-    0
+    1,
+    3
    ]
   },
   {
@@ -2782,18 +2782,18 @@
     "tipo": "fms_jornada"
    },
    "fuente": "fms",
-   "gana": "b",
+   "gana": "a",
    "id": "fms:cl-t7-j2:4363+4788",
    "pts": [
-    0,
-    0
+    135,
+    130
    ],
    "replica": false,
    "ronda": "jornada",
    "url": "https://fms.tv/resultados/",
    "votos": [
-    0,
-    0
+    4,
+    1
    ]
   },
   {
@@ -2817,17 +2817,17 @@
     "tipo": "fms_jornada"
    },
    "fuente": "fms",
-   "gana": "b",
+   "gana": "a",
    "id": "fms:cl-t7-j2:13196+3250",
    "pts": [
-    0,
-    0
+    129,
+    113
    ],
    "replica": false,
    "ronda": "jornada",
    "url": "https://fms.tv/resultados/",
    "votos": [
-    0,
+    5,
     0
    ]
   },
@@ -2855,15 +2855,15 @@
    "gana": "b",
    "id": "fms:cl-t7-j2:12654+1658",
    "pts": [
-    0,
-    0
+    115,
+    132
    ],
    "replica": false,
    "ronda": "jornada",
    "url": "https://fms.tv/resultados/",
    "votos": [
     0,
-    0
+    5
    ]
   },
   {
@@ -2890,15 +2890,15 @@
    "gana": "b",
    "id": "fms:cl-t7-j2:3398+8833",
    "pts": [
-    0,
-    0
+    106,
+    121
    ],
    "replica": false,
    "ronda": "jornada",
    "url": "https://fms.tv/resultados/",
    "votos": [
     0,
-    0
+    5
    ]
   },
   {
@@ -2922,18 +2922,18 @@
     "tipo": "fms_jornada"
    },
    "fuente": "fms",
-   "gana": "b",
+   "gana": "a",
    "id": "fms:cl-t7-j2:3791+4363",
    "pts": [
-    0,
-    0
+    138,
+    129
    ],
    "replica": false,
    "ronda": "jornada",
    "url": "https://fms.tv/resultados/",
    "votos": [
-    0,
-    0
+    4,
+    1
    ]
   },
   {
@@ -18484,6 +18484,33 @@
   },
   {
    "a": {
+    "id": "yt:marcelo",
+    "nombre": "MARCELO",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:naico",
+    "nombre": "NAICO",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-23",
+    "id": "yt-titanes-titanes-x-redbullbatalla",
+    "nombre": "Titanes x RedBullBatalla",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:VciHhNw9huo",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=VciHhNw9huo",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:flint",
     "nombre": "FLINT",
     "pais": "cl"
@@ -18494,7 +18521,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18521,7 +18548,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18548,7 +18575,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18575,7 +18602,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18602,7 +18629,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18629,7 +18656,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18646,33 +18673,6 @@
   },
   {
    "a": {
-    "id": "yt:marcelo",
-    "nombre": "MARCELO",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:naico",
-    "nombre": "NAICO",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-24",
-    "id": "yt-titanes-titanes-x-redbullbatalla",
-    "nombre": "Titanes x RedBullBatalla",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:VciHhNw9huo",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=VciHhNw9huo",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:flint",
     "nombre": "FLINT",
     "pais": "cl"
@@ -18683,7 +18683,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18710,7 +18710,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18737,7 +18737,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18764,7 +18764,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -18791,7 +18791,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -21464,7 +21464,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21491,7 +21491,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21518,7 +21518,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21545,7 +21545,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21572,7 +21572,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21599,7 +21599,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21626,7 +21626,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21653,7 +21653,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21670,60 +21670,6 @@
   },
   {
    "a": {
-    "id": "yt:compaz",
-    "nombre": "COMPAZ",
-    "pais": "pe"
-   },
-   "b": {
-    "id": "yt:sparta",
-    "nombre": "SPARTA",
-    "pais": "pe"
-   },
-   "evento": {
-    "fecha": "2026-12-12",
-    "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
-    "nombre": "FECHA 365 BARRAS · UNT AL RAP",
-    "pais": "pe",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:N3DOYRwfpH8",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=N3DOYRwfpH8",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:lupo",
-    "nombre": "LUPO",
-    "pais": "pe"
-   },
-   "b": {
-    "id": "yt:stian",
-    "nombre": "STIAN",
-    "pais": "pe"
-   },
-   "evento": {
-    "fecha": "2026-12-12",
-    "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
-    "nombre": "FECHA 365 BARRAS · UNT AL RAP",
-    "pais": "pe",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:ypZWj8jEJAA",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=ypZWj8jEJAA",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:barca",
     "nombre": "BARCA",
     "pais": "pe"
@@ -21734,7 +21680,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21761,7 +21707,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21778,6 +21724,60 @@
   },
   {
    "a": {
+    "id": "yt:compaz",
+    "nombre": "COMPAZ",
+    "pais": "pe"
+   },
+   "b": {
+    "id": "yt:sparta",
+    "nombre": "SPARTA",
+    "pais": "pe"
+   },
+   "evento": {
+    "fecha": "2026-12-09",
+    "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
+    "nombre": "FECHA 365 BARRAS · UNT AL RAP",
+    "pais": "pe",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:N3DOYRwfpH8",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=N3DOYRwfpH8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:lupo",
+    "nombre": "LUPO",
+    "pais": "pe"
+   },
+   "b": {
+    "id": "yt:stian",
+    "nombre": "STIAN",
+    "pais": "pe"
+   },
+   "evento": {
+    "fecha": "2026-12-09",
+    "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
+    "nombre": "FECHA 365 BARRAS · UNT AL RAP",
+    "pais": "pe",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:ypZWj8jEJAA",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=ypZWj8jEJAA",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:harrison",
     "nombre": "HARRISON",
     "pais": "pe"
@@ -21788,7 +21788,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -21815,7 +21815,7 @@
     "pais": "pe"
    },
    "evento": {
-    "fecha": "2026-12-12",
+    "fecha": "2026-12-09",
     "id": "yt-untalrap-fecha-365-barras-unt-al-rap",
     "nombre": "FECHA 365 BARRAS · UNT AL RAP",
     "pais": "pe",
@@ -26229,708 +26229,6 @@
    "replica": null,
    "ronda": "final",
    "url": "https://www.youtube.com/watch?v=D_mOxd87rkM",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:stylemarc",
-    "nombre": "STYLEMARC",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:charlie",
-    "nombre": "CHARLIE",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:8UzoP1Ws55Q",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=8UzoP1Ws55Q",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:sankrit",
-    "nombre": "SANKRIT",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:dashb",
-    "nombre": "DASH B",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:1zUTelb2gvc",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=1zUTelb2gvc",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:skilo",
-    "nombre": "SKILO",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:gp4",
-    "nombre": "GP4",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:jUim2yYqmbQ",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=jUim2yYqmbQ",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:kto",
-    "nombre": "KTO",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:dess",
-    "nombre": "DESS",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:QhBHn5ed1nE",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=QhBHn5ed1nE",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:leidy",
-    "nombre": "LEIDY",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:pandoravnz",
-    "nombre": "PANDORA VNZ",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:tL_q7qlCTec",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=tL_q7qlCTec",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:karonte",
-    "nombre": "KARONTE",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:kaz",
-    "nombre": "KAZ",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:2TDgvdE0uQ0",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=2TDgvdE0uQ0",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:setaz",
-    "nombre": "SETAZ",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:power",
-    "nombre": "POWER",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:keR3OicShEE",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=keR3OicShEE",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:zaiko",
-    "nombre": "ZAIKO",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:eraclito",
-    "nombre": "ERACLITO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:TD80MNTgAWw",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=TD80MNTgAWw",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:eyen",
-    "nombre": "EYEN",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:etico",
-    "nombre": "ÉTICO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:RfrVGaRSHzY",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=RfrVGaRSHzY",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:yeiren",
-    "nombre": "YEIREN",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:l",
-    "nombre": "L",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:WAFS6HS5g80",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=WAFS6HS5g80",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:keiser",
-    "nombre": "KEISER",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:sacro",
-    "nombre": "SACRO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:lgwsHixyTEM",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=lgwsHixyTEM",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:fabian",
-    "nombre": "FABIÁN",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:daino",
-    "nombre": "DAINO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:6LHgwAcNx4s",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=6LHgwAcNx4s",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:elcrack",
-    "nombre": "EL CRACK",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:aaronpdr",
-    "nombre": "AARON PDR",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:aB4QZIrrDVo",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=aB4QZIrrDVo",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:tsade",
-    "nombre": "TSADE",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:verzekro",
-    "nombre": "VERZEKRO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:jyQZwCEj0ZI",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=jyQZwCEj0ZI",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:urban",
-    "nombre": "URBAN",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:jackdaniels",
-    "nombre": "JACK DANIEL S",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:hCGO5axoMnw",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=hCGO5axoMnw",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:rodd",
-    "nombre": "RODD",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:lienzo",
-    "nombre": "LIENZO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:hGWH6JRtVQw",
-   "pts": null,
-   "replica": null,
-   "ronda": "16avos",
-   "url": "https://www.youtube.com/watch?v=hGWH6JRtVQw",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:rodd",
-    "nombre": "RODD",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:zaiko",
-    "nombre": "ZAIKO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:duHc_17ocwM",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=duHc_17ocwM",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:daino",
-    "nombre": "DAINO",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:l",
-    "nombre": "L",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:RcswRya8-T8",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=RcswRya8-T8",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:sankrit",
-    "nombre": "SANKRIT",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:kto",
-    "nombre": "KTO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:YIGp5umunuQ",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=YIGp5umunuQ",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:rodd",
-    "nombre": "RODD",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:pandoravnz",
-    "nombre": "PANDORA VNZ",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:vm_pJQ2AzvM",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=vm_pJQ2AzvM",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:urban",
-    "nombre": "URBAN",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:eyen",
-    "nombre": "EYEN",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:JjiqbjZ9eAQ",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=JjiqbjZ9eAQ",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:daino",
-    "nombre": "DAINO",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:sankrit",
-    "nombre": "SANKRIT",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:ax04Jg4-OLE",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=ax04Jg4-OLE",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:keiser",
-    "nombre": "KEISER",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:elcrack",
-    "nombre": "EL CRACK",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:yYgl-IhA60o",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=yYgl-IhA60o",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:urban",
-    "nombre": "URBAN",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:keiser",
-    "nombre": "KEISER",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:oVL8Vjl7Wa0",
-   "pts": null,
-   "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=oVL8Vjl7Wa0",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:pandoravnz",
-    "nombre": "PANDORA VNZ",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:daino",
-    "nombre": "DAINO",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:qq-sNT97SQI",
-   "pts": null,
-   "replica": null,
-   "ronda": "semifinal",
-   "url": "https://www.youtube.com/watch?v=qq-sNT97SQI",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:pandoravnz",
-    "nombre": "PANDORA VNZ",
-    "pais": "ve"
-   },
-   "b": {
-    "id": "yt:keiser",
-    "nombre": "KEISER",
-    "pais": "ve"
-   },
-   "evento": {
-    "fecha": "2026-11-03",
-    "id": "yt-octavo-imperio-octavo-imperio",
-    "nombre": "OCTAVO IMPERIO",
-    "pais": "ve",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": null,
-   "id": "yt:dOmTmjrnJK8",
-   "pts": null,
-   "replica": null,
-   "ronda": "final",
-   "url": "https://www.youtube.com/watch?v=dOmTmjrnJK8",
    "votos": null
   },
   {
@@ -109433,6 +108731,412 @@
    "ronda": "final",
    "url": null,
    "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:soulb",
+    "nombre": "Soulb",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "liga:gus",
+    "nombre": "Gus",
+    "pais": "uy"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:soulb|gus",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:lalox",
+    "nombre": "Lalox",
+    "pais": "cr"
+   },
+   "b": {
+    "id": "liga:marcos",
+    "nombre": "Marcos",
+    "pais": "es"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:lalox|marcos",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:darnbless",
+    "nombre": "DarnBless",
+    "pais": "co"
+   },
+   "b": {
+    "id": "liga:xplicit",
+    "nombre": "Xplicit",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:darnbless|xplicit",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:keider",
+    "nombre": "Keider",
+    "pais": "ve"
+   },
+   "b": {
+    "id": "liga:nc",
+    "nombre": "NC",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:keider|nc",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:3bna",
+    "nombre": "3bna🇦🇷",
+    "pais": null
+   },
+   "b": {
+    "id": "liga:prosu",
+    "nombre": "Prosu",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:3bna|prosu",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:ariaxer",
+    "nombre": "Ariaxer",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "liga:nueve7",
+    "nombre": "nueve7",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:ariaxer|nueve7",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:eidp",
+    "nombre": "EIDP",
+    "pais": "uy"
+   },
+   "b": {
+    "id": "liga:julda",
+    "nombre": "Julda",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:eidp|julda",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:soulb",
+    "nombre": "Soulb",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "liga:3bna",
+    "nombre": "3bna🇦🇷",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:soulb|3bna",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:lalox",
+    "nombre": "Lalox",
+    "pais": "cr"
+   },
+   "b": {
+    "id": "liga:ariaxer",
+    "nombre": "Ariaxer",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:lalox|ariaxer",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:eidp",
+    "nombre": "EIDP",
+    "pais": "uy"
+   },
+   "b": {
+    "id": "liga:darnbless",
+    "nombre": "DarnBless",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:eidp|darnbless",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:deuxs",
+    "nombre": "Deuxs",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "liga:keider",
+    "nombre": "Keider",
+    "pais": "ve"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:cuartos:deuxs|keider",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:eidp",
+    "nombre": "EIDP",
+    "pais": "uy"
+   },
+   "b": {
+    "id": "liga:soulb",
+    "nombre": "Soulb",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:semifinal:eidp|soulb",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:lalox",
+    "nombre": "Lalox",
+    "pais": "cr"
+   },
+   "b": {
+    "id": "liga:deuxs",
+    "nombre": "Deuxs",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:semifinal:lalox|deuxs",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": null,
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "liga:eidp",
+    "nombre": "EIDP",
+    "pais": "uy"
+   },
+   "b": {
+    "id": "liga:lalox",
+    "nombre": "Lalox",
+    "pais": "cr"
+   },
+   "evento": {
+    "fecha": "2026-12-26",
+    "id": "liga-846",
+    "n": 846,
+    "nombre": "__ Hades __",
+    "pais": null,
+    "sv": "FFA",
+    "tipo": "liga"
+   },
+   "fuente": "liga",
+   "gana": "a",
+   "id": "liga:846:final:eidp|lalox",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": null,
+   "votos": null
   }
  ],
  "fu": {
@@ -109443,21 +109147,7 @@
     "FMS Colombia 2026/27 · Jornada 2: salto «Filósofo vs La Rabia 24 y Felpa Divo» (2 contra 1: «La Rabia 24 y Felpa Divo» son dos personas)",
     "FMS Argentina 2026/27 · Jornada 2: el MC 13446 no tiene perfil ni post de urbanroosters; nombre provisional «BANDERA URUGUAY», sacado de su foto",
     "FMS Argentina 2026/27 · Jornada 2: el MC 13451 no tiene perfil ni post de urbanroosters; nombre provisional «BANDERA ARGENTINA», sacado de su foto",
-    "FMS Chile 2026/27 · Jornada 2, Kaiser vs Nitro: la página no marca ganador; uso su clase winner-N",
-    "FMS Chile 2026/27 · Jornada 2, Kaiser vs Nitro: empate de jueces 0–0 y dice «sin réplica»",
-    "FMS Chile 2026/27 · Jornada 2, DESTELLO vs META: la página no marca ganador; uso su clase winner-N",
-    "FMS Chile 2026/27 · Jornada 2, DESTELLO vs META: empate de jueces 0–0 y dice «sin réplica»",
-    "FMS Chile 2026/27 · Jornada 2, Teorema vs Drose: la página no marca ganador; uso su clase winner-N",
-    "FMS Chile 2026/27 · Jornada 2, Teorema vs Drose: empate de jueces 0–0 y dice «sin réplica»",
     "FMS Chile 2026/27 · Jornada 2: salto «FUSOK vs ?» (Extra Player sin nombre todavía (sale de urbanroosters))",
-    "FMS Chile 2026/27 · Jornada 2, Nitro vs BTI: la página no marca ganador; uso su clase winner-N",
-    "FMS Chile 2026/27 · Jornada 2, Nitro vs BTI: empate de jueces 0–0 y dice «sin réplica»",
-    "FMS Chile 2026/27 · Jornada 2, ANIMUS vs META: la página no marca ganador; uso su clase winner-N",
-    "FMS Chile 2026/27 · Jornada 2, ANIMUS vs META: empate de jueces 0–0 y dice «sin réplica»",
-    "FMS Chile 2026/27 · Jornada 2, Stuart vs DESTELLO: la página no marca ganador; uso su clase winner-N",
-    "FMS Chile 2026/27 · Jornada 2, Stuart vs DESTELLO: empate de jueces 0–0 y dice «sin réplica»",
-    "FMS Chile 2026/27 · Jornada 2, Kaiser vs Drose: la página no marca ganador; uso su clase winner-N",
-    "FMS Chile 2026/27 · Jornada 2, Kaiser vs Drose: empate de jueces 0–0 y dice «sin réplica»",
     "FMS Chile 2026/27 · Jornada 2: salto «BTI vs ?» (Extra Player sin nombre todavía (sale de urbanroosters))",
     "FMS Chile 2026/27 · Jornada 2: sin MVP (ni insignia en fms.tv ni post de urbanroosters todavía)",
     "en 3 batallas fms.tv da ganador a quien sumó menos puntos (decide la mayoría de jueces, no los puntos): URKO 2–3 Visionario (143–139 pts); TOBI 3–1 Dyse (144–146 pts); Dybbuk 3–2 CTZ (143–146 pts)",
@@ -109490,12 +109180,12 @@
   },
   "liga": {
    "av": [],
-   "n": 2267,
+   "n": 2281,
    "ok": true
   },
   "urbanstreet": {
    "av": [
-    "salto 12 nota(s) de FMS (las lee global_fuente_fms desde fms.tv): Resultados FMS Colombia 2026: Tabla tras la Jornada 1 en Bogotá · Resultados FMS Argentina 2026: Jornada 1 en Buenos Aires · FMS México Jornada 1: Resultados, resumen de enfrentamientos y tabla d · FMS Chile Jornada 1 Resultados y tabla de posiciones · FMS España Jornada 1 2026: Resultados, tabla y MVP en Sevilla · FMS Colombia Jornada 2 resultados: ganadores, tabla y MVP en Cali · Resultados FMS Argentina Jornada 2: Mecha es el único líder tras Monte · Freestyle World Cup Jornada 1: Resultados",
+    "salto 13 nota(s) de FMS (las lee global_fuente_fms desde fms.tv): Resultados FMS Colombia 2026: Tabla tras la Jornada 1 en Bogotá · Resultados FMS Argentina 2026: Jornada 1 en Buenos Aires · FMS México Jornada 1: Resultados, resumen de enfrentamientos y tabla d · FMS Chile Jornada 1 Resultados y tabla de posiciones · FMS España Jornada 1 2026: Resultados, tabla y MVP en Sevilla · FMS Colombia Jornada 2 resultados: ganadores, tabla y MVP en Cali · Resultados FMS Argentina Jornada 2: Mecha es el único líder tras Monte · Freestyle World Cup Jornada 1: Resultados",
     "salto 1 nota(s) de batallas escritas (Bazooka): Resultados de Liga Bazooka Argentina 2026 según el público: quién ganó",
     "4 nota(s) de resultados sin ninguna batalla que se pueda leer: Plaza de Reyes llevará a su campeón a República Dominicana · Problema$ campeón de Red Bull Batalla 5 Vidas en Lima · Red Bull Batalla 5 Vidas Perú: Resultados, emparejamientos,  · Big M gana el evento de LFC y completa el equipo cubano junt",
     "DEM Santa Cruz (plaza, ar; fecha 2026-09-26 del texto): 1 batalla(s), 1 con ganador · notas 5953",
@@ -109541,7 +109231,7 @@
   },
   "youtube": {
    "av": [
-    "Colombia Tiene Buena Rima: no pude leerlo (RuntimeError: la pestaña de videos no trajo nada (HTTP 200))",
+    "Octavo Imperio: no pude leerlo (RuntimeError: la pestaña de videos no trajo nada (HTTP 200))",
     "mismo nombre con dos países, van como dos personas: abel, ander, ayala, draco, erreka, horus, lazaro, poeta, tenientedxn",
     "Red Bull Batalla: 68 batalla(s) en 6 evento(s), 63 con ganador · saltadas: fuera de la ventana 34, no son batallas (clips, compilados, shorts) 21, sin tipo 15, batallón/muerte súbita/exhibición 11",
     "Red Bull Batalla: fecha aproximada (sólo la de la pestaña, sin la exacta): Red Bull Batalla Centroamérica 2026/27 (~2026-12-02, de «hace 3 sem.»); Red Bull Batalla México 2026 (~2026-11-10, de «hace 1 mes»); Red Bull Batalla 2026 · Regional Coquimbo (~2026-11-10, de «hace 1 mes»); Red Bull Batalla 2026 · Regional Concepción (~2026-10-11, de «hace 2 meses»); Red Bull Batalla Colombia 2026 (~2026-10-11, de «hace 2 meses»); Red Bull Batalla Argentina 2026 (~2026-10-11, de «hace 2 meses»)",
@@ -109558,6 +109248,7 @@
     "Funko Battles: 0 batalla(s) en 0 evento(s), 0 con ganador · saltadas: fuera de la ventana 30",
     "Bienvenido al Underground: 30 batalla(s) en 2 evento(s), 28 con ganador · saltadas: fuera de la ventana 30",
     "Bienvenido al Underground: fecha aproximada (sólo la de la pestaña, sin la exacta): ESPECIAL DE NAVIDAD UNDER 2026 · Viaje a Perú (~2026-12-20, de «hace 5 días»); LA COPA DEL UNDER III (Viaje al Salvador) 2026 (~2026-10-11, de «hace 2 m»)",
+    "Colombia Tiene Buena Rima: 0 batalla(s) en 0 evento(s), 0 con ganador · saltadas: fuera de la ventana 30",
     "Golden Age Battles: 0 batalla(s) en 0 evento(s), 0 con ganador · saltadas: fuera de la ventana 16",
     "Combate Mortal Freestyle: 30 batalla(s) en 2 evento(s), 27 con ganador · saltadas: fuera de la ventana 16, de a tres o más 6, no son batallas (clips, compilados, shorts) 5, sin ronda 2",
     "Combate Mortal Freestyle: fecha aproximada (sólo la de la pestaña, sin la exacta): Combate Mortal Freestyle Internacional 2026 (~2026-11-10, de «hace 1 m»)",
@@ -109569,7 +109260,7 @@
     "Gladiadores del Puerto: 81 batalla(s) en 7 evento(s), 74 con ganador · saltadas: fuera de la ventana 70, de a tres o más 22, batallón/muerte súbita/exhibición 14, no son batallas (clips, compilados, shorts) 11, de equipos 7, sin ronda 1",
     "Gladiadores del Puerto: fecha aproximada (sólo la de la pestaña, sin la exacta): GDP FINAL NACIONAL 2026 (~2026-12-22, de «hace 3 días»); ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026 (~2026-12-20, de «hace 5 días»); GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026 (~2026-12-09, de «hace 2 semanas»); GDP CUPO DE PLAZAS 2026 RedBullBatalla FINAL NACIONAL CHILE (~2026-11-10, de «hace 1 mes»); GDP ÚLTIMA OPORTUNIDAD AL CUPO DE PLAZAS RED BULL BATALLA 2026 (~2026-11-10, de «hace 1 mes»); GDP FECHA 11 REGIONAL COQUIMBO A CUPO DE PLAZAS 2026 (~2026-11-10, de «hace 1 mes»); GDP FECHA 9 2026 x TITANES LIRICISTAS (~2026-10-11, de «hace 2 meses»)",
     "Titanes Liricistas: 35 batalla(s) en 4 evento(s), 32 con ganador · saltadas: fuera de la ventana 56, de a tres o más 16, de equipos 7, batallón/muerte súbita/exhibición 4, sin ronda 2",
-    "Titanes Liricistas: fecha aproximada (sólo la de la pestaña, sin la exacta): Titanes Santiago (~2026-12-21, de «hace 4 días»); Freestyle Liga Vallenar x Titanes Liricistas (~2026-10-11, de «hace 2 meses»); Titanes Antofagasta 4 (~2026-10-11, de «hace 2 meses»)",
+    "Titanes Liricistas: fecha aproximada (sólo la de la pestaña, sin la exacta): Titanes x RedBullBatalla (~2026-12-23, de «hace 2 días»); Titanes Santiago (~2026-12-21, de «hace 4 días»); Freestyle Liga Vallenar x Titanes Liricistas (~2026-10-11, de «hace 2 meses»); Titanes Antofagasta 4 (~2026-10-11, de «hace 2 meses»)",
     "Iraki Battles: 7 batalla(s) en 1 evento(s), 6 con ganador · saltadas: de equipos 38, fuera de la ventana 34, de a tres o más 8, no son batallas (clips, compilados, shorts) 3",
     "Iraki Battles: fecha aproximada (sólo la de la pestaña, sin la exacta): IRAKI BATTLES PLAZA HOSPITAL (~2026-11-10, de «hace 1 m»)",
     "Kinta Dimensión: 23 batalla(s) en 2 evento(s), 18 con ganador · saltadas: fuera de la ventana 31, de equipos 24, batallón/muerte súbita/exhibición 11, no son batallas (clips, compilados, shorts) 1",
@@ -109578,11 +109269,10 @@
     "LZ (Límite Zero): 38 batalla(s) en 4 evento(s), 34 con ganador · saltadas: fuera de la ventana 80, de equipos 15, de a tres o más 11, no son batallas (clips, compilados, shorts) 4, batallón/muerte súbita/exhibición 2",
     "LZ (Límite Zero): fecha aproximada (sólo la de la pestaña, sin la exacta): RAPTÓLICA ALL STARS x LZ 2026 (~2026-11-25, de «hace 4 semanas»); LZ ROOKIES 2026 (~2026-11-10, de «hace 1 mes»); LZ DESPEDIDA DE TYLER (ft. GINO, MOTO, ZAPRO, LUISITO PC Y MÁS) (~2026-10-11, de «hace 2 meses»)",
     "UNT al Rap: 88 batalla(s) en 7 evento(s), 75 con ganador · saltadas: fuera de la ventana 106, de equipos 58, sin ronda 10, de a tres o más 7, batallón/muerte súbita/exhibición 1",
-    "UNT al Rap: fecha aproximada (sólo la de la pestaña, sin la exacta): FECHA 365 BARRAS · UNT AL RAP (~2026-12-12, de «hace 13 días»); 2DA FECHA LOS 5 ELEGIDOS · UNT AL RAP (~2026-12-09, de «hace 2 semanas»); FECHA ¿ SERÁ QUE ME EXTRAÑASTE OYE? · UNTALRAP (~2026-11-10, de «hace 1 mes»); FECHA INTERNA LOS 5 ELEGIDOS · UNTALRAP (~2026-11-10, de «hace 1 mes»); FECHA INTERNA EL RESURGIMIENTO DE LA ESENCIA · UNTALRAP (~2026-11-10, de «hace 1 mes»); FECHA ¿DULCE O TE SACO LA MRD? · UNTALRAP (~2026-11-10, de «hace 1 mes»); FECHA PONTE LA CASACA · UNTALRAP (~2026-10-11, de «hace 2 meses»)",
-    "Línea 404: 23 batalla(s) en 2 evento(s), 15 con ganador · saltadas: fuera de la ventana 27, batallón/muerte súbita/exhibición 4, de a tres o más 3, no son batallas (clips, compilados, shorts) 2, sin ronda 1",
-    "Línea 404: fecha aproximada (sólo la de la pestaña, sin la exacta): VERSO COSTERO (~2026-11-10, de «hace 1 m»); LINEA 404 (~2026-10-11, de «hace 2 m»)"
+    "UNT al Rap: fecha aproximada (sólo la de la pestaña, sin la exacta): FECHA 365 BARRAS · UNT AL RAP (~2026-12-09, de «hace 2 sem.»); 2DA FECHA LOS 5 ELEGIDOS · UNT AL RAP (~2026-12-09, de «hace 2 semanas»); FECHA ¿ SERÁ QUE ME EXTRAÑASTE OYE? · UNTALRAP (~2026-11-10, de «hace 1 mes»); FECHA INTERNA LOS 5 ELEGIDOS · UNTALRAP (~2026-11-10, de «hace 1 mes»); FECHA INTERNA EL RESURGIMIENTO DE LA ESENCIA · UNTALRAP (~2026-11-10, de «hace 1 mes»); FECHA ¿DULCE O TE SACO LA MRD? · UNTALRAP (~2026-11-10, de «hace 1 mes»); FECHA PONTE LA CASACA · UNTALRAP (~2026-10-11, de «hace 2 meses»)",
+    "Línea 404: 23 batalla(s) en 2 evento(s), 15 con ganador · saltadas: fuera de la ventana 27, batallón/muerte súbita/exhibición 4, de a tres o más 3, no son batallas (clips, compilados, shorts) 2, sin ronda 1"
    ],
-   "n": 1105,
+   "n": 1079,
    "ok": true
   }
  },
@@ -109699,9 +109389,9 @@
    },
    "fuente": "fms",
    "quien": {
-    "foto": "https://cdn.fms.tv/wp-content/uploads/2023/04/REPLIK-1.png",
-    "id": "fms:1462",
-    "nombre": "Replik",
+    "foto": "https://cdn.fms.tv/wp-content/uploads/2023/04/MECHA-3.png",
+    "id": "fms:521",
+    "nombre": "Mecha",
     "pais": "ar"
    },
    "url": "https://fms.tv/resultados/"
@@ -109716,9 +109406,9 @@
    },
    "fuente": "fms",
    "quien": {
-    "foto": "https://cdn.fms.tv/wp-content/uploads/2023/04/MECHA-3.png",
-    "id": "fms:521",
-    "nombre": "Mecha",
+    "foto": "https://cdn.fms.tv/wp-content/uploads/2023/04/REPLIK-1.png",
+    "id": "fms:1462",
+    "nombre": "Replik",
     "pais": "ar"
    },
    "url": "https://fms.tv/resultados/"
@@ -110174,6 +109864,7 @@
   "liga:19": 1017,
   "liga:19fleivawack": 1124,
   "liga:23": 1005,
+  "liga:3bna": 1005,
   "liga:abraham": 979,
   "liga:abrahamh": 1055,
   "liga:abrahamsrrl": 981,
@@ -110205,7 +109896,7 @@
   "liga:araya": 944,
   "liga:ardean": 953,
   "liga:arez": 969,
-  "liga:ariaxer": 995,
+  "liga:ariaxer": 993,
   "liga:aron": 991,
   "liga:artezzy": 916,
   "liga:arven": 982,
@@ -110272,7 +109963,7 @@
   "liga:cronox": 896,
   "liga:dancoll": 1036,
   "liga:dantemx": 967,
-  "liga:darnbless": 819,
+  "liga:darnbless": 834,
   "liga:daulinov": 983,
   "liga:davidcm": 984,
   "liga:dcet": 986,
@@ -110282,7 +109973,7 @@
   "liga:deluxe": 1079,
   "liga:denik": 971,
   "liga:desio": 992,
-  "liga:deuxs": 991,
+  "liga:deuxs": 989,
   "liga:dev": 984,
   "liga:dg4": 1001,
   "liga:didyer": 984,
@@ -110304,7 +109995,7 @@
   "liga:eber": 1018,
   "liga:eclipsito": 1006,
   "liga:efimero": 920,
-  "liga:eidp": 1048,
+  "liga:eidp": 1099,
   "liga:elbesaabuelas": 926,
   "liga:elcuicho": 983,
   "liga:elfelpudo": 992,
@@ -110366,7 +110057,7 @@
   "liga:gosuz": 996,
   "liga:gp": 984,
   "liga:guess": 1069,
-  "liga:gus": 945,
+  "liga:gus": 933,
   "liga:gwynyth": 997,
   "liga:hades": 950,
   "liga:hardcore": 969,
@@ -110413,7 +110104,7 @@
   "liga:juanpa": 1058,
   "liga:juasmio": 1100,
   "liga:jukan": 1016,
-  "liga:julda": 1013,
+  "liga:julda": 998,
   "liga:julia": 1017,
   "liga:julix": 991,
   "liga:jult": 954,
@@ -110425,7 +110116,7 @@
   "liga:karumailafmasha": 984,
   "liga:kasiva": 999,
   "liga:kastigoz": 983,
-  "liga:keider": 932,
+  "liga:keider": 933,
   "liga:kenny": 983,
   "liga:keozz": 1037,
   "liga:keplatoo": 985,
@@ -110447,7 +110138,7 @@
   "liga:kychi": 967,
   "liga:kyss": 984,
   "liga:kzaone": 994,
-  "liga:lalox": 975,
+  "liga:lalox": 1013,
   "liga:lambroggini": 1041,
   "liga:last": 1031,
   "liga:launok": 984,
@@ -110492,7 +110183,7 @@
   "liga:makmah": 1104,
   "liga:malboro": 1013,
   "liga:malva": 972,
-  "liga:marcos": 1031,
+  "liga:marcos": 1012,
   "liga:mark98": 1033,
   "liga:marley": 1001,
   "liga:martoar": 1120,
@@ -110539,7 +110230,7 @@
   "liga:n1k": 983,
   "liga:nairda": 984,
   "liga:naw": 984,
-  "liga:nc": 924,
+  "liga:nc": 909,
   "liga:nebu": 1015,
   "liga:nemi": 995,
   "liga:nemmiias": 985,
@@ -110555,7 +110246,7 @@
   "liga:noon": 985,
   "liga:noone": 968,
   "liga:noxvell": 1009,
-  "liga:nueve7": 985,
+  "liga:nueve7": 969,
   "liga:number": 1041,
   "liga:numberve": 819,
   "liga:nxuz": 1037,
@@ -110591,7 +110282,7 @@
   "liga:presagio": 1038,
   "liga:prodigy": 1012,
   "liga:prometheusbib": 984,
-  "liga:prosu": 1072,
+  "liga:prosu": 1053,
   "liga:provenza": 1059,
   "liga:pulido": 998,
   "liga:punisher": 983,
@@ -110656,7 +110347,7 @@
   "liga:sonicdoradito": 897,
   "liga:sosa": 989,
   "liga:sosaatr": 970,
-  "liga:soulb": 1048,
+  "liga:soulb": 1057,
   "liga:southsideflava": 1018,
   "liga:spartan": 986,
   "liga:status": 996,
@@ -110715,7 +110406,7 @@
   "liga:xervoe": 1065,
   "liga:xeus": 984,
   "liga:xowee": 986,
-  "liga:xplicit": 952,
+  "liga:xplicit": 930,
   "liga:xubaru": 997,
   "liga:xz": 984,
   "liga:yeyox": 1030,
@@ -110736,5 +110427,5 @@
   "liga:zignos": 1058,
   "liga:zoro": 988
  },
- "t": "2026-12-26T17:33:50-05:00"
+ "t": "2026-12-26T20:27:34-05:00"
 }
