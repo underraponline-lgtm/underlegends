@@ -83,7 +83,11 @@ export function prefiltro(texto) {
 
 // 🙋 copiado de bot/recibidor.js, como el prefiltro: quien está perdido y no nombra nada de la Liga (26/12/2026)
 export const PERDIDO = /\bexpli(?:ca|que|quen|can)\w*\b.{0,30}\b(?:aqui|aca|esto|server|servidor|hace|va|trata)\b|\b(?:que|q|k) (?:se )?hacen? (?:aqui|aca|en este|en el server)\b|\bde (?:que|q) (?:va|trata)\b|\bno entiendo (?:nada|como|que se)\b/;
-export const pregunta = (texto) => { const t = sinTilde(texto); return prefiltro(texto) || (t.trim().length > 0 && t.length <= MAX_LARGO && !explica(texto) && PERDIDO.test(t)); };
+export const pregunta = (texto) => { const t = sinTilde(texto); return prefiltro(texto) || pideRival(texto) || (t.trim().length > 0 && t.length <= MAX_LARGO && !explica(texto) && PERDIDO.test(t)); };
+// 🎯 «¿alguien para rapear?» lo pide cualquiera, también quien lleva años y el staff (26/12/2026). Copiado de bot/recibidor.js
+export const RIVAL = /\b(?:alguien|algien|algun[oa]?|quien|kien|nadie)\b.{0,28}\b(?:pa|para|pal|p|se (?:tira|anima|apunta|suma)|quiere|kiere|disponible|esta)\b.{0,24}\b(?:rap(?:ear|iar|eo)?|batall(?:a|as|ar|ita|itas|ear)|bat?lla|free|freestyl\w*|improvisar|practicar|entrenar|cypher|1 ?vs? ?1|(?:tirar(?:se)?|unas?|hacer) (?:barras|rimas|batall\w*|rounds?|minutos?))\b|\b(?:busco|necesito|falta|buscando)\b.{0,12}\b(?:rival|contrincante|batalla|alguien\b.{0,24}\b(?:rapear|batallar?|batallas|practicar|entrenar))\b|^\W*(?:@\w+ )?(?:quien|kien) (?:rapea|batalla|batallea|practica|entrena|free|batalla o free|free o batalla)\b/;
+export const NO_RIVAL = /\bdupla\b|\bequipo\b|\b[2-5] ?vs? ?[2-5]\b|\bgan[oa]\b|\bnadie quiere\b|\bcompe\b/;
+export const pideRival = (texto) => { const t = sinTilde(texto); return t.length <= 140 && RIVAL.test(t) && !NO_RIVAL.test(t); };
 // 📝 cómo anotarse o cuándo hay: eso se le contesta también a quien lleva tiempo en DRA, si es una pregunta corta y clara (26/12/2026:
 // «¿dónde están las inscripciones?» de alguien del Top 15 quedó sin respuesta). El Worker la mira como `estricto`: sin duda, o nada
 export const ANOTARSE = /(?:\bdonde\b|\bdnd\b|\bcomo\b|\bcuando\b|\ba que hora\b|\ba q hora\b).{0,40}(?:inscri|anot|evento|torneo)/;
@@ -153,11 +157,14 @@ export class Recibidor {
       if (yo && m.mentions && m.mentions.users && m.mentions.users.has(yo)) return;
       const ahora = Date.now();
       const unido = m.member && m.member.joinedTimestamp;
+      // en las arenas se está en un evento: ahí no se ofrece otra batalla
+      const rival = pideRival(texto) && this.c.escucha.has(m.channel.id);
+      if (!rival && pideRival(texto)) return;
       const llano = sinTilde(texto), viejo = !esNuevo(unido, ahora);
-      if (viejo && !(unido && (PROBLEMA.test(llano) || CHECK.test(llano) || ANOTARSE.test(llano)))) return;
+      if (viejo && !(unido && (PROBLEMA.test(llano) || CHECK.test(llano) || ANOTARSE.test(llano) || rival))) return;
       // le está contestando a alguien (sin preguntar nada), o es del staff: no es una pregunta para el bot
       if (m.reference && !/[?¿]/.test(texto) && !PROBLEMA.test(sinTilde(texto))) return;
-      if (m.member.permissions && m.member.permissions.has && m.member.permissions.has(PERM_STAFF)) return;
+      if (!rival && m.member.permissions && m.member.permissions.has && m.member.permissions.has(PERM_STAFF)) return;
       const quien = m.author.id;
       if (!this.consulta.puede(quien, ahora) || !this.persona.puede(quien, ahora) || !this.canal.puede(m.channel.id, ahora)) return;
       const me = m.guild.members.me;
