@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-27T05:48:55Z",
+ "cuando": "2026-12-27T07:18:08Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 193.7,
+ "dur_s": 4696.9,
  "pasos": [
   {
    "n": "2f",
@@ -15,79 +15,79 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 0.8
+   "s": 1.0
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.3
+   "s": 0.6
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 17.5
+   "s": 17.7
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 37.8
+   "s": 21.9
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 1 persona(s)",
+   "que": "tanda 1 de 7 · 40 persona(s)",
    "ok": true,
-   "s": 13.1
+   "s": 4432.3
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 61.9
+   "s": 150.5
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 60.8
+   "s": 70.8
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "846",
-  "nombre": "Hades",
-  "sv": "FFA",
+  "n": "847",
+  "nombre": "ESPECIAL NAVIDEÑO 2026",
+  "sv": "CH",
   "dia": "2026-12-26"
  },
  "cuotas": {
   "kv": {
-   "write": 265,
-   "read": 24092
+   "write": 384,
+   "read": 31207
   },
   "objeto": {
-   "leidas": 1065463,
-   "escritas": 42283,
-   "pedidos": 19330
+   "leidas": 1299945,
+   "escritas": 49564,
+   "pedidos": 23289
   },
   "worker": {
-   "pedidos": 36701,
+   "pedidos": 38347,
    "errores": 0,
-   "sub": 45652,
+   "sub": 47636,
    "cortados": 2,
-   "p50_ms": 1.04,
-   "p99_ms": 17.22,
+   "p50_ms": 1.03,
+   "p99_ms": 16.91,
    "cpu": {
-    "total": 81733,
-    "objeto_10": 3031,
-    "worker_10": 1732
+    "total": 85282,
+    "objeto_10": 3093,
+    "worker_10": 1761
    }
   },
   "r2": {
-   "objetos": 26510,
-   "gb": 8.939,
-   "ts": 1798310829
+   "objetos": 26868,
+   "gb": 7.676,
+   "ts": 1798355910
   }
  }
 }
