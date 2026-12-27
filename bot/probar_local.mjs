@@ -1845,12 +1845,109 @@ console.log('\nEL PROXY DE PAGES DEJA PASAR TODO LO QUE LA PÁGINA PIDE\n');
     for (const metodo of ['POST', 'GET']) {
       llego = null;
       await proxy.fetch(new Request('https://underlegends.pages.dev' + r,
-        { method: metodo, body: metodo === 'POST' ? '{}' : undefined }), envP);
+        // el paquete de lo que la página cuenta de sí misma, vacío, no llega a ningún lado: con algo adentro
+        { method: metodo, body: metodo === 'POST' ? (r === '/api/avisos/junto' ? '{"p":[["clics",{"c":{"inicio:ver":1}}]]}' : '{}') : undefined }), envP);
       if (llego && llego.startsWith('https://liga-global-bot')) { pasa = true; break; }
     }
     ok('el proxy deja pasar ' + r, pasa);
   }
   globalThis.fetch = antes;
+}
+
+console.log('\nMENOS PEDIDOS: EL PAQUETE, EL ENLACE DIRECTO Y LO QUE SIN CUENTA ES IGUAL PARA TODOS\n');
+
+// 📦🔌 (27/12/2026) Lo que la página cuenta de sí misma en un pedido, el service binding y las respuestas sin cuenta por el borde
+{
+  const { default: proxy } = await import('./paginas/_worker.js');
+  const f0 = globalThis.fetch, c0 = globalThis.caches;
+  const envP = { ASSETS: { fetch: async () => new Response('<html>', { status: 200 }) } };
+  const SES = 'S'.repeat(40);
+  let van = [];
+  globalThis.fetch = async (u, o = {}) => { van.push({ u: String(u).replace(/^https:\/\/[^/]+/, ''), m: o.method || 'GET', h: new Headers(o.headers), b: o.body }); return new Response('{"ok":true,"n":' + van.length + '}'); };
+  const pide = (ruta, x = {}, env = envP) => proxy.fetch(new Request('https://underlegends.pages.dev' + ruta, { method: x.m || (x.b ? 'POST' : 'GET'), body: x.b || undefined,
+    headers: Object.assign({ 'cf-connecting-ip': x.ip || '198.51.100.71' }, x.ses ? { cookie: 'lg_ses=' + SES } : {}) }), env);
+  const junto = (p, x) => pide('/api/avisos/junto', Object.assign({ b: JSON.stringify({ p }) }, x));
+  try {
+    globalThis.caches = { default: cacheFalso() };
+    const T = [['visita', { sem: 1 }], ['seccion', { ev: 'inicio' }], ['aqui', { k: 'aaaaaaaaaaaa', s: 'inicio' }], ['clics', { c: { 'inicio:ver': 1 } }]];
+    const r = await junto(T, { ses: 1 });
+    const p1 = van[0] && JSON.parse(van[0].b).p;
+    ok('📦 la visita, la sección, «estoy acá» y los toques: un solo pedido al Worker, con la sesión y la IP', r.status === 200 && van.length === 1
+      && van[0].u === '/avisos/junto' && JSON.stringify(p1) === JSON.stringify(T) && van[0].h.get('x-lg-ses') === SES && van[0].h.get('x-lg-ip') === '198.51.100.71');
+    van = [];
+    await junto(T, { ses: 1 });
+    ok('… y los frenos de siempre: la misma visita y la misma sección desde la misma IP no siguen', van.length === 1
+      && JSON.parse(van[0].b).p.map((x) => x[0]).join() === 'aqui,clics', van[0] && van[0].b);
+    van = [];
+    const no = [await junto([['tienda-accion', { accion: 'comprar' }], ['constructor', {}]]), await junto('x'), await pide('/api/avisos/junto', { b: 'x' }),
+      await pide('/api/avisos/junto', { b: JSON.stringify({ p: [['clics', { c: { a: 'x'.repeat(13000) } }]] }) }), await pide('/api/avisos/junto')];
+    ok('… y es una lista cerrada: otra ruta, un cuerpo roto, uno enorme o un GET no llegan al Worker', van.length === 0
+      && no.map((x) => x.status).join() === '400,400,400,413,405', no.map((x) => x.status).join());
+    van = [];
+    for (let i = 0; i < 45; i++) await junto([['aqui', { k: 'aaaaaaaaaaaa', s: 'inicio' }]], { ip: '198.51.100.72' });
+    ok('… «estoy en la página» sigue con su techo de 40 cada 10 minutos por IP', van.length === 40, van.length);
+
+    // el Worker lo reparte por las rutas de siempre
+    const objs = [];
+    const envW = Object.assign({}, env, { AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async (u, o = {}) => { objs.push([String(u).replace('https://avisos', ''), JSON.parse(o.body || '{}')]); return new Response('{"ok":true}'); } }) } });
+    const w = await worker.fetch(new Request('https://w/avisos/junto', { method: 'POST', headers: { 'x-lg-ses': SES }, body: JSON.stringify({ p: [...T, ['dueno', {}], ['seccion', { ev: 'no-existe' }]] }) }), envW, ctx);
+    const de = (q) => objs.filter((x) => x[0] === '/' + q);
+    ok('📦 el Worker los reparte por su ruta de siempre, validados, y nada fuera de la lista', w.status === 200 && de('visita').length === 1 && de('seccion').length === 1
+      && de('aqui')[0][1].ses === SES && de('clics')[0][1].c['inicio:ver'] === 1 && !de('dueno').length, JSON.stringify(objs).slice(0, 300));
+
+    // 🔌 el enlace directo: la misma respuesta, sin pasar por la red; y si falla, un GET va por la dirección de siempre
+    const RUTAS = [['/api/avisos/clave', {}], ['/api/lobby', {}], ['/api/avisos/racha', { b: '{}', ses: 1 }], ['/api/busco', { ses: 1 }]];
+    for (const [ruta, x] of RUTAS) {
+      const que = [];
+      const BOT = { fetch: async (q) => { que.push([q.url.replace(/^https:\/\/[^/]+/, ''), q.method, q.headers.get('x-lg-ses') || '', await q.text()]); return new Response('{"a":1}'); } };
+      globalThis.fetch = async (u, o) => BOT.fetch(new Request(u, o));
+      globalThis.caches = { default: cacheFalso() };
+      const a = await pide(ruta, x), ta = await a.text();
+      globalThis.fetch = async () => { throw new Error('por la red no'); };
+      globalThis.caches = { default: cacheFalso() };
+      const b = await pide(ruta, x, Object.assign({ BOT }, envP)), tb = await b.text();
+      ok('🔌 ' + ruta + ' contesta lo mismo por el enlace directo que por la dirección de siempre', que.length === 2 && JSON.stringify(que[0]) === JSON.stringify(que[1])
+        && a.status === b.status && ta === tb && JSON.stringify([...a.headers]) === JSON.stringify([...b.headers]), JSON.stringify(que));
+    }
+    let red = 0;
+    globalThis.fetch = async () => { red++; return new Response('{"a":1}'); };
+    globalThis.caches = { default: cacheFalso() };
+    const roto = Object.assign({ BOT: { fetch: async () => { throw new Error('caído'); } } }, envP);
+    const rg = await pide('/api/avisos/clave', {}, roto);
+    const antesRed = red;
+    let po = 0;
+    try { po = (await pide('/api/avisos/racha', { b: '{}', ses: 1 }, roto)).status; } catch (e) { po = -1; }
+    ok('🔌 si el enlace falla, un GET va por la dirección de siempre y un POST no se manda dos veces', rg.status === 200 && antesRed === 1 && red === 1 && po !== 200, JSON.stringify([antesRed, red, po]));
+    // y el Worker reconoce a la página que llega por el enlace: sin la IP de Cloudflare, contando a quien mira
+    const porEnlace = (ip) => worker.fetch(new Request('https://w/no-existe', { headers: { 'x-lg-ip': ip } }), env, ctx);
+    const pe = [];
+    for (let i = 0; i < 242; i++) pe.push((await porEnlace('203.0.113.77')).status);
+    ok('🔌 el Worker cuenta a quien mira también cuando la página llega por el enlace: el 241 frena, otra persona no',
+      pe.slice(0, 240).every((x) => x !== 429) && pe.slice(240).every((x) => x === 429) && (await porEnlace('203.0.113.78')).status !== 429);
+
+    // 🙈 sin cuenta, por el borde; con cuenta, nunca
+    globalThis.fetch = async (u, o = {}) => { van.push({ u: String(u), h: new Headers(o.headers) }); return new Response('{"ok":true,"n":' + van.length + '}'); };
+    for (const [ruta, b, aunConSesion] of [['/api/avisos/tienda', '{"anon":1}', true], ['/api/avisos/sorteo', '{}', false], ['/api/busco', '', false], ['/api/regreso', '', false],
+      ['/api/redes-premio', '', false], ['/api/grabados?ll=12', '', false]]) {
+      globalThis.caches = { default: cacheFalso() };
+      van = [];
+      const a = await pide(ruta, { b }), t1 = await a.text(), t2 = await (await pide(ruta, { b })).text();
+      const sin = van.length;
+      const mia = [await (await pide(ruta, { b, ses: 1 })).text(), await (await pide(ruta, { b, ses: 1 })).text()];
+      ok('🙈 ' + ruta + ' sin cuenta se arma una vez y va por el borde; ' + (aunConSesion ? 'con cuenta, igual: es la de todos' : 'con cuenta, siempre la de cada uno'),
+        sin === 1 && t1 === t2 && a.headers.get('cache-control') === 'no-store' && (aunConSesion ? mia[0] === t1 && van.length === 1
+          : van.length === 3 && mia[0] !== t1 && van.slice(1).every((x) => x.h.get('x-lg-ses') === SES)), JSON.stringify([sin, van.length]));
+    }
+    // un permiso de Discord adentro del cuerpo es de alguien: no va por el borde
+    globalThis.caches = { default: cacheFalso() };
+    van = [];
+    for (let i = 0; i < 2; i++) await pide('/api/avisos/sorteo', { b: '{"token":"abcdefghijklmnop"}' });
+    ok('🙈 … y con un permiso en el cuerpo, tampoco', van.length === 2);
+    const nav = async (ruta) => (await pide(ruta)).headers.get('cache-control');
+    ok('🗃️ el navegador guarda más lo que casi no cambia, y lo en vivo y lo que cambia con un toque sigue en 20 s',
+      await nav('/api/avisos/clave') === 'public, max-age=3600' && await nav('/api/avisos/niveles') === 'public, max-age=120'
+      && await nav('/api/avisos/vivo') === 'public, max-age=20' && await nav('/api/avisos/pases') === 'public, max-age=20' && await nav('/api/avisos/crews') === 'public, max-age=20');
+  } finally { globalThis.fetch = f0; globalThis.caches = c0; }
 }
 
 console.log('\nLAS CARAS DE FUERA DE LA TABLA, APARTE DEL LOBBY\n');
