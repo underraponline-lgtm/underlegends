@@ -299,6 +299,127 @@
     }
    ],
    "sv": "SR"
+  },
+  "1586518789485367502": {
+   "dia": "2026-12-26",
+   "h": [
+    {
+     "a": "Marcos",
+     "de": "host",
+     "l": [
+      "Lalox",
+      "Marcos"
+     ],
+     "min": 12.1,
+     "r": "Cuartos",
+     "seg": 0.52,
+     "t": "gano"
+    },
+    {
+     "a": "DarnBless",
+     "de": "host",
+     "l": [
+      "DarnBless",
+      "Xplicit"
+     ],
+     "min": 17.7,
+     "r": "Cuartos",
+     "seg": 0.77,
+     "t": "gano"
+    },
+    {
+     "a": "Keider",
+     "de": "host",
+     "l": [
+      "Keider",
+      "NC"
+     ],
+     "min": 22.5,
+     "r": "Cuartos",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "a": "Ariaxer",
+     "de": "host",
+     "l": [
+      "Ariaxer",
+      "nueve7"
+     ],
+     "min": 34.5,
+     "r": "Cuartos",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "aid": "1493416945037611140",
+     "de": "host",
+     "min": 56.3,
+     "seg": 0.62,
+     "t": "cupo"
+    },
+    {
+     "a": "EIDP",
+     "de": "host",
+     "l": [
+      "DarnBless",
+      "EIDP"
+     ],
+     "min": 79.7,
+     "r": "Cuartos",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "a": "Deuxs",
+     "de": "host",
+     "l": [
+      "Lalox",
+      "Deuxs"
+     ],
+     "min": 90.6,
+     "r": "Semifinales",
+     "seg": 0.57,
+     "t": "gano"
+    },
+    {
+     "a": "Lalox",
+     "de": "host",
+     "l": [
+      "Lalox",
+      "Deuxs"
+     ],
+     "min": 91.3,
+     "r": "Semifinales",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "a": "EIDP",
+     "de": "host",
+     "l": [
+      "Soulb",
+      "EIDP"
+     ],
+     "min": 99.0,
+     "r": "Semifinales",
+     "seg": 0.87,
+     "t": "gano"
+    },
+    {
+     "a": "EIDP",
+     "de": "host",
+     "l": [
+      "EIDP",
+      "Lalox"
+     ],
+     "min": 108.7,
+     "r": "Final",
+     "seg": 0.77,
+     "t": "gano"
+    }
+   ],
+   "sv": "FFA"
   }
  },
  "vistas": [
@@ -307,6 +428,7 @@
   "2026-12-26-79add34f87",
   "2026-12-26-ccbd95a43b",
   "2026-12-26-db37da9dd2",
-  "2026-12-26-f28dd94523"
+  "2026-12-26-f28dd94523",
+  "2026-12-27-11a36603db"
  ]
 }

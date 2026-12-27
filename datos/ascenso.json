@@ -1,6 +1,6 @@
 {
  "_leeme": "El ranking de ascenso de cada servidor, al día (bot/ascenso.py): su tabla oficial más lo que vino después, con sus reglas (datos/ascenso_reglas.json). `filas`: [nombre, cc, pts, lo sumado, raw]. `pendiente`: lo que no se sabe y no suma (las preguntas de Dlx a cada servidor).",
- "t": "2026-12-27T03:11:44Z",
+ "t": "2026-12-27T03:33:42Z",
  "sv": {
   "SR": {
    "filas": [
@@ -720,18 +720,18 @@
      "OKAM"
     ],
     [
+     "Nacioenmilan",
+     "it",
+     1610,
+     1310,
+     "Deuxs"
+    ],
+    [
      "Ax",
      "ve",
      1510,
      300,
      "Xubaru"
-    ],
-    [
-     "Nacioenmilan",
-     "it",
-     1500,
-     1200,
-     "Deuxs"
     ],
     [
      "Yo mc",
@@ -1721,6 +1721,13 @@
      "Xervoe"
     ],
     [
+     "Soulb",
+     "cl",
+     110,
+     110,
+     "Soulb"
+    ],
+    [
      "Jahno Melomaníaco",
      "ar",
      90,
@@ -2422,6 +2429,16 @@
        "Lalox",
        "Subcampeón",
        150
+      ],
+      [
+       "Soulb",
+       "Tercero",
+       110
+      ],
+      [
+       "Deuxs",
+       "Tercero",
+       110
       ]
      ],
      "fuera": []
