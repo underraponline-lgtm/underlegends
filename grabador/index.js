@@ -1632,6 +1632,7 @@ client.once(Events.ClientReady, async () => {
   if (E.CHECK_INSC !== '0' && (RECIBIDOR || PRESENTATE)) {
     check = new CheckInscripciones({ client, token: E.DISCORD_TOKEN, anotar, vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN) });
     client.on(Events.MessageCreate, (m) => { check.recibir(m); });
+    client.on(Events.MessageUpdate, (antes, m) => { check.editado(antes, m).catch(() => {}); });
     check.arrancar();
     anotar('✅ check de inscripciones: listo, manda datos/check_insc.json (CHECK_INSC=0 lo saca)');
   }

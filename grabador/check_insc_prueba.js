@@ -187,6 +187,20 @@ ok(/primera vez.*vuelve.*suplente/.test(JSON.stringify(await K.contestar(msj('mi
 VISTOS = null; K = await nueva(); await K.recibir(msj('Fulano 🇵🇪', OTRO)); ok(que() === '/1', 'si falta uno de los archivos: el sello sigue, y no se marca a nadie de nuevo', que());
 VISTOS = { vistos: {} }; cfg = SI; pedidos = [];
 
+console.log('\nlo que faltaba en Cypherhood, el 26/12\n');
+ok(C.leer('SEYOO! 🇨🇴') && C.leer('SEYOO! 🇨🇴')[0].n === 'seyoo' && C.leer('SEYOO!🇨🇴'), 'un AKA que termina en «!», con su bandera');
+ok(['Grande! 🇦🇷', 'VAMOS! 🇦🇷', 'SEYOO!', 'ARRIBA CHILE! 🇨🇱', '¡Hola! 🇨🇴'].every((t) => !C.leer(t)), 'y un grito con bandera no es alguien anotándose');
+K = await nueva(); pedidos = [];
+{
+  const hace = (ms, x = {}) => msj('Rayana 🇦🇷', ANA, { createdTimestamp: K.ahora() - ms, ...x }), viejo = { content: 'rayana' };
+  const con = (r) => ({ reactions: { cache: new Map([['x', r]]) } });
+  ok(await K.editado(viejo, hace(60000)) === 'animado', 'se anotó mal y lo corrigió: el sello sale igual');
+  pedidos = [];
+  const no = [await K.editado({ content: 'Rayana 🇦🇷' }, hace(60000)), await K.editado(viejo, hace(7 * 3600000)),
+    await K.editado(viejo, hace(60000, con({ me: true, emoji: { name: 'ul_verificado' } }))), await K.editado(viejo, hace(60000, con({ me: false, emoji: { name: '❌' } })))];
+  ok(no.every((x) => x === '') && !pedidos.length, 'sin cambio de texto, muy viejo, ya sellado o con la ❌ del staff: nada', no.join());
+}
+
 cfg = { ...SI, prendida: false }; K = await nueva();
 ok(await K.recibir(msj('Rayana 🇦🇷', ANA)) === '' && !pedidos.length && await K.contestar(msj('mi check', ANA)) === null, 'apagado: ni una llamada a Discord, ni una respuesta');
 cfg = SI;

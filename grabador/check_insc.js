@@ -58,6 +58,7 @@ export const REVISAR_CADA = 5 * MIN;        // los del sello quieto: ¿ya se ver
 export const PREMIUM_CADA = 10 * MIN;       // cuánto vale lo que contestó el Worker de una cuenta
 export const REVISAR_TOPE = 40;             // cuentas que se le preguntan a Discord por vuelta
 export const VIGENTE = 48 * HORA;           // una inscripción más vieja que esto ya es de un evento que pasó
+export const EDITA_HASTA = 6 * HORA;        // una inscripción corregida después de esto ya no se mira
 export const POR_MINUTO = 20;
 export const POR_HORA = 200;
 export const POR_PERSONA = 6;               // por hora: el que anota a todo un equipo entra; el que spamea, no
@@ -91,6 +92,7 @@ const CHARLA = new Set(('vamos vamo viva arriba aguante dale suerte gracias hola
   + 'llave llaves ronda final semifinal campeon gana gano perdio evento compe hoy manana minutos hora horas pm am regla reglas reserva '
   + 'sacame saca sacar bajame baja bajen borra me no ya si solo todos alguien necesito busco dupla duplas equipo equipos ola fecha last ok gg').split(' '));
 const PREFIJO = /^(?:\W*\d{1,2}\s*[.)\-:]\s*|\s*(?:suplente|reserva|aka|me anoto|anotame|me inscribo|inscribeme)\b\s*[:\-]?\s*)+/i;
+const AKA_CON_EXCLAMA = /^([\p{L}\p{N}_.-]{3,20})!\s*((?:[\u{1F1E6}-\u{1F1FF}]{2}\s*)+)$/u;
 const PARA_OTRO = /pidi[oó]|amig|\bpor (?:el|ella)\b|de parte/i;
 const SEPARA = /\s*(?:\+|&|,|\/|\n)\s*|\s+(?:y|e|x|vs)\s+/i;   // con espacio alrededor: «O.E.P» es uno solo
 const ENTRE_BANDERAS = /(?:[\u{1F1E6}-\u{1F1FF}]{2}\s*)+(?=[^\s\u{1F1E6}-\u{1F1FF}])/u;
@@ -115,6 +117,9 @@ export function marca(texto) {
  */
 export function leer(texto, conoce = () => false, respuesta = false) {
   let t = String(texto || '').trim();
+  // «SEYOO! 🇨🇴» (Cypherhood, 26/12/2026): un AKA solo que termina en «!», con su bandera. En mayúsculas o de la Lista: «grande! 🇦🇷» no
+  const e = t.match(AKA_CON_EXCLAMA);
+  if (e && (conoce(norm(e[1])) || (/\p{Lu}/u.test(e[1]) && e[1] === e[1].toUpperCase()))) t = e[1] + ' ' + e[2];
   if (!t || t.length > 90 || /[?¿!¡]|@everyone|@here|<@&|<#|https?:|^[#>]/.test(t) || marca(t)) return null;
   const paraOtro = (t.match(/\([^)]*\)?/g) || []).some((x) => PARA_OTRO.test(x));
   t = t.replace(/\([^)]*\)?/g, ' ').replace(EMOJI_P, ' ').trim();
@@ -418,6 +423,18 @@ export class CheckInscripciones {
     const t = this.cola.then(() => this.mirar(m)).catch((e) => { this.falla(e); return ''; });
     this.cola = t;
     return t;
+  }
+
+  /**
+   * ✏️ Un mensaje que se editó. Muchos se anotan mal y lo corrigen ahí mismo («EPIK» → «ERIKDANIEL🇦🇷», Cypherhood, 26/12/2026), y el
+   * sello sólo miraba lo recién escrito. Sólo si cambió el texto, es de hace poco y no lleva ya un sello nuestro ni una ❌ del staff.
+   */
+  editado(antes, m) {
+    if (!m || !m.author || m.author.bot || (antes && !antes.partial && antes.content === m.content)) return Promise.resolve('');
+    if (!(this.ahora() - Number(m.createdTimestamp || 0) < EDITA_HASTA) || this.pend.has(String(m.id))) return Promise.resolve('');
+    const rs = m.reactions && m.reactions.cache ? [...m.reactions.cache.values()] : [];
+    if (rs.some((r) => r.me || (r.emoji && r.emoji.name === '❌'))) return Promise.resolve('');
+    return this.recibir(m);
   }
 
   async mirar(m) {
