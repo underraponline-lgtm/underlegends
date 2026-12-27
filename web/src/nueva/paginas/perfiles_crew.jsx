@@ -95,7 +95,15 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
   const D = useCrewDatos(liga, gente.map((f) => f.k), perf);
 
   // los ajustes de la crew (`crew/<id>/ajustes/<sección>`) son los de hoy, tal cual: la maqueta no trae esa pantalla
-  if (partes[1] === 'ajustes') return <div className="pf-hoy"><AjustesCrew liga={liga} id={id} sec={partes[2] || ''} /></div>;
+  if (partes[1] === 'ajustes') {
+    return (
+      <>
+        {/* la vuelta a la pantalla nueva de quien manda (`crews/manejar`) */}
+        <p className="pf-an" style={{ padding: '18px 0 6px' }}><button type="button" className="pf-lk" onClick={() => ir('crews/manejar')}>Volver a Manejar la crew</button></p>
+        <div className="pf-hoy"><AjustesCrew liga={liga} id={id} sec={partes[2] || ''} /></div>
+      </>
+    );
+  }
   if (!existe) {
     return noEsta
       ? <Vacio titulo="Esa crew no existe" texto="Puede que la hayan cerrado o que el enlace esté mal." boton={{ texto: 'Ver las crews', tono: 'v', onClick: () => ir('crews') }} />

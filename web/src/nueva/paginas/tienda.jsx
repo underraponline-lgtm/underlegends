@@ -10,8 +10,9 @@
 // copió lo mínimo (tienda_util.jsx y tienda_hojas.jsx dicen qué). Los dibujos de las piezas sí son los de hoy
 // (`../../tienda_vista.js`), y el drop se abre con la animación de hoy (`../../drops.jsx`).
 // ⚠️ Comprar siempre pide confirmar y dice cuántos Puntos quedan; lo que ya es tuyo no se vende; Premium va sin precio.
-// ⚠️ Lo que no tiene ruta todavía no se dibuja: salir en las historias pagando, el aviso de la gorra y la combinación de
-// varias piezas a la vez.
+// ⚠️ Lo que no tiene ruta todavía no se dibuja: salir en las historias pagando y el aviso de la gorra.
+// 🧥 TU COMBINACIÓN: cada pieza que tocas y no es tuya queda «probada» en su lugar (una por lugar). El renglón del panel
+// dice cuántas llevas y el total, y abre la ventana que las compra juntas (`comprar-puesto`, como hoy).
 // 🧩 LOS PREMIOS POR SEGUIR LAS REDES los dibuja `../redes_premio.jsx`: su lugar es `LugarRedes`, aquí abajo.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
@@ -26,8 +27,8 @@ import { Boton, Cara, Vacio, escena } from '../piezas.jsx';
 import { RedesPremio, useRedesPremio } from '../redes_premio.jsx';
 import { Catalogo, Llevan, Panel } from './tienda_catalogo.jsx';
 import { Colecciones, ConPremium, Preguntas, Ropa, SeVan, Tambien } from './tienda_abajo.jsx';
-import { HojaAka, HojaComprar, HojaDeshacer, HojaPrecio, HojaPromo, HojaRegalar } from './tienda_hojas.jsx';
-import { Arte, Moneda, Precio, Puertas, W, accionTienda, colorRz, entrar, errorTienda, esGratis, hastaDia, medianocheEste, pl, precioIt, pts, reloj, seVende, sorpresas,
+import { HojaAka, HojaCombo, HojaComprar, HojaDeshacer, HojaPrecio, HojaPromo, HojaRegalar } from './tienda_hojas.jsx';
+import { Arte, Moneda, Precio, Puertas, W, accionTienda, colorRz, entrar, errorTienda, esGratis, hastaDia, medianocheEste, pl, precioIt, pts, reloj, seCombina, seVende, sorpresas, totalCombo,
   useArte, useFotosVivas, useSegundo, useTienda } from './tienda_util.jsx';
 import { tagPropio } from './cuenta_util.jsx';
 
@@ -97,6 +98,7 @@ export default function Tienda({ liga, ir }) {
   const [abriendo, setAbriendo] = useState(null);
   const [dropVa, setDropVa] = useState(false);
   const [conTag, setConTag] = useState(false);
+  const [prob, setProb] = useState({});      // tu combinación: { lugar: pieza que te estás probando }
   useEffect(() => { document.title = 'Tienda · Under Legends'; }, []);
   useEffect(() => { let vivo = true; if (dc) tagPropio().then((j) => { if (vivo && j && j.on) setConTag(true); }); return () => { vivo = false; }; }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -134,8 +136,12 @@ export default function Tienda({ liga, ir }) {
   const meta = yo.deseos.filter((id) => cat.piezas[id] && !tengo.has(id))[0] || '';
   const precioMeta = meta ? precioIt(S, meta) : 0;
 
+  // la combinación: sólo lo que hoy se puede comprar y todavía no es tuyo
+  const comboIds = Object.keys(prob).map((r) => prob[r]).filter((id) => seCombina(S, id, ahora, tengo));
+  const combo = S.anon ? null : { n: comboIds.length, total: totalCombo(S, comboIds, tengo).total };
   const elegir = (id, bajar) => {
     setSel(id); setAviso('');
+    if (seCombina(S, id, Date.now(), tengo)) setProb((m) => Object.assign({}, m, { [ranuraDe(cat.piezas[id])]: id }));
     if (bajar) { const el = raiz.current && raiz.current.querySelector('#td-catalogo'); if (el && W.innerWidth > 740) el.scrollIntoView({ block: 'start' }); }
   };
   const despues = (j, ok) => { if (ok || (j && j.error === 'saldo')) pedir(); };
@@ -148,6 +154,7 @@ export default function Tienda({ liga, ir }) {
     if (que === 'comprar-col') { setHoja({ tipo: 'comprar', que: { tipo: 'col', id } }); return; }
     if (que === 'regalar') { setHoja({ tipo: 'regalar', que: { tipo: 'pieza', id } }); return; }
     if (que === 'deshacer') { setHoja({ tipo: 'deshacer', id }); return; }
+    if (que === 'combo') { setHoja({ tipo: 'combo' }); return; }
     if (ocupado) return;
     const p = cat.piezas[id];
     setOcupado(id);
@@ -235,7 +242,7 @@ export default function Tienda({ liga, ir }) {
         </div>
       </div></section>
 
-      <Catalogo S={S} X={X} sel={elegida} elegir={elegir} hacer={hacer} ocupado={ocupado} llevan={llevan} />
+      <Catalogo S={S} X={X} sel={elegida} elegir={elegir} hacer={hacer} ocupado={ocupado} llevan={llevan} combo={combo} />
       <Llevan liga={liga} S={S} X={X} pub={pub} elegir={elegir} hacer={hacer} />
       <Colecciones S={S} X={X} elegir={elegir} hacer={hacer} />
       <SeVan liga={liga} S={S} X={X} elegir={elegir} hacer={hacer} />
@@ -245,6 +252,8 @@ export default function Tienda({ liga, ir }) {
       <Preguntas lista={FAQ} />
 
       <HojaComprar S={S} X={X} que={hoja && hoja.tipo === 'comprar' ? hoja.que : null} alCerrar={() => setHoja(null)} alHacer={alComprar} />
+      <HojaCombo S={S} X={X} ids={comboIds} abierta={!!(hoja && hoja.tipo === 'combo')} alCerrar={() => setHoja(null)} quitar={(id) => setProb((m) => { const o = {}; Object.keys(m).forEach((r) => { if (m[r] !== id) o[r] = m[r]; }); return o; })}
+        alHacer={(j, ok) => { if (ok) setProb({}); despues(j, ok); }} />
       <HojaRegalar liga={liga} S={S} X={X} que={hoja && hoja.tipo === 'regalar' ? hoja.que : null} alCerrar={() => setHoja(null)} alHacer={despues} />
       <HojaDeshacer S={S} X={X} id={hoja && hoja.tipo === 'deshacer' ? hoja.id : ''} alCerrar={() => setHoja(null)} alHacer={despues} />
       <HojaPrecio liga={liga} dc={dc} abierta={!!(hoja && hoja.tipo === 'precio')} alCerrar={() => setHoja(null)} />

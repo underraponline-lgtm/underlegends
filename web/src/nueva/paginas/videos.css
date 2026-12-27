@@ -234,6 +234,20 @@
 .vd-ss b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:800;font-size:17px;line-height:1.25}
 .vd-ss small{display:block;font-size:16px;line-height:1.3;color:#c9c9cf;margin-top:3px}
 
+/* «¿Quién ganó?»: el alto no cambia al votar ni al fallar */
+.vd-qg{background:var(--b);color:#111;padding:20px 20px 10px;margin-bottom:28px}
+.nv-hoja .vd-qg h3{font-size:24px;font-weight:900;font-stretch:125%;margin:0 0 4px;line-height:1.15;color:#111}
+.vd-qg p{margin:0 0 12px;line-height:1.35;min-height:2.7em}
+.vd-qg ul{display:grid;gap:8px}
+.vd-qg li button{width:100%;min-height:58px;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;border:3px solid #111;color:#111;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:27px;line-height:1;overflow-wrap:anywhere}
+.vd-qg li small{font:800 16px/1.15 Archivo,sans-serif;text-transform:none;font-stretch:100%;flex:none;min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.vd-qg li .el{background:#111;color:#fff}
+.vd-qg li button:disabled{opacity:.6;cursor:progress}
+.vd-qp{min-height:48px;display:flex;align-items:center}
+.vd-qg .lk{color:#111;text-decoration-color:var(--m)}
+.vd-ri .vd-qg{margin:18px 0 0;max-width:460px}
+@media(hover:hover){.vd-qg li button:not(.el):not(:disabled):hover{background:#e2e2e2}}
+
 /* ── los cortos seguidos ── */
 .vd-rl{--al:min(calc(100dvh - 36px),1100px);display:grid;grid-template-columns:minmax(0,1fr) calc(var(--al)*.5625) auto minmax(0,.6fr);gap:0 26px;align-items:center;min-height:100dvh;padding:0 clamp(18px,3vw,40px)}
 .vd-rv{height:var(--al);background:#030304}

@@ -18,6 +18,8 @@ import { rutaHash, tenderPuente } from './puente.js';
 import { PAGINAS, ir, leerRuta } from './rutas.js';
 import { LigaCtx, escenasCss } from './piezas.jsx';
 import { Cascara } from './cascara.jsx';
+import { Probando } from './probando.jsx';
+import { AvisoWeb } from './avisoweb.jsx';
 import { anotarSeccion, anotarVisita, estoyAqui, seccionDe } from './medir.js';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -90,7 +92,8 @@ class Aislada extends Component {
 const Cargando = () => <main className="nv-cargando" role="status"><span>Cargando</span><i aria-hidden="true"><i /></i></main>;
 
 const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta', perfiles: 'Perfil', llave: 'Llave', ligas: 'Ligas',
-  comunidad: 'Comunidad', crews: 'Crews', tienda: 'Tienda', videos: 'Videos', socios: 'Servidores' };
+  comunidad: 'Comunidad', crews: 'Crews', tienda: 'Tienda', pase: 'Pase', videos: 'Videos', socios: 'Servidores',
+  entrada: 'Under Legends', guia: 'Guía', sueltas: 'Soporte' };
 
 export default function App() {
   const [D, setD] = useState(() => W.D || null);
@@ -262,6 +265,8 @@ export default function App() {
   return (
     <LigaCtx.Provider value={liga}>
       <div className={'nv' + ax} style={escenasCss(liga)} data-pagina={ruta.nombre || undefined}>
+        <Aislada n="probando" reinicio={reinicio}><Probando dc={yo.dc} ruta={ruta} seccion={seccion} /></Aislada>
+        <Aislada n="avisoweb" reinicio={reinicio}><AvisoWeb dc={yo.dc} /></Aislada>
         <Aislada n="cascara" reinicio={reinicio}>
           <Cascara liga={liga} ruta={ruta} ir={ir} dc={yo.dc}>
             {Pagina ? (

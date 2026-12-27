@@ -11,6 +11,7 @@ import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.js
 import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
+const Equipo = lazy(() => import('./equipo.jsx'));
 
 // ── el menú: cada palabra con sus páginas. Las rutas son las de hoy; una que no existe no se escribe ──
 export const MENU = [
@@ -52,13 +53,14 @@ export const MENU = [
     ['La Tienda', 'tienda', 'Ropa, marcos y fondos'],
     ['Pase Rapero', 'pase', 'Niveles con premio'],
     ['Misiones', 'ranking/misiones', 'Misiones y Tareas, de hoy y de la semana'],
+    ['Drops', 'pase/drops', 'Ábrelos y mira qué te toca'],
     ['Inventario', 'inventario', 'Todo lo que ya es tuyo'],
   ]],
 ];
 // qué palabra del menú queda marcada en cada página
 const DE_MENU = { '': 'Lobby', eventos: 'Eventos', llave: 'Eventos', ligas: 'Eventos', competencias: 'Eventos', pro: 'Eventos', ranking: 'Ranking',
   videos: 'Videos', plazas: 'Plazas', publicaciones: 'Comunidad', comunidad: 'Comunidad', rival: 'Comunidad', crews: 'Comunidad', crew: 'Comunidad', socios: 'Comunidad', sv: 'Comunidad',
-  tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
+  tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', soporte: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
 
 const Lupa = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>;
 const Campana = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 17h14l-1.8-2.6V10a5.2 5.2 0 0 0-10.4 0v4.4zM10 20.5h4" /></svg>;
@@ -236,6 +238,7 @@ function Yo({ liga, dc, ir, cerrar }) {
         <li><button type="button" onClick={() => va('pase')}><b className="gr">Pase Rapero</b><span>Niveles con premio</span></button></li>
         {crew ? <li><button type="button" onClick={() => va('crew/' + encodeURIComponent(crew.clave || crew.crew))}><b className="gr">Tu crew</b><span>Tu gente y su semana</span></button></li> : null}
         <li><button type="button" onClick={() => va('cuenta')}><b className="gr">Ajustes</b><span>Tu nombre, tu país y tus avisos</span></button></li>
+        <Suspense fallback={null}><Equipo dc={dc} va={va} /></Suspense>
       </ul>
       <p className="pie2">
         <button type="button" className="lk" onClick={() => va('guia')}>Ayuda</button>

@@ -88,7 +88,7 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
         <h3 className="gr">Trae a alguien</h3>
         <p>Quien abra el enlace entra sin esperar ni cumplir lo que pides. Cada enlace vence en 7 días.</p>
         <div className="cm-ch" role="group" aria-label="Para cuántas personas sirve">{USOS.map(([n, tx]) => <button key={n} type="button" aria-pressed={usos === n} onClick={() => setUsos(n)}>{tx}</button>)}</div>
-        <div className="cm-bo"><Boton tono="v" chico cargando={va} disabled={x.llena} onClick={() => hacer({ accion: 'link_crear', max: usos }, 'Enlace armado: cópialo y pásaselo.')}>Armar un enlace</Boton></div>
+        <div className="cm-bo"><Boton tono="v" chico cargando={va} disabled={x.llena} onClick={() => hacer({ accion: 'link_crear', max: usos }, 'Enlace armado: cópialo y pásaselo.')}>Armar un enlace</Boton><button type="button" className="lk" onClick={() => ir('crew/' + encodeURIComponent(c.id) + '/ajustes/invitar')}>Buscar por nombre</button></div>
         {links.map((l) => (
           <div key={l.cod} className="cm-lk">
             <span>{linkCrew(c.id, l.cod).replace(/^https:\/\//, '')}</span>
@@ -233,6 +233,8 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
         <div className="cm-aj">
           <div className="li" role="group" aria-label="Qué quieres cambiar">
             {TABS.map(([k, tx]) => <button key={k} type="button" aria-pressed={k === t} onClick={() => { setTab(k); setMsg(''); setCerrar(false); }}>{tx}{k === 'ped' && pedidos.length ? <i>{pedidos.length}</i> : null}</button>)}
+            {/* lo que esta pantalla todavía no trae (consejos, permisos, subir un logo, lo que pasó, salir) sigue en los ajustes de siempre */}
+            <button type="button" onClick={() => ir('crew/' + encodeURIComponent(c.id) + '/ajustes')}>Más ajustes</button>
           </div>
           <div className="pn" id="cmap" aria-live="polite">
             {panel}

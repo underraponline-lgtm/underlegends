@@ -9,7 +9,8 @@
 // `useReproductor()` de web/src/reels.jsx, copiado, porque allá no está exportado.
 import { useEffect, useRef, useState } from 'react';
 import { Cara, Escudo, Hoja } from '../piezas.jsx';
-import { siglaDe } from '../../liga.js';
+import { quienMira, siglaDe } from '../../liga.js';
+import { entrar } from './cuenta_util.jsx';
 import { callar } from './eventos_grabaciones.jsx';
 import { RONDAS, alternarGuardado, dur, enYoutube, fechaTxt, junta, marcarVisto, miniatura, partir, subDe } from './videos_datos.jsx';
 
@@ -183,6 +184,74 @@ function Acciones({ x, guardado }) {
   );
 }
 
+/** ¿Es una batalla de dos, con los dos reconocidos? Sólo ésas se votan */
+export const seVota = (x) => !!x && x.gente.length === 2 && partir(x.t).lados.length === 2 && x.gente[0].k !== x.gente[1].k;
+const claveVoto = (g) => 'liga:' + g.k;
+
+/**
+ * «¿Quién ganó?»: un voto por cuenta (`POST /api/avisos/reels-voto {v, k}`; el mismo lado otra vez lo saca). Cómo van los
+ * votos (`GET /api/avisos/reels-votos?v=`) se ve después de votar, y recién con 20. Nunca se sabe quién votó qué.
+ * El alto está reservado: votar, fallar o ver el resultado no mueve nada. Sin cuenta, el botón lleva a entrar.
+ */
+function QuienGano({ x }) {
+  const vid = x.i;
+  const [V, setV] = useState(null);
+  const [mio, setMio] = useState('');
+  const [est, setEst] = useState('');   // '' | 'va' | 'mal' | 'entrar'
+  const [ult, setUlt] = useState('');
+  useEffect(() => {
+    let vivo = true;
+    setV(null); setMio(''); setEst(''); setUlt('');
+    fetch('/api/avisos/reels-votos?v=' + encodeURIComponent(vid), { headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null)).then((j) => { if (vivo && j) setV(j); }).catch(() => {});
+    return () => { vivo = false; };
+  }, [vid]);
+  const votar = async (k) => {
+    if (est === 'va') return;
+    const dc = quienMira().dc;
+    if (!dc || typeof window.conCuenta !== 'function') { setUlt(k); setEst('entrar'); return; }
+    setUlt(k); setEst('va');
+    let j = null;
+    try { j = await window.conCuenta('/api/avisos/reels-voto', { v: vid, k: mio === k ? '' : k }); } catch (e) { j = null; }
+    if (j && j.status === 401) { setEst('entrar'); return; }
+    // sólo una respuesta buena cuenta: con cualquier otra el voto no se da por hecho
+    if (!j || !j.ok) { setEst('mal'); return; }
+    setMio(j.mio || '');
+    setV({ n: j.n, r: j.r });
+    setEst('');
+  };
+  const n = (V && V.n) || 0;
+  const res = mio && V && V.r ? V.r : null;
+  const dice = est === 'entrar' ? 'Para votar entra con tu cuenta. Es un voto por persona.'
+    : est === 'mal' ? 'No se pudo guardar tu voto. Todavía no cuenta.'
+      : est === 'va' ? 'Guardando tu voto'
+        : mio ? (res ? 'Tu voto quedó. Así van los ' + n + ' votos.' : 'Tu voto quedó. Cómo van los votos se ve cuando haya 20.')
+          : '¿Tú qué dices? Cómo van los votos se ve después de votar.';
+  return (
+    <section className="vd-qg" aria-label="Quién ganó">
+      <h3>¿Quién ganó?</h3>
+      <p role="status">{dice}</p>
+      <ul>
+        {x.gente.map((g) => {
+          const k = claveVoto(g);
+          const pct = res && n ? Math.round(((res[k] || 0) * 100) / n) : null;
+          return (
+            <li key={k}>
+              <button type="button" aria-pressed={mio === k} className={mio === k ? 'el' : ''} disabled={est === 'va'} onClick={() => votar(k)}>
+                <span>{g.n}</span><small>{pct != null ? pct + ' %' : mio === k ? 'Tu voto' : ''}</small>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="vd-qp">
+        {est === 'entrar' ? <button type="button" className="lk" onClick={() => entrar()}>Entrar</button> : null}
+        {est === 'mal' ? <button type="button" className="lk" onClick={() => votar(ult)}>Probar de nuevo</button> : null}
+      </div>
+    </section>
+  );
+}
+
 const meta = (x, ahora) => [RONDAS[x.r], dur(x.seg), fechaTxt(x.f, ahora)].filter(Boolean).join(', ');
 
 /**
@@ -207,8 +276,10 @@ export function VentanaVideo({ v, mios, ahora, alCerrar, abrir, ir }) {
             <Gente x={x} ir={ir} cerrar={alCerrar} />
             <Acciones x={x} guardado={mios.guardados.has(x.i)} />
           </div>
-          {v.cola && v.cola.length ? (
+          {(v.cola && v.cola.length) || seVota(x) ? (
             <div className="vd-de">
+              {seVota(x) ? <QuienGano x={x} /> : null}
+              {v.cola && v.cola.length ? (
               <section className="vd-ss" aria-label="Lo que sigue">
                 <h3>Lo que sigue</h3>
                 <ul>
@@ -222,6 +293,7 @@ export function VentanaVideo({ v, mios, ahora, alCerrar, abrir, ir }) {
                   ))}
                 </ul>
               </section>
+              ) : null}
             </div>
           ) : null}
         </div>
@@ -260,6 +332,7 @@ export function VentanaCortos({ c, mios, ahora, alCerrar, mover, ir }) {
             <p className="vd-ev">{[partir(x.t).gancho, meta(x, ahora)].filter(Boolean).join('. ')}</p>
             <Gente x={x} ir={ir} cerrar={alCerrar} />
             <Acciones x={x} guardado={mios.guardados.has(x.i)} />
+            {seVota(x) ? <QuienGano x={x} /> : null}
           </div>
           <div className="vd-rv">{yt.marco}</div>
           <div className="vd-ud">
