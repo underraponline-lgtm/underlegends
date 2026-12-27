@@ -313,7 +313,7 @@ export function TusMarcos({ liga, dc }) {
       {yo ? (
         <div className="ps-mk-ver">
           {['temporada', 'competitivo', 'servidor', 'pais'].filter((c) => liga.cartaUrl(yo.k, c)).map((c) => (
-            <div key={c} className="ps-mk-c1"><Carta liga={liga} k={yo.k} cual={c} cls="ps-mk-img" abre={false} /></div>
+            <div key={c} className="ps-mk-c1"><Carta liga={liga} k={yo.k} cual={c} cls="ps-mk-img" abre={false} normal /></div>
           ))}
         </div>
       ) : null}

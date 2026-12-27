@@ -13,6 +13,7 @@
 import { createElement, useEffect, useState } from 'react';
 import { usePases } from './pase.js';
 import { usarCss } from './css.js';
+import { esDeCrew } from './ancha.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const LS = 'lg:tienda-uso';
@@ -211,7 +212,8 @@ export function cualDe(src) {
 // `cual`: qué carta es; sin decirlo, se saca de `src`. Lleva el efecto de ESA carta, o ninguno
 // `sv`/`cc`: el servidor y el país de la carta, cuando el lugar los sabe mejor que el perfil (la foto de /card: su ruta)
 export function ConEfecto({ P, src, cual, sinImg, host, sv, cc, children }) {
-  const c = cual || cualDe(src);
+  // 🃏 la tarjeta de su crew ya viene con sus efectos: el de la Temporada no va encima
+  const c = esDeCrew(src) ? '' : cual || cualDe(src);
   const h = c ? molde(P, RANURA_FX[c], 'carta') : '';
   if (!h || !src) return children;
   const hp = Object.assign({}, host || {}, { className: 'ct-host' + (host && host.className ? ' ' + host.className : '') });
@@ -228,7 +230,7 @@ export function ConEfecto({ P, src, cual, sinImg, host, sv, cc, children }) {
 export function CartaFx({ k, src, cual, className, data, ...img }) {
   const P = usePuesto(k);
   const d = data || {};
-  const c = cual || cualDe(src);
+  const c = esDeCrew(src) ? '' : cual || cualDe(src);
   if (!src || !c || !molde(P, RANURA_FX[c], 'carta')) return createElement('img', Object.assign({ alt: '', src, className }, d, img));
   return createElement(ConEfecto, { P, src, cual: c, host: Object.assign({ className }, d) }, createElement('img', Object.assign({ alt: '', src }, img)));
 }

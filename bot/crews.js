@@ -395,6 +395,9 @@ export function crewTablas(sql) {
   // 🃏 `ed`: 1 si muestra la tarjeta de su crew en el lugar de su Temporada. Vive en su lugar en la crew a propósito: al salir
   // o cambiarse la fila se va, y vuelve a verse la normal sin que nadie tenga que limpiar nada
   try { sql.exec('ALTER TABLE crew_miembros ADD COLUMN ed INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ }
+  // 🖼️ la imagen de esa tarjeta (`<clave>/crew.webp` en R2, la sube bot/cartas_crew.py): de qué crew se sacó y con qué versión.
+  // Al salir o cambiarse de crew no hace falta borrarla: vale sólo mientras coincidan (`crewImagenDe()`)
+  sql.exec('CREATE TABLE IF NOT EXISTS crew_img (k TEXT PRIMARY KEY, crew TEXT NOT NULL, sello TEXT NOT NULL, t INTEGER NOT NULL) WITHOUT ROWID');
   // y de qué plazo ya se le avisó a quien manda en la crew (`crewVencer()`): uno por plazo, no uno por hora
   try { sql.exec('ALTER TABLE crews ADD COLUMN pend_aviso INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ }
   sql.exec('CREATE TABLE IF NOT EXISTS crew_inv (crew TEXT NOT NULL, k TEXT NOT NULL, de TEXT NOT NULL, t INTEGER NOT NULL, ' +
@@ -882,6 +885,28 @@ function anotarMeritos(o, xs) {
   return n;
 }
 
+/**
+ * 🖼️ LA VERSIÓN DE LA IMAGEN DE LA TARJETA DE CREW DE `k`, para /card, o `''` (27/12/2026): si la eligió, sigue en la crew de la
+ * que se sacó y esa crew la tiene a la vista. Si una falla, /card vuelve sola a su Temporada. De UNA persona: casi nadie tiene
+ * fila en `crew_img`, y ahí termina.
+ */
+export function crewImagenDe(o, k, ahora = Date.now()) {
+  const i = fila(o, 'SELECT crew, sello FROM crew_img WHERE k = ?', k);
+  if (!i || !fila(o, 'SELECT 1 AS si FROM crew_miembros WHERE k = ? AND crew = ? AND ed = 1', k, i.crew)) return '';
+  const c = crewDe(o, i.crew);
+  return c && c.carta && cartaGente(o, c, ahora).prendida && leerCarta(c.carta) ? i.sello : '';
+}
+/** 🖼️ Lo que subió bot/cartas_crew.py: `{clave: {crew, sello}}`. Devuelve cuántas quedaron anotadas. */
+export function crewImagenes(o, xs) {
+  let n = 0;
+  for (const [k, x] of Object.entries(xs && typeof xs === 'object' && !Array.isArray(xs) ? xs : {}).slice(0, 100)) {
+    if (!k || k.length > 100 || !x || typeof x.crew !== 'string' || !/^[0-9a-f]{10}i?m?$/.test(String(x.sello))) continue;
+    o.sql.exec('INSERT OR REPLACE INTO crew_img (k, crew, sello, t) VALUES (?, ?, ?, ?)', k, x.crew.slice(0, 60), x.sello, Date.now());
+    n++;
+  }
+  return n;
+}
+
 /** Una crew para afuera: sin ningún Discord ID. */
 export function crewPublica(o, c) {
   if (!c) return null;
@@ -891,6 +916,9 @@ export function crewPublica(o, c) {
   try { reps = JSON.parse(c.reps || '[]'); } catch (e) { reps = []; }
   // 🃏 la tarjeta aprobada, como se ve hoy: con su gente (o en su semana de plazo), y sin lo que se apagó al bajar de tier
   const mer = meritosDe(o, c.id), carta = c.carta && cartaGente(o, c, Date.now()).prendida ? leerCarta(c.carta) : null;
+  // 🖼️ y la versión de la imagen de cada quien que la eligió, sólo mientras vale; `imt`, cuándo se sacó (para el que las saca)
+  const ims = carta && gente.some((g) => g.ed) ? filas(o, 'SELECT i.k, i.sello, i.t FROM crew_img i JOIN crew_miembros m ON m.k = i.k ' +
+    'AND m.crew = i.crew WHERE m.crew = ? AND m.ed = 1', c.id) : [];
   return { id: c.id, nombre: c.nombre, sigla: c.sigla, entrada: c.entrada, oficial: !!c.oficial, creada: c.creada,
     // 🪪 el cuarto lugar: hasta cuándo tiene para verificarse (sólo quien no lo está). Sin contar para el ranking ni el
     // tier mientras tanto: `crews_vivas.armar()` y `crews_tiers.de_la_semana()` lo saltean, y acá los representantes
@@ -902,6 +930,7 @@ export function crewPublica(o, c) {
     // y quiénes la muestran en el lugar de su Temporada. Va también con la tarjeta apagada, para poder decirles que vuelve
     // sola; quien la dibuja mira `carta` primero (`edicionDe()` de web/src/crews.js)
     ...(gente.some((g) => g.ed) ? { ed: gente.filter((g) => g.ed).map((g) => g.k) } : {}),
+    ...(ims.length ? { im: Object.fromEntries(ims.map((i) => [i.k, i.sello])), imt: Object.fromEntries(ims.map((i) => [i.k, i.t])) } : {}),
     // 👊 los respetos de esta semana, para la página de la crew: `[de, a, t, bienvenida]`, los más nuevos primero.
     // ⚠️ `semana` cambia sola cada lunes: bot/crews_vivas.py la saca antes de escribir datos/crews_vivas.json, que va al repo
     semana: semanaPublica(o, c.id),

@@ -21751,7 +21751,15 @@ export class Avisos {
    */
   async crewConImagen(d) {
     const a = String(d.accion || '');
-    if (a !== 'crear' && a !== 'logo') return CW.crewAccion(this, d);
+    if (a !== 'crear' && a !== 'logo') {
+      const r = CW.crewAccion(this, d);
+      // 🖼️ eligió la de su crew y todavía no hay imagen: se pide ya, como lo del Inventario, y /card la muestra en minutos
+      if (a === 'carta_usar' && r.usa && !CW.crewImagenDe(this, String(d.de || ''))) {
+        r.redibujo = this.pedirRedibujo(String(d.quien || ''));
+        await this.redibujoYa(r);
+      }
+      return r;
+    }
     const ch = a === 'crear' ? CW.chequeoCrear(this, d) : CW.chequeoLogo(this, d);
     if (ch.error) return ch;
     // 🛡️ el escudo armado (`esc:…`, del catálogo de la Liga: CW.escudoOk) no es una imagen: ni IA ni R2
@@ -24670,8 +24678,11 @@ export class Avisos {
     const vr = this.versionRedibujoDe(kp);
     // 🖼️ y qué cartas tienen su foto con el marco que lleva puesto: /card usa `<carta>-m.webp`
     const mi = this.marcoEnImagenDe(kp, quienes);
-    if (!cp && !vr && !mi) return r.v;
-    try { return JSON.stringify(Object.assign(JSON.parse(r.v), cp ? { cp } : {}, vr ? { vr } : {}, mi ? { mi } : {})); } catch (e) { return r.v; }
+    // 👥 y si eligió la tarjeta de su crew, la versión de su imagen: /card la manda en el lugar de su Temporada
+    let cr = '';
+    try { cr = CW.crewImagenDe(this, kp); } catch (e) { /* su Temporada, como siempre */ }
+    if (!cp && !vr && !mi && !cr) return r.v;
+    try { return JSON.stringify(Object.assign(JSON.parse(r.v), cp ? { cp } : {}, vr ? { vr } : {}, mi ? { mi } : {}, cr ? { cr } : {})); } catch (e) { return r.v; }
   }
 
   /** Varias a la vez, para el ciclo: `{k: v}` de las que están (hasta 200) */
@@ -26822,6 +26833,8 @@ export class Avisos {
         'firma = excluded.firma, cartas = excluded.cartas, t = excluded.t', k, x.firma.slice(0, 80), JSON.stringify(todas), ahora);
       n++;
     }
+    // 👥 y las de crew (`{clave: {crew, sello}}`, de bot/cartas_crew.py)
+    if (d && d.crews) n += CW.crewImagenes(this, d.crews);
     return { ok: true, n };
   }
 

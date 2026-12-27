@@ -115,7 +115,7 @@ function deDonde() {
   if (!t || Date.now() - t.t > 1500 || !t.el) return null;
   const el = t.el;
   const img = el.tagName === 'IMG' ? el : (el.closest && (el.closest('button, a') || el).querySelector && (el.closest('button, a') || el).querySelector('img'));
-  if (!img || !/\/(temporada|competitivo|servidor|pais|liga-[^/.]+)(\.chica)?\.webp/.test(img.currentSrc || img.src || '')) return null;
+  if (!img || !/\/(temporada|competitivo|servidor|pais|crew|liga-[^/.]+)(\.chica)?\.webp/.test(img.currentSrc || img.src || '')) return null;
   const r = img.getBoundingClientRect();
   return r.width > 4 ? r : null;
 }
@@ -286,7 +286,10 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
   // 🖼️ la descarga, con su marco si lo tiene en la imagen (bot/con_marco.py): lo mismo que manda /card
   const conMarco = x && !x.bloq && tipo !== 'liga' && pub && pub.mi && (pub.mi[k] || []).includes(tipo);
   // (sin `url`, nada que bajar: `x.url.replace` reventaba en el render, 18/11/2026)
-  const urlBajar = x && x.url ? (conMarco ? x.url.replace('/' + tipo + '.webp', '/' + tipo + '-m.webp') : x.url) : '';
+  // 👥 la de su crew, la imagen que manda /card (bot/cartas_crew.py): la animada si se mueve. Sin imagen todavía, sin botón
+  const imCrew = deCrew(x) ? liga.imagenDeCrew(k) : '';
+  const urlBajar = deCrew(x) ? (imCrew ? liga.cartaUrl(k, 'temporada').replace('/crew.webp', imCrew.endsWith('m') ? '/crew-m.webp' : '/crew.webp') : '')
+    : x && x.url ? (conMarco ? x.url.replace('/' + tipo + '.webp', '/' + tipo + '-m.webp') : x.url) : '';
   const crew = liga.crewDe ? liga.crewDe(f) : null;
   const sv = f.sv && liga.svs[f.sv];
   const enTabla = !!liga.T[k];
@@ -349,6 +352,8 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
             onClickCapture={(e) => { if (Date.now() - desliz.current < 500) { e.stopPropagation(); e.preventDefault(); } }}>
             {items.length ? items.map((y, j) => {
               const d = j - i, a = Math.abs(d);
+              // 👥 mientras baja el dibujo de la de su crew se ve su imagen, no la Temporada de siempre que después cambia
+              const uy = deCrew(y) && liga.imagenDeCrew(k) ? liga.cartaUrl(k, 'temporada') : y.url;
               return (
                 <div key={y.id} className={'vk-sl' + (a === 0 ? ' vk-cur' : a === 1 ? ' vk-lado' : '')} aria-hidden={a !== 0}
                   style={{ '--d': Math.sign(d) * Math.min(a, 2), '--k': a === 0 ? 1 : a === 1 ? 0.84 : 0.7, opacity: a === 0 ? 1 : a === 1 ? 0.5 : 0, zIndex: 10 - a, pointerEvents: a <= 1 ? undefined : 'none' }}
@@ -356,8 +361,8 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
                   onPointerMove={a === 0 ? gir : undefined} onPointerLeave={a === 0 ? quieto : undefined}>
                   {vistos.current.has(y.id) ? (
                     <div className="vk-gira" ref={a === 0 ? gira : undefined}>
-                      {((im) => (deCrew(y) ? <Suspense fallback={im}><MiCartaCrew liga={liga} k={k} ancho="100%" quieta={a !== 0} /></Suspense> : im))(<ConEfecto P={y.tipo !== 'liga' && !y.bloq ? PT : null} src={y.url}>
-                        <img src={y.url} alt={a === 0 ? 'Tarjeta ' + (y.tipo === 'liga' ? 'de liga ' + y.nom : y.nom) + ' de ' + nombre + (y.bloq ? ', bloqueada' : '') : ''} draggable="false" decoding="async" />
+                      {((im) => (deCrew(y) ? <Suspense fallback={im}><MiCartaCrew liga={liga} k={k} ancho="100%" quieta={a !== 0} /></Suspense> : im))(<ConEfecto P={y.tipo !== 'liga' && !y.bloq ? PT : null} src={uy}>
+                        <img src={uy} alt={a === 0 ? 'Tarjeta ' + (y.tipo === 'liga' ? 'de liga ' + y.nom : y.nom) + ' de ' + nombre + (y.bloq ? ', bloqueada' : '') : ''} draggable="false" decoding="async" />
                       </ConEfecto>)}
                     </div>
                   ) : null}
@@ -390,10 +395,9 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
           {vieja ? <p className="vk-aviso">⏳ Esta tarjeta se está redibujando con los datos de ahora.</p> : null}
           {x && x.mide ? <p className="vk-mide" key={x.id}><b>{x.nom}</b>{' ' + x.mide}</p> : null}
           <div className="vk-acc">
-            {/* la imagen para bajar es la normal: con la de la crew a la vista, bajaría otra tarjeta */}
-            {x && urlBajar && !deCrew(x) ? (
+            {x && urlBajar ? (
               <button type="button" className="vk-bl" disabled={yendo}
-                onClick={() => { setYendo(true); bajar(urlBajar, nombre.replace(/[\\/:*?"<>|]/g, '') + ' - ' + (tipo === 'liga' ? 'Liga ' + x.nom : NOMBRE[tipo] || tipo) + (x.bloq ? ' (bloqueada)' : '') + '.png', () => setYendo(false)); }}>
+                onClick={() => { setYendo(true); bajar(urlBajar, nombre.replace(/[\\/:*?"<>|]/g, '') + ' - ' + (tipo === 'liga' ? 'Liga ' + x.nom : deCrew(x) ? 'De su crew' : NOMBRE[tipo] || tipo) + (x.bloq ? ' (bloqueada)' : '') + '.png', () => setYendo(false)); }}>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
                 {yendo ? 'Bajando…' : 'Descargar'}
               </button>

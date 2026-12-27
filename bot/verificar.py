@@ -470,6 +470,12 @@ def main():
         print('  %d carta(s) de liga (<k>/liga-<id>.webp), %.1f MB: van aparte de cartas_r2.json y no se cuentan acá'
               % (len(liga), sum(int(o['size']) for o in liga) / 1024 ** 2))
     todos = [o for o in todos if not ('/liga-' in o['key'] and o['key'].endswith('.webp'))]
+    # 👥 y la Temporada en la edición de su crew (27/12/2026, bot/cartas_crew.py): tampoco está en `cartas_r2.json`
+    crew = [o for o in todos if o['key'].endswith(('/crew.webp', '/crew-m.webp'))]
+    if crew:
+        print('  %d imagen(es) de tarjetas de crew (<k>/crew.webp), %.1f MB: van aparte de cartas_r2.json y no se cuentan acá'
+              % (len(crew), sum(int(o['size']) for o in crew) / 1024 ** 2))
+    todos = [o for o in todos if not o['key'].endswith(('/crew.webp', '/crew-m.webp'))]
     resto = [o for o in todos if not o['key'].startswith('fotos/')]
     objs = [o for o in resto if o['key'].endswith('.webp')]
     viejos = [o for o in resto if not o['key'].endswith('.webp')]

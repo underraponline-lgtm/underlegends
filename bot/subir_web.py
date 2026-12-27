@@ -906,6 +906,8 @@ def armar():
         'crews': _crews(),
         # 🏆 los tiers de las crews (19/10/2026, `bot/crews_tiers.py`): las reglas, y de cada una su tier y su semana
         'crews_tiers': _crews_tiers(),
+        # 🃏 la versión de la imagen de la tarjeta de crew de quien la eligió (bot/cartas_crew.py), para las listas de la página
+        'crews_im': {k: v for c in (_json('datos', 'crews_vivas.json') or {}).get('crews') or [] for k, v in (c.get('im') or {}).items()} or None,
         # 🏷️ el TAG que hoy muestra cada carta de cada uno, para «los tuyos» del catálogo de la Guía (`sheet/catalogo_tags.py`).
         # ⚠️ NO VIAJA EN EL LOBBY: `main()` lo sube aparte, a `web:tags` (`/api/tags`), y la Guía lo pide al abrirse. En
         # el lobby lo pasaba de su tope (49,2 KB comprimido contra 50)

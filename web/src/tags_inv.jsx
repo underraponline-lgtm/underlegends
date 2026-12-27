@@ -612,7 +612,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
         <p className="ves-falta">{CAND}<span>Brillos y animaciones para tu carta, en la página y en Discord. Se compran en la Tienda.</span></p></div></div>;
     }
     // «Sin efecto» primero (como «Automático» en los TAG), después los tuyos y los que te faltan, del más barato al más caro
-    const src = liga.cartaUrl(k, carta) || '';
+    const src = liga.cartaUrl(k, carta, false, true) || '';
     const orden = efCarta.slice().sort(([a, pa], [b, pb]) => (efMio(b) - efMio(a)) || (precioEf(pa) - precioEf(pb)));
     return (
       <>
@@ -870,7 +870,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
                 <div className="vc-mazo" role="tablist" aria-label="Qué carta vistes">
                   {cartas.map(([c, n]) => (
                     <button key={c} type="button" role="tab" aria-selected={carta === c} className={'vc-mz' + (carta === c ? ' on' : '')} onClick={() => irA(c)}>
-                      <span className="ves-mi"><Carta liga={liga} k={k} cual={c} cls="ves-mci" abre={false} /></span>
+                      <span className="ves-mi"><Carta liga={liga} k={k} cual={c} cls="ves-mci" abre={false} normal /></span>
                       <small>{n}{principalAhora === c ? ' ★' : ''}</small>
                       {c in bor.tags || (c === 'temporada' && 'edicion' in bor) ? <i className="vc-pt" aria-label="sin guardar" /> : null}
                     </button>
@@ -897,7 +897,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
           const [c, n] = cartas[(iC + d + cartas.length) % cartas.length];
           return (
             <button type="button" className={'vc-lado ' + lado} onClick={() => irA(c)} aria-label={'Tu carta ' + n}>
-              <Carta liga={liga} k={k} cual={c} cls="vc-li" abre={false} />
+              <Carta liga={liga} k={k} cual={c} cls="vc-li" abre={false} normal />
             </button>
           );
         };

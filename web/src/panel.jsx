@@ -1638,7 +1638,7 @@ export function PnTienda({ saldo, dc, cuadro = false, liga = null }) {
     const yo = liga && liga.yo;
     const crudo = yo ? limpio(yo.n) : 'Tú';
     const caraU = (yo && liga.avUrl && liga.avUrl(yo.k, 256)) || inicialChica(crudo);
-    const cartaU = (yo && liga.cartaUrl && liga.cartaUrl(yo.k, 'temporada')) || CARTA_CHICA;
+    const cartaU = (yo && liga.cartaUrl && liga.cartaUrl(yo.k, 'temporada', false, true)) || CARTA_CHICA;
     const X = { foto: escH(caraU), carta: escH(cartaU), cartaU, n: escH(crudo), crudo };
     return (
       <a className="pn-cu pn-ti2 pn-ti3" href="#/tienda">

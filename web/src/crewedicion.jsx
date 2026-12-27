@@ -5,13 +5,15 @@
 // y sólo lo baja quien está en una crew con tarjeta.
 import { useMemo } from 'react';
 import { CartaCrew, cifrasCrew, cifrasSuyas } from './crewcarta.jsx';
+import { SEIS } from '../../bot/crew_carta.js';
 import { armarCrews, ptsSemana, useCrews } from './crews.js';
 
 /** La foto de una escena de la tarjeta (`ESCENAS` de bot/crew_carta.js). */
 export const fotoEscena = (cual) => '/escenas/crew/' + cual + '.webp';
 
-/** La tarjeta de `k` en la edición de su crew, a `ancho` (px o '100%'). `null` si su crew no la tiene a la vista. */
-export default function MiCartaCrew({ liga, k, ancho, quieta }) {
+/** La tarjeta de `k` en la edición de su crew, a `ancho` (px o '100%'). `null` si su crew no la tiene a la vista. `cara`: de dónde
+ *  sale la foto de cada quien, cuando no es la de la página (la foto para /card: marco_solo.jsx). */
+export default function MiCartaCrew({ liga, k, ancho, quieta, cara }) {
   const { todas } = useCrews('nada');
   const v = useMemo(() => {
     const c = ((todas && todas.crews) || []).find((x) => x.carta && (x.gente || []).some((g) => g[0] === k));
@@ -24,10 +26,14 @@ export default function MiCartaCrew({ liga, k, ancho, quieta }) {
   }, [v, liga]);
   if (!v) return null;
   const T = liga.d.crews_tiers && liga.d.crews_tiers.nombres ? liga.d.crews_tiers : null;
+  // 📸 para quien la fotografía (bot/cartas_crew.py): lo que es suyo —el diseño, su OVR y sus seis— y de qué lado asoman sus estilos
+  const yo = v.filas.find((f) => f.k === k) || {}, seis = cifrasSuyas(v, k, liga);
+  const foto = cara ? { 'data-propio': JSON.stringify([v.c.carta, yo.n, yo.o, yo.ej || 0, SEIS.map((q) => seis[q])]),
+    'data-est': (yo.ej || []).length ? (v.c.carta.estilos === 'izq' ? 'izq' : 'der') : '' } : {};
   return (
-    <span className="cce" style={{ position: 'relative', display: 'block', flex: 'none', width: ancho, aspectRatio: '300 / 438' }}>
+    <span className="cce" {...foto} style={{ position: 'relative', display: 'block', flex: 'none', width: ancho, aspectRatio: '300 / 438' }}>
       <CartaCrew carta={v.c.carta} de={k} v={v} cifras={cifras.crew} suyas={(q) => cifrasSuyas(v, q, liga, cifras.sem.get(q))}
-        cara={(q) => liga.avUrl(q, 512)} foto={fotoEscena} puesto={cifras.rk || undefined}
+        cara={cara || ((q) => liga.avUrl(q, 512))} foto={fotoEscena} puesto={cifras.rk || undefined}
         tier={T ? { nombre: T.nombres[v.tier], color: T.colores[v.tier] } : undefined} quieta={quieta} />
     </span>
   );

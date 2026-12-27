@@ -104,8 +104,8 @@ export function armarX(liga, dc, k, arteP, piezas) {
   const crudo = String(fila.n || (dc && (dc.rapero || dc.n)) || 'Tú');
   const cara = (liga.avUrl && liga.avUrl(k, 1024)) || (dc && dc.av ? 'https://cdn.discordapp.com/avatars/' + dc.av + '.webp?size=1024' : null) || (liga.avNombre ? liga.avNombre(crudo, 1024) : null);
   const ini = inicialSvg(crudo);
-  return { p: arteP, foto: esc(cara && !FOTO_MUERTA.has(cara) ? cara : ini), ini: esc(ini), carta: esc((k && liga.cartaUrl && liga.cartaUrl(k, 'temporada')) || CARTA_MUESTRA), cartaIni: esc(CARTA_MUESTRA), n: esc(crudo), crudo,
-    cartas: Object.fromEntries(Object.keys(RANURA_FX).map((c) => [c, esc((k && liga.cartaUrl && liga.cartaUrl(k, c)) || CARTA_MUESTRA)])),
+  return { p: arteP, foto: esc(cara && !FOTO_MUERTA.has(cara) ? cara : ini), ini: esc(ini), carta: esc((k && liga.cartaUrl && liga.cartaUrl(k, 'temporada', false, true)) || CARTA_MUESTRA), cartaIni: esc(CARTA_MUESTRA), n: esc(crudo), crudo,
+    cartas: Object.fromEntries(Object.keys(RANURA_FX).map((c) => [c, esc((k && liga.cartaUrl && liga.cartaUrl(k, c, false, true)) || CARTA_MUESTRA)])),
     fx: Object.fromEntries(Object.entries(piezas || {}).filter(([, p]) => p && p.c === 'carta').map(([id, p]) => [id, cartaDeFx(p)])),
     vfx: k ? datosFxTexto(k) : null };
 }

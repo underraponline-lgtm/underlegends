@@ -377,15 +377,27 @@ export class Liga {
     if (nn && !this.N[nn]) this.XN[nn] = f;
     this.qM = null;
   }
-  cartaUrl(k, cual, chica = false) {
+  // 👥 `normal`: su Temporada de siempre aunque haya elegido la de su crew, para donde se le pone algo encima o se la compara
+  // (el marco del Pase, un efecto de la Tienda, el Inventario)
+  cartaUrl(k, cual, chica = false, normal = false) {
     const f = this.persona(k);
     if (!f || !(f.c || []).includes(cual)) return null;
+    const cr = cual === 'temporada' && !normal ? this.imagenDeCrew(k) : '';
+    if (cr) return this.d.r2 + '/' + k + '/crew' + (chica ? '.chica' : '') + '.webp?v=' + cr;
     const i = (this.d.cartas || []).indexOf(cual);
     const v = typeof f.cv === 'string' && i >= 0 ? f.cv.split('.')[i] : '';
     // ⚡ con la versión de su redibujo a pedido, si la hay: la imagen nueva y no la del caché
     const vr = versionRedibujo(k);
     const q = [v ? 'v=' + v : '', vr ? 'r=' + vr : ''].filter(Boolean).join('&');
     return this.d.r2 + '/' + k + '/' + cual + (chica ? '.chica' : '') + '.webp' + (q ? '?' + q : '');
+  }
+  // 👥 LA VERSIÓN DE LA IMAGEN DE SU TARJETA DE CREW, si la eligió y su crew la tiene a la vista; si no, '' (27/12/2026). `im` la
+  // arma el objeto (`crewPublica()` de bot/crews.js), sólo con las que valen: la lista en vivo si la página la pidió, y si no la
+  // del ciclo (`crews_im`). La animada, para bajarla, es `/crew-m.webp` y su versión lleva una `m`
+  imagenDeCrew(k) {
+    const V = typeof window !== 'undefined' ? window.CREWS_VIVAS : null;
+    if (V && Array.isArray(V.crews)) { const c = V.crews.find((y) => y.im && y.im[k]); return c ? c.im[k] : ''; }
+    return (this.d.crews_im || {})[k] || '';
   }
   // 🃏 QUÉ CARTA REPRESENTA A CADA UNO, SEGÚN DÓNDE (Dlx, 18/10/2026: «según dónde»). En algo de un servidor —su llave,
   // su página, sus eventos— la de Servidor, si es la de ESE servidor; en lo competitivo (`comp`), la Competitiva; en lo

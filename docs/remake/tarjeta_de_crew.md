@@ -115,9 +115,21 @@ y no se pierden al bajar. La cinta es de todas.
 
 ## Lo que falta
 
-La imagen WebP de cada una, a R2 y con su sello. Hasta entonces `/card`, las listas y «Descargar» usan la normal (en el visor, con la de
-la crew a la vista, «Descargar» no sale). La foto en vivo es la de Discord de hoy; la imagen tiene que llevar la congelada de la temporada,
-como las otras cartas. En una lista larga, `quieta` apaga los efectos.
+Las imágenes que arma Python con varias tarjetas juntas (los afiches y el versus) siguen con la Temporada normal.
+
+## La imagen de cada una (27/12/2026)
+
+`bot/cartas_crew.py` le saca la foto a la misma pieza de la página (`#/marco/<clave>/crew/-/-`), con la foto congelada de la temporada.
+Corre en el ciclo y en el redibujo a pedido, que sale solo cuando alguien elige «De mi crew».
+
+- **Qué sube**: `<clave>/crew.webp`, su chica, y `<clave>/crew-m.webp` si tiene efectos. Mide 900 × 1314, o 990 × 1314 si lleva estilos.
+- **Cuándo la rehace**: si cambió lo de esa persona o el diseño, en la corrida siguiente; si sólo se movió lo de los demás (el puesto de la
+  crew, un compañero), a las 12 horas. Una corrida saca fotos por 8 minutos como mucho y sigue en la próxima.
+- **Dónde sale**: `/card` (la animada si se mueve), las listas, el perfil, el visor y «Descargar». Sin imagen todavía, la Temporada normal.
+- **Quién sabe si vale**: el objeto (`crewImagenDe()` de `bot/crews.js`). Si la persona vuelve a «Normal», sale de la crew o la tarjeta se
+  apaga, `/card` vuelve a la normal al instante.
+- En la página, para pedir la que toca se usa siempre `liga.cartaUrl(k, 'temporada')`: ya devuelve la de crew si es la que eligió. Donde se
+  tenga que ver la normal (Inventario, Tienda, Pase), `cartaUrl(k, 'temporada', chica, true)` o `<Carta normal>`.
 
 ## Las tres que dibujó el remake (27/12/2026)
 
@@ -154,6 +166,6 @@ Si una forma no deja lugar para el nombre de costado, `acomodar()` lo acuesta.
   `EST_LADO`, atados a `comun/estilos_juego.py` por la prueba). Son de cada rapero: el Líder sólo elige de qué lado van, y quien no
   eligió ninguno no los lleva. Toman los colores de la tarjeta; el nivel se lee igual que en las otras.
 - ⚠️ **Sobresalen unos 22 px**: la tarjeta se dibuja con `overflow: visible`, y lo que la contenga no puede cortarla. Dos tarjetas
-  juntas se comparan por el cuerpo (300 × 438). La imagen WebP va a salir de 330 de ancho, como la Temporada con estilos.
+  juntas se comparan por el cuerpo (300 × 438). La imagen sale de 330 de ancho, como la Temporada con estilos.
 - **Los datos**: `rch`, `caz` y `czd` ya venían en cada fila del lobby. Se suman `mic` (cuántas misiones cumplió; `mis` son los puntos)
   y `ej` (`[[estilo, nivel], …]`), sólo de quien está en una crew: `_de_crew()` de `bot/subir_web.py`.

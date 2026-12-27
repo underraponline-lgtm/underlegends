@@ -210,6 +210,13 @@ JS_CAJA = """() => {
           img = { left: img.left, top: img.top + (img.height - al) / 2, width: img.width, height: al };
         }
         const M = 60;
+        // 🃏 la tarjeta de crew (`data-justo="izquierda,derecha"`): el cuerpo exacto y lo que asoman sus estilos, nada de aire.
+        // Así su imagen mide lo mismo que una Temporada con estilos (web/src/ancha.js)
+        if (ms.dataset.justo) {
+          const [iz, de] = ms.dataset.justo.split(',').map(Number);
+          return { x: img.left - iz, y: img.top, width: img.width + iz + de, height: img.height, prop: img.height / img.width,
+                   carta: [iz, 0, img.width, img.height], justo: 1 };
+        }
         const x = Math.max(0, x0 - M), y = Math.max(0, y0 - M);
         // y dónde está la carta sola dentro de la foto (para `limitar()`)
         return { x, y, width: x1 - x0 + 2 * M, height: y1 - y0 + 2 * M, prop: img.height / img.width,
@@ -624,7 +631,7 @@ def filmar_carta(cine, k, carta, sv, cc, prop, ruta, horno=None):
     quietas = cine.evaluate(JS_QUIETAS) if c2 else []
     if not quietas:
         return 0
-    p2, cj = c2.pop('prop'), c2.pop('carta')
+    p2, cj, justo = c2.pop('prop'), c2.pop('carta'), c2.pop('justo', 0)
     que = cine.evaluate(JS_HORNO_QUE) if horno else None
     if que and (que['img'] or que['bri']):
         try:
@@ -641,7 +648,7 @@ def filmar_carta(cine, k, carta, sv, cc, prop, ruta, horno=None):
     except NoEsIgual as e:
         print('   · %s/%s: no salió idéntica (%s), se filma como antes' % (k, carta, str(e) or 'los píxeles'))
         return filmar_carta(cine, k, carta, sv, cc, prop, ruta)
-    return animada(filmado, prop or p2, ruta, [v * ESCALA_ANIM for v in cj])
+    return animada(filmado, prop or p2, ruta, [v * ESCALA_ANIM for v in cj], justo=justo)
 
 
 #: de cada cuántos cuadros va uno a la muestra, y cuánto más que `PESO_MAX` tiene que dar (salteados pesan más que seguidos,
@@ -666,10 +673,11 @@ def tampoco_entra(antes, chica, pesa, ms, comprimir):
     return pesa * len(comprimir(b, ms, 60)) / float(len(comprimir(a, ms, 60))) > PESO_MAX * 1.03
 
 
-def animada(filmado, prop, ruta, carta=None, aire=6):
+def animada(filmado, prop, ruta, carta=None, aire=6, justo=0):
     """Arma el WebP animado: el mismo recorte para todos los cuadros (lo que se pintó en CUALQUIERA, con `aire`), el aire a
     los costados si queda más alta que la carta (como `recortar()`; los cuadros ya vienen a `ESCALA_ANIM`), y más
-    liviana si pasa de `PESO_MAX`. Devuelve cuántos cuadros quedaron."""
+    liviana si pasa de `PESO_MAX`. `justo`: los cuadros ya vienen recortados y no se les toca el borde. Devuelve cuántos cuadros
+    quedaron."""
     from PIL import Image
     cuadros, ms = filmado
     ims = [Image.open(io.BytesIO(b)).convert('RGBA') for b in cuadros]
@@ -681,6 +689,8 @@ def animada(filmado, prop, ruta, carta=None, aire=6):
     if not caja:
         raise ValueError('la carta no se pintó en ningún cuadro')
     W, H = ims[0].size
+    if justo:
+        caja, prop = (0, 0, W, H), 0
     x0, y0, x1, y1 = max(0, caja[0] - aire), max(0, caja[1] - aire), min(W, caja[2] + aire), min(H, caja[3] + aire)
     x0, x1, ci, cd = limitar(x0, x1, carta)
     w, h = x1 - x0, y1 - y0

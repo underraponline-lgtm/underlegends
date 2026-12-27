@@ -19,6 +19,7 @@
 // ⚠️ LA CARTA NO CAMBIA: el marco es de la página. La de Discord sale igual que siempre.
 import { Fragment, useId, useLayoutEffect, useRef, useState } from 'react';
 import { PAIS } from './liga.js';
+import { esDeCrew } from './ancha.js';
 
 // 🎁 y el EMBAJADOR (17/11/2026), el premio final de los referidos (Dlx: «de cosa final pon algo buenísimo… como un marco
 // especial»): todo lo del Oro —la corona, el brillo, los destellos— en aqua, para que se distinga de un vistazo
@@ -238,7 +239,8 @@ const ANILLO = { t: [5.5, 3.5], c: [10, 8.5], p: [13, 11], 's-camiseta': [12, 9]
  */
 export function ConMarco({ m, cual, ancho, svColor, cc, children, src, sigla }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const cl = CL[cual];
+  // 🃏 la tarjeta de su crew ya trae su marco: el del Pase no va encima
+  const cl = esDeCrew(src) ? undefined : CL[cual];
   const caja = useRef(null);
   const [lado, setLado] = useState(false);
   useLayoutEffect(() => {

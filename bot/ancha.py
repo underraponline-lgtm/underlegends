@@ -58,7 +58,8 @@ def marcar(dato, cual):
 
 def es_ancha(cual, w, h):
     """`(proporción, izquierda, derecha, línea)` si una imagen de `w`×`h` es una carta con insignias, o None"""
-    a = tabla().get(cual)
+    # 🃏 la de crew mide lo mismo que la Temporada (con los estilos del lado que sea: lo que asoma es igual)
+    a = tabla().get('temporada' if cual == 'crew' else cual)
     return a if a and w > 0 and h > 0 and w / float(h) > a[0] * 1.02 else None
 
 
@@ -121,7 +122,10 @@ def _check():
     def di(b, q):
         ok.append(bool(b))
         print('  %s %s' % ('ok ' if b else '🔴 ', q))
-    di(sorted(t) == ['competitivo', 'pais', 'servidor', 'temporada'], 'las cuatro cartas están en la tabla de ancha.js')
+    di(sorted(t) == ['competitivo', 'crewiz', 'pais', 'servidor', 'temporada'], 'las cuatro cartas, y la de crew con los estilos a la izquierda, están en la tabla de ancha.js')
+    # 🃏 la de crew: el cuerpo y lo que sale son los de la Temporada, del otro lado
+    di(t['crewiz'][0] == t['temporada'][0] and abs(t['crewiz'][1] - t['temporada'][2]) < 1e-9 and t['crewiz'][2] == 0
+       and abs(t['crewiz'][3] - (1 - t['temporada'][3])) < 1e-6, 'la de crew con los estilos a la izquierda es el espejo de la Temporada')
     import sys
     sys.path.insert(0, BASE)
     from comun import estilos_juego as E
@@ -153,7 +157,7 @@ def _check():
     h = cuerpo_sin_insignias(prueba, 'servidor')
     di(h.getpixel((2, 560))[3] == 0 and h.getpixel((60, 560))[3] == 0 and h.getpixel((90, 560))[3] == 255 and h.getpixel((2, 300))[3] == 255
        and h.width == 1200, 'y lo mismo con las insignias a la izquierda')
-    di(all(0 < v[3] < 1 for v in t.values()), 'las cuatro dicen por dónde pasa la línea de las insignias')
+    di(all(0 < v[3] < 1 for v in t.values()), 'todas dicen por dónde pasa la línea de las insignias')
     di(marcar('data:image/webp;base64,AA', 'sv-dra') == 'data:image/webp;cual=servidor;base64,AA'
        and marcar('https://x/a.webp', 'pais') == 'https://x/a.webp' and marcar('data:x;base64,A', 'liga-x') == 'data:x;base64,A',
        'a un `data:` se le dice qué carta es')
