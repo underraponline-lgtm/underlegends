@@ -3130,6 +3130,13 @@
    "por": "el ciclo (R33)",
    "nota": "es de equipos y la final ya se jugó: quien gana y no sigue cobra su parte, así que cualquier respuesta paga lo mismo",
    "cuando": "2026-12-26 12:18 AM ET"
+  },
+  "sintitulo|FFA|26/12|final|agustinlareliquia|lalox": {
+   "ganador": "Agustín la reliquia 🇺🇾",
+   "batalla": "(sin titulo) · FFA · 26/12 · final · Agustín la reliquia 🇺🇾 🆚 LALOX🇨🇷",
+   "cuando": "2026-12-26 10:01 PM ET",
+   "por": "el organizador, con el botón (<@1345962362615894027>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
   }
  },
  "anuncios_fuera": {

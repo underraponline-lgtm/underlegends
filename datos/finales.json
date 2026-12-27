@@ -3904,7 +3904,15 @@
     "ronda": "FINAL"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "org",
+    "t": 1798340173510
+   }
+  },
+  "respondidas": {
+   "0": "Agustín la reliquia 🇺🇾"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "FFA",
