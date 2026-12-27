@@ -1,0 +1,34 @@
+name: prueba-oido
+on:
+  push:
+    branches: [prueba-oido-sim]
+jobs:
+  sim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        ev: ['2026-12-26T02:01', '2026-12-25T22:04', '2026-12-26T23:00', '2026-12-24T19:10']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparar
+        with:
+          creds_json: ${{ secrets.CREDS_JSON }}
+          env_file: ${{ secrets.ENV_FILE }}
+      - uses: actions/checkout@v4
+        with:
+          repository: underraponline-lgtm/motor
+          ssh-key: ${{ secrets.MOTOR_KEY }}
+          path: m
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: m-modelos-v1
+      - run: |
+          sudo apt-get update -qq > /dev/null 2>&1; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+          pip install -q faster-whisper "av<16" numpy requests cryptography > /dev/null 2>&1
+          python -u sim_oido.py "${{ matrix.ev }}" 100 2> err.txt | grep -a "^sim:" || true
+          tail -1 err.txt | cut -c1-60 | grep -aoE "^[A-Za-z]+(Error|Exception)" || true

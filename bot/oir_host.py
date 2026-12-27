@@ -8,6 +8,8 @@ que mejorar y que detecte»*, y *«que transcriba todo, absolutamente todo»*. Q
 contesta y si la compe pinchó se dicen por voz, casi siempre ENTRE batallas. Hasta hoy sólo se leían las últimas 130
 palabras de cada batalla (`decidir_ia.final_dicho()`).
 
+📣 Y `llamados()` (27/12/2026) dice, EN VIVO, qué batalla están llamando y por quién preguntan: lo usa bot/oido_vivo.py.
+
 `hechos(palabras, batallas, ...)` → `[{t, a, b, min, seg, de, k}]`
     t     gano · cupo · reemplazo · no_contesta · cancelado
     a     de quién se habla (el que ganó, el que entra, el que no contesta), con el nombre de la llave o de la llamada
@@ -503,6 +505,99 @@ def veredicto(hs, k):
     return '', 0, [a, b]
 
 
+# ── 📣 a quién están llamando, en vivo (27/12/2026) ─────────────────────────
+#: Dlx, 26/12/2026: *«hacer un uso de lo que habla el organizador o el host… usualmente es por orden de las llaves, pero si esas personas
+#: no aparecen, siempre cambian las llaves»*. `llamados()` lee las frases de los últimos segundos contra las batallas que faltan y dice cuál
+#: están llamando y a quién le falta llegar. Medido con 39 batallas de siete eventos ya grabados: con .65 o más, nombra la que va en 21, en 1
+#: la equivoca (una charla sobre otro reto) y en el resto llega tarde o no dice nada, que es lo que tiene que hacer si no está seguro.
+#: la frase que pasa a la que sigue
+_SIGUE = re.compile(r'\b(?:(?:siguiente|proxim[ao]|otra) (?:batalla|llave|ronda|enfrentamiento)|siguen?|vamos (?:a (?:pasar )?con|con|a pasar)|pasamos (?:a|con)|'
+                    r'pasar (?:a|con) (?:la|su)|(?:es|va|batalla|seria) entre|les? toca|tocan? (?:a|con|contra))\b')
+_CONTRA = re.compile(r'\b(?:contra|versus|vs|ve ese|entre)\b')
+#: lo buscan: «¿está X?», «falta X», «llamen a X»
+_BUSCA = re.compile(r'\b(?:faltan?|estan?|estas|andas?|llam(?:en|a|ar|ando|enlo|alo)|contact\w+|busc\w+|donde|ubi\w*|aparece|avis\w+|etiquet\w+|mencion\w+)\b')
+#: les hablan a ellos: «X, prende tu micro», «X, ¿hip o hop?»
+_LE_HABLA = re.compile(r'\b(?:prende|abre|activa|desmut\w*|check|chequ\w+|se (?:me )?escucha|me (?:oyes|escuchas)|hip o hop|cara o (?:cruz|sello)|'
+                       r'quien (?:arranca|empieza|parte)|arrancas?|empiezas?|entran?|dale|list[oa]s?|preparad?[oa]?s?|preparen(?:se)?|llego|llegaste)\b')
+#: hablar de quien ganó, de un voto o de «si gana X» no es llamar a nadie
+_NO_LLAMA = re.compile(r'\b(?:gano|gana|se (?:la|lo) (?:lleva|llevo)|ganador|votos?|campeon|pasa(?:ria)?|avanza|clasifica|espero|ojala|ayer|la otra)\b')
+#: cuánto se recuerda un nombre para juntarlo con el del rival, y lo que tiene que durar entre un cruce leído y el siguiente
+MEMORIA_S, LEE_S = 25, 40
+#: con menos que esto no se dice nada
+LLAMA_MIN = .6
+
+
+def nombrados(txt, cands):
+    """`{nombre: parecido}` de los que se nombran en la frase; `cands`: `{nombre: [otros nombres]}`. Un pedazo de la frase es de uno solo: el que
+    más se le parece, y con ventaja sobre el segundo. De tres letras o menos, igual como suena."""
+    por = []
+    for i, t in _tiras(plano(txt).split()):
+        pts = sorted(((max(parecido(t, x) for x in [c] + list(al)), c) for c, al in cands.items()), key=lambda p: -p[0])
+        if not pts or pts[0][0] < .74 or (len(suena(t)) <= 3 and pts[0][0] < 1):
+            continue
+        if len(pts) > 1 and pts[0][0] - pts[1][0] < .1:
+            continue
+        por.append((pts[0][0], i, len(t.split()), pts[0][1]))
+    out, usado = {}, set()
+    for p, i, n, c in sorted(por, key=lambda x: (-x[0], x[2])):
+        if not usado & set(range(i, i + n)):
+            usado |= set(range(i, i + n))
+            out[c] = max(out.get(c, 0), p)
+    return out
+
+
+def llamados(palabras, pend, hosts=(), callar=()):
+    """`[{k, i, seg, de, busca}]`: qué batalla están llamando. `pend`: las que faltan, `[{k, lados: [{n, alias, ids}]}]`. `busca`: los lados
+    (0, 1…) por los que preguntan. `hosts`: las cuentas de quien organiza. `callar`: las que están rapeando (una rima no llama a nadie)."""
+    cands, de, lugar = collections.OrderedDict(), collections.defaultdict(set), {}
+    for b in pend:
+        for j, l in enumerate(b['lados']):
+            if _MARCADOR.search(plano(l['n'])):
+                continue
+            al = cands.setdefault(l['n'], [])
+            al += [a for a in l.get('alias') or [] if a not in al]
+            de[l['n']].add(b['k'])
+            lugar[(b['k'], l['n'])] = j
+    hosts, callar = {str(h) for h in hosts}, {str(c) for c in callar}
+    memo, out, lee = [], [], {}
+    for x in frases(palabras):
+        if x['q'] and x['q'] in callar:
+            continue
+        t, i = x['txt'], x['i']
+        nom = nombrados(t, cands)
+        sig, con, bus, hab = (bool(r.search(t)) for r in (_SIGUE, _CONTRA, _BUSCA, _LE_HABLA))
+        if _NO_LLAMA.search(t) and not (sig and len(nom) > 1):
+            nom = {}
+        memo = [m for m in memo if i - m[0] <= MEMORIA_S]
+        forma = 1 if sig or (con and len(nom) > 1) else .8 if bus else .6 if hab else 0
+        if sig:
+            memo.append((i, None, 1, 0))
+        memo += [(i, n, forma * p, p) for n, p in nom.items()]
+        mov = any(m[1] is None for m in memo)
+        for k in sorted({k for n in nom for k in de[n]}):
+            ms = [m for m in memo if m[1] and k in de[m[1]]]
+            dichos, fuerza = {m[1] for m in ms}, max(m[2] for m in ms)
+            if len(dichos) > 1 and (fuerza > 0 or mov):
+                seg = .9 if (con or mov) and fuerza >= .7 else .75
+                lee[k] = i
+            elif len(dichos) == 1 and mov and fuerza >= .6:
+                seg = .65
+            elif bus and len(t.split()) <= 9 and max(m[3] for m in ms) >= .85:
+                seg = .6
+            else:
+                continue
+            # leer la llave en voz alta (dos cruces enteros en un rato) no es llamar a nadie
+            if len([1 for z in lee.values() if i - z <= LEE_S]) > 1:
+                seg *= .7
+            host = x['q'] in hosts
+            if x['q'] and hosts and not host:
+                seg *= .9
+            if seg >= LLAMA_MIN * .9:
+                out.append({'k': k, 'i': i, 'seg': round(seg, 2), 'de': 'host' if host else 'otro',
+                            'busca': sorted(lugar[(k, n)] for n in nom if bus and k in de[n])})
+    return out
+
+
 # ── el self-check ────────────────────────────────────────────────────────
 def _w(txt, i=0.0, q='', paso=.3):
     """Una frase, como la da Whisper."""
@@ -590,6 +685,28 @@ def _self_check():
     gu = guardable(hs + [{'t': 'cupo', 'a': 'Suplentín', 'min': 3, 'seg': .8, 'de': 'host', 'k': None}], bs, ge, ll)
     ok(gu[0]['m'] == '5' and gu[0]['l'] == ['Makmar 🇻🇪', 'Nunber'] and gu[1].get('aid') == '7' and 'a' not in gu[1],
        '🔒 a datos/ va la llave y los lados; quien no está en la llave, por su cuenta y sin nombre', gu)
+    # 📣 a quién llaman, en vivo (con nombres inventados)
+    P_ = [{'k': 'Cuartos:0', 'lados': [{'n': 'Makmar 🇻🇪'}, {'n': 'Nunber', 'alias': ['La Reliquia']}]},
+          {'k': 'Cuartos:1', 'lados': [{'n': 'MCX'}, {'n': 'Yinn'}]}, {'k': 'Semifinal:0', 'lados': [{'n': 'Andi'}, {'n': 'Ganador 1'}]}]
+
+    def LL(*fs, **k):
+        r = llamados([w for n, (q, f) in enumerate(fs) for w in _w(f, 100 + n * 6, q)], P_, hosts=['9'], **k)
+        return max(r, key=lambda e: e['seg'], default=None)
+    x = LL(('9', 'Siguiente batalla, Magmar contra Nunber.'))
+    ok(x and x['k'] == 'Cuartos:0' and x['seg'] >= .85 and x['de'] == 'host', '📣 «siguiente batalla, X contra Y»', x)
+    x = LL(('9', 'Bueno, vamos con la siguiente batalla.'), ('9', 'MCX.'), ('9', 'Y Jinn.'))
+    ok(x and x['k'] == 'Cuartos:1' and x['seg'] >= .7, '📣 los dos nombres en frases distintas', x)
+    x = LL(('9', 'Falta Jinn, ¿alguien lo puede llamar?'))
+    ok(x and x['k'] == 'Cuartos:1' and x['busca'] == [1], '📣 «falta X»: su batalla, y a quién buscan', x)
+    x = LL(('9', 'Siguen la reliquia y Magmar.'))
+    ok(x and x['k'] == 'Cuartos:0' and x['seg'] >= .85, '📣 por el otro nombre de la Lista', x)
+    ok(all(LL(('9', f)) is None for f in ('Se la lleva Magmar contra Nunber.', 'Un voto para Magmar.', 'Buena Magmar, buena.',
+                                          'Espero que Magmar le gane a Nunber.', 'Vamos a pasar a la siguiente batalla.')),
+       '📣 un resultado, un voto, un elogio, un deseo o «siguiente» sin nombres no llaman a nadie')
+    ok(LL(('2', 'Yo contra Magmar, Nunber te llama.'), callar=['2']) is None, '📣 la rima del que está rapeando no llama a nadie')
+    x = LL(('9', 'Magmar contra Nunber.'), ('9', 'MCX contra Jinn.'))
+    ok(llamados(_w('Magmar contra Nunber.', 100, '9') + _w('MCX contra Jinn.', 106, '9'), P_, hosts=['9'])[-1]['seg'] < .7, '📣 leer la llave entera vale menos', x)
+    ok(all(set(e) == {'k', 'i', 'seg', 'de', 'busca'} for e in llamados(_w('Falta Jinn.', 5, '9'), P_)), '🔒 un llamado no lleva la frase')
     todo = H('Se la lleva Magmar, señoras y señores.') + H('Le damos el cupo a Andi.')
     ok(all(set(h) <= {'t', 'a', 'b', 'min', 'seg', 'de', 'k', 'duda', 'n'} for h in todo), '🔒 un hecho no lleva la frase')
     print('\n%s\n' % ('✅ todo bien' if not malas else '❌ %d mal' % len(malas)))
