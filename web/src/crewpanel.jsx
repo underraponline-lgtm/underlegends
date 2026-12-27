@@ -7,7 +7,7 @@ import { limpio, norm, num, siglaDe } from './liga.js';
 import { razonesCrew } from './parati.js';
 import { Cara, DosToques } from './piezas.jsx';
 import { aBase64, achicar } from './imagen.js';
-import { NOTA_TARJETA, ENTRADA_NOMBRE, ROL_NOMBRE, accionCrew, armarCrews, codigoLink, crewDe, diaCrew, errorCrew, linkCrew, pedirMia, ptsSemana, quedan, useCrews } from './crews.js';
+import { notaTarjeta, ENTRADA_NOMBRE, ROL_NOMBRE, accionCrew, armarCrews, codigoLink, crewDe, diaCrew, errorCrew, linkCrew, pedirMia, ptsSemana, quedan, useCrews } from './crews.js';
 import { BORDES, COLORES, DIVISIONES, Escudo, FORMAS, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, SIMBOLOS, codigoEscudo, delNombre,
   esTrazo, leerEscudo, sugerirSigla } from './escudo.jsx';
 
@@ -146,7 +146,7 @@ export function TierCrew({ T, id }) {
             {baja ? <> Con menos de {num(baja)}, baja a {T.nombres[n - 1]}.</> : null}</p>
         </>
       ) : <p className="cw-nota">El tier más alto.{baja ? <> Con menos de {num(baja)} puntos en la semana, baja a {T.nombres[n - 1]}.</> : null}</p>}
-      <p className="cw-nota">La semana cierra el lunes a las 11 AM (hora del este). {NOTA_TARJETA}</p>
+      <p className="cw-nota">La semana cierra el lunes a las 11 AM (hora del este). {notaTarjeta()}</p>
     </div>
   );
 }

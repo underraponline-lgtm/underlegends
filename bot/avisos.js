@@ -4529,7 +4529,7 @@ const RUTAS = {
   '/avisos/tienda-discord': 'POST', '/avisos/dinamica-dc': 'POST', '/avisos/juegos-ulaya': 'POST',
   // 🆕 el relanzamiento: cerrar varias y avisarle a su gente, con la clave del ciclo (`bot/crews_vivas.py --cerrar`).
   // ⚠️ Sin esta línea la ruta da 404 aunque su manejador exista: pasó el 29/10/2026
-  '/avisos/crews-cerrar': 'POST',
+  '/avisos/crews-cerrar': 'POST', '/avisos/crews-carta': 'POST',
   // 🪪 los de las crews que no están verificados, con la clave del ciclo (`bot/crews_verificar.py`)
   '/avisos/crews-verificar': 'POST',
   // 🏆 el cierre de los tiers de las crews, a la campana de su gente (`bot/crews_tiers.py`, con la clave del ciclo)
@@ -8624,7 +8624,7 @@ export async function rutaAvisos(req, env, ruta) {
   }
   // 🌱 las 34 de antes, una vez: lo manda el ciclo, con su clave (`bot/crews_vivas.py --sembrar`); y 🪪 quiénes de las
   // crews no están verificados, cada corrida (`bot/crews_verificar.py`)
-  if (ruta === '/avisos/crews-sembrar' || ruta === '/avisos/crews-siglas' || ruta === '/avisos/crews-verificar' || ruta === '/avisos/crews-tiers' || ruta === '/avisos/crews-cerrar' || ruta === '/avisos/tienda-catalogo' || ruta === '/avisos/tienda-sobrepago' || ruta === '/avisos/tienda-efectos' || ruta === '/avisos/tienda-efectos-acomodar' || ruta === '/avisos/tienda-discord' || ruta === '/avisos/dinamica-dc' || ruta === '/avisos/juegos-ulaya') {
+  if (ruta === '/avisos/crews-carta' || ruta === '/avisos/crews-sembrar' || ruta === '/avisos/crews-siglas' || ruta === '/avisos/crews-verificar' || ruta === '/avisos/crews-tiers' || ruta === '/avisos/crews-cerrar' || ruta === '/avisos/tienda-catalogo' || ruta === '/avisos/tienda-sobrepago' || ruta === '/avisos/tienda-efectos' || ruta === '/avisos/tienda-efectos-acomodar' || ruta === '/avisos/tienda-discord' || ruta === '/avisos/dinamica-dc' || ruta === '/avisos/juegos-ulaya') {
     const k = req.headers.get('x-lg-ciclo') || '';
     if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
     const crudo = await req.text();
@@ -13383,6 +13383,8 @@ export class Avisos {
       if (ruta === '/crews-siglas') { const r = CW.crewsSiglas(this, d); return json(r, r.estado || 200); }
       // 🆕 el relanzamiento (29/10/2026): cerrar varias y avisarle a su gente (`bot/crews_vivas.py --cerrar`)
       if (ruta === '/crews-cerrar') { const r = CW.crewsCerrar(this, d); await this.vaciarBasuraCrews(); return json(r, r.estado || 200); }
+      // 🔌 el interruptor de la tarjeta de crew (bot/estreno.py)
+      if (ruta === '/crews-carta') { const r = CW.crewCartaCiclo(this, d); return json(r, r.estado || 200); }
       if (ruta === '/crews-tiers') { const r = CW.crewTiersAvisar(this, d); return json(r, r.estado || 200); }
       if (ruta === '/crews-verificar') {
         const ahora = Date.now();

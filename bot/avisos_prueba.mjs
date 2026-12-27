@@ -2050,8 +2050,13 @@ const ok = (cond, que, det) => {
       o.sql.exec("DELETE FROM crew_miembros WHERE k = 'dlx'");
       for (const k of ['dlx', 'ci1', 'ci2', 'ci3', 'ci4']) o.sql.exec("INSERT INTO crew_miembros (k, crew, rol, desde) VALUES (?, 'CrewImg', 'miembro', 1)", k);
       const r1 = o.redibujoListo({ quienes: [], crews: { dlx: { crew: 'CrewImg', sello: '0123456789im' }, malo: { crew: 'CrewImg', sello: 'x' } } });
-      const sin = cr(); eds(1); const con = cr(); eds(0); const vuelve = cr();
-      ok(r1.n === 1 && sin === undefined && con === '0123456789im' && vuelve === undefined, 'la imagen de su tarjeta de crew: /persona la lleva sólo si la eligió',
+      // 🔌 por la ruta de verdad: nace apagada, y apagada no se la lleva ni quien la eligió
+      const llave = async (accion) => (await o.fetch(new Request('https://avisos/crews-carta', { method: 'POST', body: JSON.stringify({ accion }) }))).json();
+      eds(1); const nace = (await llave('estado')).on, cerrada = cr(); eds(0);
+      const abre = (await llave('prender')).on;
+      const sin = cr(); eds(1); const con = cr();
+      await llave('apagar'); const otra = cr(); eds(0); await llave('prender'); const vuelve = cr();
+      ok(nace === false && cerrada === undefined && abre === true && otra === undefined && r1.n === 1 && sin === undefined && con === '0123456789im' && vuelve === undefined, 'la imagen de su tarjeta de crew: /persona la lleva sólo si la eligió',
         JSON.stringify([r1, sin, con, vuelve]));
       o.sql.exec("DELETE FROM crew_miembros WHERE crew = 'CrewImg'"); o.sql.exec("DELETE FROM crews WHERE id = 'CrewImg'"); o.sql.exec('DELETE FROM crew_img');
       if (antesM) o.sql.exec('INSERT INTO crew_miembros (k, crew, rol, quien, desde) VALUES (?, ?, ?, ?, ?)', antesM.k, antesM.crew, antesM.rol, antesM.quien, antesM.desde);

@@ -616,7 +616,7 @@ export function crewMia(o, d) {
     out.rol = m.rol;
     if (m.rol === 'lider') out.logo_pend = !!(cm && cm.logo_pend);
     out.meritos = meritosDe(o, m.crew);
-    if (m.rol === 'lider' && cm) out.carta = cartaMia(o, cm, ahora);
+    if (m.rol === 'lider' && cm && cartaOn(o)) out.carta = cartaMia(o, cm, ahora);
     if (m.rol === 'lider' || m.rol === 'colider') {
       out.pedidos = filas(o, 'SELECT k, t FROM crew_ped WHERE crew = ? AND t > ? ORDER BY t', m.crew, ahora - VENCE_MS);
     }
@@ -765,6 +765,25 @@ function premiosSemana(o, sem, xs, ahora = Date.now()) {
 // ═══ 🃏 LA TARJETA DE CREW (las reglas y las piezas, en bot/crew_carta.js) ══════════════════════════════════════════
 /** Los méritos de una crew, o los de una que recién empieza. */
 const meritosDe = (o, id) => CC.meritos(fila(o, 'SELECT t, tm, u FROM crew_meritos WHERE crew = ?', id));
+/**
+ * 🔌 EL INTERRUPTOR DE LA TARJETA DE CREW (27/12/2026). APAGADO DE FÁBRICA: se prende y se apaga con `python bot/estreno.py`, sin tocar
+ * nada más. Apagada no se ve en ningún lado, no se diseña ni se revisa, /card manda la Temporada de siempre y no sale ningún aviso.
+ * Lo diseñado, lo aprobado y lo que eligió cada uno queda guardado, y al prenderla vuelve igual.
+ */
+export const CARTA_ON = 'crew_carta';
+const cartaOn = (o) => !!((o.leer(CARTA_ON) || {}).on);
+/** Con la clave del ciclo: `{accion: 'prender' | 'apagar' | 'estado'}` */
+export function crewCartaCiclo(o, d) {
+  const a = String((d && d.accion) || 'estado');
+  if (!['prender', 'apagar', 'estado'].includes(a)) return mal('datos');
+  if (a !== 'estado') {
+    // el plazo de una semana no corrió para nadie mientras no se veía: a quien le falte gente le vuelve a empezar
+    if (a === 'prender' && !cartaOn(o)) o.sql.exec('UPDATE crews SET carta_falta_t = 0 WHERE carta_apagada = 0 AND carta_falta_t != 0');
+    o.guardar(CARTA_ON, { on: a === 'prender' });
+  }
+  const n = fila(o, "SELECT COALESCE(SUM(carta != ''), 0) AS a, COALESCE(SUM(carta_pend != ''), 0) AS p FROM crews");
+  return { ok: true, on: cartaOn(o), aprobadas: n.a, esperan: n.p };
+}
 /** Una tarjeta guardada, o `null`. Se vuelve a mirar: si el catálogo cambió y ya no vale, no se dibuja a medias. */
 function leerCarta(txt) {
   if (!txt) return null;
@@ -781,6 +800,7 @@ const cartaGente = (o, c, ahora) => CC.porGente(verificados(o, c.id), c.carta_fa
  * ni de cómo: salir, que te saquen, no verificarse u olvidar una cuenta pasan todos por acá.
  */
 function cartasPorGente(o, ahora) {
+  if (!cartaOn(o)) return;
   for (const c of filas(o, "SELECT id, nombre, carta_falta_t, carta_apagada FROM crews WHERE carta != ''")) {
     const g = cartaGente(o, c, ahora), url = '#/crew/' + encodeURIComponent(c.id);
     const decir = (titulo, cuerpo) => { for (const k of mandan(o, c.id)) avisar(o, k, 'crew-carta-gente:' + c.id, titulo, cuerpo, url); };
@@ -812,6 +832,7 @@ function cartaMia(o, c, ahora) {
  */
 function crewCarta(o, c, d, yo, por, ahora) {
   if (!puede(yo.rol, 'carta')) return mal('rol', 403);
+  if (!cartaOn(o)) return mal('carta_pronto', 409);
   if (d.accion === 'carta_retirar') {
     if (!c.carta_pend) return mal('sin_carta', 409);
     // lo que esperaba vuelve a ser el borrador, salvo que ya haya otro
@@ -851,6 +872,8 @@ function revisarCarta(o, c, d, ahora) {
     if (lid) avisar(o, lid.k, 'crew-carta:' + c.id, '🃏 Quitamos la tarjeta de ' + c.nombre, (motivo ? motivo + '. ' : '') + 'Puedes arreglarla y mandarla de nuevo.', url);
     return { ok: true };
   }
+  // apagada no se aprueba ni se contesta: avisaría de algo que nadie puede ver
+  if (!cartaOn(o)) return mal('carta_pronto', 409);
   if (!c.carta_pend || Number(d.v) !== c.carta_pend_t) return mal('cambio', 409);
   if (d.si !== true) {
     if (!motivo) return mal('motivo');
@@ -870,6 +893,7 @@ function revisarCarta(o, c, d, ahora) {
 }
 /** Para el Dashboard: las tarjetas que esperan, con lo que hace falta para dibujarlas. */
 export function crewCartasDueno(o) {
+  if (!cartaOn(o)) return [];
   return filas(o, "SELECT id, nombre, sigla, logo, descr, carta_pend, carta_pend_t FROM crews WHERE carta_pend != '' ORDER BY carta_pend_t")
     .map((c) => ({ id: c.id, nombre: c.nombre, sigla: c.sigla, logo: c.logo, desc: c.descr, v: c.carta_pend_t, carta: leerCarta(c.carta_pend) })).filter((x) => x.carta);
 }
@@ -893,7 +917,7 @@ function anotarMeritos(o, xs) {
 export function crewImagenDe(o, k, ahora = Date.now()) {
   const i = fila(o, 'SELECT crew, sello FROM crew_img WHERE k = ?', k);
   if (!i || !fila(o, 'SELECT 1 AS si FROM crew_miembros WHERE k = ? AND crew = ? AND ed = 1', k, i.crew)) return '';
-  const c = crewDe(o, i.crew);
+  const c = cartaOn(o) ? crewDe(o, i.crew) : null;
   return c && c.carta && cartaGente(o, c, ahora).prendida && leerCarta(c.carta) ? i.sello : '';
 }
 /** 🖼️ Lo que subió bot/cartas_crew.py: `{clave: {crew, sello}}`. Devuelve cuántas quedaron anotadas. */
@@ -915,7 +939,7 @@ export function crewPublica(o, c) {
   let reps = [];
   try { reps = JSON.parse(c.reps || '[]'); } catch (e) { reps = []; }
   // 🃏 la tarjeta aprobada, como se ve hoy: con su gente (o en su semana de plazo), y sin lo que se apagó al bajar de tier
-  const mer = meritosDe(o, c.id), carta = c.carta && cartaGente(o, c, Date.now()).prendida ? leerCarta(c.carta) : null;
+  const mer = meritosDe(o, c.id), carta = c.carta && cartaOn(o) && cartaGente(o, c, Date.now()).prendida ? leerCarta(c.carta) : null;
   // 🖼️ y la versión de la imagen de cada quien que la eligió, sólo mientras vale; `imt`, cuándo se sacó (para el que las saca)
   const ims = carta && gente.some((g) => g.ed) ? filas(o, 'SELECT i.k, i.sello, i.t FROM crew_img i JOIN crew_miembros m ON m.k = i.k ' +
     'AND m.crew = i.crew WHERE m.crew = ? AND m.ed = 1', c.id) : [];
@@ -947,7 +971,7 @@ export function crewsPublico(o) {
   const cfg = crewConfig(o);
   crewVencer(o);
   const crews = filas(o, 'SELECT * FROM crews ORDER BY creada').map((c) => crewPublica(o, c));
-  return { t: Date.now(), max: CREW_MAX, precio: cfg.precio, ranking: cfg.ranking, crews };
+  return { t: Date.now(), max: CREW_MAX, precio: cfg.precio, ranking: cfg.ranking, ...(cartaOn(o) ? { tj: 1 } : {}), crews };
 }
 
 /**
@@ -1072,7 +1096,7 @@ export function crewAccion(o, d) {
 
   if (a === 'carta_usar') {
     // prenderla pide que la crew la tenga a la vista; volver a la normal se puede siempre
-    if (d.si === true && !(c.carta && cartaGente(o, c, ahora).prendida)) return mal('carta_apagada', 409);
+    if (d.si === true && !(cartaOn(o) && c.carta && cartaGente(o, c, ahora).prendida)) return mal('carta_apagada', 409);
     o.sql.exec('UPDATE crew_miembros SET ed = ? WHERE k = ?', d.si === true ? 1 : 0, k);
     return { ok: true, usa: d.si === true };
   }
@@ -1625,7 +1649,7 @@ export function crewTiersAvisar(o, d) {
     const sube = a > de;
     const titulo = sube ? '🏆 ' + c.nombre + ' sube a ' + tn : '📉 ' + c.nombre + ' baja a ' + tn;
     // 🃏 lo que ese tier le abre a la tarjeta de crew: sale del catálogo
-    const abre = sube ? CC.abreTier(a).map((n) => n.replace(': ', ' ').toLowerCase()).join(', ') : '';
+    const abre = sube && cartaOn(o) ? CC.abreTier(a).map((n) => n.replace(': ', ' ').toLowerCase()).join(', ') : '';
     const cuerpo = sube ? (abre ? 'Abrieron para su tarjeta: ' + abre + '. ' : '') + 'Lo que sumaron la semana pasada los subió.'
       : 'La semana pasada no alcanzó: esta semana pueden volver a subir.';
     for (const m of filas(o, 'SELECT k FROM crew_miembros WHERE crew = ? AND pend = 0', c.id)) {
