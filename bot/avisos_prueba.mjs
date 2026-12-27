@@ -5685,6 +5685,22 @@ const ok = (cond, que, det) => {
     const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; }, transactionSync: (f) => f() },
       blockConcurrencyWhile: async (f) => f() }, { DISCORD_TOKEN: 'x', KV: { get: async () => null } });
     await new Promise((r) => setTimeout(r, 5));
+    // 🔑 `cuentaDe()` estuvo tapada por otra del mismo nombre del 15/11 al 27/12/2026: que corra la que comprueba de quién es el perfil
+    {
+      const C = { ana: '400000000000000011', vieja: '400000000000000012', bea: '400000000000000013', caro: '400000000000000014' };
+      const env0 = o.env, dKV = { ['d:' + C.ana]: 'ana', ['d:' + C.vieja]: 'otra', ['d:' + C.caro]: 'caro' };
+      o.env = { KV: { get: async (k) => dKV[k] || null } };
+      const jugo = (q, k) => o.sql.exec('INSERT INTO jugo_temp (quien, temp, k, eventos) VALUES (?, ?, ?, ?)', q, 't1', k, 1);
+      jugo(C.vieja, 'ana'); jugo(C.bea, 'bea'); jugo(C.vieja + '9', 'nadie'); dKV['d:' + C.vieja + '9'] = 'otra2';
+      const t0 = Date.now(), idx = { [A.claveTurno('Ana')]: C.ana, [A.claveTurno('Caro')]: C.caro };
+      ok(await o.cuentaDe('ana', t0, idx, 'Ana') === C.ana, 'la cuenta de un perfil: la que lo tiene, y no la que jugó antes con esa clave');
+      ok(await o.cuentaDe('caro', t0, idx, 'Caro') === C.caro, 'y quien está verificado y todavía no compitió también recibe lo suyo');
+      ok(await o.cuentaDe('bea', t0, idx, 'Bea') === C.bea, 'quien compitió y no está verificado, por la cuenta con la que compitió');
+      ok(await o.cuentaDe('nadie', t0, idx, 'Nadie') === '' && await o.cuentaDe('fantasma', t0, idx) === '', 'si esa cuenta es de otro perfil, a nadie');
+      ok(o.cuentaQueJugo('bea') === C.bea, 'y el premio de los campeones sigue encontrando a quien compitió');
+      o.env = env0;
+      o.sql.exec("DELETE FROM jugo_temp WHERE temp = 't1'"); o.sql.exec('DELETE FROM idk');
+    }
     o.indiceNombres = async () => ({});
     o.cuentaDe = async () => '';
     const pub = { id: 'abcdefabcdef', ks: ['tam'], quien: ['Tam'] };
