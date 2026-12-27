@@ -744,15 +744,19 @@ def _dia(s):
         return None
 
 
-def _sv_de_sec(sec):
-    """«POESÍA CRUDA · URBF · 01/10 · #380» -> («URBF», date)."""
+def _sv_de_sec(sec, hoy=None):
+    """«POESÍA CRUDA · URBF · 01/10 · #380» -> («URBF», date). La fecha no trae año: es la última que ya pasó (con un día
+    de margen). Con 2026 escrito a mano, lo contestado desde el 1/1 contaba como de hace un año y no sumaba al servidor."""
+    hoy = hoy or dt.date.today()
     p = [x.strip() for x in str(sec or '').split('·')]
     sv = p[1] if len(p) > 1 else ''
     d = None
     if len(p) > 2 and re.match(r'^\d{1,2}/\d{1,2}$', p[2]):
         dd, mm = p[2].split('/')
         try:
-            d = dt.date(2026, int(mm), int(dd))
+            d = dt.date(hoy.year, int(mm), int(dd))
+            if d > hoy + dt.timedelta(days=1):
+                d = d.replace(year=hoy.year - 1)
         except ValueError:
             d = None
     return sv, d
@@ -1999,7 +2003,10 @@ def _self_check():
        and pide(3, {'eventos': 0, 'ligas': 1})[0][2] and not pide(3, {'eventos': 0, 'ligas': 0})[0][2]
        and not pide(2, {}, {'eventos': 3})[0][2] and pide(9, {}) == [],
        'lo que pide cada tier para quedarse: Tier 1 eventos y gente, Tier 2 eventos, Tier 3 seguir vivo', str(p1))
-    ok(_sv_de_sec('POESÍA CRUDA · URBF · 01/10 · #380') == ('URBF', dt.date(2026, 10, 1)), 'la sigla y el día de una pregunta')
+    ok(_sv_de_sec('POESÍA CRUDA · URBF · 01/10 · #380', dt.date(2026, 10, 9)) == ('URBF', dt.date(2026, 10, 1))
+       and _sv_de_sec('X · URBF · 05/01 · #860', dt.date(2027, 1, 6))[1] == dt.date(2027, 1, 5)
+       and _sv_de_sec('X · URBF · 31/12 · #850', dt.date(2027, 1, 6))[1] == dt.date(2026, 12, 31),
+       'la sigla y el día de una pregunta, con el año que toca al cambiar de año')
     # 👥 los miembros, sólo recomendados (Dlx, 19/11/2026: «la cantidad no define… Tier 1 1000, Tier 2 500, tier 3 100»)
     g = {x['sv']: x for x in medir(D, hoy, svs, {'AAA': 1}, {'AAA': 250})}
     g2 = {x['sv']: x for x in medir(D, hoy, svs, {'AAA': 1}, {'AAA': 1500})}

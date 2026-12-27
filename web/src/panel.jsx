@@ -306,7 +306,7 @@ export function FilaRacha({ dc, R, liga, enc }) {
             : q === 'semana' ? <AnuncioCorto key="w" liga={liga} a={{ sv: mx[0], et: 'Esta semana', link: '#/sv/' + encodeURIComponent(mx[0]),
               tit: 'Sus eventos, ×' + String(mx[1]).replace('.', ','),
               // 🕚 con `fin` ya pasado (entre el cierre y la corrida del ciclo) decía «quedan cerrado» (18/11/2026)
-              sub: (mx[1] === 2 ? 'Valen el doble' : mx[1] === 3 ? 'Valen el triple' : 'Valen más') + (mm.fin ? ' · ' + enFrase(mm.fin, 'quedan ', 'se está terminando') : ' hasta el lunes') }} /> : null);
+              sub: (mx[1] === 2 ? 'Valen el doble' : mx[1] === 3 ? 'Valen el triple' : 'Valen más') + (mm.fin ? ' · ' + enFrase(liga.finT(mm.fin), 'quedan ', 'se está terminando') : ' hasta el lunes') }} /> : null);
   // Sin cuenta, el 3.º es el Premio gratis de entrar (los Puntos de Tienda de arranque)
   const n = (primero ? 1 : 0) + (segundo ? 1 : 0) + 1 + (cuarto ? 1 : 0);
   return (

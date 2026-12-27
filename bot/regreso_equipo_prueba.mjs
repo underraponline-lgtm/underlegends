@@ -23,6 +23,12 @@ const conK = [0, 1, 2, 3, 4].map((k) => Object.assign({}, cinco[k], { plantilla:
 ok(new Set(RQ.textos(conK, 'Ana').map((x) => x.texto.replace(/MC \d/g, ''))).size === 5, 'también con las plantillas que da el reparto (antes se repetían de a dos)');
 ok(ts.every((x) => !/—|\bvos\b|jugar/i.test(x.texto)), 'en tú, sin rayas largas y sin «jugar»', ts.map((x) => x.texto).join(' | '));
 ok(!entra(RQ.tableroMsg()) && JSON.stringify(RQ.tableroMsg()).includes('rq:dame'), 'el tablero: fijo, entra en Discord, con «Dame 5»');
+{
+  const de = (t) => [1, 5].map((k) => RQ.textos([Object.assign({}, cinco[0], { plantilla: k })], 'Ana', t)[0].texto);
+  const antes = de(Date.UTC(2027, 0, 4, 4, 59)), ya = de(Date.UTC(2027, 0, 4, 5));
+  ok(antes.every((x) => /3\/1/.test(x)) && ya.every((x) => !/3\/1|termina|Llevas/.test(x) && /cerró/.test(x)),
+    'el 3/1 a las 11:59 PM todavía hablan del cierre; desde las 12 AM ninguno dice que la temporada termina', JSON.stringify(ya));
+}
 const tm = RQ.tandaMsg({ tanda: cinco });
 ok(!entra(tm) && (tm.flags & 64) && JSON.stringify(tm.allowed_mentions) === '{"parse":[]}' && JSON.stringify(tm).includes('rq:ok-' + id(1)),
   'la tanda: sólo la ve quien tocó, nadie suena, «Le escribí» por persona', entra(tm));

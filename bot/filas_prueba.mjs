@@ -324,5 +324,46 @@ ok(['ana', 'bea', 'cami', 'nadie'].every((k) => (M[k] || 0) === viejo(k)), 'las 
   sql.exec = exec0;
 }
 
+// ── 👀 abrir la página con mucha gente adentro, y 🛡️ el techo de cada persona (27/12/2026) ──
+{
+  const exec0 = sql.exec, t0 = Date.now();
+  let qs = [];
+  sql.exec = (q, ...ps) => { qs.push(String(q)); return exec0(q, ...ps); };
+  o.aquiCuenta = null;
+  for (let i = 0; i < 50; i++) await o.aqui({ k: 'pestana' + String(i).padStart(5, '0'), s: 'inicio' }, t0 + i * 100);
+  const cuenta = qs.filter((q) => /COUNT\(\*\).*FROM aqui WHERE t >/.test(q)).length;
+  ok(cuenta === 1 && o.sql.exec("SELECT COUNT(*) AS n FROM aqui WHERE k LIKE 'pestana%'").toArray()[0].n === 50,
+    'cincuenta pestañas nuevas cuentan las abiertas una vez por minuto, no cincuenta (antes: tantas filas como gente adentro, por cada una)', cuenta);
+  await o.aqui({ k: 'pestanaotra1', s: 'inicio' }, t0 + 61000);
+  ok(qs.filter((q) => /COUNT\(\*\).*FROM aqui WHERE t >/.test(q)).length === 2, 'y al minuto se cuentan de nuevo');
+  o.aquiCuenta = { t: t0 + 61000, n: 6000 };
+  await o.aqui({ k: 'pestanaotra2', s: 'inicio' }, t0 + 62000);
+  ok(!o.sql.exec("SELECT 1 FROM aqui WHERE k = 'pestanaotra2'").toArray().length, 'el techo de 6.000 pestañas a la vez sigue');
+  o.aquiCuenta = null;
+
+  o.sesMem = null; qs = [];
+  const M = A.SESION_FRENO.minuto, seg = (q, n, t) => { let f = 0; for (let i = 0; i < n; i++) if (o.sesionFreno(q, t)) f += 1; return f; };
+  ok(seg(ANA, M, t0) === 0 && seg(ANA, 5, t0) === 5 && seg(BEA, 1, t0) === 0 && seg(ANA, 1, t0 + 60000) === 0,
+    'una persona pasa hasta ' + M + ' pedidos por minuto; de ahí en más frena, a otra no la toca, y al minuto sigue');
+  let f = 0;
+  for (let m = 2; m < 40; m++) f += seg(ANA, 100, t0 + m * 60000);
+  ok(f > 0 && seg(ANA, 1, t0 + 3600000) === 0, 'y ' + A.SESION_FRENO.hora + ' por hora, que se abren de nuevo a la hora', f);
+  ok(seg(A.DUENO, 5000, t0) === 0 && !qs.length, 'el dueño no se frena, y contar no toca la base', qs.length);
+  // por la puerta de verdad: el objeto contesta 429, y la ruta también (no «entra de nuevo» ni «ocupado»)
+  o.sesMem = null;
+  const N = await (await o.sesion('/sesion/nueva', { quien: ANA })).json();
+  let ult = null;
+  for (let i = 0; i <= M; i++) ult = await o.sesion('/sesion/quien', { ses: N.ses });
+  const env = { AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async (u, x) => { const p = String(u).replace('https://avisos', '');
+    return p.startsWith('/sesion/') ? o.sesion(p, JSON.parse(x.body)) : new Response('{"ok":true}'); } }) } };
+  const q = await A.quienPide(new Request('https://x/avisos/racha', { headers: { 'x-lg-ses': N.ses } }), env, {});
+  let tiro = null;
+  try { await A.sesionDe(env, new Request('https://x/busco', { headers: { 'x-lg-ses': N.ses } })); } catch (e) { tiro = e; }
+  ok(ult.status === 429 && q.estado === 429 && q.error === 'demasiados' && !q.id && tiro instanceof A.SesionFrenada && tiro instanceof A.SesionCaida,
+    'pasado el techo, la sesión contesta 429 «demasiados»', JSON.stringify([ult.status, q]));
+  o.sesMem = null;
+  sql.exec = exec0;
+}
+
 console.log((fallas ? '🔴 ' : '✅ ') + bien + ' de ' + (bien + fallas) + ' bien · las filas del objeto');
 process.exit(fallas ? 1 : 0);

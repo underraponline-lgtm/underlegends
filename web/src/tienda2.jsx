@@ -539,6 +539,8 @@ const TiendaNueva = lazy(() => import('./tienda3.jsx'));
 // nada tuyo; la página se arma con una billetera vacía y comprar, regalar o la lista te mandan a entrar con Discord
 export const YO_VACIO = { saldo: 0, prem: false, jugo: false, verificado: false, inv: [], puesto: {}, deseos: [], deseo_publico: false,
   colecciones: {}, numeros: {}, regalos_quedan: 0, regalos: [] };
+//: 😴 cuánto sin tocar la Tienda para pedir el saldo cada minuto y no cada 15 s
+const QUIETA_MS = 5 * 60000;
 function useTiendaNueva(dc) {
   const [S, setS] = useState(null);
   const id = (dc && dc.id) || '';
@@ -602,12 +604,24 @@ function useTiendaNueva(dc) {
   useEffect(() => {
     if (!dc) return undefined;
     // ⚠️ volver dispara `focus` y `visibilitychange` juntos: un pedido, no dos
-    let ult = 0;
+    let ult = 0, toque = Date.now();
     const ver = () => { if (document.hidden || vencida.current || Date.now() - ult < 2000) return; ult = Date.now(); pedir(); };
-    const t = setInterval(ver, 15000);
-    document.addEventListener('visibilitychange', ver);
-    window.addEventListener('focus', ver);
-    return () => { clearInterval(t); document.removeEventListener('visibilitychange', ver); window.removeEventListener('focus', ver); };
+    // 😴 CINCO MINUTOS SIN TOCARLA, CADA MINUTO (27/12/2026): una Tienda olvidada a la vista eran 240 pedidos por hora, los más
+    // de toda la página. En cuanto mueves el mouse, tocas o bajas, se pide al instante y vuelve a cada 15 s
+    const quieta = () => Date.now() - toque > QUIETA_MS;
+    const t = setInterval(() => { if (!quieta() || Date.now() - ult >= 59000) ver(); }, 15000);
+    const vuelve = () => { const q = quieta(); toque = Date.now(); if (q) ver(); };
+    const vio = () => { toque = Date.now(); ver(); };
+    const TOCA = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
+    for (const e of TOCA) window.addEventListener(e, vuelve, { passive: true, capture: true });
+    document.addEventListener('visibilitychange', vio);
+    window.addEventListener('focus', vio);
+    return () => {
+      clearInterval(t);
+      for (const e of TOCA) window.removeEventListener(e, vuelve, { capture: true });
+      document.removeEventListener('visibilitychange', vio);
+      window.removeEventListener('focus', vio);
+    };
   }, [pedir, dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   return [S, pedir, reintentar];
 }

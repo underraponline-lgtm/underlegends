@@ -995,7 +995,8 @@ function Fortalezas({ liga, f, p, dmp, esYo }) {
 // `Cerca` de ranking.jsx). Fuera de concurso no tiene puesto, así que no hay meta
 const D_OVR = (d) => (d === 1 ? '1 de OVR' : num(Math.round(d * 10) / 10) + ' de OVR');
 function ProximaMeta({ liga, f, esYo }) {
-  if (f.fc || !f.pos) return null;
+  // 🌙 con la temporada cerrada el puesto ya no se mueve: no hay a quién pasar ni «si la temporada terminara hoy»
+  if (f.fc || !f.pos || liga.pre) return null;
   const of = liga.oficiales();
   const i = of.findIndex((x) => x.k === f.k);
   if (i < 0) return null;

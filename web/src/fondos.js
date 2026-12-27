@@ -1,11 +1,13 @@
 // 🖼️ LOS FONDOS APROBADOS (13/10/2026): `{clave: [url, en su perfil, de fondo de su página]}`, del objeto (`fondos()` en
 // bot/avisos.js). Una vez por visita y con cinco minutos de borde, como los roles. Lo usan el perfil (la cabecera de cada
 // uno) y la app (tu propia página, si lo elegiste). Ver `FondoCaja` en cuenta.jsx
+import { esperaTrasFallo } from './espera.js';
 import { useEffect, useState } from 'react';
 import { escudoDe } from './escudo.jsx';
 import { limpio, srcLogo } from './liga.js';
 
 let fondos = null, fondosT = 0, fondosP = null;
+const fondosE = esperaTrasFallo();
 // quien cambia su fondo desde otra parte de la página (`ponerFondoLugar()`) lo ve al toque en todas las filas
 const oyentes = new Set();
 
@@ -13,10 +15,10 @@ export function useFondos() {
   const [f, setF] = useState(fondos);
   useEffect(() => {
     oyentes.add(setF);
-    if (fondos && Date.now() - fondosT < 300000) return () => oyentes.delete(setF);
+    if ((fondos && Date.now() - fondosT < 300000) || (!fondosP && !fondosE.puede())) return () => oyentes.delete(setF);
     let vivo = true;
     fondosP = fondosP || fetch('/api/avisos/fondos').then((x) => (x.ok ? x.json() : null)).catch(() => null)
-      .then((d) => { fondosP = null; if (d && d.f) { fondos = d.f; fondosT = Date.now(); } return fondos; });
+      .then((d) => { fondosP = null; if (d && d.f) { fondos = d.f; fondosT = Date.now(); fondosE.bien(); } else fondosE.mal(); return fondos; });
     fondosP.then((x) => { if (vivo) setF(x); });
     return () => { vivo = false; oyentes.delete(setF); };
   }, []);

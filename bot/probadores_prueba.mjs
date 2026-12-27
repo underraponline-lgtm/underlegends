@@ -173,6 +173,21 @@ else {
   await due({ op: 'sumar', id: CIRO, grupo: 3 }); await due({ op: 'fechas', grupo: 3, desde: hoy, hasta: dia(2) }); await abre('probadores');
   const ci0 = nv(CIRO); await yo(CIRO, 'aceptar');
   ok(ci0 === undefined && nv(CIRO) === 1 && (await pedir('racha', { quien: CIRO })).nueva === 1 && nv(CIRO, { ahora: Date.now() + 9 * DIA }) === undefined, 'un beta tester la ve si aceptó y mientras su grupo está abierto');
+  // 🐞 lo que falla en la versión aparte
+  const rep1 = (quien, x = {}) => pedir('reportar', Object.assign({ quien, llave: 'pagina:crews/manejar', que: 'pagina', texto: 'El botón <b>no</b> hace nada' }, x));
+  const fa = await rep1(CIRO), fb = await rep1(CIRO), fc = await rep1(ANA);
+  ok(fa.ok && fb.repetido && fb.id === fa.id && fc.error === 'no', 'quien ve la versión aparte cuenta qué falla; repetido es uno, y a quien no la ve no se le guarda', [fa, fb, fc]);
+  ok(!o.sql.exec('SELECT 1 AS x FROM reportes').toArray().length && kv === 0, 'no se mezcla con los reportes de las llaves ni va a KV');
+  let pasaron = 0, tope = null;
+  for (let i = 0; i < 40; i++) { const r = await rep1(CIRO, { texto: 'falla número ' + i }); if (r.ok) pasaron++; else tope = r; }
+  ok(pasaron === P.FALLAS_DIA - 1 && tope.error === 'tope', 'hasta ' + P.FALLAS_DIA + ' por día cada quien', [pasaron, tope]);
+  const pf = (await due({ op: 'ver' })).prob.fallas, hecha = (await due({ op: 'falla', i: fa.id, si: true })).prob.fallas;
+  ok(pf.length === 30 && pf.some((x) => x.ruta === 'crews/manejar' && x.tx === 'El botón bno/b hace nada' && x.n) && hecha[29].i === fa.id && hecha[29].listo > 0, 'salen en el Dashboard con quién, dónde y qué; las resueltas van al final', hecha[29]);
+  const vr = (x, id = CIRO) => A.validarReporte(Object.assign({ llave: 'pagina:ligas', que: 'pagina', texto: 'no abre' }, x), id, Date.now());
+  ok(vr({}).llave === 'pagina:ligas' && vr({ que: 'otro' }).error === 'que' && vr({ llave: '12' }).error === 'llave' && vr({ llave: 'pagina:<b>' }).error === 'llave'
+    && vr({ llave: 'pagina:' + 'x'.repeat(61) }).error === 'llave' && vr({ texto: 'x' }).error === 'texto' && vr({ texto: 'x'.repeat(301) }).error === 'largo', 'la llave `pagina:` sólo vale con `que: pagina`, y al revés');
+  await pedir('olvidar', { quien: CIRO });
+  ok(!o.sql.exec('SELECT 1 AS x FROM prob_falla').toArray().length, 'y se van con quien pide que lo olviden');
   for (const k of P.PUERTAS) await abre(k, false);
   ok(![ANA, CIRO, DANI, EVA].some((q) => nv(q, { roles: ['owner'] })), 'y se cierran al momento');
   await due({ op: 'quitar', id: CIRO }); await due({ op: 'fechas', grupo: 3 }); o.guardar('socio_repre', rep || {});

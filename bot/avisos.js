@@ -2899,12 +2899,15 @@ export const REELS_MAX_K = 4;
 export const REELS_LOTE = 30;
 export const REELS_DIA_MAX = 3000;
 
-/** Un voto de `/reels-voto` con forma: `{v, k}`, o `null`. `k: ''` es «sacar mi voto» */
+/** Un voto de `/reels-voto` con forma: `{v, k}`, o `null`. `k: ''` es «sacar mi voto».
+ * 🔴 En los videos de la Liga la página manda `liga:<clave del perfil>` (reels.jsx) y los dos puntos no pasaban por `claveValida()`:
+ * hasta el 27/12/2026 ningún voto de un short de la Liga se guardó, y la página decía «Prueba de nuevo» */
 export function reelVotoValido(d) {
   if (!d || typeof d !== 'object') return null;
   const v = String(d.v || '');
   const k = typeof d.k === 'string' ? d.k : null;
-  if (!REEL_ID.test(v) || k === null || (k !== '' && !(k.length <= 40 && claveValida(k)))) return null;
+  const c = String(k || '').replace(/^liga:/, '');
+  if (!REEL_ID.test(v) || k === null || (k !== '' && !(c.length <= 40 && claveValida(c)))) return null;
   return { v, k };
 }
 
@@ -4290,15 +4293,16 @@ export function premioRed(s) {
 /**
  * 🎨 Cómo se ve la tarjeta de ese servidor: `{col, ico, ban, mult, dorado}`. Sale de `meta.eh` (`_eventos_hoy()` de
  * bot/subir_datos.py: el color de `datos/colores_sv_marca.json`, el ícono de `datos/iconos_sv.json`, el banner de
- * `bot/paginas/banners/` y la semana de `datos/multiplicadores.json`), así ningún color vive en el Worker. Pura.
+ * `bot/paginas/banners/` y la semana de `datos/multiplicadores.json`), así ningún color vive en el Worker. `ini`: cuándo
+ * empieza; el que cae después de la semana no lleva su ×N (anunciado el 3/1 para el 4, prometía puntos de la T1). Pura.
  */
-export function visualRed(sv, meta, ahora) {
+export function visualRed(sv, meta, ahora, ini = 0) {
   const eh = (meta && meta.eh) || {};
   const hex = String((eh.col || {})[sv] || '').replace('#', '');
   const ic = String((eh.ico || {})[sv] || '');
   const ban = String((eh.ban || {})[sv] || '');
   const sem = eh.sem || {};
-  const vale = !!sem.hasta && ahora < Date.parse(sem.hasta) && !(ahora < Date.parse(sem.desde || 0));
+  const vale = !!sem.hasta && Math.max(ahora, Number(ini) || 0) < Date.parse(sem.hasta) && !(ahora < Date.parse(sem.desde || 0));
   const mult = vale ? Number((sem.mult || {})[sv]) || 0 : 0;
   const d = sem.dorado || null;
   return {
@@ -5776,6 +5780,8 @@ export const QUE_REPORTE = {
   // 🚩 REPORTAR USUARIO (Dlx, 21/10/2026, al remake del perfil: «que se pueda reportar… en los 3 puntos, o sea reportar
   // usuario»): su frase, su foto, su nombre o lo que publicó. Llave `perfil:<clave>`, siempre con texto
   perfil: 'Algo de su perfil',
+  // 🐞 LO QUE FALLA EN LA VERSIÓN APARTE (27/12/2026): llave `pagina:<parte>`. Va a Dashboard → Probadores (`PB.falla()`)
+  pagina: 'Algo de la página nueva',
 };
 //: cuántos reportes puede mandar una persona en 24 h
 export const REPORTE_TOPE = 5;
@@ -5794,6 +5800,14 @@ export function validarReporte(d, id, ahora) {
   // 🏟️ y `liga:<id>`, un nombre de una liga (14/10/2026, Dlx: «Sí, a Reportes»): sólo «un nombre» u «otra cosa»
   // 🚩 y `perfil:<clave>` (21/10/2026): un usuario, sólo con `que: 'perfil'`
   const perfil = llave.startsWith('perfil:');
+  if (llave.startsWith('pagina:') || (d && d.que === 'pagina')) {
+    if (!PB.rutaFalla(llave)) return { error: 'llave', estado: 400 };
+    if (d.que !== 'pagina') return { error: 'que', estado: 400 };
+    const t = String(d.texto || '').replace(/\s+/g, ' ').trim();
+    if (t.length > 300) return { error: 'largo', estado: 413 };
+    // una cuenta nueva también: quién puede lo dice el objeto (`PB.veNueva()`), y a esa gente la eligió Dlx
+    return t.length < 3 ? { error: 'texto', estado: 400 } : { llave, que: 'pagina', texto: t, batalla: '' };
+  }
   if (perfil ? !claveValida(llave.slice(7)) : !/^(\d{1,6}|v:\d{15,22}|liga:[a-z0-9-]{2,40})$/.test(llave)) return { error: 'llave', estado: 400 };
   const que = String((d && d.que) || '');
   if (!Object.prototype.hasOwnProperty.call(QUE_REPORTE, que)) return { error: 'que', estado: 400 };
@@ -7330,6 +7344,10 @@ export function cookieSesion(ses, segundos) {
 export class SesionCaida extends Error {
   constructor() { super('el objeto no contestó por la sesión'); this.name = 'SesionCaida'; }
 }
+/** 🛡️ Esta persona pasó su techo de pedidos (27/12/2026, ver `sesionFreno()` del objeto): 429, no 503 */
+export class SesionFrenada extends SesionCaida {
+  constructor() { super(); this.name = 'SesionFrenada'; }
+}
 
 /** Lo que contestó el objeto; `{}` si dijo que no (404: no existe o venció; 400: mal escrita), y `null` si no contestó */
 async function alObjetoSesion(env, sub, cuerpo) {
@@ -7338,7 +7356,7 @@ async function alObjetoSesion(env, sub, cuerpo) {
     const r = await elObjeto(env).fetch('https://avisos/sesion/' + sub, {
       method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' },
     });
-    return r.ok ? await r.json() : r.status === 404 || r.status === 400 ? {} : null;
+    return r.ok ? await r.json() : r.status === 404 || r.status === 400 ? {} : r.status === 429 ? { frenada: 1 } : null;
   } catch (e) {
     return null;
   }
@@ -7372,6 +7390,7 @@ export async function sesionDe(env, req, alarga = false) {
   if (!ses) return '';
   const r = await alObjetoSesion(env, 'quien', alarga === true ? { ses, alarga: 1 } : { ses });
   if (!r && env.AVISOS) throw new SesionCaida();
+  if (r && r.frenada) throw new SesionFrenada();
   if (r && r.r === 1) ALARGADAS.add(req);
   return r && /^[0-9]{5,25}$/.test(String(r.quien || '')) ? String(r.quien) : '';
 }
@@ -7420,8 +7439,9 @@ export async function quienPide(req, env, d) {
   let q;
   try { q = t ? await discordDe(t) : { id: await sesionDe(env, req, true) }; } catch (e) {
     if (!(e instanceof SesionCaida)) throw e;
-    q = { error: 'ocupado' };
+    q = { error: e instanceof SesionFrenada ? 'demasiados' : 'ocupado' };
   }
+  if (q.error === 'demasiados') return { error: 'demasiados', estado: 429 };
   // 🧾 con QUÉ pidió (23/11/2026): es la puerta de todo lo de la página con cuenta, así que alcanza con anotarlo acá
   if (q.id) { await anotarUso(env, q.id, 'web', accionWeb(req)); return { id: q.id }; }
   if (q.error === 'ocupado') return { error: 'discord_ocupado', estado: 503 };
@@ -10708,6 +10728,8 @@ export async function vigilar(env, servidores, dueno, dormido) {
 // es lo que hace atómico el «¿ya avisé este mensaje?»: dos minutos que se
 // pisan no pueden avisar dos veces.
 
+//: cuántos pedidos con sesión puede hacer una persona (ver `sesionFreno()`)
+export const SESION_FRENO = { minuto: 180, hora: 2500 };
 export class Avisos {
   constructor(state, env) {
     this.state = state;
@@ -16915,7 +16937,7 @@ export class Avisos {
           try { meta = JSON.parse((await this.env.KV.get('meta')) || '{}'); } catch (e) { meta = {}; }
         }
         c.ins = invitacionPara(c, this.leer('canales'), meta);
-        c.vis = visualRed(c.sv, meta, ahora);
+        c.vis = visualRed(c.sv, meta, ahora, c.ini);
         if (c.img) c.vis.img = await this.copiarAfiche(p.id, c.img);
         delete c.img;
         this.sql.exec('UPDATE posts SET cuerpo = ? WHERE id = ?', JSON.stringify(c), p.id);
@@ -18573,6 +18595,10 @@ export class Avisos {
       return json({ error: 'faltan datos' }, 400);
     }
     const ahora = Date.now();
+    if (d.que === 'pagina') {
+      const f = PB.falla(this, d, PB.veNueva(this, quien, { dueno: DUENO, roles: () => this.rolesPanelDe(quien), ahora }) === 1, ahora);
+      return json(f, f.estado || 200);
+    }
     const texto = String(d.texto || '').slice(0, 300);
     const batalla = String(d.batalla || '').slice(0, 120);
     const igual = this.sql.exec('SELECT id FROM reportes WHERE quien = ? AND llave = ? AND que = ? ' +
@@ -23823,6 +23849,7 @@ export class Avisos {
     if (ruta === '/sesion/quien') {
       const f = this.sql.exec('SELECT quien, vence FROM sesiones WHERE h = ? AND vence > ?', h, ahora).toArray()[0];
       if (!f) return json({ error: 'no' }, 404);
+      if (this.sesionFreno(String(f.quien), ahora)) return json({ error: 'demasiados' }, 429);
       // 🔁 una vez por día y no en cada pedido: es una fila escrita (ver `SESION_DIAS`)
       const toca = d.alarga === 1 && f.vence < ahora + (SESION_DIAS - 1) * DIA_MS;
       if (toca) this.sql.exec('UPDATE sesiones SET vence = ? WHERE h = ?', ahora + SESION_DIAS * DIA_MS, h);
@@ -23833,6 +23860,29 @@ export class Avisos {
       return json({ ok: true });
     }
     return json({ error: 'no existe' }, 404);
+  }
+
+  /**
+   * 🛡️ EL TECHO DE CADA PERSONA (27/12/2026). El freno por IP es de cada máquina de Cloudflare y cuenta tarde; éste es uno solo
+   * para todos, porque el objeto es uno, y cuenta a la PERSONA aunque cambie de red. Está en la puerta por la que pasa todo lo
+   * que lleva sesión, antes de que nadie lea sus tablas. En memoria: no escribe ni lee una fila, y se olvida si el objeto se
+   * duerme (con pedidos seguidos no se duerme).
+   * Medido ese día: abrir la página con cuenta son ~20 de éstos, y diez minutos en la sección que más pide, ~50. Dlx no se
+   * frena: el Dashboard pide de a muchos
+   */
+  sesionFreno(quien, ahora = Date.now()) {
+    if (quien === DUENO) return false;
+    const m = this.sesMem || (this.sesMem = new Map());
+    let x = m.get(quien);
+    if (!x || ahora - x.h >= 3600000) {
+      if (m.size >= 5000) for (const [k, v] of m) if (ahora - v.h >= 3600000) m.delete(k);
+      x = { h: ahora, nh: 0, t: ahora, n: 0 };
+      m.set(quien, x);
+    }
+    if (ahora - x.t >= 60000) { x.t = ahora; x.n = 0; }
+    x.n++;
+    x.nh++;
+    return x.n > SESION_FRENO.minuto || x.nh > SESION_FRENO.hora;
   }
 
   // ── el precio por cabeza ─────────────────────────────────────────────
@@ -27191,8 +27241,15 @@ export class Avisos {
     // 🙈 Dlx y los bots no cuentan
     if (quien && FUERA_DE_NUMEROS.has(quien)) return json({ ok: true });
     const antes = this.sql.exec('SELECT t, quien, s FROM aqui WHERE k = ?', k).toArray()[0];
-    if (!antes && this.sql.exec('SELECT COUNT(*) AS n FROM aqui WHERE t > ?', ahora - AQUI_VIVO_MIN * MIN).toArray()[0].n >= 6000) {
-      return json({ ok: true });
+    // ⚡ cuántas hay, contadas una vez por minuto (27/12/2026): cada pestaña nueva leía una fila por cada una de las abiertas,
+    // o sea que con el doble de gente eran cuatro veces más filas. Entre cuenta y cuenta se suman las que entran
+    if (!antes) {
+      const C = this.aquiCuenta;
+      if (!C || ahora - C.t >= MIN || ahora < C.t) {
+        this.aquiCuenta = { t: ahora, n: this.sql.exec('SELECT COUNT(*) AS n FROM aqui WHERE t > ?', ahora - AQUI_VIVO_MIN * MIN).toArray()[0].n };
+      }
+      if (this.aquiCuenta.n >= 6000) return json({ ok: true });
+      this.aquiCuenta.n++;
     }
     this.sql.exec('INSERT INTO aqui (k, quien, s, t, ini) VALUES (?, ?, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET quien = excluded.quien, ' +
       's = excluded.s, t = excluded.t', k, quien, s, ahora, ahora);

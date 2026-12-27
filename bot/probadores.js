@@ -19,6 +19,9 @@ export const MAX_GENTE = 30;
 export const MAX_TAREAS = 12;
 export const NOTAS_DIA = 10;
 export const NOTAS_TOTAL = 40;
+//: 🐞 lo que falla en la versión aparte (`falla()`): cuántas puede contar cada quien por día, y en total
+export const FALLAS_DIA = 30;
+export const FALLAS_TOTAL = 300;
 //: una prueba no dura más que esto: unas fechas mal puestas no la dejan abierta meses
 export const MAX_DIAS = 45;
 //: lo que respondieron se borra solo a los 200 días (lo dice /privacidad)
@@ -73,6 +76,8 @@ export function tablas(sql) {
     + "seg INTEGER NOT NULL DEFAULT 0, pag TEXT NOT NULL DEFAULT '', PRIMARY KEY (quien, tarea)) WITHOUT ROWID");
   sql.exec("CREATE TABLE IF NOT EXISTS prob_nota (i INTEGER PRIMARY KEY, quien TEXT NOT NULL, tarea TEXT NOT NULL, t INTEGER NOT NULL, tipo TEXT NOT NULL, "
     + "pag TEXT NOT NULL DEFAULT '', tx TEXT NOT NULL)");
+  sql.exec('CREATE TABLE IF NOT EXISTS prob_falla (i INTEGER PRIMARY KEY, quien TEXT NOT NULL, ruta TEXT NOT NULL, t INTEGER NOT NULL, tx TEXT NOT NULL, '
+    + 'listo INTEGER NOT NULL DEFAULT 0)');
 }
 
 const uno = (o, sql, ...x) => o.sql.exec(sql, ...x).toArray()[0] || null;
@@ -167,6 +172,25 @@ function nota(o, quien, tarea, tipo, pag, tx, ahora) {
   if (Number(n.n) >= NOTAS_TOTAL || Number(n.hoy) >= NOTAS_DIA) return false;
   o.sql.exec('INSERT INTO prob_nota (quien, tarea, t, tipo, pag, tx) VALUES (?, ?, ?, ?, ?, ?)', quien, tarea, ahora, tipo, pag, tx);
   return true;
+}
+
+// 🐞 LO QUE FALLA EN LA VERSIÓN APARTE (27/12/2026): quien la ve escribe qué falló y la página agrega en qué parte estaba. Entra por
+// `/avisos/reportar` con la llave `pagina:<ruta>`, pero se guarda acá y no con los reportes de las llaves: ésos van a ✅ Decidir.
+/** `[ruta]` de una llave `pagina:…`, o `null`. Sin nada de nadie: letras, números, barras y guiones. */
+export const rutaFalla = (llave) => { const m = /^pagina:([a-z0-9/_-]{1,60})$/.exec(String(llave || '')); return m ? m[1] : null; };
+
+/** Guarda una falla: `{ok, id}` o `{error, estado}`. Sólo de quien ve la versión aparte (`ve`), y la misma dos veces en un día es una. */
+export function falla(o, d, ve, ahora = Date.now()) {
+  const quien = String((d && d.quien) || ''), r = rutaFalla(d && d.llave), tx = texto(d && d.texto, 300);
+  if (!QUIEN.test(quien) || !r) return { error: 'llave', estado: 400 };
+  if (!ve) return { error: 'no', estado: 403 };
+  if (tx.length < 3) return { error: 'texto', estado: 400 };
+  const ya = uno(o, 'SELECT i FROM prob_falla WHERE quien = ? AND ruta = ? AND tx = ? AND t > ?', quien, r, tx, ahora - DIA_MS);
+  if (ya) return { ok: true, id: ya.i, repetido: true };
+  const n = uno(o, 'SELECT COUNT(*) AS n, SUM(CASE WHEN t > ? THEN 1 ELSE 0 END) AS hoy FROM prob_falla WHERE quien = ?', ahora - DIA_MS, quien);
+  if (Number(n.n) >= FALLAS_TOTAL || Number(n.hoy) >= FALLAS_DIA) return { error: 'tope', estado: 429 };
+  o.sql.exec('INSERT INTO prob_falla (quien, ruta, t, tx) VALUES (?, ?, ?, ?)', quien, r, ahora, tx);
+  return { ok: true, id: uno(o, 'SELECT MAX(i) AS i FROM prob_falla').i };
 }
 
 export const OPS = ['aceptar', 'si', 'no', 'trabo', 'salir'];
@@ -328,10 +352,13 @@ export function panel(o, { grupo = 0, dueno = '', roles = [], ahora = Date.now()
     tareas: c.tareas, fabrica: c.tareas === DE_FABRICA ? 1 : 0, senales: SENALES, grupo: g, hoy: diaET(ahora), topes: { gente: MAX_GENTE, tareas: MAX_TAREAS, dias: MAX_DIAS },
     res: resultados(c.tareas, filas, notas, comprobador(o, c.tareas, filas)),
     sug: sugerencias(o, { ahora, dueno, todo: roles.includes('owner') }), todo: roles.includes('owner') ? 1 : 0, nueva: puertas(o),
+    // las que faltan ver, primero; quien escribió puede no ser un probador (Dlx, el staff, un socio)
+    fallas: todos(o, 'SELECT i, quien, ruta, t, tx, listo FROM prob_falla ORDER BY listo > 0, t DESC LIMIT 150')
+      .map((x) => Object.assign({}, x, { n: (nom.get(x.quien) || ['Alguien'])[0] })),
   };
 }
 
-export const OPS_DUENO = ['ver', 'sumar', 'quitar', 'fechas', 'tareas', 'fabrica', 'premio', 'nueva'];
+export const OPS_DUENO = ['ver', 'sumar', 'quitar', 'fechas', 'tareas', 'fabrica', 'premio', 'nueva', 'falla'];
 
 /** Las tareas que mandó el Dashboard, revisadas: `[tareas, '']` o `[null, por qué no]`. Una nueva llega sin `id`. */
 export function validarTareas(xs, antes, ahora = Date.now()) {
@@ -384,6 +411,8 @@ export function dueno(o, d, ahora = Date.now(), DUENO = '') {
     if (!d.roles.includes('owner')) return { error: 'eso lo abre sólo Dlx' };
     if (!PUERTAS.includes(d.puerta)) return { error: 'esa puerta no existe' };
     guardar({ nueva: Object.assign(puertas(o), { [d.puerta]: d.si ? 1 : 0 }) });
+  } else if (op === 'falla') {
+    o.sql.exec('UPDATE prob_falla SET listo = ? WHERE i = ?', d.si ? ahora : 0, Number(d.i) || 0);
   } else if (op === 'fabrica') {
     guardar({ tareas: null });
   } else if (op === 'premio') {
@@ -398,11 +427,12 @@ export function dueno(o, d, ahora = Date.now(), DUENO = '') {
 /** 🗑️ «Olvidarme», y quitar a alguien desde el Dashboard: se va todo lo suyo. */
 export function olvidar(o, quien) { for (const t of TABLAS_QUIEN) o.sql.exec('DELETE FROM ' + t + ' WHERE quien = ?', String(quien)); }
 /** 🔁 perdió su cuenta y tiene otra: sus tareas la siguen (`mudarCuenta()` de bot/avisos.js) */
-export const TABLAS_QUIEN = ['prob_gente', 'prob_tarea', 'prob_nota'];
+export const TABLAS_QUIEN = ['prob_gente', 'prob_tarea', 'prob_nota', 'prob_falla'];
 /** 🧹 cada noche: lo que respondieron no se guarda para siempre */
 export function limpiar(o, ahora = Date.now()) {
   const corte = ahora - GUARDA_DIAS * DIA_MS;
   o.sql.exec('DELETE FROM prob_nota WHERE t < ?', corte);
+  o.sql.exec('DELETE FROM prob_falla WHERE t < ?', corte);
   o.sql.exec('DELETE FROM prob_tarea WHERE fin < ?', corte);
   o.sql.exec('DELETE FROM prob_gente WHERE alta < ? AND ini < ?', corte, corte);
 }
@@ -435,6 +465,6 @@ export async function rutaDueno(req, env, quienPide, rolesPanel) {
   const roles = await rolesPanel(q.id);
   if (!esDelPanel(roles)) return json({ error: 'no' }, 403);
   try {
-    return await alObjeto(env, 'dueno-probadores', { op: d.op, id: d.id, grupo: d.grupo, desde: d.desde, hasta: d.hasta, tareas: d.tareas, si: d.si, puerta: d.puerta, g_res: d.g_res, roles });
+    return await alObjeto(env, 'dueno-probadores', { op: d.op, id: d.id, grupo: d.grupo, desde: d.desde, hasta: d.hasta, tareas: d.tareas, si: d.si, puerta: d.puerta, i: d.i, g_res: d.g_res, roles });
   } catch (e) { return json({ error: 'objeto' }, 502); }
 }

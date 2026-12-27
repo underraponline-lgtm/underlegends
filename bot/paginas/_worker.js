@@ -36,6 +36,18 @@
  */
 const ORIGEN = 'https://liga-global-bot.liga-global-ul.workers.dev';
 
+// 🔌 CÓMO SE LLEGA AL WORKER DEL BOT (27/12/2026). Por su dirección pública, cada pedido que no sale del borde cuenta DOS
+// veces en el cupo del día (éste y el del Worker). Con el enlace directo de Cloudflare (service binding `BOT`, se agrega en
+// el panel del proyecto de Pages) es el mismo pedido y cuenta una sola. Sin el enlace, o si falla antes de contestar un GET,
+// va por la dirección de siempre: agregarlo o sacarlo no cambia nada de lo que se ve.
+// ⚠️ Un POST que falló no se repite: pudo haber llegado
+let BOT = null;
+async function alBot(u, init) {
+  if (!BOT) return fetch(u, init);
+  if (init && init.method && init.method !== 'GET') return BOT.fetch(new Request(u, init));
+  try { return await BOT.fetch(new Request(u, init)); } catch (e) { return fetch(u, init); }
+}
+
 // 🔔 LAS RUTAS DE LOS AVISOS, UNA POR UNA Y CON SU METODO. Son las únicas
 // que pasan escritura, y la regla de arriba sigue en pie: ninguna de estas
 // llega al `POST /` del Worker —las interacciones de Discord—, porque el
@@ -436,6 +448,43 @@ function aquiDeMas(req) {
 // 👥 lo que cambia la lista pública de las crews: una acción de la gente y lo del dueño (ver el final de `avisos()`)
 const CREW_ACCION = { '/api/avisos/crew': 1, '/api/avisos/dueno/crew': 1 };
 
+// 🗃️ LO PÚBLICO QUE CASI NO CAMBIA, MÁS TIEMPO EN EL NAVEGADOR (27/12/2026): volver a abrir la página lo pedía de nuevo a los
+// 20 s. ⚠️ Sólo lo que nadie espera ver cambiar después de tocar algo: los marcos (`/pases`), los fondos, las crews, los
+// seguidores y los votos siguen en 20 s, y lo en vivo también
+const EN_NAVEGADOR = { '/api/avisos/clave': 3600, '/api/avisos/vs-fondos': 600, '/api/avisos/reels-stats': 600, '/api/avisos/niveles': 120 };
+
+// 🙈 LO QUE SIN CUENTA ES IGUAL PARA TODOS, POR EL BORDE (27/12/2026): la Tienda para mirar y el sorteo se piden por POST, así
+// que cada visita sin cuenta los hacía armar de nuevo en el objeto. ⚠️ Sólo con el cuerpo EXACTO que manda la página: con
+// un permiso adentro la respuesta es de alguien, y va como siempre. La Tienda `anon` contesta lo mismo aunque haya sesión
+const ANONIMO = { '/api/avisos/tienda': { cuerpo: '{"anon":1}', sesion: true }, '/api/avisos/sorteo': { cuerpo: '{}', sesion: false } };
+const ANONIMO_TTL = 60;
+
+// 📦 LO QUE LA PÁGINA CUENTA DE SÍ MISMA, EN UN PEDIDO (27/12/2026, web/src/contar.js): la visita, la sección, «estoy en la
+// página» y los toques salían en cuatro. Van juntos hasta el Worker, que los reparte (`juntoPagina()` de bot/worker.js).
+// ⚠️ LISTA CERRADA, y ninguno contesta nada que la página espere: algo con respuesta no va acá. Los dos códigos de la
+// pestaña (`lg:aqui` y `lg:paso`) viajan juntos pero al objeto llegan separados, y no se guarda que vinieron en el mismo
+const JUNTO = { visita: 200, seccion: 200, aqui: 200, clics: 9000 };          // cuánto puede medir cada uno, como en bot/avisos.js
+const JUNTO_MAX = 8;
+async function junto(req, url) {
+  if (req.method !== 'POST') return new Response('no', { status: 405 });
+  const crudo = await req.text();
+  if (crudo.length > 12000) return new Response('demasiado grande', { status: 413 });
+  const cab = { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' };
+  let d = null;
+  try { d = JSON.parse(crudo); } catch (e) { d = null; }
+  const ps = (d && Array.isArray(d.p) ? d.p : []).slice(0, JUNTO_MAX).filter((x) => Array.isArray(x) && Object.hasOwn(JUNTO, x[0])
+    && x[1] && typeof x[1] === 'object' && !Array.isArray(x[1]) && JSON.stringify(x[1]).length <= JUNTO[x[0]]);
+  if (!ps.length) return new Response('{"error":"faltan datos"}', { status: 400, headers: cab });
+  // los mismos frenos que por separado (ver `avisos()`): lo que ya contó hoy desde esa IP no sigue
+  const van = ps.filter(([que, x]) => (que === 'seccion' ? !visitaRepetida(req, 's:' + String(x.ev || '').slice(0, 20))
+    : que === 'aqui' ? !aquiDeMas(req) : que === 'visita' ? !visitaRepetida(req, x.ya === 1 ? 'sem' : '') : true));
+  if (!van.length) return new Response('{"ok":true}', { headers: cab });
+  const headers = { accept: 'application/json', 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
+  if (sesion(req)) headers['x-lg-ses'] = sesion(req);
+  const r = await alBot(ORIGEN + '/avisos/junto', { method: 'POST', headers, body: JSON.stringify({ p: van }) });
+  return new Response(r.body, { status: r.status, headers: cab });
+}
+
 async function avisos(req, url, ctx) {
   const metodo = AVISOS[url.pathname];
   if (req.method !== metodo) return new Response('no', { status: 405 });
@@ -451,7 +500,7 @@ async function avisos(req, url, ctx) {
       return new Response('{"ok":true}', { headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO,
         'cache-control': 'no-store' } });
     }
-    const r = await fetch(ORIGEN + (secc ? '/avisos/seccion' : '/avisos/tutorial'), { method: 'POST', headers: { 'content-type': 'application/json',
+    const r = await alBot(ORIGEN + (secc ? '/avisos/seccion' : '/avisos/tutorial'), { method: 'POST', headers: { 'content-type': 'application/json',
       accept: 'application/json', 'x-lg-ip': ipDe(req) }, body: JSON.stringify({ ev }) });
     return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO,
       'cache-control': 'no-store' } });
@@ -475,7 +524,7 @@ async function avisos(req, url, ctx) {
     init.body = req.body;
     init.duplex = 'half';
     const p = new URLSearchParams({ id: String(url.searchParams.get('id') || '').slice(0, 40), n: String(url.searchParams.get('n') || '').slice(0, 4) });
-    const r = await fetch(ORIGEN + '/avisos/dueno/lanzar-parte?' + p, init);
+    const r = await alBot(ORIGEN + '/avisos/dueno/lanzar-parte?' + p, init);
     return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
   }
   let ttl = 0;
@@ -496,6 +545,11 @@ async function avisos(req, url, ctx) {
     if (cuerpo.length > (vsf ? 1700000 : grande ? 900000 : aj ? 16384 : lz ? 24000 : url.pathname === '/api/avisos/clics' ? 9000 : 4096)) return new Response('demasiado grande', { status: 413 });
     init.body = cuerpo;
     init.headers['content-type'] = 'application/json';
+    const an = ANONIMO[url.pathname];
+    if (an && cuerpo === an.cuerpo && (an.sesion || !sesion(req))) {
+      return delBorde(ctx, url, ANONIMO_TTL, () => alBot(ORIGEN + url.pathname.slice('/api'.length), init),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
+    }
     if (sesion(req)) init.headers['x-lg-ses'] = sesion(req);
   } else if (url.pathname.endsWith('/clave')) {
     // la clave pública no cambia: una hora en el borde
@@ -538,7 +592,7 @@ async function avisos(req, url, ctx) {
     ttl = 300;
   }
   const cab = { 'content-type': 'application/json; charset=utf-8', ...SEGURO,
-    'cache-control': metodo === 'GET' ? 'public, max-age=20' : 'no-store' };
+    'cache-control': metodo === 'GET' ? `public, max-age=${EN_NAVEGADOR[url.pathname] || 20}` : 'no-store' };
   // ⚡ por el borde de verdad (ver `delBorde()`); `?r=` es «lo de ahora»: después de elegir un marco (`refrescarPases()`)
   if (metodo === 'GET' && ttl) {
     // 🎬 LA ÚNICA GET CON UN DATO EN LA DIRECCIÓN (24/11/2026): el video de `/reels-votos?v=`. El resto de este proxy no
@@ -548,15 +602,15 @@ async function avisos(req, url, ctx) {
     if (url.pathname === '/api/avisos/reels-votos') {
       const v = url.searchParams.get('v') || '';
       if (!REEL_ID.test(v)) {
-        const r = await fetch(ORIGEN + '/avisos/reels-votos', init);
+        const r = await alBot(ORIGEN + '/avisos/reels-votos', init);
         return new Response(r.body, { status: r.status, headers: { ...cab, 'cache-control': 'no-store' } });
       }
-      return delBorde(ctx, new URL(url.origin + url.pathname + '/' + v), ttl, () => fetch(ORIGEN + '/avisos/reels-votos?v=' + v, init), cab, false);
+      return delBorde(ctx, new URL(url.origin + url.pathname + '/' + v), ttl, () => alBot(ORIGEN + '/avisos/reels-votos?v=' + v, init), cab, false);
     }
-    return delBorde(ctx, url, ttl, () => fetch(ORIGEN + url.pathname.slice('/api'.length), init), cab,
+    return delBorde(ctx, url, ttl, () => alBot(ORIGEN + url.pathname.slice('/api'.length), init), cab,
       url.searchParams.has('r') && frescoPermitido(url.pathname));
   }
-  const r = await fetch(ORIGEN + url.pathname.slice('/api'.length), init);
+  const r = await alBot(ORIGEN + url.pathname.slice('/api'.length), init);
   // 👥 una crew que cambió (18/11/2026): se tira la copia de `/api/avisos/crews` del borde de esta ciudad antes de
   // contestar, así quien actuó ve la lista nueva al instante —la página la vuelve a pedir enseguida (`accionCrew()` de
   // web/src/crews.js)— y no hasta 30 s después. Los demás la ven con el borde, como el resto de lo público
@@ -703,7 +757,7 @@ function jsonDelOrigen(ruta, req) {
   const ahora = Date.now();
   const hay = MEMO_JSON.get(ruta);
   if (hay && ahora - hay.t < 60000) return hay.p;
-  const p = fetch(ORIGEN + ruta, { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) }, cf: { cacheTtl: 300, cacheEverything: true } })
+  const p = alBot(ORIGEN + ruta, { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) }, cf: { cacheTtl: 300, cacheEverything: true } })
     .then((r) => (r.ok ? r.json() : null)).catch(() => null)
     .then((v) => { if (v == null && MEMO_JSON.get(ruta) === nuevo) MEMO_JSON.delete(ruta); return v; });
   const nuevo = { t: ahora, p };
@@ -1126,7 +1180,7 @@ async function hayOg(tipo, slug) {
 // Sólo si el link está abierto esta temporada (`/avisos/ref-link`); si no, la vista de siempre
 async function vistaRef(req, env, k, url) {
   const [x, rl] = await Promise.all([fichaVista(k, req).catch(() => null),
-    fetch(ORIGEN + '/avisos/ref-link?k=' + encodeURIComponent(k), { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) },
+    alBot(ORIGEN + '/avisos/ref-link?k=' + encodeURIComponent(k), { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) },
       cf: { cacheTtl: 60, cacheEverything: true } }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]);
   if (!x || !rl || !rl.activo) return null;
   const nombre = String(x.f.n || k).trim();
@@ -1139,6 +1193,7 @@ async function vistaRef(req, env, k, url) {
 
 export default {
   async fetch(req, env, ctx) {
+    BOT = env && env.BOT && typeof env.BOT.fetch === 'function' ? env.BOT : null;
     const url = new URL(req.url);
     const ua = req.headers.get('user-agent') || '';
 
@@ -1174,7 +1229,7 @@ export default {
     const mCod = req.method === 'GET' && /^\/c\/([a-hjkmnp-z2-9]{10})\/?$/i.exec(url.pathname);
     if (mCod) {
       const cod = mCod[1].toLowerCase();
-      const r = await fetch(ORIGEN + '/avisos/crew-link?cod=' + cod, { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) } })
+      const r = await alBot(ORIGEN + '/avisos/crew-link?cod=' + cod, { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) } })
         .catch(() => null);
       const j = r && r.ok ? await r.json().catch(() => null) : null;
       const id = j && j.crew ? String(j.crew) : '';
@@ -1255,6 +1310,7 @@ export default {
       if (o !== null && o !== url.origin) return new Response('no', { status: 403, headers: SEGURO });
     }
 
+    if (url.pathname === '/api/avisos/junto') return junto(req, url);
     if (AVISOS[url.pathname]) return avisos(req, url, ctx);
 
     // 🎙️💎 LOS EVENTOS GRABADOS (28/11/2026, bot/grabados.js). La lista va con la sesión de quien mira —cada uno oye algo
@@ -1265,19 +1321,26 @@ export default {
       // 📚 el índice de todos los eventos grabados (`?lista=1`) es igual para todos: sin sesión y por el borde
       if (url.search === '?lista=1') {
         return delBorde(ctx, new URL(url.origin + '/api/grabados/lista'), 300,
-          () => fetch(ORIGEN + '/grabados?lista=1', { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) } }),
+          () => alBot(ORIGEN + '/grabados?lista=1', { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) } }),
           { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60' });
+      }
+      // sin cuenta, la de una llave es igual para todos (los 30 s de prueba): un minuto en el borde, una copia por llave
+      const una = !sesion(req) && /^\?ll=(\d{1,9})$/.exec(url.search);
+      if (una) {
+        return delBorde(ctx, new URL(url.origin + '/api/grabados/ll/' + una[1]), 60,
+          () => alBot(ORIGEN + '/grabados?ll=' + una[1], { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) } }),
+          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
       }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
-      const r = await fetch(ORIGEN + '/grabados' + url.search, { method: 'GET', headers: hs });
+      const r = await alBot(ORIGEN + '/grabados' + url.search, { method: 'GET', headers: hs });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
     if (url.pathname.indexOf('/api/grabados/a/') === 0 || url.pathname.indexOf('/api/voto/a/') === 0) {
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('no', { status: 405 });
       const hs = { 'x-lg-ip': ipDe(req) };
       if (req.headers.get('range')) hs.range = req.headers.get('range');
-      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs });
+      const r = await alBot(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs });
       const vuelta = { ...SEGURO };
       for (const k of ['content-type', 'content-length', 'content-range', 'accept-ranges', 'cache-control', 'content-disposition']) {
         const v = r.headers.get(k);
@@ -1303,7 +1366,7 @@ export default {
       const r2 = (x) => Math.round(x * 100) / 100;
       const geo = Number.isFinite(la) && Number.isFinite(lo) && (gps || cf.latitude) ? (gps ? r2(la) + ',' + r2(lo) + ',gps' : r1(la) + ',' + r1(lo) + ',ip') : '';
       const pais = /^[A-Za-z]{2}$/.test(String(cf.country || '')) ? String(cf.country).toLowerCase() : '';
-      const pedir = (ses) => fetch(ORIGEN + '/plazas', { method: 'GET',
+      const pedir = (ses) => alBot(ORIGEN + '/plazas', { method: 'GET',
         headers: Object.assign({ accept: 'application/json', 'x-lg-ip': ipDe(req), 'x-lg-geo': geo, 'x-lg-pais': pais }, ses ? { 'x-lg-ses': ses } : {}) });
       if (!sesion(req)) return delBorde(ctx, new URL(url.origin + '/api/plazas/' + (geo || pais || 'x')), 300, () => pedir(''), { ...cab, 'cache-control': 'public, max-age=60' });
       const r = await pedir(sesion(req));
@@ -1318,7 +1381,7 @@ export default {
       // sin sesión también va: el Worker contesta «sin_sesion» (como todas las de la cuenta)
       const hs = { 'content-type': 'application/json', accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
-      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: 'POST', body: (await req.text()).slice(0, 800), headers: hs });
+      const r = await alBot(ORIGEN + url.pathname.slice(4), { method: 'POST', body: (await req.text()).slice(0, 800), headers: hs });
       return new Response(r.body, { status: r.status, headers: cab });
     }
 
@@ -1330,7 +1393,7 @@ export default {
       if (cuerpo.length > 1000000) return new Response('demasiado grande', { status: 413 });
       const hs = { 'content-type': 'application/json', accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
-      const r = await fetch(ORIGEN + '/fotos-video', { method: 'POST', body: cuerpo, headers: hs });
+      const r = await alBot(ORIGEN + '/fotos-video', { method: 'POST', body: cuerpo, headers: hs });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
     // 🗳️ VOTAR LAS RIMAS DE UN VIDEO (19/12/2026, bot/voto_rimas.js): con la sesión, así que NUNCA por el borde. El audio
@@ -1341,7 +1404,7 @@ export default {
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';
-      const r = await fetch(ORIGEN + url.pathname.slice(4) + (post ? '' : url.search), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 20000) : undefined });
+      const r = await alBot(ORIGEN + url.pathname.slice(4) + (post ? '' : url.search), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 20000) : undefined });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
@@ -1350,10 +1413,15 @@ export default {
     if (url.pathname === '/api/busco' || url.pathname === '/api/busco/entrar' || url.pathname === '/api/busco/salir') {
       const post = url.pathname !== '/api/busco';
       if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
+      // sin cuenta es igual para todos: ésa sí va por el borde (15 s)
+      if (!post && !sesion(req)) {
+        return delBorde(ctx, url, 15, () => alBot(ORIGEN + '/busco', { headers: { accept: 'application/json' } }),
+          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
+      }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';
-      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
+      const r = await alBot(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
@@ -1363,7 +1431,7 @@ export default {
       if (req.method !== 'GET' && req.method !== 'POST') return new Response('no', { status: 405 });
       const hs = { accept: 'application/json', 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
-      const r = await fetch(ORIGEN + '/postular', { method: req.method, headers: hs, body: req.method === 'POST' ? (await req.text()).slice(0, 6000) : undefined });
+      const r = await alBot(ORIGEN + '/postular', { method: req.method, headers: hs, body: req.method === 'POST' ? (await req.text()).slice(0, 6000) : undefined });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
@@ -1371,14 +1439,14 @@ export default {
     // respuesta: con el reloj de cada teléfono, cada uno oiría otra parte. El mando es del dueño, con su sesión
     if (url.pathname === '/api/radio') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
-      return delBorde(ctx, url, 60, () => fetch(ORIGEN + '/radio', { headers: { accept: 'application/json' } }),
+      return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/radio', { headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store', 'x-lg-ahora': String(Date.now()) }, false);
     }
     if (url.pathname === '/api/radio/mando') {
       if (req.method !== 'POST') return new Response('no', { status: 405 });
       const hs = { accept: 'application/json', 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
-      const r = await fetch(ORIGEN + '/radio/mando', { method: 'POST', headers: hs, body: (await req.text()).slice(0, 1000) });
+      const r = await alBot(ORIGEN + '/radio/mando', { method: 'POST', headers: hs, body: (await req.text()).slice(0, 1000) });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
@@ -1386,7 +1454,7 @@ export default {
     // sesión y nunca por ahí. Apagado hasta la página nueva: contesta `on: 0`
     if (url.pathname === '/api/tag-propio/todos') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
-      return delBorde(ctx, url, 300, () => fetch(ORIGEN + '/tag-propio/todos', { headers: { accept: 'application/json' } }),
+      return delBorde(ctx, url, 300, () => alBot(ORIGEN + '/tag-propio/todos', { headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60' }, false);
     }
     if (url.pathname === '/api/tag-propio') {
@@ -1395,7 +1463,7 @@ export default {
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';
-      const r = await fetch(ORIGEN + '/tag-propio', { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
+      const r = await alBot(ORIGEN + '/tag-propio', { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
@@ -1404,10 +1472,15 @@ export default {
     if (url.pathname === '/api/redes-premio') {
       const post = req.method === 'POST';
       if (!post && req.method !== 'GET') return new Response('no', { status: 405 });
+      // sin cuenta es igual para todos: ésa sí va por el borde (60 s)
+      if (!post && !sesion(req)) {
+        return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/redes-premio', { headers: { accept: 'application/json' } }),
+          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
+      }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';
-      const r = await fetch(ORIGEN + '/redes-premio', { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
+      const r = await alBot(ORIGEN + '/redes-premio', { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
@@ -1418,13 +1491,13 @@ export default {
       if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
       // sin sesión la respuesta es la misma para todos («está prendido»): ésa sí va por el borde, un minuto
       if (!post && !sesion(req)) {
-        return delBorde(ctx, url, 60, () => fetch(ORIGEN + '/anotarse', { headers: { accept: 'application/json' } }),
+        return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/anotarse', { headers: { accept: 'application/json' } }),
           { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
       }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';
-      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
+      const r = await alBot(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
@@ -1433,10 +1506,15 @@ export default {
     if (url.pathname === '/api/regreso' || url.pathname === '/api/regreso/llamar') {
       const post = url.pathname === '/api/regreso/llamar';
       if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
+      // sin cuenta es igual para todos: ésa sí va por el borde (60 s)
+      if (!post && !sesion(req)) {
+        return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/regreso', { headers: { accept: 'application/json' } }),
+          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
+      }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';
-      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
+      const r = await alBot(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
@@ -1444,7 +1522,7 @@ export default {
     // minuto con la pestaña a la vista; 30 s en el borde: mucha gente mirando son pocos pedidos al Worker
     if (url.pathname === '/api/ahora') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
-      return delBorde(ctx, url, 30, () => fetch(ORIGEN + '/ahora', { method: 'GET', headers: { accept: 'application/json' } }),
+      return delBorde(ctx, url, 30, () => alBot(ORIGEN + '/ahora', { method: 'GET', headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=20' }, false);
     }
 
@@ -1452,7 +1530,7 @@ export default {
     // cuando se publica un video, así que diez minutos en el borde alcanzan. Apagado contesta `on: 0`
     if (url.pathname === '/api/minutazos') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
-      return delBorde(ctx, url, 600, () => fetch(ORIGEN + '/minutazos', { method: 'GET', headers: { accept: 'application/json' } }),
+      return delBorde(ctx, url, 600, () => alBot(ORIGEN + '/minutazos', { method: 'GET', headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=300' }, false);
     }
 
@@ -1461,7 +1539,7 @@ export default {
       // El Worker sirve el lobby como HTML; lo que hace falta acá es el
       // json crudo. `?json=1` se lo pide (ver `/lobby` en worker.js).
       // ⚡ por el borde de verdad: ver `delBorde()` (el `cf.cacheTtl` de antes no guardaba nada)
-      const pedir = () => fetch(ORIGEN + '/lobby?json=1', { method: 'GET', headers: { accept: 'application/json' } });
+      const pedir = () => alBot(ORIGEN + '/lobby?json=1', { method: 'GET', headers: { accept: 'application/json' } });
       // ⚠️ 60 s DE CACHE Y `stale-while-revalidate`: el ciclo escribe una
       // vez por hora, pero la cuenta atrás corre en el navegador, así que
       // una copia de hace un minuto no atrasa el contador ni un segundo.
@@ -1486,7 +1564,7 @@ export default {
     // de KV y acá se reenvían. Se piden sólo al abrir un perfil.
     // el calendario para Google y Apple (webcal): el Worker lo tiene en KV
     if (url.pathname === '/api/calendario.ics' || url.pathname === '/calendario.ics') {
-      return delBorde(ctx, url, 600, () => fetch(ORIGEN + '/calendario.ics', { headers: { accept: 'text/calendar' } }),
+      return delBorde(ctx, url, 600, () => alBot(ORIGEN + '/calendario.ics', { headers: { accept: 'text/calendar' } }),
         { 'content-type': 'text/calendar; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=900' }, false);
     }
     // «Mi cuenta» con Discord: el permiso va al Worker, que le pregunta a Discord
@@ -1497,7 +1575,7 @@ export default {
       if (cuerpo.length > 2048) return new Response('grande', { status: 413 });
       const hs = { 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
-      const r = await fetch(ORIGEN + CUENTA[url.pathname], { method: 'POST', body: cuerpo, headers: hs });
+      const r = await alBot(ORIGEN + CUENTA[url.pathname], { method: 'POST', body: cuerpo, headers: hs });
       const vuelta = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SEGURO };
       // la sesión: el Worker la abre (entrar) o la cierra (salir) con su cookie
       if (r.headers.get('set-cookie')) vuelta['set-cookie'] = r.headers.get('set-cookie');
@@ -1512,7 +1590,7 @@ export default {
         || url.pathname === '/api/divisiones') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       // ⚡ por el borde de verdad: ver `delBorde()`
-      return delBorde(ctx, url, 60, () => fetch(ORIGEN + url.pathname.slice(4), { method: 'GET', headers: { accept: 'application/json' } }),
+      return delBorde(ctx, url, 60, () => alBot(ORIGEN + url.pathname.slice(4), { method: 'GET', headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60, stale-while-revalidate=120' }, false,
         BUENAS.has(url.pathname));
     }
@@ -1524,7 +1602,7 @@ export default {
     // pedidos de todas las pestañas que abren a la vez. Datos públicos: viajaban en el lobby
     if (url.pathname === '/api/caras') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
-      return delBorde(ctx, url, 600, () => fetch(ORIGEN + '/caras', { method: 'GET', headers: { accept: 'application/json' } }),
+      return delBorde(ctx, url, 600, () => alBot(ORIGEN + '/caras', { method: 'GET', headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=600' }, false, BUENAS.has(url.pathname));
     }
 
