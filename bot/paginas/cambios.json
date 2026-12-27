@@ -19,7 +19,8 @@
       "titulo": "Tu perfil cuenta todos tus eventos",
       "items": [
         "**Si cambiaste de nombre, tus eventos de antes ya están en tu perfil.** A 31 raperos les faltaban eventos o títulos: ahora el perfil y `/vitrina` dicen lo mismo que el ranking.",
-        "**Si te llamas como alguien de otro país, ya puedes tener tu tarjeta.** Antes la segunda persona con el mismo nombre se quedaba esperando."
+        "**Si te llamas como alguien de otro país, ya puedes tener tu tarjeta.** Antes la segunda persona con el mismo nombre se quedaba esperando.",
+        "**`/perfil`, `/vitrina`, `/llave` y `/afiche` estrenan imagen.** En `/perfil` tu tarjeta sale grande, `/vitrina` guarda los afiches de lo que ganaste, y en `/llave` se ve de un vistazo quién pasó."
       ]
     },
   {

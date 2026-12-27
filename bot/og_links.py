@@ -87,7 +87,7 @@ GRUPO_GLOBAL = {'pro': 'Pro', 'plaza': 'Plaza', 'liga': 'Liga'}
 #: 🖼️ /perfil y /vitrina (20/11/2026): el mismo `DISENO_IMG` de web/src/og_img.jsx (si la página publicada dice otro, la foto
 #: se saltea); cuántas por corrida (cada una ~1 s, sin recargar la página entre una y otra); y cada cuántos días se rearma
 #: una aunque su sello no haya cambiado (lo que no entra al sello: su rol de DRA y los emblemas que eligió)
-DISENO_IMG = 'img-1'
+DISENO_IMG = 'img-2'
 TIPOS_IMG = {'perfil-img': 'perfil', 'vitrina-img': 'vitrina'}
 MAX_IMG = 30
 VIEJA_DIAS = 7

@@ -182,89 +182,16 @@ def _et(t):
 
 
 def html_afiche(a, sv, d):
-    """El afiche cuadrado (1080) de un anuncio."""
-    try:
-        import cuando as C
-        t = C.momento(a)
-        t = dt.datetime.fromisoformat(t.replace('Z', '+00:00')) if t else None
-    except Exception:                                    # noqa: BLE001
-        t = None
-    et_ = _et(t) if t else None
-    dias = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM']
-    cuando = '%s %s' % (dias[et_.weekday()], et_.strftime('%d/%m')) if et_ else (a.get('fecha') or 'HOY')
-    hora = a.get('horario') or ''
-    # ⚠️ «EN 1 HORA» es la hora relativa del momento del anuncio: el afiche se pide después y ya no es cierta
-    if not re.search(r'\d{1,2}\s*(?::\d{2})?\s*(?:am|pm|hs|h\b)|\d{1,2}:\d{2}', hora, re.I) and et_:
-        hora = et_.strftime('%I:%M %p').lstrip('0') + ' ET'
-    cupos = a.get('cupo_total') or a.get('cupos_texto') or ''
-    nom = re.sub(r'[_*~`#>]+', ' ', a.get('nombre') or 'Evento').strip()
-    datos = [('Cuándo', cuando), ('Hora', hora[:22]), ('Modalidad', (a.get('modalidad') or '')[:18]), ('Cupos', str(cupos)[:12])]
-    datos = [x for x in datos if x[1]][:3]
-    celdas = ''.join('<div><span class="et">%s</span><b>%s</b></div>' % (_e(k), _e(v)) for k, v in datos)
-    return """<!doctype html><html><head><meta charset="utf-8"><style>%s%s
-#c{width:1080px;height:1080px;position:relative;overflow:hidden;background:%s;padding:84px;display:flex;flex-direction:column;justify-content:space-between}
-#c:before{content:"";position:absolute;right:-220px;bottom:-320px;width:860px;height:860px;border-radius:50%%;background:rgba(255,255,255,.10)}
-#c>*{position:relative}
-.cab{display:flex;justify-content:space-between;align-items:center}
-.cab img{width:220px;height:220px;border-radius:50%%;object-fit:cover;box-shadow:0 0 0 8px #fff}
-.cab .et{font-size:30px;text-align:right;line-height:1.3}
-.cab .liga{margin-top:12px}
-.nom{font-weight:900;font-size:%dpx;line-height:.92;text-transform:uppercase;font-stretch:118%%;letter-spacing:-.01em}
-.datos{display:grid;grid-template-columns:repeat(%d,1fr);gap:28px}
-.datos div{border-top:4px solid rgba(255,255,255,.75);padding-top:14px}
-.datos span{display:block;font-size:24px;opacity:.8}
-.datos b{font-weight:800;font-size:40px;line-height:1.1}
-.pie{display:flex;justify-content:space-between;font-size:26px}
-</style></head><body><div id="c" class="f">
-<div class="cab"><img src="%s" alt=""><div class="et">Liga Global<br>suma al ranking<div class="liga"></div></div></div>
-<div class="nom">%s</div>
-<div class="datos">%s</div>
-<div class="pie et"><span>%s</span><span>underlegends.pages.dev</span></div>
-</div></body></html>""" % (_fuentes(), _BASE_CSS, _e(d['color']), 150 if len(nom) <= 18 else 112 if len(nom) <= 34 else 84,
-                             max(1, len(datos)), d['logo'], _e(nom), celdas, _e(d['nombre']))
+    """El afiche cuadrado (1080) de un anuncio: el cartel del dragón (`kit_dragon.py`)."""
+    import kit_dragon as KD
+    return KD.afiche(a, sv, d)
 
 
 def html_llave(titulo, bats, sv, d):
-    """La llave como cuadro. `bats` = `[(ronda, [lados], ganador)]`, una por BATALLA (lo que da `escuchar.resolver()`):
-    una columna por ronda, en el orden en que aparecen, el que pasó en negrita y el campeón abajo."""
-    orden, por = [], {}
-    for r, comps, gan in bats:
-        if r not in por:
-            orden.append(r)
-            por[r] = []
-        por[r].append((list(comps or []), gan))
-    cols, camp = [], None
-    for r in orden:
-        cajas = ''.join('<div class="bat">%s</div>' % ''.join(
-            '<div class="%s">%s</div>' % ('g' if gan and str(x) == str(gan) else '', _nombre(x)) for x in comps)
-            for comps, gan in por[r])
-        cols.append('<div class="ronda"><h4 class="et">%s</h4><div class="bs">%s</div></div>' % (_e(str(r).title()), cajas))
-        if str(r).upper().replace(' ', '') in ('FINAL', 'GRANFINAL') and por[r][-1][1]:
-            camp = por[r][-1][1]
-    return """<!doctype html><html><head><meta charset="utf-8"><style>%s%s
-#c{width:%dpx;background:%s;padding:44px;display:flex;flex-direction:column;gap:26px}
-.cab{display:flex;align-items:center;gap:22px}
-.cab img{width:96px;height:96px;border-radius:50%%;object-fit:cover}
-.cab b{display:block;font-weight:900;font-size:44px;text-transform:uppercase;line-height:1}
-.cab .et{font-size:22px;opacity:.8}
-.cuadro{display:flex;gap:22px;align-items:stretch}
-.ronda{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
-.ronda h4{font-size:22px;opacity:.85}
-.ronda .bs{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px}
-.fl{height:.8em;width:auto;vertical-align:.02em;margin-left:6px;border-radius:2px}
-.bat{background:rgba(0,0,0,.28);border-left:5px solid rgba(255,255,255,.3);padding:9px 12px;font-size:23px;font-weight:500}
-.bat div{opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bat div.g{opacity:1;font-weight:800}
-.camp{display:flex;gap:16px;align-items:baseline;font-weight:900;font-size:40px;text-transform:uppercase}
-.camp .et{font-size:22px;color:#FFD24A}
-</style></head><body><div id="c" class="f">
-<div class="liga"></div>
-<div class="cab"><img src="%s" alt=""><div><b>%s</b><span class="et">%s · Liga Global</span></div></div>
-<div class="cuadro">%s</div>
-%s
-</div></body></html>""" % (_fuentes(), _BASE_CSS, max(1080, 300 * len(cols) + 88), _e(d['color']), d['logo'],
-                            _e(titulo[:60]), _e(d['nombre']), ''.join(cols),
-                            '<div class="camp"><span class="et">Campeón</span>%s</div>' % _nombre(camp) if camp else '')
+    """La llave como cuadro (`kit_dragon.py`). `bats` = `[(ronda, [lados], ganador)]`, una por BATALLA (lo que da
+    `escuchar.resolver()`): una columna por ronda, quien pasó en blanco, la copa sobre la final y el campeón en amarillo."""
+    import kit_dragon as KD
+    return KD.llave(titulo, bats, sv, d)
 
 
 #: 📊 la curva de la barra de quién gana: con esta diferencia, el de arriba tiene 10 a 1 (la misma forma que el Elo)
@@ -1648,8 +1575,14 @@ def foto(htm, ruta, jpeg=False):
         if jpeg:
             pg.locator('#c').screenshot(path=ruta, type='jpeg', quality=88)
         else:
-            pg.locator('#c').screenshot(path=ruta)
+            # el PNG va con lo de afuera transparente: el dragón del afiche y de la llave se sale del marco
+            pg.locator('#c').screenshot(path=ruta, omit_background=True)
         b.close()
+    if not jpeg:                                         # con la trama pesa más de 1 MB; en 256 colores se ve igual y pesa seis veces menos
+        from PIL import Image
+        with Image.open(ruta) as im:
+            q = im.convert('RGBA').quantize(256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+        q.save(ruta)
     return ruta
 
 
@@ -1843,8 +1776,10 @@ def _self_check():
                        'b': {'n': 'Pepe', 'k': 'pepe', 'ovr': 0, 'carta': ''}}, dict(d, sv='URBF'))
     _CARTAS_LIGA = _antes_cl
 
+    import kit_dragon as KD
+
     def _celdas_afiche(x):
-        return dict(re.findall(r'<div><span class="et">([^<]+)</span><b>([^<]*)</b></div>', html_afiche(x, 'FFA', d)))
+        return [KD.datos_afiche(x, d)[k] for k in ('dia', 'hora')]
     # 🏆 las dos llaves reales del punto 40, con las menciones que trajo Discord en cada mensaje (sin el padrón: no
     # depende de `datos/`)
     _kom = llave_desde({'texto': (
@@ -1868,22 +1803,23 @@ def _self_check():
          all(_contraste(p['sobre_negro'], '#030304') >= 4.5 and _contraste(p['sobre_papel'], PAPEL) >= 4.5 and _contraste(p['tinta'], p['col']) >= 4.5
              for p in (_paleta_liga(c) for c in LIGA_COLOR.values()))),
         ('el afiche: el nombre sin los guiones bajos de Discord, la hora y la modalidad',
-         'DESGRACIAS EN TOKYO VOL 27' in h and '9PM ARG' in h and '1VS1' in h and '__' not in h.split('<div class="nom">')[1][:40]),
+         '8:00 PM ET' in h and 'LUNES 12' in h and '1VS1' in h and '16 CUPOS' in h
+         and KD.datos_afiche(a, d)['nombre'] == 'DESGRACIAS EN TOKYO VOL 27'),
         ('🕐 el afiche en hora del este con su horario (punto 40, 19/11/2026): «qcyo rapeen 17» (FFA, 15/11, «en 30») a '
          'las 6:25 PM y no 7:25, la FINAL NACIONAL de URBF (marca de Discord) a las 3 PM, «la palera del kachum» (FFA, '
          '01/11) el domingo 01/11 a las 11:38 PM y no el lunes, y FMS CHILE (FRZ, 01/10, todavía UTC−4) igual que antes',
-         _celdas_afiche({'horario': 'en 30', 'cuando': '2026-11-15T22:55:37'}) == {'Cuándo': 'DOM 15/11', 'Hora': '6:25 PM ET'}
-         and _celdas_afiche({'horario': '<t:1794772800:s>', 'cuando': '2026-11-14T18:01:04'}).get('Hora') == '3:00 PM ET'
-         and _celdas_afiche({'horario': 'en 15', 'cuando': '2026-11-02T04:23:03'}) == {'Cuándo': 'DOM 01/11', 'Hora': '11:38 PM ET'}
-         and _celdas_afiche({'horario': 'EN 10 MINUTOS', 'cuando': '2026-10-02T00:02:44'}) == {'Cuándo': 'JUE 01/10', 'Hora': '8:12 PM ET'}),
-        ('la llave: una columna por ronda y el campeón', ll.count('class="ronda"') == 2 and 'Campeón' in ll and '>Ana<' in ll),
+         _celdas_afiche({'horario': 'en 30', 'cuando': '2026-11-15T22:55:37'}) == ['DOMINGO 15', '6:25 PM ET']
+         and _celdas_afiche({'horario': '<t:1794772800:s>', 'cuando': '2026-11-14T18:01:04'}) == ['DOMINGO 15', '3:00 PM ET']
+         and _celdas_afiche({'horario': 'en 15', 'cuando': '2026-11-02T04:23:03'}) == ['DOMINGO 1', '11:38 PM ET']
+         and _celdas_afiche({'horario': 'EN 10 MINUTOS', 'cuando': '2026-10-02T00:02:44'}) == ['JUEVES 1', '8:12 PM ET']),
+        ('la llave: una columna por ronda y el campeón', '>SEMIFINALES<' in ll and '>FINAL<' in ll and '>CAMPEÓN<' in ll and '>Ana<' in ll.split('class="l g camp"')[1][:120]),
         ('🏆 /llave con el campeón escrito como mención (punto 40): K.O.M VOL.10 (FFA, 08/11, msg 1569111659346264206) '
          'dice «CAMPEON: <@897942226955563068>» y la final queda de Makmah🇻🇪, con los nombres como se escribieron',
          _kom[-1] == ('FINAL', ['Bootrax🇵🇪', 'Makmah🇻🇪'], 'Makmah🇻🇪') and _kom[0][1] == ['Bootrax🇵🇪', 'Lvel🇻🇪']),
         ('/llave con los lados escritos como mención: el nombre de la cuenta y no «<@id>» (COMPE CHOP NUEVO CEO, CH, 14/11, '
          'msg 1571061445796302879: la final y su CAMPEÓN, con las menciones que trajo Discord)',
          _chop[-1] == ('FINAL', ['the0g.', 'Geronimo'], 'the0g.') and '&lt;@' not in html_llave('X', _chop, 'CH', d)
-         and '>the0g.<' in html_llave('X', _chop, 'CH', d).split('class="camp"')[1]),
+         and '>the0g.<' in html_llave('X', _chop, 'CH', d).split('class="l g camp"')[1][:120]),
         ('el vs: la tarjeta de uno, la silueta y el nombre del otro, el VS y el título',
          'snow/temporada.webp' in vs and 'Pepe &lt;i&gt;' in vs and '>VS<' in vs and 'EL CLÁSICO' in vs
          and 'class="sil"' in vs and '<b>X</b>' not in vs),
@@ -2020,8 +1956,11 @@ def _self_check():
         ('🛍️ lo de la Tienda en el VS: el fondo de Discord en su mitad y el efecto sobre su carta; sin arte, el VS de siempre',
          _prueba_tienda(d)),
         ('lo que viene de Discord se escapa: ningún HTML crudo',
-         '<b>x' not in html_afiche(dict(a, nombre='<b>x</b>', horario='<i>9</i>'), 'FFA', d)
-         and '&lt;i&gt;9' in html_afiche(dict(a, nombre='<b>x</b>', horario='<i>9</i>'), 'FFA', d)),
+         all(x not in y.lower() for y in (html_afiche(dict(a, nombre='<b>x</b>', horario='<i 9:30 </i>', modalidad='<u>y'), 'FFA', d),
+                                      html_llave('<b>x</b>', [('<u>Final', ['<i>9</i>', 'Beto'], '<i>9</i>')], 'FFA', d))
+             for x in ('<b>', '<b x', '<i>', '<i 9', '<u>', '<u y'))
+         and '&lt;i&gt;9' in html_llave('X', [('Final', ['<i>9</i>', 'Beto'], None)], 'FFA', d)),
+        *KD.casos(),
     ]
     for que, ok in casos:
         mal += not ok
