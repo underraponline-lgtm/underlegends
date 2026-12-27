@@ -233,7 +233,7 @@ ok(['ana', 'bea', 'cami', 'nadie'].every((k) => (M[k] || 0) === viejo(k)), 'las 
     igual('anunciosVistos', o.anunciosVistos(ahora, 36, 5).map((a) => a.id), de("SELECT id, cuerpo FROM avisos WHERE creado > ? AND estado != 2 AND instr(id, ':') = 0 ORDER BY creado DESC LIMIT 5",
       ahora - 36 * H).map((r) => r.id));
     igual('veredictos de /vivo', o.veredictosUltimos(ahora), de('SELECT id, canal, sv, g, autor, pub, ed, texto FROM veredictos WHERE pub > ? ORDER BY pub DESC LIMIT 400', ahora - A.VIVO_HORAS * H));
-    for (const sv of SVS) igual('inscripciones de un servidor', o.inscDe(sv, ahora - 36 * H, ahora), de('SELECT autor_id, sv, pub, texto FROM inscritos WHERE sv = ? AND pub > ? ORDER BY pub', sv, ahora - 36 * H));
+    for (const sv of SVS) igual('inscripciones de un servidor', o.inscDe(sv, ahora - 36 * H, ahora), de('SELECT autor_id, sv, pub, texto, ev FROM inscritos WHERE sv = ? AND pub > ? ORDER BY pub', sv, ahora - 36 * H));
     igual('aplausos por avisar', o.aplAvisables(ahora).filter((f) => A.aplausoParaAvisar(f, ahora)), de('SELECT p.id, p.quien, p.ks, p.motivo, p.t, p.primero, p.avisado, p.t_avisado, ' +
       '(SELECT COUNT(*) FROM aplausos a WHERE a.id = p.id) AS n FROM aplaudidas p').filter((f) => A.aplausoParaAvisar(f, ahora)));
     igual('precios', o.precios().precios, de('SELECT id, cabeza, monto, t, fin, estado FROM precios WHERE t > ? ORDER BY id', ahora - 30 * D));
