@@ -104,6 +104,8 @@ import * as AW from './anotarse.js';
 import * as TP from './tag_propio.js';
 // 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
 import * as RD from './radio.js';
+// 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026). Apagado de fábrica. bot/redes_premio.js
+import * as RDP from './redes_premio.js';
 // 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
 import * as LZ from './lanzar.js';
 // 📈 los números de las seis redes, en el Dashboard (26/12/2026). bot/redes_panel.js
@@ -5319,8 +5321,8 @@ export function semanaDeDia(dia) {
 // desde que salió. Las misiones se MIRAN en las tablas de cada cosa (`nuevoOk()`), no se anotan aparte: así cuenta lo
 // que la persona hizo por cualquier camino (la página, el bot). Sólo tres las cuenta la página, porque no dejan rastro
 // acá: los dos tutoriales y mirar una historia antes de entrar con Discord.
-//: las redes de la Liga (las de `datos/` → `lobby.redes`): una vez cada una
-export const REDES_LIGA = ['instagram', 'tiktok', 'youtube', 'x', 'twitch', 'kick', 'facebook', 'threads'];
+//: las redes de la Liga (las de `datos/` → `lobby.redes`): una vez cada una. La lista, con sus links, en bot/redes_premio.js
+export const REDES_LIGA = RDP.IDS;
 //: lo que la página puede decir que hizo
 export const NUEVO_CLIENTE = new Set(['corto', 'completo', 'historia']);
 //: los siete días: [nombre, premio del día, [[id, texto, premio], …]]. Un premio: ['pdt', n] · ['drop', n] · ['star', n] ·
@@ -11495,6 +11497,7 @@ export class Avisos {
       MV.tablas(this.sql);
       AW.tablas(this.sql);
       TP.tablas(this.sql);
+      RDP.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
       // 📈 los seguidores y las vistas de cada red, un número por día. Ver bot/redes_panel.js
@@ -13084,6 +13087,11 @@ export class Avisos {
       if (ruta === '/dueno-caso') return json(this.duenoCaso(d));
       if (ruta === '/dueno-vuelve') return json(this.avisoVuelve(d));
       if (ruta === '/radio-estado') return json(RD.rutaObjeto(this, ruta, d || {}));
+      if (ruta.startsWith('/redes-premio-')) {
+        const azar = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
+        const rr = RDP.rutaObjeto(this, ruta, d || {}, { azar, rarezaDrop, rarezaNido, STAR_MIN, NIDO_MIN });
+        if (rr) return json(rr);
+      }
       if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
       if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
       if (ruta === '/muro-voto') return json(MV.votar(this, d));
@@ -18398,6 +18406,7 @@ export class Avisos {
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await TP.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { RDP.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20676,6 +20685,8 @@ export class Avisos {
       ...AW.TABLAS_QUIEN,
       // ✒️ y sus tags
       ...TP.TABLAS_QUIEN,
+      // 🎁 y qué redes sigue y qué escalones ya cobró: en la cuenta nueva no los cobra otra vez
+      ...RDP.TABLAS_QUIEN,
       // 🚀 y quién lanzó cada video a las redes
       ...LZ.TABLAS_QUIEN];
     const movidas = {}, fallas = [];
@@ -20710,6 +20721,8 @@ export class Avisos {
     try { PRS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('presentate'); }
     try { POS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('postulaciones'); }
     try { TK.mudar(this, viejo, nuevo); } catch (e) { fallas.push('tickets'); }
+    // 🎁 y los drops de seguir nuestras redes (ver `mudar()` en bot/redes_premio.js)
+    try { RDP.mudar(this, viejo, nuevo); } catch (e) { fallas.push('redes_premio'); }
     // 📬 y su buzón: lo que ya salió en Discord, si lo apagó y sus hilos (ver `mudar()` en bot/buzon.js)
     try { BZ.mudar(this, viejo, nuevo); } catch (e) { fallas.push('buzon'); }
     try { PAS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('pasos'); }
@@ -21388,7 +21401,7 @@ export class Avisos {
       case 'perfil': return hay("SELECT 1 AS x FROM fotos_carta WHERE quien = ? AND estado = 'ok' LIMIT 1", quien)
         || hay("SELECT 1 AS x FROM fondos WHERE quien = ? AND estado = 'ok' AND url != '' LIMIT 1", quien)
         || hay("SELECT 1 AS x FROM perfil_mio WHERE quien = ? AND frase != '' LIMIT 1", quien);
-      case 'redes': return hay("SELECT 1 AS x FROM drops WHERE quien = ? AND origen LIKE 'star:red:%' LIMIT 1", quien);
+      case 'redes': return RDP.seguidas(this, quien).length > 0;
       case 'sigue3': return n('SELECT COUNT(*) AS n FROM sigue WHERE quien = ?', quien) >= 3;
       case 'fel': return hay("SELECT 1 AS x FROM xp_log WHERE quien = ? AND que = 'fel' LIMIT 1", quien);
       case 'historia': return cliente.has('historia') || hay('SELECT 1 AS x FROM hvistas WHERE quien = ? LIMIT 1', quien);
@@ -21677,10 +21690,10 @@ export class Avisos {
     // ⭐ las redes, para todos y aparte de la pista: un Star Dragon por cada una (Dlx: «a aquellos q no nos han seguido»)
     for (const h of hechos) {
       const m = /^red:([a-z]+)$/.exec(h);
-      if (m && REDES_LIGA.includes(m[1])) this.dropDar(quien, 'star:red:' + m[1], STAR_MIN, ahora);
+      // 🎁 con los premios por escalones prendidos (bot/redes_premio.js), la red se anota ahí y no da un drop suelto
+      if (m && REDES_LIGA.includes(m[1]) && !RDP.tomaRed(this, quien, m[1], ahora)) this.dropDar(quien, 'star:red:' + m[1], STAR_MIN, ahora);
     }
-    const redes = this.sql.exec("SELECT origen FROM drops WHERE quien = ? AND origen LIKE 'star:red:%'", quien).toArray()
-      .map((r) => r.origen.slice('star:red:'.length));
+    const redes = RDP.seguidas(this, quien);
     let fila = this.sql.exec('SELECT desde FROM nuevo WHERE quien = ?', quien).toArray()[0];
     if (!fila && d.nuevo && this.nuevoPuede(quien, ahora)) {
       const desde = Math.min(ahora, Math.max(ahora - 6 * DIA_MS, Number(d.desde) || ahora));
