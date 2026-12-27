@@ -1082,6 +1082,11 @@
    "falla": "llegaban batallas al piso pero no se eligió ninguna para short",
    "avisado": true,
    "dia": "2026-12-26"
+  },
+  "1586567193062023284": {
+   "t": "2026-12-27T02:11",
+   "como": "pedido",
+   "run": 52043873545
   }
  },
  "partes": {
