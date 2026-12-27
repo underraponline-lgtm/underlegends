@@ -93,13 +93,13 @@
    "titulo": "[LMTS] Los Mentalistas"
   },
   "Los norteños": {
-   "firma": "d8e31c1b325ec839",
+   "firma": "4d86dece95b88b78",
    "hilo": "1576720242493755402",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/losnortenos-f7cfaf2334.png",
    "img_h": "f7cfaf2334",
    "mas": [],
    "msg": "1576720242493755402",
-   "t": "2026-12-25T21:05:54Z",
+   "t": "2026-12-27T23:36:09Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "6ea9e02b5ea07074",
+ "info_h": "755880f69699363e",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c8c8b0604604694b",
@@ -589,16 +589,15 @@
    "titulo": "[CHZ] Chezztyle"
   },
   "DDF": {
-   "firma": "88fd19528fc28d2a",
+   "firma": "0884f4da1c582ef6",
    "hilo": "1576365158119379016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ddf-6e8ec1404d.png",
    "img_h": "6e8ec1404d",
    "mas": [],
    "msg": "1576365158119379016",
-   "t": "2026-12-25T21:06:01Z",
+   "t": "2026-12-27T23:36:12Z",
    "tags": [
-    "1501024626937954375",
-    "1576364121161732117"
+    "1501024626937954375"
    ],
    "titulo": "[DDF] Dimensión del Freestyle"
   },
@@ -792,13 +791,13 @@
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "ec201ad4403a3db0",
+   "firma": "38887228728a1608",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-27T22:36:23Z",
+   "t": "2026-12-27T23:36:14Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -818,5 +817,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-27T22:36:25Z"
+ "t": "2026-12-27T23:36:16Z"
 }
