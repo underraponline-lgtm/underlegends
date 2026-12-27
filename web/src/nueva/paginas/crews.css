@@ -260,7 +260,7 @@
 .cm-aj .pn .cm-rp>div{display:grid;gap:10px;justify-items:start}
 .cm-aj .pn .cm-lk{margin-top:10px}
 .cm-aj .pn .cm-fv{max-width:260px;margin-top:18px}
-.cm-c1 img.cm-e,.cm-fc .es img.cm-e,.cp-g .es img.cm-e{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.cm-c1 img.cm-e{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
 .cm-mz img.cm-e{background:#f3f3f0}
 .cp-g .es{background:#e9e6dc}
 .cm-aj .pn .cm-rp small{font-weight:600;font-size:16px;margin-left:4px}

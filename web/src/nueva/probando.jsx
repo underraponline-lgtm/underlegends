@@ -7,8 +7,6 @@ import { Probador } from '../probador.jsx';
 import { usarCss } from '../css.js';
 import CSS from './probando.css?inline';
 
-usarCss('n-probando', CSS);
-
 const W = typeof window !== 'undefined' ? window : {};
 const ERROR = { tope: 'Ya mandaste varios hoy. Mañana puedes seguir, o cuéntalo a quien te invitó.', nueva: 'Tu cuenta es muy nueva para mandar reportes.',
   texto: 'Escribe qué pasó. Con dos palabras alcanza.', red: 'Sin conexión. Lo que escribiste sigue aquí: toca de nuevo.' };
@@ -54,6 +52,7 @@ function Falla({ donde, onListo }) {
 }
 
 export function Probando({ dc, ruta, seccion }) {
+  usarCss('n-probando', CSS);
   const [abre, setAbre] = useState(false);
   if (!dc || W.__lgTodos) return null;
   const donde = ((ruta.pagina || 'lobby') + (ruta.partes[0] ? '/' + ruta.partes[0] : '')).toLowerCase().replace(/[^a-z0-9/_-]+/g, '-').slice(0, 60);

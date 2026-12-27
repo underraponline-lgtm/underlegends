@@ -125,8 +125,8 @@
 .lg-pa h3{font-size:25px;line-height:1.15;margin-bottom:6px;font-weight:900}
 .lg-pt{background:#15151a;color:#fff;padding:54px 0 58px}
 .lg-pt p{margin:14px 0 24px;max-width:60ch;font-size:19px;line-height:1.4}
-.lg-pt ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.lg-pt a{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:168px;background:#fff;color:#0b0b0c;text-decoration:none}
+.lg-pt ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lg-pt a{display:grid;grid-template-columns:132px minmax(0,1fr);min-height:168px;background:#fff;color:#0b0b0c;text-decoration:none}
 .lg-pt .fo{background:#030304 center/cover;display:grid;place-items:center}
 .lg-pt .fo .lg-lo,.lg-pt .fo img{width:92px;height:92px;border-radius:50%}
 .lg-pt .tx{display:flex;flex-direction:column;justify-content:center;gap:7px;padding:16px 22px}
