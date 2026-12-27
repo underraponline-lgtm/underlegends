@@ -923,7 +923,7 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
 // tiene cuánto y lo raro de 24 h, del objeto (`economiaDueno()` de bot/avisos.js). El origen es el principio del id de
 // cada movimiento: lo que no está en la lista se muestra tal cual
 const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha', sueldo: 'sueldo del staff', extra: 'extra del mes del staff',
-  bien: 'bienvenida', crew: 'crear una crew', 'crew-nombre': 'nombre de crew', 'crew-logo': 'logo de crew', mw: 'Most Wanted', div: 'divisiones',
+  bien: 'bienvenida', crew: 'crear una crew', 'crew-nombre': 'nombre de crew', 'crew-logo': 'logo de crew', tag: 'tag propio', 'tag-dev': 'devolución de un tag', mw: 'Most Wanted', div: 'divisiones',
   mis: 'misiones', caza: 'cazas', mes: 'MES AWARDS', comp: 'Competencias', promo: 'promos', salon: 'Salón',
   // los que salían con su código (12/11/2026, mirándolo con Dlx): «deb», «promox», «pase»
   pase: 'Pase de rapero', 'pase-premium': 'Pase premium', deb: 'reto del debut', wr: 'Writing Challenge',

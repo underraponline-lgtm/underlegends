@@ -100,6 +100,8 @@ import * as PB from './probadores.js';
 import * as MV from './muro_votos.js';
 // 🙋 anotarse a un evento desde la página (27/12/2026). Apagado de fábrica. bot/anotarse.js
 import * as AW from './anotarse.js';
+// ✒️ un tag para cada quien (27/12/2026). Apagado de fábrica. bot/tag_propio.js
+import * as TP from './tag_propio.js';
 // 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
 import * as LZ from './lanzar.js';
 // 📈 los números de las seis redes, en el Dashboard (26/12/2026). bot/redes_panel.js
@@ -11478,6 +11480,7 @@ export class Avisos {
       PB.tablas(this.sql);
       MV.tablas(this.sql);
       AW.tablas(this.sql);
+      TP.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
       // 📈 los seguidores y las vistas de cada red, un número por día. Ver bot/redes_panel.js
@@ -13066,6 +13069,7 @@ export class Avisos {
       if (ruta === '/dueno-viendo') return json(this.duenoViendo(d));
       if (ruta === '/dueno-caso') return json(this.duenoCaso(d));
       if (ruta === '/dueno-vuelve') return json(this.avisoVuelve(d));
+      if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
       if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
       if (ruta === '/muro-voto') return json(MV.votar(this, d));
       if (ruta === '/probador') return json(PB.responder(this, d));
@@ -18367,6 +18371,7 @@ export class Avisos {
     try { PB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { await TP.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20639,6 +20644,8 @@ export class Avisos {
       ...PB.TABLAS_QUIEN,
       ...MV.TABLAS_QUIEN,
       ...AW.TABLAS_QUIEN,
+      // ✒️ y sus tags
+      ...TP.TABLAS_QUIEN,
       // 🚀 y quién lanzó cada video a las redes
       ...LZ.TABLAS_QUIEN];
     const movidas = {}, fallas = [];

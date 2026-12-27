@@ -122,6 +122,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'muro_votos.js',
            # 🙋 `anotarse.js` desde el 27/12/2026 (anotarse a un evento desde la página): worker.js y avisos.js
            'anotarse.js',
+           # ✒️ `tag_propio.js` desde el 27/12/2026 (un tag para cada quien): worker.js y avisos.js
+           'tag_propio.js',
            # 🎧 `invitar_oyentes.js` desde el 26/12/2026 (la invitación a quien escucha y no compite): worker.js y avisos.js
            'invitar_oyentes.js',
            # 🧊 `frenado.js` desde el 26/12/2026 (los organizadores y servidores que se frenan, a Pendientes): avisos.js
