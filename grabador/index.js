@@ -58,6 +58,7 @@ import { PruebaTuMic, esCanalPrueba } from './prueba_mic.js';
 // 🎤 ULAYA en el cypher central de DRA, cuando Dlx la llama (25/12/2026): saluda y pone el beat. No escucha ni graba
 import { CypherUlaya } from './cypher.js';
 import { LlamadasVivo, claveCiclo } from './vivo.js';
+import { OidoVivo } from './oido_vivo.js';
 import { JuradoVivo } from './jurado.js';
 import { VIGIA_CAIDO_MIN, ANUNCIO_HORAS, FOTO_S, caidoDesde, anunciosDeAhora, largoRecuperada, decidirFin, tieneCampeon, ponerASalvo } from './reserva.js';
 import { Habla, resumenGuion, lineaBatalla, MIN_CLIP_S, armarBatallas, filaBatalla, conEnergia, relojDe } from './batallas.js';
@@ -174,6 +175,8 @@ let pruebaTuMic = null;
 let cypher = null;
 //: 🎙️👀 los micrófonos y el público de las llamadas en vivo (vivo.js). `VIVO=0` en Railway lo apaga
 let llamadas = null;
+//: 👂 lo que se habla, para saber a quién llama el host (oido_vivo.js). `OIDO_VIVO=0` en Railway lo apaga
+let oido = null;
 //: 📺 el directo de los eventos (directo.js): APAGADO salvo `DIRECTO=1` en Railway
 let directo = null;
 //: una llave publicada hace más que esto ya no cuenta como «en juego» (lo mismo que `LLAVE_H` de en_llamada.py)
@@ -744,6 +747,8 @@ class Grabacion {
       else this.musica.agregar(id, ms);
       // 📺 y al directo, si se está transmitiendo esta llamada (los bots, como música)
       if (directo) directo.paquete(this.guild.id, id, p, !medidor);
+      // 👂 y al oído en vivo, si hay una máquina escuchando. Nunca frena la grabación
+      if (oido) { try { oido.paquete(this.guild.id, id, p, !medidor); } catch (e) { /* una frase menos */ } }
     });
     // un error de descifrado corta el flujo: se suelta y el próximo «empezó a hablar» lo vuelve a abrir
     // (🛟 y sin esperarlo: con el micrófono abierto no hay próximo «empezó a hablar», 19/12/2026)
@@ -1563,8 +1568,12 @@ client.once(Events.ClientReady, async () => {
       const voz = new Map([...g.medidores].map(([id, m]) => [id, m.ventanas]));
       return { habla: g.habla.t, musica: g.musica.t, ms: g.ms(), voz };
     };
+    if (E.OIDO_VIVO !== '0') {
+      oido = new OidoVivo({ token: E.DISCORD_TOKEN, vigia: VIGIA, claveCiclo: claveCiclo(E.DISCORD_TOKEN), anotar });
+      oido.arrancar();
+    }
     llamadas = new LlamadasVivo({ client, token: E.DISCORD_TOKEN, canalesDe: (gid) => CANALES_DE[gid] || null, hablaDe, anotar,
-      aparte: esCanalPrueba });
+      aparte: esCanalPrueba, oido });
     llamadas.arrancar();
     anotar('🎙️👀 micrófonos y público de las llamadas en vivo: prendido');
   }
