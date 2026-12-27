@@ -103,6 +103,8 @@ STAFF = ('jurado', 'host', 'dj')
 _DE_ROL = {'jurado': 'de jurado', 'host': 'de host', 'dj': 'de DJ'}
 #: los Puntos de Tienda del ganador de una de éstas (Dlx: «Insignia + 1.000 PdT»), a cada persona del premio
 PREMIO_OTRA = 1000
+#: ⭐ cuántas 👏 vale una nominación: hay tres por persona y por mes, así que pesa más, pero la ⭐ de un amigo no le gana a diez 👏
+ESTRELLA_VALE = 3
 #: un evento cuenta para el organizador desde esta gente (la del organizador de la semana)
 MIN_GENTE = 8
 #: cuántos nominados se ven por categoría (`mes_awards.NOMINADOS`): el Showman no repite a los que ya salen de Villano
@@ -398,10 +400,12 @@ def numeros(ini, fin, D, raperos=()):
     out['promo'] = sorted(pr, key=lambda x: -x['_v'])
     pu = []
     for iid, v in (vs.get('pub') or {}).items():
-        if v[0] and en(_de_iso(v[3] if len(v) > 3 else '')):
+        es = v[4] if len(v) > 4 else 0           # ⭐ las veces que la nominaron (bot/muro_votos.js)
+        if (v[0] or es) and en(_de_iso(v[3] if len(v) > 3 else '')):
             qs = [q for q in v[1] if q]
             pu.append({'op': iid[:80], 'n': (v[2] or 'Una publicación')[:90], 'q': qs[0] if qs else '', 'quien': qs[:4],
-                       '_a': v[0], 'd': _plural(v[0], 'felicitación', 'felicitaciones')})
+                       '_a': v[0] + ESTRELLA_VALE * es, 'd': ' y '.join([_plural(es, 'nominación', 'nominaciones')] * bool(es)
+                                                            + [_plural(v[0], 'felicitación', 'felicitaciones')] * bool(v[0]))})
     out['publicacion'] = sorted(pu, key=lambda x: (-x['_a'], x['op']))
 
     # 🎲 VILLANO, SHOWMAN y MOMENTO, AL AZAR «de momento» (Dlx, 18/10/2026: «que sea random de momento»). Son las de
@@ -521,10 +525,12 @@ def vistas(viejas, ahora, mes_de, traer=None, promos=None, staff=None):
         if m not in deje:
             continue
         quien = [q for q in it.get('quien') or [] if q][:4]
-        n = int(aplausos.get(str(it.get('id'))) or 0)
+        a = aplausos.get(str(it.get('id'))) or 0
+        n, es = (int(a[0] or 0), int(a[1] or 0)) if isinstance(a, (list, tuple)) else (int(a), 0)
         ya = out.setdefault(m, {'promo': {}, 'pub': {}, 'an': {}, 'ver': {}})['pub'].get(str(it.get('id')))
-        if n or ya:
-            out[m]['pub'][str(it['id'])] = [max(n, ya[0] if ya else 0), quien, que_es(it), it.get('t')]
+        if n or es or ya:
+            out[m]['pub'][str(it['id'])] = [max(n, ya[0] if ya else 0), quien, que_es(it), it.get('t')] + (
+                [max(es, ya[4] if ya and len(ya) > 4 else 0)] if es or (ya and len(ya) > 4) else [])
     # 🏆 SE GUARDAN CINCO MESES Y NO DOS (17/11/2026): la gala de la temporada (`mes_awards`, el 1/1) mide la temporada
     # entera —promos, publicaciones y el staff de sus anuncios—, y una temporada son ~3 meses y medio. Lo que se cuenta
     # nuevo sigue siendo sólo de este mes y el anterior (`deje`)
@@ -562,6 +568,12 @@ def que_es(it):
              'promo': '%s comparte %s' % (q, it.get('tit') or 'algo')}.get(t) or '%s · %s' % (q, t or 'publicación'))[:90]
 
 
+def _con_estrellas(j):
+    """`{id: aplausos}` o, si alguien la nominó con ⭐, `{id: [aplausos, estrellas]}`."""
+    n, es = j.get('n') or {}, j.get('es') or {}
+    return {k: [n.get(k) or 0, es[k]] if es.get(k) else n[k] for k in set(n) | set(es)}
+
+
 def _traer():
     """`(muro, {pid: abiertas}, {id: aplausos})` de la página y del objeto, o `None` si alguno no contesta."""
     import requests
@@ -572,7 +584,7 @@ def _traer():
         p = requests.get(WORKER + '/avisos/aplausos', headers=h, timeout=20)
         if m.status_code != 200 or a.status_code != 200 or p.status_code != 200:
             return None
-        return (m.json() or {}).get('items') or [], (a.json() or {}).get('n') or {}, (p.json() or {}).get('n') or {}
+        return (m.json() or {}).get('items') or [], (a.json() or {}).get('n') or {}, _con_estrellas(p.json() or {})
     except Exception:                                    # noqa: BLE001
         return None
 
@@ -1061,6 +1073,11 @@ def _self_check():
        'lo contado de a poco se queda con el máximo (el objeto borra lo de hace 30 días)', str(v))
     ok(sorted(v['2026-10']['promo']) == ['p8', 'p9', 'v-a'],
        'toda promo del mes entra, abierta o no; la batalla de un socio no (es la Batalla del mes)', str(v['2026-10']['promo']))
+    ve = vistas({}, t(20), mes_de, lambda: ([{'id': 'e1', 't': '2026-10-05T00:00:00Z', 'quien': ['Ana'], 'tipo': 'campeon'},
+                                             {'id': 'e2', 't': '2026-10-05T00:00:00Z', 'quien': ['Bea'], 'tipo': 'campeon'}], {},
+                                            _con_estrellas({'n': {'e1': 2}, 'es': {'e2': 1}})), {})['2026-10']['pub']
+    ok(ve['e1'][0] == 2 and len(ve['e1']) == 4 and ve['e2'][0] == 0 and ve['e2'][4] == 1,
+       'una publicación nominada con ⭐ cuenta aunque no tenga 👏; sin ⭐, la fila queda como siempre', str(ve))
     ok(vistas({'2026-10': {}}, t(20), mes_de, lambda: None, {}) == {'2026-10': {'promo': {}, 'pub': {}, 'an': {}, 'ver': {}}},
        'sin red, queda lo de antes')
     # 🎧 el staff de a poco: el anuncio queda aunque rote, y quién publicó veredictos, por servidor y día (hora del este)
