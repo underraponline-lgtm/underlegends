@@ -6,7 +6,7 @@
 
 Dlx, 25/12/2026: «Falta marcar los enlaces de los avisos automáticos. Ok, pues haz eso». Lo que arma el Worker ya sale
 marcado (`conOrigen()` de bot/vista.js); lo que mandan los guiones de acá iba pelado, y quien tocaba «La llave» en el aviso
-de un evento contaba como «llega directo». La página lee la marca (`canalDe()` de web/src/App.jsx) y la saca de la dirección.
+de un evento contaba como «llega directo». La página lee la marca (`canalDe()`, en web/src) y la saca de la dirección.
 
 ⚠️ SE MARCA AL ARMAR EL MENSAJE, no al mandarlo: varios guiones comparan lo que armaron con lo que ya está en Discord para
 saber si lo editan, y marcado sólo al salir serían distintos en cada vuelta.

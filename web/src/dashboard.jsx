@@ -1750,7 +1750,8 @@ function TutorialNumeros({ t }) {
 
 // ── 📊 QUÉ SECCIONES SE ABREN (Dlx, 12/10/2026, el research «página sencilla»: medir antes de mover la tira). Cada
 // navegador cuenta cada sección una vez por día (App.jsx, `lg:secc`) y acá llega sumado: esta semana y la anterior
-const NOMBRE_SECC = { inicio: 'Inicio', eventos: 'Eventos', ranking: 'Ranking', publicaciones: 'Publicaciones',
+const NOMBRE_SECC = { comunidad: 'Comunidad', rival: 'Busca rival', tag: 'Tu TAG', soporte: 'Soporte', colabora: 'Colabora', postula: 'Postulaciones',
+  inicio: 'Inicio', eventos: 'Eventos', ranking: 'Ranking', publicaciones: 'Publicaciones',
   tarjetas: 'Tarjetas', ligas: 'Ligas', crews: 'Crews', salon: 'Salón de la fama', pase: 'Pase', tienda: 'Tienda', socios: 'Socios', guia: 'Guía', perfil: 'Un perfil',
   servidor: 'Un servidor', crew: 'Una crew', pais: 'Un país', cuenta: 'Mi cuenta', cambios: 'Novedades',
   'i-historias': 'Las historias', 'i-envivo': 'Lo de arriba (Ahora)', 'i-semana': 'Esta semana', 'i-ira': 'La barra IR A',
