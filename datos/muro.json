@@ -462,6 +462,10 @@
 "rg": "C",
 "c": []
 },
+"eidp": {
+"rg": "C",
+"c": []
+},
 "valen": {
 "rg": "C",
 "c": [
@@ -487,10 +491,6 @@
 "servidor",
 "temporada"
 ]
-},
-"eidp": {
-"rg": "C",
-"c": []
 },
 "andres": {
 "rg": "C",
@@ -8832,7 +8832,7 @@
 "n": "Benshi",
 "k": "",
 "de": 1035,
-"a": 784
+"a": 783
 },
 {
 "n": "Brix",
@@ -8986,7 +8986,7 @@
 "mats": 6,
 "numberve": 0,
 "soulb": 0,
-"bna": 3,
+"bna": 0,
 "paria": 0,
 "last": 0,
 "masino": 2,

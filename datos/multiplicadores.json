@@ -2694,26 +2694,26 @@
      2
     ],
     [
-     "Drexx",
-     15,
-     1
+     "Kravitz",
+     31,
+     2
     ],
     [
-     "Kravitz",
-     9,
+     "Drexx",
+     15,
      1
     ]
    ],
    "semillero": {
     "nuevos": {
-     "FFA": 16,
+     "FFA": 17,
      "UFLUC": 4,
      "WOF": 5,
      "SR": 6,
      "DRA": 2
     },
     "gente": {
-     "FFA": 54,
+     "FFA": 65,
      "DDF": 23,
      "WOF": 14,
      "UFLUC": 15,
@@ -2731,7 +2731,7 @@
     "DRA": 12,
     "DW": 0,
     "FDS": 0,
-    "FFA": 54,
+    "FFA": 65,
     "FFS": 0,
     "FRE": 0,
     "FRZ": 0,

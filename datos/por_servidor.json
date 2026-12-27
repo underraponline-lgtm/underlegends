@@ -220,20 +220,6 @@
     "racha": "0/0"
    }
   },
-  "3bna🇦🇷": {
-   "FFA": {
-    "duelos": "1/2",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 1250,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "4'C 🇲🇽": {
    "FDS": {
     "duelos": "",
@@ -1926,13 +1912,13 @@
     "racha": "0/0"
    },
    "FFA": {
-    "duelos": "5/8",
-    "ev": 14,
+    "duelos": "6/10",
+    "ev": 15,
     "oro": 2,
     "ovr": 60,
     "pod": 5,
-    "pts": 109561,
-    "racha": "4/4",
+    "pts": 110811,
+    "racha": "0/4",
     "tg": {
      "fin": 5,
      "fund": true
@@ -2444,7 +2430,6 @@
     "pts": 35000,
     "racha": "0/1",
     "tg": {
-     "dv": true,
      "fund": true
     }
    },
@@ -8949,7 +8934,6 @@
     "racha": "4/4",
     "tg": {
      "bcasa": true,
-     "dv": true,
      "fin": 3,
      "fund": true
     }
@@ -9006,7 +8990,10 @@
     "ovr": 44,
     "pod": 1,
     "pts": 6000,
-    "racha": "1/1"
+    "racha": "1/1",
+    "tg": {
+     "dv": true
+    }
    },
    "URBF": {
     "duelos": "4/4",
@@ -9234,17 +9221,6 @@
     "ovr": 43,
     "pod": 0,
     "pts": 8250,
-    "racha": "0/0"
-   }
-  },
-  "KAIZ 2 🇦🇷": {
-   "CH": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 5625,
     "racha": "0/0"
    }
   },
@@ -11248,6 +11224,7 @@
     "pts": 45000,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    },
@@ -16395,6 +16372,7 @@
     "pts": 6000,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fund": true
     }
    },
@@ -17256,10 +17234,7 @@
     "ovr": 44,
     "pod": 0,
     "pts": 19250,
-    "racha": "1/1",
-    "tg": {
-     "dv": true
-    }
+    "racha": "1/1"
    }
   },
   "Rodas": {
@@ -21814,6 +21789,7 @@
     "pts": 20250,
     "racha": "0/2",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    }
