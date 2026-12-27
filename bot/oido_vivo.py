@@ -11,7 +11,11 @@ faltan, y al Worker vuelven sólo HECHOS: qué batalla están llamando, a quién
 🔒 LO QUE SE DICE NO SALE DE LA MEMORIA DE ESTA MÁQUINA: ni a un archivo, ni al registro (que es público), ni a otra empresa. El registro
 lleva sólo cuentas: cuántas frases, cuánto tardó, cuántos llamados.
 
-⏱️ LO VIEJO SE TIRA. Medido: una frase corta tarda ~5 s en entenderse, y todo el camino, entre 10 y 15. Si se junta trabajo (dos eventos a la
+⏱️ UNA PASADA ES UNA VENTANA (27/12/2026). Whisper cobra por ventana de 30 s, no por segundo hablado: ~4,6 s cada una en esta máquina. Con
+`WhisperModel.transcribe(word_timestamps=True, without_timestamps=True)` vuelve a empezar desde la última palabra oída, así que un solo paquete de
+frases sueltas se leía muchas veces: ~50 s por pasada, 56 s de retraso. `BatchedInferencePipeline` con un solo tramo lee cada paquete UNA vez.
+
+⏱️ LO VIEJO SE TIRA. Si se junta trabajo (dos eventos a la
 vez, todos hablando), primero va lo de quien organiza y se tira lo de más de `VIEJA_S`: avisar tarde es peor que no avisar."""
 import collections, hashlib, io, json, os, struct, sys, time
 
@@ -26,6 +30,9 @@ PISTA = 'Host de batallas de freestyle en Discord, en español. Tiempo. Réplica
 PIDE_S, LLAVE_S = 3, 30
 #: cuánto audio entra en una pasada, lo que separa dos frases en ella, y lo más viejo que se escucha
 RATO_S, AIRE_S, VIEJA_S = 27, .5, 45
+#: lo más que puede escribir en una pasada: 27 s hablados rápido son ~150. Si se queda repitiendo, se corta acá y no a los 448 (el tope del modelo,
+#: donde también entran los nombres: con más de ~190 podría pasarse y dar error)
+TOPE_ESCRIBE = 180
 #: cuánto se recuerda de lo dicho, para juntar un nombre con el de su rival (`MEMORIA_S` de oir_host.py son 25 s)
 RECUERDA_S = 90
 #: la misma batalla no se manda de nuevo antes de esto, salvo con más seguridad o si empiezan a buscar a alguien
@@ -89,12 +96,14 @@ def pistas(ctx):
     return ', '.join(out)[:400]
 
 
-def escuchar(modelo, van, nombres):
-    """Las palabras de las frases `van`, `[{w, i, f, q}]` con `i` en segundos de reloj."""
+def escuchar(modelo, van, nombres, hosts=()):
+    """Las palabras de las frases `van`, `[{w, i, f, q}]` con `i` en segundos de reloj. `modelo`: un `BatchedInferencePipeline`."""
     import numpy as np
     from faster_whisper.audio import decode_audio
     xs, donde, p = [], [], 0.0
-    for f in van:
+    hosts = {str(h) for h in hosts}
+    # quien organiza va adelante: si Whisper deja de escribir antes del final, lo que se pierde es lo de los demás
+    for f in sorted(van, key=lambda f: (f['q'] not in hosts, f['t'])):
         try:
             y = decode_audio(io.BytesIO(f['ogg']), sampling_rate=SR)
         except Exception:                                   # noqa: BLE001 — una frase rota es una frase menos
@@ -108,10 +117,14 @@ def escuchar(modelo, van, nombres):
         p += len(y) / SR + AIRE_S
     if not xs:
         return []
-    ss, _ = modelo.transcribe(np.concatenate(xs), language='es', word_timestamps=True, beam_size=1, temperature=0, no_speech_threshold=.8,
-                              condition_on_previous_text=False, without_timestamps=True, hotwords=nombres or None, initial_prompt=PISTA)
+    # 🔑 un solo tramo = una sola ventana (ver arriba). La misma llamada que oir_evento.py del motor
+    ss, _ = modelo.transcribe(np.concatenate(xs[:-1]), language='es', word_timestamps=True, clip_timestamps=[{'start': 0, 'end': p - AIRE_S}], batch_size=1,
+                              beam_size=1, temperature=0, no_speech_threshold=.8, without_timestamps=True, max_new_tokens=TOPE_ESCRIBE,
+                              hotwords=nombres or None, initial_prompt=PISTA)
     out = []
     for s in ss:
+        if s.no_speech_prob > .85 and s.avg_logprob < -.8:   # ruido: con varias ventanas lo descartaba el propio Whisper
+            continue
         for w in s.words or []:
             m = (w.start + w.end) / 2
             a, _, f = min(donde, key=lambda z: 0 if z[0] <= m <= z[1] else min(abs(m - z[0]), abs(m - z[1])))
@@ -213,15 +226,15 @@ def _token():
 
 def seguir():
     import requests
-    from faster_whisper import WhisperModel
+    from faster_whisper import BatchedInferencePipeline, WhisperModel
     from clave_ciclo import clave
     token = _token()
     s, cab, cl = requests.Session(), {'x-lg-ciclo': clave(token)}, clave_oido(token)
-    modelo = WhisperModel(MODELO, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
+    modelo = BatchedInferencePipeline(WhisperModel(MODELO, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4))
     akas, t0 = _akas(), time.time()
     ctx, ctx_t, movio = {}, 0, time.time()
     colas, svs = collections.defaultdict(list), {}
-    n, contado, tardo = collections.Counter(), time.time(), []
+    n, contado, tardo, pasada = collections.Counter(), time.time(), [], []
     print('👂 lista: el programa cargó en %.0f s' % (time.time() - t0), flush=True)
     while time.time() - t0 < TOPE_S:
         ahora = time.time()
@@ -258,7 +271,9 @@ def seguir():
             van, colas[g], tiradas = elegir(colas[g], time.time(), ctx[g].get('hosts') or ())
             n['tiradas'] += tiradas
             if van:
-                ws = escuchar(modelo, van, pistas(ctx[g]))
+                t1 = time.time()
+                ws = escuchar(modelo, van, pistas(ctx[g]), ctx[g].get('hosts') or ())
+                pasada.append(time.time() - t1)
                 hs = svs.setdefault(g, Servidor(akas)).entender(ws, ctx[g], time.time())
                 n['pasadas'] += 1
                 tardo.append(time.time() - van[-1]['t'] - van[-1]['d'])
@@ -275,8 +290,8 @@ def seguir():
         if time.time() - contado > 600:
             contado = time.time()
             med = sorted(tardo)[len(tardo) // 2] if tardo else 0
-            print('👂 %s · del que habla a entenderlo: %.0f s (la mitad)' % (dict(n), med), flush=True)
-            tardo = []
+            print('👂 %s · del que habla a entenderlo: %.0f s (la mitad) · cada pasada: %.0f s' % (dict(n), med, sorted(pasada)[len(pasada) // 2] if pasada else 0), flush=True)
+            tardo, pasada = [], []
     print('👂 fin: %s' % dict(n))
 
 
