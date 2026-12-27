@@ -371,6 +371,26 @@ def rondas_de(bats):
     return [(r, por[r]) for r in orden if r != ter], (ter, por[ter]) if ter else None, camp
 
 
+def separar(R):
+    """Dos rondas escritas con el mismo nombre, en dos columnas: si quienes ganan en una ronda se cruzan otra vez adentro de esa misma
+    ronda, ahí hay dos (HADES, 27/12/2026: los octavos venían como «Cuartos» y las líneas salían de la batalla de antes). La última se
+    queda con el nombre y la de antes es la «Primera ronda». Un todos contra todos no se toca: ahí vuelven también los que perdieron. Pura."""
+    out = []
+    for r, bats in R:
+        antes = []
+        while not es_final(r):
+            corte = next((i for i, (lados, _g) in enumerate(bats) if i and lados
+                          and {_clave(x) for x in lados} <= {_clave(g) for _l, g in bats[:i] if g}), 0)
+            gan = [_clave(g) for _l, g in bats[:corte] if g]
+            van = [_clave(x) for lados, _g in bats[corte:] for x in lados]
+            if not corte or len(set(van)) < len(van) or not set(van) <= set(gan) or len(van) < .75 * len(gan):
+                break
+            antes.append(bats[:corte])
+            bats = bats[corte:]
+        out += [(('Primera ronda' if not out and not i else r), b) for i, b in enumerate(antes)] + [(r, bats)]
+    return out
+
+
 def enlaces(cur, sig):
     """`{i: (j, lado)}`: a qué batalla de la ronda siguiente llega quien ganó la `i`, buscándolo por su nombre.
 
@@ -591,7 +611,7 @@ def _papel_campeon(fin, camp):
 def armar_llave(titulo, bats, sv, d):
     """Todo lo de la llave con su lugar, sin dibujar: lo que lee `llave()` y lo que mide `revisar()`."""
     R, ter, camp = rondas_de(bats)
-    R = [(r, b) for r, b in R if b] or [('Por definirse', [([], None)])]
+    R = separar([(r, b) for r, b in R if b]) or [('Por definirse', [([], None)])]
     # 🚪 los filtros: menos batallas que la ronda que sigue, así que no arman cuadro. Van arriba, a lo ancho, y el cuadro queda más grande
     previas = []
     while len(R) > 2 and len(R[0][1]) < len(R[1][1]):
@@ -833,6 +853,10 @@ def casos():
         ('🐉 y las %d llaves de la temporada, igual %s' % (len(reales), malas[:8] or ''), not malas),
         ('🐉 las líneas unen a quien pasó con su batalla de verdad (por el nombre, aunque lo hayan escrito distinto), no por el orden',
          x == {0: (1, 0), 1: (0, 0)}),
+        ('🐉 dos rondas con el mismo nombre van en dos columnas, y un todos contra todos se queda en una',
+         [(r, len(b)) for r, b in separar([('Cuartos', [(['A', 'B'], 'A'), (['C', 'D'], 'C'), (['A', 'C'], 'A')]), ('Final', [(['A', 'Z'], 'A')])])]
+         == [('Primera ronda', 2), ('Cuartos', 1), ('Final', 1)]
+         and len(separar([('Grupo', [(['A', 'B'], 'A'), (['C', 'D'], 'C'), (['A', 'C'], 'A'), (['B', 'D'], 'B')])])) == 1),
         ('🐉 en blanco va quien pasó: uno, o los dos que pasaron de un grupo; sin ganador, nadie',
          pasaron(['Ana', 'Beto', 'Caro'], 'Beto') == {1} and pasaron(['Ana 🇨🇱', 'Beto', 'Caro'], 'Ana, Caro') == {0, 2}
          and pasaron(['Ana, Beto', 'Caro, Dani'], 'Ana, Beto') == {0} and pasaron(['Ana', 'Beto'], None) == set()),
