@@ -15,7 +15,7 @@
    "servidor": "9bfd1829f167:9c7b50660d4d:67201a"
   },
   "AF": {
-   "servidor": "194a46612a8f:1d4557c5a044:055f77"
+   "servidor": "79b770148d0f:1d4557c5a044:9e75da"
   },
   "AFR": {
    "competitivo": "aa8c0416e5a1:72893c10cc1a",
@@ -273,6 +273,10 @@
    "competitivo": "46195d5274d8:72893c10cc1a",
    "pais": "6382b2ea5873:043d1eb40221",
    "servidor": "113d29439076:9c7b50660d4d:f3ab27"
+  },
+  "Bocamio": {
+   "servidor": "9b68c9ca721c:1d4557c5a044:74d3ce",
+   "temporada": "c01d947c8d92:fa75d2315209"
   },
   "Bocto": {
    "competitivo": "65cbbb2d0432:72893c10cc1a",
@@ -1339,7 +1343,7 @@
    "competitivo": "4a344b28e5c8:72893c10cc1a",
    "pais": "d6beab1bcdc9:043d1eb40221",
    "servidor": "be61b5b53936:9c7b50660d4d:26f01b",
-   "temporada": "449e3e6f9f16:0b03312bbf93"
+   "temporada": "a3e141e413d5:fa75d2315209"
   },
   "MD": {},
   "METORITO": {},
@@ -1380,7 +1384,7 @@
    "competitivo": "5960ad51e95d:72893c10cc1a",
    "pais": "d90fa9adfcb4:75e0efad16ef",
    "servidor": "3859b3887f9a:9c7b50660d4d:26f01b",
-   "temporada": "4b765aa87170:0b03312bbf93"
+   "temporada": "66cff2840962:fa75d2315209"
   },
   "Malova": {
    "servidor": "671a7c56b92d:9c7b50660d4d:aa8232"
@@ -1655,7 +1659,7 @@
    "competitivo": "3439f8cb508d:72893c10cc1a",
    "pais": "2841eebbeb37:043d1eb40221",
    "servidor": "d5e52efdc39d:9c7b50660d4d:35630e",
-   "temporada": "a3d98d520128:0b03312bbf93"
+   "temporada": "e1250f8351ff:fa75d2315209"
   },
   "OKAM": {
    "competitivo": "ca1f47abab14:72893c10cc1a",
@@ -1703,7 +1707,7 @@
    "competitivo": "4dd454eb0792:72893c10cc1a",
    "pais": "0576149523c4:043d1eb40221",
    "servidor": "1e9b3b75e295:9c7b50660d4d:9b3a50",
-   "temporada": "dbac3de1fceb:0b03312bbf93"
+   "temporada": "859af160a2f3:fa75d2315209"
   },
   "PAPA DE TOALLIN": {
    "competitivo": "94ff3d922290:72893c10cc1a",
@@ -1764,7 +1768,7 @@
    "competitivo": "e903b8c02a46:72893c10cc1a",
    "pais": "6bc90cf5e1d5:043d1eb40221",
    "servidor": "488b78606e2a:9c7b50660d4d:839be8",
-   "temporada": "d395f268034d:0b03312bbf93"
+   "temporada": "6c02053d4d6c:fa75d2315209"
   },
   "Pipe": {
    "competitivo": "c4524adad1df:72893c10cc1a",
@@ -1992,7 +1996,7 @@
    "temporada": "ff708b0339cc:0b03312bbf93"
   },
   "Sammi": {
-   "servidor": "ce419708e260:1d4557c5a044:055f77"
+   "servidor": "319f64835ee4:1d4557c5a044:9e75da"
   },
   "Sando": {
    "servidor": "cbd939dd506b:9c7b50660d4d:27d4a9"
@@ -2680,5 +2684,5 @@
    "servidor": "7f8885a35a6d:9c7b50660d4d:71cf5a"
   }
  },
- "cuando": "2026-12-27T17:04:16+00:00"
+ "cuando": "2026-12-27T17:10:38+00:00"
 }
