@@ -92,6 +92,15 @@ for (const x of [msj('vamos 🇦🇷', ANA), msj('Rayana 🇦🇷', ANA, { autho
   msj('Rayana 🇦🇷', ANA, { channel: { ...canal, permissionsFor: () => ({ has: () => false }) } })]) await K.recibir(x);
 ok(!pedidos.length, 'charla, bots, webhooks, avisos del sistema, otro servidor, otro canal o sin permiso: nada', pedidos.join());
 
+{
+  const K2 = await nueva(), web = (tx) => msj(tx, C.BOT_UL, { author: { id: C.BOT_UL, bot: true } });
+  const r1 = await K2.recibir(web('Rayana 🇦🇷 <@' + ANA + '>')), r2 = await K2.recibir(web('Betov 🇲🇽 <@' + BETO + '>'));
+  ok(r1 === 'animado' && r2 === 'simple' && reac().length === 2, 'la que puso el bot desde la página lleva el check de esa persona', [r1, r2].join());
+  pedidos = [];
+  await K2.recibir(web('Inscripciones abiertas')); await K2.recibir(msj('Rayana 🇦🇷 <@' + ANA + '>', '900000000000000009', { author: { id: '900000000000000009', bot: true } }));
+  ok(!pedidos.length, 'y ningún otro mensaje de un bot');
+}
+
 pedidos = []; await K.tic();
 ok(!reac().length, 'a los 5 minutos y sin verificarse: sigue igual');
 miembros.add(BETO); reloj += 6 * 60000; pedidos = []; await K.tic();

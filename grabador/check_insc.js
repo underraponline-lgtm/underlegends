@@ -217,6 +217,10 @@ export function parecidos(a, b) {
   return c.length === l.length && l.length - i - j === 2 && c[i] === l[i + 1] && c[i + 1] === l[i];
 }
 
+//: 🙋 nuestro bot, que escribe «Konan 🇦🇷 @cuenta» por quien se anota desde la página. La misma regla que `autorDe()` de bot/anotarse.js
+export const BOT_UL = '1550026808404217926';
+export const deLaPagina = (m) => (m && m.author && m.author.bot && String(m.author.id) === BOT_UL ? (/<@(\d{15,22})>\s*$/.exec(String(m.content || '')) || [])[1] || '' : '');
+
 /** De quién es cada nombre anotado: la cuenta, o `''` si no se sabe. `autor`: `{id, nombres: [usuario, visible, apodo]}` */
 export function personas(anotados, autor, ix) {
   const mios = ix.deCuenta.get(autor.id) || new Set();
@@ -447,7 +451,9 @@ export class CheckInscripciones {
     if (manda && k === 'abiertas') { this.cierre.delete(c); this.lleno.delete(c); }
     else if (manda && this.aj.marcas.suplente && cuposLlenos(m.content) && !/[?¿]/.test(m.content)) this.lleno.set(c, ahora);
     else if (manda && k === 'cerradas' && !/[?¿]/.test(m.content)) this.cierre.set(c, ahora);
-    if (k || m.author.bot || ![0, 19].includes(m.type)) return '';
+    // 🙋 la que puso nuestro bot por alguien que se anotó desde la página: el check es para esa persona (bot/anotarse.js)
+    const web = deLaPagina(m);
+    if (k || (m.author.bot && !web) || ![0, 19].includes(m.type)) return '';
     if (ahora - (this.cierre.get(c) || -Infinity) < CERRADAS) return '';
     const a = leer(m.content, (n) => this.ix.porNombre.has(n), m.type === 19);
     if (!a) return '';
@@ -455,8 +461,8 @@ export class CheckInscripciones {
     const yo = m.guild.members && m.guild.members.me;
     const perm = yo && m.channel.permissionsFor ? m.channel.permissionsFor(yo) : null;
     if (!perm || !perm.has(PERMISOS)) return '';
-    if (!this.persona.pasa(String(m.author.id), ahora) || !this.minuto.pasa('', ahora) || !this.hora.pasa('', ahora)) { this.n.tope++; return ''; }
-    const autor = { id: String(m.author.id), nombres: [m.author.username, m.author.globalName, m.member && m.member.nickname].filter(Boolean) };
+    if (!this.persona.pasa(web || String(m.author.id), ahora) || !this.minuto.pasa('', ahora) || !this.hora.pasa('', ahora)) { this.n.tope++; return ''; }
+    const autor = web ? { id: web, nombres: [] } : { id: String(m.author.id), nombres: [m.author.username, m.author.globalName, m.member && m.member.nickname].filter(Boolean) };
     const si = await this.todosVerificados(a, autor);
     const emoji = si ? await this.elQueBrilla(a, autor) : this.aj.no;
     if (!(await this.poner(c, String(m.id), emoji))) return '';
