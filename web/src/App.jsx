@@ -2,6 +2,7 @@
 // fue quedando con todas las vistas; el 27/10/2026 app.js se borró (la tanda 4). La cañería —los datos, la cuenta,
 // votar, la Tienda— sigue en scripts clásicos (bot/paginas/comun, cuenta, tienda, social, datos y nucleo.js): esto
 // la lee de `window` y se entera de cada cambio envolviendo sus funciones (ver `envolver()`).
+import { contar, soltar, alSoltar } from './contar.js';
 import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DUENO, Liga, aQuienSigo, limpio, quienMira } from './liga.js';
 import { pedirLigas } from './ligas_datos.js';
@@ -124,20 +125,18 @@ function anotarLlegada() {
   }
   anotarPaso('llega:' + de.slice(0, 40));
 }
-function mandarClics() {
+/** 📦 Los toques que haya, para la tanda (`contar.js`), o `null` */
+function tandaClics() {
   if (_CLICS.t) { clearTimeout(_CLICS.t); _CLICS.t = null; }
   const c = _CLICS.c;
   _CLICS.c = {};
   const ps = _PASOS.splice(0, 40), k = ps.length ? codigoPestana('lg:paso') : '';
-  if (!Object.keys(c).length && !k) return;
+  if (!Object.keys(c).length && !k) return null;
   const ya = Date.now();
-  const cuerpo = JSON.stringify(k ? { c, k, p: ps.map(([q, t]) => [q, Math.round((ya - t) / 1000)]) } : { c });
-  try {
-    if (navigator.sendBeacon && navigator.sendBeacon('/api/avisos/clics', new Blob([cuerpo], { type: 'application/json' }))) return;
-  } catch (e) { /* sin beacon, con fetch */ }
-  fetch('/api/avisos/clics', { method: 'POST', headers: { 'content-type': 'application/json' }, body: cuerpo, keepalive: true })
-    .catch(() => {});
+  return ['clics', k ? { c, k, p: ps.map(([q, t]) => [q, Math.round((ya - t) / 1000)]) } : { c }];
 }
+alSoltar(tandaClics);
+const mandarClics = () => soltar();
 export function contarClic(seccion, el) {
   const e = etiquetaClic(el);
   const s = String(seccion || 'otra').replace(/[^a-z0-9-]/gi, '').toLowerCase().slice(0, 20) || 'otra';
@@ -147,10 +146,6 @@ export function contarClic(seccion, el) {
   _CLICS.c[k] = Math.min(200, (_CLICS.c[k] || 0) + 1);
   if (!_CLICS.t) _CLICS.t = setTimeout(mandarClics, 15000);
   anotarPaso(k);
-}
-if (typeof window !== 'undefined') {
-  window.addEventListener('pagehide', mandarClics);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') mandarClics(); });
 }
 /** 🙈 ¿Es el navegador de Dlx? Por su cuenta guardada (`lg:dc`) y no por `quienMira()`: la lente de Mods no lo cambia */
 function esDuenoAca() {
@@ -170,8 +165,7 @@ function anotarUnaVez(k) {
     if (m.s.includes(k)) return;
     m.s.push(k);
     localStorage.setItem('lg:secc', JSON.stringify(m));
-    fetch('/api/avisos/seccion', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ ev: k }), keepalive: true }).catch(() => {});
+    contar('seccion', { ev: k });
   } catch (e) { /* sin almacenamiento, no se cuenta */ }
 }
 // 🛠️ EL REMAKE DE LAS PÁGINAS QUE FALTABAN (Dlx, 02/11/2026: «terminar de remakear las restantes»): las nuevas viven
@@ -664,8 +658,7 @@ export default function App() {
       localStorage.setItem('lg:visita', hoy);
       if (sem) localStorage.setItem('lg:visita_sem', lunes);
       if (ya) {
-        fetch('/api/avisos/visita', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sem: 1, ya: 1 }),
-          keepalive: true }).catch(() => {});
+        contar('visita', { sem: 1, ya: 1 });
         return;
       }
       // 🔗 y de qué link llegó (21/11/2026, el plan de alcance): `?de=<canal>` —o `utm_source`— en el link que se le pasa a
@@ -674,8 +667,7 @@ export default function App() {
       // un botón del bot (`dc-…`) o una notificación (`push-…`) no es un canal de afuera: ése va en su camino (`anotarLlegada()`)
       const de = /^(dc|push)-/.test(LLEGO_DE) ? '' : LLEGO_DE;
       if (de && !localStorage.getItem('lg:de')) localStorage.setItem('lg:de', JSON.stringify({ de, dia: hoy }));
-      fetch('/api/avisos/visita', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(Object.assign(de ? { de } : {}, sem ? { sem: 1 } : {}, vu >= -1 && vu <= 400 ? { vu } : {})), keepalive: true }).catch(() => {});
+      contar('visita', Object.assign(de ? { de } : {}, sem ? { sem: 1 } : {}, vu >= -1 && vu <= 400 ? { vu } : {}));
     } catch (e) { /* sin almacenamiento, no se cuenta */ }
   }, []);
 
@@ -943,11 +935,8 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
     A.avisar = (freno, fin) => {
       if ((!fin && document.visibilityState !== 'visible') || esDuenoAca() || Date.now() - A.ult < freno) return;
       A.ult = Date.now();
-      const cuerpo = JSON.stringify({ k: A.k, s: A.s });
-      try {
-        if (fin && navigator.sendBeacon && navigator.sendBeacon('/api/avisos/aqui', new Blob([cuerpo], { type: 'application/json' }))) return;
-      } catch (e) { /* sin beacon, con fetch */ }
-      fetch('/api/avisos/aqui', { method: 'POST', headers: { 'content-type': 'application/json' }, body: cuerpo, keepalive: true }).catch(() => {});
+      // con `fin` no hace falta más: la tanda sale al esconderse la página (`contar.js`)
+      contar('aqui', { k: A.k, s: A.s });
     };
     A.avisar(0);
     const t = setInterval(() => A.avisar(0), AQUI_MIN * 60000);

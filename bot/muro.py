@@ -299,6 +299,7 @@ def resumen_noche(d, llaves, instantes, antes, ahora_pos, tabla, puntos=None):
     clave del perfil). Lleva: los campeones de cada evento, los que más sumaron, los que más subieron en el Ranking
     Temporada (de `SUBE_MIN` puestos para arriba) y las sorpresas: el campeón en su primer evento de la temporada y el
     que gana su primer título."""
+    from comun import temporada as TMP
     desde, hasta = ventana_noche(d)
     evs, previos = [], []
     for n, L in (llaves or {}).items():
@@ -328,7 +329,8 @@ def resumen_noche(d, llaves, instantes, antes, ahora_pos, tabla, puntos=None):
         if camp:
             campeones.append({'ev': L.get('nombre') or '', 'sv': L.get('sv') or '', 'll': n,
                               'quien': [[c, k(c)] for c in camp]})
-        for r in L.get('tabla') or []:
+        # 🏁 una llave de después del cierre no suma: «Los que más sumaron» es de la Temporada
+        for r in (L.get('tabla') or []) if TMP.cuenta(_t) else []:
             if len(r) > 2 and isinstance(r[2], (int, float)) and _norm(r[0]):
                 x = suma.setdefault(_norm(r[0]), [r[0], 0, 0])
                 x[1] += r[2]
@@ -1319,6 +1321,11 @@ def _self_check():
        'un salto que esa noche no explica (dos nombres que se unieron) no es una subida')
     ok([(x['n'], x['que'], x.get('desde')) for x in r['sorpresas']] == [('Bea', 'primer', 40), ('Eli', 'debut', None)],
        'las sorpresas: el primer título de la temporada (Bea, desde el 40) y el campeón en su primer evento (Eli)')
+    ene = lambda d, h, m=0: int(dt.datetime(2027, 1, d, h, m, tzinfo=_et()).timestamp() * 1000)  # noqa: E731
+    lc = {'20': {'dia': '2027-01-03', 'tabla': [['Bea', 'Campeón', 7500]]}, '21': {'dia': '2027-01-04', 'tabla': [['Ana', 'Campeón', 7500]]}}
+    rc = resumen_noche(dt.date(2027, 1, 3), lc, {20: ene(3, 23, 50), 21: ene(4, 0, 10)}, {}, {}, tb)
+    ok(rc['eventos'] == 2 and [x['n'] for x in rc['suman']] == ['Bea'],
+       'la noche del cierre: la llave de las 12:10 AM del 4/1 sale, pero no suma')
     ok(resumen_noche(dt.date(2026, 11, 5), ll, ins, {}, {}, tb) is None, 'una noche sin eventos no tiene resumen')
     ok(noche_activa(dt.datetime(2026, 11, 9, 16, tzinfo=dt.timezone.utc)) == dt.date(2026, 11, 8)
        and noche_activa(dt.datetime(2026, 11, 9, 17, 30, tzinfo=dt.timezone.utc)) == dt.date(2026, 11, 9),

@@ -20,6 +20,7 @@
 //   · ✅ «LE ESCRIBÍ» y 🚫 «NO QUIERE». 🔁 «VOLVIÓ» se marca solo (`volvieron()`): a quien le escribieron y en los
 //     `VOLVIO_DIAS` siguientes sale de la lista de inactivos (volvió a competir), cuenta para quien le escribió.
 //   · 🏆 EL RANKING del equipo: cuántos volvieron, y cuántos escribió cada uno.
+import { FIN } from './cuenta_atras.js';
 import * as V from './vista.js';
 import { BANNERS } from './banners_dra.js';
 
@@ -82,26 +83,28 @@ export function volvieron(o, ahora = Date.now()) {
   return vuelven.length;
 }
 
+// 🏁 `cerro`: la temporada terminó (`FIN` de cuenta_atras.js). Los dos que hablan de ella no pueden seguir diciendo que cierra el 3/1
 // ✍️ LOS TEXTOS: uno distinto para cada uno de la tanda (la plantilla va rotando). Tú, sin rayas largas, «competir».
 const PLANTILLAS = [
   (x, yo) => `Hola ${x.n}! Soy ${yo}, de DRA. Hace ${dias(x.d)} que no te vemos en las batallas y se te extraña. Hay eventos casi todos los días, ¿te animas a volver a uno? Acá están todos: ${LINK}`,
-  (x, yo) => `${x.n}, ¿cómo vas? Te escribe ${yo} de Under Legends. Llevas ${x.ev} ${x.ev === 1 ? 'evento' : 'eventos'} esta temporada y todavía te da para subir en el ranking antes del 3/1. ¿Te vemos pronto?`,
+  (x, yo, cerro) => `${x.n}, ¿cómo vas? Te escribe ${yo} de Under Legends. ` + (cerro ? `Hiciste ${x.ev} ${x.ev === 1 ? 'evento' : 'eventos'} en la temporada que cerró y te queremos ver en la que viene.`
+    : `Llevas ${x.ev} ${x.ev === 1 ? 'evento' : 'eventos'} esta temporada y todavía te da para subir en el ranking antes del 3/1.`) + ' ¿Te vemos pronto?',
   (x, yo) => `Ey ${x.n}! Soy ${yo}.${x.sv ? ' Vi que tu último evento fue en ' + x.sv + '.' : ''} ¿Todo bien? En DRA estamos armando cosas nuevas: cyphers, dinámicas y eventos para los que vuelven. Pásate cuando quieras, te guardamos lugar.`,
   (x, yo) => `Hola ${x.n}, soy ${yo} del staff de DRA. Tu nombre salió en la lista de los que extrañamos 😅 Si quieres volver a competir, dime a qué hora te queda mejor y te busco un evento.`,
   (x, yo) => `${x.n}! Hace ${dias(x.d)} que no rapeas con nosotros. Tenemos un evento «De regreso» pensado para los que vuelven, sin presión. ¿Te anoto? Soy ${yo}, de DRA.`,
-  (x, yo) => `Qué tal ${x.n}. Te escribo de DRA (soy ${yo}). La temporada termina el domingo 3/1 y nos faltas en la tabla. Si te animas a un evento esta semana, acá los tienes: ${LINK}`,
+  (x, yo, cerro) => `Qué tal ${x.n}. Te escribo de DRA (soy ${yo}). ${cerro ? 'La temporada ya cerró, pero los eventos siguen' : 'La temporada termina el domingo 3/1 y nos faltas en la tabla'}. Si te animas a un evento esta semana, acá los tienes: ${LINK}`,
 ];
 //: 🎁 la línea del regalo, al final de cada texto: lo que hace que «te extrañamos» no quede en palabras
 export const REGALO_TXT = ' Si vuelves a competir, te espera un Dragón Drop épico de regalo 🐉';
 /** Los textos de una tanda: `[{q, n, texto}]`, todos con plantilla distinta. Pura. */
-export function textos(tanda, yo) {
+export function textos(tanda, yo, ahora = Date.now()) {
   // cada uno arranca en la suya (la que le tocó al repartir) y, si ya la usó otro de la tanda, la siguiente libre
   const usadas = new Set();
   return tanda.map((x) => {
     let p = (Number(x.plantilla) || 0) % PLANTILLAS.length;
     for (let k = 0; k < PLANTILLAS.length && usadas.has(p); k++) p = (p + 1) % PLANTILLAS.length;
     usadas.add(p);
-    return { q: x.q, n: x.n, texto: PLANTILLAS[p](x, yo || 'alguien del staff') + REGALO_TXT };
+    return { q: x.q, n: x.n, texto: PLANTILLAS[p](x, yo || 'alguien del staff', ahora >= FIN) + REGALO_TXT };
   });
 }
 

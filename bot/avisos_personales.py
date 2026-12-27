@@ -327,6 +327,20 @@ def _leer_t1(n):
         return []
 
 
+def _suman(filas):
+    """🏁 `{número}` de los eventos de esas filas de `Resultados` que suman a la temporada: lo que dice la tabla
+    (`espejo_t1.solo_temporada()`, el cierre). Un evento de después se avisa igual, sin puntos ni puesto: ahí nadie suma."""
+    try:
+        _d = os.path.join(BASE, 'sheet')
+        if _d not in sys.path:
+            sys.path.append(_d)
+        import espejo_t1 as EJ
+        filas = EJ.solo_temporada(filas)
+    except Exception as e:                               # noqa: BLE001
+        print('   ⚠️ no pude ver qué eventos suman a la temporada (%s)' % str(e)[:60])
+    return {int(f[0]) for f in filas or [] if f and str(f[0]).isdigit()}
+
+
 def _duelos(filas, clave):
     """`{(evento, clave): [ganados, jugados]}` de la hoja 1v1."""
     out = {}
@@ -372,6 +386,7 @@ def resultados(hoy, res=None, evs=None, duelos=None, desde=0, ahora=None, clave=
     como = {p[0]: p for p in PUESTOS}
     mx = max([int(f[0]) for f in res or [] if f and str(f[0]).isdigit()] or [int(desde or 0)])
     out, ya = [], set()
+    suman = _suman([f for f in res or [] if f and str(f[0]).isdigit() and int(f[0]) > int(desde or 0)])
     for f in res or []:
         if len(f) < 8 or not str(f[0]).isdigit() or int(f[0]) <= int(desde or 0):
             continue
@@ -388,7 +403,7 @@ def resultados(hoy, res=None, evs=None, duelos=None, desde=0, ahora=None, clave=
         nombre = _nombre_ev(e[1] if len(e) > 1 else '', f[2], f[1])
         _, emo, titulo, _x = como.get(f[6], PUESTOS[-1])
         g, j = dl.get((n, k), [0, 0])
-        partes = ['Sumaste %s puntos' % _pts(f[7])] if _num(f[7]) != '0' else []
+        partes = ['Sumaste %s puntos' % _pts(f[7])] if _num(f[7]) != '0' and n in suman else []
         if j:
             partes.append(_duelos_txt(g, j))
         cuerpo = ' · '.join(partes) + ('. ' if partes else '') + (
@@ -461,15 +476,19 @@ def semana(hoy, pos_antes=None, res=None, duelos=None, ahora=None, clave=None, e
             x['evs'][int(f[0])] = (f[6], float(f[7] or 0), f[2], f[1])
     nombres = {f[0]: f for f in (_leer_t1('eventos') if evs is None else evs) if f}
     out = []
+    en_semana = {n for x in suyo.values() for n in x['evs']}
+    suman = _suman([f for f in res or [] if f and str(f[0]).isdigit() and int(f[0]) in en_semana])
     for did, x in sorted(suyo.items()):
         evs = x['evs']
-        pts = sum(v[1] for v in evs.values())
+        # 🏁 los de después del cierre no suman: sin puntos y, si no hay ninguno que sume, sin el puesto (quedó como estaba)
+        cuentan = [n for n in evs if n in suman]
+        pts = sum(evs[n][1] for n in cuentan)
         g = j = 0
         for n in evs:
             a, b = dl.get((n, x['k']), [0, 0])
             g, j = g + a, j + b
         mejor_n, mejor = min(evs.items(), key=lambda kv: (orden.index(kv[1][0]) if kv[1][0] in orden else 99, -kv[0]))
-        partes = ['%d evento%s' % (len(evs), '' if len(evs) == 1 else 's'), '%s puntos' % _pts(pts)]
+        partes = ['%d evento%s' % (len(evs), '' if len(evs) == 1 else 's')] + (['%s puntos' % _pts(pts)] if cuentan else [])
         if j:
             partes.append(_duelos_txt(g, j))
         cuerpo = ' · '.join(partes) + '.'
@@ -478,7 +497,9 @@ def semana(hoy, pos_antes=None, res=None, duelos=None, ahora=None, clave=None, e
             e = nombres.get(mejor_n)
             cuerpo += ' Lo mejor: ' + frase % _nombre_ev(e[1] if e and len(e) > 1 else '', mejor[2], mejor[3]) + '.'
         ph, pa = (hoy.get(did) or {}).get('pos'), (pos_antes or {}).get(did)
-        if ph and pa and ph < pa:
+        if not cuentan:
+            pass
+        elif ph and pa and ph < pa:
             cuerpo += ' Subiste %d puesto%s: eres #%d de la Temporada.' % (pa - ph, '' if pa - ph == 1 else 's', ph)
         elif ph:
             cuerpo += ' Eres #%d de la Temporada.' % ph
@@ -973,6 +994,15 @@ def _self_check():
     ok(semana(gg, {}, R, D1, ahora=lun - _dt.timedelta(days=1), clave=str.lower, evs=EV) == ([], '')
        and semana(gg, {}, R, D1, ahora=lun - _dt.timedelta(hours=3), clave=str.lower, evs=EV) == ([], ''),
        'tu semana: sólo el lunes desde las 11 AM ET')
+    # 🏁 un evento de enero (la T1 ya cerró): se avisa el resultado y la semana, sin puntos ni puesto
+    l11 = _dt.datetime(2027, 1, 11, 17, tzinfo=_dt.timezone.utc)
+    RE = [[99001, '03/01', 'FFA', '8-15', 'Bea', 'cl', 'Campeón', 3333, '', 3333], [99002, '08/01', 'SR', '8-15', 'Ana', 'ar', 'Campeón', 3333, '', 3333]]
+    xe = resultados(gg, RE, [], [], desde=99000, ahora=l11 - _dt.timedelta(days=2), clave=str.lower)[0]
+    x3 = resultados(gg, RE, [], [], desde=99000, ahora=_dt.datetime(2027, 1, 4, 5, 30, tzinfo=_dt.timezone.utc), clave=str.lower)[0]
+    se = semana(gg, {'1': 11}, RE, [], ahora=l11, clave=str.lower, evs=[])[0]
+    ok([x['cuerpo'] for x in xe] == ['Mira la llave.'] and [x['cuerpo'] for x in x3] == ['Sumaste 3.333 puntos. Mira la llave.']
+       and len(se) == 1 and se[0]['cuerpo'].startswith('1 evento. Lo mejor:') and 'Temporada' not in se[0]['cuerpo'],
+       'con la temporada cerrada, el resultado y la semana no dicen «Sumaste» ni el puesto; el del 3/1, sí  %s' % [x['cuerpo'] for x in xe + x3 + se])
     print('')
     print('   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))
     return 1 if mal else 0

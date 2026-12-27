@@ -121,7 +121,7 @@ export const comoMsg = () => V.avisoMsg('### 🎤 Cómo compites por primera vez
   + '1. **Mira el anuncio del evento.** Dice el día, la hora y en qué canal te anotas.\n'
   + '2. **Anótate** con tu AKA y tu bandera, como lo hacen los demás.\n'
   + '3. **Entra a la llamada** unos minutos antes y prueba tu micrófono.\n'
-  + '4. **Cuando sea tu turno, rapea.** Cada evento en el que compites suma para tu temporada.',
+  + '4. **Cuando sea tu turno, rapea.** Lo que haces en cada evento queda en tu perfil.',
 [V.enlace('Los próximos eventos', V.PAGINAS + '/freestyle-rap/eventos', '📅'), V.enlace('La Guía', V.PAGINAS + '/freestyle-rap/guia', '📖')]);
 
 /** ¿Sale? `''` si sí, o por qué no. `hechas`: lo de ese servidor con el mismo `que` (salio o habria). Pura */

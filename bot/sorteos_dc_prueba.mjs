@@ -32,6 +32,20 @@ const ab = S.abiertas(defs, T);
 ok(ab.length === 1 && ab[0].id === 'x2:1', 'sólo las encuestas abiertas');
 const m = S.encuestasMsg(ab, (c) => ({ CH: 'CYH' })[c] || '');
 ok(!V.medir(m).problemas.length && JSON.stringify(m).includes('enc:v-0') && JSON.stringify(m).includes('CYH'), 'las encuestas: un menú cada una, con la sigla');
+{
+  // 🏆 enero: las de los servidores, la gala y las de siempre, juntas
+  const en = (id, x) => Object.assign({ id, tipo: 'mes', hasta: '2026-12-20T00:00:00Z', op: ['Ana', 'Beto'] }, x);
+  const py = (await import('node:fs')).readFileSync(new URL('./mes_awards.py', import.meta.url), 'utf8') + (await import('node:fs')).readFileSync(new URL('./mes_otros.py', import.meta.url), 'utf8');
+  const cats = [...py.matchAll(/\('([a-z]+)', '([^']+) del mes'/g)].map((x) => [x[1], x[2]]);
+  const ds = { lista: [en('mes:2026-12:FFA:rapero', { sv: 'FFA', cat: 'rapero' }), en('mes:2026-12:SR:rapero', { sv: 'SR', cat: 'rapero' }), ...Object.keys(S.CATS).map((c) => en('mes:t1:' + c, { gala: 't1', cat: c })),
+    { id: 'x2:1', tipo: 'x2', hasta: '2026-12-20T00:00:00Z', op: ['FFA'] }], solo: { 'mes:2026-12:FFA:rapero': ['7'] } };
+  const a = S.delMenu(ds, T, '7'), b = S.delMenu(ds, T, '8');
+  ok(a.lista.map((e) => e.id).join() === 'mes:t1:rapero,x2:1,mes:2026-12:FFA:rapero,mes:t1:revelacion' && a.mas === 24, 'el menú: la gala primero, después lo de siempre y lo de tu servidor', JSON.stringify(a.lista.map((e) => e.id)));
+  ok(!b.lista.some((e) => e.sv) && b.mas === 23 && S.delMenu(ds, T, '8', 'SR').lista.some((e) => e.sv === 'SR'), 'y la de un servidor, sólo a quien la puede votar (compitió ahí o lo eligió)', JSON.stringify(b.lista.map((e) => e.id)));
+  const mg = S.encuestasMsg(a.lista, (c) => c, a.mas), tx = JSON.stringify(mg);
+  ok(!V.medir(mg).problemas.length && /La gala: Rapero de la temporada/.test(tx) && /Rapero del mes en FFA/.test(tx) && /\*\*24\*\* más/.test(tx) && tx.includes('/freestyle-rap/salon'), 'cada una dice qué se vota, y las demás llevan a la página', JSON.stringify(V.medir(mg).problemas));
+  ok(cats.length >= 26 && cats.every(([c, n]) => S.CATS[c] === n), 'los nombres son los de bot/mes_awards.py', JSON.stringify(cats.filter(([c, n]) => S.CATS[c] !== n)));
+}
 ok(/Listo/.test(S.votoTxt({ ok: true }, 'FFA')) && /una sola vez/.test(S.votoTxt({ error: 'ya_votaste' }, 'x')) && /nueva/.test(S.votoTxt({ error: 'nueva' }, 'x')),
   'el voto: lo que contesta, en palabras');
 {
@@ -44,8 +58,8 @@ ok(/Listo/.test(S.votoTxt({ ok: true }, 'FFA')) && /una sola vez/.test(S.votoTxt
     leer: (k) => est[k], guardar: (k, v) => { est[k] = v; } };
   const r1 = await S.aBandejaEncuestas(o, Date.UTC(2026, 11, 16));
   const r2 = await S.aBandejaEncuestas(o, Date.UTC(2026, 11, 16, 1));
-  ok(r1.puestas === 4 && r2.puestas === 0 && filas.filter((f) => f[1] === 'enc:x2:1').length === 3 && filas.filter((f) => f[1] === 'enc:ma:1').map((f) => f[0]).join() === '2'
-    && filas.every((f) => f[2] === 'encuesta'), 'cada encuesta llega UNA vez a la campana de todos (los MES AWARDS, sólo a quien vota)', JSON.stringify([r1, r2, filas]));
+  ok(r1.puestas === 3 && r2.puestas === 0 && filas.filter((f) => f[1] === 'enc:x2:1').length === 3 && !filas.some((f) => f[1] === 'enc:ma:1')
+    && filas.every((f) => f[2] === 'encuesta'), 'cada encuesta llega UNA vez a la campana de todos; los MES AWARDS no, que ya tienen su aviso', JSON.stringify([r1, r2, filas]));
   ok(/×2/.test(S.avisoEncuesta({ tipo: 'x2', hasta: '2026-12-20T00:00:00Z' })[0]), 'el aviso dice qué se vota');
 }
 console.log(fallas ? `\n  🔴 sorteo y encuestas: ${fallas} mal, ${bien} bien\n` : `\n  ✅ sorteo y encuestas: ${bien} bien\n`);

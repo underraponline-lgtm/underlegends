@@ -16,6 +16,7 @@ import { buscar } from '../../bot/ulaya_motor.js';
 import { hechos, quePide, raperosEn, servidorEn } from '../../bot/ulaya_datos.js';
 import { GUILD_DRA, RESPUESTAS } from '../../bot/recibidor.js';
 import { respuesta as faq } from '../../bot/faq_dc.js';
+import { vuelve } from '../../bot/pretemporada.js';
 
 const canal = (id) => 'https://discord.com/channels/' + GUILD_DRA + '/' + id;
 //: 💡 el canal de dudas de DRA: adonde se manda lo que ULAYA no sabe
@@ -98,11 +99,13 @@ function porPuesto(liga) {
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 function finTemporada(liga) {
   const f = /^\d{4}-(\d\d)-(\d\d)/.exec((liga.d.fase || {}).termina || '');
-  return f ? { x: 'La temporada de ahora, la ' + (liga.d.temporada || 'T1') + ', cierra el ' + Number(f[2]) + ' de ' + MESES[Number(f[1]) - 1] + '.', y: guia('palabras', 'Temporada')(liga).x, b: ['El Ranking', '#/ranking'], de: 'los datos de la temporada' } : null;
+  const t = liga.d.temporada || 'T1', dia = f && Number(f[2]) + ' de ' + MESES[Number(f[1]) - 1];
+  // 🌙 en pretemporada ya cerró: no hay «temporada de ahora»
+  return f ? { x: liga.pre ? 'La ' + t + ' cerró el ' + dia + '. Ahora es pretemporada: vuelve con ' + vuelve(liga.d.fase) + '.' : 'La temporada de ahora, la ' + t + ', cierra el ' + dia + '.', y: guia('palabras', 'Temporada')(liga).x, b: ['El Ranking', '#/ranking'], de: 'los datos de la temporada' } : null;
 }
 function primeros(liga) {
   const L = liga.oficiales().slice(0, 3).map((f) => ({ k: '#' + f.pos, n: f.n, v: num(f.pts) + ' pts', h: '#/r/' + encodeURIComponent(f.k) }));
-  return L.length ? { x: 'Así va la Temporada ahora:', gente: L, b: ['El Ranking', '#/ranking'], de: 'Ranking' } : null;
+  return L.length ? { x: liga.pre ? 'Así quedó la Temporada:' : 'Así va la Temporada ahora:', gente: L, b: ['El Ranking', '#/ranking'], de: 'Ranking' } : null;
 }
 function servidor(liga, sv) {
   const s = sv && (liga.d.svs || []).find((x) => x.sv === sv);

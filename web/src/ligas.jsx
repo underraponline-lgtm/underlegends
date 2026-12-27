@@ -1625,7 +1625,9 @@ function TuLugar({ liga, top, cual }) {
   const D = DEL[cual];
   const i = top.findIndex((f) => f.k === yo.k);
   let txt;
-  if (i >= 0) txt = <>Si la temporada terminara hoy, <b>compites en {D.a}</b> como {i + 1}º.</>;
+  // 🌙 ya cerró: la lista es la que quedó, y lo que falta para entrar ya no se puede sumar
+  if (liga.pre) txt = i >= 0 ? <>Terminaste {i + 1}º: <b>compites en {D.a}</b>.</> : null;
+  else if (i >= 0) txt = <>Si la temporada terminara hoy, <b>compites en {D.a}</b> como {i + 1}º.</>;
   // 🪪 fuera de concurso (18/11/2026): `topCierre()` lo saca, y acá leía «Estás pegado al 16º» o «Te faltan 3 de OVR»
   // aunque no puede entrar. Lo que le falta es verificarse, como dice el Ranking
   else if (yo.fc) txt = <>Hoy compites <b>fuera de concurso</b>: para entrar a {D.a} tienes que verificarte en Discord Rap Español.</>;
@@ -1689,7 +1691,7 @@ function EventoDe16({ liga, cual }) {
       <CabFinal liga={liga} id={D.id} tag="LIGA GLOBAL · EN ENERO, EN LA PRE-T2" titulo={comp ? 'Evento del Competitivo' : 'Clausura'}
         bajada={comp ? <>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al {diaSin(fin)}</> : null} compiten entre ellos. Es en enero, en la Pre-T2, y la fecha está por anunciarse.</>
           : <>Los 16 primeros de la <a href="#/ranking/temporada">Temporada</a>{fin ? <> al {diaSin(fin)}</> : null} compiten en una llave desde octavos. Es en enero, en la Pre-T2, y la fecha está por anunciarse.</>}
-        nums={[[dias === 0 ? 'SE DEFINEN' : 'DÍAS PARA ENTRAR', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['SE COMPITE EN', 'ENERO'], ['FECHA', 'PRONTO']]} />
+        nums={[liga.pre ? ['LA LISTA', 'CERRADA'] : [dias === 0 ? 'SE DEFINEN' : 'DÍAS PARA ENTRAR', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['SE COMPITE EN', 'ENERO'], ['FECHA', 'PRONTO']]} />
       <Sec id="lgf-como" titulo="Cómo se compite">
         <ol className="lgf-pasos">
           <li><span className="lgf-pn">1</span><b>Los 16 primeros</b><span>{comp ? 'Los del Competitivo al cierre de la temporada, por su Score' : 'Los de la Temporada al cierre, por su puesto'}: el que compite fuera de concurso no cuenta.</span></li>
@@ -1698,7 +1700,7 @@ function EventoDe16({ liga, cual }) {
         </ol>
       </Sec>
       {top.length ? (
-        <Sec id="lgf-hoy" titulo="Si terminara hoy" enlace={(comp ? 'El ' : 'La ') + D.rk} href={'#/ranking/' + cual}>
+        <Sec id="lgf-hoy" titulo={liga.pre ? 'Así quedaron los 16' : 'Si terminara hoy'} enlace={(comp ? 'El ' : 'La ') + D.rk} href={'#/ranking/' + cual}>
           <TuLugar liga={liga} top={top} cual={cual} />
           <ol className="lgf-lista">{top.map((f, i) => <Clasificado key={f.k} liga={liga} f={f} n={i + 1} cual={cual} />)}</ol>
         </Sec>
@@ -1726,7 +1728,7 @@ function Destacadas({ liga }) {
         {fs.length ? (
           <span className="lgf-d-hoy">
             <span className="lgf-caras" aria-hidden="true">{fs.map((f) => <Cara key={f.k} liga={liga} k={f.k} nombre={f.n} cls="lgf-cc" />)}</span>
-            <small>Hoy arriba de todo: {fs.map((f) => limpio(f.n)).join(', ')}</small>
+            <small>{liga.pre ? 'Terminaron arriba de todo: ' : 'Hoy arriba de todo: '}{fs.map((f) => limpio(f.n)).join(', ')}</small>
           </span>
         ) : null}
         <i>{ver} <Ico n="flecha" t={16} /></i>

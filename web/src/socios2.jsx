@@ -185,7 +185,7 @@ function Guerra({ liga, mm, ant, ir }) {
   if (!pares.length) return null;
   const G = (mm.ant || {}).guerra || {};
   const gana = (G.gana || []).filter((sv) => liga.svs[sv]);
-  const d = mm.fin ? liga.dia(mm.fin) : '';
+  const d = mm.fin ? liga.vence(liga.finT(mm.fin)) : '';
   const lado = (sv, der) => {
     const s = liga.svs[sv];
     const img = <img alt="" src={liga.logo(sv)} />;
@@ -197,7 +197,7 @@ function Guerra({ liga, mm, ant, ir }) {
   };
   return (
     <div className="rka-caja sk-guerra">
-      <h2 className="rka-h">La guerra de esta semana<small>{pares.length} {pares.length === 1 ? 'par' : 'pares'}{d ? ' · cierra ' + (/^(hoy|mañana)/.test(d) ? d : 'el ' + d) : ''}</small></h2>
+      <h2 className="rka-h">La guerra de esta semana<small>{pares.length} {pares.length === 1 ? 'par' : 'pares'}{d ? ' · cierra ' + (/^(hoy|mañana|el )/.test(d) ? d : 'el ' + d) : ''}</small></h2>
       <p className="sk-g-baj">Gana el que más puntos hace por rapero en sus eventos{liga.finT(mm.fin) !== mm.fin ? '' : ', y la semana siguiente lleva ×1,5'}.</p>
       <div className="sk-g">
         {pares.map(([a, b]) => <div className="sk-gp" key={a + b}>{lado(a)}<span className="sk-vs" aria-hidden="true">VS</span>{lado(b, true)}</div>)}

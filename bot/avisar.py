@@ -619,7 +619,7 @@ def _self_check():
             # 🗓️ un evento de hace semanas que se carga tarde (R24, un recálculo) no se anuncia: queda como visto
             os.remove(YA)
             visto.clear()
-            r5 = evento(dict(ev2, fecha='29/9' if _h.month > 9 else '1/1'), 5, 2)
+            r5 = evento(dict(ev2, fecha=(_h - datetime.timedelta(days=20)).strftime('%d/%m')), 5, 2)
             ok = r5 is False and not visto.get('n') and _avisados().get('999', {}).get('canal') == '' \
                 and _dias_de('5/11', datetime.date(2026, 11, 12)) == 7 and _dias_de('x') == 0
             mal += not ok

@@ -297,6 +297,12 @@ def _dia(f):
         return None
 
 
+def _lejos(f, g):
+    """Cuántos días hay entre dos `'dd/mm'`, también con el cambio de año en el medio (del 30/12 al 1/1). 999 si falta una."""
+    a, b = _dia(f), _dia(g)
+    return 999 if a is None or b is None else min(abs(a - b), 372 - abs(a - b))
+
+
 def _parecido(a, b):
     """Cuánta gente comparten dos eventos, sobre el más chico (0 a 1)."""
     a, b = set(a), set(b)
@@ -359,8 +365,7 @@ def emparejar(d):
     for k in [k for k in list(nuevos) if k.startswith('nuevo:')]:
         e = nuevos[k]
         cands = sorted(((_parecido(e['pts'], h['pts']), n) for n, h in hoy.items()
-                        if n not in usados and h['sv'] == e['sv'] and _dia(h['fecha']) is not None
-                        and _dia(e['fecha']) is not None and abs(_dia(h['fecha']) - _dia(e['fecha'])) <= 3),
+                        if n not in usados and h['sv'] == e['sv'] and _lejos(h['fecha'], e['fecha']) <= 3),
                        reverse=True)
         if cands and cands[0][0] >= 0.6:
             n = cands[0][1]
@@ -372,8 +377,7 @@ def emparejar(d):
         h = hoy[n]
         for m in usados:
             o = hoy.get(m)
-            if (o and o['sv'] == h['sv'] and _dia(o['fecha']) is not None and _dia(h['fecha']) is not None
-                    and abs(_dia(o['fecha']) - _dia(h['fecha'])) <= 3 and _parecido(h['pts'], o['pts']) >= 0.8
+            if (o and o['sv'] == h['sv'] and _lejos(o['fecha'], h['fecha']) <= 3 and _parecido(h['pts'], o['pts']) >= 0.8
                     and sorted(h['pts'].values()) == sorted(o['pts'].values())):
                 dups[n] = m
                 break
@@ -699,6 +703,7 @@ def _auto():
     ok('la llave en dos mensajes se relee entera, y la de otro no entra', partes_de(m1, [m3, m2]) == [m2],
        [x['id'] for x in partes_de(m1, [m3, m2])])
     ok('y la de un solo mensaje no trae nada', partes_de(m3, []) == [] and partes_de(m2, [m3]) == [])
+    ok('del 30/12 al 1/1 hay 2 días, no 370', (_lejos('30/12', '01/01'), _lejos('01/11', '13/11'), _lejos('', '1/1')) == (2, 12, 999))
     ok('un duelo repetido se cuenta dos veces', a == [tuple(semi)] and not b, '%s %s' % (a, b))
     print('\n   recalcular_t1: %s' % ('todo bien' if not fallas else '%d falla(s)' % len(fallas)))
     return 1 if fallas else 0

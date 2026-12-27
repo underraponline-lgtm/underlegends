@@ -43,7 +43,7 @@ import { colorChat, visualRed, DROP_TITULOS, pedirDibujo, conNuevos, reconocidos
 // 🗳️ votar las encuestas desde Discord con las mismas reglas que la página (15/12/2026). Ver bot/sorteos_dc.js
 import { validarVoto, encuestasMesSv } from './avisos.js';
 import { Avisos, CRON_VIGIA, rutaAvisos, vigilar, marcarDisparo, olvidarAvisos, discordDe, sesionNueva, guardarServidores,
-  sesionFin, sesionDe, cookieSesion, SESION_DIAS, sesionAlargada, SesionCaida } from './avisos.js';
+  sesionFin, sesionDe, cookieSesion, SESION_DIAS, sesionAlargada, SesionCaida, SesionFrenada } from './avisos.js';
 // 🛡️ el anti-raid (18/10/2026): `/antiraid` y sus botones. La vuelta de cada minuto vive en el objeto (avisos.js)
 import * as AR from './antiraid.js';
 // ⏰ «¿A qué hora empieza?» (26/12/2026): el menú y el formulario de la pregunta al organizador. Ver bot/hora.js
@@ -5542,6 +5542,24 @@ async function frenoIP(env, clave) {
   }
   return demasiados(clave);
 }
+/** 📦 Lo que la página cuenta de sí misma, en un pedido (27/12/2026; `junto()` de paginas/_worker.js): `{p: [[cuál, cuerpo], …]}`.
+ *  Cada uno entra por SU ruta de siempre, que es la que lo valida. ⚠️ Lista cerrada: nada que la página tenga que leer */
+const JUNTO = new Set(['visita', 'seccion', 'aqui', 'clics']);
+async function juntoPagina(req, env) {
+  const cab = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
+  if (req.method !== 'POST') return new Response('{"error":"método"}', { status: 405, headers: cab });
+  const crudo = await req.text();
+  let d = null;
+  try { d = crudo.length <= 12000 ? JSON.parse(crudo) : null; } catch (e) { d = null; }
+  const ps = (d && Array.isArray(d.p) ? d.p : []).slice(0, 8).filter((x) => Array.isArray(x) && JUNTO.has(x[0]) && x[1] && typeof x[1] === 'object');
+  if (!ps.length) return new Response('{"error":"faltan datos"}', { status: 400, headers: cab });
+  const h = { 'content-type': 'application/json' };
+  for (const k of ['x-lg-ses', 'x-lg-ip']) if (req.headers.get(k)) h[k] = req.headers.get(k);
+  const rs = await Promise.all(ps.map(([que, x]) => rutaAvisos(new Request(new URL('/avisos/' + que, req.url),
+    { method: 'POST', headers: h, body: JSON.stringify(x) }), env, '/avisos/' + que).catch(() => null)));
+  return rs.some((r) => r && r.ok) ? new Response('{"ok":true}', { headers: cab })
+    : new Response('{"error":"no"}', { status: rs.every((r) => r && r.status === 400) ? 400 : 503, headers: cab });
+}
 const muchos = () => new Response('{"error":"demasiados"}', { status: 429,
   headers: { 'content-type': 'application/json; charset=utf-8', 'retry-after': '60', 'cache-control': 'no-store',
     'x-content-type-options': 'nosniff' } });
@@ -5700,6 +5718,7 @@ const EL_WORKER = {
   async fetch(req, env0, ctx) {
     try { return await EL_WORKER.atender(req, env0, ctx); } catch (e) {
       if (!(e instanceof SesionCaida)) throw e;
+      if (e instanceof SesionFrenada) return muchos();
       return new Response('{"error":"discord_ocupado"}', { status: 503,
         headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
     }
@@ -5727,7 +5746,10 @@ const EL_WORKER = {
     // Worker se frena entero, por su zona
     const ipQ = req.headers.get('cf-connecting-ip') || '';
     const cw = req.headers.get('cf-worker') || '';
-    const pagina = dePagina(cw, ipQ);
+    // 🔌 y por el enlace directo de Cloudflare (service binding, 27/12/2026; ver `alBot()` en paginas/_worker.js) el pedido no
+    // pasa por la red: llega SIN `cf-connecting-ip`, que a todo lo que entra de afuera se lo pone Cloudflare. Sólo un proyecto
+    // de esta cuenta se puede enlazar, así que sin esa IP es la página
+    const pagina = dePagina(cw, ipQ) || !ipQ;
     const ipPag = pagina ? (req.headers.get('x-lg-ip') || '') : '';
     const claveIP = ipPag ? 'pag:' + bloqueIP(ipPag)
       // la página sin la IP de quien mira (el lobby y lo de KV que Pages guarda en su borde): ya pasó por el freno de
@@ -5826,6 +5848,7 @@ const EL_WORKER = {
     // 🔗 la invitación a un servidor donde está el bot, sólo para Dlx (26/12/2026). Ver `invitaDueno()` en bot/setup.js
     if (camino === '/avisos/dueno-invita') return SU.invitaDueno(req, env, quienPide);
     if (camino === '/avisos/apodo') return apodoPagina(req, env);
+    if (camino === '/avisos/junto') return juntoPagina(req, env);
     if (camino.startsWith('/avisos/')) {
       // 🏠 anotarte al evento de nuevos o al de regreso desde la página (26/12/2026). bot/lobby_eventos.js
       const ra = camino === '/avisos/lobby-evento' ? await LE.ruta(req, env, quienPide) : await rutaAvisos(req, env, camino);
@@ -6294,17 +6317,19 @@ const EL_WORKER = {
         const yoE = idDe(i);
         const sigla = (c) => { const x = SV_DE(c); return x ? (x.sigla || x.sv) : ''; };
         const defsE = async () => { try { return JSON.parse((await env.KV.get('encuestas', { cacheTtl: 60 })) || 'null'); } catch (e) { return null; } };
-        if (quien === 'ver') return pensandoYEditar(i, ctx, async () => STD.encuestasMsg(STD.abiertas(await defsE(), Date.now()), sigla));
+        // su servidor elegido, sólo si hay alguna de un servidor abierta
+        const suyoE = async (defs) => {
+          if (!STD.abiertas(defs, Date.now()).some((e) => e.sv)) return '';
+          try { return String(((await alObjeto(env, 'sv-elegido', { quien: yoE })) || {}).sv || ''); } catch (er) { return ''; }
+        };
+        if (quien === 'ver') return pensandoYEditar(i, ctx, async () => { const defs = await defsE(), m = STD.delMenu(defs, Date.now(), yoE, await suyoE(defs)); return STD.encuestasMsg(m.lista, sigla, m.mas); });
         if (/^v-\d$/.test(quien || '')) {
           return pensandoYEditar(i, ctx, async () => {
-            const defs = await defsE(), ahoraV = Date.now();
-            const e = STD.abiertas(defs, ahoraV)[Number(quien.slice(2))];
+            const defs = await defsE(), ahoraV = Date.now(), elegido = await suyoE(defs);
             const op = String(((i.data && i.data.values) || [])[0] || '');
+            // la opción tiene que ser de ESA encuesta: si la lista cambió desde que se abrió el menú, no se vota en otra
+            const e = [STD.delMenu(defs, ahoraV, yoE, elegido).lista[Number(quien.slice(2))]].find((x) => x && x.op.map(String).includes(op));
             if (!e) return V.avisoMsg(STD.votoTxt({ error: 'cerrada' }, op));
-            let elegido = '';
-            if (e.sv && !(((defs.solo || {})[e.id] || []).indexOf(yoE) >= 0)) {
-              try { elegido = String(((await alObjeto(env, 'sv-elegido', { quien: yoE })) || {}).sv || ''); } catch (er) { elegido = ''; }
-            }
             const v = validarVoto(defs, { enc: e.id, op }, yoE, ahoraV, elegido);
             if (v.error) return V.avisoMsg(STD.votoTxt(v, op));
             const sem = ((defs && Array.isArray(defs.lista)) ? defs.lista : [])

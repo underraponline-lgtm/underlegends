@@ -4,6 +4,7 @@
 //
 // ⚠️ PEDIR TU RACHA YA CUENTA EL DÍA: va con tu sesión y el Worker anota que entraste. Por eso se pide una vez al
 // abrir la página y no en cada vista.
+import { esperaTrasFallo } from './espera.js';
 import { useEffect, useState } from 'react';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -81,14 +82,15 @@ export function useRacha(activo) {
 }
 
 let niveles = null, nivelesT = 0, nivelesP = null;
+const nivelesE = esperaTrasFallo();
 /** `{clave: [nivel, racha]}` de todos los perfiles, cinco minutos en memoria. Público: es por clave, nunca por cuenta */
 export function useNiveles() {
   const [n, setN] = useState(niveles);
   useEffect(() => {
-    if (niveles && Date.now() - nivelesT < 300000) return undefined;
+    if ((niveles && Date.now() - nivelesT < 300000) || (!nivelesP && !nivelesE.puede())) return undefined;
     let vivo = true;
     nivelesP = nivelesP || fetch('/api/avisos/niveles').then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((d) => { nivelesP = null; if (d && d.n) { niveles = d.n; nivelesT = Date.now(); } return niveles; });
+      .then((d) => { nivelesP = null; if (d && d.n) { niveles = d.n; nivelesT = Date.now(); nivelesE.bien(); } else nivelesE.mal(); return niveles; });
     nivelesP.then((x) => { if (vivo) setN(x); });
     return () => { vivo = false; };
   }, []);
