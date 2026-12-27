@@ -1,7 +1,58 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-27 2:35 AM ET",
- "listas": {},
+ "cuando": "2026-12-27 3:05 AM ET",
+ "listas": {
+  "620de6a8c7": {
+   "alta": {
+    "cc": "ec",
+    "id": "1057799016366215208",
+    "n": "CJ EC"
+   },
+   "porque": "es Miembro de DRA y de otro país que CJ",
+   "r": "Entra a la Lista como «CJ EC»",
+   "regla": "R42"
+  },
+  "71162d4abc": {
+   "alta": {
+    "cc": "mx",
+    "id": "1204975074919063632",
+    "n": "Sammi"
+   },
+   "porque": "es Miembro de DRA y de otro país que Sami",
+   "r": "Entra a la Lista como «Sammi»",
+   "regla": "R42"
+  },
+  "8cde8fbc17": {
+   "alta": {
+    "cc": "co",
+    "id": "926597550507704393",
+    "n": "Villano"
+   },
+   "porque": "es Miembro de DRA y de otro país que Villa",
+   "r": "Entra a la Lista como «Villano»",
+   "regla": "R42"
+  },
+  "e026cd03aa": {
+   "alta": {
+    "cc": "ec",
+    "id": "799000316275982367",
+    "n": "Kami"
+   },
+   "porque": "es Miembro de DRA y de otro país que Kamui y Kai",
+   "r": "Entra a la Lista como «Kami»",
+   "regla": "R42"
+  },
+  "e0f769ea45": {
+   "alta": {
+    "cc": "es",
+    "id": "1538316969793552455",
+    "n": "AF"
+   },
+   "porque": "es Miembro de DRA y de otro país que AFR",
+   "r": "Entra a la Lista como «AF»",
+   "regla": "R42"
+  }
+ },
  "podios": {
   "1559254374419529891": {
    "a": "6b35a4d4e6f57111",
