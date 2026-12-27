@@ -498,6 +498,26 @@ def alta_limpia(p, nombre, jugo, parecidos, con_cuenta, hay):
     return '' if any(not con_cuenta(x) for x in parecidos) else n
 
 
+def otra_persona(nombre, cc, parecidos, pais_fila, hay):
+    """👯 R42: el nombre con que entra a la Lista quien se llama como otro (o parecido) y es DE OTRO PAÍS, o `''`. Pura.
+    `cc`: su país, por su rol de DRA; `parecidos`: los de la Lista con quienes se confunde; `pais_fila(n)`: el de cada uno.
+
+    🔑 Dlx, 24/12/2026, a «dos personas con el mismo nombre»: *«Sí, hazlo»*. La Lista no acepta dos veces un nombre, así que el
+    segundo quedaba esperando sin carta: Villano 🇨🇴 por Villa 🇸🇦, Kami 🇪🇨 por Kamui 🇺🇾 y Sammi 🇲🇽 por Sami 🇨🇴 (27/12/2026).
+    Si se llama IGUAL lleva su país atrás, como «Number VE»; si sólo se parece, queda como lo escribe.
+    ⚠️ Con el mismo país, o si no se sabe el de alguno, puede ser su otra cuenta: lo mira una persona."""
+    import letras
+    if not cc or not parecidos or any(not pais_fila(x) or pais_fila(x) == cc for x in parecidos):
+        return ''
+    base = D._sin_bandera(str(nombre).split('|')[-1]).strip()
+    n = ' '.join(base.split()) if base and all(ord(c) <= 0xFF for c in base) else letras.limpio(nombre)
+    if len(letras.llano(n)) < 2 or len(n) > 24 or len(n.split()) > 3:
+        return ''
+    if letras.llano(n) in hay:
+        n = '%s %s' % (n, cc.upper())
+    return '' if letras.llano(n) in hay else n
+
+
 def conflicto_sin_nada(nombre, nuevo, viejo, por_id, svs_de, miembro, anotado):
     """🪪 R35: por qué un «¿cambió de cuenta?» se cierra solo, o `''`. Pura.
 
@@ -594,6 +614,13 @@ def reglas_nuevas(ps, C):
             # 🪪 (Dlx, 19/12/2026: «sin importar… sabemos que ahí dice Maxie») el Miembro de DRA entra; sólo se cierra la del que no es
             if C['miembro'](did):
                 n = alta_limpia(p, nom, jugo, par, C['con_cuenta'], C['letras'])
+                if not n and par and not jugo and not re.search(r'pidió salir|troll|no se verifica|dos nombres|lo buscó otra persona',
+                                                                str(p.get('match') or '')):
+                    cc, apodo = C['pais_dra'](did)
+                    n2 = otra_persona(apodo or nom, cc, par, C['pais_fila'], C['letras'])
+                    if n2:
+                        si(p, 'Entra a la Lista como «%s»' % n2, 'R42', 'es Miembro de DRA y de otro país que %s' % D._y(par),
+                           alta={'n': n2, 'cc': cc, 'id': did})
                 if n:
                     si(p, 'Entra a la Lista como «%s»' % n, 'R39', 'es Miembro de DRA, usó /card y nadie de la Lista se llama así%s' % (
                         ' (%s tiene%s otra cuenta)' % (D._y(par), 'n' if len(par) > 1 else '') if par else ''),
@@ -608,6 +635,15 @@ def reglas_nuevas(ps, C):
             por = conflicto_sin_nada(nom, nuevo, mv.group(1), C['por_id'], C['svs_de'], C['miembro'], C['anotado']) if mv else ''
             if por:
                 si(p, D.YA_NO, 'R35', por)
+            # 👯 no es su otra cuenta: es otra persona, de otro país, que se llama igual (R42). ⚠️ Si esa cuenta ya se anotó a
+            # un evento, sus puntos pueden estar en la otra fila: lo mira una persona
+            elif mv and C['por_id'].get(mv.group(1)) and not C['por_id'].get(nuevo) and not C['otra_cuenta'](nuevo) \
+                    and C['miembro'](nuevo) and not C['anotado'](nuevo):
+                cc, apodo = C['pais_dra'](nuevo)
+                n2 = otra_persona(apodo or nom, cc, [C['por_id'][mv.group(1)]], C['pais_fila'], C['letras'])
+                if n2:
+                    si(p, 'Entra a la Lista como «%s»' % n2, 'R42', 'es Miembro de DRA y de otro país que %s'
+                       % C['por_id'][mv.group(1)], alta={'n': n2, 'cc': cc, 'id': nuevo})
         elif t == 'Nombre desconocido' and (PARECIDO_CON_PRUEBA or VOZ_CON_PRUEBA):
             x = C['parecio'](p) if PARECIDO_CON_PRUEBA else None
             y = C['voz'](p) if VOZ_CON_PRUEBA and not x else None
@@ -756,6 +792,9 @@ def contexto(podios, eventos, hoy=None):
     import construir_akas as AK
     padron, akas = D._datos('padron') or [], AK.cargar() or {}
     cuenta = {n_(r.get('raw') or r.get('full')): str(r.get('discord_id') or '') for r in padron}
+    import letras
+    #: 👯 el país de cada fila, por la bandera del nombre («Sami 🇨🇴»): la que se ve en la Lista
+    paises = {n_(r.get('raw') or r.get('full')): next(iter(b)) for r in padron for b in [letras.pais(r.get('full'))] if len(b) == 1}
     dra = set(str(x) for x in (D._datos('verificados') or {}).get('ids') or [])
     svs = D._datos('servidores_de') or {}
 
@@ -776,7 +815,29 @@ def contexto(podios, eventos, hoy=None):
         'voz': lambda p: voz_con_prueba(p, eventos, padron, akas),
         'padron': padron, 'akas': akas, 'letras': _letras_lista(padron, akas),
         'otra_cuenta': lambda d: D._dueno_de_cuenta(str(d)) or '',
+        'pais_dra': _pais_dra, 'pais_fila': lambda n: paises.get(n_(n)) or '',
     }
+
+
+_PAIS_DRA = {}
+
+
+def _pais_dra(did):
+    """`(código, apodo)` de quien hoy es Miembro de DRA con UN solo rol de país; `('', '')` si no, o si Discord no contesta."""
+    if did not in _PAIS_DRA:
+        _PAIS_DRA[did] = ('', '')
+        try:
+            import autoverificar as AV
+            import cruzar_miembros as CM
+            s = AV._sesion()
+            m = AV.miembro(s, dict(CM.GUILDS)['DRA'], did) if s else None
+            tabla = AV.mapas_de_roles(s, [('DRA', dict(CM.GUILDS)['DRA'])])['DRA'] if m else {}
+            cs = {tabla[x] for x in AV._roles(m) if x in tabla} if m else set()
+            if len(cs) == 1:
+                _PAIS_DRA[did] = (next(iter(cs)), str(m.get('nick') or ''))
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ no pude mirar el país de %s en DRA: %s' % (did, str(e)[:60]))
+    return _PAIS_DRA[did]
 
 
 def _letras_lista(padron, akas):
@@ -1416,6 +1477,8 @@ def _self_check():
          'eventos': {'793': ('COPA', 'DW', '14/12')}, 'llaves': {}, 'hoy': datetime.date(2026, 12, 19), 'autores': {'h1'}, 'grabadas': {},
          'nombres_de': lambda d: (), 'parecio': lambda p: None, 'voz': lambda p: None, 'jugo': lambda d, n: False, 'con_cuenta': lambda n: n != 'Villa',
          'parecidos': lambda n: ['Villa'] if 'Villano' in n else ['Delux'] if 'dulux' in n else [], 'por_id': {'1': 'Ana'},
+         'pais_dra': lambda d: {'5': ('', ''), '6': ('co', '🐉 | Villano'), '61': ('sa', 'Villano'), '62': ('mx', '🐉 | Ana')}.get(d, ('', '')),
+         'pais_fila': lambda n: {'Villa': 'sa', 'Ana': 'co'}.get(n, ''), 'anotado': lambda d: d == '63', 'svs_de': lambda d: ['DRA'],
          'miembro': lambda d: d != '7', 'letras': {'delux', 'max'}, 'otra_cuenta': lambda d: 'Mony' if d == '8' else ''}
     R = reglas_nuevas(ps, C)
     ok(R.pop('l', {}).get('sugiere') and R.pop('m', {}).get('sugiere') and not R['h'].get('sugiere'), 'si la final no se leyó, o está dos veces, el campeón del podio se sugiere y no se aplica')
@@ -1437,6 +1500,15 @@ def _self_check():
        and al('max2', '7')['regla'] == 'R34' and al('Mony', '8')['regla'] == 'R35',
        'R39: el Miembro de DRA entra con su nombre en letras de siempre; si alguien se llama igual, o un parecido no tiene cuenta, lo mira '
        'una persona; el que no es miembro se cierra')
+    ok(al('🐉 | Villano', '6').get('alta') == {'n': 'Villano', 'cc': 'co', 'id': '6'} and al('🐉 | Villano', '6')['regla'] == 'R42'
+       and al('🐉 | Villano', '61') == {} and al('🐉 | Villano', '6', 'sv DRA · lo buscó otra persona') == {},
+       'R42: un parecido de otro país es otra persona y entra; del mismo país, lo mira una persona')
+    co = lambda did, C_=C: reglas_nuevas([dict(P_('y', 'conflicto', 'Ana = %s' % did, 'la fila ya tiene 100000000000000001'),  # noqa: E731
+                                               origen='bot /card')], C_).get('y') or {}
+    C2 = dict(C, por_id={'100000000000000001': 'Ana'}, letras={'ana'})
+    ok(co('62', C2).get('alta') == {'n': 'Ana MX', 'cc': 'mx', 'id': '62'} and co('6', dict(C2, pais_dra=lambda d: ('co', 'Ana'))) == {}
+       and co('63', C2) == {} and co('62', dict(C2, letras={'ana', 'anamx'})) == {} and co('62', dict(C2, miembro=lambda d: False)).get('regla') != 'R42',
+       'R42: quien se llama IGUAL y es de otro país entra como «Ana MX»; del mismo país, si ya se anotó a un evento o no es Miembro, no')
     alta = {'tipo': 'alta'}
     ok(alta_sin_nada(alta, False, [], bool) and alta_sin_nada(alta, False, ['Yio'], lambda n: True)
        and not alta_sin_nada(alta, False, ['Villa'], lambda n: False) and not alta_sin_nada(alta, True, [], bool)

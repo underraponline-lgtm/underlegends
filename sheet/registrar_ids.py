@@ -246,6 +246,13 @@ def bot_id():
 POR_OTRO = 'lo buscó otra persona con /card'
 
 
+def otro_pais(reg, fila):
+    """¿El apodo trae una bandera y la fila de la Lista otra? Sin una de las dos no se sabe, y manda el nombre como siempre."""
+    import letras
+    a, b = letras.pais(' '.join(str(reg.get(k) or '') for k in ('nick', 'glob'))), letras.pais(fila)
+    return bool(len(a) == 1 and len(b) == 1 and a != b)
+
+
 def match_alta(reg):
     """El «Posible match» de un alta que no se anotó sola: dónde, y que la buscó otra persona."""
     return 'sv %s%s' % (reg.get('sv') or '?', '' if reg.get('por') == 'yo' else ' · ' + POR_OTRO)
@@ -296,6 +303,9 @@ def _self_check():
        .startswith('el nombre tiene letras'), 'letras que no son latinas: a Pendientes')
     ok(match_alta({'sv': 'FFA', 'por': 'otro'}) == 'sv FFA · ' + POR_OTRO and match_alta({'sv': 'FFA', 'por': 'yo'}) == 'sv FFA',
        'R3: el alta que buscó otra persona lo dice («lo buscó otra persona con /card»), la propia no')
+    ok(otro_pais({'nick': 'Manu 🇲🇽'}, 'manu🇦🇷') and not otro_pais({'nick': 'Manu 🇦🇷'}, 'manu🇦🇷')
+       and not otro_pais({'nick': '🐉 | Manu'}, 'manu🇦🇷') and not otro_pais({'nick': 'Manu 🇲🇽'}, 'Manu'),
+       'el mismo nombre con otra bandera no se queda con la fila de otro')
     ok(bot_id() == '1550026808404217926', 'R3: el ID del bot sale de escuchar.BOT_ID')
     print('')
     print('   %s' % ('todo bien' if not mal else '🔴 %d mal' % mal))
@@ -398,6 +408,10 @@ def main():
                                    'la fila ya tiene %s' % id_actual, k))
             elif id_actual == did:
                 ya_estaba.append(k)
+            elif otro_pais(reg, val[fila - 1][iR]):
+                # 👯 «Manu 🇲🇽» no es «manu 🇦🇷» sin cuenta: ponerle ese ID le daba la fila de otro (27/12/2026)
+                pendientes.append(('alta', '%s = %s' % (etiqueta, did),
+                                   'sv %s · otra bandera: ¿es %s?' % (reg.get('sv') or '?', val[fila - 1][iR].strip()), k))
             else:
                 nombre = val[fila - 1][iR].strip()
                 rellenar.append((fila, did, nombre, k))
