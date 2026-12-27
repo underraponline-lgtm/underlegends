@@ -43,7 +43,7 @@ import { colorChat, visualRed, DROP_TITULOS, pedirDibujo, conNuevos, reconocidos
 // 🗳️ votar las encuestas desde Discord con las mismas reglas que la página (15/12/2026). Ver bot/sorteos_dc.js
 import { validarVoto, encuestasMesSv } from './avisos.js';
 import { Avisos, CRON_VIGIA, rutaAvisos, vigilar, marcarDisparo, olvidarAvisos, discordDe, sesionNueva, guardarServidores,
-  sesionFin, sesionDe, cookieSesion, SESION_DIAS, sesionAlargada, SesionCaida } from './avisos.js';
+  sesionFin, sesionDe, cookieSesion, SESION_DIAS, sesionAlargada, SesionCaida, SesionFrenada } from './avisos.js';
 // 🛡️ el anti-raid (18/10/2026): `/antiraid` y sus botones. La vuelta de cada minuto vive en el objeto (avisos.js)
 import * as AR from './antiraid.js';
 // ⏰ «¿A qué hora empieza?» (26/12/2026): el menú y el formulario de la pregunta al organizador. Ver bot/hora.js
@@ -5697,6 +5697,7 @@ const EL_WORKER = {
   async fetch(req, env0, ctx) {
     try { return await EL_WORKER.atender(req, env0, ctx); } catch (e) {
       if (!(e instanceof SesionCaida)) throw e;
+      if (e instanceof SesionFrenada) return muchos();
       return new Response('{"error":"discord_ocupado"}', { status: 503,
         headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
     }

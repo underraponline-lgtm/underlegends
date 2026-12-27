@@ -7333,6 +7333,10 @@ export function cookieSesion(ses, segundos) {
 export class SesionCaida extends Error {
   constructor() { super('el objeto no contestó por la sesión'); this.name = 'SesionCaida'; }
 }
+/** 🛡️ Esta persona pasó su techo de pedidos (27/12/2026, ver `sesionFreno()` del objeto): 429, no 503 */
+export class SesionFrenada extends SesionCaida {
+  constructor() { super(); this.name = 'SesionFrenada'; }
+}
 
 /** Lo que contestó el objeto; `{}` si dijo que no (404: no existe o venció; 400: mal escrita), y `null` si no contestó */
 async function alObjetoSesion(env, sub, cuerpo) {
@@ -7341,7 +7345,7 @@ async function alObjetoSesion(env, sub, cuerpo) {
     const r = await elObjeto(env).fetch('https://avisos/sesion/' + sub, {
       method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' },
     });
-    return r.ok ? await r.json() : r.status === 404 || r.status === 400 ? {} : null;
+    return r.ok ? await r.json() : r.status === 404 || r.status === 400 ? {} : r.status === 429 ? { frenada: 1 } : null;
   } catch (e) {
     return null;
   }
@@ -7375,6 +7379,7 @@ export async function sesionDe(env, req, alarga = false) {
   if (!ses) return '';
   const r = await alObjetoSesion(env, 'quien', alarga === true ? { ses, alarga: 1 } : { ses });
   if (!r && env.AVISOS) throw new SesionCaida();
+  if (r && r.frenada) throw new SesionFrenada();
   if (r && r.r === 1) ALARGADAS.add(req);
   return r && /^[0-9]{5,25}$/.test(String(r.quien || '')) ? String(r.quien) : '';
 }
@@ -7423,8 +7428,9 @@ export async function quienPide(req, env, d) {
   let q;
   try { q = t ? await discordDe(t) : { id: await sesionDe(env, req, true) }; } catch (e) {
     if (!(e instanceof SesionCaida)) throw e;
-    q = { error: 'ocupado' };
+    q = { error: e instanceof SesionFrenada ? 'demasiados' : 'ocupado' };
   }
+  if (q.error === 'demasiados') return { error: 'demasiados', estado: 429 };
   // 🧾 con QUÉ pidió (23/11/2026): es la puerta de todo lo de la página con cuenta, así que alcanza con anotarlo acá
   if (q.id) { await anotarUso(env, q.id, 'web', accionWeb(req)); return { id: q.id }; }
   if (q.error === 'ocupado') return { error: 'discord_ocupado', estado: 503 };
@@ -10711,6 +10717,8 @@ export async function vigilar(env, servidores, dueno, dormido) {
 // es lo que hace atómico el «¿ya avisé este mensaje?»: dos minutos que se
 // pisan no pueden avisar dos veces.
 
+//: cuántos pedidos con sesión puede hacer una persona (ver `sesionFreno()`)
+export const SESION_FRENO = { minuto: 180, hora: 2500 };
 export class Avisos {
   constructor(state, env) {
     this.state = state;
@@ -23816,6 +23824,7 @@ export class Avisos {
     if (ruta === '/sesion/quien') {
       const f = this.sql.exec('SELECT quien, vence FROM sesiones WHERE h = ? AND vence > ?', h, ahora).toArray()[0];
       if (!f) return json({ error: 'no' }, 404);
+      if (this.sesionFreno(String(f.quien), ahora)) return json({ error: 'demasiados' }, 429);
       // 🔁 una vez por día y no en cada pedido: es una fila escrita (ver `SESION_DIAS`)
       const toca = d.alarga === 1 && f.vence < ahora + (SESION_DIAS - 1) * DIA_MS;
       if (toca) this.sql.exec('UPDATE sesiones SET vence = ? WHERE h = ?', ahora + SESION_DIAS * DIA_MS, h);
@@ -23826,6 +23835,29 @@ export class Avisos {
       return json({ ok: true });
     }
     return json({ error: 'no existe' }, 404);
+  }
+
+  /**
+   * 🛡️ EL TECHO DE CADA PERSONA (27/12/2026). El freno por IP es de cada máquina de Cloudflare y cuenta tarde; éste es uno solo
+   * para todos, porque el objeto es uno, y cuenta a la PERSONA aunque cambie de red. Está en la puerta por la que pasa todo lo
+   * que lleva sesión, antes de que nadie lea sus tablas. En memoria: no escribe ni lee una fila, y se olvida si el objeto se
+   * duerme (con pedidos seguidos no se duerme).
+   * Medido ese día: abrir la página con cuenta son ~20 de éstos, y diez minutos en la sección que más pide, ~50. Dlx no se
+   * frena: el Dashboard pide de a muchos
+   */
+  sesionFreno(quien, ahora = Date.now()) {
+    if (quien === DUENO) return false;
+    const m = this.sesMem || (this.sesMem = new Map());
+    let x = m.get(quien);
+    if (!x || ahora - x.h >= 3600000) {
+      if (m.size >= 5000) for (const [k, v] of m) if (ahora - v.h >= 3600000) m.delete(k);
+      x = { h: ahora, nh: 0, t: ahora, n: 0 };
+      m.set(quien, x);
+    }
+    if (ahora - x.t >= 60000) { x.t = ahora; x.n = 0; }
+    x.n++;
+    x.nh++;
+    return x.n > SESION_FRENO.minuto || x.nh > SESION_FRENO.hora;
   }
 
   // ── el precio por cabeza ─────────────────────────────────────────────
@@ -27179,8 +27211,15 @@ export class Avisos {
     // 🙈 Dlx y los bots no cuentan
     if (quien && FUERA_DE_NUMEROS.has(quien)) return json({ ok: true });
     const antes = this.sql.exec('SELECT t, quien, s FROM aqui WHERE k = ?', k).toArray()[0];
-    if (!antes && this.sql.exec('SELECT COUNT(*) AS n FROM aqui WHERE t > ?', ahora - AQUI_VIVO_MIN * MIN).toArray()[0].n >= 6000) {
-      return json({ ok: true });
+    // ⚡ cuántas hay, contadas una vez por minuto (27/12/2026): cada pestaña nueva leía una fila por cada una de las abiertas,
+    // o sea que con el doble de gente eran cuatro veces más filas. Entre cuenta y cuenta se suman las que entran
+    if (!antes) {
+      const C = this.aquiCuenta;
+      if (!C || ahora - C.t >= MIN || ahora < C.t) {
+        this.aquiCuenta = { t: ahora, n: this.sql.exec('SELECT COUNT(*) AS n FROM aqui WHERE t > ?', ahora - AQUI_VIVO_MIN * MIN).toArray()[0].n };
+      }
+      if (this.aquiCuenta.n >= 6000) return json({ ok: true });
+      this.aquiCuenta.n++;
     }
     this.sql.exec('INSERT INTO aqui (k, quien, s, t, ini) VALUES (?, ?, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET quien = excluded.quien, ' +
       's = excluded.s, t = excluded.t', k, quien, s, ahora, ahora);
