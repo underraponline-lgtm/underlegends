@@ -1514,10 +1514,16 @@ def leer(s, por_canal=None):
                 if not txt or len(txt) > 60 or not es_inscripcion(txt):
                     continue
                 u = (m.get('author') or {})
+                # 🙋 la que puso nuestro bot por alguien que se anotó desde la página es de ESA persona (bot/anotarse.js)
+                did = autor_inscripcion(m)
+                if not did:
+                    continue
+                if u.get('bot'):
+                    txt = re.sub(r'\s*<@\d+>\s*$', '', txt)      # queda «Konan 🇦🇷», como la de cualquiera
                 inscr.append({'servidor': cod, 'canal': nombre,
                               'texto': txt[:60],
-                              'quien': u.get('username') or '',
-                              'discord_id': u.get('id') or '',
+                              'quien': '' if u.get('bot') else u.get('username') or '',
+                              'discord_id': did,
                               # 🔑 EL ID DEL MENSAJE, que es la unica
                               # llave estable: el texto se repite —mucha
                               # gente se anota dos veces— y la fecha no
@@ -1624,6 +1630,16 @@ def _conocidos():
             pass
     _CONOCIDOS[0] = s
     return s
+
+
+def autor_inscripcion(m):
+    """De quién es una inscripción: de quien la escribió o, si la puso NUESTRO bot desde la página, de la cuenta que menciona al
+    final («Konan 🇦🇷 <@id>»). De otro bot, ''. La misma regla que `autorDe()` de bot/anotarse.js."""
+    a = m.get('author') or {}
+    if not a.get('bot'):
+        return str(a.get('id') or '')
+    x = re.search(r'<@(\d{15,22})>\s*$', m.get('content') or '') if str(a.get('id') or '') == BOT_ID else None
+    return x.group(1) if x else ''
 
 
 def es_inscripcion(txt):
@@ -2157,6 +2173,14 @@ def _self_check():
                                                                      a9 and a9['nombre'])))
 
     # 📢 LOS ANUNCIOS OFICIALES: un anuncio de verdad sí; un «@everyone» solo, lo del bot de la Liga y lo vacío, no
+    _cw = 'Konan 🇦🇷 <@700000000000000001>'
+    ok_aw = (autor_inscripcion({'author': {'id': BOT_ID, 'bot': True}, 'content': _cw}) == '700000000000000001' and es_inscripcion(_cw)
+             and autor_inscripcion({'author': {'id': '9', 'bot': True}, 'content': _cw}) == ''
+             and autor_inscripcion({'author': {'id': BOT_ID, 'bot': True}, 'content': 'Inscripciones abiertas'}) == ''
+             and autor_inscripcion({'author': {'id': '8'}, 'content': _cw}) == '8'
+             and "export const APP = '%s'" % BOT_ID in io.open(os.path.join(SCR, 'anotarse.js'), encoding='utf-8').read())
+    print('  %s  la inscripción desde la página es de la persona que menciona, no del bot' % ('ok ' if ok_aw else 'MAL'))
+    mal += 0 if ok_aw else 1
     real = {'id': '1560000000000000001', 'timestamp': '2026-11-12T18:00:00+00:00', 'author': {'id': '9'},
             'content': '<@&123> **📢 NUEVA TEMPORADA DE LA LIGA FFA**\nEl lunes arrancamos con premios y cupos nuevos. ¡Los esperamos!'}
     o = oficial_de(real, 'FFA', 'anuncios', '11', '22')

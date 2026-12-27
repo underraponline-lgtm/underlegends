@@ -104,6 +104,25 @@ export function esProbador(o, quien, ahora = Date.now()) {
   return !!(p && p.acepto && !p.salio && abierto(config(o), p.grupo, ahora));
 }
 
+// 🚪 QUIÉN VE LA VERSIÓN APARTE (Dlx, 27/12/2026: «abrimos lo que son beta testers… equipo del staff de la página web y también a los
+// patrocinadores y a mí también. La nueva versión aparte»). Cuatro puertas que se abren por turnos, cada una con su interruptor en el
+// Dashboard. CERRADAS DE FÁBRICA, también la de Dlx: mientras no haya nada que mostrar, a nadie le viaja nada.
+// ⚠️ Es sólo qué página se DIBUJA: los archivos de la página son públicos, así que lo que sea secreto no va ahí.
+export const PUERTAS = ['yo', 'staff', 'probadores', 'socios'];
+export const puertas = (o) => { const x = (o.leer('probadores') || {}).nueva || {}; return Object.fromEntries(PUERTAS.map((k) => [k, x[k] ? 1 : 0])); };
+
+/** `1` si a esta persona le toca la versión aparte, o `undefined` (así no viaja). Va en `/api/avisos/racha` (`nueva`). `roles`: los del panel, o una
+ * función que los trae: sólo se piden si esa puerta está abierta. */
+export function veNueva(o, quien, { dueno = '', roles = [], ahora = Date.now() } = {}) {
+  const q = String(quien || '');
+  if (!QUIEN.test(q)) return undefined;
+  const p = puertas(o);
+  if (!PUERTAS.some((k) => p[k])) return undefined;
+  const si = (p.yo && q === String(dueno)) || (p.staff && (typeof roles === 'function' ? roles() : roles).length > 0) || (p.probadores && esProbador(o, q, ahora))
+    || (p.socios && Object.values(o.leer('socio_repre') || {}).some((xs) => (Array.isArray(xs) ? xs : []).some((y) => String((y && y.id) || '') === q)));
+  return si ? 1 : undefined;
+}
+
 const hechas = (o, quien) => new Set(todos(o, 'SELECT tarea FROM prob_tarea WHERE quien = ?', String(quien)).map((x) => x.tarea));
 
 /**
@@ -308,11 +327,11 @@ export function panel(o, { grupo = 0, dueno = '', roles = [], ahora = Date.now()
     }),
     tareas: c.tareas, fabrica: c.tareas === DE_FABRICA ? 1 : 0, senales: SENALES, grupo: g, hoy: diaET(ahora), topes: { gente: MAX_GENTE, tareas: MAX_TAREAS, dias: MAX_DIAS },
     res: resultados(c.tareas, filas, notas, comprobador(o, c.tareas, filas)),
-    sug: sugerencias(o, { ahora, dueno, todo: roles.includes('owner') }), todo: roles.includes('owner') ? 1 : 0,
+    sug: sugerencias(o, { ahora, dueno, todo: roles.includes('owner') }), todo: roles.includes('owner') ? 1 : 0, nueva: puertas(o),
   };
 }
 
-export const OPS_DUENO = ['ver', 'sumar', 'quitar', 'fechas', 'tareas', 'fabrica', 'premio'];
+export const OPS_DUENO = ['ver', 'sumar', 'quitar', 'fechas', 'tareas', 'fabrica', 'premio', 'nueva'];
 
 /** Las tareas que mandó el Dashboard, revisadas: `[tareas, '']` o `[null, por qué no]`. Una nueva llega sin `id`. */
 export function validarTareas(xs, antes, ahora = Date.now()) {
@@ -360,6 +379,11 @@ export function dueno(o, d, ahora = Date.now(), DUENO = '') {
     const [xs, mal] = validarTareas(d.tareas, config(o).tareas, ahora);
     if (mal) return { error: mal };
     guardar({ tareas: xs });
+  } else if (op === 'nueva') {
+    // qué se le muestra a la gente lo decide Dlx: un admin ve las puertas y no las toca
+    if (!d.roles.includes('owner')) return { error: 'eso lo abre sólo Dlx' };
+    if (!PUERTAS.includes(d.puerta)) return { error: 'esa puerta no existe' };
+    guardar({ nueva: Object.assign(puertas(o), { [d.puerta]: d.si ? 1 : 0 }) });
   } else if (op === 'fabrica') {
     guardar({ tareas: null });
   } else if (op === 'premio') {
@@ -411,6 +435,6 @@ export async function rutaDueno(req, env, quienPide, rolesPanel) {
   const roles = await rolesPanel(q.id);
   if (!esDelPanel(roles)) return json({ error: 'no' }, 403);
   try {
-    return await alObjeto(env, 'dueno-probadores', { op: d.op, id: d.id, grupo: d.grupo, desde: d.desde, hasta: d.hasta, tareas: d.tareas, si: d.si, g_res: d.g_res, roles });
+    return await alObjeto(env, 'dueno-probadores', { op: d.op, id: d.id, grupo: d.grupo, desde: d.desde, hasta: d.hasta, tareas: d.tareas, si: d.si, puerta: d.puerta, g_res: d.g_res, roles });
   } catch (e) { return json({ error: 'objeto' }, 502); }
 }

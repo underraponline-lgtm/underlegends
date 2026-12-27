@@ -21,6 +21,8 @@ import { BANNERS } from './banners_dra.js';
 export const DIRECTIVA = '858495852610715679';
 //: el canal del tablero (lo crea herramientas/directiva_canal.py y lo anota acá)
 export const CANAL = '1582285333523996673';
+//: 🔔 el recordatorio de los lunes a cada uno (`recordar()`). Apagado hasta que Dlx vea el texto
+export const SEMANAL = false;
 export const PUNTOS = { escrito: 1, volvio: 5, conducido: 4, tarea: 3 };
 const SNOW = /^[0-9]{15,22}$/;
 const DC = 'https://discord.com/api/v10';
@@ -145,10 +147,36 @@ export async function lunes(o, ahora = Date.now()) {
   return true;
 }
 
+/**
+ * 🔔 UN SOLO AVISO POR SEMANA CON LO DE CADA UNO (Dlx: «sí, pero simple»), los lunes desde el mediodía (ET). Va a su campana, y el buzón
+ * lo lleva a su hilo privado con el botón «Mis tareas», donde cada una tiene su «Hecha». Nunca un DM. A quien no tiene nada abierto no le
+ * llega nada. Devuelve cuántos.
+ */
+export const avisoTareas = (xs) => ({ titulo: xs.length === 1 ? '📋 Te queda una cosa de la Directiva' : '📋 Te quedan ' + xs.length + ' cosas de la Directiva',
+  cuerpo: (xs.slice(0, 3).map((x) => esc(x.titulo).slice(0, 34)).join(' · ') + (xs.length > 3 ? ' · y ' + (xs.length - 3) + ' más' : '')
+    + '. Si ya está, toca «Mis tareas» y márcala. Si no puedes, dilo y lo toma otro.').slice(0, 240) });
+export function recordar(o, ahora = Date.now(), prendido = SEMANAL) {
+  if (!prendido) return 0;
+  tablas(o.sql);
+  const sem = semana(ahora), et = new Date(ahora - 5 * 3600000);
+  if (et.getUTCDay() !== 1 || et.getUTCHours() < 12 || (o.leer && o.leer('dir_recordar') === sem)) return 0;
+  if (o.guardar) o.guardar('dir_recordar', sem);
+  const por = {};
+  for (const x of o.sql.exec("SELECT quien, titulo FROM dir_tarea WHERE estado = 'abierta' ORDER BY t").toArray()) (por[x.quien] = por[x.quien] || []).push(x);
+  for (const [q, xs] of Object.entries(por)) {
+    const a = avisoTareas(xs);
+    o.aBandeja(q, 'tareas:' + sem, 'tareas', a.titulo, a.cuerpo, 'https://discord.com/channels/841017460341604382/' + CANAL, '', ahora);
+  }
+  return Object.keys(por).length;
+}
+//: «Mis tareas» y «Hecha» muestran sólo lo propio: valen también desde un hilo de otro servidor, donde no se ve el rol
+export const PROPIAS = ['mias', 'ok'];
+const tiene = (o, quien) => { tablas(o.sql); return o.sql.exec('SELECT 1 AS x FROM dir_tarea WHERE quien = ? LIMIT 1', quien).toArray().length > 0; };
+
 /** 🎛️ `/directiva`, del Worker: `{accion, quien, roles, dueno, valor, titulo, para}` → el mensaje (efímero) para quien tocó. */
 export function accion(o, d, ahora = Date.now()) {
-  if (!puede(d.roles, d.dueno)) return V.avisoMsg('🔒 Este tablero es de la Directiva.');
   const a = String(d.accion || ''), quien = String(d.quien || '');
+  if (!puede(d.roles, d.dueno) && !(PROPIAS.includes(a) && tiene(o, quien))) return V.avisoMsg('🔒 Este tablero es de la Directiva.');
   if (a === 'mias') return misMsg(o, quien);
   if (a === 'ok') { hecha(o, quien, d.valor, ahora); return misMsg(o, quien); }
   if (a === 'crear') return V.avisoMsg(crear(o, d, ahora).texto);

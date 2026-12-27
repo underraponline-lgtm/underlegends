@@ -4,12 +4,26 @@
     "Se escribe a mano al terminar cada tanda, junto con NOVEDADES.md, y SIN NADA SENSIBLE:",
     "ni nombres de gente con problemas, ni IDs, ni tokens, ni cuotas, ni lo que Dlx adelanta",
     "como spoiler (eso va sólo al artifact privado). Es para jugadores: qué cambió para ellos.",
-    "VERSIONES (Dlx, 25/09/2026): «cada cambio grande o pequeño se aumentará un .01». Cada",
-    "tanda publicada es una versión nueva, +0.01; la primera de la lista es la actual.",
+    "VERSIONES (Dlx, 27/12/2026): la 10.00 está GUARDADA y sólo la usa quien tenga su sí. Hasta entonces, UNA versión",
+    "por día como mucho: si hoy ya hay una, suma tus `items` a ésa. Un arreglo que nadie nota no lleva versión. Si se llega a la",
+    "9.99, todo se suma a la 9.99. Cuál te toca: python herramientas/versiones.py (el CI lo vigila).",
+    "La primera de la lista es la actual.",
     "`dia` en AAAA-MM-DD; en los items, **negrita** y `código` se ven como tales.",
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+    {
+      "version": "9.80",
+      "dia": "2026-12-27",
+      "cuando": "2026-12-27T03:50:00-05:00",
+      "titulo": "Tu perfil cuenta todos tus eventos",
+      "items": [
+        "**La Temporada 1 termina el domingo 3 de enero a medianoche** (hora del este), y no el jueves 31. Todo lo que compitas hasta ahí suma, y el último Most Wanted se puede cazar hasta el cierre.",
+    "**Si cambiaste de nombre, tus eventos de antes ya están en tu perfil.** A 31 raperos les faltaban eventos o títulos: ahora el perfil y `/vitrina` dicen lo mismo que el ranking.",
+        "**Si te llamas como alguien de otro país, ya puedes tener tu tarjeta.** Antes la segunda persona con el mismo nombre se quedaba esperando.",
+        "**`/perfil`, `/vitrina`, `/llave` y `/afiche` estrenan imagen.** En `/perfil` tu tarjeta sale grande, `/vitrina` guarda los afiches de lo que ganaste, y en `/llave` se ve de un vistazo quién pasó."
+      ]
+    },
   {
       "version": "9.79",
       "dia": "2026-12-27",

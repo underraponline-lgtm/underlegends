@@ -85,11 +85,11 @@ export function volvieron(o, ahora = Date.now()) {
 // ✍️ LOS TEXTOS: uno distinto para cada uno de la tanda (la plantilla va rotando). Tú, sin rayas largas, «competir».
 const PLANTILLAS = [
   (x, yo) => `Hola ${x.n}! Soy ${yo}, de DRA. Hace ${dias(x.d)} que no te vemos en las batallas y se te extraña. Hay eventos casi todos los días, ¿te animas a volver a uno? Acá están todos: ${LINK}`,
-  (x, yo) => `${x.n}, ¿cómo vas? Te escribe ${yo} de Under Legends. Llevas ${x.ev} ${x.ev === 1 ? 'evento' : 'eventos'} esta temporada y todavía te da para subir en el ranking antes del 31/12. ¿Te vemos pronto?`,
+  (x, yo) => `${x.n}, ¿cómo vas? Te escribe ${yo} de Under Legends. Llevas ${x.ev} ${x.ev === 1 ? 'evento' : 'eventos'} esta temporada y todavía te da para subir en el ranking antes del 3/1. ¿Te vemos pronto?`,
   (x, yo) => `Ey ${x.n}! Soy ${yo}.${x.sv ? ' Vi que tu último evento fue en ' + x.sv + '.' : ''} ¿Todo bien? En DRA estamos armando cosas nuevas: cyphers, dinámicas y eventos para los que vuelven. Pásate cuando quieras, te guardamos lugar.`,
   (x, yo) => `Hola ${x.n}, soy ${yo} del staff de DRA. Tu nombre salió en la lista de los que extrañamos 😅 Si quieres volver a competir, dime a qué hora te queda mejor y te busco un evento.`,
   (x, yo) => `${x.n}! Hace ${dias(x.d)} que no rapeas con nosotros. Tenemos un evento «De regreso» pensado para los que vuelven, sin presión. ¿Te anoto? Soy ${yo}, de DRA.`,
-  (x, yo) => `Qué tal ${x.n}. Te escribo de DRA (soy ${yo}). La temporada termina el 31/12 y nos faltas en la tabla. Si te animas a un evento esta semana, acá los tienes: ${LINK}`,
+  (x, yo) => `Qué tal ${x.n}. Te escribo de DRA (soy ${yo}). La temporada termina el domingo 3/1 y nos faltas en la tabla. Si te animas a un evento esta semana, acá los tienes: ${LINK}`,
 ];
 //: 🎁 la línea del regalo, al final de cada texto: lo que hace que «te extrañamos» no quede en palabras
 export const REGALO_TXT = ' Si vuelves a competir, te espera un Dragón Drop épico de regalo 🐉';

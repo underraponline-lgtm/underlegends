@@ -332,6 +332,8 @@ export function accionDe(it) {
   }
   // ✍️ alguien busca una impoescrita (bot/escritas.js): entrar a la cola desde el buzón, el mismo botón de la tabla
   if (tipo === 'escrita') return V.boton('Busco escrita', 'ecr:busco', 3, { emoji: { name: '✍️' } });
+  // 📋 lo que te queda de la Directiva, los lunes (bot/directiva.js `recordar()`)
+  if (tipo === 'tareas') return V.boton('Mis tareas', 'dr:mias', 3, { emoji: { name: '📝' } });
   if (tipo === 'pase') return V.boton('Mi Pase', 'pse:pase', 2, { emoji: { name: '🎫' } });
   // 🗳️ una encuesta abierta (Dlx, 15/12/2026: «que sea en tus avisos, y que de esta forma llega a todos»): «Votar» abre las
   // encuestas abiertas con su menú (`enc:ver`, el mismo voto que la página)

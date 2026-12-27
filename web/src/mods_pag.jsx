@@ -29,15 +29,15 @@ const W = window;
 const RAREZAS = [['Maqueta', '#9AA4B2'], ['Mixtape', '#29B298'], ['Vinilo', '#9B5CFF'], ['Disco de Oro', '#FF4F93'], ['Micrófono de Oro', '#F5C542']];
 
 // 🕐 las horas de la lente, en hora del este (noviembre a enero: −5): el próximo viernes a las 10 PM, el cierre de la T1
-// y la gala (NOVEDADES: la T1 va del 22/09 al 31/12 y la gala es el 1/1 a las 11 AM)
+// y la gala (NOVEDADES: la T1 va del 22/09 al 3/1 y la gala es el 4/1 a las 11 AM)
 const ET = -5 * 3600000;
 function viernes() {
   const et = new Date(ahoraReal() + ET);
   const d = (5 - et.getUTCDay() + 7) % 7 || (et.getUTCHours() >= 22 ? 7 : 0);
   return Date.UTC(et.getUTCFullYear(), et.getUTCMonth(), et.getUTCDate() + d, 22) - ET;
 }
-const HORAS = () => [['', 'Ahora'], [String(viernes()), 'Viernes 10 PM', 'en vivo'], [String(Date.parse('2026-12-31T20:00:00-05:00')), 'Cierre de la T1', '31/12'],
-  [String(Date.parse('2027-01-01T11:00:00-05:00')), 'La gala', '1/1 11 AM']];
+const HORAS = () => [['', 'Ahora'], [String(viernes()), 'Viernes 10 PM', 'en vivo'], [String(Date.parse('2027-01-03T20:00:00-05:00')), 'Cierre de la T1', '3/1'],
+  [String(Date.parse('2027-01-04T11:00:00-05:00')), 'La gala', '4/1 11 AM']];
 //: los festejos de verdad (el momento de drops_show.js), con lo que diría cada uno
 const FESTEJOS = [
   ['Un día completo', { sub: 'Día 3 de 7', titulo: '¡Completaste el día!', lista: [{ txt: '500 Puntos de Tienda', small: 'Premio del día', tipo: 'pdt' }, { txt: '1 Star Dragon', small: 'Tu primera reacción', tipo: 'star' }], nota: 'Mañana: el Flight case', pal: { c: '#E41373', b1: '#FF5A9C', b2: '#2A0313' } }],

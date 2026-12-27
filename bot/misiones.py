@@ -1236,11 +1236,11 @@ def _self_check():
        % (PUNTOS_WRITING, s4.get('pts')))
     ok(calcular(evs3, dus2, dt.datetime(2026, 10, 22, 12, 0, tzinfo=U), None, m3, [])['semanas'] == r3['semanas'],
        'sin fechas del Writing, todo como antes')
-    # 🏁 el cierre: lo del 31/12 a las 23:59 ET suma a la Temporada, y lo del 01/01 a las 00:00 ya no
-    ta, tb = dt.datetime(2027, 1, 1, 4, 59, tzinfo=U), dt.datetime(2027, 1, 1, 5, 0, tzinfo=U)
-    ahora5 = dt.datetime(2027, 1, 5, 12, 0, tzinfo=U)
+    # 🏁 el cierre: lo del 03/01 a las 23:59 ET suma a la Temporada, y lo del 04/01 a las 00:00 ya no
+    ta, tb = dt.datetime(2027, 1, 4, 4, 59, tzinfo=U), dt.datetime(2027, 1, 4, 5, 0, tzinfo=U)
+    ahora5 = dt.datetime(2027, 1, 8, 12, 0, tzinfo=U)
     evd = evs3 + [(90, 'FFA', ta, 'Ana', 'campeon')]
-    ene = [(91, 'FFA', tb, 'Bea', 'campeon'), (92, 'SR', dt.datetime(2027, 1, 5, 1, 0, tzinfo=U), 'Cid', 'campeon')]
+    ene = [(91, 'FFA', tb, 'Bea', 'campeon'), (92, 'SR', dt.datetime(2027, 1, 8, 1, 0, tzinfo=U), 'Cid', 'campeon')]
     dud, due = dus2 + [(90, ta, 'Ana', 'Bea')], [(91, tb, 'Bea', 'Ana')]
     wre = wr + [(tb, 9, {'Dan'})]
     todo = calcular(evd + ene, dud + due, ahora5, None, m3, wre)

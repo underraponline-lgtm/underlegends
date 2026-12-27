@@ -447,6 +447,8 @@ export async function lista(o, d, ahora = Date.now(), pedir = fetch) {
     if (en.ok) Object.assign(x, { nivel: 'entera', por: en.por, a: b.entera, d: b.det });
     else if (pr.ok) Object.assign(x, { nivel: 'previa', por: 'libre', no: en.no, a: b.previa, d: b.detp, durp: (b.previa && b.previa.dur) || PREVIA_S });
     else Object.assign(x, { nivel: 'cerrada', no: b.retirada ? 'retirada' : en.no });
+    // ⬇️ llevarse el archivo (27/12/2026, Dlx: con el Pase Premium): sólo la batalla que rapeaste. `si` = con link; `premium` = te falta el Pase
+    if (x.tuya && en.ok) x.bajar = premium ? 'si' : 'premium';
     batallas.push(x);
   }
   const ac = acceso({ tipo: 'evento', quien, premium, ev: E, ahora, cfg });
@@ -593,12 +595,20 @@ const alObjeto = (env, ruta, cuerpo) => env.AVISOS.get(env.AVISOS.idFromName('li
 //: dónde se sirve el audio, visto desde la página (bot/paginas/_worker.js reenvía `/api/grabados/a/*` acá)
 export const RUTA_AUDIO = '/api/grabados/a/';
 
+/** El nombre del archivo que se baja: «ana-vs-bea-final-copa.m4a». Sólo letras, números y guiones. Pura. */
+export function archivoDe(b, ev) {
+  const lim = (s) => String(s || '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  const t = [((b && b.nombres) || []).map(lim).filter(Boolean).slice(0, 2).join('-vs-'), lim(b && b.r), lim(ev && ev.nombre)].filter(Boolean).join('-').slice(0, 110);
+  return (t.replace(/-+$/, '') || 'batalla') + '.' + ((b && b.a && b.a.k) || '.m4a').split('.').pop();
+}
+
 /** Cambia cada `{k, s}` (o `{u, s}`) de la lista por su link sellado. Lo de adentro nunca sale. */
 export async function sellarLista(L, secreto, ahora = Date.now()) {
-  const sello = async (a, bk) => {
+  const sello = async (a, bk, nom) => {
     if (!a) return '';
     const ext = a.k ? a.k.split('.').pop() : 'ogg';
     const x = a.k ? { b: bk, k: a.k, s: a.s, ct: TIPOS[ext] || 'audio/mp4' } : { u: a.u, s: a.s, ct: 'audio/ogg' };
+    if (nom) x.n = nom;      // con nombre: se baja como archivo (`servir()`)
     return RUTA_AUDIO + await sellar(x, secreto, ahora);
   };
   const out = Object.assign({}, L);
@@ -607,6 +617,7 @@ export async function sellarLista(L, secreto, ahora = Date.now()) {
     const y = Object.assign({}, b);
     y.url = await sello(b.a, L.bk);
     y.det = await sello(b.d, L.bk);
+    if (b.bajar === 'si') y.baja = await sello(b.a, L.bk, archivoDe(b, L.ev));
     delete y.a; delete y.d;
     return y;
   }));
@@ -633,7 +644,8 @@ export async function servir(req, env, sello, ahora = Date.now(), pedir = fetch,
   const x = await abrir(sello, env.DISCORD_TOKEN, ahora);
   if (!x) return new Response('vencido', { status: 410, headers: { 'cache-control': 'no-store' } });
   const r = rango(req.headers.get('range'));
-  const cab = Object.assign({ 'content-type': x.ct || 'audio/mp4', 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=600' }, SEGURO);
+  const cab = Object.assign({ 'content-type': x.ct || 'audio/mp4', 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=600' }, SEGURO,
+    /^[a-z0-9-]{1,120}\.(m4a|ogg)$/.test(String(x.n || '')) ? { 'content-disposition': 'attachment; filename="' + x.n + '"' } : null);
   if (x.u) {
     if (!CDN.test(String(x.u))) return new Response('', { status: 400 });
     const hs = { 'User-Agent': UA };

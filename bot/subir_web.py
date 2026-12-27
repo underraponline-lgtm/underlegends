@@ -2358,7 +2358,12 @@ def _perfiles(gente, comp, regs, cal=None):
         for fila in r.get('tabla') or []:
             q = de(fila[0])
             if q in por:
-                evs[q].append([int(n), fila[1], int(fila[2] or 0)])
+                # 👥 si en esa llave está con dos nombres, es UN evento: los puntos se suman, como en la tabla, y queda el mejor puesto
+                ya = evs[q][-1] if evs[q] and evs[q][-1][0] == int(n) else None
+                if ya:
+                    ya[1:] = [fila[1] if int(fila[2] or 0) > ya[2] else ya[1], ya[2] + int(fila[2] or 0)]
+                else:
+                    evs[q].append([int(n), fila[1], int(fila[2] or 0)])
     dus = defaultdict(list)
     for n, a, b, g in _duelos_de(regs, LW):
         for yo, otro in ((a, b), (b, a)):
@@ -3086,6 +3091,9 @@ def _quien(gente):
 
     ⚠️ Dos que se escriben IGUAL, con las mismas banderas, ya son una sola
     fila del pool: eso no lo separa nada de acá (ver NOVEDADES, 01/10/2026).
+
+    🪪 Y POR SUS OTROS NOMBRES (27/12/2026): una fila guardada con el nombre de antes se busca por `rankings.canon()`, como
+    la suma la tabla. Sin eso el perfil de Lizeninn mostraba 47 de sus 83 eventos (36 dicen «Mito») y Over, 7 de 10 títulos.
     """
     from comun import respaldo as _resp
     norm = _resp._norm
@@ -3095,7 +3103,21 @@ def _quien(gente):
             cand[norm(p['raw'])].append(((p.get('cc') or '').lower(), _clave(p),
                                          frozenset(_banderas(p.get('full') or ''))))
 
+    try:
+        _sh = os.path.join(BASE, 'sheet')
+        if _sh not in sys.path:
+            sys.path.append(_sh)
+        from rankings import canon as _canon
+    except Exception:                                    # noqa: BLE001
+        _canon = None
+    reales = {}
+
     def de(nombre):
+        if _canon and nombre not in reales:
+            real = str(_canon(str(nombre or '')) or '')
+            # ⚠️ sólo si lleva a OTRO nombre que está en la tabla: el mismo nombre conserva su bandera, que separa homónimos
+            reales[nombre] = real if norm(real) != norm(nombre) and cand.get(norm(real)) else nombre
+        nombre = reales.get(nombre, nombre)
         c = cand.get(norm(nombre)) or []
         if len(c) == 1:
             return c[0][1]
@@ -5750,6 +5772,17 @@ def _self_check():
     # 6,1, `div` 5,7, `calendario` 4,2. Por eso el tope se queda en 56.000 en vez de bajar a 50.000 (daría rojo hoy): si
     # vuelve a pasarse, hay que mudar una de ésas, no las caras
     ok(comp < 56000, 'y pesa poco: %.1f KB comprimido (%.1f KB de JSON)' % (comp / 1024.0, tam / 1024.0))
+    # 🪪 el nombre de antes lleva a la persona, como en la tabla; y el que no es alias de nadie, a sí mismo
+    import rankings as _RK_
+    _c0 = _RK_.canon
+    try:
+        _RK_.canon = lambda q: {'Mito': 'Lizeninn', 'Otro': 'NoEsta'}.get(q, q)
+        _dq = _quien([{'raw': 'Lizeninn', 'full': 'Lizeninn 🇲🇽', 'cc': 'mx'}, {'raw': 'SOL', 'full': 'SOL🇵🇪', 'cc': 'pe'},
+                      {'raw': 'Otro', 'full': 'Otro', 'cc': ''}])
+        ok(_dq('Mito') == _dq('Lizeninn') == 'lizeninn' and _dq('Otro') == 'otro' and _dq('Nadie') is None and _dq('SOL🇵🇪') == 'sol',
+           'los eventos guardados con el nombre de antes están en su perfil')
+    finally:
+        _RK_.canon = _c0
     ok(_compactas({'temporada': 'a1', 'pais': 'd4'}) == 'a1...d4' and _compactas({}) == '',
        'las versiones de las cartas viajan compactas, en el orden de `CARTAS`')
     # 🏆 el campeón de plaza, por el @ de «Mis redes» y nunca por el nombre

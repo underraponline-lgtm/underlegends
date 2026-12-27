@@ -733,9 +733,9 @@ def _self_check():
     # 🏁 el cierre de la temporada
     _wd = lambda t: {'fechas': {'9': {'n': 9, 't': t, 'temp': 't1', 'res': [  # noqa: E731
         {'p': 1, 'n': 'LVEL', 'pts': 3, 'persona': 'Lvel', 'did': '101'}]}}}
-    ok(suma(_wd('2027-01-01T04:59:59Z'), 't1') == {'Lvel': paga(1)[0]} and suma(_wd('2027-01-01T05:00:00Z'), 't1') == {}
-       and len(tienda(_wd('2027-01-01T05:00:00Z'), 't1')) == 1,
-       '🏁 una fecha del 31/12 suma a la Temporada; una del 01/01 no, y paga la Tienda igual')
+    ok(suma(_wd('2027-01-04T04:59:59Z'), 't1') == {'Lvel': paga(1)[0]} and suma(_wd('2027-01-04T05:00:00Z'), 't1') == {}
+       and len(tienda(_wd('2027-01-04T05:00:00Z'), 't1')) == 1,
+       '🏁 una fecha del 03/01 suma a la Temporada; una del 04/01 no, y paga la Tienda igual')
     # el choque y la bandera
     fs2 = {9: {'fecha': '9', 'n': 9, 't': '2026-10-20T00:00:00Z', 'res': [
         {'p': 1, 'n': 'KRISH', 'b': ['es'], 'pts': 3, 'cuenta': '101', 'cn': False},

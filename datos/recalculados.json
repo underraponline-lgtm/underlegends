@@ -205,6 +205,12 @@
    "nombre": "Fecha Rempalago Vol. 64 compe express por plata",
    "sv": "FFA"
   },
+  "461": {
+   "cuando": "2026-12-27T08:15:31+00:00",
+   "fecha": "26/09",
+   "nombre": "FVS UNDER",
+   "sv": "FVS"
+  },
   "462": {
    "cuando": "2026-11-09T23:22:59+00:00",
    "fecha": "12/10",
@@ -560,7 +566,7 @@
    "sv": "UFLUC"
   },
   "758": {
-   "cuando": "2026-12-19T19:46:48+00:00",
+   "cuando": "2026-12-27T08:15:31+00:00",
    "fecha": "05/12",
    "nombre": "FVS DEM",
    "sv": "FVS"
@@ -619,6 +625,12 @@
    "nombre": "19 CUP DISCORD",
    "sv": "DDF"
   },
+  "790": {
+   "cuando": "2026-12-27T08:15:31+00:00",
+   "fecha": "13/12",
+   "nombre": "VS CUP INTERNACIONAL",
+   "sv": "FVS"
+  },
   "791": {
    "cuando": "2026-12-19T19:52:53+00:00",
    "fecha": "16/11",
@@ -650,9 +662,15 @@
    "sv": "FFA"
   },
   "804": {
-   "cuando": "2026-12-19T19:46:48+00:00",
+   "cuando": "2026-12-27T08:15:31+00:00",
    "fecha": "17/12",
    "nombre": "REGIONAL LA HABANA CARIMEX T2",
+   "sv": "UFLUC"
+  },
+  "810": {
+   "cuando": "2026-12-27T08:15:31+00:00",
+   "fecha": "18/12",
+   "nombre": "FACTS O NO FACTS",
    "sv": "UFLUC"
   },
   "812": {
@@ -672,6 +690,12 @@
    "fecha": "18/12",
    "nombre": "Opening Especial Pashion 5",
    "sv": "ACAD"
+  },
+  "835": {
+   "cuando": "2026-12-27T08:15:31+00:00",
+   "fecha": "24/12",
+   "nombre": "Matito NAVIDAD CUP",
+   "sv": "UFLUC"
   },
   "838": {
    "cuando": "2026-12-26T16:10:46+00:00",

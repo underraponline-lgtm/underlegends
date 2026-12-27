@@ -818,7 +818,7 @@ function Como({ X, D, yo, movil, verGrupo, abierto, setAbierto }) {
       <details className="gl-como-det" open={abierto} onToggle={(e) => setAbierto(e.currentTarget.open)}>
       <summary className="gl-sec-t gl-como-sum"><h2>¿Cómo funciona?</h2><small>{abierto ? 'Cerrar' : 'Ver cómo se calcula · se actualiza cada día'}</small></summary>
       <div className="gl-como-in">
-        <p className="gl-como-lede">Cuenta sólo la T1, del 22/09 al 31/12: todos arrancaron en cero. Cada batalla ganada vale según <b>dónde fue</b>, <b>contra quién</b>, <b>cómo</b> y <b>en qué ronda</b>.</p>
+        <p className="gl-como-lede">Cuenta sólo la T1, del 22/09 al 3/1: todos arrancaron en cero. Cada batalla ganada vale según <b>dónde fue</b>, <b>contra quién</b>, <b>cómo</b> y <b>en qué ronda</b>.</p>
         <Arma X={X} yo={yo} movil={movil} />
         <div>
           <h3>Los tres grupos</h3>

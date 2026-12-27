@@ -22,7 +22,7 @@ console.log('\n── 🗑️ quien pidió salir, en el objeto');
 {
   const js = readFileSync(join(aqui, 'avisos.js'), 'utf8');
   const trozo = (a) => { const i = js.indexOf(a); return i < 0 ? '' : js.slice(i, js.indexOf('\n  }\n', i)); };
-  ok(/esBaja\(m\.author && m\.author\.id\)/.test(trozo('  async inscripciones(ahora) {')), 'las inscripciones preguntan por las bajas');
+  ok(/esBaja\(deQuien\)/.test(trozo('  async inscripciones(ahora) {')), 'las inscripciones preguntan por las bajas');
   ok(trozo('  async veredictos(ahora) {').includes('this.autorDe(') && trozo('  veredictosVivo(d) {').includes('this.autorDe('), 'los dos lectores de veredictos guardan el autor con `autorDe()`');
   ok(trozo('  chatsCiclo(d) {').includes('this.esBaja('), 'y los mensajes marcados de los chats, también');
 }

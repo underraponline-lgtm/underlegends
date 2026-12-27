@@ -95,6 +95,8 @@ import * as SW from './staff_web.js';
 import * as ESC from './escritas.js';
 // 🎯 «Busco batalla» (29/11/2026): el panel de buscar-batalla y la página
 import * as BB from './busco.js';
+// 🙋 anotarse a un evento desde la página (27/12/2026): bot/anotarse.js
+import * as AW from './anotarse.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
@@ -2310,7 +2312,6 @@ async function cuentaMira(req, env) {
 // - sólo los socios de la Liga (`SERVIDORES`, sin los `fuera`) y nunca los que pidieron no recibir gente así (`UNIRSE_NO`).
 // El bot necesita «Crear invitación» en cada servidor: sin eso Discord contesta 50013 y la página ofrece su invitación
 const UNIRSE_NO = new Set([]);
-const RAZON_UNIRSE = encodeURIComponent('Se unió desde underlegends.pages.dev, con su permiso');
 export async function cuentaUnirse(req, env) {
   const h = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
   const json = (o, status) => new Response(JSON.stringify(o), { status: status || 200, headers: h });
@@ -2340,26 +2341,14 @@ export async function cuentaUnirse(req, env) {
   // no tiene es justamente esto (Dlx: «No tendrían ese de que el bot les agregue a todos los servidores… tier 1 únicamente»)
   const lobby = await env.KV.get('web:lobby', 'json').catch(() => null);
   const t1 = new Set(((lobby && Array.isArray(lobby.svs)) ? lobby.svs : []).filter((s) => s && s.tier === 1).map((s) => String(s.sv)));
-  const bot = { 'Authorization': 'Bot ' + env.DISCORD_TOKEN, 'X-Audit-Log-Reason': RAZON_UNIRSE, 'content-type': 'application/json' };
+  const bot = { 'Authorization': 'Bot ' + env.DISCORD_TOKEN, 'content-type': 'application/json' };
   const res = {};
   for (const sv of pide) {
     const S = SERVIDORES.find((x) => x.sv === sv && x.guild && !x.fuera);
     if (!t1.size) { res[sv] = 'error'; continue; }
     if (!S || UNIRSE_NO.has(sv) || !t1.has(sv)) { res[sv] = 'no'; continue; }
-    let r = null;
-    try {
-      r = await fetch(`${DC_API}/guilds/${S.guild}/members/${u.id}`, { method: 'PUT', headers: bot, body: JSON.stringify({ access_token: t }) });
-    } catch (e) { r = null; }
-    if (!r) { res[sv] = 'error'; continue; }
-    // 201: entró · 204: ya estaba
-    if (r.status === 201 || r.status === 204) { res[sv] = r.status === 201 ? 'ok' : 'ya'; continue; }
-    let c = 0;
-    try { c = Number((await r.json()).code) || 0; } catch (e) { c = 0; }
-    // 30001: tu cuenta está en el máximo de servidores · 40007: ese servidor no te deja entrar (te echaron) · 50013: al bot le
-    // falta «Crear invitación» ahí · 401: el permiso se venció · 403 (p. ej. 50001, el bot no está ahí): ESE servidor, y
-    // se sigue con los demás —el permiso ya se miró arriba, así que un 403 no es del permiso (13/11/2026) · 429: esperar
-    res[sv] = c === 30001 ? 'lleno' : c === 40007 ? 'no_deja' : c === 50013 ? 'sin_permiso' : r.status === 429 ? 'espera'
-      : r.status === 401 ? 'permiso' : r.status === 403 ? 'sin_permiso' : 'error';
+    // qué contesta Discord y qué quiere decir: `entrar()` de bot/anotarse.js, la misma de anotarse a un evento
+    res[sv] = await AW.entrar(env, S.guild, u.id, t, 'Se unió desde underlegends.pages.dev, con su permiso');
     // con la cuenta llena o sin el permiso, los que siguen fallarían igual
     if (res[sv] === 'lleno' || res[sv] === 'permiso') {
       for (const x of pide) if (!res[x]) res[x] = res[sv];
@@ -4308,6 +4297,10 @@ async function eloDe(env, id) {
 const elObjetoEsc = (env, d) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/escritas', {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accion: String((d && d.accion) || 'estado') }) });
 /** 🎯 Lo que bot/busco.js le pide al Worker: quién es (su AKA y su rango) y el nivel para juntar parejos */
+/** 🙋 Lo que bot/anotarse.js le pide al Worker: tu nombre y tu país de la Lista, y de quién es el permiso de entrar a un servidor */
+const ayudaAW = (env) => ({ persona: async (id) => { const g = (await personaDe(env, id)).g || {}; return { aka: String(g.n || ''), cc: String(g.cc || '').toLowerCase() }; },
+  deToken: async (tk) => { const q = await discordDe(tk); return q && q.u ? String(q.u.id || '') : ''; },
+  frenado: (id) => frenado(id, 'unirse') });
 const ayudaBB = (env) => ({ persona: (id) => personaPresentate(env, id), nivel: (id) => eloDe(env, id) });
 const ayudaPRS = (env) => ({ carta: (id) => cartaPresentate(env, id), persona: (id) => personaPresentate(env, id) });
 
@@ -5751,6 +5744,7 @@ export default {
     if (camino === '/staffweb' && req.method === 'POST') return esCiclo ? SW.ruta(req, env) : new Response('', { status: 403 });
     // ✍️ las impoescritas: prender, apagar y la tabla, con la clave del ciclo (bot/escritas.py)
     // 🎯 «Busco batalla»: lo de quien mira y entrar/salir (con la sesión), y lo del ciclo (con la clave). bot/busco.js
+    if (camino === '/anotarse' || camino.startsWith('/anotarse/')) return AW.ruta(req, env, esCiclo, sesionDe, ayudaAW(env));
     if (camino === '/busco' || camino.startsWith('/busco/')) return BB.ruta(req, env, esCiclo, sesionDe, ayudaBB(env));
     if (camino === '/escritas' && req.method === 'POST') {
       if (!esCiclo) return new Response('', { status: 403 });
@@ -6310,8 +6304,9 @@ export default {
         const esperarR = frenado(idDe(i), 'click');
         if (esperarR) return espera(esperarR);
         const yoR = idDe(i), rolesR = (i.member && i.member.roles) || [];
-        if (!DIR.puede(rolesR, yoR === DUENO)) return aviso('🔒 Este tablero es de la Directiva.');
         const acc = String(quien || '');
+        // lo propio (`DIR.PROPIAS`) lo decide el objeto: desde el hilo de otro servidor no viene el rol
+        if (!DIR.puede(rolesR, yoR === DUENO) && !DIR.PROPIAS.includes(acc.split('-')[0])) return aviso('🔒 Este tablero es de la Directiva.');
         if (acc === 'nueva') return pensandoYEditar(i, ctx, async () => DIR.paraQuienMsg());
         if (acc === 'para') {
           const para = String(((i.data && i.data.values) || [])[0] || '');

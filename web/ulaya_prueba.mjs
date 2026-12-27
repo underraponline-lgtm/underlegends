@@ -31,7 +31,7 @@ const falla = (t) => { mal += 1; console.log('🔴 ' + t); };
 const ahora = Date.parse('2026-12-22T18:00:00Z');
 const liga = {
   ahora, d: {
-    mw: 'x', temporada: 'T1', fase: { termina: '2026-12-31' }, guia: { mw: 'diez', puntos: { tablas: { '16+': [['Campeón', 10]], '8-15': [['Campeón', 7]] } } }, div: null, calendario: [],
+    mw: 'x', temporada: 'T1', fase: { termina: '2027-01-03' }, guia: { mw: 'diez', puntos: { tablas: { '16+': [['Campeón', 10]], '8-15': [['Campeón', 7]] } } }, div: null, calendario: [],
     requisitos: ['temporada', 'servidor', 'pais'].map((id) => ({ id, pide: ['x'] })), rangos: [{ r: 'S', min: 62, color: '#fff' }],
     svs: [['FFA', 'Freestyle For All'], ['DRA', 'Discord Rap Español'], ['SR', 'Snake Rap'], ['URBF', 'Urban'], ['CH', 'Cypherhood']].map(([sv, nombre]) => ({ sv, nombre, sigla: sv, invita: 'https://discord.gg/x' })),
     tabla: [{ n: 'Fulano Prueba', k: 'fulano prueba', pos: 3, pts: 12500, ev: 14, rg: 'A', oro: 2, cc: 'mx' }, { n: 'Mengano', k: 'mengano', pts: 9 }],

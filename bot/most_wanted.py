@@ -1051,8 +1051,8 @@ def _self_check_cierre(ok):
     et = _et()
     en = lambda a, m, d, h=0, mi=0: dt.datetime(a, m, d, h, mi, tzinfo=et)  # noqa: E731
     p = periodo(en(2026, 12, 28, 11, 22))
-    ok(p[0] == '2026-12-28' and _iso(p[1]) == '2026-12-28T16:00:00Z' and _iso(p[2]) == '2027-01-01T05:00:00Z',
-       '🏁 la semana del 28/12 termina el 31/12 a medianoche (hora del este)  %s' % _iso(p[2]))
+    ok(p[0] == '2026-12-28' and _iso(p[1]) == '2026-12-28T16:00:00Z' and _iso(p[2]) == '2027-01-04T05:00:00Z',
+       '🏁 la semana del 28/12 termina el domingo 3/1 a medianoche (hora del este)  %s' % _iso(p[2]))
     ok(_iso(periodo(en(2026, 12, 25, 21))[2]) == '2026-12-28T16:00:00Z', '🏁 y la de antes sigue de lunes a lunes')
     ok(siguiente(en(2026, 12, 27, 12))[0] == '2026-12-28' and siguiente(en(2026, 12, 28, 12)) is None
        and siguiente(en(2027, 1, 10, 12)) is None and candidatos(en(2027, 1, 10, 12)) is None,
@@ -1061,7 +1061,7 @@ def _self_check_cierre(ok):
     class _R:
         def lado(self, s):
             return [s]
-    # P01 a P40, todos con eventos antes del 28; el 30 cae P02 y el 31 a las 11:30 PM (leída tarde) cae P03
+    # P01 a P40, todos con eventos antes del 28; el 30 cae P02 y el domingo 3 a las 11:30 PM (leída tarde) cae P03
     pool = [{'raw': 'P%02d' % i, 'pos': i, 'o': i, 'sv': 'FFA', 'ev': 5, 'pod': 1, 'cc': 'ar'} for i in range(1, 41)]
     todos = {'P%02d' % i: 'Cuartos' for i in range(1, 41)}
     ev = lambda n, t, pares: {'n': n, 't': t.astimezone(dt.timezone.utc), 'nombre': 'E%d' % n, 'sv': 'FFA', 'part': 40,  # noqa: E731
@@ -1076,8 +1076,8 @@ def _self_check_cierre(ok):
         evs[:] = base
         d = correr(en(2026, 12, 28, 11, 22), aplicar=True, votos={})
         a = d['actual']
-        ok(a['id'] == '2026-12-28' and a['fin'] == '2027-01-01T05:00:00Z' and len(a['buscados']) == CUANTOS['semana'],
-           '🏁 lunes 28/12, 11:22 AM: sale la última lista, con el fin en el 31')
+        ok(a['id'] == '2026-12-28' and a['fin'] == '2027-01-04T05:00:00Z' and len(a['buscados']) == CUANTOS['semana'],
+           '🏁 lunes 28/12, 11:22 AM: sale la última lista, con el fin en el domingo 3')
         # como si la hubiera elegido el código de antes, con el fin del lunes 4/1
         a['fin'] = '2027-01-04T16:00:00Z'
         with io.open(SALIDA, 'w', encoding='utf-8') as f:
@@ -1086,30 +1086,30 @@ def _self_check_cierre(ok):
             b.pop('cond', None)
         caen = [b['n'] for b in a['buscados'] if not b.get('cond')][:2]
         evs[:] = base + en_sem
-        d = correr(en(2026, 12, 31, 23, 59), aplicar=True)
-        ok(d['actual'].get('id') == '2026-12-28' and d['actual']['fin'] == '2027-01-01T05:00:00Z' and not d['historial'],
-           '🏁 31/12, 11:59 PM: sigue abierta (y un fin viejo en el 4/1 se corrige solo)')
+        d = correr(en(2027, 1, 3, 23, 59), aplicar=True)
+        ok(d['actual'].get('id') == '2026-12-28' and d['actual']['fin'] == '2027-01-04T05:00:00Z' and not d['historial'],
+           '🏁 3/1, 11:59 PM: sigue abierta (y un fin viejo en el lunes 4 a las 11 AM se corrige solo)')
         with io.open(SALIDA, encoding='utf-8') as f:
             g = json.load(f)
         for b in g['actual']['buscados']:
             b.pop('cond', None)
         with io.open(SALIDA, 'w', encoding='utf-8') as f:
             json.dump(g, f)
-        d = correr(en(2027, 1, 1, 0, 0), aplicar=True)
+        d = correr(en(2027, 1, 4, 0, 0), aplicar=True)
         h = d['historial'][-1]
         sob = [b for b in h['buscados'] if b['estado'] == 'sobrevivio']
         ok(d['actual'] == {'temporada': 'prueba', 'descanso': True} and h['id'] == '2026-12-28' and len(sob) >= 14,
-           '🌙 1/1, 12:00 AM: cerrada, sin lista, y %d sobrevivieron' % len(sob))
+           '🌙 4/1, 12:00 AM: cerrada, sin lista, y %d sobrevivieron' % len(sob))
         sm = suma(d)[0]
         ok(all(sm[b['n']]['pts'] == b['paga'] and sm[b['n']]['sob'] == 1 for b in sob),
            '🏁 y lo que cobraron por sobrevivir está en la T1')
-        # la llave del 31 a la noche se lee a las 12:52 AM; una del 1/1 no caza a nadie
-        evs[:] = base + en_sem + [ev(7, en(2026, 12, 31, 23, 30), [('P40', caen[0])]),
-                                  ev(8, en(2027, 1, 1, 0, 10), [('P40', caen[1])])]
-        d = correr(en(2027, 1, 1, 0, 52), aplicar=True)
+        # la llave del domingo 3 a la noche se lee a las 12:52 AM; una del 4/1 no caza a nadie
+        evs[:] = base + en_sem + [ev(7, en(2027, 1, 3, 23, 30), [('P40', caen[0])]),
+                                  ev(8, en(2027, 1, 4, 0, 10), [('P40', caen[1])])]
+        d = correr(en(2027, 1, 4, 0, 52), aplicar=True)
         e = {b['n']: b['estado'] for b in d['historial'][-1]['buscados']}
         ok(e[caen[0]] == 'cazado' and e[caen[1]] == 'sobrevivio' and len(d['historial']) == 1,
-           '🌙 una llave del 31 a la noche leída después todavía cuenta; una del 1/1 no')
+           '🌙 una llave del domingo 3 a la noche leída después todavía cuenta; una del 4/1 no')
         ya = json.dumps(d['historial'], sort_keys=True)
         evs[:] = []
         d = correr(en(2027, 1, 4, 11, 22), aplicar=True)
@@ -1314,15 +1314,15 @@ def _self_check():
     # 🏁 el cierre: un período que siguiera hasta el 04/01 (no los hay más: `periodo()` lo corta) no paga sobrevivir
     _cz = lambda n, por, t: {'n': n, 'cn': 'El Rey', 'estado': 'cazado',  # noqa: E731
                              'caza': {'n': 7, 't': t, 'por': [{'n': por, 'cobra': 1000}]}}
-    dc = {'actual': dict(per('t1', [_cz('Ana', 'Eli', '2027-01-01T04:59:59Z'), _cz('Bea', 'Fer', '2027-01-01T05:00:00Z'),
+    dc = {'actual': dict(per('t1', [_cz('Ana', 'Eli', '2027-01-04T04:59:59Z'), _cz('Bea', 'Fer', '2027-01-04T05:00:00Z'),
                                     {'n': 'Cid', 'estado': 'sobrevivio', 'paga': 2500}]),
                          inicio='2026-12-28T16:00:00Z', fin='2027-01-04T16:00:00Z')}
     sc, cc_ = suma(dc)
     st = suma(dc, todo=True)[0]
     ok(sc == {'Eli': {'pts': 1000, 'caz': 1, 'czd': 0, 'sob': 0}, 'Ana': {'pts': 0, 'caz': 0, 'czd': 1, 'sob': 0}}
        and len(cc_['7']) == 2 and st['Fer']['caz'] == 1 and st['Cid']['sob'] == 1,
-       '🏁 cazar el 31/12 a las 23:59 ET suma, el 01/01 a las 00:00 ya no; las insignias (`todo`) siguen')
-    dc['actual']['fin'] = '2027-01-01T05:00:00Z'
+       '🏁 cazar el 03/01 a las 23:59 ET suma, el 04/01 a las 00:00 ya no; las insignias (`todo`) siguen')
+    dc['actual']['fin'] = '2027-01-04T05:00:00Z'
     ok(suma(dc)[0].get('Cid') == {'pts': 2500, 'caz': 0, 'czd': 0, 'sob': 1},
        '🏁 y sobrevivir la semana que termina con la temporada suma a la temporada')
     mal += _self_check_cierre(ok)

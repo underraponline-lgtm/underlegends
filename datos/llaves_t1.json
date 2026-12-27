@@ -21793,7 +21793,7 @@
       [
        "Refran",
        "Drexx",
-       "Force"
+       "ForceGP"
       ],
       "Refran, Drexx",
       "triple (3 bandas, pasan 2); también pasa: Drexx; paga: 625"
@@ -21948,7 +21948,7 @@
     625
    ],
    [
-    "Force",
+    "ForceGP",
     "Octavos",
     625
    ],
@@ -76973,10 +76973,10 @@
     "b": [
      [
       [
-       "Force",
+       "ForceGP",
        "AGUSTÍN51K"
       ],
-      "Force",
+      "ForceGP",
       ""
      ],
      [
@@ -77010,10 +77010,10 @@
     "b": [
      [
       [
-       "Force",
+       "ForceGP",
        "Saiko"
       ],
-      "Force",
+      "ForceGP",
       ""
      ],
      [
@@ -77032,7 +77032,7 @@
      [
       [
        "Makmah",
-       "Force"
+       "ForceGP"
       ],
       "Makmah",
       "ganador según #veredictos"
@@ -77049,7 +77049,7 @@
     7500
    ],
    [
-    "Force",
+    "ForceGP",
     "Subcampeón",
     5000
    ],
@@ -82450,7 +82450,7 @@
      [
       [
        "Campoy",
-       "Force🇲🇽"
+       "ForceGP"
       ],
       "Campoy",
       ""
@@ -82629,7 +82629,7 @@
     2500
    ],
    [
-    "Force🇲🇽",
+    "ForceGP",
     "Octavos",
     1250
    ],
@@ -84550,10 +84550,10 @@
      ],
      [
       [
-       "Force 🇲🇽",
+       "ForceGP",
        "Garzxi 🇲🇽"
       ],
-      "Force 🇲🇽",
+      "ForceGP",
       ""
      ],
      [
@@ -84579,10 +84579,10 @@
     "b": [
      [
       [
-       "Force 🇲🇽",
+       "ForceGP",
        "Monet"
       ],
-      "Force 🇲🇽",
+      "ForceGP",
       ""
      ],
      [
@@ -84613,10 +84613,10 @@
     "b": [
      [
       [
-       "Force 🇲🇽",
+       "ForceGP",
        "Shaggy 🇵🇷"
       ],
-      "Force 🇲🇽",
+      "ForceGP",
       ""
      ]
     ],
@@ -84626,7 +84626,7 @@
   "sv": "UFLUC",
   "tabla": [
    [
-    "Force 🇲🇽",
+    "ForceGP",
     "Campeón",
     7500
    ],
@@ -85627,7 +85627,7 @@
      [
       [
        "Dios",
-       "Force🇲🇽"
+       "ForceGP"
       ],
       "Dios",
       ""
@@ -85730,7 +85730,7 @@
     3000
    ],
    [
-    "Force🇲🇽",
+    "ForceGP",
     "Cuartos",
     2000
    ],
@@ -89303,10 +89303,10 @@
      ],
      [
       [
-       "Asuann 🇨🇱",
+       "Assuan",
        "Makmah"
       ],
-      "Asuann 🇨🇱",
+      "Assuan",
       "Revivido: Makmah 🇻🇪"
      ],
      [
@@ -89349,7 +89349,7 @@
      [
       [
        "Jobaking",
-       "Asuann 🇨🇱"
+       "Assuan"
       ],
       "Jobaking",
       ""
@@ -89404,7 +89404,7 @@
      [
       [
        "Panchok",
-       "JOBA XD"
+       "Jobaking"
       ],
       "Panchok",
       ""
@@ -89421,7 +89421,7 @@
     10000
    ],
    [
-    "JOBA XD",
+    "Jobaking",
     "Subcampeón",
     7500
    ],
@@ -89436,7 +89436,7 @@
     4500
    ],
    [
-    "Asuann 🇨🇱",
+    "Assuan",
     "Cuartos",
     2500
    ],
@@ -89457,11 +89457,6 @@
    ],
    [
     "Agus",
-    "Octavos",
-    1250
-   ],
-   [
-    "Assuan",
     "Octavos",
     1250
    ],

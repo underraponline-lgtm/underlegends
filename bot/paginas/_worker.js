@@ -248,6 +248,7 @@ const AVISOS = {
   // 🎙️ «Listo» en un evento sin grabar (26/12/2026). ⚠️ `sin-grabar-ciclo` NO va acá: es del ciclo y del grabador
   '/api/avisos/dueno/sin-grabar': 'POST',
   // 🔎 los probadores de la página (26/12/2026): lo de cada uno con su sesión, y el área del Dashboard. Ver bot/probadores.js
+  '/api/avisos/muro-voto': 'POST',
   '/api/avisos/probador': 'POST', '/api/avisos/dueno/probadores': 'POST',
   // 🎟️ el sorteo del premium para el Dashboard (12/11/2026): quién entró, los anteriores y volver a sortear
   '/api/avisos/dueno/sorteo': 'POST',
@@ -1317,6 +1318,18 @@ export default {
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';
       const r = await fetch(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
+    // 🙋 ANOTARSE A UN EVENTO (27/12/2026, bot/anotarse.js): lo tuyo, anotarte y bajarte. Con la sesión: NUNCA por el borde.
+    // Apagado hasta la página nueva: contesta `on: 0`
+    if (url.pathname === '/api/anotarse' || url.pathname === '/api/anotarse/anotar' || url.pathname === '/api/anotarse/bajar') {
+      const post = url.pathname !== '/api/anotarse';
+      if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 

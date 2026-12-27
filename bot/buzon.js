@@ -114,6 +114,8 @@ export const TIPOS = {
   nostalgia: ['Ver la batalla', '📼'],
   // 💼 te aceptaron en un servidor al que te postulaste (bot/postulaciones.js): «Elegir dónde tomo el rol»
   postula: ['Elegir dónde tomo el rol', '🙋'],
+  // 📋 lo que te queda de la Directiva, los lunes (bot/directiva.js)
+  tareas: ['Mis tareas', '📋'],
   // 🐣 «¿cómo te fue?» después de tu primer evento de nuevos (bot/nuevos.js `pedirOpinion()`): tres botones
   nuevofb: ['Tu evento', '🐣'],
   // 🌐 una pregunta de ULAYA al Staff de la página (bot/staff_web.js): los dos nombres y «No sé»

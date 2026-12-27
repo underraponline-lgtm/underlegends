@@ -96,6 +96,10 @@ import * as SGR from './sin_grabar.js';
 import * as SM from './staff_mes.js';
 // 🔎 los probadores de la página (26/12/2026): vacío y cerrado de fábrica. bot/probadores.js
 import * as PB from './probadores.js';
+// 👍⭐ el me gusta de los comentarios y nominar una publicación (27/12/2026). bot/muro_votos.js
+import * as MV from './muro_votos.js';
+// 🙋 anotarse a un evento desde la página (27/12/2026). Apagado de fábrica. bot/anotarse.js
+import * as AW from './anotarse.js';
 // 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
 import * as LZ from './lanzar.js';
 // 📈 los números de las seis redes, en el Dashboard (26/12/2026). bot/redes_panel.js
@@ -213,7 +217,7 @@ const RUTA_TABLAS = {
   // ⚡ 26/12/2026: las filas iban del 62 al 96 % del tope. Estas copias no vencen por tiempo sino por escritura: la primera
   // que cambia algo en su tabla las tira, así que nadie ve nada viejo (votar, anotarse, felicitar o poner un precio se ve
   // en el pedido siguiente). Ver `avisosTodos()`, `veredictosUltimos()`, `subsCuenta()`, `aplAvisables()` y `clavesTemp()`
-  '/precios': ['precios'], '/aplausos': ['aplausos'], avisos: ['avisos'], veredictos: ['veredictos'], subs: ['subs'],
+  '/precios': ['precios'], '/aplausos': ['aplausos', 'pub_estrella'], avisos: ['avisos'], veredictos: ['veredictos'], subs: ['subs'],
   apl_avisar: ['aplausos', 'aplaudidas'], claves_temp: ['jugo_temp'], mic_pista: ['mic_pista'],
   // ⏰ las preguntas de la hora que siguen abiertas (bot/hora.js)
   hora_ped: ['hora_ped'],
@@ -4564,6 +4568,7 @@ const RUTAS = {
   // 🎙️ los eventos sin grabar (el ciclo y el grabador, con su clave), y «Listo» desde el Dashboard. Ver bot/sin_grabar.js
   '/avisos/sin-grabar-ciclo': 'POST', '/avisos/dueno/sin-grabar': 'POST',
   // 🔎 los probadores: lo que toca cada uno, con su sesión, y el área del Dashboard (Dlx y los admins). Ver bot/probadores.js
+  '/avisos/muro-voto': 'POST',
   '/avisos/probador': 'POST', '/avisos/dueno/probadores': 'POST',
   // 🐣 el Evento de Nuevos (28/11/2026), con la clave del ciclo: dónde está el panel (y publicarlo una vez, ver
   // `herramientas/evento_nuevos_panel.py`) y quiénes se anotaron, para el Dashboard. Ver bot/nuevos.js
@@ -9761,6 +9766,7 @@ export async function rutaAvisos(req, env, ruta) {
       method: 'POST', body: JSON.stringify({ i: d.i, no: d.no, por: q.id }), headers: { 'content-type': 'application/json' },
     });
   }
+  if (ruta === '/avisos/muro-voto') return MV.ruta(req, env, quienPide, validarAplauso);
   if (ruta === '/avisos/probador') return PB.ruta(req, env, quienPide);
   if (ruta === '/avisos/dueno/probadores') return PB.rutaDueno(req, env, quienPide, rolesPanel);
   // 🧊 y «Ya le escribí»: quien ve la lista (`reportes`, como en el panel). Sólo lo anota: no le manda nada a nadie
@@ -11462,6 +11468,8 @@ export class Avisos {
       SM.tablas(this.sql);
       // 🔎 Y LOS PROBADORES DE LA PÁGINA (26/12/2026): quiénes son, sus tareas y lo que escribieron. Ver bot/probadores.js
       PB.tablas(this.sql);
+      MV.tablas(this.sql);
+      AW.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
       // 📈 los seguidores y las vistas de cada red, un número por día. Ver bot/redes_panel.js
@@ -13050,6 +13058,8 @@ export class Avisos {
       if (ruta === '/dueno-viendo') return json(this.duenoViendo(d));
       if (ruta === '/dueno-caso') return json(this.duenoCaso(d));
       if (ruta === '/dueno-vuelve') return json(this.avisoVuelve(d));
+      if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
+      if (ruta === '/muro-voto') return json(MV.votar(this, d));
       if (ruta === '/probador') return json(PB.responder(this, d));
       if (ruta === '/dueno-probadores') return json(PB.dueno(this, d, Date.now(), DUENO));
       if (ruta === '/dueno-frenado') return json(FRE.escribi(this, d, this.nombrePor(d && d.por), Date.now()));
@@ -13118,7 +13128,7 @@ export class Avisos {
       if (ruta === '/drop-chat-aparece') return json(await DCH.aparecer(this, d, Date.now()));
       if (ruta === '/drop-chat-reclama') return json(await DCH.reclamar(this, d, Date.now()));
       if (ruta === '/salas-vuelta') return json({ ok: true, n: await SA.vuelta(this, Date.now()), cuenta: await CA.vuelta(this, Date.now()),
-        drops: await DCH.vuelta(this, Date.now()), lunes: await DIR.lunes(this, Date.now()),
+        drops: await DCH.vuelta(this, Date.now()), lunes: await DIR.lunes(this, Date.now()), tareas: DIR.recordar(this, Date.now()),
         sorpresa: await STD.anunciarSorpresa(this, DIN.CANAL, DIN.ABRIR.desde, Date.now()),
         encuestas: (await STD.aBandejaEncuestas(this, Date.now())).puestas });
       if (ruta === '/nuevos-reprogramar') return json(await NU.reprogramar(this, d, Date.now()));
@@ -13345,12 +13355,15 @@ export class Avisos {
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);
-          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q) }));
+          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q),
+            nueva: PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) }) }));
         }
         const r = d.cobrar === 'dia' ? this.cobrarDia(q) : this.rachaDe(q);
         // 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
         // 🔎 `prob`: tu tarea de probador, y nada si no lo eres (bot/probadores.js)
-        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q) }));
+        // 🚪 `nueva`: si le toca la versión aparte de la página, y nada si no (bot/probadores.js, `veNueva()`)
+        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q),
+          nueva: PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) }) }));
       }
       // 🔗 lo del Pase para los roles vinculados (worker.js, `cuentaRol()`): sólo el nivel
       if (ruta === '/rol-datos') return json(this.rolDatos(d));
@@ -13945,6 +13958,8 @@ export class Avisos {
       this.sql.exec('DELETE FROM acciones WHERE dia < ?', corteUso);
       PAS.limpiar(this, corteUso);
       PB.limpiar(this, ahora);
+      MV.limpiar(this, COMENT_DIAS, ahora);
+      AW.limpiar(this, ahora);
       // 👀 y lo de quién está en la página: el último aviso de cada pestaña, un día; por día, como el uso; `horas` no trae a nadie y se queda
       this.sql.exec('DELETE FROM aqui WHERE t < ?', ahora - DIA_MS);
       this.sql.exec('DELETE FROM aqui_dia WHERE dia < ?', corteUso);
@@ -15245,7 +15260,9 @@ export class Avisos {
       for (const { c, msgs } of rs) {
         AN.apuntarLeidas(this.inscLeidas, c.sv, msgs, lista.filter((x) => x.sv === c.sv).length, ahora);
         for (const m of msgs || []) {
-          if (m.author && m.author.bot) continue;
+          // 🙋 la que puso nuestro bot por alguien que se anotó desde la página es de esa persona, no del bot (bot/anotarse.js)
+          const deQuien = AW.autorDe(m);
+          if (m.author && m.author.bot && !deQuien) continue;
           const pub = Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z');
           const ed = m.edited_timestamp ? Date.parse(String(m.edited_timestamp).slice(0, 19) + 'Z') : pub;
           if (Number.isNaN(pub) || ahora - pub > INSC_GUARDA) continue;
@@ -15267,13 +15284,13 @@ export class Avisos {
             try { this.anotarEstado(m, c, ahora); } catch (e) { /* sigue */ }
           }
           // 🗑️ quien pidió salir: lo que escribe no se guarda
-          if (this.esBaja(m.author && m.author.id)) { recordar(); continue; }
+          if (this.esBaja(deQuien)) { recordar(); continue; }
           this.inscSuave = true;
           try {
             this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) ' +
               'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
               'texto = excluded.texto', m.id, c.id, c.nombre || '', c.sv || '',
-            (m.author && m.author.id) || '', (m.author && m.author.username) || '', pub,
+            deQuien, (m.author && !m.author.bot && m.author.username) || '', pub,
             Math.max(pub, ed || 0), texto);
           } finally { this.inscSuave = false; }
           this.rutaOlvidar('insc:' + (c.sv || ''));
@@ -18340,6 +18357,8 @@ export class Avisos {
     try { SL.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { SM.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { PB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20606,6 +20625,8 @@ export class Avisos {
       ...SM.TABLAS_QUIEN,
       // 🔎 y sus tareas de probador
       ...PB.TABLAS_QUIEN,
+      ...MV.TABLAS_QUIEN,
+      ...AW.TABLAS_QUIEN,
       // 🚀 y quién lanzó cada video a las redes
       ...LZ.TABLAS_QUIEN];
     const movidas = {}, fallas = [];
@@ -20834,7 +20855,7 @@ export class Avisos {
       'ORDER BY t LIMIT 3000', desde).toArray()) {
       (por[r.pub] = por[r.pub] || []).push([r.id, r.k, r.n, r.tx, r.resp, r.t]);
     }
-    return { t: Date.now(), por };
+    return { t: Date.now(), por, g: MV.gustas(this) };   // 👍 `g`: cuántos gustan de cada comentario
   }
 
   /**
@@ -21680,7 +21701,8 @@ export class Avisos {
     for (const r of this.sql.exec('SELECT id, e, COUNT(*) AS n FROM aplausos WHERE e != ? GROUP BY id, e', REACCION_BASE).toArray()) {
       (e[r.id] = e[r.id] || {})[r.e] = r.n;
     }
-    return { t: Date.now(), n, e };
+    // ⭐ `es`: cuántas veces la nominaron a los MES AWARDS (bot/muro_votos.js); sin ninguna, no viaja
+    return { t: Date.now(), n, e, es: MV.estrellas(this) };
   }
 
   /**

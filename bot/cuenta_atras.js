@@ -9,8 +9,8 @@
 // Hasta el 14/12 nadie lo cambiaba: decía «32» desde por lo menos el 27/11.
 
 export const CANAL = '1504107096159817919';
-//: el fin de la T1: 31/12 a la medianoche ET (comun/temporada.py, FECHAS['t1']). La prueba revienta si se separan
-export const FIN = Date.parse('2027-01-01T05:00:00Z');
+//: el fin de la T1: domingo 3/1 a la medianoche ET (comun/temporada.py, FECHAS['t1']). La prueba revienta si se separan
+export const FIN = Date.parse('2027-01-04T05:00:00Z');
 const PRE = '〢⏰〉';
 
 /** El nombre que le toca al canal en `ahora`. Pura. */

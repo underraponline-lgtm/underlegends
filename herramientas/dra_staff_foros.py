@@ -256,7 +256,7 @@ FOROS = {
                       'cambia después se responde al mensaje viejo, no se borra.'},
             {'clave': 'temporadas', 'titulo': 'TEMPORADAS', 'icono': 'trofeo', 'tags': ['Liga Global'],
              'texto': '**Cada temporada de la Liga Global**: fechas, campeones, la gala y lo que cambió. La T1 va del '
-                      '22/09 al 31/12/2026; los rankings, en https://underlegends.pages.dev/freestyle-rap'},
+                      '22/09/2026 al 3/1/2027; los rankings, en https://underlegends.pages.dev/freestyle-rap'},
             {'clave': 'ligas', 'titulo': 'LIGAS', 'icono': 'estrella', 'tags': ['Ligas'],
              'texto': '**Las ligas**: reglamento, temporadas, campeones y sistemas de ascenso. Una liga por mensaje.'},
             {'clave': 'grabados', 'titulo': 'EVENTOS GRABADOS', 'icono': 'video', 'tags': ['Eventos'],
