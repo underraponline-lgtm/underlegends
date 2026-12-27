@@ -104,6 +104,14 @@ los estilos, y **cada parte se elige suelta**: las formas `tela` y `etiqueta`, e
 nombre le falta una, va condensado), la placa `pleno` (de lado a lado), la piel `parche`, la pieza `hola` y el nombre de costado (`v`).
 Si una forma no deja lugar para el nombre de costado, `acomodar()` lo acuesta.
 
+## La crítica del remake (27/12/2026)
+
+- **La crew primero** en ocho de las quince: Portada, Entrada, Mural, Con los compañeros, El número manda y las tres del remake.
+- **Las cifras no van siempre en la fila de abajo**: siete plantillas las llevan en columna, de a dos, de a tres o a lo ancho.
+- **Con colores claros no hay velo borroso** (`esClara()`, `Papel()`): lavaba la foto y se veía como neblina. Va una placa de papel cortado.
+- `acomodar()` no encuentra lugar en 2 de las 225 combinaciones de plantilla y forma (Mural en diagonal y Con los compañeros en escudo):
+  el editor lo dice y marca la pieza cortada.
+
 ## Al publicar
 
 1. `comun/logo_crew.py` está en la huella de las cuatro cartas: medir viejo contra nuevo y resellar antes, con
@@ -114,7 +122,7 @@ Si una forma no deja lugar para el nombre de costado, `acomodar()` lo acuesta.
 ## Las seis cifras y los estilos de juego (27/12/2026)
 
 - **Las seis de la Temporada van siempre** (`SEIS`): PTS, EVT, POD, MIS, RCH y MW, con las mismas siglas, orden y formato que
-  `01_Temporada/normal_v3.py` (lo compara la prueba). El Líder elige dónde y en qué forma: en fila, en columna, de a dos o de a tres.
+  `01_Temporada/normal_v3.py` (lo compara la prueba). El Líder elige dónde y en qué forma: en fila, en columna, de a dos, de a tres o de a tres a lo ancho (`doble`).
   Si una forma de tarjeta se angosta abajo, `acomodar()` las pasa de a tres o de a dos.
 - **Los estilos de juego** salen por el borde derecho, a las mismas alturas y del mismo tamaño que en la Temporada (`EST_X`, `EST_Y`,
   `EST_LADO`, atados a `comun/estilos_juego.py` por la prueba). Son de cada rapero: el Líder no los mueve ni los saca, y quien no

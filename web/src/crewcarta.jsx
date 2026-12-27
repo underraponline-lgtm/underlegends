@@ -135,15 +135,23 @@ const LAMAS = 141;
 /** Las lamas de la cortina, que pasan por encima del logo: así se ve pintado en ella. */
 const Lamas = ({ id }) => <><defs><linearGradient id={id + 'lg'} x1="0" y1="0" x2="0" y2="1">{[[0, '#000', 0.6], [0.09, '#000', 0.6], [0.1, '#fff', 0.3], [0.2, '#fff', 0.12], [0.5, '#000', 0], [1, '#000', 0.36]].map(([o, k, a], i) => <stop key={i} offset={o} stopColor={k} stopOpacity={a} />)}</linearGradient></defs>
   {Array.from({ length: 6 }, (_, i) => <rect key={i} y={i * (LAMAS / 6)} width={C.ANCHO} height={LAMAS / 6} fill={'url(#' + id + 'lg)'} />)}</>;
+/** Con colores claros, el velo borroso detrás de la letra se veía como neblina: va una placa de papel, de borde cortado. Las que
+ *  se tocan quedan en una sola; las de abajo, de lado a lado hasta el pie. */
+const esClara = (c) => C.luz(c.a) > 0.4;
+function Papel({ c, id, letras }) {
+  const abajo = letras.filter((r) => r.y > C.ALTO * 0.5), y0 = Math.min(C.ALTO, ...abajo.map((r) => r.y - 4)), ancha = abajo.some((r) => r.w > 200);
+  const cajas = ancha ? letras.filter((r) => !abajo.includes(r)).concat([{ x: -12, y: y0, w: C.ANCHO + 24, h: C.ALTO - y0 + 12 }]) : letras;
+  return <><clipPath id={id + 'pp'}>{cajas.map((r, i) => <path key={i} d={roto({ x: r.x - 2, y: r.y - 1, w: r.w + 4, h: r.h + 2 })} />)}</clipPath><g clipPath={'url(#' + id + 'pp)'}><Fondo c={c} id={id + 'p'} /></g></>;
+}
 /** La escena: la foto de fondo, con el color de la tarjeta encima como un velo (`VELOS`). Sin foto, sólo el color. */
 function Escena({ c, id, foto, letras }) {
   const url = c.escena !== 'ninguna' && foto ? foto(c.escena) : '';
   if (!url) return <Fondo c={c} id={id} />;
   // la foto es apaisada y la tarjeta no: se ve la parte que dice `ESCENAS`
-  return <><image href={url} width={C.ANCHO} height={C.ALTO} preserveAspectRatio={(C.ESCENAS[c.escena][1] < 0.4 ? 'xMin' : C.ESCENAS[c.escena][1] > 0.6 ? 'xMax' : 'xMid') + 'YMid slice'} /><g opacity={C.ASOMA[c.velo]}><Fondo c={c} id={id} /></g>
+  return <><image href={url} width={C.ANCHO} height={C.ALTO} preserveAspectRatio={(C.ESCENAS[c.escena][1] < 0.4 ? 'xMin' : C.ESCENAS[c.escena][1] > 0.6 ? 'xMax' : 'xMid') + 'YMid slice'} /><g opacity={esClara(c) ? 0.1 : C.ASOMA[c.velo]}><Fondo c={c} id={id} /></g>{esClara(c) ? <Papel c={c} id={id + 'e'} letras={letras} /> : <>
     <filter id={id + 'vb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
     <mask id={id + 'vm'} maskUnits="userSpaceOnUse" x="0" y="0" width={C.ANCHO} height={C.ALTO}><g filter={'url(#' + id + 'vb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill="#fff" />)}</g></mask>
-    <g mask={'url(#' + id + 'vm)'}><g opacity={1 - (1 - C.VELOS[c.velo]) / (1 - C.ASOMA[c.velo])}><Fondo c={c} id={id + 'x'} /></g></g></>;
+    <g mask={'url(#' + id + 'vm)'}><g opacity={1 - (1 - C.VELOS[c.velo]) / (1 - C.ASOMA[c.velo])}><Fondo c={c} id={id + 'x'} /></g></g></>}</>;
 }
 /** Los pliegues de la tela: van encima de todo, porque lo que lleva está cosido a ella. */
 function Tela({ c, id }) {
@@ -310,7 +318,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
       <Texto r={{ ...b, y: b.y + b.h * 0.14, h: b.h * 0.26 }} lado={lad} txt={que} col={r.ac} alto={0.7} peso={800} /><Nombre r={{ ...b, y: b.y + b.h * 0.38, h: b.h * 0.5 }} lado={lad} txt={(f.n || k).toUpperCase()} col={r.col} letra="condensada" alto={0.9} /></>;
   };
   const dentro = (q, r, p) => {
-    const { col: tx, ac } = r, plana = c.letra === 'sello' ? 'gruesa' : c.letra === 'marcador' ? 'condensada' : c.letra, som = p.piel && p.piel !== 'suelta' ? (tx === '#030304' ? '#b9b9b4' : '#030304') : undefined;
+    const { col: tx, ac } = r, plana = c.letra === 'sello' ? 'gruesa' : c.letra === 'marcador' ? 'condensada' : c.letra, som = p.piel && p.piel !== 'suelta' ? (tx === '#030304' ? '#b9b9b4' : '#030304') : C.luz(tx.slice(1)) < 0.2 ? (tx === ac ? '#b9b9b4' : ac) : undefined; // letra oscura: la sombra no puede ser negra
     if (q === 'ovr') {
       // el número de la Temporada, nunca más chico que ahí (57 px): si con esa letra no llega, va condensado
       const n = yo.ovr ? String(yo.ovr) : '—', cabe = (l) => Math.min(r.h * 0.74, (r.w - 8) / (n.length * tipo(l)[1])), l = cabe(plana) < 57 ? 'condensada' : plana;
@@ -356,7 +364,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
       })}</>;
     }
     // las cifras: la que no tiene dato no deja un hueco, las demás se reparten el lugar
-    const van = q === 'suyas' ? sus : cifras, blo = c[q], rotulo = (k) => C.rotulo(c, q, k), cs = blo.cuales.filter((k) => van[k]), cols = blo.forma === 'fila' ? cs.length : blo.forma === 'columna' ? 1 : blo.forma === 'tres' ? 3 : 2, fil = Math.ceil(cs.length / cols);
+    const van = q === 'suyas' ? sus : cifras, blo = c[q], rotulo = (k) => C.rotulo(c, q, k), cs = blo.cuales.filter((k) => van[k]), cols = blo.forma === 'fila' ? cs.length : blo.forma === 'columna' ? 1 : blo.forma === 'tres' || blo.forma === 'doble' ? 3 : 2, fil = Math.ceil(cs.length / cols);
     if (!cs.length) return null;
     // todas del mismo tamaño: el de la que menos entra
     const cl = ['condensada', 'sombra', 'doble', 'llena', 'marcador', 'angosta', 'ancha'].includes(c.letra) ? (c.letra === 'ancha' || c.letra === 'angosta' ? c.letra : 'condensada') : 'gruesa';
@@ -387,7 +395,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
       <g clipPath={'url(#' + id + 's)'}>
         <Escena c={c} id={id} foto={foto} letras={letras} /><Textura c={c} id={id} />
         {L.t === 'fondo' ? logo : null}
-        {F.t === 'fondo' ? <>{retrato}<filter id={id + 'wb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter><linearGradient id={id + 'wg'} gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="370"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={id + 'wm'} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height={C.ALTO}><g filter={'url(#' + id + 'wb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill={'url(#' + id + 'wg)'} />)}</g></mask>
+        {F.t === 'fondo' ? esClara(c) ? <>{retrato}<Papel c={c} id={id + 'f'} letras={letras} /></> : <>{retrato}<filter id={id + 'wb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter><linearGradient id={id + 'wg'} gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="370"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={id + 'wm'} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height={C.ALTO}><g filter={'url(#' + id + 'wb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill={'url(#' + id + 'wg)'} />)}</g></mask>
           <g mask={'url(#' + id + 'wm)'}><g opacity={C.VELO_FOTO}><Fondo c={c} id={id + 'w'} /></g></g></> : null}
         {quieta ? null : <Efecto c={c} id={id} logo={rl} />}
         {L.t === 'fondo' ? null : logo}{c.fondo === 'persiana' && c.escena === 'ninguna' ? <Lamas id={id} /> : null}{piezas}
