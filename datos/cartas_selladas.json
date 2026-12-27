@@ -546,8 +546,8 @@
   },
   "Dobell": {},
   "Dominick": {
-   "competitivo": "422a50a0cbc8:72893c10cc1a",
-   "pais": "bb090c9793a4:75e0efad16ef",
+   "competitivo": "d37f33bb03c4:72893c10cc1a",
+   "pais": "5d97e7e272e6:75e0efad16ef",
    "servidor": "71ef26b98563:1d4557c5a044:5f6472",
    "temporada": "5e035f6ceaa1:fa75d2315209"
   },
@@ -1375,8 +1375,8 @@
   "Magic": {},
   "Mail O": {},
   "Majiztral": {
-   "competitivo": "591466c24c8b:72893c10cc1a",
-   "pais": "239ff3d181cc:75e0efad16ef",
+   "competitivo": "26afba9ac486:72893c10cc1a",
+   "pais": "2c55479c76db:75e0efad16ef",
    "servidor": "bf04b4bd2e3b:1d4557c5a044:26f01b",
    "temporada": "77f75f3f9329:fa75d2315209"
   },
@@ -2533,8 +2533,8 @@
    "servidor": "d78f40189421:9c7b50660d4d:9e75da"
   },
   "hvnzo": {
-   "competitivo": "7238dde92034:72893c10cc1a",
-   "pais": "8e6d184b9a11:75e0efad16ef",
+   "competitivo": "7da29f3226d5:72893c10cc1a",
+   "pais": "c7955bde7466:75e0efad16ef",
    "servidor": "249a689883cb:1d4557c5a044:0deb3e",
    "temporada": "4e530720587b:fa75d2315209"
   },
@@ -2688,5 +2688,5 @@
    "servidor": "7f8885a35a6d:9c7b50660d4d:71cf5a"
   }
  },
- "cuando": "2026-12-27T23:26:30+00:00"
+ "cuando": "2026-12-27T23:39:45+00:00"
 }
