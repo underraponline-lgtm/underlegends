@@ -1903,6 +1903,11 @@
    ]
   },
   "temporada": {
+   "⚡ MARATONISTA": [
+    "⚡ MARATONISTA",
+    "t1",
+    1798351124104
+   ],
    "🎖️ CURTIDO": [
     "🎖️ CURTIDO",
     "t1",
@@ -3249,6 +3254,30 @@
     "🧳 VIAJERO",
     "t1",
     1793029252929
+   ]
+  }
+ },
+ "bufon": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798351124104
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1798351124104
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1798351124104
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798351124104
    ]
   }
  },
@@ -14872,6 +14901,11 @@
     "t1",
     1794260565889
    ],
+   "🐦‍🔥 FÉNIX": [
+    "🐦‍🔥 FÉNIX",
+    "t1",
+    1798351124104
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x13",
     "t1",
@@ -21134,7 +21168,19 @@
   }
  },
  "salmon": {
+  "pais": {
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1798351124104
+   ]
+  },
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1798351124104
+   ],
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
     "t1",

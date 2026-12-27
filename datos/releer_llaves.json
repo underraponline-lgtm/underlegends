@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 993
+   "vistas": 994
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,7 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1620
+   "vistas": 1621
   },
   "1577773239134851184": {
    "canal": "1558623675224293536",
@@ -74,7 +74,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 315
+   "vistas": 316
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -101,7 +101,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 851
+   "vistas": 852
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -128,7 +128,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 858
+   "vistas": 859
   },
   "1579884522021986358": {
    "canal": "1558623675224293536",
@@ -156,7 +156,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 315
+   "vistas": 316
   },
   "1580305760888291349": {
    "canal": "1558623675224293536",
@@ -184,7 +184,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 315
+   "vistas": 316
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
@@ -236,7 +236,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 315
+   "vistas": 316
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -263,53 +263,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 419
-  },
-  "1586544222113112256": {
-   "canal": "1222379620494741604",
-   "desde": "2026-12-27T05:31:43+00:00",
-   "evento": "ESPECIAL NAVIDEÑO 2026",
-   "fecha": "26/12",
-   "pares": [
-    [
-     "29",
-     "soulb"
-    ],
-    [
-     "aby",
-     "inhuman",
-     "kaizz",
-     "mco"
-    ],
-    [
-     "ariaxer",
-     "gus"
-    ],
-    [
-     "bna",
-     "mco",
-     "salmon"
-    ],
-    [
-     "bufon",
-     "matador"
-    ],
-    [
-     "darnbless",
-     "kaotiko"
-    ],
-    [
-     "erikdaniel",
-     "lizeninn"
-    ],
-    [
-     "julda",
-     "og"
-    ]
-   ],
-   "ronda": "OCTAVOS",
-   "sv": "CH",
-   "vistas": 1
+   "vistas": 420
   }
  }
 }

@@ -2282,6 +2282,19 @@
   [846, "26/12", "FFA", "cuartos", "Deuxs", "Keider", "Deuxs", "Keider"],
   [846, "26/12", "FFA", "semifinales", "EIDP", "Soulb", "EIDP", "Soulb"],
   [846, "26/12", "FFA", "semifinales", "Lalox", "Deuxs", "Lalox", "Deuxs"],
-  [846, "26/12", "FFA", "final", "EIDP", "Lalox", "EIDP", "Lalox"]
+  [846, "26/12", "FFA", "final", "EIDP", "Lalox", "EIDP", "Lalox"],
+  [847, "26/12", "CH", "octavos", "Gus", "Ariaxer", "Gus", "Ariaxer"],
+  [847, "26/12", "CH", "octavos", "OG", "Julda", "OG", "Julda"],
+  [847, "26/12", "CH", "octavos", "Lizeninn", "Erik", "Lizeninn", "Erik"],
+  [847, "26/12", "CH", "octavos", "KAOTIKO 🇪🇸", "DarnBless", "KAOTIKO 🇪🇸", "DarnBless"],
+  [847, "26/12", "CH", "octavos", "BUFON 🇦🇷", "MATADOR 🇨🇴", "BUFON 🇦🇷", "MATADOR 🇨🇴"],
+  [847, "26/12", "CH", "octavos", "Soulb", "29 🇦🇷", "Soulb", "29 🇦🇷"],
+  [847, "26/12", "CH", "cuartos", "MCO", "OG", "MCO", "OG"],
+  [847, "26/12", "CH", "cuartos", "Salmón", "Lizeninn", "Salmón", "Lizeninn"],
+  [847, "26/12", "CH", "cuartos", "KAOTIKO 🇪🇸", "Soulb", "KAOTIKO 🇪🇸", "Soulb"],
+  [847, "26/12", "CH", "cuartos", "BUFON 🇦🇷", "Gus", "BUFON 🇦🇷", "Gus"],
+  [847, "26/12", "CH", "semifinales", "MCO", "KAOTIKO 🇪🇸", "MCO", "KAOTIKO 🇪🇸"],
+  [847, "26/12", "CH", "semifinales", "BUFON 🇦🇷", "Salmón", "BUFON 🇦🇷", "Salmón"],
+  [847, "26/12", "CH", "final", "BUFON 🇦🇷", "MCO", "BUFON 🇦🇷", "MCO"]
  ]
 }

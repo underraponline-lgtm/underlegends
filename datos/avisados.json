@@ -86287,5 +86287,291 @@
    ]
   ],
   "v": 2
+ },
+ "847": {
+  "antes": {
+   "Aby": [
+    210,
+    391,
+    false
+   ],
+   "Ariaxer": [
+    72,
+    88,
+    false
+   ],
+   "BNA": [
+    321,
+    69,
+    true
+   ],
+   "DarnBless": [
+    77,
+    94,
+    false
+   ],
+   "Erik": [
+    130,
+    177,
+    false
+   ],
+   "Gus": [
+    84,
+    106,
+    false
+   ],
+   "Inhuman": [
+    181,
+    306,
+    false
+   ],
+   "Julda": [
+    66,
+    79,
+    false
+   ],
+   "Kaizz": [
+    391,
+    232,
+    true
+   ],
+   "Lizeninn": [
+    13,
+    13,
+    false
+   ],
+   "MCO": [
+    4,
+    4,
+    false
+   ],
+   "OG": [
+    10,
+    10,
+    false
+   ],
+   "Salmón": [
+    477,
+    363,
+    true
+   ],
+   "Soulb": [
+    22,
+    22,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Gus",
+    "Ariaxer",
+    "Gus"
+   ],
+   [
+    "OG",
+    "Julda",
+    "OG"
+   ],
+   [
+    "Lizeninn",
+    "Erik",
+    "Lizeninn"
+   ],
+   [
+    "KAOTIKO 🇪🇸",
+    "DarnBless",
+    "KAOTIKO 🇪🇸"
+   ],
+   [
+    "BUFON 🇦🇷",
+    "MATADOR 🇨🇴",
+    "BUFON 🇦🇷"
+   ],
+   [
+    "Salmón",
+    "MCO",
+    "Salmón"
+   ],
+   [
+    "Salmón",
+    "BNA",
+    "Salmón"
+   ],
+   [
+    "Soulb",
+    "29 🇦🇷",
+    "Soulb"
+   ],
+   [
+    "MCO",
+    "Aby",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "Kaizz",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "Inhuman",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "OG",
+    "MCO"
+   ],
+   [
+    "Salmón",
+    "Lizeninn",
+    "Salmón"
+   ],
+   [
+    "KAOTIKO 🇪🇸",
+    "Soulb",
+    "KAOTIKO 🇪🇸"
+   ],
+   [
+    "BUFON 🇦🇷",
+    "Gus",
+    "BUFON 🇦🇷"
+   ],
+   [
+    "MCO",
+    "KAOTIKO 🇪🇸",
+    "MCO"
+   ],
+   [
+    "BUFON 🇦🇷",
+    "Salmón",
+    "BUFON 🇦🇷"
+   ],
+   [
+    "BUFON 🇦🇷",
+    "MCO",
+    "BUFON 🇦🇷"
+   ]
+  ],
+  "ev_antes": {
+   "Aby": 2,
+   "Ariaxer": 27,
+   "BNA": 20,
+   "DarnBless": 49,
+   "Erik": 6,
+   "Gus": 26,
+   "Inhuman": 2,
+   "Julda": 26,
+   "Kaizz": 5,
+   "Lizeninn": 82,
+   "MCO": 84,
+   "OG": 42,
+   "Salmón": 3,
+   "Soulb": 59
+  },
+  "fecha": "26/12",
+  "noche": true,
+  "nombre": "ESPECIAL NAVIDEÑO 2026",
+  "num": 847,
+  "participantes": 19,
+  "sello": {
+   "BUFON 🇦🇷": ""
+  },
+  "sv": "CH",
+  "t": "2026-12-27T05:48:00Z",
+  "tabla": [
+   [
+    "BUFON 🇦🇷",
+    "Campeón",
+    10000
+   ],
+   [
+    "KAOTIKO 🇪🇸",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Salmón",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "OG",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Lizeninn",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Soulb",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Gus",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Ariaxer",
+    "Octavos",
+    1250
+   ],
+   [
+    "Julda",
+    "Octavos",
+    1250
+   ],
+   [
+    "Erik",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "MATADOR 🇨🇴",
+    "Octavos",
+    1250
+   ],
+   [
+    "BNA",
+    "Octavos",
+    1250
+   ],
+   [
+    "29 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Aby",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kaizz",
+    "Octavos",
+    1250
+   ],
+   [
+    "Inhuman",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

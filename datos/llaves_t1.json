@@ -91295,5 +91295,258 @@
    "min": 113,
    "v": 1
   }
+ },
+ "847": {
+  "dia": "2026-12-26",
+  "escala": "16+",
+  "fecha": "26/12",
+  "links": [
+   "https://discord.com/channels/1074328197400887388/1222379620494741604/1586544222113112256"
+  ],
+  "n": 847,
+  "nombre": "ESPECIAL NAVIDEÑO 2026",
+  "participantes": 19,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Gus",
+       "Ariaxer"
+      ],
+      "Gus",
+      ""
+     ],
+     [
+      [
+       "OG",
+       "Julda"
+      ],
+      "OG",
+      ""
+     ],
+     [
+      [
+       "Lizeninn",
+       "Erik"
+      ],
+      "Lizeninn",
+      ""
+     ],
+     [
+      [
+       "KAOTIKO 🇪🇸",
+       "DarnBless"
+      ],
+      "KAOTIKO 🇪🇸",
+      ""
+     ],
+     [
+      [
+       "BUFON 🇦🇷",
+       "MATADOR 🇨🇴"
+      ],
+      "BUFON 🇦🇷",
+      ""
+     ],
+     [
+      [
+       "Salmón",
+       "MCO",
+       "BNA"
+      ],
+      "Salmón",
+      "triple (3 bandas); Revivido: MCO 🇦🇷"
+     ],
+     [
+      [
+       "Soulb",
+       "29 🇦🇷"
+      ],
+      "Soulb",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Aby",
+       "Kaizz",
+       "Inhuman"
+      ],
+      "MCO",
+      "triple (4 bandas)"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "OG"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "Salmón",
+       "Lizeninn"
+      ],
+      "Salmón",
+      ""
+     ],
+     [
+      [
+       "KAOTIKO 🇪🇸",
+       "Soulb"
+      ],
+      "KAOTIKO 🇪🇸",
+      ""
+     ],
+     [
+      [
+       "BUFON 🇦🇷",
+       "Gus"
+      ],
+      "BUFON 🇦🇷",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "MCO",
+       "KAOTIKO 🇪🇸"
+      ],
+      "MCO",
+      ""
+     ],
+     [
+      [
+       "BUFON 🇦🇷",
+       "Salmón"
+      ],
+      "BUFON 🇦🇷",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "BUFON 🇦🇷",
+       "MCO"
+      ],
+      "BUFON 🇦🇷",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "CH",
+  "tabla": [
+   [
+    "BUFON 🇦🇷",
+    "Campeón",
+    10000
+   ],
+   [
+    "KAOTIKO 🇪🇸",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Salmón",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Gus",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Lizeninn",
+    "Cuartos",
+    2500
+   ],
+   [
+    "OG",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Soulb",
+    "Cuartos",
+    2500
+   ],
+   [
+    "29 🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Aby",
+    "Octavos",
+    1250
+   ],
+   [
+    "Ariaxer",
+    "Octavos",
+    1250
+   ],
+   [
+    "BNA",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Erik",
+    "Octavos",
+    1250
+   ],
+   [
+    "Inhuman",
+    "Octavos",
+    1250
+   ],
+   [
+    "Julda",
+    "Octavos",
+    1250
+   ],
+   [
+    "Kaizz",
+    "Octavos",
+    1250
+   ],
+   [
+    "MATADOR 🇨🇴",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 300,
+   "v": 1
+  }
  }
 }

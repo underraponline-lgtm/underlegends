@@ -556,7 +556,8 @@
   "TRAPMALOY": 6600,
   "Fin": 8000,
   "Miniboy": 850,
-  "Thaniel": 850
+  "Thaniel": 850,
+  "Lizeninn": 1700
  },
  "rachas": {
   "activas": [
@@ -613,12 +614,6 @@
     "racha": 3,
     "maxima": 4,
     "monto": 1800
-   },
-   {
-    "cabeza": "Erik",
-    "racha": 3,
-    "maxima": 3,
-    "monto": 1700
    },
    {
     "cabeza": "Eze",
@@ -868,6 +863,24 @@
      "nombre": "Anything Goes",
      "sv": "FFA",
      "t": "2026-12-20T00:49:05Z"
+    }
+   },
+   {
+    "cabeza": "Erik",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700,
+    "por": [
+     [
+      "Lizeninn",
+      1700
+     ]
+    ],
+    "ev": {
+     "n": 847,
+     "nombre": "ESPECIAL NAVIDEÑO 2026",
+     "sv": "CH",
+     "t": "2026-12-27T00:40:19Z"
     }
    }
   ]
