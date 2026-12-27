@@ -72,19 +72,19 @@
 "temporada"
 ]
 },
+"over": {
+"rg": "SS",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "og": {
 "rg": "A",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"over": {
-"rg": "SS",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -8895,8 +8895,8 @@
 "pichulamc",
 "praiseriza",
 "snow",
-"og",
-"over"
+"over",
+"og"
 ],
 "competitivo": [
 "over",
