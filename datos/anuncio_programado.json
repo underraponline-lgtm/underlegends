@@ -102,10 +102,9 @@
   },
   {
    "id": "cierre-3-enero",
-   "_por": "Dlx, 27/12/2026: «un anuncio compartido, que la temporada se va a expandir… y que antes se van a abrir los beta testers». Pausado hasta que diga que sí al texto",
-   "pausado": true,
-   "desde": "2026-12-27T18:00:00-05:00",
-   "hasta": "2026-12-27T22:00:00-05:00",
+   "_por": "Dlx, 27/12/2026: «sí, prográmalo para una hora estándar y general para todos». 4 PM ET, en las novedades de los cinco",
+   "desde": "2026-12-27T15:50:00-05:00",
+   "hasta": "2026-12-27T21:00:00-05:00",
    "servidores": [
     "DRA",
     "FFA",
