@@ -121,11 +121,13 @@ function ElTag({ ed, datos }) {
 export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente, alCambiar, noManda, pie }) {
   const ed = useCarta(inicial, meritos), [pes, ponPes] = useState('ideas'), [quien, ponQuien] = useState('');
   const { carta } = ed, { v } = datosCrew, de = v.ks.includes(quien) ? quien : liderDe(v) || v.ks[0], datos = { ...datosCrew, de }, hoy = [carta.a, carta.b, carta.texto, carta.acento, carta.cmarco];
-  const vista = useRef(carta);
+  const vista = useRef(carta), mesa = useRef(null), panel = useRef(null);
+  // con las pestañas fijas, la lista nueva empieza desde arriba y no por la mitad de la anterior
+  const abrir = (k) => { ponPes(k); const p = panel.current; if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView({ block: 'start' }); };
   useEffect(() => { if (carta === vista.current || !ed.lista) return; vista.current = carta; if (alCambiar) alCambiar(carta); }, [carta, ed.lista, alCambiar]);
   return (
     <div className="ct">
-      <div className="ct-mesa">
+      <div className="ct-mesa" ref={mesa}>
         <label className="ct-quien">Así le queda a <select value={de} onChange={(e) => ponQuien(e.target.value)}>{v.ks.map((k) => <option key={k} value={k}>{(v.filas.find((f) => f.k === k) || {}).n || k}</option>)}</select></label>
         <Lienzo ed={ed} datos={datos} alTag={() => ponPes('tag')} />
         {gente && gente.faltan ? <p className="ct-gente">{faltaGente(gente)}</p> : null}
@@ -137,8 +139,12 @@ export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente
         {pie}
         <Pieza ed={ed} /><LadoEstilos ed={ed} />
       </div>
-      <div className="ct-panel">
-        <div className="ct-pest">{Object.keys(PESTANAS).map((k) => <button type="button" key={k} aria-pressed={pes === k} onClick={() => ponPes(k)}>{PESTANAS[k]}</button>)}</div>
+      <div className="ct-panel" ref={panel}>
+        {/* 📱 en celular la tarjeta queda más arriba que las opciones: esta va en chico, fija con las pestañas, para ver cómo queda al tocar */}
+        <div className="ct-cab">
+          <button type="button" className="ct-mini" aria-label="Ver la tarjeta en grande" onClick={() => mesa.current && mesa.current.scrollIntoView({ block: 'start' })}><CartaCrew {...datos} carta={carta} quieta /></button>
+          <div className="ct-pest">{Object.keys(PESTANAS).map((k) => <button type="button" key={k} aria-pressed={pes === k} onClick={() => abrir(k)}>{PESTANAS[k]}</button>)}</div>
+        </div>
         {C.avisoDe(carta, pes) ? <p className="ct-nota">{C.avisoDe(carta, pes)}</p> : null}
         {pes === 'ideas' ? <Ideas ed={ed} datos={datos} meritos={meritos} /> : pes === 'plantillas' ? <div className="ct-ops">{Object.keys(C.PLANTILLAS).map((k) => <button type="button" className="ct-op" key={k} aria-pressed={carta.molde === k} onClick={() => ed.plantilla(k, hoy)}><CartaCrew {...datos} carta={C.desdePlantilla(k, hoy)} quieta />{C.PLANTILLAS[k].nombre}</button>)}</div>
           : pes === 'color' ? <Colores ed={ed} datos={datos} /> : pes === 'tag' ? <ElTag ed={ed} datos={datos} /> : <Opciones ed={ed} datos={datos} lista={pes} meritos={meritos} />}
