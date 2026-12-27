@@ -1002,6 +1002,7 @@ export function crewAccion(o, d) {
     // el logo: el que pasó el filtro (`logo_url`, lo pone el objeto) o el escudo armado, que no necesita filtro
     const logo = d.logo_url || (escudoOk(d.escudo) ? conSigla(d.escudo, sigla) : '');
     if (!logo) return mal('logo');
+    if (!d.logo_url && !cartaOn(o) && !EP.esDeAntes(logo)) return mal('escudo_pronto', 409);
     // 🏆 una crew que nace no tiene méritos: los adornos del escudo se los gana después
     const ad = d.logo_url ? '' : EP.adornoCerrado(logo, null);
     if (ad) return mal('adorno', 409, { cual: ad });
@@ -1269,6 +1270,8 @@ export function crewAccion(o, d) {
     if (!puede(rol, 'nombre')) return mal('rol', 403);
     const logo = d.logo_url || (escudoOk(d.escudo) ? conSigla(d.escudo, c.sigla) : '');
     if (!logo) return mal('logo');
+    // 🔌 las piezas nuevas del escudo salen con la tarjeta de crew: apagada, sólo las de siempre
+    if (!d.logo_url && !cartaOn(o) && !EP.esDeAntes(logo)) return mal('escudo_pronto', 409);
     // 🏆 el adorno del escudo tiene que estar ganado
     const ad = d.logo_url ? '' : EP.adornoCerrado(logo, meritosDe(o, c.id));
     if (ad) return mal('adorno', 409, { cual: ad });

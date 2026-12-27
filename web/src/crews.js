@@ -114,8 +114,11 @@ export function crewViva(id) {
   return cs.find((c) => c.id === id) || cs.find((c) => String(c.nombre).toLowerCase() === String(id).toLowerCase()) || null;
 }
 
+/** 🔌 ¿Ya salió lo nuevo de crews? El mismo interruptor de la tarjeta (`tj`, bot/estreno.py): mientras está apagada, la página de siempre no muestra
+ *  «Crews para ti», «Ligas para ti» ni las piezas nuevas del escudo (Dlx, 27/12/2026: «Todo junto el 4»). */
+export const crewsAbiertas = () => !!(E.todas && E.todas.tj);
 /** Lo que se dice de la tarjeta de crew al lado de los tiers: la pide la gente, no el tier. `''` mientras está apagada (`tj`). */
-export const notaTarjeta = () => (E.todas && E.todas.tj ? 'Con 5 miembros verificados, la crew tiene su tarjeta y la diseña su Líder.' : '');
+export const notaTarjeta = () => (crewsAbiertas() ? 'Con 5 miembros verificados, la crew tiene su tarjeta y la diseña su Líder.' : '');
 
 /** La crew y el rol de un perfil, o `null`. */
 export function crewDe(k) {
@@ -244,6 +247,7 @@ export function errorCrew(j) {
     sin_crew: 'No estás en ninguna crew.',
     // 🃏 la tarjeta de crew y los adornos del escudo (bot/crew_carta.js y bot/escudo_piezas.js)
     adorno: 'Ese adorno todavía no lo ganó la crew.',
+    escudo_pronto: 'Esa pieza del escudo todavía no está abierta: elige otra.',
     escudo: 'Ese escudo no vale: que el símbolo se distinga del fondo.',
     carta: 'Esa tarjeta tiene algo que su plantilla no lleva: ármala de nuevo.',
     color: 'Ese color no vale.',
@@ -331,7 +335,7 @@ export function armarCrews(liga, todas, mia, P) {
     // 🔢 «Recomendadas»: las que te aceptan, vivas, con gente que conocés; un empujón a las nuevas que buscan gente
     // 🆕 nueva: fundada hace 14 días o menos (hasta el 15/11/2026 era «tiene plazo de primera semana», que ya no existe)
     const nueva = !c.oficial && !!c.creada && liga.ahora - c.creada <= 14 * DIA_C;
-    const reco = (puede ? 30 : 0) + act * 10 + Math.min(conozco.length, 3) * 12 + Math.min(Math.max(deMiSv, conmigo), 4) * 6 + Math.min(deMiPais, 3) * 4
+    const reco = (puede ? 30 : 0) + act * 10 + Math.min(conozco.length, 3) * 12 + (conmigo ? Math.min(Math.max(deMiSv, conmigo), 4) : Math.min(deMiSv, 3)) * 6 + Math.min(deMiPais, 3) * 4
       + (nueva ? 8 : 0) + Math.min(jugaron, 5) * 2 + tier * 3 + (invitado.has(c.id) ? 100 : 0) - (act === 0 ? 40 : 0) - (llena ? 20 : 0);
     const p = pay.get(c.id) || {};
     // el logo: el que subió el Líder (R2) o, en las de la Liga, el del repo (`logos/crews/`, del payload)

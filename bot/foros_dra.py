@@ -1284,8 +1284,10 @@ def texto_crews_fijo(vivas=None):
         '🔁 Si sales de una crew, esperas %d días para entrar a otra.' % espera_dias(),
         '🏆 **Tiers:** %s. Cada lunes a las 11 AM ET una crew sube, baja o se mantiene con los puntos de Temporada que hizo '
         'su gente esa semana.' % ' · '.join(t[0] for t in CT.TIERS),
-        '🃏 **La tarjeta de crew:** con %d miembros verificados, la diseña el Líder y cada uno la tiene con su foto. Desde **%s** se '
-        'abren más marcos y efectos.' % (CT.GENTE_TARJETA, CT.TIERS[CT.TARJETA][0]),
+        # 🔌 mientras la tarjeta está apagada (`tj`, bot/estreno.py), el mensaje fijado queda como estaba
+        ('🃏 **La tarjeta de crew:** con %d miembros verificados, la diseña el Líder y cada uno la tiene con su foto. Desde **%s** se '
+         'abren más marcos y efectos.' % (CT.GENTE_TARJETA, CT.TIERS[CT.TARJETA][0])) if v.get('tj') else
+        '💎 En **%s** se desbloquea la tarjeta de crew.' % CT.TIERS[CT.TARJETA][0],
         '',
         '-# Cada publicación de este foro es una crew: tócala para ver cómo entrar y cómo va su semana.',
     ])

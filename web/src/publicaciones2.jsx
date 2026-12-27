@@ -14,6 +14,7 @@
 // - El costado con lo más felicitado en barras, como el Ranking.
 // ⚠️ Lo que Dlx decidió de esta página sigue igual: las encuestas no son lo primero (después del primer día, y al final
 // si ya votaste en todas); Felicitar sólo en los logros; las cartas del día juntas; Promos y «A quien sigo».
+import { crewsAbiertas } from './crews.js';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { MESES, hora, horaET, ksDe, limpio, mult, nombreEv, num, siglaDe, utc } from './liga.js';
 import { CrewCirculo, beatDe, escenaDe } from './arriba.jsx';
@@ -199,7 +200,7 @@ function contenido(liga, it, pub) {
     // crew si el muro no lo trae
     const viva = (liga.d.crews || []).find((x) => (x.clave || x.crew) === it.crew);
     c.vis = <span className="pb-crew" style={{ boxShadow: '0 0 0 3px ' + col }}><CrewCirculo c={{ crew: it.nombre, logo: it.logo || (viva && viva.logo) || '' }} cls="pb-crew-c" /></span>;
-    c.txt = <><b>{limpio(it.nombre)}</b> sube a <b style={{ color: col }}>{it.tn}</b>{it.tarjeta ? ' y abre más estilos para su tarjeta de crew' : ''}</>;
+    c.txt = <><b>{limpio(it.nombre)}</b> sube a <b style={{ color: col }}>{it.tn}</b>{it.tarjeta && crewsAbiertas() ? ' y abre más estilos para su tarjeta de crew' : ''}</>;
     c.det = it.pts ? num(it.pts) + ' puntos en la semana' : '';
     c.acc = <a className="pb-a" href={'#/crew/' + encodeURIComponent(it.crew)}>Ver la crew</a>;
   } else if (it.tipo === 'pase') {

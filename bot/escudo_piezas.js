@@ -286,6 +286,20 @@ export function adornoCerrado(cod, m) {
   return e && e.adorno && !abre(ABRE_ADORNO[e.adorno], m) ? e.adorno : '';
 }
 
+/** 🔌 Las piezas que ya estaban antes de la tanda del 26/12/2026. Mientras la tarjeta de crew está apagada (`CARTA_ON` de bot/crews.js) son las
+ *  únicas que se ofrecen y se aceptan: lo nuevo de crews sale todo junto (Dlx, 27/12/2026). Al prenderla, valen todas. */
+export const DE_ANTES = { forma: ['escudo', 'circulo', 'hexagono', 'rombo', 'estandarte', 'octagono', 'redondo', 'biselado'],
+  simb: ['corona', 'micro', 'llama', 'rayo', 'estrella', 'calavera', 'diamante', 'ojo', 'puno', 'alas', 'espadas', 'auriculares', 'vinilo', 'ancla', 'luna', 'sol',
+    'trofeo', 'dado', 'laurel', 'spray', 'sigla'], div: ['liso', 'partido', 'cortado', 'banda', 'franja', 'chevron', 'cuartelado'], borde: BORDES_ANTES };
+/** Las claves que se pueden elegir hoy, por campo: `piezasHoy(false).simb`. */
+export const piezasHoy = (abierto) => (abierto ? { forma: Object.keys(FORMAS), simb: Object.keys(SIMBOLOS), div: Object.keys(DIVISIONES), borde: BORDES } : DE_ANTES);
+/** ¿Este escudo está hecho sólo con las de antes? */
+export function esDeAntes(cod) {
+  const e = leerPiezas(cod);
+  return !!e && !esNuevo(e) && [e.a, e.b, e.c || e.b].every((c) => COLORES.includes(c))
+    && Object.keys(DE_ANTES).every((k) => DE_ANTES[k].includes(e[k] || (k === 'div' ? 'liso' : 'fino')));
+}
+
 /** ¿Se dibuja por el camino nuevo? Un escudo sin extras y con un borde de antes sigue por el de siempre, sin cambiar nada. */
 export const esNuevo = (e) => !BORDES_ANTES.includes(e.borde || 'fino') || extrasDe(e).length > 0;
 
