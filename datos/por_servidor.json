@@ -9273,20 +9273,6 @@
     "racha": "0/0"
    }
   },
-  "KAOTIKO 🇪🇸": {
-   "CH": {
-    "duelos": "2/3",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 43,
-    "pod": 0,
-    "pts": 11812,
-    "racha": "1/1",
-    "tg": {
-     "nuevo": true
-    }
-   }
-  },
   "KARDIOLOGO": {
    "ACAD": {
     "duelos": "",
@@ -12182,7 +12168,7 @@
     "oro": 2,
     "ovr": 50,
     "pod": 4,
-    "pts": 71350,
+    "pts": 72475,
     "racha": "5/5",
     "tg": {
      "dv": true,
@@ -22756,6 +22742,20 @@
     "pod": 0,
     "pts": 3750,
     "racha": "0/0"
+   }
+  },
+  "kaotiko 92": {
+   "CH": {
+    "duelos": "2/3",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 43,
+    "pod": 0,
+    "pts": 11812,
+    "racha": "1/1",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "kardex": {

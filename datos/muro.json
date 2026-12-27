@@ -80,6 +80,15 @@
 "temporada"
 ]
 },
+"lizeninn": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "og": {
 "rg": "A",
 "c": [
@@ -100,15 +109,6 @@
 },
 "six": {
 "rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"lizeninn": {
-"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -3052,14 +3052,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-06T01:04:02Z",
-"quien": [
-"dxg"
-],
-"carta": "competitivo"
-},
 {
 "tipo": "rango",
 "t": "2026-11-06T01:04:02Z",
@@ -6686,6 +6678,18 @@
 "EIDP"
 ],
 "carta": "temporada"
+},
+{
+"tipo": "top10",
+"t": "2026-12-27T06:11:29Z",
+"quien": [
+"Lizeninn"
+],
+"ks": [
+"lizeninn"
+],
+"rk": "temporada",
+"pos": 10
 }
 ],
 "noche_antes": {
@@ -8926,7 +8930,7 @@
 "praiseriza",
 "snow",
 "over",
-"og"
+"lizeninn"
 ],
 "competitivo": [
 "over",
@@ -8942,7 +8946,8 @@
 ]
 },
 "top10_t": {
-"temporada:over": "2026-12-26T16:46:10Z"
+"temporada:over": "2026-12-26T16:46:10Z",
+"temporada:lizeninn": "2026-12-27T06:11:29Z"
 },
 "racha": {
 "makmah": 0,

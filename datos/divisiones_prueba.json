@@ -2447,7 +2447,7 @@
      [
       [
        -17,
-       "KAOTIKO 🇪🇸"
+       "kaotiko 92"
       ],
       [
        -13,
@@ -2899,7 +2899,7 @@
      ]
     ],
     [
-     "KAOTIKO 🇪🇸",
+     "kaotiko 92",
      17,
      3,
      5,
@@ -7447,9 +7447,6 @@
   "K-Oz": [
    833
   ],
-  "KAOTIKO 🇪🇸": [
-   847
-  ],
   "Kaizz": [
    847
   ],
@@ -7703,6 +7700,9 @@
   "izxans": [
    843
   ],
+  "kaotiko 92": [
+   847
+  ],
   "nueve7": [
    830,
    846
@@ -7875,7 +7875,7 @@
   "DRAKHN": 971,
   "Dantemx": 943,
   "DarkoMC": 966,
-  "DarnBless": 810,
+  "DarnBless": 811,
   "Daulinov": 962,
   "David": 987,
   "David CM": 976,
@@ -8060,7 +8060,6 @@
   "Jupiter": 957,
   "K-Oz": 907,
   "K1NGT0": 972,
-  "KAOTIKO 🇪🇸": 1021,
   "KARDIOLOGO": 989,
   "KASIVA🇵🇪": 998,
   "KATALIEN": 988,
@@ -8161,7 +8160,7 @@
   "MAWS🇻🇪": 1003,
   "MAXIMILIANO CALVO": 1000,
   "MCNadie": 1066,
-  "MCO": 1107,
+  "MCO": 1108,
   "MD": 991,
   "METRA": 989,
   "METRO": 976,
@@ -8384,7 +8383,7 @@
   "Sombra": 1002,
   "Soneto": 996,
   "Sosa": 998,
-  "Soulb": 1054,
+  "Soulb": 1055,
   "Spartan": 975,
   "Status": 1008,
   "Steven🇨🇴": 1000,
@@ -8523,6 +8522,7 @@
   "j.nibbana": 1024,
   "jazi": 994,
   "joven she long": 976,
+  "kaotiko 92": 1041,
   "kata lyrical 🇨🇱": 1039,
   "kychi": 951,
   "leteletras": 1018,
@@ -11083,15 +11083,6 @@
    0,
    0
   ],
-  "KAOTIKO 🇪🇸": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   11812,
-   0
-  ],
   "Kaizz": [
    0,
    0,
@@ -11233,7 +11224,7 @@
    0,
    0,
    18994,
-   13750,
+   14875,
    0
   ],
   "MaYeuTyK": [
@@ -11713,6 +11704,15 @@
    0,
    0
   ],
+  "kaotiko 92": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   11812,
+   0
+  ],
   "nueve7": [
    1250,
    0,
@@ -11798,7 +11798,6 @@
   "Juasmio": 6188,
   "Julda": 14125,
   "K-Oz": 3938,
-  "KAOTIKO 🇪🇸": 11812,
   "Kaizz": 2812,
   "Karma": 1250,
   "Keider": 2500,
@@ -11814,7 +11813,7 @@
   "MATADOR 🇨🇴": 2812,
   "MC leandro 🇧🇹": 3750,
   "MCNadie": 24784,
-  "MCO": 37869,
+  "MCO": 38994,
   "MaYeuTyK": 3750,
   "Majiztral": 1250,
   "Makiabello": 1250,
@@ -11868,6 +11867,7 @@
   "dranles": 4400,
   "hvnzo": 11359,
   "izxans": 1250,
+  "kaotiko 92": 11812,
   "nueve7": 3750,
   "romeo": 1250,
   "tuntun:": 4400,

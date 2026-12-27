@@ -831,10 +831,10 @@
   "duel_real": true,
   "dna_v": 16,
   "dna_t": 24,
-  "din_v": 40,
-  "din_t": 71,
+  "din_v": 41,
+  "din_t": 72,
   "crn_t": 58,
-  "cri_t": 143,
+  "cri_t": 144,
   "pos": 11,
   "total": 102,
   "rango": "A",
@@ -848,12 +848,12 @@
   "tg_c": {
    "bestia": 3,
    "clasico": 3,
-   "dg": 61,
+   "dg": 63,
    "fg": 9,
    "fp": 5,
-   "riv": 88,
-   "venc": 53,
-   "vengo": 5
+   "riv": 90,
+   "venc": 55,
+   "vengo": 6
   },
   "tg_p": {
    "paises": 18,
@@ -865,7 +865,7 @@
    "com": 22,
    "top": [
     1,
-    "co"
+    "ve"
    ]
   }
  },
@@ -910,12 +910,12 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
-   "dg": 47,
+   "dg": 48,
    "fg": 8,
    "fp": 5,
    "mata": 3,
-   "riv": 51,
-   "venc": 42,
+   "riv": 52,
+   "venc": 43,
    "vengo": 2
   },
   "tg_p": {
@@ -924,7 +924,7 @@
   },
   "nac": {
    "evn": 12,
-   "evi": 37,
+   "evi": 38,
    "com": 8,
    "top": [
     1,
@@ -2845,11 +2845,11 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 3,
-   "dg": 23,
+   "dg": 24,
    "fg": 1,
    "fp": 5,
-   "riv": 45,
-   "venc": 23,
+   "riv": 47,
+   "venc": 24,
    "vengo": 2
   },
   "tg_p": {
@@ -2857,9 +2857,9 @@
    "paisesg": 8
   },
   "nac": {
-   "evn": 24,
-   "evi": 44,
-   "com": 9,
+   "evn": 25,
+   "evi": 45,
+   "com": 10,
    "top": [
     2,
     "ve"
@@ -6036,9 +6036,9 @@
   "dna_v": 0,
   "dna_t": 1,
   "din_v": 12,
-  "din_t": 27,
+  "din_t": 28,
   "crn_t": 8,
-  "cri_t": 67,
+  "cri_t": 68,
   "pos": 58,
   "total": 102,
   "rango": "C",
@@ -6052,11 +6052,11 @@
   "tg_c": {
    "bestia": 2,
    "clasico": 4,
-   "dg": 41,
+   "dg": 42,
    "fg": 3,
    "fp": 4,
-   "riv": 58,
-   "venc": 36,
+   "riv": 60,
+   "venc": 37,
    "vengo": 3
   },
   "tg_p": {
@@ -6065,7 +6065,7 @@
   },
   "nac": {
    "evn": 9,
-   "evi": 50,
+   "evi": 51,
    "com": 4,
    "top": [
     1,
@@ -6972,7 +6972,7 @@
    "bestia": 1,
    "clasico": 1,
    "dg": 1,
-   "riv": 3,
+   "riv": 4,
    "venc": 1
   },
   "tg_p": {
@@ -6980,7 +6980,7 @@
    "paisesg": 1
   },
   "nac": {
-   "evn": 2,
+   "evn": 3,
    "evi": 2,
    "com": 0,
    "top": [
@@ -7584,7 +7584,7 @@
    "fg": 1,
    "fp": 1,
    "mata": 2,
-   "riv": 22,
+   "riv": 23,
    "venc": 12,
    "vengo": 1
   },
@@ -7594,7 +7594,7 @@
   },
   "nac": {
    "evn": 4,
-   "evi": 19,
+   "evi": 20,
    "com": 2,
    "top": [
     6,
@@ -7687,17 +7687,17 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 1,
-   "dg": 2,
-   "riv": 10,
-   "venc": 2
+   "dg": 3,
+   "riv": 12,
+   "venc": 3
   },
   "tg_p": {
    "paises": 5,
-   "paisesg": 1
+   "paisesg": 2
   },
   "nac": {
    "evn": 1,
-   "evi": 19,
+   "evi": 20,
    "com": 0,
    "top": [
     10,
@@ -8415,9 +8415,9 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 1,
-   "dg": 2,
-   "riv": 5,
-   "venc": 2
+   "dg": 3,
+   "riv": 7,
+   "venc": 3
   },
   "tg_p": {
    "paises": 2,
@@ -9248,12 +9248,25 @@
   "pos_sv": "",
   "arc_sv": 0,
   "tg_c": {
-   "fg": 1
+   "bestia": 1,
+   "clasico": 1,
+   "dg": 4,
+   "fg": 1,
+   "riv": 4,
+   "venc": 4
+  },
+  "tg_p": {
+   "paises": 4,
+   "paisesg": 4
   },
   "nac": {
-   "evn": 0,
-   "evi": 0,
-   "com": 0
+   "evn": 1,
+   "evi": 1,
+   "com": 1,
+   "top": [
+    6,
+    "uy"
+   ]
   }
  },
  {
@@ -11509,16 +11522,16 @@
    "dg": 8,
    "fp": 2,
    "mata": 3,
-   "riv": 16,
+   "riv": 17,
    "venc": 8
   },
   "tg_p": {
-   "paises": 9,
+   "paises": 10,
    "paisesg": 6
   },
   "nac": {
    "evn": 11,
-   "evi": 20,
+   "evi": 21,
    "com": 0,
    "top": [
     4,
@@ -12070,9 +12083,9 @@
   "dna_v": 0,
   "dna_t": 1,
   "din_v": 2,
-  "din_t": 12,
+  "din_t": 13,
   "crn_t": 7,
-  "cri_t": 57,
+  "cri_t": 58,
   "pos": 90,
   "total": 102,
   "rango": "E",
@@ -12088,7 +12101,7 @@
    "clasico": 2,
    "dg": 8,
    "mata": 1,
-   "riv": 35,
+   "riv": 36,
    "venc": 8
   },
   "tg_p": {
@@ -14490,12 +14503,12 @@
   }
  },
  {
-  "full": "KAOTIKO 🇪🇸",
-  "raw": "KAOTIKO",
+  "full": "kaotiko 92",
+  "raw": "kaotiko 92",
   "cc": "es",
   "sv": "CH",
   "crew": "",
-  "discord_id": "",
+  "discord_id": "963504442970349598",
   "verificado": false,
   "ev": 1,
   "score": 14.0,
@@ -14513,10 +14526,10 @@
   "duel_real": true,
   "dna_v": 0,
   "dna_t": 0,
-  "din_v": 0,
-  "din_t": 0,
+  "din_v": 2,
+  "din_t": 3,
   "crn_t": 0,
-  "cri_t": 0,
+  "cri_t": 3,
   "pos": 252,
   "total": 102,
   "rango": "",
@@ -14527,6 +14540,13 @@
   "arc_pais": 0,
   "pos_sv": "",
   "arc_sv": 0,
+  "tg_c": {
+   "bestia": 1,
+   "clasico": 1,
+   "dg": 1,
+   "riv": 1,
+   "venc": 1
+  },
   "nac": {
    "evn": 0,
    "evi": 0,
@@ -44352,9 +44372,16 @@
   "arc_pais": 0,
   "pos_sv": "",
   "arc_sv": 0,
+  "tg_c": {
+   "clasico": 1,
+   "riv": 1
+  },
+  "tg_p": {
+   "paises": 1
+  },
   "nac": {
    "evn": 0,
-   "evi": 0,
+   "evi": 1,
    "com": 0
   }
  },
@@ -44396,9 +44423,16 @@
   "arc_pais": 0,
   "pos_sv": "",
   "arc_sv": 0,
+  "tg_c": {
+   "clasico": 1,
+   "riv": 1
+  },
+  "tg_p": {
+   "paises": 1
+  },
   "nac": {
    "evn": 0,
-   "evi": 0,
+   "evi": 1,
    "com": 0
   }
  },

@@ -39,6 +39,7 @@
    "vencido": true
   },
   "29": {
+   "avisado": "2026-12-27",
    "chat": "2026-12-27",
    "con": null,
    "cumplido": "",
@@ -698,6 +699,7 @@
    "vencido": true
   },
   "BUFON": {
+   "avisado": "2026-12-27",
    "chat": "2026-12-27",
    "con": null,
    "cumplido": "",
@@ -1745,6 +1747,7 @@
   },
   "Eric": {
    "avisado": "2026-12-25",
+   "avisado_cumplido": "2026-12-27",
    "con": 827,
    "cumplido": "2026-12-20T00:49:05+00:00",
    "debut": "2026-12-19T04:06:54+00:00",
@@ -2738,18 +2741,6 @@
    "vence": "2026-11-21T04:32:52+00:00",
    "vencido": false
   },
-  "KAOTIKO": {
-   "chat": "2026-12-27",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-27T00:40:19+00:00",
-   "did": "",
-   "evento": "ESPECIAL NAVIDEÑO 2026",
-   "n": 847,
-   "sv": "CH",
-   "vence": "2027-01-03T00:40:19+00:00",
-   "vencido": false
-  },
   "KARDIOLOGO": {
    "avisado": "2026-11-13",
    "chat": "2026-11-14",
@@ -3507,6 +3498,7 @@
    "vencido": true
   },
   "MATADOR": {
+   "avisado": "2026-12-27",
    "chat": "2026-12-27",
    "con": null,
    "cumplido": "",
@@ -6326,6 +6318,18 @@
    "sv": "FFA",
    "vence": "2026-11-07T06:06:01+00:00",
    "vencido": true
+  },
+  "kaotiko 92": {
+   "avisado": "2026-12-27",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-27T00:40:19+00:00",
+   "did": "963504442970349598",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 847,
+   "sv": "CH",
+   "vence": "2027-01-03T00:40:19+00:00",
+   "vencido": false
   },
   "kardex": {
    "avisado": "2026-12-02",

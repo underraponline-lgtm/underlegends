@@ -3262,22 +3262,22 @@
    "🌱 PROMESA": [
     "🌱 PROMESA",
     "t1",
-    1798351124104
+    1798351972909
    ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
-    1798351124104
+    1798351972909
    ],
    "🚪 DEBUT CON CORONA": [
     "🚪 DEBUT CON CORONA",
     "t1",
-    1798351124104
+    1798351972909
    ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",
-    1798351124104
+    1798351972909
    ]
   }
  },
@@ -12123,6 +12123,30 @@
     "🧳 VIAJERO",
     "t1",
     1793392282898
+   ]
+  }
+ },
+ "linkel": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798351124104
+   ],
+   "👑 CAMPEÓN x%d": [
+    "👑 CAMPEÓN x1",
+    "t1",
+    1798351124104
+   ],
+   "🚪 DEBUT CON CORONA": [
+    "🚪 DEBUT CON CORONA",
+    "t1",
+    1798351124104
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798351124104
    ]
   }
  },
