@@ -10,6 +10,16 @@
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+    {
+      "version": "9.80",
+      "dia": "2026-12-27",
+      "cuando": "2026-12-27T03:50:00-05:00",
+      "titulo": "Tu perfil cuenta todos tus eventos",
+      "items": [
+        "**Si cambiaste de nombre, tus eventos de antes ya están en tu perfil.** A 31 raperos les faltaban eventos o títulos: ahora el perfil y `/vitrina` dicen lo mismo que el ranking.",
+        "**Si te llamas como alguien de otro país, ya puedes tener tu tarjeta.** Antes la segunda persona con el mismo nombre se quedaba esperando."
+      ]
+    },
   {
       "version": "9.79",
       "dia": "2026-12-27",
