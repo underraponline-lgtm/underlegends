@@ -22465,7 +22465,7 @@
      0,
      0
     ],
-    "Force": [
+    "ForceGP": [
      0,
      1,
      0,
@@ -25374,7 +25374,7 @@
      ],
      0
     ],
-    "Force": [
+    "ForceGP": [
      "Makmah",
      "revancha",
      [
@@ -27271,7 +27271,7 @@
      0
     ],
     "Campoy": [
-     0,
+     1,
      0,
      1,
      0,
@@ -27410,7 +27410,7 @@
      0,
      0
     ],
-    "Force 🇲🇽": [
+    "ForceGP": [
      0,
      0,
      0,
@@ -28101,6 +28101,7 @@
     "Agus": 1600,
     "Assuan": 300,
     "Blaxx": 300,
+    "Campoy": 300,
     "Carlosmo": 300,
     "Cesar": 600,
     "Cinexfilo": 900,
@@ -28350,6 +28351,12 @@
      "s": [
       "FRZ",
       "CH"
+     ]
+    },
+    "ForceGP": {
+     "d": [],
+     "s": [
+      "FVS"
      ]
     },
     "Galaby": {
@@ -28807,9 +28814,14 @@
      0
     ],
     "AGUSTÍN51K": [
-     "Thaniel",
-     "escena",
-     null,
+     "ForceGP",
+     "revancha",
+     [
+      758,
+      "FVS",
+      "05/12",
+      "cuartos"
+     ],
      0
     ],
     "ALEFH": [
@@ -29366,18 +29378,7 @@
      ],
      0
     ],
-    "Force": [
-     "Makmah",
-     "revancha",
-     [
-      758,
-      "FVS",
-      "05/12",
-      "final"
-     ],
-     0
-    ],
-    "Force 🇲🇽": [
+    "ForceGP": [
      "Campoy",
      "revancha",
      [
@@ -31034,7 +31035,7 @@
      0,
      0
     ],
-    "Force 🇲🇽": [
+    "ForceGP": [
      0,
      0,
      1,
@@ -31718,7 +31719,7 @@
     "Dynoco": 1600,
     "Eric": 300,
     "Fin": 1000,
-    "Force 🇲🇽": 1000,
+    "ForceGP": 1000,
     "Guess": 1000,
     "JOACO 🇨🇱": 1000,
     "Juasmio": 1300,
@@ -31898,11 +31899,11 @@
       "WOF"
      ]
     },
-    "Force 🇲🇽": {
+    "ForceGP": {
      "d": [],
      "s": [
-      "UFLUC",
-      "FVS"
+      "FVS",
+      "UFLUC"
      ]
     },
     "Global Hustler": {
@@ -32422,7 +32423,7 @@
      0
     ],
     "Alberion": [
-     "Force 🇲🇽",
+     "ForceGP",
      "escena",
      null,
      0
@@ -32841,7 +32842,7 @@
      null,
      0
     ],
-    "Force 🇲🇽": [
+    "ForceGP": [
      "Saiko",
      "escena",
      null,
@@ -32870,7 +32871,7 @@
      0
     ],
     "Garzxi 🇲🇽": [
-     "Force 🇲🇽",
+     "ForceGP",
      "escena",
      null,
      0
@@ -33454,7 +33455,7 @@
      0
     ],
     "Nobucito": [
-     "Force 🇲🇽",
+     "ForceGP",
      "escena",
      null,
      0
@@ -33584,7 +33585,7 @@
      0
     ],
     "Perrin": [
-     "Force 🇲🇽",
+     "ForceGP",
      "escena",
      null,
      0
@@ -33682,7 +33683,7 @@
      0
     ],
     "Rysak": [
-     "Force 🇲🇽",
+     "ForceGP",
      "escena",
      null,
      0
@@ -33785,7 +33786,7 @@
      0
     ],
     "Shaggy 🇵🇷": [
-     "Force 🇲🇽",
+     "ForceGP",
      "escena",
      null,
      0
@@ -33837,7 +33838,7 @@
      0
     ],
     "Subzero": [
-     "Force 🇲🇽",
+     "ForceGP",
      "escena",
      null,
      0
@@ -33962,7 +33963,7 @@
      0
     ],
     "West": [
-     "Force 🇲🇽",
+     "ForceGP",
      "escena",
      null,
      0
@@ -34196,13 +34197,6 @@
      0,
      0
     ],
-    "Asuann 🇨🇱": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "BNA": [
      0,
      2,
@@ -34392,13 +34386,6 @@
      0,
      0
     ],
-    "JOBA XD": [
-     0,
-     1,
-     1,
-     0,
-     0
-    ],
     "JVO": [
      0,
      1,
@@ -34408,8 +34395,8 @@
     ],
     "Jobaking": [
      0,
-     2,
-     0,
+     3,
+     1,
      0,
      0
     ],
@@ -35050,6 +35037,7 @@
   "CURTUA": 300,
   "Cajita": 300,
   "Calíz": 6300,
+  "Campoy": 300,
   "Carlosmo": 2500,
   "Carlosss": 9400,
   "Catarsis": 900,
@@ -35126,7 +35114,7 @@
   "Flash": 1300,
   "Flow real": 300,
   "Focox": 300,
-  "Force 🇲🇽": 1000,
+  "ForceGP": 1000,
   "Forza": 600,
   "Fritz": 600,
   "GHV": 600,

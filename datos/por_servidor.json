@@ -1658,7 +1658,7 @@
     "oro": 0,
     "ovr": 42,
     "pod": 0,
-    "pts": 1875,
+    "pts": 3750,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -1688,20 +1688,6 @@
     "racha": "0/0",
     "tg": {
      "fund": true
-    }
-   }
-  },
-  "Asuann 🇨🇱": {
-   "UFLUC": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 3750,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
     }
    }
   },
@@ -6835,22 +6821,6 @@
     "racha": "1/1"
    }
   },
-  "Force": {
-   "FVS": {
-    "duelos": "2/3",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 45,
-    "pod": 1,
-    "pts": 8875,
-    "racha": "1/1",
-    "tg": {
-     "dv": true,
-     "fin": 1,
-     "fund": true
-    }
-   }
-  },
   "Force 🇪🇸": {
    "LKR": {
     "duelos": "",
@@ -6862,15 +6832,15 @@
     "racha": "0/0"
    }
   },
-  "Force 🇲🇽": {
+  "ForceGP": {
    "FVS": {
-    "duelos": "0/1",
-    "ev": 1,
+    "duelos": "2/4",
+    "ev": 3,
     "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2750,
-    "racha": "0/0",
+    "ovr": 45,
+    "pod": 1,
+    "pts": 11625,
+    "racha": "0/1",
     "tg": {
      "dv": true,
      "fin": 1,
@@ -6881,9 +6851,9 @@
     "duelos": "",
     "ev": 2,
     "oro": 1,
-    "ovr": 46,
+    "ovr": 45,
     "pod": 1,
-    "pts": 21862,
+    "pts": 15675,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -8568,21 +8538,6 @@
     }
    }
   },
-  "JOBA XD": {
-   "UFLUC": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 11250,
-    "racha": "1/1",
-    "tg": {
-     "fin": 1,
-     "nuevo": true
-    }
-   }
-  },
   "JORDYN": {
    "CH": {
     "duelos": "",
@@ -8833,6 +8788,19 @@
     "pod": 0,
     "pts": 43983,
     "racha": "0/1"
+   },
+   "UFLUC": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 11250,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
    }
   },
   "Jodnes": {

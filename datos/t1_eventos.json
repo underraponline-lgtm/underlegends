@@ -304,6 +304,12 @@
   [826, "Opening Especial Pashion 5", "ACAD", "18/12", 9, "8-15", "✅"],
   [840, "dragon fire SHONEN VERSE BATTLES fire dragon", "FFA", "25/12", 16, "16+", "✅"],
   [842, "SNAKE NAVIRAP", "SR", "25/12", 12, "8-15", "✅"],
+  [461, "FVS UNDER", "FVS", "26/09", 15, "8-15", "✅"],
+  [758, "FVS DEM", "FVS", "05/12", 8, "8-15", "✅"],
+  [790, "VS CUP INTERNACIONAL", "FVS", "13/12", 16, "16+", "✅"],
+  [804, "REGIONAL LA HABANA CARIMEX T2", "UFLUC", "17/12", 8, "8-15", "✅"],
+  [810, "FACTS O NO FACTS", "UFLUC", "18/12", 9, "8-15", "✅"],
+  [835, "Matito NAVIDAD CUP", "UFLUC", "24/12", 19, "16+", "✅"],
   [363, "__ RAP EXHIBITION 1 8 __", "SR", "22/09", 31, "16+", "✅"],
   [568, "EL ONMITRIX VOL 1", "CH", "23/09", 29, "16+", "✅"],
   [360, "__ GENESIS BATTLES __", "SR", "25/09", 13, "8-15", "✅"],
@@ -467,12 +473,6 @@
   [843, "HEINEKEN FREE", "FFA", "25/12", 22, "16+", "✅"],
   [845, "NOMBRE COMPETENCIA", "DRA", "26/12", 12, "8-15", "✅"],
   [846, "__ Hades __", "FFA", "26/12", 21, "16+", "✅"],
-  [847, "ESPECIAL NAVIDEÑO 2026", "CH", "26/12", 19, "16+", "✅"],
-  [461, "FVS UNDER", "FVS", "26/09", 15, "8-15", "✅"],
-  [758, "FVS DEM", "FVS", "05/12", 8, "8-15", "✅"],
-  [790, "VS CUP INTERNACIONAL", "FVS", "13/12", 16, "16+", "✅"],
-  [804, "REGIONAL LA HABANA CARIMEX T2", "UFLUC", "17/12", 8, "8-15", "✅"],
-  [810, "FACTS O NO FACTS", "UFLUC", "18/12", 9, "8-15", "✅"],
-  [835, "Matito NAVIDAD CUP", "UFLUC", "24/12", 19, "16+", "✅"]
+  [847, "ESPECIAL NAVIDEÑO 2026", "CH", "26/12", 19, "16+", "✅"]
  ]
 }

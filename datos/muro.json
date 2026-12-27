@@ -653,6 +653,10 @@
 "temporada"
 ]
 },
+"assuan": {
+"rg": "C",
+"c": []
+},
 "xubaru": {
 "rg": "C",
 "c": [
@@ -707,10 +711,6 @@
 "servidor",
 "temporada"
 ]
-},
-"assuan": {
-"rg": "C",
-"c": []
 },
 "lvel": {
 "rg": "E",
@@ -901,6 +901,15 @@
 "temporada"
 ]
 },
+"jobaking": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "emizor": {
 "rg": "D",
 "c": []
@@ -985,15 +994,6 @@
 "rg": "",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"jobaking": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -8844,19 +8844,19 @@
 "n": "Aby",
 "k": "",
 "de": 488,
-"a": 204
+"a": 205
 },
 {
 "n": "Benshi",
 "k": "",
 "de": 1035,
-"a": 785
+"a": 782
 },
 {
 "n": "Brix",
 "k": "",
 "de": 253,
-"a": 207
+"a": 208
 }
 ],
 "sorpresas": [
@@ -9037,7 +9037,7 @@
 "ariaxer": 0,
 "jult": 0,
 "jeixder": 2,
-"jobaking": 0,
+"jobaking": 1,
 "dios": 2,
 "presagio": 4,
 "benjixo": 0,
