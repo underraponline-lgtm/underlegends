@@ -179,6 +179,10 @@ else {
   const pub = () => CW.crewsPublico(o).crews.find((c) => c.id === 'Los del Barrio');
   const tiers = (m, extra) => CW.crewTiersAvisar(o, Object.assign({ sem: '2026-12-21', nombres: [], cambios: [], meritos: m }, extra));
   const nueva = { accion: 'crear', nombre: 'Los del Barrio', sigla: 'LDB', desc: 'La crew de la prueba', entrada: 'abierta' };
+  llave('apagar');
+  ok(['esc:placa.micro.0e0e10.f2b705', 'esc:escudo.micro.123456.f6f6f6', 'esc:escudo.micro.e41373.f6f6f6.liso.punteado.0e0e10', 'esc:escudo.micro.e41373.f6f6f6~t-puntos']
+    .every((escudo) => yo(1, 'ana', Object.assign({ escudo }, nueva)).error === 'escudo_pronto'), 'con la tarjeta apagada, el escudo sólo lleva las piezas de siempre');
+  llave('prender');
   ok(yo(1, 'ana', Object.assign({ escudo: 'esc:escudo.micro.e41373.f6f6f6~o-corona' }, nueva)).error === 'adorno', 'una crew nueva no nace con adornos ganados');
   ok(yo(1, 'ana', Object.assign({ escudo: 'esc:placa.micro.0e0e10.f2b705~t-puntos,o-cinta' }, nueva)).ok && pub().logo === 'esc:placa.micro.0e0e10.f2b705.LDB~t-puntos,o-cinta', 'nace con textura y su sigla en la cinta');
   ok(yo(1, 'ana', { accion: 'nombre', nombre: 'Los del Barrio', sigla: 'DLB' }).ok && pub().logo.includes('.DLB~'), 'si cambia la sigla, cambia la de la cinta');

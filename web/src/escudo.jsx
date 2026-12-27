@@ -15,9 +15,9 @@
 import { useId } from 'react';
 
 import { BORDES, COLORES, DIVISIONES, FORMAS, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, SIMBOLOS, conHuecos, dibujoNuevo, escribirPiezas,
-  esNuevo, esTrazo, leerPiezas } from '../../bot/escudo_piezas.js';
+  esNuevo, esTrazo, leerPiezas, piezasHoy } from '../../bot/escudo_piezas.js';
 
-export { BORDES, COLORES, DIVISIONES, FORMAS, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, SIMBOLOS, esTrazo };
+export { BORDES, COLORES, DIVISIONES, FORMAS, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, SIMBOLOS, esTrazo, piezasHoy };
 
 // las de antes de la tanda del 16/11/2026: de acá sale `delNombre()`
 const FORMAS_ANTES = ['escudo', 'circulo', 'hexagono', 'rombo'];

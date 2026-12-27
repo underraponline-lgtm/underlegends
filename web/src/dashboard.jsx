@@ -9,7 +9,7 @@ import { Fragment, Suspense, createContext, lazy, useContext, useEffect, useRef,
 import { SIN_TITULO_RE, diaISO, hora, limpio, mult, num, siglaDe } from './liga.js';
 import { Cara, DosToques, Ico, usePerfiles } from './piezas.jsx';
 import { urlFondo } from './fondos.js';
-import { pedirCrews, useCrews } from './crews.js';
+import { crewsAbiertas, pedirCrews, useCrews } from './crews.js';
 import { AjEventosEstilo } from './dash_estilos.jsx';
 // 🐣 los eventos de nuevos (28/11/2026): jugarlos da el Pase Premium de la temporada
 import { AjEventosNuevos, SinVerificar } from './dash_nuevos.jsx';
@@ -2350,7 +2350,7 @@ function TiersCrew({ liga, aj, hacer, ocup }) {
         ))}</tbody>
       </table></div>
       <p className="db-tx">Cada número de una columna, igual o más que el de arriba. Lo que pide no bajar en un tier no puede ser más que lo
-        que pidió subir a él. La tarjeta de crew no depende del tier: pide 5 miembros verificados.</p>
+        que pidió subir a él.{crewsAbiertas() ? ' La tarjeta de crew no depende del tier: pide 5 miembros verificados.' : ''}</p>
       <div className="cu-btns">
         <button type="submit" className="btn verde chico" disabled={ocup}>Guardar los tiers</button>
         {aj.crews_tiers_num ? <button type="button" className="btn borde2 chico" disabled={ocup}
@@ -7243,7 +7243,7 @@ export function Dashboard({ dc, liga }) {
   const CUADROS = [
     ['llaves', n.llaves, 'Reportes de la gente', primeroRep ? etiquetaRep(primeroRep).toLowerCase() + (primeroRep.de ? ' · lo reportó ' + primeroRep.de : '') : 'reportados por la gente', true, 'llaves'],
     ['quien', n.quien, '¿Quién es quién?', 'nombres que el bot no reconoció', true, 'quien'],
-    ['imagenes', n.imagenes, 'Imágenes', 'fondos, fotos, logos y tarjetas de crew', false, 'imagenes'],
+    ['imagenes', n.imagenes, 'Imágenes', crewsAbiertas() ? 'fondos, fotos, logos y tarjetas de crew' : 'fondos, fotos de carta y logos', false, 'imagenes'],
     ['videos', n.videos, 'Videos', 'alguien dice «es mío»', false, 'videos'],
     ['pedidos', n.pedidos, 'Pedidos', primerPed ? PED_TIPO[primerPed.tipo] || primerPed.tipo : 'cuenta perdida, país, un video', false, 'pedidos'],
     ['frenados', n.frenados, 'Se frenaron', n.frenados ? lineaFreno(d.frenado.xs[0])[0] : 'quien publicaba llaves seguido y paró', false, 'frenados'],

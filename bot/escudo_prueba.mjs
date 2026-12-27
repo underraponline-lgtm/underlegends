@@ -33,6 +33,8 @@ ok(casos.every((c) => !c.svg || (!/undefined|NaN|<script/.test(c.svg))), 'ningú
 
 // ── lo de antes, igual que siempre ──
 const viejos = ['esc:circulo.estrella.e5484d.29b298', 'esc:rombo.micro.29b298.9b5cff', 'esc:circulo.calavera.2f6fdb.e5484d.franja.fino.f6f6f6', 'esc:escudo.sigla.e41373.f6f6f6.banda.doble.f2b705.MTR'];
+ok(viejos.every((c) => P.esDeAntes(c)) && !P.esDeAntes('esc:placa.micro.0e0e10.f2b705') && !P.esDeAntes('https://x') && Object.entries({ forma: P.FORMAS, simb: P.SIMBOLOS, div: P.DIVISIONES })
+  .every(([k, xs]) => P.DE_ANTES[k].every((x) => xs[x] !== undefined) && P.piezasHoy(true)[k].length >= P.DE_ANTES[k].length), 'las piezas de antes se saben cuáles son');
 ok(viejos.every((c) => P.piezasOk(c) && !P.esNuevo(P.leerPiezas(c)) && P.ponerSigla(P.escribirPiezas(P.leerPiezas(c)), P.leerPiezas(c).sigla) === c), 'los escudos de hoy se leen igual y van por el dibujo de siempre');
 
 // ── la sigla, los colores y lo que se gana ──
