@@ -67,8 +67,8 @@ export const RESPUESTAS = {
     botones: ['vincular', 'tarjetas'],
   },
   como_funciona: {
-    texto: '¡Bienvenido! 👋 La Liga Global junta los eventos de freestyle de muchos servidores en un solo ranking: cada '
-      + 'evento en el que compites suma para tu temporada. En la Guía está todo explicado.',
+    texto: '¡Bienvenido! 👋 La Liga Global junta los eventos de freestyle de muchos servidores en un solo ranking, y lo que '
+      + 'haces en cada evento queda en tu perfil. En la Guía está todo explicado.',
     botones: ['guia', 'eventos', 'nuevos'],
   },
   // 🔴 21/12/2026, La Apertura: Andres preguntó «como participo?» con el evento en vivo y el bot le contestó cómo se anuncian
