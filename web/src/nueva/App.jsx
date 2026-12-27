@@ -89,7 +89,8 @@ class Aislada extends Component {
 
 const Cargando = () => <main className="nv-cargando" role="status"><span>Cargando</span><i aria-hidden="true"><i /></i></main>;
 
-const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta' };
+const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta', perfiles: 'Perfil', llave: 'Llave', ligas: 'Ligas',
+  comunidad: 'Comunidad', crews: 'Crews', tienda: 'Tienda', videos: 'Videos', socios: 'Servidores' };
 
 export default function App() {
   const [D, setD] = useState(() => W.D || null);

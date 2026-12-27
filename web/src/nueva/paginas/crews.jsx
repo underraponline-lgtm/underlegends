@@ -94,7 +94,7 @@ export default function Crews({ liga, ruta, ir }) {
   usarCss('n-comunidad', css);
   usarCss('n-crews', cssCrews);
   const { dc } = quienMira();
-  const { todas, todasNo, mia } = useCrews();
+  const { todas, todasNo, mia, miaNo } = useCrews();
   const P = usePerfilesLiga();
   const [armando, setArmando] = useState(ruta.q && ruta.q.armar === '1');
   const T = liga.d.crews_tiers && liga.d.crews_tiers.nombres ? liga.d.crews_tiers : null;
@@ -128,8 +128,8 @@ export default function Crews({ liga, ruta, ir }) {
               {/* ── CREWS PARA TI: aquí va la sección de `parati.js` (sólo para quien no tiene crew). Ver el comentario de arriba ── */}
               <Semana xs={xs} T={T} ir={ir} cierre={cierre ? faltaCierre(cierre, liga.ahora) : ''} />
               {xs.length ? <Elige liga={liga} xs={xs} T={T} mia={mia} dc={dc} ir={ir} titulo={miax ? 'Las ' + xs.length + ' crews' : 'Elige la tuya'} alFundar={miax ? null : alFundar} /> : null}
-              {dc && !mia ? null : <Fundar mia={mia} dc={dc} precio={precio} ir={ir} abierto={!!armando} setAbierto={setArmando} />}
-              {dc && !mia ? <section className="cm-m" id="cmfu"><div className="an"><Vacio titulo="Entra de nuevo para fundar" texto="Tu sesión venció." boton={{ texto: 'Entrar', onClick: () => entrar() }} /><button type="button" className="lk" onClick={() => pedirMia(true)}>Ya entré: probar de nuevo</button></div></section> : null}
+              {dc && !mia && miaNo ? null : <Fundar mia={mia} dc={dc} precio={precio} ir={ir} abierto={!!armando} setAbierto={setArmando} />}
+              {dc && !mia && miaNo ? <section className="cm-m" id="cmfu"><div className="an"><Vacio titulo="Entra de nuevo para fundar" texto="Tu sesión venció." boton={{ texto: 'Entrar', onClick: () => entrar() }} /><button type="button" className="lk" onClick={() => pedirMia(true)}>Ya entré: probar de nuevo</button></div></section> : null}
               <Categorias xs={xs} T={T} mia={miax} />
             </>
           )}

@@ -14,6 +14,12 @@ import { seguirSv, useSvsSigo } from '../../svs_sigo.js';
 import { nomTexto, useSalon } from '../../mesawards.jsx';
 import { vigilar } from '../../ancha.js';
 
+/** Cuánta luz tiene un color (0 a 1) y su versión que se lee sobre negro: el morado de FFA o el azul de LKR solos no se leían. */
+const luz = (c) => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ''); if (!m) return 1; const v = [0, 2, 4].map((k) => { const x = parseInt(m[1].slice(k, k + 2), 16) / 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const claro = (c) => { const l = luz(c); return l >= .25 ? c : 'color-mix(in srgb,' + c + ' ' + (l < .08 ? 45 : 65) + '%,#fff)'; };
+/** El nombre de un canal sin adornos de adelante («✦ 🏟—inscripciones» queda «inscripciones»). */
+const canal = (n) => { const t = String(n || ''); return t.replace(/^[^\p{L}\p{N}]+/u, '') || t; };
+
 // 🖼️ Las escenas. La de cada servidor ya está publicada (`bot/paginas/escenas/<sigla>.webp`); si falta, la imagen se
 // esconde sola. Las otras tres son de la maqueta y hoy no están publicadas: vacías, la sección va sin fondo.
 export const ESCENAS = {
@@ -226,7 +232,7 @@ function Noches({ liga, sv, D, P, ir }) {
     (c.mod || []).length ? ['Se compite', c.mod[0][0] + (c.mod[1] ? ' y ' + c.mod[1][0] : '')] : null,
     c.cup ? ['Cupos', String(c.cup) + ', lo que suele dar cada evento'] : null,
     c.ant != null ? ['Avisa', antTxt(c.ant)] : null,
-    (c.ins || {}).canal ? ['Para anotarte', 'En su canal #' + String(c.ins.canal).replace(/^#/, '')] : null,
+    (c.ins || {}).canal ? ['Para anotarte', 'En su canal ' + canal(c.ins.canal)] : null,
   ].filter(Boolean) : [];
   const fila = (e, oro) => (
     <li key={e.n}>
@@ -530,7 +536,7 @@ export default function PerfilServidor({ liga, sv: sv0, ir }) {
   ]).filter(Boolean);
   const otros = Object.values(liga.svs).filter((o) => o.sv !== sv && o.tier).sort((a, b) => (b.pts || 0) - (a.pts || 0)).slice(0, 20);
   return (
-    <div className="pf-e" style={{ '--sc': s.color }}>
+    <div className="pf-e" style={{ '--sc': s.color, '--scl': claro(s.color), '--sct': luz(s.color) > .3 ? '#111' : '#fff' }}>
       <section className="pf-h pf-hs" aria-label={nombre}>
         {fondo && !sinFondo ? <img className="pf-fo" src={fondo} alt="" onError={() => setSinFondo(true)} /> : null}
         <div className="pf-an pf-sg2">
@@ -546,7 +552,7 @@ export default function PerfilServidor({ liga, sv: sv0, ir }) {
             {s.desc ? <p className="pf-sd">{s.desc}</p> : null}
             {/* «Ideal para…» lo escribe Dlx o el dueño del servidor: sin texto, no sale */}
             {ideal ? <p className="pf-id7"><b>Ideal para</b> {ideal.replace(/^ideal para\s*/i, '')}</p> : null}
-            {pa.length ? <p className="pf-pai"><span>{pa.map((c) => <Ban key={c} cc={c} />)}</span>Hay gente de {yLos(pa.map(nombrePais))}{D.paises.size > pa.length ? ' y más países' : ''}</p> : null}
+            {pa.length ? <p className="pf-pai"><span>{pa.map((c) => <Ban key={c} cc={c} />)}</span>Hay gente de {D.paises.size > pa.length ? pa.map(nombrePais).join(', ') + ' y más países' : yLos(pa.map(nombrePais))}</p> : null}
             <div className="pf-ac">
               {https(s.invita) ? <Boton tono="m" href={s.invita}>Entrar a {sigla}</Boton> : null}
               <Avisame sv={sv} />

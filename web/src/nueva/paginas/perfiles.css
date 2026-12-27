@@ -1022,3 +1022,5 @@ button.pf-zga{width:100%;height:100%}
 }.pf-cta .pf-zrs9 :is(a,button):not(.pf-lk){width:44px}
 .pf-cta .pf-zvt h3.pf-gr{word-spacing:.12em}
 .pf-cta :is(.pf-zl0,.pf-zl5,.pf-zth) img:is([src*="/s-"],[src*="/crew-"]){border-radius:50%;object-fit:cover}
+/* (27/12) en celular el primer número (más de un millón) ocupa su renglón y no pisa al de al lado */
+@media(max-width:740px){.pf-zst .pf-zsn>div:first-child{grid-column:1/-1}}
