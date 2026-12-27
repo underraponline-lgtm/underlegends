@@ -102,6 +102,8 @@ else {
   const hit = async (p, met, cuerpo, ses, ciclo) => { const r = await W.ruta(new Request('https://x' + p, { method: met, body: cuerpo ? JSON.stringify(cuerpo) : undefined }), env, !!ciclo, async () => ses || '', { persona: async (id) => (id === ANA ? { aka: 'Ana', cc: 'ar' } : {}), frenado: () => frena, deToken: async (t) => (t === 'tokendeana1' ? ANA : BEA) }); return [r.status, await r.text()]; };
   const p0 = [(await hit('/anotarse/anotar', 'POST', { ev: EV1 }))[0], (await hit('/anotarse/anotar', 'GET', null, ANA))[0], (await hit('/anotarse/anotar', 'POST', { ev: 'x' }, ANA))[0], (await hit('/anotarse/ciclo', 'POST', { accion: 'prender' }, ANA))[0]];
   ok(p0.join() === '401,405,400,403' && !lleg.length, 'sin sesión, mal pedido o sin la clave: no llega nada', p0);
+  const s0 = await hit('/anotarse', 'GET');
+  ok(s0[0] === 200 && /"entrar":1/.test(s0[1]) && /"ev":\[\]/.test(s0[1]) && lleg.length === 1 && lleg[0][1].quien === '', 'sin sesión dice si está prendido, y nada de nadie', s0); lleg.length = 0;
   await hit('/anotarse/anotar', 'POST', { ev: EV1, quien: BEA, aka: 'Otro', cc: 'cl' }, ANA);
   ok(lleg[0][1].quien === ANA && lleg[0][1].aka === 'Ana' && lleg[0][1].cc === 'ar' && lleg[0][1].lista === true, 'el nombre y el país de la Lista ganan a lo que diga el pedido', lleg);
   lleg.length = 0; dc.length = 0;
@@ -117,6 +119,35 @@ else {
   const fs = await import('node:fs');
   const w = fs.readFileSync(new URL('./paginas/_worker.js', import.meta.url), 'utf8'), dep = fs.readFileSync(new URL('./desplegar.py', import.meta.url), 'utf8');
   ok(/'\/api\/anotarse\/anotar'/.test(w) && /'anotarse\.js'/.test(dep), 'la página llega a la ruta y el desplegador sube el módulo');
+}
+// 🌐 el viaje entero en la página (bot/paginas/cuenta.js): ir a Discord con el permiso, volver, abrir la sesión y RECIÉN AHÍ anotarse
+{
+  const vm = await import('node:vm'), fs = await import('node:fs');
+  const viaje = async (vuelta, sinCuenta) => {
+    const guarda = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
+    const pedidos = [], avisos = [], nada = () => {};
+    const c = { sessionStorage: guarda(), localStorage: guarda(), location: { origin: 'https://x', hash: '', href: '' }, history: { replaceState: (_a, _b, u) => { c.fue = u; } }, console, URL, URLSearchParams,
+      document: { addEventListener: nada, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], body: {}, visibilityState: 'visible' }, navigator: {}, setTimeout: nada, setInterval: nada, clearTimeout: nada,
+      Event: class { constructor(n) { this.type = n; } }, dispatchEvent: (e) => { if (e.type === 'lg:anotar') avisos.push(c.ANOTAR); }, addEventListener: nada, DC_APP: '1', D: null, rutaLG: () => 'eventos/123',
+      fetch: async (u, op) => { pedidos.push([u, JSON.parse((op && op.body) || 'null')]); return { status: 200, ok: true, json: async () => (u === '/api/cuenta' ? (sinCuenta ? { error: 'x' } : { id: '7' }) : { ok: true, n: 9 }) }; } };
+    c.window = c; vm.createContext(c);
+    c.leerLS = (_k, x) => x;
+    for (const f of ['guardarLS', 'nuevaCuenta', 'pintaPopCuenta', 'errorCuenta', 'quienSoy', 'urlDe']) c[f] = nada;
+    vm.runInContext(fs.readFileSync(new URL('./paginas/cuenta.js', import.meta.url), 'utf8'), c);
+    c.quienSoy = nada; c.pintaPopCuenta = nada; c.errorCuenta = () => ''; c.nuevaCuenta = () => true; c.urlDe = (x) => x; c.pintaCuenta = nada;
+    vm.runInContext("anotarmeA('55', { aka: 'Ana', cc: 'ar' })", c);
+    const ida = new URL(c.location.href), st = ida.searchParams.get('state');
+    c.__vueltaDC = vuelta(st); vm.runInContext('volverDeDiscord()', c);
+    for (let i = 0; i < 20; i += 1) await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 5));
+    return { ida, pedidos, avisos, fue: c.fue, queda: c.sessionStorage.getItem('lg:anotar') };
+  };
+  const v = await viaje((st) => '#access_token=tok1234567890&state=' + st);
+  ok(/guilds\.join/.test(v.ida.searchParams.get('scope')) && v.ida.searchParams.get('prompt') === 'consent' && v.fue === '#/eventos/123', 'pide el permiso con la pantalla de Discord y vuelve a donde estabas', [v.ida.href, v.fue]);
+  ok(v.pedidos.map((x) => x[0]).join() === '/api/cuenta,/api/anotarse/anotar' && v.pedidos[1][1].ev === '55' && v.pedidos[1][1].aka === 'Ana' && v.pedidos[1][1].token === 'tok1234567890' && !v.queda, 'primero entra y después se anota, una vez', v.pedidos);
+  ok(v.avisos.length === 2 && v.avisos[0].cargando && v.avisos[1].ok && v.avisos[1].ev === '55', 'y la página se entera', v.avisos);
+  const no = await viaje((st) => '#error=access_denied&state=' + st), otro = await viaje(() => '#access_token=tok1234567890&state=najeno'), sin = await viaje((st) => '#access_token=tok1234567890&state=' + st, true);
+  ok(!no.pedidos.length && no.avisos[0].error === 'cancelado' && !otro.pedidos.length && sin.pedidos.length === 1 && sin.avisos[0].error === 'entrar', 'si cancela, si el permiso es de otro viaje o si no se pudo entrar: no se anota nada', [no, otro, sin].map((x) => [x.pedidos, x.avisos]));
 }
 console.log(fallas ? '🔴 anotarse_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ anotarse_prueba: ' + bien + ' bien');
 process.exit(fallas ? 1 : 0);

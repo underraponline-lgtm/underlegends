@@ -1374,6 +1374,11 @@ export default {
     if (url.pathname === '/api/anotarse' || url.pathname === '/api/anotarse/anotar' || url.pathname === '/api/anotarse/bajar') {
       const post = url.pathname !== '/api/anotarse';
       if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
+      // sin sesión la respuesta es la misma para todos («está prendido»): ésa sí va por el borde, un minuto
+      if (!post && !sesion(req)) {
+        return delBorde(ctx, url, 60, () => fetch(ORIGEN + '/anotarse', { headers: { accept: 'application/json' } }),
+          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
+      }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';

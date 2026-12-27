@@ -209,6 +209,8 @@ export async function ruta(req, env, esCiclo, sesionDe, H = {}) {
   if (p !== '/anotarse' && p !== '/anotarse/anotar' && p !== '/anotarse/bajar') return json({ error: 'ruta' }, 404);
   if (req.method !== (p === '/anotarse' ? 'GET' : 'POST')) return json({ error: 'método' }, 405);
   const quien = await sesionDe(env, req);
+  // sin sesión también se dice si está prendido: quien no entró tiene que saber que puede anotarse acá
+  if (!quien && p === '/anotarse') return json({ ok: true, on: (await alObjeto(env, 'anotarse-ver', { quien: '' })).on ? 1 : 0, ev: [], entrar: 1 });
   if (!quien) return json({ error: 'entrar' }, 401);
   if (p === '/anotarse') return json(await alObjeto(env, 'anotarse-ver', { quien }));
   const crudo = await req.text();
