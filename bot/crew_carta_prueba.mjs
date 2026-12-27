@@ -45,8 +45,34 @@ ok(c1.piezas.logo.x === 0 && C.cartaValida(c1).carta && C.mover(c1, 'logo', 5, 5
 ok(C.ponerCifras(base, ['puntos', 'gente', 'dias', 'letra', 'eventos'], 'fila') === null && C.cartaValida(C.ponerCifras(C.sacar(base, 'gente'), ['puntos', 'gente', 'dias', 'letra', 'eventos', 'podios'], 'fila') || C.ponerCifras(C.sacar(base, 'gente'), ['puntos'], 'fila')).carta
   && !C.ponerCifras(base, [], 'fila').piezas.cifras, 'cambiar las cifras las vuelve a acomodar');
 
+// ── elegir, mover e intercambiar (27/12/2026) ──
+const vale = (c) => !!c && !C.problemas(c).length, igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+let pares = 0, cambian = 0, rotas = 0;
+for (const p of plan) {
+  const c = C.desdePlantilla(p, 'liga'), antes = JSON.stringify(c), qs = Object.keys(c.piezas).filter((q) => c.piezas[q].t !== 'fondo');
+  qs.forEach((a, i) => qs.slice(i + 1).forEach((b) => { pares += 1; const n = C.intercambiar(c, a, b); if (!n) return; cambian += 1; if (!vale(n) || igual(n, c) || Object.keys(n.piezas).length !== Object.keys(c.piezas).length) rotas += 1; }));
+  if (JSON.stringify(c) !== antes) rotas += 1;
+}
+ok(!rotas && cambian / pares > 0.95, 'intercambiar dos piezas cualquiera: casi siempre se puede y nunca queda mal (' + cambian + ' de ' + pares + ', ' + rotas + ' rotas)');
+const sube = C.intercambiar(base, 'nombre', 'cifras');
+ok(sube.piezas.cifras.y < sube.piezas.nombre.y && base.piezas.nombre.y < base.piezas.cifras.y && C.intercambiar(base, 'logo', 'logo') === null && C.intercambiar(base, 'logo', 'frase') === null, 'la de abajo sube y la de arriba baja');
+let s1 = C.soltar(base, 'nombre', base.piezas.cifras.x, base.piezas.cifras.y);
+ok(s1.hizo === 'cambio' && s1.con === 'cifras' && vale(s1.carta), 'soltarla encima de otra las cambia de lugar');
+s1 = C.soltar(C.sacar(base, 'gente'), 'cifras', 0, 14);
+ok(s1.hizo === 'movio' && s1.carta.piezas.cifras.y === 14 && C.soltar(base, 'logo', 2, 1).hizo === 'nada' && vale(C.soltar(base, 'nombre', 90, -40).carta), 'soltarla en un lugar libre la deja ahí, y afuera nunca queda');
+ok(C.empujar(base, 'logo', 1, 0).carta.piezas.logo.x === 3 && C.empujar(base, 'cifras', 0, -1).hizo === 'movio' && C.empujar(C.empujar(base, 'cifras', 0, -1).carta, 'cifras', 0, -1).con === 'nombre' && C.empujar(base, 'nombre', 1, 0).hizo === 'nada', 'las flechas: un cuadro, o cambia con la que está pegada');
+let flechas = 0; { let c = C.desdePlantilla('figura', 'mar'); const az = azar; for (let i = 0; i < 400; i++) { const qs = Object.keys(c.piezas), q = qs[Math.floor(az() * qs.length)], d = [[0, 1], [0, -1], [1, 0], [-1, 0]][Math.floor(az() * 4)]; c = az() < 0.5 ? C.empujar(c, q, ...d).carta : C.soltar(c, q, az() * 14 - 1, az() * 18 - 1).carta; if (!vale(c)) flechas += 1; } }
+ok(!flechas, 'cuatrocientos movimientos seguidos sin dejar una pieza encima de otra ni cortada');
+const l0 = C.caja(base, 'logo'), fon = C.poner(base, 'logo', 'fondo');
+ok(C.queHay(base, l0.x + 1, l0.y + 1) === 'logo' && C.queHay(base, 0.2, 0.2) === '' && C.queHay(fon, 0.2, 0.2) === 'logo' && C.queHay(fon, 1, fon.piezas.nombre.y + 0.5) === 'nombre', 'qué pieza se está tocando');
+let formas = 0; const noFormas = []; for (const p of plan) for (const k of Object.keys(C.SILUETAS)) { formas += 1; if (!vale(C.con1(C.desdePlantilla(p, 'liga'), 'silueta', k))) noFormas.push(p + '>' + k); }
+ok(noFormas.length <= 1, 'cambiar la forma acomoda las piezas solo (' + noFormas.join(' ') + ' de ' + formas + ')');
+ok(pal.every((q) => Object.keys(C.ESCENAS).every((e) => !C.noSeLee(C.con1(C.desdePlantilla('portada', q), 'escena', e)).length)), 'con cualquier escena y cualquier paleta la letra se lee');
+ok(C.cartaValida(C.vestir(base, 'nombre', { piel: 'cinta', giro: -2, tinta: 'acento' })).carta.piezas.nombre.piel === 'cinta' && C.cartaValida(C.vestir(base, 'nombre', { piel: 'redondo' })).error && C.cartaValida(C.vestir(base, 'nombre', { giro: 90 })).error
+  && C.cartaValida(C.vestir(base, 'logo', { piel: 'constructor' })).error && cambia((c) => { c.escena = 'https://x.com/a.png'; }).error && cambia((c) => { c.velo = 0; }).error && igual(C.cartaValida(C.vestir(base, 'nombre', { piel: 'suelta', giro: 0, tinta: 'texto' })).carta, C.cartaValida(base).carta), 'cómo va puesta cada pieza sale del catálogo, y lo de siempre no se guarda');
+
 // ── lo que se gana ──
-const listas = { silueta: C.SILUETAS, fondo: C.FONDOS, textura: C.TEXTURAS_CARTA, marco: C.MARCOS, letra: C.LETRAS, efecto: C.EFECTOS };
+const listas = { silueta: C.SILUETAS, fondo: C.FONDOS, escena: C.ESCENAS, textura: C.TEXTURAS_CARTA, marco: C.MARCOS, letra: C.LETRAS, efecto: C.EFECTOS };
 ok(Object.entries(C.ABRE).every(([l, g]) => Object.entries(g).every(([k, p]) => listas[l][k] && (p.t || p.u) && !(p.t < C.TIER_CARTA))) && C.QUE_LISTAS.every((l) => C.opciones(l, TODO).every((x) => x.abierta && x.nombre)),
   'todo lo que se gana existe, tiene nombre y se puede abrir');
 ok(C.leFalta('efecto', 'llamas', { t: 4, u: 11 }) === '1 semana unida más' && C.leFalta('marco', 'fuego', { t: 4, u: 0 }) === 'llegar a Leyenda' && C.leFalta('efecto', 'brillo', { t: 4, u: 2 }) === '', 'lo que falta, en palabras');
@@ -76,7 +102,7 @@ else {
   const tiers = (m, extra) => CW.crewTiersAvisar(o, Object.assign({ sem: '2026-12-21', nombres: [], cambios: [], meritos: m }, extra));
   const nueva = { accion: 'crear', nombre: 'Los del Barrio', sigla: 'LDB', desc: 'La crew de la prueba', entrada: 'abierta' };
   ok(yo(1, 'ana', Object.assign({ escudo: 'esc:escudo.micro.e41373.f6f6f6~o-corona' }, nueva)).error === 'adorno', 'una crew nueva no nace con adornos ganados');
-  ok(yo(1, 'ana', Object.assign({ escudo: 'esc:chapa.micro.0e0e10.f2b705~t-puntos,o-cinta' }, nueva)).ok && pub().logo === 'esc:chapa.micro.0e0e10.f2b705.LDB~t-puntos,o-cinta', 'nace con textura y su sigla en la cinta');
+  ok(yo(1, 'ana', Object.assign({ escudo: 'esc:placa.micro.0e0e10.f2b705~t-puntos,o-cinta' }, nueva)).ok && pub().logo === 'esc:placa.micro.0e0e10.f2b705.LDB~t-puntos,o-cinta', 'nace con textura y su sigla en la cinta');
   ok(yo(1, 'ana', { accion: 'nombre', nombre: 'Los del Barrio', sigla: 'DLB' }).ok && pub().logo.includes('.DLB~'), 'si cambia la sigla, cambia la de la cinta');
   db.prepare("INSERT INTO crew_miembros (k, crew, rol, quien, desde) VALUES ('bea', 'Los del Barrio', 'colider', ?, 1)").run(id(2));
   ok(yo(2, 'bea', { accion: 'carta_guardar', carta: base }).error === 'rol', 'sólo el Líder la diseña');

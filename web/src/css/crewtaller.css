@@ -1,0 +1,44 @@
+/* El taller de la tarjeta de crew (web/src/crewtaller.jsx). Con los colores y las letras del kit del remake: bloques planos,
+   esquinas rectas, títulos condensados. Todo empieza con `ct-`: en el shadow root las clases son de todos. */
+.ct{--ct-n:#030304;--ct-b:#f6f6f6;--ct-c:#f3f3f0;--ct-v:#29b298;--ct-m:#e41373;--ct-t:#0b0b0c;display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:28px;align-items:start;color:var(--ct-b);font:500 16px/1.4 Archivo,sans-serif}
+.ct *{box-sizing:border-box}
+.ct button{font:800 15px/1.1 Archivo,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:0;min-height:44px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+.ct button:disabled{opacity:.35;cursor:default}
+.ct button:focus-visible,.ct [role=button]:focus-visible{outline:3px solid var(--ct-v);outline-offset:2px}
+.ct button[aria-pressed=true]{background:var(--ct-b);color:var(--ct-t);border-color:var(--ct-b)}
+.ct-mesa{position:sticky;top:12px;display:grid;gap:12px}
+.ct-lienzo{position:relative;width:100%;max-width:400px;margin:0 auto;aspect-ratio:300/420;user-select:none;-webkit-user-select:none}
+.ct-lienzo>svg{display:block;width:100%;height:100%;overflow:visible}
+.ct-lienzo .ct-capa{position:absolute;inset:0}
+.ct-pieza{position:absolute;border:2px dashed transparent;cursor:grab;touch-action:none}
+@media (hover:hover){.ct-pieza:hover{border-color:rgba(246,246,246,.55)}}
+.ct-pieza.ct-si{border:3px solid var(--ct-v)}
+.ct-pieza.ct-va{cursor:grabbing;z-index:3;background:rgba(41,178,152,.3)}
+.ct-pieza.ct-cambia{border:3px solid var(--ct-m);background:rgba(228,19,115,.34)}
+.ct-pieza.ct-espera{border:2px dashed var(--ct-m)}
+.ct-pieza.ct-mal{border:3px solid #ff5a4d}
+.ct-cae{position:absolute;border:3px solid var(--ct-v);pointer-events:none}
+.ct-aviso{min-height:22px;margin:0;font-weight:700;text-align:center}
+.ct-fila{display:flex;flex-wrap:wrap;gap:8px}
+.ct-nombre{margin:0;font:900 26px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
+.ct-herr{background:var(--ct-c);color:var(--ct-t);padding:14px;display:grid;gap:12px}
+.ct-herr button[aria-pressed=true]{background:var(--ct-t);color:var(--ct-b);border-color:var(--ct-t)}
+.ct .ct-cam{background:var(--ct-m);border-color:var(--ct-m);color:#fff}
+.ct-herr button.ct-cam[aria-pressed=true]{background:#fff;border-color:var(--ct-m);color:#8f0a47}
+.ct-flechas{display:grid;grid-template-columns:repeat(4,44px);gap:6px}
+.ct-flechas button{padding:0;font-size:20px}
+.ct-tit{margin:0 0 10px;font:900 30px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
+.ct-panel{display:grid;gap:26px}
+.ct-pest{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.ct-pest button{flex:none}
+.ct-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.ct .ct-op{display:grid;gap:6px;padding:6px;text-align:left;align-content:start;border-color:rgba(246,246,246,.28);font-size:14px}
+.ct .ct-op[aria-pressed=true]{border-color:var(--ct-b)}
+.ct-op svg{width:100%;height:auto;display:block}
+.ct-op small{font:600 12px/1.25 Archivo,sans-serif;opacity:.8}
+.ct-color{display:flex;align-items:center;gap:10px;font-weight:700}
+.ct-color input{width:52px;height:44px;padding:0;border:2px solid var(--ct-b);background:none}
+.ct-pal{display:flex;gap:0;height:26px}
+.ct-pal i{flex:1}
+.ct-frase{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--ct-b);border-radius:0;background:#0b0b0c;color:var(--ct-b);font:600 16px/1.3 Archivo,sans-serif}
+@media (max-width:820px){.ct{grid-template-columns:minmax(0,1fr);gap:20px}.ct-mesa{position:static}.ct-lienzo{max-width:300px}.ct-ops{grid-template-columns:repeat(3,minmax(0,1fr))}}

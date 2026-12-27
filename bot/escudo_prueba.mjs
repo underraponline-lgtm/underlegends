@@ -12,13 +12,13 @@ const RUTA = new URL('./escudo_casos.json', import.meta.url);
 const k = Object.keys;
 const uno = (xs, i) => xs[i % xs.length];
 const cods = [];
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 48; i++) {
   cods.push(P.escribirPiezas({ forma: uno(k(P.FORMAS), i), simb: uno(k(P.SIMBOLOS), i), a: uno(P.COLORES, i), b: uno(P.COLORES, i + 5), c: uno(P.COLORES, i + 9),
     div: uno(k(P.DIVISIONES), i), borde: uno(P.BORDES, i), tex: i % 3 ? uno(k(P.TEXTURAS), i) : '', texf: 1 + (i % 3), tam: 60 + (i % 15) * 5, giro: -45 + (i % 19) * 5,
     sube: -15 + (i % 7) * 5, espejo: i % 2, contorno: i % 4 ? 0 : 1, simb2: i % 2 ? uno(k(P.SIMBOLOS).filter((x) => x !== 'sigla'), i + 3) : '', lugar2: uno(k(P.LUGARES), i),
     c2: i % 5 ? '' : 'abcdef', cborde: i % 3 ? '030304' : 'c9a227', adorno: uno(['', ...k(P.NOMBRE_ADORNO)], i), cadorno: i % 2 ? 'f2b705' : '' }));
 }
-cods.push('esc:escudo.sigla.112233.f2b705.liso.ninguno.f2b705.ÑÑ', 'esc:escudo.micro.123456.f6f6f6~t-puntos', 'esc:chapa.micro.0e0e10.f2b705.LDB~o-cinta');
+cods.push('esc:escudo.sigla.112233.f2b705.liso.ninguno.f2b705.ÑÑ', 'esc:escudo.micro.123456.f6f6f6~t-puntos', 'esc:placa.micro.0e0e10.f2b705.LDB~o-cinta');
 const malos = ['esc:escudo.micro.123456.f6f6f6~', 'esc:escudo.micro.123456.f6f6f6~t-nada', 'esc:escudo.micro.123456.f6f6f6~z-90,t-puntos', 'esc:escudo.micro.123456.f6f6f6~z-100',
   'esc:escudo.micro.123456.f6f6f6~z-91', 'esc:escudo.micro.123456.f6f6f6~g--050', 'esc:escudo.micro.123456.f6f6f6~t-puntos,t-rayas', 'esc:escudo.micro.123456.f6f6f6~s-sigla',
   'esc:constructor.micro.123456.f6f6f6~t-puntos', 'esc:escudo.toString.123456.f6f6f6~t-puntos', 'esc:escudo.micro.123456.f6f6f6~o-corona"><script>'];
@@ -36,9 +36,9 @@ const viejos = ['esc:circulo.estrella.e5484d.29b298', 'esc:rombo.micro.29b298.9b
 ok(viejos.every((c) => P.piezasOk(c) && !P.esNuevo(P.leerPiezas(c)) && P.ponerSigla(P.escribirPiezas(P.leerPiezas(c)), P.leerPiezas(c).sigla) === c), 'los escudos de hoy se leen igual y van por el dibujo de siempre');
 
 // ── la sigla, los colores y lo que se gana ──
-ok(P.ponerSigla('esc:chapa.micro.0e0e10.f2b705~o-cinta', 'LDB') === 'esc:chapa.micro.0e0e10.f2b705.LDB~o-cinta'
-  && P.ponerSigla('esc:chapa.micro.0e0e10.f2b705.LDB~o-cinta', 'KS') === 'esc:chapa.micro.0e0e10.f2b705.KS~o-cinta'
-  && P.ponerSigla('esc:chapa.micro.0e0e10.f2b705~t-puntos', 'KS') === 'esc:chapa.micro.0e0e10.f2b705~t-puntos', 'la cinta lleva la sigla y cambia con la de la crew');
+ok(P.ponerSigla('esc:placa.micro.0e0e10.f2b705~o-cinta', 'LDB') === 'esc:placa.micro.0e0e10.f2b705.LDB~o-cinta'
+  && P.ponerSigla('esc:placa.micro.0e0e10.f2b705.LDB~o-cinta', 'KS') === 'esc:placa.micro.0e0e10.f2b705.KS~o-cinta'
+  && P.ponerSigla('esc:placa.micro.0e0e10.f2b705~t-puntos', 'KS') === 'esc:placa.micro.0e0e10.f2b705~t-puntos', 'la cinta lleva la sigla y cambia con la de la crew');
 ok(!P.piezasOk('esc:escudo.micro.123456.123456') && !P.piezasOk('esc:escudo.micro.123456.133557') && P.piezasOk('esc:escudo.micro.123456.f0f0f0')
   && P.piezasOk('esc:escudo.micro.9b5cff.2f6fdb'), 'un color libre vale si el símbolo se ve; entre los 16 de siempre, como antes');
 ok(P.adornoCerrado('esc:escudo.micro.123456.f6f6f6~o-corona', { tm: 3, u: 9 }) === 'corona' && P.adornoCerrado('esc:escudo.micro.123456.f6f6f6~o-corona', { tm: 4 }) === ''

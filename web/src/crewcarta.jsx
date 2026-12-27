@@ -4,51 +4,66 @@
 // ⚠️ EL DIBUJO ES NEUTRO, A PROPÓSITO: sirve para probar que todo lo que se elige se ve. El estilo final es del remake
 // (Dlx: «el estilo eso lo tiene en el otro chat»), que puede cambiar cada `case` de acá sin tocar las reglas.
 //
-//   <CartaCrew carta v={…de armarCrews()} cifras={cifrasCrew(v, liga)} cara={(k) => url} tier={{nombre, color}} />
-//   const ed = useCarta(inicial, mia.meritos)   → ed.carta, ed.cambiar({…}), ed.mover('logo', x, y), ed.deshacer()…
-import { useId, useMemo, useReducer } from 'react';
+//   <CartaCrew carta v={…de armarCrews()} cifras={cifrasCrew(v, liga)} cara={(k) => url} foto={(escena) => url} tier={{nombre, color}} />
+//   const ed = useCarta(inicial, mia.meritos)   → ed.carta, ed.elegir('logo'), ed.soltar('logo', x, y), ed.deshacer()…
+//   El taller para probarlo todo, con el arrastre ya resuelto: web/src/crewtaller.jsx
+import { useId, useMemo, useReducer, useState } from 'react';
 import * as C from '../../bot/crew_carta.js';
-import { TEXTURAS, TEXTURA_TAM } from '../../bot/escudo_piezas.js';
+import { TEXTURAS, TEXTURA_TAM, SIMBOLOS } from '../../bot/escudo_piezas.js';
 import { Escudo, escudoDe } from './escudo.jsx';
 
 export * from '../../bot/crew_carta.js';
 
 const DIA = 86400000;
 // de 100,000 para arriba, «148K»: con siete signos la cifra quedaba más chica que las de al lado
-const mil = (n) => (n >= 100000 ? Math.floor(n / 1000) + 'K' : Math.round(n).toLocaleString('es-MX'));
+const mil = (n) => (n >= 1e6 ? (Math.floor(n / 1e4) / 100).toFixed(2).replace(/0$/, '') + 'M' : n >= 100000 ? Math.floor(n / 1000) + 'K' : Math.round(n).toLocaleString('es-MX'));
 /** Las cifras que la crew tiene HOY, ya escritas: `{puntos: '12,300'}`. Lo que no tiene dato no está, y la tarjeta no lo
  *  dibuja. `v`: su fila de `armarCrews()`; `puesto`: su lugar en el ranking de crews, si se sabe. */
 export function cifrasCrew(v, liga, puesto) {
   const suma = (f) => v.filas.reduce((n, x) => n + (Number(f(x)) || 0), 0);
-  const u = (v.c.mer || [])[1];
+  const u = (v.c.mer || [])[1], du = suma((f) => (f.du || [])[0]), dt = suma((f) => (f.du || [])[1]);
   const out = { puesto: puesto ? '#' + puesto : '', puntos: v.pts ? mil(v.pts) : '', semana: mil(v.semPts || 0), gente: String(v.ks.length), activos: v.jugaron + '/' + v.ks.length,
-    unidas: u === undefined ? '' : String(u), eventos: mil(suma((f) => f.ev)), podios: mil(suma((f) => f.pod)), duelos: mil(suma((f) => (f.du || [])[0])),
+    unidas: u === undefined ? '' : String(u), eventos: mil(suma((f) => f.ev)), podios: mil(suma((f) => f.pod)), duelos: mil(du),
+    oros: mil(suma((f) => f.oro)), promedio: v.pts && v.ks.length ? mil(v.pts / v.ks.length) : '', porduelos: dt ? Math.round((du * 100) / dt) + '%' : '', mejor: v.mejor || '',
     letra: v.letra || '', paises: v.ccs.length ? String(v.ccs.length) : '', dias: v.c.creada ? mil(Math.max(0, Math.floor((liga.ahora - v.c.creada) / DIA))) : '' };
   for (const k of Object.keys(out)) if (!out[k]) delete out[k];
   return out;
 }
 
+/** La figura: quien más puntos lleva en la temporada. `''` si nadie sumó. */
+export const figuraDe = (v) => v.filas.reduce((m, f) => ((Number(f.pts) || 0) > (m ? m.pts : 0) ? f : m), null);
+/** El Líder, si la crew tiene. */
+export const liderDe = (v) => ((v.c.gente || []).find((g) => g[1] === 'lider') || [])[0] || '';
+const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+
 const ANCLA = { izq: 'start', centro: 'middle', der: 'end' };
-const FUENTE = { angosta: "'Barlow Condensed',Archivo,sans-serif" };
+/** Cada letra: su ancho (Archivo va de 62 a 125 %) y cuánto mide un signo contra el alto, para que entre siempre. */
+const TIPO = { condensada: ['62%', 0.47], gruesa: ['100%', 0.72], ancha: ['125%', 0.88], angosta: ['78%', 0.56] };
+const tipo = (l) => TIPO[l] || (l === 'sombra' || l === 'doble' ? TIPO.condensada : TIPO.gruesa);
 /** Un texto que entra siempre en su caja: se achica hasta entrar (los nombres de crew llegan a 24 letras). */
-const entra = (txt, w, letra) => (w - 16) / (Math.max(1, [...txt].length) * (letra === 'angosta' ? 0.47 : 0.7));
-function Texto({ r, lado, txt, col, letra = 'gruesa', alto = 0.82, peso = 900, y, tam }) {
+const entra = (txt, w, letra) => (w - 16) / (Math.max(1, [...txt].length) * tipo(letra)[1]);
+function Texto({ r, lado, txt, col, letra = 'gruesa', alto = 0.82, peso = 900, y, tam, som, eco, hondo }) {
   const fs = tam || Math.min(r.h * alto, entra(txt, r.w, letra));
   const x = lado === 'izq' ? r.x + 8 : lado === 'der' ? r.x + r.w - 8 : r.x + r.w / 2, cy = y === undefined ? r.y + r.h / 2 : y;
-  const hueco = letra === 'contorno';
-  return <text x={x} y={cy} dy="0.35em" textAnchor={ANCLA[lado]} fontSize={fs} fontWeight={letra === 'angosta' ? 700 : peso} fill={col} fillOpacity={hueco ? 0.16 : undefined} stroke={hueco ? col : undefined}
-    strokeWidth={hueco ? Math.max(1, fs * 0.045) : undefined} fontStyle={letra === 'inclinada' ? 'italic' : undefined} transform={letra === 'inclinada' ? 'translate(' + cy * 0.14 + ' 0) skewX(-8)' : undefined}
-    style={{ fontFamily: FUENTE[letra] || 'Archivo,sans-serif', wordSpacing: '.1em' }}>{txt}</text>;
+  const hueco = letra === 'contorno', k = Math.max(1.5, fs * 0.07);
+  const t = (n, x2, y2, extra) => <text key={n} x={x2} y={y2} dy="0.35em" textAnchor={ANCLA[lado]} fontSize={fs} fontWeight={peso} fill={col} {...extra}
+    fontStyle={letra === 'inclinada' ? 'italic' : undefined} transform={letra === 'inclinada' ? 'translate(' + cy * 0.14 + ' 0) skewX(-8)' : undefined}
+    style={{ fontFamily: 'Archivo,sans-serif', fontStretch: tipo(letra)[0], wordSpacing: '.14em' }}>{txt}</text>;
+  // las letras variables se dibujan en pedazos que se pisan: el borde va por detrás y el relleno tapa las uniones
+  if (hueco) return t(0, x, cy, { fill: hondo || '#030304', stroke: col, strokeWidth: Math.max(2.4, fs * 0.1), strokeLinejoin: 'round', paintOrder: 'stroke' });
+  if (letra === 'sombra') return <>{t(1, x + k, cy + k, { fill: som || '#030304' })}{t(0, x, cy)}</>;
+  if (letra === 'doble') return <>{t(1, x + k * 1.3, cy + k * 1.3, { fill: som || eco || '#030304' })}{t(0, x, cy)}</>;
+  return t(0, x, cy);
 }
 /** El nombre: en dos líneas si así sale más grande («Rimadores Internacionales» en una sola quedaba en 14 px). */
-function Nombre({ r, lado, txt, col, letra, alto = 0.82 }) {
+function Nombre({ r, lado, txt, col, letra, alto = 0.82, som, eco, hondo }) {
   const ps = txt.split(' ');
   let ls = [txt], fs = Math.min(r.h * alto, entra(txt, r.w, letra));
   for (let i = 1; i < ps.length; i++) {
     const dos = [ps.slice(0, i).join(' '), ps.slice(i).join(' ')], f = Math.min((r.h * alto) / 1.9, entra(dos[0], r.w, letra), entra(dos[1], r.w, letra));
     if (f > fs * 1.08) { ls = dos; fs = f; }
   }
-  return ls.map((l, i) => <Texto key={i} r={r} lado={lado} txt={l} col={col} letra={letra} tam={fs} y={r.y + r.h / 2 + (i - (ls.length - 1) / 2) * fs * 0.98} />);
+  return ls.map((l, i) => <Texto key={i} r={r} lado={lado} txt={l} col={col} letra={letra} som={som} eco={eco} hondo={hondo} tam={fs} y={r.y + r.h / 2 + (i - (ls.length - 1) / 2) * fs * 0.94} />);
 }
 /** La frase, en una o dos líneas. */
 function Frase({ r, lado, txt, col }) {
@@ -73,8 +88,26 @@ function Fondo({ c, id }) {
     case 'rayos': return <>{lleno(a)}{Array.from({ length: 12 }, (_, i) => { const p = (g) => [W / 2 + 460 * Math.cos(g), H * 0.36 + 460 * Math.sin(g)].join(' '); const g = (i * Math.PI) / 6; return <path key={i} d={'M' + W / 2 + ' ' + H * 0.36 + ' L' + p(g) + ' L' + p(g + Math.PI / 12) + ' Z'} fill={b} />; })}</>;
     case 'foco': return <><defs><radialGradient id={id + 'g'} cx="0.5" cy="0.34" r="0.7"><stop offset="0" stopColor={b} /><stop offset="1" stopColor={a} /></radialGradient></defs>{lleno('url(#' + id + 'g)')}</>;
     case 'horizonte': return <>{lleno(a)}<path d={'M0 ' + H * 0.74 + ' L52 ' + H * 0.62 + ' L96 ' + H * 0.71 + ' L158 ' + H * 0.56 + ' L214 ' + H * 0.7 + ' L256 ' + H * 0.61 + ' L300 ' + H * 0.7 + ' V' + H + ' H0 Z'} fill={b} /></>;
+    case 'corte': return <>{lleno(a)}<rect y={H * 0.6} width={W} height={H * 0.4} fill={b} /></>;
+    case 'rasgado': { const ys = (o) => Array.from({ length: 31 }, (_, i) => 'L' + i * 10 + ' ' + (H * 0.58 + o + Math.sin(i * 0.5) * 5 + (((i * 7919) % 13) - 6) * 1.1)).join(' '); return <>{lleno(a)}<path d={'M0 ' + H + ' ' + ys(-7) + ' V' + H + ' Z'} fill="#f6f6f6" opacity="0.85" /><path d={'M0 ' + H + ' ' + ys(0) + ' V' + H + ' Z'} fill={b} /></>; }
+    case 'disco': return <>{lleno(a)}<circle cx={W / 2} cy={H * 0.36} r="138" fill={b} /></>;
+    case 'aspa': return <>{lleno(a)}<path d={'M0 0 H62 L' + W + ' ' + (H - 62) + ' V' + H + ' H' + (W - 62) + ' L0 62 Z M' + W + ' 0 H' + (W - 62) + ' L0 ' + (H - 62) + ' V' + H + ' H62 L' + W + ' 62 Z'} fill={b} /></>;
+    case 'cuadros': return <>{lleno(a)}{Array.from({ length: 24 }, (_, i) => ((i % 4) + Math.floor(i / 4)) % 2 ? <rect key={i} x={(i % 4) * 75} y={Math.floor(i / 4) * 70} width="75" height="70" fill={b} /> : null)}</>;
+    case 'escalera': return <>{lleno(a)}<path d={'M0 ' + H + ' V320 H60 V270 H120 V220 H180 V170 H240 V120 H300 V' + H + ' Z'} fill={b} /></>;
+    case 'ondas': return <>{lleno(a)}<path d={[0, 1, 2, 3, 4].map((i) => 'M-10 ' + (60 + i * 84) + ' q40 -34 80 0 t80 0 t80 0 t80 0 v34 q-40 34 -80 0 t-80 0 t-80 0 t-80 0 Z').join(' ')} fill={b} /></>;
+    case 'brochazo': return <>{lleno(a)}<path d="M-10 196 L38 176 L120 168 L210 150 L312 138 L304 172 L312 196 L298 226 L310 262 L236 272 L150 288 L64 292 L-10 312 L4 280 L-10 252 L6 226 Z M20 164 L180 134 L176 142 L24 172 Z M120 300 L286 280 L282 288 L124 308 Z" fill={b} /></>;
     default: return lleno(a);
   }
+}
+/** La escena: la foto de fondo, con el color de la tarjeta encima como un velo (`VELOS`). Sin foto, sólo el color. */
+function Escena({ c, id, foto, letras }) {
+  const url = c.escena !== 'ninguna' && foto ? foto(c.escena) : '';
+  if (!url) return <Fondo c={c} id={id} />;
+  // la foto es apaisada y la tarjeta no: se ve la parte que dice `ESCENAS`
+  return <><image href={url} width={C.ANCHO} height={C.ALTO} preserveAspectRatio={(C.ESCENAS[c.escena][1] < 0.4 ? 'xMin' : C.ESCENAS[c.escena][1] > 0.6 ? 'xMax' : 'xMid') + 'YMid slice'} /><g opacity={C.ASOMA[c.velo]}><Fondo c={c} id={id} /></g>
+    <filter id={id + 'vb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
+    <mask id={id + 'vm'} maskUnits="userSpaceOnUse" x="0" y="0" width={C.ANCHO} height={C.ALTO}><g filter={'url(#' + id + 'vb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill="#fff" />)}</g></mask>
+    <g mask={'url(#' + id + 'vm)'}><g opacity={1 - (1 - C.VELOS[c.velo]) / (1 - C.ASOMA[c.velo])}><Fondo c={c} id={id + 'x'} /></g></g></>;
 }
 function Textura({ c, id }) {
   if (!TEXTURAS[c.textura]) return null;
@@ -96,6 +129,12 @@ function Marco({ c, d }) {
     case 'metal': return <>{linea(18)}{linea(7, { stroke: '#fff', opacity: 0.45, ...dentro(0.985) })}{linea(1.4, { stroke: '#000', opacity: 0.5, ...dentro(0.94) })}</>;
     case 'escamas': return <>{linea(10)}{linea(20, { strokeDasharray: '9 5', opacity: 0.85 })}{linea(1.4, dentro(0.925))}</>;
     case 'fuego': return <>{linea(26, { opacity: 0.18 })}{linea(17, { opacity: 0.4, strokeDasharray: '22 7 9 5' })}{linea(8)}{linea(2, { stroke: '#fff', opacity: 0.7 })}</>;
+    case 'interior': return linea(2, dentro(0.945));
+    case 'punteado': return <>{linea(10)}{linea(2.4, { strokeDasharray: '1 8', strokeLinecap: 'round', ...dentro(0.94) })}</>;
+    case 'barras': return <><rect width="300" height="11" fill={col} /><rect y="409" width="300" height="11" fill={col} /></>;
+    case 'lado': return <rect width="11" height="420" fill={col} />;
+    case 'cinta': return <>{[[17, 17, -45], [283, 17, 45], [283, 403, -45], [17, 403, 45]].map(([x, y, g], i) => <path key={i} transform={'translate(' + x + ' ' + y + ') rotate(' + g + ')'} d="M-52 -9 L-46 -5 L-52 0 L-46 5 L-52 10 H52 L46 5 L52 0 L46 -5 L52 -9 Z" fill={col} />)}</>;
+    case 'neon': return <>{linea(20, { opacity: 0.16, ...dentro(0.965) })}{linea(9, { opacity: 0.35, ...dentro(0.965) })}{linea(3, dentro(0.965))}{linea(1, { stroke: '#fff', ...dentro(0.965) })}</>;
     default: return linea(8);
   }
 }
@@ -114,58 +153,109 @@ function Efecto({ c, id, logo }) {
     case 'llamas': return <>{css('l', '0%,to{transform:scaleY(1)}50%{transform:scaleY(1.28)}')}<g fill={'#' + c.cmarco} opacity="0.5">{serie(10, (i) => <path key={i} opacity={i % 2 ? 0.55 : 0.85} d={'M' + (i * 32 - 8) + ' 424 q-4 -34 14 -' + (48 + (i % 3) * 16) + ' q4 22 12 26 q12 14 6 ' + (22 + (i % 3) * 16) + ' Z'} {...an('l', 1.1 + (i % 4) * 0.22, i * 0.4)} />)}</g></>;
     case 'aura': return <>{css('a', '0%,to{opacity:.15}50%{opacity:.55}')}<path d={C.SILUETAS[c.silueta].map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ') + ' Z'} fill="none" stroke={col} strokeWidth="46" {...an('a', 3.2)} /></>;
     case 'dragon': return <>{css('d', '0%,to{transform:translateX(-30px) scaleX(.9);opacity:.35}50%{transform:translateX(16px) scaleX(1.06);opacity:.8}')}<g fill={'#' + c.cmarco} opacity="0.55">{[0, 1, 2].map((i) => <path key={i} opacity={0.5 - i * 0.12} d={'M-20 ' + (400 - i * 34) + ' C80 ' + (330 - i * 30) + ' 170 ' + (420 - i * 30) + ' 330 ' + (330 - i * 36) + ' C230 ' + (440 - i * 24) + ' 120 ' + (400 - i * 12) + ' -20 440 Z'} {...an('d', 3.6 + i, i)} />)}</g></>;
+    case 'lluvia': return <>{css('r', 'from{transform:translate(20px,-60px)}to{transform:translate(-60px,480px)}')}<g stroke={'#' + c.texto} strokeWidth="1.3" opacity="0.4">{serie(22, (i, x) => <path key={i} d={'M' + (x + 30) + ' -30 l-4 24'} {...an('r', 1.1 + (i % 5) * 0.16, i * 0.31)} />)}</g></>;
+    case 'parpadeo': return <>{css('n', '0%,18%,22%,62%,66%,to{opacity:.6}20%,64%{opacity:.08}')}<g {...an('n', 4.5)}><path d={C.SILUETAS[c.silueta].map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ') + ' Z'} fill="none" stroke={col} strokeWidth="30" /></g></>;
+    case 'ondas': return <>{css('o', '0%,to{transform:scaleY(.35)}50%{transform:scaleY(1)}')}<g fill={col} opacity="0.4">{Array.from({ length: 25 }, (_, i) => <rect key={i} x={i * 12 + 3} y={420 - 26 - ((i * 37) % 44)} width="6" height={26 + ((i * 37) % 44)} {...an('o', 0.9 + (i % 5) * 0.17, i * 0.23)} />)}</g></>;
+    case 'confeti': return <>{css('f', 'from{transform:translateY(-40px) rotate(0)}to{transform:translateY(470px) rotate(540deg)}')}<g opacity="0.8">{serie(20, (i, x) => <rect key={i} x={x} y="-10" width="6" height="3.4" fill={i % 3 ? col : '#' + c.cmarco} {...an('f', 4 + (i % 5) * 0.7, i * 0.83, { transformOrigin: '50% 50%' })} />)}</g></>;
     default: return null;
   }
 }
 
+/** La placa de una pieza (`PIELES`): dónde se pinta y de qué color va la letra encima. */
+function placa(c, p, q, r) {
+  const tinta = '#' + c[p.tinta || C.tintaDe(q)], ac = '#' + c.acento, piel = p.piel || 'suelta';
+  if (piel === 'papel' || piel === 'bloque' || piel === 'cinta') {
+    const f = piel === 'papel' ? 'f6f6f6' : p.tinta === 'texto' ? c.texto : c.acento, x = r.x + 3, y = r.y + 2, w = r.w - 6, h = r.h - 4, n = Math.max(3, Math.round(h / 9)), d = h / n;
+    const borde = (de, hacia) => Array.from({ length: n * 2 }, (_, i) => 'l' + (i % 2 ? -hacia : hacia) * 4 + ' ' + (de * d) / 2).join(' ');
+    return { col: '#' + C.sobre(f), ac: '#' + C.sobre(f), fondo: piel === 'cinta' ? <path d={'M' + x + ' ' + y + ' H' + (x + w) + ' ' + borde(1, -1) + ' H' + x + ' ' + borde(-1, 1) + ' Z'} fill={'#' + f} />
+      : <><rect x={x + 3} y={y + 4} width={w} height={h} fill="#030304" opacity="0.55" /><rect x={x} y={y} width={w} height={h} fill={'#' + f} /></> };
+  }
+  return { col: tinta, ac: q === 'cifras' && p.tinta === 'acento' ? '#' + c.texto : ac, fondo: piel === 'linea' ? <rect x={r.x + 8} y={r.y + r.h - 4} width={r.w - 16} height="3" fill={ac} />
+    : piel === 'caja' ? <rect x={r.x + 4} y={r.y + 3} width={r.w - 8} height={r.h - 6} fill="none" stroke={tinta} strokeWidth="2" /> : null };
+}
+
 /** La tarjeta. `quieta`: sin efecto (para una lista larga). Lo que no tenga dato no se dibuja. */
-export function CartaCrew({ carta: c, v, cifras = {}, cara, tier, puesto, quieta }) {
+export function CartaCrew({ carta: c, v, cifras = {}, cara, foto, bandera = (cc) => '/banderas/g/' + cc + '.webp', tier, puesto, quieta }) {
   const id = 'cc' + useId().replace(/[^a-zA-Z0-9]/g, '');
   const d = C.SILUETAS[c.silueta].map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ') + ' Z';
-  const tx = '#' + c.texto, ac = '#' + c.acento;
   const nombre = v.c.nombre || v.c.id, sigla = v.c.sigla || '';
   const caja = (q) => { const x = C.caja(c, q); return x ? C.enPixeles(x) : null; };
   const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 15, w: 390, h: 390 } : caja('logo');
   const lado = Math.min(rl.w, rl.h) - 10, esc = escudoDe(v.logo, nombre);
   const lx = L.lado === 'izq' ? rl.x + 5 : L.lado === 'der' ? rl.x + rl.w - lado - 5 : rl.x + (rl.w - lado) / 2, ly = rl.y + (rl.h - lado) / 2;
-  const logo = <svg x={lx} y={ly} width={lado} height={lado} opacity={L.t === 'fondo' ? 0.2 : 1}>
-    {esc ? <Escudo e={esc} sigla={sigla} /> : <image href={v.logo} width={lado} height={lado} preserveAspectRatio="xMidYMid meet" />}</svg>;
-  const piezas = Object.keys(c.piezas).filter((q) => q !== 'logo').map((q) => {
-    const r = caja(q), p = c.piezas[q];
-    if (!r) return null;
+  const gira = (p, r) => (p.giro ? 'rotate(' + p.giro + ' ' + (r.x + r.w / 2) + ' ' + (r.y + r.h / 2) + ')' : undefined);
+  const dib = (e) => <svg x={lx + (lado * (1 - e)) / 2} y={ly + (lado * (1 - e)) / 2} width={lado * e} height={lado * e} opacity={L.t === 'fondo' ? 0.2 : 1}>
+    {esc ? <Escudo e={esc} sigla={sigla} /> : <image href={v.logo} width={lado * e} height={lado * e} preserveAspectRatio="xMidYMid meet" />}</svg>;
+  const cx = lx + lado / 2, cy = ly + lado / 2, R = lado / 2, piel = L.t === 'fondo' ? 'suelta' : L.piel || 'suelta';
+  // en círculo, como en la página de Crews: el campo del escudo llena el círculo; un logo subido se recorta
+  const enCirculo = (borde, w) => <><circle cx={cx + 3} cy={cy + 5} r={R} fill="#030304" opacity="0.5" /><circle cx={cx} cy={cy} r={R} fill={esc ? '#' + esc.a : '#' + c.a} />
+    {esc && esc.forma !== 'circulo' ? dib(0.7) : <><clipPath id={id + 'l'}><circle cx={cx} cy={cy} r={R - w / 2} /></clipPath><g clipPath={'url(#' + id + 'l)'}>{dib(esc ? 1.02 : 1)}</g></>}<circle cx={cx} cy={cy} r={R - w / 2} fill="none" stroke={borde} strokeWidth={w} /></>;
+  const logo = <g transform={gira(L, rl)}>{piel === 'redondo' ? enCirculo('#030304', Math.max(4, lado * 0.045)) : piel === 'blanco' ? enCirculo('#f6f6f6', Math.max(4, lado * 0.05))
+    : piel === 'bloque' ? <><rect x={lx + 4} y={ly + 5} width={lado} height={lado} fill="#030304" opacity="0.55" /><rect x={lx} y={ly} width={lado} height={lado} fill={'#' + c.acento} />{dib(0.82)}</>
+      : piel === 'pegatina' ? <g transform="rotate(-5)" style={{ transformBox: 'fill-box', transformOrigin: 'center' }}><g style={{ filter: 'drop-shadow(2.5px 0 0 #f6f6f6) drop-shadow(-2.5px 0 0 #f6f6f6) drop-shadow(0 2.5px 0 #f6f6f6) drop-shadow(0 -2.5px 0 #f6f6f6) drop-shadow(3px 5px 0 rgba(3,3,4,.6))' }}>{dib(0.88)}</g></g> : dib(1)}</g>;
+  // una persona con su foto: la figura y el Líder
+  const persona = (k, f, que, r, p, k2) => {
+    const t2 = r.h - 12, x = p.lado === 'der' ? r.x + r.w - 8 - t2 : r.x + 8, url = cara ? cara(k) : '', b = { x: p.lado === 'der' ? r.x : x + t2 - 1, y: r.y, w: r.w - t2 - 7, h: r.h };
+    const lad = p.lado === 'der' ? 'der' : 'izq';
+    return <><clipPath id={id + k2}><rect x={x} y={r.y + 6} width={t2} height={t2} /></clipPath><rect x={x} y={r.y + 6} width={t2} height={t2} fill={'#' + c.b} />
+      {url ? <image href={url} x={x} y={r.y + 6} width={t2} height={t2} preserveAspectRatio="xMidYMid slice" clipPath={'url(#' + id + k2 + ')'} /> : <Texto r={{ x, y: r.y + 6, w: t2, h: t2 }} lado="centro" txt={(f.n || k)[0].toUpperCase()} col={'#' + c.texto} alto={0.6} />}
+      <Texto r={{ ...b, y: b.y + b.h * 0.14, h: b.h * 0.26 }} lado={lad} txt={que} col={r.ac} alto={0.7} peso={800} /><Nombre r={{ ...b, y: b.y + b.h * 0.38, h: b.h * 0.5 }} lado={lad} txt={(f.n || k).toUpperCase()} col={r.col} letra="condensada" alto={0.9} /></>;
+  };
+  const dentro = (q, r, p) => {
+    const { col: tx, ac } = r, plana = c.letra === 'sello' ? 'gruesa' : c.letra, som = p.piel && p.piel !== 'suelta' ? (tx === '#030304' ? '#b9b9b4' : '#030304') : undefined;
     if (q === 'nombre') return c.letra === 'sello'
-      ? <g key={q} transform={'rotate(-3 ' + (r.x + r.w / 2) + ' ' + (r.y + r.h / 2) + ')'}><rect x={r.x + 9} y={r.y + r.h * 0.1} width={r.w - 18} height={r.h * 0.8} fill="none" stroke={tx} strokeWidth="2.5" /><Nombre r={{ x: r.x + 8, y: r.y, w: r.w - 16, h: r.h }} lado={p.lado} txt={nombre.toUpperCase()} col={tx} alto={0.66} /></g>
-      : <Nombre key={q} r={r} lado={p.lado} txt={nombre.toUpperCase()} col={tx} letra={c.letra} />;
-    if (q === 'sigla') return sigla ? <Texto key={q} r={r} lado={p.lado} txt={sigla} col={ac} letra={c.letra === 'sello' ? 'gruesa' : c.letra} /> : null;
-    if (q === 'frase') return <Frase key={q} r={r} lado={p.lado} txt={c.frase} col={tx} />;
-    if (q === 'puesto') return puesto ? <Texto key={q} r={r} lado={p.lado} txt={'#' + puesto} col={ac} letra={c.letra === 'sello' ? 'gruesa' : c.letra} /> : null;
-    if (q === 'tier') return tier ? <g key={q}><rect x={r.x + 7} y={r.y + r.h / 2 - 12} width={r.w - 14} height="24" rx="3" fill={tier.color} /><Texto r={{ x: r.x + 4, y: r.y + r.h / 2 - 12, w: r.w - 8, h: 24 }} lado="centro" txt={tier.nombre.toUpperCase()} col="#0a0a0c" alto={0.56} /></g> : null;
+      ? <g transform={'rotate(-3 ' + (r.x + r.w / 2) + ' ' + (r.y + r.h / 2) + ')'}><rect x={r.x + 9} y={r.y + r.h * 0.1} width={r.w - 18} height={r.h * 0.8} fill="none" stroke={tx} strokeWidth="2.5" /><Nombre r={{ x: r.x + 8, y: r.y, w: r.w - 16, h: r.h }} lado={p.lado} txt={nombre.toUpperCase()} col={tx} alto={0.66} /></g>
+      : <Nombre r={r} lado={p.lado} txt={nombre.toUpperCase()} col={tx} letra={c.letra} som={som} eco={ac} hondo={'#' + c.a} alto={p.piel && p.piel !== 'suelta' ? 0.74 : 0.9} />;
+    if (q === 'sigla') return sigla ? <Texto r={r} lado={p.lado} txt={sigla} col={tx} letra={plana} som={som} /> : null;
+    if (q === 'frase') return !c.frase ? null : <Frase r={r} lado={p.lado} txt={c.frase} col={tx} />;
+    if (q === 'puesto') return puesto ? <Texto r={r} lado={p.lado} txt={'#' + puesto} col={tx} letra={plana} som={som} /> : null;
+    if (q === 'figura') { const f = figuraDe(v); return f ? persona(f.k, f, 'LA FIGURA', r, p, 'pf') : null; }
+    if (q === 'lider') { const k = liderDe(v); return k ? persona(k, v.filas.find((f) => f.k === k) || {}, 'LÍDER', r, p, 'pl') : null; }
+    if (q === 'fundada') { const f = v.c.creada ? new Date(v.c.creada) : null; return f ? <Texto r={r} lado={p.lado} txt={'DESDE ' + MESES[f.getUTCMonth()] + ' ' + f.getUTCFullYear()} col={tx} letra="condensada" alto={0.66} /> : null; }
+    if (q === 'banderas' || q === 'racha') {
+      // en renglón: las banderas de su gente, o una llama por cada semana unida
+      const n0 = q === 'racha' ? Number((v.c.mer || [])[1]) || 0 : v.ccs.length; if (!n0) return null;
+      const h = Math.min(q === 'racha' ? 26 : 22, r.h - 8), w = q === 'racha' ? h * 0.8 : h * 1.5, por = Math.floor((r.w - 12) / (w + 3)), n = Math.min(n0, n0 > por ? por - 1 : por), an = (n + (n0 > n ? 1 : 0)) * (w + 3) - 3;
+      const x0 = p.lado === 'izq' ? r.x + 8 : p.lado === 'der' ? r.x + r.w - 8 - an : r.x + (r.w - an) / 2, y0 = r.y + (r.h - h) / 2;
+      return <>{Array.from({ length: n }, (_, i) => (q === 'racha' ? <svg key={i} x={x0 + i * (w + 3)} y={y0} width={w} height={h} viewBox="30 20 40 58"><path d={SIMBOLOS.llama} fill={tx} /></svg>
+        : <image key={i} href={bandera(v.ccs[i])} x={x0 + i * (w + 3)} y={y0} width={w} height={h} preserveAspectRatio="xMidYMid slice" />))}{n0 > n ? <Texto r={{ x: x0 + n * (w + 3) - 6, y: y0, w: w + 14, h }} lado="centro" txt={'+' + (n0 - n)} col={tx} letra="condensada" alto={0.8} /> : null}</>;
+    }
+    if (q === 'tier') return tier ? <><rect x={r.x + 7} y={r.y + r.h / 2 - 12} width={r.w - 14} height="24" fill={tier.color} /><Texto r={{ x: r.x + 4, y: r.y + r.h / 2 - 12, w: r.w - 8, h: 24 }} lado="centro" txt={tier.nombre.toUpperCase()} col="#0a0a0c" alto={0.56} /></> : null;
     if (q === 'gente') {
       const fs = r.h > 80 ? 2 : 1, t = r.h / fs - 10, por = Math.max(1, Math.floor((r.w - 16) / (t * 0.82))), n = Math.min(v.ks.length, por * fs);
       const sobra = v.ks.length - n;
-      return <g key={q}>{v.ks.slice(0, n).map((k, i) => {
+      return <>{v.ks.slice(0, n).map((k, i) => {
         const f = Math.floor(i / por), en = Math.min(por, n - f * por), an = t + (en - 1) * t * 0.82;
         const x = (p.lado === 'izq' ? r.x + 8 : p.lado === 'der' ? r.x + r.w - 8 - an : r.x + (r.w - an) / 2) + (i % por) * t * 0.82 + t / 2, y = r.y + (r.h / fs) * (f + 0.5), url = cara ? cara(k) : '';
         const ult = sobra > 0 && i === n - 1;
         return <g key={k}><clipPath id={id + 'c' + i}><circle cx={x} cy={y} r={t / 2 - 2} /></clipPath><circle cx={x} cy={y} r={t / 2 - 1} fill={'#' + c.a} stroke={ac} strokeWidth="2" />
           {ult ? null : url ? <image href={url} x={x - t / 2} y={y - t / 2} width={t} height={t} preserveAspectRatio="xMidYMid slice" clipPath={'url(#' + id + 'c' + i + ')'} /> : null}
           {ult || !url ? <Texto r={{ x: x - t / 2, y: y - t / 2, w: t + 6, h: t }} lado="centro" txt={ult ? '+' + (sobra + 1) : k[0].toUpperCase()} col={tx} alto={0.42} /> : null}</g>;
-      })}</g>;
+      })}</>;
     }
     // las cifras: la que no tiene dato no deja un hueco, las demás se reparten el lugar
     const cs = c.cifras.cuales.filter((k) => cifras[k]), cols = c.cifras.forma === 'fila' ? cs.length : c.cifras.forma === 'columna' ? 1 : 2, fil = Math.ceil(cs.length / cols);
     // todas del mismo tamaño: el de la que menos entra
-    const tam = Math.min((r.h / fil) * 0.5, ...cs.map((k) => entra(cifras[k], r.w / cols + 6)));
-    return <g key={q}>{cs.map((k, i) => {
+    const cl = ['condensada', 'sombra', 'doble', 'angosta', 'ancha'].includes(c.letra) ? (c.letra === 'ancha' || c.letra === 'angosta' ? c.letra : 'condensada') : 'gruesa';
+    const tam = Math.min((r.h / fil) * (cl === 'condensada' ? 0.6 : 0.5), ...cs.map((k) => entra(cifras[k], r.w / cols + 6, cl)));
+    const rot = Math.min((r.h / fil) * 0.36 * 0.62, ...cs.map((k) => entra(C.CIFRAS[k][0], r.w / cols + 8, 'gruesa')));
+    return <>{cs.map((k, i) => {
       const w = r.w / cols, h = r.h / fil, b = { x: r.x + (i % cols) * w, y: r.y + Math.floor(i / cols) * h, w, h };
-      return <g key={k}><Texto r={{ ...b, h: h * 0.66 }} lado={p.lado} txt={cifras[k]} col={tx} tam={tam} /><Texto r={{ ...b, y: b.y + h * 0.6, h: h * 0.36 }} lado={p.lado} txt={C.CIFRAS[k][0].toUpperCase()} col={ac} alto={0.62} peso={800} /></g>;
-    })}</g>;
+      return <g key={k}><Texto r={{ ...b, h: h * 0.66 }} lado={p.lado} txt={cifras[k]} col={tx} letra={cl} tam={tam} /><Texto r={{ ...b, y: b.y + h * 0.6, h: h * 0.36 }} lado={p.lado} txt={C.CIFRAS[k][0].toUpperCase()} col={ac} tam={rot} peso={800} /></g>;
+    })}</>;
+  };
+  const piezas = Object.keys(c.piezas).filter((q) => q !== 'logo').map((q) => {
+    const r = caja(q), p = c.piezas[q];
+    if (!r) return null;
+    const pl = placa(c, p, q, r), x = dentro(q, { ...r, col: pl.col, ac: pl.ac }, p);
+    // sin dato no hay pieza, ni su placa
+    return x ? <g key={q} transform={gira(p, r)}>{pl.fondo}{x}</g> : null;
   });
   return (
     <svg className="crew-carta" viewBox={'0 0 ' + C.ANCHO + ' ' + C.ALTO} role="img" aria-label={'La tarjeta de ' + nombre}>
       <defs><clipPath id={id + 's'}><path d={d} /></clipPath></defs>
       <g clipPath={'url(#' + id + 's)'}>
-        <Fondo c={c} id={id} /><Textura c={c} id={id} />
+        <Escena c={c} id={id} foto={foto} letras={Object.keys(c.piezas).filter((q) => q !== 'logo' && q !== 'tier' && q !== 'gente').map(caja).filter(Boolean)} /><Textura c={c} id={id} />
         {L.t === 'fondo' ? logo : null}
         {quieta ? null : <Efecto c={c} id={id} logo={rl} />}
         {L.t === 'fondo' ? null : logo}{piezas}
@@ -184,18 +274,29 @@ function paso(s, a) {
   const h = s.h.slice(0, s.i + 1).concat([de]).slice(-PASOS);
   return { h, i: h.length - 1 };
 }
-/** El editor, sin una sola decisión de cómo se ve: la tarjeta, cada cambio posible, deshacer y rehacer, y qué falta para
- *  poder mandarla. `meritos`: lo que trae `mia.meritos`. */
+const HIZO = { movio: '', cambio: 'Cambiaron de lugar', acomodo: 'La acomodamos en el lugar libre más cercano', nada: 'Ahí no entra' };
+/** El editor, sin una sola decisión de cómo se ve: la tarjeta, la pieza elegida, cada cambio posible, deshacer y rehacer, y
+ *  qué falta para poder mandarla. `meritos`: lo que trae `mia.meritos`. Lo que no se pudo hacer queda dicho en `aviso`. */
 export function useCarta(inicial, meritos) {
-  const [s, dis] = useReducer(paso, null, () => ({ h: [inicial || C.desdePlantilla('clasica', 'liga')], i: 0 }));
-  const carta = s.h[s.i];
+  const [s, dis] = useReducer(paso, null, () => ({ h: [inicial || C.desdePlantilla('portada', 'liga')], i: 0 }));
+  const [sel, ponSel] = useState(''), [cambiando, ponCambiando] = useState(false), [aviso, decir] = useState('');
+  const carta = s.h[s.i], elegida = carta.piezas[sel] ? sel : '';
   const estado = useMemo(() => {
     const r = C.cartaValida(carta);
     return { error: r.error || '', cual: r.cual || '', problemas: C.problemas(carta), noSeLee: C.noSeLee(carta), cerradas: C.cerradas(carta, meritos), lista: !r.error };
   }, [carta, meritos]);
-  const con = (f) => dis({ que: 'cambio', f });
-  return { carta, ...estado, puedeDeshacer: s.i > 0, puedeRehacer: s.i < s.h.length - 1, deshacer: () => dis({ que: 'deshacer' }), rehacer: () => dis({ que: 'rehacer' }),
-    cambiar: (x) => con((c) => ({ ...c, ...x })), mover: (q, x, y) => con((c) => C.mover(c, q, x, y)), alinear: (q, l) => con((c) => C.alinear(c, q, l)),
-    poner: (q, t) => con((c) => C.poner(c, q, t)), sacar: (q) => con((c) => C.sacar(c, q)), cifras: (xs, f) => con((c) => C.ponerCifras(c, xs, f)),
-    plantilla: (p, col) => con(() => C.desdePlantilla(p, col)), alAzar: () => con(() => C.alAzar(meritos)) };
+  /** Aplica un cambio; `false` si no se pudo, y lo dice. */
+  const con = (nueva, no = 'No entra: achica o saca otra pieza') => { decir(nueva ? '' : no); if (nueva) dis({ que: 'cambio', f: () => nueva }); return !!nueva; };
+  const hacer = (r) => { con(r.carta); decir(HIZO[r.hizo]); return r.hizo; };
+  const elegir = (q) => { ponSel(q); ponCambiando(false); decir(''); };
+  const intercambiar = (a, b) => { const ok = con(C.intercambiar(carta, a, b), 'Esas dos no entran una en el lugar de la otra'); if (ok) decir(HIZO.cambio); ponCambiando(false); return ok; };
+  return { carta, ...estado, aviso, puedeDeshacer: s.i > 0, puedeRehacer: s.i < s.h.length - 1, deshacer: () => { decir(''); dis({ que: 'deshacer' }); }, rehacer: () => { decir(''); dis({ que: 'rehacer' }); },
+    // elegir y mover. `cambiando`: la próxima pieza que toque cambia de lugar con la elegida
+    elegida, elegir, cambiando, pedirCambio: () => { ponCambiando(!cambiando); decir(''); },
+    tocar: (q) => (cambiando && elegida && q && q !== elegida ? intercambiar(elegida, q) : elegir(q)),
+    soltar: (q, x, y) => hacer(C.soltar(carta, q, x, y)), empujar: (q, dx, dy) => hacer(C.empujar(carta, q, dx, dy)), intercambiar,
+    agrandar: (q, n) => con(C.agrandar(carta, q, n), n > 0 ? 'Más grande no entra' : 'Es lo más chica que va'), vestir: (q, x) => con(C.vestir(carta, q, x)),
+    cambiar: (x) => con({ ...carta, ...x }), ponerDe: (l, k) => { const n = C.con1(carta, l, k); const ok = con(n); if (C.problemas(n).length) decir('Esa forma corta una pieza: muévela o achícala'); return ok; }, mover: (q, x, y) => con(C.mover(carta, q, x, y)), alinear: (q, l) => con(C.alinear(carta, q, l)),
+    poner: (q, t) => con(C.poner(carta, q, t)), sacar: (q) => con(C.sacar(carta, q)), cifras: (xs, f) => con(C.ponerCifras(carta, xs, f)),
+    plantilla: (p, col) => con(C.desdePlantilla(p, col)), alAzar: () => con(C.alAzar(meritos)) };
 }
