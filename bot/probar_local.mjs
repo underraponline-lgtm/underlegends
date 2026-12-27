@@ -1742,7 +1742,10 @@ console.log('\nMI CUENTA CON DISCORD\n');
     }), env, ctx);
     return { status: r.status, json: JSON.parse(await r.text()) };
   };
-  const antes = globalThis.fetch;
+  const antes = globalThis.fetch, antesA = env.AVISOS;
+  // entrar abre la sesión en el objeto: sin él, no se entra (ver «CUANDO EL OBJETO NO CONTESTA»)
+  env.AVISOS = { idFromName: () => 'liga', get: () => ({ fetch: async (u) => (String(u).endsWith('/sesion/nueva')
+    ? new Response(JSON.stringify({ ses: 'n'.repeat(43) })) : new Response('{}', { status: 404 })) }) };
   let r = await cuenta('x');
   ok('un permiso con forma rara se rechaza sin preguntarle a Discord', r.status === 400);
   globalThis.fetch = async () => new Response('{"message":"401: Unauthorized"}', { status: 401 });
@@ -1769,6 +1772,7 @@ console.log('\nMI CUENTA CON DISCORD\n');
   ok('y de alguien que no está, entra igual y sin rapero', r.status === 200 && r.json.rapero === '' &&
      r.json.n === 'nadie');
   globalThis.fetch = antes;
+  env.AVISOS = antesA;
   delete PUESTO['d:555000111222333444'];
 }
 
@@ -4003,6 +4007,133 @@ console.log('\n«LA RACHA DIARIA Y LOS NIVELES»\n');
   ok('los niveles de los perfiles: públicos, por clave', g.status === 200 && JSON.parse(await g.text()).n.ana[0] === 3);
   globalThis.fetch = antesF;
   env.AVISOS = antesA;
+}
+
+console.log('\n«CUANDO EL OBJETO NO CONTESTA»\n');
+{
+  // 🔴 27/12/2026: con el objeto caído, quien tenía su sesión buena recibía 401 («no hay sesión») y la página lo mandaba a
+  // Discord; al volver, `/cuenta` contestaba 200 sin cookie. «No hay sesión» y «no contestó» son dos cosas: la segunda, 503
+  const SES = 'q'.repeat(43), YO = '562063579545600007';
+  const antesF = globalThis.fetch, antesA = env.AVISOS, antesT = env.DISCORD_TOKEN;
+  env.DISCORD_TOKEN = 'token-de-prueba';
+  let cae = 'no';
+  const objeto = async (url, opc) => {
+    const u = String(url), b = opc && opc.body ? JSON.parse(opc.body) : null;
+    if (cae === 'tira') throw new Error('objeto');
+    if (cae === '500') return new Response('{"error":"falló adentro"}', { status: 500 });
+    if (u.endsWith('/sesion/nueva')) return new Response(JSON.stringify({ ses: SES }));
+    if (u.endsWith('/sesion/quien')) return b && b.ses === SES ? new Response(JSON.stringify({ quien: YO })) : new Response('{"error":"no"}', { status: 404 });
+    return new Response('{"ok":true}');
+  };
+  env.AVISOS = { idFromName: () => 'liga', get: () => ({ fetch: objeto }) };
+  globalThis.fetch = async (url) => comoDiscord(url, { id: YO, username: 'ana', global_name: 'Ana', avatar: 'abc' });
+  const pide = async (ruta, metodo, cuerpo, ses) => {
+    let r;
+    try {
+      r = await worker.fetch(new Request('https://x' + ruta, { method: metodo, body: metodo === 'POST' ? JSON.stringify(cuerpo || {}) : undefined,
+        headers: ses ? { 'x-lg-ses': ses } : {} }), env, ctx);
+    } catch (e) { return { s: 'TIRA', e: String(e).slice(0, 60), j: {}, ck: '', cc: '' }; }
+    const t = await r.text();
+    let j = {};
+    try { j = JSON.parse(t); } catch (e) { j = { t }; }
+    return { s: r.status, e: j.error || '', j, ck: r.headers.get('set-cookie') || '', cc: r.headers.get('cache-control') || '' };
+  };
+  const entrar = () => pide('/cuenta', 'POST', { token: 'permisoBueno1234567890' });
+  const bien = await entrar();
+  const mal = [];
+  for (cae of ['tira', '500']) mal.push(await entrar());
+  ok('entrar con el objeto caído: 503, sin `id` y sin cookie (era 200 con tu nombre); con el objeto sano, como siempre',
+     bien.s === 200 && bien.j.id === YO && bien.ck.startsWith('lg_ses=' + SES) && mal.every((x) => x.s === 503 && x.e && !x.j.id && !x.ck),
+     JSON.stringify([bien.s, ...mal.map((x) => [x.s, x.e, x.j.id || ''])]));
+  // todas las puertas que piden la sesión: las de `quienPide()` y las que llaman a `sesionDe()` directo
+  const PUERTAS = [['/avisos/racha', 'POST'], ['/avisos/pase', 'POST'], ['/avisos/sorteo', 'POST'], ['/avisos/nuevo', 'POST'], ['/avisos/bandeja', 'POST'], ['/cuenta/mira', 'POST'],
+    ['/busco/entrar', 'POST'], ['/regreso/llamar', 'POST'], ['/grabados?ll=1', 'GET'], ['/plazas/mis-envios', 'POST'], ['/voto', 'GET'],
+    ['/anotarse', 'GET'], ['/postular', 'GET'], ['/tag-propio', 'GET'], ['/radio/mando', 'POST']];
+  const rojas = [], sin = [];
+  for (const [ruta, m] of PUERTAS) {
+    for (cae of ['tira', '500']) { const x = await pide(ruta, m, {}, SES); if (x.s !== 503 || x.e !== 'discord_ocupado') rojas.push([ruta, cae, x.s, x.e]); }
+    cae = 'no';
+    const y = await pide(ruta, m, {}, 'z'.repeat(43));
+    if (y.s === 503 && y.e === 'discord_ocupado') sin.push([ruta, y.s]);
+  }
+  ok('con tu sesión y el objeto caído, las ' + PUERTAS.length + ' puertas dicen 503 «discord_ocupado», nunca 401 ni «sin cuenta»', !rojas.length, JSON.stringify(rojas));
+  ok('y una sesión que no existe (404 del objeto) sigue sin ser eso', !sin.length && (await pide('/avisos/racha', 'POST', {}, 'z'.repeat(43))).s === 401
+     && (await pide('/avisos/racha', 'POST', {})).s === 401, JSON.stringify(sin));
+  cae = 'tira';
+  const sinSes = await pide('/avisos/racha', 'POST', {}), salir = await pide('/cuenta/salir', 'POST', {}, SES), mapa = await pide('/plazas', 'GET', {}, SES);
+  ok('sin cookie sigue siendo 401 (no hay a quién preguntarle), «Salir» borra la cookie igual, y el mapa de Plazas (de KV) sale sin guardarse',
+     sinSes.s === 401 && salir.s === 200 && /Max-Age=0/.test(salir.ck) && mapa.s === 200 && mapa.j.cuenta === true && mapa.j.premium === false && /no-store/.test(mapa.cc),
+     JSON.stringify([sinSes.s, salir.s, mapa.s, mapa.j.cuenta, mapa.cc]));
+
+  // 🔥 y la racha se vuelve a pedir sola, tres veces y no más (web/src/racha.js, sin React y con el reloj de mentira)
+  const fs = await import('node:fs');
+  const fuente = fs.readFileSync(new URL('../web/src/racha.js', import.meta.url), 'utf8').replace(/^import .* from 'react';\r?$/m, '');
+  const antesW = globalThis.window, relojT = globalThis.setTimeout;
+  const correr = async (nombre, respuestas, alEsperar) => {
+    const W = globalThis.window = new EventTarget();
+    W.DC = { id: YO };
+    const M = await import('data:text/javascript;base64,' + Buffer.from(fuente + '\n// ' + nombre).toString('base64'));
+    let n = 0;
+    globalThis.fetch = async () => { const x = respuestas[Math.min(n++, respuestas.length - 1)]; if (x === 'red') throw new Error('red'); return new Response(JSON.stringify(x.j || {}), { status: x.s }); };
+    globalThis.setTimeout = (f) => { if (alEsperar) alEsperar(W, M); return relojT(f, 0); };
+    try { const [a, b] = [M.pedirRacha(), M.pedirRacha()]; await Promise.all([a, b]); return { n, r: W.RACHA }; } finally { globalThis.setTimeout = relojT; }
+  };
+  const BUENA = { s: 200, j: { racha: { actual: 5 }, nivel: { n: 3 } } };
+  const c1 = await correr('tropiezo', [{ s: 503 }, 'red', BUENA]), c2 = await correr('caida', [{ s: 500 }]), c3 = await correr('sin sesion', [{ s: 401 }]), c4 = await correr('sana', [BUENA]);
+  const c5 = await correr('salio', [{ s: 503 }], (W) => { W.DC = null; });
+  ok('la racha: un 503 y un corte se reintentan y llega; caída, cuatro pedidos y no más; un 401 no se reintenta; sana, uno solo; si sales, no insiste',
+     c1.n === 3 && c1.r && c1.r.racha.actual === 5 && c2.n === 4 && c2.r === null && c3.n === 1 && c3.r === null && c4.n === 1 && c4.r && c5.n === 1,
+     JSON.stringify([c1.n, c2.n, c3.n, c4.n, c5.n]));
+  globalThis.window = antesW;
+  if (antesW === undefined) delete globalThis.window;
+
+  // 🛟 y el lobby: la última copia buena de hasta un día cuando el Worker falla (`delBorde()` con `buena`)
+  const { default: proxy } = await import('./paginas/_worker.js');
+  const envP = { ASSETS: { fetch: async () => new Response('<html>', { status: 200 }) } };
+  const antesC = globalThis.caches, reloj = Date.now, m = new Map();
+  let corre = 0, llegan = 0, esta = 'sano', n = 0;
+  globalThis.caches = { default: { async match(r) { const x = m.get(r.url); return x && x.h > reloj() + corre ? new Response(x.b, { status: x.s }) : undefined; },
+    async put(r, resp) { m.set(r.url, { b: await resp.text(), s: resp.status, h: reloj() + corre + 1000 * Number(/max-age=(\d+)/.exec(resp.headers.get('cache-control'))[1]) }); } } };
+  globalThis.fetch = async () => { llegan++; if (esta === 'red') throw new Error('red'); return esta === 'sano' ? new Response('{"v":' + (++n) + '}') : new Response('error 1101', { status: esta }); };
+  const lee = async (ruta, h) => { let r; try { r = await proxy.fetch(new Request('https://underlegends.pages.dev' + ruta, { headers: h || {} }), envP); } catch (e) { return ['TIRA', '', '', '']; } return [r.status, (await r.text()).slice(0, 20), r.headers.get('x-lg-vieja') || '', r.headers.get('cache-control')]; };
+  try {
+    esta = 500;
+    const nunca = await lee('/api/lobby');
+    m.clear(); esta = 'sano';
+    const buena = await lee('/api/lobby');
+    corre += 61000; esta = 500; llegan = 0;
+    const v1 = await lee('/api/lobby'), v2 = await lee('/api/lobby');
+    const pedidos = llegan;
+    corre += 16000; esta = 'red';
+    const v3 = await lee('/api/lobby');
+    corre += 16000; esta = 429;
+    const v4 = await lee('/api/lobby');
+    corre += 16000; esta = 'sano';
+    const otra = await lee('/api/lobby');
+    corre += 86401000; esta = 503;
+    const pasado = await lee('/api/lobby');
+    ok('el lobby con el Worker fallando sale con la última copia buena, 200 y `x-lg-vieja: 1`, sin caché del navegador (era 500 para todos)',
+       buena[0] === 200 && !buena[2] && /max-age=60/.test(buena[3]) && [v1, v2, v3].every((x) => x[0] === 200 && x[1] === '{"v":1}' && x[2] === '1' && x[3] === 'no-store'),
+       JSON.stringify([buena, v1, v2, v3]));
+    ok('… preguntando al Worker una vez cada 15 s; sin copia, o con una de más de un día, el error de siempre; y al volver, la nueva',
+       pedidos === 1 && nunca[0] === 500 && v4[0] === 429 && otra[1] === '{"v":2}' && !otra[2] && pasado[0] === 503 && !pasado[2], JSON.stringify([pedidos, nunca, v4, otra, pasado]));
+    // sólo lo que la página necesita para abrir, y nunca algo con sesión
+    const con = [], sinC = [];
+    for (const ruta of ['/api/perfiles', '/api/muro', '/api/caras', '/api/ahora', '/api/avisos/estado', '/api/plazas', '/api/ligas']) {
+      for (const h of [{}, { cookie: 'lg_ses=' + SES }]) {
+        m.clear(); esta = 'sano';
+        await lee(ruta, h);
+        corre += 700000; esta = 500;
+        const x = await lee(ruta, h);
+        (x[2] === '1' ? con : sinC).push(ruta);
+      }
+    }
+    ok('la copia de un día es sólo de lo que hace falta para abrir (lobby, perfiles, muro y caras)', [...new Set(con)].join() === '/api/perfiles,/api/muro,/api/caras' && sinC.length === 8,
+       JSON.stringify([con, sinC]));
+  } finally { globalThis.caches = antesC; }
+  globalThis.fetch = antesF;
+  env.AVISOS = antesA;
+  env.DISCORD_TOKEN = antesT;
 }
 
 console.log('\n«LOS AJUSTES DEL DASHBOARD»\n');

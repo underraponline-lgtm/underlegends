@@ -7317,13 +7317,24 @@ export function cookieSesion(ses, segundos) {
   return `${COOKIE}=${ses}; Path=/api; HttpOnly; Secure; SameSite=Strict; Max-Age=${segundos}`;
 }
 
+/**
+ * 🔴 «NO HAY SESIÓN» NO ES «EL OBJETO NO CONTESTÓ» (27/12/2026). Las dos daban `null` acá, así que con el objeto caído
+ * todos los que tenían su sesión buena recibían 401: la página los mandaba a Discord otra vez, y al volver tampoco se
+ * podía abrir la sesión nueva. Ahora lo segundo es esta falla: `quienPide()` la contesta como 503, y las rutas que
+ * llaman a `sesionDe()` directo la dejan pasar hasta el `fetch` de worker.js, que hace lo mismo para todas.
+ */
+export class SesionCaida extends Error {
+  constructor() { super('el objeto no contestó por la sesión'); this.name = 'SesionCaida'; }
+}
+
+/** Lo que contestó el objeto; `{}` si dijo que no (404: no existe o venció; 400: mal escrita), y `null` si no contestó */
 async function alObjetoSesion(env, sub, cuerpo) {
   if (!env.AVISOS) return null;
   try {
     const r = await elObjeto(env).fetch('https://avisos/sesion/' + sub, {
       method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' },
     });
-    return r.ok ? await r.json() : null;
+    return r.ok ? await r.json() : r.status === 404 || r.status === 400 ? {} : null;
   } catch (e) {
     return null;
   }
@@ -7350,11 +7361,13 @@ export const sesionAlargada = (req) => ALARGADAS.has(req);
  * El Discord ID de la sesión de este pedido, o `''`. `alarga`: que además la renueve. ⚠️ Sólo lo pide `quienPide()`: sus
  * rutas (`/avisos/*`) son las que en Pages reponen la cookie. Si la alargara otra ruta, el objeto daría el día por hecho
  * y la cookie del navegador vencería igual.
+ * 🔴 Si el objeto no contesta tira `SesionCaida`: `''` es sólo «no hay sesión».
  */
 export async function sesionDe(env, req, alarga = false) {
   const ses = sesDe(req);
   if (!ses) return '';
   const r = await alObjetoSesion(env, 'quien', alarga === true ? { ses, alarga: 1 } : { ses });
+  if (!r && env.AVISOS) throw new SesionCaida();
   if (r && r.r === 1) ALARGADAS.add(req);
   return r && /^[0-9]{5,25}$/.test(String(r.quien || '')) ? String(r.quien) : '';
 }
@@ -7394,11 +7407,17 @@ export async function sesionFin(env, req) {
 /**
  * Quién pide: con un permiso de Discord recién traído (`token`), o con su
  * sesión. `{id}` o `{error, estado}`: 401 si hay que entrar con Discord, 503
- * si Discord no contesta (y entonces NO se manda a nadie a autorizar).
+ * si Discord no contesta (y entonces NO se manda a nadie a autorizar) o si el
+ * que no contesta es el objeto (`SesionCaida`): con el mismo `error`, que es
+ * el que la página ya sabe mostrar como «prueba de nuevo en un minuto».
  */
 export async function quienPide(req, env, d) {
   const t = String((d && d.token) || '');
-  const q = t ? await discordDe(t) : { id: await sesionDe(env, req, true) };
+  let q;
+  try { q = t ? await discordDe(t) : { id: await sesionDe(env, req, true) }; } catch (e) {
+    if (!(e instanceof SesionCaida)) throw e;
+    q = { error: 'ocupado' };
+  }
   // 🧾 con QUÉ pidió (23/11/2026): es la puerta de todo lo de la página con cuenta, así que alcanza con anotarlo acá
   if (q.id) { await anotarUso(env, q.id, 'web', accionWeb(req)); return { id: q.id }; }
   if (q.error === 'ocupado') return { error: 'discord_ocupado', estado: 503 };
@@ -9014,7 +9033,8 @@ export async function rutaAvisos(req, env, ruta) {
     const q = await quienPide(req, env, d);
     // 👤 sin cuenta, la pista vacía (la de la página es de quien no entró: todo con candado) — salvo que la página diga
     // que tiene cuenta (`cuenta`): ahí el 401 es el que hace que `conCuenta()` vuelva a pasar por Discord
-    if (!q.id) return d.cuenta ? json({ error: q.error }, q.estado) : json({ ok: true, sin: true, plantilla: NUEVO_PISTA, caja: NUEVO_CAJA, verif: NUEVO_VERIF });
+    // 🔴 y si el objeto no contestó (503) tampoco: tiene sesión, no es alguien sin cuenta
+    if (!q.id) return d.cuenta || q.estado === 503 ? json({ error: q.error }, q.estado) : json({ ok: true, sin: true, plantilla: NUEVO_PISTA, caja: NUEVO_CAJA, verif: NUEVO_VERIF });
     let v = false;
     try { v = !!(await env.KV.get('d:' + q.id)); } catch (e) { v = false; }
     const hechos = (Array.isArray(d.hechos) ? d.hechos : []).filter((h) => typeof h === 'string' && /^[a-z:]{2,24}$/.test(h)).slice(0, 12);
@@ -9210,7 +9230,7 @@ export async function rutaAvisos(req, env, ruta) {
     if (ruta === '/avisos/pase-vivo' && !/^[A-Za-z0-9:_-]{1,60}$/.test(llave)) return json({ error: 'falta la llave' }, 400);
     // 🎟️ el sorteo se puede mirar sin cuenta (entonces no dice si entraste)
     const q = await quienPide(req, env, d);
-    if (!q.id && ruta !== '/avisos/sorteo') return json({ error: q.error }, q.estado);
+    if (!q.id && (ruta !== '/avisos/sorteo' || q.estado === 503)) return json({ error: q.error }, q.estado);
     // 🎭 elegir tu estilo de juego es de los verificados (va en tu carta): `d:` es el Miembro de DRA. El dueño, siempre
     if (ruta === '/avisos/juego-elige' && q.id !== DUENO && !claveValida(await env.KV.get('d:' + q.id))) {
       return json({ error: 'sin_verificar' }, 403);
