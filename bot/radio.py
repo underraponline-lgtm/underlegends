@@ -59,14 +59,18 @@ def _kv():
 def subir(ruta):
     import requests
     from concurrent.futures import ThreadPoolExecutor
+    from requests.adapters import HTTPAdapter
+    from urllib3.util import Retry
+    r2 = requests.Session()   # un corte de la red en una de 120 preguntas no puede dejar una canción afuera
+    r2.mount('https://', HTTPAdapter(max_retries=Retry(5, backoff_factor=1, status_forcelist=(429, 500, 502, 503)), pool_maxsize=4))
     with io.open(ruta, encoding='utf-8') as f:
         nueva = armar(json.load(f))
     est = mando({'accion': 'estado'})
     if est.get('error'):
         print('🔴 la radio no contesta:', est['error'])
         return 1
-    hay = lambda c, i: requests.head('%s%s/%s.mp3' % (est['base'], c, i), timeout=20).status_code == 200  # noqa: E731
-    with ThreadPoolExecutor(6) as ex:
+    hay = lambda c, i: r2.head('%s%s/%s.mp3' % (est['base'], c, i), timeout=20).status_code == 200  # noqa: E731
+    with ThreadPoolExecutor(3) as ex:
         for c in CANALES:
             ok = list(ex.map(lambda f, c=c: hay(c, f[0]), nueva[c]))
             if ok.count(False):
