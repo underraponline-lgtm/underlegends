@@ -105,7 +105,7 @@ export default function Awards({ liga }) {
   const galaVota = !!(g && g.cats && g.votando && !g.cerrado);
   const galaNom = !!(g && g.cats && !g.votando && !g.cerrado);
   const galaFin = !!(g && g.cats && g.cerrado);
-  const premio = S.drop_sv ? 'El Rapero del mes gana un Nido de dragón y los demás un Star Dragon: son Drops, sobres con premios.' : '';
+  const premio = S.drop_sv ? 'El Rapero del mes gana un Nido de dragón y los demás un Star Dragon: son Drops con un premio adentro.' : '';
   const galaN = String((g && (g.nombre || g.temp)) || '');
   const deGala = /^(la|el) /i.test(galaN) ? galaN : 'la ' + galaN;
 

@@ -544,3 +544,13 @@
 .lb .lb-pub button{color:#fff}
 .lb.lb{min-height:0}
 @media(max-width:740px){.lb .aho #sal b{font-size:20px;letter-spacing:-.02em;right:26px}}
+/* ⚔️ tu cruce en la llave en vivo: amarilla sólo cuando ya te toca */
+.lb .not.lb-te_toca{background:var(--a);color:#0b0b0c}
+.lb .not.lb-sigues,.lb .not.lb-esperas,.lb .not.lb-pasaste{background:#0b0b0d;box-shadow:inset 0 0 0 5px var(--m),8px 9px 0 rgba(3,3,4,.7)}
+.lb .not.lb-sigues .bt,.lb .not.lb-esperas .bt,.lb .not.lb-pasaste .bt{background:var(--m)}
+.lb .lb-cc{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.lb .lb-cc .nv-cara{border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px currentColor}
+.lb .lb-cc .nv-cara+.nv-cara{margin-left:-22px}
+.lb .lb-cc i{font:900 30px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}
+.lb .tir.lb-te_toca{background:var(--a)}
+.lb .not.lb-cru .cu{font-size:19px}

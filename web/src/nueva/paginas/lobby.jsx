@@ -9,6 +9,7 @@ import { usarCss } from '../../css.js';
 import css from './lobby.css?inline';
 import { PAIS, limpio, mult, num, quienMira, siglaDe, utc } from '../../liga.js';
 import { cobrarRacha, useRacha } from '../../racha.js';
+import { useCruce } from '../cruce.js';
 import { avance, usePase } from '../../pase.js';
 import { linksDe, useAhora } from '../../ahora_mismo.jsx';
 import { abrirPrimero, useDrops } from '../../drops.jsx';
@@ -160,9 +161,32 @@ function eventoDeHoy(liga) {
 }
 const mayus = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 
+const CRUCE = {
+  te_toca: ['Te toca ahora', 'Entra a la llamada: te están esperando.'],
+  sigues: ['Eres el siguiente', 'Falta una batalla. Quédate cerca.'],
+  esperas: ['Tu próxima batalla', 'Todavía falta. Te avisamos cuando te toque.'],
+  pasaste: ['Pasaste de ronda', 'Falta saber contra quién vas.'],
+};
+/** ⚔️ Tu cruce en la llave en vivo: manda sobre cualquier otra cosa de la nota */
+function NotaCruce({ liga, ir, x }) {
+  const [arriba, abajo] = CRUCE[x.estado] || CRUCE.esperas;
+  const yo = quienMira().dc;
+  const van = (x.contra || []).slice(0, 4);
+  return (
+    <div className={'not ma2 lb-cru lb-' + x.estado}><i className="cin" />
+      <p className="cu">{arriba}</p>
+      <div className="lb-cc" aria-hidden="true"><Cara k={yo && yo.clave} t={64} />{van.length ? <><i>vs</i>{van.map((o) => <Cara key={o.k || o.n} k={o.k || undefined} n={o.n} t={64} />)}</> : null}</div>
+      <h2 className="gr">{van.length ? 'Contra ' + van.map((o) => limpio(o.n)).join(' y ') : 'Ya estás en la próxima'}</h2>
+      <p>{[x.ronda, x.sv ? 'en ' + nombreSv(liga, x.sv) : ''].filter(Boolean).join(', ')}. {abajo}</p>
+      <Boton tono="n" chico onClick={() => ir('llave/v:' + x.ll)}>Ver la llave</Boton>
+    </div>
+  );
+}
+
 /** La nota de la izquierda: lo que está en vivo (y si estás tú), el próximo evento con su cuenta atrás, o un día sin nada */
-function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar }) {
+function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar, cruce }) {
   const c = ev.c;
+  if (cruce) return <NotaCruce liga={liga} ir={ir} x={cruce} />;
   if (c && ev.vivo) {
     const L = llaveEnVivo(c);
     return (
@@ -290,7 +314,7 @@ function Noticias({ liga, ir }) {
   );
 }
 
-function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
+function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce }) {
   const sec = useRef(null);
   const alMedir = useCallback((z) => { if (sec.current) sec.current.style.setProperty('--en', (z * (W.innerWidth < 741 ? 0.05 : 0.22)).toFixed(1) + 'px'); }, []);
   const verificado = !!(dc && dc.clave);
@@ -303,10 +327,16 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
   const nombre = verificado ? liga.nombreDe(dc.clave, dc.n) : dc && dc.n ? limpio(dc.n) : 'Sigues tú';
   const fondo = escena(liga, 'escena');
   const e = ev.c && !ev.vivo ? ev.c : null;
-  const tira = e ? (
+  const tira = cruce ? (
+    <div className={'tir lb-' + cruce.estado}>
+      <Escudo sv={cruce.sv} t={44} />
+      <span><b>{(CRUCE[cruce.estado] || CRUCE.esperas)[0]}</b>{(cruce.contra || []).length ? 'Contra ' + cruce.contra.map((o) => limpio(o.n)).join(' y ') : cruce.ronda}</span>
+      <button type="button" onClick={() => ir('llave/v:' + cruce.ll)}>Ver</button>
+    </div>
+  ) : e ? (
     <div className="tir">
       <Escudo sv={e.sv} t={44} />
-      <span><b>{tituloDe(liga, e, true)}</b>{e.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span>
+      <span><b>{tituloDe(liga, e, true)}</b>{ev.vivo ? 'En vivo ahora' : e.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span>
       <button type="button" onClick={() => ir('eventos')}>Ver</button>
     </div>
   ) : null;
@@ -317,7 +347,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
         <Nombre texto={nombre} alMedir={alMedir} />
         <div className="tri">
           <div className="lad">
-            <Nota liga={liga} ir={ir} hayAhora={hayAhora} ev={ev} estado={estado} abrirAnotar={abrirAnotar} />
+            <Nota liga={liga} ir={ir} hayAhora={hayAhora} ev={ev} estado={estado} abrirAnotar={abrirAnotar} cruce={cruce} />
             {!dc ? (
               <button type="button" className="vs tr" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }}>
                 <div><img src="/ul.png" alt="" className="lb-ul" /></div>
@@ -770,6 +800,7 @@ export default function Lobby({ liga, ruta, ir }) {
   const ahora = useAhora();
   usarCssAnotar();
   const ev = useMemo(() => eventoDeHoy(liga), [liga]);
+  const cruce = useCruce(R, !!(ev.vivo && ev.mio));
   const estado = useAnotarse();
   const [anotar, setAnotar] = useState(null);
   // de vuelta de «Entrar y anotarme»: la ventana de ese evento se abre sola
@@ -783,7 +814,7 @@ export default function Lobby({ liga, ruta, ir }) {
   return (
     <main className={'lb' + (dc ? (dc.clave ? ' lb-ver' : ' lb-sin') : ' lb-nue')}>
       <Comunidades liga={liga} ir={ir} />
-      <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} />
+      <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} cruce={cruce} />
       <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} />
       <Plazas liga={liga} ir={ir} />
       <GanaHoy liga={liga} ir={ir} dc={dc} R={R} drops={drops} />
