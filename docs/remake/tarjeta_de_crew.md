@@ -148,10 +148,10 @@ Si una forma no deja lugar para el nombre de costado, `acomodar()` lo acuesta.
 ## Las seis cifras y los estilos de juego (27/12/2026)
 
 - **Las seis de la Temporada van siempre** (`SEIS`): PTS, EVT, POD, MIS, RCH y MW, con las mismas siglas, orden y formato que
-  `01_Temporada/normal_v3.py` (lo compara la prueba). El Líder elige dónde y en qué forma: en fila, en columna, de a dos, de a tres o de a tres a lo ancho (`doble`).
-  Si una forma de tarjeta se angosta abajo, `acomodar()` las pasa de a tres o de a dos.
-- **Los estilos de juego** salen por el borde derecho, a las mismas alturas y del mismo tamaño que en la Temporada (`EST_X`, `EST_Y`,
-  `EST_LADO`, atados a `comun/estilos_juego.py` por la prueba). Son de cada rapero: el Líder no los mueve ni los saca, y quien no
+  `01_Temporada/normal_v3.py` (lo compara la prueba). La plantilla dice
+  dónde van y en qué forma: en fila, en columna, de a dos, de a tres o de a tres a lo ancho (`doble`).
+- **Los estilos de juego** salen por el borde derecho, o por el izquierdo si el Líder lo elige, a las mismas alturas y del mismo tamaño que en la Temporada (`EST_X`, `EST_Y`,
+  `EST_LADO`, atados a `comun/estilos_juego.py` por la prueba). Son de cada rapero: el Líder sólo elige de qué lado van, y quien no
   eligió ninguno no los lleva. Toman los colores de la tarjeta; el nivel se lee igual que en las otras.
 - ⚠️ **Sobresalen unos 22 px**: la tarjeta se dibuja con `overflow: visible`, y lo que la contenga no puede cortarla. Dos tarjetas
   juntas se comparan por el cuerpo (300 × 438). La imagen WebP va a salir de 330 de ancho, como la Temporada con estilos.
