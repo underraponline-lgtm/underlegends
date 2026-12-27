@@ -26,6 +26,15 @@
 //     (que tiene Premium) anota a otros, y al revés, el Premium no pierde su sello si lo anotó su compañero. Quién lo tiene lo
 //     contesta el Worker (`/avisos/premium-ciclo`, con la clave del ciclo). Si no contesta, o falta el emoji `premium` en el
 //     interruptor, va el de verificado
+// 🎟️ LA MARCA EXTRA (Dlx, 26/12/2026: «me gusta todo»): al lado del sello, UNA sola y con otra forma, para no confundir. Son opcionales:
+//     sin su emoji en el interruptor (`nuevo`, `regresa`, `suplente`) no existen. Gana la primera que toque, en este orden:
+//   · suplente (boleto amarillo): lo escribió («suplente», «reserva») o el staff ya avisó que los cupos se llenaron. Se saca sola cuando
+//     alguien le pone el ✅ del cupo
+//   · nuevo (estrella violeta): esa cuenta nunca se anotó NI compitió. Si no se sabe de quién es el nombre, sólo si ni el nombre ni quien
+//     escribe aparecieron nunca
+//   · regresa (flecha naranja): `REGRESA` o más sin anotarse NI competir. 🔴 Las dos cosas: mirando sólo inscripciones, 10 de los 24
+//     «regresos» de diciembre eran de gente que había competido hacía días sin anotarse (`datos/ultima_vez.json`, bot/ultima_vez.py)
+//   La roja («se anota y no va») está dibujada y NO está conectada: necesita dos ausencias probadas de la misma persona y hoy no hay ninguna
 // «Verificado» es el Miembro de DRA y nada más: `datos/verificados.json` y, si no está ahí, se le pregunta a Discord por
 // esa cuenta en DRA (el archivo se hace cada media hora y de madrugada no se hace).
 //
@@ -49,10 +58,13 @@ export const REVISAR_CADA = 5 * MIN;        // los del sello quieto: ¿ya se ver
 export const PREMIUM_CADA = 10 * MIN;       // cuánto vale lo que contestó el Worker de una cuenta
 export const REVISAR_TOPE = 40;             // cuentas que se le preguntan a Discord por vuelta
 export const VIGENTE = 48 * HORA;           // una inscripción más vieja que esto ya es de un evento que pasó
+export const EDITA_HASTA = 6 * HORA;        // una inscripción corregida después de esto ya no se mira
 export const POR_MINUTO = 20;
 export const POR_HORA = 200;
 export const POR_PERSONA = 6;               // por hora: el que anota a todo un equipo entra; el que spamea, no
 export const CERRADAS = 6 * HORA;           // cuánto vale un «inscripciones cerradas» en ese canal
+export const REGRESA = 45 * 24 * HORA;      // sin anotarse ni competir: el que regresa
+export const SUPLENTES_TOPE = 10;           // boletos amarillos que se miran por vuelta, por si ya tienen su ✅
 const PENDIENTES_MAX = 1000;
 // ver el canal, reaccionar, leer el historial. Los emojis de la aplicación no piden «Usar emojis externos»
 export const PERMISOS = [1n << 10n, 1n << 6n, 1n << 16n];
@@ -80,9 +92,15 @@ const CHARLA = new Set(('vamos vamo viva arriba aguante dale suerte gracias hola
   + 'llave llaves ronda final semifinal campeon gana gano perdio evento compe hoy manana minutos hora horas pm am regla reglas reserva '
   + 'sacame saca sacar bajame baja bajen borra me no ya si solo todos alguien necesito busco dupla duplas equipo equipos ola fecha last ok gg').split(' '));
 const PREFIJO = /^(?:\W*\d{1,2}\s*[.)\-:]\s*|\s*(?:suplente|reserva|aka|me anoto|anotame|me inscribo|inscribeme)\b\s*[:\-]?\s*)+/i;
+const AKA_CON_EXCLAMA = /^([\p{L}\p{N}_.-]{3,20})!\s*((?:[\u{1F1E6}-\u{1F1FF}]{2}\s*)+)$/u;
 const PARA_OTRO = /pidi[oó]|amig|\bpor (?:el|ella)\b|de parte/i;
 const SEPARA = /\s*(?:\+|&|,|\/|\n)\s*|\s+(?:y|e|x|vs)\s+/i;   // con espacio alrededor: «O.E.P» es uno solo
 const ENTRE_BANDERAS = /(?:[\u{1F1E6}-\u{1F1FF}]{2}\s*)+(?=[^\s\u{1F1E6}-\u{1F1FF}])/u;
+
+/** ¿Se anota como suplente? */
+export const pideSuplente = (t) => /(?:^|[\s(\-])(?:suplente|suplencia|reserva)\b/i.test(String(t || ''));
+/** ¿El staff avisa que los cupos se llenaron, pero se puede seguir anotando de suplente? */
+export const cuposLlenos = (t) => /cupos? (?:ya )?(?:est[aá]n )?(?:llenos?|completos?|agotados?)/i.test(String(t || '')) && !/inscrip\w* cerrad|cerrad\w* inscrip|cerramos/i.test(String(t || ''));
 
 /** ¿Es un aviso de que las inscripciones se abren o se cierran? `'abiertas' | 'cerradas' | ''` (como `marca_inscripcion()`) */
 export function marca(texto) {
@@ -99,6 +117,9 @@ export function marca(texto) {
  */
 export function leer(texto, conoce = () => false, respuesta = false) {
   let t = String(texto || '').trim();
+  // «SEYOO! 🇨🇴» (Cypherhood, 26/12/2026): un AKA solo que termina en «!», con su bandera. En mayúsculas o de la Lista: «grande! 🇦🇷» no
+  const e = t.match(AKA_CON_EXCLAMA);
+  if (e && (conoce(norm(e[1])) || (/\p{Lu}/u.test(e[1]) && e[1] === e[1].toUpperCase()))) t = e[1] + ' ' + e[2];
   if (!t || t.length > 90 || /[?¿!¡]|@everyone|@here|<@&|<#|https?:|^[#>]/.test(t) || marca(t)) return null;
   const paraOtro = (t.match(/\([^)]*\)?/g) || []).some((x) => PARA_OTRO.test(x));
   t = t.replace(/\([^)]*\)?/g, ' ').replace(EMOJI_P, ' ').trim();
@@ -146,7 +167,7 @@ const PAISES = (() => {
 })();
 
 /** Los índices de la Lista (`datos/padron.json`), sus otros nombres (`datos/akas.json`), y lo que cada cuenta ya usó (`datos/inscritos_hist.json`) */
-export function indices(padron, akas, hist, verificados) {
+export function indices(padron, akas, hist, verificados, vistos = null, ultima = null) {
   const porNombre = new Map();   // nombre normalizado -> [{id, cc, r}]
   const deCuenta = new Map();    // cuenta -> Set(nombres normalizados)
   const filaDe = new Map();
@@ -164,14 +185,21 @@ export function indices(padron, akas, hist, verificados) {
   for (const [otro, real] of Object.entries((akas && akas.alias) || {})) { const f = filaDe.get(norm(real)); if (f) sumar(norm(otro), f); }
   // con qué nombres se anotó cada cuenta, y qué cuentas usaron cada nombre
   const uso = new Map(), usaron = new Map();
-  for (const [, , did, n] of (hist && hist.filas) || []) {
+  // la última vez que se supo de cada cuenta: que se anotó (la hora sale del id del mensaje) o que compitió
+  const ult = new Map();
+  const visto = (id, t) => { if (id && t > (ult.get(id) || 0)) ult.set(id, t); };
+  for (const [id, dia] of Object.entries((ultima && ultima.cuentas) || {})) visto(id, Date.parse(dia + 'T12:00:00Z') || 0);
+  for (const [msg, , did, n] of (hist && hist.filas) || []) {
+    if (did && ID.test(String(msg))) visto(did, Number(BigInt(msg) >> 22n) + 1420070400000);
     if (!did || !n) continue;
     if (!uso.has(did)) uso.set(did, new Map());
     uso.get(did).set(n, (uso.get(did).get(n) || 0) + 1);
     if (!usaron.has(n)) usaron.set(n, new Set());
     usaron.get(n).add(did);
   }
-  return { porNombre, deCuenta, uso, usaron, ver: new Set(((verificados && verificados.ids) || []).map(String)) };
+  // sin alguno de los dos archivos no se sabe quién es nuevo ni quién regresa: no se marca a nadie
+  const sabe = !!(vistos && vistos.vistos && ultima && ultima.cuentas);
+  return { ult, sabe, vistos: new Set(Object.keys((vistos && vistos.vistos) || {})), porNombre, deCuenta, uso, usaron, ver: new Set(((verificados && verificados.ids) || []).map(String)) };
 }
 
 const sinNumeros = (n) => n.replace(/\d+$/, '') || n;
@@ -188,6 +216,10 @@ export function parecidos(a, b) {
   if (l.length - i - j <= 1) return true;
   return c.length === l.length && l.length - i - j === 2 && c[i] === l[i + 1] && c[i + 1] === l[i];
 }
+
+//: 🙋 nuestro bot, que escribe «Konan 🇦🇷 @cuenta» por quien se anota desde la página. La misma regla que `autorDe()` de bot/anotarse.js
+export const BOT_UL = '1550026808404217926';
+export const deLaPagina = (m) => (m && m.author && m.author.bot && String(m.author.id) === BOT_UL ? (/<@(\d{15,22})>\s*$/.exec(String(m.content || '')) || [])[1] || '' : '');
 
 /** De quién es cada nombre anotado: la cuenta, o `''` si no se sabe. `autor`: `{id, nombres: [usuario, visible, apodo]}` */
 export function personas(anotados, autor, ix) {
@@ -212,6 +244,19 @@ export function personas(anotados, autor, ix) {
   });
 }
 
+/** `'nuevo' | 'regresa' | ''` de los anotados (`leer()`) y sus cuentas (`personas()`). Ante la duda, nada. Pura */
+export function historia(anotados, cuentas, autor, ix, ahora) {
+  if (!ix.sabe) return '';
+  const nuevo = (x, id) => {
+    if (id) return !ix.ult.has(id) && !ix.uso.has(id) && ![x.n, ...(ix.deCuenta.get(id) || [])].some((n) => n && ix.vistos.has(n));
+    // no se sabe de quién es: tiene que ser la primera vez del nombre y la de quien escribe
+    return !!x.n && !x.otro && x.n !== 'yo' && !ix.porNombre.has(x.n) && !ix.usaron.has(x.n) && !ix.vistos.has(x.n) && !ix.vistos.has(sinNumeros(x.n))
+      && !ix.ult.has(autor.id) && !ix.uso.has(autor.id) && !ix.deCuenta.has(autor.id);
+  };
+  if (anotados.some((x, i) => nuevo(x, cuentas[i]))) return 'nuevo';
+  return cuentas.some((id) => id && ix.ult.has(id) && ahora - ix.ult.get(id) >= REGRESA) ? 'regresa' : '';
+}
+
 // ── lo que contesta ULAYA ────────────────────────────────────────────────────
 // «@ULAYA ¿por qué mi check no se mueve?», en cualquier servidor prendido (mencion.js). En DRA además lo contesta el recibidor
 // sin mención (bot/recibidor.js, etiqueta `check`). ⚠️ `TXT_CHECK` es el texto de allá, COPIADO: bot/recibidor_prueba.mjs los compara
@@ -224,9 +269,11 @@ export const TXT_CHECK_VERIFICADO = '¡Tú ya estás verificado! ✨ Tu check br
   + 'lo confirma el organizador, y ahí no me meto 😅';
 /** La frase del de la corona. Está en los dos textos, y se saca mientras el interruptor no tenga ese emoji */
 export const TXT_PREMIUM = 'El de la corona es de quien tiene el Pase Premium.\n';
+/** Las marcas que estén prendidas, con su dibujo: va debajo de la respuesta de arriba */
+export const TXT_MARCAS = { nuevo: 'primera vez en la Liga', regresa: 'vuelve después de un tiempo', suplente: 'está de suplente' };
 export const URL_VERIFICAR = 'https://underlegends.pages.dev/cuenta/verificar';
 /** ¿Le preguntan a ULAYA por el check? (el texto ya la menciona a ella) */
-export const preguntaCheck = (t) => /\bche[ck]+s?\b|\bsello\b|\bul_(?:verificado|anotado|premium)\b|[✅☑✔]/iu.test(String(t || ''));
+export const preguntaCheck = (t) => /\bche[ck]+s?\b|\bsello\b|\bul_(?:verificado|anotado|premium|nuevo|regresa|suplente)\b|[✅☑✔]/iu.test(String(t || ''));
 
 // ── el interruptor ───────────────────────────────────────────────────────────
 const ID = /^\d{15,22}$/;
@@ -238,8 +285,10 @@ export function ajustes(d) {
   const si = EMOJI_ID.test(String(e.verificado || '')) ? String(e.verificado) : '';
   const no = EMOJI_ID.test(String(e.anotado || '')) ? String(e.anotado) : '';
   const premium = EMOJI_ID.test(String(e.premium || '')) ? String(e.premium) : '';     // opcional
+  const marcas = {};                                                                     // opcionales, cada una por su lado
+  for (const k of Object.keys(TXT_MARCAS)) if (EMOJI_ID.test(String(e[k] || ''))) marcas[k] = String(e[k]);
   const servidores = new Map(Object.entries(x.servidores && typeof x.servidores === 'object' ? x.servidores : {}).filter(([g]) => ID.test(g)));
-  return { prendida: x.prendida === true && !!si && !!no && servidores.size > 0, servidores, si, no, premium,
+  return { prendida: x.prendida === true && !!si && !!no && servidores.size > 0, servidores, si, no, premium, marcas,
     canales: new Set((Array.isArray(x.canales) ? x.canales : []).map(String).filter((c) => ID.test(c))) };
 }
 
@@ -268,10 +317,13 @@ export class CheckInscripciones {
     this.prem = new Map();       // cuenta -> {si, t}: lo que contestó el Worker
     this.premEspera = 0;         // si no contestó, hasta cuándo no se le vuelve a preguntar
     this.cierre = new Map();     // canal -> cuándo se cerraron sus inscripciones
+    this.lleno = new Map();      // canal -> cuándo se llenaron los cupos (de ahí en más, suplentes)
+    this.sup = new Map();        // mensaje -> {c, t}: los del boleto amarillo, hasta que tengan su ✅
+    this.ya = new Set();         // cuentas que ya llevaron su marca de nuevo o de regreso desde que arrancó
     this.malos = new Map();      // canal -> {n, hasta}
     this.minuto = new Tope(POR_MINUTO, MIN); this.hora = new Tope(POR_HORA, HORA); this.persona = new Tope(POR_PERSONA, HORA);
     this.vistos = new Set();     // servidores ya releídos desde que arrancó
-    this.n = { animado: 0, premium: 0, simple: 0, paso: 0, tope: 0 };
+    this.n = { animado: 0, premium: 0, simple: 0, paso: 0, tope: 0, nuevo: 0, regresa: 0, suplente: 0 };
     this.cola = Promise.resolve(); this.revisando = false;
   }
 
@@ -302,16 +354,19 @@ export class CheckInscripciones {
       await this.releer(g);
     }
     await this.revisar();
+    await this.suplentes();
     const n = this.n;
     if (n.animado + n.simple + n.paso + n.tope) {
-      this.anotar(`✅ check de inscripciones: ${n.animado} animados (${n.premium} con corona) · ${n.simple} simples · ${n.paso} pasaron a animado · ${n.tope} frenados por el tope · ${this.pend.size} esperan`);
-      this.n = { animado: 0, premium: 0, simple: 0, paso: 0, tope: 0 };
+      this.anotar(`✅ check de inscripciones: ${n.animado} animados (${n.premium} con corona) · ${n.simple} simples · ${n.paso} pasaron a animado · ${n.nuevo} nuevos · ${n.regresa} que regresan · ${n.suplente} suplentes · ${n.tope} frenados por el tope · ${this.pend.size} esperan`);
+      this.n = { animado: 0, premium: 0, simple: 0, paso: 0, tope: 0, nuevo: 0, regresa: 0, suplente: 0 };
     }
   }
 
   async datos() {
     const [padron, akas, hist, ver] = [await this.bajar('padron.json'), await this.bajar('akas.json'), await this.bajar('inscritos_hist.json'), await this.bajar('verificados.json')];
-    this.ix = indices(padron, akas, hist, ver);
+    // los de las marcas no son imprescindibles: si faltan, el sello sigue igual
+    const quiere = this.aj.marcas.nuevo || this.aj.marcas.regresa, opc = (f) => (quiere ? this.bajar(f).catch(() => null) : null);
+    this.ix = indices(padron, akas, hist, ver, await opc('vistos.json'), await opc('ultima_vez.json'));
     this.rol = String((ver && ver.rol) || '');
     this.ixT = this.ahora();
   }
@@ -374,6 +429,18 @@ export class CheckInscripciones {
     return t;
   }
 
+  /**
+   * ✏️ Un mensaje que se editó. Muchos se anotan mal y lo corrigen ahí mismo («EPIK» → «ERIKDANIEL🇦🇷», Cypherhood, 26/12/2026), y el
+   * sello sólo miraba lo recién escrito. Sólo si cambió el texto, es de hace poco y no lleva ya un sello nuestro ni una ❌ del staff.
+   */
+  editado(antes, m) {
+    if (!m || !m.author || m.author.bot || (antes && !antes.partial && antes.content === m.content)) return Promise.resolve('');
+    if (!(this.ahora() - Number(m.createdTimestamp || 0) < EDITA_HASTA) || this.pend.has(String(m.id))) return Promise.resolve('');
+    const rs = m.reactions && m.reactions.cache ? [...m.reactions.cache.values()] : [];
+    if (rs.some((r) => r.me || (r.emoji && r.emoji.name === '❌'))) return Promise.resolve('');
+    return this.recibir(m);
+  }
+
   async mirar(m) {
     if (!this.aj.prendida || !this.ix || !m || !m.guild || !this.aj.servidores.has(String(m.guild.id))) return '';
     if (!m.author || m.webhookId || !this.esDeInscripciones(m.channel)) return '';
@@ -381,9 +448,12 @@ export class CheckInscripciones {
     // cierra o abre un bot o el staff (quien gestiona mensajes): uno cualquiera escribiendo «cerradas» no apaga el canal
     const k = marca(m.content);
     const manda = m.author.bot || (m.member && m.member.permissions && m.member.permissions.has && m.member.permissions.has(1n << 13n));
-    if (manda && k === 'abiertas') this.cierre.delete(c);
+    if (manda && k === 'abiertas') { this.cierre.delete(c); this.lleno.delete(c); }
+    else if (manda && this.aj.marcas.suplente && cuposLlenos(m.content) && !/[?¿]/.test(m.content)) this.lleno.set(c, ahora);
     else if (manda && k === 'cerradas' && !/[?¿]/.test(m.content)) this.cierre.set(c, ahora);
-    if (k || m.author.bot || ![0, 19].includes(m.type)) return '';
+    // 🙋 la que puso nuestro bot por alguien que se anotó desde la página: el check es para esa persona (bot/anotarse.js)
+    const web = deLaPagina(m);
+    if (k || (m.author.bot && !web) || ![0, 19].includes(m.type)) return '';
     if (ahora - (this.cierre.get(c) || -Infinity) < CERRADAS) return '';
     const a = leer(m.content, (n) => this.ix.porNombre.has(n), m.type === 19);
     if (!a) return '';
@@ -391,15 +461,45 @@ export class CheckInscripciones {
     const yo = m.guild.members && m.guild.members.me;
     const perm = yo && m.channel.permissionsFor ? m.channel.permissionsFor(yo) : null;
     if (!perm || !perm.has(PERMISOS)) return '';
-    if (!this.persona.pasa(String(m.author.id), ahora) || !this.minuto.pasa('', ahora) || !this.hora.pasa('', ahora)) { this.n.tope++; return ''; }
-    const autor = { id: String(m.author.id), nombres: [m.author.username, m.author.globalName, m.member && m.member.nickname].filter(Boolean) };
+    if (!this.persona.pasa(web || String(m.author.id), ahora) || !this.minuto.pasa('', ahora) || !this.hora.pasa('', ahora)) { this.n.tope++; return ''; }
+    const autor = web ? { id: web, nombres: [] } : { id: String(m.author.id), nombres: [m.author.username, m.author.globalName, m.member && m.member.nickname].filter(Boolean) };
     const si = await this.todosVerificados(a, autor);
     const emoji = si ? await this.elQueBrilla(a, autor) : this.aj.no;
     if (!(await this.poner(c, String(m.id), emoji))) return '';
+    await this.marcar(m, c, a, autor, ahora);
     if (si) { this.n.animado++; if (emoji === this.aj.si) return 'animado'; this.n.premium++; return 'premium'; }
     this.n.simple++;
     this.esperar(String(m.id), { c, a, autor, t: ahora });
     return 'simple';
+  }
+
+  /** La marca extra, una sola y después del sello. Nunca frena nada */
+  async marcar(m, c, a, autor, ahora) {
+    const M = this.aj.marcas, ids = personas(a, autor, this.ix), quien = ids.map((id, i) => id || autor.id + ':' + a[i].n).sort().join('+');
+    let k = M.suplente && (pideSuplente(m.content) || ahora - (this.lleno.get(c) || -Infinity) < CERRADAS) ? 'suplente' : '';
+    if (!k) { k = historia(a, ids, autor, this.ix, ahora); if (this.ya.has(quien)) k = ''; }
+    if (!k || !M[k] || !(await this.poner(c, String(m.id), M[k]))) return;
+    this.n[k]++;
+    if (k === 'suplente') { this.sup.set(String(m.id), { c, t: ahora }); if (this.sup.size > 300) this.sup.delete(this.sup.keys().next().value); } else {
+      this.ya.add(quien); if (this.ya.size > 3000) this.ya.delete(this.ya.values().next().value);
+    }
+  }
+
+  /** Los del boleto amarillo: si alguien ya les puso el ✅ del cupo, el boleto se va. Los más nuevos primero, pocos por vuelta */
+  async suplentes() {
+    const ahora = this.ahora(), idS = String(this.aj.marcas.suplente || '').split(':')[1];
+    let n = 0;
+    for (const [id, x] of [...this.sup].sort((p, q) => q[1].t - p[1].t)) {
+      if (ahora - x.t > CERRADAS || !idS) { this.sup.delete(id); continue; }
+      if (n++ >= SUPLENTES_TOPE) break;
+      const r = await this.api('GET', `/channels/${x.c}/messages/${id}`);
+      if (r.status === 404) { this.sup.delete(id); continue; }
+      if (!r.ok) continue;
+      const rs = (await r.json()).reactions || [];
+      if (!rs.some((q) => q.emoji && (q.count || 1) > (q.me ? 1 : 0) && (/^[✅☑✔]/u.test(q.emoji.name || '') || (q.emoji.id && !/^ul_/.test(q.emoji.name || '') && /check|verif|tick/i.test(q.emoji.name || ''))))) continue;
+      await this.reaccion('DELETE', x.c, id, this.aj.marcas.suplente);
+      this.sup.delete(id);
+    }
   }
 
   esperar(id, x) {
@@ -438,6 +538,8 @@ export class CheckInscripciones {
     const si = (await this.verificado(String(m.author.id)).catch(() => null)) === true;
     const t = si ? TXT_CHECK_VERIFICADO : TXT_CHECK;
     const c = [{ type: 10, content: this.aj.premium ? t : t.replace(TXT_PREMIUM, '') }];
+    const otras = Object.entries(this.aj.marcas).map(([k, e]) => `<${k === 'suplente' ? '' : 'a'}:${e}> ${TXT_MARCAS[k]}`);
+    if (otras.length) c.push({ type: 10, content: '-# Y las otras marcas: ' + otras.join(' · ') });
     if (!si) c.push({ type: 1, components: [{ type: 2, style: 5, label: 'Verificarme', url: URL_VERIFICAR, emoji: { name: '🔗' } }] });
     return { flags: 32768, components: [{ type: 17, accent_color: 0xE41373, components: c }] };
   }

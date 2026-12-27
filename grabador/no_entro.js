@@ -12,7 +12,14 @@
 // en un canal nuevo no existe para él, y ULAYA no se entera (Snake Rap 21/12 y Lyrical Kings 22/12). El grabador ya recibe los mensajes de
 // todos los canales que ve: `pareceLlave()` marca ese servidor como «con llave viva» sin importar el canal. Vale para cualquier servidor.
 //
-// ⏸️ LAS DOS COSAS NACEN APAGADAS: `NO_ENTRO=1` y `LLAVE_CHAT=1` en Railway las prenden, por separado.
+// ⚔️ Y EL EVENTO QUE NUNCA PUBLICA LLAVE (26/12/2026). «5 VIDAS» de FDS (17/12) se rapeó de 7:18 a 9 PM y no hubo ni llave ni hora («INICIA:
+// cuando rellenemos»): sólo un «Fulano vs Mengano» en «veredictos» antes de cada batalla. `cruceSolo()` reconoce ese mensaje, y dos distintos
+// en el mismo canal en `CRUCES_MIN` cuentan como una llave viva. Medido sobre 10.738 mensajes de 11 servidores: 8 disparos, 7 eventos de
+// verdad y uno de charla, en un chat general, que por eso no cuenta (`CHARLA`). FDS habría empezado a grabarse a las 7:21 PM.
+//
+// `LLAVE_CHAT=0` en Railway apaga estas dos señales. Nacieron apagadas el 25/12 y se prenden el 26/12 con esa medición: «Regional La Habana»
+// (UFLUC, 17/12) se perdió porque su llave salió en un canal creado tres minutos antes. ❔ El renglón en Logs sigue apagado (`NO_ENTRO=1`);
+// el motivo va igual a Pendientes del Dashboard, sin mensajes (`bot/sin_grabar.js`).
 
 /** Sin señal de evento durante esto, el evento terminó. */
 export const CIERRE_MIN = 20;
@@ -91,14 +98,50 @@ export function pareceLlave(texto) {
   return vs >= 4 || (vs >= 2 && rondas.size >= 2);
 }
 
+// ── ⚔️ ¿este mensaje anuncia UNA batalla? ──────────────────────────────────
+//: dos cruces distintos en el mismo canal en este rato son un evento. Prendido, cada cruce que sigue lo sostiene hasta `CRUCES_SIGUE_MIN`
+export const CRUCES_MIN = 15;
+export const CRUCES_SIGUE_MIN = 45;
+//: los chats donde un «A vs B» es conversación
+const CHARLA = /general|central|chat|charla|off.?topic|meme|comando/;
+const plano = (t) => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** «# FULANO VS MENGANO» y nada más: devuelve los dos lados juntos (sin importar el orden), o ''. Una pregunta o una frase no cuentan. */
+export function cruceSolo(texto) {
+  const s = plano(texto).trim();
+  if (s.length < 5 || s.length > 90 || s.includes('\n') || /[?¿]|https?:/.test(s)) return '';
+  const partes = s.split(CON_VS);
+  if (partes.length !== 2) return '';
+  const lados = partes.map((p) => p.replace(/<a?:\w+:\d+>/g, ' ').match(/<@!?\d+>|[\p{L}\p{N}]+/gu) || []);
+  if (lados.some((l) => !l.length || l.length > 5)) return '';
+  return lados.map((l) => l.join(' ')).sort().join('|');
+}
+
 /** Las llaves que el grabador vio pasar por el chat, por servidor: `{gid: cuándo}`. */
 export class LlavesDelChat {
-  constructor() { this.m = new Map(); }
+  constructor() { this.m = new Map(); this.cruces = new Map(); }   // cruces: canal -> { ult: [{t, k}], vivo }
 
   recibir(m, yo = '') {
-    if (!m || !m.guildId || (m.author && m.author.id === yo) || !pareceLlave(m.content)) return false;
-    this.m.set(String(m.guildId), Number(m.createdTimestamp) || Date.now());
+    if (!m || !m.guildId || (m.author && m.author.id === yo)) return false;
+    const t = Number(m.createdTimestamp) || Date.now();
+    if (!pareceLlave(m.content) && !this.cruce(m, t)) return false;
+    this.m.set(String(m.guildId), t);
     return true;
+  }
+
+  /** ¿Con este cruce ya hay un evento en ese canal? */
+  cruce(m, t) {
+    const k = cruceSolo(m.content);
+    if (!k || CHARLA.test(plano(m.channel && m.channel.name))) return false;
+    const id = String(m.channelId || (m.channel && m.channel.id) || m.guildId);
+    const c = this.cruces.get(id) || { ult: [], vivo: 0 };
+    c.ult = c.ult.filter((x) => t - x.t <= CRUCES_MIN * 60000 && x.k !== k).concat([{ t, k }]);
+    const si = c.ult.length >= 2 || t - c.vivo <= CRUCES_SIGUE_MIN * 60000;
+    if (si) c.vivo = t;
+    this.cruces.set(id, c);
+    // un canal por evento: con esto alcanza de sobra y no crece para siempre
+    if (this.cruces.size > 300) this.cruces.delete(this.cruces.keys().next().value);
+    return si;
   }
 
   /** Suma lo visto a lo que trajo el vigía (`g`: en juego, `viva`: para entrar, `ed`: última edición). El vigía manda si sabe algo más nuevo. */

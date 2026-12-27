@@ -81,6 +81,18 @@ export function prefiltro(texto) {
   return TEMA.test(t) && PREGUNTA.test(t);
 }
 
+// 🙋 copiado de bot/recibidor.js, como el prefiltro: quien está perdido y no nombra nada de la Liga (26/12/2026)
+export const PERDIDO = /\bexpli(?:ca|que|quen|can)\w*\b.{0,30}\b(?:aqui|aca|esto|server|servidor|hace|va|trata)\b|\b(?:que|q|k) (?:se )?hacen? (?:aqui|aca|en este|en el server)\b|\bde (?:que|q) (?:va|trata)\b|\bno entiendo (?:nada|como|que se)\b/;
+export const pregunta = (texto) => { const t = sinTilde(texto); return prefiltro(texto) || pideRival(texto) || (t.trim().length > 0 && t.length <= MAX_LARGO && !explica(texto) && PERDIDO.test(t)); };
+// 🎯 «¿alguien para rapear?» lo pide cualquiera, también quien lleva años y el staff (26/12/2026). Copiado de bot/recibidor.js
+export const RIVAL = /\b(?:alguien|algien|algun[oa]?|quien|kien|nadie)\b.{0,28}\b(?:pa|para|pal|p|se (?:tira|anima|apunta|suma)|quiere|kiere|disponible|esta)\b.{0,24}\b(?:rap(?:ear|iar|eo)?|batall(?:a|as|ar|ita|itas|ear)|bat?lla|free|freestyl\w*|improvisar|practicar|entrenar|cypher|1 ?vs? ?1|(?:tirar(?:se)?|unas?|hacer) (?:barras|rimas|batall\w*|rounds?|minutos?))\b|\b(?:busco|necesito|falta|buscando)\b.{0,12}\b(?:rival|contrincante|batalla|alguien\b.{0,24}\b(?:rapear|batallar?|batallas|practicar|entrenar))\b|^\W*(?:@\w+ )?(?:quien|kien) (?:rapea|batalla|batallea|practica|entrena|free|batalla o free|free o batalla)\b/;
+export const NO_RIVAL = /\bdupla\b|\bequipo\b|\b[2-5] ?vs? ?[2-5]\b|\bgan[oa]\b|\bnadie quiere\b|\bcompe\b/;
+export const pideRival = (texto) => { const t = sinTilde(texto); return t.length <= 140 && RIVAL.test(t) && !NO_RIVAL.test(t); };
+// 📝 cómo anotarse o cuándo hay: eso se le contesta también a quien lleva tiempo en DRA, si es una pregunta corta y clara (26/12/2026:
+// «¿dónde están las inscripciones?» de alguien del Top 15 quedó sin respuesta). El Worker la mira como `estricto`: sin duda, o nada
+export const ANOTARSE = /(?:\bdonde\b|\bdnd\b|\bcomo\b|\bcuando\b|\ba que hora\b|\ba q hora\b).{0,40}(?:inscri|anot|evento|torneo)/;
+export const ANTES_MS = 3 * 60 * 1000;       // lo que escribió recién la misma persona, para entender las dos cosas juntas
+
 /** Un freno por clave, en memoria (se pierde con un reinicio: el del Worker no). Con tope, para no crecer sin fin. */
 export class Freno {
   constructor(ms, tope = 5000) { this.ms = ms; this.tope = tope; this.m = new Map(); }
@@ -120,6 +132,7 @@ export class Recibidor {
     this.consulta = new Freno(CONSULTA_MS);
     this.persona = new Freno(PERSONA_MS);
     this.canal = new Freno(CANAL_MS);
+    this.dicho = new Map();                  // `canal:persona` → {t, x}: sólo en memoria y unos minutos
     this.cuenta = { consultas: 0, respuestas: 0, avisos: 0 };
   }
 
@@ -137,15 +150,21 @@ export class Recibidor {
       if (!m || !m.guild || m.guild.id !== GUILD_DRA || !m.channel || !(this.c.escucha.has(m.channel.id) || this.c.claras.has(m.channel.id))) return;
       if (!m.author || m.author.bot || m.webhookId || m.system) return;
       const texto = String(m.content || '');
-      if (!texto.trim() || texto.length > MAX_LARGO || !prefiltro(texto)) return;
+      if (!texto.trim() || texto.length > MAX_LARGO) return;
+      const antes = this.recien(m.channel.id + ':' + m.author.id, texto, Date.now());
+      if (!pregunta(texto)) return;
       const yo = this.client.user && this.client.user.id;
       if (yo && m.mentions && m.mentions.users && m.mentions.users.has(yo)) return;
       const ahora = Date.now();
       const unido = m.member && m.member.joinedTimestamp;
-      if (!esNuevo(unido, ahora) && !(unido && (PROBLEMA.test(sinTilde(texto)) || CHECK.test(sinTilde(texto))))) return;
+      // en las arenas se está en un evento: ahí no se ofrece otra batalla
+      const rival = pideRival(texto) && this.c.escucha.has(m.channel.id);
+      if (!rival && pideRival(texto)) return;
+      const llano = sinTilde(texto), viejo = !esNuevo(unido, ahora);
+      if (viejo && !(unido && (PROBLEMA.test(llano) || CHECK.test(llano) || ANOTARSE.test(llano) || rival))) return;
       // le está contestando a alguien (sin preguntar nada), o es del staff: no es una pregunta para el bot
       if (m.reference && !/[?¿]/.test(texto) && !PROBLEMA.test(sinTilde(texto))) return;
-      if (m.member.permissions && m.member.permissions.has && m.member.permissions.has(PERM_STAFF)) return;
+      if (!rival && m.member.permissions && m.member.permissions.has && m.member.permissions.has(PERM_STAFF)) return;
       const quien = m.author.id;
       if (!this.consulta.puede(quien, ahora) || !this.persona.puede(quien, ahora) || !this.canal.puede(m.channel.id, ahora)) return;
       const me = m.guild.members.me;
@@ -156,7 +175,8 @@ export class Recibidor {
       const r = await fetch(this.vigia + '/recibidor', {
         method: 'POST', headers: { 'content-type': 'application/json', 'x-lg-ciclo': this.clave },
         body: JSON.stringify({ texto, g: m.guild.id, canal: m.channel.id, autor: quien, msg: m.id, unido,
-          ...(this.c.claras.has(m.channel.id) ? { estricto: true } : {}),
+          ...(antes ? { antes } : {}), ...(viejo ? { viejo: true } : {}),
+          ...(this.c.claras.has(m.channel.id) || (viejo && ANOTARSE.test(llano)) ? { estricto: true } : {}),
           links: { eventos: this.c.eventos, nuevos: this.c.nuevos, verificar: this.c.verificar, competencias: this.c.competencias,
             // 🔴 la llamada que está grabando en DRA: es la del evento
             llamada: (me && me.voice && me.voice.channelId) || '' } }),
@@ -181,6 +201,15 @@ export class Recibidor {
     } catch (e) {
       this.anotar('⚠️ recibidor:', String((e && e.message) || e).slice(0, 120));
     }
+  }
+
+  /** Anota lo que dijo y devuelve lo que había dicho recién (o ''). En memoria, con tope, y se olvida a los `ANTES_MS` */
+  recien(k, texto, ahora) {
+    const v = this.dicho.get(k);
+    for (const [q, x] of this.dicho) { if (ahora - x.t < ANTES_MS && this.dicho.size <= 300) break; this.dicho.delete(q); }
+    this.dicho.delete(k);
+    this.dicho.set(k, { t: ahora, x: texto });
+    return v && ahora - v.t < ANTES_MS ? v.x : '';
   }
 
   async publicar(canal, cuerpo) {

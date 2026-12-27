@@ -157,8 +157,8 @@ export class LlamadasVivo {
    * @param {(canal: object) => boolean} o.aparte   una llamada que no es la del evento, aunque tenga más gente
    * @param {Function} o.anotar         el log
    */
-  constructor({ client, token, canalesDe = () => null, hablaDe = () => null, aparte = () => false, anotar = console.log, fetch: f = globalThis.fetch }) {
-    Object.assign(this, { client, canalesDe, hablaDe, aparte, anotar, fetch: f });
+  constructor({ client, token, canalesDe = () => null, hablaDe = () => null, aparte = () => false, anotar = console.log, fetch: f = globalThis.fetch, oido = null }) {
+    Object.assign(this, { client, canalesDe, hablaDe, aparte, anotar, fetch: f, oido });
     this.clave = claveCiclo(token);
     this.vivos = {};          // g -> {sv, llave, ed}, con LLAVE_H
     this.vivoT = 0;
@@ -238,7 +238,9 @@ export class LlamadasVivo {
     if (!latido && j === this.micUlt) return;
     if (latido && j === this.micUlt && Date.now() - this.micT < MIC_LATIDO_S * 1000 - 2000) return;
     try {
-      await this.pedir('/avisos/voz-vivo', { g: foto });
+      const r = await this.pedir('/avisos/voz-vivo', { g: foto });
+      // 👂 si hay una máquina escuchando, el oído en vivo manda lo que se habla (oido_vivo.js)
+      this.oido?.segun(r);
       this.micUlt = j;
       this.micT = Date.now();
       this.envios.mic++;
