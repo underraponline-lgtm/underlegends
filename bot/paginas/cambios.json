@@ -13,7 +13,7 @@
   {
    "version": "9.73",
    "dia": "2026-12-26",
-   "cuando": "2026-12-26T23:20:00-05:00",
+   "cuando": "2026-12-26T22:45:00-05:00",
    "titulo": "El evento que creas en Discord ya cuenta",
    "items": [
     "Si un servidor de la Liga crea un **evento programado** en su Discord, sale en el calendario y avisa como cualquier anuncio, aunque no lo publiquen en un canal. Quien se anote recibe su aviso 15 minutos antes.",
