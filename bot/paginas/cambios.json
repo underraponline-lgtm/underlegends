@@ -10,6 +10,15 @@
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+  {
+   "version": "9.75",
+   "dia": "2026-12-26",
+   "cuando": "2026-12-26T23:58:00-05:00",
+   "titulo": "Avísame del próximo evento",
+   "items": [
+    "En el chat del evento, al lado de **Avísame cuando me toque**, hay un botón nuevo: **Avísame del próximo evento**. Te escribo por privado cuando ese servidor anuncie el siguiente. Si ya está anunciado, te digo cuál es y te lo recuerdo media hora antes."
+   ]
+  },
     {"version": "9.74", "dia": "2026-12-26", "cuando": "2026-12-26T23:45:00-05:00", "titulo": "Avísame cuando me toque", "items": ["Durante un evento, en el chat del servidor vas a ver el botón **Avísame cuando me toque**. Tócalo y ULAYA te escribe por privado cuando seas el próximo y cuando te toque rapear.", "Sólo le escribe a quien lo pide, vale para ese evento y lo quitas con un toque."]},
   {
    "version": "9.73",

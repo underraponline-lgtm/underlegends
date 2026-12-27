@@ -6575,13 +6575,13 @@ export default {
         const trabajoQ = async () => { const r = await alObjeto(env, 'regreso-equipo', cuerpoQ); return r && r.components ? r : V.avisoMsg('No pude: prueba de nuevo.'); };
         return (accion === 'ok' || accion === 'no' || accion === 'todos') && esEfimero(i) ? actualizarLuego(i, ctx, trabajoQ) : pensandoYEditar(i, ctx, trabajoQ);
       }
-      // 🎧 los botones de la invitación a quien escucha (26/12/2026): `inv:como:<sv>`, `inv:av:<sv>` y `inv:ev-<id>:<sv>`
+      // 🎧 los botones de la invitación a quien escucha (26/12/2026): `inv:como:<sv>`, `inv:av:<sv>`, `inv:no:<sv>` y `inv:ev-<id>:<sv>`
       if (que === 'inv') {
         const yoI = idDe(i);
         const esperarI = frenado(yoI, 'click');
         if (esperarI) return espera(esperarI);
         if (quien === 'como') return responderV2(RESPONDE.MENSAJE, INV.comoMsg());
-        return pensandoYEditar(i, ctx, async () => V.avisoMsg(INV.avisameTxt(await alObjeto(env, 'invitar-avisame', { que: quien, sv: extra, quien: yoI }))));
+        return pensandoYEditar(i, ctx, async () => INV.respuesta(await alObjeto(env, 'invitar-avisame', { que: quien, sv: extra, quien: yoI }), extra));
       }
       if (que === 'cyp') {
         const esperarC = frenado(idDe(i), 'click');

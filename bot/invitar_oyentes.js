@@ -53,7 +53,8 @@ const diaDe = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_Y
 export const nocheDe = (t) => diaDe(t - 6 * HORA);
 const masDias = (dia, n) => new Date(Date.parse(dia + 'T12:00:00Z') + n * DIA).toISOString().slice(0, 10);
 const limpio = (s, n = 80) => String(s || '').replace(/[`*_~|<>@\\\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
-const url = (u) => (/^https:\/\/discord\.com\/channels\/\d+\/\d+\/\d+$/.test(String(u || '')) ? String(u) : '');
+// el anuncio, o el evento programado de su Discord (bot/programados.js)
+const url = (u) => (/^https:\/\/discord\.com\/(channels\/\d+\/\d+|events\/\d+)\/\d+$/.test(String(u || '')) ? String(u) : '');
 const logo = (sv) => V.PAGINAS + '/logos/' + sv.toLowerCase() + '.webp';
 const hora = (t, f) => '<t:' + Math.floor(t / 1000) + ':' + f + '>';
 
@@ -89,11 +90,11 @@ export function escucharon(o, ids, fuera, sin = 0) {
   return { n: Math.max(0, n - Math.max(0, Number(sin) || 0)), t: xs.reduce((a, x) => Math.max(a, Number(x.t) || 0), 0) };
 }
 
-/** El próximo evento anunciado de ese servidor, si se sabe: sin los cancelados y con la hora corregida */
-export function proximo(o, sv, ahora) {
+/** El próximo evento anunciado de ese servidor, si se sabe: sin los cancelados y con la hora corregida. `sin`: los que no cuentan */
+export function proximo(o, sv, ahora, sin = []) {
   let mejor = null;
   for (const a of o.anunciosVistos(ahora, 48, 80)) {
-    if (a.sv !== sv || a.cx || !a.ini || !url(a.url)) continue;
+    if (a.sv !== sv || a.cx || !a.ini || !url(a.url) || sin.includes(String(a.id))) continue;
     let h = { ini: a.ini, est: 'ok' };
     try { h = AN.horaDe(o, a.id, a.ini); } catch (e) { /* la del anuncio */ }
     if (h.est !== 'ok' || !h.ini || h.ini < ahora + 5 * MIN || (mejor && mejor.ini <= h.ini)) continue;
@@ -200,11 +201,45 @@ function encolar(o, clave, x) {
   o.guardar(COLA, q);
 }
 
-/** El botón: `{que: 'av' | 'ev-<id>', sv, quien}` → el texto que ve quien tocó */
+/** El evento que se está jugando en ese servidor: el del mensaje fijo «Avísame cuando me toque» (bot/turno_boton.js) */
+function enCurso(o, sv) {
+  try { return filas(o, 'SELECT ev FROM turno_boton WHERE sv = ?', sv).map((x) => String(x.ev)); } catch (e) { return []; }
+}
+
+/**
+ * El botón: `{que: 'av' | 'no' | 'ev-<id>', sv, quien}` → el texto que ve quien tocó.
+ * 🔑 «Avísame del próximo» NO se saca tocando de nuevo (26/12/2026): está en un mensaje que se vuelve a publicar toda la noche, y
+ * quien lo toca dos veces lo quiere, no lo está quitando. Se saca con «Ya no me avises». Y si el próximo YA está anunciado, se
+ * dice cuál es y se le recuerda ése: esperar otro anuncio lo dejaba sin aviso.
+ */
 export function avisame(o, d, ahora) {
   const sv = String((d && d.sv) || ''), quien = String((d && d.quien) || ''), que = String((d && d.que) || '');
   if (!SV.test(sv) || !SNOW.test(quien)) return { error: 'faltan datos' };
-  if (que === 'av') return Object.assign(REC.alternar(o, 'prox:' + sv, quien, ahora), { que });
+  if (que === 'no') {
+    REC.recTablas(o.sql);
+    const suyas = filas(o, "SELECT clave FROM rec_pedido WHERE quien = ? AND (clave = ? OR clave LIKE 'evt:%')", quien, 'prox:' + sv);
+    const q = cola(o);
+    for (const { clave } of suyas) {
+      if (clave.startsWith('evt:') && (q[clave] || {}).sv !== sv) continue;
+      o.sql.exec('DELETE FROM rec_pedido WHERE clave = ? AND quien = ?', clave, quien);
+    }
+    return { estado: 'quitado', que };
+  }
+  if (que === 'av') {
+    const p = proximo(o, sv, ahora, enCurso(o, sv));
+    if (p && p.ini - ANTES > ahora) {
+      const c = 'evt:' + p.id;
+      if (!cola(o)[c]) encolar(o, c, { id: p.id, sv, nom: '', n: p.n, ini: p.ini, url: p.url, cuando: p.ini - ANTES });
+      const ya = REC.pidio(o, c, quien);
+      if (!ya) REC.alternar(o, c, quien, ahora); else REC.reabrir(o, c, quien);
+      return { estado: ya ? 'tenia' : 'puesto', que: 'ev-' + p.id, ini: p.ini, n: p.n, url: p.url };
+    }
+    if (p) return { estado: 'ya', ini: p.ini, url: p.url };
+    const ya = REC.pidio(o, 'prox:' + sv, quien);
+    if (!ya) REC.alternar(o, 'prox:' + sv, quien, ahora);
+    else REC.reabrir(o, 'prox:' + sv, quien);
+    return { estado: ya ? 'tenia' : 'puesto', que };
+  }
   const clave = 'evt:' + que.slice(3), x = cola(o)[clave];
   if (!/^ev-\d{5,25}$/.test(que) || !x || x.ini <= ahora) return { estado: 'paso' };
   if (x.ini - ahora < 10 * MIN) return { estado: 'ya', ini: x.ini, url: x.url };
@@ -218,9 +253,15 @@ export function avisameTxt(j) {
   if (j.estado === 'paso') return 'Ese evento ya pasó. Mira los que vienen: <' + V.PAGINAS + '/freestyle-rap/eventos>';
   if (j.estado === 'ya') return '⏰ Empieza ' + hora(j.ini, 'R') + ': entra ya y anótate.\n' + j.url;
   if (j.estado === 'quitado') return '🔕 Listo, ya no te aviso.';
-  if (j.que === 'av') return '🔔 **Listo.** Te escribo por privado cuando este servidor anuncie su próximo evento.' + nota;
+  const si = j.estado === 'tenia' ? '🔔 **Ya lo tenías puesto.** ' : '🔔 **Listo.** ';
+  if (j.n) return si + 'El próximo ya está anunciado: **' + j.n + '**, ' + hora(j.ini, 'F') + '. Te escribo por privado media hora antes.\n' + j.url + nota;
+  if (j.que === 'av') return si + 'Te escribo por privado cuando este servidor anuncie su próximo evento.' + nota;
   return '🔔 **Listo.** Te escribo por privado ' + (j.pronto ? 'en unos minutos.' : 'media hora antes, ' + hora(j.ini - ANTES, 't') + '.') + nota;
 }
+
+/** La respuesta entera, con cómo sacarlo si quedó puesto. Pura */
+export const respuesta = (j, sv) => V.avisoMsg(avisameTxt(j), j && (j.estado === 'puesto' || j.estado === 'tenia') && SV.test(String(sv || ''))
+  ? [V.boton('Ya no me avises', 'inv:no:' + sv)] : []);
 
 /** 📣 Un evento nuevo: si alguien pidió «el próximo» de ese servidor, su aviso queda en la cola. Una fila leída si no hay nadie */
 export function alAnunciar(o, x, ahora) {
