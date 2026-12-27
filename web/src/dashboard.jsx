@@ -926,7 +926,7 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
 // tiene cuánto y lo raro de 24 h, del objeto (`economiaDueno()` de bot/avisos.js). El origen es el principio del id de
 // cada movimiento: lo que no está en la lista se muestra tal cual
 const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha', sueldo: 'sueldo del staff', extra: 'extra del mes del staff',
-  bien: 'bienvenida', crew: 'crear una crew', 'crew-nombre': 'nombre de crew', 'crew-logo': 'logo de crew', mw: 'Most Wanted', div: 'divisiones',
+  bien: 'bienvenida', crew: 'crear una crew', 'crew-nombre': 'nombre de crew', 'crew-logo': 'logo de crew', tag: 'tag propio', 'tag-dev': 'devolución de un tag', redes: 'seguir las redes', mw: 'Most Wanted', div: 'divisiones',
   mis: 'misiones', caza: 'cazas', mes: 'MES AWARDS', comp: 'Competencias', promo: 'promos', salon: 'Salón',
   // los que salían con su código (12/11/2026, mirándolo con Dlx): «deb», «promox», «pase»
   pase: 'Pase de rapero', 'pase-premium': 'Pase premium', deb: 'reto del debut', wr: 'Writing Challenge',
@@ -2636,12 +2636,13 @@ function Logs({ l }) {
 // el bot vio de la cuenta que pide; «Sí» lo aprueba —el de cuenta y el de país los aplica el ciclo; los otros dos los
 // resolvés vos y quedan hechos— y «No» lo cierra. Lo pueden contestar vos y los Moderadores
 const PED_TIPO = { cuenta: 'Perdí mi cuenta de Discord', identidad: 'Ese no soy yo / mi nombre está mal', pais: 'Mi país está mal', video: 'Un video que no es mío',
-  hackeo: 'Me hackearon la cuenta', premio: 'No me llegó un premio', puntos: 'Mis puntos o mi puesto', carta: 'Mi carta está mal', falla: 'Algo no funciona', otro: 'Otra cosa' };
+  hackeo: 'Me hackearon la cuenta', premio: 'No me llegó un premio', puntos: 'Mis puntos o mi puesto', carta: 'Mi carta está mal', falla: 'Algo no funciona', otro: 'Otra cosa', colabora: 'Quiere colaborar', cancion: 'Su tema para la radio' };
+const PED_VIA = { cor: 'Correo', wsp: 'WhatsApp', ig: 'Instagram', tk: 'TikTok', dc: 'Discord', otr: 'Otra' };
 const PED_EST = { '': 'esperando', si: '✅ aprobado · lo aplica el ciclo', hecho: '✅ hecho', no: '⛔ no', no_pude: '⚠️ no se pudo aplicar' };
 // lo que hace el «Sí» de cada uno: el de cuenta y el de país los aplica el ciclo; el video se saca solo; el de identidad
 // lo arreglás vos, así que el botón es para cuando ya está hecho
 const PED_SI = { cuenta: 'Sí, es su cuenta', hackeo: 'Sí, es su cuenta', pais: 'Sí, cambiarlo', video: 'Sí, sacar el video', identidad: 'Ya lo arreglé',
-  premio: 'Ya lo arreglé', puntos: 'Ya lo arreglé', carta: 'Ya lo arreglé', falla: 'Ya lo arreglé', otro: 'Ya lo arreglé' };
+  premio: 'Ya lo arreglé', puntos: 'Ya lo arreglé', carta: 'Ya lo arreglé', falla: 'Ya lo arreglé', otro: 'Ya lo arreglé', colabora: 'Ya le contesté', cancion: 'Ya suena' };
 // 🔎 la cuenta VIEJA (la que hoy tiene ese perfil en la Lista), que averigua el ciclo: si sigue en DRA, ojo
 function Vieja({ v }) {
   if (!v) return <p className="db-ped-pr">La cuenta vieja: la mira el ciclo en su próxima vuelta.</p>;
@@ -2676,6 +2677,8 @@ function Pedidos({ ps, liga, alCambiar }) {
               <b className="db-ped-t">{PED_TIPO[p.tipo] || p.tipo}{f ? ' · ' + limpio(f.n) : p.k ? ' · ' + p.k : ''}{p.cc ? ' · ' + p.cc.toUpperCase() : ''}</b>
               <small>{corto(diaISO(new Date(p.t)))} · {PED_EST[p.estado] || p.estado}{p.por ? ' (' + p.por + ')' : ''}{p.nota ? ' · ' + p.nota : ''}</small>
               {p.texto ? <p className="db-ped-tx">«{p.texto}»</p> : null}
+              {p.tipo === 'cancion' && /^https:/.test(pr.url || '') ? <p className="db-ped-pr"><a href={pr.url} target="_blank" rel="noreferrer">Escúchala aquí</a></p> : null}
+              {p.tipo === 'colabora' ? <p className="db-ped-pr">Trae: <b>{pr.que}</b> · contesta por {PED_VIA[pr.via] || 'Discord'}{pr.con ? ': ' + pr.con : ''}</p> : null}
               {p.k && f ? <p className="db-ped-pr"><a href={'#/r/' + p.k}>Ver el perfil de {limpio(f.n)} ↗</a></p> : null}
               {p.tipo === 'cuenta' || p.tipo === 'hackeo' ? <Vieja v={pr.vieja} /> : null}
               {p.tipo === 'cuenta' || p.tipo === 'hackeo' ? <p className="db-ped-pr">La cuenta que pide: <b>{pr.usuario ? '@' + pr.usuario : 'sin nombre'}</b>{pr.nombre ? ' («' + pr.nombre + '»)' : ''}

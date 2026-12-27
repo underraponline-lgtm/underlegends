@@ -195,12 +195,13 @@ function urlLogin(modo) {
   // con la sesión de 30 días vencida, «Seguir» o «Entrar con Discord» en Crews terminaban en «Este panel es para los
   // dueños…». El panel tiene ahora su letra, la 'a'
   var st = (conRedes ? 'r' : modo === 'v' || modo === 'f' || modo === 'e' || modo === 't' || modo === 'd' ||
-    modo === 'p' || modo === 'o' || modo === 's' || modo === 'a' || modo === 'u' ? modo : 'i') +
+    modo === 'p' || modo === 'o' || modo === 's' || modo === 'a' || modo === 'u' || modo === 'n' ? modo : 'i') +
     Math.random().toString(36).slice(2) + Date.now().toString(36);
   try { sessionStorage.setItem('lg:estado', st); } catch (e) { /* sin sesión: igual anda */ }
   // 🪟 y en el navegador, por si Discord vuelve en OTRA pestaña (26/12/2026, un ticket de DRA: «ya le di 1000 veces»): ver `selloDelViaje()`
   guardarLS('lg:estado-v', { st: st, t: Date.now() });
-  if (modo === 's') {
+  // 'n' anotarte a un evento (27/12/2026, ver `anotarmeA()`): pide entrar a servidores y vuelve a donde estabas
+  if (modo === 's' || modo === 'n') {
     try { sessionStorage.setItem('lg:vuelta-s', window.rutaLG ? window.rutaLG() : ''); } catch (e) { /* vuelve a Mi cuenta */ }
   }
   return 'https://discord.com/oauth2/authorize?client_id=' + DC_APP + '&response_type=token' +
@@ -208,8 +209,8 @@ function urlLogin(modo) {
     // 🫂 `guilds` (21/11/2026, Dlx: «que ese permiso esté en el Discord… cuando uno entre vincule su cuenta… y nada más»):
     // la lista de tus servidores, para «gente de la Liga en tus mismos servidores». Lo pregunta Discord en su pantalla, una
     // vez; el Worker la guarda hasheada y sin nombres (`guardarServidores()` de bot/avisos.js)
-    '&scope=' + encodeURIComponent(conRedes ? 'identify connections' : modo === 'd' || modo === 'u' ? 'identify guilds.join' : 'identify guilds') +
-    '&prompt=' + (conRedes || modo === 'u' ? 'consent' : 'none') + '&state=' + encodeURIComponent(st);
+    '&scope=' + encodeURIComponent(conRedes ? 'identify connections' : modo === 'd' || modo === 'u' || modo === 'n' ? 'identify guilds.join' : 'identify guilds') +
+    '&prompt=' + (conRedes || modo === 'u' || modo === 'n' ? 'consent' : 'none') + '&state=' + encodeURIComponent(st);
 }
 
 /* 🤝 UNIRTE A LOS SERVIDORES TIER 1 QUE ELEGISTE (Dlx, 13/11/2026: «Yes, the safe way»). La página nueva elige cuáles
@@ -240,6 +241,32 @@ function unirseConPermiso(token) {
     })
     .then(function (j) { UNIRSE = Object.assign({ svs: xs }, j); avisarUnirse(); })
     .catch(function () { UNIRSE = { error: 'red', svs: xs }; avisarUnirse(); });
+}
+/* 🙋 ENTRAR Y QUEDAR ANOTADO, EN UN TOQUE (27/12/2026, bot/anotarse.js). `anotarmeA(ev, {aka, cc})` guarda a cuál y va a Discord
+   a pedir el permiso de entrar a ese servidor; a la vuelta entra tu cuenta, el Worker te suma y te anota, y el permiso se
+   tira. Lo que contesta queda en `ANOTAR` (`{ev, cargando}` y después `{ev, ok…}` o `{ev, error}`) y se avisa con `lg:anotar`. */
+var ANOTAR = null;
+function avisarAnotar(x) {
+  ANOTAR = x;
+  window.ANOTAR = x;
+  try { window.dispatchEvent(new Event('lg:anotar')); } catch (e) { /* navegador viejo */ }
+}
+function anotarmeA(ev, mas) {
+  var u = urlLogin('n');
+  // con el sello de ESTE viaje, como un precio o un voto: uno que se canceló no se anota en el siguiente
+  try {
+    sessionStorage.setItem('lg:anotar', JSON.stringify({ st: sessionStorage.getItem('lg:estado'), ev: String(ev || ''),
+      aka: String((mas && mas.aka) || ''), cc: String((mas && mas.cc) || '') }));
+  } catch (e) { /* sin sesión: vuelve y lo toca otra vez */ }
+  location.href = u;
+}
+function anotarConPermiso(x, token) {
+  avisarAnotar({ ev: x.ev, cargando: true });
+  return fetch('/api/anotarse/anotar', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ ev: x.ev, aka: x.aka || undefined, cc: x.cc || undefined, token: token }) })
+    .then(function (r) { return r.json().catch(function () { return { error: 'red' }; }); })
+    .then(function (j) { avisarAnotar(Object.assign({}, j, { ev: x.ev })); })
+    .catch(function () { avisarAnotar({ ev: x.ev, error: 'red' }); });
 }
 /* 🔑 «SALIR» CIERRA LA SESIÓN: el Worker la borra y le saca la cookie al
    navegador. Y lo que se sabía de la billetera se olvida acá. */
@@ -461,7 +488,7 @@ function volverDeDiscord() {
     try { x = JSON.parse(sessionStorage.getItem(c) || 'null'); sessionStorage.removeItem(c); } catch (e) { x = null; }
     return x && q.state && x.st === q.state ? x : null;
   };
-  var pp = pendiente('lg:precio'), pv = pendiente('lg:voto'), pa = pendiente('lg:aplauso');
+  var pp = pendiente('lg:precio'), pv = pendiente('lg:voto'), pa = pendiente('lg:aplauso'), pn = pendiente('lg:anotar');
   // ↩️ adónde vuelve la 's' (18/11/2026, ver `urlLogin()`): la ruta desde donde se fue; sin ella (una página de antes), a Mi cuenta
   var vs = null;
   try { vs = sessionStorage.getItem('lg:vuelta-s'); sessionStorage.removeItem('lg:vuelta-s'); } catch (e) { vs = null; }
@@ -470,7 +497,7 @@ function volverDeDiscord() {
   var aCuenta = nuevaCuenta() && (modo0 === 'i' || modo0 === 'f' || modo0 === 'r');
   // 🔒 y quien vino a su Dashboard vuelve al Dashboard, sin la ventana vieja de Mi cuenta encima (revisión del 05/10/2026)
   var destino = '#/' + (aCuenta ? (modo0 === 'i' ? 'cuenta' : 'cuenta/perfil') : modo0 === 'o' ? 'dashboard' : modo0 === 'a' ? 'socio'
-    : modo0 === 's' ? (vs !== null ? vs : 'cuenta') : modo0 === 'v' ? 'avisos'
+    : modo0 === 's' || modo0 === 'n' ? (vs !== null ? vs : 'cuenta') : modo0 === 'v' ? 'avisos'
     : modo0 === 'd' ? 'cuenta/verificar' : modo0 === 'u' ? 'socios' : modo0 === 'p' ? 'publicaciones' : modo0 === 't'
     ? String((pp && pp.volver) || 'tienda').replace(/^#?\/?/, '') : '');
   try { history.replaceState(null, '', urlDe(destino)); } catch (e) { location.hash = destino; }
@@ -486,6 +513,8 @@ function volverDeDiscord() {
     UNIRSE = { error: q.error === 'access_denied' ? 'cancelado' : 'discord_error' };
     avisarUnirse();
   }
+  // 🙋 y quien canceló el de anotarse, igual: no se anota nada y se dice
+  if (modo0 === 'n' && !q.access_token && q.error && pn) avisarAnotar({ ev: pn.ev, error: q.error === 'access_denied' ? 'cancelado' : 'discord' });
   // 🪟 volvió en otro navegador (o pasó mucho rato): se dice, en vez de mostrar el botón como si nada
   if (q.access_token && !st) {
     if (modo0 === 'd') { VERIF = { error: 'otra_ventana' }; avisarVerif(); }
@@ -538,12 +567,15 @@ function volverDeDiscord() {
     .then(function (c) {
       if (!c || !c.id) {
         ENTRAR_ERR = errorCuenta(c && c.error) || 'No pude entrar. Prueba de nuevo en un rato.';
+        if (pn) avisarAnotar({ ev: pn.ev, error: 'entrar' });
         pintaPopCuenta();
         return;
       }
       entro = true;
       ENTRAR_ERR = '';
       quienSoy(c);
+      // 🙋 recién ahora: anotarse pide la sesión que acaba de abrirse
+      if (pn && pn.ev && st.charAt(0) === 'n') anotarConPermiso(pn, q.access_token);
       // con Mi cuenta nueva no hay ventana: ya se volvió a `#/cuenta` (ver `aCuenta`)
       if (porAvisos) {
         vincularAvisos(q.access_token);

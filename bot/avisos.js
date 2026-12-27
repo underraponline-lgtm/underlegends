@@ -100,6 +100,12 @@ import * as PB from './probadores.js';
 import * as MV from './muro_votos.js';
 // 🙋 anotarse a un evento desde la página (27/12/2026). Apagado de fábrica. bot/anotarse.js
 import * as AW from './anotarse.js';
+// ✒️ un tag para cada quien (27/12/2026). Apagado de fábrica. bot/tag_propio.js
+import * as TP from './tag_propio.js';
+// 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
+import * as RD from './radio.js';
+// 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026). Apagado de fábrica. bot/redes_premio.js
+import * as RDP from './redes_premio.js';
 // 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
 import * as LZ from './lanzar.js';
 // 📈 los números de las seis redes, en el Dashboard (26/12/2026). bot/redes_panel.js
@@ -2759,7 +2765,14 @@ export const PEDIDO_TIPOS = { cuenta: 'Perdí mi cuenta de Discord', identidad: 
   // hackearon la cuenta). «Me hackearon» sigue el camino de «perdí mi cuenta» (el ciclo pasa todo a la nueva); los otros
   // los resuelve Dlx o un Moderador a mano, como «ese no soy yo»
   hackeo: 'Me hackearon la cuenta', premio: 'No me llegó un premio', puntos: 'Mis puntos o mi puesto están mal',
-  carta: 'Mi carta está mal', falla: 'Algo de la página o del bot no funciona', otro: 'Otra cosa' };
+  carta: 'Mi carta está mal', falla: 'Algo de la página o del bot no funciona', otro: 'Otra cosa',
+  // 🤝 el formulario de «Colabora» (27/12/2026): qué traes y por dónde te contestamos. El contacto lo ve sólo Dlx (`pedidosDueno()`)
+  colabora: 'Quiero colaborar',
+  // 📻 «Suma la tuya» de la radio (27/12/2026): el enlace a su tema. No suena hasta que Dlx lo escuche y lo sume (bot/radio.py)
+  cancion: 'Mi tema para la radio' };
+/** 📻 De dónde se acepta un tema: donde el artista lo publica él mismo */
+export const CANCION_EN = /^https:\/\/((www\.|m\.|music\.)?youtube\.com|youtu\.be|(www\.|m\.|on\.)?soundcloud\.com|open\.spotify\.com)\/[A-Za-z0-9_\-./?=&%]{3,200}$/;
+export const COLABORA_VIA = { cor: 'Correo', wsp: 'WhatsApp', ig: 'Instagram', tk: 'TikTok', dc: 'Discord', otr: 'Otra' };
 //: los que se aplican solos al aprobarlos (el ciclo: `bot/pedidos.py`); el resto los resuelve una persona
 export const PEDIDO_CICLO = ['cuenta', 'hackeo', 'pais'];
 //: cuántos sin resolver puede tener cada uno, y cuánto se guarda lo resuelto
@@ -2778,7 +2791,16 @@ export function validarPedido(d) {
   if (d.tipo === 'pais' && !/^[a-z]{2}$/.test(cc)) return { error: 'pais' };
   const vid = String(d.vid || '');
   if (d.tipo === 'video' && !/^[A-Za-z0-9_-]{11}$/.test(vid)) return { error: 'video' };
-  return { tipo: d.tipo, k, texto, cc: d.tipo === 'pais' ? cc : '', vid: d.tipo === 'video' ? vid : '' };
+  const base = { tipo: d.tipo, k, texto, cc: d.tipo === 'pais' ? cc : '', vid: d.tipo === 'video' ? vid : '' };
+  if (d.tipo === 'cancion') {
+    const url = String(d.url || '').trim();
+    return CANCION_EN.test(url) ? Object.assign(base, { url }) : { error: 'enlace' };
+  }
+  if (d.tipo !== 'colabora') return base;
+  const con = String(d.con || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 80), que = String(d.que || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 40);
+  if (!que) return { error: 'que' };
+  if (!COLABORA_VIA[d.via] || (con.length < 2 && d.via !== 'dc')) return { error: 'contacto' };
+  return Object.assign(base, { que, via: d.via, con });
 }
 //: cuántos días de Logs mira el Dashboard
 export const LOGS_DIAS = 3;
@@ -5299,8 +5321,8 @@ export function semanaDeDia(dia) {
 // desde que salió. Las misiones se MIRAN en las tablas de cada cosa (`nuevoOk()`), no se anotan aparte: así cuenta lo
 // que la persona hizo por cualquier camino (la página, el bot). Sólo tres las cuenta la página, porque no dejan rastro
 // acá: los dos tutoriales y mirar una historia antes de entrar con Discord.
-//: las redes de la Liga (las de `datos/` → `lobby.redes`): una vez cada una
-export const REDES_LIGA = ['instagram', 'tiktok', 'youtube', 'x', 'twitch', 'kick', 'facebook', 'threads'];
+//: las redes de la Liga (las de `datos/` → `lobby.redes`): una vez cada una. La lista, con sus links, en bot/redes_premio.js
+export const REDES_LIGA = RDP.IDS;
 //: lo que la página puede decir que hizo
 export const NUEVO_CLIENTE = new Set(['corto', 'completo', 'historia']);
 //: los siete días: [nombre, premio del día, [[id, texto, premio], …]]. Un premio: ['pdt', n] · ['drop', n] · ['star', n] ·
@@ -6756,20 +6778,22 @@ export function socioAjusteValido(cual, valor, canales, ligas) {
 
 /**
  * 🏠 LA PÁGINA DE UN SERVIDOR, A SU GUSTO (Dlx, 11/11/2026: «Su página, a su gusto»): lo que el dueño o su equipo pueden
- * escribir desde su panel. El texto, hasta 280 letras y SIN LINKS (los links van en las redes, que se validan); las redes,
+ * escribir desde su panel. El texto, hasta 280 letras y SIN LINKS (los links van en las redes, que se validan); «Ideal para…»
+ * (`ideal`, 27/12/2026), con las mismas reglas, en un renglón y hasta `SOCIO_IDEAL`; las redes,
  * sólo las seis que la página sabe dibujar y con su dominio. `undefined` = no vale.
  */
 export const SOCIO_REDES = { instagram: /^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._/-]{1,80}$/,
   tiktok: /^https:\/\/(www\.)?tiktok\.com\/@[A-Za-z0-9._-]{1,60}\/?$/, youtube: /^https:\/\/(www\.)?(youtube\.com\/[@A-Za-z0-9._/-]{1,80}|youtu\.be\/[A-Za-z0-9_-]{6,20})$/,
   twitch: /^https:\/\/(www\.)?twitch\.tv\/[A-Za-z0-9_]{2,40}\/?$/, x: /^https:\/\/(www\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,30}\/?$/,
   kick: /^https:\/\/(www\.)?kick\.com\/[A-Za-z0-9_-]{2,40}\/?$/ };
+export const SOCIO_IDEAL = 80;
 export function socioPaginaValida(cual, valor) {
-  if (cual === 'desc') {
+  if (cual === 'desc' || cual === 'ideal') {
     if (valor === '' || valor === null) return '';
     if (typeof valor !== 'string') return undefined;
     const t = valor.replace(/[\u0000-\u0009\u000B-\u001F\u007F​-‏‪-‮⁦-⁩]/g, '').replace(/[ \t]+/g, ' ')
-      .replace(/\n{3,}/g, '\n\n').trim();
-    if (t.length > 280 || /https?:|www\.|discord\.gg|\.(com|net|org|gg|ly|tv)\b/i.test(t) || /<@|@everyone|@here/.test(t)) return undefined;
+      .replace(cual === 'ideal' ? /\s+/g : /\n{3,}/g, cual === 'ideal' ? ' ' : '\n\n').trim();
+    if (t.length > (cual === 'ideal' ? SOCIO_IDEAL : 280) || /https?:|www\.|discord\.gg|\.(com|net|org|gg|ly|tv)\b/i.test(t) || /<@|@everyone|@here/.test(t)) return undefined;
     return t;
   }
   if (cual === 'redes') {
@@ -7874,9 +7898,11 @@ export function anotadosDe(eventos, inscritos) {
   const out = {};
   for (const x of inscritos || []) {
     // 🔑 una inscripción puede traer a varios: un equipo del MULTIVERSE (ver `personasDeInscripcion()`)
-    const ps = personasDeInscripcion(x && x.texto);
+    // 🙋 la que se puso desde la página ya dice su nombre y su evento: no se adivina ninguno (`y.ids`: también los anuncios que reemplazó)
+    const web = x && x.ev && AW.leida(x.texto);
+    const ps = web ? [web] : personasDeInscripcion(x && x.texto);
     if (!ps) continue;
-    const e = (eventos || []).filter((y) => y.sv === x.sv && y.pub <= x.pub && x.pub <= y.ini + 30 * MIN)
+    const e = x.ev ? (eventos || []).find((y) => (y.ids || [y.id]).includes(x.ev)) : (eventos || []).filter((y) => y.sv === x.sv && y.pub <= x.pub && x.pub <= y.ini + 30 * MIN)
       .sort((a, b) => a.ini - b.ini)[0];
     if (!e) continue;
     const l = out[e.id] = out[e.id] || [];
@@ -8069,7 +8095,7 @@ export async function rutaAvisos(req, env, ruta) {
       try { de = (await env.KV.get('d:' + q.id)) || ''; } catch (e) { de = ''; }
       if (claveValida(de)) v.k = de;
     }
-    const prueba = {};
+    const prueba = v.tipo === 'colabora' ? { que: v.que, via: v.via, con: v.con } : v.tipo === 'cancion' ? { url: v.url } : {};
     if ((v.tipo === 'cuenta' || v.tipo === 'hackeo') && env.DISCORD_TOKEN) {
       try {
         const mm = JSON.parse((await env.KV.get('meta')) || 'null');
@@ -10146,21 +10172,21 @@ export async function rutaAvisos(req, env, ruta) {
     });
   }
   // 🏠 LA PÁGINA DE UN SOCIO, A SU GUSTO (Dlx, 11/11/2026): quién pide lo dice Discord; si es del equipo y qué vale, el
-  // objeto (`socioPagina()`). El cuerpo: `{sv, desc?, redes?, img?, quitar_banner?}`; sin nada, sólo lee
+  // objeto (`socioPagina()`). El cuerpo: `{sv, desc?, ideal?, redes?, img?, quitar_banner?}`; sin nada, sólo lee
   if (ruta === '/avisos/socio-pagina') {
     const crudo = await req.text();
     if (crudo.length > 900000) return json({ error: 'demasiado grande' }, 413);
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
     if (!d || typeof d !== 'object' || !/^[A-Z]{2,6}$/.test(String(d.sv || '')) || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))
-        || (d.desc !== undefined && d.desc !== null && (typeof d.desc !== 'string' || d.desc.length > 600))
+        || ['desc', 'ideal'].some((c) => d[c] !== undefined && d[c] !== null && (typeof d[c] !== 'string' || d[c].length > 600))
         || (d.redes !== undefined && (!d.redes || typeof d.redes !== 'object' || Array.isArray(d.redes) || Object.keys(d.redes).length > 8))
         || (d.img !== undefined && (typeof d.img !== 'string' || !/^[A-Za-z0-9+/=]+$/.test(d.img)))) return json({ error: 'faltan datos' }, 400);
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     return elObjeto(env).fetch('https://avisos/socio-pagina', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ quien: q.id, sv: String(d.sv), desc: d.desc, redes: d.redes, img: d.img, quitar_banner: d.quitar_banner === true }),
+      body: JSON.stringify({ quien: q.id, sv: String(d.sv), desc: d.desc, ideal: d.ideal, redes: d.redes, img: d.img, quitar_banner: d.quitar_banner === true }),
     });
   }
   // 🗂️ LO QUE TOCARON LOS SOCIOS, PARA EL DASHBOARD (Dlx, 11/11/2026: «que haya un registro para nosotros, no para ellos,
@@ -10198,7 +10224,7 @@ export async function rutaAvisos(req, env, ruta) {
     if (!q.id) return json({ error: q.error }, q.estado);
     if (!(await puede(q.id, 'ajustes'))) return json({ error: 'no' }, 403);
     // 🛠️ lo que puede hacer Dlx desde ahí: aprobar o no un banner que el filtro dejó para revisar, y quitar lo de una página
-    const acc = ['aprobar', 'rechazar', 'quitar_banner', 'quitar_desc', 'quitar_redes'].includes(d.accion) && /^[A-Z]{2,6}$/.test(String(d.sv || ''))
+    const acc = ['aprobar', 'rechazar', 'quitar_banner', 'quitar_desc', 'quitar_ideal', 'quitar_redes'].includes(d.accion) && /^[A-Z]{2,6}$/.test(String(d.sv || ''))
       ? { accion: d.accion, sv: String(d.sv), quien: q.id } : {};
     return elObjeto(env).fetch('https://avisos/dueno-socios', {
       method: 'POST', body: JSON.stringify(acc), headers: { 'content-type': 'application/json' },
@@ -11053,6 +11079,8 @@ export class Avisos {
       this.sql.exec('CREATE TABLE IF NOT EXISTS inscritos (id TEXT PRIMARY KEY, canal TEXT NOT NULL, ' +
         "nombre TEXT NOT NULL DEFAULT '', sv TEXT NOT NULL DEFAULT '', autor_id TEXT NOT NULL DEFAULT '', " +
         "autor TEXT NOT NULL DEFAULT '', pub INTEGER NOT NULL, ed INTEGER NOT NULL, texto TEXT NOT NULL DEFAULT '')");
+      // 🙋 de qué evento es la que puso el bot por alguien que se anotó desde la página: ésa se sabe (bot/anotarse.js, 27/12/2026)
+      try { this.sql.exec("ALTER TABLE inscritos ADD COLUMN ev TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
       // 🕵️ QUIÉN ES CADA NOMBRE EN VIVO (02/10/2026): las menciones de cada llave, y de qué perfil es cada cuenta
       // (`d:`/`dn:` de KV, guardado unas horas para no pedirlo cada minuto). Ver `quienes()`
       try { this.sql.exec("ALTER TABLE vivo ADD COLUMN men TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
@@ -11470,6 +11498,8 @@ export class Avisos {
       PB.tablas(this.sql);
       MV.tablas(this.sql);
       AW.tablas(this.sql);
+      TP.tablas(this.sql);
+      RDP.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
       // 📈 los seguidores y las vistas de cada red, un número por día. Ver bot/redes_panel.js
@@ -13058,6 +13088,13 @@ export class Avisos {
       if (ruta === '/dueno-viendo') return json(this.duenoViendo(d));
       if (ruta === '/dueno-caso') return json(this.duenoCaso(d));
       if (ruta === '/dueno-vuelve') return json(this.avisoVuelve(d));
+      if (ruta === '/radio-estado') return json(RD.rutaObjeto(this, ruta, d || {}));
+      if (ruta.startsWith('/redes-premio-')) {
+        const azar = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; };
+        const rr = RDP.rutaObjeto(this, ruta, d || {}, { azar, rarezaDrop, rarezaNido, STAR_MIN, NIDO_MIN });
+        if (rr) return json(rr);
+      }
+      if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
       if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
       if (ruta === '/muro-voto') return json(MV.votar(this, d));
       if (ruta === '/probador') return json(PB.responder(this, d));
@@ -15287,11 +15324,11 @@ export class Avisos {
           if (this.esBaja(deQuien)) { recordar(); continue; }
           this.inscSuave = true;
           try {
-            this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) ' +
-              'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
+            this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto, ev) ' +
+              'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
               'texto = excluded.texto', m.id, c.id, c.nombre || '', c.sv || '',
             deQuien, (m.author && !m.author.bot && m.author.username) || '', pub,
-            Math.max(pub, ed || 0), texto);
+            Math.max(pub, ed || 0), texto, AW.eventoDe(this, m, c.id));
           } finally { this.inscSuave = false; }
           this.rutaOlvidar('insc:' + (c.sv || ''));
           recordar();
@@ -15312,7 +15349,7 @@ export class Avisos {
    */
   inscDe(sv, desde, ahora = Date.now()) {
     const piso = Math.max(desde, ahora - INSC_GUARDA - 1);
-    return this.delMinuto('insc:' + sv, COPIA_S, () => this.sql.exec('SELECT autor_id, sv, pub, texto FROM inscritos WHERE sv = ? ORDER BY pub',
+    return this.delMinuto('insc:' + sv, COPIA_S, () => this.sql.exec('SELECT autor_id, sv, pub, texto, ev FROM inscritos WHERE sv = ? ORDER BY pub',
       sv).toArray()).filter((r) => r.pub > piso);
   }
 
@@ -16256,25 +16293,19 @@ export class Avisos {
     this.guardar('quien', { t: ahora, svs: out, cuentas, pedidos });
   }
 
-  /**
-   * 🙋 Quiénes se anotaron a cada evento anunciado, para la página (`anotados` de `/avisos/vivo`). Ver `anotadosDe()`.
-   * La cara: la de la cuenta que se anotó, si esa cuenta anotó UN solo nombre (quien anota a varios es del staff) y su
-   * perfil se llama como lo que escribió —«Una inscripción no siempre es del autor»—. Si no, la página lo busca por el
-   * nombre. Sin Discord IDs: viaja `[nombre, bandera, clave, con bandera]`.
-   */
-  async anotados(ahora) {
+  /** Los eventos que están tomando inscripciones: `[{id, ids, sv, ini, pub, n, url, cup}]`. `lejos`: también los de dentro de más de 12 horas. */
+  evsInsc(ahora, lejos = false) {
     // 🔴 EL ANUNCIO BORRADO Y VUELTO A PUBLICAR ES EL MISMO EVENTO (LA REDENCION, FFA, 03/10/2026: el de las 6:19 se
     // borró a las 6:26 y salió otro igual). Las inscripciones eran del primero, y al primero se lo da por cancelado: la
     // página mostraba el nuevo sin un solo anotado. El cancelado no es un evento, y su hora de publicación pasa al que lo
     // reemplaza —mismo servidor, mismo nombre, hasta 12 horas después—, así lo que se anotó antes vale para el nuevo
-    this.anotadosPor = null;     // ⏰ lo de esta vuelta, para el aviso de 15 minutos antes (bot/anotado.js)
     const tit = (t) => String(t || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
     const cxs = this.sql.exec('SELECT id, sv, cuerpo FROM cancelados WHERE t > ?', ahora - 2 * 24 * HORA).toArray().map((r) => {
       let c = {};
       try { c = JSON.parse(r.cuerpo) || {}; } catch (e) { c = {}; }
       return { id: r.id, sv: r.sv, t: tit(c.t), pub: msDeId(r.id) };
     });
-    const evs = this.avisosTodos().filter((r) => r.estado !== 2 && !r.id.includes(':') && r.creado > ahora - 2 * 24 * HORA)
+    return this.avisosTodos().filter((r) => r.estado !== 2 && !r.id.includes(':') && r.creado > ahora - 2 * 24 * HORA)
       .reverse().map((r) => {
       let c = {};
       try { c = JSON.parse(r.cuerpo) || {}; } catch (e) { c = {}; }
@@ -16282,8 +16313,25 @@ export class Avisos {
       const pub = msDeId(r.id);
       const antes = cxs.filter((x) => x.sv === c.sv && x.t && x.t === tit(c.t) && x.pub < pub && pub - x.pub < 12 * HORA);
       return { id: r.id, sv: c.sv, ini: c.ini, pub: Math.min(pub, ...antes.map((x) => x.pub)), n: c.t || '', url: c.url || '',
-        cup: c.cup || '' };
-    }).filter((e) => e && e.pub && e.ini - INSC_ANTES <= ahora && ahora <= e.ini + INSC_DESPUES);
+        cup: c.cup || '', ids: [r.id, ...antes.map((x) => x.id)] };
+    }).filter((e) => e && e.pub && (lejos || e.ini - INSC_ANTES <= ahora) && ahora <= e.ini + INSC_DESPUES);
+  }
+  /** Quiénes están anotados a UN evento, contando los otros del mismo servidor (bot/anotarse.js) */
+  anotadosEn(e, ahora) {
+    const evs = this.evsInsc(ahora, true).filter((x) => x.sv === e.sv);
+    if (!evs.some((x) => x.id === e.id)) evs.push(e);
+    return anotadosDe(evs, this.inscDe(e.sv, Math.min(...evs.map((x) => x.pub)) - MIN, ahora))[e.id] || [];
+  }
+
+  /**
+   * 🙋 Quiénes se anotaron a cada evento anunciado, para la página (`anotados` de `/avisos/vivo`). Ver `anotadosDe()`.
+   * La cara: la de la cuenta que se anotó, si esa cuenta anotó UN solo nombre (quien anota a varios es del staff) y su
+   * perfil se llama como lo que escribió —«Una inscripción no siempre es del autor»—. Si no, la página lo busca por el
+   * nombre. Sin Discord IDs: viaja `[nombre, bandera, clave, con bandera]`.
+   */
+  async anotados(ahora) {
+    this.anotadosPor = null;     // ⏰ lo de esta vuelta, para el aviso de 15 minutos antes (bot/anotado.js)
+    const evs = this.evsInsc(ahora);
     if (!evs.length) {
       if (Object.keys((this.leer('anotados') || {}).ev || {}).length) this.guardar('anotados', { t: ahora, ev: {} });
       return;
@@ -18358,7 +18406,9 @@ export class Avisos {
     try { SM.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { PB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
-    try { AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { await AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { await TP.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { RDP.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20457,11 +20507,13 @@ export class Avisos {
     if (!/^[0-9]{5,25}$/.test(quien) || v.error) return json({ error: v.error || 'faltan datos' }, 400);
     const ahora = Date.now();
     this.sql.exec('DELETE FROM pedidos WHERE resuelto > 0 AND resuelto < ?', ahora - PEDIDO_DIAS * DIA_MS);
-    const abiertos = this.sql.exec("SELECT id, tipo, k, vid FROM pedidos WHERE quien = ? AND estado IN ('', 'si')", quien).toArray();
-    const igual = abiertos.find((x) => x.tipo === v.tipo && x.k === v.k && x.vid === v.vid);
+    const prueba = d.prueba && typeof d.prueba === 'object' ? JSON.stringify(d.prueba).slice(0, 1500) : '';
+    const abiertos = this.sql.exec("SELECT id, tipo, k, vid, prueba FROM pedidos WHERE quien = ? AND estado IN ('', 'si')", quien).toArray();
+    // 📻 otra canción, u otra propuesta para colaborar, no es el mismo pedido: se compara también lo que trae
+    const trae = v.tipo === 'cancion' || v.tipo === 'colabora';
+    const igual = abiertos.find((x) => x.tipo === v.tipo && x.k === v.k && x.vid === v.vid && (!trae || x.prueba === prueba));
     if (igual) return json({ ok: true, id: igual.id, ya: true });
     if (abiertos.length >= PEDIDO_TOPE) return json({ error: 'tope', tope: PEDIDO_TOPE }, 429);
-    const prueba = d.prueba && typeof d.prueba === 'object' ? JSON.stringify(d.prueba).slice(0, 1500) : '';
     this.sql.exec('INSERT INTO pedidos (tipo, quien, k, texto, cc, vid, prueba, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       v.tipo, quien, v.k, v.texto, v.cc, v.vid, prueba, ahora);
     const id = this.sql.exec('SELECT last_insert_rowid() AS id').toArray()[0].id;
@@ -20484,13 +20536,15 @@ export class Avisos {
       t: x.t, estado: x.estado, resuelto: x.resuelto || 0, nota: String(x.nota || '').slice(0, 300) })) };
   }
 
-  pedidosDueno() {
+  pedidosDueno(todo = false) {
     const ahora = Date.now();
     return this.sql.exec("SELECT id, tipo, quien, k, texto, cc, vid, prueba, t, estado, por, resuelto, nota FROM pedidos " +
       "WHERE estado IN ('', 'si') OR resuelto > ? ORDER BY (estado = '') DESC, id DESC LIMIT 40", ahora - 7 * DIA_MS)
       .toArray().map((x) => {
         let p = {};
         try { p = x.prueba ? JSON.parse(x.prueba) : {}; } catch (e) { p = {}; }
+        // 🔒 el correo o el teléfono de quien quiere colaborar, sólo a Dlx: a un Moderador le llega qué trae, sin el contacto
+        if (x.tipo === 'colabora' && !todo) p = { que: p.que || '', via: p.via || '' };
         return Object.assign({}, x, { prueba: p, por: x.por ? this.nombrePor(x.por) : '' });
       });
   }
@@ -20513,7 +20567,7 @@ export class Avisos {
     this.sql.exec('UPDATE pedidos SET estado = ?, por = ?, resuelto = ?, nota = ? WHERE id = ?', est,
       String(d.por || ''), ahora, String(d.nota || '').slice(0, 200), p.id);
     if (est !== 'si') this.avisarPedido(p, est, String(d.nota || ''), ahora);
-    return { ok: true, estado: est, pedidos: this.pedidosDueno() };
+    return { ok: true, estado: est, pedidos: this.pedidosDueno(String(d.por || '') === DUENO) };
   }
 
   /** 🔔 A quien pidió, cuando se resuelve: a su campana (la bandeja), como los reportes y los fondos. Nunca por DM. */
@@ -20523,9 +20577,13 @@ export class Avisos {
       pais: ['✅ Tu país ya está corregido', 'Se ve en tu perfil y en tus tarjetas en la próxima actualización.'],
       identidad: ['✅ Arreglamos lo que pediste', 'Gracias por avisar.'],
       video: ['✅ Sacamos el video de tu perfil', 'Se va en la próxima actualización.'],
+      colabora: ['🤝 Leímos lo que nos propusiste', 'Te escribimos por donde nos dijiste.'],
+      cancion: ['📻 Tu tema ya suena en la radio', 'Entra a la página y escúchalo en el canal de Temas.'],
     };
     const [titulo, cuerpo] = est === 'hecho' ? (T[p.tipo] || T.identidad)
       : est === 'no_pude' ? ['⚠️ Tu pedido está aprobado, pero falta un paso', 'Lo termina Dlx a mano.']
+        : p.tipo === 'colabora' ? ['🤝 Leímos lo que nos propusiste', nota ? nota.slice(0, 160) : 'Por ahora no podemos sumarlo. Gracias por escribirnos.']
+        : p.tipo === 'cancion' ? ['📻 Escuchamos tu tema', nota ? nota.slice(0, 160) : 'Esta vez no entró en la radio. Puedes mandar otro.']
         : ['Tu pedido no se aprobó', nota ? nota.slice(0, 160) : 'Si crees que es un error, escríbele a un Moderador.'];
     this.aBandeja(p.quien, 'pedido:' + p.id, 'pedido', titulo, cuerpo, HUB + '/cuenta/algo-mal', '', ahora);
   }
@@ -20627,6 +20685,10 @@ export class Avisos {
       ...PB.TABLAS_QUIEN,
       ...MV.TABLAS_QUIEN,
       ...AW.TABLAS_QUIEN,
+      // ✒️ y sus tags
+      ...TP.TABLAS_QUIEN,
+      // 🎁 y qué redes sigue y qué escalones ya cobró: en la cuenta nueva no los cobra otra vez
+      ...RDP.TABLAS_QUIEN,
       // 🚀 y quién lanzó cada video a las redes
       ...LZ.TABLAS_QUIEN];
     const movidas = {}, fallas = [];
@@ -20661,6 +20723,8 @@ export class Avisos {
     try { PRS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('presentate'); }
     try { POS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('postulaciones'); }
     try { TK.mudar(this, viejo, nuevo); } catch (e) { fallas.push('tickets'); }
+    // 🎁 y los drops de seguir nuestras redes (ver `mudar()` en bot/redes_premio.js)
+    try { RDP.mudar(this, viejo, nuevo); } catch (e) { fallas.push('redes_premio'); }
     // 📬 y su buzón: lo que ya salió en Discord, si lo apagó y sus hilos (ver `mudar()` en bot/buzon.js)
     try { BZ.mudar(this, viejo, nuevo); } catch (e) { fallas.push('buzon'); }
     try { PAS.mudar(this, viejo, nuevo); } catch (e) { fallas.push('pasos'); }
@@ -21339,7 +21403,7 @@ export class Avisos {
       case 'perfil': return hay("SELECT 1 AS x FROM fotos_carta WHERE quien = ? AND estado = 'ok' LIMIT 1", quien)
         || hay("SELECT 1 AS x FROM fondos WHERE quien = ? AND estado = 'ok' AND url != '' LIMIT 1", quien)
         || hay("SELECT 1 AS x FROM perfil_mio WHERE quien = ? AND frase != '' LIMIT 1", quien);
-      case 'redes': return hay("SELECT 1 AS x FROM drops WHERE quien = ? AND origen LIKE 'star:red:%' LIMIT 1", quien);
+      case 'redes': return RDP.seguidas(this, quien).length > 0;
       case 'sigue3': return n('SELECT COUNT(*) AS n FROM sigue WHERE quien = ?', quien) >= 3;
       case 'fel': return hay("SELECT 1 AS x FROM xp_log WHERE quien = ? AND que = 'fel' LIMIT 1", quien);
       case 'historia': return cliente.has('historia') || hay('SELECT 1 AS x FROM hvistas WHERE quien = ? LIMIT 1', quien);
@@ -21628,10 +21692,10 @@ export class Avisos {
     // ⭐ las redes, para todos y aparte de la pista: un Star Dragon por cada una (Dlx: «a aquellos q no nos han seguido»)
     for (const h of hechos) {
       const m = /^red:([a-z]+)$/.exec(h);
-      if (m && REDES_LIGA.includes(m[1])) this.dropDar(quien, 'star:red:' + m[1], STAR_MIN, ahora);
+      // 🎁 con los premios por escalones prendidos (bot/redes_premio.js), la red se anota ahí y no da un drop suelto
+      if (m && REDES_LIGA.includes(m[1]) && !RDP.tomaRed(this, quien, m[1], ahora)) this.dropDar(quien, 'star:red:' + m[1], STAR_MIN, ahora);
     }
-    const redes = this.sql.exec("SELECT origen FROM drops WHERE quien = ? AND origen LIKE 'star:red:%'", quien).toArray()
-      .map((r) => r.origen.slice('star:red:'.length));
+    const redes = RDP.seguidas(this, quien);
     let fila = this.sql.exec('SELECT desde FROM nuevo WHERE quien = ?', quien).toArray()[0];
     if (!fila && d.nuevo && this.nuevoPuede(quien, ahora)) {
       const desde = Math.min(ahora, Math.max(ahora - 6 * DIA_MS, Number(d.desde) || ahora));
@@ -22339,13 +22403,14 @@ export class Avisos {
     return { ok: true, por };
   }
 
-  /** 🏠 Lo publicado de cada página de socio, para el ciclo: `{sv: {desc, redes, banner}}`. Sin lo que espera revisión */
+  /** 🏠 Lo publicado de cada página de socio, para el ciclo: `{sv: {desc, ideal, redes, banner}}`. Sin lo que espera revisión */
   paginasPublicas() {
     const P = this.leer('socio_paginas') || {};
     const out = {};
     for (const [sv, p] of Object.entries(P)) {
       const x = {};
       if (p.desc) x.desc = p.desc;
+      if (p.ideal) x.ideal = p.ideal;
       if (Array.isArray(p.redes) && p.redes.length) x.redes = p.redes;
       if (p.banner) x.banner = p.banner;
       if (Object.keys(x).length) out[sv] = x;
@@ -22372,7 +22437,7 @@ export class Avisos {
       if (k && k.startsWith('bannersv/')) { try { await this.env.CARTAS.delete(k); } catch (e) { /* queda huérfano */ } }
     };
     let filtro = '';
-    const cambia = d && (d.desc !== undefined || d.redes !== undefined || d.img || d.quitar_banner);
+    const cambia = d && (d.desc !== undefined || d.ideal !== undefined || d.redes !== undefined || d.img || d.quitar_banner);
     // 🛡️ la página la cambian el dueño y los admins; un moderador o un asistente la ven (16/11/2026, `socioPuede()`)
     if (cambia && !socioPuede(x.rol, 'pagina')) return { error: 'no_rol' };
     if (cambia && !this.cuentaCambio(quien, 'socio_pagina', 30)) return { error: 'tope' };
@@ -22380,6 +22445,12 @@ export class Avisos {
       const v = socioPaginaValida('desc', d.desc);
       if (v === undefined) return { error: 'desc' };
       if (v !== (p.desc || '')) { this.socioAnotar(sv, quien, x.rol, 'página: el texto', p.desc || '', v, n); p.desc = v; }
+    }
+    // 🎯 «Ideal para…» (27/12/2026): para quién es su servidor, en un renglón. Las mismas reglas que el texto
+    if (d && d.ideal !== undefined) {
+      const v = socioPaginaValida('ideal', d.ideal);
+      if (v === undefined) return { error: 'ideal' };
+      if (v !== (p.ideal || '')) { this.socioAnotar(sv, quien, x.rol, 'página: ideal para', p.ideal || '', v, n); p.ideal = v; }
     }
     if (d && d.redes !== undefined) {
       const v = socioPaginaValida('redes', d.redes);
@@ -22433,7 +22504,7 @@ export class Avisos {
       this.guardar('socio_paginas', P);
     }
     const q = P[sv] || {};
-    return { ok: true, desc: q.desc || '', redes: q.redes || [], banner: q.banner || '', pend: q.pend || '', filtro };
+    return { ok: true, desc: q.desc || '', ideal: q.ideal || '', redes: q.redes || [], banner: q.banner || '', pend: q.pend || '', filtro };
   }
 
   /** 🤖 ¿Ese servidor tiene el perfil del bot? `{x, tier, on}` o `null` si no es socio. El beneficio `perfil`: lo que eligió
@@ -22723,11 +22794,12 @@ export class Avisos {
       const k = String(u || '').split('.r2.dev/')[1];
       if (k && k.startsWith('bannersv/')) { try { await this.env.CARTAS.delete(k); } catch (e) { /* queda huérfano */ } }
     };
-    const antes = JSON.stringify({ desc: p.desc || '', redes: p.redes || [], banner: p.banner || '', pend: p.pend || '' });
+    const antes = JSON.stringify({ desc: p.desc || '', ideal: p.ideal || '', redes: p.redes || [], banner: p.banner || '', pend: p.pend || '' });
     if (d.accion === 'aprobar' && p.pend) { await borrarR2(p.banner); p.banner = p.pend; delete p.pend; }
     else if (d.accion === 'rechazar' && p.pend) { await borrarR2(p.pend); delete p.pend; }
     else if (d.accion === 'quitar_banner') { await borrarR2(p.banner); await borrarR2(p.pend); delete p.banner; delete p.pend; }
     else if (d.accion === 'quitar_desc') delete p.desc;
+    else if (d.accion === 'quitar_ideal') delete p.ideal;
     else if (d.accion === 'quitar_redes') delete p.redes;
     else return;
     if (Object.keys(p).some((k) => k !== 't' && p[k] && (!Array.isArray(p[k]) || p[k].length))) P[sv] = p; else delete P[sv];
@@ -28144,7 +28216,7 @@ export class Avisos {
       // 🃏 y las tarjetas de crew que esperan (26/12/2026)
       crews_cartas: CW.crewCartasDueno(this),
       // 🙋 los pedidos de la gente (17/10/2026)
-      pedidos: veT('reportes') || veT('reportes_cerrar') ? this.pedidosDueno() : [],
+      pedidos: veT('reportes') || veT('reportes_cerrar') ? this.pedidosDueno(roles.includes('owner')) : [],
       dias,
       sesiones: this.sql.exec('SELECT COUNT(DISTINCT quien) AS n FROM sesiones WHERE vence > ?', ahora).toArray()[0].n,
       sistema: {

@@ -43,14 +43,15 @@ else {
   const pedir = async (ruta, d) => { const r = await o.fetch(new Request('https://avisos/' + ruta, { method: 'POST', body: JSON.stringify(d), headers: { 'content-type': 'application/json' } })); return r.json(); };
   // 🌐 Discord de mentira
   const dc = [], real = globalThis.fetch;
-  let dentro = 200, manda = 200, borra = 204, une = 201, n = 0;
+  let dentro = 200, manda = 200, borra = 204, une = 201, n = 0, mudo = null;
   globalThis.fetch = async (u, op = {}) => {
     const s = String(u), me = op.method || 'GET';
     dc.push([me, s.replace('https://discord.com/api/v10', ''), op.body ? JSON.parse(op.body) : null]);
     if (me === 'PUT') return new Response(une === 201 ? '{}' : JSON.stringify({ code: 30001 }), { status: une });
     if (me === 'DELETE') return new Response(null, { status: borra });
-    if (/\/members\//.test(s)) return new Response('{}', { status: dentro });
-    if (me === 'POST') { n += 1; return new Response(JSON.stringify({ id: '82000000000000000' + n }), { status: manda }); }
+    if (/\/roles$/.test(s)) return new Response(JSON.stringify([{ id: '31', name: 'Organizador', permissions: '0' }, { id: '32', name: 'Fan', permissions: '0' }]));
+    if (/\/members\//.test(s)) return new Response(JSON.stringify({ roles: /\/9$/.test(s) ? ['31'] : ['32'], communication_disabled_until: mudo }), { status: dentro });
+    if (me === 'POST') { n += 1; return new Response(JSON.stringify({ id: '82000000000000000' + n, timestamp: new Date().toISOString() }), { status: manda }); }
     return new Response('[]');
   };
   const H1 = 3600000, sf = (t) => String((BigInt(t - 1420070400000) << 22n));
@@ -89,9 +90,51 @@ else {
   ok(r6.ok && v6.aka === 'Ciro' && v6.cc === 'co' && v6.ev.join() === EV1, 'y su nombre y su país se recuerdan para la próxima', v6);
   borra = 500; const b0 = await pedir('anotarse-bajar', { quien: CIRO, ev: EV1 }); borra = 204; dc.length = 0;
   const b1 = await pedir('anotarse-bajar', { quien: CIRO, ev: EV1 }), b2 = await pedir('anotarse-bajar', { quien: BEA, ev: EV1 });
-  ok(b0.error === 'discord' && b1.ok && dc.length === 1 && dc[0][0] === 'DELETE' && b2.error === 'no_esta' && db.prepare('SELECT 1 FROM inscritos WHERE autor_id = ?').all(BEA).length === 1, 'bajarse borra el mensaje del bot, y nunca el que escribiste tú', [b0, b1, b2]);
+  ok(b0.error === 'discord' && b1.ok && dc.length === 1 && dc[0][0] === 'DELETE' && !db.prepare("SELECT 1 FROM inscritos WHERE autor_id = ?").all(CIRO).length && b2.error === 'no_esta' && db.prepare('SELECT 1 FROM inscritos WHERE autor_id = ?').all(BEA).length === 1, 'bajarse borra el mensaje del bot, y nunca el que escribiste tú', [b0, b1, b2]);
+  // 🔁 las fallas de la revisión del 27/12
+  const dijo = (id, quien, texto, canal = C_IN) => { o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES (?, ?, '', 'FFA', ?, 'x', ?, 1, ?)", id, canal, quien, Math.floor(Date.now() / 1000) * 1000, texto); o.rutaOlvidar('insc:FFA'); };
+  const DANI = '700000000000000004', EVA = '700000000000000005', FER = '700000000000000006', GIO = '700000000000000007', HUGO = '700000000000000008';
+  dijo('71', DANI, 'buenas gente hoy se prende todo');
+  const c1 = await a(DANI, EV1, { aka: 'Dani' });
+  ok(c1.ok && !c1.ya, 'hablar en el canal no es anotarse', c1);
+  mudo = new Date(Date.now() + 5 * H1).toISOString();
+  const c2 = await a(EVA, EV1, { aka: 'Eva' }); mudo = null;
+  ok(c2.error === 'silenciado' && c2.hasta > Date.now() && !db.prepare('SELECT 1 FROM anot_web WHERE quien = ?').all(EVA).length, 'silenciado en ese servidor: tampoco por acá, y no gasta uno del día', c2);
+  dijo('72', EVA, 'se cierran las inscripciones jaja');
+  const c3 = await a(EVA, EV1, { aka: 'Eva' });
+  ok(c3.ok && !c3.ya, 'cualquiera no cierra las inscripciones', c3);
+  // dos eventos del mismo servidor a la vez: cada una es del suyo
+  const EV4 = sf(Date.now() - H1); poner(EV4, 'FFA', Date.now() + 3 * H1);
+  const c4 = await a(ANA, EV4), c5 = await a(FER, EV4, { aka: 'Fer y Gol' });
+  await o.anotados(Date.now());
+  const por = o.anotadosPor.por, nom = (id) => (por[id] || []).map((y) => y.aka).join();
+  ok(c4.ok && !c4.ya && c5.ok && /Ana/.test(nom(EV1)) && !/Fer/.test(nom(EV1)) && nom(EV4) === 'Ana,Fer y Gol', 'dos eventos del mismo servidor: cada quien en el que tocó, y un nombre con «y» es uno', [c4, c5, por]);
+  // ⏰ el aviso de 15 minutos: con lo que lee el vigía de verdad, nadie anotado desde la página pasa por «se bajó»
+  const AN = await import('./anotado.js'), L = {}, m1 = o.anotadosPor.insc.filter((x) => x.ev);
+  AN.apuntarLeidas(L, 'FFA', m1.map((x, i) => ({ id: String(i), author: { id: W.APP, bot: true }, content: x.texto, timestamp: new Date(x.pub).toISOString() })), 1, Date.now() + 1000);
+  const yo = por[EV4].concat(por[EV1].filter((y) => m1.some((x) => x.autor_id === y.autor)));
+  ok(yo.length >= 4 && AN.bajaron(yo, L.FFA, [], Date.now() + 2000).size === 0, 'a quien se anotó desde la página no se le toma por bajado', [yo, [...L.FFA.ids]]);
+  const nonces = dc.filter((x) => x[0] === 'POST').map((x) => x[2].nonce);
+  // 🚦 anotarse y bajarse sin parar
+  dc.length = 0; let vueltas = 0, tope = null;
+  for (let i = 0; i < 12 && !tope; i++) { const x = await a(GIO, EV1, { aka: 'Gio' }); if (x.error) tope = x.error; else { vueltas++; await pedir('anotarse-bajar', { quien: GIO, ev: EV1 }); } }
+  const nn = dc.filter((x) => x[0] === 'POST').map((x) => x[2].nonce);
+  ok(tope === 'tope' && vueltas === W.DIA_MAX && new Set(nn).size === nn.length && nn.every((x) => x.length <= 25) && new Set(nonces).size === nonces.length, 'anotarse y bajarse sin parar llega al tope, y volver a anotarse escribe un mensaje nuevo', [tope, vueltas, nn]);
+  // ✂️ se cortó antes de guardar el mensaje: pasado un minuto se puede de nuevo, y si el mensaje existe el vigía completa la fila
+  o.sql.exec("INSERT INTO anot_web (ev, quien, sv, canal, aka, cc, t) VALUES (?, ?, 'FFA', ?, 'Hugo', 'ar', ?)", EV1, HUGO, C_IN, Date.now() - 90000);
+  const he = W.eventoDe(o, { id: '555', author: { id: W.APP, bot: true }, content: 'Hugo 🇦🇷 <@' + HUGO + '>' }, C_IN), h1 = await pedir('anotarse-bajar', { quien: HUGO, ev: EV1 });
+  o.sql.exec("UPDATE anot_web SET msg = '', baja = 0, t = ? WHERE quien = ?", Date.now() - 90000, HUGO);
+  const h2 = await a(HUGO, EV1, { aka: 'Hugo' });
+  ok(he === EV1 && h1.ok && h2.ok && !h2.ya, 'un intento cortado no deja a nadie trabado', [he, h1, h2]);
+  // 🗑️ olvidarme: primero los mensajes de Discord
+  dc.length = 0; await W.olvidar(o, ANA);
+  ok(dc.filter((x) => x[0] === 'DELETE').length === 2 && !db.prepare('SELECT 1 FROM anot_web WHERE quien = ?').all(ANA).length, 'olvidarme borra también los mensajes que puso el bot', dc);
+  ok(W.nombreLimpio('ㅤㅤ').error && W.nombreLimpio('Ana y Bea').error && W.nombreLimpio('Yeyo').aka === 'Yeyo', 'ni un nombre invisible ni dos en uno');
+  dc.length = 0;
   o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES ('6', ?, '', 'FFA', '9', 'org', ?, 1, 'INSCRIPCIONES CERRADAS')", C_IN, Date.now());
   ok((await a(CIRO, EV1)).error === 'cerradas', 'con las inscripciones cerradas, no escribe');
+  o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES ('7', ?, '', 'FFA', ?, 'x', ?, 1, 'diganme cuando se abren las inscripciones')", C_IN, DANI, Date.now() + 5);
+  ok((await a(CIRO, EV1)).error === 'cerradas', 'y cualquiera no las reabre');
   await pedir('anotarse-ciclo', { accion: 'no', no: ['ffa', '<x>'] });
   ok((await a(CIRO, EV1)).error === 'sin_canal', 'un servidor que no lo quiere queda afuera');
   await pedir('anotarse-ciclo', { accion: 'no', no: [] });
@@ -102,6 +145,10 @@ else {
   const hit = async (p, met, cuerpo, ses, ciclo) => { const r = await W.ruta(new Request('https://x' + p, { method: met, body: cuerpo ? JSON.stringify(cuerpo) : undefined }), env, !!ciclo, async () => ses || '', { persona: async (id) => (id === ANA ? { aka: 'Ana', cc: 'ar' } : {}), frenado: () => frena, deToken: async (t) => (t === 'tokendeana1' ? ANA : BEA) }); return [r.status, await r.text()]; };
   const p0 = [(await hit('/anotarse/anotar', 'POST', { ev: EV1 }))[0], (await hit('/anotarse/anotar', 'GET', null, ANA))[0], (await hit('/anotarse/anotar', 'POST', { ev: 'x' }, ANA))[0], (await hit('/anotarse/ciclo', 'POST', { accion: 'prender' }, ANA))[0]];
   ok(p0.join() === '401,405,400,403' && !lleg.length, 'sin sesión, mal pedido o sin la clave: no llega nada', p0);
+  const s0 = await hit('/anotarse', 'GET');
+  ok(s0[0] === 200 && /"entrar":1/.test(s0[1]) && /"ev":\[\]/.test(s0[1]) && lleg.length === 1 && lleg[0][1].quien === '', 'sin sesión dice si está prendido, y nada de nadie', s0);
+  const roto = await W.ruta(new Request('https://x/anotarse'), { AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async () => { throw new Error('x'); } }) } }, false, async () => '', {});
+  ok(roto.status === 502, 'y un tropiezo no se guarda como «apagado»', roto.status); lleg.length = 0;
   await hit('/anotarse/anotar', 'POST', { ev: EV1, quien: BEA, aka: 'Otro', cc: 'cl' }, ANA);
   ok(lleg[0][1].quien === ANA && lleg[0][1].aka === 'Ana' && lleg[0][1].cc === 'ar' && lleg[0][1].lista === true, 'el nombre y el país de la Lista ganan a lo que diga el pedido', lleg);
   lleg.length = 0; dc.length = 0;
@@ -117,6 +164,35 @@ else {
   const fs = await import('node:fs');
   const w = fs.readFileSync(new URL('./paginas/_worker.js', import.meta.url), 'utf8'), dep = fs.readFileSync(new URL('./desplegar.py', import.meta.url), 'utf8');
   ok(/'\/api\/anotarse\/anotar'/.test(w) && /'anotarse\.js'/.test(dep), 'la página llega a la ruta y el desplegador sube el módulo');
+}
+// 🌐 el viaje entero en la página (bot/paginas/cuenta.js): ir a Discord con el permiso, volver, abrir la sesión y RECIÉN AHÍ anotarse
+{
+  const vm = await import('node:vm'), fs = await import('node:fs');
+  const viaje = async (vuelta, sinCuenta) => {
+    const guarda = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
+    const pedidos = [], avisos = [], nada = () => {};
+    const c = { sessionStorage: guarda(), localStorage: guarda(), location: { origin: 'https://x', hash: '', href: '' }, history: { replaceState: (_a, _b, u) => { c.fue = u; } }, console, URL, URLSearchParams,
+      document: { addEventListener: nada, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], body: {}, visibilityState: 'visible' }, navigator: {}, setTimeout: nada, setInterval: nada, clearTimeout: nada,
+      Event: class { constructor(n) { this.type = n; } }, dispatchEvent: (e) => { if (e.type === 'lg:anotar') avisos.push(c.ANOTAR); }, addEventListener: nada, DC_APP: '1', D: null, rutaLG: () => 'eventos/123',
+      fetch: async (u, op) => { pedidos.push([u, JSON.parse((op && op.body) || 'null')]); return { status: 200, ok: true, json: async () => (u === '/api/cuenta' ? (sinCuenta ? { error: 'x' } : { id: '7' }) : { ok: true, n: 9 }) }; } };
+    c.window = c; vm.createContext(c);
+    c.leerLS = (_k, x) => x;
+    for (const f of ['guardarLS', 'nuevaCuenta', 'pintaPopCuenta', 'errorCuenta', 'quienSoy', 'urlDe']) c[f] = nada;
+    vm.runInContext(fs.readFileSync(new URL('./paginas/cuenta.js', import.meta.url), 'utf8'), c);
+    c.quienSoy = nada; c.pintaPopCuenta = nada; c.errorCuenta = () => ''; c.nuevaCuenta = () => true; c.urlDe = (x) => x; c.pintaCuenta = nada;
+    vm.runInContext("anotarmeA('55', { aka: 'Ana', cc: 'ar' })", c);
+    const ida = new URL(c.location.href), st = ida.searchParams.get('state');
+    c.__vueltaDC = vuelta(st); vm.runInContext('volverDeDiscord()', c);
+    for (let i = 0; i < 20; i += 1) await Promise.resolve();
+    await new Promise((r) => setTimeout(r, 5));
+    return { ida, pedidos, avisos, fue: c.fue, queda: c.sessionStorage.getItem('lg:anotar') };
+  };
+  const v = await viaje((st) => '#access_token=tok1234567890&state=' + st);
+  ok(/guilds\.join/.test(v.ida.searchParams.get('scope')) && v.ida.searchParams.get('prompt') === 'consent' && v.fue === '#/eventos/123', 'pide el permiso con la pantalla de Discord y vuelve a donde estabas', [v.ida.href, v.fue]);
+  ok(v.pedidos.map((x) => x[0]).join() === '/api/cuenta,/api/anotarse/anotar' && v.pedidos[1][1].ev === '55' && v.pedidos[1][1].aka === 'Ana' && v.pedidos[1][1].token === 'tok1234567890' && !v.queda, 'primero entra y después se anota, una vez', v.pedidos);
+  ok(v.avisos.length === 2 && v.avisos[0].cargando && v.avisos[1].ok && v.avisos[1].ev === '55', 'y la página se entera', v.avisos);
+  const no = await viaje((st) => '#error=access_denied&state=' + st), otro = await viaje(() => '#access_token=tok1234567890&state=najeno'), sin = await viaje((st) => '#access_token=tok1234567890&state=' + st, true);
+  ok(!no.pedidos.length && no.avisos[0].error === 'cancelado' && !otro.pedidos.length && sin.pedidos.length === 1 && sin.avisos[0].error === 'entrar', 'si cancela, si el permiso es de otro viaje o si no se pudo entrar: no se anota nada', [no, otro, sin].map((x) => [x.pedidos, x.avisos]));
 }
 console.log(fallas ? '🔴 anotarse_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ anotarse_prueba: ' + bien + ' bien');
 process.exit(fallas ? 1 : 0);

@@ -2,6 +2,8 @@
 // pruebe sin conectarse a Discord (index.js no se puede importar: arranca el bot). Las usa index.js:
 //   · el plan B si el vigía no contesta (el objeto caído del 24/11, 3–7 PM ET): `caidoDesde()` y `anunciosDeAhora()`
 //   · lo grabado que sobrevive a un reinicio de Railway: `largoRecuperada()` (ver `foto()` y `recuperar()` en index.js)
+import fs from 'node:fs';
+import path from 'node:path';
 const num = (s, d) => (Number.isFinite(Number(s)) && String(s ?? '').trim() !== '' ? Number(s) : d);
 const E = process.env;
 
@@ -30,6 +32,35 @@ export function largoRecuperada(e, durPistas) {
   const s = Number(e && e.seg) || 0;
   if (e && e.cortada) return s;
   return Math.max(s, Math.min(Math.max(0, ...(durPistas || [0])), s + FOTO_S + 10));
+}
+
+// 💽→💾 LO GRABADO EN EL DISCO DEL CONTENEDOR SE PASA AL VOLUMEN (26/12/2026). «RED BULL MINUTOS» (FVS, 12/12) se grabó entera: 92 min, de
+// 5:54 a 7:26 PM. Nunca llegó. A las 7:44 PM un push a grabador/ reinició Railway mientras se mezclaba, `estado.json` quedó escrito, y
+// `recuperar()` sólo mira el volumen. Una grabación arranca en el disco del contenedor cuando al volumen le queda poco lugar
+// (`carpetaParaGrabar()`), y se quedaba ahí para siempre aunque el volumen se vaciara. Ahora se copia al terminar de grabar y al apagarse.
+//: lo que se le deja libre al volumen después de copiar
+export const COPIA_MARGEN = 20e6;
+export function pesoDe(dir) {
+  let n = 0;
+  for (const f of fs.readdirSync(dir, { withFileTypes: true })) if (f.isFile()) n += fs.statSync(path.join(dir, f.name)).size;
+  return n;
+}
+
+/** Copia la carpeta de una grabación a `base` si entra en `libre` bytes. Devuelve la carpeta nueva, o `null` (ya estaba ahí, o no entra: queda
+ *  donde estaba). Copia con otro nombre y lo cambia al final: así, si la apagan a medio copiar, se distingue de una entera. */
+export async function ponerASalvo(dir, base, libre, margen = COPIA_MARGEN) {
+  if (!dir || !base || path.dirname(path.resolve(dir)) === path.resolve(base) || !fs.existsSync(dir)) return null;
+  if (pesoDe(dir) + margen > libre) return null;
+  const queda = path.join(base, path.basename(dir)), medio = queda + '.copiando';
+  try {
+    fs.rmSync(medio, { recursive: true, force: true });
+    await fs.promises.cp(dir, medio, { recursive: true });
+    fs.renameSync(medio, queda);
+    return queda;
+  } catch (e) {
+    fs.rmSync(medio, { recursive: true, force: true });
+    throw e;
+  }
 }
 
 // ✂️⏸️ EL EVENTO QUE SE CORTA A MEDIAS (25/11/2026; Dlx: «en un evento que ULAYA estaba grabando la competencia terminó a

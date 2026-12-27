@@ -1232,6 +1232,12 @@ export default {
     // las 2 h) y se reenvía tal cual, con su Range: `media-src 'self'` sólo deja sonar lo de este origen
     if (url.pathname === '/api/grabados') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
+      // 📚 el índice de todos los eventos grabados (`?lista=1`) es igual para todos: sin sesión y por el borde
+      if (url.search === '?lista=1') {
+        return delBorde(ctx, new URL(url.origin + '/api/grabados/lista'), 300,
+          () => fetch(ORIGEN + '/grabados?lista=1', { headers: { accept: 'application/json', 'x-lg-ip': ipDe(req) } }),
+          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60' });
+      }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       const r = await fetch(ORIGEN + '/grabados' + url.search, { method: 'GET', headers: hs });
@@ -1321,11 +1327,70 @@ export default {
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
+    // 💼 POSTULARSE AL STAFF (27/12/2026, bot/postulaciones.js `rutaWeb()`): a dónde se puede, las tuyas, y mandar una. Con la sesión:
+    // NUNCA por el borde. Apagado hasta la página nueva: contesta `on: false`
+    if (url.pathname === '/api/postular') {
+      if (req.method !== 'GET' && req.method !== 'POST') return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      const r = await fetch(ORIGEN + '/postular', { method: req.method, headers: hs, body: req.method === 'POST' ? (await req.text()).slice(0, 6000) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
+    // 📻 LA RADIO (27/12/2026, bot/radio.js): la lista por el borde, un minuto. `x-lg-ahora` es la hora buena, puesta en cada
+    // respuesta: con el reloj de cada teléfono, cada uno oiría otra parte. El mando es del dueño, con su sesión
+    if (url.pathname === '/api/radio') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 60, () => fetch(ORIGEN + '/radio', { headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store', 'x-lg-ahora': String(Date.now()) }, false);
+    }
+    if (url.pathname === '/api/radio/mando') {
+      if (req.method !== 'POST') return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      const r = await fetch(ORIGEN + '/radio/mando', { method: 'POST', headers: hs, body: (await req.text()).slice(0, 1000) });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
+    // ✒️ UN TAG PARA CADA QUIEN (27/12/2026, bot/tag_propio.js): los puestos son públicos y van por el borde; lo tuyo, con la
+    // sesión y nunca por ahí. Apagado hasta la página nueva: contesta `on: 0`
+    if (url.pathname === '/api/tag-propio/todos') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 300, () => fetch(ORIGEN + '/tag-propio/todos', { headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60' }, false);
+    }
+    if (url.pathname === '/api/tag-propio') {
+      const post = req.method === 'POST';
+      if (!post && req.method !== 'GET') return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await fetch(ORIGEN + '/tag-propio', { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
+    // 🎁 LOS PREMIOS POR SEGUIR NUESTRAS REDES (27/12/2026, bot/redes_premio.js): cuáles sigues y qué escalón cobras. Con la
+    // sesión: NUNCA por el borde. Apagado de fábrica: contesta `on: 0`
+    if (url.pathname === '/api/redes-premio') {
+      const post = req.method === 'POST';
+      if (!post && req.method !== 'GET') return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await fetch(ORIGEN + '/redes-premio', { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
     // 🙋 ANOTARSE A UN EVENTO (27/12/2026, bot/anotarse.js): lo tuyo, anotarte y bajarte. Con la sesión: NUNCA por el borde.
     // Apagado hasta la página nueva: contesta `on: 0`
     if (url.pathname === '/api/anotarse' || url.pathname === '/api/anotarse/anotar' || url.pathname === '/api/anotarse/bajar') {
       const post = url.pathname !== '/api/anotarse';
       if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
+      // sin sesión la respuesta es la misma para todos («está prendido»): ésa sí va por el borde, un minuto
+      if (!post && !sesion(req)) {
+        return delBorde(ctx, url, 60, () => fetch(ORIGEN + '/anotarse', { headers: { accept: 'application/json' } }),
+          { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' }, false);
+      }
       const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
       if (sesion(req)) hs['x-lg-ses'] = sesion(req);
       if (post) hs['content-type'] = 'application/json';
@@ -1351,6 +1416,14 @@ export default {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       return delBorde(ctx, url, 30, () => fetch(ORIGEN + '/ahora', { method: 'GET', headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=20' }, false);
+    }
+
+    // 🎬 LAS MEJORES RIMAS DE CADA VIDEO (27/12/2026, bot/voto_rimas.js): el video, el segundo, el perfil y la nota. Cambia
+    // cuando se publica un video, así que diez minutos en el borde alcanzan. Apagado contesta `on: 0`
+    if (url.pathname === '/api/minutazos') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 600, () => fetch(ORIGEN + '/minutazos', { method: 'GET', headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=300' }, false);
     }
 
     if (url.pathname === '/api/lobby') {

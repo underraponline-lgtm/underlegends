@@ -25,6 +25,7 @@
  * 🔑 LA HORA (`horaDe()`): la del anuncio, corregida por lo que el organizador avisó (`estados`) o por el anuncio editado
  * (`anotado_hora`). Sin hora segura —«cuando se llenen», «se atrasa un rato», en pausa— no sale.
  */
+import { autorDe } from './anotarse.js';
 import * as V from './vista.js';
 import * as BZ from './buzon.js';
 import * as MA from './mods_accion.js';
@@ -142,14 +143,15 @@ export function apuntarLeidas(L, sv, msgs, canales, ahora) {
   if (!Array.isArray(msgs)) return;
   x.ok++;
   const pub = (m) => Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z');
-  for (const m of msgs) x.ids.add(((m.author && m.author.id) || '') + '|' + pub(m));
+  // la que puso nuestro bot por alguien que se anotó desde la página es de esa persona (bot/anotarse.js)
+  for (const m of msgs) x.ids.add((autorDe(m) || (m.author && m.author.id) || '') + '|' + pub(m));
   if (msgs.length >= 50) x.desde = Math.max(x.desde, Math.min(...msgs.map(pub)));
 }
 /** De la lista de un evento, los que se bajaron: `Set` de «autor|msg». `insc`: los mensajes de ese servidor */
 export function bajaron(l, L, insc, ahora) {
   const fuera = new Set(), k = (y) => y.autor + '|' + y.msg;
   if (L && L.ok >= L.canales && ahora - L.t < 3 * MIN) {
-    const no = l.filter((y) => SNOW.test(String(y.autor || '')) && Number(y.msg) > L.desde && !L.ids.has(k(y)));
+    const no = l.filter((y) => SNOW.test(String(y.autor || '')) && Number(y.msg) > L.desde && Number(y.msg) <= L.t && !L.ids.has(k(y)));
     // 🧹 si faltan todos, o muchos de golpe, limpiaron el canal (FFA lo vacía entre evento y evento): nadie se bajó
     if (no.length < l.length && (no.length < 3 || no.length * 3 <= l.length)) no.forEach((y) => fuera.add(k(y)));
   }

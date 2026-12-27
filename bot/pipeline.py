@@ -1451,6 +1451,10 @@ def _lo_barato(correr):
         # desde `datos/`, como los shorts de arriba. Lo recién aparecido va al muro para la campana (`muro.py`)
         if not corre(['bot/global_fuente_clips.py', '--ciclo'], callado=True, mostrar=('🎞️', '⚠️')):
             print('      ⚠️ los videos de los canales fallaron: queda lo de la corrida anterior')
+        # 🎞️ y todos juntos, para el buscador de la página nueva (`bot/videos_catalogo.py`, 27/12/2026): sin red, desde lo de
+        # arriba. Escribe `bot/paginas/videos_liga.json` y `videos_fuera.json`, que tampoco se commitean. Nunca frena el ciclo
+        if not corre(['bot/videos_catalogo.py', '--aplicar'], callado=True, mostrar=('🎞️', '⚠️')):
+            print('      ⚠️ el catálogo de videos falló: queda lo de la corrida anterior')
     # ── 2b8b · 💬 los chats generales de cada socio (`bot/chats.py`, Dlx 17/11/2026): una vez por día, desde las 12 PM ET.
     # Sólo números al repo; lo que importa, al Dashboard. Cada servidor lo apaga en su panel. Nunca frena el ciclo
     if correr:

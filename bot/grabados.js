@@ -509,6 +509,27 @@ export function resumen(o, d, ahora = Date.now()) {
   return { ok: true, yo, eventos };
 }
 
+/**
+ * 📚 EL ÍNDICE PÚBLICO (27/12/2026, para Eventos y Videos): los eventos grabados que se pueden oír hoy, del más nuevo al más viejo, con
+ * cuántas batallas: `[{ll, ev, nombre, sv, dia, n}]`. Las retiradas y las de quien pidió no publicarlas no cuentan, y un evento sin
+ * ninguna no viene. Sin nombres, IDs ni links. Igual para todos: se guarda 10 minutos en el objeto y el borde lo guarda 5.
+ */
+export const INDICE_MAX = 200;
+export function indice(o, ahora = Date.now()) {
+  if (o._grabIndice && ahora - o._grabIndice.t < 600000) return o._grabIndice.r;
+  const no = new Set(noPublicar(o)), n = {}, vistas = new Set();
+  for (const b of o.sql.exec('SELECT b.ev, b.ids FROM grab_b b JOIN grab_ev e ON e.ev = b.ev WHERE e.hasta_p > ? AND b.retirada = 0', ahora).toArray()) {
+    if (!String(b.ids || '').split(',').some((x) => no.has(x))) n[b.ev] = (n[b.ev] || 0) + 1;
+  }
+  const eventos = o.sql.exec('SELECT ev, ll, sv, nombre, dia FROM grab_ev WHERE hasta_p > ? ORDER BY dia DESC, t DESC', ahora).toArray()
+    // una llave registrada dos veces es un evento: manda la última
+    .filter((e) => n[e.ev] && !vistas.has(e.ll) && vistas.add(e.ll)).slice(0, INDICE_MAX)
+    .map((e) => ({ ll: e.ll, ev: e.ev, nombre: e.nombre, sv: e.sv, dia: e.dia, n: n[e.ev] }));
+  const r = { ok: true, eventos };
+  o._grabIndice = { t: ahora, r };
+  return r;
+}
+
 /** 🗑️ Borra de R2 (sin esperar a nadie: si falla, queda huérfano y lo levanta `podar()` del motor). */
 async function borrarR2(o, bk, ks) {
   const B = bucketDe(o.env || {}, bk);
@@ -567,7 +588,9 @@ export async function rutaObjeto(o, req, ruta) {
   const ahora = Date.now();
   if (ruta === '/grabados-lista') { const r = await lista(o, d || {}, ahora); return json(r, r.error ? 400 : 200); }
   if (ruta === '/grabados-resumen') { const r = resumen(o, d || {}, ahora); return json(r, r.error ? 400 : 200); }
+  if (ruta === '/grabados-indice') return json(indice(o, ahora));
   if (ruta === '/grabados-registrar') {
+    o._grabIndice = null;
     const r = registrar(o, d, ahora);
     if (r.error) return json(r, 400);
     r.podados = await podar(o, ahora);
@@ -698,6 +721,10 @@ export async function ruta(req, env, ctx, esCiclo, sesionDe) {
   if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
   if (p === '/grabados') {
     if (req.method !== 'GET') return json({ error: 'método' }, 405);
+    // 📚 el índice de todos los eventos grabados (`?lista=1`): igual para todos, sin sesión
+    if (u.searchParams.get('lista') === '1') {
+      try { return json(await (await alObjeto(env, 'grabados-indice', {})).json()); } catch (e) { return json({ error: 'objeto' }, 502); }
+    }
     // 📋 varias llaves (`?ll=729,737,739` o `&resumen=1`): el resumen de cada una, en un solo pedido al objeto (`resumen()`).
     // Sin audio ni sellos: no necesita el token. Una llave sola, sin `resumen`, sigue siendo la lista de siempre
     const lls = (u.searchParams.get('ll') || '').split(',').filter(Boolean);

@@ -190,6 +190,17 @@ if (!DatabaseSync) {
   ok(l.partes.length === 0 && l.evento && !l.evento.ok && l.evento.no === 'entrar', 'sin cuenta: la grabación completa, cerrada («entrá»)');
   ok(l.mejor && l.mejor.k.endsWith('mejor.m4a'), 'sin cuenta: lo mejor de la noche sí');
   ok(pedidosDc === 0, 'sin Premium no se le pregunta nada a Discord');
+  {
+    o._grabIndice = null;
+    const I = GR.indice(o, AHORA), i1 = I.eventos.find((x) => x.ll === '701'), txt = JSON.stringify(I);
+    ok(I.ok && i1 && i1.n === 2 && ![A, B].some((x) => txt.includes(x)) && Object.keys(i1).sort().join() === 'dia,ev,ll,n,nombre,sv', 'el índice: cada evento con cuántas batallas, sin nombres de raperos ni IDs', txt);
+    ok(GR.indice(o, AHORA + 1000) === I, 'el índice se guarda unos minutos');
+    ok(GR.misBatallas(o, { quien: A, no: true }, AHORA).no, 'Ana pide no publicar sus batallas');
+    o._grabIndice = null;
+    ok(!GR.indice(o, AHORA).eventos.some((x) => x.ll === '701'), 'y como rapeó las dos, ese evento sale del índice');
+    GR.misBatallas(o, { quien: A, no: false }, AHORA);
+    o._grabIndice = null;
+  }
   l = await L(B);
   ok(l.yo === 'libre' && l.batallas[0].nivel === 'entera' && l.batallas[0].por === 'tuya' && l.batallas[0].tuya, 'Bea: su batalla (octavos) entera');
   ok(l.batallas[1].nivel === 'previa' && l.batallas[1].no === 'premium', 'Bea: la final, que no rapeó, sólo 30 s («premium»)');

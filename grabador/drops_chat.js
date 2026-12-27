@@ -23,13 +23,13 @@ const norm = (s) => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a
 /** Los chats generales de un servidor: todos los que empatan en el mejor puesto. LKR tiene tres canales con «general» y se contaba
  *  sólo el primero, que no era el que se usa (25/12/2026). Cada uno se cuenta aparte, y el Drop cae en el que se prendió. Pura. */
 export function chatsGenerales(canales) {
-  const staff = new Set(canales.filter((c) => c.type === 4 && STAFF.test(String(c.name || '').normalize('NFKD'))).map((c) => String(c.id)));
+  const staff = new Set(canales.filter((c) => c.type === 4 && (STAFF.test(String(c.name || '').normalize('NFKD')) || /\bequipo\b/.test(norm(c.name)))).map((c) => String(c.id)));
   let mejores = [], puntos = 0;
   for (const c of canales) {
     if (c.type !== 0 || staff.has(String(c.parentId || c.parent_id || ''))) continue;
     const n = norm(c.name);
     if (STAFF.test(n) || NO_CHAT.test(n)) continue;
-    const p = /\bgeneral\b/.test(n) ? 3 : /\bchat\b/.test(n) ? 2 : /\bcharla\b|\bcentral\b/.test(n) ? 1 : 0;
+    const p = /\bgeneral\b/.test(n) ? 4 : /\bconversacion\b/.test(n) ? 3 : /\bchat\b/.test(n) ? 2 : /\bcharla\b|\bcentral\b/.test(n) ? 1 : 0;
     if (p > puntos) { mejores = [String(c.id)]; puntos = p; } else if (p && p === puntos) mejores.push(String(c.id));
   }
   return mejores;
