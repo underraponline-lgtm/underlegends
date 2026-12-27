@@ -4745,6 +4745,22 @@ const ok = (cond, que, det) => {
         && g5.error === 'no es una imagen' && o.paginasPublicas().paginas.FFA.desc === g1.desc && o.paginasPublicas().paginas.FFA.redes[0][0] === 'instagram'
         && !('pend' in o.paginasPublicas().paginas.FFA),
       'su página: sólo su equipo; el texto sin links; las redes con su dominio; una imagen de verdad; lo publicado, sin lo que espera', JSON.stringify([g0, g1, g2, g3, g4, g5]).slice(0, 400));
+      // 🎯 «Ideal para…»: un renglón de 80 letras, con las reglas del texto
+      const i0 = await pg('400000000000000009', { ideal: 'hola' });
+      const i1 = await pg('400000000000000006', { ideal: '  Quien recién empieza\n y quiere competir ' });
+      const i2 = await pg('400000000000000006', { ideal: 'x'.repeat(81) });
+      const i3 = await pg('400000000000000006', { ideal: 'entra a discord.gg/abc' });
+      const i4 = await pg('400000000000000006', { ideal: '@everyone vengan' });
+      const iPub = o.paginasPublicas().paginas.FFA;
+      ok(i0.error === 'no' && i1.ok && i1.ideal === 'Quien recién empieza y quiere competir' && i1.desc === g1.desc && [i2, i3, i4].every((x) => x.error === 'ideal')
+        && iPub.ideal === i1.ideal && (await pg('400000000000000006', { ideal: 'x'.repeat(80) })).ideal.length === 80,
+      '«Ideal para…»: sólo su equipo, en un renglón, hasta 80 letras, sin links ni menciones', JSON.stringify([i0, i1, i2, i3, i4]).slice(0, 400));
+      await o.socioPaginaDlx({ accion: 'quitar_ideal', sv: 'FFA', quien: A.DUENO });
+      const iQ = o.paginasPublicas().paginas.FFA;
+      await pg('400000000000000006', { ideal: 'Quien quiere competir' });
+      const iV = await pg('400000000000000006', { ideal: '' });
+      ok(!('ideal' in iQ) && iQ.desc === g1.desc && iV.ideal === '' && !('ideal' in o.paginasPublicas().paginas.FFA),
+        'se saca desde el Dashboard o dejándolo vacío, y sin texto no viaja el campo');
       // 🛠️ lo que espera revisión lo aprueba Dlx desde el Dashboard, y su equipo se entera
       const P0 = o.leer('socio_paginas');
       P0.FFA.pend = R2_PRUEBA + '/bannersv/x.webp';

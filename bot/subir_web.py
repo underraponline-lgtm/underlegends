@@ -794,6 +794,10 @@ def armar():
                                         (_json('datos', 'servidores.json') or {}).get('servidores') or {}, _CU.momento, _CU._leer_iso)
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ «Cómo se juega acá» no se armó (%s)' % str(e)[:60])
+    # 🎯 «Ideal para…», al lado de lo anterior y por lo mismo: en el lobby pesaría en cada visita
+    _ids_sv = _ideales(_paginas_socios(), _rec4())
+    if _ids_sv and isinstance(_pf, dict):
+        _pf['ideal'] = _ids_sv
     # 🗞️ las imágenes de la semana para las redes de cada socio (`bot/redes.py`, 20/11/2026): qué semana y qué piezas,
     # para que «Tu servidor» las muestre para bajar. Las imágenes viven en R2; acá van sólo sus nombres
     try:
@@ -3583,17 +3587,38 @@ def _guild_del_bot(gid):
 
 def _paginas_socios():
     """🏠 Lo que el dueño de cada socio (o su equipo) escribió para su página desde su panel (Dlx, 11/11/2026: «Su
-    página, a su gusto»): `{sv: {desc, redes, banner}}`, sólo lo publicado. Lo guarda el objeto (`socioPagina()` de
-    bot/avisos.js) y es público, como la página. Sin red, `{}`: la página queda con lo de `datos/servidores.json`."""
+    página, a su gusto»): `{sv: {desc, ideal, redes, banner}}`, sólo lo publicado. Lo guarda el objeto (`socioPagina()` de
+    bot/avisos.js) y es público, como la página. Sin red, `{}`: la página queda con lo de `datos/servidores.json`.
+    Se pide una vez por corrida: lo usan los servidores del lobby y «Ideal para…»."""
+    if _PAGINAS:
+        return _PAGINAS[0]
+    pags = {}
     try:
         import requests
         from alertar import WORKER
         r = requests.get(WORKER + '/avisos/socio-paginas', timeout=10)
         if r.status_code == 200:
-            return (r.json() or {}).get('paginas') or {}
+            pags = (r.json() or {}).get('paginas') or {}
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ las páginas de los socios no llegaron (%s): van con lo de siempre' % str(e)[:60])
-    return {}
+    _PAGINAS.append(pags)
+    return pags
+
+
+_PAGINAS = []
+#: 🎯 lo más largo que puede ser «Ideal para…»: el mismo corte que `SOCIO_IDEAL` de bot/avisos.js
+IDEAL_MAX = 80
+
+
+def _ideales(pags, fuera=()):
+    """🎯 «Ideal para…» de cada servidor (27/12/2026): `{sv: texto}`, lo que escribió su equipo. Sin texto no va, y un servidor
+    de `fuera` (Tier 4) tampoco. Pura."""
+    out = {}
+    for sv, p in sorted((pags or {}).items()):
+        t = ' '.join(str((p or {}).get('ideal') or '').split())[:IDEAL_MAX]
+        if t and sv not in fuera:
+            out[sv] = t
+    return out
 
 
 def _tiers_reglas():
@@ -5161,6 +5186,10 @@ def _self_check():
         else:
             _GENTE['c'] = _antes_c
 
+    # 🎯 «Ideal para…»
+    ok(_ideales({'FFA': {'ideal': 'Quien  quiere competir'}, 'SR': {'desc': 'x'}, 'TFC': {'ideal': ' '}, 'EFA': {'ideal': 'a' * 90}, 'X': {'ideal': 'no'}}, {'X'})
+       == {'EFA': 'a' * IDEAL_MAX, 'FFA': 'Quien quiere competir'} and _ideales(None) == {},
+       '«Ideal para…»: sólo el servidor que lo escribió, hasta %d letras, y ninguno de Tier 4' % IDEAL_MAX)
     # 👥 el equipo de un evento
     _qe = _k_del_staff(lambda n: {'rubik': 'rubik', 'ana': 'ana'}.get(str(n).lower()), {'por': 'por'})
     ok(equipo_del_evento({'staff': {'jurado': [{'n': 'Ana'}, {'n': 'Nadie'}], 'host': [{'n': 'Rubik'}], 'org': [{'n': 'POR'}, {'n': 'Rubik'}]},

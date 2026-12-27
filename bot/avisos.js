@@ -6778,20 +6778,22 @@ export function socioAjusteValido(cual, valor, canales, ligas) {
 
 /**
  * 🏠 LA PÁGINA DE UN SERVIDOR, A SU GUSTO (Dlx, 11/11/2026: «Su página, a su gusto»): lo que el dueño o su equipo pueden
- * escribir desde su panel. El texto, hasta 280 letras y SIN LINKS (los links van en las redes, que se validan); las redes,
+ * escribir desde su panel. El texto, hasta 280 letras y SIN LINKS (los links van en las redes, que se validan); «Ideal para…»
+ * (`ideal`, 27/12/2026), con las mismas reglas, en un renglón y hasta `SOCIO_IDEAL`; las redes,
  * sólo las seis que la página sabe dibujar y con su dominio. `undefined` = no vale.
  */
 export const SOCIO_REDES = { instagram: /^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._/-]{1,80}$/,
   tiktok: /^https:\/\/(www\.)?tiktok\.com\/@[A-Za-z0-9._-]{1,60}\/?$/, youtube: /^https:\/\/(www\.)?(youtube\.com\/[@A-Za-z0-9._/-]{1,80}|youtu\.be\/[A-Za-z0-9_-]{6,20})$/,
   twitch: /^https:\/\/(www\.)?twitch\.tv\/[A-Za-z0-9_]{2,40}\/?$/, x: /^https:\/\/(www\.)?(x|twitter)\.com\/[A-Za-z0-9_]{1,30}\/?$/,
   kick: /^https:\/\/(www\.)?kick\.com\/[A-Za-z0-9_-]{2,40}\/?$/ };
+export const SOCIO_IDEAL = 80;
 export function socioPaginaValida(cual, valor) {
-  if (cual === 'desc') {
+  if (cual === 'desc' || cual === 'ideal') {
     if (valor === '' || valor === null) return '';
     if (typeof valor !== 'string') return undefined;
     const t = valor.replace(/[\u0000-\u0009\u000B-\u001F\u007F​-‏‪-‮⁦-⁩]/g, '').replace(/[ \t]+/g, ' ')
-      .replace(/\n{3,}/g, '\n\n').trim();
-    if (t.length > 280 || /https?:|www\.|discord\.gg|\.(com|net|org|gg|ly|tv)\b/i.test(t) || /<@|@everyone|@here/.test(t)) return undefined;
+      .replace(cual === 'ideal' ? /\s+/g : /\n{3,}/g, cual === 'ideal' ? ' ' : '\n\n').trim();
+    if (t.length > (cual === 'ideal' ? SOCIO_IDEAL : 280) || /https?:|www\.|discord\.gg|\.(com|net|org|gg|ly|tv)\b/i.test(t) || /<@|@everyone|@here/.test(t)) return undefined;
     return t;
   }
   if (cual === 'redes') {
@@ -10170,21 +10172,21 @@ export async function rutaAvisos(req, env, ruta) {
     });
   }
   // 🏠 LA PÁGINA DE UN SOCIO, A SU GUSTO (Dlx, 11/11/2026): quién pide lo dice Discord; si es del equipo y qué vale, el
-  // objeto (`socioPagina()`). El cuerpo: `{sv, desc?, redes?, img?, quitar_banner?}`; sin nada, sólo lee
+  // objeto (`socioPagina()`). El cuerpo: `{sv, desc?, ideal?, redes?, img?, quitar_banner?}`; sin nada, sólo lee
   if (ruta === '/avisos/socio-pagina') {
     const crudo = await req.text();
     if (crudo.length > 900000) return json({ error: 'demasiado grande' }, 413);
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
     if (!d || typeof d !== 'object' || !/^[A-Z]{2,6}$/.test(String(d.sv || '')) || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))
-        || (d.desc !== undefined && d.desc !== null && (typeof d.desc !== 'string' || d.desc.length > 600))
+        || ['desc', 'ideal'].some((c) => d[c] !== undefined && d[c] !== null && (typeof d[c] !== 'string' || d[c].length > 600))
         || (d.redes !== undefined && (!d.redes || typeof d.redes !== 'object' || Array.isArray(d.redes) || Object.keys(d.redes).length > 8))
         || (d.img !== undefined && (typeof d.img !== 'string' || !/^[A-Za-z0-9+/=]+$/.test(d.img)))) return json({ error: 'faltan datos' }, 400);
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     return elObjeto(env).fetch('https://avisos/socio-pagina', {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ quien: q.id, sv: String(d.sv), desc: d.desc, redes: d.redes, img: d.img, quitar_banner: d.quitar_banner === true }),
+      body: JSON.stringify({ quien: q.id, sv: String(d.sv), desc: d.desc, ideal: d.ideal, redes: d.redes, img: d.img, quitar_banner: d.quitar_banner === true }),
     });
   }
   // 🗂️ LO QUE TOCARON LOS SOCIOS, PARA EL DASHBOARD (Dlx, 11/11/2026: «que haya un registro para nosotros, no para ellos,
@@ -10222,7 +10224,7 @@ export async function rutaAvisos(req, env, ruta) {
     if (!q.id) return json({ error: q.error }, q.estado);
     if (!(await puede(q.id, 'ajustes'))) return json({ error: 'no' }, 403);
     // 🛠️ lo que puede hacer Dlx desde ahí: aprobar o no un banner que el filtro dejó para revisar, y quitar lo de una página
-    const acc = ['aprobar', 'rechazar', 'quitar_banner', 'quitar_desc', 'quitar_redes'].includes(d.accion) && /^[A-Z]{2,6}$/.test(String(d.sv || ''))
+    const acc = ['aprobar', 'rechazar', 'quitar_banner', 'quitar_desc', 'quitar_ideal', 'quitar_redes'].includes(d.accion) && /^[A-Z]{2,6}$/.test(String(d.sv || ''))
       ? { accion: d.accion, sv: String(d.sv), quien: q.id } : {};
     return elObjeto(env).fetch('https://avisos/dueno-socios', {
       method: 'POST', body: JSON.stringify(acc), headers: { 'content-type': 'application/json' },
@@ -22393,13 +22395,14 @@ export class Avisos {
     return { ok: true, por };
   }
 
-  /** 🏠 Lo publicado de cada página de socio, para el ciclo: `{sv: {desc, redes, banner}}`. Sin lo que espera revisión */
+  /** 🏠 Lo publicado de cada página de socio, para el ciclo: `{sv: {desc, ideal, redes, banner}}`. Sin lo que espera revisión */
   paginasPublicas() {
     const P = this.leer('socio_paginas') || {};
     const out = {};
     for (const [sv, p] of Object.entries(P)) {
       const x = {};
       if (p.desc) x.desc = p.desc;
+      if (p.ideal) x.ideal = p.ideal;
       if (Array.isArray(p.redes) && p.redes.length) x.redes = p.redes;
       if (p.banner) x.banner = p.banner;
       if (Object.keys(x).length) out[sv] = x;
@@ -22426,7 +22429,7 @@ export class Avisos {
       if (k && k.startsWith('bannersv/')) { try { await this.env.CARTAS.delete(k); } catch (e) { /* queda huérfano */ } }
     };
     let filtro = '';
-    const cambia = d && (d.desc !== undefined || d.redes !== undefined || d.img || d.quitar_banner);
+    const cambia = d && (d.desc !== undefined || d.ideal !== undefined || d.redes !== undefined || d.img || d.quitar_banner);
     // 🛡️ la página la cambian el dueño y los admins; un moderador o un asistente la ven (16/11/2026, `socioPuede()`)
     if (cambia && !socioPuede(x.rol, 'pagina')) return { error: 'no_rol' };
     if (cambia && !this.cuentaCambio(quien, 'socio_pagina', 30)) return { error: 'tope' };
@@ -22434,6 +22437,12 @@ export class Avisos {
       const v = socioPaginaValida('desc', d.desc);
       if (v === undefined) return { error: 'desc' };
       if (v !== (p.desc || '')) { this.socioAnotar(sv, quien, x.rol, 'página: el texto', p.desc || '', v, n); p.desc = v; }
+    }
+    // 🎯 «Ideal para…» (27/12/2026): para quién es su servidor, en un renglón. Las mismas reglas que el texto
+    if (d && d.ideal !== undefined) {
+      const v = socioPaginaValida('ideal', d.ideal);
+      if (v === undefined) return { error: 'ideal' };
+      if (v !== (p.ideal || '')) { this.socioAnotar(sv, quien, x.rol, 'página: ideal para', p.ideal || '', v, n); p.ideal = v; }
     }
     if (d && d.redes !== undefined) {
       const v = socioPaginaValida('redes', d.redes);
@@ -22487,7 +22496,7 @@ export class Avisos {
       this.guardar('socio_paginas', P);
     }
     const q = P[sv] || {};
-    return { ok: true, desc: q.desc || '', redes: q.redes || [], banner: q.banner || '', pend: q.pend || '', filtro };
+    return { ok: true, desc: q.desc || '', ideal: q.ideal || '', redes: q.redes || [], banner: q.banner || '', pend: q.pend || '', filtro };
   }
 
   /** 🤖 ¿Ese servidor tiene el perfil del bot? `{x, tier, on}` o `null` si no es socio. El beneficio `perfil`: lo que eligió
@@ -22777,11 +22786,12 @@ export class Avisos {
       const k = String(u || '').split('.r2.dev/')[1];
       if (k && k.startsWith('bannersv/')) { try { await this.env.CARTAS.delete(k); } catch (e) { /* queda huérfano */ } }
     };
-    const antes = JSON.stringify({ desc: p.desc || '', redes: p.redes || [], banner: p.banner || '', pend: p.pend || '' });
+    const antes = JSON.stringify({ desc: p.desc || '', ideal: p.ideal || '', redes: p.redes || [], banner: p.banner || '', pend: p.pend || '' });
     if (d.accion === 'aprobar' && p.pend) { await borrarR2(p.banner); p.banner = p.pend; delete p.pend; }
     else if (d.accion === 'rechazar' && p.pend) { await borrarR2(p.pend); delete p.pend; }
     else if (d.accion === 'quitar_banner') { await borrarR2(p.banner); await borrarR2(p.pend); delete p.banner; delete p.pend; }
     else if (d.accion === 'quitar_desc') delete p.desc;
+    else if (d.accion === 'quitar_ideal') delete p.ideal;
     else if (d.accion === 'quitar_redes') delete p.redes;
     else return;
     if (Object.keys(p).some((k) => k !== 't' && p[k] && (!Array.isArray(p[k]) || p[k].length))) P[sv] = p; else delete P[sv];
