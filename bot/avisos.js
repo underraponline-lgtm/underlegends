@@ -123,6 +123,8 @@ import * as BZ from './buzon.js';
 // ⏰ el aviso de 15 minutos antes a quien se anotó (22/12/2026, apagado) y 🛠️ lo de Mods sobre una persona o un aviso
 import * as AN from './anotado.js';
 import * as TB from './turno_boton.js';
+// ⚔️ «tu cruce ahora mismo», para la página (27/12/2026). bot/mi_cruce.js
+import * as MC from './mi_cruce.js';
 import * as REC from './recordatorios.js';
 import * as MA from './mods_accion.js';
 // ⏰ «¿A qué hora empieza?», al organizador, cuando su anuncio sale sin hora (26/12/2026). Ver bot/hora.js
@@ -3040,6 +3042,8 @@ export const TOQUES = 3;
 const ENTRE_TOQUES = 50 * 1000;
 //: una llave que nadie tocó en 40 minutos no está en juego (el evento terminó o se cortó): no se llama a nadie
 const LLAVE_QUIETA = 40 * 60 * 1000;
+//: ⚔️ lo de acá que usa bot/mi_cruce.js: las mismas reglas que la campana
+const MC_H = { turnosVivo, claveTurno, termino: TB.termino, quieta: LLAVE_QUIETA };
 //: cuántas notificaciones por invocación. El plan gratis da 50 subpedidos
 //: por invocación: 20 envíos + 20 reintentos entran con margen.
 const LOTE = 20;
@@ -9208,7 +9212,7 @@ export async function rutaAvisos(req, env, ruta) {
     if (!q.id) return json({ error: q.error }, q.estado);
     const cobrar = d.cobrar === 'dia' || d.cobrar === 'bienvenida' ? d.cobrar : undefined;
     return elObjeto(env).fetch('https://avisos/racha', {
-      method: 'POST', body: JSON.stringify({ quien: q.id, cobrar }), headers: { 'content-type': 'application/json' },
+      method: 'POST', body: JSON.stringify({ quien: q.id, cobrar, solo: d.solo === 'cruce' ? 'cruce' : undefined }), headers: { 'content-type': 'application/json' },
     });
   }
   // 🎟️ EL PASE: el tuyo (pedirlo ya revisa tus Tareas) y «miré una llave en vivo», con tu sesión. ⚠️ Nunca por el
@@ -13409,6 +13413,8 @@ export class Avisos {
       if (ruta === '/racha') {
         if (!/^[0-9]{5,25}$/.test(String(d.quien || ''))) return json({ error: 'falta quién' }, 400);
         const q = String(d.quien);
+        // ⚔️ sólo tu cruce: lo que la página vuelve a preguntar durante un evento (bot/mi_cruce.js)
+        if (d.solo === 'cruce') return json({ cruce: await MC.tuyo(this, MC_H, q) });
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);
@@ -24581,10 +24587,12 @@ export class Avisos {
    * 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
    * 🔎 `prob`: tu tarea de probador, y nada si no lo eres (bot/probadores.js)
    * 🚪 `nueva`: si le toca la versión aparte de la página, y nada si no (bot/probadores.js, `veNueva()`)
+   * ⚔️ `cruce`: tu batalla en la llave en vivo, o `null` (bot/mi_cruce.js)
    */
   async rachaMas(q) {
     return { lob: await this.siPuede('lob', () => LE.tuyo(this, q, Date.now(), DUENO)), prob: await this.siPuede('prob', () => PB.tuyo(this, q)),
-      nueva: await this.siPuede('nueva', () => PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) })) };
+      nueva: await this.siPuede('nueva', () => PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) })),
+      cruce: await this.siPuede('cruce', () => MC.tuyo(this, MC_H, q)) };
   }
 
   /**

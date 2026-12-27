@@ -122,6 +122,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'muro_votos.js',
            # 🙋 `anotarse.js` desde el 27/12/2026 (anotarse a un evento desde la página): worker.js y avisos.js
            'anotarse.js',
+           # ⚔️ `mi_cruce.js` desde el 27/12/2026 (tu batalla en la llave en vivo): avisos.js
+           'mi_cruce.js',
            # ✒️ `tag_propio.js` desde el 27/12/2026 (un tag para cada quien): worker.js y avisos.js
            'tag_propio.js',
            # 📻 `radio.js` desde el 27/12/2026 (la radio de la página): worker.js y avisos.js

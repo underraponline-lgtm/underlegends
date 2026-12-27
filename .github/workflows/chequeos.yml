@@ -326,6 +326,8 @@ jobs:
           node bot/muro_votos_prueba.mjs
           # 🙋 anotarse a un evento desde la página (27/12/2026)
           node bot/anotarse_prueba.mjs
+          # ⚔️ tu cruce en la llave en vivo (27/12/2026)
+          node bot/mi_cruce_prueba.mjs
           # ✒️ un tag para cada quien (27/12/2026)
           node bot/tag_propio_prueba.mjs
           # 📻 la radio de la página (27/12/2026)
