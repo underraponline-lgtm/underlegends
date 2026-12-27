@@ -1,5 +1,5 @@
 {
- "_leeme": "Lo agendado con /agendar (bot/agenda.py): cada evento con su hora en ms UTC (`ini`) y cuándo se agendó (`t`). Se vuelve un anuncio más con `como_anuncios()`.",
+ "_leeme": "Lo agendado con /agendar (bot/agenda.py): cada evento con su hora en ms UTC (`ini`) y cuándo se agendó (`t`). Se vuelve un anuncio más con `como_anuncios()`. `programados`: los eventos que cada servidor creó en su Discord (bot/programados.js).",
  "agenda": [
   {
    "id": 1,
@@ -18,6 +18,38 @@
    "ini": 1797724800000,
    "formato": "2vs2",
    "t": 1797474497096
+  }
+ ],
+ "programados": [
+  {
+   "id": "1586542310035030116",
+   "ev": "1586542310035030116",
+   "sv": "CH",
+   "g": "1074328197400887388",
+   "nombre": "NAVIDAD FREESTYLE RAP BATTLE 2026",
+   "ini": 1798335000000,
+   "duelo": 0,
+   "t": 1798331563243
+  },
+  {
+   "id": "1586866264473739374",
+   "ev": "1584086779131207790",
+   "sv": "SR",
+   "g": "492346406976356374",
+   "nombre": "SCORPIO vs ROAD",
+   "ini": 1798495200000,
+   "duelo": 1,
+   "t": 1797746119054
+  },
+  {
+   "id": "1586911562956931244",
+   "ev": "1584086518958522540",
+   "sv": "SR",
+   "g": "492346406976356374",
+   "nombre": "KYSS vs SIETEPO",
+   "ini": 1798506000000,
+   "duelo": 1,
+   "t": 1797746057024
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-27T03:26:44+00:00",
+ "cuando": "2026-12-27T03:56:38+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -3857,10 +3857,10 @@
    "cuando": "2026-03-15T01:46:34",
    "canal_id": "1416914076545581179",
    "guild_id": "1367688812892913774",
-   "organizador": "@Bootrax Humildee",
+   "organizador": "@Bootrax Humilde",
    "orgs": [
     {
-     "n": "Bootrax Humildee",
+     "n": "Bootrax Humilde",
      "id": "1122273746099638354"
     }
    ],
@@ -3874,7 +3874,7 @@
    "fecha": "ahora",
    "premios": "",
    "staff": {},
-   "autor": "Bootrax Humildee",
+   "autor": "Bootrax Humilde",
    "staff_cuentas": {},
    "categoria_id": "1373343272482902127"
   },
@@ -3952,15 +3952,15 @@
    "premios": "",
    "staff": {
     "host": [
-     "Bootrax Humildee"
+     "Bootrax Humilde"
     ],
     "dj": [
-     "Bootrax Humildee"
+     "Bootrax Humilde"
     ]
    },
-   "autor": "Bootrax Humildee",
+   "autor": "Bootrax Humilde",
    "staff_cuentas": {
-    "Bootrax Humildee": "1122273746099638354"
+    "Bootrax Humilde": "1122273746099638354"
    },
    "categoria_id": "1373343272482902127"
   },
