@@ -43,7 +43,7 @@ import { colorChat, visualRed, DROP_TITULOS, pedirDibujo, conNuevos, reconocidos
 // 🗳️ votar las encuestas desde Discord con las mismas reglas que la página (15/12/2026). Ver bot/sorteos_dc.js
 import { validarVoto, encuestasMesSv } from './avisos.js';
 import { Avisos, CRON_VIGIA, rutaAvisos, vigilar, marcarDisparo, olvidarAvisos, discordDe, sesionNueva, guardarServidores,
-  sesionFin, sesionDe, cookieSesion, SESION_DIAS, sesionAlargada } from './avisos.js';
+  sesionFin, sesionDe, cookieSesion, SESION_DIAS, sesionAlargada, SesionCaida } from './avisos.js';
 // 🛡️ el anti-raid (18/10/2026): `/antiraid` y sus botones. La vuelta de cada minuto vive en el objeto (avisos.js)
 import * as AR from './antiraid.js';
 // ⏰ «¿A qué hora empieza?» (26/12/2026): el menú y el formulario de la pregunta al organizador. Ver bot/hora.js
@@ -2249,7 +2249,11 @@ async function cuentaDiscord(req, env) {
   // billetera `SESION_DIAS` días, sin volver a Discord (Dlx, 28/09/2026: «me
   // sigue preguntando y redirigiéndome»). Ver `sesionNueva()` en avisos.js.
   const ses = await sesionNueva(env, u.id, u.global_name || u.username || '');
-  if (ses && ses.ses) h['set-cookie'] = cookieSesion(ses.ses, SESION_DIAS * 86400);
+  // 🔴 SIN SESIÓN NO SE ENTRÓ (27/12/2026): con el objeto caído esto contestaba 200 con tu nombre y sin cookie. La página
+  // te mostraba adentro y todo lo tuyo daba 401, que manda a Discord otra vez. Ahora es 503 y la página dice «No pude
+  // entrar. Prueba de nuevo en un rato.» (`volverDeDiscord()` en paginas/cuenta.js: cualquier respuesta sin `id`)
+  if (!ses || !ses.ses) return new Response('{"error":"sesion_ocupada"}', { status: 503, headers: h });
+  h['set-cookie'] = cookieSesion(ses.ses, SESION_DIAS * 86400);
   // 🫂 Y TUS SERVIDORES, SI DISTE EL PERMISO (Dlx, 21/11/2026: «que ese permiso esté en el Discord… y nada más»): la
   // página pide `guilds` al entrar y Discord lo muestra en su pantalla. Con él, una lectura de tu lista, que va al objeto
   // hasheada y sin DRA ni FFA (`guardarServidores()`), para «gente de la Liga en tus mismos servidores». Sin el permiso o
@@ -5542,7 +5546,7 @@ const muchos = () => new Response('{"error":"demasiados"}', { status: 429,
   headers: { 'content-type': 'application/json; charset=utf-8', 'retry-after': '60', 'cache-control': 'no-store',
     'x-content-type-options': 'nosniff' } });
 
-export default {
+const EL_WORKER = {
   // ══════════════════════════════════════════════════════════════════
   // 🔴 EL CRON DE GITHUB DISPARA 1 DE CADA 9 VECES, Y NO ES ARREGLABLE
   // DESDE ADENTRO.
@@ -5691,7 +5695,17 @@ export default {
     })();
   },
 
+  // 🔴 la sesión que no se pudo leer es 503 para cualquier ruta, no «sin cuenta» (ver `SesionCaida` en avisos.js). El
+  // `error` es el que la página ya sabe mostrar. Todo lo demás sigue como estaba
   async fetch(req, env0, ctx) {
+    try { return await EL_WORKER.atender(req, env0, ctx); } catch (e) {
+      if (!(e instanceof SesionCaida)) throw e;
+      return new Response('{"error":"discord_ocupado"}', { status: 503,
+        headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+    }
+  },
+
+  async atender(req, env0, ctx) {
     // 🔑 LOS AVISOS, ANTES QUE NADA, Y POR RUTA EXACTA. El `POST /` de abajo
     // son las interacciones de Discord y verifican firma; `/avisos/*` es
     // una lista cerrada de cinco rutas que nunca llega hasta ahí.
@@ -7170,3 +7184,4 @@ export default {
     return aviso('No sé qué hacer con eso.');
   },
 };
+export default EL_WORKER;
