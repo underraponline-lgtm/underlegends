@@ -13392,15 +13392,13 @@ export class Avisos {
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);
-          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q),
-            nueva: PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) }) }));
+          // 🔴 ya se cobró: si la racha no sale, se contesta igual que se cobró (ver `rachaMas()`)
+          const r = await this.siPuede('racha', () => this.rachaDe(q)) || {};
+          return json(Object.assign(r, { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error }, await this.rachaMas(q)));
         }
         const r = d.cobrar === 'dia' ? this.cobrarDia(q) : this.rachaDe(q);
-        // 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
-        // 🔎 `prob`: tu tarea de probador, y nada si no lo eres (bot/probadores.js)
-        // 🚪 `nueva`: si le toca la versión aparte de la página, y nada si no (bot/probadores.js, `veNueva()`)
-        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q),
-          nueva: PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) }) }));
+        const bien = await this.siPuede('bienvenida', () => this.bienvenidaDe(q));
+        return json(Object.assign(r, { bienvenida: bien === undefined ? null : bien }, await this.rachaMas(q)));
       }
       // 🔗 lo del Pase para los roles vinculados (worker.js, `cuentaRol()`): sólo el nivel
       if (ruta === '/rol-datos') return json(this.rolDatos(d));
@@ -24540,7 +24538,33 @@ export class Avisos {
     const p = x.premios.find((y) => y[0] === hoy);
     if (!p || p[2]) return Object.assign(x, { error: p && p[2] ? 'ya' : 'no' });
     this.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', 'rdia:' + hoy + ':' + quien, quien, p[1], Date.now());
-    return Object.assign(this.rachaDe(quien), { cobrado: p[1] });
+    // ya está pagado: si no se puede volver a leer, va la de recién con el de hoy marcado como cobrado
+    p[2] = 1;
+    p[3] = 0;
+    let y = x;
+    try { y = this.rachaDe(quien); } catch (e) { y = x; }
+    return Object.assign(y, { cobrado: p[1] });
+  }
+
+  /** Lo que devuelve `f`, o `undefined` si falla: queda en `ultimo_error` (el Dashboard), pero no se lleva la respuesta */
+  async siPuede(cual, f) {
+    try { return await f(); } catch (e) {
+      try { this.guardar('ultimo_error', { t: Date.now(), ruta: '/racha ' + cual, error: String(e).slice(0, 200) }); } catch (e2) { /* sin rastro */ }
+      return undefined;
+    }
+  }
+
+  /**
+   * ➕ LO QUE VIAJA CON LA RACHA para ahorrar pedidos, cada uno por su cuenta (27/12/2026): una falla en lo de los
+   * probadores dejaba a todos sin racha, sin nivel y sin el lobby, y a quien tocaba «Cobrar» le decía «No se pudo» con los
+   * puntos ya sumados. Lo que falla no viaja, como cuando no te toca.
+   * 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
+   * 🔎 `prob`: tu tarea de probador, y nada si no lo eres (bot/probadores.js)
+   * 🚪 `nueva`: si le toca la versión aparte de la página, y nada si no (bot/probadores.js, `veNueva()`)
+   */
+  async rachaMas(q) {
+    return { lob: await this.siPuede('lob', () => LE.tuyo(this, q, Date.now(), DUENO)), prob: await this.siPuede('prob', () => PB.tuyo(this, q)),
+      nueva: await this.siPuede('nueva', () => PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) })) };
   }
 
   /**
@@ -24579,7 +24603,13 @@ export class Avisos {
     if (!b.hecha) return Object.assign(b, { error: 'falta' });
     const [monto] = BIENVENIDA[b.paso];
     this.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', 'bien:' + quien + ':' + (b.paso + 1), quien, monto, Date.now());
-    return Object.assign((await this.bienvenidaDe(quien)) || { terminada: true }, { cobrado: monto });
+    // ya está pagado: si no se puede volver a leer, va la de recién con ese paso cobrado
+    let y;
+    try { y = await this.bienvenidaDe(quien); } catch (e) {
+      b.pasos[b.paso][3] = 1;
+      y = b.paso + 1 < BIENVENIDA.length ? Object.assign(b, { paso: b.paso + 1, hecha: false, hoy: true }) : null;
+    }
+    return Object.assign(y || { terminada: true }, { cobrado: monto });
   }
 
   /**
