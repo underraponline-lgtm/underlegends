@@ -454,7 +454,7 @@ export async function anotar(o, d, ahora = Date.now(), dueno = '') {
   if (tocadas.size) {
     for (const x of tocadas) await quizasAvisar(o, x, ahora, dueno, k);
     await editarPanel(o, k.tipo);
-    if (k.tipo === 'nuevos') await editarTablero(o);
+    if (k.tipo === 'nuevos') await editarTablero(o, ahora);
   }
   const out = { ok: true, estado, act, mias: misActs(o, quien, k), cuentas: cuentas(o, k.tipo), eventos };
   if (k.tipo === 'vuelve') out.tipo = 'vuelve';
@@ -470,7 +470,7 @@ export async function vencerYEditar(o, ahora = Date.now(), dueno = '') {
     if (!acts.length) continue;
     for (const x of acts) await quizasAvisar(o, x, ahora, dueno, k);
     await editarPanel(o, k.tipo);
-    if (k.tipo === 'nuevos') await editarTablero(o);
+    if (k.tipo === 'nuevos') await editarTablero(o, ahora);
     n += acts.length;
   }
   return n;
@@ -511,10 +511,10 @@ export function lista(o, ahora = Date.now()) {
  *   · `tipo: 'vuelve'`: el panel «De regreso» (el suyo, en otro canal)
  * ⚠️ El mensaje lo arma el objeto (`panelMsg()`) y no la herramienta: el panel vive en un solo lugar.
  */
-export async function panel(o, d) {
+export async function panel(o, d, ahora = Date.now()) {
   // 📅 la fecha, desde `herramientas/evento_nuevos_panel.py` (la ruta ya pide la clave del ciclo)
-  if (d && d.agendar) return agendar(o, Object.assign({}, d.agendar, { dueno: true }));
-  if (d && d.anunciar) return anunciar(o, d.anunciar);
+  if (d && d.agendar) return agendar(o, Object.assign({}, d.agendar, { dueno: true }), ahora);
+  if (d && d.anunciar) return anunciar(o, d.anunciar, ahora);
   const sf = /^[0-9]{15,25}$/;
   const k = tipoDe(d && d.tipo);
   const canal = String((d && d.canal) || ''), staff = String((d && d.staff) || '');
@@ -880,25 +880,25 @@ export function anuncioMsg(x, estado = 'agendado') {
 }
 
 /** ✏️ Edita el tablero, si hay. Devuelve el estado de Discord (0 = nada). */
-export async function editarTablero(o) {
+export async function editarTablero(o, ahora = Date.now()) {
   const t = o.leer('nuevos_tablero') || {};
   if (!t.canal || !t.msg || !o.env || !o.env.DISCORD_TOKEN) return 0;
   try {
-    const r = await pedir(o, `/channels/${t.canal}/messages/${t.msg}`, { method: 'PATCH', body: JSON.stringify(tableroMsg(listaDe(o, Date.now(), TIPOS.nuevos), agendados(o))) });
+    const r = await pedir(o, `/channels/${t.canal}/messages/${t.msg}`, { method: 'PATCH', body: JSON.stringify(tableroMsg(listaDe(o, ahora, TIPOS.nuevos), agendados(o))) });
     return r.status;
   } catch (e) { return 0; }
 }
 
 /** 📌 Publica (o anota y edita) el tablero en `canal`: `{tablero: true, canal, msg?}`, desde `herramientas/nuevos_area.py`. */
-export async function publicarTablero(o, d) {
+export async function publicarTablero(o, d, ahora = Date.now()) {
   const canal = String((d && d.canal) || '');
   if (!/^[0-9]{15,25}$/.test(canal)) return { error: 'faltan datos' };
   const antes = o.leer('nuevos_tablero') || {};
   const t = { canal, msg: d.msg ? String(d.msg) : antes.canal === canal ? antes.msg || '' : '' };
   o.guardar('nuevos_tablero', t);
-  if (t.msg && (await editarTablero(o)) === 200) return { ok: true, msg: t.msg, editado: true };
+  if (t.msg && (await editarTablero(o, ahora)) === 200) return { ok: true, msg: t.msg, editado: true };
   if (!o.env || !o.env.DISCORD_TOKEN) return { error: 'sin token' };
-  const r = await pedir(o, `/channels/${canal}/messages`, { method: 'POST', body: JSON.stringify(tableroMsg(listaDe(o, Date.now(), TIPOS.nuevos), agendados(o))) });
+  const r = await pedir(o, `/channels/${canal}/messages`, { method: 'POST', body: JSON.stringify(tableroMsg(listaDe(o, ahora, TIPOS.nuevos), agendados(o))) });
   const j = r.ok ? await r.json().catch(() => ({})) : {};
   if (!j.id) return { error: 'discord', estado: r.status };
   t.msg = String(j.id);
@@ -934,13 +934,13 @@ export async function agendar(o, d, ahora = Date.now()) {
   const j = r && r.ok ? await r.json().catch(() => ({})) : {};
   if (!callado && !j.id) { o.sql.exec('DELETE FROM nuevos_agenda WHERE id = ?', id); return { error: 'discord', estado: r.status }; }
   if (j.id) o.sql.exec('UPDATE nuevos_agenda SET anuncio = ? WHERE id = ?', String(j.id), id);
-  await editarTablero(o);
+  await editarTablero(o, ahora);
   await editarPanel(o, k.tipo);
   return { ok: true, estado: 'agendado', id, cuando, avisados: callado ? 0 : ids.length, act: titulo(a) };
 }
 
 /** 📣 El anuncio de uno que se agendó callado, UNA vez: `{id, host?, donde?}` (con la clave del ciclo). */
-export async function anunciar(o, d) {
+export async function anunciar(o, d, ahora = Date.now()) {
   agendaTablas(o.sql);
   const x = o.sql.exec('SELECT * FROM nuevos_agenda WHERE id = ?', Number(d && d.id) || 0).toArray()[0];
   if (!x || x.estado !== 'agendado') return { estado: 'no_esta' };
@@ -953,13 +953,13 @@ export async function anunciar(o, d) {
   const j = r.ok ? await r.json().catch(() => ({})) : {};
   if (!j.id) return { error: 'discord', estado: r.status };
   o.sql.exec('UPDATE nuevos_agenda SET anuncio = ?, ids = ?, hostn = ?, donde = ? WHERE id = ?', String(j.id), y.ids, y.hostn, y.donde, x.id);
-  await editarTablero(o);
+  await editarTablero(o, ahora);
   await editarPanel(o, kDe(x).tipo);
   return { ok: true, estado: 'anunciado', id: x.id, avisados: ids.length };
 }
 
 /** ✅✖️ `/nuevos-agenda`: `{accion: 'hecho' | 'cancelar', id, roles, dueno}` → edita el anuncio, el tablero y el panel. */
-export async function cerrarAgenda(o, d) {
+export async function cerrarAgenda(o, d, ahora = Date.now()) {
   if (!puedeTablero(d && d.roles, d && d.dueno)) return { estado: 'sin_rol' };
   agendaTablas(o.sql);
   const x = o.sql.exec('SELECT * FROM nuevos_agenda WHERE id = ?', Number(d && d.id) || 0).toArray()[0];
@@ -976,7 +976,7 @@ export async function cerrarAgenda(o, d) {
   }
   // 🔔 a los que pidieron el aviso, que no va (sólo si se canceló y todavía no se les había mandado el recordatorio)
   if (estado === 'cancelado') { try { await REC.mandar(o, 'nuevos:' + x.id, privadoMsg(x, p.canal, true)); } catch (e) { /* sigue */ } }
-  await editarTablero(o);
+  await editarTablero(o, ahora);
   await editarPanel(o, kDe(x).tipo);
   const y = Object.assign({}, x, { estado });
   return { ok: true, estado, id: x.id, m: panelAgendadoMsg(y, estado === 'hecho' ? '✅ **Listo:** quedó como hecho y los que vinieron salieron de la lista.' : '✖️ **Cancelado:** el anuncio lo dice y siguen anotados.') };
@@ -1077,7 +1077,7 @@ export async function info(o, d, ahora = Date.now()) {
       + (mp.length ? '\n\n**Te esperamos en:**\n' + mp.map(linea).join('\n') : '\n\n-# Cuando se arme el grupo, el equipo pone el día y te avisamos acá.') };
   }
   if (!puedeTablero(d && d.roles, d && d.dueno)) return { texto: '🔒 Esto es del equipo de nuevos.' };
-  if (a === 'act') { const st = await editarTablero(o); return { texto: st === 200 ? '🔄 Listo, el tablero está al día.' : '⚠️ No pude editar el tablero (' + st + ').' }; }
+  if (a === 'act') { const st = await editarTablero(o, ahora); return { texto: st === 200 ? '🔄 Listo, el tablero está al día.' : '⚠️ No pude editar el tablero (' + st + ').' }; }
   if (a === 'ayuda') {
     return { texto: '### ❓ Cómo funciona el tablero\n1. Cuando una actividad dice **✅ hay grupo**, toca **Agendar** en esa actividad.\n'
       + '2. Pon el día (**20/12**), la hora en **hora del este** (**9 PM**), dónde y quién conduce.\n'
@@ -1161,7 +1161,7 @@ export async function reprogramar(o, d, ahora = Date.now()) {
         dentro: [V.T('### 📅 Cambió el día · ' + a.emoji + ' ' + a.nombre + ' ' + paraQuien(x) + '\nAhora es <t:' + t + ':F> (<t:' + t + ':R>)' + (donde ? '\n📍 ' + esc(donde) : ''))] })) });
     } catch (e) { /* sigue */ }
   }
-  await editarTablero(o);
+  await editarTablero(o, ahora);
   await editarPanel(o, kDe(x).tipo);
   return { ok: true, estado: 'reprogramado', id: x.id, cuando, act: titulo(a), avisados: ids.length };
 }

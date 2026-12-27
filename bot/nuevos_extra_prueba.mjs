@@ -142,10 +142,10 @@ else {
   r = await NU.anotar(o, { quien: D3, nombre: 'Tarde', accion: 'comp' }, DIC + 9 * 86400000);
   ok(r.cuando === T4 && NU.respuestaTxt(r).includes('<t:' + T4 / 1000 + ':F>'), 'al anotarse, la respuesta ya dice el día', JSON.stringify(r));
   posts.length = 0;
-  r = await NU.panel(o, { anunciar: { id: idC, host: 'Alguien' } });
+  r = await NU.panel(o, { anunciar: { id: idC, host: 'Alguien' } }, DIC + 9 * 86400000);
   const ac = posts.find((x) => x.u.endsWith('/channels/700000000000000001/messages'));
   ok(r.estado === 'anunciado' && r.avisados === 3 && ac.cuerpo.allowed_mentions.users.includes(D3) && V.textoV2(ac.cuerpo).includes('Conduce Alguien'), 'el anuncio sale después, a los anotados de ese momento', JSON.stringify(r));
-  ok((await NU.panel(o, { anunciar: { id: idC } })).estado === 'ya_anunciado', 'y una sola vez');
+  ok((await NU.panel(o, { anunciar: { id: idC } }, DIC + 9 * 86400000)).estado === 'ya_anunciado', 'y una sola vez');
   sql.exec('DELETE FROM nuevos_anot WHERE quien = ?', D);
   posts.length = 0;
   await NU.recordar(o, T4 - 20 * 60000);
