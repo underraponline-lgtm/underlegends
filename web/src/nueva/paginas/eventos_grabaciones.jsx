@@ -6,13 +6,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { limpio, quienMira } from '../../liga.js';
 import { PREVIA_S, filasDe, useGrabados } from '../../grabado.js';
-import { Boton, Escudo } from '../piezas.jsx';
-import { conEscena, conPuesto, diaCorto, gano, mmss, nombreSv, pl } from './eventos_util.jsx';
+import { Boton, Escudo, useLiga } from '../piezas.jsx';
+import { conEscena, conPuesto, diaCorto, gano, ladoTxt, mmss, nombreLl, nombreSv, pl } from './eventos_util.jsx';
 
 const RONDA = { dieciseisavos: 'Dieciseisavos', octavos: 'Octavos', cuartos: 'Cuartos', semifinales: 'Semifinal', semifinal: 'Semifinal', tercer: 'Tercer puesto', final: 'Final' };
 const ORDEN = { filtros: 0, clasificatorias: 0, dieciseisavos: 1, octavos: 2, cuartos: 3, semifinales: 4, semifinal: 4, tercer: 5, final: 6 };
 export const rondaTxt = (r) => RONDA[String(r || '').toLowerCase()] || r || '';
-export const vsTxt = (y) => (y.nombres || []).map((n) => limpio(n)).join(' vs ');
+/** «A vs B», con el nombre de la Liga de cada uno si se sabe quién es */
+export const vsTxt = (y, liga) => (y.nombres || []).map((n) => ladoTxt(liga, n)).join(' vs ');
 /** Las batallas que se pueden oír de un evento, en el orden en que se rapearon */
 export const enOrden = (F) => (F ? F.xs.slice().sort((a, b) => ((ORDEN[String(a.ronda || '').toLowerCase()] == null ? 9 : ORDEN[String(a.ronda || '').toLowerCase()])
   - (ORDEN[String(b.ronda || '').toLowerCase()] == null ? 9 : ORDEN[String(b.ronda || '').toLowerCase()])) || a.k - b.k) : []);
@@ -91,12 +92,13 @@ function Reloj({ y, suena }) {
 
 /** Una batalla para escuchar. `S`: lo de `useSonando()` */
 export function FilaBatalla({ ll, titulo, xs, y, S }) {
+  const liga = useLiga();
   const esta = String(S.ll) === String(ll) && S.y && String(S.y.k) === String(y.k);
   return (
     <button type="button" className={'ev-gb' + (esta ? ' es' : '') + (esta && S.on ? ' so' : '')} aria-pressed={!!(esta && S.on)}
       onClick={() => tocar(ll, titulo, xs, y.k)}>
       <span className="pl" aria-hidden="true" />
-      <span><b>{vsTxt(y)}</b><small>{rondaTxt(y.ronda)}{y.tuya ? <>{rondaTxt(y.ronda) ? ', ' : ''}<mark>la tuya, entera</mark></> : y.previa ? (rondaTxt(y.ronda) ? ', ' : '') + 'un adelanto' : ''}</small></span>
+      <span><b>{vsTxt(y, liga)}</b><small>{rondaTxt(y.ronda)}{y.tuya ? <>{rondaTxt(y.ronda) ? ', ' : ''}<mark>la tuya, entera</mark></> : y.previa ? (rondaTxt(y.ronda) ? ', ' : '') + 'un adelanto' : ''}</small></span>
       {esta ? <Reloj y={y} suena /> : <time>{mmss(largoDe(y))}</time>}
       {esta ? <Avance y={y} /> : <u />}
     </button>
@@ -118,6 +120,7 @@ export function BajarAudio({ G, ir }) {
 /** La barra de lo que está sonando: fija abajo, y dentro de la ventana de la llave si está abierta. `alTitulo`: abre ese evento */
 export function BarraSonando({ alTitulo }) {
   const S = useSonando();
+  const liga = useLiga();
   if (!S.ll || !S.y) return null;
   return (
     <div className={'ev-ra' + (S.on ? ' so' : '')} id="evra" role="region" aria-label="Lo que está sonando">
@@ -128,7 +131,7 @@ export function BarraSonando({ alTitulo }) {
         <button type="button" aria-label="Batalla siguiente" disabled={S.i >= S.xs.length - 1} onClick={() => mover(1)}>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 5h3v14h-3zM4 5l11 7L4 19z" /></svg></button>
         <button type="button" id="evrn" onClick={() => alTitulo && alTitulo(S.ll)}>
-          <b>{vsTxt(S.y)}</b>
+          <b>{vsTxt(S.y, liga)}</b>
           <small>{S.carga ? 'Cargando' : rondaTxt(S.y.ronda) || 'Batalla'}, {S.i + 1} de {S.xs.length}. {S.titulo}</small>
         </button>
         <button type="button" aria-label="Cerrar el reproductor" onClick={callar}>
@@ -146,7 +149,7 @@ function Panel({ liga, e, abrirLlave, ir }) {
   const xs = useMemo(() => enOrden(F), [F]);
   const S = useSonando();
   const ll = (liga.d.llaves || {})[e.ll] || null;
-  const titulo = (ll && liga.nombreLlave(ll) !== 'Sin título' && liga.nombreLlave(ll)) || limpio(e.nombre) || 'Evento';
+  const titulo = nombreLl(liga, ll, e.nombre);
   const camp = conPuesto(liga, ll, 'Campeón');
   const hoyK = liga.diaClave(liga.ahora);
   const esta = String(S.ll) === String(e.ll);
@@ -178,7 +181,7 @@ export function Grabaciones({ liga, lista, abrirLlave, ir }) {
   const e = xs.find((x) => String(x.ll) === sel) || xs[0];
   const hoyK = liga.diaClave(liga.ahora);
   const total = xs.reduce((a, x) => a + (Number(x.n) || 0), 0);
-  const nombre = (x) => { const ll = (liga.d.llaves || {})[x.ll]; return (ll && liga.nombreLlave(ll) !== 'Sin título' && liga.nombreLlave(ll)) || limpio(x.nombre) || 'Evento'; };
+  const nombre = (x) => nombreLl(liga, (liga.d.llaves || {})[x.ll], x.nombre);
   const dc = !!quienId();
   return (
     <section className="ev-gr" id="evgr" aria-labelledby="evg1">

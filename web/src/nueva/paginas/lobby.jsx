@@ -7,12 +7,14 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './lobby.css?inline';
-import { PAIS, limpio, mult, num, quienMira, siglaDe } from '../../liga.js';
+import { PAIS, limpio, mult, num, quienMira, siglaDe, utc } from '../../liga.js';
 import { cobrarRacha, useRacha } from '../../racha.js';
 import { avance, usePase } from '../../pase.js';
 import { linksDe, useAhora } from '../../ahora_mismo.jsx';
 import { abrirPrimero, useDrops } from '../../drops.jsx';
 import { Boton, Cara, Escudo, Foto, escena } from '../piezas.jsx';
+import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
+import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const CARTAS = ['temporada', 'competitivo', 'servidor', 'pais'];
@@ -91,7 +93,7 @@ function Comunidades({ liga, ir }) {
   if (!svs.length) return null;
   const hayMult = svs.some((s) => s.x > 1);
   return (
-    <section className="his" aria-label="Comunidades"><div className="an">
+    <section className="his" id="lb-his" aria-label="Comunidades"><div className="an">
       <ul>{svs.map((s) => (
         <li key={s.sv}><button type="button" onClick={() => ir('sv/' + encodeURIComponent(siglaDe(s.sv)))} aria-label={nombreSv(liga, s.sv) + (s.x > 1 ? ', ' + mult(s.x) + ' esta semana' : '')}>
           <span className="aro"><Escudo sv={s.sv} t={46} className="lb-aro" /></span>
@@ -138,41 +140,57 @@ function Nombre({ texto, alMedir }) {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe).catch(() => {});
     return () => W.removeEventListener('resize', f);
   }, [lineas, alMedir]);
-  return <h1 className={'nom gr' + (lineas.length > 1 ? ' dos' : '')} ref={ref}>{lineas.map((x, i) => <span key={i}>{x}</span>)}</h1>;
+  const tilde = /[ÁÉÍÓÚÑáéíóúñ]/.test(lineas[0] || '');
+  return <h1 className={'nom gr' + (lineas.length > 1 ? ' dos' : '') + (tilde ? ' lb-tilde' : '')} ref={ref}>{lineas.map((x, i) => <span key={i}>{x}</span>)}</h1>;
 }
 
-/** La nota de la izquierda: lo que está en vivo, el próximo evento, o un día sin nada */
-function Nota({ liga, ir, hayAhora }) {
-  const vivo = liga.vivo()[0] || null;
-  const e = vivo || liga.luego()[0] || null;
-  if (vivo) {
+/** El evento que manda hoy, con la misma cuenta que la página de Eventos (agenda y anuncios juntos): lo que está en vivo
+ *  y, si no, lo próximo. `{ c, vivo, cuando }` o `null` */
+function eventoDeHoy(liga) {
+  const cal = armarCal(liga), est = hacerEstado(liga);
+  const vivos = cal.filter((c) => est(c) === 'vivo');
+  const yoK = liga.yo ? liga.yo.k : '';
+  const mio = (c) => !!(yoK && liga.anotados({ link: c.link }).some((x) => x.f && x.f.k === yoK));
+  if (vivos.length) { const c = vivos.find(mio) || vivos[0]; return { c, vivo: true, cuando: est.cuando(c), mio: mio(c), cal }; }
+  const prox = cal.filter((c) => est(c) === 'prox').sort((a, b) => utc(est.cuando(a)) - utc(est.cuando(b)));
+  return prox.length ? { c: prox[0], vivo: false, cuando: est.cuando(prox[0]), mio: mio(prox[0]), cal } : { c: null, cal };
+}
+const mayus = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+
+/** La nota de la izquierda: lo que está en vivo (y si estás tú), el próximo evento con su cuenta atrás, o un día sin nada */
+function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar }) {
+  const c = ev.c;
+  if (c && ev.vivo) {
+    const L = llaveEnVivo(c);
     return (
       <div className="not ma2"><i className="cin" />
-        <p className="cu">En vivo ahora, en {nombreSv(liga, vivo.sv)}</p>
-        <h2 className="gr">{limpio(vivo.nombre)}</h2>
-        <p>Ya empezó. Entra a mirar cómo va.</p>
-        <Boton tono="n" chico onClick={() => ir('eventos')}>Ver el evento</Boton>
+        <p className="cu">{ev.mio ? 'Tu evento está en vivo' : 'En vivo ahora, en ' + nombreSv(liga, c.sv)}</p>
+        <h2 className="gr">{tituloDe(liga, c, true)}</h2>
+        <p>{ev.mio ? 'Estás en la lista. Mira la llave y entra cuando te llamen.' : 'Ya empezó. Entra a mirar cómo va.'}</p>
+        <Boton tono="n" chico onClick={() => ir(L ? 'llave/v:' + L.id : 'eventos')}>{L ? 'Ver la llave' : 'Ver el evento'}</Boton>
       </div>
     );
   }
-  if (e) {
-    const anotado = !!(liga.yo && liga.anotados(e).some((x) => x.f && x.f.k === liga.yo.k));
-    const m = liga.pre ? null : liga.multEn(e.sv, e.cuando);
+  if (c) {
+    const m = liga.pre ? null : liga.multEn(c.sv, ev.cuando);
+    const ms = utc(ev.cuando) - liga.ahora;
+    const f = formatoTxt(c.mod);
     return (
       <div className="not pap"><i className="cin" />
-        <p className="cu"><Escudo sv={e.sv} t={42} alt={nombreSv(liga, e.sv)} /><span>{e.sin_hora ? 'Pronto' : liga.dia(e.cuando)}</span></p>
-        <h2 className="gr">{limpio(e.nombre)}</h2>
-        <p>{[e.modalidad ? limpio(e.modalidad) : '', 'En ' + nombreSv(liga, e.sv)].filter(Boolean).join('. ')}.{m && m.x > 1 ? ' Esta semana da ' + mult(m.x) + ' de puntos.' : ''}</p>
-        {anotado ? <Boton chico hecho tono="v" onClick={() => ir('eventos')}>Ya estás</Boton> : <Boton chico onClick={() => ir('eventos')}>Anotarme</Boton>}
+        <p className="cu"><Escudo sv={c.sv} t={42} alt={nombreSv(liga, c.sv)} /><span>{c.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span></p>
+        <h2 className="gr">{tituloDe(liga, c, true)}</h2>
+        {!c.sh && ms > 0 && ms < 24 * 3600000 ? <p className="lb-cd">Empieza en {liga.falta(ev.cuando).toLowerCase()}</p> : null}
+        <p>{[f, 'En ' + nombreSv(liga, c.sv)].filter(Boolean).join('. ')}.{m && m.x > 1 ? ' Esta semana da ' + mult(m.x) + ' de puntos.' : ''}</p>
+        <BotonAnotar liga={liga} c={c} estado={estado} abrir={abrirAnotar} chico />
       </div>
     );
   }
   return (
     <div className="not pap"><i className="cin" />
-      <p className="cu">Hoy nadie anunció evento</p>
+      <p className="cu">No hay eventos anunciados</p>
       <h2 className="gr">Igual hay ritmo</h2>
       <p>{hayAhora ? 'Hay gente rapeando ahora mismo. Entra y suelta una.' : 'Mira lo que se viene esta semana.'}</p>
-      <Boton chico onClick={(ev) => { if (!hayAhora || !bajarA(ev.currentTarget, 'lb-aho')) ir('eventos'); }}>{hayAhora ? 'Rapear ahora' : 'Ver los eventos'}</Boton>
+      <Boton chico onClick={(e) => { if (!hayAhora || !bajarA(e.currentTarget, 'lb-aho')) ir('eventos'); }}>{hayAhora ? 'Rapear ahora' : 'Ver los eventos'}</Boton>
     </div>
   );
 }
@@ -241,6 +259,11 @@ function Noticias({ liga, ir }) {
   const [i, setI] = useState(0);
   if (!N.length) return null;
   const x = N[Math.min(i, N.length - 1)];
+  // la del lunes trae todos los multiplicadores: aquí van los tres más altos, y el resto está en la tira de arriba
+  const MU = [];
+  const reMu = /([A-Z]{2,6})\s*×\s*(\d+(?:[.,]\d+)?)/g;
+  for (let m = reMu.exec(String(x.tx || '')); m; m = reMu.exec(String(x.tx || ''))) MU.push([m[1], Number(m[2].replace(',', '.')), m[2]]);
+  const esLista = MU.length >= 4;
   const abrir = () => {
     const u = String(x.link || '');
     if (/^#\//.test(u)) ir(u); else if (u) abrirAfuera(u); else ir('publicaciones');
@@ -249,11 +272,12 @@ function Noticias({ liga, ir }) {
     <div className="dia nti">
       <div className="hj"><button type="button" onClick={abrir}>
         <span className="gr">{limpio(x.tit || '')}</span>
-        {x.tx ? <p>{limpio(x.tx)}</p> : null}
+        {esLista ? <p>{MU.slice().sort((a, b) => b[1] - a[1]).slice(0, 3).map((m) => m[0] + ' ×' + m[2]).join(' · ')}. Son los que más dan esta semana.</p>
+          : x.tx ? <p>{limpio(x.tx)}</p> : null}
       </button></div>
       {N.length > 1 ? (
         <div className="ctl">
-          <span className="lb-cta">{Math.min(i, N.length - 1) + 1} de {N.length}</span>
+          {esLista ? <button type="button" className="lk lb-cta" onClick={(e) => { if (!bajarA(e.currentTarget, 'lb-his')) ir('ranking/servidores'); }}>Ver todos</button> : <span className="lb-cta">{Math.min(i, N.length - 1) + 1} de {N.length}</span>}
           <button type="button" id="na" aria-label="Noticia anterior" onClick={() => setI((v) => (Math.min(v, N.length - 1) - 1 + N.length) % N.length)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
           <button type="button" id="ns" aria-label="Noticia siguiente" onClick={() => setI((v) => (Math.min(v, N.length - 1) + 1) % N.length)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
         </div>
@@ -262,7 +286,7 @@ function Noticias({ liga, ir }) {
   );
 }
 
-function Escenario({ liga, ir, dc, hayAhora }) {
+function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar }) {
   const sec = useRef(null);
   const alMedir = useCallback((z) => { if (sec.current) sec.current.style.setProperty('--en', (z * 0.22).toFixed(1) + 'px'); }, []);
   const verificado = !!(dc && dc.clave);
@@ -272,7 +296,7 @@ function Escenario({ liga, ir, dc, hayAhora }) {
   const nCrews = ((liga.d && liga.d.crews) || []).length;
   const nombre = verificado ? liga.nombreDe(dc.clave, dc.n) : dc && dc.n ? limpio(dc.n) : 'Sigues tú';
   const fondo = escena(liga, 'escena');
-  const e = !liga.vivo()[0] ? liga.luego()[0] || null : null;
+  const e = ev.c && !ev.vivo ? ev.c : null;
   return (
     <section className={'esn' + (verificado ? '' : ' nueva')} ref={sec}>
       {fondo ? <Foto className="fdo" src={fondo} lazy={false} fetchpriority="high" /> : null}
@@ -280,7 +304,7 @@ function Escenario({ liga, ir, dc, hayAhora }) {
         <Nombre texto={nombre} alMedir={alMedir} />
         <div className="tri">
           <div className="lad">
-            <Nota liga={liga} ir={ir} hayAhora={hayAhora} />
+            <Nota liga={liga} ir={ir} hayAhora={hayAhora} ev={ev} estado={estado} abrirAnotar={abrirAnotar} />
             {!dc ? (
               <button type="button" className="vs tr" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }}>
                 <div><img src="/ul.png" alt="" className="lb-ul" /></div>
@@ -301,8 +325,8 @@ function Escenario({ liga, ir, dc, hayAhora }) {
             {e ? (
               <div className="tir">
                 <Escudo sv={e.sv} t={44} />
-                <span><b>{limpio(e.nombre)}</b>{e.sin_hora ? 'Pronto' : liga.dia(e.cuando)}</span>
-                <button type="button" onClick={() => ir('eventos')}>Anotarme</button>
+                <span><b>{tituloDe(liga, e, true)}</b>{e.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span>
+                <button type="button" onClick={() => ir('eventos')}>Ver</button>
               </div>
             ) : null}
           </div>
@@ -539,7 +563,7 @@ function GanaHoy({ liga, ir, dc, R, drops }) {
       {cols ? (
         <div className={'cuad lb-c' + cols + (hayA ? '' : ' lb-sin-a')}>
           {a}{b}
-          {hayC ? <div className="col"><Drops liga={liga} ir={ir} dc={dc} /><VotaDoble liga={liga} /></div> : null}
+          {hayC ? <div className={'col' + (dc && drops && hayVoto ? '' : ' lb-una')}><Drops liga={liga} ir={ir} dc={dc} /><VotaDoble liga={liga} /></div> : null}
         </div>
       ) : null}
     </div></section>
@@ -547,9 +571,19 @@ function GanaHoy({ liga, ir, dc, R, drops }) {
 }
 
 // ── suena ahora ──
-function SuenaAhora({ liga, salas }) {
+const ESTILO_SALA = { boombap: 'Boombap', tempo: 'Doble tempo', drill: 'Drill', mix: 'Mix' };
+function SuenaAhora({ liga, salas, fijas }) {
   const [k, setK] = useState(0);
-  if (!salas.length) return null;
+  const F = (fijas || []).filter((s) => s && ESTILO_SALA[s.e] && /^\d{15,22}$/.test(String(s.g)) && /^\d{15,22}$/.test(String(s.c)));
+  if (!salas.length && !F.length) return null;
+  if (!salas.length) {
+    return (
+      <section className="aho lb-solo-cas" id="lb-aho" aria-label="Suena ahora"><div className="an">
+        <div className="atx"><h2>Suena ahora</h2><div className="lb-ati"><p className="gr">Falta el primero</p><p className="anu">Nadie en llamada ahora. Entra a una sala y se arma.</p></div></div>
+        <Casetes F={F} />
+      </div></section>
+    );
+  }
   const x = salas[Math.min(k, salas.length - 1)];
   const L = linksDe(x, liga.svs[x.sv]);
   const entrar = L.canal || L.inv;
@@ -576,8 +610,69 @@ function SuenaAhora({ liga, salas }) {
             ))}</ul>
           </div>
         ) : null}
+        <Casetes F={F} />
       </div>
     </section>
+  );
+}
+/** Las salas que están abiertas todo el día, en casete. Qué beat suena no se sabe: no se dice */
+function Casetes({ F }) {
+  if (!F.length) return null;
+  return (
+    <div className="cas">
+      <h3>Salas 24/7</h3>
+      <p>El beat nunca para. Entra a la llamada cuando quieras.</p>
+      <div id="sal">{F.map((s) => {
+        const u = 'https://discord.com/channels/' + s.g + '/' + s.c;
+        return (
+          <div key={s.e}>
+            <button type="button" aria-label={'Unirme a la sala de ' + ESTILO_SALA[s.e]} onClick={() => abrirAfuera(u)}><span><b>{ESTILO_SALA[s.e]}</b><em><i /><i /></em></span></button>
+            <a className="un" href={u} target="_blank" rel="noopener">Unirme</a>
+          </div>
+        );
+      })}</div>
+    </div>
+  );
+}
+
+// ── publicaciones: lo último que pasó ──
+function Publicaciones({ liga, ir }) {
+  const filas = useMemo(() => {
+    if (!liga.muroListo) return [];
+    const out = [];
+    for (const it of liga.muroLimpio()) {
+      if (!it || it.tipo === 'anuncio' || it.tipo === 'promo') continue;
+      let x = null;
+      try { x = liga.itemMuro(it); } catch (e) { x = null; }
+      if (x && x[1]) out.push({ id: it.id || out.length, t: String(x[1]).replace(/\bcartas\b/g, 'tarjetas').replace(/\bcarta\b/g, 'tarjeta'), v: x[2] || [], c: x[3] || '', d: x[4] || null });
+      if (out.length >= 3) break;
+    }
+    return out;
+  }, [liga]);
+  if (!filas.length) return null;
+  const abrir = (d) => {
+    if (!d) return ir('publicaciones');
+    if (d.carta) return ir('r/' + encodeURIComponent(d.carta));
+    if (d.perfil) return ir('r/' + encodeURIComponent(d.perfil));
+    if (d.llave != null) return ir('llave/' + encodeURIComponent(d.llave));
+    if (d.ruta) return ir(d.ruta);
+    if (d.link) return abrirAfuera(d.link);
+    return ir('publicaciones');
+  };
+  return (
+    <section className="pub"><div className="an">
+      <div className="fil2"><h2>Publicaciones</h2><button type="button" className="lk" onClick={() => ir('publicaciones')}>Ver todo</button></div>
+      <ul className="lb-pub">{filas.map((f) => {
+        const k = f.v[0] === 'carta' || f.v[0] === 'cara' ? f.v[1] : '';
+        const src = f.v[0] === 'carta' && k ? liga.cartaUrl(k, f.v[2] || 'temporada', true) : null;
+        return (
+          <li key={f.id}><button type="button" onClick={() => abrir(f.d)}>
+            {src ? <Foto src={src} className="lb-pub-c" /> : k ? <Cara k={k} t={0} className="lb-pub-k" /> : f.v[0] === 'sv' && f.v[1] ? <Escudo sv={f.v[1]} t={84} className="lb-pub-sv" /> : <img src="/ul-blanco.png" alt="" className="lb-pub-k lb-pub-ul" loading="lazy" />}
+            <span><b>{f.t}</b>{f.c ? <small>{mayus(f.c)}</small> : null}</span>
+          </button></li>
+        );
+      })}</ul>
+    </div></section>
   );
 }
 
@@ -589,8 +684,8 @@ function LosQueMandan({ liga, ir }) {
     const of = liga.oficiales();
     const comp = of.filter((f) => f.rg).sort((a, b) => (b.sc || 0) - (a.sc || 0));
     return [
-      ['Temporada', 'Todo lo que haces suma: eventos, podios y cabezas cobradas.', of.map((f) => [f, f.pos, num(f.pts || 0)]), 'ranking/temporada', 'temporada'],
-      ['Competitivo', 'Qué tan bien te va. Se entra con 10 eventos.', comp.map((f, i) => [f, i + 1, f.rg]), 'ranking/competitivo', 'competitivo'],
+      ['Temporada', 'Todo lo que haces suma. El número grande es el de tu tarjeta, y es el que ordena.', of.map((f) => [f, f.pos, num(f.ovr || 0), num(f.pts || 0) + ' puntos']), 'ranking/temporada', 'temporada'],
+      ['Competitivo', 'Qué tan bien te va. Se entra con 10 eventos.', comp.map((f, i) => [f, i + 1, f.rg, f.sc ? 'Score ' + String(Math.round(f.sc * 10) / 10).replace('.', ',') : '']), 'ranking/competitivo', 'competitivo'],
     ].filter((t) => t[2].length);
   }, [liga]);
   if (!tablas.length) return null;
@@ -612,11 +707,11 @@ function LosQueMandan({ liga, ir }) {
           </div>
         ) : null}
         <p className="exp">{T[1]}</p>
-        <ol className="tab">{filas.map(([f, p, v]) => (
+        <ol className="tab">{filas.map(([f, p, v, ch]) => (
           <li key={f.k} className={yo && f.k === yo.k ? 'mio' : undefined}>
             <b>{p}</b>
             <Cara k={f.k} n={f.n} t={0} />
-            <span><button type="button" className="lb-nom" onClick={() => ir('r/' + encodeURIComponent(f.k))}>{limpio(f.n)}</button>{yo && f.k === yo.k ? <small>Aquí vas tú</small> : null}</span>
+            <span><button type="button" className="lb-nom" onClick={() => ir('r/' + encodeURIComponent(f.k))}>{limpio(f.n)}</button>{yo && f.k === yo.k ? <small>Aquí vas tú{ch ? '. ' + ch : ''}</small> : ch ? <small>{ch}</small> : null}</span>
             <b>{v}</b>
           </li>
         ))}</ol>
@@ -667,17 +762,30 @@ export default function Lobby({ liga, ruta, ir }) {
   const saldo = useSaldo(dc);
   const drops = useDrops(dc);
   const ahora = useAhora();
+  usarCssAnotar();
+  const ev = useMemo(() => eventoDeHoy(liga), [liga]);
+  const estado = useAnotarse();
+  const [anotar, setAnotar] = useState(null);
+  // de vuelta de «Entrar y anotarme»: la ventana de ese evento se abre sola
+  const vuelta = useVueltaAnotar();
+  useEffect(() => {
+    if (!vuelta) return;
+    const c = ev.cal.find((x) => idMsg(x.link) === vuelta);
+    if (c) setAnotar(c);
+  }, [vuelta, ev]);
   const salas = useMemo(() => ((ahora && ahora.ll) || []).filter((x) => x && liga.svs[x.sv] && x.p > 0).sort((a, b) => b.p - a.p), [ahora, liga]);
   return (
     <main className={'lb' + (dc ? (dc.clave ? ' lb-ver' : ' lb-sin') : ' lb-nue')}>
       <Comunidades liga={liga} ir={ir} />
-      <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} />
+      <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} />
       <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} />
       <Plazas liga={liga} ir={ir} />
       <GanaHoy liga={liga} ir={ir} dc={dc} R={R} drops={drops} />
-      <SuenaAhora liga={liga} salas={salas} />
+      <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} />
+      <Publicaciones liga={liga} ir={ir} />
       <LosQueMandan liga={liga} ir={ir} />
       <Sola ir={ir} dc={dc} drops={drops} P={P} />
+      <VentanaAnotar liga={liga} c={anotar} estado={estado} alCerrar={() => setAnotar(null)} ir={ir} />
     </main>
   );
 }

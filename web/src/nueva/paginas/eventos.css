@@ -628,3 +628,15 @@
 .ev-qv li>b{text-align:right;font-size:24px;opacity:.7}
 .ev-qv li.su{opacity:.72}
 .ev-qv-t{margin:18px 0 0;font-weight:800}
+/* ajustes de la pasada visual (27/12) */
+.ev-ro{--pa:max(clamp(18px,3vw,40px),calc((100vw - 1280px)/2 + clamp(18px,3vw,40px)))}
+.ev-av{align-self:start}
+.ev-av .ev-cl{margin-top:22px}
+.lv-mas{text-align:center}
+#evv:focus{outline:0;box-shadow:none}
+.ev-li .ev-pq.uno{flex:0 0 auto;min-height:230px}
+.ev-li .ev-so{flex:1;align-content:start;border-top:1px solid #2a2a2f}
+.ev-so .ev-pd{margin:0}
+.ev-ax-r h3,.ev-ax-l h2{color:inherit}
+.ev-ax-r h3{color:#0b0b0c}
+.ev-ax-l h2{color:#fff}

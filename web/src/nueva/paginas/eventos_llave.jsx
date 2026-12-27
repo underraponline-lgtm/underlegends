@@ -11,7 +11,7 @@ import { useAplausos } from '../../aplausos.js';
 import { usarCss } from '../../css.js';
 import css from './eventos.css?inline';
 import { Boton, Cara, Escudo, Foto, Tarjeta, Vacio } from '../piezas.jsx';
-import { W, copiar, diaLargo, enlaceLlave, escena, formatoTxt, ju, mmss, nombreSv, pl, pubsDe, quieto } from './eventos_util.jsx';
+import { W, copiar, diaLargo, enlaceLlave, escena, formatoTxt, ju, ladoTxt, mmss, nombreLl, nombreSv, pl, pubsDe, quieto } from './eventos_util.jsx';
 import { BajarAudio, BarraSonando, FilaBatalla, alternar, enOrden, mover, quienId, saltar, tocar, useAvance, useSonando, vsTxt } from './eventos_grabaciones.jsx';
 
 const ORD_P = ['En pie', 'Campeón', 'Subcampeón', 'Tercero', 'Tercer puesto', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
@@ -35,6 +35,30 @@ function pedirUna(n, r2) {
       .catch(() => { delete UNA[n]; return 'error'; });
   }
   return UNA[n];
+}
+// el equipo de cada evento (`staff:[{k, puesto}]`) viaja sólo en `/api/llaves`: se pide una vez, al abrir la primera llave.
+// Si no contesta (un 502, sin red) no se guarda: la próxima llave lo vuelve a pedir
+let TODAS = null;
+function pedirTodas() {
+  if (!TODAS) {
+    TODAS = fetch('/api/llaves', { headers: { accept: 'application/json' } })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((t) => (t && t.llaves) || t || {})
+      .catch(() => { TODAS = null; return null; });
+  }
+  return TODAS;
+}
+/** El equipo de la llave `n`: `[{k, puesto}]`, o `null` si no hay (o todavía no llegó) */
+export function useEquipo(n) {
+  const [s, setS] = useState(null);
+  useEffect(() => {
+    setS(null);
+    if (n == null || !/^\d+$/.test(String(n))) return undefined;
+    let vivo = true;
+    pedirTodas().then((t) => { const x = t && t[n] && t[n].staff; if (vivo && Array.isArray(x) && x.length) setS(x); });
+    return () => { vivo = false; };
+  }, [n]);
+  return s;
 }
 /** La llave `n`: la del payload o la bajada. `undefined` mientras llega, `null` si no existe, `'error'` si no se pudo bajar */
 export function useLlave(liga, n) {
@@ -62,8 +86,10 @@ function lineas(L, sg) {
   const ids = (b) => String(b.dataset.q || '').split('|').filter(Boolean);
   let p = '';
   R.forEach((r, k) => {
-    const sig = R[k + 1];
-    if (!sig || (/puesto/i.test(sig.dataset.r || '') && !R[k + 2])) return;
+    // la ronda que sigue de verdad: el tercer puesto no es paso de nadie hacia la final
+    if (/puesto/i.test(r.dataset.r || '')) return;
+    const sig = R.slice(k + 1).find((x) => !/puesto/i.test(x.dataset.r || ''));
+    if (!sig) return;
     const D = Array.from(sig.querySelectorAll('.ev-m'));
     Array.from(r.querySelectorAll('.ev-m')).forEach((m) => {
       const to = new Map();
@@ -114,6 +140,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
   const llRef = useRef(null);
   const antes = useRef(null);
   const [L, otraVez] = useLlave(liga, n);
+  const equipo = useEquipo(n);
   const lista = n != null && /^\d+$/.test(String(n));
   const G = useGrabados(lista ? n : '', quienId());
   const F = useMemo(() => filasDe(G, n), [G, n]);
@@ -135,6 +162,8 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
       while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement;
       antes.current = a;
       try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+      // el foco va a la ventana, no a «Cerrar»: abriendo con el ratón no sale el anillo
+      try { d.focus({ preventScroll: true }); } catch (e) { /* sin foco */ }
     } else if (n == null && d.open) {
       try { d.close(); } catch (e) { d.removeAttribute('open'); }
     }
@@ -185,6 +214,20 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
     return r ? idDe(r[0]) : '';
   }, [D, liga]);
   useEffect(() => { if (yoId) setSg(yoId); }, [yoId, n]);
+  // el nombre del campeón entra en su renglón: si no cabe, se achica lo justo
+  useLayoutEffect(() => {
+    const f = () => {
+      const p = ref.current && ref.current.querySelector('.lv-nb p');
+      if (!p) return;
+      p.style.setProperty('--k', 1);
+      const w = p.clientWidth, s = p.scrollWidth;
+      if (s > w && w > 0) p.style.setProperty('--k', Math.floor((w / s) * 990) / 1000);
+    };
+    f();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(f);
+    W.addEventListener('resize', f);
+    return () => W.removeEventListener('resize', f);
+  }, [n, L]);
   useLayoutEffect(() => {
     const f = () => lineas(llRef.current, sg);
     f();
@@ -210,13 +253,16 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
   } else {
     const inf = ll.info || {};
     const cal = (liga.d.calendario || []).find((c) => String(c.ll) === String(n)) || null;
-    const titulo = liga.nombreLlave(ll) !== 'Sin título' ? liga.nombreLlave(ll) : (formatoTxt(inf.mod) || 'Evento') + ' en ' + nombreSv(liga, ll.sv);
+    const titulo = nombreLl(liga, ll);
     const fecha = liga.fechaLlave(ll);
     const diaK = fecha ? liga.diaClave(fecha) : '';
     const orgs = liga.orgsDe(inf).map((o) => ({ n: limpio(o.f ? o.f.n : o.n), k: o.f ? o.f.k : '' }));
     const st = inf.st || {};
     const gente = (xsN) => (Array.isArray(xsN) ? xsN : xsN ? [xsN] : []).map((x) => { const f = q(x); return { n: f ? limpio(f.n) : limpio(x), k: f ? f.k : '' }; }).filter((x) => x.n);
-    const papeles = [['Organizó', 'Organizaron', orgs], ['Presentó', 'Presentaron', gente(st.h)], ['Fue jurado', 'Fueron jurado', gente(st.j)], ['Puso los beats', 'Pusieron los beats', gente(st.d)]]
+    // el equipo que guardó el servidor (`staff`) manda; si no vino, lo que dice la propia llave
+    const del = (p) => (equipo || []).filter((x) => x && x.k && x.puesto === p).map((x) => ({ k: x.k, n: liga.nombreDe(x.k, '') })).filter((x) => x.n);
+    const papeles = (equipo ? [['Organizó', 'Organizaron', del('organizador')], ['Presentó', 'Presentaron', del('host')], ['Fue jurado', 'Fueron jurado', del('jurado')], ['Puso los beats', 'Pusieron los beats', del('dj')]]
+      : [['Organizó', 'Organizaron', orgs], ['Presentó', 'Presentaron', gente(st.h)], ['Fue jurado', 'Fueron jurado', gente(st.j)], ['Puso los beats', 'Pusieron los beats', gente(st.d)]])
       .map((x) => [x[2].length > 1 ? x[1] : x[0], x[2]]).filter((x) => x[1].length);
     // la misma gente con dos papeles va en un solo renglón
     const U = [];
@@ -268,7 +314,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
     };
     const delDia = diaK ? (liga.d.calendario || []).filter((x) => x.ll && liga.diaClave(x.t) === diaK).sort((a, b) => (a.t < b.t ? -1 : 1)) : [];
     const kDia = delDia.findIndex((x) => String(x.ll) === String(n));
-    const nomCal = (x) => { const l2 = (liga.d.llaves || {})[x.ll]; return (l2 && liga.nombreLlave(l2)) || limpio(x.n); };
+    const nomCal = (x) => nombreLl(liga, (liga.d.llaves || {})[x.ll], x.n);
     const compartir = async () => {
       const u = enlaceLlave(n);
       if (navigator.share && W.matchMedia && W.matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: titulo, url: u }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
@@ -297,7 +343,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                     <button type="button" className="lv-po" aria-label="Escuchar las batallas" onClick={() => tocar(n, titulo, xs)}
                       style={{ backgroundImage: 'linear-gradient(rgba(3,3,4,.3),rgba(3,3,4,.86))' + (escena(ll.sv) ? ",url('" + escena(ll.sv) + "')" : '') }}>
                       <span className="ft-la">{(ultima.nombres || []).slice(0, 3).map((l, i) => (
-                        <span className="lv-pn" key={i}><span>{partes(l).slice(0, 2).map((s, j) => <Cara key={j} k={(q(s) || {}).k} n={s} t={88} className="ev-k" />)}</span><b>{limpio(l)}</b></span>
+                        <span className="lv-pn" key={i}><span>{partes(l).slice(0, 2).map((s, j) => <Cara key={j} k={(q(s) || {}).k} n={s} t={88} className="ev-k" />)}</span><b>{ladoTxt(liga, l)}</b></span>
                       ))}</span>
                       <i aria-hidden="true" />
                       <span className="lv-pt"><b className="ev-tg">Escuchar las batallas</b>
@@ -308,7 +354,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                 </div>
                 <div className="lv-ls">
                   <div className="lv-lh"><h3 className="ev-tg">La grabación</h3>
-                    <p id="lvah">{String(S.ll) === String(n) && S.y ? vsTxt(S.y) : g.length < D.bats ? 'Se ' + (g.length > 1 ? 'grabaron ' : 'grabó ') + g.length + ' de sus ' + D.bats + ' batallas' : g.length > 1 ? g.length + ' batallas, de la primera a la última' : 'La batalla entera'}</p></div>
+                    <p id="lvah">{String(S.ll) === String(n) && S.y ? vsTxt(S.y, liga) : g.length < D.bats ? 'Se ' + (g.length > 1 ? 'grabaron ' : 'grabó ') + g.length + ' de sus ' + D.bats + ' batallas' : g.length > 1 ? g.length + ' batallas, de la primera a la última' : 'La batalla entera'}</p></div>
                   <div className="lv-lb">
                     {g.slice(0, 4).map((y) => <FilaBatalla key={y.k} ll={n} titulo={titulo} xs={xs} y={y} S={S} />)}
                     {g.length > 4 ? <button type="button" className="lv-mas" aria-expanded={mas} onClick={() => setMas(!mas)}>{mas ? 'Mostrar menos' : 'Mostrar ' + (g.length - 4) + ' más'}</button> : null}
@@ -350,7 +396,8 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                   <h3 className="ev-tg">Quiénes la hicieron</h3>
                   <ul className="lv-fs">{U.map(([t, l], i) => (
                     <li key={i}><span className="lv-mc">{l.slice(0, 3).map((x, j) => <Cara key={j} k={x.k} n={x.n} t={46} className="ev-k" />)}</span>
-                      <p><small>{junta(t)}</small><b>{ju(l.map((x) => x.n))}</b></p></li>
+                      <p><small>{junta(t)}</small><b>{l.map((x, j) => [j ? (j === l.length - 1 ? ' y ' : ', ') : '', x.k
+                        ? <a key={j} href={'#/r/' + encodeURIComponent(x.k)} onClick={(e) => { e.preventDefault(); cerrar(); ir('r/' + encodeURIComponent(x.k)); }}>{x.n}</a> : x.n])}</b></p></li>
                   ))}</ul>
                 </>
               ) : null}
@@ -441,7 +488,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
     );
   }
   return (
-    <dialog id="evv" ref={ref} className={sonandoAca ? 'ev-rad' : ''} aria-label={ll ? liga.nombreLlave(ll) : 'Evento'}
+    <dialog id="evv" ref={ref} className={sonandoAca ? 'ev-rad' : ''} tabIndex={-1} aria-label={ll ? nombreLl(liga, ll) : 'Evento'}
       onCancel={(e) => { e.preventDefault(); cerrar(); }}>
       {cuerpo}
       {n != null ? <BarraSonando alTitulo={(x) => { if (String(x) !== String(n) && abrir) abrir(x); }} /> : null}

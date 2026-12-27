@@ -3,7 +3,7 @@
 // ⚠️ Los datos son los de siempre (`web/src/liga.js`): acá sólo se ordenan para el dibujo nuevo. Lo que estaba adentro de
 // `web/src/eventos.jsx` sin exportar (`formato()`, `miFila()`, `patrones()`, el estado de cada evento) está copiado en chico.
 import { useEffect, useState } from 'react';
-import { DIAS, MESES, esSinTitulo, limpio, minutosDelDia, norm, siglaDe, utc } from '../../liga.js';
+import { DIAS, MESES, esSinTitulo, hora, limpio, minutosDelDia, norm, siglaDe, utc } from '../../liga.js';
 
 // las escenas de cada servidor que ya están publicadas (`bot/paginas/escenas/`). Sin la suya, queda el color plano
 export const ESCENAS = {
@@ -42,7 +42,20 @@ export const diaCorto = (k, hoyK) => (k === hoyK ? 'Hoy' : k === diaMas(hoyK, -1
   : mayus(DIAS[fd(k).getUTCDay()]) + ' ' + fd(k).getUTCDate());
 /** «lunes 21 de diciembre» */
 export const diaLargo = (k) => DIAS[fd(k).getUTCDay()] + ' ' + fd(k).getUTCDate() + ' de ' + MESES[fd(k).getUTCMonth()];
-export const horaDeMin = (m) => { const h = Math.floor(m / 60) % 24, x = m % 60; return (h % 12 || 12) + (x ? ':' + String(x).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM'); };
+/** ¿Quien mira eligió 24 horas? Se le pregunta a `hora()`, que es quien respeta su ajuste */
+export const es24 = () => !/[ap]\.?\s?m/i.test(hora(new Date(2026, 0, 1, 15, 0)));
+/** Una hora del día (en minutos), escrita como el resto de la página: «20:00» o «8 PM» */
+export const horaDeMin = (m) => {
+  const h = Math.floor(m / 60) % 24, x = m % 60;
+  if (es24()) return h + ':' + String(x).padStart(2, '0');
+  return (h % 12 || 12) + (x ? ':' + String(x).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM');
+};
+/** «de 16:00 a 18:00» o «de 4 a 6 PM» */
+export const tramoHoras = (h) => {
+  if (es24()) return h + ':00 a ' + ((h + 2) % 24) + ':00';
+  const p = (x) => (x % 24 < 12 ? 'AM' : 'PM'), a = h % 12 || 12, b = (h + 2) % 12 || 12;
+  return p(h) === p(h + 2) ? a + ' a ' + b + ' ' + p(h) : a + ' ' + p(h) + ' a ' + b + ' ' + p(h + 2);
+};
 
 // ── servidores y formatos
 export const nombreSv = (liga, sv) => { const s = (liga.svs || {})[sv] || (liga.tambien || {})[sv] || {}; return limpio(s.nombre || '') || siglaDe(sv); };
@@ -134,10 +147,22 @@ export const llaveDe = (liga, c) => (c && c.ll != null ? (liga.d.llaves || {})[c
 export function tituloDe(liga, c, corto) {
   const ll = llaveDe(liga, c);
   const n = ll ? liga.nombreLlave(ll) : (!esSinTitulo(c.n) && limpio(c.n)) || '';
-  if (n && n !== 'Sin título') return n;
-  const f = formatoTxt(c.mod || (ll && ll.info && ll.info.mod)) || 'Evento';
+  if (n && !SIN_NOMBRE.test(n)) return n;
+  const f = formatoTxt(c.mod || (ll && ll.info && ll.info.mod));
+  if (!f) return 'Evento sin nombre';
   return corto ? f : f + ' en ' + nombreSv(liga, c.sv);
 }
+// lo que no es un nombre: la marca del lector y la plantilla sin llenar
+const SIN_NOMBRE = /^\(?\s*sin t[ií]tulo\s*\)?$|^(inserte )?nombre( de la)? compe(tencia)?$/i;
+/** El nombre que se lee de una llave (o de un evento grabado, con `otro`): nunca «(sin titulo)» */
+export function nombreLl(liga, ll, otro) {
+  const n = (ll && liga.nombreLlave(ll)) || limpio(otro || '');
+  if (n && !SIN_NOMBRE.test(n)) return n;
+  const f = formatoTxt(ll && ll.info && ll.info.mod);
+  return f && ll ? f + ' en ' + nombreSv(liga, ll.sv) : 'Evento sin nombre';
+}
+/** Un lado de una batalla («A», «A, B»), con el nombre de la Liga de cada uno si se sabe quién es */
+export const ladoTxt = (liga, s) => String(s || '').split(/\s*[,+&]\s*/).filter(Boolean).map((x) => (liga ? liga.aka(x) : limpio(x))).join(' y ');
 /** Las filas de la tabla con ese puesto: `[{n, k, pts}]` con el nombre oficial */
 export function conPuesto(liga, ll, puesto) {
   return ((ll && ll.tabla) || []).filter((x) => x[1] === puesto).map((x) => {

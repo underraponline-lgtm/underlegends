@@ -18,7 +18,7 @@ import { escenaDe, fondoEn, useFondos } from '../../fondos.js';
 import { usePaseDe, usePases } from '../../pase.js';
 import { useNiveles } from '../../racha.js';
 import { textoRol, useRoles } from '../../roles.js';
-import { crewDe, useCrews } from '../../crews.js';
+import { accionCrew, crewDe, errorCrew, useCrews } from '../../crews.js';
 import { RED_NOMBRE, RED_SVG } from '../../redes_ico.jsx';
 import { vigilar } from '../../ancha.js';
 import { CaraN, Copa, CopasDefs, NOMBRE, ORDEN, Tj, cl, coma, fechaL, grande, nomEvento, plural, rangoDe, tuSu } from './perfiles_util.jsx';
@@ -75,6 +75,61 @@ function Compartir({ ruta, texto }) {
       <span role="status">{dijo || 'Compartir'}</span>
     </button>
   );
+}
+
+/* ───────── reportar el perfil (de perfil.jsx, `ReportarUsuario`) ───────── */
+function Reportar({ k, nombre, dc }) {
+  const [abre, setAbre] = useState(false);
+  const [t, setT] = useState('');
+  const [est, setEst] = useState('');
+  const mandar = () => {
+    if (!dc) { accion.entrar(); return; }
+    if (t.trim().length < 3 || typeof window.conCuenta !== 'function') return;
+    setEst('va');
+    window.conCuenta('/api/avisos/reportar', { llave: 'perfil:' + k, que: 'perfil', texto: t.trim() }).then((j) => {
+      if (!j) { setEst(''); return; }
+      setEst(j.status === 200 ? 'ok' : j.error === 'nueva' ? 'Tu cuenta es muy nueva para reportar.'
+        : j.error === 'tope' ? 'Ya mandaste varios reportes hoy: prueba mañana.' : 'No pude mandarlo. Prueba de nuevo en un rato.');
+    }).catch(() => setEst('Sin conexión: prueba de nuevo.'));
+  };
+  return (
+    <>
+      <button type="button" className="pf-lk" onClick={() => { setAbre(true); setEst(''); }}>Reportar</button>
+      <Hoja abierta={abre} alCerrar={() => setAbre(false)} titulo={'Reportar a ' + limpio(nombre)}>
+        {abre ? (
+          <div className="pf-zrp9">
+            {est === 'ok' ? <p>Gracias: lo vamos a mirar.</p> : (
+              <>
+                <p>¿Qué está mal? Su frase, su foto, su nombre o algo que publicó.</p>
+                <label className="pf-ocu" htmlFor="pf-zrpt">Qué está mal</label>
+                <textarea id="pf-zrpt" value={t} maxLength={300} rows={4} onChange={(e) => setT(e.target.value)} placeholder="Cuéntanos qué viste" />
+                {est && est !== 'va' ? <p role="status"><b>{est}</b></p> : null}
+                <Boton chico cargando={est === 'va'} disabled={!!dc && t.trim().length < 3} onClick={mandar}>{dc ? 'Mandar el reporte' : 'Entrar'}</Boton>
+              </>
+            )}
+          </div>
+        ) : null}
+      </Hoja>
+    </>
+  );
+}
+
+/* ───────── invitar a mi crew (de crewpanel.jsx, `InvitarACrew`): sólo si mandas en una y él no está en ella ───────── */
+function InvitarCrew({ k }) {
+  const { mia } = useCrews();
+  const [va, setVa] = useState(false);
+  const [msg, setMsg] = useState('');
+  const suya = crewDe(k);
+  if (!mia || !mia.crew || !['lider', 'colider', 'veterano'].includes(mia.rol) || k === mia.de || (suya && suya.c.id === mia.crew.id)) return null;
+  const ya = (mia.invitados || []).some((x) => x.k === k);
+  const invitar = () => {
+    setVa(true);
+    accionCrew({ accion: 'invitar', a: k }).then((j) => {
+      setVa(false);
+      setMsg(j && j.ok ? 'Invitación enviada.' : j ? String(errorCrew(j) || 'No se pudo.').replace(/ (con|de) Discord/g, '') : '');
+    }).catch(() => { setVa(false); setMsg('Sin conexión: prueba de nuevo.'); });
+  };
+  return <button type="button" className="pf-lk" disabled={va || ya} onClick={invitar}><span role="status">{msg || (ya ? 'Invitado a ' + limpio(mia.crew.nombre) : 'Invitar a mi crew')}</span></button>;
 }
 
 /* ───────── el abanico de tarjetas ───────── */
@@ -272,7 +327,8 @@ function Cabeza({ liga, k, f, p, D, ex, dc, esYo, ir }) {
             </div>
             <div className="pf-zre2"><div>
               {aviso ? <p role="status"><b>{aviso}</b>{!dc ? <> <button type="button" className="pf-lk" onClick={accion.entrar}>Entrar</button></> : null}</p> : null}
-              <p className="pf-zln"><Compartir ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} /></p>
+              <p className="pf-zln"><Compartir ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} />
+                {esYo ? null : <><InvitarCrew k={k} /><Reportar k={k} nombre={f.n} dc={dc} /></>}</p>
             </div></div>
           </div>
         </div>
@@ -319,7 +375,7 @@ function ComoVa({ liga, k, f, p, esYo, ir }) {
   if (rk.du) B.push([rk.du[0], 'Duelos', 'de ' + rk.du[1], 'ranking/duelos']);
   if (rk.pod) B.push([rk.pod[0], 'Podios', 'de ' + rk.pod[1], 'ranking/podios']);
   if (rk.pa && f.cc) B.push([rk.pa[0], nombrePais(f.cc), 'de ' + rk.pa[1], 'pais/' + f.cc]);
-  if (rk.cr) B.push([rk.cr[1], tuSu(esYo, 'Tu crew', 'Su crew'), 'de ' + rk.cr[2], 'ranking/crews']);
+  if (rk.cr && rk.cr[1] > 0) B.push([rk.cr[1], tuSu(esYo, 'Tu crew', 'Su crew'), 'de ' + rk.cr[2], 'ranking/crews']);
   if (!A.length && !B.length) return null;
   return (
     <section className="pf-zcu0" aria-label="Cómo va"><div className="pf-an"><div className="pf-znu">
@@ -430,7 +486,7 @@ function Record({ liga, k, f, p, P, D, esYo, ir }) {
         <h2>{tuSu(esYo, 'Tu récord', 'Su récord')}</h2>
         {tot ? (
           <>
-            <p className="pf-z20"><b>{D.g}</b><span>a</span><b>{D.perd}</b></p>
+            <p className={cl('pf-z20', D.g + D.perd > 150 && 'pf-zl9')}><b>{D.g}</b><span>a</span><b>{D.perd}</b></p>
             <p>{Math.round((100 * D.g) / tot)} % de duelos ganados{rk.du ? ', ' + rk.du[0] + '.º de ' + rk.du[1] + ' en Duelos' : ''}.</p>
             <i className="pf-zba0" style={{ '--v': ((100 * D.g) / tot).toFixed(1) + '%' }} />
           </>

@@ -121,7 +121,7 @@
 .pf-fd{display:flex;align-items:center;justify-content:space-between;gap:10px 26px;border-top:5px solid #111;padding:12px 0;min-height:92px;margin-top:8px}
 .pf-le{display:flex;align-items:center;gap:8px;font-size:17px}
 .pf-le .pf-a{width:50px;height:50px}
-.pf-le>span{margin-left:4px;line-height:1.3}
+.pf-le>span:not(.pf-a){margin-left:4px;line-height:1.3}
 .pf-le b{display:block;font-size:34px;overflow-wrap:anywhere}
 .pf-s2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:34px clamp(30px,5vw,72px);margin-top:36px}
 .pf-s2 h3.pf-gr{font-size:40px;line-height:.95}
@@ -312,7 +312,7 @@
 .pf-ter{grid-template-columns:minmax(0,1fr)}
 .pf-ter>div+div{margin-top:36px}
 .pf-fd{flex-direction:column;align-items:flex-start;min-height:0;gap:4px}
-.pf-le{flex-wrap:wrap}.pf-le>span{flex:1 1 100%;margin:0}
+.pf-le{flex-wrap:wrap}.pf-le>span:not(.pf-a){flex:1 1 100%;margin:0}
 .pf-s2{grid-template-columns:minmax(0,1fr)}
 .pf-hm table{border-spacing:3px}
 .pf-hm thead td,.pf-hm tbody th{width:74px}

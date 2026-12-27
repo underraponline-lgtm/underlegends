@@ -12,8 +12,8 @@ import { usarCss } from '../../css.js';
 import css from './eventos.css?inline';
 import { Boton, Cara, Bandera, Escudo, Foto, Hoja, Tarjeta } from '../piezas.jsx';
 import { DIAS_PLURAL, W, aDonde, armarCal, colorSv, conEscena, conPuesto, copiar, diaCorto, diaLargo, diaMas, dowDe, escena, fd, formatoClave, formatoTxt,
-  gano, gcal, hacerEstado, horaDeMin, idMsg, ju, jugados, llaveDe, llaveEnVivo, lunesDe, mayus, mes3, nombreSv, pasaBusqueda, pl, pubsDe, quieto, suele,
-  tintaSobre, tituloDe, useLista, usePerfilesLiga } from './eventos_util.jsx';
+  gano, gcal, hacerEstado, horaDeMin, idMsg, ju, jugados, llaveDe, llaveEnVivo, lunesDe, mayus, mes3, nombreLl, nombreSv, pasaBusqueda, pl, pubsDe, quieto, suele,
+  tintaSobre, tituloDe, tramoHoras, useLista, usePerfilesLiga } from './eventos_util.jsx';
 import { BotonAnotar, VentanaAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 import { BarraSonando, Grabaciones } from './eventos_grabaciones.jsx';
 import { VentanaLlave } from './eventos_llave.jsx';
@@ -167,7 +167,7 @@ function Hoy({ liga, hoy, est, estado, abrirAnotar, abrirLlave, verQuienes, baja
           })}
           {ultimas.map((ll) => (
             <button type="button" key={ll.n} style={conEscena(ll.sv)} onClick={() => abrirLlave(ll.n)}>
-              <i>{diaCorto(liga.diaClave(liga.fechaLlave(ll)) || hoyK, hoyK)}</i><b>{liga.nombreLlave(ll)}</b><small>{gano(conPuesto(liga, ll, 'Campeón'))}</small>
+              <i>{diaCorto(liga.diaClave(liga.fechaLlave(ll)) || hoyK, hoyK)}</i><b>{nombreLl(liga, ll)}</b><small>{gano(conPuesto(liga, ll, 'Campeón'))}</small>
             </button>
           ))}
           <button type="button" className="avi" onClick={() => bajarA('evav')}><b>Que te avise</b><small>Del próximo, apenas salga</small></button>
@@ -295,6 +295,20 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
     );
   };
   const limpiar = () => { setSer(''); setSog(false); setTexto(''); };
+  // debajo de un evento solo: su podio si ya terminó; si no, a qué horas suele haber ese día
+  const solo = (c) => {
+    const ll = llaveDe(liga, c);
+    const podio = ll ? [['Campeón', conPuesto(liga, ll, 'Campeón')], ['Subcampeón', conPuesto(liga, ll, 'Subcampeón')], ['Semifinal', conPuesto(liga, ll, 'Semifinal').concat(conPuesto(liga, ll, 'Tercero'), conPuesto(liga, ll, 'Cuarto'))]].filter((x) => x[1].length) : [];
+    const k = liga.diaClave(c.t);
+    const horas = k >= hoyK ? suele(J, dowDe(k), 3, ser) : [];
+    if (!podio.length && !horas.length) return null;
+    return (
+      <div className="na ev-so" key="solo">
+        {podio.length ? <ul className="ev-pd">{podio.map(([r, l]) => l.slice(0, 2).map((x, i) => <li key={r + i}><Cara k={x.k} n={x.n} t={46} className="ev-k" /><span>{x.n}<small>{r}</small></span></li>))}</ul> : null}
+        {horas.length ? <><p>Los {DIAS_PLURAL[fd(k).getUTCDay()]} suele haber a estas horas:</p>{sueleUl(k, 3)}<Boton tono="n" chico className="ev-bt" onClick={() => bajarA('evav')}>Avísame cuando salga otro</Boton></> : null}
+      </div>
+    );
+  };
   const sueleUl = (k, n) => {
     const l = suele(J, dowDe(k), n, ser);
     return l.length ? <ul className="ev-su">{l.map((x) => <li key={x[0]}><Escudo sv={x[1]} t={48} className="ev-log" /><b className="ev-tg">{horaDeMin(x[0] * 60)}</b><span>{nombreSv(liga, x[1])}</span></li>)}</ul> : null;
@@ -322,7 +336,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
       <>
         <div className="ev-pt" style={conEscena(ser || (L[0] || T[0] || {}).sv)}><b className="ev-tg">{/^(Hoy|Ayer|Mañana)$/.test(dc) ? dc + ', ' + fd(dia).getUTCDate() : dc}</b><span>{s}</span></div>
         <div className="ev-li">
-          {L.length ? L.map((c) => (L.length < 4 ? carta(c, L.length < 2) : fila(c)))
+          {L.length ? L.map((c) => (L.length < 4 ? carta(c, L.length < 2) : fila(c))).concat(L.length === 1 ? [solo(L[0])] : [])
             : dia >= hoyK ? (
               <div className="na">
                 <p>Casi todos se anuncian unos quince minutos antes.{sueleUl(dia, 3) ? ' Los ' + DIAS_PLURAL[fd(dia).getUTCDay()] + ' suele haber a estas horas:' : ''}</p>
@@ -437,7 +451,7 @@ function Campeones({ liga, abrirLlave, ir }) {
                   : <span className="ev-cn2" style={{ '--ch': Math.max(5.3, ...camp.slice(0, 3).map((x) => x.n.length)) }}>{camp.slice(0, 3).map((x, i) => <em key={i}>{x.n}</em>)}</span>}
               </button>
               <h3>{nombres}</h3>
-              <p>{liga.nombreLlave(ll)}. {k ? diaCorto(k, hoyK) + ', ' : ''}{nombreSv(liga, ll.sv)}</p>
+              <p>{nombreLl(liga, ll)}. {k ? diaCorto(k, hoyK) + ', ' : ''}{nombreSv(liga, ll.sv)}</p>
               {pub && !tuyo ? <button type="button" className="ev-lk" disabled={mio || !!A.va[pub.id]} aria-label={(mio ? 'Felicitaste a ' : 'Felicitar a ') + nombres} onClick={() => { if (W.felicitar) W.felicitar(pub.id); }}>{mio ? 'Felicitado' : 'Felicitar'}</button> : null}
             </li>
           );
@@ -475,7 +489,7 @@ function AsiTeFue({ liga, P, hayHoy, abrirLlave, bajarA, ir }) {
   const i = sel < 0 || sel >= mios.length ? mios.length - 1 : sel;
   const x = mios[i];
   const finales = mios.filter((m) => /ampeón/.test(m.puesto)).length, ganados = mios.filter((m) => m.puesto === 'Campeón').length;
-  const nom = (m) => (m.e[0] && !/^\(?\s*sin t[ií]tulo/i.test(m.e[0]) ? limpio(m.e[0]) : 'Evento en ' + nombreSv(liga, m.e[1]));
+  const nom = (m) => nombreLl(liga, (liga.d.llaves || {})[m.ll], m.e[0]);
   const t = diaEv(x.e);
   const k = t ? new Date(t).toISOString().slice(0, 10) : '';
   return (
@@ -558,7 +572,7 @@ function Avisos({ liga }) {
 /** 6. ¿Cuándo suele haber? */
 const BLOQUES = [8, 10, 12, 14, 16, 18, 20, 22, 0];
 const bloqueDe = (m) => { const h = Math.floor(m / 120) * 2; return h === 2 ? 0 : h === 4 || h === 6 ? 8 : h; };
-const h2 = (h) => { const p = (x) => (x % 24 < 12 ? 'AM' : 'PM'), a = h % 12 || 12, b = (h + 2) % 12 || 12; return p(h) === p(h + 2) ? a + ' a ' + b + ' ' + p(h) : a + ' ' + p(h) + ' a ' + b + ' ' + p(h + 2); };
+const h2 = tramoHoras;
 function Cuando({ liga, J }) {
   const { C, max, mejor, semanas, desde } = useMemo(() => {
     const c = {};
@@ -677,7 +691,7 @@ function Formatos({ liga, nuevo, abrirLlave }) {
         </div>
         <div className="ev-fd">
           <div><svg viewBox="0 0 400 260" role="img" aria-label="Dibujo de cómo va una ronda" dangerouslySetInnerHTML={{ __html: dibujo(fs) }} /></div>
-          <div><p>{f[2]}</p>{uno ? <button type="button" className="ev-lk" onClick={() => abrirLlave(uno.n)}>Mira uno: {liga.nombreLlave(uno)}</button> : null}</div>
+          <div><p>{f[2]}</p>{uno ? <button type="button" className="ev-lk" onClick={() => abrirLlave(uno.n)}>Mira uno: {nombreLl(liga, uno)}</button> : null}</div>
         </div>
       </div>
     </div></section>

@@ -92,6 +92,14 @@
 .ct-pt .ct-an{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .ct-pt .ct-b{display:flex;flex-direction:column;align-items:flex-start;padding:26px 20px 24px;border-left:3px solid #04110e;font-size:16px;line-height:1.3;transition:background-color .15s,color .15s}
 .ct-pt .ct-b:first-child{border:0;padding-left:0}
+/* menos de cuatro datos: tantas columnas como haya; uno solo va en una fila, con su texto al lado */
+.ct-pt .ct-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ct-pt .ct-n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct-pt .ct-n1{grid-template-columns:minmax(0,1fr)}
+.ct-pt .ct-n1 .ct-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px;align-items:center;padding:16px 0}
+.ct-pt .ct-n1 .ct-gr{grid-row:1/3}
+.ct-pt .ct-n1 strong{margin-top:0;align-self:end}
+.ct-pt .ct-n1 small{align-self:start}
 .ct-pt .ct-gr{font-size:clamp(46px,5.4vw,74px)}
 .ct-pt strong{font-weight:900;font-size:19px;margin-top:10px;line-height:1.2}
 .ct-pt small{font-size:16px}
@@ -108,7 +116,7 @@
 .ct-sp li .ct-gr{font-size:28px;line-height:1}
 .ct-sp li i{font-style:normal;font-weight:900;font-stretch:62%;font-size:30px;line-height:1;color:var(--a)}
 .ct-sp li.ct-ya .ct-gr,.ct-sp li.ct-ya i{color:#5fe3c9}
-.ct-s7 li{grid-template-columns:minmax(0,1fr) auto}
+.ct-sp .ct-s7 li{grid-template-columns:minmax(0,1fr) auto!important}
 .ct-s7 li b,.ct-s7 li span{font-weight:800}
 .ct-s7 li small{grid-column:1/-1;font-size:16px;color:#cfcfca}
 
@@ -189,18 +197,40 @@
 @media(hover:hover){.ct-ro:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
 
 /* ===== el Inventario ===== */
-.ct-in{padding:20px 0 60px}
-.ct-in>.ct-an>h1{font-size:clamp(52px,9vw,112px);font-stretch:62%;letter-spacing:-.005em;line-height:.9;margin-bottom:14px}
-.ct-in .ct-vo{margin-bottom:4px}
+.ct-in{padding:14px 0 60px}
+.ct-inh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 40px;margin:0 0 18px}
+.ct-inh h1{font-size:clamp(34px,4.6vw,62px)}
+.ct-inh p{max-width:46ch;margin-top:8px}
+.ct-inn{display:flex;gap:0 34px}
+.ct-inn dt{font-size:16px;font-weight:800;order:2}
+.ct-inn div{display:flex;flex-direction:column}
+.ct-inn dd{font-weight:900;font-stretch:62%;font-size:clamp(40px,4.4vw,60px);line-height:.95;color:var(--a)}
 /* 🧩 LUGAR de «Normal / De mi crew» (lo conecta el chat de Crews): ver cuenta_inventario.jsx */
 .ct-e7{display:flex;gap:6px;margin:0 0 14px}
 .ct-e7 .ct-b{min-height:46px;padding:0 16px;box-shadow:inset 0 0 0 3px #4a4a52;font-weight:900;font-size:16px}
 .ct-e7 [aria-pressed=true]{background:#f6f6f6;color:#111;box-shadow:none}
+/* el vestidor de hoy, con la cabecera y las puertas de la página nueva: su título se va (está arriba) y sus cinco
+   pestañas pasan a ser la fila de puertas de la maqueta. Los botones son los suyos: lo que abren no cambia */
+.ct-in .ct-hoy .ves-cab{display:none}
+.ct-in .ct-hoy .ves{background:none;padding:0;border:0}
+.ct-in .ct-hoy .ves-sec{display:flex;justify-content:space-between;gap:0;border-bottom:4px solid #f6f6f6;margin:0 0 22px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.ct-in .ct-hoy .ves-sec button{flex:none;display:grid;align-content:center;gap:5px;min-height:62px;padding:6px 16px 4px;border:0;background:none;box-shadow:none;color:#f6f6f6;border-radius:0}
+.ct-in .ct-hoy .ves-sec button b{font:900 clamp(24px,2.35vw,33px)/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;white-space:nowrap}
+.ct-in .ct-hoy .ves-sec button small{font:700 16px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:#cfcfca;white-space:nowrap}
+.ct-in .ct-hoy .ves-sec button.on{background:#f6f6f6;color:#111;box-shadow:none}
+.ct-in .ct-hoy .ves-sec button.on small{color:#111}
+@media(hover:hover){.ct-in .ct-hoy .ves-sec button:not(.on):hover{color:var(--a)}}
+@media(max-width:740px){
+  .ct-inn{gap:0 22px}
+  .ct-in .ct-hoy .ves-sec{margin-inline:-12px;justify-content:flex-start}
+  .ct-in .ct-hoy .ves-sec button{padding:6px 12px 4px;min-height:54px}
+  .ct-in .ct-hoy .ves-sec button small{display:none}
+}
 
 /* ===== el tag propio ===== */
 .ct-tp{padding:8px 0 0}
 .ct-tv{padding:8px 0 60px}
-.ct-tv h1{font-size:clamp(52px,15vw,104px)}
+.ct-tv h1{font-size:clamp(52px,15vw,104px);font-stretch:62%;letter-spacing:-.005em;line-height:.88;text-transform:uppercase}
 .ct-tin{margin:10px 0 18px;max-width:40ch}
 .ct-mu{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:20px 0 0}
 .ct-mu li{background:#111115;padding:14px 10px 8px;text-align:center}
@@ -259,6 +289,8 @@
 }
 @media(max-width:900px){
   .ct-pt .ct-an{grid-template-columns:1fr 1fr}
+  .ct-pt .ct-n1{grid-template-columns:minmax(0,1fr)}
+  .ct-pt .ct-n3 .ct-b:last-child{grid-column:1/-1;padding-left:0}
   .ct-pt .ct-b{padding:20px 14px;border-left:0;border-top:3px solid #04110e}
   .ct-pt .ct-b:nth-child(-n+2){border-top:0}
   .ct-pt .ct-b:nth-child(odd){padding-left:0}

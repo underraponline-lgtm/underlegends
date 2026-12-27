@@ -15,8 +15,12 @@
 /* dentro de un cuadro de Ajustes, las cajas de hoy van sin su marco: el marco es el cuadro */
 .ct-ajz .ct-hoy .cu-caja{background:none;border:0;border-top:2px solid #303036;border-radius:0;padding:14px 0 10px;margin:0}
 .ct-ajz .ct-hoy .cu-caja:first-child{border-top:0;padding-top:0}
-.ct-ajz .ct-hoy .cu-caja>h3{font-size:18px;font-weight:800;margin:0 0 6px}
+.ct-ajz .ct-hoy .cu-caja>h3{font:800 18px/1.25 Archivo,sans-serif!important;font-stretch:100%!important;text-transform:none!important;letter-spacing:0!important;color:#f6f6f6;margin:0 0 6px}
 .ct-ajz .ct-hoy .cpc-2c{display:block}
+/* nada por debajo de 16 px en Ajustes (la regla de la página nueva). Va al final de este bloque y con !important porque
+   las reglas copiadas de abajo traen sus propios tamaños */
+.ct-ajz .ct-hoy :where(small,p,span,label,a,button,li,em,b,i,dt,dd,input,select,textarea,summary,legend){font-size:max(16px,1em)!important;letter-spacing:0!important}
+.ct-ajz .ct-hoy :where(button,.btn,a.btn){min-height:44px}
 /* ── lo copiado ── */
 .ct-hoy :is(h1,h2,h3,h4,summary,.btn){text-wrap:balance}
 .ct-hoy .ico{flex:none}

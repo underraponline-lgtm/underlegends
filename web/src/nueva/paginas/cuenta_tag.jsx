@@ -2,10 +2,12 @@
 //
 // Todo sale de `/api/tag-propio` (con tu sesión; ver `tagPropio()` en cuenta_util.jsx):
 //   GET  → { ok, on, premium, precio, gratis, aka, mio, guardados, pedido }
-//   POST → { accion: 'pedir' + texto | 'elegir' + id, n, color | 'color' + id, color | 'poner' + id | 'quitar' }
+//   POST → { accion: 'pedir' + texto + precio (el que viste; si cambió contesta `error: 'precio'` con el nuevo: se
+//           muestra y se confirma otra vez, nunca se reintenta solo) | 'elegir' + id, n, color | 'color' + id, color | 'poner' + id | 'quitar' }
 // y el muro de los de todos, de `/api/tag-propio/todos` (una vez, sin sesión).
 //
-// ⚠️ APAGADO (`on: 0`) NO SE DIBUJA: sólo un aviso corto con la vuelta a lo tuyo.
+// ⚠️ APAGADO (`on: 0`) NO SE DIBUJA: sólo un aviso corto con la vuelta a lo tuyo. Un pedido que falla (un 502, sin red)
+// no es «apagado»: se deja lo que había y se ofrece probar de nuevo.
 // ⚠️ El dibujo es tinta blanca con transparencia: se usa de máscara y se pinta con el color (`.ct-ti`).
 // ⚠️ Son de 1 a 8 opciones, no siempre cuatro. Al elegir una las otras se borran: se avisa antes de confirmar.
 // ⚠️ De la maqueta NO se dibuja: el cartel, el versus y la historia de ejemplo (son datos de ejemplo) ni «¿Ya tienes uno?»
@@ -95,7 +97,9 @@ function Muro({ liga }) {
 }
 
 export default function TagPropio({ liga, dc, ir }) {
-  const [T, repinta] = useTagPropio(dc);
+  const [T, repinta, reintentar] = useTagPropio(dc);
+  // el precio que la persona tiene a la vista: el del servidor, o el nuevo si cambió mientras escribía
+  const [precioNuevo, setPrecioNuevo] = useState(null);
   const [texto, setTexto] = useState('');
   const [va, setVa] = useState(false);
   const [msg, setMsg] = useState('');
@@ -108,12 +112,21 @@ export default function TagPropio({ liga, dc, ir }) {
     setVa(true); setMsg('');
     return tagPropio(cuerpo).then((j) => {
       setVa(false);
-      if (j && j.ok) { setMsg(bien || ''); setOp(null); setSeguro(false); setColor(''); repinta(); } else setMsg(textoError(j));
+      if (j && j.ok) { setMsg(bien || ''); setOp(null); setSeguro(false); setColor(''); setPrecioNuevo(null); repinta(); return; }
+      if (j && j.error === 'precio' && typeof j.precio === 'number') {
+        setPrecioNuevo(j.precio);
+        setMsg('El precio cambió mientras escribías. Míralo y, si te parece, pídelo de nuevo.');
+        return;
+      }
+      setMsg(textoError(j));
     });
   };
 
   if (T === undefined) return <div className="ct-an" role="status"><p className="ct-nota">Cargando…</p></div>;
-  if (!T || !T.on) {
+  if (T === null) {
+    return <div className="ct-an ct-tp"><Vacio titulo="No pude cargar tu tag" texto="Algo falló de nuestro lado o no hay conexión. No se perdió nada." boton={{ texto: 'Probar de nuevo', onClick: reintentar }} /></div>;
+  }
+  if (!T.on) {
     return <div className="ct-an ct-tp"><Vacio titulo="Todavía no está abierto" texto="Esta parte de tu cuenta se abre más adelante." boton={{ texto: 'Volver a lo tuyo', onClick: () => ir('cuenta/tuyo') }} /></div>;
   }
   const mio = T.mio || null;
@@ -123,6 +136,7 @@ export default function TagPropio({ liga, dc, ir }) {
   const colMio = color || (mio && mio.color) || '#ffffff';
   const colOp = color || '#ffffff';
   const largo = texto.trim().length;
+  const precio = precioNuevo != null ? precioNuevo : Number(T.precio) || 0;
 
   const bajar = (historia) => {
     if (!mio) return;
@@ -169,12 +183,12 @@ export default function TagPropio({ liga, dc, ir }) {
       <>
         <h2>El tuyo no lo ves hasta que sale</h2>
         <p className="ct-tin">Cuenta cómo rapeas y algo que sea tuyo: una corona, un cuchillo, tu perro.{T.aka ? ' Sale con tu nombre: ' + T.aka + '.' : ''}</p>
-        <form onSubmit={(e) => { e.preventDefault(); if (largo >= 3 && !va) mandar({ accion: 'pedir', texto: texto.trim() }, 'Recibido. Lo estamos dibujando.'); }}>
+        <form onSubmit={(e) => { e.preventDefault(); if (largo >= 3 && !va) mandar({ accion: 'pedir', texto: texto.trim(), precio }, 'Recibido. Lo estamos dibujando.'); }}>
           <label htmlFor="ct-tg-tx">Cómo rapeas y algo tuyo</label>
           <textarea id="ct-tg-tx" maxLength={240} value={texto} onChange={(e) => setTexto(e.target.value)} />
           <div className="ct-ac">
-            <p>{T.precio ? 'Este cuesta ' + num(T.precio) + ' Puntos de Tienda.' : 'El de este mes no te cuesta Puntos.'}</p>
-            <Boton tono="m" chico type="submit" cargando={va} disabled={largo < 3}>Pedir mi tag</Boton>
+            <p>{precio ? 'Este cuesta ' + num(precio) + ' Puntos de Tienda.' : 'El de este mes no te cuesta Puntos.'}</p>
+            <Boton tono="m" chico type="submit" cargando={va} disabled={largo < 3}>{precioNuevo != null ? 'Pedirlo a ese precio' : 'Pedir mi tag'}</Boton>
           </div>
         </form>
       </>

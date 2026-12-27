@@ -19,12 +19,18 @@ export const usarCssAnotar = () => usarCss('n-eventos', css);
 // ── lo tuyo: si está prendido y en cuáles te anotaste desde la página. Una vez por visita, y otra después de cada cambio
 let estadoP = null;
 const oyentes = new Set();
+let ultimo = null, reintento = null, fallas = 0;
 function pedirEstado(otra) {
   if (!estadoP || otra) {
     estadoP = fetch('/api/anotarse', { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } })
       .then((r) => r.json().catch(() => null))
-      .then((j) => (j && j.ok ? { on: !!j.on, ev: (j.ev || []).map(String), aka: j.aka || '', cc: j.cc || '', entrar: !!j.entrar } : { on: false, ev: [], aka: '', cc: '', sin: (j && j.error) || 'red' }))
-      .catch(() => ({ on: false, ev: [], aka: '', cc: '', sin: 'red' }));
+      .catch(() => null)
+      .then((j) => {
+        if (j && j.ok) { fallas = 0; ultimo = { on: !!j.on, ev: (j.ev || []).map(String), aka: j.aka || '', cc: j.cc || '', entrar: !!j.entrar }; return ultimo; }
+        // no contestó bien (un 502, sin red): eso no es «apagado». Queda lo que había y se vuelve a preguntar
+        if (!reintento && fallas < 4) { fallas += 1; reintento = setTimeout(() => { reintento = null; pedirEstado(true); }, 15000 * fallas); }
+        return ultimo || { on: false, ev: [], aka: '', cc: '', sin: (j && j.error) || 'red' };
+      });
     estadoP.then((x) => oyentes.forEach((f) => f(x)));
   }
   return estadoP;
@@ -55,8 +61,9 @@ export function useAnotarse() {
   }, []);
   return a;
 }
+// un 5xx es «se cayó algo», no una respuesta: se trata como sin conexión y se puede probar otra vez
 const mandar = (ruta, d) => fetch('/api/anotarse/' + ruta, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
-  .then((r) => r.json().catch(() => ({ error: 'red' }))).catch(() => ({ error: 'red' }));
+  .then((r) => (r.status >= 500 ? { error: 'red' } : r.json().catch(() => ({ error: 'red' })))).catch(() => ({ error: 'red' }));
 /** Para quien traiga el permiso de entrar al servidor (`token`): el mismo pedido que hace la ventana */
 export const pedirAnotar = (d) => mandar('anotar', d).then((j) => { pedirEstado(true); return j; });
 
@@ -71,7 +78,7 @@ const NO = {
   no_deja: (e) => ['No puedes entrar a ' + e, 'Ese servidor no deja entrar a tu cuenta. Si crees que es un error, escríbenos.', 'Ir a Soporte', 'so'],
   permiso: (e) => ['Faltó el permiso', 'Sin eso no podemos meterte en ' + e + '. Sólo sirve para entrar ahí.', 'Probar otra vez', 're'],
   tope: () => ['Ya te anotaste seis veces hoy', 'Es el máximo por día, para que las listas no se llenen de gente que no va. Mañana puedes otra vez.', 'Entendido', 'x'],
-  silenciado: (e, r, liga) => ['Hoy no puedes anotarte', (r && r.hasta && liga ? 'Estás silenciado hasta ' + liga.dia(new Date(r.hasta)).replace(' · ', ', ') + '. ' : 'Estás silenciado por ahora. ') + 'Después de eso, todo vuelve a la normalidad.', 'Entendido', 'x'],
+  silenciado: (e, r, liga) => ['Hoy no puedes anotarte', (r && r.hasta && liga ? 'Tienes un silencio hasta ' + liga.dia(new Date(r.hasta)).replace(' · ', ', ') + ', en la Liga o en el servidor de este evento. ' : 'Tienes un silencio por ahora, en la Liga o en el servidor de este evento. ') + 'Después de eso, todo vuelve a la normalidad.', 'Entendido', 'x'],
   baja: () => ['Pediste salir de la Liga', 'Por eso no te anotamos en nada. Si quieres volver, escríbenos y lo arreglamos.', 'Ir a Soporte', 'so'],
   no_existe: () => ['Ese evento ya no está', 'Lo quitaron o cambió de día. Mira los que siguen.', 'Ver los eventos', 'ev'],
   alla: (e) => ['Ya estabas en la lista', 'Te anotaste tú mismo en ' + e + '. Si no vas a poder, bájate ahí para no perder tu racha.', 'Ir al evento', 'ir'],
@@ -120,7 +127,7 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
     if (j && j.ok) { setP(j.ya && !j.web && j.web != null ? { k: 'no', e: 'alla', r: j } : { k: 'listo', r: j }); return; }
     const e = (j && j.error) || 'red';
     if (e === 'entrar') setP({ k: 'cuenta' });
-    else if (e === 'nombre' || e === 'pais') { setFalta(e === 'nombre' ? 'Ese nombre no sirve: escribe sólo tu nombre de rapero' : 'Falta tu país: sale al lado de tu nombre'); setP({ k: 'nuevo' }); }
+    else if (e === 'nombre' || e === 'pais') { setFalta(e === 'nombre' ? 'Ese nombre no sirve. Escribe sólo el tuyo: cada quien se anota solo' : 'Falta tu país: sale al lado de tu nombre'); setP({ k: 'nuevo' }); }
     else if (e === 'afuera') setP({ k: 'fuera', r: j });
     // apagado o un pedido mal armado no se ven nunca: se cierra y el botón vuelve a llevar al evento
     else if (e === 'apagado' || e === 'faltan datos') { pedirEstado(true); if (alCerrar) alCerrar(); }
@@ -170,6 +177,7 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
   const datos = () => {
     const n = aka.trim();
     if (n.length < 2) { setFalta('Escribe tu nombre de rapero'); return; }
+    if (/\s(y|e|&|\+|-|vs)\s/i.test(n) || /[,&+]/.test(n)) { setFalta('Escribe sólo tu nombre: cada quien se anota solo'); return; }
     if (!cc) { setFalta('Falta tu país: sale al lado de tu nombre'); return; }
     setFalta('');
     if (unToque && sinSesion) conPermiso({ aka: n, cc }); else anotar({ aka: n, cc });

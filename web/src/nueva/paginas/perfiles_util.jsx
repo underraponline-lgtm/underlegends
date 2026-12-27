@@ -1,6 +1,6 @@
 // Lo que comparten las partes del perfil de un rapero (`perfiles_rapero.jsx` y `perfiles_abajo.jsx`): textos, fechas,
 // la cara por nombre, la tarjeta en su caja y la copa de la vitrina. Las clases son las de la maqueta con `pf-` delante.
-import { MESES, diaISO, limpio } from '../../liga.js';
+import { MESES, capital, diaISO, limpio } from '../../liga.js';
 import { sinB } from '../../perfil_datos.js';
 import { Cara, Tarjeta } from '../piezas.jsx';
 
@@ -78,6 +78,10 @@ export function Copa({ m = 'o', t = 1 }) {
 }
 export const grande = (gente) => (gente >= 50 ? 3 : gente >= 25 ? 2 : 1);
 
-/** El nombre de un evento para leer: sin título, su servidor */
-export const nomEvento = (liga, e) => (/^\(?\s*sin t[ií]tulo\s*\)?$/i.test(String(e.nom || '').trim())
-  ? limpio((liga.svs[e.sv] || {}).nombre || e.sv || 'Evento') : e.nom);
+/** El nombre de un evento para leer: sin título, «Evento de <su servidor>», y nunca todo en mayúsculas */
+export function nomEvento(liga, e) {
+  const n = String(e.nom || '').trim();
+  if (n && !/^\(?\s*sin\s+t[ií]tulo\s*\)?/i.test(n)) return capital(n);
+  const sv = limpio((liga.svs[e.sv] || {}).nombre || '');
+  return sv ? 'Evento de ' + sv : 'Evento sin nombre';
+}

@@ -650,8 +650,8 @@ function QueDice({ c, yo, ir }) {
             <p>Tu rango sale de tu Score{c.pide ? ' y aparece cuando llegas a ' + pl(c.pide, 'evento') : ''}.</p>
             <ol className="rk-esc">
               {rangos.map((x, i) => (
-                <li key={x.r} className={i === iYo ? 'rk-tu' : ''} style={{ background: x.color, height: 64 + i * 26 + 'px', '--w': 46 + i * 7 + '%' }}>
-                  {i === iYo ? <em>Tú</em> : null}<b>{x.r}</b><span>{x.min ? 'desde ' + x.min : 'el comienzo'}</span>
+                <li key={x.r} className={i === iYo ? 'rk-tu' : ''} style={{ background: x.color, height: 86 + i * 26 + 'px', '--w': 46 + i * 7 + '%' }}>
+                  {i === iYo ? <em>{yo ? 'Tú' : limpio(f.n)}</em> : null}<b>{x.r}</b><span>{x.min ? 'desde ' + x.min : 'el comienzo'}</span>
                 </li>
               ))}
             </ol>
@@ -916,7 +916,7 @@ export default function Ranking({ liga, ruta, ir }) {
             </div>
             {!angosto && personas && ver.length ? (
               <aside aria-label="Cara a cara" aria-live="polite">
-                {selF ? <CaraACara c={c} f={selF} yo={yoFila} ir={ir} carta={de(r.carta, c)} />
+                {selF || ver.find((x) => !yoFila || x.k !== yoFila.k) ? <CaraACara c={c} f={selF || ver.find((x) => !yoFila || x.k !== yoFila.k)} yo={yoFila} ir={ir} carta={de(r.carta, c)} />
                   : <div className="rk-co rk-co0"><h3>Cara a cara</h3><p>Toca a alguien de la tabla{yoFila ? ' y lo ves contra ti, número por número.' : ' y ves sus números.'}</p></div>}
               </aside>
             ) : null}

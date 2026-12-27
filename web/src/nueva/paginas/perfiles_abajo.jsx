@@ -3,13 +3,16 @@
 // que ya calculó `datosV10()` (`D`). Sin dato no hay pieza: una pestaña sin nada no tiene botón.
 import { useEffect, useMemo, useState } from 'react';
 import { Boton, Hoja } from '../piezas.jsx';
-import { limpio, num, rachaDe, siglaDe } from '../../liga.js';
+import { ksDe, limpio, num, rachaDe, siglaDe } from '../../liga.js';
 import { accion } from '../../piezas.jsx';
 import { sinB } from '../../perfil_datos.js';
 import { escenaDe } from '../../fondos.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { useCompetencias } from '../../competencias_datos.js';
 import { crewDe, useCrews } from '../../crews.js';
+import { miReaccion, useAplausos } from '../../aplausos.js';
+import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.jsx';
+import { usePase } from '../../pase.js';
 import { CaraN, Tj, aTarjeta, cl, coma, fechaL, nomEvento, plural, rangoDe, tuSu } from './perfiles_util.jsx';
 
 const DIAS_N = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
@@ -107,7 +110,7 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
           <button type="button" onClick={() => ir('crew/' + encodeURIComponent(cv.c.id))}>
             <span className="pf-zl0" style={{ background: '#17313a' }}>
               <b className="pf-gr pf-zl1">{cv.c.sigla || limpio(cv.c.nombre).charAt(0)}</b>
-              {rk.cr ? <b className="pf-gr pf-zl4">{rk.cr[1]}.º</b> : null}
+              {rk.cr && rk.cr[1] > 0 ? <b className="pf-gr pf-zl4">{rk.cr[1]}.º</b> : null}
             </span>
             <b>{limpio(cv.c.nombre)}</b>{plural((cv.c.gente || []).length, 'miembro', 'miembros')}
           </button>
@@ -142,14 +145,85 @@ function pubsDe(p) {
   return mu.filter((m) => !fuera.has(m.id));
 }
 const TIPOS = [['campeon', 'Campeón'], ['caza', 'Se busca'], ['rango', 'Rango'], ['pase', 'Pase'], ['tarjeta', 'Tarjetas']];
-const PQ = 8;
-function Publicaciones({ liga, pubs, ir }) {
+const sinD = (t) => aTarjeta(String(t || '').replace(/ (con|de) Discord/g, ''));
+
+// el pie de una publicación: felicitar, reaccionar y comentar, con lo mismo de hoy (`felicitar()` de la cañería,
+// `comentar()` de comentarios.jsx). En lo tuyo, sólo cuántos te felicitaron. Lo que se abre, se abre y se cierra ahí mismo
+function Pie({ liga, it, A, P, dc, destino }) {
+  const [modo, setModo] = useState('');
+  const [tx, setTx] = useState('');
+  const [msg, setMsg] = useState('');
+  const [va, setVa] = useState(false);
+  const id = it.id;
+  if (!id) return null;
+  const n = Number(A.cu[id] || 0);
+  const mio = !!A.mios[id];
+  const mia = miReaccion(A, id);
+  const propio = !!(liga.yo && ksDe(it).includes(liga.yo.k));
+  const hilo = delHilo(it, Date.now());
+  const mias = (P && Array.isArray(P.reacciones) && P.reacciones.length > 1) ? P.reacciones : [];
+  const err = A.err[id] && window.errorAplauso ? sinD(window.errorAplauso(A.err[id])) : '';
+  const llave = destino ? <button type="button" className="pf-zlx" onClick={destino}>La llave</button> : null;
+  const mandar = (e) => {
+    e.preventDefault();
+    if (!tx.trim() || va) return;
+    if (!dc) { accion.entrar(); return; }
+    setVa(true);
+    comentar(it, tx.trim()).then((r) => { setVa(false); if (r && r.ok) { setTx(''); setMsg(''); setModo(''); } else setMsg(sinD((r && r.msg) || 'No se pudo: prueba de nuevo.')); });
+  };
+  const comentarios = hilo.length ? hilo.slice(-2).map((c) => <p key={c.id} className="pf-zco0"><b>{autorDe(liga, c)}</b> {c.tx}</p>) : null;
+  if (propio) {
+    return (
+      <>
+        {comentarios}
+        {n || llave ? <div className="pf-zpi0">{n ? <span>{n === 1 ? 'Una persona te felicitó' : n + ' te felicitaron'}</span> : null}{llave}</div> : null}
+      </>
+    );
+  }
+  return (
+    <>
+      {comentarios}
+      {modo === 'r' ? (
+        <div className="pf-zpi0" role="group" aria-label="Reacciona">
+          {mias.map((x) => <button key={x} type="button" className="pf-zre9" aria-label={'Reaccionar con ' + x} onClick={() => { if (window.felicitar) window.felicitar(id, x); setModo(''); }}>{x}</button>)}
+          <button type="button" className="pf-zlx" onClick={() => setModo('')}>Volver</button>
+        </div>
+      ) : modo === 'c' ? (
+        <form className="pf-zpi0" onSubmit={mandar}>
+          <label className="pf-ocu" htmlFor={'pf-zk' + id}>Tu comentario</label>
+          <input id={'pf-zk' + id} maxLength={140} placeholder="Escribe algo" autoComplete="off" value={tx} onChange={(e) => setTx(e.target.value)} />
+          <button type="submit" className="pf-env2" disabled={va}>Enviar</button>
+          <button type="button" className="pf-zlx" onClick={() => { setModo(''); setMsg(''); }}>Volver</button>
+        </form>
+      ) : (
+        <div className="pf-zpi0">
+          <button type="button" className="pf-zfe" aria-pressed={mio} disabled={mio || !!A.va[id]} onClick={() => { if (!dc) accion.entrar(); else if (window.felicitar) window.felicitar(id); }}>
+            {mio ? 'Lo felicitaste' : 'Felicitar'}{n ? <b>{n}</b> : null}</button>
+          {mias.length && !mio ? <button type="button" className="pf-zlx" onClick={() => setModo('r')}>Reaccionar</button> : mia && mia !== '👏' ? <span aria-label="Tu reacción">{mia}</span> : null}
+          <button type="button" className="pf-zlx" onClick={() => (dc ? setModo('c') : accion.entrar())}>{hilo.length ? plural(hilo.length, 'comentario', 'comentarios') : 'Comentar'}</button>
+          {llave}
+        </div>
+      )}
+      {err || msg ? <p className="pf-zer9" role="status">{msg || err}</p> : null}
+    </>
+  );
+}
+
+function Publicaciones({ liga, k, pubs, dc, ir }) {
+  const movil = useAncho('(max-width:900px)');
   const [fil, setFil] = useState('');
   const [pag, setPag] = useState(0);
+  const A = useAplausos();
+  useComentarios();
+  const P = usePase(!!dc);
+  const BG = movil ? 2 : 4, PQ = movil ? 4 : 6;
   const L = pubs.filter((x) => !fil || x.it.tipo === fil);
-  const n = Math.max(1, Math.ceil(L.length / PQ));
+  const G = L.slice(0, BG);
+  const R = L.slice(BG);
+  const n = Math.max(1, Math.ceil(R.length / PQ));
   const pg = Math.min(pag, n - 1);
   const hay = TIPOS.filter(([t]) => pubs.some((x) => x.it.tipo === t));
+  const va = (v) => { const d = v[4]; return d && d.llave ? () => ir('llave/' + encodeURIComponent(d.llave)) : null; };
   return (
     <div className="pf-zpn2 pf-p-pub" role="tabpanel" aria-label="Publicaciones">
       {hay.length > 1 ? (
@@ -158,19 +232,36 @@ function Publicaciones({ liga, pubs, ir }) {
           {hay.map(([t, n2]) => <button key={t} type="button" aria-pressed={fil === t} onClick={() => { setFil(t); setPag(0); }}>{n2} {pubs.filter((x) => x.it.tipo === t).length}</button>)}
         </div>
       ) : null}
-      <div className="pf-zpb">
-        <div className="pf-zpr0">
-          {L.slice(pg * PQ, pg * PQ + PQ).map(({ it, v }) => (
-            <article key={it.id || v[1]}>
-              <small>{aTarjeta(v[0])}{v[3] ? ', ' + v[3] : ''}</small>
-              <h3>{aTarjeta(v[1])}</h3>
-            </article>
-          ))}
-          {n > 1 ? (
-            <div className="pf-zpg"><button type="button" disabled={!pg} onClick={() => setPag(pg - 1)}>Más nuevas</button>
-              <span role="status">{pg + 1} de {n}</span><button type="button" disabled={pg >= n - 1} onClick={() => setPag(pg + 1)}>Más viejas</button></div>
-          ) : null}
+      <div className={cl('pf-zpb', !R.length && 'pf-zpb1')}>
+        <div>
+          {G.map(({ it, v }) => {
+            const es = escenaDe(liga.svDe(it) || '');
+            const d = va(v);
+            const arte = <>{es ? <img className="pf-zpf" alt="" src={es} loading="lazy" /> : null}<Tj liga={liga} k={k} carta="temporada" /></>;
+            return (
+              <article key={it.id || v[1]} className="pf-zg">
+                {d ? <button type="button" className="pf-zga" onClick={d}>{arte}<u>Ver la llave</u></button> : <div className="pf-zga">{arte}</div>}
+                <div className="pf-zgt"><small>{aTarjeta(v[0])}{v[3] ? ', ' + v[3] : ''}</small><h3 className="pf-gr">{aTarjeta(v[1])}</h3>
+                  <Pie liga={liga} it={it} A={A} P={P} dc={dc} /></div>
+              </article>
+            );
+          })}
         </div>
+        {R.length ? (
+          <div className="pf-zpr0">
+            {R.slice(pg * PQ, pg * PQ + PQ).map(({ it, v }) => (
+              <article key={it.id || v[1]}>
+                <small>{aTarjeta(v[0])}{v[3] ? ', ' + v[3] : ''}</small>
+                <h3>{aTarjeta(v[1])}</h3>
+                <Pie liga={liga} it={it} A={A} P={P} dc={dc} destino={va(v)} />
+              </article>
+            ))}
+            {n > 1 ? (
+              <div className="pf-zpg"><button type="button" disabled={!pg} onClick={() => setPag(pg - 1)}>Más nuevas</button>
+                <span role="status">{pg + 1} de {n}</span><button type="button" disabled={pg >= n - 1} onClick={() => setPag(pg + 1)}>Más viejas</button></div>
+            ) : null}
+          </div>
+        ) : null}
       </div>
       <button type="button" className="pf-lk" onClick={() => ir('publicaciones')}>Ver todas las publicaciones</button>
     </div>
@@ -484,10 +575,11 @@ function Records({ liga, f, p, D, esYo }) {
   if (nmax && cuenta[nmax] > 1) xs.push([cuenta[nmax], 'Duelos ganados en una noche', emax ? nomEvento(liga, emax) : '']);
   const mayor = evs.reduce((a, b) => (b.gente > a.gente ? b : a), evs[0]);
   if (mayor.gente) xs.push([mayor.gente, tuSu(esYo, 'Raperos en tu evento más grande', 'Raperos en su evento más grande'), nomEvento(liga, mayor) + ', ' + String(mayor.pu).toLowerCase()]);
+  // lo más lejos entre 20 o más, si no es la misma noche de arriba (un texto largo aquí pisaba al de al lado)
   const grandes = evs.filter((x) => x.gente >= 20 && LEJOS.includes(x.pu));
   if (grandes.length) {
     const l = grandes.sort((a, b) => LEJOS.indexOf(b.pu) - LEJOS.indexOf(a.pu) || b.gente - a.gente)[0];
-    xs.push([l.pu, 'Lo más lejos entre 20 o más', nomEvento(liga, l) + ', ' + l.gente + ' raperos']);
+    if (l.n !== mayor.n) xs.push([l.gente, 'Raperos donde llegó más lejos', nomEvento(liga, l) + ', ' + String(l.pu).toLowerCase()]);
   }
   const rd = p && p.rd;
   if (rd && rd[1]) xs.push([rd[1], 'Duelos ganados seguidos', 'Hoy, ' + rd[0]]);
@@ -541,7 +633,7 @@ export default function Abajo({ liga, k, f, p, D, dc, esYo, ir, tab0 }) {
                 {T.map(([id, n, c]) => <button key={id} type="button" role="tab" aria-selected={id === t} tabIndex={id === t ? 0 : -1} onClick={() => setTab(id)}>{n}{c ? <> <small>{c}</small></> : null}</button>)}
               </div>
             ) : null}
-            {t === 'pub' ? <Publicaciones liga={liga} pubs={pubs} ir={ir} /> : null}
+            {t === 'pub' ? <Publicaciones liga={liga} k={k} pubs={pubs} dc={dc} ir={ir} /> : null}
             {t === 'eve' ? <Eventos liga={liga} k={k} D={D} esYo={esYo} ir={ir} /> : null}
             {t === 'vid' ? <Videos vs={vs} /> : null}
             {t === 'ins' ? <Insignias ins={ins} /> : null}

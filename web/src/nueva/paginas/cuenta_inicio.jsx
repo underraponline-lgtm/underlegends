@@ -52,9 +52,30 @@ function marcoDe(mio) {
   return TIER[n] || n;
 }
 
+// la ranura del efecto de cada tarjeta (`RANURA_FX` de web/src/puesto.js)
+const RANURA_FX = { temporada: 'carta', competitivo: 'carta-comp', servidor: 'carta-sv', pais: 'carta-pais' };
+/** Lo que llevas puesto de la Tienda: `{ ranura: nombre de la pieza }`, o `null` (la Tienda cerrada, o no se pudo) */
+function usePuestoTienda(dc) {
+  const [p, setP] = useState(null);
+  const id = dc && dc.id;
+  useEffect(() => {
+    if (!dc || typeof W.conCuenta !== 'function') return undefined;
+    let vivo = true;
+    Promise.resolve(W.conCuenta('/api/avisos/tienda', {})).then((j) => {
+      if (!vivo || !j || !j.ok || !j.cat || !j.yo) return;
+      const o = {};
+      Object.keys(j.yo.puesto || {}).forEach((r) => { const z = (j.cat.piezas || {})[j.yo.puesto[r]]; if (z && z.n) o[r] = z.n; });
+      setP(o);
+    }).catch(() => {});
+    return () => { vivo = false; };
+  }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
+  return p;
+}
+
 /** Tu tarjeta y lo que lleva puesto. Sin tarjetas todavía, qué hace falta */
 function ArmaTuTarjeta({ liga, dc, k, ir, fondo }) {
   const mio = useMio(dc);
+  const ti = usePuestoTienda(dc);
   const f = liga.persona(k);
   const tengo = CARTAS.filter(([c]) => ((f && f.c) || []).indexOf(c) >= 0 || ((dc && dc.cs) || []).indexOf(c) >= 0);
   const [carta, setCarta] = useState('temporada');
@@ -78,8 +99,10 @@ function ArmaTuTarjeta({ liga, dc, k, ir, fondo }) {
   const filas = [
     ['tag', 'TAG', tagDe(mio, cual)],
     ['marco', 'Marco', marcoDe(mio)],
-    ['efecto', 'Efecto', 'Los de la Tienda, puestos en tu tarjeta'],
+    ['efecto', 'Efecto', ti ? ti[RANURA_FX[cual]] || 'Sin efecto' : 'Los de la Tienda, puestos en tu tarjeta'],
     ['juego', 'Estilos de juego', 'Hasta tres. Salen al costado de tu tarjeta'],
+    ['tienda', 'Tu nombre', ti ? ti.nom || 'El normal' : ''],
+    ['fondo', 'Tus fondos', ti ? [ti.fp, ti.fr].filter(Boolean).join(' y ') || 'Los de siempre' : ''],
   ].filter((x) => x[2]);
   return (
     <section className="ct-pr" style={estilo} aria-labelledby="ct-t10"><div className="ct-an">
@@ -102,7 +125,7 @@ function ArmaTuTarjeta({ liga, dc, k, ir, fondo }) {
           <p className="ct-oh ct-gr">Lo que llevas puesto</p>
           <div className="ct-ol">
             {filas.map(([r, t, d]) => (
-              <button type="button" key={r} className="ct-b ct-ro" onClick={() => ir('inventario/' + cual + '/' + r)}><b>{t}</b><small>{d}</small></button>
+              <button type="button" key={r} className="ct-b ct-ro" onClick={() => ir(r === 'tienda' ? 'inventario/tienda' : 'inventario/' + cual + '/' + r)}><b>{t}</b><small>{d}</small></button>
             ))}
           </div>
           <div className="ct-gu">
@@ -190,7 +213,7 @@ function Juntando({ liga, dc, ir }) {
   if (tags != null) cajas.push([String(tags), tags === 1 ? 'TAG ganado' : 'TAGs ganados', 'Y tus marcos, fondos y títulos', 'inventario']);
   if (!cajas.length) return null;
   return (
-    <section className="ct-pt" aria-label="Lo que vas juntando"><div className="ct-an">
+    <section className="ct-pt" aria-label="Lo que vas juntando"><div className={'ct-an ct-n' + cajas.length}>
       {cajas.map(([n, t, d, a]) => (
         <button type="button" key={a} className="ct-b" onClick={() => ir(a)}><b className="ct-gr">{n}</b><strong>{t}</strong><small>{d}</small></button>
       ))}

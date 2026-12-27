@@ -45,6 +45,12 @@ const Svg = ({ d, t = 26 }) => (
 const ICO = { com: <path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v8h14v-8" />, der: <path d="M8 4l8 8-8 8" />, izq: <path d="M16 4l-8 8 8 8" /> };
 
 /** Un nombre gigante que siempre entra: hasta 13 letras en un renglón; más largo se parte en dos o tres parejos. */
+/** El nombre de un evento para leer: «(sin titulo)» es «Evento sin nombre» */
+export const sinNom = (n) => (/^\(?\s*sin\s+t[ií]tulo\s*\)?/i.test(String(n || '').trim()) || !String(n || '').trim() ? 'Evento sin nombre' : n);
+/** «carta» es de la página de hoy: aquí se dice «tarjeta» */
+export const aTarjeta = (t) => String(t || '').replace(/\bCARTA(S?)\b/g, 'TARJETA$1').replace(/\bCarta(s?)\b/g, 'Tarjeta$1').replace(/\bcarta(s?)\b/g, 'tarjeta$1');
+// con menos debutantes que esto, «cuántos vuelven» no dice nada (4 personas dan 0 % o 25 %)
+const MIN_NUEVOS = 10;
 export function Nomb({ n, como = 'h1' }) {
   const T = como;
   const P = String(n).split(' ');
@@ -227,7 +233,7 @@ function Noches({ liga, sv, D, P, ir }) {
       <button type="button" onClick={() => ir('llave/' + encodeURIComponent(e.n))}>
         <b className={'pf-gr' + (oro ? ' pf-o' : '')}>{e.gente}</b>
         {e.camp[0] ? <Persona k={liga.existe(e.camp[0]) ? e.camp[0] : ''} n={D.nombre(e.camp[0])} /> : <span className="pf-a pf-sin" aria-hidden="true">?</span>}
-        <span><strong>{e.nom}</strong>{fch(e.iso)}. {ganoTx(e)}</span>
+        <span><strong>{sinNom(e.nom)}</strong>{fch(e.iso)}. {ganoTx(e)}</span>
       </button>
     </li>
   );
@@ -238,7 +244,7 @@ function Noches({ liga, sv, D, P, ir }) {
         {ult.length > 1 ? (
           <div className="pf-fo2" role="group" aria-label={'Los últimos ' + ult.length + ' eventos'}>
             {ult.map((e, i) => [e, i]).reverse().map(([e, i]) => (
-              <button type="button" key={e.n} aria-pressed={i === sel} aria-label={e.nom + ', ' + e.gente + ' raperos'} onClick={() => setSel(i)}>
+              <button type="button" key={e.n} aria-pressed={i === sel} aria-label={sinNom(e.nom) + ', ' + e.gente + ' raperos'} onClick={() => setSel(i)}>
                 <b>{e.gente}</b><i style={{ '--h': (100 * e.gente) / mx + '%' }} />
                 {e.camp[0] ? <Persona k={liga.existe(e.camp[0]) ? e.camp[0] : ''} n={D.nombre(e.camp[0])} /> : <span className="pf-a pf-sin" aria-hidden="true">?</span>}
                 <span>{fc2(e.iso)[0]}<em> {fc2(e.iso)[1]}</em></span>
@@ -249,7 +255,7 @@ function Noches({ liga, sv, D, P, ir }) {
         <div className="pf-fd" aria-live="polite">
           <p className="pf-le">
             {f.camp.slice(0, 4).map((k) => <Persona key={k} k={liga.existe(k) ? k : ''} n={D.nombre(k)} />)}
-            <span><b className="pf-gr">{f.nom}</b>{fch(f.iso)}, {pl(f.gente, 'rapero', 'raperos')}. {ganoTx(f)}.</span>
+            <span><b className="pf-gr">{sinNom(f.nom)}</b>{fch(f.iso)}, {pl(f.gente, 'rapero', 'raperos')}. {ganoTx(f)}.</span>
           </p>
           <button type="button" className="pf-lk" onClick={() => ir('llave/' + encodeURIComponent(f.n))}>Ver la llave</button>
         </div>
@@ -264,6 +270,7 @@ function Noches({ liga, sv, D, P, ir }) {
               </>
             ) : null}
           </div>
+          {A.length > 1 ? (
           <div>
             <div className="pf-fx">
               <h3 className="pf-gr">Todos, {A.length}</h3>
@@ -283,6 +290,7 @@ function Noches({ liga, sv, D, P, ir }) {
               </div>
             ) : null}
           </div>
+          ) : null}
         </div>
       </div>
     </section>
@@ -329,7 +337,7 @@ function SuGente({ liga, sv, D, ir }) {
   const b = rival && liga.svs[rival] ? D.stats(rival) : null;
   const vs = b ? [['Puntos', a.pts, b.pts, num], ['Eventos', a.ev, b.ev, String], ['Raperos', a.gente, b.gente, String], ['Por evento', a.prom, b.prom, coma],
     ['El más lleno', a.mayor, b.mayor, String], ['Miembros', a.miembros, b.miembros, num]].filter((f) => f[1] || f[2]) : [];
-  const hay = D.deb.length >= 3;
+  const hay = D.deb.length >= MIN_NUEVOS;
   const pct = hay ? Math.round((100 * D.volvio.length) / D.deb.length) : 0;
   const pctL = D.debL.length ? Math.round((100 * D.volvioL.length) / D.debL.length) : 0;
   const lista = (xs, uno) => (
@@ -462,7 +470,7 @@ function Muro({ liga, sv, ir }) {
         <ul>{ver.map(([it, m]) => {
           const va = irMuro(ir, m[4]);
           const T = va ? 'button' : 'div';
-          return <li key={it.id || it.t}><T type={va ? 'button' : undefined} onClick={va || undefined}><p><em>{m[0]}</em> <span>{m[3]}</span></p><h3>{m[1]}</h3></T></li>;
+          return <li key={it.id || it.t}><T type={va ? 'button' : undefined} onClick={va || undefined}><p><em>{aTarjeta(m[0])}</em> <span>{m[3]}</span></p><h3>{aTarjeta(m[1])}</h3></T></li>;
         })}</ul>
       </div>
     </section>
@@ -476,7 +484,7 @@ function Records({ D }) {
   const fiel = masComun(D.gente)[0];
   const top = masComun(D.titulos)[0];
   const xs = [
-    [String(mayor.gente), 'raperos en ' + mayor.nom, fch(mayor.iso)],
+    [String(mayor.gente), 'raperos en ' + sinNom(mayor.nom), fch(mayor.iso)],
     sem && sem[1][0] > 1 ? [String(sem[1][0]), 'eventos en una semana', num(sem[1][1]) + ' participaciones, desde el lunes ' + fch(sem[0] + 'T12:00:00Z')] : null,
     D.mejorRacha > 1 ? [String(D.mejorRacha), 'días seguidos con evento', 'Su mejor racha'] : null,
     top && top[1] > 1 ? [String(top[1]), 'títulos de ' + D.nombre(top[0]), 'El que más ganó aquí'] : null,
@@ -500,13 +508,14 @@ export default function PerfilServidor({ liga, sv: sv0, ir }) {
   if (!s) return <Vacio titulo="Ese servidor no está" texto="No hay ningún servidor con esa sigla en la Liga." boton={{ texto: 'Ver los servidores', tono: 'v', onClick: () => ir('socios') }} />;
   const sigla = siglaDe(sv);
   const nombre = limpio(s.nombre || sigla);
+  const ideal = limpio((P && P.ideal && (P.ideal[sv] || P.ideal[sigla])) || s.ideal || '');
   const fondo = /^https:\/\//.test(s.banner || '') ? s.banner : ESCENAS.sv(sv);
   const gente = liga.oficiales().filter((f) => f.sv === sv)
     .sort((a, b) => (b.osv || 0) - (a.osv || 0) || (a.pos || 999) - (b.pos || 999)).slice(0, 10);
   const buscados = ((liga.d.mw || {}).b || []).filter((b) => b.sv === sv);
   const pa = D ? masComun(D.paises).slice(0, 4).map((x) => x[0]) : [];
   const tot = D ? D.evs.reduce((t, e) => t + e.gente, 0) : 0;
-  const pctV = D && D.deb.length >= 3 ? Math.round((100 * D.volvio.length) / D.deb.length) : null;
+  const pctV = D && D.deb.length >= MIN_NUEVOS ? Math.round((100 * D.volvio.length) / D.deb.length) : null;
   const x = liga.pre ? 0 : ((liga.d.mult || {}).sv || {})[sv];
   const numeros = (s.ev || s.pts || D ? [
     s.n ? [num(s.n), 'raperos que suman'] : null,
@@ -536,7 +545,7 @@ export default function PerfilServidor({ liga, sv: sv0, ir }) {
             <Nomb n={nombre} />
             {s.desc ? <p className="pf-sd">{s.desc}</p> : null}
             {/* «Ideal para…» lo escribe Dlx o el dueño del servidor: sin texto, no sale */}
-            {s.ideal ? <p className="pf-id7"><b>Ideal para</b> {s.ideal}</p> : null}
+            {ideal ? <p className="pf-id7"><b>Ideal para</b> {ideal.replace(/^ideal para\s*/i, '')}</p> : null}
             {pa.length ? <p className="pf-pai"><span>{pa.map((c) => <Ban key={c} cc={c} />)}</span>Hay gente de {yLos(pa.map(nombrePais))}{D.paises.size > pa.length ? ' y más países' : ''}</p> : null}
             <div className="pf-ac">
               {https(s.invita) ? <Boton tono="m" href={s.invita}>Entrar a {sigla}</Boton> : null}

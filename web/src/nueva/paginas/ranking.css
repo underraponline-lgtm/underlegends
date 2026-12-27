@@ -283,9 +283,11 @@
  .rk-li{border-top:4px solid var(--k)}
  .rk-tj{grid-template-columns:minmax(0,1fr)}
  .rk-tc{width:min(66vw,280px);margin:0 auto}
- .rk-tb button{padding-inline:4px;font-size:5.2vw}
+ .rk-tb button{padding-inline:2px;font-size:4.5vw}
  .rk-td li{grid-template-columns:84px minmax(0,1fr);padding:12px 6px;gap:4px 12px;align-items:start}
  .rk-t1 b{font-size:32px}
+ .rk-td li{display:block}
+ .rk-td .rk-t1{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
  .rk-esc{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px;margin-top:20px}
  .rk-esc li{height:auto!important;min-height:54px;flex-direction:row-reverse;align-items:center;justify-content:space-between;padding:6px 14px;width:var(--w)}
  .rk-esc li b{font-size:34px}

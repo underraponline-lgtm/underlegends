@@ -18,7 +18,7 @@ import { CrewReclama, enPrevia } from '../../regreso.jsx';
 import { PremiosCrew } from '../../crew_semana.jsx';
 import { useCrewDatos } from '../../crew_bandas.jsx';
 import { vigilar } from '../../ancha.js';
-import { Ban, Compartir, FilaFlechas, Nomb, Persona } from './perfiles_servidor.jsx';
+import { Ban, Compartir, FilaFlechas, Nomb, Persona, sinNom } from './perfiles_servidor.jsx';
 
 const DIA = 86400000;
 // (los cuatro de abajo, copiados de crew2.jsx y crew_bandas.jsx, que no los exportan)
@@ -135,9 +135,9 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
     const ac = masComun(D.porK)[0];
     if (ac && ac[1] > 1) recs.push([String(ac[1]), 'eventos de ' + D.nombre(ac[0]), 'El más activo de la crew']);
     const juntos = masComun(D.porN)[0];
-    if (juntos && juntos[1] > 1) { const e = D.xs.find((x) => x.n === juntos[0]); recs.push([String(juntos[1]), 'de la crew en ' + e.nom, 'Su noche con más gente, ' + fecha(e.iso)]); }
+    if (juntos && juntos[1] > 1) { const e = D.xs.find((x) => x.n === juntos[0]); recs.push([String(juntos[1]), 'de la crew en ' + sinNom(e.nom), 'Su noche con más gente, ' + fecha(e.iso)]); }
     const mx = D.xs.reduce((a, b) => (b.pts > a.pts ? b : a), D.xs[0]);
-    if (mx.pts > 0) recs.push(['+' + num(mx.pts), 'puntos en una noche', D.nombre(mx.k) + ' en ' + mx.nom]);
+    if (mx.pts > 0) recs.push(['+' + num(mx.pts), 'puntos en una noche', D.nombre(mx.k) + ' en ' + sinNom(mx.nom)]);
     const sv = masComun(D.svs)[0];
     if (sv && D.svs.size > 1) recs.push([siglaDe(sv[0]), 'donde más compite', sv[1] + ' de sus ' + D.xs.length + ' eventos']);
   }
@@ -228,7 +228,7 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
               <li key={x.n + x.k}>
                 <button type="button" onClick={() => ir('llave/' + encodeURIComponent(x.n))}>
                   <b className="pf-gr">{x.pu === 'Campeón' ? '1.º' : '2.º'}</b><Persona k={x.k} n={D.nombre(x.k)} />
-                  <span><strong>{x.nom}</strong>{D.nombre(x.k)}, {fecha(x.iso)}{x.sv ? ', ' + siglaDe(x.sv) : ''}{x.gente ? ', ' + x.gente + ' raperos' : ''}</span>
+                  <span><strong>{sinNom(x.nom)}</strong>{D.nombre(x.k)}, {fecha(x.iso)}{x.sv ? ', ' + siglaDe(x.sv) : ''}{x.gente ? ', ' + x.gente + ' raperos' : ''}</span>
                 </button>
               </li>
             ))}</ul>
