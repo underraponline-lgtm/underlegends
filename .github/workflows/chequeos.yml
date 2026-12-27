@@ -331,6 +331,7 @@ jobs:
           # 📻 la radio de la página (27/12/2026)
           node bot/radio_prueba.mjs
           python bot/radio.py --auto
+          python bot/estreno.py --auto
           python bot/tags_propios.py --auto
           # ✍️ la tabla de la pluma y las impoescritas (29/11/2026): la cola, el par, los turnos, los votos y los puntos
           node bot/escritas_prueba.mjs
