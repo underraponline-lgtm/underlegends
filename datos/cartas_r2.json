@@ -103,6 +103,10 @@
   "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/adrianex/sv-fvs.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/adrianex/temporada.webp"
  },
+ "af": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/af/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/af/sv-dra.webp"
+ },
  "afidu": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/afidu/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/afidu/sv-dra.webp",
@@ -953,6 +957,12 @@
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cinexfilo/sv-urbf.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cinexfilo/temporada.webp"
  },
+ "cjec": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/sv-dra.webp",
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/sv-ffa.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/temporada.webp"
+ },
  "colesito": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/colesito/bloq-competitivo.webp",
   "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/colesito/bloq-pais.webp",
@@ -1764,6 +1774,10 @@
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/focox/temporada.webp"
  },
  "forcegp": {
+  "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/forcegp/bloq-competitivo.webp",
+  "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/forcegp/bloq-pais.webp",
+  "competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/forcegp/competitivo.webp",
+  "pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/forcegp/pais.webp",
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/forcegp/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/forcegp/sv-acad.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/forcegp/sv-dra.webp",
@@ -2525,6 +2539,10 @@
  "kako": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kako/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kako/sv-dra.webp"
+ },
+ "kami": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kami/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kami/sv-dra.webp"
  },
  "kamui": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/kamui/servidor.webp",
@@ -4792,6 +4810,10 @@
   "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sami/sv-fvs.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sami/temporada.webp"
  },
+ "sammi": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sammi/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sammi/sv-dra.webp"
+ },
  "sando": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sando/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sando/sv-dra.webp",
@@ -5637,6 +5659,10 @@
   "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vilca/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vilca/temporada.webp"
  },
+ "villano": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/villano/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/villano/sv-dra.webp"
+ },
  "vixoverso": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vixoverso/bloq-competitivo.webp",
   "bloq-pais": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/vixoverso/bloq-pais.webp",
@@ -5993,7 +6019,8 @@
  "ziur": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ziur/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ziur/sv-dra.webp",
-  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ziur/sv-ffa.webp"
+  "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ziur/sv-ffa.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ziur/temporada.webp"
  },
  "zkalefa": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/zkalefa/servidor.webp",
