@@ -11,7 +11,7 @@ import { ranuraDe } from '../../puesto.js';
 import { refrescarPases } from '../../pase.js';
 import { sonar } from '../../sonidos.js';
 import { Boton, Cara, Hoja } from '../piezas.jsx';
-import { Arte, Precio, W, accionTienda, donde, entrar, errorTienda, esFondo, pl, precioCol, precioIt, pts, rzTexto, sePone, tiene } from './tienda_util.jsx';
+import { Arte, Precio, W, accionTienda, donde, entrar, errorTienda, esFondo, pl, precioCol, precioIt, pts, rzTexto, sePone, tiene, totalCombo } from './tienda_util.jsx';
 
 const MENSAJES = ['Sin mensaje', '¡Felicitaciones!', 'Para tu próxima batalla', 'Te lo ganaste'];
 const PROMO_SEMANA = 2500;
@@ -89,6 +89,51 @@ export function HojaComprar({ S, X, que, alCerrar, alHacer }) {
           : <><Boton tono="m" chico cargando={va} disabled={falta} onClick={comprar}>{precio > 0 ? 'Sí, comprar' : 'Sí, la quiero'}</Boton>
             <button type="button" className="td-lk" onClick={alCerrar}>Ahora no</button></>}
       </div>
+    </Hoja>
+  );
+}
+
+/**
+ * Tu combinación: todo lo que te estás probando, de una vez (`comprar-puesto`, como hoy). La lista con el precio de cada
+ * una, quitar una, el total y lo que te queda. Al comprarlas te quedan puestas.
+ */
+export function HojaCombo({ S, X, ids, abierta, alCerrar, quitar, alHacer }) {
+  const [va, setVa] = useState(false);
+  const [mal, setMal] = useState('');
+  const [hecho, setHecho] = useState(null);
+  useEffect(() => { if (!abierta) { setVa(false); setMal(''); setHecho(null); } }, [abierta]);
+  if (!abierta) return <Hoja abierta={false} alCerrar={alCerrar} />;
+  const yo = S.yo;
+  const tengo = new Set(yo.inv.map((x) => x.p));
+  const R = totalCombo(S, ids, tengo);
+  const falta = R.total > yo.saldo;
+  const comprar = async () => {
+    if (va || !ids.length) return;
+    setVa(true); setMal('');
+    const j = await accionTienda({ accion: 'comprar-puesto', piezas: ids });
+    setVa(false);
+    if (!j.ok) { setMal(errorTienda(j.error)); sonar('error'); if (alHacer) alHacer(j, false); return; }
+    sonar('compra'); refrescarPases();
+    setHecho({ n: ids.length, total: j.total != null ? j.total : R.total, saldo: j.saldo != null ? j.saldo : yo.saldo - R.total });
+    if (alHacer) alHacer(j, true);
+  };
+  return (
+    <Hoja abierta alCerrar={alCerrar} titulo={hecho ? 'Ya son tuyas' : 'Tu combinación'} className="td-hj">
+      {hecho ? <p className="td-ok">Compraste {pl(hecho.n, 'pieza')} por <b>{pts(hecho.total)}</b> y ya las llevas puestas. Te quedan <b>{pts(hecho.saldo)}</b> Puntos.</p> : (
+        <>
+          {ids.length ? <ul className="td-cl">{R.lineas.map(([id, precio]) => { const p = S.cat.piezas[id]; return (
+            <li key={id}><Arte X={X} S={S} id={id} /><div><b>{p.n}</b>{donde(p)}</div><Precio n={precio} />
+              <button type="button" className="td-lk" onClick={() => quitar(id)} aria-label={'Quitar ' + p.n}>Quitar</button></li>); })}
+            {R.rebajas.map(([n, baja]) => <li key={'c' + n} className="td-cd"><span /><div>Completas la colección {n}</div><span>−{pts(baja)}</span><span /></li>)}</ul>
+            : <p>No te estás probando nada. Toca una pieza del catálogo y se suma aquí.</p>}
+          {ids.length ? <><Precio n={R.total} className="td-hp" />
+            <p className={'td-al' + (falta ? ' td-no' : '')}>Tienes <b>{pts(yo.saldo)}</b> Puntos. {falta ? <>Te faltan <b>{pts(R.total - yo.saldo)}</b>: quita alguna.</> : <>Te quedarían <b>{pts(yo.saldo - R.total)}</b>.</>} Al comprarlas te quedan puestas.</p></> : null}
+        </>
+      )}
+      {mal ? <p className="td-mal" role="alert">{mal}</p> : null}
+      <div className="td-hb">{hecho ? <Boton tono="v" chico onClick={alCerrar}>Listo</Boton>
+        : <><Boton tono="m" chico cargando={va} disabled={falta || !ids.length} onClick={comprar}>{ids.length > 1 ? 'Sí, comprarlas' : 'Sí, comprar'}</Boton>
+          <button type="button" className="td-lk" onClick={alCerrar}>Seguir probando</button></>}</div>
     </Hoja>
   );
 }

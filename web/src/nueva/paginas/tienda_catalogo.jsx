@@ -16,7 +16,7 @@ const POR_HOJA = 12;
  * La pieza elegida, puesta en ti: qué es, dónde se ve, su rareza, lo que cuesta y lo que te quedaría.
  * `hacer(que, id)`: `'comprar'`, `'regalar'`, `'poner'`, `'quitar'`, `'deshacer'`, `'meta'`, `'entrar'`.
  */
-export function Panel({ S, X, id, hacer, ocupado, className, compacto }) {
+export function Panel({ S, X, id, hacer, ocupado, className, compacto, combo }) {
   const p = id ? S.cat.piezas[id] : null;
   if (!p) return null;
   const yo = S.yo, ahora = Date.now();
@@ -65,6 +65,12 @@ export function Panel({ S, X, id, hacer, ocupado, className, compacto }) {
           </>
         )}
       </div>
+      {combo ? (
+        <button type="button" className="td-cb" disabled={!combo.n} onClick={() => hacer('combo')}>
+          <span><b>Tu combinación:</b> {combo.n ? pl(combo.n, 'pieza') : 'toca piezas de lugares distintos y cómpralas juntas'}</span>
+          {combo.n ? <><Precio n={combo.total} /><em>Ver</em></> : null}
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -86,7 +92,7 @@ export function Celda({ S, X, id, sel, alTocar, tengo, sub }) {
 }
 
 /** «Toca y te lo pones»: las puertas, sus partes, el orden y la grilla de a doce */
-export function Catalogo({ S, X, sel, elegir, hacer, ocupado, llevan }) {
+export function Catalogo({ S, X, sel, elegir, hacer, ocupado, llevan, combo }) {
   const [lugar, setLugar] = useState('carta');
   const [parte, setParte] = useState('');
   const [orden, setOrden] = useState('u');
@@ -134,7 +140,7 @@ export function Catalogo({ S, X, sel, elegir, hacer, ocupado, llevan }) {
             </div>
           ) : null}
         </div>
-        {sel ? <Panel S={S} X={X} id={sel} hacer={hacer} ocupado={ocupado} className="td-pe" /> : null}
+        {sel ? <Panel S={S} X={X} id={sel} hacer={hacer} ocupado={ocupado} className="td-pe" combo={combo} /> : null}
       </div>
     </div></section>
   );

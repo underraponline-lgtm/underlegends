@@ -1,0 +1,71 @@
+// 🔎 QUIEN PRUEBA LA PÁGINA NUEVA ANTES DE QUE ABRA (Dlx, 27/12/2026: él, los socios, el staff y los beta testers). Una línea arriba de
+// todo, que se va al bajar: decir qué falla sin salir de donde está, y volver a la página de hoy. El día que abra para todos
+// (`NUEVA_PARA_TODOS` de web/montar.py, `__lgTodos`) no se dibuja más.
+import { Suspense, useState } from 'react';
+import { Boton, Hoja } from './piezas.jsx';
+import { Probador } from '../probador.jsx';
+import { usarCss } from '../css.js';
+import CSS from './probando.css?inline';
+
+usarCss('n-probando', CSS);
+
+const W = typeof window !== 'undefined' ? window : {};
+const ERROR = { tope: 'Ya mandaste varios hoy. Mañana puedes seguir, o cuéntalo a quien te invitó.', nueva: 'Tu cuenta es muy nueva para mandar reportes.',
+  texto: 'Escribe qué pasó. Con dos palabras alcanza.', red: 'Sin conexión. Lo que escribiste sigue aquí: toca de nuevo.' };
+
+/** A la página de hoy, en esta pestaña. Se vuelve con «Probar la nueva» o abriendo otra pestaña */
+function aLaDeHoy() {
+  try { sessionStorage.setItem('lg:nueva-no', '1'); } catch (e) { /* sin almacenamiento: `?nueva=0` */ }
+  W.__lgRecargando = true;
+  W.location.reload();
+}
+
+/** Qué falla, y dónde estaba. `donde`: la dirección, que viaja sola */
+function Falla({ donde, onListo }) {
+  const [t, setT] = useState('');
+  const [est, setEst] = useState('');
+  const mandar = () => {
+    if (t.trim().length < 3) { setEst(ERROR.texto); return; }
+    if (typeof W.conCuenta !== 'function') { setEst(ERROR.red); return; }
+    setEst('va');
+    const ancho = W.innerWidth < 760 ? 'celular' : 'computadora';
+    W.conCuenta('/api/avisos/reportar', { llave: 'pagina:' + donde, que: 'pagina', texto: t.trim() + ' [' + ancho + ']' }).then((j) => {
+      if (!j) { setEst(''); return; }
+      if (j.status === 200) { setEst('ok'); setT(''); } else setEst(ERROR[j.error] || 'No salió. Toca de nuevo en un rato.');
+    }).catch(() => setEst(ERROR.red));
+  };
+  if (est === 'ok') {
+    return (
+      <div className="pbn-f" role="status">
+        <p><b>Llegó, gracias.</b> Lo miramos hoy mismo.</p>
+        <div className="pbn-bs"><Boton chico onClick={onListo}>Seguir probando</Boton><button type="button" className="lk" onClick={() => setEst('')}>Contar otra cosa</button></div>
+      </div>
+    );
+  }
+  return (
+    <div className="pbn-f">
+      <label htmlFor="pbn-t">Qué tocaste y qué esperabas que pasara</label>
+      <textarea id="pbn-t" rows={4} maxLength={280} value={t} onChange={(e) => setT(e.target.value)} placeholder="Toqué «Anotarme» y no pasó nada" />
+      <p className="pbn-d">Ya sabemos en qué página estás: no hace falta que lo digas.</p>
+      <p className="pbn-e" role="status">{est && est !== 'va' ? est : ''}</p>
+      <Boton chico cargando={est === 'va'} onClick={mandar}>Mandarlo</Boton>
+    </div>
+  );
+}
+
+export function Probando({ dc, ruta, seccion }) {
+  const [abre, setAbre] = useState(false);
+  if (!dc || W.__lgTodos) return null;
+  const donde = ((ruta.pagina || 'lobby') + (ruta.partes[0] ? '/' + ruta.partes[0] : '')).toLowerCase().replace(/[^a-z0-9/_-]+/g, '-').slice(0, 60);
+  return (
+    <>
+      <div className="pbn" role="region" aria-label="Página de prueba">
+        <p><b>Página nueva, de prueba.</b><span> Lo que hagas aquí es de verdad: compras, comentarios y votos cuentan.</span></p>
+        <button type="button" onClick={() => setAbre(true)}>Algo falla</button>
+        <button type="button" onClick={aLaDeHoy}>Ver la de hoy</button>
+      </div>
+      <Hoja abierta={abre} alCerrar={() => setAbre(false)} titulo="¿Qué falla?">{abre ? <Falla donde={donde} onListo={() => setAbre(false)} /> : null}</Hoja>
+      <div className="nv-hoy"><Suspense fallback={null}><Probador dc={dc} pag={seccion} /></Suspense></div>
+    </>
+  );
+}

@@ -290,6 +290,8 @@ SELECTOR = """(function () {
     } catch (e) { return 'inicio'; }
   }
   var C = window.__lgCual = cual();
+  // con la página abierta para todos, la línea de «página de prueba» no va (web/src/nueva/probando.jsx)
+  window.__lgTodos = N.todos ? 1 : 0;
   // el código de la app elegida se baja ya; corre cuando la pantalla de carga entró (ver SCRIPTS)
   try {
     var l = document.createElement('link');

@@ -59,6 +59,35 @@ export function precioCol(S, col, set) {
   return { falta, suma, todas: de(j.piezas), desc: d, p: Math.round(suma * d / 100) * 100 };
 }
 export const menos = (d) => Math.round((1 - d) * 100) + ' %';
+/** Se puede sumar a tu combinación: no es tuya, se vende hoy, no es numerada ni el AKA, y si es de Premium, lo tienes */
+export function seCombina(S, id, t, tengo) {
+  const p = S.cat.piezas[id];
+  if (!p || S.anon || tengo.has(id) || p.c === 'serv' || !sePone(p)) return false;
+  const base = compraDe(S, id), b = S.cat.piezas[base];
+  if (['pronto', 'num', 'col', 'rot'].some((x) => tiene(b, x)) || (tiene(b, 'prem') && !S.yo.prem) || fueraNav(S.cat, base, t)) return false;
+  return base === id ? !tiene(p, 'inc') : true;
+}
+/**
+ * Lo que sale tu combinación: `{ lineas: [[id, precio]], rebajas: [[nombre de la colección, cuánto baja]], total }`. Si con
+ * ella completas una colección, esas piezas salen al precio de la colección, como cobra el servidor (`comprar-puesto`)
+ */
+export function totalCombo(S, ids, tengo) {
+  const c = S.cat;
+  const bases = [...new Set(ids.map((id) => compraDe(S, id)))].filter((x) => !tengo.has(x));
+  const lineas = ids.map((id) => { const b = compraDe(S, id); return [id, tengo.has(b) ? 0 : precioIt(S, b)]; });
+  let total = lineas.reduce((a, l) => a + l[1], 0);
+  const rebajas = [];
+  let sueltas = bases.slice();
+  Object.keys(c.colecciones || {}).forEach((cid) => {
+    const j = c.colecciones[cid];
+    if (!j.piezas.every((x) => tengo.has(x) || bases.indexOf(x) >= 0) || !j.piezas.some((x) => sueltas.indexOf(x) >= 0)) return;
+    const r = precioCol(S, cid, tengo);
+    const baja = r.falta.reduce((a, x) => a + precioIt(S, x), 0) - r.p;
+    if (baja > 0) { rebajas.push([j.n, baja]); total -= baja; }
+    sueltas = sueltas.filter((x) => j.piezas.indexOf(x) < 0);
+  });
+  return { lineas, rebajas, total };
+}
 /** Lo que se compra para tener `id`: su pieza si es una versión que viene con ella, y si no, ella misma */
 export const compraDe = (S, id) => { const p = S.cat.piezas[id]; return p && p.g && tiene(p, 'inc') && S.cat.piezas[p.g] ? p.g : id; };
 /** Las copias de una edición numerada que quedan a la venta (la número 1 es del campeón) */
@@ -105,7 +134,7 @@ export function arteDe(X, S, id) {
 export function Arte({ X, S, id, className }) {
   const p = S.cat.piezas[id];
   if (!X || !p) return <span className={'td-v td-v-sin' + (className ? ' ' + className : '')} aria-hidden="true" />;
-  return <span className={'td-v td-v-' + (esFondo(p.c) ? 'fondo' : p.c) + (className ? ' ' + className : '')} aria-hidden="true" dangerouslySetInnerHTML={{ __html: arteDe(X, S, id) }} />;
+  return <span className={'td-v td-v-' + (esFondo(p.c) ? 'fondo' : p.c) + (className ? ' ' + className : '')} aria-hidden="true" style={{ '--td-n': Math.max(4, [...String(X.crudo || '')].length) }} dangerouslySetInnerHTML={{ __html: arteDe(X, S, id) }} />;
 }
 /** Dentro de `ref`, una foto o una tarjeta que no carga se cambia por su respaldo (`data-ini`), como hace la Tienda de hoy */
 export function useFotosVivas(ref) {
