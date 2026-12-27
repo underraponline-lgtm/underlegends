@@ -11,7 +11,7 @@ import { Boton, Cara, Vacio, useLiga } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { ENTRADA } from './crews_lista.jsx';
 import { ArmaEscudo, textoCrew } from './crews_crear.jsx';
-import { Copia, EscudoCrew, cls, entrar, nombreCrew } from './comunidad_util.jsx';
+import { Copia, EscudoCrew, aspectoCrew, cls, enLetras, entrar, nombreCrew } from './comunidad_util.jsx';
 
 /**
  * 🃏 LA TARJETA DE CREW: el editor de quien lidera (`web/src/crewmandar.jsx`), que se baja recién al abrir la pestaña.
@@ -29,7 +29,9 @@ const USOS = [[1, 'Para 1'], [5, 'Para 5'], [10, 'Para 10'], [0, 'Hasta que se l
 const LETRAS = ['E', 'D', 'C', 'B', 'A', 'S'];
 const EVENTOS = [0, 1, 5, 10, 25];
 
-export function ManejarCrew({ liga, ir, seccion = '' }) {
+/** Con `children` va dentro de la página de la crew, como en la maqueta: «Te toca a ti» arriba, lo de siempre en el medio y
+ *  «Manejar la crew» abajo. Sin ellos es su propia pantalla (`#/crews/manejar`) */
+export function ManejarCrew({ liga, ir, seccion = '', children }) {
   const { todas, mia, miaNo, miaFallo } = useCrews();
   const P = usePerfilesLiga();
   const [tab, setTab] = useState(seccion || 'inv');
@@ -76,7 +78,7 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
   const pendientes = [
     pedidos.length ? [pedidos.length === 1 ? 'Alguien quiere entrar' : pedidos.length + ' quieren entrar', 'Dile que sí o que no.', 'Ver ' + (pedidos.length === 1 ? 'el pedido' : 'los pedidos'), 'ped']
       : ['No hay pedidos', 'Cuando llegue uno, sale aquí.', 'Ver pedidos', 'ped'],
-    [(gente.length === 1 ? 'Es una' : 'Son ' + gente.length) + ', entran ' + max, 'Mientras más compiten, más fácil abren el cofre.', 'Invitar', 'inv'],
+    [(gente.length === 1 ? 'Es una' : 'Son ' + enLetras(gente.length)) + ', entran ' + enLetras(max), 'Mientras más compiten, más fácil abren el cofre.', 'Invitar', 'inv'],
     ({ abierta: ['Está abierta', 'Cualquiera entra al momento.'], pedido: ['Se entra con pedido', 'Si la abres, entran al momento y no esperan.'],
       invitacion: ['Sólo entran invitados', 'Si la abres, te encuentran los que buscan crew.'] }[c.entrada] || ['Cómo se entra', '']).concat('Cambiarlo', 'ent'),
   ].filter((p) => lider || p[3] !== 'ent');
@@ -211,11 +213,11 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
   }
   return (
     <>
-      <nav className="vol" aria-label="Dónde estás"><div className="an">
+      {children ? null : <><nav className="vol" aria-label="Dónde estás"><div className="an">
         <a className="gr" href="#/crews" onClick={(e) => { e.preventDefault(); ir('crews'); }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>Crews</a>
         <b className="gr">{nombreCrew(c)}</b>
       </div></nav>
-      <section className="cm-c1" style={{ '--f': '#0b0b0d' }}><div className="an cm-cg">
+      <section className={cls('cm-c1', aspectoCrew(c, x.logo).clara && 'cl')} style={{ '--f': aspectoCrew(c, x.logo).f }}><div className="an cm-cg">
         <div className="cm-ce"><EscudoCrew logo={x.logo} nombre={c.nombre} sigla={c.sigla} /></div>
         <div className="cm-ci2">
           <span className="cm-et am">{lider ? 'Eres quien lidera' : 'Eres colíder'}</span>
@@ -223,11 +225,12 @@ export function ManejarCrew({ liga, ir, seccion = '' }) {
           <p>{c.desc ? '«' + c.desc + '»' : 'Todavía no escribieron su lema.'}</p>
           <div className="cm-bo"><Boton onClick={() => ir('crew/' + encodeURIComponent(c.id))}>Ver mi crew</Boton></div>
         </div>
-      </div></section>
+      </div></section></>}
       <section className="cm-m cm-co" aria-labelledby="cmu0"><div className="an">
         <h2 className="gr" id="cmu0">Te toca a ti</h2>
         <ul className="cm-cj">{pendientes.map((p) => <li key={p[3]}><b className="gr">{p[0]}</b><p>{p[1]}</p><Boton tono="n" chico onClick={() => ve(p[3])}>{p[2]}</Boton></li>)}</ul>
       </div></section>
+      {children}
       <section className="cm-g" id="cmma" aria-labelledby="cmu3"><div className="an">
         <h2 className="gr" id="cmu3" style={{ marginBottom: 24 }}>Manejar la crew</h2>
         <div className="cm-aj">

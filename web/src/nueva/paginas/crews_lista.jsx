@@ -3,10 +3,10 @@
 // de cada categoría, del ciclo). El botón de entrar hace lo mismo que `Unirme` de `web/src/crewspagina.jsx`, que no está
 // exportado: la regla es del servidor, aquí sólo se elige qué botón toca.
 import { useMemo, useState } from 'react';
-import { num } from '../../liga.js';
+import { limpio, num } from '../../liga.js';
 import { accionCrew, errorCrew } from '../../crews.js';
 import { Boton, Cara } from '../piezas.jsx';
-import { Baldosa, EscudoCrew, entrar, llano, nombreCrew } from './comunidad_util.jsx';
+import { Baldosa, EscudoCrew, aspectoCrew, enLetras, entrar, llano, nombreCrew, portadaCrew } from './comunidad_util.jsx';
 
 export const ENTRADA = { abierta: ['Abierta', 'Entras al momento'], pedido: ['Con pedido', 'Le escribes al líder y te dice que sí o que no'],
   invitacion: ['Con invitación', 'Alguien de adentro te tiene que invitar'] };
@@ -22,12 +22,13 @@ export function vaDe(T, x) {
 const pasada = (T, x) => Number((((T && T.crews) || {})[x.c.id] || [])[4] || 0);
 const enlaceTexto = (e) => String(e || '').replace(/Discord Rap Español/g, 'DRA').replace(/\blinks?\b/g, (m) => (m === 'links' ? 'enlaces' : 'enlace')).replace(/con Discord/g, 'con tu cuenta').replace(/por Discord/g, 'por mensaje');
 
-/** Entrar a una crew: el botón que toca según cómo se entra y en qué estás tú */
-export function Entra({ x, mia, dc, ir }) {
+/** Entrar a una crew: el botón que toca según cómo se entra y en qué estás tú. `adentro`: ya estás en su página, así que
+ *  «Verla por dentro» no va */
+export function Entra({ x, mia, dc, ir, adentro = false }) {
   const [va, setVa] = useState(false);
   const [msg, setMsg] = useState('');
   const c = x.c;
-  const ver = <button type="button" className="lk" onClick={() => ir('crew/' + encodeURIComponent(c.id))}>Verla por dentro</button>;
+  const ver = adentro ? null : <button type="button" className="lk" onClick={() => ir('crew/' + encodeURIComponent(c.id))}>Verla por dentro</button>;
   if (x.mia) return <Boton onClick={() => ir('crew/' + encodeURIComponent(c.id))}>Ver mi crew</Boton>;
   if (!dc) return <><Boton onClick={() => entrar()}>Entrar con mi cuenta</Boton>{ver}</>;
   if (!mia) return ver;
@@ -38,15 +39,16 @@ export function Entra({ x, mia, dc, ir }) {
     accionCrew(cuerpo).then((j) => { setVa(false); if (j && j.ok) setMsg(ok); else if (j) setMsg(enlaceTexto(errorCrew(j))); })
       .catch(() => { setVa(false); setMsg('No pude. Prueba de nuevo en un rato.'); });
   };
+  const lid = ((c.gente || []).find((g) => g[1] === 'lider') || [])[0], jefe = lid ? x.filas.find((f) => f.k === lid) : null;
   const pedi = (mia.ped || []).some((p) => p.crew === c.id);
   let b;
   if (x.invitado) {
-    b = <Boton cargando={va} disabled={!!(mia.crew && mia.rol === 'lider')} onClick={() => hacer({ accion: 'responder', crew: c.id, si: true }, 'Ya estás adentro.')}>{mia.crew ? 'Aceptar y cambiarme' : 'Aceptar la invitación'}</Boton>;
+    b = <Boton cargando={va} disabled={!!(mia.crew && mia.rol === 'lider')} onClick={() => hacer({ accion: 'responder', crew: c.id, si: true }, 'Ya estás adentro.')}>{mia.crew ? 'Cambiarme' : 'Unirme'}</Boton>;
   } else if (mia.crew) b = <p className="q">Ya estás en {nombreCrew(mia.crew)}. Para cambiarte, sales y esperas 7 días.</p>;
   else if (pedi) b = <><p className="q"><b>Pedido enviado.</b> Si nadie contesta en 7 días, se vence solo.</p><button type="button" className="lk" disabled={va} onClick={() => hacer({ accion: 'cancelar_pedido', crew: c.id }, 'Pedido cancelado.')}>Cancelar</button></>;
   else if (mia.espera_ms > 0) b = <p className="q">Saliste de una crew hace poco: puedes entrar a otra en {Math.max(1, Math.ceil(mia.espera_ms / 86400000))} {Math.ceil(mia.espera_ms / 86400000) === 1 ? 'día' : 'días'}.</p>;
   else if (x.llena) b = <p className="q">Está llena: son {x.max} como máximo.</p>;
-  else if (c.entrada === 'invitacion') b = <p className="q">Aquí sólo se entra si te invitan.</p>;
+  else if (c.entrada === 'invitacion') b = <p className="q">Aquí sólo se entra si te invitan.{jefe && jefe.n ? ' Pídeselo a ' + jefe.n + '.' : ''}</p>;
   else if (x.falta.length) b = <p className="q">Pide {x.falta.join(' y ')}: todavía no llegas.</p>;
   else b = <Boton cargando={va} onClick={() => hacer({ accion: 'pedir', crew: c.id }, c.entrada === 'abierta' ? 'Ya estás adentro. Te esperan esta semana.' : 'Pedido enviado: te avisamos cuando te acepten.')}>{c.entrada === 'abierta' ? 'Unirme' : 'Pedir entrar'}</Boton>;
   return <>{msg ? <p className="q" role="status"><b>{msg}</b></p> : b}{ver}</>;
@@ -64,10 +66,10 @@ export function Semana({ xs, T, ir, cierre }) {
   const vistas = Object.keys(VISTAS).filter((k) => k !== 'pas' || xs.some((x) => pasada(T, x) > 0));
   return (
     <section className="cm-b" aria-labelledby="cmc2"><div className="an">
-      <div className="cm-t"><h2 className="gr" id="cmc2">La semana</h2><p>{cierre ? 'Cierra en ' + cierre + '. ' : ''}«Sube» y «Baja» dicen qué pasaría si cerrara ahora.</p></div>
+      <div className="cm-t"><h2 className="gr" id="cmc2">La semana</h2><p>{cierre ? 'Cierra ' + cierre + '. ' : ''}«Sube» y «Baja» dicen qué pasaría si cerrara ahora.</p></div>
       <div className="cm-tt">
         <div className="cm-ch" role="group" aria-label="Qué tabla quieres ver">{vistas.map((k) => <button key={k} type="button" aria-pressed={k === v} onClick={() => setV(k)}>{VISTAS[k][0]}</button>)}</div>
-        {L.length > 7 ? <button type="button" className="lk" onClick={() => setTodas(!todas)}>{todas ? 'Ver sólo las primeras' : 'Ver las ' + L.length}</button> : null}
+        {L.length > 7 ? <button type="button" className="lk" onClick={() => setTodas(!todas)}>{todas ? 'Ver sólo las primeras' : 'Ver las ' + enLetras(L.length)}</button> : null}
       </div>
       <ol className="cm-tb">
         {L.slice(0, todas ? L.length : 7).map((x, i) => {
@@ -101,7 +103,8 @@ export function Elige({ liga, xs, T, mia, dc, ir, titulo, alFundar }) {
   const L = useMemo(() => xs.filter((x) => (!fil || x.c.entrada === fil)
     && (!nq || llano(x.c.nombre + ' ' + (x.c.sigla || '') + ' ' + x.filas.map((f) => f.n).join(' ')).includes(nq)))
     .sort((a, b) => b.reco - a.reco || b.pts - a.pts), [xs, fil, nq]);
-  const x = L.find((o) => o.c.id === sel) || L.find((o) => !o.mia) || L[0] || null;
+  const x = L.find((o) => o.c.id === sel) || L.find((o) => o.mia) || L[0] || null;
+  const as = x ? aspectoCrew(x.c, x.logo) : {};
   const puesto = x && x.semPts ? xs.slice().sort((a, b) => b.semPts - a.semPts || b.pts - a.pts).indexOf(x) + 1 : 0;
   const orden = x ? x.ks.slice().sort((a, b) => ((x.c.reps || []).includes(b) ? 1 : 0) - ((x.c.reps || []).includes(a) ? 1 : 0)) : [];
   return (
@@ -114,8 +117,8 @@ export function Elige({ liga, xs, T, mia, dc, ir, titulo, alFundar }) {
       <div className="cm-pa2">
         {x ? (
           <div className="cm-fc">
-            <div className="es"><EscudoCrew logo={x.logo} nombre={x.c.nombre} sigla={x.c.sigla} /></div>
-            <div className="ar"><h3 className="gr">{nombreCrew(x.c)} {x.c.sigla ? <small>{x.c.sigla}</small> : null}</h3>{x.c.desc ? <p>«{x.c.desc}»</p> : null}</div>
+            <div className={as.ficha ? 'es re' : 'es'} style={{ '--f': as.ficha || as.f, ...portadaCrew(liga, as) }}><EscudoCrew logo={x.logo} nombre={x.c.nombre} sigla={x.c.sigla} /></div>
+            <div className="ar"><h3 className="gr">{nombreCrew(x.c)} {x.c.sigla ? <small>{x.c.sigla}</small> : null}</h3>{limpio(x.c.desc) ? <p>«{limpio(x.c.desc)}»</p> : null}</div>
             <dl className="nu">
               {[[puesto ? '#' + puesto : '0', 'esta semana'], [num(x.pts), 'temporada'], T ? [T.nombres[x.tier], 'categoría'] : null].filter(Boolean)
                 .map((d) => <div key={d[1]}><dd className="gr">{d[0]}</dd><dt>{d[1]}</dt></div>)}
@@ -143,9 +146,10 @@ export function Elige({ liga, xs, T, mia, dc, ir, titulo, alFundar }) {
 
 /** Las categorías: qué hace falta para subir a cada una y cuáles están ahí */
 export function Categorias({ xs, T, mia }) {
-  const [sel, setSel] = useState(mia ? mia.tier : 0);
+  const [sel, setSel] = useState(-1);
   if (!T || !(T.nombres || []).length) return null;
-  const i = Math.min(sel, T.nombres.length - 1), ult = T.nombres.length - 1;
+  // de entrada, la de tu crew: lo tuyo llega después de dibujar, por eso no es el valor inicial
+  const i = Math.min(sel < 0 ? (mia ? mia.tier : 0) : sel, T.nombres.length - 1), ult = T.nombres.length - 1;
   const en = (j) => xs.filter((x) => x.tier === j && x.ks.length);
   const L = en(i);
   const jj = (T.juegan || [])[i + 1] || 0;

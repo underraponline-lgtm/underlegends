@@ -6,7 +6,7 @@
 import { useState } from 'react';
 import { num } from '../../liga.js';
 import { accionCrew, crewsAbiertas, errorCrew } from '../../crews.js';
-import { COLORES, Escudo, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, codigoEscudo, delNombre, piezasHoy, sugerirSigla } from '../../escudo.jsx';
+import { COLORES, Escudo, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, codigoEscudo, piezasHoy, sugerirSigla } from '../../escudo.jsx';
 import { Boton } from '../piezas.jsx';
 import { ENTRADA } from './crews_lista.jsx';
 import { cls, entrar, nombreCrew } from './comunidad_util.jsx';
@@ -18,6 +18,8 @@ const piezas = () => {
   return { forma: ['Forma', h.forma, NOMBRE_FORMA], simb: ['Dibujo', h.simb, NOMBRE_SIMBOLO], div: ['División', h.div, NOMBRE_DIVISION],
     a: ['Color de fondo', COLORES], b: ['Color del dibujo', COLORES], c: ['Tercer color', COLORES], borde: ['Borde', h.borde, NOMBRE_BORDE] };
 };
+// el escudo con el que arranca el editor (el de la maqueta): la corona blanca sobre magenta
+const DE_ENTRADA = { forma: 'escudo', simb: 'corona', div: 'liso', a: 'e41373', b: 'f6f6f6', c: 'f2b705', borde: 'fino', sigla: '' };
 const azar = (xs) => xs[Math.floor(Math.random() * xs.length)];
 export const textoCrew = (e) => String(e || '').replace(/Discord Rap Español/g, 'DRA').replace(/\blinks\b/g, 'enlaces').replace(/\blink\b/g, 'enlace').replace(/con Discord/g, 'con tu cuenta').replace(/por Discord/g, 'por mensaje');
 
@@ -59,7 +61,7 @@ export function Fundar({ mia, dc, precio, ir, abierto, setAbierto }) {
   const [msg, setMsg] = useState('');
   const [nacio, setNacio] = useState('');
   const enCrew = !!(mia && mia.crew);
-  const e = esc || delNombre(nombre.trim() || 'crew');
+  const e = esc || DE_ENTRADA;
   const sg = sigla || sugerirSigla(nombre);
   const cuesta = (mia && mia.precio != null ? mia.precio : precio);
   const saldo = mia && typeof mia.saldo === 'number' ? mia.saldo : null;
