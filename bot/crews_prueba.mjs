@@ -383,9 +383,11 @@ if (!DatabaseSync) {
   const pubE = () => CW.crewsPublico(o).crews.find((c) => c.id === 'Con Escudo') || {};
   ok(ce.ok && ce.logo === 'ok' && pubE().logo === ES && !CW.crewLogosDueno(o).vistos.some((x) => x.id === 'Con Escudo')
     && !CW.crewLogosDueno(o).pend.some((x) => x.id === 'Con Escudo'), 'el escudo armado es el logo, sin revisión');
-  ok(CW.validarCrew({ accion: 'crear', escudo: 'esc:escudo.micro.123456.f6f6f6' }).error === 'escudo'
+  // 🎨 desde el 26/12/2026 el color es libre (Dlx: «qué colores»), mientras el símbolo se distinga del fondo
+  ok(CW.validarCrew({ accion: 'logo', escudo: 'esc:escudo.micro.123456.f6f6f6' }).escudo && CW.validarCrew({ accion: 'logo', escudo: 'esc:escudo.micro.123456.133556' }).error === 'escudo'
+    && CW.validarCrew({ accion: 'logo', escudo: 'esc:escudo.micro.rojo.f6f6f6' }).error === 'escudo'
     && CW.validarCrew({ accion: 'logo', escudo: 'esc:escudo.micro.e41373.e41373' }).error === 'escudo'
-    && CW.validarCrew({ accion: 'logo', escudo: 'https://x' }).error === 'escudo', 'el escudo sólo con piezas y colores del catálogo');
+    && CW.validarCrew({ accion: 'logo', escudo: 'https://x' }).error === 'escudo', 'el escudo, sólo con piezas del catálogo y colores que se distingan');
   const ES2 = 'esc:rombo.puno.0e0e10.f2b705';
   const le = yo(950, 'esca', { accion: 'logo', escudo: ES2, inicial: 9000 });
   ok(le.ok && pubE().logo === ES2 && !(le.viejos || []).some((u) => /^https:/.test(u)), 'cambiar al escudo: se ve ya');

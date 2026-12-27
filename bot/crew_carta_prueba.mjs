@@ -1,0 +1,115 @@
+// 🃏 La prueba de la tarjeta de crew: lo puro (bot/crew_carta.js) siempre, y el camino entero —borrador, revisión, aprobar,
+// bajar de tier— sobre el objeto de verdad cuando hay `node:sqlite`. node bot/crew_carta_prueba.mjs
+import * as C from './crew_carta.js';
+import * as CW from './crews.js';
+
+let mal = 0, bien = 0;
+const ok = (c, t) => { if (c) bien += 1; else { mal += 1; console.log('  🔴 ' + t); } };
+const copia = (x) => JSON.parse(JSON.stringify(x));
+const TODO = { t: 6, u: 99 };
+
+// ── las plantillas y el azar: lo que se ofrece tiene que valer ──
+const plan = Object.keys(C.PLANTILLAS), pal = Object.keys(C.PALETAS);
+ok(plan.every((p) => pal.every((q) => { const c = C.desdePlantilla(p, q); c.frase = 'Rimas que pesan'; return C.cartaValida(c).carta && !C.cerradas(c, { t: 4, u: 0 }).filter(([l]) => l !== 'silueta').length; })),
+  'cada plantilla con cada paleta vale, y no trae nada cerrado para quien recién llega a Diamante');
+ok(plan.every((p) => C.abierto('silueta', C.PLANTILLAS[p].silueta, { t: 4, u: 0 })), 'ni una silueta cerrada');
+let s = 7; const azar = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+let azarMal = 0;
+for (let i = 0; i < 500; i++) { const m = { t: 4 + (i % 3), u: i % 14 }; const c = C.alAzar(m, azar); if (!C.cartaValida(c).carta || C.cerradas(c, m).length) azarMal += 1; }
+ok(!azarMal, 'quinientas al azar: todas valen y ninguna usa algo que la crew no abrió (' + azarMal + ' mal)');
+
+// ── la validación ──
+const base = C.desdePlantilla('clasica', 'liga');
+const cambia = (f) => { const c = copia(base); f(c); return C.cartaValida(c); };
+ok(JSON.stringify(C.cartaValida(Object.assign(copia(base), { malo: '<script>', quien: 1 })).carta) === JSON.stringify(C.cartaValida(base).carta), 'lo que venga de más se pierde');
+ok(cambia((c) => { c.silueta = 'constructor'; }).error && cambia((c) => { c.efecto = '__proto__'; }).error && cambia((c) => { c.a = 'red'; }).error === 'color'
+  && cambia((c) => { c.piezas.logo.x = 1.5; }).error && cambia((c) => { c.piezas.logo.t = 'toString'; }).error && cambia((c) => { c.cifras.cuales = ['puntos', 'puntos']; }).error
+  && cambia((c) => { c.piezas = null; }).error && C.cartaValida(null).error && C.cartaValida([]).error && cambia((c) => { c.fuerza = 9; }).error, 'lo que no está en el catálogo no pasa');
+ok(cambia((c) => { delete c.piezas.nombre; }).error === 'falta_pieza' && cambia((c) => { delete c.piezas.logo; }).error === 'falta_pieza', 'el logo y el nombre van siempre');
+ok(cambia((c) => { c.piezas.nombre.y = 5; }).error === 'mal_puesta' && cambia((c) => { c.piezas.logo.x = 9; }).cual === 'afuera', 'ni encimadas ni afuera');
+ok(cambia((c) => { c.silueta = 'pico'; }).cual === 'corta' && !C.problemas(base).length, 'lo que la silueta corta no vale');
+ok(cambia((c) => { c.texto = '202024'; }).error === 'no_se_lee' && cambia((c) => { c.fondo = 'partido'; c.b = 'f6f6f6'; }).error === 'no_se_lee' && cambia((c) => { c.fondo = 'liso'; c.b = 'f6f6f6'; }).carta,
+  'la letra se lee en los dos fondos, si se ven los dos');
+ok(C.fraseCarta('Entra a discord.gg/abc') === null && C.fraseCarta('mira algo.com ya') === null && C.fraseCarta('hola @everyone') === null && C.fraseCarta('x'.repeat(61)) === null
+  && C.fraseCarta('  Del barrio   pa’l mundo ') === 'Del barrio pa’l mundo' && C.fraseCarta('') === '', 'la frase, sin links ni menciones');
+ok(cambia((c) => { c.cifras = { cuales: ['puntos', 'gente', 'dias', 'letra', 'eventos'], forma: 'fila' }; }).error === 'cifras_fila', 'en una fila, hasta cuatro cifras');
+
+// ── mover, poner y sacar ──
+let c1 = C.sacar(base, 'gente');
+ok(!c1.piezas.gente && C.sacar(c1, 'logo') === c1 && base.piezas.gente, 'sacar una pieza; el logo no se saca, y la de antes no cambia (deshacer)');
+c1 = C.poner(c1, 'sigla', 'c');
+ok(c1 && !C.problemas(c1).length, 'poner una pieza le busca lugar solo');
+ok(C.poner(base, 'puesto', 'g') === null, 'si no entra en ningún lado, lo dice');
+c1 = C.poner(base, 'logo', 'fondo');
+ok(c1.piezas.logo.x === 0 && C.cartaValida(c1).carta && C.mover(c1, 'logo', 5, 5) === c1, 'el logo de fondo va detrás de todo y no choca');
+ok(C.ponerCifras(base, ['puntos', 'gente', 'dias', 'letra', 'eventos'], 'fila') === null && C.cartaValida(C.ponerCifras(C.sacar(base, 'gente'), ['puntos', 'gente', 'dias', 'letra', 'eventos', 'podios'], 'fila') || C.ponerCifras(C.sacar(base, 'gente'), ['puntos'], 'fila')).carta
+  && !C.ponerCifras(base, [], 'fila').piezas.cifras, 'cambiar las cifras las vuelve a acomodar');
+
+// ── lo que se gana ──
+const listas = { silueta: C.SILUETAS, fondo: C.FONDOS, textura: C.TEXTURAS_CARTA, marco: C.MARCOS, letra: C.LETRAS, efecto: C.EFECTOS };
+ok(Object.entries(C.ABRE).every(([l, g]) => Object.entries(g).every(([k, p]) => listas[l][k] && (p.t || p.u) && !(p.t < C.TIER_CARTA))) && C.QUE_LISTAS.every((l) => C.opciones(l, TODO).every((x) => x.abierta && x.nombre)),
+  'todo lo que se gana existe, tiene nombre y se puede abrir');
+ok(C.leFalta('efecto', 'llamas', { t: 4, u: 11 }) === '1 semana unida más' && C.leFalta('marco', 'fuego', { t: 4, u: 0 }) === 'llegar a Leyenda' && C.leFalta('efecto', 'brillo', { t: 4, u: 2 }) === '', 'lo que falta, en palabras');
+ok(C.proximo({ t: 4, u: 0 }).faltan === 2 && C.proximo({ t: 6, u: 50 }) === null, 'lo próximo que se abre');
+const deMaestro = Object.assign(copia(base), { efecto: 'aura', marco: 'metal' });
+ok(C.comoSeVe(deMaestro, { t: 4, u: 0 }).efecto === 'ninguno' && C.comoSeVe(deMaestro, { t: 4 }).marco === 'fino' && C.comoSeVe(deMaestro, { t: 5 }).efecto === 'aura' && deMaestro.efecto === 'aura',
+  'al bajar de Maestro se apaga lo de Maestro, y al volver vuelve');
+
+// ── sobre el objeto ──
+let DatabaseSync = null;
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+if (!DatabaseSync) console.log('  ⓘ sin node:sqlite (Node ' + process.version + '): el camino entero no se prueba');
+else {
+  const db = new DatabaseSync(':memory:');
+  const sql = { exec(q, ...ps) { const st = db.prepare(String(q).trim()); if (/^\s*(SELECT|WITH)/i.test(q)) { const r = st.all(...ps); return { toArray: () => r }; } st.run(...ps); return { toArray: () => [] }; } };
+  const campana = [];
+  const o = { sql, state: { storage: { transactionSync: (f) => f() } }, ajustes: () => ({}), leer: () => null, cuentaCambio: () => true, saldo: () => 9000,
+    aBandeja: (quien, clave, tipo, titulo, cuerpo) => campana.push({ quien, titulo, cuerpo }) };
+  db.exec('CREATE TABLE tienda (id TEXT PRIMARY KEY, ref INTEGER, quien TEXT, monto INTEGER, t INTEGER)');
+  db.exec('CREATE TABLE servidor (quien TEXT, temporada TEXT, sv TEXT, de TEXT, t INTEGER, fijo INTEGER)');
+  db.exec('CREATE TABLE sigue (quien TEXT, a TEXT, t INTEGER, de TEXT)');
+  db.exec('CREATE TABLE persona (k TEXT PRIMARY KEY, v TEXT NOT NULL, t INTEGER NOT NULL)');
+  CW.crewTablas(sql); CW.crewTablas(sql);
+  const id = (n) => String(7000000000 + n);
+  const yo = (n, k, x) => CW.crewAccion(o, Object.assign({ quien: id(n), de: k, inicial: 9000, desde: 0 }, x.carta ? CW.validarCrew(x) : x));
+  const pub = () => CW.crewsPublico(o).crews.find((c) => c.id === 'Los del Barrio');
+  const tiers = (m, extra) => CW.crewTiersAvisar(o, Object.assign({ sem: '2026-12-21', nombres: [], cambios: [], meritos: m }, extra));
+  const nueva = { accion: 'crear', nombre: 'Los del Barrio', sigla: 'LDB', desc: 'La crew de la prueba', entrada: 'abierta' };
+  ok(yo(1, 'ana', Object.assign({ escudo: 'esc:escudo.micro.e41373.f6f6f6~o-corona' }, nueva)).error === 'adorno', 'una crew nueva no nace con adornos ganados');
+  ok(yo(1, 'ana', Object.assign({ escudo: 'esc:chapa.micro.0e0e10.f2b705~t-puntos,o-cinta' }, nueva)).ok && pub().logo === 'esc:chapa.micro.0e0e10.f2b705.LDB~t-puntos,o-cinta', 'nace con textura y su sigla en la cinta');
+  ok(yo(1, 'ana', { accion: 'nombre', nombre: 'Los del Barrio', sigla: 'DLB' }).ok && pub().logo.includes('.DLB~'), 'si cambia la sigla, cambia la de la cinta');
+  db.prepare("INSERT INTO crew_miembros (k, crew, rol, quien, desde) VALUES ('bea', 'Los del Barrio', 'colider', ?, 1)").run(id(2));
+  ok(yo(2, 'bea', { accion: 'carta_guardar', carta: base }).error === 'rol', 'sólo el Líder la diseña');
+  const lujo = Object.assign(copia(base), { efecto: 'brillo' });
+  const g = yo(1, 'ana', { accion: 'carta_guardar', carta: lujo });
+  ok(g.ok && g.cerradas.length === 1 && CW.crewMia(o, { quien: id(1), de: 'ana' }).carta.borrador.efecto === 'brillo' && !pub().carta, 'el borrador se guarda desde Bronce, con cosas cerradas, y no lo ve nadie más');
+  ok(CW.crewMia(o, { quien: id(2), de: 'bea' }).carta === undefined, 'ni el Colíder ve el borrador');
+  ok(yo(1, 'ana', { accion: 'carta_enviar' }).error === 'carta_tier', 'antes de Diamante no se manda');
+  ok(tiers({ 'Los del Barrio': [4, 4, 1], 'No Existe': [6, 6, 9], X: ['6', 1, 1] }).meritos === 1 && pub().mer.join() === '4,1', 'los méritos los manda el ciclo, sólo de crews que existen');
+  ok(yo(1, 'ana', { accion: 'carta_enviar' }).error === 'carta_cerrada', 'con algo cerrado no se manda');
+  tiers({ 'Los del Barrio': [4, 4, 2] });
+  ok(yo(1, 'ana', { accion: 'carta_enviar' }).espera && !pub().carta, 'con dos semanas unidas, sí: queda esperando y todavía no se ve');
+  const enviada = CW.crewCartasDueno(o)[0];
+  ok(enviada && enviada.carta.efecto === 'brillo' && !JSON.stringify(enviada).includes('70000000'), 'llega al Dashboard, sin ningún Discord ID');
+  ok(CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', v: enviada.v - 1, si: true }).error === 'cambio', 'no se aprueba una que nadie vio');
+  ok(CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', v: enviada.v }).error === 'motivo', 'para pedir un arreglo hay que decir cuál');
+  ok(CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', v: enviada.v, motivo: 'Cambia la frase' }).ok && CW.crewMia(o, { quien: id(1), de: 'ana' }).carta.motivo === 'Cambia la frase'
+    && CW.crewMia(o, { quien: id(1), de: 'ana' }).carta.borrador, 'el arreglo pedido le llega al Líder, con su borrador intacto');
+  ok(yo(1, 'ana', { accion: 'carta_enviar' }).ok && yo(1, 'ana', { accion: 'carta_retirar' }).ok && !CW.crewCartasDueno(o).length && yo(1, 'ana', { accion: 'carta_enviar' }).ok, 'se puede retirar y volver a mandar: un arreglo no gasta el cambio');
+  campana.length = 0;
+  ok(CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', v: CW.crewCartasDueno(o)[0].v, si: true }).ok && pub().carta.efecto === 'brillo' && campana.length === 2, 'aprobada: se ve, y se entera toda la crew');
+  ok(yo(1, 'ana', { accion: 'carta_enviar', carta: base }).error === 'carta_espera', 'cambiarla, una vez cada 30 días');
+  db.exec('UPDATE crews SET carta_t = carta_t - ' + (C.CAMBIO_MS + 1));
+  ok(yo(1, 'ana', { accion: 'carta_enviar', carta: lujo }).error === 'carta_igual' && yo(1, 'ana', { accion: 'carta_enviar', carta: base }).ok && pub().carta.efecto === 'brillo', 'pasados los 30, sí; mientras se revisa se sigue viendo la de antes');
+  tiers({ 'Los del Barrio': [3, 4, 2] });
+  ok(!pub().carta && db.prepare("SELECT carta FROM crews").get().carta, 'si baja de Diamante se esconde, no se borra');
+  tiers({ 'Los del Barrio': [4, 4, 2] });
+  ok(pub().carta, 'y al volver, vuelve');
+  ok(yo(1, 'ana', { accion: 'logo', escudo: 'esc:escudo.micro.e41373.f6f6f6~o-corona' }).ok && yo(1, 'ana', { accion: 'logo', escudo: 'esc:escudo.micro.e41373.f6f6f6~o-llamas' }).error === 'adorno', 'la corona se gana en Diamante; las llamas, con cuatro semanas unidas');
+  tiers({ 'Los del Barrio': [1, 4, 2] });
+  ok(yo(1, 'ana', { accion: 'logo', escudo: 'esc:rombo.micro.e41373.f6f6f6~o-corona' }).ok, 'y la corona no se pierde al bajar');
+  ok(CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', quitar: true, motivo: 'x' }).ok && !db.prepare('SELECT carta FROM crews').get().carta && CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', quitar: true }).error === 'cambio', 'la moderación la puede quitar');
+  ok(yo(1, 'ana', { accion: 'borrar' }).ok && db.prepare('SELECT COUNT(*) AS n FROM crew_meritos').get().n === 0, 'al cerrar la crew se van sus méritos');
+}
+console.log(mal ? '  🔴 tarjeta de crew: ' + mal + ' mal, ' + bien + ' bien' : '  ✅ tarjeta de crew: ' + bien + ' bien');
+process.exit(mal ? 1 : 0);

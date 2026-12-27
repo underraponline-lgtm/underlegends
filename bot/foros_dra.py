@@ -251,14 +251,21 @@ _ESC = {}
 
 def _esc_cat():
     if not _ESC:
-        r = 'web/src/escudo.jsx'
-        for k in ('FORMAS', 'SIMBOLOS', 'DIVISIONES', 'TRAZO', 'HUECOS', 'COLORES', 'FORMAS_ANTES', 'SIMBOLOS_ANTES'):
-            _ESC[k] = _js_const(r, k)
+        # las piezas, del catálogo único; las de `del_nombre()`, de la página
+        for r, ks in (('bot/escudo_piezas.js', ('FORMAS', 'SIMBOLOS', 'DIVISIONES', 'TRAZO', 'HUECOS', 'COLORES')),
+                      ('web/src/escudo.jsx', ('FORMAS_ANTES', 'SIMBOLOS_ANTES'))):
+            for k in ks:
+                _ESC[k] = _js_const(r, k)
     return _ESC
 
 
 def leer_escudo(logo):
     """`{forma, simb, a, b, div, borde, c, sigla}` de un `esc:…`, o `None` (`leerEscudo()` de escudo.jsx)."""
+    # 🧩 el que trae extras o un borde nuevo (26/12/2026) lo lee y lo dibuja comun/logo_crew.py, como en las cartas
+    from comun import logo_crew as LC
+    nuevo = LC.leer(logo)
+    if nuevo and LC.es_nuevo(nuevo):
+        return nuevo
     C = _esc_cat()
     m = re.match(r'^esc:([a-z]+)\.([a-z]+)\.([0-9a-f]{6})\.([0-9a-f]{6})(?:\.([a-z]+)\.([a-z]+)\.([0-9a-f]{6}))?(?:\.(\w{2,4}))?$',
                  str(logo or ''))
@@ -289,6 +296,9 @@ def del_nombre(nombre):
 
 def svg_escudo(e, sigla=''):
     """El SVG del escudo (`Escudo` de escudo.jsx), 100 × 100 de viewBox."""
+    from comun import logo_crew as LC
+    if LC.es_nuevo(e):
+        return LC.svg(e, sigla)
     C = _esc_cat()
     forma = C['FORMAS'][e['forma']]
     div = (C.get('DIVISIONES') or {}).get(e.get('div') or 'liso') or ''
@@ -2149,7 +2159,7 @@ def _self_check():
     # el escudo, con los catálogos de la página
     C = _esc_cat()
     ok(C.get('FORMAS') and len(C['FORMAS']) >= 8 and C.get('SIMBOLOS') and C.get('COLORES') and C.get('FORMAS_ANTES'),
-       'los catálogos del escudo se leen de web/src/escudo.jsx (%d formas, %d símbolos)' % (len(C.get('FORMAS') or {}), len(C.get('SIMBOLOS') or {})))
+       'los catálogos del escudo se leen de bot/escudo_piezas.js (%d formas, %d símbolos)' % (len(C.get('FORMAS') or {}), len(C.get('SIMBOLOS') or {})))
     e = leer_escudo('esc:circulo.estrella.e5484d.29b298')
     ok(e and e['forma'] == 'circulo' and e['div'] == 'liso' and '<svg' in svg_escudo(e), 'un escudo corto se lee y se dibuja')
     e2 = leer_escudo('esc:circulo.calavera.2f6fdb.e5484d.franja.fino.f6f6f6')

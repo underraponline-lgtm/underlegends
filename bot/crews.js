@@ -50,6 +50,9 @@
 // El ciclo baja `/avisos/crews` (público, sin IDs de Discord) y arma `datos/crews.json`, que siguen leyendo las cartas,
 // la página y los MES AWARDS (`bot/crews_vivas.py`).
 
+import * as EP from './escudo_piezas.js';
+import * as CC from './crew_carta.js';
+
 export const CREW_MAX = 20;
 export const ROLES = ['lider', 'colider', 'veterano', 'miembro'];
 export const ROL_NOMBRE = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' };
@@ -76,38 +79,21 @@ export const LOGO_CARPETA = 'logos-crews/';
 /** 🛡️ EL ESCUDO ARMADO (Dlx, 29/10/2026, al remake de las crews: «Me gusta todo»): en vez de subir una imagen, el Líder
  *  arma el escudo con un catálogo fijo —forma, símbolo y dos colores— y eso ES el logo: `esc:forma.simbolo.aaaaaa.bbbbbb`.
  *  Como sale de piezas que la Liga dibujó, no pasa por el filtro de la IA ni por R2. Sólo 3 de las 29 crews tenían logo:
- *  subir uno era uno de los cuatro frenos para fundar. Los catálogos son los de `web/src/escudo.jsx`: si se agrega una
- *  pieza, en los dos. */
-export const ESC_FORMAS = ['escudo', 'circulo', 'hexagono', 'rombo', 'estandarte', 'octagono', 'redondo', 'biselado'];
-export const ESC_SIMBOLOS = ['corona', 'micro', 'llama', 'rayo', 'estrella', 'calavera', 'diamante', 'ojo', 'puno', 'alas',
-  'espadas', 'auriculares', 'vinilo', 'ancla', 'luna', 'sol', 'trofeo', 'dado', 'laurel', 'spray', 'sigla'];
-export const ESC_COLORES = ['e41373', '29b298', 'f2b705', '2f6fdb', 'e5484d', '9b5cff', '0e0e10', 'f6f6f6', 'ff7a1a', '5fc8c0',
-  'c9a227', 'b8bcc4', '7a1f3d', '1b2a4a', '9be22d', 'ff8fc7'];
-/** 🛡️ MÁS PIEZAS (Dlx, 16/11/2026: «crea más variaciones en los crews… da más variaciones para personalizados», y a la
- *  maqueta, «Sí, todo»): la división del campo con un tercer color, el borde, y la SIGLA como símbolo. El código viejo de
- *  cuatro piezas sigue valiendo tal cual: `esc:forma.simb.a.b[.division.borde.c][.SIGLA]`. La sigla va adentro del
- *  código para que cualquier lugar que dibuje el escudo la tenga sin preguntar por la crew; la pone el objeto
- *  (`conSigla()`), nunca la página. */
-export const ESC_DIVISIONES = ['liso', 'partido', 'cortado', 'banda', 'franja', 'chevron', 'cuartelado'];
-export const ESC_BORDES = ['fino', 'grueso', 'doble'];
-const ESC_RE = /^esc:([a-z]+)\.([a-z]+)\.([0-9a-f]{6})\.([0-9a-f]{6})(?:\.([a-z]+)\.([a-z]+)\.([0-9a-f]{6}))?(?:\.([\p{Lu}\p{Lo}\p{N}]{2,4}))?$/u;
-export function escudoOk(s) {
-  const m = ESC_RE.exec(typeof s === 'string' ? s.normalize('NFC') : '');
-  if (!m || !ESC_FORMAS.includes(m[1]) || !ESC_SIMBOLOS.includes(m[2]) || !ESC_COLORES.includes(m[3]) || !ESC_COLORES.includes(m[4])
-    || m[3] === m[4]) return false;
-  if (m[5] !== undefined && (!ESC_DIVISIONES.includes(m[5]) || !ESC_BORDES.includes(m[6]) || !ESC_COLORES.includes(m[7]))) return false;
-  // la sigla, sólo con el símbolo de la sigla (y ahí la pone `conSigla()`, así que puede venir sin ella)
-  return m[8] === undefined || m[2] === 'sigla';
-}
-/** El escudo con la sigla de la crew adentro, si su símbolo es la sigla; si no, tal cual. Lo usan crear, cambiar el logo y
- *  cambiar la sigla: así el escudo nunca dice una sigla vieja. */
-export function conSigla(esc, sigla) {
-  const s = String(esc || '').normalize('NFC');
-  const m = ESC_RE.exec(s);
-  if (!m || m[2] !== 'sigla') return esc;
-  const base = m[8] === undefined ? s : s.slice(0, s.length - m[8].length - 1);
-  return sigla ? base + '.' + sigla : base;
-}
+ *  subir uno era uno de los cuatro frenos para fundar. Los catálogos viven en
+ *  bot/escudo_piezas.js: si se agrega una pieza, sólo ahí. */
+export const ESC_FORMAS = Object.keys(EP.FORMAS);
+export const ESC_SIMBOLOS = Object.keys(EP.SIMBOLOS);
+export const ESC_COLORES = EP.COLORES;
+/** 🛡️ MÁS PIEZAS (Dlx, 16/11/2026: «da más variaciones para personalizados»): la división del campo con un tercer color, el
+ *  borde, y la SIGLA como símbolo. La sigla va adentro del código para que cualquier lugar que dibuje el escudo la tenga sin
+ *  preguntar por la crew; la pone el objeto (`conSigla()`), nunca la página. Y desde el 26/12/2026, los extras (textura,
+ *  segundo símbolo, tamaño, giro, color libre y adornos): todo el catálogo y el código están en bot/escudo_piezas.js. */
+export const ESC_DIVISIONES = Object.keys(EP.DIVISIONES);
+export const ESC_BORDES = EP.BORDES;
+export const escudoOk = EP.piezasOk;
+/** El escudo con la sigla de la crew adentro, si la muestra; si no, tal cual. Lo usan crear, cambiar el logo y cambiar la
+ *  sigla: así el escudo nunca dice una sigla vieja. */
+export const conSigla = EP.ponerSigla;
 // el orden de las letras, para comparar «B o más». ⚠️ SÓLO EL ORDEN: los umbrales viven en comun/rangos.py y la letra de
 // cada uno la calcula el ciclo (está en `persona`); escribirlos acá sería el sexto lugar donde vive el rango
 export const ORDEN_RG = ['E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'];
@@ -212,7 +198,7 @@ export function descCrew(s) {
 export function puede(rol, que, sobre = '') {
   if (rol === 'lider') {
     if (que === 'sacar' || que === 'rol') return sobre !== 'lider';
-    return ['invitar', 'decidir', 'reps', 'entrada', 'nombre', 'lider', 'borrar'].includes(que);
+    return ['invitar', 'decidir', 'reps', 'entrada', 'nombre', 'carta', 'lider', 'borrar'].includes(que);
   }
   if (rol === 'colider') {
     if (que === 'sacar') return sobre === 'veterano' || sobre === 'miembro';
@@ -236,11 +222,13 @@ const claveOk = (k) => typeof k === 'string' && k.length >= 1 && k.length <= 60 
  * los cobra la crew, no la moderación. Todo queda en `crew_log` con `mod:<clave>`
  */
 export const MOD_ACCIONES = ['invitar', 'desinvitar', 'decidir', 'sacar', 'rol', 'lider', 'reps', 'entrada', 'nombre', 'logo', 'desc',
-  'req', 'link_crear', 'link_borrar', 'borrar'];
+  'req', 'link_crear', 'link_borrar', 'carta_guardar', 'carta_enviar', 'carta_retirar', 'borrar'];
 export const ACCIONES = ['crear', 'responder', 'pedir', 'cancelar_pedido', 'invitar', 'desinvitar', 'decidir', 'salir', 'sacar',
   'rol', 'lider', 'reps', 'entrada', 'nombre', 'borrar', 'logo', 'desc', 'pref_inv', 'req', 'link_crear', 'link_borrar', 'link_unirse',
   // 🎁 las tandas 2 y 3 (ver `COFRE_PDT`): son de cada uno, no de quien manda, y por eso no van en `MOD_ACCIONES`
-  'empujar', 'respeto', 'cobrar'];
+  'empujar', 'respeto', 'cobrar',
+  // 🃏 la tarjeta de crew, del Líder (ver `crewCarta()`)
+  'carta_guardar', 'carta_enviar', 'carta_retirar'];
 
 /**
  * La forma de un pedido de la página o del bot, antes de llegar al objeto: sólo los campos de cada acción y con su
@@ -267,6 +255,8 @@ export function validarCrew(d) {
   // el logo, en base64; lo mira el objeto (el tipo por los bytes, el tope, los metadatos y el filtro). ⚠️ `logo_url` y
   // `logo_v` NO se copian: los pone el objeto después del filtro
   if (d.escudo !== undefined) { if (!escudoOk(d.escudo)) return { error: 'escudo' }; out.escudo = d.escudo; }
+  // 🃏 la tarjeta sale limpia de `cartaValida()`: sólo piezas del catálogo, sin nada de más
+  if (d.carta !== undefined) { const r = CC.cartaValida(d.carta); if (r.error) return r; out.carta = r.carta; }
   if (d.img !== undefined) {
     if (typeof d.img !== 'string' || d.img.length > Math.ceil(LOGO_TOPE * 4 / 3) + 8 || !/^[A-Za-z0-9+/=]+$/.test(d.img)) return { error: 'img' };
     out.img = d.img;
@@ -377,6 +367,15 @@ export function crewTablas(sql) {
   for (const col of ['logo_pago INTEGER NOT NULL DEFAULT 0', "logo_pago_q TEXT NOT NULL DEFAULT ''"]) {
     try { sql.exec('ALTER TABLE crews ADD COLUMN ' + col); } catch (e) { /* ya estaba */ }
   }
+  // 🃏 la tarjeta de crew (26/12/2026): la aprobada, la que espera revisión (con cuándo se mandó), el borrador del Líder, lo
+  // que se pidió arreglar y cuándo se aprobó la última. Y los méritos, que manda el ciclo: el tier de hoy, el mejor al que
+  // llegó y sus semanas unidas (`bot/crews_tiers.py`)
+  for (const col of ["carta TEXT NOT NULL DEFAULT ''", "carta_pend TEXT NOT NULL DEFAULT ''", 'carta_pend_t INTEGER NOT NULL DEFAULT 0',
+    "carta_borr TEXT NOT NULL DEFAULT ''", "carta_motivo TEXT NOT NULL DEFAULT ''", 'carta_t INTEGER NOT NULL DEFAULT 0']) {
+    try { sql.exec('ALTER TABLE crews ADD COLUMN ' + col); } catch (e) { /* ya estaba */ }
+  }
+  sql.exec('CREATE TABLE IF NOT EXISTS crew_meritos (crew TEXT PRIMARY KEY, t INTEGER NOT NULL DEFAULT 0, tm INTEGER NOT NULL DEFAULT 0, ' +
+    'u INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID');
   sql.exec('CREATE TABLE IF NOT EXISTS crew_miembros (k TEXT PRIMARY KEY, crew TEXT NOT NULL, rol TEXT NOT NULL, ' +
     "quien TEXT NOT NULL DEFAULT '', desde INTEGER NOT NULL)");
   sql.exec('CREATE INDEX IF NOT EXISTS crew_miembros_crew ON crew_miembros (crew)');
@@ -603,6 +602,8 @@ export function crewMia(o, d) {
     out.crew = crewPublica(o, cm);
     out.rol = m.rol;
     if (m.rol === 'lider') out.logo_pend = !!(cm && cm.logo_pend);
+    out.meritos = meritosDe(o, m.crew);
+    if (m.rol === 'lider' && cm) out.carta = cartaMia(o, cm, ahora);
     if (m.rol === 'lider' || m.rol === 'colider') {
       out.pedidos = filas(o, 'SELECT k, t FROM crew_ped WHERE crew = ? AND t > ? ORDER BY t', m.crew, ahora - VENCE_MS);
     }
@@ -748,6 +749,99 @@ function premiosSemana(o, sem, xs, ahora = Date.now()) {
   return n;
 }
 
+// ═══ 🃏 LA TARJETA DE CREW (las reglas y las piezas, en bot/crew_carta.js) ══════════════════════════════════════════
+/** Los méritos de una crew, o los de una que recién empieza. */
+const meritosDe = (o, id) => CC.meritos(fila(o, 'SELECT t, tm, u FROM crew_meritos WHERE crew = ?', id));
+/** Una tarjeta guardada, o `null`. Se vuelve a mirar: si el catálogo cambió y ya no vale, no se dibuja a medias. */
+function leerCarta(txt) {
+  if (!txt) return null;
+  try { return CC.cartaValida(JSON.parse(txt)).carta || null; } catch (e) { return null; }
+}
+/** Cuánto falta para poder cambiar una tarjeta aprobada, en ms (0: ya se puede). */
+const esperaCarta = (c, ahora) => (c.carta && c.carta_t ? Math.max(0, c.carta_t + CC.CAMBIO_MS - ahora) : 0);
+/** Lo de la tarjeta para su Líder: el borrador, la que espera, lo que se pidió arreglar y cuándo puede cambiarla. */
+function cartaMia(o, c, ahora) {
+  return { borrador: leerCarta(c.carta_borr), espera: leerCarta(c.carta_pend), espera_t: c.carta_pend_t || 0, aprobada: leerCarta(c.carta),
+    aprobada_t: c.carta_t || 0, motivo: c.carta_motivo || '', cambio_ms: esperaCarta(c, ahora) };
+}
+/**
+ * El Líder y su tarjeta: `carta_guardar` (el borrador: vale con cosas cerradas, así se puede probar todo), `carta_enviar`
+ * (a revisar: ahí sí, desde Diamante, sólo con lo que la crew abrió y una vez cada 30 días) y `carta_retirar`. No cuesta nada.
+ */
+function crewCarta(o, c, d, yo, por, ahora) {
+  if (!puede(yo.rol, 'carta')) return mal('rol', 403);
+  if (d.accion === 'carta_retirar') {
+    if (!c.carta_pend) return mal('sin_carta', 409);
+    // lo que esperaba vuelve a ser el borrador, salvo que ya haya otro
+    o.sql.exec("UPDATE crews SET carta_borr = CASE WHEN carta_borr = '' THEN carta_pend ELSE carta_borr END, carta_pend = '', carta_pend_t = 0, t = ? WHERE id = ?", ahora, c.id);
+    return { ok: true };
+  }
+  const carta = d.carta || (d.accion === 'carta_enviar' ? leerCarta(c.carta_borr) : null);
+  if (!carta) return mal('sin_carta');
+  const m = meritosDe(o, c.id), faltan = CC.cerradas(carta, m);
+  const txt = JSON.stringify(carta);
+  if (d.accion === 'carta_guardar') {
+    o.sql.exec('UPDATE crews SET carta_borr = ?, t = ? WHERE id = ?', txt, ahora, c.id);
+    return { ok: true, cerradas: faltan };
+  }
+  if (!CC.seMuestra(m)) return mal('carta_tier', 409);
+  if (faltan.length) return mal('carta_cerrada', 409, { cerradas: faltan });
+  const falta = yo.mod ? 0 : esperaCarta(c, ahora);
+  if (falta) return mal('carta_espera', 409, { faltan_ms: falta });
+  if (txt === c.carta) return mal('carta_igual', 409);
+  // ⚠️ `carta_pend_t` es también la versión que mira quien revisa: dos envíos en el mismo milisegundo no pueden ser la misma
+  o.sql.exec("UPDATE crews SET carta_pend = ?, carta_pend_t = ?, carta_borr = '', carta_motivo = '', t = ? WHERE id = ?", txt, Math.max(ahora, (c.carta_pend_t || 0) + 1), ahora, c.id);
+  anotar(o, c.id, 'carta', '', por);
+  return { ok: true, espera: true };
+}
+/** La revisión (los que revisan los logos): aprobar la que se vio, pedir un arreglo o quitar la que se ve. `d.v`: su
+ *  `carta_pend_t`; si mientras se miraba el Líder mandó otra, `cambio`. */
+function revisarCarta(o, c, d, ahora) {
+  const lid = fila(o, "SELECT k FROM crew_miembros WHERE crew = ? AND rol = 'lider'", c.id);
+  const url = '#/crew/' + encodeURIComponent(c.id);
+  const motivo = String(d.motivo || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (d.quitar === true) {
+    if (!c.carta) return mal('cambio', 409);
+    // vuelve al borrador para arreglarla, y sin la espera: quitarla no fue decisión del Líder
+    o.sql.exec("UPDATE crews SET carta_borr = CASE WHEN carta_borr = '' THEN carta ELSE carta_borr END, carta = '', carta_t = 0, carta_motivo = ?, t = ? WHERE id = ?", motivo, ahora, c.id);
+    anotar(o, c.id, 'carta_quitada', motivo, 'dueño');
+    if (lid) avisar(o, lid.k, 'crew-carta:' + c.id, '🃏 Quitamos la tarjeta de ' + c.nombre, (motivo ? motivo + '. ' : '') + 'Puedes arreglarla y mandarla de nuevo.', url);
+    return { ok: true };
+  }
+  if (!c.carta_pend || Number(d.v) !== c.carta_pend_t) return mal('cambio', 409);
+  if (d.si !== true) {
+    if (!motivo) return mal('motivo');
+    o.sql.exec("UPDATE crews SET carta_borr = CASE WHEN carta_borr = '' THEN carta_pend ELSE carta_borr END, carta_pend = '', carta_pend_t = 0, carta_motivo = ?, t = ? WHERE id = ?", motivo, ahora, c.id);
+    anotar(o, c.id, 'carta_no', motivo, 'dueño');
+    if (lid) avisar(o, lid.k, 'crew-carta:' + c.id, '🃏 Falta un arreglo en la tarjeta de ' + c.nombre, motivo + '. Cámbiala y mándala de nuevo: no gasta tu cambio del mes.', url);
+    return { ok: true };
+  }
+  const primera = !c.carta;
+  o.sql.exec("UPDATE crews SET carta = carta_pend, carta_t = ?, carta_pend = '', carta_pend_t = 0, carta_motivo = '', t = ? WHERE id = ?", ahora, ahora, c.id);
+  anotar(o, c.id, 'carta_si', '', 'dueño');
+  for (const g of filas(o, 'SELECT k FROM crew_miembros WHERE crew = ? AND pend = 0', c.id)) {
+    if (primera) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 ' + c.nombre + ' estrenó su tarjeta', 'La ganaron entre todos: ya se ve en la página de la crew.', url);
+    else if (lid && g.k === lid.k) avisar(o, g.k, 'crew-carta:' + c.id, '🃏 La tarjeta nueva de ' + c.nombre + ' ya se ve', 'La aprobamos.', url);
+  }
+  return { ok: true };
+}
+/** Para el Dashboard: las tarjetas que esperan, con lo que hace falta para dibujarlas. */
+export function crewCartasDueno(o) {
+  return filas(o, "SELECT id, nombre, sigla, logo, descr, carta_pend, carta_pend_t FROM crews WHERE carta_pend != '' ORDER BY carta_pend_t")
+    .map((c) => ({ id: c.id, nombre: c.nombre, sigla: c.sigla, logo: c.logo, desc: c.descr, v: c.carta_pend_t, carta: leerCarta(c.carta_pend) })).filter((x) => x.carta);
+}
+/** 🏆 Los méritos de cada crew, del ciclo: `{id: [tier, mejor tier, semanas unidas]}`. Cuántas anotó. */
+function anotarMeritos(o, xs) {
+  if (!xs || typeof xs !== 'object' || Array.isArray(xs)) return 0;
+  let n = 0;
+  for (const [cid, v] of Object.entries(xs).slice(0, 300)) {
+    if (!Array.isArray(v) || v.length !== 3 || !v.every((x) => Number.isInteger(x) && x >= 0 && x < 10000) || !crewDe(o, cid)) continue;
+    o.sql.exec('INSERT OR REPLACE INTO crew_meritos (crew, t, tm, u) VALUES (?, ?, ?, ?)', cid, v[0], Math.max(v[0], v[1]), v[2]);
+    n += 1;
+  }
+  return n;
+}
+
 /** Una crew para afuera: sin ningún Discord ID. */
 export function crewPublica(o, c) {
   if (!c) return null;
@@ -755,12 +849,16 @@ export function crewPublica(o, c) {
     .sort((a, b) => ROLES.indexOf(a.rol) - ROLES.indexOf(b.rol) || a.desde - b.desde);
   let reps = [];
   try { reps = JSON.parse(c.reps || '[]'); } catch (e) { reps = []; }
+  // 🃏 la tarjeta aprobada, como se ve hoy: desde Diamante, y sin lo que se apagó al bajar
+  const mer = meritosDe(o, c.id), carta = CC.seMuestra(mer) ? leerCarta(c.carta) : null;
   return { id: c.id, nombre: c.nombre, sigla: c.sigla, entrada: c.entrada, oficial: !!c.oficial, creada: c.creada,
     // 🪪 el cuarto lugar: hasta cuándo tiene para verificarse (sólo quien no lo está). Sin contar para el ranking ni el
     // tier mientras tanto: `crews_vivas.armar()` y `crews_tiers.de_la_semana()` lo saltean, y acá los representantes
     reps: reps.filter((k) => gente.some((g) => g.k === k && !g.pend)),
     gente: gente.map((g) => (g.pend ? [g.k, g.rol, g.desde, g.pend] : [g.k, g.rol, g.desde])),
     vence: c.vence || 0, logo: c.logo || '', desc: c.descr || '', req: reqDe(c),
+    // 🏆 los méritos: `[mejor tier, semanas unidas]` (el tier de hoy ya viaja en `crews_tiers`)
+    mer: [mer.tm, mer.u], ...(carta ? { carta: CC.comoSeVe(carta, mer) } : {}),
     // 👊 los respetos de esta semana, para la página de la crew: `[de, a, t, bienvenida]`, los más nuevos primero.
     // ⚠️ `semana` cambia sola cada lunes: bot/crews_vivas.py la saca antes de escribir datos/crews_vivas.json, que va al repo
     semana: semanaPublica(o, c.id),
@@ -805,6 +903,9 @@ export function crewAccion(o, d) {
     // el logo: el que pasó el filtro (`logo_url`, lo pone el objeto) o el escudo armado, que no necesita filtro
     const logo = d.logo_url || (escudoOk(d.escudo) ? conSigla(d.escudo, sigla) : '');
     if (!logo) return mal('logo');
+    // 🏆 una crew que nace no tiene méritos: los adornos del escudo se los gana después
+    const ad = d.logo_url ? '' : EP.adornoCerrado(logo, null);
+    if (ad) return mal('adorno', 409, { cual: ad });
     if (!o.cuentaCambio(quien, 'crew-crear', 3)) return mal('espera_dia', 429);
     const vence = 0;
     const ok = d.logo_url ? d.logo_v === 'ok' : true;
@@ -1063,6 +1164,9 @@ export function crewAccion(o, d) {
     if (!puede(rol, 'nombre')) return mal('rol', 403);
     const logo = d.logo_url || (escudoOk(d.escudo) ? conSigla(d.escudo, c.sigla) : '');
     if (!logo) return mal('logo');
+    // 🏆 el adorno del escudo tiene que estar ganado
+    const ad = d.logo_url ? '' : EP.adornoCerrado(logo, meritosDe(o, c.id));
+    if (ad) return mal('adorno', 409, { cual: ad });
     // el escudo armado sale del catálogo de la Liga: no hay nada que revisar
     const visto = d.logo_url ? d.logo_v === 'ok' : true;
     // 💸 cuesta (`PRECIO_LOGO`); `chequeoLogo()` ya lo miró antes de pasarlo por la IA, y acá otra vez: entre las dos
@@ -1091,6 +1195,7 @@ export function crewAccion(o, d) {
     });
     return Object.assign({ ok: true, viejos, logo: visto ? 'ok' : 'revisar', precio }, precio ? { saldo: al.s - precio } : {});
   }
+  if (a === 'carta_guardar' || a === 'carta_enviar' || a === 'carta_retirar') return crewCarta(o, c, d, yo, por, ahora);
   if (a === 'req') {
     if (!puede(rol, 'entrada')) return mal('rol', 403);
     const r = reqValido(d.req);
@@ -1201,6 +1306,7 @@ function borrar(o, c, por, ahora, aviso = null) {
     o.sql.exec('DELETE FROM crew_inv WHERE crew = ?', c.id);
     o.sql.exec('DELETE FROM crew_ped WHERE crew = ?', c.id);
     o.sql.exec('DELETE FROM crew_links WHERE crew = ?', c.id);
+    o.sql.exec('DELETE FROM crew_meritos WHERE crew = ?', c.id);
     o.sql.exec('DELETE FROM crews WHERE id = ?', c.id);
     anotar(o, c.id, 'cerrada', '', por);
   });
@@ -1260,6 +1366,7 @@ export function crewDueno(o, d) {
     return { ok: true };
   }
   if (d.que === 'borrar') return borrar(o, c, 'dueño', ahora);
+  if (d.que === 'carta') return revisarCarta(o, c, d, ahora);
   if (d.que === 'logo') {
     // 🛡️ como los fondos, pero SOBRE EL LOGO QUE SE VIO (`d.url`): aprobar o descartar el que espera, o quitar el que se
     // ve. Si mientras se miraba el Líder subió otro, no se aprueba algo que nadie vio ni se descarta lo que no se eligió
@@ -1436,8 +1543,8 @@ export function crewTiersAvisar(o, d) {
     const tn = nombres[a] || 'otro tier';
     const sube = a > de;
     const titulo = sube ? '🏆 ' + c.nombre + ' sube a ' + tn : '📉 ' + c.nombre + ' baja a ' + tn;
-    // 🃏 la tarjeta de crew todavía no existe (Dlx, 21/11/2026: «primero el aviso, después»): se la ganaron, llega pronto
-    const cuerpo = sube ? (a === d.tarjeta ? '¡Se ganaron la tarjeta de crew! La estamos diseñando y llega pronto. ' : '') + 'Lo que sumaron la semana pasada los subió.'
+    // 🃏 la tarjeta de crew la diseña su Líder (26/12/2026)
+    const cuerpo = sube ? (a === d.tarjeta ? '¡Se ganaron la tarjeta de crew! La diseña su Líder desde la página de la crew. ' : '') + 'Lo que sumaron la semana pasada los subió.'
       : 'La semana pasada no alcanzó: esta semana pueden volver a subir.';
     for (const m of filas(o, 'SELECT k FROM crew_miembros WHERE crew = ? AND pend = 0', c.id)) {
       avisar(o, m.k, 'crew-tier:' + c.id + ':' + d.sem, titulo, cuerpo, '#/crew/' + encodeURIComponent(c.id));
@@ -1446,7 +1553,8 @@ export function crewTiersAvisar(o, d) {
   }
   // 🎁 y los premios de esa semana (el cofre y el dúo), con el mismo pedido: los dos salen del mismo cierre
   const premios = d.premios !== undefined ? premiosSemana(o, String(d.sem), d.premios) : 0;
-  return { ok: true, avisados, premios };
+  // 🃏 y los méritos de cada una, que abren cosas de la tarjeta y del escudo
+  return Object.assign({ ok: true, avisados, premios }, d.meritos !== undefined ? { meritos: anotarMeritos(o, d.meritos) } : {});
 }
 
 /**
@@ -1521,6 +1629,7 @@ export function crewOlvidar(o, k) {
       const c = crewDe(o, m.crew);
       if (c) tirar(o, [c.logo, c.logo_pend]);
       o.sql.exec('DELETE FROM crews WHERE id = ?', m.crew);
+      o.sql.exec('DELETE FROM crew_meritos WHERE crew = ?', m.crew);
       o.sql.exec('DELETE FROM crew_inv WHERE crew = ?', m.crew);
     }
   }
