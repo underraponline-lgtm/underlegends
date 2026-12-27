@@ -17,6 +17,14 @@ export function pedirRacha() {
     .catch(() => null)
     .then((d) => {
       W.RACHA = d && d.racha && d.nivel ? d : null;
+      // 🚪 si a esta cuenta le toca la página nueva: la marca que lee el primer script de la página (web/montar.py)
+      try {
+        const id = W.DC && W.DC.id;
+        if (d && d.racha && id) {
+          if (d.nueva) localStorage.setItem('lg:nueva', JSON.stringify({ id: String(id), t: Date.now() }));
+          else localStorage.removeItem('lg:nueva');
+        }
+      } catch (e) { /* sin almacenamiento */ }
       pidiendo = null;
       try { W.dispatchEvent(new Event('lg:racha')); } catch (e) { /* sin aviso */ }
       return W.RACHA;

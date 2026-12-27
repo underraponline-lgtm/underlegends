@@ -1,0 +1,20 @@
+{
+  "paginas": {
+    "": "lobby",
+    "eventos": "eventos",
+    "ranking": "ranking",
+    "r": "perfiles",
+    "sv": "perfiles",
+    "crew": "perfiles",
+    "pais": "perfiles",
+    "llave": "llave"
+  },
+  "alias": {
+    "ranking/ligas": "ligas",
+    "misiones": "ranking/misiones",
+    "duelos": "ranking/duelos",
+    "avisos": "eventos/avisos",
+    "reels": "videos",
+    "mundo": "socios"
+  }
+}

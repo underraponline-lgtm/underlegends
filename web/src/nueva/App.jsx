@@ -1,0 +1,270 @@
+// La app de la página nueva. Vive al lado de la de hoy (`web/src/App.jsx`) y se monta en su mismo lugar (`#inicio-nuevo`),
+// pero NUNCA las dos a la vez: qué app baja lo decide el primer script de la página (ver `rutas.js`).
+// Lee lo mismo que la de hoy —`window.D`, la sesión, los eventos `lg:*` de la cañería— y arma la misma `Liga`; lo que
+// cambia es el dibujo. Cada página recibe `{ liga, ruta, ir }` y se baja al abrirla.
+import { Component, Suspense, useEffect, useMemo, useState } from 'react';
+import { Liga, aQuienSigo, quienMira } from '../liga.js';
+import { pedirLigas } from '../ligas_datos.js';
+import { pedirCalendario, juntarCalendario } from '../calendario_datos.js';
+import { pedirRacha } from '../racha.js';
+import { escucharErrores, reportarError } from '../errores.js';
+import { esDeVersion, recargarPorVersion } from '../version.js';
+// al cargar: el `?ref=` de un link de invitación, y lo de tu cuenta que te sigue entre dispositivos
+import '../referidos.js';
+import '../sync_cuenta.js';
+import { rutaHash, tenderPuente } from './puente.js';
+import { PAGINAS, ir, leerRuta } from './rutas.js';
+import { LigaCtx, escenasCss } from './piezas.jsx';
+import { Cascara } from './cascara.jsx';
+import { anotarSeccion, anotarVisita, estoyAqui, seccionDe } from './medir.js';
+
+const W = typeof window !== 'undefined' ? window : {};
+tenderPuente();
+escucharErrores();
+
+// 📦 las páginas se precargan sin correrlas, cuando la pantalla de carga ya entró (`__lgPrecargar`, web/montar.py): la
+// lista sale del build (`nueva/trozos.json`). Con datos medidos o conexión lenta, no
+if (typeof window !== 'undefined') {
+  W.__lgPrecargar = () => {
+    try { const cx = navigator.connection; if (cx && (cx.saveData || /2g/.test(cx.effectiveType || ''))) return; } catch (e) { /* sigue */ }
+    fetch('/nueva/trozos.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : [])).then((ps) => {
+      (Array.isArray(ps) ? ps : []).forEach((f) => {
+        if (!/^nueva-[\w.-]+\.js$/.test(f) || document.head.querySelector('link[href="/nueva/' + f + '"]')) return;
+        const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = '/nueva/' + f; document.head.appendChild(l);
+      });
+    }).catch(() => { /* sin la lista, cada página baja al abrirla */ });
+  };
+}
+
+/** Si la página nueva se rompe o no carga, esta visita sigue en la de hoy: se recuerda en la pestaña y se recarga una vez */
+export function volverALaDeHoy() {
+  try {
+    if (sessionStorage.getItem('lg:nueva-no')) return false;
+    sessionStorage.setItem('lg:nueva-no', '1');
+  } catch (e) { return false; }
+  W.__lgRecargando = true;
+  location.reload();
+  return true;
+}
+
+/** La app entera: si no puede dibujarse, vuelve a la de hoy; si tampoco se puede, el aviso de la página */
+export class Respaldo extends Component {
+  constructor(p) { super(p); this.state = { roto: false }; }
+  static getDerivedStateFromError() { return { roto: true }; }
+  componentDidCatch(e) {
+    if ((esDeVersion(e) && recargarPorVersion()) || W.__lgRecargando) return;
+    console.error('[nueva]', e);
+    reportarError('nueva', e);
+    if (!volverALaDeHoy() && W.__sinPagina) W.__sinPagina('Algo de la página se rompió.');
+  }
+  render() { return this.state.roto ? null : this.props.children; }
+}
+
+/** Cada página, aislada: una que falla dice qué pasó y deja recargar; la cáscara sigue. Con datos nuevos prueba otra vez */
+class Aislada extends Component {
+  constructor(p) { super(p); this.state = { roto: false }; }
+  static getDerivedStateFromError() { return { roto: true }; }
+  componentDidCatch(e) {
+    if ((esDeVersion(e) && recargarPorVersion()) || W.__lgRecargando) return;
+    console.error('[nueva:' + this.props.n + ']', e);
+    reportarError('nueva-' + this.props.n, e);
+  }
+  componentDidUpdate(prev, prevS) {
+    if (this.state.roto && prevS.roto && prev.reinicio !== this.props.reinicio) this.setState({ roto: false });
+  }
+  render() {
+    if (!this.state.roto) return this.props.children;
+    if (!this.props.pagina) return null;
+    return (
+      <main className="nv-rota"><div className="an">
+        <p className="gr">No pude cargar esta parte</p>
+        <p>Prueba de nuevo. Si sigue igual, vuelve en un rato.</p>
+        <button type="button" className="lk" onClick={() => location.reload()}>Recargar</button>
+      </div></main>
+    );
+  }
+}
+
+const Cargando = () => <main className="nv-cargando" role="status"><span>Cargando</span><i aria-hidden="true"><i /></i></main>;
+
+const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking' };
+
+export default function App() {
+  const [D, setD] = useState(() => W.D || null);
+  const [muro, setMuro] = useState(null);
+  const [ahora, setAhora] = useState(() => new Date());
+  const [yo, setYo] = useState(quienMira);
+  const [hash, setHash] = useState(rutaHash);
+  const [sigoV, setSigoV] = useState(0);
+  const [perfV, setPerfV] = useState(0);
+  const [, setUiN] = useState(0);
+
+  useEffect(() => {
+    const datos = () => { setD(W.D || null); setAhora(new Date()); setYo(quienMira()); };
+    const ruta = () => { setYo(quienMira()); setHash(rutaHash()); };
+    const cuenta = () => setYo(quienMira());
+    const sigo = () => setSigoV((v) => v + 1);
+    const ajustes = () => setAhora(new Date());
+    const ui = () => setUiN((n) => n + 1);
+    let visto = null;
+    const perf = () => { const p = W.PERF || null; if (p && p !== visto) { visto = p; setPerfV((v) => v + 1); } };
+    const oyentes = [['lg:datos', datos], ['lg:ruta', ruta], ['hashchange', ruta], ['lg:dir', ruta], ['storage', ruta],
+      ['lg:cuenta', cuenta], ['lg:mods', cuenta], ['lg:sigo', sigo], ['lg:ajustes', ajustes], ['lg:ui', ui], ['lg:perfiles', perf]];
+    oyentes.forEach(([e, f]) => W.addEventListener(e, f));
+    // la cañería pudo pintar entre que se envolvió y este efecto: se lee una vez lo que haya
+    ruta();
+    if (W.D) datos();
+    perf();
+    // si los datos no llegan nunca, el aviso de la página
+    const t0 = Date.now();
+    const plazo = setInterval(() => {
+      if (W.D || W.__sinDatos) { clearInterval(plazo); return; }
+      if (Date.now() - t0 > 15000) {
+        clearInterval(plazo);
+        W.__sinPorPlazo = true;
+        if (W.__sinPagina) W.__sinPagina('El servidor no contestó.');
+      }
+    }, 400);
+    // el reloj, sólo con la pestaña a la vista
+    let ultTic = Date.now();
+    const tic = () => { ultTic = Date.now(); setAhora(new Date()); };
+    const reloj = setInterval(() => { if (!document.hidden) tic(); }, 60000);
+    const alVolver = () => { if (!document.hidden && Date.now() - ultTic >= 60000) tic(); };
+    document.addEventListener('visibilitychange', alVolver);
+    return () => {
+      oyentes.forEach(([e, f]) => W.removeEventListener(e, f));
+      document.removeEventListener('visibilitychange', alVolver);
+      clearInterval(plazo); clearInterval(reloj);
+    };
+  }, []);
+
+  useEffect(() => { anotarVisita(); }, []);
+
+  // el muro, cada 5 minutos con la pestaña a la vista
+  useEffect(() => {
+    let vivo = true;
+    const pedir = () => fetch('/api/muro', { headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null)).then((m) => { if (vivo && m) setMuro(m); }).catch(() => {});
+    pedir();
+    const t = setInterval(() => { if (document.visibilityState === 'visible') pedir(); }, 300000);
+    return () => { vivo = false; clearInterval(t); };
+  }, []);
+
+  // 🚪 LA PUERTA: pedir tu racha cuenta el día y trae si esta cuenta ve la página nueva (`nueva: 1`). Con una respuesta
+  // buena se guarda o se borra la marca que lee el primer script; si la respuesta falla, no se toca nada
+  const cuentaId = yo && yo.dc && yo.dc.id ? String(yo.dc.id) : '';
+  useEffect(() => {
+    if (!cuentaId) return undefined;
+    const f = () => {
+      const R = W.RACHA;
+      if (!R || !R.racha) return;
+      try {
+        if (R.nueva) localStorage.setItem('lg:nueva', JSON.stringify({ id: cuentaId, t: Date.now() }));
+        else localStorage.removeItem('lg:nueva');
+      } catch (e) { /* sin almacenamiento */ }
+    };
+    W.addEventListener('lg:racha', f);
+    if (W.RACHA === undefined) pedirRacha(); else f();
+    return () => W.removeEventListener('lg:racha', f);
+  }, [cuentaId]);
+
+  const ruta = useMemo(() => leerRuta(hash), [hash]);
+  // un link viejo: se abre lo de ahora y la barra queda con la dirección de ahora
+  useEffect(() => {
+    if (!ruta.vieja) return;
+    try { history.replaceState(history.state, '', W.urlLG ? W.urlLG(ruta.vieja) : ruta.vieja); } catch (e) { /* queda la dirección */ }
+  }, [ruta.vieja]);
+
+  // las ligas y el calendario entero llegan aparte, como hoy
+  const [ligasL, setLigasL] = useState(null);
+  useEffect(() => {
+    if (!D || D.ligas) return undefined;
+    let vivo = true, t = 0, espera = 30000;
+    const pide = () => pedirLigas(D.sello).then((x) => {
+      if (!vivo) return;
+      if (x && x.lobby) setLigasL(x.lobby);
+      else if (!x) { t = setTimeout(pide, espera); espera = Math.min(espera * 2, 300000); }
+    });
+    pide();
+    return () => { vivo = false; clearTimeout(t); };
+  }, [D && D.sello]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [calE, setCalE] = useState(null);
+  const pideCal = ruta.pagina === 'eventos' || ruta.pagina === 'llave';
+  useEffect(() => {
+    if (!D || !D.cal_desde || (!pideCal && !calE)) return undefined;
+    let vivo = true;
+    pedirCalendario(D.sello).then((x) => { if (vivo && x) setCalE(x); });
+    return () => { vivo = false; };
+  }, [D && D.sello, pideCal]); // eslint-disable-line react-hooks/exhaustive-deps
+  const D2 = useMemo(() => {
+    const d = D && !D.ligas && ligasL ? Object.assign({}, D, { ligas: ligasL }) : D;
+    return juntarCalendario(d, calE);
+  }, [D, ligasL, calE]);
+
+  // tu fila, si no estás entre las 200 del lobby: viene en tu perfil
+  const [yoFila, setYoFila] = useState(null);
+  const fueraDe200 = !!(D2 && yo.k && !(D2.tabla || []).some((r) => r.k === yo.k));
+  useEffect(() => {
+    if (!fueraDe200 || typeof W.perfiles !== 'function') return undefined;
+    let vivo = true;
+    Promise.resolve(W.perfiles()).then((d) => {
+      const pp = d && d.p && d.p[yo.k];
+      const f = pp && pp.f;
+      const ue = ((pp && pp.ev) || []).slice().sort((a, b) => (b[0] || 0) - (a[0] || 0))[0] || null;
+      if (vivo && f && !f.solo) setYoFila(Object.assign({ k: yo.k, rk: pp.rk || null, ue }, f));
+    }).catch(() => {});
+    return () => { vivo = false; };
+  }, [fueraDe200, yo.k]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const liga = useMemo(() => (D2 ? new Liga(D2, muro, ahora, yo.k, aQuienSigo(), yoFila) : null), [D2, muro, ahora, yo, sigoV, yoFila, perfV]);
+
+  // con los datos, se va la pantalla de carga (`#lg-carga`)
+  useEffect(() => {
+    if (!liga) return;
+    const c = document.documentElement.classList;
+    c.add('lg-listo');
+    if (c.contains('sin-pagina') && W.__sinPorPlazo && !W.__sinDatos) { c.remove('sin-pagina'); c.add('lg-sale', 'lg-fuera'); }
+  }, [!!liga]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // cada página abre arriba (el perfil va a su lugar solo)
+  const lugar = ruta.pagina + '/' + (ruta.pagina === 'r' || ruta.pagina === 'ranking' || ruta.pagina === 'eventos' ? '' : ruta.partes[0] || '');
+  useEffect(() => { W.scrollTo(0, 0); }, [lugar]);
+
+  // qué se abre, una vez por día; y «estoy en la página»
+  const seccion = seccionDe(ruta);
+  useEffect(() => { anotarSeccion(seccion); }, [seccion]);
+  const [aqui] = useState(() => ({ s: seccion, o: null }));
+  aqui.s = seccion;
+  useEffect(() => { aqui.o = estoyAqui(() => aqui.s); return () => { if (aqui.o) aqui.o.parar(); aqui.o = null; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const t = setTimeout(() => { if (aqui.o) aqui.o.avisar(30000); }, 3000); return () => clearTimeout(t); }, [seccion]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // el título de la pestaña (un perfil pone el suyo)
+  useEffect(() => { if (TITULOS[ruta.nombre]) document.title = TITULOS[ruta.nombre] === 'Under Legends' ? 'Under Legends' : TITULOS[ruta.nombre] + ' · Under Legends'; }, [ruta.nombre]);
+
+  // una ruta que la página nueva todavía no tiene: la abre la de hoy. Normalmente lo resuelve el primer script antes de
+  // llegar aquí; esto es la red por si se llegó igual
+  const Pagina = ruta.nombre ? PAGINAS[ruta.nombre] : null;
+  useEffect(() => {
+    if (Pagina || !D) return;
+    if (!volverALaDeHoy() && W.__sinPagina) W.__sinPagina('Esa parte todavía no está en esta versión.');
+  }, [!Pagina, !!D]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!liga) return null;
+  const reinicio = ((D && D.sello) || '') + '|' + lugar + '|' + perfV;
+  return (
+    <LigaCtx.Provider value={liga}>
+      <div className="nv" style={escenasCss(liga)} data-pagina={ruta.nombre || undefined}>
+        <Aislada n="cascara" reinicio={reinicio}>
+          <Cascara liga={liga} ruta={ruta} ir={ir} dc={yo.dc}>
+            {Pagina ? (
+              <Aislada n={ruta.nombre} pagina reinicio={reinicio} key={ruta.nombre}>
+                <Suspense fallback={<Cargando />}><Pagina liga={liga} ruta={ruta} ir={ir} /></Suspense>
+              </Aislada>
+            ) : <Cargando />}
+          </Cascara>
+        </Aislada>
+      </div>
+    </LigaCtx.Provider>
+  );
+}
