@@ -271,7 +271,8 @@ export default function App() {
     <LigaCtx.Provider value={liga}>
       <div className={'nv' + ax} style={escenasCss(liga)} data-pagina={ruta.nombre || undefined}>
         <Aislada n="probando" reinicio={reinicio}><Probando dc={yo.dc} ruta={ruta} seccion={seccion} /></Aislada>
-        <Aislada n="avisoweb" reinicio={reinicio}><AvisoWeb dc={yo.dc} /></Aislada>
+        {/* la Entrada no lleva la barra de aviso: taparía la suya */}
+        {ruta.pagina === 'entrada' ? null : <Aislada n="avisoweb" reinicio={reinicio}><AvisoWeb dc={yo.dc} /></Aislada>}
         <Aislada n="cascara" reinicio={reinicio}>
           <Cascara liga={liga} ruta={ruta} ir={ir} dc={yo.dc}>
             {Pagina ? (

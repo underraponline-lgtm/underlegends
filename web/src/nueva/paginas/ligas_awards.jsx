@@ -131,8 +131,34 @@ export default function Awards({ liga }) {
   const gResto = g && g.cats ? (S.cats || []).filter((c) => c[3] && noms(gx(c[0])).length) : [];
   const gEnc = (c) => (galaVota ? 'mes:' + String(g.temp || '').toLowerCase() + ':' + c : '');
 
-  const titulo = ab ? (ab.votando ? 'Vota a los mejores de ' + ab.nombre : 'Ya salieron los nominados de ' + ab.nombre)
-    : galaVota ? 'Vota la gala de ' + deGala : viv ? 'Los nominados de ' + viv.nombre + ' salen ' + elDia(liga, nominadoDe(viv))
+  // con la gala nominada o votándose, va primero: le gana al mes (los de diciembre se votan los mismos días y van debajo)
+  const galaYa = galaVota || galaNom;
+  const galaS = g ? (
+    <section className="lg-ga" id="lgs-gala">
+      <div className="an">
+        <h2 className="gr">La gala de {deGala}</h2>
+        <p>{galaFin ? 'Ya se votó. Estos son los ganadores de toda la Temporada.'
+          : galaVota ? 'Ya salieron los nominados de toda la Temporada. Se vota hasta ' + elDia(liga, g.cierra) + '.'
+            : galaNom ? 'Ya salieron los nominados de toda la Temporada. Se vota desde ' + elDia(liga, g.abre) + ' hasta ' + elDia(liga, g.cierra) + '.'
+              : g.nominados ? cap(elDia(liga, g.nominados)) + ' salen los nominados de toda la Temporada.' + (g.abre && g.cierra ? ' Se vota desde ' + elDia(liga, g.abre) + ' hasta ' + elDia(liga, g.cierra) + '.' : '') : ''}
+          {galaFin ? '' : ' Vota cualquiera con cuenta.'}{vG && vG.N && !galaFin ? ' Si votas las ' + vG.N + ' principales te llevas un cofre de Drops.' : ''}</p>
+        {galaFin ? (
+          <div className="lg-mw lg-gv"><ul>{gPrinc.concat(gResto).map(([c, n]) => <Ganador key={c} liga={liga} c={c} nombre={deTemporada(n)} x={gx(c)} />)}</ul></div>
+        ) : gPrinc.length ? (
+          <div className="lg-bo lg-gv">
+            {galaVota && vG && vG.N ? <div className="ct"><p><b className="gr">Votaste {vG.n} de {vG.N}</b>{vG.n >= vG.N ? 'Tu cofre está listo: búscalo en tus Drops.' : ''}</p>
+              <span className="bs" aria-hidden="true">{vG.cats.map((c) => <i key={c} className={vG.hechas.includes(c) ? 'si' : ''} />)}</span></div> : null}
+            <Categorias liga={liga} enc={enc} cats={gPrinc} x={gx} encId={galaVota ? gEnc : null} temporada />
+            {gResto.length ? <p><button type="button" className="lk" aria-expanded={otras} onClick={() => setOtras(!otras)}>{otras ? 'Esconder las otras ' + gResto.length : 'Ver las otras ' + gResto.length}</button></p> : null}
+            {otras ? <Categorias liga={liga} enc={enc} cats={gResto} x={gx} encId={galaVota ? gEnc : null} temporada /> : null}
+          </div>
+        ) : null}
+      </div>
+    </section>
+  ) : null;
+
+  const titulo = galaVota ? 'Vota la gala de ' + deGala : galaNom ? 'Ya salieron los nominados de la gala de ' + deGala : ab ? (ab.votando ? 'Vota a los mejores de ' + ab.nombre : 'Ya salieron los nominados de ' + ab.nombre)
+    : viv ? 'Los nominados de ' + viv.nombre + ' salen ' + elDia(liga, nominadoDe(viv))
       : 'Los premios de cada mes';
   return (
     <>
@@ -141,17 +167,19 @@ export default function Awards({ liga }) {
           <div className="lg-tx">
             <h1 className="gr la">{titulo}</h1>
             <p className="q">Cada mes, cada servidor da hasta {(S.cats_sv || []).length || 'cuatro'} premios{(S.cats_sv || []).length ? ': ' + S.cats_sv.map((c) => String(c[1]).replace(/ del mes$/i, '').toLowerCase()).join(', ') : ''}.{premio ? ' ' + premio : ''}</p>
-            <Plazo liga={liga} m={ab} />
+            <Plazo liga={liga} m={galaYa ? g : ab} />
             {!ab && viv ? <p className="cd"><span>Se vota desde {elDia(liga, viv.vota)}.</span></p> : null}
             <div className="ac">
-              {ab && ab.votando ? <Boton href="#/salon/awards/votar">Votar ahora</Boton> : null}
+              {galaVota ? <Boton href="#/salon/awards/gala">Votar la gala</Boton> : null}
+              {ab && ab.votando ? (galaVota ? <a className="lk" href="#/salon/awards/votar">Votar los de {ab.nombre}</a> : <Boton href="#/salon/awards/votar">Votar ahora</Boton>) : null}
               {ab && !ab.votando ? <a className="lk" href="#/salon/awards/nominados">Ver los nominados</a> : null}
               {hist.length ? <a className="lk" href="#/salon/awards/ganadores">Ver los ganadores</a> : null}
-              {g ? <a className="lk" href="#/salon/awards/gala">La gala</a> : null}
+              {g && !galaVota ? <a className="lk" href="#/salon/awards/gala">La gala</a> : null}
             </div>
           </div>
         </div>
       </section>
+      {galaYa ? galaS : null}
       {ab && sb ? (
         <section className="lg-bo" id={ab.votando ? 'lgs-votar' : 'lgs-nominados'}>
           <span id={ab.votando ? 'lgs-nominados' : 'lgs-votar'} />
@@ -213,29 +241,7 @@ export default function Awards({ liga }) {
           </div>
         </section>
       ) : null}
-      {g ? (
-        <section className="lg-ga" id="lgs-gala">
-          <div className="an">
-            <h2 className="gr">La gala de {deGala}</h2>
-            <p>{galaFin ? 'Ya se votó. Estos son los ganadores de toda la Temporada.'
-              : galaVota ? 'Ya salieron los nominados de toda la Temporada. Se vota hasta ' + elDia(liga, g.cierra) + '.'
-                : galaNom ? 'Ya salieron los nominados de toda la Temporada. Se vota desde ' + elDia(liga, g.abre) + ' hasta ' + elDia(liga, g.cierra) + '.'
-                  : g.nominados ? cap(elDia(liga, g.nominados)) + ' salen los nominados de toda la Temporada.' + (g.abre && g.cierra ? ' Se vota desde ' + elDia(liga, g.abre) + ' hasta ' + elDia(liga, g.cierra) + '.' : '') : ''}
-              {galaFin ? '' : ' Vota cualquiera con cuenta.'}{vG && vG.N && !galaFin ? ' Si votas las ' + vG.N + ' principales te llevas un cofre de Drops.' : ''}</p>
-            {galaFin ? (
-              <div className="lg-mw lg-gv"><ul>{gPrinc.concat(gResto).map(([c, n]) => <Ganador key={c} liga={liga} c={c} nombre={deTemporada(n)} x={gx(c)} />)}</ul></div>
-            ) : gPrinc.length ? (
-              <div className="lg-bo lg-gv">
-                {galaVota && vG && vG.N ? <div className="ct"><p><b className="gr">Votaste {vG.n} de {vG.N}</b>{vG.n >= vG.N ? 'Tu cofre está listo: búscalo en tus Drops.' : ''}</p>
-                  <span className="bs" aria-hidden="true">{vG.cats.map((c) => <i key={c} className={vG.hechas.includes(c) ? 'si' : ''} />)}</span></div> : null}
-                <Categorias liga={liga} enc={enc} cats={gPrinc} x={gx} encId={galaVota ? gEnc : null} temporada />
-                {gResto.length ? <p><button type="button" className="lk" aria-expanded={otras} onClick={() => setOtras(!otras)}>{otras ? 'Esconder las otras ' + gResto.length : 'Ver las otras ' + gResto.length}</button></p> : null}
-                {otras ? <Categorias liga={liga} enc={enc} cats={gResto} x={gx} encId={galaVota ? gEnc : null} temporada /> : null}
-              </div>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
+      {galaYa ? null : galaS}
       <Faq titulo="Cómo se elige" L={[['¿De dónde salen los nominados?', 'De los números del mes: los que más hicieron en cada categoría de ese servidor.'],
         ['¿Y si votan pocos?', 'Si no alcanzan los votos, gana quien tiene los mejores números. En cada premio se dice cómo se decidió.'],
         ['¿Qué gano por votar?', 'Un cofre con Drops, si votas todas las categorías de un servidor. Lo abres en la página, en tus Drops.']]} />

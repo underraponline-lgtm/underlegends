@@ -60,7 +60,7 @@ export const MENU = [
 // qué palabra del menú queda marcada en cada página
 const DE_MENU = { '': 'Lobby', eventos: 'Eventos', llave: 'Eventos', ligas: 'Eventos', competencias: 'Eventos', pro: 'Eventos', ranking: 'Ranking',
   videos: 'Videos', plazas: 'Plazas', publicaciones: 'Comunidad', comunidad: 'Comunidad', rival: 'Comunidad', crews: 'Comunidad', crew: 'Comunidad', socios: 'Comunidad', sv: 'Comunidad',
-  tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', soporte: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
+  tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', soporte: 'Comunidad', colabora: 'Comunidad', postula: 'Comunidad', postulaciones: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
 
 const Lupa = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>;
 const Campana = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 17h14l-1.8-2.6V10a5.2 5.2 0 0 0-10.4 0v4.4zM10 20.5h4" /></svg>;
@@ -372,7 +372,7 @@ function BotonUlaya({ U }) {
 // ── los flotantes de abajo (el Drop por abrir, la radio): sólo para verificados, y se bajan aparte ──
 const Flotantes = lazy(() => import('./flotantes.jsx'));
 // las páginas serias no llevan nada flotando
-const SERIAS = new Set(['cuenta', 'ajustes']);
+const SERIAS = new Set(['cuenta', 'ajustes', 'entrada', 'soporte']);
 
 /** Todo lo que rodea a una página. `children` es la página */
 export function Cascara({ liga, ruta, ir, dc, children }) {
@@ -382,6 +382,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
   const U = useUlaya();
   const RP = useRedesPremio();
   const hayRedes = !!(RP && RP.on && !SERIAS.has(ruta.pagina));
+  const sola = ruta.pagina === 'entrada';
   const cerrar = useCallback(() => setHoja(''), []);
   const cerrarMenu = useCallback(() => setMenu(false), []);
   const abrir = useCallback((h) => {
@@ -398,11 +399,12 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
   return (
     <>
       <a className="sal0" href="#nv-pagina" onClick={(e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); const el = r.getElementById && r.getElementById('nv-pagina'); if (el) el.focus(); }}>Saltar al contenido</a>
-      <Cabecera ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />
+      {/* la Entrada trae su propia barra (como en la maqueta): sin la cabecera ni la barra de abajo */}
+      {sola ? null : <Cabecera ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
       <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} conUlaya={!U.oculta} />
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
       <Pie liga={liga} ir={ir} onRedes={hayRedes ? () => abrir('red') : null} />
-      <Abajo ruta={ruta} ir={ir} dc={dc} onYo={() => abrir('yo')} />
+      {sola ? null : <Abajo ruta={ruta} ir={ir} dc={dc} onYo={() => abrir('yo')} />}
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
       {dc && dc.clave && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
