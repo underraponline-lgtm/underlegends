@@ -186,11 +186,12 @@ def dias_voto(mes):
 
 def tiempos_gala(temp):
     """🏆 `(nominados, abre, cierra)` de la gala de una temporada: el día siguiente al que termina, como un mes (los
-    nominados a las `NOMINA_H` ET, la votación a las `ABRE_H` y `dias_voto()` días)."""
+    nominados a las `NOMINA_H` ET, la votación a las `ABRE_H`). Cierra junto con los del mes (la T1: el 10/1), y nunca con
+    menos de `DIAS_VOTO` días: la temporada que termina el 3 no deja la gala votándose sola hasta el 13."""
     _a, f = _fechas()[temp]
     d = dt.date.fromisoformat(f) + dt.timedelta(days=1)
     mes = '%04d-%02d' % (d.year, d.month)
-    return en_et(mes, d.day, NOMINA_H), en_et(mes, d.day, ABRE_H), en_et(mes, d.day + dias_voto(mes), ABRE_H)
+    return en_et(mes, d.day, NOMINA_H), en_et(mes, d.day, ABRE_H), en_et(mes, max(d.day + DIAS_VOTO, 1 + dias_voto(mes)), ABRE_H)
 
 
 def _iso(t):
@@ -1161,28 +1162,28 @@ def _self_check():
         ok(m6.get('cats') == {} and list(m6.get('sv') or {}) == ['FFA'] and [e['id'] for e in e6] == ['mes:2026-11:FFA:rapero']
            and m6['abre'] == '2026-12-01T23:00:00Z' and w6['sv_desde'] == '2026-11' and not muro(r6),
            'desde noviembre se nomina sólo por servidor: la Liga no tiene nominados ni encuestas', str((m6.get('cats'), e6)))
-        ok((w6.get('gala') or {}).get('temp') == 'T1' and w6['gala']['nominados'] == '2027-01-01T16:00:00Z',
-           'la gala de la T1: los nominados el 1/1 a las 11 AM ET', str(w6.get('gala')))
+        ok((w6.get('gala') or {}).get('temp') == 'T1' and w6['gala']['nominados'] == '2027-01-04T16:00:00Z',
+           'la gala de la T1: los nominados el 4/1 a las 11 AM ET', str(w6.get('gala')))
         r7 = correr(aplicar=True, ahora=dt.datetime(2026, 12, 5, tzinfo=utc), datos=datos11,
                     votos={'mes:2026-11:FFA:rapero': {'Bea': 4, 'Ana': 1}}, ajustes={}, niv=niv)
         p7 = r7['meses']['2026-11']['sv']['FFA']['cats']['rapero'].get('premio')
         ok(p7 == [['Bea', '', 0]] and not [k for k in tienda(r7, {'Bea': '222'}) if k.startswith('2026-11')]
            and para_web(r7)['drop_sv']['rapero'] == 'nido',
            'desde noviembre los de cada servidor no pagan Puntos: se pagan en drops (un Nido el Rapero)', str(p7))
-        # 🏆 la gala de la T1 (17/11/2026): el 1/1, con los números de toda la temporada
+        # 🏆 la gala de la T1 (17/11/2026): el 4/1, con los números de toda la temporada
         io.open(SALIDA, 'w', encoding='utf-8').write(json.dumps({'meses': {}}))
         datosg = (ev + ev11, fx, vistos, {'fuera'}, dict(vids, **{'w' + k: v for k, v in vids11.items()}), {}, lambda n: n.lower())
-        r8 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 1, 15, tzinfo=utc), datos=datosg, votos={}, ajustes={}, niv=niv)
-        r9 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 1, 17, tzinfo=utc), datos=datosg, votos={}, ajustes={}, niv=niv)
+        r8 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 4, 15, tzinfo=utc), datos=datosg, votos={}, ajustes={}, niv=niv)
+        r9 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 4, 17, tzinfo=utc), datos=datosg, votos={}, ajustes={}, niv=niv)
         g9 = (r9.get('galas') or {}).get('t1') or {}
-        e9 = encuestas(dt.datetime(2027, 1, 2, tzinfo=utc), r9)
-        w9g = para_web(r9, dt.datetime(2027, 1, 2, tzinfo=utc))['gala']
+        e9 = encuestas(dt.datetime(2027, 1, 5, tzinfo=utc), r9)
+        w9g = para_web(r9, dt.datetime(2027, 1, 5, tzinfo=utc))['gala']
         ok(not (r8.get('galas') or {}) and [x['op'] for x in g9['cats']['rapero']['nom']] == ['Bea', 'Ana', 'Cid']
-           and g9['cats']['rapero']['nom'][0]['pts'] == 55000 and g9['abre'] == '2027-01-01T23:00:00Z'
+           and g9['cats']['rapero']['nom'][0]['pts'] == 55000 and g9['abre'] == '2027-01-04T23:00:00Z'
            and g9['cierra'] == '2027-01-10T23:00:00Z' and 'mes:t1:rapero' in [e['id'] for e in e9]
            and not [e for e in e9 if e['id'].startswith('mes:t1') and e.get('sv')] and w9g['votando'] and w9g['temp'] == 'T1',
-           'la gala de la T1: nominados el 1/1 a las 11 AM ET con los números de toda la temporada (octubre y noviembre '
-           'sumados), se vota del 1 al 10 y la vota cualquiera (sin `sv`)', str((g9.get('cats', {}).get('rapero'), w9g.get('votando'))))
+           'la gala de la T1: nominados el 4/1 a las 11 AM ET con los números de toda la temporada (octubre y noviembre '
+           'sumados), se vota del 4 al 10 y la vota cualquiera (sin `sv`)', str((g9.get('cats', {}).get('rapero'), w9g.get('votando'))))
         # 🎄 en enero de 2027 los de cada servidor también cierran el 10, y el 5 no se cerró nada
         m9 = (r9.get('meses') or {}).get('2026-12') or {}
         r5 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 5, tzinfo=utc), datos=datosg,
@@ -1190,7 +1191,7 @@ def _self_check():
         ok(m9.get('abre') == '2027-01-01T23:00:00Z' and m9.get('cierra') == '2027-01-10T23:00:00Z'
            and not r5['galas']['t1'].get('cerrado') and not r5['meses']['2026-12'].get('cerrado')
            and dias_voto('2027-01') == 9 and dias_voto('2027-03') == DIAS_VOTO == 3,
-           'en enero de 2027 se vota del 1 al 10 (la gala y los de cada servidor); los demás meses, tres días',
+           'en enero de 2027 los de cada servidor se votan del 1 al 10, y la gala cierra ese mismo día; los demás meses, tres días',
            str((m9.get('abre'), m9.get('cierra'))))
         r10 = correr(aplicar=True, ahora=dt.datetime(2027, 1, 11, tzinfo=utc), datos=datosg,
                      votos={'mes:t1:rapero': {'Ana': 5, 'Bea': 1}}, ajustes={}, niv=niv)

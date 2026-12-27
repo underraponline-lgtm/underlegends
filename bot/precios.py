@@ -593,7 +593,7 @@ def _prueba_rachas():
         malos.append('y lo mismo a su Temporada')
     # 🏁 con la temporada cerrada el pool sigue diciendo que Ana lleva 7: la corta una vez, y el evento siguiente no paga
     frio = [{'raw': 'Ana', 'racha_act': 7, 'racha': 7}]
-    ene = [dict(ev, n=950 + i, t=_dt.datetime(2027, 1, 3 + i, 1, tzinfo=_dt.timezone.utc)) for i in range(2)]
+    ene = [dict(ev, n=950 + i, t=_dt.datetime(2027, 1, 6 + i, 1, tzinfo=_dt.timezone.utc)) for i in range(2)]
     e5 = {'foto': {'Ana': [7, 7]}, 'vistos': [], 'cobradas': []}
     r5, e6 = rachas(frio, ene[:1], e5, ahora=ene[0]['t'], cobra_desde=None)
     r6, e7 = rachas(frio, ene, e6, ahora=ene[1]['t'], cobra_desde=None)
@@ -657,8 +657,8 @@ def _self_check():
     ok(suma(list(res.values()), desde=h(6)) == {'Fer': 500, 'Gus': 500},
        'y sólo lo de la temporada en curso')
     _caz = lambda t: [{'e': 'cazado', 'ev': {'t': t}, 'por': [['Dan', 3000]]}]  # noqa: E731
-    ok(suma(_caz('2027-01-01T04:59:59Z')) == {'Dan': 3000} and suma(_caz('2027-01-01T05:00:00Z')) == {},
-       '🏁 lo cazado el 31/12 a las 23:59 ET suma a la Temporada, y lo del 01/01 a las 00:00 ya no')
+    ok(suma(_caz('2027-01-04T04:59:59Z')) == {'Dan': 3000} and suma(_caz('2027-01-04T05:00:00Z')) == {},
+       '🏁 lo cazado el 03/01 a las 23:59 ET suma a la Temporada, y lo del 04/01 a las 00:00 ya no')
     po = para_objeto(list(res.values()), {'Dan': '111111111111111111', 'Fer': '222222222222222222'})
     ok(po['r']['1'] == {'e': 'cazado', 't': _ms(h(5)), 'por': [['111111111111111111', 3000]]}
        and po['r']['2']['por'] == [['222222222222222222', 500]] and po['r']['4'] == {'e': 'devuelto', 'por': []}

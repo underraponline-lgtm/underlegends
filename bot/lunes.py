@@ -314,9 +314,9 @@ def _self_check():
         l04 = '\n'.join(armar(dd, utc('2027-01-04T16:22:00+00:00'), {})[1])
         ok('Vota en la página' in l25 and 'Hasta el lunes 28 a las 11 AM' in l25 and 'última lista' not in l25,
            'la semana de ahora, como siempre')
-        ok('última lista de la temporada: cierra el jueves 31/12 a medianoche' in l28 and 'Vota en la' not in l28 and 'semana que viene' not in l28
-           and 'Hasta el jueves 31/12 a medianoche (hora del este), cuando cierra' in l28 and 'Multiplicadores' in l28,
-           '🏁 la del 28/12: la última lista, y todo hasta el 31')
+        ok('última lista de la temporada: cierra el domingo 3/1 a medianoche' in l28 and 'Vota en la' not in l28 and 'semana que viene' not in l28
+           and 'Hasta el domingo 3/1 a medianoche (hora del este), cuando cierra' in l28 and 'Multiplicadores' in l28,
+           '🏁 la del 28/12: la última lista, y todo hasta el domingo 3')
         ok('Multiplicadores' in l02 and 'Pretemporada' not in l02, '🏁 y editada el 2/1 sigue contando esa semana')
         ok('Pretemporada' in l04 and 'Vuelve con la Temporada 2, en febrero' in l04 and '×' not in l04
            and not [x for x in ('Multiplicadores', 'dorado', 'Guerra', 'Copa', 'Meta', 'Vota en', 'Todo vale') if x in l04],

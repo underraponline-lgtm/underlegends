@@ -111,6 +111,9 @@ def de_la_temporada(D):
     queda como está. Antes del cierre no saca nada. Pura."""
     from comun import temporada as T
     import llaves_web as LW
+    # 🗓️ una semana se llama por su lunes y arranca a las 11 AM ET. El lunes solo («2027-01-04») se lee como medianoche UTC,
+    # que es el domingo a las 7 PM ET: con la T1 cerrando un domingo, la semana de después entraba
+    semana = lambda s: T.cuenta(s + 'T15:00:00Z' if s else s)  # noqa: E731
 
     def periodo(p):
         if not p or not T.cuenta(p.get('inicio')):
@@ -129,8 +132,8 @@ def de_la_temporada(D):
     out['precios'] = [x if T.cuenta((x.get('ev') or {}).get('t')) else dict(x, por=[])
                       for x in D.get('precios') or [] if T.cuenta(x.get('t'))]
     if mi.get('semanas'):
-        out['misiones'] = dict(mi, semanas={s: v for s, v in mi['semanas'].items() if T.cuenta(s)})
-    if not T.cuenta((dv.get('ult') or {}).get('sem')):
+        out['misiones'] = dict(mi, semanas={s: v for s, v in mi['semanas'].items() if semana(s)})
+    if not semana((dv.get('ult') or {}).get('sem')):
         out['divisiones'] = dict(dv, ult={})
     return out
 
@@ -718,21 +721,21 @@ def _self_check():
     print('\n══ LOS HECHOS DE LOS TAGS, con casos armados ══\n')
     # 🏁 el cierre: lo de enero no mueve los TAG de unas cartas que ya no cambian
     lk = lambda ms: ['https://discord.com/channels/1/2/%d' % ((ms - 1420070400000) << 22)]  # noqa: E731
-    t0 = 1798779600000                                   # el 01/01/2027 a las 00:00 ET
+    t0 = 1799038800000                                   # el 04/01/2027 a las 00:00 ET
     caza = lambda t: {'n': 'Ana', 'caza': {'t': t, 'por': []}}  # noqa: E731
-    Dc = {'llaves': {'1': {'links': lk(t0 - 1000), 'fecha': '31/12'}, '2': {'links': lk(t0), 'fecha': '31/12'},
-                     '3': {'links': lk(t0 - 1000) + lk(t0 + 9000), 'fecha': '31/12'}},
-          'rivales': [[1, '2027-01-01T04:59:59Z', 'A', 'B', 'A', 'x'], [2, '2027-01-01T05:00:00Z', 'A', 'B', 'A', 'x']],
+    Dc = {'llaves': {'1': {'links': lk(t0 - 1000), 'fecha': '03/01'}, '2': {'links': lk(t0), 'fecha': '03/01'},
+                     '3': {'links': lk(t0 - 1000) + lk(t0 + 9000), 'fecha': '03/01'}},
+          'rivales': [[1, '2027-01-04T04:59:59Z', 'A', 'B', 'A', 'x'], [2, '2027-01-04T05:00:00Z', 'A', 'B', 'A', 'x']],
           'mw': {'actual': {'inicio': '2027-01-04T16:00:00Z', 'buscados': [caza(None)]},
-                 'historial': [{'inicio': '2026-12-28T16:00:00Z', 'buscados': [caza('2026-12-30T00:00:00Z'), caza('2027-01-02T00:00:00Z')]}]},
-          'precios': [{'t': '2026-12-30T00:00:00Z', 'por': [['A', 1]], 'ev': {'t': '2027-01-02T00:00:00Z'}}, {'t': '2027-01-02T00:00:00Z'}],
+                 'historial': [{'inicio': '2026-12-28T16:00:00Z', 'buscados': [caza('2026-12-30T00:00:00Z'), caza('2027-01-05T00:00:00Z')]}]},
+          'precios': [{'t': '2026-12-30T00:00:00Z', 'por': [['A', 1]], 'ev': {'t': '2027-01-05T00:00:00Z'}}, {'t': '2027-01-05T00:00:00Z'}],
           'misiones': {'semanas': {'2026-12-28': {}, '2027-01-04': {}}},
           'divisiones': {'ult': {'sem': '2027-01-04', 'sube': ['A']}}}
     dc = de_la_temporada(Dc)
     ok(sorted(dc['llaves']) == ['1', '3'] and [d[0] for d in dc['rivales']] == [1] and dc['mw']['actual'] == {}
        and ['caza' in b for b in dc['mw']['historial'][0]['buscados']] == [True, False]
        and [x['por'] for x in dc['precios']] == [[]] and list(dc['misiones']['semanas']) == ['2026-12-28']
-       and dc['divisiones']['ult'] == {}, '🏁 de la temporada queda lo de antes del cierre; una llave de diciembre corregida en enero, también')
+       and dc['divisiones']['ult'] == {}, '🏁 de la temporada queda lo de antes del cierre; una llave de antes corregida después, también')
     L = {
         '1': {'n': 1, 'dia': '2026-09-22', 'sv': 'FFA', 'tabla': [['Ana', 'Campeón', 1], ['Beto', 'Subcampeón', 1],
                                                                    ['Cyn', 'Tercero', 1], ['Dan', 'Octavos', 1]],

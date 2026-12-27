@@ -1589,12 +1589,12 @@ def _self_check():
            and al_escribir('Lista de Raperos', cab, fs, base=tmp) is None,
            'quien escribe deja el archivo: con relleno o sin él es el mismo texto, no lo achica y sólo las tres hojas')
     # 🏁 el cierre de la temporada: manda cuándo se publicó la llave, y sin link, su fecha
-    ci = [[900, '31/12', 'FFA'], [901, '31/12', 'FFA'], [902, '01/01', 'FFA'], [903, '31/12', 'FFA'], ['904', '01/01', 'FFA'],
-          [905, '05/01', 'FFA'], [906, '', 'FFA']]
-    t0 = 1798779600000                                   # el 01/01/2027 a las 00:00 ET
+    ci = [[900, '03/01', 'FFA'], [901, '03/01', 'FFA'], [902, '04/01', 'FFA'], [903, '03/01', 'FFA'], ['904', '04/01', 'FFA'],
+          [905, '08/01', 'FFA'], [906, '', 'FFA']]
+    t0 = 1799038800000                                   # el 04/01/2027 a las 00:00 ET
     inst = {900: t0 - 1000, 901: t0, 902: t0 - 1000}
     ok([f[0] for f in solo_temporada(ci, 't1', inst)] == [900, 902, 903, 906],
-       '🏁 lo publicado el 31/12 a las 23:59:59 ET suma aunque diga 01/01; lo de las 00:00 no; sin link, la fecha')
+       '🏁 lo publicado el 03/01 a las 23:59:59 ET suma aunque diga 04/01; lo de las 00:00 no; sin link, la fecha')
     ok(solo_temporada(ci, 't99', inst) is ci and solo_temporada([], 't1', inst) == [], '🏁 una temporada sin fechas no corta nada')
     # 🔎 fuente(): con la prueba prendida compara con el Sheet (acá, uno de mentira) y si dan distinto gana el Sheet
     global CONTROL

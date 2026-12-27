@@ -15,7 +15,7 @@ const ok = (c, t, x = '') => { if (c) buenas++; else malas++; if (!c || process.
 const MIN = 60000, HORA = 60 * MIN, DIA = 24 * HORA;
 const P = Date.UTC(2026, 11, 22, 18, 0);
 
-const LOBBY = { temporada: 'T1', fase: { arranca: '2026-09-22', termina: '2026-12-31' }, gente: 1042,
+const LOBBY = { temporada: 'T1', fase: { arranca: '2026-09-22', termina: '2027-01-03' }, gente: 1042,
   tabla: [{ n: 'Fulano', k: 'fulano', pos: 1, pts: 12500, ev: 14, rg: 'A', ovr: 80, pod: 5, oro: 2, du: [9, 12], ult: ['2026-12-20', '2'] }, { n: 'Mengana', k: 'mengana', pos: 2, pts: 9000, ev: 11, ovr: 75, pod: 3, oro: 1, du: [4, 9] }],
   svs: [{ sv: 'FFA', sigla: 'FFA', nombre: 'Freestyle For All', tier: 1, ev: 148, n: 300, miembros: 9000 }], calendario: [{ n: 'Copa Uno', sv: 'FFA', t: '2026-12-23T22:00:00Z' }],
   guia: { puntos: { tablas: { '16+': [['Campeón', 10000], ['Subcampeón', 7500]], '8-15': [['Campeón', 7500]] }, walkin: [[1, 50], [2, 25], [3, 0]], revivido: 50 }, conf: [[1, 30], [8, 80], [20, 100]] },

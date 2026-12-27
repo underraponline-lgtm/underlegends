@@ -99,6 +99,46 @@
      ]
     }
    ]
+  },
+  {
+   "id": "cierre-3-enero",
+   "_por": "Dlx, 27/12/2026: «un anuncio compartido, que la temporada se va a expandir… y que antes se van a abrir los beta testers». Pausado hasta que diga que sí al texto",
+   "pausado": true,
+   "desde": "2026-12-27T18:00:00-05:00",
+   "hasta": "2026-12-27T22:00:00-05:00",
+   "servidores": [
+    "DRA",
+    "FFA",
+    "DDF",
+    "SR",
+    "URBF"
+   ],
+   "mensajes": [
+    {
+     "aqui": true,
+     "marca": "DOMINGO 3 DE ENERO",
+     "lineas": [
+      "# 📅 LA TEMPORADA 1 TERMINA EL DOMINGO 3 DE ENERO",
+      "Iba a cerrar el jueves 31. Le sumamos tres días para que termine con un fin de semana completo y todos lleguen a sus últimos eventos.",
+      "",
+      "⏰ **Cierre:** <t:1799038740:F> (ya está en tu hora)",
+      "🎤 **Todo lo que compitas hasta ahí suma**, en cualquier servidor de la Liga.",
+      "🎯 **El último Most Wanted** sale mañana lunes y se puede cazar hasta el cierre.",
+      "🏆 **Los nominados a los premios de la temporada** salen el lunes 4.",
+      "",
+      "👉 Mira en qué puesto vas: https://underlegends.pages.dev/freestyle-rap/ranking",
+      "",
+      "# 🔎 BUSCAMOS BETA TESTERS",
+      "Estamos terminando la página nueva de Under Legends y un grupo pequeño la va a probar antes que nadie.",
+      "",
+      "**Qué haces:** entras, cumples unas tareas cortas y nos dices dónde te trabas.",
+      "**Quién puede:** cualquiera. Nos sirve quien compite hace tiempo y quien recién llega, en celular o en computadora.",
+      "**Qué te llevas:** el Pase de la Temporada 2 si terminas tus tareas.",
+      "",
+      "👉 **¿Te sumas? Reacciona a este mensaje con 🔎.** Son pocos lugares, así que vamos a elegir gente distinta entre sí."
+     ]
+    }
+   ]
   }
  ],
  "mandados": {

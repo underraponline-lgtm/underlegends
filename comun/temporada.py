@@ -65,7 +65,10 @@ INICIO_PRUEBA = '2026-09-22T00:00:00+00:00'
 # La T1 ES la fase de prueba: lo jugado desde el 22/09 cuenta, para todos los
 # servidores igual (por la fecha en que se publicó cada llave). Ver
 # `SIN_CORTE`.
-FECHAS = {'t1': ('2026-09-22', '2026-12-31')}
+#
+# 🗓️ Y TERMINA EL DOMINGO 03/01/2027 (Dlx, 27/12/2026: *«que la temporada oficialmente cierre el domingo 3»*): el
+# último día es el 3 entero, y desde el lunes 4 a las 00:00 ET nada suma. Hasta ese día era el 31/12.
+FECHAS = {'t1': ('2026-09-22', '2027-01-03')}
 
 # 🔑 LAS TEMPORADAS QUE NO CORTAN: arrancan con la fase de prueba adentro.
 # Para ellas no hay arranque (`arranque()` da `''`): no se archiva ni se vacía
@@ -135,11 +138,11 @@ def arranque(cual=None):
 def fin(cual=None):
     """🏁 EL CIERRE: el instante —ISO, en UTC— desde el que lo que se compita ya NO suma a la temporada. `''` si no hay.
 
-    🔑 Dlx, 25/12/2026: enero es pretemporada, y desde el 01/01/2027 a las 00:00 ET nada suma a la T1. Hasta ese día el
+    🔑 Dlx, 25/12/2026: enero es pretemporada, y desde el cierre (04/01/2027 a las 00:00 ET) nada suma a la T1. Antes el
     único límite era `INICIO`, el de abajo: la T1 seguía sumando sola hasta que alguien cambiara `ACTUAL` a mano.
 
-    ES LA MISMA REGLA QUE `INICIO`: manda cuándo se PUBLICÓ la llave. La que se publicó el 31 y terminó pasada la
-    medianoche cuenta; una de diciembre que se corrige en enero también, porque su mensaje sigue siendo el de diciembre.
+    ES LA MISMA REGLA QUE `INICIO`: manda cuándo se PUBLICÓ la llave. La que se publicó el último día y terminó pasada
+    la medianoche cuenta; una que se corrige después también, porque su mensaje sigue siendo el de ese día.
 
     ⚠️ NO MIRA LA HORA DE AHORA, sólo la de cada evento. Por eso antes del cierre no cambia nada y no hay que prenderlo.
     ⚠️ UN SOLO LUGAR: sale de `FECHAS`, y quien suma algo a la temporada pregunta acá (`cuenta()`), no escribe la fecha.
@@ -399,9 +402,9 @@ def _con_t2(cual, ini, f):
 def mal_fechas():
     """Las fechas, sin red: cuántas cosas dan mal. Lo corre CI (`--auto`)."""
     casos = [
-        ('🌙 el descanso: hoy no, el 31/12 a las 23:59 ET no, y desde el 01/01 a las 00:00 ET sí',
-         ACTUAL != 't1' or [descanso(x) for x in ('2026-12-25T12:00:00Z', '2026-12-28T16:00:00Z', '2027-01-01T04:59:59Z',
-                                                  '2027-01-01T05:00:00Z', '2027-01-04T16:00:00Z')]
+        ('🌙 el descanso: hoy no, el 03/01 a las 23:59 ET no, y desde el 04/01 a las 00:00 ET sí',
+         ACTUAL != 't1' or [descanso(x) for x in ('2026-12-25T12:00:00Z', '2026-12-28T16:00:00Z', '2027-01-04T04:59:59Z',
+                                                  '2027-01-04T05:00:00Z', '2027-01-04T16:00:00Z')]
          == [False, False, False, True, True]),
         ('🌙 y termina solo con la T2: a las 00:00 ET de su primer día, también si `ACTUAL` se cambió antes',
          _con_t2('t2', '2027-02-08', lambda: [descanso(x) for x in ('2027-01-20T12:00:00Z', '2027-02-08T04:59:59Z',
@@ -412,8 +415,8 @@ def mal_fechas():
         ('🌙 cuándo vuelve: «en febrero» sin fecha, y con su día cuando la tenga',
          ('t2' in FECHAS or vuelve('2027-01-04T12:00:00Z') == 'la Temporada 2, en febrero')
          and _con_t2('t1', '2027-02-08', lambda: vuelve('2027-01-04T12:00:00Z')) == 'la Temporada 2, el 8 de febrero'),
-        ('🏁 el cierre se lee «jueves 31/12 a medianoche» y sólo ese instante lo es',
-         ACTUAL != 't1' or (cierre_txt() == 'jueves 31/12 a medianoche' and es_cierre('2027-01-01T05:00:00Z')
+        ('🏁 el cierre se lee «domingo 3/1 a medianoche» y sólo ese instante lo es',
+         ACTUAL != 't1' or (cierre_txt() == 'domingo 3/1 a medianoche' and es_cierre('2027-01-04T05:00:00Z')
                             and not es_cierre('2026-12-28T16:00:00Z') and not es_cierre(''))),
         ('la T1 no corta: no tiene arranque, no se vacía nada y empieza el 22/09',
          arranque('t1') == '' and not toca_arranque('2026-12-01T00:00:00+00:00')
@@ -422,20 +425,20 @@ def mal_fechas():
          foto_libre_hasta('t1') == '2026-10-17T04:00:00Z'),
         ('y las llaves cuentan desde el 22/09 toda la temporada',
          inicio('2026-10-12T04:00:00+00:00') == INICIO_PRUEBA
-         and inicio('2026-12-31T23:00:00+00:00') == INICIO_PRUEBA),
+         and inicio('2027-01-03T23:00:00+00:00') == INICIO_PRUEBA),
         ('en invierno la medianoche del este es a las 05:00 UTC',
          _medianoche_et('2027-01-15').strftime('%H') == '05'),
-        ('🏁 la T1 cierra el 01/01/2027 a las 00:00 ET',
-         fin('t1') == '2027-01-01T05:00:00+00:00'),
-        ('lo del 31/12 a las 23:59:59 ET suma, y lo del 01/01 a las 00:00 ET ya no',
-         cuenta('2027-01-01T04:59:59Z', 't1') and not cuenta('2027-01-01T05:00:00Z', 't1')),
+        ('🏁 la T1 cierra el 04/01/2027 a las 00:00 ET',
+         fin('t1') == '2027-01-04T05:00:00+00:00'),
+        ('lo del 03/01 a las 23:59:59 ET suma, y lo del 04/01 a las 00:00 ET ya no',
+         cuenta('2027-01-04T04:59:59Z', 't1') and not cuenta('2027-01-04T05:00:00Z', 't1')),
         ('el instante puede venir en ms, en ISO o como fecha, y sin fecha suma como siempre',
-         cuenta(1798779599000, 't1') and not cuenta(1798779600000, 't1')
-         and not cuenta(_medianoche_et('2027-01-01'), 't1') and cuenta(None, 't1') and cuenta('', 't1')),
+         cuenta(1799038799000, 't1') and not cuenta(1799038800000, 't1')
+         and not cuenta(_medianoche_et('2027-01-04'), 't1') and cuenta(None, 't1') and cuenta('', 't1')),
         ('una temporada sin fechas no cierra nunca',
          fin('t99') == '' and cuenta('2031-01-01T00:00:00Z', 't99') and not cerro('2031-01-01T00:00:00Z', 't99')),
         ('y `cerro()` cambia en ese mismo instante',
-         not cerro('2027-01-01T04:59:59+00:00', 't1') and cerro('2027-01-01T05:00:00+00:00', 't1')),
+         not cerro('2027-01-04T04:59:59+00:00', 't1') and cerro('2027-01-04T05:00:00+00:00', 't1')),
     ]
     mal = 0
     for que, ok in casos:

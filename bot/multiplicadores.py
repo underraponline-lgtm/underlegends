@@ -1287,8 +1287,8 @@ def _self_check():
     if _T.ACTUAL == 't1':
         _i, _f = dt.datetime(2026, 12, 28, 11, tzinfo=et), dt.datetime(2027, 1, 4, 11, tzinfo=et)
         dias = {_de_iso(sortear_dorado(svs, _i, _hasta(_i, _f), 's%d' % i)['desde']).astimezone(et).day for i in range(60)}
-        ok(dias == {29, 30} and _hasta(en(10, 12, 11), en(10, 19, 11)) == en(10, 19, 11),
-           '🏁 la semana en que cierra la temporada, el dorado cae el 29 o el 30; las demás, igual  %s' % sorted(dias))
+        ok(dias == {29, 30, 31, 1, 2} and _hasta(en(10, 12, 11), en(10, 19, 11)) == en(10, 19, 11),
+           '🏁 la semana en que cierra la temporada, el dorado cae hasta el sábado 2, que todavía suma; las demás, igual  %s' % sorted(dias))
     ok(sortear_dorado(svs, en(9, 27, 12), en(9, 28, 11), 'x') is None,
        'y en una semana de un día no hay dorado (no hay tiempo de anunciarlo)')
     # ✨ el dorado, entre los que juegan poco (Dlx, 12/10/2026: «4. Dale»)

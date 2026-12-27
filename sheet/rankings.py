@@ -3473,11 +3473,11 @@ def _self_check():
           'Temporada %s)' % ('✅' if ok else '🔴', crudo['Ana']['Puntos'], doble['Ana']['Puntos']))
     # 🏁 el cierre de la temporada: la tabla sin lo de enero, y lo de la semana (`todas_las_filas()`) con todo
     import espejo_t1 as _EJc
-    t0 = 1798779600000                                   # el 01/01/2027 a las 00:00 ET
-    resc = [[1, '31/12', 'FFA', '16+', 'Ana', 'ar', 'Campeón', 10000, '', 0, ''],
-            [2, '01/01', 'FFA', '16+', 'Ana', 'ar', 'Campeón', 10000, '', 0, ''],
-            [2, '01/01', 'FFA', '16+', 'Beto', 'ar', 'Subcampeón', 7500, '', 0, '']]
-    unoc = [[1, '31/12', 'FFA', 'Final', 'Ana', 'Beto', 'Ana', '', ''], [2, '01/01', 'FFA', 'Final', 'Ana', 'Beto', 'Ana', '', '']]
+    t0 = 1799038800000                                   # el 04/01/2027 a las 00:00 ET
+    resc = [[1, '03/01', 'FFA', '16+', 'Ana', 'ar', 'Campeón', 10000, '', 0, ''],
+            [2, '04/01', 'FFA', '16+', 'Ana', 'ar', 'Campeón', 10000, '', 0, ''],
+            [2, '04/01', 'FFA', '16+', 'Beto', 'ar', 'Subcampeón', 7500, '', 0, '']]
+    unoc = [[1, '03/01', 'FFA', 'Final', 'Ana', 'Beto', 'Ana', '', ''], [2, '04/01', 'FFA', 'Final', 'Ana', 'Beto', 'Ana', '', '']]
     insc = {1: t0 - 1000, 2: t0}
     _fuente0, _solo0 = _EJc.fuente, _EJc.solo_temporada
     _EJc.solo_temporada = lambda f, cual=None, instantes=None: _solo0(f, 't1', insc)
@@ -3492,7 +3492,7 @@ def _self_check():
     finally:
         _EJc.fuente, _EJc.solo_temporada = _fuente0, _solo0
     mal += not ok
-    print('   %s 🏁 lo del 31/12 a las 23:59 ET suma, lo del 01/01 a las 00:00 no, y las divisiones y las crews lo ven igual'
+    print('   %s 🏁 lo del 03/01 a las 23:59 ET suma, lo del 04/01 a las 00:00 no, y las divisiones y las crews lo ven igual'
           % ('✅' if ok else '🔴'))
     # 🔑 lo de cada servidor, separado (la carta de Servidor, 03/10/2026): Ana campeona en SR y subcampeona en FFA,
     # con un duelo ganado en SR; Beto sólo en FFA. Cada servidor con lo suyo, y el OVR contra los topes de la temporada

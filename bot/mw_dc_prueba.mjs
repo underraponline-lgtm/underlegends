@@ -17,15 +17,15 @@ ok(M.respuesta(null, 'x').texto.includes('todavía no salió'), 'sin lista, lo d
 ok(r.botones.every((b) => b.style === 5 && b.url.startsWith('https://')), 'los botones de la respuesta llevan a la página');
 ok(!/—|\b(vos|tenés|jugar|juega)\b/.test(JSON.stringify([M.respuesta(mw, 'oasis'), M.respuesta(mw, 'erian'), M.respuesta(mw, 'sanito')])), 'de tú, sin rayas, sin «jugar»');
 // 🏁🌙 la última lista de la temporada y el descanso (25/12/2026), con el reloj puesto
-const fase = { arranca: '2026-09-22', termina: '2026-12-31' };
-const ult = Object.assign({}, mw, { fin: '2027-01-01T05:00:00Z' });
+const fase = { arranca: '2026-09-22', termina: '2027-01-03' };
+const ult = Object.assign({}, mw, { fin: '2027-01-04T05:00:00Z' });
 const en = (s) => Date.parse(s);
 const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 ok(igual(M.respuesta(mw, 'erian', fase, en('2026-12-25T20:00:00Z')), M.respuesta(mw, 'erian')), 'hoy, lo mismo que antes');
 r = M.respuesta(ult, 'erian', fase, en('2026-12-28T16:22:00Z'));
-ok(r.texto.includes('última lista de la temporada: cierra el jueves 31/12 a medianoche') && !r.texto.includes('se renueva'), 'el 28/12: la última lista, hasta el 31');
-ok(M.respuesta(ult, 'erian', fase, en('2027-01-01T04:59:00Z')).texto.includes('Estás en Se busca'), 'el 31/12 a las 11:59 PM sigue');
-r = M.respuesta(ult, 'sanito', fase, en('2027-01-01T05:00:00Z'));
+ok(r.texto.includes('última lista de la temporada: cierra el domingo 3/1 a medianoche') && !r.texto.includes('se renueva'), 'el 28/12: la última lista, hasta el 31');
+ok(M.respuesta(ult, 'erian', fase, en('2027-01-04T04:59:00Z')).texto.includes('Estás en Se busca'), 'el 3/1 a las 11:59 PM sigue');
+r = M.respuesta(ult, 'sanito', fase, en('2027-01-04T05:00:00Z'));
 ok(r.texto.includes('descansa. Vuelve con la Temporada 2, en febrero') && r.texto.includes('quedaste **#2** de 3') && !r.texto.includes('Se busca'), 'a las 12:00 AM descansa, aunque el lobby sea el de antes');
 ok(M.respuesta({ descanso: 1, caz: [] }, 'x', Object.assign({ vuelve: 'la Temporada 2, el 8 de febrero' }, fase), en('2027-01-04T16:00:00Z')).texto.includes('el 8 de febrero'), 'el 4/1, con la fecha de la T2 puesta');
 const t2 = { arranca: '2027-02-08', termina: '2027-07-31' };

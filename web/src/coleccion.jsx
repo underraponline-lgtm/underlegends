@@ -14,7 +14,7 @@ import { pasePost } from './pase.js';
 
 const CATS = [['logros', 'Logros', 'Lo que haces en los eventos'], ['elo', 'Ranking ELO', 'Las piedras de tu temporada'],
   ['ligas', 'Ligas', 'Las ligas de los servidores'], ['mes', 'MES AWARDS', 'Los premios de cada mes'],
-  ['gala', 'Gala de la temporada', 'Los premios del 1 de enero']];
+  ['gala', 'Gala de la temporada', 'Los premios del cierre']];
 const catDe = (id) => (id.startsWith('mes_') ? 'mes' : id.startsWith('gala_') ? 'gala' : id.startsWith('piedra_') ? 'elo'
   : id.startsWith('liga') || id === 'invicto' ? 'ligas' : 'logros');
 // la rareza por el % de gente que la tiene: [clase, nombre]
