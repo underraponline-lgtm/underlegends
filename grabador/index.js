@@ -72,6 +72,7 @@ import { Guardia } from './guardia.js';
 // 🐉 los drops salvajes (15/12/2026): cuándo se prende el chat general de un socio (el drop vive en el Worker)
 import { DropsChat } from './drops_chat.js';
 import { Recibidor, GUILD_DRA as GUILD_RECIBIDOR } from './recibidor.js';
+import { TicketsHilo } from './tickets_hilo.js';
 import { CheckInscripciones } from './check_insc.js';
 import { Fallas, motivoDe, textoFalla } from './entrada.js';
 import { NoEntro, LlavesDelChat, textoNoEntro, MOTIVOS } from './no_entro.js';
@@ -1663,6 +1664,9 @@ client.once(Events.ClientReady, async () => {
       client.on(ev, (a, b) => { const x = b || a; if (x && x.guildId === GUILD_RECIBIDOR) recibidor.canales(); });
     }
     client.on(Events.MessageCreate, (m) => { recibidor.recibir(m); });
+    // 🎫 lo que la persona sigue escribiendo en su ticket: ULAYA le contesta hasta que entre alguien (tickets_hilo.js)
+    const tickets = new TicketsHilo({ vigia: VIGIA, clave: claveCiclo(E.DISCORD_TOKEN), anotar });
+    client.on(Events.MessageCreate, (m) => { tickets.recibir(m); });
     anotar(`🚪 recibidor: prendido en DRA (${c.escucha.size} canal(es) que escucha · aviso ${c.aviso ? 'sí' : 'NO ENCONTRADO'})`
       + ' (RECIBIDOR=0 lo apaga)');
   }
