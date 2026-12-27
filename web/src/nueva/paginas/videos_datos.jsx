@@ -1,0 +1,166 @@
+// Los datos de Videos: el catálogo (`/videos_liga.json`, y `/videos_fuera.json` sólo cuando alguien busca afuera), cómo se
+// lee cada fila, el buscador (todo en el navegador) y lo que queda guardado en este aparato (vistos y guardados).
+//
+// La forma del catálogo: `{v, cs:[[sigla, canal]], n:{clave: nombre}, c:[[id, i del canal, [claves], título, segundos,
+// fecha, corto 0/1, ronda]]}`. Segundos 0 o fecha '': ahí no se muestra nada. Las claves `g--…` no son de la Liga: su
+// nombre viene en `n`.
+// ⚠️ Quién sale y quién no lo decide el servidor al armar el catálogo: aquí no se agrega a nadie.
+// ⚠️ `lg:reels-vistos` y `lg:reels-guardados` son las mismas llaves de la página de hoy (web/src/reels.jsx), copiadas:
+// lo que alguien ya vio o guardó allá sigue visto y guardado aquí.
+import { useEffect, useState } from 'react';
+import { limpio, norm, siglaDe } from '../../liga.js';
+
+export const W = typeof window !== 'undefined' ? window : {};
+export const RONDAS = ['', 'Filtros', 'Dieciseisavos', 'Octavos', 'Cuartos', 'Semifinal', 'Tercer puesto', 'Final'];
+export const TIPOS = [['', 'Todo'], ['b', 'Batallas'], ['f', 'Finales'], ['c', 'Cortos'], ['m', 'Minutazos']];
+const MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+/** El canal de la Liga: sus videos son «los nuestros» */
+const CANAL_UL = /^under legends/i;
+
+export const llano = (s) => norm(String(s || '')).toLowerCase().replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
+export const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b || a + 's');
+export const mil = (n) => String(Math.trunc(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+export const dur = (s) => (s > 0 ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '');
+export const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
+export const junta = (l) => (l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + (/^h?i/i.test(l[l.length - 1]) ? ' e ' : ' y ') + l[l.length - 1]);
+
+/** «27 de diciembre», con el año si no es el de ahora. Sin fecha, nada */
+export function fechaTxt(f, ahora) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(f || ''));
+  if (!m) return '';
+  const a = (ahora || new Date()).getFullYear();
+  return Number(m[3]) + ' de ' + MESES[Number(m[2]) - 1] + (Number(m[1]) === a ? '' : ' de ' + m[1]);
+}
+
+// ── el catálogo ──
+const pedidos = {};
+function pedir(cual) {
+  if (!pedidos[cual]) {
+    pedidos[cual] = fetch('/videos_' + cual + '.json', { headers: { accept: 'application/json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => (j && Array.isArray(j.c) && Array.isArray(j.cs) ? j : null))
+      .catch(() => null)
+      .then((j) => { if (!j) delete pedidos[cual]; return j; });
+  }
+  return pedidos[cual];
+}
+
+/** Una fila del catálogo, lista para dibujar y para buscar. `fuera`: viene del catálogo de afuera */
+function fila(a, J, liga, fuera, n) {
+  const [i, ic, ks, t, seg, f, co, r] = a;
+  const [sv, canal] = J.cs[ic] || ['', ''];
+  const gente = (Array.isArray(ks) ? ks : []).map((k) => {
+    const deLiga = !/^g--/.test(k) && liga.existe(k);
+    return { k, n: deLiga ? liga.nombreDe(k) : limpio((J.n || {})[k] || '') || limpio(String(k).replace(/^g--/, '')), liga: deLiga };
+  }).filter((g) => g.n);
+  const tit = limpio(t || '');
+  const svN = sv && liga.svs[sv] ? limpio(liga.svs[sv].nombre || '') : '';
+  return {
+    n, i, sv: sv || '', canal: limpio(canal || ''), gente, t: tit, seg: Number(seg) || 0, f: f || '', co: !!co, r: Number(r) || 0, fuera,
+    nuestro: !fuera && CANAL_UL.test(canal || ''),
+    mz: /minutazo/i.test(tit),
+    ks: gente.map((g) => g.k),
+    b: llano([tit, canal, svN, sv ? siglaDe(sv) : '', RONDAS[Number(r) || 0], gente.map((g) => g.n).join(' ')].join(' ')),
+  };
+}
+
+/**
+ * El catálogo, ya leído: `{liga: [...] | null, fuera: [...] | null, cargando, pedirFuera()}`. El de la Liga se pide al
+ * abrir la página; el de afuera, sólo cuando `pedirFuera()` (alguien eligió buscar afuera).
+ */
+export function useCatalogo(liga) {
+  const [L, setL] = useState(null);
+  const [F, setF] = useState(null);
+  const [quiere, setQuiere] = useState(false);
+  const [fallo, setFallo] = useState(false);
+  const sello = liga.d.sello || '';
+  useEffect(() => {
+    let vivo = true;
+    pedir('liga').then((j) => { if (!vivo) return; if (j) setL(j.c.map((a, n) => fila(a, j, liga, false, n))); else setFallo(true); });
+    return () => { vivo = false; };
+  }, [sello]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!quiere) return undefined;
+    let vivo = true;
+    pedir('fuera').then((j) => { if (vivo && j) setF(j.c.map((a, n) => fila(a, j, liga, true, 100000 + n))); if (vivo && !j) setQuiere(false); });
+    return () => { vivo = false; };
+  }, [quiere, sello]); // eslint-disable-line react-hooks/exhaustive-deps
+  return { liga: L, fuera: F, fallo, cargandoFuera: quiere && !F, pedirFuera: () => setQuiere(true) };
+}
+
+// ── cómo se nombra un video ──
+const VS = /\s+(?:vs\.?|v\/s|🆚)\s+/i;
+/**
+ * El título, partido: `{gancho, lados}`. «RESPONDIÓ AL INSTANTE | Lambroggini vs Lizeninn» → gancho y dos lados.
+ * Sin un «vs» en el título, `lados` viene vacío y el título va entero.
+ */
+export function partir(t) {
+  const trozos = String(t || '').split(/\s*(?:\|\||\||•|·| - | — )\s*/).filter(Boolean);
+  const con = trozos.find((x) => VS.test(' ' + x + ' '));
+  if (!con) return { gancho: '', lados: [] };
+  const lados = con.split(VS).map((x) => x.trim()).filter(Boolean);
+  if (lados.length < 2 || lados.some((x) => x.length > 34)) return { gancho: '', lados: [] };
+  return { gancho: trozos.filter((x) => x !== con)[0] || '', lados };
+}
+/** El renglón de abajo de una miniatura: la ronda y el canal, o lo que se sepa */
+export function subDe(x, ahora) {
+  const de = x.sv ? siglaDe(x.sv) : x.canal;
+  return [RONDAS[x.r], x.co ? 'Corto' : '', de, x.r || x.co ? '' : fechaTxt(x.f, ahora)].filter(Boolean).join(', ');
+}
+export const enYoutube = (x) => 'https://www.youtube.com/' + (x.co ? 'shorts/' : 'watch?v=') + encodeURIComponent(x.i);
+/** La miniatura de YouTube. `alta`: la vertical de un corto; `grande`: la de portada */
+export const miniatura = (i, que) => 'https://i.ytimg.com/vi/' + encodeURIComponent(i) + '/' + (que === 'alta' ? 'oar2' : que === 'grande' ? 'maxresdefault' : 'mqdefault') + '.jpg';
+
+// ── los filtros ──
+export const esTipo = (x, t) => !t || (t === 'f' ? x.r === 7 && !x.co : t === 'b' ? !x.co && !x.mz : t === 'c' ? x.co : t === 'm' ? x.mz : true);
+/** `ser`: '' todo, 'l' toda la Liga, 'a' todo lo de afuera, '@Canal' un canal de afuera, o el código de un servidor */
+export const esServidor = (x, s) => !s || (s === 'l' ? !x.fuera : s === 'a' ? x.fuera : s[0] === '@' ? x.fuera && x.canal === s.slice(1) : !x.fuera && x.sv === s);
+export const buscaAfuera = (s) => s === 'a' || (s || '')[0] === '@';
+export const pasaTexto = (x, q) => !q || q.split(' ').every((p) => x.b.includes(p));
+
+/** Quiénes salen más en esos videos: `[[clave, nombre, cuántos, deLaLiga]]` */
+export function genteDe(xs, max) {
+  const n = {}, r = {};
+  xs.forEach((x) => x.gente.forEach((g) => { n[g.k] = (n[g.k] || 0) + 1; r[g.k] = g; }));
+  return Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b)).slice(0, max).map((k) => [k, r[k].n, n[k], r[k].liga]);
+}
+
+// ── lo que queda en este aparato ──
+const leer = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const poner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* vale para esta visita */ } };
+const L_VISTOS = 'lg:reels-vistos', L_GUARDO = 'lg:reels-guardados';
+const oyen = new Set();
+const avisar = () => oyen.forEach((f) => f());
+/** Un video es «visto» cuando corrió tres segundos o llegó al final */
+export function marcarVisto(vid) {
+  if (!vid) return;
+  const xs = leer(L_VISTOS);
+  if (xs[xs.length - 1] === vid) return;
+  poner(L_VISTOS, xs.filter((v) => v !== vid).concat(vid).slice(-1500));
+  avisar();
+}
+export function alternarGuardado(vid) {
+  const xs = leer(L_GUARDO);
+  poner(L_GUARDO, xs.includes(vid) ? xs.filter((v) => v !== vid) : xs.concat(vid).slice(-500));
+  avisar();
+}
+/** `{vistos: Set, guardados: Set}`, al día */
+export function useMios() {
+  const [, set] = useState(0);
+  useEffect(() => { const f = () => set((n) => n + 1); oyen.add(f); return () => { oyen.delete(f); }; }, []);
+  return { vistos: new Set(leer(L_VISTOS)), guardados: new Set(leer(L_GUARDO)) };
+}
+
+/** ¿La pantalla es angosta? (`px`: desde qué ancho ya no) */
+export function useAngosta(px = 640) {
+  const q = '(max-width:' + px + 'px)';
+  const [si, setSi] = useState(() => !!(W.matchMedia && W.matchMedia(q).matches));
+  useEffect(() => {
+    if (!W.matchMedia) return undefined;
+    const m = W.matchMedia(q), f = () => setSi(m.matches);
+    f();
+    if (m.addEventListener) m.addEventListener('change', f); else m.addListener(f);
+    return () => { if (m.removeEventListener) m.removeEventListener('change', f); else m.removeListener(f); };
+  }, [q]);
+  return si;
+}
