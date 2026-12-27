@@ -328,6 +328,9 @@ jobs:
           node bot/anotarse_prueba.mjs
           # ✒️ un tag para cada quien (27/12/2026)
           node bot/tag_propio_prueba.mjs
+          # 📻 la radio de la página (27/12/2026)
+          node bot/radio_prueba.mjs
+          python bot/radio.py --auto
           python bot/tags_propios.py --auto
           # ✍️ la tabla de la pluma y las impoescritas (29/11/2026): la cola, el par, los turnos, los votos y los puntos
           node bot/escritas_prueba.mjs

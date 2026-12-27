@@ -102,6 +102,8 @@ import * as MV from './muro_votos.js';
 import * as AW from './anotarse.js';
 // ✒️ un tag para cada quien (27/12/2026). Apagado de fábrica. bot/tag_propio.js
 import * as TP from './tag_propio.js';
+// 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
+import * as RD from './radio.js';
 // 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
 import * as LZ from './lanzar.js';
 // 📈 los números de las seis redes, en el Dashboard (26/12/2026). bot/redes_panel.js
@@ -2763,7 +2765,11 @@ export const PEDIDO_TIPOS = { cuenta: 'Perdí mi cuenta de Discord', identidad: 
   hackeo: 'Me hackearon la cuenta', premio: 'No me llegó un premio', puntos: 'Mis puntos o mi puesto están mal',
   carta: 'Mi carta está mal', falla: 'Algo de la página o del bot no funciona', otro: 'Otra cosa',
   // 🤝 el formulario de «Colabora» (27/12/2026): qué traes y por dónde te contestamos. El contacto lo ve sólo Dlx (`pedidosDueno()`)
-  colabora: 'Quiero colaborar' };
+  colabora: 'Quiero colaborar',
+  // 📻 «Suma la tuya» de la radio (27/12/2026): el enlace a su tema. No suena hasta que Dlx lo escuche y lo sume (bot/radio.py)
+  cancion: 'Mi tema para la radio' };
+/** 📻 De dónde se acepta un tema: donde el artista lo publica él mismo */
+export const CANCION_EN = /^https:\/\/((www\.|m\.|music\.)?youtube\.com|youtu\.be|(www\.|m\.|on\.)?soundcloud\.com|open\.spotify\.com)\/[A-Za-z0-9_\-./?=&%]{3,200}$/;
 export const COLABORA_VIA = { cor: 'Correo', wsp: 'WhatsApp', ig: 'Instagram', tk: 'TikTok', dc: 'Discord', otr: 'Otra' };
 //: los que se aplican solos al aprobarlos (el ciclo: `bot/pedidos.py`); el resto los resuelve una persona
 export const PEDIDO_CICLO = ['cuenta', 'hackeo', 'pais'];
@@ -2784,6 +2790,10 @@ export function validarPedido(d) {
   const vid = String(d.vid || '');
   if (d.tipo === 'video' && !/^[A-Za-z0-9_-]{11}$/.test(vid)) return { error: 'video' };
   const base = { tipo: d.tipo, k, texto, cc: d.tipo === 'pais' ? cc : '', vid: d.tipo === 'video' ? vid : '' };
+  if (d.tipo === 'cancion') {
+    const url = String(d.url || '').trim();
+    return CANCION_EN.test(url) ? Object.assign(base, { url }) : { error: 'enlace' };
+  }
   if (d.tipo !== 'colabora') return base;
   const con = String(d.con || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 80), que = String(d.que || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 40);
   if (!que) return { error: 'que' };
@@ -8079,7 +8089,7 @@ export async function rutaAvisos(req, env, ruta) {
       try { de = (await env.KV.get('d:' + q.id)) || ''; } catch (e) { de = ''; }
       if (claveValida(de)) v.k = de;
     }
-    const prueba = v.tipo === 'colabora' ? { que: v.que, via: v.via, con: v.con } : {};
+    const prueba = v.tipo === 'colabora' ? { que: v.que, via: v.via, con: v.con } : v.tipo === 'cancion' ? { url: v.url } : {};
     if ((v.tipo === 'cuenta' || v.tipo === 'hackeo') && env.DISCORD_TOKEN) {
       try {
         const mm = JSON.parse((await env.KV.get('meta')) || 'null');
@@ -13069,6 +13079,7 @@ export class Avisos {
       if (ruta === '/dueno-viendo') return json(this.duenoViendo(d));
       if (ruta === '/dueno-caso') return json(this.duenoCaso(d));
       if (ruta === '/dueno-vuelve') return json(this.avisoVuelve(d));
+      if (ruta === '/radio-estado') return json(RD.rutaObjeto(this, ruta, d || {}));
       if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
       if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
       if (ruta === '/muro-voto') return json(MV.votar(this, d));
@@ -20539,10 +20550,12 @@ export class Avisos {
       identidad: ['✅ Arreglamos lo que pediste', 'Gracias por avisar.'],
       video: ['✅ Sacamos el video de tu perfil', 'Se va en la próxima actualización.'],
       colabora: ['🤝 Leímos lo que nos propusiste', 'Te escribimos por donde nos dijiste.'],
+      cancion: ['📻 Tu tema ya suena en la radio', 'Entra a la página y escúchalo en el canal de Temas.'],
     };
     const [titulo, cuerpo] = est === 'hecho' ? (T[p.tipo] || T.identidad)
       : est === 'no_pude' ? ['⚠️ Tu pedido está aprobado, pero falta un paso', 'Lo termina Dlx a mano.']
         : p.tipo === 'colabora' ? ['🤝 Leímos lo que nos propusiste', nota ? nota.slice(0, 160) : 'Por ahora no podemos sumarlo. Gracias por escribirnos.']
+        : p.tipo === 'cancion' ? ['📻 Escuchamos tu tema', nota ? nota.slice(0, 160) : 'Esta vez no entró en la radio. Puedes mandar otro.']
         : ['Tu pedido no se aprobó', nota ? nota.slice(0, 160) : 'Si crees que es un error, escríbele a un Moderador.'];
     this.aBandeja(p.quien, 'pedido:' + p.id, 'pedido', titulo, cuerpo, HUB + '/cuenta/algo-mal', '', ahora);
   }

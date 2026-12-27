@@ -99,6 +99,8 @@ import * as BB from './busco.js';
 import * as AW from './anotarse.js';
 // ✒️ un tag para cada quien (27/12/2026): bot/tag_propio.js
 import * as TP from './tag_propio.js';
+// 📻 la radio de la página (27/12/2026): bot/radio.js
+import * as RD from './radio.js';
 // 🎧 «Ahora mismo» (28/11/2026): las llamadas públicas de los socios, para la página. Todo vive en bot/ahora.js
 import * as AH from './ahora.js';
 // 🎙️💎 los eventos grabados con el Premium (28/11/2026): 30 s para todos, tu batalla entera, el evento para el Pase. bot/grabados.js
@@ -5744,6 +5746,7 @@ export default {
     if (camino === '/staffweb' && req.method === 'POST') return esCiclo ? SW.ruta(req, env) : new Response('', { status: 403 });
     // ✍️ las impoescritas: prender, apagar y la tabla, con la clave del ciclo (bot/escritas.py)
     // 🎯 «Busco batalla»: lo de quien mira y entrar/salir (con la sesión), y lo del ciclo (con la clave). bot/busco.js
+    if (camino === '/radio' || camino.startsWith('/radio/')) return RD.ruta(req, env, esCiclo, sesionDe, { dueno: DUENO, base: R2 });
     if (camino === '/tag-propio' || camino.startsWith('/tag-propio/')) return TP.ruta(req, env, esCiclo, sesionDe, { persona: ayudaAW(env).persona, base: R2 });
     if (camino === '/anotarse' || camino.startsWith('/anotarse/')) return AW.ruta(req, env, esCiclo, sesionDe, ayudaAW(env));
     if (camino === '/busco' || camino.startsWith('/busco/')) return BB.ruta(req, env, esCiclo, sesionDe, ayudaBB(env));

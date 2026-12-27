@@ -4944,6 +4944,8 @@ const ok = (cond, que, det) => {
     && A.validarPedido({ tipo: 'colabora', que: 'Una plaza', via: 'ig', con: '@plaza', texto: 'somos 40' }).con === '@plaza'
     && A.validarPedido({ tipo: 'colabora', que: 'Una plaza', via: 'ig', texto: 'somos 40' }).error === 'contacto'
     && A.validarPedido({ tipo: 'colabora', via: 'dc', texto: 'somos 40' }).error === 'que'
+    && A.validarPedido({ tipo: 'cancion', url: 'https://youtu.be/abcdefghijk', texto: 'Mi tema' }).url === 'https://youtu.be/abcdefghijk'
+    && ['https://malo.com/x.mp3', 'javascript:alert(1)', 'https://youtube.com.malo.co/abc', ''].every((url) => A.validarPedido({ tipo: 'cancion', url, texto: 'Mi tema' }).error === 'enlace')
     && !('con' in A.validarPedido({ tipo: 'otro', con: 'x@y.z', texto: 'hola a todos' }))
     && A.validarPedido({ tipo: 'hackeo', texto: 'me hackearon' }).error === 'perfil' && A.validarPedido({ tipo: 'hackeo', k: 'nc', texto: 'me hackearon' }).tipo === 'hackeo'
     && A.validarPedido({ tipo: 'premio', texto: 'no me llegaron los puntos' }).tipo === 'premio' && A.validarPedido({ tipo: 'otro', texto: 'x' }).error === 'texto'

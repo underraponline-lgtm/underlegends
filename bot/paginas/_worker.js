@@ -1337,6 +1337,21 @@ export default {
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
+    // 📻 LA RADIO (27/12/2026, bot/radio.js): la lista por el borde, un minuto. `x-lg-ahora` es la hora buena, puesta en cada
+    // respuesta: con el reloj de cada teléfono, cada uno oiría otra parte. El mando es del dueño, con su sesión
+    if (url.pathname === '/api/radio') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 60, () => fetch(ORIGEN + '/radio', { headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store', 'x-lg-ahora': String(Date.now()) }, false);
+    }
+    if (url.pathname === '/api/radio/mando') {
+      if (req.method !== 'POST') return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      const r = await fetch(ORIGEN + '/radio/mando', { method: 'POST', headers: hs, body: (await req.text()).slice(0, 1000) });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
     // ✒️ UN TAG PARA CADA QUIEN (27/12/2026, bot/tag_propio.js): los puestos son públicos y van por el borde; lo tuyo, con la
     // sesión y nunca por ahí. Apagado hasta la página nueva: contesta `on: 0`
     if (url.pathname === '/api/tag-propio/todos') {
