@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { num } from './liga.js';
 import { comparten, svsDe } from './parati.js';
 
-const W = typeof window !== 'undefined' ? window : {};
+const W = typeof window !== 'undefined' ? window : {};
 
 /** Lo que se dice de la tarjeta de crew al lado de los tiers (27/12/2026): la pide la gente, no el tier. */
 export const NOTA_TARJETA = 'Con 5 miembros verificados, la crew tiene su tarjeta y la diseña su Líder.';
