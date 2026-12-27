@@ -158,6 +158,25 @@ else {
   ok(kv === 0, 'nada de esto toca KV', kv);
   ok((await pedir('dueno-probadores', { op: 'ver', roles: ['moderador'] })).error === 'no' && (await pedir('dueno-probadores', { op: 'ver' })).error === 'no', 'el objeto también mira el rol, no sólo la puerta');
 
+  // 🚪 la versión aparte: cerrada de fábrica, se abre por turnos y sólo la abre Dlx
+  const nv = (q, x) => P.veNueva(o, q, Object.assign({ dueno: DANI }, x));
+  const abre = (puerta, si = true, rs = ['owner']) => pedir('dueno-probadores', { op: 'nueva', puerta, si, roles: rs });
+  ok(nv(DANI) === undefined && nv(ANA, { roles: ['admin'] }) === undefined && !('nueva' in await pedir('racha', { quien: ANA })), 'la versión aparte: de fábrica no la ve nadie, ni Dlx, y no viaja nada');
+  ok((await abre('yo', true, ['admin'])).error && (await abre('todos')).error && nv(DANI) === undefined, 'un admin no abre las puertas, y no hay una para todos');
+  ok((await abre('yo')).prob.nueva.yo === 1 && nv(DANI) === 1 && nv(ANA, { roles: ['admin'] }) === undefined, 'primero, sólo Dlx');
+  await abre('staff');
+  ok(nv(ANA, { roles: ['asistente'] }) === 1 && nv(ANA, { roles: [] }) === undefined && nv(ANA) === undefined, 'después, quien tiene un rol del Dashboard');
+  const rep = o.leer('socio_repre');
+  o.guardar('socio_repre', { FFA: [{ id: EVA, n: 'Eva' }] });
+  const ev0 = nv(EVA); await abre('socios');
+  ok(ev0 === undefined && nv(EVA) === 1 && nv(CIRO) === undefined, 'al final, los representantes de los socios');
+  await due({ op: 'sumar', id: CIRO, grupo: 3 }); await due({ op: 'fechas', grupo: 3, desde: hoy, hasta: dia(2) }); await abre('probadores');
+  const ci0 = nv(CIRO); await yo(CIRO, 'aceptar');
+  ok(ci0 === undefined && nv(CIRO) === 1 && (await pedir('racha', { quien: CIRO })).nueva === 1 && nv(CIRO, { ahora: Date.now() + 9 * DIA }) === undefined, 'un beta tester la ve si aceptó y mientras su grupo está abierto');
+  for (const k of P.PUERTAS) await abre(k, false);
+  ok(![ANA, CIRO, DANI, EVA].some((q) => nv(q, { roles: ['owner'] })), 'y se cierran al momento');
+  await due({ op: 'quitar', id: CIRO }); await due({ op: 'fechas', grupo: 3 }); o.guardar('socio_repre', rep || {});
+
   // 🌐 las puertas del Worker
   const llego = [];
   let quien = ANA, roles = [];

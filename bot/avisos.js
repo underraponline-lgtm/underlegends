@@ -13345,12 +13345,15 @@ export class Avisos {
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);
-          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q) }));
+          return json(Object.assign(this.rachaDe(q), { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error, lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q),
+            nueva: PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) }) }));
         }
         const r = d.cobrar === 'dia' ? this.cobrarDia(q) : this.rachaDe(q);
         // 🏠 `lob`: si el evento de nuevos o el de regreso es para ti (bot/lobby_eventos.js), en el pedido que ya se hace
         // 🔎 `prob`: tu tarea de probador, y nada si no lo eres (bot/probadores.js)
-        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q) }));
+        // 🚪 `nueva`: si le toca la versión aparte de la página, y nada si no (bot/probadores.js, `veNueva()`)
+        return json(Object.assign(r, { bienvenida: await this.bienvenidaDe(q), lob: LE.tuyo(this, q, Date.now(), DUENO), prob: PB.tuyo(this, q),
+          nueva: PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) }) }));
       }
       // 🔗 lo del Pase para los roles vinculados (worker.js, `cuentaRol()`): sólo el nivel
       if (ruta === '/rol-datos') return json(this.rolDatos(d));
