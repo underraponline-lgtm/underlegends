@@ -11,6 +11,16 @@
   ],
   "cambios": [
   {
+   "version": "9.77",
+   "dia": "2026-12-27",
+   "cuando": "2026-12-27T02:40:00-05:00",
+   "titulo": "Tus tickets, con respuesta al momento",
+   "items": [
+    "Abres un ticket en Discord Rap Español por una duda, o por algo de la página o el bot, y **ULAYA te contesta en el momento** mirando tu caso: si ya estás verificado, qué te falta y dónde se hace.",
+    "¿No era eso? Toca **Llamar al equipo** y viene una persona. Si ULAYA no lo sabe, los llama sola."
+   ]
+  },
+  {
    "version": "9.76",
    "dia": "2026-12-27",
    "cuando": "2026-12-27T02:20:00-05:00",
