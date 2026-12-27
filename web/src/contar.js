@@ -2,7 +2,7 @@
 // salían cada uno por su lado: abrir la página eran cuatro pedidos y cada cambio de sección, tres, todos del cupo del día que
 // comparten la página y el bot. Ahora se juntan unos segundos y sale uno (`junto()` de bot/paginas/_worker.js, que los
 // reparte). Al irse —otra pestaña, otra app, cerrar— sale lo que haya, con `sendBeacon`.
-// ⚠️ SÓLO LO QUE NO ESPERA RESPUESTA. Y los dos códigos de la pestaña siguen siendo distintos (ver `codigoPestana()` en App.jsx)
+// ⚠️ SÓLO LO QUE NO ESPERA RESPUESTA. Y los dos códigos de la pestaña siguen siendo distintos (ver `codigoPestana()` en toques.js)
 
 //: cuánto se espera a que se junten: «estoy en la página» avisa 3 s después de cambiar de sección
 export const JUNTAR_MS = 4000;

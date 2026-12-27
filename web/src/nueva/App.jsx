@@ -20,7 +20,7 @@ import { LigaCtx, escenasCss } from './piezas.jsx';
 import { Cascara } from './cascara.jsx';
 import { Probando } from './probando.jsx';
 import { AvisoWeb } from './avisoweb.jsx';
-import { anotarSeccion, anotarVisita, estoyAqui, seccionDe } from './medir.js';
+import { abrio, anotarSeccion, anotarVisita, escucharToques, estoyAqui, llego, seccionDe } from './medir.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 tenderPuente();
@@ -92,7 +92,7 @@ class Aislada extends Component {
 const Cargando = () => <main className="nv-cargando" role="status"><span>Cargando</span><i aria-hidden="true"><i /></i></main>;
 
 const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta', perfiles: 'Perfil', llave: 'Llave', ligas: 'Ligas',
-  comunidad: 'Comunidad', crews: 'Crews', tienda: 'Tienda', pase: 'Pase', videos: 'Videos', socios: 'Servidores',
+  comunidad: 'Comunidad', crews: 'Crews', tienda: 'Tienda', pase: 'Pase', videos: 'Videos', socios: 'Servidores', plazas: 'Plazas', colabora: 'Colabora', postula: 'Postulaciones',
   entrada: 'Under Legends', guia: 'Guía', sueltas: 'Soporte' };
 
 export default function App() {
@@ -241,9 +241,14 @@ export default function App() {
 
   // qué se abre, una vez por día; y «estoy en la página»
   const seccion = seccionDe(ruta);
-  useEffect(() => { anotarSeccion(seccion); }, [seccion]);
   const [aqui] = useState(() => ({ s: seccion, o: null }));
   aqui.s = seccion;
+  const suSv = ruta.pagina === 'sv' ? String(ruta.partes[0] || '').toUpperCase() : '';
+  useEffect(() => { anotarSeccion(seccion); if (suSv) anotarSeccion('sv-' + suSv); }, [seccion, suSv]);
+  // el orden importa: primero de dónde llegó, después qué abrió
+  useEffect(() => { llego(); }, []);
+  useEffect(() => { abrio(seccion); }, [seccion]);
+  useEffect(() => escucharToques(() => aqui.s), []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { aqui.o = estoyAqui(() => aqui.s); return () => { if (aqui.o) aqui.o.parar(); aqui.o = null; }; }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const t = setTimeout(() => { if (aqui.o) aqui.o.avisar(30000); }, 3000); return () => clearTimeout(t); }, [seccion]); // eslint-disable-line react-hooks/exhaustive-deps
 

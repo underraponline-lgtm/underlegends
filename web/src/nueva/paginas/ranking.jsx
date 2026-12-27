@@ -9,6 +9,7 @@
 // si cambia allá, cambia acá.
 // ⚠️ Ningún color de rango, de división ni de servidor vive en ranking.css: salen de `liga.d.rangos`, `liga.d.div.c` y
 // `liga.svs`, y se ponen en línea.
+import { ver } from '../../visto.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './ranking.css?inline';
@@ -796,7 +797,7 @@ export default function Ranking({ liga, ruta, ir }) {
   if (sub === 'misiones') {
     return (
       <div className="rk-pag">
-        <section className="rk-es rk-solo-m" style={{ '--k': TONO.v[0], '--kt': TONO.v[1] }}>
+        <section {...ver('misiones')} className="rk-es rk-solo-m" style={{ '--k': TONO.v[0], '--kt': TONO.v[1] }}>
           <div className="rk-an">
             <div className="rk-fil2"><h1 className="rk-gr">Misiones de la semana</h1><button type="button" className="rk-lk" onClick={() => ir('ranking')}>Ver el Ranking</button></div>
             {liga.d.mis ? <Misiones liga={liga} /> : <Vacio titulo="Todavía no hay misiones" texto="Son cinco por semana, las mismas para todos, y se cumplen compitiendo." />}

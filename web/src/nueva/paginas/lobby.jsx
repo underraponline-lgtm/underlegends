@@ -4,6 +4,7 @@
 // Tres situaciones, por quién mira: nuevo (sin cuenta), sin verificar (con cuenta, sin nombre guardado) y verificado.
 // ⚠️ Sin dato no hay pieza: cada bloque se apaga solo si no tiene con qué. Nada de aquí es de ejemplo.
 // ⚠️ Una sola ventana sola por día (`unaPorDia()`): lo demás espera a que lo toquen.
+import { ver } from '../../visto.js';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './lobby.css?inline';
@@ -505,7 +506,7 @@ function SeBusca({ liga, ir }) {
   if (liga.pre || !sueltos.length) return null;
   const b = sueltos[Math.min(i, sueltos.length - 1)];
   return (
-    <div className="bus rep">
+    <div {...ver('buscados')} className="bus rep">
       <b className="gr">Se busca</b>
       <Cara k={b.k} n={b.n} t={0} className="lb-bi" />
       <p><b>{limpio(b.n)}</b>{b.m ? limpio(b.m) : ''}</p>
@@ -528,7 +529,7 @@ function Misiones({ liga, ir }) {
   const lista = M.lista.slice(0, 4);
   const todas = lista.every((x, j) => llevo(j) >= x.m);
   return (
-    <div className="lib rep">
+    <div {...ver('misiones')} className="lib rep">
       <h3 className="gr">{todas ? 'Hiciste todo' : liga.yo ? 'Tus misiones' : 'Las misiones'}</h3>
       <ul>{lista.map((x, j) => {
         const h = Math.min(llevo(j), x.m), cajas = Math.min(4, Math.max(1, Number(x.m) || 1));

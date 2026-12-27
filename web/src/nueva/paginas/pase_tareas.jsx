@@ -1,6 +1,7 @@
 // Las Tareas del Pase: las de hoy, las de la semana y las de toda la temporada. Se cumplen solas; aquí sólo se ven.
 // Los textos, las metas y la XP de cada una vienen del servidor (`/api/avisos/pase` y, sin cuenta, la lista pública de
 // `/api/avisos/pases`): la página no escribe ninguna. Copiado en chico de `TareasC` de web/src/pase.jsx.
+import { ver } from '../../visto.js';
 import { enNuevo, falta, xp } from './pase_util.jsx';
 
 const hechas = (xs) => xs.filter((x) => x.hecha).length;
@@ -39,7 +40,7 @@ export function Tareas({ M, ir }) {
   // la que tienes más cerca de la semana: va destacada
   const cerca = miembro ? semana.filter((x) => !x.hecha).sort((a, b) => (b.lleva || 0) / (b.meta || 1) - (a.lleva || 0) / (a.meta || 1))[0] : null;
   return (
-    <section className="pz-ta" id="pz-tareas" aria-labelledby="pz-t1"><div className="td-an">
+    <section {...ver('tareas')} className="pz-ta" id="pz-tareas" aria-labelledby="pz-t1"><div className="td-an">
       <div className="pz-tt"><h2 className="td-gr" id="pz-t1">Tareas para subir</h2>
         <p>Se cumplen solas y suben tu Pase. Para subir en el Ranking están las <button type="button" className="td-lk" onClick={() => ir('ranking/misiones')}>Misiones</button>.
           {doble ? <b className="pz-do"> Ahora valen por {String(doble[2]).replace('.', ',')}.</b> : null}{tiene ? <b className="pz-do"> Con Premium te dan {P.boost || 20} % más de XP.</b> : null}</p></div>

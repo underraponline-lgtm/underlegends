@@ -7,6 +7,7 @@
 // ⚠️ Mirar videos no da nada: ni Puntos ni misiones (las reglas de YouTube). «Guardar» y «Visto» viven en este aparato.
 // El reproductor habla por `postMessage` (sin el script de YouTube, que la página no deja cargar): es lo mínimo de
 // `useReproductor()` de web/src/reels.jsx, copiado, porque allá no está exportado.
+import { anotarMira } from '../../mira.js';
 import { useEffect, useRef, useState } from 'react';
 import { Cara, Escudo, Hoja } from '../piezas.jsx';
 import { quienMira, siglaDe } from '../../liga.js';
@@ -86,6 +87,15 @@ function useYT({ alTerminar }) {
   const actual = useRef('');
   const reloj = useRef(0);
   const fin = useRef(alTerminar);
+  // cuánto se miró de cada uno, para el orden de los shorts y los números de la Liga (../../mira.js)
+  const mira = useRef({ v: '', desde: 0, seg: 0, fin: false });
+  const para = () => { const m = mira.current; if (m.desde) { m.seg += (Date.now() - m.desde) / 1000; m.desde = 0; } };
+  const cierra = () => {
+    para();
+    const m = mira.current;
+    if (m.v && (m.seg > 0 || m.fin)) anotarMira(m.v, m.seg, m.fin);
+    mira.current = { v: '', desde: 0, seg: 0, fin: false };
+  };
   fin.current = alTerminar;
   const [vid, setVid] = useState('');
   const [mudo, setMudo] = useState(false);
@@ -108,15 +118,17 @@ function useYT({ alTerminar }) {
       const st = d.event === 'onStateChange' ? d.info : (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number' ? d.info.playerState : null);
       if (st === 1) {
         const v = actual.current;
+        if (mira.current.v !== v) { cierra(); mira.current.v = v; }
+        if (!mira.current.desde) mira.current.desde = Date.now();
         clearTimeout(reloj.current);
         reloj.current = setTimeout(() => { if (actual.current === v) marcarVisto(v); }, 3000);
       }
-      if (st === 2) clearTimeout(reloj.current);
-      if (st === 0) { marcarVisto(actual.current); if (fin.current) fin.current(); }
+      if (st === 2) { para(); clearTimeout(reloj.current); }
+      if (st === 0) { if (mira.current.v) mira.current.fin = true; cierra(); marcarVisto(actual.current); if (fin.current) fin.current(); }
       if (d.info && typeof d.info.muted === 'boolean') setMudo(d.info.muted);
     };
     window.addEventListener('message', oye);
-    return () => { window.removeEventListener('message', oye); clearTimeout(reloj.current); };
+    return () => { window.removeEventListener('message', oye); clearTimeout(reloj.current); cierra(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const alCargar = () => {
     const w = marco.current && marco.current.contentWindow;
@@ -132,12 +144,13 @@ function useYT({ alTerminar }) {
     poner(v, solo = false) {
       callar();
       clearTimeout(reloj.current);
+      if (v !== actual.current) cierra();
       actual.current = v;
       if (!vid) { listo.current = false; cola.current = []; setNacioMudo(!!solo); setMudo(!!solo); setVid(v); return; }
       manda('loadVideoById', [v]);
     },
     sonido(on) { manda(on ? 'unMute' : 'mute'); setMudo(!on); },
-    quitar() { clearTimeout(reloj.current); actual.current = ''; listo.current = false; cola.current = []; setVid(''); },
+    quitar() { cierra(); clearTimeout(reloj.current); actual.current = ''; listo.current = false; cola.current = []; setVid(''); },
   };
 }
 

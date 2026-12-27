@@ -2,12 +2,12 @@
 // misiones y tareas»). Un bloque con `{...ver('buscados')}` anota `ver:buscados` cuando la mitad del bloque —o media pantalla, si
 // es más alto que ella— estuvo un segundo a la vista sin nada adelante, y `toca:buscados` con el primer toque adentro. Cada uno,
 // una vez por visita (y por día, si la pestaña queda abierta). Lo lee `embudo()` de bot/pasos.js; lo dice /privacidad.
-// 💸 No sale ningún pedido por esto: va en la tanda de los toques (`anotarPaso()` de App.jsx), y con sus mismas reglas.
+// 💸 No sale ningún pedido por esto: va en la tanda de los toques (`anotarPaso()` de toques.js), y con sus mismas reglas.
 const UN_RATO = 1000;
 const ya = new Set();
 const esperas = new Map();
 let anotar = () => {};
-/** Quién lo anota (App.jsx) */
+/** Quién lo anota (toques.js) */
 export const alVer = (f) => { anotar = f; };
 
 function una(paso) {

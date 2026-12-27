@@ -1,27 +1,29 @@
 // Lo que la página cuenta de sí misma, igual que la de hoy (`web/src/App.jsx`): la visita del día, qué secciones se abren
 // y «estoy en la página». Nunca quién: el Worker sólo suma, y quién eres lo sabe por tu sesión. Ni los robots ni el
 // navegador del dueño. ⚠️ Las listas (`SECC`) y los minutos tienen que ser los de `bot/avisos.js` (`SECC_EV`, `AQUI_MIN`).
-import { DUENO } from '../liga.js';
 import { noEsGente } from '../errores.js';
 import { contar } from '../contar.js';
+import { LLEGO_DE, anotarLlegada, anotarPaso, codigoPestana, contarClic, esDuenoAca } from '../toques.js';
+import { tocado } from '../visto.js';
 
-const SECC = new Set(['inicio', 'eventos', 'ranking', 'perfil', 'servidor', 'crew', 'pais', 'llave', 'cuenta', 'ajustes', 'inventario', 'guia']);
+const SECC = new Set(['inicio', 'eventos', 'ranking', 'perfil', 'servidor', 'crew', 'pais', 'llave', 'cuenta', 'ajustes', 'inventario', 'guia', 'reels', 'competencias',
+  'publicaciones', 'ligas', 'salon', 'pase', 'tienda', 'invitar', 'socios', 'socio', 'crews', 'plazas', 'pro', 'bienvenida',
+  // las que la de hoy no tiene
+  'comunidad', 'rival', 'tag', 'soporte', 'colabora', 'postula']);
+//: la ruta de la nueva -> la palabra con la que la cuenta la de hoy: el número sigue siendo el mismo al cambiar de página
+const PALABRA = { '': 'inicio', r: 'perfil', sv: 'servidor', videos: 'reels', competencia: 'competencias', entrada: 'bienvenida' };
 const AQUI_MIN = 4;
 const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 
-function esDueno() {
-  try { return String((JSON.parse(localStorage.getItem('lg:dc') || 'null') || {}).id || '') === DUENO; } catch (e) { return false; }
-}
-
 /** La sección que se cuenta de una ruta: la misma palabra que usa la página de hoy */
 export function seccionDe(ruta) {
-  const p = ruta.pagina;
-  return p === '' ? 'inicio' : p === 'r' ? 'perfil' : p === 'sv' ? 'servidor' : p;
+  return PALABRA[ruta.pagina] || ruta.pagina;
 }
 
 /** Una vez por día y por navegador (`lg:secc`). Lo que no está en la lista no se manda */
 export function anotarSeccion(k) {
-  if (!SECC.has(k)) return;
+  // `sv-FFA`: la página de cada servidor, para el panel de su dueño
+  if (!SECC.has(k) && !/^sv-[A-Z]{2,6}$/.test(k)) return;
   try {
     const hoy = hoyET();
     let m = null;
@@ -37,7 +39,7 @@ export function anotarSeccion(k) {
 /** Una visita por día y por navegador, y la primera de la semana (lunes a domingo, hora del este) */
 export function anotarVisita() {
   try {
-    if (noEsGente() || esDueno()) return;
+    if (noEsGente() || esDuenoAca()) return;
     const hoy = hoyET();
     const d0 = Date.parse(hoy + 'T12:00:00Z');
     const lunes = new Date(d0 - ((new Date(d0).getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10);
@@ -49,19 +51,11 @@ export function anotarVisita() {
     localStorage.setItem('lg:visita', hoy);
     if (sem) localStorage.setItem('lg:visita_sem', lunes);
     if (ya) { contar('visita', { sem: 1, ya: 1 }); return; }
-    contar('visita', Object.assign(sem ? { sem: 1 } : {}, vu >= -1 && vu <= 400 ? { vu } : {}));
+    // de qué link llegó: sólo el canal (un botón del bot o una notificación va en su camino, `anotarLlegada()`)
+    const de = /^(dc|push)-/.test(LLEGO_DE) ? '' : LLEGO_DE;
+    if (de && !localStorage.getItem('lg:de')) localStorage.setItem('lg:de', JSON.stringify({ de, dia: hoy }));
+    contar('visita', Object.assign(de ? { de } : {}, sem ? { sem: 1 } : {}, vu >= -1 && vu <= 400 ? { vu } : {}));
   } catch (e) { /* sin almacenamiento, no se cuenta */ }
-}
-
-function codigoPestana() {
-  try {
-    let k = sessionStorage.getItem('lg:aqui') || '';
-    if (!/^[a-z0-9]{10,24}$/.test(k)) {
-      k = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-      sessionStorage.setItem('lg:aqui', k);
-    }
-    return k;
-  } catch (e) { return ''; }
 }
 
 /**
@@ -70,11 +64,11 @@ function codigoPestana() {
  */
 export function estoyAqui(leer) {
   if (noEsGente()) return null;
-  const k = codigoPestana();
+  const k = codigoPestana('lg:aqui');
   if (!k) return null;
   let ult = 0;
   const avisar = (freno, fin) => {
-    if ((!fin && document.visibilityState !== 'visible') || esDueno() || Date.now() - ult < freno) return;
+    if ((!fin && document.visibilityState !== 'visible') || esDuenoAca() || Date.now() - ult < freno) return;
     ult = Date.now();
     // al irse no hace falta mandarlo acá: `contar.js` suelta la tanda con `sendBeacon` cuando la pestaña se esconde
     contar('aqui', { k, s: leer() });
@@ -84,4 +78,18 @@ export function estoyAqui(leer) {
   const vis = () => (document.visibilityState === 'hidden' ? avisar(15000, true) : avisar(60000));
   document.addEventListener('visibilitychange', vis);
   return { avisar, parar: () => { clearInterval(t); document.removeEventListener('visibilitychange', vis); } };
+}
+
+/** El camino de la visita: de dónde llegó (una vez) y cada sección que abre */
+export const llego = () => anotarLlegada();
+export const abrio = (seccion) => anotarPaso(String(seccion).replace(/[^a-z0-9-]/gi, '').toLowerCase().slice(0, 20) + ':· abre');
+/** Todo lo que se toca, como «sección:etiqueta» (lo mismo que cuenta la de hoy). Devuelve cómo dejar de escuchar */
+export function escucharToques(leer) {
+  const f = (e) => {
+    const t = e.composedPath ? e.composedPath()[0] : e.target;
+    const el = t && t.closest ? t.closest('a, button, [role="button"], [role="tab"], summary, select') : null;
+    if (el) { contarClic(leer(), el); tocado(t); }
+  };
+  window.addEventListener('click', f, true);
+  return () => window.removeEventListener('click', f, true);
 }
