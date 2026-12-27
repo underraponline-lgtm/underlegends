@@ -572,6 +572,1006 @@
    "t": "2026-12-27T14:20:44Z",
    "fin": "2026-12-28T16:00:00Z",
    "e": "activo"
+  },
+  {
+   "id": 59,
+   "cabeza": "PRAISERIZA",
+   "monto": 1000,
+   "t": "2026-11-26T20:14:33Z",
+   "fin": "2026-11-30T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 58,
+   "cabeza": "Erian",
+   "monto": 5000,
+   "t": "2026-11-25T09:49:51Z",
+   "fin": "2026-11-30T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Bloody",
+     1667
+    ],
+    [
+     "Ivan",
+     1667
+    ],
+    [
+     "Prosu",
+     1666
+    ]
+   ],
+   "ev": {
+    "n": 727,
+    "nombre": "estoy aburrido vol 1",
+    "sv": "FFA",
+    "t": "2026-11-29T16:22:20Z"
+   }
+  },
+  {
+   "id": 57,
+   "cabeza": "Erian",
+   "monto": 2500,
+   "t": "2026-11-17T07:20:16Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Yeyox",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 666,
+    "nombre": "CHOP COMPE NOCTURNA V.1",
+    "sv": "CH",
+    "t": "2026-11-20T02:47:21Z"
+   }
+  },
+  {
+   "id": 56,
+   "cabeza": "Erian",
+   "monto": 5000,
+   "t": "2026-11-17T07:20:15Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Yeyox",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 666,
+    "nombre": "CHOP COMPE NOCTURNA V.1",
+    "sv": "CH",
+    "t": "2026-11-20T02:47:21Z"
+   }
+  },
+  {
+   "id": 55,
+   "cabeza": "Erian",
+   "monto": 5000,
+   "t": "2026-11-17T07:20:14Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Yeyox",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 666,
+    "nombre": "CHOP COMPE NOCTURNA V.1",
+    "sv": "CH",
+    "t": "2026-11-20T02:47:21Z"
+   }
+  },
+  {
+   "id": 54,
+   "cabeza": "Erian",
+   "monto": 5000,
+   "t": "2026-11-17T07:20:11Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Yeyox",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 666,
+    "nombre": "CHOP COMPE NOCTURNA V.1",
+    "sv": "CH",
+    "t": "2026-11-20T02:47:21Z"
+   }
+  },
+  {
+   "id": 53,
+   "cabeza": "Erian",
+   "monto": 2500,
+   "t": "2026-11-17T04:40:43Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Yeyox",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 666,
+    "nombre": "CHOP COMPE NOCTURNA V.1",
+    "sv": "CH",
+    "t": "2026-11-20T02:47:21Z"
+   }
+  },
+  {
+   "id": 52,
+   "cabeza": "Vandu",
+   "monto": 500,
+   "t": "2026-11-17T04:40:26Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Karma",
+     250
+    ],
+    [
+     "LRS",
+     250
+    ]
+   ],
+   "ev": {
+    "n": 661,
+    "nombre": "CHOP ES CEO V.4",
+    "sv": "CH",
+    "t": "2026-11-18T03:02:41Z"
+   }
+  },
+  {
+   "id": 51,
+   "cabeza": "Panchok",
+   "monto": 500,
+   "t": "2026-11-17T04:40:21Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 50,
+   "cabeza": "Six",
+   "monto": 500,
+   "t": "2026-11-17T04:40:18Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Kyss",
+     167
+    ],
+    [
+     "Trelok",
+     167
+    ],
+    [
+     "Vandu",
+     166
+    ]
+   ],
+   "ev": {
+    "n": 665,
+    "nombre": "GRISELDA TIME VOL. 7",
+    "sv": "FFA",
+    "t": "2026-11-19T23:53:40Z"
+   }
+  },
+  {
+   "id": 49,
+   "cabeza": "Verc",
+   "monto": 500,
+   "t": "2026-11-17T04:40:17Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 48,
+   "cabeza": "PichulaMc",
+   "monto": 500,
+   "t": "2026-11-17T04:37:34Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 47,
+   "cabeza": "Snow",
+   "monto": 500,
+   "t": "2026-11-17T04:37:33Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Deko",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 660,
+    "nombre": "NEW GENESIS",
+    "sv": "FFA",
+    "t": "2026-11-18T04:56:25Z"
+   }
+  },
+  {
+   "id": 46,
+   "cabeza": "Makmah",
+   "monto": 500,
+   "t": "2026-11-17T04:37:30Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "mats",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 664,
+    "nombre": "CHOP COMPE CHILL V.1",
+    "sv": "CH",
+    "t": "2026-11-19T19:39:40Z"
+   }
+  },
+  {
+   "id": 45,
+   "cabeza": "PRAISERIZA",
+   "monto": 500,
+   "t": "2026-11-17T04:37:21Z",
+   "fin": "2026-11-23T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "rodrilp",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 660,
+    "nombre": "NEW GENESIS",
+    "sv": "FFA",
+    "t": "2026-11-18T04:56:25Z"
+   }
+  },
+  {
+   "id": 44,
+   "cabeza": "Erian",
+   "monto": 1000,
+   "t": "2026-11-13T16:39:48Z",
+   "fin": "2026-11-16T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Fazer",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 631,
+    "nombre": "SNAKE INSIGNIA 8 8",
+    "sv": "SR",
+    "t": "2026-11-13T22:23:00Z"
+   }
+  },
+  {
+   "id": 43,
+   "cabeza": "araya",
+   "monto": 2500,
+   "t": "2026-11-11T05:31:12Z",
+   "fin": "2026-11-16T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Artezzy",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 632,
+    "nombre": "RANKED 2",
+    "sv": "FDS",
+    "t": "2026-11-14T00:34:41Z"
+   }
+  },
+  {
+   "id": 42,
+   "cabeza": "MCO",
+   "monto": 500,
+   "t": "2026-11-08T03:36:44Z",
+   "fin": "2026-11-09T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PRAISERIZA",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 593,
+    "nombre": "QCYO RAPEEN 12",
+    "sv": "FFA",
+    "t": "2026-11-09T03:16:00Z"
+   }
+  },
+  {
+   "id": 41,
+   "cabeza": "OG",
+   "monto": 2500,
+   "t": "2026-11-06T17:08:48Z",
+   "fin": "2026-11-09T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Carlosss",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 623,
+    "nombre": "Red Bull Crew VENEC",
+    "sv": "ACAD",
+    "t": "2026-11-07T21:37:35Z"
+   }
+  },
+  {
+   "id": 40,
+   "cabeza": "OG",
+   "monto": 1000,
+   "t": "2026-11-06T17:08:44Z",
+   "fin": "2026-11-09T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Carlosss",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 623,
+    "nombre": "Red Bull Crew VENEC",
+    "sv": "ACAD",
+    "t": "2026-11-07T21:37:35Z"
+   }
+  },
+  {
+   "id": 39,
+   "cabeza": "Oasis",
+   "monto": 1000,
+   "t": "2026-11-05T21:00:28Z",
+   "fin": "2026-11-09T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 38,
+   "cabeza": "Oasis",
+   "monto": 500,
+   "t": "2026-11-05T21:00:27Z",
+   "fin": "2026-11-09T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 37,
+   "cabeza": "Oasis",
+   "monto": 5000,
+   "t": "2026-11-05T21:00:21Z",
+   "fin": "2026-11-09T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 36,
+   "cabeza": "Agus",
+   "monto": 500,
+   "t": "2026-10-31T22:21:36Z",
+   "fin": "2026-11-02T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 35,
+   "cabeza": "Liberia",
+   "monto": 500,
+   "t": "2026-10-31T22:21:30Z",
+   "fin": "2026-11-02T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 34,
+   "cabeza": "Liberia",
+   "monto": 2500,
+   "t": "2026-10-31T22:21:24Z",
+   "fin": "2026-11-02T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 33,
+   "cabeza": "Mr Still Ballin",
+   "monto": 1000,
+   "t": "2026-10-31T22:21:08Z",
+   "fin": "2026-11-02T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 32,
+   "cabeza": "Mr Still Ballin",
+   "monto": 500,
+   "t": "2026-10-31T22:21:08Z",
+   "fin": "2026-11-02T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 31,
+   "cabeza": "Mr Still Ballin",
+   "monto": 2500,
+   "t": "2026-10-31T22:21:07Z",
+   "fin": "2026-11-02T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 30,
+   "cabeza": "Miniboy",
+   "monto": 1000,
+   "t": "2026-10-24T00:14:40Z",
+   "fin": "2026-10-26T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PichulaMc",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 505,
+    "nombre": "19 CUP FUTCARD EDICIÓN 5",
+    "sv": "DDF",
+    "t": "2026-10-24T01:11:48Z"
+   }
+  },
+  {
+   "id": 29,
+   "cabeza": "Majiztral",
+   "monto": 500,
+   "t": "2026-10-21T01:23:50Z",
+   "fin": "2026-10-26T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "BLUE BURKA",
+     125
+    ],
+    [
+     "BNA",
+     125
+    ],
+    [
+     "PichulaMc",
+     125
+    ],
+    [
+     "Polosport",
+     125
+    ]
+   ],
+   "ev": {
+    "n": 497,
+    "nombre": "qcyo rapeen 2",
+    "sv": "FFA",
+    "t": "2026-10-22T00:30:05Z"
+   }
+  },
+  {
+   "id": 28,
+   "cabeza": "Majiztral",
+   "monto": 1000,
+   "t": "2026-10-20T01:52:21Z",
+   "fin": "2026-10-26T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "BLUE BURKA",
+     250
+    ],
+    [
+     "BNA",
+     250
+    ],
+    [
+     "PichulaMc",
+     250
+    ],
+    [
+     "Polosport",
+     250
+    ]
+   ],
+   "ev": {
+    "n": 497,
+    "nombre": "qcyo rapeen 2",
+    "sv": "FFA",
+    "t": "2026-10-22T00:30:05Z"
+   }
+  },
+  {
+   "id": 27,
+   "cabeza": "Verc",
+   "monto": 5000,
+   "t": "2026-10-18T19:24:59Z",
+   "fin": "2026-10-19T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Guess",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 484,
+    "nombre": "LA BELLA ARTE DE LA DESGRACIA VOL7",
+    "sv": "FFA",
+    "t": "2026-10-18T20:57:26Z"
+   }
+  },
+  {
+   "id": 26,
+   "cabeza": "Lvel",
+   "monto": 500,
+   "t": "2026-10-18T08:28:09Z",
+   "fin": "2026-10-19T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "1200",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 484,
+    "nombre": "LA BELLA ARTE DE LA DESGRACIA VOL7",
+    "sv": "FFA",
+    "t": "2026-10-18T20:57:26Z"
+   }
+  },
+  {
+   "id": 25,
+   "cabeza": "Mathhias",
+   "monto": 1000,
+   "t": "2026-10-18T01:03:51Z",
+   "fin": "2026-10-19T15:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 24,
+   "cabeza": "Lvel",
+   "monto": 2500,
+   "t": "2026-10-17T13:34:04Z",
+   "fin": "2026-10-19T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "1200",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 484,
+    "nombre": "LA BELLA ARTE DE LA DESGRACIA VOL7",
+    "sv": "FFA",
+    "t": "2026-10-18T20:57:26Z"
+   }
+  },
+  {
+   "id": 23,
+   "cabeza": "Erian",
+   "monto": 1000,
+   "t": "2026-10-13T18:14:02Z",
+   "fin": "2026-10-19T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Tuca",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 471,
+    "nombre": "DEM UZBEKISTAN FECHA 3",
+    "sv": "FFA",
+    "t": "2026-10-14T19:38:23Z"
+   }
+  },
+  {
+   "id": 22,
+   "cabeza": "Motera",
+   "monto": 1000,
+   "t": "2026-10-13T18:13:40Z",
+   "fin": "2026-10-19T15:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 21,
+   "cabeza": "Jupiter",
+   "monto": 2500,
+   "t": "2026-10-13T03:16:53Z",
+   "fin": "2026-10-19T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Emilio Alva",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 482,
+    "nombre": "MUNDIALITO",
+    "sv": "ACAD",
+    "t": "2026-10-17T22:03:08Z"
+   }
+  },
+  {
+   "id": 20,
+   "cabeza": "PichulaMc",
+   "monto": 5000,
+   "t": "2026-10-10T13:55:58Z",
+   "fin": "2026-10-12T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PIERR",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 447,
+    "nombre": "LA REDENCION",
+    "sv": "FFA",
+    "t": "2026-10-11T02:39:38Z"
+   }
+  },
+  {
+   "id": 19,
+   "cabeza": "Geoka",
+   "monto": 2500,
+   "t": "2026-10-08T20:19:14Z",
+   "fin": "2026-10-12T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PichulaMc",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 431,
+    "nombre": "LA REDENCIÓN VOL.1",
+    "sv": "FFA",
+    "t": "2026-10-08T23:25:35Z"
+   }
+  },
+  {
+   "id": 18,
+   "cabeza": "Oasis",
+   "monto": 5000,
+   "t": "2026-10-08T14:07:13Z",
+   "fin": "2026-10-12T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Six",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 431,
+    "nombre": "LA REDENCIÓN VOL.1",
+    "sv": "FFA",
+    "t": "2026-10-08T23:25:35Z"
+   }
+  },
+  {
+   "id": 17,
+   "cabeza": "Snow",
+   "monto": 2500,
+   "t": "2026-10-07T18:02:39Z",
+   "fin": "2026-10-12T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PRAISERIZA",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 423,
+    "nombre": "DESGRACIAS EN BELLAS ARTES VOL1",
+    "sv": "FFA",
+    "t": "2026-10-07T19:45:45Z"
+   }
+  },
+  {
+   "id": 16,
+   "cabeza": "Snow",
+   "monto": 500,
+   "t": "2026-10-07T18:02:36Z",
+   "fin": "2026-10-12T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PRAISERIZA",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 423,
+    "nombre": "DESGRACIAS EN BELLAS ARTES VOL1",
+    "sv": "FFA",
+    "t": "2026-10-07T19:45:45Z"
+   }
+  },
+  {
+   "id": 15,
+   "cabeza": "Snow",
+   "monto": 1000,
+   "t": "2026-10-07T18:02:36Z",
+   "fin": "2026-10-12T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PRAISERIZA",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 423,
+    "nombre": "DESGRACIAS EN BELLAS ARTES VOL1",
+    "sv": "FFA",
+    "t": "2026-10-07T19:45:45Z"
+   }
+  },
+  {
+   "id": 14,
+   "cabeza": "Snow",
+   "monto": 5000,
+   "t": "2026-10-07T17:50:28Z",
+   "fin": "2026-10-12T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PRAISERIZA",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 423,
+    "nombre": "DESGRACIAS EN BELLAS ARTES VOL1",
+    "sv": "FFA",
+    "t": "2026-10-07T19:45:45Z"
+   }
+  },
+  {
+   "id": 13,
+   "cabeza": "Snow",
+   "monto": 500,
+   "t": "2026-10-07T17:44:49Z",
+   "fin": "2026-10-12T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PRAISERIZA",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 423,
+    "nombre": "DESGRACIAS EN BELLAS ARTES VOL1",
+    "sv": "FFA",
+    "t": "2026-10-07T19:45:45Z"
+   }
+  },
+  {
+   "id": 12,
+   "cabeza": "Snow",
+   "monto": 5000,
+   "t": "2026-10-07T17:44:42Z",
+   "fin": "2026-10-12T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PRAISERIZA",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 423,
+    "nombre": "DESGRACIAS EN BELLAS ARTES VOL1",
+    "sv": "FFA",
+    "t": "2026-10-07T19:45:45Z"
+   }
+  },
+  {
+   "id": 11,
+   "cabeza": "Lord Viruzz",
+   "monto": 500,
+   "t": "2026-10-05T19:28:29Z",
+   "fin": "2026-10-12T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Snow",
+     250
+    ],
+    [
+     "Velatz",
+     250
+    ]
+   ],
+   "ev": {
+    "n": 412,
+    "nombre": "PRITTY FREE CLASIFICATORIA 3",
+    "sv": "FFA",
+    "t": "2026-10-06T02:55:12Z"
+   }
+  },
+  {
+   "id": 10,
+   "cabeza": "Catarsis",
+   "monto": 500,
+   "t": "2026-10-04T03:21:14Z",
+   "fin": "2026-10-05T15:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 9,
+   "cabeza": "Zignos",
+   "monto": 500,
+   "t": "2026-10-03T21:14:55Z",
+   "fin": "2026-10-05T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "SGB",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 400,
+    "nombre": "VALHALLA VOL1",
+    "sv": "ACAD",
+    "t": "2026-10-04T23:05:06Z"
+   }
+  },
+  {
+   "id": 8,
+   "cabeza": "Hassan",
+   "monto": 1000,
+   "t": "2026-10-03T20:08:13Z",
+   "fin": "2026-10-05T15:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "PichulaMc",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 389,
+    "nombre": "RED BULL NACIONAL ALBICELESTE",
+    "sv": "URBF",
+    "t": "2026-10-03T22:26:19Z"
+   }
+  },
+  {
+   "id": 7,
+   "cabeza": "Makmah",
+   "monto": 2500,
+   "t": "2026-10-03T19:20:08Z",
+   "fin": "2026-10-05T15:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 6,
+   "cabeza": "Jupiter",
+   "monto": 500,
+   "t": "2026-10-02T03:23:33Z",
+   "fin": "2026-10-05T04:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 5,
+   "cabeza": "Colesito",
+   "monto": 1000,
+   "t": "2026-10-01T20:53:08Z",
+   "fin": "2026-10-05T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Lambroggini",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 377,
+    "nombre": "DESGRACIAS EN TOKYO VOL 20",
+    "sv": "FFA",
+    "t": "2026-10-01T21:25:37Z"
+   }
+  },
+  {
+   "id": 4,
+   "cabeza": "Makmah",
+   "monto": 1000,
+   "t": "2026-10-01T20:52:51Z",
+   "fin": "2026-10-05T04:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 3,
+   "cabeza": "Bloody",
+   "monto": 1000,
+   "t": "2026-10-01T20:52:40Z",
+   "fin": "2026-10-05T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Abyssus",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 377,
+    "nombre": "DESGRACIAS EN TOKYO VOL 20",
+    "sv": "FFA",
+    "t": "2026-10-01T21:25:37Z"
+   }
+  },
+  {
+   "id": 2,
+   "cabeza": "Majiztral",
+   "monto": 1000,
+   "t": "2026-10-01T20:52:27Z",
+   "fin": "2026-10-05T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "NXUZ",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 395,
+    "nombre": "JH DE LA CRUZ CUP",
+    "sv": "DDF",
+    "t": "2026-10-04T20:25:08Z"
+   }
+  },
+  {
+   "id": 1,
+   "cabeza": "Panchok",
+   "monto": 1000,
+   "t": "2026-10-01T20:52:11Z",
+   "fin": "2026-10-05T04:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Zetryko",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 401,
+    "nombre": "COPA DE GRUPOS LCW",
+    "sv": "ACAD",
+    "t": "2026-10-03T21:05:11Z"
+   }
   }
  ],
  "suma": {
@@ -585,11 +1585,42 @@
   "OG": 11100,
   "Panchok": 13000,
   "Player": 1000,
+  "Bloody": 1667,
+  "Ivan": 1667,
+  "Prosu": 8166,
+  "Yeyox": 20000,
+  "Karma": 250,
+  "LRS": 250,
+  "Kyss": 167,
+  "Trelok": 167,
+  "Vandu": 166,
+  "Deko": 500,
+  "mats": 500,
+  "rodrilp": 500,
+  "Fazer": 1000,
+  "Artezzy": 2500,
+  "PRAISERIZA": 15000,
+  "Carlosss": 3500,
+  "PichulaMc": 4875,
+  "BLUE BURKA": 375,
+  "BNA": 375,
+  "Polosport": 375,
+  "Guess": 5000,
+  "1200": 3000,
+  "Tuca": 1000,
+  "Emilio Alva": 2500,
+  "PIERR": 5000,
+  "Six": 6200,
+  "Snow": 250,
+  "Velatz": 250,
+  "SGB": 500,
+  "Lambroggini": 1000,
+  "Abyssus": 1000,
+  "NXUZ": 1000,
+  "Zetryko": 1000,
   "Rodas": 2400,
   "Sainos": 1700,
   "Paria": 1200,
-  "Six": 1200,
-  "Prosu": 6500,
   "Volk": 2400,
   "CJ": 1700,
   "Juasmio": 1700,
