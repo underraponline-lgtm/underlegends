@@ -2,578 +2,6 @@
  "_leeme": "El precio por cabeza: lo arma bot/precios.py en el ciclo (paso 2b4). Las reglas y los números viven en ese archivo.",
  "precios": [
   {
-   "id": 60,
-   "cabeza": "Makmah",
-   "monto": 500,
-   "t": "2026-11-28T17:15:05Z",
-   "fin": "2026-11-30T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Xervoe",
-     500
-    ]
-   ],
-   "ev": {
-    "n": 728,
-    "nombre": "DISCORD TIENE LETRA BORN AGAIN II",
-    "sv": "FFA",
-    "t": "2026-11-29T18:19:37Z"
-   }
-  },
-  {
-   "id": 61,
-   "cabeza": "Erian",
-   "monto": 500,
-   "t": "2026-11-30T21:53:23Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 62,
-   "cabeza": "PichulaMc",
-   "monto": 2500,
-   "t": "2026-12-03T17:34:33Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 63,
-   "cabeza": "Oasis",
-   "monto": 5000,
-   "t": "2026-12-03T17:34:39Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Zafeyn",
-     5000
-    ]
-   ],
-   "ev": {
-    "n": 761,
-    "nombre": "HEINEKEN FREE",
-    "sv": "FFA",
-    "t": "2026-12-05T22:37:38Z"
-   }
-  },
-  {
-   "id": 64,
-   "cabeza": "PRAISERIZA",
-   "monto": 1000,
-   "t": "2026-12-03T17:34:43Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Neo",
-     500
-    ],
-    [
-     "Oasis",
-     500
-    ]
-   ],
-   "ev": {
-    "n": 762,
-    "nombre": "HEINEKEN FREE",
-    "sv": "FFA",
-    "t": "2026-12-06T20:19:24Z"
-   }
-  },
-  {
-   "id": 65,
-   "cabeza": "Erian",
-   "monto": 500,
-   "t": "2026-12-04T01:53:48Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 66,
-   "cabeza": "PichulaMc",
-   "monto": 500,
-   "t": "2026-12-05T06:32:02Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 67,
-   "cabeza": "PRAISERIZA",
-   "monto": 5000,
-   "t": "2026-12-05T06:32:10Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Neo",
-     2500
-    ],
-    [
-     "Oasis",
-     2500
-    ]
-   ],
-   "ev": {
-    "n": 762,
-    "nombre": "HEINEKEN FREE",
-    "sv": "FFA",
-    "t": "2026-12-06T20:19:24Z"
-   }
-  },
-  {
-   "id": 68,
-   "cabeza": "MCO",
-   "monto": 500,
-   "t": "2026-12-07T08:56:08Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 69,
-   "cabeza": "Oasis",
-   "monto": 5000,
-   "t": "2026-12-07T08:56:20Z",
-   "fin": "2026-12-07T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 70,
-   "cabeza": "Makmah",
-   "monto": 5000,
-   "t": "2026-12-07T19:56:57Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "TøKīØ🦠🧠",
-     5000
-    ]
-   ],
-   "ev": {
-    "n": 777,
-    "nombre": "Matito Under",
-    "sv": "UFLUC",
-    "t": "2026-12-10T01:29:06Z"
-   }
-  },
-  {
-   "id": 71,
-   "cabeza": "PichulaMc",
-   "monto": 1000,
-   "t": "2026-12-08T05:36:26Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 72,
-   "cabeza": "Erian",
-   "monto": 1000,
-   "t": "2026-12-08T05:36:30Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 73,
-   "cabeza": "PRAISERIZA",
-   "monto": 1000,
-   "t": "2026-12-08T05:36:33Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 74,
-   "cabeza": "MCO",
-   "monto": 1000,
-   "t": "2026-12-08T05:36:36Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Agus",
-     1000
-    ]
-   ],
-   "ev": {
-    "n": 775,
-    "nombre": "SNAKE INSIGNIA",
-    "sv": "SR",
-    "t": "2026-12-08T14:21:47Z"
-   }
-  },
-  {
-   "id": 75,
-   "cabeza": "Panchok",
-   "monto": 2500,
-   "t": "2026-12-08T05:36:40Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 76,
-   "cabeza": "Oasis",
-   "monto": 5000,
-   "t": "2026-12-08T05:36:44Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 77,
-   "cabeza": "Over",
-   "monto": 500,
-   "t": "2026-12-08T05:36:49Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 78,
-   "cabeza": "Snow",
-   "monto": 1000,
-   "t": "2026-12-08T17:54:36Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 79,
-   "cabeza": "Makmah",
-   "monto": 1000,
-   "t": "2026-12-13T18:08:54Z",
-   "fin": "2026-12-14T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 80,
-   "cabeza": "MCO",
-   "monto": 1000,
-   "t": "2026-12-15T01:00:43Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Over",
-     1000
-    ]
-   ],
-   "ev": {
-    "n": 809,
-    "nombre": "ESPECIAL NAVIDEÑO 2026",
-    "sv": "CH",
-    "t": "2026-12-18T05:41:30Z"
-   }
-  },
-  {
-   "id": 81,
-   "cabeza": "Panchok",
-   "monto": 1000,
-   "t": "2026-12-15T01:00:47Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "OG",
-     1000
-    ]
-   ],
-   "ev": {
-    "n": 823,
-    "nombre": "Opening Especial Pashion 4",
-    "sv": "ACAD",
-    "t": "2026-12-17T18:49:52Z"
-   }
-  },
-  {
-   "id": 82,
-   "cabeza": "Oasis",
-   "monto": 500,
-   "t": "2026-12-15T01:00:54Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Over",
-     500
-    ]
-   ],
-   "ev": {
-    "n": 809,
-    "nombre": "ESPECIAL NAVIDEÑO 2026",
-    "sv": "CH",
-    "t": "2026-12-18T05:41:30Z"
-   }
-  },
-  {
-   "id": 83,
-   "cabeza": "Erian",
-   "monto": 500,
-   "t": "2026-12-15T01:00:57Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 84,
-   "cabeza": "Makmah",
-   "monto": 5000,
-   "t": "2026-12-15T22:00:00Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Panchok",
-     5000
-    ]
-   ],
-   "ev": {
-    "n": 823,
-    "nombre": "Opening Especial Pashion 4",
-    "sv": "ACAD",
-    "t": "2026-12-17T18:49:52Z"
-   }
-  },
-  {
-   "id": 85,
-   "cabeza": "MCO",
-   "monto": 5000,
-   "t": "2026-12-15T22:00:13Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Over",
-     5000
-    ]
-   ],
-   "ev": {
-    "n": 809,
-    "nombre": "ESPECIAL NAVIDEÑO 2026",
-    "sv": "CH",
-    "t": "2026-12-18T05:41:30Z"
-   }
-  },
-  {
-   "id": 86,
-   "cabeza": "Panchok",
-   "monto": 500,
-   "t": "2026-12-15T22:00:21Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "OG",
-     500
-    ]
-   ],
-   "ev": {
-    "n": 823,
-    "nombre": "Opening Especial Pashion 4",
-    "sv": "ACAD",
-    "t": "2026-12-17T18:49:52Z"
-   }
-  },
-  {
-   "id": 87,
-   "cabeza": "LAST",
-   "monto": 1000,
-   "t": "2026-12-16T00:31:10Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Player",
-     1000
-    ]
-   ],
-   "ev": {
-    "n": 821,
-    "nombre": "Opening Especial Pashion 3",
-    "sv": "ACAD",
-    "t": "2026-12-16T18:46:55Z"
-   }
-  },
-  {
-   "id": 88,
-   "cabeza": "PichulaMc",
-   "monto": 500,
-   "t": "2026-12-17T01:40:43Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Panchok",
-     500
-    ]
-   ],
-   "ev": {
-    "n": 824,
-    "nombre": "COMPE DE FREESTYLE",
-    "sv": "WOF",
-    "t": "2026-12-19T16:41:48Z"
-   }
-  },
-  {
-   "id": 89,
-   "cabeza": "PichulaMc",
-   "monto": 2500,
-   "t": "2026-12-17T01:42:24Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Panchok",
-     2500
-    ]
-   ],
-   "ev": {
-    "n": 824,
-    "nombre": "COMPE DE FREESTYLE",
-    "sv": "WOF",
-    "t": "2026-12-19T16:41:48Z"
-   }
-  },
-  {
-   "id": 90,
-   "cabeza": "PichulaMc",
-   "monto": 2500,
-   "t": "2026-12-17T01:42:38Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Panchok",
-     2500
-    ]
-   ],
-   "ev": {
-    "n": 824,
-    "nombre": "COMPE DE FREESTYLE",
-    "sv": "WOF",
-    "t": "2026-12-19T16:41:48Z"
-   }
-  },
-  {
-   "id": 91,
-   "cabeza": "PichulaMc",
-   "monto": 2500,
-   "t": "2026-12-17T01:42:40Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "cazado",
-   "por": [
-    [
-     "Panchok",
-     2500
-    ]
-   ],
-   "ev": {
-    "n": 824,
-    "nombre": "COMPE DE FREESTYLE",
-    "sv": "WOF",
-    "t": "2026-12-19T16:41:48Z"
-   }
-  },
-  {
-   "id": 92,
-   "cabeza": "Panchok",
-   "monto": 1000,
-   "t": "2026-12-19T23:45:08Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 93,
-   "cabeza": "MCO",
-   "monto": 500,
-   "t": "2026-12-21T14:40:38Z",
-   "fin": "2026-12-21T16:00:00Z",
-   "e": "devuelto"
-  },
-  {
-   "id": 94,
-   "cabeza": "LitKunai",
-   "monto": 1000,
-   "t": "2026-12-22T02:33:41Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 95,
-   "cabeza": "LitKunai",
-   "monto": 500,
-   "t": "2026-12-22T02:33:43Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 96,
-   "cabeza": "LitKunai",
-   "monto": 1000,
-   "t": "2026-12-24T01:03:07Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 97,
-   "cabeza": "LitKunai",
-   "monto": 500,
-   "t": "2026-12-24T01:03:14Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 98,
-   "cabeza": "LitKunai",
-   "monto": 1000,
-   "t": "2026-12-24T01:03:20Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 99,
-   "cabeza": "Vilca",
-   "monto": 1000,
-   "t": "2026-12-26T17:20:55Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 100,
-   "cabeza": "MCO",
-   "monto": 500,
-   "t": "2026-12-27T14:15:26Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 101,
-   "cabeza": "Makmah",
-   "monto": 500,
-   "t": "2026-12-27T14:15:30Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 102,
-   "cabeza": "OG",
-   "monto": 500,
-   "t": "2026-12-27T14:15:37Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 103,
-   "cabeza": "PichulaMc",
-   "monto": 500,
-   "t": "2026-12-27T14:15:42Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
-   "id": 104,
-   "cabeza": "Over",
-   "monto": 1000,
-   "t": "2026-12-27T14:20:44Z",
-   "fin": "2026-12-28T16:00:00Z",
-   "e": "activo"
-  },
-  {
    "id": 59,
    "cabeza": "PRAISERIZA",
    "monto": 1000,
@@ -1572,19 +1000,581 @@
     "sv": "ACAD",
     "t": "2026-10-03T21:05:11Z"
    }
+  },
+  {
+   "id": 60,
+   "cabeza": "Makmah",
+   "monto": 500,
+   "t": "2026-11-28T17:15:05Z",
+   "fin": "2026-11-30T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Xervoe",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 728,
+    "nombre": "DISCORD TIENE LETRA BORN AGAIN II",
+    "sv": "FFA",
+    "t": "2026-11-29T18:19:37Z"
+   }
+  },
+  {
+   "id": 61,
+   "cabeza": "Erian",
+   "monto": 500,
+   "t": "2026-11-30T21:53:23Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 62,
+   "cabeza": "PichulaMc",
+   "monto": 2500,
+   "t": "2026-12-03T17:34:33Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 63,
+   "cabeza": "Oasis",
+   "monto": 5000,
+   "t": "2026-12-03T17:34:39Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Zafeyn",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 761,
+    "nombre": "HEINEKEN FREE",
+    "sv": "FFA",
+    "t": "2026-12-05T22:37:38Z"
+   }
+  },
+  {
+   "id": 64,
+   "cabeza": "PRAISERIZA",
+   "monto": 1000,
+   "t": "2026-12-03T17:34:43Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Neo",
+     500
+    ],
+    [
+     "Oasis",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 762,
+    "nombre": "HEINEKEN FREE",
+    "sv": "FFA",
+    "t": "2026-12-06T20:19:24Z"
+   }
+  },
+  {
+   "id": 65,
+   "cabeza": "Erian",
+   "monto": 500,
+   "t": "2026-12-04T01:53:48Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 66,
+   "cabeza": "PichulaMc",
+   "monto": 500,
+   "t": "2026-12-05T06:32:02Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 67,
+   "cabeza": "PRAISERIZA",
+   "monto": 5000,
+   "t": "2026-12-05T06:32:10Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Neo",
+     2500
+    ],
+    [
+     "Oasis",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 762,
+    "nombre": "HEINEKEN FREE",
+    "sv": "FFA",
+    "t": "2026-12-06T20:19:24Z"
+   }
+  },
+  {
+   "id": 68,
+   "cabeza": "MCO",
+   "monto": 500,
+   "t": "2026-12-07T08:56:08Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 69,
+   "cabeza": "Oasis",
+   "monto": 5000,
+   "t": "2026-12-07T08:56:20Z",
+   "fin": "2026-12-07T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 70,
+   "cabeza": "Makmah",
+   "monto": 5000,
+   "t": "2026-12-07T19:56:57Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "TøKīØ🦠🧠",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 777,
+    "nombre": "Matito Under",
+    "sv": "UFLUC",
+    "t": "2026-12-10T01:29:06Z"
+   }
+  },
+  {
+   "id": 71,
+   "cabeza": "PichulaMc",
+   "monto": 1000,
+   "t": "2026-12-08T05:36:26Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 72,
+   "cabeza": "Erian",
+   "monto": 1000,
+   "t": "2026-12-08T05:36:30Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 73,
+   "cabeza": "PRAISERIZA",
+   "monto": 1000,
+   "t": "2026-12-08T05:36:33Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 74,
+   "cabeza": "MCO",
+   "monto": 1000,
+   "t": "2026-12-08T05:36:36Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Agus",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 775,
+    "nombre": "SNAKE INSIGNIA",
+    "sv": "SR",
+    "t": "2026-12-08T14:21:47Z"
+   }
+  },
+  {
+   "id": 75,
+   "cabeza": "Panchok",
+   "monto": 2500,
+   "t": "2026-12-08T05:36:40Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 76,
+   "cabeza": "Oasis",
+   "monto": 5000,
+   "t": "2026-12-08T05:36:44Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 77,
+   "cabeza": "Over",
+   "monto": 500,
+   "t": "2026-12-08T05:36:49Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 78,
+   "cabeza": "Snow",
+   "monto": 1000,
+   "t": "2026-12-08T17:54:36Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 79,
+   "cabeza": "Makmah",
+   "monto": 1000,
+   "t": "2026-12-13T18:08:54Z",
+   "fin": "2026-12-14T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 80,
+   "cabeza": "MCO",
+   "monto": 1000,
+   "t": "2026-12-15T01:00:43Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Over",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 809,
+    "nombre": "ESPECIAL NAVIDEÑO 2026",
+    "sv": "CH",
+    "t": "2026-12-18T05:41:30Z"
+   }
+  },
+  {
+   "id": 81,
+   "cabeza": "Panchok",
+   "monto": 1000,
+   "t": "2026-12-15T01:00:47Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "OG",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 823,
+    "nombre": "Opening Especial Pashion 4",
+    "sv": "ACAD",
+    "t": "2026-12-17T18:49:52Z"
+   }
+  },
+  {
+   "id": 82,
+   "cabeza": "Oasis",
+   "monto": 500,
+   "t": "2026-12-15T01:00:54Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Over",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 809,
+    "nombre": "ESPECIAL NAVIDEÑO 2026",
+    "sv": "CH",
+    "t": "2026-12-18T05:41:30Z"
+   }
+  },
+  {
+   "id": 83,
+   "cabeza": "Erian",
+   "monto": 500,
+   "t": "2026-12-15T01:00:57Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 84,
+   "cabeza": "Makmah",
+   "monto": 5000,
+   "t": "2026-12-15T22:00:00Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Panchok",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 823,
+    "nombre": "Opening Especial Pashion 4",
+    "sv": "ACAD",
+    "t": "2026-12-17T18:49:52Z"
+   }
+  },
+  {
+   "id": 85,
+   "cabeza": "MCO",
+   "monto": 5000,
+   "t": "2026-12-15T22:00:13Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Over",
+     5000
+    ]
+   ],
+   "ev": {
+    "n": 809,
+    "nombre": "ESPECIAL NAVIDEÑO 2026",
+    "sv": "CH",
+    "t": "2026-12-18T05:41:30Z"
+   }
+  },
+  {
+   "id": 86,
+   "cabeza": "Panchok",
+   "monto": 500,
+   "t": "2026-12-15T22:00:21Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "OG",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 823,
+    "nombre": "Opening Especial Pashion 4",
+    "sv": "ACAD",
+    "t": "2026-12-17T18:49:52Z"
+   }
+  },
+  {
+   "id": 87,
+   "cabeza": "LAST",
+   "monto": 1000,
+   "t": "2026-12-16T00:31:10Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Player",
+     1000
+    ]
+   ],
+   "ev": {
+    "n": 821,
+    "nombre": "Opening Especial Pashion 3",
+    "sv": "ACAD",
+    "t": "2026-12-16T18:46:55Z"
+   }
+  },
+  {
+   "id": 88,
+   "cabeza": "PichulaMc",
+   "monto": 500,
+   "t": "2026-12-17T01:40:43Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Panchok",
+     500
+    ]
+   ],
+   "ev": {
+    "n": 824,
+    "nombre": "COMPE DE FREESTYLE",
+    "sv": "WOF",
+    "t": "2026-12-19T16:41:48Z"
+   }
+  },
+  {
+   "id": 89,
+   "cabeza": "PichulaMc",
+   "monto": 2500,
+   "t": "2026-12-17T01:42:24Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Panchok",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 824,
+    "nombre": "COMPE DE FREESTYLE",
+    "sv": "WOF",
+    "t": "2026-12-19T16:41:48Z"
+   }
+  },
+  {
+   "id": 90,
+   "cabeza": "PichulaMc",
+   "monto": 2500,
+   "t": "2026-12-17T01:42:38Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Panchok",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 824,
+    "nombre": "COMPE DE FREESTYLE",
+    "sv": "WOF",
+    "t": "2026-12-19T16:41:48Z"
+   }
+  },
+  {
+   "id": 91,
+   "cabeza": "PichulaMc",
+   "monto": 2500,
+   "t": "2026-12-17T01:42:40Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "cazado",
+   "por": [
+    [
+     "Panchok",
+     2500
+    ]
+   ],
+   "ev": {
+    "n": 824,
+    "nombre": "COMPE DE FREESTYLE",
+    "sv": "WOF",
+    "t": "2026-12-19T16:41:48Z"
+   }
+  },
+  {
+   "id": 92,
+   "cabeza": "Panchok",
+   "monto": 1000,
+   "t": "2026-12-19T23:45:08Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 93,
+   "cabeza": "MCO",
+   "monto": 500,
+   "t": "2026-12-21T14:40:38Z",
+   "fin": "2026-12-21T16:00:00Z",
+   "e": "devuelto"
+  },
+  {
+   "id": 94,
+   "cabeza": "LitKunai",
+   "monto": 1000,
+   "t": "2026-12-22T02:33:41Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 95,
+   "cabeza": "LitKunai",
+   "monto": 500,
+   "t": "2026-12-22T02:33:43Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 96,
+   "cabeza": "LitKunai",
+   "monto": 1000,
+   "t": "2026-12-24T01:03:07Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 97,
+   "cabeza": "LitKunai",
+   "monto": 500,
+   "t": "2026-12-24T01:03:14Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 98,
+   "cabeza": "LitKunai",
+   "monto": 1000,
+   "t": "2026-12-24T01:03:20Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 99,
+   "cabeza": "Vilca",
+   "monto": 1000,
+   "t": "2026-12-26T17:20:55Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 100,
+   "cabeza": "MCO",
+   "monto": 500,
+   "t": "2026-12-27T14:15:26Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 101,
+   "cabeza": "Makmah",
+   "monto": 500,
+   "t": "2026-12-27T14:15:30Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 102,
+   "cabeza": "OG",
+   "monto": 500,
+   "t": "2026-12-27T14:15:37Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 103,
+   "cabeza": "PichulaMc",
+   "monto": 500,
+   "t": "2026-12-27T14:15:42Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
+  },
+  {
+   "id": 104,
+   "cabeza": "Over",
+   "monto": 1000,
+   "t": "2026-12-27T14:20:44Z",
+   "fin": "2026-12-28T16:00:00Z",
+   "e": "activo"
   }
  ],
  "suma": {
-  "Xervoe": 500,
-  "Zafeyn": 5000,
-  "Neo": 3000,
-  "Oasis": 3000,
-  "TøKīØ🦠🧠": 5000,
-  "Agus": 1000,
-  "Over": 6500,
-  "OG": 11100,
-  "Panchok": 13000,
-  "Player": 1000,
   "Bloody": 1667,
   "Ivan": 1667,
   "Prosu": 8166,
@@ -1618,6 +1608,16 @@
   "Abyssus": 1000,
   "NXUZ": 1000,
   "Zetryko": 1000,
+  "Xervoe": 500,
+  "Zafeyn": 5000,
+  "Neo": 3000,
+  "Oasis": 3000,
+  "TøKīØ🦠🧠": 5000,
+  "Agus": 1000,
+  "Over": 6500,
+  "OG": 11100,
+  "Panchok": 13000,
+  "Player": 1000,
   "Rodas": 2400,
   "Sainos": 1700,
   "Paria": 1200,

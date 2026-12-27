@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-27T22:26:33+00:00",
+ "cuando": "2026-12-27T22:55:55+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6839,7 +6839,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VILCA",
+     "n": "Showsero",
      "id": "846870712950194196"
     }
    ],
@@ -9446,6 +9446,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "817432890807156756",
+   "msg_id": "1586878614316515359",
+   "cuando": "2026-12-27T22:49:04"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37438,13 +37445,6 @@
    "discord_id": "1310075576991875144",
    "msg_id": "1570924780155052054",
    "cuando": "2026-11-13T22:14:13"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1513620494199558295",
-   "msg_id": "1570924760164999230",
-   "cuando": "2026-11-13T22:14:09"
   }
  ]
 }
