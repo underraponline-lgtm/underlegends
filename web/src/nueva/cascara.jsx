@@ -11,6 +11,7 @@ import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.js
 import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
+const Equipo = lazy(() => import('./equipo.jsx'));
 
 // ── el menú: cada palabra con sus páginas. Las rutas son las de hoy; una que no existe no se escribe ──
 export const MENU = [
@@ -237,6 +238,7 @@ function Yo({ liga, dc, ir, cerrar }) {
         <li><button type="button" onClick={() => va('pase')}><b className="gr">Pase Rapero</b><span>Niveles con premio</span></button></li>
         {crew ? <li><button type="button" onClick={() => va('crew/' + encodeURIComponent(crew.clave || crew.crew))}><b className="gr">Tu crew</b><span>Tu gente y su semana</span></button></li> : null}
         <li><button type="button" onClick={() => va('cuenta')}><b className="gr">Ajustes</b><span>Tu nombre, tu país y tus avisos</span></button></li>
+        <Suspense fallback={null}><Equipo dc={dc} va={va} /></Suspense>
       </ul>
       <p className="pie2">
         <button type="button" className="lk" onClick={() => va('guia')}>Ayuda</button>
