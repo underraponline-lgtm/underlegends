@@ -84,7 +84,7 @@ const clic = (cid) => ({ type: 3, message: { id: '5', flags: V.V2 | V.EFIMERO },
 let j = await pedir({ type: 2, data: { name: 'help' } });
 ok(j.type === 4 && (j.data.flags & V.EFIMERO) && (j.data.flags & V.V2) && !entra(j.data).length, '/help: sólo lo ve quien lo pide y entra en Discord', entra(j.data || {}));
 const menu = V.piezas(j.data, 3)[0];
-ok(menu && menu.options.length <= 25 && ['hoy', 'crew', 'website', 'antiraid', 'borrar-mis-datos'].every((k) => menu.options.some((o) => o.value === k)), 'el menú tiene todos los comandos y no pasa de 25', menu && menu.options.length);
+ok(menu && menu.options.length <= 25 && ['hoy', 'ranking', 'crew', 'antiraid', 'borrar-mis-datos'].every((k) => menu.options.some((o) => o.value === k)), 'el menú tiene todos los comandos y no pasa de 25', menu && menu.options.length);
 const ult = () => [...red].reverse().find((x) => /@original/.test(x.u));
 for (const [nom, p] of [['/hoy', { type: 2, data: { name: 'hoy' } }], ['el botón «Rapear hoy»', clic('cd:hoy')]]) {
   red.length = 0;

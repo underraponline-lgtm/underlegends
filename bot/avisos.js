@@ -139,6 +139,7 @@ import * as VD from './verificar_dc.js';
 import * as LIV from './ligas_vivo.js';
 // 🧱 las piezas de los mensajes en V2 (20/11/2026): `kitListo()` arma ahí la llave y el afiche terminados
 import * as V from './vista.js';
+import * as DT from './comandos_dragon_datos.js';
 
 export const CRON_VIGIA = '* * * * *';
 
@@ -23820,13 +23821,7 @@ export class Avisos {
     const nombre = k.tipo === 'llave' ? 'llave.png' : 'afiche.png';
     // 📋 y la plantilla de llave (01/12/2026, Dlx: «haz todos»): cómo escribirla para que el bot la lea sola (`pl:ver`, sólo
     // a quien la toca; el texto, en bot/plantilla_llave.py)
-    const fila = k.tipo === 'llave' && url ? [V.enlace('Verla en la página', V.PAGINAS + '/freestyle-rap/eventos'),
-      V.boton('Plantilla', 'pl:ver', 2, { emoji: { name: '📋' } })] : [];
-    const cuerpo = (img) => {
-      const m = V.mensaje({ color: colorChat(k.sv), efimero: false, filas: [fila],
-        dentro: [img ? V.galeria({ media: { url: img }, description: k.tipo === 'llave' ? 'La llave' : 'El afiche' }) : null, V.T(texto)] });
-      return m;
-    };
+    const cuerpo = (img) => DT.kitListoMsg(k.tipo, img, texto, colorChat(k.sv));
     // 🖼️ como adjunto, que se ve más grande (ver `editarConAdjunto()`); si no se pudo, la imagen de R2 en la galería
     let r = url ? await editarConAdjunto(api, url, nombre, cuerpo('attachment://' + nombre)) : null;
     if (!r || !r.ok) {
@@ -26665,12 +26660,12 @@ export class Avisos {
   }
   /** El «no pude» de una respuesta que decía «Armando…» */
   imgNoPude(m) {
-    return V.mensajeImg({ tipo: IMG_TIPOS[m.tipo], k: m.k, n: m.n, dueno: m.dueno, cartas: !!m.cartas,
+    return DT.imagenMsg({ tipo: IMG_TIPOS[m.tipo], k: m.k, n: m.n, dueno: m.dueno, cartas: !!m.cartas,
       texto: 'No pude armar ' + (m.tipo === 'v' ? 'la vitrina' : 'el perfil') + ' de **' + m.n + '** esta vez: prueba de nuevo en un rato.' });
   }
   /** La respuesta con la imagen ya hecha */
   imgConImagen(m, sello) {
-    return V.mensajeImg({ tipo: IMG_TIPOS[m.tipo], k: m.k, n: m.n, dueno: m.dueno, cartas: !!m.cartas,
+    return DT.imagenMsg({ tipo: IMG_TIPOS[m.tipo], k: m.k, n: m.n, dueno: m.dueno, cartas: !!m.cartas,
       url: V.urlImg(R2_PUB, IMG_TIPOS[m.tipo], m.k, sello) });
   }
 

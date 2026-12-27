@@ -11,6 +11,16 @@
   ],
   "cambios": [
   {
+      "version": "9.79",
+      "dia": "2026-12-27",
+      "cuando": "2026-12-27T03:05:00-05:00",
+      "titulo": "¿Quién va primero? Míralo con /ranking",
+      "items": [
+        "Comando nuevo en Discord: **/ranking** te muestra los 10 primeros y **en qué puesto vas tú**. Cambias entre Temporada, Competitivo y ELO en el mismo mensaje.",
+        "`/perfil`, `/vitrina`, `/versus`, `/llave` y `/afiche` también tienen la cara nueva: la imagen va primero y en grande."
+      ]
+    },
+    {
       "version": "9.78",
       "dia": "2026-12-27",
       "cuando": "2026-12-27T02:45:00-05:00",

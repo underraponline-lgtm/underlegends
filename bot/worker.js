@@ -66,6 +66,7 @@ import * as SA from './salas.js';
 // 🐉 los comandos en el estilo del dragón (27/12/2026): /help y /hoy
 import * as CD from './comandos_dragon.js';
 import * as ST from './comandos_dragon_staff.js';
+import * as DT from './comandos_dragon_datos.js';
 // 🐉 y los de tu cuenta: /apodo, /foto, /verificar, /vincular, /notify, /website y /borrar-mis-datos
 import * as CU from './comandos_dragon_cuenta.js';
 import * as TU from './comandos_dragon_tuyo.js';
@@ -957,23 +958,15 @@ function versusTexto(a, ga, b, gb, cual, dueno) {
 /**
  * ⚔️ EL VERSUS EN V2 (Dlx, 20/11/2026, «4A»): público, en un recuadro del color del rango de QUIEN GANA (sin color si
  * empatan o si no tiene letra), con las dos cartas lado a lado arriba —las de `/card`— y abajo la tabla y «🏆 Gana X».
- * Los botones de categoría van debajo y afuera, con la regla de `/card`: la que estás mirando, gris y apagada.
+ * 🐉 27/12/2026: el mensaje lo arma `DT.versusMsg()`: las categorías van adentro, y la que miras es la azul apagada.
  */
 function versus(a, ga, b, gb, cual, dueno, m, aqui) {
   const t = tablaVs(a, ga, b, gb, cual);
   const sv = cual === 'servidor' ? svDeAmbos(ga, gb, aqui, m) : null;
   const img = (q, g, n) => ({ media: { url: urlImagen(q, g, cual, cual === 'servidor' ? svQueVa(g, sv, aqui, m) : ((g && g.sv) || ''), m, null) },
-    description: `Carta ${cual} de ${n}` });
+    description: `Tarjeta ${cual} de ${n}` });
   const color = t.ganador === 'a' ? colorRango(m, ga && ga.rg) : t.ganador === 'b' ? colorRango(m, gb && gb.rg) : null;
-  const dentro = [V.galeria(img(a, ga, t.na), img(b, gb, t.nb)), V.T(`### ${t.na} vs ${t.nb} · ${t.et}`)];
-  if (t.sinNumeros) {
-    dentro.push(V.T(`No tengo números de **${t.quien}** en esta categoría, así que no puedo decir quién gana.`));
-  } else {
-    dentro.push(V.T('```\n' + t.lineas.join('\n') + '\n```'));
-    dentro.push(V.T(t.veredicto + (t.marcador ? '\n' + t.marcador : '') + t.nota));
-  }
-  return { flags: V2, components: [V.caja(color, dentro)].concat(botonesVs(a, ga, b, gb, cual, dueno).filter((f) => f.components.length)),
-    allowed_mentions: { parse: [] } };
+  return DT.versusMsg({ t, imgs: [img(a, ga, t.na), img(b, gb, t.nb)], color, tabs: botonesVs(a, ga, b, gb, cual, dueno)[0].components });
 }
 
 // ⚠️ SÓLO LAS CATEGORÍAS QUE TIENEN LOS DOS, Y DESBLOQUEADAS. Es `tieneReal()`
@@ -3108,21 +3101,29 @@ function requisitos(m) {
 }
 
 const AYUDA = {
+  ranking: () => [
+    '## `/ranking` — quién va primero, y dónde vas tú',
+    'Los 10 primeros y tu lugar, en tres tablas que cambian en el mismo mensaje:',
+    '',
+    '**Temporada**: por OVR, que sube con cada evento en el que compites.',
+    '**Competitivo**: por Score, con ' + DT.MIN_COMP + ' eventos competitivos o más.',
+    '**ELO**: sube cuando ganas una batalla y baja cuando la pierdes.',
+  ].join('\n'),
   // 🖼️ (20/11/2026, la tanda 2 de los comandos)
   perfil: () => [
     '## `/perfil` — tu perfil de la Liga, en una imagen',
     'Tu fondo de perfil, tu cara, tu puesto, tu OVR y tu letra, tu ELO, y abajo **el récord** de tus duelos, **tu forma** ' +
     '(las últimas 5) y **tu mejor noche**, con a quién le ganaste.',
     '',
-    'Con `quien:` ves el de otra persona. Abajo, **Vitrina** y **Cartas** cambian en el mismo mensaje, y «Abrir en la página» ' +
+    'Con `quien:` ves el de otra persona. Abajo, **Sus tarjetas** y **Su vitrina** cambian en el mismo mensaje, y **Todo lo suyo** ' +
     'te lleva al perfil entero. Si competiste hace poco, la imagen se pone al día sola en uno o dos minutos.',
   ].join('\n'),
   vitrina: () => [
     '## `/vitrina` — tus trofeos, en una imagen',
     'Tus **títulos**, tus **segundos** y **terceros puestos**, los trofeos más importantes en su estante (los títulos ' +
-    'primero, por cuánta gente jugó), tu letra del Competitivo, tu ELO y **tus insignias más raras**.',
+    'primero, por cuánta gente compitió), tu letra del Competitivo, tu ELO y **tus insignias más raras**.',
     '',
-    'Con `quien:` ves la de otra persona. Abajo, **Perfil** y **Cartas** cambian en el mismo mensaje.',
+    'Con `quien:` ves la de otra persona. Abajo, **Sus tarjetas** y **Su perfil** cambian en el mismo mensaje.',
   ].join('\n'),
   agendar: () => [
     '## `/agendar` — un evento en el calendario de la Liga',
@@ -3359,8 +3360,8 @@ const AYUDA = {
 // 🧭 EL ÍNDICE EN GRUPOS Y UN MENÚ PARA CADA COMANDO (Dlx, 20/11/2026, la maqueta): hoy eran 1.289 letras en una lista.
 // Elegir en el menú cambia ESTE mensaje (`hp:ver`). Suma `/crew` y «Invitar a mi crew», que no estaban.
 const AYUDA_GRUPOS = [
-  ['Rapear', ['hoy']],
-  ['Tus cartas', ['card', 'versus', 'perfil', 'vitrina'], 'y en el perfil de alguien, «Carta»'],
+  ['Rapear', ['hoy', 'ranking']],
+  ['Tus tarjetas', ['card', 'versus', 'perfil', 'vitrina'], 'y en el perfil de alguien, «Carta»'],
   ['Tu cuenta', ['verificar', 'vincular', 'foto', 'apodo', 'notify', 'borrar-mis-datos']],
   ['Tienda y drops', ['billetera', 'inventario', 'equipar', 'drops']],
   ['Crews', ['crew'], 'y en el perfil de alguien, «Invitar a mi crew»'],
@@ -3370,6 +3371,7 @@ const AYUDA_GRUPOS = [
 //: lo que hace cada uno, en el menú (hasta 100 letras)
 const AYUDA_CORTA = {
   hoy: 'los eventos que vienen y a qué hora, en la tuya',
+  ranking: 'los 10 primeros y tu lugar: Temporada, Competitivo y ELO',
   card: 'tu tarjeta, o la de quien elijas', versus: 'quién gana entre dos, en la categoría que elijas',
   perfil: 'tu perfil en una imagen: récord, forma y tu mejor noche', vitrina: 'tus trofeos e insignias en una imagen',
   verificar: 'qué te falta para verificarte', vincular: 'tu cuenta con tu perfil de la Liga', foto: 'tu foto de Discord en tus tarjetas',
@@ -3384,7 +3386,7 @@ const AYUDA_CORTA = {
 const menuAyuda = (actual) => ({ type: COMP.FILA, components: [{ type: COMP.SELECT, custom_id: 'hp:ver',
   placeholder: 'Ver cómo se usa un comando', min_values: 1, max_values: 1,
   options: [{ label: 'El índice', value: 'indice', description: 'Todos los comandos, en grupos', default: actual === 'indice' }]
-    .concat(AYUDA_GRUPOS.flatMap((g) => g[1]).filter((k) => AYUDA[k] && k !== 'help' && k !== 'ping').slice(0, 24) // 25 es el tope de Discord
+    .concat(AYUDA_GRUPOS.flatMap((g) => g[1]).filter((k) => AYUDA[k] && !['help', 'ping', 'website'].includes(k)).slice(0, 24) // 25 es el tope de Discord
       .map((k) => ({ label: '/' + k, value: k, description: String(AYUDA_CORTA[k] || '').slice(0, 100), default: k === actual }))) }] });
 const enlacesAyuda = () => [botonLink('La página', HUB_URL + '/freestyle-rap/'), botonLink('La Guía', HUB_URL + '/freestyle-rap/guia')];
 // 🐉 27/12/2026, en el estilo del dragón (Dlx, a los dibujos: «Sí, me gustan»): cuatro cosas para hacer YA con su botón (`cd:`), y
@@ -3866,10 +3868,7 @@ async function kit(i, env, ctx, tipo) {
   // 🧱 en V2 y con el color del servidor (20/11/2026): el primer mensaje ya lo es, así la imagen de `kitListo()` (avisos.js)
   // sólo reemplaza piezas. Sin franja: cuando llega, la imagen es la portada
   const color = colorChat(sv);
-  const msg = (txt) => V.mensaje({ color, efimero: false, dentro: [V.T(txt)] });
-  const editar = (txt) => editarOriginal(i, msg(txt));
-  const armando = '🧰 Armando ' + (tipo === 'afiche' ? 'el afiche del último anuncio' : 'la última llave') + ' de ' + sv +
-    '… en unos segundos aparece acá.';
+  const sigla = (SERVIDORES.find((s) => s.sv === sv) || {}).sigla || sv;
   // 🔒 LA RESERVA ANTES DE CONTESTAR (22/11/2026): «ya hay una en camino» y «ahora no puedo» salían en el recuadro PÚBLICO
   // del servidor, a la vista de todo el canal. Preguntando primero, esos dos son un aviso sólo para quien lo pidió
   let gd = {};
@@ -3892,11 +3891,11 @@ async function kit(i, env, ctx, tipo) {
           'content-type': 'application/json' },
         body: JSON.stringify({ ref: 'main', inputs: { tipo, sv, id } }),
       });
-      if (r.status !== 204) return editar('Ahora no puedo armarla: prueba en un rato.');
+      if (r.status !== 204) return editarOriginal(i, DT.kitNoMsg(color));
       return null;
-    } catch (e) { return editar('Ahora no puedo armarla: prueba en un rato.'); }
+    } catch (e) { return editarOriginal(i, DT.kitNoMsg(color)); }
   })());
-  return responderV2(RESPONDE.MENSAJE, msg(armando));
+  return responderV2(RESPONDE.MENSAJE, DT.kitArmandoMsg(tipo, sigla, color));
 }
 
 // ── 💬 EL BOT POR MENCIÓN (23/11/2026) ────────────────────────────────────────────────────────────────────────────────
@@ -4329,7 +4328,7 @@ function cartaQueAbre(g, guild) {
 
 // ── 🖼️ /perfil Y /vitrina (20/11/2026, la tanda 2 de los comandos) ─────────────────────────────────────────────────────
 // Dlx aprobó las dos imágenes en la maqueta: «A · la portada» y «la combinación». La respuesta es SÓLO LA IMAGEN, como
-// `/card`, con una fila: Perfil · Vitrina · Cartas · «Abrir en la página» (`V.mensajeImg()`). El Worker no dibuja: la
+// `/card`, con una fila: sus tarjetas · la otra imagen · la página (`DT.imagenMsg()`). El Worker no dibuja: la
 // imagen está en R2 (`perfil/<clave>.webp`, `vitrina/<clave>.webp`), la arma el ciclo (bot/og_links.py) y, si falta o es
 // de antes de los datos de hoy, se pide a la tarea del kit (`imgPedir()` del objeto) y la respuesta se edita sola.
 // 🔏 CÓMO SABE SI ES LA DE HOY SIN PREGUNTARLE A R2: el `p:` de cada uno (el mismo que lee `/card`) trae `im`,
@@ -4383,11 +4382,11 @@ async function pedirImg(env, i, base, actual, hecho, armando) {
     r = await o.json().catch(() => null);
   } catch (e) { r = null; }
   if (r && r.listo && r.listo !== hecho) {
-    return editarOriginal(i, V.mensajeImg(Object.assign({ url: V.urlImg(R2, base.tipo, base.k, r.listo) }, base)));
+    return editarOriginal(i, DT.imagenMsg(Object.assign({ url: V.urlImg(R2, base.tipo, base.k, r.listo) }, base)));
   }
   if (!armando || (r && (r.cola || r.listo))) return null;
   const cual = r && (r.espera ? 'espera' : r.limite ? 'limite' : r.lleno ? 'lleno' : r.muchas ? 'muchas' : '');
-  return editarOriginal(i, V.mensajeImg(Object.assign({ texto: (IMG_TEXTO[cual || 'error'] || IMG_TEXTO.error)(que, r) }, base)));
+  return editarOriginal(i, DT.imagenMsg(Object.assign({ texto: (IMG_TEXTO[cual || 'error'] || IMG_TEXTO.error)(que, r) }, base)));
 }
 /** 🖐️ Un clic de vista que no pide imagen (la que hay ya es la de hoy, o «Cartas»): lo que el mensaje esperaba, se suelta */
 function soltarImg(env, i) {
@@ -4408,22 +4407,13 @@ function vistaImg(env, i, ctx, k, g, tipo, dueno) {
   if (hecho) {
     if (actual && actual !== hecho && env.AVISOS) luego(ctx, pedirImg(env, i, base, actual, hecho, false));
     else if (i.message) luego(ctx, soltarImg(env, i));
-    return V.mensajeImg(Object.assign({ url: V.urlImg(R2, tipo, k, hecho) }, base));
+    return DT.imagenMsg(Object.assign({ url: V.urlImg(R2, tipo, k, hecho) }, base));
   }
   if (env.AVISOS) luego(ctx, pedirImg(env, i, base, actual, '', true));
-  return V.mensajeImg(env.AVISOS ? base : Object.assign({ texto: IMG_TEXTO.error() }, base));
+  return DT.imagenMsg(env.AVISOS ? base : Object.assign({ texto: IMG_TEXTO.error() }, base));
 }
-/** ¿Este mensaje es de `/perfil` o `/vitrina`? Lo dice su fila (`pi:`); `apagada`: qué se ve (el botón apagado) */
-function imgEnPantalla(i) {
-  for (const fila of (i.message && i.message.components) || []) {
-    for (const c of fila.components || []) {
-      if (c.type === COMP.BOTON && typeof c.custom_id === 'string' && c.custom_id.startsWith('pi:') && c.disabled) {
-        return { p: 'perfil', v: 'vitrina', c: 'cartas' }[c.custom_id.split(':')[1]] || '';
-      }
-    }
-  }
-  return '';
-}
+/** ¿Qué se ve en este mensaje de `/perfil` o `/vitrina`? `''` si no es de ésos */
+const imgEnPantalla = (i) => DT.vistaDeImg(i.message);
 
 async function imgComando(i, env, ctx, tipo) {
   // el mismo portero que `/card`: si el servidor limitó dónde, se corta acá
@@ -4440,13 +4430,13 @@ async function imgComando(i, env, ctx, tipo) {
   let quien;
   if (porUsuario && String(porUsuario.value) !== String(idDe(i))) {
     quien = await claveCarta(env, porUsuario.value);
-    if (!quien) return aviso(`<@${porUsuario.value}> todavía no está en la Liga del bot: se entra verificándose en DRA y jugando un evento.`);
+    if (!quien) return aviso(`<@${porUsuario.value}> todavía no está en la Liga: se entra verificándose en DRA y compitiendo en un evento.`);
   } else if (porNombre) {
     quien = norm(porNombre.value);
   } else {
     quien = await quienEsCarta(i, env);
     if (!quien) {
-      return aviso('Todavía no estás en la Liga del bot: verifícate (`/verificar`) y juega tu primer evento, y tu perfil se arma solo.',
+      return aviso('Todavía no estás en la Liga: verifícate (`/verificar`) y compite en tu primer evento, y tu perfil se arma solo.',
         [botonLink('La página', HUB_URL + '/freestyle-rap/')]);
     }
   }
@@ -4462,7 +4452,40 @@ async function imgComando(i, env, ctx, tipo) {
   return responderV2(RESPONDE.MENSAJE, vistaImg(env, i, ctx, quien, g, tipo, idDe(i)));
 }
 
+// 📊 /ranking (27/12/2026): Temporada, Competitivo y ELO, del mismo json que lee la página. ⚡ No escribe KV: `web:lobby` ya lo deja el
+// ciclo. Se queda en memoria 5 minutos, achicado y sin nada de quien pregunta, así casi todos los toques no parsean nada
+let _tablas = null;
+async function tablasLiga(env) {
+  if (_tablas && Date.now() - _tablas.t < 5 * 60000) return _tablas.v;
+  let v = null;
+  try { v = DT.tablas(await env.KV.get('web:lobby', { cacheTtl: 300 })); } catch (e) { v = null; }
+  if (v) _tablas = { t: Date.now(), v };
+  return v || (_tablas && _tablas.v) || null;
+}
+async function rankingDe(i, env, cual) {
+  const did = idDe(i);
+  const suya = async () => {
+    const k = await claveCarta(env, did);
+    const g = k ? JSON.parse((await leerP(env, k)) || 'null') : null;
+    return g ? { k, g } : null;
+  };
+  const [T, yo] = await Promise.all([tablasLiga(env), suya().catch(() => null)]);
+  return T ? DT.rankingMsg({ T, cual, yo, did }) : DT.rankingNoMsg();
+}
+
 const COMANDOS = {
+  // 📊 /ranking [tabla] (ver arriba `rankingDe`)
+  async ranking(i, env) {
+    if (i.guild_id) {
+      const cfg = await ajustes(env, i.guild_id);
+      if (cfg.canales.length && cfg.canales.indexOf(i.channel_id) < 0) {
+        return aviso('Aquí no se pueden pedir cosas de la Liga. Prueba en ' + cfg.canales.map((c) => `<#${c}>`).join(' · ') + '.');
+      }
+    }
+    const op = ((i.data && i.data.options) || []).find((o) => o.name === 'tabla');
+    return responderV2(RESPONDE.MENSAJE, await rankingDe(i, env, op ? String(op.value) : 't'));
+  },
+
   // 👥 /crew ver|invitar|unirme|link|salir (ver arriba `crewComando`)
   async crew(i, env) {
     const sub = ((i.data && i.data.options) || [])[0] || {};
@@ -5063,7 +5086,7 @@ const COMANDOS = {
           : q.como === 'tú' ? `No tienes carta de **${et}**.` : `${q.como} no tiene carta de **${et}**.`).join('\n') +
         (juntas.length
           ? '\nLas que tienen los dos: ' + juntas.map(c => `**${c.et}**`).join(' · ') + '.'
-          : '\nNo comparten ninguna carta desbloqueada, así que no hay versus posible.'));
+          : '\nNo comparten ninguna tarjeta desbloqueada, así que no hay versus posible.'));
     }
     // ⚠️ Y SI ES LA SERVIDOR, TIENEN QUE COMPARTIR UN SERVIDOR. `tiene()` sólo
     // dice que cada uno tiene ALGUNA carta de servidor, no que sea la misma.
@@ -6952,6 +6975,15 @@ export default {
         return COMANDOS[quien](Object.assign({}, i, { data: { name: quien, options: quien === 'crew' ? [{ name: 'ver', type: 1, options: [] }] : [] } }), env, ctx);
       }
 
+      // ── 📊 las tablas de `/ranking` (`rk:<t|c|e>:x:<dueño>`, 27/12/2026): cambian el mismo mensaje, y son de quien lo pidió
+      if (que === 'rk') {
+        if (dueno && idDe(i) !== dueno) return aviso('Ese ranking lo pidió otra persona.\nUsa `/ranking` y tienes el tuyo, con tu lugar.');
+        const esperarRk = frenado(idDe(i), 'click');
+        if (esperarRk) return espera(esperarRk);
+        const m = await rankingDe(i, env, quien);
+        return Number(m.flags) & EFIMERO ? responderV2(RESPONDE.MENSAJE, m) : editarAqui(i, m);
+      }
+
       // ── 🧭 el menú de `/help` (`hp:ver`, 20/11/2026): cada comando en el mismo mensaje ────────────────────────────────
       if (que === 'hp') {
         const esperarH = frenado(idDe(i), 'click');
@@ -6987,11 +7019,11 @@ export default {
           }
           const hechoI = sellosImg(gI, ve)[1];
           const baseI = { tipo: ve, k, n: gI.n || k, dueno, cartas: tieneCartas(gI), apagado: true };
-          return responderV2(RESPONDE.ACTUALIZAR, V.mensajeImg(hechoI ? Object.assign({ url: V.urlImg(R2, ve, k, hechoI) }, baseI)
+          return responderV2(RESPONDE.ACTUALIZAR, DT.imagenMsg(hechoI ? Object.assign({ url: V.urlImg(R2, ve, k, hechoI) }, baseI)
             : Object.assign({ texto: 'Tira `/perfil` de nuevo.' }, baseI)));
         }
         if (letra === 'c') {
-          if (!tieneCartas(gI)) return aviso(`**${String(gI.n || k).replace(/[`*_~|<>@]/g, '')}** todavía no tiene cartas.`);
+          if (!tieneCartas(gI)) return aviso(`**${String(gI.n || k).replace(/[`*_~|<>@]/g, '')}** todavía no tiene tarjetas.`);
           const mI = JSON.parse((await env.KV.get('meta')) || '{}');
           luego(ctx, soltarImg(env, i));
           return responder(RESPONDE.ACTUALIZAR, carta(k, gI, cartaQueAbre(gI, i.guild_id), null, dueno, mI, aquiI)
