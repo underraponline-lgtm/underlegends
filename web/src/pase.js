@@ -4,6 +4,7 @@
 //
 // ⚠️ PEDIR TU PASE YA REVISA TUS TAREAS: va con tu sesión y el objeto anota lo que cumpliste. Por eso la página del
 // Pase lo vuelve a pedir al abrirse, y el resto usa lo que ya llegó.
+import { esperaTrasFallo } from './espera.js';
 import { useEffect, useState } from 'react';
 import { num } from './liga.js';
 
@@ -45,6 +46,7 @@ export function usePase(activo, fresco) {
 }
 
 let pases = null, pasesT = 0, pasesP = null;
+const pasesE = esperaTrasFallo();
 /** 🃏 la carta principal que eligió ese perfil, si ya llegaron los datos del Pase (`cp`), o '' */
 export function cartaPrincipalDe(k) { return (pases && pases.cp && pases.cp[k]) || ''; }
 /** ⚡ cuándo se redibujó a pedido (`vr`), para la URL de sus cartas, o 0 */
@@ -63,10 +65,10 @@ export function usePases() {
     return () => W.removeEventListener('lg:pases', f);
   }, []);
   useEffect(() => {
-    if (pases && Date.now() - pasesT < 300000) return undefined;
+    if ((pases && Date.now() - pasesT < 300000) || (!pasesP && !pasesE.puede())) return undefined;
     let vivo = true;
     pasesP = pasesP || fetch('/api/avisos/pases').then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((d) => { pasesP = null; if (d && d.n) { pases = d; pasesT = Date.now(); } return pases; });
+      .then((d) => { pasesP = null; if (d && d.n) { pases = d; pasesT = Date.now(); pasesE.bien(); } else pasesE.mal(); return pases; });
     pasesP.then((x) => { if (vivo) setN(x); });
     return () => { vivo = false; };
   }, []);

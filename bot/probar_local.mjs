@@ -1950,6 +1950,43 @@ console.log('\nMENOS PEDIDOS: EL PAQUETE, EL ENLACE DIRECTO Y LO QUE SIN CUENTA 
   } finally { globalThis.fetch = f0; globalThis.caches = c0; }
 }
 
+// 📦⏳ y del lado de la página: la tanda (web/src/contar.js) y la espera después de un fallo (web/src/espera.js)
+{
+  const { esperaTrasFallo } = await import('../web/src/espera.js');
+  const d0 = Date.now;
+  let t = 1e12;
+  Date.now = () => t;
+  try {
+    const e = esperaTrasFallo();
+    const v = [e.puede()];
+    e.mal(); v.push(e.puede()); t += 15000; v.push(e.puede());
+    e.mal(); t += 15000; v.push(e.puede()); t += 15000; v.push(e.puede());
+    for (let i = 0; i < 20; i++) e.mal();
+    t += 299999; v.push(e.puede()); t += 1; v.push(e.puede());
+    e.mal(); e.bien(); v.push(e.puede());
+    ok('⏳ después de un fallo se esperan 15 s, después el doble, nunca más de 5 minutos, y con uno bueno se empieza de nuevo',
+      v.join() === 'true,false,true,false,true,false,true,true', v.join());
+  } finally { Date.now = d0; }
+  const f0 = globalThis.fetch, n0 = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const sal = [];
+  globalThis.fetch = async (u, o) => { sal.push(['fetch', u, JSON.parse(o.body).p]); return new Response('{}'); };
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { sendBeacon: (u) => { sal.push(['beacon', u]); return true; } } });
+  try {
+    const C = await import('../web/src/contar.js');
+    C.contar('seccion', { ev: 'inicio' });
+    C.contar('aqui', { k: 'k', s: 'inicio' });
+    const quita = C.alSoltar(() => ['clics', { c: { a: 1 } }]);
+    const nada = sal.length;
+    C.soltar();
+    quita();
+    C.soltar();
+    C.contar('aqui', { k: 'k', s: 'x' });
+    C.soltar(true);
+    ok('📦 la página junta lo que cuenta y sale en un pedido, con los toques; al irse, con beacon; vacía, nada', nada === 0 && sal.length === 2
+      && sal[0][2].map((x) => x[0]).join() === 'seccion,aqui,clics' && sal[1][0] === 'beacon' && sal.every((x) => x[1] === '/api/avisos/junto'), JSON.stringify(sal));
+  } finally { globalThis.fetch = f0; if (n0) Object.defineProperty(globalThis, 'navigator', n0); else delete globalThis.navigator; }
+}
+
 console.log('\nLAS CARAS DE FUERA DE LA TABLA, APARTE DEL LOBBY\n');
 
 // 🧑 (29/11/2026) `avs` salió del lobby a `/api/caras` (el lobby se pasó de su tope por cuarta vez por ellas): la página
@@ -4164,7 +4201,9 @@ console.log('\n«CUANDO EL OBJETO NO CONTESTA»\n');
 
   // 🔥 y la racha se vuelve a pedir sola, tres veces y no más (web/src/racha.js, sin React y con el reloj de mentira)
   const fs = await import('node:fs');
-  const fuente = fs.readFileSync(new URL('../web/src/racha.js', import.meta.url), 'utf8').replace(/^import .* from 'react';\r?$/m, '');
+  const fuente = fs.readFileSync(new URL('../web/src/racha.js', import.meta.url), 'utf8').replace(/^import .* from 'react';\r?$/m, '')
+    // (una dirección `data:` no puede importar un archivo: la espera va pegada adelante)
+    .replace(/^import .* from '\.\/espera\.js';\r?$/m, () => fs.readFileSync(new URL('../web/src/espera.js', import.meta.url), 'utf8').replace(/^export /gm, ''));
   const antesW = globalThis.window, relojT = globalThis.setTimeout;
   const correr = async (nombre, respuestas, alEsperar) => {
     const W = globalThis.window = new EventTarget();

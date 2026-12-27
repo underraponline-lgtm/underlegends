@@ -3,18 +3,20 @@
 // únicamente yo», y «el título de socio para los owners de los servidores asociados». Los arma el objeto
 // (`roles()` en bot/avisos.js): los que salen solos de Discord (`bot/roles.py`) y lo que pone o saca Dlx. Por clave de
 // perfil, una vez por visita y con cinco minutos de borde, como los niveles (racha.js).
+import { esperaTrasFallo } from './espera.js';
 import { useEffect, useState } from 'react';
 import { siglaDe } from './liga.js';
 
 let roles = null, rolesT = 0, rolesP = null;
+const rolesE = esperaTrasFallo();
 
 export function useRoles() {
   const [r, setR] = useState(roles);
   useEffect(() => {
-    if (roles && Date.now() - rolesT < 300000) return undefined;
+    if ((roles && Date.now() - rolesT < 300000) || (!rolesP && !rolesE.puede())) return undefined;
     let vivo = true;
     rolesP = rolesP || fetch('/api/avisos/roles').then((x) => (x.ok ? x.json() : null)).catch(() => null)
-      .then((d) => { rolesP = null; if (d && d.r) { roles = d.r; rolesT = Date.now(); } return roles; });
+      .then((d) => { rolesP = null; if (d && d.r) { roles = d.r; rolesT = Date.now(); rolesE.bien(); } else rolesE.mal(); return roles; });
     rolesP.then((x) => { if (vivo) setR(x); });
     return () => { vivo = false; };
   }, []);

@@ -2,6 +2,7 @@
 // todas las crews (`/api/avisos/crews`, pública, sin ningún Discord ID) y la tuya (`/api/avisos/crew-mia`, con tu
 // cuenta: tu rol, tus invitaciones, lo que espera tu respuesta). Se piden una vez y se recuerdan mientras la página está
 // abierta; después de cada acción, de nuevo. El payload (`liga.d.crews`) sigue trayendo los PUNTOS: esto trae la GENTE.
+import { esperaTrasFallo } from './espera.js';
 import { useEffect, useState } from 'react';
 // 🔢 `num()` para los Puntos de Tienda del error (18/11/2026): `toLocaleString('es')` no agrupa los de 4 cifras, y decía
 // «cuesta 2500» al lado del botón «Fundar · 2.500». liga.js no importa este archivo: no se forma un ciclo
@@ -21,12 +22,13 @@ const avisar = () => E.oyentes.forEach((f) => f());
 // Es pública: la guarda 20 s el navegador (`max-age=20`) y 30 s el borde (`ttl` de bot/paginas/_worker.js, desde el
 // 18/11/2026; antes el borde no la guardaba y cada pedido despertaba al objeto): volver a pedirla no le cuesta al objeto
 const VIEJA_MS = 60 * 1000;
+const espera = esperaTrasFallo();
 
 export function pedirCrews(forzar = false) {
   // 🔁 LO FORZADO NO SE PIERDE (18/11/2026): con un pedido en curso, el de después de una acción se salteaba. Queda
   // anotado y sale cuando el otro vuelve
   if (E.pidiendo) { if (forzar) E.otraVez = true; return; }
-  if (E.todas && !forzar && Date.now() - E.tTodas < VIEJA_MS) return;
+  if (!forzar && ((E.todas && Date.now() - E.tTodas < VIEJA_MS) || !espera.puede())) return;
   E.pidiendo = true;
   const otra = () => { if (E.otraVez) { E.otraVez = false; pedirCrews(true); } };
   // 🧊 y lo forzado saltea la caché del navegador (18/11/2026): con `max-age=20`, el pedido de después de cada acción lo
@@ -40,11 +42,11 @@ export function pedirCrews(forzar = false) {
   fetch('/api/avisos/crews' + (forzar ? '?r=' + Date.now() : ''), { cache: forzar ? 'reload' : 'default' }).then((r) => r.json()).then((j) => {
     E.pidiendo = false;
     // 🗑️ y queda en `window.CREWS_VIVAS` para `liga.crewDe()` (13/11/2026): ver el porqué allá
-    if (j && Array.isArray(j.crews)) { E.todas = j; E.tTodas = Date.now(); E.todasNo = ''; W.CREWS_VIVAS = j; avisar(); }
+    if (j && Array.isArray(j.crews)) { espera.bien(); E.todas = j; E.tTodas = Date.now(); E.todasNo = ''; W.CREWS_VIVAS = j; avisar(); }
     // ⚠️ y si falla, se dice (18/11/2026): `todasNo`, para que «Cargando…» no espere para siempre
-    else { E.todasNo = (j && j.error) || 'red'; avisar(); }
+    else { espera.mal(); E.todasNo = (j && j.error) || 'red'; avisar(); }
     otra();
-  }).catch(() => { E.pidiendo = false; E.todasNo = 'red'; avisar(); otra(); });
+  }).catch(() => { espera.mal(); E.pidiendo = false; E.todasNo = 'red'; avisar(); otra(); });
 }
 
 export function pedirMia(forzar = false) {
