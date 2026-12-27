@@ -8600,7 +8600,6 @@
    "busc": 1,
    "cohete": true,
    "dobles": 1,
-   "reciente": true,
    "svc": 1
   }
  },
@@ -13828,10 +13827,7 @@
   "o": 386,
   "pos": 208,
   "total": 311,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Mochi DG",
@@ -18078,10 +18074,7 @@
   "pos": 590,
   "fc": true,
   "total": 311,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Charzy🇨🇴",
@@ -30151,10 +30144,7 @@
   "pos": 913,
   "fc": true,
   "total": 311,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Bull12r",
@@ -30217,10 +30207,7 @@
   "pos": 914,
   "fc": true,
   "total": 311,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "DARK ANGEL",
@@ -30669,10 +30656,7 @@
   "o": 906,
   "pos": 294,
   "total": 311,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "SNK🇻🇪",

@@ -6540,10 +6540,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Feliposo": {
@@ -9074,8 +9071,7 @@
     "pts": 7812,
     "racha": "1/1",
     "tg": {
-     "fin": 1,
-     "nuevo": true
+     "fin": 1
     }
    }
   },
@@ -9985,10 +9981,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "FDS": {
     "duelos": "",
@@ -14167,10 +14160,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 6000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Mr.Kude": {
@@ -16169,10 +16159,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 2000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "Pipe": {
@@ -16705,10 +16692,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    }
   },
   "RODRO": {
@@ -18958,10 +18942,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 6000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "FVS": {
     "duelos": "",
@@ -20451,10 +20432,7 @@
     "ovr": 42,
     "pod": 0,
     "pts": 4000,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
+    "racha": "0/0"
    },
    "SR": {
     "duelos": "",
