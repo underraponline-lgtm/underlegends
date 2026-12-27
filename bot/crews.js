@@ -228,7 +228,9 @@ export const ACCIONES = ['crear', 'responder', 'pedir', 'cancelar_pedido', 'invi
   // 🎁 las tandas 2 y 3 (ver `COFRE_PDT`): son de cada uno, no de quien manda, y por eso no van en `MOD_ACCIONES`
   'empujar', 'respeto', 'cobrar',
   // 🃏 la tarjeta de crew, del Líder (ver `crewCarta()`)
-  'carta_guardar', 'carta_enviar', 'carta_retirar'];
+  'carta_guardar', 'carta_enviar', 'carta_retirar',
+  // y cuál muestra cada uno en el lugar de su Temporada: la normal o la de su crew. Es de cada uno, por eso no va en `MOD_ACCIONES`
+  'carta_usar'];
 
 /**
  * La forma de un pedido de la página o del bot, antes de llegar al objeto: sólo los campos de cada acción y con su
@@ -390,6 +392,9 @@ export function crewTablas(sql) {
   for (const col of ['pend INTEGER NOT NULL DEFAULT 0', 'pend_av INTEGER NOT NULL DEFAULT 0']) {
     try { sql.exec('ALTER TABLE crew_miembros ADD COLUMN ' + col); } catch (e) { /* ya estaba */ }
   }
+  // 🃏 `ed`: 1 si muestra la tarjeta de su crew en el lugar de su Temporada. Vive en su lugar en la crew a propósito: al salir
+  // o cambiarse la fila se va, y vuelve a verse la normal sin que nadie tenga que limpiar nada
+  try { sql.exec('ALTER TABLE crew_miembros ADD COLUMN ed INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ }
   // y de qué plazo ya se le avisó a quien manda en la crew (`crewVencer()`): uno por plazo, no uno por hora
   try { sql.exec('ALTER TABLE crews ADD COLUMN pend_aviso INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ }
   sql.exec('CREATE TABLE IF NOT EXISTS crew_inv (crew TEXT NOT NULL, k TEXT NOT NULL, de TEXT NOT NULL, t INTEGER NOT NULL, ' +
@@ -880,7 +885,7 @@ function anotarMeritos(o, xs) {
 /** Una crew para afuera: sin ningún Discord ID. */
 export function crewPublica(o, c) {
   if (!c) return null;
-  const gente = filas(o, 'SELECT k, rol, desde, pend FROM crew_miembros WHERE crew = ? ORDER BY desde', c.id)
+  const gente = filas(o, 'SELECT k, rol, desde, pend, ed FROM crew_miembros WHERE crew = ? ORDER BY desde', c.id)
     .sort((a, b) => ROLES.indexOf(a.rol) - ROLES.indexOf(b.rol) || a.desde - b.desde);
   let reps = [];
   try { reps = JSON.parse(c.reps || '[]'); } catch (e) { reps = []; }
@@ -894,6 +899,9 @@ export function crewPublica(o, c) {
     vence: c.vence || 0, logo: c.logo || '', desc: c.descr || '', req: reqDe(c),
     // 🏆 los méritos: `[mejor tier, semanas unidas]` (el tier de hoy ya viaja en `crews_tiers`)
     mer: [mer.tm, mer.u], ...(carta ? { carta: CC.comoSeVe(carta, mer) } : {}),
+    // y quiénes la muestran en el lugar de su Temporada. Va también con la tarjeta apagada, para poder decirles que vuelve
+    // sola; quien la dibuja mira `carta` primero (`edicionDe()` de web/src/crews.js)
+    ...(gente.some((g) => g.ed) ? { ed: gente.filter((g) => g.ed).map((g) => g.k) } : {}),
     // 👊 los respetos de esta semana, para la página de la crew: `[de, a, t, bienvenida]`, los más nuevos primero.
     // ⚠️ `semana` cambia sola cada lunes: bot/crews_vivas.py la saca antes de escribir datos/crews_vivas.json, que va al repo
     semana: semanaPublica(o, c.id),
@@ -1030,6 +1038,12 @@ export function crewAccion(o, d) {
   const rol = yo.rol;
   if (!yo.mod && yo.quien !== quien) o.sql.exec('UPDATE crew_miembros SET quien = ? WHERE k = ?', quien, k);
 
+  if (a === 'carta_usar') {
+    // prenderla pide que la crew la tenga a la vista; volver a la normal se puede siempre
+    if (d.si === true && !(c.carta && cartaGente(o, c, ahora).prendida)) return mal('carta_apagada', 409);
+    o.sql.exec('UPDATE crew_miembros SET ed = ? WHERE k = ?', d.si === true ? 1 : 0, k);
+    return { ok: true, usa: d.si === true };
+  }
   if (a === 'empujar' || a === 'respeto') return crewSocial(o, a, c, k, String(d.a || ''), ahora);
 
   if (a === 'invitar') {

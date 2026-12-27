@@ -159,6 +159,12 @@ else {
   campana.length = 0;
   ok(CW.crewDueno(o, { que: 'carta', crew: 'Los del Barrio', v: CW.crewCartasDueno(o)[0].v, si: true }).ok && pub().carta.efecto === 'brillo' && campana.length === 5, 'aprobada: se ve, y se entera toda la crew');
   ok(yo(1, 'ana', { accion: 'carta_enviar', carta: base }).error === 'carta_espera', 'cambiarla, una vez cada 30 días');
+  // cuál muestra cada uno en el lugar de su Temporada
+  const usa = (n, k, si) => yo(n, k, CW.validarCrew({ accion: 'carta_usar', si }));
+  ok(pub().ed === undefined && usa(3, 'caro', true).usa === true && pub().ed.join() === 'caro', 'nadie la lleva hasta que la elige, y cada quien elige la suya');
+  ok(usa(3, 'caro', false).usa === false && pub().ed === undefined && usa(9, 'zoe', true).error === 'sin_crew', 'se puede volver a la normal, y sin crew no hay cuál elegir');
+  ok(CW.crewAccion(o, { accion: 'carta_usar', si: true, quien: id(9), de: 'zoe', mod_ok: 'Los del Barrio' }).error === 'accion' && !CW.MOD_ACCIONES.includes('carta_usar'), 'la moderación no elige por nadie');
+  usa(3, 'caro', true); usa(5, 'eli', true);
   db.exec('UPDATE crews SET carta_t = carta_t - ' + (C.CAMBIO_MS + 1));
   ok(yo(1, 'ana', { accion: 'carta_enviar', carta: lujo }).error === 'carta_igual' && yo(1, 'ana', { accion: 'carta_enviar', carta: base }).ok && pub().carta.efecto === 'brillo', 'pasados los 30, sí; mientras se revisa se sigue viendo la de antes');
   const vigia = () => { campana.length = 0; CW.crewLimpiar(o); return campana; };
@@ -169,10 +175,13 @@ else {
   ok(mira().carta && campana.length === 2 && campana[0].titulo.startsWith('⏳') && campana[0].cuerpo.includes('Falta 1 miembro') && pub().carta && !vigia().length, 'si bajan a cuatro se sigue viendo, y se le avisa una vez al Líder y al Colíder');
   const mia = CW.crewMia(o, { quien: id(1), de: 'ana' }).carta;
   ok(mia.faltan === 1 && mia.prendida && Math.abs(mia.hasta - Date.now() - C.PLAZO_MS) < 5000, 'el Líder ve cuántos faltan y hasta cuándo');
+  ok(pub().ed.join() === 'caro', 'quien sale de la crew deja de mostrarla');
   db.exec('UPDATE crews SET carta_falta_t = carta_falta_t - ' + (C.PLAZO_MS + 1));
   ok(!mira().carta && campana.length === 2 && campana[0].titulo.includes('se apagó') && !vigia().length && db.prepare('SELECT carta FROM crews').get().carta, 'pasada la semana se apaga, avisa una vez y el diseño queda guardado');
+  ok(pub().ed.join() === 'caro' && usa(4, 'dani', true).error === 'carta_apagada' && usa(4, 'dani', false).ok, 'apagada no se puede elegir, y a quien la llevaba se le guarda');
   entra('eli', 5);
   ok(mira().carta.efecto === 'brillo' && campana.length === 2 && campana[0].titulo.includes('volvió') && !vigia().length && db.prepare('SELECT carta_falta_t AS f, carta_apagada AS a FROM crews').get().f === 0, 'al volver a ser cinco se prende la misma');
+  ok(pub().ed.join() === 'caro', 'quien la llevaba la vuelve a mostrar sola, y quien se fue y volvió empieza con la normal');
   campana.length = 0;
   tiers({ 'Los del Barrio': [4, 4, 2] }, { nombres: ['Bronce', 'Plata', 'Oro', 'Platino', 'Diamante'], cambios: [['Los del Barrio', 3, 4]] });
   ok(campana.length === 5 && campana[0].cuerpo.startsWith('Abrieron para su tarjeta: marco metal.'), 'al subir a Diamante se dice qué se abrió');

@@ -126,6 +126,17 @@ export function crewDe(k) {
 }
 
 /**
+ * 🃏 QUÉ TEMPORADA MUESTRA ALGUIEN: `null` si no está en una crew con tarjeta; si no, `{c, usa, prendida}`. `prendida`: la crew
+ * la tiene a la vista hoy; `usa`: esa persona la eligió (`carta_usar`). Se ve la de la crew sólo con las dos.
+ */
+export function edicionDe(k) {
+  const m = k ? crewDe(k) : null;
+  if (!m) return null;
+  const usa = (m.c.ed || []).includes(k), prendida = !!m.c.carta;
+  return usa || prendida ? { c: m.c, usa, prendida } : null;
+}
+
+/**
  * 👥 Una acción (`accion` y lo suyo). Devuelve la respuesta, o `null` si se fue a Discord a entrar. Después, todo de
  * nuevo: lo tuyo y la lista.
  */
@@ -243,6 +254,7 @@ export function errorCrew(j) {
     carta_cerrada: 'La tarjeta usa algo que la crew todavía no ganó.',
     carta_espera: 'La tarjeta se cambia una vez cada 30 días: falta ' + ((n) => (n === 1 ? '1 día.' : n + ' días.'))(dias(j && j.faltan_ms)),
     carta_igual: 'Es la misma tarjeta que ya se ve.',
+    carta_apagada: 'La tarjeta de tu crew no está a la vista ahora: mientras tanto se ve tu Temporada normal.',
     saldo: 'No te alcanzan los Puntos de Tienda: cuesta ' + num((j && j.precio) || 2500)
       + (j && typeof j.saldo === 'number' ? ' y tienes ' + num(j.saldo) : '') + '.',
     llena: 'La crew está llena: son ' + ((j && j.max) || 20) + ' como máximo.',

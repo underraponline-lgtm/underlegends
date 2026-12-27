@@ -91,9 +91,20 @@ Las formas, símbolos, divisiones y bordes nuevos aparecen solos en el creador d
 segundo símbolo, tamaño, giro, espejo, posición, relieve y adorno (`EXTRAS`). Los adornos se ganan (`ABRE_ADORNO`, `adornoCerrado()`)
 y no se pierden al bajar. La cinta es de todas.
 
+## Cuál muestra cada uno (27/12/2026)
+
+- En el Inventario, en la Temporada, cada quien elige «Normal» o «De mi crew» (por defecto, Normal). Sólo sale si su crew tiene la
+  tarjeta a la vista. Se guarda con `carta_usar` en su fila de `crew_miembros` (`ed`): al salir o cambiar de crew se borra sola. Si la
+  tarjeta de la crew se apaga, se ve la normal, y vuelve sin elegirla otra vez.
+- `/api/avisos/crews` trae `ed`, las claves de quienes la eligieron. `edicionDe()` (`web/src/crews.js`) dice cuál mostrar.
+- `web/src/crewedicion.jsx` la dibuja en vivo en el Inventario y en el visor de tarjetas, en el lugar de la Temporada. Las fotos de las
+  escenas están en `bot/paginas/escenas/crew/`.
+
 ## Lo que falta
 
-El selector del Inventario. En el perfil va en el lugar de la Temporada, si la persona la eligió, y `/card` muestra la misma; la imagen de cada una (WebP a R2, con su sello) la hace el chat de Crews. Va con quien es miembro: al salir de la crew, deja de verse. En una lista larga, `quieta` apaga los efectos.
+La imagen WebP de cada una, a R2 y con su sello. Hasta entonces `/card`, las listas y «Descargar» usan la normal (en el visor, con la de
+la crew a la vista, «Descargar» no sale). La foto en vivo es la de Discord de hoy; la imagen tiene que llevar la congelada de la temporada,
+como las otras cartas. En una lista larga, `quieta` apaga los efectos.
 
 ## Las tres que dibujó el remake (27/12/2026)
 

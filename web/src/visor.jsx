@@ -16,13 +16,16 @@
 // · 📐 «QUE NO HAYA ESPACIOS EXAGERADOS… QUE CREES UN ESPACIO SÓLO PARA UN BOTÓN PEQUEÑO» (Dlx): en el celular la ✕ va
 //   en la cabecera de la ficha, al lado del nombre, y no en una fila propia; la ficha mide lo que tiene, sin relleno.
 //   Medido en la maqueta en 7 tamaños (360 a 1621) × 5 personas × otro/dueño/con 13 cartas: nada se sale ni se pisa.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { limpio, siglaDe } from './liga.js';
 import { Bandera, Ico, enlace, nombrePais } from './piezas.jsx';
 import { pasePost, refrescarPases, usePases } from './pase.js';
 import { pedirLigas } from './ligas_datos.js';
 import { fondoEn, useFondos } from './fondos.js';
 import { ConEfecto, fondoTienda, usePuesto } from './puesto.js';
+import { edicionDe, useCrews } from './crews.js';
+// 🃏 la Temporada en la edición de su crew (27/12/2026), para quien la eligió en su Inventario. Ver `crewedicion.jsx`
+const MiCartaCrew = lazy(() => import('./crewedicion.jsx'));
 
 const NOMBRE = { temporada: 'Temporada', competitivo: 'Competitiva', servidor: 'Servidor', pais: 'País' };
 const ORDEN = ['temporada', 'competitivo', 'servidor', 'pais'];
@@ -133,6 +136,8 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
   const fondos = useFondos();
   // 🛍️ lo que se puso en la Tienda (tanda 3): el efecto de su carta y el fondo de su escenario
   const PT = usePuesto(k);
+  useCrews('todas');
+  const EC = edicionDe(k);
   const cp = (pub && pub.cp && pub.cp[k]) || '';
   const esYo = !!((dc && dc.clave === k) || (liga.yo && liga.yo.k === k));
   // 🏟️ sus cartas de liga, del mismo pedido que ya hace la página (`/api/ligas`, una vez por lobby)
@@ -275,6 +280,7 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
   }, [liga.T, k]);
   if (!f) return null;
   const nombre = limpio(f.n);
+  const deCrew = (y) => !!(y && y.tipo === 'temporada' && !y.bloq && EC && EC.usa && EC.prendida);
   const tipo = x ? x.tipo : '';
   const vieja = x && !x.bloq && tipo !== 'liga' && liga.cartaVieja(k, tipo);
   // 🖼️ la descarga, con su marco si lo tiene en la imagen (bot/con_marco.py): lo mismo que manda /card
@@ -350,9 +356,9 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
                   onPointerMove={a === 0 ? gir : undefined} onPointerLeave={a === 0 ? quieto : undefined}>
                   {vistos.current.has(y.id) ? (
                     <div className="vk-gira" ref={a === 0 ? gira : undefined}>
-                      <ConEfecto P={y.tipo !== 'liga' && !y.bloq ? PT : null} src={y.url}>
+                      {((im) => (deCrew(y) ? <Suspense fallback={im}><MiCartaCrew liga={liga} k={k} ancho="100%" quieta={a !== 0} /></Suspense> : im))(<ConEfecto P={y.tipo !== 'liga' && !y.bloq ? PT : null} src={y.url}>
                         <img src={y.url} alt={a === 0 ? 'Tarjeta ' + (y.tipo === 'liga' ? 'de liga ' + y.nom : y.nom) + ' de ' + nombre + (y.bloq ? ', bloqueada' : '') : ''} draggable="false" decoding="async" />
-                      </ConEfecto>
+                      </ConEfecto>)}
                     </div>
                   ) : null}
                 </div>
@@ -362,7 +368,7 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
           {items.length > 1 ? (
             <div className="vk-et">
               <button type="button" className="vk-fl" onClick={() => ir(-1)} disabled={i === 0} aria-label="Carta anterior">‹</button>
-              <span aria-live="polite"><span className="vk-etx" key={x.id}><b>{x.nom}</b>{(x.sub ? x.sub + ' · ' : '') + (i + 1) + ' de ' + items.length}</span></span>
+              <span aria-live="polite"><span className="vk-etx" key={x.id}><b>{x.nom}</b>{(deCrew(x) ? (esYo ? 'De tu crew · ' : 'De su crew · ') : x.sub ? x.sub + ' · ' : '') + (i + 1) + ' de ' + items.length}</span></span>
               <button type="button" className="vk-fl" onClick={() => ir(1)} disabled={i === items.length - 1} aria-label="Carta siguiente">›</button>
             </div>
           ) : null}
@@ -384,7 +390,8 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
           {vieja ? <p className="vk-aviso">⏳ Esta tarjeta se está redibujando con los datos de ahora.</p> : null}
           {x && x.mide ? <p className="vk-mide" key={x.id}><b>{x.nom}</b>{' ' + x.mide}</p> : null}
           <div className="vk-acc">
-            {x && urlBajar ? (
+            {/* la imagen para bajar es la normal: con la de la crew a la vista, bajaría otra tarjeta */}
+            {x && urlBajar && !deCrew(x) ? (
               <button type="button" className="vk-bl" disabled={yendo}
                 onClick={() => { setYendo(true); bajar(urlBajar, nombre.replace(/[\\/:*?"<>|]/g, '') + ' - ' + (tipo === 'liga' ? 'Liga ' + x.nom : NOMBRE[tipo] || tipo) + (x.bloq ? ' (bloqueada)' : '') + '.png', () => setYendo(false)); }}>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="square" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
