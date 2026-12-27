@@ -322,6 +322,9 @@ a.lq3-t:hover{border-color:#F6F6F6}
 .lq3-c-n{font:900 18px/1.05 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
 .lq3-c-sv{display:flex;align-items:center;gap:6px;min-width:0;font:700 13.5px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.03em;color:var(--gris)}
 .lq3-c-sv img{width:18px;height:18px;border-radius:50%;flex:none;object-fit:cover}
+/* 🧭 «Ligas para ti»: por qué te la recomiendo, en el verde de lo tuyo */
+.lq3-c-pq{justify-self:start;padding:5px 8px;background:#29B298;color:#030304;font:800 13.5px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.lq3-pt-p{margin:0 0 14px;max-width:62ch;font:500 15px/1.45 Archivo,sans-serif;color:var(--gris)}
 .lq3-c-l{display:flex;align-items:center;gap:7px;min-width:0;margin-top:2px;padding-top:8px;border-top:1.5px solid var(--suave)}
 .lq3-c-cara{width:28px;height:28px;font:900 12px/1 Archivo,sans-serif}
 .lq3-c-l small{font:800 14px/1 "Barlow Condensed",sans-serif;color:var(--gris);white-space:nowrap}
@@ -529,3 +532,5 @@ a.lq3-t:hover{border-color:#F6F6F6}
 .lp3-mods h2 small{font:500 13px/1.3 Archivo,sans-serif;color:var(--gris)}
 .lp3-mods-c{margin:0;color:var(--gris)}
 @media (max-width: 899.98px){.lp3-mods{margin:22px 16px 32px;padding:14px}}
+/* 🧭 «Ligas para ti» son tres: en dos columnas, la tercera va a lo ancho y no deja un hueco */
+@media (min-width: 600px) and (max-width: 1299px){.app .lq3-pt > li:nth-child(3):last-child{grid-column:1 / -1}}

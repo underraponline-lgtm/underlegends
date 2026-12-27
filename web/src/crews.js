@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 // 🔢 `num()` para los Puntos de Tienda del error (18/11/2026): `toLocaleString('es')` no agrupa los de 4 cifras, y decía
 // «cuesta 2500» al lado del botón «Fundar · 2.500». liga.js no importa este archivo: no se forma un ciclo
 import { num } from './liga.js';
+import { comparten, svsDe } from './parati.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 export const ROL_NOMBRE = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembro: 'Miembro' };
@@ -264,6 +265,8 @@ export function armarCrews(liga, todas, mia, P) {
   const max = (todas && todas.max) || 20;
   const miId = mia && mia.crew ? mia.crew.id : '';
   const invitado = new Set(((mia && mia.inv) || []).map((x) => x.crew));
+  // 🧭 todos los servidores donde compites, no sólo el tuyo (Dlx, 22/12/2026): ver parati.js
+  const mios = yo ? svsDe(P, yo.k, liga.ahora) : null;
   return ((todas && todas.crews) || []).map((c) => {
     const ks = (c.gente || []).map((g) => g[0]);
     // 🧑 la fila de cada uno aunque esté más allá de los 200 de la tabla (18/11/2026): `persona()` mira también
@@ -284,6 +287,7 @@ export function armarCrews(liga, todas, mia, P) {
     const conozco = ks.filter((k) => sigo.has(k));
     const deMiSv = yo && yo.sv ? filas.filter((f) => f.sv === yo.sv && f.k !== yo.k).length : 0;
     const deMiPais = yo && yo.cc ? filas.filter((f) => f.cc === yo.cc && f.k !== yo.k).length : 0;
+    const { gente: conmigo, donde } = comparten(P, ks, yo && yo.k, mios, liga.ahora);
     const req = c.req || { rg: '', ev: 0 };
     // lo que te falta para lo que pide: con tu fila de la temporada (el objeto lo vuelve a mirar al pedir)
     const falta = [];
@@ -294,12 +298,12 @@ export function armarCrews(liga, todas, mia, P) {
     // 🔢 «Recomendadas»: las que te aceptan, vivas, con gente que conocés; un empujón a las nuevas que buscan gente
     // 🆕 nueva: fundada hace 14 días o menos (hasta el 15/11/2026 era «tiene plazo de primera semana», que ya no existe)
     const nueva = !c.oficial && !!c.creada && liga.ahora - c.creada <= 14 * DIA_C;
-    const reco = (puede ? 30 : 0) + act * 10 + Math.min(conozco.length, 3) * 12 + Math.min(deMiSv, 3) * 6 + Math.min(deMiPais, 3) * 4
+    const reco = (puede ? 30 : 0) + act * 10 + Math.min(conozco.length, 3) * 12 + Math.min(Math.max(deMiSv, conmigo), 4) * 6 + Math.min(deMiPais, 3) * 4
       + (nueva ? 8 : 0) + Math.min(jugaron, 5) * 2 + tier * 3 + (invitado.has(c.id) ? 100 : 0) - (act === 0 ? 40 : 0) - (llena ? 20 : 0);
     const p = pay.get(c.id) || {};
     // el logo: el que subió el Líder (R2) o, en las de la Liga, el del repo (`logos/crews/`, del payload)
     const logo = c.logo || p.logo || '';
-    return { c, logo, ks, filas, tier, semPts, jugaron, dias, act, letra, mejor, ccs, conozco, deMiSv, deMiPais, req, falta, llena, puede,
+    return { c, logo, ks, filas, tier, semPts, jugaron, dias, act, letra, mejor, ccs, conozco, deMiSv, deMiPais, conmigo, donde, req, falta, llena, puede,
       reco, nueva, mia: c.id === miId, invitado: invitado.has(c.id), pts: p.pts || 0, max };
   });
 }

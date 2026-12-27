@@ -16,10 +16,11 @@
 // ⚠️ NINGÚN NÚMERO SE INVENTA ACÁ: el tier y la semana vienen de bot/crews_tiers.py (payload), la gente y lo que pide
 // cada crew del objeto (crews.js), y la letra, el país y el último evento de cada uno, de la tabla de la temporada.
 import { useMemo, useState } from 'react';
-import { limpio, norm, num } from './liga.js';
+import { limpio, norm, num, siglaDe } from './liga.js';
 import { Bandera, Cara, ConMas, Vacio, accion, usePerfiles } from './piezas.jsx';
 import { CrewCirculo } from './arriba.jsx';
 import { escudoDe, tinta } from './escudo.jsx';
+import { razonesCrew } from './parati.js';
 import { accionCrew, armarCrews as armar, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, ptsSemana, useCrews } from './crews.js';
 import { Anillo, CrearCrew, EntrarDeNuevo, TierChip, consejosCrew } from './crewpanel.jsx';
 import CSS_PAGINA from './css/crews.css?inline';
@@ -36,7 +37,7 @@ const ACT = [['Dormida', 'Nadie compitió en las últimas 3 semanas'], ['Tranqui
   ['Activa', 'Alguien compitió esta semana'], ['Muy activa', 'Compitieron 3 o más esta semana']];
 
 const FILTROS = [['', 'Todas'], ['lugar', 'Te aceptan'], ['abiertas', 'Abiertas'], ['activas', 'Activas'], ['conozco', 'Con gente que sigues'],
-  ['servidor', 'De tu servidor'], ['pais', 'De tu país'], ['nuevas', 'Nuevas']];
+  ['servidor', 'Donde compites'], ['pais', 'De tu país'], ['nuevas', 'Nuevas']];
 const ORDENES = [['reco', 'Para ti'], ['activas', 'Más activas esta semana'], ['tier', 'Tier más alto'], ['gente', 'Más gente'],
   ['puntos', 'Más puntos en la temporada'], ['nuevas', 'Las más nuevas']];
 
@@ -77,7 +78,7 @@ export function CrewsPagina({ liga, dc, qs }) {
   const lista = xs
     .filter((x) => !nq || norm(x.c.nombre).includes(nq) || norm(x.c.sigla || '').includes(nq))
     .filter((x) => (fil === 'lugar' ? x.puede : fil === 'abiertas' ? x.c.entrada === 'abierta' && !x.llena : fil === 'activas' ? x.act >= 2
-      : fil === 'conozco' ? x.conozco.length > 0 : fil === 'servidor' ? x.deMiSv > 0 : fil === 'pais' ? x.deMiPais > 0
+      : fil === 'conozco' ? x.conozco.length > 0 : fil === 'servidor' ? x.conmigo > 0 || x.deMiSv > 0 : fil === 'pais' ? x.deMiPais > 0
         : fil === 'nuevas' ? x.nueva : true))
     .sort((a, b) => (orden === 'activas' ? (b.jugaron - a.jugaron) || (b.semPts - a.semPts)
       : orden === 'tier' ? (b.tier - a.tier) || (b.semPts - a.semPts)
@@ -147,7 +148,7 @@ export function CrewsPagina({ liga, dc, qs }) {
         {promo}
         {reco.length ? (
           <section className="crw-sec" id="crw-mazo" aria-labelledby="crw-mazo-h">
-            <div className="crw-tit"><h2 id="crw-mazo-h">Para ti</h2><small>{buscando ? 'Desliza. La que te guste: «Unirme» y estás adentro.' : 'Las crews más vivas de la semana.'}</small></div>
+            <div className="crw-tit"><h2 id="crw-mazo-h">Crews para ti</h2><small>{buscando ? 'Desliza. La que te guste: «Unirme» y estás adentro.' : 'Las crews más vivas de la semana.'}</small></div>
             <ul className="crw-mazo">{reco.map((x) => <li key={x.c.id}><CartaCrew liga={liga} x={x} T={T} dc={dc} mia={mia} /></li>)}</ul>
           </section>
         ) : null}
@@ -226,6 +227,7 @@ function CartaCrew({ liga, x, T, dc, mia }) {
   const col = e ? '#' + e.a : '#030304';
   const caras = x.filas.slice().sort((a, b) => (a.pos || 1e9) - (b.pos || 1e9)).slice(0, 5);
   const pct = pctDe(x);
+  const razones = razonesCrew(x, siglaDe);
   return (
     <article className="crw-carta">
       <a className="crw-banda" href={enlaceCrew(c.id)} style={{ background: col, color: tinta(col) }}>
@@ -235,6 +237,8 @@ function CartaCrew({ liga, x, T, dc, mia }) {
       </a>
       <div className="crw-cuerpo">
         <div className="crw-nom"><a href={enlaceCrew(c.id)}><b>{limpio(c.nombre)}</b></a><TierChip n={x.tier} T={T} chico /></div>
+        {/* 🧭 por qué te la recomiendo, siempre a la vista (Dlx, 22/12/2026) */}
+        {razones.length ? <p className="crw-porque">{razones.join(' · ')}</p> : null}
         {c.desc ? <p className="crw-lema">«{c.desc}»</p> : null}
         <div className="crw-gente">
           <span className="crw-caras">{caras.map((f) => <Cara key={f.k} liga={liga} k={f.k} nombre={f.n} cls="cara crw-cara" lazy />)}
@@ -244,8 +248,7 @@ function CartaCrew({ liga, x, T, dc, mia }) {
         </div>
         <div className="crw-semana-c">
           <Anillo pct={pct} tam={58} grosor={7}><b>{pct}%</b></Anillo>
-          <span><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana.
-            {x.deMiPais ? <><br />🤝 {x.deMiPais === 1 ? '1 de tu país' : x.deMiPais + ' de tu país'} adentro</> : null}</span>
+          <span><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana.</span>
         </div>
         <div className="crw-pie">
           <Unirme x={x} dc={dc} mia={mia} />
@@ -422,10 +425,10 @@ function Ficha({ liga, x, T, dc, mia }) {
       <p className="crw-semana">{x.jugaron ? <><b>{x.jugaron} de {x.ks.length}</b> {x.jugaron === 1 ? 'compitió' : 'compitieron'} esta semana · {num(x.semPts)} pts</>
         : x.dias !== null ? (x.dias === 0 ? 'Compitieron hoy' : 'Nadie compitió esta semana · el último, hace ' + x.dias + (x.dias === 1 ? ' día' : ' días'))
           : 'Nadie de la crew compitió todavía en la temporada'}</p>
-      {conocidos.length || x.deMiSv || x.deMiPais ? (
+      {conocidos.length || x.donde.length || x.deMiSv || x.deMiPais ? (
         <p className="crw-conoce">{x.conozco.slice(0, 3).map((k) => <Cara key={k} liga={liga} k={k} nombre={liga.nombreDe(k)} cls="cara crw-cara chica" lazy />)}
           {[conocidos.length ? 'Sigues a ' + conocidos.slice(0, 2).join(' y ') + (conocidos.length > 2 ? ' y ' + (conocidos.length - 2) + ' más' : '') : '',
-          x.deMiSv ? x.deMiSv + ' de tu servidor' : '', x.deMiPais ? x.deMiPais + ' de tu país' : ''].filter(Boolean).join(' · ')}</p>
+          x.donde.length ? x.donde[0][1] + (x.donde[0][1] === 1 ? ' compite en ' : ' compiten en ') + siglaDe(x.donde[0][0]) + ', como tú' : x.deMiSv ? x.deMiSv + ' de tu servidor' : '', x.deMiPais ? x.deMiPais + ' de tu país' : ''].filter(Boolean).join(' · ')}</p>
       ) : null}
       {x.req.rg || x.req.ev ? (
         <p className={'crw-req' + (x.falta.length ? ' no' : ' si')}>Pide {[x.req.rg ? 'letra ' + x.req.rg + ' o más' : '', x.req.ev ? x.req.ev + ' eventos' : ''].filter(Boolean).join(' y ')}

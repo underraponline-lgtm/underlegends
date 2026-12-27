@@ -4428,6 +4428,7 @@ li.nt-f{cursor:default}
 .cw-h{margin:0;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .cw-lista{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--suave)}
 .cw-lista li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:9px 0;border-bottom:1.5px solid var(--suave)}
+.cw-porque{padding:4px 7px;background:#29B298;color:#030304;font:800 13.5px/1.25 "Barlow Condensed",sans-serif;letter-spacing:.02em}
 .cw-lista a{color:inherit;font-weight:700}
 .cw-cara{width:32px;height:32px;font:900 13px/1 Archivo,sans-serif}
 .cw-acc{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}

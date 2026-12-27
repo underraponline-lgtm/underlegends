@@ -3,7 +3,8 @@
 // representantes, cómo se entra, el nombre y cerrarla—. Y «Mi crew» en Mi cuenta, con el formulario para crear una.
 // ⚠️ Lo que el rol no deja, no se muestra; y si igual se pide, el objeto dice que no (la página no decide nada).
 import { useEffect, useRef, useState } from 'react';
-import { limpio, norm, num } from './liga.js';
+import { limpio, norm, num, siglaDe } from './liga.js';
+import { razonesCrew } from './parati.js';
 import { Cara, DosToques } from './piezas.jsx';
 import { aBase64, achicar } from './imagen.js';
 import { ENTRADA_NOMBRE, ROL_NOMBRE, accionCrew, armarCrews, codigoLink, crewDe, diaCrew, errorCrew, linkCrew, pedirMia, ptsSemana, quedan, useCrews } from './crews.js';
@@ -276,22 +277,23 @@ function LinksCrew({ c, mia, va, hacer }) {
 export function CrewsParaVos({ liga, max = 3, seccion = '' }) {
   const { todas, mia } = useCrews();
   // 🧑 los perfiles, para la gente de cada crew más allá de las 200 filas (18/11/2026): con la tabla sola, una crew así
-  // salía «sin actividad» y no se recomendaba, y no contaba a los de tu servidor. En Mi crew nadie más los pide; se
-  // piden sólo si esto se va a mostrar (antes del `return null`, por la regla de los hooks)
+  // salía «sin actividad» y no se recomendaba, y no contaba a los de tu servidor. De ahí sale también dónde compite cada
+  // uno, para la razón que se ve (parati.js)
   const todos = usePerfiles(!!(todas && mia && mia.de && !mia.crew));
   if (!todas || !mia || !mia.de || mia.crew) return null;
-  const xs = armarCrews(liga, todas, mia, todos ? { p: todos } : null).filter((x) => x.puede && x.act > 0).sort((a, b) => b.reco - a.reco).slice(0, max);
+  const xs = armarCrews(liga, todas, mia, todos ? window.PERF : null).filter((x) => x.puede && x.act > 0).sort((a, b) => b.reco - a.reco).slice(0, max);
   if (!xs.length) return null;
   // `seccion`: envuelta en su sección sólo cuando hay algo (en el perfil, una sección vacía dejaba un hueco)
   const bloque = (
     <div className="cw-bloque cw-paravos">
-      <h3 className="cw-h">Recomendadas para ti</h3>
+      <h3 className="cw-h">Crews para ti</h3>
       <ul className="cw-lista">{xs.map((x) => (
         <li key={x.c.id}>
           <a href={enlaceCrew(x.c.id)}><b>{limpio(x.c.nombre)}</b></a>
+          {razonesCrew(x, siglaDe).length ? <span className="cw-porque">{razonesCrew(x, siglaDe).join(' · ')}</span> : null}
           {/* «1 rapero», no «1 raperos» (18/11/2026): una crew con sólo su fundador también sale acá */}
-          <small>{x.ks.length === 1 ? '1 rapero' : x.ks.length + ' raperos'}{x.conozco.length ? ' · ' + x.conozco.length + ' que sigues' : ''}{x.deMiSv ? ' · ' + x.deMiSv + ' de tu servidor' : ''}
-            {' · '}{x.invitado ? 'te invitaron' : x.c.entrada === 'abierta' ? 'entras directo' : 'pides entrar'}</small>
+          <small>{x.ks.length === 1 ? '1 rapero' : x.ks.length + ' raperos'}{x.jugaron ? ' · ' + x.jugaron + (x.jugaron === 1 ? ' compitió' : ' compitieron') + ' esta semana' : ''}
+            {' · '}{x.invitado ? 'entras directo' : x.c.entrada === 'abierta' ? 'entras directo' : 'pides entrar'}</small>
         </li>
       ))}</ul>
       <a className="btn borde2 chico" href="#/crews">Ver todas las crews</a>
