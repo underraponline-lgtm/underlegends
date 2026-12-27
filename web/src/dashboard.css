@@ -553,6 +553,10 @@
 .dz-img{width:100%;max-width:520px;aspect-ratio:16/9;border:1.5px solid var(--suave);border-radius:4px;background:#030304 center/contain no-repeat}
 .dz-img.foto{max-width:300px;aspect-ratio:3/4;background-size:cover}
 .dz-img.logo{max-width:220px;aspect-ratio:1;object-fit:contain}
+.dcc-fila{display:flex;align-items:flex-end;gap:30px;padding:18px 30px;overflow-x:auto;border:1.5px solid var(--suave);background:#55565e}
+.dcc-fila.chica{flex-wrap:wrap;gap:16px;margin-top:-10px;padding:12px 18px;border-top:0}
+.dcc-fila small{align-self:center;color:#fff;font:700 13px/1.3 "Barlow Condensed",sans-serif}
+.dcc-una{display:block;flex:none}
 .dz-video{display:inline-flex;align-items:center;gap:8px;font:800 15px/1.3 Archivo,sans-serif;color:var(--tinta);overflow-wrap:anywhere}
 .dz-teclas{margin:4px 0 0;font:700 12.5px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:var(--gris)}
 .dz-solo{list-style:none;margin:0;padding:0}

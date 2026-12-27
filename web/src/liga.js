@@ -393,11 +393,18 @@ export class Liga {
   }
   // 👥 LA VERSIÓN DE LA IMAGEN DE SU TARJETA DE CREW, si la eligió y su crew la tiene a la vista; si no, '' (27/12/2026). `im` la
   // arma el objeto (`crewPublica()` de bot/crews.js), sólo con las que valen: la lista en vivo si la página la pidió, y si no la
-  // del ciclo (`crews_im`). La animada, para bajarla, es `/crew-m.webp` y su versión lleva una `m`
+  // del ciclo (`crews_im`). La que se mueve o lleva su marco y su efecto, para bajarla, es `/crew-m.webp`: su versión termina en `m`
   imagenDeCrew(k) {
     const V = typeof window !== 'undefined' ? window.CREWS_VIVAS : null;
     if (V && Array.isArray(V.crews)) { const c = V.crews.find((y) => y.im && y.im[k]); return c ? c.im[k] : ''; }
     return (this.d.crews_im || {})[k] || '';
+  }
+  // ✂️ y su forma (`{p: [x, y, …], f: [x, y, ancho]}` en 300 × 438, ver crewPublica() de bot/crews.js): los efectos la siguen (forma.js)
+  siluetaCrew(k) {
+    const V = typeof window !== 'undefined' ? window.CREWS_VIVAS : null;
+    if (V && Array.isArray(V.crews)) { const c = V.crews.find((y) => y.im && y.im[k]); return (c && c.sil) || null; }
+    const c = (this.d.crews_sil || []).find((y) => y[0].includes(k));
+    return c ? c[1] : null;
   }
   // 🃏 QUÉ CARTA REPRESENTA A CADA UNO, SEGÚN DÓNDE (Dlx, 18/10/2026: «según dónde»). En algo de un servidor —su llave,
   // su página, sus eventos— la de Servidor, si es la de ESE servidor; en lo competitivo (`comp`), la Competitiva; en lo

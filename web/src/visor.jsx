@@ -286,7 +286,7 @@ export function VisorCarta({ liga, dc, k, inicial = '', onCerrar }) {
   // 🖼️ la descarga, con su marco si lo tiene en la imagen (bot/con_marco.py): lo mismo que manda /card
   const conMarco = x && !x.bloq && tipo !== 'liga' && pub && pub.mi && (pub.mi[k] || []).includes(tipo);
   // (sin `url`, nada que bajar: `x.url.replace` reventaba en el render, 18/11/2026)
-  // 👥 la de su crew, la imagen que manda /card (bot/cartas_crew.py): la animada si se mueve. Sin imagen todavía, sin botón
+  // 👥 la de su crew, la imagen que manda /card (bot/cartas_crew.py): la que trae puesto lo suyo (`-m`), si la hay. Sin imagen todavía, sin botón
   const imCrew = deCrew(x) ? liga.imagenDeCrew(k) : '';
   const urlBajar = deCrew(x) ? (imCrew ? liga.cartaUrl(k, 'temporada').replace('/crew.webp', imCrew.endsWith('m') ? '/crew-m.webp' : '/crew.webp') : '')
     : x && x.url ? (conMarco ? x.url.replace('/' + tipo + '.webp', '/' + tipo + '-m.webp') : x.url) : '';

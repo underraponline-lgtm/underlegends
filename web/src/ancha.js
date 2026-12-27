@@ -20,7 +20,7 @@ export const ANCHA = { temporada: [900 / 1314, 0, 30 / 330, 299.6 / 330], compet
 // en la Temporada, así que es de esa clase; a la izquierda es `crewiz`, y se sabe por la `i` del final de su versión
 // (`crew.webp?v=1a2b3c4d5ei`, bot/cartas_crew.py)
 const CREW = /\/crew(?:-m)?(?:\.chica)?\.webp(?:\?v=[0-9a-f]*(i?))?/;
-/** ¿Es la imagen de una tarjeta de crew? Trae su propio marco: ni el del Pase ni un efecto de la Tienda le van encima */
+/** ¿Es la imagen de una tarjeta de crew? Lleva encima lo mismo que la Temporada, con su forma (web/src/forma.js) */
 export const esDeCrew = (src) => CREW.test(String(src || '').slice(0, 400));
 // (la foto con su marco, `-m`, NO: es más ancha por el marco, tenga insignias o no)
 const CLASE = /\/(temporada|competitivo|servidor|pais|sv-[a-z0-9]+)(?:\.chica)?\.(?:webp|png)|;cual=([a-z]+);/;

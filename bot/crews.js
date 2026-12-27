@@ -930,6 +930,9 @@ export function crewPublica(o, c) {
     // y quiénes la muestran en el lugar de su Temporada. Va también con la tarjeta apagada, para poder decirles que vuelve
     // sola; quien la dibuja mira `carta` primero (`edicionDe()` de web/src/crews.js)
     ...(gente.some((g) => g.ed) ? { ed: gente.filter((g) => g.ed).map((g) => g.k) } : {}),
+    // ✂️ y su forma, para que en las listas el efecto y el marco de cada uno la sigan (web/src/forma.js): `p`, la silueta si no es un
+    // rectángulo (`[x, y, …]`); `f`, dónde va una fila de puntos
+    ...(ims.length ? { sil: { ...(carta.silueta !== 'recta' ? { p: CC.SILUETAS[carta.silueta].flat().map((x) => Math.round(x * 10) / 10) } : {}), f: CC.filaPuntos(carta) } } : {}),
     ...(ims.length ? { im: Object.fromEntries(ims.map((i) => [i.k, i.sello])), imt: Object.fromEntries(ims.map((i) => [i.k, i.t])) } : {}),
     // 👊 los respetos de esta semana, para la página de la crew: `[de, a, t, bienvenida]`, los más nuevos primero.
     // ⚠️ `semana` cambia sola cada lunes: bot/crews_vivas.py la saca antes de escribir datos/crews_vivas.json, que va al repo

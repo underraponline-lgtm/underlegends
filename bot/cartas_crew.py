@@ -17,8 +17,10 @@ dirección en R2 lleva una parte secreta. Quien la ocultó va con su silueta, ta
 los compañeros y el código del dibujo sin una lista de campos que se quede corta. Son 10 letras: las 5 primeras, lo de esa
 persona (el diseño, su OVR, sus seis, su foto); las otras 5, todo. Si cambió lo suyo se vuelve a sacar ya; si sólo se movió lo
 de los demás (el puesto de la crew, un compañero, los días), espera `RESTO_H`: con cada evento se mueve algo de alguien.
-Al final, una `i` si los estilos asoman a la izquierda (web/src/ancha.js) y una `m` si se mueve: ésa tiene además
-`<clave>/crew-m.webp`, la animada, que es la que manda /card.
+Al final, una `i` si los estilos asoman a la izquierda (web/src/ancha.js) y una `m` si tiene además `<clave>/crew-m.webp`, que es
+la que manda /card: la que se mueve, o la que lleva puesto el marco del Pase o el efecto de la Tienda (27/12/2026, Dlx: «los
+efectos… y todo lo demás que va para las tarjetas de Temporada»). `<clave>/crew.webp` va siempre pelada: es la de las listas, y ahí
+la página se los pone encima, como a la Temporada.
 
 El sello vive en el objeto (`crew_img`, bot/crews.js), que es quien sabe si todavía vale: ningún archivo de estado nuevo.
 """
@@ -101,8 +103,18 @@ def caras_de(crew, nombres):
 
 JS_LO_QUE_DICE = """() => {
   const ms = document.querySelector('#inicio-nuevo').shadowRoot.querySelector('.ms'), e = ms.querySelector('.cce');
-  return { k: ms.dataset.k, mal: Number(ms.dataset.mal), propio: e.dataset.propio, lado: e.dataset.est, svg: ms.querySelector('svg.crew-carta').outerHTML };
+  return { k: ms.dataset.k, vestida: ms.dataset.vestida === '1', mal: Number(ms.dataset.mal), propio: e.dataset.propio, lado: e.dataset.est, svg: ms.querySelector('svg.crew-carta').outerHTML };
 }"""
+
+
+def vestida_quieta(pag, k):
+    """La que lleva puesto un marco que no se mueve, en un PNG: con el mismo recorte que la foto con marco de las otras cartas."""
+    import con_marco as CM
+    ruta, caja = os.path.join(CM.SALIDA, k + '_crew-m.png'), CM.abrir(pag, k, 'crew-m', '', '')
+    prop, cj = caja.pop('prop'), caja.pop('carta')
+    pag.screenshot(path=ruta, clip=caja, omit_background=True)
+    CM.recortar(ruta, prop, carta=[v * CM.ESCALA for v in cj])
+    return ruta
 
 
 def sacar(todo, nombres, ahora=None):
@@ -120,7 +132,7 @@ def sacar(todo, nombres, ahora=None):
             poner = 'window.__lgCaras = %s;' % json.dumps(caras)
             pag = nav.new_page(viewport=CM.VISTA, device_scale_factor=CM.ESCALA)
             pag.add_init_script(poner)
-            cine = None
+            cine = horno = None
             for k in ks:
                 if time.time() > fin:
                     faltan += 1
@@ -142,26 +154,30 @@ def sacar(todo, nombres, ahora=None):
                     mueve = bool(pag.evaluate(CM.JS_QUIETAS))
                     png, anim = os.path.join(CM.SALIDA, k + '_crew.png'), ''
                     pag.screenshot(path=png, clip=caja, omit_background=True)
-                    if mueve:
+                    if mueve or d['vestida']:
                         if not cine:
-                            cine = nav.new_page(viewport=CM.VISTA, device_scale_factor=CM.ESCALA_ANIM)
+                            cine, horno = (nav.new_page(viewport=CM.VISTA, device_scale_factor=CM.ESCALA_ANIM) for _ in range(2))
                             cine.add_init_script(poner)
-                        ruta = os.path.join(CM.SALIDA, k + '_crew.webp')
-                        if CM.filmar_carta(cine, k, 'crew', '', '', None, ruta):
+                            horno.add_init_script(poner)
+                        ruta, cual = os.path.join(CM.SALIDA, k + '_crew.webp'), 'crew-m' if d['vestida'] else 'crew'
+                        if CM.filmar_carta(cine, k, cual, '', '', None, ruta, horno if d['vestida'] else None):
                             anim = ruta
+                        elif d['vestida']:
+                            anim = vestida_quieta(pag, k)
                     out[k] = {'crew': c['id'], 'sello': sello + ('m' if anim else ''), 'png': png, 'anim': anim}
-                    print('   ✅ %s · %s%s' % (k, c.get('nombre') or c['id'], ' · animada, %d KB' % (os.path.getsize(anim) // 1024) if anim else ''))
+                    print('   ✅ %s · %s%s' % (k, c.get('nombre') or c['id'], ' · %s, %d KB' % ('animada' if anim.endswith('.webp') else 'con lo suyo puesto', os.path.getsize(anim) // 1024) if anim else ''))
                 except Exception as e:                   # noqa: BLE001 — una que falla no frena a las demás
                     print('   ⚠️ %s: %s' % (k, str(e)[:110]))
             pag.close()
-            if cine:
-                cine.close()
+            for p in (cine, horno):
+                if p:
+                    p.close()
         nav.close()
     return out, faltan
 
 
 def subir(hechas):
-    """Sube `<clave>/crew.webp` con su chica y, si se mueve, `<clave>/crew-m.webp`. Devuelve `{clave: {crew, sello}}` de las que
+    """Sube `<clave>/crew.webp` con su chica y, si se mueve o lleva algo puesto, `<clave>/crew-m.webp`. Devuelve `{clave: {crew, sello}}` de las que
     subieron enteras: el objeto no se entera de una a medias y /card sigue con la de antes."""
     import con_marco as CM
     import subir_cartas as SC
@@ -169,7 +185,7 @@ def subir(hechas):
     for k, x in hechas.items():
         r = SC.subir(s, x['png'], k + '/crew.webp')
         if r[0] and x['anim']:
-            r = CM.subir_animada(s, x['anim'], k + '/crew-m.webp')
+            r = (CM.subir_animada if x['anim'].endswith('.webp') else SC.subir)(s, x['anim'], k + '/crew-m.webp')
         if r[0]:
             ok[k] = {'crew': x['crew'], 'sello': x['sello']}
         else:

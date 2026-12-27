@@ -384,7 +384,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
   const estiloAhora = 'estilo' in bor ? bor.estilo : estiloG;
   const principalAhora = 'principal' in bor ? bor.principal : principalG;
   const temp = yo.temp || 't1';
-  // 🃏 la edición de tu Temporada, y si lo que se está viendo es la de tu crew (ahí no van tu TAG, tu marco ni tu efecto)
+  // 🃏 la edición de tu Temporada, y si lo que se está viendo es la de tu crew (lleva el mismo TAG, marco y efecto)
   const edAhora = 'edicion' in bor ? bor.edicion : edG;
   const hayEd = carta === 'temporada' && !!EC;
   const verCrew = hayEd && EC.prendida && (ver === 'puesto' ? edG : edAhora) === 'crew';
@@ -412,6 +412,12 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
   // 🎭 lo que muestra la carta: lo guardado («Lo puesto»), o el borrador con lo que el mouse está tocando encima
   const tagCarta = ver === 'puesto' ? elG : hov && hov.campo === 'tag' ? hov.v : el;
   const marcoCarta = ver === 'puesto' ? undefined : hov && hov.campo === 'marco' ? marcoDe(hov.v) : marcoVer;
+  // 🃏 el TAG que se está viendo, para la de tu crew (`[texto, nivel]`): el automático es `ta` si hoy muestra otro (subir_web.py)
+  const tgCrew = () => {
+    if (tagCarta !== 'auto') { const o = ops.find((x) => x.tag === tagCarta); return o ? [o.texto, o.nivel] : undefined; }
+    const f = liga.T[k] || (liga.X && liga.X[k]) || {};
+    return f.ta === undefined ? undefined : f.ta || null;
+  };
   const efectoCarta = ver === 'puesto' ? undefined : hov && hov.campo === 'efecto' ? hov.v : carta in bx ? bx[carta] : undefined;
   // pasar por una pieza: un respiro antes de mostrarla, así barrer la grilla con el mouse no hace parpadear la carta
   const verPieza = (campo, v) => (on) => {
@@ -510,9 +516,9 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
     // ⚡ en la página, al instante; en /card y en la imagen que ven los demás, cuando se vuelve a dibujar
     // ⛓️ sólo el estilo y sin marco: se guarda, pero no se ve hasta que lleves uno (no prometer «ya se ve»)
     const soloEstilo = 'estilo' in bor && !hayMarco && nCambios === 1 && !('marco' in bor);
-    // 🃏 la edición de tu Temporada tiene su propio aviso: /card y las listas usan la imagen, que todavía es la normal
+    // 🃏 la edición de tu Temporada tiene su propio aviso: /card y las listas usan la imagen, que sale en el próximo redibujo
     const soloEd = 'edicion' in bor && nCambios === 1;
-    setMsg(ok && soloEd ? (bor.edicion === 'crew' ? 'Guardado: quien abra tus tarjetas ve la de tu crew. En /card y en las listas sigue saliendo la normal.' : 'Guardado: vuelve a verse tu Temporada normal.')
+    setMsg(ok && soloEd ? (bor.edicion === 'crew' ? 'Guardado: quien abra tus tarjetas ve la de tu crew. En /card y en las listas cambia en un rato.' : 'Guardado: vuelve a verse tu Temporada normal.')
       : !ok && nCambios === 1 ? 'No se guardó. ' + [...new Set(avisos)].join(' ')
       : ok && soloEstilo ? 'Guardado. La cadena y la camiseta se ven cuando tu carta lleva un marco: elige uno en Marco.'
       : ok ? 'Guardado: ya se ve en tu carta. En /card y en la imagen que ven los demás se actualiza en un rato.'
@@ -752,7 +758,7 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
         const irA = (c) => { setCarta(c); setSel(null); setBusca(''); setHov(null); };
         const irPaso = (d) => irA(cartas[(iC + d + cartas.length) % cartas.length][0]);
         const vp = nCambios && ver === 'prob' ? <span className="ves-vp">Probando</span> : null;
-        const viva = (w) => (verCrew ? <Suspense fallback={<span className="cce" style={{ width: w }} />}><MiCartaCrew liga={liga} k={k} ancho={w} /></Suspense> : (
+        const viva = (w) => (verCrew ? <Suspense fallback={<span className="cce" style={{ width: w }} />}><MiCartaCrew liga={liga} k={k} ancho={w} marco={marcoCarta} efecto={efectoCarta} arte={arte} tg={tgCrew()} /></Suspense> : (
           <CartaViva liga={liga} k={k} cual={carta} ancho={w} piezas={{ tag: tagCarta }} marco={marcoCarta} efecto={efectoCarta} arte={arte}
             onEstado={setEstado} cls="ves-ci" />
         ));
@@ -767,10 +773,10 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
         ) : edG === 'crew' ? (
           <p className="ves-nota ves-aun">La tarjeta de {EC.c.nombre || EC.c.id} no está a la vista ahora, así que se ve tu Temporada normal. Cuando la crew la recupere, la tuya vuelve sola.</p>
         ) : null;
-        // lo que va a la derecha (o abajo, en el celular) mientras miras la de tu crew
+        // quién la diseña, arriba de tus piezas, mientras miras la de tu crew
         const crewEl = (
           <div className="vc-vacio vc-edc"><div><b>La diseña el Líder de tu crew</b>
-            <span>Lleva tu foto, tu OVR y tus estadísticas. Tu TAG, tu marco y tu efecto siguen guardados en la Normal.</span></div>
+            <span>Lleva lo mismo que tu Normal: tu TAG, tu marco y tu efecto. El Líder elige dónde va el TAG y su forma.</span></div>
             <a className="ves-btn" href={'#/crew/' + encodeURIComponent(EC ? EC.c.id : '')}>Ver mi crew</a></div>
         );
         const ranurasEl = (
@@ -880,13 +886,14 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
                 <div className="vc-esc">{vp}{viva(ancho)}</div>
                 {aun}
                 {cmpEl}
-                {verCrew ? null : fichaEl('')}
+                {fichaEl('')}
                 {nCambios ? barraGuardar('vc-sv') : null}
               </aside>
               <section className="vc-der">
-                {verCrew ? crewEl : ranurasEl}
-                {verCrew ? null : looksEl}
-                {verCrew ? null : <section className="vc-caj" aria-label="Lo que le pones a tu carta">{titulo}{cajon()}</section>}
+                {verCrew ? crewEl : null}
+                {ranurasEl}
+                {looksEl}
+                <section className="vc-caj" aria-label="Lo que le pones a tu carta">{titulo}{cajon()}</section>
               </section>
             </div>
           );
@@ -912,13 +919,14 @@ export function Inventario({ liga, dc, carta0 = '', ranura0 = '' }) {
                 <button type="button" className="vc-fl" onClick={() => irPaso(1)} disabled={cartas.length < 2} aria-label="La carta siguiente">›</button>
               </div>
               {edEl}
-              {verCrew ? null : ranurasEl}
+              {ranurasEl}
             </section>
             {aun}
-            {verCrew ? crewEl : <><div className={tira ? 'vc-tira' : 'vc-caj'}>{tira ? null : titulo}{cajon()}</div>
-              {fichaEl('chica')}</>}
-            {ran === 'tag' && !verCrew ? <button type="button" className="ves-btn vc-ver" onClick={() => setHoja(true)}>Ver los {ops.length + 1} TAGs</button> : null}
-            {verCrew ? null : looksEl}
+            <div className={tira ? 'vc-tira' : 'vc-caj'}>{tira ? null : titulo}{cajon()}</div>
+            {fichaEl('chica')}
+            {verCrew ? crewEl : null}
+            {ran === 'tag' ? <button type="button" className="ves-btn vc-ver" onClick={() => setHoja(true)}>Ver los {ops.length + 1} TAGs</button> : null}
+            {looksEl}
             {hoja ? (
               <div className="vc-hoja" role="dialog" aria-modal="true" aria-label={'Los TAGs de tu ' + nombre}>
                 <div className="vc-hoja-arr">{viva(110)}{fichaEl('chica')}</div>

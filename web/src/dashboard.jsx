@@ -5,7 +5,7 @@
 // es y contesta 403 a cualquiera que no sea Dlx. Acá sólo se dibuja lo que el servidor manda. Sin cuenta, el botón de
 // entrar; con otra cuenta, «esta página es del dueño» y nada más. Los ajustes pasan por la misma puerta
 // (`/avisos/dueno/ajuste`), y el servidor valida cada valor antes de guardarlo.
-import { Fragment, createContext, useContext, useEffect, useRef, useState } from 'react';
+import { Fragment, Suspense, createContext, lazy, useContext, useEffect, useRef, useState } from 'react';
 import { SIN_TITULO_RE, diaISO, hora, limpio, mult, num, siglaDe } from './liga.js';
 import { Cara, DosToques, Ico, usePerfiles } from './piezas.jsx';
 import { urlFondo } from './fondos.js';
@@ -39,6 +39,9 @@ const urlFoto = (u) => (/^https:\/\/pub-[a-z0-9]+\.r2\.dev\/(fotos\/[a-z0-9-]+\/
 // 🔒 su CSS viene con este pedazo y no con el paquete de todos (ver dashboard.css)
 import ESTILO from './dashboard.css?inline';
 import { RetencionDash } from './retencion.jsx';
+// 🃏 los diseños de tarjeta que mandan las crews (27/12/2026): aparte, porque el dibujo pesa y casi nunca hay uno
+const DetalleCartaCrew = lazy(() => import('./dash_crewcarta.jsx').then((m) => ({ default: m.DetalleCartaCrew })));
+const CartasVivas = lazy(() => import('./dash_crewcarta.jsx').then((m) => ({ default: m.CartasVivas })));
 
 const W = typeof window !== 'undefined' ? window : {};
 const entrar = () => { if (W.urlLogin) W.location.href = W.urlLogin('o'); };
@@ -5330,6 +5333,7 @@ function itemsBandeja(d, ver, sueltas, liga) {
     for (const f of d.fondos || []) xs.push({ k: 'f' + f.quien, tipo: 'imagen', t: msDe(f.t), titulo: 'Fondo de ' + (f.k || 'una cuenta'), sub: 'el filtro no estuvo seguro', img: { cual: 'fondo', f } });
     for (const f of d.fotos_carta || []) xs.push({ k: 'p' + f.quien, tipo: 'imagen', t: msDe(f.t), titulo: 'Foto de tarjeta de ' + (f.k || 'una cuenta'), sub: 'para ' + (f.cartas || []).join(', '), img: { cual: 'foto', f } });
     for (const x of (d.crews_logos || {}).pend || []) xs.push({ k: 'l' + x.id, tipo: 'imagen', t: msDe(x.t), titulo: 'Logo de la crew ' + x.nombre, sub: 'el filtro no estuvo seguro', img: { cual: 'logo', x } });
+    for (const x of d.crews_cartas || []) xs.push({ k: 'c' + x.id, tipo: 'imagen', t: msDe(x.v), titulo: 'Tarjeta de la crew ' + x.nombre, sub: 'la diseñó su Líder', img: { cual: 'carta', x } });
   }
   if (ver.video) for (const v of d.videos || []) xs.push({ k: 'v' + v[0], tipo: 'video', t: 0, titulo: v[2] || v[3], sub: 'lo reclama ' + limpio(v[1]) + ' · ' + v[4], v });
   if (ver.pedido) for (const p of d.pedidos || []) if (p.estado === '') xs.push({ k: 'd' + p.id, tipo: 'pedido', t: msDe(p.t), titulo: PED_TIPO[p.tipo] || p.tipo, sub: p.k ? 'de ' + p.k : '', ped: p });
@@ -5768,12 +5772,14 @@ function Bandeja({ d, liga, ve, cambiarD, sub }) {
   const alCambiar = (o) => {
     const sig = xs[i0 + 1] || xs[i0 - 1];
     if (o._sacarLogo) setFuera((f) => Object.assign({}, f, { ['l' + o._sacarLogo]: 1 }));
+    if (o._sacarCarta) setFuera((f) => Object.assign({}, f, { ['c' + o._sacarCarta]: 1 }));
     if (o._sacarVideo != null) setFuera((f) => Object.assign({}, f, { ['v' + o._sacarVideo]: 1 }));
-    const limpio0 = Object.assign({}, o); delete limpio0._sacarLogo; delete limpio0._sacarVideo; delete limpio0.crews_logos;
+    const limpio0 = Object.assign({}, o); delete limpio0._sacarLogo; delete limpio0._sacarVideo; delete limpio0._sacarCarta; delete limpio0.crews_logos;
     // 🧮 y sale también de la lista del panel (18/11/2026): `fuera` es de la Bandeja y se pierde al cambiar de área, así
     // que el menú y el Resumen lo seguían contando y, volviendo antes del refresco, reaparecía para decidirlo otra vez.
     // El `crews_logos` vacío que manda DetalleImagen no se usa: vaciaría todos los pendientes (`vistos` se conserva)
     if (o._sacarLogo) limpio0.crews_logos = Object.assign({}, d.crews_logos, { pend: ((d.crews_logos || {}).pend || []).filter((y) => y.id !== o._sacarLogo) });
+    if (o._sacarCarta) limpio0.crews_cartas = (d.crews_cartas || []).filter((y) => y.id !== o._sacarCarta);
     if (o._sacarVideo != null) limpio0.videos = (d.videos || []).filter((v) => Number(v[0]) !== Number(o._sacarVideo));
     if (Object.keys(limpio0).length) cambiarD(limpio0);
     setSel(sig ? sig.k : '');
@@ -5870,7 +5876,8 @@ function Bandeja({ d, liga, ve, cambiarD, sub }) {
               {it.tipo === 'quien' && !it.mal ? <DetalleQuien key={it.k} it={it} d={d} alCambiar={alCambiar} cambiarD={cambiarD} elegir={elegir}
                 hermanas={xs.filter((x) => x.tipo === 'quien' && x.p.sec === it.p.sec)} /> : null}
               {it.tipo === 'llave' ? <DetalleLlave key={it.k} it={it} liga={liga} d={d} alCambiar={alCambiar} corrige={ve('reportes')} /> : null}
-              {it.tipo === 'imagen' ? <DetalleImagen key={it.k} it={it} alCambiar={alCambiar} motivo={motivo} setMotivo={setMotivo} /> : null}
+              {it.tipo === 'imagen' && it.img.cual === 'carta' ? <Suspense fallback={<p className="db-tx">Cargando el diseño…</p>}><DetalleCartaCrew key={it.k} x={it.img.x} liga={liga} alCambiar={alCambiar} /></Suspense>
+                : it.tipo === 'imagen' ? <DetalleImagen key={it.k} it={it} alCambiar={alCambiar} motivo={motivo} setMotivo={setMotivo} /> : null}
               {it.tipo === 'video' ? <DetalleVideo key={it.k} it={it} alCambiar={alCambiar} /> : null}
               {it.tipo === 'pedido' ? <DetallePedido key={it.k} p={it.ped} liga={liga} alCambiar={(y) => alCambiar({ pedidos: y })} /> : null}
               {it.tipo === 'freno' ? <DetalleFreno key={it.k} x={it.x} alCambiar={(y) => alCambiar({ frenado: y })} /> : null}
@@ -5888,6 +5895,7 @@ function Bandeja({ d, liga, ve, cambiarD, sub }) {
         <button type="button" className="dz-lnk" onClick={() => setListaDec(true)}>Ver todas las preguntas juntas (con filtros y para contestar varias a la vez)</button>
       ) : null}
       {filtro === 'quien' ? <Vigila x={d.decidir || {}} /> : null}
+      {filtro === 'imagen' ? <Suspense fallback={null}><CartasVivas /></Suspense> : null}
       {filtro === 'freno' ? <FrenoNumeros F={d.frenado} alCambiar={(y) => cambiarD({ frenado: y })} /> : null}
       {/* lo que ya pasó por el filtro automático o se resolvió solo: para quitar o deshacer, plegado */}
       {(vivos.length || clv.length || ((d.decidir || {}).solas || []).length) ? (
@@ -7187,7 +7195,7 @@ export function Dashboard({ dc, liga }) {
   const ve = (k) => pm.includes(k);
   const cl0 = d.crews_logos || {};
   const nSub0 = (k) => ({ quien: sinContestar(d.decidir), llaves: (d.reportes || []).filter((x) => x.estado === '' || x.estado === 'no_pude').length,
-    imagenes: (d.fondos || []).length + (d.fotos_carta || []).length + (cl0.pend || []).length + (d.videos || []).length,
+    imagenes: (d.fondos || []).length + (d.fotos_carta || []).length + (cl0.pend || []).length + (d.crews_cartas || []).length + (d.videos || []).length,
     pedidos: (d.pedidos || []).filter((x) => x.estado === '').length, frenados: ((d.frenado || {}).xs || []).length,
     singrabar: ((d.sin_grabar || {}).xs || []).length })[k] || 0;
   const verSub = { quien: ve('decidir'), llaves: ve('reportes') || ve('reportes_cerrar'), imagenes: ve('fondos'), videos: ve('videos') || ve('fondos'), pedidos: ve('reportes_cerrar'),
@@ -7212,7 +7220,7 @@ export function Dashboard({ dc, liga }) {
   const n = {
     quien: sinContestar(d.decidir),
     llaves: (d.reportes || []).filter((x) => x.estado === '' || x.estado === 'no_pude').length,
-    imagenes: (d.fondos || []).length + (d.fotos_carta || []).length + (cl.pend || []).length,
+    imagenes: (d.fondos || []).length + (d.fotos_carta || []).length + (cl.pend || []).length + (d.crews_cartas || []).length,
     videos: (d.videos || []).length,
     pedidos: (d.pedidos || []).filter((x) => x.estado === '').length,
     frenados: ((d.frenado || {}).xs || []).length,
@@ -7232,7 +7240,7 @@ export function Dashboard({ dc, liga }) {
   const CUADROS = [
     ['llaves', n.llaves, 'Reportes de la gente', primeroRep ? etiquetaRep(primeroRep).toLowerCase() + (primeroRep.de ? ' · lo reportó ' + primeroRep.de : '') : 'reportados por la gente', true, 'llaves'],
     ['quien', n.quien, '¿Quién es quién?', 'nombres que el bot no reconoció', true, 'quien'],
-    ['imagenes', n.imagenes, 'Imágenes', 'fondos, fotos de carta y logos', false, 'imagenes'],
+    ['imagenes', n.imagenes, 'Imágenes', 'fondos, fotos, logos y tarjetas de crew', false, 'imagenes'],
     ['videos', n.videos, 'Videos', 'alguien dice «es mío»', false, 'videos'],
     ['pedidos', n.pedidos, 'Pedidos', primerPed ? PED_TIPO[primerPed.tipo] || primerPed.tipo : 'cuenta perdida, país, un video', false, 'pedidos'],
     ['frenados', n.frenados, 'Se frenaron', n.frenados ? lineaFreno(d.frenado.xs[0])[0] : 'quien publicaba llaves seguido y paró', false, 'frenados'],

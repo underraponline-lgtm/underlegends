@@ -104,6 +104,26 @@ Las formas, símbolos, divisiones y bordes nuevos aparecen solos en el creador d
 segundo símbolo, tamaño, giro, espejo, posición, relieve y adorno (`EXTRAS`). Los adornos se ganan (`ABRE_ADORNO`, `adornoCerrado()`)
 y no se pierden al bajar. La cinta es de todas.
 
+## El TAG, el marco y el efecto (27/12/2026)
+
+Dlx: *«necesitamos el tag porque el tag va en todas; entonces es un elemento más a personalizar, el lugar supongo y la forma»* y *«los
+efectos… y todo lo demás que va para las tarjetas de Temporada»*.
+
+- **El TAG va siempre** y es el mismo que esa persona lleva en su Temporada (`tg` del payload). El Líder elige **el lugar** (en la foto,
+  sobre o debajo del nombre, arriba o abajo de todo) y **la forma** (ocho). El color dice el nivel y no se elige. En el taller es una
+  pestaña más; el lugar que esa plantilla no deja aparece cerrado y dice por qué (`tagCerrado()`).
+- **El marco del Pase** va por fuera del contorno, y el de la crew queda adentro: se ven los dos.
+- **El efecto de la Tienda** va en el lugar del efecto que eligió el Líder: con los dos a la vez no se lee ninguno. Quien no tiene uno
+  propio muestra el de la crew.
+- **Los tres siguen la forma de la tarjeta** (`web/src/forma.js` y `crew_encima.jsx`): el escudo, el arco o la rasgada, con sus estilos de
+  juego, y no una caja rectangular alrededor. Una forma nueva no necesita nada más; un efecto nuevo que nazca en el borde, tampoco.
+- En el Inventario se prueban sobre «De mi crew» igual que sobre «Normal».
+
+## Aprobar los diseños
+
+Dashboard → Pendientes → Imágenes (`web/src/dash_crewcarta.jsx`): el diseño con tres personas de esa crew, grande y del tamaño de las
+listas. **Aprobar**, o **Pedir arreglo** con el motivo. Abajo, las que ya se ven, con «Quitar».
+
 ## Cuál muestra cada uno (27/12/2026)
 
 - En el Inventario, en la Temporada, cada quien elige «Normal» o «De mi crew» (por defecto, Normal). Sólo sale si su crew tiene la
@@ -122,10 +142,11 @@ Las imágenes que arma Python con varias tarjetas juntas (los afiches y el versu
 `bot/cartas_crew.py` le saca la foto a la misma pieza de la página (`#/marco/<clave>/crew/-/-`), con la foto congelada de la temporada.
 Corre en el ciclo y en el redibujo a pedido, que sale solo cuando alguien elige «De mi crew».
 
-- **Qué sube**: `<clave>/crew.webp`, su chica, y `<clave>/crew-m.webp` si tiene efectos. Mide 900 × 1314, o 990 × 1314 si lleva estilos.
+- **Qué sube**: `<clave>/crew.webp` y su chica, **peladas** (en las listas la página les pone encima el marco y el efecto de cada uno), y
+  `<clave>/crew-m.webp` si se mueve o si lleva un marco o un efecto: ésa ya los trae puestos. Mide 900 × 1314, o 990 × 1314 si lleva estilos.
 - **Cuándo la rehace**: si cambió lo de esa persona o el diseño, en la corrida siguiente; si sólo se movió lo de los demás (el puesto de la
   crew, un compañero), a las 12 horas. Una corrida saca fotos por 8 minutos como mucho y sigue en la próxima.
-- **Dónde sale**: `/card` (la animada si se mueve), las listas, el perfil, el visor y «Descargar». Sin imagen todavía, la Temporada normal.
+- **Dónde sale**: `/card` (`crew-m` si la tiene), las listas, el perfil, el visor y «Descargar». Sin imagen todavía, la Temporada normal.
 - **Quién sabe si vale**: el objeto (`crewImagenDe()` de `bot/crews.js`). Si la persona vuelve a «Normal», sale de la crew o la tarjeta se
   apaga, `/card` vuelve a la normal al instante.
 - En la página, para pedir la que toca se usa siempre `liga.cartaUrl(k, 'temporada')`: ya devuelve la de crew si es la que eligió. Donde se

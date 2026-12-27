@@ -238,15 +238,74 @@ export const AIRE = 10;
  * diseño queda igual. Antes se corrían las que chocaban y salía otra tarjeta. `[izquierda, arriba, derecha, abajo]`, en píxeles;
  * la prueba arma cada orden posible de cada plantilla en cada forma y mira que no se corte ninguna.
  */
-const AIRES = { biselada: [14, 20, 14, 20], pico: [10, 10, 10, 46], estandarte: [10, 10, 10, 46], corona: [10, 30, 10, 10], escudo: [30, 26, 30, 70], rota: [10, 28, 10, 28], rasgada: [10, 12, 10, 12],
-  diagonal: [10, 32, 10, 32], arco: [16, 46, 16, 10], muesca: [18, 26, 18, 26], entrada: [22, 10, 22, 10], punta: [10, 46, 10, 10], tela: [14, 14, 14, 14], etiqueta: [12, 12, 12, 28] };
+const AIRES = { biselada: [14, 20, 14, 20], pico: [10, 10, 10, 46], estandarte: [10, 10, 10, 46], corona: [10, 30, 10, 10], escudo: [30, 26, 30, 70], rota: [10, 28, 10, 28], rasgada: [10, 18, 10, 18],
+  diagonal: [10, 32, 10, 32], arco: [16, 46, 16, 10], muesca: [18, 26, 18, 26], entrada: [22, 10, 22, 10], punta: [10, 46, 10, 10], tela: [19, 21, 19, 20], etiqueta: [12, 12, 12, 28] };
 const NORMAL = [AIRE, AIRE, AIRE, AIRE];
+// 🧵 éstas se meten unos píxeles a lo largo de todo un borde: la caja no se corta, pero un marco grueso ya pisa la letra
+// («HOLA, SOY DE» en la tela, 27/12/2026). Llevan siempre su aire
+const ONDEAN = ['tela', 'rasgada'];
+
+/**
+ * 🏷️ EL TAG VA EN TODAS (27/12/2026, Dlx: «también necesitamos el tag, porque va en todas; entonces es un elemento más a
+ * personalizar: el lugar y la forma»). El texto y el color son de cada rapero, los mismos de su Temporada: el color dice el nivel,
+ * y por eso el Líder no lo elige. Elige dónde va (`LUGARES_TAG`) y qué forma tiene (`FORMAS_TAG`).
+ *
+ * 📐 NO TAPA NADA: menos en la foto, va en un renglón propio de `TAG_ALTO` píxeles que se abre en un corte limpio de la cuadrícula, y
+ * los demás se achican parejo para hacerle lugar. Donde una pieza ancha cruza ese corte, ese lugar está cerrado (`tagCerrado()`).
+ * El renglón viaja en el aire: `[izquierda, arriba, derecha, abajo, corte, alto, ancla]`.
+ */
+export const LUGARES_TAG = { foto: 'En su foto', sobre: 'Sobre su nombre', bajo: 'Debajo de su nombre', arriba: 'Arriba de todo', abajo: 'Abajo de todo' };
+export const FORMAS_TAG = { pastilla: 'Pastilla', cinta: 'Cinta', bloque: 'Bloque', sesgada: 'Inclinada', papel: 'Papel roto', ticket: 'Ticket', punta: 'Placa en punta', parche: 'Parche cosido' };
+export const TAG_ALTO = 25;
+/** Lo más ancho que puede ser: con esto se mide si la silueta lo corta. */
+export const TAG_ANCHO = 216;
+/** Lo más angosto: con menos, «🎟️ PRIMER EVENTO PENDIENTE» queda en 7 píxeles. */
+export const TAG_MIN = 158;
+/** El corte de la cuadrícula donde se abre el renglón del TAG, o -1 (en la foto no abre ninguno). */
+function corteTag(carta, lugar) {
+  if (lugar === 'arriba') return 0;
+  if (lugar === 'abajo') return FILAS;
+  const n = lugar === 'foto' ? null : caja(carta, 'rapero');
+  return n ? (lugar === 'sobre' ? Math.floor(n.y) : Math.ceil(n.y + n.h)) : -1;
+}
+const esColumna = (carta, q) => { const c = caja(carta, q); return c.w <= 4 && (c.x === 0 || c.x + c.w === COLS); };
+/** Las columnas que le quedan al renglón: una pieza angosta del costado lo puede cruzar, una ancha no (`null`). */
+function columnasTag(carta, corte) {
+  let x0 = 0, x1 = COLS;
+  for (const q of sueltas(carta)) {
+    const c = caja(carta, q), cruza = c.y < corte && c.y + c.h > corte, tira = carta.piezas[q].piel === 'pleno' && c.h > 8;
+    if (!cruza && !tira) continue;
+    if (!esColumna(carta, q)) return null;
+    if (c.x === 0) x0 = Math.max(x0, c.w); else x1 = Math.min(x1, c.x);
+  }
+  return x1 - x0 >= 7 ? [x0, x1] : null;
+}
+/** Lo que el TAG le suma al aire: `[corte, alto, ancla]`, o nada. `ancla`: el renglón que esa plantilla no deja mover (la línea de
+ *  corte de la Entrada, el borde de la foto del Cartel, el pie de la persiana). */
+function franja(carta) {
+  const y = carta.tag ? corteTag(carta, carta.tag.lugar) : -1;
+  return y < 0 ? [] : [y, TAG_ALTO, (PLANTILLAS[carta.molde] || {}).ancla || 0];
+}
 /** El aire de esta tarjeta: el de siempre, o el de su forma si con el de siempre algo se corta. */
-export const aireDe = (carta) => (AIRES[carta.silueta] && sueltas(carta).some((q) => !alBorde(carta, q) && seCorta(carta.silueta, caja(carta, q), NORMAL)) ? AIRES[carta.silueta] : NORMAL);
+export function aireDe(carta) {
+  const f = franja(carta), a = f.length ? NORMAL.concat(f) : NORMAL, suyo = AIRES[carta.silueta];
+  if (!suyo) return a;
+  return ONDEAN.includes(carta.silueta) || sueltas(carta).some((q) => !alBorde(carta, q) && seCorta(carta.silueta, caja(carta, q), a)) || tagCortado(carta, a) ? (f.length ? suyo.concat(f) : suyo) : a;
+}
+/** La altura, en píxeles, de un renglón de la cuadrícula. `tras`: ya pasado el TAG, si se abre justo ahí. */
+function alturaDe(y, aire, tras) {
+  const [, arriba, , abajo, corte = 0, alto = 0, ancla = 0] = aire, ch = (ALTO - arriba - abajo) / FILAS;
+  if (!alto) return arriba + y * ch;
+  // el lugar del TAG sale sólo de su lado del ancla: lo del otro lado no se mueve
+  const antes = !!ancla && (corte < ancla || (corte === ancla && ancla > FILAS / 2)), de = ancla && !antes ? ancla : 0, hasta = antes ? ancla : FILAS;
+  if (y < de || y > hasta || (y === hasta && hasta < FILAS && !(corte === hasta && !tras))) return arriba + y * ch;
+  if (y === de && de > 0 && !(corte === de && tras)) return arriba + y * ch;
+  return arriba + de * ch + (y - de) * (((hasta - de) * ch - alto) / (hasta - de)) + (y > corte || (y === corte && tras) ? alto : 0);
+}
 /** Una caja de la cuadrícula en píxeles de la tarjeta (300 × 438). `aire`: el de `aireDe()`. */
 export function enPixeles(c, aire = NORMAL) {
-  const cw = (ANCHO - aire[0] - aire[2]) / COLS, ch = (ALTO - aire[1] - aire[3]) / FILAS;
-  return { x: aire[0] + c.x * cw, y: aire[1] + c.y * ch, w: c.w * cw, h: c.h * ch };
+  const cw = (ANCHO - aire[0] - aire[2]) / COLS, y = alturaDe(c.y, aire, true);
+  return { x: aire[0] + c.x * cw, y, w: c.w * cw, h: alturaDe(c.y + c.h, aire, false) - y };
 }
 const esFondo = (carta, que) => ((carta.piezas || {})[que] || {}).t === 'fondo';
 /** La foto que llega al borde (o se deshace antes) la corta la forma de la tarjeta, y así tiene que ser. */
@@ -276,6 +335,45 @@ function corta(silueta, r) {
   }
   return false;
 }
+const seCortaPx = (silueta, r) => { const k = [silueta, r.x, r.y, r.w, r.h, 'px'].join(); if (!CORTES.has(k)) CORTES.set(k, corta(silueta, r)); return CORTES.get(k); };
+/**
+ * 🏷️ LA CAJA DEL TAG en píxeles: `{x, y, w, h, lado, giro}`, o `null`. En la foto va apoyado en su borde de abajo y gira con ella; en
+ * un renglón, del lado del nombre (o centrado, arriba y abajo de todo).
+ */
+export function cajaTag(carta, aire = aireDe(carta)) {
+  const { lugar } = carta.tag || {};
+  if (lugar === 'foto') {
+    const f = carta.piezas.foto, c = f && f.t !== 'fondo' && caja(carta, 'foto');
+    if (!c) return null;
+    const r = enPixeles(c, aire), w = Math.min(TAG_ANCHO, r.w - 8);
+    return w < TAG_MIN ? null : { x: r.x + (r.w - w) / 2, y: r.y + r.h - TAG_ALTO - 7, w, h: TAG_ALTO, lado: 'centro', giro: f.giro ? [f.giro, r.x + r.w / 2, r.y + r.h / 2] : undefined };
+  }
+  const corte = corteTag(carta, lugar), cols = corte < 0 ? null : columnasTag(carta, corte);
+  if (!cols) return null;
+  const cw = (ANCHO - aire[0] - aire[2]) / COLS, x = aire[0] + cols[0] * cw, todo = (cols[1] - cols[0]) * cw, w = Math.min(TAG_ANCHO, todo);
+  const lado = lugar === 'sobre' || lugar === 'bajo' ? carta.piezas.rapero.lado : 'centro';
+  return { x: lado === 'izq' ? x : lado === 'der' ? x + todo - w : x + (todo - w) / 2, y: alturaDe(corte, aire, false), w, h: TAG_ALTO, lado };
+}
+function tagCortado(carta, aire) { const r = carta.tag ? cajaTag(carta, aire) : null; return !!r && !(carta.tag.lugar === 'foto' && alBorde(carta, 'foto')) && seCortaPx(carta.silueta, r); }
+/** ⚪ Dónde va una fila de puntos (un efecto de la Tienda pone uno por evento): al pie de su foto, y si ahí está el TAG, encima de
+ *  él. `[x, y, ancho]` en píxeles, sin meterse debajo de sus estilos. */
+export function filaPuntos(carta) {
+  const aire = aireDe(carta), f = carta.piezas.foto.t === 'fondo' ? enPixeles(CARA, aire) : enPixeles(caja(carta, 'foto'), aire), t = carta.tag ? cajaTag(carta, aire) : null;
+  const y0 = f.y + f.h - 9, y = t && t.y < y0 + 8 && t.y + t.h > y0 - 8 ? t.y - 7 : y0, izq = carta.estilos === 'izq', a = Math.max(f.x + 6, izq ? 30 : 0), b = Math.min(f.x + f.w - 6, izq ? ANCHO : 270);
+  return [Math.round(a), Math.round(y), Math.round(b - a)];
+}
+/** Hasta dónde puede bajar el TAG sobre la cara de una foto de fondo: el mentón. */
+const MENTON = 18;
+/** Por qué el TAG no puede ir ahí en esta tarjeta, o `''`. */
+export function tagCerrado(carta, lugar) {
+  const c = Object.assign({}, carta, { tag: Object.assign({}, carta.tag, { lugar }) }), aire = aireDe(c), r = cajaTag(c, aire);
+  if (!r) return lugar === 'foto' ? (esFondo(c, 'foto') ? 'Su foto llena la tarjeta: ponlo sobre su nombre.' : 'Su foto es muy angosta para el TAG.') : 'Ahí hay una pieza de por medio.';
+  if (esFondo(c, 'foto') && lugar !== 'foto') { const f = enPixeles(CARA); if (r.x < f.x + f.w && r.x + r.w > f.x && r.y < f.y + f.h - MENTON && r.y + r.h > f.y) return 'Ahí taparía su cara.'; }
+  if (seCortaPx(c.silueta, r) || sueltas(c).some((q) => !alBorde(c, q) && seCorta(c.silueta, caja(c, q), aire))) return 'Con esta forma, ahí se corta.';
+  return '';
+}
+/** Los lugares del TAG en esta tarjeta: `{lugar: por qué no}` (`''`: se puede). */
+export const lugaresTag = (carta) => Object.fromEntries(Object.keys(LUGARES_TAG).map((l) => [l, tagCerrado(carta, l)]));
 /** Lo que está mal puesto, o `[]`. Con las plantillas de hoy nunca hay nada: es la red por si una nueva sale mal medida. */
 export function problemas(carta) {
   const out = [], aire = aireDe(carta), xs = sueltas(carta).map((q) => [q, caja(carta, q)]);
@@ -286,6 +384,7 @@ export function problemas(carta) {
     if (esFondo(carta, 'foto') && encima(c, CARA)) out.push(['tapa', q]);
     for (const [q2, d] of xs.slice(i + 1)) if (encima(c, d)) out.push(['choca', q, q2]);
   });
+  if (carta.tag && tagCerrado(carta, carta.tag.lugar)) out.push(['tag', carta.tag.lugar]);
   return out;
 }
 
@@ -361,6 +460,10 @@ export function cartaValida(d) {
   out.frase = fr;
   if (!tiene(LADOS_ESTILOS, d.estilos)) return malo('estilos');
   out.estilos = d.estilos;
+  // 🏷️ sin decir dónde (una guardada antes de que hubiera TAG), va donde nace en su plantilla
+  const tg = d.tag === undefined ? tagDe(m) : d.tag;
+  if (!tg || !tiene(LUGARES_TAG, tg.lugar) || !tiene(FORMAS_TAG, tg.forma)) return malo('tag');
+  out.tag = { lugar: tg.lugar, forma: tg.forma };
   const ts = losTurnos(m), hs = losHuecos(m), bs = lasBandas(m), pila = laPila(m);
   if (!Array.isArray(d.turnos) || d.turnos.length !== ts.length || !ts.every((t, i) => permuta(d.turnos[i], t))) return malo('turnos');
   if (!permuta(d.filas, pila.map((_, i) => i))) return malo('filas');
@@ -422,31 +525,32 @@ const H = (x, y, w, h, lado, nace, mas) => ({ x, y, w, h, lado, nace, ...mas });
  *     entra se viste como el que salió, y así la tarjeta sigue siendo la misma
  *   · `pila`: renglones seguidos que pueden cambiar de orden (lo que va en el mismo renglón se mueve junto)
  *   · `bandas`: partes que se dan vuelta de izquierda a derecha
+ *   · `tag`: dónde nace el TAG y con qué forma; `ancla`: el renglón que no se mueve cuando el TAG abre el suyo
  *   · `huecos`: `h0`, `h1`… en el orden de la lista; se nombran así también en `pila` y en `bandas`
  */
 export const PLANTILLAS = {
   portada: { nombre: 'Portada', silueta: 'recta', fondo: 'liso', escena: 'mercado', marco: 'ninguno', textura: 'ninguna',
     piezas: { foto: P(0, 0, 'fondo'), ovr: P(0, 0, 'm', 'centro', { piel: 'bloque' }), logo: P(9, 0, 'c', 'der', { piel: 'redondo' }), rapero: P(0, 9, 'x', 'izq'), nombre: P(0, 12, 'm', 'izq', { tinta: 'acento' }), suyas: P(0, 14) },
     huecos: [H(8, 12, 4, 2, 'der', 'rol'), H(0, 3, 3, 2, 'centro', '')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['rapero'], ['nombre', 'h0'], ['suyas']] },
-  cartel: { nombre: 'Cartel', silueta: 'rasgada', fondo: 'liso', marco: 'ninguno', textura: 'ninguna',
+  cartel: { nombre: 'Cartel', ancla: 11, tag: ['bajo', 'papel'], silueta: 'rasgada', fondo: 'liso', marco: 'ninguno', textura: 'ninguna',
     piezas: { foto: P(0, 0, 'fondo', 'centro', { piel: 'rasgada' }), ovr: P(0, 0, 'm', 'centro', { piel: 'bloque' }), logo: P(9, 0, 'c', 'der', { piel: 'blanco' }), rapero: P(0, 8, 'x', 'centro', { piel: 'cinta', giro: -2 }), nombre: P(0, 11, 'g'), suyas: P(0, 14) },
     huecos: [H(3, 13, 6, 1, 'centro', 'rol'), H(0, 3, 3, 2, 'centro', '')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['nombre'], ['h0'], ['suyas']] },
-  entrada: { nombre: 'Entrada', silueta: 'entrada', fondo: 'corte', marco: 'talon', textura: 'ninguna',
+  entrada: { nombre: 'Entrada', ancla: 11, tag: ['bajo', 'ticket'], silueta: 'entrada', fondo: 'corte', marco: 'talon', textura: 'ninguna',
     piezas: { foto: P(0, 0, 'q', 'izq', { piel: 'borde' }), ovr: P(9, 0, 'm', 'centro'), logo: P(9, 3, 'c', 'centro', { piel: 'redondo' }), rapero: P(1, 9, 'm', 'izq'), nombre: P(1, 12, 'm', 'izq', { tinta: 'acento' }), suyas: P(0, 14) },
     huecos: [H(1, 11, 6, 1, 'izq', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['nombre'], ['suyas']], bandas: [['foto', 'ovr', 'logo'], ['rapero', 'h0', 'nombre']] },
-  retrato: { nombre: 'Retrato', silueta: 'diagonal', fondo: 'diagonal', escena: 'plaza', marco: 'barras', textura: 'ninguna',
+  retrato: { nombre: 'Retrato', tag: ['sobre', 'sesgada'], silueta: 'diagonal', fondo: 'diagonal', escena: 'plaza', marco: 'barras', textura: 'ninguna',
     piezas: { foto: P(4, 1, 'g', 'der', { piel: 'fundida' }), ovr: P(0, 1, 'm', 'izq'), logo: P(0, 6, 'c', 'izq', { piel: 'pegatina' }), rapero: P(0, 9, 'g', 'izq'), nombre: P(0, 11, 'm', 'izq', { piel: 'papel' }), suyas: P(0, 13) },
     huecos: [H(0, 4, 3, 2, 'izq', 'rango'), H(8, 11, 4, 2, 'der', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['rapero'], ['nombre', 'h1'], ['suyas']], bandas: [['foto', 'ovr', 'h0', 'logo']] },
-  pared: { nombre: 'Pared pintada', silueta: 'recta', fondo: 'rasgado', textura: 'ladrillo', marco: 'fino', letra: 'sombra',
+  pared: { nombre: 'Pared pintada', tag: ['foto', 'cinta'], silueta: 'recta', fondo: 'rasgado', textura: 'ladrillo', marco: 'fino', letra: 'sombra',
     piezas: { nombre: P(0, 0, 'x', 'centro', { tinta: 'acento', giro: -2 }), foto: P(0, 3, 'g', 'izq', { piel: 'papel', giro: -2 }), ovr: P(8, 3, 'g', 'centro'), logo: P(8, 7, 'c', 'der', { piel: 'pegatina' }), rapero: P(0, 11, 'x', 'izq'), suyas: P(0, 14) },
     turnos: [['nombre', 'rapero'], ['ovr', 'logo']], pila: [['rapero'], ['suyas']], bandas: [['foto', 'ovr', 'logo']] },
   clasica: { nombre: 'Clásica', silueta: 'recta', letra: 'gruesa',
     piezas: { ovr: P(0, 0, 'm', 'izq'), logo: P(0, 3, 'c', 'izq'), foto: P(3, 0, 'q', 'der'), rapero: P(0, 9, 'g'), suyas: P(0, 11), nombre: P(0, 14, 'g', 'centro', { piel: 'pleno' }) },
     huecos: [H(0, 6, 3, 2, 'izq', 'pais'), H(3, 13, 6, 1, 'centro', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['rapero'], ['suyas']], bandas: [['ovr', 'logo', 'h0', 'foto']] },
-  lateral: { nombre: 'De costado', silueta: 'biselada', marco: 'fino', textura: 'ninguna', suyas: 'columna',
+  lateral: { nombre: 'De costado', tag: ['foto', 'punta'], silueta: 'biselada', marco: 'fino', textura: 'ninguna', suyas: 'columna',
     piezas: { suyas: P(0, 2, '', 'centro', { piel: 'pleno' }), foto: P(3, 0, 'q', 'der', { piel: 'borde' }), ovr: P(3, 9, 'g', 'izq'), logo: P(8, 9, 'c', 'der'), rapero: P(3, 12, 'm', 'izq'), nombre: P(3, 14, 'm', 'izq', { tinta: 'acento' }) },
     turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['ovr', 'logo'], ['rapero'], ['nombre']], bandas: [['suyas', 'foto', 'ovr', 'logo', 'rapero', 'nombre']] },
-  numero: { nombre: 'El número manda', silueta: 'pico', fondo: 'liso', suyas: 'tres',
+  numero: { nombre: 'El número manda', tag: ['bajo', 'bloque'], silueta: 'pico', fondo: 'liso', suyas: 'tres',
     piezas: { ovr: P(0, 0, 'x', 'centro'), nombre: P(0, 5, 'b', 'centro', { tinta: 'acento' }), foto: P(6, 0, 'a', 'der', { piel: 'borde' }), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), logo: P(1, 11, 'c', 'centro'), suyas: P(5, 11) },
     huecos: [H(0, 7, 6, 1, 'centro', 'rol')], pila: [['ovr'], ['nombre'], ['h0']], bandas: [['ovr', 'nombre', 'h0', 'foto'], ['logo', 'suyas']] },
   mural: { nombre: 'Mural', silueta: 'recta', fondo: 'disco',
@@ -463,16 +567,18 @@ export const PLANTILLAS = {
     piezas: { foto: P(0, 0, 'a', 'izq', { piel: 'borde' }), logo: P(7, 1, 'm', 'centro', { piel: 'redondo' }), nombre: P(6, 6, 'b', 'centro'), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), ovr: P(0, 10, 'x', 'centro'), suyas: P(6, 11) },
     bandas: [['foto', 'logo', 'nombre'], ['ovr', 'suyas']] },
   // los tres que dibujó el remake el 27/12/2026: la tela de la tribuna, la etiqueta que se pega en el poste y el mural en la cortina de un local
-  tribuna: { nombre: 'Tira de tribuna', silueta: 'tela', fondo: 'liso', marco: 'costura', textura: 'tela', letra: 'llena', suyas: 'tres',
+  tribuna: { nombre: 'Tira de tribuna', tag: ['foto', 'parche'], silueta: 'tela', fondo: 'liso', marco: 'costura', textura: 'tela', letra: 'llena', suyas: 'tres',
     piezas: { nombre: P(0, 1, 'v', 'centro', { piel: 'pleno' }), foto: P(4, 0, 'l', 'centro', { piel: 'parche' }), ovr: P(4, 6, 'm', 'izq'), logo: P(8, 6, 'c', 'der', { piel: 'parche' }), rapero: P(4, 9, 'm', 'izq'), suyas: P(5, 11) },
     turnos: [['ovr', 'logo']], pila: [['foto'], ['ovr', 'logo'], ['rapero']], bandas: [['nombre', 'foto', 'ovr', 'logo', 'rapero', 'suyas']] },
   hola: { nombre: 'Hola, soy de', silueta: 'etiqueta', fondo: 'liso', marco: 'pegatina', textura: 'ninguna', letra: 'marcador',
     piezas: { hola: P(0, 0, 'm', 'centro', { piel: 'pleno' }), nombre: P(0, 1, 'x', 'centro', { piel: 'pleno' }), foto: P(0, 4, 'l', 'izq', { piel: 'borde' }), ovr: P(8, 4, 'g', 'centro'), logo: P(8, 7, 'c', 'centro', { piel: 'pegatina' }), rapero: P(0, 10, 'x', 'centro', { giro: -2 }), suyas: P(0, 13, '', 'centro', { piel: 'pleno' }) },
     huecos: [H(0, 15, 6, 1, 'izq', 'rol', { fijo: true, piel: 'pleno' })], turnos: [['ovr', 'logo']], bandas: [['foto', 'ovr', 'logo']] },
-  persiana: { nombre: 'La persiana', silueta: 'recta', fondo: 'persiana', marco: 'riel', textura: 'ninguna', letra: 'llena', suyas: 'grilla',
+  persiana: { nombre: 'La persiana', ancla: 5, tag: ['foto', 'cinta'], silueta: 'recta', fondo: 'persiana', marco: 'riel', textura: 'ninguna', letra: 'llena', suyas: 'grilla',
     piezas: { logo: P(1, 0, 'm', 'centro', { piel: 'blanco' }), ovr: P(6, 0, 'x', 'centro'), nombre: P(0, 5, 'g', 'centro', { piel: 'pleno' }), suyas: P(0, 7, '', 'izq'), foto: P(4, 7, 'l', 'der', { piel: 'papel', giro: 2 }), rapero: P(0, 13, 'x', 'izq') },
     turnos: [['nombre', 'rapero']], bandas: [['logo', 'ovr'], ['suyas', 'foto']] },
 };
+/** Dónde nace el TAG en una plantilla y con qué forma. */
+const tagDe = (m) => ({ lugar: (m.tag || [])[0] || (m.piezas.foto.t === 'fondo' ? 'sobre' : 'foto'), forma: (m.tag || [])[1] || 'pastilla' });
 const VUELTA = { izq: 'der', der: 'izq', centro: 'centro' };
 /** Los tamaños de una pieza que entran en un lugar, del más grande al más chico. */
 const entran = (que, w, h) => Object.entries(PIEZAS[que] || {}).filter(([t, m]) => t !== 'fondo' && t !== 'v' && m[0] <= w && m[1] <= h).sort((a, b) => b[1][0] * b[1][1] - a[1][0] * a[1][1]).map(([t]) => t);
@@ -521,6 +627,8 @@ export function armar(carta) {
   }
   // se dibujan en el orden del catálogo: «Hola, soy de» va encima de la franja de la crew
   const out = Object.assign({}, carta, { suyas, cifras, piezas: Object.fromEntries(Object.keys(PIEZAS).filter((q) => piezas[q]).map((q) => [q, piezas[q]])) });
+  // 🏷️ si el lugar del TAG se cerró (otra forma, otro orden), pasa al primero que esté abierto
+  if (out.tag && tagCerrado(out, out.tag.lugar)) { const l = Object.keys(LUGARES_TAG).find((x) => !tagCerrado(out, x)); if (l) out.tag = { ...out.tag, lugar: l }; }
   if (ladoCerrado(out, out.estilos)) out.estilos = out.estilos === 'izq' ? 'der' : 'izq';
   return out;
 }
@@ -535,7 +643,7 @@ export const ESTILOS_ZONA = [149, 294];
 export function ladoCerrado(carta, lado) {
   return ['suyas', 'nombre'].find((q) => {
     const b = caja(carta, q); if (!b || b.w > 4 || (q === 'nombre' && carta.piezas.nombre.t !== 'v')) return false;
-    const r = enPixeles(b); return (lado === 'izq' ? b.x === 0 : b.x + b.w === COLS) && r.y < ESTILOS_ZONA[1] && r.y + r.h > ESTILOS_ZONA[0];
+    const r = enPixeles(b, NORMAL.concat(franja(carta))); return (lado === 'izq' ? b.x === 0 : b.x + b.w === COLS) && r.y < ESTILOS_ZONA[1] && r.y + r.h > ESTILOS_ZONA[0];
   }) || '';
 }
 const con = (carta, x) => armar(Object.assign({}, carta, x));
@@ -571,7 +679,7 @@ export const colores = (p) => ({ a: p[0], b: p[1], texto: p[2], acento: p[3], cm
 export function desdePlantilla(cual, paleta) {
   const k = tiene(PLANTILLAS, cual) ? cual : 'portada', t = PLANTILLAS[k], c = Array.isArray(paleta) ? paleta : PALETAS[tiene(PALETAS, paleta) ? paleta : 'liga'];
   const carta = armar({ v: 2, molde: k, silueta: t.silueta, fondo: t.fondo || 'degradado', escena: t.escena || 'ninguna', textura: t.textura || 'puntos', marco: t.marco || 'fino', letra: t.letra || 'condensada', efecto: 'ninguno',
-    ...colores(c), fuerza: 1, velo: 3, frase: '', turnos: losTurnos(t).map((x) => x.slice()), filas: laPila(t).map((_, i) => i), vueltas: lasBandas(t).map(() => 0), huecos: losHuecos(t).map((h) => h.nace), estilos: 'der', ropa: {}, cifras: { cuales: [], forma: 'fila' } });
+    ...colores(c), fuerza: 1, velo: 3, frase: '', turnos: losTurnos(t).map((x) => x.slice()), filas: laPila(t).map((_, i) => i), vueltas: lasBandas(t).map(() => 0), huecos: losHuecos(t).map((h) => h.nace), estilos: 'der', tag: tagDe(t), ropa: {}, cifras: { cuales: [], forma: 'fila' } });
   return t.escena ? conEscena(carta, t.escena) : carta;
 }
 /** Con esa escena detrás, y el velo más claro con el que la letra se lee: la foto se tiene que ver. */
@@ -609,6 +717,9 @@ export function sugerencias(carta, m, tanda = 0) {
   qs.forEach((a, i) => qs.slice(i + 1).forEach((b) => { const n = intercambiar(carta, a, b); if (n && !cambios.some((c) => JSON.stringify(c[1].piezas) === JSON.stringify(n.piezas))) cambios.push([NOMBRE_PIEZA[a] + ' ⇄ ' + NOMBRE_PIEZA[b], n]); }));
   const otro = con(carta, { estilos: carta.estilos === 'izq' ? 'der' : 'izq' });
   if (otro.estilos !== carta.estilos) cambios.push(['Los estilos, ' + LADOS_ESTILOS[otro.estilos].toLowerCase(), otro]);
+  // 🏷️ y el TAG en otro lugar, con otra forma
+  const fs = Object.keys(FORMAS_TAG);
+  Object.keys(LUGARES_TAG).forEach((l, i) => { if (l !== carta.tag.lugar && !tagCerrado(carta, l)) cambios.push(['El TAG, ' + LUGARES_TAG[l].toLowerCase(), con(carta, { tag: { lugar: l, forma: fs[(fs.indexOf(carta.tag.forma) + 1 + i) % fs.length] } })]); });
   const out = [];
   for (let i = 0; i < abiertos.length && out.length < 6; i++) {
     const n = tanda * 6 + i, [nombre, x] = abiertos[n % abiertos.length], [que, base] = cambios[(n * 5 + tanda) % cambios.length];
@@ -623,6 +734,7 @@ export function alAzar(m, r = Math.random) {
   let c = desdePlantilla(de(Object.keys(PLANTILLAS)), de(Object.keys(PALETAS)));
   for (const l of ['silueta', 'fondo', 'escena', 'textura', 'marco', 'letra', 'efecto']) if (r() < 0.6) c = con1(c, l, de(Object.keys(LISTAS[l]).filter((k) => abierto(l, k, m) && vaCon(c.molde, l, k))));
   if (r() < 0.4) c = con(c, { estilos: 'izq' });
+  c = con(c, { tag: { lugar: de(Object.keys(LUGARES_TAG).filter((l) => !tagCerrado(c, l))) || c.tag.lugar, forma: de(Object.keys(FORMAS_TAG)) } });
   for (let i = 0; i < 3; i++) { const q = de(Object.keys(c.piezas)), xs = cambiaCon(c, q); if (xs.length) c = intercambiar(c, q, de(xs)); }
   // si con esos colores no se lee, sin la escena: las paletas se leen solas
   return noSeLee(c).length ? con1(c, 'escena', 'ninguna') : c;
@@ -665,7 +777,14 @@ export function queHay(carta, x, y) {
   return q || ['foto', 'logo'].find((k) => esFondo(carta, k)) || '';
 }
 /** De un punto del dibujo (300 × 438) a la cuadrícula. */
-export const enCuadros = (px, py, aire = NORMAL) => [((px - aire[0]) * COLS) / (ANCHO - aire[0] - aire[2]), ((py - aire[1]) * FILAS) / (ALTO - aire[1] - aire[3])];
+export function enCuadros(px, py, aire = NORMAL) {
+  const x = ((px - aire[0]) * COLS) / (ANCHO - aire[0] - aire[2]);
+  // el renglón que lo contiene: con el TAG de por medio no todos miden lo mismo
+  let f = 0;
+  while (f < FILAS - 1 && py >= alturaDe(f + 1, aire, true)) f += 1;
+  const y0 = alturaDe(f, aire, true);
+  return [x, f + (py - y0) / (alturaDe(f + 1, aire, false) - y0)];
+}
 /** Los huecos de esta tarjeta: `{i, caja, fijo, va, puede, cifras}`, con lo que va hoy y lo que podría ir (lo ya puesto en otro no). */
 export function huecosDe(carta) {
   const L = lugares(carta);
@@ -678,6 +797,8 @@ export function llenar(carta, i, que, cuales) {
   const cifras = que === 'cifras' ? { cuales: (cuales && cuales.length ? cuales : ['puntos', 'gente']).slice(0, cifrasEn(h)), forma: 'fila' } : carta.huecos[i] === 'cifras' ? { cuales: [], forma: 'fila' } : carta.cifras;
   return con(carta, { huecos: carta.huecos.map((x, j) => (j === i ? que : x)), cifras });
 }
+/** 🏷️ El TAG en otro lugar o con otra forma (`{lugar}`, `{forma}` o los dos), o `null` si ahí no va. */
+export const ponerTag = (carta, x) => ((x.lugar && (!tiene(LUGARES_TAG, x.lugar) || tagCerrado(carta, x.lugar))) || (x.forma && !tiene(FORMAS_TAG, x.forma)) ? null : con(carta, { tag: { ...carta.tag, ...x } }));
 /** Cómo va puesta una pieza: `{piel, tinta}`. `null` si en esta tarjeta no va, o si ya hay demasiadas placas. */
 export function vestir(carta, que, x) {
   if (!carta.piezas[que] || (x.piel && !tiene(pielesEn(carta, que), x.piel)) || (x.tinta && SIN_TINTA.includes(que))) return null;

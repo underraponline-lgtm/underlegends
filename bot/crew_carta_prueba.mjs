@@ -2,6 +2,9 @@
 // bajar de tier— sobre el objeto de verdad cuando hay `node:sqlite`. node bot/crew_carta_prueba.mjs
 import * as C from './crew_carta.js';
 import * as CW from './crews.js';
+import { readFileSync } from 'node:fs';
+import { anchoDe, pctPara } from '../web/src/ancho_letra.js';
+import { aLaForma, alBorde, deLista } from '../web/src/forma.js';
 
 let mal = 0, bien = 0;
 const ok = (c, t) => { if (c) bien += 1; else { mal += 1; console.log('  🔴 ' + t); } };
@@ -67,6 +70,41 @@ ok(vale(C.vestir(base, 'rapero', { piel: 'cinta' })) && C.vestir(base, 'rapero',
 { const una = C.vestir(base, 'ovr', { piel: 'papel' }), dos = C.vestir(una, 'rapero', { piel: 'cinta' }); ok(vale(dos) && C.vestir(dos, 'rol', { piel: 'bloque' }) === null && C.vestir(dos, 'rapero', { piel: 'suelta' }) && cambia((c) => { c.ropa = { ovr: { piel: 'papel' }, rapero: { piel: 'cinta' }, rol: { piel: 'bloque' } }; }).error === 'placas', 'hasta dos placas sumadas, en la página y en el servidor'); }
 { const a = C.caja(base, 'logo'), fon = C.desdePlantilla('mural', 'liga'), n = C.caja(fon, 'nombre'); ok(C.queHay(base, a.x + 1, a.y + 1) === 'logo' && C.queHay(base, 0.5, 13.5) === '' && C.queHay(fon, 0.5, 8.5) === 'logo' && C.queHay(fon, 1, n.y + 0.5) === 'nombre' && C.enCuadros(150, 219).join() === '6,8', 'qué pieza se está tocando'); }
 ok(plan.every((p) => C.vaCon(p, 'marco', C.PLANTILLAS[p].marco || 'fino')) && !C.vaCon('portada', 'marco', 'talon') && cambia((c) => { c.marco = 'talon'; }).cual === 'marco', 'la línea de corte es sólo de la Entrada');
+// 🏷️ el TAG va en todas: el Líder elige el lugar y la forma (27/12/2026)
+{ const { tag, ...sin } = copia(base), FT = Object.keys(C.FORMAS_TAG), LT = Object.keys(C.LUGARES_TAG);
+  ok(tag && igual(C.cartaValida(sin).carta.tag, tag) && cambia((c) => { c.tag = { lugar: 'foto', forma: 'constructor' }; }).cual === 'tag' && cambia((c) => { c.tag = { lugar: 'toString', forma: 'cinta' }; }).cual === 'tag'
+    && cambia((c) => { c.tag = null; }).cual === 'tag', 'el TAG no se puede sacar, y sin decir nada va donde lo pone la plantilla');
+  const pocos = [], chicos = [], malos = [], vuelta = []; let n = 0;
+  for (const p of plan) for (const silueta of Object.keys(C.SILUETAS)) for (const estilos of ['izq', 'der']) {
+    const c0 = C.desdePlantilla(p, 'liga'), c = C.armar({ ...c0, silueta }), y = C.con1(c, 'estilos', estilos) || c, abre = LT.filter((l) => !C.tagCerrado(y, l)), q = p + '>' + silueta;
+    if (!abre.length) pocos.push(q);
+    for (const lugar of abre) { n += 1; const x = C.ponerTag(y, { lugar, forma: FT[n % FT.length] }), r = C.cajaTag(x, C.aireDe(x)), f = C.filaPuntos(x), a = C.aireDe(x);
+      if (!vale(x) || !igual(C.cartaValida(x).carta.tag, x.tag)) malos.push(q + ':' + lugar);
+      if (!r || r.w < C.TAG_MIN - 1 || r.y < 0 || r.y + r.h > C.ALTO) chicos.push(q + ':' + lugar);
+      if (!(f[2] > 60 && f[0] >= 0 && f[0] + f[2] <= C.ANCHO && f[1] > 40 && f[1] < C.ALTO) || (r.y < f[1] + 5 && r.y + r.h > f[1] - 5 && r.x < f[0] + f[2] && r.x + r.w > f[0])) malos.push(q + ':' + lugar + ' puntos');
+      const e = C.caja(x, 'ovr'), z = C.enPixeles(e, a), m = C.enCuadros(z.x + 1, z.y + 1, a); if (Math.abs(m[0] - e.x) > 0.6 || Math.abs(m[1] - e.y) > 0.6) vuelta.push(q + ':' + lugar); }
+  }
+  ok(!pocos.length, 'en cada plantilla y cada forma hay por lo menos un lugar para el TAG (' + pocos.slice(0, 4) + ')');
+  ok(n > 300 && !malos.length && !chicos.length, 'en cada lugar abierto se guarda, entra entero y los puntos de un efecto no lo pisan (' + n + ', mal ' + malos.concat(chicos).slice(0, 4) + ')');
+  ok(!vuelta.length, 'y el dedo sigue tocando la pieza que se ve, con el TAG de por medio (' + vuelta.slice(0, 4) + ')');
+  // los colores los pone el nivel, y son los de la Temporada: si allá cambian, acá se nota
+  const css = readFileSync(new URL('../01_Temporada/normal_v3.css', import.meta.url), 'utf8'), jsx = readFileSync(new URL('../web/src/crewcarta.jsx', import.meta.url), 'utf8');
+  const tono = jsx.split('const TAG_COL = {')[1].split('\n')[0], falta = ['t1', 't2', 't3'].filter((k) => { const xs = tono.split(k + ': [')[1].split(']')[0].match(/#[0-9A-F]{6}/gi), de = css.split('.c-band.' + k + '{')[1].split('}')[0].toUpperCase(); return xs.length !== 5 || !xs.slice(0, 4).every((h) => de.includes(h.toUpperCase())); });
+  // 📏 el ancho de un nombre es el de sus letras (medido en Chromium con la misma fuente), no un promedio: «VANDU» se salía
+  const mide = [['MAKMAH', 62, 0.583], ['SNOW', 62, 0.568], ['MAKMAH', 125, 1.043], ['OKAM', 100, 0.853], ['ROMEO', 78, 0.67]].filter(([n, p, w]) => Math.abs(anchoDe(n, p) / n.length - w) > 0.012);
+  ok(!mide.length && anchoDe('É', 62) === anchoDe('E', 62) && anchoDe('ж', 62) >= anchoDe('W', 62) && [40, 90, 160, 400].every((w) => { const p = pctPara('VANDU', w, 40); return p >= 62 && p <= 125 && (p === 62 || anchoDe('VANDU', p) * 40 <= w + 0.5); }),
+    'un nombre se mide letra por letra', JSON.stringify(mide));
+  // el gris (t4) no: allá es una placa translúcida y acá es sólida, porque abajo puede haber cualquier fondo
+  ok(!falta.length, 'los colores del TAG son los de la Temporada (' + falta + ')'); }
+// ✂️ los efectos de la Tienda siguen la forma de la tarjeta (web/src/forma.js)
+{ const recta = [[0, 0], [300, 0], [300, 438], [0, 438]], malas = [];
+  ok(igual(alBorde(recta, 0, 70), [0, 70]) && igual(alBorde(recta, 50, 0), [50, 0]) && igual(alBorde(recta, 50, 70), [50, 70]) && deLista(null) === null && deLista([1, 2]) === null && igual(deLista([0, 0, 9, 0, 9, 9]), [[0, 0], [9, 0], [9, 9]]), 'en la rectangular no se mueve nada');
+  const M = '<svg viewBox="-10 -10 120 166"><rect class="ta-corriente" x="0" rx="5"/><g transform="translate(0,140)"/></svg>';
+  ok(aLaForma(M, null) === M && aLaForma('<i/>', recta) === '<i/>' && Object.values(C.SILUETAS).every((s) => { const x = aLaForma(M, s); return x.includes('<path class="ta-corriente" d="M') && !/NaN|undefined/.test(x); }), 'la corriente recorre el contorno de cada forma');
+  for (const [k, s] of Object.entries(C.SILUETAS)) for (const [x, y] of [[0, 5], [0, 73], [0, 140], [100, 5], [100, 73], [100, 140], [30, 0], [50, 0], [70, 0], [30, 146], [50, 146], [70, 146]]) {
+    const [a, b] = alBorde(s, x, y).map((v) => v * 3), d = Math.min(...s.map((p, i) => { const q = s[(i + 1) % s.length], vx = q[0] - p[0], vy = q[1] - p[1], u = Math.max(0, Math.min(1, ((a - p[0]) * vx + (b - p[1]) * vy) / (vx * vx + vy * vy || 1))); return Math.hypot(a - p[0] - vx * u, b - p[1] - vy * u); }));
+    if (!(d < 6)) malas.push(k + ' ' + x + ',' + y + ' a ' + Math.round(d)); }
+  ok(!malas.length, 'y lo que nace en un borde queda sobre el borde de esa forma (' + malas.slice(0, 5) + ')'); }
 // 🎭 los estilos de juego, de un lado o del otro
 { const g = (p, f) => { const x = C.desdePlantilla(p, 'liga'); return f ? C.darVuelta(x, f) : x; }, i = C.con1(base, 'estilos', 'izq');
   ok(base.estilos === 'der' && i.estilos === 'izq' && C.cartaValida(i).carta.estilos === 'izq' && cambia((c) => { c.estilos = 'medio'; }).cual === 'estilos', 'los estilos van a la derecha o a la izquierda, y nada más');

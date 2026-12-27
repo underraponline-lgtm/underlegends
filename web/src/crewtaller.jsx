@@ -10,10 +10,10 @@ import { CartaCrew, liderDe, useCarta } from './crewcarta.jsx';
 import * as C from '../../bot/crew_carta.js';
 
 /** La tarjeta con sus piezas para tocar. `ed`: lo de `useCarta()`; `datos`: lo que pide `<CartaCrew>`. */
-export function Lienzo({ ed, datos }) {
+export function Lienzo({ ed, datos, alTag }) {
   const caja = useRef(null), [va, ponVa] = useState(null);
-  const { carta } = ed, aire = C.aireDe(carta);
-  const pct = (c) => { const r = C.enPixeles(c, aire); return { left: (r.x * 100) / C.ANCHO + '%', top: (r.y * 100) / C.ALTO + '%', width: (r.w * 100) / C.ANCHO + '%', height: (r.h * 100) / C.ALTO + '%' }; };
+  const { carta } = ed, aire = C.aireDe(carta), rt = C.cajaTag(carta, aire);
+  const px = (r) => ({ left: (r.x * 100) / C.ANCHO + '%', top: (r.y * 100) / C.ALTO + '%', width: (r.w * 100) / C.ANCHO + '%', height: (r.h * 100) / C.ALTO + '%' }), pct = (c) => px(C.enPixeles(c, aire));
   const cuadros = (e) => { const r = caja.current.getBoundingClientRect(); return C.enCuadros(((e.clientX - r.left) * C.ANCHO) / r.width, ((e.clientY - r.top) * C.ALTO) / r.height, aire); };
   const baja = (q) => (e) => { if (e.button) return; const [x, y] = cuadros(e), c = C.caja(carta, q); e.currentTarget.setPointerCapture(e.pointerId); ed.elegir(q); ponVa({ q, x0: e.clientX, y0: e.clientY, dx: x - c.x, dy: y - c.y, movio: false, sobre: '', c, puede: C.cambiaCon(carta, q) }); };
   const mueve = (e) => {
@@ -38,6 +38,7 @@ export function Lienzo({ ed, datos }) {
         })}
         {ed.huecos.filter((h) => !h.va).map((h) => <div key={h.i} role="button" tabIndex={0} aria-pressed={ed.elegida === 'h' + h.i} aria-label="Lugar vacío: elige qué va aquí" style={pct(h.caja)}
           className={'ct-pieza ct-hueco' + (ed.elegida === 'h' + h.i ? ' ct-si' : '')} onClick={() => ed.elegir('h' + h.i)} onKeyDown={toca('h' + h.i)}>+</div>)}
+        {rt && alTag ? <div role="button" tabIndex={0} aria-label="El TAG: elige su lugar y su forma" className="ct-pieza ct-eltag" style={{ ...px(rt), transform: rt.giro ? 'rotate(' + rt.giro[0] + 'deg)' : undefined }} onClick={alTag} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alTag(); } }} /> : null}
       </div>
     </div>
   );
@@ -71,7 +72,7 @@ function Opciones({ ed, datos, lista, meritos }) {
     <CartaCrew {...datos} carta={C.con1(ed.carta, lista, o.k)} quieta={lista !== 'efecto'} />{o.nombre}{o.abierta ? null : <small>{'Falta: ' + o.falta}</small>}</button>)}</div>;
 }
 
-const PESTANAS = { ideas: 'Ideas', plantillas: 'Plantilla', silueta: 'Forma', color: 'Colores', escena: 'Escena', fondo: 'Fondo', textura: 'Textura', marco: 'Marco', letra: 'Letra', efecto: 'Efecto' };
+const PESTANAS = { ideas: 'Ideas', plantillas: 'Plantilla', silueta: 'Forma', color: 'Colores', tag: 'TAG', escena: 'Escena', fondo: 'Fondo', textura: 'Textura', marco: 'Marco', letra: 'Letra', efecto: 'Efecto' };
 const NIVEL = { 1: 'Suave', 2: 'Medio', 3: 'Fuerte' };
 const JUEGO = { negra: 'Sobre negro', honda: 'Oscura', llena: 'Todo el color', papel: 'Clara' };
 /** Los colores: los de la Liga, o cuatro juegos que salen del color de la crew y se leen siempre. */
@@ -104,6 +105,15 @@ function LadoEstilos({ ed }) {
     {cerrado ? <p className="ct-porque">{'Del otro lado va «' + C.NOMBRE_PIEZA[cerrado] + '»: pasa esa parte y se abre.'}</p> : null}</Grupo></div>;
 }
 
+/** 🏷️ Dónde va el TAG y qué forma tiene, cada opción dibujada. El lugar que esta tarjeta cierra se ve apagado, con el porqué. */
+function ElTag({ ed, datos }) {
+  const { carta } = ed, cerrado = C.lugaresTag(carta);
+  const Op = ({ x, n, si, no }) => <button type="button" className="ct-op" aria-pressed={si} disabled={!!no} onClick={() => ed.tag(x)}><CartaCrew {...datos} quieta carta={no ? carta : C.ponerTag(carta, x)} />{n}{no ? <small>{no}</small> : null}</button>;
+  return <><p className="ct-nota">El texto y el color son de cada rapero: el color dice el nivel de su TAG. Tú eliges el lugar y la forma.</p>
+    <section><h2 className="ct-tit">Dónde va</h2><div className="ct-ops">{Object.entries(C.LUGARES_TAG).map(([k, n]) => <Op key={k} x={{ lugar: k }} n={n} si={carta.tag.lugar === k} no={cerrado[k]} />)}</div></section>
+    <section><h2 className="ct-tit">Qué forma tiene</h2><div className="ct-ops">{Object.entries(C.FORMAS_TAG).map(([k, n]) => <Op key={k} x={{ forma: k }} n={n} si={carta.tag.forma === k} />)}</div></section></>;
+}
+
 /** `gente`: `mia.carta`, que trae cuántos verificados hay, cuántos faltan y hasta cuándo (`porGente()` de bot/crew_carta.js).
  *  `datos`: lo que pide `<CartaCrew>`, sin `de`: acá se elige con quién se mira, porque el modelo es de todos. */
 export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente }) {
@@ -113,7 +123,7 @@ export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente
     <div className="ct">
       <div className="ct-mesa">
         <label className="ct-quien">Así le queda a <select value={de} onChange={(e) => ponQuien(e.target.value)}>{v.ks.map((k) => <option key={k} value={k}>{(v.filas.find((f) => f.k === k) || {}).n || k}</option>)}</select></label>
-        <Lienzo ed={ed} datos={datos} />
+        <Lienzo ed={ed} datos={datos} alTag={() => ponPes('tag')} />
         {gente && gente.faltan ? <p className="ct-gente">{faltaGente(gente)}</p> : null}
         <p className="ct-aviso" role="status">{ed.aviso || (ed.noSeLee.length ? 'Con esos colores la letra no se lee' : ed.cerradas.length ? 'Puedes probarlo. Para mandarla falta ganar: ' + ed.cerradas.map(([l, k]) => C.opciones(l, meritos).find((o) => o.k === k).nombre).join(', ') : '')}</p>
         <div className="ct-fila" style={{ justifyContent: 'center' }}>
@@ -126,7 +136,7 @@ export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente
         <div className="ct-pest">{Object.keys(PESTANAS).map((k) => <button type="button" key={k} aria-pressed={pes === k} onClick={() => ponPes(k)}>{PESTANAS[k]}</button>)}</div>
         {C.avisoDe(carta, pes) ? <p className="ct-nota">{C.avisoDe(carta, pes)}</p> : null}
         {pes === 'ideas' ? <Ideas ed={ed} datos={datos} meritos={meritos} /> : pes === 'plantillas' ? <div className="ct-ops">{Object.keys(C.PLANTILLAS).map((k) => <button type="button" className="ct-op" key={k} aria-pressed={carta.molde === k} onClick={() => ed.plantilla(k, hoy)}><CartaCrew {...datos} carta={C.desdePlantilla(k, hoy)} quieta />{C.PLANTILLAS[k].nombre}</button>)}</div>
-          : pes === 'color' ? <Colores ed={ed} datos={datos} /> : <Opciones ed={ed} datos={datos} lista={pes} meritos={meritos} />}
+          : pes === 'color' ? <Colores ed={ed} datos={datos} /> : pes === 'tag' ? <ElTag ed={ed} datos={datos} /> : <Opciones ed={ed} datos={datos} lista={pes} meritos={meritos} />}
         {pes === 'textura' && carta.escena === 'ninguna' ? <Fichas de={NIVEL} es={carta.fuerza} al={(n) => ed.cambiar({ fuerza: Number(n) })} /> : null}
         {pes === 'escena' && carta.escena !== 'ninguna' ? <Fichas de={{ 1: 'Se ve mucho', 2: 'Medio', 3: 'Se ve poco' }} es={carta.velo} al={(n) => ed.cambiar({ velo: Number(n) })} /> : null}
       </div>

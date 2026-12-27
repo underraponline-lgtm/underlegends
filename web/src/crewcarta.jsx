@@ -16,6 +16,7 @@ import { TEXTURAS, TEXTURA_TAM, SIMBOLOS, FORMAS } from '../../bot/escudo_piezas
 import { Escudo, escudoDe } from './escudo.jsx';
 import { siluetaDe } from './sin_foto.js';
 import EST from './estilos_juego.json';
+import { anchoDe, pctPara } from './ancho_letra.js';
 import { Marcador, puedeMarcador } from './marcador.jsx';
 
 export * from '../../bot/crew_carta.js';
@@ -64,20 +65,19 @@ export const liderDe = (v) => ((v.c.gente || []).find((g) => g[1] === 'lider') |
 const MESES = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 
 const ANCLA = { izq: 'start', centro: 'middle', der: 'end' };
-/** Cada letra: su ancho (Archivo va de 62 a 125 %) y cuánto mide un signo contra el alto, para que entre siempre. */
-const TIPO = { condensada: ['62%', 0.47], gruesa: ['100%', 0.72], ancha: ['125%', 0.88], angosta: ['78%', 0.56] };
+/** Cada letra: con qué ancho de Archivo va (de 62 a 125 %). Cuánto ocupa un texto lo dice `anchoDe()`. */
+const TIPO = { condensada: 62, gruesa: 100, ancha: 125, angosta: 78 };
 const tipo = (l) => TIPO[l] || (['sombra', 'doble', 'llena', 'marcador'].includes(l) ? TIPO.condensada : TIPO.gruesa);
-/** Un texto que entra siempre en su caja: se achica hasta entrar (los nombres de crew llegan a 24 letras). */
-/** `llena`: la letra se ensancha hasta ocupar su lugar, entre los dos extremos de Archivo. */
-const estira = (txt, w, fs) => Math.max(62, Math.min(125, 62 + (((w - 16) / (Math.max(1, [...txt].length) * fs) - 0.49) / 0.43) * 63)).toFixed(0) + '%';
-const entra = (txt, w, letra) => (w - 16) / (Math.max(1, [...txt].length) * tipo(letra)[1]);
+/** El tamaño con el que un texto entra siempre en su caja: se achica hasta entrar (los nombres de crew llegan a 24 letras). */
+const entra = (txt, w, letra) => (w - 16) / anchoDe(txt, tipo(letra));
 function Texto({ r, lado, txt, col, letra = 'gruesa', alto = 0.82, peso = 900, y, tam, som, eco, hondo }) {
   const fs = tam || Math.min(r.h * alto, entra(txt, r.w, letra));
   const x = lado === 'izq' ? r.x + 8 : lado === 'der' ? r.x + r.w - 8 : r.x + r.w / 2, cy = y === undefined ? r.y + r.h / 2 : y;
   const hueco = letra === 'contorno', k = Math.max(1.5, fs * 0.07);
   const t = (n, x2, y2, extra) => <text key={n} x={x2} y={y2} dy="0.35em" textAnchor={ANCLA[lado]} fontSize={fs} fontWeight={peso} fill={col} {...extra}
     fontStyle={letra === 'inclinada' ? 'italic' : undefined} transform={letra === 'inclinada' ? 'translate(' + cy * 0.14 + ' 0) skewX(-8)' : undefined}
-    style={{ fontFamily: 'Archivo,sans-serif', fontStretch: letra === 'llena' ? estira(txt, r.w, fs) : tipo(letra)[0], wordSpacing: '.14em' }}>{txt}</text>;
+    style={{ fontFamily: 'Archivo,sans-serif', fontStretch: (letra === 'llena' ? pctPara(txt, r.w - 16, fs) : tipo(letra)) + '%', fontKerning: 'none', wordSpacing: '.14em' }}>{txt}</text>;
+  // sin `kerning`: el de Archivo monta la X sobre la L, y «DLX» se leía «DIX» (27/12/2026)
   // las letras variables se dibujan en pedazos que se pisan: el borde va por detrás y el relleno tapa las uniones
   if (hueco) return t(0, x, cy, { fill: hondo || '#030304', stroke: col, strokeWidth: Math.max(2.4, fs * 0.1), strokeLinejoin: 'round', paintOrder: 'stroke' });
   if (letra === 'sombra') return <>{t(1, x + k, cy + k, { fill: som || '#030304' })}{t(0, x, cy)}</>;
@@ -88,13 +88,13 @@ function Texto({ r, lado, txt, col, letra = 'gruesa', alto = 0.82, peso = 900, y
 /** En qué líneas va un nombre y de qué tamaño: `{ls, fs, ancho}`. De los cortes que salen igual de grandes, el más parejo:
  *  «EL RIMADOR / INTERNACIONAL» y no «EL / RIMADOR INTERNACIONAL». */
 function parte(txt, r, letra, alto) {
-  const ps = txt.split(' '), largo = (xs) => Math.max(...xs.map((x) => [...x].length));
+  const ps = txt.split(' '), largo = (xs) => Math.max(...xs.map((x) => anchoDe(x, tipo(letra))));
   let ls = [txt], fs = Math.min(r.h * alto, entra(txt, r.w, letra));
   for (let i = 1; i < ps.length; i++) {
     const dos = [ps.slice(0, i).join(' '), ps.slice(i).join(' ')], f = Math.min((r.h * alto) / 1.9, entra(dos[0], r.w, letra), entra(dos[1], r.w, letra));
     if (ls.length < 2 ? f > fs * 1.08 : f > fs * 1.01 || (f > fs * 0.99 && largo(dos) < largo(ls))) { ls = dos; fs = f; }
   }
-  return { ls, fs, ancho: largo(ls) * fs * tipo(letra)[1] };
+  return { ls, fs, ancho: largo(ls) * fs };
 }
 function Nombre({ r, lado, txt, col, letra, alto = 0.82, som, eco, hondo }) {
   const { ls, fs } = parte(txt, r, letra, alto);
@@ -312,6 +312,35 @@ function Estilos({ c, id, de }) {
   });
 }
 
+// 🏷️ EL TAG DE CADA RAPERO, el mismo de su Temporada (Dlx, 27/12/2026: «el tag va en todas»). El color es el nivel y no se elige; el
+// Líder elige dónde va y la forma (`LUGARES_TAG` y `FORMAS_TAG` de bot/crew_carta.js). `[arriba, medio, abajo, letra, borde]`, los
+// de `.c-band` de 01_Temporada/normal_v3.css.
+const TAG_COL = { t1: ['#FFF0A8', '#FFD024', '#C89000', '#2A1E00', '#5A4200'], t2: ['#FFFFFF', '#DCE0E8', '#9BA3B2', '#1E2129', '#3C424E'], t3: ['#5A606E', '#3A404C', '#23272F', '#EEF1F6', '#B9BFCB'], t4: ['#1B1B23', '#14141B', '#0E0E13', '#C3C7D1', '#6B707D'] };
+/** Quien todavía no compitió, igual que en la Temporada. */
+export const TAG_NUEVO = ['🎟️ PRIMER EVENTO PENDIENTE', 't4'];
+/** Y quien ya compitió, si el suyo todavía no llegó: el piso de la cascada (`tag()` de normal_v3.py). */
+const TAG_PISO = ['🎤 COMPETIDOR', 't4'];
+const EMOJI = /\p{Extended_Pictographic}/u;
+/** Lo que mide un TAG a 1 px de letra, según el ancho de Archivo. */
+const largoTag = (txt, w) => [...txt.replace(/\uFE0F|\u200D/g, '')].reduce((n, s) => n + (EMOJI.test(s) ? 1.36 : s === ' ' ? 0.42 : 'IJ1!'.includes(s) ? w * 0.6 : 'EFLT'.includes(s) ? w * 0.92 : 'MW'.includes(s) ? w * 1.25 : w), 0);
+/** Del más ancho al más angosto: el primero en el que entra a buen tamaño. */
+const TAG_ANCHOS = [['100%', 0.78], ['85%', 0.67], ['70%', 0.56], ['62%', 0.51]];
+function Tag({ id, r, tg, forma }) {
+  const [txt, nivel] = tg, [a, m, b, letra, borde] = TAG_COL[nivel] || TAG_COL.t4, H = r.h - 4, pad = { cinta: 15, punta: 15, sesgada: 14, ticket: 15, papel: 12, parche: 12 }[forma] || 11;
+  const cabe = ([, w]) => (r.w - 12 - pad * 2) / largoTag(txt, w), [ancho, w] = TAG_ANCHOS.find((x) => cabe(x) >= 11.5) || TAG_ANCHOS[3];
+  const fs = Math.min(12.4, cabe([ancho, w])), W = largoTag(txt, w) * fs + pad * 2, x = r.lado === 'izq' ? r.x + 6 : r.lado === 'der' ? r.x + r.w - W - 6 : r.x + (r.w - W) / 2, y = r.y + 2, X = x + W, Y = y + H, c = y + H / 2;
+  const d = forma === 'cinta' ? 'M' + x + ' ' + y + 'H' + X + 'l-6 ' + H / 2 + 'l6 ' + H / 2 + 'H' + x + 'l6 ' + -H / 2 + 'Z' : forma === 'punta' ? 'M' + (x + 9) + ' ' + y + 'H' + (X - 9) + 'L' + X + ' ' + c + 'L' + (X - 9) + ' ' + Y + 'H' + (x + 9) + 'L' + x + ' ' + c + 'Z'
+    : forma === 'sesgada' ? 'M' + (x + 7) + ' ' + y + 'H' + X + 'L' + (X - 7) + ' ' + Y + 'H' + x + 'Z' : forma === 'papel' ? roto({ x, y: y + 1, w: W, h: H - 2 })
+      : forma === 'ticket' ? 'M' + x + ' ' + y + 'H' + X + 'V' + (c - 4.5) + 'a4.5 4.5 0 0 0 0 9V' + Y + 'H' + x + 'V' + (c + 4.5) + 'a4.5 4.5 0 0 0 0 -9Z' : forma === 'pastilla' ? 'M' + (x + H / 2) + ' ' + y + 'H' + (X - H / 2) + 'a' + H / 2 + ' ' + H / 2 + ' 0 0 1 0 ' + H + 'H' + (x + H / 2) + 'a' + H / 2 + ' ' + H / 2 + ' 0 0 1 0 ' + -H + 'Z' : 'M' + x + ' ' + y + 'H' + X + 'V' + Y + 'H' + x + 'Z';
+  const hilo = { stroke: letra, strokeWidth: 1, fill: 'none', opacity: 0.6 };
+  return <g className="cc-tag" transform={r.giro ? 'rotate(' + r.giro.join(' ') + ')' : undefined}>
+    <defs><linearGradient id={id + 'tg'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="0.48" stopColor={m} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+    <path d={d} transform={forma === 'bloque' ? 'translate(3 3)' : 'translate(0 2)'} fill="#030304" opacity={forma === 'bloque' ? 0.85 : 0.5} />
+    <path className="cc-tag-f" d={d} fill={'url(#' + id + 'tg)'} stroke={borde} strokeWidth="1" strokeLinejoin="round" />
+    {forma === 'parche' ? <path d={'M' + (x + 3) + ' ' + (y + 3) + 'H' + (X - 3) + 'V' + (Y - 3) + 'H' + (x + 3) + 'Z'} {...hilo} strokeDasharray="3 2.2" /> : forma === 'ticket' ? <path d={'M' + (x + 9) + ' ' + (y + 2) + 'V' + (Y - 2) + 'M' + (X - 9) + ' ' + (y + 2) + 'V' + (Y - 2)} {...hilo} strokeDasharray="1.6 2" /> : null}
+    <text x={x + W / 2} y={c} dy="0.35em" textAnchor="middle" fontSize={fs} fontWeight="900" fill={letra} style={{ fontFamily: "Archivo,'Segoe UI Emoji','Noto Color Emoji',sans-serif", fontStretch: ancho, letterSpacing: '.02em', wordSpacing: '.12em' }}>{txt}</text></g>;
+}
+
 /** ¿Le toca la edición Crew? La crew tiene su tarjeta y esa persona ya tiene la Temporada (`f.c`, lo que dijo `verificados.puede()`):
  *  la edición no la regala. */
 export const tieneEdicion = (v, k) => !!v.c.carta && ((v.filas.find((f) => f.k === k) || {}).c || []).includes('temporada');
@@ -328,6 +357,8 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   const ej = (yo.ej || []).filter(([k]) => ESTILO[k]).slice(0, 3), hasta = ej.length ? EST_Y[ej.length - 1] + EST_LADO / 2 : 0;
   const izq = c.estilos === 'izq', tapa = (r) => ej.length && (izq ? r.x < C.ANCHO - EST_X + EST_LADO / 2 : r.x + r.w > EST_X - EST_LADO / 2) && r.y < hasta && r.y + r.h > EST_Y[0] - EST_LADO / 2;
   const aire = (r, lado) => (!tapa(r) ? r : lado === 'centro' ? { ...r, x: r.x + EST_AIRE, w: r.w - EST_AIRE * 2 } : { ...r, x: izq ? r.x + EST_AIRE : r.x, w: r.w - EST_AIRE });
+  // 🏷️ su TAG: sólo una guardada de antes, sin validar, podría no traer dónde va
+  const rt = c.tag ? C.cajaTag(c, M) : null, tag = rt ? <Tag id={id} r={aire(rt, rt.lado === 'centro' ? 'der' : rt.lado)} tg={yo.tg || (yo.ev ? TAG_PISO : TAG_NUEVO)} forma={c.tag.forma} /> : null;
   const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 24, w: 390, h: 390 } : aire(caja('logo'), 'der');
   const lado = Math.min(rl.w, rl.h) - 10, esc = escudoDe(v.logo, nombre);
   const lx = L.lado === 'izq' ? rl.x + 5 : L.lado === 'der' ? rl.x + rl.w - lado - 5 : rl.x + (rl.w - lado) / 2, ly = rl.y + (rl.h - lado) / 2;
@@ -354,7 +385,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     const { col: tx, ac } = r, plana = c.letra === 'sello' ? 'gruesa' : c.letra === 'marcador' ? 'condensada' : c.letra, som = p.piel && p.piel !== 'suelta' ? (tx === '#030304' ? '#b9b9b4' : '#030304') : C.luz(tx.slice(1)) < 0.2 ? (tx === ac ? '#b9b9b4' : ac) : undefined; // letra oscura: la sombra no puede ser negra
     if (q === 'ovr') {
       // el número de la Temporada, nunca más chico que ahí (57 px): si con esa letra no llega, va condensado
-      const n = yo.ovr ? String(yo.ovr) : '—', eti = Math.min(r.h * 0.19, 17), alto = r.h - eti * 1.3, cabe = (l) => Math.min(alto * 1.16, (r.w - 8) / (Math.max(2, n.length) * tipo(l)[1])), l = cabe(plana) < Math.max(57, cabe('condensada') * 0.8) ? 'condensada' : plana, fs = cabe(l);
+      const n = yo.ovr ? String(yo.ovr) : '—', eti = Math.min(r.h * 0.19, 17), alto = r.h - eti * 1.3, cabe = (l) => Math.min(alto * 1.16, (r.w - 8) / Math.max(anchoDe('00', tipo(l)), anchoDe(n, tipo(l)))), l = cabe(plana) < Math.max(57, cabe('condensada') * 0.8) ? 'condensada' : plana, fs = cabe(l);
       // el número y su sigla van juntos: si el lugar es más alto que lo que da el ancho, el par queda en el medio
       const y0 = r.y + Math.max(0, (r.h - fs * 0.74 - eti * 1.5) / 2);
       return <><Texto r={r} lado={p.lado} txt={n} col={tx} letra={l} som={som} eco={ac} hondo={'#' + c.a} tam={fs} y={y0 + fs * 0.38} /><Texto r={r} lado={p.lado} txt="OVR" col={ac} tam={eti} peso={800} y={y0 + fs * 0.76 + eti * 0.72} /></>;
@@ -440,7 +471,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
         {F.t === 'fondo' ? esClara(c) ? <>{retrato}<Papel c={c} id={id + 'f'} letras={letras} /></> : <>{retrato}<filter id={id + 'wb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter><linearGradient id={id + 'wg'} gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="370"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={id + 'wm'} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height={C.ALTO}><g filter={'url(#' + id + 'wb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill={'url(#' + id + 'wg)'} />)}</g></mask>
           <g mask={'url(#' + id + 'wm)'}><g opacity={C.VELO_FOTO}><Fondo c={c} id={id + 'w'} /></g></g></> : null}
         {quieta ? null : <Efecto c={c} id={id} logo={rl} />}
-        {L.t === 'fondo' ? null : logo}{c.fondo === 'persiana' && c.escena === 'ninguna' ? <Lamas id={id} /> : null}{piezas}
+        {L.t === 'fondo' ? null : logo}{c.fondo === 'persiana' && c.escena === 'ninguna' ? <Lamas id={id} /> : null}{piezas}{tag}
         <Tela c={c} id={id} /><Marco c={c} d={d} id={id} />
       </g>
       <Estilos c={c} id={id} de={ej} />
@@ -473,12 +504,15 @@ export function useCarta(inicial, meritos) {
   const con = (nueva, no = 'En esta plantilla eso no va', si = '') => {
     // si la columna pasó al lado de los estilos, ellos se fueron al otro: se dice, que no parezca un error
     const paso2 = nueva && C.ladoCerrado(nueva, carta.estilos) ? 'Los estilos de juego pasaron ' + C.LADOS_ESTILOS[nueva.estilos].toLowerCase() + ', para no taparla' : '';
-    decir(nueva ? paso2 || si : no); if (nueva && JSON.stringify(nueva) !== JSON.stringify(carta)) dis({ que: 'cambio', f: () => nueva }); return !!nueva;
+    const paso3 = nueva && nueva.tag && carta.tag && nueva.molde === carta.molde && nueva.tag.lugar !== carta.tag.lugar && C.tagCerrado(nueva, carta.tag.lugar) ? 'El TAG pasó a «' + C.LUGARES_TAG[nueva.tag.lugar] + '»: donde estaba ya no entra' : '';
+    decir(nueva ? paso3 || paso2 || si : no); if (nueva && JSON.stringify(nueva) !== JSON.stringify(carta)) dis({ que: 'cambio', f: () => nueva }); return !!nueva;
   };
   return { carta, ...estado, aviso, puedeDeshacer: s.i > 0, puedeRehacer: s.i < s.h.length - 1, deshacer: () => { decir(''); dis({ que: 'deshacer' }); }, rehacer: () => { decir(''); dis({ que: 'rehacer' }); },
     // `cambia`: con cuáles puede cambiar de lugar la elegida
     elegida, cambia, elegir: (q) => { ponSel(q); decir(''); },
     intercambiar: (a, b) => con(C.intercambiar(carta, a, b), 'En esta plantilla esas dos no se cambian', 'Cambiaron de lugar'),
+    /** El TAG en otro lugar o con otra forma: `{lugar}`, `{forma}` o los dos. */
+    tag: (x) => con(C.ponerTag(carta, x), x.lugar ? C.tagCerrado(carta, x.lugar) || 'Ahí no va' : 'Esa forma no existe'),
     estilosA: (lado) => con(C.ladoCerrado(carta, lado) ? null : C.con1(carta, 'estilos', lado)),
     darVuelta: (q) => con(C.darVuelta(carta, q)),
     /** Llena un hueco (`''`: lo vacía) y deja elegido lo que quedó ahí. */
