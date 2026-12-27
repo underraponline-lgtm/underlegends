@@ -6317,17 +6317,19 @@ const EL_WORKER = {
         const yoE = idDe(i);
         const sigla = (c) => { const x = SV_DE(c); return x ? (x.sigla || x.sv) : ''; };
         const defsE = async () => { try { return JSON.parse((await env.KV.get('encuestas', { cacheTtl: 60 })) || 'null'); } catch (e) { return null; } };
-        if (quien === 'ver') return pensandoYEditar(i, ctx, async () => STD.encuestasMsg(STD.abiertas(await defsE(), Date.now()), sigla));
+        // su servidor elegido, sólo si hay alguna de un servidor abierta
+        const suyoE = async (defs) => {
+          if (!STD.abiertas(defs, Date.now()).some((e) => e.sv)) return '';
+          try { return String(((await alObjeto(env, 'sv-elegido', { quien: yoE })) || {}).sv || ''); } catch (er) { return ''; }
+        };
+        if (quien === 'ver') return pensandoYEditar(i, ctx, async () => { const defs = await defsE(), m = STD.delMenu(defs, Date.now(), yoE, await suyoE(defs)); return STD.encuestasMsg(m.lista, sigla, m.mas); });
         if (/^v-\d$/.test(quien || '')) {
           return pensandoYEditar(i, ctx, async () => {
-            const defs = await defsE(), ahoraV = Date.now();
-            const e = STD.abiertas(defs, ahoraV)[Number(quien.slice(2))];
+            const defs = await defsE(), ahoraV = Date.now(), elegido = await suyoE(defs);
             const op = String(((i.data && i.data.values) || [])[0] || '');
+            // la opción tiene que ser de ESA encuesta: si la lista cambió desde que se abrió el menú, no se vota en otra
+            const e = [STD.delMenu(defs, ahoraV, yoE, elegido).lista[Number(quien.slice(2))]].find((x) => x && x.op.map(String).includes(op));
             if (!e) return V.avisoMsg(STD.votoTxt({ error: 'cerrada' }, op));
-            let elegido = '';
-            if (e.sv && !(((defs.solo || {})[e.id] || []).indexOf(yoE) >= 0)) {
-              try { elegido = String(((await alObjeto(env, 'sv-elegido', { quien: yoE })) || {}).sv || ''); } catch (er) { elegido = ''; }
-            }
             const v = validarVoto(defs, { enc: e.id, op }, yoE, ahoraV, elegido);
             if (v.error) return V.avisoMsg(STD.votoTxt(v, op));
             const sem = ((defs && Array.isArray(defs.lista)) ? defs.lista : [])
