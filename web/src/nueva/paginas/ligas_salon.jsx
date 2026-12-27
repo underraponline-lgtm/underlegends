@@ -81,8 +81,8 @@ export default function Salon({ liga }) {
       {tem || com ? (
         <section className="lg-ah">
           <div className="an">
-            <h2 className="gr">Los que van primero ahora</h2>
-            <p>{fin ? 'Queda escrito cuando cierre la Temporada, el ' + diaDe(fin) + '.' : 'Queda escrito cuando cierre la Temporada.'}</p>
+            <h2 className="gr">{liga.pre ? 'Los que terminaron primero' : 'Los que van primero ahora'}</h2>
+            <p>{liga.pre ? 'Así cerró la Temporada.' : fin ? 'Queda escrito cuando cierre la Temporada, el ' + diaDe(fin) + '.' : 'Queda escrito cuando cierre la Temporada.'}</p>
             <ul>
               {tem ? <li><Tarjeta k={tem.k} /><span><small>Temporada</small><b className="gr"><a href={aPerfil(tem.k)}>{limpio(tem.n)}</a></b>{tem.pts ? num(tem.pts) + ' puntos. ' : ''}El que más hizo.</span></li> : null}
               {com ? <li><Tarjeta k={com.k} carta="competitivo" /><span><small>Competitivo</small><b className="gr"><a href={aPerfil(com.k)}>{limpio(com.n)}</a></b>{coma(com.sc)} de 100. El que mejor lo hizo.</span></li> : null}

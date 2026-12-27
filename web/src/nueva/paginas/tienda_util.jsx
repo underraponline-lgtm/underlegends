@@ -12,6 +12,8 @@ import { RZ } from '../../tienda_rz.js';
 import { CARTA_FX_N, cartaDeFx } from '../../puesto.js';
 import { FOTO_MUERTA, avatar, nombre, vista } from '../../tienda_vista.js';
 
+const QUIETA_MS = 5 * 60000;
+
 export const W = typeof window !== 'undefined' ? window : {};
 
 /** Las rarezas, de la más común a la más rara. El color sale de la lista de hoy (`tienda_rz.js`), en el mismo orden */
@@ -188,15 +190,26 @@ export function useTienda(dc) {
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { pedir(); }, [pedir]);
   const reintentar = useCallback(() => { setS(null); pedir(); }, [pedir]);
-  // el saldo no se queda viejo: al volver a la pestaña, y cada 15 s mientras se ve
+  // el saldo no se queda viejo: al volver a la pestaña, y cada 15 s mientras se ve. A los cinco minutos sin tocarla, cada
+  // minuto; en cuanto te mueves, al instante (lo mismo que `QUIETA_MS` de ../../tienda2.jsx)
   useEffect(() => {
     if (!dc) return undefined;
-    let ult = 0;
+    let ult = 0, toque = Date.now();
     const ver = () => { if (document.hidden || vencida.current || Date.now() - ult < 2000) return; ult = Date.now(); pedir(); };
-    const t = setInterval(ver, 15000);
-    document.addEventListener('visibilitychange', ver);
-    W.addEventListener('focus', ver);
-    return () => { clearInterval(t); document.removeEventListener('visibilitychange', ver); W.removeEventListener('focus', ver); };
+    const quieta = () => Date.now() - toque > QUIETA_MS;
+    const t = setInterval(() => { if (!quieta() || Date.now() - ult >= 59000) ver(); }, 15000);
+    const vuelve = () => { const q = quieta(); toque = Date.now(); if (q) ver(); };
+    const vio = () => { toque = Date.now(); ver(); };
+    const TOCA = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
+    for (const e of TOCA) W.addEventListener(e, vuelve, { passive: true, capture: true });
+    document.addEventListener('visibilitychange', vio);
+    W.addEventListener('focus', vio);
+    return () => {
+      clearInterval(t);
+      for (const e of TOCA) W.removeEventListener(e, vuelve, { capture: true });
+      document.removeEventListener('visibilitychange', vio);
+      W.removeEventListener('focus', vio);
+    };
   }, [pedir, id]); // eslint-disable-line react-hooks/exhaustive-deps
   return [S, pedir, reintentar];
 }

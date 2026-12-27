@@ -5,10 +5,11 @@
 // `herramientas()`, `estadoLiga()`, `numerosDe()`, `cuentas()`, `topCierre()`, `cerradaDe()`, `SeguirLiga`) está copiado en
 // chico: si cambia allá, cambia acá.
 // ⚠️ La tabla es la que manda el ciclo: si la liga publicó la suya es ésa (`of`); nada se vuelve a contar acá.
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { DIAS, MESES, hora, limpio, utc } from '../../liga.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { Cara, Escudo, useLiga } from '../piezas.jsx';
+import { TagsCtx } from '../tags.js';
 
 export const W = typeof window !== 'undefined' ? window : {};
 
@@ -300,25 +301,6 @@ export function Avisame({ id, texto = 'Avísame de la próxima', clase = 'lk', c
   );
 }
 
-// ── los tags propios de todos (`GET /api/tag-propio/todos`), una sola vez por visita ──
-const TAGS = { d: null, p: null };
-export const TagsCtx = createContext({});
-/** `{ clave: [dirección, color] }`. Mientras no llega, `{}`: los nombres van en letra normal */
-export function useTags() {
-  const [, setN] = useState(0);
-  useEffect(() => {
-    let vivo = true;
-    if (!TAGS.p) {
-      TAGS.p = fetch('/api/tag-propio/todos', { headers: { accept: 'application/json' } })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((j) => { TAGS.d = (j && j.ok && j.tags) || {}; })
-        .catch(() => { TAGS.d = {}; });
-    }
-    TAGS.p.then(() => { if (vivo) setN((n) => n + 1); });
-    return () => { vivo = false; };
-  }, []);
-  return TAGS.d || {};
-}
 /**
  * El nombre de alguien: con su tag propio si lo tiene (el dibujo es tinta blanca con transparencia: va de máscara y se
  * pinta con su color); si no, en letra. `k`: su clave; `n`: el nombre que se lee.

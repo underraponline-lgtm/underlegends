@@ -3,10 +3,10 @@
 // navegador del dueño. ⚠️ Las listas (`SECC`) y los minutos tienen que ser los de `bot/avisos.js` (`SECC_EV`, `AQUI_MIN`).
 import { DUENO } from '../liga.js';
 import { noEsGente } from '../errores.js';
+import { contar } from '../contar.js';
 
-const SECC = new Set(['inicio', 'eventos', 'ranking', 'perfil', 'servidor', 'crew', 'pais', 'llave', 'cuenta', 'ajustes', 'inventario']);
+const SECC = new Set(['inicio', 'eventos', 'ranking', 'perfil', 'servidor', 'crew', 'pais', 'llave', 'cuenta', 'ajustes', 'inventario', 'guia']);
 const AQUI_MIN = 4;
-const post = (ruta, cuerpo) => fetch(ruta, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo), keepalive: true }).catch(() => {});
 const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 
 function esDueno() {
@@ -30,7 +30,7 @@ export function anotarSeccion(k) {
     if (m.s.includes(k)) return;
     m.s.push(k);
     localStorage.setItem('lg:secc', JSON.stringify(m));
-    post('/api/avisos/seccion', { ev: k });
+    contar('seccion', { ev: k });
   } catch (e) { /* sin almacenamiento, no se cuenta */ }
 }
 
@@ -48,8 +48,8 @@ export function anotarVisita() {
     const vu = /^\d{4}-\d{2}-\d{2}$/.test(antes) ? Math.round((d0 - Date.parse(antes + 'T12:00:00Z')) / 864e5) : -1;
     localStorage.setItem('lg:visita', hoy);
     if (sem) localStorage.setItem('lg:visita_sem', lunes);
-    if (ya) { post('/api/avisos/visita', { sem: 1, ya: 1 }); return; }
-    post('/api/avisos/visita', Object.assign(sem ? { sem: 1 } : {}, vu >= -1 && vu <= 400 ? { vu } : {}));
+    if (ya) { contar('visita', { sem: 1, ya: 1 }); return; }
+    contar('visita', Object.assign(sem ? { sem: 1 } : {}, vu >= -1 && vu <= 400 ? { vu } : {}));
   } catch (e) { /* sin almacenamiento, no se cuenta */ }
 }
 
@@ -76,11 +76,8 @@ export function estoyAqui(leer) {
   const avisar = (freno, fin) => {
     if ((!fin && document.visibilityState !== 'visible') || esDueno() || Date.now() - ult < freno) return;
     ult = Date.now();
-    const cuerpo = JSON.stringify({ k, s: leer() });
-    try {
-      if (fin && navigator.sendBeacon && navigator.sendBeacon('/api/avisos/aqui', new Blob([cuerpo], { type: 'application/json' }))) return;
-    } catch (e) { /* sin beacon, con fetch */ }
-    fetch('/api/avisos/aqui', { method: 'POST', headers: { 'content-type': 'application/json' }, body: cuerpo, keepalive: true }).catch(() => {});
+    // al irse no hace falta mandarlo acá: `contar.js` suelta la tanda con `sendBeacon` cuando la pestaña se esconde
+    contar('aqui', { k, s: leer() });
   };
   avisar(0);
   const t = setInterval(() => avisar(0), AQUI_MIN * 60000);

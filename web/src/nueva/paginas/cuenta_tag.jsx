@@ -15,6 +15,7 @@
 import { useEffect, useState } from 'react';
 import { Boton, Hoja, Vacio } from '../piezas.jsx';
 import { num } from '../../liga.js';
+import { useTags } from '../tags.js';
 import { tagPropio, useTagPropio } from './cuenta_util.jsx';
 
 const COLORES = [['Blanco', '#ffffff'], ['Negro', '#0b0b0c'], ['Rosa', '#e41373'], ['Verde', '#29b298'], ['Amarillo', '#ffd84d']];
@@ -79,14 +80,8 @@ function pintar(u, color, historia) {
 
 /** El muro: los tags de todos, cada uno con su color y su nombre */
 function Muro({ liga }) {
-  const [tags, setTags] = useState(null);
-  useEffect(() => {
-    let vivo = true;
-    fetch('/api/tag-propio/todos', { headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null))
-      .then((j) => { if (vivo && j && j.ok && j.tags) setTags(j.tags); }).catch(() => {});
-    return () => { vivo = false; };
-  }, []);
-  const xs = tags ? Object.keys(tags).filter((k) => Array.isArray(tags[k]) && tags[k][0]).slice(0, 24) : [];
+  const tags = useTags();
+  const xs = Object.keys(tags).filter((k) => Array.isArray(tags[k]) && tags[k][0]).slice(0, 24);
   if (!xs.length) return null;
   return (
     <ul className="ct-mu">{xs.map((k) => {

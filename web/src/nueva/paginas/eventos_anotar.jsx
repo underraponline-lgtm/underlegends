@@ -22,7 +22,7 @@ const oyentes = new Set();
 let ultimo = null, reintento = null, fallas = 0;
 function pedirEstado(otra) {
   if (!estadoP || otra) {
-    estadoP = fetch('/api/anotarse', { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } })
+    estadoP = fetch('/api/anotarse', { credentials: 'same-origin', cache: W.DC ? 'no-store' : 'default', headers: { accept: 'application/json' } })
       .then((r) => r.json().catch(() => null))
       .catch(() => null)
       .then((j) => {

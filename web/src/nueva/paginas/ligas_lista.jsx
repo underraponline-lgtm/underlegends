@@ -190,8 +190,8 @@ function BandaClausura({ liga }) {
       <div className="an">
         <div>
           <h2 className="gr">La Clausura: los {CIERRE} mejores de la Temporada, a matar o morir</h2>
-          <p>{fin ? 'El ' + diaDe(fin) + ' se cierra la Temporada y los ' : 'Los '}{CIERRE} primeros van a una llave desde octavos. Es en enero y la fecha está por anunciarse.
-            {i >= 0 ? ' Hoy entrarías como ' + (i + 1) + '.º.' : ''}</p>
+          <p>{liga.pre ? 'La Temporada ya cerró. Los ' : fin ? 'El ' + diaDe(fin) + ' se cierra la Temporada y los ' : 'Los '}{CIERRE} primeros van a una llave desde octavos. Es en enero y la fecha está por anunciarse.
+            {i >= 0 ? (liga.pre ? ' Compites como ' : ' Hoy entrarías como ') + (i + 1) + '.º.' : ''}</p>
           <a className="bt k" href="#/ligas/clausura">Ver los cruces</a>
         </div>
         <ul>{top.map((f, n) => <li key={f.k}><Car k={f.k} n={f.n} z={92} /><b><i>{n + 1}</i> {limpio(f.n)}</b></li>)}</ul>

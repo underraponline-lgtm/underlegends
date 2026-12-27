@@ -12,7 +12,8 @@
 import { useEffect, useRef } from 'react';
 import { usarCss } from '../../css.js';
 import css from './ligas.css?inline';
-import { TagsCtx, bajarA, escenaLg, useTags } from './ligas_util.jsx';
+import { bajarA, escenaLg } from './ligas_util.jsx';
+import { TagsCtx, useTags } from '../tags.js';
 import Lista from './ligas_lista.jsx';
 import { Clausura, Liga } from './ligas_una.jsx';
 import Competencias from './ligas_competencias.jsx';

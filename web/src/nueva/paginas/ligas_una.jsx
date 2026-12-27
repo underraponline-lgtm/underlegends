@@ -412,7 +412,9 @@ export function Clausura({ liga, cual = 'temporada' }) {
   const i = yo ? top.findIndex((f) => f.k === yo.k) : -1;
   let tu = null;
   if (yo) {
-    if (i >= 0) tu = <><b>Vas {i + 1}.º.</b> Si la Temporada terminara hoy, compites.</>;
+    // con la Temporada cerrada la lista es la que quedó: ya no hay a quién alcanzar
+    if (liga.pre) tu = i >= 0 ? <><b>Terminaste {i + 1}.º.</b> Compites.</> : null;
+    else if (i >= 0) tu = <><b>Vas {i + 1}.º.</b> Si la Temporada terminara hoy, compites.</>;
     else if (yo.fc) tu = <><b>Hoy compites fuera de concurso.</b> Para entrar tienes que verificarte.</>;
     else if (comp && !yo.rg) tu = <><b>Todavía no tienes rango.</b> El Competitivo pide 10 eventos en la Temporada.</>;
     else if (top.length === CIERRE) {
@@ -428,7 +430,7 @@ export function Clausura({ liga, cual = 'temporada' }) {
         <div className="an">
           <a className="lk vo" href="#/ligas">Todas las ligas</a>
           <h1 className="gr">{D.t}</h1>
-          <p className="q">{fin ? 'El ' + diaDe(fin) + ' se cierra la Temporada. ' : ''}{comp ? 'Los ' + CIERRE + ' primeros del Competitivo compiten entre ellos.' : 'Los ' + CIERRE + ' primeros van a una llave desde octavos y el que gana cuatro batallas es el campeón.'} Es en enero y la fecha está por anunciarse.</p>
+          <p className="q">{liga.pre ? 'La Temporada ya cerró y la lista es ésta. ' : fin ? 'El ' + diaDe(fin) + ' se cierra la Temporada. ' : ''}{comp ? 'Los ' + CIERRE + ' primeros del Competitivo compiten entre ellos.' : 'Los ' + CIERRE + ' primeros van a una llave desde octavos y el que gana cuatro batallas es el campeón.'} Es en enero y la fecha está por anunciarse.</p>
           <p className="tu">{tu || (queda ? <><b>{queda}</b> para meterse entre los {CIERRE}.</> : null)}</p>
           <div className="ac"><Boton tono="n" href="#/eventos">Ver eventos</Boton><a className="lk" href={'#/ranking/' + cual}>Ver {comp ? 'el Competitivo' : 'la Temporada'}</a></div>
         </div>
@@ -436,8 +438,8 @@ export function Clausura({ liga, cual = 'temporada' }) {
       {top.length === CIERRE && !comp ? (
         <section className="lg-oc">
           <div className="an">
-            <h2 className="gr">Si cerrara hoy, estos serían los octavos</h2>
-            <p>El primero contra el 16, el segundo contra el 15, y así. El puesto es el de la Temporada y cambia con cada evento. Quien compite fuera de concurso no cuenta.</p>
+            <h2 className="gr">{liga.pre ? 'Así quedan los octavos' : 'Si cerrara hoy, estos serían los octavos'}</h2>
+            <p>El primero contra el 16, el segundo contra el 15, y así. El puesto es el de la Temporada{liga.pre ? '.' : ' y cambia con cada evento.'} Quien compite fuera de concurso no cuenta.</p>
             <ol>{PARES.map((p) => (
               <li key={p[0]}>
                 {p.map((n, x) => (
@@ -451,7 +453,7 @@ export function Clausura({ liga, cual = 'temporada' }) {
       ) : top.length ? (
         <section className="lg-oc">
           <div className="an">
-            <h2 className="gr">Si cerrara hoy, entrarían estos</h2>
+            <h2 className="gr">{liga.pre ? 'Entran estos' : 'Si cerrara hoy, entrarían estos'}</h2>
             <p>Por su {comp ? 'Score' : 'puesto'}. Quien compite fuera de concurso no cuenta.</p>
             <ol>{top.map((f, n) => <li key={f.k}><span><Car k={f.k} n={f.n} z={76} /><b>{limpio(f.n)}</b><small>{n + 1}.º, {D.dato(f)}</small></span></li>)}</ol>
           </div>
