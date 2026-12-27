@@ -480,7 +480,7 @@ const SUBS = {
     cols: ['i', 'n', 'rg', 'sc', 'evc', 'wr'], movil: ['i', 'n', 'rg', 'sc'],
     baj: <>Ordenado por <b>Score</b>, que mide la calidad y no la cantidad. De ahí sale el rango, el mismo en todas las cartas.</>,
     // sin `dato` tampoco: la carta Competitiva tiene el Score en grande
-    valor: [(f) => f.sc || 0, 'de Score', 1], podio: 'competitivo', porQue: 'por Score',
+    valor: [(f) => f.sc || 0, 'de Score', 1], podio: 'competitivo', final: 16, porQue: 'por Score',
     vacio: (L) => {
       const pide = req(L, 'competitivo') || 10;
       // el más cerca, por sus eventos de Tier 1 (`evc`), no por todos: es lo que pide el Competitivo (13/11/2026)
@@ -937,7 +937,7 @@ function ListaCel({ x, cfg, vis, abierta, setAbierta, miFila, corteK, sinFiltro,
               </span>
             </li>
             {ab ? <li className="rk-fila-det"><Detalle x={x} cfg={cfg} f={f} perf={perf} /></li> : null}
-            {corteK === k && sinFiltro ? <li className="rk-fila-corte"><a href="#/ligas/clausura"><Ico n="copa" t={14} /> Hasta acá clasifican a la Clausura</a></li> : null}
+            {corteK === k && sinFiltro ? <li className="rk-fila-corte"><a href={'#/ligas/' + (sub === 'competitivo' ? 'competitivo' : 'clausura')}><Ico n="copa" t={14} /> Hasta acá clasifican {sub === 'competitivo' ? 'al evento de enero' : 'a la Clausura'}</a></li> : null}
           </Fragment>
         );
       })}
@@ -1045,8 +1045,8 @@ function Dims({ D, val, color, tuyas, conf, mias }) {
   );
 }
 
-// 🏆 LA CLAUSURA (Dlx, 12 y 16/10/2026): clasifican los 16 primeros CON NÚMERO de la Temporada, con su página en Ligas (ligas.jsx,
-// `topCierre()` los cuenta igual). La del Competitivo era la Superliga, que no se hace (Dlx, 22/12/2026): esa tabla no lleva corte.
+// 🏆 LOS DOS EVENTOS DE 16 (Dlx, 12/10 y 27/12/2026): los 16 primeros CON NÚMERO de la Temporada van a la Clausura y los del
+// Competitivo a su evento, los dos en enero y con su página en Ligas (ligas.jsx, `topCierre()` los cuenta igual).
 // ✅ PARA TODOS DESDE EL 13/10/2026 (Dlx, a «¿la muestro a todos?»: «mostrarla ya a todos»)
 function verFinal() {
   return true;
@@ -1778,7 +1778,7 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
                               <tr className="rk-det"><td colSpan={cols.length}><Detalle x={x} cfg={cfg} f={f} perf={perf} /></td></tr>
                             ) : null}
                             {esCorte ? (
-                              <tr className="rk-corte"><td colSpan={cols.length}><a href="#/ligas/clausura"><Ico n="copa" t={14} /> Hasta acá clasifican a la Clausura de la {liga.temp || 'T1'}</a></td></tr>
+                              <tr className="rk-corte"><td colSpan={cols.length}><a href={'#/ligas/' + (sub === 'competitivo' ? 'competitivo' : 'clausura')}><Ico n="copa" t={14} /> Hasta acá clasifican {sub === 'competitivo' ? 'al evento del Competitivo' : 'a la Clausura'}, en enero</a></td></tr>
                             ) : null}
                           </Fragment>
                         );

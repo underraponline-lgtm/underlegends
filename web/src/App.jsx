@@ -994,7 +994,7 @@ const lugar = sv ? 'sv/' + sv : pagina === 'crew' || pagina === 'pais' || (pagin
       : pagina === 'crews' ? 'Crews'
       : pagina === 'inventario' ? 'Inventario'
       : pagina === 'socio' ? 'Panel de tu servidor'
-      : pagina === 'ligas' ? ({ superliga: 'Clausura', clausura: 'Clausura' }[ligaId] || (ligaId && liga && (liga.ligas().find((x) => x.id === ligaId) || {}).n) || 'Ligas')
+      : pagina === 'ligas' ? ({ superliga: 'Evento del Competitivo', competitivo: 'Evento del Competitivo', clausura: 'Clausura' }[ligaId] || (ligaId && liga && (liga.ligas().find((x) => x.id === ligaId) || {}).n) || 'Ligas')
       : crewT ? limpio(crewT.crew)
       : pagina === 'pais' && liga && (liga.d.tabla || []).some((f) => String(f.cc).toLowerCase() === String(partes[1]).toLowerCase())
         ? nombrePais(String(partes[1]).toLowerCase())

@@ -63,6 +63,10 @@ export function franjaDe({ sub, liga, cfg, base, clas, sem, numero, pide, nombre
         c: <>eventos seguidos llegando arriba de la llave{larga && larga.k !== viva.k ? <>; la más larga de la temporada, {limpio(larga.n)} con {rch(larga, 1)}</> : null}</> });
     }
   } else if (sub === 'competitivo') {
+    if (clas && clas.length === cfg.final) {
+      const c = clas[clas.length - 1];
+      out.push({ l: 'El corte del evento de enero', v: coma(c.sc), em: '#' + numero(cfg, c), c: <>hoy es <b>{limpio(c.n)}</b>; los {cfg.final} primeros compiten en el evento del Competitivo</> });
+    }
     const R = liga.d.rangos || [];
     const cuenta = {};
     base.forEach((f) => { cuenta[f.rg] = (cuenta[f.rg] || 0) + 1; });

@@ -510,12 +510,13 @@ function Estante({ liga }) {
   );
 }
 
-// lo que también se define al cierre de la temporada: el campeón de la Clausura (lo nombraba el riel
-// de las temporadas que se fue con la D). Mientras se vota, llena la columna de la vitrina al lado de las cartas
+// lo que se define en enero, en la Pre-T2: los campeones de los dos eventos de 16 (los nombraba el riel
+// de las temporadas que se fue con la D). Mientras se vota, llenan la columna de la vitrina al lado de las cartas
 function AlCierre() {
   return (
-    <ul className="sd-cierre" aria-label="También se define al cierre">
-      <li><a href="#/ligas/clausura"><small>Campeón de la Clausura</small><b>Al cierre</b></a></li>
+    <ul className="sd-cierre" aria-label="También se define en enero">
+      <li><a href="#/ligas/clausura"><small>Campeón de la Clausura</small><b>En enero</b></a></li>
+      <li><a href="#/ligas/competitivo"><small>Campeón del evento del Competitivo</small><b>En enero</b></a></li>
     </ul>
   );
 }
