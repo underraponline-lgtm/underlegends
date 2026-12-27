@@ -1418,6 +1418,14 @@ export default {
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=20' }, false);
     }
 
+    // 🎬 LAS MEJORES RIMAS DE CADA VIDEO (27/12/2026, bot/voto_rimas.js): el video, el segundo, el perfil y la nota. Cambia
+    // cuando se publica un video, así que diez minutos en el borde alcanzan. Apagado contesta `on: 0`
+    if (url.pathname === '/api/minutazos') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 600, () => fetch(ORIGEN + '/minutazos', { method: 'GET', headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=300' }, false);
+    }
+
     if (url.pathname === '/api/lobby') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       // El Worker sirve el lobby como HTML; lo que hace falta acá es el

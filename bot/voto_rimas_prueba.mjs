@@ -181,6 +181,61 @@ const pon = async (o, quien, notas, ahora = T0) => { const x = await RV.ver(o, {
   ok(!o.sql.exec('SELECT * FROM rv_voto WHERE quien = ?', NADIE).toArray().length && !o.r2.has(aud('a')) && (await RV.ver(o, { v: V, quien: DIRE }, T0)).rimas.length === 3
     && !o.r2.get(await RV.claveDoc(S, V)).includes('ev1/a@1') && !o.sql.exec("SELECT * FROM rv_voto WHERE c = 'ev1/a@1'").toArray().length, '/borrar-mis-datos: sus votos, su rima y su audio');
 }
+// ── 🎬 lo público, sin la letra ──
+{
+  ok(RV.enLaBatalla('ev/semifinales-monet-vs-last__2@30', 'Last') === true && RV.enLaBatalla('ev/semifinales-monet-vs-last@30', 'Monet') === true
+    && RV.enLaBatalla('ev/semifinales-monet-vs-last@30', 'Ana') === false && RV.enLaBatalla('ev/final@3', 'Ana') === null, 'quién rapeó en esa batalla, por su id');
+  const ID1 = 'ev1/final-ana-vs-rival@1', ID2 = 'ev2/cuartos-camilo-vs-otro@3', ID3 = 'ev3/semis-dante-vs-ana@4', ID4 = 'ev4/semis-bea-vs-zeta@9';
+  const o = await objeto(), YT = 'SZOwnXKSbFI', kd = await RV.claveDecision(S, V);
+  o.claveDe = (q) => ({ [ANA]: 'ana', [CAM]: 'camilo', [DIRE]: 'dante', [BEA]: 'bea' }[q] || '');
+  o.guardar = function guardar(k, x) { this.datos[k] = x; };
+  o.sql.exec('CREATE TABLE batallas_no (quien TEXT PRIMARY KEY, t INTEGER)');
+  o.r2.set(await RV.claveDoc(S, V), JSON.stringify(Object.assign({}, DOC, { candidatas: [cand(ID1, 'Ana', [ANA], 'a'), cand(ID2, 'Camilo', [CAM], 'b'), cand(ID3, 'Dante', [DIRE], 'c'), cand(ID4, 'Bea', [BEA], 'd')] })));
+  await RV.abrir(o, { v: V, dias: 1 }, T0);
+  const vota = async (n) => { for (let i = 0; i < n; i++) await pon(o, '80000000000000000' + i, (x) => ({ a: 9, c: 7, d: 5 }[x.a.k.slice(-5, -4)] || 3), T0); };
+  const T1 = T0 + 2 * RV.DIA, sale = async (t = T1) => RV.publicas(o, t);
+  const deja = (x) => o.r2.set(kd, JSON.stringify(x)), seg = { [ID1]: 61.8, [ID2]: 0, [ID3]: 125, [ID4]: 200 };
+  await vota(2);
+  deja({ publicado: { id: YT }, segundos: seg });
+  ok(JSON.stringify(await sale()) === '{"on":0}', 'apagado de fábrica: no dice nada', await sale());
+  o.guardar(RV.PUB, { on: true });
+  ok((await sale()).rimas.length === 0, 'con dos votos no hay nota: se sabría quién puso qué');
+  await vota(3);
+  const R = await sale();
+  ok(R.on === 1 && R.rimas.map((x) => x.ks[0]).join() === 'ana,dante,bea,camilo' && R.rimas[0].v === YT && R.rimas[0].t === 61 && R.rimas[0].nota === 9 && R.rimas[3].t === 0, 'el video, el segundo, el perfil y la nota', R);
+  ok(R.rimas.every((x) => Object.keys(x).join() === 'v,ks,t,nota') && !/línea|letra|ev1|motor|\d{15}/.test(JSON.stringify(R)), 'ni la letra, ni el evento, ni una cuenta de Discord', R);
+  ok((await sale(T0)).rimas.length === 0, 'con la votación abierta no se adelanta nada');
+  deja({ segundos: seg });
+  ok((await sale()).rimas.length === 0, 'sin publicar el video, tampoco');
+  deja({ publicado: { id: YT } });
+  ok((await sale()).rimas.length === 0, 'sin el segundo no se inventa');
+  deja({ publicado: { id: YT }, segundos: { [ID1]: 61, [ID2]: '7', [ID3]: null } });
+  ok((await sale()).rimas.map((x) => x.ks[0]).join() === 'ana', 'y uno que no es un número tampoco');
+  o.r2.set(kd, 'rota');
+  ok((await sale()).rimas.length === 0, 'una decisión que no se lee no rompe la lista');
+  deja({ publicado: { id: YT }, segundos: seg });
+  o.sql.exec('INSERT INTO batallas_no (quien, t) VALUES (?, ?)', ANA, 1);
+  ok((await sale()).rimas.map((x) => x.ks[0]).join() === 'bea,camilo', 'quien pidió no publicar sus batallas no sale, ni la rima de quien rapeó contra esa persona', await sale());
+  await RV.olvidar(o, BEA);
+  ok((await sale()).rimas.map((x) => x.ks[0]).join() === 'camilo', 'y quien se dio de baja, tampoco');
+  // la puerta: leer es de todos; el interruptor, sólo con la clave del ciclo
+  const env = { DISCORD_TOKEN: S, AVISOS: { idFromName: () => 1, get: () => ({ fetch: async (u, i) => RV.rutaObjeto(o, { json: async () => JSON.parse(i.body) }, new URL(u).pathname, DLX) }) } };
+  const pide = (cuerpo, ciclo) => RV.rutaPublica(new Request('https://x/minutazos', cuerpo ? { method: 'POST', body: JSON.stringify(cuerpo) } : {}), env, ciclo);
+  ok((await pide({ accion: 'apagar' }, false)).status === 403 && o.leer(RV.PUB).on === true, 'sin la clave no se toca');
+  ok((await (await pide({ accion: 'estado' }, true)).json()).on === true && (await (await pide({ accion: 'apagar' }, true)).json()).on === false && (await pide({ accion: 'x' }, true)).status === 400, 'mirar, apagar, y nada más');
+  const r = await pide(null, false);
+  ok(r.status === 200 && (await r.text()) === '{"on":0}' && /max-age=300/.test(r.headers.get('cache-control')), 'leer es público');
+  ok((await worker.fetch(new Request('https://x/minutazos', { method: 'POST', body: '{"accion":"prender"}' }), env, { waitUntil() {} })).status === 403
+    && (await worker.fetch(new Request('https://x/minutazos'), env, { waitUntil() {} })).status === 200, 'y está enchufada en el Worker');
+  const { default: proxy } = await import('./paginas/_worker.js'), f0 = globalThis.fetch;
+  let llego = '';
+  globalThis.fetch = async (u) => { llego = String(u); return new Response('{"on":0}', { status: 200 }); };
+  const envP = { ASSETS: { fetch: async () => new Response('<html>', { status: 200 }) } };
+  ok((await proxy.fetch(new Request('https://underlegends.pages.dev/api/minutazos'), envP, { waitUntil() {} })).status === 200 && llego.endsWith('/minutazos'), 'la página la pide por /api/minutazos', llego);
+  llego = '';
+  ok((await proxy.fetch(new Request('https://underlegends.pages.dev/api/minutazos', { method: 'POST', body: '{}' }), envP, { waitUntil() {} })).status === 405 && !llego, 'y desde la página nadie la prende');
+  globalThis.fetch = f0;
+}
 // ── la puerta ──
 {
   const o = await objeto();

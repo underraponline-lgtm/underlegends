@@ -5789,6 +5789,8 @@ export default {
     if (camino === '/fotos-video') return FV.ruta(req, env, sesionDe, DUENO);
     // 🗳️ votar las rimas de un video: el staff de la página y la Directiva, con su sesión. bot/voto_rimas.js
     if (camino === '/voto' || camino.startsWith('/voto/')) return RV.ruta(req, env, sesionDe, DUENO);
+    // 🎬 las mejores rimas de cada video, sin la letra (27/12/2026): apagado de fábrica
+    if (camino === '/minutazos') return RV.rutaPublica(req, env, esCiclo);
     // 🔁 los que vuelven (28/11/2026): lo de quien mira y el llamado (con la sesión), y lo del ciclo (con la clave). bot/regreso.js
     if (camino === '/regreso' || camino.startsWith('/regreso/')) return RG.ruta(req, env, ctx, esCiclo, sesionDe);
     // ✅ el panel de verificación de DRA (herramientas/verificar_dc_panel.py): publicarlo y sembrar los AKA, con la clave del ciclo
