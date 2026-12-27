@@ -11,6 +11,16 @@
   ],
   "cambios": [
   {
+   "version": "9.76",
+   "dia": "2026-12-27",
+   "cuando": "2026-12-27T02:20:00-05:00",
+   "titulo": "A qué hora rapeas, con /hoy",
+   "items": [
+    "Comando nuevo en Discord: **/hoy** te muestra los eventos que vienen y a qué hora son en tu país, con un botón para anotarte o para que te avise.",
+    "**/help** es más claro: ver tu tarjeta, rapear hoy, tu crew y tus drops, cada uno con su botón. El resto de los comandos sigue en el menú."
+   ]
+  },
+  {
    "version": "9.75",
    "dia": "2026-12-26",
    "cuando": "2026-12-26T23:58:00-05:00",

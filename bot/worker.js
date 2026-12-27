@@ -63,6 +63,8 @@ import * as TB from './turno_boton.js';
 import * as INV from './invitar_oyentes.js';
 // 🎤 las salas de cypher: el panel de cada canal de voz (14/12/2026). Ver bot/salas.js
 import * as SA from './salas.js';
+// 🐉 los comandos en el estilo del dragón (27/12/2026): /help y /hoy
+import * as CD from './comandos_dragon.js';
 // 🔁 el panel del equipo de regreso (14/12/2026). Ver bot/regreso_equipo.js
 import * as RQ from './regreso_equipo.js';
 // 🔔 el panel de avisos de DRA: cada uno elige sus pings (15/12/2026). Ver bot/pings.js
@@ -3435,6 +3437,11 @@ const AYUDA = {
     '## `/dashboard` — el panel de tu servidor',
     'Para los socios: el link al panel de tu servidor, con sus estadísticas, sus eventos, su página y su bot.',
   ].join('\n'),
+  hoy: () => [
+    '## `/hoy` — los eventos que vienen',
+    'Los de las próximas 24 horas, con la hora en la tuya. Si hoy no hay nada anunciado, te muestra lo que viene en la semana.',
+    'Con **Avísame** te escribo por privado media hora antes. Sólo lo ves tú.',
+  ].join('\n'),
   website: () => [
     '## `/website` — la página de la Liga',
     'Te deja el link a la página: rankings, perfiles, llaves y calendario.',
@@ -3493,6 +3500,7 @@ const AYUDA = {
 // 🧭 EL ÍNDICE EN GRUPOS Y UN MENÚ PARA CADA COMANDO (Dlx, 20/11/2026, la maqueta): hoy eran 1.289 letras en una lista.
 // Elegir en el menú cambia ESTE mensaje (`hp:ver`). Suma `/crew` y «Invitar a mi crew», que no estaban.
 const AYUDA_GRUPOS = [
+  ['Rapear', ['hoy']],
   ['Tus cartas', ['card', 'versus', 'perfil', 'vitrina'], 'y en el perfil de alguien, «Carta»'],
   ['Tu cuenta', ['verificar', 'vincular', 'foto', 'apodo', 'notify', 'borrar-mis-datos']],
   ['Tienda y drops', ['billetera', 'inventario', 'equipar', 'drops']],
@@ -3502,6 +3510,7 @@ const AYUDA_GRUPOS = [
 ];
 //: lo que hace cada uno, en el menú (hasta 100 letras)
 const AYUDA_CORTA = {
+  hoy: 'los eventos que vienen y a qué hora, en la tuya',
   card: 'tu tarjeta, o la de quien elijas', versus: 'quién gana entre dos, en la categoría que elijas',
   perfil: 'tu perfil en una imagen: récord, forma y tu mejor noche', vitrina: 'tus trofeos e insignias en una imagen',
   verificar: 'qué te falta para verificarte', vincular: 'tu cuenta con tu perfil de la Liga', foto: 'tu foto de Discord en tus tarjetas',
@@ -3516,15 +3525,12 @@ const AYUDA_CORTA = {
 const menuAyuda = (actual) => ({ type: COMP.FILA, components: [{ type: COMP.SELECT, custom_id: 'hp:ver',
   placeholder: 'Ver cómo se usa un comando', min_values: 1, max_values: 1,
   options: [{ label: 'El índice', value: 'indice', description: 'Todos los comandos, en grupos', default: actual === 'indice' }]
-    .concat(AYUDA_GRUPOS.flatMap((g) => g[1]).filter((k) => AYUDA[k]).slice(0, 24)
+    .concat(AYUDA_GRUPOS.flatMap((g) => g[1]).filter((k) => AYUDA[k] && k !== 'help' && k !== 'ping').slice(0, 24) // 25 es el tope de Discord
       .map((k) => ({ label: '/' + k, value: k, description: String(AYUDA_CORTA[k] || '').slice(0, 100), default: k === actual }))) }] });
 const enlacesAyuda = () => [botonLink('La página', HUB_URL + '/freestyle-rap/'), botonLink('La Guía', HUB_URL + '/freestyle-rap/guia')];
-function ayudaIndice() {
-  return ficha({ fam: 'ayuda', titulo: 'Liga Global en Discord', sub: 'Lo que puedes hacer con el bot. Elige un comando abajo para ver cómo se usa.',
-    cuerpo: ['—', AYUDA_GRUPOS.map(([g, ks, extra]) => `**${g}** · ` + ks.map((k) => '`/' + k + '`').join(' · ') + (extra ? ' · ' + extra : ''))
-      .join('\n')],
-    filas: [menuAyuda('indice'), enlacesAyuda()], sinVincular: true }); // `/vincular` acá es un nombre de la lista
-}
+// 🐉 27/12/2026, en el estilo del dragón (Dlx, a los dibujos: «Sí, me gustan»): cuatro cosas para hacer YA con su botón (`cd:`), y
+// el resto en el menú. Hasta ese día era la lista de todos los comandos en letra chica
+const ayudaIndice = () => Object.assign(CD.ayudaMsg(menuAyuda('indice')), { flags: V2 | EFIMERO });
 /** La página de un comando: su texto de `AYUDA`, con el mismo menú para ir a otro. */
 function ayudaPagina(k, m) {
   const txt = AYUDA[k](m).replace(/^## /, '### ');
@@ -4717,6 +4723,19 @@ const COMANDOS = {
     const id = idDe(i);
     if (!id) return aviso('No pude saber quién eres.');
     return responderPanel(RESPONDE.MENSAJE, panelBaja(id));
+  },
+
+  // 🐉 /hoy (27/12/2026): los eventos que vienen. El calendario del ciclo más lo que el vigía ya vio anunciar
+  hoy(i, env, ctx) {
+    return pensandoYEditar(i, ctx, async () => {
+      const ahora = Date.now();
+      const [cal, vivo] = await Promise.all([
+        env.KV.get('web:calendario', { type: 'json', cacheTtl: 300 }).catch(() => null),
+        env.AVISOS ? env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/vivo').then((r) => r.json()).catch(() => null) : null,
+      ]);
+      const siglas = Object.fromEntries(SERVIDORES.map((s) => [s.sv, s.sigla || s.sv]));
+      return CD.hoyMsg(CD.eventos((cal && cal.calendario) || [], vivo, ahora), siglas, ahora);
+    }, 'eventos');
   },
 
   async help(i, env, ctx) {
@@ -7204,6 +7223,14 @@ export default {
         if (esperarAp) return espera(esperarAp);
         const r = await apodoPanel(i, env, Number(((i.data && i.data.values) || [])[0]) || 0);
         return r.aviso ? aviso(r.aviso) : editarAqui(i, r.msg);
+      }
+
+      // ── 🐉 los botones de `/help` (`cd:<comando>`, 27/12/2026): lo mismo que escribir el comando. Sólo los de `CD.AYUDA_FILAS`
+      if (que === 'cd') {
+        const esperarCd = frenado(idDe(i), 'comando');
+        if (esperarCd) return espera(esperarCd);
+        if (!CD.AYUDA_FILAS.some((f) => f[0] === quien) || !COMANDOS[quien]) return aviso('Ese botón ya no anda: usa `/help`.');
+        return COMANDOS[quien](Object.assign({}, i, { data: { name: quien, options: quien === 'crew' ? [{ name: 'ver', type: 1, options: [] }] : [] } }), env, ctx);
       }
 
       // ── 🧭 el menú de `/help` (`hp:ver`, 20/11/2026): cada comando en el mismo mensaje ────────────────────────────────

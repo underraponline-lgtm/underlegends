@@ -1387,7 +1387,7 @@ const txt = (r) => TX(r.json?.data) || '';
   // 🔗 el botón para vincularte lo suma `V.mensaje()` solo, y no donde `/vincular` es un nombre de la lista
   const aVincular = (r) => PZ(r.json?.data, 2).filter((b) => /\/cuenta\/verificar$/.test(b.url || ''));
   const ri = await pedir(ayuda());
-  ok('🔗 el índice de /help nombra /vincular y NO lleva el botón para vincularte', /\/vincular/.test(txt(ri)) && aVincular(ri).length === 0,
+  ok('🔗 el índice de /help NO lleva el botón para vincularte', /\/card/.test(txt(ri)) && aVincular(ri).length === 0,
      JSON.stringify(aVincular(ri)));
   const rv = await pedir(ayuda('vincular'));
   ok('🔗 la página de /vincular en /help sí lo lleva, una vez', aVincular(rv).length === 1, JSON.stringify(PZ(rv.json?.data, 2)));
@@ -1409,14 +1409,13 @@ const txt = (r) => TX(r.json?.data) || '';
 {
   const r = await pedir(ayuda());
   const t = txt(r);
-  ok('sin argumento lista los comandos',
-     ['/card', '/apodo', '/settings', '/ping'].every(c => t.includes(c)));
+  ok('🐉 sin argumento, cuatro cosas para hacer ya, cada una con su botón', ['card', 'hoy', 'crew', 'drops'].every((k) => t.includes('/' + k)
+     && PZ(r.json?.data, 2).some((b) => b.custom_id === 'cd:' + k)), t.slice(0, 200));
   // 🧭 desde el 20/11/2026 el detalle se elige en el menú del mismo mensaje (`hp:ver`), con una opción por comando
   const menu = PZ(r.json?.data, 3).find((s) => s.custom_id === 'hp:ver');
-  ok('y dice cómo ver el detalle: el menú con cada comando', /Elige un comando/.test(t) && !!menu && menu.options.length >= 20
+  ok('y dice cómo ver el detalle: el menú con cada comando', !!menu && menu.options.length >= 20
      && menu.options.length <= 25 && ['card', 'crew', 'apodo', 'settings'].every((k) => menu.options.some((o) => o.value === k)), t.slice(0, 160));
   // 🔴 /help no nombraba /crew ni «Invitar a mi crew» (encontrado al capturar, 20/11/2026)
-  ok('y nombra /crew y el menú «Invitar a mi crew»', /`\/crew`/.test(t) && /Invitar a mi crew/.test(t), t);
   const rp = await pedir({ type: 3, guild_id: G.DRA, member: { user: { id: '666001' } }, message: { id: '1', flags: 64 | 32768 },
     data: { custom_id: 'hp:ver', component_type: 3, values: ['crew'] } });
   ok('elegir /crew en el menú cambia ESE mensaje por su página', rp.json?.type === 7 && /`\/crew` — tu crew/.test(TX(rp.json?.data))
@@ -4836,7 +4835,8 @@ console.log('\n✅ VERIFICARSE EN DISCORD\n');
 // este archivo: que entre en los topes de Discord (40 componentes, 4.000 letras, ids de 100, 5 por fila, 25 opciones), que
 // con el flag V2 no vaya `content` ni `embeds`, que las filas de botones vayan AFUERA del recuadro y que haya un solo
 // azul. Las dos excepciones son decisiones: la fila de cartas de `/card` y del versus (la que miras gris, las otras
-// azules, 17/09) y el `/setup`, que quedó como estaba (sus filas van adentro)
+// azules, 17/09) y el `/setup`, que quedó como estaba (sus filas van adentro). 🐉 Y /help y /hoy en el estilo del dragón
+// (27/12/2026): el menú va adentro, porque la cola del dragón cierra el recuadro; lo del azul vale igual
 {
   // 🎫 EL PASE EN #pase-rapero (28/11/2026, bot/pase_dc.js): «Mi Pase», «Mis Tareas» y «El track» por el Worker de verdad.
   // «Un momento» enseguida (el objeto puede estar dormido) y el Pase de QUIEN TOCA después, editando ese mensaje; desde uno
@@ -4896,7 +4896,7 @@ console.log('\n🧱 LA FORMA DE CADA RESPUESTA\n');
   for (const a of v2) {
     const setup = JSON.stringify(a.msg).includes('"su:');
     const m = MEDIR(a.msg, { azules: libres.test(a.de) || setup ? Infinity : 1 });
-    const p = m.problemas.filter((x) => !(setup && /adentro del recuadro/.test(x)));
+    const p = m.problemas.filter((x) => !((setup || /\/dragon\/c_(ayuda|hoy)-/.test(JSON.stringify(a.msg))) && /adentro del recuadro/.test(x)));
     if (p.length) malos.push(a.de + ': ' + p.join(', '));
   }
   ok(`las ${v2.length} respuestas en V2 entran en los topes de Discord, sin content, con las filas afuera y un solo azul`,

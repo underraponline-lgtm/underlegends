@@ -217,7 +217,7 @@ try {
   // 9 · /help los muestra
   r = await pedir(comando('help', '111'));
   const opciones = PZ(r.data, 3).flatMap((x) => x.options || []).map((o) => o.value);
-  ok(opciones.includes('perfil') && opciones.includes('vitrina') && opciones.length <= 25 && /`\/perfil`/.test(TX(r.data)), '/help: están en el índice y en el menú', opciones);
+  ok(opciones.includes('perfil') && opciones.includes('vitrina') && opciones.length <= 25, '/help: están en el menú', opciones);
   r = await pedir(Object.assign(clic('111', 'hp:ver', r.data), { data: { custom_id: 'hp:ver', component_type: 3, values: ['vitrina'] } }));
   ok(/\/vitrina/.test(TX(r.data)) && /trofeos/.test(TX(r.data)), '/help: la página de /vitrina', TX(r.data).slice(0, 120));
 } catch (e) {

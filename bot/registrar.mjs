@@ -134,6 +134,13 @@ const COMANDOS = [
     ...EN_TODOS_LADOS,
   },
   {
+    // 🐉 27/12/2026: los eventos que vienen, con la hora de cada uno
+    name: 'hoy',
+    type: 1,
+    description: 'los eventos que vienen y a qué hora, en la tuya',
+    ...EN_TODOS_LADOS,
+  },
+  {
     name: 'website',
     type: 1,
     description: 'el link a la página de la Liga Global',
@@ -170,6 +177,7 @@ const COMANDOS = [
         required: false,
         choices: [
           { name: '/card', value: 'card' },
+          { name: '/hoy', value: 'hoy' },
           { name: '/verificar', value: 'verificar' },
           { name: '/notify', value: 'notify' },
           { name: '/website', value: 'website' },
