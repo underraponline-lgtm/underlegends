@@ -98,10 +98,28 @@ export function EscudoCrew({ logo, nombre, sigla, className = 'cm-e' }) {
   if (!e && logo && mal !== logo) return <img className={className} src={logo} alt="" loading="lazy" decoding="async" onError={() => setMal(logo)} />;
   return <span className={cls(className, 'cm-ed0')} aria-hidden="true"><EscudoDibujado e={e || escudoDe('', nombre)} sigla={sigla} /></span>;
 }
-/** El escudo en su baldosa (`cm-ti`) */
-export const Baldosa = ({ c, logo, k = '' }) => (
-  <span className={cls('cm-ti', k)}><EscudoCrew logo={logo || c.logo} nombre={c.nombre} sigla={c.sigla} /></span>
-);
+// 🎨 Lo que va detrás de cada escudo, como en la maqueta. `f`: el fondo del círculo; `ficha`: el de su escena, cuando la
+// imagen trae su propio cuadro; `clara`: el fondo es claro y el texto va oscuro; `llena`: la imagen ocupa todo el círculo.
+// ⚠️ Sólo valen para la imagen que cada una tiene hoy. Una crew que no está aquí sale con lo de abajo: su escudo armado
+// sobre carbón, o su imagen llenando el círculo sobre negro.
+const ASPECTO = {
+  follombia: { f: '#e9e6dc', clara: true }, ks: { f: '#2b3340' }, desiertodeatacama: { f: '#f1eee5', clara: true, escena: 'ia-mercado' }, metricos: { f: '#17171c' },
+  venecomafia: { f: '#000', ficha: '#7c2230', llena: true }, youngprospects: { f: '#000', ficha: '#0f4a86', llena: true }, raptico: { f: '#ffd84d', clara: true },
+  losnortenos: { f: '#2a2723', ficha: '#4a5f80', llena: true }, ffacrew: { f: '#1c0f2b' }, zeta: { f: '#0a0613', ficha: '#47279a', llena: true },
+  cfm: { f: '#17171c' }, losmentalistas: { f: '#000', ficha: '#6b1014', llena: true }, fullraper: { f: '#fff', clara: true },
+};
+export function aspectoCrew(c, logo) {
+  const k = llano(c && c.id).replace(/[^a-z0-9]/g, '');
+  return ASPECTO[k] || (escudoDe(logo || (c && c.logo), c && c.nombre) ? { f: '#17171c' } : logo || (c && c.logo) ? { f: '#0b0b0d', llena: true } : { f: '#17171c' });
+}
+/** La portada de la crew (una escena nuestra, ya en el R2) con su velo, como `style`. Sin portada, nada */
+export const portadaCrew = (liga, a) => (a && a.escena && liga && liga.d && liga.d.r2
+  ? { backgroundImage: 'linear-gradient(90deg,rgba(3,3,4,.5),rgba(3,3,4,.72)),url("' + liga.d.r2 + '/web/' + a.escena + '.webp")' } : null);
+/** El escudo en su baldosa (`cm-ti`): un círculo con el fondo de esa crew */
+export function Baldosa({ c, logo, k = '' }) {
+  const a = aspectoCrew(c, logo);
+  return <span className={cls('cm-ti', a.clara && 'cl', k)} style={a.llena ? { '--f': a.f, padding: 0 } : { '--f': a.f }}><EscudoCrew logo={logo || c.logo} nombre={c.nombre} sigla={c.sigla} /></span>;
+}
 
 /** Una imagen que, si no carga, no deja el cuadrito roto */
 export function Img({ src, className, alt = '', ...resto }) {
@@ -119,4 +137,14 @@ export function ImgTarjeta({ liga, k, carta = 'temporada', className, alt }) {
 /** Si esa persona tiene esa tarjeta (lo dice su fila: `c`) */
 export const tieneTarjeta = (liga, k, carta = 'temporada') => { const f = k ? liga.quienK(k) : null; return !!(f && (f.c || []).includes(carta)); };
 
-export const nombreCrew = (c) => limpio((c && c.nombre) || '');
+const PALABRA = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince',
+  'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte'];
+/** Un número chico, en letras: «trece». Desde el 21, en cifras */
+export const enLetras = (n) => PALABRA[n] || String(n);
+
+/** El nombre de una crew. Lo que viene TODO en mayúsculas se baja a la inicial («VENECOMAFIA» → «Venecomafia»), menos las
+ *  palabras de tres letras o menos, que suelen ser siglas («FFA Crew», «CFM») */
+export function nombreCrew(c) {
+  const n = limpio((c && c.nombre) || '');
+  return n && n === n.toUpperCase() ? n.split(' ').map((p) => (p.length > 3 ? p.charAt(0) + p.slice(1).toLowerCase() : p)).join(' ') : n;
+}
