@@ -2825,6 +2825,13 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
               </select>
               {(c.evd || {})[sv] ? <small className="db-tx">{(c.evd[sv].creados || 0) + ' en 7 días'
                 + (c.evd[sv].error === 'permiso' ? ' · ⚠️ al bot le falta «Crear eventos» ahí' : c.evd[sv].error ? ' · ⚠️ ' + c.evd[sv].error : '')}</small> : null}</label>
+            {/* 📅 los eventos programados que crean ellos en su Discord (26/12/2026, bot/programados.js) */}
+            <label><span>Leer los eventos de su Discord</span>
+              <select value={(aj.leer_programados || {})[sv] === false ? 'no' : ''} disabled={ocup}
+                onChange={(e) => cambiar('leer_programados', aj.leer_programados || {}, sv, e.target.value === 'no' ? false : '')}>
+                <option value="">Prendido: el que crean ahí vale como anuncio</option>
+                <option value="no">Apagado</option>
+              </select></label>
             {/* ⏰ «¿A qué hora empieza?» (26/12/2026, bot/hora.js): al organizador, si su anuncio no trae hora */}
             <label><span>Pedir la hora</span>
               <select value={siNo((aj.pedir_hora || {})[sv])} disabled={ocup}
@@ -2859,7 +2866,7 @@ const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La
   jurado: 'ULAYA opina en vivo', invitar_oyentes: 'La invitación a quien escucha',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
   // 🏷️ y los que salían con el código crudo (25/10/2026)
-  eventos_discord: 'Los eventos de Discord', pedir_hora: 'Pedir la hora al organizador', tiers: 'El tier de los servidores', beneficios: 'Lo que recibe cada servidor', altas: 'Sumar un servidor',
+  eventos_discord: 'Los eventos de Discord', leer_programados: 'Leer los eventos de su Discord', pedir_hora: 'Pedir la hora al organizador', tiers: 'El tier de los servidores', beneficios: 'Lo que recibe cada servidor', altas: 'Sumar un servidor',
   setup_suma: 'Los puntos de los que corrieron /setup',
   socios_duenos: 'El dueño de un servidor socio', promos_mano: 'Las promos a mano', promos_quitar: 'Las promos sacadas', mes_sacar: 'Los nominados de los MES AWARDS',
   crew_precio: 'Lo que cuesta crear una crew', crew_precio_nombre: 'Lo que cuesta cambiarle el nombre a una crew', crew_precio_logo: 'Lo que cuesta cambiarle el logo a una crew',

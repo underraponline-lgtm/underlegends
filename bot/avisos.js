@@ -115,6 +115,8 @@ import * as AN from './anotado.js';
 import * as MA from './mods_accion.js';
 // ⏰ «¿A qué hora empieza?», al organizador, cuando su anuncio sale sin hora (26/12/2026). Ver bot/hora.js
 import * as HR from './hora.js';
+// 📅 los eventos programados que crea cada servidor en su Discord (26/12/2026): bot/programados.js
+import * as PR from './programados.js';
 // 🧠 la IA de ULAYA (22/12/2026): los topes, el freno, el contexto y lo que no supo. Ver bot/ulaya_ia.js
 import * as UL from './ulaya_ia.js';
 import * as AH from './ahora.js';
@@ -255,7 +257,7 @@ export const PATRON_VIGIA = /evento|competenc|torneo/i;
 // 13: «anuncios» adentro de una categoría de torneos (FVS, 12/10/2026). Ver `descubrir()`
 // 14: «central» también es el chat general (FVS y FFS, 12/10/2026). Ver `chatGeneralDe()`
 // 15: «conversacion» es el de DRA, y el de un equipo no (26/12/2026). Ver `chatGeneralDe()`
-const CANALES_V = 15;
+const CANALES_V = 16;
 
 //: 🔑 LOS CANALES DE VEREDICTOS. Dlx, 28/09/2026: *«tienes que estar
 //: pendiente de todos los canales de eventos cuando hay un evento en vivo…
@@ -2683,7 +2685,7 @@ export function mensajeRedCancelado(c, por) {
   const lineas = [`**${c.svn || c.sv}** · ${c.sv}`];
   if (seg) lineas.push(`~~Era <t:${seg}:t>~~`);
   lineas.push(por === 'editado' ? 'El servidor lo marcó como cancelado.'
-    : por === 'mensaje' ? 'El organizador avisó que se cancela.' : 'El servidor borró el anuncio: el evento no se hace.');
+    : por === 'mensaje' ? 'El organizador avisó que se cancela.' : por === 'evento' ? 'El servidor borró el evento de su Discord: no se hace.' : 'El servidor borró el anuncio: el evento no se hace.');
   return {
     allowed_mentions: { parse: [] },
     embeds: [Object.assign({
@@ -7142,7 +7144,7 @@ export function ajusteValido(cual, valor) {
     }
     return out;
   }
-  if (cual === 'eventos_discord' || cual === HR.AJUSTE) {
+  if (cual === 'eventos_discord' || cual === HR.AJUSTE || cual === PR.AJUSTE) {
     if (valor === null) return null;
     if (!valor || typeof valor !== 'object') return undefined;
     const out = {};
@@ -7400,6 +7402,8 @@ const AN_H = { empujar: (...x) => empujar(...x), claveTurno, claveDeNombre: (...
 export const HR_H = { DC, UA, GRACIA, ANTES, RECORDAR_SI_FALTA, EV_DC_DURA, get CANAL_RED() { return CANAL_RED; }, clavesEvento, momentoMs,
   horaDeAnuncio: (...x) => horaDeAnuncio(...x), mensajeRed: (...x) => mensajeRed(...x), zona: (cc) => ZONA_BANDERA[String(cc || '').toUpperCase()] || '',
   pais: (t) => { const b = BANDERA_RE.exec(String(t || '')); return b ? String.fromCharCode(b[1].codePointAt(0) - 0x1F1E6 + 65, b[2].codePointAt(0) - 0x1F1E6 + 65) : paisEscrito(t) || ''; } };
+//: 📅 y lo de acá que usa bot/programados.js, que le pasa lo mismo a hora.js
+export const PR_H = Object.assign(Object.create(HR_H), { titulo: (l) => titulo(l) });
 /** La hora de un anuncio contada desde `base` (su publicación o su edición), o null: ver `horaEditada()` de bot/anotado.js */
 export function horaDeAnuncio(m, base) {
   const a = parsearAnuncio(m);
@@ -11470,6 +11474,7 @@ export class Avisos {
       // ⏰ A QUIÉN SE LE AVISÓ 15 MINUTOS ANTES Y 🛠️ LO QUE HIZO MODS (22/12/2026). Ver bot/anotado.js y bot/mods_accion.js
       AN.tablas(this.sql);
       HR.tablas(this.sql);
+      PR.tablas(this.sql);
       MA.tablas(this.sql);
       UL.tablas(this.sql);
       // 🎧 «AHORA MISMO» (28/11/2026): una fila por socio con llamadas públicas, sin nada de nadie. Ver bot/ahora.js
@@ -13532,6 +13537,8 @@ export class Avisos {
     // 🧭 los canales que cada servidor eligió en su /setup (19/11/2026): `{guild: {an, in, ve, ge}}`
     let setupC = {};
     try { setupC = this.setupCanales(); } catch (e) { setupC = {}; }
+    // 📅 los servidores de la Liga con su Discord, para sus eventos programados (bot/programados.js). Sin los Tier 4
+    const guilds = (servidores || []).filter((s) => s.guild && rec.indexOf(s.sv) < 0).map((s) => ({ sv: s.sv, svn: s.nombre || s.sv, g: String(s.guild) }));
     for (const s of servidores || []) {
       if (!s.guild) continue;
       const r = await fetch(`${DC}/guilds/${s.guild}/channels`, {
@@ -13589,7 +13596,7 @@ export class Avisos {
             : { id: c.id, nombre: nom, sv: s.sv, g: s.guild });
       }
     }
-    const canales = { t: ahora, v: CANALES_V, yo, lista, veredictos: ver, inscripciones: insc, generales,
+    const canales = { t: ahora, v: CANALES_V, yo, lista, veredictos: ver, inscripciones: insc, generales, guilds,
       sin_acceso: sinAcceso, firma, ...(callados.an.length || callados.in.length ? { callados } : {}) };
     // ⚠️ UNA BUSQUEDA QUE NO ENCONTRO NADA NO PISA A UNA QUE SÍ. Si Discord
     // contestó mal a todo, quedarse sin canales es dejar de avisar callado.
@@ -13826,6 +13833,8 @@ export class Avisos {
       } catch (e) {
         this.guardar('cancelados', { t: ahora, error: String(e).slice(0, 160) });
       }
+      // 📅 y los eventos programados que creó cada servidor. Antes que la hora: si ya la puso ahí, no se le pregunta
+      try { nuevos += await PR.vuelta(this, PR_H, ahora); } catch (e) { this.guardar('programados_error', { t: ahora, error: String(e).slice(0, 160) }); }
       // ⏰ y la hora que le falta a un anuncio, a su organizador. Nunca frena al vigía: ver bot/hora.js
       try { await HR.vuelta(this, HR_H, ahora); } catch (e) { this.guardar('hora_error', { t: ahora, error: String(e).slice(0, 160) }); }
       // 📅 y los eventos de Discord: crearlos, ponerlos en vivo, terminarlos. Nunca frena al vigía: ver `eventosDiscord()`
@@ -13892,6 +13901,7 @@ export class Avisos {
       this.inscCopiasLimpiar(ahora);
       AN.limpiar(this, ahora);
       HR.limpiar(this, ahora);
+      PR.limpiar(this, ahora);
       MA.limpiar(this, ahora);
       UL.limpiar(this, ahora);
       this.sql.exec('DELETE FROM posts WHERE creado < ?', ahora - 7 * 24 * HORA);
@@ -16328,11 +16338,13 @@ export class Avisos {
       if (c.ini == null && ahora > (f.creado || 0) + EDAD_SIN_HORA + 30 * MIN) continue;
       if (this.sql.exec('SELECT 1 FROM cancelados WHERE id = ?', f.id).toArray().length) continue;
       const p = /\/channels\/\d+\/(\d+)\/(\d+)/.exec(c.url);
-      if (!p) continue;
+      if (!p && !c.dc) continue;
       // 📢 o el organizador lo dijo en un mensaje aparte (`anotarEstado()`): sin preguntarle nada a Discord
       let por = this.sql.exec("SELECT 1 FROM estados WHERE evento = ? AND tipo = 'cancelado'", f.id).toArray().length
         ? 'mensaje' : '';
-      if (!por) {
+      // 📅 el que salió de un evento programado de Discord: lo borraron de ahí (bot/programados.js ya lo miró)
+      if (!por && !p && PR.borrado(this, c.url)) por = 'evento';
+      if (!por && p) {
         if (pedidos >= CANCELA_TOPE) continue;
         pedidos++;
         let estado = 0, m = null;
@@ -16499,6 +16511,19 @@ export class Avisos {
       }
       return descartar();
     }
+    // 📅 el servidor ya había creado el evento en su Discord y con eso ya se avisó (bot/programados.js): es el mismo. Desde
+    // acá el enlace lleva al anuncio, y si lo borran o le cambian la hora se sigue por él
+    const deDc = c.id === CANAL_RED ? '' : PR.yaSalio(this, c.sv, a.nombre, ini, m, PR_H, ahora);
+    if (deDc) {
+      this.sql.exec('INSERT OR REPLACE INTO repetidos (id, de, canal, t) VALUES (?, ?, ?, ?)', m.id, deDc, c.id, ahora);
+      for (const id of [deDc, deDc + ':antes']) {
+        const f = this.sql.exec('SELECT cuerpo FROM avisos WHERE id = ?', id).toArray()[0];
+        if (f) this.sql.exec('UPDATE avisos SET cuerpo = ? WHERE id = ?', JSON.stringify(Object.assign(JSON.parse(f.cuerpo), {
+          url: `https://discord.com/channels/${c.g}/${c.id}/${m.id}`, mod: a.modalidad.slice(0, 60), cup: a.cupos.slice(0, 40),
+          pre: a.premios.slice(0, 60) })), id);
+      }
+      return descartar();
+    }
     this.sql.exec('INSERT OR REPLACE INTO claves (clave, id, t) VALUES (?, ?, ?)',
       clave, m.id, ahora);
     const cuerpo = {
@@ -16509,7 +16534,15 @@ export class Avisos {
       // el anuncio ya decía «cancelado» al avisarlo: esa palabra no lo cancela (ver `cancelado()`)
       cx: CANCELADO.test(String(m.content || '')) ? 1 : undefined,
     };
-    const hasta = ini != null ? ini + GRACIA : publicado + EDAD_SIN_HORA;
+    return this.anunciar(m, c, a, ini, cuerpo, ahora);
+  }
+
+  /**
+   * Un evento nuevo, a todos lados: la campana, el grabador, `eventos-hoy`, quien sigue a su organizador o al servidor, y el
+   * recordatorio. Lo llaman `anotar()` con un anuncio y bot/programados.js con un evento programado de Discord (`cuerpo.dc`).
+   */
+  anunciar(m, c, a, ini, cuerpo, ahora) {
+    const hasta = ini != null ? ini + GRACIA : Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z') + EDAD_SIN_HORA;
     this.sql.exec('INSERT OR IGNORE INTO avisos (id, sv, cuerpo, desde, hasta, creado) ' +
       'VALUES (?, ?, ?, ?, ?, ?)', m.id, c.sv, JSON.stringify(cuerpo), ahora, hasta, ahora);
     // 🎙️📣 y quién lo anunció, para el grabador (`anunciadosCiclo()`)
@@ -16521,7 +16554,7 @@ export class Avisos {
     } catch (e) { /* sin autor: el grabador entra como antes */ }
     // 📅 y a la cola de los eventos de Discord, si ese servidor lo tiene prendido (`eventosDiscord()`)
     try {
-      if (ini != null && c.g && (this.ajustes().eventos_discord || {})[c.sv] === true) {
+      if (ini != null && c.g && !cuerpo.dc && (this.ajustes().eventos_discord || {})[c.sv] === true) {
         this.sql.exec('INSERT OR IGNORE INTO ev_discord (id, sv, g, nombre, url, ini, fin, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
           m.id, c.sv, String(c.g), a.nombre.slice(0, 100), cuerpo.url, ini, ini + EV_DC_DURA, ahora);
       }
@@ -16615,6 +16648,8 @@ export class Avisos {
     // 3 · los nuevos (lo que ya empezó o está por empezar no se crea: Discord pide una hora futura)
     for (const f of this.sql.exec('SELECT * FROM ev_discord WHERE estado = 0 ORDER BY ini').toArray()) {
       if (on[f.sv] !== true) { this.sql.exec('DELETE FROM ev_discord WHERE id = ?', f.id); continue; }
+      // 📅 ese servidor ya creó el suyo para este evento: dos iguales, no (bot/programados.js)
+      if (PR.yaTiene(this, f.sv, f.nombre, f.ini)) { fin(f, 8, ''); continue; }
       if (f.ini < ahora + 2 * MIN) { fin(f, 8, ''); continue; }
       if (pedidos >= EV_DC_POR_VUELTA) return;
       pedidos++;
@@ -18036,9 +18071,11 @@ export class Avisos {
       'ORDER BY ini', Date.now() - 30 * DIA_MS).toArray(),
       // ⏰ las horas que contestaron los organizadores (bot/hora.js): `bot/anuncios.py` se las pone al anuncio sin hora
       horas: HR.horasCiclo(this),
+      // 📅 los eventos programados de cada servidor que no tienen un anuncio en un canal (bot/programados.js)
+      programados: PR.paraCiclo(this),
       // 📏 cuántos avisos salieron de verdad (26/12/2026): los de 15 minutos por día, y la última pregunta de la hora. Sólo
       // cuentas, nadie con nombre: sin esto no había cómo saber si un aviso salió en un evento real
-      cuentas: { anotado: this.leer('anotado') || null, hora: this.leer('hora_ped_n') || null } };
+      cuentas: { anotado: this.leer('anotado') || null, hora: this.leer('hora_ped_n') || null, programados: PR.cuentas(this) } };
   }
 
   // ── 🎬 TUS BATALLAS EN VIDEO ──────────────────────────────────────────
@@ -18239,6 +18276,7 @@ export class Avisos {
     // 🎁 y su prueba del Pase Premium (28/11/2026)
     try { PRG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     // 🚀 los videos que lanzó a las redes quedan, sin quién
+    try { PR.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { LZ.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🚪 y lo del recibidor (28/11/2026): sus preguntas, sus saludos y a quién recibió (ver `olvidar()` en bot/recibidor.js)
     try { RC.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }

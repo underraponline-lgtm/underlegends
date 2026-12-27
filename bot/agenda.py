@@ -14,6 +14,11 @@ con la hora como la marca de Discord (`<t:…:F>`), que `cuando.momento()` lee e
 jugar», el premio por anunciar con tiempo (`multiplicadores.con_tiempo()`) y el cruce con su llave (`llaves_web.cruzar()`)
 lo tratan igual que a un anuncio, sin una regla nueva en cada uno.
 
+📅 Y DESDE EL 26/12/2026, LOS EVENTOS PROGRAMADOS DE CADA DISCORD (Dlx: «dale hazlo»): Cypherhood creó ahí su batalla de
+Navidad y no la publicó en ningún canal. Los lee el vigía (`bot/programados.js`), viajan en la misma respuesta
+(`programados`) y son un anuncio más, salvo los duelos («KYSS vs SIETEPO»): no hay a qué anotarse ni llave que cruzar, así
+que van sólo al calendario (`duelos()`).
+
 ⚠️ Y EL ANUNCIO DE VERDAD GANA: si el servidor después lo anuncia en su canal —el mismo servidor, a ±3 horas, con una
 palabra propia del nombre en común—, lo agendado no se duplica.
 """
@@ -60,7 +65,9 @@ def _ini(x):
 
 def como_anuncios(anuncios=None, agenda=None):
     """Lo agendado, como anuncios (`datos/anuncios.json`), sin lo que ya anunció el servidor de verdad."""
-    agenda = (leer().get('agenda') or []) if agenda is None else agenda
+    if agenda is None:
+        _d = leer()
+        agenda = (_d.get('agenda') or []) + [p for p in _d.get('programados') or [] if not p.get('duelo')]
     reales = []
     for x in anuncios or []:
         if x.get('agenda'):
@@ -77,16 +84,41 @@ def como_anuncios(anuncios=None, agenda=None):
     for a in agenda:
         if a.get('sv') in rec4:
             continue
+        # 📅 el del Discord del servidor (`ev`) y el de /agendar pueden ser el mismo: queda el primero
+        if a.get('ev') and any(x.get('sv') == a['sv'] and x is not a and not x.get('ev') and abs(x['ini'] - a['ini']) <= MISMO_H * 3600000
+                               and _palabras(x['nombre']) & _palabras(a['nombre']) for x in agenda):
+            continue
         ini = dt.datetime.fromtimestamp(a['ini'] / 1000, dt.timezone.utc).replace(tzinfo=None)
         pa, na = _palabras(a['nombre']), a['nombre'].strip().lower()
         if any(sv == a['sv'] and abs((t - ini).total_seconds()) <= MISMO_H * 3600 and (n == na or (pa & p))
                for sv, t, p, n in reales):
             continue
-        out.append({'nombre': a['nombre'], 'servidor': a['sv'], 'canal': '', 'msg_id': 'ag-%s' % a['id'],
+        out.append({'nombre': a['nombre'], 'servidor': a['sv'], 'canal': '', 'msg_id': str(a['id']) if a.get('ev') else 'ag-%s' % a['id'],
                     'cuando': _iso(a['t']), 'guild_id': a.get('g') or '', 'canal_id': '', 'organizador': '',
                     'horario': '<t:%d:F>' % (a['ini'] // 1000), 'modalidad': a.get('formato') or '', 'fecha': '',
                     'premios': '', 'rango': '', 'cupos_texto': '', 'agenda': True})
+        if a.get('ev'):
+            out[-1]['enlace'] = enlace(a)
     return out
+
+
+def enlace(a):
+    """El enlace a un evento programado de Discord."""
+    return 'https://discord.com/events/%s/%s' % (a.get('g'), a.get('ev'))
+
+
+def duelos(ahora_ms=None, programados=None):
+    """⚔️ Los duelos por venir que cada servidor programó en su Discord: `[{nombre, sv, ini, link}]`, para el calendario. El
+    que ya pasó sale solo: no deja una llave que mostrar."""
+    ahora_ms = dt.datetime.now(dt.timezone.utc).timestamp() * 1000 if ahora_ms is None else ahora_ms
+    programados = (leer().get('programados') or []) if programados is None else programados
+    try:
+        import tiers as TI
+        rec4 = TI.reconocidos()
+    except Exception:                                    # noqa: BLE001
+        rec4 = set()
+    return [{'nombre': p['nombre'], 'sv': p['sv'], 'ini': _iso(p['ini']), 'link': enlace(p)} for p in programados
+            if p.get('duelo') and p['ini'] > ahora_ms and p['sv'] not in rec4]
 
 
 def con_hora_dicha(anuncios, horas, previos=None):
@@ -135,22 +167,28 @@ def correr(aplicar=False):
     if not tok:
         print('   ⚠️ sin DISCORD_TOKEN: no traigo la agenda')
         return 0
-    ag = traer(tok).get('agenda')
+    todo = traer(tok)
+    ag = todo.get('agenda')
     if ag is None:
         print('   ⚠️ la agenda no contestó')
         return 0
     # sin quién lo agendó: el repo es público
     ag = [{k2: v for k2, v in a.items() if k2 != 'quien'} for a in ag]
+    # sin contestar (un Worker de antes) quedan los que ya estaban
+    pr = todo.get('programados')
+    pr = (leer().get('programados') or []) if pr is None else pr
     ahora = dt.datetime.now(dt.timezone.utc).timestamp() * 1000
-    print('   📅 %d agendado(s), %d por venir' % (len(ag), sum(1 for a in ag if a['ini'] > ahora)))
-    for a in ag:
+    print('   📅 %d agendado(s) y %d evento(s) de su Discord, %d por venir'
+          % (len(ag), len(pr), sum(1 for a in ag + pr if a['ini'] > ahora)))
+    for a in ag + pr:
         if a['ini'] > ahora:
             print('      %-5s %-30s %s' % (a['sv'], a['nombre'][:30], _iso(a['ini'])))
     if aplicar:
         with io.open(SALIDA, 'w', encoding='utf-8', newline='\n') as f:
             json.dump({'_leeme': 'Lo agendado con /agendar (bot/agenda.py): cada evento con su hora en ms UTC (`ini`) y '
-                                 'cuándo se agendó (`t`). Se vuelve un anuncio más con `como_anuncios()`.',
-                       'agenda': ag}, f, ensure_ascii=False, indent=1)
+                                 'cuándo se agendó (`t`). Se vuelve un anuncio más con `como_anuncios()`. `programados`: los eventos que '
+                                 'cada servidor creó en su Discord (bot/programados.js).',
+                       'agenda': ag, 'programados': pr}, f, ensure_ascii=False, indent=1)
             f.write('\n')
     return 0
 
@@ -174,6 +212,17 @@ def _self_check():
     real = [{'nombre': 'COPA SERPIENTE 3 🐍', 'servidor': 'SR', 'cuando': '2026-10-17T20:00:00', 'horario': '<t:%d:F>' % (ini // 1000 + 3600)}]
     an2 = como_anuncios(real, ag)
     ok([x['nombre'] for x in an2] == ['La Previa'], 'si el servidor lo anuncia de verdad, lo agendado no se duplica')
+    # 📅 los eventos programados del Discord de cada servidor (bot/programados.js)
+    pr = [{'id': '901', 'ev': '801', 'sv': 'CH', 'g': '9', 'nombre': 'NAVIDAD FREESTYLE RAP BATTLE 2026', 'ini': ini, 'duelo': 0, 't': t0},
+          {'id': '902', 'ev': '802', 'sv': 'SR', 'g': '1', 'nombre': 'COPA SERPIENTE 3', 'ini': ini + 600000, 'duelo': 0, 't': t0},
+          {'id': '903', 'ev': '803', 'sv': 'SR', 'g': '1', 'nombre': 'KYSS vs SIETEPO', 'ini': ini, 'duelo': 1, 't': t0}]
+    an3 = como_anuncios([], ag + pr[:2])
+    ok([(x['nombre'], x['msg_id'], x.get('enlace')) for x in an3[2:]] == [('NAVIDAD FREESTYLE RAP BATTLE 2026', '901', 'https://discord.com/events/9/801')],
+       'el evento programado es un anuncio, con su enlace; si ya estaba con /agendar, no se duplica', str(an3))
+    ok(como_anuncios([{'nombre': 'La Navidad Freestyle', 'servidor': 'CH', 'cuando': '2026-10-17T20:00:00', 'horario': '<t:%d:F>' % (ini // 1000)}], pr[:1]) == [],
+       'y si el servidor lo anuncia en un canal, tampoco')
+    ok([d['nombre'] for d in duelos(ini - 1, pr)] == ['KYSS vs SIETEPO'] and duelos(ini + 1, pr) == [],
+       'un duelo va aparte, sólo mientras no pasó')
     otro = [{'nombre': 'COPA SERPIENTE 3', 'servidor': 'FFA', 'cuando': '2026-10-17T20:00:00', 'horario': '<t:%d:F>' % (ini // 1000)}]
     ok(len(como_anuncios(otro, ag)) == 2, 'el mismo nombre en otro servidor es otro evento')
     import multiplicadores as MU

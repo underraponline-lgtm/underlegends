@@ -183,7 +183,7 @@ export const ERRORES = {
 /**
  * 🔴 LA HORA, EN LOS MISMOS LUGARES DONDE `anotar()` DEJA LA DEL ANUNCIO. Vale también para corregirla. Sólo escribe en la
  * base; lo que ya salió en Discord (la pregunta, la tarjeta de eventos-hoy, el evento) queda en `falta` y lo edita `vuelta()`.
- * `d`: `{quien, por}` con `por` = boton · anuncio · mensaje · hilo.
+ * `d`: `{quien, por}` con `por` = boton · anuncio · mensaje · hilo · dc (el evento programado que creó ese servidor).
  */
 export function ponerHora(o, ev, ini, d, H, ahora = Date.now()) {
   ini = Math.round(ini / 1000) * 1000;
@@ -205,7 +205,8 @@ export function ponerHora(o, ev, ini, d, H, ahora = Date.now()) {
     // 📢 «se atrasa» dicho antes de contestar: la hora nueva es ésta
     o.sql.exec("UPDATE estados SET nueva = ?, mas = 0 WHERE evento = ? AND tipo = 'atrasado'", ini, ev);
     // 📅 el evento de Discord: el que falta crear, con esta hora; el creado, a mover; el que no se creó por tarde, de nuevo
-    if ((o.ajustes().eventos_discord || {})[f.sv] === true) {
+    // (si la hora salió del evento que ellos crearon, ya hay uno)
+    if (d.por !== 'dc' && (o.ajustes().eventos_discord || {})[f.sv] === true) {
       const e = una(o, 'SELECT estado FROM ev_discord WHERE id = ?', ev);
       if (!e) {
         o.sql.exec('INSERT OR IGNORE INTO ev_discord (id, sv, g, nombre, url, ini, fin, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
@@ -278,9 +279,9 @@ export const pregunta = (f) => armar(f, V.COLOR.mag, ['### ⏰ ¿A qué hora emp
 
 /** La misma, contestada: con la hora como la ve cada uno, y el menú por si cambia */
 export function contestada(f) {
-  const s = seg(f.ini), solo = f.por === 'anuncio' || f.por === 'mensaje' || f.por === 'hilo';
+  const s = seg(f.ini), solo = f.por === 'anuncio' || f.por === 'mensaje' || f.por === 'hilo' || f.por === 'dc';
   const l = [`### ✅ Empieza a las <t:${s}:t> · <t:${s}:R>`, `**${esc(f.nombre || 'Tu evento')}** · ${esc(f.sv)}`];
-  if (solo) l.push(f.por === 'anuncio' ? 'La leí en tu anuncio.' : 'La leí en tu mensaje.');
+  if (solo) l.push(f.por === 'anuncio' ? 'La leí en tu anuncio.' : f.por === 'dc' ? 'La leí en el evento que crearon en Discord.' : 'La leí en tu mensaje.');
   else if (f.quien && f.quien !== f.autor) l.push('La puso <@' + f.quien + '>.');
   l.push('-# ¿Cambió? Elígela de nuevo.');
   return armar(f, V.COLOR.verde, l, [menu(f, 'Cambiar la hora'), ver(f)]);

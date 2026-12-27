@@ -475,7 +475,7 @@ def armar():
     _link = lambda x: ('https://discord.com/channels/%s/%s/%s'
                        % (x['guild_id'], x['canal_id'], x['msg_id'])
                        if x.get('guild_id') and x.get('canal_id') and x.get('msg_id')
-                       else '')
+                       else x.get('enlace') or '')       # 📅 el evento programado de su Discord (bot/agenda.py)
     # 🔑 «INSCRIBITE YA» (Dlx, 03/10/2026: «que sea el link de invitación al canal… el de inscripciones mejor… porque
     # la gente no puede entrar de esa forma», y en la página también: «2. A»). La invitación al canal donde se anota
     # ESE evento: la del mismo canal del anuncio, la del canal de inscripciones de su misma categoría, o la primera del
@@ -547,10 +547,7 @@ def armar():
         # ⚠️ VA VACIO SI FALTA ALGUNO, y la vista no dibuja el enlace.
         # Un `href` a medias lleva a una página de error de Discord, que
         # es peor que no ofrecerlo. *Sin dato no hay pieza.*
-        'link': ('https://discord.com/channels/%s/%s/%s'
-                 % (x['guild_id'], x['canal_id'], x['msg_id'])
-                 if x.get('guild_id') and x.get('canal_id') and x.get('msg_id')
-                 else ''),
+        'link': _link(x),
         'modalidad': x.get('modalidad') or '',
         'premios': (x.get('premios') or '')[:60],
         # quién organiza: la página marca el evento de la Copa de la Liga
@@ -613,10 +610,7 @@ def armar():
             'rango': _rango_ev(x.get('rango'), x.get('servidor')),
             'cuando': _ini(x),
             'modalidad': x.get('modalidad') or '',
-            'link': ('https://discord.com/channels/%s/%s/%s'
-                     % (x['guild_id'], x['canal_id'], x['msg_id'])
-                     if x.get('guild_id') and x.get('canal_id')
-                     and x.get('msg_id') else ''),
+            'link': _link(x),
         })
         if len(pas) >= 6:
             break
@@ -675,6 +669,13 @@ def armar():
         llaves = {n: _con_nota(dict(r, rondas=_LW.enlazar(r.get('rondas') or []))) for n, r in llaves.items()}
         _info = {}
         calendario = _calendario(ann, regs, llaves, _LW, CU, _ahora, _info)
+        # ⚔️ y los duelos que un servidor programó en su Discord (26/12/2026): sólo acá, no se cruzan con ninguna llave
+        try:
+            calendario = sorted(calendario + [
+                {'t': d['ini'] + 'Z', 'n': d['nombre'], 'sv': d['sv'], 'link': d['link'], 'll': 0, 'jugado': 0, 'fut': 1, 'sh': 0,
+                 'mod': 'Duelo'} for d in _AG.duelos()], key=lambda i: i['t'])
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ sin los duelos programados: %s' % str(e)[:80])
         # 🎭 los eventos de estilo que marcó Dlx en el Dashboard (17/11/2026): `je` en cada evento marcado y, resuelto a
         # número, `datos/eventos_estilo.json` para los niveles (`bot/juegos.py`). Nunca frena la web
         # 🎟️ y los Pases que regala cada Tier 1 (`bot/pases_t1.py`, 20/11/2026): los mismos ajustes, una sola lectura
@@ -2784,7 +2785,7 @@ def _calendario(ann, regs, llaves, LW, CU, ahora, info=None):
     link = lambda x: ('https://discord.com/channels/%s/%s/%s'
                       % (x['guild_id'], x['canal_id'], x['msg_id'])
                       if x.get('guild_id') and x.get('canal_id') and x.get('msg_id')
-                      else '')
+                      else x.get('enlace') or '')
     items = []
     for x in ann:
         pub = str(x.get('cuando') or '')[:19]

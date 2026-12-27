@@ -342,6 +342,8 @@ jobs:
           node bot/anotado_prueba.mjs
           # ⏰ «¿A qué hora empieza?» (26/12/2026): una pregunta por anuncio, quién contesta, y que la hora entre donde va la leída
           node bot/hora_prueba.mjs
+          # 📅 los eventos programados del Discord de cada servidor (26/12/2026): cuál es el de un anuncio, cuál suena solo y cuál no
+          node bot/programados_prueba.mjs
           # 🔇📷💬⏸ Mods: silenciar, quitar una foto o una frase y pausar el aviso de un evento, con su deshacer
           node bot/mods_accion_prueba.mjs
           # 🧠 la IA de ULAYA (22/12/2026), simulada: sólo la Liga, nada inventado, los topes y el freno a quien trolea
