@@ -8,7 +8,7 @@ import { usarCss } from '../css.js';
 import CSS from './probando.css?inline';
 
 const W = typeof window !== 'undefined' ? window : {};
-const ERROR = { tope: 'Ya mandaste varios hoy. Mañana puedes seguir, o cuéntalo a quien te invitó.', nueva: 'Tu cuenta es muy nueva para mandar reportes.',
+const ERROR = { tope: 'Ya mandaste varios hoy. Mañana puedes seguir, o cuéntalo a quien te invitó.', no: 'Tu cuenta ya no está en la prueba. Cuéntaselo a quien te invitó.',
   texto: 'Escribe qué pasó. Con dos palabras alcanza.', red: 'Sin conexión. Lo que escribiste sigue aquí: toca de nuevo.' };
 
 /** A la página de hoy, en esta pestaña. Se vuelve con «Probar la nueva» o abriendo otra pestaña */
