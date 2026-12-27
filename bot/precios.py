@@ -81,6 +81,8 @@ MINIMO, PASO = 500, 100
 TOPE_CABEZA = 20000
 #: cuánto se espera después del fin de la semana para devolver lo que nadie cazó
 GRACIA_H = 12
+#: cuántos días de precios manda el objeto (`VOTOS_DIAS` en bot/avisos.js). Los de antes salen del archivo: `de_antes()`
+VENTANA_DIAS = 30
 #: hasta cuántos días atrás se leen los precios (lo más viejo ya quedó resuelto)
 DIAS = 30
 #: 🔥 EL PRECIO QUE PONE LA RACHA (Dlx, 06/12/2026: «eso de precio de cabeza en la tienda, que digamos los que tengan más
@@ -228,6 +230,27 @@ def resolver(precios, evs, ahora=None):
         if x['e'] == 'activo' and ahora > fin + dt.timedelta(hours=GRACIA_H):
             x['e'] = 'devuelto'
         out.append(x)
+    return out
+
+
+def de_antes(previo, precios, ahora):
+    """Los precios que el objeto ya no manda (`/avisos/precios` da los de los últimos `VENTANA_DIAS` días) y ya estaban en
+    el archivo: `[{id, cabeza, monto, t, fin}]`, como los del objeto, para volver a resolverlos.
+
+    🔴 SIN ESTO, LO COBRADO SE IBA DE LA TEMPORADA A LOS 30 DÍAS, porque `suma()` se arma entera en cada corrida. Con la
+    temporada cerrada, el ranking congelado se seguía moviendo hasta febrero. Uno de adentro de la ventana que falta es que
+    lo sacaron: ése no vuelve. Y sólo desde el arranque de la temporada: lo de la anterior no se arrastra."""
+    from comun import temporada as T
+    hay = {int(p['id']) for p in precios if str(p.get('id') or '').isdigit()}
+    borde, desde = ahora - dt.timedelta(days=VENTANA_DIAS), T.FECHAS[T.ACTUAL][0]
+    out = []
+    for x in previo or []:
+        try:
+            t = _de_iso(x['t'])
+            if int(x['id']) not in hay and t <= borde and str(x['t'])[:10] >= desde:
+                out.append({'id': int(x['id']), 'cabeza': x['cabeza'], 'monto': x['monto'], 't': _ms(t), 'fin': _ms(_de_iso(x['fin']))})
+        except (KeyError, TypeError, ValueError):
+            continue
     return out
 
 
@@ -476,7 +499,9 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
         print('   ⚠️ no pude leer los precios: queda lo de la corrida anterior')
         return None
     pool, evs, _R = datos or MW.cargar_todo()
-    res = resolver(precios, evs, ahora)
+    # los que cumplieron los 30 días siguen contando en la Temporada; al objeto van sólo los que él mandó
+    viejos = de_antes(leer().get('precios'), precios, ahora)
+    res = resolver(viejos + precios, evs, ahora)
     a = _arranque()
     try:
         with io.open(ESTADO_RACHAS, encoding='utf-8') as f:
@@ -537,7 +562,8 @@ def correr(ahora=None, aplicar=False, precios=None, datos=None):
         except Exception as e:                           # noqa: BLE001
             print('   ⚠️ quién cumplió misiones no viaja esta vez: %s' % str(e)[:80])
             mis = None
-        _subir(para_objeto(res, dids, MW.leer(), jugo, RA.config(o, MU.temporada_actual(ahora)),
+        idos = {x['id'] for x in viejos}
+        _subir(para_objeto([x for x in res if x['id'] not in idos], dids, MW.leer(), jugo, RA.config(o, MU.temporada_actual(ahora)),
                            DV.tienda(DV.leer(), dids), DB.tienda(DB._leer()), wr, mes, comp, evg, rch, mis),
                CLAVE_RES, 'lo cazado, lo devuelto, el MW, los días jugados, las divisiones, los debuts y el Writing')
     return out
@@ -659,6 +685,14 @@ def _self_check():
     _caz = lambda t: [{'e': 'cazado', 'ev': {'t': t}, 'por': [['Dan', 3000]]}]  # noqa: E731
     ok(suma(_caz('2027-01-04T04:59:59Z')) == {'Dan': 3000} and suma(_caz('2027-01-04T05:00:00Z')) == {},
        '🏁 lo cazado el 03/01 a las 23:59 ET suma a la Temporada, y lo del 04/01 a las 00:00 ya no')
+    # 🔴 lo cobrado no se va de la Temporada cuando el objeto deja de mandarlo (a los 30 días)
+    _prev = [x for x in resolver(precios, evs, h(10))] + [{'id': 90, 'cabeza': 'Ana', 'monto': 9000, 't': '2026-09-01T00:00:00Z',
+                                                           'fin': '2026-09-02T00:00:00Z', 'e': 'cazado'}]
+    _hoy = h(24 * 31)
+    _vj = de_antes(_prev, [P(5, 'Hal', 500, h(1))], _hoy)
+    ok(sorted(x['id'] for x in _vj) == [1, 2, 3, 4] and de_antes(_prev, [], h(24 * 29)) == [_vj[3]]
+       and suma(resolver(_vj, evs, _hoy)) == {'Dan': 3000, 'Fer': 500, 'Gus': 500},
+       'a los 31 días, lo cobrado sigue sumando; uno reciente que falta es que lo sacaron, y lo de antes de la temporada no vuelve')
     po = para_objeto(list(res.values()), {'Dan': '111111111111111111', 'Fer': '222222222222222222'})
     ok(po['r']['1'] == {'e': 'cazado', 't': _ms(h(5)), 'por': [['111111111111111111', 3000]]}
        and po['r']['2']['por'] == [['222222222222222222', 500]] and po['r']['4'] == {'e': 'devuelto', 'por': []}
