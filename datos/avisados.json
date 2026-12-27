@@ -86573,5 +86573,150 @@
    ]
   ],
   "v": 2
+ },
+ "848": {
+  "antes": {
+   "ColesCo": [
+    939,
+    923,
+    true
+   ],
+   "DarnBless": [
+    75,
+    92,
+    false
+   ],
+   "Dios": [
+    18,
+    18,
+    false
+   ],
+   "MCO": [
+    4,
+    4,
+    false
+   ],
+   "Under": [
+    339,
+    118,
+    true
+   ],
+   "Vize": [
+    287,
+    788,
+    false
+   ],
+   "alvarz": [
+    257,
+    587,
+    false
+   ],
+   "hvnzo": [
+    153,
+    231,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "ColesCo",
+    "alvarz",
+    "ColesCo"
+   ],
+   [
+    "DarnBless",
+    "Dios",
+    "DarnBless"
+   ],
+   [
+    "MCO",
+    "hvnzo",
+    "MCO"
+   ],
+   [
+    "Under",
+    "Vize",
+    "Under"
+   ],
+   [
+    "DarnBless",
+    "ColesCo",
+    "DarnBless"
+   ],
+   [
+    "MCO",
+    "Under",
+    "MCO"
+   ],
+   [
+    "MCO",
+    "DarnBless",
+    "MCO"
+   ]
+  ],
+  "ev_antes": {
+   "ColesCo": 1,
+   "DarnBless": 50,
+   "Dios": 53,
+   "MCO": 85,
+   "Under": 20,
+   "Vize": 1,
+   "alvarz": 2,
+   "hvnzo": 6
+  },
+  "fecha": "27/12",
+  "noche": true,
+  "nombre": "(sin titulo)",
+  "num": 848,
+  "participantes": 9,
+  "sello": {
+   "MCO": "a3e141e413d5:fa75d2315209"
+  },
+  "sv": "WOF",
+  "t": "2026-12-27T19:20:05Z",
+  "tabla": [
+   [
+    "MCO",
+    "Campeón",
+    7500
+   ],
+   [
+    "DarnBless",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "ColesCo",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Under",
+    "Semifinal",
+    3500
+   ],
+   [
+    "alvarz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Dios",
+    "Cuartos",
+    2000
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vize",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "v": 2
  }
 }

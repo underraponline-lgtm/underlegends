@@ -1088,9 +1088,10 @@
   },
   "ColesCo": {
    "avisado": "2026-12-23",
+   "avisado_cumplido": "2026-12-27",
    "chat": "2026-12-23",
-   "con": null,
-   "cumplido": "",
+   "con": 848,
+   "cumplido": "2026-12-27T18:20:39+00:00",
    "debut": "2026-12-23T20:32:07+00:00",
    "did": "494237451032854549",
    "evento": "(sin titulo)",

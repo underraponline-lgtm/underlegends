@@ -19,8 +19,8 @@
 "temporada"
 ]
 },
-"panchok": {
-"rg": "S",
+"mco": {
+"rg": "A",
 "c": [
 "competitivo",
 "pais",
@@ -28,8 +28,8 @@
 "temporada"
 ]
 },
-"mco": {
-"rg": "A",
+"panchok": {
+"rg": "S",
 "c": [
 "competitivo",
 "pais",
@@ -666,6 +666,15 @@
 "temporada"
 ]
 },
+"darnbless": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "paria": {
 "rg": "D",
 "c": []
@@ -716,15 +725,6 @@
 "rg": "E",
 "c": [
 "competitivo",
-"servidor",
-"temporada"
-]
-},
-"darnbless": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -7761,67 +7761,6 @@
 }
 },
 "noches": {
-"2026-12-13": {
-"tipo": "resnoche",
-"t": "2026-12-14T08:00:00Z",
-"dia": "2026-12-13",
-"eventos": 1,
-"part": 16,
-"campeones": [
-{
-"ev": "VS CUP INTERNACIONAL",
-"sv": "FVS",
-"ll": 790,
-"quien": [
-[
-"Carlosmo",
-"carlosmo"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Carlosmo",
-"k": "carlosmo",
-"pts": 10000,
-"ev": 1
-},
-{
-"n": "Pomberito",
-"k": "pomberito",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Makmah",
-"k": "makmah",
-"pts": 5250,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "KZAONE",
-"k": "",
-"de": 254,
-"a": 198
-},
-{
-"n": "Pomberito",
-"k": "pomberito",
-"de": 358,
-"a": 337
-},
-{
-"n": "Carlosmo",
-"k": "carlosmo",
-"de": 109,
-"a": 97
-}
-],
-"sorpresas": []
-},
 "2026-12-14": {
 "tipo": "resnoche",
 "t": "2026-12-15T08:00:00Z",
@@ -8872,6 +8811,61 @@
 "ev": "ESPECIAL NAVIDEÑO 2026"
 }
 ]
+},
+"2026-12-27": {
+"tipo": "resnoche",
+"t": "2026-12-28T08:00:00Z",
+"dia": "2026-12-27",
+"eventos": 1,
+"part": 9,
+"campeones": [
+{
+"ev": "(sin titulo)",
+"sv": "WOF",
+"ll": 848,
+"quien": [
+[
+"MCO",
+"mco"
+]
+]
+}
+],
+"suman": [
+{
+"n": "MCO",
+"k": "mco",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "DarnBless",
+"k": "darnbless",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "ColesCo",
+"k": "",
+"pts": 3500,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Vize",
+"k": "",
+"de": 287,
+"a": 254
+},
+{
+"n": "alvarz",
+"k": "",
+"de": 257,
+"a": 248
+}
+],
+"sorpresas": []
 }
 },
 "extra": {
@@ -8924,8 +8918,8 @@
 "temporada": [
 "makmah",
 "oasis",
-"panchok",
 "mco",
+"panchok",
 "erian",
 "pichulamc",
 "praiseriza",
@@ -8967,7 +8961,7 @@
 "colesito": 2,
 "agus": 0,
 "mrstillballin": 5,
-"mco": 1,
+"mco": 2,
 "provenza": 2,
 "yinn": 3,
 "miniboy": 0,
@@ -9043,7 +9037,7 @@
 "jult": 0,
 "jeixder": 2,
 "jobaking": 1,
-"dios": 2,
+"dios": 0,
 "presagio": 4,
 "benjixo": 0,
 "mcnadie": 3,
@@ -9055,7 +9049,7 @@
 "19fleivawack": 0,
 "artezzy": 0,
 "vallest": 0,
-"darnbless": 0,
+"darnbless": 1,
 "sultan": 0,
 "trelok": 0,
 "emizor": 0,
