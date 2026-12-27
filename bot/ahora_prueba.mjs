@@ -6,6 +6,7 @@
 //     node bot/ahora_prueba.mjs
 import * as G from '../grabador/ahora.js';
 import * as AH from './ahora.js';
+import { SALAS } from './salas.js';
 
 let fallas = 0, bien = 0;
 const ok = (c, t, extra) => {
@@ -159,6 +160,13 @@ if (!DatabaseSync) {
   ok(!crudo.includes('800000000000000001') && !crudo.includes('Ana') && !crudo.includes('quien'),
     'lo que venga de más (ids o nombres de gente) no se guarda', crudo);
   ok(Object.keys(L.ll[0]).sort().join() === 'c,d,g,m,n,p,sv', 'la página recibe servidor, guild, canal, nombre, personas, micros y desde', JSON.stringify(L.ll[0]));
+
+  // 🎧 las salas 24/7 (27/12/2026): su estilo por el ID del canal, aunque le cambien el nombre, y las cuatro siempre
+  await poner({ [DRA]: [C(SALAS.drill, 5, 2, { n: 'otro nombre', e: 'mentira', beat: 'mentira' }), C(PUB2, 3, 1, { n: 'boombap' })] });
+  L = await leer();
+  ok(L.ll[0].e === 'drill' && !('beat' in L.ll[0]) && !('e' in L.ll[1]), 'una sala 24/7 lleva su estilo; otra llamada no, aunque se llame igual', JSON.stringify(L.ll));
+  ok(L.salas.length === 4 && L.salas.map((x) => x.e).sort().join() === 'boombap,drill,mix,tempo' && L.salas.every((x) => x.g === DRA && Object.keys(x).join() === 'g,c,e'),
+    'y las cuatro salas viajan siempre, con gente o sin ella', JSON.stringify(L.salas));
 
   // lo raro se limpia
   r = await poner({ [GUILD]: [C('abc', 5, 1), C(PUB, 0, 0), C(PUB2, 3, 7, { n: '‮ Sala\n  de\tespera  ', d: AHORA + 3600000 })] });
