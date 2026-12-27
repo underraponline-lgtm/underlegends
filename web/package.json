@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "build:nueva": "vite build --config vite.nueva.config.js",
     "css": "python css_del_prototipo.py"
   },
   "dependencies": {

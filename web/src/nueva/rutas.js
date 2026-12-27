@@ -1,0 +1,67 @@
+// Las rutas de la página nueva: qué páginas ya están, los links viejos que siguen abriendo, y cada página bajo demanda.
+//
+// ⚠️ LA TABLA ES `rutas.json`, y la leen tres: esto, el build (`web/vite.nueva.config.js`, que escribe `nueva/listas.json`
+// con las que de verdad existen) y el primer script de la página (`web/montar.py`), que decide con ella si esta visita abre
+// la página nueva o la de hoy. Una ruta que no está ahí abre la página de hoy, entera.
+// ⚠️ Una página se registra sola al existir su archivo `paginas/<nombre>.jsx`: sin archivo, su ruta sigue siendo de hoy.
+import { lazy } from 'react';
+import TABLA from './rutas.json';
+
+// cada página, en su pedazo. Las partes de una página (`eventos_llave.jsx`) no son páginas: van con la suya
+const ARCHIVOS = import.meta.glob(['./paginas/*.jsx', '!./paginas/*_*.jsx']);
+
+/** `{ nombre: Componente perezoso }` de las páginas que existen */
+export const PAGINAS = {};
+Object.keys(ARCHIVOS).forEach((ruta) => {
+  const m = /\/([a-z0-9]+)\.jsx$/.exec(ruta);
+  if (m) PAGINAS[m[1]] = lazy(ARCHIVOS[ruta]);
+});
+
+/** El primer tramo de la dirección de cada página nueva lista (`''` es el Lobby) */
+export const LISTAS = Object.keys(TABLA.paginas).filter((seg) => PAGINAS[TABLA.paginas[seg]]);
+
+/** Un link viejo, en su dirección de ahora: `['ranking', 'ligas', 'x']` → `['ligas', 'x']`. `null` si no es un alias */
+export function alias(partes) {
+  const A = TABLA.alias;
+  const dos = partes.slice(0, 2).join('/');
+  if (partes.length > 1 && A[dos]) return A[dos].split('/').concat(partes.slice(2));
+  if (A[partes[0]]) return A[partes[0]].split('/').concat(partes.slice(1));
+  return null;
+}
+
+const decod = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+
+/**
+ * La ruta de un `#/…`: `{ pagina, partes, q, nombre, vieja }`.
+ * `pagina`: el primer tramo (`''` en el Lobby); `partes`: los que siguen, decodificados; `q`: lo de después del `?`;
+ * `nombre`: el archivo de `paginas/` que la dibuja, o `''` si esa ruta es de la página de hoy;
+ * `vieja`: la dirección de ahora, si se llegó por un link viejo (para corregir la barra).
+ */
+export function leerRuta(hash) {
+  const h = String(hash || '');
+  if (/^#(access_token|error)=/.test(h)) return { pagina: '', partes: [], q: {}, nombre: PAGINAS.lobby ? 'lobby' : '', vieja: '' };
+  const [camino, busca] = h.replace(/^#\/?/, '').split('?');
+  let partes = camino.split('/').filter((x, i, xs) => x !== '' || (i === 0 && xs.length === 1));
+  if (!partes.length) partes = [''];
+  const a = alias(partes);
+  if (a) partes = a;
+  const q = {};
+  try { new URLSearchParams(busca || '').forEach((v, k) => { q[k] = v; }); } catch (e) { /* sin búsqueda */ }
+  const pagina = partes[0] || '';
+  // la llave que se está armando en vivo (`llave/v:<id>`) la dibuja la página de hoy
+  const deHoy = pagina === 'llave' && /^v(:|%3A)/i.test(partes[1] || '');
+  const nombre = deHoy ? '' : TABLA.paginas[pagina];
+  return {
+    pagina,
+    partes: partes.slice(1).map(decod),
+    q,
+    nombre: nombre && PAGINAS[nombre] ? nombre : '',
+    vieja: a ? '#/' + partes.join('/') + (busca ? '?' + busca : '') : '',
+  };
+}
+
+/** Ir a una página: `ir('eventos')`, `ir('r/abyssus')`, `ir('')` (el Lobby). La dirección cambia como hoy, sin recargar */
+export function ir(destino) {
+  const r = String(destino || '').replace(/^#?\/?/, '');
+  location.hash = '#/' + r;
+}

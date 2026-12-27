@@ -40,6 +40,13 @@ export function pedirRacha() {
     if (mio !== turno) return W.RACHA;
     W.RACHA = d && d.racha && d.nivel ? d : null;
     RACHA_DE = deQuien;
+    // 🚪 si a esta cuenta le toca la página nueva: la marca que lee el primer script de la página (web/montar.py)
+    try {
+      if (d && d.racha && deQuien) {
+        if (d.nueva) localStorage.setItem('lg:nueva', JSON.stringify({ id: deQuien, t: Date.now() }));
+        else localStorage.removeItem('lg:nueva');
+      }
+    } catch (e) { /* sin almacenamiento */ }
     pidiendo = null;
     avisar();
     return W.RACHA;

@@ -1,0 +1,87 @@
+// Lo que comparten las partes del perfil de un rapero (`perfiles_rapero.jsx` y `perfiles_abajo.jsx`): textos, fechas,
+// la cara por nombre, la tarjeta en su caja y la copa de la vitrina. Las clases son las de la maqueta con `pf-` delante.
+import { MESES, capital, diaISO, limpio } from '../../liga.js';
+import { sinB } from '../../perfil_datos.js';
+import { Cara, Tarjeta } from '../piezas.jsx';
+
+export const cl = (...xs) => xs.filter(Boolean).join(' ');
+/** «tu» o «su», según de quién sea el perfil */
+export const tuSu = (esYo, tu, su) => (esYo ? tu : su);
+/** 59.8 → «59,8» */
+export const coma = (v) => String(Math.round((Number(v) || 0) * 10) / 10).replace('.', ',');
+/** «6 de diciembre» */
+export const fechaL = (t) => {
+  if (!t) return '';
+  const [, m, d] = diaISO(new Date(t)).split('-');
+  return Number(d) + ' de ' + MESES[Number(m) - 1];
+};
+export const plural = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
+/** «carta» es de la página de hoy: aquí se dice «tarjeta» */
+export const aTarjeta = (s) => String(s || '').replace(/\bCARTAS\b/g, 'TARJETAS').replace(/\bCARTA\b/g, 'TARJETA')
+  .replace(/\bCartas\b/g, 'Tarjetas').replace(/\bCarta\b/g, 'Tarjeta').replace(/\bcartas\b/g, 'tarjetas').replace(/\bcarta\b/g, 'tarjeta');
+
+export const ORDEN = ['temporada', 'competitivo', 'servidor', 'pais'];
+export const NOMBRE = { temporada: 'Temporada', competitivo: 'Competitivo', servidor: 'Servidor', pais: 'País' };
+const LETRA = { temporada: 't', competitivo: 'c', servidor: 's', pais: 'p' };
+
+/** Los eventos que pide una tarjeta (`liga.d.requisitos`), o 0 */
+export function pide(liga, id) {
+  const q = ((liga.d && liga.d.requisitos) || []).find((x) => x.id === id);
+  const m = q && /(\d+)/.exec((q.pide || [])[0] || '');
+  return m ? Number(m[1]) : 0;
+}
+/** Su rango, sólo si llegó a los eventos que pide el Competitivo: antes no hay letra */
+export function rangoDe(liga, f) {
+  if (!f || !f.rg) return '';
+  const ev = typeof f.evc === 'number' ? f.evc : Number(f.ev) || 0;
+  return ev >= pide(liga, 'competitivo') ? f.rg : '';
+}
+
+/** La cara de alguien por su nombre (un rival puede no estar en la tabla). El tamaño lo pone el CSS de la maqueta */
+export function CaraN({ liga, n, k, className }) {
+  const q = k ? null : n ? liga.quien(n) : null;
+  return <Cara k={k || (q ? q.k : '')} n={sinB(n)} t={null} className={className} />;
+}
+
+/** Una tarjeta en la caja de la maqueta (`.zt`). Sin esa tarjeta, nada */
+export function Tj({ liga, k, carta = 'temporada', chica = true, lazy = true }) {
+  if (!liga.cartaUrl(k, carta)) return null;
+  return <span className={cl('pf-zt', 'pf-' + LETRA[carta])}><Tarjeta k={k} carta={carta} chica={chica} lazy={lazy} /></span>;
+}
+
+/** Los degradados de las copas: una vez, en la raíz del perfil */
+export function CopasDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+      <defs>
+        <linearGradient id="pfco"><stop offset="0" stopColor="#8a5c00" /><stop offset=".38" stopColor="#ffe794" /><stop offset=".62" stopColor="#f0b92c" /><stop offset="1" stopColor="#8f6100" /></linearGradient>
+        <linearGradient id="pfcp"><stop offset="0" stopColor="#6a7079" /><stop offset=".4" stopColor="#fafcff" /><stop offset=".65" stopColor="#bcc3cb" /><stop offset="1" stopColor="#747a83" /></linearGradient>
+        <linearGradient id="pfcb"><stop offset="0" stopColor="#6d330d" /><stop offset=".4" stopColor="#f6bd8a" /><stop offset="1" stopColor="#93481a" /></linearGradient>
+      </defs>
+    </svg>
+  );
+}
+/** La copa. `m`: `o` oro, `p` plata, `b` bronce; `t`: 1 a 3, más grande cuanta más gente había */
+export function Copa({ m = 'o', t = 1 }) {
+  const u = 'url(#pfc' + m + ')';
+  return (
+    <svg className={'pf-cp' + t} viewBox="0 0 100 130" aria-hidden="true">
+      <path d="M23 22C2 20 4 58 34 60M77 22c21-2 19 36-11 38" fill="none" stroke={u} strokeWidth="7" />
+      <path d="M20 10h60c0 40-8 62-30 66C28 72 20 50 20 10z" fill={u} />
+      <path d="M30 16c0 28 4 42 12 51" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="4" strokeLinecap="round" />
+      <path d="M45 74h10l3 24H42z" fill={u} />
+      <path d="M30 98h40v9H30z" fill={u} />
+      <path d="M20 107h60v20H20z" fill="#141418" />
+      <path d="M20 107h60v3H20z" fill={u} />
+    </svg>
+  );
+}
+export const grande = (gente) => (gente >= 50 ? 3 : gente >= 25 ? 2 : 1);
+
+/** El nombre de un evento para leer: sin título, «Evento de <su servidor>», y nunca todo en mayúsculas */
+export function nomEvento(liga, e) {
+  const n = String(e.nom || '').trim();
+  if (n && !/^\(?\s*sin\s+t[ií]tulo\s*\)?/i.test(n)) return capital(n);
+  const sv = limpio((liga.svs[e.sv] || {}).nombre || '');
+  return sv ? 'Evento de ' + sv : 'Evento sin nombre';
+}

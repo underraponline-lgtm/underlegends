@@ -388,6 +388,8 @@ function cerrarSesion() {
   DC_TOKEN = null;
   BILL = null;
   VERIF = null;
+  // 🚪 la marca de la página nueva es de esa cuenta (web/montar.py)
+  try { localStorage.removeItem('lg:nueva'); } catch (e) { /* sin almacenamiento */ }
   fetch('/api/cuenta/salir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
     .catch(function () { /* queda sin usar y se borra sola (ver `SESION_DIAS`) */ });
 }
@@ -561,10 +563,13 @@ function volverDeDiscord() {
   }
   // (`entro`: un error de lo que sigue a `quienSoy()` también cae en el `.catch` de abajo, y ahí ya entraste)
   var entro = false;
+  // 🚪 con este pedido en curso no se recarga para cambiar de página (web/montar.py): el permiso se gasta una vez
+  window.__lgEntrando = true;
   fetch('/api/cuenta', { method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ token: q.access_token }) })
     .then(function (r) { return r.json().catch(function () { return {}; }); })
     .then(function (c) {
+      window.__lgEntrando = false;
       if (!c || !c.id) {
         ENTRAR_ERR = errorCuenta(c && c.error) || 'No pude entrar. Prueba de nuevo en un rato.';
         if (pn) avisarAnotar({ ev: pn.ev, error: 'entrar' });
@@ -615,6 +620,7 @@ function volverDeDiscord() {
       }
     })
     .catch(function () {
+      window.__lgEntrando = false;
       if (entro) return;
       ENTRAR_ERR = 'No pude entrar: revisa tu conexión y prueba de nuevo.';
       pintaPopCuenta();

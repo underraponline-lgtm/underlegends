@@ -22,6 +22,7 @@ sale «No pude cargar los datos» con «Reintentar» (`__sinPagina()`). Antes es
 escondido de respaldo; es lo que mira `herramientas/web_en_borde.py`.
 """
 import io
+import json
 import os
 import re
 import sys
@@ -242,6 +243,68 @@ def dueno():
     return m.group(1)
 
 
+#: 🚪 `True` la abre para todo el mundo, con o sin cuenta; `False`, sólo a quien el Dashboard le dio la puerta (`lg:nueva`)
+NUEVA_PARA_TODOS = False
+
+
+def listas_nueva():
+    """🚪 Qué rutas abre la página nueva: `bot/paginas/nueva/listas.json`, que escribe su build (web/vite.nueva.config.js).
+    Sin ese archivo no hay página nueva: el selector contesta siempre «inicio»."""
+    p = os.path.join(PAG, 'nueva', 'listas.json')
+    if not os.path.isfile(p) or not os.path.isfile(os.path.join(PAG, 'nueva', 'nueva.js')):
+        return {'listas': [], 'alias': {}}
+    d = json.load(io.open(p, encoding='utf-8'))
+    return {'todos': int(NUEVA_PARA_TODOS), 'listas': [str(x) for x in d.get('listas', [])], 'alias': {str(k): str(v) for k, v in d.get('alias', {}).items()}}
+
+
+#: 🚪 QUÉ APP BAJA ESTA VISITA: la de hoy (`inicio`) o la nueva (`nueva`). Síncrono y sin red, lo primero de la página.
+#: La marca `lg:nueva` la guarda la app cuando `/api/avisos/racha` dice `nueva: 1` (web/src/racha.js y
+#: web/src/nueva/App.jsx), para ESA cuenta y por 7 días. `?nueva=0` vuelve a la de hoy lo que dure la pestaña.
+#: ⚠️ La vuelta de entrar (`#access_token=…`) abre SIEMPRE la de hoy, y con ese pedido en curso no se recarga
+#: (`__lgEntrando`, bot/paginas/cuenta.js): el permiso se gasta una vez.
+SELECTOR = """(function () {
+  var N = @NUEVA@, L = {}, i;
+  for (i = 0; i < N.listas.length; i++) L[N.listas[i]] = 1;
+  function tramo() {
+    var r = /^#\\//.test(location.hash) ? location.hash.slice(2)
+      : location.pathname.replace(/^\\/freestyle-rap/i, '').replace(/^\\/+/, '');
+    var p = r.split('?')[0].split('/'), dos = p.slice(0, 2).join('/');
+    // la llave que se está armando en vivo (`llave/v:<id>`) es de la página de hoy
+    if (p[0] === 'llave' && /^v(:|%3A)/i.test(p[1] || '')) return '~hoy';
+    if (p.length > 1 && N.alias[dos]) return N.alias[dos].split('/')[0];
+    if (N.alias[p[0]]) return N.alias[p[0]].split('/')[0];
+    return p[0] || '';
+  }
+  function cual() {
+    try {
+      if (!N.listas.length) return 'inicio';
+      if (/^#(access_token|error)=/.test(location.hash) || window.__vueltaDC) return 'inicio';
+      if (/[?&]nueva=0/.test(location.search)) sessionStorage.setItem('lg:nueva-no', '1');
+      if (sessionStorage.getItem('lg:nueva-no')) return 'inicio';
+      if (document.documentElement.classList.contains('lg-en') || localStorage.getItem('lg:lang') === 'en') return 'inicio';
+      var m = JSON.parse(localStorage.getItem('lg:nueva') || 'null');
+      var dc = JSON.parse(localStorage.getItem('lg:dc') || 'null');
+      if (N.todos) return L[tramo()] ? 'nueva' : 'inicio';
+      if (!m || !dc || String(m.id) !== String(dc.id) || Date.now() - m.t > 7 * 864e5) return 'inicio';
+      return L[tramo()] ? 'nueva' : 'inicio';
+    } catch (e) { return 'inicio'; }
+  }
+  var C = window.__lgCual = cual();
+  // el código de la app elegida se baja ya; corre cuando la pantalla de carga entró (ver SCRIPTS)
+  try {
+    var l = document.createElement('link');
+    l.rel = 'modulepreload'; l.href = C === 'nueva' ? '/nueva/nueva.js' : '/inicio/inicio.js';
+    document.head.appendChild(l);
+  } catch (e) {}
+  // 🔀 una página que la otra app tiene: se recarga y abre la correcta. La dirección ya cambió cuando sale `lg:dir`, así
+  // que «atrás» también funciona. Registrado antes que nucleo.js y que la app: corta el aviso para que nadie enrute
+  window.addEventListener('lg:dir', function (e) {
+    if (window.__lgEntrando) return;
+    if (cual() !== C) { e.stopImmediatePropagation(); location.reload(); }
+  });
+})();
+"""
+
 #: 📊 LAS VISITAS QUE NO SON GENTE NO SE LE MANDAN A CLOUDFLARE (25/11/2026, Dlx: «all of them», el #5). Medido en Web
 #: Analytics, 7 días: ~15.100 visitas de «ChromeHeadless» (los chequeos de GitHub en Linux y las pruebas de la PC en
 #: Windows) contra un puñado de gente de verdad, que además se muestrea más grueso cuanto más tráfico hay. El contador lo
@@ -284,7 +347,8 @@ def cabeza_carga():
     c, _ = conf_carga()
     letras = ''.join('<link rel="preload" href="/inicio/f/%s" as="font" type="font/woff2" crossorigin>\n' % f
                      for f in FUENTES_CARGA)
-    return (letras + '<link rel="modulepreload" href="/inicio/inicio.js">\n<script>\n' + SIN_RUM.replace('@DUENO@', dueno()) + """(function () {
+    return (letras + '<script>\n' + SELECTOR.replace('@NUEVA@', json.dumps(listas_nueva(), ensure_ascii=False)) +
+            SIN_RUM.replace('@DUENO@', dueno()) + """(function () {
   // 🎲 EL FONDO, ELEGIDO YA: cada uno con la misma chance; en «La batalla», cada video con la suya (Dlx, 12/11/2026)
   var C = window.__lgC = @CONF@;
   // 🎬 LA RECARGA DE UNA VERSIÓN NUEVA (`lg:estreno`, web/src/novedad.jsx, 20/11/2026): se lee y se borra ACÁ, lo primero
@@ -732,9 +796,19 @@ def script():
     c.add('sin-pagina');
   };
   // si la app no llegó a montarse (un navegador viejo, o se rompió)
+  // 🚪 si la que no cargó es la página nueva, esta pestaña sigue en la de hoy: una recarga, una sola vez
+  function aLaDeHoy() {
+    try {
+      if (window.__lgCual !== 'nueva' || sessionStorage.getItem('lg:nueva-no')) return false;
+      sessionStorage.setItem('lg:nueva-no', '1');
+    } catch (e) { return false; }
+    location.reload();
+    return true;
+  }
   function planB() {
     var el = document.getElementById('inicio-nuevo');
-    if (!el || !el.shadowRoot) window.__sinPagina('La página no terminó de cargar.');
+    if (el && el.shadowRoot) return;
+    if (!aLaDeHoy()) window.__sinPagina('La página no terminó de cargar.');
   }
   // ⚠️ LOS 8 SEGUNDOS CUENTAN DESDE QUE BAJÓ TODO (`load`), NO DESDE QUE SE ABRIÓ LA PÁGINA. Dlx, 15/10/2026: «a Juan
   // no le carga la página a veces, y a mí me pasa lo mismo». Medido con un celular modesto y 3G lento: la app termina
@@ -751,7 +825,7 @@ def script():
     var t = e && e.target;
     if (!t || t.tagName !== 'SCRIPT') return;
     var s = t.src || '';
-    if (/\\/inicio\\/inicio\\.js/.test(s)) planB();
+    if (/\\/inicio\\/inicio\\.js|\\/nueva\\/nueva\\.js/.test(s)) planB();
     else if (/\\/(comun|cuenta|tienda|datos|nucleo)\\.js(\\?|$)/.test(s)) { window.__sinDatos = true; window.__sinPagina('La página no terminó de cargar.'); }
   }, true);
 })();'''
@@ -790,7 +864,7 @@ SCRIPTS = """<script src="llave_vivo.js"></script>
     ya = true;
     var s = document.createElement('script');
     s.type = 'module';
-    s.src = '/inicio/inicio.js';
+    s.src = window.__lgCual === 'nueva' ? '/nueva/nueva.js' : '/inicio/inicio.js';
     document.body.appendChild(s);
   };
   var rl = document.createElement('link').relList;
@@ -890,7 +964,10 @@ def sin_mirar_atras():
     también los scripts clásicos, que ESLint no lee. Si hace falta uno, se pregunta antes si el navegador lo entiende
     (`MIRA_ATRAS` de web/src/ingles_base.js)."""
     malos = []
-    for d in (PAG, os.path.join(PAG, 'inicio')):
+    carpetas = [PAG, os.path.join(PAG, 'inicio')]
+    if os.path.isdir(os.path.join(PAG, 'nueva')):
+        carpetas.append(os.path.join(PAG, 'nueva'))
+    for d in carpetas:
         for f in sorted(os.listdir(d)):
             if f.endswith('.js'):
                 t = io.open(os.path.join(d, f), encoding='utf-8', errors='replace').read()

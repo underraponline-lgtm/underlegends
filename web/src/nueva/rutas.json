@@ -1,0 +1,33 @@
+{
+  "paginas": {
+    "comunidad": "comunidad",
+    "publicaciones": "comunidad",
+    "rival": "comunidad",
+    "invitar": "comunidad",
+    "crews": "crews",
+    "": "lobby",
+    "eventos": "eventos",
+    "ranking": "ranking",
+    "r": "perfiles",
+    "sv": "perfiles",
+    "crew": "perfiles",
+    "pais": "perfiles",
+    "llave": "llave",
+    "cuenta": "cuenta",
+    "ajustes": "cuenta",
+    "inventario": "cuenta",
+    "tag": "cuenta",
+    "ligas": "ligas",
+    "competencias": "ligas",
+    "competencia": "ligas",
+    "salon": "ligas"
+  },
+  "alias": {
+    "ranking/ligas": "ligas",
+    "misiones": "ranking/misiones",
+    "duelos": "ranking/duelos",
+    "avisos": "eventos/avisos",
+    "reels": "videos",
+    "mundo": "socios"
+  }
+}
