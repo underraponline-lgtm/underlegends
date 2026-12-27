@@ -20,20 +20,20 @@ import { Boton, Cara, Escudo } from '../piezas.jsx';
 const W = typeof window !== 'undefined' ? window : {};
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
 export const ESCENAS = {
-  eve: 'web/escena.webp',         // maqueta: img/escena.webp
-  com: 'web/ia-plaza.webp',       // maqueta: img/co-gente.webp (kit: co-com.webp)
-  bea: 'web/ia-microfono.webp',   // maqueta: img/co-bea.webp
-  vid: 'web/ia-metro.webp',       // maqueta: img/ia-estudio.webp (kit: co-vid.webp)
-  mar: 'web/ia-mercado.webp',     // maqueta: img/co-premio.webp (kit: co-mar.webp)
-  otr: 'web/muro.webp',           // maqueta: img/co-otr.webp
-  paso1: 'web/ia-metro.webp',     // maqueta: img/pa-1.webp
-  paso2: 'web/ia-microfono.webp', // maqueta: img/ia-dragon-rosa.webp (no se usa: el dragón es de DRA)
-  paso3: 'web/ia-plaza.webp',     // maqueta: img/ia-plaza.webp
-  org: 'web/escena.webp',         // maqueta: img/ev-FRE.webp
-  jur: 'web/ia-metro.webp',       // maqueta: img/po-jur.webp
-  host: 'web/ia-microfono.webp',  // maqueta: img/po-host.webp
-  dj: 'web/ia-mercado.webp',      // maqueta: img/ev-SGR.webp
-  web: 'web/ia-plaza.webp',       // maqueta: img/ev-LCW.webp (kit: po-web.webp)
+  eve: 'web/escena.webp',
+  com: 'web/co-gente.webp',
+  bea: 'web/co-bea.webp',
+  vid: 'web/ia-estudio.webp',
+  mar: 'web/co-premio.webp',
+  otr: 'web/co-otr.webp',
+  paso1: 'web/pa-1.webp',
+  paso2: 'web/ia-dragon-rosa.webp',
+  paso3: 'web/ia-plaza.webp',
+  org: 'web/ev-FRE.webp',
+  jur: 'web/po-jur.webp',
+  host: 'web/po-host.webp',
+  dj: 'web/ev-SGR.webp',
+  web: 'web/ev-LCW.webp',
 };
 
 // qué se puede traer: título, bajada, «tú pones», «tú ganas», el ejemplo de la idea, la pregunta de botones y la de texto

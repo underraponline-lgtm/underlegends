@@ -25,12 +25,12 @@ const W = typeof window !== 'undefined' ? window : {};
 const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
 export const ESCENAS = {
-  hero: 'web/escena.webp',        // maqueta: img/ia-dragon-rosa.webp (no se usa: el dragón es de DRA)
-  org: 'web/escena.webp',         // maqueta: img/po-org.webp
-  jur: 'web/ia-metro.webp',       // maqueta: img/po-jur.webp
-  host: 'web/ia-microfono.webp',  // maqueta: img/po-host.webp
-  dj: 'web/ia-mercado.webp',      // maqueta: img/po-dj.webp
-  web: 'web/ia-plaza.webp',       // maqueta: img/po-web.webp
+  hero: 'web/ia-dragon-rosa.webp',
+  org: 'web/po-org.webp',
+  jur: 'web/po-jur.webp',
+  host: 'web/po-host.webp',
+  dj: 'web/po-dj.webp',
+  web: 'web/po-web.webp',
 };
 const EN_DRA = 'https://discord.com/channels/' + GUILD_DRA + '/' + CANAL_DRA;
 
