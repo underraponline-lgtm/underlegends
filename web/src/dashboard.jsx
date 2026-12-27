@@ -717,7 +717,7 @@ function useCambios(activo) {
   return c;
 }
 const lunesDe = (dia) => { const d = new Date(String(dia).slice(0, 10) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
-const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', aviso_anotado: '15 minutos antes', ulaya_ia: 'la IA de ULAYA', invitar_oyentes: 'la invitación a quien escucha', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
+const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', aviso_anotado: '15 minutos antes', turno_boton: 'avísame cuando me toque', ulaya_ia: 'la IA de ULAYA', invitar_oyentes: 'la invitación a quien escucha', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
 // ⚠️ LAS VERSIONES VAN CONTADAS, NO UNA POR UNA: hay semanas con 30 a 100, y una lista así no se lee. Los títulos
 // quedan al pasar el mouse; los ajustes a mano, que son pocos, van con su nombre
 function marcasPorSemana(cambios, hist) {
@@ -2861,7 +2861,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
 
 // ── 🕓 LOS ÚLTIMOS CAMBIOS, CON «DESHACER» (13/10/2026): lo anota el objeto en cada ajuste (`ajuste()` en avisos.js), con
 // lo que había antes. «Deshacer» sólo en el último cambio de cada ajuste: deshacer uno más viejo pisaría los de después
-const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', ulaya_ia: 'La IA de ULAYA', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
+const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', turno_boton: 'El botón «Avísame cuando me toque»', ulaya_ia: 'La IA de ULAYA', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
   en_vivo: 'El bot en vivo', en_vivo_nivel: 'Cuánto habla el bot en vivo', ritmo: 'El ritmo del bot en vivo', silencio: 'El horario de silencio',
   jurado: 'ULAYA opina en vivo', invitar_oyentes: 'La invitación a quien escucha',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
@@ -6488,6 +6488,11 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis, oye
           val={aj.aviso_anotado !== false ? '● Prendido' : 'Apagado'} tono={aj.aviso_anotado !== false ? 'ok' : ''}
           accion={aj.aviso_anotado !== false ? <button type="button" className="btn borde2 chico" disabled={ocup} onClick={() => hacer('aviso_anotado', false, 'El aviso de 15 minutos antes quedó apagado.')}>Apagar</button>
             : <DosToques className="btn verde chico" disabled={ocup} confirmar="Toca de nuevo: empieza a avisarle a la gente" onClick={() => hacer('aviso_anotado', true, 'Prendido: sale desde el próximo evento con hora.')}>Prender</DosToques>} />
+        {/* 🔔 el botón en el chat de cada servidor (26/12/2026, bot/turno_boton.js). Prendido de fábrica */}
+        <Fila {...f('aj-turno')} t="Avísame cuando me toque" que="El botón que se queda abajo del chat durante un evento. A quien lo toca, ULAYA le escribe por privado cuando es el próximo y cuando le toca."
+          val={aj.turno_boton !== false ? '● Prendido' : 'Apagado'} tono={aj.turno_boton !== false ? 'ok' : ''}
+          accion={aj.turno_boton !== false ? <button type="button" className="btn borde2 chico" disabled={ocup} onClick={() => hacer('turno_boton', false, 'El botón se va de los chats en un minuto.')}>Apagar</button>
+            : <button type="button" className="btn verde chico" disabled={ocup} onClick={() => hacer('turno_boton', true, 'Prendido: sale en el próximo evento.')}>Prender</button>} />
         <Fila {...f('aj-aviso')} t="Aviso en la página" que="Un mensaje arriba de todas las páginas, hasta la hora que elijas."
           val={vig ? '«' + corte(vig.texto, 34) + '» · hasta ' + liga.dia(vig.hasta) : 'Ninguno'} tono={vig ? 'ojo' : ''}>
           <AjAviso liga={liga} aj={aj} hacer={hacer} ocup={ocup} /></Fila>
@@ -6709,7 +6714,7 @@ const VAL_SV = {
 function enPalabras(cual, v, liga) {
   if (v === null || v === undefined) return 'lo de siempre';
   if (cual === 'campana_pausada') return v ? 'en pausa' : 'suena';
-  if (cual === 'aviso_anotado') return v ? 'prendido' : 'apagado';
+  if (cual === 'aviso_anotado' || cual === 'turno_boton') return v ? 'prendido' : 'apagado';
   if (cual === 'ulaya_ia') return v ? 'prendida' : 'apagada';
   if (cual === 'avisos_nivel') return ((NIVELES_AVISO[v] || [v])[0] || '').toLowerCase();
   if (cual === 'silencio') return 'de ' + v.desde + ' a ' + v.hasta;

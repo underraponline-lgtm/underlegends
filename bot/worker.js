@@ -59,6 +59,7 @@ import * as V from './vista.js';
 // 🐣 «Para los nuevos» (28/11/2026): los botones del panel de DRA (`evn:<actividad>` / `evn:no`) y lo que contestan
 import * as NU from './nuevos.js';
 import * as REC from './recordatorios.js';
+import * as TB from './turno_boton.js';
 import * as INV from './invitar_oyentes.js';
 // 🎤 las salas de cypher: el panel de cada canal de voz (14/12/2026). Ver bot/salas.js
 import * as SA from './salas.js';
@@ -6589,6 +6590,17 @@ export default {
         if (!/^(mez|sal|lim|vot|ayu)$/.test(quien || '')) return aviso('Ese botón ya no anda.');
         return pensandoYEditar(i, ctx, async () => V.avisoMsg(((await alObjeto(env, 'sala-accion', { accion: quien, canal: i.channel_id, quien: yoC,
           roles: (i.member && i.member.roles) || [], valor: ((i.data && i.data.values) || [])[0], dueno: yoC === DUENO })) || {}).texto || 'No pude: prueba de nuevo.'));
+      }
+      // 🔔 «Avísame cuando me toque» (`mtq:<evento>`) y «Ya no me avises» (`mtq:no-<evento>`), en el chat o en el privado (26/12/2026).
+      // Ver bot/turno_boton.js
+      if (que === 'mtq') {
+        const yoT = idDe(i), espT = frenado(yoT, 'click');
+        if (espT) return espera(espT);
+        const mT = /^(no-)?(\d{5,25})$/.exec(quien || '');
+        if (!mT || !yoT) return aviso('Ese botón ya no anda.');
+        const uT = (i.member && i.member.user) || i.user || {};
+        return pensandoYEditar(i, ctx, async () => TB.respuesta(await alObjeto(env, 'turno-pedir', { ev: mT[2], quien: yoT, quitar: !!mT[1],
+          nombres: [i.member && i.member.nick, uT.global_name, uT.username] })));
       }
       if (que === 'evn') {
         const yo = idDe(i);

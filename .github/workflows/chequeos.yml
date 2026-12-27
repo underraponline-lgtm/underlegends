@@ -340,6 +340,8 @@ jobs:
           node bot/redes_panel_prueba.mjs
           # ⏰ 15 minutos antes, a quien se anotó (22/12/2026): a quién, una sola vez, la hora que cambia, y apagado de fábrica
           node bot/anotado_prueba.mjs
+          # 🔔 «Avísame cuando me toque» (26/12/2026): el botón siempre abajo, y el privado sólo a quien lo pidió, dos por batalla como mucho
+          node bot/turno_boton_prueba.mjs
           # ⏰ «¿A qué hora empieza?» (26/12/2026): una pregunta por anuncio, quién contesta, y que la hora entre donde va la leída
           node bot/hora_prueba.mjs
           # 📅 los eventos programados del Discord de cada servidor (26/12/2026): cuál es el de un anuncio, cuál suena solo y cuál no

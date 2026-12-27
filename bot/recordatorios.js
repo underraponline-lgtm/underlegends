@@ -8,6 +8,8 @@
 // ⚠️ ES LA ÚNICA EXCEPCIÓN A «EL BOT NO MANDA DMs» (herramientas/sin_dm.py), Y TIENE LÍMITES:
 //   · SÓLO A QUIEN LO PIDIÓ: cada DM sale de una fila de `rec_pedido`, que únicamente crea `alternar()` cuando esa persona toca
 //     «🔔 Avísame» (el Worker pone quién, del clic firmado por Discord). Nadie puede pedirlo por otro.
+//   · 🎤 «Avísame cuando me toque» (26/12/2026, bot/turno_boton.js) usa la misma fila y `escribir()`: hasta dos por batalla, sólo en
+//     ese evento, y se saca con «Ya no me avises».
 //   · UNO POR COSA: la fila queda `enviado` y no se vuelve a mandar; si la cosa cambia de hora, `reabrir()` la vuelve a poner en
 //     cero (el aviso nuevo es el de la hora nueva).
 //   · SI NO SE PUEDE, SE CORTA: con los privados cerrados Discord contesta 403 y la fila queda marcada igual (no se insiste).
@@ -43,9 +45,15 @@ export function pidio(o, clave, quien) {
   return !!o.sql.exec('SELECT 1 AS x FROM rec_pedido WHERE clave = ? AND quien = ?', String(clave), String(quien)).toArray().length;
 }
 
-/** ✏️ La cosa cambió de hora: los que lo pidieron vuelven a esperar su aviso. */
-export function reabrir(o, clave) {
+/** ¿Lo pidió y sigue esperando? (con los privados cerrados la fila queda en 2, ver `escribir()`) */
+export function espera(o, clave, quien) {
+  return !!o.sql.exec('SELECT 1 AS x FROM rec_pedido WHERE clave = ? AND quien = ? AND enviado = 0', String(clave), String(quien)).toArray().length;
+}
+
+/** ✏️ La cosa cambió de hora: los que lo pidieron vuelven a esperar su aviso. Con `quien`, sólo esa persona. */
+export function reabrir(o, clave, quien) {
   recTablas(o.sql);
+  if (quien) return void o.sql.exec('UPDATE rec_pedido SET enviado = 0 WHERE clave = ? AND quien = ?', String(clave), String(quien));
   o.sql.exec('UPDATE rec_pedido SET enviado = 0 WHERE clave = ?', String(clave));
 }
 
@@ -72,6 +80,31 @@ export async function mandar(o, clave, msg) {
     } catch (e) { cerrados++; }
   }
   return { enviados, cerrados };
+}
+
+/**
+ * 🎤 Un privado a UNA persona que lo pidió, y puede haber más después («Eres el próximo» y «¡Te toca!», bot/turno_boton.js).
+ * `'ok'` · `'cerrado'` (no deja que le escriban: la fila queda en 2 y no se insiste) · `'red'` (falló: se puede probar de nuevo)
+ * · `'no'` (no lo pidió, y no se le escribe).
+ */
+export async function escribir(o, clave, quien, msg) {
+  if (!o.env || !o.env.DISCORD_TOKEN || !espera(o, clave, quien)) return 'no';
+  const pidio = String(quien);
+  const h = { Authorization: 'Bot ' + o.env.DISCORD_TOKEN, 'User-Agent': UA, 'Content-Type': 'application/json' };
+  const mal = (r) => {
+    if (r.status === 429 || r.status >= 500) return 'red';
+    o.sql.exec('UPDATE rec_pedido SET enviado = 2 WHERE clave = ? AND quien = ?', String(clave), pidio);
+    return 'cerrado';
+  };
+  try {
+    const r = await fetch(DC + '/users/@me/channels', { method: 'POST', headers: h, body: JSON.stringify({ recipient_id: pidio }) });
+    if (!r.ok) return mal(r);
+    const c = await r.json().catch(() => ({}));
+    if (!c.id) return 'red';
+    const m = await fetch(DC + '/channels/' + c.id + '/messages', { method: 'POST', headers: h,
+      body: JSON.stringify(Object.assign({}, msg, { allowed_mentions: { parse: [] } })) });
+    return m.ok ? 'ok' : mal(m);
+  } catch (e) { return 'red'; }
 }
 
 /** Lo que contesta el botón, efímero. Pura. */

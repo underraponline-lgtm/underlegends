@@ -112,6 +112,8 @@ import * as LE from './lobby_eventos.js';
 import * as BZ from './buzon.js';
 // ⏰ el aviso de 15 minutos antes a quien se anotó (22/12/2026, apagado) y 🛠️ lo de Mods sobre una persona o un aviso
 import * as AN from './anotado.js';
+import * as TB from './turno_boton.js';
+import * as REC from './recordatorios.js';
 import * as MA from './mods_accion.js';
 // ⏰ «¿A qué hora empieza?», al organizador, cuando su anuncio sale sin hora (26/12/2026). Ver bot/hora.js
 import * as HR from './hora.js';
@@ -6666,6 +6668,7 @@ const TI_H = { DUENO, diaET, rangoDiaET, semanaDeDia, claveValida };
 // objeto (`ajustes()`), los escribe `/avisos/dueno/ajuste` (sólo Dlx) y los leen el vigía, el ciclo (`/avisos/ajustes`,
 // con su clave) y la página (sólo el aviso, adentro de `/avisos/vivo`)
 //   campana_pausada   bool: no sale ningún aviso (los de eventos de ese rato se descartan; los personales esperan)
+//   turno_boton       bool: «Avísame cuando me toque», el botón en el chat (bot/turno_boton.js). Sin tocar, prendido
 //   aviso_anotado     bool: 15 minutos antes, a quien se anotó a ese evento (bot/anotado.js). Sin tocar, prendido
 //   invitar_oyentes   {SV: bool}: al cerrar un evento, la invitación a quien escuchó sin competir (bot/invitar_oyentes.js). Sin tocar, apagada
 //   pedir_hora        {SV: bool}: dónde ULAYA le pide la hora al organizador (bot/hora.js). Sin tocar, sólo FFA
@@ -6910,6 +6913,7 @@ export function ajusteValido(cual, valor) {
   // ⏰ el aviso 15 minutos antes a quien se anotó (22/12/2026): apagado mientras no sea `true` (bot/anotado.js)
   if (cual === UL.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === INV.AJUSTE) return INV.valido(valor);
+  if (cual === TB.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === AN.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === 'campana_pausada') return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   // 🎟️ el sorteo del Pase premium (25/10/2026): `{id, cierra, sorteo}` (ISO), o `null` para sacarlo. Cierra antes de sortear
@@ -11473,6 +11477,7 @@ export class Avisos {
       BZ.buzonTablas(this.sql);
       // ⏰ A QUIÉN SE LE AVISÓ 15 MINUTOS ANTES Y 🛠️ LO QUE HIZO MODS (22/12/2026). Ver bot/anotado.js y bot/mods_accion.js
       AN.tablas(this.sql);
+      TB.tablas(this.sql);
       HR.tablas(this.sql);
       PR.tablas(this.sql);
       MA.tablas(this.sql);
@@ -13095,6 +13100,8 @@ export class Avisos {
       if (ruta === '/invitar-avisame') return json(INV.avisame(this, d, Date.now()));
       if (ruta === '/nuevos-info') return json(await NU.info(this, d, Date.now()));
       if (ruta === '/nuevos-sub') return json(await NU.sub(this, d, Date.now()));
+      // 🔔 «Avísame cuando me toque» y «Ya no me avises» (bot/turno_boton.js)
+      if (ruta === '/turno-pedir') return json(await TB.pedir(this, d, claveTurno, Date.now()));
       if (ruta === '/nuevos-avisame') return json(NU.avisame(this, d, Date.now()));
       // 🎤 las salas de cypher: lo que manda el grabador, lo que tocan en el panel y los que vuelven a poder entrar
       if (ruta === '/sala-ciclo') return json(await SA.ciclo(this, d, Date.now()));
@@ -13883,6 +13890,11 @@ export class Avisos {
       try { await AN.vuelta(this, this.anotadosPor, AN_H, ahora); } catch (e) {
         this.guardar('anotado_error', { t: ahora, error: String(e).slice(0, 160) });
       }
+      // 🔔 y el botón «Avísame cuando me toque», siempre abajo del chat. Nunca frena al vigía: ver bot/turno_boton.js
+      try {
+        const n = await TB.vuelta(this, { DC, UA, enSilencio, sinPermiso: (sv, c, e, t) => this.chatSinPermiso(sv, c, e, t) }, ahora);
+        if (n.puestos || n.bajados || n.sacados) this.guardar('turno_boton', { t: ahora, ...n });
+      } catch (e) { this.guardar('turno_boton', { t: ahora, error: String(e).slice(0, 160) }); }
       // 🔥 y el evento flojo, una hora antes. Nunca frena al vigía: ver `eventoFlojo()`
       try { this.eventoFlojo(ahora); } catch (e) {
         this.guardar('flojo_error', { t: ahora, error: String(e).slice(0, 160) });
@@ -13900,6 +13912,7 @@ export class Avisos {
       this.sql.exec('DELETE FROM repetidos WHERE t < ?', ahora - 2 * 24 * HORA);
       this.inscCopiasLimpiar(ahora);
       AN.limpiar(this, ahora);
+      TB.limpiar(this, ahora);
       HR.limpiar(this, ahora);
       PR.limpiar(this, ahora);
       MA.limpiar(this, ahora);
@@ -14217,6 +14230,13 @@ export class Avisos {
       }
       return n;
     };
+    // 🔔 de qué evento es cada llave, para el botón «Avísame cuando me toque». Nunca frena al chat: ver bot/turno_boton.js
+    try {
+      TB.apuntar(this, bloques.filter((b) => b.g && llaves.get(b.id)).map((b) => {
+        const L = llaves.get(b.id), nombre = nombreDe(L);
+        return { id: L.id, g: b.g, sv: b.sv || L.sv || '', ed: L.ed, pub: L.pub, nombre, link: ((asig || {})[L.id] || {}).link || '', L };
+      }), claveTurno, ahora);
+    } catch (e) { this.guardar('turno_boton', { t: ahora, error: String(e).slice(0, 160) }); }
     // 📢 los avisos de «se canceló» de las últimas 36 h, con el nombre de su anuncio. Una sola lectura, y sólo si hace falta
     let cancelados = null;
     const cancelada = (sv, nombre, pub) => {
@@ -16071,36 +16091,56 @@ export class Avisos {
       if (ahora - (L.ed || 0) > LLAVE_QUIETA) continue;
       // 🎙️ con los micrófonos de la llamada, si están al día (`turnosVivo()`, `vozVivo()`)
       const voz = this.vozDe(b.g, ahora);
-      const idsDe = (l) => String(l).split(/\s*[,+&]\s*/).map((m) => idx[claveTurno(m)]).filter(Boolean);
-      for (const c of aLlamar(L, turnosVivo(L, voz, idsDe), idx, hecho, ahora)) cands.push({ ...c, L, g: b.g, voz });
+      // 🔔 y quien pidió el aviso de este evento con el botón y todavía no está en la Lista (bot/turno_boton.js)
+      const ev = TB.evDeLlave(this, L.id), idxL = TB.conPedidos(this, idx, ev, claveTurno);
+      const idsDe = (l) => String(l).split(/\s*[,+&]\s*/).map((m) => idxL[claveTurno(m)]).filter(Boolean);
+      for (const c of aLlamar(L, turnosVivo(L, voz, idsDe), idxL, hecho, ahora)) cands.push({ ...c, L, g: b.g, sv: b.sv, voz, ev, idx: idxL });
     }
     // primero los de AHORA, y de ésos los que todavía no sonaron
     cands.sort((a, b) => (a.tipo === 'ahora' ? 0 : 1) - (b.tipo === 'ahora' ? 0 : 1) || a.n - b.n);
-    let enviados = 0, pedidos = 0, sinVinculo = 0, enLlamada = 0;
+    let enviados = 0, pedidos = 0, sinVinculo = 0, enLlamada = 0, privados = 0, cerrados = 0;
     for (const c of cands) {
       const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', c.did).toArray();
-      if (!subs.length) { sinVinculo++; continue; }
+      // 🔔 si lo pidió con el botón, también por privado: una vez por aviso, no los tres toques de «¡Te toca!»
+      const dm = c.n === 1 ? TB.pide(this, c.ev, c.did) : '';
+      if (!subs.length && !dm) { sinVinculo++; continue; }
       // ⚠️ LA PERSONA ENTERA O NADA —la pregunta a Discord y sus envíos—: si no entra en el tope de este minuto, sale
       // en el siguiente (no se anota nada)
-      if (pedidos + (c.voz ? 0 : 1) + subs.length > TOPE_TURNOS) continue;
+      if (pedidos + (c.voz ? 0 : 1) + subs.length + (dm ? 2 : 0) > TOPE_TURNOS) continue;
       // (b) ya está en la llamada: no se lo llama más por esta batalla. 🎙️ Con los micrófonos al día se sabe sin
       // preguntarle a Discord (la conexión de la llamada ve a todos los que están en un canal de voz de ese servidor)
       if (!c.voz) pedidos++;
       const enVoz = c.voz ? (c.voz.en || []).map(String).includes(String(c.did)) : await this.enLaLlamada(c.g, c.did);
+      const of = (this.indiceTurnos && this.indiceTurnos.o) || {};
+      const oficial = (p) => of[c.idx[claveTurno(p)]] || '';
+      const privado = async () => {
+        pedidos += 2;
+        const lado = (x) => String(x).split(/\s*[,+&]\s*/);
+        const otros = c.bat.lados.filter((l) => !lado(l).some((p) => String(c.idx[claveTurno(p)] || '') === String(c.did)));
+        const r = await REC.escribir(this, dm, c.did, TB.privadoMsg({ tipo: c.tipo, ev: c.ev, sv: c.sv, enVoz: enVoz === true, ronda: c.bat.r,
+          nombre: ((this.leer('nombres_vivo') || {})[c.L.id] || {}).n || c.L.nombre, url: (c.L.links || [])[0] || '',
+          contra: otros.map((l) => lado(l).map((p) => oficial(p) || p).join(' y ')).join(' y ') }));
+        if (r === 'ok') privados++; else if (r === 'cerrado') cerrados++;
+        return r;
+      };
       if (enVoz === true) {
-        this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', c.base + ':voz', ahora);
+        // 🔔 quien lo pidió se entera igual: puede estar en la llamada mirando otra cosa. La marca de «ya está en la llamada» lo
+        // callaría en «¡Te toca!», así que en «Eres el próximo» se anota sólo este aviso
+        const marca = dm && c.tipo === 'sigue' ? c.clave : c.base + ':voz';
+        this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', marca, ahora);
+        if (dm && await privado() === 'red') this.sql.exec('DELETE FROM hechos WHERE id = ?', marca);
         enLlamada++;
         continue;
       }
       this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', c.clave, ahora);
+      const porDm = dm ? await privado() : '';
       pedidos += subs.length;
-      const of = (this.indiceTurnos && this.indiceTurnos.o) || {};
-      const cuerpo = cuerpoTurno(c.L, c.bat, c.tipo, c.n, (p) => of[idx[claveTurno(p)]] || '');
+      const cuerpo = cuerpoTurno(c.L, c.bat, c.tipo, c.n, oficial);
       // ⚠️ con el mismo `topic`: si el teléfono estaba apagado, le llega sólo el último y no tres
       const estados = await Promise.all(subs.map((s) => empujar(s, cuerpo,
         { ttl: c.tipo === 'ahora' ? 3 * 60 : 10 * 60, topic: 'turno' + String(c.L.id).slice(-20) },
         this.env, new Map())));
-      let llego = 0, red = false;
+      let llego = porDm === 'ok' ? 1 : 0, red = porDm === 'red';
       estados.forEach((e, i) => {
         if (e >= 200 && e < 300) { enviados++; llego++; }
         else if (MUERTA(e)) this.sql.exec('DELETE FROM subs WHERE id = ?', subs[i].id);
@@ -16112,7 +16152,7 @@ export class Avisos {
     }
     if (llaves) {
       this.guardar('turnos', { t: ahora, llaves, llamados: cands.length, enviados, en_llamada: enLlamada,
-        sin_vinculo: sinVinculo, pedidos });
+        sin_vinculo: sinVinculo, pedidos, privados, cerrados });
     }
     return enviados;
   }
@@ -18373,6 +18413,7 @@ export class Avisos {
     this.sql.exec('DELETE FROM bandeja WHERE quien = ?', String(d.quien));
     // ⏰ de qué eventos se le avisó, y 🛠️ lo que Mods le quitó
     AN.olvidar(this, d.quien);
+    TB.olvidar(this, d.quien);
     HR.olvidar(this, d.quien);
     MA.olvidar(this, d.quien);
     // 🖼️ y su fondo, con las imágenes (13/10/2026)
@@ -20545,7 +20586,7 @@ export class Avisos {
       // ⚖️ y sus votos y comentarios a El Jurado
       ...JUR.TABLAS_QUIEN,
       // ⏰ de qué eventos se le avisó y si apagó ese aviso; 🛠️ y un silencio o una foto quitada, que siguen a la persona
-      ...AN.TABLAS_QUIEN, ...MA.TABLAS_QUIEN, ...HR.TABLAS_QUIEN,
+      ...AN.TABLAS_QUIEN, ...TB.TABLAS_QUIEN, ...MA.TABLAS_QUIEN, ...HR.TABLAS_QUIEN,
       // 🎁 y su prueba del Pase Premium: una por cuenta, también después de mudarse
       ...PRG.TABLAS_QUIEN,
       // 💼 y su sueldo del staff: qué lunes cobró y hasta cuándo va su Premium

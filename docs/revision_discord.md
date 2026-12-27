@@ -181,7 +181,7 @@ No hace falta para esta revisión. Al verificarla ya no se puede cambiar el nomb
 | La IA de Cloudflare | `bot/avisos.js:4707` (afiches) y `:6389` (imágenes que sube la gente), `bot/recibidor.js:291` |
 | Los dos programas que aprenden, **en pausa** | `bot/modelos_permiso.py` (el interruptor), `bot/decidir_aprende.py`, `bot/ulaya_aprende.py` |
 | Borrar lo de alguien | `bot/bajas.py` (archivos y KV), `bot/worker.js:3868`, `bot/avisos.js:17490`, `bot/olvidar.py` |
-| Los recordatorios por privado | `bot/recordatorios.js`, vigilado por `herramientas/sin_dm.py` |
+| Los avisos por privado, sólo a quien tocó el botón | `bot/recordatorios.js` y `bot/turno_boton.js` (el botón), vigilados por `herramientas/sin_dm.py` |
 
 Las reglas de Discord que se leyeron el 19/12/2026: [Developer Policy](https://support-dev.discord.com/hc/en-us/articles/8563934450327-Discord-Developer-Policy),
 [Developer Terms](https://support-dev.discord.com/hc/en-us/articles/8562894815383-Discord-Developer-Terms-of-Service),

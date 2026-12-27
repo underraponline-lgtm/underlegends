@@ -96,6 +96,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'juegos_ulaya.js',
            # ⏰ `anotado.js` y 🛠️ `mods_accion.js` desde el 22/12/2026 (15 minutos antes a quien se anotó, y Mods): avisos.js
            'anotado.js', 'mods_accion.js',
+           # 🔔 `turno_boton.js` desde el 26/12/2026 («Avísame cuando me toque»): avisos.js y worker.js
+           'turno_boton.js',
            # ⏰ `hora.js` desde el 26/12/2026 (la hora que le falta a un anuncio): avisos.js y worker.js
            'hora.js',
            # 📅 `programados.js` desde el 26/12/2026 (los eventos programados de cada servidor): avisos.js
