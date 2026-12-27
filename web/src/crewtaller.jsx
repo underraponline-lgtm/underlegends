@@ -5,7 +5,7 @@
 //
 // ✋ CÓMO SE USA: tocar una pieza la elige y enciende las que pueden cambiar de lugar con ella; se arrastra encima de una de
 // ésas, o se toca su nombre en el panel. Soltada en cualquier otro lado, vuelve sola. Un lugar vacío se toca y se llena.
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CartaCrew, liderDe, useCarta } from './crewcarta.jsx';
 import * as C from '../../bot/crew_carta.js';
 
@@ -115,10 +115,14 @@ function ElTag({ ed, datos }) {
 }
 
 /** `gente`: `mia.carta`, que trae cuántos verificados hay, cuántos faltan y hasta cuándo (`porGente()` de bot/crew_carta.js).
- *  `datos`: lo que pide `<CartaCrew>`, sin `de`: acá se elige con quién se mira, porque el modelo es de todos. */
-export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente }) {
+ *  `datos`: lo que pide `<CartaCrew>`, sin `de`: acá se elige con quién se mira, porque el modelo es de todos.
+ *  `alCambiar(carta)`: con cada cambio que se puede guardar. `noManda`: hoy no se puede mandar (quien lo usa dice por qué).
+ *  `pie`: lo que va debajo de los botones (si se guardó). */
+export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente, alCambiar, noManda, pie }) {
   const ed = useCarta(inicial, meritos), [pes, ponPes] = useState('ideas'), [quien, ponQuien] = useState('');
   const { carta } = ed, { v } = datosCrew, de = v.ks.includes(quien) ? quien : liderDe(v) || v.ks[0], datos = { ...datosCrew, de }, hoy = [carta.a, carta.b, carta.texto, carta.acento, carta.cmarco];
+  const vista = useRef(carta);
+  useEffect(() => { if (carta === vista.current || !ed.lista) return; vista.current = carta; if (alCambiar) alCambiar(carta); }, [carta, ed.lista, alCambiar]);
   return (
     <div className="ct">
       <div className="ct-mesa">
@@ -128,8 +132,9 @@ export function TallerCrew({ inicial, meritos, datos: datosCrew, alMandar, gente
         <p className="ct-aviso" role="status">{ed.aviso || (ed.noSeLee.length ? 'Con esos colores la letra no se lee' : ed.cerradas.length ? 'Puedes probarlo. Para mandarla falta ganar: ' + ed.cerradas.map(([l, k]) => C.opciones(l, meritos).find((o) => o.k === k).nombre).join(', ') : '')}</p>
         <div className="ct-fila" style={{ justifyContent: 'center' }}>
           <button type="button" disabled={!ed.puedeDeshacer} onClick={ed.deshacer}>Deshacer</button><button type="button" disabled={!ed.puedeRehacer} onClick={ed.rehacer}>Rehacer</button><button type="button" onClick={ed.alAzar}>Al azar</button>
-          {alMandar ? <button type="button" className="ct-cam" disabled={!ed.lista || ed.cerradas.length > 0 || !!(gente && gente.faltan)} onClick={() => alMandar(carta)}>Mandar a revisar</button> : null}
+          {alMandar ? <button type="button" className="ct-cam" disabled={!ed.lista || ed.cerradas.length > 0 || !!noManda || !!(gente && gente.faltan)} onClick={() => alMandar(carta)}>Mandar a revisar</button> : null}
         </div>
+        {pie}
         <Pieza ed={ed} /><LadoEstilos ed={ed} />
       </div>
       <div className="ct-panel">

@@ -158,12 +158,14 @@ export function linkCrew(id, cod) {
   return 'https://underlegends.pages.dev/c/' + cod;
 }
 
-export function accionCrew(cuerpo) {
+/** `callado`: el borrador de la tarjeta, que se guarda solo mientras se diseña: no vuelve a pedir todo, sólo lo anota en lo tuyo. */
+export function accionCrew(cuerpo, callado = false) {
   if (!W.conCuenta) return Promise.resolve({ error: 'red' });
   // 🛠️ como mod (mods.js), cada acción lleva la crew: el Worker mira si quien pide es Owner o Admin
-  const mod = E.modCrew;
+  const mod = E.modCrew, m = mod ? E.miaMod : E.mia;
+  if (callado && m && m.carta && cuerpo.carta) m.carta.borrador = cuerpo.carta;
   return W.conCuenta('/api/avisos/crew', mod ? Object.assign({}, cuerpo, { mod }) : cuerpo, 's').then((j) => {
-    if (j && j.ok) { pedirCrews(true); if (mod) pedirMiaMod(mod); else pedirMia(true); }
+    if (j && j.ok && !callado) { pedirCrews(true); if (mod) pedirMiaMod(mod); else pedirMia(true); }
     return j;
   });
 }
