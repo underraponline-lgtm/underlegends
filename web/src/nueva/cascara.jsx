@@ -9,6 +9,7 @@ import { limpio, norm, num, siglaDe } from '../liga.js';
 import { RED_NOMBRE, RED_SVG } from '../redes_ico.jsx';
 import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.jsx';
 import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
+import { Abajo, useBarra } from './barra.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const Equipo = lazy(() => import('./equipo.jsx'));
@@ -85,10 +86,13 @@ function rutaDeAviso(u) {
 }
 
 // ── la cabecera ──
-function Cabecera({ ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ulaya }) {
+function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ulaya }) {
   const [mega, setMega] = useState(-1);
   const caja = useRef(null);
   const marcada = DE_MENU[ruta.pagina] || '';
+  const barra = useBarra(caja, mega, setMega, marcada);
+  const enVivo = !!(liga.d && liga.vivo().length);
+  const insignia = liga.d && liga.d.r2 ? liga.d.r2 + '/web/k-insignia-premium.webp' : '';
   useEffect(() => { setMega(-1); }, [ruta.pagina, ruta.partes.join('/')]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (mega < 0) return undefined;
@@ -98,7 +102,7 @@ function Cabecera({ ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ulaya })
     W.addEventListener('pointerdown', afuera);
     return () => { W.removeEventListener('keydown', tecla); W.removeEventListener('pointerdown', afuera); };
   }, [mega]);
-  const va = (r) => { setMega(-1); ir(r); };
+  const va = (r) => { barra.quieto(); setMega(-1); ir(r); };
   const G = mega >= 0 ? MENU[mega] : null;
   return (
     <header className="cab" ref={caja}>
@@ -108,12 +112,14 @@ function Cabecera({ ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ulaya })
           <span className="ma-n">Under Legends<b>Rap en español</b></span>
           <b className="mam" aria-hidden="true">Under<br />Legends</b>
         </a>
-        <nav aria-label="Páginas" id="nav">
+        <nav aria-label="Páginas" id="nav" {...barra.nav}>
+          {/* con el mouse, el menú ya se abrió al pasar por encima: tocar la palabra lleva a su página. Con el dedo o el teclado, lo abre */}
           {MENU.map(([t, r, sub], i) => (sub
-            ? <button key={t} type="button" data-m={i} aria-expanded={mega === i} aria-current={marcada === t ? 'page' : undefined} className={marcada === t ? 'vd-on' : undefined} onClick={() => setMega(mega === i ? -1 : i)}>{t}</button>
-            : <button key={t} type="button" aria-current={marcada === t ? 'page' : undefined} className={marcada === t ? 'vd-on' : undefined} onClick={() => va(r)}>{t}</button>))}
+            ? <button key={t} type="button" data-m={i} aria-expanded={mega === i} aria-current={marcada === t ? 'page' : undefined} onClick={(e) => { if (e.detail && e.nativeEvent.pointerType === 'mouse') va(r); else setMega(mega === i ? -1 : i); }}>{t}{t === 'Eventos' && enVivo ? <i className="vvo" title="Hay algo en vivo" /> : null}</button>
+            : <button key={t} type="button" data-p={t} aria-current={marcada === t ? 'page' : undefined} onClick={() => va(r)}>{t}</button>))}
+          <i className="cbl" aria-hidden="true" />
         </nav>
-        <button type="button" className="prb" onClick={() => va('pase')}><span>Premium</span></button>
+        <button type="button" className="prb" onClick={() => va('pase')}>{insignia ? <img src={insignia} alt="" /> : null}<span>Premium</span></button>
         <button type="button" className="men" aria-expanded={menuAbierto} onClick={onMenu}>{menuAbierto ? 'Cerrar' : 'Menú'}</button>
         {ulaya}
         <button type="button" className="ico" aria-label="Buscar" onClick={() => onAbrir('bus')}><Lupa /></button>
@@ -127,7 +133,7 @@ function Cabecera({ ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ulaya })
         </button>
       </div>
       {G && G[2] ? (
-        <div className="meg" id="meg"><div className="mg"><ul>
+        <div className="meg" id="meg" {...barra.menu}><div className="mg"><ul>
           {G[2].map(([a, r, x]) => <li key={a}><button type="button" onClick={() => va(r)}><b className="gr">{a}</b>{x}</button></li>)}
         </ul></div></div>
       ) : null}
@@ -313,29 +319,6 @@ function Pie({ liga, ir, onRedes }) {
   );
 }
 
-// ── la barra de abajo, en el celular ──
-function Abajo({ ruta, ir, dc, onYo }) {
-  const p = ruta.pagina;
-  const B = [
-    ['Lobby', '', p === '', <path key="a" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" />],
-    ['Ranking', 'ranking', p === 'ranking', <path key="a" d="M3 12h5v9H3zM9.5 4h5v17h-5zM16 9h5v12h-5z" />],
-    ['Rapear', 'eventos', p === 'eventos', <path key="a" d="M9 3h6v10a3 3 0 0 1-6 0zM5 11h2.4a4.6 4.6 0 0 0 9.2 0H19a7 7 0 0 1-5.8 6.8V22h-2.4v-4.2A7 7 0 0 1 5 11z" />],
-    ['Videos', 'videos', p === 'videos', <path key="a" d="M2 5h20v14H2zm8 3.4v7.2l6-3.6z" fillRule="evenodd" />],
-  ];
-  return (
-    <div className="aba" role="navigation" aria-label="Accesos">
-      {B.map(([t, r, on, d]) => (
-        <button key={t} type="button" data-p={t === 'Rapear' ? 'lo de hoy' : undefined} className={on ? 'on' : undefined} aria-current={on ? 'page' : undefined} onClick={() => ir(r)}>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{d}</svg>{t}
-        </button>
-      ))}
-      <button type="button" onClick={onYo}>
-        {dc && dc.clave ? <Cara k={dc.clave} n={dc.n} t={26} lazy={false} /> : <img src="/ul.png" alt="" className="nv-yo-ul" />}{dc ? 'Tú' : 'Entrar'}
-      </button>
-    </div>
-  );
-}
-
 // ── ULAYA: su botón, y el panel de hoy (se baja al abrirla) ──
 const PanelUlaya = lazy(() => import('../ulaya.jsx').then((m) => ({ default: m.Ulaya })));
 function useUlaya() {
@@ -400,11 +383,11 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
     <>
       <a className="sal0" href="#nv-pagina" onClick={(e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); const el = r.getElementById && r.getElementById('nv-pagina'); if (el) el.focus(); }}>Saltar al contenido</a>
       {/* la Entrada trae su propia barra (como en la maqueta): sin la cabecera ni la barra de abajo */}
-      {sola ? null : <Cabecera ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
+      {sola ? null : <Cabecera liga={liga} ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
       <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} conUlaya={!U.oculta} />
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
       <Pie liga={liga} ir={ir} onRedes={hayRedes ? () => abrir('red') : null} />
-      {sola ? null : <Abajo ruta={ruta} ir={ir} dc={dc} onYo={() => abrir('yo')} />}
+      {sola ? null : <Abajo liga={liga} ruta={ruta} ir={ir} dc={dc} menu={MENU} onYo={() => abrir('yo')} />}
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
       {dc && dc.clave && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>

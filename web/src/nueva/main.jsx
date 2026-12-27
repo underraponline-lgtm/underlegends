@@ -8,6 +8,21 @@ import { cssBase } from '../css.js';
 import { ruedaDeCostado } from '../costado.js';
 import { vigilar } from '../ancha.js';
 
+// 🕓 LAS HORAS, COMO EN LA MAQUETA: «4 PM», «8:30 PM». La de hoy las escribe con el reloj del idioma, y en español el
+// navegador pone «16:00» a todo el mundo. Se cambia acá, una vez, porque TODA la página pregunta la hora por
+// `window.fmtHora` (comun.js) y las dos versiones nunca están abiertas a la vez. Quien eligió «24 horas» en Ajustes las
+// sigue viendo así. La zona es la de Ajustes (`opcTz()`), igual que siempre
+const deAntes = window.fmtHora;
+if (typeof deAntes === 'function') {
+  window.fmtHora = (d) => {
+    if (window.AJ && window.AJ.h12 === false) return deAntes(d);
+    try {
+      const o = window.opcTz ? window.opcTz({ hour: 'numeric', minute: '2-digit' }) : { hour: 'numeric', minute: '2-digit' };
+      return new Intl.DateTimeFormat('en-US', { ...o, hour12: true }).format(new Date(d)).replace(':00', '').replace(/\s+/g, ' ');
+    } catch (e) { return deAntes(d); }
+  };
+}
+
 const host = document.getElementById('inicio-nuevo');
 if (host && !host.shadowRoot) {
   const sombra = host.attachShadow({ mode: 'open' });
