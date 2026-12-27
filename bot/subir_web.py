@@ -327,6 +327,10 @@ def armar():
         'sc': (round(float(_comp.get(p.get('raw'), {}).get('score')
                            or p.get('score') or 0), 1) if _letra(p) else 0),
         'ovr': p.get('ovr') or 0,
+        # 👥 lo que la edición Crew de su Temporada dibuja y no viajaba: sus estilos de juego (`ej`, `[[estilo, nivel], …]`) y
+        # CUÁNTAS misiones cumplió (`mic`, el MIS de la carta: `mis`, abajo, son los puntos). Sólo quien está en una crew y
+        # tiene: el lobby tiene tope de peso
+        **_de_crew(p, _crew_de.get(_crew_norm(p.get('raw') or ''))),
         # 🇦🇷 el OVR Nacional (`_onac`, arriba), para ordenar las cartas de País de cada país
         **({'on': int(_onac[p['raw']])} if p.get('raw') and _onac.get(p['raw']) else {}),
         'wr': p.get('wr') or '',
@@ -4310,6 +4314,15 @@ def _asc_de(raw):
 
 
 _MIS = {}
+
+
+def _de_crew(p, crew):
+    """Lo de la edición Crew (`web/src/crewcarta.jsx`) de quien está en una crew: `{'ej': …, 'mic': …}`, cada uno si tiene."""
+    if not crew:
+        return {}
+    from comun import estilos_juego as _ESJ
+    x = {'ej': [list(e) for e in _ESJ.de(_clave(p))], 'mic': p.get('mis') or 0}
+    return {k: v for k, v in x.items() if v}
 
 
 def _mis_de(raw):

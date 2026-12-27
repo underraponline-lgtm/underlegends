@@ -15,6 +15,7 @@ import * as C from '../../bot/crew_carta.js';
 import { TEXTURAS, TEXTURA_TAM, SIMBOLOS, FORMAS } from '../../bot/escudo_piezas.js';
 import { Escudo, escudoDe } from './escudo.jsx';
 import { siluetaDe } from './sin_foto.js';
+import EST from './estilos_juego.json';
 
 export * from '../../bot/crew_carta.js';
 
@@ -37,15 +38,21 @@ export function cifrasCrew(v, liga, puesto) {
 /** Desde cuándo está alguien en la crew, en milisegundos, o 0. Las crews de antes se pasaron todas juntas el 19/10/2026: de su
  *  gente no se sabe desde cuándo está, y esa fecha no se muestra (tampoco la de la fundación). */
 export const desdeDe = (v, k) => { const g = (v.c.gente || []).find((x) => x[0] === k); return g && g[2] && !(v.c.oficial && g[2] === v.c.creada) ? g[2] : 0; };
+/** Sus puntos, escritos como en la Temporada (`puntos_k()` de 01_Temporada/normal_v3.py): 1250 → 1.3K, 12500 → 13K. */
+export const comoTemporada = (n) => (n >= 10000 ? Math.round(n / 1000) : (Math.round(n / 100) / 10).toFixed(1)) + 'K';
 /** Las cifras de un rapero en su crew, ya escritas, como `cifrasCrew()`. `sem`: sus puntos de la semana, si se saben. */
 export function cifrasSuyas(v, k, liga, sem) {
   const f = v.filas.find((x) => x.k === k), d = desdeDe(v, k), out = { dias: d ? mil(Math.max(0, Math.floor((liga.ahora - d) / DIA))) : '', semana: sem === undefined ? '' : mil(sem) };
   if (f) {
     const pts = Number(f.pts) || 0, todos = v.filas.reduce((n, x) => n + (Number(x.pts) || 0), 0), [du, dt] = [0, 1].map((i) => Number((f.du || [])[i]) || 0);
-    Object.assign(out, { puntos: mil(pts), eventos: mil(Number(f.ev) || 0), oros: mil(Number(f.oro) || 0), podios: mil(Number(f.pod) || 0), duelos: mil(du), porduelos: dt ? Math.round((du * 100) / dt) + '%' : '', letra: f.rg || '',
+    Object.assign(out, { puntos: comoTemporada(pts), eventos: mil(Number(f.ev) || 0), podios: mil(Number(f.pod) || 0), misiones: mil(Number(f.mic) || 0),
+      racha: (f.rch || [0, 0]).join('/'), mw: (Number(f.caz) || 0) + '/' + (Number(f.czd) || 0), oros: mil(Number(f.oro) || 0), duelos: mil(du), porduelos: dt ? Math.round((du * 100) / dt) + '%' : '', letra: f.rg || '',
       lugar: pts ? '#' + (v.filas.filter((x) => (Number(x.pts) || 0) > pts).length + 1) : '', aporte: pts ? Math.max(1, Math.round((pts * 100) / todos)) + '%' : '' });
   }
   for (const q of Object.keys(out)) if (!out[q]) delete out[q];
+  // las seis de la Temporada tienen su lugar aunque falte el dato, igual que allá, y sin haber competido van con «—»
+  if (f && !Number(f.ev)) for (const q of C.SEIS) out[q] = '';
+  for (const q of C.SEIS) out[q] = out[q] || '—';
   return out;
 }
 
@@ -214,6 +221,31 @@ function Foto({ c, p, r, id, url, sil, forma }) {
   return <><clipPath id={m}><rect x={q.x} y={q.y} width={q.w} height={q.h} /></clipPath>{piel === 'papel' ? <><rect x={b.x + 3} y={b.y + 5} width={w} height={h} fill="#030304" opacity="0.5" /><rect x={b.x} y={b.y} width={w} height={h} fill="#f6f6f6" /></> : piel === 'bloque' ? <rect x={b.x + 8} y={b.y + 8} width={w - 8} height={h - 8} fill={url ? ac : '#' + c.texto} /> : null}{img(q, clip)}</>;
 }
 
+// 🎭 SUS ESTILOS DE JUEGO, donde van en la Temporada (27/12/2026): saliendo por el borde DERECHO, a las mismas alturas y del mismo
+// tamaño. Los números son los de `CARTAS['temporada']` y `CENTRO` de comun/estilos_juego.py (los cuida la prueba); la forma, los
+// aros y los íconos, los de estilos_juego.json. No son una pieza: son de cada uno, y el Líder no los mueve ni los saca.
+export const EST_X = 299.6, EST_Y = [172.2, 221.2, 270.2], EST_LADO = 46;
+const ESTILO = Object.fromEntries(EST.estilos.map(([k, n, f, , ic]) => [k, { n, forma: EST.familias.find((x) => x[0] === f)[1], ic }]));
+/** Lo que se corre hacia adentro una letra que cae debajo de las insignias. */
+const EST_AIRE = 16;
+function Estilos({ c, id, de }) {
+  const f = EST_LADO / 100, ac = '#' + c.acento, osc = 'rgba(8,8,14,.9)', B = 5;
+  return de.map(([k, nivel], i) => {
+    const e = ESTILO[k]; if (!e) return null;
+    const d = EST.formas[e.forma], [x0, y0, x1, y1] = EST.caja[e.forma], m = id + 'e' + i, j = { d, strokeLinejoin: 'round' }, lleno = nivel >= 3 ? ac : 'url(#' + m + 'g)';
+    const s = EST.ico[e.forma] * (nivel >= 2 ? EST.ico_aro[e.forma] : 1), dentro = (w, col, q) => <path key={q} {...j} fill="none" stroke={col} strokeWidth={w} clipPath={'url(#' + m + 'c)'} />;
+    return <g key={k} transform={'translate(' + (EST_X - ((x0 + x1) / 2) * f) + ' ' + (EST_Y[i] - ((y0 + y1) / 2) * f) + ') scale(' + f + ')'} style={{ filter: 'drop-shadow(0 4px 6px rgba(0,0,0,.65))' }}>
+      <title>{e.n + ', nivel ' + nivel}</title>
+      <defs><linearGradient id={m + 'g'} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={'#' + c.a} /><stop offset="1" stopColor={'#' + c.b} /></linearGradient><clipPath id={m + 'c'}><path d={d} /></clipPath>
+        <mask id={m + 'm'} style={{ maskType: 'alpha' }}><image href={e.ic} x={50 - s / 2} y={EST.ico_y[e.forma] - s / 2} width={s} height={s} /></mask></defs>
+      <path {...j} fill={lleno} />{nivel === 1 ? dentro(B + 5, 'rgba(8,8,14,.75)') : null}
+      {(EST.aros[nivel] || []).map(([w, que], q) => dentro(2 * (B + w), que === 'osc' ? osc : que === 'claro' ? '#fff' : ac, q))}
+      {nivel === 0 ? <path {...j} fill="none" stroke="rgba(8,8,14,.8)" strokeWidth={B} /> : null}
+      <path {...j} fill="none" stroke={ac} strokeWidth={B} {...(nivel === 0 ? { pathLength: 100 * EST.puntos[e.forma], strokeDasharray: '62 38', strokeDashoffset: 31 } : {})} />
+      <rect x="0" y="0" width="100" height="100" fill={'#' + (nivel >= 3 ? C.sobre(c.acento) : c.texto)} mask={'url(#' + m + 'm)'} /></g>;
+  });
+}
+
 /** ¿Le toca la edición Crew? La crew tiene su tarjeta y esa persona ya tiene la Temporada (`f.c`, lo que dijo `verificados.puede()`):
  *  la edición no la regala. */
 export const tieneEdicion = (v, k) => !!v.c.carta && ((v.filas.find((f) => f.k === k) || {}).c || []).includes('temporada');
@@ -225,7 +257,10 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   const k0 = de || liderDe(v) || v.ks[0], yo = v.filas.find((f) => f.k === k0) || { k: k0, n: k0 }, rol = ((v.c.gente || []).find((g) => g[0] === k0) || [])[1], desde = desdeDe(v, k0);
   const sus = (typeof suyas === 'function' ? suyas(k0) : suyas) || {}, compas = v.ks.filter((k) => k !== k0), mes = (ms) => { const f = new Date(ms); return MESES[f.getUTCMonth()] + ' ' + f.getUTCFullYear(); };
   const caja = (q) => { const x = C.caja(c, q); return x ? C.enPixeles(x) : null; };
-  const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 24, w: 390, h: 390 } : caja('logo');
+  // 🎭 lo que cae debajo de sus estilos se corre hacia adentro; quien no tiene estilos la ve igual que siempre
+  const ej = (yo.ej || []).filter(([k]) => ESTILO[k]).slice(0, 3), hasta = ej.length ? EST_Y[ej.length - 1] + EST_LADO / 2 : 0;
+  const aire = (r, lado) => (!ej.length || r.x + r.w < EST_X - EST_LADO / 2 || r.y > hasta || r.y + r.h < EST_Y[0] - EST_LADO / 2 ? r : lado === 'centro' ? { ...r, x: r.x + EST_AIRE, w: r.w - EST_AIRE * 2 } : { ...r, w: r.w - EST_AIRE });
+  const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 24, w: 390, h: 390 } : aire(caja('logo'), 'der');
   const lado = Math.min(rl.w, rl.h) - 10, esc = escudoDe(v.logo, nombre);
   const lx = L.lado === 'izq' ? rl.x + 5 : L.lado === 'der' ? rl.x + rl.w - lado - 5 : rl.x + (rl.w - lado) / 2, ly = rl.y + (rl.h - lado) / 2;
   const gira = (p, r) => (p.giro ? 'rotate(' + p.giro + ' ' + (r.x + r.w / 2) + ' ' + (r.y + r.h / 2) + ')' : undefined);
@@ -289,14 +324,16 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
       })}</>;
     }
     // las cifras: la que no tiene dato no deja un hueco, las demás se reparten el lugar
-    const van = q === 'suyas' ? sus : cifras, blo = c[q], rotulo = (k) => C.rotulo(c, q, k), cs = blo.cuales.filter((k) => van[k]), cols = blo.forma === 'fila' ? cs.length : blo.forma === 'columna' ? 1 : 2, fil = Math.ceil(cs.length / cols);
+    const van = q === 'suyas' ? sus : cifras, blo = c[q], rotulo = (k) => C.rotulo(c, q, k), cs = blo.cuales.filter((k) => van[k]), cols = blo.forma === 'fila' ? cs.length : blo.forma === 'columna' ? 1 : blo.forma === 'tres' ? 3 : 2, fil = Math.ceil(cs.length / cols);
     if (!cs.length) return null;
     // todas del mismo tamaño: el de la que menos entra
     const cl = ['condensada', 'sombra', 'doble', 'angosta', 'ancha'].includes(c.letra) ? (c.letra === 'ancha' || c.letra === 'angosta' ? c.letra : 'condensada') : 'gruesa';
-    const tam = Math.min((r.h / fil) * (cl === 'condensada' ? 0.6 : 0.5), ...cs.map((k) => entra(van[k], r.w / cols + 6, cl)));
-    const rot = Math.min((r.h / fil) * 0.36 * 0.62, ...cs.map((k) => entra(rotulo(k), r.w / cols + 8, 'gruesa')));
+    // las seis en un renglón: cada una se lleva el ancho que su número pide, y así «148K» no achica a las demás
+    const pesos = cs.map((k) => (cols > 4 ? Math.max(3.2, [...van[k]].length + 1) : 1)), todo = pesos.reduce((n, x) => n + x, 0) / fil, ancho = (i) => (cols > 4 ? (r.w * pesos[i]) / todo : r.w / cols), aireLetra = r.w / cols < 60 ? 13 : 6;
+    const tam = Math.min((r.h / fil) * (cl === 'condensada' ? 0.6 : 0.5), ...cs.map((k, i) => entra(van[k], ancho(i) + aireLetra, cl)));
+    const rot = Math.min((r.h / fil) * 0.36 * 0.62, ...cs.map((k, i) => entra(rotulo(k), ancho(i) + 8, 'gruesa')));
     return <>{cs.map((k, i) => {
-      const w = r.w / cols, h = r.h / fil, b = { x: r.x + (i % cols) * w, y: r.y + Math.floor(i / cols) * h, w, h };
+      const w = ancho(i), h = r.h / fil, b = { x: r.x + (cols > 4 ? pesos.slice(0, i).reduce((n, x) => n + x, 0) * (r.w / todo) : (i % cols) * w), y: r.y + Math.floor(i / cols) * h, w, h };
       return <g key={k}><Texto r={{ ...b, h: h * 0.66 }} lado={p.lado} txt={van[k]} col={tx} letra={cl} tam={tam} /><Texto r={{ ...b, y: b.y + h * 0.6, h: h * 0.36 }} lado={p.lado} txt={rotulo(k).toUpperCase()} col={ac} tam={rot} peso={800} /></g>;
     })}</>;
   };
@@ -307,12 +344,12 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
     const r = caja(q), p = c.piezas[q];
     if (!r) return null;
     if (q === 'foto') return <g key={q} transform={gira(p, r)}>{retrato}</g>;
-    const pl = placa(c, p, q, r), x = dentro(q, { ...r, col: pl.col, ac: pl.ac }, p);
+    const pl = placa(c, p, q, r), x = dentro(q, { ...aire(r, q === 'suyas' || q === 'cifras' ? 'der' : p.lado), col: pl.col, ac: pl.ac }, p);
     // sin dato no hay pieza, ni su placa
     return x ? <g key={q} transform={gira(p, r)}>{pl.fondo}{x}</g> : null;
   });
   return (
-    <svg className="crew-carta" viewBox={'0 0 ' + C.ANCHO + ' ' + C.ALTO} role="img" aria-label={'La tarjeta de ' + (yo.n || k0) + ', de la crew ' + nombre}>
+    <svg className="crew-carta" viewBox={'0 0 ' + C.ANCHO + ' ' + C.ALTO} style={{ overflow: 'visible' }} role="img" aria-label={'La tarjeta de ' + (yo.n || k0) + ', de la crew ' + nombre}>
       <defs><clipPath id={id + 's'}><path d={d} /></clipPath></defs>
       <g clipPath={'url(#' + id + 's)'}>
         <Escena c={c} id={id} foto={foto} letras={letras} /><Textura c={c} id={id} />
@@ -323,6 +360,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
         {L.t === 'fondo' ? null : logo}{piezas}
         <Marco c={c} d={d} />
       </g>
+      <Estilos c={c} id={id} de={ej} />
     </svg>
   );
 }

@@ -39,12 +39,12 @@ El Líder elige entre 12 plantillas, 14 paletas (y cinco colores libres), 13 for
 9 letras y sus efectos; qué piezas van, su tamaño, su lado, su piel, su color y su inclinación; y **dónde va cada una**: es una cuadrícula
 de 12 por 16.
 
-- **Del rapero**: su OVR, foto (de fondo o en ocho pieles, una con la forma del logo de la crew), nombre, sus cifras (11 para elegir), rol, rango,
+- **Del rapero**: su OVR, foto (de fondo o en ocho pieles, una con la forma del logo de la crew), nombre, sus cifras (las seis de la Temporada y hasta dos más de otras 8), rol, rango,
   país y desde cuándo está.
 - **De la crew**: logo, nombre, sigla, frase, sus cifras (16 para elegir), tier, puesto, semanas unidas, países, fundación, la figura, el
   Líder y los compañeros.
 
-La foto, el OVR y el nombre del rapero, y el logo y el nombre de la crew, van siempre, y los tres del rapero tienen un tamaño mínimo que el
+La foto, el OVR, el nombre y las seis cifras del rapero, y el logo y el nombre de la crew, van siempre, y los tres primeros tienen un tamaño mínimo que el
 taller no deja bajar. Con la foto de fondo, nada puede tapar la cara. Si van las
 dos piezas de cifras, lo que se repite dice «Puntos crew». A las crews que la Liga pasó el 19/10/2026 no se les sabe la fecha de su gente,
 así que ahí no sale ni «desde cuándo está» ni la fundación.
@@ -99,3 +99,16 @@ El estilo final de cada cosa y del editor. En el perfil va en el lugar de la Tem
    `herramientas/resellar_estilos.py` de modelo. Si no, se redibujan las cartas de todos.
 2. Primero el Worker y después el ciclo: los méritos se dan por mandados cuando el Worker dice cuántos anotó.
 3. `bot/paginas/inicio/` no va en la rama: se construye al integrar.
+
+## Las seis cifras y los estilos de juego (27/12/2026)
+
+- **Las seis de la Temporada van siempre** (`SEIS`): PTS, EVT, POD, MIS, RCH y MW, con las mismas siglas, orden y formato que
+  `01_Temporada/normal_v3.py` (lo compara la prueba). El Líder elige dónde y en qué forma: en fila, en columna, de a dos o de a tres.
+  Si una forma de tarjeta se angosta abajo, `acomodar()` las pasa de a tres o de a dos.
+- **Los estilos de juego** salen por el borde derecho, a las mismas alturas y del mismo tamaño que en la Temporada (`EST_X`, `EST_Y`,
+  `EST_LADO`, atados a `comun/estilos_juego.py` por la prueba). Son de cada rapero: el Líder no los mueve ni los saca, y quien no
+  eligió ninguno no los lleva. Toman los colores de la tarjeta; el nivel se lee igual que en las otras.
+- ⚠️ **Sobresalen unos 22 px**: la tarjeta se dibuja con `overflow: visible`, y lo que la contenga no puede cortarla. Dos tarjetas
+  juntas se comparan por el cuerpo (300 × 438). La imagen WebP va a salir de 330 de ancho, como la Temporada con estilos.
+- **Los datos**: `rch`, `caz` y `czd` ya venían en cada fila del lobby. Se suman `mic` (cuántas misiones cumplió; `mis` son los puntos)
+  y `ej` (`[[estilo, nivel], …]`), sólo de quien está en una crew: `_de_crew()` de `bot/subir_web.py`.

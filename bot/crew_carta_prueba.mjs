@@ -25,7 +25,7 @@ ok(JSON.stringify(C.cartaValida(Object.assign(copia(base), { malo: '<script>', q
 ok(cambia((c) => { c.silueta = 'constructor'; }).error && cambia((c) => { c.efecto = '__proto__'; }).error && cambia((c) => { c.a = 'red'; }).error === 'color'
   && cambia((c) => { c.piezas.logo.x = 1.5; }).error && cambia((c) => { c.piezas.logo.t = 'toString'; }).error && cambia((c) => { c.cifras.cuales = ['puntos', 'puntos']; }).error
   && cambia((c) => { c.piezas = null; }).error && C.cartaValida(null).error && C.cartaValida([]).error && cambia((c) => { c.fuerza = 9; }).error, 'lo que no está en el catálogo no pasa');
-ok(C.OBLIGATORIAS.join() === 'foto,ovr,rapero,logo,nombre' && C.OBLIGATORIAS.every((q) => cambia((c) => { delete c.piezas[q]; }).error === 'falta_pieza' && C.sacar(base, q) === base), 'la foto, el OVR y el nombre del rapero, y el logo y el nombre de la crew, van siempre');
+ok(C.OBLIGATORIAS.join() === 'foto,ovr,rapero,suyas,logo,nombre' && C.OBLIGATORIAS.every((q) => cambia((c) => { delete c.piezas[q]; }).error === 'falta_pieza' && C.sacar(base, q) === base), 'la foto, el OVR, el nombre y las cifras del rapero, y el logo y el nombre de la crew, van siempre');
 ok(cambia((c) => { c.piezas.nombre.y = 5; }).error === 'mal_puesta' && cambia((c) => { c.piezas.gente.x = 3; }).cual === 'afuera', 'ni encimadas ni afuera');
 ok(cambia((c) => { c.silueta = 'pico'; }).cual === 'corta' && !C.problemas(base).length, 'lo que la silueta corta no vale');
 ok(cambia((c) => { c.texto = '202024'; }).error === 'no_se_lee' && cambia((c) => { c.fondo = 'partido'; c.b = 'f6f6f6'; }).error === 'no_se_lee' && cambia((c) => { c.fondo = 'liso'; c.b = 'f6f6f6'; }).carta,
@@ -72,16 +72,24 @@ ok(C.cartaValida(C.vestir(base, 'nombre', { piel: 'cinta', giro: -2, tinta: 'ace
   && C.cartaValida(C.vestir(base, 'logo', { piel: 'constructor' })).error && cambia((c) => { c.escena = 'https://x.com/a.png'; }).error && cambia((c) => { c.velo = 0; }).error && igual(C.cartaValida(C.vestir(base, 'nombre', { piel: 'suelta', giro: 0, tinta: 'texto' })).carta, C.cartaValida(base).carta), 'cómo va puesta cada pieza sale del catálogo, y lo de siempre no se guarda');
 
 // ── es de cada rapero (27/12/2026) ──
-ok(plan.every((p) => ['m', 'g', 'x', 'fondo'].includes(C.PLANTILLAS[p].piezas.foto.t) && C.PLANTILLAS[p].suyas), 'en todas las plantillas están su foto y sus cifras');
+ok(plan.every((p) => ['m', 'g', 'x', 'fondo'].includes(C.PLANTILLAS[p].piezas.foto.t) && C.desdePlantilla(p, 'liga').suyas.cuales.join() === C.SEIS.join()), 'en todas las plantillas están su foto y las seis de la Temporada');
 const por = C.desdePlantilla('portada', 'liga'), enCara = C.mover(por, 'rol', 4, 4);
 ok(C.cartaValida(enCara).cual === 'tapa' && C.soltar(por, 'rol', 4, 4).hizo !== 'movio' && vale(C.soltar(por, 'rol', 4, 4).carta) && !C.problemas(C.mover(base, 'pais', 0, 5)).some((z) => z[0] === 'tapa'), 'con la foto de fondo nada tapa la cara');
 ok(C.poner(por, 'logo', 'fondo') === null && C.cartaValida(Object.assign(copia(por), { piezas: Object.assign(copia(por.piezas), { logo: { x: 0, y: 0, t: 'fondo', lado: 'centro' } }) })).error === 'mal_puesta', 'de fondo va una sola: la foto o el logo');
 ok(plan.filter((p) => p !== 'mural').every((p) => { const n = C.poner(C.desdePlantilla(p, 'liga'), 'foto', 'fondo'); return !n || C.cartaValida(n).carta; }), 'llevar la foto al fondo acomoda lo demás, o avisa');
-ok(cambia((c) => { c.suyas.cuales = ['gente']; }).cual === 'suyas' && cambia((c) => { c.suyas = { cuales: ['puntos', 'eventos', 'podios', 'duelos', 'lugar'], forma: 'fila' }; }).error === 'cifras_fila' && cambia((c) => { c.suyas.cuales = []; }).carta.piezas.suyas === undefined, 'sus cifras salen de su propio catálogo');
-const dosB = C.ponerCifras(C.desdePlantilla('lateral', 'liga'), ['puntos', 'gente'], 'fila');
-ok(C.rotulo(dosB, 'cifras', 'puntos') === 'Puntos crew' && C.rotulo(dosB, 'cifras', 'gente') === 'Gente' && C.rotulo(dosB, 'suyas', 'puntos') === 'Puntos', 'los puntos de la crew y los suyos no se confunden');
+ok(cambia((c) => { c.suyas.cuales = ['gente']; }).cual === 'suyas' && cambia((c) => { c.suyas.cuales = C.SEIS.concat('duelos'); }).error === 'cifras_fila' && C.SEIS.every((k) => cambia((c) => { c.suyas.cuales = C.SEIS.filter((x) => x !== k); }).error === 'falta_pieza') && C.ponerCifras(base, ['duelos'], 'fila', 'suyas') === null, 'las seis de la Temporada no se sacan, y en un renglón no entra otra');
+const dosB = C.ponerCifras(C.desdePlantilla('mitad', 'liga'), ['puntos', 'gente'], 'fila');
+ok(C.rotulo(dosB, 'cifras', 'puntos') === 'Puntos crew' && C.rotulo(dosB, 'cifras', 'gente') === 'Gente' && C.rotulo(dosB, 'suyas', 'puntos') === 'PTS', 'los puntos de la crew y los suyos no se confunden');
 ok(JSON.stringify(C.ROL_CARTA) === JSON.stringify(CW.ROL_NOMBRE) && C.DEL_RAPERO.every((q) => q in C.PIEZAS) && Object.keys(C.PIEZAS).every((q) => C.NOMBRE_PIEZA[q] && (C.PIEZAS[q] || C.BLOQUES[q])), 'los roles son los de la crew, y cada pieza tiene nombre y tamaño');
 ok(pal.every((q) => plan.every((p) => !C.noSeLee(C.desdePlantilla(p, q)).length)), 'también sobre una foto cualquiera la letra se lee');
+
+// ── las seis y los estilos, contra la Temporada de verdad (27/12/2026) ──
+{ const fs = await import('node:fs'), lee = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+  const st = lee('../01_Temporada/normal_v3.py').match(/st\s*=\s*\[\(pts[\s\S]*?'MW'\)/)[0];
+  ok([...st.matchAll(/'([A-Z]+)'\)/g)].map((m) => m[1]).join() === C.SEIS.map((k) => C.SUYAS[k][0]).join(), 'las mismas seis siglas que la Temporada, en su orden');
+  const py = lee('../comun/estilos_juego.py'), jsx = lee('../web/src/crewcarta.jsx'), n = (re, t) => (t.match(re) || [])[1];
+  const [a, z] = n(/^BANDA = \((.*?)\)/m, py).split(',').map(Number), alto = (z - a - 6) / 3, y = [0, 1, 2].map((i) => Math.round((a + alto / 2 + i * (alto + 3)) * 10) / 10);
+  ok(n(/EST_X = ([\d.]+)/, jsx) === n(/'temporada':\s*\{'borde': 5, 'x': ([\d.]+)/, py) && n(/EST_Y = \[(.*?)\]/, jsx) === y.join(', ') && Number(n(/EST_LADO = (\d+)/, jsx)) === Number(n(/^LADO = ([\d.]+)/m, py)), 'los estilos de juego van en el mismo lugar que en la Temporada'); }
 
 // ── lo que se gana ──
 const listas = { silueta: C.SILUETAS, fondo: C.FONDOS, escena: C.ESCENAS, textura: C.TEXTURAS_CARTA, marco: C.MARCOS, letra: C.LETRAS, efecto: C.EFECTOS };
