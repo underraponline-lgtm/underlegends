@@ -1321,6 +1321,18 @@ export default {
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
+    // 🙋 ANOTARSE A UN EVENTO (27/12/2026, bot/anotarse.js): lo tuyo, anotarte y bajarte. Con la sesión: NUNCA por el borde.
+    // Apagado hasta la página nueva: contesta `on: 0`
+    if (url.pathname === '/api/anotarse' || url.pathname === '/api/anotarse/anotar' || url.pathname === '/api/anotarse/bajar') {
+      const post = url.pathname !== '/api/anotarse';
+      if (req.method !== (post ? 'POST' : 'GET')) return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await fetch(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 2000) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
     // 🔁 LOS QUE VUELVEN (28/11/2026, bot/regreso.js): tus revanchas y tu crew, y el llamado. Con la sesión de quien mira
     // (cada uno ve lo suyo), así que NUNCA por el borde. Apagado hasta el sí de Dlx: contesta `on: false`
     if (url.pathname === '/api/regreso' || url.pathname === '/api/regreso/llamar') {

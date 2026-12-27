@@ -1,0 +1,122 @@
+// 🙋 La prueba de anotarse a un evento desde la página (27/12/2026, bot/anotarse.js): apagado de fábrica, qué escribe el bot y de quién es, en qué
+// canal, una sola vez, los «no» con su razón, bajarse, entrar al servidor con el mismo toque y las puertas. node bot/anotarse_prueba.mjs
+import * as W from './anotarse.js';
+
+let fallas = 0, bien = 0;
+const ok = (c, t, extra) => {
+  if (c) { bien += 1; console.log('  ✅ ' + t); } else { fallas += 1; console.log('  🔴 ' + t + (extra !== undefined ? '\n     ' + JSON.stringify(extra).slice(0, 700) : '')); }
+};
+const ANA = '700000000000000001', BEA = '700000000000000002', G = '800000000000000001';
+const C_AN = '810000000000000001', C_IN = '810000000000000002', C_IN2 = '810000000000000003';
+const META = { inscribir: { FFA: [[C_IN2, 'otra', 'zzz'], [C_IN, 'cat1', 'abc']], DRA: [[C_AN, 'cat1', 'dra']] } };
+
+// ── lo puro ──
+const m = (id, bot, content) => ({ author: { id, bot }, content });
+ok(W.autorDe(m(ANA, false, 'Ana')) === ANA && W.autorDe(m(W.APP, true, W.textoDe('Ana', 'ar', ANA))) === ANA && W.autorDe(m('9', true, 'x <@' + ANA + '>')) === '' && W.autorDe(m(W.APP, true, 'INSCRIPCIONES ABIERTAS')) === '',
+  'la que pone el bot es de la persona que menciona; la de otro bot, de nadie');
+ok(W.textoDe('Ana', 'ar', ANA) === 'Ana 🇦🇷 <@' + ANA + '>', 'lo que escribe: nombre, bandera y la cuenta');
+ok(W.nombreLimpio(' Lil  Ana 🇦🇷 ').aka === 'Lil Ana' && ['x', 'yo', 'https://a.b', '@everyone', '<@1>', 'a b c d', 'uno/dos', 'q'.repeat(30), '¿ana?'].every((x) => W.nombreLimpio(x).error), 'un nombre, no una frase, un link ni una mención');
+const url = 'https://discord.com/channels/' + G + '/' + C_AN + '/1';
+ok(W.canalDe(url, META.inscribir.FFA, [{ id: C_AN, p: 'cat1' }]) === C_IN && W.canalDe(url, META.inscribir.FFA, []) === C_IN2 && W.canalDe(url, META.inscribir.DRA, []) === '' && W.canalDe(url, null, null) === '',
+  'el canal de su categoría, si no el primero, y nunca el del anuncio');
+const x1 = [{ texto: 'INSCRIPCIONES ABIERTAS' }, { texto: 'Ana 🇦🇷' }, { texto: '¿ya cerradas las inscripciones?' }];
+ok(!W.cerradas(x1) && W.cerradas([...x1, { texto: 'INSCRIPCIONES CERRADAS' }]) && !W.cerradas([{ texto: 'inscripciones cerradas' }, { texto: 'se abren inscripciones' }]), 'cerradas: lo último que se dijo, y una pregunta no cierra');
+
+let DatabaseSync = null;
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { DatabaseSync = null; }
+if (!DatabaseSync) console.log('  ⓘ sin node:sqlite (Node ' + process.version + '): el objeto no se prueba');
+else {
+  const A = await import('./avisos.js');
+  const db = new DatabaseSync(':memory:');
+  let escritas = 0, kv = 0;
+  const sql = { exec(q, ...ps) {
+    const t = String(q).trim();
+    if (!ps.length && /;\s*\S/.test(t)) { db.exec(t); return { toArray: () => [], rowsWritten: 0 }; }
+    const st = db.prepare(t);
+    if (/^\s*(SELECT|WITH|PRAGMA)/i.test(t)) { const rows = st.all(...ps); return { toArray: () => rows, rowsWritten: 0 }; }
+    const r = st.run(...ps); escritas += Number(r.changes);
+    return { toArray: () => [], rowsWritten: Number(r.changes) };
+  } };
+  const o = new A.Avisos({ storage: { sql, setAlarm() {}, getAlarm() { return null; } }, blockConcurrencyWhile: async (f) => f() },
+    { DISCORD_TOKEN: 'x'.repeat(30), KV: { get: async (k) => (k === 'meta' ? JSON.stringify(META) : null), put: async () => { kv += 1; } } });
+  await new Promise((r) => setTimeout(r, 5));
+  const pedir = async (ruta, d) => { const r = await o.fetch(new Request('https://avisos/' + ruta, { method: 'POST', body: JSON.stringify(d), headers: { 'content-type': 'application/json' } })); return r.json(); };
+  // 🌐 Discord de mentira
+  const dc = [], real = globalThis.fetch;
+  let dentro = 200, manda = 200, borra = 204, une = 201, n = 0;
+  globalThis.fetch = async (u, op = {}) => {
+    const s = String(u), me = op.method || 'GET';
+    dc.push([me, s.replace('https://discord.com/api/v10', ''), op.body ? JSON.parse(op.body) : null]);
+    if (me === 'PUT') return new Response(une === 201 ? '{}' : JSON.stringify({ code: 30001 }), { status: une });
+    if (me === 'DELETE') return new Response(null, { status: borra });
+    if (/\/members\//.test(s)) return new Response('{}', { status: dentro });
+    if (me === 'POST') { n += 1; return new Response(JSON.stringify({ id: '82000000000000000' + n }), { status: manda }); }
+    return new Response('[]');
+  };
+  const H1 = 3600000, sf = (t) => String((BigInt(t - 1420070400000) << 22n));
+  const EV1 = sf(Date.now() - 2 * H1), EV2 = sf(Date.now() - 2 * H1 + 5), EV3 = sf(Date.now() - 2 * H1 + 9);
+  const poner = (id, sv, ini) => o.sql.exec('INSERT INTO avisos (id, sv, cuerpo, estado, creado, desde, hasta) VALUES (?, ?, ?, 1, ?, 0, 0)', id, sv,
+    JSON.stringify({ tipo: 'evento', sv, t: 'COPA', ini, url: 'https://discord.com/channels/' + G + '/' + C_AN + '/' + id }), Date.now());
+  poner(EV1, 'FFA', Date.now() + H1); poner(EV2, 'DRA', Date.now() + H1); poner(EV3, 'FFA', Date.now() - H1);
+  o.guardar('canales', { lista: [{ id: C_AN, p: 'cat1' }] });
+  const a = (quien, ev, x) => pedir('anotarse-anotar', Object.assign({ quien, ev, aka: 'Ana', cc: 'ar', lista: true }, x));
+
+  ok((await a(ANA, EV1)).error === 'apagado' && !dc.length && (await pedir('anotarse-ver', { quien: ANA })).on === 0, 'de fábrica está apagado y no toca Discord');
+  await pedir('anotarse-ciclo', { accion: 'prender' });
+  const r1 = await a(ANA, EV1);
+  const post = dc.find((x) => x[0] === 'POST');
+  ok(r1.ok && post[1] === '/channels/' + C_IN + '/messages' && post[2].content === 'Ana 🇦🇷 <@' + ANA + '>' && !post[2].allowed_mentions.parse.length && post[2].enforce_nonce && post[2].nonce.length <= 25,
+    'escribe en el canal de ese evento, sin que suene', [r1, post]);
+  const ins = db.prepare('SELECT autor_id, texto FROM inscritos').all();
+  ok(ins.length === 1 && ins[0].autor_id === ANA && A.anotadosDe([{ id: EV1, sv: 'FFA', ini: Date.now() + H1, pub: 1 }], [{ sv: 'FFA', pub: 2, texto: ins[0].texto, autor_id: ANA }])[EV1][0].aka === 'Ana', 'y ya sale en la lista de anotados, a su nombre', ins);
+  dc.length = 0;
+  const r2 = await a(ANA, EV1);
+  ok(r2.ya === 1 && r2.web === 1 && !dc.length, 'dos veces no: ya está', r2);
+  o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES ('5', ?, '', 'FFA', ?, 'bea', ?, 1, 'Bea 🇨🇱')", C_IN, BEA, Date.now());
+  const r3 = await a(BEA, EV1);
+  ok(r3.ya === 1 && !r3.web && !dc.length, 'si ya te anotaste en Discord, no te pone otra vez', r3);
+  ok((await a(ANA, EV2)).error === 'sin_canal' && (await a(ANA, EV3)).error === 'empezo' && (await a(ANA, '123456789012345678')).error === 'no_existe' && (await a(ANA, EV1 + '9')).error && !dc.length, 'sin canal, ya empezado o que no existe: dice cuál');
+  const CIRO = '700000000000000003';
+  ok((await a(CIRO, EV1, { lista: false, aka: 'https://x.y' })).error === 'nombre' && (await a(CIRO, EV1, { lista: false, cc: '' })).error === 'pais' && !dc.length, 'quien no está en la Lista: un nombre de verdad y su país');
+  dentro = 404;
+  const r4 = await a(CIRO, EV1, { lista: false, aka: 'Ciro' });
+  dentro = 200; manda = 403;
+  const r5 = await a(CIRO, EV1, { lista: false, aka: 'Ciro' });
+  manda = 200;
+  ok(r4.error === 'afuera' && r5.error === 'sin_permiso' && !db.prepare('SELECT 1 FROM anot_web WHERE quien = ?').all(CIRO).length, 'afuera del servidor o sin permiso: no queda a medias', [r4, r5]);
+  const r6 = await a(CIRO, EV1, { lista: false, aka: 'Ciro', cc: 'co' });
+  const v6 = await pedir('anotarse-ver', { quien: CIRO });
+  ok(r6.ok && v6.aka === 'Ciro' && v6.cc === 'co' && v6.ev.join() === EV1, 'y su nombre y su país se recuerdan para la próxima', v6);
+  borra = 500; const b0 = await pedir('anotarse-bajar', { quien: CIRO, ev: EV1 }); borra = 204; dc.length = 0;
+  const b1 = await pedir('anotarse-bajar', { quien: CIRO, ev: EV1 }), b2 = await pedir('anotarse-bajar', { quien: BEA, ev: EV1 });
+  ok(b0.error === 'discord' && b1.ok && dc.length === 1 && dc[0][0] === 'DELETE' && b2.error === 'no_esta' && db.prepare('SELECT 1 FROM inscritos WHERE autor_id = ?').all(BEA).length === 1, 'bajarse borra el mensaje del bot, y nunca el que escribiste tú', [b0, b1, b2]);
+  o.sql.exec("INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) VALUES ('6', ?, '', 'FFA', '9', 'org', ?, 1, 'INSCRIPCIONES CERRADAS')", C_IN, Date.now());
+  ok((await a(CIRO, EV1)).error === 'cerradas', 'con las inscripciones cerradas, no escribe');
+  await pedir('anotarse-ciclo', { accion: 'no', no: ['ffa', '<x>'] });
+  ok((await a(CIRO, EV1)).error === 'sin_canal', 'un servidor que no lo quiere queda afuera');
+  await pedir('anotarse-ciclo', { accion: 'no', no: [] });
+
+  // ⚡ las puertas del Worker
+  const lleg = []; let frena = 0;
+  const env = { DISCORD_TOKEN: 'x', AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async (u, op) => { const r = String(u).split('/').pop(); lleg.push([r, JSON.parse(op.body)]); return new Response(JSON.stringify(r === 'anotarse-guild' ? { g: G } : { ok: true })); } }) } };
+  const hit = async (p, met, cuerpo, ses, ciclo) => { const r = await W.ruta(new Request('https://x' + p, { method: met, body: cuerpo ? JSON.stringify(cuerpo) : undefined }), env, !!ciclo, async () => ses || '', { persona: async (id) => (id === ANA ? { aka: 'Ana', cc: 'ar' } : {}), frenado: () => frena, deToken: async (t) => (t === 'tokendeana1' ? ANA : BEA) }); return [r.status, await r.text()]; };
+  const p0 = [(await hit('/anotarse/anotar', 'POST', { ev: EV1 }))[0], (await hit('/anotarse/anotar', 'GET', null, ANA))[0], (await hit('/anotarse/anotar', 'POST', { ev: 'x' }, ANA))[0], (await hit('/anotarse/ciclo', 'POST', { accion: 'prender' }, ANA))[0]];
+  ok(p0.join() === '401,405,400,403' && !lleg.length, 'sin sesión, mal pedido o sin la clave: no llega nada', p0);
+  await hit('/anotarse/anotar', 'POST', { ev: EV1, quien: BEA, aka: 'Otro', cc: 'cl' }, ANA);
+  ok(lleg[0][1].quien === ANA && lleg[0][1].aka === 'Ana' && lleg[0][1].cc === 'ar' && lleg[0][1].lista === true, 'el nombre y el país de la Lista ganan a lo que diga el pedido', lleg);
+  lleg.length = 0; dc.length = 0;
+  const t1 = await hit('/anotarse/anotar', 'POST', { ev: EV1, token: 'tokendebea1' }, ANA);
+  ok(t1[0] === 403 && !lleg.length && !dc.length, 'el permiso de otra cuenta no suma a nadie', t1);
+  await hit('/anotarse/anotar', 'POST', { ev: EV1, token: 'tokendeana1' }, ANA);
+  ok(dc[0][0] === 'PUT' && dc[0][1] === '/guilds/' + G + '/members/' + ANA && lleg.map((x) => x[0]).join() === 'anotarse-guild,anotarse-anotar', 'con el suyo: entra y queda anotado, en un toque', [dc, lleg]);
+  une = 400; lleg.length = 0;
+  ok(/lleno/.test((await hit('/anotarse/anotar', 'POST', { ev: EV1, token: 'tokendeana1' }, ANA))[1]) && lleg.length === 1, 'con la cuenta en el máximo de servidores lo dice y no la anota');
+  frena = 30; lleg.length = 0; dc.length = 0;
+  ok((await hit('/anotarse/anotar', 'POST', { ev: EV1, token: 'tokendeana1' }, ANA))[0] === 429 && !dc.length && !lleg.length, 'y entrar a servidores tiene freno');
+  globalThis.fetch = real;
+  const fs = await import('node:fs');
+  const w = fs.readFileSync(new URL('./paginas/_worker.js', import.meta.url), 'utf8'), dep = fs.readFileSync(new URL('./desplegar.py', import.meta.url), 'utf8');
+  ok(/'\/api\/anotarse\/anotar'/.test(w) && /'anotarse\.js'/.test(dep), 'la página llega a la ruta y el desplegador sube el módulo');
+}
+console.log(fallas ? '🔴 anotarse_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ anotarse_prueba: ' + bien + ' bien');
+process.exit(fallas ? 1 : 0);

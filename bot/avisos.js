@@ -98,6 +98,8 @@ import * as SM from './staff_mes.js';
 import * as PB from './probadores.js';
 // 👍⭐ el me gusta de los comentarios y nominar una publicación (27/12/2026). bot/muro_votos.js
 import * as MV from './muro_votos.js';
+// 🙋 anotarse a un evento desde la página (27/12/2026). Apagado de fábrica. bot/anotarse.js
+import * as AW from './anotarse.js';
 // 🚀 lanzar un video a las redes a mano, desde el Dashboard (26/12/2026). bot/lanzar.js
 import * as LZ from './lanzar.js';
 // 📈 los números de las seis redes, en el Dashboard (26/12/2026). bot/redes_panel.js
@@ -11467,6 +11469,7 @@ export class Avisos {
       // 🔎 Y LOS PROBADORES DE LA PÁGINA (26/12/2026): quiénes son, sus tareas y lo que escribieron. Ver bot/probadores.js
       PB.tablas(this.sql);
       MV.tablas(this.sql);
+      AW.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
       // 📈 los seguidores y las vistas de cada red, un número por día. Ver bot/redes_panel.js
@@ -13055,6 +13058,7 @@ export class Avisos {
       if (ruta === '/dueno-viendo') return json(this.duenoViendo(d));
       if (ruta === '/dueno-caso') return json(this.duenoCaso(d));
       if (ruta === '/dueno-vuelve') return json(this.avisoVuelve(d));
+      if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
       if (ruta === '/muro-voto') return json(MV.votar(this, d));
       if (ruta === '/probador') return json(PB.responder(this, d));
       if (ruta === '/dueno-probadores') return json(PB.dueno(this, d, Date.now(), DUENO));
@@ -13955,6 +13959,7 @@ export class Avisos {
       PAS.limpiar(this, corteUso);
       PB.limpiar(this, ahora);
       MV.limpiar(this, COMENT_DIAS, ahora);
+      AW.limpiar(this, ahora);
       // 👀 y lo de quién está en la página: el último aviso de cada pestaña, un día; por día, como el uso; `horas` no trae a nadie y se queda
       this.sql.exec('DELETE FROM aqui WHERE t < ?', ahora - DIA_MS);
       this.sql.exec('DELETE FROM aqui_dia WHERE dia < ?', corteUso);
@@ -15255,7 +15260,9 @@ export class Avisos {
       for (const { c, msgs } of rs) {
         AN.apuntarLeidas(this.inscLeidas, c.sv, msgs, lista.filter((x) => x.sv === c.sv).length, ahora);
         for (const m of msgs || []) {
-          if (m.author && m.author.bot) continue;
+          // 🙋 la que puso nuestro bot por alguien que se anotó desde la página es de esa persona, no del bot (bot/anotarse.js)
+          const deQuien = AW.autorDe(m);
+          if (m.author && m.author.bot && !deQuien) continue;
           const pub = Date.parse(String(m.timestamp || '').slice(0, 19) + 'Z');
           const ed = m.edited_timestamp ? Date.parse(String(m.edited_timestamp).slice(0, 19) + 'Z') : pub;
           if (Number.isNaN(pub) || ahora - pub > INSC_GUARDA) continue;
@@ -15277,13 +15284,13 @@ export class Avisos {
             try { this.anotarEstado(m, c, ahora); } catch (e) { /* sigue */ }
           }
           // 🗑️ quien pidió salir: lo que escribe no se guarda
-          if (this.esBaja(m.author && m.author.id)) { recordar(); continue; }
+          if (this.esBaja(deQuien)) { recordar(); continue; }
           this.inscSuave = true;
           try {
             this.sql.exec('INSERT INTO inscritos (id, canal, nombre, sv, autor_id, autor, pub, ed, texto) ' +
               'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ed = excluded.ed, ' +
               'texto = excluded.texto', m.id, c.id, c.nombre || '', c.sv || '',
-            (m.author && m.author.id) || '', (m.author && m.author.username) || '', pub,
+            deQuien, (m.author && !m.author.bot && m.author.username) || '', pub,
             Math.max(pub, ed || 0), texto);
           } finally { this.inscSuave = false; }
           this.rutaOlvidar('insc:' + (c.sv || ''));
@@ -18351,6 +18358,7 @@ export class Avisos {
     try { SM.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { PB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RG.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20618,6 +20626,7 @@ export class Avisos {
       // 🔎 y sus tareas de probador
       ...PB.TABLAS_QUIEN,
       ...MV.TABLAS_QUIEN,
+      ...AW.TABLAS_QUIEN,
       // 🚀 y quién lanzó cada video a las redes
       ...LZ.TABLAS_QUIEN];
     const movidas = {}, fallas = [];
