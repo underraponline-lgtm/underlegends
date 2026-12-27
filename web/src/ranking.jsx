@@ -892,7 +892,7 @@ function TuTira({ x, cfg, sub, base, iYo, lugar, yo, dc, encontrarme, tira, mira
 // ── 📱 LA LISTA DEL CELULAR, EN FILAS DE DOS RENGLONES (Taste, app-screens §12: «tables become lists of two-line rows»;
 // la maqueta C v5). Línea 1: puesto, foto, nombre, bandera y servidor; línea 2: lo que importa de este ranking; a la
 // derecha, el número que ordena. Tocar la fila la abre, como en la tabla. «Todos los datos» vuelve a la tabla entera ──
-function ListaCel({ x, cfg, vis, abierta, setAbierta, miFila, corteK, directoK, sinFiltro, perf, sub, svFijo }) {
+function ListaCel({ x, cfg, vis, abierta, setAbierta, miFila, corteK, sinFiltro, perf, sub, svFijo }) {
   const { liga } = x;
   // `isv` también (18/11/2026): es el puesto de «Servidores», que ya va a la izquierda; se repetía a la derecha en grande
   // y el OVR SV, que es lo que ordena, bajaba al segundo renglón
@@ -937,9 +937,7 @@ function ListaCel({ x, cfg, vis, abierta, setAbierta, miFila, corteK, directoK, 
               </span>
             </li>
             {ab ? <li className="rk-fila-det"><Detalle x={x} cfg={cfg} f={f} perf={perf} /></li> : null}
-            {/* corto, para que entre en un renglón a 390 (22/11/2026: «LA SUPERLIGA» quedaba sola abajo) */}
-            {directoK === k && sinFiltro ? <li className="rk-fila-corte directo"><a href="#/ligas/superliga"><Ico n="copa" t={14} /> Hasta acá, directo a la Superliga</a></li> : null}
-            {corteK === k && sinFiltro ? <li className="rk-fila-corte"><a href={'#/ligas/' + (sub === 'competitivo' ? 'superliga' : 'clausura')}><Ico n="copa" t={14} /> Hasta acá clasifican a la {sub === 'competitivo' ? 'Superliga' : 'Clausura'}</a></li> : null}
+            {corteK === k && sinFiltro ? <li className="rk-fila-corte"><a href={'#/ligas/' + (sub === 'competitivo' ? 'competitivo' : 'clausura')}><Ico n="copa" t={14} /> Hasta acá clasifican {sub === 'competitivo' ? 'al evento de enero' : 'a la Clausura'}</a></li> : null}
           </Fragment>
         );
       })}
@@ -1047,10 +1045,8 @@ function Dims({ D, val, color, tuyas, conf, mias }) {
   );
 }
 
-// 🏆 LA GRAN FINAL DE LA T1 (Dlx, 12/10/2026): clasifican los 16 primeros CON NÚMERO de Temporada y de Competitivo,
-// dos torneos, y quien está en los dos juega los dos. Desde el 16/10/2026 tienen nombre: la del Competitivo es la
-// SUPERLIGA y la de la Temporada la CLAUSURA, cada una con su página en Ligas (ligas.jsx, `topCierre()` los cuenta igual). Fecha y nombre los anuncia Dlx: hasta entonces, sólo con la
-// vista previa `?prev=fin` (`lg:prev-fin`).
+// 🏆 LOS DOS EVENTOS DE 16 (Dlx, 12/10 y 27/12/2026): los 16 primeros CON NÚMERO de la Temporada van a la Clausura y los del
+// Competitivo a su evento, los dos en enero y con su página en Ligas (ligas.jsx, `topCierre()` los cuenta igual).
 // ✅ PARA TODOS DESDE EL 13/10/2026 (Dlx, a «¿la muestro a todos?»: «mostrarla ya a todos»)
 function verFinal() {
   return true;
@@ -1327,9 +1323,6 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
   // 🏆 los que clasifican al torneo de cierre (ver `clasificados()`), y la fila después de la cual va la línea
   const clas = useMemo(() => clasificados(cfg, base), [base, sub]); // eslint-disable-line react-hooks/exhaustive-deps
   const corteK = clas && clas.length === cfg.final ? clave(clas[clas.length - 1]) : null;
-  // 🏆 Y EN EL COMPETITIVO, DESPUÉS DEL 4º, LOS QUE VAN DIRECTO A LA SUPERLIGA (Dlx, 16/10/2026: «crear una línea donde
-  // dice clasifica directo a la superliga… después del top 4»): del 5º al 16º van al duelo a muerte
-  const directoK = sub === 'competitivo' && clas && clas.length > 4 ? clave(clas[3]) : null;
 
   // al cambiar de ranking: orden, búsqueda y «ver más» vuelven a cero (los filtros de servidor y país se quedan:
   // quien mira «sólo FFA» quiere seguir viendo FFA en Duelos)
@@ -1747,7 +1740,7 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
                 <div className={'rk-tw' + (todas && movil ? ' todas' : '') + (enLista && !todas ? ' lista' : '')} ref={tabla}>
                   {enLista && !todas ? (
                     <>
-                    <ListaCel x={x} cfg={cfg} vis={vis.slice(0, crece)} abierta={abierta} setAbierta={setAbierta} miFila={miFila} corteK={corteK} directoK={directoK}
+                    <ListaCel x={x} cfg={cfg} vis={vis.slice(0, crece)} abierta={abierta} setAbierta={setAbierta} miFila={miFila} corteK={corteK}
                       sinFiltro={!orden && !q && !sv && !cc && !soloSigo && !soloNuevos} perf={perf} sub={sub} svFijo={!!sv} />
                     {vis.length > crece ? <div ref={setCentinela} className="rk-mas-cel" style={{ height: 1 }} aria-hidden="true" /> : null}
                     </>
@@ -1771,7 +1764,6 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
                         const k = clave(f);
                         const sinFiltro = !orden && !q && !sv && !cc && !soloSigo && !soloNuevos;
                         const esCorte = corteK === k && sinFiltro;
-                        const esDirecto = directoK === k && sinFiltro;
                         const ab = abierta === k;
                         const cl = [k === miFila ? 'yo' : '', f.fc ? 'fc' : '', cfg.sinPuesto && cfg.sinPuesto(f) ? 'chica' : '', ab ? 'abierta' : ''].filter(Boolean).join(' ');
                         const puede = cfg.grupo || f.k;
@@ -1785,11 +1777,8 @@ export function Ranking({ liga, sub: subRuta, ver: abre = '', dc, raiz }) {
                             {ab ? (
                               <tr className="rk-det"><td colSpan={cols.length}><Detalle x={x} cfg={cfg} f={f} perf={perf} /></td></tr>
                             ) : null}
-                            {esDirecto ? (
-                              <tr className="rk-corte directo"><td colSpan={cols.length}><a href="#/ligas/superliga"><Ico n="copa" t={14} /> Hasta acá clasifican directo a la Superliga · del 5º al 16º, al duelo a muerte</a></td></tr>
-                            ) : null}
                             {esCorte ? (
-                              <tr className="rk-corte"><td colSpan={cols.length}><a href={'#/ligas/' + (sub === 'competitivo' ? 'superliga' : 'clausura')}><Ico n="copa" t={14} /> Hasta acá clasifican a la {sub === 'competitivo' ? 'Superliga' : 'Clausura'} de la {liga.temp || 'T1'}</a></td></tr>
+                              <tr className="rk-corte"><td colSpan={cols.length}><a href={'#/ligas/' + (sub === 'competitivo' ? 'competitivo' : 'clausura')}><Ico n="copa" t={14} /> Hasta acá clasifican {sub === 'competitivo' ? 'al evento del Competitivo' : 'a la Clausura'}, en enero</a></td></tr>
                             ) : null}
                           </Fragment>
                         );

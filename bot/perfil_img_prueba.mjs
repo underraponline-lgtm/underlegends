@@ -3,12 +3,13 @@
 //   node bot/perfil_img_prueba.mjs
 //
 // Dos partes. La primera pasa los comandos y los botones por el Worker DE VERDAD (`worker.fetch`, firmado como Discord) con
-// un objeto de mentira que contesta `p:` y anota lo que se le pide: la imagen que hay sale pública y en V2 con su fila;
+// un objeto de mentira que contesta `p:` y anota lo que se le pide: la imagen que hay sale pública y en V2 con sus botones;
 // la que falta, «Armando…» y un pedido; la vieja, ya y un pedido; los botones cambian en el mismo mensaje; los topes.
 // La segunda, sobre el objeto de verdad (`Avisos` con SQLite de Node, si este Node lo trae): la cola, el freno por persona e
 // imagen, la tarea una vez, la imagen que llega y edita las respuestas, lo que falla, y lo que se le pasa al ciclo.
 import { webcrypto } from 'node:crypto';
 import * as A from './avisos.js';
+import { vistaDeImg as VE } from './comandos_dragon_datos.js';
 import { textoV2 as TX, piezas as PZ, medir as MEDIR, V2, EFIMERO, MARCA } from './vista.js';
 MARCA.si = false;   // 👣 las direcciones, sin su `?de=dc-…`: la marca la mira pasos_prueba.mjs
 
@@ -109,13 +110,12 @@ try {
   let d = r.data || {};
   ok(r.type === 4 && (d.flags & V2) && !(d.flags & EFIMERO), '/perfil: pública y en V2', r);
   ok(galeria(d)[0] === R2 + '/perfil/makmah.webp?v=' + S.a, 'la imagen de R2 con su sello en la dirección (Discord guarda por dirección)', galeria(d));
-  ok(!PZ(d, 17).length, 'sin recuadro: la imagen sola, como /card');
+  ok(PZ(d, 17).length === 1 && PZ(d, 17)[0].components[0].type === 12, 'la imagen es lo primero del recuadro, sin portada encima');
   const fp = filaPi(d);
-  ok(fp.map((b) => b.label).join('·') === 'Perfil·Vitrina·Cartas' && apagadoPi(d).length === 1 && apagadoPi(d)[0].label === 'Perfil'
-    && apagadoPi(d)[0].style === 2 && fp.filter((b) => !b.disabled).every((b) => b.style === 1),
-    'la fila: Perfil gris y apagado (el que se ve), Vitrina y Cartas en azul', fp.map((b) => [b.label, b.style, !!b.disabled]));
+  ok(fp.map((b) => b.custom_id[3] + b.style).join('·') === 'c1·v2' && !apagadoPi(d).length && VE(d) === 'perfil',
+    'los botones: sus tarjetas (el único azul) y su vitrina; el de la vista que ya miras no va', fp.map((b) => [b.custom_id, b.style, !!b.disabled]));
   const lk = botones(d).find((b) => b.style === 5);
-  ok(lk && lk.label === 'Abrir en la página' && lk.url === 'https://underlegends.pages.dev/freestyle-rap/r/makmah', '«Abrir en la página», al perfil', lk);
+  ok(lk && lk.label === 'Abrir' && lk.url === 'https://underlegends.pages.dev/freestyle-rap/r/makmah', '«Todo lo suyo», al perfil de la página', lk);
   ok(!forma(d).problemas.length, 'entra en los topes de Discord', forma(d));
   ok(!PEDIDOS.length && !SALIDAS.filter((x) => /webhooks/.test(x.url)).length, 'al día: no le pide nada al objeto ni edita nada', PEDIDOS);
   ok(fp.every((b) => b.custom_id === 'pi:' + b.custom_id[3] + ':makmah:111'), 'los botones son de quien lo pidió (`pi:<letra>:<clave>:<id>`)', fp.map((b) => b.custom_id));
@@ -129,7 +129,7 @@ try {
   ok(PEDIDOS.length === 1 && PEDIDOS[0].a === S.b && PEDIDOS[0].tipo === 'vitrina' && PEDIDOS[0].armando === false && PEDIDOS[0].k === 'makmah'
     && /^tok-/.test(PEDIDOS[0].token), 'y le pide la de hoy al objeto, una vez, con el permiso para editar', PEDIDOS);
   const ed = SALIDAS.filter((x) => /webhooks\/.*\/messages\/@original/.test(x.url) && x.metodo === 'PATCH');
-  ok(ed.length === 1 && galeria(ed[0].cuerpo)[0] === R2 + '/vitrina/makmah.webp?v=' + S.b && apagadoPi(ed[0].cuerpo)[0].label === 'Vitrina',
+  ok(ed.length === 1 && galeria(ed[0].cuerpo)[0] === R2 + '/vitrina/makmah.webp?v=' + S.b && VE(ed[0].cuerpo) === 'vitrina',
     'la que armó el kit ya era la de hoy: la respuesta se edita con ella', ed.map((x) => galeria(x.cuerpo)));
 
   // 3 · sin imagen: «Armando…» y un pedido; si queda en la cola, no se edita (la edita el objeto cuando llegue)
@@ -137,8 +137,8 @@ try {
   CONTESTA = () => ({ cola: true });
   r = await pedir(comando('perfil', '222'));
   d = r.data || {};
-  ok(!galeria(d).length && /Armando el perfil de \*\*NC\*\*/.test(TX(d)) && !(d.flags & EFIMERO), 'sin imagen: «Armando el perfil de NC…», público (es el que se va a editar)', TX(d));
-  ok(apagadoPi(d).length === 1 && apagadoPi(d)[0].label === 'Perfil' && !forma(d).problemas.length, 'con su fila y en los topes', forma(d));
+  ok(!galeria(d).some((u) => /\/perfil\//.test(u)) && /Armando el perfil de \*\*NC\*\*/.test(TX(d)) && !(d.flags & EFIMERO), 'sin imagen: «Armando el perfil de NC…», público (es el que se va a editar)', TX(d));
+  ok(VE(d) === 'perfil' && filaPi(d).length === 2 && !forma(d).problemas.length, 'con sus botones y en los topes', forma(d));
   ok(PEDIDOS.length === 1 && PEDIDOS[0].armando === true && PEDIDOS[0].a === '' && PEDIDOS[0].n === 'NC', 'y el pedido, una vez', PEDIDOS);
   ok(!SALIDAS.filter((x) => /webhooks/.test(x.url)).length, 'en la cola: la respuesta no se toca (la edita el objeto)');
 
@@ -158,22 +158,22 @@ try {
   const cmd0 = comando('perfil', '111');
   let m0 = (await pedir(cmd0)).data;
   r = await pedir(clic('111', 'pi:v:makmah:111', m0));
-  ok(r.type === 7 && galeria(r.data)[0] === R2 + '/vitrina/makmah.webp?v=' + S.c && apagadoPi(r.data)[0].label === 'Vitrina',
-    'Vitrina: cambia en el mismo mensaje (tipo 7), Vitrina apagado', [r.type, galeria(r.data)]);
+  ok(r.type === 7 && galeria(r.data)[0] === R2 + '/vitrina/makmah.webp?v=' + S.c && VE(r.data) === 'vitrina',
+    'Vitrina: cambia en el mismo mensaje (tipo 7)', [r.type, galeria(r.data)]);
   // (revisión del 20/11) la espera es de ESE mensaje: la del clic lleva el id de la interacción que lo creó
   ok(PEDIDOS.length === 1 && PEDIDOS[0].ref === REF, 'el pedido de un clic va atado a su mensaje (`ref`)', PEDIDOS.map((x) => x.ref));
   r = await pedir(clic('111', 'pi:c:makmah:111', r.data));
   ok(SOLTADOS.length === 1 && SOLTADOS[0] === REF, 'Cartas suelta lo que el mensaje esperaba: la vitrina que llegue no la pisa', SOLTADOS);
   const cartas = r.data;
   const cBot = botones(cartas).filter((b) => String(b.custom_id || '').startsWith('c:'));
-  ok(r.type === 7 && cBot.length >= 2 && apagadoPi(cartas)[0].label === 'Cartas' && /\/makmah\/competitivo\.webp/.test(galeria(cartas)[0] || ''),
+  ok(r.type === 7 && cBot.length >= 2 && VE(cartas) === 'cartas' && apagadoPi(cartas)[0].label === 'Cartas' && /\/makmah\/competitivo\.webp/.test(galeria(cartas)[0] || ''),
     'Cartas: lo de /card (abre en la Competitiva) con la fila de /perfil debajo, Cartas apagado', [galeria(cartas), apagadoPi(cartas).map((b) => b.label)]);
   ok(!forma(cartas).problemas.length && forma(cartas).idMax <= 100, 'las cartas con la fila entran en los topes', forma(cartas));
   r = await pedir(clic('111', 'c:makmah:temporada:111', cartas));
   ok(r.type === 7 && /\/makmah\/temporada\.webp/.test(galeria(r.data)[0] || '') && apagadoPi(r.data).length === 1 && apagadoPi(r.data)[0].label === 'Cartas',
     'una carta desde ahí: la fila de /perfil se queda para volver', [galeria(r.data), apagadoPi(r.data).map((b) => b.label)]);
   r = await pedir(clic('111', 'pi:p:makmah:111', r.data));
-  ok(r.type === 7 && galeria(r.data)[0] === R2 + '/perfil/makmah.webp?v=' + S.a && apagadoPi(r.data)[0].label === 'Perfil', 'y Perfil, de vuelta', galeria(r.data));
+  ok(r.type === 7 && galeria(r.data)[0] === R2 + '/perfil/makmah.webp?v=' + S.a && VE(r.data) === 'perfil', 'y Perfil, de vuelta', galeria(r.data));
   ok(SOLTADOS.length === 2 && SOLTADOS[1] === REF, 'un Perfil que ya está al día también suelta la espera', SOLTADOS);
   // un comando nuevo no suelta nada (no tiene mensaje de antes) y su pedido va con el id de su interacción
   PEDIDOS = []; SOLTADOS = [];
@@ -191,7 +191,7 @@ try {
 
   // 6 · sin datos: lo dice claro
   r = await pedir(comando('perfil', '555'));
-  ok(r.type === 4 && (r.data.flags & EFIMERO) && /todavía no estás en la Liga del bot/i.test(TX(r.data)), 'quien no está en la Liga: qué le falta', TX(r.data));
+  ok(r.type === 4 && (r.data.flags & EFIMERO) && /todavía no estás en la Liga: /i.test(TX(r.data)), 'quien no está en la Liga: qué le falta', TX(r.data));
   r = await pedir(comando('vitrina', '111', [{ name: 'nombre', type: 3, value: 'Nadie Así' }]));
   ok(r.type === 4 && (r.data.flags & EFIMERO) && /No encuentro a \*\*Nadie Así\*\*/.test(TX(r.data)), 'un nombre que no existe: lo dice', TX(r.data));
   r = await pedir(comando('perfil', '111', [{ name: 'quien', type: 6, value: '888' }]));
@@ -200,7 +200,7 @@ try {
   ok(r.type === 4 && /Armando el perfil de \*\*NC\*\*/.test(TX(r.data)) && filaPi(r.data)[0].custom_id.endsWith(':111'),
     'por nombre: el de esa persona, con los botones de quien lo pidió', filaPi(r.data).map((b) => b.custom_id));
   r = await pedir(comando('perfil', '333'));
-  ok(filaPi(r.data).map((b) => b.label).join('·') === 'Perfil·Vitrina', 'sin cartas: no hay botón «Cartas» (sin dato no hay pieza)', filaPi(r.data).map((b) => b.label));
+  ok(filaPi(r.data).map((b) => b.custom_id[3]).join('·') === 'v', 'sin tarjetas: no hay fila «Sus tarjetas» (sin dato no hay pieza)', filaPi(r.data).map((b) => b.label));
 
   // 7 · los topes con la clave más larga
   r = await pedir(comando('perfil', '444'));
@@ -217,7 +217,7 @@ try {
   // 9 · /help los muestra
   r = await pedir(comando('help', '111'));
   const opciones = PZ(r.data, 3).flatMap((x) => x.options || []).map((o) => o.value);
-  ok(opciones.includes('perfil') && opciones.includes('vitrina') && opciones.length <= 25 && /`\/perfil`/.test(TX(r.data)), '/help: están en el índice y en el menú', opciones);
+  ok(opciones.includes('perfil') && opciones.includes('vitrina') && opciones.length <= 25, '/help: están en el menú', opciones);
   r = await pedir(Object.assign(clic('111', 'hp:ver', r.data), { data: { custom_id: 'hp:ver', component_type: 3, values: ['vitrina'] } }));
   ok(/\/vitrina/.test(TX(r.data)) && /trofeos/.test(TX(r.data)), '/help: la página de /vitrina', TX(r.data).slice(0, 120));
 } catch (e) {
@@ -272,7 +272,7 @@ if (!DatabaseSync) {
     x = await o.imgListo({ hechas: [{ k: 'makmah', tipo: 'perfil', sello: S.a }], fallas: [{ k: 'nc', tipo: 'vitrina' }] }, t0 + 60000);
     const eds = SALIDAS.filter((s) => /webhooks\/1489029633960312923\/tok-.*\/messages\/@original/.test(s.url) && s.metodo === 'PATCH');
     const conImg = eds.filter((s) => galeria(s.cuerpo)[0] === R2 + '/perfil/makmah.webp?v=' + S.a);
-    ok(x.ok && x.n === 1 && conImg.length === 2 && conImg.every((s) => apagadoPi(s.cuerpo)[0].label === 'Perfil' && filaPi(s.cuerpo)[0].custom_id === 'pi:p:makmah:111111111111111111'),
+    ok(x.ok && x.n === 1 && conImg.length === 2 && conImg.every((s) => VE(s.cuerpo) === 'perfil' && filaPi(s.cuerpo).some((b) => b.custom_id === 'pi:v:makmah:111111111111111111')),
       'llegó: las dos respuestas que la esperaban se editan con la imagen y su fila', [x, eds.map((s) => [galeria(s.cuerpo), filaPi(s.cuerpo).map((b) => [b.custom_id, b.disabled])])]);
     const malo = eds.filter((s) => /No pude armar la vitrina de \*\*nc\*\*/.test(TX(s.cuerpo)));
     ok(malo.length === 1, 'la que falló: su «Armando…» lo dice', eds.map((s) => TX(s.cuerpo)));

@@ -899,6 +899,7 @@
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó makmah 🇻🇪. La llave no decía el campeón: makmah 🇻🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
   },
   "Crisz vsMi lidel · WOF · 01/12": {
+   "decision": "cuenta",
    "campeon": {
     "ganador": "1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪",
     "ronda": "final",
@@ -910,9 +911,9 @@
     ],
     "pasaron": []
    },
-   "cuando": "2026-12-19 2:37 PM ET",
-   "por": "el ciclo (R27)",
-   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪. La llave no decía el campeón: 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+   "cuando": "2026-12-27 1:45 AM ET",
+   "por": "Dlx (chat)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪. La llave no decía el campeón: 1200 🇸🇻🇭🇳🇨🇱🇨🇷🇵🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`) · #818: faltaba la batalla de Crisz contra Mi lidel, que quedó como nombre del evento."
   },
   "CELEBRITY DEATH MATCH Vol. VI · CH · 05/12": {
    "campeon": {
@@ -931,6 +932,7 @@
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó NUMBER + ZAFEYN. La llave no decía el campeón: NUMBER + ZAFEYN cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
   },
   "Opening Especial Pashion 3 · ACAD · 16/12": {
+   "decision": "cuenta",
    "campeon": {
     "ganador": "player🇻🇪",
     "ronda": "final",
@@ -942,9 +944,9 @@
     ],
     "pasaron": []
    },
-   "cuando": "2026-12-19 2:37 PM ET",
-   "por": "el ciclo (R27)",
-   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó player🇻🇪. La llave no decía el campeón: player🇻🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+   "cuando": "2026-12-27 1:45 AM ET",
+   "por": "Dlx (chat)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó player🇻🇪. La llave no decía el campeón: player🇻🇪 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`) · #821: faltaba la batalla de Last contra Dominick y Dios."
   },
   "Opening Especial Pashion 4 · ACAD · 17/12": {
    "campeon": {
@@ -1052,6 +1054,30 @@
    "cuando": "2026-12-25 12:05 AM ET",
    "por": "el ciclo (R26)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "BATALLA 1 · WOF · 11/12": {
+   "decision": "cuenta",
+   "cuando": "2026-12-27 1:45 AM ET",
+   "por": "Dlx (chat)",
+   "nota": "#814: dos batallas de tres quedaron a medias (Cast, Efimero y Porfirio; Ruvick, Cast y Molusco)."
+  },
+  "Darnbless vVSEfimero · WOF · 16/12": {
+   "decision": "cuenta",
+   "cuando": "2026-12-27 1:45 AM ET",
+   "por": "Dlx (chat)",
+   "nota": "#822: faltaba la batalla de DarnBless contra Efimero, que quedó como nombre del evento."
+  },
+  "LIGA FENIX · UFLUC · 17/12": {
+   "decision": "cuenta",
+   "cuando": "2026-12-27 1:45 AM ET",
+   "por": "Dlx (chat)",
+   "nota": "#806: batalla de tres, Makmah, Cinexfilo y Last; pasó Last, que es quien está en la semifinal. El organizador había contestado Makmah con un menú que no ofrecía a Last solo: si aclara otra cosa, se corrige."
+  },
+  "(sin titulo) · SGR · 08/12": {
+   "decision": "cuenta",
+   "cuando": "2026-12-27 1:45 AM ET",
+   "por": "Dlx (chat)",
+   "nota": "#773: en cuartos, Bau contra Rödas; ganó Bau y Rödas pasó por su otra batalla."
   }
  },
  "no_rankear": {

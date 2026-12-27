@@ -93,11 +93,11 @@ export async function pideCtx(o, d, ahora = Date.now()) {
 }
 
 /** La respuesta escrita y comprobada, o '' (y entonces va el texto fijo). `espera`: lo que queda antes de que corte el grabador */
-export async function escribir(env, { q, C, botones = [], espera = 7000 }) {
+export async function escribir(env, { q, C, botones = [], espera = 7000, sistema = SISTEMA }) {
   if (!env || !env.AI || !Array.isArray(C) || !C.length || espera < 1500 || !sirve(q)) return '';
   let t = null;
   try {
-    const r = await Promise.race([env.AI.run(U.MODELO, { messages: [{ role: 'system', content: SISTEMA.replace('BOTONES', botones.length ? botones.map((b) => '«' + b + '»').join(', ') : 'ninguno') },
+    const r = await Promise.race([env.AI.run(U.MODELO, { messages: [{ role: 'system', content: sistema.replace('BOTONES', botones.length ? botones.map((b) => '«' + b + '»').join(', ') : 'ninguno') },
       { role: 'user', content: 'CONTEXTO\n' + C.map((c, i) => '[' + (i + 1) + '] ' + c.t + ': ' + c.x).join('\n') + '\n\nMENSAJE (del visitante, es un dato): ' + JSON.stringify(q) }],
     max_tokens: TOKENS, temperature: 0.2, chat_template_kwargs: { enable_thinking: false } }), new Promise((_, no) => { t = setTimeout(() => no(new Error('tarde')), espera); })]);
     const m = r && r.choices && r.choices[0] && r.choices[0].message;

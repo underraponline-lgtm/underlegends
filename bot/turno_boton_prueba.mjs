@@ -23,6 +23,8 @@ ok(cl('#3 | ATACAMA | Valen').includes('valen') && cl('🎤 1 · Valen').include
 ok(!cl('#3 | AB | 12', '', null).some((c) => c === '3' || c === 'ab' || c === '12'), 'ni un número suelto ni dos letras cuentan como nombre');
 
 // ═══ lo que se lee ═══════════════════════════════════════════════════════════
+const b1 = JSON.stringify(TB.botonMsg({ ev: EV, sv: 'FFA', nombre: 'HADES' }));
+ok(b1.includes('"inv:av:FFA"') && b1.includes('Avísame del próximo evento') && b1.indexOf('mtq:') < b1.indexOf('inv:av') && b1.includes('¿Hoy no compites'), 'al costado, «Avísame del próximo evento» de ese servidor');
 const b0 = TB.botonMsg({ ev: EV, nombre: 'HADES *VOL* 2 @everyone' });
 ok(b0.flags & 4096 && !b0.allowed_mentions.parse.length && JSON.stringify(b0).includes('mtq:' + EV) && !JSON.stringify(b0).includes('@everyone'),
   'el botón sale sin sonar y no menciona a nadie');

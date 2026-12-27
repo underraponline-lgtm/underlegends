@@ -830,10 +830,11 @@ function imagenSv(L, sv, url, pagina) {
 }
 
 // 🏟️ LA DE CADA LIGA (`/freestyle-rap/ligas/<id>`): su nombre, de qué servidor es y cuántas batallas lleva, con la imagen
-// de ese servidor. La Superliga y la Clausura no son de un servidor: van con la de Ligas
+// de ese servidor. La Clausura y el evento del Competitivo no son de un servidor: van con la de Ligas
 async function vistaLiga(req, env, id, url) {
-  const fijas = { superliga: ['Superliga', 'El cierre de la temporada: el top 16 del Competitivo, en una liga de 10.'],
-    clausura: ['Clausura', 'El cierre del ranking de Temporada: el top 16, en octavos.'] };
+  const comp = ['Evento del Competitivo', 'Los 16 primeros del Competitivo de la T1 compiten entre ellos en enero.'];
+  const fijas = { clausura: ['Clausura', 'Los 16 primeros de la Temporada 1, en una llave desde octavos, en enero.'],
+    competitivo: comp, superliga: comp };   // la Superliga no se hace: su link viejo lleva al del Competitivo
   if (fijas[id]) {
     return conVista(req, env, url, { tab: fijas[id][0] + ' · Liga Global de Freestyle', titulo: fijas[id][0] + ' · Liga Global de Freestyle',
       desc: fijas[id][1], img: (await hayOg('pag', 'ligas')) || url.origin + '/og/p/ligas.png', alt: fijas[id][0] });

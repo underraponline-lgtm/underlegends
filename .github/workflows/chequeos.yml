@@ -113,6 +113,8 @@ jobs:
         if: success() || failure()
         run: |
           node bot/avisos_prueba.mjs
+          # 👯 un método escrito dos veces en la misma clase: el segundo tapa al primero (27/12/2026)
+          node herramientas/metodos_repetidos.mjs
           node bot/probar_local.mjs
           # ⚖️ El Jurado en vivo (13/12/2026): la opinión, los botones, el modal y el cierre. Con Node 20 sólo lo puro
           node bot/jurado_prueba.mjs
@@ -163,6 +165,7 @@ jobs:
           node bot/drop_discord_prueba.mjs
           # 💬 @ULAYA card (23/11/2026): qué lee el grabador de cada mención, qué manda al Worker y qué publica (sin red)
           node grabador/mencion_prueba.js
+          if [ -f grabador/tickets_hilo_prueba.js ]; then node grabador/tickets_hilo_prueba.js; fi
           # ✅ el check de las inscripciones (25/12/2026): qué es una inscripción, de quién es, un solo sello, los topes, el paso de
           # quieto a animado y que apagado no haga nada (sin red). Sólo si ya está: va con el grabador
           if [ -f grabador/check_insc_prueba.js ]; then node grabador/check_insc_prueba.js; fi
@@ -254,6 +257,7 @@ jobs:
           python bot/lo_lei_bien.py --auto
           python bot/no_vino.py --auto
           python bot/generaciones.py --auto
+          python bot/apodo_dragon.py --auto
           python bot/roles_elo.py --auto
           python bot/roles_divisores.py --auto
           python bot/roles_top.py --auto
@@ -295,6 +299,7 @@ jobs:
           # 🎫 los tickets de soporte (29/11/2026): el panel y los formularios en los topes, y abrir, atender, cerrar,
           # calificar, reabrir, la transcripción y eliminar con un Discord de mentira
           node bot/tickets_prueba.mjs
+          node bot/tickets_ulaya_prueba.mjs
           # 🐣 el Evento de Nuevos (29/11/2026): la rueda de los que conducen y el «¿cómo te fue?»
           node bot/nuevos_extra_prueba.mjs
           # 🏠 las dos tarjetas del Lobby (26/12/2026): quién ve cuál, sin host ninguna, y anotarse en la misma lista que Discord
@@ -325,6 +330,12 @@ jobs:
           python bot/escritas.py --auto
           # 🎯 «Busco batalla» (29/11/2026): la cola de voz, el par, el hilo, los interesados, el panel y las rutas de la página
           node bot/busco_prueba.mjs
+          # 🐉 /help y /hoy en el estilo del dragón (27/12/2026): qué eventos salen, los topes de Discord y los botones
+          node bot/comandos_dragon_prueba.mjs
+          node bot/comandos_dragon_tuyo_prueba.mjs
+          node bot/comandos_dragon_cuenta_prueba.mjs
+          node bot/comandos_dragon_staff_prueba.mjs
+          node bot/comandos_dragon_datos_prueba.mjs
           # 🎯 la campana del lunes con tu presa (29/11/2026): una vez por semana y por persona, sólo con la clave del ciclo
           node bot/presa_campana_prueba.mjs
           python bot/busco.py --auto

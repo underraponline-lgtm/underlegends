@@ -139,6 +139,7 @@ import * as VD from './verificar_dc.js';
 import * as LIV from './ligas_vivo.js';
 // 🧱 las piezas de los mensajes en V2 (20/11/2026): `kitListo()` arma ahí la llave y el afiche terminados
 import * as V from './vista.js';
+import * as DT from './comandos_dragon_datos.js';
 
 export const CRON_VIGIA = '* * * * *';
 
@@ -16039,6 +16040,11 @@ export class Avisos {
    * La cuenta de Discord de un perfil, o `''`. Primero lo que el objeto ya sabe de esa persona —sigue a alguien o
    * eligió servidor, y ahí quedó su perfil (`de`)—; si no, su nombre (`nombre`, o el de `p:<perfil>` de KV) por el
    * índice de «te toca», y sólo si esa cuenta es la de ese perfil: ante la duda, nadie.
+   *
+   * 🔴 DEL 15/11 AL 27/12/2026 ESTO NO CORRIÓ: había otro `cuentaDe` más abajo en la misma clase, y en JavaScript el segundo tapa al
+   * primero sin avisar. Los avisos de seguidores, aplausos y comentarios usaban aquél, que no comprueba de quién es el perfil. Medido:
+   * nadie recibió lo de otro (ningún perfil daba con dos cuentas). Aquél se llama ahora `cuentaQueJugo()` y queda de respaldo, para
+   * quien compitió y no está verificado. Lo vigila `herramientas/metodos_repetidos.mjs`.
    */
   async cuentaDe(a, ahora, idx, nombre) {
     const r = this.sql.exec('SELECT quien FROM sigue WHERE de = ? LIMIT 1', a).toArray()[0] ||
@@ -16051,7 +16057,12 @@ export class Avisos {
       try { n = String((JSON.parse(this.persona('p:' + a) || (await this.env.KV.get('p:' + a)) || '{}') || {}).n || ''); } catch (e) { n = ''; }
     }
     const did = n ? (idx || {})[claveTurno(n)] : '';
-    return did && await this.perfilDe(String(did), ahora) === a ? String(did) : '';
+    if (did && await this.perfilDe(String(did), ahora) === a) return String(did);
+    // quien compitió con ese perfil: vale si su cuenta no es de OTRO perfil (sin verificar no tiene ninguno)
+    const q = this.cuentaQueJugo(a);
+    if (!/^[0-9]{5,25}$/.test(q)) return '';
+    const p = await this.perfilDe(q, ahora);
+    return !p || p === a ? q : '';
   }
 
   /** El perfil de una cuenta (`d:`, y si no `dn:`), guardado 6 horas en `idk` como en `quienes()`; `''` si no tiene. */
@@ -23810,13 +23821,7 @@ export class Avisos {
     const nombre = k.tipo === 'llave' ? 'llave.png' : 'afiche.png';
     // 📋 y la plantilla de llave (01/12/2026, Dlx: «haz todos»): cómo escribirla para que el bot la lea sola (`pl:ver`, sólo
     // a quien la toca; el texto, en bot/plantilla_llave.py)
-    const fila = k.tipo === 'llave' && url ? [V.enlace('Verla en la página', V.PAGINAS + '/freestyle-rap/eventos'),
-      V.boton('Plantilla', 'pl:ver', 2, { emoji: { name: '📋' } })] : [];
-    const cuerpo = (img) => {
-      const m = V.mensaje({ color: colorChat(k.sv), efimero: false, filas: [fila],
-        dentro: [img ? V.galeria({ media: { url: img }, description: k.tipo === 'llave' ? 'La llave' : 'El afiche' }) : null, V.T(texto)] });
-      return m;
-    };
+    const cuerpo = (img) => DT.kitListoMsg(k.tipo, img, texto, colorChat(k.sv));
     // 🖼️ como adjunto, que se ve más grande (ver `editarConAdjunto()`); si no se pudo, la imagen de R2 en la galería
     let r = url ? await editarConAdjunto(api, url, nombre, cuerpo('attachment://' + nombre)) : null;
     if (!r || !r.ok) {
@@ -24944,7 +24949,7 @@ export class Avisos {
         (cfg.boost || 0) + ' % de XP.', HUB + '/freestyle-rap/pase', '', Date.now());
     }
     for (const [o, k, m] of valesNuevos) {
-      const q = this.cuentaDe(k);
+      const q = this.cuentaQueJugo(k);
       if (!q) continue;
       this.aBandeja(q, 'vale:' + o, 'pase', '🏆 Ganaste una temporada de Pase premium',
         (m ? m + '. ' : '') + 'Está en tu Inventario: úsalo esta temporada o guárdalo para la que quieras.',
@@ -24965,7 +24970,7 @@ export class Avisos {
   }
 
   /** 🔑 La cuenta de Discord de un perfil: la que jugó con esa clave más hace poco, o la que la verificó. `''` si no se sabe */
-  cuentaDe(k) {
+  cuentaQueJugo(k) {
     const j = this.sql.exec('SELECT quien FROM jugo_temp WHERE k = ? ORDER BY temp DESC LIMIT 1', k).toArray()[0];
     return String((j && j.quien) || ((this.sql.exec('SELECT id FROM idk WHERE k = ?', k).toArray()[0] || {}).id) || '');
   }
@@ -26655,12 +26660,12 @@ export class Avisos {
   }
   /** El «no pude» de una respuesta que decía «Armando…» */
   imgNoPude(m) {
-    return V.mensajeImg({ tipo: IMG_TIPOS[m.tipo], k: m.k, n: m.n, dueno: m.dueno, cartas: !!m.cartas,
+    return DT.imagenMsg({ tipo: IMG_TIPOS[m.tipo], k: m.k, n: m.n, dueno: m.dueno, cartas: !!m.cartas,
       texto: 'No pude armar ' + (m.tipo === 'v' ? 'la vitrina' : 'el perfil') + ' de **' + m.n + '** esta vez: prueba de nuevo en un rato.' });
   }
   /** La respuesta con la imagen ya hecha */
   imgConImagen(m, sello) {
-    return V.mensajeImg({ tipo: IMG_TIPOS[m.tipo], k: m.k, n: m.n, dueno: m.dueno, cartas: !!m.cartas,
+    return DT.imagenMsg({ tipo: IMG_TIPOS[m.tipo], k: m.k, n: m.n, dueno: m.dueno, cartas: !!m.cartas,
       url: V.urlImg(R2_PUB, IMG_TIPOS[m.tipo], m.k, sello) });
   }
 

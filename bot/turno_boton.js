@@ -189,9 +189,13 @@ async function canalVivo(o, sv, g, H, ahora) {
 const esc = (s) => String(s || '').replace(/([\\*_~|`>\[\]#])/g, '\\$1').replace(/@/g, '@\u200b');
 
 export function botonMsg(x) {
+  const prox = /^[A-Z]{2,6}$/.test(String(x.sv || ''));
   return { flags: V.V2 | SIN_AVISO, allowed_mentions: { parse: [] }, components: [V.caja(V.COLOR.verde, [
-    V.T('**¿Compites en ' + esc(String(x.nombre || 'este evento').slice(0, 80)) + '?**\nTe escribo por privado cuando seas el próximo y cuando te toque.'),
-    V.fila(V.boton('Avísame cuando me toque', 'mtq:' + x.ev, 3, { emoji: { name: '🔔' } }))])] };
+    V.T('**¿Compites en ' + esc(String(x.nombre || 'este evento').slice(0, 80)) + '?**\nTe escribo por privado cuando seas el próximo y cuando te toque.'
+      + (prox ? '\n¿Hoy no compites, o ya terminaste? Te aviso cuando anuncien el próximo.' : '')),
+    V.fila(V.boton('Avísame cuando me toque', 'mtq:' + x.ev, 3, { emoji: { name: '🔔' } }),
+      // 📣 Dlx, 26/12/2026: «al costado haya otro botón que diga avísame del próximo evento». Lo atiende bot/invitar_oyentes.js
+      prox ? V.boton('Avísame del próximo evento', 'inv:av:' + x.sv, 2, { emoji: { name: '📣' } }) : null)])] };
 }
 
 /** El privado. `tipo`: `sigue` · `ahora`; `contra`: los otros lados; `enVoz`: ya está en la llamada. */

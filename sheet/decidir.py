@@ -3564,6 +3564,7 @@ REGLAS = {
     'R40': 'lo que se vio en vigilancia: dos noches distintas con una prueba firme de la misma persona y ninguna de otra',
     # 🎙️ apagada hasta que Dlx diga (`decidir_ia.VOZ_CON_PRUEBA`): ver `decidir_ia.voz_con_prueba()`
     'R41': 'es su voz la que se grabó de ese lado, y además se anotó o se llama así en Discord, o se oyó en 2 batallas',
+    'R42': 'se llama como otro de la Lista y es de otro país: son dos personas, y entra con su propia fila',
     'IA': 'la IA, leyendo las pruebas dos veces, con dos pruebas independientes que el programa comprobó',
 }
 
@@ -4213,7 +4214,7 @@ def deshacer(ids, dry=True):
 PROPUESTAS = os.path.join(BASE, 'datos', 'decidir_ia.json')
 POR_IA = 'la IA (con pruebas)'
 #: lo único que una propuesta puede hacer. Unir a dos personas o dar de alta, sólo con las dos reglas que Dlx aprobó el 19/12/2026
-#: (R37 a un «¿es la misma persona?», y R39); mover una cuenta, nunca
+#: (R37 a un «¿es la misma persona?», R39 y R42); mover una cuenta, nunca
 ACCIONES_IA = ('cerrar', 'campeon', 'evento', 'batalla', 'quien')
 
 
@@ -4314,7 +4315,7 @@ def aplicar_propuestas(preguntas, dry=True):
         x = listas.get(p['id'])
         if not isinstance(x, dict) or not x.get('r') or x.get('regla') not in REGLAS:
             continue
-        al = x.get('alta') if x['regla'] == 'R39' and p['tipo'] == 'alta' else None
+        al = x.get('alta') if (x['regla'], p['tipo']) in (('R39', 'alta'), ('R42', 'alta'), ('R42', 'conflicto')) else None
         acc = (('alta', al) if al else ('cerrar', YA_NO) if x['r'] == YA_NO else interpretar(p, x['r']))
         if not acc or acc[0] not in ACCIONES_IA + ('alta',) + (('unir',) if x['regla'] == 'R37' else ()):
             continue
@@ -5777,6 +5778,19 @@ def reglas(preguntas, eventos, dry=True, todas=None, hechas_dlx=()):
     return hechas
 
 
+def _nombre_de_otra(p, did):
+    """👯 `(nombre, país)` con que entra «otra persona con el mismo nombre», o `('', '')` si hoy no es Miembro de DRA con un país.
+    El mismo nombre lleva su país atrás («Ana MX»); si la Lista ya tiene ése también, no entra solo."""
+    import decidir_ia as DI
+    import letras
+    cc, apodo = DI._pais_dra(did)
+    if not cc:
+        return '', ''
+    hay = {letras.llano(x.get('raw') or x.get('full')) for x in _datos('padron') or []}
+    n = DI.otra_persona(apodo or p['detalle'].rsplit(' = ', 1)[0], cc, ['x'], lambda _x: '?', hay)
+    return (n, cc) if n else ('', '')
+
+
 def _jugo(did, nombre):
     """¿Esa cuenta jugó en la T1? Con su nombre, con algo con que se anotó o con su apodo de Discord: si alguno está en
     `Resultados` o en alguna llave cargada. `True` si no se puede saber (sin `Resultados` no se cierra nada)."""
@@ -6728,6 +6742,10 @@ def interpretar(p, respuesta):
         # la de la cuenta nueva pasa a ser alias de la que ya estaba, y su cuenta, la otra cuenta de esa
         return ('dos_cuentas', (otra, fila, nuevo))
     if p['tipo'] == 'conflicto' and r == OTRA_CUENTA:
+        # 👯 (27/12/2026) decir «es otra persona» la dejaba afuera de la Lista para siempre: ahora entra con su propia fila
+        nuevo = p['detalle'].rsplit(' = ', 1)[1].strip() if ' = ' in p['detalle'] else ''
+        if nuevo.isdigit() and nuevo not in _lista_por_id():
+            return ('otra_persona', nuevo)
         return ('cerrar', 'es otra persona con el mismo nombre: la Lista queda como está')
     if r in CIERRAN:
         return ('cerrar', r)
@@ -7452,6 +7470,13 @@ def aplicar(preguntas, respuestas, repetidas, dry=True, padron=None, akas=None):
                 altas.append((p, _sin_bandera(p['detalle']).strip(), dato))
         elif que == 'cuenta_nueva':
             cuentas_nuevas.append((p, dato))
+        elif que == 'otra_persona':
+            n, cc = _nombre_de_otra(p, dato)
+            if n:
+                altas.append((p, n, {'id': dato, 'usuario': n, 'cc': cc}))
+            else:
+                cierres += [(x, 'es otra persona con el mismo nombre: la Lista queda como está (no es Miembro de DRA con un '
+                                'país)') for x in p['filas']]
         elif que == 'troll':
             trolls.append(dato)
             cierres += [(n, 'troll: no cuenta') for n in p['filas']]
@@ -7623,7 +7648,7 @@ def aplicar(preguntas, respuestas, repetidas, dry=True, padron=None, akas=None):
         filas_a = []
         for p, n, c in altas:
             cc = {_iso(b) for b in _BANDERA.findall(p['detalle'])}
-            filas_a.append((n, next(iter(cc)) if len(cc) == 1 else '', str(c['id']),
+            filas_a.append((n, c.get('cc') or (next(iter(cc)) if len(cc) == 1 else ''), str(c['id']),
                             'Dlx en ✅ Decidir: es la cuenta @%s' % c['usuario']))
         entraron = LR.agregar_varios(filas_a, aplicar=True)
         for p, n, c in altas:
@@ -11004,7 +11029,7 @@ def _self_check():
            and 'users/1345454905325781012' in _pistas(dict(_pc, sug=_qc[1]))
            and 'La de la Lista: https://discord.com/users/1087195409685954561' in _pistas(dict(_pc, sug=_qc[1]))
            and interpretar(_pc, CAMBIO_CUENTA) == ('cuenta_nueva', ('NUEVE', '1345454905325781012'))
-           and interpretar(_pc, OTRA_CUENTA)[0] == 'cerrar'
+           and interpretar(_pc, OTRA_CUENTA) == ('otra_persona', '1345454905325781012')
            and CAMBIO_CUENTA not in _pregunta(dict(_pc, match='la fila ya tiene 999999999'))[2],
            'el conflicto de /card dice de quién es la fila, con las dos cuentas, y deja decir si cambió de cuenta')
         _DATOS['lista_por_id'].update({'1345454905325781012': 'NUEVE FW'})

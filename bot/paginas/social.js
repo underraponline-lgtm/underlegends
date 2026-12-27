@@ -160,6 +160,8 @@ function avisarBandeja() {
 }
 /* `visto`: se abrió el panel; lo nuevo queda visto (la respuesta todavía dice cuáles eran) */
 function pedirBandeja(visto) {
+  // ⚠️ `DC` es de cuenta.js: si ese archivo no llegó, no se sabe si hay cuenta (no es «sin cuenta»). «DC is not defined», 27/12/2026
+  if (typeof DC === 'undefined') return;
   // ⚠️ sin cuenta, también sin lo de la anterior: al salir, el «3 nuevas» de esa cuenta quedaba en la campana
   // (revisión del 03/10/2026)
   if (!DC) {
@@ -244,7 +246,7 @@ function alternarSigo(k) {
   var i = SIGO.indexOf(k), si = i < 0, antes = SIGO.slice();
   if (i >= 0) SIGO.splice(i, 1); else SIGO.unshift(k);
   guardarSigo(SIGO);
-  if (!DC) return;
+  if (typeof DC === 'undefined' || !DC) return;
   // ⚠️ SI HAY QUE VOLVER A ENTRAR (la sesión venció), lo de este dispositivo
   // sube a la vuelta: por eso se marca antes de pedir
   marcarSigoSrv(false);
@@ -271,7 +273,7 @@ function alternarSigo(k) {
 /* 🔑 A QUIÉN SEGUÍS, DEL SERVIDOR: al abrir la página con Discord y al
    entrar. La primera vez sube lo que este dispositivo ya seguía. */
 function pedirSigo() {
-  if (!DC) return;
+  if (typeof DC === 'undefined' || !DC) return;
   pedirConCuenta('/api/avisos/sigo', {}, false).then(function (j) {
     if (!j || j.status !== 200 || !Array.isArray(j.sigo)) return;
     if (j.mios) usarMios(j.mios);

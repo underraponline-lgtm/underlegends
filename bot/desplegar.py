@@ -74,6 +74,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'pings.js',
            # 🐉 las piezas de los mensajes del dragón (22/12/2026): las usan los paneles de DRA
            'dragon.js', 'dragon_piezas.js',
+           # 🐉 los comandos en ese estilo: /help y /hoy (27/12/2026)
+           'comandos_dragon.js', 'comandos_dragon_tuyo.js', 'comandos_dragon_cuenta.js', 'comandos_dragon_staff.js', 'comandos_dragon_datos.js',
            # 🐉 los drops salvajes de los chats (15/12/2026)
            'drops_chat.js',
            # 📋 el tablero de la Directiva (15/12/2026)
@@ -107,7 +109,7 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            # 💼 `postulaciones.js` desde el 29/11/2026 (las postulaciones al staff, de DRA a toda la Liga): avisos.js y worker.js
            'postulaciones.js',
            # 🎫 `tickets.js` desde el 29/11/2026 (los tickets de soporte de DRA): avisos.js y worker.js
-           'tickets.js',
+           'tickets.js', 'tickets_ulaya.js',
            # 🌐 `staff_web.js` desde el 29/11/2026 (el Staff de la página: acciones, pruebas de ULAYA y Premium): avisos.js y worker.js
            'staff_web.js',
            # 💼 `staff_lunes.js` desde el 25/12/2026 (el sueldo fijo del staff cada lunes): avisos.js y premium_regalos.js

@@ -22265,6 +22265,14 @@
      0,
      0
     ],
+    "CrisZJ": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Crk": [
      2,
      2,
@@ -28080,6 +28088,13 @@
      0,
      0,
      0
+    ],
+    "porfirio": [
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    },
    "pts": {
@@ -28278,8 +28293,8 @@
       3
      ],
      "s": [
-      "DDS",
-      "WOF"
+      "WOF",
+      "DDS"
      ]
     },
     "Cronox": {
@@ -28780,8 +28795,8 @@
    },
    "presas": {
     "1200": [
-     "TøKīØ🦠🧠",
-     "cerca",
+     "CrisZJ",
+     "escena",
      null,
      0
     ],
@@ -29021,7 +29036,7 @@
      0
     ],
     "Bloody La Limerencia 🇪🇸": [
-     "Cast",
+     "Yunque la Ataraxia",
      "escena",
      null,
      0
@@ -29045,7 +29060,7 @@
      0
     ],
     "Cancer": [
-     "Cast",
+     "Yunque la Ataraxia",
      "escena",
      null,
      0
@@ -30418,7 +30433,7 @@
      0
     ],
     "Smallizal": [
-     "Cast",
+     "Yunque la Ataraxia",
      "escena",
      null,
      0
@@ -30477,7 +30492,7 @@
       "05/12",
       "semifinales"
      ],
-     0
+     1
     ],
     "Tmax Turbo [PN]": [
      "Player",
@@ -30713,7 +30728,7 @@
      0
     ],
     "hvnzo": [
-     "Cast",
+     "Yunque la Ataraxia",
      "escena",
      null,
      0
@@ -30750,6 +30765,12 @@
     ],
     "oriuz": [
      "Lambroggini",
+     "escena",
+     null,
+     0
+    ],
+    "porfirio": [
+     "Cast",
      "escena",
      null,
      0
@@ -30853,7 +30874,7 @@
      0
     ],
     "Cinexfilo": [
-     1,
+     0,
      0,
      8,
      0,
@@ -30909,7 +30930,7 @@
      0
     ],
     "Dios": [
-     1,
+     0,
      0,
      2,
      0,
@@ -30923,7 +30944,7 @@
      0
     ],
     "Drakm": [
-     1,
+     0,
      0,
      8,
      0,
@@ -30937,6 +30958,13 @@
      0
     ],
     "EIDP": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
+    "Efimero": [
      0,
      0,
      8,
@@ -31147,7 +31175,7 @@
      0
     ],
     "LAST": [
-     1,
+     0,
      0,
      1,
      0,
@@ -31224,7 +31252,7 @@
      0
     ],
     "MaYeuTyK": [
-     1,
+     0,
      0,
      2,
      0,
@@ -31539,14 +31567,14 @@
      0
     ],
     "Sosa": [
-     1,
+     0,
      0,
      8,
      0,
      0
     ],
     "Soulb": [
-     1,
+     0,
      0,
      1,
      0,
@@ -31574,7 +31602,7 @@
      0
     ],
     "Thaniel": [
-     1,
+     0,
      0,
      1,
      0,
@@ -31684,12 +31712,9 @@
     "Ariaxer": 300,
     "Bloody": 300,
     "CJ": 1000,
-    "Cinexfilo": 300,
     "Crk": 300,
     "Céim": 1000,
     "DarnBless": 300,
-    "Dios": 300,
-    "Drakm": 300,
     "Dynoco": 1600,
     "Eric": 300,
     "Fin": 1000,
@@ -31700,10 +31725,10 @@
     "Julda": 600,
     "Jult": 300,
     "Karma": 300,
-    "LAST": 1300,
+    "LAST": 1000,
     "Lil supadrastro 🇨🇴": 300,
     "MCO": 900,
-    "MaYeuTyK": 900,
+    "MaYeuTyK": 600,
     "Monet": 600,
     "Neo": 300,
     "OG": 1600,
@@ -31715,9 +31740,8 @@
     "Prosu": 300,
     "Six": 300,
     "Snow": 300,
-    "Sosa": 300,
-    "Soulb": 1300,
-    "Thaniel": 1300,
+    "Soulb": 1000,
+    "Thaniel": 1600,
     "TøKīØ🦠🧠": 1000,
     "Walker": 1000,
     "Zafeyn": 2900,
@@ -31823,16 +31847,6 @@
       "FRZ"
      ]
     },
-    "DarnBless": {
-     "d": [
-      2,
-      4
-     ],
-     "s": [
-      "FFA",
-      "WOF"
-     ]
-    },
     "Dios": {
      "d": [
       0,
@@ -31861,6 +31875,14 @@
      "s": [
       "FRZ",
       "CH"
+     ]
+    },
+    "Efimero": {
+     "d": [
+      2
+     ],
+     "s": [
+      "WOF"
      ]
     },
     "Eric": {
@@ -32061,8 +32083,8 @@
       5
      ],
      "s": [
-      "FFA",
-      "UFLUC"
+      "UFLUC",
+      "FFA"
      ]
     },
     "Meta": {
@@ -32228,6 +32250,16 @@
      "d": [],
      "s": [
       "FRZ"
+     ]
+    },
+    "Shadow": {
+     "d": [
+      0,
+      2
+     ],
+     "s": [
+      "LKR",
+      "WOF"
      ]
     },
     "Sin Limites": {
@@ -32752,7 +32784,7 @@
      0
     ],
     "EmiZor": [
-     "DarnBless",
+     "Shadow",
      "escena",
      null,
      0
@@ -33644,7 +33676,7 @@
      0
     ],
     "Ruvick": [
-     "Lambroggini",
+     "Efimero",
      "escena",
      null,
      0
@@ -33724,7 +33756,7 @@
      0
     ],
     "Saz": [
-     "Ruvick",
+     "Efimero",
      "escena",
      null,
      0
@@ -33747,7 +33779,7 @@
      0
     ],
     "Shadow": [
-     "DarnBless",
+     "Player",
      "escena",
      null,
      0
@@ -34073,6 +34105,12 @@
      null,
      0
     ],
+    "porfirio": [
+     "Ruvick",
+     "escena",
+     null,
+     0
+    ],
     "romeo": [
      "Jult",
      "escena",
@@ -34088,9 +34126,23 @@
      0,
      0
     ],
+    "29 🇦🇷": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "ALEFH": [
      0,
      2,
+     0,
+     0,
+     0
+    ],
+    "Aby": [
+     0,
+     1,
      0,
      0,
      0
@@ -34132,7 +34184,7 @@
     ],
     "Ariaxer": [
      0,
-     1,
+     2,
      0,
      0,
      0
@@ -34153,7 +34205,7 @@
     ],
     "BNA": [
      0,
-     1,
+     2,
      0,
      0,
      0
@@ -34223,7 +34275,7 @@
     ],
     "DarnBless": [
      0,
-     3,
+     4,
      0,
      0,
      0
@@ -34284,6 +34336,13 @@
      0,
      0
     ],
+    "Erik": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "Filosofico": [
      0,
      1,
@@ -34307,12 +34366,19 @@
     ],
     "Gus": [
      0,
-     2,
+     3,
      0,
      0,
      0
     ],
     "Hamdullibah": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Inhuman": [
      0,
      1,
      0,
@@ -34363,12 +34429,19 @@
     ],
     "Julda": [
      0,
-     4,
+     5,
      1,
      0,
      0
     ],
     "K-Oz": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "Kaizz": [
      0,
      1,
      0,
@@ -34426,7 +34499,7 @@
     ],
     "Lizeninn": [
      0,
-     2,
+     3,
      1,
      0,
      0
@@ -34452,6 +34525,13 @@
      0,
      0
     ],
+    "MATADOR 🇨🇴": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "MC leandro 🇧🇹": [
      0,
      1,
@@ -34468,8 +34548,8 @@
     ],
     "MCO": [
      0,
-     6,
-     1,
+     7,
+     2,
      0,
      0
     ],
@@ -34578,6 +34658,13 @@
      0,
      0
     ],
+    "OG": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "OKAM": [
      0,
      2,
@@ -34662,6 +34749,13 @@
      0,
      0
     ],
+    "Salmón": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
     "Sin Limites": [
      0,
      2,
@@ -34678,7 +34772,7 @@
     ],
     "Soulb": [
      0,
-     8,
+     9,
      3,
      0,
      0
@@ -34830,6 +34924,20 @@
      0,
      0
     ],
+    "kaotiko 92": [
+     0,
+     1,
+     0,
+     0,
+     0
+    ],
+    "linkel": [
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
     "nueve7": [
      0,
      2,
@@ -34861,12 +34969,13 @@
    },
    "pts": {
     "Brix": 600,
+    "DarnBless": 600,
     "EIDP": 1600,
     "Gocho": 1000,
     "Guess": 600,
     "Julda": 600,
     "MCNadie": 1000,
-    "MCO": 600,
+    "MCO": 1600,
     "Makmah": 600,
     "Marcos": 1600,
     "Masino": 1000,
@@ -34948,7 +35057,7 @@
   "Chase": 2200,
   "Chente": 600,
   "Chop": 5300,
-  "Cinexfilo": 2700,
+  "Cinexfilo": 2400,
   "Ciro": 300,
   "Colesito": 9100,
   "Corvo": 2000,
@@ -34967,17 +35076,17 @@
   "DO-C": 600,
   "Dantemx": 600,
   "DarkoMC": 900,
-  "DarnBless": 3400,
+  "DarnBless": 4000,
   "David": 300,
   "Deko": 900,
   "Delux": 3400,
   "Denik": 300,
   "Desio": 600,
   "Deuxs": 2500,
-  "Dios": 8200,
+  "Dios": 7900,
   "Dominic 🇲🇽": 600,
   "Dominick": 7100,
-  "Drakm": 600,
+  "Drakm": 300,
   "Drelain": 300,
   "Drexx": 5500,
   "Drezz🇵🇪": 300,
@@ -35101,7 +35210,7 @@
   "Kusoh": 900,
   "Kyron": 300,
   "Kyss": 3500,
-  "LAST": 6100,
+  "LAST": 5800,
   "LEITAN": 1000,
   "LEOZ": 300,
   "LEWITO": 1600,
@@ -35133,12 +35242,12 @@
   "MATICERNA": 300,
   "MATUK 🇦🇷": 1300,
   "MCNadie": 3400,
-  "MCO": 17500,
+  "MCO": 18500,
   "MD": 600,
   "METRO": 300,
   "MHS": 300,
   "MTZ": 2800,
-  "MaYeuTyK": 5600,
+  "MaYeuTyK": 5300,
   "Mad dog": 600,
   "Magic": 900,
   "Majiztral": 6600,
@@ -35269,8 +35378,8 @@
   "Skala": 300,
   "Snow": 8600,
   "Soneto": 300,
-  "Sosa": 900,
-  "Soulb": 10300,
+  "Sosa": 600,
+  "Soulb": 10000,
   "Status": 300,
   "TEGO": 300,
   "THO": 2500,
@@ -35282,7 +35391,7 @@
   "Tenor": 8500,
   "Terry": 300,
   "Thakhedaa": 300,
-  "Thaniel": 4800,
+  "Thaniel": 5100,
   "Tier": 600,
   "Tmax Turbo [PN]": 900,
   "Tony": 1300,

@@ -10,6 +10,57 @@
     "HORA: `cuando` es el instante en que se publicó (ISO, con la zona); la página lo muestra en la hora de quien mira. Sin `cuando`, sólo el día."
   ],
   "cambios": [
+  {
+      "version": "9.79",
+      "dia": "2026-12-27",
+      "cuando": "2026-12-27T03:05:00-05:00",
+      "titulo": "¿Quién va primero? Míralo con /ranking",
+      "items": [
+        "Comando nuevo en Discord: **/ranking** te muestra los 10 primeros y **en qué puesto vas tú**. Cambias entre Temporada, Competitivo y ELO en el mismo mensaje.",
+        "`/perfil`, `/vitrina`, `/versus`, `/llave` y `/afiche` también tienen la cara nueva: la imagen va primero y en grande."
+      ]
+    },
+    {
+      "version": "9.78",
+      "dia": "2026-12-27",
+      "cuando": "2026-12-27T02:45:00-05:00",
+      "titulo": "Los comandos del bot, con cara nueva",
+      "items": [
+        "**Casi todos los comandos tienen el estilo del dragón**: `/drops`, `/billetera`, `/inventario`, `/equipar`, `/apodo`, `/foto`, `/verificar`, `/vincular`, `/notify` y los del staff. Hacen lo mismo de siempre.",
+        "`/billetera` te dice también **cuántos drops tienes sin abrir**.",
+        "`/verificar` muestra **de una vez todo lo que te falta**.",
+        "`/borrar-mis-datos` nombra **todo lo que se borra** antes de que confirmes."
+      ]
+    },
+    {
+   "version": "9.77",
+   "dia": "2026-12-27",
+   "cuando": "2026-12-27T02:40:00-05:00",
+   "titulo": "Tus tickets, con respuesta al momento",
+   "items": [
+    "Abres un ticket en Discord Rap Español por una duda, o por algo de la página o el bot, y **ULAYA te contesta en el momento** mirando tu caso: si ya estás verificado, qué te falta y dónde se hace.",
+    "¿No era eso? Toca **Llamar al equipo** y viene una persona. Si ULAYA no lo sabe, los llama sola."
+   ]
+  },
+  {
+   "version": "9.76",
+   "dia": "2026-12-27",
+   "cuando": "2026-12-27T02:20:00-05:00",
+   "titulo": "A qué hora rapeas, con /hoy",
+   "items": [
+    "Comando nuevo en Discord: **/hoy** te muestra los eventos que vienen y a qué hora son en tu país, con un botón para anotarte o para que te avise.",
+    "**/help** es más claro: ver tu tarjeta, rapear hoy, tu crew y tus drops, cada uno con su botón. El resto de los comandos sigue en el menú."
+   ]
+  },
+  {
+   "version": "9.75",
+   "dia": "2026-12-26",
+   "cuando": "2026-12-26T23:58:00-05:00",
+   "titulo": "Avísame del próximo evento",
+   "items": [
+    "En el chat del evento, al lado de **Avísame cuando me toque**, hay un botón nuevo: **Avísame del próximo evento**. Te escribo por privado cuando ese servidor anuncie el siguiente. Si ya está anunciado, te digo cuál es y te lo recuerdo media hora antes."
+   ]
+  },
     {"version": "9.74", "dia": "2026-12-26", "cuando": "2026-12-26T23:45:00-05:00", "titulo": "Avísame cuando me toque", "items": ["Durante un evento, en el chat del servidor vas a ver el botón **Avísame cuando me toque**. Tócalo y ULAYA te escribe por privado cuando seas el próximo y cuando te toque rapear.", "Sólo le escribe a quien lo pide, vale para ese evento y lo quitas con un toque."]},
   {
    "version": "9.73",

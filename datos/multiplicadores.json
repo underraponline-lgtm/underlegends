@@ -2707,6 +2707,7 @@
    "semillero": {
     "nuevos": {
      "FFA": 17,
+     "CH": 5,
      "UFLUC": 4,
      "WOF": 5,
      "SR": 6,
@@ -2718,14 +2719,15 @@
      "WOF": 14,
      "UFLUC": 15,
      "SR": 12,
-     "DRA": 12
+     "DRA": 12,
+     "CH": 18
     },
     "gana": "SR"
    },
    "meta_va": {
     "ACAD": 0,
     "CEU": 0,
-    "CH": 0,
+    "CH": 18,
     "DDF": 23,
     "DDS": 0,
     "DRA": 12,

@@ -141,10 +141,16 @@ else {
   ok((await pedir('/invitar-avisame', { que: 'ev-' + E1, sv: 'FFA', quien: q(2) })).estado === 'paso', 'el botón de un evento que ya pasó lo dice');
 
   // ── «Avísame del próximo» ──
+  // empieza en menos de media hora: no hay recordatorio que valga
+  ok((await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: q(3) })).estado === 'ya', 'si el próximo está por empezar, lo dice');
+  AHORA += H;
   r = await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: q(3) });
   ok(r.estado === 'puesto' && INV.avisameTxt(r).includes('próximo evento'), 'avísame del próximo');
   await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: q(4) });
-  ok((await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: q(4) })).estado === 'quitado', 'tocarlo otra vez lo saca');
+  r = await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: q(4) });
+  ok(r.estado === 'tenia' && INV.avisameTxt(r).includes('Ya lo tenías') && JSON.stringify(INV.respuesta(r, 'FFA')).includes('"inv:no:FFA"'), 'tocarlo otra vez NO lo saca, y trae cómo sacarlo');
+  r = await pedir('/invitar-avisame', { que: 'no', sv: 'FFA', quien: q(4) });
+  ok(r.estado === 'quitado' && !JSON.stringify(INV.respuesta(r, 'FFA')).includes('inv:no'), '«Ya no me avises» lo saca');
   ok((await pedir('/invitar-avisame', { que: 'av', sv: 'ffa', quien: q(4) })).error && (await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: 'x' })).error, 'lo mal escrito no entra');
   const nuevo = (id, sv, ini) => INV.alAnunciar(o, { id, sv, nom: 'Freestyle For All', n: 'LA PRÓXIMA', ini, url: 'https://discord.com/channels/1/2/' + id }, AHORA);
   ok(!nuevo('900000000000000801', 'WOF', AHORA + H) && nuevo('900000000000000802', 'FFA', AHORA + H), 'sólo el del servidor que pidió');
@@ -154,6 +160,23 @@ else {
   ok(!nuevo('900000000000000804', 'FFA', AHORA + 2 * H), 'es un aviso solo: el evento siguiente ya no le llega');
   const priv = salio.filter((x) => x.u.includes('/channels/8') && x.c.components).slice(-1)[0].c;
   ok(!V.medir(priv).problemas.length && V.textoV2(priv).includes('anunció un evento') && JSON.stringify(priv).includes('"inv:av:FFA"'), 'el privado dice qué evento y trae cómo pedir otro');
+
+  // ── el próximo YA está anunciado, y hay uno en curso con el mensaje fijo ──
+  const EC = '900000000000000901', ES = '900000000000000902';
+  anuncio(EC, AHORA + 40 * MIN); anuncio(ES, AHORA + 26 * H); o.rutaOlvidar('avisos');
+  sql.exec("INSERT INTO turno_boton (canal, g, sv, ev, nombre, msg, t, visto, vivo) VALUES ('5', '1', 'FFA', ?, 'x', '9', 1, 1, 1)", EC);
+  r = await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: q(5) });
+  ok(r.estado === 'puesto' && r.que === 'ev-' + ES && INV.avisameTxt(r).includes('ya está anunciado') && INV.avisameTxt(r).includes(ES), 'no es el que se está jugando: es el que sigue, con su día y su enlace', JSON.stringify(r));
+  ok((await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: q(5) })).estado === 'tenia', 'y otra vez, ya lo tenía');
+  await pedir('/invitar-avisame', { que: 'av', sv: 'FFA', quien: q(6) });
+  await pedir('/invitar-avisame', { que: 'no', sv: 'WOF', quien: q(6) });
+  ok(sql.exec('SELECT 1 FROM rec_pedido WHERE quien = ?', q(6)).toArray().length === 1, 'sacarlo en otro servidor no toca éste');
+  await pedir('/invitar-avisame', { que: 'no', sv: 'FFA', quien: q(6) });
+  ok(!sql.exec('SELECT 1 FROM rec_pedido WHERE quien = ?', q(6)).toArray().length, 'en el suyo, sí');
+  const antes = dms().length;
+  await INV.vuelta(o, AHORA + 25 * H + 31 * MIN);
+  ok(dms().length === antes + 1 && dms().slice(-1)[0] === q(5), 'media hora antes le llega el suyo, y a nadie más');
+  sql.exec("DELETE FROM turno_boton");
 
   // ── la medida ──
   sql.exec('DELETE FROM publico'); sql.exec('DELETE FROM invitar_mide'); sql.exec("DELETE FROM invitar_ev");

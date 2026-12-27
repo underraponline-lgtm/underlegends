@@ -93,7 +93,7 @@ WEB = 'https://underlegends.pages.dev'
 #: las páginas fijas del mapa del sitio. Sin las de cada cuenta o del dueño (Mi cuenta, el Dashboard, el panel del socio,
 #: el Inventario): no tienen nada que buscar, y `robots.txt` les dice que no
 PAGINAS_MAPA = ('/freestyle-rap/', '/freestyle-rap/eventos', '/freestyle-rap/tarjetas', '/freestyle-rap/ligas',
-                '/freestyle-rap/ligas/superliga', '/freestyle-rap/ligas/clausura', '/freestyle-rap/pase',
+                '/freestyle-rap/ligas/clausura', '/freestyle-rap/ligas/competitivo', '/freestyle-rap/pase',
                 '/freestyle-rap/tienda', '/freestyle-rap/publicaciones', '/freestyle-rap/socios',
                 '/freestyle-rap/socios/sumar', '/freestyle-rap/guia', '/freestyle-rap/salon', '/freestyle-rap/crews',
                 '/freestyle-rap/competencias', '/freestyle-rap/invitar', '/freestyle-rap/videos', '/cambios',

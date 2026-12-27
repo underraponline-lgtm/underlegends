@@ -38,6 +38,19 @@
    "vence": "2026-10-27T22:07:15+00:00",
    "vencido": true
   },
+  "29": {
+   "avisado": "2026-12-27",
+   "chat": "2026-12-27",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-27T00:40:19+00:00",
+   "did": "",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 847,
+   "sv": "CH",
+   "vence": "2027-01-03T00:40:19+00:00",
+   "vencido": false
+  },
   "3279": {
    "avisado": "2026-12-02",
    "chat": "2026-12-01",
@@ -1721,6 +1734,7 @@
   },
   "Eric": {
    "avisado": "2026-12-25",
+   "avisado_cumplido": "2026-12-27",
    "con": 827,
    "cumplido": "2026-12-20T00:49:05+00:00",
    "debut": "2026-12-19T04:06:54+00:00",
@@ -3469,6 +3483,19 @@
    "sv": "FDS",
    "vence": "2026-10-21T23:10:06+00:00",
    "vencido": true
+  },
+  "MATADOR": {
+   "avisado": "2026-12-27",
+   "chat": "2026-12-27",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-27T00:40:19+00:00",
+   "did": "",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 847,
+   "sv": "CH",
+   "vence": "2027-01-03T00:40:19+00:00",
+   "vencido": false
   },
   "MATUK": {
    "avisado": "2026-10-25",
@@ -6279,6 +6306,18 @@
    "vence": "2026-11-07T06:06:01+00:00",
    "vencido": true
   },
+  "kaotiko 92": {
+   "avisado": "2026-12-27",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-27T00:40:19+00:00",
+   "did": "963504442970349598",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 847,
+   "sv": "CH",
+   "vence": "2027-01-03T00:40:19+00:00",
+   "vencido": false
+  },
   "kardex": {
    "avisado": "2026-12-02",
    "chat": "2026-12-01",
@@ -6330,6 +6369,18 @@
    "sv": "CH",
    "vence": "2026-11-02T16:48:55+00:00",
    "vencido": true
+  },
+  "linkel": {
+   "avisado": "2026-12-27",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-27T00:40:19+00:00",
+   "did": "149245554826805253",
+   "evento": "ESPECIAL NAVIDEÑO 2026",
+   "n": 847,
+   "sv": "CH",
+   "vence": "2027-01-03T00:40:19+00:00",
+   "vencido": false
   },
   "lmp": {
    "con": null,
@@ -6578,6 +6629,17 @@
    "n": 828,
    "sv": "FFA",
    "vence": "2026-11-29T22:47:46+00:00",
+   "vencido": true
+  },
+  "porfirio": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-11T16:43:49+00:00",
+   "did": "447809612973080577",
+   "evento": "BATALLA 1",
+   "n": 814,
+   "sv": "WOF",
+   "vence": "2026-12-18T16:43:49+00:00",
    "vencido": true
   },
   "publicenemy": {

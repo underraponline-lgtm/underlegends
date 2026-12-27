@@ -65,11 +65,7 @@ export function franjaDe({ sub, liga, cfg, base, clas, sem, numero, pide, nombre
   } else if (sub === 'competitivo') {
     if (clas && clas.length === cfg.final) {
       const c = clas[clas.length - 1];
-      out.push({ l: 'El corte de la Superliga', v: coma(c.sc), em: '#' + numero(cfg, c), c: <>hoy es <b>{limpio(c.n)}</b>; del 5.º al {cfg.final}.º, al duelo a muerte</> });
-    }
-    if (clas && clas.length > 4) {
-      const c = clas[3];
-      out.push({ l: 'Directo a la Superliga', v: coma(c.sc), em: '#4', c: <>los 4 primeros; hoy el #4 es <b>{limpio(c.n)}</b></> });
+      out.push({ l: 'El corte del evento de enero', v: coma(c.sc), em: '#' + numero(cfg, c), c: <>hoy es <b>{limpio(c.n)}</b>; los {cfg.final} primeros compiten en el evento del Competitivo</> });
     }
     const R = liga.d.rangos || [];
     const cuenta = {};

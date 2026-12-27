@@ -174,18 +174,7 @@ export function filaImg(k, dueno, cual, o = {}) {
   return fila(b('p', 'Perfil', cual === 'perfil'), b('v', 'Vitrina', cual === 'vitrina'),
     o.cartas ? b('c', 'Cartas', cual === 'cartas') : null, enlace('Abrir en la página', urlPerfilWeb(k)));
 }
-/**
- * El mensaje entero: `{tipo, k, n, url, dueno, cartas, apagado, texto}`. Con `url`, la imagen; sin ella, `texto` (o «Armando
- * …») en un recuadro chico, con la misma fila: se puede ir a la otra mientras ésta se arma. Público: es lo que se pidió.
- */
-export function mensajeImg(o) {
-  const x = o || {};
-  const que = x.tipo === 'vitrina' ? 'La vitrina' : 'El perfil';
-  const arriba = x.url
-    ? { type: 12, items: [{ media: { url: x.url }, description: `${que} de ${x.n || x.k}` }] }
-    : caja(null, [T(String(x.texto || `🖼️ Armando ${que.toLowerCase()} de **${x.n || x.k}**… en uno o dos minutos aparece acá.`).slice(0, 3900))]);
-  return { flags: V2, components: [arriba, filaImg(x.k, x.dueno, x.tipo, x)].filter(Boolean), allowed_mentions: { parse: [] } };
-}
+// (el mensaje entero, `imagenMsg()`, vive en bot/comandos_dragon_datos.js desde el 27/12/2026)
 
 export const respuesta = (tipo, data) => new Response(JSON.stringify(data === undefined ? { type: tipo } : { type: tipo, data }),
   { headers: { 'content-type': 'application/json' } });

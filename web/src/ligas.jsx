@@ -1567,23 +1567,26 @@ function cuentas(liga, ls, hs, det) {
   const cs = Object.values(gente).filter((q) => q.g).sort((a, b) => b.g - a.g || a.j - b.j).slice(0, 8);
   return { ps, cs };
 }
-// ── 🏆 LA SUPERLIGA Y LA CLAUSURA: el cierre de la temporada, de la Liga Global ─────────────────────────────────────────
-// Dlx, 16/10/2026: *«crear una superliga, agregar ahí un espacio de la Liga Global donde participará el top 16 del
-// competitivo. El top 4 clasifica directo… los 12 se hacen un duelo a muerte aleatoriamente… pasarían 6, una liga de
-// 10»* y *«para el evento de clausura del ranking de temporada, el top 16 simplemente se hará un torneo de 8vos»*. Y a
-// las preguntas: mostrarlas ya con «si terminara hoy», la liga de 10 todos contra todos a una vuelta, y la insignia
-// del campeón es del campeón de la Superliga. Las dos viven acá como dos ligas más (`#/ligas/superliga` y
-// `#/ligas/clausura`): la portada de Ligas lleva una tarjeta de cada una.
+// ── 🏆 LOS DOS EVENTOS DE 16 DEL CIERRE, de la Liga Global ──────────────────────────────────────────────────────────────
+// La CLAUSURA (los 16 primeros de la Temporada) y el EVENTO DEL COMPETITIVO (los 16 primeros del Competitivo). Dlx, 27/12/2026:
+// *«eso de clausura se realizará en la pre T2 que será enero»* y *«el evento del competitivo se va a hacer, sí, pero no tiene
+// fechas ni la clausura ni el competitivo… no será la Superliga, pero ambos eventos serán de 16»*. Por eso dice «en enero, en
+// la Pre-T2» y «fecha por anunciar», y del Competitivo no se dice el formato ni sus premios: no los decidió.
+// 🚫 LA SUPERLIGA NO SE HACE (Dlx, 22/12/2026). Su link viejo (`#/ligas/superliga`) abre el del Competitivo.
 //
-// ⚠️ LOS 16 SE CUENTAN IGUAL QUE EL RANKING (`clasificados()` de ranking.jsx): los primeros CON NÚMERO —sin los que
-// juegan fuera de concurso—, la Temporada por su puesto y el Competitivo por Score entre los que tienen rango.
+// ⚠️ LOS 16 SE CUENTAN IGUAL QUE EL RANKING (`clasificados()` de ranking.jsx): los primeros CON NÚMERO, por su puesto —sin los
+// que compiten fuera de concurso—.
 // 🎟️ LOS PASES SON EL PREMIUM DE LA T2, y se dice (Dlx, 16/10/2026: «acuérdate: el pase rapero premium de la temporada
 // 2, no simplemente pase rapero»). El precio sigue siendo privado.
 const CIERRE = 16;
-function topCierre(liga, cual) {
-  const t = liga.d.tabla || [];
-  if (cual === 'competitivo') return t.filter((f) => f.rg && !f.fc).sort((a, b) => (b.sc || 0) - (a.sc || 0)).slice(0, CIERRE);
-  return t.filter((f) => f.pos && !f.fc).sort((a, b) => a.pos - b.pos).slice(0, CIERRE);
+const DEL = {
+  temporada: { a: 'la Clausura', id: 'clausura', rk: 'Temporada', dato: (f) => 'OVR ' + (f.ovr || '—'), v: (f) => f.ovr || 0, u: 'de OVR' },
+  competitivo: { a: 'el evento del Competitivo', id: 'competitivo', rk: 'Competitivo', dato: (f) => f.rg + ' · ' + coma(f.sc), v: (f) => f.sc || 0, u: 'de Score' },
+};
+function topCierre(liga, cual = 'temporada') {
+  const t = (liga.d.tabla || []).filter((f) => !f.fc);
+  if (cual === 'competitivo') return t.filter((f) => f.rg).sort((a, b) => (b.sc || 0) - (a.sc || 0)).slice(0, CIERRE);
+  return t.filter((f) => f.pos).sort((a, b) => a.pos - b.pos).slice(0, CIERRE);
 }
 const coma = (x) => String(x == null ? '' : x).replace('.', ',');
 // el último día de la temporada (`fase.termina`, de comun/temporada.py) y cuántos días faltan, en hora del este
@@ -1595,17 +1598,16 @@ function cierreDe(liga) {
 }
 const diaSin = (d) => diaDe(d).replace(/^\S+ /, '');
 
-// una persona de las que entrarían: su número, su cara y su dato (rango y Score, o el OVR)
-function Clasificado({ liga, f, n, cual, grande = false }) {
+// una persona de las que entrarían: su número, su cara y su dato (OVR, o rango y Score)
+function Clasificado({ liga, f, n, cual }) {
   const yo = liga.yo && f.k === liga.yo.k;
-  const dato = cual === 'competitivo' ? (f.rg ? f.rg + ' · ' : '') + coma(f.sc) : 'OVR ' + (f.ovr || '—');
   return (
-    <li className={'lgf-p' + (grande ? ' grande' : '') + (yo ? ' yo' : '')}>
+    <li className={'lgf-p' + (yo ? ' yo' : '')}>
       <a href={'#/r/' + encodeURIComponent(f.k)}>
         <span className="lgf-n">{n}</span>
         <Cara liga={liga} k={f.k} nombre={f.n} cls="lgf-cara" />
         <b>{yo ? 'Tú' : limpio(f.n)}</b>
-        <small>{dato}</small>
+        <small>{DEL[cual].dato(f)}</small>
       </a>
     </li>
   );
@@ -1615,28 +1617,21 @@ function Clasificado({ liga, f, n, cual, grande = false }) {
 function TuLugar({ liga, top, cual }) {
   const yo = liga.yo;
   if (!yo) return null;
+  const D = DEL[cual];
   const i = top.findIndex((f) => f.k === yo.k);
-  const que = cual === 'competitivo' ? 'la Superliga' : 'la Clausura';
   let txt;
-  if (i >= 0) {
-    txt = cual === 'competitivo' ? (i < 4 ? <>Si la temporada terminara hoy, <b>entras directo a la Superliga</b>.</> : <>Si la temporada terminara hoy, <b>vas al duelo a muerte</b> por un lugar en la Superliga.</>)
-      : <>Si la temporada terminara hoy, <b>compites en la Clausura</b> como {i + 1}º.</>;
-  } else if (yo.fc) {
-    // 🪪 fuera de concurso (18/11/2026): `topCierre()` lo saca, y acá leía «Estás pegado al 16º» o «Te faltan 3 de OVR»
-    // aunque no puede entrar. Lo que le falta es verificarse, como dice el Ranking
-    txt = <>Hoy compites <b>fuera de concurso</b>: para entrar a {que} tienes que verificarte en Discord Rap Español.</>;
-  } else if (cual === 'competitivo' && !yo.rg) {
-    // 🎯 los eventos que cuentan son los de Tier 1 (`evc`, como el Ranking): con `ev`, Vilca leía «hacen falta 10…: llevás
-    // 26» (18/11/2026). Y cuántos pide, de `requisitos` del payload, como `req()` de ranking.jsx
-    const q = (liga.d.requisitos || []).find((x) => x.id === 'competitivo');
-    const m = q && /(\d+)/.exec((q.pide || [])[0] || '');
-    const pide = m ? Number(m[1]) : 10;
-    txt = <>Para entrar al Competitivo hacen falta <b>{pide} eventos</b> de servidores Tier 1 o 2 en la temporada: llevas {(typeof yo.evc === 'number' ? yo.evc : yo.ev) || 0}.</>;
+  if (i >= 0) txt = <>Si la temporada terminara hoy, <b>compites en {D.a}</b> como {i + 1}º.</>;
+  // 🪪 fuera de concurso (18/11/2026): `topCierre()` lo saca, y acá leía «Estás pegado al 16º» o «Te faltan 3 de OVR»
+  // aunque no puede entrar. Lo que le falta es verificarse, como dice el Ranking
+  else if (yo.fc) txt = <>Hoy compites <b>fuera de concurso</b>: para entrar a {D.a} tienes que verificarte en Discord Rap Español.</>;
+  else if (cual === 'competitivo' && !yo.rg) {
+    // 🎯 los eventos que cuentan son los de Tier 1 y 2 (`evc`, como el Ranking), y cuántos pide sale de `requisitos`
+    const m = /(\d+)/.exec((((liga.d.requisitos || []).find((x) => x.id === 'competitivo') || {}).pide || [])[0] || '');
+    txt = <>Para entrar al Competitivo hacen falta <b>{m ? Number(m[1]) : 10} eventos</b> de servidores Tier 1 o 2 en la temporada: llevas {(typeof yo.evc === 'number' ? yo.evc : yo.ev) || 0}.</>;
   } else if (top.length === CIERRE) {
     const c = top[CIERRE - 1];
-    const d = cual === 'competitivo' ? Math.round(((c.sc || 0) - (yo.sc || 0)) * 10) / 10 : (c.ovr || 0) - (yo.ovr || 0);
-    txt = d > 0 ? <>Te faltan <b>{cual === 'competitivo' ? coma(d) + ' de Score' : d + ' de OVR'}</b> para entrar a {que}: el 16º es {limpio(c.n)}.</>
-      : <>Estás pegado al 16º para entrar a {que}.</>;
+    const d = Math.round((D.v(c) - D.v(yo)) * 10) / 10;
+    txt = d > 0 ? <>Te faltan <b>{coma(d)} {D.u}</b> para entrar a {D.a}: el 16º es {limpio(c.n)}.</> : <>Estás pegado al 16º para entrar a {D.a}.</>;
   }
   return txt ? <p className="lgf-tu" role="note">{txt}</p> : null;
 }
@@ -1647,20 +1642,17 @@ function Premios({ items }) {
   );
 }
 
-const PREMIOS_SUPER = [
-  ['El campeón', 'Una insignia especial al costado de su carta Competitiva y en su tarjeta de la Superliga, y el Pase de rapero premium de la Temporada 2.'],
-  ['2º y 3º', 'El Pase de rapero premium de la Temporada 2.'],
-  ['Los 10 de la Superliga', 'Su tarjeta especial de integrante de la Superliga.'],
-  ['Los 6 que caen en el duelo a muerte', 'Su tarjeta especial, su reconocimiento y premios.'],
-  ['El #1 del Competitivo', 'El que cierra primero el ranking gana el Pase de rapero premium de la Temporada 2.'],
-];
 const PREMIOS_CLAUSURA = [
   ['Campeón, 2º y 3º', 'El Pase de rapero premium de la Temporada 2, sus emblemas y más premios.'],
   ['El #1 de la Temporada', 'El que cierra primero el ranking gana el Pase de rapero premium de la Temporada 2.'],
   ['Los 16', 'Todo queda guardado: quién compitió, hasta dónde llegó y su emblema. Esta no tiene tarjeta especial.'],
 ];
+const PREMIOS_COMP = [
+  ['El #1 del Competitivo', 'El que cierra primero el ranking gana el Pase de rapero premium de la Temporada 2.'],
+  ['Los del evento', 'Se anuncian junto con la fecha.'],
+];
 
-// la cabecera de las dos: la misma del perfil de cada liga, con el logo de la Liga en vez del de un servidor
+// la cabecera: la misma del perfil de cada liga, con el logo de la Liga en vez del de un servidor
 function CabFinal({ liga, tag, titulo, bajada, nums, id }) {
   return (
     <div className="escena lgp-esc lgf-esc" style={{ '--mo-c': '#E41373', '--mo-o': 0.9, '--mo-c2': '#29B298' }}>
@@ -1671,7 +1663,7 @@ function CabFinal({ liga, tag, titulo, bajada, nums, id }) {
           <span className="tag">{tag}</span>
           <h1 className="hero-ev largo">{titulo}</h1>
           <p className="hero-p lgp-p0">{bajada}</p>
-          <div className="hero-acc"><Compartir cls="btn borde" url={enlace('#/ligas/' + id)} texto={'La ' + titulo + ' de la Liga Global'} /></div>
+          <div className="hero-acc"><Compartir cls="btn borde" url={enlace('#/ligas/' + id)} texto={titulo + ' de la Liga Global'} /></div>
         </div>
         <dl className="svp-num lgf-num">{nums.map(([t, v]) => <div key={t}><dt>{t}</dt><dd>{v}</dd></div>)}</dl>
       </section>
@@ -1679,104 +1671,67 @@ function CabFinal({ liga, tag, titulo, bajada, nums, id }) {
   );
 }
 
-// 🗓️ (30/11/2026, Dlx: «después de la gala. La superliga será durante la temporada 2, pero eso de PRE-T2 me gusta también
-// para intentar otras cosas»): la T2 arranca después de la gala del 1/1 y la Superliga se juega en ella. Hasta ese día
-// decía «es parte de la T1 y la T2 arranca cuando termina» (16/10). 📅 Desde el 19/12/2026 la T2 arranca en febrero de 2027
-// (Dlx: «la T2 iniciará en febrero, no enero, para que haya un mes de descanso»): los textos ya no dicen el 1/1
-function Superliga({ liga }) {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-  const top = topCierre(liga, 'competitivo');
+// la fecha todavía no está: se dice cuándo se saben los 16 y que se compite en enero, en la Pre-T2
+function EventoDe16({ liga, cual }) {
+  useEffect(() => { window.scrollTo(0, 0); }, [cual]);
+  const D = DEL[cual];
+  const comp = cual === 'competitivo';
+  const top = topCierre(liga, cual);
   const { fin, dias } = cierreDe(liga);
+  const otro = comp ? 'temporada' : 'competitivo';
   return (
     <>
-      <CabFinal liga={liga} id="superliga" tag={'LIGA GLOBAL · AL CIERRE DE LA ' + (liga.temp || 'T1')} titulo="Superliga"
-        bajada={<>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al cierre de la temporada, el {diaSin(fin)}</> : null}. Se disputa después de la Clausura, ya en la Temporada 2, que arranca en febrero.</>}
-        nums={[[dias === 0 ? 'CIERRA' : 'DÍAS AL CIERRE', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['DIRECTOS', 4], ['FECHAS', 9]]} />
+      <CabFinal liga={liga} id={D.id} tag="LIGA GLOBAL · EN ENERO, EN LA PRE-T2" titulo={comp ? 'Evento del Competitivo' : 'Clausura'}
+        bajada={comp ? <>Los 16 primeros del <a href="#/ranking/competitivo">Competitivo</a>{fin ? <> al {diaSin(fin)}</> : null} compiten entre ellos. Es en enero, en la Pre-T2, y la fecha está por anunciarse.</>
+          : <>Los 16 primeros de la <a href="#/ranking/temporada">Temporada</a>{fin ? <> al {diaSin(fin)}</> : null} compiten en una llave desde octavos. Es en enero, en la Pre-T2, y la fecha está por anunciarse.</>}
+        nums={[[dias === 0 ? 'SE DEFINEN' : 'DÍAS PARA ENTRAR', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['SE COMPITE EN', 'ENERO'], ['FECHA', 'PRONTO']]} />
       <Sec id="lgf-como" titulo="Cómo se compite">
         <ol className="lgf-pasos">
-          <li><span className="lgf-pn">1</span><b>Del 1º al 4º</b><span>Entran directo a la Superliga.</span></li>
-          <li><span className="lgf-pn">2</span><b>Del 5º al 16º: duelo a muerte</b><span>Se sortean 6 duelos —puede tocar el 5º contra el 16º— y pasan los 6 que ganan.</span></li>
-          <li><span className="lgf-pn">3</span><b>La Superliga</b><span>10 raperos, todos contra todos a una vuelta: 9 fechas. Directo da 3 puntos; réplica, 2 y 1. Gana el que más puntos hace.</span></li>
+          <li><span className="lgf-pn">1</span><b>Los 16 primeros</b><span>{comp ? 'Los del Competitivo al cierre de la temporada, por su Score' : 'Los de la Temporada al cierre, por su puesto'}: el que compite fuera de concurso no cuenta.</span></li>
+          <li><span className="lgf-pn">2</span><b>{comp ? 'En enero' : 'Una llave desde octavos'}</b><span>{comp ? 'Se compite en la Pre-T2, el mes entre las dos temporadas. La fecha y el formato se anuncian antes.' : 'Octavos, cuartos, semifinal y final.'}</span></li>
+          <li><span className="lgf-pn">3</span><b>{comp ? 'Son dos eventos' : 'El podio'}</b><span>{comp ? 'Quien está entre los 16 de los dos rankings compite en los dos.' : 'Campeón, 2º y 3º se llevan sus premios. Todo queda guardado.'}</span></li>
         </ol>
       </Sec>
       {top.length ? (
-        <Sec id="lgf-hoy" titulo="Si terminara hoy" enlace="El Competitivo" href="#/ranking/competitivo">
-          <TuLugar liga={liga} top={top} cual="competitivo" />
-          <h3 className="lgf-st">Directo a la Superliga</h3>
-          <ol className="lgf-lista directos">{top.slice(0, 4).map((f, i) => <Clasificado key={f.k} liga={liga} f={f} n={i + 1} cual="competitivo" grande />)}</ol>
-          {top.length > 4 ? <>
-            <h3 className="lgf-st">Al duelo a muerte <small>los cruces se sortean al cierre</small></h3>
-            <ol className="lgf-lista" start={5}>{top.slice(4).map((f, i) => <Clasificado key={f.k} liga={liga} f={f} n={i + 5} cual="competitivo" />)}</ol>
-          </> : null}
+        <Sec id="lgf-hoy" titulo="Si terminara hoy" enlace={(comp ? 'El ' : 'La ') + D.rk} href={'#/ranking/' + cual}>
+          <TuLugar liga={liga} top={top} cual={cual} />
+          <ol className="lgf-lista">{top.map((f, i) => <Clasificado key={f.k} liga={liga} f={f} n={i + 1} cual={cual} />)}</ol>
         </Sec>
       ) : null}
-      <Sec id="lgf-premios" titulo="Los premios"><Premios items={PREMIOS_SUPER} /></Sec>
-      <Sec id="lgf-otra" titulo="Antes, la Clausura">
-        <p className="lgf-p0">El orden: cierra la temporada, primero se disputa la <b>Clausura</b> —los 16 primeros de la Temporada, en una llave— y
-          después, ya en la Temporada 2, la Superliga. Quien está en las dos, compite las dos.</p>
-        <a className="btn borde2 chico" href="#/ligas/clausura">Ver la Clausura</a>
+      <Sec id="lgf-premios" titulo="Los premios"><Premios items={comp ? PREMIOS_COMP : PREMIOS_CLAUSURA} /></Sec>
+      <Sec id="lgf-otra" titulo={comp ? 'También en enero: la Clausura' : 'También en enero: el del Competitivo'}>
+        <p className="lgf-p0">{comp ? 'Los 16 primeros de la Temporada, en una llave desde octavos.' : 'Los 16 primeros del Competitivo compiten entre ellos.'}</p>
+        <a className="btn borde2 chico" href={'#/ligas/' + DEL[otro].id}>{comp ? 'Ver la Clausura' : 'Ver el evento del Competitivo'}</a>
       </Sec>
     </>
   );
 }
 
-function Clausura({ liga }) {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-  const top = topCierre(liga, 'temporada');
-  const { fin, dias } = cierreDe(liga);
-  return (
-    <>
-      <CabFinal liga={liga} id="clausura" tag={'LIGA GLOBAL · AL CIERRE DE LA ' + (liga.temp || 'T1')} titulo="Clausura"
-        bajada={<>Los 16 primeros de la <a href="#/ranking/temporada">Temporada</a>{fin ? <> al {diaSin(fin)}</> : null} compiten en una llave desde octavos para cerrarla. Es lo primero después del cierre: después viene la Superliga.</>}
-        nums={[[dias === 0 ? 'CIERRA' : 'DÍAS AL CIERRE', dias > 0 ? dias : dias === 0 ? 'HOY' : '—'], ['CLASIFICAN', CIERRE], ['RONDAS', 4], ['PODIO', 3]]} />
-      <Sec id="lgf-como" titulo="Cómo se compite">
-        <ol className="lgf-pasos">
-          <li><span className="lgf-pn">1</span><b>Los 16 primeros</b><span>Los de la Temporada al cierre, por su puesto: el que compite fuera de concurso no cuenta.</span></li>
-          <li><span className="lgf-pn">2</span><b>Una llave desde octavos</b><span>Octavos, cuartos, semifinal y final.</span></li>
-          <li><span className="lgf-pn">3</span><b>El podio</b><span>Campeón, 2º y 3º se llevan sus premios. Todo queda guardado.</span></li>
-        </ol>
-      </Sec>
-      {top.length ? (
-        <Sec id="lgf-hoy" titulo="Si terminara hoy" enlace="La Temporada" href="#/ranking/temporada">
-          <TuLugar liga={liga} top={top} cual="temporada" />
-          <ol className="lgf-lista">{top.map((f) => <Clasificado key={f.k} liga={liga} f={f} n={f.pos} cual="temporada" />)}</ol>
-        </Sec>
-      ) : null}
-      <Sec id="lgf-premios" titulo="Los premios"><Premios items={PREMIOS_CLAUSURA} /></Sec>
-      <Sec id="lgf-otra" titulo="Después, la Superliga">
-        <p className="lgf-p0">Cuando termina la Clausura, los 16 primeros del <b>Competitivo</b> compiten en la Superliga: los 4 primeros directo y los otros
-          12, un duelo a muerte por 6 lugares. Se disputa durante la Temporada 2, que arranca en febrero.</p>
-        <a className="btn borde2 chico" href="#/ligas/superliga">Ver la Superliga</a>
-      </Sec>
-    </>
-  );
-}
-
-// 🃏 las dos en la portada de Ligas: lo que son en una línea, cuántos días faltan y las caras de los que estarían
+// 🃏 los dos en la portada de Ligas: lo que son en una línea, cuántos días quedan para entrar y las caras de los que estarían
 function Destacadas({ liga }) {
   const { dias } = cierreDe(liga);
-  const falta = dias >= 0 ? (dias === 0 ? 'CIERRA HOY' : 'CIERRA EN ' + dias + (dias === 1 ? ' DÍA' : ' DÍAS')) : '';
-  const caras = (fs) => (
-    <span className="lgf-caras" aria-hidden="true">{fs.map((f) => <Cara key={f.k} liga={liga} k={f.k} nombre={f.n} cls="lgf-cc" />)}</span>
-  );
-  const sup = topCierre(liga, 'competitivo');
-  const cla = topCierre(liga, 'temporada');
+  const falta = dias >= 0 ? (dias === 0 ? 'ÚLTIMO DÍA PARA ENTRAR' : dias === 1 ? 'QUEDA 1 DÍA PARA ENTRAR' : 'QUEDAN ' + dias + ' DÍAS PARA ENTRAR') : 'EN ENERO';
+  const una = (cual, cls, titulo, txt, ver) => {
+    const fs = topCierre(liga, cual).slice(0, 4);
+    return (
+      <a className={'lgf-d ' + cls} href={'#/ligas/' + DEL[cual].id}>
+        <span className="lgf-d-tag">{falta}</span>
+        <b>{titulo}</b>
+        <span>{txt}</span>
+        {fs.length ? (
+          <span className="lgf-d-hoy">
+            <span className="lgf-caras" aria-hidden="true">{fs.map((f) => <Cara key={f.k} liga={liga} k={f.k} nombre={f.n} cls="lgf-cc" />)}</span>
+            <small>Hoy arriba de todo: {fs.map((f) => limpio(f.n)).join(', ')}</small>
+          </span>
+        ) : null}
+        <i>{ver} <Ico n="flecha" t={16} /></i>
+      </a>
+    );
+  };
   return (
     <div className="lgf-dest">
-      <a className="lgf-d cla" href="#/ligas/clausura">
-        <span className="lgf-d-tag">LIGA GLOBAL{falta ? ' · ' + falta : ''}</span>
-        <b>Clausura</b>
-        <span>Primero, al cierre: los 16 de la Temporada, en una llave desde octavos.</span>
-        {cla.length ? <span className="lgf-d-hoy">{caras(cla.slice(0, 4))}<small>Hoy arriba de todo: {cla.slice(0, 4).map((f) => limpio(f.n)).join(', ')}</small></span> : null}
-        <i>Ver la Clausura <Ico n="flecha" t={16} /></i>
-      </a>
-      <a className="lgf-d sup" href="#/ligas/superliga">
-        <span className="lgf-d-tag">LIGA GLOBAL{falta ? ' · ' + falta : ''}</span>
-        <b>Superliga</b>
-        <span>Después de la Clausura: los 16 del Competitivo, los 4 primeros directo, los otros 12 a un duelo a muerte, y 10 en la liga.</span>
-        {sup.length ? <span className="lgf-d-hoy">{caras(sup.slice(0, 4))}<small>Hoy entrarían directo {sup.slice(0, 4).map((f) => limpio(f.n)).join(', ')}</small></span> : null}
-        <i>Ver la Superliga <Ico n="flecha" t={16} /></i>
-      </a>
+      {una('temporada', 'cla', 'Clausura', 'En enero: los 16 primeros de la Temporada, en una llave desde octavos.', 'Ver la Clausura')}
+      {una('competitivo', 'sup', 'Evento del Competitivo', 'En enero: los 16 primeros del Competitivo compiten entre ellos.', 'Ver el evento')}
     </div>
   );
 }
@@ -1784,13 +1739,14 @@ function Destacadas({ liga }) {
 // los invictos: 5 o más ganadas sin perder ninguna en una liga (lo de «Lo mejor de las ligas», 16/10/2026)
 const INVICTO = 5;
 
-// `#/ligas` es la portada y `#/ligas/<id>` el perfil de esa liga; la Superliga y la Clausura, las dos de la Liga Global
+// `#/ligas` es la portada y `#/ligas/<id>` el perfil de esa liga; la Clausura y el evento del Competitivo son de la Liga Global
 export function LigasPagina({ liga, id = '' }) {
-  if (id === 'superliga') return <Superliga liga={liga} />;
-  if (id === 'clausura') return <Clausura liga={liga} />;
+  if (id === 'clausura') return <EventoDe16 liga={liga} cual="temporada" />;
+  // `superliga`: el link viejo
+  if (id === 'competitivo' || id === 'superliga') return <EventoDe16 liga={liga} cual="competitivo" />;
   // ⏳ las ligas llegan aparte del lobby (/api/ligas, App.jsx): mientras no están, «Cargando» —el mismo de App.jsx— y no
   // «Esa liga no está» ni «Ahora no se está jugando ninguna liga», que es lo que leía quien abría un link compartido
-  // (18/11/2026). La Superliga y la Clausura salen de la tabla del lobby: no esperan. Va acá y no en LigaPerfil ni en
+  // (18/11/2026). Esos dos salen de la tabla del lobby: no esperan. Va acá y no en LigaPerfil ni en
   // LigasPortada: ahí el `return` quedaría antes de sus hooks
   if (!liga.d.ligas) return <div className="cargando" role="status"><span>Cargando…</span><i className="cargando-b" aria-hidden="true"><i /></i></div>;
   return id ? <LigaPerfil liga={liga} id={id} /> : <LigasPortada liga={liga} />;

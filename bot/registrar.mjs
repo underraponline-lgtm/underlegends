@@ -134,6 +134,33 @@ const COMANDOS = [
     ...EN_TODOS_LADOS,
   },
   {
+    // 🐉 27/12/2026: los eventos que vienen, con la hora de cada uno
+    name: 'hoy',
+    type: 1,
+    description: 'los eventos que vienen y a qué hora, en la tuya',
+    ...EN_TODOS_LADOS,
+  },
+  {
+    // 📊 27/12/2026: los 10 primeros y tu lugar. Los valores son los de `TABLAS` (bot/comandos_dragon_datos.js)
+    name: 'ranking',
+    type: 1,
+    description: 'los 10 primeros de la Liga y en qué puesto vas',
+    ...EN_TODOS_LADOS,
+    options: [
+      {
+        name: 'tabla',
+        type: 3,
+        description: 'cuál quieres ver (si no eliges, la Temporada)',
+        required: false,
+        choices: [
+          { name: 'Temporada', value: 't' },
+          { name: 'Competitivo', value: 'c' },
+          { name: 'ELO', value: 'e' },
+        ],
+      },
+    ],
+  },
+  {
     name: 'website',
     type: 1,
     description: 'el link a la página de la Liga Global',
@@ -170,6 +197,8 @@ const COMANDOS = [
         required: false,
         choices: [
           { name: '/card', value: 'card' },
+          { name: '/hoy', value: 'hoy' },
+          { name: '/ranking', value: 'ranking' },
           { name: '/verificar', value: 'verificar' },
           { name: '/notify', value: 'notify' },
           { name: '/website', value: 'website' },
