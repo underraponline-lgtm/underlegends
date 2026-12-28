@@ -1,0 +1,122 @@
+# -*- coding: utf-8 -*-
+"""El CSS de la ventana de historias, recortado para la página nueva.
+
+La ventana (`Visor` de abajo.jsx) y lo de adentro (`gruposHistorias` de arriba.jsx) son los de la página de hoy, pero su CSS
+vive repartido en estilo.css y vivo.css (775 KB) y la página nueva no los carga. Esto deja en `web/src/nueva/historias.css`
+sólo las reglas cuyas clases aparecen en los archivos que la dibujan, con `.hsv` adelante y las animaciones renombradas.
+
+    python herramientas/css_historias.py             escribe
+    python herramientas/css_historias.py --comprobar dice si quedó viejo
+"""
+import io
+import os
+import re
+import sys
+
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', 'src')
+SALE = os.path.join(SRC, 'nueva', 'historias.css')
+PREFIJOS = ('hv-', 'st-', 'hx-', 'h-')
+SUELTAS = {'st', 'h', 'mas', 'bandera', 'con-esc', 'crew', 'gente', 'orbe', 'largo', 'grande', 'ini', 'on', 'ahora', 'sube', 'baja', 'hecho', 'carga', 'dos', 'izq', 'der', 'app', 'noche'}
+# lo que dibujan las piezas de adentro: caras, tarjetas, botones, comentarios, el voto y la ventana de video
+PIEZAS = ('piezas.jsx', 'escudo.jsx', 'video.jsx', 'quiengana.jsx', 'flotantes.jsx', 'medio.jsx', 'fondo_propio.jsx')
+
+
+def lee(n):
+    with io.open(os.path.join(SRC, n), encoding='utf-8') as f:
+        return f.read()
+
+
+def clases():
+    cl = set(SUELTAS)
+    for n in PIEZAS:
+        for m in re.finditer(r'(?:className|cls)=(?:"([^"]+)"|\{([^}]+)\})', lee(n)):
+            t = m.group(1) or ' '.join(re.findall(r"'([^']*)'", m.group(2)))
+            cl.update(re.findall(r'[a-zA-Z][\w-]*', t))
+    return cl
+
+
+def bloques(t):
+    """(cabeza, cuerpo) de cada regla de primer nivel"""
+    i, n = 0, len(t)
+    while i < n:
+        a = t.find('{', i)
+        if a < 0:
+            return
+        k, j = 1, a + 1
+        while j < n and k:
+            k += {'{': 1, '}': -1}.get(t[j], 0)
+            j += 1
+        yield t[i:a].split(';')[-1].strip(), t[a + 1:j - 1].strip()
+        i = j
+
+
+def parte(sel):
+    r, k, a = [], 0, ''
+    for c in sel:
+        k += {'(': 1, ')': -1}.get(c, 0)
+        if c == ',' and not k:
+            r.append(a.strip())
+            a = ''
+        else:
+            a += c
+    return r + [a.strip()]
+
+
+def armar():
+    cl = clases()
+
+    def sirve(s):
+        c = re.findall(r'\.([a-zA-Z][\w-]*)', re.sub(r':(?:not|has|is|where)\([^()]*\)', '', s))
+        # las que no nombran clases (`*`, `img`, `button`) son la base de la página: van también, sin peso
+        if not c:
+            return bool(re.match(r'(\*|[a-z][\w]*)(?![\w-]*\()', s)) and not s.startswith(('html', 'body', 'from', 'to'))
+        return all(x in cl or x.startswith(PREFIJOS) for x in c)
+
+    def pone(s):
+        # `.app` y `.noche` son la caja misma
+        if '.' not in s:
+            return ':where(.hsv) ' + s
+        return '.hsv' + s if re.match(r'\.(app|noche)\b', s) else '.hsv ' + s
+
+    def reglas(t):
+        sale = []
+        for cab, cu in bloques(t):
+            if cab.startswith(('@media', '@supports', '@container')):
+                d = reglas(cu)
+                if d:
+                    sale.append(cab + '{' + ''.join(d) + '}')
+            elif cab.startswith('@'):
+                continue
+            else:
+                s = [pone(x) for x in parte(cab) if sirve(x)]
+                if s:
+                    sale.append(','.join(s) + '{' + re.sub(r'\s+', ' ', cu) + '}')
+        return sale
+
+    t = re.sub(r'/\*.*?\*/', '', lee('estilo.css') + '\n' + lee('vivo.css'), flags=re.S)
+    r = reglas(t)
+    todo = '\n'.join(r)
+    kf = {}
+    for cab, cu in bloques(t):
+        m = re.match(r'@keyframes\s+([\w-]+)', cab)
+        if m and re.search(r'animation[^;}]*\b' + re.escape(m.group(1)) + r'\b', todo):
+            kf[m.group(1)] = re.sub(r'\s+', ' ', cu)
+    for k in sorted(kf, key=len, reverse=True):
+        todo = re.sub(r'(animation(?:-name)?:[^;}]*?)(?<![\w-])' + re.escape(k) + r'(?![\w-])', lambda m, k=k: m.group(1) + 'hsv-' + k, todo)
+    todo += '\n' + '\n'.join('@keyframes hsv-%s{%s}' % (k, v) for k, v in kf.items())
+    todo += '\n.hsv.hsv.app{display:contents}'
+    # en el celular se pasa tocando los costados, como en la maqueta
+    todo += '\n@media (max-width: 599px){.hsv.hsv .hv-fl{display:none}}'
+    return '/* sale de herramientas/css_historias.py: no se edita a mano */\n' + todo + '\n'
+
+
+if __name__ == '__main__':
+    x = armar()
+    if '--comprobar' in sys.argv:
+        with io.open(SALE, encoding='utf-8') as f:
+            ok = f.read().replace('\r\n', '\n') == x
+        print('✅ historias.css está al día' if ok else '❌ historias.css quedó viejo: corre herramientas/css_historias.py')
+        sys.exit(0 if ok else 1)
+    with io.open(SALE, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(x)
+    print(len(x), 'letras,', x.count('{'), 'reglas')

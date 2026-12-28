@@ -892,3 +892,21 @@
 .lb-salas li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;border-top:2px solid #4a4a50;font-size:16px;color:#cfcfca}
 .lb-salas li b{display:block;font-weight:900;font-size:19px;color:#fff}
 .lb-salas .un{display:inline-flex;align-items:center;min-height:44px;font-weight:800;color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--a)}
+
+/* Publicaciones: la fila llega a los bordes de la pantalla y empieza donde el título; las flechas, a la derecha */
+.lb .pub .an{position:relative}
+.lb .pub .pl{margin-inline:calc((100% - 100vw)/2);padding-inline:calc((100vw - 100%)/2);scroll-padding-inline:max(18px,calc((100vw - 1200px)/2))}
+.lb .plf{display:flex;gap:10px;justify-content:flex-end;margin-top:-50px}
+.lb .plf[hidden]{display:none}
+.lb .plf button{width:50px;height:50px;border-radius:50%;background:#030304;border:3px solid #fff;display:grid;place-items:center;transition:background-color .15s}
+.lb .plf button:hover{background:var(--m)}
+.lb .plf button:disabled{display:none}
+.lb .plf i{width:13px;height:13px;border:solid #fff;border-width:4px 0 0 4px;rotate:-45deg;margin-left:5px}
+.lb .plf .si i{rotate:135deg;margin:0 5px 0 0}
+/* sin comentarios el cartel no deja un hueco: la foto crece hasta llenar */
+.lb .pz .pos:not(:has(.hil)) .tr{flex:1;height:auto;min-height:0}
+.lb .pz .pos:not(:has(.hil)) .tr img{width:230px;top:24px}
+.lb .pz .tr img:only-child{--tx:-50%;--gr:0deg}
+.lb .pz .tr img:nth-child(1):nth-last-child(2){--tx:-92%;--gr:-6deg}
+.lb .pz .tr img:nth-child(2):last-child{--tx:-8%;--gr:6deg}
+@media (max-width:740px){.lb .plf{display:none}.lb .pz .pos:not(:has(.hil)) .tr img{width:190px}}

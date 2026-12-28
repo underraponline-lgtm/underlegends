@@ -5,7 +5,7 @@
 // ⚠️ Sin dato no hay pieza: cada bloque se apaga solo si no tiene con qué. Nada de aquí es de ejemplo.
 // ⚠️ Una sola ventana sola por día (`unaPorDia()`): lo demás espera a que lo toquen.
 import { ver } from '../../visto.js';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './lobby.css?inline';
 import { PAIS, limpio, mult, num, quienMira, siglaDe, utc } from '../../liga.js';
@@ -19,6 +19,9 @@ import { Boton, Cara, Escudo, Foto, Hoja, escena } from '../piezas.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
 import { LosQueMandan, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
+
+// las historias se bajan aparte, con el Lobby ya dibujado; mientras tanto (o si fallan) quedan los servidores solos
+const Historias = lazy(() => import('../historias.jsx').catch(() => ({ default: () => null })));
 
 /** El nombre de una sala sin sus adornos de adelante («・ Cypher», «⌈⌋ 1vs1»). */
 const canal = (n) => { const t = limpio(n); return t.replace(/^[^\p{L}\p{N}]+/u, '') || t; };
@@ -115,10 +118,12 @@ function Comunidades({ liga, ir }) {
     const m = liga.pre ? null : liga.multEn(s.sv, liga.ahora);
     return { sv: s.sv, x: m && m.esta ? Number(m.x) || 1 : 1 };
   }).sort((a, b) => b.x - a.x || siglaDe(a.sv).localeCompare(siglaDe(b.sv))), [liga]);
+  const [listo, setListo] = useState(false);
+  useEffect(() => { const r = setTimeout(() => setListo(true), 600); return () => clearTimeout(r); }, []);
   if (!svs.length) return null;
   const hayMult = svs.some((s) => s.x > 1);
-  return (
-    <section className="his" id="lb-his" aria-label="Comunidades"><div className="an">
+  const solos = (
+    <>
       <ul>{svs.map((s) => (
         <li key={s.sv}><button type="button" onClick={() => ir('sv/' + encodeURIComponent(siglaDe(s.sv)))} aria-label={nombreSv(liga, s.sv) + (s.x > 1 ? ', ' + mult(s.x) + ' esta semana' : '')}>
           <span className="aro"><Escudo sv={s.sv} t={46} className="lb-aro" /></span>
@@ -127,6 +132,11 @@ function Comunidades({ liga, ir }) {
         </button></li>
       ))}</ul>
       {hayMult ? <p>El número amarillo dice cuánto valen ahí tus puntos esta semana.</p> : null}
+    </>
+  );
+  return (
+    <section className="his" id="lb-his" aria-label="Historias"><div className="an">
+      {listo ? <Suspense fallback={solos}><Historias liga={liga} ir={ir} hayMult={hayMult} /></Suspense> : solos}
     </div></section>
   );
 }

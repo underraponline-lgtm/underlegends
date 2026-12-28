@@ -174,6 +174,8 @@ const FUEGO = 'M12.6 1.500c.7 4-3.9 5.900-4.200 10.200-1-.6-1.600-1.700-1.700-3C
 const aTarjeta = (s) => String(s || '').replace(/\bcartas\b/g, 'tarjetas').replace(/\bcarta\b/g, 'tarjeta');
 
 /** Lo que dijo la gente en una publicación: sólo comentarios de verdad, los tres últimos */
+// una llave que nadie nombró («Llave 1», «la llave #848») no abre la fila
+const SIN_NOMBRE = /^(sin título|(la )?llave #?\s*\d+)$/i;
 function Dichos({ liga, it }) {
   const hilo = delHilo(it, liga.ahora).filter((c) => c.et === 'v' && c.tx).slice(-3);
   if (!hilo.length) return null;
@@ -223,13 +225,13 @@ function Escribir({ it, de }) {
 
 export function Publicaciones({ liga, ir }) {
   const [f, setF] = useState('');
-  useComentarios();
+  const com = useComentarios().por;
   const A = useAplausos();
   const cat = useCatalogo(liga);
   const muro = useMemo(() => {
     if (!liga.muroListo) return { cam: null, gente: [], flyers: [] };
     const con = (k, c) => !!(k && liga.T[k] && (liga.T[k].c || []).includes(c));
-    let cam = null;
+    let cam = null, camHabla = false;
     const gente = [], flyers = [];
     for (const it of liga.muroLimpio()) {
       if (!it) continue;
@@ -237,7 +239,11 @@ export function Publicaciones({ liga, ir }) {
       const fs = (it.quien || []).map((n, i) => liga.quien(n, ks0[i]));
       const ks = Array.from({ length: Math.max(ks0.length, fs.length) }, (_, i) => ks0[i] || (fs[i] && fs[i].k) || '').filter(Boolean);
       const ns = (it.quien || []).map((n, i) => (fs[i] ? limpio(fs[i].n) : limpio(n))).filter(Boolean);
-      if (it.tipo === 'campeon' && !cam && ks.some((k) => con(k, 'temporada')) && !/^(sin título|llave \d+)$/i.test(nombreEv(it.ev, it.ll))) { cam = { it, ks: ks.filter((k) => con(k, 'temporada')).slice(0, 3), ns }; continue; }
+      // el cartel grande es el último campeón con comentarios; si ninguno de los últimos tiene, el último
+      if (it.tipo === 'campeon' && !camHabla && ks.some((k) => con(k, 'temporada')) && !SIN_NOMBRE.test(nombreEv(it.ev, it.ll))) {
+        const habla = delHilo(it, liga.ahora).some((c) => c.et === 'v' && c.tx);
+        if (!cam || habla) { cam = { it, ks: ks.filter((k) => con(k, 'temporada')).slice(0, 3), ns }; camHabla = habla; continue; }
+      }
       if (it.tipo === 'flyer' && it.img && flyers.length < 4) { flyers.push(it); continue; }
       if (gente.length >= 4 || !ks.length || !FELICITA[it.tipo] && it.tipo !== 'tarjeta') continue;
       const carta = it.tipo === 'tarjeta' && con(ks[0], it.carta) ? it.carta : it.tipo === 'rango' && con(ks[0], 'competitivo') ? 'competitivo' : con(ks[0], 'temporada') ? 'temporada' : '';
@@ -252,12 +258,12 @@ export function Publicaciones({ liga, ir }) {
       gente.push({ it, k: ks[0], carta, nom, que });
     }
     return { cam, gente, flyers };
-  }, [liga]);
+  }, [liga, com]); // eslint-disable-line react-hooks/exhaustive-deps
   const videos = useMemo(() => {
     const L = cat.liga || [];
     return { largos: L.filter((x) => !x.co).slice(0, 3), corto: L.find((x) => x.co) || null };
   }, [cat.liga]);
-  const llaves = useMemo(() => liga.llavesPorFecha().filter((ll) => liga.campeon(ll).length && !/^(sin título|llave \d+)$/i.test(liga.nombreLlave(ll))).slice(0, 3), [liga]);
+  const llaves = useMemo(() => liga.llavesPorFecha().filter((ll) => liga.campeon(ll).length && !SIN_NOMBRE.test(liga.nombreLlave(ll))).slice(0, 3), [liga]);
   // 🎧 qué eventos se grabaron: la lista se pide al acercarse a «Así terminaron», no al cargar
   const [grab, setGrab] = useState(null);
   const res = useRef(null);
@@ -275,6 +281,15 @@ export function Publicaciones({ liga, ir }) {
   // la fila empieza por el principio: al llegar los videos entran carteles en el medio y el navegador la corría sola
   const fila = useRef(null), tocada = useRef(false);
   useEffect(() => { if (fila.current && !tocada.current) fila.current.scrollLeft = 0; });
+  const [mas, setMas] = useState([false, true]);
+  const mide = () => {
+    const u = fila.current;
+    if (!u) return;
+    const a = u.scrollLeft > 8, b = u.scrollLeft + u.clientWidth < u.scrollWidth - 8;
+    setMas((m) => (m[0] === a && m[1] === b ? m : [a, b]));
+  };
+  useEffect(mide, [muro, videos, f]);
+  const corre = (d) => { tocada.current = true; if (fila.current) fila.current.scrollBy({ left: d * 500, behavior: 'smooth' }); };
   const { cam, gente, flyers } = muro;
   if (!cam && !gente.length && !flyers.length && !videos.largos.length && !llaves.length) return null;
   const hay = { l: flyers.length > 0, v: videos.largos.length > 0 || !!videos.corto, r: !!cam || gente.length > 0 || llaves.length > 0 };
@@ -315,7 +330,11 @@ export function Publicaciones({ liga, ir }) {
         {hay.v ? <button type="button" aria-pressed={f === 'v'} onClick={() => setF('v')}>Videos</button> : null}
         {hay.r ? <button type="button" aria-pressed={f === 'r'} onClick={() => setF('r')}>Raperos</button> : null}
       </div>
-      <ul className="pl" id="pl" ref={fila} onPointerDown={() => { tocada.current = true; }} onWheel={() => { tocada.current = true; }} onKeyDown={() => { tocada.current = true; }}>
+      <div className="plf" hidden={!mas[0] && !mas[1]}>
+        <button type="button" aria-label="Publicaciones anteriores" disabled={!mas[0]} onClick={() => corre(-1)}><i /></button>
+        <button type="button" className="si" aria-label="Más publicaciones" disabled={!mas[1]} onClick={() => corre(1)}><i /></button>
+      </div>
+      <ul className="pl" id="pl" ref={fila} onScroll={mide} onPointerDown={() => { tocada.current = true; }} onWheel={() => { tocada.current = true; }} onKeyDown={() => { tocada.current = true; }}>
         {cam ? (
           <li className="pz" hidden={!ve('r')}>
             <article className="pos">
