@@ -27,6 +27,9 @@
 .lg-hoja .lg-yt{display:grid;gap:18px;justify-items:start}
 .lg-carga{padding:90px 0;font-weight:800;font-size:20px}
 .lg-gv{margin-top:26px}
+.lg-gv.lg-bo{padding:24px 28px 34px}
+.lg-gv.lg-bo .ct{margin-top:0}.lg-ga .lg-gv .ct p{margin:0}
+@media(max-width:700px){.lg-gv.lg-bo{padding:14px 14px 22px}}
 .lg-gv fieldset+fieldset{margin-top:26px}
 :where(#lgm) .an{width:min(1360px,100%)}
 #lgm{outline:0}

@@ -57,7 +57,7 @@ function Categorias({ liga, enc, cats, x, encId, temporada }) {
     return (
       <fieldset key={c}>
         <legend className="gr">{nombre}</legend>
-        {de ? <p className="nota">Por {temporada ? deTemporada(de) : de}.{L.length < 2 ? ' Un solo nominado: sin votación.' : ''}{est.error ? ' No pude guardar tu voto. Prueba de nuevo.' : ''}</p> : null}
+        {de ? <p className="nota">Por {temporada ? deTemporada(de).replace('puntos de Temporada de la temporada', 'puntos de la temporada') : de}.{L.length < 2 ? ' Un solo nominado: sin votación.' : ''}{est.error ? ' No pude guardar tu voto. Prueba de nuevo.' : ''}</p> : null}
         <div>
           {L.slice(0, 8).map((y) => {
             const t = nomTexto(liga, c, y);
