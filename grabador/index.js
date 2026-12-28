@@ -44,7 +44,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { Client, GatewayIntentBits, Events, PermissionFlagsBits, Options } from 'discord.js';
+import { Client, GatewayIntentBits, Events, PermissionFlagsBits, Options, DefaultRestOptions } from 'discord.js';
 import {
   joinVoiceChannel, EndBehaviorType, VoiceConnectionStatus, entersState, generateDependencyReport,
 } from '@discordjs/voice';
@@ -79,6 +79,8 @@ import { NoEntro, LlavesDelChat, textoNoEntro, MOTIVOS } from './no_entro.js';
 import { Bienvenida, cacheMiembros, filtrarPaquetes } from './bienvenida.js';
 import { Presentate, PanelAbajo } from './presentate.js';
 import { Directo } from './directo.js';
+// 🎛️ lo que Dlx manda desde el Dashboard: callar todo, qué no grabar, «Grabar ahora» y «Parar» (28/12/2026)
+import { Mando } from './mando.js';
 
 const lista = (s) => String(s || '').split(',').map((x) => x.trim()).filter(Boolean);
 const num = (s, d) => (Number.isFinite(Number(s)) && String(s).trim() !== '' ? Number(s) : d);
@@ -1179,6 +1181,9 @@ async function anotarNoEntro(gid, motivo, c) {
 }
 
 async function vuelta(client) {
+  // 🎛️ lo que mandó Dlx: se espera (10 s como mucho, una vez por minuto) para que valga en esta misma vuelta
+  if (mando) await mando.mira([...grabando.values()].filter((g) => g.t0 !== undefined).map((g) => [g.guild.id, g.inicio.getTime()]));
+  const yaMismo = mando ? mando.entrar() : '';
   for (const x of noEntro.cerrados()) {
     alPendientes(x);
     if (!NO_ENTRO) continue;
@@ -1187,19 +1192,26 @@ async function vuelta(client) {
   }
   // los que ya se están grabando siguen en la lista aunque su llave deje de estar «en juego» (si no, nadie los cierra)
   limpiarApodos(client);
-  for (const gid of new Set([...(await servidoresAMirar()), ...grabando.keys()])) {
+  for (const gid of new Set([...(yaMismo ? [yaMismo] : []), ...(await servidoresAMirar()), ...grabando.keys()])) {
     const guild = client.guilds.cache.get(gid);
     if (!guild) continue;
     const g = grabando.get(gid);
     // la que todavía está entrando (`entrar()` no se espera) no se revisa: mudarla o cerrarla a medio conectar la rompe
-    if (g) { noEntro.fuera(gid); if (g.t0 !== undefined) g.revisar(); continue; }
+    if (g) {
+      noEntro.fuera(gid);
+      if (gid === yaMismo) mando.entro();
+      if (g.t0 !== undefined) { if (mando && mando.para(gid)) g.terminar('la paró el equipo desde el panel'); else g.revisar(); }
+      continue;
+    }
+    const manda = gid === yaMismo;
+    if (mando && !manda && !mando.deja(gid)) { noEntro.fuera(gid); pendiente.delete(gid); continue; }
     // con el mismo bot haciendo una prueba de micro ahí, entrar a grabar lo sacaría de esa llamada: se espera
     if (prueba && prueba.client === client && prueba.activa(gid)) { await anotarNoEntro(gid, 'prueba', null); continue; }
     // 📣 con un evento anunciado ahora, la llamada donde está quien lo anunció manda sobre la que tiene más gente
     const org = GRABAR_TODOS ? conOrganizador(guild, (await anunciados()).get(gid)) : null;
     const c = org && org.n >= MIN_ORG && !org.otro ? org : candidata(guild);
     // el piso es el más bajo de los dos: con MIN_SIN=1 (la prueba de una persona) el de MIN_VIVO lo dejaba afuera
-    if (!c || c.n < Math.min(MIN_VIVO, MIN_SIN, MIN_ORG) || c.otro) {
+    if (!c || c.n < (manda ? 1 : Math.min(MIN_VIVO, MIN_SIN, MIN_ORG)) || c.otro) {
       await anotarNoEntro(gid, !c || !c.n ? 'sin_llamada' : c.otro ? 'otro_grabador' : 'poca_gente', c);
       pendiente.delete(gid);
       continue;
@@ -1209,7 +1221,7 @@ async function vuelta(client) {
     const porGente = GRABAR_EN.includes(gid) && c.n >= MIN_SIN;
     const porOrg = !porGente && !!c.org;
     const enJuego = !porGente && !porOrg && c.n >= MIN_VIVO && (await llavesEnJuego(true)).has(gid);
-    if (!porGente && !porOrg && !enJuego) {
+    if (!manda && !porGente && !porOrg && !enJuego) {
       await anotarNoEntro(gid, c.n < MIN_VIVO ? 'poca_gente' : 'sin_organizador', c);
       pendiente.delete(gid);
       continue;
@@ -1225,7 +1237,7 @@ async function vuelta(client) {
     const p = pendiente.get(gid);
     await anotarNoEntro(gid, grabando.size >= MAX_A_LA_VEZ ? 'lleno' : 'corto', c);
     if (!p || p.canal !== c.canal.id) { pendiente.set(gid, { canal: c.canal.id, desde: Date.now() }); continue; }
-    if (Date.now() - p.desde < ESPERA_ENTRAR) continue;
+    if (!manda && Date.now() - p.desde < ESPERA_ENTRAR) continue;
     if (grabando.size >= MAX_A_LA_VEZ) {
       if (!p.lleno) anotar(`🧮 ${guild.name}: ya hay ${grabando.size} grabaciones (el tope es ${MAX_A_LA_VEZ}), espera`);
       p.lleno = true;
@@ -1233,7 +1245,7 @@ async function vuelta(client) {
     }
     // 🚪 después de una falla al entrar, espera (`REINTENTO_MIN` de entrada.js; aislada, hasta que se le termine)
     if (!fallas.puede(gid)) continue;
-    const motivo = porOrg ? `había ${c.n} personas con quien anunció el evento de ${guild.name}`
+    const motivo = manda ? `la mandó el equipo desde el panel, con ${c.n} en la llamada` : porOrg ? `había ${c.n} personas con quien anunció el evento de ${guild.name}`
       : enJuego ? `había ${c.n} personas y una llave de ${guild.name} en juego` : `había ${c.n} personas`;
     const yo = guild.members.me;
     // 🔇 AISLADA (timeout): no hay nada que probar hasta que se le termine. Se dice en Logs, una vez por evento
@@ -1251,6 +1263,7 @@ async function vuelta(client) {
     if (cypher) cypher.ceder(gid);
     const nueva = new Grabacion(client, guild, c.canal, motivo);
     grabando.set(gid, nueva);
+    if (manda) mando.entro();
     // 🚪 SIN `await`: entrar puede tardar los 30 s de `entersState` y, esperándolo, la vuelta frenaba a los demás servidores
     entrar(client, nueva, c.n);
   }
@@ -1518,7 +1531,10 @@ const tirados = { n: 0 };
 const recordado = (gid, id) => { const g = grabando.get(gid); return !!(g && g.quien && g.quien.has(id)); };
 //: ¿llegan los mensajes que mencionan a ULAYA? (con GuildMessages alcanza: Discord manda el texto de los que la mencionan)
 const MENCIONES_LLEGAN = MENCION || RECIBIDOR || PRESENTATE || DROPS_CHAT;
+// 🎛️ el mando del Dashboard. `MANDO=0` lo apaga
+const mando = E.MANDO === '0' ? null : new Mando({ url: VIGIA + '/avisos/mando-ciclo', clave: claveCiclo(E.DISCORD_TOKEN), anotar });
 const client = new Client({
+  ...(mando ? { rest: { makeRequest: mando.atajar(DefaultRestOptions.makeRequest, [ENTREGA]) } } : {}),
   intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates]
     .concat(MENCIONES_LLEGAN ? [GatewayIntentBits.GuildMessages] : [])
     .concat(RECIBIDOR || PRESENTATE ? [GatewayIntentBits.MessageContent] : [])
