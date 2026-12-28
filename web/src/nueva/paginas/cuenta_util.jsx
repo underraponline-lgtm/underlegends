@@ -42,6 +42,7 @@ export function useSaldo(dc) {
 }
 
 // lo que llevas puesto y lo que ganaste: un pedido por visita, compartido por las partes
+const OYEN = new Set();
 const MIO = { d: undefined, va: null, id: '', vuelta: 0 };
 /**
  * Lo tuyo del Inventario: `{ tags, marcos }` tal como los contesta el servidor (`tags-mios` y `marcos`), `undefined`
@@ -50,6 +51,7 @@ const MIO = { d: undefined, va: null, id: '', vuelta: 0 };
 export function useMio(dc, vuelta = 0) {
   const id = dc && dc.id ? String(dc.id) : '';
   const [, setN] = useState(0);
+  useEffect(() => { OYEN.add(setN); return () => { OYEN.delete(setN); }; }, []);
   useEffect(() => {
     if (!id) return undefined;
     let vivo = true;
@@ -69,6 +71,8 @@ export function useMio(dc, vuelta = 0) {
   }, [id, vuelta]);
   return id && MIO.id === id ? MIO.d : undefined;
 }
+/** Lo que contestó el servidor al guardar: se ve al momento en todas las partes que usan `useMio()` */
+export function ponMio(x) { MIO.d = Object.assign({}, MIO.d, x); OYEN.forEach((f) => f((n) => n + 1)); }
 /** Cuántos TAGs ganaste: un número, `'Todos'` para el dueño, o `null` */
 export function tagsGanados(mio) {
   const t = mio && mio.tags;

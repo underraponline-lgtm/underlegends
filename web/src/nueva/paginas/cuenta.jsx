@@ -15,6 +15,7 @@
 // ⚠️ Las partes pesadas (Ajustes y el Inventario traen las piezas de hoy) se bajan al abrirlas.
 import { Component, Suspense, lazy, useEffect } from 'react';
 import { usarCss } from '../../css.js';
+import maq from './cuenta_maq.css?inline';
 import css from './cuenta.css?inline';
 import { Boton, Vacio, escena } from '../piezas.jsx';
 import { DUENO, quienMira } from '../../liga.js';
@@ -93,7 +94,7 @@ export default function Cuenta({ liga, ruta, ir }) {
 }
 
 function TuCuenta({ liga, ruta, ir }) {
-  usarCss('n-cuenta', css);
+  usarCss('n-cuenta', maq + css);
   const est = useCuentaEst();
   const dc = quienMira().dc;
   const yo = liga.yo;
@@ -135,7 +136,7 @@ function TuCuenta({ liga, ruta, ir }) {
   );
   return (
     <main className="ct-pag">
-      <div className="ct-ba"><div className="ct-an">
+      {v === 'tag' ? null : <div className="ct-ba"><div className="ct-an">
         <div className="ct-pe" role="group" aria-label="Tu cuenta">
           {Perfil && k ? pestana('per', 'cuenta/publico', 'Tu perfil', 'Lo que ven todos')
             : k ? <a href={'#/r/' + encodeURIComponent(k)}><b className="ct-gr">Tu perfil</b><small>Lo que ven todos</small></a> : null}
@@ -144,12 +145,12 @@ function TuCuenta({ liga, ruta, ir }) {
         </div>
         {dc ? (
           <div className="ct-mi">
-            {k ? <a className="ct-lk" href={'#/r/' + encodeURIComponent(k)}>Míralo como te ven los demás</a> : null}
+            {k && v === 'per' ? <a className="ct-lk" href={'#/r/' + encodeURIComponent(k)}>Míralo como te ven los demás</a> : null}
             {socio ? <a className="ct-lk" href="#/socio">Mi servidor</a> : null}
             {dueno ? <a className="ct-lk" href="#/dashboard">Dashboard</a> : null}
           </div>
         ) : null}
-      </div></div>
+      </div></div>}
       <Parte llave={v + '|' + (vista.abre || '') + '|' + (dcId || '')}>
         <Suspense fallback={<Espera />}>{cuerpo}</Suspense>
       </Parte>

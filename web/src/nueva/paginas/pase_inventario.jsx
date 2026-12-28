@@ -7,7 +7,6 @@
 // ⚠️ La frase, los emblemas, el estilo de juego, la foto de la tarjeta y la colección no van aquí (Dlx, 25/12/2026: viven en
 // Tu cuenta): sus direcciones de siempre (`#/inventario/temporada/juego`…) abren el de hoy, ver cuenta.jsx.
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import CAT from '../../tags_catalogo.json';
 import { CartaViva, useArmable } from '../../cartaviva.jsx';
 import { accionCrew, edicionDe, errorCrew, useCrews } from '../../crews.js';
 import { DUENO, limpio, num } from '../../liga.js';
@@ -17,6 +16,7 @@ import { pasePost, refrescarPases, usePases } from '../../pase.js';
 import { RANURA_FX, cartaDeFx, pedirArte } from '../../puesto.js';
 import { armarX, arteFondo, avatar, nombre, vista } from '../../tienda_vista.js';
 import { Boton, Cara } from '../piezas.jsx';
+import { MARCOS, RR, nTag, tagsDe } from './inv_opciones.js';
 import { W, img } from './pase_util.jsx';
 import { YO_VACIO, accionTienda, entrar, errorTienda, seVende, tiene, useArte, useFotosVivas } from './tienda_util.jsx';
 
@@ -24,9 +24,6 @@ const MiCartaCrew = lazy(() => import('../../crewedicion.jsx'));
 
 const CN = { temporada: 'Temporada', competitivo: 'Competitiva', servidor: 'Servidor', pais: 'País' };
 const CK = Object.keys(CN);
-const RR = { t1: 'Legendaria', t2: 'Épica', t3: 'Rara', t4: 'Común' };
-const NIV = Object.keys(RR);
-const MARCOS = [['premium', 1, 'Premium'], ['plata', 15, 'Plata'], ['oro', 25, 'Oro'], ['embajador', 0, 'Embajador']];
 const RAN = [['tag', 'TAG'], ['marco', 'Marco'], ['fx', 'Efecto']];
 const PARTES = [['nom', 'Nombre'], ['foto', 'Foto'], ['fondos', 'Fondos'], ['bat', 'Batallas'], ['ent', 'Entrada']];
 const SUB = { nom: ['nom'], foto: ['aro', 'deco'], fondos: ['fp', 'fr', 'fd', 'ff'], bat: ['fv', 'fe'], ent: ['perfil'] };
@@ -37,25 +34,8 @@ const DICE = { nom: 'Se ve en toda la página, donde salga tu nombre.', aro: 'Va
   fe: 'Va detrás de tu tarjeta cuando la abres grande.', perfil: 'Se ve cuando alguien abre tu perfil.' };
 const NADA = { nom: ['El normal', 'nombres'], aro: ['Sin aro', 'aros'], deco: ['Sin nada', 'gorras y adornos'], fp: ['El de siempre', 'fondos de perfil'], fr: ['El de siempre', 'fondos para tu fila'],
   fd: ['El de siempre', 'fondos para el chat'], ff: ['La de siempre', 'fichas'], fv: ['El de tu bandera', 'versus'], fe: ['El de siempre', 'escenarios'], perfil: ['Sin entrada', 'entradas y stickers'], fx: ['Sin efecto', 'efectos'] };
-const TIT = { nuevo: 'Es el título de tu semana de nuevo.', drop: 'Sale de un Dragón Drop.', ref: 'Es el título de invitar a tres amigos.' };
 const llano = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 /** «🌐 IMPERIO» → «Imperio» */
-const nTag = (t) => String(t || '').replace(/^pase:/, '').replace(/^[^\p{L}\p{N}]+/u, '').replace(' x%d', '').replace(' DE %d', '').toLowerCase().replace(/^./, (x) => x.toUpperCase());
-
-/** Los TAGs de una tarjeta, los tuyos primero: `[{v, n, d, r, mio}]` (lo mismo que `opciones()` del Inventario de hoy) */
-function tagsDe(c, yo) {
-  const out = [];
-  for (const [t, r, d, g] of (CAT.cat && CAT.cat[c]) || []) {
-    if (g !== 'siempre' && g !== 'temporada') continue;
-    const x = ((yo.ganados || {})[c] || {})[t];
-    out.push({ v: t, n: nTag(x ? x[0] : t), d, r, mio: !!(yo.dueno || (x && (g === 'siempre' || x[1] === yo.temp))) });
-  }
-  const tc = yo.titulo_carta || {}, tuyos = new Set(yo.titulos || []);
-  for (const t of Object.keys(tc).length ? Object.keys(tc).filter((x) => tc[x] === c) : yo.titulos || []) {
-    out.push({ v: 'pase:' + t, n: t, d: TIT[(yo.titulo_de || {})[t]] || 'Es un título del Pase Rapero.', r: 't1', mio: !!(yo.dueno || tuyos.has(t)) });
-  }
-  return out.sort((a, b) => NIV.indexOf(a.r) - NIV.indexOf(b.r));
-}
 const Html = ({ c, h }) => <span className={c} dangerouslySetInnerHTML={{ __html: h }} />;
 
 export function Inventario({ liga, dc, carta0, ranura0, ir }) {
