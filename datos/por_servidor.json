@@ -1588,6 +1588,20 @@
     }
    }
   },
+  "Asriel 🇵🇪": {
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   }
+  },
   "Assuan": {
    "ACAD": {
     "duelos": "1/2",
@@ -2384,13 +2398,14 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 4,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 0,
-    "pts": 13912,
-    "racha": "1/1",
+    "ev": 5,
+    "oro": 1,
+    "ovr": 46,
+    "pod": 1,
+    "pts": 21412,
+    "racha": "2/2",
     "tg": {
+     "fin": 1,
      "fund": true,
      "llave": true
     }
@@ -6125,6 +6140,18 @@
      "fin": 5
     }
    },
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "14/27",
     "ev": 44,
@@ -9088,11 +9115,11 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2500,
+    "pts": 4500,
     "racha": "0/0"
    },
    "FFA": {
@@ -10365,12 +10392,15 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 3531,
-    "racha": "0/0"
+    "pts": 5531,
+    "racha": "0/0",
+    "tg": {
+     "llave": true
+    }
    },
    "FDS": {
     "duelos": "",
@@ -13163,6 +13193,18 @@
      "fin": 2
     }
    },
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "FFA": {
     "duelos": "4/5",
     "ev": 3,
@@ -15321,11 +15363,11 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 2500,
+    "pts": 4500,
     "racha": "0/0"
    },
    "FDS": {
@@ -16553,14 +16595,14 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 46,
-    "pod": 2,
-    "pts": 11156,
-    "racha": "0/2",
+    "ovr": 47,
+    "pod": 3,
+    "pts": 15656,
+    "racha": "1/2",
     "tg": {
-     "fin": 2,
+     "fin": 3,
      "llave": true
     }
    },
@@ -18130,14 +18172,15 @@
    },
    "DW": {
     "duelos": "",
-    "ev": 2,
+    "ev": 3,
     "oro": 0,
-    "ovr": 45,
+    "ovr": 46,
     "pod": 1,
-    "pts": 17625,
-    "racha": "1/1",
+    "pts": 21125,
+    "racha": "0/1",
     "tg": {
-     "fin": 1
+     "fin": 1,
+     "llave": true
     }
    },
    "FFA": {
@@ -18212,6 +18255,18 @@
     "pod": 0,
     "pts": 938,
     "racha": "0/0"
+   },
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 3500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    },
    "FFA": {
     "duelos": "0/1",
@@ -18568,6 +18623,18 @@
    }
   },
   "Shaggy 🇵🇷": {
+   "DW": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2000,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
+   },
    "UFLUC": {
     "duelos": "",
     "ev": 2,

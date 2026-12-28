@@ -8,7 +8,8 @@
    "nombre": "UFL World Challenge Supranacional T1",
    "ini": 1796504400000,
    "formato": "1v1",
-   "t": 1795730718919
+   "t": 1795730718919,
+   "org": ""
   },
   {
    "id": 2,
@@ -17,7 +18,8 @@
    "nombre": "duo UFL",
    "ini": 1797724800000,
    "formato": "2vs2",
-   "t": 1797474497096
+   "t": 1797474497096,
+   "org": ""
   }
  ],
  "programados": [
