@@ -11,3 +11,5 @@
 #sfm .sf-solo .sf-c{max-width:560px}
 #sfm .sf-pz li{grid-template-columns:minmax(8.5em,1fr) minmax(0,1.5fr)}
 #sfm .sf-pz li span{text-align:right}
+#sfm .sf-rs li.na{display:block;padding:18px;background:#15151c}
+#sfm .sf-rs li.na b{display:block;font-size:28px;line-height:1;margin-bottom:6px}

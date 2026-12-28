@@ -26,5 +26,10 @@
 #sfm .dhc .dh-sep li.u>b{color:#ff7fb6}
 #sfm .dhc .dh-sep li.r>b{color:#8be6d3}
 #sfm .dhc .dh-sep li>span{font-weight:700}
-#sfm .dhc .dh-sep small{display:block;font-size:16px;font-weight:500;color:var(--g)}
+#sfm .dhc .dh-sep small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:500;color:var(--g)}
 @media(max-width:640px){#sfm .dhc .cal{--c0:34px}#sfm .dhc .dh-sep li{grid-template-columns:minmax(0,1fr) auto}#sfm .dhc .dh-sep li>b{grid-column:1/-1;margin-bottom:-10px}}
+/* los nuevos de cada semana: en el artifact es `.nv`, que aquí es el marco de toda la página */
+#sfm .dhc .co i.nue{background:#cfcfd8;border-radius:4px 4px 0 0}
+/* más de 14 semanas: una fecha sí y una no, contando desde hoy */
+#sfm .dhc .co.ap button:nth-last-child(even) em{display:none}
+@media(min-width:1081px){#sfm .dhc .can{grid-template-columns:repeat(var(--sv,14),1fr)}}
