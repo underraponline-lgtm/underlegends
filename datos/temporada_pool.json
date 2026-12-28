@@ -2379,7 +2379,6 @@
   "total": 316,
   "rango": "B",
   "tg_t": {
-   "cohete": true,
    "dobles": 1,
    "rey": true,
    "solo": 3,
@@ -4624,7 +4623,6 @@
   "tg_t": {
    "busc": 1,
    "cobro": 1,
-   "cohete": true,
    "dobles": 1,
    "fcrew": true,
    "perf": 1,
@@ -7735,7 +7733,6 @@
   "rango": "E",
   "tg_t": {
    "busc": 1,
-   "cohete": true,
    "dobles": 2,
    "svc": 1
   }
