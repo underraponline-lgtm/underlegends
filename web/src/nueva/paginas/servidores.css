@@ -769,5 +769,5 @@
 .so-fg button{cursor:pointer;font:inherit;width:100%}.so-fg button b{font-weight:900}
 .so-tier4{color:#a9a9b3}
 .so .bt.k2{color:#111}.so .bt.k2:before{background-color:var(--b)}.so .bt.k2.hecho:before{background-color:var(--a)}.so .bt.k2.hecho:after{color:#111}
-.so-cv .nv-tj img{height:100%}@media(max-width:740px){.so-fi>button:last-child{grid-column:1/-1}}
+.so .so-cv .nv-tj{padding-inline:0!important}.so-cv .nv-tj img{height:100%}@media(max-width:740px){.so-fi>button:last-child{grid-column:1/-1}}
 .so-gg li.so-mia.sinva{grid-template-rows:1fr}.so-gg .so-mia.sinva .so-vs{top:50%}
