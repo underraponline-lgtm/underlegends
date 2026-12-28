@@ -11,7 +11,7 @@
 .ct-pag h1,.ct-pag h2{font-weight:900;font-stretch:125%;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
 .ct-pag h2{font-size:clamp(31px,4.4vw,60px)}
 .ct-b{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left;border-radius:0;touch-action:manipulation}
-.ct-an{width:min(1280px,100%);margin-inline:auto;padding-inline:clamp(18px,3vw,40px);position:relative}
+.ct-an{width:min(1360px,100%);margin-inline:auto;padding-inline:clamp(18px,3vw,40px);position:relative}
 .ct-gr{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
 .ct-lk{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;font-weight:800;min-height:48px;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--v)}
 .ct-ocu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

@@ -24,8 +24,8 @@ import { Afiche, APPS, Cabe, Dia, Logo, TIPO, W, actividad, agendar, appGuardada
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
 export const ESCENAS = {
   hero: 'web/ia-metro.webp',      // maqueta: img/ia-metro.webp (detrás del mapa)
-  mes: 'web/ia-plaza.webp',       // maqueta: img/ia-callejon.webp («Las plazas del mes»)
-  pros: 'web/ia-microfono.webp',  // maqueta: img/ev-FMS.webp y las de cada circuito («Fechas de los pros»)
+  mes: 'web/ia-callejon.webp',
+  pros: 'web/ev-FMS.webp',
   sin: 'web/ia-plaza.webp',       // maqueta: img/ia-plaza.webp (cuando no cargan las plazas)
 };
 const MOTIVO_GPS = {
