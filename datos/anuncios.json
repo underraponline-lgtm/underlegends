@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-28T21:20:05+00:00",
+ "cuando": "2026-12-28T21:56:39+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -4031,6 +4031,32 @@
    "categoria_id": "1373343272482902127"
   },
   {
+   "nombre": "BATTLEWORD",
+   "servidor": "DDF",
+   "canal": "『📢』Eventos",
+   "msg_id": "1587221643766538457",
+   "cuando": "2026-12-28T21:32:09",
+   "canal_id": "1470097121284980736",
+   "guild_id": "1469009547971526659",
+   "organizador": "DREXX🇬🇵",
+   "orgs": [],
+   "autor_h": "e0acf3adfb0d85f0",
+   "cupos_texto": "8",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "1VS1",
+   "horario": "15 Minutos",
+   "fecha": "",
+   "premios": "",
+   "staff": {},
+   "autor": "Drexx",
+   "staff_cuentas": {},
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-28T21:33:32"
+  },
+  {
    "nombre": "ULTIMO INTENTO DE DDF",
    "servidor": "DDF",
    "canal": "『📢』Eventos",
@@ -4052,7 +4078,9 @@
    "staff": {},
    "autor": "Drexx",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-28T21:33:32"
   },
   {
    "nombre": "ZONA MORTAL",
@@ -4076,7 +4104,9 @@
    "staff": {},
    "autor": "KEIDER",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-28T21:33:32"
   },
   {
    "nombre": "EL PARAISO DEL INFRAMUNDO",
@@ -4105,7 +4135,9 @@
    "staff": {},
    "autor": "Drexx",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-28T21:33:32"
   },
   {
    "nombre": "COMPE PANDILLAS",
@@ -4150,7 +4182,9 @@
     "Drexx": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-28T21:33:32"
   },
   {
    "nombre": "RED BULL INTERNACIONAL",
@@ -4174,7 +4208,9 @@
    "staff": {},
    "autor": "Evan†geline",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857"
+   "categoria_id": "1469944166137073857",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-28T21:33:32"
   },
   {
    "nombre": "GALACTICOS DEL FREESTYLE VOL.16",
@@ -4215,7 +4251,9 @@
    "staff_cuentas": {
     "adriagner": "1316490165836972104"
    },
-   "categoria_id": "1558257515525836950"
+   "categoria_id": "1558257515525836950",
+   "inscripciones": "cerradas",
+   "inscripciones_cuando": "2026-12-28T21:33:32"
   },
   {
    "nombre": "FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO - MAÑANA )",
@@ -9489,6 +9527,97 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1055474244089286706",
+   "msg_id": "1587227126392692948",
+   "cuando": "2026-12-28T21:53:56"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1587222099309625548",
+   "cuando": "2026-12-28T21:33:57"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1503540314948898937",
+   "msg_id": "1587221972843106385",
+   "cuando": "2026-12-28T21:33:27"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "692881329573986317",
+   "msg_id": "1587221955575025665",
+   "cuando": "2026-12-28T21:33:23"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1144100773844766811",
+   "msg_id": "1587221937736913057",
+   "cuando": "2026-12-28T21:33:19"
+  },
+  {
+   "servidor": "CH",
+   "canal": "📜—inscripciones",
+   "discord_id": "1586217846151839796",
+   "msg_id": "1587221887673704592",
+   "cuando": "2026-12-28T21:33:07"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "897942226955563068",
+   "msg_id": "1587221855016587409",
+   "cuando": "2026-12-28T21:32:59"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1177668622227886112",
+   "msg_id": "1587221798213128292",
+   "cuando": "2026-12-28T21:32:45"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "483070865081237505",
+   "msg_id": "1587221788096471162",
+   "cuando": "2026-12-28T21:32:43"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "585229076063846410",
+   "msg_id": "1587221778487578626",
+   "cuando": "2026-12-28T21:32:41"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1122273746099638354",
+   "msg_id": "1587221771705389221",
+   "cuando": "2026-12-28T21:32:39"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "1345454905325781012",
+   "msg_id": "1587221759898292346",
+   "cuando": "2026-12-28T21:32:36"
+  },
+  {
+   "servidor": "DDF",
+   "canal": "『📑』Inscripciones",
+   "discord_id": "950011515434573824",
+   "msg_id": "1587221757167804498",
+   "cuando": "2026-12-28T21:32:36"
+  },
   {
    "servidor": "DW",
    "canal": "「📜」INSCRIPCIONES",
@@ -37397,97 +37526,6 @@
    "discord_id": "1546111597343146044",
    "msg_id": "1570972003605680202",
    "cuando": "2026-11-14T01:21:52"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1525996330042921081",
-   "msg_id": "1570971936211730704",
-   "cuando": "2026-11-14T01:21:36"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1570971185536041122",
-   "cuando": "2026-11-14T01:18:37"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "938630042764845107",
-   "msg_id": "1570963323120390155",
-   "cuando": "2026-11-14T00:47:23"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1374555884868337738",
-   "msg_id": "1570962390952968355",
-   "cuando": "2026-11-14T00:43:41"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1400122840606441603",
-   "msg_id": "1570959676135182347",
-   "cuando": "2026-11-14T00:32:53"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1249980492951060561",
-   "msg_id": "1570958190772879423",
-   "cuando": "2026-11-14T00:26:59"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1471153954254622774",
-   "msg_id": "1570957041193721857",
-   "cuando": "2026-11-14T00:22:25"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1204164715350196284",
-   "msg_id": "1570954969295626331",
-   "cuando": "2026-11-14T00:14:11"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1570949160415535165",
-   "cuando": "2026-11-13T23:51:06"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1570948230353526995",
-   "cuando": "2026-11-13T23:47:24"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1462237816829513971",
-   "msg_id": "1570948054927015977",
-   "cuando": "2026-11-13T23:46:43"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1570947343556280421",
-   "cuando": "2026-11-13T23:43:53"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1570947052387704905",
-   "cuando": "2026-11-13T23:42:44"
   }
  ]
 }
