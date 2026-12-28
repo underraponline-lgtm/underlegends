@@ -32,15 +32,30 @@ function vistosUH() {
 function verUH(k) {
   try { const a = vistosUH(); if (!a.includes(k)) localStorage.setItem('lg:lobby-uh', JSON.stringify({ dia: hoyET(), k: a.concat([k]) })); } catch (e) { /* vale para esta visita */ }
 }
+const ligasVivo = () => (window.VIVO && window.VIVO.ligas) || [];
 export function UltimaHora({ liga, ir }) {
   const [v0] = useState(vistosUH);
+  // 🔴 las batallas de liga de ahora viajan con `/api/avisos/vivo` (`window.VIVO.ligas`), que la página ya pide cada minuto
+  const [lv, setLv] = useState(ligasVivo);
+  useEffect(() => { const f = () => setLv((x) => { const y = ligasVivo(); return JSON.stringify(x) === JSON.stringify(y) ? x : y; }); window.addEventListener('lg:vivo', f); return () => window.removeEventListener('lg:vivo', f); }, []);
   const O = useMemo(() => {
     const out = [];
+    const nom = (n, k) => { const q = liga.quien(n, k); return limpio((q && q.n) || n || ''); };
+    lv.forEach((x) => out.push({ k: 'l' + x.l + x.ini + (x.e === 'terminada' ? 't' : ''), sv: x.sv, ir: 'ligas/' + x.l,
+      a: x.e === 'terminada' ? (x.gana ? 'Ganó ' + punto(nom(x.gana, x.gana === x.a ? x.ka : x.gana === x.b ? x.kb : '')) : 'Terminó ' + nom(x.a, x.ka) + ' contra ' + punto(nom(x.b, x.kb))) : nom(x.a, x.ka) + ' contra ' + nom(x.b, x.kb) + ', ahora.',
+      b: 'En ' + punto(limpio(x.n || 'su liga')) }));
     liga.cancelacionesVisibles().forEach((c) => out.push({ k: 'c' + c.id, sv: c.sv, a: 'Se canceló ' + punto(limpio(c.n || 'un evento')), b: '', ir: 'eventos' }));
     liga.pausados().forEach(({ e }) => out.push({ k: 'p' + e.link, sv: e.sv, a: punto(limpio(e.nombre || 'Un evento') + ' está en pausa'), b: '', ir: 'eventos' }));
     ((liga.d && liga.d.novedades) || []).filter((x) => x && x.tit).slice(0, 3).forEach((x) => out.push({ k: 'n' + limpio(x.tit), sv: '', a: punto(limpio(x.tit)), b: '', link: x.link || '' }));
+    // 🏆 los MES AWARDS abren el 1 a las 6 PM ET y duran tres días; en enero de 2027, hasta el 10 (`bot/mes_awards.py`)
+    const hoy = String(liga.diaClave(liga.ahora)), dia = Number(hoy.slice(8, 10)), horaET = Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'America/New_York' }).format(new Date(liga.ahora)));
+    const hasta = (m) => (m === '2027-01' ? 10 : 4), sig = new Date(Date.UTC(+hoy.slice(0, 4), +hoy.slice(5, 7), 1)), quedan = Math.round((sig - Date.parse(hoy)) / 864e5), mSig = sig.toISOString().slice(0, 7);
+    if (dia <= hasta(hoy.slice(0, 7)) && (dia > 1 || horaET >= 18)) out.push({ k: 'v' + hoy.slice(0, 7), sv: '', a: 'MES AWARDS.', b: 'Ya se vota, hasta el ' + hasta(hoy.slice(0, 7)), ir: 'ligas/awards' });
+    else if (quedan <= 6) out.push({ k: 'w' + mSig, sv: '', a: 'MES AWARDS.', b: 'Se vota del 1 al ' + hasta(mSig) + ' de ' + new Intl.DateTimeFormat('es', { month: 'long', timeZone: 'UTC' }).format(sig), ir: 'ligas/awards' });
+    const fin = String((liga.d.fase || {}).termina || ''), faltan = fin ? Math.round((Date.parse(fin) - Date.parse(hoy)) / 864e5) : -1;
+    if (faltan >= 0 && faltan <= 10) out.push({ k: 't' + fin, sv: '', a: 'La Temporada ' + String(liga.temp || 'T1').replace(/\D/g, '') + ' termina ' + (faltan === 0 ? 'hoy' : 'el ' + new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(fin))) + '.', b: 'Mira cómo vas', ir: 'ranking' });
     return out.filter((o) => !v0.includes(o.k));
-  }, [liga, v0]);
+  }, [liga, v0, lv]);
   const [i, setI] = useState(0);
   const n = O.length, j = Math.min(i, Math.max(0, n - 1));
   useEffect(() => {

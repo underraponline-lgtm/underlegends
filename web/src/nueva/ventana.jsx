@@ -14,20 +14,20 @@ export const Tiras = () => (
  *  cambiar, el foco va al título */
 export function Ventana({ abierta, alCerrar, k = 'v', v, titulo, p, paso, className, children }) {
   usarCss('n-ventana', css);
-  const ref = useRef(null), tit = useRef(null), de = useRef(null), cierra = useRef(alCerrar), afuera = useRef(false), dedo = useRef(null);
+  const ref = useRef(null), tit = useRef(null), de = useRef(null), cierra = useRef(alCerrar), antes = useRef(''), afuera = useRef(false), dedo = useRef(null);
   cierra.current = alCerrar;
   const pide = () => { const d = ref.current; if (d && d.open) d.close(); };
   useLayoutEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (abierta && !d.open) { const r = d.getRootNode(); de.current = r.activeElement || document.activeElement; d.showModal(); document.documentElement.style.overflow = 'hidden'; } else if (!abierta && d.open) d.close();
+    if (abierta && !d.open) { const r = d.getRootNode(); de.current = r.activeElement || document.activeElement; d.showModal(); antes.current = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden'; } else if (!abierta && d.open) d.close();
   }, [abierta]);
   useEffect(() => { if (abierta && tit.current) tit.current.focus({ preventScroll: true }); }, [abierta, paso]);
   useEffect(() => {
     const d = ref.current;
     if (!d) return undefined;
     const alCierre = () => {
-      document.documentElement.style.overflow = ''; d.style.translate = '';
+      document.documentElement.style.overflow = antes.current; d.style.translate = '';
       const a = de.current; de.current = null;
       if (a && a.isConnected && a.focus) a.focus({ preventScroll: true });
       if (cierra.current) cierra.current();
@@ -40,7 +40,7 @@ export function Ventana({ abierta, alCerrar, k = 'v', v, titulo, p, paso, classN
     d.addEventListener('touchstart', baja, { passive: true });
     d.addEventListener('touchmove', mueve, { passive: true });
     d.addEventListener('touchend', suelta);
-    return () => { d.removeEventListener('close', alCierre); d.removeEventListener('touchstart', baja); d.removeEventListener('touchmove', mueve); d.removeEventListener('touchend', suelta); if (d.open) { d.close(); document.documentElement.style.overflow = ''; } };
+    return () => { d.removeEventListener('close', alCierre); d.removeEventListener('touchstart', baja); d.removeEventListener('touchmove', mueve); d.removeEventListener('touchend', suelta); if (d.open) { d.close(); document.documentElement.style.overflow = antes.current; } };
   }, []);
   const borde = (e) => { const q = ref.current.getBoundingClientRect(); return e.target === ref.current && (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom); };
   return (

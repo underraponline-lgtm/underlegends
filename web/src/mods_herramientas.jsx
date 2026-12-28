@@ -54,7 +54,7 @@ export function useRuta() {
 }
 
 /** ¿Corrige llaves y ligas de cualquier servidor? Dlx, o un Admin o Moderador de la página (el Worker lo dice). */
-function useDeLiga(dc) {
+export function useDeLiga(dc) {
   const [s, setS] = useState(false);
   useEffect(() => {
     if (!dc) return undefined;

@@ -4,18 +4,22 @@
 // Los datos son los de siempre: la llave viaja en el payload (`liga.d.llaves`) o se baja de R2 (`/llaves/<n>.json`, como hace
 // `pedirUna()` de web/src/llave.jsx); la grabación, de `/api/grabados?ll=`.
 // ⚠️ Lo que la llave no trae no se dibuja: ni la ficha, ni las notas, ni la final.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { limpio, norm, num } from '../../liga.js';
+import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { limpio, norm, num, quienMira } from '../../liga.js';
 import { PREVIA_S, filasDe, useGrabados } from '../../grabado.js';
 import { useAplausos } from '../../aplausos.js';
 import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.jsx';
 import { entrar } from './comunidad_util.jsx';
 import { usarCss } from '../../css.js';
 import css from './eventos.css?inline';
+import { QUE as NOTAS, pedir as pedirNota } from '../../calificar.jsx';
 import { Boton, Cara, Escudo, Foto, Tarjeta, Vacio } from '../piezas.jsx';
+import { VentanaReporte } from '../reportar.jsx';
 import { W, copiar, diaLargo, enlaceLlave, escena, formatoTxt, ju, ladoTxt, mmss, nombreLl, nombreSv, pl, pubsDe, quieto } from './eventos_util.jsx';
 import { BajarAudio, BarraSonando, FilaBatalla, alternar, enOrden, mover, quienId, saltar, tocar, useAvance, useSonando, vsTxt } from './eventos_grabaciones.jsx';
 import { llano, miniatura, useCatalogo } from './videos_datos.jsx';
+
+const Moderar = lazy(() => import('../moderar.jsx'));
 
 const ORD_P = ['En pie', 'Campeón', 'Subcampeón', 'Tercero', 'Tercer puesto', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
 const CORTO = { Campeón: '1.º', Subcampeón: '2.º', Tercero: '3.º', 'Tercer puesto': '3.º', Cuarto: '4.º', Semifinal: 'Semi', Cuartos: 'Cua', Octavos: 'Oct' };
@@ -170,8 +174,44 @@ function Cortos({ liga, ll, titulo, gente, ir }) {
  * La ventana de una llave. `n`: su número, o `null` para cerrarla. `abrir(n)`: pasa a otra llave (antes, después).
  * `alCerrar()`; `ir`: el de la página.
  */
+// ⭐ calificar el evento, de 1 a 5: sólo a quien compitió y durante 3 días. Quién puede y el Drop los decide el servidor
+// (`/api/avisos/calificar`); acá se pregunta y se muestra
+function Nota({ n, nombre, ir }) {
+  const dc = quienMira().dc;
+  const [d, setD] = useState(null);
+  const [msg, setMsg] = useState('');
+  const [va, setVa] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    setD(null); setMsg('');
+    if (dc && /^\d{1,7}$/.test(String(n || ''))) pedirNota({ accion: 'ver', ev: String(n) }).then((j) => { if (vivo) setD(j); });
+    return () => { vivo = false; };
+  }, [n, dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!d || d.error || !d.puede) return null;
+  const poner = async (nota) => {
+    setVa(true); setMsg('');
+    const j = await pedirNota({ ev: String(n), nota });
+    setVa(false);
+    if (j.error) { setMsg(j.error === 'cerrado' ? 'Ya pasaron los 3 días para calificarlo.' : 'No se pudo. Prueba de nuevo.'); return; }
+    setD({ ...d, nota: j.nota }); setMsg(j.drop ? 'drop' : 'Listo, cambiaste tu nota.');
+  };
+  return (
+    <section className="lv-no" aria-label={'Califica ' + nombre}><div className="ev-an">
+      <div><h3 className="ev-tg">¿Qué tal estuvo?</h3><p>Competiste aquí: califícalo{d.nota ? '' : ' y te llevas un Drop'}. Tu nota no la ve nadie, al servidor le llega el promedio.</p></div>
+      <div className="lv-es" role="radiogroup" aria-label="Tu nota">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <button key={i} type="button" role="radio" aria-checked={d.nota === i} aria-label={i + ', ' + NOTAS[i]} title={NOTAS[i]} disabled={va} className={i <= (d.nota || 0) ? 'on' : undefined} onClick={() => poner(i)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.9-5.3 4.9 1.4 7.1L12 17.7l-6.3 3.6 1.4-7.1L1.8 9.3 9 8.4z" /></svg></button>
+        ))}
+      </div>
+      <p role="status">{msg === 'drop' ? <><b>Gracias, te ganaste un Drop.</b> <button type="button" className="ev-lk" onClick={() => ir('drops')}>Abrirlo</button></> : msg || (d.nota ? NOTAS[d.nota] : '')}</p>
+    </div></section>
+  );
+}
+
 export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
   usarCss('n-eventos', css);
+  const [rep, setRep] = useState(false);
   const ref = useRef(null);
   const [quienGano, setQuienGano] = useState(false);
   const llRef = useRef(null);
@@ -489,7 +529,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
               <div className="lv-tb" id="lvtb" tabIndex={0} role="region" aria-label="Detalle">
                 {ver ? (
                   <div className="lv-ve"><ul>{[cal && cal.link && !(ll.links || []).includes(cal.link) ? 'La anunciaron antes en el servidor' : '', orgs.length ? (orgs.some((o) => D.tabla.some((x) => partes(x[0]).map(idDe).includes(idDe(o.n)))) ? 'Quien la organizó también compitió' : 'Quien la organizó no compitió') : '', g ? 'Quedó' + (g.length === 1 ? ' grabada una batalla' : ' con ' + g.length + ' batallas grabadas') : '', 'No es copia de otra llave'].filter(Boolean).map((x) => <li key={x}>{x}</li>)}</ul><div><h3>¿Algo está mal?</h3><p>Dinos qué es y lo revisa una persona. Si tienes razón, se corrige y los puntos se calculan otra vez.</p>
-                    <Boton tono="n" chico className="ev-bt" onClick={() => { cerrar(); ir('cuenta/soporte'); }}>Avisar</Boton></div></div>
+                    <Boton tono="n" chico className="ev-bt" onClick={() => setRep(true)}>Avisar</Boton></div></div>
                 ) : (
                   <ol className="lv-pu">{D.tabla.map((t, i) => {
                     const f = q(t[0], t[3]);
@@ -511,7 +551,10 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
           </section>
         ) : null}
 
+        <VentanaReporte tipo="resultado" abierta={rep} alCerrar={() => setRep(false)} de={{ n, nombre: titulo, sub: nombreSv(liga, ll.sv), cara: <Escudo sv={ll.sv} t={64} />, nombres: [...new Set(D.tabla.reduce((o, x) => o.concat(partes(x[0])), []))].slice(0, 60) }} />
         <Cortos liga={liga} ll={ll} titulo={titulo} gente={new Set(D.tabla.reduce((o, x) => o.concat(partes(x[0]).map((s) => (q(s) || {}).k)), []).filter(Boolean))} ir={(r) => { cerrar(); ir(r); }} />
+
+        <Nota n={n} nombre={titulo} ir={(r) => { cerrar(); ir(r); }} />
 
         <div className="ev-cm"><div className="ev-an lv-co">
           {pub ? <div><h3 className="ev-tg">¿Qué te pareció?</h3><Comentarios liga={liga} it={pub} /></div> : null}
@@ -532,6 +575,8 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
       onCancel={(e) => { e.preventDefault(); cerrar(); }}>
       {cuerpo}
       {n != null ? <BarraSonando alTitulo={(x) => { if (String(x) !== String(n) && abrir) abrir(x); }} /> : null}
+      {/* el lápiz de Mods, adentro: esta ventana tapa el de la página */}
+      {ll && localStorage.getItem('lg:dc') ? <Suspense fallback={null}><Moderar ruta={{ pagina: 'llave', partes: [String(n)] }} ir={ir} dentro /></Suspense> : null}
     </dialog>
   );
 }

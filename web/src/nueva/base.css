@@ -447,7 +447,8 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 /* ── la barra de arriba y la de abajo, con el movimiento de la maqueta (une.js de final_27): ver barra.jsx ── */
 @media(min-width:1320px) and (max-width:1440px){.cab .an{gap:8px 7px}#nav>button{font-size:16px}.cab .ma{flex:none;margin-right:4px;font-size:17px}.cab .ma img{max-width:none}}
 @media(min-width:741px){
-.cab nav#nav{display:flex;position:relative;margin-right:auto;gap:2px}
+.cab nav#nav{display:flex;position:relative;margin-inline:auto;gap:2px} /* al medio: el mismo aire hasta el logo que hasta Premium */
+.cab .ma,.cab.cbq1 .ma{margin-right:0!important}
 .cab .an{flex-wrap:nowrap}
 .cab .an>*,#nav button{flex:none}
 .cab .men{display:none}
@@ -456,7 +457,6 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .cab #nav:has(.sob) button:not(.sob):not([aria-expanded=true]){color:#b9b9bf}
 .cab.cbq1 #nav button{padding-inline:8px}
 .cab.cbq1 .an{column-gap:14px}
-.cab.cbq1 .ma{margin-right:4px}
 .cab.cbq2 #nav [data-p=Plazas],.cab.cbq3 #nav [data-m="6"]{display:none}
 .cab.cbq4 .ma{font-size:0!important;gap:0}
 .cab.cbq4 .ma>:not(img){display:none}
@@ -519,3 +519,5 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .nv.ax-grande :is(button,a.bt,select,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-height:56px}
 .nv.ax-liso :is(h1,h2,h3,p){text-shadow:none!important}
 .nv.ax-liso :is(h1,h2,h3,p):not(:empty){background-color:#0b0b0d;color:#f6f6f6;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* ← volver, sólo con la página instalada (volver.jsx) */
+.cab .nv-vol{flex:none;width:44px;height:48px;margin-left:-12px;display:grid;place-items:center;border:0;background:none;color:#fff;cursor:pointer}

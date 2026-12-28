@@ -16,11 +16,13 @@ import { esDeVersion, recargarPorVersion } from '../version.js';
 import '../referidos.js';
 import '../sync_cuenta.js';
 import { rutaHash, tenderPuente } from './puente.js';
+import { notarRuta } from '../volver.jsx';
 import { PAGINAS, ir, leerRuta } from './rutas.js';
 import { LigaCtx, escenasCss } from './piezas.jsx';
 import { Cascara } from './cascara.jsx';
 import { Probando } from './probando.jsx';
 import { AvisoWeb } from './avisoweb.jsx';
+import Version from './version.jsx';
 import { abrio, anotarSeccion, anotarVisita, escucharToques, estoyAqui, llego, seccionDe } from './medir.js';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -102,6 +104,7 @@ export default function App() {
   const [ahora, setAhora] = useState(() => new Date());
   const [yo, setYo] = useState(quienMira);
   const [hash, setHash] = useState(rutaHash);
+  notarRuta(hash); // ← la pila de «Volver» (volver.jsx)
   const [sigoV, setSigoV] = useState(0);
   const [perfV, setPerfV] = useState(0);
   const [, setUiN] = useState(0);
@@ -283,6 +286,7 @@ export default function App() {
             ) : <Cargando />}
           </Cascara>
         </Aislada>
+        <Aislada n="version" reinicio={reinicio}><Version ruta={ruta} ir={ir} /></Aislada>
       </div>
     </LigaCtx.Provider>
   );

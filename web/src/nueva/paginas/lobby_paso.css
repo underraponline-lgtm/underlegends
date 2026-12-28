@@ -1,0 +1,61 @@
+/* Las ventanas de «lo que te pasó» del Lobby (maqueta final_27, lobby.html). Van sobre la ventana común (`ventana.css`) */
+.lb-in{margin-top:22px!important}
+.lb-ic{width:var(--lbi,56px);height:var(--lbi,56px);flex:none;background:var(--m);border-radius:50%;display:grid!important;place-items:center}
+.lb-ic img{width:68%!important;height:auto!important;object-fit:contain!important}
+.lb-n{position:relative;display:grid;place-items:center}
+.lb-n b{font-size:330px;line-height:.8;font-stretch:62%;letter-spacing:-.02em;color:#0b0b0c}
+.lb-n i,.lb-t i{position:absolute;bottom:-34px;left:50%;translate:-50%;rotate:-4deg;font-style:normal;background:#0b0b0d;color:#fff;font-size:42px;line-height:1;padding:10px 20px 6px;white-space:nowrap}
+.lb-pr{display:flex;align-items:center;gap:16px;background:#1b1b22;padding:12px 18px 12px 14px;margin-top:18px}
+.lb-pr>img{width:70px;height:70px;object-fit:contain;flex:none}
+.lb-pr p{flex:1;display:grid}
+.lb-pr b{font-size:44px;line-height:1;color:var(--a)}
+.lb-pr span{font-weight:600;color:#dcdce4}
+.lb-pr .fd-tk{width:42px;height:42px}
+.lb-si{display:flex;align-items:center;gap:16px;padding:12px 18px 0 14px;font-weight:500;color:#d8d8e0}
+.lb-si img{width:70px;height:58px;object-fit:contain;flex:none;opacity:.9}
+.lb-si b{display:block;color:#fff;font-weight:900}
+.lb-t{position:relative;width:226px;rotate:-3deg}
+.lb-t img{display:block;width:100%;filter:drop-shadow(9px 11px 0 rgba(3,3,4,.32))}
+.lb-t i{bottom:22px;background:var(--m);font-size:50px}
+.lb-e img{width:238px;display:block}
+.lb-u{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-weight:600}
+.lb-u li{display:grid;grid-template-columns:20px 1fr;gap:12px}
+.lb-u li:before{content:"";width:18px;height:18px;margin-top:3px;background:var(--v);clip-path:polygon(22% 0,86% 50%,22% 100%)}
+.fdw.fvi{width:min(720px,calc(100vw - 48px));max-height:calc(100dvh - 40px)}
+.fdw.fvi[open]{display:flex;flex-direction:column}
+.fdw.fvi .fd-v{flex:0 1 auto;height:auto;aspect-ratio:16/9;min-height:0}
+.fdw.fvi .fd-v:before{display:none}
+.fdw.fvi .fd-c{flex:none;padding:22px 34px 18px}
+.fdw.fvi h2.gr{font-size:48px;padding:0}
+.fdw.fvi .fd-p{min-height:0;padding-block:16px 20px}
+.lb-v{position:absolute;inset:0;padding:0;border:0;background:#000;cursor:pointer}
+.lb-v img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-v i{position:absolute;inset:0;margin:auto;width:104px;height:76px;background:var(--m);display:grid;place-items:center;transition:scale .16s var(--sale)}
+.lb-v svg{width:46px;fill:#fff}
+.lb-v:focus-visible{outline:4px solid var(--a);outline-offset:-6px}
+@media(hover:hover){
+  .lb-v:hover i{scale:1.1}
+}
+@media(max-width:740px){
+  .lb-n b{font-size:146px}
+  .lb-n{translate:-20px 0}
+  .lb-n i{font-size:30px;bottom:-16px;padding:8px 14px 5px}
+  .lb-t{width:128px;translate:-26px 30px}
+  .lb-t i{bottom:auto;top:78px;left:74%;translate:0;font-size:32px}
+  .lb-e img{width:136px}
+  .lb-pr{margin-top:14px;padding:10px 14px}
+  .lb-pr>img{width:58px;height:58px}
+  .lb-pr b{font-size:38px}
+  .lb-si{padding-inline:14px}
+  .lb-si img{width:58px;height:52px}
+  .fdw.fvi{width:100vw;max-height:calc(100dvh - 34px)}
+  .fdw.fvi .fd-v{height:auto;flex:none}
+  .fdw.fvi .fd-c{padding:18px 18px 14px}
+  .fdw.fvi h2.gr{font-size:40px}
+  .fdw.fvi .fd-v:after{background:#fff;opacity:.8}
+}
+.lb-in2{align-items:flex-start;margin-top:8px}
+.lb-in2 p{margin:0}
+.lb-in2 .lk{margin-top:4px}
+.lb-v img{object-position:50% 28%}
+.lb-n b.lg3{font-size:230px}

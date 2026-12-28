@@ -281,7 +281,18 @@ SELECTOR = """(function () {
     try {
       if (!N.listas.length) return 'inicio';
       if (/^#(access_token|error)=/.test(location.hash) || window.__vueltaDC) return 'inicio';
-      if (/[?&]nueva=0/.test(location.search)) sessionStorage.setItem('lg:nueva-no', '1');
+      // ✏️ `&mods=lapices` (el lápiz de la página nueva, web/src/nueva/moderar.jsx): la de hoy arranca con eso prendido. Es lo que se ve; lo que
+      // cada uno puede lo decide el Worker
+      var md = /[?&]mods=(lapices|prueba|dinero|pase)(&|$)/.exec(location.search);
+      if (/[?&]nueva=0/.test(location.search)) {
+        sessionStorage.setItem('lg:nueva-no', '1');
+        if (md) {
+          var mo = JSON.parse(sessionStorage.getItem('lg:mods') || '{}') || {};
+          mo[md[1]] = true;
+          sessionStorage.setItem('lg:mods', JSON.stringify(mo));
+          history.replaceState(history.state, '', location.pathname + location.hash);
+        }
+      }
       if (sessionStorage.getItem('lg:nueva-no')) return 'inicio';
       if (document.documentElement.classList.contains('lg-en') || localStorage.getItem('lg:lang') === 'en') return 'inicio';
       var m = JSON.parse(localStorage.getItem('lg:nueva') || 'null');

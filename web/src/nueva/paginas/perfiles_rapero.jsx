@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './perfiles.css?inline';
-import { Bandera, Boton, Escudo, Foto, Hoja, Vacio, escena } from '../piezas.jsx';
+import { Bandera, Boton, Cara, Escudo, Foto, Hoja, Vacio, escena } from '../piezas.jsx';
 import { hora, limpio, num, siglaDe, utc } from '../../liga.js';
 import { diaCorto } from './eventos_util.jsx';
 import { accion, enlace, https, nombrePais, usePerfiles } from '../../piezas.jsx';
@@ -30,6 +30,7 @@ import { horasReto } from './comunidad_rival.jsx';
 import { ERR_LIBRE, libreAccion, useLibres } from '../../libres.js';
 import Abajo from './perfiles_abajo.jsx';
 import Momentos from './perfiles_momentos.jsx';
+import { VentanaReporte } from '../reportar.jsx';
 import Poco, { Silueta, partes, unaNoche } from './perfiles_poco.jsx';
 
 // las banderas de fondo que la maqueta trae dibujadas (R2, `web/bx-<cc>.webp`); las demás, la bandera de siempre
@@ -113,39 +114,13 @@ function Compartir({ ruta, texto, llano, boton }) {
   );
 }
 
-/* ───────── reportar el perfil (de perfil.jsx, `ReportarUsuario`) ───────── */
-function Reportar({ k, nombre, dc }) {
+/* ───────── reportar el perfil ───────── */
+function Reportar({ k, nombre }) {
   const [abre, setAbre] = useState(false);
-  const [t, setT] = useState('');
-  const [est, setEst] = useState('');
-  const mandar = () => {
-    if (!dc) { accion.entrar(); return; }
-    if (t.trim().length < 3 || typeof window.conCuenta !== 'function') return;
-    setEst('va');
-    window.conCuenta('/api/avisos/reportar', { llave: 'perfil:' + k, que: 'perfil', texto: t.trim() }).then((j) => {
-      if (!j) { setEst(''); return; }
-      setEst(j.status === 200 ? 'ok' : j.error === 'nueva' ? 'Tu cuenta es muy nueva para reportar.'
-        : j.error === 'tope' ? 'Ya mandaste varios reportes hoy: prueba mañana.' : 'No pude mandarlo. Prueba de nuevo en un rato.');
-    }).catch(() => setEst('Sin conexión: prueba de nuevo.'));
-  };
   return (
     <>
-      <button type="button" className="pf-lk" onClick={() => { setAbre(true); setEst(''); }}>Reportar</button>
-      <Hoja abierta={abre} alCerrar={() => setAbre(false)} titulo={'Reportar a ' + limpio(nombre)}>
-        {abre ? (
-          <div className="pf-zrp9">
-            {est === 'ok' ? <p>Gracias: lo vamos a mirar.</p> : (
-              <>
-                <p>¿Qué está mal? Su frase, su foto, su nombre o algo que publicó.</p>
-                <label className="pf-ocu" htmlFor="pf-zrpt">Qué está mal</label>
-                <textarea id="pf-zrpt" value={t} maxLength={300} rows={4} onChange={(e) => setT(e.target.value)} placeholder="Cuéntanos qué viste" />
-                {est && est !== 'va' ? <p role="status"><b>{est}</b></p> : null}
-                <Boton chico cargando={est === 'va'} disabled={!!dc && t.trim().length < 3} onClick={mandar}>{dc ? 'Mandar el reporte' : 'Entrar'}</Boton>
-              </>
-            )}
-          </div>
-        ) : null}
-      </Hoja>
+      <button type="button" className="pf-lk" onClick={() => setAbre(true)}>Reportar</button>
+      <VentanaReporte tipo="perfil" abierta={abre} alCerrar={() => setAbre(false)} de={{ k, nombre, cara: <Cara k={k} n={nombre} t={64} /> }} />
     </>
   );
 }
@@ -452,7 +427,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
               {pend && ret ? <p><b className="pf-zok">Retado para {diaCorto(liga.diaClave(pend.t), liga.diaClave(liga.ahora)).toLowerCase()}, {hora(utc(pend.t))}.</b> Te avisamos cuando conteste. <button type="button" className="pf-lk" onClick={() => { libreAccion('libre-cancelar', { id: pend.id }); setRet(false); }}>Cancelar</button></p> : null}
               {aviso ? <p role="status"><b>{aviso}</b>{!dc ? <> <button type="button" className="pf-lk" onClick={accion.entrar}>Entrar</button></> : null}</p> : null}
               <p className="pf-zln"><Compartir ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} />
-                {esYo ? null : <><InvitarCrew k={k} /><Reportar k={k} nombre={f.n} dc={dc} /></>}</p>
+                {esYo ? null : <><InvitarCrew k={k} /><Reportar k={k} nombre={f.n} /></>}</p>
             </div>}</div>
           </div>
           )}

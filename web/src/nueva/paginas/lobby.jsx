@@ -5,6 +5,7 @@
 // ⚠️ Sin dato no hay pieza: cada bloque se apaga solo si no tiene con qué. Nada de aquí es de ejemplo.
 // ⚠️ Una sola ventana sola por día (`unaPorDia()`): lo demás espera a que lo toquen.
 import { cerrarLaDeHoy, quiereCamino, unaPorDia } from '../una_dia.js';
+import { LoQuePaso } from './lobby_paso.jsx';
 import { useAjx } from '../ajustes_nueva.js';
 import { ver } from '../../visto.js';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -494,6 +495,38 @@ function Racha({ R }) {
   );
 }
 
+// 🎁 el premio de la semana: 50 Puntos y 50 más por cada día que entraste la semana pasada (`semanal()` de bot/avisos.js). Se
+// cobra una vez por semana; cobrado, o sin cuenta, no se dibuja
+function Semana({ dc }) {
+  const [st, setSt] = useState(null);
+  const [ocup, setOcup] = useState(false);
+  const [msg, setMsg] = useState('');
+  const pide = (cobrar) => fetch('/api/avisos/semanal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cobrar }) })
+    .then((r) => r.json().then((j) => { if (!r.ok || !j.ok) throw new Error(j.error || r.status); return j; }));
+  useEffect(() => {
+    if (!dc) return undefined;
+    let vivo = true;
+    pide(false).then((j) => { if (vivo) setSt(j); }).catch(() => {});
+    return () => { vivo = false; };
+  }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!dc || !st || !st.monto || (st.cobrado && !msg)) return null;
+  const cobrar = async () => {
+    setOcup(true); setMsg('');
+    try {
+      setSt(await pide(true)); setMsg('Listo: ' + num(st.monto) + ' Puntos.');
+      if (typeof W.pedirBilletera === 'function') W.pedirBilletera();
+    } catch (e) { setMsg('No pude cobrarlo. Prueba de nuevo.'); }
+    setOcup(false);
+  };
+  return (
+    <p className="rac">
+      {st.cobrado ? null : <><span>{st.dias ? 'La semana pasada entraste ' + st.dias + (st.dias === 1 ? ' día' : ' días') : 'Tu premio de la semana'}</span>
+        <button type="button" className="cmt" disabled={ocup} onClick={cobrar}>{ocup ? 'Cobrando' : 'Cobrar ' + num(st.monto)}</button></>}
+      {msg ? <span role="status">{msg}</span> : null}
+    </p>
+  );
+}
+
 function SeBusca({ liga, ir }) {
   const sueltos = (((liga.d && liga.d.mw) || {}).b || []).filter((b) => b && b.e === 'suelto' && b.n);
   const [i, setI] = useState(0);
@@ -592,7 +625,7 @@ function GanaHoy({ liga, ir, dc, R, sinBus }) {
   if (!cols && !hayRacha) return null;
   return (
     <section className="gan"><div className="an">
-      <div className="fil2"><h2>Gana algo hoy</h2><Racha R={R} /></div>
+      <div className="fil2"><h2>Gana algo hoy</h2><Racha R={R} /><Semana dc={dc} /></div>
       {cols ? (
         <div className={'cuad lb-c' + cols + (hayA ? '' : ' lb-sin-a')}>
           {a}{b}
@@ -677,7 +710,7 @@ function Casetes({ F }) {
 }
 
 // ── la ventana que salta sola: una por día, y se cierra donde se abrió ──
-function Sola({ ir, dc, P }) {
+function Sola({ ir, dc, P, espera }) {
   const [cerrada, setCerrada] = useState(false);
   const cual = useMemo(() => {
     // 👣 quien está en sus primeros pasos tiene su camino, que ya le dice que se verifique (`camino.jsx`)
@@ -690,7 +723,7 @@ function Sola({ ir, dc, P }) {
   }, [dc, P]);
   // se decide una vez por visita: si hoy ya saltó otra cosa, esta no sale
   const [sale, setSale] = useState(null);
-  useEffect(() => { if (cual && sale === null) setSale(unaPorDia(cual.que) ? cual.que : ''); }, [cual, sale]);
+  useEffect(() => { if (!espera && cual && sale === null) setSale(unaPorDia(cual.que) ? cual.que : ''); }, [cual, sale, espera]);
   if (!cual || cerrada || sale !== cual.que) return null;
   const cerrar = () => { cerrarLaDeHoy(); setCerrada(true); };
   return (
@@ -720,6 +753,8 @@ export default function Lobby({ liga, ruta, ir }) {
   const drops = useDrops(dc);
   const ahora = useAhora();
   const plazas = usePlazas();
+  // 🎉 si hoy salta «lo que te pasó» (`null` mientras no se sabe)
+  const [paso, setPaso] = useState(null);
   // 🏟️ la competencia de la semana: sólo con cuenta, y un rato después de cargar (no compite con la portada)
   const [C, setC] = useState(null);
   useEffect(() => {
@@ -755,7 +790,8 @@ export default function Lobby({ liga, ruta, ir }) {
       {X.pri === 'ah' ? null : <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} dc={dc} />}
       {X.sinpub && X.sinvid ? null : <Publicaciones liga={liga} ir={ir} sinVid={X.sinvid} sinGente={X.sinpub} />}
       <LosQueMandan liga={liga} ir={ir} />
-      <Sola ir={ir} dc={dc} P={P} />
+      <LoQuePaso liga={liga} ir={ir} dc={dc} P={P} alSaber={setPaso} />
+      <Sola ir={ir} dc={dc} P={P} espera={paso !== false} />
       <VentanaAnotar liga={liga} c={anotar} estado={estado} alCerrar={() => setAnotar(null)} ir={ir} />
     </main>
   );

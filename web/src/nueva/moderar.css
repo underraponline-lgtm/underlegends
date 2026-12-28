@@ -1,0 +1,36 @@
+/* `.dentro`: el de la ventana de una llave, que tapa todo lo que flota */
+.mdz.dentro .mdz-b{left:auto!important;right:26px;bottom:calc(26px + var(--sb,0px))!important}
+#evv.ev-rad .mdz-b{bottom:calc(112px + var(--sb,0px))!important}
+/* El lápiz de quien cuida la página: ver moderar.jsx. Un lugar libre entre lo que ya flota: en la computadora, arriba de ULAYA (en el
+   Lobby, a su izquierda); en el teléfono, a la izquierda, arriba de la radio. */
+.mdz-b{position:fixed;z-index:53;right:26px;bottom:calc(106px + var(--sb,0px));width:60px;height:60px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--m);color:#fff;cursor:pointer;box-shadow:0 0 0 3px #0b0b0d;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .15s,color .15s}
+.nv:has(.nv-fl.f-lob) .mdz-b{right:108px;bottom:calc(26px + var(--sb,0px))}
+.mdz-b>svg{width:30px;height:30px}
+.mdz-b>i{position:absolute;right:-4px;top:-5px;min-width:25px;height:25px;padding:0 5px;border-radius:13px;background:var(--a);color:#111;font:900 16px/25px Archivo,sans-serif;text-align:center}
+.mdz-b.on{box-shadow:0 0 0 4px var(--a)}
+.mdz-b:active{transform:scale(.95)}
+.mdz-b:focus-visible{outline:3px solid var(--a);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.mdz-b:hover{background:#fff;color:#111}}
+@media(max-width:740px){
+.mdz-b,.nv:has(.nv-fl.f-lob) .mdz-b{left:14px;right:auto;bottom:calc(84px + var(--sb,0px));width:52px;height:52px}
+.nv:has(.ulr) .mdz-b,.nv:has(.nv-fl.f-lob):has(.ulr) .mdz-b{bottom:calc(150px + var(--sb,0px))}
+.mdz-b>svg{width:26px;height:26px}
+}
+.mdz-d{display:grid;justify-items:center;gap:14px;color:#fff}
+.mdz-d svg{width:min(150px,38%);height:auto}
+.mdz-d b{font:900 40px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;text-align:center}
+.mdz-v h3{margin:22px 0 8px;font:900 18px/1.2 Archivo,sans-serif}
+.mdz-l{display:grid;margin:0;padding:0;list-style:none}
+.mdz-l button{position:relative;display:grid;gap:3px;width:100%;min-height:60px;padding:11px 34px 11px 0;border:0;border-top:2px solid currentColor;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mdz-l b{font-size:24px;line-height:1.05}
+.mdz-l span{font-size:16px;line-height:1.3}
+.mdz-l button::after{content:"";position:absolute;right:6px;top:50%;width:11px;height:11px;margin-top:-6px;border:solid currentColor;border-width:4px 4px 0 0;transform:rotate(45deg)}
+.mdz-l button[aria-pressed]{padding-right:100px}
+.mdz-l button[aria-pressed]::after{content:none}
+.mdz-l i{position:absolute;right:0;top:50%;translate:0 -50%;padding:4px 10px;background:#d9d9de;color:#111;font:800 16px/1.2 Archivo,sans-serif}
+.mdz-l [aria-pressed=true] i{background:var(--v)}
+.mdz-t{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.mdz-t button{min-height:48px;padding:0 6px;border:0;background:#e2e2e6;color:#111;font:800 16px/1.1 Archivo,sans-serif;cursor:pointer}
+.mdz-t button[aria-pressed=true]{background:var(--a)}
+@media(max-width:740px){.mdz-d{grid-auto-flow:column;align-items:center}.mdz-d svg{width:56px}.mdz-d b{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.mdz-b{transition:none}}

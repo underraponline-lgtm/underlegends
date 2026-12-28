@@ -96,3 +96,9 @@
 }
 @starting-style{.fdw[open]{opacity:0;translate:0 26px}}
 @media(max-width:740px){@starting-style{.fdw[open]{translate:0 60px}}}
+
+/* reportar (maqueta: perfiles.html) */
+.rp-b{width:62%;height:auto;max-height:66%;rotate:4deg}
+.fdw .fd-ju img,.fdw .fd-ju .cara{width:64px;height:64px;flex:none;border-radius:0}
+.fdw .fd-ju.an5 img{width:96px;height:54px}
+@media(max-width:740px){.rp-b{width:auto;height:150px;max-height:none;translate:-30px 12px}}

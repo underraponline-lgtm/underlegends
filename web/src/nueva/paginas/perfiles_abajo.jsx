@@ -3,6 +3,7 @@
 // que ya calculó `datosV10()` (`D`). Sin dato no hay pieza: una pestaña sin nada no tiene botón.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Boton, Hoja } from '../piezas.jsx';
+import { VentanaReporte } from '../reportar.jsx';
 import { ksDe, limpio, num, rachaDe, siglaDe } from '../../liga.js';
 import { accion, nombrePais } from '../../piezas.jsx';
 import { sinB } from '../../perfil_datos.js';
@@ -442,17 +443,21 @@ function Eventos({ liga, k, D, esYo, ir }) {
 }
 
 /* ───────── videos e insignias ───────── */
-function Videos({ vs }) {
+// `propios`: los que sumó él o la gente (de plazas y otras ligas), los únicos que se pueden reportar (`videos_propios.py`)
+function Videos({ vs, propios, k, esYo }) {
+  const [rep, setRep] = useState(null);
   return (
     <div className="pf-zpn2 pf-p-vid" role="tabpanel" aria-label="Videos">
       <div className="pf-zvg">
         {vs.map(([v, t, d], i) => (
-          <a key={v} className={'pf-v' + i} href={'https://www.youtube.com/watch?v=' + encodeURIComponent(v)} target="_blank" rel="noopener noreferrer">
+          <div key={v} className={'pf-vc pf-v' + i}><a href={'https://www.youtube.com/watch?v=' + encodeURIComponent(v)} target="_blank" rel="noopener noreferrer">
             <span><img alt="" src={'https://i.ytimg.com/vi/' + encodeURIComponent(v) + '/' + (i ? 'mqdefault' : 'hqdefault') + '.jpg'} loading={i ? 'lazy' : undefined} /></span>
             <b>{limpio(t || 'Batalla')}</b>{d ? <small>{limpio(d)}</small> : null}
           </a>
+            {!esYo && propios.has(v) ? <button type="button" className="pf-lk pf-nos" onClick={() => setRep({ k, vid: v, nombre: t || 'Batalla', sub: limpio(d || ''), cara: <img alt="" src={'https://i.ytimg.com/vi/' + encodeURIComponent(v) + '/mqdefault.jpg'} /> })}>Esto no es suyo</button> : null}</div>
         ))}
       </div>
+      <VentanaReporte tipo="video" abierta={!!rep} alCerrar={() => setRep(null)} de={rep} />
     </div>
   );
 }
@@ -521,6 +526,7 @@ function Recompensa({ liga, f, dc, esYo }) {
 
 function Sobre({ liga, k, f, p, D, dc, esYo, ver, pubs }) {
   const ev = D.enT;
+  const C = useCompetencias(), ju = C && C.jur && C.jur[k];
   const c = [0, 0, 0, 0, 0, 0, 0];
   ev.forEach((x) => { c[enET(x.t)[0]] += 1; });
   const mx = Math.max(1, ...c);
@@ -553,7 +559,8 @@ function Sobre({ liga, k, f, p, D, dc, esYo, ver, pubs }) {
   const eq = p && p.eq;
   const hay = filas.length || ev.length >= 3 || act || rp || eq;
   const rec = <Recompensa liga={liga} f={f} dc={dc} esYo={esYo} />;
-  if (!hay && !liga.d.tienda) return null;
+  if (!hay && !ju && !liga.d.tienda) return null;
+  const nomJ = (n) => { const q = liga.quien(sinB(n)); return sinB((q && q.n) || n); };
   return (
     <aside className={cl('pf-zas', 'pf-p-sob', ver && 'pf-ver')} aria-label="Más de este rapero">
       {filas.length || ev.length >= 3 ? (
@@ -593,6 +600,14 @@ function Sobre({ liga, k, f, p, D, dc, esYo, ver, pubs }) {
               return <li key={t}><i className={cl('pf-zba0', a < b && 'pf-zma9')} style={{ '--v': (100 * a) / b + '%' }} />{b === 1 ? (a ? t + ' lista' : 'Falta la bandera') : t + ': ' + a + ' de ' + b}</li>;
             })}
           </ul>
+        </section>
+      ) : null}
+      {ju && ju.v ? (
+        <section data-sb="ju">
+          <h3>Como jurado</h3>
+          <dl className="pf-zdl">{[ju.nota != null ? ['Nota de jurado, del 1 al 10', coma(ju.nota)] : null, ['Votos', num(ju.v)], ju.nota != null && ju.co != null ? ['Coincide con el resultado', Math.round(ju.co * 100) + ' %'] : null,
+            ju.nota != null && ju.fa != null ? ['Vota al favorito', Math.round(ju.fa * 100) + ' %'] : null, ju.nota != null && ju.pr != null ? ['Con gente de su servidor', Math.round(ju.pr * 100) + ' %'] : null,
+            ju.mas ? ['A quien más votó', nomJ(ju.mas[0]) + ' (' + ju.mas[1] + ')'] : null].filter(Boolean).map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
         </section>
       ) : null}
       {rec}
@@ -681,6 +696,7 @@ export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0 }
   const lat = useAncho('(max-width:1240px)');
   const pubs = useMemo(() => pubsDe(p).map((it) => { try { return { it, v: liga.itemMuro(it) }; } catch (e) { return null; } }).filter((x) => x && x.v && x.v[1]), [liga, p]);
   const vs = useMemo(() => ((p && p.vid) || []).concat((p && p.vp) || []).filter((v) => Array.isArray(v) && /^[\w-]{6,20}$/.test(String(v[0] || ''))), [p]);
+  const propios = useMemo(() => new Set(((p && p.vp) || []).map((v) => v && v[0])), [p]);
   const ins = useMemo(() => {
     const tiene = new Map(((p && p.ins) || []).map((x) => [x[0], x[1]]));
     return (liga.d.insignias || []).filter((x) => tiene.has(x[0])).map((x) => [x[0], x[1], x[2], x[3], tiene.get(x[0])]);
@@ -725,7 +741,7 @@ export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0 }
             ) : null}
             {t === 'pub' ? <Publicaciones liga={liga} k={k} pubs={pubs} dc={dc} ir={ir} mio={mio} /> : null}
             {t === 'eve' ? <Eventos liga={liga} k={k} D={D} esYo={esYo} ir={ir} /> : null}
-            {t === 'vid' ? <Videos vs={vs} /> : null}
+            {t === 'vid' ? <Videos vs={vs} propios={propios} k={k} esYo={esYo} /> : null}
             {t === 'ins' ? <Insignias ins={ins} /> : null}
             <Puesto liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />
           </div>

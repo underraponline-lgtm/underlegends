@@ -22,8 +22,8 @@ const CADA = 10 * 60 * 1000;
 //: cada cuánto pasa al cambio siguiente, y cuánto espera la recarga a que se vuelvan a pedir los archivos
 const PASO = 3400;
 const ESPERA = 2500;
-const leerVista = () => { try { return JSON.parse(localStorage.getItem('lg:cambios') || '""') || ''; } catch (e) { return ''; } };
-const guardarVista = (v) => {
+export const leerVista = () => { try { return JSON.parse(localStorage.getItem('lg:cambios') || '""') || ''; } catch (e) { return ''; } };
+export const guardarVista = (v) => {
   try { localStorage.setItem('lg:cambios', JSON.stringify(v)); } catch (e) { /* sin guardar: igual se cierra */ }
   if (typeof window.CAMBIOS_VISTO === 'string') window.CAMBIOS_VISTO = v;
 };
@@ -39,7 +39,7 @@ async function ultima() {
 let alAbrir = '';
 
 // (sin las marcas: el changelog escribe **negrita** y `código`, que acá salían con sus asteriscos — 19/10/2026)
-const limpio = (s) => String(s || '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').trim();
+export const limpio = (s) => String(s || '').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').trim();
 const corto = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s);
 const calma = () => {
   try { return document.documentElement.classList.contains('calma') || matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
@@ -59,11 +59,13 @@ const tiempo = (v) => { const [a, b] = String(v || '').split('.'); return [dos(a
 //      `cache: 'reload'`, que salta la caché Y la reescribe: la recarga encuentra lo nuevo aunque el navegador sea uno
 //      que guarda en memoria (el iPhone con la página en la pantalla de inicio). Como mucho `ESPERA` ms;
 //   3. no es `reload()` sino otra dirección (`?_v=<versión>`), que el primer script de la página saca de la barra.
-function recargarVersion(u) {
+export function recargarVersion(u) {
   try {
     sessionStorage.setItem('lg:estreno', JSON.stringify({ v: u.version, f: nomFondo() }));
   } catch (e) { /* igual recarga */ }
-  const pide = ['/inicio/inicio.js', '/inicio/inicio.css', '/cambios.json', location.pathname]
+  // la nueva tiene su propio código (`__lgCual`, web/montar.py)
+  const suyo = window.__lgCual === 'nueva' ? ['/nueva/nueva.js', '/nueva/carga.js', '/nueva/carga.css'] : ['/inicio/inicio.js', '/inicio/inicio.css'];
+  const pide = suyo.concat('/cambios.json', location.pathname)
     .map((x) => fetch(x, { cache: 'reload', credentials: 'same-origin' }).catch(() => null));
   const ir = () => {
     try {
@@ -109,12 +111,10 @@ function estreno(desde) {
   raiz.appendChild(e);
 }
 
-export function AvisoVersion({ pagina }) {
+/** La versión publicada, `{version, titulo, items, antes}`, o `null`: la de hoy al abrir y cada `CADA`. Al volver después de
+ *  `AFUERA` con una más nueva, recarga sola. La usan este aviso y el de la página nueva (`nueva/version.jsx`) */
+export function useVersion() {
   const [c, setC] = useState(null);
-  const [cerrado, setCerrado] = useState('');
-  const [k, setK] = useState(0);
-  const [va, setVa] = useState(false);
-  const caja = useRef(null);
   useEffect(() => {
     let vivo = true;
     const mirar = async (volviste) => {
@@ -146,6 +146,17 @@ export function AvisoVersion({ pagina }) {
       document.removeEventListener('visibilitychange', vis); window.removeEventListener('pageshow', vuelta);
     };
   }, []);
+  return c;
+}
+/** ¿Hay que recargar para verla? (`c`: la de `useVersion()`) */
+export const hayQueRecargar = (c) => !!(c && alAbrir && nuevaQue(c.version, alAbrir));
+
+export function AvisoVersion({ pagina }) {
+  const c = useVersion();
+  const [cerrado, setCerrado] = useState('');
+  const [k, setK] = useState(0);
+  const [va, setVa] = useState(false);
+  const caja = useRef(null);
   const items = c ? (c.items || []).map(limpio).filter(Boolean).slice(0, 5) : [];
   // el cambio de ahora: uno cada `PASO` ms, con su marca llenándose en la línea de tiempo
   useEffect(() => {
@@ -158,7 +169,7 @@ export function AvisoVersion({ pagina }) {
   if (!c || pagina === 'cambios' || pagina === 'reels' || quiereTutorial()) return null;
   const visto = leerVista();
   if (cerrado === c.version || (visto && !nuevaQue(c.version, visto))) return null;
-  const recargar = alAbrir && nuevaQue(c.version, alAbrir);
+  const recargar = hayQueRecargar(c);
   const cerrar = () => { guardarVista(c.version); setCerrado(c.version); };
   const verla = () => {
     if (va) return;

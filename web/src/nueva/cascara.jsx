@@ -5,6 +5,7 @@
 // lo resuelve el primer script de la página, con una recarga.
 // ⚠️ Lo que flota abajo (`flotantes.jsx`) se dibuja sólo con dato real: un Drop por abrir, la radio si está prendida.
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Volver from './volver.jsx';
 import { limpio, norm, num, siglaDe } from '../liga.js';
 import { RED_NOMBRE, RED_SVG } from '../redes_ico.jsx';
 import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.jsx';
@@ -109,6 +110,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
   return (
     <header className="cab" ref={caja}>
       <div className="an">
+        <Volver />
         <a className="ma" href="#/" aria-label="Under Legends, al Lobby">
           <img src="/ul-blanco.png" alt="" width="57" height="46" />
           <span className="ma-n">Under Legends{ruta.pagina ? <b>Rap en español</b> : null}</span>
@@ -363,6 +365,9 @@ function BotonUlaya({ U, abajo }) {
 const Flotantes = lazy(() => import('./flotantes.jsx'));
 // quien entró y no se verificó todavía: sólo su camino (`Tus primeros pasos`)
 const CaminoSolo = lazy(() => import('./camino.jsx'));
+// el lápiz de Mods: sólo para quien entró, y se dibuja si tiene permisos (moderar.jsx)
+const Moderar = lazy(() => import('./moderar.jsx'));
+const entroAlguien = () => { try { return !!localStorage.getItem('lg:dc'); } catch (e) { return false; } };
 
 /** Todo lo que rodea a una página. `children` es la página */
 export function Cascara({ liga, ruta, ir, dc, children }) {
@@ -399,6 +404,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
       {dc && dc.clave && !seria ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} conUlaya={!U.oculta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
       {dc && !dc.clave && quiereCamino() && !seria ? <Suspense fallback={null}><CaminoSolo liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
+      {!seria && entroAlguien() ? <Suspense fallback={null}><Moderar ruta={ruta} ir={ir} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <Hoja abierta={hoja === 'yo'} alCerrar={cerrar} etiqueta="Tu cuenta" lado="der" fondo={muro && !dc ? muro : 'negro'}>{hoja === 'yo' ? <Yo liga={liga} dc={dc} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <RedesPremio abierta={hoja === 'red'} alCerrar={cerrar} ir={ir} />

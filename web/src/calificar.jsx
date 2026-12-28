@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react';
 import { quienMira } from './liga.js';
 
-async function pedir(cuerpo) {
+export async function pedir(cuerpo) {
   try {
     const r = await fetch('/api/avisos/calificar', { method: 'POST', credentials: 'same-origin',
       headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });
@@ -15,7 +15,7 @@ async function pedir(cuerpo) {
   }
 }
 
-const QUE = ['', 'Flojo', 'Regular', 'Bien', 'Muy bueno', 'Una noche para recordar'];
+export const QUE = ['', 'Flojo', 'Regular', 'Bien', 'Muy bueno', 'Una noche para recordar'];
 
 export default function Calificar({ ev, nombre }) {
   const dc = quienMira().dc;

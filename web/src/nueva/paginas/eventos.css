@@ -673,3 +673,18 @@
 .ev-vs img{width:158px;height:281px;object-fit:cover}
 .ev-vs b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:17px;line-height:1.25;margin-top:8px}
 .ev-ll .ln{z-index:0}.ev-ll .ev-m{position:relative;z-index:1}
+
+/* ⭐ calificar el evento */
+.lv-no{background:#ffd84d;color:#0b0b0c;padding:26px 0}
+.lv-no .ev-an{display:grid;grid-template-columns:1fr auto;gap:10px 40px;align-items:center}
+.lv-no p{margin:6px 0 0;font-size:18px;font-weight:600}
+.lv-no [role=status]{grid-column:1/-1;margin:0;min-height:0}.lv-no [role=status]:empty{display:none}
+.lv-no .ev-lk{color:#0b0b0c}
+.lv-es{display:flex;gap:2px}
+.lv-es button{width:60px;height:60px;padding:8px;border:0;background:none;cursor:pointer;transition:scale .14s}
+.lv-es svg{width:100%;height:100%;fill:none;stroke:#0b0b0c;stroke-width:2.2;stroke-linejoin:round}
+.lv-es .on svg{fill:#0b0b0c}
+.lv-es button:focus-visible{outline:3px solid #0b0b0c;outline-offset:-3px}
+@media(hover:hover){.lv-es button:hover{scale:1.12}}
+@media(max-width:740px){.lv-no .ev-an{grid-template-columns:1fr}.lv-es{margin-left:-8px}}
+.lv-no .ev-tg{font-size:34px;line-height:1}

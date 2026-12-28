@@ -7,7 +7,7 @@ export default function Equipo({ dc, va }) {
   const Q = useQuienMod(dc, dc.clave || '', '');
   const s = useSocio(true);
   const l = [
-    Q.admin ? ['dashboard', 'Dashboard', 'Lo que espera que decidas'] : null,
+    Q.mod ? ['dashboard', 'Dashboard', 'Lo que espera que decidas'] : null,
     tieneMods(Q) ? ['mods', 'Mods', 'Corregir y cuidar la página'] : null,
     s ? ['socio', 'Tu servidor', 'Su panel, su gente y sus eventos'] : null,
   ].filter(Boolean);

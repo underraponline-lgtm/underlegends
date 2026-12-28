@@ -17,7 +17,7 @@ import { eleccion, fondoOpcion, ponerFondoLugar, useFondos } from '../../fondos.
 import { FRASE_MAX, errorPerfilTx, guardarPerfilMio, usePerfilExtra } from '../../perfil_extra.js';
 import { useCampana, usePerfiles } from '../../piezas.jsx';
 import { usePase } from '../../pase.js';
-import { Cara, Escudo, Foto, escena } from '../piezas.jsx';
+import { Bandera, Cara, Escudo, Foto, escena } from '../piezas.jsx';
 import { FONDOS, TEMAS, ponAjx, tono, useAjx } from '../ajustes_nueva.js';
 import { Ventana } from '../ventana.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
@@ -62,6 +62,23 @@ function Ca({ t, ph, b, v = '', max, tipo, alMandar, fijo }) {
 
 // ── Tú ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const REDES = [['instagram', 'Instagram', '@tuusuario'], ['youtube', 'YouTube', 'youtube.com/@tucanal'], ['tiktok', 'TikTok', '@tuusuario'], ['spotify', 'Tu música', 'Tu cuenta de Spotify']];
+// la bandera, con la imagen del sitio: Windows no dibuja las de emoji
+const conBanderas = (t) => String(t || '').split(/([\u{1F1E6}-\u{1F1FF}]{2})/u).map((x, i) => (i % 2 ? <Bandera key={i} cc={[...x].map((c) => String.fromCharCode(c.codePointAt(0) - 0x1F1E6 + 97)).join('')} /> : x));
+/** Cómo va tu nombre en los servidores de la Liga: los seis estilos de `/apodo` (`/api/avisos/apodo`), armados con TUS piezas por el Worker */
+function Apodo() {
+  const [est, setEst] = useState(null);
+  const [va, setVa] = useState(0);
+  const pide = (estilo) => {
+    if (typeof W.conCuenta !== 'function') return;
+    setVa(estilo || 0);
+    W.conCuenta('/api/avisos/apodo', estilo ? { estilo } : {}).then((j) => { setVa(0); if (j) setEst(j.status === 200 ? j : { error: j.error || 'mal' }); }).catch(() => { setVa(0); setEst((x) => x || { error: 'red' }); });
+  };
+  useEffect(() => { pide(0); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!est || est.error || !(est.estilos || []).length) return null;
+  const rige = va || est.estilo || est.defecto;
+  const L = est.estilos.map((x) => [x.n, <>{conBanderas(x.sale || x.ej)}{x.falta ? ' (te falta esa pieza)' : ''}</>]);
+  return <><Op t="Tu nombre en los servidores" cls="aj-ap" ops={L} v={rige} alCambiar={pide} quieto={!!va} /><p>Vale para todos los servidores de la Liga. Cambia en la próxima vuelta del bot.</p></>;
+}
 function NombreYRedes({ k, nombre, ir, est }) {
   const ex = usePerfilExtra(k), R = est.REDES, hay = !!(R && est.token && !R.error);
   const ya = (hay && R.guardadas) || [];
@@ -84,7 +101,8 @@ function NombreYRedes({ k, nombre, ir, est }) {
   return (
     <><Ca t="Tu nombre en la Liga" v={nombre} b="Cambiar" fijo alMandar={() => { ir('tienda/aka'); }} />
       <Ca t={'Tu frase, hasta ' + FRASE_MAX + ' letras'} ph="Algo tuyo, sin enlaces" v={(ex && ex.fr) || ''} max={FRASE_MAX} b="Guardar" alMandar={frase} />
-      {REDES.map(red)}</>
+      {REDES.map(red)}
+      <Apodo /></>
   );
 }
 function TusFondos({ liga, k, ir, abrir, prem }) {
