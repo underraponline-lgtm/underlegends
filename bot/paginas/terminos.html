@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-nueva="0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,6 +8,7 @@
 <meta name="description" content="Los términos de uso del bot LIGA GLOBAL de Discord y de la página de la Liga Global de Freestyle.">
 <link rel="icon" href="ul.png">
 <script>try{if(localStorage.getItem('lg:tema')==='noche')document.documentElement.classList.add('noche')}catch(e){}</script>
+<script>try{var H=document.documentElement,m=JSON.parse(localStorage.getItem('lg:nueva')||'null'),d=JSON.parse(localStorage.getItem('lg:dc')||'null');if(!sessionStorage.getItem('lg:nueva-no')&&(H.dataset.nueva==='1'||(m&&d&&String(m.id)===String(d.id)&&Date.now()-m.t<6048e5)))H.classList.add('nv')}catch(e){}</script>
 <link rel="stylesheet" href="legal.css">
 </head>
 <body data-idioma="es">

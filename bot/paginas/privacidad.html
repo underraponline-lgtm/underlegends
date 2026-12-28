@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-nueva="0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -8,6 +8,7 @@
 <meta name="description" content="Qué datos usa el bot LIGA GLOBAL de Discord y la página de la Liga, para qué, dónde se guardan y cómo pedir que se borren.">
 <link rel="icon" href="ul.png">
 <script>try{if(localStorage.getItem('lg:tema')==='noche')document.documentElement.classList.add('noche')}catch(e){}</script>
+<script>try{var H=document.documentElement,m=JSON.parse(localStorage.getItem('lg:nueva')||'null'),d=JSON.parse(localStorage.getItem('lg:dc')||'null');if(!sessionStorage.getItem('lg:nueva-no')&&(H.dataset.nueva==='1'||(m&&d&&String(m.id)===String(d.id)&&Date.now()-m.t<6048e5)))H.classList.add('nv')}catch(e){}</script>
 <link rel="stylesheet" href="legal.css">
 </head>
 <body data-idioma="es">
@@ -18,8 +19,8 @@
 
 <main class="hoja">
   <div class="cab">
-    <p class="etq" data-lang="es"><b>Privacidad</b> · Última actualización: 26 de diciembre de 2026</p>
-    <p class="etq" data-lang="en"><b>Privacy</b> · Last updated: December 26, 2026</p>
+    <p class="etq" data-lang="es"><b>Privacidad</b> · Última actualización: 28 de diciembre de 2026</p>
+    <p class="etq" data-lang="en"><b>Privacy</b> · Last updated: December 28, 2026</p>
     <h1 data-lang="es">Política de <em>privacidad</em></h1>
     <h1 data-lang="en" lang="en">Privacy <em>policy</em></h1>
     <div class="idiomas" role="group" aria-label="Idioma · Language">
@@ -168,6 +169,13 @@
           tus otros dispositivos y te avisemos cuando gane. Se muestra cuántos seguidores tiene cada uno, nunca
           quiénes; a quien sigues le avisamos que tiene un seguidor nuevo, y en su cuenta ve quiénes lo siguen si son
           de la Liga (con su nombre de rapero): el resto, sólo cuántos.</li>
+          <li><strong>Lo que eliges en la página nueva</strong>, con tu ID de Discord. A quién bloqueas: nadie más lo ve, y a
+          esa persona no se lo decimos. Cómo quieres que te avisemos y quién puede escribirte o retarte. Tu zona horaria, para
+          darte las horas bien y no avisarte de noche. Si buscas dupla, tu nombre de rapero y a qué hora puedes salen en una
+          lista pública hasta 30 días o hasta que te salgas; a quién se lo pediste lo ven sólo ustedes dos. Los temas que
+          compras para la página. Si pagas para salir en las historias, tu nombre o tu tarjeta salen ahí 24 horas. Si tocas
+          «Avísame», qué te interesa, para avisarte cuando abra. Si comentas en un perfil, tu comentario y tu nombre se ven
+          ahí: lo puedes borrar tú, la persona del perfil o la Liga.</li>
           <li><strong>El anti-raid</strong> (sólo en los servidores cuyo dueño lo prendió con /antiraid): cada minuto el
           bot mira cuántos miembros tiene el servidor y lee su registro de auditoría (quién expulsó, baneó, borró o dio un
           rol, y a quién). De eso guarda sólo lo de los últimos minutos, para contar si algo pasa en masa, y no lo
@@ -258,6 +266,8 @@
           no existe.</li>
           <li>Tus redes guardadas se borran si las quitas, y dejan de mostrarse si pasan 120 días sin revisarlas.</li>
           <li>Los votos de las encuestas, las felicitaciones, lo del panel de la campana y las historias que viste se borran a los 30 días.</li>
+          <li>Los comentarios en un perfil se guardan un año. Una dupla o un pedido de dupla, hasta que lo quites o a los 30 días si
+          nadie contesta. A quién bloqueas, tus ajustes y tus temas, hasta que los cambies o pidas borrarlos.</li>
           <li>Los votos de «¿quién gana la liga?» duran lo que dura la liga, y se borran 30 días después de que cierra
           su encuesta.</li>
           <li>Las postulaciones que llegaron por /súmate (cerrada el 13/10/2026) se borran a los 90 días.</li>
@@ -445,6 +455,13 @@
           you see it on your other devices and we can alert you when they win. We show how many followers each
           person has, never who; the person you follow gets an alert that they have a new follower, and in their
           account they see who follows them if they are in the league (by rapper name): everyone else, only how many.</li>
+          <li><strong>What you choose on the new website</strong>, with your Discord ID. Who you block: nobody else sees it, and we
+          don't tell that person. How you want to be alerted and who can write to you or challenge you. Your time zone, to show
+          times right and not alert you at night. If you look for a partner, your rapper name and when you're free show in a
+          public list for up to 30 days or until you leave it; who you asked is seen only by the two of you. The page themes you
+          buy. If you pay to appear in the stories, your name or your card shows there for 24 hours. If you tap “Avísame”, what
+          interests you, to alert you when it opens. If you comment on a profile, your comment and your name show there: you,
+          the person whose profile it is, or the league can delete it.</li>
           <li><strong>The anti-raid</strong> (only in servers whose owner turned it on with /antiraid): every minute the
           bot checks how many members the server has and reads its audit log (who kicked, banned, deleted or gave a role,
           and to whom). It keeps only the last few minutes of it, to tell whether something happens in bulk, and never
@@ -532,6 +549,8 @@
           longer exists.</li>
           <li>Saved socials are deleted when you remove them, and stop being shown after 120 days without review.</li>
           <li>Poll votes, congratulations, the bell's panel and the stories you saw are deleted after 30 days.</li>
+          <li>Comments on a profile are kept for a year. A partner or a partner request, until you remove it or after 30 days if
+          nobody answers. Who you block, your settings and your themes, until you change them or ask us to delete them.</li>
           <li>«Who wins the league?» votes last as long as the league, and are deleted 30 days after its poll closes.</li>
           <li>Applications sent on /súmate (closed on 13/10/2026) are deleted after 90 days.</li>
           <li>What ULAYA couldn't answer on the website is kept for 30 days to improve the Guide: the question and the day,

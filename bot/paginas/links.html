@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-nueva="0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -32,6 +32,7 @@
      OJO: Pages sirve este archivo en /links (y manda /links.html a /links): esa es la dirección que va en las bios.
      OJO: la ropa abre la Tienda en «Ropa UL» con `/freestyle-rap/tienda/ropa` (web/src/tienda3.jsx).
      Abajo, TODAS las redes (Dlx las quiere todas, aunque alguna tenga poca actividad). -->
+<script>try{var H=document.documentElement,m=JSON.parse(localStorage.getItem('lg:nueva')||'null'),d=JSON.parse(localStorage.getItem('lg:dc')||'null');if(!sessionStorage.getItem('lg:nueva-no')&&(H.dataset.nueva==='1'||(m&&d&&String(m.id)===String(d.id)&&Date.now()-m.t<6048e5)))H.classList.add('nv')}catch(e){}</script>
 <style>
 @font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;
   src:url(/inicio/f/archivo-latin-wdth-normal.woff2) format("woff2-variations")}
@@ -137,6 +138,17 @@ h1{font-weight:900;font-stretch:118%;font-size:clamp(20px,3vh,26px);line-height:
 @keyframes entra{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @keyframes deriva{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-2%)}}
 @media (prefers-reduced-motion:reduce){.t,.t img,.redes a{transition:none}}
+
+/* 🆕 con la página nueva puesta (`nv`, 28/12/2026): sus títulos de cartel, la ficha principal como cinta y sin esquinas redondas */
+.nv h1,.nv .t b{font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.005em;word-spacing:.08em}
+.nv h1{font-size:clamp(28px,4.2vh,38px);line-height:.9}
+.nv .cab p{font-size:16px}
+.nv .t b{font-size:clamp(18px,2.7vh,23px);line-height:.95}
+.nv .t span{font-size:clamp(12.5px,1.7vh,14.5px)}
+.nv .prim b{font-size:clamp(32px,5.2vh,46px);line-height:.86}.nv .prim span{font-size:16px}
+.nv .t,.nv .t .gi,.nv .redes a,.nv .vivo{border-radius:0}
+.nv .t{border-color:transparent}.nv .t.hay,.nv .ropa{border-color:var(--magenta)}.nv .ropa{border-color:var(--verde)}
+.nv .prim{border:0;clip-path:polygon(0 2%,1.2% 14%,.2% 27%,1.4% 40%,.3% 54%,1.3% 68%,.2% 82%,1.1% 98%,99% 100%,99.8% 86%,98.7% 72%,99.8% 58%,98.6% 44%,99.7% 30%,98.8% 16%,100% 0)}
 </style>
 </head>
 <body>

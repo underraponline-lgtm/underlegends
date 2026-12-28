@@ -1066,6 +1066,15 @@ def main():
     for n, t in (('carga.js', js), ('carga.css', css)):
         if os.path.isdir(os.path.join(PAG, 'nueva')):
             io.open(os.path.join(PAG, 'nueva', n), 'w', encoding='utf-8', newline='\n').write(t)
+    # 📄 Privacidad, Términos y los enlaces de la bio se visten como la página nueva (`.nv`): a quien ya la tiene, o a todos
+    for n in ('privacidad.html', 'terminos.html', 'links.html'):
+        r = os.path.join(PAG, n)
+        with open(r, 'rb') as f:
+            antes = f.read()
+        va = re.sub(rb'data-nueva="[01]"', b'data-nueva="%d"' % int(NUEVA_PARA_TODOS), antes, count=1)
+        if va != antes:
+            with open(r, 'wb') as f:
+                f.write(va)
     # 🧩 las fuentes de las cartas armables (`comun/armable.py`): la MISMA `comun/fonts/embed.css` que usan los
     # generadores, servida una vez en `/cartas/fuentes.css` para que el Inventario dibuje la carta con sus letras
     fu = os.path.join(PAG, 'cartas', 'fuentes.css')

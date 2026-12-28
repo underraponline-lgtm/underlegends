@@ -113,3 +113,39 @@ body[data-idioma="en"] [data-lang="es"]{display:none}
 .pie{border-top:2px solid var(--linea);margin-top:8px;padding:22px 16px 40px;color:var(--gris);
   font:700 .76rem/1.6 "Space Mono",monospace;letter-spacing:.04em;text-transform:uppercase;text-align:center}
 .pie a{color:var(--tinta)}
+
+/* ── 🆕 CON LA PÁGINA NUEVA PUESTA (`nv`, 28/12/2026) ─────────────────
+   El mismo texto con el aspecto de la página nueva: la barra negra, el título de cartel, el blanco de los cuerpos y nada de
+   letra de máquina ni de menos de 16 px. La clase la pone el script de cada archivo, con la misma marca que usa `cual()` de
+   web/montar.py; cuando la nueva abre para todos, `montar.py` escribe `data-nueva="1"` y entra siempre. */
+html.nv,html.nv.noche{--fondo:#F6F6F6;--tinta:#0B0B0C;--linea:#0B0B0C;--suave:#DEDEDA;--gris:#5A5A5F;--caja:#FFFFFF;--magenta-tx:#C60D61;color-scheme:light}
+.nv body{font-size:18px;line-height:1.6}
+.nv body::before{display:none}
+.nv .barra{background:#030304;border:0;padding:0 clamp(18px,3vw,40px);min-height:72px}
+.nv .marca{color:#F6F6F6}.nv .marca img{content:url(ul-blanco.png);width:56px;height:auto;border-radius:0}
+.nv .marca span{font-size:17px;font-stretch:118%;text-transform:none;font-size:0;gap:2px}
+.nv .marca span::before{content:"Under Legends";font-size:17px;line-height:1.1}
+.nv .marca small{font:500 16px/1.1 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:#F6F6F6}
+.nv .volver{font:800 17px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;background:none;border:0;border-bottom:3px solid var(--verde);color:#F6F6F6;padding:14px 0 5px}
+.nv .volver:hover{background:none;color:#FF4D97}
+.nv .hoja{max-width:1360px;padding:0 clamp(18px,3vw,40px) 72px}
+.nv .cab{background:#0B0B0D;color:#F6F6F6;margin:0 calc(50% - 50vw) 48px;padding:56px max(clamp(18px,3vw,40px),calc(50vw - 680px + clamp(18px,3vw,40px)));gap:18px}
+.nv h1{font-size:clamp(60px,9vw,128px);line-height:.84;font-stretch:62%;letter-spacing:-.005em;word-spacing:.08em}
+.nv h1 em{color:#FF4D97}
+.nv .etq{order:2;font:500 18px/1.4 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:#D9D9D4}
+.nv .etq b{background:none;padding:0;margin:0;color:#F6F6F6;font-weight:800}
+.nv .idiomas{order:3;border:0;gap:6px}
+.nv .idiomas button,.nv .idiomas button+button{border:0;font:800 17px/1 Archivo,sans-serif;letter-spacing:0;text-transform:none;background:#23232B;color:#F6F6F6;min-height:48px;padding:0 20px}
+.nv .idiomas button[aria-pressed=true]{background:#F6F6F6;color:#0B0B0C}
+.nv .importa{border:0;border-radius:0;background:#FFD84D;padding:26px 28px}
+.nv .importa h2,.nv .sec h2{font-stretch:62%;letter-spacing:-.005em;word-spacing:.06em;line-height:.95}
+.nv .importa h2{font-size:40px}.nv .sec h2{font-size:clamp(34px,4vw,46px)}
+.nv .sec{border-top-width:3px;padding-top:20px}
+.nv .sec h2 .n{font:inherit;color:var(--magenta-tx)}
+.nv code{font:700 .95em Archivo,sans-serif;border:0;background:#E6E6E2}
+.nv .indice{border:0;background:#FFFFFF;border-radius:0}
+.nv .indice p{letter-spacing:0;text-transform:none}
+.nv .indice a,.nv .indice .otra,.nv .indice .etq{font-size:17px;color:var(--tinta)}.nv .indice li::before{font:800 16px/1 Archivo,sans-serif}
+.nv .pie{background:#030304;border:0;margin:0;padding:34px 18px 48px;font:500 17px/1.6 Archivo,sans-serif;letter-spacing:0;text-transform:none;color:#D9D9D4}
+.nv .pie a{color:#F6F6F6}
+@media(max-width:480px){.nv .marca small{display:block}.nv .cab{padding-block:36px;margin-bottom:32px}.nv .importa{padding:22px 18px}}
