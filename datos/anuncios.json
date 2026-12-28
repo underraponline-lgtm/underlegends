@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-28T06:27:06+00:00",
+ "cuando": "2026-12-28T07:56:29+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -7980,6 +7980,37 @@
    "nombre": "COMPE 1V1 CON FILTROS",
    "servidor": "DW",
    "canal": "「🗓️」EVENTOS",
+   "msg_id": "1587002505189924938",
+   "cuando": "2026-12-28T07:01:22",
+   "canal_id": "1394905727729930241",
+   "guild_id": "1300152346189496330",
+   "organizador": "",
+   "orgs": [
+    {
+     "n": "Makma",
+     "id": "897942226955563068"
+    }
+   ],
+   "autor_h": "9dbbad01fab207c3",
+   "cupos_texto": "8-12-16",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "",
+   "modalidad": "1v1 Con filtros",
+   "horario": "EN LO QUE LLENEMOS 8 CUPOS",
+   "fecha": "",
+   "premios": "PUNTOS AL ASCENSO",
+   "staff": {},
+   "autor": "Makma",
+   "staff_cuentas": {},
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-28T06:28:59"
+  },
+  {
+   "nombre": "COMPE 1V1 CON FILTROS",
+   "servidor": "DW",
+   "canal": "「🗓️」EVENTOS",
    "msg_id": "1582146592281075925",
    "cuando": "2026-12-14T21:25:42",
    "canal_id": "1394905727729930241",
@@ -8003,7 +8034,9 @@
    "staff": {},
    "autor": "Makma",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-28T06:28:59"
   },
   {
    "nombre": "COMPE PANDILLAS",
@@ -8032,7 +8065,9 @@
    "staff": {},
    "autor": "Makma",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-28T06:28:59"
   },
   {
    "nombre": "COMPE 1V1",
@@ -8061,7 +8096,9 @@
    "staff": {},
    "autor": "Makma",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-28T06:28:59"
   },
   {
    "nombre": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS VOL 2",
@@ -8090,7 +8127,9 @@
    "staff": {},
    "autor": "Makma",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-28T06:28:59"
   },
   {
    "nombre": "DANGER WORLD CUP",
@@ -8114,7 +8153,9 @@
    "staff": {},
    "autor": "DANGER WORLD",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-28T06:28:59"
   },
   {
    "nombre": "VENEZUELA CAMPEON DEL MUNDIAL DE COMIDAS",
@@ -8151,7 +8192,9 @@
    "staff": {},
    "autor": "Makma",
    "staff_cuentas": {},
-   "categoria_id": "1300152346537496623"
+   "categoria_id": "1300152346537496623",
+   "inscripciones": "abiertas",
+   "inscripciones_cuando": "2026-12-28T06:28:59"
   },
   {
    "nombre": "𓆩⚡𓆪 WORLD OF FREE",
@@ -9500,6 +9543,97 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "1512148565890306153",
+   "msg_id": "1587008031982485586",
+   "cuando": "2026-12-28T07:23:20"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "1237192883535216715",
+   "msg_id": "1587007285757083832",
+   "cuando": "2026-12-28T07:20:22"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "1055474244089286706",
+   "msg_id": "1587002622202609688",
+   "cuando": "2026-12-28T07:01:50"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "483070865081237505",
+   "msg_id": "1587002215405453345",
+   "cuando": "2026-12-28T07:00:13"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "688909529810862115",
+   "msg_id": "1587002159722139749",
+   "cuando": "2026-12-28T06:59:59"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "558872103554646017",
+   "msg_id": "1587002090339836057",
+   "cuando": "2026-12-28T06:59:43"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "1194813613786026136",
+   "msg_id": "1587001937239343226",
+   "cuando": "2026-12-28T06:59:06"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "613552853302378527",
+   "msg_id": "1586999489938333788",
+   "cuando": "2026-12-28T06:49:23"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "1531514653593567424",
+   "msg_id": "1586998870620110951",
+   "cuando": "2026-12-28T06:46:55"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "897942226955563068",
+   "msg_id": "1586994947591118899",
+   "cuando": "2026-12-28T06:31:20"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "692881329573986317",
+   "msg_id": "1586994582237745202",
+   "cuando": "2026-12-28T06:29:53"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "1531514653593567424",
+   "msg_id": "1586994450075357346",
+   "cuando": "2026-12-28T06:29:21"
+  },
+  {
+   "servidor": "DW",
+   "canal": "「📜」INSCRIPCIONES",
+   "discord_id": "897942226955563068",
+   "msg_id": "1586994414780420210",
+   "cuando": "2026-12-28T06:29:13"
+  },
   {
    "servidor": "FFA",
    "canal": "✦📝—inscripciones",
@@ -37408,97 +37542,6 @@
    "discord_id": "1569867011453091840",
    "msg_id": "1570947023786737696",
    "cuando": "2026-11-13T23:42:37"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1150044918216130636",
-   "msg_id": "1570947019185590375",
-   "cuando": "2026-11-13T23:42:36"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1512148565890306153",
-   "msg_id": "1570945073439449221",
-   "cuando": "2026-11-13T23:34:52"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "721593404726968451",
-   "msg_id": "1570943676228571247",
-   "cuando": "2026-11-13T23:29:19"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "659687894587277322",
-   "msg_id": "1570943400012939416",
-   "cuando": "2026-11-13T23:28:13"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "950011515434573824",
-   "msg_id": "1570943054502694913",
-   "cuando": "2026-11-13T23:26:50"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "482967199917670452",
-   "msg_id": "1570940635962417174",
-   "cuando": "2026-11-13T23:17:14"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1273832143918731275",
-   "msg_id": "1570937639367082026",
-   "cuando": "2026-11-13T23:05:19"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "639232575461654538",
-   "msg_id": "1570937554755125383",
-   "cuando": "2026-11-13T23:04:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1273832143918731275",
-   "msg_id": "1570937376778358856",
-   "cuando": "2026-11-13T23:04:17"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1517014246087589923",
-   "msg_id": "1570933123271893103",
-   "cuando": "2026-11-13T22:47:23"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1570931407050768535",
-   "cuando": "2026-11-13T22:40:33"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1194813613786026136",
-   "msg_id": "1570930258301948015",
-   "cuando": "2026-11-13T22:36:00"
-  },
-  {
-   "servidor": "SR",
-   "canal": "[📝]inscripciones",
-   "discord_id": "345317656288559125",
-   "msg_id": "1570929864247353347",
-   "cuando": "2026-11-13T22:34:26"
   }
  ]
 }
