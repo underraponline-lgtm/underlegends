@@ -120,6 +120,12 @@ if (!DatabaseSync) {
   ok(yo(5, 'rico', { accion: 'crear', nombre: 'Ricos', sigla: 'RC' }).saldo === 4000, 'el precio sale del Dashboard');
   estado.ajustes = {};
 
+  // 🔒 a quien te bloqueó no lo invitas; cuando te quita el bloqueo, sí (la tabla es la de bot/gustos.js)
+  db.exec('CREATE TABLE IF NOT EXISTS bloqueo (quien TEXT NOT NULL, k TEXT NOT NULL, n TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (quien, k)) WITHOUT ROWID');
+  { const antes = o.quienesDeClave; o.quienesDeClave = (k) => (k === 'fabi' ? ['7000002002'] : []);
+    db.exec("INSERT INTO bloqueo VALUES ('7000002002', 'dora', 'Dora', 1)");
+    ok(yo(1, 'dora', { accion: 'invitar', a: 'fabi' }).error === 'no_recibe', 'a quien te bloqueó no lo invitas');
+    db.exec('DELETE FROM bloqueo'); o.quienesDeClave = antes; }
   ok(yo(1, 'dora', { accion: 'invitar', a: 'fabi' }).ok && bandeja.some((b) => b.quien === '7000002002' && /Los del Barrio/.test(b.titulo)),
     'invitar: le llega a la campana si se sabe su cuenta');
   ok(yo(6, 'fabi', { accion: 'responder', crew: 'Los del Barrio', si: true }).ok, 'aceptar la invitación: entra');
