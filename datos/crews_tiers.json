@@ -182,6 +182,15 @@
    0,
    0
   ],
+  "cj": [
+   0,
+   0,
+   0,
+   0,
+   4400,
+   0,
+   0
+  ],
   "colesco": [
    0,
    0,
@@ -272,7 +281,7 @@
    0,
    0
   ],
-  "dranles": [
+  "dranbles": [
    0,
    0,
    0,
@@ -1010,15 +1019,6 @@
    0,
    0
   ],
-  "tuntun": [
-   0,
-   0,
-   0,
-   0,
-   4400,
-   0,
-   0
-  ],
   "under": [
    0,
    0,
@@ -1609,6 +1609,7 @@
   "btrx": 4950,
   "cesardzz": 1250,
   "chop": 1875,
+  "cj": 4400,
   "colesco": 7406,
   "colesito": 4400,
   "coyo": 3750,
@@ -1619,7 +1620,7 @@
   "dios": 2250,
   "dominick": 13150,
   "drakm": 9669,
-  "dranles": 4400,
+  "dranbles": 4400,
   "drexx": 4950,
   "eclipsito": 4950,
   "eidp": 23125,
@@ -1701,7 +1702,6 @@
   "thaixnova": 1250,
   "tmaxturbopn": 3938,
   "tormenta": 2500,
-  "tuntun": 4400,
   "under": 3938,
   "valen": 5000,
   "vandu": 1250,

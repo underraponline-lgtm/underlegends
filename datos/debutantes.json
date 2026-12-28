@@ -1266,6 +1266,17 @@
    "vence": "2026-12-09T19:48:36+00:00",
    "vencido": true
   },
+  "DRANBLES": {
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-26T01:51:44+00:00",
+   "did": "",
+   "evento": "SNAKE NAVIRAP",
+   "n": 842,
+   "sv": "SR",
+   "vence": "2027-01-02T01:51:44+00:00",
+   "vencido": false
+  },
   "DSM": {
    "con": null,
    "cumplido": "",
@@ -6060,19 +6071,6 @@
    "vence": "2027-01-02T19:09:52+00:00",
    "vencido": false
   },
-  "dranles": {
-   "avisado": "2026-12-25",
-   "chat": "2026-12-25",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-26T01:51:44+00:00",
-   "did": "",
-   "evento": "SNAKE NAVIRAP",
-   "n": 842,
-   "sv": "SR",
-   "vence": "2027-01-02T01:51:44+00:00",
-   "vencido": false
-  },
   "edilp": {
    "avisado": "2026-11-30",
    "chat": "2026-11-30",
@@ -6771,18 +6769,6 @@
    "sv": "CH",
    "vence": "2026-11-27T02:47:21+00:00",
    "vencido": true
-  },
-  "tuntun:": {
-   "avisado": "2026-12-26",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-26T01:51:44+00:00",
-   "did": "",
-   "evento": "SNAKE NAVIRAP",
-   "n": 842,
-   "sv": "SR",
-   "vence": "2027-01-02T01:51:44+00:00",
-   "vencido": false
   },
   "viper": {
    "con": null,

@@ -450,6 +450,7 @@
   "kaotiko": "kaotiko 92",
   "bufon": "linkel",
   "asuann": "Assuan",
+  "dranbles": "DarnBless",
   "zetryco": "Zetryko",
   "martynez": "MaYeuTyK",
   "basty": "BastyRetro",
@@ -2379,6 +2380,10 @@
   [
    "Asuann",
    "Assuan"
+  ],
+  [
+   "DRANBLES",
+   "DarnBless"
   ],
   [
    "Zetryco",

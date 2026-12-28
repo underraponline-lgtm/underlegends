@@ -77374,7 +77374,7 @@
        "Keider"
       ],
       "Abyssus, Lizeninn, Snow, Marcos, DarnBless",
-      "triple (6 bandas, pasan 5); también pasa: Mito🇦🇷 / snow🇨🇴 / marcos🇪🇸 / DarnBless 🇨🇴"
+      "triple (6 bandas, pasan 5); también pasa: Mito🇦🇷 / Snow🇨🇴 / marcos🇪🇸 / DarnBless 🇨🇴"
      ],
      [
       [
@@ -90386,13 +90386,13 @@
        "Tamin"
       ],
       "Juanpa, MCO",
-      "triple (3 bandas, pasan 2); también pasa: MCO 🇦🇷; Drafteado: Juanpa 🇨🇴"
+      "triple (3 bandas, pasan 2); también pasa: MCO 🇦🇷; Drafteado: Juanpa"
      ],
      [
       [
        "Masino",
        "Prosu",
-       "tuntun:"
+       "CJ"
       ],
       "Masino, Prosu",
       "triple (3 bandas, pasan 2); también pasa: Prosu"
@@ -90401,7 +90401,7 @@
       [
        "Lord Viruzz",
        "Colesito",
-       "dranles"
+       "DRANBLES"
       ],
       "Lord Viruzz, Colesito",
       "triple (3 bandas, pasan 2); también pasa: colesito🇨🇴"
@@ -90476,8 +90476,18 @@
     2500
    ],
    [
+    "CJ",
+    "Cuartos",
+    2000
+   ],
+   [
     "Colesito",
     "Subcampeón",
+    2000
+   ],
+   [
+    "DRANBLES",
+    "Cuartos",
     2000
    ],
    [
@@ -90504,20 +90514,10 @@
     "Tamin",
     "Cuartos",
     2000
-   ],
-   [
-    "dranles",
-    "Cuartos",
-    2000
-   ],
-   [
-    "tuntun:",
-    "Cuartos",
-    2000
    ]
   ],
   "ver": {
-   "min": 190,
+   "min": 2798,
    "v": 1
   }
  },

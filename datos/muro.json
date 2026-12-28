@@ -28,19 +28,19 @@
 "temporada"
 ]
 },
+"erian": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "panchok": {
 "rg": "S",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"erian": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -65,6 +65,15 @@
 },
 "snow": {
 "rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"lizeninn": {
+"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -107,7 +116,7 @@
 "temporada"
 ]
 },
-"lizeninn": {
+"vandu": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -125,17 +134,16 @@
 "temporada"
 ]
 },
-"vandu": {
-"rg": "C",
+"carlosss": {
+"rg": "S",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
 },
-"carlosss": {
-"rg": "S",
+"dios": {
+"rg": "B",
 "c": [
 "competitivo",
 "servidor",
@@ -151,15 +159,16 @@
 "temporada"
 ]
 },
-"dios": {
-"rg": "B",
+"miniboy": {
+"rg": "C",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
 },
-"miniboy": {
+"soulb": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -186,11 +195,10 @@
 "temporada"
 ]
 },
-"soulb": {
-"rg": "C",
+"abyssus": {
+"rg": "A",
 "c": [
 "competitivo",
-"pais",
 "servidor",
 "temporada"
 ]
@@ -222,32 +230,6 @@
 "temporada"
 ]
 },
-"abyssus": {
-"rg": "A",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"molusco": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"bloody": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "sinlimites": {
 "rg": "D",
 "c": [
@@ -266,10 +248,11 @@
 "temporada"
 ]
 },
-"mayeutyk": {
+"molusco": {
 "rg": "C",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -278,8 +261,51 @@
 "rg": "B",
 "c": []
 },
+"bloody": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"mayeutyk": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"okam": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"adriagner": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "walker": {
 "rg": "S",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"dominick": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -296,15 +322,6 @@
 "temporada"
 ]
 },
-"okam": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "zignos": {
 "rg": "C",
 "c": [
@@ -313,10 +330,11 @@
 "temporada"
 ]
 },
-"adriagner": {
+"guess": {
 "rg": "C",
 "c": [
 "competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -342,7 +360,7 @@
 "temporada"
 ]
 },
-"dominick": {
+"caliz": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -351,7 +369,7 @@
 "temporada"
 ]
 },
-"guess": {
+"velatz": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -368,6 +386,19 @@
 "servidor",
 "temporada"
 ]
+},
+"vilca": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"chop": {
+"rg": "C",
+"c": []
 },
 "mats": {
 "rg": "A",
@@ -396,50 +427,6 @@
 "temporada"
 ]
 },
-"caliz": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"velatz": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"vilca": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"mathhias": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"chop": {
-"rg": "C",
-"c": []
-},
-"zafeyn": {
-"rg": "A",
-"c": []
-},
 "dynoco": {
 "rg": "B",
 "c": [
@@ -458,9 +445,43 @@
 "temporada"
 ]
 },
+"mathhias": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "xclusivo": {
 "rg": "C",
 "c": []
+},
+"zafeyn": {
+"rg": "A",
+"c": []
+},
+"drexx": {
+"rg": "C",
+"c": []
+},
+"eidp": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"tenor": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "valen": {
 "rg": "C",
@@ -475,10 +496,6 @@
 "rg": "A",
 "c": []
 },
-"drexx": {
-"rg": "C",
-"c": []
-},
 "keider": {
 "rg": "C",
 "c": [
@@ -488,13 +505,9 @@
 "temporada"
 ]
 },
-"eidp": {
+"bna": {
 "rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
+"c": []
 },
 "player": {
 "rg": "C",
@@ -506,15 +519,6 @@
 ]
 },
 "andres": {
-"rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"tenor": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -558,6 +562,10 @@
 "rg": "B",
 "c": []
 },
+"cj": {
+"rg": "",
+"c": []
+},
 "lordviruzz": {
 "rg": "D",
 "c": [
@@ -567,9 +575,23 @@
 "temporada"
 ]
 },
-"bna": {
-"rg": "C",
-"c": []
+"dyzz": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"julda": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "prosu": {
 "rg": "A",
@@ -617,17 +639,8 @@
 "rg": "",
 "c": []
 },
-"dyzz": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"julda": {
-"rg": "D",
+"darnbless": {
+"rg": "E",
 "c": [
 "competitivo",
 "pais",
@@ -647,6 +660,15 @@
 "monet": {
 "rg": "D",
 "c": []
+},
+"mcnadie": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "assuan": {
 "rg": "C",
@@ -670,7 +692,11 @@
 "temporada"
 ]
 },
-"darnbless": {
+"paria": {
+"rg": "D",
+"c": []
+},
+"teito": {
 "rg": "E",
 "c": [
 "competitivo",
@@ -679,12 +705,12 @@
 "temporada"
 ]
 },
-"paria": {
-"rg": "D",
-"c": []
-},
 "deuxs": {
 "rg": "C",
+"c": []
+},
+"1200": {
+"rg": "E",
 "c": []
 },
 "lilnano": {
@@ -703,44 +729,6 @@
 "servidor",
 "temporada"
 ]
-},
-"mcnadie": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"mtz": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"lvel": {
-"rg": "E",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"teito": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"1200": {
-"rg": "E",
-"c": []
 },
 "cinexfilo": {
 "rg": "D",
@@ -772,6 +760,14 @@
 "rg": "D",
 "c": []
 },
+"mtz": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "richard": {
 "rg": "D",
 "c": [
@@ -782,6 +778,22 @@
 },
 "mcarepa": {
 "rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"lvel": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"gus": {
+"rg": "D",
 "c": [
 "competitivo",
 "servidor",
@@ -801,72 +813,11 @@
 "rg": "C",
 "c": []
 },
-"sosaatr": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"crk": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"gus": {
-"rg": "D",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"trelok": {
-"rg": "B",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"kyss": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"romeo": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "jeixder": {
 "rg": "D",
 "c": []
 },
 "fin": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"xervoe": {
 "rg": "",
 "c": [
 "competitivo",
@@ -910,6 +861,32 @@
 "temporada"
 ]
 },
+"sosaatr": {
+"rg": "D",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
+"crk": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"trelok": {
+"rg": "B",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "emizor": {
 "rg": "D",
 "c": []
@@ -918,7 +895,25 @@
 "rg": "",
 "c": []
 },
-"kuni": {
+"kyss": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"romeo": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"xervoe": {
 "rg": "",
 "c": [
 "competitivo",
@@ -927,23 +922,7 @@
 "temporada"
 ]
 },
-"mrkude": {
-"rg": "",
-"c": []
-},
 "number": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"martoar": {
-"rg": "E",
-"c": []
-},
-"andy": {
 "rg": "",
 "c": [
 "competitivo",
@@ -968,11 +947,44 @@
 "temporada"
 ]
 },
+"kuni": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"mrkude": {
+"rg": "",
+"c": []
+},
+"martoar": {
+"rg": "E",
+"c": []
+},
+"andy": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "benjixo": {
 "rg": "C",
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"artezzy": {
+"rg": "",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -990,22 +1002,6 @@
 "temporada"
 ]
 },
-"sosa": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"artezzy": {
-"rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "eze": {
 "rg": "C",
 "c": [
@@ -1018,6 +1014,14 @@
 "oriuz": {
 "rg": "D",
 "c": []
+},
+"sosa": {
+"rg": "",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
 },
 "krish": {
 "rg": "E",
@@ -1037,14 +1041,6 @@
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"evangeline": {
-"rg": "E",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
@@ -1097,6 +1093,14 @@
 "temporada"
 ]
 },
+"evangeline": {
+"rg": "E",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "efimero": {
 "rg": "E",
 "c": []
@@ -1115,10 +1119,6 @@
 ]
 },
 "giansito": {
-"rg": "",
-"c": []
-},
-"cj": {
 "rg": "",
 "c": []
 },
@@ -1144,14 +1144,6 @@
 },
 "ardean": {
 "rg": "",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"soneto": {
-"rg": "E",
 "c": [
 "competitivo",
 "servidor",
@@ -1212,6 +1204,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"soneto": {
+"rg": "E",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -8936,13 +8936,13 @@
 "makmah",
 "oasis",
 "mco",
-"panchok",
 "erian",
+"panchok",
 "pichulamc",
 "praiseriza",
 "snow",
-"og",
-"over"
+"lizeninn",
+"og"
 ],
 "competitivo": [
 "over",
@@ -9126,7 +9126,7 @@
 "pomberito": 1,
 "andy": 0,
 "emilioalva": 0,
-"cj": 4,
+"cj": 0,
 "lewito": 0,
 "chase": 4,
 "zeta": 0,

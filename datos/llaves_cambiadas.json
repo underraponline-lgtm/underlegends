@@ -231,6 +231,45 @@
    "nombre": "HUEVOVERSE YUPILAND 2",
    "pend": false,
    "sv": "WOF"
+  },
+  "842": {
+   "cambios": [
+    {
+     "bat": [],
+     "edit": "2026-12-28T00:29:44Z",
+     "gana": [
+      [
+       "CJ",
+       2000
+      ],
+      [
+       "DRANBLES",
+       2000
+      ]
+     ],
+     "huella": "4e4c0b8ab4fe",
+     "otro_mensaje": false,
+     "pierde": [
+      [
+       "dranles",
+       -2000
+      ],
+      [
+       "tuntun:",
+       -2000
+      ]
+     ],
+     "pub": "2026-12-26T01:51:44Z",
+     "t": "2026-12-28T00:55:32Z"
+    }
+   ],
+   "fecha": "25/12",
+   "link": "https://discord.com/channels/492346406976356374/863208023857823785/1586199807964483646",
+   "msg": "1586910443639935038",
+   "msg_t": "2026-12-28T00:55:32Z",
+   "nombre": "SNAKE NAVIRAP",
+   "pend": false,
+   "sv": "SR"
   }
  }
 }
