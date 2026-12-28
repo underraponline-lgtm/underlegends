@@ -9,6 +9,8 @@
 import { useEffect, useState } from 'react';
 import { ponerMod, prendidosMods, rolMods, tieneMods, useHistorialMods, useModsEstado, useQuienMod } from '../mods.js';
 import { herramientasDe, useBotonMods, useDeLiga } from '../mods_herramientas.jsx';
+import { pedirRoles } from '../panelsocio.js';
+import { useRoles } from '../roles.js';
 import { usarCss } from '../css.js';
 import { Ventana } from './ventana.jsx';
 import CSS from './moderar.css?inline';
@@ -37,14 +39,30 @@ function abrirHoy(partes, que) {
 
 const VISTAS = [['', 'Tú'], ['usuario', 'Un usuario'], ['sincuenta', 'Sin cuenta']];
 
+/** ¿Tiene algo que ver con ESTE servidor? `useQuienMod()` sólo sabe si es de alguno: el representante de uno no ve el lápiz en los demás */
+function useDeEste(dc, sv) {
+  const [r, setR] = useState({});
+  useEffect(() => {
+    if (!dc || !sv) return undefined;
+    let vivo = true;
+    pedirRoles().then((x) => { if (vivo) setR((x && x.roles) || {}); });
+    return () => { vivo = false; };
+  }, [dc && dc.id, sv]); // eslint-disable-line react-hooks/exhaustive-deps
+  return !!sv && !!r[sv];
+}
+
 export default function Moderar({ ruta, ir, dentro }) {
   usarCss('n-moderar', CSS);
   const [ab, setAb] = useState(false);
   const [dc, setDc] = useState(cuentaReal);
   useEffect(() => { const f = () => setDc(cuentaReal()); W.addEventListener('lg:cuenta', f); return () => W.removeEventListener('lg:cuenta', f); }, []);
   const partes = comoHoy(ruta), donde = partes.join('/');
-  const Q = useQuienMod(dc, (dc && dc.clave) || '', partes[0] === 'sv' ? partes[1] : '');
+  const sv = partes[0] === 'sv' ? partes[1] : '', Q0 = useQuienMod(dc, (dc && dc.clave) || '', sv), deEste = useDeEste(dc, sv);
+  const Q = Q0.socio && !deEste ? Object.assign({}, Q0, { socio: false }) : Q0;
   const deLiga = useDeLiga(dc);
+  // el asistente entra al Dashboard y a Mods, pero corregir es de Moderador para arriba (`LIGA_STAFF` y `PERMISOS`, en el Worker)
+  const suyos = ((useRoles() || {})[(dc && dc.clave) || ''] || []).map((x) => x[0]);
+  const asis = !Q.admin && suyos.includes('asistente') && !suyos.includes('moderador');
   const M = useModsEstado(), H = useHistorialMods(), visible = useBotonMods();
   useEffect(() => { setAb(false); }, [donde]);
   if (!dc || !tieneMods(Q) || !visible) return null;
@@ -61,7 +79,7 @@ export default function Moderar({ ruta, ir, dentro }) {
   const va = (r) => { cierra(); ir(r); };
   const casas = [
     Q.mod ? ['dashboard', 'Dashboard', 'Lo que espera respuesta'] : null,
-    ['mods', 'Mods', 'Todo lo que se puede corregir'],
+    ['mods', 'Mods', asis ? 'Lo que puedes hacer con tu rol' : 'Todo lo que se puede corregir'],
     ult ? ['mods/registro', 'Lo último que hiciste', ult.que] : null,
   ].filter(Boolean);
   const fila = (k, t, d, fn, marca) => (
@@ -73,11 +91,11 @@ export default function Moderar({ ruta, ir, dentro }) {
         aria-label={'Moderar esta página' + (xs.length ? ', ' + xs.length + (xs.length === 1 ? ' cosa' : ' cosas') : '') + (on ? '. Hay algo prendido' : '')} onClick={() => setAb(true)}>
         <Lapiz />{xs.length ? <i aria-hidden="true">{xs.length}</i> : null}
       </button>
-      <Ventana abierta={ab} alCerrar={cierra} k="m" className="mdz-v" titulo="Moderar" v={<span className="mdz-d"><Lapiz /><b>{rolMods(Q)}</b></span>}
+      <Ventana abierta={ab} alCerrar={cierra} k="m" className="mdz-v" titulo="Moderar" v={<span className="mdz-d"><Lapiz /><b>{asis ? 'Asistente' : rolMods(Q)}</b></span>}
         p={on ? <button type="button" className="bt n k2" onClick={() => ponerMod(null)}>Apagar todo</button> : null}>
         <h3>En esta página</h3>
         {xs.length ? <ul className="mdz-l">{xs.map((x) => fila(x.t, x.t, x.d, () => usar(x), aca(x) ? !!M.prueba : undefined))}</ul>
-          : <p>Aquí no hay nada para corregir. En las llaves, las ligas, los perfiles y Publicaciones sí.</p>}
+          : <p>{asis ? 'Aquí corrige un moderador. Lo tuyo está en el Dashboard y en Mods.' : 'Aquí no hay nada para corregir. En las llaves, las ligas, los perfiles y Publicaciones sí.'}</p>}
         {Q.admin ? (
           <><h3>Ver la página como</h3>
             <div className="mdz-t" role="group" aria-label="Ver la página como">{VISTAS.map(([v, t]) => <button key={v} type="button" aria-pressed={vista === v} onClick={() => ponerMod('vista', v)}>{t}</button>)}</div></>
