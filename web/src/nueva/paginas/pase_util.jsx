@@ -18,7 +18,7 @@ export const W = typeof window !== 'undefined' ? window : {};
 export const xp = (n) => num(Math.max(0, Math.round(Number(n) || 0)));
 
 // las palabras de hoy, en las de la página nueva: «tarjeta» y las rarezas con su nombre de ahora
-const CAMBIOS = [[/\bcartas\b/g, 'tarjetas'], [/\bcarta\b/g, 'tarjeta'], [/\bCarta\b/g, 'Tarjeta'], [/Dragón Drop/g, 'Drop']]
+const CAMBIOS = [[/\bcartas\b/g, 'tarjetas'], [/\bcarta\b/g, 'tarjeta'], [/\bCarta\b/g, 'Tarjeta'], [/Dragón Drop/g, 'Drop'], [/usando el bot o jugando un evento/g, 'usando el bot o compitiendo'], [/jugando un evento/g, 'compitiendo'], [/mientras se juegan/g, 'mientras van en vivo']]
   .concat(RZ.map((r, i) => [new RegExp(r[0], 'g'), RAREZAS[i]]).reverse());
 export const enNuevo = (s) => CAMBIOS.reduce((t, c) => t.replace(c[0], c[1]), String(s || ''));
 /** Lo que da un nivel, en una frase. `prem`: de la fila Premium */

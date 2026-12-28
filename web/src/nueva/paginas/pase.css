@@ -135,3 +135,46 @@
 .pz-sc{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}.pz-sc li{flex:none;width:58%}
 .pz-dh h1{font-size:76px}
 }
+/* ── el Pase de la maqueta (pase_maq.css), y lo que la página real le agrega ── */
+.pz{background:#030304;color:#f6f6f6}
+.pz :is(ol,ul){list-style:none;margin:0;padding:0}
+.pz :is(h1,h2,h3,h4,p,figure){margin:0}
+.pz .nv-escudo{border:0;box-shadow:none}
+.pz .ps-sc .nv-tj{display:block;width:100%}
+.pz .pz-vb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.pz .pz-ty{margin-top:18px;display:grid;gap:12px}
+.pz .pz-cl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}.pz .pz-cl span{flex:1 0 100%}
+.pz .pz-cl button{width:44px;height:44px;border:3px solid #111}.pz .pz-cl [aria-pressed=true]{outline:4px solid #111;outline-offset:2px}
+.pz .pz-sg{display:flex;align-items:center;gap:12px}
+.pz .mk{position:relative;display:block;width:fit-content;max-width:100%;line-height:0}
+.pz .mk-img{display:block}
+.pz .mk-cu{position:absolute;inset:0;pointer-events:none}
+.pz .mk .mk-cu > .mk-cad{z-index:0}
+.pz .mk:not(.mini){margin-inline:.6em}
+.pz .mk .mk-cad{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.pz .mk-defs{position:absolute;width:0;height:0;overflow:hidden}
+.pz .mk .mk-p{position:absolute;overflow:visible;pointer-events:none}
+.pz .mk .mk-bri{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:contain;
+  -webkit-mask-image:linear-gradient(110deg,transparent 0 44%,#000 44% 50%,transparent 50% 100%);
+          mask-image:linear-gradient(110deg,transparent 0 44%,#000 44% 50%,transparent 50% 100%);
+  -webkit-mask-size:320% 100%;mask-size:320% 100%;animation:mk-barre 5.5s cubic-bezier(.5,0,.3,1) infinite}
+.pz .mk .mk-des{width:1.4em;height:1.4em;opacity:0;animation:mk-brilla 2.4s ease-in-out infinite;z-index:4}
+@media (prefers-reduced-motion: reduce){.pz .mk .mk-bri,.pz .mk .mk-des{animation:none !important}.pz .mk .mk-des{opacity:.9}}
+.pz .mk .mk-cor{width:5.2em;left:50%;transform:translateX(-50%);bottom:calc(100% + .25em);z-index:3}
+.pz .mk .mk-gal{width:3.4em;left:50%;transform:translateX(-50%);bottom:calc(100% + 1.5em)}
+.pz .mk .mk-hom{width:2.9em;top:-3%}
+.pz .mk.chica .mk-cor{width:5em;bottom:calc(100% - 1em)}
+.pz .mk.chica .mk-gal{bottom:calc(100% + .3em)}
+.pz .mk .mk-esq{position:absolute;width:2em;height:2em;border:0 solid var(--mk-c)}
+.pz .mk .mk-esq.a{top:-1.2em;left:-1.2em;border-top-width:.3em;border-left-width:.3em}
+.pz .mk .mk-esq.b{top:-1.2em;right:-1.2em;border-top-width:.3em;border-right-width:.3em}
+.pz .mk .mk-esq.c{bottom:-1.2em;left:-1.2em;border-bottom-width:.3em;border-left-width:.3em}
+.pz .mk .mk-esq.d{bottom:-1.2em;right:-1.2em;border-bottom-width:.3em;border-right-width:.3em}
+.pz .mk .mk-est{width:21em;left:50%;transform:translateX(-50%);top:calc(100% + 1em)}
+.pz .mk .mk-bra{width:7em;left:-2.6em;top:50%;transform:rotate(-6deg);z-index:3}
+.pz .mk .mk-cu > .mk-bra{top:81%}
+.pz .qn{color:inherit;text-decoration:none}
+.pz .mi .nv-cara{border-radius:0}
+.pz .ps-sc img{filter:none}
+@media(max-width:1000px){.pz .m3-iz>div{display:contents}}
+.pz section{scroll-margin-top:var(--top,72px)}
