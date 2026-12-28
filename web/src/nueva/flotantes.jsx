@@ -1,127 +1,238 @@
-// Lo que flota abajo en la página nueva, sólo para verificados y nunca en las páginas serias: el Drop por abrir, a la
-// derecha, y la radio, a la izquierda. Cada uno se dibuja sólo si hay con qué: sin Drop cerrado no hay botón, y con la
-// radio apagada (`on: 0`) no hay radio. Se baja aparte (lo pide `cascara.jsx`): arrastra el escenario de los Drops.
-import { useEffect, useRef, useState } from 'react';
+// LO QUE FLOTA en la página nueva, sólo para verificados y nunca en las páginas serias. Es el dibujo de la maqueta
+// (final_27), con sus mismas clases: los círculos sueltos de lo que tienes ahora (`cir`), el botón que guarda el resto
+// (`flo`) y la radio (`radio.jsx`). Se baja aparte (lo pide `cascara.jsx`): arrastra el escenario de los Drops.
+// ⚠️ Cada círculo sale sólo si hay con qué: un Drop sin abrir, una encuesta sin votar, un sorteo abierto, una plaza cerca.
+// La ruleta y la oferta suelta de la maqueta no existen de verdad: no se dibujan.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { usarCss } from '../css.js';
 import { abrirPrimero, useDrops } from '../drops.jsx';
+import { hora, limpio, num, quienMira, siglaDe, utc } from '../liga.js';
+import { useSorteo } from '../panel.jsx';
+import { pasePost } from '../pase.js';
+import { pedirRef } from '../referidos.js';
+import css from './flotantes.css?inline';
+import { Cara, Escudo, Foto } from './piezas.jsx';
+import { gpsGuardado, km } from './paginas/plazas_util.jsx';
+import Radio from './radio.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
-const NOMBRE_CANAL = { canciones: 'Temas', beats: 'Beats', rimas: 'Rimas' };
+const DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const LARGO = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const EQUIS = 'M5.600 3.500L12 9.900l6.400-6.400 2.100 2.100L14.100 12l6.400 6.400-2.100 2.100L12 14.100l-6.400 6.400-2.100-2.100L9.900 12 3.500 5.600z';
+const Equis = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={EQUIS} /></svg>;
+const PIN = <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M4 55l27-12 37 9-26 16z" fill="#ffd84d" /><path d="M19 49l36 9M42 45L27 61" stroke="#111" strokeWidth="2.500" /><path d="M36 3a20 20 0 0 0-20 20c0 14 20 34 20 34s20-20 20-34A20 20 0 0 0 36 3z" fill="#e41373" /><circle cx="36" cy="23" r="12.500" fill="#fff" /><g transform="rotate(38 36 23)" fill="#111"><circle cx="36" cy="17.500" r="5" /><path d="M32.500 23.500h7l-1.400 9.500h-4.200z" /></g></svg>;
+const ENC = <svg viewBox="0 0 72 66" aria-hidden="true"><path d="M12 9l52-5 4 40-52 6z" fill="#29b298" /><path d="M5 13h54v36H33L22 61V49H5z" fill="#fff" /><path d="M12 21h8v8h-8zM12 34h8v8h-8z" fill="#111" /><path d="M25 21h27v8H25z" fill="#e41373" /><path d="M25 34h16v8H25z" fill="#111" /><path d="M13.500 25l2 2.300 3.700-5" fill="none" stroke="#fff" strokeWidth="2" /></svg>;
+const SOL = 'M36 1l7.600 8.900 11-4.100 2.200 11.500 11.600 2-3.900 11L73 38l-8.500 7.700 3.900 11-11.600 2-2.200 11.500-11-4.100L36 75l-7.600-8.900-11 4.100-2.200-11.500-11.600-2 3.900-11L-1 38l8.500-7.700-3.900-11 11.600-2 2.200-11.500 11 4.100z';
+const BOLETO = (tx) => <svg viewBox="0 0 96 76" aria-hidden="true"><path d="M15 12h70v11a7 7 0 0 0 0 14v11H15V37a7 7 0 0 0 0-14z" transform="rotate(-13 50 30)" fill="#e41373" /><g transform="rotate(5 48 46)"><path d="M6 25h84v14a8 8 0 0 0 0 16v14H6V55a8 8 0 0 0 0-16z" fill="#ffd84d" /><path d="M74 28v38" stroke="#111" strokeWidth="2.500" strokeDasharray="4 5" /><text x="41" y="55" textAnchor="middle" fontFamily="Archivo,sans-serif" fontWeight="900" fontSize="24" fill="#111" style={{ fontStretch: '76%' }}>{tx}</text></g></svg>;
+const REGALO = <svg className="cr-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M3 10h8V8H9.500a3 3 0 1 1 2.500-4.600A3 3 0 1 1 14.500 8H13v2h8v3H3zM4 14h7v7H4zm9 0h7v7h-7z" /></svg>;
+const hastaTx = (liga, t) => { const f = utc(t), d = liga.diaClave(f), hoy = liga.diaClave(liga.ahora); return (d === hoy ? 'Hoy' : 'El ' + LARGO[new Date(d + 'T12:00:00Z').getUTCDay()]) + ' a las ' + hora(f); };
+const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const S1 = (k, v) => { try { return v === undefined ? localStorage.getItem('lg:' + k) : localStorage.setItem('lg:' + k, v); } catch (e) { return null; } };
 
-// ── la radio: en vivo e igual para todos. Qué suena sale de la hora del servidor, no de la de este aparato ──
-let radioP = null, radioT = 0;
-function pedirRadio() {
-  if (radioP && Date.now() - radioT < 120000) return radioP;
-  radioT = Date.now();
-  radioP = fetch('/api/radio', { headers: { accept: 'application/json' } }).then(async (r) => {
-    if (!r.ok) return null;
-    const j = await r.json().catch(() => null);
-    if (!j || !j.ok) return null;
-    const h = Number(r.headers.get('x-lg-ahora')) || Date.now();
-    return Object.assign(j, { h, p: performance.now() });
-  }).catch(() => null);
-  return radioP;
+/** Los votos de esta cuenta, al día (los guarda `window.votar`) */
+function useVotos() {
+  const [, setN] = useState(0);
+  useEffect(() => { const f = () => setN((x) => x + 1); W.addEventListener('lg:enc', f); return () => W.removeEventListener('lg:enc', f); }, []);
+  return { mio: W.ENC_MIO || {}, est: W.ENC_EST || {} };
 }
-/** Qué suena ahora en un canal: `{ id, titulo, quien, en }` (`en`: segundos ya corridos de esa pista), o `null` */
-export function sonando(R, canal) {
-  const l = (canal && canal.l) || [];
-  const T = l.reduce((s, x) => s + (Number(x[3]) || 0), 0);
-  if (!R || !T) return null;
-  const ahora = R.h + (performance.now() - R.p);
-  let p = (((ahora - Number(canal.ep || 0)) / 1000) % T + T) % T;
-  for (const x of l) {
-    const s = Number(x[3]) || 0;
-    if (p < s) return { id: x[0], titulo: x[1], quien: x[2], en: p, dura: s };
-    p -= s;
-  }
-  return null;
-}
-function Radio() {
-  const [R, setR] = useState(null);
-  const [ci, setCi] = useState(0);
-  const [suena, setSuena] = useState(false);
-  const [, setTic] = useState(0);
-  const audio = useRef(null);
+/** La plaza con fecha más cerca de ti, hoy o en dos días. Sólo si ya diste tu ubicación en Plazas: aquí no se pide */
+function usePlaza(liga, fuera) {
+  const [d, setD] = useState(null);
+  const gps = useMemo(() => gpsGuardado(), []);
   useEffect(() => {
+    if (!gps || fuera) return undefined;
     let vivo = true;
-    // una respuesta que falla no apaga la radio: queda lo que había
-    const pide = () => pedirRadio().then((j) => { if (vivo && j) setR(j); });
-    pide();
-    const t = setInterval(() => { if (!document.hidden) pide(); }, 150000);
-    const vis = () => { if (!document.hidden) pide(); };
-    document.addEventListener('visibilitychange', vis);
-    return () => { vivo = false; clearInterval(t); document.removeEventListener('visibilitychange', vis); };
-  }, []);
-  const canales = R && R.on ? (R.canales || []).filter((c) => c && (c.l || []).length) : [];
-  const canal = canales[Math.min(ci, canales.length - 1)] || null;
-  const S = canal ? sonando(R, canal) : null;
-  const src = S && R.base ? R.base + canal.c + '/' + S.id + '.mp3' : '';
-  // el título cambia solo cuando termina la pista, aunque no esté sonando
-  useEffect(() => {
-    if (!S) return undefined;
-    const t = setTimeout(() => setTic((n) => n + 1), Math.max(1000, (S.dura - S.en) * 1000 + 300));
-    return () => clearTimeout(t);
-  }, [src]); // eslint-disable-line react-hooks/exhaustive-deps
-  // sonando: la pista de ahora, desde el punto en que va
-  useEffect(() => {
-    const a = audio.current;
-    if (!a) return;
-    if (!suena || !src) { a.pause(); return; }
-    const ya = sonando(R, canal);
-    if (a.getAttribute('data-src') !== src) { a.setAttribute('data-src', src); a.src = src; }
-    const poner = () => { try { if (ya && Math.abs(a.currentTime - ya.en) > 3) a.currentTime = ya.en; } catch (e) { /* todavía sin datos */ } };
-    a.addEventListener('loadedmetadata', poner, { once: true });
-    poner();
-    const q = a.play();
-    if (q && q.catch) q.catch(() => setSuena(false));
-  }, [suena, src]); // eslint-disable-line react-hooks/exhaustive-deps
-  // una ventana abierta o un video con sonido la callan; al cerrar sigue sola
-  useEffect(() => {
-    if (!suena) return undefined;
-    const t = setInterval(() => {
-      const a = audio.current, r = a && a.getRootNode ? a.getRootNode() : null;
-      const tapa = !!(r && r.querySelector && r.querySelector('dialog[open]'));
-      if (a) a.muted = tapa;
-    }, 700);
-    return () => clearInterval(t);
-  }, [suena]);
-  if (!canal || !S) return null;
+    const t = setTimeout(() => fetch('/api/plazas', { credentials: 'same-origin', headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (vivo && j) setD(j); }).catch(() => {}), 3000);
+    return () => { vivo = false; clearTimeout(t); };
+  }, [gps, fuera]);
+  return useMemo(() => {
+    if (!d || !gps) return null;
+    const hoy = liga.diaClave(liga.ahora), tope = liga.diaClave(new Date(+liga.ahora + 2 * 864e5)), por = {};
+    (d.plazas || []).forEach((p) => { if (p && p.ig) por[p.ig] = p; });
+    const e = (d.eventos || []).filter((x) => x && por[x.ig] && x.fecha >= hoy && x.fecha <= tope && Number.isFinite(por[x.ig].lat) && km(gps, por[x.ig]) < 60)
+      .sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0))[0];
+    if (!e) return null;
+    const s = new Date(e.fecha + 'T12:00:00Z').getUTCDay();
+    return { id: e.ig + e.fecha, et: e.fecha === hoy ? 'hoy' : DIA[s], en: e.fecha === hoy ? 'hoy' : 'el ' + LARGO[s] };
+  }, [d, gps, liga]);
+}
+
+/** La ventanita del sorteo y de la encuesta (`gw gz-chi` en la maqueta) */
+function Ventana({ etiqueta, alCerrar, children }) {
+  const d = useRef(null);
+  useEffect(() => { try { d.current.showModal(); } catch (e) { d.current.setAttribute('open', ''); } }, []);
+  const cerrar = () => { try { d.current.close(); } catch (e) { alCerrar(); } };
   return (
-    <div className={'nv-radio' + (suena ? ' on' : '')}>
-      <audio ref={audio} preload="none" onEnded={() => setTic((n) => n + 1)} />
-      <button type="button" className="nv-radio-b" aria-pressed={suena} aria-label={suena ? 'Pausar la radio' : 'Oír la radio'} onClick={() => setSuena((v) => !v)}>
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{suena ? <path d="M6 5h4v14H6zM14 5h4v14h-4z" /> : <path d="M9 3v11.2A3.5 3.5 0 1 0 11 17V7h6V3z" />}</svg>
-      </button>
-      <div className="nv-radio-t">
-        <b>{S.titulo}</b>
-        <span>{S.quien}</span>
-        {suena && canales.length > 1 ? (
-          <div role="group" aria-label="Canal">
-            {canales.map((c, i) => <button key={c.c} type="button" aria-pressed={c === canal} onClick={() => setCi(i)}>{NOMBRE_CANAL[c.c] || c.c}</button>)}
-          </div>
-        ) : null}
-      </div>
-    </div>
+    <dialog className="gw gz-chi" ref={d} aria-label={etiqueta} onClose={alCerrar} onClick={(e) => { if (e.target === d.current) cerrar(); }}>
+      <div className="gw-c"><button type="button" className="gw-x" aria-label="Cerrar" onClick={cerrar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>{children(cerrar)}</div>
+    </dialog>
+  );
+}
+function Sorteo({ liga, S, entro, alCerrar }) {
+  const [msg, setMsg] = useState('');
+  const [va, setVa] = useState(false);
+  const s = S.sorteo;
+  const entrar = async () => {
+    setVa(true); setMsg('');
+    const d = await pasePost('sorteo-entrar', {});
+    setVa(false);
+    if (d && d._ok) entro(d);
+    else setMsg({ premium: 'Es para quien todavía no tiene Premium.', miembro: 'Es para verificados. Verifícate y entra.', cerrado: 'Ya cerró.' }[d && d.error] || 'No se pudo. Prueba de nuevo.');
+  };
+  return (
+    <Ventana etiqueta="Sorteo de Premium" alCerrar={alCerrar}>{(cerrar) => (
+      <>
+        <h2>{S.mio ? 'Estás adentro' : 'Sorteo de Premium'}</h2>
+        <div className="gs">{liga.d.r2 ? <Foto src={liga.d.r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}<dl>
+          <div><dt>Se lleva</dt><dd>El Pase Premium, una persona</dd></div>
+          <div><dt>Se sortea</dt><dd>{hastaTx(liga, new Date(s.cuando).toISOString())}</dd></div>
+          {s.personas ? <div><dt>Anotados</dt><dd>{num(s.personas)}</dd></div> : null}
+          {S.mio ? <div><dt>Tus boletos</dt><dd>{S.mio}</dd></div> : null}
+        </dl></div>
+        <p role="status">{msg || (S.mio ? 'Te avisamos en la campana si ganas, y en el Pase queda el nombre de quien ganó.' : 'Es gratis. Cierra ' + minus(hastaTx(liga, new Date(s.cierra).toISOString())) + '.')}</p>
+        <div>{S.mio ? <button type="button" className="gw-b" onClick={cerrar}>Listo</button> : <button type="button" className="gw-b" disabled={va} onClick={entrar}>{va ? 'Entrando' : 'Participar'}</button>}</div>
+      </>
+    )}</Ventana>
+  );
+}
+function Encuesta({ liga, E, alCerrar }) {
+  const { mio, est } = useVotos();
+  const x2 = E.tipo === 'x2', mi = mio[E.id], va = (est[E.id] || {}).va;
+  const nombre = (op) => (x2 ? limpio((liga.svs[op] || {}).nombre || siglaDe(op)) : limpio((liga.fila(op) || {}).n || op));
+  // en El Elegido hay decenas: van los primeros de la lista, y el tuyo si ya votaste
+  const ops = E.op.slice(0, 6), yo = quienMira().dc;
+  if (mi && !ops.includes(mi)) ops.push(mi);
+  return (
+    <Ventana etiqueta="Encuesta" alCerrar={alCerrar}>{() => (
+      <>
+        <h2>{x2 ? '¿Quién da el doble la próxima semana?' : '¿A quién salimos a buscar?'}</h2>
+        <div className="ge" role="group" aria-label="Elige una">{ops.map((op) => {
+          const f = x2 ? null : liga.fila(op);
+          return (
+            <button key={op} type="button" className={mi ? 'gz-vo' : undefined} aria-pressed={mi === op} disabled={(!!mi && mi !== op) || !!va || !!(f && yo && f.k === yo.clave)} onClick={() => { if (!mi && W.votar) W.votar(E.id, op); }}>
+              <i style={mi === op ? { width: '100%' } : undefined} /><span className="lb-op">{x2 ? <Escudo sv={op} t={36} /> : <Cara k={f ? f.k : ''} n={nombre(op)} t={36} />}{nombre(op)}</span><em>{va === op ? 'Guardando' : mi === op ? 'Tu voto' : ''}</em>
+            </button>
+          );
+        })}</div>
+        <p role="status">{mi ? 'Gracias. Es un voto por semana, y el tuyo ya quedó.' : (x2 ? 'El más votado da el doble de puntos desde el lunes.' : 'El más votado entra a Se busca como El Elegido.') + ' Nadie ve a quién votaste. Cierra ' + minus(hastaTx(liga, E.hasta)) + '.'}</p>
+      </>
+    )}</Ventana>
   );
 }
 
-function Drop({ dc }) {
-  const D = useDrops(dc);
-  const n = D ? (D.cerrados || []).filter((c) => !(D.miembro === false && /merito/.test(String(c.origen || '')))).length : 0;
-  if (!n) return null;
-  return (
-    <button type="button" className="nv-flo" aria-label={n === 1 ? 'Tienes un Drop por abrir' : 'Tienes ' + n + ' Drops por abrir'} onClick={(e) => abrirPrimero(e.currentTarget)}>
-      <i aria-hidden="true">{n}</i>
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h18v3H3zM5 13h6v8H5zM13 13h6v8h-6zM8.500 3c1.800 0 3 1.400 3.500 3 .500-1.600 1.700-3 3.500-3a2.500 2.500 0 0 1 0 5h-7a2.500 2.500 0 0 1 0-5z" /></svg>
-      <span>Drop</span>
-    </button>
-  );
-}
-
-export default function Flotantes({ dc }) {
+/** Traer gente: qué ganan, cuántos llevas y tu enlace (`flo-p` en la maqueta). Todos los números los manda el servidor */
+function Invita({ R, ir, cerrar }) {
+  const [cp, setCp] = useState(false);
+  const v = (R && R.hechos) || 0, metas = ((R && R.track) || []).slice(0, 4), prox = metas.find((m) => m[0] > v);
+  const que = (m) => { const [t, x] = (m[1] || [])[0] || []; return t === 'drop' ? (x > 1 ? x + ' Drops' : 'Drop') : t === 'pdt' ? num(x) : t === 'titulo' ? 'Título' : t === 'marco' ? 'Marco' : ''; };
+  const url = R && R.k ? 'https://underlegends.pages.dev/i/' + encodeURIComponent(R.k) : '';
+  const copiar = async () => {
+    if (navigator.share && W.matchMedia('(hover:none)').matches) { navigator.share({ text: 'Vente a rapear a Under Legends, es gratis.', url }).catch(() => {}); return; }
+    try { await navigator.clipboard.writeText(url); setCp(true); } catch (e) { ir('comunidad/invitar'); }
+  };
   return (
     <>
-      <Radio />
-      <Drop dc={dc} />
+      <h3>{R && R.bien ? 'Ganan ' + num(R.bien) + ' cada uno' : 'Trae a alguien'}</h3>
+      <p>{R && R.bien ? 'Trae a alguien nuevo. Le llegan sus ' + num(R.bien) + ' con dos Tareas; a ti, ' + num(R.pdt) + ' ese día' + (R.jugo ? ' y ' + num(R.jugo) + ' cuando compite.' : '.') : 'Trae a alguien nuevo y ganan los dos.'}</p>
+      {metas.length ? <ol className="f-me" aria-label="Lo que te toca por cada persona">{metas.map((m) => <li key={m[0]} className={v >= m[0] ? 'si' : m === prox ? 'hoy' : undefined}><b>{m[0]}</b><span>{que(m)}</span></li>)}</ol> : null}
+      {metas.length ? <p className="f-va">{v ? 'Llevas ' + v + (R.max ? ' de ' + R.max : '') + '.' : 'Con el primero ya te toca algo.'}</p> : null}
+      {url ? <button type="button" className="f-bt" onClick={copiar}>{cp ? 'Copiado' : 'Copiar mi enlace'}</button> : null}
+      <button type="button" className="f-ir" onClick={() => { cerrar(); ir('comunidad/invitar'); }}>Ver quién entró</button>
     </>
+  );
+}
+
+const Obj = ({ x, onClick }) => (
+  <button type="button" data-c={x.id} aria-label={x.al} onClick={onClick}><span className="cr-d">{x.dib}</span><b>{x.et}</b>{x.n ? <i>{x.n}</i> : null}</button>
+);
+
+export default function Flotantes({ liga, dc, ir, ruta, onRedes }) {
+  usarCss('n-flotantes', css);
+  const lobby = !!ruta && ruta.nombre === 'lobby';
+  const D = useDrops(dc);
+  const [So, entro] = useSorteo(dc);
+  const V = useVotos();
+  const plaza = usePlaza(liga, ruta && ruta.pagina === 'plazas');
+  const [vista, setVista] = useState(() => S1('plaza-vista'));
+  const [ven, setVen] = useState('');
+  const [enc, setEnc] = useState(null);
+  const [gr, setGr] = useState(false);
+  const [inv, setInv] = useState(null);      // dónde va la ventanita de Invita, o `null`
+  const [R, setR] = useState(null);
+  const [ra, setRa] = useState(null);
+  const [ce, setCe] = useState(() => W.innerWidth <= 740);
+  const raiz = useRef(null), flo = useRef(null), fijo = useRef(false), t1 = useRef(0);
+  useEffect(() => { const f = () => setCe(W.innerWidth <= 740); W.addEventListener('resize', f); return () => W.removeEventListener('resize', f); }, []);
+  const r2 = (liga.d && liga.d.r2) || '';
+  const drop = r2 ? <Foto src={r2 + '/web/dr-drop.webp'} width="68" height="48" lazy={false} /> : null;
+
+  // lo que tienes ahora
+  const H = [];
+  if (plaza && vista !== plaza.id && !(ruta && ruta.pagina === 'plazas')) H.push({ id: 'av', et: 'Plaza ' + plaza.et, al: 'Hay una plaza de rap cerca de ti ' + plaza.en, dib: PIN });
+  const nd = D ? (D.cerrados || []).filter((c) => !(D.miembro === false && /merito/.test(String(c.origen || '')))).length : 0;
+  if (nd) H.push({ id: 'drop', et: 'Drop', al: nd > 1 ? 'Tienes ' + nd + ' Drops sin abrir' : 'Tu Drop, falta abrirlo', dib: drop, n: nd });
+  const E = liga.pre ? null : ['x2', 'elegido'].map((t) => liga.encuesta(t)).find((e) => e && !V.mio[e.id]) || null;
+  if (E) H.push({ id: 'enc', et: 'Encuesta', al: 'Encuesta: falta tu voto', dib: ENC, n: 1, E });
+  const abierto = !!(So && So.sorteo && Date.now() < So.sorteo.cierra && !So.mio && !So.premium);
+  if (abierto) H.push({ id: 'sor', et: 'Sorteo', al: 'Sorteo de Premium abierto', dib: <span className="cr-s"><svg viewBox="0 0 72 72" aria-hidden="true"><path d={SOL} transform="translate(1.800 .1) scale(.95)" fill="#ffd84d" /></svg>{r2 ? <Foto src={r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}</span> });
+  // dónde va cada uno, como en la maqueta: en el Lobby de computadora, a los dos lados; en las demás, en fila; en el celular, uno solo
+  const MIO = ['drop', 'enc', 'sor'], IZQ = ['drop', 'enc'];
+  const uno = ce ? MIO.map((k) => H.find((x) => x.id === k)).find(Boolean) : null;
+  const der = ce ? (uno ? [uno] : []) : lobby ? H.filter((x) => !IZQ.includes(x.id)) : H.filter((x) => MIO.includes(x.id));
+  const izq = !ce && lobby ? H.filter((x) => IZQ.includes(x.id)) : [];
+  const gru = H.filter((x) => !der.includes(x) && !izq.includes(x));
+
+  const guarda = useCallback(() => { clearTimeout(t1.current); fijo.current = false; setGr(false); setInv(null); }, []);
+  const usa = (x) => (e) => {
+    const el = e.currentTarget;
+    if (x.id === 'av') { S1('plaza-vista', plaza.id); setVista(plaza.id); guarda(); ir('plazas'); return; }
+    if (x.id === 'drop') { guarda(); abrirPrimero(el); return; }
+    guarda();
+    if (x.id === 'enc') setEnc(x.E);
+    setVen(x.id);
+  };
+  const verInv = (el) => {
+    if (!R) pedirRef().then((j) => { if (j && j.ok) setR(j); });
+    const f = el.getBoundingClientRect();
+    setInv({ right: Math.round(Math.max(14, W.innerWidth - f.right - 8)), bottom: Math.round(W.innerHeight - f.top + 24) });
+  };
+  // tocar afuera o Esc lo guarda
+  useEffect(() => {
+    if (!gr && !inv) return undefined;
+    const r = raiz.current.getRootNode();
+    const f = (e) => { if (!e.target.closest || !e.target.closest('.flo,.flo-p')) guarda(); };
+    const k = (e) => { if (e.key !== 'Escape') return; guarda(); const b = flo.current && flo.current.querySelector('.f-g'); if (b) b.focus({ preventScroll: true }); };
+    r.addEventListener('pointerdown', f); W.addEventListener('keydown', k);
+    return () => { r.removeEventListener('pointerdown', f); W.removeEventListener('keydown', k); };
+  }, [gr, inv, guarda]);
+  const raton = (f) => (e) => { if (e.pointerType === 'mouse') f(e); };
+  const entraR = raton(() => { clearTimeout(t1.current); if (!gr) t1.current = setTimeout(() => setGr(true), 120); });
+  const saleR = raton(() => { clearTimeout(t1.current); if (!fijo.current) t1.current = setTimeout(guarda, 340); });
+  const cuantos = gru.length;
+  const pasaRa = useCallback((x) => setRa((a) => (JSON.stringify(a) === JSON.stringify(x) ? a : x)), []);
+  const abajoIzq = ra && ra.izq ? ra.y + ra.h + 24 : 106;
+  return (
+    <div className={'nv-fl' + (lobby ? ' f-lob' : '')} ref={raiz}>
+      <Radio liga={liga} ir={ir} lobby={lobby} conBarra={lobby} alMover={pasaRa} />
+      {der.length ? <aside className={'cir' + (!ce && !lobby ? ' fila' : '')} aria-label="Lo que tienes ahora">{der.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
+      {izq.length ? <aside className="cir iz" aria-label="Lo que tienes ahora" style={{ bottom: abajoIzq }}>{izq.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
+      <aside ref={flo} className={'flo' + (gr ? ' f-gr' : '')} aria-label="Tus premios y traer gente" onPointerEnter={entraR} onPointerLeave={saleR}>
+        <button type="button" className="f-g" aria-expanded={gr} aria-label={cuantos ? 'Tus premios de hoy, faltan ' + cuantos : 'Tus premios de hoy'}
+          onClick={() => { clearTimeout(t1.current); setInv(null); if (gr && fijo.current) { guarda(); return; } fijo.current = true; setGr(true); }}>{REGALO}<Equis /><i className="f-n" hidden={!cuantos}>{cuantos}</i></button>
+        <div className="f-gs"><ul>
+          {gru.map((x) => <li key={x.id} className="cr-x"><Obj x={x} onClick={usa(x)} /></li>)}
+          <li><button type="button" className="f-b" data-f="invita" aria-expanded={!!inv} aria-label="Invita. Trae a alguien y ganan los dos" onClick={(e) => { fijo.current = true; if (inv) setInv(null); else verInv(e.currentTarget); }}><span className="f-o">{BOLETO('+500')}</span><span className="f-l">Invita</span></button></li>
+          {onRedes ? <li><button type="button" className="f-b" data-g="n" aria-label="Síguenos y abre un cofre" onClick={() => { guarda(); onRedes(); }}><span className="f-o">{drop}</span><span className="f-l">Síguenos</span></button></li> : null}
+        </ul></div>
+      </aside>
+      {inv ? (
+        <section className="flo-p" role="dialog" aria-label="Invita" style={ce ? undefined : inv} onPointerEnter={raton(() => clearTimeout(t1.current))} onPointerLeave={saleR}>
+          <Invita R={R} ir={ir} cerrar={guarda} />
+          <button type="button" className="f-x" aria-label="Cerrar" onClick={() => setInv(null)}><Equis /></button>
+        </section>
+      ) : null}
+      {ven === 'sor' && So && So.sorteo ? <Sorteo liga={liga} S={So} entro={entro} alCerrar={() => setVen('')} /> : null}
+      {ven === 'enc' && enc ? <Encuesta liga={liga} E={enc} alCerrar={() => { setVen(''); setEnc(null); }} /> : null}
+    </div>
   );
 }

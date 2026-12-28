@@ -54,7 +54,7 @@ function useVistos() {
   return [vistos, visto];
 }
 
-export default function Historias({ liga, ir, hayMult }) {
+export default function Historias({ liga, ir }) {
   usarCss('n-historias', css);
   const [vistos, visto] = useVistos();
   const [abierta, setAbierta] = useState(null);
@@ -105,7 +105,6 @@ export default function Historias({ liga, ir, hayMult }) {
           </button></li>
         );
       })}</ul>
-      {hayMult ? <p>El número amarillo dice cuánto valen ahí tus puntos esta semana.</p> : null}
       {abierta !== null && raiz ? createPortal(
         <div className="hsv app noche"><Visor liga={liga} grupos={grupos} abierto={Math.max(0, grupos.findIndex((g) => g.id === abierta))} onCerrar={cerrar} onVisto={visto} vistos={vistos} raiz={portal} /></div>, raiz) : null}
       {raiz ? createPortal(<div className="hsv app noche"><VentanaVideo /></div>, raiz) : null}

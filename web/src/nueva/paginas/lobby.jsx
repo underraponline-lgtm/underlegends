@@ -17,7 +17,7 @@ import { linksDe, useAhora } from '../../ahora_mismo.jsx';
 import { abrirPrimero, useDrops } from '../../drops.jsx';
 import { Boton, Cara, Escudo, Foto, Hoja, escena } from '../piezas.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
-import { LosQueMandan, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
+import { CuadroLigas, LosQueMandan, MiCrew, Noticias, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 
 // las historias se bajan aparte, con el Lobby ya dibujado; mientras tanto (o si fallan) quedan los servidores solos
@@ -118,10 +118,22 @@ function Comunidades({ liga, ir }) {
     const m = liga.pre ? null : liga.multEn(s.sv, liga.ahora);
     return { sv: s.sv, x: m && m.esta ? Number(m.x) || 1 : 1 };
   }).sort((a, b) => b.x - a.x || siglaDe(a.sv).localeCompare(siglaDe(b.sv))), [liga]);
+  const caja = useRef(null);
+  const [mas, setMas] = useState([false, false]);
+  useEffect(() => {
+    const c = caja.current;
+    if (!c) return undefined;
+    const mira = () => { const u = c.querySelector('ul'); if (!u) return; const a = u.scrollLeft > 6, b = u.scrollLeft + u.clientWidth < u.scrollWidth - 6; setMas((x) => (x[0] === a && x[1] === b ? x : [a, b])); };
+    // la fila cambia cuando llegan las historias: `scroll` no burbujea, por eso va en captura
+    c.addEventListener('scroll', mira, true); W.addEventListener('resize', mira);
+    const o = new MutationObserver(mira); o.observe(c, { childList: true, subtree: true });
+    mira();
+    return () => { c.removeEventListener('scroll', mira, true); W.removeEventListener('resize', mira); o.disconnect(); };
+  }, []);
+  const mover = (d) => { const u = caja.current && caja.current.querySelector('ul'); if (u) u.scrollBy({ left: d * u.clientWidth * 0.7, behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); };
   const [listo, setListo] = useState(false);
   useEffect(() => { const r = setTimeout(() => setListo(true), 600); return () => clearTimeout(r); }, []);
   if (!svs.length) return null;
-  const hayMult = svs.some((s) => s.x > 1);
   const solos = (
     <>
       <ul>{svs.map((s) => (
@@ -131,12 +143,13 @@ function Comunidades({ liga, ir }) {
           <b>{siglaDe(s.sv)}</b>
         </button></li>
       ))}</ul>
-      {hayMult ? <p>El número amarillo dice cuánto valen ahí tus puntos esta semana.</p> : null}
     </>
   );
   return (
-    <section className="his" id="lb-his" aria-label="Historias"><div className="an">
-      {listo ? <Suspense fallback={solos}><Historias liga={liga} ir={ir} hayMult={hayMult} /></Suspense> : solos}
+    <section className="his" id="lb-his" aria-label="Historias" ref={caja}><div className="an">
+      {listo ? <Suspense fallback={solos}><Historias liga={liga} ir={ir} /></Suspense> : solos}
+      <button type="button" className="fle" aria-label="Historias anteriores" hidden={!mas[0]} onClick={() => mover(-1)}><i /></button>
+      <button type="button" className="fle si" aria-label="Más historias" hidden={!mas[1]} onClick={() => mover(1)}><i /></button>
     </div></section>
   );
 }
@@ -312,39 +325,6 @@ function SinTarjeta({ titulo, texto }) {
   );
 }
 
-/** La hoja de noticias: lo que anunció la Liga, de a una */
-function Noticias({ liga, ir }) {
-  const N = ((liga.d && liga.d.novedades) || []).filter((x) => x && (x.tit || x.tx));
-  const [i, setI] = useState(0);
-  if (!N.length) return null;
-  const x = N[Math.min(i, N.length - 1)];
-  // la del lunes trae todos los multiplicadores: aquí van los tres más altos, y el resto está en la tira de arriba
-  const MU = [];
-  const reMu = /([A-Z]{2,6})\s*×\s*(\d+(?:[.,]\d+)?)/g;
-  for (let m = reMu.exec(String(x.tx || '')); m; m = reMu.exec(String(x.tx || ''))) MU.push([m[1], Number(m[2].replace(',', '.')), m[2]]);
-  const esLista = MU.length >= 4;
-  const abrir = () => {
-    const u = String(x.link || '');
-    if (/^#\//.test(u)) ir(u); else if (u) abrirAfuera(u); else ir('publicaciones');
-  };
-  return (
-    <div className="dia nti">
-      <div className="hj"><button type="button" onClick={abrir}>
-        <span className="gr">{limpio(x.tit || '')}</span>
-        {esLista ? <p>{MU.slice().sort((a, b) => b[1] - a[1]).slice(0, 3).map((m) => m[0] + ' ×' + m[2]).join(' · ')}. Son los que más dan esta semana.</p>
-          : x.tx ? <p>{limpio(x.tx)}</p> : null}
-      </button></div>
-      {N.length > 1 ? (
-        <div className="ctl">
-          {esLista ? <button type="button" className="lk lb-cta" onClick={(e) => { if (!bajarA(e.currentTarget, 'lb-his')) ir('ranking/servidores'); }}>Ver todos</button> : <span className="lb-cta">{Math.min(i, N.length - 1) + 1} de {N.length}</span>}
-          <button type="button" id="na" aria-label="Noticia anterior" onClick={() => setI((v) => (Math.min(v, N.length - 1) - 1 + N.length) % N.length)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
-          <button type="button" id="ns" aria-label="Noticia siguiente" onClick={() => setI((v) => (Math.min(v, N.length - 1) + 1) % N.length)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
 /** Debajo de la nota: tu cruce de la semana («Contra…»); en un día sin evento, la gente de tu nivel */
 function Debajo({ liga, ir, dc, C, hayEvento }) {
   const k = dc.clave;
@@ -380,8 +360,6 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C }
   const f = verificado ? liga.persona(dc.clave) : null;
   const conCartas = !!(f && (f.c || []).some((c) => CARTAS.includes(c)));
   const crew = liga.yo ? liga.crewDe(liga.yo) : null;
-  const g = crew && Array.isArray(crew.gente) ? crew.gente.map(limpio).filter(Boolean) : [];
-  const son = g.length > 3 ? g.slice(0, 3).join(', ') + ' y ' + (g.length - 3) + ' más' : g.join(', ').replace(/, ([^,]*)$/, ' y $1');
   const nCrews = ((liga.d && liga.d.crews) || []).length;
   const nombre = verificado ? liga.nombreDe(dc.clave, dc.n) : dc && dc.n ? limpio(dc.n) : 'Sigues tú';
   const fondo = escena(liga, 'escena');
@@ -428,10 +406,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C }
           <div className="lad">
             <Noticias liga={liga} ir={ir} />
             {crew ? (
-              <button type="button" className="vs crw" onClick={() => ir('crew/' + encodeURIComponent(crew.clave || crew.crew))}>
-                <img src="/ul.png" alt="" className="lb-ul" />
-                <span><b>{limpio(crew.crew)}</b><small>Tu crew{crew.rk ? ', puesto ' + crew.rk : ''}{son ? '. Son ' + son : ''}</small></span>
-              </button>
+              <MiCrew liga={liga} crew={crew} k={dc && dc.clave} ir={ir} />
             ) : nCrews ? (
               <button type="button" className="vs crw" onClick={() => ir('crews')}>
                 <img src="/ul.png" alt="" className="lb-ul" />
@@ -460,7 +435,6 @@ function LoTuyo({ liga, ir, dc, salas, P, saldo, C }) {
   // qué día es hoy en la hora del este, con el lunes primero
   const hoy = (['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date(liga.ahora))) + 7) % 7;
   const ligas = liga.ligas();
-  const afiche = liga.muroListo ? liga.muroLimpio().find((it) => it && it.tipo === 'flyer' && it.img) || null : null;
   const r2 = liga.d && liga.d.r2;
   return (
     <section className="doc" aria-label="Lo tuyo"><div className="an"><ul>
@@ -484,7 +458,7 @@ function LoTuyo({ liga, ir, dc, salas, P, saldo, C }) {
       {ligas.length ? (
         <li className="lig"><button type="button" onClick={() => ir('ligas')}>
           <b className="gr">Ligas</b>
-          <span className="ob">{afiche ? <Foto src={afiche.img} /> : <Foto src={liga.logo(ligas[0].sv)} className="lb-lgo" />}</span>
+          <CuadroLigas liga={liga} L={ligas} />
           <small>{ligas.length === 1 ? limpio(ligas[0].n || ligas[0].nombre || 'Una liga') + ' está en juego' : ligas.length + ' ligas en juego'}</small>
         </button></li>
       ) : null}
@@ -713,16 +687,16 @@ function Casetes({ F }) {
 }
 
 // ── la ventana que salta sola: una por día, y se cierra donde se abrió ──
-function Sola({ ir, dc, drops, P }) {
+function Sola({ ir, dc, P }) {
   const [cerrada, setCerrada] = useState(false);
   const cual = useMemo(() => {
     if (!dc) return null;
     if (!dc.clave) return { que: 'verificar', t: 'Verifica tu cuenta', x: 'Con eso guardamos tu nombre, sale tu tarjeta de Servidor y puedes anotarte desde aquí.', b: 'Verificarme', ir: 'cuenta/verificar' };
-    if (drops && (drops.cerrados || []).length) return { que: 'drop', t: 'Tienes un Drop', x: 'Está esperando que lo abras.', b: 'Abrirlo', drop: 1 };
+    // el Drop por abrir ya tiene su círculo, siempre a la vista (`flotantes.jsx`)
     const e = P && P.listo ? P.prueba : null;
     if (e && e.puede && !(P.premium && P.premium.prueba)) return { que: 'premium', t: '14 días gratis', x: 'Premium: más premios en cada nivel del Pase y todas las plazas.', b: 'Probar 14 días gratis', ir: 'pase' };
     return null;
-  }, [dc, drops, P]);
+  }, [dc, P]);
   // se decide una vez por visita: si hoy ya saltó otra cosa, esta no sale
   const [sale, setSale] = useState(null);
   useEffect(() => { if (cual && sale === null) setSale(unaPorDia(cual.que) ? cual.que : ''); }, [cual, sale]);
@@ -734,7 +708,7 @@ function Sola({ ir, dc, drops, P }) {
       <div>
         <b className="gr">{cual.t}</b>
         <p>{cual.x}</p>
-        <Boton tono="n" chico onClick={(e) => { const el = e.currentTarget; cerrar(); if (cual.drop) abrirPrimero(el); else ir(cual.ir); }}>{cual.b}</Boton>
+        <Boton tono="n" chico onClick={() => { cerrar(); ir(cual.ir); }}>{cual.b}</Boton>
       </div>
     </aside>
   );
@@ -788,7 +762,7 @@ export default function Lobby({ liga, ruta, ir }) {
       <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} dc={dc} />
       <Publicaciones liga={liga} ir={ir} />
       <LosQueMandan liga={liga} ir={ir} />
-      <Sola ir={ir} dc={dc} drops={drops} P={P} />
+      <Sola ir={ir} dc={dc} P={P} />
       <VentanaAnotar liga={liga} c={anotar} estado={estado} alCerrar={() => setAnotar(null)} ir={ir} />
     </main>
   );

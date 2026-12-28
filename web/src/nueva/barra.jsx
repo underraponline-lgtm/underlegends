@@ -37,7 +37,7 @@ export function useBarra(caja, mega, setMega, marcada) {
     for (let i = 1; i < 9; i++) cab.classList.remove('cbq' + i);
     const cabe = () => {
       const f = an.getBoundingClientRect().right - parseFloat(getComputedStyle(an).paddingRight) + 1;
-      return [...an.children].every((e) => !e.offsetWidth || e.getBoundingClientRect().right <= f);
+      return [...an.children].every((e) => !e.offsetWidth || getComputedStyle(e).position === 'fixed' || e.getBoundingClientRect().right <= f);
     };
     if (W.innerWidth > CEL) for (let i = 1; i < 9 && !cabe(); i++) cab.classList.add('cbq' + i);
     pon(activa());
@@ -62,8 +62,8 @@ export function useBarra(caja, mega, setMega, marcada) {
   }, [mide, caja]);
   const antes = useRef(marcada);
   useLayoutEffect(() => {
-    if (antes.current !== marcada) { antes.current = marcada; sobreQue(null); }
-  }, [marcada, sobreQue]);
+    if (antes.current !== marcada) { antes.current = marcada; mide(); sobreQue(null); }
+  }, [marcada, sobreQue, mide]);
   useEffect(() => () => clearTimeout(espera.current), []);
 
   const entra = (e) => {

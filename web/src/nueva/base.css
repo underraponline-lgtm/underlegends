@@ -406,28 +406,12 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 }
 @media(max-width:350px){.mam{display:none}}
 
-/* ── lo que flota abajo (flotantes.jsx) ── */
-.nv-flo{position:fixed;z-index:56;right:22px;bottom:calc(22px + var(--sb));width:66px;height:66px;border-radius:50%;background:#2a123f;border:4px solid #fff;color:#fff;display:grid;place-items:center;box-shadow:4px 5px 0 rgba(3,3,4,.7);transition:scale .15s var(--sale)}
-.nv-flo svg{width:30px;height:30px}
-.nv-flo span{position:absolute;left:50%;top:100%;translate:-50% -9px;background:#08080a;font-weight:800;font-size:16px;line-height:1;padding:3px 7px}
-.nv-flo i{position:absolute;right:-6px;top:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--m);font:900 17px/26px Archivo,sans-serif;text-align:center;padding:0 6px}
-.nv-flo:active{scale:.94}
-.nv-radio{position:fixed;z-index:56;left:22px;bottom:calc(22px + var(--sb));display:flex;align-items:center;max-width:min(300px,calc(100vw - 120px));background:#141418;box-shadow:4px 5px 0 rgba(3,3,4,.7);border-radius:34px 6px 6px 34px}
-.nv-radio-b{width:64px;height:64px;flex:none;border-radius:50%;border:4px solid #fff;background:#030304;color:var(--a);display:grid;place-items:center}
-.nv-radio-b svg{width:28px;height:28px}
-.nv-radio.on .nv-radio-b{background:var(--a);color:#111}
-.nv-radio-t{min-width:0;padding:6px 14px 6px 10px;font-size:16px;line-height:1.2}
-.nv-radio-t b,.nv-radio-t>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nv-radio-t b{font-weight:900}
-.nv-radio-t>span{color:#c9c9d1}
-.nv-radio-t div{display:flex;gap:4px;margin-top:4px}
-.nv-radio-t div button{min-height:44px;padding:0 10px;font-weight:800;font-size:16px}
-.nv-radio-t div [aria-pressed=true]{background:var(--b);color:#111}
-@media(max-width:740px){
-.nv-flo{right:14px;bottom:calc(84px + var(--sb));width:56px;height:56px}
-.nv-radio{left:14px;bottom:calc(84px + var(--sb))}
-.nv-radio:not(.on) .nv-radio-t{display:none}
-.nv-radio-b{width:54px;height:54px}
+/* ── ULAYA en el Lobby de computadora: abajo a la derecha, como en la maqueta. Lo demás que flota está en `flotantes.css` ── */
+@media(min-width:741px){
+.cab .ula.ula-lob{position:fixed;z-index:56;right:22px;bottom:calc(22px + var(--sb,0px))}
+.cab .ula.ula-lob>button,.cab .ula.ula-lob>button img{width:68px;height:68px}
+.cab .ula.ula-lob>button img{border-width:4px;box-shadow:4px 5px 0 rgba(3,3,4,.7)}
+.cab .ula.ula-lob>button i{right:-5px;top:-5px;width:28px;height:28px;font-size:19px;line-height:28px}
 }
 
 /* ── lo de Tu cuenta → La app: menos animaciones, letra grande y alto contraste (las clases las pone la app, como hoy) ── */

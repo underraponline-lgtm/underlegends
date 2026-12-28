@@ -129,10 +129,10 @@ export function Boton({ tono = 'm', onClick, href, cargando = false, chico = fal
  * La cara de alguien, redonda. `k`: su clave; `n`: su nombre (para quien no está en la tabla y para la silueta); `t`: el
  * lado en píxeles (`0`: la medida la pone el CSS de quien la usa). La foto sale de la Liga, que ya respeta «Ocultar mi foto»: sin foto, o si no carga, la silueta.
  */
-export function Cara({ n, k, t = 48, className, lazy = true }) {
+export function Cara({ n, k, t = 48, className, lazy = true, grande = false }) {
   const liga = useLiga();
   const [mal, setMal] = useState('');
-  const px = t > 130 ? 1024 : 256;
+  const px = t > 130 || grande ? 1024 : 256;
   const src = liga ? ((k && liga.avUrl(k, px)) || (n && liga.avNombre ? liga.avNombre(n, px) : null)) : null;
   const nombre = n || (liga && k ? liga.nombreDe(k, '') : '');
   const usa = src && mal !== src ? src : siluetaDe(nombre);

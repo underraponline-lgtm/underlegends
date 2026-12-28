@@ -109,7 +109,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
       <div className="an">
         <a className="ma" href="#/" aria-label="Under Legends, al Lobby">
           <img src="/ul-blanco.png" alt="" width="57" height="46" />
-          <span className="ma-n">Under Legends<b>Rap en español</b></span>
+          <span className="ma-n">Under Legends</span>
           <b className="mam" aria-hidden="true">Under<br />Legends</b>
         </a>
         <nav aria-label="Páginas" id="nav" {...barra.nav}>
@@ -345,11 +345,11 @@ function useUlaya() {
   }, []);
   return { oculta, abierta, boton, esconder, cerrar, abrir: () => setAbierta(true) };
 }
-/** El botón de ULAYA, arriba junto al buscador (en el celular vive en el Menú) */
-function BotonUlaya({ U }) {
+/** El botón de ULAYA: en el Lobby de computadora flota abajo a la derecha; en las demás, arriba junto al buscador (en el celular vive en el Menú) */
+function BotonUlaya({ U, lobby }) {
   if (U.oculta) return null;
   return (
-    <div className="ula" id="ula">
+    <div className={'ula' + (lobby ? ' ula-lob' : '')} id="ula">
       <button type="button" id="ulb" ref={U.boton} aria-label="Pregúntale a ULAYA" aria-haspopup="dialog" aria-expanded={U.abierta} onClick={U.abrir}>
         <img src="/pj/ulaya.webp" alt="" width="128" height="128" decoding="async" /><i aria-hidden="true">?</i>
       </button>
@@ -388,13 +388,13 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
     <>
       <a className="sal0" href="#nv-pagina" onClick={(e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); const el = r.getElementById && r.getElementById('nv-pagina'); if (el) el.focus(); }}>Saltar al contenido</a>
       {/* la Entrada trae su propia barra (como en la maqueta): sin la cabecera ni la barra de abajo */}
-      {sola ? null : <Cabecera liga={liga} ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
+      {sola ? null : <Cabecera liga={liga} ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} lobby={ruta.nombre === 'lobby'} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
       <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} conUlaya={!U.oculta} />
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
       <Pie liga={liga} ir={ir} onRedes={hayRedes ? () => abrir('red') : null} />
       {sola ? null : <Abajo liga={liga} ruta={ruta} ir={ir} dc={dc} menu={MENU} onYo={() => abrir('yo')} />}
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
-      {dc && dc.clave && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} /></Suspense> : null}
+      {dc && dc.clave && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <Hoja abierta={hoja === 'yo'} alCerrar={cerrar} etiqueta="Tu cuenta" lado="der" fondo={muro && !dc ? muro : 'negro'}>{hoja === 'yo' ? <Yo liga={liga} dc={dc} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <RedesPremio abierta={hoja === 'red'} alCerrar={cerrar} ir={ir} />

@@ -12,6 +12,8 @@ import { Bandera, Cara, Escudo, Foto } from '../piezas.jsx';
 import { cercaTx, gpsGuardado, km } from './plazas_util.jsx';
 import { miniatura, useCatalogo } from './videos_datos.jsx';
 import { pedirLista } from './eventos_util.jsx';
+import { useDetalle } from './ligas_util.jsx';
+import { EscudoCrew } from './comunidad_util.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
@@ -468,4 +470,143 @@ export function LosQueMandan({ liga, ir }) {
       </div>
     </div></section>
   );
+}
+
+// ── la noticia de la portada: lo más grande de estos días con su foto y sus comentarios, y lo que anunció la Liga ──
+const NOTI_RAP = ['Se lo ganó', 'Quiero revancha', 'El lunes voy yo'];
+function noticiasDe(liga) {
+  const N = [];
+  const hace = (t) => (liga.ahora - utc(t)) / 864e5;
+  const cara = (n, k) => ({ n, k: k || (liga.fila(n) || {}).k || '' });
+  if (liga.muroListo) {
+    let cazas = 0, titulos = 0;
+    for (const it of liga.muroLimpio()) {
+      if (!it || !it.id) continue;
+      const d = hace(it.t);
+      const ks = ksDe(it), gente = (it.quien || []).map((n, i) => cara(limpio(liga.nombreDe && ks[i] ? liga.nombreDe(ks[i], n) : n), ks[i]));
+      if (it.tipo === 'caza' && it.a && d < 3 && cazas < 1 && gente.length) {
+        cazas += 1;
+        N.push({ it, tit: y(gente.map((g) => g.n)) + (gente.length > 1 ? ' cazaron a ' : ' cazó a ') + limpio(it.a),
+          tx: (gente.length > 1 ? 'Le ganaron' : 'Le ganó') + (it.ev ? ' en ' + nombreEv(it.ev, it.ll) : '') + (it.pts ? ' y ' + (gente.length > 1 ? 'cobraron ' : 'cobró ') + num(it.pts) + ' puntos' : '') + '.',
+          caras: [cara(limpio(it.a))], ruta: 'publicaciones' });
+      } else if (it.tipo === 'campeon' && d < 3 && titulos < 2 && gente.length && !SIN_NOMBRE.test(nombreEv(it.ev, it.ll))) {
+        titulos += 1;
+        N.push({ it, tit: y(gente.map((g) => g.n)) + (gente.length > 1 ? ' ganan ' : ' gana ') + nombreEv(it.ev, it.ll),
+          tx: it.part ? num(it.part) + ' raperos entraron y ' + (gente.length > 1 ? 'sólo quedaron ' + (gente.length === 2 ? 'ellos dos.' : 'ellos.') : 'sólo quedó uno.') : 'En ' + limpio((liga.svs[it.sv] || {}).nombre || siglaDe(it.sv)) + '.',
+          caras: gente.slice(0, 3), ruta: it.ll != null ? 'llave/' + encodeURIComponent(it.ll) : 'publicaciones' });
+      }
+    }
+  }
+  // primero la caza, como en la maqueta; y entre los títulos, el de quien tiene foto
+  const conFoto = (x) => (x.it.tipo === 'caza' ? 2 : 0) + (x.caras.some((c) => c.k && liga.avUrl(c.k, 1024)) ? 1 : 0);
+  N.sort((a, b) => conFoto(b) - conFoto(a));
+  for (const x of (liga.d && liga.d.novedades) || []) {
+    if (!x || !x.tit || !x.tx || !(hace(x.t) < 7)) continue;
+    N.push({ of: x, tit: limpio(x.tit), tx: limpio(x.tx), t: x.t });
+  }
+  return N.slice(0, 5);
+}
+export function Noticias({ liga, ir }) {
+  const E = useComentarios();
+  const N = useMemo(() => noticiasDe(liga), [liga]);
+  const [i, setI] = useState(0);
+  const [ve, setVe] = useState(false);
+  const [msg, setMsg] = useState('');
+  const [va, setVa] = useState(false);
+  const caja = useRef(null), campo = useRef(null), boton = useRef(null);
+  useEffect(() => {
+    if (!ve) return undefined;
+    const raiz = caja.current && caja.current.getRootNode();
+    const f = (e) => { if (caja.current && !(e.composedPath ? e.composedPath() : []).includes(caja.current)) setVe(false); };
+    const k = (e) => { if (e.key === 'Escape') { setVe(false); if (boton.current) boton.current.focus(); } };
+    raiz.addEventListener('pointerdown', f); W.addEventListener('keydown', k);
+    return () => { raiz.removeEventListener('pointerdown', f); W.removeEventListener('keydown', k); };
+  }, [ve]);
+  const n = Math.min(i, N.length - 1), x = N[n];
+  const hilo = useMemo(() => (x && x.it ? delHilo(x.it, liga.ahora).filter((c) => c.et === 'v' && c.tx) : []), [x, liga, E.por]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!x) return null;
+  const r2 = liga.d && liga.d.r2;
+  // la del lunes trae todos los multiplicadores: aquí van los tres más altos, y el resto está en la tira de arriba
+  const MU = [...String(x.of ? x.of.tx : '').matchAll(/([A-Z]{2,6})\s*×\s*(\d+(?:[.,]\d+)?)/g)].map((m) => [m[1], Number(m[2].replace(',', '.')), m[2]]);
+  // lo de la Liga llega entero, con sus emojis: en la portada va su primera idea
+  const corto = (s) => { const t = limpio(s).replace(/\p{Extended_Pictographic}|\ufe0f/gu, ' ').replace(/\s+/g, ' ').trim(); const p = t.match(/^.{20,150}?[.!?](?=\s|$)/); return p ? p[0] : t.length > 150 ? t.slice(0, 147).replace(/\s+\S*$/, '') + '…' : t; };
+  const tx = MU.length >= 4 ? MU.sort((a, b) => b[1] - a[1]).slice(0, 3).map((m) => m[0] + ' ×' + m[2]).join(', ') + '. Son los que más dan esta semana.' : x.of ? corto(x.tx) : x.tx;
+  const abrir = () => {
+    if (x.ruta) { ir(x.ruta); return; }
+    const u = String(x.of.link || '');
+    if (/^#\//.test(u)) ir(u); else if (u) abrirAfuera(u); else ir('publicaciones');
+  };
+  const paso = (d) => { setVe(false); setMsg(''); setI((n + d + N.length) % N.length); };
+  const mandar = async (t) => {
+    if (va || !String(t || '').trim()) return;
+    if (!quienMira().dc) { if (W.urlLogin) location.href = W.urlLogin('s'); return; }
+    setVa(true); setMsg('');
+    const r = await comentar(x.it, String(t).trim()).catch(() => ({ ok: false }));
+    setVa(false);
+    if (r && r.ok) { if (campo.current) campo.current.value = ''; } else setMsg((r && r.msg) || 'No se pudo: prueba de nuevo.');
+  };
+  const flecha = (d) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d={d} /></svg>;
+  return (
+    <div className="dia nti" ref={caja}>
+      <div className={'hj' + (quieto() ? '' : ' cam')} key={n}>
+        <button type="button" onClick={abrir}><span className="gr">{x.of ? corto(x.tit) : x.tit}</span><p>{tx}</p></button>
+        {x.of ? <figure className="li">{r2 ? <Foto src={r2 + '/web/k-insignia-oro.webp'} lazy={false} /> : null}</figure>
+          : <figure className={x.caras.length > 1 ? 'do' : undefined}>{x.caras.map((c, j) => <Cara key={c.k || j} k={c.k || undefined} n={c.n} t={0} grande lazy={false} />)}</figure>}
+      </div>
+      {x.it ? (
+        <div className={'nt' + (hilo.length ? '' : ' lb-vac')} hidden={!ve}>
+          {hilo.length ? null : <p className="lb-nadie">Todavía nadie comentó. Empieza tú.</p>}
+          <ul className="hil" tabIndex={0} aria-label="Comentarios" hidden={!hilo.length}>{hilo.map((c) => <li key={c.id}><Cara k={c.k} n={c.n} t={0} /><p><b>{autorDe(liga, c)}</b>{limpio(c.tx)}</p></li>)}</ul>
+          <div className="esc">
+            <div className="rap">{NOTI_RAP.map((t) => <button key={t} type="button" disabled={va} onClick={() => mandar(t)}>{t}</button>)}</div>
+            <form onSubmit={(e) => { e.preventDefault(); mandar(campo.current && campo.current.value); }}>
+              <label className="ocu" htmlFor="e-nt">Tu comentario para la noticia</label>
+              <input id="e-nt" ref={campo} maxLength={140} placeholder="Di algo" autoComplete="off" /><button type="submit" className="env" disabled={va}>Enviar</button>
+            </form>
+            {msg ? <p role="status">{msg}</p> : null}
+          </div>
+        </div>
+      ) : null}
+      <div className="ctl">
+        {x.it ? <button type="button" className="lk vtd" ref={boton} aria-expanded={ve} onClick={() => setVe((v) => !v)}>{ve ? 'Ocultar' : hilo.length ? hilo.length + (hilo.length === 1 ? ' comentario' : ' comentarios') : 'Comentar'}</button>
+          : <button type="button" className="lk vtd" onClick={abrir}>Ver más</button>}
+        {N.length > 1 ? <>
+          <button type="button" id="na" aria-label="Noticia anterior" onClick={() => paso(-1)}>{flecha('M15 4l-8 8 8 8')}</button>
+          <button type="button" id="ns" aria-label="Noticia siguiente" onClick={() => paso(1)}>{flecha('M9 4l8 8-8 8')}</button>
+        </> : null}
+      </div>
+    </div>
+  );
+}
+
+/** Tu crew debajo de la noticia: quién ya sumó esta semana, quién falta y cuánto lleva para subir de categoría */
+export function MiCrew({ liga, crew, k, ir }) {
+  const T = liga.d.crews_tiers || {};
+  const nom = limpio(crew.crew);
+  const sem = (T.gente && T.gente[crew.crew]) || {};
+  const gente = (crew.gente || []).map((n) => { const f = liga.fila(n); return { n: limpio(f ? f.n : n), k: f ? f.k : '', p: Number(sem[f ? f.k : '']) || 0 }; });
+  const van = gente.filter((g) => g.p > 0).sort((a, b) => b.p - a.p), faltan = gente.filter((g) => !g.p).sort((a, b) => (a.k === k) - (b.k === k));
+  const total = Object.values(sem).reduce((s, p) => s + (Number(p) || 0), 0), meta = (T.sube || [])[crew.tier || 0];
+  const tu = (g) => (g.k && g.k === k ? 'tú' : g.n);
+  const dice = van.length ? mayus(tu(van[0])) + (van[0].k === k ? ' ya sumaste ' : ' ya sumó ') + num(van[0].p) + '. '
+    + (faltan.length ? (faltan.length > 3 ? 'Faltan ' + faltan.length : (faltan.length > 1 || tu(faltan[0]) === 'tú' && faltan.length > 1 ? 'Faltan ' : tu(faltan[0]) === 'tú' ? 'Faltas ' : 'Falta ') + y(faltan.map(tu))) : 'Ya sumaron todos')
+    : 'Esta semana nadie sumó todavía. Empieza tú';
+  return (
+    <button type="button" className="vs crw" onClick={() => ir('crew/' + encodeURIComponent(crew.clave || crew.crew))}>
+      <EscudoCrew logo={crew.logo} nombre={nom} sigla={crew.sigla} className="lb-ec" />
+      <span><b>{nom}</b>{meta ? <span className="bar2" style={{ '--w': Math.max(3, Math.min(100, Math.round(total / meta * 100))) + '%', display: 'block' }}><i /></span> : null}<small>{dice}</small></span>
+    </button>
+  );
+}
+
+/** El afiche de la liga más movida, para el cuadro «Ligas». Se pide con la página ya quieta; hasta entonces, su escudo */
+function AficheLiga({ liga, L }) {
+  const { det } = useDetalle(liga.d.sello);
+  const x = L.map((l) => det[l.id]).find((l) => l && l.flyer && l.flyer.u);
+  return x ? <Foto src={x.flyer.u} /> : null;
+}
+export function CuadroLigas({ liga, L }) {
+  const [ya, setYa] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setYa(true), 1800); return () => clearTimeout(t); }, []);
+  return <span className="ob lb-af"><Foto src={liga.logo(L[0].sv)} className="lb-lgo" />{ya ? <AficheLiga liga={liga} L={L} /> : null}</span>;
 }
