@@ -137,7 +137,7 @@
 .pf-zri .pf-zcb p{font-weight:700}
 .pf-zvs{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,340px);gap:24px 30px;align-items:center;min-height:392px}
 .pf-zy1 .pf-zt{height:350px;rotate:-2deg}
-.pf-zy2 img,.pf-zsc{height:350px;width:auto;rotate:2deg;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4))}
+.pf-zy2 .pf-zt,.pf-zsc{height:350px;width:auto;rotate:2deg;filter:drop-shadow(0 12px 14px rgba(0,0,0,.4))}
 .pf-zsc{width:240px;background:#0b0b0d;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:20px;font-size:16px;font-weight:700}
 .pf-zsc .pf-gr{font-size:40px;line-height:.95;overflow-wrap:anywhere}
 .pf-zmk{text-align:center}
@@ -250,7 +250,7 @@
 .pf-zvs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 14px}
 .pf-zmk{grid-column:1/-1;order:2;min-height:196px}
 .pf-zda{order:3;padding:12px 12px 4px}
-.pf-zy1 .pf-zt,.pf-zy2 img{height:auto;width:min(41vw,240px)}
+.pf-zy1 .pf-zt,.pf-zy2 .pf-zt{height:auto;width:min(41vw,240px)}
 .pf-zy1 .pf-zt.pf-t{aspect-ratio:640/934}
 .pf-zsc{width:min(41vw,240px);height:auto;aspect-ratio:640/934;padding:14px}
 .pf-zsc .pf-gr{font-size:7.4vw}
@@ -426,7 +426,7 @@
 .pf-zrv b{display:block;font-weight:900;font-size:21px;line-height:1.15}
 .pf-zrv [aria-pressed=true]{outline:5px solid #fff}
 .pf-zvs{min-height:320px}
-.pf-zy1 .pf-zt,.pf-zy2 img,.pf-zsc{height:300px}
+.pf-zy1 .pf-zt,.pf-zy2 .pf-zt,.pf-zsc{height:300px}
 .pf-zsc{width:206px}
 .pf-zms b{font-size:126px}
 .pf-zcs{margin-top:14px}
@@ -589,7 +589,7 @@ form.pf-zpi0{gap:0}
 .pf-zrv small{line-height:1.15}
 .pf-zrv [aria-pressed=true]{outline-width:4px}
 .pf-zvs{grid-template-columns:auto minmax(0,1fr) auto minmax(0,304px);gap:18px;min-height:0}
-.pf-zy1 .pf-zt,.pf-zy2 img,.pf-zsc{height:264px}
+.pf-zy1 .pf-zt,.pf-zy2 .pf-zt,.pf-zsc{height:264px}
 .pf-zsc{width:181px;padding:14px}
 .pf-zsc .pf-gr{font-size:30px}
 .pf-zms b{font-size:104px}
@@ -751,9 +751,9 @@ button.pf-zga{width:100%;height:100%}
 .pf-zrv{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*clamp(18px,3vw,40px));padding:4px clamp(18px,3vw,40px)}
 .pf-zrv button{flex:0 0 286px;min-height:88px}
 .pf-zvs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.pf-zy1 .pf-zt,.pf-zy2 img,.pf-zsc{height:auto;justify-self:center}
+.pf-zy1 .pf-zt,.pf-zy2 .pf-zt,.pf-zsc{height:auto;justify-self:center}
 .pf-zy1,.pf-zy2{display:grid;justify-items:center}
-.pf-zy1 .pf-zt,.pf-zy2 img,.pf-zsc{width:min(38vw,220px)}
+.pf-zy1 .pf-zt,.pf-zy2 .pf-zt,.pf-zsc{width:min(38vw,220px)}
 .pf-zms b{font-size:92px}
 .pf-zlg{gap:16px 14px}
 .pf-zl0,.pf-zl5{height:104px}
@@ -1023,7 +1023,7 @@ button.pf-zga{width:100%;height:100%}
 .pf-cta .pf-zvt h3.pf-gr{word-spacing:.12em}
 .pf-cta :is(.pf-zl0,.pf-zl5,.pf-zth) img:is([src*="/s-"],[src*="/crew-"]){border-radius:50%;object-fit:cover}
 /* (27/12) en celular el primer número (más de un millón) ocupa su renglón y no pisa al de al lado */
-@media(max-width:740px){.pf-zst .pf-zsn>div:first-child{grid-column:1/-1}}
+@media(max-width:740px){.pf-mio .pf-zst .pf-zsn>div:first-child{grid-column:1/-1}}
 
 /* ── (27/12) Lo que faltaba de la maqueta: los Momentos, los emblemas, la escalera de la meta, la segunda tarjeta de la noche,
    las banderas de «Tus rivales» y «Lo que llevas puesto». Reglas de la maqueta, tal cual (herramienta: igual/ig-perfil/agrega.py) ── */
@@ -1120,10 +1120,10 @@ button.pf-zga{width:100%;height:100%}
 .pf-zduo .pf-zt{position:relative;z-index:1;margin-right:-22%}
 /* ── «Tu perfil» (dentro de Tu cuenta): lo que la maqueta de la cuenta trae distinto de la de perfiles ── */
 @media(min-width:1001px){.pf-mio .pf-zhe .pf-zhg{min-height:calc(100svh - 181px);--ta:clamp(326px,calc(100svh - 380px),520px)}}
-.pf-mio .pf-zfa button{transition:transform .3s var(--sale),filter .3s}
+.pf-cta .pf-zfa button{transition:transform .3s var(--sale),filter .3s}
 .pf-mio :is(.pf-zl5,.pf-zm4) img{border-radius:50%;object-fit:cover;background:#0b0b0d;border:3px solid #fff}
 .pf-zhi .pf-zhi0,.pf-zts,.pf-zfl,.pf-zcs,.pf-zrv,.pf-ztj{overscroll-behavior-x:contain}
-.pf-mio .pf-zgt p,.pf-zpr1 p{font-size:16px;line-height:1.3}
+.pf-cta .pf-zgt p,.pf-zpr1 p{font-size:16px;line-height:1.3}
 .pf-zpr1{border-top:2px solid #c4c4c0;padding:10px 0 4px}
 .pf-zpr1 small{color:#a80b52}
 .pf-zpr1 h3{font-size:18px;font-weight:900;line-height:1.2;margin:2px 0}
@@ -1179,3 +1179,14 @@ button.pf-zga{width:100%;height:100%}
 .pf-zl0 .pf-zcwi.pf-zl3{border-radius:0;overflow:visible}
 .pf-zga .pf-zpa0{width:104px;height:104px;border-radius:50%;object-fit:cover}
 @media(max-width:740px){.pf-zga .pf-zpa0{width:84px;height:84px}}
+/* retar: la hora, en el lugar de los enlaces (de la maqueta) */
+.pf-zho3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px;max-width:372px}
+.pf-zho3 button{min-height:58px;background:var(--b);color:#111;text-align:center;line-height:1.1;transition:background-color .15s}
+.pf-zho3 button:hover{background-color:var(--a)}
+.pf-zho3 b{font-weight:900;font-size:20px}.pf-zho3 small{display:block;font-size:16px;font-weight:700}
+.pf-zok{color:var(--a)}
+.pf-zlg .pf-zcwi.pf-zl3{width:74px;height:74px;max-height:none}
+/* la tarjeta del rival, inclinada al otro lado; un solo anillo en los momentos */
+.pf-zy2 .pf-zt img{height:100%;width:100%;rotate:none;filter:none}
+.pf-zhi span .pf-zcwi,.pf-zhi span .pf-zt span{border:0;padding:0;margin:0;background:none}
+.pf-zrv button>.nv-cara{border-radius:0}

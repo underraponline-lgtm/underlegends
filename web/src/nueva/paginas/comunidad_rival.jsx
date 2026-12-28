@@ -49,7 +49,7 @@ function Cuenta({ desde }) {
 }
 
 // las horas para un reto: las próximas de 6 y 9 PM del este (las mismas de `horasLibres()` de panel.jsx)
-function horasReto() {
+export function horasReto() {
   const out = [], ahora = Date.now();
   const enET = (ms) => new Date(new Date(ms).toLocaleString('en-US', { timeZone: 'America/New_York' }));
   const corr = enET(ahora).getTime() - ahora;

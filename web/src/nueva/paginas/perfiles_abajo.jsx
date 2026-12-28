@@ -4,9 +4,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Boton, Hoja } from '../piezas.jsx';
 import { ksDe, limpio, num, rachaDe, siglaDe } from '../../liga.js';
-import { accion } from '../../piezas.jsx';
+import { accion, nombrePais } from '../../piezas.jsx';
 import { sinB } from '../../perfil_datos.js';
 import { escenaDe } from '../../fondos.js';
+import { TEMAS } from '../ajustes_nueva.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { useCompetencias } from '../../competencias_datos.js';
 import { crewDe, useCrews } from '../../crews.js';
@@ -14,7 +15,7 @@ import { miReaccion, useAplausos } from '../../aplausos.js';
 import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.jsx';
 import { usePase, usePaseDe } from '../../pase.js';
 import { EscudoCrew } from './comunidad_util.jsx';
-import { CaraN, Tj, aTarjeta, cl, coma, fechaL, nomEvento, plural, rangoDe, tuSu } from './perfiles_util.jsx';
+import { CaraN, Tj, aTarjeta, cl, coma, fechaL, nomEvento, plural, corto, rangoDe, tuSu } from './perfiles_util.jsx';
 
 const DIAS_N = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
 const MES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -67,6 +68,16 @@ function useSusLigas(liga, k, p) {
   }, [liga, k, p, det, C]);
 }
 
+// «Con Oasis, que manda, y yinn»; con más gente, los dos primeros y cuántos más
+function conQuien(liga, cv, k) {
+  const g = (cv.c.gente || []).filter((x) => x[0] !== k), jefe = g.find((x) => x[1] === 'lider');
+  const L = (jefe ? [jefe] : []).concat(g.filter((x) => x !== jefe)), mas = L.length - 2;
+  if (!L.length) return 'Por ahora, sin nadie más';
+  const n = (x) => limpio(liga.nombreDe(x[0]));
+  if (L.length === 1) return 'Con ' + n(L[0]) + (jefe ? ', que manda' : '');
+  return 'Con ' + n(L[0]) + (jefe ? ', que manda' : '') + (mas > 0 ? ', ' : jefe ? ', y ' : ' y ') + n(L[1]) + (mas > 0 ? ' y ' + mas + ' más' : '');
+}
+
 function Ligas({ liga, k, f, p, D, esYo, ir }) {
   const { xs, lc, asc } = useSusLigas(liga, k, p);
   useCrews();
@@ -78,6 +89,8 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
   const plz = (p && Array.isArray(p.plz) && p.plz) || [];
   if (!xs.length && !lc && !asc && !cv && !svs.length && !plz.length) return null;
   const color = (s) => (liga.svs[s] || {}).color || '#0b0b0d';
+  // el escenario de cada servidor; si no tiene, su color
+  const fondoSv = (s) => { const t = TEMAS[s], r2 = liga.d && liga.d.r2; return { background: color(s) + (t && r2 ? ' url("' + r2 + '/web/' + t[2] + '.webp") center/cover' : '') }; };
   return (
     <>
       <div className="pf-zcb pf-zlh"><h2>{tuSu(esYo, 'Tus ligas y tu gente', 'Sus ligas y su gente')}</h2>
@@ -87,12 +100,12 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
           <button type="button" onClick={() => ir('competencias')}>
             <span className="pf-zl0" style={{ background: '#0b0b0d' }}><b className="pf-gr pf-zl1">{lc.pos}.º</b></span>
             <b>Liga {lc.nv ? lc.nv.charAt(0).toUpperCase() + lc.nv.slice(1) : ''}, grupo {String(lc.g).split('-').pop()}</b>
-            {lc.pos}.º de {lc.tot}: {lc.pg} ganados de {lc.pj}, {lc.pts} puntos
+            {lc.pos === 1 ? 'Primero' : lc.pos + '.º'} de {lc.tot}: {lc.pg} ganados de {lc.pj}, {lc.pts} puntos
           </button>
         ) : null}
         {xs.map((l) => (
           <button key={l.id} type="button" onClick={() => ir('ligas/' + encodeURIComponent(l.id))}>
-            <span className="pf-zl0" style={{ background: color(l.sv) }}>
+            <span className="pf-zl0" style={fondoSv(l.sv)}>
               {l.flyer ? <img className="pf-zl2" alt="" src={l.flyer} loading="lazy" /> : null}
               <img className="pf-zl3 pf-zlo9" alt="" src={liga.logo(l.sv)} loading="lazy" /><b className="pf-gr pf-zl4">{l.pos}.º</b>
             </span>
@@ -101,7 +114,7 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
         ))}
         {asc ? (
           <button type="button" onClick={() => ir('ligas/' + encodeURIComponent(asc[5] || ''))}>
-            <span className="pf-zl0" style={{ background: color(asc[0]) }}>
+            <span className="pf-zl0" style={fondoSv(asc[0])}>
               <img className="pf-zl3 pf-zlo9" alt="" src={liga.logo(asc[0])} loading="lazy" /><b className="pf-gr pf-zl4">{asc[2]}.º</b>
             </span>
             <b>Ascenso a la {limpio(asc[1])}</b>Con {num(asc[3])} puntos{asc[6] ? ', hoy sube' : asc[4] ? ', a ' + num(asc[4]) + ' de subir' : ''}
@@ -114,7 +127,7 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
                 : <b className="pf-gr pf-zl1">{cv.c.sigla || limpio(cv.c.nombre).charAt(0)}</b>}
               {rk.cr && rk.cr[1] > 0 ? <b className="pf-gr pf-zl4">{rk.cr[1]}.º</b> : null}
             </span>
-            <b>{limpio(cv.c.nombre)}</b>{plural((cv.c.gente || []).length, 'miembro', 'miembros')}
+            <b>{limpio(cv.c.nombre)}</b>{conQuien(liga, cv, k)}
           </button>
         ) : null}
         {svs.length ? (
@@ -132,7 +145,10 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
       {plz.length ? (
         <div className="pf-zpz"><p><b>De plazas y otras ligas.</b> Ganó en {plz.map((x) => limpio(x[0]) + (x[1] ? ' (' + limpio(x[1]) + ')' : '')).join(', ')}.</p>
           <button type="button" className="pf-lk" onClick={() => ir('plazas')}>Ver las plazas</button></div>
-      ) : null}
+      ) : (
+        <div className="pf-zpz"><p><b>De plazas y otras ligas.</b> {esYo ? 'Todavía no hay ninguna tuya. ¿Rapeaste en una plaza o en otra liga?' : limpio(f.n) + ' todavía no ha sumado ninguna batalla de afuera.'}</p>
+          {esYo ? <button type="button" className="pf-lk" onClick={() => ir('ajustes/videos')}>Sumar una batalla</button> : null}</div>
+      )}
     </>
   );
 }
@@ -145,6 +161,19 @@ function pubsDe(p) {
   let previo = null;
   [...mu].reverse().forEach((m) => { if (m.tipo !== 'rango') return; if (previo === m.rg) fuera.add(m.id); previo = m.rg; });
   return mu.filter((m) => !fuera.has(m.id));
+}
+const capital = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '');
+/** Lo que publicó, en primera persona, y la línea de abajo: `['Cacé a Inku y cobré 5.250', 'Desgracias en Tokyo 36']` */
+function dicho(liga, it, v) {
+  const ev = it.ev ? corto(limpio(it.ev)) : '', sv = limpio(((liga.svs || {})[it.sv] || {}).nombre || '');
+  const con = (it.quien || []).slice(1).map(sinB), y = con.length === 1 ? ' con ' + con[0] : con.length === 2 ? ' con ' + con.join(' y ') : con.length ? ' con ' + con[0] + ' y ' + (con.length - 1) + ' más' : '';
+  if (it.tipo === 'racha' && it.racha) return ['Llevo ' + (['', '', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'][it.racha] || it.racha) + ' eventos seguidos', ''];
+  if (it.tipo === 'caza' && it.a) return ['Cacé a ' + limpio(liga.aka ? liga.aka(it.a) : it.a) + y + (y ? ' y cobramos ' : ' y cobré ') + num(it.pts), [it.cat ? 'Era ' + limpio(it.cat) + '.' : '', ev ? 'En ' + ev : ''].filter(Boolean).join(' ')];
+  if (it.tipo === 'campeon' && ev) return ['Gané ' + ev + y, [it.part ? it.part + ' raperos' : '', sv].filter(Boolean).join(', ')];
+  if (it.tipo === 'crewunion' && it.nombre) return ['Me uní a ' + limpio(it.nombre), ''];
+  if (it.tipo === 'rango' && it.rg) return ['Pasé a rango ' + it.rg, ''];
+  if (it.tipo === 'pase' && it.nivel) return ['Llegué al nivel ' + it.nivel + ' del Pase', ''];
+  return [aTarjeta(v[1]), ''];
 }
 const TIPOS = [['campeon', 'Campeón'], ['caza', 'Se busca'], ['rango', 'Rango'], ['pase', 'Pase'], ['tarjeta', 'Tarjetas']];
 const sinD = (t) => aTarjeta(String(t || '').replace(/ (con|de) Discord/g, ''));
@@ -211,82 +240,26 @@ function Pie({ liga, it, A, P, dc, destino }) {
   );
 }
 
-function Publicaciones({ liga, k, pubs, dc, ir }) {
-  const movil = useAncho('(max-width:900px)');
-  const [fil, setFil] = useState('');
-  const [pag, setPag] = useState(0);
-  const A = useAplausos();
-  useComentarios();
-  const P = usePase(!!dc);
-  const BG = movil ? 2 : 4, PQ = movil ? 4 : 6;
-  const L = pubs.filter((x) => !fil || x.it.tipo === fil);
-  const G = L.slice(0, BG);
-  const R = L.slice(BG);
-  const n = Math.max(1, Math.ceil(R.length / PQ));
-  const pg = Math.min(pag, n - 1);
-  const hay = TIPOS.filter(([t]) => pubs.some((x) => x.it.tipo === t));
-  const va = (v) => { const d = v[4]; return d && d.llave ? () => ir('llave/' + encodeURIComponent(d.llave)) : null; };
-  return (
-    <div className="pf-zpn2 pf-p-pub" role="tabpanel" aria-label="Publicaciones">
-      {hay.length > 1 ? (
-        <div className="pf-zfl pf-zfp" role="group" aria-label="Filtrar publicaciones">
-          <button type="button" aria-pressed={!fil} onClick={() => { setFil(''); setPag(0); }}>Todo {pubs.length}</button>
-          {hay.map(([t, n2]) => <button key={t} type="button" aria-pressed={fil === t} onClick={() => { setFil(t); setPag(0); }}>{n2} {pubs.filter((x) => x.it.tipo === t).length}</button>)}
-        </div>
-      ) : null}
-      <div className={cl('pf-zpb', !R.length && 'pf-zpb1')}>
-        <div>
-          {G.map(({ it, v }) => {
-            const es = escenaDe(liga.svDe(it) || '');
-            const d = va(v);
-            const arte = <>{es ? <img className="pf-zpf" alt="" src={es} loading="lazy" /> : null}<Tj liga={liga} k={k} carta="temporada" /></>;
-            return (
-              <article key={it.id || v[1]} className="pf-zg">
-                {d ? <button type="button" className="pf-zga" onClick={d}>{arte}<u>Ver la llave</u></button> : <div className="pf-zga">{arte}</div>}
-                <div className="pf-zgt"><small>{aTarjeta(v[0])}{v[3] ? ', ' + v[3] : ''}</small><h3 className="pf-gr">{aTarjeta(v[1])}</h3>
-                  <Pie liga={liga} it={it} A={A} P={P} dc={dc} /></div>
-              </article>
-            );
-          })}
-        </div>
-        {R.length ? (
-          <div className="pf-zpr0">
-            {R.slice(pg * PQ, pg * PQ + PQ).map(({ it, v }) => (
-              <article key={it.id || v[1]}>
-                <small>{aTarjeta(v[0])}{v[3] ? ', ' + v[3] : ''}</small>
-                <h3>{aTarjeta(v[1])}</h3>
-                <Pie liga={liga} it={it} A={A} P={P} dc={dc} destino={va(v)} />
-              </article>
-            ))}
-            {n > 1 ? (
-              <div className="pf-zpg"><button type="button" disabled={!pg} onClick={() => setPag(pg - 1)}>Más nuevas</button>
-                <span role="status">{pg + 1} de {n}</span><button type="button" disabled={pg >= n - 1} onClick={() => setPag(pg + 1)}>Más viejas</button></div>
-            ) : null}
-          </div>
-        ) : null}
-      </div>
-      <button type="button" className="pf-lk" onClick={() => ir('publicaciones')}>Ver todas las publicaciones</button>
-    </div>
-  );
-}
-
 // En «Tu perfil» (la maqueta de la cuenta): una sola tanda en dos columnas, de la más nueva a la más vieja; las primeras
 // cinco que tienen con qué (un título, una caza, un rango) llevan su cartel, y las demás van en texto
 const CON_ARTE = 5;
-function PublicacionesMio({ liga, k, pubs, dc, ir }) {
+function Publicaciones({ liga, k, pubs, dc, ir, mio }) {
   const movil = useAncho('(max-width:740px)');
   const [fil, setFil] = useState('');
   const [pag, setPag] = useState(0);
   const A = useAplausos();
   useComentarios();
   const P = usePase(!!dc);
-  const PQ = movil ? 5 : 10;
-  const L = pubs.filter((x) => !fil || x.it.tipo === fil);
+  const PQ = movil ? 5 : mio ? 10 : 6;
+  const L0 = pubs.filter((x) => !fil || x.it.tipo === fil);
+  // en el perfil de otro, los carteles van fijos a la izquierda: sus títulos y sus cazas más nuevos
+  const G = mio ? [] : L0.filter((x) => (x.it.tipo === 'campeon' || x.it.tipo === 'caza')).slice(0, movil ? 2 : 4);
+  const L = L0.filter((x) => !G.includes(x));
   const n = Math.max(1, Math.ceil(L.length / PQ));
   const pg = Math.min(pag, n - 1);
   const hay = TIPOS.filter(([t]) => pubs.some((x) => x.it.tipo === t));
   const va = (v) => { const d = v[4]; return d && d.llave ? () => ir('llave/' + encodeURIComponent(d.llave)) : null; };
-  const conArte = new Set(pubs.filter((x) => ['campeon', 'caza', 'rango'].indexOf(x.it.tipo) >= 0).slice(0, CON_ARTE).map((x) => x.it));
+  const conArte = new Set(!mio ? G.map((x) => x.it) : pubs.filter((x) => ['campeon', 'caza', 'rango'].indexOf(x.it.tipo) >= 0).slice(0, CON_ARTE).map((x) => x.it));
   const arte = (it) => {
     if (it.tipo === 'rango') return <b className="pf-gr pf-zrs">{it.rg}</b>;
     const es = escenaDe(liga.svDe(it) || '');
@@ -298,6 +271,23 @@ function PublicacionesMio({ liga, k, pubs, dc, ir }) {
     }
     return <>{fondo}<Tj liga={liga} k={k} carta="temporada" /></>;
   };
+  const una = ({ it, v }) => {
+          const d = va(v);
+          const cab = <small>{(TIPOS.find(([t]) => t === it.tipo) || [0, { racha: 'Racha', crewunion: 'Crew' }[it.tipo] || capital(aTarjeta(v[0]))])[1].replace('Tarjetas', 'Tarjeta')}{v[3] ? ', ' + String(v[3]).replace(/^el /, '') : ''}</small>, [tit, sub] = dicho(liga, it, v);
+          if (!conArte.has(it)) {
+            return <article key={it.id || v[1]} className="pf-zpr1">{cab}<h3>{tit}</h3>{sub ? <p>{sub}</p> : null}<Pie liga={liga} it={it} A={A} P={P} dc={dc} destino={d} /></article>;
+          }
+          return (
+            <article key={it.id || v[1]} className="pf-zg">
+              {d ? <button type="button" className="pf-zga" onClick={d}>{arte(it)}<u>Ver la llave</u></button> : <div className="pf-zga">{arte(it)}</div>}
+              <div className="pf-zgt">{cab}<h3 className="pf-gr">{tit}</h3>{sub ? <p>{sub}</p> : null}<Pie liga={liga} it={it} A={A} P={P} dc={dc} /></div>
+            </article>
+          );
+  };
+  const pie = n > 1 ? (
+          <div className="pf-zpg"><button type="button" disabled={!pg} onClick={() => setPag(pg - 1)}>Más nuevas</button>
+            <span role="status">{pg + 1} de {n}</span><button type="button" disabled={pg >= n - 1} onClick={() => setPag(pg + 1)}>Más viejas</button></div>
+        ) : null;
   return (
     <div className="pf-zpn2 pf-p-pub" role="tabpanel" aria-label="Publicaciones">
       {hay.length > 1 ? (
@@ -306,25 +296,13 @@ function PublicacionesMio({ liga, k, pubs, dc, ir }) {
           {hay.map(([t, n2]) => <button key={t} type="button" aria-pressed={fil === t} onClick={() => { setFil(t); setPag(0); }}>{n2} {pubs.filter((x) => x.it.tipo === t).length}</button>)}
         </div>
       ) : null}
-      <div className="pf-zpb">
-        {L.slice(pg * PQ, pg * PQ + PQ).map(({ it, v }) => {
-          const d = va(v);
-          const cab = <small>{aTarjeta(v[0])}{v[3] ? ', ' + v[3] : ''}</small>;
-          if (!conArte.has(it)) {
-            return <article key={it.id || v[1]} className="pf-zpr1">{cab}<h3>{aTarjeta(v[1])}</h3><Pie liga={liga} it={it} A={A} P={P} dc={dc} destino={d} /></article>;
-          }
-          return (
-            <article key={it.id || v[1]} className="pf-zg">
-              {d ? <button type="button" className="pf-zga" onClick={d}>{arte(it)}<u>Ver la llave</u></button> : <div className="pf-zga">{arte(it)}</div>}
-              <div className="pf-zgt">{cab}<h3 className="pf-gr">{aTarjeta(v[1])}</h3><Pie liga={liga} it={it} A={A} P={P} dc={dc} /></div>
-            </article>
-          );
-        })}
-        {n > 1 ? (
-          <div className="pf-zpg"><button type="button" disabled={!pg} onClick={() => setPag(pg - 1)}>Más nuevas</button>
-            <span role="status">{pg + 1} de {n}</span><button type="button" disabled={pg >= n - 1} onClick={() => setPag(pg + 1)}>Más viejas</button></div>
-        ) : null}
-      </div>
+      {mio ? null : (
+        <div className={cl('pf-zpb', (!L.length || !G.length) && 'pf-zpb1')}>
+          {G.length ? <div>{G.map(una)}</div> : null}
+          {L.length ? <div className="pf-zpr0">{L.slice(pg * PQ, pg * PQ + PQ).map(una)}{pie}</div> : null}
+        </div>
+      )}
+      {mio ? <div className="pf-zpb">{L.slice(pg * PQ, pg * PQ + PQ).map(una)}{pie}</div> : null}
     </div>
   );
 }
@@ -538,7 +516,7 @@ function Recompensa({ liga, f, dc, esYo }) {
   );
 }
 
-function Sobre({ liga, k, f, p, D, dc, esYo, ver, ir, sinEquipo }) {
+function Sobre({ liga, k, f, p, D, dc, esYo, ver, pubs }) {
   const ev = D.enT;
   const c = [0, 0, 0, 0, 0, 0, 0];
   ev.forEach((x) => { c[enET(x.t)[0]] += 1; });
@@ -564,6 +542,11 @@ function Sobre({ liga, k, f, p, D, dc, esYo, ver, ir, sinEquipo }) {
   const sc = Number(f.sc) || 0;
   // su tarjeta de País, si todavía no la tiene: bandera, cruces contra su país y contra otros (`req.pais`)
   const rp = !(f.c || []).includes('pais') && p && p.req && Array.isArray(p.req.pais) && p.req.pais.length === 3 ? p.req.pais : null;
+  const fl = rp ? [1, 2].map((i) => [(Number(rp[i][1]) || 0) - (Number(rp[i][0]) || 0), i - 1]).find((x) => x[0] > 0) : null;
+  const faltaPa = fl && !(fl[1] === 0 && !f.cc) ? fl : null;
+  // el rango más alto que tuvo, si era mejor que el de hoy (sale de sus publicaciones)
+  const tuvo = (pubs || []).filter(({ it }) => it.tipo === 'rango' && ri >= 0 && R.findIndex((x) => x.r === it.rg) >= 0 && R.findIndex((x) => x.r === it.rg) < ri)
+    .map(({ it }) => ({ r: it.rg, t: it.t, c: (R.find((x) => x.r === it.rg) || {}).color })).sort((a, b) => R.findIndex((x) => x.r === a.r) - R.findIndex((x) => x.r === b.r))[0] || null;
   const eq = p && p.eq;
   const hay = filas.length || ev.length >= 3 || act || rp || eq;
   const rec = <Recompensa liga={liga} f={f} dc={dc} esYo={esYo} />;
@@ -585,13 +568,14 @@ function Sobre({ liga, k, f, p, D, dc, esYo, ver, ir, sinEquipo }) {
         <section data-sb="rg">
           <h3>{tuSu(esYo, 'Tu rango', 'Su rango')}</h3>
           <ol className="pf-zrg">
+            {tuvo ? <li style={{ background: tuvo.c, color: '#111' }}><b className="pf-gr">{tuvo.r}</b>{fechaL(tuvo.t)}</li> : null}
             <li style={{ background: act.color, color: '#111' }}><b className="pf-gr">{act.r}</b>Hoy, con {coma(sc)}</li>
             {sig ? <li className="pf-pr2"><b className="pf-gr">{sig.r}</b>Pide {sig.min}</li> : null}
           </ol>
           {sig && sig.min > sc ? (
             <>
               <i className="pf-zba0" style={{ '--v': Math.max(0, Math.min(100, (100 * (sc - act.min)) / Math.max(1, sig.min - act.min))).toFixed(0) + '%' }} />
-              <p>{tuSu(esYo, 'Te faltan', 'Le faltan')} <b>{coma(sig.min - sc)}</b> para la {sig.r}.</p>
+              <p>{tuSu(esYo, 'Te faltan', 'Le faltan')} <b>{coma(sig.min - sc)}</b> para {tuvo && tuvo.r === sig.r ? 'volver a la' : 'la'} {sig.r}.</p>
             </>
           ) : null}
         </section>
@@ -599,9 +583,9 @@ function Sobre({ liga, k, f, p, D, dc, esYo, ver, ir, sinEquipo }) {
       {rp ? (
         <section data-sb="pa">
           <h3>{tuSu(esYo, 'Tu tarjeta de País', 'Su tarjeta de País')}</h3>
-          <p>Está cerrada.</p>
+          <p>Está cerrada.{faltaPa ? <> {tuSu(esYo, 'Te faltan', 'Le faltan')} <b>{['', 'un cruce', 'dos cruces', 'tres cruces'][faltaPa[0]] || faltaPa[0] + ' cruces'}</b> contra {faltaPa[1] ? 'gente de otros países' : 'gente de ' + nombrePais(f.cc)}.</> : null}</p>
           <ul className="pf-zfa0">
-            {[['Bandera', rp[0]], ['Contra gente de su país', rp[1]], ['Contra otros países', rp[2]]].map(([t, q]) => {
+            {[['Bandera', rp[0]], ['Contra ' + (f.cc ? nombrePais(f.cc) : 'gente de su país'), rp[1]], ['Contra otros países', rp[2]]].map(([t, q]) => {
               const a = Math.min(Number(q[0]) || 0, Number(q[1]) || 0), b = Number(q[1]) || 1;
               return <li key={t}><i className={cl('pf-zba0', a < b && 'pf-zma9')} style={{ '--v': (100 * a) / b + '%' }} />{b === 1 ? (a ? t + ' lista' : 'Falta la bandera') : t + ': ' + a + ' de ' + b}</li>;
             })}
@@ -609,7 +593,6 @@ function Sobre({ liga, k, f, p, D, dc, esYo, ver, ir, sinEquipo }) {
         </section>
       ) : null}
       {rec}
-      {sinEquipo ? null : <Equipo liga={liga} p={p} esYo={esYo} ir={ir} />}
     </aside>
   );
 }
@@ -737,13 +720,13 @@ export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0 }
                 {T.map(([id, n, c]) => <button key={id} type="button" role="tab" aria-selected={id === t} tabIndex={id === t ? 0 : -1} onClick={() => setTab(id)}>{n}{c ? <> <small>{c}</small></> : null}</button>)}
               </div>
             ) : null}
-            {t !== 'pub' ? null : mio ? <PublicacionesMio liga={liga} k={k} pubs={pubs} dc={dc} ir={ir} /> : <Publicaciones liga={liga} k={k} pubs={pubs} dc={dc} ir={ir} />}
+            {t === 'pub' ? <Publicaciones liga={liga} k={k} pubs={pubs} dc={dc} ir={ir} mio={mio} /> : null}
             {t === 'eve' ? <Eventos liga={liga} k={k} D={D} esYo={esYo} ir={ir} /> : null}
             {t === 'vid' ? <Videos vs={vs} /> : null}
             {t === 'ins' ? <Insignias ins={ins} /> : null}
-            {mio ? <Puesto liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} /> : null}
+            <Puesto liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />
           </div>
-          <Sobre liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} ver={t === 'sob'} ir={ir} sinEquipo={mio} />
+          <Sobre liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} ver={t === 'sob'} ir={ir} pubs={pubs} />
         </div>
       </div></section>
       <Records liga={liga} f={f} p={p} D={D} esYo={esYo} />

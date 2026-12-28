@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { EscudoCrew } from './comunidad_util.jsx';
 import { limpio, num, siglaDe } from '../../liga.js';
 import { sinB } from '../../perfil_datos.js';
+import { TEMAS } from '../ajustes_nueva.js';
 import { escenaDe } from '../../fondos.js';
 import { crewDe, useCrews } from '../../crews.js';
 import { CaraN, Tj, cl, coma, fechaL, nomEvento, rangoDe, tuSu } from './perfiles_util.jsx';
@@ -70,13 +71,13 @@ export default function Momentos({ liga, k, f, p, D, esYo }) {
     const o = [];
     const mas = (t, ico, c, n, L) => o.push({ t, ico, c, n, L });
     const fondo = escenaDe(f.sv) || (r2 ? r2 + '/web/escena.webp' : '');
-    const tj = () => <Tj liga={liga} k={k} carta="temporada" />;
+    const tj = (c) => <Tj liga={liga} k={k} carta={c && liga.cartaUrl(k, c) ? c : 'temporada'} />;
     const lar = (e) => [fechaL(e.t), e.gente ? e.gente + ' raperos' : '', e.pts ? '+' + num(e.pts) : ''].filter(Boolean).join(', ');
     // su servidor
     if (f.sv && liga.logo(f.sv)) {
       const nom = limpio((liga.svs[f.sv] || {}).nombre || '') || siglaDe(f.sv);
       const ahi = D.evs.filter((e) => String(e.sv).toUpperCase() === String(f.sv).toUpperCase()).length;
-      mas(tuSu(esYo, 'Mi servidor', 'Su servidor'), <img src={liga.logo(f.sv)} alt="" />, (liga.svs[f.sv] || {}).color || '#7b3ff2', 0, [{
+      mas(tuSu(esYo, 'Mi servidor', 'Su servidor'), <img src={liga.logo(f.sv)} alt="" />, (TEMAS[f.sv] || [])[0] || (liga.svs[f.sv] || {}).color || '#7b3ff2', 0, [{
         f: fondo, i: <img className="pf-zlo" src={liga.logo(f.sv)} alt="" />, h: nom,
         x: ahi && D.evs.length ? tuSu(esYo, 'Aquí has competido ' + ahi + ' de tus ' + D.evs.length + ' veces.', 'Aquí ha competido ' + ahi + ' de sus ' + D.evs.length + ' veces.') : '',
       }]);
@@ -98,7 +99,7 @@ export default function Momentos({ liga, k, f, p, D, esYo }) {
     const F = D.evs.filter((e) => e.pu === 'Subcampeón').sort((a, b) => b.t - a.t);
     if (T.length) mas('Títulos', tj(), '#ffd84d', T.length, T.map((e) => ({ f: escenaDe(e.sv) || fondo, i: tj(), h: nomEvento(liga, e), x: 'Campeón. ' + lar(e) })));
     if (F.length) {
-      mas('Finales', r2 ? <img src={r2 + '/web/tc-c.webp'} alt="" /> : tj(), '#d6dade', F.length,
+      mas('Finales', tj('competitivo'), '#d6dade', F.length,
         F.map((e) => ({ f: escenaDe(e.sv) || fondo, i: tj(), h: nomEvento(liga, e), x: tuSu(esYo, 'Llegaste a la final. ', 'Llegó a la final. ') + lar(e) })));
     }
     // sus cazas (de sus publicaciones: a quién, qué era y cuánto cobró)
