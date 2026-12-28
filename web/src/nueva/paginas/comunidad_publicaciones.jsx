@@ -24,7 +24,7 @@ const FORMA = { campeon: 'cam', ligahito: 'cam', podio: 'cam', mesaward: 'cam', 
   crewunion: 'cre', crewnueva: 'cre', crewtier: 'cre', svtop: 'sv', svrecord: 'sv', svmeta: 'sv', svchat: 'cha', svnuevo: 'sv', svtier: 'sv' };
 const FILTRO = { cam: 'campeones', ran: 'rangos', caz: 'busca', pas: 'pase', car: 'cartas', vid: 'videos', cre: 'crews', sv: 'servidores', cha: 'servidores' };
 const FILTROS = [['', 'Todo'], ['campeones', 'Campeones'], ['rangos', 'Rangos'], ['busca', 'Se busca'], ['pase', 'Pase'], ['cartas', 'Tarjetas'],
-  ['videos', 'Videos'], ['servidores', 'Servidores'], ['crews', 'Crews']];
+  ['videos', 'Videos'], ['ligas', 'Ligas'], ['servidores', 'Servidores'], ['crews', 'Crews']];
 const ETIQUETA = { cam: 'Campeón', ran: 'Rango nuevo', caz: 'Se busca', pas: 'Pase', car: 'Tarjetas nuevas', vid: 'Video', cre: 'Crews', sv: 'Servidores', cha: 'En los chats' };
 // lo que se puede felicitar (lo mismo que `APLAUDIBLES` de bot/avisos.js y `LOGROS` de publicaciones2.jsx)
 const FELICITA = { campeon: 1, rango: 1, caza: 1, sobrevivio: 1, pase: 1, sorteo: 1, ligahito: 1, mesaward: 1, podio: 1, top10: 1, subio: 1, racha: 1, svtop: 1 };
@@ -75,7 +75,7 @@ function armar(liga, it) {
   }
   else if (v && v[1]) { ti = it.tipo === 'svred' ? sinEtiquetas(v[1]) : aTarjeta(v[1]); }
   if (!ti) return null;
-  return { it, id: it.id || '', ty, f: FILTRO[ty], ks, ns, ti, p, sv, nsv, bg: escena(sv), et, a: it.a ? ((liga.quien(it.a) || {}).k || '') : '', na: it.a ? liga.aka(it.a) : '' };
+  return { it, id: it.id || '', ty, f: it.tipo === 'ligahito' ? 'ligas' : FILTRO[ty], ks, ns, ti, p, sv, nsv, bg: escena(sv), et, a: it.a ? ((liga.quien(it.a) || {}).k || '') : '', na: it.a ? liga.aka(it.a) : '' };
 }
 /** Lo que hizo, en pocas palabras: «Ganó Nave de funa», «Subió a rango S» (para «Felicítalos» y la portada) */
 function hizo(x) {
