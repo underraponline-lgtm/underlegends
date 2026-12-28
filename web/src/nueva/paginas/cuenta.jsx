@@ -25,7 +25,11 @@ import { W, entrar, useCuentaEst } from './cuenta_util.jsx';
 import LoTuyo from './cuenta_inicio.jsx';
 
 const Ajustes = lazy(() => import('./cuenta_ajustes.jsx'));
+// el Inventario de la maqueta es una vista de la Tienda (pase.jsx); lo que ella no trae (tu estilo de juego, la frase, los
+// emblemas, la foto y la colección) sigue en el de hoy, en su dirección de siempre
 const Inventario = lazy(() => import('./cuenta_inventario.jsx'));
+const Pase = lazy(() => import('./pase.jsx'));
+const DEL_DE_HOY = ['juego', 'frase', 'emblemas', 'foto', 'coleccion', 'fondo', 'principal'];
 const TagPropio = lazy(() => import('./cuenta_tag.jsx'));
 // tu perfil, como lo ven todos: es la página de perfiles con tu clave. Si todavía no existe, la pestaña es un link
 const PERFILES = import.meta.glob('./perfiles.jsx');
@@ -83,6 +87,12 @@ function Entra({ liga, error }) {
 }
 
 export default function Cuenta({ liga, ruta, ir }) {
+  const q = vistaDe(ruta);
+  if (q.v === 'inv' && DEL_DE_HOY.indexOf(q.ranura) < 0) return <Suspense fallback={<main className="pz" />}><Pase liga={liga} ir={ir} ruta={Object.assign({}, ruta, { pagina: 'inventario', partes: [q.carta, q.ranura] })} /></Suspense>;
+  return <TuCuenta liga={liga} ruta={ruta} ir={ir} />;
+}
+
+function TuCuenta({ liga, ruta, ir }) {
   usarCss('n-cuenta', css);
   const est = useCuentaEst();
   const dc = quienMira().dc;

@@ -21,6 +21,7 @@ import { Misiones } from './pase_misiones.jsx';
 import { Gira, Portada, PreguntasPase, PuertasPase, Tareas } from './pase_vista.jsx';
 import { Llegaron, Premium } from './pase_premium.jsx';
 import { Drops } from './pase_drops.jsx';
+import { Inventario } from './pase_inventario.jsx';
 
 const FAQ = (ir) => [
   ['¿Cómo consigo XP?', 'Con las Tareas: unas son de hoy, otras de la semana y otras de toda la temporada. Se marcan solas cuando las haces, no tienes que avisarle a nadie.'],
@@ -42,8 +43,9 @@ export default function Pase({ liga, ruta, ir }) {
   const raiz = useRef(null);
   const gira = useRef(null);
   const [nw, setNw] = useState(0);
-  const parte = (ruta.partes && ruta.partes[0]) || '';
-  useEffect(() => { document.title = ({ drops: 'Drops', misiones: 'Misiones' }[parte] || 'Pase Rapero') + ' · Under Legends'; }, [parte]);
+  const [a0 = '', a1 = ''] = ruta.partes || [];
+  const parte = ruta.pagina === 'inventario' ? 'inventario' : a0;
+  useEffect(() => { document.title = ({ drops: 'Drops', misiones: 'Misiones', inventario: 'Inventario' }[parte] || 'Pase Rapero') + ' · Under Legends'; }, [parte]);
   const bajar = (id) => { const el = raiz.current && raiz.current.querySelector('#' + id); if (el) el.scrollIntoView({ block: 'start' }); };
   const listo = M.estado !== 'carga' && M.libres.length > 0;
   useEffect(() => { const a = { premium: 'pspr', tareas: 'psta' }[parte]; if (a && listo) { const t = setTimeout(() => bajar(a), 60); return () => clearTimeout(t); } return undefined; }, [parte, listo]);
@@ -51,6 +53,7 @@ export default function Pase({ liga, ruta, ir }) {
   const Q = cuenta(M);
   const fondos = Object.fromEntries(PAPEL.map((n) => ['--i-' + n, img(liga, n) ? "url('" + img(liga, n) + "')" : 'none']));
   const puertas = (a) => <PuertasPase liga={liga} aqui={a} ir={ir} dc={dc} saldo={saldo} premios={Q.pend} drops={nDrops} />;
+  if (parte === 'inventario') return <main className="pz" ref={raiz} style={fondos}>{puertas(parte)}<Inventario liga={liga} dc={dc} ir={ir} carta0={a0} ranura0={a1} /></main>;
   if (parte === 'drops' || parte === 'misiones') return <main className="pz" ref={raiz} style={fondos}>{puertas(parte)}{parte === 'drops' ? <Drops liga={liga} dc={dc} M={M} ir={ir} bajar={bajar} /> : <Misiones liga={liga} dc={dc} M={M} ir={ir} />}</main>;
   // la gira arranca en tu nivel; quien no entró, en el 1
   const mira = nw || (Q.con ? Math.max(1, Q.nivT) : 1);

@@ -59,3 +59,29 @@
 @media(min-width:761px){.pz.pz .ps-nv nav>*{font-size:clamp(25px,2.5vw,32px);min-height:68px;padding:4px clamp(12px,1.8vw,24px) 0}}
 @keyframes mk-barre{0%{-webkit-mask-position:120% 0;mask-position:120% 0}55%,100%{-webkit-mask-position:-20% 0;mask-position:-20% 0}}
 @keyframes mk-brilla{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1)}70%{opacity:0;transform:scale(.4)}}
+
+/* ── el Inventario: las medidas base de cada miniatura (en la maqueta vienen de la hoja de la Tienda) ── */
+.pz .va,.pz .vn,.pz .vc{display:grid;place-items:center;position:relative}
+.pz .vn{width:100%;padding-inline:8px;overflow:visible;text-align:center}
+.pz .va .ta-raiz .ta-av{width:var(--va,150px);height:var(--va,150px)}
+.pz .vn .ta-raiz .ta-nom{font-size:var(--vn,30px);white-space:nowrap}
+.pz .vc .ta-raiz .ta-carta{width:var(--vc,120px);max-width:none}
+.pz .vc.k-pais .ta-raiz .ta-carta{aspect-ratio:924/1230;width:calc(var(--vc,120px)*1.1)}
+.pz .mz{display:block;position:relative;width:100%;aspect-ratio:8/5;overflow:hidden;background:#0b0b10}
+.pz .mz>span{position:absolute;left:0;top:0;width:320px;height:200px;transform:scale(var(--e,.5));transform-origin:0 0}
+.pz .cv{position:relative;display:block;overflow:hidden}.pz .cv.cv-img{overflow:visible}
+.pz .cv iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:transparent;color-scheme:normal;pointer-events:none}
+.pz .cv .cv-tapa{position:absolute;inset:0;width:100%;height:auto}.pz .cv .cv-im{display:block;width:100%;height:auto;max-width:none}
+/* el TAG de verdad, suelto en su casilla: lo dibuja la tarjeta armable y estas son sus letras (comun/, una por tarjeta) */
+.pz .itc>*{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;margin:0!important;width:max-content!important;transform:translate(-50%,-50%) scale(var(--ic,1.4))!important;white-space:nowrap;font-family:Archivo,LigaEmoji,sans-serif;font-stretch:100%;font-weight:900;line-height:1.2;border-radius:20px;color:#fff}
+.pz .itc .c-band{padding:3px 13px 4px;font-size:9.28px;letter-spacing:1.6px;text-shadow:rgba(0,0,0,.7) 0 1px 2px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.3);box-shadow:rgba(0,0,0,.35) 0 2px 10px}
+.pz .itc .c-band.t1{background:linear-gradient(#fff0a8 0%,#ffd024 48%,#c89000 100%);border-color:rgba(90,66,0,.55);box-shadow:rgba(255,196,32,.9) 0 0 20px,rgba(255,178,0,.5) 0 0 44px,rgba(255,255,255,.9) 0 1px 0 inset;text-shadow:rgba(255,252,225,.9) 0 1px 0;color:#2a1e00}
+.pz .itc .c-band.t2{background:linear-gradient(#fff 0%,#dce0e8 46%,#9ba3b2 100%);border-color:rgba(60,68,82,.45);box-shadow:rgba(255,255,255,.65) 0 0 15px,rgba(255,255,255,.95) 0 1px 0 inset;text-shadow:rgba(255,255,255,.85) 0 1px 0;color:#1e2129}
+.pz .itc .c-band.t3{background:linear-gradient(#5a606e 0%,#3a404c 55%,#23272f 100%);border-color:rgba(255,255,255,.45);box-shadow:rgba(255,255,255,.22) 0 0 9px,rgba(255,255,255,.28) 0 1px 0 inset;text-shadow:rgba(0,0,0,.75) 0 1px 2px;color:#eef1f6}
+.pz .itc .c-band.t4{background:rgba(12,12,18,.72);border-color:rgba(255,255,255,.18);box-shadow:rgba(0,0,0,.4) 0 2px 7px;text-shadow:rgba(0,0,0,.85) 0 1px 2px;color:#a8acb8}
+.pz .itc .tagbot{padding:3.5px 12px 4.5px;font-size:8.96px;letter-spacing:1.2px;box-shadow:rgba(0,0,0,.55) 0 3px 10px;background:rgba(8,10,18,.8);border:1.2px solid var(--a)}
+.pz .itc .tagb{padding:3px 11px 4px;font-size:8.64px;letter-spacing:1.1px;text-shadow:rgba(0,0,0,.9) 0 1px 3px;box-shadow:rgba(0,0,0,.6) 0 3px 10px}
+.pz .itc .tag{padding:4px 13px 5px;font-size:8.64px;letter-spacing:1.2px;border:1.2px solid;background:rgba(8,10,18,.8);text-shadow:rgba(0,0,0,.9) 0 1px 3px}
+.pz .itc .tag.t1{border-width:1.6px}.pz .itc .tag.t3{border-color:rgba(255,255,255,.24)!important}.pz .itc .tag.t4{border-color:rgba(255,255,255,.14)!important}
+/* el sello «boceto» que traen algunos fondos de la Tienda no va en la página nueva (la maqueta no lo lleva) */
+.pz .ta-raiz .ta-boceto{display:none}
