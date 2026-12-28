@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-28T03:48:43Z",
+ "t": "2026-12-28T04:20:04Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -611,17 +611,6 @@
      1,
      "2026-08-29T00:03:30Z"
     ]
-   ],
-   "nov": [
-    {
-     "id": "r:fmh-albiceleste:1552118122721312850",
-     "t": "2026-12-26T04:01:59Z",
-     "que": "res",
-     "ids": [
-      "1543042429547057184",
-      "1552118122721312850"
-     ]
-    }
    ],
    "of": [
     {
@@ -2202,21 +2191,6 @@
      "2026-09-28T03:55:21Z"
     ]
    ],
-   "nov": [
-    {
-     "id": "r:fmh-carimex:1584675387462648026",
-     "t": "2026-12-26T04:02:23Z",
-     "que": "res",
-     "ids": [
-      "1550529239286157324",
-      "1553971377617379329",
-      "1556839121438244867",
-      "1558574057690108048",
-      "1576705936142241793",
-      "1584675387462648026"
-     ]
-    }
-   ],
    "of": [
     {
      "liga": "fmh-carimex",
@@ -2852,21 +2826,6 @@
      2,
      "2026-09-26T23:33:29Z"
     ]
-   ],
-   "nov": [
-    {
-     "id": "r:fmh-tricolor:1569115787875188749",
-     "t": "2026-12-26T04:02:25Z",
-     "que": "res",
-     "ids": [
-      "1551030394554552341",
-      "1552483521367384085",
-      "1553543502724595777",
-      "1567006524335984842",
-      "1569053611424743538",
-      "1569115787875188749"
-     ]
-    }
    ],
    "of": [
     {
@@ -3505,21 +3464,6 @@
      1,
      "2026-09-06T20:24:43Z"
     ]
-   ],
-   "nov": [
-    {
-     "id": "r:fmh-under:1553579468268765216",
-     "t": "2026-12-26T04:02:27Z",
-     "que": "res",
-     "ids": [
-      "1543775380148846633",
-      "1545179111721271306",
-      "1546249658123157685",
-      "1547047830223331478",
-      "1553083543150927967",
-      "1553579468268765216"
-     ]
-    }
    ],
    "of": [
     {
@@ -4500,21 +4444,6 @@
      2,
      "2026-09-12T16:53:23Z"
     ]
-   ],
-   "nov": [
-    {
-     "id": "r:fmh-espana:1569454662036496485",
-     "t": "2026-12-26T04:02:31Z",
-     "que": "res",
-     "ids": [
-      "1552388414274408494",
-      "1563296823840473149",
-      "1567279755940597812",
-      "1567930504085246003",
-      "1569086270238494802",
-      "1569454662036496485"
-     ]
-    }
    ],
    "of": [
     {
@@ -7657,16 +7586,6 @@
      "2026-12-02T00:07:31Z"
     ]
    ],
-   "nov": [
-    {
-     "id": "r:snake-generations:1552525515326230601",
-     "t": "2026-12-26T04:02:41Z",
-     "que": "res",
-     "ids": [
-      "1552525515326230601"
-     ]
-    }
-   ],
    "of": [
     {
      "liga": "snake-generations",
@@ -9156,19 +9075,6 @@
    ],
    "nov": [
     {
-     "id": "r:fzl:1573908138615115857-5",
-     "t": "2026-12-26T04:02:57Z",
-     "que": "res",
-     "ids": [
-      "1573908138615115857-0",
-      "1573908138615115857-1",
-      "1573908138615115857-2",
-      "1573908138615115857-3",
-      "1573908138615115857-4",
-      "1573908138615115857-5"
-     ]
-    },
-    {
      "id": "r:fzl:1585454621357244429",
      "t": "2026-12-26T04:35:09Z",
      "que": "res",
@@ -9859,17 +9765,6 @@
      1,
      "2026-08-22T00:23:58Z"
     ]
-   ],
-   "nov": [
-    {
-     "id": "r:fds-peru:1571550696619122819",
-     "t": "2026-12-26T04:02:59Z",
-     "que": "res",
-     "ids": [
-      "1540511058609831956",
-      "1571550696619122819"
-     ]
-    }
    ],
    "of": [
     {
@@ -12737,7 +12632,7 @@
      "TROT",
      9,
      9,
-     300
+     303
     ],
     [
      "MARCOS",
@@ -12998,6 +12893,13 @@
      "2026-11-28T19:15:20Z",
      3,
      "ADRIANEX",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
      3
     ],
     [
@@ -13905,19 +13807,6 @@
      1,
      "2026-12-13T10:17:09Z"
     ]
-   ],
-   "nov": [
-    {
-     "id": "r:ceu-fms-ceuta:1558401771829854250",
-     "t": "2026-12-26T04:03:09Z",
-     "que": "res",
-     "ids": [
-      "1555689070196293785",
-      "1555694428335771781",
-      "1555696854438776933",
-      "1558401771829854250"
-     ]
-    }
    ],
    "of": [
     {
