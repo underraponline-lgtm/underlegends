@@ -9,9 +9,9 @@ import { tocado } from '../visto.js';
 const SECC = new Set(['inicio', 'eventos', 'ranking', 'perfil', 'servidor', 'crew', 'pais', 'llave', 'cuenta', 'ajustes', 'inventario', 'guia', 'cambios', 'reels', 'competencias',
   'publicaciones', 'ligas', 'salon', 'pase', 'tienda', 'invitar', 'socios', 'socio', 'crews', 'plazas', 'pro', 'bienvenida',
   // las que la de hoy no tiene
-  'comunidad', 'rival', 'tag', 'soporte', 'tarjetas', 'colabora', 'postula', 'avisos', 'votar']);
+  'comunidad', 'rival', 'tag', 'soporte', 'tarjetas', 'colabora', 'postula', 'avisos', 'votar', 'global']);
 //: la ruta de la nueva -> la palabra con la que la cuenta la de hoy: el número sigue siendo el mismo al cambiar de página
-const PALABRA = { '': 'inicio', r: 'perfil', sv: 'servidor', videos: 'reels', competencia: 'competencias', entrada: 'bienvenida' };
+const PALABRA = { '': 'inicio', r: 'perfil', sv: 'servidor', videos: 'reels', competencia: 'competencias', entrada: 'bienvenida', postulaciones: 'postula' };
 const AQUI_MIN = 4;
 const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 
