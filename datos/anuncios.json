@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-28T16:26:41+00:00",
+ "cuando": "2026-12-28T16:56:09+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -9272,6 +9272,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "FFA",
+   "canal": "✦📢—anuncios",
+   "tit": "🐉 🟠 SHONEN VERSE BATTLES 🟠 🐉",
+   "tx": "🐒 ⚡ TEMPORADA 1: DRAGON BALL — ARCO 1: LOS SAIYANS ⚡ 🐒 Tras un camino intenso lleno de batallas épicas y rimas a puro poder de pelea, solo un guerrero logró elevar su ki por encima de todos y coronarse como el 👑 REY SAIY",
+   "cuando": "2026-12-28T16:37:44",
+   "msg_id": "1587147553500303514",
+   "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1587147553500303514"
+  },
+  {
    "servidor": "LKR",
    "canal": "『🔔』Anuncios",
    "tit": "ESTAN INVITADOS AL VER LA MEJOR BATALLA DE LA LIGA 🏆",
@@ -9333,15 +9342,6 @@
    "cuando": "2026-12-25T09:50:29",
    "msg_id": "1585957901686677656",
    "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1585957901686677656"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦⚡—novedades",
-   "tit": "¡Feliz Navidad y próspero Año Nuevo! 🎅🎤",
-   "tx": "Un mensaje de parte de toda la familia FREESTYLE FOR ALL, agradeciendo a cada competidor, organizador, juez, host, DJ y miembro que forma parte de esta comunidad. Que esta Navidad esté llena de alegría y que el próximo a",
-   "cuando": "2026-12-25T02:25:36",
-   "msg_id": "1585845942878474372",
-   "link": "https://discord.com/channels/1468472442925092958/1575472914764140554/1585845942878474372"
   },
   {
    "servidor": "URBF",
