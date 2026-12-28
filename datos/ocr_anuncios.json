@@ -1,46 +1,6 @@
 {
  "_leeme": "El texto de los anuncios que son una imagen, leído por la IA de Cloudflare (/avisos/ocr del Worker), por id del mensaje: así cada afiche se lee una sola vez. Lo escribe bot/anuncios.py. Dlx, 05/10/2026. Se borra a los 30 días.",
  "msgs": {
-  "1575054159655338035": {
-   "texto": "",
-   "t": "2026-11-25T21:58:25"
-  },
-  "1575235634258382879": {
-   "texto": "2026\nFREESTYLE\nWORLDCUP\nBY URBAN ROOSTERS",
-   "t": "2026-11-25T21:59:02"
-  },
-  "1575363869352788169": {
-   "texto": "NOCTURNA\nSTYLE",
-   "t": "2026-11-26T04:25:30"
-  },
-  "1575473099032371260": {
-   "texto": "underlegendsoficial\n70.0k seguidores | 153 siguiendo\n76 amigos y familia del freestyle/ch\nEditar perfil View all likes\n\nXELVOON \nGARCOS DEL FREESTYLE \nSÁB. 26 ABR | 18:00 HS\nRANGO B | TC UNDERGROUND\n\nMCKDADDY VS KEVIN NG\nGARCOS DEL FREESTYLE \nSÁB. 16 ABR 2026\nFREESTYLE K.F.A. AL FONDO\nFREEDOM 2.0 | AREA EXPO\n\nSORTEO $4 \nPREMIO: 3 V.L.P \nMISCIGUETE \n¡UNETE YA!\n\nPUERTAS \n18:00 HS\n\nFALSTAN FALSTAN \n1 Dias \n2 Dias \n\nGRAN APERTURA \nABRIL \n2026 \n¿QUIERES SER PARTE DE ESTE GRAN EVENTO FAMILIAR?",
-   "t": "2026-11-26T16:24:35"
-  },
-  "1575707981692141748": {
-   "texto": "NOCTURNA\nSTYLE",
-   "t": "2026-11-27T03:25:50"
-  },
-  "1575938671494963373": {
-   "texto": "MULTIVERS\nJORNADA 2\n\nBATALLA 1\nCARLOS 🇻🇪 VS LORDVIRUZZ 🇪🇸\nLEONAR-T 🇨🇭 VS MCO 🇪🇸 \nLIL ÑAÑO 🇲🇽 VS ERIAN 🇵🇭\nMONET 🇫🇷 VS SOL 🇮🇹 \nMAKMAH 🇨🇦 VS VANDU 🇨🇦 \n\nBATALLA 2\nMAKMAH 🇨🇦 VS SOL 🇮🇹 \nMCO 🇪🇸 VS LIL ÑAÑO 🇲🇽\nVANDU 🇨🇦 VS CARLOS 🇻🇪\nLORDVIRUZZ 🇪🇸 VS ERIAN 🇵🇭\n\nEXTRAPLAYER\nLEONAR-T 🇨🇭 VS \nMONET",
-   "t": "2026-11-27T18:25:45"
-  },
-  "1575968888405893361": {
-   "texto": "DISCORD STYLE\nFORMATO\n\nOCTAVOS                                             CUARTOS                                            SEMIS\nRONDA 1                                             RONDA 1                                            RONDA 1\n8 x 8 3 ENTRADAS                                     40 SEGUNDOS IDA                                     12 x 12 2 ENTRADAS CON 3 IMAGENES DE TEMATICA\nLIBRES                                               LIBRES                                             LIBRE\n\nRONDA 2                                             RONDA 2                                            RONDA 2\n4 x 4 5 ENTRADAS                                     40 SEGUNDOS VUELTA                                 8 x 8 3 ENTRADAS LIBRE\nLIBRES                                              \n\nFINAL\nRONDA 1                                             DE OCTAVOS HASTA CUARTOS MAXIMO 1 REPLICA\n4 x 4 5 ENTRADAS CON OBJETOS                        SEMIS Y FINAL MAXIMO 2 REPLICAS\n\nRONDA 2                                             EN CASO DE REPLICA\nMINUTOS IDA                                          4 x 4 5 ENTRADAS LIBRE\n\nRONDA 3\nMINUTOS VUELTA\n\nRONDA 4\nACAPELA 3 ENTRADAS LUEGO 4 x 4 6 ENTRADAS LIBRE\n\nDISCORD STYLE FREESTYLE",
-   "t": "2026-11-27T20:25:56"
-  },
-  "1575973755501682889": {
-   "texto": "DISCORD STYLE • 1ER ANIVERSARIO\nUN AÑO\nDE HISTORIA\n27 NOVIEMBRE 2025 - 27 NOVIEMBRE 2026\n\nASÍ COMENZÓ TODO\n\nEl servidor nació el 27 de noviembre de 2025, a las 20:09, bajo el nombre \"Raibles Freestyle Comunity\". Lo creó v1udon porque Raibles todavía no sabía cómo crear un servidor... así que alguien tenía que hacerlo. XD. Y así empezó esta historia.\n\nFUNDADORES\nV1UDON × RAIBLES\n\nUNA COMUNIDAD, MUCHAS COMPETENCIAS\nCADA FORMATO, PARTE DE NUESTRA HISTORIA\n\n01\nDISCORD STYLE\n\n02\nDUO STYLE\n\n03\nSHOWSERA STYLE\n\n04\nDISCORD LEAGUE STYLE\n\n05\nTORNEOS STYLE\n\nCELEBRAMOS ESTE ANIVERSARIO CON\nDISCORD STYLE 20\nUNA EDICIÓN ESPECIAL PARA CELEBRAR JUNTOS\n\nLOS LOGOS QUE MARCARON NUESTRO CAMINO\n\n \n \n\nGRACIAS POR SER PARTE DE DISCORD STYLE",
-   "t": "2026-11-27T20:55:42"
-  },
-  "1575978907600166963": {
-   "texto": "DISCORD\nSTYLE\n\nFORMATO\n\nOCTAVOS\t                 CUARTOS\t               SEMIS\nRONDA 1 \n8 x 8 3 ENTRADAS LIBRES\t RONDA 1 \n40 SEGUNDOS IDA\t       RONDA 1 \n\t\t\t\t\t 12 x 12 2 ENTRADAS \n\t\t\t\t\t CON 3 IMAGENES DE TEMATICA\nRONDA 2 \n4 x 4 5 ENTRADAS LIBRES\t RONDA 2 \n40 SEGUNDOS VUELTA\t       RONDA 2 \n\t\t\t\t\t 8 x 8 3 ENTRADAS LIBRE\n\nFINAL\n\nRONDA ESPECIAL\n2 vs 2\n8 x 8 3 ENTRADAS LIBRE\n\nRONDA 1 \n4 x 4 5 ENTRADAS CON OBJETOS\n\nRONDA 2 \nMINUTOS IDA\n\nRONDA 3 \nMINUTOS VUELTA\n\nRONDA 4 \nACAPELA 3 ENTRADAS \nLUEGO 4 x 4 6 ENTRADAS LIBRE\n\nDE OCTAVOS HASTA CUARTOS \nMÁXIMO 1 RÉPLICA\n\nSEMIS Y FINAL MÁXIMO \n2 RÉPLICAS\n\nEN CASO DE RÉPLICA \n4 x 4 5 ENTRADAS LIBRE\n\nDISCORD STYLE\nFREESTYLE",
-   "t": "2026-11-27T21:25:35"
-  },
-  "1575996648465899661": {
-   "texto": "POV: ISMEL  \nPARTICIPA POR  \nTERCERA VEZ EN SU  \n5 VIDAS  \nOjito",
-   "t": "2026-11-27T22:25:03"
-  },
   "1576278270951948328": {
    "texto": "Red Bull\nBATALLA\nCOLOMBIA\nLAST\nEDICIÓN 5 VIDAS COLOMBIA 2026\nMUCHOS HABLAN, POCOS RIMAN.\nSOLO LOS MEJORES IMPROVISAN.\nEL RIMO DEL FREESTYLE",
    "t": "2026-11-28T16:55:05"
@@ -244,6 +204,10 @@
   "1585493596822569023": {
    "texto": "EXHIBICION\nSALGADO\nMGO Y LOGAN\nDOS\nVERSUS\nDOS\nJERY Y SOMBRA\nRECORDS",
    "t": "2026-12-24T03:11:35"
+  },
+  "1586900749118480595": {
+   "texto": "MULTIVERS\nLA LIGA DEL FREESTYLE\nMCO \nMAKMAH\nBATALLA\nDEFINITORIA",
+   "t": "2026-12-28T00:26:58"
   }
  }
 }
