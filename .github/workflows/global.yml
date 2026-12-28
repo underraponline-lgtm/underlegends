@@ -29,6 +29,10 @@ permissions:
   contents: write
   actions: write
 
+env:
+  # 🤐 «Callar todo» del Dashboard: ver bot/callado/sitecustomize.py
+  PYTHONPATH: ${{ github.workspace }}/bot/callado
+
 jobs:
   global:
     runs-on: ubuntu-24.04

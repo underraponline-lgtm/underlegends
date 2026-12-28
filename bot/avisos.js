@@ -92,6 +92,7 @@ import * as SL from './staff_lunes.js';
 import * as FRE from './frenado.js';
 // 🎙️ los eventos que ULAYA no grabó, a Pendientes (26/12/2026). Quien compara: bot/auditar_grabaciones.py
 import * as SGR from './sin_grabar.js';
+import * as MD from './mando.js';
 // 🏅 el extra de cada mes para el staff, uno por área (26/12/2026). bot/staff_mes.js
 import * as SM from './staff_mes.js';
 // 🔎 los probadores de la página (26/12/2026): vacío y cerrado de fábrica. bot/probadores.js
@@ -2761,6 +2762,8 @@ export const CANAL_RED = '1500690475089399858';
 //: 🧩 el canal de Logs —«LIGA GLOBAL» en DRA—, el mismo que `avisar.CANAL` de Python: lo de rutina que tiene que ver
 //: Dlx. `alertar.py --auto` comprueba que los dos digan lo mismo
 export const CANAL_LOGS = '1504110449535483924';
+// 🤐 «Callar todo» del Dashboard (28/12/2026): ataja los mensajes a servidores que salgan de aquí. Ver bot/mando.js
+MD.instalar(CANAL_LOGS);
 //: 🔴 el servidor del canal de Logs (DRA), para el link a cada aviso desde el Dashboard
 export const GUILD_LOGS = '841017460341604382';
 
@@ -4619,6 +4622,7 @@ const RUTAS = {
   // 🧊 los que se frenaron, con nombre (`bot/frenado.py`, con su clave), y «Ya le escribí» desde el Dashboard. Ver bot/frenado.js
   '/avisos/frenado-ciclo': 'POST', '/avisos/dueno/frenado': 'POST',
   // 🎙️ los eventos sin grabar (el ciclo y el grabador, con su clave), y «Listo» desde el Dashboard. Ver bot/sin_grabar.js
+  '/avisos/dueno/mando': 'POST', '/avisos/mando-ciclo': 'POST',
   '/avisos/sin-grabar-ciclo': 'POST', '/avisos/dueno/sin-grabar': 'POST',
   // 🔎 los probadores: lo que toca cada uno, con su sesión, y el área del Dashboard (Dlx y los admins). Ver bot/probadores.js
   '/avisos/muro-voto': 'POST',
@@ -6986,6 +6990,8 @@ export function ajusteValido(cual, valor) {
   // ⏰ el aviso 15 minutos antes a quien se anotó (22/12/2026): apagado mientras no sea `true` (bot/anotado.js)
   if (cual === UL.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === INV.AJUSTE) return INV.valido(valor);
+  // 🎛️ callar todo, qué servidores no graba, y prender el sueldo y el extra del staff (bot/mando.js)
+  if (MD.AJUSTES.includes(cual)) return MD.ajusteValido(cual, valor);
   if (cual === TB.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === AN.AJUSTE) return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
   if (cual === 'campana_pausada') return valor === null ? null : typeof valor === 'boolean' ? valor : undefined;
@@ -7512,6 +7518,9 @@ export function horaDeAnuncio(m, base) {
   return a ? momentoMs(a.horario, base, fechaConNombre(a.fecha, a.nombre)) : null;
 }
 
+// 🧯 EL FRENO (28/12/2026). Ese día el objeto pasó los 5 millones de filas a las 2 PM ET y toda la página se quedó sin campana, Tienda ni
+// en vivo hasta las 7 PM. Desde esta cuenta, los resúmenes del Dashboard se rehacen cada 3 horas: lo de la gente va primero
+const FILAS_FRENO = 3500000;
 // 📏 CÓMO SE ANOTA UNA CLAVE DE KV EN `medidas`, que es público (`/avisos/estado`): las globales con su nombre y las
 // de alguien —una persona o un servidor— sólo por su prefijo. Al revés que antes, que era una lista de prefijos
 // personales: una clave nueva se colaba con el dueño adentro —`redes:<perfil>`, `pnick:<guild>:<id>`— (revisión del
@@ -8063,6 +8072,8 @@ export async function rutaAvisos(req, env, ruta) {
     }
     // 🧠 la IA de ULAYA la prende y la apaga sólo Dlx: lo que gasta sale del mismo cupo que el lector de llaves
     if (d.cual === UL.AJUSTE && q.id !== DUENO) return json({ error: 'no' }, 403);
+    // 💼 y lo que se le paga al staff, y qué se graba, también
+    if ([MD.NO_GRABA, MD.SUELDO, MD.EXTRA].includes(d.cual) && q.id !== DUENO) return json({ error: 'no' }, 403);
     const v = ajusteValido(String(d.cual || ''), d.valor);
     if (v === undefined) return json({ error: 'valor' }, 400);
     return elObjeto(env).fetch('https://avisos/ajuste', {
@@ -8084,7 +8095,9 @@ export async function rutaAvisos(req, env, ruta) {
       console.warn('[seguridad] correr el ciclo lo pidió alguien que no puede');
       return json({ error: 'no' }, 403);
     }
-    const r = await elObjeto(env).fetch('https://avisos/ciclo-mano', { method: 'POST', body: '{}',
+    // ▶️ «Hacer algo ahora» (28/12/2026): las tarjetas, el Ranking o los anuncios. Sin `que`, la vuelta de siempre
+    if (d.que !== undefined && !Object.prototype.hasOwnProperty.call(MD.PEDIR, d.que)) return json({ error: 'faltan datos' }, 400);
+    const r = await elObjeto(env).fetch('https://avisos/ciclo-mano', { method: 'POST', body: JSON.stringify({ que: d.que || '' }),
       headers: { 'content-type': 'application/json' } });
     const v = await r.json().catch(() => ({}));
     return json(v, v.error ? (v.error === 'espera' ? 429 : 502) : 200);
@@ -9885,6 +9898,25 @@ export async function rutaAvisos(req, env, ruta) {
     if (crudo.length > 60000) return json({ error: 'demasiado grande' }, 413);
     return elObjeto(env).fetch('https://avisos/sin-grabar-ciclo', { method: 'POST', body: crudo, headers: { 'content-type': 'application/json' } });
   }
+  // 🎛️ el resumen con IA, la copia de seguridad (quien puede los ajustes) y grabar ahora (sólo Dlx). Ver bot/mando.js
+  if (ruta === '/avisos/dueno/mando') {
+    const crudo = await req.text();
+    let d = null;
+    try { d = crudo.length <= 512 ? JSON.parse(crudo || '{}') : null; } catch (e) { d = null; }
+    const op = d && typeof d === 'object' ? String(d.op || '') : '';
+    if (!['resumen', 'copia', 'ver', 'grabar', 'parar'].includes(op) || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    if (['grabar', 'parar'].includes(op) ? q.id !== DUENO : !(await puede(q.id, 'ajustes'))) return json({ error: 'no' }, 403);
+    return elObjeto(env).fetch('https://avisos/dueno-mando', { method: 'POST', body: JSON.stringify({ op, sv: d.sv, por: q.id }), headers: { 'content-type': 'application/json' } });
+  }
+  // 🎙️ lo que pregunta el grabador cada minuto: con la clave del ciclo
+  if (ruta === '/avisos/mando-ciclo') {
+    const k = req.headers.get('x-lg-ciclo') || '';
+    if (!env.DISCORD_TOKEN || k !== await claveCiclo(env.DISCORD_TOKEN)) return json({ error: 'no existe' }, 404);
+    const crudo = await req.text();
+    return crudo.length > 4096 ? json({ error: 'demasiado grande' }, 413) : elObjeto(env).fetch('https://avisos/mando-ciclo', { method: 'POST', body: crudo || '{}', headers: { 'content-type': 'application/json' } });
+  }
   if (ruta === '/avisos/dueno/sin-grabar') {
     const crudo = await req.text();
     if (crudo.length > 512) return json({ error: 'demasiado grande' }, 413);
@@ -10395,7 +10427,7 @@ export async function rutaAvisos(req, env, ruta) {
         || (d.k !== undefined && MODS_ACCION.includes(d.que) && !claveValida(String(d.k)))
         || (d.com !== undefined && !Number.isInteger(d.com)) || (d.dias !== undefined && !Number.isInteger(d.dias))
         || (d.que === 'alguien' && !/^[a-z0-9._-]{1,60}$/.test(String(d.k || '')))
-        || !/^[a-z]{2,10}$/.test(String(d.accion || 'ver')) || !corto(d.a, 80) || !corto(d.b, 80) || !corto(d.pub, 20) || !corto(d.es, 20)
+        || !/^[a-z]{2,10}$/.test(String(d.accion || 'ver')) || !corto(d.a, 80) || !corto(d.b, 80) || !corto(d.pub, 20) || !corto(d.es, 20) || !corto(d.por, 140)
         || (d.id !== undefined && !Number.isInteger(Number(d.id)))
         || (d.ids !== undefined && (!Array.isArray(d.ids) || d.ids.length > 2 || d.ids.some((x) => typeof x !== 'string' || x.length > 30)))) {
       return json({ error: 'faltan datos' }, 400);
@@ -10423,7 +10455,7 @@ export async function rutaAvisos(req, env, ruta) {
       const rol = dueno ? 'dlx' : (await puede(q.id, 'reportes')) ? 'liga' : '';
       if (!rol) return json({ error: 'no' }, 403);
       return elObjeto(env).fetch('https://avisos/mods-accion', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ quien: q.id, rol, que: d.que, accion: d.accion || 'ver', k: d.k, com: d.com, dias: d.dias, ids: d.ids }) });
+        body: JSON.stringify({ quien: q.id, rol, que: d.que, accion: d.accion || 'ver', k: d.k, com: d.com, dias: d.dias, ids: d.ids, por: d.por }) });
     }
     if (d.que === 'alguien') {
       if (!dueno) return json({ error: 'no' }, 403);
@@ -11600,6 +11632,8 @@ export class Avisos {
       TK.tablas(this.sql);
       // 🌐 EL STAFF DE LA PÁGINA (29/11/2026): sus acciones, las pruebas y su Premium. Ver bot/staff_web.js
       SW.tablas(this.sql);
+      // 🤐 si Dlx calló al bot, sigue callado cuando el objeto se despierta
+      MD.ponerCallado(this.ajustes()[MD.CALLADO]);
       // 💼 EL SUELDO FIJO DEL STAFF (25/12/2026): el último lunes pagado y el Premium que dio. Ver bot/staff_lunes.js
       SL.tablas(this.sql);
       // 🏅 Y EL EXTRA DE CADA MES, POR ÁREA (26/12/2026): quién cobró cada una. Ver bot/staff_mes.js
@@ -11795,6 +11829,7 @@ export class Avisos {
     this.medPedidos = 0;
     h.filas = Object.fromEntries(Object.entries(h.filas).sort((a, b) => b[1] - a[1]).slice(0, 200));
     this.guardar('medidas_hoy', h);
+    if (this.leer('filas_freno') !== dia && Object.values(h.filas).reduce((a, n) => a + n, 0) > FILAS_FRENO) this.guardar('filas_freno', dia);
   }
 
   /** 📏 Lo guardado más lo que todavía no se guardó: `{desde, t, filas, kv, pedidos, antiraid}`, cada uno de mayor a menor */
@@ -11864,6 +11899,8 @@ export class Avisos {
   delMinuto(k, seg, f) {
     const m = this.rutaMem || (this.rutaMem = {});
     const ahora = Date.now();
+    // 🧯 cerca del tope del día, los resúmenes del Dashboard duran 3 horas en vez de 10 minutos: ver `FILAS_FRENO`
+    if (k.startsWith('resumen:') && this.leer('filas_freno') === new Date(ahora).toISOString().slice(0, 10)) seg = Math.max(seg, 3 * 3600);
     if (m[k] && ahora - m[k].t < seg * 1000) return m[k].v;
     // 🔴 Y EN MEMORIA SOLA NO DURABA (09/11/2026): el objeto se duerme a los ~10 s sin pedidos y se despierta de cero,
     // así que casi cada pedido armaba todo de nuevo. Las de un minuto o más quedan también en `estado` (una fila: leerla
@@ -13651,7 +13688,9 @@ export class Avisos {
           this.corridasCiclo(), this.githubActions()]);
         return json(p);
       }
-      if (ruta === '/ciclo-mano') return json(await this.cicloAMano(Date.now()));
+      if (ruta === '/ciclo-mano') return json(await this.cicloAMano(Date.now(), '', String((d && d.que) || '')));
+      if (ruta === '/dueno-mando') return json(d.op === 'resumen' ? await MD.resumir(this, Date.now(), true) : d.op === 'copia' ? await MD.copiar(this, Date.now(), true) : MD.grabar(this, d));
+      if (ruta === '/mando-ciclo') return json(MD.paraGrabador(this, d));
       if (ruta === '/ciclo-verificar') return json(await this.cicloAMano(Date.now(), 'verificar'));
       if (ruta === '/precio') return this.precio(d);
       // 🎲 una apuesta, desde el botón del chat (`worker.js`, firmado por Discord): ver `apostar()`
@@ -13811,6 +13850,8 @@ export class Avisos {
   async vigilar(d) {
     const ahora = Date.now();
     // 🚀 lo programado a mano para las redes sale a su hora, también de madrugada. Sin nada pendiente es una lectura vacía
+    // 🧠💾 el resumen de las 9 y la copia de las 4 AM (bot/mando.js)
+    try { await MD.vuelta(this, ahora); } catch (e) { console.warn('mando: ' + String((e && e.message) || e).slice(0, 120)); }
     try { await LZ.vuelta(this, ahora); } catch (e) { console.warn('lanzar: ' + String((e && e.message) || e).slice(0, 120)); }
     if (this.vigiaEn && ahora - this.vigiaEn < 3 * MIN) {
       this.guardar('vigia_salteada', { t: ahora, desde: this.vigiaEn });
@@ -28279,6 +28320,7 @@ export class Avisos {
     else a[d.cual] = d.valor;
     a._t = Date.now();
     this.guardar('ajustes_dueno', a);
+    if (d.cual === MD.CALLADO) MD.ponerCallado(a[MD.CALLADO]);
     // y el historial, así el Dashboard lo muestra al toque, sin volver a pedir todo
     return { ok: true, ajustes: a, hist: this.leer('ajustes_hist') || [] };
   }
@@ -28457,7 +28499,9 @@ export class Avisos {
         pedidos: ve('reportes') || ve('reportes_cerrar') ? this.pedidosDueno() : [],
         sanciones: this.sancionesActivas(ahora) };
     }
-    const dias = [];
+    // 🧯 guardado 10 minutos, como los demás resúmenes (28/12/2026: ver `FILAS_FRENO`)
+    const dias = this.delMinuto('resumen:dias14', 600, () => {
+      const dias = [];
     for (let i = 13; i >= 0; i--) {
       // por calendario: restando horas, el 1/11 (25 h) salía dos veces entre las 11 PM y la medianoche
       const dia = masDias(diaET(ahora), -i);
@@ -28465,6 +28509,8 @@ export class Avisos {
       const v = this.sql.exec('SELECT n FROM visitas WHERE dia = ?', dia).toArray()[0];
       dias.push({ dia, bot: c('bot'), web: c('web'), visitas: v ? v.n : 0 });
     }
+      return dias;
+    });
     const e = this.estado();
     return {
       uso: this.usoResumen(),
@@ -28479,7 +28525,7 @@ export class Avisos {
       // 🧭 los que corrieron /setup y esperan su respuesta sobre los puntos de Temporada (19/11/2026)
       setup: this.setupDueno(),
       // 👥 los números de las crews (`crewNumeros()` de bot/crews.js) y cuántos dueños abrieron su panel de socio
-      crews_num: Object.assign(CW.crewNumeros(this, ahora), { paneles: this.panelesVistos(ahora) }),
+      crews_num: Object.assign({}, this.delMinuto('resumen:crews', 600, () => CW.crewNumeros(this, ahora)), { paneles: this.panelesVistos(ahora) }),
       tutorial: this.tutorialResumen(),
       secciones: this.seccionesResumen(),
       clics: this.clicsResumen(),
@@ -28517,9 +28563,11 @@ export class Avisos {
       // 🗂️ las sanciones activas (`{k: hasta}`, 0 sin fecha): la página las marca al lado del nombre
       sanciones: this.sancionesActivas(ahora),
       // 📊 los números del propio Dashboard
-      dash_med: this.dashMedResumen(ahora),
+      dash_med: this.delMinuto('resumen:dash_med', 600, () => this.dashMedResumen(ahora)),
+      // 🎛️ el resumen que escribió la IA, qué se graba y la última copia (bot/mando.js)
+      mando: MD.panel(this, ahora),
       // 💰 los Puntos de Tienda: qué entra, qué sale y quién tiene cuánto (`economiaDueno()`)
-      economia: d && d.billetera ? this.economiaDueno(ahora, Number(d.billetera.desde) || 0, Number(d.billetera.inicial)) : null,
+      economia: d && d.billetera ? this.delMinuto('resumen:economia', 600, () => this.economiaDueno(ahora, Number(d.billetera.desde) || 0, Number(d.billetera.inicial))) : null,
       vuelve: this.vuelveDueno(),
       // ✅ las preguntas de ✅ Decidir y lo contestado desde el Dashboard (13/10/2026)
       decidir: veT('decidir') ? this.decidirDueno() : {},
@@ -28556,9 +28604,9 @@ export class Avisos {
         ok: e.ok, vigia: (this.leer('vigia') || {}).t || null, suscripciones: e.suscripciones, ultimas_24h: e.ultimas_24h,
         ultimo: e.ultimo, disparador: e.disparador, ultimo_error: e.ultimo_error,
         // ▶️ la última vez que Dlx corrió el ciclo a mano (ver `cicloAMano()`)
-        ciclo_mano: this.leer('ciclo_mano'),
+        ciclo_mano: this.leer('ciclo_mano'), pedidos: Object.fromEntries(Object.keys(MD.PEDIR).map((k) => [k, this.leer('ciclo_mano_' + k)])),
       },
-      pase: this.paseResumen(),
+      pase: this.delMinuto('resumen:pase', 600, () => this.paseResumen()),
       // 🎬 los videos que no entraron solos: `[id, rapero, título, link, por qué]`, para aprobar o no
       videos: this.leer('videos_revisar') || [],
     };
@@ -28682,18 +28730,20 @@ export class Avisos {
   // 🪪 Y AL VERIFICARSE (13/11/2026, Dlx: «yinn se verificó pero no aparece que se ha verificado… debería actualizarse al
   // instante»): `cuentaVerificar()` del Worker la llama con `por: 'verificar'`, la misma puerta y el mismo tope —quien
   // se verifica a los 5 minutos de otro entra en esa corrida o en la del cron—. De madrugada no la llama: ahí no hay ciclo
-  async cicloAMano(ahora, por = '') {
-    const ult = this.leer('ciclo_mano') || {};
+  async cicloAMano(ahora, por = '', que = '') {
+    // 🌙 de 3 a 11 AM ET no se dispara el ciclo: los pedidos sueltos del Dashboard esperan a las 11
+    if (que) { const h = MD.horaET(ahora); if (h >= 3 && h < 11) return { error: 'madrugada' }; }
+    const clave = que ? 'ciclo_mano_' + que : 'ciclo_mano', ult = this.leer(clave) || {};
     const falta = 10 * MIN - (ahora - (ult.t || 0));
     if (ult.ok && falta > 0) return { error: 'espera', minutos: Math.ceil(falta / MIN) };
     if (!this.env.GH_TOKEN || !this.env.GH_REPO) return { error: 'sin el token de GitHub en el Worker' };
     let estado = 0;
     try {
-      const r = await this.gh('/actions/workflows/ciclo.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
+      const r = await this.gh('/actions/workflows/ciclo.yml/dispatches', { method: 'POST', body: JSON.stringify(Object.assign({ ref: 'main' }, que ? { inputs: MD.PEDIR[que] } : {})) });
       estado = r.status;
     } catch (e) { estado = 0; }
     const v = Object.assign({ t: ahora, ok: estado === 204, estado }, por ? { por } : {});
-    this.guardar('ciclo_mano', v);
+    this.guardar(clave, v);
     return v.ok ? v : { error: 'GitHub contestó ' + (estado || 'nada'), estado };
   }
 

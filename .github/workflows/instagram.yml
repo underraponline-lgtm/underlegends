@@ -27,6 +27,10 @@ concurrency:
   group: instagram
   cancel-in-progress: false
 
+env:
+  # 🤐 «Callar todo» del Dashboard: ver bot/callado/sitecustomize.py
+  PYTHONPATH: ${{ github.workspace }}/bot/callado
+
 jobs:
   instagram:
     runs-on: ubuntu-24.04

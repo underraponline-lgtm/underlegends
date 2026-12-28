@@ -43,6 +43,9 @@ DUENO_OK = re.compile(r"recipient_id['\"]?\s*[:=]\s*(dueno\(\)|this\.dueno\b|DUE
 #: 🔔 la excepción: el recordatorio pedido, sólo en este archivo y sólo a `pidio`
 PEDIDO_ARCHIVO = 'bot/recordatorios.js'
 PEDIDO_OK = re.compile(r"recipient_id['\"]?\s*:\s*pidio\b")
+#: 🤐 «Callar todo» (28/12/2026): estos tres nombran la dirección para RECONOCERLA y no abren ningún DM. Valen sólo mientras no
+#: nombren a ningún destinatario en todo el archivo: sin `recipient_id`, Discord no abre nada
+SOLO_RECONOCE = ('bot/callado/sitecustomize.py', 'bot/callado_prueba.py', 'bot/mando_prueba.mjs')
 YO = os.path.abspath(__file__)
 
 
@@ -86,6 +89,7 @@ def lugares():
                 cerca = ' '.join(ls[i:i + 3])
                 ruta = os.path.relpath(p, BASE).replace('\\', '/')
                 bien = bool(DUENO_OK.search(cerca)) or (ruta == PEDIDO_ARCHIVO and bool(PEDIDO_OK.search(cerca)))
+                bien = bien or (ruta in SOLO_RECONOCE and not any('recipient_id' in y for y in ls))
                 out.append((ruta, i + 1, l.strip()[:90], bien))
     return out
 

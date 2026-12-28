@@ -9,6 +9,7 @@
 //     cobraría la siguiente), y la fila `extra:<mes>:<area>` de la billetera. No pasa por el tope semanal, que es de los drops.
 //   · UN PREMIO POR PERSONA AL MES (`reparto()`): en el orden de `AREAS`, quien ya ganó una le deja la siguiente a quien va detrás.
 //   · EL AVISO, a la campana y de ahí al hilo del buzón. 🔴 Nunca por DM. Uno por persona y mes, con todas sus áreas.
+import * as MA from './mando.js';
 const SNOW = /^[0-9]{5,25}$/;
 const MES = /^[0-9]{4}-(0[1-9]|1[0-2])$/;
 export const ESTADO = 'staff_mes';
@@ -82,6 +83,9 @@ const pagados = (o, mes) => o.sql.exec('SELECT area, quien, n, v, puntos FROM st
 export function ciclo(o, d, ahora = Date.now(), dueno = '') {
   const est = limpio(d);
   if (!est) return { pagados: 0 };
+  // 🎛️ el interruptor del Dashboard manda sobre el del paquete (bot/mando.js)
+  const aj = o.ajustes ? o.ajustes()[MA.EXTRA] : undefined;
+  if (typeof aj === 'boolean') est.activo = aj && (est.activo || String(est.mes) >= String(est.desde || '2026-12'));
   for (const m of [est, est.va]) if (m) for (const a of m.areas) a.top = a.top.filter((x) => x.q !== dueno);
   o.guardar(ESTADO, Object.assign({}, est, { t: ahora }));
   if (!est.activo || est.mes !== mesPasado(ahora) || Number(diaDe(ahora).slice(8)) < est.dia) return { pagados: 0 };

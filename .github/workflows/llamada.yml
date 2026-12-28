@@ -23,6 +23,10 @@ concurrency:
   group: llamada
   cancel-in-progress: false
 
+env:
+  # 🤐 «Callar todo» del Dashboard: ver bot/callado/sitecustomize.py
+  PYTHONPATH: ${{ github.workspace }}/bot/callado
+
 jobs:
   seguir:
     runs-on: ubuntu-24.04

@@ -331,6 +331,9 @@ jobs:
           python bot/desplegar.py --auto
           # 🎙️ los eventos que ULAYA no grabó, a Pendientes (26/12/2026): la lista, el motivo del grabador, «Listo», y que no mande mensajes
           node bot/sin_grabar_prueba.mjs
+          # 🎛️ callar todo, el resumen con IA, grabar ahora, la copia y el motivo al moderar (28/12/2026)
+          node bot/mando_prueba.mjs
+          python bot/callado_prueba.py --auto
           # 🔎 los probadores de la página (26/12/2026): vacío de fábrica, quién puede verlos, las tareas y lo que se guarda de cada uno
           node bot/probadores_prueba.mjs
           # 👍⭐ el me gusta de los comentarios y nominar una publicación (27/12/2026)

@@ -22,6 +22,10 @@ concurrency:
   group: lanzar-${{ inputs.que }}
   cancel-in-progress: false
 
+env:
+  # 🤐 «Callar todo» del Dashboard: ver bot/callado/sitecustomize.py
+  PYTHONPATH: ${{ github.workspace }}/bot/callado
+
 jobs:
   lanzar:
     runs-on: ubuntu-24.04

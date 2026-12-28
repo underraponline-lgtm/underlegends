@@ -121,6 +121,8 @@ on:
 # inofensivo— o, peor, la mitad de una subida. Se espera.
 
 env:
+  # 🤐 «Callar todo» del Dashboard: ver bot/callado/sitecustomize.py
+  PYTHONPATH: ${{ github.workspace }}/bot/callado
   # ⚠️ SIN ESTO EL LOG SALE EN OTRO ORDEN DEL QUE PASARON LAS COSAS.
   # `pipeline.py` imprime a un stdout que no es una terminal, asi que
   # Python lo buferea por bloques; los subprocesos que corren con

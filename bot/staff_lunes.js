@@ -17,6 +17,7 @@
 import * as SW from './staff_web.js';
 
 const DIA = 24 * 3600 * 1000;
+import * as MA from './mando.js';
 const SNOW = /^[0-9]{5,25}$/;
 const FECHA = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
 const ROLES = ['org', 'host', 'jurado', 'dj'];
@@ -138,6 +139,9 @@ export function activosWeb(o, lunes) {
 export function ciclo(o, d, ahora = Date.now(), dueno = '', eraPrueba = () => false) {
   const est = limpio(d);
   if (!est) return { pagados: 0, avisados: 0 };
+  // 🎛️ el interruptor del Dashboard (28/12/2026) manda sobre el de `datos/staff_lunes.json`, y nunca paga antes del 4 de enero
+  const aj = o.ajustes ? o.ajustes()[MA.SUELDO] : undefined;
+  if (typeof aj === 'boolean') est.activo = aj && est.lunes >= '2027-01-04';
   const web = activosWeb(o, est.lunes).filter((x) => x.q !== dueno);
   const de = new Map(est.gente.filter((x) => x.q !== dueno).map((x) => [x.q, x]));
   for (const w of web) {

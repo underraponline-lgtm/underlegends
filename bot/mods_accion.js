@@ -97,6 +97,9 @@ export async function hacer(o, d, H, ahora = Date.now()) {
     // 🔔 y a Dlx, si no lo hizo Dlx: como al fijar una publicación
     if (rol !== 'dlx') o.aBandeja(H.DUENO, 'mods:' + ahora, 'socio', nombre + ' ' + q, [a, b].filter(Boolean).join(' → '), '#/mods', '', ahora);
   };
+  // 🔔 el «¿Por qué?» de Mods (28/12/2026): le llega a esa persona a su campana. Sin motivo no le llega nada, como hasta ahora
+  const motivo = String((d && d.por) || '').replace(/[<>@`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
+  const decirle = (ids, t, donde) => { if (motivo) for (const id of ids) o.aBandeja(id, 'mods:' + que, 'personal', t, motivo, donde, '', ahora); };
   if (que === 'aviso') return aviso(o, d, accion, { quien, anotar, H }, ahora);
 
   const q = await aQuien(o, d, ahora);
@@ -116,7 +119,8 @@ export async function hacer(o, d, H, ahora = Date.now()) {
       if (!DIAS.includes(dias)) return { error: 'datos' };
       const hasta = ahora + dias * DIA_MS;
       for (const id of q.ids) o.sql.exec('INSERT OR REPLACE INTO silencio (quien, hasta, por, t) VALUES (?, ?, ?, ?)', id, hasta, quien, ahora);
-      anotar('silencia a ' + q.n, '', dias === 1 ? '1 día' : dias + ' días');
+      anotar('silencia a ' + q.n, '', [dias === 1 ? '1 día' : dias + ' días', motivo].filter(Boolean).join('. '));
+      decirle(q.ids, 'Estás en silencio ' + (dias === 1 ? 'un día' : dias + ' días'), '#/cuenta');
       return fin();
     }
     if (accion !== 'quitar') return { error: 'datos' };
@@ -143,7 +147,8 @@ export async function hacer(o, d, H, ahora = Date.now()) {
         if (!x.antes) o.sql.exec('DELETE FROM foto_oculta WHERE quien = ?', x.quien);
       }
     } else return { error: 'datos' };
-    anotar(accion === 'quitar' ? 'quita la foto de ' + q.n : 'devuelve la foto de ' + q.n, '', '');
+    anotar(accion === 'quitar' ? 'quita la foto de ' + q.n : 'devuelve la foto de ' + q.n, '', accion === 'quitar' ? motivo : '');
+    if (accion === 'quitar') decirle(q.ids, 'Se quitó tu foto', '#/cuenta');
     // la lista al ciclo y sus cartas, como «Ocultar mi foto»
     await o.espejarOcultas(true);
     for (const id of q.ids) await o.redibujarFoto(id);
@@ -159,7 +164,8 @@ export async function hacer(o, d, H, ahora = Date.now()) {
       // la misma que usa el Dashboard con una frase reportada
       const r = o.duenoFrase({ k: q.k, por: quien });
       if (r.error) return r;
-      anotar('quita la frase de ' + q.n, xs[0].frase, '');
+      anotar('quita la frase de ' + q.n, xs[0].frase, motivo);
+      decirle(q.ids, 'Se quitó tu frase', '#/cuenta');
       return fin();
     }
     if (accion !== 'poner') return { error: 'datos' };

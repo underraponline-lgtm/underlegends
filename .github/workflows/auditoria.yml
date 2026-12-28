@@ -54,6 +54,10 @@ concurrency:
   group: auditoria
   cancel-in-progress: true
 
+env:
+  # 🤐 «Callar todo» del Dashboard: ver bot/callado/sitecustomize.py
+  PYTHONPATH: ${{ github.workspace }}/bot/callado
+
 jobs:
   auditoria:
     runs-on: ubuntu-24.04

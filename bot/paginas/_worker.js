@@ -275,7 +275,7 @@ const AVISOS = {
   // 📈 los números de las redes (26/12/2026, Dlx y los admins). `redes-ciclo` no va acá: es del motor
   '/api/avisos/dueno/redes': 'POST',
   // 📺 la clave de Instagram/TikTok del directo de hoy (01/12/2026, sólo el owner). ⚠️ `directo-ciclo` NO va acá: es del grabador
-  '/api/avisos/dueno/directo': 'POST',
+  '/api/avisos/dueno/directo': 'POST', '/api/avisos/dueno/mando': 'POST',
   // 🏷️ los roles de cada perfil (cualquiera) y ponerlos (sólo Dlx), 13/10/2026. ⚠️ `roles-estados` NO va acá
   '/api/avisos/roles': 'GET',
   '/api/avisos/dueno/rol': 'POST', '/api/avisos/dueno/permisos': 'POST', '/api/avisos/dueno/llave-cuenta': 'POST', '/api/avisos/dueno/vs-fondo': 'POST',

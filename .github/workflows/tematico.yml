@@ -42,6 +42,8 @@ permissions:
   contents: read
 
 env:
+  # 🤐 «Callar todo» del Dashboard: ver bot/callado/sitecustomize.py
+  PYTHONPATH: ${{ github.workspace }}/bot/callado
   PASO: ${{ inputs.paso }}
   TEMA: ${{ inputs.tema }}
   N: ${{ inputs.numero }}

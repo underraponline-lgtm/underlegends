@@ -31,6 +31,10 @@ concurrency:
   group: salida-${{ (github.event_name == 'schedule' || inputs.que == 'ya') && 'ya' || 'prueba' }}
   cancel-in-progress: false
 
+env:
+  # 🤐 «Callar todo» del Dashboard: ver bot/callado/sitecustomize.py
+  PYTHONPATH: ${{ github.workspace }}/bot/callado
+
 jobs:
   salida:
     runs-on: ubuntu-24.04
