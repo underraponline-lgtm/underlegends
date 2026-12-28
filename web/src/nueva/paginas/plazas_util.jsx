@@ -21,6 +21,18 @@ export const igUrl = (ig) => 'https://www.instagram.com/' + encodeURIComponent(i
 export const kmTx = (k) => num(k < 100 ? Math.round(k) : Math.round(k / 10) * 10) + ' km';
 export const cercaTx = (k) => (k < 5 ? 'en tu ciudad' : 'a ' + kmTx(k) + ' de ti');
 
+/** La bandera de un país, como en la maqueta (30×20). Un país sin archivo no deja hueco */
+export function Ba({ cc }) {
+  const [mal, setMal] = useState('');
+  if (!/^[a-z]{2}$/.test(cc || '') || mal === cc) return null;
+  return <img className="pl-ba" src={'/banderas/g/' + cc + '.webp'} alt={nomPais(cc)} title={nomPais(cc)} width="30" height="20" loading="lazy" decoding="async" onError={() => setMal(cc)} />;
+}
+/** El botón chico de la maqueta: rosado, o negro con `k`. Con `href` es un enlace que se abre aparte */
+export function Bt({ k, href, className, children, ...x }) {
+  const c = 'bt n' + (k ? ' k' : '') + (className ? ' ' + className : '');
+  return href ? <a className={c} href={href} target="_blank" rel="noopener noreferrer" {...x}>{children}</a> : <button type="button" className={c} {...x}>{children}</button>;
+}
+
 /** Hoy en hora del este, `AAAA-MM-DD` (las fechas de los afiches son días, sin hora) */
 export function hoyET() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -174,7 +186,8 @@ export function Logo({ p, t, r2, lazy = true }) {
  * Un título que se achica hasta entrar en su caja (la caja tiene alto fijo: así nada empuja al resto). Primero con
  * las palabras enteras; partir una palabra es lo último. `max` y `min`: los tamaños entre los que prueba.
  */
-export function Cabe({ como: T = 'h3', max, min, className = 'gr', children, ...resto }) {
+/** `suelto`: cuando ya entró, la caja se ajusta a lo que dice (en «Las plazas del mes» el nombre se apoya abajo) */
+export function Cabe({ como: T = 'h3', max, min, suelto, className = 'gr', children, ...resto }) {
   const r = useRef(null);
   const [fuentes, setFuentes] = useState(0);
   useEffect(() => {
@@ -187,14 +200,17 @@ export function Cabe({ como: T = 'h3', max, min, className = 'gr', children, ...
   useLayoutEffect(() => {
     const x = r.current;
     if (!x) return;
+    x.style.height = '';
+    const fin = () => { if (suelto) x.style.height = 'auto'; };
     for (const w of ['normal', '']) {
       x.style.overflowWrap = w;
       for (let t = max; t >= min; t -= 2) {
         x.style.fontSize = t + 'px';
-        if (x.scrollHeight <= x.clientHeight + 1 && x.scrollWidth <= x.clientWidth + 1) return;
+        if (x.scrollHeight <= x.clientHeight + 1 && x.scrollWidth <= x.clientWidth + 1) { fin(); return; }
       }
     }
-  }, [children, max, min, fuentes]);
+    fin();
+  }, [children, max, min, fuentes, suelto]);
   return <T ref={r} className={className} {...resto}>{children}</T>;
 }
 /** El afiche de una fecha; sin afiche, el logo de la plaza sobre su color, con el día */

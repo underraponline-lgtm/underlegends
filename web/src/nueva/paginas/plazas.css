@@ -131,3 +131,7 @@ img.pl-lo{object-fit:cover}
 .pl-ps button{min-height:56px;align-content:center}
 .pl-pf:not(img){display:block;background:#111}
 .pl-ubb .lk{min-height:44px}
+/* «Todo»: las cuatro banderas de la maqueta */
+.pl-tod{width:40px;height:40px;border-radius:50%;background:url(/banderas/g/mx.webp) 0 0/50% 50%,url(/banderas/g/ar.webp) 100% 0/50% 50%,url(/banderas/g/es.webp) 0 100%/50% 50%,url(/banderas/g/co.webp) 100% 100%/50% 50%;background-repeat:no-repeat}
+/* sin «Voy», el botón del mapa va a todo el ancho en el celular */
+@media(max-width:599px){.pl-d5.sv .bt{grid-column:1/-1;justify-self:start}}

@@ -15,10 +15,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './plazas.css?inline';
 import { quienMira } from '../../liga.js';
-import { Boton, escena } from '../piezas.jsx';
+import { escena } from '../piezas.jsx';
 import { Mapa } from './plazas_mapa.jsx';
-import { Cartel, DelMes, Falta, LoQueViene, Pros } from './plazas_abajo.jsx';
-import { Afiche, APPS, Cabe, Dia, Logo, TIPO, W, actividad, agendar, appGuardada, armar, calidad, cercaTx, compartir, gpsGuardado, guardarApp, guardarGps,
+import { Cartel, DelMes, Falta, Gente, LoQueViene, Pros } from './plazas_abajo.jsx';
+import { Afiche, APPS, Ba, Bt, Cabe, Dia, Logo, TIPO, W, actividad, agendar, appGuardada, armar, calidad, cercaTx, compartir, gpsGuardado, guardarApp, guardarGps,
   horaDe, hoyET, igUrl, km, kmTx, mayus, nomPais, plural, quieto, seguidores, sin, urlMapa } from './plazas_util.jsx';
 
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
@@ -48,7 +48,7 @@ function FilaCiudad({ M, c, r2, k, alTocar }) {
 }
 
 /** El panel: la ciudad que miras, sus plazas y la elegida */
-function Panel({ liga, M, r2, ESC, c, p, yo, cercanas, error, zt, setZt, grande, setGrande, appM, setAppM, alPlaza, alCiudad, alProponer, alMandarFecha, alReintentar, dice, ir }) {
+function Panel({ liga, M, r2, ESC, c, p, yo, cercanas, error, zt, setZt, grande, setGrande, appM, setAppM, alPlaza, alCiudad, alProponer, alMandarFecha, alReintentar, dice, ir, voy }) {
   const fila = useRef(null);
   useEffect(() => {
     const l = fila.current, b = l && l.querySelector('[aria-pressed=true]');
@@ -59,7 +59,7 @@ function Panel({ liga, M, r2, ESC, c, p, yo, cercanas, error, zt, setZt, grande,
       <div className="pl-pv">
         <h2 className="gr">No cargaron las plazas</h2>
         <p>Se cortó la conexión a mitad de camino. El mapa sigue ahí, pero sin sus puntos.</p>
-        <Boton onClick={alReintentar}>Probar de nuevo</Boton>
+        <button type="button" className="bt" onClick={alReintentar}>Probar de nuevo</button>
         {ESC.sin ? <img src={ESC.sin} alt="" /> : null}
         <p className="pl-pvn">¿Ya sabes a cuál ibas? Búscala por su nombre en Instagram, que ahí avisan si se suspende.</p>
       </div>
@@ -75,7 +75,7 @@ function Panel({ liga, M, r2, ESC, c, p, yo, cercanas, error, zt, setZt, grande,
         <h2 className="gr">{yo ? 'Todavía no hay una cerca' : '¿En qué ciudad estás?'}</h2>
         <p>{yo ? 'A menos de ' + M.radio + ' km de ti no tenemos ninguna plaza. Lo más cerca:' : 'Escríbela arriba. Estas tienen fecha pronto:'}</p>
         <ul className="pl-cc">{L.map((o) => <FilaCiudad key={o.c.k} M={M} c={o.c} r2={r2} k={o.k} alTocar={alCiudad} />)}</ul>
-        {yo ? <div className="pl-ac"><Boton tono="n" onClick={() => alProponer({})}>Proponer una</Boton><button type="button" className="lk" onClick={() => ir('rival')}>Rapear en línea</button></div> : null}
+        {yo ? <div className="pl-ac"><Bt onClick={() => alProponer({})}>Proponer una</Bt><button type="button" className="lk" onClick={() => ir('comunidad/rival')}>Rapear en línea</button></div> : null}
       </div>
     );
   }
@@ -84,10 +84,10 @@ function Panel({ liga, M, r2, ESC, c, p, yo, cercanas, error, zt, setZt, grande,
     return (
       <div className="pl-pv">
         <Cabe como="h2" max={52} min={28}>{c.ci}</Cabe>
-        <p className="pl-cs1">{nomPais(c.cc)}</p>
+        <p className="pl-cs1"><Ba cc={c.cc} />{nomPais(c.cc)}</p>
         <p>Aquí hay {plural(c.bloq, 'plaza', 'plazas')}. Sin Premium ves las que están a menos de {M.radio} km de ti. Lo más cerca que puedes abrir:</p>
         <ul className="pl-cc">{cercanas.filter((o) => o.c.ps.length).slice(0, angosto ? 3 : 4).map((o) => <FilaCiudad key={o.c.k} M={M} c={o.c} r2={r2} k={o.k} alTocar={alCiudad} />)}</ul>
-        <div className="pl-ac"><Boton tono="n" onClick={() => ir('pase/premium')}>Ver Premium</Boton></div>
+        <div className="pl-ac"><Bt onClick={() => ir('pase/premium')}>Ver Premium</Bt></div>
       </div>
     );
   }
@@ -98,7 +98,7 @@ function Panel({ liga, M, r2, ESC, c, p, yo, cercanas, error, zt, setZt, grande,
   return (
     <>
       <div className="pl-pt"><Cabe como="h2" max={ancho < 900 && ancho > 600 ? 56 : 50} min={ancho < 360 ? 22 : 26}>{c.ci}</Cabe>
-        <p className="pl-cs1"><span>{nomPais(c.cc)}. {plural(c.ps.length, 'plaza', 'plazas')}{nf ? ', ' + nf + ' con fecha' : ''}{p.km == null ? '' : ', ' + cercaTx(p.km)}{c.bloq ? '. ' + c.bloq + ' más con Premium' : ''}</span></p></div>
+        <p className="pl-cs1"><Ba cc={c.cc} /><span>{plural(c.ps.length, 'plaza', 'plazas')}{nf ? ', ' + nf + ' con fecha' : ''}{p.km == null ? '' : ', ' + cercaTx(p.km)}{c.bloq ? '. ' + c.bloq + ' más con Premium' : ''}</span></p></div>
       <div className="pl-lg" ref={fila} role="group" aria-label={'Plazas de ' + c.ci}>
         {c.ps.map((q) => { const x = M.prox(q); return (
           <button type="button" key={q.ig} aria-pressed={q === p} aria-label={q.n + (x ? ', ' + F.corta(x.f) : '')} onClick={() => alPlaza(q)}><Logo p={q} t={52} r2={r2} />{x ? <u /> : null}</button>); })}
@@ -119,7 +119,7 @@ function Panel({ liga, M, r2, ESC, c, p, yo, cercanas, error, zt, setZt, grande,
                 <div className="pl-cu"><Dia M={M} e={e} /><div><b>{F.en(e.f)}{ho ? ', ' + ho : ''}</b>
                   <span>{ho ? 'Hora de ' + c.ci + '.' : 'La hora no está en el anuncio.'} {e.fija ? 'Se juntan todos los ' + (/[oa]$/.test(e.fija) ? e.fija + 's' : e.fija) + '.' : p.ev.length > 1 ? 'Después, ' + F.corta(p.ev[1].f).toLowerCase() + '.' : ''}</span></div></div>
                 <dl><dt>Dónde</dt><dd>{lu || 'Todavía no dicen el lugar exacto. Te lo contestan por Instagram.'}</dd>
-                  <dt>Síguela</dt><dd>@{p.ig}{p.seg ? ', ' + seguidores(p.seg) + ' seguidores' : ''}</dd></dl>
+                  {voy ? <><dt>Quién va</dt><dd className="pl-qq">{voy.quien(e)}</dd></> : <><dt>Síguela</dt><dd>@{p.ig}{p.seg ? ', ' + seguidores(p.seg) + ' seguidores' : ''}</dd></>}</dl>
               </>
             ) : (
               <>
@@ -140,20 +140,41 @@ function Panel({ liga, M, r2, ESC, c, p, yo, cercanas, error, zt, setZt, grande,
           </div>
         </div>
         <div className="pl-ac">
-          {lu ? <Boton tono="n" href={urlMapa(appM, p, lu)} rel="noopener noreferrer">Cómo llegar</Boton>
-            : <Boton tono="n" href={igUrl(p.ig)} rel="noopener noreferrer">{e ? 'Pregúntales' : 'Escríbele'}</Boton>}
-          {e && e.k ? <Boton tono="n" className="k" href={e.k} rel="noopener noreferrer">El anuncio</Boton> : null}
+          {e && voy ? <Bt className={voy.voy(e) ? 'hecho' : ''} aria-pressed={voy.voy(e)} onClick={() => voy.toca(e)}>{voy.voy(e) ? 'Vas' : 'Voy'}</Bt> : null}
+          {lu ? <Bt k={!!voy} href={urlMapa(appM, p, lu)}>Cómo llegar</Bt> : <Bt k={!!(e && voy)} href={igUrl(p.ig)}>{e ? 'Pregúntales' : 'Escríbele'}</Bt>}
         </div>
         <div className="pl-lk">
           {lu ? <label className="pl-am"><span className="ocu">Con qué aplicación</span>
             <select value={appM} onChange={(ev) => setAppM(ev.target.value)}>{APPS.map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label> : null}
           {e ? <button type="button" className="lk" onClick={() => { agendar(e); dice('Se agrega a tu calendario, con aviso dos horas antes'); }}>Agendar</button> : null}
           <button type="button" className="lk" onClick={() => compartir(M, p, e).then((t) => { if (t) dice(t); })}>Compartir</button>
+          {e && e.k ? <a className="lk" href={e.k} target="_blank" rel="noopener noreferrer">El anuncio</a> : null}
           {e ? null : <button type="button" className="lk" onClick={() => alMandarFecha(p)}>Mandar su fecha</button>}
         </div>
       </div>
     </>
   );
+}
+
+/** «Voy»: decir que vas a una fecha. Sale sólo si el servidor lo cuenta: `voy` de `/api/plazas`, `{n: {<id>: cuántos}, mios: [ids]}` */
+function useVoy({ R, cuenta, dice }) {
+  const [yo, setYo] = useState({});
+  if (!R || !R.voy) return null;
+  const V = R.voy, mios = V.mios || [];
+  const va = (e) => (yo[e.id] === undefined ? mios.includes(e.id) : yo[e.id]);
+  const otros = (e) => Math.max(0, ((V.n || {})[e.id] || 0) - (mios.includes(e.id) ? 1 : 0));
+  return {
+    voy: va,
+    quien: (e) => { const n = otros(e); return <span>{va(e) ? (n ? 'Vas tú y ' + (n === 1 ? 'uno más' : n + ' más') + '.' : 'Vas tú.') : n ? (n === 1 ? 'Va uno.' : 'Van ' + n + '.') : 'Todavía nadie avisó. Di que vas y otros se animan.'}</span>; },
+    toca: async (e) => {
+      if (!cuenta || !cuenta.id) { if (W.urlLogin) location.href = W.urlLogin(); return; }
+      const si = !va(e);
+      setYo((x) => Object.assign({}, x, { [e.id]: si }));
+      const j = await fetch('/api/plazas/voy', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: e.id, si }) }).then((r) => r.json()).catch(() => null);
+      if (j && j.ok) dice(si ? 'Listo, dijiste que vas' : 'Ya no vas');
+      else { setYo((x) => Object.assign({}, x, { [e.id]: !si })); dice('No se pudo guardar. Prueba de nuevo.'); }
+    },
+  };
 }
 
 export default function Plazas({ liga, ruta, ir }) {
@@ -272,12 +293,22 @@ export default function Plazas({ liga, ruta, ir }) {
     return () => clearTimeout(x);
   }, [ruta.pagina, hayPros]);
 
+  // la fila de países baja sola hasta el que miras
+  const tiraP = useRef(null);
+  useEffect(() => {
+    const x = tiraP.current, b = x && x.querySelector('[aria-pressed=true]');
+    if (!b || x.scrollWidth <= x.clientWidth + 4) return;
+    const l = b.offsetLeft;
+    if (l < x.scrollLeft || l + b.offsetWidth > x.scrollLeft + x.clientWidth) x.scrollLeft = l - 60;
+  }, [paisV, M]);
+
   const error = !R && falla;
   const e0 = p && M.prox(p);
   const franja = error ? ['Se cortó', 'Prueba de nuevo'] : !M ? ['Cargando', 'Buscando las plazas'] : !c ? (cercanas[0] && cercanas[0].c.f ? [mayus(M.F.corta(cercanas[0].c.f)), 'En ' + cercanas[0].c.ci] : ['Hoy', 'Mira dónde hay fecha'])
     : !p ? ['Con Premium', c.ci] : e0 ? [mayus(M.F.corta(e0.f)) + (horaDe(liga, e0.h) ? ', ' + horaDe(liga, e0.h) : ''), p.n] : ['Sin fecha', p.n];
   const estilo = { '--pl-hero': ESC.hero ? "url('" + ESC.hero + "')" : 'none', '--pl-mes': ESC.mes ? "url('" + ESC.mes + "')" : 'none' };
-  const comun = { liga, M, r2, ir, dice, appM, verPlaza, verCiudad };
+  const voy = useVoy({ R, cuenta, dice });
+  const comun = { liga, M, r2, ir, dice, appM, verPlaza, verCiudad, voy };
   return (
     <main id="plm" style={estilo}>
       <section className="pl-h" aria-label="El mapa de las plazas" ref={mapa}>
@@ -329,17 +360,17 @@ export default function Plazas({ liga, ruta, ir }) {
           <div className="pl-pa" ref={panel} aria-live="polite">
             <Panel liga={liga} M={M} r2={r2} ESC={ESC} c={c} p={p} yo={yoP} cercanas={cercanas} error={error} zt={zt} setZt={setZt} grande={grande} setGrande={setGrande}
               appM={appM} setAppM={setAppM} alPlaza={(pl) => { if (pl.ci === c.ci && pl.cc === c.cc) { setSelIg(pl.ig); setZt(0); setGrande(false); } else elige(M.CI[pl.cc + '|' + pl.ci], pl, 'ciu'); }}
-              alCiudad={(ci) => elige(ci, null, 'ciu')} alProponer={proponer} alMandarFecha={mandarFecha} alReintentar={() => setVuelta((v) => v + 1)} dice={dice} ir={ir} />
+              alCiudad={(ci) => elige(ci, null, 'ciu')} alProponer={proponer} alMandarFecha={mandarFecha} alReintentar={() => setVuelta((v) => v + 1)} dice={dice} ir={ir} voy={voy} />
           </div>
         </div>
         {M && M.PAO.length > 1 ? (
-          <div className="an pl-pw"><div className="pl-ps" role="group" aria-label="Mover el mapa a un país">
-            <button type="button" aria-pressed={!paisV} onClick={() => { setPais(''); ve('todo'); }}><b>Todo</b><span>{M.total}</span></button>
+          <div className="an pl-pw"><div className="pl-ps" ref={tiraP} role="group" aria-label="Mover el mapa a un país">
+            <button type="button" aria-pressed={!paisV} onClick={() => { setPais(''); ve('todo'); }}><i className="pl-tod" /><b>Todo</b><span>{M.total}</span></button>
             {M.PAO.map((cc) => (
               <button type="button" key={cc} aria-pressed={paisV === cc} onClick={() => {
                 const ci = M.CL.filter((x) => x.cc === cc && x.ps.length).sort((a, b) => (a.f || '9').localeCompare(b.f || '9') || b.n - a.n)[0];
                 if (ci) elige(ci, null, 'pais'); else { setPais(cc); ve('pais'); }
-              }}><b>{nomPais(cc)}</b><span>{M.PA[cc]}</span></button>
+              }}><i className="pl-fl1" style={{ backgroundImage: "url('/banderas/g/" + cc + ".webp')" }} /><b>{nomPais(cc)}</b><span>{M.PA[cc]}</span></button>
             ))}
           </div></div>
         ) : null}
@@ -350,6 +381,7 @@ export default function Plazas({ liga, ruta, ir }) {
       ) : null}
       {M ? (
         <>
+          <Gente liga={liga} cc={paisV || (mia ? mia.cc : '')} ir={ir} />
           <LoQueViene {...comun} hayYo={!!yoP} />
           <Pros {...comun} ESC={ESC} raiz={pros} proponer={proponer} />
           <DelMes {...comun} />

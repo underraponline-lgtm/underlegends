@@ -6,14 +6,14 @@
 // la pestaña mientras lo escribes: si sales a entrar con tu cuenta y vuelves, sigue ahí.
 // ⚠️ Sin dato no hay sección: sin fechas anunciadas, sin pros o sin plazas del mes, esa parte no se dibuja.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { PAIS } from '../../liga.js';
-import { Boton, Foto, escena, useLiga } from '../piezas.jsx';
-import { Afiche, Cabe, Dia, Logo, TIPO, W, agendar, cercaTx, compartir, horaDe, igUrl, km, mayus, nomPais, plural, quieto, seguidores, urlMapa } from './plazas_util.jsx';
+import { PAIS, limpio } from '../../liga.js';
+import { Cara, Foto, escena, useLiga } from '../piezas.jsx';
+import { Afiche, Ba, Bt, Cabe, Dia, Logo, TIPO, W, agendar, cercaTx, compartir, horaDe, igUrl, km, mayus, nomPais, plural, quieto, seguidores, urlMapa } from './plazas_util.jsx';
 
 const Flecha = ({ izq }) => <i className={'pl-fle' + (izq ? ' iz' : '')} />;
 
 /** Lo que viene: un afiche por fecha anunciada, y abajo el detalle de la que tocas */
-export function LoQueViene({ liga, M, r2, dice, appM, verPlaza, hayYo }) {
+export function LoQueViene({ liga, M, r2, dice, appM, verPlaza, hayYo, voy }) {
   const [ord, setOrd] = useState('k');
   const [sel, setSel] = useState('');
   const tira = useRef(null);
@@ -52,16 +52,17 @@ export function LoQueViene({ liga, M, r2, dice, appM, verPlaza, hayYo }) {
         {EL.map((x) => (
           <li key={x.id}><button type="button" aria-pressed={x === e} onClick={() => setSel(x.id)}>
             <span className="pl-ri1"><Afiche e={x} p={x.p} t={128} r2={r2} M={M} /></span>
-            <b>{mayus(F.corta(x.f))}</b><span className="pl-ri2">{x.p.n}</span><span className="pl-ri3">{x.p.ci}, {nomPais(x.p.cc)}</span>
+            <b>{mayus(F.corta(x.f))}</b><span className="pl-ri2">{x.p.n}</span><span className="pl-ri3"><Ba cc={x.p.cc} />{x.p.ci}</span>
           </button></li>
         ))}
       </ol>
       <div className="pl-de" aria-live="polite">
         <Dia M={M} e={e} />
-        <div className="pl-d3"><Cabe max={(W.innerWidth || 1200) < 900 ? 40 : 46} min={16}>{p.n}</Cabe><p>{p.ci}, {nomPais(p.cc)}{p.km == null ? '' : ', ' + cercaTx(p.km)}</p></div>
+        <div className="pl-d3"><Cabe max={(W.innerWidth || 1200) < 900 ? 40 : 46} min={16}>{p.n}</Cabe><p><Ba cc={p.cc} />{p.ci}, {nomPais(p.cc)}{p.km == null ? '' : ', ' + cercaTx(p.km)}</p></div>
         <div className="pl-d4"><b>{F.en(e.f)}{ho ? ', ' + ho : ''}</b><span>{ho ? 'Hora de ' + p.ci : 'Sin hora en el anuncio'}. {e.l || 'El lugar lo dicen por Instagram'}.</span></div>
-        <div className="pl-d5">
-          <Boton tono="n" onClick={() => verPlaza(p)}>Verla en el mapa</Boton>
+        <div className={'pl-d5' + (voy ? '' : ' sv')}>
+          {voy ? <Bt className={voy.voy(e) ? 'hecho' : ''} aria-pressed={voy.voy(e)} onClick={() => voy.toca(e)}>{voy.voy(e) ? 'Vas' : 'Voy'}</Bt> : null}
+          {voy ? <button type="button" className="lk" onClick={() => verPlaza(p)}>Verla en el mapa</button> : <Bt onClick={() => verPlaza(p)}>Verla en el mapa</Bt>}
           {e.l ? <a className="lk" href={urlMapa(appM, p, e.l)} target="_blank" rel="noopener noreferrer">Cómo llegar</a>
             : <a className="lk" href={igUrl(p.ig)} target="_blank" rel="noopener noreferrer">Preguntar el lugar</a>}
           <button type="button" className="lk" onClick={() => { agendar(e); dice('Se agrega a tu calendario, con aviso dos horas antes'); }}>Agendar</button>
@@ -69,6 +70,27 @@ export function LoQueViene({ liga, M, r2, dice, appM, verPlaza, hayYo }) {
           <button type="button" className="lk" onClick={() => compartir(M, p, e).then((t) => { if (t) dice(t); })}>Compartir</button>
         </div>
       </div>
+    </div></section>
+  );
+}
+
+/** «No vayas solo»: seis de la Liga del país que miras; si son menos de tres, se completa con los primeros de los demás */
+export function Gente({ liga, cc, ir }) {
+  const L = useMemo(() => {
+    const T = (liga.d.tabla || []).filter((f) => f && f.n && f.pts && liga.avUrl(f.k, 128)).sort((a, b) => b.pts - a.pts);
+    const de = T.filter((f) => String(f.cc || '').toLowerCase() === cc).slice(0, 6);
+    if (de.length > 2) return [de, true];
+    const v = new Set([cc]), otros = [];
+    T.forEach((f) => { const c = String(f.cc || '').toLowerCase(); if (c && !v.has(c)) { v.add(c); otros.push(f); } });
+    return [de.concat(otros).slice(0, 6), false];
+  }, [liga, cc]);
+  const [G, suyos] = L;
+  if (!G.length) return null;
+  return (
+    <section className="pl-gen" aria-labelledby="plge1"><div className="an">
+      <div><h2 className="gr" id="plge1">No vayas solo</h2><p>{suyos ? 'Raperos de ' + nomPais(cc) + ' que ya compiten en la Liga. Escríbele a uno y vayan juntos.' : 'Raperos que ya compiten en la Liga. Escríbele a uno y vayan juntos.'}</p></div>
+      <ul>{G.map((f) => <li key={f.k}><button type="button" onClick={() => ir('rapero/' + encodeURIComponent(f.k))}><Cara k={f.k} n={f.n} t={72} className="pl-ca1" /><b>{limpio(f.n)}</b></button></li>)}</ul>
+      <Bt k onClick={() => ir('ranking')}>Ver más raperos</Bt>
     </div></section>
   );
 }
@@ -107,8 +129,8 @@ export function Pros({ liga, M, r2, ESC, raiz, dice, verCiudad, proponer }) {
         </ul>
       </div>
       <div className="pl-pd" aria-live="polite">
-        {ESC.pros ? <Foto className="pl-pf" src={ESC.pros} /> : <span className="pl-pf" />}
-        <div className="pl-pc"><Logo p={p} t={128} r2={r2} lazy={false} /><div><Cabe max={(W.innerWidth || 1200) < 900 ? 44 : 60} min={24}>{p.n}</Cabe><p>{p.ci}, {nomPais(p.cc)}</p></div></div>
+        {ESC.pros ? <Foto key={p.cir} className="pl-pf" src={ESC.pros.replace('ev-FMS', 'ev-' + (['FMS', 'FRE', 'CEU', 'URB'][p.cir] || 'URB'))} /> : <span className="pl-pf" />}
+        <div className="pl-pc"><Logo p={p} t={128} r2={r2} lazy={false} /><div><Cabe max={(W.innerWidth || 1200) < 900 ? 44 : 60} min={24}>{p.n}</Cabe><p><Ba cc={p.cc} />{p.ci}, {nomPais(p.cc)}</p></div></div>
         <div className="pl-cu">
           <Dia M={M} e={e} />
           {e ? <div><b>{F.en(e.f)}{ho ? ', ' + ho : ''}</b><span>{ho ? 'Hora de ' + p.ci + '. ' : ''}{e.l}</span></div>
@@ -117,7 +139,7 @@ export function Pros({ liga, M, r2, ESC, raiz, dice, verCiudad, proponer }) {
         <p className="pl-px">{p.seg ? seguidores(p.seg) + ' seguidores. ' : ''}{c && c.ps.length ? 'En ' + p.ci + ' también hay ' + plural(c.ps.length, 'plaza', 'plazas') + ' donde puedes ir a rapear.'
           : 'En ' + p.ci + ' no tenemos plazas todavía. ¿Conoces una? Mándala más abajo.'}</p>
         <div className="pl-ac">
-          <Boton tono="n" href={(e && e.k) || igUrl(p.ig)} rel="noopener noreferrer">{e && e.k ? 'El anuncio' : 'Su Instagram'}</Boton>
+          <Bt href={(e && e.k) || igUrl(p.ig)}>{e && e.k ? 'El anuncio' : 'Su Instagram'}</Bt>
           {c && c.ps.length ? <button type="button" className="lk" onClick={() => verCiudad(c)}>Plazas en {p.ci}</button>
             : <button type="button" className="lk" onClick={() => proponer({ ciudad: p.ci, cc: p.cc })}>Mandar una plaza</button>}
           {e ? <button type="button" className="lk" onClick={() => { agendar(e); dice('Se agrega a tu calendario, con aviso dos horas antes'); }}>Agendar</button> : null}
@@ -135,13 +157,13 @@ export function DelMes({ M, r2, verPlaza }) {
   return (
     <section className="pl-mes" aria-labelledby="plmes1"><div className="an">
       <div className="pl-ti"><h2 className="gr" id="plmes1">Las plazas del mes</h2>
-        <p>Las {M.mes.length === 5 ? 'cinco ' : ''}de más movimiento en treinta días: fechas, campeones y publicaciones juntas. Toca una y la ves en el mapa.</p></div>
+        <p>Las {M.mes.length === 5 ? 'cinco ' : ''}con más movimiento en treinta días: fechas, campeones y publicaciones juntas. Toca una y la ves en el mapa.</p></div>
       <ol>
         {M.mes.map(({ p, f, c, s }, n) => (
           <li key={p.ig}><button type="button" style={{ backgroundColor: COL_MES[n], color: n > 2 ? '#fff' : '#030304' }} onClick={() => verPlaza(p)}>
             <em className="gr">{n + 1}</em><Logo p={p} t={n ? 96 : chico ? 130 : 230} r2={r2} />
-            <Cabe como="b" max={n ? 34 : 58} min={18}>{p.n}</Cabe>
-            <span>{p.ci}, {nomPais(p.cc)}</span>
+            <Cabe como="b" suelto max={n ? 34 : 58} min={18}>{p.n}</Cabe>
+            <span><Ba cc={p.cc} />{p.ci}</span>
             <span>{[f && plural(f, 'fecha', 'fechas'), c && plural(c, 'campeón', 'campeones'), s && plural(s, 'publicación', 'publicaciones')].filter(Boolean).join(', ')}</span>
           </button></li>
         ))}
@@ -222,14 +244,14 @@ export function Cartel({ M, r2, verPlaza, paisDe }) {
           <>
             <Logo p={p} t={76} r2={r2} />
             <div><Cabe max={(W.innerWidth || 1200) < 900 ? 32 : 42} min={18}>{p.n}</Cabe>
-              <p>{p.ci}, {nomPais(p.cc)}. {TIPO[p.t] || 'Plaza'}{p.seg ? ', ' + seguidores(p.seg) + ' seguidores' : ''}. {e ? 'Próxima: ' + F.corta(e.f).toLowerCase() + '.' : 'Sin fecha anunciada.'}</p></div>
-            <Boton tono="n" onClick={() => verPlaza(p)}>Verla en el mapa</Boton>
+              <p><Ba cc={p.cc} />{p.ci}. {TIPO[p.t] || 'Plaza'}{p.seg ? ', ' + seguidores(p.seg) + ' seguidores' : ''}. {e ? 'Próxima: ' + F.corta(e.f).toLowerCase() + '.' : 'Sin fecha anunciada.'}</p></div>
+            <Bt onClick={() => verPlaza(p)}>Verla en el mapa</Bt>
           </>
         ) : null}
       </div>
       <div className="pl-ln" ref={caja} style={corte === null ? { alignContent: 'flex-start' } : undefined}>
         {vistas.map((x, i) => {
-          if (!x.p) return <span className="pl-lc" key={'c' + x.c.k + i}>{x.c.ci}, {nomPais(x.c.cc)}</span>;
+          if (!x.p) return <span className="pl-lc" key={'c' + x.c.k + i}><Ba cc={x.c.cc} />{x.c.ci}</span>;
           const q = x.p, f = M.prox(q);
           return (
             <button type="button" key={q.ig} className={'gr t' + (q.seg >= 2e4 ? 1 : q.seg >= 5e3 ? 2 : q.seg >= 1500 ? 3 : 4)} aria-pressed={q === p} onClick={() => setSel(q.ig)}>
@@ -351,7 +373,7 @@ export function Falta({ M, cuenta, pre, geo, ir }) {
             <p className="pl-an">Si el afiche dice la hora y el lugar, salen solos en la página.</p>
           </div>
           <p className="pl-er" role="status">{msg}</p>
-          <Boton tono="n" className="k" type="submit" cargando={ocupado}>{!con ? 'Entrar y mandarla' : modo === 'plaza' ? 'Mandar la plaza' : 'Mandar la fecha'}</Boton>
+          <button type="submit" className="bt k" disabled={ocupado}>{ocupado ? 'Mandando' : !con ? 'Entrar y mandarla' : modo === 'plaza' ? 'Mandar la plaza' : 'Mandar la fecha'}</button>
         </form>
       </div>
       <div className="pl-f2">
@@ -381,12 +403,12 @@ export function Falta({ M, cuenta, pre, geo, ir }) {
           <div className="pl-pb">
             {st && st.premium ? (
               <>
-                <Boton tono="n" className="k" hecho={st.on} aria-pressed={st.on} cargando={ocupado} onClick={() => aviso(!st.on)}>{st.on ? 'Aviso prendido' : 'Prender el aviso'}</Boton>
+                <Bt k className={st.on ? 'hecho' : ''} aria-pressed={st.on} disabled={ocupado} onClick={() => aviso(!st.on)}>{st.on ? 'Aviso prendido' : 'Prender el aviso'}</Bt>
                 <p role="status">{stMsg || (st.on ? 'Tócalo otra vez para apagarlo y borramos tu zona.' : 'Guardamos sólo tu zona, a unos 11 km. Si lo apagas, se borra.')}</p>
               </>
             ) : (
               <>
-                <Boton tono="n" className="k" onClick={() => ir('pase/premium')}>Ver Premium</Boton>
+                <Bt k onClick={() => ir('pase/premium')}>Ver Premium</Bt>
                 <p>{M.tapadas ? 'Sin Premium ves las plazas a menos de ' + M.radio + ' km de ti.' : 'El mapa y las fechas son gratis para todos.'}</p>
               </>
             )}
