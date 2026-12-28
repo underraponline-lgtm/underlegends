@@ -182,7 +182,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "c194c7c727bfee92",
+ "info_h": "71fd5b45000deb99",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c8c8b0604604694b",
@@ -490,13 +490,13 @@
    "titulo": "[SNK] Snake League Generations"
   },
   "snake-new-chapter": {
-   "firma": "39a47b7fe84baf22",
+   "firma": "5355dedac0f19cdf",
    "hilo": "1576364334014009395",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-42a1c9880e.png",
-   "img_h": "42a1c9880e",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/snakenewchapter-773ea42a0a.png",
+   "img_h": "773ea42a0a",
    "mas": [],
    "msg": "1576364334014009395",
-   "t": "2026-12-26T04:07:13Z",
+   "t": "2026-12-28T18:37:46Z",
    "tags": [
     "1576364134860193827",
     "1576364134860193831",
@@ -817,5 +817,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-28T17:37:02Z"
+ "t": "2026-12-28T18:37:48Z"
 }
