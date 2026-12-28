@@ -4,6 +4,7 @@
 // Tres situaciones, por quién mira: nuevo (sin cuenta), sin verificar (con cuenta, sin nombre guardado) y verificado.
 // ⚠️ Sin dato no hay pieza: cada bloque se apaga solo si no tiene con qué. Nada de aquí es de ejemplo.
 // ⚠️ Una sola ventana sola por día (`unaPorDia()`): lo demás espera a que lo toquen.
+import { cerrarLaDeHoy, quiereCamino, unaPorDia } from '../una_dia.js';
 import { useAjx } from '../ajustes_nueva.js';
 import { ver } from '../../visto.js';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -31,23 +32,6 @@ const W = typeof window !== 'undefined' ? window : {};
 const CARTAS = ['temporada', 'competitivo', 'servidor', 'pais'];
 const NOMBRE_CARTA = { temporada: 'Temporada', competitivo: 'Competitiva', servidor: 'Servidor', pais: 'País' };
 
-const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-/** ¿Le toca saltar sola a una ventana hoy? Una por día y por navegador: la primera que pregunta se la lleva */
-function unaPorDia(que) {
-  try {
-    const hoy = hoyET();
-    const g = JSON.parse(localStorage.getItem('lg:lobby-sola') || 'null');
-    if (g && g.dia === hoy) return g.que === que && !g.cerrada;
-    localStorage.setItem('lg:lobby-sola', JSON.stringify({ dia: hoy, que }));
-    return true;
-  } catch (e) { return false; }
-}
-function cerrarLaDeHoy() {
-  try {
-    const g = JSON.parse(localStorage.getItem('lg:lobby-sola') || 'null');
-    if (g) localStorage.setItem('lg:lobby-sola', JSON.stringify(Object.assign(g, { cerrada: 1 })));
-  } catch (e) { /* se cierra igual */ }
-}
 
 const nombreSv = (liga, sv) => ((liga.svs[sv] || {}).nombre) || siglaDe(sv);
 const abrirAfuera = (u) => { if (/^https:\/\//.test(String(u || ''))) W.open(u, '_blank', 'noopener'); };
@@ -694,7 +678,8 @@ function Casetes({ F }) {
 function Sola({ ir, dc, P }) {
   const [cerrada, setCerrada] = useState(false);
   const cual = useMemo(() => {
-    if (!dc) return null;
+    // 👣 quien está en sus primeros pasos tiene su camino, que ya le dice que se verifique (`camino.jsx`)
+    if (!dc || quiereCamino()) return null;
     if (!dc.clave) return { que: 'verificar', t: 'Verifica tu cuenta', x: 'Con eso guardamos tu nombre, sale tu tarjeta de Servidor y puedes anotarte desde aquí.', b: 'Verificarme', ir: 'cuenta/verificar' };
     // el Drop por abrir ya tiene su círculo, siempre a la vista (`flotantes.jsx`)
     const e = P && P.listo ? P.prueba : null;

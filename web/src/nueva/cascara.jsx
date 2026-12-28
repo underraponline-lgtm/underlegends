@@ -10,6 +10,7 @@ import { RED_NOMBRE, RED_SVG } from '../redes_ico.jsx';
 import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.jsx';
 import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 import { Abajo, useBarra } from './barra.jsx';
+import { quiereCamino } from './una_dia.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const Equipo = lazy(() => import('./equipo.jsx'));
@@ -359,6 +360,8 @@ function BotonUlaya({ U, lobby }) {
 
 // ── los flotantes de abajo (el Drop por abrir, la radio): sólo para verificados, y se bajan aparte ──
 const Flotantes = lazy(() => import('./flotantes.jsx'));
+// quien entró y no se verificó todavía: sólo su camino (`Tus primeros pasos`)
+const CaminoSolo = lazy(() => import('./camino.jsx'));
 // las páginas serias no llevan nada flotando
 const SERIAS = new Set(['cuenta', 'ajustes', 'entrada', 'soporte']);
 
@@ -395,6 +398,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       {sola ? null : <Abajo liga={liga} ruta={ruta} ir={ir} dc={dc} menu={MENU} onYo={() => abrir('yo')} />}
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
       {dc && dc.clave && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
+      {dc && !dc.clave && quiereCamino() && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><CaminoSolo liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <Hoja abierta={hoja === 'yo'} alCerrar={cerrar} etiqueta="Tu cuenta" lado="der" fondo={muro && !dc ? muro : 'negro'}>{hoja === 'yo' ? <Yo liga={liga} dc={dc} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <RedesPremio abierta={hoja === 'red'} alCerrar={cerrar} ir={ir} />

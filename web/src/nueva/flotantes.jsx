@@ -11,6 +11,7 @@ import { useSorteo } from '../panel.jsx';
 import { pasePost } from '../pase.js';
 import { pedirRef } from '../referidos.js';
 import { useAjx } from './ajustes_nueva.js';
+import { Camino, Chico, useCamino, useSeAbre } from './camino.jsx';
 import css from './flotantes.css?inline';
 import { Cara, Escudo, Foto } from './piezas.jsx';
 import { gpsGuardado, km } from './paginas/plazas_util.jsx';
@@ -143,7 +144,7 @@ function Invita({ R, ir, cerrar }) {
   );
 }
 
-const Obj = ({ x, onClick }) => (
+export const Obj = ({ x, onClick }) => (
   <button type="button" data-c={x.id} aria-label={x.al} onClick={onClick}><span className="cr-d">{x.dib}</span><b>{x.et}</b>{x.n ? <i>{x.n}</i> : null}</button>
 );
 
@@ -153,6 +154,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes }) {
   const D = useDrops(dc);
   const [So, entro] = useSorteo(dc);
   const V = useVotos();
+  const [Cam, lleva] = useCamino(dc);
   const plaza = usePlaza(liga, ruta && ruta.pagina === 'plazas');
   const [vista, setVista] = useState(() => S1('plaza-vista'));
   const [ven, setVen] = useState('');
@@ -172,17 +174,19 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes }) {
   if (plaza && vista !== plaza.id && !(ruta && ruta.pagina === 'plazas')) H.push({ id: 'av', et: 'Plaza ' + plaza.et, al: 'Hay una plaza de rap cerca de ti ' + plaza.en, dib: PIN });
   const nd = D ? (D.cerrados || []).filter((c) => !(D.miembro === false && /merito/.test(String(c.origen || '')))).length : 0;
   if (nd) H.push({ id: 'drop', et: 'Drop', al: nd > 1 ? 'Tienes ' + nd + ' Drops sin abrir' : 'Tu Drop, falta abrirlo', dib: drop, n: nd });
+  if (Cam) H.push({ id: 'dia', et: 'Tu camino', al: Cam.t + ', paso ' + Math.min(lleva + 1, Cam.P.length) + ' de ' + Cam.P.length, dib: <Chico C={Cam} />, n: Cam.P.some((x) => x.cobra) ? 1 : 0 });
   const E = liga.pre ? null : ['x2', 'elegido'].map((t) => liga.encuesta(t)).find((e) => e && !V.mio[e.id]) || null;
   if (E) H.push({ id: 'enc', et: 'Encuesta', al: 'Encuesta: falta tu voto', dib: ENC, n: 1, E });
   const abierto = !!(So && So.sorteo && Date.now() < So.sorteo.cierra && !So.mio && !So.premium);
   if (abierto) H.push({ id: 'sor', et: 'Sorteo', al: 'Sorteo de Premium abierto', dib: <span className="cr-s"><svg viewBox="0 0 72 72" aria-hidden="true"><path d={SOL} transform="translate(1.800 .1) scale(.95)" fill="#ffd84d" /></svg>{r2 ? <Foto src={r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}</span> });
   // dónde va cada uno, como en la maqueta: en el Lobby de computadora, a los dos lados; en las demás, en fila; en el celular, uno solo
-  const MIO = ['drop', 'enc', 'sor'], IZQ = ['drop', 'enc'];
+  const MIO = ['dia', 'drop', 'enc', 'sor'], IZQ = ['drop', 'dia', 'enc'];
   const uno = ce ? MIO.map((k) => H.find((x) => x.id === k)).find(Boolean) : null;
   const der = ce ? (uno ? [uno] : []) : lobby ? H.filter((x) => !IZQ.includes(x.id)) : H.filter((x) => MIO.includes(x.id));
   const izq = !ce && lobby ? H.filter((x) => IZQ.includes(x.id)) : [];
   const gru = H.filter((x) => !der.includes(x) && !izq.includes(x));
 
+  useSeAbre(Cam, lleva, lobby, () => setVen('dia'));
   const guarda = useCallback(() => { clearTimeout(t1.current); fijo.current = false; setGr(false); setInv(null); }, []);
   const usa = (x) => (e) => {
     const el = e.currentTarget;
@@ -236,6 +240,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes }) {
         </section>
       ) : null}
       {ven === 'sor' && So && So.sorteo ? <Sorteo liga={liga} S={So} entro={entro} alCerrar={() => setVen('')} /> : null}
+      {ven === 'dia' && Cam ? <Camino liga={liga} dc={dc} C={Cam} ir={ir} onRedes={onRedes} alCerrar={() => setVen('')} /> : null}
       {ven === 'enc' && enc ? <Encuesta liga={liga} E={enc} alCerrar={() => { setVen(''); setEnc(null); }} /> : null}
     </div>
   );
