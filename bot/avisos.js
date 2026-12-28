@@ -12419,7 +12419,7 @@ export class Avisos {
         return fresco ? '' : (est.dueno || '');
       };
       const confiable = async (uid, fresco = false) => {
-        // 🤝 Lil Drako (`AR.IGNORAR`): de confianza en todos los servidores, sin preguntarle nada a Discord
+        // 🤝 los de `AR.IGNORAR` (vacía desde el 28/12/2026): de confianza en todos los servidores, sin preguntarle nada a Discord
         if (AR.IGNORAR.has(String(uid))) return 'lista';
         const d = await dueno(fresco);
         if (!d) return '?';

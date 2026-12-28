@@ -2636,6 +2636,34 @@
       "SR",
       "DW"
      ]
+    ],
+    "ppp": {
+     "ACAD": 0,
+     "DDF": 3050.7,
+     "UFLUC": 3250.0,
+     "CH": 2666.7,
+     "FFA": 3818.3,
+     "LKR": 0,
+     "FVS": 0,
+     "SGR": 0,
+     "WOF": 4074.9,
+     "URBF": 0,
+     "DRA": 2958.3,
+     "CEU": 0,
+     "FRZ": 0,
+     "FFS": 0,
+     "FRE": 0,
+     "DDS": 0,
+     "SR": 2388.8,
+     "DW": 0
+    },
+    "gana": [
+     "DDF",
+     "UFLUC",
+     "FFA",
+     "WOF",
+     "DRA",
+     "SR"
     ]
    },
    "metas": {
@@ -2722,7 +2750,8 @@
      "DRA": 12,
      "CH": 18
     },
-    "gana": "SR"
+    "gana": "SR",
+    "final": true
    },
    "meta_va": {
     "ACAD": 0,
@@ -2744,6 +2773,162 @@
     "UFLUC": 14,
     "URBF": 0,
     "WOF": 25
+   },
+   "organizadores_final": true,
+   "premios_semana": {
+    "figura": [
+     "MCO",
+     46369
+    ],
+    "revelacion": [
+     "linkel",
+     22500
+    ],
+    "servidor": [
+     "FFA",
+     65
+    ]
+   }
+  },
+  {
+   "id": "2026-12-28",
+   "inicio": "2026-12-28T16:00:00Z",
+   "fin": "2027-01-04T16:00:00Z",
+   "temporada": "prueba",
+   "sorteado": "2026-12-28T16:23:04Z",
+   "sv": {
+    "CH": 3,
+    "FFA": 3.0,
+    "DW": 1,
+    "DDS": 1.5,
+    "WOF": 2.25,
+    "FDS": 1.5,
+    "FRZ": 2,
+    "DRA": 1.5,
+    "FVS": 1,
+    "SGR": 1.5,
+    "URBF": 1.5,
+    "ACAD": 1,
+    "SR": 2.25,
+    "DDF": 2.25,
+    "UFLUC": 1.5,
+    "CEU": 2,
+    "LKR": 1
+   },
+   "dorado": {
+    "sv": "LKR",
+    "desde": "2026-12-29T05:00:00Z"
+   },
+   "guerra": {
+    "pares": [
+     [
+      "DDS",
+      "CH"
+     ],
+     [
+      "UFLUC",
+      "CEU"
+     ],
+     [
+      "FDS",
+      "SR"
+     ],
+     [
+      "DW",
+      "LKR"
+     ],
+     [
+      "FRZ",
+      "FVS"
+     ],
+     [
+      "DDF",
+      "URBF"
+     ],
+     [
+      "SGR",
+      "WOF"
+     ],
+     [
+      "ACAD",
+      "FFA"
+     ]
+    ]
+   },
+   "metas": {
+    "ACAD": 24,
+    "CEU": 8,
+    "CH": 27,
+    "DDF": 17,
+    "DDS": 8,
+    "DRA": 14,
+    "DW": 18,
+    "FDS": 12,
+    "FFA": 69,
+    "FRZ": 21,
+    "FVS": 33,
+    "LKR": 11,
+    "SGR": 12,
+    "SR": 9,
+    "UFLUC": 20,
+    "URBF": 8,
+    "WOF": 21
+   },
+   "votado": {
+    "sv": "FFA",
+    "votos": 1,
+    "de": 3
+   },
+   "premios": {
+    "FFA": [
+     "votado",
+     "guerra"
+    ],
+    "DDF": [
+     "guerra"
+    ],
+    "UFLUC": [
+     "guerra"
+    ],
+    "WOF": [
+     "guerra"
+    ],
+    "DRA": [
+     "guerra"
+    ],
+    "SR": [
+     "guerra",
+     "semillero"
+    ]
+   },
+   "copa": {
+    "org": "NC",
+    "clave": "nc"
+   },
+   "organizadores": [],
+   "semillero": {
+    "nuevos": {},
+    "gente": {},
+    "gana": null
+   },
+   "meta_va": {
+    "ACAD": 0,
+    "CEU": 0,
+    "CH": 0,
+    "DDF": 0,
+    "DDS": 0,
+    "DRA": 0,
+    "DW": 0,
+    "FDS": 0,
+    "FFA": 0,
+    "FRZ": 0,
+    "FVS": 0,
+    "LKR": 0,
+    "SGR": 0,
+    "SR": 0,
+    "UFLUC": 0,
+    "URBF": 0,
+    "WOF": 0
    }
   }
  ]

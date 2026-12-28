@@ -91884,5 +91884,155 @@
    "min": 59,
    "v": 1
   }
+ },
+ "850": {
+  "dia": "2026-12-28",
+  "escala": "8-15",
+  "fecha": "28/12",
+  "links": [
+   "https://discord.com/channels/1300152346189496330/1394905025230147584/1587002362726322229"
+  ],
+  "n": 850,
+  "nombre": "EL INICIO DEL FIN VOL. 4",
+  "participantes": 12,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Bloody",
+       "LAST",
+       "Erian"
+      ],
+      "Bloody",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Saz",
+       "Asriel 🇵🇪",
+       "Prosu"
+      ],
+      "Saz",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Prosu",
+       "shaggy 🇵🇷",
+       "OKAM",
+       "Masino"
+      ],
+      "Prosu",
+      "triple (4 bandas)"
+     ],
+     [
+      [
+       "Sami",
+       "Julda"
+      ],
+      "Sami",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Bloody",
+       "Saz"
+      ],
+      "Bloody",
+      ""
+     ],
+     [
+      [
+       "Prosu",
+       "Sami"
+      ],
+      "Prosu",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Bloody",
+       "Prosu"
+      ],
+      "Bloody",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DW",
+  "tabla": [
+   [
+    "Bloody",
+    "Campeón",
+    7500
+   ],
+   [
+    "Prosu",
+    "Subcampeón",
+    4500
+   ],
+   [
+    "Sami",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Saz",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Asriel 🇵🇪",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Erian",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Julda",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Masino",
+    "Cuartos",
+    2000
+   ],
+   [
+    "OKAM",
+    "Cuartos",
+    2000
+   ],
+   [
+    "shaggy 🇵🇷",
+    "Cuartos",
+    2000
+   ]
+  ],
+  "ver": {
+   "min": 57,
+   "v": 1
+  }
  }
 }

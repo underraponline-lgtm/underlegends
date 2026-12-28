@@ -351,6 +351,15 @@
 "rg": "C",
 "c": []
 },
+"last": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "btrx": {
 "rg": "B",
 "c": [
@@ -371,15 +380,6 @@
 },
 "velatz": {
 "rg": "C",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"last": {
-"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -558,6 +558,15 @@
 "rg": "C",
 "c": []
 },
+"prosu": {
+"rg": "A",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "neo": {
 "rg": "B",
 "c": []
@@ -593,15 +602,6 @@
 "temporada"
 ]
 },
-"prosu": {
-"rg": "A",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "gocho": {
 "rg": "C",
 "c": []
@@ -615,10 +615,6 @@
 "temporada"
 ]
 },
-"19fleivawack": {
-"rg": "A",
-"c": []
-},
 "masino": {
 "rg": "B",
 "c": [
@@ -626,6 +622,10 @@
 "servidor",
 "temporada"
 ]
+},
+"19fleivawack": {
+"rg": "A",
+"c": []
 },
 "kourier": {
 "rg": "",
@@ -1419,6 +1419,14 @@
 "temporada"
 ]
 },
+"sami": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "corvo": {
 "rg": "",
 "c": []
@@ -1460,14 +1468,6 @@
 "dantemx": {
 "rg": "",
 "c": [
-"servidor",
-"temporada"
-]
-},
-"sami": {
-"rg": "",
-"c": [
-"pais",
 "servidor",
 "temporada"
 ]
@@ -8834,8 +8834,8 @@
 "tipo": "resnoche",
 "t": "2026-12-28T08:00:00Z",
 "dia": "2026-12-27",
-"eventos": 2,
-"part": 17,
+"eventos": 3,
+"part": 29,
 "campeones": [
 {
 "ev": "(sin titulo)",
@@ -8858,9 +8858,26 @@
 "majiztral"
 ]
 ]
+},
+{
+"ev": "EL INICIO DEL FIN VOL. 4",
+"sv": "DW",
+"ll": 850,
+"quien": [
+[
+"Bloody",
+"bloody"
+]
+]
 }
 ],
 "suman": [
+{
+"n": "Bloody",
+"k": "bloody",
+"pts": 7500,
+"ev": 1
+},
 {
 "n": "MCO",
 "k": "mco",
@@ -8872,12 +8889,6 @@
 "k": "majiztral",
 "pts": 7500,
 "ev": 1
-},
-{
-"n": "hvnzo",
-"k": "",
-"pts": 5500,
-"ev": 2
 }
 ],
 "suben": [
@@ -8888,16 +8899,16 @@
 "a": 255
 },
 {
+"n": "Sami",
+"k": "sami",
+"de": 148,
+"a": 139
+},
+{
 "n": "hvnzo",
 "k": "",
 "de": 153,
-"a": 143
-},
-{
-"n": "alvarz",
-"k": "",
-"de": 257,
-"a": 249
+"a": 144
 }
 ],
 "sorpresas": []
@@ -8942,12 +8953,8 @@
 "FRE": 3
 },
 "meta": [
-"2026-12-21",
-[
-"DDF",
-"DRA",
-"SR"
-]
+"2026-12-28",
+[]
 ],
 "top10": {
 "temporada": [
@@ -9017,7 +9024,7 @@
 "sinlimites": 0,
 "majiztral": 1,
 "criszj": 0,
-"bloody": 0,
+"bloody": 1,
 "tuca": 0,
 "drexx": 0,
 "cronox": 0,
@@ -9044,7 +9051,7 @@
 "bna": 0,
 "paria": 0,
 "last": 0,
-"masino": 2,
+"masino": 0,
 "teito": 0,
 "keider": 0,
 "andres": 0,
@@ -9119,7 +9126,7 @@
 "leyenda": 0,
 "blitz": 3,
 "assuan": 0,
-"prosu": 0,
+"prosu": 1,
 "rt": 0,
 "juasmio": 1,
 "mosquitrap": 0,
@@ -9224,12 +9231,12 @@
 "sainos": 3,
 "mcglock": 0,
 "luzzano": 0,
-"sami": 1,
+"sami": 0,
 "zanti": 1,
 "ceim": 0,
 "sosa": 0,
 "globalhustler": 0,
-"saz": 3,
+"saz": 0,
 "zafeyn": 2,
 "lizeninn": 0
 },

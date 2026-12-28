@@ -2418,6 +2418,8 @@
   ["", "Nombre desconocido", "evento #842", "DRANBLES", "DarnBless, DarnBless, DarnBless", "Resuelto", "Es DarnBless — alias de DarnBless: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "alta", "bot /card", "PuntoKoma = 1470492105808937073", "no se pudo agregar solo", "Resuelto", "su Discord ya está en la Lista, como «PUNTOIKOMA»", "el ciclo", "", ""],
   ["", "conflicto", "bot /card", "👤 | MC Glock = 1520281483309224017", "la fila ya tiene 1388740157875683361", "Resuelto", "Ya no hace falta — esa cuenta ya está en la Lista como «Mc Glock», y la otra ya no es de nadie", "el ciclo (R35)", "", ""],
-  ["", "alta", "bot /card", "Adnuncio = 1251266323254607986", "sv ? · sin país (ni bandera en el apodo ni rol de país)", "Resuelto", "Ya está resuelto — esa cuenta no compitió en la T1 y nadie de la Lista se llama parecido: no hay puntos ni fila en juego", "el ciclo (R34)", "", ""]
+  ["", "alta", "bot /card", "Adnuncio = 1251266323254607986", "sv ? · sin país (ni bandera en el apodo ni rol de país)", "Resuelto", "Ya está resuelto — esa cuenta no compitió en la T1 y nadie de la Lista se llama parecido: no hay puntos ni fila en juego", "el ciclo (R34)", "", ""],
+  ["", "Nombre desconocido", "evento #850", "Asriel 🇵🇪", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 688909529810862115 — nuevo: entró a la Lista con la cuenta con que se anotó (688909529810862115)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
+  ["", "Nombre desconocido", "evento #850", "shaggy 🇵🇷", "", "Pendiente", "", "", "", ""]
  ]
 }

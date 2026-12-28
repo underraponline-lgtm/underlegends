@@ -38,8 +38,13 @@ const echa = (n, quien, cada = 6e3, tipo = 20) => Array.from({ length: n }, (_, 
 ok(AR.riesgos(echa(5, '9'), U, PELIG, '1').map((r) => r.tipo + r.n).join() === 'masivo5', 'cinco expulsiones en medio minuto: en masa');
 ok(AR.riesgos(echa(5, '9', 60e3), U, PELIG, '1').length === 0, 'cinco en cinco minutos: no (la ventana es de 3)');
 ok(AR.riesgos(echa(5, '1'), U, PELIG, '1').length === 0, 'lo que hace el propio bot no cuenta');
-ok(AR.riesgos(echa(5, '1462602972197556237'), U, PELIG, '1').length === 0 && AR.IGNORAR.has('1462602972197556237'),
-  'lo que hace Lil Drako (`IGNORAR`) no cuenta, en ningún servidor');
+{
+  // 🔓 28/12/2026: Drako vuelve a contar como cualquiera, desde el corte. Lo de antes, cuando se lo ignoraba, no se castiga
+  const D = '1462602972197556237', H = AR.IGNORADO_HASTA[D];
+  const de = (t0) => AR.riesgos(Array.from({ length: 5 }, (_, k) => ({ id: sf(t0 + k * 6e3), user_id: D, target_id: String(100 + k), action_type: 20 })), U, PELIG, '1');
+  ok(!AR.IGNORAR.has(D) && de(H).map((r) => r.tipo + r.n).join() === 'masivo5', 'Lil Drako cuenta como cualquiera desde el 28/12');
+  ok(de(H - 60e3).length === 0, 'y lo que hizo antes, mientras se lo ignoraba, no');
+}
 ok(AR.riesgos(echa(3, '8', 10e3, 12), U, PELIG, '1').map((r) => r.tipo).join() === 'borra', 'tres canales borrados seguidos: aviso');
 ok(AR.riesgos([{ id: sf(T), user_id: '8', action_type: 21, options: { members_removed: '40' } }], U, PELIG, '1')
   .map((r) => r.tipo + r.n).join() === 'masivo40', 'una purga de 40: en masa, en una sola entrada');
@@ -124,7 +129,7 @@ ok(AR.riesgos(echa(5, '9', 10e3, 30), U, PELIG, '1').length === 0, '🎨 cinco r
   ok(AR.riesgos(conPerm, U, PELIG, '1').some((r) => r.tipo === 'creaRol' && r.n === 5), 'cinco roles creados con un permiso grave (gestionar roles): aviso');
   const soloHooks = echa(5, '9', 10e3, 30).map((e) => ({ ...e, changes: [{ key: 'permissions', new_value: String(1n << 29n) }] }));
   ok(!AR.riesgos(soloHooks, U, PELIG, '1').some((r) => r.tipo === 'creaRol'), 'con sólo webhooks no es grave: nada');
-  ok(AR.IGNORAR.has("1462602972197556237") && AR.IGNORAR.size === 1, '🤝 Lil Drako con su cuenta de verdad (lil_drakito)');
+  ok(AR.IGNORAR.size === 0, '🔓 nadie queda ignorado en todos los servidores');
 }
 const saca = (k, rol = '77', a = '9') => ({ id: sf(T + k * 30e3), user_id: a, target_id: String(700 + k), action_type: 25,
   changes: [{ key: '$remove', new_value: [{ id: rol, name: 'Mod' }] }] });
