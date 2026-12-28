@@ -134,6 +134,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'panel_extras.js',
            # 🕖 `acordar.js` desde el 28/12/2026 (la hora de un cruce): worker.js y avisos.js
            'acordar.js',
+           # 📷 `mi_historia.js` desde el 28/12/2026 (tu historia de 24 horas): avisos.js
+           'mi_historia.js',
            # 📻 `radio.js` desde el 27/12/2026 (la radio de la página): worker.js y avisos.js
            'radio.js',
            # 🎁 `redes_premio.js` desde el 27/12/2026 (los premios por seguir nuestras redes, por escalones): worker.js y avisos.js

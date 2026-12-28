@@ -10,7 +10,7 @@
 // ⚠️ Lo que es gratis y lo que es de Premium lo decide el servidor: llega ya recortado y aquí no se cambia.
 // ⚠️ Tu ubicación: la aproximada la pone el servidor por tu conexión; la exacta la pide el navegador sólo si tocas
 // «Usar mi ubicación», se redondea a un kilómetro y queda en este aparato (`lg:plazas-gps`), siete días.
-// ⚠️ Sin dato no hay pieza: «Voy» no tiene ruta todavía y no se dibuja; una sección sin nada que mostrar no sale.
+// ⚠️ Sin dato no hay pieza: «Voy» sale sólo si el servidor lo cuenta (`useVoy`); una sección sin nada que mostrar no sale.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './plazas.css?inline';

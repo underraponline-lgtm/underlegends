@@ -280,7 +280,7 @@ const AVISOS = {
   '/api/avisos/roles': 'GET',
   '/api/avisos/dueno/rol': 'POST', '/api/avisos/dueno/permisos': 'POST', '/api/avisos/dueno/llave-cuenta': 'POST', '/api/avisos/dueno/vs-fondo': 'POST',
   // 🖼️ tu fondo (13/10/2026): subirlo y verlo (con tu sesión), los aprobados (cualquiera) y revisarlos (sólo Dlx)
-  '/api/avisos/fondo': 'POST', '/api/avisos/mi-fondo': 'POST', '/api/avisos/fondos': 'GET', '/api/avisos/dueno/fondo': 'POST',
+  '/api/avisos/mi-historia': 'POST', '/api/avisos/fondo': 'POST', '/api/avisos/mi-fondo': 'POST', '/api/avisos/fondos': 'GET', '/api/avisos/dueno/fondo': 'POST',
   // 📸 tu foto de tarjeta (13/10/2026): subirla y verla (con tu sesión) y revisarla (quien puede)
   '/api/avisos/foto-carta': 'POST', '/api/avisos/mi-foto-carta': 'POST', '/api/avisos/dueno/foto-carta': 'POST',
   // 📣 seguir a un organizador (12/10/2026): con tu sesión. Ver `seguirOrg()` en bot/avisos.js
@@ -532,7 +532,7 @@ async function avisos(req, url, ctx) {
     const cuerpo = await req.text();
     // 🖼️ una imagen de fondo es más que 4 KB: sólo esa ruta, y con su propio tope (el Worker lo vuelve a medir). Y el
     // logo de una crew (19/10/2026): viaja en el mismo pedido que la crea
-    const grande = url.pathname === '/api/avisos/fondo' || url.pathname === '/api/avisos/foto-carta' || url.pathname === '/api/avisos/crew'
+    const grande = url.pathname === '/api/avisos/fondo' || url.pathname === '/api/avisos/mi-historia' || url.pathname === '/api/avisos/foto-carta' || url.pathname === '/api/avisos/crew'
       || url.pathname === '/api/avisos/socio-pagina' || url.pathname === '/api/avisos/socio-perfil';
     // 🌆 el fondo del VS del Dashboard (11/11/2026): una foto de 1.600 px, más grande que las otras. Sin esto la página la
     // cortaba en 4 KB y «Subir» daba 413 siempre (la revisión del 11/11). El Worker la vuelve a medir (1,6 MB)
@@ -1514,6 +1514,12 @@ export default {
 
     // ✒️ UN TAG PARA CADA QUIEN (27/12/2026, bot/tag_propio.js): los puestos son públicos y van por el borde; lo tuyo, con la
     // sesión y nunca por ahí. Apagado hasta la página nueva: contesta `on: 0`
+    // 📷 las historias de las últimas 24 horas (28/12/2026, bot/mi_historia.js): iguales para todos, un minuto en el borde
+    if (url.pathname === '/api/historias-hoy') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/avisos/historias-hoy', { headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=30' }, false);
+    }
     if (url.pathname === '/api/tag-propio/todos') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });
       return delBorde(ctx, url, 300, () => alBot(ORIGEN + '/tag-propio/todos', { headers: { accept: 'application/json' } }),

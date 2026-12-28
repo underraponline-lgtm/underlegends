@@ -1,22 +1,22 @@
 // Los «Momentos» del perfil: la tira de círculos de la maqueta (`.zhi`) —su servidor, su crew, sus títulos, sus finales,
 // sus cazas, sus videos, su rango y su debut— y la ventana donde pasan como historias, a pantalla entera (`.zvh`).
 // Todo sale de lo que el perfil ya tiene (`datosV10()`, `/api/perfiles`, la tabla y las crews). Sin dato no hay círculo.
-//
-// ⚠️ «Tu historia» (subir una foto que dura 24 horas) no está: no hay ruta que la guarde.
+// «Tu historia» (una foto o algo tuyo, 24 horas) va de primera: `../mi_historia.jsx`.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { EscudoCrew } from './comunidad_util.jsx';
-import { limpio, num, siglaDe } from '../../liga.js';
+import { DUENO, limpio, num, quienMira, siglaDe } from '../../liga.js';
 import { sinB } from '../../perfil_datos.js';
 import { TEMAS } from '../ajustes_nueva.js';
 import { escenaDe } from '../../fondos.js';
 import { crewDe, useCrews } from '../../crews.js';
+import { NuevaHistoria, borrarHistoria, fondoH, haceH, useHistorias } from '../mi_historia.jsx';
 import { CaraN, Tj, cl, coma, fechaL, nomEvento, rangoDe, tuSu } from './perfiles_util.jsx';
 
 const esVideo = (v) => Array.isArray(v) && /^[\w-]{6,20}$/.test(String(v[0] || ''));
 const quieto = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /** La ventana: una lámina por vez; tocar la mitad derecha avanza, la izquierda vuelve, y al final pasa al círculo que sigue */
-function Ventana({ M, m0, alCerrar }) {
+function Ventana({ M, m0, alCerrar, alAgregar, alBorrar }) {
   const ref = useRef(null);
   const [pos, setPos] = useState([m0, 0]);
   useEffect(() => {
@@ -28,7 +28,7 @@ function Ventana({ M, m0, alCerrar }) {
     return () => { document.documentElement.style.overflow = antes; };
   }, []);
   const [m, s] = pos;
-  const { t, L } = M[m];
+  const { t, L } = M[Math.min(m, M.length - 1)];
   const x = L[Math.min(s, L.length - 1)];
   const mover = (d) => {
     let mm = m, ss = s + d;
@@ -40,7 +40,7 @@ function Ventana({ M, m0, alCerrar }) {
       onClick={(e) => { if (e.target === ref.current) alCerrar(); }}
       onKeyDown={(e) => { if (e.key === 'ArrowRight') mover(1); if (e.key === 'ArrowLeft') mover(-1); }}>
       <div className="pf-zvc">
-        {x.f ? <img className={cl('pf-zv1', x.v && 'pf-ev')} src={x.f} alt="" /> : null}
+        {x.f ? <img className={cl('pf-zv1', x.v && 'pf-ev', x.fo && 'pf-fo')} src={x.f} alt="" /> : null}
         <div className="pf-zv2">{L.length > 16 ? null : L.map((_, j) => <i key={j} className={j <= s ? 'pf-ya' : undefined} />)}</div>
         <p className="pf-zv3">{t}{L.length > 1 ? ', ' + (s + 1) + ' de ' + L.length : ''}</p>
         <div className="pf-zv4">{x.i}</div>
@@ -48,6 +48,7 @@ function Ventana({ M, m0, alCerrar }) {
           <h3>{x.h}</h3>
           <p>{x.x}</p>
           {x.v ? <a className="pf-bt" href={'https://www.youtube.com/watch?v=' + encodeURIComponent(x.v)} target="_blank" rel="noopener noreferrer">Ver el video</a> : null}
+          {x.id && alBorrar ? <p className="pf-zv6">{alAgregar ? <button type="button" className="lk" onClick={alAgregar}>Agregar otra</button> : null}<button type="button" className="lk" onClick={() => alBorrar(x.id)}>Borrar esta</button></p> : null}
         </div>
       </div>
       <button type="button" className="pf-zvp" aria-label="Anterior" onClick={() => mover(-1)} />
@@ -59,8 +60,16 @@ function Ventana({ M, m0, alCerrar }) {
   );
 }
 
+/** El dibujo de una historia: tu tarjeta, o la tuya con la de quien cazaste. Una foto va sola */
+function arteDe(liga, k, q, r) {
+  if (q === 'foto') return null;
+  const u = q === 'cruce' && r ? liga.cartaUrl(r, 'temporada', true) : '', mia = <Tj liga={liga} k={k} carta="temporada" />;
+  return u ? <span className="pf-zduo">{mia}<img src={u} alt={'Tarjeta de ' + limpio(liga.nombreDe(r))} /></span> : mia;
+}
+
 export default function Momentos({ liga, k, f, p, D, esYo }) {
-  const [abre, setAbre] = useState(-1);
+  const [abre, setAbre] = useState(-1), [nueva, setNueva] = useState(false), [dice, setDice] = useState('');
+  const todas = useHistorias(), his = useMemo(() => todas.filter((h) => h.k === k), [todas, k]);
   const tira = useRef(null);
   useEffect(() => { setAbre(-1); }, [k]);
   useCrews();
@@ -69,6 +78,10 @@ export default function Momentos({ liga, k, f, p, D, esYo }) {
   const r2 = (liga.d && liga.d.r2) || '';
   const M = useMemo(() => {
     const o = [];
+    if (his.length) {
+      o.push({ t: tuSu(esYo, 'Tu historia', 'Su historia'), ico: <CaraN liga={liga} k={k} n={f.n} />, c: '#e41373', n: his.length,
+        L: his.map((h) => ({ id: h.id, f: fondoH(liga, h), fo: !!h.u, i: arteDe(liga, k, h.q, h.r), h: h.x, x: haceH(h.t) })) });
+    }
     const mas = (t, ico, c, n, L) => o.push({ t, ico, c, n, L });
     const fondo = escenaDe(f.sv) || (r2 ? r2 + '/web/escena.webp' : '');
     const tj = (c) => <Tj liga={liga} k={k} carta={c && liga.cartaUrl(k, c) ? c : 'temporada'} />;
@@ -140,22 +153,41 @@ export default function Momentos({ liga, k, f, p, D, esYo }) {
       }]);
     }
     return o.filter((x) => x.L.length);
-  }, [liga, k, f, p, D, esYo, cv, crew, r2]);
-  if (!M.length) return null;
+  }, [liga, k, f, p, D, esYo, cv, crew, r2, his]);
+  // lo tuyo que se puede contar: tu último título, tu mejor noche, a quien cazaste y tu tarjeta
+  const O = useMemo(() => {
+    if (!esYo) return [];
+    const T = D.evs.filter((e) => e.pu === 'Campeón').sort((a, b) => b.t - a.t), N = [...T].sort((a, b) => (b.gente || 0) - (a.gente || 0))[0], out = [];
+    const cz = ((p && p.mu) || []).find((it) => it && it.tipo === 'caza' && it.a), rv = cz ? liga.quien(cz.a) : null;
+    if (T[0]) out.push({ q: 'titulo', et: 'Tu último título', sv: T[0].sv, r: '', x: ('Gané ' + nomEvento(liga, T[0])).slice(0, 60) });
+    if (N && N.gente) out.push({ q: 'noche', et: 'Tu mejor noche', sv: N.sv, r: '', x: ('Gané ' + nomEvento(liga, N) + ', entre ' + N.gente).slice(0, 60) });
+    if (rv && rv.k) out.push({ q: 'cruce', et: 'Tu cruce con ' + sinB(liga.aka(cz.a)), sv: f.sv || '', r: rv.k, x: ('Le gané a ' + sinB(liga.aka(cz.a))).slice(0, 60) });
+    const pos = Number(f.pos) || 0;
+    out.push({ q: 'carta', et: 'Tu tarjeta', sv: '', r: '', x: pos ? 'Voy ' + pos + ' en la Temporada' : 'Mira mi tarjeta' });
+    return out;
+  }, [esYo, D, p, liga, f]);
+  const subible = esYo && !his.length, jefe = String((quienMira().dc || {}).id || '') === DUENO;
+  if (!M.length && !subible) return null;
   const cerrar = () => {
     const i = abre;
     setAbre(-1);
-    const b = tira.current && tira.current.children[i];
+    const b = tira.current && tira.current.children[i + (subible ? 1 : 0)];
     if (b && b.focus) b.focus({ preventScroll: true });
   };
   return (
+    <>
     <section className="pf-zhi" aria-label="Momentos">
       <div className="pf-an pf-zhi0" ref={tira}>
+        {subible ? <button type="button" style={{ '--rc': '#77777f' }} onClick={() => setNueva(true)}><span><CaraN liga={liga} k={k} n={f.n} /></span><em className="pf-mas">+</em><b>Tu historia</b></button> : null}
         {M.map(({ t, ico, c, n }, i) => (
           <button key={t} type="button" style={{ '--rc': c }} onClick={() => setAbre(i)}><span>{ico}</span>{n ? <em>{n}</em> : null}<b>{t}</b></button>
         ))}
       </div>
-      {abre >= 0 ? <Ventana key={abre + (quieto() ? 'q' : '')} M={M} m0={abre} alCerrar={cerrar} /> : null}
     </section>
+      {abre >= 0 ? <Ventana key={abre + (quieto() ? 'q' : '')} M={M} m0={abre} alCerrar={cerrar} alAgregar={esYo ? () => { setAbre(-1); setNueva(true); } : null}
+        alBorrar={(esYo || jefe) ? async (id) => { const e = await borrarHistoria(id); setAbre(-1); setDice(e || 'Borrada'); } : null} /> : null}
+      {nueva ? <NuevaHistoria liga={liga} O={O} arte={(q, r) => arteDe(liga, k, q, r)} alCerrar={() => setNueva(false)} alSubir={() => setDice('Subida. Toca tu círculo para verla')} /> : null}
+      {dice ? <p className="pf-an" role="status">{dice}</p> : null}
+    </>
   );
 }

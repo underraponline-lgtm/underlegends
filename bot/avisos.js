@@ -110,6 +110,8 @@ import * as EX from './extras.js';
 import * as PX from './panel_extras.js';
 // 🕖 acordar la hora de un cruce de la Liga de 10 (28/12/2026): bot/acordar.js
 import * as ACO from './acordar.js';
+// 📷 «Tu historia», 24 horas (28/12/2026): bot/mi_historia.js
+import * as MH from './mi_historia.js';
 // 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
 import * as RD from './radio.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026). Apagado de fábrica. bot/redes_premio.js
@@ -4818,7 +4820,7 @@ const RUTAS = {
   '/avisos/perfil-mio': 'POST', '/avisos/perfil-extra': 'POST', '/avisos/dueno/frase': 'POST',
   // 🖼️ tu fondo (13/10/2026): subirlo y elegir dónde se ve (con tu sesión), los aprobados (cualquiera) y revisarlos (Dlx).
   // Ver `fondo()`, `fondos()` y `duenoFondo()`
-  '/avisos/fondo': 'POST', '/avisos/mi-fondo': 'POST', '/avisos/fondos': 'GET', '/avisos/dueno/fondo': 'POST',
+  '/avisos/mi-historia': 'POST', '/avisos/historias-hoy': 'GET', '/avisos/fondo': 'POST', '/avisos/mi-fondo': 'POST', '/avisos/fondos': 'GET', '/avisos/dueno/fondo': 'POST',
   // 📸 tu foto de tarjeta (13/10/2026). Ver `fotoCarta()`
   '/avisos/foto-carta': 'POST', '/avisos/mi-foto-carta': 'POST', '/avisos/dueno/foto-carta': 'POST',
   // 📣 seguir a un organizador, con tu sesión. Ver `seguirOrg()`
@@ -9484,6 +9486,22 @@ export async function rutaAvisos(req, env, ruta) {
     return elObjeto(env).fetch('https://avisos/decidir-estados', { method: 'POST', body: crudo,
       headers: { 'content-type': 'application/json' } });
   }
+  // 📷 TU HISTORIA (28/12/2026, bot/mi_historia.js): la lista de hoy, pública, y subir o borrar la tuya con tu sesión
+  if (ruta === '/avisos/historias-hoy') return elObjeto(env).fetch('https://avisos/historias-hoy', { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } });
+  if (ruta === '/avisos/mi-historia') {
+    const crudo = await req.text();
+    if (crudo.length > 560000) return json({ error: 'grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object' || Array.isArray(d) || (d.img !== undefined && (typeof d.img !== 'string' || !/^[A-Za-z0-9+/=]+$/.test(d.img)))) return json({ error: 'faltan datos' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    let k = '';
+    try { k = (await env.KV.get('d:' + q.id)) || ''; } catch (e) { k = ''; }
+    const r = await elObjeto(env).fetch('https://avisos/mi-historia', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ quien: q.id, k: claveValida(k) ? k : '', q: d.q, sv: d.sv, r: claveValida(String(d.r || '')) ? d.r : '', x: d.x, img: d.img, borra: d.borra }) }).then((x) => x.json()).catch(() => ({ error: 'red' }));
+    return json(r, r.error ? { perfil: 403, no_esta: 404, muchas: 429, tope: 429, red: 502 }[r.error] || 400 : 200);
+  }
   // 🖼️ TU FONDO: subirlo, cambiar dónde se ve o quitarlo, y ver cómo está. Quién es lo dice la sesión
   if (ruta === '/avisos/fondo' || ruta === '/avisos/mi-fondo') {
     const crudo = await req.text();
@@ -11589,6 +11607,7 @@ export class Avisos {
       EX.tablas(this.sql);
       PX.tablas(this.sql);
       ACO.tablas(this.sql);
+      MH.tablas(this.sql);
       RDP.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
@@ -13186,6 +13205,8 @@ export class Avisos {
       }
       if (ruta.startsWith('/gustos-')) { const rg = await GU.rutaObjeto(this, ruta, d || {}, () => this.tablasQuien()); if (rg) return json(rg); }
       if (ruta.startsWith('/acordar-')) { const ra = ACO.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
+      if (ruta === '/historias-hoy') return json(MH.lista(this, R2_PUB));
+      if (ruta === '/mi-historia') return json(await MH.accion(this, d || {}, { dueno: DUENO, base: R2_PUB, tipoImagen, limpiarMetadatos, tieneMetadatos, filtrarImagen }));
       if (ruta.startsWith('/panelx-')) { const rp = PX.rutaObjeto(this, ruta, d || {}, socioPuede); if (rp) return json(rp); }
       if (ruta.startsWith('/extras-')) { const rx = await EX.rutaObjeto(this, ruta, d || {}); if (rx) return json(rx); }
       if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
@@ -13233,6 +13254,7 @@ export class Avisos {
         // 🎧 y los «Avísame del próximo» de quien escuchaba: sin nada en la cola lee una fila. Ver bot/invitar_oyentes.js
         try { await INV.vuelta(this, Date.now()); } catch (e) { /* la próxima, en 5 minutos */ }
         try { await ACO.vuelta(this, Date.now()); } catch (e) { /* la próxima, en 5 minutos */ }
+        try { await MH.vuelta(this, Date.now()); } catch (e) { /* la próxima, en 5 minutos */ }
         return json({ ok: true, n: await NU.recordar(this, Date.now()) });
       }
       if (ruta === '/invitar-oyentes') {
@@ -18518,6 +18540,7 @@ export class Avisos {
     try { await AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await TP.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { ACO.olvidar(this, this.claveDe(String(d.quien))); } catch (e) { /* sin la tabla */ }
+    try { await MH.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { GU.olvidar(this, String(d.quien)); EX.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RDP.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20797,6 +20820,7 @@ export class Avisos {
       ...AW.TABLAS_QUIEN,
       // ✒️ y sus tags
       ...TP.TABLAS_QUIEN,
+      ...MH.TABLAS_QUIEN,
       ...GU.TABLAS_QUIEN,
       ...EX.TABLAS_QUIEN,
       // 🎁 y qué redes sigue y qué escalones ya cobró: en la cuenta nueva no los cobra otra vez

@@ -15,6 +15,7 @@ import { accion } from '../piezas.jsx';
 import { VentanaVideo } from '../video.jsx';
 import { Cara, Escudo } from './piezas.jsx';
 import { HistoriaPago, usePagadas } from './historia_pago.jsx';
+import { VerHistoria, useHistorias } from './mi_historia.jsx';
 
 const LLAVE = 'lg:historias2';
 const leer = () => { try { return JSON.parse(localStorage.getItem(LLAVE)) || {}; } catch (e) { return {}; } };
@@ -91,12 +92,14 @@ export default function Historias({ liga, ir }) {
   };
   const nombre = (g) => ({ yo: 'Tu semana', crew: 'Tu crew', liga: 'La Liga', promos: 'Promos', pais: 'Tu país' }[g.tipo] || (g.sv && (g.tipo === 'sv' || g.tipo === 'vivo') ? siglaDe(g.sv) : g.nom));
   const pagas = usePagadas().filter((x) => liga.quienK(x.k)), [paga, setPaga] = useState(null);
-  if (!grupos.length && !pagas.length) return null;
+  // 📷 las de quien sigues, un círculo por persona
+  const todas = useHistorias(), [suya, setSuya] = useState(''), gente = [...new Set(todas.filter((h) => liga.sigo(h.k) && liga.quienK(h.k)).map((h) => h.k))].slice(0, 12);
+  if (!grupos.length && !pagas.length && !gente.length) return null;
   const host = document.getElementById('inicio-nuevo');
   const raiz = (host && host.shadowRoot) || null;
   return (
     <>
-      <ul ref={portal}>{pagas.map((x) => { const n = limpio(liga.nombreDe(x.k)); return <li key={'p' + x.k}><button type="button" className={vistos['p:' + x.k + x.t] ? 'vis' : undefined} aria-label={'Historia de ' + n} onClick={() => { visto('p:' + x.k + x.t); setPaga(x); }}><span className="aro"><Cara k={x.k} n={n} t={64} /></span><b>{n}</b></button></li>; })}{grupos.map((g, i) => {
+      <ul ref={portal}>{pagas.map((x) => { const n = limpio(liga.nombreDe(x.k)); return <li key={'p' + x.k}><button type="button" className={vistos['p:' + x.k + x.t] ? 'vis' : undefined} aria-label={'Historia de ' + n} onClick={() => { visto('p:' + x.k + x.t); setPaga(x); }}><span className="aro"><Cara k={x.k} n={n} t={64} /></span><b>{n}</b></button></li>; })}{gente.map((k) => { const n = limpio(liga.nombreDe(k)), u = 'h:' + todas.find((h) => h.k === k).id; return <li key={'h' + k}><button type="button" className={vistos[u] ? 'vis' : undefined} aria-label={'Historia de ' + n} onClick={() => { visto(u); setSuya(k); }}><span className="aro"><Cara k={k} n={n} t={64} /></span><b>{n}</b></button></li>; })}{grupos.map((g, i) => {
         const m = g.sv && g.tipo === 'sv' ? x(g.sv) : 1;
         return (
           <li key={g.id}><button type="button" className={(apagadoH(g, vistos) ? 'vis' : '') + (g.tipo === 'vivo' ? ' viv' : '') || undefined} onClick={() => setAbierta(g.id)}
@@ -107,6 +110,7 @@ export default function Historias({ liga, ir }) {
           </button></li>
         );
       })}</ul>
+      {suya ? <VerHistoria liga={liga} k={suya} L={todas.filter((h) => h.k === suya)} ir={ir} cerrar={() => setSuya('')} /> : null}
       {paga ? <HistoriaPago liga={liga} x={paga} ir={ir} cerrar={() => setPaga(null)} /> : null}
       {abierta !== null && raiz ? createPortal(
         <div className="hsv app noche"><Visor liga={liga} grupos={grupos} abierto={Math.max(0, grupos.findIndex((g) => g.id === abierta))} onCerrar={cerrar} onVisto={visto} vistos={vistos} raiz={portal} /></div>, raiz) : null}

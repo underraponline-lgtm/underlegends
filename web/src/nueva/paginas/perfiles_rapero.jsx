@@ -5,7 +5,7 @@
 // ⚠️ No importa `perfil.jsx` ni `perfil_v10.jsx`: al importarse inyectan el CSS de hoy, que usa clases `pf-…` y chocaría
 // con el de esta página. Lo que no exportan y hacía falta está copiado aquí, anotado con «(de perfil.jsx)».
 // ⚠️ Las clases son las de la maqueta con `pf-` delante (`zhe` → `pf-zhe`); un id de la maqueta es una clase (`#zli` → `pf-zli`).
-// ⚠️ Lo que NO está (ver el informe): Momentos como historias, emblemas, Retar, reportar, felicitar y comentar.
+// (Momentos, Retar, reportar, felicitar y comentar ya están.)
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './perfiles.css?inline';

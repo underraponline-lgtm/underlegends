@@ -225,6 +225,7 @@ jobs:
           node --no-warnings bot/extras_prueba.mjs
           node --no-warnings bot/panel_extras_prueba.mjs
           node --no-warnings bot/acordar_prueba.mjs
+          node --no-warnings bot/mi_historia_prueba.mjs
           node --no-warnings bot/perfil_coment_prueba.mjs
           # 🔁 los que vuelven (28/11/2026): la revancha y la crew sobre el objeto de verdad (sólo suena el inactivo, 2 por día,
           # una vez por semana a la misma persona, el hilo de la crew o de-regreso, apagado no hace nada) y el push semanal
