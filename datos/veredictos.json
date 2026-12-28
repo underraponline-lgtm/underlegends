@@ -15559,6 +15559,42 @@
    "ganador": "MAKMAH🇻🇪",
    "votos": "1–0",
    "lec": 2
+  },
+  "1587228392388821036": {
+   "id": "1587228392388821036",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798495138023,
+   "a": "ERIAN🇵🇦",
+   "b": "DIOS🇲🇽",
+   "ganador": "ERIAN🇵🇦",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1587229407305666653": {
+   "id": "1587229407305666653",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798495379998,
+   "a": "19🇻🇪",
+   "b": "BLOODY🇨🇴",
+   "ganador": "BLOODY🇨🇴",
+   "votos": "1–0",
+   "lec": 2
+  },
+  "1587230399715868794": {
+   "id": "1587230399715868794",
+   "sv": "🌌┃𝐃𝐈𝐌𝐄𝐍𝐒𝐈Ó𝐍 𝐃𝐄𝐋 𝐅𝐑𝐄𝐄𝐒𝐓𝐘𝐋𝐄┃🌌",
+   "g": "1469009547971526659",
+   "canal": "1498009509036163173",
+   "pub": 1798495616607,
+   "a": "MAKMAH🇻🇪",
+   "b": "ERIAN🇵🇦",
+   "ganador": "MAKMAH🇻🇪",
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {
@@ -17103,8 +17139,8 @@
    "g": "1469009547971526659",
    "canal": "1498009509036163173",
    "pub": 1798494197724,
-   "ed": 1798494792322,
-   "texto": "`[ CUARTOS ]`\n⌞19🇻🇪⌝ 🆚 ⌞BOOTRAX🇵🇪⌝\n⌞BLOODY🇨🇴⌝ 🆚 ⌞PROSU🇨🇴⌝\n⌞MAKMAH🇻🇪⌝ 🆚 ⌞LAST🇺🇾⌝",
+   "ed": 1798496354196,
+   "texto": "`[ CUARTOS ]`\n⌞19🇻🇪⌝ 🆚 ⌞BOOTRAX🇵🇪⌝\n⌞BLOODY🇨🇴⌝ 🆚 ⌞PROSU🇨🇴⌝\n⌞MAKMAH🇻🇪⌝ 🆚 ⌞LAST🇺🇾⌝\n⌞MINIBOY🇨🇱⌝ 🆚 ⌞LIL🇦🇷 + CABECE🇨🇱 + DIOS🇲🇽 + ERIAN🇵🇦⌝\n⌞ERIAN🇵🇦⌝ 🆚 ⌞DIOS🇲🇽⌝\n`[ SEMIFINALES ]`\n⌞19🇻🇪⌝ 🆚 ⌞BLOODY🇨🇴⌝\n⌞MAKMAH🇻🇪⌝ 🆚 ⌞ERIAN🇵🇦⌝\n`[ FINAL ]`\n⌞BLOODY🇨🇴 + PROSU🇨🇴 + JUANPA🇨🇴 + SNOW⌝ 🆚 ⌞MAKMAH🇻🇪 + ERIAN🇵🇦 + SAMI + SOUL B🇨🇱⌝",
    "batallas": [
     [
      "CUARTOS",
@@ -17134,6 +17170,56 @@
      ],
      "MAKMAH🇻🇪",
      "veredicto",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "MINIBOY🇨🇱",
+      "LIL🇦🇷 + CABECE🇨🇱 + DIOS🇲🇽 + ERIAN🇵🇦"
+     ],
+     null,
+     "no aparece nadie después",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "ERIAN🇵🇦",
+      "DIOS🇲🇽"
+     ],
+     "ERIAN🇵🇦",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "19🇻🇪",
+      "BLOODY🇨🇴"
+     ],
+     "BLOODY🇨🇴",
+     "veredicto",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "MAKMAH🇻🇪",
+      "ERIAN🇵🇦"
+     ],
+     "MAKMAH🇻🇪",
+     "veredicto",
+     []
+    ],
+    [
+     "FINAL",
+     [
+      "BLOODY🇨🇴 + PROSU🇨🇴 + JUANPA🇨🇴 + SNOW",
+      "MAKMAH🇻🇪 + ERIAN🇵🇦 + SAMI + SOUL B🇨🇱"
+     ],
+     null,
+     "última ronda y no dice campeón",
      []
     ]
    ]
