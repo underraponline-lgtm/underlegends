@@ -1,6 +1,7 @@
 // 🏆 Lo que comparten las piezas del Ranking nuevo (ranking.jsx, ranking_semana.jsx, ranking_tarjeta.jsx): cuentas chicas,
 // la cara de cada fila, la imagen de una tarjeta y a dónde lleva tocar a alguien. Nada de aquí pide datos.
 import { useState } from 'react';
+import { Escudo, escudoDe } from '../../escudo.jsx';
 import { Cara, Bandera } from '../piezas.jsx';
 import { MESES, PAIS, limpio, num, srcLogo } from '../../liga.js';
 
@@ -36,11 +37,15 @@ export function Quien({ f, t, cls = '' }) {
   const c = 'cr' + (cls ? ' ' + cls : '');
   if (f.bd) return <span className={c + ' bd'} style={st}><Bandera cc={f.bd} /></span>;
   if (f.cr) {
-    // ⚠️ el escudo armado de una crew (escudo.jsx de hoy) no se trae: dibuja con las clases de hoy. Va su logo, o sus letras
+    // el escudo que la crew armó en la página, su logo o, sin ninguno, sus letras
+    const e = escudoDe(f.cr.logo, f.nn);
+    if (e) return <span className={c + ' sq'} style={st} aria-hidden="true"><Escudo e={e} /></span>;
     const src = f.cr.logo && !mal ? srcLogo(f.cr.logo) : '';
     if (src) return <span className={c + ' sq'} style={st}><img alt="" src={src} loading="lazy" onError={() => setMal(true)} /></span>;
     return <span className={c} style={st} aria-hidden="true">{f.nn.slice(0, 2).toUpperCase()}</span>;
   }
+  // los del Ranking Global que no son de la Liga traen su foto
+  if (!f.k && f.ft && !mal) return <span className={c} style={st}><img alt="" src={f.ft} loading="lazy" onError={() => setMal(true)} /></span>;
   if (f.k) return <span className={c} style={st}><Cara n={f.n} k={f.k} t={t || 0} /></span>;
   return <span className={c} style={st} aria-hidden="true">{(f.nn.replace(/[^\p{L}\p{N}]/gu, '').charAt(0) || '?').toUpperCase()}</span>;
 }

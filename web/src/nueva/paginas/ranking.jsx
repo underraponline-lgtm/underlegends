@@ -17,6 +17,7 @@ import { Boton, Vacio, Bandera, escena } from '../piezas.jsx';
 import { limpio, norm, num, quienMira, resultado, siglaDe, srcLogo } from '../../liga.js';
 import { useMira } from '../../porque.jsx';
 import { fondoOpcion, fondoPropio, ponerFondoLugar, useFondos } from '../../fondos.js';
+import { Escudo, escudoDe } from '../../escudo.jsx';
 import { useCompetencias } from '../../competencias_datos.js';
 import { enlace, usePerfiles } from '../../piezas.jsx';
 import Semana from './ranking_semana.jsx';
@@ -62,15 +63,17 @@ function useDuelos(activo, sello) {
   return d;
 }
 // ── lo propio ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-// 🌍 el Ranking Global: `/global.json` pesa medio mega y se baja sólo al abrir ese ranking
+// 🌍 el Ranking Global: `/global.json` (135 KB comprimido) se baja al abrir ese ranking y, si no, dos segundos después de
+// entrar: la puerta «Global» lleva la cara de quien va primero. Con el ahorro de datos prendido se espera a que lo abra
 function useGlobal(activo) {
   const [g, setG] = useState(globalListo());
   const [mal, setMal] = useState(false);
   useEffect(() => {
-    if (!activo || g) return undefined;
+    if (g || (!activo && (navigator.connection || {}).saveData)) return undefined;
     let vivo = true;
-    bajarGlobal().then((d) => { if (vivo) setG(d); }, () => { if (vivo) setMal(true); });
-    return () => { vivo = false; };
+    const pide = () => bajarGlobal().then((d) => { if (vivo) setG(d); }, () => { if (vivo && activo) setMal(true); });
+    const t = activo ? pide() && 0 : setTimeout(pide, 2000);
+    return () => { vivo = false; clearTimeout(t); };
   }, [activo, g]);
   return [g, mal];
 }
@@ -222,7 +225,7 @@ const R = {
     t: 'Global', s: 'Tú contra los pros', c: 'b', q: '¿Quién manda en español?', carta: 'temporada', carga: (c) => !c.G && !c.Gmal,
     L: (c) => ((c.G && c.G.g) || []).map((g, i) => {
       const f = (g.lg || g.esc === 'liga') ? c.liga.quien(g.n, g.lg) : null;
-      return { k: (f && f.k) || '', kk: 'glo:' + g.k, gk: g.k, n: g.n, nn: limpio(g.n), cc: g.cc || '', esc: g.esc, pg: g.p || 0, nb: g.nb || 0, jb: g.jb || 0,
+      return { k: (f && f.k) || '', kk: 'glo:' + g.k, gk: g.k, n: g.n, nn: limpio(g.n), cc: g.cc || '', esc: g.esc, ft: g.ft || '', fr: g.fr || '', pg: g.p || 0, nb: g.nb || 0, jb: g.jb || 0,
         p: g.p > 0 ? i + 1 : 0, pos: f ? f.pos : 0, c: f ? f.c : [], sv: f ? f.sv : '' };
     }),
     v: (f) => (f.pg ? coma(f.pg) : '–'), u: 'Puntos', d: (f) => coma(f.pg) + ' puntos', m: (f) => ({ pro: 'Pro', plaza: 'Plazas' })[f.esc] || 'Liga',
@@ -409,7 +412,7 @@ function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
   } else if (rk === 'ser' && listas.svs.length) {
     k = (
       <label className="kse ksc"><span className="ocu">Qué servidor</span>
-        <select value={e.svr} onChange={(ev) => pon({ svr: ev.target.value })}>{listas.svs.map((s) => <option key={s} value={s}>En {siglaDe(s)}</option>)}</select></label>
+        <select value={e.svr} onChange={(ev) => pon({ svr: ev.target.value })}>{listas.svs.map((s) => <option key={s} value={s}>En {(c.liga.svs[s] || {}).nombre || siglaDe(s)}</option>)}</select></label>
     );
   } else if (rk === 'asc' && listas.ascSvs.length) {
     const A = (c.liga.d.ligas && c.liga.d.ligas.asc) || {};
@@ -461,7 +464,7 @@ function Medida({ c, hay, listas, al }) {
 }
 
 function Podio({ r, c, L, ir }) {
-  const [mal, setMal] = useState([]);   // los logos de crew que no cargaron: va su cara de letras
+  const [mal, setMal] = useState([]);   // los logos y las fotos que no cargaron: va su cara
   const top = reyes(L).slice(0, 3);
   const carta = de(r.carta, c);
   return (
@@ -469,14 +472,18 @@ function Podio({ r, c, L, ir }) {
       {[1, 0, 2].map((n) => {
         const f = top[n];
         const cual = f && !f.bd && !f.cr ? cartaDe(f, carta) : '';
-        const logo0 = f && f.cr && f.cr.logo ? srcLogo(f.cr.logo) : '';
+        const arm = f && f.cr ? escudoDe(f.cr.logo, f.nn) : null;   // el escudo que armó en la página
+        const logo0 = f && f.cr && f.cr.logo && !arm ? srcLogo(f.cr.logo) : '';
         const logo = logo0 && !mal.includes(logo0) ? logo0 : '';
+        // los del Global no tienen tarjeta: su foto recortada, y si no hay, la entera con marco, como en el artifact
+        const pro = f && !cual ? [f.fr, f.ft].find((u) => u && !mal.includes(u)) || '' : '';
         return (
           <div key={n} className={n ? undefined : 'u'}>
             {!f ? <div className="kvc">Libre</div> : (
-              <button type="button" className={f.bd ? 'lo ba' : logo ? 'lo' : cual ? undefined : 'lo av'} aria-label={(n + 1) + '.º, ' + f.nn} disabled={!destino(f)} onClick={() => ir(destino(f))}>
+              <button type="button" className={f.bd ? 'lo ba' : logo || arm ? 'lo' : cual ? undefined : pro ? (pro === f.fr ? 'pr' : 'lo') : 'lo av'} aria-label={(n + 1) + '.º, ' + f.nn} disabled={!destino(f)} onClick={() => ir(destino(f))}>
                 {f.bd ? <img alt="" src={'/banderas/xl/' + f.bd + '.webp'} onError={(ev) => { const g = '/banderas/g/' + f.bd + '.webp'; if (!ev.currentTarget.src.endsWith(g)) ev.currentTarget.src = g; }} />
-                  : logo ? <img alt="" src={logo} onError={() => setMal(mal.concat(logo))} /> : cual ? <Carta liga={c.liga} k={f.k} carta={cual} chica={n > 0} /> : <Quien f={f} />}
+                  : arm ? <Escudo e={arm} /> : logo ? <img alt="" src={logo} onError={() => setMal(mal.concat(logo))} /> : cual ? <Carta liga={c.liga} k={f.k} carta={cual} chica={n > 0} />
+                    : pro ? <img alt="" src={pro} style={pro === f.fr ? undefined : { border: '5px solid #fff', rotate: '2deg' }} onError={() => setMal(mal.concat(pro))} /> : <Quien f={f} />}
               </button>
             )}
             <div className="kpl0">
@@ -742,7 +749,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const g0 = de(r.g0, c);
   const yoK = g0 === 'crew' ? ((liga.crewDe && yoF && liga.crewDe(yoF)) || {}).clave || '' : g0 === 'pais' ? (yoF && yoF.cc) || '' : (yoF && yoF.k) || '';
 
-  // los cuatro de arriba: quién va primero en cada uno (el Global no se baja para esto)
+  // los cuatro de arriba: quién va primero en cada uno (el Global llega un poco después)
   const primeros = useMemo(() => {
     const o = {};
     CUATRO.forEach((id) => { if ((id !== 'glo' || c.G) && (!R[id].hay || R[id].hay(c))) o[id] = reyes(R[id].L(c))[0] || null; });

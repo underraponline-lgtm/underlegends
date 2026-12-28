@@ -445,3 +445,7 @@
 /* las Misiones de la semana abren en su dirección de siempre */
 #rk .kes.solo-m{padding:clamp(28px,4vw,56px) 0 clamp(48px,6vw,80px);border-bottom:0}
 #rk .kes.solo-m:before{display:none}
+/* el escudo que una crew armó en la página es un dibujo (svg), no una imagen: mide lo mismo que las suyas */
+#rk .cr.sq svg{width:100%;height:100%;display:block}
+#rk .kpo .lo svg{width:min(82%,190px);aspect-ratio:1;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
+#rk .kpo .u .lo svg{width:min(88%,240px)}
