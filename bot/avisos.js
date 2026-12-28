@@ -8321,7 +8321,8 @@ export async function rutaAvisos(req, env, ruta) {
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     if (String(q.id) !== DUENO) return json({ error: 'no' }, 403);
-    return elObjeto(env).fetch('https://avisos/dueno-ahora', { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } });
+    const rango = ['temp', 'hist'].includes(d.rango) ? { rango: d.rango } : {};   // 📚 la temporada o desde siempre: `genteDe()`
+    return elObjeto(env).fetch('https://avisos/dueno-ahora', { method: 'POST', body: JSON.stringify(rango), headers: { 'content-type': 'application/json' } });
   }
   // 👣 qué lleva a qué, y con `quien` el camino de esa persona (25/12/2026; lo dice /privacidad): SÓLO DLX
   if (ruta === '/avisos/dueno-pasos') {
@@ -13600,7 +13601,7 @@ export class Avisos {
       if (ruta === '/visita') return this.visita(d);
       // 👀 quién está en la página (23/11/2026): el aviso de cada pestaña, y lo que ve Dlx (la ruta ya comprobó que es él)
       if (ruta === '/aqui') return await this.aqui(d);
-      if (ruta === '/dueno-ahora') return json(this.numerosAhora());
+      if (ruta === '/dueno-ahora') { const d = await req.json().catch(() => ({})); return json(d && d.rango ? this.genteDe(d.rango) : this.numerosAhora()); }
       // 🔴 CON `d`, NO CON OTRO `req.json()` (12/10/2026): el cuerpo ya se leyó arriba, así que leerlo de nuevo daba
       // null y el tutorial contestó «faltan datos» a todo desde que salió (2.78). Las pruebas llamaban a `tutorial()`
       // directo y no pasaban por acá; ahora `avisos_prueba.mjs` entra por `fetch()`, como la página
@@ -27484,6 +27485,44 @@ export class Avisos {
     const lista = [...con.values()].map((x) => Object.assign({ quien: x.quien, s: x.s, t: x.t, ini: x.ini, pest: x.pest }, nom[x.quien]));
     return Object.assign({ ok: true, t: ahora, vivo_min: AQUI_VIVO_MIN, ahora: { con: lista, sin, secc } },
       this.delMinuto('resumen:quien', 600, () => this._numerosQuien(ahora)));
+  }
+
+  /** 📚 LOS MÁS ACTIVOS DE LA TEMPORADA Y DESDE SIEMPRE (28/12/2026, Dlx: «en los últimos 7 días… necesito un registro de temporada e
+   *  histórico también»). Con nombres: sólo él, por `/avisos/dueno-ahora` con `rango`.
+   *    temp  los días que entró a la página con su cuenta, los del bot, las cosas distintas que hizo por día (`acc`) y los minutos.
+   *          Sale de `uso`, `aqui_dia` y `acciones`, que duran la temporada; al cambiar, desde el corte (`pasos_temp`)
+   *    hist  los días que contó en la Liga (`activo`: página, bot o un evento jugado), que se guardan mientras sea parte de ella
+   *  ⚠️ `desde` dice desde qué día hay datos de cada cosa: antes no se guardaba, y un veterano no puede salir con menos sin que se vea.
+   *  Lee tablas enteras: se guarda una hora */
+  genteDe(rango, ahora = Date.now()) {
+    return this.delMinuto('resumen:gente:' + (rango === 'hist' ? 'hist' : 'temp'), 3600, () => (rango === 'hist' ? this._genteHist() : this._genteTemp(ahora)));
+  }
+
+  _genteTemp(ahora = Date.now()) {
+    const corte = String((this.leer('pasos_temp') || {}).corte || ''), TOPE = 3 * 3600000, m = new Map();
+    const de = (q) => { if (!m.has(q)) m.set(q, { quien: q, dias: 0, bot: 0, acc: 0, min: 0, ult: '' }); return m.get(q); };
+    for (const f of this.sql.exec("SELECT quien, COUNT(DISTINCT dia) AS d, MAX(dia) AS u FROM (SELECT quien, dia FROM aqui_dia WHERE dia >= ? AND quien != '' " +
+      "UNION SELECT quien, dia FROM uso WHERE por = 'web' AND dia >= ?) GROUP BY quien", corte, corte).toArray()) Object.assign(de(f.quien), { dias: f.d, ult: f.u });
+    for (const f of this.sql.exec("SELECT quien, COUNT(*) AS d FROM uso WHERE por = 'bot' AND dia >= ? GROUP BY quien", corte).toArray()) de(f.quien).bot = f.d;
+    for (const f of this.sql.exec('SELECT quien, COUNT(*) AS n FROM acciones WHERE dia >= ? GROUP BY quien', corte).toArray()) de(f.quien).acc = f.n;
+    for (const f of this.sql.exec("SELECT quien, SUM(MIN(?, MAX(0, t - ini))) AS ms FROM aqui_dia WHERE dia >= ? AND ini > 0 AND quien != '' GROUP BY quien", TOPE, corte).toArray()) {
+      de(f.quien).min = Math.round((f.ms || 0) / 60000);
+    }
+    const min = (t) => (this.sql.exec('SELECT MIN(dia) AS d FROM ' + t + ' WHERE dia >= ?', corte).toArray()[0] || {}).d || null;
+    return this._genteLista([...m.values()], 'temp', { dias: min('uso'), min: min('aqui_dia'), acc: min('acciones') });
+  }
+
+  _genteHist() {
+    const xs = this.sql.exec('SELECT quien, COUNT(*) AS d, MIN(dia) AS p, MAX(dia) AS u FROM activo GROUP BY quien').toArray()
+      .map((f) => ({ quien: f.quien, dias: f.d, bot: 0, acc: 0, min: 0, pri: f.p, ult: f.u }));
+    return this._genteLista(xs, 'hist', { dias: xs.reduce((a, x) => (!a || x.pri < a ? x.pri : a), null) });
+  }
+
+  _genteLista(xs, rango, desde) {
+    const ls = xs.filter((x) => !FUERA_DE_NUMEROS.has(String(x.quien)) && (x.dias || x.bot))
+      .sort((a, b) => b.dias - a.dias || b.acc - a.acc || b.bot - a.bot || String(b.ult).localeCompare(String(a.ult)));
+    const top = ls.slice(0, 200), nom = this.nombresDe(top.map((x) => x.quien));
+    return { ok: true, rango, desde, total: ls.length, gente: top.map((x) => Object.assign(x, nom[x.quien])) };
   }
 
   _numerosQuien(ahora = Date.now()) {
