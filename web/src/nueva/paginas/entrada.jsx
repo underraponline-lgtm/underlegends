@@ -276,6 +276,17 @@ function Muro({ liga, ir }) {
 
 // ── 6. las comunidades ──
 const GIROS = [-7, 5, -3, 8, -6, 4, 9, -5, 3, -8, 6, -4, 7, -9, 5, -2, 8, -6, 3, -7, 4, -5];
+/** Dónde empieza su fila: van de a `a` y de a `a - 1`, y la última queda al centro. Sólo lo lleva el primero de cada fila */
+function empieza(i, n, a) {
+  for (let j = 0, f = 0; j < n; f++) {
+    const cabe = Math.min(a - (f % 2), n - j);
+    if (i === j) return a - cabe + 1;
+    if (i < j + cabe) return 'auto';
+    j += cabe;
+  }
+  return 'auto';
+}
+
 function Comunidades({ liga, ir }) {
   const svs = ((liga.d && liga.d.svs) || []).filter((s) => s && s.sv && liga.logo(s.sv));
   if (svs.length < 3) return null;
@@ -287,7 +298,7 @@ function Comunidades({ liga, ir }) {
     <section className="ser"><i className="ras am" /><div className="an">
       <h2>{mas ? 'Más de ' + num(mas) + ' raperos de ' + svs.length + ' comunidades ya están dentro' : svs.length + ' comunidades ya están dentro'}</h2>
       <ul className="soc">{svs.map((s, i) => (
-        <li key={s.sv} style={{ '--g': GIROS[i % GIROS.length] + 'deg', '--y': ((i % 3) - 1) * 8 + 'px' }}>
+        <li key={s.sv} style={{ '--pc': empieza(i, svs.length, 11), '--ce': empieza(i, svs.length, 5), '--g': GIROS[i % GIROS.length] + 'deg', '--y': ((i % 3) - 1) * 8 + 'px' }}>
           <button type="button" onClick={() => ir('sv/' + encodeURIComponent(s.sigla || s.sv))} aria-label={s.nombre || s.sigla || s.sv} title={s.nombre || undefined}>
             <Escudo sv={s.sv} t={0} />
           </button>

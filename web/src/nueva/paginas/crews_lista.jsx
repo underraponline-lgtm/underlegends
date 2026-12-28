@@ -4,7 +4,7 @@
 // exportado: la regla es del servidor, aquí sólo se elige qué botón toca.
 import { useMemo, useState } from 'react';
 import { limpio, num } from '../../liga.js';
-import { accionCrew, errorCrew } from '../../crews.js';
+import { accionCrew, errorCrew, notaTarjeta } from '../../crews.js';
 import { Boton, Cara } from '../piezas.jsx';
 import { Baldosa, EscudoCrew, aspectoCrew, enLetras, entrar, llano, nombreCrew, portadaCrew } from './comunidad_util.jsx';
 
@@ -173,7 +173,7 @@ export function Categorias({ xs, T, mia }) {
         <h3 className="gr">{T.nombres[i]}</h3>
         <p>{i < ult && (T.sube || [])[i] ? <>Para subir a {T.nombres[i + 1]} hacen falta <b>{num(T.sube[i])} puntos</b> en la semana{jj ? ', y que compitan ' + (jj === 1 ? 'al menos uno' : 'al menos ' + jj) : ''}. </> : 'Es la última. De aquí sólo se puede bajar. '}
           {i && (T.baja || [])[i] ? <>Si la semana cierra con menos de <b>{num(T.baja[i])}</b>, baja a {T.nombres[i - 1]}.</> : i ? null : 'Todas empiezan aquí y no se baja más.'}
-          {T.tarjeta === i ? ' Desde ' + T.nombres[i] + ' la crew tiene su propia tarjeta.' : ''}</p>
+          {T.tarjeta === i && notaTarjeta() ? ' ' + notaTarjeta() : ''}</p>
         <p className="cm-mu">{L.length ? (L.length === 1 ? 'Está ' : 'Están ') + L.map((x) => nombreCrew(x.c)).join(', ') + '.' : 'Todavía no llegó ninguna.'}</p>
       </div>
     </div></section>

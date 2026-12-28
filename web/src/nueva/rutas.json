@@ -38,9 +38,11 @@
     "pro": "plazas",
     "colabora": "colabora",
     "postula": "postula",
-    "postulaciones": "postula"
+    "postulaciones": "postula",
+    "dashboard": "dash",
+    "mods": "dash"
   },
-  "quietas": ["entrada", "tag", "colabora", "postula", "postulaciones", "soporte", "ajustes", "cambios", "socio"],
+  "quietas": ["entrada", "tag", "colabora", "postula", "postulaciones", "soporte", "ajustes", "cambios", "socio", "dashboard", "mods"],
   "cuenta_con_todo": ["", "publico", "tuyo", "inventario"],
   "alias": {
     "comunidad/rival": "rival",

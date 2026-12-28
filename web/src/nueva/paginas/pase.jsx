@@ -59,6 +59,7 @@ export default function Pase({ liga, ruta, ir }) {
   return (
     <main className="pz" ref={raiz} style={fondos}>
       {puertas('pase')}
+      {M.dePrueba ? <div className="an pz-mod"><p role="status">Mods: tu Pase en el nivel {M.dePrueba}{M.pruebaPrem ? ', con Premium' : ''}. Es una vista: lo que cobres sigue siendo lo de tu nivel de verdad.</p></div> : null}
       <Portada liga={liga} M={M} ir={ir} bajar={bajar} alNivel={alNivel} alCielo={() => alNivel(Q.nivT + 1)} />
       {M.libres.length ? <Gira liga={liga} M={M} ir={ir} bajar={bajar} nw={mira} setNw={setNw} seccion={gira} /> : null}
       <Tareas liga={liga} M={M} ir={ir} />

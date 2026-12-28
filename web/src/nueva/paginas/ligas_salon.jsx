@@ -143,7 +143,7 @@ export default function Salon({ liga }) {
             <li key={x.id}>
               <b className="gr nn">{x.quien.length}</b><h3 className="gr">{x.n}</h3><p>{x.desc}</p>
               <div>{x.quien.slice(0, 6).map((k) => <Car key={k} k={k} z={52} />)}</div>
-              <small>{ju(x.quien.slice(0, 2).map((k) => liga.nombreDe(k, '')))}{x.quien.length > 2 ? ' y ' + (x.quien.length - 2) + ' más' : ''}</small>
+              <small>{x.quien.length > 2 ? x.quien.slice(0, 2).map((k) => liga.nombreDe(k, '')).join(', ') : ju(x.quien.map((k) => liga.nombreDe(k, '')))}{x.quien.length > 2 ? ' y ' + (x.quien.length - 2) + ' más' : ''}</small>
             </li>
           ))}</ul>
         </section>

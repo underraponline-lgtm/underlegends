@@ -4,6 +4,7 @@
 // ventanas) y videos_tuyos.jsx (tus grabaciones y mandar un video).
 //
 // Qué dirección abre qué:  #/videos            la página
+//                          #/videos/finales · minutazos · cortos · tuyas   baja a esa parte (el menú de arriba)
 //                          #/videos/<id>       la página con ese video abierto (los links que ya circulan; `#/reels/…` también)
 // ⚠️ El catálogo entero se baja una vez (`/videos_liga.json`) y se busca aquí, en el navegador; el de afuera
 // (`/videos_fuera.json`) entra solo cuando lo demás ya se ve, y ahí «Todo» mezcla los de la Liga y los de afuera, uno y uno.
@@ -19,6 +20,7 @@ import { RONDAS, TIPOS, buscaAfuera, esServidor, esTipo, eventoDe, fechaTxt, gen
 import { Carta, DER, Flecha, IZQ, Mini, Titulo, VentanaCortos, VentanaVideo, deFuente, nombreDe, videosDe } from './videos_piezas.jsx';
 import { usePantalla } from './videos_pantalla.js';
 import { Suma, Tuyas } from './videos_tuyos.jsx';
+import { useBajarA } from './eventos_util.jsx';
 import { usarCssAnotar } from './eventos_anotar.jsx';
 
 const Equis = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>;
@@ -136,6 +138,7 @@ function Tira({ className, children, ...resto }) {
   return <div className={'vd-des' + (fin ? ' fin' : '')}><div ref={ref} className={className} onScroll={mide} {...resto}>{children}</div></div>;
 }
 
+const PARTES = { finales: 'vdbu', minutazos: 'vdmi', cortos: 'vdco', tuyas: 'vdtu' };
 export default function Videos({ liga, ruta, ir }) {
   usarCss('n-videos', css);
   usarCssAnotar();   // la barra de lo que suena es la de Eventos
@@ -201,11 +204,11 @@ export default function Videos({ liga, ruta, ir }) {
     const x = c.xs[c.i], r = cortosTodos.filter((y) => deFuente(y, f)), xs = deFuente(x, f) ? [...new Set([x].concat(r))] : r;
     return xs.length ? { xs, i: 0, f } : c;
   });
-  const cerrarVideo = () => { setVideo(null); if (ruta.partes[0]) ir('videos'); };
-  const cerrarCortos = () => { setCortos(null); if (ruta.partes[0]) ir('videos'); };
+  const pedido = PARTES[ruta.partes[0]] ? '' : ruta.partes[0] || '';
+  const cerrarVideo = () => { setVideo(null); if (pedido) ir('videos'); };
+  const cerrarCortos = () => { setCortos(null); if (pedido) ir('videos'); };
 
   // un link directo a un video: se abre al llegar el catálogo, mudo (nadie lo tocó). Si no es de la Liga, se busca afuera
-  const pedido = ruta.partes[0] || '';
   const abierto = useRef('');
   useEffect(() => {
     if (!pedido || abierto.current === pedido || !cat.liga) return;
@@ -305,6 +308,8 @@ export default function Videos({ liga, ruta, ir }) {
   const mueve = (d) => { const el = rodillo.current; if (el) el.scrollBy({ left: d * Math.max(240, el.clientWidth * 0.8), behavior: quieto() ? 'auto' : 'smooth' }); };
   const nF = (cat.fuera || []).length;
   const total = !cat.liga ? '' : nF ? mil(L.length + nF) + ' videos: ' + mil(L.length) + ' de la Liga y ' + mil(nF) + ' de afuera' : mil(L.length) + ' videos de la Liga';
+  // `#/videos/cortos` y las otras tres bajan a su parte; «finales» deja puesto el filtro
+  useBajarA('videos', PARTES, (p) => { setVideo(null); setCortos(null); if (p === 'finales') { limpiar(); setTip('f'); } });
   const alSv = (s) => { limpiar(); setSer(s); setTimeout(() => bajarA('vdbu'), 60); };
   // las flechas de los cortos se apagan en las puntas
   const [punta, setPunta] = useState([true, false]);

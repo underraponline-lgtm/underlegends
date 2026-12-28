@@ -248,12 +248,12 @@ export function Gira({ liga, M, ir, bajar, nw, setNw, seccion }) {
     const no = nada ? '' : e === 'ya' ? 'Listo para reclamar' : e === 'ok' ? 'Ya es tuyo' : f === 'p' && !tiene ? (con && nw <= Q.nivT ? 'Te espera con Premium' : 'Con Premium') : con ? 'Te faltan ' + mil(xpNiv(nw) - xpTuya) + ' de XP' : 'Se gana en el nivel ' + nw;
     const b = nada ? null : !con ? (f === 'g' ? <Boton chico onClick={() => (M.estado === 'afuera' ? ir('cuenta/verificar') : entrar())}>{M.estado === 'afuera' ? 'Verificarme' : 'Entrar'}</Boton> : null)
       : e === 'ya' ? <Boton chico cargando={C.ocup} onClick={C.cobrar}>Reclamar</Boton>
-        : e === 'ok' ? (['insignia', 'titulo', 'marco', 'tarjeta'].includes(x.i[0]) ? <button type="button" className="lk" onClick={() => ir('inventario')}>Verlo puesto</button> : null)
+        : e === 'ok' ? (['insignia', 'titulo', 'marco', 'tarjeta'].includes(x.i[0]) ? <button type="button" className="lk" onClick={() => ir('inventario/temporada/' + ({ insignia: 'coleccion', marco: 'marco' }[x.i[0]] || 'tag'))}>Verlo puesto</button> : null)
           : f === 'p' && !tiene ? <button type="button" className="lk" onClick={() => bajar('pspr')}>Ver Premium</button> : null;
     return (
       <div className={'m3-b ' + f + ' e-' + e + (lado === f ? ' se' : '') + (nada ? ' na' : '')}>
         <button type="button" className="cal" disabled={nada} aria-label={'Ver de cerca: ' + q[0]} onClick={() => { setLado(f); if (W3.current) W3.current.acerca(nw, f); }}><Calco liga={liga} x={x} /></button>
-        <div><p className="m3-r"><span>Nivel {nw}, </span>{f === 'g' ? 'gratis' : 'Premium'}</p><h3 className="gr">{q[0]}</h3><p className="m3-t">{q[1]}{conM && x.pts ? ' Y ' + mil(x.pts) + ' Puntos.' : ''}</p></div>
+        <div className="m3-h"><p className="m3-r"><span>Nivel {nw}, </span>{f === 'g' ? 'gratis' : 'Premium'}</p><h3 className="gr" style={{ '--l': Math.max(6, ...String(q[0]).split(/\s+/).map((w) => w.length)) }}>{q[0]}</h3><p className="m3-t">{q[1]}{conM && x.pts ? ' Y ' + mil(x.pts) + ' Puntos.' : ''}</p></div>
         <p className="m3-n">{no}</p><div className="m3-x">{b}</div>
       </div>
     );

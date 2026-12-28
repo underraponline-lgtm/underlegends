@@ -85,7 +85,7 @@ export function Misiones({ liga, dc, M, ir }) {
         ) : null}
         {ext.map(([x, i]) => { const h = con && (mio[i] || 0) >= x.m; return (
           <div key={x.id} className="ps-bn"><h3 className="gr">{x.n === 'dorado' ? 'El evento dorado' : 'Writing Challenge'}</h3><span className="ps-hu" aria-hidden="true"><i className={h ? 'si' : ''} /></span>
-            <p>{h ? 'Cumplida. ' : ''}{x.t}.</p>{x.sv && liga.logo(x.sv) ? <img src={liga.logo(x.sv)} alt="" width="64" height="64" loading="lazy" /> : <span />}<b className="gr">+{mil(x.p)}<small>puntos</small></b></div>); })}
+            <p>{h ? 'Cumplida. ' : ''}{x.t}.</p>{x.sv && liga.logo(x.sv) ? <img src={liga.logo(x.sv)} alt="" width="64" height="64" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} /> : <span />}<b className="gr">+{mil(x.p)}<small>puntos</small></b></div>); })}
       </div></section>
       <section className="ps-bu" aria-labelledby="psb1"><div className="an ps-bg">
         {caza ? (
@@ -103,7 +103,7 @@ export function Misiones({ liga, dc, M, ir }) {
             {deK(mecaza[0]) ? <Boton tono="n" chico onClick={() => perfil(mecaza[0])}>Ver dónde compite</Boton> : null}</article>
         ) : null}
         {mw.length ? (
-          <div className="ps-w3"><div className="ps-wt"><div><h3 className="gr">Se busca</h3><p>Los mismos del Lobby. El primero que le gana a uno en un evento se lleva su recompensa.</p></div><button type="button" className="lk" onClick={() => ir('ranking')}>Ver a todos</button></div>
+          <div className="ps-w3"><div className="ps-wt"><div><h3 className="gr">Se busca</h3><p>Los mismos del Lobby. El primero que le gana a uno en un evento se lleva su recompensa.</p></div><button type="button" className="lk" onClick={() => ir('ranking/mw')}>Ver a todos</button></div>
             <ul>{mw.map((x) => { const c = x.e === 'cazado', por = c && x.c && x.c.por && x.c.por[0]; return <li key={x.n} className={c ? 'cz' : ''}><button type="button" onClick={() => perfil(x.n)}><Cara k={x.k || deK(x.n)} n={x.n} t={0} /><b>{limpio(x.n)}</b><span>{c ? (por ? 'Le ganó ' + limpio(por.n) : 'Ya le ganaron') : 'Nadie le ganó'}</span><span className="gr">{mil(x.v)}<small>{c ? 'ya pagada' : 'puntos'}</small></span></button></li>; })}</ul></div>
         ) : null}
       </div></section>

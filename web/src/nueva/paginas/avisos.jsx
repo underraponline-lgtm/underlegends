@@ -7,8 +7,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { usarCss } from '../../css.js';
 import maq from './avisos_maq.css?inline';
 import css from './avisos.css?inline';
-import { quienMira, srcLogo } from '../../liga.js';
+import { quienMira, siglaDe, srcLogo } from '../../liga.js';
 import { Foto } from '../piezas.jsx';
+
+/** El logo de un servidor; si no carga, su sigla en el mismo círculo */
+function LogoSv({ src, s }) {
+  const [mal, setMal] = useState('');
+  return !src || mal === src ? <i className="ax-lg gr" aria-hidden="true">{siglaDe(s)}</i> : <img src={src} alt="" loading="lazy" onError={() => setMal(src)} />;
+}
 
 const W = typeof window !== 'undefined' ? window : {};
 const DRA = 'https://discord.com/channels/841017460341604382';
@@ -115,7 +121,7 @@ export default function Avisos({ liga, ir }) {
       </div></section>
       <section className="su-b su-s" aria-labelledby="axs"><div className="an">
         <div className="su-tt"><div><h2 className="gr" id="axs">¿De qué servidores?</h2><p>Sólo te avisamos de los eventos que anuncian los que dejes prendidos.</p></div><button type="button" className="bt n k" onClick={todos}>Prenderlos todos</button></div>
-        <div className="ax-s" role="group" aria-label="Servidores">{orden.map((s) => <button key={s} type="button" aria-pressed={on.has(s)} onClick={() => toca(s)}><img src={logo(s)} alt="" loading="lazy" /><span>{nom(s)}</span></button>)}</div>
+        <div className="ax-s" role="group" aria-label="Servidores">{orden.map((s) => <button key={s} type="button" aria-pressed={on.has(s)} onClick={() => toca(s)}><LogoSv src={logo(s)} s={s} /><span>{nom(s)}</span></button>)}</div>
         <p className="ax-e" aria-live="polite">{nota}</p>
       </div></section>
       <section className="su-vd su-s" aria-labelledby="axd"><div className="an"><h2 className="gr" id="axd">¿Dónde te llegan?</h2>

@@ -81,7 +81,7 @@ export default function Colabora({ liga, ruta, ir }) {
   const [msg, setMsg] = useState('');
   const [ocupado, setOcupado] = useState(false);
   const [lista, setLista] = useState(null);      // lo que se mandó: {cb, texto}
-  const titulo = useRef(null), form = useRef(null);
+  const titulo = useRef(null), form = useRef(null), opciones = useRef(null);
   useEffect(() => { document.title = 'Colabora · Under Legends'; }, []);
   useEffect(() => { if (deRuta) setCb(deRuta); }, [deRuta]);
   useEffect(() => { try { sessionStorage.setItem(BORRADOR, JSON.stringify({ cb, resp, idea })); } catch (e) { /* sin guardar */ } }, [cb, resp, idea]);
@@ -93,6 +93,13 @@ export default function Colabora({ liga, ruta, ir }) {
     // si lo que se abrió no se ve, la página baja hasta ahí; si ya se ve, no se mueve
     const x = titulo.current;
     if (x) { const q = x.getBoundingClientRect(); if (q.top < 80 || q.bottom > (W.innerHeight || 800)) x.scrollIntoView({ block: 'start', behavior: W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+  };
+  // «Elegir otra» (celular y tableta): vuelve a las seis opciones, que quedaron arriba
+  const otra = () => {
+    const x = opciones.current;
+    if (!x) return;
+    x.scrollIntoView({ block: 'center', behavior: W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    const b = x.querySelector('[aria-pressed=true]'); if (b) b.focus({ preventScroll: true });
   };
   const mandar = (ev) => {
     ev.preventDefault();
@@ -117,8 +124,8 @@ export default function Colabora({ liga, ruta, ir }) {
   };
   const svs = Object.values(liga.svs).filter((s) => s && s.tier).sort((a, b) => a.tier - b.tier || (b.pts || 0) - (a.pts || 0));
   const com = liga.d.comunidad || {};
-  const cifras = [[com.personas, 'personas en nuestras comunidades'], [liga.d.gente, 'raperos ya compitieron'], [svs.reduce((t, s) => t + (s.ev || 0), 0), 'eventos en la temporada'], [svs.length, 'comunidades']]
-    .filter((x) => x[0] > 0);
+  const cifras = [[com.personas, 'personas en las ' + svs.length + ' comunidades'], [liga.d.gente, 'raperos ya compitieron'], [svs.reduce((t, s) => t + (s.ev || 0), 0), 'eventos en la temporada'], [(liga.d.ret || {}).sem, 'raperos nuevos en 7 días'], [svs.length, 'comunidades']]
+    .filter((x) => x[0] > 0).slice(0, 4);
   const pasos = [['Nos cuentas', 'Con dos frases alcanza. No hace falta tenerlo todo pensado.', 'paso1'],
     ['Lo hablamos', 'Suena tu campana: te contesta una persona de la Liga y ajustan juntos la idea.', 'paso2'],
     ['Sale con tu nombre', 'Tu crédito va a la vista, en la página y en donde se use.', 'paso3']];
@@ -137,12 +144,12 @@ export default function Colabora({ liga, ruta, ir }) {
           <div className="co-st">
             <h1 className="gr" id="cosh1">Hagamos algo juntos</h1>
             <p>Es para todos: si rapeas, si tienes una marca, un canal, una plaza o sólo una idea. {con ? 'Ya entraste, así que sólo falta tu idea.' : 'Escríbela y entra con tu cuenta para mandarla.'}</p>
-            <div className="co-cwy" role="group" aria-label="Cómo quieres colaborar">
+            <div className="co-cwy" ref={opciones} role="group" aria-label="Cómo quieres colaborar">
               {ORDEN.map((k) => <button type="button" key={k} data-cb={k} aria-pressed={cb === k} style={fondo(k)} onClick={() => elegir(k)}><b>{QUE[k][0]}</b><span>{QUE[k][1]}</span></button>)}
             </div>
           </div>
           <div className={'co-cx' + (cb === 'com' ? ' tb' : '')}>
-            <div className="co-cn"><h2 className="gr" ref={titulo} aria-live="polite">{c[0]}</h2></div>
+            <div className="co-cn"><h2 className="gr" ref={titulo} aria-live="polite">{c[0]}</h2><button type="button" className="lk" onClick={otra}>Elegir otra</button></div>
             {cb === 'com' ? (
               <div className="co-ctb" role="group" aria-label="Qué quieres agregar">
                 <button type="button" aria-pressed="true">Agregar tu comunidad</button>

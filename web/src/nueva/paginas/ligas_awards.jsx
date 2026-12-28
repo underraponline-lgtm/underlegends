@@ -19,7 +19,9 @@ const LIGA = '__liga';
 const GRAD = 'linear-gradient(90deg,rgba(3,3,4,.9) 0 26%,rgba(3,3,4,.1) 62%),linear-gradient(0deg,#030304 1%,transparent 40%)';
 const noms = (x) => (x && x.nom) || [];
 /** El nombre de un ganador para un titular: la batalla, por sus dos nombres («Zeta y Rubik»); lo demás, sin lo que viene después de «/» o «|» */
-const corto = (c, n, une) => (c === 'batalla' || / vs |🆚/.test(n) ? tituloVideo(n.replace(/(\S)\s+(\S+)\s*\|\|/, (m, a, b) => (/ vs |🆚/i.test(n) ? m : a + ' vs ' + b + ' ||')))[0].replace(' contra ', une) : String(n).split(/\s*[/|]\s*/)[0]);
+const corto = (c, n, une) => (c === 'batalla' || / vs |🆚/.test(n) ? tituloVideo(n.replace(/(\S)\s+(\S+)\s*\|\|/, (m, a, b) => (/ vs |🆚/i.test(n) ? m : a + ' vs ' + b + ' ||')))[0].split(/\s*[/|]\s*/)[0].replace(' contra ', une) : String(n).split(/\s*[/|]\s*/)[0]);
+/** Los números de un nominado en palabras: «275.748 puntos, 10 títulos, 14 eventos» */
+const dato = (d) => String(d || '').replace(/ pts\b/g, ' puntos').replace(/\s+·\s+/g, ', ');
 const xDe = (md, sv, c) => (sv === LIGA ? (md.cats || {})[c] : (((md.sv || {})[sv] || {}).cats || {})[c]) || {};
 const catsDe = (S, md, sv) => (!md ? [] : sv === LIGA ? (S.cats || []).filter(([c]) => noms((md.cats || {})[c]).length)
   : (md.sv || {})[sv] ? (S.cats_sv || []).filter(([c]) => noms(((md.sv[sv].cats) || {})[c]).length) : []);
@@ -61,7 +63,7 @@ function Categorias({ liga, enc, cats, x, encId, temporada }) {
         <div>
           {L.slice(0, 8).map((y) => {
             const t = nomTexto(liga, c, y);
-            const cuerpo = <><Quien liga={liga} cat={c} y={y} z={96} /><b>{t.n}</b><small>{t.d}</small></>;
+            const cuerpo = <><Quien liga={liga} cat={c} y={y} z={96} /><b>{t.n}</b><small>{dato(t.d)}</small></>;
             return E ? <button key={y.op} type="button" aria-pressed={mio === y.op} disabled={!!est.va} aria-label={(mio === y.op ? 'Tu voto: ' : 'Votar a ') + t.n} onClick={() => enc.votar(E.id, y.op)}>{cuerpo}</button>
               : <button key={y.op} type="button" disabled aria-disabled="true">{cuerpo}</button>;
           })}
@@ -84,7 +86,7 @@ function Ganador({ liga, c, nombre, x }) {
       <p className="gr">{nombre}</p>
       <Quien liga={liga} cat={c} y={w} z={132} />
       <b className={'gr' + (t.n.length > 14 ? ' la' : '')}>{t.n}</b>
-      <span>{t.d}</span>
+      <span>{dato(t.d)}</span>
       <small>{x.por === 'votos' && tot ? (Number(cu[x.gana]) || 0) + ' de ' + pl(tot, 'voto', 'votos') : 'Lo decidieron los números'}</small>
       {otros.length ? <p className="nota">También: {otros.map((y) => nomTexto(liga, c, y).n + (x.por === 'votos' && cu[y.op] ? ' (' + cu[y.op] + ')' : '')).join(', ')}.</p> : null}
     </li>
@@ -182,11 +184,11 @@ export default function Awards({ liga }) {
         <div className="an">
           <div className="lg-tx">
             <h1 className="gr la">{titulo}</h1>
-            <p className="q">Cada mes, cada servidor da hasta {(S.cats_sv || []).length || 'cuatro'} premios{(S.cats_sv || []).length ? ': ' + S.cats_sv.map((c) => String(c[1]).replace(/ del mes$/i, '').toLowerCase()).join(', ') : ''}.{premio ? ' ' + premio : ''}</p>
+            <p className="q">Cada mes, cada servidor da hasta {['', '', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'][(S.cats_sv || []).length] || (S.cats_sv || []).length || 'cuatro'} premios{(S.cats_sv || []).length ? ': ' + S.cats_sv.map((c) => String(c[1]).replace(/ del mes$/i, '').toLowerCase()).join(', ').replace(/, ([^,]+)$/, ' y $1') : ''}.{premio ? ' ' + premio : ''}</p>
             <Plazo liga={liga} m={galaYa ? g : ab} />
             {!ab && !galaYa && viv && viv.vota ? (
               <>
-                <div className="lg-pz2"><dl><div><dt>Salen los nominados</dt><dd>{cap(elDia(liga, nominadoDe(viv)))}</dd></div><div><dt>Abre</dt><dd>{cap(elDia(liga, viv.vota))}</dd></div></dl></div>
+                <div className="lg-pz2"><dl><div><dt>Salen los nominados</dt><dd>{cap(elDia(liga, nominadoDe(viv)).replace(/^el /, '').replace(/ a las? /, ', '))}</dd></div><div><dt>Abre</dt><dd>{cap(elDia(liga, viv.vota).replace(/^el /, '').replace(/ a las? /, ', '))}</dd></div></dl></div>
                 {faltanD > 0 ? <p className="cd"><b className="gr">{faltanD}</b><span>{faltanD === 1 ? 'día' : 'días'} para que abra la votación</span></p> : null}
               </>
             ) : null}
@@ -232,7 +234,7 @@ export default function Awards({ liga }) {
             <h2 className="gr">Los ganadores de cada servidor</h2>
             <div className="lg-fe" role="group" aria-label="Mes">
               {hist.map((m) => <button key={m.mes} type="button" aria-pressed={m.mes === mg.mes} onClick={() => setMesG(m.mes)}>{cap(m.nombre || m.mes)}</button>)}
-              {ab || viv ? <button type="button" disabled>{cap((ab || viv).nombre)}, al cerrar</button> : null}
+              {ab || viv ? <button type="button" disabled>{cap((ab || viv).nombre)}, {(ab || viv).cierra ? 'el ' + diaSin(liga.diaClave((ab || viv).cierra)) : 'al cerrar'}</button> : null}
             </div>
             {svsG.length ? (
               <>
@@ -252,13 +254,13 @@ export default function Awards({ liga }) {
             <h2 className="gr">Los premios de {ml.nombre || ml.mes}</h2>
             <div className="luz" aria-live="polite">
               <Quien liga={liga} cat={lz[0]} y={lzW} z={110} />
-              <div><p>{lz[1]}</p><b className="gr">{corto(lz[0], nomTexto(liga, lz[0], lzW).n, ' contra ')}</b>
-                <span>{cap(nomTexto(liga, lz[0], lzW).d || '')}{xDe(ml, LIGA, lz[0]).por === 'votos' ? '. Lo eligieron los votos.' : '. Lo decidieron los números del mes.'}</span></div>
+              <div><p>{String(lz[1]).replace(/ del mes$/i, ' de ' + String(ml.nombre || 'ese mes').toLowerCase())}</p><b className="gr">{corto(lz[0], nomTexto(liga, lz[0], lzW).n, ' contra ')}</b>
+                <span>{cap(dato(nomTexto(liga, lz[0], lzW).d))}{xDe(ml, LIGA, lz[0]).por === 'votos' ? '. Lo eligieron los votos.' : '. Lo decidieron los números del mes.'}</span></div>
             </div>
             <ul>{ligaG.map(([c, n, , sec]) => {
               const x = xDe(ml, LIGA, c);
               const w = noms(x).find((y) => y.op === x.gana);
-              return w ? <li key={c} className={sec ? '' : 'g'}><button type="button" aria-pressed={c === lz[0]} onClick={() => setLuz(c)}><small>{n}</small><b className="gr">{corto(c, nomTexto(liga, c, w).n, ' y ')}</b></button></li> : null;
+              return w ? <li key={c} className={sec ? '' : 'g'}><button type="button" aria-pressed={c === lz[0]} onClick={() => setLuz(c)}><small>{String(n).replace(/ del mes$/i, '')}</small><b className="gr">{corto(c, nomTexto(liga, c, w).n, ' y ')}</b></button></li> : null;
             })}</ul>
           </div>
         </section>

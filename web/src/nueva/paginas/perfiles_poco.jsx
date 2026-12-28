@@ -137,7 +137,7 @@ export default function Poco({ liga, k, f, p, P, D, esYo, ir, dc }) {
           {t && sig ? <section>{sig}</section> : null}
           {ins.length ? (
             <section><h3>{ins.length > 1 ? tuSu(esYo, 'Tus insignias', 'Sus insignias') : tuSu(esYo, 'Tu primera insignia', 'Su primera insignia')}</h3>
-              <ul className="pf-zi9">{ins.slice(0, 4).map((x) => <li key={x[0]}><i aria-hidden="true">{x[1]}</i><span><b>{x[2]}{ins.length > 1 && x[4] ? ', ' + fechaL(x[4]).replace(/ de (\p{L}{3})\p{L}*/u, ' $1') : ''}</b>{aTarjeta(x[3])}</span></li>)}</ul></section>
+              <ul className="pf-zi9">{ins.slice(0, 4).map((x) => <li key={x[0]}><i aria-hidden="true">{x[1]}</i><span><b>{x[2]}{ins.length > 1 && x[4] ? ', ' + fechaL(x[4]).replace(/ de (\p{L}{3})\p{L}*/u, ' $1') : ''}</b>{aTarjeta(x[3]).replace(/([^.!?])$/, '$1.')}</span></li>)}</ul></section>
           ) : null}
           <section><Notas liga={liga} k={k} n={limpio(f.n)} dc={dc} esYo={esYo} N={N} ir={ir} corto /></section>
           {t && sig ? null : <section><h3>Sobre este perfil</h3>

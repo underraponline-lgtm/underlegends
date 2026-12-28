@@ -18,6 +18,7 @@ import { usarCss } from '../../css.js';
 import maq from './cuenta_tag_maq.css?inline';
 import { num } from '../../liga.js';
 import { tagPropio, useTagPropio } from './cuenta_util.jsx';
+import { abrirPremium } from '../premium.jsx';
 
 const COLORES = [['Blanco', '#ffffff'], ['Negro', '#0b0b0c'], ['Rosa', '#e41373'], ['Verde', '#29b298'], ['Amarillo', '#ffd84d'], ['Dorado', 'oro']];
 const ORO = 'linear-gradient(160deg,#fff6be,#ffd84d 35%,#cd8c14 60%,#ffe278 78%,#b0700a)';
@@ -184,7 +185,7 @@ export default function TagPropio({ liga, dc, ir }) {
   }
   let pido = null;
   if (!ops.length && P) pido = <p className="di">Lo estamos dibujando. Cuando salga, lo eliges aquí mismo.</p>;
-  else if (!ops.length && !T.premium) pido = <div className="bs2"><Bt onClick={() => ir('pase/premium')}>El mío, con Premium</Bt></div>;
+  else if (!ops.length && !T.premium) pido = <div className="bs2"><Bt onClick={abrirPremium}>El mío, con Premium</Bt></div>;
   else if (!ops.length) {
     pido = (
       <form onSubmit={(e) => { e.preventDefault(); if (largo >= 3 && !va) mandar({ accion: 'pedir', texto: texto.trim(), precio }, 'Recibido. Lo estamos dibujando.'); }}>

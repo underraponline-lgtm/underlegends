@@ -15,6 +15,7 @@ import { FOTO_MUERTA, armarX, arteFondo, avatar, carta, enLugar, esc, inicialSvg
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { DUENO, hora, num } from './liga.js';
 import { useModsEstado } from './mods.js';
+import { verComo } from './mods_vistas.js';
 import CSS_PAGINA from './css/tienda3.css?inline';
 import { usarCss } from './css.js';
 import { refrescarPases, usePases } from './pase.js';
@@ -880,19 +881,6 @@ function desdeServidor(S) {
 // lo que la página cree que tienes, y `accion()` no manda nada mientras estén prendidas (ponerte algo en la prueba, sí, acá)
 // 💸 Y «DINERO DE PRUEBA» (20/11/2026, la página Mods): Puntos que no se terminan. Lo que compras se suma acá, en lo que la
 // página cree que tienes (`yo.inv`), para que te lo pongas y lo veas puesto; al objeto no sale nada
-const DINERO_PRUEBA = 99999999;
-function verComo(S, prueba, usuario, dinero) {
-  if (!prueba && !usuario && !dinero) return S;
-  const yo = Object.assign({}, S.yo);
-  if (prueba) {
-    yo.inv = Object.keys(S.cat.piezas).map((p) => ({ p, o: 'prueba', pagado: 0, t: 0, usada: false, deshacer: false }));
-    yo.prem = true;
-    yo.numeros = Object.fromEntries(Object.keys(S.cat.ediciones || {}).map((id) => [id, 1]));
-  }
-  if (usuario) yo.prem = false;
-  if (dinero && !prueba) { yo.saldo = DINERO_PRUEBA; yo.inv = (yo.inv || []).slice(); }
-  return Object.assign({}, S, { yo, ensayo: false, modo: prueba ? 'prueba' : dinero ? 'dinero' : 'usuario' });
-}
 
 const RG_TIEMBLA = 850, RG_DURA = 2700;
 export default function TiendaNueva({ liga, dc, S: S0, recargar, partes }) {

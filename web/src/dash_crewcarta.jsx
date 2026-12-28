@@ -23,7 +23,7 @@ export function conQuien(v) {
   return out;
 }
 
-function Muestra({ liga, id, carta }) {
+export function Muestra({ liga, id, carta }) {
   const { todas } = useCrews('todas');
   const v = useMemo(() => {
     const c = ((todas && todas.crews) || []).find((x) => x.id === id);

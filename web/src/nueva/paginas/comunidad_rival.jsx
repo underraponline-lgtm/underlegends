@@ -236,7 +236,7 @@ export default function Rival({ liga, ir }) {
               ) : R.yo ? (
                 <>
                   <div className="cm-bs">{desde && Date.now() - desde < COLA_S * 1000 ? <Cuenta desde={desde} /> : <b className="gr">En la fila</b>}<span>{(MODO[R.yo] || MODO.voz)[0]}. A los diez minutos le avisamos a cinco que buscaron batalla hace poco.</span></div>
-                  <Boton tono="v" chico cargando={yendo} onClick={salir}>Salir de la fila</Boton>
+                  <Boton tono="v" chico className="n v" cargando={yendo} onClick={salir}>Salir de la fila</Boton>
                 </>
               ) : (
                 <>
@@ -251,7 +251,7 @@ export default function Rival({ liga, ir }) {
                       <p className="cm-dub"><Boton onClick={() => ir('eventos')}>Ver eventos</Boton><button type="button" className="lk" onClick={() => U.hace('suelta')}>Soltar la dupla</button></p></>
                   ) : U.enLista ? (
                     <><div className="cm-bs"><b className="gr">Ya te ven</b><span>Sales en la lista de abajo. Si alguien te gusta, pídeselo tú.</span></div>
-                      <Boton tono="v" chico cargando={yendo} onClick={buscarDupla}>Salir de la lista</Boton></>
+                      <Boton tono="v" chico className="n v" cargando={yendo} onClick={buscarDupla}>Salir de la lista</Boton></>
                   ) : <Boton cargando={yendo} onClick={buscarDupla}>{dc ? 'Buscar dupla' : 'Entrar para buscar'}</Boton>)
                     : <Boton cargando={yendo} onClick={entrarFila}>{R.entro ? 'Buscar rival' : 'Entrar para buscar'}</Boton>}
                 </>

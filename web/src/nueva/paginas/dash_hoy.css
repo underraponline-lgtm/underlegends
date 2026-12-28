@@ -1,0 +1,30 @@
+/* Lo nuestro de «Hoy», encima de lo generado del artifact (dash_hoy_maq.css) */
+#sfm .sf-pc.hoy{display:block;min-height:0}
+#sfm .dhc{padding-block:0 20px;color:var(--b);font-size:16px;line-height:1.4}
+#sfm .dhc .cal{--c0:42px}
+#sfm .dhc .gra .meta{bottom:calc(28px + (100% - 28px)*var(--mt))}
+#sfm .dhc .dh-tx{flex:1}
+#sfm .dhc .dh-ya{margin-top:18px;font-weight:700}
+#sfm .dhc .can .sf-lo,#sfm .dhc .rec .sf-lo{pointer-events:none}
+#sfm .dhc .rec{flex-wrap:wrap}
+#sfm .dhc .rec button{min-width:44px;min-height:44px;margin:-6px;display:grid;place-items:center}
+#sfm .dhc .top .dh-fo{display:block;width:100%;aspect-ratio:1;overflow:hidden;background:#2a2a33}
+#sfm .dhc .top .dh-fo .sf-in{display:block;width:100%;height:100%;border-radius:0;background:none}
+#sfm .dhc .top .dh-fo img{width:100%;height:100%;border-radius:0;object-fit:cover;object-position:50% 20%}
+#sfm .dhc .ul li>button{text-align:left;min-height:44px}
+#sfm .dhc button.vie{width:100%;text-align:left}
+#sfm .dhc .vie .gr{display:block}
+#sfm .dhc .vie .dh-p{display:block;font-weight:700}
+#sfm .dhc .gl span{display:block}
+#sfm .dhc .db.uno{grid-template-columns:1fr}
+#sfm .dhc .db .dh-msj{grid-column:1/-1;color:#d6d6de}
+#sfm .dhc .dh-sep{grid-column:1/-1}
+#sfm .dhc .dh-sep ul{margin-top:12px}
+#sfm .dhc .dh-sep li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:62px;padding:8px 0;border-top:1px solid var(--li)}
+#sfm .dhc .dh-sep li:first-child{border:0}
+#sfm .dhc .dh-sep li>b{font-weight:900;color:var(--a)}
+#sfm .dhc .dh-sep li.u>b{color:#ff7fb6}
+#sfm .dhc .dh-sep li.r>b{color:#8be6d3}
+#sfm .dhc .dh-sep li>span{font-weight:700}
+#sfm .dhc .dh-sep small{display:block;font-size:16px;font-weight:500;color:var(--g)}
+@media(max-width:640px){#sfm .dhc .cal{--c0:34px}#sfm .dhc .dh-sep li{grid-template-columns:minmax(0,1fr) auto}#sfm .dhc .dh-sep li>b{grid-column:1/-1;margin-bottom:-10px}}

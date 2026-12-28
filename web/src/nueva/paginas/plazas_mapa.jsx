@@ -141,7 +141,7 @@ function crear(el, avisar) {
     const Mv = O.filter((o) => o.px > (pc ? hu.l - 10 : 12) && o.py > 12 && o.px < (pc ? MW - hu.r + 40 : MW - 12) && o.py < MH - 12);
     // rótulos sin encimarse: derecha, izquierda, abajo, arriba
     const B = Mv.map((o) => [o.px - 25, o.py - 25, o.px + 25, o.py + 25]);
-    if (!pc) B.push([MW - 70, 0, MW, 190], [0, MH - 52, 190, MH]);
+    if (!pc) B.push([MW - 70, 0, MW, 190], [0, MH - 52, 190, MH], [0, 0, W.innerWidth < 360 ? 268 : 330, 52]);
     const yoSuelto = S.YO && !S.YO.enCiudad;
     if (yoSuelto) {
       const [x, y] = xy(S.YO.lat, S.YO.lng), a = V.x + x * s, b = V.y + y * s, cer = Mv.slice().sort((p, q) => Math.hypot(p.px - a, p.py - b) - Math.hypot(q.px - a, q.py - b))[0];

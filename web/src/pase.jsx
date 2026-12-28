@@ -11,6 +11,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DUENO, aQuienSigo, limpio, num } from './liga.js';
 import { useModsEstado } from './mods.js';
+import { NIVEL_PRUEBA_MAX, conNivelDePrueba } from './mods_vistas.js';
 import { Cara, Carta, Sec, accion } from './piezas.jsx';
 import { Franja } from './ranking_a.jsx';
 import { avance, multAhora, pasePost, pedirPase, proximoEspecial, refrescarPases, usePase, usePases } from './pase.js';
@@ -21,7 +22,7 @@ import { Fechas, PistaGira } from './pase_gira.jsx';
 import { DropDia } from './pase_dia.jsx';
 import { Objeto } from './pase_objetos.jsx';
 // ☁️ el CIELO, después del último nivel (29/11/2026)
-import { Cielo, cieloDePrueba } from './pase_cielo.jsx';
+import { Cielo } from './pase_cielo.jsx';
 // 🎁 la prueba de 14 días del Premium (28/11/2026)
 import { PruebaPremium } from './premium_prueba.jsx';
 import { PREMIUM_COMO } from './premium_como.js';
@@ -653,20 +654,6 @@ function Proximo({ miembro, nivel, N, libres, prem, tiene, a, onPista, sinPrimer
 // para ver los premios, la pista y el CIELO de cada nivel. Es una vista: cobrar sigue preguntándole al objeto, que sabe
 // tu nivel de verdad. ☁️ Pasado el último nivel (29/11/2026), `n` sigue en el CIELO: el nivel queda en el último y el CIELO
 // se dibuja con `n − niveles` niveles, ninguno cobrado
-export const NIVEL_PRUEBA_MAX = 80;
-function conNivelDePrueba(P, n, prem, cfg) {
-  const u = (cfg && cfg.umbrales) || [];
-  const N = (cfg && cfg.niveles) || u.length || 50;
-  const premium = prem ? Object.assign({}, P.premium || {}, { hasta: null }) : null;
-  if (n >= N && cfg && cfg.cielo) {
-    const z = cieloDePrueba(cfg, n - N);
-    return Object.assign({}, P, { nivel: N, miembro: true, desde: Number(u[N - 1]) || 0, hasta: null,
-      xp: (Number(u[N - 1]) || 0) + z.n * z.de + z.lleva, cielo: z, premium });
-  }
-  const desde = Number(u[n]) || 0, hasta = Number(u[n + 1]) || 0;
-  return Object.assign({}, P, { nivel: n, miembro: true, desde, hasta: hasta > desde ? hasta : null, xp: hasta > desde ? Math.round((desde + hasta) / 2) : desde,
-    cielo: cfg && cfg.cielo ? cieloDePrueba(cfg, 0) : P.cielo, premium });
-}
 
 export function Pase({ liga, dc }) {
   const P0 = usePase(!!dc, true);

@@ -57,7 +57,7 @@ const ORDEN = ['org', 'jur', 'host', 'dj', 'web'];
 const SUELDO = '500 Puntos de Tienda cada lunes';
 // lo que ganas: [imagen de `ESCENAS` o '', título, bajada]; `0` abre «Y aparte»
 const ganas = (x) => [['pdt', SUELDO, 'Desde el lunes 4 de enero. No es dinero.'], ['premium', 'Premium', 'mientras cobres tu sueldo'],
-  ['', 'Tu tarjeta de staff', x === 'web' ? 'con tu puesto y tus ayudas' : 'con tu puesto y tus eventos'], 0]
+  ['staff', 'Tu tarjeta de staff', x === 'web' ? 'con tu puesto y tus ayudas' : 'con tu puesto y tus eventos'], 0]
   .concat(x === 'web' ? [['', 'Tu rol de Staff Web', 'y tu lugar en el equipo de la Liga'], ['', 'Herramientas propias', 'para arreglar llaves, nombres y videos']]
     : [['', 'Tu nombre en la página y en los videos', 'en cada evento que ayudes'], ['', '1.000 Puntos al mes', 'al mejor de cada una de las cuatro áreas del equipo']]);
 // el color de la tarjeta de staff de cada puesto
@@ -83,6 +83,8 @@ const PREGUNTAS = [['¿Necesito experiencia?', 'No. Toca «Es mi primera vez» y
 const BORRADOR = 'lg:borrador:postula';
 const F0 = { pri: false, exp: '', dias: [], hora: 1, porq: '', extra: {} };
 const leerBorrador = () => { try { const x = JSON.parse(sessionStorage.getItem(BORRADOR) || 'null'); return x && typeof x === 'object' ? x : {}; } catch (e) { return {}; } };
+/** El TAG de un servidor llega en mayúsculas: «Entrenamiento» */
+const tagBien = (t) => { const x = limpio(t || ''); return x.charAt(0) + x.slice(1).toLowerCase(); };
 const lista = (L) => (L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' y ' + L[L.length - 1]);
 
 export default function Postula({ liga, ruta, ir }) {
@@ -229,7 +231,7 @@ export default function Postula({ liga, ruta, ir }) {
             <p>Los eventos los hace gente como tú. Elige qué te gustaría hacer. Si es tu primera vez, también te buscamos.</p></div>
           <div className="po-pu" role="group" aria-label="Los cinco puestos">
             {ORDEN.map((x) => (
-              <button type="button" key={x} aria-pressed={x === k} style={fondo(x)} onClick={() => elegir(x)}>
+              <button type="button" key={x} data-k={x} aria-pressed={x === k} style={fondo(x)} onClick={() => elegir(x)}>
                 {mias.some((m) => m.puesto === x && abierta(m)) || (llego && llego.k === x) ? <i>Enviada</i> : null}
                 <b className="gr">{PU[x].n}</b><span>{PU[x].d}</span><em>500 Puntos de Tienda por semana</em>
               </button>
@@ -262,7 +264,7 @@ export default function Postula({ liga, ruta, ir }) {
           <div><h3 className="gr" role="heading" aria-level="2">Qué haces</h3><ul>{p.h.map((x) => <li key={x}>{x}</li>)}</ul></div>
           <div><h3 className="gr">Tu salario</h3>
             <ul className="po-ga">{ganas(k).map((z) => (!z ? <li className="po-ex" key="ex"><h3 className="gr">Y aparte</h3></li>
-              : <li key={z[1]}>{z[0] && img(z[0]) ? <img src={img(z[0])} alt="" /> : <i aria-hidden="true" />}<span><b>{z[1]}</b>{z[2]}</span></li>))}</ul>
+              : <li key={z[1]}>{z[0] === 'staff' && img(k) ? <i className="po-mt" aria-hidden="true" style={{ ...fondo(k), '--c': CT[k][0] }} /> : z[0] && img(z[0]) ? <img src={img(z[0])} alt="" /> : <i aria-hidden="true" />}<span><b>{z[1]}</b>{z[2]}</span></li>))}</ul>
             <p className="po-ej">¿No pudiste una semana? Cobras igual. Sólo se pausa si pasas cuatro semanas sin ayudar, y vuelve cuando ayudas otra vez.</p></div>
         </div>
         <div className="po-de" id="pode">
@@ -382,7 +384,7 @@ export default function Postula({ liga, ruta, ir }) {
           {destinos.map((x) => { const sv = sv2(x.g), s = sv && liga.svs[sv], q = (sv && EQ[siglaDe(sv)]) || ['Postulaciones abiertas', 'Lo que escribes arriba le llega a su equipo.']; return (
             <li key={x.g}><button type="button" disabled={!s} style={evDe(x.g)} onClick={() => ir('sv/' + encodeURIComponent(siglaDe(sv)))}>
               {s ? <Escudo sv={sv} t={92} className="po-lo" /> : <span className="po-lo po-ini" style={{ '--z': '92px' }} aria-hidden="true">{x.n.slice(0, 2).toUpperCase()}</span>}
-              <span className="po-q1"><b className="gr">{corto(x)}</b>{s && s.tag ? <i>{limpio(s.tag)}</i> : null}</span>
+              <span className="po-q1"><b className="gr">{corto(x)}</b>{s && s.tag ? <i>{tagBien(s.tag)}</i> : null}</span>
               <span className="po-q2"><b>{q[0]}</b>{q[1]}</span>
             </button></li>); })}
         </ul>
@@ -393,7 +395,7 @@ export default function Postula({ liga, ruta, ir }) {
         {escena(liga, 'premium') ? <img src={escena(liga, 'premium')} alt="" /> : null}
         <div><h2 className="gr" id="powe1">Cuida la página</h2>
           <p>500 Puntos de Tienda cada semana, igual que los demás. No hace falta saber programar.</p>
-          <Boton tono="n" onClick={() => elegir('web', true)}>Postularme al staff de la página</Boton></div>
+          <Boton className="n" onClick={() => elegir('web', true)}>Postularme al staff de la página</Boton></div>
         <ul>{TAREAS_WEB.map((x) => <li key={x}>{x}</li>)}</ul>
       </div></section>
     </main>

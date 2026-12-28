@@ -6,6 +6,7 @@
 // Las rutas son las de hoy: `/api/avisos/sorteo`, `sorteo-entrar`, `premium-prueba`, `vales`, `vale-usar` y `pase-color`.
 // Copiado en chico de `Sorteo` y `Premium` de web/src/pase.jsx, `PruebaPremium` de web/src/premium_prueba.jsx y
 // `ValesPremium` de web/src/vales.jsx: dibujan con el CSS de hoy y nombran la plataforma.
+import { PRUEBA_MAL, estadoPrueba } from '../premium.jsx';
 import { Fragment, useEffect, useState } from 'react';
 import { num } from '../../liga.js';
 import { pasePost, pedirPase, refrescarPases } from '../../pase.js';
@@ -16,18 +17,6 @@ import { img } from './pase_util.jsx';
 import { entrar, pl, reloj, useSegundo } from './tienda_util.jsx';
 import { useAngosta } from './videos_datos.jsx';
 
-/** En qué está la prueba para quien mira (copia de `estadoPrueba()` de web/src/premium_prueba.jsx) */
-function estadoPrueba(dc, P) {
-  if (!dc) return 'entrar';
-  if (P && P.premium && P.premium.prueba) return 'activa';
-  const e = P && P.prueba;
-  if (!e || e.por === 'ya_premium' || e.por === 'ya_tuviste' || e.por === 'sin_temporada') return null;
-  if (e.por === 'usada') return 'usada';
-  if (e.por === 'verificar') return 'verificar';
-  return e.puede ? 'puede' : null;
-}
-const PRUEBA_MAL = { verificar: 'Primero verifica tu cuenta.', usada: 'Ya usaste tu prueba.', ya_premium: 'Ya tienes Premium.', ya_tuviste: 'Ya tuviste Premium esta temporada.',
-  sin_temporada: 'El Pase todavía no arrancó: prueba en un rato.', cuenta: 'Entra con tu cuenta para pedirla.' };
 const VALE_MAL = { premium: 'Esta temporada ya tienes Premium: el vale queda guardado.', miembro: 'Verifica tu cuenta para poder usarlo.', usado: 'Ese vale ya se usó.' };
 
 /** El sorteo de Premium: entrar es gratis, y el resultado se ve aquí */
@@ -159,8 +148,8 @@ export function Premium({ liga, dc, M, ir }) {
     ['Pídelo hoy', 2, <Fragment key="a"><Sorteo liga={liga} dc={dc} miembro={miembro} tiene={tiene} ir={ir} /><Prueba dc={dc} P={P} ir={ir} /></Fragment>],
     ['Gánalo compitiendo', 4, <Fragment key="b">{K('Evento de Nuevos', 'Compite en uno en DRA, el servidor de Under Legends, y es tuyo toda la temporada.', 'Ver los eventos', 'eventos')}<DeLiga dc={dc} ir={ir} />
       {K('Eventos que regalan Pase', 'Algunos eventos de los servidores Tier 1 se lo dan a su campeón.', 'Ver los eventos', 'eventos')}
-      {K('Cierra la temporada arriba', 'El #1 del Competitivo, el #1 de la Temporada y los tres primeros de la Superliga y de la Clausura ganan el Premium de la próxima temporada.', 'Ver la Superliga', 'ligas')}</Fragment>],
-    ['Ayuda a la Liga', 2, <Fragment key="c">{K('Staff de la web', 'Es tuyo mientras sigas activo ayudando en la página.', 'Postularme', 'postula')}{K('Recibidor de DRA', 'Recibe a tres personas nuevas que compitan en los 14 días siguientes.', 'Postularme', 'postula')}</Fragment>],
+      {K('Cierra la temporada arriba', 'El #1 del Competitivo, el #1 de la Temporada y los tres primeros de la Superliga y de la Clausura ganan el Premium de la próxima temporada.', 'Ver la Superliga', 'ligas/superliga')}</Fragment>],
+    ['Ayuda a la Liga', 2, <Fragment key="c">{K('Staff de la web', 'Es tuyo mientras sigas activo ayudando en la página.', 'Postularme', 'postula/web')}{K('Recibidor de DRA', 'Recibe a tres personas nuevas que compitan en los 14 días siguientes.', 'Postularme', 'postula')}</Fragment>],
   ];
   return (
     <section className="ps-pr" id="pspr" aria-labelledby="psp1"><div className="an">

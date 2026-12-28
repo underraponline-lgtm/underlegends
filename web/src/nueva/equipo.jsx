@@ -1,5 +1,5 @@
 // 🛠️ Lo del equipo, en la ventana de quien eres: el Dashboard, Mods y el panel de tu servidor, sólo a quien los tiene. La puerta de verdad
-// la pone el Worker en cada pedido. Abren la página de hoy (su remake va después del 4 de enero).
+// la pone el Worker en cada pedido. El Dashboard y Mods son los nuevos (`paginas/dash.jsx`).
 import { tieneMods, useQuienMod } from '../mods.js';
 import { useSocio } from '../panelsocio.js';
 

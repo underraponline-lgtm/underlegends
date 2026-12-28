@@ -25,11 +25,12 @@ import { refrescarPases, usePases } from '../../pase.js';
 import { abrirConEscenario, pedirDrops } from '../../drops.jsx';
 import { sonar } from '../../sonidos.js';
 import { Cara, Vacio } from '../piezas.jsx';
+import { abrirPremium } from '../premium.jsx';
 import { RedesPremio, useRedesPremio } from '../redes_premio.jsx';
 import { Catalogo, LC, LU, Llevan, Yo, cor, listaDe, mia1, pre, subDe } from './tienda_piezas.jsx';
 import { Colecciones, ConPremium, Preguntas, Ropa, SalHistorias, SeVan, Tambien } from './tienda_secciones.jsx';
 import { HojaAka, HojaCombo, HojaDeshacer, HojaPrecio, HojaPromo, HojaRegalar } from './tienda_hojas.jsx';
-import { W, accionTienda, compraDe, entrar, errorTienda, esGratis, hastaDia, medianocheEste, precioCol, pts, reloj, seCombina, seVende, sorpresas, useArte, useFotosVivas, useSegundo, useTienda } from './tienda_util.jsx';
+import { W, accionTienda, compraDe, entrar, errorTienda, esGratis, hastaDia, medianocheEste, precioCol, pts, reloj, seCombina, seVende, sorpresas, useArte, useFotosVivas, useSegundo, useTienda, useVista } from './tienda_util.jsx';
 import { Bt, Lk, VFoto, Vis, armarReal, useMovil, useTiendaViva } from './tienda_vis.jsx';
 import { tagPropio } from './cuenta_util.jsx';
 
@@ -52,18 +53,21 @@ const Reloj = () => { const t = useSegundo(); return <b className="gr" id="tdre"
 /** Las sorpresas de hoy: ocho fundas de disco. Lo que sale ya es tuyo (una pieza, Puntos o un Drop) o es una oferta con descuento, que se compra en el probador */
 function Fundas({ T, G, abriendo, destapar }) {
   const { S, X, liga, sel } = T, P = S.cat.piezas;
+  // el dragón del mural va de cuatro en cuatro. Con cinco, seis o siete, la última ocupa lo que sobra de su fila: sin esto quedaba un hueco y el
+  // dragón cortado (con tu cuenta son cinco, y la maqueta dibuja ocho)
+  const an = G.n > 4 && G.n < 8 ? 9 - G.n : 1;
   return (
     <>
       <div className="td-tt"><div><h2 className="gr">{G.n === 1 ? 'La sorpresa de hoy' : 'Las ' + G.n + ' sorpresas de hoy'}</h2><p>Destápalas gratis. Casi todas traen descuento.</p></div><div className="td-re"><Reloj /><span>para que cambien</span></div></div>
       <div className="td-fu" id="tdfu" role="group" aria-label="Las fundas de hoy">{Array.from({ length: G.n }, (_, k) => {
-        const of = G.ab[k], p = of && of.p ? P[of.p] : null;
-        if (!of) return <button type="button" key={k} className={'fu' + (abriendo === k ? ' sale' : '')} disabled={abriendo != null} onClick={() => destapar(k)} aria-label={'Destapar la funda ' + (k + 1)}><span className="di" aria-hidden="true" /><span className="ta" style={{ backgroundPosition: ((k % 4) * 100) / 3 + '% ' + (k > 3 ? 100 : 0) + '%' }} /></button>;
+        const of = G.ab[k], p = of && of.p ? P[of.p] : null, w = an > 1 && k === G.n - 1, wc = w ? ' ancha' : '', ws = w ? { gridColumn: 'span ' + an } : undefined;
+        if (!of) return <button type="button" key={k} className={'fu' + wc + (abriendo === k ? ' sale' : '')} style={ws} disabled={abriendo != null} onClick={() => destapar(k)} aria-label={'Destapar la funda ' + (k + 1)}><span className="di" aria-hidden="true" /><span className="ta" style={w ? { backgroundSize: 400 / an + '% 200%', backgroundPosition: '100% 100%' } : { backgroundPosition: ((k % 4) * 100) / 3 + '% ' + (k > 3 ? 100 : 0) + '%' }} /></button>;
         if (!p) {
           const drop = of.k === 'drop';
-          return <button type="button" key={k} className="fu ab nace" onClick={() => drop && T.ir('pase/drops')} aria-label={'Funda ' + (k + 1) + ': ' + (drop ? 'un Drop, ábrelo' : pts(of.n) + ' puntos, ya son tuyos')}><span className="fv"><span className="fx"><img src={liga.d.r2 + '/web/' + (drop ? 'k-drop' : 'k-pdt') + '.webp'} alt="" /><b className="gr">{drop ? 'Un Drop' : '+' + pts(of.n)}</b></span></span><span className="ft"><b>{drop ? 'Ábrelo' : 'Ya son tuyos'}</b></span></button>;
+          return <button type="button" key={k} className={'fu ab nace' + wc} style={ws} onClick={() => drop && T.ir('pase/drops')} aria-label={'Funda ' + (k + 1) + ': ' + (drop ? 'un Drop, ábrelo' : pts(of.n) + ' puntos, ya son tuyos')}><span className="fv"><span className="fx"><img src={liga.d.r2 + '/web/' + (drop ? 'k-drop' : 'k-pdt') + '.webp'} alt="" /><b className="gr">{drop ? 'Un Drop' : '+' + pts(of.n)}</b></span></span><span className="ft"><b>{drop ? 'Ábrelo' : 'Ya son tuyos'}</b></span></button>;
         }
         const tuya = T.tengo.has(of.p) || of.k === 'gratis';
-        return <button type="button" key={k} className="fu ab nace" aria-pressed={sel === of.p} onClick={() => T.elige(of.p)} aria-label={p.n + (tuya ? ', es tuya' : ', ' + of.desc + ' por ciento menos, ' + pts(of.precio) + ' puntos')}><span className="fv"><Vis X={X} S={S} id={of.p} /></span>{tuya ? null : <b className="gr fd">-{of.desc}%</b>}<span className="ft"><b>{cor(p.n)}</b><i className="gr">{tuya ? 'Tuya' : pts(of.precio)}</i></span></button>;
+        return <button type="button" key={k} className={'fu ab nace' + wc} style={ws} aria-pressed={sel === of.p} onClick={() => T.elige(of.p)} aria-label={p.n + (tuya ? ', es tuya' : ', ' + of.desc + ' por ciento menos, ' + pts(of.precio) + ' puntos')}><span className="fv"><Vis X={X} S={S} id={of.p} /></span>{tuya ? null : <b className="gr fd">-{of.desc}%</b>}<span className="ft"><b>{cor(p.n)}</b><i className="gr">{tuya ? 'Tuya' : pts(of.precio)}</i></span></button>;
       })}</div>
     </>
   );
@@ -79,7 +83,7 @@ export default function Tienda({ liga, ruta, ir }) {
   const muestra = (liga.d.tabla || [])[0];
   // sin cuenta, todo se ve en la tarjeta del primero de la temporada
   const k = yoK || (!dc && muestra ? muestra.k : '');
-  const [S, pedir, reintentar] = useTienda(dc);
+  const [S0, pedir, reintentar] = useTienda(dc), S = useVista(S0, dc);
   const A0 = useArte(S && S.ok ? S.arte_v : '', !!(S && S.anon)), A = A0 && !A0.mal ? A0 : null;
   const pub = usePases();
   const raiz = useRef(null), movil = useMovil();
@@ -180,7 +184,7 @@ export default function Tienda({ liga, ruta, ir }) {
   /** Todo lo que cobra, pone o guarda. `que`: la acción; `id`: la pieza (o de qué parte es); `x`: las piezas o la colección */
   T.hacer = async (que, id, x) => {
     if (que === 'entrar' || (S.anon && que !== 'premium')) { entrar(); return; }
-    if (que === 'premium') { ir('pase/premium'); return; }
+    if (que === 'premium') { abrirPremium(); return; }
     if (que === 'aka') { setHoja({ tipo: 'aka', id }); return; }
     if (que === 'regalar') { setHoja({ tipo: 'regalar', que: { tipo: 'pieza', id } }); return; }
     if (que === 'deshacer') { setHoja({ tipo: 'deshacer', id }); return; }
@@ -242,7 +246,7 @@ export default function Tienda({ liga, ruta, ir }) {
   // tu meta: una colección o lo de alguien, o la más barata de las piezas que marcaste
   const des = yo.deseos.filter((id) => P[id] && !tengo.has(id) && (P[id].t || []).every((t) => t !== 'pronto')).sort((a, b) => pre(T, a) - pre(T, b));
   const faltaMg = mg && Array.isArray(mg.ids) ? mg.ids.filter((id) => P[id] && !tengo.has(id)) : [];
-  const meta = faltaMg.length ? { n: mg.n, t: '', p: mg.k[0] === 'c' && cat.colecciones[mg.k.slice(2)] ? precioCol(S, mg.k.slice(2), tengo).p : faltaMg.reduce((a, i) => a + pre(T, i), 0), f: () => bajar(mg.k[0] === 'c' ? 'tdco' : 'tdge') }
+  const meta = mg && mg.k === 'h' ? { n: mg.n, t: '', p: 4000, f: () => { setVhi(true); setTimeout(() => bajar('tdhi'), 60); } } : faltaMg.length ? { n: mg.n, t: '', p: mg.k[0] === 'c' && cat.colecciones[mg.k.slice(2)] ? precioCol(S, mg.k.slice(2), tengo).p : faltaMg.reduce((a, i) => a + pre(T, i), 0), f: () => bajar(mg.k[0] === 'c' ? 'tdco' : 'tdge') }
     : des.length ? { n: P[des[0]].n, t: des.length > 1 ? ' y ' + (des.length - 1) + ' más' : '', p: pre(T, des[0]), on: T.sel === des[0], f: () => T.elige(des[0]) } : null;
   const bajar = (id) => { const e = raiz.current && raiz.current.querySelector('#' + id); if (e) e.scrollIntoView({ behavior: W.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const mas = () => { setPreg(0); bajar('tdpf'); };
@@ -262,6 +266,7 @@ export default function Tienda({ liga, ruta, ir }) {
   const w = liga.d.r2 + '/web/', dropYa = yo.drop_hoy && yo.drop_hoy.ya;
   return (
     <main className="tt" id="tdm" ref={raiz} style={fondos}>
+      {S.modo ? <div className="an tt-mod"><p role="status">{S.modo === 'prueba' ? 'Mods: lo tienes todo, de mentira. Póntelo para verlo; no se compra ni se guarda nada.' : S.modo === 'dinero' ? 'Mods: dinero de prueba. Lo que compres es de mentira y se va cuando lo apagues.' : 'Mods: ves la Tienda como alguien sin Premium. Aquí no se compra nada.'}</p></div> : null}
       <section className="td-h" id="arriba" aria-labelledby="tdh1"><img className="td-fo" src={w + 'mercado.webp'} alt="" /><div className="an td-hg"><Yo T={T} k="h" /><div className="td-de">
         <div className="td-dt"><h1 className="gr" id="tdh1">Tienda</h1><div className="td-pu" id="tdpu">{S.anon ? <><p><b>5.000 puntos</b> de regalo al entrar. Pruébate todo sin cuenta.</p><Lk onClick={entrar}>Entrar con tu cuenta</Lk></> : (
           <><span className="td-sa"><img src={w + 'k-pdt.webp'} alt="" width="52" height="52" /><b className="gr">{pts(yo.saldo)}</b><span>Puntos<br />de Tienda</span></span>
@@ -281,8 +286,9 @@ export default function Tienda({ liga, ruta, ir }) {
       <Colecciones T={T} />
       <SeVan T={T} />
       <ConPremium T={T} conTag={conTag} />
-      <SalHistorias T={T} dc={dc} vhi={vhi} />
+      {movil ? null : <SalHistorias T={T} dc={dc} vhi={vhi} />}
       <Tambien T={T} dc={dc} vhi={vhi} setVhi={setVhi} abrir={(tipo, id) => { if (!dc && tipo !== 'precio') { entrar(); return; } setHoja({ tipo, id }); }} />
+      {movil ? <SalHistorias T={T} dc={dc} vhi={vhi} /> : null}
       <Ropa T={T} />
       <Preguntas T={T} lista={FAQ} n={preg} setN={setPreg} />
       {baja ? <Yo T={T} k="b" /> : null}

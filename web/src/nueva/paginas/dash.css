@@ -1,0 +1,11 @@
+/* Lo nuestro del Dashboard, encima de lo generado del artifact (dash_maq.css) */
+#sfm .sf-carg{padding:60px 0;font-size:19px;font-weight:700;color:#d0d0d8}
+#sfm .sf-lo:not(img){flex:none;display:block;width:var(--z);height:var(--z);background:none}
+#sfm .sf-lo .nv-escudo{border-radius:50%}
+#sfm .sf-in .nv-cara{border-radius:50%;object-fit:cover}
+#sfm .sf-hecho{position:fixed;z-index:70;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);padding:12px 18px;background:#fff;color:#111;font-weight:800;font-size:17px;box-shadow:5px 6px 0 rgba(3,3,4,.7)}
+#sfm .sf-hecho.mal{background:var(--m);color:#fff}
+#sfm .sf-hecho button{min-height:44px;margin:-8px -8px -8px 0;padding:0 12px;font-weight:900;text-decoration:underline;text-decoration-color:var(--v);text-decoration-thickness:3px;text-underline-offset:5px}
+@media(max-width:740px){#sfm .sf-hecho{width:calc(100vw - 24px);bottom:calc(88px + env(safe-area-inset-bottom))}}
+#sfm .sf-pb .an.sf-solo{display:block}
+#sfm .sf-solo .sf-c{max-width:560px}

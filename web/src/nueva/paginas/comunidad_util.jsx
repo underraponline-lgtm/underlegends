@@ -1,7 +1,7 @@
 // Lo que comparten las cuatro partes de Comunidad (Publicaciones, Buscar rival, Crews e Invita y gana): la fila de
 // pestañas, las preguntas con su respuesta al lado, el escudo de una crew y cuatro ayudas chicas.
 // ⚠️ Crews es otra página (`crews.jsx`) con la misma fila de pestañas: por eso vive aquí y no en `comunidad.jsx`.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { achicar } from '../../imagen.js';
 import { limpio } from '../../liga.js';
 import { Escudo as EscudoDibujado, escudoDe } from '../../escudo.jsx';
@@ -40,8 +40,15 @@ export const Flecha = ({ izq }) => (
 const PARTES = [['publicaciones', 'Publicaciones'], ['rival', 'Buscar rival'], ['crews', 'Crews'], ['invitar', 'Invita y gana']];
 /** La fila de pestañas de Comunidad. `en`: cuál está abierta */
 export function PartesComunidad({ en, ir }) {
+  const fila = useRef(null);
+  // en el celular la fila no cabe entera: la abierta se corre hasta que se lee completa
+  useEffect(() => {
+    const n = fila.current, a = n && n.querySelector('[aria-current=page]');
+    if (!a) return;
+    [n, n.firstElementChild].forEach((c) => { if (c.scrollWidth > c.clientWidth) c.scrollLeft += a.getBoundingClientRect().left - c.getBoundingClientRect().left - 20; });
+  }, [en]);
   return (
-    <nav className="cm-nav" aria-label="Partes de Comunidad"><div className="an">
+    <nav className="cm-nav" ref={fila} aria-label="Partes de Comunidad"><div className="an">
       {PARTES.map(([r, t]) => (
         <a key={r} className="gr" href={'#/' + r} aria-current={en === r ? 'page' : undefined}
           onClick={(e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); ir(r); }}>{t}</a>

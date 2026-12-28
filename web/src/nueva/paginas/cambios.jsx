@@ -212,7 +212,7 @@ export default function Cambios({ liga, ruta, ir }) {
                 {L.length ? <button type="button" className="lk" id="gcab" onClick={() => { const t = todasAbiertas.every((v) => abiertas.has(v)), s = new Set(abiertas); todasAbiertas.forEach((v) => (t ? s.delete(v) : s.add(v))); setAbiertas(s); }}>{todasAbiertas.every((v) => abiertas.has(v)) ? 'Cerrar todas' : 'Abrir todas'}</button> : null}</p>
                 <div id="gcls">{vis.map(([d, x]) => (
                   <section key={d} className="gu-dy" id={'d-' + d}><h3><b className="gr">{Number(d.slice(8))}</b><span>{DS[fecha(d).getUTCDay()]}<br />{mes(d)}</span></h3>
-                    <ul>{x.slice(0, 6).map(fila)}{x.length > 6 ? <li className="gu-ot"><button type="button" className="lk" aria-expanded={enteros.has(d)} onClick={(e) => entero(d, e)}>{enteros.has(d) ? 'Ver menos de este día' : 'Ver las otras ' + (x.length - 6) + ' de este día'}</button></li> : null}{enteros.has(d) ? x.slice(6).map(fila) : null}</ul></section>
+                    <ul>{x.slice(0, 6).map(fila)}{x.length > 6 ? <li className="gu-ot"><button type="button" className="lk" aria-expanded={enteros.has(d)} onClick={(e) => entero(d, e)}>{enteros.has(d) ? 'Ver menos de este día' : x.length === 7 ? 'Ver la otra de este día' : 'Ver las otras ' + (x.length - 6) + ' de este día'}</button></li> : null}{enteros.has(d) ? x.slice(6).map(fila) : null}</ul></section>
                 ))}{g.length > dias ? <button type="button" className="bt k" id="gcms" onClick={() => setDias((n) => n + 6)}>Más días</button> : null}</div>
               </div>
             </div>

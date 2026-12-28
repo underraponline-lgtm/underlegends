@@ -2,7 +2,7 @@
 // se repite en sus partes (la escena de un servidor, la lista de grabaciones, los aplausos).
 // ⚠️ Los datos son los de siempre (`web/src/liga.js`): acá sólo se ordenan para el dibujo nuevo. Lo que estaba adentro de
 // `web/src/eventos.jsx` sin exportar (`formato()`, `miFila()`, `patrones()`, el estado de cada evento) está copiado en chico.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DIAS, MESES, esSinTitulo, hora, limpio, minutosDelDia, norm, siglaDe, utc } from '../../liga.js';
 
 // las escenas de cada servidor que ya están publicadas (`bot/paginas/escenas/`). Sin la suya, queda el color plano
@@ -16,6 +16,47 @@ export const conEscena = (sv, antes = '') => { const e = escena(sv); return e ? 
 
 export const W = typeof window !== 'undefined' ? window : {};
 export const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
+
+/**
+ * Las direcciones que llevan a una parte de la página (`#/videos/cortos`, `#/eventos/resultados`). `pagina`: el primer tramo;
+ * `mapa`: `{ palabra: id }`; `alIr(palabra)`: lo que se deja puesto antes de bajar. Espera a que la parte exista (el catálogo
+ * llega después) y, mientras nadie toque la pantalla, la vuelve a poner en su lugar si algo de arriba cambió de alto. Tocar el
+ * mismo menú otra vez no cambia la dirección para React: por eso se escucha `lg:dir`, que avisa en cada toque.
+ */
+export function useBajarA(pagina, mapa, alIr) {
+  const ref = useRef(null);
+  ref.current = { mapa, alIr };
+  useEffect(() => {
+    let r = null;
+    const suelta = () => { clearInterval(r); r = null; TOCA.forEach((e) => W.removeEventListener(e, suelta)); };
+    const va = () => {
+      suelta();
+      const p = String(W.rutaLG ? W.rutaLG() : location.hash).replace(/^#?\/?/, '').split('?')[0].split('/');
+      const id = p[0] === pagina ? ref.current.mapa[p[1]] : '';
+      if (!id) return;
+      if (ref.current.alIr) ref.current.alIr(p[1]);
+      TOCA.forEach((e) => W.addEventListener(e, suelta, { passive: true }));
+      let n = 0, y = -1, bajo = false;
+      r = setInterval(() => {
+        n += 1;
+        const h = document.getElementById('inicio-nuevo'), el = h && h.shadowRoot ? h.shadowRoot.getElementById(id) : null;
+        // 14 segundos para que aparezca; una vez abajo, 3 más cuidando que no se corra
+        if (n > (bajo ? 25 : 120)) { suelta(); return; }
+        if (!el) return;
+        if (!bajo) { bajo = true; n = 0; }
+        const quieta = Math.abs(W.scrollY - y) < 2;
+        y = W.scrollY;
+        const falta = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+        const fondo = W.innerHeight + W.scrollY >= document.documentElement.scrollHeight - 2;
+        if (quieta && Math.abs(falta) > 4 && !(fondo && falta > 0)) el.scrollIntoView({ behavior: quieto() || n > 8 ? 'auto' : 'smooth', block: 'start' });
+      }, 120);
+    };
+    va();
+    W.addEventListener('lg:dir', va);
+    return () => { suelta(); W.removeEventListener('lg:dir', va); };
+  }, [pagina]);
+}
+const TOCA = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 export const idMsg = (link) => { const m = /\/(\d{15,22})\/?$/.exec(String(link || '')); return m ? m[1] : ''; };
 export const https = (u) => (/^https:\/\//i.test(String(u || '')) ? String(u) : '');
 export const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b || a + 's');
@@ -208,6 +249,13 @@ export function suele(J, dow, n, sv) {
     h[k].forEach((s) => { c[s] = (c[s] || 0) + 1; });
     return [Number(k), Object.keys(c).sort((a, b) => c[b] - c[a])[0], h[k].length];
   });
+}
+/** Al abrir una ventana, el foco va a su botón principal (como en la maqueta), y no a la ✕. Con un formulario adentro no se toca */
+export function useFocoPrincipal(ref, cual) {
+  useEffect(() => {
+    const r = cual && ref.current, b = r && !r.querySelector('input,select') && r.querySelector('.ev-ax-b');
+    if (b) b.focus({ preventScroll: true });
+  }, [ref, cual]);
 }
 export const DIAS_PLURAL = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
 

@@ -84,12 +84,18 @@ export function cierraEl(liga, iso) {
 export const ordinal = (n) => ORD[n] || n + '.º';
 /** El título de un video de batalla sin lo de YouTube: `[«Ceko contra Dynoco», «Temporada 17, Jornada 1»]`. `ak`: cómo se lee un nombre */
 export function tituloVideo(t, ak) {
-  const ps = String(t || '').split(/\s*\|+\s*/).map((x) => x.replace(/#\S+/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const ps = String(t || '').split(/\s*\|+\s*/).map((x) => x.replace(/#(?=\d)/g, '').replace(/#\S+/g, '').replace(/[\u{1F500}-\u{1F5FF}]/gu, (e) => (e === '🆚' ? e : '')).replace(/\s+/g, ' ').trim()).filter(Boolean);
   const m = /^(.+?)\s+(?:vs\.?|🆚|contra)\s+(.+)$/i.exec(ps[0] || '');
   if (!m) return [ps[0] || String(t || ''), ps.slice(1).join(', ')];
   const nom = (x) => { const y = ak ? ak(x) : x; return y === y.toUpperCase() && y.length > 3 ? y.charAt(0) + y.slice(1).toLowerCase() : y; };
-  return [nom(m[1].trim()) + ' contra ' + nom(m[2].trim()), ps.slice(1).map((x) => (x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x)).join(', ')];
+  // «Jornada 2 - Snake League VII» se lee «Snake League VII, Jornada 2», y los códigos sueltos («C16») no van
+  const de = ps.slice(1).flatMap((x) => { const y = x.split(/\s+-\s+/).filter((z) => !/^[a-z]\d+$/i.test(z)); return y.length === 2 && /^jornada/i.test(y[0]) ? [y[1], y[0]] : y; }).filter((x, i, xs) => !/^\d{4}(\/\d+)?$/.test(x) && (xs.length < 2 || !/^(freestyle zone|snake rap)$/i.test(x)));
+  return [nom(m[1].trim()) + ' contra ' + nom(m[2].trim()), de.map((x) => (x === x.toUpperCase() && x.length > 4 ? x.charAt(0) + x.slice(1).toLowerCase() : x)).join(', ')];
 }
+/** Lo que publicó cada liga, dicho como en el resto de la página: se compite, no se juega, y sin guiones largos */
+export const enCristiano = (t) => String(t || '').replace(/\s*—\s*([^—]+?)\s*—(?=\s*[.,;:])/g, ', $1').replace(/\s*—\s*/g, ', ').replace(/(\d+)([ºª])/g, '$1.$2')
+  .replace(/\bun play[- ]?off\b/gi, 'un repechaje').replace(/\bplay[- ]?off\b/gi, 'repechaje').replace(/\bse juegan los puntos\b/g, 'se disputan los puntos').replace(/\bjuegan como\b/g, 'compiten como')
+  .replace(/\bno se juega\b/g, 'no se hace').replace(/\bse juega\b/g, 'se disputa').replace(/\bla juegan\b/g, 'la disputan').replace(/\bjuega\b/g, 'disputa').replace(/\bjuegan\b/g, 'disputan').replace(/, relevado el [\d/]+/g, '');
 /** Cada cuántos días suele haber fecha (la mediana entre las últimas), o 0 si no alcanza para decirlo */
 export function ritmoDe(L) {
   const ds = [...new Set((L.fechas || []).map((f) => f.d).filter(Boolean))].sort().slice(-7);

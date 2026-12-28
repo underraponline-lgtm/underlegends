@@ -5,11 +5,13 @@
 // (`/api/avisos/tienda-accion`); el precio, el descuento y si se puede los decide él y la página los enseña.
 // Copiado de hoy porque no está exportado (si cambia allá, cambia acá): `useTiendaNueva()` de web/src/tienda2.jsx y
 // `useArte()`, `precioIt()`, `precioCol()`, `fueraNav()`, `compraDe()`, `quedan()` y `regalosHoy()` de web/src/tienda3.jsx.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
-import { num } from '../../liga.js';
+import { DUENO, num } from '../../liga.js';
+import { useModsEstado } from '../../mods.js';
+import { verComo } from '../../mods_vistas.js';
 import { RZ } from '../../tienda_rz.js';
-import { CARTA_FX_N, cartaDeFx } from '../../puesto.js';
+import { CARTA_FX_N, cartaDeFx, ranuraDe } from '../../puesto.js';
 import { FOTO_MUERTA, avatar, nombre, vista } from '../../tienda_vista.js';
 
 const QUIETA_MS = 5 * 60000;
@@ -253,8 +255,43 @@ const ERRORES = { incluida: 'Esta versión viene gratis con su pieza: no se comp
   red: 'No hay conexión: prueba de nuevo.', ranura: 'Esa pieza no va ahí.' };
 /** Por qué no se pudo, en palabras */
 export const errorTienda = (e) => ERRORES[e] || 'No se pudo: prueba de nuevo.';
+
+// 🧪 MODS → PROBAR, sólo el dueño: «Tenerlo todo», «Dinero de prueba» y «Ver como un usuario» (las mismas vistas de la Tienda de hoy,
+// `verComo()` de mods_vistas.js). Con una prendida, NADA sale al servidor: lo que compras o te pones queda aquí hasta que la apagues.
+const VISTA = { modo: '', S: null, inv: [], puesto: {}, pinta: null };
+export function useVista(S0, dc) {
+  const M = useModsEstado(), [vez, setVez] = useState(0), jefe = !!dc && String(dc.id) === DUENO;
+  const pr = jefe && !!M.prueba, di = jefe && !!M.dinero, us = jefe && !pr && !di && (!!M.usuario || M.vista === 'usuario');
+  const S = useMemo(() => {
+    if (!(S0 && S0.ok && S0.cat && S0.yo)) return S0;
+    const s = verComo(S0, pr, us, di);
+    if (s === S0) return S0;
+    const ya = new Set(s.yo.inv.map((x) => x.p));
+    s.yo.inv = s.yo.inv.concat(VISTA.inv.filter((x) => !ya.has(x.p)));
+    s.yo.puesto = Object.assign({}, s.yo.puesto, VISTA.puesto);
+    return s;
+  }, [S0, pr, di, us, vez]);
+  useEffect(() => {
+    if (!(S && S.modo)) { VISTA.inv = []; VISTA.puesto = {}; }
+    Object.assign(VISTA, { modo: (S && S.modo) || '', S, pinta: () => setVez((n) => n + 1) });
+    return () => { VISTA.modo = ''; };
+  }, [S]);
+  return S;
+}
+function deMentira(d) {
+  const { S, modo } = VISTA, col = d.accion === 'comprar-col' ? ((S.cat.colecciones || {})[d.col] || {}).piezas || [] : null;
+  if (modo === 'dinero' && /^comprar/.test(d.accion)) {
+    const ids = (col || d.piezas || [d.pieza]).filter(Boolean);
+    ids.forEach((p) => VISTA.inv.push({ p, o: 'prueba', pagado: 0, t: Date.now(), usada: false, deshacer: false }));
+    if (d.accion === 'comprar-puesto') ids.forEach((p) => { if (S.cat.piezas[p]) VISTA.puesto[ranuraDe(S.cat.piezas[p])] = p; });
+  } else if (modo !== 'usuario' && d.accion === 'poner') VISTA.puesto[d.ranura] = d.pieza || null;
+  else return { error: 'modo' };
+  if (VISTA.pinta) VISTA.pinta();
+  return { ok: true };
+}
 /** Manda una acción de la Tienda con tu sesión. Contesta lo del servidor, o `{ error }` */
 export function accionTienda(d) {
+  if (VISTA.modo) return Promise.resolve(deMentira(d));
   if (typeof W.conCuenta !== 'function') return Promise.resolve({ error: 'red' });
   return Promise.resolve(W.conCuenta('/api/avisos/tienda-accion', d)).then((j) => j || { error: 'red' }).catch(() => ({ error: 'red' }));
 }

@@ -141,7 +141,7 @@ export default function Invita({ liga }) {
             : !R.puede ? (
               <><Boton tono="n" chico className="n k" onClick={() => { location.hash = '#/cuenta'; }}>Verificarme</Boton><p className="cm-mu">Tu enlace se abre cuando te verificas en DRA.</p></>
             ) : !R.activo ? (
-              <><Boton tono="v" chico cargando={va} onClick={abrir}>Abrir mi enlace</Boton><p className="cm-mu" role="status">{err || 'Vale toda la temporada. Ábrelo y pásaselo a quien todavía no esté en la Liga.'}</p></>
+              <><Boton tono="v" chico className="n v" cargando={va} onClick={abrir}>Abrir mi enlace</Boton><p className="cm-mu" role="status">{err || 'Vale toda la temporada. Ábrelo y pásaselo a quien todavía no esté en la Liga.'}</p></>
             ) : (
               <div id="cmiq">
                 {mensajes.length > 1 ? (

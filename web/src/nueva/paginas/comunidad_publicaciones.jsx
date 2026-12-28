@@ -396,7 +396,7 @@ function Tapa({ liga, x, A, P, E, ir, ancho, abierta, alAbrir, bandeja, alBandej
   const amar = x.ty === 'caz' || x.ty === 'sv' || x.ty === 'cam', negra = x.ty === 'pas' || x.ty === 'ran' || x.ty === 'cre' || x.ty === 'cha';
   const color = x.ty === 'ran' && it.rg ? { '--c': liga.colorRg(it.rg), '--t': '#04110e' } : undefined;
   return (
-    <article className={cls('cm-po', 't-' + x.ty, x.uno && 'uno', ancho)} style={color} id={x.id ? 'pub-' + x.id : undefined}>
+    <article className={cls('cm-po', 't-' + x.ty, x.uno && 'uno', String(x.ti || '').length > 40 && 'lar', ancho)} style={color} id={x.id ? 'pub-' + x.id : undefined}>
       <div className="cm-pc">
         <Visual liga={liga} x={x} />
         <span className={cls('cm-et', amar && 'am', negra && 'ne')}>{x.et}</span>
@@ -490,8 +490,10 @@ function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja, oyen, alOir }) {
       <div className="an">
         <div className="cm-pg">
           <div className="cm-pt">
-            <div><span className={cls('cm-et', x.it.tipo === 'campeon' && 'am')}>{etiquetaDia(liga, x)}</span></div>
-            <div className="cm-st">{xs.map((s, j) => (j === i ? <h1 key={j} className="gr">{s.ti}</h1> : <span key={j} className="gr cm-h1" aria-hidden="true">{s.ti}</span>))}</div>
+            {/* la etiqueta va con su título: los cuatro ocupan el mismo sitio, y suelta quedaba lejos del título corto */}
+            <div className="cm-st cm-te">{xs.map((s, j) => (
+              <div key={j} className={String(s.ti || '').length > 22 ? 'lar' : undefined} aria-hidden={j === i ? undefined : true}><span className={cls('cm-et', s.it.tipo === 'campeon' && 'am')}>{etiquetaDia(liga, s)}</span>
+                {j === i ? <h1 className="gr">{s.ti}</h1> : <span className="gr cm-h1">{s.ti}</span>}</div>))}</div>
             <div className="cm-st">{xs.map((s, j) => <p key={j} aria-hidden={j === i ? undefined : true}>{s.intro ? s.p : [s.p, mayus(cuandoFue(liga, s.it.t)) + '.'].filter(Boolean).join(' ')}</p>)}</div>
           </div>
           <div className="cm-pq">{k ? (tieneTarjeta(liga, k) ? <ImgTarjeta liga={liga} k={k} /> : <Cara className="cm-q" k={k} t={0} lazy={false} />) : null}</div>
@@ -749,12 +751,12 @@ export default function Publicaciones({ liga, ruta, ir }) {
             <div className="cm-nada">
               <h3 className="gr">{q.trim() ? 'Nada con «' + q.trim() + '»' : 'Todavía no hay publicaciones'}</h3>
               <p>{q.trim() ? 'Prueba con el nombre de un rapero, de un servidor o de un evento.' : 'Apenas alguien gane, suba o saque tarjeta, sale aquí.'}</p>
-              {q.trim() || fil ? <Boton tono="n" chico onClick={() => { setQ(''); setFil(''); }}>Ver todas las publicaciones</Boton> : null}
+              {q.trim() || fil ? <Boton tono="n" chico className="n k" onClick={() => { setQ(''); setFil(''); }}>Ver todas las publicaciones</Boton> : null}
             </div>
           )}
         </div>
         <div className="cm-ms">
-          {lista.length > n ? <><Boton tono="n" chico onClick={() => setMas(mas + 1)}>Ver {lista.length - n} más</Boton><span className="cm-mu">Vas por {n} de {lista.length}</span></>
+          {lista.length > n ? <><Boton tono="n" chico className="n k" onClick={() => setMas(mas + 1)}>Ver {lista.length - n} más</Boton><span className="cm-mu">Vas por {n} de {lista.length}</span></>
             : <span className="cm-mu">{lista.length ? (lista.length === 1 ? 'Es la única' : 'Son las ' + lista.length) + (fil || q.trim() ? ' de este tipo' : ' de estos días') : ''}</span>}
         </div>
       </div></section>
@@ -781,7 +783,7 @@ export default function Publicaciones({ liga, ruta, ir }) {
         <section className="cm-n" aria-labelledby="cmt5"><div className="an">
           <div className="cm-t"><div><h2 className="gr" id="cmt5">Lo que subieron</h2><p style={{ marginTop: 12 }}>Temas y batallas de la gente. Cada uno dura una semana aquí. Ver uno te da 50 Puntos de Tienda, hasta tres al día.</p></div>
             <div className="cm-mt">{dc ? <><i aria-hidden="true">{[0, 1, 2].map((i) => <u key={i} className={premio && i < Math.min(3, premio.hoy || 0) ? 's' : undefined} />)}</i>
-              <span role="status">{premio ? ((premio.hoy || 0) < (premio.tope || 3) ? 'Llevas ' + (premio.hoy || 0) + ' de ' + (premio.tope || 3) + ' por hoy' : 'Listo por hoy') : 'Hasta 3 por día'}</span></>
+              <span role="status">{premio ? ((premio.hoy || 0) < (premio.tope || 3) ? 'Llevas ' + (premio.hoy || 0) + ' de ' + (premio.tope || 3) + ' por hoy' : 'Listo por hoy, ganaste ' + num((premio.tope || 3) * 50)) : 'Hasta 3 por día'}</span></>
               : <span>Con cuenta, cada una te da 50 puntos</span>}</div></div>
           <div className="cm-tira" ref={tira} tabIndex={0} role="group" aria-label="Lo que subió la gente esta semana">
             {promos.map((x) => {
@@ -830,7 +832,7 @@ export default function Publicaciones({ liga, ruta, ir }) {
                 <p style={{ fontSize: 18, lineHeight: 1.45, marginBottom: 18 }}>Con tu cuenta, lo que ganas sale aquí solo, eliges a quién seguir y te suena cuando te contestan.</p>
               )}
             </div>
-            {dc ? null : <Boton chico onClick={() => entrar()}>Entrar</Boton>}
+            {dc ? null : <Boton chico className="n" onClick={() => entrar()}>Entrar</Boton>}
           </div>
         </div></section>
       ) : null}

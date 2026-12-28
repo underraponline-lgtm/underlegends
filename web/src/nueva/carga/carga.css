@@ -189,9 +189,23 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
 @media(max-width:899.98px) and (min-aspect-ratio:1/2) and (max-aspect-ratio:4/5){#lg-carga:not([data-f=afiches]) .lg-img{inset:-12% 0 12%;background-position:50% 0}}
 @media(min-width:600px) and (max-width:899.98px){#lg-carga .lg-pie[data-q]:not([data-q=""])::before{font-size:32px}}
 @media(max-width:899.98px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:4/5){#lg-carga:not([data-f=afiches]) .lg-img{inset:-24% 0 24%;-webkit-mask-image:linear-gradient(#000 78%,transparent 97%);mask-image:linear-gradient(#000 78%,transparent 97%)}}#lg-carga.lg-toca{cursor:pointer}/* el nido en tableta: baja un poco para que el logo no tape las fotos */@media(max-width:899.98px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:4/5){#lg-carga[data-f=afiches] .lg-img{background-position:50% 38%}}
-/* 📱 en el teléfono el sonido espera un toque: se dice */
-#lg-carga .lg-son{position:absolute;z-index:5;left:16px;top:calc(84px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:9px 13px 9px 10px;background:#ffd84d;color:#111;font:900 17px/1 Archivo,Impact,sans-serif;font-stretch:80%;animation:lg-son .25s ease-out both}
-#lg-carga .lg-son svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-#lg-carga .lg-son path+path{fill:none}
-@keyframes lg-son{from{opacity:0}}
-.lg-sale #lg-carga .lg-son{display:none}
+/* en la computadora cada fondo tiene su altura, para que las tarjetas no choquen con el techo ni queden detrás del título (Dlx,
+   28/12/2026: «mira cómo queda y tú determina»). `--s`: cuánto sube la imagen entera. `--y`: en una pantalla ancha y baja no entra
+   completa, y dice qué parte se ve (0 % es su borde de arriba) */
+@media(min-aspect-ratio:4/5){#lg-carga .lg-img{--s:0%;--y:22%;inset:calc(-1*var(--s)) 0 var(--s);background-position:50% var(--y)}
+#lg-carga[data-f=afiches] .lg-img{--s:2%;--y:34%}#lg-carga[data-f=pared] .lg-img{--s:3%;--y:48%}
+#lg-carga[data-f=batalla] .lg-img{--s:2%;--y:52%}#lg-carga[data-f=llave] .lg-img{--s:3%;--y:66%}
+#lg-carga[data-f=disco] .lg-img{--s:6%;--y:66%}#lg-carga[data-f=calle] .lg-img{--s:3%;--y:30%}}
+/* «¿Estás listo?»: encima del título, sin mover nada de lo demás */
+#lg-carga .lg-lis{position:absolute;z-index:5;left:0;right:0;bottom:34%;display:flex;flex-direction:column;align-items:center;gap:16px;padding:34px 16px 30px;font-family:Archivo,Impact,"Arial Narrow",sans-serif;font-weight:900;font-stretch:62%;text-transform:uppercase;
+  background:radial-gradient(closest-side,rgba(3,3,4,.82),rgba(3,3,4,.55) 60%,rgba(3,3,4,0));animation:lg-lis .3s cubic-bezier(.23,1,.32,1) both}
+#lg-carga .lg-lis b{font-size:clamp(46px,14vw,96px);line-height:.95;color:#f6f6f6;text-shadow:0 3px 0 #030304,0 0 22px #030304;white-space:nowrap}
+#lg-carga .lg-lis button{appearance:none;border:0;cursor:pointer;min-width:190px;min-height:72px;padding:6px 40px 4px;background:#e41373;color:#fff;font:inherit;font-size:44px;line-height:1;text-transform:inherit;rotate:-2deg;touch-action:manipulation;
+  clip-path:polygon(0 0,3% 14%,0 28%,3% 44%,0 60%,3% 76%,0 100%,100% 100%,97% 84%,100% 68%,97% 52%,100% 36%,97% 18%,100% 0);transition:scale .14s ease-out}
+#lg-carga .lg-lis button:active{scale:.96}
+#lg-carga .lg-lis button:focus-visible{outline:0;box-shadow:inset 0 0 0 4px #fff}
+@media(min-width:900px){#lg-carga .lg-lis{left:50%;right:auto;translate:-50% 0;padding-inline:90px}}
+@media(max-height:520px){#lg-carga .lg-lis{bottom:26%;gap:8px;padding-block:14px}#lg-carga .lg-lis b{font-size:44px}#lg-carga .lg-lis button{min-height:54px;font-size:32px}}
+@keyframes lg-lis{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion: reduce){#lg-carga .lg-lis{animation:none}}
+.lg-sale #lg-carga .lg-lis{display:none}

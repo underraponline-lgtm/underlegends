@@ -690,7 +690,8 @@
 .cm-es .ft-qr{min-height:44px;padding:0 12px;font-weight:800;background:#fff;color:#111;flex:none}
 .cm-ab>a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-weight:900;flex:1}
 
-:where(.cm) .t-vid .cm-pc h3.gr{font-size:27px;line-height:1.02;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* el título de un video lo escribe quien lo sube: entero, y más chico cuando es largo */
+.cm-po.lar .cm-pc h3.gr{font-size:clamp(28px,2.2vw,34px)!important;max-width:none!important;overflow-wrap:anywhere}
 :where(.cm) .t-vid .cm-pc>p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-al .cm-al-s{position:relative;height:390px;color:#fff;overflow:hidden;background:#0b0b0d;isolation:isolate}
 .cm-al .cm-al-s:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 12%,rgba(3,3,4,.94) 70%)}
@@ -899,3 +900,7 @@
 @media(max-width:1100px){.cm-du{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){.cm-du{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(18px,3vw,40px));padding:0 clamp(18px,3vw,40px);scroll-padding-inline:18px;scrollbar-width:none;overscroll-behavior-x:contain}
 .cm-du::-webkit-scrollbar{display:none}.cm-du li{flex:0 0 82%;scroll-snap-align:start}}
+.cm-pt>.cm-te{display:grid}
+.cm-te>div{display:grid;gap:16px;justify-items:start}
+@media(max-width:740px){.cm-te>div{gap:12px}}
+#cmm .cm-te .lar :is(h1.gr,.cm-h1){font-size:clamp(46px,5.4vw,88px)}

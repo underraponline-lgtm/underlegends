@@ -16,6 +16,7 @@
 }
 @media(max-width:350px){.co-vol :is(a,b){font-size:23px}
 }
+#com .an{width:min(1360px,100%)}
 #com button,#com select{cursor:pointer}
 #com button:disabled{cursor:default}
 #com section{position:relative}
@@ -178,7 +179,7 @@
 .co .co-pa:before{bottom:calc(100% - 15px);background-image:var(--i-rasgado)}
 .co .co-pa:after{top:calc(100% - 15px);background-image:var(--i-rasgado2)}
 .co .co-ya2{background:linear-gradient(rgba(8,8,12,.8),rgba(8,8,12,.88)),#0b0b10 var(--i-muro) center/cover;color:#fff;padding:92px 0 78px}
-.co .co-ya2 .co-lo{box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.co .co-ya2 .co-lo{border:0;padding:0;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
 .co-p3 figure{margin:0 0 16px;width:100%;height:230px;background:#111 50% 22%/cover;border:9px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.28);position:relative}
 .co-p3 li:nth-child(1) figure{rotate:-1.4deg;background-position:30% 60%}
 .co-p3 li:nth-child(2) figure{rotate:1deg}
@@ -229,3 +230,4 @@
 .co-tu .nv-cara{width:64px;height:64px}
 .co-ctb button{min-height:54px}
 @media(max-width:740px){.co .co-cx{min-height:1010px!important;justify-content:flex-start}.co.co-cta .co-cx{min-height:1120px!important}.co .co-cb,.co .tb .co-cb{justify-content:flex-start}}
+@media(max-width:740px){.co-ce .bt{width:100%}}

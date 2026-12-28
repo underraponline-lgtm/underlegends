@@ -102,7 +102,7 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
           <button type="button" onClick={() => ir('competencias')}>
             <span className="pf-zl0" style={{ background: '#0b0b0d' }}><b className="pf-gr pf-zl1">{lc.pos}.º</b></span>
             <b>Liga {lc.nv ? lc.nv.charAt(0).toUpperCase() + lc.nv.slice(1) : ''}, grupo {String(lc.g).split('-').pop()}</b>
-            {lc.pos === 1 ? 'Primero' : lc.pos + '.º'} de {lc.tot}: {lc.pg} ganados de {lc.pj}, {lc.pts} puntos
+            {lc.pos === 1 ? 'Primero' : lc.pos + '.º'} de {lc.tot}: {lc.pg} ganados de {lc.pj}, {plural(lc.pts, 'punto', 'puntos')}
           </button>
         ) : null}
         {xs.map((l) => (
@@ -111,7 +111,7 @@ function Ligas({ liga, k, f, p, D, esYo, ir }) {
               {l.flyer ? <img className="pf-zl2" alt="" src={l.flyer} loading="lazy" /> : null}
               <img className="pf-zl3 pf-zlo9" alt="" src={liga.logo(l.sv)} loading="lazy" /><b className="pf-gr pf-zl4">{l.pos}.º</b>
             </span>
-            <b>{limpio(l.n)}</b>{l.pos}.º de {l.tot}: {l.pg} de {l.pj} {l.pj === 1 ? 'ganada' : 'ganadas'}, {l.pts} puntos
+            <b>{limpio(l.n)}</b>{l.pos}.º de {l.tot}: {l.pg} de {l.pj} {l.pj === 1 ? 'ganada' : 'ganadas'}, {plural(l.pts, 'punto', 'puntos')}
           </button>
         ))}
         {asc ? (
@@ -671,7 +671,7 @@ function Records({ liga, f, p, D, esYo }) {
   const grandes = evs.filter((x) => x.gente >= 20 && LEJOS.includes(x.pu));
   if (grandes.length) {
     const l = grandes.sort((a, b) => LEJOS.indexOf(b.pu) - LEJOS.indexOf(a.pu) || b.gente - a.gente)[0];
-    if (l.n !== mayor.n) xs.push([l.gente, 'Raperos donde llegó más lejos', nomEvento(liga, l) + ', ' + String(l.pu).toLowerCase()]);
+    if (l.n !== mayor.n) xs.push([l.gente, tuSu(esYo, 'Raperos donde llegaste más lejos', 'Raperos donde llegó más lejos'), nomEvento(liga, l) + ', ' + String(l.pu).toLowerCase()]);
   }
   const rd = p && p.rd;
   if (rd && rd[1]) xs.push([rd[1], 'Duelos ganados seguidos', 'Hoy, ' + rd[0]]);
@@ -681,6 +681,8 @@ function Records({ liga, f, p, D, esYo }) {
   const cz = ((p && p.mu) || []).filter((it) => it && it.tipo === 'caza' && it.pts > 0).sort((a, b) => b.pts - a.pts)[0];
   if (cz) xs.push([num(cz.pts), tuSu(esYo, 'Tu cobro más grande', 'Su cobro más grande'), tuSu(esYo, 'Cazaste a ', 'Cazó a ') + sinB(liga.aka(cz.a))]);
   if (!xs.length) return null;
+  // la fila es de seis: con siete quedaba uno solo abajo. Sale el que casi repite al de su evento más grande
+  if (xs.length > 6) xs.splice(xs.findIndex((x) => /más lejos$/.test(x[1])), 1);
   return (
     <section className="pf-zrd" aria-label="Récords"><div className="pf-an">
       <h2>{tuSu(esYo, 'Tus récords', 'Sus récords')}</h2>

@@ -1,0 +1,31 @@
+/* 👥 Gente, y las piezas que comparte con «A mano» (28/12/2026). Lo demás es de dash_maq.css, que sale solo del artifact y no se toca. */
+#sfm .sf-aj li.dg-uno{grid-template-columns:minmax(0,1fr)}
+#sfm .dg-p{margin:14px 0;line-height:1.4}
+#sfm .dg-bs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#sfm .dg-bs .sf-b{flex:none}
+#sfm .sf-fs li.dg-pp{flex-wrap:wrap}
+#sfm .sf-fs li.dg-pp>div:not(.dg-bs){flex:1 1 170px;min-width:0}
+#sfm .sf-fs li>.dg-bs{flex:0 1 auto;min-width:0}
+#sfm .dg-mano{flex:1 1 100%;margin-top:8px}
+#sfm .fu{font-style:normal;font-weight:800;color:#ffd447}
+#sfm .w .fu{color:#b80d5b}
+#sfm .sf-fs .fu{display:block}
+#sfm .sf-ta+p.d2{margin-top:14px}
+#sfm .dg-tr .sf-br{margin:14px 0}
+#sfm .dg-tr .sf-br small{grid-column:1/-1;font:600 16px/1.35 Archivo;color:#333}
+#sfm .dg-tr p small{font:600 16px/1.35 Archivo;color:#444}
+#sfm .dg-fe{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:6px}
+#sfm .dg-fe .sf-bs,#sfm .dg-fe p{grid-column:1/-1}
+#sfm .dg-fe p{margin-top:12px;line-height:1.4}
+#sfm .dg-ed{display:grid;gap:18px;margin-top:16px}
+#sfm .dg-ed li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+#sfm .dg-ed li>b{font-size:34px;line-height:1}
+#sfm .dg-ed textarea{grid-column:2/-1}
+#sfm .dg-ed label{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-weight:700;min-width:0}
+#sfm .dg-ed select{background:#2b2b35;color:#fff;min-width:0;max-width:100%;flex:1 1 200px}
+#sfm .dg-vis{margin-top:16px}
+#sfm .sf-fs li.dg-area{align-items:flex-start}
+#sfm .dg-otros{display:grid;gap:6px;margin-top:8px;color:#d0d0d8}
+#sfm .dg-otros b{display:inline;font-size:16px;color:#fff}
+#sfm .sf-fs a.sf-b{text-decoration:none}
+@media(max-width:620px){#sfm .dg-ed li{grid-template-columns:34px minmax(0,1fr)}#sfm .dg-ed label,#sfm .dg-ed .dg-bs{grid-column:1/-1}#sfm .dg-bs{justify-content:flex-start}#sfm .sf-fs li>.dg-bs{flex:1 1 100%!important}#sfm .dg-fe{grid-template-columns:1fr}}

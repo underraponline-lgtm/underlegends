@@ -7,12 +7,12 @@
 // «Entrar y anotarme» de un toque es `window.anotarmeA(ev, {aka, cc})` (bot/paginas/cuenta.js): va a pedir el permiso y vuelve a
 // la misma ruta; lo que pasó queda en `window.ANOTAR` y avisa con `lg:anotar`. Si esa función no está, quedan los dos pasos.
 // ⚠️ El CSS de la ventana (`ev-ax-…`) está en eventos.css: quien la use desde otra página tiene que cargarlo (`usarCssAnotar()`).
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PAIS, hora, limpio, quienMira, utc } from '../../liga.js';
 import { usarCss } from '../../css.js';
 import css from './eventos.css?inline';
 import { Bandera, Boton, Cara, Escudo, Hoja } from '../piezas.jsx';
-import { W, aDonde, conEscena, formatoTxt, https, idMsg, nombreSv, tituloDe } from './eventos_util.jsx';
+import { W, aDonde, conEscena, formatoTxt, https, idMsg, nombreSv, tituloDe, useFocoPrincipal } from './eventos_util.jsx';
 
 export const usarCssAnotar = () => usarCss('n-eventos', css);
 
@@ -163,6 +163,8 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
     else setP({ k: 'antes' });
   }, [c && id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const der = useRef(null);
+  useFocoPrincipal(der, c ? p.k : '');
   if (!c) return <Hoja abierta={false} alCerrar={alCerrar} fondo="papel" className="ev-ax" />;
   const titulo = tituloDe(liga, c);
   const url = (p.r && https(p.r.url)) || https(c.link) || (aDonde(liga, c, vivo) || {}).url || '';
@@ -312,7 +314,7 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
           <h2 className="ev-tg">{titulo}</h2>
           <p>{[formatoTxt(c.mod), sv].filter(Boolean).join(', en ')}.</p>
         </div>
-        <div className="ev-ax-r">{cuerpo}</div>
+        <div className="ev-ax-r" ref={der}>{cuerpo}</div>
       </div>
     </Hoja>
   );

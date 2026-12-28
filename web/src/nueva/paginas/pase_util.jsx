@@ -7,8 +7,10 @@
 // prefijo es `pz-`. Sí se importan las piezas sin CSS: `pase.js`, `pase_iconos.jsx` y la lista de paradas de `pase_gira.jsx`.
 // Copiado en chico de `Pase` de web/src/pase.jsx (no está exportado): cómo se arma `cfg`, `libres`, `prem` y `tiene`.
 import { useEffect, useState } from 'react';
-import { num } from '../../liga.js';
+import { DUENO, num } from '../../liga.js';
 import { avance, multAhora, usePase, usePases } from '../../pase.js';
+import { useModsEstado } from '../../mods.js';
+import { NIVEL_PRUEBA_MAX, conNivelDePrueba } from '../../mods_vistas.js';
 import { premioCorto, premioLargo } from '../../pase_iconos.jsx';
 import { RZ } from '../../tienda_rz.js';
 import { RAREZAS } from './tienda_util.jsx';
@@ -35,7 +37,9 @@ export function useMiPase(dc) {
   const pub = usePases();
   const [ahora, setAhora] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => { if (!document.hidden) setAhora(Date.now()); }, 30000); return () => clearInterval(t); }, []);
-  const P = dc && P0 && P0.listo ? P0 : null;
+  // 🧪 Mods, Probar: «El Pase en otro nivel», sólo el dueño. Es una vista: cobrar sigue preguntándole al servidor, que sabe tu nivel de verdad
+  const Mo = useModsEstado(), dePrueba = dc && String(dc.id) === DUENO && Mo.pase ? Math.max(1, Math.min(NIVEL_PRUEBA_MAX, Number(Mo.paseN) || 1)) : 0;
+  const P1 = dc && P0 && P0.listo ? P0 : null, P = P1 && dePrueba ? conNivelDePrueba(P1, dePrueba, !!Mo.paseP, pub && pub.cfg) : P1;
   const miembro = !!(P && P.miembro);
   const cfg = (pub && pub.cfg) || (P ? { premios: P.premios, niveles: P.niveles, temp: P.temp, premium: P.fila_premium } : {});
   const libres = cfg.premios || [];
@@ -44,7 +48,7 @@ export function useMiPase(dc) {
   const tiene = !!(P && P.premium && (P.premium.hasta == null || ahora < P.premium.hasta));
   const estado = !dc ? 'sin' : P0 === undefined ? 'carga' : P0 && P0.sinSesion ? 'vencida' : !P0 ? 'mal' : !P0.listo ? 'espera' : !miembro ? 'afuera' : 'ok';
   return { P0, P, pub, cfg, miembro, nivel: miembro ? P.nivel : 0, N, libres, prem, tiene, a: miembro ? avance(P) : null,
-    doble: miembro ? multAhora(P, ahora).doble : null, temp: (P && P.temp) || cfg.temp || '', estado, ahora };
+    doble: miembro ? multAhora(P, ahora).doble : null, temp: (P && P.temp) || cfg.temp || '', estado, ahora, dePrueba, pruebaPrem: !!Mo.paseP };
 }
 
 /** «3 h», «2 d 4 h», «12 min» */

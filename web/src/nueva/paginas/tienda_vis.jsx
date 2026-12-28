@@ -11,8 +11,13 @@ export const Html = ({ c, h }) => <span className={c} dangerouslySetInnerHTML={{
 /** `armarX()` más tu puesto y tus vecinos de verdad: los moldes traen de muestra «#228 · Temporada» y «MC 225, 2.703» */
 export function armarReal(liga, dc, k, p, piezas) {
   const X = armarX(liga, dc, k, p, piezas);
-  const T = liga.d.tabla || [], i = T.findIndex((f) => f.k === k);
+  // sólo quien tiene puesto: la tabla trae al final a quien todavía no, y la muestra decía «#null»
+  const T = (liga.d.tabla || []).filter((f) => f.pos), i = T.findIndex((f) => f.k === k);
   X.k = k;
+  // la muestra de quien todavía no tiene tarjeta la escribe `tienda_vista.js`, que es de la página de hoy y dice «TU CARTA»
+  const suya = (u) => String(u).split('TU%20CARTA').join('TU%20TARJETA');
+  X.carta = suya(X.carta); X.cartaIni = suya(X.cartaIni);
+  Object.keys(X.cartas).forEach((c) => { X.cartas[c] = suya(X.cartas[c]); });
   X.pos = i >= 0 ? T[i].pos : 0;
   X.vec = [-1, 0, 1, 2].map((d) => (i >= 0 ? T[i + d] : T[T.length - 4 + d + 1]) || null);
   return X;

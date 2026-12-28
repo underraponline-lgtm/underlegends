@@ -216,7 +216,7 @@
 .so-fi{margin:0 0 12px}
 .so-mt h1{white-space:nowrap;font-size:clamp(38px,3.6vw,56px)}
 @media(min-width:1181px){.so-fi{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1.15fr)}}
-@media(min-width:1181px){.so-fi select{width:100%;max-width:none}.so-fi>button:last-child{grid-column:1/-1;justify-self:start}}
+@media(min-width:1181px){.so-fi select{width:100%;max-width:none}}
 .so-cs>i{font-style:normal;display:grid;justify-items:center;gap:5px;width:74px}
 .so-cs>i em{font-style:normal;font-size:16px;line-height:1.1;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
 .so-cs>i:has(+i){margin-right:4px}
@@ -781,3 +781,5 @@
 @media(max-width:740px){.so-fx:not([hidden]){display:grid}}
 @keyframes so-sub{from{translate:0 100%}}
 @media(prefers-reduced-motion:reduce){.so-fx{animation:none}}
+@media(min-width:741px){.so-fi{display:grid;grid-template-columns:auto auto repeat(2,minmax(0,1fr))}.so-fi select{width:100%;max-width:none}.so-fi>button:last-child{grid-column:1/-1}}
+@media(max-width:740px){.so-vi a,.so-vi a:first-child{flex:1 0 auto;justify-content:center;padding-inline:5px}}

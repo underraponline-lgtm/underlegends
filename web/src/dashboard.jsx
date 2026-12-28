@@ -35,7 +35,7 @@ import { useNumero } from './anima.js';
 import { textoRol } from './roles.js';
 
 // 📸 la dirección de una foto de tarjeta, para el CSS: sólo del bucket de la Liga (las caras y las que esperan revisión)
-const urlFoto = (u) => (/^https:\/\/pub-[a-z0-9]+\.r2\.dev\/(fotos\/[a-z0-9-]+\/[\p{L}\p{N}_]+@[a-z]+|pendientes\/[a-f0-9]{24})\.(webp|jpg|png)$/u.test(String(u || ''))
+export const urlFoto = (u) => (/^https:\/\/pub-[a-z0-9]+\.r2\.dev\/(fotos\/[a-z0-9-]+\/[\p{L}\p{N}_]+@[a-z]+|pendientes\/[a-f0-9]{24})\.(webp|jpg|png)$/u.test(String(u || ''))
   ? 'url("' + u + '")' : '');
 // 🔒 su CSS viene con este pedazo y no con el paquete de todos (ver dashboard.css)
 import ESTILO from './dashboard.css?inline';
@@ -52,7 +52,7 @@ const FACTORES = [0.5, 1, 1.5, 2, 3, 5];
 const DURACIONES = [['1 hora', 1], ['6 horas', 6], ['1 día', 24], ['3 días', 72], ['1 semana', 168]];
 // 🗄️ la Lista vive en datos/ desde el 12/11/2026 (el Sheet quedó congelado, sheet/espejo_t1.py): se mira en el repo,
 // una fila por línea. ✅ Decidir es «Para decidir», acá mismo. Las corridas del ciclo, en GitHub
-const ATAJOS = [
+export const ATAJOS = [
   ['El mapa en vivo', '/mapa'],
   ['La Lista de Raperos', 'https://github.com/underraponline-lgtm/underlegends/blob/main/datos/t1_lista.json'],
   ['Las corridas del ciclo', 'https://github.com/underraponline-lgtm/underlegends/actions'],
@@ -104,7 +104,7 @@ function Flecha({ d, largo }) {
 // recuerda algunos están simulados»): una fila por tipo con las personas distintas, cuántas veces y la flecha contra la
 // semana anterior, de la que más gente tuvo a la que menos. Los tipos son `HACEN` de bot/avisos.js: si se suma uno allá,
 // va acá. Sólo lo de verdad: los comentarios simulados viven en el muro y nunca se guardan como de alguien
-const TIPOS_HACEN = [
+export const TIPOS_HACEN = [
   ['aplaudieron', 'Aplaudieron', 'aplausos'], ['comentaron', 'Comentaron', 'comentarios'],
   ['votaron', 'Votaron en encuestas', 'votos'], ['pronosticaron', 'Dijeron quién gana', 'pronósticos'],
   ['apostaron', 'Apostaron', 'apuestas'], ['siguieron', 'Siguieron a alguien', 'seguidos'],
@@ -134,12 +134,12 @@ const ACCION_NOMBRE = {
   'btn:ntf': 'Elegir sus avisos', 'btn:cfg': 'Configurar avisos del servidor', 'btn:eq': 'Equipar', 'btn:cw': 'Su crew', 'btn:apo': 'Su apodo',
   'btn:su': '/setup del socio', 'btn:ar': 'El anti-raid', 'btn:baja': 'Borrar sus datos',
 };
-const nombreAccion = (q) => ACCION_NOMBRE[q] || (q.startsWith('cmd:') ? '/' + q.slice(4) : q);
+export const nombreAccion = (q) => ACCION_NOMBRE[q] || (q.startsWith('cmd:') ? '/' + q.slice(4) : q);
 // 👣 lo que camino.jsx necesita de acá para nombrar cada paso
-const AYUDA_CAMINO = { nombreAccion, nombreSecc: (s) => NOMBRE_SECC_C[s] || nombreSecc(s), corto: (d) => corto(d) };
-const DROP_TIPO = { pase: 'Del Pase', star: 'Star Drops', cofre: 'Cofres', nido: 'Nidos', pdia: 'El Drop del día', dia: 'La barra del día',
+export const AYUDA_CAMINO = { nombreAccion, nombreSecc: (s) => NOMBRE_SECC_C[s] || nombreSecc(s), corto: (d) => corto(d) };
+export const DROP_TIPO = { pase: 'Del Pase', star: 'Star Drops', cofre: 'Cofres', nido: 'Nidos', pdia: 'El Drop del día', dia: 'La barra del día',
   ref: 'Invita y gana', refj: 'Invita y gana', nuevo: 'Misiones de nuevos', nota: 'La nota', mira: 'Mirar en vivo', de: 'De regalo' };
-const RAREZA_DROP = ['Maqueta', 'Mixtape', 'Vinilo', 'Disco de Oro', 'Micrófono de Oro'];
+export const RAREZA_DROP = ['Maqueta', 'Mixtape', 'Vinilo', 'Disco de Oro', 'Micrófono de Oro'];
 function ListaAcciones({ t, xs }) {
   if (!xs.length) return <div className="qh-col"><h4 className="nc-t">{t}</h4><p className="pronto-p">Nada en 7 días.</p></div>;
   const tope = Math.max(1, ...xs.map((x) => x.p));
@@ -224,11 +224,11 @@ function HacenPor({ w, ant }) {
 // repo: los verificados (`verificados_desde.json`, Miembro de DRA) y quién jugó en la T1 (los que debutaron cada semana).
 // Cada cuadro dice desde cuándo se cuenta y cuántos se sumaron en 7 días
 let verifP = null;
-const pedirVerif = () => (verifP = verifP || Promise.all(['verificados_desde.json', 'verificados.json'].map((f) => fetch(RAW + f, { cache: 'no-store' })
+export const pedirVerif = () => (verifP = verifP || Promise.all(['verificados_desde.json', 'verificados.json'].map((f) => fetch(RAW + f, { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null)).catch(() => null))).then(([desde, hoy]) => (desde ? Object.assign({}, desde, { hoy }) : null)));
 // 🙈 Dlx no cuenta (23/11/2026: «I don't want my account to be counted in this or the bots»). Los bots con el rol Miembro
 // los saca bot/verificados.py desde la próxima vuelta del ciclo; acá, por las dudas, también los dos de la Liga
-const NO_CUENTAN = new Set(['739338101603696681', '1550026808404217926', '996162009412423782']);
+export const NO_CUENTAN = new Set(['739338101603696681', '1550026808404217926', '996162009412423782']);
 function HastaHoy({ h, S }) {
   const [v, setV] = useState(null);
   useEffect(() => { let vivo = true; pedirVerif().then((x) => { if (vivo) setV(x || false); }); return () => { vivo = false; }; }, []);
@@ -279,17 +279,17 @@ const SECC_AQUI = { inicio: 'el Inicio', perfil: 'un perfil', servidor: 'un serv
   cuenta: 'Tu cuenta', ajustes: 'Ajustes', cambios: 'Lo nuevo', llave: 'una llave', crew: 'una crew', crews: 'Crews', pais: 'un país',
   salon: 'el Salón', competencias: 'Competencias', inventario: 'el Inventario', invitar: 'Invita y gana', mods: 'Mods', dashboard: 'el Dashboard',
   socio: 'el panel del socio', misiones: 'Misiones', global: 'el Ranking Global' };
-const enSecc = (s) => SECC_AQUI[s] || s || '—';
-const hh = (h) => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
-const quienTxt = (x) => limpio(x.n || x.dn || '') || 'Cuenta sin nombre';
+export const enSecc = (s) => SECC_AQUI[s] || s || '—';
+export const hh = (h) => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM');
+export const quienTxt = (x) => limpio(x.n || x.dn || '') || 'Cuenta sin nombre';
 // ⏱️ ¿SE QUEDAN? (23/11/2026, Dlx: «dar más estadísticas si es que los usuarios se quedan enganchados, cuánto tiempo en la
 // página se quedan usualmente»). De `_enganche()` en bot/avisos.js, 7 días: el tiempo típico de una visita (la mediana: el
 // promedio lo tiran para arriba las pestañas que quedan abiertas), cuántos se van en menos de un minuto, cuántas secciones
 // abren, si vuelven, y con cuenta cuántos días entra cada uno y quién pasó más tiempo. Sin datos todavía, no se dibuja
-const durTxt = (ms) => (ms == null ? '—' : ms < 60000 ? 'menos de 1 min' : ms < 3600000 ? Math.round(ms / 60000) + ' min'
+export const durTxt = (ms) => (ms == null ? '—' : ms < 60000 ? 'menos de 1 min' : ms < 3600000 ? Math.round(ms / 60000) + ' min'
   : Math.floor(ms / 3600000) + ' h ' + Math.round((ms % 3600000) / 60000) + ' min');
-const GRUPO_TXT = { '<1': 'menos de 1 min', '1-5': '1 a 5 min', '5-15': '5 a 15 min', '15-30': '15 a 30 min', '30-60': '30 min a 1 h', '60+': 'más de 1 h' };
-const VUELVE_TXT = [['1', 'vinieron ayer'], ['2-7', 'hace 2 a 7 días'], ['8-30', 'hace 8 a 30 días'], ['30+', 'hace más de un mes'], ['nuevo', 'la primera vez']];
+export const GRUPO_TXT = { '<1': 'menos de 1 min', '1-5': '1 a 5 min', '5-15': '5 a 15 min', '15-30': '15 a 30 min', '30-60': '30 min a 1 h', '60+': 'más de 1 h' };
+export const VUELVE_TXT = [['1', 'vinieron ayer'], ['2-7', 'hace 2 a 7 días'], ['8-30', 'hace 8 a 30 días'], ['30+', 'hace más de un mes'], ['nuevo', 'la primera vez']];
 function SeQuedan({ e, liga }) {
   if (!e || !e.pestanas) return null;
   const vTot = Object.values(e.vuelven || {}).reduce((s, n) => s + n, 0);
@@ -555,7 +555,7 @@ function Dias({ dias }) {
   );
 }
 
-const hace = (t) => {
+export const hace = (t) => {
   if (!t) return '—';
   const m = Math.round((Date.now() - (typeof t === 'number' ? t : Date.parse(t))) / 60000);
   return m < 1 ? 'recién' : m < 60 ? 'hace ' + m + ' min' : m < 48 * 60 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' días';
@@ -595,10 +595,10 @@ function Sistema({ s, sesiones }) {
 // Esa tarde una corrida estuvo 15 minutos «en cola» en GitHub sin que nada lo dijera, y GitHub la canceló. Las cuatro
 // últimas las trae la puerta (`corridasCiclo()` en bot/avisos.js, con el token del Worker); correrlo es el mismo
 // `workflow_dispatch` que larga el cron cada media hora, como mucho una vez cada 10 minutos (`cicloAMano()`).
-const ESTADO_CORRIDA = { queued: '⏳ en cola', waiting: '⏳ esperando', pending: '⏳ en cola', requested: '⏳ pedida', in_progress: '▶️ corriendo' };
+export const ESTADO_CORRIDA = { queued: '⏳ en cola', waiting: '⏳ esperando', pending: '⏳ en cola', requested: '⏳ pedida', in_progress: '▶️ corriendo' };
 // ⚠️ las otras conclusiones de GitHub también (18/11/2026): el 11/11 una `startup_failure` salió en inglés crudo y como
 // «terminó» en Salud. Cada una con su emoji y un espacio delante: cuatro lugares le cortan la primera palabra
-const FIN_CORRIDA = { success: '✅ terminó bien', failure: '⚠️ falló', cancelled: '⛔ cancelada', timed_out: '⚠️ se pasó de tiempo', skipped: 'salteada',
+export const FIN_CORRIDA = { success: '✅ terminó bien', failure: '⚠️ falló', cancelled: '⛔ cancelada', timed_out: '⚠️ se pasó de tiempo', skipped: 'salteada',
   startup_failure: '⚠️ no arrancó', action_required: '⚠️ pide aprobación', neutral: '✅ terminó', stale: '⚠️ quedó vieja' };
 function Corridas({ corridas, s, github }) {
   const [msg, setMsg] = useState('');
@@ -649,7 +649,7 @@ function Corridas({ corridas, s, github }) {
 // que el mapa en vivo ya lee de GitHub: no cuesta nada nuevo. ⚠️ El día de Cloudflare es UTC: se renueva a las 8 PM ET
 // (7 PM en invierno), y lo medido antes de esa hora es del día anterior.
 const RAW = 'https://raw.githubusercontent.com/underraponline-lgtm/underlegends/main/datos/';
-const TOPES = [
+export const TOPES = [
   ['kv', 'write', 'KV · escrituras', 1000],
   ['kv', 'read', 'KV · lecturas', 100000],
   ['objeto', 'leidas', 'El objeto · filas leídas', 5000000],
@@ -661,7 +661,7 @@ const corta = (n) => (n >= 1e6 ? String(Math.round(n / 1e5) / 10).replace('.', '
 let estadosP = null;
 const estados = () => (estadosP = estadosP || Promise.all(['estado_dibujar.json', 'estado_escuchar.json'].map((f) =>
   fetch(RAW + f, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null))));
-function useCuotas(activo) {
+export function useCuotas(activo) {
   const [q, setQ] = useState(null);
   useEffect(() => {
     if (!activo) return undefined;
@@ -682,13 +682,13 @@ function useCuotas(activo) {
 // del 12/10, 19/10, 26/10 y 02/11. La del 21/09 no cuenta: fue la del arranque, con todos nuevos. ⚠️ Una semana se
 // sabe recién 21 días después de su lunes (7 de debut + 14), por eso «completa». ⚠️ LA META NO SE CAMBIA DESPUÉS DE
 // MIRAR: es lo que la hace una meta
-const META_LOBBY = {
+export const META_LOBBY = {
   puntos: 10, escrita: '2026-10-13',
   antes: ['2026-09-28', '2026-10-05'], despues: ['2026-10-12', '2026-10-19', '2026-10-26', '2026-11-02'],
   // lo que puede torcer el número, anotado antes (el research: «una semana rara, un feriado o un servidor nuevo»)
   ojo: ['FVS entró a la Liga el 12/10: gente nueva de otro servidor justo en la primera semana con el lobby'],
 };
-function useRetencion(activo) {
+export function useRetencion(activo) {
   const [r, setR] = useState(null);
   useEffect(() => {
     if (!activo) return undefined;
@@ -706,7 +706,7 @@ function useRetencion(activo) {
 // `MetaLobby`, del ciclo. Cuatro reglas para no engañarse con pocos datos: cada porcentaje con su cantidad de personas;
 // con menos de 30, el rango en que puede estar de verdad (Wilson, 95 %); la semana que todavía no cerró dice «abierta» y
 // no suma; y el número grande junta las últimas 4 cerradas, porque una sola semana tiene muy poca gente
-function wilson(k, n) {
+export function wilson(k, n) {
   if (!n) return [0, 0];
   const z = 1.96, p = k / n, d = 1 + (z * z) / n;
   const c = (p + (z * z) / (2 * n)) / d, m = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
@@ -717,7 +717,7 @@ function wilson(k, n) {
 // (multiplicadores, campana, sorteo, promos), por el lunes de su semana en hora del este
 let cambiosP = null;
 const pedirCambios = () => (cambiosP = cambiosP || fetch('/cambios.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
-function useCambios(activo) {
+export function useCambios(activo) {
   const [c, setC] = useState(null);
   useEffect(() => { if (activo) pedirCambios().then((x) => setC((x && x.cambios) || [])); }, [activo]);
   return c;
@@ -726,7 +726,7 @@ const lunesDe = (dia) => { const d = new Date(String(dia).slice(0, 10) + 'T12:00
 const MARCA_AJ = { multiplicadores: 'multiplicador a mano', campana_pausada: 'campana', aviso_anotado: '15 minutos antes', turno_boton: 'avísame cuando me toque', ulaya_ia: 'la IA de ULAYA', invitar_oyentes: 'la invitación a quien escucha', pase_sorteo: 'sorteo', promos_mano: 'promos', aviso_web: 'aviso en la web' };
 // ⚠️ LAS VERSIONES VAN CONTADAS, NO UNA POR UNA: hay semanas con 30 a 100, y una lista así no se lee. Los títulos
 // quedan al pasar el mouse; los ajustes a mano, que son pocos, van con su nombre
-function marcasPorSemana(cambios, hist) {
+export function marcasPorSemana(cambios, hist) {
   const v = {}, a = {}, m = {};
   for (const c of cambios || []) if (c.dia && c.version) { const k = lunesDe(c.dia); (v[k] = v[k] || []).push(c.version + ' ' + (c.titulo || '')); }
   // 📅 el día del ajuste en hora del este, como las cohortes (18/11/2026): con `toISOString()` era el día UTC, y lo
@@ -928,7 +928,7 @@ function PrimerizosLista({ P, vuelve, liga, alVuelve }) {
 // 💰 LOS PUNTOS DE TIENDA (25/10/2026, el research: «la economía mínima»). Qué entra y qué sale cada día y de dónde, quién
 // tiene cuánto y lo raro de 24 h, del objeto (`economiaDueno()` de bot/avisos.js). El origen es el principio del id de
 // cada movimiento: lo que no está en la lista se muestra tal cual
-const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha', sueldo: 'sueldo del staff', extra: 'extra del mes del staff',
+export const ORIGEN_PDT = { ap: 'apuestas', precio: 'Ponle precio', semana: 'premio de la semana', rdia: 'racha diaria', rhito: 'hitos de racha', sueldo: 'sueldo del staff', extra: 'extra del mes del staff',
   bien: 'bienvenida', crew: 'crear una crew', 'crew-nombre': 'nombre de crew', 'crew-logo': 'logo de crew', tag: 'tag propio', 'tag-dev': 'devolución de un tag', redes: 'seguir las redes', mw: 'Most Wanted', div: 'divisiones',
   mis: 'misiones', caza: 'cazas', mes: 'MES AWARDS', comp: 'Competencias', promo: 'promos', salon: 'Salón',
   // los que salían con su código (12/11/2026, mirándolo con Dlx): «deb», «promox», «pase»
@@ -1027,7 +1027,7 @@ function MetaLobby({ r }) {
 let semanasP = null;
 const pedirSemanas = () => (semanasP = semanasP || fetch(RAW + 'semanas.json', { cache: 'no-store' })
   .then((r) => (r.ok ? r.json() : null)).catch(() => null));
-function useSemanas(activo) {
+export function useSemanas(activo) {
   const [s, setS] = useState(null);
   useEffect(() => {
     if (!activo) return undefined;
@@ -1038,17 +1038,17 @@ function useSemanas(activo) {
   return s;
 }
 const MES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-const masDias = (dia, n) => new Date(Date.parse(dia + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+export const masDias = (dia, n) => new Date(Date.parse(dia + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 // «12–18 oct», «28 sep–4 oct»
-const rangoSem = (lunes) => {
+export const rangoSem = (lunes) => {
   const a = new Date(lunes + 'T12:00:00Z'), b = new Date(a.getTime() + 6 * 864e5);
   return a.getUTCDate() + (a.getUTCMonth() === b.getUTCMonth() ? '' : ' ' + MES_C[a.getUTCMonth()]) + '–' + b.getUTCDate() + ' ' + MES_C[b.getUTCMonth()];
 };
 // el día de hoy en hora del este: las semanas de la Liga van de lunes a domingo en esa hora
-const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+export const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 // los números de la semana `i`; con `k`, sólo sus primeros `k` días (para comparar «a igual día»)
-function medirSemana(ss, i, k) {
+export function medirSemana(ss, i, k) {
   const w = ss[i];
   if (!w) return null;
   if (!k) {
@@ -1068,7 +1068,7 @@ function medirSemana(ss, i, k) {
 }
 
 // quién sumó, subió y bajó en la semana `i`: la foto del ranking al empezarla contra la del lunes siguiente (o la de ahora)
-function movimientos(S, i) {
+export function movimientos(S, i) {
   const ss = S.semanas, w = ss[i];
   const ini = (S.fotos || {})[w.lunes] || {};
   const sig = ss[i + 1];
@@ -1662,7 +1662,7 @@ function Tiers({ T, aj, hacer, ocup, msg, liga }) {
 // lo que está cerca del techo, para el panel del Inicio
 // ⚠️ sólo con una medición de HOY en UTC, la regla de `deAyer` de Cuotas (18/11/2026): el cupo se renueva a medianoche
 // UTC y las cuotas se piden una vez por visita, así que «casi llenas hoy» seguía saliendo toda la noche ya renovado
-const cuotasEnRojo = (q) => (q && String(q.cuando || '').slice(0, 10) === new Date().toISOString().slice(0, 10)
+export const cuotasEnRojo = (q) => (q && String(q.cuando || '').slice(0, 10) === new Date().toISOString().slice(0, 10)
   ? TOPES.filter(([g, k, , tope]) => ((q[g] || {})[k] || 0) >= 0.9 * tope) : []);
 function Cuotas({ q }) {
   if (q === null) return <p className="pronto-p">Midiendo…</p>;
@@ -1731,7 +1731,7 @@ function EnVivo({ vivo, liga, aj, chat }) {
 // ── 🎟️ el Pase de rapero, en números (`paseResumen()` en bot/avisos.js: nunca quién) ───────────────────────────────
 // ── 🧭 EL TUTORIAL (Dlx, 12/10/2026, «E. Dale»): cuántos navegadores nuevos lo vieron y cuántos lo terminaron. Cada cosa
 // cuenta una vez por navegador (web/src/primera.js) y acá llega sumada, nunca de quién (`tutorialResumen()`)
-const PASOS_TUTO = ['la bienvenida', 'Eventos', 'Ranking', 'Tarjetas', 'Pase'];
+export const PASOS_TUTO = ['la bienvenida', 'Eventos', 'Ranking', 'Tarjetas', 'Pase'];
 function TutorialNumeros({ t }) {
   const v = (k) => ((t && t.n) || {})[k] || 0;
   const pct = (a, b) => (b ? Math.round((100 * a) / b) + ' %' : '—');
@@ -1766,9 +1766,9 @@ const NOMBRE_SECC = { comunidad: 'Comunidad', rival: 'Busca rival', tag: 'Tu TAG
   'p-eventos': 'Puerta · Eventos', 'p-ranking': 'Puerta · Ranking', 'p-mw': 'Puerta · Se busca', 'p-tarjetas': 'Puerta · Tarjetas',
   'p-pase': 'Puerta · Pase', 'p-tienda': 'Puerta · Tienda' };
 // la página de cada servidor llega como «sv-URBF»: con la sigla que se lee (URB, LCW, CYH), no el código (12/11/2026)
-const nombreSecc = (k) => NOMBRE_SECC[k] || (/^sv-/i.test(k) ? 'Servidor ' + siglaDe(k.slice(3).toUpperCase()) : k);
+export const nombreSecc = (k) => NOMBRE_SECC[k] || (/^sv-/i.test(k) ? 'Servidor ' + siglaDe(k.slice(3).toUpperCase()) : k);
 // 👥 LOS NÚMEROS DE LAS CREWS (19/10/2026, `crewNumeros()` de bot/crews.js): esta semana contra la anterior, y hoy
-const CREW_NUM = [['creada', 'Crews armadas'], ['entro', 'Entraron a una crew'], ['link', '… con un link'],
+export const CREW_NUM = [['creada', 'Crews armadas'], ['entro', 'Entraron a una crew'], ['link', '… con un link'],
   ['invito', 'Invitaciones mandadas'], ['se_cambio', 'Se cambiaron de crew'], ['link_nuevo', 'Links armados'],
   ['salio', 'Salieron'], ['cerrada', 'Crews cerradas o borradas'], ['quedo', 'Pasaron su primera semana'],
   ['verifico', 'Se verificaron (estaban sin verificar)'], ['salio_sin_verificar', 'Salieron por no verificarse'], ['portada', 'Cambiaron su portada'],
@@ -1812,7 +1812,7 @@ function SeccionesNumeros({ s, toques }) {
 }
 
 // 👆 QUÉ SE TOCA EN TODA LA PÁGINA (16/10/2026, `clics()` en bot/avisos.js): cada botón o link, por sección
-const NOMBRE_SECC_C = Object.assign({}, NOMBRE_SECC, { otra: 'Otra', dashboard: 'Dashboard', ajustes: 'Ajustes',
+export const NOMBRE_SECC_C = Object.assign({}, NOMBRE_SECC, { otra: 'Otra', dashboard: 'Dashboard', ajustes: 'Ajustes',
   misiones: 'Misiones', ligas: 'Ligas' });
 function ClicsNumeros({ c }) {
   const filas = Object.entries((c && c.n) || {}).map(([k, v]) => [k, v[0] || 0, v[1] || 0]).filter((f) => f[1] || f[2]);
@@ -2590,15 +2590,15 @@ function useHacer(onAj, getAj) {
   return { hacer, msg, ocup, aviso, deshacer, cerrarAviso: () => setAviso(null) };
 }
 // lo que había antes, tal como se puede volver a poner: un aviso que ya venció no se republica (el servidor lo rechaza)
-const volverA = (cual, v) => (cual === 'aviso_web' && v && Date.parse(v.hasta) <= Date.now() ? null : v);
+export const volverA = (cual, v) => (cual === 'aviso_web' && v && Date.parse(v.hasta) <= Date.now() ? null : v);
 
 // 🔔 lo que pide atención: lo mismo que marca el panel del Inicio, y la última corrida del ciclo si salió mal
 // 🔴 LO QUE AVISÓ EL CANAL DE LOGS (Dlx, 17/10/2026: «en el canal de registros aparecen cosas que están malas, en 🔴…
 // ¿o aparecer en el dashboard quizás?»): los 🔴 y ⚠️ de los últimos días, del Worker (`/avisos/dueno-logs`). «Ya lo vi»
 // los esconde en este navegador; un aviso que vuelve al día siguiente es otro mensaje y aparece de nuevo
-const LOGS_VISTO = 'lg:db-logs';
-function logsVistos() { try { return JSON.parse(localStorage.getItem(LOGS_VISTO) || '[]') || []; } catch (e) { return []; } }
-function useLogs(activo) {
+export const LOGS_VISTO = 'lg:db-logs';
+export function logsVistos() { try { return JSON.parse(localStorage.getItem(LOGS_VISTO) || '[]') || []; } catch (e) { return []; } }
+export function useLogs(activo) {
   const [l, setL] = useState(null);
   useEffect(() => {
     if (!activo) return undefined;
@@ -2639,13 +2639,13 @@ function Logs({ l }) {
 // ── 🙋 LOS PEDIDOS DE LA GENTE (17/10/2026): perdí mi cuenta, ese no soy yo, mi país, un video que no es mío. Con lo que
 // el bot vio de la cuenta que pide; «Sí» lo aprueba —el de cuenta y el de país los aplica el ciclo; los otros dos los
 // resolvés vos y quedan hechos— y «No» lo cierra. Lo pueden contestar vos y los Moderadores
-const PED_TIPO = { cuenta: 'Perdí mi cuenta de Discord', identidad: 'Ese no soy yo / mi nombre está mal', pais: 'Mi país está mal', video: 'Un video que no es mío',
+export const PED_TIPO = { cuenta: 'Perdí mi cuenta de Discord', identidad: 'Ese no soy yo / mi nombre está mal', pais: 'Mi país está mal', video: 'Un video que no es mío',
   hackeo: 'Me hackearon la cuenta', premio: 'No me llegó un premio', puntos: 'Mis puntos o mi puesto', carta: 'Mi carta está mal', falla: 'Algo no funciona', otro: 'Otra cosa', colabora: 'Quiere colaborar', cancion: 'Su tema para la radio' };
-const PED_VIA = { cor: 'Correo', wsp: 'WhatsApp', ig: 'Instagram', tk: 'TikTok', dc: 'Discord', otr: 'Otra' };
+export const PED_VIA = { cor: 'Correo', wsp: 'WhatsApp', ig: 'Instagram', tk: 'TikTok', dc: 'Discord', otr: 'Otra' };
 const PED_EST = { '': 'esperando', si: '✅ aprobado · lo aplica el ciclo', hecho: '✅ hecho', no: '⛔ no', no_pude: '⚠️ no se pudo aplicar' };
 // lo que hace el «Sí» de cada uno: el de cuenta y el de país los aplica el ciclo; el video se saca solo; el de identidad
 // lo arreglás vos, así que el botón es para cuando ya está hecho
-const PED_SI = { cuenta: 'Sí, es su cuenta', hackeo: 'Sí, es su cuenta', pais: 'Sí, cambiarlo', video: 'Sí, sacar el video', identidad: 'Ya lo arreglé',
+export const PED_SI = { cuenta: 'Sí, es su cuenta', hackeo: 'Sí, es su cuenta', pais: 'Sí, cambiarlo', video: 'Sí, sacar el video', identidad: 'Ya lo arreglé',
   premio: 'Ya lo arreglé', puntos: 'Ya lo arreglé', carta: 'Ya lo arreglé', falla: 'Ya lo arreglé', otro: 'Ya lo arreglé', colabora: 'Ya le contesté', cancion: 'Ya suena' };
 // 🔎 la cuenta VIEJA (la que hoy tiene ese perfil en la Lista), que averigua el ciclo: si sigue en DRA, ojo
 function Vieja({ v }) {
@@ -2730,7 +2730,7 @@ function deLigas(c) {
 
 // 🔔 LO QUE PIDE ATENCIÓN y no es una cola (las colas son los cuadrados de «Para decidir»): `[ícono, título, detalle,
 // área, ancla]`, y el botón «Ir» lleva a donde se arregla (antes decía «Abajo, en…» o «Mira Sistema.» sin link)
-function atencion(d, liga, q, logs, ctlLigas) {
+export function atencion(d, liga, q, logs, ctlLigas) {
   const aj = d.ajustes || {};
   const ult = (d.corridas || [])[0];
   return [
@@ -2871,7 +2871,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
 
 // ── 🕓 LOS ÚLTIMOS CAMBIOS, CON «DESHACER» (13/10/2026): lo anota el objeto en cada ajuste (`ajuste()` en avisos.js), con
 // lo que había antes. «Deshacer» sólo en el último cambio de cada ajuste: deshacer uno más viejo pisaría los de después
-const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', turno_boton: 'El botón «Avísame cuando me toque»', ulaya_ia: 'La IA de ULAYA', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
+export const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', turno_boton: 'El botón «Avísame cuando me toque»', ulaya_ia: 'La IA de ULAYA', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
   en_vivo: 'El bot en vivo', en_vivo_nivel: 'Cuánto habla el bot en vivo', ritmo: 'El ritmo del bot en vivo', silencio: 'El horario de silencio',
   jurado: 'ULAYA opina en vivo', invitar_oyentes: 'La invitación a quien escucha',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',
@@ -2907,7 +2907,7 @@ function Historial({ hist, hacer, ocup }) {
 // Host) los arma el ciclo desde Discord; acá se ponen los de Dlx y se corrige cualquiera. Owner es sólo Dlx ──
 const ROLES_MANO = [['admin', 'Admin'], ['moderador', 'Moderador de la página'], ['asistente', 'Asistente'], ['socio', 'Socio'],
   ['staff', 'Staff'], ['organizador', 'Organizador'], ['jurado', 'Jurado'], ['host', 'Host'], ['competidor', 'Competidor']];
-const nombreRol = (r) => ((ROLES_MANO.find((x) => x[0] === r) || [r, r === 'owner' ? 'Owner' : r])[1]);
+export const nombreRol = (r) => ((ROLES_MANO.find((x) => x[0] === r) || [r, r === 'owner' ? 'Owner' : r])[1]);
 const normN = (s) => String(s || '').normalize('NFKD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 
 async function ponerRol(cuerpo) {
@@ -3351,12 +3351,12 @@ function QuienTieneRol({ roles, P, alElegir }) {
 // dijo la gente, las que llegaron tarde y los comentarios (privados: sólo los ve esta pantalla). Se pide al tocar «Ver»,
 // no al abrir el Dashboard: así no suma filas del objeto a cada carga
 const pctJ = (a, b) => (b ? Math.round((100 * a) / b) + ' %' : '—');
-const ESTADO_J = { pub: 'esperando el resultado', cerrada: 'cerrada', sin_res: 'sin resultado en la llave', tarde: 'llegó tarde', apagado: 'apagado ahí',
+export const ESTADO_J = { pub: 'esperando el resultado', cerrada: 'cerrada', sin_res: 'sin resultado en la llave', tarde: 'llegó tarde', apagado: 'apagado ahí',
   vencida: 'no llegó a salir', borrada: 'borraron el mensaje', pre: 'por salir', anulada: 'volvió el rap', enviando: 'saliendo' };
-const MARCA_J = { propia: 'compite en esa batalla', org: 'organiza el evento', despues: 'después del resultado' };
+export const MARCA_J = { propia: 'compite en esa batalla', org: 'organiza el evento', despues: 'después del resultado' };
 // 🧠 ULAYA APRENDE (13/12/2026): cada señal en palabras. ⚠️ Las mismas que `PALABRAS` de bot/ulaya_aprende.py (su --auto
 // lo comprueba): el DM a Dlx y esta pantalla tienen que decir lo mismo
-const ULAYA_SENAL = {
+export const ULAYA_SENAL = {
   reac: 'cuánta gente reacciona',
   reac_host: 'lo que reacciona el host',
   reac_rival: 'lo que reacciona el rival',
@@ -3594,7 +3594,7 @@ function VideosRevisar({ vs }) {
 // ciclo en su próxima corrida (`bot/reportes.py --corregir`) y a quien reportó le llega a su campana. «Listo» y «Era una
 // prueba» lo sacan de la lista. Lo que se ve de cada llave sale de `/api/llaves`, como las llaves viejas de la página ──
 let LLAVES = null;
-const pedirLlaves = () => {
+export const pedirLlaves = () => {
   if (!LLAVES) {
     LLAVES = fetch('/api/llaves', { headers: { accept: 'application/json' } })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -3603,19 +3603,19 @@ const pedirLlaves = () => {
   }
   return LLAVES;
 };
-const ESTADO_REP = {
+export const ESTADO_REP = {
   corregir: ['⏳ en la próxima corrida', ''], aplicado: ['✅ corregido', 'ok'], no_pude: ['⚠️ no se pudo', 'ojo'],
   listo: ['listo', ''], prueba: ['era una prueba', ''],
 };
 // 🛡️ (16/11/2026) `staff`: lo corrigió el staff del servidor en su panel; `sugerencia`: lo propuso un asistente (`socioLlave()`)
 // 👀 `organizador` (01/12/2026): «Algo está mal» de «¿Lo leí bien?», lo manda quien publicó la llave desde Discord
-const QUE_REP = { ganador: 'el ganador', gente: 'falta o sobra alguien', nombre: 'un nombre', otro: 'otra cosa', perfil: 'su perfil',
+export const QUE_REP = { ganador: 'el ganador', gente: 'falta o sobra alguien', nombre: 'un nombre', otro: 'otra cosa', perfil: 'su perfil',
   staff: 'lo corrigió su servidor', sugerencia: 'una sugerencia de su servidor', organizador: 'el organizador dice que algo está mal' };
 // 🏷️ QUÉ ES LO REPORTADO, EN PALABRAS Y EN UN SOLO LUGAR (18/11/2026): se armaba a mano en cuatro y sólo la Bandeja
 // conocía los cuatro tipos; el Resumen, «Desde tu última visita» y la ficha decían «llave #perfil:makmah» o «una liga»
 // por un perfil o una llave en vivo
 // 🏟️ con `liga` (el lobby), una liga dice cuál: «Una liga · otra cosa» no decía de qué liga era el reporte
-const etiquetaRep = (r, liga) => {
+export const etiquetaRep = (r, liga) => {
   const l = String(r.llave);
   const L = liga && l.startsWith('liga:') ? ligaDe(liga, l) : null;
   return /^\d+$/.test(l) ? 'Llave #' + l : l.startsWith('liga:') ? (L && L.n ? 'La liga ' + L.n : 'Una liga') : l.startsWith('perfil:') ? 'Un perfil' : 'Una llave en vivo';
@@ -3624,12 +3624,12 @@ const etiquetaRep = (r, liga) => {
 // (<@123…>, <@!123…>) queda como el número solo, que el Worker acepta (no deja pasar `<>@`). El ciclo lo busca en el
 // padrón (`reportes.nombre_de_id()`, `ligas._con_ids()`), y si no es de nadie no se aplica: un ID nunca crea a alguien
 const RE_ID = /^\s*(?:<@!?(\d{15,22})>|(\d{15,22}))\s*$/;
-const sinMencion = (x) => { const m = RE_ID.exec(String(x || '')); return m ? m[1] || m[2] : x; };
-const esId = (x) => RE_ID.test(String(x || ''));
+export const sinMencion = (x) => { const m = RE_ID.exec(String(x || '')); return m ? m[1] || m[2] : x; };
+export const esId = (x) => RE_ID.test(String(x || ''));
 const PH_ID = 'nombre o ID de Discord';
 const NotaId = ({ v }) => (esId(v) ? <small className="db-rep-nota"> → se busca por ID en la Lista de Raperos; si no es de nadie, no se aplica</small> : null);
 // las partes de un lado: «Presagio, NC, Agus» son tres
-const partes = (x) => String(x || '').split(/\s*[,+&]\s*/).map((s) => s.trim()).filter(Boolean);
+export const partes = (x) => String(x || '').split(/\s*[,+&]\s*/).map((s) => s.trim()).filter(Boolean);
 
 async function decidirReporte(cuerpo) {
   const r = await fetch('/api/avisos/dueno/reporte', { method: 'POST', credentials: 'same-origin',
@@ -3653,7 +3653,7 @@ export const ligaDe = (liga, llave) => (((liga && liga.d && liga.d.ligas) || {})
 // las batallas de cada liga con su id, las de la página de la liga (`/api/ligas`, `fechas[].b`: [a, b, ganador, cómo, PTB a,
 // PTB b, mensaje, video, invitados]), una vez por Dashboard abierto
 let LIGAS_DET = null;
-const pedirLigasDet = () => {
+export const pedirLigasDet = () => {
   if (!LIGAS_DET) {
     LIGAS_DET = fetch('/api/ligas', { headers: { accept: 'application/json' } })
       .then((x) => { if (!x.ok) throw new Error(x.status); return x.json(); })
@@ -3662,15 +3662,15 @@ const pedirLigasDet = () => {
   return LIGAS_DET;
 };
 // por qué no cuenta una batalla (`POR_NO_CUENTA` de bot/avisos.js), cada uno con el caso que lo trajo
-const POR_NC = [['exhibicion', 'Fue una exhibición'], ['repetida', 'Está repetida'], ['otra_liga', 'Es de otra liga'],
+export const POR_NC = [['exhibicion', 'Fue una exhibición'], ['repetida', 'Está repetida'], ['otra_liga', 'Es de otra liga'],
   ['anulada', 'La anuló su liga'], ['no_se_jugo', 'No se disputó']];
 // y por qué se suman o restan puntos sueltos (`POR_PUNTOS`): sin batalla detrás, como el punto de Under en Ceuta
-const POR_PTS = [['bono', 'Un bono'], ['penalizacion', 'Una penalización'], ['df', 'Un DF'], ['falta', 'Su tabla lo tiene'], ['otro', 'Otro']];
+export const POR_PTS = [['bono', 'Un bono'], ['penalizacion', 'Una penalización'], ['df', 'Un DF'], ['falta', 'Su tabla lo tiene'], ['otro', 'Otro']];
 // la causa del cierre (`CAUSAS_REPORTE`), para el contador del Dashboard: lo que el bot leyó mal o lo que hizo el host
-const causaDe = (c) => (c.tipo === 'invitado' || c.tipo === 'campeon' || c.tipo === 'puntos' ? 'organizador'
+export const causaDe = (c) => (c.tipo === 'invitado' || c.tipo === 'campeon' || c.tipo === 'puntos' ? 'organizador'
   : c.tipo === 'nombre' || c.tipo === 'lado' ? 'nombre_bot'
     : c.tipo === 'no_cuenta' ? (['repetida', 'anulada', 'no_se_jugo'].includes(c.por) ? 'organizador' : 'llave_bot') : 'llave_bot');
-const hoyEt = () => new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+export const hoyEt = () => new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
 function CorregirLiga({ r, liga, alListo }) {
   const lid = String(r.llave).slice(5);
   const [det, setDet] = useState(undefined);
@@ -4043,7 +4043,7 @@ function Filtros({ grupos, f, setF, limpiar, n, total, nota }) {
 // cada uno (la pregunta, las pistas, las opciones, el evento; en Reportes, la llave, el texto y quién lo mandó)
 const plano = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/\s+/g, ' ').trim();
-const contiene = (campos, q) => !q || plano(campos.join(' \n ')).includes(plano(q));
+export const contiene = (campos, q) => !q || plano(campos.join(' \n ')).includes(plano(q));
 function Buscar({ q, setQ, que }) {
   return (
     <label className="db-buscar"><Ico n="buscar" t={16} />
@@ -4053,7 +4053,7 @@ function Buscar({ q, setQ, que }) {
 }
 
 //: el servidor de una pregunta, de su título («COPA · FFA · 12/10 · #380»): la parte que es una sigla de la Liga
-const svDeSec = (sec, liga) => {
+export const svDeSec = (sec, liga) => {
   const ps = String(sec || '').split(' · ');
   return ps.find((x) => liga && liga.svs && liga.svs[x]) || ps.slice(1).find((x) => /^[A-Z]{2,5}$/.test(x)) || '';
 };
@@ -4306,7 +4306,7 @@ export const sinContestar = (dec) => ((dec && dec.preguntas) || []).filter((p) =
 
 // ❔ QUÉ SE PREGUNTA Y QUÉ HACE CADA RESPUESTA (Dlx, 13/10/2026: «¿cómo lo resuelvo yo? ¿qué pongo?… que se pueda
 // resolver bien y que se entienda bien»). Una línea por tipo, en palabras, y debajo de los botones lo que hace cada uno
-const QUE_ES = {
+export const QUE_ES = {
   'Bracket incompleto': 'La llave no dice quién ganó y nadie la terminó. Si sabes quién salió campeón, toca «Ganó…». Si era de prueba o no se disputó, «No cuenta».',
   'Batalla sin ganador': 'La llave no dice quién ganó esta batalla. Elige al que pasó; si nadie siguió (no se presentó o lo reemplazaron), «Nadie siguió».',
   'Evento dudoso': 'Algo de este evento no le cierra al bot. Mira la llave al costado: si está bien así, confírmalo; si no, márcalo para revisar.',
@@ -4362,13 +4362,13 @@ const HACE = [
   [/^Vale la del organizador$/, 'se carga la llave del organizador, y cobran todos los que están en ella.'],
   [/^Vale la de #veredictos$/, 'se carga la de los jueces, y lo que el organizador tiene de más no cobra.'],
 ];
-const haceQue = (o) => (HACE.find(([re]) => re.test(o)) || [0, ''])[1];
+export const haceQue = (o) => (HACE.find(([re]) => re.test(o)) || [0, ''])[1];
 
 // 🧮 LO QUE PAGA CADA RESPUESTA (Dlx, 11/11/2026, la maqueta de ✅ Decidir: «Dale, arma A»). Lo calcula el ciclo
 // (`decidir.efectos()`): qué cobra DE ESA RONDA cada uno de los que no siguen. Acá se muestra sólo a quien le cambia algo
 // según la respuesta: el resto cobra lo mismo pase lo que pase
 const NO_JUGO = 'No se disputó';
-function varian(p) {
+export function varian(p) {
   const por = {};
   for (const [k, xs] of Object.entries((p && p.efectos) || {})) {
     if (k !== NO_JUGO) for (const [n, v] of xs) (por[n] = por[n] || new Set()).add(v);
@@ -4384,14 +4384,14 @@ function impacto(p) {
   }
   return Math.max(0, ...Object.values(por).map((vs) => Math.max(...vs) - Math.min(...vs)));
 }
-function efectoDe(p, op, vs) {
+export function efectoDe(p, op, vs) {
   const xs = (p.efectos || {})[op];
   if (!xs || !xs.length) return '';
   if (op === NO_JUGO) return 'nadie cobra esta ronda';
   return xs.filter(([n]) => vs.has(n)).map(([n, v]) => limpio(n) + (v ? ' cobra ' + num(v) : ' queda en 0')).join(' · ');
 }
-const ordenOps = (p) => (p.sug && p.opciones.includes(p.sug) ? [p.sug, ...p.opciones.filter((x) => x !== p.sug)] : p.opciones);
-const enHoras = (t) => { const h = Math.round((t - Date.now()) / 36e5); return h >= 1 ? h + ' h' : 'menos de una hora'; };
+export const ordenOps = (p) => (p.sug && p.opciones.includes(p.sug) ? [p.sug, ...p.opciones.filter((x) => x !== p.sug)] : p.opciones);
+export const enHoras = (t) => { const h = Math.round((t - Date.now()) / 36e5); return h >= 1 ? h + ' h' : 'menos de una hora'; };
 // ⏳ el anillo de las 48 h (`bot/finales.py`): se vacía hasta que el ciclo la cierra con «Nadie siguió»
 function Anillo({ vence }) {
   const f = Math.max(0, Math.min(1, (vence - Date.now()) / (48 * 36e5)));
@@ -4406,9 +4406,9 @@ function Anillo({ vence }) {
 // 🔎 EL BUSCADOR DE LA LISTA (la maqueta: «en vez de hacerme buscar un usuario… un dropdown»). La Lista la manda el ciclo
 // (`decidir.lista_web()`); primero los de la MISMA bandera que el nombre de la pregunta, que es lo que separa a dos
 // desconocidos con el mismo nombre (MATHIAS 🇻🇪 es Mathhias 🇻🇪, no MathiasMC 🇨🇴)
-const planoB = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
-const BANDERA_RE = /\p{Regional_Indicator}{2}/u;
-const sinMarcas = (s) => String(s || '').replace(/\p{Regional_Indicator}|❓/gu, '').replace(/\s+/g, ' ').trim();
+export const planoB = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
+export const BANDERA_RE = /\p{Regional_Indicator}{2}/u;
+export const sinMarcas = (s) => String(s || '').replace(/\p{Regional_Indicator}|❓/gu, '').replace(/\s+/g, ' ').trim();
 function BuscaLista({ lista, nombre, ocup, onElegir }) {
   const [q, setQ] = useState(() => sinMarcas(nombre));
   const [act, setAct] = useState(0);
@@ -4498,9 +4498,9 @@ function Pregunta({ p, r, alListo, marcada, alMarcar, lista }) {
 // por ejemplo la llave en sí que el bot no entiende»). Si el evento tiene número, la llave como la leyó el bot
 // (`/api/llaves`, lo mismo que la página de cada llave), con quién ganó cada batalla; si todavía no entró, lo que dice la
 // llave, armado de las pistas («Cuartos: A vs B vs C»). Los nombres de la pregunta van marcados ──
-const sinB = (s) => limpio(String(s || '')).toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
+export const sinB = (s) => limpio(String(s || '')).toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '');
 //: los nombres que nombra una pregunta: «X» y los lados de «A 🆚 B»
-function nombresDe(p) {
+export function nombresDe(p) {
   const out = [];
   for (const m of String(p.que || '').matchAll(/«([^»]+)»/g)) out.push(m[1]);
   const vs = String(p.que || '').split('\n').find((l) => l.includes('🆚'));
@@ -4508,7 +4508,7 @@ function nombresDe(p) {
   return out.map(sinB).filter(Boolean);
 }
 //: «Cuartos: a vs b vs c» de las pistas → rondas, para las llaves que todavía no entraron
-function rondasDePistas(ps) {
+export function rondasDePistas(ps) {
   const rs = [];
   for (const p of ps) {
     for (const l of String(p.pistas || '').split('\n')) {
@@ -5227,7 +5227,7 @@ function horasActivas(desde, hasta) {
   }
   return n;
 }
-function proyeccion(q) {
+export function proyeccion(q) {
   const w = q && q.kv && q.kv.write;
   if (w == null || !q.cuando) return null;
   const t = Date.parse(q.cuando);
@@ -5236,8 +5236,8 @@ function proyeccion(q) {
   return ya >= 1 ? Math.round((w / ya) * horasActivas(ini, ini + 86400000)) : null;
 }
 // a qué hora se renueva el cupo de Cloudflare (la medianoche UTC): 7 PM ET en invierno, 8 PM en verano
-const renuevaKV = () => { const a = new Date(); return new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate() + 1)); };
-function saludDe(d, q) {
+export const renuevaKV = () => { const a = new Date(); return new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate() + 1)); };
+export function saludDe(d, q) {
   const s = d.sistema || {};
   const ult = (d.corridas || [])[0];
   const mal = [];
@@ -5281,7 +5281,7 @@ function desdeVisita(d, prev, logs) {
 }
 
 // 📅 LO QUE ESTÁ PROGRAMADO O PRENDIDO A MANO (la maqueta), con el área donde se cambia
-function programado(aj, liga) {
+export function programado(aj, liga) {
   const fecha = (t) => { const x = new Date(t); return diaISO(x).slice(8, 10).replace(/^0/, '') + '/' + diaISO(x).slice(5, 7).replace(/^0/, '') + ' a las ' + hora(x); };
   const m = liga.multTodo || {};
   const av = avisoVigente(aj);
@@ -5308,14 +5308,14 @@ const TIPO_B = {
 };
 const SUB_A_FILTRO = { quien: 'quien', llaves: 'llave', imagenes: 'imagen', videos: 'video', pedidos: 'pedido', frenados: 'freno', singrabar: 'grab' };
 const FILTROS_B = [['', 'Todo'], ['llave', 'Reportes'], ['quien', '¿Quién es quién?'], ['imagen', 'Imágenes'], ['video', 'Videos'], ['pedido', 'Pedidos'], ['grab', 'Sin grabar'], ['freno', 'Se frenaron']];
-const linea1 = (s) => String(s || '').split('\n').map((x) => x.trim()).find(Boolean) || '';
+export const linea1 = (s) => String(s || '').split('\n').map((x) => x.trim()).find(Boolean) || '';
 
 // todo lo que espera algo de ti, de las cinco colas, en una sola lista: lo urgente primero y, adentro, lo más nuevo
 // 🔎 UNA LLAVE MAL LEÍDA ES UN CASO (la maqueta, la #562 de LKR): si a un evento le faltan más de dos ganadores en la
 // final, el bot leyó la llave mal —todas sus batallas quedaron en «Final»— y no son N preguntas. `sueltas`: los eventos
 // que Dlx pidió contestar de a una igual
 const enFinal = (p) => /\ben final\?$/i.test(linea1(p.que));
-function itemsBandeja(d, ver, sueltas, liga) {
+export function itemsBandeja(d, ver, sueltas, liga) {
   const xs = [];
   const dec = d.decidir || {}, rs = dec.respuestas || {};
   const abiertas = ver.quien ? (dec.preguntas || []).filter((p) => !rs[p.id]) : [];
@@ -5438,7 +5438,7 @@ function DetalleVideo({ it, alCambiar }) {
 // 🔎 POR QUÉ SE CIERRA UN REPORTE (25/10/2026, el research: el motivo de cierre de Battlefy). La misma lista que
 // `CAUSAS_REPORTE` de bot/avisos.js: cerrar pide una, y el Dashboard cuenta cuál falla más (`CausasLinea`)
 // el cuarto, en singular: «1 nombre mal leído», no «1 nombres mal leídos» (12/11/2026)
-const CAUSAS = [['nombre_bot', 'El bot leyó mal un nombre', 'nombres mal leídos', 'nombre mal leído'],
+export const CAUSAS = [['nombre_bot', 'El bot leyó mal un nombre', 'nombres mal leídos', 'nombre mal leído'],
   ['llave_bot', 'El bot leyó mal la llave', 'llaves mal leídas', 'llave mal leída'],
   ['organizador', 'Se equivocó el organizador', 'del organizador', 'del organizador'], ['no_corresponde', 'Estaba bien', 'estaban bien', 'estaba bien'],
   ['prueba', 'Era una prueba', 'pruebas', 'prueba']];
@@ -5579,7 +5579,7 @@ function Caso({ k, casos, yo, cambiarD }) {
 
 // 🏆 EL CUADRO DEL EVENTO (la opción B de la maqueta, para alternar con la A: «muéstrame cómo se vería B también»): la
 // llave entera de ese evento, y cada batalla que espera respuesta se toca para contestarla ahí mismo
-const ladosDe = (p) => {
+export const ladosDe = (p) => {
   const l = String((p && p.que) || '').split('\n').find((x) => x.includes('🆚'));
   return l ? l.split('🆚').map(sinB).filter(Boolean).sort() : [];
 };
@@ -5642,8 +5642,8 @@ function DetalleMal({ it, puede, cambiarD, soltar }) {
 
 // 🗓️ LOS VIEJOS, EN LOTE (la maqueta: «lo de hace más de 14 días se cierra de una, con su causa»). La fecha del evento sale
 // de su sección («NOMBRE · SV · 06/10»); se contestan por tipo con el lote de siempre, con la causa ya escrita en la nota
-const VIEJO_D = 14;
-function diasDe(sec) {
+export const VIEJO_D = 14;
+export function diasDe(sec) {
   const m = /·\s*(\d{1,2})\/(\d{1,2})(?=\s*(?:·|$))/.exec(String(sec || ''));
   if (!m) return null;
   const hoy = new Date();
@@ -5711,11 +5711,11 @@ function DetalleQuien({ it, d, alCambiar, hermanas, elegir, cambiarD }) {
 // que cambia lo que dice (su firma: la llave que vuelve con un nombre nuevo, un fondo nuevo, otra respuesta) o hasta 24
 // horas, lo que pase primero. Es de cada uno: vive en este navegador (`lg:db-pospuesto`), y nunca borra nada
 const POSP = 'lg:db-pospuesto';
-const firmaDe = (x) => JSON.stringify([x.titulo, x.sub, x.r && [x.r.estado, x.r.texto, x.r.evid && (x.r.evid.lineas || []).length],
+export const firmaDe = (x) => JSON.stringify([x.titulo, x.sub, x.r && [x.r.estado, x.r.texto, x.r.evid && (x.r.evid.lineas || []).length],
   x.p && x.p.opciones, x.img && (x.img.f ? x.img.f.pend : x.img.x && x.img.x.url), x.ped && x.ped.estado]);
 const leerPosp = () => { try { return JSON.parse(localStorage.getItem(POSP) || '{}') || {}; } catch (e) { return {}; } };
 // la clave de un caso para «lo está viendo»: la misma de la bandeja, sin lo que el Worker no guarda
-const kViendo = (k) => String(k).replace(/[^0-9A-Za-z:_.-]/g, '_').slice(0, 80);
+export const kViendo = (k) => String(k).replace(/[^0-9A-Za-z:_.-]/g, '_').slice(0, 80);
 // ⏳ la edad de un caso: un día ya es para mirar, tres es viejo
 const edadDe = (t) => (!t ? '' : Date.now() - t > 3 * 864e5 ? 'mal' : Date.now() - t > 864e5 ? 'ojo' : '');
 
@@ -5968,7 +5968,7 @@ function Organizadores({ o }) {
 let saludLlP = null;
 const pedirSaludLl = () => (saludLlP = saludLlP || Promise.all(['salud_llaves.json', 'llaves_cambiadas.json'].map((f) =>
   fetch(RAW + f, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null))));
-function useSaludLl(activo) {
+export function useSaludLl(activo) {
   const [x, setX] = useState(null);
   useEffect(() => {
     if (!activo) return undefined;
@@ -5978,8 +5978,8 @@ function useSaludLl(activo) {
   }, [activo]);
   return x;
 }
-const sinAyuda = (w) => (w.solo || 0) + (w.reglas || 0) + (w.org || 0);
-const pctLl = (a, b) => (b ? Math.round((100 * a) / b) : null);
+export const sinAyuda = (w) => (w.solo || 0) + (w.reglas || 0) + (w.org || 0);
+export const pctLl = (a, b) => (b ? Math.round((100 * a) / b) : null);
 // una caja: el número de la semana que terminó contra el promedio de las 4 de antes. `menos`: bajar es mejor
 function CajaLl({ t, a, b, menos, unidad, i }) {
   if (a == null) return null;
@@ -5994,7 +5994,7 @@ function CajaLl({ t, a, b, menos, unidad, i }) {
     </div>
   );
 }
-const SEM_CAT = [['solo', 'Solos'], ['reglas', 'Reglas'], ['org', 'Organizador'], ['persona', 'Con alguien'], ['abierta', 'Abierta']];
+export const SEM_CAT = [['solo', 'Solos'], ['reglas', 'Reglas'], ['org', 'Organizador'], ['persona', 'Con alguien'], ['abierta', 'Abierta']];
 function SaludLlaves({ S }) {
   if (S === null) return <p className="db-tx">Cargando…</p>;
   if (!S || !(S.semanas || []).length) return <p className="db-tx">Todavía no hay números: el ciclo los arma en su próxima vuelta.</p>;
@@ -6585,7 +6585,7 @@ function AjustesFilas({ liga, aj, hacer, ocup, chat, ir, abrir, pedido, sis, oye
 // había que leerlas todas. Ahora cada pieza es un cuadro con su punto —verde anda, amarillo ojo, rojo mal— y lo que
 // mide en una línea; tocarlo baja al detalle, que sigue siendo el de antes. Arriba, el cupo de escrituras de KV con su
 // ritmo: lo que va, a dónde llega al ritmo de hoy y a qué hora se renueva
-function piezasDe(d, q, logs) {
+export function piezasDe(d, q, logs) {
   const s = d.sistema || {};
   const aj = d.ajustes || {};
   const ult = (d.corridas || [])[0];
@@ -6650,7 +6650,7 @@ function Cupo({ q }) {
 
 // 📊 EL PROPIO DASHBOARD (25/10/2026, el research: «medir la operación, no las visitas»): cuánto tarda en cerrarse lo que
 // llega, cuántas veces dos del staff miraban el mismo caso y cuántos «Deshacer» (`dashMedResumen()` del objeto)
-const horasTxt = (ms) => (ms == null ? '—' : ms < 3600000 ? Math.max(1, Math.round(ms / 60000)) + ' min' : ms < 2 * 864e5 ? Math.round(ms / 3600000) + ' h' : Math.round(ms / 864e5) + ' días');
+export const horasTxt = (ms) => (ms == null ? '—' : ms < 3600000 ? Math.max(1, Math.round(ms / 60000)) + ' min' : ms < 2 * 864e5 ? Math.round(ms / 3600000) + ' h' : Math.round(ms / 864e5) + ' días');
 function DashMed({ m }) {
   if (!m) return <p className="pronto-p">Se empieza a medir con lo que se cierre desde hoy.</p>;
   return (
@@ -6747,7 +6747,7 @@ function enPalabras(cual, v, liga) {
   return n === 1 ? '1 ajuste' : n + ' ajustes';
 }
 // lo que cambió, como líneas «de → a»
-function deA(x, liga) {
+export function deA(x, liga) {
   const { cual } = x;
   let a = x.antes, d = x.despues;
   if (cual === 'multiplicadores') { a = a && a.sv; d = d && d.sv; }
@@ -6782,7 +6782,7 @@ function deA(x, liga) {
 // cambian… así si pasa algo tenemos prueba que alguien cambió algo de alguien»). Cada cambio desde un panel del socio:
 // quién (el dueño, un admin de su equipo o Dlx, con su ID), qué, lo de antes y lo de después. Lo arma `socioAnotar()` del
 // objeto; se pide al abrir esta sección. ⚠️ Ningún socio lo ve
-const NOMBRE_SOCIO = { vivo: 'Cómo va el evento (canal)', avisos: 'Los cambios de rango (canal)', ascenso: 'El ascenso de sus ligas (canal)',
+export const NOMBRE_SOCIO = { vivo: 'Cómo va el evento (canal)', avisos: 'Los cambios de rango (canal)', ascenso: 'El ascenso de sus ligas (canal)',
   vivo_nivel: 'Cuánto habla el bot', apuestas: 'Apuestas', nick: '#N en el apodo', eventos_discord: 'Eventos de Discord',
   aviso_evento: 'El aviso de cada evento', canales: 'Dónde se usa /card', ligas: 'Las batallas de sus ligas (canal)', resumen: 'El resumen de la semana (canal)' };
 const ROL_SOCIO = { dueno: 'el dueño', admin: 'admin', dlx: 'Dlx' };

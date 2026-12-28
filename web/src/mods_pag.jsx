@@ -36,10 +36,10 @@ function viernes() {
   const d = (5 - et.getUTCDay() + 7) % 7 || (et.getUTCHours() >= 22 ? 7 : 0);
   return Date.UTC(et.getUTCFullYear(), et.getUTCMonth(), et.getUTCDate() + d, 22) - ET;
 }
-const HORAS = () => [['', 'Ahora'], [String(viernes()), 'Viernes 10 PM', 'en vivo'], [String(Date.parse('2027-01-03T20:00:00-05:00')), 'Cierre de la T1', '3/1'],
+export const HORAS = () => [['', 'Ahora'], [String(viernes()), 'Viernes 10 PM', 'en vivo'], [String(Date.parse('2027-01-03T20:00:00-05:00')), 'Cierre de la T1', '3/1'],
   [String(Date.parse('2027-01-04T11:00:00-05:00')), 'La gala', '4/1 11 AM']];
 //: los festejos de verdad (el momento de drops_show.js), con lo que diría cada uno
-const FESTEJOS = [
+export const FESTEJOS = [
   ['Un día completo', { sub: 'Día 3 de 7', titulo: '¡Completaste el día!', lista: [{ txt: '500 Puntos de Tienda', small: 'Premio del día', tipo: 'pdt' }, { txt: '1 Star Dragon', small: 'Tu primera reacción', tipo: 'star' }], nota: 'Mañana: el Flight case', pal: { c: '#E41373', b1: '#FF5A9C', b2: '#2A0313' } }],
   ['La Caja del Nuevo', { sub: 'Día 7 de 7', titulo: '¡Terminaste tu primera semana!', lista: [{ txt: '5.000 Puntos de Tienda', small: 'Caja del Nuevo', tipo: 'pdt' }, { txt: '2 Star Dragons', small: 'Caja del Nuevo', tipo: 'star' }, { txt: 'Título «Recién llegado»', small: 'Caja del Nuevo', tipo: 'titulo' }], pal: { c: '#F5C542', b1: '#FFE07A', b2: '#7E4C00' } }],
   ['Un Drop', { sub: 'Pase de rapero', titulo: '¡Un Dragón Drop!', lista: [{ txt: 'Mixtape', small: 'Nivel 6 del Pase', tipo: 'drop' }], pal: { c: '#29B298', b1: '#5CE0C6', b2: '#04241D' } }],

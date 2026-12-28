@@ -8,6 +8,7 @@ import hv from '../hv.css?inline';
 import { ROPA_REAL } from '../../ropa.js';
 import { Cara, Foto, Tarjeta } from '../piezas.jsx';
 import { abrirTemas, errExtra, extra, useExtras } from '../extras.js';
+import { abrirPremium } from '../premium.jsx';
 import { quienMira } from '../../liga.js';
 import { DS, Fila, Tile, abreLuego, accion, base, cor, donde, edDe, horaEste, pre, tarj } from './tienda_piezas.jsx';
 import { promosMias, recompensas } from './tienda_hojas.jsx';
@@ -24,6 +25,12 @@ function Sobre({ T, c }) {
   const sf = c === 'J4' ? "linear-gradient(rgba(3,3,4,.18),rgba(3,3,4,.5)),url('/banderas/g/" + (T.cc || 'pa') + ".webp') center/cover" : PQ[c] || '#1b1b22';
   return <span className={'sob k-' + c} style={{ '--sf': sf }}>{f ? <><span className="sfo"><Html h={f} /></span><span className="dgl"><span className="dgn" /></span></> : <span className="aba3">{u.map((i) => <Vis key={i} X={X} S={S} id={L[i]} />)}</span>}<i /></span>;
 }
+
+/** Hasta cuándo se puede completar una colección: lo primero que se va de lo que te falta (0 si nada se va) */
+const seCierra = (S, j, tengo) => {
+  const f = j.piezas.filter((i) => !tengo.has(i)).map((i) => { const p = S.cat.piezas[i]; return (p && p.hasta) || (tiene(p, 'nav') && S.cat.navidad ? S.cat.navidad.hasta : 0); }).filter((t) => t > Date.now());
+  return f.length ? Math.min(...f) : 0;
+};
 
 /** «La colección entera» */
 export function Colecciones({ T }) {
@@ -43,8 +50,8 @@ export function Colecciones({ T }) {
     const v = j.piezas.includes(cp) ? cp : j.piezas[0], P = S.cat.piezas;
     return (
       <section className="td-co" id="tdco" aria-labelledby="tdo1"><div className="an td-og"><div><div className="cok"><h2 className="gr" id="tdo1">La colección entera</h2><p>Toca un paquete y ve todo lo que trae. Entero sale <b>{dd}</b> menos, y si ya tienes algo pagas sólo lo que falta.</p></div>
-        <div className="td-ol" id="tdol" role="group" aria-label="Colecciones">{ks.map((x) => { const t = C[x].piezas.filter((i) => tengo.has(i)).length, n = C[x].piezas.length; return (
-          <button type="button" className="pq gr" key={x} aria-pressed="false" aria-haspopup="dialog" onClick={() => { setCual(x); setCp(''); setConf(''); setAbierta(true); }}><Sobre T={T} c={x} /><b>{C[x].n}</b><small>{t === n ? 'Completa' : t ? t + ' de ' + n : n + ' piezas'}</small></button>); })}</div></div></div>
+        <div className="td-ol" id="tdol" role="group" aria-label="Colecciones">{ks.map((x) => { const t = C[x].piezas.filter((i) => tengo.has(i)).length, n = C[x].piezas.length, fin = seCierra(S, C[x], tengo); return (
+          <button type="button" className="pq gr" key={x} aria-pressed="false" aria-haspopup="dialog" onClick={() => { setCual(x); setCp(''); setConf(''); setAbierta(true); }}><Sobre T={T} c={x} /><b>{C[x].n}</b><small>{t === n ? 'Completa' : t ? t + ' de ' + n : n + ' piezas'}</small>{fin ? <small>Se completa hasta {hastaDia(fin - 1000)}</small> : null}</button>); })}</div></div></div>
         <dialog className="cop" id="tdcp" ref={dlg} aria-labelledby="cpt" onClose={() => setAbierta(false)} onClick={(e) => { if (e.target === e.currentTarget) setAbierta(false); }}><button type="button" className="cer" aria-label="Cerrar" onClick={() => setAbierta(false)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
           {abierta ? <><div className="cph" id="cph"><Sobre T={T} c={c} /><div><h2 className="gr" id="cpt">{j.n}</h2><p>{desc}</p></div></div>
             <div className="td-ov" id="tdov"><div className="cpv">{f.length ? <span className="cpd gr">{dd}<small>menos</small></span> : null}<Vis X={X} S={S} id={v} /></div><div className="cpn" role="status"><b>{cor(P[v].n)}</b><span>{donde(P[v])}</span>{tengo.has(v) ? <em>Es tuya</em> : <Mon liga={liga} n={base(S, v)} />}</div>
@@ -112,7 +119,7 @@ export function ConPremium({ T, conTag }) {
     <section className="td-pr" id="tdpr" aria-labelledby="tdp1"><div className="an td-rg"><div><img src={liga.d.r2 + '/web/k-insignia-premium.webp'} alt="" width="104" height="104" loading="lazy" /><h2 className="gr" id="tdp1">Con Premium</h2>
       <p id="tdpt">{S.yo.prem ? 'Ya lo tienes: ' : ''}<b>{menos(c.desc.prem)}</b> menos en cada pieza, <b>{menos(c.desc.col_prem)}</b> en las colecciones{L.length ? S.yo.prem ? <>, y estas {num0(L.length)} son sólo para ti</> : <>, y {num0(L.length)} piezas que nadie más puede comprar</> : null}.</p>
       {conTag ? <p className="tg5"><b>Y tu propio tag.</b> Tu AKA dibujado en un estilo que nadie más tiene. No se regala, y puedes pedir uno nuevo cada mes.</p> : null}
-      <div className="tg6">{conTag ? <Bt t="v" onClick={() => ir('tag')}>Pide tu tag</Bt> : null}<button type="button" className="bt k" onClick={() => ir('pase/premium')}>{S.yo.prem ? 'Ver tu Premium' : 'Ver Premium'}</button></div></div>
+      <div className="tg6">{conTag ? <Bt t="v" onClick={() => ir('tag')}>Pide tu tag</Bt> : null}<button type="button" className="bt k" onClick={abrirPremium}>{S.yo.prem ? 'Ver tu Premium' : 'Ver Premium'}</button></div></div>
       {L.length ? <Fila movil={T.movil}><div className="td-rl" id="tdrl">{L.map((i) => <button type="button" key={i} aria-pressed={T.baja && T.sel === i} onClick={() => T.abajo(i)}><span className="pv"><Vis X={X} S={S} id={i} /></span><b className="gr">{P[i].n}</b><span>{donde(P[i])}</span>{T.tengo.has(i) ? <em>Es tuya</em> : <Mon liga={liga} n={pre(T, i)} v={base(S, i)} />}</button>)}</div></Fila> : null}</div></section>
   );
 }
@@ -130,33 +137,34 @@ export function Tambien({ T, dc, abrir, vhi, setVhi }) {
     movil ? [g('a3-crew'), 'Funda tu crew', 'Con su escudo, su lema y hasta 20 raperos.', '2.500', 'Fundarla', () => ir('crews')] : [g('h-tema'), 'Tu tema, una semana más', 'Lo que compartes sale gratis siete días. Esto lo deja otros siete.' + (mias ? ' Tienes ' + pl(mias, 'tema') + ' en la página.' : ''), '2.500', 'Dejarlo otra semana', () => abrir('promo')],
     serv ? [<span className="gr ak">AKA</span>, 'Cámbiate el AKA', movil ? 'En tu tarjeta, los rankings y las llaves. Tus puntos siguen.' : 'Tu nombre nuevo en la tarjeta, los rankings y las llaves. Tus puntos y tu historia siguen contigo.', pts(precioIt(S, serv)), 'Cambiármelo', () => abrir('aka', serv)] : null,
   ].filter(Boolean);
+  if (movil && O.length > 1 && O[1][1] === 'Un tema para la página') O.unshift(O.splice(1, 1)[0]);   // en el teléfono el tema va primero, como en la maqueta
   /* eslint-enable react/jsx-key */
   const ropa = movil ? Object.keys(ROPA_REAL).map((sv) => [sv, ROPA_REAL[sv], ((liga.svs || {})[sv] || {}).sigla || sv]) : [];
   return (
     <section className="td-ot" id="tdot" aria-labelledby="tdt1"><div className="an"><h2 className="gr" id="tdt1">Y para esto también</h2><ul id="tdol2">
       {O.map(([i, t, d, p, b, f]) => <li key={t}>{i}<div><h3 className="gr">{t}</h3><p>{d}</p></div><Mon liga={liga} n={p} /><Lk onClick={f}>{b}</Lk></li>)}
       {ropa.map(([sv, r, s]) => <li key={sv}><img className="lim" src={sv === 'FFA' ? liga.d.r2 + '/web/camiseta-ffa-limpia.webp' : r.foto} alt="" loading="lazy" /><div><h3 className="gr">La camiseta de {s}</h3><p>De verdad. La vende la gente de {s} y no se paga con puntos.</p></div><span className="td-mo"><b className="gr">{String(r.precio).replace(/\s*\$$/, ' dólares')}</b></span><a className="lk" href={r.link} target="_blank" rel="noopener">Comprarla</a></li>)}
-      {movil ? <li><img className="lim" src={liga.d.r2 + '/web/gorra-ul.webp'} alt="" loading="lazy" /><div><h3 className="gr">Gorra Under Legends</h3><p>Todavía no está a la venta.</p></div><span className="td-mo"><b className="gr">Pronto</b></span><Gorra dc={dc} /></li> : null}
+      {movil ? <li><img className="lim" src={liga.d.r2 + '/web/gorra-ul.webp'} alt="" loading="lazy" /><div><h3 className="gr">Gorra Under Legends</h3><p>Todavía no está a la venta.</p></div><span className="td-mo"><b className="gr">Pronto</b></span><Gorra dc={dc} corto /></li> : null}
       {movil ? <li><Cara k={(dc && dc.clave) || ''} n={(dc && dc.n) || ''} t={68} className="hi7" /><div><h3 className="gr">Sal en las historias</h3><p>Tu cara de primero en el lobby de todos, 24 horas.</p></div><Mon liga={liga} n="4.000" /><button type="button" className="lk" aria-expanded={vhi} onClick={() => setVhi(!vhi)}>{vhi ? 'Cerrar' : 'Elegir qué muestra'}</button></li> : null}
     </ul></div></section>
   );
 }
 
 /** «Avísame cuando salga»: queda en tu cuenta y te llega a la campana y al celular */
-function Gorra({ dc }) {
+function Gorra({ dc, corto }) {
   const E = useExtras(dc), si = !!(E && E.quiere.includes('gorra')), [m, setM] = useState('');
   const toca = () => { if (!dc) { if (W.urlLogin) location.href = W.urlLogin('t'); return; } extra({ quiere: 'gorra', si: !si }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
-  return <button type="button" className="lk" aria-pressed={si} onClick={toca}>{m || (si ? 'Te avisamos' : 'Avísame cuando salga')}</button>;
+  return <button type="button" className="lk" aria-pressed={si} onClick={toca}>{m || (si ? (corto ? 'Te avisamos' : 'Te avisamos cuando salga') : corto ? 'Avísame' : 'Avísame cuando salga')}</button>;
 }
 const HS = { carta: ['Tu tarjeta', 'Mira mi tarjeta'], tema: ['Tu tema', 'Escucha mi tema'], rival: ['Busco rival', '¿Quién se anima?'] };
 /** «Sal en las historias»: tu círculo de primero en el Lobby de todos, 24 horas */
 export function SalHistorias({ T, dc, vhi }) {
   usarCss('n-hv', hv);
-  const { liga, movil, ir } = T, E = useExtras(dc), [q, setQ] = useState('carta'), [seguro, setSeguro] = useState(false), [m, setM] = useState('');
-  const w = liga.d.r2 + '/web/', k = (dc && dc.clave) || '', yo = liga.yo || {}, n = limpio(yo.n || (dc && dc.n) || 'Tú'), carta = k && liga.cartaDe(k), f = E && E.saldo != null ? 4000 - E.saldo : null;
+  const { liga, movil } = T, E = useExtras(dc), [q, setQ] = useState('carta'), [seguro, setSeguro] = useState(false), [m, setM] = useState('');
+  const w = liga.d.r2 + '/web/', k = (dc && dc.clave) || '', yo = liga.yo || {}, n = limpio(yo.n || (dc && dc.n) || 'Tú'), carta = k && liga.cartaDe(k), f = E && E.saldo != null ? 4000 - E.saldo : null, enMeta = !!(T.mg && T.mg.k === 'h');
   if (movil && !vhi) return null;
   const otros = (liga.d.tabla || []).filter((x) => x.k !== k).slice(0, 2), svs = ['FRZ', 'DRA', 'SR'];
-  const sale = () => { if (!seguro) { setSeguro(true); return; } setSeguro(false); extra({ historia: q }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
+  const sale = () => { if (!seguro) { setSeguro(true); return; } setSeguro(false); extra({ historia: q }).then((j) => { if (j && j.ok && enMeta) T.setMg(null); setM(j && j.ok ? '' : errExtra(j)); }); };
   return (
     <section className="td-hi" aria-labelledby="tdt0"><div className="an td-hh" id="tdhi">
       <div className="hv"><img className="hvf" src={w + 'h-' + q + '.webp'} alt="" loading="lazy" /><span className="hvb" aria-hidden="true"><i /></span><p className="hvn"><Cara k={k} n={n} t={38} /><b>{n}</b></p><p className="gr hvt">{HS[q][1]}</p>{q === 'carta' && carta ? <Tarjeta k={k} carta={carta} chica /> : null}</div>
@@ -166,7 +174,7 @@ export function SalHistorias({ T, dc, vhi }) {
         <h2 className="gr" id="tdt0">Sal en las historias</h2><p>Un círculo con tu cara, de primero en el lobby de todos, durante 24 horas. Tú eliges qué muestra.</p>
         <div className="hq" role="group" aria-label="Qué muestra tu historia">{Object.keys(HS).map((x) => <button type="button" key={x} aria-pressed={x === q} onClick={() => { setQ(x); setSeguro(false); }}>{HS[x][0]}</button>)}</div>
         <div className="hp"><Mon liga={liga} n="4.000" />{!dc ? <Bt t="v" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('t'); }}>Entra para salir</Bt> : E && E.historia ? <b className="hok">Ya estás en las historias</b>
-          : f > 0 ? <Bt t="k2" onClick={() => ir('pase/misiones')}>Cómo juntar más</Bt> : <Bt t={seguro ? 'v' : ''} onClick={sale} disabled={!E}>{seguro ? 'Sí, quiero salir' : 'Quiero salir'}</Bt>}
+          : f > 0 ? <Bt t="k2" hecho={enMeta} aria-pressed={enMeta} onClick={() => T.setMg(enMeta ? null : { k: 'h', n: 'Salir en las historias' })}>{enMeta ? 'Es tu meta' : 'Ponla de meta'}</Bt> : <Bt t={seguro ? 'v' : ''} onClick={sale} disabled={!E}>{seguro ? 'Sí, quiero salir' : 'Quiero salir'}</Bt>}
           <span role="status">{m || (!dc ? 'Al entrar arrancas con 5.000 puntos.' : E && E.historia ? 'Hasta ' + new Date(E.historia.hasta).toLocaleString('es', { weekday: 'long', hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\.$/, '') + '.' : f == null ? '' : f > 0 ? 'Te faltan ' + pts(f) + '.' : 'Te quedarían ' + pts(-f) + '.')}</span></div></div>
     </div></section>
   );

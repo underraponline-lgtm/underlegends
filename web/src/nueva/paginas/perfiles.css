@@ -1245,3 +1245,15 @@ button.pf-zga{width:100%;height:100%}
 .pf-zcm2 .pf-zfc9 input{min-height:54px;padding:0 14px}
 .pf-nx{min-height:44px;margin:-8px 0 -8px 8px;padding:0 4px;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.75}
 .pf-zcm2 li b button,.pf-zco0 b button{font:inherit;color:inherit}
+/* «Nivel N» abre qué es el nivel, como en la maqueta (la ventana es la compartida, ../ventana.css) */
+.pf-zni0 .pf-zn6{min-height:44px;margin:-9px 0;padding:0;font:inherit;font-stretch:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.fdw .pf-vn6{text-align:center;padding:0 20px;font-size:19px;font-weight:700}
+.fdw .pf-vn6 .gr{display:block;font-size:clamp(150px,18vw,230px);line-height:.8}
+.fdw .pf-vn6 p{margin-top:14px;overflow-wrap:anywhere}
+@media(max-width:740px){.fdw .pf-vn6 .gr{font-size:104px}.fdw .pf-vn6 p{margin-top:8px}}
+/* el botón guarda el ancho de su texto más largo: al tocarlo no se mueve lo de al lado (en la maqueta, dos()) */
+.pf-dos{display:grid}
+.pf-dos>i{grid-area:1/1;font-style:normal;text-align:center}
+.pf-dos>[aria-hidden=true]{visibility:hidden}
+.pf-zpv0 i:only-child{transform:none}
+.pf-zas.pf-zc9{padding-top:12px}

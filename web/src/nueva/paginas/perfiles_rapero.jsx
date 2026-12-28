@@ -31,6 +31,7 @@ import { ERR_LIBRE, libreAccion, useLibres } from '../../libres.js';
 import Abajo from './perfiles_abajo.jsx';
 import Momentos from './perfiles_momentos.jsx';
 import { VentanaReporte } from '../reportar.jsx';
+import { Ventana } from '../ventana.jsx';
 import Poco, { Silueta, partes, unaNoche } from './perfiles_poco.jsx';
 
 // las banderas de fondo que la maqueta trae dibujadas (R2, `web/bx-<cc>.webp`); las demás, la bandera de siempre
@@ -91,6 +92,9 @@ function claveDe(liga, k0, P) {
   const a = (liga.d.alias || {})[String(k).normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')];
   return a && (liga.T[a] || liga.X[a]) ? a : k;
 }
+
+/** Los textos de un botón que cambia, uno encima del otro: guarda el ancho del más largo (en la maqueta, `dos()`) */
+const Dos = ({ xs, i }) => <span className="pf-dos">{xs.map((x, j) => <i key={x} aria-hidden={j !== i || undefined}>{x}</i>)}</span>;
 
 /* ───────── compartir ───────── */
 function Compartir({ ruta, texto, llano, boton }) {
@@ -235,7 +239,7 @@ function TuYEl({ liga, k, f, D, dc }) {
   const ver = (v, s) => (!v ? <span role="img" aria-label="Todavía no">—</span> : s === '#' ? num(v) + '.º' : coma(v) + (s || ''));
   return (
     <div className="pf-ztu">
-      <h2>Tú y {n}</h2>
+      <h2>Tú {/^h?[ií](?![aeou])/i.test(n) ? 'e' : 'y'} {n}</h2>
       <div className="pf-zt3">
         <CaraN liga={liga} k={yo.k} n={yo.n} />
         <p className="pf-zms">{el + tu ? <><b className={tu > el ? 'pf-gg' : undefined}>{tu}</b><span>a</span><b className={el > tu ? 'pf-gg' : undefined}>{el}</b></> : <b>vs</b>}</p>
@@ -268,6 +272,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
   const pa = usePaseDe(k);
   const nvs = useNiveles();
   const nv = nvs && nvs[k];
+  const [nivel, setNivel] = useState(false);
   const rls = (useRoles() || {})[k] || [];
   useCrews();
   const cv = crewDe(k);
@@ -364,7 +369,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
               </p>
               {poco ? <p className="pf-zni0">{limpio((liga.svs[f.sv] || {}).nombre || '')}</p> : nv || pa ? (
                 <p className="pf-zni0">
-                  {nv ? <span className="pf-zn6">Nivel {nv[0]}</span> : null}{' '}
+                  {nv ? <button type="button" className="pf-zn6" onClick={() => setNivel(true)}>Nivel {nv[0]}</button> : null}{' '}
                   {pa && pa.nivel ? <b>Pase {pa.nivel}</b> : null}{' '}
                   {pa && pa.premium ? <b className="pf-pre">Premium</b> : null}
                 </p>
@@ -415,9 +420,9 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
             <div className="pf-zbo">
               {esYo ? <Boton chico tono="n" className="pf-bt pf-n pf-k" onClick={() => ir('cuenta')}>Editar mi perfil</Boton>
                 : f.nv ? <Boton chico className="pf-bt" onClick={() => ir('comunidad/rival')}>Buscar rival</Boton>
-                : f.solo || f.fuera ? null : <Boton chico className={cl('pf-bt', 'pf-zrt')} hecho={!!pend} aria-expanded={ret} onClick={() => { if (!dc) accion.entrar(); else { setMsgR(!liga.yo ? ERR_LIBRE.sin_perfil : ''); setRet(!ret); } }}>{pend ? 'Retado' : ret ? 'Cerrar' : 'Retar'}</Boton>}
+                : f.solo || f.fuera ? null : <Boton chico className={cl('pf-bt', 'pf-zrt')} hecho={!!pend} aria-expanded={ret} onClick={() => { if (!dc) accion.entrar(); else { setMsgR(!liga.yo ? ERR_LIBRE.sin_perfil : ''); setRet(!ret); } }}><Dos xs={['Retar', 'Cerrar', 'Retado']} i={pend ? 2 : ret ? 1 : 0} /></Boton>}
               {!esYo && typeof window.alternarSigo === 'function' ? (
-                  <Boton chico tono="n" hecho={sigo} className="pf-bt pf-n pf-k pf-zsg" aria-pressed={sigo} onClick={seguir}>{sigo ? 'Lo sigues' : 'Seguir'}</Boton>
+                  <Boton chico tono="n" hecho={sigo} className="pf-bt pf-n pf-k pf-zsg" aria-pressed={sigo} onClick={seguir}><Dos xs={['Seguir', 'Lo sigues']} i={sigo ? 1 : 0} /></Boton>
                 ) : null}
             </div>
             <div className="pf-zre2">{ret && !pend ? <div>
@@ -498,6 +503,13 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
           ) : null}
         </div></div>
       ) : null}
+      {nv ? (
+        <Ventana abierta={nivel} alCerrar={() => setNivel(false)} titulo="Hace cuánto está aquí" className="pf-vn"
+          v={<div className="pf-vn6"><b className="gr">{nv[0]}</b><p>El nivel de {limpio(f.n)}</p></div>} p={<Boton onClick={() => setNivel(false)}>Listo</Boton>}>
+          <p>El nivel dice qué tan antigua es una cuenta. Sube solo con todo lo que haces y nunca baja.</p>
+          <ul className="fd-ok"><li>No vuelve a cero cuando empieza otra temporada.</li><li>No da premios ni ventaja. Para eso está el Pase.</li></ul>
+        </Ventana>
+      ) : null}
     </section>
   );
 }
@@ -576,7 +588,7 @@ function Numeros({ liga, k, f, p, D, cs, esYo, poco, ir }) {
       {poco && !cs.length && !T.length && !S.length ? null : <div className="pf-zpu">
         {cs.length ? (
           <button type="button" onClick={() => setHoja('t')}>
-            <span className="pf-zp3">{cs.slice(0, 3).map((c) => <img key={c} alt="" src={liga.cartaUrl(k, c, true)} loading="lazy" />)}</span>
+            <span className="pf-zp3">{(poco ? cs.slice().reverse() : cs).slice(0, 3).map((c) => <img key={c} alt="" src={liga.cartaUrl(k, c, true)} loading="lazy" />)}</span>
             <b>Tarjetas</b><small>{['', 'Una abierta', 'Dos abiertas', 'Tres abiertas', 'Cuatro abiertas'][cs.length] || cs.length + ' abiertas'}</small>
           </button>
         ) : null}
@@ -700,15 +712,16 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
 function Rivales({ liga, k, f, p, D, esYo, ir }) {
   const fo = (useFondos() || {})[k];
   const [riv, setRiv] = useState(0);
+  const [marca, setMarca] = useState(''); // cuál de «los que marcan» tocaste: el mismo rival puede salir en dos
   const fila = useRef(null);
-  useEffect(() => { setRiv(0); }, [k]);
+  useEffect(() => { setRiv(0); setMarca(''); }, [k]);
   const E = D.evs.reduce((o, e) => { o[e.n] = e; return o; }, {});
   if (!D.rivs.length) return null;
   const R = D.rivs.slice(0, 24);
   const r = R[Math.min(riv, R.length - 1)];
   const rf = r.k ? liga.persona(r.k) : null;
   const L = (D.du || []).filter(([, n]) => { const q = liga.quien(n); return (q ? q.k : 'n:' + sinB(n).toLowerCase()) === r.id; });
-  const elegir = (id) => { const i = R.findIndex((x) => x.id === id); if (i >= 0) setRiv(i); };
+  const elegir = (id) => { const i = R.findIndex((x) => x.id === id); if (i >= 0) setRiv(i); return i >= 0; };
   // los que marcan (de perfil_v10.jsx, `Rivales4`)
   const M = [];
   const cla = D.rivs[0] && D.rivs[0].g + D.rivs[0].p >= 3 ? D.rivs[0] : null;
@@ -717,11 +730,12 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
   const mv = D.mejorVic;
   if (mv) M.push([tuSu(esYo, 'Tu mejor victoria', 'Su mejor victoria'), mv.f.n, mv.f.k, !esYo && liga.yo && liga.yo.k === mv.f.k ? 'Eres tú.' + (mv.ev ? ' Fue en ' + corto(mv.ev) : '') : 'El ' + mv.f.pos + ' de la Temporada' + (mv.ev ? ', en ' + corto(mv.ev) : ''), mv.f.k]);
   const ce = D.cercano;
-  if (ce) M.push([ce.arriba ? tuSu(esYo, 'El que tienes adelante', 'El que tiene adelante') : tuSu(esYo, 'El que te persigue', 'El que lo persigue'), ce.f.n, ce.f.k, 'Va ' + ce.f.pos + (D.rivs.some((x) => x.k === ce.f.k) ? '' : '. Todavía no se cruzan'), '', ce.f.k]);
+  if (ce) M.push([ce.arriba ? tuSu(esYo, 'El que tienes adelante', 'El que tiene adelante') : tuSu(esYo, 'El que te persigue', 'El que lo persigue'), ce.f.n, ce.f.k, 'Va ' + ce.f.pos + (D.rivs.some((x) => x.k === ce.f.k) ? '' : '. Todavía no se cruzan'), R.some((x) => x.id === ce.f.k) ? ce.f.k : '', ce.f.k]);
   // el clásico sale al cruzarse tres veces: mientras no haya, con quién va más cerca
   const casi = cla ? [] : D.rivs.filter((x) => x.g + x.p === 2);
   if (casi.length) M.push([tuSu(esYo, 'Tu clásico', 'Su clásico'), '', '', 'Sale al cruzarse tres veces. Con ' + (casi.length > 2 ? sinB(casi[0].n) + ' y otros ' + (casi.length - 1) : casi.map((x) => sinB(x.n)).join(' y ')) + tuSu(esYo, ' vas', casi.length > 1 ? ' van' : ' va') + ' dos', casi[0].id]);
   if (cla) M.push([tuSu(esYo, 'Tu clásico', 'Su clásico'), cla.n, cla.k, cla.g + ' a ' + cla.p + ' en ' + (cla.g + cla.p) + ' cruces', cla.id]);
+  const act = M.find((x) => x[1] && x[4] === r.id && x[0] === marca) || M.find((x) => x[1] && x[4] && x[4] === r.id);
   const e1 = eloDe(liga, k), e2 = rf ? eloDe(liga, rf.k) : null;
   const F = [['Temporada', f.pos, rf && rf.pos, '#', 1], ['Tarjeta', f.ovr, rf && rf.ovr], ['Competitivo', scDe(liga, f), scDe(liga, rf)],
     ['ELO', e1 && e1.elo, e2 && e2.elo], ['Duelos que gana', wrDe(f), wrDe(rf), '%']];
@@ -744,7 +758,7 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
         {M.length ? (
           <div className="pf-zrv" role="group" aria-label="Los que marcan">
             {M.map(([t, n, kk, d, id, va]) => (
-              <button key={t} type="button" aria-pressed={id && n ? r.id === id : undefined} onClick={() => (id ? elegir(id) : va ? ir('r/' + encodeURIComponent(va)) : undefined)}>
+              <button key={t} type="button" aria-pressed={id && n ? !!act && act[0] === t : undefined} onClick={() => { setMarca(t); if (id && elegir(id)) return; if (va || (id && kk)) ir('r/' + encodeURIComponent(va || kk)); }}>
                 {n ? <CaraN liga={liga} k={kk} n={n} /> : <i className="pf-gr">2/3</i>}<span><small>{t}</small>{n ? <b>{sinB(n)}</b> : null}{d}</span></button>
             ))}
           </div>

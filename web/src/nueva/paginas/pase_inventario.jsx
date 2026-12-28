@@ -3,7 +3,7 @@
 //
 // Tocar algo TUYO se lo pone y queda guardado (con «Deshacer»); tocar algo que no tienes es sólo probárselo. Guarda en los
 // mismos lugares que el Inventario de hoy (web/src/tags_inv.jsx): `tag-elige`, `marco-elige`, `carta-principal`, los looks y
-// `tienda-accion`. La tarjeta es la de verdad (`CartaViva`), y cada pieza de la Tienda, con tu foto y tu nombre (`armarX`).
+// `tienda-accion`. La tarjeta es la de verdad (`CartaViva`), y cada pieza de la Tienda, con tu foto y tu nombre (`armarReal`).
 // ⚠️ La frase, los emblemas, el estilo de juego, la foto de la tarjeta y la colección no van aquí (Dlx, 25/12/2026: viven en
 // Tu cuenta): sus direcciones de siempre (`#/inventario/temporada/juego`…) abren el de hoy, ver cuenta.jsx.
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -14,7 +14,8 @@ import { marcarVisto } from '../../inv_nuevos.js';
 import { useModsEstado } from '../../mods.js';
 import { pasePost, refrescarPases, usePases } from '../../pase.js';
 import { RANURA_FX, cartaDeFx, pedirArte } from '../../puesto.js';
-import { armarX, arteFondo, avatar, nombre, vista } from '../../tienda_vista.js';
+import { arteFondo, avatar, nombre, vista } from '../../tienda_vista.js';
+import { armarReal } from './tienda_vis.jsx';
 import { Boton, Cara } from '../piezas.jsx';
 import { MARCOS, RR, nTag, tagsDe } from './inv_opciones.js';
 import { W, img } from './pase_util.jsx';
@@ -79,7 +80,7 @@ export function Inventario({ liga, dc, carta0, ranura0, ir }) {
   }, [dcId, vuelta]); // eslint-disable-line react-hooks/exhaustive-deps
   const A0 = useArte(S ? S.arte_v : '', !con), A = A0 && !A0.mal ? A0 : null;
   useEffect(() => { let vivo = true; if (S && S.arte_v) pedirArte(S.arte_v).then((a) => { if (vivo && a) setArte(a); }); return () => { vivo = false; }; }, [S && S.arte_v]); // eslint-disable-line react-hooks/exhaustive-deps
-  const X = useMemo(() => (S && A ? armarX(liga, con ? dc : null, k, A.p, S.cat.piezas) : null), [S, A, liga, k]); // eslint-disable-line react-hooks/exhaustive-deps
+  const X = useMemo(() => (S && A ? armarReal(liga, con ? dc : null, k, A.p, S.cat.piezas) : null), [S, A, liga, k]); // eslint-disable-line react-hooks/exhaustive-deps
   useFotosVivas(raiz);
   useCrews(con ? 'todas' : 'nada');
   const EC = con ? edicionDe(k) : null;

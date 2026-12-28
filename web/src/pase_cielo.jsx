@@ -17,14 +17,6 @@ import { Objeto } from './pase_objetos.jsx';
 const ERRORES = { no_miembro: 'El CIELO es de los miembros de DRA, como el Pase.', nivel: 'Todavía no llegas a ese nivel del CIELO.',
   sin_cielo: 'El CIELO todavía no está abierto.' };
 
-/** ☁️ El CIELO dibujado en un nivel de prueba (la página Mods): `n` niveles del CIELO, sin nada cobrado. Pura */
-export function cieloDePrueba(cfg, n) {
-  const c = cfg && cfg.cielo;
-  if (!c) return null;
-  const k = Math.max(0, Math.min(c[3], n));
-  return { n: k, lleva: Math.round(c[0] / 2), de: c[0], cada: c[1], cofre: c[2], nombre: cfg.cielo_cofre || 'Flight case', max: c[3],
-    desde: cfg.niveles || 50, cobrados: [], pendientes: k };
-}
 
 /** «Cobraste 3 Dragón Drops y un Flight case.» */
 function cobrado(d, nombre) {

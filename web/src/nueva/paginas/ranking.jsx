@@ -591,7 +591,7 @@ const EJES = [
   ['Esta semana', (f, c) => semDe(c.sem, f.k), (v) => num(v)],
 ];
 const OPCIONES = [['auto', 'Negro'], ['bandera', 'Tu bandera'], ['servidor', 'Tu servidor'], ['crew', 'Tu crew'], ['mia', 'Tu imagen']];
-function CaraACara({ r, rk, c, f, yoK, mira, fondos, ir, explica }) {
+function CaraACara({ r, rk, c, f, yoK, mira, fondos, ir, explica, compartir, dijo }) {
   const [va, setVa] = useState('');
   const liga = c.liga;
   const g0 = de(r.g0, c);
@@ -651,7 +651,7 @@ function CaraACara({ r, rk, c, f, yoK, mira, fondos, ir, explica }) {
       </dl>
       {f.fc ? <p className="fr">Compite, pero todavía no tiene cuenta. Por eso no ocupa puesto.</p> : null}
       <div className="ac">
-        {destino(f) ? <Boton tono="m" onClick={() => ir(destino(f))}>{yo_ ? 'Ver mi perfil' : g0 ? 'Ver su gente' : 'Ver su perfil'}</Boton> : null}
+        {yo_ ? <Boton tono="m" onClick={compartir}>{dijo || 'Compartir'}</Boton> : destino(f) ? <Boton tono="m" onClick={() => ir(destino(f))}>{g0 ? 'Ver su gente' : 'Ver su perfil'}</Boton> : null}
         {!yo_ && !g0 && !mira && yoK && base !== 'glo' && t ? <button type="button" className="lk" onClick={() => ir('rival')}>Invitar a rapear</button> : null}
       </div>
     </aside>
@@ -787,7 +787,8 @@ export default function Ranking({ liga, ruta, ir }) {
   const ccTabla = paises;
   const iYo = yoK && !filt ? vis.findIndex((f) => f.k === yoK) : -1;
   // tu fila, aunque quede más abajo de lo que se ve: con la de arriba y la de abajo
-  const desde = iYo >= tope ? Math.max(tope, iYo - 1) : -1;
+  // si quedan tres o menos en el medio, salen: un aviso de «1 en el medio» ocupa más que esa fila
+  const desde = iYo >= tope ? (iYo - 1 - tope <= 3 ? tope : iYo - 1) : -1;
   const cola = desde >= 0 ? vis.slice(desde, iYo + 2) : [];
   const selF = sel ? L.find((f) => idDe(f) === sel) || null : null;
   const deLado = selF || (!angosto ? reyes(L).find((x) => x.k !== yoK) || null : null);
@@ -847,7 +848,7 @@ export default function Ranking({ liga, ruta, ir }) {
         <li key={'dv' + f.dv} className="cor2" style={{ background: (liga.d.div.c || [])[f.dv] }}>{(liga.d.div.n || [])[f.dv] || ''}<span>{pl(divs[f.dv], 'rapero')}</span></li>
       ) : null,
       <Fila key={k} r={r} rk={rk} c={c} f={f} i={i} w={w} mia={mia} tuya={mia && !g0 && !mirando} sel={abierta} alTocar={() => tocar(f)} fondo={fondoDe(f)}>
-        {abierta && angosto && selF ? <CaraACara r={r} rk={rk} c={c} f={selF} yoK={yoK} mira={mirando} fondos={fondos} ir={ir} explica={explica} /> : null}
+        {abierta && angosto && selF ? <CaraACara r={r} rk={rk} c={c} f={selF} yoK={yoK} mira={mirando} fondos={fondos} ir={ir} explica={explica} compartir={compartir} dijo={dijo} /> : null}
       </Fila>,
       corte && f.p === corte[0] ? <li key="corte" className="cor2">{corte[1]}<span>{corte[3]}</span></li> : null,
     ];
@@ -926,7 +927,7 @@ export default function Ranking({ liga, ruta, ir }) {
               </p>
               <button type="button" className="bt k kvm" hidden={vis.length <= tope} onClick={() => setTope(tope + 20)}>Ver más raperos</button>
             </div>
-            {!angosto && deLado ? <CaraACara r={r} rk={rk} c={c} f={deLado} yoK={yoK} mira={mirando} fondos={fondos} ir={ir} explica={explica} /> : !angosto ? <aside className="kco" aria-label="Cara a cara" /> : null}
+            {!angosto && deLado ? <CaraACara r={r} rk={rk} c={c} f={deLado} yoK={yoK} mira={mirando} fondos={fondos} ir={ir} explica={explica} compartir={compartir} dijo={dijo} /> : !angosto ? <aside className="kco" aria-label="Cara a cara" /> : null}
           </div>
         </div>
       </section>

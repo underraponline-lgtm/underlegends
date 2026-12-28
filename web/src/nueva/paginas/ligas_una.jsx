@@ -8,7 +8,7 @@ import { limpio, num, siglaDe, utc } from '../../liga.js';
 import { Boton, Hoja } from '../piezas.jsx';
 import { escena, nombreSv, copiar } from './eventos_util.jsx';
 import { Avisame, CIERRE, Car, Faq, Flecha, Flechas, Lo, Nom, W, aLiga, aPerfil, cap, cartaLiga, cierreDe, coma, conDetalle, diaCorto, diaDe, diaSin, estadoLiga,
-  enPalabras, etiquetaTemp, fondoH, herramientas, ju, numerosDe, pl, tituloFecha, tituloVideo, topCierre, useAhora, useDetalle, useFila, useVotoLiga } from './ligas_util.jsx';
+  enCristiano, enPalabras, etiquetaTemp, fondoH, herramientas, ju, numerosDe, pl, tituloFecha, tituloVideo, topCierre, useAhora, useDetalle, useFila, useVotoLiga } from './ligas_util.jsx';
 import { Afiche, Cuando, Marca, Punteros, bajada, titular } from './ligas_lista.jsx';
 
 const largo = (t) => (t.length > 38 ? ' xl' : t.length > 26 ? ' la' : '');
@@ -262,7 +262,7 @@ export function Liga({ liga, id }) {
           <div className="lg-tx">
             <a className="lk vo" href="#/ligas">Todas las ligas</a>
             {vieja && ls.some((x) => x.id === L.liga) ? <a className="lk vo" href={aLiga(L.liga)}>La temporada de ahora</a> : null}
-            <p className="kk"><Lo sv={L.sv} /><span>{L.n}{et ? ', ' + et : ''}<small>{sv}</small></span><Marca e={e} vivo={vivo} /></p>
+            <p className={'kk' + (et ? ' et' : '')}><Lo sv={L.sv} /><span>{L.n}{et ? ', ' + et : ''}<small>{sv}</small></span><Marca e={e} vivo={vivo} /></p>
             <h1 className={'gr' + largo(tit)}>{tit}</h1>
             <p className="q">{vivo ? vivo.txt || '' : bajada(L, e, h)}</p>
             <Cuando liga={liga} L={L} e={e} vivo={vivo} />
@@ -362,13 +362,13 @@ export function Liga({ liga, id }) {
       <Faq titulo="Cómo funciona" id="lgs-como" className="lg-i-como">
         <details open>
           <summary>El formato</summary>
-          {(inf.fmt || []).length ? inf.fmt.map((p) => <p key={p}>{p}</p>)
+          {(inf.fmt || []).length ? inf.fmt.map((p) => <p key={p}>{enCristiano(p)}</p>)
             : <p>{sv} todavía no publicó su reglamento. Lo que se ve en la tabla: 3 puntos por ganar directo, 2 y 1 si va a réplica.</p>}
-          {inf.fuente ? <p className="nota">{inf.fuente}. Si algo cambió, vale lo que diga su servidor.</p> : null}
+          {inf.fuente ? <p className="nota">{enCristiano(inf.fuente)}. Si algo cambió, vale lo que diga su servidor.</p> : null}
         </details>
         {hist.length ? (
           <details><summary>Los campeones</summary>
-            {hist.slice().reverse().map(([tt, c, nota, cid]) => <p key={tt + c}><b>{h.ak(c)}</b>, {cid ? <a className="lk" href={aLiga(cid)}>{tt}</a> : tt}{nota ? '. ' + cap(nota) : ''}.</p>)}
+            {hist.slice().reverse().map(([tt, c, nota, cid]) => <p key={tt + c}><b>{h.ak(c)}</b>, {cid ? <a className="lk" href={aLiga(cid)}>{tt}</a> : tt}{nota ? '. ' + cap(enCristiano(nota)) : ''}.</p>)}
           </details>
         ) : null}
         {staff.length ? (
@@ -481,7 +481,7 @@ export function Clausura({ liga, cual = 'temporada' }) {
         ['¿Cuándo son las batallas?', 'En enero. La fecha se anuncia cuando cierre la Temporada.'],
         [comp ? '¿Y la Clausura?' : '¿Y el del Competitivo?', comp ? 'Es el otro evento de 16: los primeros de la Temporada, en una llave desde octavos. Quien está entre los 16 de los dos rankings compite en los dos.'
           : 'Es el otro evento de 16: los primeros del Competitivo compiten entre ellos. Quien está entre los 16 de los dos rankings compite en los dos.']]}>
-        <p><a className="lk" href={'#/ligas/' + (comp ? 'clausura' : 'competitivo')}>{comp ? 'Ver la Clausura' : 'Ver el evento del Competitivo'}</a></p>
+        <p style={{ marginTop: 18 }}><a className="lk" href={'#/ligas/' + (comp ? 'clausura' : 'competitivo')}>{comp ? 'Ver la Clausura' : 'Ver el evento del Competitivo'}</a></p>
       </Faq>
     </>
   );

@@ -16,7 +16,7 @@ export const nomPais = (cc) => PAIS[cc] || String(cc || '').toUpperCase();
 export const sin = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 export const mayus = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
 export const plural = (n, uno, varios) => num(n) + ' ' + (n === 1 ? uno : varios);
-export const seguidores = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' millones' : n >= 1e4 ? Math.round(n / 1e3) + ' mil' : num(n));
+export const seguidores = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' millones de' : n >= 1e4 ? Math.round(n / 1e3) + ' mil' : num(n));
 export const igUrl = (ig) => 'https://www.instagram.com/' + encodeURIComponent(ig) + '/';
 export const kmTx = (k) => num(k < 100 ? Math.round(k) : Math.round(k / 10) * 10) + ' km';
 export const cercaTx = (k) => (k < 5 ? 'en tu ciudad' : 'a ' + kmTx(k) + ' de ti');
@@ -77,7 +77,7 @@ export function horaDe(liga, h) {
   const muestra = String(hora(new Date(2026, 0, 1, 15, 0)) || '');
   const cola = /\s*[ap]\.?\s?m\.?/i.exec(muestra);
   if (!cola) return x + ':' + m[2];
-  return (x % 12 || 12) + ':' + m[2] + cola[0].replace(/[ap]/i, (c) => (x < 12 ? (c === c.toUpperCase() ? 'A' : 'a') : (c === c.toUpperCase() ? 'P' : 'p')));
+  return (x % 12 || 12) + (m[2] === '00' ? '' : ':' + m[2]) + cola[0].replace(/[ap]/i, (c) => (x < 12 ? (c === c.toUpperCase() ? 'A' : 'a') : (c === c.toUpperCase() ? 'P' : 'p')));
 }
 
 const CIRCUITOS = [['FMS', /^FMS\b/i, 'La Freestyle Master Series: las ligas oficiales de cada país.'],
@@ -93,7 +93,7 @@ export function armar(R, hoy) {
   const F = fechasDe(hoy);
   const una = (p, i, pro) => ({ i, pro, ig: p.ig, n: limpio(p.nombre || p.ig) || p.ig, cc: p.cc, ci: p.ciudad || '', t: p.tipo, seg: p.seguidores || 0, ul: p.ultimo || '',
     lat: p.lat, lng: p.lng, lo: p.logo || '', col: /^#[0-9a-f]{6}$/i.test(p.col || '') ? p.col : '#29b298', fi: p.fija && p.fija.dia ? p.fija : null,
-    km: typeof p.km === 'number' ? p.km : null, ev: [], h: (R.archivo && R.archivo[p.ig]) || [], na: (R.archivo_n && R.archivo_n[p.ig]) || 0 });
+    km: R.geo && typeof p.km === 'number' ? p.km : null, ev: [], h: (R.archivo && R.archivo[p.ig]) || [], na: (R.archivo_n && R.archivo_n[p.ig]) || 0 });
   const eventos = (L, por) => (L || []).filter((e) => e && e.fecha >= hoy && por[e.ig])
     .sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : String(a.hora || '99').localeCompare(String(b.hora || '99'))))
     .map((e) => { const p = por[e.ig], x = { p, f: e.fecha, h: e.hora || '', l: lugarBueno(e.lugar), k: e.link || '', a: e.img || '', id: e.ig + e.fecha }; p.ev.push(x); return x; });
@@ -122,7 +122,7 @@ export function armar(R, hoy) {
   (R.bloqueadas || []).forEach((b) => {
     if (!b || !PAIS[b.cc] || !Number.isFinite(b.lat) || !Number.isFinite(b.lng)) return;
     const c = ciudad(b.cc, b.ciudad || ''); c.bloq += 1; c.las.push(b.lat); c.los.push(b.lng);
-    if (typeof b.km === 'number' && !(c.km <= b.km)) c.km = b.km;
+    if (R.geo && typeof b.km === 'number' && !(c.km <= b.km)) c.km = b.km;
   });
   const CL = Object.values(CI);
   const PA = {};

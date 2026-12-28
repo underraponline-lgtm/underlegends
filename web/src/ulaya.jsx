@@ -110,9 +110,9 @@ function Respuesta({ r, sug, onIr, onTema, onNinguna }) {
 }
 
 /** `burbuja` (`{t, temas}`) es la de la página nueva: el título de donde estás, sus cuatro dudas y una respuesta a la vez */
-export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar, burbuja, estilo }) {
+export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar, burbuja, estilo, pide = '' }) {
   const [charla, setCharla] = useState(CHARLA);
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(pide);
   const [lista, setLista] = useState(false);
   const [casa, setCasa] = useState(true);      // en la burbuja: las dudas, o la última respuesta
   const caja = useRef(null);

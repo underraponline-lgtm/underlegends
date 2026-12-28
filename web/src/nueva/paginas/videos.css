@@ -317,7 +317,7 @@
 @media(max-width:1000px){.vd :is(#arriba,.vd-es) .rt-b{position:static;grid-column:1;grid-row:2;justify-self:end;align-self:start}.vd .vd-tx{grid-column:1;grid-row:2}.vd .vd-tx .kk{padding-right:140px;min-height:44px;display:flex;align-items:center;margin-bottom:4px}}
 @media(max-width:640px){.vd .vd-fj{top:64px}}
 @media(max-width:360px){.vd .rl-fe small{display:none}}
-.vd .vd-bu,.vd .vd-tu,.vd :is(#vdco,.vd-co),.vd :is(#vdmi,.vd-mi),.vd .vd-su{scroll-margin-top:44px}
+.vd .vd-bu,.vd .vd-tu,.vd :is(#vdco,.vd-co),.vd :is(#vdmi,.vd-mi),.vd .vd-su{scroll-margin-top:108px}
 .vd :is(#vdsc,.vd-sc)>button{position:relative;display:block}
 .vd :is(#vdsc,.vd-sc).corre>button{overflow:hidden}
 .vd :is(#vdsc,.vd-sc).corre .vd-t:after{display:none}
@@ -423,3 +423,5 @@
 .vd .vd-ve{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
 .vd .vd-ve .vd-so{min-width:52px;height:52px;padding:0 13px;display:flex;align-items:center;gap:10px;background:#030304;color:#fff;font-size:17px}
 .vd .vd-ve .vd-so.no{visibility:hidden}
+/* 28/12: el renglón de abajo es largo cuando el título no trae los dos nombres («… RESPONDIÓ AL INSTANTE»): en el celular, dos renglones */
+@media(max-width:700px){.vd .vd-c small{-webkit-line-clamp:2}}

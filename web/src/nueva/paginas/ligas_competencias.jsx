@@ -4,7 +4,7 @@
 // ⚠️ La Copa de 16 (anotarse) no se dibuja: todavía no existe. Acordar la hora con tu
 // rival es `ligas_acordar.jsx`. «Lo que puede venir» de la maqueta eran ideas sin fecha: no va.
 import { useEffect, useMemo, useState } from 'react';
-import { hora, num, utc } from '../../liga.js';
+import { hora, limpio, num, utc } from '../../liga.js';
 import { dondeEstoy, nombreDe, nombreLiga, todasLasLigas, useCompetencias } from '../../competencias_datos.js';
 import { Boton } from '../piezas.jsx';
 import Acordar, { AcordarLink } from './ligas_acordar.jsx';
@@ -259,7 +259,7 @@ export default function Competencias({ liga, sub }) {
               <div>
                 <h3 className="gr">Los jurados con mejor nota</h3>
                 <ul className="lg-iv">{jurados.map(([k, f]) => (
-                  <li key={k}><Car k={liga.existe(k) ? k : ''} n={f.n || N(k)} z={52} /><span><b>{liga.existe(k) ? N(k) : f.n || N(k)}</b><small>Nota {coma(Number(f.nota).toFixed(1))} de 10, en {pl(f.v, 'voto', 'votos')}</small></span></li>
+                  <li key={k}><Car k={liga.existe(k) ? k : ''} n={f.n || N(k)} z={52} /><span><b>{liga.existe(k) ? N(k) : limpio(f.n || N(k)).replace(/^#\d+\s*\|\s*/, '') || N(k)}</b><small>Nota {coma(Number(f.nota).toFixed(1))} de 10, en {pl(f.v, 'voto', 'votos')}</small></span></li>
                 ))}</ul>
               </div>
             ) : null}

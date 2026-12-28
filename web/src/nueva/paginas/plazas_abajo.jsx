@@ -89,7 +89,7 @@ export function Gente({ liga, cc, ir }) {
   return (
     <section className="pl-gen" aria-labelledby="plge1"><div className="an">
       <div><h2 className="gr" id="plge1">No vayas solo</h2><p>{suyos ? 'Raperos de ' + nomPais(cc) + ' que ya compiten en la Liga. Escríbele a uno y vayan juntos.' : 'Raperos que ya compiten en la Liga. Escríbele a uno y vayan juntos.'}</p></div>
-      <ul>{G.map((f) => <li key={f.k}><button type="button" onClick={() => ir('rapero/' + encodeURIComponent(f.k))}><Cara k={f.k} n={f.n} t={72} className="pl-ca1" /><b>{limpio(f.n)}</b></button></li>)}</ul>
+      <ul>{G.map((f) => <li key={f.k}><button type="button" onClick={() => ir('r/' + encodeURIComponent(f.k))}><Cara k={f.k} n={f.n} t={72} className="pl-ca1" /><b>{limpio(f.n)}</b></button></li>)}</ul>
       <Bt k onClick={() => ir('ranking')}>Ver más raperos</Bt>
     </div></section>
   );

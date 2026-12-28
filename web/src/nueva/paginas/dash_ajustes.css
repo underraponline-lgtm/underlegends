@@ -1,0 +1,14 @@
+/* 🎛️ AJUSTES: sólo lo que el artifact no tenía (28/12/2026). Lo demás sale de dash_maq.css */
+#sfm .aj .aj-l { max-height: 460px; overflow-y: auto; overscroll-behavior: contain; }
+#sfm .aj .aj-uno { grid-template-columns: minmax(0, 1fr); }
+#sfm .aj .aj-n { width: 112px; min-width: 0; min-height: 44px; text-align: center; }
+#sfm .aj .sf-tb .aj-n { width: 100%; max-width: 128px; }
+#sfm .aj .aj-dos { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+#sfm .aj .aj-op { margin-top: 12px; }
+#sfm .aj .aj-ab { border-top: 0; padding-top: 0; }
+#sfm .aj .aj-ab > div { width: 100%; }
+#sfm .aj .aj-ab .sf-fo { margin-top: 0; }
+#sfm .aj .aj-cat { display: block; }
+#sfm .aj .aj-vs { display: block; width: 96px; height: 54px; object-fit: cover; }
+#sfm .aj .aj-sube { cursor: pointer; }
+#sfm .aj .aj-sube:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }

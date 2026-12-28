@@ -85,3 +85,17 @@
 .pz .itc .tag.t1{border-width:1.6px}.pz .itc .tag.t3{border-color:rgba(255,255,255,.24)!important}.pz .itc .tag.t4{border-color:rgba(255,255,255,.14)!important}
 /* el sello «boceto» que traen algunos fondos de la Tienda no va en la página nueva (la maqueta no lo lleva) */
 .pz .ta-raiz .ta-boceto{display:none}
+/* «Hoy» trae tres como en la maqueta, pero puede traer más (las de la semana pasada, las de los nuevos): cada una con su ancho, y las que no entran
+   pasan abajo. En una sola fila quedaban de una palabra por renglón (Dlx, 28/12/2026) */
+@media(min-width:741px){.pz.pz.pz.pz .pk-h.uno ol:has(>li:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}}
+/* el nombre de cada premio de la gira, sin partir palabras: «Temporada» no entraba en su columna y caía en cinco renglones. `--l` son las letras de
+   su palabra más larga: la letra se achica sólo si esa palabra no cabe, y nunca baja de 16 */
+.pz.pz .m3-de .m3-h{container-type:inline-size;min-width:0}
+.pz.pz .m3-de .m3-b h3{font-size:clamp(16px,calc(100cqi/(var(--l,9)*.545)),25px);hyphens:auto}
+@media(max-width:1000px){.pz.pz .m3-de .m3-b h3{font-size:clamp(16px,calc(100cqi/(var(--l,9)*.545)),24px)}}
+/* lo que llevas puesto en cada parte del Inventario se lee entero («País · República Dominicana»): pasa al renglón de abajo */
+.pz.pz .ps-pt button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
+.pz.pz .ps-pt span{white-space:normal;overflow:visible;overflow-wrap:break-word;line-height:1.15}
+
+/* Mods, Probar: la franja que avisa que es una vista */
+.pz .pz-mod p{margin:12px 0;padding:10px 14px;background:var(--a);color:#0b0b0c;font-weight:700}

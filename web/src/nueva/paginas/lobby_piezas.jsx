@@ -58,25 +58,50 @@ export function UltimaHora({ liga, ir }) {
   }, [liga, v0, lv]);
   const [i, setI] = useState(0);
   const n = O.length, j = Math.min(i, Math.max(0, n - 1));
+  // como en la maqueta: corre sólo con la tira a la vista, se frena con el mouse o el foco encima, lo que no cabe se desliza y la
+  // barrita de abajo cuenta lo que falta para la que sigue
+  const tira = useRef(null), barra = useRef(null), ani = useRef(null);
+  const [vista, setVista] = useState(false);
   useEffect(() => {
-    if (!n) return undefined;
-    verUH(O[j].k);
-    if (j >= n - 1 || quieto()) return undefined;
-    const t = setTimeout(() => setI(j + 1), 14000);
-    return () => clearTimeout(t);
-  }, [O, j, n]);
+    const el = tira.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setVista(true); return undefined; }
+    const o = new IntersectionObserver((e) => setVista(e[e.length - 1].isIntersecting), { threshold: 0.9 });
+    o.observe(el);
+    return () => o.disconnect();
+  }, [n > 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!n || !vista) return undefined;
+    const t = setTimeout(() => verUH(O[j].k), 4000);
+    const T = tira.current && tira.current.querySelector('.uh-t'), s = T && T.querySelector('span');
+    let dura = 14000;
+    if (s) {
+      s.classList.remove('la');
+      const f = s.offsetWidth + s.offsetLeft - T.offsetLeft + 16 - T.offsetWidth;
+      if (f > 4 && !quieto()) {
+        const d = Math.max(5, f / 26);
+        s.style.setProperty('--x', -f + 'px'); s.style.setProperty('--d', d + 's'); s.classList.add('la');
+        dura = Math.max(14000, d * 1000 + 7000);
+      }
+    }
+    if (j < n - 1 && !quieto() && barra.current && barra.current.animate) {
+      const a = barra.current.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: dura });
+      ani.current = a; a.onfinish = () => setI(j + 1);
+    }
+    return () => { clearTimeout(t); if (ani.current) { ani.current.onfinish = null; ani.current.cancel(); ani.current = null; } };
+  }, [O, j, n, vista]);
+  const frena = () => { if (ani.current) ani.current.pause(); }, sigue = () => { if (ani.current && ani.current.playState === 'paused') ani.current.play(); };
   if (!n) return null;
   const o = O[j], ult = j === n - 1;
   const abrir = () => { const u = String(o.link || ''); if (o.ir) ir(o.ir); else if (/^#\//.test(u)) ir(u); else if (u) abrirAfuera(u); else ir('publicaciones'); };
   return (
-    <section className="uh" aria-label="Última hora"><div className="an">
+    <section className="uh" aria-label="Última hora" ref={tira} onPointerEnter={(e) => { if (e.pointerType === 'mouse') frena(); }} onPointerLeave={sigue} onFocus={frena} onBlur={sigue}><div className="an">
       <div className="uh-l co" id="uhl" key={o.k}><b id="uhb">Última hora</b>
         <button type="button" className="uh-t" id="uht" onClick={abrir}>
           {o.sv ? <Escudo sv={o.sv} t={36} /> : <img src="/ul.png" alt="" />}
           <span><b>{o.a}</b>{o.b ? ' ' + o.b : ''}</span>
         </button>
-        <button type="button" className="uh-c" id="uhc" aria-label="Ver la siguiente noticia" disabled={ult} onClick={() => setI(j + 1)}>{ult ? (n > 1 ? 'Última' : '') : (j + 1) + ' de ' + n}</button>
-        <i aria-hidden="true" />
+        <button type="button" className="uh-c" id="uhc" aria-label="Ver la siguiente noticia" disabled={ult} onClick={() => { verUH(o.k); setI(j + 1); }}>{ult ? (n > 1 ? 'Última' : '') : (j + 1) + ' de ' + n}</button>
+        <i aria-hidden="true" ref={barra} />
       </div>
     </div></section>
   );
@@ -216,7 +241,26 @@ const SIN_NOMBRE = /^(sin título|(la )?llave #?\s*\d+)$/i;
 function Dichos({ liga, it }) {
   const hilo = delHilo(it, liga.ahora).filter((c) => c.et === 'v' && c.tx).slice(-3);
   if (!hilo.length) return null;
-  return <ul className="hil">{hilo.map((c) => <li key={c.id}><Cara k={c.k} n={c.n} t={0} /><p><b>{autorDe(liga, c)}</b>{limpio(c.tx)}</p></li>)}</ul>;
+  return <ul className="hil">{hilo.map((c) => <Dicho key={c.id} liga={liga} c={c} />)}</ul>;
+}
+/** Un comentario. El tuyo recién publicado (diez minutos) dice «Tú» y se puede deshacer, que es borrarlo de verdad */
+function Dicho({ liga, c }) {
+  const E = useComentarios();
+  const yo = quienMira().dc, mio = !!(yo && yo.clave && c.k === yo.clave), t = Number(c.t) || utc(c.t);
+  const nuevo = mio && !!c.c && Math.abs(Date.now() - t) < 6e5;
+  const [va, setVa] = useState(false);
+  const quita = async () => {
+    if (va || !W.conCuenta) return;
+    setVa(true);
+    let j = null;
+    try { j = await W.conCuenta('/api/avisos/comentario-borrar', { c: c.c }, 'p'); } catch (e) { j = null; }
+    setVa(false);
+    if (j && j.ok) { E.mios.borrados = Object.assign({}, E.mios.borrados, { [c.c]: 1 }); E.oyentes.forEach((f) => f()); }
+  };
+  return (
+    <li className={nuevo ? 'mio' : undefined}><Cara k={c.k} n={c.n} t={0} /><p><b>{nuevo ? 'Tú' : autorDe(liga, c)}</b>{limpio(c.tx)}</p>
+      {nuevo ? <button type="button" className="des" disabled={va} onClick={quita}>Deshacer</button> : null}</li>
+  );
 }
 function Fuego({ it, A, de }) {
   if (!it.id || !FELICITA[it.tipo]) return null;
@@ -246,7 +290,7 @@ function Escribir({ it, de }) {
   const id = 'e-' + String(it.id).replace(/[^\w-]/g, '');
   return (
     <>
-      <button type="button" className="cmt" aria-expanded={abierto} onClick={() => setAbierto((v) => !v)}>Comentar</button>
+      <button type="button" className="cmt" aria-expanded={abierto} onClick={() => setAbierto((v) => !v)}>{abierto ? 'Cerrar' : 'Comentar'}</button>
       <div className="esc" hidden={!abierto}>
         <div className="rap">{RAPIDAS.map((t) => <button key={t} type="button" disabled={va} onClick={() => mandar(t)}>{t}</button>)}</div>
         <form onSubmit={(e) => { e.preventDefault(); mandar(campo.current && campo.current.value); }}>
@@ -566,7 +610,7 @@ function noticiasDe(liga) {
   return N.slice(0, 5);
 }
 export function Noticias({ liga, ir }) {
-  const E = useComentarios();
+  useComentarios();
   const N = useMemo(() => noticiasDe(liga), [liga]);
   const [i, setI] = useState(0);
   const [ve, setVe] = useState(false);
@@ -582,7 +626,8 @@ export function Noticias({ liga, ir }) {
     return () => { raiz.removeEventListener('pointerdown', f); W.removeEventListener('keydown', k); };
   }, [ve]);
   const n = Math.min(i, N.length - 1), x = N[n];
-  const hilo = useMemo(() => (x && x.it ? delHilo(x.it, liga.ahora).filter((c) => c.et === 'v' && c.tx) : []), [x, liga, E.por]); // eslint-disable-line react-hooks/exhaustive-deps
+  // sin guardar: lo que acabas de escribir (o deshacer) tiene que verse ya, y eso no cambia `por`
+  const hilo = x && x.it ? delHilo(x.it, Date.now()).filter((c) => c.et === 'v' && c.tx) : [];
   if (!x) return null;
   const r2 = liga.d && liga.d.r2;
   // la del lunes trae todos los multiplicadores: aquí van los tres más altos, y el resto está en la tira de arriba
@@ -615,7 +660,7 @@ export function Noticias({ liga, ir }) {
       {x.it ? (
         <div className={'nt' + (hilo.length ? '' : ' lb-vac')} hidden={!ve}>
           {hilo.length ? null : <p className="lb-nadie">Todavía nadie comentó. Empieza tú.</p>}
-          <ul className="hil" tabIndex={0} aria-label="Comentarios" hidden={!hilo.length}>{hilo.map((c) => <li key={c.id}><Cara k={c.k} n={c.n} t={0} /><p><b>{autorDe(liga, c)}</b>{limpio(c.tx)}</p></li>)}</ul>
+          <ul className="hil" tabIndex={0} aria-label="Comentarios" hidden={!hilo.length}>{hilo.map((c) => <Dicho key={c.id} liga={liga} c={c} />)}</ul>
           <div className="esc">
             <div className="rap">{NOTI_RAP.map((t) => <button key={t} type="button" disabled={va} onClick={() => mandar(t)}>{t}</button>)}</div>
             <form onSubmit={(e) => { e.preventDefault(); mandar(campo.current && campo.current.value); }}>

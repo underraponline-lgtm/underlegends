@@ -372,7 +372,7 @@ function Numeros({ liga, svs, ir }) {
   const com = liga.d.comunidad || {};
   const dias = (((liga.d.actividad || {}).dias) || []).slice(-14).map(([d, o]) => [d, Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0)]);
   const evs = svs.reduce((a, s) => a + (s.ev || 0), 0);
-  const filas = [[com.personas, 'personas en los ' + svs.length + ' servidores'], [liga.d.gente, 'raperos ya compitieron'], [evs, 'eventos en la temporada'], [(liga.d.ret || {}).sem, 'raperos nuevos en 7 días']].filter((x) => x[0] > 0);
+  const filas = [[com.personas, 'personas en los servidores'], [liga.d.gente, 'raperos ya compitieron'], [evs, 'eventos en la temporada'], [(liga.d.ret || {}).sem, 'raperos nuevos en 7 días']].filter((x) => x[0] > 0);
   if (!filas.length) return null;
   const m = Math.max(1, ...dias.map((a) => a[1])), t = dias.reduce((a, b) => a + b[1], 0);
   const dow = (d) => DIAS[new Date(d + 'T12:00:00Z').getUTCDay()];

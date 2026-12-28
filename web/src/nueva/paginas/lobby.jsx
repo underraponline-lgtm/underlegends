@@ -6,6 +6,7 @@
 // ⚠️ Una sola ventana sola por día (`unaPorDia()`): lo demás espera a que lo toquen.
 // ✍️ la letra a mano sale de la página misma: la regla de seguridad (`font-src` de _headers) no deja traerla del R2 (28/12/2026)
 import LETRA_MANO from '../letras/caveat-brush.woff2?url';
+import { abrirPremium } from '../premium.jsx';
 import { cerrarLaDeHoy, quiereCamino, unaPorDia } from '../una_dia.js';
 import { LoQuePaso } from './lobby_paso.jsx';
 import { useAjx } from '../ajustes_nueva.js';
@@ -21,6 +22,8 @@ import { avance, usePase } from '../../pase.js';
 import { linksDe, useAhora } from '../../ahora_mismo.jsx';
 import { abrirPrimero, useDrops } from '../../drops.jsx';
 import { Boton, Cara, Escudo, Foto, Hoja, escena } from '../piezas.jsx';
+import { callaBeat, suenaBeat } from './lobby_beat.js';
+import { VentanaRapear, svDe } from './lobby_rapea.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
 import { CuadroLigas, LosQueMandan, MiCrew, Noticias, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
@@ -30,6 +33,9 @@ const Historias = lazy(() => import('../historias.jsx').catch(() => ({ default: 
 
 /** El nombre de una sala sin sus adornos de adelante («・ Cypher», «⌈⌋ 1vs1»). */
 const canal = (n) => { const t = limpio(n); return t.replace(/^[^\p{L}\p{N}]+/u, '') || t; };
+/** Y sin la explicación entre paréntesis («Freestyle Libre (Rapeas hasta que el otro pare)»): en el cuadrito y en el título no cabe */
+const sala = (n) => canal(n).replace(/\s*\([^)]*\)?\s*$/, '') || canal(n);
+const coma1 = (x) => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',').replace(/,0$/, '');
 
 const W = typeof window !== 'undefined' ? window : {};
 const CARTAS = ['temporada', 'competitivo', 'servidor', 'pais'];
@@ -38,13 +44,6 @@ const NOMBRE_CARTA = { temporada: 'Temporada', competitivo: 'Competitiva', servi
 
 const nombreSv = (liga, sv) => ((liga.svs[sv] || {}).nombre) || siglaDe(sv);
 const abrirAfuera = (u) => { if (/^https:\/\//.test(String(u || ''))) W.open(u, '_blank', 'noopener'); };
-/** Baja hasta un bloque del Lobby (vive en el shadow root: un `#id` en la dirección no llega) */
-function bajarA(desde, id) {
-  const r = desde && desde.getRootNode ? desde.getRootNode() : null;
-  const el = r && r.getElementById ? r.getElementById(id) : null;
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  return !!el;
-}
 
 /** Lo que cada uno votó (`window.ENC_MIO`, de la cañería), al día con `lg:enc` */
 function useMisVotos() {
@@ -215,7 +214,7 @@ function NotaCruce({ liga, ir, x }) {
 }
 
 /** La nota de la izquierda: lo que está en vivo (y si estás tú), el próximo evento con su cuenta atrás, o un día sin nada */
-function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar, cruce }) {
+function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar, cruce, rapear }) {
   const c = ev.c;
   if (cruce) return <NotaCruce liga={liga} ir={ir} x={cruce} />;
   if (c && ev.vivo) {
@@ -245,10 +244,10 @@ function Nota({ liga, ir, hayAhora, ev, estado, abrirAnotar, cruce }) {
   }
   return (
     <div className="not pap"><i className="cin" />
-      <p className="cu">No hay eventos anunciados</p>
+      <p className="cu">Hoy nadie anunció evento</p>
       <h2 className="gr">Igual hay ritmo</h2>
-      <p>{hayAhora ? 'Hay gente rapeando ahora mismo. Entra y suelta una.' : 'Mira lo que se viene esta semana.'}</p>
-      <Boton chico onClick={(e) => { if (!hayAhora || !bajarA(e.currentTarget, 'lb-aho')) ir('eventos'); }}>{hayAhora ? 'Rapear ahora' : 'Ver los eventos'}</Boton>
+      <p>{hayAhora ? 'Hay gente rapeando ahora mismo. Entra y suelta una.' : rapear ? 'Las salas están abiertas todo el día. Entra y suelta una.' : 'Mira lo que se viene esta semana.'}</p>
+      <Boton chico onClick={() => (rapear ? rapear() : ir('eventos'))}>{rapear ? 'Rapear ahora' : 'Ver los eventos'}</Boton>
     </div>
   );
 }
@@ -273,10 +272,17 @@ function Abanico({ liga, k, ir, tira }) {
   if (!L) return null;
   const cual = tengo[frente];
   const pais = cual === 'pais' && f.cc ? liga.paisDe(f.cc) : null;
-  const dato = cual === 'temporada' ? [f.pos ? 'Puesto ' + f.pos + ' de la temporada' : 'Tu tarjeta de Temporada', f.pts ? num(f.pts) + ' puntos' : '']
-    : cual === 'competitivo' ? [f.rg ? 'Rango ' + f.rg : 'Tu tarjeta Competitiva', (f.evc || f.ev) ? num(f.evc || f.ev) + ' eventos' : '']
-    : cual === 'servidor' ? [nombreSv(liga, f.sv), 'Tu servidor']
-    : [PAIS[f.cc] || 'Tu país', pais && pais.pos ? 'Va en el puesto ' + pais.pos + ' entre los países' : ''];
+  // lo que dice debajo: dónde vas y qué te falta, con los números de hoy
+  const of = liga.oficiales(), yoI = of.findIndex((x) => x.k === k), arriba = yoI > 0 ? of[yoI - 1] : null;
+  const comp = cual === 'competitivo' && f.rg ? of.filter((x) => x.rg).sort((a, b) => (b.sc || 0) - (a.sc || 0)).findIndex((x) => x.k === k) + 1 : 0;
+  const sube = f.rg ? ((liga.d && liga.d.rangos) || []).filter((r) => r.min > (f.sc || 0)).sort((a, b) => a.min - b.min)[0] : null;
+  const gano = f.oro || f.pod ? num(f.oro || 0) + (f.oro === 1 ? ' título' : ' títulos') + ' y ' + num(f.pod || 0) + (f.pod === 1 ? ' podio' : ' podios') : '';
+  const enPais = cual === 'pais' && f.cc ? of.filter((x) => x.cc === f.cc).findIndex((x) => x.k === k) + 1 : 0;
+  const dato = cual === 'temporada' ? [f.pos ? 'Puesto ' + f.pos + ' de la temporada' : 'Tu tarjeta de Temporada', arriba ? limpio(arriba.n) + ' va justo arriba de ti' : f.pos === 1 ? 'Nadie va arriba de ti' : f.pts ? num(f.pts) + ' puntos' : '']
+    : cual === 'competitivo' ? [comp ? 'Puesto ' + comp + ' en el competitivo' : f.rg ? 'Rango ' + f.rg : 'Tu tarjeta Competitiva',
+      f.rg && f.sc && sube ? 'Rango ' + f.rg + ', a ' + coma1(sube.min - f.sc) + ' puntos del rango ' + sube.r : f.rg ? 'Rango ' + f.rg + (f.sc && !sube ? ', el más alto' : '') : (f.evc || f.ev) ? num(f.evc || f.ev) + ' eventos' : '']
+    : cual === 'servidor' ? [(f.osv ? f.osv + ' en ' : '') + nombreSv(liga, f.sv), gano ? gano + ' en la Liga' : 'Tu servidor']
+    : [(f.on ? f.on + ' con ' : '') + (PAIS[f.cc] || 'Tu país'), enPais ? 'Vas ' + enPais + '.º entre los de tu país' : pais && pais.pos ? 'Va en el puesto ' + pais.pos + ' entre los países' : ''];
   return (
     <>
       <div className="fan" ref={caja} onPointerMove={mover} onPointerLeave={soltar}>
@@ -340,7 +346,7 @@ function Debajo({ liga, ir, dc, C, hayEvento }) {
   );
 }
 
-function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C }) {
+function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, rapear }) {
   const sec = useRef(null);
   const alMedir = useCallback((z) => { if (sec.current) sec.current.style.setProperty('--en', (z * (W.innerWidth < 741 ? 0.05 : 0.22)).toFixed(1) + 'px'); }, []);
   const verificado = !!(dc && dc.clave);
@@ -371,7 +377,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C }
         <Nombre texto={nombre} alMedir={alMedir} />
         <div className="tri">
           <div className="lad">
-            <Nota liga={liga} ir={ir} hayAhora={hayAhora} ev={ev} estado={estado} abrirAnotar={abrirAnotar} cruce={cruce} />
+            <Nota liga={liga} ir={ir} hayAhora={hayAhora} ev={ev} estado={estado} abrirAnotar={abrirAnotar} cruce={cruce} rapear={rapear} />
             {!dc ? (
               <button type="button" className="vs tr" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }}>
                 <div><img src="/ul.png" alt="" className="lb-ul" /></div>
@@ -412,7 +418,7 @@ const compiten = (C) => todasLasLigas(C).reduce((s, g) => s + ((g.t || []).lengt
 
 // ── lo tuyo: cada papel con la cosa de verdad ──
 const SEMANA = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-function LoTuyo({ liga, ir, dc, salas, P, saldo, C }) {
+function LoTuyo({ liga, ir, dc, salas, P, saldo, C, rapear }) {
   const verificado = !!(dc && dc.clave);
   const f = verificado ? liga.persona(dc.clave) : null;
   const cartas = f ? CARTAS.filter((c) => (f.c || []).includes(c)) : [];
@@ -426,7 +432,7 @@ function LoTuyo({ liga, ir, dc, salas, P, saldo, C }) {
   return (
     <section className="doc" aria-label="Lo tuyo"><div className="an"><ul className={a ? 'lb-dr' : undefined}>
       {/* con gente en llamada ya lo dice «Suena ahora», con su botón: dos veces lo mismo (Dlx, 28/12/2026) */}
-      {a ? null : <li className="riv"><button type="button" onClick={(e) => { if (!bajarA(e.currentTarget, 'lb-aho')) ir('eventos'); }}>
+      {a ? null : <li className="riv"><button type="button" aria-haspopup={rapear ? 'dialog' : undefined} onClick={() => (rapear ? rapear() : ir('eventos'))}>
         <b className="gr">Rapear ahora</b>
         <span className="ob lgs">{logos.map((sv) => <Foto key={sv} src={liga.logo(sv)} />)}</span>
         <small>Nadie en llamada: empieza tú</small>
@@ -638,15 +644,35 @@ function GanaHoy({ liga, ir, dc, R, sinBus }) {
 
 // ── suena ahora ──
 const ESTILO_SALA = { boombap: 'Boombap', tempo: 'Doble tempo', drill: 'Drill', mix: 'Mix' };
-function SuenaAhora({ liga, salas, fijas, dc }) {
+function SuenaAhora({ liga, salas, fijas: F, dc }) {
   const [k, setK] = useState(0);
   const [todas, setTodas] = useState(false);
-  const F = (fijas || []).filter((s) => s && ESTILO_SALA[s.e] && /^\d{15,22}$/.test(String(s.g)) && /^\d{15,22}$/.test(String(s.c)));
+  // el título más largo manda: elegir otra sala no mueve la página
+  const ati = useRef(null);
+  const cinco = salas.slice(0, 5).map((s) => sala(s.n || 'Llamada') + ' en ' + nombreSv(liga, s.sv)).join('|');
+  useLayoutEffect(() => {
+    const m = ati.current;
+    if (!m || cinco.indexOf('|') < 0) { if (m) m.style.minHeight = ''; return undefined; }
+    const mide = () => {
+      const c = m.cloneNode(true), g = c.querySelector('.gr');
+      c.style.cssText = 'position:absolute;visibility:hidden;min-height:0;width:' + m.clientWidth + 'px';
+      m.parentNode.append(c);
+      const h = Math.max(...cinco.split('|').map((t) => { g.textContent = t; return c.offsetHeight; }));
+      c.remove(); m.style.minHeight = h + 'px';
+    };
+    mide();
+    let an = W.innerWidth;
+    const f = () => { if (W.innerWidth !== an) { an = W.innerWidth; mide(); } };
+    W.addEventListener('resize', f);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (m.isConnected) mide(); }).catch(() => {});
+    return () => W.removeEventListener('resize', f);
+  }, [cinco]);
   if (!salas.length && !F.length) return null;
   if (!salas.length) {
     return (
-      <section className="aho lb-solo-cas" id="lb-aho" aria-label="Suena ahora"><div className="an">
-        <div className="atx"><h2>Suena ahora</h2><div className="lb-ati"><p className="gr">Falta el primero</p><p className="anu">Nadie en llamada ahora. Entra tú y se arma.</p></div></div>
+      <section className="aho lb-solo-cas" id="lb-aho" aria-label="Suena ahora"><Foto className="aes" src={'/escenas/' + String(svDe(liga, F[0].g)).toLowerCase() + '.webp'} /><div className="an">
+        <div className="atx"><h2>Suena ahora</h2><div className="lb-ati"><p className="gr">Falta el primero</p><p className="anu">Nadie en llamada ahora. Entra tú y se arma.</p></div>
+          <Boton href={'https://discord.com/channels/' + F[0].g + '/' + F[0].c}>Unirme</Boton><small>Puedes entrar sólo a escuchar.</small></div>
         <Rueda gente={0} yo={dc} />
         <Casetes F={F} />
       </div></section>
@@ -661,8 +687,8 @@ function SuenaAhora({ liga, salas, fijas, dc }) {
       <div className="an">
         <div className="atx">
           <h2>Suena ahora</h2>
-          <div className="lb-ati">
-            <p className="gr">{canal(x.n || 'Llamada')} en {nombreSv(liga, x.sv)}</p>
+          <div className="lb-ati" ref={ati}>
+            <p className="gr">{sala(x.n || 'Llamada')} en {nombreSv(liga, x.sv)}</p>
             <p className="anu"><b>{x.p}</b> en la llamada{x.m ? <>, <b>{x.m}</b> con el micro abierto</> : null}</p>
           </div>
           {entrar ? <Boton href={entrar}>Unirme</Boton> : null}
@@ -673,10 +699,11 @@ function SuenaAhora({ liga, salas, fijas, dc }) {
             <h3>Salas abiertas ahora</h3>
             <ul>{salas.slice(0, salas.length > 5 ? 5 : 6).map((s, i) => (
               <li key={s.g + '/' + s.c}><button type="button" className="rm" aria-pressed={i === Math.min(k, salas.length - 1)} aria-label={canal(s.n || 'Llamada') + ' en ' + nombreSv(liga, s.sv) + ', ' + s.p + ' personas'} onClick={() => setK(i)}>
-                <Foto src={liga.logo(s.sv)} /><em>{s.p}</em><span>{canal(s.n || siglaDe(s.sv))}</span>
+                <Foto src={liga.logo(s.sv)} /><em>{s.p}</em><span>{sala(s.n || siglaDe(s.sv))}</span>
               </button></li>
             ))}{salas.length > 5 ? <li><button type="button" className="rm to" aria-haspopup="dialog" onClick={() => setTodas(true)}><b>{salas.length}</b><span>Ver todas</span></button></li> : null}</ul>
-            <Hoja titulo="Salas abiertas ahora" abierta={todas} alCerrar={() => setTodas(false)} className="lb-salas">
+            <Hoja titulo="Salas abiertas" abierta={todas} alCerrar={() => setTodas(false)} className="lb-salas">
+              <p>Cyphers, Rey de la pista y freestyle libre, de todos los servidores. Los uno contra uno, las charlas y lo privado no salen.</p>
               <ul>{salas.map((s) => { const l = linksDe(s, liga.svs[s.sv]); const u = l.canal || l.inv; return (
                 <li key={s.g + '/' + s.c}><Escudo sv={s.sv} t={44} /><span><b>{canal(s.n || 'Llamada')}</b>{nombreSv(liga, s.sv)}, {s.p} en la llamada</span>{u ? <a className="un" href={u} target="_blank" rel="noopener">Unirme</a> : null}</li>
               ); })}</ul>
@@ -689,19 +716,33 @@ function SuenaAhora({ liga, salas, fijas, dc }) {
     </section>
   );
 }
-/** Las salas que están abiertas todo el día, en casete. Qué beat suena no se sabe: no se dice */
+/** Las salas que están abiertas todo el día, en casete. El casete deja oír un poco de su estilo ahí mismo (`lobby_beat.js`) y
+ *  «Unirme» lleva a la llamada; se calla solo al bajar, al cambiar de pestaña o al irse. `data-suena`: la radio le hace lugar */
 function Casetes({ F }) {
+  const [va, setVa] = useState('');
+  const caja = useRef(null);
+  const corta = useCallback(() => { callaBeat(); setVa(''); }, []);
+  useEffect(() => () => callaBeat(), []);
+  useEffect(() => {
+    if (!va) return undefined;
+    const f = () => { if (document.hidden) corta(); };
+    document.addEventListener('visibilitychange', f);
+    const o = typeof IntersectionObserver === 'undefined' || !caja.current ? null : new IntersectionObserver((e) => { if (!e[e.length - 1].isIntersecting) corta(); });
+    if (o) o.observe(caja.current);
+    return () => { document.removeEventListener('visibilitychange', f); if (o) o.disconnect(); };
+  }, [va, corta]);
   if (!F.length) return null;
+  const toca = (e) => { if (va === e) corta(); else if (suenaBeat(e)) setVa(e); };
   return (
-    <div className="cas" id="vwsal">
+    <div className="cas" id="vwsal" ref={caja} data-suena={va ? '' : undefined}>
       <h3>Salas 24/7</h3>
-      <p>El beat nunca para. Únete a la llamada cuando quieras.</p>
+      <p>El beat nunca para. Escúchalo aquí o únete a la llamada.</p>
       <div id="sal">{F.map((s) => {
         const u = 'https://discord.com/channels/' + s.g + '/' + s.c;
         return (
           <div key={s.e}>
-            <button type="button" aria-label={'Unirme a la sala de ' + ESTILO_SALA[s.e]} onClick={() => abrirAfuera(u)}><span><b>{ESTILO_SALA[s.e]}</b><em><i /><i /></em></span></button>
-            <a className="un" href={u} target="_blank" rel="noopener">Unirme</a>
+            <button type="button" className={va === s.e ? 'on' : undefined} aria-pressed={va === s.e} aria-label={'Escuchar un poco de ' + ESTILO_SALA[s.e]} onClick={() => toca(s.e)}><span><b>{ESTILO_SALA[s.e]}</b><em><i /><i /></em></span></button>
+            <a className="un" href={u} target="_blank" rel="noopener" aria-label={'Unirme a la sala de ' + ESTILO_SALA[s.e]}>Unirme</a>
           </div>
         );
       })}</div>
@@ -718,21 +759,35 @@ function Sola({ ir, dc, P, espera }) {
     if (!dc.clave) return { que: 'verificar', t: 'Verifica tu cuenta', x: 'Con eso guardamos tu nombre, sale tu tarjeta de Servidor y puedes anotarte desde aquí.', b: 'Verificarme', ir: 'cuenta/verificar' };
     // el Drop por abrir ya tiene su círculo, siempre a la vista (`flotantes.jsx`)
     const e = P && P.listo ? P.prueba : null;
-    if (e && e.puede && !(P.premium && P.premium.prueba)) return { que: 'premium', t: '14 días gratis', x: 'Premium: más premios en cada nivel del Pase y todas las plazas.', b: 'Probar 14 días gratis', ir: 'pase' };
+    if (e && e.puede && !(P.premium && P.premium.prueba)) return { que: 'premium', t: '14 días gratis', x: 'Premium: tu AKA con su letra, más premios y todas las plazas.', b: 'Probar 14 días gratis', ir: 'pase' };
     return null;
   }, [dc, P]);
   // se decide una vez por visita: si hoy ya saltó otra cosa, esta no sale
   const [sale, setSale] = useState(null);
-  useEffect(() => { if (!espera && cual && sale === null) setSale(unaPorDia(cual.que) ? cual.que : ''); }, [cual, sale, espera]);
+  // y no tapa la portada: sale al bajar de ella y se esconde al volver arriba
+  const [bajo, setBajo] = useState(false), [arriba, setArriba] = useState(true);
+  useEffect(() => {
+    if (!cual || cerrada) return undefined;
+    const f = () => {
+      const r = document.getElementById('inicio-nuevo'), e = r && r.shadowRoot && r.shadowRoot.querySelector('.lb .esn');
+      if (!e) return;
+      const c = e.getBoundingClientRect();
+      if (c.bottom < 0) setBajo(true);
+      setArriba(-c.top < c.height * 0.6);
+    };
+    f(); W.addEventListener('scroll', f, { passive: true });
+    return () => W.removeEventListener('scroll', f);
+  }, [cual, cerrada]);
+  useEffect(() => { if (!espera && bajo && cual && sale === null) setSale(unaPorDia(cual.que) ? cual.que : ''); }, [cual, sale, espera, bajo]);
   if (!cual || cerrada || sale !== cual.que) return null;
   const cerrar = () => { cerrarLaDeHoy(); setCerrada(true); };
   return (
-    <aside className="pop" aria-label="Aviso">
+    <aside className="pop" aria-label="Aviso" style={arriba ? { visibility: 'hidden' } : undefined}>
       <button type="button" className="cer" aria-label="Cerrar" onClick={cerrar}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
       <div>
         <b className="gr">{cual.t}</b>
         <p>{cual.x}</p>
-        <Boton tono="n" chico onClick={() => { cerrar(); ir(cual.ir); }}>{cual.b}</Boton>
+        <Boton tono="n" chico onClick={() => { cerrar(); if (cual.que === 'premium') abrirPremium(); else ir(cual.ir); }}>{cual.b}</Boton>
       </div>
     </aside>
   );
@@ -778,20 +833,25 @@ export default function Lobby({ liga, ruta, ir }) {
     if (c) setAnotar(c);
   }, [vuelta, ev]);
   const salas = useMemo(() => ((ahora && ahora.ll) || []).filter((x) => x && liga.svs[x.sv] && x.p > 0).sort((a, b) => b.p - a.p), [ahora, liga]);
+  const fijas = useMemo(() => ((ahora && ahora.salas) || []).filter((s) => s && ESTILO_SALA[s.e] && /^\d{15,22}$/.test(String(s.g)) && /^\d{15,22}$/.test(String(s.c))), [ahora]);
+  // «Rapear ahora»: la ventana, si hay a dónde entrar
+  const [rap, setRap] = useState(false);
+  const rapear = salas.length || fijas.length ? () => setRap(true) : null;
   return (
     <main className={'lb' + (dc ? (dc.clave ? ' lb-ver' : ' lb-sin') : ' lb-nue') + (mano ? ' lb-mano' : '') + (X.pri === 'ev' ? ' lb-pri' : '')}>
       <Comunidades liga={liga} ir={ir} />
-      {X.pri === 'ah' ? <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} dc={dc} /> : null}
-      <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} cruce={cruce} C={C} />
+      {X.pri === 'ah' ? <SuenaAhora liga={liga} salas={salas} fijas={fijas} dc={dc} /> : null}
+      <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} cruce={cruce} C={C} rapear={rapear} />
       <UltimaHora liga={liga} ir={ir} />
-      <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} C={C} />
+      <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} C={C} rapear={rapear} />
       {X.sinplz ? null : <Plazas liga={liga} ir={ir} d={plazas} />}
       <GanaHoy liga={liga} ir={ir} dc={dc} R={R} sinBus={X.sinbus} />
-      {X.pri === 'ah' ? null : <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} dc={dc} />}
+      {X.pri === 'ah' ? null : <SuenaAhora liga={liga} salas={salas} fijas={fijas} dc={dc} />}
       {X.sinpub && X.sinvid ? null : <Publicaciones liga={liga} ir={ir} sinVid={X.sinvid} sinGente={X.sinpub} />}
       <LosQueMandan liga={liga} ir={ir} />
       <LoQuePaso liga={liga} ir={ir} dc={dc} P={P} alSaber={setPaso} />
       <Sola ir={ir} dc={dc} P={P} espera={paso !== false} />
+      <VentanaRapear liga={liga} ir={ir} dc={dc} salas={salas} fijas={fijas} ev={ev} estado={estado} abrirAnotar={setAnotar} abierta={rap && !!rapear} alCerrar={() => setRap(false)} />
       <VentanaAnotar liga={liga} c={anotar} estado={estado} alCerrar={() => setAnotar(null)} ir={ir} />
     </main>
   );

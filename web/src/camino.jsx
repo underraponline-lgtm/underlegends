@@ -12,9 +12,9 @@ const DC = { 'btn dc': 'Reclama el Drop del chat', 'btn du': 'Primer toque del D
   'btn dt toque 3': 'Toque 3 del Drop', 'btn dt toque 4': 'Toque 4 del Drop', 'btn dt abrir': 'Abre el Drop', 'btn dd': 'Pide abrir un Drop' };
 //: los bloques que se miran (`EMBUDOS` de bot/pasos.js) y lo confirmado
 const BLOQUE = { buscados: 'los Buscados', misiones: 'las Misiones', tareas: 'las Tareas del Pase' };
-const HECHO = { compitio: ['Competir', 'Compitió'], verifico: ['Verificarse', 'Se verificó'], cazo: ['Cazar a un Buscado', 'Cazó a un Buscado'],
+export const HECHO = { compitio: ['Competir', 'Compitió'], verifico: ['Verificarse', 'Se verificó'], cazo: ['Cazar a un Buscado', 'Cazó a un Buscado'],
   mision: ['Cumplir una misión', 'Cumplió una misión'], tarea: ['Cumplir una Tarea', 'Cumplió una Tarea'] };
-const AVISO = { dia: 'Su drop del día', drop: 'Un Drop', racha: 'La racha', gano: 'Su resultado', premio: 'Un premio' };
+export const AVISO = { dia: 'Su drop del día', drop: 'Un Drop', racha: 'La racha', gano: 'Su resultado', premio: 'Un premio' };
 
 /** El nombre de un paso, dicho para leerse */
 export function nombrePaso(k, A) {

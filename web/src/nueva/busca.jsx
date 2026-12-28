@@ -8,6 +8,9 @@ import { Bandera, Cara, Escudo } from './piezas.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const TIPOS = { r: 0, g: 0.5, sv: 1, pais: 2, crew: 3, comp: 3.5, pag: 4, ev: 5, vid: 6, pub: 7 };
+// los filtros del artifact: qué tipos entran en cada uno
+const CH = [['', 'Todo'], ['r', 'Raperos'], ['c', 'Servidores y crews'], ['e', 'Eventos']];
+const EN = { r: ['r', 'g'], c: ['sv', 'crew'], e: ['ev', 'comp'] };
 const DE = { pro: 'Pro', plaza: 'Under', liga: 'Liga' };
 const PUB = { campeon: 'Campeón', podio: 'Podio', rango: 'Rango nuevo', tarjeta: 'Tarjeta nueva', racha: 'Racha', caza: 'Caza', duelo: 'Duelo', clip: 'Video', liga: 'Liga', promo: 'Promoción' };
 const junto = (s) => norm(s).replace(/[^\p{L}\p{N}]/gu, '');
@@ -40,14 +43,13 @@ export const quienEs = (liga, nombre) => {
 };
 
 export default function Buscar({ liga, ir, cerrar, menu }) {
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(''), [ch, setCh] = useState('');
   const caja = useRef(null);
   useEffect(() => { const t = setTimeout(() => { if (caja.current) caja.current.focus(); }, 60); return () => clearTimeout(t); }, []);
   const hay = q.trim().length >= 2;
   const perf = useAl(hay, () => (W.perfiles ? W.perfiles() : null)), glob = useAl(hay, bajarGlobal, globalListo()), hist = useAl(hay, bajarHistoria, historiaLista()), clips = useAl(hay, bajarClips, clipsListos());
   // todo lo que se puede encontrar, armado una vez: `[tipo, nombre, lo que se lee abajo, ruta, extra, otras palabras]`
   const todo = useMemo(() => {
-    if (!hay) return [];
     const out = [], aka = {}, ya = new Set(), nom = new Map();
     Object.entries(liga.d.alias || {}).forEach(([a, k]) => { (aka[k] = aka[k] || []).push(a); });
     const rap = (k, f) => { if (!f || !f.n || ya.has(k)) return; ya.add(k); out.push(['r', limpio(f.n), f.pos ? 'Puesto ' + f.pos : '', 'r/' + encodeURIComponent(k), { k, cc: f.cc }, aka[k]]); };
@@ -80,14 +82,28 @@ export default function Buscar({ liga, ir, cerrar, menu }) {
       out.push(['pub', ns.length ? PUB[it.tipo] + ': ' + ns.slice(0, 3).join(', ') : PUB[it.tipo], limpio(it.ev || it.nombre || '') || 'Publicación', 'publicaciones/' + it.id, {}, ns]);
     });
     return out.map((x) => ({ x, f: [norm(x[1]).trim(), junto(x[1])], o: (x[5] || []).filter(Boolean).map((y) => [norm(y).trim(), junto(y)]) }));
-  }, [hay, liga, perf, glob, hist, clips, menu]);
+  }, [liga, perf, glob, hist, clips, menu]);
+  // sin escribir nada: lo tuyo y lo de hoy
+  const tuyo = useMemo(() => {
+    const L = [], pon = (f) => { const x = todo.find((y) => f(y.x)); if (x && !L.includes(x.x)) L.push(x.x); };
+    pon((x) => x[0] === 'ev');
+    const yo = liga.yo, of = liga.oficiales(), i = yo ? of.findIndex((f) => f.k === yo.k) : -1;
+    const gente = (liga.sigue || []).slice(0, 3).concat(i < 0 ? of.slice(0, 3).map((f) => f.k) : [of[i - 1], of[i + 1], of[i - 2]].filter(Boolean).map((f) => f.k));
+    [...new Set(gente)].filter((k) => !yo || k !== yo.k).slice(0, 3).forEach((k) => pon((x) => x[0] === 'r' && x[4].k === k));
+    const c = yo ? liga.crewDe(yo) : null, sv = (W.MISV && W.MISV.sv) || (yo && yo.sv);
+    if (c) pon((x) => x[0] === 'crew' && x[1] === limpio(c.crew));
+    if (sv) pon((x) => x[0] === 'sv' && x[4].sv === sv);
+    if (L.length % 2) pon((x) => x[0] === 'ev' && !L.includes(x));
+    return L.slice(0, 6);
+  }, [todo, liga]);
   const res = useMemo(() => {
     const t = norm(q).trim(), j = junto(q);
-    if (t.length < 2) return [];
+    const M = ch ? todo.filter((y) => EN[ch].includes(y.x[0])) : todo;
+    if (t.length < 2) return ch ? M.slice(0, 8).map((y) => y.x) : tuyo;
     // igual, empieza así, lo trae adentro; y todo junto («lildrako» encuentra a «Lil Drako»), un poquito después
     const nota = ([n, c]) => Math.min(n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 9, j.length < 2 ? 9 : c === j ? 0.25 : c.startsWith(j) ? 1.25 : c.includes(j) ? 2.25 : 9);
     const L = [];
-    todo.forEach((r) => {
+    M.forEach((r) => {
       const v = r.x[0] === 'vid' || r.x[0] === 'pub' || r.x[0] === 'ev' ? 0.5 : 0, p = Math.min(nota(r.f), ...r.o.map((y) => nota(y) + 0.5));
       if (p < 9) L.push({ p: p + v, x: r.x });
     });
@@ -95,7 +111,7 @@ export default function Buscar({ liga, ir, cerrar, menu }) {
     // videos y publicaciones van con tope aparte: «mecha» trae decenas y se comían los lugares de la gente
     const m = (x) => x.x[0] === 'vid' || x.x[0] === 'pub', G = L.filter((x) => !m(x)).slice(0, 12);
     return G.concat(L.filter(m).slice(0, Math.max(4, 12 - G.length))).map((y) => y.x);
-  }, [q, todo]);
+  }, [q, ch, todo, tuyo]);
   const va = (r) => { cerrar(); ir(r); };
   const ico = ([t, n, , , e]) => (t === 'r' ? <Cara k={e.k} n={n} t={54} /> : t === 'g' ? (e.ft ? <img className="nv-cara" src={e.ft} alt="" loading="lazy" onError={(z) => { z.currentTarget.src = '/ul.png'; }} /> : <Cara k={e.k} n={n} t={54} />)
     : e.sv ? <Escudo sv={e.sv} t={54} /> : t === 'vid' ? <img src={'https://i.ytimg.com/vi/' + e.vid + '/default.jpg'} alt="" className="cua2" loading="lazy" /> : <img src="/ul.png" alt="" className="cua2" loading="lazy" />);
@@ -103,9 +119,12 @@ export default function Buscar({ liga, ir, cerrar, menu }) {
     <div id="h-bus">
       <form id="bfo" role="search" onSubmit={(e) => { e.preventDefault(); if (res[0]) va(res[0][3]); }}>
         <label className="ocu" htmlFor="bin">Qué buscas</label>
-        <input id="bin" ref={caja} type="text" inputMode="search" placeholder="Un rapero, una crew, un servidor" autoComplete="off" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} />
+        <input id="bin" ref={caja} type="text" inputMode="search" placeholder="Busca o pregunta" autoComplete="off" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} />
       </form>
-      <p className="gra" id="bno" role="status">{hay && !res.length ? (perf ? 'No encontré nada con ese nombre.' : 'Buscando…') : ''}</p>
+      <div className="chi" id="chi" role="group" aria-label="Filtrar">{CH.map(([k, t]) => <button key={k} type="button" aria-pressed={ch === k} onClick={() => setCh(k)}>{t}</button>)}</div>
+      <button type="button" className="bul" onClick={() => { const t = q.trim(); cerrar(); setTimeout(() => W.dispatchEvent(new CustomEvent('lg:ulaya', { detail: t })), 0); }}>
+        <img src="/pj/ulaya.webp" alt="" width="48" height="48" /><span><b>Pregúntale a ULAYA</b><small>{q.trim() ? '«' + q.trim() + '»' : 'Si tienes una duda, ella te contesta'}</small></span></button>
+      <p className="gra" id="bno" role="status">{!hay ? (ch || !res.length ? '' : 'Lo tuyo y lo de hoy') : res.length ? '' : perf ? 'No hay nada con «' + q.trim() + '». Prueba con menos letras.' : 'Buscando…'}</p>
       <ul id="bre">{res.map((x) => (
         <li key={x[0] + x[3] + x[1]}><button type="button" className="fi" onClick={() => va(x[3])}>
           {ico(x)}<span><b>{x[1]}</b>{x[2]}</span>{x[4].cc ? <Bandera cc={x[4].cc} /> : null}

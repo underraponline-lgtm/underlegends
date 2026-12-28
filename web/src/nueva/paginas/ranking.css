@@ -449,3 +449,12 @@
 #rk .cr.sq svg{width:100%;height:100%;display:block}
 #rk .kpo .lo svg{width:min(82%,190px);aspect-ratio:1;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
 #rk .kpo .u .lo svg{width:min(88%,240px)}
+/* a quién le ganó va entero y en su línea: con dos cifras salía «LE GANÓ AL…» (Dlx, 28/12/2026). La letra se ajusta al cuadro y al
+   número más largo de los tres, así los tres quedan iguales. `--n`: las cifras de ese número */
+#rk .zbt .zb2{container-type:inline-size}
+#rk .zbt .zb2 small{-webkit-line-clamp:4}
+#rk .zbt li:not(.zv) .zb2 .gr{display:block;-webkit-line-clamp:none;overflow:visible;font-size:max(16px,min(34px,calc(100cqi/(5.7 + .5*var(--n,2)))))}
+#rk .zbt li:not(.zv) .gr>em:first-child,#rk .zbt .zle{display:block;white-space:nowrap}
+#rk .zbt li:not(.zv) .gr .zle em:first-child{display:inline}
+/* «Tu puesto» en una ventana angosta: quién viene detrás se aplastaba en cuatro renglones y lo tapaba el botón */
+@media(min-width:1081px) and (max-width:1240px){#rk .kpe .cc+.cc{display:none}}

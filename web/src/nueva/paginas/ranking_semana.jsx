@@ -93,7 +93,7 @@ export default function Semana({ r, rk, c, L, ir, C, perf }) {
   let Z = [];
   if (cz) {
     ((liga.d.mw && liga.d.mw.b) || []).forEach((b) => ((b.c && b.c.por) || []).forEach((p) => {
-      if (p.cobra) Z.push({ w: persona(p.k, p.n), l: persona(b.k, b.n), a: p.cobra, pie: ev(b.c.n, b.c.t, b.c.ev) });
+      if (p.cobra) Z.push({ w: persona(p.k, p.n), l: persona(b.k, b.n), a: p.cobra, n: b.c.n, pie: ev(b.c.n, b.c.t, b.c.ev) });
     }));
     Z.sort((a, b) => b.a - a.a);
   } else if (C && Array.isArray(C.mini)) {
@@ -108,7 +108,7 @@ export default function Semana({ r, rk, c, L, ir, C, perf }) {
     B.forEach(([wk, lk, , n]) => {
       const fw = fila(wk), fl = fila(lk);
       if (!fw || !fl || !fw.p || !fl.p || fw.p <= fl.p) return;
-      Z.push({ w: persona(wk), l: persona(lk), a: fw.p, b: fl.p, gw: gr ? fw.nn : '', gl: gr ? fl.nn : '', pie: ev(n) || 'Evento ' + n });
+      Z.push({ w: persona(wk), l: persona(lk), a: fw.p, b: fl.p, gw: gr ? fw.nn : '', gl: gr ? fl.nn : '', n, pie: ev(n) || 'Evento ' + n });
     });
   }
   Z = Z.slice(0, 3);
@@ -158,14 +158,14 @@ export default function Semana({ r, rk, c, L, ir, C, perf }) {
               <p className="kbp">{cz ? 'Las cacerías que más pagaron esta semana.' : rk === 'cre' ? 'Le ganó a alguien de una crew que va más arriba.'
                 : gr ? 'Le ganó a alguien de un país que va más arriba.' : 'Nadie se lo esperaba: con el puesto que tienen hoy.'}</p>
             </div>
-            <ul className={'zk' + (Z.length < 3 ? Z.length + 1 : 3)}>
+            <ul className={'zk' + (Z.length < 3 ? Z.length + 1 : 3)} style={{ '--n': Math.max(1, ...Z.map((z) => String(z.b).length)) + (rk === 'cre' ? 2 : 0) }}>
               {Z.map((z, i) => (
                 <li key={i}>
-                  <button type="button" onClick={() => ir(destino(z.w))} disabled={!destino(z.w)}>
+                  <button type="button" onClick={() => ir(z.n ? 'llave/' + encodeURIComponent(z.n) : destino(z.w))} disabled={!z.n && !destino(z.w)}>
                     <span className="zpa"><Chica liga={liga} f={z.l} carta={g0 ? '' : carta} cls="zat" /><Chica liga={liga} f={z.w} carta={g0 ? '' : carta} cls="zde" /></span>
                     <span className="zb2">
                       {cz ? <b className="gr">Cobró <em>{num(z.a)}</em></b>
-                        : <b className="gr"><em>{z.a + ord}</em>{rk === 'cre' ? ' le ganó a la ' : ' le ganó al '}<em>{z.b + ord}</em></b>}
+                        : <b className="gr"><em>{z.a + ord}</em> <span className="zle">{rk === 'cre' ? 'le ganó a la ' : 'le ganó al '}<em>{z.b + ord}</em></span></b>}
                       <span><b>{z.w.nn}</b>{z.gw ? ' (' + z.gw + ')' : ''}{cz ? ' cazó a ' : ' a '}<b>{z.l.nn}</b>{z.gl ? ' (' + z.gl + ')' : ''}</span>
                       <small>{z.pie}</small>
                     </span>

@@ -28,6 +28,8 @@
 .tt .rg .fd-in{margin-top:18px}.fdw .td-mo{font-size:22px}.fdw .fd-op button:disabled{opacity:.45;cursor:default}
 @media(max-width:740px){.tt .tt-pre{width:112px}.tt-pre0{font-size:120px}}
 @media(prefers-reduced-motion:reduce){.tt-di{animation:none}}
+/* la última funda cuando no son ocho: ancha, de la misma altura que las demás */
+.tt .td-fu:has(>.ancha){grid-auto-rows:1fr}.tt .fu.ancha{aspect-ratio:auto}.tt .fu.ancha .di{inset:3% 3% 3% auto;aspect-ratio:1}
 /* 7. las historias, regla por regla de la maqueta */
 .tt .td-hi{background:#030304;padding:54px 0}
 .tt .td-hh{display:grid;grid-template-columns:270px minmax(0,1fr);gap:clamp(28px,5vw,84px);align-items:center}
@@ -44,7 +46,7 @@
 .tt .hq [aria-pressed=true]{background:var(--b);color:#111;box-shadow:none}
 .tt .hp{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;font-weight:700;min-height:58px}
 .tt .hp .td-mo{font-size:46px}.tt .hok{color:var(--a);font-size:20px}
-.tt #tdol2>li>.hi7{height:68px!important;width:68px!important;border-radius:50%;border:3px solid #f6f6f6;box-shadow:0 0 0 4px var(--m);margin:6px 0 0 4px}
+.tt #tdol2>li>.hi7.hi7{height:68px!important;width:68px!important;border-radius:50%;border:3px solid #f6f6f6;box-shadow:0 0 0 4px var(--m);margin:6px 0 0 4px}
 @media(max-width:740px){
 .tt .td-hi{padding:26px 0;border-top:0}.tt .td-hh{grid-template-columns:1fr;justify-items:center;gap:22px}.tt .hd{width:100%}
 .tt .hv{width:230px;zoom:.72}.tt .hv>.nv-tj{width:140px}.tt .hvt{font-size:28px;white-space:nowrap}
@@ -52,3 +54,6 @@
 .tt .hq{display:grid;grid-template-columns:repeat(3,1fr)}.tt .hq button{padding:0 4px;font-size:17px;text-align:center}
 .tt .hp{min-height:76px}.tt .hp .bt{margin-left:auto;min-height:58px}.tt .hp span[role]{flex-basis:100%}
 }
+
+/* Mods, Probar: la franja que avisa que es de mentira */
+.tt .tt-mod p{margin:12px 0;padding:10px 14px;background:var(--a);color:#0b0b0c;font-weight:700}

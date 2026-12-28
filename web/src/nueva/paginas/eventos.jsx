@@ -12,8 +12,8 @@ import { usarCss } from '../../css.js';
 import css from './eventos.css?inline';
 import { Boton, Cara, Bandera, Escudo, Foto, Hoja, Tarjeta } from '../piezas.jsx';
 import { DIAS_PLURAL, W, aDonde, armarCal, colorSv, conEscena, conPuesto, copiar, diaCorto, diaLargo, diaMas, dowDe, escena, fd, formatoClave, formatoTxt,
-  gano, gcal, hacerEstado, horaDeMin, idMsg, ju, jugados, llaveDe, llaveEnVivo, lunesDe, mayus, mes3, nombreLl, nombreSv, pasaBusqueda, pl, pubsDe, quieto, suele,
-  tintaSobre, tituloDe, tramoHoras, useLista, usePerfilesLiga } from './eventos_util.jsx';
+  gano, gcal, hacerEstado, horaDeMin, idMsg, ju, jugados, llaveDe, llaveEnVivo, lunesDe, mayus, mes3, miFila, nombreLl, nombreSv, pasaBusqueda, pl, pubsDe, quieto, suele,
+  tintaSobre, tituloDe, tramoHoras, useBajarA, useLista, usePerfilesLiga } from './eventos_util.jsx';
 import { BotonAnotar, VentanaAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 import { BarraSonando, Grabaciones } from './eventos_grabaciones.jsx';
 import { VentanaLlave } from './eventos_llave.jsx';
@@ -494,6 +494,9 @@ function AsiTeFue({ liga, P, hayHoy, abrirLlave, bajarA, ir }) {
   const x = mios[i];
   const finales = mios.filter((m) => /ampeón/.test(m.puesto)).length, ganados = mios.filter((m) => m.puesto === 'Campeón').length;
   const nom = (m) => nombreLl(liga, (liga.d.llaves || {})[m.ll], m.e[0]);
+  // tu nota de esa noche, si la llave la trae (`llaves_web.notas()`)
+  const Lx = (liga.d.llaves || {})[x.ll], mia = miFila(liga, Lx);
+  const nota = mia && Lx.notas && Lx.notas.v ? Lx.notas.v[limpio(mia[0]).toLowerCase()] : null;
   const t = diaEv(x.e);
   const k = t ? new Date(t).toISOString().slice(0, 10) : '';
   return (
@@ -508,7 +511,7 @@ function AsiTeFue({ liga, P, hayHoy, abrirLlave, bajarA, ir }) {
       <p className="ev-ley">Cada barra es un evento: más alta, más lejos llegaste. En rosa, los que ganaste.</p>
       <div className="ev-td" role="status">
         <Escudo sv={x.e[1]} t={48} className="ev-log" />
-        <div><b>{nom(x)}</b>{k ? mayus(diaLargo(k)) + ', ' : ''}{nombreSv(liga, x.e[1])}. {x.puesto}{x.pts ? ' y ' + num(x.pts) + ' puntos' : ''}.</div>
+        <div><b>{nom(x)}</b>{k ? mayus(diaLargo(k)) + ', ' : ''}{nombreSv(liga, x.e[1])}. {x.puesto}{nota ? ', con nota ' + String(nota).replace('.', ',') : ''}{x.pts ? ' y ' + num(x.pts) + ' puntos' : ''}.</div>
         <Boton tono="m" chico className="ev-bt" onClick={() => abrirLlave(x.ll)}>Ver la llave</Boton>
         <button type="button" className="ev-lk" onClick={() => ir('r/' + encodeURIComponent(yo.k))}>Todo tu historial</button>
       </div>
@@ -737,6 +740,7 @@ function QuienesVan({ liga, c, alCerrar }) {
   );
 }
 
+const PARTES = { resultados: 'evco' };
 export default function Eventos({ liga, ruta, ir }) {
   usarCss('n-eventos', css);
   const raiz = useRef(null);
@@ -770,6 +774,8 @@ export default function Eventos({ liga, ruta, ir }) {
   }, [cal, est, liga, hoyK]);
 
   const bajarA = (id) => { const r = raiz.current; const x = r && r.querySelector('#' + id); if (x) x.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: id === 'evav' ? 'center' : 'start' }); };
+  // `#/eventos/resultados` (el menú de arriba) baja a los últimos campeones
+  useBajarA('eventos', PARTES);
   // `#/eventos/avisos` (y el viejo `#/avisos`) baja hasta los avisos
   useEffect(() => {
     if (partes[0] !== 'avisos') return undefined;
