@@ -129,7 +129,11 @@ export const CONFIANZA_MAX = 25;
 //: 🔴 EL ID ESTUVO MAL DEL 12 AL 15/12/2026: decía 1581368130352054345, que no es ninguna cuenta (Discord no la encuentra), y
 //: el 15/12 AUTOMÁTICO le sacó los roles a Drako en FFA por crear 5 roles mientras rediseñaba el servidor. Su cuenta es
 //: `lil_drakito`, la que figura en los avisos. Verificado con /users/<id> antes de escribirlo
-export const IGNORAR = new Set(['1462602972197556237']);
+//: 🔓 VACÍA DESDE EL 28/12/2026 (Dlx: «haz que el bot deje de ignorar a drako ya que ya terminó todo lo que tenía hacer»):
+//: vuelve a contar como cualquiera. En un servidor donde haga falta, el dueño lo pone en su lista de confianza del panel
+export const IGNORAR = new Set();
+//: hasta cuándo no cuenta lo de quien salió de `IGNORAR`: lo que hizo mientras estaba ignorado no se castiga después
+export const IGNORADO_HASTA = { '1462602972197556237': Date.parse('2026-12-28T12:15:00-05:00') };
 //: cuánto dura una persona aceptada por el staff («Ya lo vimos» en un aviso de rol, «Devolver los roles»)
 export const ACEPTADO_MS = 90 * 24 * 3600e3;
 //: los botones «Borrar los canales / roles que creó»: hasta cuántos y de hace cuánto
@@ -530,8 +534,8 @@ export function riesgos(entradas, usuarios, peligrosos, yo, ventana = VENTANA_MS
   // 🧹 y banear o aislar una cuenta de días tampoco: un nuke va contra miembros y staff de siempre
   const nueva = (id) => { try { return /^\d{5,25}$/.test(String(id || '')) && ahora - instante(String(id)) < CUENTA_NUEVA_MS; } catch (er) { return false; } };
   for (const e of entradas || []) {
-    // 🤝 lo que hace alguien de `IGNORAR` (Lil Drako) no cuenta, en ningún servidor
-    if (!e || String(e.user_id) === String(yo) || IGNORAR.has(String(e.user_id))) continue;
+    // 🤝 lo que hace alguien de `IGNORAR` no cuenta, en ningún servidor; ni lo que hizo antes de salir de ahí
+    if (!e || String(e.user_id) === String(yo) || IGNORAR.has(String(e.user_id)) || instante(e.id) < (IGNORADO_HASTA[e.user_id] || 0)) continue;
     const t = instante(e.id);
     const q = String(e.user_id || '');
     // ⏱️ lo de esa persona de antes de su corte (ya se la castigó por eso), o de antes de `minT`, no se cuenta
