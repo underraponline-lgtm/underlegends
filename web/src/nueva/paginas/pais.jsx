@@ -65,6 +65,8 @@ function Mandan({ liga, gente, nom, ir }) {
   );
 }
 
+const angosto = () => typeof matchMedia === 'function' && matchMedia('(max-width:740px)').matches;
+
 export default function Pais({ liga, cc, ir }) {
   usarCss('n-pais', maq);
   const c = String(cc || '').toLowerCase();
@@ -103,6 +105,9 @@ export default function Pais({ liga, cc, ir }) {
   };
   const cruce = ([o, a, b]) => <div key={o}><img className="su-fl" src={ban(o)} alt="" width="33" height="22" /><span><b className="gr">{PAIS[o]}</b><small>{a === b ? 'Van parejos' : a > b ? 'Gana ' + nom : 'Gana ' + PAIS[o]}</small></span><b className={'gr rs' + (a > b ? ' g' : '')}>{a} a {b}</b></div>;
   const ultimo = (f) => <li key={f.k}><b className="gr">{limpio(f.n)}</b><span>{FUE[f.ult[1]] || f.ult[1]}, el {dia(f.ult[0])}</span></li>;
+  // ⚔️ lo que la página de hoy ya decía de cada país: los dos seguidos que están más cerca, y quién se movió desde el lunes
+  const pel = gente.length >= 5 ? gente.filter((f) => f.pos && !f.fc).sort((a, b) => a.pos - b.pos).slice(0, 30).map((f, j, L) => (j ? [[L[j - 1], j], [f, j + 1], Math.abs((L[j - 1].ovr || 0) - (f.ovr || 0)), Math.abs((L[j - 1].pts || 0) - (f.pts || 0))] : null)).filter(Boolean).sort((a, b) => a[2] - b[2] || a[3] - b[3])[0] : null;
+  const mv = gente.filter((f) => f.mv && f.pos), movs = mv.filter((f) => f.mv > 0).sort((a, b) => b.mv - a.mv || a.pos - b.pos).slice(0, 2).concat(mv.filter((f) => f.mv < 0).sort((a, b) => a.mv - b.mv || a.pos - b.pos).slice(0, 1));
   const pocos = gente.length < 6 && (X.length || U.length);
   return (
     <main className="su">
@@ -132,6 +137,11 @@ export default function Pais({ liga, cc, ir }) {
       ) : null}
       {!pocos && U.length ? (
         <section className={(gente.length > 1 ? 'su-am' : 'su-b') + ' su-s'}><div className="an"><div className="su-tt"><h2 className="gr">Lo último de su gente</h2><button type="button" className="lk" onClick={() => ir('eventos')}>Ver los eventos</button></div><ul className="pa-u">{U.map(ultimo)}</ul></div></section>
+      ) : null}
+      {pel || movs.length ? (
+        <section className="su-n su-s"><div className="an pa-2" style={pel && movs.length ? undefined : { gridTemplateColumns: 'minmax(0,1fr)' }}>
+          {pel ? <div><h2 className="gr">La pelea más cerrada</h2><ul className="pa-u" style={movs.length || angosto() ? undefined : { gridTemplateColumns: 'repeat(2,minmax(0,1fr))' }}>{pel.slice(0, 2).map(([f, j]) => <li key={f.k}><b className="gr">{limpio(f.n)}</b><span>{j}º de {nom}, con {f.ovr} de OVR y {num(f.pts || 0)} puntos</span></li>)}</ul><p className="pa-pe" style={{ marginTop: 18, fontSize: 19, fontWeight: 700 }}>{pel[2] ? 'Los separan ' + pel[2] + ' de OVR.' : pel[3] ? 'Tienen el mismo OVR: los separan ' + num(pel[3]) + ' puntos.' : 'Van iguales en todo.'}</p></div> : null}
+          {movs.length ? <div><h2 className="gr">Se movieron</h2><ul className="pa-u">{movs.map((f) => <li key={f.k}><b className="gr">{limpio(f.n)}</b><span>{f.mv > 0 ? 'Subió ' : 'Bajó '}{Math.abs(f.mv)} {Math.abs(f.mv) === 1 ? 'puesto' : 'puestos'} desde el lunes. Va {f.pos}º</span></li>)}</ul></div> : null}</div></section>
       ) : null}
       {crews.length ? (
         <section className="su-vd su-s"><div className="an"><div className="su-tt"><h2 className="gr">Sus crews</h2><button type="button" className="lk" onClick={() => ir('crews')}>Ver todas</button></div>

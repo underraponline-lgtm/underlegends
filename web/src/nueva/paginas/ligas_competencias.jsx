@@ -1,21 +1,17 @@
 // COMPETENCIAS: la Liga de 10, la Copa y la Rapid de cada semana. Tus cruces de la jornada, las tres con su tabla o su
 // llave, las nueve jornadas, el equipo de la semana, los premios chicos que rotan y los que ya cobraron.
 // Los datos son `/api/competencias` (`web/src/competencias_datos.js`): acá sólo se dibujan. Los montos viajan con ellos.
-// ⚠️ La Copa de 16 (anotarse) no se dibuja: todavía no existe. «Acordar la hora» con tu rival tampoco: no tiene ruta que
-// la una a un cruce. «Lo que puede venir» de la maqueta eran ideas sin fecha: no va.
+// ⚠️ La Copa de 16 (anotarse) no se dibuja: todavía no existe. Acordar la hora con tu
+// rival es `ligas_acordar.jsx`. «Lo que puede venir» de la maqueta eran ideas sin fecha: no va.
 import { useEffect, useMemo, useState } from 'react';
 import { hora, num, utc } from '../../liga.js';
 import { dondeEstoy, nombreDe, nombreLiga, todasLasLigas, useCompetencias } from '../../competencias_datos.js';
 import { Boton } from '../piezas.jsx';
-import { Car, Faq, Flechas, aPerfil, cap, coma, diaDe, enPalabras, escenaLg, fondoH, ju, ordinal, pl, useFila } from './ligas_util.jsx';
+import Acordar, { AcordarLink } from './ligas_acordar.jsx';
+import { Car, Faq, Flechas, aPerfil, cap, cierraEl as cierra, coma, diaDe, enPalabras, escenaLg, fondoH, ju, ordinal, pl, useFila } from './ligas_util.jsx';
 
 const pct = (p) => Math.round((p || 0) * 100);
 const GRAD = 'linear-gradient(90deg,rgba(3,3,4,.93) 0 38%,rgba(3,3,4,.35)),linear-gradient(0deg,#030304 1%,transparent 40%)';
-/** «miércoles 30 a las 11 AM», en la zona de quien mira */
-function cierra(liga, iso) {
-  if (!iso || isNaN(utc(iso))) return '';
-  return diaDe(liga.diaClave(iso)).replace(/ de \S+$/, '') + ' a las ' + hora(iso);
-}
 const FAQ = [
   ['¿Tengo que inscribirme?', 'No. Tus batallas de siempre cuentan solas: mira quién te toca y búscalo en los eventos.'],
   ['¿Qué quiere decir «pronóstico»?', 'Que no se cruzaron antes del cierre, así que nadie rapeó. El pronóstico mira el nivel de cada uno y cómo llega, y lo votan tres jurados de verdad, sorteados, como suelen votar.'],
@@ -189,6 +185,7 @@ export default function Competencias({ liga, sub }) {
                     <div><Car k={yo} n={N(yo)} z={96} /><b className="gr">{p}<i>a</i>{100 - p}</b><Car k={cr.rival} n={N(cr.rival)} z={96} /></div>
                     <p className="n"><b>Tú</b><b>{N(cr.rival)}</b></p>
                     {cie ? <small>Cierra el {cierra(liga, cie)}</small> : null}
+                    <AcordarLink />
                   </li>
                 );
               })}</ul>
@@ -197,6 +194,7 @@ export default function Competencias({ liga, sub }) {
           ) : null}
         </div>
       </section>
+      <Acordar liga={liga} />
       {PZ.length ? (
         <section className="lg-pu" aria-label="Las tres competencias">
           {PZ.map(([k, n, t, x, pr]) => (

@@ -117,7 +117,7 @@ export function Elige({ liga, xs, T, mia, dc, ir, titulo, alFundar }) {
       <div className="cm-pa2">
         {x ? (
           <div className="cm-fc">
-            <div className={as.ficha ? 'es re' : 'es'} style={{ '--f': as.ficha || as.f, ...portadaCrew(liga, as) }}><EscudoCrew logo={x.logo} nombre={x.c.nombre} sigla={x.c.sigla} /></div>
+            <div className={as.ficha ? 'es re' : 'es'} style={{ '--f': as.ficha || as.f, ...portadaCrew(liga, as, x.c) }}><EscudoCrew logo={x.logo} nombre={x.c.nombre} sigla={x.c.sigla} /></div>
             <div className="ar"><h3 className="gr">{nombreCrew(x.c)} {x.c.sigla ? <small>{x.c.sigla}</small> : null}</h3>{limpio(x.c.desc) ? <p>«{limpio(x.c.desc)}»</p> : null}</div>
             <dl className="nu">
               {[[puesto ? '#' + puesto : '0', 'esta semana'], [num(x.pts), 'temporada'], T ? [T.nombres[x.tier], 'categoría'] : null].filter(Boolean)

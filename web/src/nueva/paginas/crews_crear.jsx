@@ -1,15 +1,15 @@
 // FUNDAR UNA CREW: el nombre, la sigla, el lema, el escudo armado pieza por pieza y cómo se entra.
 // El catálogo del escudo y su código son los de hoy (`web/src/escudo.jsx`); fundar es la acción `crear` de
 // `web/src/crews.js`, con las mismas reglas del servidor (verificado, el precio que diga el servidor, 7 días entre crews).
-// ⚠️ La portada y «usar una imagen de escudo» de la maqueta no van aquí: la portada no existe en el servidor, y la
-// imagen pasa por un filtro y un recorte que hoy viven en `crewpanel.jsx` sin exportar (se sube desde los ajustes de hoy).
+// La portada es una de seis escenas nuestras (`portada`, 28/12/2026) y la imagen de escudo pasa por el filtro del servidor.
 import { useState } from 'react';
 import { num } from '../../liga.js';
 import { accionCrew, crewsAbiertas, errorCrew } from '../../crews.js';
 import { COLORES, Escudo, NOMBRE_BORDE, NOMBRE_DIVISION, NOMBRE_FORMA, NOMBRE_SIMBOLO, codigoEscudo, piezasHoy, sugerirSigla } from '../../escudo.jsx';
-import { Boton } from '../piezas.jsx';
+import { Boton, useLiga } from '../piezas.jsx';
 import { ENTRADA } from './crews_lista.jsx';
-import { cls, entrar, nombreCrew } from './comunidad_util.jsx';
+import { aBase64 } from '../../imagen.js';
+import { EligePortada, ImagenEscudo, cls, entrar, nombreCrew, portadaCrew } from './comunidad_util.jsx';
 
 // las piezas nuevas del escudo se abren con la tarjeta de crew (`tj`, 4 de enero): hasta entonces el servidor no las guarda, así que no se
 // ofrecen. La lista llega después de dibujar: por eso es función
@@ -24,7 +24,8 @@ const azar = (xs) => xs[Math.floor(Math.random() * xs.length)];
 export const textoCrew = (e) => String(e || '').replace(/Discord Rap Español/g, 'DRA').replace(/\blinks\b/g, 'enlaces').replace(/\blink\b/g, 'enlace').replace(/con Discord/g, 'con tu cuenta').replace(/por Discord/g, 'por mensaje');
 
 /** Armar un escudo: se elige la parte y, debajo, sus opciones dibujadas sobre el escudo de ahora */
-export function ArmaEscudo({ e, setE, sigla }) {
+export function ArmaEscudo({ e, setE, sigla, port, setPort, extra }) {
+  const liga = useLiga();
   const [parte, setParte] = useState('simb');
   const color = parte === 'a' || parte === 'b' || parte === 'c';
   const PIEZAS = piezas();
@@ -33,18 +34,19 @@ export function ArmaEscudo({ e, setE, sigla }) {
     <>
       <div className="cm-ch" role="group" aria-label="Qué parte del escudo">
         {Object.keys(PIEZAS).map((k) => <button key={k} type="button" aria-pressed={k === parte} onClick={() => setParte(k)}>{PIEZAS[k][0]}</button>)}
+        {setPort ? <button type="button" aria-pressed={parte === 'pt'} onClick={() => setParte('pt')}>Portada</button> : null}
       </div>
-      <div className={cls('cm-fo2', color && 'co')} role="group" aria-label="Opciones">
+      {parte === 'pt' ? <EligePortada liga={liga} v={port} pon={setPort} /> : <div className={cls('cm-fo2', color && 'co')} role="group" aria-label="Opciones">
         {P[1].map((o) => (
           <button key={o} type="button" aria-pressed={e[parte] === o} aria-label={color ? 'Color ' + (COLORES.indexOf(o) + 1) : (P[2] && P[2][o]) || o}
             style={color ? { background: '#' + o } : undefined} onClick={() => setE(Object.assign({}, e, { [parte]: o }))}>
             {color ? null : <span className="cm-e cm-ed0"><Escudo e={Object.assign({}, e, { [parte]: o })} sigla={sigla} /></span>}
           </button>
         ))}
-      </div>
+      </div>}
       <div className="cm-fa">
         <button type="button" className="lk" onClick={() => setE({ forma: azar(PIEZAS.forma[1]), simb: azar(PIEZAS.simb[1]), div: azar(PIEZAS.div[1]),
-          a: azar(COLORES), b: azar(COLORES), c: azar(COLORES), borde: azar(PIEZAS.borde[1]), sigla: '' })}>Otro al azar</button>
+          a: azar(COLORES), b: azar(COLORES), c: azar(COLORES), borde: azar(PIEZAS.borde[1]), sigla: '' })}>Otro al azar</button>{extra}
       </div>
     </>
   );
@@ -60,6 +62,9 @@ export function Fundar({ mia, dc, precio, ir, abierto, setAbierto }) {
   const [va, setVa] = useState(false);
   const [msg, setMsg] = useState('');
   const [nacio, setNacio] = useState('');
+  const [port, setPort] = useState('');
+  const [img, setImg] = useState(null);          // la imagen propia: [blob, url]
+  const liga = useLiga();
   const enCrew = !!(mia && mia.crew);
   const e = esc || DE_ENTRADA;
   const sg = sigla || sugerirSigla(nombre);
@@ -71,7 +76,7 @@ export function Fundar({ mia, dc, precio, ir, abierto, setAbierto }) {
     if (va || !listo) return;
     setVa(true); setMsg('');
     let j = null;
-    try { j = await accionCrew({ accion: 'crear', nombre: nombre.trim(), sigla: sg.trim(), desc: lema.trim(), entrada, escudo: codigoEscudo(e) }); } catch (x) { j = { error: 'red' }; }
+    try { j = await accionCrew({ accion: 'crear', nombre: nombre.trim(), sigla: sg.trim(), desc: lema.trim(), entrada, ...(img ? { img: await aBase64(img[0]) } : { escudo: codigoEscudo(e) }) }); if (j && j.ok && port) await accionCrew({ accion: 'portada', pt: port }); } catch (x) { j = { error: 'red' }; }
     setVa(false);
     if (j && j.ok) setNacio(nombre.trim());
     else if (j) setMsg(textoCrew(errorCrew(j)));
@@ -85,8 +90,8 @@ export function Fundar({ mia, dc, precio, ir, abierto, setAbierto }) {
         </div>
       ) : null}
       <div className="an cm-fu" hidden={enCrew && !abierto}>
-        <div className="cm-fv">
-          <div><span className="cm-e cm-ed0"><Escudo e={e} sigla={sg} /></span></div>
+        <div className="cm-fv" style={portadaCrew(liga, null, { pt: port }) || undefined}>
+          <div><span className="cm-e cm-ed0">{img ? <img src={img[1]} alt="" /> : <Escudo e={e} sigla={sg} />}</span></div>
           <b className="gr">{nombre.trim() || 'El nombre de tu crew'}</b>
           <span>{sg || 'TÚ'}</span>
         </div>
@@ -97,7 +102,7 @@ export function Fundar({ mia, dc, precio, ir, abierto, setAbierto }) {
             <label>Sigla<input className="cm-in1" value={sigla} maxLength={4} placeholder={sugerirSigla(nombre) || 'Sale sola'} onChange={(ev) => setSigla(ev.target.value.toUpperCase().replace(/[^A-ZÑ0-9]/g, ''))} /></label>
             <label className="w">Lema<input className="cm-in1" value={lema} maxLength={160} placeholder="Lo que los representa, de 10 a 160 letras" onChange={(ev) => setLema(ev.target.value)} /></label>
           </div>
-          <ArmaEscudo e={e} setE={setEsc} sigla={sg} />
+          <ArmaEscudo e={e} setE={setEsc} sigla={sg} port={port} setPort={setPort} extra={<ImagenEscudo hay={!!img} pon={setImg} mal={setMsg} />} />
           <div className="cm-ch" role="group" aria-label="Cómo se entra">
             {Object.keys(ENTRADA).map((k) => <button key={k} type="button" aria-pressed={k === entrada} onClick={() => setEntrada(k)}>{ENTRADA[k][0]}</button>)}
           </div>

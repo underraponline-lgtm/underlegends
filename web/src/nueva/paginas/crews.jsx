@@ -65,7 +65,7 @@ function Arriba({ liga, xs, T, mia, dc, ir, alFundar }) {
     );
   }
   const c = x.c;
-  const as = aspectoCrew(c, x.logo), port = portadaCrew(liga, as);
+  const as = aspectoCrew(c, x.logo), port = portadaCrew(liga, as, c);
   const manda = mia && (mia.rol === 'lider' || mia.rol === 'colider');
   const puesto = xs.slice().sort((a, b) => b.semPts - a.semPts || b.pts - a.pts).indexOf(x) + 1;
   const va2 = vaDe(T, x);
@@ -156,7 +156,7 @@ export default function Crews({ liga, ruta, ir }) {
               <Arriba liga={liga} xs={xs} T={T} mia={mia} dc={dc} ir={ir} alFundar={alFundar} />
               <ParaTi liga={liga} xs={xs} mia={mia} dc={dc} ir={ir} />
               <Semana xs={xs} T={T} ir={ir} cierre={cierraEl(liga)} />
-              {xs.length ? <Elige liga={liga} xs={xs} T={T} mia={mia} dc={dc} ir={ir} titulo={miax ? 'Las ' + enLetras(xs.length) + ' crews' : 'Elige la tuya'} alFundar={alFundar} /> : null}
+              {xs.length ? <Elige liga={liga} xs={xs} T={T} mia={mia} dc={dc} ir={ir} titulo={miax ? xs.length === 1 ? 'Una crew' : 'Las ' + enLetras(xs.length) + ' crews' : 'Elige la tuya'} alFundar={alFundar} /> : null}
               {dc && !mia && miaNo ? null : <Fundar mia={mia} dc={dc} precio={precio} ir={ir} abierto={!!armando} setAbierto={setArmando} />}
               {dc && !mia && miaNo ? <section className="cm-m" id="cmfu"><div className="an"><Vacio titulo="Entra de nuevo para fundar" texto="Tu sesión venció." boton={{ texto: 'Entrar', onClick: () => entrar() }} /><button type="button" className="lk" onClick={() => pedirMia(true)}>Ya entré: probar de nuevo</button></div></section> : null}
               <Categorias xs={xs} T={T} mia={miax} />

@@ -108,6 +108,8 @@ import * as GU from './gustos.js';
 import * as EX from './extras.js';
 // 🏠 lo que faltaba en «Tu panel» (28/12/2026): bot/panel_extras.js
 import * as PX from './panel_extras.js';
+// 🕖 acordar la hora de un cruce de la Liga de 10 (28/12/2026): bot/acordar.js
+import * as ACO from './acordar.js';
 // 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
 import * as RD from './radio.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026). Apagado de fábrica. bot/redes_premio.js
@@ -11582,6 +11584,7 @@ export class Avisos {
       GU.tablas(this.sql);
       EX.tablas(this.sql);
       PX.tablas(this.sql);
+      ACO.tablas(this.sql);
       RDP.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
@@ -13178,6 +13181,7 @@ export class Avisos {
         if (rr) return json(rr);
       }
       if (ruta.startsWith('/gustos-')) { const rg = await GU.rutaObjeto(this, ruta, d || {}, () => this.tablasQuien()); if (rg) return json(rg); }
+      if (ruta.startsWith('/acordar-')) { const ra = ACO.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
       if (ruta.startsWith('/panelx-')) { const rp = PX.rutaObjeto(this, ruta, d || {}, socioPuede); if (rp) return json(rp); }
       if (ruta.startsWith('/extras-')) { const rx = await EX.rutaObjeto(this, ruta, d || {}); if (rx) return json(rx); }
       if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
@@ -13224,6 +13228,7 @@ export class Avisos {
       if (ruta === '/nuevos-recordar') {
         // 🎧 y los «Avísame del próximo» de quien escuchaba: sin nada en la cola lee una fila. Ver bot/invitar_oyentes.js
         try { await INV.vuelta(this, Date.now()); } catch (e) { /* la próxima, en 5 minutos */ }
+        try { await ACO.vuelta(this, Date.now()); } catch (e) { /* la próxima, en 5 minutos */ }
         return json({ ok: true, n: await NU.recordar(this, Date.now()) });
       }
       if (ruta === '/invitar-oyentes') {
@@ -18508,6 +18513,7 @@ export class Avisos {
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await TP.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { ACO.olvidar(this, this.claveDe(String(d.quien))); } catch (e) { /* sin la tabla */ }
     try { GU.olvidar(this, String(d.quien)); EX.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RDP.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }

@@ -10,6 +10,7 @@ import { nomTexto, useSalon } from '../../mesawards.jsx';
 import { nominadoDe } from '../../mesvoto.jsx';
 import { ligasPara, razonesLiga } from '../../parati.js';
 import { Boton, Hoja } from '../piezas.jsx';
+import Acordar from './ligas_acordar.jsx';
 import { escena, nombreSv, usePerfilesLiga } from './eventos_util.jsx';
 import { Avisame, CIERRE, Car, Faq, Flechas, Lo, Nom, aLiga, aPerfil, cap, cartaLiga, cerradaDe, cierreDe, coma, conDetalle, cuentas, diaDe, diaSin,
   elDia, enPalabras, estadoLiga, feDia, fkDia, fondoH, herramientas, ju, ordinal, pl, quieto, ritmoDe, tituloVideo, topCierre, useAhora, useDetalle, useFila } from './ligas_util.jsx';
@@ -436,6 +437,7 @@ export default function Lista({ liga, falta }) {
         </section>
       ) : null}
       <LigasParaTi liga={liga} ld={ld} hs={hs} est={est} />
+      <Acordar liga={liga} />
       {ld.length ? (
         <section className="lg-mu" id="lgs-todas">
           <div className="an">

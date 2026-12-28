@@ -2,6 +2,7 @@
 // pestañas, las preguntas con su respuesta al lado, el escudo de una crew y cuatro ayudas chicas.
 // ⚠️ Crews es otra página (`crews.jsx`) con la misma fila de pestañas: por eso vive aquí y no en `comunidad.jsx`.
 import { useEffect, useState } from 'react';
+import { achicar } from '../../imagen.js';
 import { limpio } from '../../liga.js';
 import { Escudo as EscudoDibujado, escudoDe } from '../../escudo.jsx';
 
@@ -113,8 +114,24 @@ export function aspectoCrew(c, logo) {
   return ASPECTO[k] || (escudoDe(logo || (c && c.logo), c && c.nombre) ? { f: '#17171c' } : logo || (c && c.logo) ? { f: '#0b0b0d', llena: true } : { f: '#17171c' });
 }
 /** La portada de la crew (una escena nuestra, ya en el R2) con su velo, como `style`. Sin portada, nada */
-export const portadaCrew = (liga, a) => (a && a.escena && liga && liga.d && liga.d.r2
-  ? { backgroundImage: 'linear-gradient(90deg,rgba(3,3,4,.5),rgba(3,3,4,.72)),url("' + liga.d.r2 + '/web/' + a.escena + '.webp")' } : null);
+export const PORTADAS = [['', 'Sin portada'], ['ia-mercado', 'Mercado'], ['ia-plaza', 'Plaza'], ['ia-lluvia', 'Lluvia'], ['ia-estudio', 'Estudio'], ['ia-libreta', 'Libreta'], ['ia-luna', 'Luna']];
+export const portadaCrew = (liga, a, c) => { const e = (c && c.pt) || (a && a.escena); return e && liga && liga.d && liga.d.r2
+  ? { backgroundImage: 'linear-gradient(90deg,rgba(3,3,4,.5),rgba(3,3,4,.72)),url("' + liga.d.r2 + '/web/' + e + '.webp")' } : null; };
+/** Elegir la portada: las seis escenas y «Sin portada» */
+export function EligePortada({ liga, v, pon }) {
+  return <div className="cm-fo2 po" role="group" aria-label="Portada">{PORTADAS.map(([k, n]) => <button key={k || 'no'} type="button" aria-pressed={v === k} aria-label={n} onClick={() => pon(k)}>{k ? <img src={liga.d.r2 + '/web/' + k + '.webp'} alt="" loading="lazy" /> : <span>Sin portada</span>}</button>)}</div>;
+}
+/** «Usar una imagen de escudo»: se achica aquí a 512 y pasa por el filtro del servidor. `pon([blob, url])` */
+export function ImagenEscudo({ hay, pon, mal }) {
+  const elegir = async (e) => {
+    const a = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!a) return;
+    if (!/^image\//.test(a.type)) { mal('Eso no es una imagen.'); return; }
+    try { const b = await achicar(a, 512, 512, 300 * 1024); pon([b, URL.createObjectURL(b)]); } catch (x) { mal('No pude usar esa imagen: ' + x.message); }
+  };
+  return hay ? <button type="button" className="lk" onClick={() => pon(null)}>Volver al escudo armado</button>
+    : <label className="lk cm-img">Usar una imagen de escudo<input type="file" accept="image/png,image/jpeg,image/webp" onChange={elegir} /></label>;
+}
 /** El escudo en su baldosa (`cm-ti`): un círculo con el fondo de esa crew */
 export function Baldosa({ c, logo, k = '' }) {
   const a = aspectoCrew(c, logo);

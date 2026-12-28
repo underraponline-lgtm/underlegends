@@ -222,10 +222,12 @@ const claveOk = (k) => typeof k === 'string' && k.length >= 1 && k.length <= 60 
  * Worker (`mod_ok`, con los roles del objeto); acá sólo qué. Sin `salir` (no son miembros), y gratis: el nombre y el logo
  * los cobra la crew, no la moderación. Todo queda en `crew_log` con `mod:<clave>`
  */
-export const MOD_ACCIONES = ['invitar', 'desinvitar', 'decidir', 'sacar', 'rol', 'lider', 'reps', 'entrada', 'nombre', 'logo', 'desc',
+//: 🌆 la portada de una crew (28/12/2026): una de nuestras escenas (`web/<nombre>.webp` en R2), o '' para no tener
+export const PORTADAS = ['ia-mercado', 'ia-plaza', 'ia-lluvia', 'ia-estudio', 'ia-libreta', 'ia-luna'];
+export const MOD_ACCIONES = ['invitar', 'desinvitar', 'decidir', 'sacar', 'rol', 'lider', 'reps', 'entrada', 'nombre', 'logo', 'desc', 'portada',
   'req', 'link_crear', 'link_borrar', 'carta_guardar', 'carta_enviar', 'carta_retirar', 'borrar'];
 export const ACCIONES = ['crear', 'responder', 'pedir', 'cancelar_pedido', 'invitar', 'desinvitar', 'decidir', 'salir', 'sacar',
-  'rol', 'lider', 'reps', 'entrada', 'nombre', 'borrar', 'logo', 'desc', 'pref_inv', 'req', 'link_crear', 'link_borrar', 'link_unirse',
+  'rol', 'lider', 'reps', 'entrada', 'nombre', 'borrar', 'logo', 'desc', 'portada', 'pref_inv', 'req', 'link_crear', 'link_borrar', 'link_unirse',
   // 🎁 las tandas 2 y 3 (ver `COFRE_PDT`): son de cada uno, no de quien manda, y por eso no van en `MOD_ACCIONES`
   'empujar', 'respeto', 'cobrar',
   // 🃏 la tarjeta de crew, del Líder (ver `crewCarta()`)
@@ -251,6 +253,7 @@ export function validarCrew(d) {
   if (d.entrada !== undefined) { if (!ENTRADAS.includes(d.entrada)) return { error: 'entrada' }; out.entrada = d.entrada; }
   if (d.nombre !== undefined) { if (!corto(d.nombre, 40)) return { error: 'nombre' }; out.nombre = d.nombre; }
   if (d.sigla !== undefined) { if (typeof d.sigla !== 'string' || d.sigla.length > 8) return { error: 'sigla' }; out.sigla = d.sigla; }
+  if (d.pt !== undefined) { if (d.pt !== '' && !PORTADAS.includes(d.pt)) return { error: 'faltan datos' }; out.pt = d.pt; }
   if (d.desc !== undefined) { if (typeof d.desc !== 'string' || d.desc.length > 400) return { error: 'desc' }; out.desc = d.desc; }
   if (d.req !== undefined) { const r = reqValido(d.req); if (!r) return { error: 'req' }; out.req = r; }
   if (d.cod !== undefined) { if (!codLinkOk(d.cod)) return { error: 'cod' }; out.cod = d.cod; }
@@ -365,6 +368,7 @@ export function crewTablas(sql) {
   // 📨 si quien ya está en una crew recibe invitaciones de otras (sin fila: sí, Dlx: «por default dejalo que sí»)
   sql.exec('CREATE TABLE IF NOT EXISTS crew_prefs (k TEXT PRIMARY KEY, inv INTEGER NOT NULL DEFAULT 1)');
   // 🎯 los requisitos para entrar (`{rg, ev}`), los elige el Líder
+  try { sql.exec("ALTER TABLE crews ADD COLUMN pt TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
   try { sql.exec("ALTER TABLE crews ADD COLUMN req TEXT NOT NULL DEFAULT '{}'"); } catch (e) { /* ya estaba */ }
   // 💸 lo que se pagó por el logo que espera revisión, y quién: si no se aprueba, vuelve (`devolverLogo()`)
   for (const col of ['logo_pago INTEGER NOT NULL DEFAULT 0', "logo_pago_q TEXT NOT NULL DEFAULT ''"]) {
@@ -949,7 +953,7 @@ export function crewPublica(o, c) {
     // tier mientras tanto: `crews_vivas.armar()` y `crews_tiers.de_la_semana()` lo saltean, y acá los representantes
     reps: reps.filter((k) => gente.some((g) => g.k === k && !g.pend)),
     gente: gente.map((g) => (g.pend ? [g.k, g.rol, g.desde, g.pend] : [g.k, g.rol, g.desde])),
-    vence: c.vence || 0, logo: c.logo || '', desc: c.descr || '', req: reqDe(c),
+    vence: c.vence || 0, logo: c.logo || '', desc: c.descr || '', req: reqDe(c), ...(c.pt ? { pt: c.pt } : {}),
     // 🏆 los méritos: `[mejor tier, semanas unidas]` (el tier de hoy ya viaja en `crews_tiers`)
     mer: [mer.tm, mer.u], ...(carta ? { carta: CC.comoSeVe(carta, mer) } : {}),
     // y quiénes la muestran en el lugar de su Temporada. Va también con la tarjeta apagada, para poder decirles que vuelve
@@ -1314,6 +1318,12 @@ export function crewAccion(o, d) {
     o.sql.exec('UPDATE crews SET req = ?, t = ? WHERE id = ?', JSON.stringify(r), ahora, c.id);
     anotar(o, c.id, 'req', JSON.stringify(r), por);
     return { ok: true, req: r };
+  }
+  if (a === 'portada') {
+    if (!puede(rol, 'nombre')) return mal('rol', 403);
+    if (d.pt !== '' && !PORTADAS.includes(d.pt)) return mal('faltan datos');
+    o.sql.exec('UPDATE crews SET pt = ?, t = ? WHERE id = ?', d.pt, ahora, c.id);
+    return { ok: true };
   }
   if (a === 'desc') {
     if (!puede(rol, 'nombre')) return mal('rol', 403);

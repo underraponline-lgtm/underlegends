@@ -74,6 +74,11 @@ const PAL = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'o
 /** Un número chico en palabras («nueve»); de 13 en adelante, en cifras. `f`: en femenino («una») */
 export const enPalabras = (n, f) => (n === 1 ? (f ? 'una' : 'un') : PAL[n] || String(n));
 const ORD = ['', 'primero', 'segundo', 'tercero', 'cuarto', 'quinto', 'sexto', 'séptimo', 'octavo', 'noveno', 'décimo'];
+/** «miércoles 30 a las 11 AM», en la zona de quien mira */
+export function cierraEl(liga, iso) {
+  if (!iso || isNaN(utc(iso))) return '';
+  return diaDe(liga.diaClave(iso)).replace(/ de \S+$/, '') + ' a las ' + hora(iso);
+}
 /** «primero», «segundo»…; de 11 en adelante, «11.º» */
 export const ordinal = (n) => ORD[n] || n + '.º';
 /** El título de un video de batalla sin lo de YouTube: `[«Ceko contra Dynoco», «Temporada 17, Jornada 1»]`. `ak`: cómo se lee un nombre */

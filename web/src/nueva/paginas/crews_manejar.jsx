@@ -2,7 +2,6 @@
 // Representantes, Nombre y escudo, Tarjeta de crew y Pasar o cerrar.
 // Cada botón es una acción de hoy (`accionCrew()` de `web/src/crews.js`; las mismas de `crewpanel.jsx`): `link_crear`,
 // `link_borrar`, `decidir`, `entrada`, `req`, `reps`, `nombre`, `desc`, `logo`, `lider` y `salir`.
-// ⚠️ La portada de la maqueta no existe en el servidor: no se dibuja.
 import { Suspense, lazy, useState } from 'react';
 import { num } from '../../liga.js';
 import { accionCrew, armarCrews, diaCrew, errorCrew, linkCrew, pedirMia, useCrews } from '../../crews.js';
@@ -11,7 +10,8 @@ import { Boton, Cara, Vacio, useLiga } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { ENTRADA } from './crews_lista.jsx';
 import { ArmaEscudo, textoCrew } from './crews_crear.jsx';
-import { Copia, EscudoCrew, aspectoCrew, cls, enLetras, entrar, nombreCrew } from './comunidad_util.jsx';
+import { aBase64 } from '../../imagen.js';
+import { Copia, EscudoCrew, ImagenEscudo, portadaCrew, aspectoCrew, cls, enLetras, entrar, nombreCrew } from './comunidad_util.jsx';
 
 /**
  * 🃏 LA TARJETA DE CREW: el editor de quien lidera (`web/src/crewmandar.jsx`), que se baja recién al abrir la pestaña.
@@ -236,7 +236,7 @@ export function ManejarCrew({ liga, ir, seccion = '', children }) {
         <div className="cm-aj">
           <div className="li" role="group" aria-label="Qué quieres cambiar">
             {TABS.map(([k, tx]) => <button key={k} type="button" aria-pressed={k === t} onClick={() => { setTab(k); setMsg(''); setCerrar(false); }}>{tx}{k === 'ped' && pedidos.length ? <i>{pedidos.length}</i> : null}</button>)}
-            {/* lo que esta pantalla todavía no trae (consejos, permisos, subir un logo, lo que pasó, salir) sigue en los ajustes de siempre */}
+            {/* los consejos y los permisos de los colíderes sigue en los ajustes de siempre */}
             <button type="button" onClick={() => ir('crew/' + encodeURIComponent(c.id) + '/ajustes')}>Más ajustes</button>
           </div>
           <div className="pn" id="cmap" aria-live="polite">
@@ -255,6 +255,9 @@ function Nombre({ c, mia, va, hacer, esc, setEsc }) {
   const [sigla, setSigla] = useState(c.sigla || '');
   const [desc, setDesc] = useState(c.desc || '');
   const [armar, setArmar] = useState(false);
+  const [port, setPort] = useState(c.pt || '');
+  const [img, setImg] = useState(null), [mal, setMal] = useState('');
+  const liga = useLiga();
   const pN = mia.precio_nombre || 0, pL = mia.precio_logo || 0;
   const saldo = typeof mia.saldo === 'number' ? mia.saldo : null;
   const cambio = nombre.trim() !== c.nombre || sigla.toUpperCase() !== (c.sigla || '');
@@ -274,9 +277,10 @@ function Nombre({ c, mia, va, hacer, esc, setEsc }) {
       </div>
       {armar ? (
         <>
-          <div className={cls('cm-fv')}><div><span className="cm-e cm-ed0"><EscudoCrew logo={codigoEscudo(esc)} nombre={c.nombre} sigla={sigla} className="" /></span></div></div>
-          <ArmaEscudo e={esc} setE={setEsc} sigla={sigla} />
-          <div className="cm-bo"><Boton tono="v" chico disabled={va || (saldo !== null && pL > saldo)} onClick={() => hacer({ accion: 'logo', escudo: codigoEscudo(esc) }, 'Ya se ve el escudo nuevo.')}>{pL ? 'Usar este escudo por ' + num(pL) : 'Usar este escudo'}</Boton></div>
+          <div className="cm-fv" style={portadaCrew(liga, null, { pt: port }) || undefined}><div><span className="cm-e cm-ed0">{img ? <img src={img[1]} alt="" /> : <EscudoCrew logo={codigoEscudo(esc)} nombre={c.nombre} sigla={sigla} className="" />}</span></div></div>
+          <ArmaEscudo e={esc} setE={setEsc} sigla={sigla} port={port} setPort={(k) => { setPort(k); hacer({ accion: 'portada', pt: k }, k ? 'Portada puesta.' : 'Sin portada.'); }} extra={<ImagenEscudo hay={!!img} pon={(x) => { setImg(x); setMal(''); }} mal={setMal} />} />
+          {mal ? <p className="cm-mu" role="status">{mal}</p> : null}
+          <div className="cm-bo"><Boton tono="v" chico disabled={va || (saldo !== null && pL > saldo)} onClick={async () => { const j = await hacer(img ? { accion: 'logo', img: await aBase64(img[0]) } : { accion: 'logo', escudo: codigoEscudo(esc) }, (r) => (r && r.logo === 'revisar' ? 'La Liga revisa la imagen antes de mostrarla. Te avisa tu campana.' : 'Ya se ve el escudo nuevo.')); if (j) setImg(null); }}>{pL ? 'Usar este escudo por ' + num(pL) : 'Usar este escudo'}</Boton></div>
         </>
       ) : null}
     </>

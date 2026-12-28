@@ -105,6 +105,7 @@ import * as GU from './gustos.js';
 import * as EX from './extras.js';
 // 🏠 abrir postulaciones y avisar cambios desde «Tu panel» (28/12/2026): bot/panel_extras.js
 import * as PX from './panel_extras.js';
+import * as ACO from './acordar.js';
 // 📻 la radio de la página (27/12/2026): bot/radio.js
 import * as RD from './radio.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026): bot/redes_premio.js
@@ -5795,6 +5796,7 @@ const EL_WORKER = {
     // 🎯 «Busco batalla»: lo de quien mira y entrar/salir (con la sesión), y lo del ciclo (con la clave). bot/busco.js
     if (camino === '/radio' || camino.startsWith('/radio/')) return RD.ruta(req, env, esCiclo, sesionDe, { dueno: DUENO, base: R2 });
     if (camino === '/gustos' || camino.startsWith('/gustos/')) return GU.ruta(req, env, sesionDe, (q) => q.headers.get('x-lg-ses') || '');
+    if (camino === '/acordar') return ACO.ruta(req, env, sesionDe);
     if (camino === '/panel-extras') return PX.ruta(req, env, sesionDe);
     if (camino === '/extras' || camino.startsWith('/extras/')) return EX.ruta(req, env, esCiclo, sesionDe);
     if (camino === '/tag-propio' || camino.startsWith('/tag-propio/')) return TP.ruta(req, env, esCiclo, sesionDe, { persona: ayudaAW(env).persona, base: R2 });
