@@ -7,7 +7,7 @@
 // ⚠️ El tono es «nuestras comunidades». No se separa a la gente por país.
 // ⚠️ Entrar a los Tier 1 de un toque es lo de hoy (`unirmeTier1()` de bot/paginas/cuenta.js: pide el permiso una vez y
 // no lo guarda); lo que contesta queda en `window.UNIRSE` y avisa con `lg:unirse`.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { PAIS, limpio, mult, num, quienMira, siglaDe, utc } from '../../liga.js';
 import { seguirSv, useSvsSigo } from '../../svs_sigo.js';
 import { Boton, Cara, Escudo, Foto, Hoja, Tarjeta, useLiga } from '../piezas.jsx';
@@ -170,6 +170,33 @@ function Puerta({ liga, s, act, prox, mio, ir, dc, cos }) {
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+/** En celular: el servidor que elegiste, abajo, mientras su ficha queda fuera de la vista y el muro sigue en pantalla (`so-fx` en el artifact) */
+function Elegido({ s, prox, act, liga }) {
+  const el = useRef(null);
+  const [ve, setVe] = useState(false);
+  useEffect(() => {
+    const raiz = el.current && el.current.getRootNode();
+    const mira = () => {
+      const p = raiz.getElementById('sopu'), m = raiz.getElementById('somu');
+      if (!p || !m) return;
+      const r = p.getBoundingClientRect();
+      setVe((r.bottom < 170 || r.top > W.innerHeight - 120) && m.getBoundingClientRect().bottom > 90);
+    };
+    mira();
+    W.addEventListener('scroll', mira, { passive: true });
+    W.addEventListener('resize', mira);
+    return () => { W.removeEventListener('scroll', mira); W.removeEventListener('resize', mira); };
+  }, []);
+  const nombre = nombreSv(s), d7 = act[s.sv] || 0;
+  const u = prox ? (prox.sin_hora ? 'Con evento anunciado' : mayus(liga.dia(liga.cuandoDe(prox)))) : d7 ? pl(d7, 'evento', 'eventos') + ' en 7 días' : s.ev ? pl(s.ev, 'evento', 'eventos') + ' en la temporada' : 'Todavía no debuta';
+  return (
+    <div className="so-fx" ref={el} hidden={!ve} style={{ '--k': claro(s.color || '#29b298') }}>
+      <Logo s={s} z={52} /><span><b>{nombre}</b>{u}</span>
+      <button type="button" className="so-b" aria-label={'Ver servidor: ' + nombre} onClick={() => el.current.getRootNode().getElementById('sopu').scrollIntoView({ block: 'center', behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })}>Ver servidor</button>
+      {https(s.invita) ? <a className="so-b v" href={s.invita} target="_blank" rel="noopener" aria-label={'Entrar a ' + nombre}>Entrar</a> : null}
     </div>
   );
 }
@@ -402,6 +429,7 @@ export default function Muro({ liga, ir, ESC }) {
   if (!X) return null;
   const elegir = (sv) => {
     setCual(sv);
+    if (W.innerWidth <= 740) return;   // en celular no se mueve nada: sale la barra de abajo
     const h = document.getElementById('inicio-nuevo');
     const el = h && h.shadowRoot ? h.shadowRoot.getElementById('sopu') : null;
     if (el) { const r = el.getBoundingClientRect(); if (r.top < 80 || r.bottom > W.innerHeight) el.scrollIntoView({ behavior: 'auto', block: 'center' }); }
@@ -429,7 +457,7 @@ export default function Muro({ liga, ir, ESC }) {
               : !visibles.length ? 'Ninguno cumple eso. Prueba otro día o país, o quita el Competitivo.'
                 : di !== '' ? mayus(losDias(Number(di))) + ' suele haber evento en ' + (visibles.length === 1 ? 'éste' : 'estos ' + visibles.length) + '. Toca uno.'
                   : (visibles.length === 1 ? 'Queda 1 encendido' : 'Quedan ' + visibles.length + ' encendidos') + '. Toca uno.'}</p>
-            <div className="so-mu" role="group" aria-label="Los servidores: toca uno para verlo">
+            <div className="so-mu" id="somu" role="group" aria-label="Los servidores: toca uno para verlo">
               {todos.map((s) => {
                 const px = esHoy(s.sv);
                 const tag = tagDe(s);
@@ -448,6 +476,7 @@ export default function Muro({ liga, ir, ESC }) {
           </div>
         </div>
       </section>
+      {cual === X.sv ? <Elegido s={X} prox={proxDe(X.sv)} act={act} liga={liga} /> : null}
       <Grandes liga={liga} t1={svs.filter((s) => s.tier === 1)} mio={estoy} />
       <Guerra liga={liga} mio={mio} ir={ir} />
       <Tiers liga={liga} svs={svs} alSumar={() => ir('colabora/com')} fondo={ESC.tiers} />

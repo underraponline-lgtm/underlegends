@@ -771,3 +771,13 @@
 .so .bt.k2{color:#111}.so .bt.k2:before{background-color:var(--b)}.so .bt.k2.hecho:before{background-color:var(--a)}.so .bt.k2.hecho:after{color:#111}
 .so .so-cv .nv-tj{padding-inline:0!important}.so-cv .nv-tj img{height:100%}@media(max-width:740px){.so-fi>button:last-child{grid-column:1/-1}}
 .so-gg li.so-mia.sinva{grid-template-rows:1fr}.so-gg .so-mia.sinva .so-vs{top:50%}
+/* el servidor elegido, abajo en celular (`so-fx` del artifact) */
+.so-fx{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:57;display:none;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;background:#fff;color:#111;border-top:6px solid var(--k);padding:9px 12px;animation:so-sub .22s var(--sale)}
+.so-fx b{display:block;font-size:17px;line-height:1.05}
+.so-fx span{font-size:16px;line-height:1.25;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.so-fx span b{white-space:normal}
+.so-fx .so-b{display:grid;place-items:center;align-self:flex-start;min-height:48px;padding:0 13px;border:0;font:inherit;font-weight:800;font-size:16px;background:#111;color:#fff;text-align:center;text-decoration:none;cursor:pointer}
+.so-fx .so-b.v{background:var(--v);color:#03110e}
+@media(max-width:740px){.so-fx:not([hidden]){display:grid}}
+@keyframes so-sub{from{translate:0 100%}}
+@media(prefers-reduced-motion:reduce){.so-fx{animation:none}}
