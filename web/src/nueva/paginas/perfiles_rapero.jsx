@@ -14,16 +14,22 @@ import { limpio, num, siglaDe } from '../../liga.js';
 import { accion, enlace, https, nombrePais, usePerfiles } from '../../piezas.jsx';
 import { datosV10, eloDe, pu, sinB } from '../../perfil_datos.js';
 import { usePerfilExtra } from '../../perfil_extra.js';
-import { escenaDe, fondoEn, useFondos } from '../../fondos.js';
+import { escenaDe, fondoEn, fondoPropio, useFondos } from '../../fondos.js';
 import { usePaseDe, usePases } from '../../pase.js';
 import { useNiveles } from '../../racha.js';
 import { textoRol, useRoles } from '../../roles.js';
 import { accionCrew, crewDe, errorCrew, useCrews } from '../../crews.js';
 import { RED_NOMBRE, RED_SVG } from '../../redes_ico.jsx';
 import { vigilar } from '../../ancha.js';
+import { Arte, emblemasDe } from '../../emblemas.jsx';
+import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { CaraN, Copa, CopasDefs, NOMBRE, ORDEN, Tj, cl, coma, fechaL, grande, nomEvento, plural, rangoDe, tuSu } from './perfiles_util.jsx';
+import { EscudoCrew } from './comunidad_util.jsx';
 import Abajo from './perfiles_abajo.jsx';
+import Momentos from './perfiles_momentos.jsx';
 
+// las banderas de fondo que la maqueta trae dibujadas (R2, `web/bx-<cc>.webp`); las demás, la bandera de siempre
+const BX = ['ar', 'cl', 'co', 'cr', 'mx', 'pa', 'uy', 've'];
 const urlDe = (fondoCss) => { const m = /url\("?([^")]+)"?\)/.exec(String(fondoCss || '')); return m ? m[1] : ''; };
 const abreviar = (n) => (n >= 10000 ? (Math.floor(n / 100) / 10).toLocaleString('es', { maximumFractionDigits: 1 }) + ' mil' : num(n));
 const wrDe = (f) => { const v = parseFloat(String((f && f.wr) || '').replace(',', '.')); return isNaN(v) ? 0 : v; };
@@ -47,6 +53,30 @@ function useSeguidores(k) {
   }, [k]);
   return n;
 }
+/** Su puesto en el Ranking global (`/global.json`, el mismo pedido del Ranking): `[puesto, cuántos]` o null */
+function useGlobalPos(liga, k) {
+  const [D, setD] = useState(globalListo);
+  useEffect(() => {
+    if (D) return undefined;
+    let vivo = true;
+    bajarGlobal().then((d) => { if (vivo) setD(d); }, () => {});
+    return () => { vivo = false; };
+  }, [D]);
+  return useMemo(() => {
+    const G = (D && D.g) || [];
+    const i = G.findIndex((g) => { if (!g || !(g.p > 0) || !(g.lg || g.esc === 'liga')) return false; const q = liga.quien(g.n, g.lg); return !!q && q.k === k; });
+    return i < 0 ? null : [i + 1, G.filter((g) => g && g.p > 0).length];
+  }, [D, liga, k]);
+}
+/** Su puesto por ELO entre todos los de la tabla de divisiones, o 0 */
+function puestoElo(liga, e) {
+  const V = liga.d && liga.d.div;
+  if (!e || !V || !Array.isArray(V.d)) return 0;
+  let n = 1;
+  V.d.forEach((d) => (d || []).forEach((g) => (g || []).forEach((r) => { if (r && r[1] > e.elo) n += 1; })));
+  return n;
+}
+const ORD = ['', 'primero', 'segundo', 'tercero'];
 /** La clave de la dirección, como la de la tabla: mayúsculas de un link viejo y el nombre de antes de quien lo cambió */
 function claveDe(liga, k0, P) {
   let k = k0 || '';
@@ -58,7 +88,7 @@ function claveDe(liga, k0, P) {
 }
 
 /* ───────── compartir ───────── */
-function Compartir({ ruta, texto }) {
+function Compartir({ ruta, texto, llano }) {
   const [dijo, setDijo] = useState('');
   const dar = async () => {
     const url = enlace('#/' + ruta);
@@ -69,6 +99,7 @@ function Compartir({ ruta, texto }) {
     try { await navigator.clipboard.writeText(url); setDijo('Enlace copiado'); } catch (e) { setDijo(url); }
     setTimeout(() => setDijo(''), 2600);
   };
+  if (llano) return <button type="button" className="pf-lk" onClick={dar}><span role="status">{dijo || 'Compartir'}</span></button>;
   return (
     <button type="button" className="pf-lk pf-zcop" onClick={dar}>
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v8h14v-8" /></svg>
@@ -133,7 +164,7 @@ function InvitarCrew({ k }) {
 }
 
 /* ───────── el abanico de tarjetas ───────── */
-function Abanico({ liga, k, f, p, cs, esYo }) {
+function Abanico({ liga, k, f, p, cs, esYo, mio, ir }) {
   const [i, setI] = useState(0);
   const [verla, setVerla] = useState('');
   useEffect(() => { setI(0); }, [k]);
@@ -150,10 +181,10 @@ function Abanico({ liga, k, f, p, cs, esYo }) {
   const n = cs.length;
   const j = Math.min(i, n - 1);
   const c = cs[j];
-  const dice = c === 'temporada' ? (f.pos ? 'Puesto ' + f.pos + (f.ovr ? ', con ' + f.ovr + ' de tarjeta' : '') : '')
-    : c === 'competitivo' ? (rg ? 'Rango ' + rg + (f.sc ? ', con ' + coma(f.sc) : '') : '')
+  const dice = c === 'temporada' ? (f.oro || f.pod ? plural(Number(f.oro) || 0, 'título', 'títulos') + ' y ' + plural(Number(f.pod) || 0, 'podio', 'podios') : f.pos ? 'Puesto ' + f.pos + (f.ovr ? ', con ' + f.ovr + ' de tarjeta' : '') : '')
+    : c === 'competitivo' ? (rg && rk.co && rk.co[0] ? rk.co[0] + '.º de ' + rk.co[1] + ', rango ' + rg : rg ? 'Rango ' + rg + (f.sc ? ', con ' + coma(f.sc) : '') : '')
       : c === 'servidor' ? limpio((liga.svs[f.sv] || {}).nombre || siglaDe(f.sv) || '')
-        : (f.cc ? nombrePais(f.cc) + (rk.pa ? ': ' + rk.pa[0] + '.º de ' + rk.pa[1] : '') : '');
+        : (f.cc ? (rk.pa ? (rk.pa[0] === 1 ? 'Número uno de ' : rk.pa[0] + '.º de ') + nombrePais(f.cc) + (f.on ? ', con ' + f.on : '') : nombrePais(f.cc)) : '');
   return (
     <div className="pf-zca">
       <div className={cl('pf-zfa', 'pf-q' + n, 'pf-fij')}>
@@ -172,6 +203,7 @@ function Abanico({ liga, k, f, p, cs, esYo }) {
         </div>
       ) : null}
       <p className="pf-zde" aria-live="polite">{dice}</p>
+      {mio ? <button type="button" className="pf-lk pf-zir" onClick={() => ir('cuenta/tuyo')}>Cambiar mi tarjeta</button> : null}
       <Hoja abierta={!!verla} alCerrar={() => setVerla('')} etiqueta={'Tarjeta de ' + (NOMBRE[verla] || '')}>
         {verla ? <div className="pf-zvt"><div className="pf-ztj"><figure><Tj liga={liga} k={k} carta={verla} chica={false} lazy={false} /><figcaption>{NOMBRE[verla]}</figcaption></figure></div></div> : null}
       </Hoja>
@@ -228,7 +260,7 @@ function TuYEl({ liga, k, f, D, dc }) {
 }
 
 /* ───────── quién es ───────── */
-function Cabeza({ liga, k, f, p, D, ex, dc, esYo, ir }) {
+function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, ir, alSobre }) {
   const si = liga.sigo(k);
   const [sigo, setSigo] = useState(si);
   const [aviso, setAviso] = useState('');
@@ -274,6 +306,43 @@ function Cabeza({ liga, k, f, p, D, ex, dc, esYo, ir }) {
   }, [liga, k]);
   const ce = D.cercano && D.cercano.arriba ? D.cercano.f : null;
   const pos = Number(f.pos) || 0;
+  // sus emblemas, de lo que la página ya tiene (emblemas.jsx, como en el perfil de hoy)
+  const seg = useSeguidores(k);
+  const [verEm, setVerEm] = useState(false);
+  const ems = (() => {
+    const ts = ((p && p.ev) || []).map(([n]) => Date.parse(((E || {})[n] || (E || {})[String(n)] || [])[2] || '')).filter((x) => !isNaN(x));
+    const propio = String(f.sv || '').toLowerCase();
+    return emblemasDe({
+      dias: ts.length ? Math.max(0, Math.floor((Date.now() - Math.min(...ts)) / 864e5)) : null, vd: p && p.vd, pase: pa ? pa.nivel : null,
+      racha: nv ? nv[1] : null, seg, crewRol: cv && cv.rol, cartas: ORDEN.filter((c) => (f.c || []).includes(c)).length + ((p && p.svc) || []).filter((x) => x !== propio).length,
+      promos: ((p && p.mu) || []).filter((it) => it.tipo === 'promo').length, roles: rls.map((x) => x[0]),
+      aplausos: ex ? ex.apl : null, voz: ex ? ex.voz : null, ref: ex ? ex.ref : null, elegidos: (ex && ex.em) || [],
+    });
+  })();
+  const emVer = ems.some((x) => x.ele) ? ems.filter((x) => x.ele) : ems.slice(0, 5);
+  const logo = (cv && cv.c && cv.c.logo) || (crew && crew.logo) || '';
+  // la escalera hacia arriba: de su puesto al que cierra el grupo de 16 (si le queda cerca), o los cinco de adelante
+  const hasta = pos > 16 && pos <= 24 ? 16 : Math.max(1, pos - 5);
+  const esc = pos > 1 ? Array.from({ length: pos - hasta + 1 }, (_, i) => pos - i) : [];
+  const f16 = hasta === 16 ? Object.values(liga.T || {}).find((x) => x && Number(x.pos) === 16) : null;
+  const d16 = f16 ? (Number(f16.ovr) || 0) - (Number(f.ovr) || 0) : 0;
+  // el próximo evento de las próximas 36 horas, esté anotado o no (en tu perfil)
+  const sigue = useMemo(() => {
+    if (!mio || prox) return null;
+    const ahora = Date.now();
+    return ((liga.d && liga.d.proximos) || []).filter((x) => { const t = Date.parse(x.cuando); return t && t > ahora - 3600e3 && t < ahora + 36 * 3600e3; })
+      .sort((a, b) => Date.parse(a.cuando) - Date.parse(b.cuando))[0] || null;
+  }, [liga, mio, prox]);
+  const evp = prox || sigue;
+  // en pantallas angostas la columna «Sobre ti» queda en una pestaña: su rango y su tarjeta de País suben aquí, resumidos
+  const RG = liga.d.rangos || [];
+  const ri = RG.findIndex((x) => x.r === rg);
+  const sig = ri > 0 ? RG[ri - 1] : null;
+  const act = ri >= 0 ? RG[ri] : null;
+  const sc = Number(f.sc) || 0;
+  const rp = !(f.c || []).includes('pais') && p && p.req && Array.isArray(p.req.pais) && p.req.pais.length === 3 ? p.req.pais : null;
+  const rpf = rp ? [1, 2].map((i) => [Math.min(Number(rp[i][0]) || 0, Number(rp[i][1]) || 0), Number(rp[i][1]) || 1]) : null;
+  const rpq = rpf ? (rpf[0][0] < rpf[0][1] ? 0 : rpf[1][0] < rpf[1][1] ? 1 : -1) : -1;
   return (
     <section className="pf-zhe" aria-label={'Quién es ' + limpio(f.n)}>
       <Foto className="pf-zfd pf-zcla" src={fondo} lazy={false} />
@@ -297,16 +366,25 @@ function Cabeza({ liga, k, f, p, D, ex, dc, esYo, ir }) {
             </div>
           </div>
           <h1 className="pf-gr pf-zno" style={pa && pa.color ? { color: pa.color } : undefined}>{limpio(f.n)}</h1>
-          {fr ? <p className="pf-zfr"><q>{fr}</q></p> : null}
-          {cn ? (
+          {fr ? <p className="pf-zfr"><q>{fr}</q></p>
+            : mio ? <p className="pf-zfr"><button type="button" onClick={() => ir('ajustes/perfil')}><q>Aquí va tu frase</q></button></p> : null}
+          {cn || emVer.length ? (
             <div className="pf-zem">
-              {cid ? <button type="button" className="pf-zcw" onClick={() => ir('crew/' + encodeURIComponent(cid))}><b>{limpio(cn)}</b></button>
-                : <span className="pf-zcw"><b>{limpio(cn)}</b></span>}
+              {!cn ? null : cid ? (
+                <button type="button" className="pf-zcw" onClick={() => ir('crew/' + encodeURIComponent(cid))}>
+                  {logo ? <EscudoCrew logo={logo} nombre={cn} sigla={(cv && cv.c && cv.c.sigla) || (crew && crew.sigla) || ''} className="pf-zcwi" /> : null}<b>{limpio(cn)}</b></button>
+              ) : <span className="pf-zcw"><b>{limpio(cn)}</b></span>}
+              {emVer.length ? (
+                <button type="button" className="pf-zeb" aria-label={'Emblemas: ' + ems.map((x) => x.n).join(', ')} onClick={() => setVerEm(true)}>
+                  {emVer.map((x) => <Arte key={x.id} g={x.g} t={x.t} px={40} unico={x.unico} rol={x.rol} />)}
+                </button>
+              ) : null}
             </div>
           ) : null}
-          {rol || dra || redes.length ? (
+          {rol || dra || redes.length || mio ? (
             <div className="pf-zt9">
               {rol || dra ? <p className="pf-zti">{[rol, dra ? dra + ' en DRA' : ''].filter(Boolean).join(', ')}</p> : null}
+              {!redes.length && mio ? <span className="pf-zrs9"><button type="button" className="pf-lk" onClick={() => ir('ajustes/perfil')}>Suma tus redes</button></span> : null}
               {redes.length ? (
                 <span className="pf-zrs9">
                   {redes.map((r) => (
@@ -318,6 +396,12 @@ function Cabeza({ liga, k, f, p, D, ex, dc, esYo, ir }) {
               ) : null}
             </div>
           ) : null}
+          {mio ? (
+            <div className="pf-zac">
+              <Compartir llano ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} />
+              <button type="button" className="pf-lk" onClick={() => ir('ajustes/perfil')}>Editar perfil</button>
+            </div>
+          ) : (
           <div className="pf-zac">
             <div className="pf-zbo">
               {esYo ? <Boton chico tono="n" className="pf-bt pf-n pf-k" onClick={() => ir('cuenta')}>Editar mi perfil</Boton>
@@ -331,29 +415,62 @@ function Cabeza({ liga, k, f, p, D, ex, dc, esYo, ir }) {
                 {esYo ? null : <><InvitarCrew k={k} /><Reportar k={k} nombre={f.n} dc={dc} /></>}</p>
             </div></div>
           </div>
+          )}
         </div>
-        <Abanico liga={liga} k={k} f={f} p={p} cs={cs} esYo={esYo} />
-        {esYo ? null : <TuYEl liga={liga} k={k} f={f} D={D} dc={dc} />}
+        <Abanico liga={liga} k={k} f={f} p={p} cs={cs} esYo={esYo} mio={mio} ir={ir} />
+        {mio ? (f.solo ? null : <ComoVa dentro liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />) : esYo ? null : <TuYEl liga={liga} k={k} f={f} D={D} dc={dc} />}
       </div>
-      {ce || prox ? (
+      <Hoja abierta={verEm} alCerrar={() => setVerEm(false)} etiqueta="Emblemas">
+        {verEm ? (
+          <div className="pf-zvt pf-zem9"><h3 className="pf-gr">{tuSu(esYo, 'Tus emblemas', 'Sus emblemas')}</h3>
+            <ul>{ems.map((x) => <li key={x.id}><Arte g={x.g} t={x.t} px={48} unico={x.unico} rol={x.rol} /><p><b>{x.n}</b>{x.que}</p></li>)}</ul></div>
+        ) : null}
+      </Hoja>
+      {ce || evp ? (
         <div className="pf-an"><div className="pf-zmt2">
           {ce ? (
             <div className="pf-zm1">
               <h2>{tuSu(esYo, 'Tu próxima meta', 'Su próxima meta')}</h2>
               <button type="button" onClick={() => ir('ranking/temporada')}>
                 <CaraN liga={liga} k={ce.k} n={ce.n} />
-                <span><b>Pasar a {limpio(ce.n)}, el {ce.pos}</b>{tuSu(esYo, 'Te', 'Le')} saca {num(Math.abs((Number(ce.pts) || 0) - (Number(f.pts) || 0)))} puntos.</span>
+                <span><b>Pasar a {limpio(ce.n)}, el {ce.pos}</b>{ce.ovr && ce.ovr === f.ovr ? 'Iguales en tarjeta. ' : ''}{tuSu(esYo, 'Te', 'Le')} saca {num(Math.abs((Number(ce.pts) || 0) - (Number(f.pts) || 0)))} puntos.</span>
               </button>
+              {esc.length > 1 ? (
+                <ol aria-label={'Del puesto ' + pos + ' al ' + hasta}>
+                  {esc.map((n) => <li key={n} className={n === pos ? 'pf-yo2' : n === 16 && hasta === 16 ? 'pf-fi2' : undefined}>{n}</li>)}
+                </ol>
+              ) : null}
+              {f16 && d16 > 0 ? <p className="pf-zm3">A {d16} de tarjeta de los 16 de la Clausura</p> : null}
             </div>
           ) : null}
-          {prox ? (
+          {evp ? (
             <div className="pf-zm2">
               <h2>{tuSu(esYo, 'Tu próximo evento', 'Su próximo evento')}</h2>
               <div className="pf-zm4">
-                <Escudo sv={prox.sv} t={56} />
-                <p><b>{limpio(prox.nombre)}</b>{liga.cuando(prox.cuando)}{prox.modalidad ? ', ' + prox.modalidad : ''}</p>
-                <Boton chico className="pf-bt pf-n" onClick={() => ir('eventos')}>Verlo</Boton>
+                <Escudo sv={evp.sv} t={56} />
+                <p><b>{limpio(evp.nombre)}</b>{prox && mio ? 'Anotado, ' : ''}{liga.cuando(evp.cuando)}{evp.modalidad ? ', ' + evp.modalidad : ''}</p>
+                <Boton chico className="pf-bt pf-n" onClick={() => ir('eventos')}>{mio && !prox ? 'Anotarme' : 'Verlo'}</Boton>
               </div>
+            </div>
+          ) : null}
+          {mio && ((act && sig && sig.min > sc) || rpq >= 0) ? (
+            <div className="pf-zm5">
+              {act && sig && sig.min > sc ? (
+                <button type="button" onClick={() => alSobre('rg')}>
+                  <strong>Tu rango</strong>
+                  <span className="pf-zm6"><b className="pf-gr" style={{ background: act.color }}>{act.r}</b>
+                    <i className="pf-zba0" style={{ '--v': Math.max(0, Math.min(100, (100 * (sc - act.min)) / Math.max(1, sig.min - act.min))).toFixed(0) + '%' }} /><b className="pf-gr">{sig.r}</b></span>
+                  <span>Te faltan {coma(sig.min - sc)} para la {sig.r}</span>
+                </button>
+              ) : null}
+              {rpq >= 0 ? (
+                <button type="button" onClick={() => alSobre('pa')}>
+                  <strong>Tu tarjeta de País</strong>
+                  <span className="pf-zm6"><Bandera cc={f.cc} />
+                    <i className="pf-zba0" style={{ '--v': (100 * rpf[rpq][0]) / rpf[rpq][1] + '%', '--v0': 'var(--m)' }} /><b className="pf-gr">{rpf[rpq][1]}</b></span>
+                  <span>Te faltan {plural(rpf[rpq][1] - rpf[rpq][0], 'cruce', 'cruces')} contra {rpq ? 'gente de otros países' : 'gente de ' + nombrePais(f.cc)}</span>
+                </button>
+              ) : null}
             </div>
           ) : null}
         </div></div>
@@ -363,33 +480,39 @@ function Cabeza({ liga, k, f, p, D, ex, dc, esYo, ir }) {
 }
 
 /* ───────── ¿cómo va? ───────── */
-function ComoVa({ liga, k, f, p, esYo, ir }) {
+function ComoVa({ liga, k, f, p, esYo, ir, dentro }) {
   const rk = (p && p.rk) || {};
   const e = eloDe(liga, k);
   const rg = rangoDe(liga, f);
+  const gl = useGlobalPos(liga, k);
+  const pe = puestoElo(liga, e);
+  const mv = Number(f.mv) || 0;
   const A = [];
-  if (f.pos) A.push([f.pos, 'Temporada', num(f.pts) + ' puntos', 'ranking/temporada']);
-  if (rg) A.push([rg, 'Competitivo', 'Con ' + coma(f.sc), 'ranking/competitivo', liga.colorRg(rg)]);
-  if (e) A.push([num(e.elo), 'ELO', e.piedra + ' ' + e.sub + ', ' + e.pos + '.º de ' + e.tot + (e.prov ? ', provisional' : ''), 'ranking/divisiones']);
+  if (f.pos) A.push([f.pos, 'Temporada', mv > 0 ? tuSu(esYo, 'Subiste ', 'Subió ') + mv + ' esta semana' : num(f.pts) + ' puntos', 'ranking/temporada', '', mv > 0]);
+  if (rg && rk.co && rk.co[0]) A.push([rk.co[0], 'Competitivo', 'De ' + num(rk.co[1]) + ', con rango ' + rg, 'ranking/competitivo']);
+  else if (rg) A.push([rg, 'Competitivo', 'Con ' + coma(f.sc), 'ranking/competitivo', liga.colorRg(rg)]);
+  if (e) A.push([pe || num(e.elo), 'ELO', (pe ? num(e.elo) + ', ' : '') + (ORD[e.pos] || e.pos + '.º') + ' en ' + e.piedra + ' ' + e.sub + (e.prov ? ', provisional' : ''), 'ranking/divisiones']);
+  if (gl) A.push([gl[0], 'Global', 'De ' + num(gl[1]) + ' en español', 'ranking/global']);
   const B = [];
   if (rk.du) B.push([rk.du[0], 'Duelos', 'de ' + rk.du[1], 'ranking/duelos']);
   if (rk.pod) B.push([rk.pod[0], 'Podios', 'de ' + rk.pod[1], 'ranking/podios']);
   if (rk.pa && f.cc) B.push([rk.pa[0], nombrePais(f.cc), 'de ' + rk.pa[1], 'pais/' + f.cc]);
   if (rk.cr && rk.cr[1] > 0) B.push([rk.cr[1], tuSu(esYo, 'Tu crew', 'Su crew'), 'de ' + rk.cr[2], 'ranking/crews']);
   if (!A.length && !B.length) return null;
-  return (
-    <section className="pf-zcu0" aria-label="Cómo va"><div className="pf-an"><div className="pf-znu">
+  const caja = (
+    <div className="pf-znu">
       <h2>{tuSu(esYo, '¿Cómo vas?', '¿Cómo va?')}</h2>
-      {A.map(([n, t, d, r, c]) => (
-        <button key={t} type="button" onClick={() => ir(r)}><b style={c ? { color: c } : undefined}>{n}</b><span><strong>{t}</strong><small>{d}</small></span></button>
+      {A.map(([n, t, d, r, c, su]) => (
+        <button key={t} type="button" onClick={() => ir(r)}><b style={c ? { color: c } : undefined}>{n}</b><span><strong>{t}</strong><small className={su ? 'pf-su' : undefined}>{d}</small></span></button>
       ))}
       {B.length ? (
         <div className="pf-zta" role="group" aria-label="También">
           {B.map(([n, t, d, r]) => <button key={t} type="button" onClick={() => ir(r)}><b>{n}</b><span><strong>{t}</strong>{d}</span></button>)}
         </div>
       ) : null}
-    </div></div></section>
+    </div>
   );
+  return dentro ? caja : <section className="pf-zcu0" aria-label="Cómo va"><div className="pf-an">{caja}</div></section>;
 }
 
 /* ───────── en números, y las puertas ───────── */
@@ -463,11 +586,13 @@ function Numeros({ liga, k, f, p, D, cs, esYo, ir }) {
 
 /* ───────── récord, mejores noches y su fuerte ───────── */
 const FORMA = { Campeón: ['C', 'pf-zfo1'], Subcampeón: ['F', 'pf-zfo2'], Tercero: ['3.º', 'pf-zfo3'], Semifinal: ['S', ''], Cuartos: ['4.º', ''], Cuarto: ['4.º', ''], Octavos: ['8.º', ''] };
+// en «Tu perfil» van con su palabra (como en la maqueta de la cuenta)
+const FORMA_MIO = { Campeón: ['1.º', 'pf-zfo1'], Subcampeón: ['2.º', 'pf-zfo2'], Tercero: ['3.º', 'pf-zfo3'], Semifinal: ['Semis', 'pf-fol'], Cuartos: ['Cuartos', 'pf-fol'], Cuarto: ['4.º', ''], Octavos: ['Octavos', 'pf-fol'] };
 const DIM = { Eficiencia: ['Eficiencia', 'Sacarle mucho a cada evento'], Consistencia: ['Constancia', 'Llegar lejos casi siempre'],
   Dominancia: ['Dominio', 'Ganar los uno contra uno'], Racha: ['Racha', 'Eventos seguidos en semis o más'], Diversidad: ['Diversidad', 'Competir en muchos lugares'] };
 const DIMS = ['Eficiencia', 'Consistencia', 'Dominancia', 'Racha', 'Diversidad'];
 
-function Record({ liga, k, f, p, P, D, esYo, ir }) {
+function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
   const [noc, setNoc] = useState(0);
   useEffect(() => { setNoc(0); }, [k]);
   const tot = D.g + D.perd;
@@ -480,6 +605,8 @@ function Record({ liga, k, f, p, P, D, esYo, ir }) {
   if (!D.evs.length && !tot) return null;
   const mn = noches[Math.min(noc, noches.length - 1)];
   const x = mn ? D.porEv[mn.n] || { gano: [], cayo: '' } : null;
+  // la segunda tarjeta de la noche: la del último al que le ganó (la final), si tiene
+  const otro = x ? x.gano.map((n) => liga.quien(n)).filter((q) => q && q.k !== k && liga.cartaUrl(q.k, 'temporada')).pop() : null;
   return (
     <section className="pf-zrc" aria-label="Récord, mejores noches y fortalezas"><div className="pf-an">
       <div className="pf-zr1">
@@ -499,7 +626,7 @@ function Record({ liga, k, f, p, P, D, esYo, ir }) {
         {tot && rd ? <p className="pf-zrh"><span>Racha de duelos</span><b>{rd[0]} hoy, {rd[1]} {tuSu(esYo, 'tu mejor', 'su mejor')}</b></p> : null}
         {ult.length ? (
           <div className="pf-zfm"><span>{tuSu(esYo, 'Tus últimos', 'Sus últimos')} {ult.length === 1 ? '' : ult.length}</span><div>
-            {ult.map((e) => { const fm = FORMA[e.pu] || [String(e.pu || '?').charAt(0), '']; return <button key={e.n} type="button" className={cl('pf-gr', fm[1])} aria-label={e.pu + ' en ' + nomEvento(liga, e)} onClick={() => ir('llave/' + e.n)}>{fm[0]}</button>; })}
+            {ult.map((e) => { const fm = (mio ? FORMA_MIO : FORMA)[e.pu] || [String(e.pu || '?').charAt(0), '']; return <button key={e.n} type="button" className={cl('pf-gr', fm[1])} aria-label={e.pu + ' en ' + nomEvento(liga, e)} onClick={() => ir('llave/' + e.n)}>{fm[0]}</button>; })}
           </div></div>
         ) : null}
       </div>
@@ -507,12 +634,13 @@ function Record({ liga, k, f, p, P, D, esYo, ir }) {
         <div className="pf-zr3">
           <div className="pf-zno2" aria-live="polite">
             {escenaDe(mn.sv) ? <img className="pf-zn1" alt="" src={escenaDe(mn.sv)} loading="lazy" /> : null}
-            <div className="pf-zn2"><Tj liga={liga} k={k} carta="temporada" /></div>
+            <div className="pf-zn2"><Tj liga={liga} k={k} carta="temporada" />
+              {otro ? <img className="pf-zn9" src={liga.cartaUrl(otro.k, 'temporada', true)} alt={'Tarjeta de ' + limpio(otro.n)} loading="lazy" /> : null}</div>
             <div className="pf-zn3">
               <h3>{mn.pu}{mn.gente ? ' entre ' + mn.gente : ''}</h3>
               {x.gano.length ? <ul>{x.gano.slice(0, 5).map((n, i) => <li key={i}><CaraN liga={liga} n={n} /><b>{sinB(n)}</b></li>)}</ul> : null}
               <p className="pf-zn4"><b className="pf-gr">+{num(mn.pts)}</b><span>{nomEvento(liga, mn)}, {fechaL(mn.t)}<br />{mn.gente ? mn.gente + ' raperos. ' : ''}{x.gano.length ? plural(x.gano.length, 'duelo ganado', 'duelos ganados') : ''}</span></p>
-              <button type="button" className="pf-lk" onClick={() => ir('llave/' + mn.n)}>Ver la llave</button>
+              <button type="button" className="pf-lk" onClick={() => ir('llave/' + mn.n)}>Ver el camino</button>
             </div>
           </div>
           {noches.length > 1 ? (
@@ -534,6 +662,7 @@ function Record({ liga, k, f, p, P, D, esYo, ir }) {
             ))}
             {pr.length ? <p className="pf-zra">La raya blanca es el promedio de la Liga</p> : null}
           </div>
+          {mio ? <p className="pf-zfy"><button type="button" className="pf-lk" onClick={() => ir('eventos')}>Compite en otro servidor</button></p> : null}
         </div>
       ) : null}
     </div></section>
@@ -542,6 +671,7 @@ function Record({ liga, k, f, p, P, D, esYo, ir }) {
 
 /* ───────── sus rivales, y el cara a cara ───────── */
 function Rivales({ liga, k, f, p, D, esYo, ir }) {
+  const fo = (useFondos() || {})[k];
   const [riv, setRiv] = useState(0);
   const fila = useRef(null);
   useEffect(() => { setRiv(0); }, [k]);
@@ -568,10 +698,18 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
   const ver = (v, s) => (!v ? '—' : s === '#' ? v + '.º' : coma(v) + (s ? ' %' : ''));
   const mas = () => { const c = fila.current; if (!c) return; const fin = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4; c.scrollTo({ left: fin ? 0 : c.scrollLeft + c.clientWidth * 0.8, behavior: 'smooth' }); };
   const nr = sinB(r.n);
+  // el fondo, partido en dos: su lado (su fondo si eligió uno; si no, su bandera) y el del rival (su bandera, o la escena del último cruce)
+  const r2 = (liga.d && liga.d.r2) || '';
+  const bx = (cc) => { const c = String(cc || '').toLowerCase(); return !/^[a-z]{2}$/.test(c) ? '' : r2 && BX.indexOf(c) >= 0 ? r2 + '/web/bx-' + c + '.webp' : '/banderas/g/' + c + '.webp'; };
+  const ult = L.length ? E[L[L.length - 1][0]] : null;
+  const b1 = urlDe(fondoPropio(fo, 'perfil', { cc: f.cc, sv: f.sv })) || bx(f.cc) || escena(liga, 'escena');
+  const b2 = bx(rf && rf.cc) || (ult && escenaDe(ult.sv)) || escena(liga, 'escena');
   return (
-    <section className="pf-zri" aria-label="Rivales"><div className="pf-an">
+    <section className="pf-zri" aria-label="Rivales">
+      <div className="pf-zrb" aria-hidden="true">{b1 ? <Foto className="pf-zb1" src={b1} /> : null}{b2 ? <Foto className="pf-zb2" src={b2} /> : null}</div>
+      <div className="pf-an">
       <div className="pf-zcb"><h2>{tuSu(esYo, 'Tus rivales', 'Sus rivales')}</h2>
-        <p>{limpio(f.n)} y los demás: {D.rivs.length} en uno contra uno. Toca uno y míralos.</p></div>
+        <p>{D.rivs.length} en uno contra uno. Toca uno y mira el cara a cara.</p></div>
       <div className="pf-zrw">
         {M.length ? (
           <div className="pf-zrv" role="group" aria-label="Los que marcan">
@@ -608,12 +746,15 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
         {R.map((x, i) => <button key={x.id} type="button" aria-pressed={i === riv} onClick={() => setRiv(i)}><CaraN liga={liga} k={x.k} n={x.n} /><span>{sinB(x.n)}</span></button>)}
       </div>
       {R.length > 6 ? <button type="button" className="pf-zcf" aria-label="Ver más rivales" onClick={mas}><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d="M8 4l8 8-8 8" /></svg></button> : null}
-    </div></section>
+      </div>
+    </section>
   );
 }
 
 /* ───────── la página ───────── */
 export default function PerfilRapero({ liga, k: k0, ruta, ir }) {
+  const mio0 = !!(ruta && ruta.mio);
+  const [sob, setSob] = useState(null);
   usarCss('n-perfiles', css);
   const P = usePerfiles();
   const dc = (typeof window !== 'undefined' && window.DC) || null;
@@ -638,22 +779,25 @@ export default function PerfilRapero({ liga, k: k0, ruta, ir }) {
     return <div className="pf-cta"><div className="pf-an pf-zna0"><Vacio titulo="Ese perfil no está en la Liga" texto="Puede que el enlace esté mal escrito, o que todavía no haya competido." boton={{ texto: 'Ir al Ranking', onClick: () => ir('ranking') }} /></div></div>;
   }
   const cs = ORDEN.filter((c) => (f.c || []).includes(c) && liga.cartaUrl(k, c));
+  // «Tu perfil», dentro de Tu cuenta: la misma página con la portada de la cuenta (¿Cómo vas? adentro, editar, cambiar tarjeta)
+  const mio = mio0 && esYo;
   return (
-    <div className="pf-cta" ref={raiz}>
+    <div className={cl('pf-cta', mio && 'pf-mio')} ref={raiz}>
       <CopasDefs />
-      <Cabeza liga={liga} k={k} f={f} p={p} D={D} ex={ex} dc={dc} esYo={esYo} ir={ir} />
+      <Cabeza liga={liga} k={k} f={f} p={p} E={E} D={D} ex={ex} dc={dc} esYo={esYo} mio={mio} ir={ir} alSobre={(q) => setSob({ q })} />
       {f.solo ? (
         <section className="pf-zcu0"><div className="pf-an"><p className="pf-zna0">{tuSu(esYo, 'No competiste en eventos esta temporada: estás en la Liga por tu rol.', 'No compitió en eventos esta temporada: está en la Liga por su rol.')}</p></div></section>
       ) : (
         <>
-          <ComoVa liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />
+          {mio ? null : <ComoVa liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />}
           <Numeros liga={liga} k={k} f={f} p={p} D={D} cs={cs} esYo={esYo} ir={ir} />
+          {P ? <Momentos liga={liga} k={k} f={f} p={p} D={D} esYo={esYo} ir={ir} /> : null}
           {P === false ? <div className="pf-an pf-zna0"><Vacio titulo="No pude cargar su historial" texto="Lo demás del perfil sale cuando vuelva la conexión." /></div>
             : !P ? <div className="pf-an pf-zna0" role="status">Cargando…</div> : (
               <>
-                <Record liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} ir={ir} />
+                <Record liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} mio={mio} ir={ir} />
                 <Rivales liga={liga} k={k} f={f} p={p} D={D} esYo={esYo} ir={ir} />
-                <Abajo key={k} liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} ir={ir} tab0={(ruta && ruta.partes && ruta.partes[1]) || ''} />
+                <Abajo key={k} liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} mio={mio} sob={sob} ir={ir} tab0={(ruta && ruta.partes && ruta.partes[1]) || ''} />
               </>
             )}
         </>

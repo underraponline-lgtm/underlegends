@@ -113,7 +113,7 @@ export default function Cuenta({ liga, ruta, ir }) {
   else if (v === 'per' && Perfil && k) {
     cuerpo = (
       <Parte llave={k} resto={<div className="ct-an"><Vacio titulo="Tu perfil" texto="Ábrelo en su página." boton={{ texto: 'Ver mi perfil', href: '#/r/' + encodeURIComponent(k) }} /></div>}>
-        <Perfil liga={liga} ir={ir} ruta={{ pagina: 'r', partes: [k], q: {}, nombre: 'perfiles', vieja: '' }} />
+        <Perfil liga={liga} ir={ir} ruta={{ pagina: 'r', partes: [k], q: {}, nombre: 'perfiles', vieja: '', mio: true }} />
       </Parte>
     );
   } else cuerpo = <LoTuyo liga={liga} dc={dc} ir={ir} escenaSv={svEsc} />;
