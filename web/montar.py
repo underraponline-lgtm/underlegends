@@ -21,6 +21,7 @@ desde entonces esto arma la página ENTERA, que es poco:
 sale «No pude cargar los datos» con «Reintentar» (`__sinPagina()`). Antes eso lo hacía el Inicio viejo, que quedaba
 escondido de respaldo; es lo que mira `herramientas/web_en_borde.py`.
 """
+import hashlib
 import io
 import json
 import os
@@ -303,7 +304,7 @@ SELECTOR = """(function () {
     var t = tramo();
     if (t !== 'cuenta') return (N.quietas || []).indexOf(t) >= 0;
     var r = /^#\\//.test(location.hash) ? location.hash.slice(2) : location.pathname.replace(/^\\/freestyle-rap/i, '').replace(/^\\/+/, '');
-    return N.cuenta.indexOf((r.split('?')[0].split('/')[1] || '')) < 0;
+    return (N.cuenta || []).indexOf((r.split('?')[0].split('/')[1] || '')) < 0;
   })();
   // con la página abierta para todos, la línea de «página de prueba» no va (web/src/nueva/probando.jsx)
   window.__lgTodos = N.todos ? 1 : 0;
@@ -351,6 +352,19 @@ SIN_RUM = """(function () {
 """
 
 
+def carga_nueva():
+    """🎬 La pantalla de carga de la página nueva (web/src/nueva/carga): `(js, css, huella)`. Va en dos archivos aparte, que
+    sólo pide quien abre la nueva: la de hoy no pesa ni cambia un byte por esto."""
+    d = os.path.join(WEB, 'src', 'nueva', 'carga')
+    lee = lambda n: io.open(os.path.join(d, n), encoding='utf-8').read()
+    molde = lee('molde.html').strip().replace('\\', '\\\\').replace("'", "\\'").replace('\n', '')
+    js = lee('carga.js')
+    if js.count('@MOLDE@') != 1:
+        raise SystemExit('🔴 carga.js tiene que traer @MOLDE@ una vez')
+    js, css = js.replace('@MOLDE@', molde), lee('carga.css')
+    return js, css, hashlib.sha256((js + css).encode('utf-8')).hexdigest()[:8]
+
+
 def cabeza_carga():
     """🚀 LO PRIMERO DE LA PANTALLA DE CARGA, EN EL <head> Y ANTES DE LA HOJA DE ESTILOS (13/11/2026). Un <script> que
     viene después de una hoja de estilos espera a que baje; acá no espera nada, así que el fondo sale a pedirse a los
@@ -378,6 +392,29 @@ def cabeza_carga():
       history.replaceState(history.state, '', location.pathname + location.search.replace(/[?&]_v=[^&#]*/, '').replace(/^&/, '?') + location.hash);
     }
   } catch (e) {}
+  if (window.__lgCual === 'nueva') {
+    // 🎬 LA CARGA DE LA NUEVA (web/src/nueva/carga): ocho fondos, de un mazo barajado que no repite hasta que pasaron todos
+    var mazo = window.__lgMazo = function (k, L) {
+      var m = [], u = '', i, j, x;
+      try { u = localStorage.getItem(k + ':u') || ''; m = JSON.parse(localStorage.getItem(k) || '[]').filter(function (y) { return L.indexOf(y) >= 0; }); } catch (e) { m = []; }
+      if (!m.length) {
+        m = L.slice();
+        for (i = m.length; i > 1;) { j = Math.floor(Math.random() * i--); x = m[i]; m[i] = m[j]; m[j] = x; }
+        if (m[0] === u) m.push(m.shift());
+      }
+      x = m.shift();
+      try { localStorage.setItem(k, JSON.stringify(m)); localStorage.setItem(k + ':u', x); } catch (e) {}
+      return x;
+    };
+    if (window.__lgQuieta) return;
+    var cg = window.__lgCgForzar || mazo('lg:mazo-f', ['afiches', 'competitivo', 'pared', 'batalla', 'llave', 'disco', 'crews', 'calle']);
+    var fo = innerWidth / Math.max(1, innerHeight) < 0.8 ? 'cel' : 'pc';
+    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=@CGV@' };
+    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=@CGV@'], ['style', '/nueva/carga.css?v=@CGV@']].forEach(function (x) {
+      var l = document.createElement('link'); l.rel = 'preload'; l.as = x[0]; l.href = x[1]; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
+    });
+    return;
+  }
   try {
     var n = C.f[Math.floor(Math.random() * C.f.length)];
     var vid = n === 2 && C.bv ? C.bv[Math.floor(Math.random() * C.bv.length)] : null;
@@ -404,7 +441,7 @@ def cabeza_carga():
   } catch (e) { /* sin fondo: la pantalla sale en negro, con el título y la barra */ }
 })();
 </script>
-""".replace('@CONF@', c))
+""".replace('@CONF@', c).replace('@CGV@', carga_nueva()[2]))
 
 
 #: ⏳ LA PANTALLA DE CARGA (Dlx, 17/10/2026: «¿y si hacemos una pestaña de carga?»): lo primero del <body>. Desde el
@@ -445,6 +482,11 @@ def html_carga():
     h.classList.add('lg-fuera');
     entro();
     setTimeout(function () { var cx = navigator.connection; if (!(cx && (cx.saveData || /2g/.test(cx.effectiveType || ''))) && window.__lgPrecargar) window.__lgPrecargar(); }, 6000);
+    return;
+  }
+  // 🎬 la nueva trae la suya (web/src/nueva/carga/carga.js). Si no llega, esta pantalla se va cuando la app tiene los datos
+  if (window.__lgCual === 'nueva') {
+    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=@CGV@"><script src="/nueva/carga.js?v=@CGV@"><\\/script>');
     return;
   }
   try {
@@ -637,7 +679,7 @@ def html_carga():
   } catch (e) { entro(); }
 })();
 </script>
-""".replace('@TEMP@', temp).replace('@NUM@', temp.lstrip('T')).replace('@TIPS@', tips))
+""".replace('@TEMP@', temp).replace('@NUM@', temp.lstrip('T')).replace('@TIPS@', tips).replace('@CGV@', carga_nueva()[2]))
 
 
 #: 🔑 LA LIGA VIVE EN `/freestyle-rap` (Dlx, 01/10/2026: «/freestyle-rap, put it like that, better»): Under Legends
@@ -1008,6 +1050,11 @@ def main():
     nuevo = rehacer_script(html) if '--script' in sys.argv else pagina(html)
     io.open(idx, 'w', encoding='utf-8', newline='\n').write(nuevo)
     print('✓ %s%s' % (os.path.relpath(idx, BASE), ': el script del principio' if '--script' in sys.argv else ''))
+    # 🎬 la pantalla de carga de la página nueva, al lado de su app
+    js, css, _ = carga_nueva()
+    for n, t in (('carga.js', js), ('carga.css', css)):
+        if os.path.isdir(os.path.join(PAG, 'nueva')):
+            io.open(os.path.join(PAG, 'nueva', n), 'w', encoding='utf-8', newline='\n').write(t)
     # 🧩 las fuentes de las cartas armables (`comun/armable.py`): la MISMA `comun/fonts/embed.css` que usan los
     # generadores, servida una vez en `/cartas/fuentes.css` para que el Inventario dibuje la carta con sus letras
     fu = os.path.join(PAG, 'cartas', 'fuentes.css')

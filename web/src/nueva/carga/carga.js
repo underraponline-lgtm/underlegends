@@ -1,0 +1,173 @@
+/* 🎬 LA PANTALLA DE CARGA DE LA PÁGINA NUEVA, la de la maqueta (`final_27/index.html`): el título es la barra, ocho fondos con
+   nuestra gente, un consejo y su sonido. Las cuatro entradas y las cinco salidas son las de siempre.
+
+   ⚠️ No pasa por vite: la copia `web/montar.py` a `bot/paginas/nueva/carga.js`, y la página la pide sólo cuando esta visita abre
+   la nueva y la página no es «quieta» (`quietas` de `rutas.json`: en ésas no hay carga). Corre sola, antes que la app.
+   ⚠️ El fondo lo eligió el primer script de la página (`__lgCg`), para que la foto se empiece a bajar cuanto antes.
+   ⚠️ La barra va por lo que llegó de verdad: el código, los datos y las fotos de la primera pantalla. */
+(function () {
+  var W = window, h = document.documentElement, el = document.getElementById('lg-carga');
+  var entro = function () { if (W.__lgEntro) return; W.__lgEntro = true; if (W.__lgApp) W.__lgApp(); };
+  if (!el || h.classList.contains('lg-en')) { entro(); return; }
+  try {
+    var lee = function (k, v) { try { return localStorage.getItem(k) || v; } catch (e) { return v; } };
+    var guarda = function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin guardar */ } };
+    var obj = function (k) { try { return JSON.parse(lee(k, 'null')) || {}; } catch (e) { return {}; } };
+    // de quién es cada fondo: la línea de encima del título
+    var QUIEN = { afiches: 'La gente de la Liga', competitivo: 'El primero del Competitivo', pared: 'Los que más compiten', batalla: 'Lo mejor del Competitivo y del ELO',
+      llave: 'Un rapero por servidor', disco: 'El número uno de la temporada', crews: 'Los mejores de la temporada', calle: '21 países, un rapero de cada uno' };
+    var CONSEJOS = ['Prende la campana: te avisa al minuto', 'Toca un nombre y mira su perfil', 'Compara dos tarjetas, número a número', 'Un solo rango en todas tus tarjetas',
+      'Toca una llave y mírala por rondas', 'Felicita un logro: le llega el aviso', 'Una crew suma lo de toda su gente', 'Cada evento sale en tu hora', 'Instala la página como app',
+      'Pruébate todo gratis en la Tienda', 'Verifícate y sale tu primera tarjeta', 'Tienes 24 horas para deshacer', 'Empiezas con 5.000 Puntos de Tienda'];
+    h.classList.add('lg-carga-js');
+    el.innerHTML = '@MOLDE@';
+    var Q = function (s) { return el.querySelector(s); }, QQ = function (s) { return [].slice.call(el.querySelectorAll(s)); };
+    var az = function (L) { return L[Math.floor(Math.random() * L.length)]; };
+    var t0 = Date.now(), quieto = false, primera = true;
+    try { quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* no se sabe */ }
+    if (obj('lg:ajustes').calma) { quieto = true; h.classList.add('calma'); }
+    // ⏳ la primera vez, 4 segundos; si volvió en la última media hora, lo que tarde
+    primera = t0 - (+lee('lg:carga', 0) || 0) > 18e5;
+    guarda('lg:carga', String(t0));
+    if (W.__lgEstreno) primera = true;
+    var MIN = primera ? 4000 : 0;
+
+    var tr = W.__lgTrForzar || az(['corte', 'barrido', 'caida', 'telon', 'flash']), en = W.__lgEnForzar || az(['acerca', 'paneo', 'sube', 'golpe']);
+    el.classList.add('tr-' + tr, 'en-' + en);
+    if (tr !== 'corte') el.classList.add('tr-plano');
+    if (quieto) el.classList.add('quieto');
+    var dice = function (t) { QQ('.lg-con').forEach(function (e) { e.textContent = t; }); };
+    dice(W.__lgMazo ? W.__lgMazo('lg:mazo-c', CONSEJOS) : az(CONSEJOS));
+    if (tr === 'telon') { var a0 = Q('.lg-capa.n'), b0 = a0.cloneNode(true); a0.classList.add('i'); b0.classList.add('d'); a0.after(b0); }
+    var G = W.__lgCg || { n: 'afiches', r2: '' };
+    el.setAttribute('data-f', G.n);
+    Q('.lg-pie').setAttribute('data-q', QUIEN[G.n] || '');
+
+    // ── el sonido: la firma de ese fondo y, si sonó, la de salir. El navegador sólo lo deja si ya tocaste la página o la
+    // visitas mucho; si no, espera un toque mientras carga, y si no tocas entra callada. En una vuelta corta, callada
+    var ax = null, bf = {}, ya = !primera || !!obj('lg:ajx').callado || !!(navigator.connection && navigator.connection.saveData), sono = false;
+    var baja = function (k) {
+      if (!bf[k]) bf[k] = fetch(G.r2 + '/web/carga-' + k + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (b) { return ax.decodeAudioData(b); }).catch(function () { return null; });
+      return bf[k];
+    };
+    var toca = function (k, v) {
+      if (document.hidden || !ax || ax.state !== 'running') return;
+      baja(k).then(function (b) {
+        if (!b || h.classList.contains('lg-fuera')) return;
+        var s = ax.createBufferSource(), g = ax.createGain();
+        s.buffer = b; g.gain.value = v; s.connect(g); g.connect(ax.destination); s.start();
+      });
+    };
+    var una = function () { if (ya || h.classList.contains('lg-sale') || !ax || ax.state !== 'running') return; ya = true; sono = true; toca(G.n, 0.8); baja('sale'); };
+    var dedo = function () { if (!ax || ya) return; if (ax.state === 'running') una(); else ax.resume().then(una, function () { /* no deja */ }); };
+    var OIDOS = ['pointerdown', 'keydown', 'touchend'];
+    if (!ya) {
+      try { ax = new (W.AudioContext || W.webkitAudioContext)(); if (ax.state === 'running') baja(G.n); } catch (e) { ax = null; ya = true; }
+      OIDOS.forEach(function (e) { addEventListener(e, dedo, { passive: true, capture: true }); });
+    }
+
+    // ── entra: la letra lista, y la foto decodificada antes de mostrarla ──
+    var vaYa = false, letra = false;
+    var va = function () { if (vaYa) return; vaYa = true; el.classList.add('va'); una(); setTimeout(entro, 250); };
+    try { document.fonts.load('900 1em Archivo').then(function () { letra = true; va(); }, va); } catch (e) { va(); }
+    setTimeout(va, 700);
+    if (G.src) {
+      var im = new Image();
+      var mostrar = function () { QQ('.lg-img').forEach(function (x) { x.style.backgroundImage = 'url("' + G.src + '")'; }); requestAnimationFrame(function () { el.classList.add('con-foto'); }); };
+      im.src = G.src;
+      if (im.decode) im.decode().then(mostrar, function () { /* sin foto: el título y la barra */ }); else im.onload = mostrar;
+    }
+
+    // ── la barra: el título que se va prendiendo, y el número. Los mueve el compositor, así no se traban con la app armándose ──
+    var cifras = Q('.lg-cifras'), tira = [];
+    for (var q0 = 0; q0 <= 100; q0++) tira.push(q0 + '%');
+    cifras.innerHTML = tira.join('<br>');
+    var fila = function (n) { return { transform: 'translateY(-' + (n * 1.15).toFixed(2) + 'em)', easing: 'steps(1,end)' }; };
+    var hasta = function (e, v) { return Math.min(1, v * (1 + (+e.getAttribute('data-m') || 0))); };
+    var BA = QQ('.lg-mv').map(function (e) { return [e, function (v) { return 'translateX(' + ((hasta(e, v) - 1) * 100).toFixed(2) + '%)'; }]; })
+      .concat(QQ('.lg-qu').map(function (e) { return [e, function (v) { return 'translateX(' + ((1 - hasta(e, v)) * 100).toFixed(2) + '%)'; }]; }));
+    var K2 = 2.5, E2 = 1 - Math.exp(-K2), LARGO = 14000, an = [], fin = false;
+    var S = { t: performance.now(), a: 0, b: 0, c: 0, d: 1 };
+    var curva = function (s, m) { return m < s.d ? s.a + (s.b - s.a) * (1 - Math.pow(1 - m / s.d, 3)) : s.b + (s.c - s.b) * (1 - Math.exp(-K2 * Math.min(m - s.d, LARGO) / LARGO)) / E2; };
+    var donde = function () { return curva(S, performance.now() - S.t); };
+    // hasta `b` ya; y de ahí, cada vez más despacio, se acerca a `c` mientras espera lo que sigue
+    var pon = function (b, c) {
+      var a = donde(), i, m, u = -1, n, P = [], q = [];
+      b = Math.max(a, b);
+      S = { t: performance.now(), a: a, b: b, c: Math.max(b, c), d: Math.max(260, 900 * (b - a) + 260) };
+      var N = S.d + LARGO;
+      for (i = 0; i <= 14; i++) P.push(S.d * i / 14);
+      for (i = 1; i <= 16; i++) P.push(S.d + LARGO * i / 16);
+      for (i = 0; i <= 400; i++) {
+        m = i < 120 ? S.d * i / 120 : S.d + LARGO * (i - 120) / 280;
+        n = Math.min(99, Math.floor(curva(S, m) * 100));
+        if (n !== u) { q.push(Object.assign(fila(n), { offset: Math.min(1, m / N) })); u = n; }
+      }
+      q[0].offset = 0; q.push(Object.assign(fila(u), { offset: 1 }));
+      an.forEach(function (x) { x.cancel(); });
+      an = BA.map(function (x) { return x[0].animate(P.map(function (k) { return { offset: Math.min(1, k / N), transform: x[1](curva(S, k)) }; }), { duration: N, fill: 'forwards' }); });
+      an.push(cifras.animate(q, { duration: N, fill: 'forwards' }));
+    };
+    // cuánto va: [ya, hasta dónde puede acercarse, qué falta, ¿está la primera pantalla?]
+    var datosDe = 0;
+    var mide = function () {
+      var l = letra ? 0.06 : 0, r = document.getElementById('inicio-nuevo'), x = r && r.shadowRoot;
+      if (!x) return [0.03 + l, 0.13, 'Falta que llegue la página'];
+      if (!h.classList.contains('lg-listo')) return [0.16 + l, 0.36, 'Faltan los datos'];
+      if (!datosDe) datosDe = Date.now();
+      var p = x.querySelector('main') || x, alto = innerHeight;
+      if ((p.textContent || '').length < 120 && Date.now() - datosDe < 9000) return [0.3 + l, 0.5, 'Falta que llegue la página'];
+      var L = [].filter.call(x.querySelectorAll('img'), function (i) { if (!i.getAttribute('src')) return false; var c = i.getBoundingClientRect(); return c.width > 0 && c.top < alto && c.bottom > 0; });
+      var n = L.filter(function (i) { return i.complete; }).length, k = L.length - n;
+      return [0.38 + l + 0.52 * (L.length ? n / L.length : 1), k ? 0.4 + l + 0.52 * Math.min(1, (n + 2) / L.length) : 0.97,
+        k ? (k === 1 ? 'Falta 1 foto' : 'Faltan ' + k + ' fotos') : 'Falta muy poco', !k || Date.now() - datosDe > 5000];
+    };
+    function precargar() { if (W.__lgPrecargar) W.__lgPrecargar(); }
+    // un momento sin trabas (cuatro cuadros seguidos), como mucho 0,9 s: si el corte arranca con la app armándose, sale a saltos
+    function suelto(f) {
+      var hecho = false, prev = 0, van = 0, ir = function () { if (!hecho) { hecho = true; f(); } };
+      setTimeout(ir, 900);
+      requestAnimationFrame(function paso(ts) { if (hecho) return; van = prev && ts - prev < 50 ? van + 1 : 0; prev = ts; if (van >= 4) ir(); else requestAnimationFrame(paso); });
+    }
+    function acaba() {
+      if (fin) return;
+      fin = true;
+      el.onclick = null; el.classList.remove('lg-toca');
+      var du = Math.max(quieto ? 150 : 400, MIN - (Date.now() - t0)), y = donde(), d0 = Math.min(99, Math.floor(y * 100)), k = [], lleno = false;
+      an.forEach(function (x) { x.cancel(); });
+      for (var q = d0; q <= 100; q++) k.push(Object.assign(fila(q), { offset: (q - d0) / (100 - d0) }));
+      BA.forEach(function (x) { x[0].animate([{ transform: x[1](y) }, { transform: x[1](1) }], { duration: du, fill: 'forwards' }); });
+      var alFin = function () {
+        if (lleno) return;
+        lleno = true;
+        el.classList.add('lleno'); dice('Listo');
+        setTimeout(function () {
+          h.classList.add('lg-sale');
+          if (sono) toca('sale', 0.7);
+          setTimeout(function () {
+            h.classList.add('lg-fuera');
+            el.innerHTML = '';
+            OIDOS.forEach(function (e) { removeEventListener(e, dedo, { capture: true }); });
+            if (ax) setTimeout(function () { ax.close(); }, 4000);
+            precargar();
+          }, quieto ? 300 : 1700);
+        }, quieto ? 80 : 300);
+      };
+      cifras.animate(k, { duration: du, fill: 'forwards' }).finished.then(alFin, alFin);
+      setTimeout(alFin, du + 900);
+    }
+    var ult = -1;
+    (function mira() {
+      if (fin || h.classList.contains('sin-pagina')) return;
+      var x = mide(), m = Date.now() - t0;
+      if (x[0] > ult + 0.004) { ult = x[0]; pon(x[0], x[1]); }
+      if (x[3] && m > MIN - 400) { suelto(acaba); return; }
+      // con la página lista y fotos en camino se puede entrar; si ni llegó, se prueba otra vez
+      var puede = m > 15000 && x[0] >= 0.38, no = m > 30000 && x[0] < 0.38;
+      if (m > 8000) dice(no ? 'No cargó. Toca para probar otra vez' : puede ? x[2] + '. Toca para entrar ya' : 'Tu internet va lento. ' + x[2]);
+      el.classList.toggle('lg-toca', puede || no);
+      el.onclick = no ? function () { location.reload(); } : puede ? acaba : null;
+      setTimeout(mira, 120);
+    })();
+  } catch (e) { h.classList.add('lg-fuera'); entro(); }
+})();
