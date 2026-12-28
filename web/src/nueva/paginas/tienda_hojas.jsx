@@ -1,5 +1,6 @@
-// Las ventanas de la Tienda: confirmar una compra, regalar, deshacer, ponerle precio a alguien, dejar tu tema otra semana
-// y cambiarte el AKA. Todas son la pieza `Hoja`: se abren encima y la página no se mueve.
+// Las ventanas de la Tienda, con la ventana de la maqueta (`../ventana.jsx`): regalar una pieza y cuál de tus temas sigue una
+// semana más salen tal cual del artifact; tu combinación, deshacer, ponerle precio a alguien y cambiarte el AKA, que la maqueta
+// no dibuja, van con la misma forma.
 //
 // ⚠️ COMPRAR SIEMPRE PIDE CONFIRMAR Y DICE CUÁNTOS PUNTOS TE QUEDAN. Ninguna de estas ventanas cobra al abrirse: cobra el
 // botón de adentro, una sola vez (mientras va el pedido no se puede tocar de nuevo), y la cuenta la hace el servidor.
@@ -7,11 +8,13 @@
 // bot/paginas/tienda.js, y `/api/avisos/promo-extender`. Copiado en chico de `Cabezas`, `Panel` y `TuPromo` de web/src/tienda2.jsx.
 import { useEffect, useMemo, useState } from 'react';
 import { limpio, norm, rachaDe, utc } from '../../liga.js';
-import { ranuraDe } from '../../puesto.js';
 import { refrescarPases } from '../../pase.js';
+import { nombrePais, usePerfiles } from '../../piezas.jsx';
 import { sonar } from '../../sonidos.js';
-import { Boton, Cara, Hoja } from '../piezas.jsx';
-import { Arte, Precio, W, accionTienda, donde, entrar, errorTienda, esFondo, pl, precioCol, precioIt, pts, rzTexto, sePone, tiene, totalCombo } from './tienda_util.jsx';
+import { Cara, Foto } from '../piezas.jsx';
+import { Tiras, Ventana } from '../ventana.jsx';
+import { W, accionTienda, donde, entrar, errorTienda, pl, precioIt, pts, totalCombo } from './tienda_util.jsx';
+import { Bt, Lk, Mon, Vis } from './tienda_vis.jsx';
 
 const MENSAJES = ['Sin mensaje', '¡Felicitaciones!', 'Para tu próxima batalla', 'Te lo ganaste'];
 const PROMO_SEMANA = 2500;
@@ -20,76 +23,78 @@ const AKA_MAL = { aka_largo: 'El nombre tiene más de 20 letras.', aka_corto: 'E
   aka_famoso: 'Ese nombre es de un rapero conocido: elige uno tuyo.', aka_sin_lista: 'Todavía no estás en la Lista de la Liga: compite en tu primer evento y vuelve.',
   aka_pendiente: 'Ya tienes un cambio esperando: se aplica solo, en un rato.', aka_cola: 'Hay muchos cambios esperando: prueba en un rato.', aka_con_nombre: 'Recarga la Tienda y prueba de nuevo.' };
 
-/** «Te alcanza. Te quedarían 1.000.» o «Te faltan 3.000 Puntos.» */
-export function Alcanza({ saldo, precio }) {
-  if (saldo == null) return null;
-  if (!(precio > 0)) return <p className="td-al">Es gratis. Sigues con {pts(saldo)} Puntos.</p>;
-  return saldo >= precio ? <p className="td-al">Te alcanza. Te quedarían <b>{pts(saldo - precio)}</b>.</p> : <p className="td-al td-no">Te faltan <b>{pts(precio - saldo)}</b> Puntos.</p>;
-}
+/** Cuesta / tienes / te quedan */
+const Cuenta = ({ liga, n, saldo }) => (
+  <dl className="rg-c"><div><dt>Cuesta</dt><dd><Mon liga={liga} n={n} /></dd></div><div><dt>Tienes</dt><dd><Mon liga={liga} n={String(pts(saldo))} /></dd></div>
+    <div className="q"><dt>{n > saldo ? 'Te faltan' : 'Te quedan'}</dt><dd><Mon liga={liga} n={String(pts(Math.abs(saldo - n)))} /></dd></div></dl>
+);
+const Mal = ({ children }) => (children ? <p className="tt-mal" role="alert">{children}</p> : null);
+/** El botón grande de abajo de una ventana */
+const BtG = ({ va, disabled, children, ...r }) => <button type="button" className={'bt' + (va ? ' nv-carga' : '')} disabled={disabled || va} aria-busy={va || undefined} {...r}>{children}</button>;
+const Dibujo = ({ X, S, id }) => <div className="rg-z"><Vis X={X} S={S} id={id} g /></div>;
 
-/**
- * Confirmar una compra. `que`: `{ tipo: 'pieza' | 'col' | 'sorpresa', id, i, precio, dia }`.
- * Dice qué es, cuánto cuesta y cuánto te queda; el botón cobra una vez. Al terminar dice que ya es tuyo.
- */
-export function HojaComprar({ S, X, que, alCerrar, alHacer }) {
+/** Regalar una pieza: a quién, y confirmar. Quien la recibe la acepta o no. `mas`: abre las preguntas (cómo juntar Puntos) */
+export function HojaRegalar({ liga, S, X, que, alCerrar, alHacer, mas }) {
+  const [q, setQ] = useState('');
+  const [para, setPara] = useState('');
+  const [msg, setMsg] = useState(0);
   const [va, setVa] = useState(false);
   const [mal, setMal] = useState('');
   const [hecho, setHecho] = useState(null);
-  const [poner, setPoner] = useState(false);
-  useEffect(() => { setVa(false); setMal(''); setHecho(null); setPoner(false); }, [que && que.tipo, que && que.id, que && que.i]);
-  if (!que) return <Hoja abierta={false} alCerrar={alCerrar} />;
-  const cat = S.cat, yo = S.yo;
-  const col = que.tipo === 'col' ? cat.colecciones[que.id] : null;
-  const p = col ? null : cat.piezas[que.id];
-  const tengo = new Set(yo.inv.map((x) => x.p));
-  const rc = col ? precioCol(S, que.id, tengo) : null;
-  const precio = que.tipo === 'sorpresa' ? que.precio : col ? rc.p : precioIt(S, que.id);
-  const nombre = col ? 'La colección ' + col.n : p ? p.n : '';
-  const sePuedePoner = !col && sePone(p) && !tiene(p, 'num');
-  const falta = precio > yo.saldo;
-  const comprar = async () => {
-    if (va) return;
+  const E = usePerfiles();
+  const id = que && que.id;
+  useEffect(() => { setQ(''); setPara(''); setMsg(0); setVa(false); setMal(''); setHecho(null); }, [id]);
+  const yoK = liga.yo && liga.yo.k, qq = norm(q).trim();
+  // con quienes más te cruzaste (tus duelos de /api/perfiles); si todavía no tienes, los que van cerca de ti en la Temporada
+  const [suyos, cruces] = useMemo(() => {
+    const m = new Map(), T = liga.d.tabla || [];
+    (((E && E.p && E.p[yoK]) || {}).du || []).forEach(([, r]) => { const f = liga.fila(r); if (f && f.k !== yoK) m.set(f.k, (m.get(f.k) || 0) + 1); });
+    const l = [...m.keys()].sort((a, b) => m.get(b) - m.get(a)).slice(0, 6);
+    if (l.length) return [l.map((k) => liga.fila(k)), true];
+    const i = Math.max(0, T.findIndex((f) => f.k === yoK) - 3);
+    return [T.slice(i, i + 7).filter((f) => f.k !== yoK).slice(0, 6), false];
+  }, [E, liga, yoK]);
+  const p = id ? S.cat.piezas[id] : null;
+  if (!p) return <Ventana abierta={false} alCerrar={alCerrar} />;
+  const yo = S.yo, precio = hecho ? hecho.precio : precioIt(S, id), falta = precio > yo.saldo, nom = para ? limpio(liga.nombreDe(para)) : '';
+  const L = qq ? (liga.d.tabla || []).filter((f) => f.k && f.k !== yoK && norm(f.n).indexOf(qq) >= 0).slice(0, 6) : suyos;
+  const mandar = async () => {
+    if (va || !para) return;
     setVa(true); setMal('');
-    const d = que.tipo === 'sorpresa' ? { accion: 'regalo-comprar', i: que.i, dia: que.dia, poner: false }
-      : col ? { accion: 'comprar-col', col: que.id } : { accion: 'comprar', pieza: que.id, poner: poner && sePuedePoner };
-    const j = await accionTienda(d);
-    if (!j.ok) { setVa(false); setMal(errorTienda(j.error)); sonar('error'); if (alHacer) alHacer(j, false); return; }
-    sonar('compra');
-    let puesta = !!d.poner;
-    // una sorpresa se compra sin ponerla: si lo pidió, se pone después
-    if (que.tipo === 'sorpresa' && poner && sePuedePoner) { const r = await accionTienda({ accion: 'poner', ranura: ranuraDe(p), pieza: que.id }); puesta = !!r.ok; }
-    if (puesta) refrescarPases();
-    setVa(false); setHecho({ puesta, antes: yo.saldo });
+    const j = await accionTienda({ accion: 'regalar', para, msg, pieza: id });
+    setVa(false);
+    if (!j.ok) { setMal(errorTienda(j.error)); sonar('error'); return; }
+    sonar('compra'); setHecho({ precio, quedan: Math.max(0, yo.regalos_quedan - 1) });
     if (alHacer) alHacer(j, true);
   };
+  const v = <>{hecho ? <Tiras /> : null}<Dibujo X={X} S={S} id={id} />{para ? <><Cara k={para} n={nom} t={0} className="rg-f fd-se" /><b className="gr rg-n">{nom}</b></> : null}</>;
+  const vuelta = () => { setPara(''); setMal(''); };
+  if (hecho) {
+    return (
+      <Ventana abierta alCerrar={alCerrar} k="v" className="rg si" paso="ok" v={v} titulo={'Va para ' + nom}
+        p={<><BtG onClick={alCerrar}>Listo</BtG>{hecho.quedan ? <Lk onClick={() => { setHecho(null); setPara(''); setQ(''); }}>Regalarle a alguien más</Lk> : null}</>}>
+        <p>Le llega a su campana con tu nombre, y lo acepta o no. Si en 14 días no contesta, te vuelven tus {pts(precio)} puntos.</p>
+        <p>{hecho.quedan ? 'Te ' + (hecho.quedan === 1 ? 'queda' : 'quedan') + ' ' + pl(hecho.quedan, 'regalo') + ' esta semana.' : 'Era tu último regalo de la semana.'}</p></Ventana>
+    );
+  }
+  if (para) {
+    return (
+      <Ventana abierta alCerrar={alCerrar} k="a" className="rg" paso={para} v={v} titulo={'¿' + p.n + ' para ' + nom + '?'}
+        p={<>{falta ? <BtG onClick={() => { alCerrar(); mas(); }}>Cómo juntar más</BtG> : <BtG va={va} onClick={mandar}>Regalárselo</BtG>}<Lk onClick={vuelta}>Cambiar de persona</Lk></>}>
+        <Cuenta liga={liga} n={precio} saldo={yo.saldo} />
+        <p>Le llega con tu nombre, y lo acepta o no. Si en 14 días no contesta, te vuelven los puntos.</p>
+        {falta ? null : <><h3>¿Le dices algo?</h3><div className="fd-op" role="group" aria-label="Tu mensaje">{MENSAJES.map((m, i) => (i ? <button type="button" key={m} aria-pressed={msg === i} onClick={() => setMsg(msg === i ? 0 : i)}>{m}</button> : null))}</div></>}
+        <Mal>{mal}</Mal></Ventana>
+    );
+  }
+  const n = yo.regalos_quedan;
   return (
-    <Hoja abierta alCerrar={alCerrar} titulo={hecho ? 'Ya es tuya' : precio > 0 ? 'Confirma la compra' : 'Confirma'} className="td-hj">
-      <div className="td-hc">
-        {p ? <Arte X={X} S={S} id={que.id} className="td-hv" /> : null}
-        <div>
-          <p className="td-gr td-hn">{nombre}</p>
-          {p ? <p>{donde(p)}. {rzTexto(p.r)}.</p> : <p>{pl(rc.falta.length, 'pieza')} que te {rc.falta.length === 1 ? 'falta' : 'faltan'}, de {col.piezas.length}.</p>}
-          {hecho ? (
-            <>
-              <p className="td-ok">{precio > 0 ? <>Pagaste <b>{pts(precio)}</b>. Te quedan <b>{pts(hecho.antes - precio)}</b> Puntos.</> : 'No te costó nada.'}</p>
-              <p>{hecho.puesta ? 'Ya la llevas puesta. ' : 'Está en tu Inventario. '}{precio > 0 && !hecho.puesta ? 'Si te arrepientes, tienes 24 horas para deshacerla mientras no te la pongas.' : ''}</p>
-            </>
-          ) : (
-            <>
-              <Precio n={precio} antes={que.tipo === 'sorpresa' ? cat.precios[p.r] : col ? rc.suma : 0} className="td-hp" />
-              <p className={'td-al' + (falta ? ' td-no' : '')}>Tienes <b>{pts(yo.saldo)}</b> Puntos. {falta ? <>Te faltan <b>{pts(precio - yo.saldo)}</b>.</> : <>Te quedarían <b>{pts(yo.saldo - precio)}</b>.</>}</p>
-              {sePuedePoner && !falta ? <label className="td-ck"><input type="checkbox" checked={poner} onChange={(e) => setPoner(e.target.checked)} /><span>Dejármela puesta</span></label> : null}
-            </>
-          )}
-          {mal ? <p className="td-mal" role="alert">{mal}</p> : null}
-        </div>
-      </div>
-      <div className="td-hb">
-        {hecho ? <Boton tono="v" chico onClick={alCerrar}>Listo</Boton>
-          : <><Boton tono="m" chico cargando={va} disabled={falta} onClick={comprar}>{precio > 0 ? 'Sí, comprar' : 'Sí, la quiero'}</Boton>
-            <button type="button" className="td-lk" onClick={alCerrar}>Ahora no</button></>}
-      </div>
-    </Hoja>
+    <Ventana abierta alCerrar={alCerrar} k="a" className="rg" paso="quien" v={v} titulo="¿Para quién es?"
+      p={<p>{n ? 'Te ' + (n === 1 ? 'queda' : 'quedan') + ' ' + pl(n, 'regalo') + ' esta semana. Se renuevan el lunes.' : 'Ya hiciste tus ' + S.cat.regalos_semana + ' regalos de la semana. Vuelven el lunes.'}</p>}>
+      <label className="ocu" htmlFor="rgb">Busca por su AKA</label><input className="fd-in" id="rgb" type="text" autoComplete="off" autoCapitalize="off" spellCheck="false" placeholder="Busca por su AKA" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div>{L.length ? <><h3>{qq ? (L.length === 1 ? 'Uno' : 'Con ese nombre') : cruces ? 'Con quienes más compites' : 'Los que van cerca de ti'}</h3><ul className="fd-li gr2">{L.map((f) => (
+        <li key={f.k}><button type="button" onClick={() => { if (n) setPara(f.k); }}><Cara k={f.k} n={f.n} t={0} /><span><b>{limpio(f.n)}</b>{f.cc ? nombrePais(f.cc) : ''}</span></button></li>))}</ul></>
+        : <p className="fd-va">No sale nadie con ese AKA. Tiene que estar verificado y haber rapeado esta temporada.</p>}</div></Ventana>
   );
 }
 
@@ -97,16 +102,15 @@ export function HojaComprar({ S, X, que, alCerrar, alHacer }) {
  * Tu combinación: todo lo que te estás probando, de una vez (`comprar-puesto`, como hoy). La lista con el precio de cada
  * una, quitar una, el total y lo que te queda. Al comprarlas te quedan puestas.
  */
-export function HojaCombo({ S, X, ids, abierta, alCerrar, quitar, alHacer }) {
+export function HojaCombo({ liga, S, X, ids, abierta, alCerrar, quitar, alHacer, mas, sel }) {
   const [va, setVa] = useState(false);
   const [mal, setMal] = useState('');
   const [hecho, setHecho] = useState(null);
   useEffect(() => { if (!abierta) { setVa(false); setMal(''); setHecho(null); } }, [abierta]);
-  if (!abierta) return <Hoja abierta={false} alCerrar={alCerrar} />;
-  const yo = S.yo;
-  const tengo = new Set(yo.inv.map((x) => x.p));
-  const R = totalCombo(S, ids, tengo);
-  const falta = R.total > yo.saldo;
+  if (!abierta) return <Ventana abierta={false} alCerrar={alCerrar} />;
+  const yo = S.yo, R = totalCombo(S, ids, new Set(yo.inv.map((x) => x.p))), falta = R.total > yo.saldo;
+  const cual = ids.find((i) => S.cat.piezas[i].c === 'carta') || ids[0] || sel;
+  const v = <>{hecho ? <Tiras /> : null}<Dibujo X={X} S={S} id={cual} /></>;
   const comprar = async () => {
     if (va || !ids.length) return;
     setVa(true); setMal('');
@@ -117,24 +121,21 @@ export function HojaCombo({ S, X, ids, abierta, alCerrar, quitar, alHacer }) {
     setHecho({ n: ids.length, total: j.total != null ? j.total : R.total, saldo: j.saldo != null ? j.saldo : yo.saldo - R.total });
     if (alHacer) alHacer(j, true);
   };
+  if (hecho) {
+    return (
+      <Ventana abierta alCerrar={alCerrar} k="v" paso="ok" v={v} titulo={hecho.n === 1 ? 'Ya es tuya' : 'Ya son tuyas'} p={<BtG onClick={alCerrar}>Listo</BtG>}>
+        <p>Compraste {pl(hecho.n, 'pieza')} por <b>{pts(hecho.total)}</b> y ya las llevas puestas. Te quedan <b>{pts(hecho.saldo)}</b> puntos.</p></Ventana>
+    );
+  }
   return (
-    <Hoja abierta alCerrar={alCerrar} titulo={hecho ? 'Ya son tuyas' : 'Tu combinación'} className="td-hj">
-      {hecho ? <p className="td-ok">Compraste {pl(hecho.n, 'pieza')} por <b>{pts(hecho.total)}</b> y ya las llevas puestas. Te quedan <b>{pts(hecho.saldo)}</b> Puntos.</p> : (
-        <>
-          {ids.length ? <ul className="td-cl">{R.lineas.map(([id, precio]) => { const p = S.cat.piezas[id]; return (
-            <li key={id}><Arte X={X} S={S} id={id} /><div><b>{p.n}</b>{donde(p)}</div><Precio n={precio} />
-              <button type="button" className="td-lk" onClick={() => quitar(id)} aria-label={'Quitar ' + p.n}>Quitar</button></li>); })}
-            {R.rebajas.map(([n, baja]) => <li key={'c' + n} className="td-cd"><span /><div>Completas la colección {n}</div><span>−{pts(baja)}</span><span /></li>)}</ul>
-            : <p>No te estás probando nada. Toca una pieza del catálogo y se suma aquí.</p>}
-          {ids.length ? <><Precio n={R.total} className="td-hp" />
-            <p className={'td-al' + (falta ? ' td-no' : '')}>Tienes <b>{pts(yo.saldo)}</b> Puntos. {falta ? <>Te faltan <b>{pts(R.total - yo.saldo)}</b>: quita alguna.</> : <>Te quedarían <b>{pts(yo.saldo - R.total)}</b>.</>} Al comprarlas te quedan puestas.</p></> : null}
-        </>
-      )}
-      {mal ? <p className="td-mal" role="alert">{mal}</p> : null}
-      <div className="td-hb">{hecho ? <Boton tono="v" chico onClick={alCerrar}>Listo</Boton>
-        : <><Boton tono="m" chico cargando={va} disabled={falta || !ids.length} onClick={comprar}>{ids.length > 1 ? 'Sí, comprarlas' : 'Sí, comprar'}</Boton>
-          <button type="button" className="td-lk" onClick={alCerrar}>Seguir probando</button></>}</div>
-    </Hoja>
+    <Ventana abierta alCerrar={alCerrar} k="a" className="rg" v={v} titulo="Tu combinación"
+      p={!ids.length ? <BtG onClick={alCerrar}>Ver las piezas</BtG> : falta ? <><BtG onClick={() => { alCerrar(); mas(); }}>Cómo juntar más</BtG><Lk onClick={alCerrar}>Seguir probando</Lk></> : <><BtG va={va} onClick={comprar}>{ids.length > 1 ? 'Comprar las ' + ids.length : 'Comprarla'}</BtG><Lk onClick={alCerrar}>Seguir probando</Lk></>}>
+      {ids.length ? <>
+        <ul className="fd-li">{R.lineas.map(([id, precio]) => <li key={id}><div><span><b>{S.cat.piezas[id].n}</b>{donde(S.cat.piezas[id])}</span><Mon liga={liga} n={precio} /><Lk onClick={() => quitar(id)}>Quitar<span className="ocu"> {S.cat.piezas[id].n}</span></Lk></div></li>)}
+          {R.rebajas.map(([n, baja]) => <li key={'c' + n}><div><span>Completas la colección {n}</span><em>{pts(baja)} menos</em></div></li>)}</ul>
+        <Cuenta liga={liga} n={R.total} saldo={yo.saldo} /><p>Al comprarlas te quedan puestas.</p></>
+        : <p>Todavía no te dejaste nada puesto. En cualquier pieza, toca «Dejármela puesta» y se suma aquí: una por lugar, para verlas juntas y comprarlas de una vez.</p>}
+      <Mal>{mal}</Mal></Ventana>
   );
 }
 
@@ -145,7 +146,7 @@ export function HojaDeshacer({ S, X, id, alCerrar, alHacer }) {
   const [hecho, setHecho] = useState(false);
   useEffect(() => { setVa(false); setMal(''); setHecho(false); }, [id]);
   const p = id ? S.cat.piezas[id] : null;
-  if (!p) return <Hoja abierta={false} alCerrar={alCerrar} />;
+  if (!p) return <Ventana abierta={false} alCerrar={alCerrar} />;
   const fila = S.yo.inv.find((x) => x.p === id) || {};
   const ir = async () => {
     if (va) return;
@@ -157,72 +158,10 @@ export function HojaDeshacer({ S, X, id, alCerrar, alHacer }) {
     if (alHacer) alHacer(j, true);
   };
   return (
-    <Hoja abierta alCerrar={alCerrar} titulo={hecho ? 'Deshecha' : '¿Deshacer la compra?'} className="td-hj">
-      <div className="td-hc"><Arte X={X} S={S} id={id} className="td-hv" />
-        <div><p className="td-gr td-hn">{p.n}</p>
-          {hecho ? <p className="td-ok">Tus Puntos ya volvieron.</p>
-            : <p>Te vuelven <b>{pts(fila.pagado || 0)}</b> Puntos y la pieza sale de tu Inventario. Se puede una sola vez por pieza.</p>}
-          {mal ? <p className="td-mal" role="alert">{mal}</p> : null}</div></div>
-      <div className="td-hb">{hecho ? <Boton tono="v" chico onClick={alCerrar}>Listo</Boton>
-        : <><Boton tono="n" chico cargando={va} onClick={ir}>Sí, deshacer</Boton><button type="button" className="td-lk" onClick={alCerrar}>Me la quedo</button></>}</div>
-    </Hoja>
-  );
-}
-
-/** Regalar una pieza o una colección: a quién, con qué mensaje, y confirmar. Quien la recibe la acepta o no */
-export function HojaRegalar({ liga, S, X, que, alCerrar, alHacer }) {
-  const [q, setQ] = useState('');
-  const [para, setPara] = useState('');
-  const [msg, setMsg] = useState(0);
-  const [va, setVa] = useState(false);
-  const [mal, setMal] = useState('');
-  const [hecho, setHecho] = useState(false);
-  useEffect(() => { setQ(''); setPara(''); setMsg(0); setVa(false); setMal(''); setHecho(false); }, [que && que.id]);
-  const qq = norm(q).trim();
-  const yoK = liga.yo && liga.yo.k;
-  const res = useMemo(() => (qq.length < 2 ? [] : (liga.d.tabla || []).filter((f) => f.k && f.k !== yoK && norm(f.n).indexOf(qq) >= 0).slice(0, 6)), [qq, liga, yoK]);
-  if (!que) return <Hoja abierta={false} alCerrar={alCerrar} />;
-  const col = que.tipo === 'col' ? S.cat.colecciones[que.id] : null;
-  const p = col ? null : S.cat.piezas[que.id];
-  // un regalo se paga entero: lo que la otra persona ya tenga no lo sabe esta página
-  const precio = col ? precioCol(S, que.id, new Set()).p : precioIt(S, que.id);
-  const yo = S.yo, falta = precio > yo.saldo;
-  const mandar = async () => {
-    if (va || !para) return;
-    setVa(true); setMal('');
-    const j = await accionTienda(Object.assign({ accion: 'regalar', para, msg }, col ? { col: que.id } : { pieza: que.id }));
-    setVa(false);
-    if (!j.ok) { setMal(errorTienda(j.error)); return; }
-    sonar('compra'); setHecho(true);
-    if (alHacer) alHacer(j, true);
-  };
-  return (
-    <Hoja abierta alCerrar={alCerrar} titulo={hecho ? 'Regalo enviado' : 'Regalar'} className="td-hj">
-      <div className="td-hc">{p ? <Arte X={X} S={S} id={que.id} className="td-hv" /> : null}
-        <div><p className="td-gr td-hn">{col ? 'La colección ' + col.n : p.n}</p>
-          {hecho ? <p className="td-ok">Se lo mandaste a {liga.nombreDe(para)}. Si lo acepta, es suyo; si no contesta en 14 días, te vuelven los Puntos.</p> : (
-            <>
-              <Precio n={precio} className="td-hp" />
-              <p className={'td-al' + (falta ? ' td-no' : '')}>Tienes <b>{pts(yo.saldo)}</b> Puntos. {falta ? <>Te faltan <b>{pts(precio - yo.saldo)}</b>.</> : <>Te quedarían <b>{pts(yo.saldo - precio)}</b>.</>}</p>
-              <p>Esta semana te {yo.regalos_quedan === 1 ? 'queda' : 'quedan'} {pl(yo.regalos_quedan, 'regalo')}. Es para gente verificada.</p>
-            </>
-          )}</div></div>
-      {hecho ? null : (
-        <div className="td-rg">
-          <label className="td-cam"><span>¿Para quién?</span>
-            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setPara(''); }} placeholder="Escribe su AKA" enterKeyHint="search" autoComplete="off" /></label>
-          {res.length ? <ul className="td-rl0">{res.map((f) => (
-            <li key={f.k}><button type="button" aria-pressed={para === f.k} onClick={() => setPara(f.k)}><Cara k={f.k} n={f.n} t={40} /><b>{limpio(f.n)}</b></button></li>))}</ul>
-            : qq.length >= 2 ? <p className="td-al">Nadie con ese nombre entre los de la Temporada.</p> : null}
-          <label className="td-cam"><span>Mensaje</span>
-            <select value={msg} onChange={(e) => setMsg(Number(e.target.value))}>{MENSAJES.map((m, i) => <option key={m} value={i}>{m}</option>)}</select></label>
-        </div>
-      )}
-      {mal ? <p className="td-mal" role="alert">{mal}</p> : null}
-      <div className="td-hb">{hecho ? <Boton tono="v" chico onClick={alCerrar}>Listo</Boton>
-        : <><Boton tono="m" chico cargando={va} disabled={!para || falta || !yo.regalos_quedan} onClick={mandar}>{para ? 'Regalárselo a ' + liga.nombreDe(para) : 'Elige a quién'}</Boton>
-          <button type="button" className="td-lk" onClick={alCerrar}>Ahora no</button></>}</div>
-    </Hoja>
+    <Ventana abierta alCerrar={alCerrar} k={hecho ? 'v' : 'n'} className="rg" paso={hecho} v={<Dibujo X={X} S={S} id={id} />} titulo={hecho ? 'Compra deshecha' : '¿Deshacer la compra?'}
+      p={hecho ? <BtG onClick={alCerrar}>Listo</BtG> : <><BtG va={va} onClick={ir}>Sí, deshacerla</BtG><Lk onClick={alCerrar}>Me la quedo</Lk></>}>
+      {hecho ? <p>Tus puntos ya volvieron.</p> : <p>Te vuelven <b>{pts(fila.pagado || 0)}</b> puntos y {p.n} sale de tu Inventario. Se puede una sola vez por pieza{fila.grupo ? ', y lo que compraste junto se deshace junto' : ''}.</p>}
+      <Mal>{mal}</Mal></Ventana>
   );
 }
 
@@ -245,7 +184,7 @@ export function recompensas(liga) {
 
 /**
  * Ponle precio a alguien: eliges a quién y cuánto, y se confirma antes de poner. Lo que pone la Liga por la racha se dice
- * aparte («N de la Liga, racha de N»): con 3 eventos o más, la primera recompensa la pone la Liga.
+ * aparte: con 3 eventos o más, la primera recompensa la pone la Liga.
  */
 export function HojaPrecio({ liga, dc, abierta, alCerrar }) {
   usePrecios();
@@ -254,58 +193,32 @@ export function HojaPrecio({ liga, dc, abierta, alCerrar }) {
   const [monto, setMonto] = useState(0);
   useEffect(() => { if (!abierta) { setQ(''); setQuien(''); setMonto(0); } }, [abierta]);
   const T = liga.d.tienda;
-  if (!abierta || !T) return <Hoja abierta={false} alCerrar={alCerrar} />;
-  const saldo = W.BILL && W.BILL.ok ? W.BILL.saldo : null;
-  const top = recompensas(liga);
-  const qq = norm(q).trim();
-  const yoK = liga.yo && liga.yo.k;
-  const res = qq.length >= 2 ? (liga.d.tabla || []).filter((f) => !f.fc && f.k !== yoK && norm(f.n).indexOf(qq) >= 0).slice(0, 6).map((f) => f.n) : [];
-  const lista = qq.length >= 2 ? res : top.slice(0, 6).map((x) => x[0]);
-  const v = valores();
-  const f = quien ? liga.fila(quien) : null;
-  const r = quien ? rachaDe(liga, quien) : null;
-  const puesto = quien ? v[quien] || 0 : 0;
-  const total = puesto + (r ? r.monto : 0);
-  const queda = T.tope - puesto;
-  const est = quien ? (W.PR_EST || {})[quien] || {} : {};
-  const poner = () => { if (monto && typeof W.ponerPrecio === 'function') { W.ponerPrecio(quien, monto); setMonto(0); } };
+  if (!abierta || !T) return <Ventana abierta={false} alCerrar={alCerrar} />;
+  const saldo = W.BILL && W.BILL.ok ? W.BILL.saldo : null, top = recompensas(liga), qq = norm(q).trim(), yoK = liga.yo && liga.yo.k, v = valores();
+  const val = (n) => (v[n] || 0) + ((rachaDe(liga, n) || {}).monto || 0);
+  if (quien) {
+    const f = liga.fila(quien), r = rachaDe(liga, quien), puesto = v[quien] || 0, total = puesto + (r ? r.monto : 0), queda = T.tope - puesto, est = (W.PR_EST || {})[quien] || {}, nom = limpio(quien);
+    const poner = () => { if (!dc) { entrar(); return; } if (monto && typeof W.ponerPrecio === 'function') { W.ponerPrecio(quien, monto); setMonto(0); } };
+    return (
+      <Ventana abierta alCerrar={alCerrar} k={est.ok ? 'v' : 'm'} className="rg" paso={quien} titulo={est.ok ? nom + ' ahora vale más' : '¿Cuánto vale ' + nom + '?'}
+        v={<><Cara k={f ? f.k : ''} n={quien} t={0} className="tt-pre" /><b className="gr rg-n">{total ? pts(total) : nom}</b></>}
+        p={<><BtG va={!!est.va} disabled={!monto} onClick={poner}>{monto ? 'Ponerle ' + pts(monto) : 'Elige cuánto'}</BtG><Lk onClick={() => { setQuien(''); setMonto(0); }}>Elegir a otra persona</Lk></>}>
+        <p>{total ? 'Hoy vale ' + pts(total) + '.' : 'Todavía no tiene precio.'}{r ? ' ' + (r.monto === total ? 'Los pone la Liga' : pts(r.monto) + ' son de la Liga') + ', por su racha de ' + r.racha + '.' : ''} El primero que le gane en un evento se los lleva; si nadie le gana en la semana, vuelven a ti. Nadie ve quién puso.</p>
+        <h3>¿Cuánto le pones?</h3>
+        <div className="fd-op" role="group" aria-label="Cuánto">{[1, 2, 5, 10].map((x) => T.min * x).map((m) => <button key={m} type="button" aria-pressed={monto === m} disabled={m > queda || !!est.va || (saldo != null && m > saldo)} onClick={() => setMonto(m)}>{pts(m)}</button>)}</div>
+        {est.error ? <Mal>{sinEtiquetas(typeof W.errorPrecio === 'function' ? W.errorPrecio(est) : 'No se pudo poner.')}</Mal>
+          : <p role="status">{est.ok ? 'Pusiste ' + pts(est.ok) + '.' : monto ? 'Quedaría valiendo ' + pts(total + monto) + '.' + (saldo != null ? ' A ti te quedarían ' + pts(saldo - monto) + '.' : '') : (saldo != null ? 'Tienes ' + pts(saldo) + ' puntos. ' : '') + 'Una persona vale como mucho ' + pts(T.tope) + '.'}</p>}</Ventana>
+    );
+  }
+  const L = qq ? (liga.d.tabla || []).filter((f) => !f.fc && f.k !== yoK && norm(f.n).indexOf(qq) >= 0).slice(0, 6).map((f) => f.n) : top.slice(0, 6).map((x) => x[0]);
+  const uno = top.length ? liga.fila(top[0][0]) : null;
   return (
-    <Hoja abierta alCerrar={alCerrar} titulo="Ponle precio a alguien" className="td-hj">
-      <p>Pones Puntos sobre un rapero. El primero que le gane en un evento se los lleva. Si nadie le gana en la semana, vuelven a ti. Nadie ve quién puso.</p>
-      {quien ? (
-        <div className="td-pc">
-          <div className="td-pc1"><Cara k={f ? f.k : ''} n={quien} t={64} /><div><p className="td-gr td-hn">{limpio(quien)}</p>
-            <p>{total ? <>Hoy vale <b>{pts(total)}</b>.</> : 'Todavía no tiene precio.'}{r ? <> {r.monto === total ? 'Los pone la Liga' : pts(r.monto) + ' son de la Liga'}, por su racha de {r.racha}.</> : null}</p></div></div>
-          {monto ? (
-            <div className="td-pc2">
-              <p>Vas a poner <b>{pts(monto)}</b> Puntos sobre {limpio(quien)}. Quedaría valiendo <b>{pts(total + monto)}</b>.{saldo != null ? <> A ti te quedarían <b>{pts(saldo - monto)}</b>.</> : null}</p>
-              <div className="td-hb"><Boton tono="m" chico onClick={poner}>Sí, ponerlos</Boton><button type="button" className="td-lk" onClick={() => setMonto(0)}>Cambiar el monto</button></div>
-            </div>
-          ) : (
-            <>
-              <div className="td-pc3" role="group" aria-label="Cuánto">
-                {[1, 2, 5, 10].map((x) => T.min * x).map((m) => {
-                  const no = m > queda ? 'Pasa el tope' : saldo != null && m > saldo ? 'No te alcanza' : '';
-                  return <button key={m} type="button" disabled={!!no || !!est.va} onClick={() => (dc ? setMonto(m) : entrar())}><b className="td-gr">+{pts(m)}</b><small>{no || 'Valdría ' + pts(total + m)}</small></button>;
-                })}
-              </div>
-              <p className={est.error ? 'td-mal' : 'td-al'} role="status">{est.va ? 'Poniendo ' + pts(est.va) + '…' : est.ok ? 'Pusiste ' + pts(est.ok) + '. Si nadie le gana en la semana, vuelven a ti.'
-                : est.error ? sinEtiquetas(typeof W.errorPrecio === 'function' ? W.errorPrecio(est) : 'No se pudo poner.')
-                  : (saldo != null ? 'Tienes ' + pts(saldo) + ' Puntos. ' : '') + 'Una cabeza vale como mucho ' + pts(T.tope) + '.'}</p>
-            </>
-          )}
-          <button type="button" className="td-lk" onClick={() => { setQuien(''); setMonto(0); }}>Elegir a otra persona</button>
-        </div>
-      ) : (
-        <div className="td-rg">
-          <label className="td-cam"><span>¿A quién?</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cualquiera de la Temporada" enterKeyHint="search" autoComplete="off" /></label>
-          {!qq && lista.length ? <p className="td-al">Las recompensas de esta semana:</p> : null}
-          {lista.length ? <ul className="td-rl0">{lista.map((n) => { const ff = liga.fila(n); const rr = rachaDe(liga, n); const t = (v[n] || 0) + (rr ? rr.monto : 0); return (
-            <li key={n}><button type="button" onClick={() => setQuien(n)}><Cara k={ff ? ff.k : ''} n={n} t={40} /><b>{limpio(n)}</b>{t ? <Precio n={t} /> : <small>Sin precio</small>}</button></li>); })}</ul>
-            : <p className="td-al">{qq.length >= 2 ? 'Nadie con ese nombre en la Temporada.' : 'Esta semana nadie tiene precio todavía: el primero puede ser el tuyo. Busca a alguien.'}</p>}
-        </div>
-      )}
-    </Hoja>
+    <Ventana abierta alCerrar={alCerrar} k="m" className="rg" paso="quien" titulo="¿A quién le pones precio?" v={uno ? <><Cara k={uno.k} n={uno.n} t={0} className="tt-pre" /><b className="gr rg-n">{pts(top[0][1])}</b></> : <b className="gr tt-pre0">?</b>}
+      p={<p>El primero que le gane en un evento se lleva los puntos. Si nadie le gana en la semana, vuelven a ti.</p>}>
+      <label className="ocu" htmlFor="prb">Busca por su AKA</label><input className="fd-in" id="prb" type="text" autoComplete="off" autoCapitalize="off" spellCheck="false" placeholder="Busca por su AKA" value={q} onChange={(e) => setQ(e.target.value)} />
+      <div>{L.length ? <><h3>{qq ? (L.length === 1 ? 'Uno' : 'Con ese nombre') : 'Los que más valen hoy'}</h3><ul className="fd-li gr2">{L.map((n) => { const f = liga.fila(n), t = val(n); return (
+        <li key={n}><button type="button" onClick={() => setQuien(n)}><Cara k={f ? f.k : ''} n={n} t={0} /><span><b>{limpio(n)}</b>{t ? 'Vale ' + pts(t) : 'Sin precio'}</span></button></li>); })}</ul></>
+        : <p className="fd-va">{qq ? 'No sale nadie con ese AKA en la Temporada.' : 'Esta semana nadie tiene precio todavía. Busca a alguien y pónselo tú.'}</p>}</div></Ventana>
   );
 }
 
@@ -314,49 +227,38 @@ export function promosMias(liga, dc) {
   const yo = (liga.yo && liga.yo.k) || (dc && dc.clave);
   return yo ? (liga.muro || []).filter((it) => it.tipo === 'promo' && (it.ks || []).indexOf(yo) >= 0 && it.hasta && utc(it.hasta) > liga.ahora) : [];
 }
-/** Tu tema, una semana más: lo que compartes sale gratis siete días; esto lo deja otros siete. Confirma antes de cobrar */
-export function HojaPromo({ liga, dc, abierta, alCerrar, saldo, alHacer }) {
+/** Cuál de tus temas sigue: lo que compartes sale gratis siete días; esto lo deja otros siete. Confirma antes de cobrar */
+export function HojaPromo({ liga, dc, abierta, alCerrar, saldo, alHacer, mas }) {
   const [cual, setCual] = useState('');
   const [est, setEst] = useState({});
   useEffect(() => { if (!abierta) { setCual(''); setEst({}); } }, [abierta]);
-  if (!abierta) return <Hoja abierta={false} alCerrar={alCerrar} />;
-  const xs = promosMias(liga, dc);
-  const alargar = (it) => {
-    if (typeof W.conCuenta !== 'function' || est.va) return;
+  if (!abierta) return <Ventana abierta={false} alCerrar={alCerrar} />;
+  const xs = promosMias(liga, dc), x = xs.find((i) => i.id === cual), f = saldo != null ? PROMO_SEMANA - saldo : 0, mas7 = (i) => new Date(utc(i.hasta).getTime() + 7 * 86400000).toISOString(), tit = (i) => limpio(i.tit || 'Tu tema').replace(/\s*#\S+/g, '');
+  const pagar = () => {
+    if (typeof W.conCuenta !== 'function' || est.va || !x) return;
     setEst({ va: true });
-    Promise.resolve(W.conCuenta('/api/avisos/promo-extender', { id: it.id })).then((j) => {
-      setEst(j && j.ok ? { ok: j.hasta } : { error: (j && j.error) || 'error' });
-      if (j && j.ok) { setCual(''); if (typeof W.pedirBilletera === 'function') W.pedirBilletera(false); if (alHacer) alHacer(); }
+    Promise.resolve(W.conCuenta('/api/avisos/promo-extender', { id: x.id })).then((j) => {
+      setEst(j && j.ok ? { ok: j.hasta, n: tit(x), it: x } : { error: (j && j.error) || 'error' });
+      if (j && j.ok) { sonar('compra'); if (typeof W.pedirBilletera === 'function') W.pedirBilletera(false); if (alHacer) alHacer(); }
     }).catch(() => setEst({ error: 'red' }));
   };
-  const mal = est.error === 'saldo' ? 'No te alcanzan los Puntos.' : est.error === 'vencida' ? 'Ya salió de la página.' : est.error === 'no_es_tuya' ? 'Ese tema no es tuyo.' : est.error ? 'No se pudo: prueba de nuevo.' : '';
+  const mal = est.error === 'saldo' ? 'No te alcanzan los puntos.' : est.error === 'vencida' ? 'Ya salió de la página.' : est.error === 'no_es_tuya' ? 'Ese tema no es tuyo.' : est.error ? 'No se pudo: prueba de nuevo.' : '';
+  const ima = (i, c) => <span className={'pq-i ' + (c || '')} key={i.id}>{i.img ? <Foto src={i.img} alt="" /> : <img src={liga.d.r2 + '/web/h-tema.webp'} alt="" />}</span>;
+  const v = <div className="pq-v">{est.ok || x ? ima(est.it || x, 'uno fd-se') : xs.length ? xs.slice(0, 3).map((i, n) => ima(i, 't' + (xs.length === 1 ? 1 : n))) : <span className="pq-i t1"><img src={liga.d.r2 + '/web/h-tema.webp'} alt="" /></span>}</div>;
+  if (est.ok) return <Ventana abierta alCerrar={alCerrar} k="v" className="pq" paso="ok" v={v} titulo="Otra semana más" p={<BtG onClick={alCerrar}>Listo</BtG>}><p><b>{est.n}</b> sale hasta {liga.dia(new Date(est.ok).toISOString())} en las historias, en Publicaciones y en tu perfil. Cuando venza, puedes dejarlo otra vez.</p></Ventana>;
+  if (!xs.length) return <Ventana abierta alCerrar={alCerrar} k="n" className="pq" v={v} titulo="¿Cuál se queda?" p={<BtG onClick={dc ? alCerrar : entrar}>{dc ? 'Entendido' : 'Entrar con mi cuenta'}</BtG>}><p>Lo que compartes sale gratis siete días. Ahora no tienes ninguno en la página: comparte tu tema o tu video en tu servidor y aparece aquí.</p></Ventana>;
   return (
-    <Hoja abierta alCerrar={alCerrar} titulo="Tu tema, una semana más" className="td-hj">
-      <p>Lo que compartes en el canal de promoción de tu servidor sale gratis siete días en Publicaciones, en tu perfil y en las historias. Esto lo deja otros siete.</p>
-      {!dc ? <div className="td-hb"><Boton tono="v" chico onClick={entrar}>Entrar con mi cuenta</Boton></div>
-        : !xs.length ? <p className="td-al">Ahora no tienes ninguno en la página. Comparte tu tema o tu video en tu servidor y aparece aquí.</p> : (
-          <ul className="td-pm">{xs.map((it) => {
-            const hasta = utc(it.hasta).getTime();
-            return (
-              <li key={it.id}>
-                <div><b>{limpio(it.tit || it.url || 'Tu tema')}</b><small>Sale {liga.dia(it.hasta)}. Con una semana más, {liga.dia(new Date(hasta + 7 * 86400000).toISOString())}.</small></div>
-                {cual === it.id ? (
-                  <div className="td-pc2"><p>Son <b>{pts(PROMO_SEMANA)}</b> Puntos.{saldo != null ? <> Te quedarían <b>{pts(saldo - PROMO_SEMANA)}</b>.</> : null}</p>
-                    <div className="td-hb"><Boton tono="m" chico cargando={!!est.va} disabled={saldo != null && saldo < PROMO_SEMANA} onClick={() => alargar(it)}>Sí, dejarlo</Boton>
-                      <button type="button" className="td-lk" onClick={() => setCual('')}>Ahora no</button></div></div>
-                ) : <button type="button" className="td-lk" onClick={() => { setCual(it.id); setEst({}); }}>Dejarlo otra semana</button>}
-              </li>
-            );
-          })}</ul>
-        )}
-      {est.ok ? <p className="td-ok" role="status">Listo: sigue en la página hasta {liga.dia(new Date(est.ok).toISOString())}.</p> : null}
-      {mal ? <p className="td-mal" role="alert">{mal}</p> : null}
-    </Hoja>
+    <Ventana abierta alCerrar={alCerrar} k="n" className="pq" v={v} titulo="¿Cuál se queda?"
+      p={<><p aria-live="polite">{!x ? 'Debajo de cada una dice hasta cuándo sale.' : f > 0 ? 'Te faltan ' + pts(f) + ' puntos.' : <>En vez de {liga.dia(x.hasta)}, sale hasta <b>{liga.dia(mas7(x))}</b>.{saldo != null ? ' Te quedan ' + pts(saldo - PROMO_SEMANA) + ' puntos.' : ''}</>}</p>
+        {x && f > 0 ? <BtG onClick={() => { alCerrar(); mas(); }}>Cómo juntar más</BtG> : <BtG va={!!est.va} disabled={!x} onClick={pagar}>Otra semana por {pts(PROMO_SEMANA)}</BtG>}</>}>
+      <p>Lo que compartes sale gratis siete días. Elige cuál sigue una semana más.</p>
+      <div className="pq-g" role="group" aria-label="Tus temas de ahora">{xs.slice(0, 6).map((i) => <button type="button" key={i.id} aria-pressed={cual === i.id} onClick={() => { setCual(i.id); setEst({}); }}>{ima(i)}<b>{tit(i)}</b><span>{liga.dia(i.hasta)}</span></button>)}</div>
+      <Mal>{mal}</Mal></Ventana>
   );
 }
 
 /** Cámbiate el AKA: el nombre nuevo, lo que cuesta y lo que te queda; se confirma antes de pedirlo */
-export function HojaAka({ S, id, alCerrar, alHacer }) {
+export function HojaAka({ liga, S, id, alCerrar, alHacer, mas }) {
   const [nuevo, setNuevo] = useState('');
   const [paso, setPaso] = useState('');
   const [va, setVa] = useState(false);
@@ -364,36 +266,28 @@ export function HojaAka({ S, id, alCerrar, alHacer }) {
   const [clave] = useState(() => Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
   useEffect(() => { setNuevo(''); setPaso(''); setVa(false); setMal(''); }, [id]);
   const p = id ? S.cat.piezas[id] : null;
-  if (!p) return <Hoja abierta={false} alCerrar={alCerrar} />;
-  const precio = precioIt(S, id), saldo = S.yo.saldo, n = nuevo.trim();
-  const falta = precio > saldo;
+  if (!p) return <Ventana abierta={false} alCerrar={alCerrar} />;
+  const precio = precioIt(S, id), saldo = S.yo.saldo, n = nuevo.trim(), falta = precio > saldo, yoK = liga.yo && liga.yo.k;
   const pedir = async () => {
     if (va) return;
     setVa(true); setMal('');
     const j = await accionTienda({ accion: 'aka', nuevo: n, clave });
     setVa(false);
     if (!j.ok) { setMal(AKA_MAL[j.error] || errorTienda(j.error)); setPaso(''); return; }
-    setPaso('hecho');
+    setPaso('hecho'); sonar('compra');
     if (alHacer) alHacer(j, true);
   };
+  const v = <>{paso === 'hecho' ? <Tiras /> : null}<Cara k={yoK || ''} n={(liga.yo && liga.yo.n) || '?'} t={0} className="tt-pre" /><b className="gr rg-n">{n || 'Tu AKA'}</b></>;
+  if (paso === 'hecho') return <Ventana abierta alCerrar={alCerrar} k="v" className="rg" paso={paso} v={v} titulo={'Ahora eres ' + n} p={<BtG onClick={alCerrar}>Listo</BtG>}><p>Se aplica solo en un rato: en tu tarjeta, los rankings y las llaves. Tus puntos y tu historia siguen contigo.</p></Ventana>;
+  if (paso) {
+    return (
+      <Ventana abierta alCerrar={alCerrar} k="a" className="rg" paso={paso} v={v} titulo={'¿Te llamas ' + n + '?'} p={<><BtG va={va} onClick={pedir}>Sí, cambiármelo</BtG><Lk onClick={() => setPaso('')}>Escribir otro</Lk></>}>
+        <Cuenta liga={liga} n={precio} saldo={saldo} /><p>El de ahora queda guardado, así nadie te pierde.</p><Mal>{mal}</Mal></Ventana>
+    );
+  }
   return (
-    <Hoja abierta alCerrar={alCerrar} titulo={paso === 'hecho' ? 'Cambio pedido' : 'Cámbiate el AKA'} className="td-hj">
-      {paso === 'hecho' ? <p className="td-ok">Tu nombre nuevo, {n}, se aplica solo en un rato: en tu tarjeta, los rankings y las llaves. Tus puntos y tu historia siguen contigo.</p> : (
-        <>
-          <p>Tu nombre nuevo en la tarjeta, los rankings y las llaves. El de ahora queda como alias, así nadie te pierde.</p>
-          <label className="td-cam"><span>Tu AKA nuevo</span><input type="text" value={nuevo} maxLength={20} onChange={(e) => { setNuevo(e.target.value); setPaso(''); }} autoComplete="off" /></label>
-          <Precio n={precio} className="td-hp" />
-          <p className={'td-al' + (falta ? ' td-no' : '')}>Tienes <b>{pts(saldo)}</b> Puntos. {falta ? <>Te faltan <b>{pts(precio - saldo)}</b>.</> : <>Te quedarían <b>{pts(saldo - precio)}</b>.</>}</p>
-          {paso === 'confirma' ? <p>¿Seguro? Vas a llamarte <b>{n}</b>.</p> : null}
-        </>
-      )}
-      {mal ? <p className="td-mal" role="alert">{mal}</p> : null}
-      <div className="td-hb">{paso === 'hecho' ? <Boton tono="v" chico onClick={alCerrar}>Listo</Boton>
-        : paso === 'confirma' ? <><Boton tono="m" chico cargando={va} onClick={pedir}>Sí, cambiármelo</Boton><button type="button" className="td-lk" onClick={() => setPaso('')}>Volver</button></>
-          : <Boton tono="m" chico disabled={n.length < 2 || falta} onClick={() => setPaso('confirma')}>Seguir</Boton>}</div>
-    </Hoja>
+    <Ventana abierta alCerrar={alCerrar} k="a" className="rg" paso="nuevo" v={v} titulo="Cámbiate el AKA" p={falta ? <><p>Te faltan {pts(precio - saldo)} puntos.</p><BtG onClick={() => { alCerrar(); mas(); }}>Cómo juntar más</BtG></> : <><p>Cuesta {pts(precio)} puntos. Te quedarían {pts(saldo - precio)}.</p><BtG disabled={n.length < 2} onClick={() => setPaso('confirma')}>Seguir</BtG></>}>
+      <p>Tu nombre nuevo en la tarjeta, los rankings y las llaves. Tus puntos y tu historia siguen contigo.</p>
+      <label className="ocu" htmlFor="akn">Tu AKA nuevo</label><input className="fd-in" id="akn" type="text" value={nuevo} maxLength={20} placeholder="Escribe tu AKA nuevo" onChange={(e) => { setNuevo(e.target.value); setMal(''); }} autoComplete="off" spellCheck="false" /><Mal>{mal}</Mal></Ventana>
   );
 }
-
-/** Lo que es de un fondo se ve ancho; lo demás, cuadrado: la clase de la caja del dibujo en una ventana */
-export const cajaDe = (p) => (p && esFondo(p.c) ? 'td-hv td-hv-f' : 'td-hv');

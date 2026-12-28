@@ -304,22 +304,3 @@ export function Precio({ n, antes, className }) {
     </span>
   );
 }
-
-const PUERTAS = [['tienda', 'Tienda', 'tienda'], ['pase', 'Pase Rapero', 'pase'], ['misiones', 'Misiones', 'pase/misiones'], ['drops', 'Drops', 'pase/drops'], ['inventario', 'Inventario', 'inventario']];
-/** La fila de puertas de arriba, igual en la Tienda y en el Pase. `aqui`: cuál es ésta; `saldo`: tus Puntos, si se saben; `drops`: cuántos tienes para abrir */
-export function Puertas({ aqui, ir, saldo, drops }) {
-  return (
-    <nav className="td-pu0" aria-label="Tienda y Pase">
-      <div className="td-an td-pu1">
-        <div className="td-pu2">
-          {PUERTAS.map(([k, t, a]) => (
-            <a key={k} className="td-gr" href={'#/' + a} aria-current={k === aqui ? 'page' : undefined} onClick={(e) => { e.preventDefault(); ir(a); }}>
-              {t}{k === 'drops' && drops ? <b aria-label={pl(drops, 'para abrir', 'para abrir')}>{drops}</b> : null}
-            </a>
-          ))}
-        </div>
-        {saldo != null ? <p className="td-pu3"><Moneda /><b className="td-gr">{pts(saldo)}</b><span>para la Tienda</span></p> : null}
-      </div>
-    </nav>
-  );
-}

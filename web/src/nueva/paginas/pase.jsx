@@ -10,7 +10,6 @@
 // ⚠️ El Pase se muestra con lo que hoy existe: las paradas y los premios de esta temporada. Nada de la que viene.
 import { useEffect, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
-import cssTienda from './tienda.css?inline';
 import css from './pase.css?inline';
 import cssMaq from './pase_maq.css?inline';
 import { quienMira } from '../../liga.js';
@@ -33,7 +32,6 @@ const FAQ = (ir) => [
 const PAPEL = ['papel', 'ia-estudio'];
 
 export default function Pase({ liga, ruta, ir }) {
-  usarCss('n-tienda', cssTienda);
   usarCss('n-pase', css);
   usarCss('n-pase-maq', cssMaq);
   const dc = quienMira().dc;
