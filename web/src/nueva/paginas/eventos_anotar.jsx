@@ -191,7 +191,7 @@ export function VentanaAnotar({ liga, c, estado, alCerrar, ir }) {
       else setP({ k: 'no', e: j && j.error === 'entrar' ? 'red' : 'sin_permiso', r: j });
     });
   };
-  const prender = () => { if (W.Campana && W.Campana.activar) { W.Campana.activar(); setCampana(true); } else if (ir) { cerrar(); ir('eventos/avisos'); } };
+  const prender = () => { if (W.Campana && W.Campana.activar) { W.Campana.activar(); setCampana(true); } else if (ir) { cerrar(); ir('avisos'); } };
   const fila = (x) => ({ k: x.f ? x.f.k : '', n: x.f ? limpio(x.f.n) : x.aka, cc: (x.f && x.f.cc) || x.cc });
   const lista = (tu) => {
     const L = sinMi.slice(tu ? -2 : -4);

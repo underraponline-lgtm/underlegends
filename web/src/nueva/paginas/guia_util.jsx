@@ -35,7 +35,7 @@ export function destino(d) {
   const s = String(d || '');
   if (PARTE_DE[s]) return { parte: PARTE_DE[s] };
   if (s === 'u:') return { ulaya: true };
-  if (s === 'h:avi') return { ruta: 'eventos/avisos' };
+  if (s === 'h:avi') return { ruta: 'avisos' };
   if (s === 'r:privacidad') return { href: '/privacidad.html' };
   if (s.startsWith('p:')) {
     const t = s.slice(2).toLowerCase();

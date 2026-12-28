@@ -516,7 +516,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
         <div className="ev-cm"><div className="ev-an lv-co">
           {pub ? <div><h3 className="ev-tg">¿Qué te pareció?</h3><Comentarios liga={liga} it={pub} /></div> : null}
           <div className="lv-px"><Escudo sv={ll.sv} t={48} className="ev-log" /><h3 className="ev-tg">¿Vas a la próxima de {nombreSv(liga, ll.sv)}?</h3><p>Te suena la campana cuando la anuncien.</p>
-            <button type="button" className="ev-lk" onClick={() => { cerrar(); ir('eventos/avisos'); }}>Avísame cuando organicen otro</button></div>
+            <button type="button" className="ev-lk" onClick={() => { cerrar(); ir('avisos'); }}>Avísame cuando organicen otro</button></div>
           {delDia.length > 1 && kDia >= 0 && abrir ? (
             <div className="ev-ac lv-ad">
               {kDia > 0 ? <button type="button" className="ev-lk" onClick={() => abrir(delDia[kDia - 1].ll)}>Antes: {nomCal(delDia[kDia - 1])}</button> : null}

@@ -108,7 +108,7 @@ function Empieza({ liga, dc, ir }) {
   try { const s = aQuienSigo(); sigo = s ? (s.size != null ? s.size : s.length || 0) : 0; } catch (e) { sigo = 0; }
   const hechas = [!!(dc && dc.id), !!(dc && dc.clave), !!(yo && liga.cartaUrl(yo.k, 'temporada')), campana, sigo > 0];
   const h = hechas.filter(Boolean).length, ahora = hechas.indexOf(false), li = h === 5 && !ver;
-  const A = [() => { if (W.urlLogin) location.href = W.urlLogin('s'); }, () => ir('cuenta/verificar'), () => ir('pase'), () => ir('eventos/avisos'), () => ir('ranking')];
+  const A = [() => { if (W.urlLogin) location.href = W.urlLogin('s'); }, () => ir('cuenta/verificar'), () => ir('pase'), () => ir('avisos'), () => ir('ranking')];
   const foto = (c) => { const k = quienCon(liga, c); const u = k ? liga.cartaUrl(k, c) : ''; return u ? <img src={u} alt="" loading="lazy" /> : null; };
   return (
     <>

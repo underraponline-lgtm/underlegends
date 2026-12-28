@@ -194,7 +194,7 @@ function Avisos({ B, ir, cerrar }) {
           </button></li>
         ))}</ul>
       ) : null}
-      <button type="button" className="lk" onClick={() => { cerrar(); ir('eventos/avisos'); }}>Elegir qué me avisan</button>
+      <button type="button" className="lk" onClick={() => { cerrar(); ir('avisos'); }}>Elegir qué me avisan</button>
     </div>
   );
 }

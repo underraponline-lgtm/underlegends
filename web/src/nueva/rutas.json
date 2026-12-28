@@ -11,6 +11,7 @@
     "cambios": "cambios",
     "tarjetas": "tarjetas",
     "votar": "votar",
+    "avisos": "avisos",
     "soporte": "sueltas",
     "eventos": "eventos",
     "ranking": "ranking",
@@ -44,7 +45,6 @@
     "misiones": "pase/misiones",
     "ranking/misiones": "pase/misiones",
     "duelos": "ranking/duelos",
-    "avisos": "eventos/avisos",
     "reels": "videos",
     "mundo": "socios"
   }
