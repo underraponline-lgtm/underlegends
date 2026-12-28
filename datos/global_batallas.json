@@ -9520,6 +9520,1842 @@
   },
   {
    "a": {
+    "id": "yt:zaki",
+    "nombre": "ZAKI",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:aldahir",
+    "nombre": "ALDAHIR",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:fJ5eQR6D8Wg",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=fJ5eQR6D8Wg",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:kdt",
+    "nombre": "KDT",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:blackhawk",
+    "nombre": "BLACKHAWK",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:Euu3UT0W5nM",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=Euu3UT0W5nM",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:ufo",
+    "nombre": "UFO",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:snk",
+    "nombre": "SNK",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:b7AiAsmJKCM",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=b7AiAsmJKCM",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:numenosis",
+    "nombre": "NUMENOSIS",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:juana",
+    "nombre": "JUANA",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:hrQpwI2YpGI",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=hrQpwI2YpGI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:reimy",
+    "nombre": "REIMY",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:kenyari",
+    "nombre": "KENYARI",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:aB9k9xqeZuY",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=aB9k9xqeZuY",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:zandert",
+    "nombre": "ZANDERT",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:androide",
+    "nombre": "ANDROIDE",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:bCWRA5CsfXA",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=bCWRA5CsfXA",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:pain",
+    "nombre": "PAIN",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:gabriel",
+    "nombre": "GABRIEL",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:a77DFSrURh4",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=a77DFSrURh4",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:eroseq",
+    "nombre": "EROS EQ",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:ritmodelia",
+    "nombre": "RITMODELIA",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:r3E4L_SEyDU",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=r3E4L_SEyDU",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:aldahir",
+    "nombre": "ALDAHIR",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:kdt",
+    "nombre": "KDT",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:eNsTfGQMr28",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=eNsTfGQMr28",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:snk",
+    "nombre": "SNK",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:numenosis",
+    "nombre": "NUMENOSIS",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:YIGEkB1vNpc",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=YIGEkB1vNpc",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:kenyari",
+    "nombre": "KENYARI",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:androide",
+    "nombre": "ANDROIDE",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:qJ_DDFqDDhI",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=qJ_DDFqDDhI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:gabriel",
+    "nombre": "GABRIEL",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:eroseq",
+    "nombre": "EROS EQ",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:n4ZnmCtPnF8",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=n4ZnmCtPnF8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:aldahir",
+    "nombre": "ALDAHIR",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:numenosis",
+    "nombre": "NUMENOSIS",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:UYgXlxcA24w",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=UYgXlxcA24w",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:androide",
+    "nombre": "ANDROIDE",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:gabriel",
+    "nombre": "GABRIEL",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:yeBBXnrV2pA",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=yeBBXnrV2pA",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:aldahir",
+    "nombre": "ALDAHIR",
+    "pais": null
+   },
+   "b": {
+    "id": "yt:gabriel",
+    "nombre": "GABRIEL",
+    "pais": null
+   },
+   "evento": {
+    "fecha": "2026-11-26",
+    "id": "yt-redbull-red-bull-batalla-centroamerica-2026-27",
+    "nombre": "Red Bull Batalla Centroamérica 2026/27",
+    "pais": null,
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:nyMnfJgWgvE",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=nyMnfJgWgvE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:artil",
+    "nombre": "ARTIL",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:aricarrillo",
+    "nombre": "ARI CARRILLO",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:-ilbryedj5U",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=-ilbryedj5U",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:cabrera",
+    "nombre": "CABRERA",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:rc",
+    "nombre": "RC",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:pubVQ23XOAg",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=pubVQ23XOAg",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:garces",
+    "nombre": "GARCES",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:drixer",
+    "nombre": "DRIXER",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:Uu7EslyCWvk",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=Uu7EslyCWvk",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:garzamf",
+    "nombre": "GARZA MF",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:tenientedxn-mx",
+    "nombre": "TENIENTE DXN",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:Q56JSEihsb8",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=Q56JSEihsb8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:fattony",
+    "nombre": "FAT TONY",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:jocra",
+    "nombre": "JOCRA",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:1sO-jd_qjXY",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=1sO-jd_qjXY",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:azuky",
+    "nombre": "AZUKY",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:once",
+    "nombre": "ONCE",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:R3NbMo380kI",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=R3NbMo380kI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:sgu",
+    "nombre": "SGU",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:kira",
+    "nombre": "KIRA",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:eqovXijezqI",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=eqovXijezqI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:potencia",
+    "nombre": "POTENCIA",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:rapder",
+    "nombre": "RAPDER",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:E1w-KoxEvik",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=E1w-KoxEvik",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:artil",
+    "nombre": "ARTIL",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:cabrera",
+    "nombre": "CABRERA",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:BzfRI8OMcG0",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=BzfRI8OMcG0",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:garces",
+    "nombre": "GARCES",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:garzamf",
+    "nombre": "GARZA MF",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:pI20frE1WZ8",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=pI20frE1WZ8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:fattony",
+    "nombre": "FAT TONY",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:once",
+    "nombre": "ONCE",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:VMovqXFMcS4",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=VMovqXFMcS4",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:sgu",
+    "nombre": "SGU",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:rapder",
+    "nombre": "RAPDER",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:AXrhZz4ZEig",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=AXrhZz4ZEig",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:cabrera",
+    "nombre": "CABRERA",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:garces",
+    "nombre": "GARCES",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:It3bmWEXZHY",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=It3bmWEXZHY",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:fattony",
+    "nombre": "FAT TONY",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:rapder",
+    "nombre": "RAPDER",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:kQVyLjsiXew",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=kQVyLjsiXew",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:cabrera",
+    "nombre": "CABRERA",
+    "pais": "mx"
+   },
+   "b": {
+    "id": "yt:fattony",
+    "nombre": "FAT TONY",
+    "pais": "mx"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-mexico-2026",
+    "nombre": "Red Bull Batalla México 2026",
+    "pais": "mx",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:U13rprGAuN0",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=U13rprGAuN0",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:jotaka",
+    "nombre": "JOTAKA",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:aries",
+    "nombre": "ARIES",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-2026-regional-coquimbo",
+    "nombre": "Red Bull Batalla 2026 · Regional Coquimbo",
+    "pais": "cl",
+    "tipo": "rb_regional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:6s1VFDQJtvs",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=6s1VFDQJtvs",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:vuscooh",
+    "nombre": "VUSCOOH",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:afax",
+    "nombre": "AFAX",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-2026-regional-coquimbo",
+    "nombre": "Red Bull Batalla 2026 · Regional Coquimbo",
+    "pais": "cl",
+    "tipo": "rb_regional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:usZPO7KMdRo",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=usZPO7KMdRo",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:jotaka",
+    "nombre": "JOTAKA",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:vuscooh",
+    "nombre": "VUSCOOH",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-2026-regional-coquimbo",
+    "nombre": "Red Bull Batalla 2026 · Regional Coquimbo",
+    "pais": "cl",
+    "tipo": "rb_regional"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:6z7YF58EAqs",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=6z7YF58EAqs",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:aries",
+    "nombre": "ARIES",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:afax",
+    "nombre": "AFAX",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-11-11",
+    "id": "yt-redbull-red-bull-batalla-2026-regional-coquimbo",
+    "nombre": "Red Bull Batalla 2026 · Regional Coquimbo",
+    "pais": "cl",
+    "tipo": "rb_regional"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:uIxmGK3MPzE",
+   "pts": null,
+   "replica": null,
+   "ronda": "tercer",
+   "url": "https://www.youtube.com/watch?v=uIxmGK3MPzE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:berrum",
+    "nombre": "BERRUM",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:draker",
+    "nombre": "DRAKER",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-2026-regional-concepcion",
+    "nombre": "Red Bull Batalla 2026 · Regional Concepción",
+    "pais": "cl",
+    "tipo": "rb_regional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:sUuB6Zgv7EU",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=sUuB6Zgv7EU",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:nano",
+    "nombre": "NANO",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:erreka-cl",
+    "nombre": "ERREKA",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-2026-regional-concepcion",
+    "nombre": "Red Bull Batalla 2026 · Regional Concepción",
+    "pais": "cl",
+    "tipo": "rb_regional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:acv_OE0dn9Y",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=acv_OE0dn9Y",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:nano",
+    "nombre": "NANO",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:draker",
+    "nombre": "DRAKER",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-2026-regional-concepcion",
+    "nombre": "Red Bull Batalla 2026 · Regional Concepción",
+    "pais": "cl",
+    "tipo": "rb_regional"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:BsUCr06sBgs",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=BsUCr06sBgs",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:erreka-cl",
+    "nombre": "ERREKA",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:berrum",
+    "nombre": "BERRUM",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-2026-regional-concepcion",
+    "nombre": "Red Bull Batalla 2026 · Regional Concepción",
+    "pais": "cl",
+    "tipo": "rb_regional"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:q4QIqwisYWw",
+   "pts": null,
+   "replica": null,
+   "ronda": "tercer",
+   "url": "https://www.youtube.com/watch?v=q4QIqwisYWw",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:coloso",
+    "nombre": "COLOSO",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:jmserna",
+    "nombre": "JM SERNA",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:3tOOCK8P3CQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=3tOOCK8P3CQ",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:j1",
+    "nombre": "J1",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:marithea",
+    "nombre": "MARITHEA",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:NRFC1TUmp-o",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=NRFC1TUmp-o",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:axlevans",
+    "nombre": "AXL EVANS",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:urko",
+    "nombre": "URKO",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:wxDC8DR77uo",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=wxDC8DR77uo",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:visionario",
+    "nombre": "VISIONARIO",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:puppy",
+    "nombre": "PUPPY",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:TfCBGWTz0fs",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=TfCBGWTz0fs",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:coffy",
+    "nombre": "COFFY",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:litignis",
+    "nombre": "LIT IGNIS",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:1wMKuaNhsj8",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=1wMKuaNhsj8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:fatn",
+    "nombre": "FAT N",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:horus-co",
+    "nombre": "HORUS",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:V2QprLm2Xug",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=V2QprLm2Xug",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:jazz",
+    "nombre": "JAZZ",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:pandora",
+    "nombre": "PANDORA",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:zTn7ceEpJIE",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=zTn7ceEpJIE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:aironpunchline",
+    "nombre": "AIRON PUNCHLINE",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:hunter",
+    "nombre": "HUNTER",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:dsA_FYsPwFQ",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=dsA_FYsPwFQ",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:jmserna",
+    "nombre": "JM SERNA",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:marithea",
+    "nombre": "MARITHEA",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:foTlCu8oqlY",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=foTlCu8oqlY",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:urko",
+    "nombre": "URKO",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:puppy",
+    "nombre": "PUPPY",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:pkQ9VONFu28",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=pkQ9VONFu28",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:litignis",
+    "nombre": "LIT IGNIS",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:horus-co",
+    "nombre": "HORUS",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:LOwleBcni2w",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=LOwleBcni2w",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:pandora",
+    "nombre": "PANDORA",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:aironpunchline",
+    "nombre": "AIRON PUNCHLINE",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:reVh6NOEcY0",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=reVh6NOEcY0",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:marithea",
+    "nombre": "MARITHEA",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:puppy",
+    "nombre": "PUPPY",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:jjzWO_Vn2bs",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=jjzWO_Vn2bs",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:horus-co",
+    "nombre": "HORUS",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:pandora",
+    "nombre": "PANDORA",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:OpGVJDkvN8c",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=OpGVJDkvN8c",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:marithea",
+    "nombre": "MARITHEA",
+    "pais": "co"
+   },
+   "b": {
+    "id": "yt:horus-co",
+    "nombre": "HORUS",
+    "pais": "co"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-colombia-2026",
+    "nombre": "Red Bull Batalla Colombia 2026",
+    "pais": "co",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:ezpg7E5KcI4",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=ezpg7E5KcI4",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:nasircatriel",
+    "nombre": "NASIR CATRIEL",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:dybbuk",
+    "nombre": "DYBBUK",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:EdkHtCOqoDc",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=EdkHtCOqoDc",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:naista",
+    "nombre": "NAISTA",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:sophia",
+    "nombre": "SOPHIA",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:94K7kGZynNo",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=94K7kGZynNo",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:1tobi",
+    "nombre": "1TOBI",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:cobeclk",
+    "nombre": "COBE CLK",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:OfnLAKFyAoI",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=OfnLAKFyAoI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:dyse",
+    "nombre": "DYSE",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:exe",
+    "nombre": "EXE",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:-dlfUj2CFFc",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=-dlfUj2CFFc",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:gw",
+    "nombre": "GW",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:ritter",
+    "nombre": "RITTER",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:VEuhdogkoQ0",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=VEuhdogkoQ0",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:mecha",
+    "nombre": "MECHA",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:franchute",
+    "nombre": "FRANCHUTE",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:xC5swu_5atg",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=xC5swu_5atg",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:abel-ar",
+    "nombre": "ABEL",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:rife",
+    "nombre": "RIFE",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:IWtm9zGZ5uk",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=IWtm9zGZ5uk",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:cacha",
+    "nombre": "CACHA",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:klan",
+    "nombre": "KLAN",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:xzkcX6bCgzI",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=xzkcX6bCgzI",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:dybbuk",
+    "nombre": "DYBBUK",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:sophia",
+    "nombre": "SOPHIA",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:yfoUTOql3sE",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=yfoUTOql3sE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:1tobi",
+    "nombre": "1TOBI",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:dyse",
+    "nombre": "DYSE",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:fjxWrilSm_o",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=fjxWrilSm_o",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:gw",
+    "nombre": "GW",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:mecha",
+    "nombre": "MECHA",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:_jxmBOga0pw",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=_jxmBOga0pw",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:abel-ar",
+    "nombre": "ABEL",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:cacha",
+    "nombre": "CACHA",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:SiFWHV1wo8U",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=SiFWHV1wo8U",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:dybbuk",
+    "nombre": "DYBBUK",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:1tobi",
+    "nombre": "1TOBI",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:2EnZU6DR4Dc",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=2EnZU6DR4Dc",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:mecha",
+    "nombre": "MECHA",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:abel-ar",
+    "nombre": "ABEL",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "a",
+   "id": "yt:HkGefg3gBDk",
+   "pts": null,
+   "replica": null,
+   "ronda": "semifinal",
+   "url": "https://www.youtube.com/watch?v=HkGefg3gBDk",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:1tobi",
+    "nombre": "1TOBI",
+    "pais": "ar"
+   },
+   "b": {
+    "id": "yt:mecha",
+    "nombre": "MECHA",
+    "pais": "ar"
+   },
+   "evento": {
+    "fecha": "2026-10-12",
+    "id": "yt-redbull-red-bull-batalla-argentina-2026",
+    "nombre": "Red Bull Batalla Argentina 2026",
+    "pais": "ar",
+    "tipo": "rb_nacional"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:vtiLg8Irt2s",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=vtiLg8Irt2s",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:eros",
     "nombre": "EROS",
     "pais": "cr"
@@ -9921,6 +11757,33 @@
    "replica": null,
    "ronda": "final",
    "url": "https://www.youtube.com/watch?v=7dzg7dLl1k8",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:fusok",
+    "nombre": "FUSOK",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:rodamiento",
+    "nombre": "RODAMIENTO",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-27",
+    "id": "yt-dem-dem-final-2026",
+    "nombre": "DEM Final 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": null,
+   "id": "yt:4rPMhOhI7GY",
+   "pts": null,
+   "replica": null,
+   "ronda": "final",
+   "url": "https://www.youtube.com/watch?v=4rPMhOhI7GY",
    "votos": null
   },
   {
@@ -14812,7 +16675,7 @@
   },
   {
    "a": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -14862,6 +16725,33 @@
    "replica": null,
    "ronda": "octavos",
    "url": "https://www.youtube.com/watch?v=f6ap-0CEufE",
+   "votos": null
+  },
+  {
+   "a": {
+    "id": "yt:kuasar",
+    "nombre": "KUASAR",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:horus-cl",
+    "nombre": "HORUS",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-20",
+    "id": "yt-gdp-ultima-oportunidad-a-gdp-final-nacional-2026",
+    "nombre": "ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:O54vEF2UabM",
+   "pts": null,
+   "replica": null,
+   "ronda": "cuartos",
+   "url": "https://www.youtube.com/watch?v=O54vEF2UabM",
    "votos": null
   },
   {
@@ -14947,33 +16837,6 @@
   },
   {
    "a": {
-    "id": "yt:kuasar",
-    "nombre": "KUASAR",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:horus",
-    "nombre": "HORUS",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-20",
-    "id": "yt-gdp-ultima-oportunidad-a-gdp-final-nacional-2026",
-    "nombre": "ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:O54vEF2UabM",
-   "pts": null,
-   "replica": null,
-   "ronda": "cuartos",
-   "url": "https://www.youtube.com/watch?v=O54vEF2UabM",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:marshall",
     "nombre": "MARSHALL",
     "pais": "cl"
@@ -15006,7 +16869,7 @@
     "pais": "cl"
    },
    "b": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -15060,7 +16923,7 @@
     "pais": "cl"
    },
    "b": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -15541,7 +17404,7 @@
   },
   {
    "a": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -15919,7 +17782,7 @@
   },
   {
    "a": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -16108,7 +17971,7 @@
   },
   {
    "a": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -16194,7 +18057,7 @@
     "pais": "cl"
    },
    "b": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -16243,7 +18106,7 @@
   },
   {
    "a": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -16329,7 +18192,7 @@
     "pais": "cl"
    },
    "b": {
-    "id": "yt:horus",
+    "id": "yt:horus-cl",
     "nombre": "HORUS",
     "pais": "cl"
    },
@@ -16648,6 +18511,33 @@
   },
   {
    "a": {
+    "id": "yt:marcelo",
+    "nombre": "MARCELO",
+    "pais": "cl"
+   },
+   "b": {
+    "id": "yt:naico",
+    "nombre": "NAICO",
+    "pais": "cl"
+   },
+   "evento": {
+    "fecha": "2026-12-23",
+    "id": "yt-titanes-titanes-x-redbullbatalla",
+    "nombre": "Titanes x RedBullBatalla",
+    "pais": "cl",
+    "tipo": "plaza"
+   },
+   "fuente": "youtube",
+   "gana": "b",
+   "id": "yt:VciHhNw9huo",
+   "pts": null,
+   "replica": null,
+   "ronda": "octavos",
+   "url": "https://www.youtube.com/watch?v=VciHhNw9huo",
+   "votos": null
+  },
+  {
+   "a": {
     "id": "yt:flint",
     "nombre": "FLINT",
     "pais": "cl"
@@ -16658,7 +18548,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16685,7 +18575,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16712,7 +18602,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16739,7 +18629,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16766,7 +18656,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16793,7 +18683,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16810,33 +18700,6 @@
   },
   {
    "a": {
-    "id": "yt:marcelo",
-    "nombre": "MARCELO",
-    "pais": "cl"
-   },
-   "b": {
-    "id": "yt:naico",
-    "nombre": "NAICO",
-    "pais": "cl"
-   },
-   "evento": {
-    "fecha": "2026-12-24",
-    "id": "yt-titanes-titanes-x-redbullbatalla",
-    "nombre": "Titanes x RedBullBatalla",
-    "pais": "cl",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "b",
-   "id": "yt:VciHhNw9huo",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=VciHhNw9huo",
-   "votos": null
-  },
-  {
-   "a": {
     "id": "yt:flint",
     "nombre": "FLINT",
     "pais": "cl"
@@ -16847,7 +18710,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16874,7 +18737,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16901,7 +18764,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16928,7 +18791,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -16955,7 +18818,7 @@
     "pais": "cl"
    },
    "evento": {
-    "fecha": "2026-12-24",
+    "fecha": "2026-12-23",
     "id": "yt-titanes-titanes-x-redbullbatalla",
     "nombre": "Titanes x RedBullBatalla",
     "pais": "cl",
@@ -20370,33 +22233,6 @@
    "replica": null,
    "ronda": "octavos",
    "url": "https://www.youtube.com/watch?v=8A9MlyH7DO0",
-   "votos": null
-  },
-  {
-   "a": {
-    "id": "yt:apolo",
-    "nombre": "APOLO",
-    "pais": "pe"
-   },
-   "b": {
-    "id": "yt:skyrc",
-    "nombre": "SKY RC",
-    "pais": "pe"
-   },
-   "evento": {
-    "fecha": "2026-11-11",
-    "id": "yt-untalrap-fecha-sera-que-me-extranaste-oye-untalrap",
-    "nombre": "FECHA ¿ SERÁ QUE ME EXTRAÑASTE OYE? · UNTALRAP",
-    "pais": "pe",
-    "tipo": "plaza"
-   },
-   "fuente": "youtube",
-   "gana": "a",
-   "id": "yt:UEqmF0MJm6s",
-   "pts": null,
-   "replica": null,
-   "ronda": "octavos",
-   "url": "https://www.youtube.com/watch?v=UEqmF0MJm6s",
    "votos": null
   },
   {
@@ -25354,7 +27190,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25381,7 +27217,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25408,7 +27244,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25435,7 +27271,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25462,7 +27298,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25489,7 +27325,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25516,7 +27352,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25543,7 +27379,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25570,7 +27406,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25597,7 +27433,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25624,7 +27460,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25651,7 +27487,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25678,7 +27514,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -25705,7 +27541,7 @@
    "evento": {
     "fecha": "2026-10-12",
     "id": "yt-sueltale-regional-barquisimeto-el-ascenso",
-    "nombre": "regional Barquisimeto (el Ascenso)",
+    "nombre": "Regional Barquisimeto (El Ascenso)",
     "pais": "ve",
     "tipo": "plaza"
    },
@@ -27583,7 +29419,7 @@
   },
   {
    "a": {
-    "id": "yt:tenientedxn",
+    "id": "yt:tenientedxn-cr",
     "nombre": "TENIENTE DXN",
     "pais": "cr"
    },
@@ -27669,7 +29505,7 @@
     "pais": "cr"
    },
    "b": {
-    "id": "yt:tenientedxn",
+    "id": "yt:tenientedxn-cr",
     "nombre": "TENIENTE DXN",
     "pais": "cr"
    },
@@ -27831,7 +29667,7 @@
     "pais": "cr"
    },
    "b": {
-    "id": "yt:tenientedxn",
+    "id": "yt:tenientedxn-cr",
     "nombre": "TENIENTE DXN",
     "pais": "cr"
    },
@@ -51598,7 +53434,7 @@
    "a": {
     "id": "liga:solar",
     "nombre": "Solar",
-    "pais": null
+    "pais": "cl"
    },
    "b": {
     "id": "liga:jeixder",
@@ -108150,11 +109986,12 @@
   },
   "youtube": {
    "av": [
-    "Red Bull Batalla: no pude leerlo (RuntimeError: la pestaña de videos no trajo nada (HTTP 200))",
-    "mismo nombre con dos países, van como dos personas: abel, ander, ayala, draco, erreka, lazaro, poeta",
+    "mismo nombre con dos países, van como dos personas: abel, ander, ayala, draco, erreka, horus, lazaro, poeta, tenientedxn",
+    "Red Bull Batalla: 68 batalla(s) en 6 evento(s), 63 con ganador · saltadas: fuera de la ventana 34, no son batallas (clips, compilados, shorts) 21, sin tipo 15, batallón/muerte súbita/exhibición 11",
+    "Red Bull Batalla: fecha aproximada (sólo la de la pestaña, sin la exacta): Red Bull Batalla Centroamérica 2026/27 (~2026-11-26, de «hace 4 sem.»); Red Bull Batalla México 2026 (~2026-11-11, de «hace 1 mes»); Red Bull Batalla 2026 · Regional Coquimbo (~2026-11-11, de «hace 1 mes»); Red Bull Batalla 2026 · Regional Concepción (~2026-10-12, de «hace 2 meses»); Red Bull Batalla Colombia 2026 (~2026-10-12, de «hace 2 meses»); Red Bull Batalla Argentina 2026 (~2026-10-12, de «hace 2 meses»)",
     "Supremacía MC: 15 batalla(s) en 1 evento(s), 14 con ganador · saltadas: fuera de la ventana 25, sin ronda 12, batallón/muerte súbita/exhibición 8",
     "Supremacía MC: fecha aproximada (sólo la de la pestaña, sin la exacta): Supremacía Mc Internacional 2026 (~2026-11-11, de «hace 1 m»)",
-    "DEM Battles: 1 batalla(s) en 1 evento(s), 0 con ganador · saltadas: fuera de la ventana 33, no son batallas (clips, compilados, shorts) 11, de equipos 8, sin ronda 1",
+    "DEM Battles: 2 batalla(s) en 2 evento(s), 0 con ganador · saltadas: fuera de la ventana 32, no son batallas (clips, compilados, shorts) 11, de equipos 8, sin ronda 1",
     "DEM Perú: 3 batalla(s) en 1 evento(s), 2 con ganador · saltadas: fuera de la ventana 42, de a tres o más 8, de equipos 7",
     "DEM Argentina: 14 batalla(s) en 2 evento(s), 12 con ganador · saltadas: fuera de la ventana 40, de a tres o más 24, de equipos 22, no son batallas (clips, compilados, shorts) 14, sin ronda 1",
     "DEM Argentina: fecha aproximada (sólo la de la pestaña, sin la exacta): DEM SANTA CRUZ 2026 (~2026-10-12, de «hace 2 meses»)",
@@ -108177,7 +110014,7 @@
     "Gladiadores del Puerto: 81 batalla(s) en 7 evento(s), 74 con ganador · saltadas: fuera de la ventana 70, de a tres o más 22, batallón/muerte súbita/exhibición 14, no son batallas (clips, compilados, shorts) 11, de equipos 7, sin ronda 1",
     "Gladiadores del Puerto: fecha aproximada (sólo la de la pestaña, sin la exacta): GDP FINAL NACIONAL 2026 (~2026-12-22, de «hace 4 días»); ÚLTIMA OPORTUNIDAD A GDP FINAL NACIONAL 2026 (~2026-12-20, de «hace 6 días»); GDP 13 OCTAVA TEMPORADA CIERRE RANKING GDP 2026 (~2026-12-10, de «hace 2 semanas»); GDP CUPO DE PLAZAS 2026 RedBullBatalla FINAL NACIONAL CHILE (~2026-11-11, de «hace 1 mes»); GDP ÚLTIMA OPORTUNIDAD AL CUPO DE PLAZAS RED BULL BATALLA 2026 (~2026-11-11, de «hace 1 mes»); GDP FECHA 11 REGIONAL COQUIMBO A CUPO DE PLAZAS 2026 (~2026-11-11, de «hace 1 mes»); GDP FECHA 9 2026 x TITANES LIRICISTAS (~2026-10-12, de «hace 2 meses»)",
     "Titanes Liricistas: 35 batalla(s) en 4 evento(s), 32 con ganador · saltadas: fuera de la ventana 56, de a tres o más 16, de equipos 7, batallón/muerte súbita/exhibición 4, sin ronda 2",
-    "Titanes Liricistas: fecha aproximada (sólo la de la pestaña, sin la exacta): Titanes Santiago (~2026-12-21, de «hace 5 días»); Freestyle Liga Vallenar x Titanes Liricistas (~2026-10-12, de «hace 2 meses»); Titanes Antofagasta 4 (~2026-10-12, de «hace 2 meses»)",
+    "Titanes Liricistas: fecha aproximada (sólo la de la pestaña, sin la exacta): Titanes x RedBullBatalla (~2026-12-23, de «hace 3 días»); Titanes Santiago (~2026-12-21, de «hace 5 días»); Freestyle Liga Vallenar x Titanes Liricistas (~2026-10-12, de «hace 2 meses»); Titanes Antofagasta 4 (~2026-10-12, de «hace 2 meses»)",
     "Iraki Battles: 7 batalla(s) en 1 evento(s), 6 con ganador · saltadas: de equipos 38, fuera de la ventana 34, de a tres o más 8, no son batallas (clips, compilados, shorts) 3",
     "Iraki Battles: fecha aproximada (sólo la de la pestaña, sin la exacta): IRAKI BATTLES PLAZA HOSPITAL (~2026-11-11, de «hace 1 m»)",
     "Kinta Dimensión: 23 batalla(s) en 2 evento(s), 18 con ganador · saltadas: fuera de la ventana 31, de equipos 24, batallón/muerte súbita/exhibición 11, no son batallas (clips, compilados, shorts) 1",
@@ -108185,13 +110022,12 @@
     "Parke Viejo Freestyle: 7 batalla(s) en 1 evento(s), 6 con ganador · saltadas: fuera de la ventana 59, de equipos 15, de a tres o más 9",
     "LZ (Límite Zero): 38 batalla(s) en 4 evento(s), 34 con ganador · saltadas: fuera de la ventana 80, de equipos 15, de a tres o más 11, no son batallas (clips, compilados, shorts) 4, batallón/muerte súbita/exhibición 2",
     "LZ (Límite Zero): fecha aproximada (sólo la de la pestaña, sin la exacta): RAPTÓLICA ALL STARS x LZ 2026 (~2026-11-11, de «hace 1 mes»); LZ ROOKIES 2026 (~2026-11-11, de «hace 1 mes»); LZ DESPEDIDA DE TYLER (ft. GINO, MOTO, ZAPRO, LUISITO PC Y MÁS) (~2026-10-12, de «hace 2 meses»)",
-    "UNT al Rap: 89 batalla(s) en 7 evento(s), 76 con ganador · saltadas: fuera de la ventana 106, de equipos 57, sin ronda 10, de a tres o más 7, batallón/muerte súbita/exhibición 1",
+    "UNT al Rap: 88 batalla(s) en 7 evento(s), 75 con ganador · saltadas: fuera de la ventana 106, de equipos 58, sin ronda 10, de a tres o más 7, batallón/muerte súbita/exhibición 1",
     "UNT al Rap: fecha aproximada (sólo la de la pestaña, sin la exacta): FECHA 365 BARRAS · UNT AL RAP (~2026-12-10, de «hace 2 sem.»); 2DA FECHA LOS 5 ELEGIDOS · UNT AL RAP (~2026-12-10, de «hace 2 semanas»); FECHA ¿ SERÁ QUE ME EXTRAÑASTE OYE? · UNTALRAP (~2026-11-11, de «hace 1 mes»); FECHA INTERNA LOS 5 ELEGIDOS · UNTALRAP (~2026-11-11, de «hace 1 mes»); FECHA INTERNA EL RESURGIMIENTO DE LA ESENCIA · UNTALRAP (~2026-11-11, de «hace 1 mes»); FECHA ¿DULCE O TE SACO LA MRD? · UNTALRAP (~2026-11-11, de «hace 1 mes»); FECHA PONTE LA CASACA · UNTALRAP (~2026-10-12, de «hace 2 meses»)",
     "Línea 404: 24 batalla(s) en 3 evento(s), 15 con ganador · saltadas: fuera de la ventana 26, batallón/muerte súbita/exhibición 4, de a tres o más 3, no son batallas (clips, compilados, shorts) 2, sin ronda 1",
-    "Línea 404: fecha aproximada (sólo la de la pestaña, sin la exacta): LINEA 404 (~2026-10-12, de «hace 2 m»); VERSO COSTERO (~2026-11-11, de «hace 1 m»)",
-    "La Villurca Freestyle: 16 batalla(s) en 1 evento(s), 12 con ganador · saltadas: de a tres o más 15, fuera de la ventana 15"
+    "Línea 404: fecha aproximada (sólo la de la pestaña, sin la exacta): LINEA 404 (~2026-10-12, de «hace 2 m»); VERSO COSTERO (~2026-11-11, de «hace 1 m»)"
    ],
-   "n": 1025,
+   "n": 1093,
    "ok": true
   }
  },
@@ -108819,7 +110655,7 @@
   "liga:aron": 991,
   "liga:artezzy": 916,
   "liga:arven": 982,
-  "liga:assuan": 1078,
+  "liga:assuan": 1058,
   "liga:astral": 984,
   "liga:astrid": 997,
   "liga:atari": 985,
@@ -108904,7 +110740,7 @@
   "liga:doblej": 1006,
   "liga:doc": 969,
   "liga:dominic": 998,
-  "liga:dominick": 861,
+  "liga:dominick": 851,
   "liga:drakhn": 980,
   "liga:drakm": 950,
   "liga:drexx": 905,
@@ -108962,7 +110798,7 @@
   "liga:francis": 984,
   "liga:frenetico": 1000,
   "liga:fritz": 984,
-  "liga:galaby": 971,
+  "liga:galaby": 955,
   "liga:galmc": 984,
   "liga:garxzii": 959,
   "liga:geoka": 1048,
@@ -108989,7 +110825,7 @@
   "liga:hotaruadeyemi": 1032,
   "liga:howlz": 987,
   "liga:humildad": 953,
-  "liga:hvnzo": 976,
+  "liga:hvnzo": 977,
   "liga:ian": 990,
   "liga:ikonoxx": 948,
   "liga:indigena": 983,
@@ -109085,7 +110921,7 @@
   "liga:lordviruzz": 956,
   "liga:lover": 1007,
   "liga:lrs": 941,
-  "liga:lso": 973,
+  "liga:lso": 959,
   "liga:lucho": 973,
   "liga:luciano": 987,
   "liga:lucky": 1027,
@@ -109098,7 +110934,7 @@
   "liga:magic": 1015,
   "liga:magma": 1016,
   "liga:mailo": 985,
-  "liga:majiztral": 1018,
+  "liga:majiztral": 1062,
   "liga:makdok": 990,
   "liga:makiabello": 984,
   "liga:makmah": 1106,
@@ -109142,7 +110978,7 @@
   "liga:molt": 956,
   "liga:molusco": 1026,
   "liga:monamay": 983,
-  "liga:monet": 985,
+  "liga:monet": 990,
   "liga:moneymaker": 984,
   "liga:mosquitrap": 1125,
   "liga:motera": 1201,
@@ -109263,7 +111099,7 @@
   "liga:snk": 986,
   "liga:snow": 1105,
   "liga:sol": 1046,
-  "liga:solar": 1015,
+  "liga:solar": 1023,
   "liga:sombra": 1007,
   "liga:soneto": 959,
   "liga:sonicdoradito": 897,
@@ -109349,5 +111185,5 @@
   "liga:zignos": 1058,
   "liga:zoro": 988
  },
- "t": "2026-12-27T17:30:15-05:00"
+ "t": "2026-12-27T21:07:04-05:00"
 }
