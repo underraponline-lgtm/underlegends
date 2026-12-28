@@ -130,18 +130,6 @@
 "quien": "efe",
 "url": "https://on.soundcloud.com/Nq9dXLCvSNEA7fFOMz",
 "plat": "sc"
-},
-{
-"id": "1576307028488487092-0",
-"t": "2026-11-28T18:41:21Z",
-"sv": "URBF",
-"quien": "efe",
-"url": "https://youtu.be/iWJg14GNxKY?is=-EharCmBezxx2v4U",
-"plat": "yt",
-"vid": "iWJg14GNxKY",
-"tit": "efe - nuketown 24/7",
-"de": "efe",
-"img": "https://i.ytimg.com/vi/iWJg14GNxKY/hqdefault.jpg"
 }
 ],
 "liga": [
@@ -2277,11 +2265,6 @@
 "mano": [],
 "quitar": [],
 "oembed": {
-"https://youtu.be/iWJg14GNxKY?is=-EharCmBezxx2v4U": {
-"tit": "efe - nuketown 24/7",
-"de": "efe",
-"img": "https://i.ytimg.com/vi/iWJg14GNxKY/hqdefault.jpg"
-},
 "https://on.soundcloud.com/Nq9dXLCvSNEA7fFOMz": {},
 "https://www.youtube.com/watch?v=LK0Ekz2ta_w": {
 "tit": "X SI NO HAY MAÑANA - INFLOX & SANTAKALAS",
@@ -2322,11 +2305,6 @@
 "tit": "Trola Trola - Geekto - Ft ( Snz, Poxyran, Sant el gede)",
 "de": "Geekto",
 "img": "https://i.ytimg.com/vi/yPM-9UIVD2E/hqdefault.jpg"
-},
-"https://www.youtube.com/playlist?list=PLJuSY6CKY1sI": {
-"tit": "ACHIMEGA 21 - DJ BOOTRAX",
-"de": "DJ Bootrax",
-"img": "https://i.ytimg.com/vi/qd0qqOEr9ic/hqdefault.jpg"
 }
 }
 }
