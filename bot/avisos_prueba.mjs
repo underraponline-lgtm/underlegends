@@ -4536,14 +4536,18 @@ const ok = (cond, que, det) => {
     o.sql.exec("INSERT OR IGNORE INTO acciones (dia, que, por, quien) VALUES (?, 'web:x', 'web', ?)", diaG(9), qA);
     o.sql.exec("INSERT INTO aqui_dia (dia, k, quien, ini, t, ns) VALUES (?, 'genteprueba1', ?, 1000, 601000, 1)", diaG(9), qA);
     for (const n of [1, 9, 20, 80]) o.sql.exec('INSERT OR IGNORE INTO activo (quien, dia) VALUES (?, ?)', qB, diaG(n));
-    const gT = o._genteTemp(), gH = o._genteHist(), sale = (g, q) => g.gente.find((x) => x.quien === q) || {};
+    const temp = () => { return o._genteEntre(String((o.leer('pasos_temp') || {}).corte || ''), diaG(0), 'temp'); };
+    const gT = temp(), gH = o._genteHist(), sale = (g, q) => g.gente.find((x) => x.quien === q) || {};
     ok(sale(gT, qA).dias === 3 && sale(gT, qA).acc === 1 && sale(gT, qA).min === 10 && sale(gT, qB).dias === 1
       && sale(gH, qB).dias === 4 && sale(gH, qB).pri === diaG(80) && !gT.gente.some((x) => x.quien === A.DUENO) && !!gT.desde.dias,
     'los más activos: la temporada suma más que 7 días, el histórico sale de los días activos y Dlx no cuenta', JSON.stringify([sale(gT, qA), sale(gH, qB)]));
     const pasG = o.leer('pasos_temp');
     o.guardar('pasos_temp', { temp: 't2', corte: diaG(5) });
-    ok(sale(o._genteTemp(), qA).dias === 1 && o._genteTemp().desde.dias >= diaG(5), 'al cambiar la temporada se cuenta desde el corte');
+    ok(sale(temp(), qA).dias === 1 && temp().a === diaG(5), 'al cambiar la temporada se cuenta desde el corte');
     o.guardar('pasos_temp', pasG || { temp: 't1' });
+    const gF = o.genteDe({ rango: 'fechas', desde: diaG(20), hasta: diaG(9) }), g7 = o._genteEntre(diaG(6), diaG(0), '7d');
+    ok(sale(gF, qA).dias === 2 && sale(gF, qA).min === 10 && !sale(gF, qB).dias && gF.a === diaG(20) && gF.b === diaG(9) && sale(g7, qA).dias === 1 && sale(g7, qA).acc === 0,
+      'de una fecha a otra, con los dos días incluidos, y los últimos 7', JSON.stringify([sale(gF, qA), sale(g7, qA)]));
     for (const t of ['uso', 'acciones', 'aqui_dia', 'activo']) o.sql.exec('DELETE FROM ' + t + ' WHERE quien IN (?, ?)', qA, qB);
     // 📊 el panel de los socios (19/10/2026): las visitas de cada servidor, y quién ve qué
     o.guardar('tiers', { t: '2026-10-19T23:00:00Z', semanas: 4, servidores: [
