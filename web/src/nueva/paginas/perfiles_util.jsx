@@ -81,12 +81,13 @@ export const grande = (gente) => (gente >= 50 ? 3 : gente >= 25 ? 2 : 1);
 /** El nombre de un evento para leer: sin título, «Evento de <su servidor>», y nunca todo en mayúsculas */
 /** El nombre de un evento como se lee, sin el «VOL», el formato pegado al final ni los gritos: «DESGRACIAS EN TOKYO VOL 32 1v1» es «Desgracias en Tokyo 32» */
 export function corto(n) {
-  let t = String(n || '').replace(/\s+/g, ' ').trim();
+  // «dragon fire SHONEN VERSE BATTLES fire dragon»: los nombres de los emojis de las puntas, no van
+  let t = String(n || '').replace(/\s+/g, ' ').trim().replace(/^(?:[a-z_]+ )+(\p{Lu}[\p{Lu}\d\s.:'-]{4,}?)(?: [a-z_]+)+$/u, '$1');
   const s = t.replace(/\s*[-|·:]?\s*\(?\b(1\s*v(s)?\.?\s*1|2\s*v(s)?\.?\s*2|pandillas?|duplas?|cypher)\b\)?\s*$/i, '').trim();
   if (s.length >= 4) t = s;
   t = t.replace(/\s*\bvol(?:umen)?\.?\s*(\d+)\b/i, (_, x) => (Number(x) === 1 ? '' : ' ' + Number(x))).trim() || t;
   const L = t.replace(/[^\p{L}]/gu, ''), M = L.replace(/[^\p{Lu}]/gu, '');
-  if (L.length > 5 && M.length > L.length * 0.6) t = t.toLowerCase().replace(/(^|[\s(¿¡«"'-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
+  if (L.length > 5 && M.length > L.length * 0.6) t = t.toLowerCase().replace(/(^|[\s(¿¡«"'-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\b(I{1,3}|Iv|Vi{0,3}|Ix|Xi{0,3})$/i, (x) => x.toUpperCase());
   return capital(t.replace(/ (En|De|Del|La|El|Los|Las|Y|A|EN|DE|DEL|LA|EL|Con|Un|Una) (?=\S)/g, (x) => x.toLowerCase()));
 }
 export function nomEvento(liga, e) {

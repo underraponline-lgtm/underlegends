@@ -1,13 +1,11 @@
-// Los perfiles de la página nueva: un rapero (`#/r/<clave>`), un servidor (`#/sv/<SIGLA>`), una crew (`#/crew/<id>`) y un
-// país (`#/pais/<cc>`). Las cuatro rutas llegan aquí (`rutas.json`) y cada una se dibuja en su archivo:
-// `perfiles_rapero.jsx` (con `perfiles_abajo.jsx` y `perfiles_util.jsx`), `perfiles_servidor.jsx`, `perfiles_crew.jsx` y
-// `perfiles_pais.jsx`. El CSS del rapero es `perfiles.css`; el de los otros tres, `perfiles_entidad.css`.
-//
-// ⚠️ La llave (`#/llave/<n>`), los famosos (`#/global/<persona>`) y una competencia (`#/competencia/<id>`) no pasan por
-// aquí: mientras no tengan su página nueva, abren la de hoy.
+// Los perfiles de la página nueva: un rapero (`#/r/<clave>`), un servidor (`#/sv/<SIGLA>`), una crew (`#/crew/<id>`), un
+// país (`#/pais/<cc>`), un famoso del Ranking Global (`#/global/<persona>`) y una competencia grande
+// (`#/competencia/<id>`). Cada uno se dibuja en su archivo. El CSS del rapero es `perfiles.css`; el de la crew y el país,
+// `perfiles_entidad.css`; el del servidor, el famoso y la competencia, `entidad_maq.css` con `entidad.css`.
 import { Vacio } from '../piezas.jsx';
 import PerfilRapero from './perfiles_rapero.jsx';
-import PerfilServidor from './perfiles_servidor.jsx';
+import PerfilServidor from './perfiles_sv.jsx';
+import Global from './perfiles_global.jsx';
 import PerfilCrew from './perfiles_crew.jsx';
 import PerfilPais from './perfiles_pais.jsx';
 
@@ -18,6 +16,7 @@ export default function Perfiles({ liga, ruta, ir }) {
   if (que === 'sv' && id) return <PerfilServidor liga={liga} sv={id} ruta={ruta} ir={ir} />;
   if (que === 'crew' && id) return <PerfilCrew liga={liga} id={id} ruta={ruta} ir={ir} />;
   if (que === 'pais' && id) return <PerfilPais liga={liga} cc={String(id).toLowerCase()} ruta={ruta} ir={ir} />;
+  if ((que === 'global' || que === 'competencia') && id) return <Global liga={liga} que={que} id={id} ir={ir} />;
   // una dirección a medias (`#/r`, `#/sv`): a dónde sí hay algo que ver
   const donde = que === 'sv' ? ['socios', 'Ver los servidores'] : que === 'crew' ? ['crews', 'Ver las crews'] : ['ranking', 'Ir al Ranking'];
   return <Vacio titulo="Falta a quién mirar" texto="Ese enlace llegó incompleto." boton={{ texto: donde[1], onClick: () => ir(donde[0]) }} />;

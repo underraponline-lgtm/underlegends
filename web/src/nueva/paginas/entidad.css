@@ -1,0 +1,34 @@
+/* Lo nuestro de las páginas de un servidor, un famoso y una competencia: lo que la maqueta no tenía. El resto, en
+   entidad_maq.css (lo escribe el generador). Todo bajo `.pfx`. */
+.pfx{overflow:clip;--sc:var(--m)}
+/* la caja manda el tamaño, lo de adentro (la foto o la silueta) la llena */
+.pfx .px-a{overflow:hidden}.pfx .px-a>*{width:100%!important;height:100%!important;display:block;border-radius:inherit;object-fit:cover}
+.pfx .px-bn{overflow:hidden}.pfx .px-bn>*{width:100%;height:100%;display:block;object-fit:cover}
+.pfx .px-fl:disabled{opacity:0;pointer-events:none}
+.pfx .px-nota{flex:1 1 100%;font-size:16px}
+.pfx .px-red a{display:grid;place-items:center;width:48px;height:48px}
+/* las tarjetas de «Los que mandan»: la imagen es un componente, no un <img> suelto */
+.pfx .px-mn .px-tj2{display:grid;place-items:center}.pfx .px-mn .nv-tj{padding:0;width:100%}
+.pfx .px-ca3 .px-fijo{width:100%;min-height:62px;display:flex;align-items:center;gap:14px;font-size:18px}
+.pfx .px-ca3 .uno .px-fijo{background:var(--a);color:#111;padding:14px;min-height:112px}
+.pfx .px-gu>div{position:relative}.pfx .px-tapa{position:absolute;inset:0;z-index:1}
+.pfx .px-a3 h3 button{font:inherit;text-transform:inherit;letter-spacing:inherit;min-height:44px}
+.pfx .px-mu .px-ca{align-self:start}
+.pfx .px-ab{font-size:16px}
+.pfx .px-bs button:disabled{cursor:default}
+/* «¿Falta alguno? Avísanos» */
+.pfx .px-falta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+.pfx .px-falta input{flex:1 1 220px;min-height:48px;padding:0 14px;background:#fff;color:#111;border:2px solid #111}
+.pfx .px-falta button[type=submit]{min-height:48px;padding:0 20px;background:var(--m);color:#fff;font-weight:900}
+.pfx .px-falta [role=status]:empty{display:none}
+/* los botones, a la medida de la maqueta también en el celular */
+/* en «Sus títulos», el nombre largo ocupa dos renglones: no tapa la línea de abajo */
+.pfx .px-lc2{min-height:0;margin:0;padding:2px 0;line-height:1.25;position:relative}.pfx .px-lc2:after{content:"";position:absolute;inset:-9px 0}
+/* «Quiénes están cerca»: la silueta ocupa lo mismo que una foto */
+.pfx .px-r4 .px-si2{display:grid;place-items:end center;overflow:hidden;box-shadow:none;border:0}.pfx .px-r4 .px-si2>*{height:92%!important;width:auto!important;border-radius:0}
+@media(max-width:740px){.pfx .px-r4 .px-a{flex:none}}
+/* los logos de Freestylestats traen una raya en el borde */
+.pfx .px-lc:not(.op) img{clip-path:inset(12.5%)}
+.pfx .nv-bt.nv-bt-ch{min-height:54px;padding:0 24px;font-size:25px;gap:14px}
+@media(max-width:740px){.pfx .nv-bt:not(.nv-bt-ch):not(.n){font-size:32px;min-height:66px;padding:0 34px 0 36px}}
+.px-hay{padding-block:clamp(40px,8vw,110px)}

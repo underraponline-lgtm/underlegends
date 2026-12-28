@@ -164,12 +164,15 @@ function pubsDe(p) {
 }
 const capital = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '');
 /** Lo que publicó, en primera persona, y la línea de abajo: `['Cacé a Inku y cobré 5.250', 'Desgracias en Tokyo 36']` */
-function dicho(liga, it, v) {
+export function dicho(liga, it, v) {
   const ev = it.ev ? corto(limpio(it.ev)) : '', sv = limpio(((liga.svs || {})[it.sv] || {}).nombre || '');
   const con = (it.quien || []).slice(1).map(sinB), y = con.length === 1 ? ' con ' + con[0] : con.length === 2 ? ' con ' + con.join(' y ') : con.length ? ' con ' + con[0] + ' y ' + (con.length - 1) + ' más' : '';
   if (it.tipo === 'racha' && it.racha) return ['Llevo ' + (['', '', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'][it.racha] || it.racha) + ' eventos seguidos', ''];
   if (it.tipo === 'caza' && it.a) return ['Cacé a ' + limpio(liga.aka ? liga.aka(it.a) : it.a) + y + (y ? ' y cobramos ' : ' y cobré ') + num(it.pts), [it.cat ? 'Era ' + limpio(it.cat) + '.' : '', ev ? 'En ' + ev : ''].filter(Boolean).join(' ')];
   if (it.tipo === 'campeon' && ev) return ['Gané ' + ev + y, [it.part ? it.part + ' raperos' : '', sv].filter(Boolean).join(', ')];
+  if (it.tipo === 'subio' && it.de > it.a) return ['Subí ' + (it.de - it.a) + ' puestos en la semana', ''];
+  if (it.tipo === 'podio' && ev) return ['Hice mi primer podio en ' + ev, sv];
+  if (it.tipo === 'top10' && it.pos) return ['Entré al top 10 del Ranking ' + (it.rk === 'competitivo' ? 'Competitivo' : 'de Temporada'), 'En el puesto ' + it.pos];
   if (it.tipo === 'crewunion' && it.nombre) return ['Me uní a ' + limpio(it.nombre), ''];
   if (it.tipo === 'rango' && it.rg) return ['Pasé a rango ' + it.rg, ''];
   if (it.tipo === 'pase' && it.nivel) return ['Llegué al nivel ' + it.nivel + ' del Pase', ''];
