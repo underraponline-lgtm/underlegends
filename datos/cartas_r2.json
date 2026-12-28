@@ -290,6 +290,10 @@
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/amirjavi/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/amirjavi/sv-dra.webp"
  },
+ "ammo": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ammo/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ammo/sv-dra.webp"
+ },
  "ampere": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ampere/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ampere/sv-dra.webp",
@@ -970,6 +974,8 @@
  },
  "cjec": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/servidor.webp",
+  "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/sv-acad.webp",
+  "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/sv-ch.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/sv-ffa.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/cjec/temporada.webp"
@@ -2160,9 +2166,12 @@
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/servidor.webp",
   "sv-acad": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/sv-acad.webp",
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/sv-ch.webp",
+  "sv-ddf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/sv-ddf.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/sv-ffa.webp",
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/sv-frz.webp",
+  "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/sv-sr.webp",
+  "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/sv-urbf.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/hvnzo/temporada.webp"
  },
  "hz": {
@@ -3493,7 +3502,8 @@
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mcglock/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mcglock/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mcglock/sv-ffa.webp",
-  "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mcglock/sv-fvs.webp"
+  "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mcglock/sv-fvs.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mcglock/temporada.webp"
  },
  "mcnadie": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mcnadie/bloq-competitivo.webp",
@@ -4751,6 +4761,8 @@
   "sv-ch": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rojax/sv-ch.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rojax/sv-dra.webp",
   "sv-ffa": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rojax/sv-ffa.webp",
+  "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rojax/sv-fvs.webp",
+  "sv-sr": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rojax/sv-sr.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/rojax/temporada.webp"
  },
  "rojaxxxrapero": {
