@@ -48,7 +48,7 @@ export default function Servidores({ liga, ruta, ir }) {
           </a>
         ) : null}
         {parte('socios', 'sv', 'Servidores')}
-        {parte('socios/sumar', 'su', 'Agrega el tuyo')}
+        {vista === 'su' ? parte('socios/sumar', 'su', 'Agrega el tuyo') : <a className="gr" href="#/colabora" onClick={va('colabora')}>Colabora</a>}
         {parte('socio', 'pa', 'Tu panel')}
       </div></nav>
       {vista === 'sv' ? <Muro liga={liga} ir={ir} ESC={ESC} /> : (

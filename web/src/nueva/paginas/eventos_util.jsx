@@ -8,7 +8,7 @@ import { DIAS, MESES, esSinTitulo, hora, limpio, minutosDelDia, norm, siglaDe, u
 // las escenas de cada servidor que ya están publicadas (`bot/paginas/escenas/`). Sin la suya, queda el color plano
 export const ESCENAS = {
   base: '/escenas/',
-  con: ['acad', 'ceu', 'ch', 'chz', 'ddf', 'dds', 'dra', 'dw', 'fds', 'ffa', 'ffs', 'frz', 'fvs', 'lkr', 'sgr', 'sr', 'ufluc', 'urbf', 'wof'],
+  con: ['acad', 'ceu', 'ch', 'chz', 'ddf', 'dds', 'dra', 'dw', 'fds', 'ffa', 'ffs', 'fms', 'fre', 'frz', 'fvs', 'lkr', 'sgr', 'sr', 'ufluc', 'urbf', 'wof'],
 };
 export const escena = (sv) => { const k = String(sv || '').toLowerCase(); return ESCENAS.con.includes(k) ? ESCENAS.base + k + '.webp' : ''; };
 /** `style` con la escena de fondo, o nada */
