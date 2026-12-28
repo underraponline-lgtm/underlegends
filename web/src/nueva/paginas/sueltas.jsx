@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './sueltas.css?inline';
 import { PAIS, limpio, norm, quienMira } from '../../liga.js';
-import { Boton, Foto } from '../piezas.jsx';
+import { Foto } from '../piezas.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 /** El fondo de arriba, dentro del R2 público. Todavía no está subido: mientras tanto queda el muro */
@@ -120,7 +120,7 @@ function Tema({ liga, dc, ir, x, alMandar }) {
       {d.p ? <p>{d.p}</p> : null}
       {d.pasos ? <ol>{d.pasos.map((y) => <li key={y}>{y}</li>)}</ol> : null}
       {d.tipo && !dc ? (
-        <><p><b>Para mandarlo, entra con tu cuenta.</b> Así sabemos de quién es y te podemos contestar.</p><div className="spt-f"><Boton chico onClick={entrar}>Entrar</Boton></div></>
+        <><p><b>Para mandarlo, entra con tu cuenta.</b> Así sabemos de quién es y te podemos contestar.</p><div className="spt-f"><button type="button" className="bt n" onClick={entrar}>Entrar</button></div></>
       ) : null}
       {d.tipo && dc ? (
         <>
@@ -148,12 +148,12 @@ function Tema({ liga, dc, ir, x, alMandar }) {
           <label>{d.t}<textarea ref={caja} placeholder={d.ph} maxLength={300} value={texto} onChange={(e) => setTexto(e.target.value)} /></label>
           <p className="spt-e" role="alert">{est.entrar ? 'Tu sesión se cerró. Entra de nuevo y mándalo: lo que escribiste sigue aquí.' : est.error || ''}</p>
           <div className="spt-f">
-            {est.entrar ? <Boton chico onClick={entrar}>Entrar</Boton> : <Boton chico cargando={!!est.va} onClick={manda}>{est.otra ? 'Probar de nuevo' : 'Mandar'}</Boton>}
+            {est.entrar ? <button type="button" className="bt n" onClick={entrar}>Entrar</button> : <button type="button" className="bt n" aria-disabled={est.va || undefined} disabled={!!est.va} onClick={manda}>{est.otra ? 'Probar de nuevo' : 'Mandar'}</button>}
             {d.ir ? <button type="button" className="lk" onClick={() => ir(d.ir[1])}>{d.ir[0]}</button> : null}
           </div>
         </>
       ) : null}
-      {!d.tipo && d.ir ? <div className="spt-f"><Boton chico onClick={() => ir(d.ir[1])}>{d.ir[0]}</Boton></div> : null}
+      {!d.tipo && d.ir ? <div className="spt-f"><button type="button" className="bt n" onClick={() => ir(d.ir[1])}>{d.ir[0]}</button></div> : null}
     </>
   );
 }
@@ -213,9 +213,9 @@ function Soporte({ liga, ruta, ir }) {
       ) : null}
       <section className="su-n su-s" aria-label="Otras formas de pedir ayuda"><div className="an spt-u">
         <div><h2 className="gr">Pregúntale a ULAYA</h2><p>Es nuestra asistente. Contesta al momento cómo competir, cuándo hay eventos y qué da cada cosa.</p>
-          <Boton chico onClick={() => W.dispatchEvent(new Event('lg:ulaya'))}>Preguntarle</Boton></div>
-        <div><h2 className="gr">¿Quieres aprender algo?</h2><p>La Guía explica las tarjetas, los puntos y los rangos.</p>
-          <Boton chico tono="n" onClick={() => ir('guia')}>Abrir la Guía</Boton></div>
+          <button type="button" className="bt n" onClick={() => W.dispatchEvent(new Event('lg:ulaya'))}>Preguntarle</button></div>
+        <div><h2 className="gr">¿Quieres aprender algo?</h2><p>La Guía explica las tarjetas, los puntos y los rangos con dibujos.</p>
+          <button type="button" className="bt n k" onClick={() => ir('guia')}>Abrir la Guía</button></div>
       </div></section>
     </>
   );

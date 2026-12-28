@@ -68,3 +68,5 @@
 .su .spt-f .bt{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.su *,.su *:before,.su *:after{animation:none!important;transition:none!important}}
+.su .an{width:min(1360px,100%)}
+.su .su-s h2.gr+p{font-size:19px;line-height:1.45;margin-top:12px;max-width:52ch}
