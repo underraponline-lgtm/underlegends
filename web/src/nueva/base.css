@@ -118,11 +118,11 @@ button.nv-tj{cursor:pointer;transition:translate .2s var(--sale)}
 .cab nav{display:flex;gap:24px;margin-right:auto;font-weight:800}
 .cab nav button,.men{min-height:48px;font-weight:800;transition:color .15s}
 .men{display:none;padding:0 6px;min-width:48px;flex:none}
-.prb{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 10px;background:var(--m);font-weight:900;transition:background-color .15s,color .15s}
-.prb,.ico b,.env{color:#fff}
-.prb img{height:34px}
+.nvprb{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 10px;background:var(--m);font-weight:900;transition:background-color .15s,color .15s}
+.nvprb,.ico b,.env{color:#fff}
+.nvprb img{height:34px}
 @media(hover:hover){
-.prb:hover{background:#fff;color:#111}
+.nvprb:hover{background:#fff;color:#111}
 }
 .ico{position:relative;width:48px;height:48px;display:grid;place-items:center;flex:none}
 .ico svg{width:25px;height:25px}
@@ -307,7 +307,7 @@ footer svg polygon{fill:#f6f6f6}
 .ft-xp b{flex:none}
 @media(max-width:740px){.ft-xp{grid-template-columns:minmax(0,1fr)}.ft-nh .ft-e6{width:84px;height:95px}.ft-nh .ft-e6 b{font-size:60px}.ft-nh .ft-e6 b.c3{font-size:42px}}
 #h-yo .gru{margin-top:14px}
-.prb{white-space:nowrap}
+.nvprb{white-space:nowrap}
 .gru button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:12px;width:100%;text-align:left;min-height:56px;border-bottom:2px solid #34343a;font-size:16px;line-height:1.2}
 .gru .gr{font-size:31px;line-height:1.5}
 .gru span{text-align:right;color:#c4c4be}
@@ -340,7 +340,7 @@ footer svg polygon{fill:#f6f6f6}
 .cab .an{gap:8px 14px}
 }
 @media(max-width:740px){
-.prb{display:none}
+.nvprb{display:none}
 .nv{font-size:17px;padding-bottom:70px}
 .cab .an{min-height:64px}
 .cab .ma{font-size:17px;gap:8px}
@@ -521,9 +521,9 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .cab.cbq2 #nav [data-p=Plazas],.cab.cbq3 #nav [data-m="6"]{display:none}
 .cab.cbq4 .ma{font-size:0!important;gap:0}
 .cab.cbq4 .ma>:not(img){display:none}
-.cab.cbq5 .prb span{display:none!important}
-.cab.cbq5 .prb{padding:0 8px}
-.cab.cbq6 .prb{display:none}
+.cab.cbq5 .nvprb span{display:none!important}
+.cab.cbq5 .nvprb{padding:0 8px}
+.cab.cbq6 .nvprb{display:none}
 .cab.cbq7 #nav [data-m="5"]{display:none}
 .cab.cbq8 .an{column-gap:7px}
 .abh{display:none}

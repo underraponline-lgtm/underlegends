@@ -148,7 +148,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
             : <button key={t} type="button" data-p={t} aria-current={marcada === t ? 'page' : undefined} onClick={() => va(r)}>{t}</button>))}
           <i className="cbl" aria-hidden="true" />
         </nav>
-        <button type="button" className="prb" aria-haspopup="dialog" onClick={() => { barra.quieto(); setMega(-1); onAbrir('pre'); }}>{insignia ? <img src={insignia} alt="" /> : null}<span>{yaPremium && !ruta.pagina ? 'Eres Premium' : 'Premium'}</span></button>
+        <button type="button" className="nvprb" aria-haspopup="dialog" onClick={() => { barra.quieto(); setMega(-1); onAbrir('pre'); }}>{insignia ? <img src={insignia} alt="" /> : null}<span>{yaPremium && !ruta.pagina ? 'Eres Premium' : 'Premium'}</span></button>
         <button type="button" className="men" aria-expanded={menuAbierto} onClick={onMenu}>{menuAbierto ? 'Cerrar' : 'Menú'}</button>
         {ulaya}
         <button type="button" className="ico" aria-label="Buscar" onClick={() => onAbrir('bus')}><Lupa /></button>

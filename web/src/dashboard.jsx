@@ -2703,7 +2703,7 @@ function Pedidos({ ps, liga, alCambiar }) {
 // 📋 LAS LIGAS CONTRA SU TABLA (25/12/2026): lo que dejó `control()` de bot/ligas_oficial.py en datos/ligas_control.json, en cada
 // corrida. Sale lo que hay que mirar: un reclamo viejo, una tabla que no se pudo leer, y dónde faltan batallas por leer
 let ctlLigasP = null;
-function useControlLigas(activo) {
+export function useControlLigas(activo) {
   const [c, setC] = useState(null);
   useEffect(() => {
     if (!activo) return undefined;

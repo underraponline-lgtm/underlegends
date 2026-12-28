@@ -18,10 +18,10 @@ const SECS = [['servidores', 'Servidores'], ['bot', 'El bot'], ['avisos', 'Aviso
 const ALIAS = { pagina: 'avisos', vivo: 'bot', crews: 'liga', roles: 'permisos', fondos: 'llaves' };
 const donde = { montos: 'bot', precios: 'liga', premios: 'liga', cuales: 'eventos', comentarios: 'eventos', vs: 'llaves', fondos: 'llaves' };
 
-export default function Parte({ D, partes = [], q: q0 }) {
+export default function Parte({ D, partes = [] }) {
   usarCss('n-dash-ajustes', css);
   ponAlDia(D.aj); useGuardados();
-  const [q, setQ] = useState(q0 || ''), secs = SECS.filter(([k]) => k !== 'permisos' || D.owner), p0 = ALIAS[partes[0]] || partes[0], ab = partes[1] || '', on = secs.some(([k]) => k === p0) ? p0 : 'servidores', b = normN(q);
+  const [q, setQ] = useState(''), secs = SECS.filter(([k]) => k !== 'permisos' || D.owner), p0 = ALIAS[partes[0]] || partes[0], ab = partes[1] || '', on = secs.some(([k]) => k === p0) ? p0 : 'servidores', b = normN(q);
   const abre = (x) => { setQ(''); if (x === 'cuales') { D.va('ajustes/eventos'); setTimeout(() => { const h = window.__ajCuales; if (h) h.scrollIntoView({ block: 'start' }); }, 60); } else D.va('ajustes/' + donde[x] + '/' + x); };
   const cierra = () => D.va('ajustes/' + on);
   let el;

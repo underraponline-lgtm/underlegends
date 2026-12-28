@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import { limpio, siglaDe, utc } from '../../liga.js';
-import { atencion } from '../../dashboard.jsx';
+import { atencion, useControlLigas } from '../../dashboard.jsx';
 import maq from './dash_hoy_maq.css?inline';
 import css from './dash_hoy.css?inline';
 import { Bt, Cargando, Ini, Lo, cls, mil, nomSv, pide, pl } from './dash_nucleo.jsx';
@@ -90,15 +90,15 @@ const AREA = { pendientes: 'reportes', servidores: 'ajustes/servidores', web: 'a
 
 /** 👋 Lo que hay que saber: lo que está en pausa, lo que falla y lo que está en vivo. Sin nada, no se dibuja */
 function Sepas({ D }) {
-  const [q, setQ] = useState({}), puede = D.ve('ajustes');
+  const [logs, setLogs] = useState(null), puede = D.ve('ajustes'), ctl = useControlLigas(puede);
   useEffect(() => {
     if (!puede) return undefined;
     let vivo = true;
-    Promise.all([pide('dueno-logs'), pide('control-ligas')]).then(([l, c]) => { if (vivo) setQ({ l: l.ok ? l : null, c: c.ok ? c : null }); });
+    pide('dueno-logs').then((l) => { if (vivo) setLogs(l.ok ? l : null); });
     return () => { vivo = false; };
   }, [puede]);
   let xs = [];
-  if (puede) { try { xs = atencion(D.d, D.liga, null, q.l, q.c); } catch (e) { xs = []; } }
+  if (puede) { try { xs = atencion(D.d, D.liga, null, logs, ctl); } catch (e) { xs = []; } }
   const ET = { '🔴': ['Urgente', 'u'], '⏸': ['En pausa', 'p'], '📋': ['Revisar', 'r'] };
   if (!xs.length) return null;
   return (

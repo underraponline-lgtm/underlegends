@@ -1,6 +1,7 @@
 // 🆕 «HAY UNA VERSIÓN NUEVA», en la página nueva. La cuenta es la de siempre (`useVersion()` de ../novedad.jsx: qué versión hay,
 // cuál viste, recargar sola al volver); aquí va su forma: una cinta de papel abajo, al centro, que no tapa los botones flotantes
 // ni mueve la página. Una vez por versión, y nunca encima de un video (las reglas de YouTube).
+import { esQuieta } from './rutas.js';
 import { useState } from 'react';
 import { usarCss } from '../css.js';
 import { hayQueRecargar, leerVista, limpio, guardarVista, recargarVersion, useVersion } from '../novedad.jsx';
@@ -21,7 +22,7 @@ export default function Version({ ruta, ir }) {
   const c = useVersion();
   const [cerrada, setCerrada] = useState('');
   const [va, setVa] = useState(false);
-  if (!c || ['cambios', 'videos', 'reels', 'entrada'].includes(ruta.pagina)) return null;
+  if (!c || esQuieta(ruta) || ['videos', 'reels'].includes(ruta.pagina)) return null;
   const vista = leerVista();
   if (cerrada === c.version || (vista && !nuevaQue(c.version, vista))) return null;
   const recargar = hayQueRecargar(c);

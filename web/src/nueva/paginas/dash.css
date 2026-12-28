@@ -9,3 +9,5 @@
 @media(max-width:740px){#sfm .sf-hecho{width:calc(100vw - 24px);bottom:calc(88px + env(safe-area-inset-bottom))}}
 #sfm .sf-pb .an.sf-solo{display:block}
 #sfm .sf-solo .sf-c{max-width:560px}
+#sfm .sf-pz li{grid-template-columns:minmax(8.5em,1fr) minmax(0,1.5fr)}
+#sfm .sf-pz li span{text-align:right}

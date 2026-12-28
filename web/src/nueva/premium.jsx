@@ -9,6 +9,7 @@ import { Hoja } from './piezas.jsx';
 import { usarCss } from '../css.js';
 import css from './premium.css?inline';
 import { cargarMano } from './letras/mano.js';
+import { cargarMuestras } from './letras/muestras.js';
 import { pasePost, pedirPase, usePase } from '../pase.js';
 
 const W = window;
@@ -41,7 +42,7 @@ const letra = ([f, w]) => ({ fontFamily: "'" + f + "'", fontWeight: w, fontStret
 function Adentro({ liga, dc, ir, cerrar }) {
   const P = usePase(!!dc);
   const [cual, setCual] = useState(-1);
-  useEffect(() => { cargarMano(); }, []);
+  useEffect(() => { cargarMano(); cargarMuestras(); }, []);
   const [ocup, setOcup] = useState(false);
   const [msg, setMsg] = useState('');
   const r2 = liga && liga.d && liga.d.r2 ? liga.d.r2 + '/web/' : '';
