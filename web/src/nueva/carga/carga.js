@@ -62,8 +62,23 @@
     };
     var son = null;
     var una = function () { if (ya || h.classList.contains('lg-sale') || !ax || ax.state !== 'running') return; ya = true; sono = true; if (son) son.remove(); toca(G.n, 0.8); baja('sale'); };
-    var dedo = function () { if (!ax || ya) return; if (ax.state === 'running') una(); else ax.resume().then(una, function () { /* no deja */ }); };
-    var OIDOS = ['pointerdown', 'keydown', 'touchend'];
+    // 🍏 lo mismo que los beats de las historias (`beats.js`, tanda 4): el modo silencio calla este audio y no el de la radio, así
+    // que se pide «reproducción» mientras carga; y en el teléfono cuenta SOLTAR el dedo, no apoyarlo. Quien apagó la radio
+    // no lo pide: ahí manda su interruptor
+    var mudoH = null, ses = function (t) { try { navigator.audioSession.type = t; } catch (e) { /* sin la API */ } };
+    var fuerte = function () {
+      try { if (sessionStorage.getItem('ra:on') === '0') return; } catch (e) { /* sin guardar */ }
+      if (navigator.audioSession) { ses('playback'); return; }
+      if (mudoH || !/iP(hone|ad|od)/.test(navigator.userAgent)) return;
+      try { mudoH = new Audio('/beats/silencio.wav'); mudoH.loop = true; mudoH.play().catch(function () { /* no deja */ }); } catch (e) { /* sin audio */ }
+    };
+    var suelta = function () { ses('auto'); if (mudoH) mudoH.pause(); };
+    var dedo = function (e) {
+      if (!ax || ya || h.classList.contains('lg-sale') || (e && e.type === 'pointerdown' && e.pointerType !== 'mouse')) return;
+      fuerte();
+      if (ax.state === 'running') una(); else ax.resume().then(una, function () { /* no deja */ });
+    };
+    var OIDOS = ['pointerdown', 'keydown', 'touchend', 'pointerup', 'click'];
     if (!ya) {
       try { ax = new (W.AudioContext || W.webkitAudioContext)(); baja(G.n); } catch (e) { ax = null; ya = true; }
       OIDOS.forEach(function (e) { addEventListener(e, dedo, { passive: true, capture: true }); });
@@ -157,7 +172,7 @@
             h.classList.add('lg-fuera');
             el.innerHTML = '';
             OIDOS.forEach(function (e) { removeEventListener(e, dedo, { capture: true }); });
-            if (ax) setTimeout(function () { ax.close(); }, 4000);
+            if (ax) setTimeout(function () { ax.close(); suelta(); }, 4000);
             precargar();
           }, quieto ? 300 : 1700);
         }, quieto ? 80 : 300);

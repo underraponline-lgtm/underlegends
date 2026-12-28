@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Foto } from './piezas.jsx';
 import { quienMira } from '../liga.js';
+import { cargaTapa } from '../tapa.js';
 import { ajx, ponAjx, useAjx } from './ajustes_nueva.js';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -210,7 +211,9 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
       if (a.getAttribute('data-src') !== src) { a.pause(); pon(0); a.setAttribute('data-src', src); a.src = src; }
       const poner = () => { const z = sonando(R, canal); try { if (z && Math.abs(a.currentTime - z.en) > 0.6) a.currentTime = z.en; } catch (e) { /* todavía sin datos */ } };
       if (a.readyState) poner(); else a.addEventListener('loadedmetadata', poner, { once: true });
-      a.play().then(() => { if (vivo) va(vo / 100, 1300); }).catch(() => {});
+      // con la pantalla de carga delante arranca callada (el toque ya la deja) y sube cuando se va: si no, tapaba su sonido
+      const sube = () => { if (!vivo) return; if (cargaTapa()) setTimeout(sube, 200); else va(vo / 100, 1300); };
+      a.play().then(sube).catch(() => {});
     };
     if (!a.paused && P.v > 0.02 && a.getAttribute('data-src') !== src) va(0, 280, arranca); else arranca();
     return () => { vivo = false; };

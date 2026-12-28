@@ -160,8 +160,8 @@
     if (window.__lgQuieta) return;
     var cg = window.__lgCgForzar || mazo('lg:mazo-f', ['afiches', 'competitivo', 'pared', 'batalla', 'llave', 'disco', 'crews', 'calle']);
     var fo = innerWidth / Math.max(1, innerHeight) < 0.8 ? 'cel' : 'pc';
-    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=785eef5b' };
-    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=785eef5b'], ['style', '/nueva/carga.css?v=785eef5b']].forEach(function (x) {
+    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=98537831' };
+    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=98537831'], ['style', '/nueva/carga.css?v=98537831']].forEach(function (x) {
       var l = document.createElement('link'); l.rel = 'preload'; l.as = x[0]; l.href = x[1]; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
     });
     return;
@@ -633,7 +633,7 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
   }
   // 🎬 la nueva trae la suya (web/src/nueva/carga/carga.js). Si no llega, esta pantalla se va cuando la app tiene los datos
   if (window.__lgCual === 'nueva') {
-    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=785eef5b"><script src="/nueva/carga.js?v=785eef5b"><\/script>');
+    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=98537831"><script src="/nueva/carga.js?v=98537831"><\/script>');
     return;
   }
   try {
