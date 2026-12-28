@@ -342,7 +342,7 @@ function Semanas({ p }) {
 
 // ── su gente: las crews que más juegan acá, en una fila, y los raperos en dos columnas (en la compu, una al lado de la
 // otra quedaban diez raperos contra tres crews y un hueco de 320 px debajo de las crews) ──
-function SuGente({ p }) {
+export function SuGente({ p }) {
   const rs = p.raperos || [], cs = p.crews || [];
   return (
     <div className="sp-gente">
@@ -456,7 +456,7 @@ function HorasSinBot({ sil, ocup, cambiar }) {
     </span>
   );
 }
-function Ajustes({ sv, tier }) {
+export function Ajustes({ sv, tier }) {
   const [j, setJ] = useState(null);
   const [ocup, setOcup] = useState(false);
   const [msg, setMsg] = useState(null);
@@ -682,7 +682,7 @@ const visibleCz = (hex) => {
   return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
 };
 // 📏 las 8 semanas de los requisitos: del ciclo (`m8`); si todavía no vino, de las semanas del panel (mismas cuentas)
-const ochoSemanas = (x) => {
+export const ochoSemanas = (x) => {
   const p = x.panel || {}, s8 = (p.semanas || []).slice(-8);
   const ev = x.m8 ? x.m8.eventos : s8.reduce((a, s) => a + (s[1] || 0), 0);
   const part = s8.reduce((a, s) => a + (s[2] || 0), 0);
@@ -826,7 +826,7 @@ const rangoH = (a, b) => {
   if (ca && cb && (a < 12) === (b < 12)) return 'de ' + (a % 12) + ' a ' + hora12(b);
   return 'de ' + hora12(a) + ' a ' + hora12(b);
 };
-function mapaDe(cal, sv) {
+export function mapaDe(cal, sv) {
   const ahora = Date.now();
   const xs = (cal || []).filter((c) => c.sv === sv && c.t && Date.parse(c.t) < ahora && !/T00:00:00(\.0+)?Z$/.test(c.t));
   if (xs.length < MIN_MAPA) return null;
@@ -903,7 +903,7 @@ function TusRaperos({ xs, total, ver }) {
 // (las 200 filas del lobby): los que juegan poco pueden faltar, y la bajada lo dice.
 const FALTA_NV = { id: 'vincular su Discord', pais: 'elegir su país', dra: 'el rol de Miembro de DRA' };
 const CORTE_NC = 8;
-function SinCartaSv({ liga, xs }) {
+export function SinCartaSv({ liga, xs }) {
   const [dijo, setDijo] = useState('');
   const [todos, setTodos] = useState(false);
   const nombres = xs.map((f) => limpio(f.n));
@@ -941,7 +941,7 @@ function SinCartaSv({ liga, xs }) {
 // y quien lo arregla es tu staff: lo manda el robot de las grabaciones (`grabadorFalla()` de bot/avisos.js) y llega en el
 // panel (`grabador`) sólo mientras vale. Va arriba de la cabina, con lo que hay que tocar en Discord, y se va solo cuando
 // se arregla (o pasa el timeout). Sin emoji, como todo el panel: el micrófono es el ícono. La hora, en la zona de quien mira
-function AvisoUlaya({ a }) {
+export function AvisoUlaya({ a }) {
   if (!a || (a.tipo !== 'aislada' && a.tipo !== 'permiso')) return null;
   let cuerpo = null;
   if (a.tipo === 'aislada') {
@@ -1260,7 +1260,7 @@ const REDES_P = [['instagram', 'Instagram', 'https://instagram.com/…'], ['tikt
 const PAG_ERR = { desc: 'El texto va sin links y hasta 280 letras: los links van en tus redes.', redes: 'Revisa los links: cada uno tiene que ser de su red (https://…).',
   filtro: 'Esa imagen no pasa el filtro de la Liga.', metadatos: 'Esa imagen trae datos escondidos: prueba con otra.', tope: 'Llegaste al tope de cambios de hoy.',
   'no es una imagen': 'Eso no es una imagen.', 'demasiado grande': 'La imagen quedó muy pesada.', no: 'Este servidor no es tuyo.' };
-function TuPagina({ sv }) {
+export function TuPagina({ sv }) {
   const [j, setJ] = useState(null);
   const [desc, setDesc] = useState('');
   const [redes, setRedes] = useState({});
@@ -1331,7 +1331,7 @@ const BOT_ERR = { nick: 'El nombre va hasta 32 letras, sin menciones ni invitaci
 // 🖼️ «La de ULAYA» es la de siempre del bot (Dlx, 23/11/2026: «al costado de underlegends pon la de ulaya, o sea la default»)
 const BOT_IMG = [['servidor', 'La de tu servidor'], ['propia', 'Una propia'], ['liga', 'La de Under Legends'], ['ulaya', 'La de ULAYA']];
 const BOT_MODOS = ['servidor', 'liga', 'ulaya'];
-function PerfilBot({ sv, puedeCambiar }) {
+export function PerfilBot({ sv, puedeCambiar }) {
   const [j, setJ] = useState(null);
   const [nick, setNick] = useState('');
   const [bio, setBio] = useState('');
@@ -1432,7 +1432,7 @@ function PerfilBot({ sv, puedeCambiar }) {
 // arriba los que ya están, abajo los que tienen permiso de admin en su Discord (sugeridos: el dueño confirma uno por uno)
 // y un buscador para sumar a alguien sin ese permiso. Lo valida el objeto (`socioEquipo()`), y cada cambio va al registro
 // que ve sólo el Dashboard
-function Equipo({ sv }) {
+export function Equipo({ sv }) {
   const [j, setJ] = useState(null);
   const [ocup, setOcup] = useState('');
   const [msg, setMsg] = useState('');
@@ -1503,7 +1503,7 @@ function Equipo({ sv }) {
 // tu servidor y en DRA (ahí recibe el rol). Hasta `max` (lo dice el Worker)
 const REP_ERR = { no_dra: 'Esa persona no está en DRA: tiene que entrar al servidor de la Liga para recibir el rol.',
   no_esta: 'Esa persona no está en tu servidor.', ya_esta: 'Ya es representante.', tope: 'Llegaste al máximo de representantes.' };
-function Representantes({ sv }) {
+export function Representantes({ sv }) {
   const [j, setJ] = useState(null);
   const [ocup, setOcup] = useState('');
   const [msg, setMsg] = useState('');
@@ -1558,7 +1558,7 @@ function Representantes({ sv }) {
 // 🏁 PARA CONTESTAR (Dlx, 11/11/2026: «Chat de staff, Panel del socio»): las batallas que el bot no entendió en las llaves
 // de este servidor y nadie marcó en Discord. Las deja el ciclo (`bot/finales.py`, `publicar()`); se contesta como el botón
 // de Discord y vale la primera respuesta, venga de donde venga. A las 48 h lo que falte lo cierra la Liga
-const LETRAS = 'abcdefghijklmnopqrstuvwxy';
+export const LETRAS = 'abcdefghijklmnopqrstuvwxy';
 const RONDA = (r) => { const x = String(r || '').toLowerCase(); return x ? x[0].toUpperCase() + x.slice(1) : ''; };
 function Preguntas({ sv, xs, onCambio }) {
   const [lista, setLista] = useState(xs);
@@ -1617,7 +1617,7 @@ const ESTADO_LL = { '': 'Sin revisar', corregir: 'Corregido: entra al ranking en
   listo: 'Cerrado', prueba: 'Cerrado', no_pude: 'No se pudo aplicar: lo mira la Liga' };
 const fixTxt = (f) => (!f ? '' : f.tipo === 'ganador' ? 'ganó ' + limpio(f.ganador) + ' (' + RONDA(f.ronda) + ')'
   : f.tipo === 'no_cuenta' ? 'la llave no cuenta' : '«' + limpio(f.nombre) + '» es ' + limpio(f.es || f.nuevo || 'quien lo reportó'));
-function LlavesStaff({ sv, rol, permisos }) {
+export function LlavesStaff({ sv, rol, permisos }) {
   const [j, setJ] = useState(null);
   const [ocup, setOcup] = useState(0);
   const [msg, setMsg] = useState('');
@@ -1839,7 +1839,7 @@ export function LigasStaff({ sv, rol, permisos, lid0 = '' }) {
 
 // 🪪 QUIÉN ES QUIÉN (Dlx, 16/11/2026: «me gustan todas las ideas»): las «¿Quién es X?» de tus eventos, y tus inscripciones
 // con «este nombre es tal persona» en tu servidor. Lo contesta el staff (moderador para arriba); lo aplica el ciclo
-function QuienStaff({ sv, rol, permisos }) {
+export function QuienStaff({ sv, rol, permisos }) {
   const [q, setQ] = useState(null);
   const [nm, setNm] = useState(null);
   const [ocup, setOcup] = useState(false);
@@ -1932,7 +1932,7 @@ const cuantoAntes = (ms) => {
   return (m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '')) + (ms < 0 ? ' antes' : ' después');
 };
 
-function AgendaStaff({ sv, rol, permisos, liga }) {
+export function AgendaStaff({ sv, rol, permisos, liga }) {
   const [j, setJ] = useState(null);
   const [ocup, setOcup] = useState(false);
   const [msg, setMsg] = useState('');
@@ -1989,7 +1989,7 @@ function AgendaStaff({ sv, rol, permisos, liga }) {
 // (`estilo_socios`) y el ciclo lo toma sólo para eventos de tu servidor (`eventos_estilo.resolver()`)
 const NOMBRE_EST = Object.fromEntries((CAT_EST.estilos || []).map(([k, n]) => [k, n]));
 const claveEv = (e) => { const m = /\/([0-9]{15,22})\/?$/.exec(String((e && e.link) || '')); return m ? 'a:' + m[1] : ''; };
-function EstiloStaff({ sv, rol, permisos, liga }) {
+export function EstiloStaff({ sv, rol, permisos, liga }) {
   const [j, setJ] = useState(null);
   const [ocup, setOcup] = useState(false);
   const [msg, setMsg] = useState('');
@@ -2041,7 +2041,7 @@ function EstiloStaff({ sv, rol, permisos, liga }) {
 // para vetarlo (`consejoDe()` de bot/avisos.js)
 const CONS_EST = { abierta: 'Votando', veto: 'Ganó el sí', aprobada: 'Aprobada', no_paso: 'No pasó', vetada: 'La Liga la vetó' };
 const CONS_VOTO = [['si', 'Sí'], ['no', 'No'], ['abs', 'Me abstengo']];
-function ConsejoStaff({ sv, rol, permisos }) {
+export function ConsejoStaff({ sv, rol, permisos }) {
   const [j, setJ] = useState(null);
   const [ocup, setOcup] = useState(false);
   const [msg, setMsg] = useState('');
@@ -2101,7 +2101,7 @@ function bajarImg(url, nombre) {
     setTimeout(() => URL.revokeObjectURL(u), 4000);
   }).catch(abrir);
 }
-function RedesPanel({ sv, tier, liga }) {
+export function RedesPanel({ sv, tier, liga }) {
   const P = usePerfiles();
   const R = (P && P.redes) || {};
   const x = (R.sv || {})[sv];
@@ -2129,7 +2129,7 @@ function RedesPanel({ sv, tier, liga }) {
   );
 }
 
-function PasesPanel({ x, liga }) {
+export function PasesPanel({ x, liga }) {
   const p = x.pases && x.pases.mes === new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 7) ? x.pases : null;
   const bonos = x.alianza_bonus || [];
   const nb = bonos.reduce((t, b) => t + (b.pases || 0), 0);
@@ -2149,7 +2149,7 @@ function PasesPanel({ x, liga }) {
 }
 
 // 🎨 EL FONDO DEL VS: uno de los aprobados (las escenas de cada servidor). Las miniaturas viven en /vsfondos/
-function FondoVs({ sv, rol, permisos }) {
+export function FondoVs({ sv, rol, permisos }) {
   const [j, setJ] = useState(null);
   const [lista, setLista] = useState([]);
   const [ocup, setOcup] = useState(false);
@@ -2196,7 +2196,7 @@ const MURO_TIPO = { anuncio: 'Anuncio', svlunes: 'Lunes', svsemana: 'La semana',
 // de qué es y de quién, para que dos del mismo evento (las dos cazas de una noche) no salgan idénticas
 const muroDe = (x) => (x.ev ? nombreEv(x.ev, x.ll) : limpio(x.ln || x.tit || ''));
 const muroQuien = (x) => (x.quien || []).map(limpio).filter(Boolean).join(' y ');
-function MuroStaff({ sv, rol, permisos }) {
+export function MuroStaff({ sv, rol, permisos }) {
   const [items, setItems] = useState(null);
   const [j, setJ] = useState(null);
   const [ocup, setOcup] = useState(false);

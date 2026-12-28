@@ -1,0 +1,56 @@
+/* Tu panel: los formularios de siempre (socio2.jsx) con el color de este panel, y lo que la maqueta no trae */
+.su .du-in{--fondo:#16161c;--tinta:#f6f6f6;--linea:#f6f6f6;--suave:#3a3a44;--gris:#c9c9d2;--caja:#22222a;display:block;background:none;color:inherit;margin-top:14px;padding:0;min-height:0}
+.su .w .du-in,.su .y .du-in,.su .g .du-in{--fondo:transparent;--tinta:#111;--linea:#111;--suave:#111;--gris:#333}
+.su .sv-r.mas{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.su .du-si{font-weight:900;font-size:18px}
+.su a.sv-bn{text-decoration:none}
+/* letra de 16 para arriba, en la familia de aquí */
+.su .du-in :is(span,small,p,b,li,label,legend,figcaption,summary,a,td,th,input,select,textarea,button){font-family:Archivo,sans-serif;font-stretch:100%;font-size:16px;line-height:1.35;letter-spacing:0;text-transform:none}
+.su .du-in .sp-ll-ayuda,.su .du-in .sp-vacio,.su .du-in .pronto-p{font-size:17px;line-height:1.4;color:var(--gris);border:0;padding:0;background:none;margin:0 0 12px;max-width:62ch}
+.su .du-in small{color:var(--gris)}
+.su .du-in b{font-weight:900}
+/* los títulos de adentro, como los de la maqueta */
+.su .du-in .sp-h{font:900 26px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;word-spacing:.06em;margin:18px 0 10px}
+.su .du-in .sp-h:first-child{margin-top:0}
+.su .du-in .sp-h small{font-weight:700;word-spacing:normal}
+/* botones */
+.su .du-in :is(.btn,button.sp-ir,summary){display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;background:#2c2c35;color:#f6f6f6;font-weight:800;border:0;border-radius:0;box-shadow:none;clip-path:none;cursor:pointer;transition:background-color .15s,translate .1s}
+.su .du-in .btn:active{translate:0 2px}
+.su .du-in .btn.verde{background:var(--v);color:#04110e}
+.su .du-in .btn:disabled{opacity:.5;cursor:default}
+@media(hover:hover){.su .du-in .btn:hover:not(:disabled){background-color:#41414d}.su .du-in .btn.verde:hover:not(:disabled){background-color:#45c7ad}}
+/* campos: los `su-in` y `su-sel` de la maqueta */
+.su .du-in :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea){background-color:#f6f6f6;color:#111;border:3px solid #f6f6f6;border-radius:0;min-height:50px;padding:0 12px;font-weight:700;width:100%;box-sizing:border-box}
+.su .du-in textarea{padding:12px 14px;line-height:1.4;resize:none;min-height:112px;font-weight:600}
+.su .du-in :is(input,textarea)::placeholder{color:#5a5a5e;opacity:1}
+.su .du-in :is(.sp-lg-form,.sp-eq-q,.sp-bot-form) label>span,.su .du-in .sp-eq-q>span{font-weight:800;color:inherit}
+.su .du-in .sp-lg-form{border:0;background:none;padding:0}
+/* filas con su control a la derecha */
+.su .du-in fieldset{border:0;padding:0;margin:0;background:none;min-width:0}
+.su .du-in fieldset>legend{font:900 30px/1 Archivo,sans-serif;font-stretch:62%;text-transform:uppercase;word-spacing:.06em;padding:0;margin:0 0 10px;background:none;color:inherit}
+.su .du-in .sp-fila{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:6px 18px;align-items:center;border:0;border-top:2px solid rgba(255,255,255,.2);min-height:74px;padding:10px 0;margin:0}
+.su .du-in .sp-fila-t b{display:block;font-size:18px}
+.su .du-in .sp-aj-card{margin-top:26px}
+/* listas */
+.su .du-in :is(.sp-lg-l,.sp-eq-l)>li{border:0;border-top:2px solid rgba(255,255,255,.2);background:none;min-height:68px;padding:8px 0;margin:0}
+.su .du-in :is(.sp-lg-l,.sp-eq-l){gap:0}
+.su .du-in :is(.sp-lg-l,.sp-eq-l) b{font-size:18px}
+/* lo largo se recorre en su caja: el panel no se estira */
+.su .sv-p:has(>.du-in:empty){display:none}
+.su .du-in .sec{padding:0;margin:0;border:0;background:none;max-width:none}
+.su .du-in .sp-bot-ops{display:flex;flex-wrap:wrap;gap:8px}
+.su .du-in .sp-bot-op{min-height:48px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;font-weight:800;border:0;background:#2c2c35;color:#f6f6f6}
+.su .du-in .sp-bot-op.si{background:var(--a);color:#111}
+.su .du-in .sp-vs-f{border:0;background:none;font-weight:800}
+.su .du-in .sp-vs-f.on{box-shadow:none}
+.su .du-in .sp-vs-f.on :is(img,.sp-vs-def){outline:4px solid var(--a);outline-offset:-4px}
+.su .du-in .sp-vs-f small{padding:0;color:inherit}
+.su .du-in .sp-vs-def{background:#22222a;text-align:center}
+.su .du-in .sp-redes-g{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.su .du-in .sp-vs-l{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-height:430px;overflow:auto;overscroll-behavior:contain}
+.su .du-in .sp-ll:has(>.sp-lg-l:only-child){max-height:480px;overflow:auto;overscroll-behavior:contain}
+.su .du-in .sec-t,.su .du-in .sec-baj{display:none}
+@media(max-width:740px){.su .du-in .sp-fila{grid-template-columns:minmax(0,1fr)}.su .du-in .sp-vs-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.su .sv-p>.sv-fo{margin-bottom:18px}
+.su .du-in input{color-scheme:light}
+.su .du-in .sp-fila:has(.sp-sw){grid-template-columns:minmax(0,1fr) 190px}

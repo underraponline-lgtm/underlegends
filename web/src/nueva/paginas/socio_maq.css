@@ -1,0 +1,132 @@
+/* DE LA MAQUETA, REGLA POR REGLA. Lo escribe privado/remake_web/pase_real/css/genera_sueltas.py: no se edita a mano. Todo bajo `.su`. */
+.su .su-n{background:#030304;color:var(--b)}
+.su .su-b{background:#f6f6f6;color:#111}
+.su .su-am{background:var(--a);color:#111}
+.su .su-vd{background:var(--v);color:#04110e}
+.su .su-mg{background:var(--m);color:#fff}
+.su .su-b .lk,.su .su-am .lk,.su .su-vd .lk{text-decoration-color:var(--m)}
+.su .su-mg .lk{text-decoration-color:#fff}
+.su .su-s{padding-block:clamp(48px,5vw,72px)}
+.su .su-s h2.gr,.su .su-h2{font-size:clamp(50px,6vw,86px);line-height:.95}
+.su .su-s h2.gr+p{font-size:19px;line-height:1.45;margin-top:12px;max-width:52ch}
+.su .su-tt{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 34px;flex-wrap:wrap;margin-bottom:clamp(20px,2.4vw,32px)}
+.su .su-bg{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}
+.su .su-c{display:block;width:100%;height:auto}
+.su .su-ct{aspect-ratio:900/1314}
+.su .su-cc{aspect-ratio:900/1391}
+.su .su-cs{aspect-ratio:900/1379}
+.su .su-cp{aspect-ratio:900/1198}
+.su .su-fl{width:33px;height:22px;object-fit:cover;flex:none;display:inline-block;vertical-align:-4px}
+.su .su-sel{font:800 17px/1 Archivo,sans-serif;min-height:52px;padding:0 12px;border:3px solid #111;border-radius:0;background:#fff;color:#111;max-width:100%}
+.su .su-in{font:700 17px/1 Archivo,sans-serif;min-height:52px;padding:0 14px;border:3px solid #111;border-radius:0;background:#fff;color:#111;width:100%}
+.su .sv{background:#060608;color:#f6f6f6;min-height:calc(100svh - 170px)}
+.su .sv>.an{padding-block:18px 56px}
+.su .sv-c{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;margin-bottom:18px}
+.su .sv-c img{width:64px;height:64px;border-radius:50%}
+.su .sv-c h1{font-size:46px;line-height:.92}
+.su .sv-c p{font-size:17px;font-weight:700}
+.su .sv-c .su-sel{margin-left:auto;border-color:#f6f6f6}
+.su .sv-g{display:grid;grid-template-columns:212px minmax(0,1fr);gap:20px 24px;align-items:start}
+.su .sv-m{display:grid;position:sticky;top:92px}
+.su .sv-m button{min-height:54px;text-align:left;padding:0 14px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:center;transition:background-color .15s}
+.su .sv-m [aria-pressed=true]{background-color:#f6f6f6;color:#111}
+.su .sv-m i{font-style:normal;font-size:16px;font-weight:900;background:var(--m);color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+@media(hover:hover){
+.su .sv-m button:hover{background-color:#22222a}
+.su .sv-m [aria-pressed=true]:hover{background-color:#f6f6f6}
+}
+.su .sv-v{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.su .sv-p{background:#16161c;padding:20px 22px;grid-column:span 6}
+.su .sv-p.t{grid-column:1/-1}
+.su .sv-p.o{grid-column:span 8}
+.su .sv-p.q{grid-column:span 4}
+.su .sv-p.w{background:#f6f6f6;color:#111}
+.su .sv-p.g{background:var(--v);color:#04110e}
+.su .sv-p.y{background:var(--a);color:#111}
+.su .sv-p h2,.su .sv-p h3{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:36px;line-height:.95;word-spacing:.06em}
+.su .sv-p>p{font-size:17px;line-height:1.4;margin-top:8px;max-width:62ch}
+.su .sv-bn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;background:#2c2c35;color:#f6f6f6;font-weight:800;font-size:16px;transition:background-color .15s,translate .1s}
+.su .sv-bn:active{translate:0 2px}
+.su .sv-bn.v{background:var(--v);color:#04110e}
+.su .sv-bn.b{background:#f6f6f6;color:#111}
+.su .sv-bn[aria-pressed=true]{background-color:var(--a);color:#111}
+.su .w .sv-bn,.su .y .sv-bn,.su .g .sv-bn{background-color:#111;color:#fff}
+@media(hover:hover){
+.su .sv-bn:hover{background-color:#41414d}
+.su .sv-bn.v:hover{background-color:#45c7ad}
+.su .sv-bn[aria-pressed=true]:hover{background-color:var(--a)}
+.su .w .sv-bn:hover,.su .y .sv-bn:hover,.su .g .sv-bn:hover{background-color:#34343d}
+}
+.su .sv-q{min-height:384px;display:flex;flex-direction:column}
+.su .sv-q h2{font-size:clamp(46px,5.2vw,74px);line-height:.94}
+.su .sv-q>p{font-size:18px;margin-top:10px}
+.su .sv-r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:16px}
+.su .sv-r button{background:#111;color:#fff;min-height:104px;padding:10px 14px;text-align:left;display:grid;align-content:center;gap:2px;transition:background-color .15s,color .15s}
+.su .sv-r .gr{font-size:clamp(30px,3.2vw,46px);line-height:.95;overflow-wrap:anywhere}
+.su .sv-r small{font-size:16px;font-weight:700}
+@media(hover:hover){
+.su .sv-r button:hover{background-color:var(--m)}
+}
+.su .sv-qf{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-top:12px;font-size:17px;font-weight:700;min-height:48px}
+.su .sv-qf .lk{color:inherit}
+.su .sv-p.g{display:flex;flex-direction:column}
+.su .sv-p.g .sv-kp{flex:1}
+.su .sv-kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.su .sv-kp span{background:#04110e;color:#f6f6f6;padding:12px 14px;font-size:16px;font-weight:700;line-height:1.2;min-height:112px}
+.su .sv-kp b{display:block;font-size:52px;line-height:.95;color:var(--a)}
+.su .sv-l{list-style:none;margin-top:12px}
+.su .sv-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:2px solid rgba(255,255,255,.2);min-height:68px;padding:8px 0;font-size:17px;line-height:1.3}
+.su .sv-l li.h{grid-template-columns:76px minmax(0,1fr) auto}
+.su .sv-l b{font-weight:900;font-size:18px}
+.su .sv-l small{display:block;font-size:16px;color:#c9c9d2}
+.su .sv-l .gr{font-size:32px;line-height:1}
+.su .w .sv-l li,.su .y .sv-l li{border-color:#111}
+.su .w .sv-l small,.su .y .sv-l small{color:#333}
+.su .sv-bs{display:flex;flex-wrap:wrap;gap:8px}
+.su .sv-ba{display:grid;gap:12px;margin-top:14px}
+.su .sv-ba div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:17px;font-weight:700}
+.su .sv-ba b{font-size:30px;line-height:.9}
+.su .sv-ba s{grid-column:1/-1;height:16px;background:rgba(255,255,255,.16);display:block}
+.su .sv-ba s i{display:block;height:100%;background:var(--v)}
+.su .sv-ba .lo i{background:var(--a)}
+.su .sv-h{display:grid;grid-template-columns:44px repeat(12,minmax(0,1fr));gap:4px;margin-top:14px;font-size:16px;font-weight:700;align-items:center}
+.su .sv-h i{height:32px;background:var(--v)}
+.su .sv-h span{line-height:1}
+.su .sv-n{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:14px}
+.su .sv-n span{font-size:16px;font-weight:700;line-height:1.25;max-width:17ch}
+.su .sv-n b{display:block;font-size:60px;line-height:.95;color:var(--a)}
+@media(max-width:1000px){
+.su .sv-g{grid-template-columns:minmax(0,1fr)}
+.su .sv-m{position:static;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
+.su .sv-m button{flex:none;gap:10px}
+.su .sv-p,.su .sv-p.o,.su .sv-p.q{grid-column:1/-1}
+.su .sv-kp{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:740px){
+.su .sv-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-inline:0;padding-inline:0}
+.su .sv-m button{background-color:#1b1b21;padding:0 10px;font-size:16px;min-height:50px;gap:6px}
+.su .sv-m i{width:24px;height:24px;flex:none}
+.su .sv>.an{padding-block:12px 40px}
+.su .sv-c{gap:8px 12px;margin-bottom:10px}
+.su .sv-c img{width:50px;height:50px}
+.su .sv-c>div{flex:1;min-width:0}
+.su .sv-c h1{font-size:32px}
+.su .sv-c p{font-size:16px}
+.su .sv-c .su-sel{width:100%;min-height:48px}
+.su .sv-p{padding:16px}
+.su .sv-q{min-height:426px}
+.su .sv-r button{min-height:96px;padding:8px 10px}
+.su .sv-kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+.su .sv-l li.h{grid-template-columns:78px minmax(0,1fr)}
+.su .sv-l li.h .sv-bs{grid-column:2}
+.su .sv-l li:not(.h):has(.sv-bs),.su .y .sv-l li:not(.h){grid-template-columns:minmax(0,1fr)}
+.su .sv-l .gr{font-size:27px}
+.su .sv-h{grid-template-columns:34px repeat(12,minmax(0,1fr));gap:3px}
+.su .sv-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.su .sv-n b{font-size:46px}
+.su .y .sv-l li .sv-bn{justify-self:start}
+}
+.su img.su-c{object-fit:contain}
+
+.su .bt.k2{color:#111}.su .bt.k2:before{background-color:var(--b)}.su .gr{word-spacing:.06em}.su .an{width:min(1360px,100%)}
+@media(max-width:740px){.su .bt{font-size:30px}.su .bt.n{font-size:24px}}
