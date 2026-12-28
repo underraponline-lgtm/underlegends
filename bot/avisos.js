@@ -4677,7 +4677,7 @@ const RUTAS = {
   '/avisos/reels-voto': 'POST', '/avisos/reels-votos': 'GET', '/avisos/reels-vistos': 'POST', '/avisos/reels-stats': 'GET',
   // 💬 los comentarios de Publicaciones: escribir (verificado), leerlos, borrar el tuyo, y quién deja usar su cara
   // (Mi cuenta y el Dashboard). Ver `validarComentario()` y `comentar()`
-  '/avisos/comentar': 'POST', '/avisos/comentarios': 'GET', '/avisos/comentario-borrar': 'POST', '/avisos/comentario-reportar': 'POST',
+  '/avisos/comentar': 'POST', '/avisos/comentarios': 'GET', '/avisos/comentarios-de': 'GET', '/avisos/comentario-borrar': 'POST', '/avisos/comentario-reportar': 'POST',
   '/avisos/qg-finales': 'GET', '/avisos/qg-votar-web': 'POST',
   '/avisos/cm-mio': 'POST', '/avisos/dueno/cm-permiso': 'POST', '/avisos/dueno/cm-permisos': 'POST',
   // 🙈 «publicar lo mío solo» (Tu cuenta, 15/11/2026): apagar las publicaciones automáticas propias. Ver `muroMio()`
@@ -5554,9 +5554,9 @@ export function repeDrop(rareza, r, tiene) {
 }
 
 /** Lo que dice la campana del dueño de la publicación: cuántos comentaron y el último. Pura. */
-export function avisoComentario(n, nombre, tx) {
+export function avisoComentario(n, nombre, tx, enPerfil) {
   return {
-    titulo: n === 1 ? '💬 Te comentaron una publicación' : `💬 ${n} comentarios en tu publicación`,
+    titulo: enPerfil ? '💬 Te escribieron en tu perfil' : n === 1 ? '💬 Te comentaron una publicación' : `💬 ${n} comentarios en tu publicación`,
     cuerpo: `${String(nombre || 'Alguien').slice(0, 40)}: «${String(tx || '').slice(0, 120)}»`,
   };
 }
@@ -8950,14 +8950,22 @@ export async function rutaAvisos(req, env, ruta) {
     if (crudo.length > 2048) return json({ error: 'demasiado grande' }, 413);
     let d = null;
     try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
-    if (!d || typeof d !== 'object' || !/^[0-9a-f]{12}$/.test(String(d.id || '')) ||
+    // 💬 o en el perfil de alguien (28/12/2026): `{perfil: clave}`; su «publicación» es `p:<clave>`
+    const per = d && typeof d === 'object' && d.perfil ? String(d.perfil) : '';
+    if (!d || typeof d !== 'object' || (per ? !claveValida(per) : !/^[0-9a-f]{12}$/.test(String(d.id || ''))) ||
         (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))) return json({ error: 'faltan datos' }, 400);
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     let items = [];
-    try { items = (JSON.parse((await env.KV.get('web:muro', { cacheTtl: 60 })) || '{}').items) || []; } catch (e) { items = []; }
+    if (per) {
+      let hay = null;
+      try { hay = await env.KV.get('p:' + per); } catch (e) { hay = null; }
+      d.id = 'p:' + per;
+      if (hay) items = [{ id: d.id, tipo: 'perfil', ks: [per], quien: [per] }];
+    } else try { items = (JSON.parse((await env.KV.get('web:muro', { cacheTtl: 60 })) || '{}').items) || []; } catch (e) { items = []; }
     let mio = '';
     try { mio = (await env.KV.get('d:' + q.id)) || ''; } catch (e) { mio = ''; }
+    if (per && per === mio) return json({ error: 'tuyo' }, 400);
     const v = validarComentario(items, d, q.id, mio, Date.now());
     if (v.error) return json(v, v.estado);
     return elObjeto(env).fetch('https://avisos/comentar', {
@@ -8979,6 +8987,10 @@ export async function rutaAvisos(req, env, ruta) {
     return elObjeto(env).fetch('https://avisos/qg-votar', {
       method: 'POST', body: JSON.stringify({ quien: q.id, id: String(d.id), lado: d.lado }), headers: { 'content-type': 'application/json' },
     });
+  }
+  if (ruta === '/avisos/comentarios-de') {
+    return elObjeto(env).fetch('https://avisos/comentarios-de', { method: 'POST', body: JSON.stringify({ k: new URL(req.url).searchParams.get('k') || '' }),
+      headers: { 'content-type': 'application/json' } });
   }
   // 🚩 REPORTAR UN COMENTARIO: quién lo dice Discord (o la sesión); con `COMENT_REPORTES` de personas distintas se esconde
   if (ruta === '/avisos/comentario-reportar') {
@@ -9005,8 +9017,11 @@ export async function rutaAvisos(req, env, ruta) {
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
     const jefe = await puede(q.id, 'ajustes');
+    // y en tu perfil, lo que te escribieron
+    let mio = '';
+    try { mio = (await env.KV.get('d:' + q.id)) || ''; } catch (e) { mio = ''; }
     return elObjeto(env).fetch('https://avisos/comentario-borrar', {
-      method: 'POST', body: JSON.stringify({ quien: q.id, c: Number(d.c), jefe }), headers: { 'content-type': 'application/json' },
+      method: 'POST', body: JSON.stringify({ quien: q.id, c: Number(d.c), jefe, mio }), headers: { 'content-type': 'application/json' },
     });
   }
   // 💬 «COMENTARIOS CON MI CARA», en Mi cuenta: con `quiero` (sí/no) lo cambia; sin él, dice cómo está
@@ -13323,6 +13338,7 @@ export class Avisos {
       if (ruta === '/aplaudir') return this.aplaudir(d);
       if (ruta === '/reels-voto') return this.reelsVoto(d);
       if (ruta === '/reels-vistos') return this.reelsVistos(d);
+      if (ruta === '/comentarios-de') return json(this.comentariosDe(String((d || {}).k || '')));
       if (ruta === '/comentar') return await this.comentar(d);
       if (ruta === '/comentario-borrar') return json(this.comentarioBorrar(d));
       if (ruta === '/comentario-reportar') return json(this.comentarioReportar(d));
@@ -14046,7 +14062,9 @@ export class Avisos {
       this.sql.exec('DELETE FROM aplausos WHERE t < ? OR id IN (SELECT id FROM aplaudidas WHERE primero < ?)', viejo, viejo);
       this.sql.exec('DELETE FROM aplaudidas WHERE primero < ?', viejo);
       // 💬 y los comentarios: el muro trae 21 días
-      this.sql.exec('DELETE FROM comentario WHERE t < ?', ahora - COMENT_DIAS * DIA_MS);
+      this.sql.exec("DELETE FROM comentario WHERE t < ? AND pub NOT LIKE 'p:%'", ahora - COMENT_DIAS * DIA_MS);
+      // los de un perfil se quedan un año
+      this.sql.exec('DELETE FROM comentario WHERE t < ?', ahora - 365 * DIA_MS);
       // 🔔 y la bandeja de cada uno: 30 días
       this.sql.exec('DELETE FROM bandeja WHERE t < ?', viejo);
       // 📖 y las historias que vio cada uno: para entonces ya no está ninguna
@@ -20942,7 +20960,8 @@ export class Avisos {
    */
   async comentar(d) {
     const quien = String(d.quien || ''), p = d.pub || {}, k = String(d.k || '');
-    if (!/^[0-9]{5,25}$/.test(quien) || !/^[0-9a-f]{12}$/.test(String(p.id || '')) || !claveValida(k)) {
+    const enPerfil = p.tipo === 'perfil' && String(p.id) === 'p:' + (p.ks || [])[0];
+    if (!/^[0-9]{5,25}$/.test(quien) || !(enPerfil || /^[0-9a-f]{12}$/.test(String(p.id || ''))) || !claveValida(k)) {
       return json({ error: 'faltan datos' }, 400);
     }
     const l = limpiarComentario(d.tx);
@@ -20974,14 +20993,14 @@ export class Avisos {
       if (ks.some(claveValida) && ks.indexOf(k) < 0) {
         const idx = await this.indiceNombres(ahora);
         const cuantos = this.sql.exec('SELECT COUNT(*) AS n FROM comentario WHERE pub = ? AND borrado = 0', p.id).toArray()[0].n;
-        const { titulo, cuerpo } = avisoComentario(cuantos, n, l.tx);
+        const { titulo, cuerpo } = avisoComentario(cuantos, n, l.tx, enPerfil);
         const avisados = [];
         for (let i = 0; i < ks.length; i++) {
           if (!claveValida(ks[i])) continue;
           const did = await this.cuentaDe(ks[i], ahora, idx, quienes[i]);
           if (!did || did === quien || avisados.indexOf(did) >= 0) continue;
           avisados.push(did);
-          this.aBandeja(did, 'cm:' + p.id, 'comentario', titulo, cuerpo, HUB + '/freestyle-rap/publicaciones/' + p.id, k, ahora);
+          this.aBandeja(did, 'cm:' + p.id, 'comentario', titulo, cuerpo, HUB + (enPerfil ? '/freestyle-rap/r/' + encodeURIComponent(ks[i]) : '/freestyle-rap/publicaciones/' + p.id), k, ahora);
         }
       }
     } catch (e) { /* el comentario ya quedó: el aviso no lo frena */ }
@@ -20991,7 +21010,7 @@ export class Avisos {
         const a = this.sql.exec('SELECT quien FROM comentario WHERE id = ? AND borrado = 0', Number(resp.slice(1))).toArray()[0];
         if (a && a.quien !== quien) {
           this.aBandeja(a.quien, 'cmr:' + p.id, 'comentario', '💬 Te respondieron', `${n}: «${l.tx.slice(0, 120)}»`,
-            HUB + '/freestyle-rap/publicaciones/' + p.id, k, ahora);
+            HUB + (enPerfil ? '/freestyle-rap/r/' + encodeURIComponent(p.ks[0]) : '/freestyle-rap/publicaciones/' + p.id), k, ahora);
         }
       }
     } catch (e) { /* el aviso no lo frena */ }
@@ -21003,7 +21022,7 @@ export class Avisos {
     const quien = String(d.quien || ''), c = Number(d.c);
     if (!/^[0-9]{5,25}$/.test(quien) || !Number.isInteger(c)) return { error: 'faltan datos' };
     const r = d.jefe === true ? this.sql.exec('UPDATE comentario SET borrado = 1 WHERE id = ?', c)
-      : this.sql.exec('UPDATE comentario SET borrado = 1 WHERE id = ? AND quien = ?', c, quien);
+      : this.sql.exec('UPDATE comentario SET borrado = 1 WHERE id = ? AND (quien = ? OR pub = ?)', c, quien, claveValida(d.mio) ? 'p:' + d.mio : '-');
     return r.rowsWritten ? { ok: true, c } : { error: 'no' };
   }
 
@@ -21021,11 +21040,18 @@ export class Avisos {
     return { ok: true, c, oculto: n >= COMENT_REPORTES };
   }
 
+  /** 💬 Lo que le escribieron a alguien en su perfil (28/12/2026): los últimos 40, el más nuevo primero. Nunca el Discord ID */
+  comentariosDe(k) {
+    if (!claveValida(k)) return { error: 'faltan datos' };
+    return { ok: true, c: this.sql.exec('SELECT id, k, n, tx, resp, t FROM comentario WHERE pub = ? AND borrado = 0 ORDER BY t DESC LIMIT 40', 'p:' + k)
+      .toArray().map((r) => [r.id, r.k, r.n, r.tx, r.resp, r.t]) };
+  }
+
   /** 💬 Lo público, para `/avisos/comentarios`: los de los últimos días, por publicación. ⚠️ Nunca el Discord ID. */
   comentarios() {
     const desde = Date.now() - COMENT_DIAS * DIA_MS, por = {};
     for (const r of this.sql.exec('SELECT id, pub, k, n, tx, resp, t FROM comentario WHERE t > ? AND borrado = 0 ' +
-      'ORDER BY t LIMIT 3000', desde).toArray()) {
+      "AND pub NOT LIKE 'p:%' ORDER BY t LIMIT 3000", desde).toArray()) {
       (por[r.pub] = por[r.pub] || []).push([r.id, r.k, r.n, r.tx, r.resp, r.t]);
     }
     return { t: Date.now(), por, g: MV.gustas(this) };   // 👍 `g`: cuántos gustan de cada comentario

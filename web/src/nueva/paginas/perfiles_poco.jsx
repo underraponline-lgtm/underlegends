@@ -7,6 +7,7 @@ import { Escudo, Hoja } from '../piezas.jsx';
 import { escenaDe } from '../../fondos.js';
 import { limpio, num } from '../../liga.js';
 import { sinB } from '../../perfil_datos.js';
+import { Notas, useNotas } from './perfiles_coment.jsx';
 import { CaraN, Tj, aTarjeta, cl, fechaL, nomEvento, plural, tuSu } from './perfiles_util.jsx';
 
 /** Todavía sin foto (de la maqueta) */
@@ -87,7 +88,8 @@ const Video = ({ v }) => {
   );
 };
 
-export default function Poco({ liga, k, f, p, P, D, esYo, ir }) {
+export default function Poco({ liga, k, f, p, P, D, esYo, ir, dc }) {
+  const N = useNotas(k);
   const [todos, setTodos] = useState(false);
   const e = D.evs[0];
   const t = D.g + D.perd;
@@ -137,12 +139,13 @@ export default function Poco({ liga, k, f, p, P, D, esYo, ir }) {
             <section><h3>{ins.length > 1 ? tuSu(esYo, 'Tus insignias', 'Sus insignias') : tuSu(esYo, 'Tu primera insignia', 'Su primera insignia')}</h3>
               <ul className="pf-zi9">{ins.slice(0, 4).map((x) => <li key={x[0]}><i aria-hidden="true">{x[1]}</i><span><b>{x[2]}{ins.length > 1 && x[4] ? ', ' + fechaL(x[4]).replace(/ de (\p{L}{3})\p{L}*/u, ' $1') : ''}</b>{aTarjeta(x[3])}</span></li>)}</ul></section>
           ) : null}
-          <section><h3>Sobre este perfil</h3>
+          <section><Notas liga={liga} k={k} n={limpio(f.n)} dc={dc} esYo={esYo} N={N} ir={ir} corto /></section>
+          {t && sig ? null : <section><h3>Sobre este perfil</h3>
             <dl className="pf-zdl">
               {e ? <div><dt>{tuSu(esYo, 'Debutaste', 'Debutó')}</dt><dd>{fechaL(e.t)}, en {nomEvento(liga, e)}</dd></div> : null}
               {lugar ? <div><dt>{tuSu(esYo, 'Compites en', 'Compite en')}</dt><dd>{lugar}</dd></div> : null}
               {D.perd + D.g > 0 ? <div><dt>Duelos</dt><dd>{plural(D.g, 'ganado', 'ganados')} y {plural(D.perd, 'perdido', 'perdidos')}</dd></div> : null}
-            </dl></section>
+            </dl></section>}
         </div>
       </div></section>
     </>

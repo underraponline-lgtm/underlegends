@@ -16,6 +16,7 @@ import { miReaccion, useAplausos } from '../../aplausos.js';
 import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.jsx';
 import { usePase, usePaseDe } from '../../pase.js';
 import { EscudoCrew } from './comunidad_util.jsx';
+import { Notas, useNotas } from './perfiles_coment.jsx';
 import { CaraN, Tj, aTarjeta, cl, coma, fechaL, nomEvento, plural, corto, rangoDe, tuSu } from './perfiles_util.jsx';
 
 const DIAS_N = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
@@ -690,8 +691,9 @@ function Records({ liga, f, p, D, esYo }) {
 
 /* ───────── todo junto ───────── */
 // los links de antes (`#/r/x/eventos`, `#/r/x/insignias`) abren su pestaña
-const TAB0 = { publicaciones: 'pub', eventos: 'eve', duelos: 'eve', insignias: 'ins', videos: 'vid' };
-export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0 }) {
+const TAB0 = { publicaciones: 'pub', eventos: 'eve', duelos: 'eve', insignias: 'ins', videos: 'vid', comentarios: 'com' };
+export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0, compartir }) {
+  const N = useNotas(k);
   const caja = useRef(null);
   const lat = useAncho('(max-width:1240px)');
   const pubs = useMemo(() => pubsDe(p).map((it) => { try { return { it, v: liga.itemMuro(it) }; } catch (e) { return null; } }).filter((x) => x && x.v && x.v[1]), [liga, p]);
@@ -706,6 +708,7 @@ export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0 }
   if (D.evs.length) T.push(['eve', 'Eventos', D.evs.length]);
   if (vs.length) T.push(['vid', 'Videos', vs.length]);
   if (ins.length) T.push(['ins', 'Insignias', ins.length]);
+  T.push(['com', 'Comentarios', N.c.length]);
   if (lat) T.push(['sob', tuSu(esYo, 'Sobre ti', 'Sobre él'), 0]);
   const [tab, setTab] = useState(TAB0[tab0] || '');
   let t = T.some((x) => x[0] === tab) ? tab : (T[0] || [''])[0];
@@ -743,6 +746,7 @@ export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0 }
             {t === 'eve' ? <Eventos liga={liga} k={k} D={D} esYo={esYo} ir={ir} /> : null}
             {t === 'vid' ? <Videos vs={vs} propios={propios} k={k} esYo={esYo} /> : null}
             {t === 'ins' ? <Insignias ins={ins} /> : null}
+            {t === 'com' ? <div className="pf-zpn2 pf-zcc pf-zcm2" role="tabpanel" aria-label="Comentarios"><Notas liga={liga} k={k} n={limpio(f.n)} dc={dc} esYo={esYo} N={N} ir={ir} alCompartir={compartir} /></div> : null}
             <Puesto liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />
           </div>
           <Sobre liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} ver={t === 'sob'} ir={ir} pubs={pubs} />

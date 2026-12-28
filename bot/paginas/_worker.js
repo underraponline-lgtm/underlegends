@@ -1479,6 +1479,15 @@ export default {
       return new Response(r.body, { status: r.status, headers: sale });
     }
 
+    // 💬 LO QUE LE ESCRIBIERON A ALGUIEN EN SU PERFIL (28/12/2026): público, por el borde. ⚠️ `delBorde()` guarda por camino y no
+    // por lo que va después del `?`: la clave va en el camino, o todos verían lo del primero
+    if (url.pathname === '/api/comentarios-de') {
+      const k = url.searchParams.get('k') || '';
+      if (req.method !== 'GET' || !k || k.length > 80) return new Response('no', { status: 400 });
+      return delBorde(ctx, new URL(url.origin + '/api/comentarios-de/' + encodeURIComponent(k)), 30,
+        () => alBot(ORIGEN + '/avisos/comentarios-de?k=' + encodeURIComponent(k), { headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=20' }, false);
+    }
     // 🛒 LOS TEMAS, LAS HISTORIAS PAGADAS Y «AVÍSAME» (28/12/2026, bot/extras.js): quién salió es público y va por el borde
     if (url.pathname === '/api/extras/historias') {
       if (req.method !== 'GET') return new Response('no', { status: 405 });

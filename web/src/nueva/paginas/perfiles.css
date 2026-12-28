@@ -1233,3 +1233,15 @@ button.pf-zga{width:100%;height:100%}
 .pf-zsil{display:block;border-color:#fff}
 .pf-ztu .pf-bt{white-space:nowrap;width:auto;justify-self:start}
 .pf-ztu .pf-bt.pf-n{font-size:25px;min-height:54px;padding:0 24px}
+/* comentarios en el perfil, regla por regla de la maqueta */
+.pf-zcm2 ul{min-height:84px;margin-bottom:12px}
+.pf-zcm2 li{background:#111;color:#fff;padding:12px 16px;border-radius:4px 20px 20px 20px;width:fit-content;max-width:100%;overflow-wrap:anywhere;margin-bottom:8px}
+.pf-zcm2 li b{display:block;font-size:16px}
+.pf-zcm2 .pf-zn0{font-size:20px;line-height:1.4;min-height:84px;margin-bottom:12px}
+.pf-zcm9{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.pf-zpk{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;font-size:17px}
+.pf-zfc9{display:flex;margin-top:12px}
+.pf-zfc9 input{flex:1;min-width:0;min-height:52px;border:3px solid #111;border-radius:0;background:#fff;color:#111;padding:0 12px;font-size:17px;font-weight:600}
+.pf-zcm2 .pf-zfc9 input{min-height:54px;padding:0 14px}
+.pf-nx{min-height:44px;margin:-8px 0 -8px 8px;padding:0 4px;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px;opacity:.75}
+.pf-zcm2 li b button,.pf-zco0 b button{font:inherit;color:inherit}

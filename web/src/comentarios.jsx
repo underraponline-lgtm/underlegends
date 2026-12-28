@@ -133,6 +133,9 @@ const ERR = { no_recibe: 'Aquí no puedes comentar por ahora.', vacio: 'Escribe 
 const errTx = (j) => (j && j.error === 'silenciado' ? 'El equipo de la Liga te silenció: puedes volver a comentar el '
   + new Date(j.hasta).toLocaleString('es', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + '.' : ERR[j && j.error]);
 
+/** Por qué no entró un comentario, dicho con palabras (los del perfil: nueva/paginas/perfiles_coment.jsx) */
+export const errComentario = (j) => (j && j.error === 'no_existe' ? 'Todavía no se le puede escribir a este perfil.' : j && j.error === 'red' ? 'Sin conexión: prueba de nuevo.' : errTx(j) || 'No se pudo: prueba de nuevo.');
+
 function hace(t, ahora) {
   const m = Math.max(1, Math.round((ahora - t) / 60000));
   if (m < 60) return 'hace ' + m + ' min';

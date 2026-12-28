@@ -825,11 +825,11 @@ export default function PerfilRapero({ liga, k: k0, ruta, ir }) {
           <Numeros liga={liga} k={k} f={f} p={p} D={D} cs={cs} esYo={esYo} poco={poco} ir={ir} />
           {P && !poco ? <Momentos liga={liga} k={k} f={f} p={p} D={D} esYo={esYo} ir={ir} /> : null}
           {P === false ? <div className="pf-an pf-zna0"><Vacio titulo="No pude cargar su historial" texto="Lo demás del perfil sale cuando vuelva la conexión." /></div>
-            : !P ? <div className="pf-an pf-zna0" role="status">Cargando…</div> : poco ? <Poco key={k} liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} ir={ir} /> : (
+            : !P ? <div className="pf-an pf-zna0" role="status">Cargando…</div> : poco ? <Poco key={k} dc={dc} liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} ir={ir} /> : (
               <>
                 <Record liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} mio={mio} ir={ir} />
                 <Rivales liga={liga} k={k} f={f} p={p} D={D} esYo={esYo} ir={ir} />
-                <Abajo key={k} liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} mio={mio} sob={sob} ir={ir} tab0={(ruta && ruta.partes && ruta.partes[1]) || ''} />
+                <Abajo key={k} liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} mio={mio} sob={sob} ir={ir} compartir={<Compartir ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} />} tab0={(ruta && ruta.partes && ruta.partes[1]) || ''} />
               </>
             )}
         </>
