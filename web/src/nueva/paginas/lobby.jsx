@@ -420,13 +420,15 @@ function LoTuyo({ liga, ir, dc, salas, P, saldo, C }) {
   // qué día es hoy en la hora del este, con el lunes primero
   const hoy = (['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date(liga.ahora))) + 7) % 7;
   const ligas = liga.ligas();
+  // con un nombre de sala largo no entra en el cuadro del celular: queda el servidor
+  const enSala = a ? a.p + ' en ' + canal(a.n || 'la llamada') + ' de ' + nombreSv(liga, a.sv) : '';
   const r2 = liga.d && liga.d.r2;
   return (
     <section className="doc" aria-label="Lo tuyo"><div className="an"><ul>
       <li className="riv"><button type="button" onClick={(e) => { if (!bajarA(e.currentTarget, 'lb-aho')) ir('eventos'); }}>
         <b className="gr">Rapear ahora</b>
         <span className="ob lgs">{logos.map((sv) => <Foto key={sv} src={liga.logo(sv)} />)}</span>
-        <small>{a ? a.p + ' en ' + canal(a.n || 'la llamada') + ' de ' + nombreSv(liga, a.sv) : 'Nadie en llamada: empieza tú'}</small>
+        <small>{a ? (enSala.length > 28 ? a.p + ' en ' + nombreSv(liga, a.sv) : enSala) : 'Nadie en llamada: empieza tú'}</small>
       </button></li>
       <li className="pas2"><button type="button" onClick={() => ir('pase')}>
         <b className="gr">Pase Rapero</b>

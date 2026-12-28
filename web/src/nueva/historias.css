@@ -924,5 +924,5 @@
 @keyframes hsv-orbe-g{to{transform:rotate(1turn)}}
 @keyframes hsv-an-sube{from{opacity:0;transform:translateY(20px)}40%{opacity:1}to{opacity:1;transform:none}}
 @keyframes hsv-cf-entra{from{opacity:0;transform:translate(calc(var(--prof,0) * 18px),16px) scale(.96)}}
-.hsv.hsv.app{display:contents}
+.hsv.hsv.hsv.hsv.app{display:contents}
 @media (max-width: 599px){.hsv.hsv .hv-fl{display:none}}

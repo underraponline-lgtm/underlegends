@@ -104,7 +104,8 @@ def armar():
     for k in sorted(kf, key=len, reverse=True):
         todo = re.sub(r'(animation(?:-name)?:[^;}]*?)(?<![\w-])' + re.escape(k) + r'(?![\w-])', lambda m, k=k: m.group(1) + 'hsv-' + k, todo)
     todo += '\n' + '\n'.join('@keyframes hsv-%s{%s}' % (k, v) for k, v in kf.items())
-    todo += '\n.hsv.hsv.app{display:contents}'
+    # cinco clases: `.hsv.app:not(.solo-og):not(.solo-marco)` tiene cuatro y dejaba una pantalla vacía bajo el pie
+    todo += '\n.hsv.hsv.hsv.hsv.app{display:contents}'
     # en el celular se pasa tocando los costados, como en la maqueta
     todo += '\n@media (max-width: 599px){.hsv.hsv .hv-fl{display:none}}'
     return '/* sale de herramientas/css_historias.py: no se edita a mano */\n' + todo + '\n'
