@@ -32,6 +32,7 @@ const Inventario = lazy(() => import('./cuenta_inventario.jsx'));
 const Pase = lazy(() => import('./pase.jsx'));
 const DEL_DE_HOY = ['juego', 'frase', 'emblemas', 'foto', 'coleccion', 'fondo', 'principal'];
 const TagPropio = lazy(() => import('./cuenta_tag.jsx'));
+const Verificar = lazy(() => import('./verificar.jsx'));
 // tu perfil, como lo ven todos: es la página de perfiles con tu clave. Si todavía no existe, la pestaña es un link
 const PERFILES = import.meta.glob('./perfiles.jsx');
 const Perfil = PERFILES['./perfiles.jsx'] ? lazy(PERFILES['./perfiles.jsx']) : null;
@@ -90,6 +91,7 @@ function Entra({ liga, error }) {
 export default function Cuenta({ liga, ruta, ir }) {
   const q = vistaDe(ruta);
   if (q.v === 'inv' && DEL_DE_HOY.indexOf(q.ranura) < 0) return <Suspense fallback={<main className="pz" />}><Pase liga={liga} ir={ir} ruta={Object.assign({}, ruta, { pagina: 'inventario', partes: [q.carta, q.ranura] })} /></Suspense>;
+  if (q.v === 'ver') return <Suspense fallback={<main className="su" />}><Verificar liga={liga} ir={ir} /></Suspense>;
   return <TuCuenta liga={liga} ruta={ruta} ir={ir} />;
 }
 
