@@ -41,8 +41,75 @@
 <link rel="preconnect" href="https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev" crossorigin>
 <link rel="preload" href="/inicio/f/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/inicio/f/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="/inicio/inicio.js">
 <script>
+(function () {
+  var N = {"todos": 0, "quietas": ["entrada", "tag", "colabora", "postula", "postulaciones", "soporte", "ajustes", "cambios", "socio"], "cuenta": ["", "publico", "tuyo", "inventario"], "listas": ["comunidad", "publicaciones", "rival", "invitar", "crews", "", "entrada", "guia", "cambios", "tarjetas", "votar", "avisos", "soporte", "eventos", "ranking", "r", "sv", "crew", "pais", "global", "llave", "cuenta", "ajustes", "inventario", "tag", "ligas", "competencias", "competencia", "salon", "videos", "socios", "socio", "tienda", "pase", "plazas", "pro", "colabora", "postula", "postulaciones"], "alias": {"comunidad/rival": "rival", "comunidad/publicaciones": "publicaciones", "comunidad/crews": "crews", "comunidad/invita": "invitar", "comunidad/invitar": "invitar", "ranking/ligas": "ligas", "premium": "pase/premium", "verificar": "cuenta/verificar", "misiones": "pase/misiones", "ranking/misiones": "pase/misiones", "duelos": "ranking/duelos", "reels": "videos", "mundo": "socios"}}, L = {}, i;
+  for (i = 0; i < N.listas.length; i++) L[N.listas[i]] = 1;
+  function tramo() {
+    var r = /^#\//.test(location.hash) ? location.hash.slice(2)
+      : location.pathname.replace(/^\/freestyle-rap/i, '').replace(/^\/+/, '');
+    var p = r.split('?')[0].split('/'), dos = p.slice(0, 2).join('/');
+    // la llave que se está armando en vivo (`llave/v:<id>`) es de la página de hoy
+    if (p[0] === 'llave' && /^v(:|%3A)/i.test(p[1] || '')) return '~hoy';
+    if (p.length > 1 && N.alias[dos]) return N.alias[dos].split('/')[0];
+    if (N.alias[p[0]]) return N.alias[p[0]].split('/')[0];
+    return p[0] || '';
+  }
+  function cual() {
+    try {
+      if (!N.listas.length) return 'inicio';
+      if (/^#(access_token|error)=/.test(location.hash) || window.__vueltaDC) return 'inicio';
+      // ✏️ `&mods=lapices` (el lápiz de la página nueva, web/src/nueva/moderar.jsx): la de hoy arranca con eso prendido. Es lo que se ve; lo que
+      // cada uno puede lo decide el Worker
+      var md = /[?&]mods=(lapices|prueba|dinero|pase)(&|$)/.exec(location.search);
+      if (/[?&]nueva=0/.test(location.search)) {
+        sessionStorage.setItem('lg:nueva-no', '1');
+        if (md) {
+          var mo = JSON.parse(sessionStorage.getItem('lg:mods') || '{}') || {};
+          mo[md[1]] = true;
+          sessionStorage.setItem('lg:mods', JSON.stringify(mo));
+          history.replaceState(history.state, '', location.pathname + location.hash);
+        }
+      }
+      if (sessionStorage.getItem('lg:nueva-no')) return 'inicio';
+      if (document.documentElement.classList.contains('lg-en') || localStorage.getItem('lg:lang') === 'en') return 'inicio';
+      var m = JSON.parse(localStorage.getItem('lg:nueva') || 'null');
+      var dc = JSON.parse(localStorage.getItem('lg:dc') || 'null');
+      if (N.todos) return L[tramo()] ? 'nueva' : 'inicio';
+      if (!m || !dc || String(m.id) !== String(dc.id) || Date.now() - m.t > 7 * 864e5) return 'inicio';
+      return L[tramo()] ? 'nueva' : 'inicio';
+    } catch (e) { return 'inicio'; }
+  }
+  var C = window.__lgCual = cual();
+  // 🚪 quien llega por primera vez, por la portada y sin nada guardado, empieza en la Entrada (como en la maqueta). Va en el
+  // mismo lugar del historial: «atrás» no rebota. Con un link a otra cosa, va directo a eso
+  try {
+    if (C === 'nueva' && N.todos && tramo() === '' && !location.hash && !/[?&]h(istoria)?=/.test(location.search) && !localStorage.getItem('lg:tuto') &&
+      !['lg:visita', 'lg:dc', 'lg:yo', 'lg:historias2', 'lg:historias', 'lg:cambios', 'lg:sigo', 'lg:ajustes'].some(function (k) { return localStorage.getItem(k) != null; }))
+      history.replaceState(history.state, '', '/freestyle-rap/entrada' + location.search);
+  } catch (e) {}
+  // 🤫 las páginas quietas no llevan pantalla de carga (`quietas` de web/src/nueva/rutas.json; ver `esQuieta()` en rutas.js)
+  window.__lgQuieta = C === 'nueva' && (function () {
+    var t = tramo();
+    if (t !== 'cuenta') return (N.quietas || []).indexOf(t) >= 0;
+    var r = /^#\//.test(location.hash) ? location.hash.slice(2) : location.pathname.replace(/^\/freestyle-rap/i, '').replace(/^\/+/, '');
+    return (N.cuenta || []).indexOf((r.split('?')[0].split('/')[1] || '')) < 0;
+  })();
+  // con la página abierta para todos, la línea de «página de prueba» no va (web/src/nueva/probando.jsx)
+  window.__lgTodos = N.todos ? 1 : 0;
+  // el código de la app elegida se baja ya; corre cuando la pantalla de carga entró (ver SCRIPTS)
+  try {
+    var l = document.createElement('link');
+    l.rel = 'modulepreload'; l.href = C === 'nueva' ? '/nueva/nueva.js' : '/inicio/inicio.js';
+    document.head.appendChild(l);
+  } catch (e) {}
+  // 🔀 una página que la otra app tiene: se recarga y abre la correcta. La dirección ya cambió cuando sale `lg:dir`, así
+  // que «atrás» también funciona. Registrado antes que nucleo.js y que la app: corta el aviso para que nadie enrute
+  window.addEventListener('lg:dir', function (e) {
+    if (window.__lgEntrando) return;
+    if (cual() !== C) { e.stopImmediatePropagation(); location.reload(); }
+  });
+})();
 (function () {
   var dlx = false;
   try { var dc = JSON.parse(localStorage.getItem('lg:dc') || 'null'); dlx = !!dc && String(dc.id) === '739338101603696681'; } catch (e) { /* sin almacenamiento */ }
@@ -76,6 +143,29 @@
       history.replaceState(history.state, '', location.pathname + location.search.replace(/[?&]_v=[^&#]*/, '').replace(/^&/, '?') + location.hash);
     }
   } catch (e) {}
+  if (window.__lgCual === 'nueva') {
+    // 🎬 LA CARGA DE LA NUEVA (web/src/nueva/carga): ocho fondos, de un mazo barajado que no repite hasta que pasaron todos
+    var mazo = window.__lgMazo = function (k, L) {
+      var m = [], u = '', i, j, x;
+      try { u = localStorage.getItem(k + ':u') || ''; m = JSON.parse(localStorage.getItem(k) || '[]').filter(function (y) { return L.indexOf(y) >= 0; }); } catch (e) { m = []; }
+      if (!m.length) {
+        m = L.slice();
+        for (i = m.length; i > 1;) { j = Math.floor(Math.random() * i--); x = m[i]; m[i] = m[j]; m[j] = x; }
+        if (m[0] === u) m.push(m.shift());
+      }
+      x = m.shift();
+      try { localStorage.setItem(k, JSON.stringify(m)); localStorage.setItem(k + ':u', x); } catch (e) {}
+      return x;
+    };
+    if (window.__lgQuieta) return;
+    var cg = window.__lgCgForzar || mazo('lg:mazo-f', ['afiches', 'competitivo', 'pared', 'batalla', 'llave', 'disco', 'crews', 'calle']);
+    var fo = innerWidth / Math.max(1, innerHeight) < 0.8 ? 'cel' : 'pc';
+    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=880febce' };
+    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=880febce'], ['style', '/nueva/carga.css?v=880febce']].forEach(function (x) {
+      var l = document.createElement('link'); l.rel = 'preload'; l.as = x[0]; l.href = x[1]; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
+    });
+    return;
+  }
   try {
     var n = C.f[Math.floor(Math.random() * C.f.length)];
     var vid = n === 2 && C.bv ? C.bv[Math.floor(Math.random() * C.bv.length)] : null;
@@ -473,9 +563,19 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
     c.add('sin-pagina');
   };
   // si la app no llegó a montarse (un navegador viejo, o se rompió)
+  // 🚪 si la que no cargó es la página nueva, esta pestaña sigue en la de hoy: una recarga, una sola vez
+  function aLaDeHoy() {
+    try {
+      if (window.__lgCual !== 'nueva' || sessionStorage.getItem('lg:nueva-no')) return false;
+      sessionStorage.setItem('lg:nueva-no', '1');
+    } catch (e) { return false; }
+    location.reload();
+    return true;
+  }
   function planB() {
     var el = document.getElementById('inicio-nuevo');
-    if (!el || !el.shadowRoot) window.__sinPagina('La página no terminó de cargar.');
+    if (el && el.shadowRoot) return;
+    if (!aLaDeHoy()) window.__sinPagina('La página no terminó de cargar.');
   }
   // ⚠️ LOS 8 SEGUNDOS CUENTAN DESDE QUE BAJÓ TODO (`load`), NO DESDE QUE SE ABRIÓ LA PÁGINA. Dlx, 15/10/2026: «a Juan
   // no le carga la página a veces, y a mí me pasa lo mismo». Medido con un celular modesto y 3G lento: la app termina
@@ -492,7 +592,7 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
     var t = e && e.target;
     if (!t || t.tagName !== 'SCRIPT') return;
     var s = t.src || '';
-    if (/\/inicio\/inicio\.js/.test(s)) planB();
+    if (/\/inicio\/inicio\.js|\/nueva\/nueva\.js/.test(s)) planB();
     else if (/\/(comun|cuenta|tienda|datos|nucleo)\.js(\?|$)/.test(s)) { window.__sinDatos = true; window.__sinPagina('La página no terminó de cargar.'); }
   }, true);
 })();
@@ -524,6 +624,18 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
   };
   // 🇬🇧 en la vista en inglés no hay pantalla de carga: sus consejos están en castellano y es la «intro» que no se quiere
   if (!el || !h.classList.contains('ini-nuevo') || h.classList.contains('lg-en')) { entro(); return; }
+  // 🤫 ni en las páginas quietas de la nueva: la página sale directo, y las demás se precargan cuando ya se ve
+  if (window.__lgQuieta) {
+    h.classList.add('lg-fuera');
+    entro();
+    setTimeout(function () { var cx = navigator.connection; if (!(cx && (cx.saveData || /2g/.test(cx.effectiveType || ''))) && window.__lgPrecargar) window.__lgPrecargar(); }, 6000);
+    return;
+  }
+  // 🎬 la nueva trae la suya (web/src/nueva/carga/carga.js). Si no llega, esta pantalla se va cuando la app tiene los datos
+  if (window.__lgCual === 'nueva') {
+    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=880febce"><script src="/nueva/carga.js?v=880febce"><\/script>');
+    return;
+  }
   try {
     h.classList.add('lg-carga-js');
     var C = window.__lgC || { p: [] }, src = window.__lgFondo || '';
@@ -746,7 +858,7 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
     ya = true;
     var s = document.createElement('script');
     s.type = 'module';
-    s.src = '/inicio/inicio.js';
+    s.src = window.__lgCual === 'nueva' ? '/nueva/nueva.js' : '/inicio/inicio.js';
     document.body.appendChild(s);
   };
   var rl = document.createElement('link').relList;
