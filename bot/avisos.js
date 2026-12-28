@@ -104,6 +104,8 @@ import * as AW from './anotarse.js';
 import * as TP from './tag_propio.js';
 // ⚙️ lo que cada quien elige de su cuenta (28/12/2026): bot/gustos.js
 import * as GU from './gustos.js';
+// 🛒 los temas, las historias pagadas y «avísame» (28/12/2026): bot/extras.js
+import * as EX from './extras.js';
 // 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
 import * as RD from './radio.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026). Apagado de fábrica. bot/redes_premio.js
@@ -11559,6 +11561,7 @@ export class Avisos {
       AW.tablas(this.sql);
       TP.tablas(this.sql);
       GU.tablas(this.sql);
+      EX.tablas(this.sql);
       RDP.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
@@ -13155,6 +13158,7 @@ export class Avisos {
         if (rr) return json(rr);
       }
       if (ruta.startsWith('/gustos-')) { const rg = await GU.rutaObjeto(this, ruta, d || {}, () => this.tablasQuien()); if (rg) return json(rg); }
+      if (ruta.startsWith('/extras-')) { const rx = await EX.rutaObjeto(this, ruta, d || {}); if (rx) return json(rx); }
       if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
       if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
       if (ruta === '/muro-voto') return json(MV.votar(this, d));
@@ -18474,7 +18478,7 @@ export class Avisos {
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await TP.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
-    try { GU.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { GU.olvidar(this, String(d.quien)); EX.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RDP.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20754,6 +20758,7 @@ export class Avisos {
       // ✒️ y sus tags
       ...TP.TABLAS_QUIEN,
       ...GU.TABLAS_QUIEN,
+      ...EX.TABLAS_QUIEN,
       // 🎁 y qué redes sigue y qué escalones ya cobró: en la cuenta nueva no los cobra otra vez
       ...RDP.TABLAS_QUIEN,
       // 🚀 y quién lanzó cada video a las redes

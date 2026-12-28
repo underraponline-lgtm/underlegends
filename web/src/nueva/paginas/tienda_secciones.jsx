@@ -2,9 +2,13 @@
 // ventana), lo que se va con su fecha, lo de Premium, lo demás que se paga con Puntos, la ropa de verdad y las preguntas.
 // ⚠️ La ropa de verdad no se paga con Puntos: la vende un servidor, con el precio que publicó. Premium, sin precio en dinero.
 import { useEffect, useRef, useState } from 'react';
-import { limpio } from '../../liga.js';
+import { limpio, siglaDe } from '../../liga.js';
+import { usarCss } from '../../css.js';
+import hv from '../hv.css?inline';
 import { ROPA_REAL } from '../../ropa.js';
-import { Cara, Foto } from '../piezas.jsx';
+import { Cara, Foto, Tarjeta } from '../piezas.jsx';
+import { abrirTemas, errExtra, extra, useExtras } from '../extras.js';
+import { quienMira } from '../../liga.js';
 import { DS, Fila, Tile, abreLuego, accion, base, cor, donde, edDe, horaEste, pre, tarj } from './tienda_piezas.jsx';
 import { promosMias, recompensas } from './tienda_hojas.jsx';
 import { W, fueraNav, hastaDia, menos, pl, precioCol, precioIt, pts, quedan, tiene } from './tienda_util.jsx';
@@ -114,13 +118,14 @@ export function ConPremium({ T, conTag }) {
 }
 
 /** «Y para esto también»: lo demás que se paga con Puntos. En el teléfono, también la ropa. Cada fila se apaga si hoy no existe */
-export function Tambien({ T, dc, abrir }) {
+export function Tambien({ T, dc, abrir, vhi, setVhi }) {
   const { S, liga, movil, ir } = T, D = liga.d.tienda, top = D ? recompensas(liga)[0] : null, ft = top ? liga.fila(top[0]) : null, g = (n) => <img src={liga.d.r2 + '/web/' + n + '.webp'} alt="" loading="lazy" />;
   const serv = Object.keys(S.cat.piezas).find((i) => S.cat.piezas[i].c === 'serv' && !tiene(S.cat.piezas[i], 'pronto'));
   const hoy = top ? ' Hoy ' + limpio(top[0]) + ' vale ' + pts(top[1]) + '.' : '', mias = promosMias(liga, dc).length;
   /* eslint-disable react/jsx-key */
   const O = [
     D && typeof W.ponerPrecio === 'function' ? [ft ? <Cara k={ft.k} n={top[0]} t={0} /> : <span className="gr ak">?</span>, 'Ponle precio a alguien', (movil ? 'El primero que le gane se los lleva.' : 'Pones puntos sobre un rapero. El primero que le gane en un evento se los lleva.') + hoy, 'Desde ' + pts(D.min), 'Elegir a quién', () => abrir('precio')] : null,
+    movil ? [g('ia-callejon'), 'Un tema para la página', 'Un lugar entero: fondo, colores y botones en todas las páginas. Se paga una vez.', '4.000', 'Elegir tema', () => abrirTemas()] : null,
     movil ? [g('h-tema'), 'Tu tema, otra semana', 'Compartirlo es gratis y dura siete días. Esto suma otros siete.', '2.500', 'Dejarlo otra semana', () => abrir('promo')] : [g('a3-crew'), 'Funda tu crew', 'Tu equipo, con su escudo, su lema y hasta 20 raperos.', '2.500', 'Fundarla', () => ir('crews')],
     movil ? [g('a3-crew'), 'Funda tu crew', 'Con su escudo, su lema y hasta 20 raperos.', '2.500', 'Fundarla', () => ir('crews')] : [g('h-tema'), 'Tu tema, una semana más', 'Lo que compartes sale gratis siete días. Esto lo deja otros siete.' + (mias ? ' Tienes ' + pl(mias, 'tema') + ' en la página.' : ''), '2.500', 'Dejarlo otra semana', () => abrir('promo')],
     serv ? [<span className="gr ak">AKA</span>, 'Cámbiate el AKA', movil ? 'En tu tarjeta, los rankings y las llaves. Tus puntos siguen.' : 'Tu nombre nuevo en la tarjeta, los rankings y las llaves. Tus puntos y tu historia siguen contigo.', pts(precioIt(S, serv)), 'Cambiármelo', () => abrir('aka', serv)] : null,
@@ -131,8 +136,39 @@ export function Tambien({ T, dc, abrir }) {
     <section className="td-ot" id="tdot" aria-labelledby="tdt1"><div className="an"><h2 className="gr" id="tdt1">Y para esto también</h2><ul id="tdol2">
       {O.map(([i, t, d, p, b, f]) => <li key={t}>{i}<div><h3 className="gr">{t}</h3><p>{d}</p></div><Mon liga={liga} n={p} /><Lk onClick={f}>{b}</Lk></li>)}
       {ropa.map(([sv, r, s]) => <li key={sv}><img className="lim" src={sv === 'FFA' ? liga.d.r2 + '/web/camiseta-ffa-limpia.webp' : r.foto} alt="" loading="lazy" /><div><h3 className="gr">La camiseta de {s}</h3><p>De verdad. La vende la gente de {s} y no se paga con puntos.</p></div><span className="td-mo"><b className="gr">{String(r.precio).replace(/\s*\$$/, ' dólares')}</b></span><a className="lk" href={r.link} target="_blank" rel="noopener">Comprarla</a></li>)}
-      {movil ? <li><img className="lim" src={liga.d.r2 + '/web/gorra-ul.webp'} alt="" loading="lazy" /><div><h3 className="gr">Gorra Under Legends</h3><p>Todavía no está a la venta.</p></div><span className="td-mo"><b className="gr">Pronto</b></span></li> : null}
+      {movil ? <li><img className="lim" src={liga.d.r2 + '/web/gorra-ul.webp'} alt="" loading="lazy" /><div><h3 className="gr">Gorra Under Legends</h3><p>Todavía no está a la venta.</p></div><span className="td-mo"><b className="gr">Pronto</b></span><Gorra dc={dc} /></li> : null}
+      {movil ? <li><Cara k={(dc && dc.clave) || ''} n={(dc && dc.n) || ''} t={68} className="hi7" /><div><h3 className="gr">Sal en las historias</h3><p>Tu cara de primero en el lobby de todos, 24 horas.</p></div><Mon liga={liga} n="4.000" /><button type="button" className="lk" aria-expanded={vhi} onClick={() => setVhi(!vhi)}>{vhi ? 'Cerrar' : 'Elegir qué muestra'}</button></li> : null}
     </ul></div></section>
+  );
+}
+
+/** «Avísame cuando salga»: queda en tu cuenta y te llega a la campana y al celular */
+function Gorra({ dc }) {
+  const E = useExtras(dc), si = !!(E && E.quiere.includes('gorra')), [m, setM] = useState('');
+  const toca = () => { if (!dc) { if (W.urlLogin) location.href = W.urlLogin('t'); return; } extra({ quiere: 'gorra', si: !si }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
+  return <button type="button" className="lk" aria-pressed={si} onClick={toca}>{m || (si ? 'Te avisamos' : 'Avísame cuando salga')}</button>;
+}
+const HS = { carta: ['Tu tarjeta', 'Mira mi tarjeta'], tema: ['Tu tema', 'Escucha mi tema'], rival: ['Busco rival', '¿Quién se anima?'] };
+/** «Sal en las historias»: tu círculo de primero en el Lobby de todos, 24 horas */
+export function SalHistorias({ T, dc, vhi }) {
+  usarCss('n-hv', hv);
+  const { liga, movil, ir } = T, E = useExtras(dc), [q, setQ] = useState('carta'), [seguro, setSeguro] = useState(false), [m, setM] = useState('');
+  const w = liga.d.r2 + '/web/', k = (dc && dc.clave) || '', yo = liga.yo || {}, n = limpio(yo.n || (dc && dc.n) || 'Tú'), carta = k && liga.cartaDe(k), f = E && E.saldo != null ? 4000 - E.saldo : null;
+  if (movil && !vhi) return null;
+  const otros = (liga.d.tabla || []).filter((x) => x.k !== k).slice(0, 2), svs = ['FRZ', 'DRA', 'SR'];
+  const sale = () => { if (!seguro) { setSeguro(true); return; } setSeguro(false); extra({ historia: q }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
+  return (
+    <section className="td-hi" aria-labelledby="tdt0"><div className="an td-hh" id="tdhi">
+      <div className="hv"><img className="hvf" src={w + 'h-' + q + '.webp'} alt="" loading="lazy" /><span className="hvb" aria-hidden="true"><i /></span><p className="hvn"><Cara k={k} n={n} t={38} /><b>{n}</b></p><p className="gr hvt">{HS[q][1]}</p>{q === 'carta' && carta ? <Tarjeta k={k} carta={carta} chica /> : null}</div>
+      <div className="hd"><ul className="hc" aria-hidden="true"><li className="hyo"><span><Cara k={k} n={n} t={64} /></span><b>{n}</b></li>
+        {otros.map((x) => <li key={x.k}><span><Cara k={x.k} n={x.n} t={64} /></span><b>{limpio(x.n)}</b></li>)}<li><span><img src="/ul.png" alt="" /></span><b>La Liga</b></li>
+        {svs.filter((s) => (liga.svs || {})[s]).map((s) => <li key={s}><span><img src={liga.logo(s)} alt="" /></span><b>{siglaDe(s)}</b></li>)}</ul>
+        <h2 className="gr" id="tdt0">Sal en las historias</h2><p>Un círculo con tu cara, de primero en el lobby de todos, durante 24 horas. Tú eliges qué muestra.</p>
+        <div className="hq" role="group" aria-label="Qué muestra tu historia">{Object.keys(HS).map((x) => <button type="button" key={x} aria-pressed={x === q} onClick={() => { setQ(x); setSeguro(false); }}>{HS[x][0]}</button>)}</div>
+        <div className="hp"><Mon liga={liga} n="4.000" />{!dc ? <Bt t="v" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('t'); }}>Entra para salir</Bt> : E && E.historia ? <b className="hok">Ya estás en las historias</b>
+          : f > 0 ? <Bt t="k2" onClick={() => ir('pase/misiones')}>Cómo juntar más</Bt> : <Bt t={seguro ? 'v' : ''} onClick={sale} disabled={!E}>{seguro ? 'Sí, quiero salir' : 'Quiero salir'}</Bt>}
+          <span role="status">{m || (!dc ? 'Al entrar arrancas con 5.000 puntos.' : E && E.historia ? 'Hasta ' + new Date(E.historia.hasta).toLocaleString('es', { weekday: 'long', hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\.$/, '') + '.' : f == null ? '' : f > 0 ? 'Te faltan ' + pts(f) + '.' : 'Te quedarían ' + pts(-f) + '.')}</span></div></div>
+    </div></section>
   );
 }
 
@@ -143,7 +179,7 @@ export function Ropa({ T }) {
   return (
     <section className="td-ro" id="tdro" aria-labelledby="tdr1"><div className="an td-rp">
       {L.map(([sv, r, s], i) => <div className="td-r1" key={sv}>{sv === 'FFA' ? <img src={liga.d.r2 + '/web/camiseta-ffa-limpia.webp'} alt={'La camiseta de ' + s} loading="lazy" /> : <Foto src={r.foto} alt={'La camiseta de ' + s} />}<div><h2 className="gr" id={i ? undefined : 'tdr1'}>La camiseta de {s}</h2><p>Una camiseta de verdad: cuesta <b>{String(r.precio).replace(/\s*\$$/, ' dólares')}</b> y la vende la gente de {s} en su servidor. No se paga con puntos.</p><a className="bt n" href={r.link} target="_blank" rel="noopener">Comprársela a {s}</a></div></div>)}
-      <div className="td-r2"><img src={liga.d.r2 + '/web/gorra-ul.webp'} alt="La gorra de Under Legends" loading="lazy" /><div><h3 className="gr">Gorra de Under Legends</h3><p>Todavía no está a la venta.</p></div></div></div></section>
+      <div className="td-r2"><img src={liga.d.r2 + '/web/gorra-ul.webp'} alt="La gorra de Under Legends" loading="lazy" /><div><h3 className="gr">Gorra de Under Legends</h3><p>Todavía no está a la venta.</p><Gorra dc={quienMira().dc} /></div></div></div></section>
   );
 }
 

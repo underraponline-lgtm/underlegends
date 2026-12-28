@@ -128,6 +128,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'tag_propio.js',
            # ⚙️ `gustos.js` desde el 28/12/2026 (lo que cada quien elige de su cuenta): worker.js y avisos.js
            'gustos.js',
+           # 🛒 `extras.js` desde el 28/12/2026 (temas, historias pagadas, «avísame»): worker.js y avisos.js
+           'extras.js',
            # 📻 `radio.js` desde el 27/12/2026 (la radio de la página): worker.js y avisos.js
            'radio.js',
            # 🎁 `redes_premio.js` desde el 27/12/2026 (los premios por seguir nuestras redes, por escalones): worker.js y avisos.js

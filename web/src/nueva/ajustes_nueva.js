@@ -3,6 +3,8 @@
 // Se guardan en `lg:ajx`; quien los usa se entera por el aviso `lg:ajx`. Sin nada guardado, la página es la de todos.
 import { useEffect, useState } from 'react';
 
+export { TEMAS } from './temas.js';
+
 const W = typeof window !== 'undefined' ? window : {};
 const LL = 'lg:ajx';
 let AX = null;
@@ -57,17 +59,6 @@ export function tono(h, k) {
   return tono(-1, k);
 }
 export const FONDOS = [['Liso', ''], ['Plaza', 'ia-plaza'], ['Callejón', 'ia-callejon'], ['Estudio', 'ia-estudio'], ['Metro', 'ia-metro'], ['Lluvia', 'ia-lluvia']];
-
-/** 🎨 El tema de cada servidor: principal, de apoyo, su escena en R2 y cómo se llama. El del servidor que representas es gratis */
-export const TEMAS = {
-  DRA: ['#5165f1', '#40cbe4', 'ev-DRA', 'El sótano'], FFA: ['#9648f2', '#fe8cc5', 'ev-FFA', 'La terraza'], SR: ['#cb4b00', '#efa810', 'ev-SNK', 'El anfiteatro'],
-  DDF: ['#7e55f0', '#41c8f6', 'ev-DDF', 'La grieta'], FRZ: ['#00827f', '#6ac9ce', 'ev-FRZ', 'La cueva de hielo'], URBF: ['#b95900', '#d6b610', 'ev-URB', 'El skatepark'],
-  ACAD: ['#9f6731', '#d9b255', 'ev-LCW', 'La biblioteca'], CH: ['#a0680a', '#e1b00a', 'ev-CYH', 'La esquina'], UFLUC: ['#cf2d9a', '#f2a359', 'ev-UFL', 'El castillo'],
-  LKR: ['#256bf7', '#2ccceb', 'ev-LKR', 'La selva'], FDS: ['#9751d7', '#db9de5', 'ev-FDS', 'Tras el telón'], WOF: ['#e22724', '#f79e75', 'ev-WOF', 'La sala del mundo'],
-  DDS: ['#d73366', '#e8a587', 'ev-DDS', 'El club'], FVS: ['#6f747b', '#bdb8a2', 'ev-FVS', 'El museo'], CEU: ['#0778c2', '#e4ad3c', 'ev-CEU', 'El faro'],
-  SGR: ['#5f7e05', '#9bcb00', 'ev-SGR', 'La cabina de oro'], DW: ['#018634', '#c9bb05', 'ev-DNW', 'La refinería'], CHZ: ['#5b7e1c', '#b8bc88', 'ev-CHZ', 'El tablero'],
-  FFS: ['#6960e8', '#3bcddc', 'ev-FFS', 'La cabina'], FMS: ['#077ab8', '#2ccceb', 'ev-FMS', 'La arena'], FRE: ['#976d01', '#d6b529', 'ev-FRE', 'El gran escenario'],
-};
 
 /** Las clases y las variables que lleva la raíz de la página */
 export const clasesAjx = (x) => ['ancha', 'liso', 'sub', 'grande'].filter((k) => x[k]).map((k) => ' ax-' + k).join('');

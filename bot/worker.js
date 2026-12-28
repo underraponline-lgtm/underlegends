@@ -101,6 +101,8 @@ import * as AW from './anotarse.js';
 import * as TP from './tag_propio.js';
 // ⚙️ lo que cada quien elige de su cuenta (28/12/2026): bot/gustos.js
 import * as GU from './gustos.js';
+// 🛒 los temas, las historias pagadas y «avísame» (28/12/2026): bot/extras.js
+import * as EX from './extras.js';
 // 📻 la radio de la página (27/12/2026): bot/radio.js
 import * as RD from './radio.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026): bot/redes_premio.js
@@ -5791,6 +5793,7 @@ const EL_WORKER = {
     // 🎯 «Busco batalla»: lo de quien mira y entrar/salir (con la sesión), y lo del ciclo (con la clave). bot/busco.js
     if (camino === '/radio' || camino.startsWith('/radio/')) return RD.ruta(req, env, esCiclo, sesionDe, { dueno: DUENO, base: R2 });
     if (camino === '/gustos' || camino.startsWith('/gustos/')) return GU.ruta(req, env, sesionDe, (q) => q.headers.get('x-lg-ses') || '');
+    if (camino === '/extras' || camino.startsWith('/extras/')) return EX.ruta(req, env, esCiclo, sesionDe);
     if (camino === '/tag-propio' || camino.startsWith('/tag-propio/')) return TP.ruta(req, env, esCiclo, sesionDe, { persona: ayudaAW(env).persona, base: R2 });
     if (camino === '/redes-premio' || camino === '/redes-premio/ciclo') return RDP.ruta(req, env, esCiclo, sesionDe);
     if (camino === '/anotarse' || camino.startsWith('/anotarse/')) return AW.ruta(req, env, esCiclo, sesionDe, ayudaAW(env));

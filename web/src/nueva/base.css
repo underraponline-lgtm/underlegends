@@ -378,7 +378,7 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 #h-yo .nv-tj{padding-inline:0}
 #h-yo .nv-tj img{rotate:-3deg}
 #h-avi .fi .nv-cara,#h-bus .fi .nv-cara,#h-bus .fi .nv-escudo{width:54px!important;height:54px!important}
-#h-bus .fi .nv-bandera{height:20px}
+#h-bus .fi .nv-bandera{width:auto;height:20px;border-radius:2px}
 @media(max-width:740px){.aba.aba{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr) repeat(2,minmax(0,1fr))}}
 
 /* ── la cabecera vigente (la de final_27): el dragón en blanco con el nombre en dos líneas, «Lobby» primero, la raya rosada

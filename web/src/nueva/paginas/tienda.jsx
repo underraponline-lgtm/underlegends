@@ -10,7 +10,7 @@
 // copió lo mínimo (tienda_util.jsx y tienda_hojas.jsx dicen qué). Los dibujos de las piezas sí son los de hoy
 // (`../../tienda_vista.js`), y el drop se abre con la animación de hoy (`../../drops.jsx`).
 // ⚠️ Comprar siempre pide confirmar y dice cuántos Puntos quedan; lo que ya es tuyo no se vende; Premium va sin precio.
-// ⚠️ Lo que no tiene ruta todavía no se dibuja: salir en las historias pagando, los temas de la página y el aviso de la gorra.
+// 🎨 Los temas de la página, salir en las historias y el aviso de la gorra: `../extras.js` (bot/extras.js).
 // 🧥 TU COMBINACIÓN: lo que te «dejas puesto» (una pieza por lugar). Arriba dice cuántas llevas, y al tocarlo se abre la
 // ventana que las compra juntas (`comprar-puesto`, como hoy).
 // 🎨 El CSS sale de la maqueta, regla por regla (tienda_maq.css, lo escribe un programa); lo nuestro, en tienda.css.
@@ -27,7 +27,7 @@ import { sonar } from '../../sonidos.js';
 import { Cara, Vacio } from '../piezas.jsx';
 import { RedesPremio, useRedesPremio } from '../redes_premio.jsx';
 import { Catalogo, LC, LU, Llevan, Yo, cor, listaDe, mia1, pre, subDe } from './tienda_piezas.jsx';
-import { Colecciones, ConPremium, Preguntas, Ropa, SeVan, Tambien } from './tienda_secciones.jsx';
+import { Colecciones, ConPremium, Preguntas, Ropa, SalHistorias, SeVan, Tambien } from './tienda_secciones.jsx';
 import { HojaAka, HojaCombo, HojaDeshacer, HojaPrecio, HojaPromo, HojaRegalar } from './tienda_hojas.jsx';
 import { W, accionTienda, compraDe, entrar, errorTienda, esGratis, hastaDia, medianocheEste, precioCol, pts, reloj, seCombina, seVende, sorpresas, useArte, useFotosVivas, useSegundo, useTienda } from './tienda_util.jsx';
 import { Bt, Lk, VFoto, Vis, armarReal, useMovil, useTiendaViva } from './tienda_vis.jsx';
@@ -86,6 +86,7 @@ export default function Tienda({ liga, ruta, ir }) {
   useFotosVivas(raiz);
   useTiendaViva(raiz, movil);
   const [sel0, setSel] = useState('');
+  const [vhi, setVhi] = useState(false);
   const [hoja, setHoja] = useState(null);   // { tipo: 'combo' | 'regalar' | 'deshacer' | 'precio' | 'promo' | 'aka', … }
   const [va, setVa] = useState('');
   const [mal, setMal] = useState(null);     // [de qué, qué pasó]
@@ -280,7 +281,8 @@ export default function Tienda({ liga, ruta, ir }) {
       <Colecciones T={T} />
       <SeVan T={T} />
       <ConPremium T={T} conTag={conTag} />
-      <Tambien T={T} dc={dc} abrir={(tipo, id) => { if (!dc && tipo !== 'precio') { entrar(); return; } setHoja({ tipo, id }); }} />
+      <SalHistorias T={T} dc={dc} vhi={vhi} />
+      <Tambien T={T} dc={dc} vhi={vhi} setVhi={setVhi} abrir={(tipo, id) => { if (!dc && tipo !== 'precio') { entrar(); return; } setHoja({ tipo, id }); }} />
       <Ropa T={T} />
       <Preguntas T={T} lista={FAQ} n={preg} setN={setPreg} />
       {baja ? <Yo T={T} k="b" /> : null}

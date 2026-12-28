@@ -1479,6 +1479,22 @@ export default {
       return new Response(r.body, { status: r.status, headers: sale });
     }
 
+    // 🛒 LOS TEMAS, LAS HISTORIAS PAGADAS Y «AVÍSAME» (28/12/2026, bot/extras.js): quién salió es público y va por el borde
+    if (url.pathname === '/api/extras/historias') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/extras/historias', { headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60' }, false);
+    }
+    if (url.pathname === '/api/extras') {
+      const post = req.method === 'POST';
+      if (!post && req.method !== 'GET') return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await alBot(ORIGEN + '/extras', { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 500) : undefined });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
+
     // ✒️ UN TAG PARA CADA QUIEN (27/12/2026, bot/tag_propio.js): los puestos son públicos y van por el borde; lo tuyo, con la
     // sesión y nunca por ahí. Apagado hasta la página nueva: contesta `on: 0`
     if (url.pathname === '/api/tag-propio/todos') {

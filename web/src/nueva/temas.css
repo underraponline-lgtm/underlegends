@@ -1,0 +1,50 @@
+/* 🎨 Los temas de la página, regla por regla del artifact (`.tm-*`). `.nv.tm` es la página entera con un tema puesto */
+.nv.tm .cab{background:linear-gradient(90deg,#030304 26%,rgba(3,3,4,.72) 60%,#030304),var(--tx) #030304;border-bottom:4px solid var(--m)}
+.nv.tm .bt:before{clip-path:var(--fb,polygon(0 0,1.6% 11%,0 22%,2% 35%,.3% 48%,1.8% 61%,0 74%,1.7% 87%,.2% 100%,99.8% 100%,98.2% 88%,100% 76%,98.4% 63%,99.7% 50%,98% 37%,100% 25%,98.5% 12%,100% 0))}
+.nv.tm footer{position:relative;border-top:4px solid var(--m);background:linear-gradient(#030304,rgba(3,3,4,.35) 30%,rgba(3,3,4,.9) 70%,#030304),var(--esc) center 45%/cover #030304;padding-top:26px}
+.tm-pie{width:min(1360px,calc(100% - 36px));margin:0 auto 70px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;color:#fff}
+.tm-pie b{font-size:52px;line-height:1}.tm-pie span{font-size:17px;font-weight:700}
+.tm-ba{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 18px;padding:7px 16px;background:var(--m);color:#fff;font-size:17px}
+.cab .tm-ba button{min-height:44px;padding:0 16px;background:#030304;color:#fff;border:0;font:800 16px Archivo,sans-serif;cursor:pointer}
+.cab .tm-ba button+button{background:none;text-decoration:underline;text-underline-offset:4px}
+.tm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.tm-c{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;padding:0 0 10px;background:#1c1c22;border:0;border-bottom:6px solid var(--m);border-radius:0;color:#fff;text-align:left;cursor:pointer;min-height:0;font:inherit}
+.tm-c .tm-im{display:block;position:relative;aspect-ratio:16/10;background:linear-gradient(transparent 45%,rgba(3,3,4,.6)),var(--f) 70% center/cover}
+.tm-c .tm-im:after{content:"";position:absolute;right:10px;bottom:10px;width:46px;height:16px;background:linear-gradient(90deg,var(--m) 50%,var(--v) 50%)}
+.tm-c .tm-im img{position:absolute;left:8px;bottom:8px;width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:none;border:0}
+.tm-c .tm-im .ul{border-radius:0;object-fit:contain}
+.tm-c b{display:block;padding:9px 12px 0;font-weight:900;font-size:17px;line-height:1.2}
+.tm-c small{display:block;padding:3px 12px 0;font-size:16px;font-weight:700;color:#ffd84d}
+.tm-c small.si{color:#d5d5d0}
+.tm-c[aria-pressed=true]{outline:4px solid #fff;outline-offset:-4px}
+.tm-el{justify-content:center;border:3px dashed #6a6a75;min-height:150px}
+.tm-c:hover b,.tm-a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.tm-mu{position:relative;padding:0 22px 22px;background:linear-gradient(rgba(3,3,4,.12),rgba(3,3,4,.72)),var(--f) center/cover;color:#fff;margin:14px 0}
+.tm-ca{display:flex;align-items:center;gap:10px;margin:0 -22px 74px;padding:8px 14px;border-bottom:4px solid var(--m);background:linear-gradient(90deg,#030304 40%,rgba(3,3,4,.55)),var(--tx2) #030304;position:relative}
+.tm-ca>img{width:36px;height:36px;object-fit:contain}
+.tm-mu strong{display:block;font-size:clamp(44px,8vw,72px);line-height:.95}
+.tm-mu p{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 0}
+.tm-mu p span{display:grid;place-items:center;min-height:52px;padding:0 26px;font-weight:900;font-stretch:62%;font-size:26px;text-transform:uppercase;clip-path:var(--fb);background:var(--m);color:#fff}
+.tm-mu p .dos{background:var(--v);color:#04110e}
+.tm-v h3{margin:22px 0 10px;font-weight:900;font-size:22px}
+.tm-v .ft-to{display:flex;align-items:baseline;gap:10px}.tm-v .ft-to b{font-weight:900;font-stretch:62%;font-size:46px;line-height:1}
+.tm-v .tm-bo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:18px;max-width:none}
+#ftyo{margin:14px 0 2px}#ftyo .tm-h{font-size:31px;line-height:1;margin:16px 0 8px;padding:0}
+#h-yo .tm-a{display:flex;align-items:flex-end;justify-content:space-between;width:100%;min-height:112px;padding:12px 14px;border:0;border-bottom:6px solid var(--m);background:linear-gradient(rgba(3,3,4,.05),rgba(3,3,4,.82)),var(--f) center/cover;color:#fff;text-align:left;cursor:pointer}
+.tm-a b{display:block;font-size:34px;line-height:1}.tm-a small{font-size:16px;color:#fff;font-weight:700}
+.tm-a i{font:800 16px/40px Archivo,sans-serif;padding:0 14px;background:#fff;color:#0b0b0c}
+.tm-m{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+#h-yo .tm-m button{width:48px;height:48px;padding:4px;background:none;border:0;cursor:pointer}
+.tm-m button>*{display:block;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.tm-m [aria-pressed=true]>*{box-shadow:0 0 0 3px #0d0d11,0 0 0 6px #fff}
+.tm-m span:not(:empty){flex:1;min-width:200px;font-size:16px;color:#d5d5d0}
+@media(max-width:740px){
+.tm-ba{flex-wrap:nowrap;gap:8px;padding:6px 14px;font-size:16px;line-height:1.15}.tm-ba>span{flex:1}.tm-ba>span b{display:block}.cab .tm-ba button{padding:0 11px}
+.tm-g{grid-template-columns:1fr 1fr;gap:9px}.tm-c b{font-size:16px;padding-inline:9px}.tm-c small{padding-inline:9px}
+.tm-pie{margin-bottom:46px}.tm-pie b{font-size:42px}.tm-ca{margin-bottom:46px}
+}
+/* la ventana de los temas no lleva dibujo al lado: cada muestra ya es el dibujo */
+.fdw.tm-v[open]{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.fdw.tm-v>.fd-v{display:none}
+.fdw.tm-v{width:min(880px,calc(100vw - 48px))}
+@media(max-width:740px){.fdw.tm-v{width:100%}.fdw.tm-v>.fd-c{padding-top:26px}}

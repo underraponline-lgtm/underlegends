@@ -7,6 +7,8 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { limpio, siglaDe, utc } from '../liga.js';
 import { siluetaDe } from '../sin_foto.js';
+import { temaPuesto } from './extras.js';
+import { TEMAS } from './temas.js';
 
 /** La `Liga` de esta visita (`web/src/liga.js`). Dentro de una página nunca es `null` */
 export const LigaCtx = createContext(null);
@@ -30,6 +32,9 @@ export const ESCENAS = {
 /** La dirección de una imagen de `ESCENAS`, o `''` sin Liga */
 export function escena(liga, k) {
   const r2 = liga && liga.d && liga.d.r2;
+  // 🎨 con un tema puesto, la escena de la página es la suya (temas.js)
+  const te = k === 'escena' && r2 ? temaPuesto() : '';
+  if (te) return r2 + '/web/' + TEMAS[te][2] + '.webp';
   return r2 && ESCENAS[k] ? r2 + '/' + ESCENAS[k] : '';
 }
 /** Las de `ESCENAS` como variables CSS (`--i-papel`…), para ponerlas en la raíz: el CSS las pide con `var()` */

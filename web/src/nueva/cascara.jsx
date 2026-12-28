@@ -14,6 +14,7 @@ import { Abajo, useBarra } from './barra.jsx';
 import { esQuieta } from './rutas.js';
 import { quiereCamino } from './una_dia.js';
 import { burbuja } from './ulaya_burbuja.js';
+import VentanaTemas, { BarraTema, PieTema, TuTema } from './temas_piezas.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const Equipo = lazy(() => import('./equipo.jsx'));
@@ -142,6 +143,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
           {G[2].map(([a, r, x]) => <li key={a}><button type="button" onClick={() => va(r)}><b className="gr">{a}</b>{x}</button></li>)}
         </ul></div></div>
       ) : null}
+      <BarraTema liga={liga} />
     </header>
   );
 }
@@ -244,6 +246,7 @@ function Yo({ liga, dc, ir, cerrar }) {
           <Boton chico onClick={() => va('cuenta/verificar')}>Verificar mi cuenta</Boton>
         </>
       )}
+      <TuTema liga={liga} dc={dc} cerrar={cerrar} />
       <ul className="gru">
         {verificado ? <li><button type="button" onClick={() => va('inventario')}><b className="gr">Inventario</b><span>Tus tarjetas, marcos y efectos</span></button></li> : null}
         <li><button type="button" onClick={() => va('pase')}><b className="gr">Pase Rapero</b><span>Niveles con premio</span></button></li>
@@ -274,7 +277,7 @@ function Pie({ liga, ir, onRedes }) {
     if (t) temporada = 'Temporada ' + liga.temp.replace(/^T/, '') + ', termina ' + (t === 'hoy' || t === 'ayer' ? t : 'el ' + t);
   }
   return (
-    <footer><div className="an">
+    <footer><PieTema liga={liga} /><div className="an">
       {redes.length ? (
         <nav className="red" aria-label="Nuestras redes">
           {redes.map(([r, u]) => (
@@ -388,6 +391,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <Hoja abierta={hoja === 'yo'} alCerrar={cerrar} etiqueta="Tu cuenta" lado="der" fondo={muro && !dc ? muro : 'negro'}>{hoja === 'yo' ? <Yo liga={liga} dc={dc} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <RedesPremio abierta={hoja === 'red'} alCerrar={cerrar} ir={ir} />
+      <VentanaTemas liga={liga} dc={dc} ir={ir} />
       <Hoja abierta={hoja === 'bus'} alCerrar={cerrar} etiqueta="Buscar" lado="arr">{hoja === 'bus' ? <Suspense fallback={null}><Buscar liga={liga} ir={ir} cerrar={cerrar} menu={MENU} /></Suspense> : null}</Hoja>
     </>
   );

@@ -18,8 +18,10 @@ import { FRASE_MAX, errorPerfilTx, guardarPerfilMio, usePerfilExtra } from '../.
 import { useCampana, usePerfiles } from '../../piezas.jsx';
 import { usePase } from '../../pase.js';
 import { Bandera, Cara, Escudo, Foto, escena } from '../piezas.jsx';
-import { FONDOS, TEMAS, ponAjx, tono, useAjx } from '../ajustes_nueva.js';
+import { FONDOS, ponAjx, tono, useAjx } from '../ajustes_nueva.js';
 import { Ventana } from '../ventana.jsx';
+import { abrirTemas, temaPuesto, useExtras } from '../extras.js';
+import { Muestra, mios, nomTema } from '../temas_piezas.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
 import { armarCal, hacerEstado, tituloDe } from './eventos_util.jsx';
 import { gpsGuardado, guardarGps, hoyET, sin } from './plazas_util.jsx';
@@ -203,31 +205,27 @@ function Tonos({ t, k, L, v, pon }) {
     </fieldset>
   );
 }
-function Personaliza({ liga, prem, sv, ir }) {
+function Personaliza({ liga, prem, sv, ir, dc }) {
   const X = useAjx();
   // sin Premium se prueba en el ejemplo: no se guarda ni cambia la página
   const [pru, setPru] = useState({});
   const E = prem ? X : Object.assign({}, X, pru);
   const m = E.m == null ? -1 : E.m, v = E.v == null ? -1 : E.v, f = E.f || 0;
   const pon = (c) => { if (prem) ponAjx(c); else setPru((p) => Object.assign({}, p, c)); };
-  const T = TEMAS[sv], nSv = sv ? limpio(((liga.svs || {})[sv] || {}).nombre || sv) : '';
-  const deSv = !!T && X.tsv === sv;
+  const Ex = useExtras(dc);
   const esc = (n) => liga.d.r2 + '/web/' + n + '.webp';
-  const temas = [['', 'La Liga', !deSv && X.m == null && X.v == null, 'Gratis'], ...(T ? [[sv, nSv, deSv, 'Tu servidor, gratis']] : [])];
   const p = liga.yo || {}, P = (usePerfiles() || {}).p, D = P && P[p.k], du = (D && D.du) || [], gan = du.filter((x) => x[2]).length;
   const cal = armarCal(liga), est = hacerEstado(liga), px = cal.filter((c) => est(c) === 'vivo' || est(c) === 'prox').sort((a, b) => utc(est.cuando(a)) - utc(est.cuando(b)))[0];
   return (
     <><p>Sólo cambia para ti. Lo que ven los demás se elige en Tus fondos y en tu Inventario.</p><div className="mia"><div className="mia-o">
-      <fieldset className="zra2 mia-te"><legend>Tu tema</legend><p className="mia-t0">La Liga y el del servidor que representas son gratis.</p>
-        <div className="mia-g"><div className="tm-g">{temas.map(([id, n, on, d]) => (
-          <button type="button" key={id || 'liga'} className="tm-c" aria-pressed={on} style={{ '--m': id ? T[0] : '#e41373', '--v': id ? T[1] : '#29b298', '--f': 'url("' + (id ? esc(T[2]) : escena(liga, 'escena')) + '")' }} onClick={() => { setPru({}); ponAjx(id ? { m: T[0], v: T[1], f: undefined, tsv: id } : { m: undefined, v: undefined, f: undefined, tsv: undefined }); }}>
-            <span className="tm-im">{id ? <Escudo sv={id} t={44} /> : <img className="ul" src="/ul-blanco.png" alt="" />}</span><b>{n}</b><small className="si">{on ? 'Puesto' : d}</small></button>))}</div></div></fieldset>
+      <fieldset className="zra2 mia-te"><legend>Tu tema</legend><p className="mia-t0">La Liga y el del servidor que representas son gratis. Los demás, 4.000 Puntos de Tienda una vez.</p>
+        <div className="mia-g"><div className="tm-g">{mios(liga, Ex).map((id) => <Muestra key={id || 'liga'} liga={liga} id={id} E={Ex} />)}</div></div><button type="button" className="bt k n" onClick={() => abrirTemas()}>Ver los 27 temas</button></fieldset>
       <h4 className="mia-h pr"><img src={esc('k-insignia-premium')} alt="" />Con Premium</h4>
       <Tonos t="Color principal" k="m" L={TONOS_M} v={m} pon={(h) => pon({ m: h < 0 ? undefined : h, tsv: undefined })} />
       <Tonos t="Color de apoyo" k="v" L={TONOS_V} v={v} pon={(h) => pon({ v: h < 0 ? undefined : h, tsv: undefined })} />
       <fieldset className="zra2 mia-f"><legend>Fondo de la página</legend>{FONDOS.map(([n, i], j) => <label key={n}><input type="radio" name="miaf" checked={f === j} onChange={() => pon({ f: j || undefined })} /><span style={i ? { backgroundImage: 'linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.8)),url("' + esc(i) + '")' } : undefined}>{n}</span></label>)}</fieldset></div>
       <div className="mia-q"><h4>Así la ves tú</h4>
-        <div className="mia-p" style={{ '--pm': tono(m, 'm'), '--pv': tono(v, 'v'), '--pt': '#f6f6f6', '--pk': '#17171c', '--pf': FONDOS[f][1] ? 'linear-gradient(rgba(5,5,8,.72),rgba(5,5,8,.86)),url("' + esc(FONDOS[f][1]) + '") center/cover' : deSv ? 'linear-gradient(rgba(5,5,8,.5),rgba(5,5,8,.86)),url("' + esc(T[2]) + '") center/cover' : 'linear-gradient(rgba(5,5,8,.5),rgba(5,5,8,.86)),url("' + escena(liga, 'escena') + '") center/cover' }}>
+        <div className="mia-p" style={{ '--pm': tono(m, 'm'), '--pv': tono(v, 'v'), '--pt': '#f6f6f6', '--pk': '#17171c', '--pf': FONDOS[f][1] ? 'linear-gradient(rgba(5,5,8,.72),rgba(5,5,8,.86)),url("' + esc(FONDOS[f][1]) + '") center/cover' : 'linear-gradient(rgba(5,5,8,.5),rgba(5,5,8,.86)),url("' + escena(liga, 'escena') + '") center/cover' }}>
           <div className="mia-c"><img src="/ul-blanco.png" alt="" /><b>Under Legends</b><i /><i /><u /></div>
           <div className="mia-l"><small>{px ? mayus(liga.dia(est.cuando(px))) : 'Hoy'}</small><strong className="gr">{px ? tituloDe(liga, px, true) : 'Tu próximo evento'}</strong><p><span className="mia-1">Unirme</span><span className="mia-2">Ver la llave</span></p></div>
           <div className="mia-t"><div><b className="gr">{p.pos || '1'}</b>Tu puesto</div><div><b className="gr">{du.length ? Math.round((100 * gan) / du.length) : 50}%</b>Duelos ganados</div><div className="mia-x"><b className="gr">3</b>Premios</div></div></div>
@@ -384,7 +382,7 @@ export default function Ajustes({ liga, dc, abre, ir }) {
   const avisos = camp ? !!camp.activa : !!leer('campana:activada', false);
   const nAx = ['alto', 'dalt', 'calma'].filter((x) => aj[x]).length + ['ancha', 'liso', 'sub', 'grande', 'sinflo', 'callado', 'cc'].filter((x) => X[x]).length;
   const acc = nAx ? (nAx === 1 ? '1 prendido' : nAx + ' prendidos') : aj.letra ? 'Letra ' + LETRAS[aj.letra][1].toLowerCase() : 'Normal';
-  const tema = X.tsv ? siglaDe(X.tsv) : X.m != null || X.v != null || X.f ? 'La tuya' : 'La Liga';
+  const tema = temaPuesto() ? nomTema(liga, temaPuesto()) : X.m != null || X.v != null || X.f ? 'La tuya' : 'La Liga';
   const abrir = setVen;
   const gu = useGustos(dc), an = useAnotado(dc), gG = gu[0] && gu[0].g, nAv = cuantos(gu[0], avisos, an[0]), nSes = ((gu[0] && gu[0].ses) || []).length, nBl = ((gu[0] && gu[0].bloq) || []).length;
   const fondos = useFondos(), fPer = { auto: 'El de la Liga', bandera: 'Tu bandera', servidor: 'Tu servidor', crew: 'Tu crew', mia: 'Tu imagen' }[eleccion(fondos && fondos[k], 'perfil')] || 'El de la Liga';
@@ -406,7 +404,7 @@ export default function Ajustes({ liga, dc, abre, ir }) {
         dc ? ['bloqueados', 'Bloqueados', 'bloquear acoso molestan molesta insulta hater quitar', nBl ? String(nBl) : 'Nadie', () => <Bloqueados liga={liga} G={gu[0]} pon={gu[1]} Ca={Ca} Ir={Ir} />] : null,
       ]],
     ['La página', <b key="a" className="gr" aria-hidden="true">Aa</b>, tema + ', ' + minus(acc).replace(/^normal$/, 'letra normal') + ', avisos ' + (avisos ? 'prendidos' : 'apagados'), [
-      ['pagina', 'Personaliza tu página', 'tema oscuro claro color fondo apariencia', tema, () => <Personaliza liga={liga} prem={prem} sv={sv} ir={ir} />],
+      ['pagina', 'Personaliza tu página', 'tema oscuro claro color fondo apariencia', tema, () => <Personaliza dc={dc} liga={liga} prem={prem} sv={sv} ir={ir} />],
       ['lobby', 'Tu Lobby', 'inicio orden secciones esconder portada', X.pri === 'ev' ? 'Eventos de hoy' : X.pri === 'ah' ? 'Quién rapea ahora' : 'Tu tarjeta', () => <TuLobby />],
       ['avisos', 'Avisos', 'notificaciones eventos buzón recordatorio campana hilo resultados retar racha drops no molestar', gG ? nAv + ' de 7' : avisos ? 'Prendidos' : 'Apagados', () => <Avisos camp={camp} svs={leer('campana:svs', []) || []} dc={dc} gu={gu} an={an} />],
       ['accesibilidad', 'Accesibilidad', 'letra grande contraste colores daltónico daltonismo animaciones movimiento leer ver', acc, () => <Accesibilidad />],
