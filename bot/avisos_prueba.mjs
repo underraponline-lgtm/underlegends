@@ -4481,7 +4481,7 @@ const ok = (cond, que, det) => {
     ok(!o.yaHecho('prueba:h1') && !o.hechosMem.has('prueba:h1'), 'lo que se deshace deja de estar hecho, también en lo recordado');
     const enApp = /const SECC = new Set\(\[([^\]]+)\]/.exec(readFileSync(join(aqui, '..', 'web', 'src', 'App.jsx'), 'utf8'));
     const deApp = enApp ? enApp[1].match(/'([a-z-]+)'/g).map((x) => x.slice(1, -1)).sort() : [];
-    ok(JSON.stringify(deApp) === JSON.stringify([...A.SECC_EV].sort()), 'la lista de App.jsx es SECC_EV', deApp.join(','));
+    ok(JSON.stringify(deApp) === JSON.stringify([...A.SECC_EV].filter((x) => !A.SECC_NUEVAS.includes(x)).sort()) && A.SECC_NUEVAS.every((x) => A.SECC_EV.has(x)), 'la lista de App.jsx es SECC_EV, sin las de la versión aparte', deApp.join(','));
     // 🔴 y la PUERTA (`rutaAvisos()`), que es por donde llega de verdad: la página de un servidor (`sv-FFA`) pasa y la
     // decide el objeto. Del 19/10 al 02/11/2026 la puerta la frenaba con la lista cerrada y el objeto nunca la vio
     const alObjeto = [];

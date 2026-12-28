@@ -352,6 +352,14 @@ def ayudas_de(X, desde, hasta):
     return ayudas(X['F'].llaves, X['F'], X['gente'], desde, hasta, GE, X['autores'], X['pubs'], X['svs'])
 
 
+def tarjetas(ays, C, **op):
+    """🪪 Lo de la tarjeta de staff (27/12/2026): `[[cuenta, cargos, eventos, primera ayuda, última]]` de TODA la temporada, no de
+    los 28 días del sueldo. Pura."""
+    por, _sin = contar(ays, C, **op)
+    return sorted([q, [r for r in ROLES if r in x['roles']], len(x['evs']), min(x['evs'].values()).isoformat(), max(x['evs'].values()).isoformat()]
+                  for q, x in por.items())[:MAX_GENTE]
+
+
 def ciclo(lunes=None, aj=None, filas=False, con_pub=True):
     """El paquete de este lunes con los datos de verdad: `{activo, puntos, dias, lunes, gente, sin, huecos}`. Sin red.
     `filas`: en vez del paquete, lo de `auditar()`. `con_pub=False`: como era sin quien publicó la llave (para comparar)."""
@@ -367,7 +375,9 @@ def ciclo(lunes=None, aj=None, filas=False, con_pub=True):
     if filas:
         return au
     aj.pop('desde')
-    return dict(aj, huecos=huecos(au), **armar(lunes, aj['dias'], ays, C, **op))
+    from comun import temporada as T
+    todas = ayudas_de(X, dt.date.fromisoformat(T.FECHAS[T.ACTUAL][0]), hasta)
+    return dict(aj, huecos=huecos(au), tarjetas=tarjetas(todas, C, **op), **armar(lunes, aj['dias'], ays, C, **op))
 
 
 def _self_check():
@@ -403,6 +413,8 @@ def _self_check():
     r2 = {x['q']: x for x in armar(L, 28, ays + [a('7', D(2026, 12, 29), 'Ana'), a('7', D(2026, 12, 29), 'Lucky'), a('7', D(2026, 12, 29), 'Zoe', did='888888')], C)['gente']}
     ok(r2['222222']['pierde'] == 0 and r2['222222']['cobra'] == 1 and r2['888888']['cobra'] == 0 and r2['888888']['pierde'] == 0,
        'si ayuda esa semana ya no lo pierde; quien ayuda por primera vez el martes cobra el lunes que viene', r2)
+    ok(tarjetas(ays, C, observado=lambda q: q == '123456', dueno='654321')[0] == ['111111', ['org', 'host', 'dj'], 2, '2026-12-20', '2026-12-27'],
+       'la tarjeta de staff: sus cargos, sus eventos y desde cuándo', tarjetas(ays, C))
     ok([x['n'] for x in r['sin']] == ['Sinc'], 'sin identificar: Sinc; «a confirmar» no es nadie', r['sin'])
     ok(lunes_de(D(2026, 12, 28)) == L and lunes_de(D(2027, 1, 3)) == L and lunes_de(D(2027, 1, 4)) == D(2027, 1, 4), 'el lunes de cada día')
     ok(con_campeon({'tabla': [['Ana', 'Campeón', 0]]}) and not con_campeon({'tabla': [['Ana', 'Semifinal', 0]]}), 'sólo la llave con campeón')

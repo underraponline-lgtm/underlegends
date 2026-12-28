@@ -1092,15 +1092,41 @@
   },
   "1586701716320165898": {
    "t": "2026-12-27T11:06",
-   "como": "pedido",
-   "run": 52104448369,
-   "res": "mal",
-   "listos": 0,
-   "causa": "frenados",
-   "espera": "bbe3504ebfd2a00fd162c0fd24ae531d2ef074c5",
-   "falla": "el único short, frenado por los revisores (0 por la letra, 1 por el video): vuelve a probar sola cuando cambie el código",
+   "como": "reintento",
+   "run": 52199835457,
+   "falla": "✅ en la segunda vuelta salió: 0 shorts",
+   "dia": "2026-12-27",
    "avisado": true,
-   "dia": "2026-12-27"
+   "causa": "frenados",
+   "run1": 52104448369,
+   "res": "bien",
+   "listos": 0
+  },
+  "1586895420313833634": {
+   "t": "2026-12-27T23:55",
+   "como": "pedido",
+   "run": 52194461813,
+   "res": "bien",
+   "listos": 1
+  },
+  "1586909015445602497": {
+   "t": "2026-12-28T00:49",
+   "como": "pedido",
+   "run": 52205350025,
+   "res": "bien",
+   "listos": 0
+  },
+  "1586917854412800110": {
+   "t": "2026-12-28T01:25",
+   "como": "pedido",
+   "run": 52209061309,
+   "res": "bien",
+   "listos": 0
+  },
+  "1586937327689801829": {
+   "t": "2026-12-28T02:42",
+   "como": "pedido",
+   "run": 52216437925
   }
  },
  "partes": {
@@ -1134,7 +1160,7 @@
   }
  },
  "motor": {
-  "run": 52104448369,
-  "sha": "bbe3504ebfd2a00fd162c0fd24ae531d2ef074c5"
+  "run": 52209061309,
+  "sha": "9f68bb62e292d0bb2cb2ba6e65c69e10cd643498"
  }
 }

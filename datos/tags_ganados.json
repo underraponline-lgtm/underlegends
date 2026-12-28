@@ -4253,6 +4253,11 @@
  },
  "cj": {
   "pais": {
+   "EMBAJADOR": [
+    "EMBAJADOR",
+    "t1",
+    1798420043492
+   ],
    "PRIMER CAMPEÓN": [
     "PRIMER CAMPEÓN",
     "t1",
@@ -4282,6 +4287,11 @@
     "t1",
     1797293891558
    ],
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1798420043492
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x6",
     "t1",
@@ -4291,6 +4301,11 @@
     "📈 EN ASCENSO",
     "t1",
     1793029252929
+   ],
+   "🔟 DOBLE DÍGITO": [
+    "🔟 DOBLE DÍGITO",
+    "t1",
+    1798420043492
    ],
    "🗺️ CONQUISTADOR": [
     "🗺️ CONQUISTADOR",
@@ -9275,6 +9290,11 @@
     "🏆 CAMPEÓN",
     "t1",
     1798399969879
+   ],
+   "📆 HABITUÉ": [
+    "📆 HABITUÉ",
+    "t1",
+    1798413644330
    ]
   },
   "temporada": {
@@ -11196,6 +11216,11 @@
     "t1",
     1794803808212
    ],
+   "🎯 CAZARRECOMPENSAS": [
+    "🎯 CAZARRECOMPENSAS",
+    "t1",
+    1798412720264
+   ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
     "t1",
@@ -12722,6 +12747,11 @@
  },
  "lso": {
   "temporada": {
+   "🌍 TROTAMUNDOS": [
+    "🌍 TROTAMUNDOS",
+    "t1",
+    1798413644330
+   ],
    "🧳 VIAJERO": [
     "🧳 VIAJERO",
     "t1",
@@ -13126,7 +13156,7 @@
     1793029252929
    ],
    "👑 CAMPEÓN x%d": [
-    "👑 CAMPEÓN x3",
+    "👑 CAMPEÓN x4",
     "t1",
     1794456441384
    ],
@@ -19524,6 +19554,11 @@
     "t1",
     1792953978519
    ],
+   "💯 CENTENARIO": [
+    "💯 CENTENARIO",
+    "t1",
+    1798412720264
+   ],
    "📅 INFALTABLE": [
     "📅 INFALTABLE",
     "t1",
@@ -22386,6 +22421,20 @@
     "🧳 VIAJERO",
     "t1",
     1792953978519
+   ]
+  }
+ },
+ "solar": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798413644330
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798413644330
    ]
   }
  },

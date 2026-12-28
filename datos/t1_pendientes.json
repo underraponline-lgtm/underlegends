@@ -2387,9 +2387,9 @@
   ["", "Nombre desconocido", "evento #841", "🇨🇱)", "", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
   ["", "Nombre desconocido", "evento #842", "Tamin🇦🇷", "tainming, Tam, Damian", "Resuelto", "Es alguien nuevo: alta con su cuenta 1580330994148577505 — nuevo: entró a la Lista con la cuenta con que se anotó (1580330994148577505)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #842", "colesito lord", "Colesito, Colesito", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
-  ["", "Nombre desconocido", "evento #842", "dranles", "DarnBless, DarnBless, Dans", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #842", "dranles", "DarnBless, DarnBless, Dans", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
   ["", "Nombre desconocido", "evento #842", "masino prosu", "Masino", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
-  ["", "Nombre desconocido", "evento #842", "tuntun🇨🇱", "", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #842", "tuntun🇨🇱", "", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
   ["", "Liga terminada", "liga FZ League", "LIGA TERMINADA: fzl · FZ League · sin batallas desde el 2026-11-22", "Olaf · Ragna · Céim · https://discord.com/channels/838593179187544064/845072946829721701", "Pendiente", "", "", "", ""],
   ["", "Liga terminada", "liga FMH Tricolor", "LIGA TERMINADA: fmh-tricolor · FMH Tricolor · sin batallas desde el 2026-11-08", "Bloody · Juasmio · Jupiter · https://discord.com/channels/1467763447117778989/1511972739215261917", "Pendiente", "", "", "", ""],
   ["", "Liga terminada", "liga FMS Argentina", "LIGA TERMINADA: lkr-fms-argentina · FMS Argentina · sin batallas desde el 2026-12-16", "Mathhias · Nobu · Makmah", "Pendiente", "", "", "", ""],
@@ -2399,7 +2399,7 @@
   ["", "Nombre desconocido", "evento #843", "cesardzz🇪🇸", "Cesar, Cesar", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #843", "izxans🇪🇸", "PRAISERIZA", "Resuelto", "Es alguien nuevo: alta con su cuenta 432614942420631552 — nuevo: entró a la Lista con la cuenta con que se anotó (432614942420631552)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Alias posible", "el ciclo · una cuenta, dos nombres", "DOS NOMBRES: «21division» → «Zignos» · cuenta 1071185986366742630", "3 prueba(s) · se anotó como «21division», «21division +», «21división»", "Resuelto", "Ya no hace falta — ya no hace falta: «21division» ya no suma aparte en el ranking", "el ciclo (cierre)", "", ""],
-  ["", "Nombre desconocido", "evento #842", "tuntun:", "", "Pendiente", "", "", "", ""],
+  ["", "Nombre desconocido", "evento #842", "tuntun:", "", "Resuelto", "Ya no hace falta — ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien", "el ciclo (cierre)", "", ""],
   ["", "Nombre desconocido", "evento #724", "fabris", "Fabra, Fabrizio", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #731", "Hat🇦🇷", "Heat, Hatte 🇨🇱", "Pendiente", "", "", "", ""],
   ["", "Nombre desconocido", "evento #815", "Siaek", "", "Pendiente", "", "", "", ""],
@@ -2414,6 +2414,8 @@
   ["", "Nombre desconocido", "evento #847", "KAOTIKO 🇪🇸", "kaotiko 92, Kako 🇨🇱", "Resuelto", "Es kaotiko 92 — alias de kaotiko 92: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
   ["", "Nombre desconocido", "evento #847", "MATADOR 🇨🇴", "", "Pendiente", "", "", "", ""],
   ["", "alta", "bot /card", "Leitan = 1455653897396817968", "no se pudo agregar solo", "Resuelto", "su Discord ya está en la Lista, como «LEITAN»", "el ciclo", "", ""],
-  ["", "Nombre desconocido", "evento #814", "porfirio", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 447809612973080577 — nuevo: entró a la Lista con su Discord (447809612973080577)", "el ciclo (su cuenta de Discord) (Discord)", "", ""]
+  ["", "Nombre desconocido", "evento #814", "porfirio", "", "Resuelto", "Es alguien nuevo: alta con su cuenta 447809612973080577 — nuevo: entró a la Lista con su Discord (447809612973080577)", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
+  ["", "Nombre desconocido", "evento #842", "DRANBLES", "DarnBless, DarnBless, DarnBless", "Resuelto", "Es DarnBless — alias de DarnBless: estaba en la llamada del evento con un nombre parecido", "el ciclo (su cuenta de Discord) (Discord)", "", ""],
+  ["", "alta", "bot /card", "PuntoKoma = 1470492105808937073", "no se pudo agregar solo", "Resuelto", "su Discord ya está en la Lista, como «PUNTOIKOMA»", "el ciclo", "", ""]
  ]
 }

@@ -121,8 +121,20 @@ else {
   // ── mudar y olvidar ──
   p = SL.panel(o, AHORA);
   ok(p.lunes === '2027-01-04' && p.gente.find((x) => x.ult === '2027-01-02').pagado === 1 && p.gente.find((x) => x.ult === '2027-01-02').premium === 'suyo', 'la lista dice quién ya cobró y de dónde sale su Premium', JSON.stringify(p));
+  // ── 🪪 lo de cada uno ──
+  const pide = async (q) => (await (await o.fetch(new Request('https://avisos/racha', { method: 'POST', body: JSON.stringify({ quien: q, solo: 'staff' }) }))).json()).staff;
+  const L4 = SL.lunesDe(AHORA), TJ = [[ANA, ['org', 'dj', 'rey'], 12, '2026-10-02', '2026-12-20'], [NUE, ['host'], 1, '2026-12-28', '2026-12-28'], ['x', [], 1, '', '']];
+  ciclo(paq(L4, [G(ANA)], { tarjetas: TJ }));
+  const tA = await pide(ANA), tW = await pide(WEB), tB = await pide(id(77));
+  ok(tA.roles.join() === 'org,dj' && tA.ev === 12 && tA.desde === '2026-10-02' && tA.web === 0 && tA.sueldo.puntos === 500 && tA.sueldo.cobra === 1 && tA.sueldo.proximo === SL.masDias(L4, 7),
+    'la tarjeta: sus cargos, sus eventos de la temporada y su sueldo', JSON.stringify(tA));
+  ok(tW && tW.web === 1 && tB === null, 'el Staff de la página también tiene la suya, y quien no ayuda no recibe nada', JSON.stringify([tW, tB]));
+  ciclo(paq(L4, [G(ANA)], { activo: false }));
+  ok((await pide(ANA)).ev === 12 && !(await pide(ANA)).sueldo, 'con el pago apagado no se habla del sueldo');
+  ok(!JSON.stringify(SL.panel(o, AHORA)).includes('tarjetas'), 'la lista de Dlx no cambia');
+
   SL.olvidar(o, NUE);
-  ok(!sql.exec('SELECT 1 AS x FROM staff_lunes WHERE quien = ?', NUE).toArray().length && !o.leer(SL.ESTADO).gente.some((x) => x.q === NUE), '«olvidarme» lo saca de las dos partes');
+  ok(!sql.exec('SELECT 1 AS x FROM staff_lunes WHERE quien = ?', NUE).toArray().length && !o.leer(SL.ESTADO).gente.some((x) => x.q === NUE) && !o.leer(SL.TARJETAS).some((x) => x[0] === NUE), '«olvidarme» lo saca de las dos partes');
 }
 Date.now = reloj;
 console.log(fallas ? `\n  🔴 staff_lunes: ${fallas} mal, ${bien} bien\n` : `\n  ✅ staff_lunes: ${bien} bien\n`);

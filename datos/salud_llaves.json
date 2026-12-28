@@ -4,13 +4,13 @@
   "decidir": {
    "batalla": 6,
    "evento": 35,
-   "nombre": 36
+   "nombre": 35
   },
   "duplicados": 0,
   "esperan": 17,
   "esperan_campeon": 16
  },
- "cuando": "2026-12-27T19:24:04Z",
+ "cuando": "2026-12-28T01:28:29Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -32,7 +32,7 @@
    "Gestionar servidor (contar quién entra por la invitación)"
   ]
  },
- "permisos_cuando": "2026-12-26T23:40:15Z",
+ "permisos_cuando": "2026-12-27T23:58:32Z",
  "semanas": [
   {
    "abierta": 2,
@@ -897,17 +897,17 @@
    }
   },
   {
-   "abierta": 5,
+   "abierta": 4,
    "decidir": {
     "batalla": 0,
     "evento": 1,
-    "nombre": 7
+    "nombre": 6
    },
    "desde": "2026-12-21",
    "en_curso": true,
    "esperan": 1,
    "esperan_campeon": 1,
-   "eventos": 14,
+   "eventos": 15,
    "finales": {
     "cont": 3,
     "nopub": 0,
@@ -916,11 +916,11 @@
    "hasta": "2026-12-28",
    "no_cuenta": 0,
    "org": 1,
-   "persona": 1,
+   "persona": 2,
    "recalculados": 3,
    "reglas": 2,
    "sin_campeon": 0,
-   "solo": 5,
+   "solo": 6,
    "sv": {
     "CH": {
      "abierta": 0,
@@ -959,11 +959,11 @@
      "solo": 0
     },
     "SR": {
-     "abierta": 1,
+     "abierta": 0,
      "eventos": 1,
      "nopub": 0,
      "org": 0,
-     "persona": 0,
+     "persona": 1,
      "reglas": 0,
      "solo": 0
     },
@@ -978,12 +978,12 @@
     },
     "WOF": {
      "abierta": 1,
-     "eventos": 3,
+     "eventos": 4,
      "nopub": 0,
      "org": 1,
      "persona": 0,
      "reglas": 0,
-     "solo": 1
+     "solo": 2
     }
    }
   }

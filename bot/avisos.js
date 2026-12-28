@@ -2836,7 +2836,7 @@ export function logsRojos(ms, ahora) {
  * rondas). ⚠️ La plantilla vacía (`(< >) ⚔️ (< >)`) y la charla del canal («arrancan los cuartos, la final a las 9») no.
  */
 /** 🔗 El canal de un link (`?de=urbanstreet`, 21/11/2026): minúsculas, números y guiones, de 2 a 30. La misma regla que
- *  `canalDe()` de web/src/App.jsx */
+ *  `canalDe()` de la página */
 export const CANAL = /^[a-z0-9][a-z0-9-]{1,29}$/;
 
 /**
@@ -2859,7 +2859,9 @@ export const TUTO_EV = new Set(['tour', 'tour_fin', 'salta0', 'salta1', 'salta2'
  * (web/src/App.jsx, `lg:secc`) y acá sólo se suma un número por sección y por día: nunca quién. Es lo que hace falta
  * para ordenar la tira de abajo por uso de verdad y no por intuición
  */
-export const SECC_EV = new Set(['inicio', 'eventos', 'ranking', 'reels', 'competencias', 'inventario', 'publicaciones', 'tarjetas', 'ligas', 'salon', 'pase', 'tienda', 'invitar', 'socios',
+//: las que tiene la versión aparte y la de hoy no (web/src/nueva/medir.js, 27/12/2026)
+export const SECC_NUEVAS = ['comunidad', 'rival', 'tag', 'soporte', 'colabora', 'postula'];
+export const SECC_EV = new Set([...SECC_NUEVAS, 'inicio', 'eventos', 'ranking', 'reels', 'competencias', 'inventario', 'publicaciones', 'tarjetas', 'ligas', 'salon', 'pase', 'tienda', 'invitar', 'socios',
   'guia', 'perfil', 'servidor', 'crew', 'crews', 'pais', 'cuenta', 'cambios', 'plazas', 'llave', 'kit', 'pro', 'socio', 'mods', 'og', 'ajustes', 'bienvenida', 'verificar', 'marco',
   // 👆 y QUÉ SE TOCA EN EL INICIO (Dlx, 13/10/2026: «añadir eso de saber qué clickea la gente, y después tomar
   // decisiones así de drásticas»): `i-` cada bloque, `p-` cada puerta. Mismo trato: una vez por navegador y por día
@@ -9241,7 +9243,7 @@ export async function rutaAvisos(req, env, ruta) {
     if (!q.id) return json({ error: q.error }, q.estado);
     const cobrar = d.cobrar === 'dia' || d.cobrar === 'bienvenida' ? d.cobrar : undefined;
     return elObjeto(env).fetch('https://avisos/racha', {
-      method: 'POST', body: JSON.stringify({ quien: q.id, cobrar, solo: d.solo === 'cruce' ? 'cruce' : undefined }), headers: { 'content-type': 'application/json' },
+      method: 'POST', body: JSON.stringify({ quien: q.id, cobrar, solo: d.solo === 'cruce' || d.solo === 'staff' ? d.solo : undefined }), headers: { 'content-type': 'application/json' },
     });
   }
   // 🎟️ EL PASE: el tuyo (pedirlo ya revisa tus Tareas) y «miré una llave en vivo», con tu sesión. ⚠️ Nunca por el
@@ -13448,6 +13450,7 @@ export class Avisos {
         const q = String(d.quien);
         // ⚔️ sólo tu cruce: lo que la página vuelve a preguntar durante un evento (bot/mi_cruce.js)
         if (d.solo === 'cruce') return json({ cruce: await MC.tuyo(this, MC_H, q) });
+        if (d.solo === 'staff') return json({ staff: SL.tuyo(this, q, Date.now()) });
         // 🔥 cobrar el de hoy, o 🌱 el paso de la bienvenida (13/10/2026)
         if (d.cobrar === 'bienvenida') {
           const b = await this.cobrarBienvenida(q);

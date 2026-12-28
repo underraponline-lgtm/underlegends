@@ -303,7 +303,6 @@
   [803, "DISCORD TIENE LETRA BORN AGAIN IV", "FFA", "16/12", 22, "16+", "✅"],
   [826, "Opening Especial Pashion 5", "ACAD", "18/12", 9, "8-15", "✅"],
   [840, "dragon fire SHONEN VERSE BATTLES fire dragon", "FFA", "25/12", 16, "16+", "✅"],
-  [842, "SNAKE NAVIRAP", "SR", "25/12", 12, "8-15", "✅"],
   [461, "FVS UNDER", "FVS", "26/09", 15, "8-15", "✅"],
   [758, "FVS DEM", "FVS", "05/12", 8, "8-15", "✅"],
   [790, "VS CUP INTERNACIONAL", "FVS", "13/12", 16, "16+", "✅"],
@@ -470,10 +469,12 @@
   [834, "19 CUP X GDF DDF VOL. 1", "DDF", "23/12", 12, "8-15", "✅"],
   [837, "__ Persephone Hades __", "FFA", "24/12", 9, "8-15", "✅"],
   [841, "PUERTAS TORCIDAS Sorteo de Duplas", "WOF", "25/12", 8, "8-15", "✅"],
+  [842, "SNAKE NAVIRAP", "SR", "25/12", 12, "8-15", "✅"],
   [843, "HEINEKEN FREE", "FFA", "25/12", 22, "16+", "✅"],
   [845, "NOMBRE COMPETENCIA", "DRA", "26/12", 12, "8-15", "✅"],
   [846, "__ Hades __", "FFA", "26/12", 21, "16+", "✅"],
   [847, "ESPECIAL NAVIDEÑO 2026", "CH", "26/12", 19, "16+", "✅"],
-  [848, "(sin titulo)", "WOF", "27/12", 9, "8-15", "✅"]
+  [848, "(sin titulo)", "WOF", "27/12", 9, "8-15", "✅"],
+  [849, "Llave 1", "WOF", "27/12", 8, "8-15", "✅"]
  ]
 }
