@@ -1753,7 +1753,6 @@
   "tg_t": {
    "busc": 2,
    "dobles": 14,
-   "infalt": true,
    "perf": 1,
    "rev": 2,
    "suelto": true,
@@ -27235,10 +27234,7 @@
   "pos": 825,
   "fc": true,
   "total": 316,
-  "rango": "E",
-  "tg_t": {
-   "reciente": true
-  }
+  "rango": "E"
  },
  {
   "full": "Zaphyro",
