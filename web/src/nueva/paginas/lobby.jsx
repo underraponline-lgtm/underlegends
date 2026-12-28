@@ -565,7 +565,7 @@ function Drops({ liga, ir, dc }) {
   const dia = (D && D.dia) || null;
   const img = escena(liga, 'drop');
   return (
-    <button type="button" className="dro rep" style={{ '--i': 2 }} onClick={(e) => { if (n) abrirPrimero(e.currentTarget); else ir(dc ? 'ranking/misiones' : 'pase'); }}>
+    <button type="button" className="dro rep" style={{ '--i': 2 }} onClick={(e) => { if (n) abrirPrimero(e.currentTarget); else ir(dc ? 'pase/misiones' : 'pase'); }}>
       <span className="gr" style={{ display: 'block' }}>Dragón Drops</span>
       <small>{n ? (n === 1 ? 'Tienes uno por abrir. Tócalo.' : 'Tienes ' + n + ' por abrir. Toca y abre el primero.') : dia && dia.de ? 'Cumple tus Tareas y abres uno. Van ' + (dia.pasos || 0) + ' de ' + dia.de + '.' : 'Cumple una misión y abres uno.'}</small>
       <span className="pts" id="pts">{Array.from({ length: dia && dia.de ? Math.min(8, dia.de) : 6 }, (_, q) => <i key={q} className={dia && q < (dia.pasos || 0) ? 'si' : undefined} />)}</span>

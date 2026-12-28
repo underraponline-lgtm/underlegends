@@ -136,7 +136,7 @@ export function dropQuietoSvg(tipo, min) {
  * como todos los demás (6.87; Dlx: «no incluye la animacion ni nada q deberia tener»)
  */
 export function abrirConEscenario(el, item, abrir, alCerrar) {
-  return preparar().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), [item], { abrir, alCerrar }));
+  return preparar().then(({ mostrarDrops }) => mostrarDrops(hostDe(el), Array.isArray(item) ? item : [item], { abrir, alCerrar }));
 }
 /** 🐣 El momento de un día completo (`mostrarMomento()` de drops_show.js). Devuelve una Promise que se cumple al cerrarse */
 export function abrirMomento(el, datos) {

@@ -206,7 +206,7 @@ function Juntando({ liga, dc, ir }) {
     const raw = Object.keys(M.prog || {}).find((q) => liga.esDe(q, yo.k));
     const v = raw ? M.prog[raw] || [] : [];
     const hechas = M.lista.filter((x, i) => (v[i] || 0) >= x.m).length;
-    cajas.push([hechas + ' de ' + M.lista.length, 'Misiones de la semana', 'Cierran el lunes', 'ranking/misiones']);
+    cajas.push([hechas + ' de ' + M.lista.length, 'Misiones de la semana', 'Cierran el lunes', 'pase/misiones']);
   }
   if (saldo != null) cajas.push([num(saldo), 'Puntos de Tienda', 'Para ropa, marcos y fondos', 'tienda']);
   const tags = tagsGanados(mio);
@@ -248,7 +248,7 @@ function SemanaYPedidos({ liga, dc, ir }) {
           <ol>{tres.map(([x, i]) => (
             <li key={x.n} className={(v[i] || 0) >= x.m ? 'ct-ya' : ''}><b className="ct-gr">{NIVEL[x.n]}</b><span>{String(x.t || '').split(': ')[0]}</span>{x.p ? <i>+{num(x.p)}</i> : <i />}</li>
           ))}</ol>
-          <button type="button" className="ct-lk" onClick={() => ir('ranking/misiones')}>Ver todas las misiones</button>
+          <button type="button" className="ct-lk" onClick={() => ir('pase/misiones')}>Ver todas las misiones</button>
         </div>
       );
     }

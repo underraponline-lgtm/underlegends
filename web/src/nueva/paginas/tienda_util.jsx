@@ -305,7 +305,7 @@ export function Precio({ n, antes, className }) {
   );
 }
 
-const PUERTAS = [['tienda', 'Tienda', 'tienda'], ['pase', 'Pase Rapero', 'pase'], ['misiones', 'Misiones', 'ranking/misiones'], ['drops', 'Drops', 'pase/drops'], ['inventario', 'Inventario', 'inventario']];
+const PUERTAS = [['tienda', 'Tienda', 'tienda'], ['pase', 'Pase Rapero', 'pase'], ['misiones', 'Misiones', 'pase/misiones'], ['drops', 'Drops', 'pase/drops'], ['inventario', 'Inventario', 'inventario']];
 /** La fila de puertas de arriba, igual en la Tienda y en el Pase. `aqui`: cuál es ésta; `saldo`: tus Puntos, si se saben; `drops`: cuántos tienes para abrir */
 export function Puertas({ aqui, ir, saldo, drops }) {
   return (

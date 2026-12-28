@@ -37,7 +37,8 @@
   },
   "alias": {
     "ranking/ligas": "ligas",
-    "misiones": "ranking/misiones",
+    "misiones": "pase/misiones",
+    "ranking/misiones": "pase/misiones",
     "duelos": "ranking/duelos",
     "avisos": "eventos/avisos",
     "reels": "videos",

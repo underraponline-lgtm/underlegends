@@ -19,7 +19,7 @@ const mil = (n) => num(Math.max(0, Math.round(Number(n) || 0)));
 const ju = (l) => (l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1]);
 const baja = (n) => n.charAt(0).toLowerCase() + n.slice(1);
 
-const PUERTAS = [['tienda', 'Tienda', 'tienda'], ['pase', 'Pase', 'pase'], ['misiones', 'Misiones', 'ranking/misiones'], ['drops', 'Drops', 'pase/drops'], ['inventario', 'Inventario', 'inventario']];
+const PUERTAS = [['tienda', 'Tienda', 'tienda'], ['pase', 'Pase', 'pase'], ['misiones', 'Misiones', 'pase/misiones'], ['drops', 'Drops', 'pase/drops'], ['inventario', 'Inventario', 'inventario']];
 /** La fila de puertas, con cuántos premios y cuántos Drops te esperan, y tu saldo */
 export function PuertasPase({ liga, aqui, ir, saldo, dc, premios = 0, drops = 0 }) {
   return (

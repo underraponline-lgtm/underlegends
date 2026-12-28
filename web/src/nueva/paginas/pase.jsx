@@ -1,6 +1,7 @@
 // 🎟️ EL PASE RAPERO, EN LA PÁGINA NUEVA, COMO EN LA MAQUETA. Arriba tu nivel y lo que viene; después la gira en 3D con sus
 // paradas y tu gente, las Tareas, el Premium (qué da y las ocho formas de conseguirlo, sin precio), los que llegaron al
-// final y las preguntas. `#/pase/drops` abre los Drops y `#/pase/premium` baja hasta el Premium.
+// final y las preguntas. `#/pase/misiones` y `#/pase/drops` son sus otras dos vistas; `#/pase/premium` y
+// `#/pase/tareas` bajan hasta ahí.
 //
 // Los datos son los de hoy: `/api/avisos/pase` (lo tuyo) y `/api/avisos/pases` (lo público), por `usePase()` y
 // `usePases()` de web/src/pase.js. Lo que cambia es el dibujo: las clases son las de la maqueta (`ps-`…), siempre bajo
@@ -16,14 +17,14 @@ import { quienMira } from '../../liga.js';
 import { useDrops } from '../../drops.jsx';
 import { useSaldo } from './cuenta_util.jsx';
 import { cuenta, img, useMiPase } from './pase_util.jsx';
-import { DropDia } from './pase_gira.jsx';
+import { Misiones } from './pase_misiones.jsx';
 import { Gira, Portada, PreguntasPase, PuertasPase, Tareas } from './pase_vista.jsx';
 import { Llegaron, Premium } from './pase_premium.jsx';
 import { Drops } from './pase_drops.jsx';
 
 const FAQ = (ir) => [
   ['¿Cómo consigo XP?', 'Con las Tareas: unas son de hoy, otras de la semana y otras de toda la temporada. Se marcan solas cuando las haces, no tienes que avisarle a nadie.'],
-  ['¿Tareas y Misiones son lo mismo?', 'No. Las Tareas te suben de nivel en el Pase y casi todas se hacen en la página. Las Misiones te dan puntos para el Ranking y son compitiendo.', () => ir('ranking/misiones'), 'Ver las Misiones'],
+  ['¿Tareas y Misiones son lo mismo?', 'No. Las Tareas te suben de nivel en el Pase y casi todas se hacen en la página. Las Misiones te dan puntos para el Ranking y son compitiendo.', () => ir('pase/misiones'), 'Ver las Misiones'],
   ['¿Sin Premium también gano?', 'Sí. Todos los niveles tienen premio gratis: tu tarjeta, insignias, títulos, fondos, drops y Puntos de Tienda en cada uno. Y después está el Cielo. Premium suma otra fila.'],
   ['¿Dónde veo lo que gané?', 'En tu Inventario. Ahí le pones a tu tarjeta los títulos y los marcos, y ves tus insignias.', () => ir('inventario'), 'Ir a mi Inventario'],
   ['¿Quién puede subir?', 'Quien tenga su cuenta verificada en DRA, el servidor de Under Legends. Verificarse es gratis.'],
@@ -42,15 +43,15 @@ export default function Pase({ liga, ruta, ir }) {
   const gira = useRef(null);
   const [nw, setNw] = useState(0);
   const parte = (ruta.partes && ruta.partes[0]) || '';
-  useEffect(() => { document.title = (parte === 'drops' ? 'Drops' : 'Pase Rapero') + ' · Under Legends'; }, [parte]);
+  useEffect(() => { document.title = ({ drops: 'Drops', misiones: 'Misiones' }[parte] || 'Pase Rapero') + ' · Under Legends'; }, [parte]);
   const bajar = (id) => { const el = raiz.current && raiz.current.querySelector('#' + id); if (el) el.scrollIntoView({ block: 'start' }); };
   const listo = M.estado !== 'carga' && M.libres.length > 0;
-  useEffect(() => { if (parte === 'premium' && listo) { const t = setTimeout(() => bajar('pspr'), 60); return () => clearTimeout(t); } return undefined; }, [parte, listo]);
+  useEffect(() => { const a = { premium: 'pspr', tareas: 'psta' }[parte]; if (a && listo) { const t = setTimeout(() => bajar(a), 60); return () => clearTimeout(t); } return undefined; }, [parte, listo]);
   const nDrops = D && D.cerrados ? D.cerrados.length : 0;
   const Q = cuenta(M);
   const fondos = Object.fromEntries(PAPEL.map((n) => ['--i-' + n, img(liga, n) ? "url('" + img(liga, n) + "')" : 'none']));
   const puertas = (a) => <PuertasPase liga={liga} aqui={a} ir={ir} dc={dc} saldo={saldo} premios={Q.pend} drops={nDrops} />;
-  if (parte === 'drops') return <main className="td-pag pz-pag" ref={raiz}><div className="pz" style={fondos}>{puertas('drops')}</div><DropDia M={M} dc={dc} ir={ir} /><Drops dc={dc} ir={ir} /></main>;
+  if (parte === 'drops' || parte === 'misiones') return <main className="pz" ref={raiz} style={fondos}>{puertas(parte)}{parte === 'drops' ? <Drops liga={liga} dc={dc} M={M} ir={ir} bajar={bajar} /> : <Misiones liga={liga} dc={dc} M={M} ir={ir} />}</main>;
   // la gira arranca en tu nivel; quien no entró, en el 1
   const mira = nw || (Q.con ? Math.max(1, Q.nivT) : 1);
   const alNivel = (n) => { setNw(n); if (gira.current) gira.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); };

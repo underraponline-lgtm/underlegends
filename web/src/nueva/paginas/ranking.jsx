@@ -24,7 +24,6 @@ import QueDice from './ranking_tarjeta.jsx';
 import { conCrewsVivas } from '../../crews.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
-import { Misiones } from '../../misiones.jsx';
 import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
 
 // 📈 semana a semana, de `/api/semanas` (`useSemanas()` de ranking.jsx): una vez por visita; lo que falla no se guarda
@@ -689,7 +688,7 @@ export default function Ranking({ liga, ruta, ir }) {
   usarCss('n-ranking', css);
   const partes = (ruta && ruta.partes) || [];
   const pag = (ruta && ruta.pagina) || 'ranking';
-  const sub = pag === 'duelos' ? 'duelos' : pag === 'misiones' ? 'misiones' : String(partes[0] || 'temporada').toLowerCase();
+  const sub = pag === 'duelos' ? 'duelos' : String(partes[0] || 'temporada').toLowerCase();
   const pedido = DE_RUTA[sub] || 'tem';
   // `#/ranking/ligas` lleva a Ligas, como hoy
   useEffect(() => { if (sub === 'ligas') ir('ligas'); }, [sub]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -824,19 +823,6 @@ export default function Ranking({ liga, ruta, ir }) {
     setTimeout(() => setDijo(''), 2600);
   };
 
-  // 🎯 las misiones de la semana siguen abriendo en su dirección de siempre: la vista es la de hoy
-  if (sub === 'misiones') {
-    return (
-      <div id="rk" className="rk-pag">
-        <section {...ver_('misiones')} className="kes solo-m" style={{ '--k': TONO.v[0], '--kt': TONO.v[1] }}>
-          <div className="an">
-            <div className="fil2"><h1 className="gr">Misiones de la semana</h1><button type="button" className="lk" onClick={() => ir('ranking')}>Ver el Ranking</button></div>
-            {liga.d.mis ? <Misiones liga={liga} /> : <Vacio titulo="Todavía no hay misiones" texto="Son cinco por semana, las mismas para todos, y se cumplen compitiendo." />}
-          </div>
-        </section>
-      </div>
-    );
-  }
   if (sub === 'ligas') return null;
 
   const cargando = r.carga && r.carga(c);

@@ -53,7 +53,7 @@ export const MENU = [
   ['Tienda', 'tienda', [
     ['La Tienda', 'tienda', 'Ropa, marcos y fondos'],
     ['Pase Rapero', 'pase', 'Niveles con premio'],
-    ['Misiones', 'ranking/misiones', 'Misiones y Tareas, de hoy y de la semana'],
+    ['Misiones', 'pase/misiones', 'Misiones y Tareas, de hoy y de la semana'],
     ['Drops', 'pase/drops', 'Ábrelos y mira qué te toca'],
     ['Inventario', 'inventario', 'Todo lo que ya es tuyo'],
   ]],
@@ -109,7 +109,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
       <div className="an">
         <a className="ma" href="#/" aria-label="Under Legends, al Lobby">
           <img src="/ul-blanco.png" alt="" width="57" height="46" />
-          <span className="ma-n">Under Legends</span>
+          <span className="ma-n">Under Legends{ruta.pagina ? <b>Rap en español</b> : null}</span>
           <b className="mam" aria-hidden="true">Under<br />Legends</b>
         </a>
         <nav aria-label="Páginas" id="nav" {...barra.nav}>
