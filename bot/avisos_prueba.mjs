@@ -5644,7 +5644,10 @@ const ok = (cond, que, det) => {
     const avs = () => o.sql.exec("SELECT quien, clave, titulo, cuerpo FROM bandeja WHERE clave LIKE 'mesav:2026-12:%' ORDER BY quien, clave").toArray();
     await o.avisosMes(T0 - H);
     const a0 = avs().length;
+    for (const x of [Q, '300000000000000077']) o.sql.exec("INSERT OR IGNORE INTO quiere (quien, que, t) VALUES (?, 'mes', 1)", x);
     await o.avisosMes(T0 + H);
+    const pid = o.sql.exec("SELECT quien FROM bandeja WHERE clave = 'qr:mes'").toArray();
+    ok(pid.length === 1 && pid[0].quien === '300000000000000077' && !o.sql.exec("SELECT 1 AS x FROM quiere WHERE que = 'mes'").toArray().length, '«Avísame cuando abra»: al que lo pidió, y no dos veces a quien ya le llegó', JSON.stringify(pid));
     const a1 = avs();
     await o.avisosMes(T0 + 2 * H);
     const a2 = avs().length;
@@ -5667,6 +5670,12 @@ const ok = (cond, que, det) => {
     const gav = () => o.sql.exec("SELECT quien, clave, titulo FROM bandeja WHERE clave LIKE 'galav:t9:%' ORDER BY quien, clave").toArray();
     await o.avisosMes(G0 + H);
     const ga1 = gav();
+    o.sql.exec("INSERT OR IGNORE INTO quiere (quien, que, t) VALUES (?, 'gala', 1)", S);
+    await o.avisosMes(G0 + 1.1 * H);
+    const gn0 = o.sql.exec("SELECT 1 AS x FROM bandeja WHERE clave = 'qr:gala'").toArray().length;
+    o.guardar('mes_votan', { ...o.leer('mes_votan'), gala_nom: 't9' });
+    await o.avisosMes(G0 + 1.2 * H);
+    ok(gn0 === 0 && o.sql.exec("SELECT 1 AS x FROM bandeja WHERE clave = 'qr:gala' AND quien = ?", S).toArray().length === 1, '«Avísame cuando salgan»: recién con los nominados');
     o.sql.exec('INSERT INTO votos (enc, quien, op, t) VALUES (?, ?, ?, ?)', 'mes:t9:rapero', Q, 'X', G0 + 2 * H);
     await o.avisosMes(G0 + 66 * H);
     const gu = gav().filter((x) => /:ultimo:/.test(x.clave));

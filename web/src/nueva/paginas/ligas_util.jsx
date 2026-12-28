@@ -8,8 +8,9 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { DIAS, MESES, hora, limpio, utc } from '../../liga.js';
 import { pedirLigas } from '../../ligas_datos.js';
-import { Cara, Escudo, useLiga } from '../piezas.jsx';
+import { Boton, Cara, Escudo, useLiga } from '../piezas.jsx';
 import { TagsCtx } from '../tags.js';
+import { errExtra, extra, useExtras } from '../extras.js';
 
 export const W = typeof window !== 'undefined' ? window : {};
 
@@ -336,6 +337,13 @@ export function Avisame({ id, texto = 'Avísame de la próxima', clase = 'lk', c
       {msj ? <small className="lg-msj" role="status">{msj}</small> : null}
     </>
   );
+}
+
+/** «Avísame cuando abra» (los MES AWARDS) y «cuando salgan» (la gala): `que` es `mes` o `gala` (bot/extras.js) */
+export function AvisameDe({ que, texto, tono }) {
+  const dc = W.DC, E = useExtras(dc), si = !!(E && (E.quiere || []).includes(que)), [m, setM] = useState('');
+  const toca = () => { if (!dc) { if (W.urlLogin) location.href = W.urlLogin('l'); return; } extra({ quiere: que, si: !si }).then((j) => setM(j && j.ok ? '' : errExtra(j))); };
+  return <><Boton tono={tono} aria-pressed={si} onClick={toca}>{si ? 'Te vamos a avisar' : texto}</Boton>{m ? <small className="lg-msj" role="status">{m}</small> : null}</>;
 }
 
 /**

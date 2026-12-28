@@ -709,6 +709,10 @@ def mes_votan(ahora=None, d=None):
             temp = gl[0]['gala']
             g = (d.get('galas') or {}).get(temp) or {}
             out['gala'] = {'temp': temp, 'abre': g.get('abre'), 'cierra': g.get('cierra'), 'ids': MA.jugaron(temp)}
+        # 🔔 ya hay nominados de la gala: para quien pidió «Avísame cuando salgan» (28/12/2026)
+        gn = MA.gala(d, ahora)
+        if gn and gn.get('cats') and not gn.get('cerrado'):
+            out['gala_nom'] = str(gn['temp']).lower()
         return out or None
     except Exception as e:                               # noqa: BLE001
         print('   ⚠️ los avisos de los MES AWARDS no salen en esta vuelta: %s' % str(e)[:120])

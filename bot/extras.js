@@ -11,7 +11,7 @@ export const PRECIO_HISTORIA = 4000;
 const DIA = 86400000, HISTORIAS_MAX = 12;
 export const TEMAS = ['DRA', 'FFA', 'SR', 'DDF', 'FRZ', 'URBF', 'ACAD', 'CH', 'UFLUC', 'LKR', 'FDS', 'WOF', 'DDS', 'FVS', 'CEU', 'SGR', 'DW', 'CHZ', 'FFS', 'FMS', 'FRE', 'plaza', 'callejon', 'estudio', 'libreta', 'lluvia'];
 export const HISTORIAS = ['carta', 'tema', 'rival'];
-const QUIERE = /^(gorra|liga:[A-Za-z0-9_-]{1,60})$/, ID = /^[0-9]{5,25}$/;
+const QUIERE = /^(gorra|mes|gala|liga:[A-Za-z0-9_-]{1,60})$/, ID = /^[0-9]{5,25}$/;
 
 export function tablas(sql) {
   sql.exec('CREATE TABLE IF NOT EXISTS tema (quien TEXT NOT NULL, id TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (quien, id)) WITHOUT ROWID');

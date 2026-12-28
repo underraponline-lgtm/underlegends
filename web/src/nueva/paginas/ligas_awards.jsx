@@ -7,13 +7,13 @@
 // ⚠️ Mientras se vota no se ve cuántos votos lleva nadie: el reparto sale al cerrar.
 // ⚠️ De los premios sólo se nombran los dos Drops que hoy muestra la Tienda (Nido de dragón y Star Dragon, cuando el
 // servidor dice que los da: `drop_sv`). Lo que se gana por votar y los premios de la gala van sin nombre propio.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { siglaDe } from '../../liga.js';
 import { nomTexto, useSalon } from '../../mesawards.jsx';
 import { deTemporada, nominadoDe, votosGala, votosSv } from '../../mesvoto.jsx';
 import { Bandera, Boton } from '../piezas.jsx';
 import { nombreSv } from './eventos_util.jsx';
-import { Car, Faq, Lo, cap, diaSin, elDia, escenaLg, fondoH, pl, tituloVideo, useEnc } from './ligas_util.jsx';
+import { AvisameDe, Car, Faq, Lo, cap, diaSin, elDia, escenaLg, fondoH, pl, tituloVideo, useEnc } from './ligas_util.jsx';
 
 const LIGA = '__liga';
 const GRAD = 'linear-gradient(90deg,rgba(3,3,4,.9) 0 26%,rgba(3,3,4,.1) 62%),linear-gradient(0deg,#030304 1%,transparent 40%)';
@@ -91,6 +91,13 @@ function Ganador({ liga, c, nombre, x }) {
   );
 }
 
+/** Mientras llega. Si a los 8 segundos no llegó, lo dice: «Cargando» para siempre no se distingue de una página rota */
+function Espera() {
+  const [no, setNo] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setNo(true), 8000); return () => clearTimeout(t); }, []);
+  return <section className="lg-no"><div className="an">{no ? <><h1 className="gr">No pude traer los premios</h1><p>Prueba de nuevo.</p><Boton onClick={() => location.reload()}>Reintentar</Boton></> : <p className="lg-carga" role="status">Cargando</p>}</div></section>;
+}
+
 export default function Awards({ liga }) {
   const S = useSalon();
   const enc = useEnc();
@@ -99,7 +106,7 @@ export default function Awards({ liga }) {
   const [svG, setSvG] = useState('');
   const [luz, setLuz] = useState('');
   const [otras, setOtras] = useState(false);
-  if (!S) return <section className="lg-no"><div className="an"><p className="lg-carga" role="status">Cargando</p></div></section>;
+  if (!S) return <Espera />;
   const ab = S.abierto && (svsDe(S, S.abierto).length || catsDe(S, S.abierto, LIGA).length) ? S.abierto : null;
   const viv = !ab && S.vivo ? S.vivo : null;
   const hist = S.hist || [];
@@ -158,6 +165,7 @@ export default function Awards({ liga }) {
             {otras ? <Categorias liga={liga} enc={enc} cats={gResto} x={gx} encId={galaVota ? gEnc : null} temporada /> : null}
           </div>
         ) : null}
+        {!galaYa && !galaFin ? <AvisameDe que="gala" texto="Avísame cuando salgan" tono="n" /> : null}
       </div>
     </section>
   ) : null;
@@ -185,6 +193,7 @@ export default function Awards({ liga }) {
             <div className="ac">
               {galaVota ? <Boton href="#/salon/awards/gala">Votar la gala</Boton> : null}
               {ab && ab.votando ? (galaVota ? <a className="lk" href="#/salon/awards/votar">Votar los de {ab.nombre}</a> : <Boton href="#/salon/awards/votar">Votar ahora</Boton>) : null}
+              {!galaVota && !(ab && ab.votando) ? <AvisameDe que="mes" texto="Avísame cuando abra" /> : null}
               {ab && !ab.votando ? <a className="lk" href="#/salon/awards/nominados">Ver los nominados</a> : null}
               {hist.length ? <a className="lk" href="#/salon/awards/ganadores">Ver los ganadores</a> : null}
               {g && !galaVota ? <a className="lk" href="#/salon/awards/gala">La gala</a> : null}

@@ -24345,9 +24345,15 @@ export class Avisos {
             q, 'mes:' + m.mes + ':' + sv + ':%').toArray()[0]) : todos;
           return svs.length ? textoAvisoMes(m, svs, f, idA) : null;
         });
+        // 🙋 y a quien pidió «Avísame cuando abra» en la página: a quien ya le llegó el de arriba, no dos veces
+        if (f === 'abre') {
+          for (const q of Object.keys(por)) this.sql.exec("DELETE FROM quiere WHERE que = 'mes' AND quien = ?", q);
+          await EX.avisar(this, 'mes', '🏆 Abrió la votación de los MES AWARDS', 'Pediste que te avisemos: ya se vota a los mejores de ' + (m.nombre || 'este mes') + '.', '/freestyle-rap/salon', ahora);
+        }
       }
     }
     // 🏆 la gala de la temporada: a quien jugó en la temporada (el último día, a quien todavía no votó ninguna)
+    if (m.gala_nom) await EX.avisar(this, 'gala', '🏆 Ya salieron los nominados de la gala', 'Pediste que te avisemos: mira quiénes están y desde cuándo se vota.', '/freestyle-rap/salon', ahora);
     const g = m.gala;
     if (g && /^t\d{1,3}$/.test(String(g.temp || '')) && Array.isArray(g.ids)) {
       const f = fase(Date.parse(g.abre), Date.parse(g.cierra));
@@ -25252,6 +25258,7 @@ export class Avisos {
       if (gv && /^t\d{1,3}$/.test(String(gv.temp || '')) && Date.parse(gv.abre) && Date.parse(gv.cierra) && Array.isArray(gv.ids)) {
         out.gala = { temp: String(gv.temp), abre: String(gv.abre), cierra: String(gv.cierra), ids: gv.ids.map(String).filter(id).slice(0, 5000) };
       }
+      if (/^t\d{1,3}$/.test(String(mv.gala_nom || ''))) out.gala_nom = String(mv.gala_nom);
       this.guardar('mes_votan', out);
     }
     // 🏆 los Pases premium de los campeones de liga que manda el ciclo (`pase.vales_campeones()`): uno por título, y el que
