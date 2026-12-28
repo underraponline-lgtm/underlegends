@@ -4556,6 +4556,9 @@ const ok = (cond, que, det) => {
     const gF = o.genteDe({ rango: 'fechas', desde: diaG(20), hasta: diaG(9) }), g7 = o._genteEntre(diaG(6), diaG(0), '7d');
     ok(sale(gF, qA).dias === 2 && sale(gF, qA).min === 10 && !sale(gF, qB).dias && gF.a === diaG(20) && gF.b === diaG(9) && sale(g7, qA).dias === 1 && sale(g7, qA).acc === 0,
       'de una fecha a otra, con los dos días incluidos, y los últimos 7', JSON.stringify([sale(gF, qA), sale(g7, qA)]));
+    const porF = async (c) => (await o.fetch(new Request('https://avisos/dueno-ahora', { method: 'POST', body: JSON.stringify(c), headers: { 'content-type': 'application/json' } }))).json();
+    const pF = await porF({ rango: 'fechas', desde: diaG(20), hasta: diaG(9) }), p0 = await porF({});
+    ok(pF.rango === 'fechas' && sale(pF, qA).dias === 2 && !p0.rango && Array.isArray(p0.entraron), 'y por la puerta del objeto: con rango llega el rango, sin él lo de siempre', JSON.stringify([pF.rango, Object.keys(p0).length]));
     for (const t of ['uso', 'acciones', 'aqui_dia', 'activo']) o.sql.exec('DELETE FROM ' + t + ' WHERE quien IN (?, ?)', qA, qB);
     // 📊 el panel de los socios (19/10/2026): las visitas de cada servidor, y quién ve qué
     o.guardar('tiers', { t: '2026-10-19T23:00:00Z', semanas: 4, servidores: [

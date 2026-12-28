@@ -13606,7 +13606,7 @@ export class Avisos {
       if (ruta === '/visita') return this.visita(d);
       // 👀 quién está en la página (23/11/2026): el aviso de cada pestaña, y lo que ve Dlx (la ruta ya comprobó que es él)
       if (ruta === '/aqui') return await this.aqui(d);
-      if (ruta === '/dueno-ahora') { const d = await req.json().catch(() => ({})); return json(d && d.rango ? this.genteDe(d) : this.numerosAhora()); }
+      if (ruta === '/dueno-ahora') return json(d && d.rango ? this.genteDe(d) : this.numerosAhora());   // con `d`: el cuerpo ya se leyó arriba (28/12/2026: leerlo otra vez daba siempre los 7 días)
       // 🔴 CON `d`, NO CON OTRO `req.json()` (12/10/2026): el cuerpo ya se leyó arriba, así que leerlo de nuevo daba
       // null y el tutorial contestó «faltan datos» a todo desde que salió (2.78). Las pruebas llamaban a `tutorial()`
       // directo y no pasaban por acá; ahora `avisos_prueba.mjs` entra por `fetch()`, como la página
