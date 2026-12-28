@@ -5,7 +5,7 @@
 // que el servidor no manda (la imagen del marco, «al evento de hoy») no se dibuja.
 import { useEffect, useState } from 'react';
 import { MESES, hora, limpio, num, quienMira, siglaDe, utc } from '../../liga.js';
-import { REF_ERROR, pedirRef, useRefPendiente } from '../../referidos.js';
+import { REF_ERROR, REF_PUB, pedirRef, useRefPendiente } from '../../referidos.js';
 import { useCrews } from '../../crews.js';
 import { Boton, Cara, Tarjeta } from '../piezas.jsx';
 import { armarCal, usePerfilesLiga } from './eventos_util.jsx';
@@ -36,8 +36,9 @@ function pasoDe(x, R, P) {
 }
 
 /** Quien llegó por el enlace de otro y todavía no puede invitar: la página es su bienvenida */
-function Llegaste({ liga, rp, dc, bien, alVolver }) {
-  const quien = liga.nombreDe(rp.k, '');
+function Llegaste({ liga, rp, dc, bien, sinNombre, alVolver }) {
+  useEffect(() => { window.scrollTo({ top: 0 }); }, []);
+  const quien = sinNombre ? '' : liga.nombreDe(rp.k, '');
   return (
     <>
       <section className="cm-h cm-i2" aria-label="Te invitaron">
@@ -73,7 +74,7 @@ export default function Invita({ liga }) {
   const rp = useRefPendiente();
   const P = usePerfilesLiga();
   const { mia } = useCrews(dc ? 'todo' : 'nada');
-  const [R, setR] = useState(null);
+  const [mio, setR] = useState(null);
   const [fallo, setFallo] = useState('');
   const [otra, setOtra] = useState(0);
   const [va, setVa] = useState(false);
@@ -87,8 +88,12 @@ export default function Invita({ liga }) {
     pedirRef('ver').then((j) => { if (!vivo) return; if (j && j.ok) { setR(j); setFallo(''); } else setFallo(j && j.error === 'sin_sesion' ? 'sesion' : 'red'); });
     return () => { vivo = false; };
   }, [dc && dc.id, otra]); // eslint-disable-line react-hooks/exhaustive-deps
+  // sin cuenta también se ve qué se gana y las reglas
+  const R = mio || (!dc || fallo === 'sesion' ? REF_PUB : null);
   if (rp && !(R && R.k === rp.k) && !(R && R.puede)) return <Llegaste liga={liga} rp={rp} dc={dc} />;
-  if (demo && liga.yo) return <Llegaste liga={liga} rp={{ k: liga.yo.k }} dc={dc} bien={R && R.bien} alVolver={() => { setDemo(false); window.scrollTo({ top: 0 }); }} />;
+  // sin cuenta no hay quién invite: sale sin nombre, con la tarjeta del primero del ranking
+  const muestra = liga.yo || (liga.d.tabla || [])[0] || null;
+  if (demo && muestra) return <Llegaste liga={liga} rp={{ k: muestra.k }} sinNombre={!liga.yo} dc={dc} bien={R && R.bien} alVolver={() => { setDemo(false); window.scrollTo({ top: 0 }); }} />;
   const abrir = async () => {
     setVa(true); setErr('');
     const j = await pedirRef('activar');
@@ -129,12 +134,12 @@ export default function Invita({ liga }) {
           <p className="cm-ex">{R && R.pdt ? 'Son Puntos de Tienda, y no llegan al entrar: los suyos, con sus dos primeras Tareas. Los tuyos, ' + num(R.pdt) + ' ese día' + (R.jugo ? ' y ' + num(R.jugo) + ' más cuando compite.' : '.')
             : 'Son Puntos de Tienda, y no llegan al entrar: llegan cuando esa persona se verifica y hace sus dos primeras Tareas.'}</p>
           {!dc || fallo === 'sesion' ? (
-            <><Boton tono="n" chico onClick={() => entrar()}>{fallo ? 'Entrar de nuevo' : 'Entrar para tener mi enlace'}</Boton><p className="cm-mu">El enlace es tuyo y siempre es el mismo.</p></>
+            <><Boton tono="n" chico className="n k" onClick={() => entrar()}>{fallo ? 'Entrar de nuevo' : 'Entrar para tener mi enlace'}</Boton><p className="cm-mu">El enlace es tuyo y siempre es el mismo.</p></>
           ) : fallo ? (
-            <><Boton tono="n" chico onClick={() => setOtra(otra + 1)}>Probar de nuevo</Boton><p className="cm-mu">No pude cargar tu enlace. Puede ser la conexión.</p></>
+            <><Boton tono="n" chico className="n k" onClick={() => setOtra(otra + 1)}>Probar de nuevo</Boton><p className="cm-mu">No pude cargar tu enlace. Puede ser la conexión.</p></>
           ) : !R ? <p className="cm-mu" role="status">Cargando tu enlace</p>
             : !R.puede ? (
-              <><Boton tono="n" chico onClick={() => { location.hash = '#/cuenta'; }}>Verificarme</Boton><p className="cm-mu">Tu enlace se abre cuando te verificas en DRA.</p></>
+              <><Boton tono="n" chico className="n k" onClick={() => { location.hash = '#/cuenta'; }}>Verificarme</Boton><p className="cm-mu">Tu enlace se abre cuando te verificas en DRA.</p></>
             ) : !R.activo ? (
               <><Boton tono="v" chico cargando={va} onClick={abrir}>Abrir mi enlace</Boton><p className="cm-mu" role="status">{err || 'Vale toda la temporada. Ábrelo y pásaselo a quien todavía no esté en la Liga.'}</p></>
             ) : (
@@ -167,7 +172,7 @@ export default function Invita({ liga }) {
                   </li>
                 );
               })}</ul>
-            ) : <div className="cm-qn no"><b className="gr">Todavía no entró nadie</b><p>Cuando alguien abra tu enlace sale aquí, con su nombre y lo que le falta.</p></div>}
+            ) : <div className="cm-qn no"><b className="gr">Todavía no entró nadie</b><p>{mio ? 'Cuando alguien abra tu enlace sale aquí, con su nombre y lo que le falta.' : 'Con tu cuenta ves aquí quién entró, con su nombre y lo que le falta.'}</p></div>}
             <ol aria-label={'Tu talonario: ' + n + ' de ' + max}>
               {Array.from({ length: max }, (_, i) => <li key={i} className={cls(i < n && 's')}><b className="gr">{i < n ? '✓' : i + 1}</b></li>)}
             </ol>
@@ -196,7 +201,7 @@ export default function Invita({ liga }) {
       ) : null}
       <section className="cm-b" aria-labelledby="cmi3"><div className="an cm-in3">
         <div><h2 className="gr" id="cmi3">Qué hace tu amigo</h2><p>Cuatro pasos, y los tres primeros se hacen en un rato. Si se queda a medias, le mandas un recordatorio.</p>
-          {liga.yo ? <Boton tono="n" chico className="n k" onClick={() => { setDemo(true); window.scrollTo({ top: 0 }); }}>Mira cómo lo recibimos</Boton> : null}</div>
+          {muestra ? <Boton tono="n" chico className="n k" onClick={() => { setDemo(true); window.scrollTo({ top: 0 }); }}>Mira cómo lo recibimos</Boton> : null}</div>
         <ol className="cm-iv p">
           {[['Entra con tu enlace', 'Con la cuenta que ya usa. No llena nada.'], ['Se verifica en DRA', 'Es el servidor central. Dice su nombre y su país.'],
             ['Hace dos Tareas del Pase', 'Son retos cortos de cada día.' + (R && R.pdt ? (R.bien ? ' Le llegan sus ' + num(R.bien) + ' y a ti ' : ' A ti te llegan ') + num(R.pdt) + '.' : '')],

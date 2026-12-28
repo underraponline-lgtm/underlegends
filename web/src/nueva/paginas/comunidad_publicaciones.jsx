@@ -94,6 +94,7 @@ function hizo(x) {
 }
 /** Las dos líneas de su pestaña en la portada: «Ganó MCO» y «19 Cup» */
 function pestana(x) {
+  if (x.intro) return ['Qué es esto', 'Empieza por aquí'];
   const it = x.it, n = x.ns[0] || '', v = x.ns.length > 1;
   if (x.it.tipo === 'campeon') return [v ? 'Ganaron ' + (x.ns.length === 2 ? 'dos' : x.ns.length === 3 ? 'tres' : x.ns.length) : 'Ganó ' + n, mayus(nombreEv(it.ev, it.ll))];
   if (it.tipo === 'rango') return ['Subió ' + n, 'Rango ' + it.rg];
@@ -428,6 +429,7 @@ function Tapa({ liga, x, A, P, E, ir, ancho, abierta, alAbrir, bandeja, alBandej
 
 /** «Campeón de hoy», «Campeones de ayer»: la etiqueta de la portada con su día */
 function etiquetaDia(liga, x) {
+  if (x.intro) return x.et;
   if (x.it.tipo !== 'campeon') return x.et;
   const d = diaCorto(liga.diaClave(x.it.t), liga.diaClave(liga.ahora));
   const q = x.ns.length > 1 ? 'Campeones' : 'Campeón';
@@ -464,9 +466,13 @@ function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja, oyen, alOir }) {
   }
   const it = x.it;
   const com = x.id ? delHilo(it, Date.now()) : [];
-  const fel = seFelicita(liga, x);
+  const fel = !x.intro && seFelicita(liga, x);
   const k = x.ty === 'caz' ? (x.ks[0] || x.a) : x.ks[0] || '';
-  const botones = [
+  const botones = x.intro ? [
+    dc ? <button key="p" type="button" className="go" onClick={() => ir('eventos')}><span>Ver dónde competir</span></button>
+      : <button key="p" type="button" className="go" onClick={() => entrar()}><span>Entrar</span></button>,
+    <button key="m" type="button" onClick={bajar}><span>Ver qué pasó hoy</span></button>,
+  ] : [
     it.ll != null && oyen.has(String(it.ll)) ? <button key="p" type="button" className="go" onClick={() => { setMano(true); alOir(x); }}><Play /><span>Escuchar<i> el evento</i></span></button>
       : it.ll != null ? <button key="p" type="button" className="go" onClick={() => ir('llave/' + encodeURIComponent(it.ll))}><Play /><span>Ver la llave</span></button>
       : x.ty === 'caz' ? <button key="p" type="button" className="go" onClick={() => ir('ranking/mw')}><span>Ver Se busca</span></button>
@@ -486,7 +492,7 @@ function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja, oyen, alOir }) {
           <div className="cm-pt">
             <div><span className={cls('cm-et', x.it.tipo === 'campeon' && 'am')}>{etiquetaDia(liga, x)}</span></div>
             <div className="cm-st">{xs.map((s, j) => (j === i ? <h1 key={j} className="gr">{s.ti}</h1> : <span key={j} className="gr cm-h1" aria-hidden="true">{s.ti}</span>))}</div>
-            <div className="cm-st">{xs.map((s, j) => <p key={j} aria-hidden={j === i ? undefined : true}>{[s.p, mayus(cuandoFue(liga, s.it.t)) + '.'].filter(Boolean).join(' ')}</p>)}</div>
+            <div className="cm-st">{xs.map((s, j) => <p key={j} aria-hidden={j === i ? undefined : true}>{s.intro ? s.p : [s.p, mayus(cuandoFue(liga, s.it.t)) + '.'].filter(Boolean).join(' ')}</p>)}</div>
           </div>
           <div className="cm-pq">{k ? (tieneTarjeta(liga, k) ? <ImgTarjeta liga={liga} k={k} /> : <Cara className="cm-q" k={k} t={0} lazy={false} />) : null}</div>
           <div className="cm-ac" data-n={botones.length}>
@@ -494,7 +500,7 @@ function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja, oyen, alOir }) {
             {band ? <Bandeja x={x} A={A} P={P} ir={ir} alElegir={() => setBand(false)} /> : null}
           </div>
           <div className="cm-di">
-            {com.length ? com.slice(-2).reverse().map((c) => (
+            {x.intro ? <p>Toca abajo lo que pasó y lee lo que dice la gente.</p> : com.length ? com.slice(-2).reverse().map((c) => (
               <button key={c.id} type="button" aria-label="Leer los comentarios" onClick={() => { setMano(true); setHilo(true); }}>
                 <CaraCm liga={liga} c={c} /><span><b>{autorDe(liga, c)}</b><i>{c.tx}</i></span>
               </button>
@@ -650,10 +656,16 @@ export default function Publicaciones({ liga, ruta, ir }) {
     a.p = 'De ' + y(ns) + '.';
     return out;
   }, []), [liga]);
+  const deCasa = !!((quienMira().dc || {}).clave);
   const destacadas = useMemo(() => {
     const desde = liga.ahora - 3 * 86400000;
-    return todos.filter((x) => FUERTE(x.it) && utc(x.it.t) >= desde).slice(0, 4);
-  }, [todos, liga]);
+    const xs = todos.filter((x) => FUERTE(x.it) && utc(x.it.t) >= desde).slice(0, 4);
+    // quien todavía no es de la Liga ve primero qué es esto (como en la maqueta), y detrás lo de siempre
+    if (deCasa) return xs;
+    const uno = (liga.d.tabla || [])[0];
+    return [{ intro: true, ty: 'intro', et: 'Under Legends', ti: 'La liga de freestyle en español', it: {}, ns: [], ks: uno ? [uno.k] : [], id: '',
+      p: 'Te anotas gratis, rapeas por voz y cada batalla cuenta. Aquí ves quién gana, quién sube y qué dice la gente.', bg: liga.d.r2 ? liga.d.r2 + '/web/ia-microfono.webp' : '' }].concat(xs.slice(0, 3));
+  }, [todos, liga, deCasa]);
   const sigo = liga.sigueTodos || [];
   const lista = useMemo(() => {
     const nq = llano(q.trim());

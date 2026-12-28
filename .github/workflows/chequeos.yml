@@ -99,6 +99,8 @@ jobs:
           npx eslint src eslint.config.js vite.config.js
           # 💬 ULAYA, la burbuja (22/12/2026): cada tema con su respuesta y 321 preguntas; ninguna mal contestada
           node ulaya_prueba.mjs
+          # 🎁 lo que da invitar, igual en la página (sin cuenta) y en el objeto
+          node ref_igual.mjs
           # 📚 y la Guía que lee su IA en el Worker (bot/ulaya_guia.js), igual a la de la página
           node ulaya_guia.mjs --auto
           # 🔁 los beats se reparten como un mazo: nadie oye el mismo dos veces hasta pasar por todos (22/12/2026)

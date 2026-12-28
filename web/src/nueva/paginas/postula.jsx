@@ -275,6 +275,17 @@ export default function Postula({ liga, ruta, ir }) {
                 <p>En 10 minutos puedes postularte a otro puesto. Hasta tres al día.</p>
               </div>
             </>
+          ) : !dentro || !verificado ? (
+            <div className="po-gu">
+              <h2 className="gr" id="pof1" tabIndex={-1}><span>Postúlate:</span> <span>{p.n}</span></h2>
+              <p className="po-gt">Primero, tu cuenta. Así el equipo sabe quién eres y tú recibes la respuesta.</p>
+              <ol>
+                <li className={dentro ? 'ya' : 'va'}><b className="gr">1</b><div><h3>Entra a la Liga</h3><p>{dentro ? 'Ya entraste.' : 'Con la cuenta que usas para rapear con nosotros. Si no tienes, la creas ahí mismo, gratis.'}</p></div></li>
+                <li className={dentro ? 'va' : undefined}><b className="gr">2</b><div><h3>Verifícate</h3><p>Tu nombre de rapero y tu país. Tarda un minuto.</p></div></li>
+                <li><b className="gr">3</b><div><h3>Contesta cuatro preguntas</h3><p>Tu experiencia, cuándo puedes, por qué quieres entrar y «{p.q[0]}»</p></div></li>
+              </ol>
+              {boton}
+            </div>
           ) : (
             <form id="pofm" ref={forma} noValidate onSubmit={mandar}>
               <h2 className="gr" id="pof1"><span>Postúlate:</span> <span>{p.n}</span></h2>
@@ -296,7 +307,7 @@ export default function Postula({ liga, ruta, ir }) {
       </div></section>
 
       <div className="po-pap">
-        <div className="po-dd"><div className="an" id="podd">
+        <div className="po-dd" hidden={!dentro || !verificado}><div className="an" id="podd">
           <h2 className="gr">{hecha ? (quienes.length > 1 ? 'La mandaste a ' + quienes.length : quienes.length ? 'La mandaste a ' + quienes[0] : 'Ya la mandaste') : '¿A quién se la mandamos?'}</h2>
           <div className="po-ds">
             {hecha ? <p>Cada servidor contesta por su cuenta. La respuesta llega a tu campana, arriba.</p>

@@ -13,6 +13,12 @@ import { pasePost } from './pase.js';
 const W = window;
 const LS = 'lg:ref';
 export const REF_DIAS = 7;
+// 🎁 LO QUE DA INVITAR, PARA QUIEN TODAVÍA NO ENTRÓ: el objeto se lo contesta sólo a una cuenta. ⚠️ Son los mismos números de bot/avisos.js
+// (`REF_MAX`, `REF_PDT`, `REF_XP`, `REF_BIEN`, `REF_JUGO_PDT`, `REF_TRACK`): `node web/ref_igual.mjs` avisa si se separan
+export const REF_PUB = {
+  max: 10, pdt: 250, xp: 150, bien: 500, jugo: 250,
+  track: [[1, [['drop', 1]]], [3, [['titulo', 'Reclutador']]], [5, [['drop', 2], ['pdt', 1500]]], [10, [['marco', 'embajador']]]],
+};
 // 🔤 CON LETRAS DE CUALQUIER ALFABETO (18/11/2026): la clave sale de `comun/claves.clave()`, que deja la ø y el cirílico, y
 // con [a-z0-9] `guardarRef()` tiraba el `?ref=tøkiø` que el link corto ya redirige bien (bot/paginas/_worker.js). La
 // misma expresión que allá y que `REF_COD` (bot/avisos.js)

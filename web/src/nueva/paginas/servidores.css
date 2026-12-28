@@ -216,7 +216,7 @@
 .so-fi{margin:0 0 12px}
 .so-mt h1{white-space:nowrap;font-size:clamp(38px,3.6vw,56px)}
 @media(min-width:1181px){.so-fi{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1.15fr)}}
-@media(min-width:1181px){.so-fi select{width:100%;max-width:none}}
+@media(min-width:1181px){.so-fi select{width:100%;max-width:none}.so-fi>button:last-child{grid-column:1/-1;justify-self:start}}
 .so-cs>i{font-style:normal;display:grid;justify-items:center;gap:5px;width:74px}
 .so-cs>i em{font-style:normal;font-size:16px;line-height:1.1;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
 .so-cs>i:has(+i){margin-right:4px}
