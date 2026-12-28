@@ -458,7 +458,6 @@
 .en .par h3{margin:6px 0 6px;font-size:32px}
 .en .par p{max-width:none}
 .en .cam2 .bt{width:100%}
-.en .tit .lk{display:none}
 .en .soc li{flex-basis:20%}
 .en .soc .log{border-width:4px}
 .en .car .in{grid-template-columns:minmax(0,1fr)}
@@ -474,3 +473,5 @@
 .en .sal .bt{padding:0 12px;font-size:23px}
 }
 @media(prefers-reduced-motion:reduce){.en *,.en *:before,.en *:after{animation:none!important;transition:none!important}}
+.en .tit .mas{display:inline}
+@media(max-width:740px){.en .tit .mas{display:none}}

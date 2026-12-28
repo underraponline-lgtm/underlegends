@@ -1,7 +1,7 @@
 // Los TAGs y los marcos que se pueden elegir, para el Inventario (pase_inventario.jsx) y «Lo tuyo» (cuenta_inicio.jsx).
 import CAT from '../../tags_catalogo.json';
 
-export const RR = { t1: 'Legendaria', t2: 'Épica', t3: 'Rara', t4: 'Común' };
+export const RR = { t1: 'Legendario', t2: 'Épico', t3: 'Raro', t4: 'Común' };
 export const NIV = Object.keys(RR);
 export const MARCOS = [['premium', 1, 'Premium'], ['plata', 15, 'Plata'], ['oro', 25, 'Oro'], ['embajador', 0, 'Embajador']];
 const TIT = { nuevo: 'Es el título de tu semana de nuevo.', drop: 'Sale de un Dragón Drop.', ref: 'Es el título de invitar a tres amigos.' };

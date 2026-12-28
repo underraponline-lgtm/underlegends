@@ -95,6 +95,17 @@
 .su .sv-n{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:14px}
 .su .sv-n span{font-size:16px;font-weight:700;line-height:1.25;max-width:17ch}
 .su .sv-n b{display:block;font-size:60px;line-height:.95;color:var(--a)}
+.su .sv-fo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.su .sv-fo label{font-weight:800;font-size:16px;display:grid;gap:6px;align-content:start}
+.su .sv-fo .su-in,.su .sv-fo .su-sel{width:100%;border-color:#f6f6f6}
+.su .sv-fo textarea.su-in{padding:12px 14px;line-height:1.4;resize:none;height:112px}
+.su .sv-fo .t{grid-column:1/-1}
+.su .sv-pu{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px 60px;align-items:center;min-height:520px}
+.su .sv-pu h1{font-size:clamp(62px,8vw,116px);line-height:.93}
+.su .sv-pu p{font-size:20px;line-height:1.42;margin:16px 0 24px;max-width:44ch}
+.su .sv-pu ul{list-style:none}
+.su .sv-pu li{border-top:3px solid #f6f6f6;padding:14px 0;font-size:18px;line-height:1.35}
+.su .sv-pu li b{display:block;font-size:34px;line-height:1}
 @media(max-width:1000px){
 .su .sv-g{grid-template-columns:minmax(0,1fr)}
 .su .sv-m{position:static;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
@@ -121,7 +132,10 @@
 .su .sv-l li.h .sv-bs{grid-column:2}
 .su .sv-l li:not(.h):has(.sv-bs),.su .y .sv-l li:not(.h){grid-template-columns:minmax(0,1fr)}
 .su .sv-l .gr{font-size:27px}
+.su .sv-fo{grid-template-columns:minmax(0,1fr)}
 .su .sv-h{grid-template-columns:34px repeat(12,minmax(0,1fr));gap:3px}
+.su .sv-pu{grid-template-columns:minmax(0,1fr)}
+.su .sv-pu h1{font-size:15vw}
 .su .sv-n{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
 .su .sv-n b{font-size:46px}
 .su .y .sv-l li .sv-bn{justify-self:start}
