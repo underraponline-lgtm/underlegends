@@ -43,7 +43,7 @@
 <link rel="preload" href="/inicio/f/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 (function () {
-  var N = {"todos": 0, "quietas": ["entrada", "tag", "colabora", "postula", "postulaciones", "soporte", "ajustes", "cambios", "socio"], "cuenta": ["", "publico", "tuyo", "inventario"], "listas": ["comunidad", "publicaciones", "rival", "invitar", "crews", "", "entrada", "guia", "cambios", "tarjetas", "votar", "avisos", "soporte", "eventos", "ranking", "r", "sv", "crew", "pais", "global", "llave", "cuenta", "ajustes", "inventario", "tag", "ligas", "competencias", "competencia", "salon", "videos", "socios", "socio", "tienda", "pase", "plazas", "pro", "colabora", "postula", "postulaciones"], "alias": {"comunidad/rival": "rival", "comunidad/publicaciones": "publicaciones", "comunidad/crews": "crews", "comunidad/invita": "invitar", "comunidad/invitar": "invitar", "ranking/ligas": "ligas", "premium": "pase/premium", "verificar": "cuenta/verificar", "misiones": "pase/misiones", "ranking/misiones": "pase/misiones", "duelos": "ranking/duelos", "reels": "videos", "mundo": "socios"}}, L = {}, i;
+  var N = {"todos": 0, "quietas": ["entrada", "tag", "colabora", "postula", "postulaciones", "soporte", "ajustes", "cambios", "socio", "dashboard", "mods"], "cuenta": ["", "publico", "tuyo", "inventario"], "listas": ["comunidad", "publicaciones", "rival", "invitar", "crews", "", "entrada", "guia", "cambios", "tarjetas", "votar", "avisos", "soporte", "eventos", "ranking", "r", "sv", "crew", "pais", "global", "llave", "cuenta", "ajustes", "inventario", "tag", "ligas", "competencias", "competencia", "salon", "videos", "socios", "socio", "tienda", "pase", "plazas", "pro", "colabora", "postula", "postulaciones", "dashboard", "mods"], "alias": {"comunidad/rival": "rival", "comunidad/publicaciones": "publicaciones", "comunidad/crews": "crews", "comunidad/invita": "invitar", "comunidad/invitar": "invitar", "ranking/ligas": "ligas", "premium": "pase/premium", "verificar": "cuenta/verificar", "misiones": "pase/misiones", "ranking/misiones": "pase/misiones", "duelos": "ranking/duelos", "reels": "videos", "mundo": "socios"}}, L = {}, i;
   for (i = 0; i < N.listas.length; i++) L[N.listas[i]] = 1;
   function tramo() {
     var r = /^#\//.test(location.hash) ? location.hash.slice(2)
@@ -160,8 +160,8 @@
     if (window.__lgQuieta) return;
     var cg = window.__lgCgForzar || mazo('lg:mazo-f', ['afiches', 'competitivo', 'pared', 'batalla', 'llave', 'disco', 'crews', 'calle']);
     var fo = innerWidth / Math.max(1, innerHeight) < 0.8 ? 'cel' : 'pc';
-    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=98537831' };
-    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=98537831'], ['style', '/nueva/carga.css?v=98537831']].forEach(function (x) {
+    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=b8cf12d4' };
+    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=b8cf12d4'], ['style', '/nueva/carga.css?v=b8cf12d4']].forEach(function (x) {
       var l = document.createElement('link'); l.rel = 'preload'; l.as = x[0]; l.href = x[1]; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
     });
     return;
@@ -633,7 +633,7 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
   }
   // 🎬 la nueva trae la suya (web/src/nueva/carga/carga.js). Si no llega, esta pantalla se va cuando la app tiene los datos
   if (window.__lgCual === 'nueva') {
-    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=98537831"><script src="/nueva/carga.js?v=98537831"><\/script>');
+    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=b8cf12d4"><script src="/nueva/carga.js?v=b8cf12d4"><\/script>');
     return;
   }
   try {

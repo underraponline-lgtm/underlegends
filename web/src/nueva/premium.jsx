@@ -36,7 +36,7 @@ export function useYaPremium() {
 /** Abre la ventana desde cualquier página */
 export const abrirPremium = () => { try { W.dispatchEvent(new Event('lg:premium')); } catch (e) { /* sin ventana */ } };
 
-const LETRAS = [['Caveat Brush', 400], ['Anton', 400], ['Barlow Condensed', 700], ['Space Mono', 700]];
+const LETRAS = [['New Rocker', 400], ['Sedgwick Ave Display', 400], ['Rubik Wet Paint', 400], ['Metal Mania', 400]];
 const letra = ([f, w]) => ({ fontFamily: "'" + f + "'", fontWeight: w, fontStretch: '100%', textTransform: 'none' });
 
 function Adentro({ liga, dc, ir, cerrar }) {

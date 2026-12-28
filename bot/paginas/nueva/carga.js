@@ -43,11 +43,10 @@
     el.setAttribute('data-f', G.n);
     Q('.lg-pie').setAttribute('data-q', QUIEN[G.n] || '');
 
-    // ── el sonido: la firma de ese fondo y, si sonó, la de salir. El navegador sólo lo deja si ya tocaste la página o la
-    // visitas mucho; si no, espera un toque mientras carga, y si no tocas entra callada. En una vuelta corta, callada
-    // 📱 Safari en iPhone nunca lo deja sin un toque: se baja desde el principio (antes se pedía al tocar y llegaba tarde) y en
-    // pantallas táctiles se dice que se toque (`lg-son`, 28/12/2026)
-    var ax = null, bf = {}, ya = !primera || !!obj('lg:ajx').callado || !!(navigator.connection && navigator.connection.saveData), sono = false;
+    // ── el sonido: la firma de ese fondo y la de salir, en TODAS las cargas (Dlx, 28/12/2026: «este sonido siempre habrá»). Se baja
+    // desde el principio. Si el navegador no deja sonar sin un toque (el iPhone, nunca), se pregunta «¿Estás listo?»: el «Sí»
+    // vale mientras carga, y si ya cargó, espera. Quien apagó los sonidos en Ajustes o ahorra datos entra sin pregunta
+    var ax = null, bf = {}, ya = !!obj('lg:ajx').callado || !!(navigator.connection && navigator.connection.saveData), sono = false;
     var baja = function (k) {
       if (!bf[k]) bf[k] = fetch(G.r2 + '/web/carga-' + k + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (b) { return ax.decodeAudioData(b); }).catch(function () { return null; });
       return bf[k];
@@ -60,8 +59,23 @@
         s.buffer = b; g.gain.value = v; s.connect(g); g.connect(ax.destination); s.start();
       });
     };
-    var son = null;
-    var una = function () { if (ya || h.classList.contains('lg-sale') || !ax || ax.state !== 'running') return; ya = true; sono = true; if (son) son.remove(); toca(G.n, 0.8); baja('sale'); };
+    // la pregunta, y lo que espera a que contesten
+    var son = null, alSi = null;
+    var si = function (ms) { if (son) { son.remove(); son = null; el.setAttribute('aria-hidden', 'true'); } if (alSi) { var f = alSi; alSi = null; setTimeout(f, ms); } };
+    var una = function () { if (ya || h.classList.contains('lg-sale') || !ax || ax.state !== 'running') return; ya = true; sono = true; toca(G.n, 0.8); baja('sale'); si(900); };
+    var pide = function () {
+      if (ya || !ax) return false;
+      if (ax.state === 'running') { una(); return false; }
+      if (!son) {
+        son = document.createElement('div'); son.className = 'lg-lis';
+        son.innerHTML = '<b>¿Estás listo?</b><button type="button">Sí</button>';
+        el.appendChild(son);
+        // la carga no se lee en voz alta; la pregunta sí
+        el.removeAttribute('aria-hidden'); Q('.lg-c').setAttribute('aria-hidden', 'true');
+        try { son.lastChild.focus({ preventScroll: true }); } catch (e) { /* sin foco */ }
+      }
+      return true;
+    };
     // 🍏 lo mismo que los beats de las historias (`beats.js`, tanda 4): el modo silencio calla este audio y no el de la radio, así
     // que se pide «reproducción» mientras carga; y en el teléfono cuenta SOLTAR el dedo, no apoyarlo. Quien apagó la radio
     // no lo pide: ahí manda su interruptor
@@ -76,18 +90,16 @@
     var dedo = function (e) {
       if (!ax || ya || h.classList.contains('lg-sale') || (e && e.type === 'pointerdown' && e.pointerType !== 'mouse')) return;
       fuerte();
-      if (ax.state === 'running') una(); else ax.resume().then(una, function () { /* no deja */ });
+      if (ax.state === 'running') { una(); return; }
+      ax.resume().then(una, function () { /* no deja */ });
+      // tocó y el teléfono no lo deja sonar: entra igual
+      if (son && (!e || e.type !== 'pointerdown')) setTimeout(function () { if (!ya) { ya = true; si(0); } }, 1200);
     };
     var OIDOS = ['pointerdown', 'keydown', 'touchend', 'pointerup', 'click'];
     if (!ya) {
       try { ax = new (W.AudioContext || W.webkitAudioContext)(); baja(G.n); } catch (e) { ax = null; ya = true; }
       OIDOS.forEach(function (e) { addEventListener(e, dedo, { passive: true, capture: true }); });
-      if (ax) setTimeout(function () {
-        if (ya || ax.state === 'running' || !matchMedia('(pointer: coarse)').matches) return;
-        son = document.createElement('span'); son.className = 'lg-son';
-        son.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg>Toca y suena';
-        el.appendChild(son);
-      }, 500);
+      if (ax) { ax.onstatechange = una; setTimeout(pide, 500); }
     }
 
     // ── entra: la letra lista, y la foto decodificada antes de mostrarla ──
@@ -165,7 +177,7 @@
         if (lleno) return;
         lleno = true;
         el.classList.add('lleno'); dice('Listo');
-        setTimeout(function () {
+        var sale = function () {
           h.classList.add('lg-sale');
           if (sono) toca('sale', 0.7);
           setTimeout(function () {
@@ -175,7 +187,8 @@
             if (ax) setTimeout(function () { ax.close(); suelta(); }, 4000);
             precargar();
           }, quieto ? 300 : 1700);
-        }, quieto ? 80 : 300);
+        };
+        if (pide()) alSi = sale; else setTimeout(sale, quieto ? 80 : 300);
       };
       cifras.animate(k, { duration: du, fill: 'forwards' }).finished.then(alFin, alFin);
       setTimeout(alFin, du + 900);

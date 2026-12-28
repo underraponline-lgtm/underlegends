@@ -13,3 +13,7 @@
 #sfm .sf-pz li span{text-align:right}
 #sfm .sf-rs li.na{display:block;padding:18px;background:#15151c}
 #sfm .sf-rs li.na b{display:block;font-size:28px;line-height:1;margin-bottom:6px}
+#sfm .sf-op.no :disabled{opacity:.45;background:#fff;color:#111}
+#sfm .sf-c.w ::placeholder{color:#5c5c66}
+#sfm .sf-bn .sf-lo{flex:none;aspect-ratio:1;object-fit:cover}
+#sfm .sf-lo img{display:block;width:100%;height:100%}
