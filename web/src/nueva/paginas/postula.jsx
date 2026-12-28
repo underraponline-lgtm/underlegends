@@ -9,23 +9,29 @@
 // manda con `POST /api/postular {puesto, r:{exp,disp,porq,extra}, sv:[g…]}` (bot/postulaciones.js, `rutaWeb()`).
 // ⚠️ EL FORMULARIO PIDE LO MISMO QUE EL DE HOY, en el servidor de DRA: tu experiencia, cuándo puedes, por qué quieres
 // entrar y la pregunta del puesto. Ni un campo más: tu nombre y tu país van con tu cuenta.
-// ⚠️ MIENTRAS `on` VENGA APAGADO no se dibuja un formulario que no manda nada: el botón lleva a donde hoy sí funciona,
-// el canal de postulaciones de DRA. Ahí sí va la palabra «Discord»: hay que hacerlo allá.
+// ⚠️ La edad que dibuja la maqueta NO se pide: `/api/postular` no la recibe, y un dato así no se manda por otro lado.
+// ⚠️ El formulario lo ve cualquiera, con o sin cuenta: al mandar sin cuenta se entra primero y lo escrito sigue ahí.
+// Mientras `on` venga apagado, mandar dice que hoy se hace en el canal de postulaciones de DRA y lo enlaza.
+// ⚠️ EL SUELDO (Dlx, 27/12): 500 Puntos de Tienda cada lunes desde el lunes 4 de enero y Premium mientras se cobra;
+// se pausa a las cuatro semanas sin ayudar. No hay pago por evento, ni «del mes» por puesto, ni marco, ni constancia:
+// en su lugar, 1.000 Puntos al mes al mejor de cada una de cuatro áreas.
+// La tarjeta de staff sale de `POST /api/avisos/racha {solo:'staff'}` (bot/staff_lunes.js, `tuyo()`), con 3 eventos o más.
 // ⚠️ Sólo 401 es «entra con tu cuenta». Con 503 o cualquier otra falla se conserva lo que se ve y lo escrito, y se
 // ofrece probar de nuevo. Lo escrito se guarda en la pestaña: si sales a entrar o a verificarte, sigue ahí.
-// ⚠️ Lo que dice «Qué ganas» tiene que ser cierto hoy: es lo mismo que contesta el botón «Beneficios» de DRA.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './postula.css?inline';
 import { limpio, quienMira, siglaDe } from '../../liga.js';
 import { CANAL_DRA, GUILD_DRA } from '../../../../bot/postulaciones.js';
-import { Boton, Escudo, Hora, escena } from '../piezas.jsx';
+import { Bandera, Boton, Escudo, Hora, escena } from '../piezas.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
 export const ESCENAS = {
   hero: 'web/ia-dragon-rosa.webp',
+  pdt: 'web/k-pdt.webp',
+  premium: 'web/k-insignia-premium.webp',
   org: 'web/po-org.webp',
   jur: 'web/po-jur.webp',
   host: 'web/po-host.webp',
@@ -48,9 +54,21 @@ const PU = {
     q: ['¿Qué harías en la página?', 'Llaves, videos, nombres, comentarios, o contarle a más gente'] },
 };
 const ORDEN = ['org', 'jur', 'host', 'dj', 'web'];
-const GANAS = [['Tu rol del puesto', 'y tu lugar en el equipo que hace los eventos'], ['Las herramientas de la Liga', 'el bot en vivo, las llaves y el panel de los eventos'],
-  ['Tu trabajo, a la vista', 'los eventos que organizas, votas, presentas o musicalizas quedan en la página'], ['Una sola postulación', 'y te conocen todos los servidores que buscan gente']];
-const GANAS_WEB = [['Premium', 'mientras estés ayudando en la página'], ['Tu rol de Staff Web', 'y tu lugar en el equipo de la Liga'], ['Herramientas propias', 'para arreglar llaves, nombres y videos']];
+const SUELDO = '500 Puntos de Tienda cada lunes';
+// lo que ganas: [imagen de `ESCENAS` o '', título, bajada]; `0` abre «Y aparte»
+const ganas = (x) => [['pdt', SUELDO, 'Desde el lunes 4 de enero. No es dinero.'], ['premium', 'Premium', 'mientras cobres tu sueldo'],
+  ['', 'Tu tarjeta de staff', x === 'web' ? 'con tu puesto y tus ayudas' : 'con tu puesto y tus eventos'], 0]
+  .concat(x === 'web' ? [['', 'Tu rol de Staff Web', 'y tu lugar en el equipo de la Liga'], ['', 'Herramientas propias', 'para arreglar llaves, nombres y videos']]
+    : [['', 'Tu nombre en la página y en los videos', 'en cada evento que ayudes'], ['', '1.000 Puntos al mes', 'al mejor de cada una de las cuatro áreas del equipo']]);
+// el color de la tarjeta de staff de cada puesto
+const CT = { org: ['#E41373', '#fff'], jur: ['#29B298', '#030304'], host: ['#e8641b', '#030304'], dj: ['#1d63c4', '#fff'], web: ['#d9d9e0', '#030304'] };
+const AREAS = [['Más constancia', 'Quien ayudó más semanas seguidas'], ['Más gente', 'Quien llenó más sus eventos'], ['Su gente vuelve', 'Los raperos repiten en sus eventos'], ['Jurado más activo', 'Quien votó más batallas']];
+// qué cambia al postularte en cada servidor (los textos de la maqueta, por sigla)
+const EQ = { DRA: ['Te lee la directiva', 'Si hace falta, te llaman para una entrevista.'], FFA: ['Por puesto', 'Un formulario corto para cada uno, y uno abierto a la vez.'],
+  DDF: ['Tu experiencia', 'Dónde ayudaste, por qué quieres el puesto y qué días puedes.'], URB: ['Por etapas', 'Te leen, te entrevistan y haces una compe de prueba.'],
+  SNK: ['Tu criterio', 'Tu experiencia y tu tiempo. Si eres jurado, cómo votas.'], FVS: ['Con entrevista', 'Qué vas a hacer para mantener tu puesto, y después hablan.'],
+  DDS: ['Preguntas por puesto', 'Al organizador le piden dos ideas de eventos.'], WOF: ['Preguntas por puesto', 'Cómo armas una compe, cómo votas o qué beats pones.'],
+  FDS: ['Del 1 al 10', 'Cuánto vas a estar activo, por qué tú y qué ya hiciste.'] };
 const TAREAS_WEB = ['Confirmar quién es quién en las llaves', 'Revisar las batallas en video que sube la gente', 'Corregir nombres y banderas', 'Reportar errores de la página', 'Moderar los comentarios', 'Contarle a más gente que existe'];
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const HORAS = ['En la tarde', 'En la noche', 'En la madrugada', 'En la mañana', 'A cualquier hora'];
@@ -58,8 +76,8 @@ const ESTADO = { p: ['En revisión', ''], e: ['Te piden entrevista', 'a'], a: ['
 const PREGUNTAS = [['¿Necesito experiencia?', 'No. Toca «Es mi primera vez» y sigue con lo demás.'],
   ['¿Cuántas puedo mandar?', 'Una por puesto y hasta tres al día, con diez minutos entre una y otra. Cuando te contestan, puedes mandar otra para ese puesto.'],
   ['¿Quién decide?', 'El equipo de cada servidor, no un bot. Uno puede decir que sí y otro que no.'],
-  ['¿Y si me dicen que no?', 'Te avisa la campana, y puedes volver a postularte cuando quieras.'],
-  ['¿Me pagan?', 'No con dinero. Lo que ganas hoy está arriba, en «Qué ganas».'],
+  ['¿Y si me dicen que no?', 'El motivo te llega sólo a ti. En ese servidor queda marcado que esta vez no.'],
+  ['¿Me pagan?', 'Con Puntos de Tienda y Premium, no con dinero. Son 500 Puntos cada lunes desde el lunes 4 de enero, y es uno solo aunque ayudes en varias comunidades.'],
   ['¿Tengo que estar verificado?', 'Sí. Tu postulación va con tu nombre de rapero y tu país, que salen de tu cuenta verificada. Es gratis y tarda un minuto.'],
   ['¿Quién lee lo que escribo?', 'El equipo de cada servidor que elijas. En algunos llega a su canal de postulaciones y también la ve su gente. La Liga borra lo que guarda a los 90 días.']];
 const BORRADOR = 'lg:borrador:postula';
@@ -77,7 +95,7 @@ export default function Postula({ liga, ruta, ir }) {
   const deRuta = PU[ruta.partes[0]] ? ruta.partes[0] : '';
   const [k, setK] = useState(deRuta || (PU[b0.k] ? b0.k : 'host'));
   const [F, setF] = useState(() => Object.assign({}, F0, b0.F && typeof b0.F === 'object' ? b0.F : {}));
-  const [des, setDes] = useState(['tod', 'dra', 'yo'].includes(b0.des) ? b0.des : 'tod');
+  const [des, setDes] = useState(['tod', 'pri', 'dra', 'yo'].includes(b0.des) ? b0.des : 'tod');
   const [mios, setMios] = useState(() => (Array.isArray(b0.sel) ? b0.sel : []));   // los que eliges tú, con «Yo elijo»
   const [D, setD] = useState(null);              // lo que contestó GET /api/postular
   const [falla, setFalla] = useState('');        // '' · 'entrar' (401) · 'red'
@@ -85,7 +103,9 @@ export default function Postula({ liga, ruta, ir }) {
   const [mal, setMal] = useState({});            // qué falta: {campo: true}
   const [msg, setMsg] = useState('');
   const [ocupado, setOcupado] = useState(false);
-  const [llego, setLlego] = useState(null);      // {k, a: [nombres]} de la que acabas de mandar
+  const [llego, setLlego] = useState(null);      // {k, a: [nombres], r} de la que acabas de mandar
+  const [staff, setStaff] = useState(null);      // lo tuyo en el equipo, o null
+  const [todos, setTodos] = useState(false);     // en el celular, «Quién busca gente» entero
   const forma = useRef(null), caja = useRef(null);
   useEffect(() => { document.title = 'Postulaciones · Under Legends'; }, []);
   useEffect(() => { if (deRuta) setK(deRuta); }, [deRuta]);
@@ -100,7 +120,15 @@ export default function Postula({ liga, ruta, ir }) {
     return () => { vivo = false; };
   }, [con, dc && dc.id, vuelta]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (!con) { setStaff(null); return undefined; }
+    let vivo = true;
+    fetch('/api/avisos/racha', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ solo: 'staff' }) })
+      .then((x) => (x.ok ? x.json() : null)).then((d) => { if (vivo) setStaff(d && d.staff ? d.staff : null); }).catch(() => {});
+    return () => { vivo = false; };
+  }, [con, dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const dentro = con && falla !== 'entrar';
+  const apagada = !!(D && !D.on);
   const on = !!(D && D.on);
   const dra = (D && D.dra) || GUILD_DRA;
   // de qué servidor de la Liga es cada destino: el número va dentro de la dirección de su logo
@@ -111,7 +139,8 @@ export default function Postula({ liga, ruta, ir }) {
   }, [liga]);
   const destinos = useMemo(() => [{ g: dra, n: 'DRA', dra: true }].concat(((D && D.destinos) || []).filter((x) => x && x.g && x.g !== dra).map((x) => ({ g: x.g, n: limpio(x.n || '') || 'Servidor' }))), [D, dra]);
   const corto = (x) => (x.dra ? 'DRA' : svDe[x.g] ? siglaDe(svDe[x.g]) : x.n.split(' ')[0].slice(0, 9));
-  const elegidos = k === 'web' ? [dra] : des === 'dra' ? [dra] : des === 'yo' ? destinos.filter((x) => mios.includes(x.g)).map((x) => x.g) : destinos.map((x) => x.g);
+  const principales = destinos.filter((x) => x.dra || (svDe[x.g] && (liga.svs[svDe[x.g]] || {}).tier === 1));
+  const elegidos = k === 'web' ? [dra] : des === 'dra' ? [dra] : des === 'pri' ? principales.map((x) => x.g) : des === 'yo' ? destinos.filter((x) => mios.includes(x.g)).map((x) => x.g) : destinos.map((x) => x.g);
   const p = PU[k];
   const mias = (D && Array.isArray(D.mias) ? D.mias : []).slice().sort((a, b) => (b.t || 0) - (a.t || 0));
   const abierta = (x) => (x.donde || []).some((d) => d.estado === 'p' || d.estado === 'e');
@@ -139,13 +168,15 @@ export default function Postula({ liga, ruta, ir }) {
       return;
     }
     if (!elegidos.length) { setMsg('Elige al menos un servidor.'); return; }
+    if (!con) { entrar(); return; }
+    if (apagada) { setMsg('Las postulaciones desde la página todavía no están abiertas. Por ahora se mandan en el servidor de DRA.'); return; }
     setOcupado(true); setMsg('');
     fetch('/api/postular', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ puesto: k, r, sv: elegidos }) })
       .then((x) => x.json().catch(() => ({})).then((d) => Object.assign({}, d, { st: x.status }))).catch(() => ({ st: 0 }))
       .then((d) => {
         setOcupado(false);
         if (d.ok) {
-          setLlego({ k, a: Array.isArray(d.llego) ? d.llego.map((x) => limpio(String(x))) : [] });
+          setLlego({ k, r, a: Array.isArray(d.llego) ? d.llego.map((x) => limpio(String(x))) : [] });
           setF(Object.assign({}, F, { exp: '', porq: '', extra: Object.assign({}, F.extra, { [k]: '' }) }));
           setVuelta((v) => v + 1);
           return;
@@ -166,30 +197,20 @@ export default function Postula({ liga, ruta, ir }) {
   };
 
   // qué va en el botón grande de arriba
-  const paso = !dentro ? 'entrar' : !verificado ? 'verificar' : !D ? (falla ? 'falla' : 'carga') : !on ? 'dra' : enviada || recien ? 'enviada' : 'form';
-  const boton = paso === 'entrar' ? <Boton onClick={entrar}>Entrar</Boton>
-    : paso === 'verificar' ? <Boton onClick={() => ir('verificar')}>Verificarme</Boton>
-      : paso === 'dra' ? <Boton href={EN_DRA} rel="noopener noreferrer">Postularme en DRA</Boton>
-        : paso === 'enviada' ? <Boton onClick={bajar}>Ver la que mandaste</Boton>
-          : paso === 'falla' ? <Boton onClick={() => setVuelta((v) => v + 1)}>Probar de nuevo</Boton>
-            : <Boton onClick={bajar} cargando={paso === 'carga'}>{'Postularme: ' + p.n}</Boton>;
-  const nota = paso === 'entrar' || paso === 'verificar' ? 'Para postularte necesitas tu cuenta verificada. Es gratis.'
-    : paso === 'dra' ? 'Por ahora las postulaciones se mandan en el servidor de DRA, en Discord. Muy pronto, también desde aquí.'
-      : paso === 'falla' ? 'No pudimos ver tus postulaciones. Lo que escribiste sigue aquí.'
-        : 'Son cuatro preguntas cortas. ' + (k === 'web' ? 'La ve el equipo de la Liga.' : 'Tú eliges a qué servidores va.');
-  const guia = (
-    <div className="po-gu">
-      <h2 className="gr" id="pof1"><span>Postúlate:</span> <span>{p.n}</span></h2>
-      <p className="po-gt">{paso === 'dra' ? 'Hoy se manda en el servidor de DRA. Es el mismo formulario.' : 'Primero, tu cuenta. Así el equipo sabe quién eres y tú recibes la respuesta.'}</p>
-      <ol>
-        <li className={dentro ? 'ya' : 'va'}><b className="gr">1</b><div><h3>Entra a la Liga</h3><p>{dentro ? 'Ya entraste.' : 'Con la cuenta que usas para rapear con nosotros. Si no tienes, la creas ahí mismo, gratis.'}</p></div></li>
-        <li className={!dentro ? '' : verificado ? 'ya' : 'va'}><b className="gr">2</b><div><h3>Verifícate</h3><p>{verificado ? 'Ya estás verificado.' : 'Tu nombre de rapero y tu país. Tarda un minuto.'}</p></div></li>
-        <li className={paso === 'dra' ? 'va' : ''}><b className="gr">3</b><div><h3>Contesta cuatro preguntas</h3><p>Tu experiencia, cuándo puedes, por qué quieres entrar y «{p.q[0]}»</p></div></li>
-      </ol>
-      {boton}
-    </div>
-  );
-  const quienes = recien && recien.a.length ? recien.a : enviada ? (enviada.donde || []).map((d) => limpio(d.n || '')) .filter(Boolean) : [];
+  const sv2 = (g) => (g === dra ? 'DRA' : svDe[g] || '');
+  const evDe = (g) => { const x = sv2(g); return x && r2 ? { backgroundImage: "url('" + r2 + '/web/ev-' + siglaDe(x) + ".webp')" } : undefined; };
+  const hecha = enviada || recien;
+  const boton = !dentro ? <Boton onClick={entrar}>Entrar</Boton>
+    : !verificado ? <Boton onClick={() => ir('verificar')}>Verificarme</Boton>
+      : hecha ? <Boton onClick={bajar}>Ver la que mandaste</Boton>
+        : <Boton onClick={bajar}>{'Postularme: ' + p.n}</Boton>;
+  const quienes = recien && recien.a.length ? recien.a : enviada ? (enviada.donde || []).map((d) => limpio(d.n || '')).filter(Boolean) : [];
+  // tu tarjeta de staff: la tuya si ya ayudaste en tres eventos; si no, cómo será
+  const esStaff = !!(staff && (staff.ev >= 3 || staff.web));
+  const nombre = limpio((dc && dc.rapero) || (yo.k ? liga.nombreDe(yo.k, '') : '') || '') || 'Tu nombre';
+  const fila = yo.k && liga.quienK ? liga.quienK(yo.k) : null;
+  const semanas = esStaff && staff.desde ? Math.max(1, Math.round((Date.now() - Date.parse(staff.desde)) / 6048e5) || 1) : 0;
+  const enDra = <a className="lk" href={EN_DRA} target="_blank" rel="noopener noreferrer">Abrir las postulaciones de DRA, en Discord</a>;
   return (
     <main id="pom">
       <nav className="po-vol" aria-label="Dónde estás"><div className="an">
@@ -208,11 +229,13 @@ export default function Postula({ liga, ruta, ir }) {
             {ORDEN.map((x) => (
               <button type="button" key={x} aria-pressed={x === k} style={fondo(x)} onClick={() => elegir(x)}>
                 {mias.some((m) => m.puesto === x && abierta(m)) || (llego && llego.k === x) ? <i>Enviada</i> : null}
-                <b className="gr">{PU[x].n}</b><span>{PU[x].d}</span>
+                <b className="gr">{PU[x].n}</b><span>{PU[x].d}</span><em>500 Puntos de Tienda por semana</em>
               </button>
             ))}
           </div>
-          <div className="po-cta">{boton}<p>{nota}</p></div>
+          <div className="po-cta">{boton}
+            <p>{!dentro || !verificado ? 'Para postularte necesitas tu cuenta verificada. Es gratis.' : 'Son cuatro preguntas cortas. ' + (k === 'web' ? 'La ve el equipo de la Liga.' : 'Tú eliges a qué servidores va.')}
+              <b>El equipo cobra con Puntos de Tienda y Premium, no con dinero.</b></p></div>
         </div>
       </section>
 
@@ -220,12 +243,12 @@ export default function Postula({ liga, ruta, ir }) {
         <section className="po-mi" aria-labelledby="pomi1"><div className="an">
           {mias.slice(0, 3).map((m, i) => (
             <div key={m.id} className={i ? 'po-otra' : undefined}>
-              <div className="po-ca"><h2 className="gr" id={i ? undefined : 'pomi1'}>{i ? (PU[m.puesto] || {}).n || 'Otra postulación' : 'Tu postulación'}</h2>
+              <div className="po-ca"><h2 className="gr" id={i ? undefined : 'pomi1'}>{(m.donde || []).some((d) => d.estado === 'a' || d.estado === 't') ? 'Te aceptaron' : 'Tu postulación'}</h2>
                 <p>Como {(PU[m.puesto] || {}).n || 'parte del equipo'}{m.t ? <>, la mandaste <Hora t={m.t} /></> : null}. Cada servidor contesta por su cuenta, y te avisa la campana.</p></div>
               <ul className="po-es">
-                {(m.donde || []).map((d) => { const e = ESTADO[d.estado] || ESTADO.p, sv = d.g === dra ? 'DRA' : svDe[d.g]; return (
-                  <li key={d.g} className={e[1] || undefined}>{sv && liga.svs[sv] ? <Escudo sv={sv} t={72} className="po-lo" /> : <span className="po-lo po-ini" style={{ '--z': '72px' }} aria-hidden="true">{(limpio(d.n || '') || '?').slice(0, 2).toUpperCase()}</span>}
-                    <b className="gr">{d.g === dra ? 'DRA' : sv ? siglaDe(sv) : limpio(d.n || '').slice(0, 12)}</b><span>{e[0]}</span></li>); })}
+                {(m.donde || []).map((d) => { const e = ESTADO[d.estado] || ESTADO.p, sv = sv2(d.g); return (
+                  <li key={d.g} className={e[1] || undefined} style={evDe(d.g)}>{sv && liga.svs[sv] ? <Escudo sv={sv} t={72} className="po-lo" /> : <span className="po-lo po-ini" style={{ '--z': '72px' }} aria-hidden="true">{(limpio(d.n || '') || '?').slice(0, 2).toUpperCase()}</span>}
+                    <b className="gr">{sv ? siglaDe(sv) : limpio(d.n || '').slice(0, 12)}</b><span>{e[0]}</span></li>); })}
               </ul>
             </div>
           ))}
@@ -235,21 +258,27 @@ export default function Postula({ liga, ruta, ir }) {
       <section className="po-f" ref={caja} aria-labelledby="pof1"><div className="an po-fg">
         <div className="po-iz" style={fondo(k)}>
           <div><h3 className="gr" role="heading" aria-level="2">Qué haces</h3><ul>{p.h.map((x) => <li key={x}>{x}</li>)}</ul></div>
-          <div><h3 className="gr">Qué ganas</h3>
-            <ul className="po-ga">{(k === 'web' ? GANAS_WEB : GANAS).map(([a, b]) => <li key={a}><i aria-hidden="true" /><span><b>{a}</b>{b}</span></li>)}</ul>
-            <p className="po-ej">No se paga con dinero. Si eliges varios servidores, cada uno decide por su cuenta.</p></div>
+          <div><h3 className="gr">Tu salario</h3>
+            <ul className="po-ga">{ganas(k).map((z) => (!z ? <li className="po-ex" key="ex"><h3 className="gr">Y aparte</h3></li>
+              : <li key={z[1]}>{z[0] && img(z[0]) ? <img src={img(z[0])} alt="" /> : <i aria-hidden="true" />}<span><b>{z[1]}</b>{z[2]}</span></li>))}</ul>
+            <p className="po-ej">¿No pudiste una semana? Cobras igual. Sólo se pausa si pasas cuatro semanas sin ayudar, y vuelve cuando ayudas otra vez.</p></div>
         </div>
         <div className="po-de" id="pode">
-          {paso === 'enviada' ? (
-            <div className="po-ok">
-              <h2 className="gr" id="pof1">Ya la mandaste</h2>
-              <p>Te postulaste como <b>{p.n}</b>. {quienes.length > 1 ? 'La están viendo ' + quienes.length + ' servidores.' : quienes.length ? 'La está viendo ' + quienes[0] + '.' : ''} La respuesta llega a tu campana, arriba.</p>
-              <p>En diez minutos puedes postularte a otro puesto. Hasta tres al día.</p>
-            </div>
-          ) : paso !== 'form' ? guia : (
+          {hecha ? (
+            <>
+              {recien && recien.r ? (
+                <dl className="po-dl">{[['Tu experiencia', recien.r.exp], ['Cuándo puedes', recien.r.disp], ['Por qué quieres entrar', recien.r.porq], [p.q[0], recien.r.extra]].map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+              ) : null}
+              <div className="po-ok">
+                <h2 className="gr" id="pof1">Ya la mandaste</h2>
+                <p>Te postulaste como <b>{p.n}</b>. {quienes.length > 1 ? 'La están viendo ' + quienes.length + ' servidores.' : quienes.length ? 'La está viendo ' + quienes[0] + '.' : ''} La respuesta llega a tu campana, arriba.</p>
+                <p>En 10 minutos puedes postularte a otro puesto. Hasta tres al día.</p>
+              </div>
+            </>
+          ) : (
             <form id="pofm" ref={forma} noValidate onSubmit={mandar}>
               <h2 className="gr" id="pof1"><span>Postúlate:</span> <span>{p.n}</span></h2>
-              <div className="po-ca2"><label htmlFor="poexp" className={mal.exp ? 'mal' : undefined}>Tu experiencia{F.pri ? ' (si quieres)' : ''}</label>
+              <div className="po-ca2"><label htmlFor="poexp" className={mal.exp ? 'mal' : undefined}>Tu experiencia{F.pri ? ' (opcional)' : ''}</label>
                 <button type="button" aria-pressed={F.pri} onClick={() => pon({ pri: !F.pri })}>{F.pri ? '✓ ' : ''}Es mi primera vez</button></div>
               <textarea id="poexp" rows={2} maxLength={400} value={F.exp} onChange={(e) => pon({ exp: e.target.value })}
                 placeholder={F.pri ? 'Si has rapeado o ayudado en algo, cuéntalo' : 'Dónde y cuánto tiempo: servidores, plazas, ligas'} />
@@ -261,43 +290,65 @@ export default function Postula({ liga, ruta, ir }) {
               <textarea id="poporq" rows={2} maxLength={400} placeholder="Qué le aportarías al equipo" value={F.porq} onChange={(e) => pon({ porq: e.target.value })} />
               <label htmlFor="poext" className={mal.extra ? 'mal' : undefined}>{p.q[0]}</label>
               <textarea id="poext" rows={2} maxLength={400} placeholder={p.q[1]} value={F.extra[k] || ''} onChange={(e) => pon({ extra: Object.assign({}, F.extra, { [k]: e.target.value }) })} />
-              <p className="po-nt">Tu nombre y tu país ya van con tu cuenta.</p>
             </form>
           )}
         </div>
       </div></section>
 
       <div className="po-pap">
-        {paso === 'form' ? (
-          <div className="po-dd"><div className="an" id="podd">
-            <h2 className="gr">¿A quién se la mandamos?</h2>
-            <div className="po-ds">
-              {k === 'web' ? <p>El staff de la página trabaja con la Liga entera, así que ésta va directo a DRA, la casa de la Liga.</p>
+        <div className="po-dd"><div className="an" id="podd">
+          <h2 className="gr">{hecha ? (quienes.length > 1 ? 'La mandaste a ' + quienes.length : quienes.length ? 'La mandaste a ' + quienes[0] : 'Ya la mandaste') : '¿A quién se la mandamos?'}</h2>
+          <div className="po-ds">
+            {hecha ? <p>Cada servidor contesta por su cuenta. La respuesta llega a tu campana, arriba.</p>
+              : k === 'web' ? <p>El staff de la página trabaja con la Liga entera, así que ésta va directo a DRA, la casa de la Liga.</p>
                 : [['tod', destinos.length > 1 ? 'A los ' + destinos.length + ' que buscan gente' : 'A quien busca gente', destinos.length > 1 ? 'Tienen las postulaciones abiertas' : 'Hoy sólo DRA las tiene abiertas'],
-                  ['dra', 'Sólo a DRA', 'La casa de la Liga'], ['yo', 'Yo elijo', 'Toca abajo los que quieras']].filter((x) => destinos.length > 1 || x[0] === 'tod')
+                  ['pri', 'A los ' + principales.length + ' principales', lista(principales.map(corto))],
+                  ['dra', 'Sólo a DRA', 'La casa de la Liga'], ['yo', 'Yo elijo', 'Toca abajo los que quieras']].filter((x) => x[0] !== 'pri' || (principales.length > 1 && principales.length < destinos.length))
                   .map(([v, t, q]) => <button type="button" key={v} aria-pressed={des === v} onClick={() => { setDes(v); if (v === 'yo' && !mios.length) setMios([dra]); setMsg(''); }}><b>{t}</b><span>{q}</span></button>)}
+          </div>
+          <div className="po-sv" role="group" aria-label="Los servidores">
+            {destinos.map((x) => { const sv = sv2(x.g); return (
+              <button type="button" key={x.g} aria-pressed={elegidos.includes(x.g)} disabled={k === 'web' || !!hecha} title={x.n}
+                onClick={() => { const base = des === 'yo' ? mios : elegidos; setDes('yo'); setMios(base.includes(x.g) ? base.filter((g) => g !== x.g) : base.concat(x.g)); setMsg(''); }}>
+                {sv && liga.svs[sv] ? <Escudo sv={sv} t={56} className="po-lo" /> : <span className="po-lo po-ini" style={{ '--z': '56px' }} aria-hidden="true">{x.n.slice(0, 2).toUpperCase()}</span>}
+                <b>{corto(x)}</b><span>Busca</span>
+              </button>); })}
+          </div>
+          <div className="po-ab">
+            <div className="po-en">
+              {hecha ? <Boton tono="n" onClick={() => { const o = ORDEN.find((x) => x !== k && !mias.some((m) => m.puesto === x && abierta(m))) || k; elegir(o, true); }}>Ver otro puesto</Boton>
+                : <Boton type="submit" form="pofm" cargando={ocupado}>{con ? 'Mandar postulación' : 'Entrar y mandarla'}</Boton>}
+              <p role="alert" className={msg ? 'mal' : undefined}>{hecha ? 'En 10 minutos puedes mandar otra.' : msg ? <>{msg} {apagada ? enDra : null}</>
+                : !con ? 'Entras con tu cuenta y lo que escribiste sigue aquí.'
+                  : k === 'web' ? 'La lee el equipo de la Liga.' : elegidos.length ? 'La lee el equipo de ' + (elegidos.length > 1 ? 'cada uno de los ' + elegidos.length : lista(destinos.filter((x) => elegidos.includes(x.g)).map(corto))) + '. En algunos servidores llega a su canal de postulaciones y también la ve su gente.' : 'Todavía no elegiste a nadie.'}</p>
             </div>
-            <div className="po-sv" role="group" aria-label="Los servidores">
-              {destinos.map((x) => { const sv = x.dra ? 'DRA' : svDe[x.g]; return (
-                <button type="button" key={x.g} aria-pressed={elegidos.includes(x.g)} disabled={k === 'web'} title={x.n}
-                  onClick={() => { const base = des === 'yo' ? mios : elegidos; setDes('yo'); setMios(base.includes(x.g) ? base.filter((g) => g !== x.g) : base.concat(x.g)); setMsg(''); }}>
-                  {sv && liga.svs[sv] ? <Escudo sv={sv} t={56} className="po-lo" /> : <span className="po-lo po-ini" style={{ '--z': '56px' }} aria-hidden="true">{x.n.slice(0, 2).toUpperCase()}</span>}
-                  <b>{corto(x)}</b><span>Busca</span>
-                </button>); })}
-            </div>
-            <div className="po-ab">
-              <div className="po-en">
-                <Boton type="submit" form="pofm" cargando={ocupado}>Mandar postulación</Boton>
-                <p role="alert" className={msg ? 'mal' : undefined}>{msg || (k === 'web' ? 'La lee el equipo de la Liga.' : elegidos.length ? 'La lee el equipo de ' + (elegidos.length > 1 ? 'cada uno de los ' + elegidos.length : lista(destinos.filter((x) => elegidos.includes(x.g)).map(corto))) + '. En algunos servidores llega a su canal de postulaciones y también la ve su gente.' : 'Todavía no elegiste a nadie.')}</p>
-              </div>
-            </div>
-          </div></div>
-        ) : null}
+          </div>
+        </div></div>
         <section className="po-pr" aria-labelledby="popr1"><div className="an">
           <h2 className="gr" id="popr1">Antes de mandarla</h2>
           <div className="po-fq">{PREGUNTAS.map(([a, b]) => <details key={a}><summary><h3>{a}</h3></summary><p>{b}</p></details>)}</div>
         </div></section>
       </div>
+
+      <section className="po-ts" aria-labelledby="pots1">
+        <div className="an">
+          <div><h2 className="gr" id="pots1">Tu tarjeta de staff</h2>
+            <p>Desde que te aceptan tienes la tuya, con tu puesto y tu bandera. Es aparte de tu tarjeta de rapero.</p>
+            <p>El número sube cada vez que ayudas, y nadie te lo quita.</p>
+            {esStaff ? null : <i className="po-mu">Así será la tuya</i>}</div>
+          <div className="po-tjs" aria-hidden="true">
+            {ORDEN.map((x, i) => (
+              <div key={x} className={'po-tj' + (x === k ? ' on' : '')} style={{ '--i': i, '--c': CT[x][0], '--t': CT[x][1], '--f': img(x) ? "url('" + img(x) + "')" : 'none' }}>
+                <b className="n">{esStaff ? staff.ev || 0 : 0}<small>{x === 'web' ? 'ayudas' : 'eventos'}</small></b><i>Staff</i>
+                {fila && fila.cc ? <Bandera cc={fila.cc} /> : null}
+                <strong>{nombre}</strong><span><b>{semanas}</b> semanas</span><span><b>{esStaff ? (staff.roles || []).length || 1 : 0}</b> {esStaff && (staff.roles || []).length === 1 ? 'puesto' : 'puestos'}</span><em>{PU[x].n}</em>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="an po-mq"><h3 className="gr">Cada mes, 1.000 Puntos al mejor de cada área</h3>
+          <ol>{AREAS.map(([a, b]) => <li key={a}><b className="gr">{a}</b><h4>{b}</h4><p>1.000 Puntos de Tienda, además de tu sueldo.</p></li>)}</ol></div>
+      </section>
 
       <section className="po-si" aria-labelledby="posi1"><div className="an">
         <h2 className="gr" id="posi1">Qué pasa después</h2>
@@ -308,25 +359,25 @@ export default function Postula({ liga, ruta, ir }) {
         </ol>
       </div></section>
 
-      {on && destinos.length > 1 ? (
-        <section className="po-qu" aria-labelledby="poqu1"><div className="an">
-          <div className="po-ca"><h2 className="gr" id="poqu1">Quién busca gente</h2>
-            <p>Estos {destinos.length} servidores tienen las postulaciones abiertas hoy. Lo tuyo lo escribes una sola vez. Cada uno las abre y las cierra cuando quiere.</p></div>
-          <ul>
-            {destinos.map((x) => { const sv = x.dra ? 'DRA' : svDe[x.g], s = sv && liga.svs[sv]; return (
-              <li key={x.g}><button type="button" disabled={!s} onClick={() => ir('sv/' + encodeURIComponent(siglaDe(sv)))}>
-                {s ? <Escudo sv={sv} t={92} className="po-lo" /> : <span className="po-lo po-ini" style={{ '--z': '92px' }} aria-hidden="true">{x.n.slice(0, 2).toUpperCase()}</span>}
-                <span className="po-q1"><b className="gr">{corto(x)}</b>{s && s.tag ? <i>{limpio(s.tag)}</i> : null}</span>
-                <span className="po-q2"><b>{s ? limpio(s.nombre || '') || x.n : x.n}</b>Postulaciones abiertas</span>
-              </button></li>); })}
-          </ul>
-        </div></section>
-      ) : null}
+      <section className="po-qu" aria-labelledby="poqu1"><div className="an">
+        <div className="po-ca"><h2 className="gr" id="poqu1">Quién busca gente</h2>
+          <p>{destinos.length > 1 ? 'Estos ' + destinos.length + ' servidores tienen las postulaciones abiertas hoy. Lo tuyo lo escribes una sola vez; esto es lo que cambia en cada uno.'
+            : 'Hoy sólo DRA tiene las postulaciones abiertas. Cada servidor las abre y las cierra cuando quiere, y aparece aquí solo.'}</p></div>
+        <ul className={(destinos.length > 1 ? '' : 'u') + (todos ? '' : ' corto')}>
+          {destinos.map((x) => { const sv = sv2(x.g), s = sv && liga.svs[sv], q = (sv && EQ[siglaDe(sv)]) || ['Postulaciones abiertas', 'Lo que escribes arriba le llega a su equipo.']; return (
+            <li key={x.g}><button type="button" disabled={!s} style={evDe(x.g)} onClick={() => ir('sv/' + encodeURIComponent(siglaDe(sv)))}>
+              {s ? <Escudo sv={sv} t={92} className="po-lo" /> : <span className="po-lo po-ini" style={{ '--z': '92px' }} aria-hidden="true">{x.n.slice(0, 2).toUpperCase()}</span>}
+              <span className="po-q1"><b className="gr">{corto(x)}</b>{s && s.tag ? <i>{limpio(s.tag)}</i> : null}</span>
+              <span className="po-q2"><b>{q[0]}</b>{q[1]}</span>
+            </button></li>); })}
+        </ul>
+        {destinos.length > 3 ? <button type="button" className="po-ve" aria-expanded={todos} onClick={() => setTodos(!todos)}>{todos ? 'Ver menos servidores' : 'Ver los ' + destinos.length + ' servidores'}</button> : null}
+      </div></section>
 
       <section className="po-we" aria-labelledby="powe1"><div className="an">
         {escena(liga, 'premium') ? <img src={escena(liga, 'premium')} alt="" /> : null}
         <div><h2 className="gr" id="powe1">Cuida la página</h2>
-          <p>Mientras ayudas en la página tienes Premium. No hace falta saber programar.</p>
+          <p>500 Puntos de Tienda cada semana, igual que los demás. No hace falta saber programar.</p>
           <Boton tono="n" onClick={() => elegir('web', true)}>Postularme al staff de la página</Boton></div>
         <ul>{TAREAS_WEB.map((x) => <li key={x}>{x}</li>)}</ul>
       </div></section>
