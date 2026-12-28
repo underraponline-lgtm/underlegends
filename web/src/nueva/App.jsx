@@ -94,7 +94,7 @@ const Cargando = () => <main className="nv-cargando" role="status"><span>Cargand
 
 const TITULOS = { lobby: 'Under Legends', eventos: 'Eventos', ranking: 'Ranking', cuenta: 'Tu cuenta', perfiles: 'Perfil', llave: 'Llave', ligas: 'Ligas',
   comunidad: 'Comunidad', crews: 'Crews', tienda: 'Tienda', pase: 'Pase', videos: 'Videos', socios: 'Servidores', plazas: 'Plazas', colabora: 'Colabora', postula: 'Postulaciones',
-  entrada: 'Under Legends', guia: 'Guía', cambios: 'Changelog', sueltas: 'Soporte' };
+  entrada: 'Under Legends', guia: 'Guía', cambios: 'Changelog', tarjetas: 'Tarjetas', sueltas: 'Soporte' };
 
 export default function App() {
   const [D, setD] = useState(() => W.D || null);
