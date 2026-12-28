@@ -37236,15 +37236,70 @@
      0
     ]
    },
-   "prog": {},
-   "pts": {}
+   "prog": {
+    "19 FLEIVA WACK": [
+     1,
+     0,
+     4,
+     0,
+     0
+    ],
+    "BTRX": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
+    "Bloody": [
+     2,
+     0,
+     1,
+     0,
+     0
+    ],
+    "Erian": [
+     0,
+     0,
+     4,
+     0,
+     0
+    ],
+    "LAST": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
+    "Makmah": [
+     2,
+     0,
+     2,
+     0,
+     0
+    ],
+    "Prosu": [
+     0,
+     1,
+     8,
+     0,
+     0
+    ]
+   },
+   "pts": {
+    "19 FLEIVA WACK": 300,
+    "Bloody": 1300,
+    "Makmah": 1300,
+    "Prosu": 600
+   }
   }
  },
  "suma": {
   ".SosaATR": 3100,
   "1200": 5100,
   "19": 900,
-  "19 FLEIVA WACK": 7000,
+  "19 FLEIVA WACK": 7300,
   "23": 600,
   "3279 🇧🇭": 300,
   "99 🇨🇱": 1000,
@@ -37293,7 +37348,7 @@
   "Benjixo": 2200,
   "Berrun": 600,
   "Blaxx": 300,
-  "Bloody": 6400,
+  "Bloody": 7700,
   "Blue": 300,
   "Blurryface": 1000,
   "Bocto": 300,
@@ -37506,7 +37561,7 @@
   "Mad dog": 600,
   "Magic": 900,
   "Majiztral": 6600,
-  "Makmah": 16800,
+  "Makmah": 18100,
   "Malva": 300,
   "Manolito🇨🇴": 300,
   "Manteca mantecosa 🇨🇾": 300,
@@ -37581,7 +37636,7 @@
   "Poxe": 300,
   "Presagio": 5100,
   "Prodigy": 300,
-  "Prosu": 6300,
+  "Prosu": 6900,
   "Provenza": 7500,
   "Pulido": 300,
   "Puppy": 1000,

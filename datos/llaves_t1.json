@@ -92034,5 +92034,131 @@
    "min": 57,
    "v": 1
   }
+ },
+ "851": {
+  "dia": "2026-12-28",
+  "escala": "8-15",
+  "fecha": "28/12",
+  "links": [
+   "https://discord.com/channels/1469009547971526659/1470097588635176960/1587223380170506271"
+  ],
+  "n": 851,
+  "nombre": "BATTLEWORD",
+  "participantes": 9,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "19 FLEIVA WACK",
+       "BTRX"
+      ],
+      "19 FLEIVA WACK",
+      ""
+     ],
+     [
+      [
+       "Bloody",
+       "Prosu"
+      ],
+      "Bloody",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "LAST"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Miniboy 🇨🇱",
+       "lil🇦🇷"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Bloody",
+       "19 FLEIVA WACK"
+      ],
+      "Bloody",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Erian"
+      ],
+      "Makmah",
+      "Walk-in 1: erian"
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Bloody",
+       "Makmah"
+      ],
+      "Bloody",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "DDF",
+  "tabla": [
+   [
+    "Bloody",
+    "Campeón",
+    7500
+   ],
+   [
+    "Makmah",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "19 FLEIVA WACK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "BTRX",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Prosu",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 58,
+   "v": 1
+  }
  }
 }

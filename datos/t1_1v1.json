@@ -2295,6 +2295,12 @@
   [847, "26/12", "CH", "cuartos", "linkel", "Gus", "linkel", "Gus"],
   [847, "26/12", "CH", "semifinales", "MCO", "kaotiko 92", "MCO", "kaotiko 92"],
   [847, "26/12", "CH", "semifinales", "linkel", "Salmón", "linkel", "Salmón"],
-  [847, "26/12", "CH", "final", "linkel", "MCO", "linkel", "MCO"]
+  [847, "26/12", "CH", "final", "linkel", "MCO", "linkel", "MCO"],
+  [851, "28/12", "DDF", "cuartos", "19 FLEIVA WACK", "BTRX", "19 FLEIVA WACK", "BTRX"],
+  [851, "28/12", "DDF", "cuartos", "Bloody", "Prosu", "Bloody", "Prosu"],
+  [851, "28/12", "DDF", "cuartos", "Makmah", "LAST", "Makmah", "LAST"],
+  [851, "28/12", "DDF", "semifinales", "Bloody", "19 FLEIVA WACK", "Bloody", "19 FLEIVA WACK"],
+  [851, "28/12", "DDF", "semifinales", "Makmah", "Erian", "Makmah", "Erian", "Walk-in 1: erian"],
+  [851, "28/12", "DDF", "final", "Bloody", "Makmah", "Bloody", "Makmah"]
  ]
 }
