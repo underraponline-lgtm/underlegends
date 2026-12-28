@@ -6,18 +6,19 @@
 // Qué dirección abre qué:  #/videos            la página
 //                          #/videos/<id>       la página con ese video abierto (los links que ya circulan; `#/reels/…` también)
 // ⚠️ El catálogo entero se baja una vez (`/videos_liga.json`) y se busca aquí, en el navegador; el de afuera
-// (`/videos_fuera.json`) sólo cuando alguien elige buscar afuera.
-// ⚠️ Sin dato no hay pieza: sin cortos no hay puertas ni fila; sin minutazos no hay sección. Comentar un video y votar
-// quién ganó no se dibujan: todavía no tienen de dónde salir.
+// (`/videos_fuera.json`) entra solo cuando lo demás ya se ve, y ahí «Todo» mezcla los de la Liga y los de afuera, uno y uno.
+// ⚠️ Sin dato no hay pieza: sin cortos no hay puertas ni fila; sin minutazos no hay sección. Comentar un video no se
+// dibuja: todavía no tiene de dónde salir. Tampoco «Pro» y «Under»: el catálogo de afuera no lo dice.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { quienMira, siglaDe } from '../../liga.js';
 import { usarCss } from '../../css.js';
 import css from './videos.css?inline';
-import { Cara, Escudo, escena } from '../piezas.jsx';
+import { Cara, Escudo, Foto, escena } from '../piezas.jsx';
 import { BarraSonando } from './eventos_grabaciones.jsx';
-import { TIPOS, buscaAfuera, esServidor, esTipo, genteDe, llano, mil, pasaTexto, quieto, subDe, useAngosta, useCatalogo, useMios } from './videos_datos.jsx';
-import { Carta, DER, Flecha, IZQ, Mini, Titulo, VentanaCortos, VentanaVideo, nombreDe, videosDe } from './videos_piezas.jsx';
+import { RONDAS, TIPOS, buscaAfuera, esServidor, esTipo, eventoDe, fechaTxt, genteDe, llano, mil, partir, pasaTexto, quieto, subDe, useAngosta, useCatalogo, useMios } from './videos_datos.jsx';
+import { Carta, DER, Flecha, IZQ, Mini, Titulo, VentanaCortos, VentanaVideo, deFuente, nombreDe, videosDe } from './videos_piezas.jsx';
 import { Suma, Tuyas } from './videos_tuyos.jsx';
+import { usarCssAnotar } from './eventos_anotar.jsx';
 
 const Equis = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>;
 /** Baja hasta una sección de la página (vive en el shadow root) */
@@ -27,60 +28,97 @@ function bajarA(id) {
   if (el) el.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' });
 }
 
-/** 1. En pantalla: cinco para elegir, que pasan solos */
-function EnPantalla({ liga, picks, abrir, ahora }) {
+/** Lo que dice de cada video la portada: la ronda y el evento, y cuándo salió */
+const digo = (x, ahora) => { const a = [RONDAS[x.r], eventoDe(x)].filter(Boolean).join(' de '), f = fechaTxt(x.f, ahora); return [a, x.fuera || !x.canal || x.nuestro ? '' : 'En ' + x.canal, f ? 'Salió el ' + f : ''].filter(Boolean).join('. ') + '.'; };
+const esLargo = (x) => { const p = partir(x.t); return (p.lados.length ? p.lados.join('') : x.t).length > 30; };
+/** 1. En pantalla: cinco para elegir, y adentro de la misma escena las tres puertas a los cortos */
+function EnPantalla({ liga, picks, abrir, ahora, puertas, abrirCortos }) {
   const [sel, setSel] = useState(0);
-  const [solos, setSolos] = useState(true);
-  const i = Math.min(sel, picks.length - 1);
-  const p = picks[i];
-  const x = p.x;
+  const [tomo, setTomo] = useState(false);
+  const caja = useRef(null), T = useRef(null);
+  const i = Math.min(sel, picks.length - 1), x = picks[i].x, kk = picks[i].kk;
+  // pasan solos cada 20 s, hasta que tocas uno; quietos si el mouse está encima, si no se ven o si pediste menos movimiento
+  useEffect(() => {
+    if (tomo || picks.length < 2 || quieto()) return undefined;
+    const r = setInterval(() => {
+      const el = caja.current;
+      if (!el || document.hidden || el.matches(':hover') || el.matches(':focus-within')) return;
+      const b = el.getBoundingClientRect();
+      if (b.bottom > 200 && b.top < window.innerHeight / 2) setSel((n) => (n + 1) % picks.length);
+    }, 20000);
+    return () => clearInterval(r);
+  }, [tomo, picks.length]);
+  // el alto se reserva para el texto más largo: cambiar de video no mueve la página
+  useEffect(() => {
+    const el = T.current;
+    if (!el) return undefined;
+    const mide = () => {
+      const c = el.cloneNode(true);
+      c.style.cssText = 'position:absolute;visibility:hidden;min-height:0;width:' + el.clientWidth + 'px';
+      el.parentNode.appendChild(c);
+      let m = 0;
+      picks.forEach((p) => {
+        c.className = 'vd-tx' + (esLargo(p.x) ? ' lar' : '');
+        c.children[1].textContent = nombreDe(p.x); c.children[2].textContent = digo(p.x, ahora);
+        m = Math.max(m, c.offsetHeight);
+      });
+      c.remove();
+      el.style.setProperty('--al', m + 'px');
+    };
+    mide();
+    window.addEventListener('resize', mide);
+    if (document.fonts) document.fonts.ready.then(mide).catch(() => {});
+    return () => window.removeEventListener('resize', mide);
+  }, [picks, ahora]);
   const fondo = escena(liga, 'escena');
   return (
-    <section className={'vd-es' + (solos ? ' rt' : '')} aria-label="En pantalla" id="vdes"
-      onAnimationEnd={(e) => { if (e.animationName === 'vd-rt' && solos) setSel((i + 1) % picks.length); }}>
-      {fondo ? <img className="vd-ef" src={fondo} alt="" /> : null}
+    <section className="vd-es" aria-label="En pantalla" ref={caja}>
+      {fondo ? <img src={fondo} alt="" /> : null}
       <div className="an">
         <div className="vd-pa">
-          <div className="vd-sc">
-            <button type="button" aria-label={'Ver entero: ' + nombreDe(x)} onClick={(e) => abrir(x, e.currentTarget)}><Mini x={x} grande lazy={false} sello={false} /></button>
-          </div>
-          <div className="vd-tx">
-            <p className="kk">{p.kk}</p>
+          <div className="vd-sc"><button type="button" aria-label={'Ver entero: ' + nombreDe(x)} onClick={() => abrir(x)}><Mini x={x} grande lazy={false} sello={false} /></button></div>
+          <div className={'vd-tx' + (esLargo(x) ? ' lar' : '')} ref={T}>
+            <p className="kk">{kk}</p>
             <Titulo x={x} />
-            <p>{subDe(x, ahora)}</p>
-            <button type="button" className="bt" onClick={(e) => abrir(x, e.currentTarget)}>Verlo entero</button>
+            <p>{digo(x, ahora)}</p>
+            <button type="button" className="bt" onClick={() => abrir(x)}>Verlo entero</button>
           </div>
-          {picks.length > 1 ? <button type="button" className="vd-rb" onClick={() => setSolos((v) => !v)}>{solos ? 'Pausar' : 'Pasar solos'}</button> : null}
         </div>
         {picks.length > 1 ? (
-          <div className="vd-ca" role="group" aria-label="Cambiar lo que está en pantalla">
-            {picks.map((q, n) => (
-              <button type="button" key={q.x.i} aria-pressed={n === i} onClick={() => { setSel(n); setSolos(false); }}>
-                <Mini x={q.x} sello={false} /><b>{q.x.t}</b>
-              </button>
-            ))}
-          </div>
+          <div className="vd-cx"><div className="vd-ca" role="group" aria-label="Cambiar lo que está en pantalla">
+            {picks.map((q, n) => <button type="button" key={q.x.i} aria-pressed={n === i} onClick={() => { setSel(n); setTomo(true); }}><Mini x={q.x} sello={false} /><b>{nombreDe(q.x)}</b></button>)}
+          </div></div>
+        ) : null}
+        {puertas.length ? (
+          <div className="vd-pu">{puertas.map((p) => (
+            <button type="button" key={p.k} onClick={() => abrirCortos(p.f)}>
+              <i aria-hidden="true">{p.xs.slice(0, 3).map((y) => <img key={y.i} src={'https://i.ytimg.com/vi/' + encodeURIComponent(y.i) + '/mqdefault.jpg'} alt="" loading="lazy" />)}</i>
+              <span><b className="gr">{p.t}</b><span>{p.d}</span></span>
+              <small>{mil(p.xs.length)}<i>cortos</i></small>
+            </button>
+          ))}</div>
         ) : null}
       </div>
     </section>
   );
 }
 
-/** Las tres puertas a los cortos */
-function Puertas({ puertas, abrirCortos }) {
-  if (!puertas.length) return null;
-  return (
-    <div className="vd-pz"><div className="an"><div className={'vd-pu n' + puertas.length}>
-      {puertas.map((p) => (
-        <button type="button" key={p.k} onClick={() => abrirCortos(p.xs, 0, p.t)}>
-          <i aria-hidden="true">{p.xs.slice(0, 3).map((x) => <img key={x.i} src={'https://i.ytimg.com/vi/' + encodeURIComponent(x.i) + '/mqdefault.jpg'} alt="" loading="lazy" />)}</i>
-          <span><b className="gr">{p.t}</b>{p.d}</span>
-          <small>{mil(p.xs.length)}</small>
-        </button>
-      ))}
-    </div></div></div>
-  );
-}
+// los minutazos: de quién es y cómo es
+const MZ_NOM = /^(?:el )?minutazo (?:de )?/i;
+const quienMz = (x) => {
+  const p = partir(x.t);
+  if (p.lados[0]) return p.lados[0].replace(MZ_NOM, '');
+  if (x.gente.length === 1) return x.gente[0].n;
+  const m = /minutazo de (.+?)(?: en | contra | con |$)/i.exec(x.t.replace(/^.*(?:tem[aá]tica|respuesta) - /i, 'minutazo de ').split('|')[0]);
+  const u = /minutazo libre/i.test(x.t) ? x.t.split('|').pop() : m ? m[1] : nombreDe(x);
+  return u.trim().slice(0, 26);
+};
+// «10 minutazos que…» y «Los mejores minutazos» son varios: van en Minutazos del buscador, no en esta lista de uno por rapero
+const esUno = (x) => !/minutazos/i.test(x.t);
+const comoMz = (x) => { const p = partir(x.t); return p.lados.length ? 'contra ' + p.lados.slice(1).join(' y ') : /tem[aá]tica/i.test(x.t) ? 'con temática' : /respuesta/i.test(x.t) ? 'de respuesta' : 'libre'; };
+/** Dos listas, uno y uno */
+const teje = (a, b) => { const o = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) o.push(a[i]); if (b[i]) o.push(b[i]); } return o; };
+const limpioNom = (s) => String(s || '');
 
 /** Una tira que se desliza de costado: se le va el fundido de la derecha al llegar al final */
 function Tira({ className, children, ...resto }) {
@@ -93,6 +131,7 @@ function Tira({ className, children, ...resto }) {
 
 export default function Videos({ liga, ruta, ir }) {
   usarCss('n-videos', css);
+  usarCssAnotar();   // la barra de lo que suena es la de Eventos
   const cat = useCatalogo(liga);
   const mios = useMios();
   const angosta = useAngosta(640);
@@ -110,6 +149,9 @@ export default function Videos({ liga, ruta, ir }) {
   const [mz, setMz] = useState(0);
   const rodillo = useRef(null);
   useEffect(() => { document.title = 'Videos · Under Legends'; }, []);
+  // lo de afuera entra solo, cuando lo de la Liga ya se ve
+  const hayL = !!cat.liga;
+  useEffect(() => { if (!hayL) return undefined; const r = setTimeout(cat.pedirFuera, 900); return () => clearTimeout(r); }, [hayL]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const L = cat.liga || [];
   const todo = useMemo(() => (cat.fuera ? L.concat(cat.fuera) : L), [L, cat.fuera]);
@@ -119,25 +161,39 @@ export default function Videos({ liga, ruta, ir }) {
   const largos = useMemo(() => L.filter((x) => !x.co), [L]);
 
   // ── abrir ──
+  const cortosTodos = useMemo(() => cortosL.concat((cat.fuera || []).filter((x) => x.co)), [cortosL, cat.fuera]);
+  const nomSv = (s) => limpioNom((liga.svs[s] && liga.svs[s].nombre) || (liga.tambien[s] && liga.tambien[s].nombre) || siglaDe(s));
+  // lo que sigue, con su porqué: del mismo evento, de quien rapea, del mismo canal
   const lasQueSiguen = (x) => {
-    const pool = (x.fuera ? cat.fuera || [] : largos).filter((y) => !y.co && y.i !== x.i);
-    const ks = new Set(x.ks);
-    const a = pool.filter((y) => y.ks.some((k) => ks.has(k)));
-    const b = pool.filter((y) => y.canal === x.canal && !a.includes(y));
-    return a.concat(b).slice(0, 6);
+    const u = new Set([x.i]), o = [], ev = eventoDe(x);
+    const pool = todo.filter((y) => !y.co && y.fuera === x.fuera && !mios.menos.has(y.canal));
+    const mete = (l, m) => l.forEach((y) => { if (!u.has(y.i) && o.length < 6) { u.add(y.i); o.push([y, m(y)]); } });
+    const gs = x.ks.slice().sort().join();
+    if (ev && !x.mz) mete(pool.filter((y) => y.canal === x.canal && eventoDe(y) === ev).slice(0, 3), (y) => (gs && y.ks.slice().sort().join() === gs ? 'De esta misma batalla' : 'Del mismo evento'));
+    x.gente.forEach((g) => mete(pool.filter((y) => y.ks.includes(g.k)).slice(0, 2), () => 'Otra de ' + g.n));
+    const de = (y) => 'De ' + (y.sv && !y.fuera ? nomSv(y.sv) : y.canal);
+    mete(pool.filter((y) => y.canal === x.canal && y.mz === x.mz), de);
+    mete(pool.filter((y) => y.mz === x.mz), de);
+    return o;
+  };
+  const abrirCorto = (x, f = '', lista = null) => {
+    const base = (lista || []).filter((y) => y.co), r = cortosTodos.filter((y) => deFuente(y, f) && !mios.menos.has(y.canal));
+    const xs = [...new Set((base.some((y) => y.i === x.i) ? base : [x]).concat(r))];
+    setVideo(null);
+    setCortos({ xs, i: xs.findIndex((y) => y.i === x.i), f });
   };
   const abrir = (x, lista) => {
-    if (x.co) {
-      const xs = (Array.isArray(lista) ? lista : x.fuera ? (cat.fuera || []) : cortosL).filter((y) => y.co);
-      const n = xs.findIndex((y) => y.i === x.i);
-      setVideo(null);
-      setCortos(n >= 0 ? { xs, i: n, titulo: '' } : { xs: [x], i: 0, titulo: '' });
-      return;
-    }
+    if (x.co) { abrirCorto(x, '', Array.isArray(lista) ? lista : null); return; }
+    const l = (Array.isArray(lista) ? lista : []).filter((y) => !y.co), n = l.findIndex((y) => y.i === x.i);
     setCortos(null);
-    setVideo({ x, cola: lasQueSiguen(x) });
+    setVideo({ x, cola: lasQueSiguen(x), i: n, n: n >= 0 ? l.length : 0 });
   };
-  const abrirCortos = (xs, i, titulo) => { if (xs.length) { setVideo(null); setCortos({ xs, i, titulo: titulo || '' }); } };
+  const abrirCortos = (f = '') => { const x = cortosTodos.find((y) => deFuente(y, f)); if (x) abrirCorto(x, f); };
+  const otraFuente = (f) => setCortos((c) => {
+    if (!c) return c;
+    const x = c.xs[c.i], r = cortosTodos.filter((y) => deFuente(y, f)), xs = deFuente(x, f) ? [...new Set([x].concat(r))] : r;
+    return xs.length ? { xs, i: 0, f } : c;
+  });
   const cerrarVideo = () => { setVideo(null); if (ruta.partes[0]) ir('videos'); };
   const cerrarCortos = () => { setCortos(null); if (ruta.partes[0]) ir('videos'); };
 
@@ -149,7 +205,7 @@ export default function Videos({ liga, ruta, ir }) {
     const x = porId[pedido];
     if (!x) { if (!cat.fuera) cat.pedirFuera(); return; }
     abierto.current = pedido;
-    if (x.co) setCortos({ xs: (x.fuera ? cat.fuera : cortosL).filter((y) => y.co), i: Math.max(0, (x.fuera ? cat.fuera : cortosL).filter((y) => y.co).findIndex((y) => y.i === x.i)), titulo: '', solo: true });
+    if (x.co) { abrirCorto(x); setCortos((c) => Object.assign({}, c, { solo: true })); }
     else setVideo({ x, cola: lasQueSiguen(x), solo: true });
   }, [pedido, cat.liga, cat.fuera]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -166,17 +222,22 @@ export default function Videos({ liga, ruta, ir }) {
   }, [largos, liga]);
 
   const puertas = useMemo(() => [
-    { k: 't', t: 'Ver cortos', d: 'Uno tras otro', xs: cortosL },
-    { k: 'ul', t: 'Los nuestros', d: 'De Under Legends', xs: cortosL.filter((x) => x.nuestro) },
-    { k: 'ot', t: 'Otros canales', d: 'De los servidores', xs: cortosL.filter((x) => !x.nuestro) },
-  ].filter((p) => p.xs.length), [cortosL]);
+    { k: 't', f: '', t: 'Ver cortos', d: 'Uno tras otro', xs: cortosTodos },
+    { k: 'ul', f: 'ul', t: 'Los nuestros', d: 'De Under Legends', xs: cortosTodos.filter((x) => x.nuestro) },
+    { k: 'ot', f: 'ot', t: 'Otros canales', d: 'De los servidores', xs: cortosTodos.filter((x) => !x.nuestro) },
+  ].filter((p) => p.xs.length), [cortosTodos]);
 
   // ── 2. el buscador ──
   const texto = llano(q);
-  const deQuien = (x) => !quien || (quien === 'ul' ? x.nuestro : quien === 'sig' ? x.ks.some((k) => liga.sigo(k)) : quien === 'gua' ? mios.guardados.has(x.i)
+  const crew = yo ? liga.crewDe(yo) : null;
+  const crewK = useMemo(() => new Set(((crew && crew.gente) || []).map((n) => (liga.fila(n) || {}).k).filter((k) => k && (!yo || k !== yo.k))), [crew, liga, yo]);
+  const pocos = useMemo(() => { const n = {}; L.forEach((x) => { if (x.sv) n[x.sv] = (n[x.sv] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a]); }, [L]);
+  const mas = pocos.length > 12 ? pocos.slice(11) : [];
+  const enSv = (x, s) => (s === 'mas' ? !x.fuera && mas.includes(x.sv) : esServidor(x, s));
+  const deQuien = (x) => !quien || (quien === 'ul' ? x.nuestro : quien === 'sig' ? x.ks.some((k) => liga.sigo(k)) : quien === 'crew' ? x.ks.some((k) => crewK.has(k)) : quien === 'gua' ? mios.guardados.has(x.i)
     : quien === 'vis' ? mios.vistos.has(x.i) : x.ks.includes(quien));
   const base = useMemo(() => todo.filter((x) => deQuien(x) && pasaTexto(x, texto)), [todo, quien, texto, mios.guardados.size, mios.vistos.size]); // eslint-disable-line react-hooks/exhaustive-deps
-  const lista = useMemo(() => { const l = base.filter((x) => esServidor(x, ser) && esTipo(x, tip)); return ord === 'a' ? l.slice().reverse() : l; }, [base, ser, tip, ord]);
+  const lista = useMemo(() => { const l = base.filter((x) => enSv(x, ser) && esTipo(x, tip)); const v = ord === 'a' ? l.slice().sort((a, b) => (a.f || '9').localeCompare(b.f || '9')) : l; return ser ? v : teje(v.filter((x) => !x.fuera), v.filter((x) => x.fuera)); }, [base, ser, tip, ord]); // eslint-disable-line react-hooks/exhaustive-deps
   const P = angosta ? 8 : 9;
   const paginas = Math.max(1, Math.ceil(lista.length / P));
   const pg = Math.min(pag, paginas - 1);
@@ -186,28 +247,31 @@ export default function Videos({ liga, ruta, ir }) {
 
   // quiénes: lo tuyo primero, después los que más salen en lo que se está mirando
   const afuera = buscaAfuera(ser);
-  const gente = useMemo(() => genteDe((afuera ? cat.fuera || [] : L), 16), [afuera, cat.fuera, L]);
+  const gente = useMemo(() => {
+    const a = genteDe(L, 16), b = genteDe(cat.fuera || [], 16);
+    return afuera ? b : ser ? a : teje(a.slice(0, 10), b.filter((g) => !a.some((x) => x[0] === g[0])).slice(0, 8));
+  }, [afuera, ser, cat.fuera, L]);
   const nQ = (f) => todo.filter(f).length;
   const chips = [
     nQ((x) => x.nuestro) ? ['ul', 'Los nuestros', nQ((x) => x.nuestro), null, 'ul'] : null,
     yo && nQ((x) => x.ks.includes(yo.k)) ? [yo.k, 'Tú', nQ((x) => x.ks.includes(yo.k)), yo.k] : null,
+    crewK.size && nQ((x) => x.ks.some((k) => crewK.has(k))) ? ['crew', 'Tu crew', nQ((x) => x.ks.some((k) => crewK.has(k))), [...crewK][0]] : null,
     yo && nQ((x) => x.ks.some((k) => liga.sigo(k))) ? ['sig', 'A quién sigues', nQ((x) => x.ks.some((k) => liga.sigo(k)))] : null,
     nQ((x) => mios.guardados.has(x.i)) ? ['gua', 'Guardados', nQ((x) => mios.guardados.has(x.i))] : null,
     nQ((x) => mios.vistos.has(x.i)) ? ['vis', 'Vistos', nQ((x) => mios.vistos.has(x.i))] : null,
-  ].filter(Boolean).concat(gente.filter((g) => !yo || g[0] !== yo.k).map((g) => [g[0], g[1], g[2], g[3] ? g[0] : null]));
+  ].filter(Boolean).concat(gente.filter((g) => !yo || g[0] !== yo.k).map((g) => [g[0], g[1], g[2], null]));
   const nombreQuien = () => { const c = chips.find((x) => x[0] === quien); return c ? (yo && quien === yo.k ? 'ti' : c[1]) : ''; };
 
   // servidores: cada uno cuenta con lo demás ya elegido; el que quedaría en cero se apaga, no desaparece
   const bs = useMemo(() => base.filter((x) => esTipo(x, tip)), [base, tip]);
-  const svs = useMemo(() => { const n = {}; L.forEach((x) => { if (x.sv) n[x.sv] = (n[x.sv] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a]); }, [L]);
-  const canales = useMemo(() => { const n = {}; (cat.fuera || []).forEach((x) => { n[x.canal] = (n[x.canal] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 12); }, [cat.fuera]);
-  const cuenta = (s) => bs.filter((x) => esServidor(x, s)).length;
+  const svs = mas.length ? pocos.slice(0, 11) : pocos;
+  const canales = useMemo(() => { const n = {}; (cat.fuera || []).forEach((x) => { n[x.canal] = (n[x.canal] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 6); }, [cat.fuera]);
+  const cuenta = (s) => bs.filter((x) => enSv(x, s)).length;
   const filaSv = (k, n, ico, c) => (
     <button type="button" key={k || 'todo'} aria-pressed={ser === k} disabled={c === 0 && ser !== k} onClick={() => { if (buscaAfuera(k)) cat.pedirFuera(); filtra(setSer)(k); }}>
       {ico}<span>{n}</span><small>{c == null ? '' : mil(c)}</small>
     </button>
   );
-  const nomSv = (s) => (liga.svs[s] && liga.svs[s].nombre) || (liga.tambien[s] && liga.tambien[s].nombre) || siglaDe(s);
 
   // resultados: siempre la misma cantidad de lugares. Si sobran, se llenan con algo parecido y se dice
   const visibles = lista.slice(pg * P, pg * P + P);
@@ -219,21 +283,26 @@ export default function Videos({ liga, ruta, ir }) {
     const cerca = lista.length ? pool.filter((x) => x.ks.some((k) => g.has(k) && k !== quien)) : [];
     return cerca.concat(pool.filter((x) => !cerca.includes(x))).slice(0, P - visibles.length);
   }, [visibles.length, lista, P, afuera, cat.fuera, cat.liga, L, quien]);
-  const dice = [texto ? 'con «' + q.trim() + '»' : '', quien ? (quien === 'gua' ? 'guardados' : quien === 'vis' ? 'ya vistos' : quien === 'sig' ? 'de quien sigues' : quien === 'ul' ? 'de Under Legends' : 'de ' + nombreQuien()) : '',
-    ser ? (ser === 'l' ? 'de la Liga' : ser === 'a' ? 'fuera de la Liga' : ser[0] === '@' ? 'de ' + ser.slice(1) : 'en ' + nomSv(ser)) : ''].filter(Boolean).join(' ');
-  const que = tip === 'f' ? ['final', 'finales'] : tip === 'c' ? ['corto', 'cortos'] : tip === 'm' ? ['minutazo', 'minutazos'] : tip === 'b' ? ['batalla', 'batallas'] : ['video', 'videos'];
+  const dice = [texto ? 'con «' + q.trim() + '»' : '', quien ? (quien === 'gua' ? 'guardados' : quien === 'vis' ? 'ya vistos' : quien === 'crew' ? 'de tu crew' : quien === 'sig' ? 'de quien sigues' : quien === 'ul' ? 'de Under Legends' : 'de ' + nombreQuien()) : '',
+    ser ? (ser === 'mas' ? 'en otros servidores' : ser === 'l' ? 'de la Liga' : ser === 'a' ? 'fuera de la Liga' : ser[0] === '@' ? 'de ' + ser.slice(1) : 'en ' + nomSv(ser)) : ''].filter(Boolean).join(' ');
   const estado = !cat.liga ? (cat.fallo ? 'No pude traer los videos. Prueba de nuevo en un rato.' : 'Cargando los videos')
     : afuera && cat.cargandoFuera ? 'Buscando afuera de la Liga'
-      : lista.length ? mil(lista.length) + ' ' + (lista.length === 1 ? que[0] : que[1]) + (dice ? ' ' + dice : '')
-        : 'No hay ' + que[1] + (dice ? ' ' + dice : '') + '.' + (relleno.length ? ' Mira estos.' : '');
+      : lista.length ? mil(lista.length) + ' ' + (lista.length === 1 ? 'video' : 'videos') + (dice ? ' ' + dice : '')
+        : <><b>No hay nada{dice ? ' ' + dice : ''}.</b>{relleno.length ? ' Mientras, mira esto.' : ''}</>;
 
   // ── 4. minutazos ──
-  const minutazos = useMemo(() => largos.filter((x) => x.mz).slice(0, 5), [largos]);
+  const minutazos = useMemo(() => teje(largos.filter((x) => x.mz && esUno(x) && !x.nuestro), largos.filter((x) => x.mz && esUno(x) && x.nuestro)).slice(0, 7), [largos]);
   const mzx = minutazos[Math.min(mz, minutazos.length - 1)];
 
   const fila = cortosL.slice(0, 14);
   const mueve = (d) => { const el = rodillo.current; if (el) el.scrollBy({ left: d * Math.max(240, el.clientWidth * 0.8), behavior: quieto() ? 'auto' : 'smooth' }); };
-  const total = L.length;
+  const nF = (cat.fuera || []).length;
+  const total = !cat.liga ? '' : nF ? mil(L.length + nF) + ' videos: ' + mil(L.length) + ' de la Liga y ' + mil(nF) + ' de afuera' : mil(L.length) + ' videos de la Liga';
+  const alSv = (s) => { limpiar(); setSer(s); setTimeout(() => bajarA('vdbu'), 60); };
+  // las flechas de los cortos se apagan en las puntas
+  const [punta, setPunta] = useState([true, false]);
+  const midePunta = () => { const el = rodillo.current; if (el) { const a = el.scrollLeft < 9, b = el.scrollLeft + el.clientWidth > el.scrollWidth - 9; setPunta((p) => (p[0] === a && p[1] === b ? p : [a, b])); } };
+  useEffect(midePunta, [fila.length]);
 
   return (
     <main className="vd" id="vdm">
@@ -241,26 +310,24 @@ export default function Videos({ liga, ruta, ir }) {
       <div className="vd-fj"><div className="an">
         <form role="search" onSubmit={(e) => { e.preventDefault(); bajarA('vdbu'); }}>
           <label className="ocu" htmlFor="vdin">Busca un rapero, un evento o un servidor</label>
-          <input id="vdin" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" placeholder="Rapero, evento o servidor" value={q}
-            onChange={(e) => { setQ(e.target.value); setPag(0); }} />
+          <input id="vdin" className="vd-in" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" placeholder="Rapero, evento o servidor" value={q}
+            onChange={(e) => { setQ(e.target.value); setQuien(''); setPag(0); }} />
           {q ? <button type="button" className="vd-bx" aria-label="Borrar lo escrito" onClick={() => { setQ(''); setPag(0); }}><Equis /></button> : null}
-          {q ? <button type="submit" className="vd-va">{lista.length ? 'Ver ' + mil(lista.length) : 'Ver'}</button> : null}
+          {q ? <button type="submit" className="vd-va" disabled={!lista.length}>{lista.length ? <>Ver {mil(lista.length)}<span className="vd-lg">{lista.length === 1 ? ' video' : ' videos'}</span></> : 'Nada'}</button> : null}
         </form>
       </div></div>
 
-      {picks.length ? <EnPantalla liga={liga} picks={picks} abrir={abrir} ahora={ahora} /> : null}
-      <Puertas puertas={puertas} abrirCortos={abrirCortos} />
+      {picks.length ? <EnPantalla liga={liga} picks={picks} abrir={abrir} ahora={ahora} puertas={puertas} abrirCortos={abrirCortos} /> : null}
 
       <section className="vd-bu" id="vdbu" aria-labelledby="vdb1"><div className="an">
         <div className="vd-ba">
-          <h2 className="gr" id="vdb1">{yo ? 'Busca tu batalla o la de quien sea' : 'Busca una batalla'}</h2>
-          <p className="vd-tot">{total ? mil(total) + ' videos de la Liga. Los de afuera se buscan cuando los pides.' : ''}</p>
+          <div><h2 className="gr" id="vdb1">{yo ? 'Busca tu batalla o la de quien sea' : 'Busca una batalla'}</h2><p className="vd-tot">{total}</p></div>
         </div>
         {chips.length ? (
           <Tira className="vd-no" role="group" aria-label="De quién">
             {chips.map(([k, n, c, cara, ul]) => (
               <button type="button" key={k} aria-pressed={quien === k} onClick={() => filtra(setQuien)(quien === k ? '' : k)}>
-                {ul ? <img className="vd-nu" src="/ul-blanco.png" alt="" /> : cara ? <Cara k={cara} n={n} t={46} /> : null}{n}<small>{mil(c)}</small>
+                {ul ? <img src="/ul-blanco.png" alt="" /> : cara ? <Cara k={cara} n={n} t={46} /> : null}{n}<small>{mil(c)}</small>
               </button>
             ))}
           </Tira>
@@ -268,17 +335,18 @@ export default function Videos({ liga, ruta, ir }) {
         <div className="vd-cu">
           <Tira className="vd-sv" role="group" aria-label="Servidor">
             {filaSv('', 'Todo', <i><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></i>, bs.length)}
-            {filaSv('l', 'Toda la Liga', <i>UL</i>, cuenta('l'))}
+            {filaSv('l', 'Toda la Liga', <Foto src={(liga.d.r2 || '') + '/web/k-liga.webp'} />, cuenta('l'))}
             {svs.map((s) => filaSv(s, nomSv(s), <Escudo sv={s} t={36} />, cuenta(s)))}
+            {mas.length ? filaSv('mas', 'Otros ' + mas.length + ' servidores', <i>+</i>, cuenta('mas')) : null}
             <p className="vd-fu">Fuera de la Liga</p>
             {filaSv('a', 'Todo lo de afuera', <i>+</i>, cat.fuera ? cuenta('a') : null)}
             {canales.map((c) => filaSv('@' + c, c, <i className="ca">{c.replace(/^(Los|La|El) /, '')[0]}</i>, cuenta('@' + c)))}
           </Tira>
-          <div className="vd-re">
+          <div>
             <div className="vd-fi">
               <Tira className="vd-ti" role="group" aria-label="Qué quieres ver">
                 {TIPOS.map(([k, n]) => {
-                  const c = base.filter((x) => esServidor(x, ser) && esTipo(x, k)).length;
+                  const c = base.filter((x) => enSv(x, ser) && esTipo(x, k)).length;
                   return <button type="button" key={k} aria-pressed={tip === k} disabled={!c && tip !== k} onClick={() => filtra(setTip)(k)}>{n}<small>{mil(c)}</small></button>;
                 })}
               </Tira>
@@ -287,7 +355,7 @@ export default function Videos({ liga, ruta, ir }) {
                 <button type="button" aria-pressed={ord === 'a'} onClick={() => filtra(setOrd)('a')}>Antiguos</button>
               </div>
             </div>
-            <p className="vd-st" role="status"><span>{estado}</span>{hayFiltro ? <button type="button" className="lk" onClick={limpiar}>Quitar filtros</button> : null}</p>
+            <p className="vd-st" role="status"><span>{estado}</span>{hayFiltro ? <span className="vd-sl">{tip === 'c' && lista.length ? <button type="button" className="lk" onClick={() => abrir(lista[0], lista)}>Verlos seguidos</button> : null}<button type="button" className="lk" onClick={limpiar}>Quitar filtros</button></span> : null}</p>
             <ul className="vd-gr">
               {visibles.map((x) => <li key={x.i}><Carta x={x} visto={mios.vistos.has(x.i)} ahora={ahora} abrir={(y) => abrir(y, lista)} /></li>)}
               {relleno.map((x) => <li key={x.i}><Carta x={x} visto={mios.vistos.has(x.i)} ahora={ahora} z={'También: ' + subDe(x, ahora)} abrir={(y) => abrir(y)} /></li>)}
@@ -305,23 +373,19 @@ export default function Videos({ liga, ruta, ir }) {
         <section className="vd-co" id="vdco" aria-labelledby="vdc1">
           <div className="an vd-cb">
             <div><h2 className="gr" id="vdc1">Cortos</h2><p>Lo mejor de una batalla, en vertical y al grano.</p></div>
-            <button type="button" className="bt vd-em" onClick={() => abrirCortos(cortosL, 0, '')}>Verlos seguidos</button>
+            <button type="button" className="bt" onClick={() => abrirCortos('')}>Verlos seguidos</button>
             <div className="vd-fl">
-              <button type="button" aria-label="Cortos anteriores" onClick={() => mueve(-1)}><Flecha d={IZQ} /></button>
-              <button type="button" aria-label="Más cortos" onClick={() => mueve(1)}><Flecha d={DER} /></button>
+              <button type="button" aria-label="Cortos anteriores" disabled={punta[0]} onClick={() => mueve(-1)}><Flecha d={IZQ} /></button>
+              <button type="button" aria-label="Más cortos" disabled={punta[1]} onClick={() => mueve(1)}><Flecha d={DER} /></button>
             </div>
           </div>
-          <div className="vd-ro" ref={rodillo} role="group" aria-label="Cortos" tabIndex={0}>
-            {fila.map((x, n) => (
-              <button type="button" key={x.i} onClick={() => abrirCortos(cortosL, n, '')}>
-                <Mini x={x} alta /><b>{x.t}</b><small>{subDe(x, ahora)}</small>
+          <div className="vd-ro" ref={rodillo} role="group" aria-label="Cortos" tabIndex={0} onScroll={midePunta}>
+            {fila.map((x) => (
+              <button type="button" key={x.i} onClick={() => abrirCorto(x, '', fila)}>
+                <Mini x={x} alta sello={false} /><b>{nombreDe(x)}</b><small>{[RONDAS[x.r], x.sv ? siglaDe(x.sv) : x.canal].filter(Boolean).join(', ')}</small>
               </button>
             ))}
-            {cortosL.length > fila.length ? (
-              <button type="button" className="mas" onClick={() => abrirCortos(cortosL, fila.length, '')}>
-                <span className="gr">{mil(cortosL.length - fila.length)} más</span><i>Verlos seguidos</i>
-              </button>
-            ) : null}
+            <button type="button" className="mas" onClick={() => { limpiar(); setTip('c'); bajarA('vdbu'); }}><span className="gr">Todos los cortos</span><i>Son {mil(cortosTodos.length)}</i></button>
           </div>
         </section>
       ) : null}
@@ -332,19 +396,19 @@ export default function Videos({ liga, ruta, ir }) {
             <h2 className="gr" id="vdm1">Un minuto, sin parar</h2>
             <p>Eso es un minutazo: sesenta segundos y nadie te corta.</p>
             <div className="vd-ml" role="group" aria-label="Elige un minutazo">
-              {minutazos.map((x, n) => <button type="button" key={x.i} aria-pressed={x === mzx} onClick={() => setMz(n)}><span>{nombreDe(x)}</span><small>{subDe(x, ahora)}</small></button>)}
+              {minutazos.map((x, n) => <button type="button" key={x.i} aria-pressed={x === mzx} onClick={() => setMz(n)}>{quienMz(x)}<small>{comoMz(x)}</small></button>)}
             </div>
-            <button type="button" className="lk" onClick={() => { limpiar(); setTip('m'); bajarA('vdbu'); }}>Ver todos los minutazos</button>
+            <button type="button" className="lk" onClick={() => { limpiar(); setTip('m'); bajarA('vdbu'); }}>Ver todos, con las mejores rimas</button>
           </div>
-          <div className="vd-mv"><button type="button" aria-label={'Ver: ' + nombreDe(mzx)} onClick={() => abrir(mzx)}><Mini x={mzx} grande sello={false} /></button></div>
+          <div className="vd-mv"><button type="button" aria-label={'Ver el minutazo de ' + quienMz(mzx)} onClick={() => abrir(mzx, minutazos)}><Mini x={mzx} grande sello={false} /></button></div>
         </div></section>
       ) : null}
 
       <Tuyas liga={liga} ir={ir} />
       <Suma dc={dc} />
 
-      <VentanaVideo v={video} mios={mios} ahora={ahora} alCerrar={cerrarVideo} abrir={(y) => abrir(y)} ir={ir} />
-      <VentanaCortos c={cortos} mios={mios} ahora={ahora} alCerrar={cerrarCortos} mover={(i) => setCortos((c) => (c ? Object.assign({}, c, { i }) : c))} ir={ir} />
+      <VentanaVideo v={video} mios={mios} ahora={ahora} alCerrar={cerrarVideo} abrir={(y) => abrir(y)} alSv={alSv} />
+      <VentanaCortos c={cortos} todo={todo} mios={mios} ahora={ahora} alCerrar={cerrarCortos} fuente={otraFuente} abrir={(y, f) => (y.co ? abrirCorto(y, f || '') : abrir(y))} alSv={alSv} mover={(i) => setCortos((c) => (c ? Object.assign({}, c, { i }) : c))} ir={ir} />
       <BarraSonando alTitulo={(ll) => ir('llave/' + encodeURIComponent(ll))} />
     </main>
   );

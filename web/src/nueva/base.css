@@ -199,7 +199,8 @@ button.nv-tj{cursor:pointer;transition:translate .2s var(--sale)}
 .nv-hoja h2.gr{line-height:1!important}
 .fil2{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
 :where(.nv) footer{background:#030304;padding:18px 0 34px}
-:where(.nv) footer .an{display:flex;align-items:center;justify-content:space-between;gap:20px 34px;flex-wrap:wrap}
+footer svg polygon{fill:#f6f6f6}
+:where(.nv) footer .an{width:min(1360px,100%);display:flex;align-items:center;justify-content:space-between;gap:20px 34px;flex-wrap:wrap}
 .red{display:flex;gap:10px;flex-wrap:wrap}
 .red a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--b);color:#0a0a0b;--n:var(--b);transition:background-color .15s,color .15s,rotate .2s var(--sale)}
 .red svg{width:26px;height:26px}

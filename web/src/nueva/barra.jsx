@@ -5,6 +5,7 @@
 // ⚠️ Las clases `cbq1…cbq8` son las de la maqueta: cuando la barra no entra, se va apretando de a un paso (menos aire, sin
 // Plazas, sin Tienda, sólo el dragón, Premium sin su palabra…) hasta que entra. Allá van en `<html>`; acá, en la cabecera.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { diaISO, hora, utc } from '../liga.js';
 import { Cara, Escudo } from './piezas.jsx';
 
@@ -116,12 +117,19 @@ function ahora(liga) {
   } catch (x) { return null; }
 }
 
+// una ventana a toda la pantalla (los cortos) tapa la barra: mientras está abierta, la barra se dibuja adentro de ella
+let hueco = null;
+const oyeH = new Set();
+/** `ref` de la ventana que lleva la barra adentro. Cámbialo a `null` al cerrarla */
+export function ponBarraEn(el) { if (hueco === el) return; hueco = el; oyeH.forEach((f) => f()); }
+
 /** La barra de abajo del celular. Tocar el botón de la página en la que ya estás abre lo que tiene adentro */
 export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
   const p = ruta.pagina;
   const caja = useRef(null);
   const [sub, setSub] = useState('');
   const [, tic] = useState(0);
+  useEffect(() => { const f = () => tic((n) => n + 1); oyeH.add(f); return () => { oyeH.delete(f); }; }, []);
   useEffect(() => { const x = setInterval(() => tic((n) => n + 1), 30000); return () => clearInterval(x); }, []);
   const B = [
     ['Lobby', '', p === '', <path key="a" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" />],
@@ -143,6 +151,7 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
   }, []);
   const ya = useRef(false);
   useLayoutEffect(() => { pon(ya.current); ya.current = true; setSub(''); }, [cual, pon]);
+  useLayoutEffect(() => { pon(false); }, [hueco, pon]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const f = () => pon(false);
     W.addEventListener('resize', f);
@@ -159,12 +168,13 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
   }, [sub]);
   const toca = (t, r, on) => {
     if (!on) { setSub(''); ir(r); return; }
+    if (hueco && hueco.isConnected) { hueco.close(); return; }   // desde los cortos, «Videos» vuelve a la página
     const n = t === 'Rapear' ? 'Eventos' : t, m = menu.find((x) => x[0] === n);
     if (!m || !m[2]) { setSub(''); W.scrollTo({ top: 0, behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
     setSub(sub ? '' : n);
   };
   const S = sub ? menu.find((x) => x[0] === sub) : null;
-  return (
+  const barra = (
     <>
       {S ? (
         <div className="abh" role="group" aria-label={sub}>
@@ -188,4 +198,5 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
       </div>
     </>
   );
+  return hueco && hueco.isConnected ? createPortal(barra, hueco) : barra;
 }

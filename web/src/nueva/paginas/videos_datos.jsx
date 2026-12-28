@@ -89,23 +89,38 @@ export function useCatalogo(liga) {
 }
 
 // ── cómo se nombra un video ──
+const CORTE = /\s*(?:\|\||\||│|•|·| - | — |: )\s*/;
+// lo que a veces queda pegado al último nombre: la ronda, o una «I» de adorno
+const COLA = /\s+(?:\(?(?:gran )?(?:semi ?final(?:es)?|final|cuartos(?: de final)?|octavos|semis?|8vos|4tos)\)?|I)$/i;
 const VS = /\s+(?:vs\.?|v\/s|🆚)\s+/i;
 /**
  * El título, partido: `{gancho, lados}`. «RESPONDIÓ AL INSTANTE | Lambroggini vs Lizeninn» → gancho y dos lados.
  * Sin un «vs» en el título, `lados` viene vacío y el título va entero.
  */
+// un nombre escrito todo en mayúsculas se lee mejor así: «SANGRE AZUL & YAMI» → «Sangre Azul & Yami». Se dejan MC, DJ, R16, CTZ
+const bonito = (s) => (s !== s.toUpperCase() || !/[A-ZÁÉÍÓÚÑ]{4}/.test(s) ? s
+  : s.replace(/[^\s\-./(&+]+/g, (w) => (w.length < 4 && !/^(?:LOS|LAS|DEL|DE|EL|LA|Y)$/.test(w) || /\d/.test(w) || !/[AEIOUÁÉÍÓÚY]/.test(w) ? w : w[0] + w.slice(1).toLowerCase())));
 export function partir(t) {
-  const trozos = String(t || '').split(/\s*(?:\|\||\||•|·| - | — )\s*/).filter(Boolean);
+  const trozos = String(t || '').split(CORTE).filter(Boolean);
   const con = trozos.find((x) => VS.test(' ' + x + ' '));
   if (!con) return { gancho: '', lados: [] };
-  const lados = con.split(VS).map((x) => x.trim()).filter(Boolean);
+  const lados = con.split(VS).map((x) => bonito(x.replace(COLA, '').trim())).filter(Boolean);
   if (lados.length < 2 || lados.some((x) => x.length > 34)) return { gancho: '', lados: [] };
   return { gancho: trozos.filter((x) => x !== con)[0] || '', lados };
 }
-/** El renglón de abajo de una miniatura: la ronda y el canal, o lo que se sepa */
+// lo que en un título no es el evento: el año, la ronda, «Batalla», «Fase de liga»
+const NO_EV = /^(?:\d{4}(?:\/\d{2,4})?|(?:gran )?final|semi(?:s|final(?:es)?)?|cuartos(?: de final)?|octavos(?: de final)?|\d{1,2}(?:vos|tos|vo|to) de final|dieciseisavos|\d{1,2}(?:vos|tos|vo|to)|tercer(?: y cuarto)? puesto|filtros?|fase de (?:liga|grupos)|batallas?(?: de rap.*)?|pre-?uml|freestyle|rap|i)$/i;
+/** El evento de un video, si el título lo dice: «CEKO vs ORDI | FINAL | Conference League 2024» → «Conference League 2024» */
+export function eventoDe(x) {
+  if (!partir(x.t).lados.length) return '';
+  const c = llano(x.canal);
+  const ev = String(x.t || '').split(CORTE).map((s) => s.replace(/^[«"“(]+|[»"”)]+$/g, '').replace(/\s+I$/, '').replace(/\s*\((?:semi)?final\)$/i, '').trim())
+    .find((s) => s.length > 2 && s.length < 46 && !VS.test(' ' + s + ' ') && !NO_EV.test(s) && llano(s) !== c);
+  return ev || '';
+}
+/** El renglón de abajo de una miniatura: la ronda y el evento; si el título no los dice, de quién es o cuándo salió */
 export function subDe(x, ahora) {
-  const de = x.sv ? siglaDe(x.sv) : x.canal;
-  return [RONDAS[x.r], x.co ? 'Corto' : '', de, x.r || x.co ? '' : fechaTxt(x.f, ahora)].filter(Boolean).join(', ');
+  return [RONDAS[x.r], eventoDe(x)].filter(Boolean).join(', ') || (x.mz ? 'Minutazo' : x.fuera ? x.canal : x.co ? 'Corto, ' + (x.sv ? siglaDe(x.sv) : x.canal) : fechaTxt(x.f, ahora) || x.canal || 'Batalla');
 }
 export const enYoutube = (x) => 'https://www.youtube.com/' + (x.co ? 'shorts/' : 'watch?v=') + encodeURIComponent(x.i);
 /** La miniatura de YouTube. `alta`: la vertical de un corto; `grande`: la de portada */
@@ -144,11 +159,15 @@ export function alternarGuardado(vid) {
   poner(L_GUARDO, xs.includes(vid) ? xs.filter((v) => v !== vid) : xs.concat(vid).slice(-500));
   avisar();
 }
-/** `{vistos: Set, guardados: Set}`, al día */
+const L_FUEGO = 'lg:reels-fuego', L_MENOS = 'lg:reels-menos';
+const conmuta = (k, v, tope) => { const xs = leer(k); poner(k, xs.includes(v) ? xs.filter((y) => y !== v) : xs.concat(v).slice(-tope)); avisar(); };
+export const alternarFuego = (vid) => conmuta(L_FUEGO, vid, 1500);
+export const alternarMenos = (canal) => conmuta(L_MENOS, canal, 200);
+/** `{vistos, guardados, fuegos, menos}`, cada uno un Set, al día */
 export function useMios() {
   const [, set] = useState(0);
   useEffect(() => { const f = () => set((n) => n + 1); oyen.add(f); return () => { oyen.delete(f); }; }, []);
-  return { vistos: new Set(leer(L_VISTOS)), guardados: new Set(leer(L_GUARDO)) };
+  return { vistos: new Set(leer(L_VISTOS)), guardados: new Set(leer(L_GUARDO)), fuegos: new Set(leer(L_FUEGO)), menos: new Set(leer(L_MENOS)) };
 }
 
 /** ¿La pantalla es angosta? (`px`: desde qué ancho ya no) */

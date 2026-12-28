@@ -77,7 +77,7 @@ export function useAvance() {
   useEffect(() => { const f = () => set(P.t); oyeT.add(f); return () => { oyeT.delete(f); }; }, []);
   return t;
 }
-const largoDe = (y) => (y ? (y.previa ? y.durp : y.dur) || 0 : 0);
+export const largoDe = (y) => (y ? (y.previa ? y.durp : y.dur) || 0 : 0);
 
 /** La rayita de avance de una fila, y su reloj */
 function Avance({ y }) {
