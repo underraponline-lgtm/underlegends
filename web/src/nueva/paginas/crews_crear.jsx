@@ -90,7 +90,7 @@ export function Fundar({ mia, dc, precio, ir, abierto, setAbierto }) {
         </div>
       ) : null}
       <div className="an cm-fu" hidden={enCrew && !abierto}>
-        <div className="cm-fv" style={portadaCrew(liga, null, { pt: port }) || undefined}>
+        <div className="cm-fv" style={portadaCrew(liga, { pt: port }) || undefined}>
           <div><span className="cm-e cm-ed0">{img ? <img src={img[1]} alt="" /> : <Escudo e={e} sigla={sg} />}</span></div>
           <b className="gr">{nombre.trim() || 'El nombre de tu crew'}</b>
           <span>{sg || 'TÚ'}</span>

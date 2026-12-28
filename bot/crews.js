@@ -368,7 +368,12 @@ export function crewTablas(sql) {
   // 📨 si quien ya está en una crew recibe invitaciones de otras (sin fila: sí, Dlx: «por default dejalo que sí»)
   sql.exec('CREATE TABLE IF NOT EXISTS crew_prefs (k TEXT PRIMARY KEY, inv INTEGER NOT NULL DEFAULT 1)');
   // 🎯 los requisitos para entrar (`{rg, ev}`), los elige el Líder
-  try { sql.exec("ALTER TABLE crews ADD COLUMN pt TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
+  // 🖼️ la portada: una escena nuestra. Desierto de Atacama la tenía fija en la página: se siembra una sola vez, al crear la columna (si ya
+  // existe, el ALTER falla y no la pisa), y desde ahí la cambia o la quita como cualquiera
+  try {
+    sql.exec("ALTER TABLE crews ADD COLUMN pt TEXT NOT NULL DEFAULT ''");
+    sql.exec("UPDATE crews SET pt = 'ia-mercado' WHERE id = 'Desierto de Atacama'");
+  } catch (e) { /* ya estaba */ }
   try { sql.exec("ALTER TABLE crews ADD COLUMN req TEXT NOT NULL DEFAULT '{}'"); } catch (e) { /* ya estaba */ }
   // 💸 lo que se pagó por el logo que espera revisión, y quién: si no se aprueba, vuelve (`devolverLogo()`)
   for (const col of ['logo_pago INTEGER NOT NULL DEFAULT 0', "logo_pago_q TEXT NOT NULL DEFAULT ''"]) {
@@ -1323,6 +1328,7 @@ export function crewAccion(o, d) {
     if (!puede(rol, 'nombre')) return mal('rol', 403);
     if (d.pt !== '' && !PORTADAS.includes(d.pt)) return mal('faltan datos');
     o.sql.exec('UPDATE crews SET pt = ?, t = ? WHERE id = ?', d.pt, ahora, c.id);
+    anotar(o, c.id, 'portada', d.pt, por);
     return { ok: true };
   }
   if (a === 'desc') {

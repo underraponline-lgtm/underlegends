@@ -5,6 +5,7 @@
 // es y contesta 403 a cualquiera que no sea Dlx. Acá sólo se dibuja lo que el servidor manda. Sin cuenta, el botón de
 // entrar; con otra cuenta, «esta página es del dueño» y nada más. Los ajustes pasan por la misma puerta
 // (`/avisos/dueno/ajuste`), y el servidor valida cada valor antes de guardarlo.
+import { MasActivos } from './dash_activos.jsx';
 import { Fragment, Suspense, createContext, lazy, useContext, useEffect, useRef, useState } from 'react';
 import { SIN_TITULO_RE, diaISO, hora, limpio, mult, num, siglaDe } from './liga.js';
 import { Cara, DosToques, Ico, usePerfiles } from './piezas.jsx';
@@ -334,6 +335,7 @@ function SeQuedan({ e, liga }) {
     </div>
   );
 }
+// 📚 los más activos: 7 días, la temporada, desde siempre o de una fecha a otra (dash_activos.jsx)
 function AhoraYQuien({ liga }) {
   const [a, setA] = useState(null);
   const [lista, setLista] = useState('entraron');
@@ -397,6 +399,7 @@ function AhoraYQuien({ liga }) {
         </div>
       </div>
       <SeQuedan e={a.enganche} liga={liga} />
+      <MasActivos quienTxt={quienTxt} />
       <div className="aq-tabs" role="tablist" aria-label="Listas">
         <button type="button" role="tab" aria-selected={lista === 'entraron'} onClick={() => setLista('entraron')}>Entraron con su cuenta · {num(a.entraron_n || 0)}</button>
         <button type="button" role="tab" aria-selected={lista === 'staff'} onClick={() => setLista('staff')}>El staff de los servidores · {num(a.staff_activos || 0)} de {num(a.staff_n || 0)} activos</button>
@@ -1768,7 +1771,7 @@ const nombreSecc = (k) => NOMBRE_SECC[k] || (/^sv-/i.test(k) ? 'Servidor ' + sig
 const CREW_NUM = [['creada', 'Crews armadas'], ['entro', 'Entraron a una crew'], ['link', '… con un link'],
   ['invito', 'Invitaciones mandadas'], ['se_cambio', 'Se cambiaron de crew'], ['link_nuevo', 'Links armados'],
   ['salio', 'Salieron'], ['cerrada', 'Crews cerradas o borradas'], ['quedo', 'Pasaron su primera semana'],
-  ['verifico', 'Se verificaron (estaban sin verificar)'], ['salio_sin_verificar', 'Salieron por no verificarse'],
+  ['verifico', 'Se verificaron (estaban sin verificar)'], ['salio_sin_verificar', 'Salieron por no verificarse'], ['portada', 'Cambiaron su portada'],
   // 🎁 las tandas 2 y 3 (29/10/2026): lo que se usa del cofre, el dúo, empujar y el respeto
   ['cofre', 'Ganaron el cofre de la semana'], ['duo', 'Cumplieron su misión de dúo'], ['empujo', 'Empujones'], ['respeto', 'Respetos dados 👊']];
 function CrewsNumeros({ c }) {

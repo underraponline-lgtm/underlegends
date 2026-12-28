@@ -65,7 +65,7 @@ function Arriba({ liga, xs, T, mia, dc, ir, alFundar }) {
     );
   }
   const c = x.c;
-  const as = aspectoCrew(c, x.logo), port = portadaCrew(liga, as, c);
+  const as = aspectoCrew(c, x.logo), port = portadaCrew(liga, c);
   const manda = mia && (mia.rol === 'lider' || mia.rol === 'colider');
   const puesto = xs.slice().sort((a, b) => b.semPts - a.semPts || b.pts - a.pts).indexOf(x) + 1;
   const va2 = vaDe(T, x);

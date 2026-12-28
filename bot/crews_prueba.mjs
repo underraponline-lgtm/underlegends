@@ -124,6 +124,7 @@ if (!DatabaseSync) {
     'invitar: le llega a la campana si se sabe su cuenta');
   ok(yo(6, 'fabi', { accion: 'responder', crew: 'Los del Barrio', si: true }).ok, 'aceptar la invitación: entra');
   ok(yo(6, 'fabi', { accion: 'invitar', a: 'hugo' }).error === 'rol', 'un Miembro no invita');
+  ok(yo(6, 'fabi', { accion: 'portada', pt: 'ia-plaza' }).error === 'rol', 'un Miembro no cambia la portada');
   ok(yo(1, 'dora', { accion: 'rol', a: 'fabi', rol: 'veterano' }).ok && yo(6, 'fabi', { accion: 'invitar', a: 'hugo' }).ok,
     'el Líder lo hace Veterano, y el Veterano invita');
   ok(yo(7, 'gus', { accion: 'pedir', crew: 'Los del Barrio' }).pedido && bandeja.some((b) => b.quien === id(1) && /^Gus 🇦🇷 pidió entrar a Los del Barrio$/.test(b.titulo)),
@@ -434,6 +435,12 @@ if (!DatabaseSync) {
     && CW.crewMia(o, { quien: id(990), de: 'moda' }).crew === null, 'crew-mia como mod: esa crew, con lo que ve su Líder');
   ok(db.prepare("SELECT COUNT(*) AS n FROM crew_log WHERE crew = 'Follombia' AND por = 'mod:moda'").get().n >= 3,
     'lo que hace un mod queda anotado con su nombre');
+  // 🖼️ la portada: una escena nuestra, la cambia quien puede con el nombre, y queda anotada
+  const ptDe = () => db.prepare("SELECT pt FROM crews WHERE id = 'Follombia'").get().pt;
+  ok(comoMod({ accion: 'portada', pt: 'ia-luna' }).ok && ptDe() === 'ia-luna'
+    && db.prepare("SELECT COUNT(*) AS n FROM crew_log WHERE crew = 'Follombia' AND que = 'portada' AND k = 'ia-luna' AND por = 'mod:moda'").get().n === 1, 'poner la portada: queda, y se sabe quién fue');
+  ok(comoMod({ accion: 'portada', pt: 'no-existe' }).error && comoMod({ accion: 'portada' }).error && ptDe() === 'ia-luna', 'una escena inventada o vacía de datos no entra');
+  ok(comoMod({ accion: 'portada', pt: '' }).ok && ptDe() === '', '«Sin portada» la quita de verdad');
   // 📊 los números del Dashboard: cuántos, de esta semana, sin nombres
   const nu = CW.crewNumeros(o);
   ok(nu.semana.creada >= 5 && nu.semana.link >= 2 && nu.semana.entro >= nu.semana.link && nu.hoy.crews >= 3 && nu.hoy.gente > 0

@@ -277,7 +277,7 @@ function Nombre({ c, mia, va, hacer, esc, setEsc }) {
       </div>
       {armar ? (
         <>
-          <div className="cm-fv" style={portadaCrew(liga, null, { pt: port }) || undefined}><div><span className="cm-e cm-ed0">{img ? <img src={img[1]} alt="" /> : <EscudoCrew logo={codigoEscudo(esc)} nombre={c.nombre} sigla={sigla} className="" />}</span></div></div>
+          <div className="cm-fv" style={portadaCrew(liga, { pt: port }) || undefined}><div><span className="cm-e cm-ed0">{img ? <img src={img[1]} alt="" /> : <EscudoCrew logo={codigoEscudo(esc)} nombre={c.nombre} sigla={sigla} className="" />}</span></div></div>
           <ArmaEscudo e={esc} setE={setEsc} sigla={sigla} port={port} setPort={(k) => { setPort(k); hacer({ accion: 'portada', pt: k }, k ? 'Portada puesta.' : 'Sin portada.'); }} extra={<ImagenEscudo hay={!!img} pon={(x) => { setImg(x); setMal(''); }} mal={setMal} />} />
           {mal ? <p className="cm-mu" role="status">{mal}</p> : null}
           <div className="cm-bo"><Boton tono="v" chico disabled={va || (saldo !== null && pL > saldo)} onClick={async () => { const j = await hacer(img ? { accion: 'logo', img: await aBase64(img[0]) } : { accion: 'logo', escudo: codigoEscudo(esc) }, (r) => (r && r.logo === 'revisar' ? 'La Liga revisa la imagen antes de mostrarla. Te avisa tu campana.' : 'Ya se ve el escudo nuevo.')); if (j) setImg(null); }}>{pL ? 'Usar este escudo por ' + num(pL) : 'Usar este escudo'}</Boton></div>

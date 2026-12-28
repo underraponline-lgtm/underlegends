@@ -104,7 +104,7 @@ export function EscudoCrew({ logo, nombre, sigla, className = 'cm-e' }) {
 // ⚠️ Sólo valen para la imagen que cada una tiene hoy. Una crew que no está aquí sale con lo de abajo: su escudo armado
 // sobre carbón, o su imagen llenando el círculo sobre negro.
 const ASPECTO = {
-  follombia: { f: '#e9e6dc', clara: true }, ks: { f: '#2b3340' }, desiertodeatacama: { f: '#f1eee5', clara: true, escena: 'ia-mercado' }, metricos: { f: '#17171c' },
+  follombia: { f: '#e9e6dc', clara: true }, ks: { f: '#2b3340' }, desiertodeatacama: { f: '#f1eee5', clara: true }, metricos: { f: '#17171c' },
   venecomafia: { f: '#000', ficha: '#7c2230', llena: true }, youngprospects: { f: '#000', ficha: '#0f4a86', llena: true }, raptico: { f: '#ffd84d', clara: true },
   losnortenos: { f: '#2a2723', ficha: '#4a5f80', llena: true }, ffacrew: { f: '#1c0f2b' }, zeta: { f: '#0a0613', ficha: '#47279a', llena: true },
   cfm: { f: '#17171c' }, losmentalistas: { f: '#000', ficha: '#6b1014', llena: true }, fullraper: { f: '#fff', clara: true },
@@ -115,7 +115,7 @@ export function aspectoCrew(c, logo) {
 }
 /** La portada de la crew (una escena nuestra, ya en el R2) con su velo, como `style`. Sin portada, nada */
 export const PORTADAS = [['', 'Sin portada'], ['ia-mercado', 'Mercado'], ['ia-plaza', 'Plaza'], ['ia-lluvia', 'Lluvia'], ['ia-estudio', 'Estudio'], ['ia-libreta', 'Libreta'], ['ia-luna', 'Luna']];
-export const portadaCrew = (liga, a, c) => { const e = (c && c.pt) || (a && a.escena); return e && liga && liga.d && liga.d.r2
+export const portadaCrew = (liga, c) => { const e = c && c.pt; return e && liga && liga.d && liga.d.r2
   ? { backgroundImage: 'linear-gradient(90deg,rgba(3,3,4,.5),rgba(3,3,4,.72)),url("' + liga.d.r2 + '/web/' + e + '.webp")' } : null; };
 /** Elegir la portada: las seis escenas y «Sin portada» */
 export function EligePortada({ liga, v, pon }) {

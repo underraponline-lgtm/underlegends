@@ -805,7 +805,7 @@
 .aq-dl small{font-size:12px;color:var(--gris)}
 .aq-tabs{display:flex;flex-wrap:wrap;gap:6px}
 .aq-tabs button{min-height:44px;padding:0 14px;border:1.5px solid var(--linea);border-radius:4px;background:var(--caja);color:var(--tinta);font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;cursor:pointer}
-.aq-tabs button[aria-selected="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
+.aq-tabs button[aria-selected="true"],.aq-tabs button[aria-pressed="true"]{background:var(--tinta);color:var(--fondo);border-color:var(--tinta)}
 .aq-tabs button:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
 .aq-l{display:grid;gap:2px;margin:0;padding:0;list-style:none;max-height:520px;overflow:auto}
 .aq-l li{display:grid;grid-template-columns:minmax(0,1fr) 104px 72px 84px;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--suave)}
@@ -827,6 +827,16 @@
 .aq-top{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;margin:0;padding-left:22px}
 .aq-top li{min-height:30px}
 .aq-top b{font:700 14px/1.25 Archivo,sans-serif;margin-right:8px}
+.aq-mas{display:grid;gap:12px}
+.aq-mas .aq-top{padding-left:34px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px 48px}
+.aq-mas .aq-top b{display:block;font-size:16px}
+.clara .aq-fe input{color-scheme:light}
+.aq-fe{display:flex;flex-wrap:wrap;gap:10px 16px}
+.aq-fe label{display:grid;gap:4px;font:600 15px/1.2 Archivo,sans-serif}
+.aq-fe input{min-height:44px;padding:0 12px;border:1.5px solid var(--linea);border-radius:4px;background:var(--caja);color:var(--tinta);font:600 16px/1 Archivo,sans-serif;color-scheme:dark}
+.aq-fe input:focus-visible,.aq-ver:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+.aq-ojo{border-left:3px solid var(--verde);padding-left:10px}
+.aq-ver{justify-self:start;min-height:44px;padding:0 14px;border:1.5px solid var(--linea);border-radius:4px;background:none;color:var(--tinta);font:700 15px/1 Archivo,sans-serif;cursor:pointer}
 .aq-top b a{color:inherit}
 .aq-top span{font-size:12.5px;color:var(--gris)}
 @media (max-width:1100px){.aq-sq .nc-l{grid-template-columns:repeat(3,minmax(0,1fr))}}

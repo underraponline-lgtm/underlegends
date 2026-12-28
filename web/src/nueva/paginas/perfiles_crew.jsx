@@ -228,7 +228,7 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
 
   const c = x.c, T = liga.d.crews_tiers && liga.d.crews_tiers.nombres ? liga.d.crews_tiers : null;
   const manda = x.mia && mia && (mia.rol === 'lider' || mia.rol === 'colider');
-  const as = aspectoCrew(c, x.logo), port = portadaCrew(liga, as, c);
+  const as = aspectoCrew(c, x.logo), port = portadaCrew(liga, c);
   const otras = xs.filter((o) => o !== x && o.ks.length).sort((a, b) => b.semPts - a.semPts || b.pts - a.pts);
   const pasos = loQuePaso(liga, x, T);
   // el enlace que ya tenga sin tope; si no, uno nuevo. Quien no puede invitar comparte la página de la crew
