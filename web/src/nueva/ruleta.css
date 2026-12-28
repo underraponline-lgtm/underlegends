@@ -1,0 +1,25 @@
+/* 🎡 la ruleta del día, regla por regla de la maqueta (une.js) */
+.gr2{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center;min-height:0}
+.gr-d{position:relative;justify-self:center;height:min(100%,520px);max-height:calc(100dvh - 190px);max-width:100%;aspect-ratio:1}
+.gr-d>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gr-g{transform-origin:50% 50%;will-change:transform}
+.gr-d>img{position:absolute;left:50%;top:50%;width:15%;translate:-50% -50%;filter:invert(1)}
+.gr-d .bo{fill:#fff3c4}
+.gr-d .bo.o{fill:#7a5a10}
+.gr-ag{transform-origin:128px 2px;transition:rotate .09s}
+.gr-r{display:grid;gap:16px;justify-items:start;min-height:330px;align-content:center}
+.gr-r h2{margin:0;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:clamp(50px,6vw,82px);line-height:.88;text-wrap:balance}
+.gr-r h2 em{display:block;font-style:normal;color:var(--a);font-size:1.42em}
+.gr-r p{margin:0;font-size:19px;font-weight:600;max-width:26em}
+.gr-s{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:min(100%,380px);margin:4px 0 0;padding:0;list-style:none}
+.gr-s li{height:42px;display:grid;place-items:center;background:rgba(11,11,13,.86);box-shadow:inset 0 0 0 2px #55555f;font-weight:900;font-size:18px}
+.gr-s .si{background:var(--v);color:#04110e;box-shadow:none}
+.gr-s .hoy{background:var(--a);color:#111;box-shadow:none}
+.gw-k{position:absolute;z-index:5;left:var(--x);top:var(--y);width:12px;height:18px;background:var(--k);pointer-events:none}
+@media(max-width:740px){.gr2{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:14px}
+.gr-d{height:auto;width:min(100%,46dvh);max-height:none}
+.gr-r{min-height:262px;gap:10px;align-content:start}
+.gr-r h2{font-size:42px}
+.gr-r p{font-size:17px}
+.gr-r .gw-b{width:100%}
+.gr-s{width:100%}}

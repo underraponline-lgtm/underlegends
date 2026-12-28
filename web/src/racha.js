@@ -56,7 +56,7 @@ export function pedirRacha() {
   return pidiendo;
 }
 
-/** 🔥 Cobrar el premio de hoy de la racha (`que: 'dia'`) o el paso de la bienvenida (`'bienvenida'`). Devuelve la racha
+/** 🔥 Cobrar el premio de hoy de la racha (`que: 'dia'`, o `'gira'` con la ruleta) o el paso de la bienvenida (`'bienvenida'`). Devuelve la racha
  * nueva (y la deja en `W.RACHA`, con `lg:racha`), con `cobrado` o `error` */
 export async function cobrarRacha(que) {
   const r = await fetch('/api/avisos/racha', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cobrar: que }) });

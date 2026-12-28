@@ -15,6 +15,7 @@
 //
 // ⚠️ NODE 18 NO TIENE `crypto` GLOBAL (llegó en la 19) y el Worker sí.
 // Se lo pone acá para que el módulo corra igual en los dos lados.
+import { RD as RD_WEB } from '../web/src/nueva/ruleta_partes.js';
 import { webcrypto } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -3891,6 +3892,10 @@ const ok = (cond, que, det) => {
     // 🔥 el premio de hoy: se cobra una vez, y lo que paga es el del día de la semana
     const rd = o.rachaDe(DANI);
     const hoyP = rd.premios.find((x) => x[0] === rd.hoy);
+    const EVA = '300000000000000091', g1 = o.cobrarDia(EVA, true, () => 5 / 12), g2 = o.cobrarDia(EVA), g3 = o.cobrarDia('300000000000000092', true, () => 0.999);
+    ok(g1.gira === 5 && g1.cobrado === A.RULETA[5] && g2.error === 'ya' && A.RULETA.length === 12, 'la ruleta: cobra el día una sola vez, con lo que cayó');
+    ok(g3.gira === 11 && g3.cobrado === 0 && o.sql.exec("SELECT 1 AS x FROM drops WHERE quien = '300000000000000092' AND origen LIKE 'ruleta:%'").toArray().length === 1 && o.cobrarDia('300000000000000092', true).error === 'ya', 'y la parte del Drop da un Drop, una vez');
+    ok(JSON.stringify(A.RULETA) === JSON.stringify(RD_WEB), 'las doce partes de la página son las del servidor');
     const c1 = o.cobrarDia(DANI), c2 = o.cobrarDia(DANI);
     const dias = tienda(DANI).filter((x) => String(x.id).startsWith('rdia:'));
     ok(rd.premios.length === 7 && hoyP && hoyP[3] === 1 && c1.cobrado === hoyP[1] && c2.error === 'ya' && dias.length === 1

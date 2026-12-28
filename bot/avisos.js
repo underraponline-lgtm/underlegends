@@ -3698,6 +3698,10 @@ export const RACHA_CFG = { cada: 7, premio: 500, xp_ev: 10, xp_dia: 2, paso: 10,
 // sábado). Junta lo que pagaban el premio de la semana (hasta 400) y el de la racha cada 7 días (500): una semana entera
 // son 900, igual que antes, pero se cobra de a un día. Sin azar: el azar entra cuando Dlx diga
 export const RACHA_DIA = [50, 50, 100, 100, 150, 150, 300];
+// 🎡 LA RULETA DEL DÍA (28/12/2026; Dlx, 24/12: «aquellas personas que no tienen eso, una ruleta diaria»): la otra manera de
+// cobrar el mismo día, en la página nueva. Doce partes iguales —lo que se ve es la probabilidad de verdad—; 0 es un Drop. Con el
+// mismo `rdia:<día>`: quien gira no cobra además el fijo, ni al revés. Reparte parecido a la racha (unos 900 por semana)
+export const RULETA = [50, 100, 150, 50, 100, 300, 50, 100, 150, 50, 100, 0];
 export const COFRE_DIAS = 5;
 //: los hitos de una racha, una vez por racha (se cobran solos, y avisan a la campana)
 export const RACHA_HITOS = [[14, 500], [30, 1000]];
@@ -9264,7 +9268,7 @@ export async function rutaAvisos(req, env, ruta) {
     }
     const q = await quienPide(req, env, d);
     if (!q.id) return json({ error: q.error }, q.estado);
-    const cobrar = d.cobrar === 'dia' || d.cobrar === 'bienvenida' ? d.cobrar : undefined;
+    const cobrar = ['dia', 'bienvenida', 'gira'].includes(d.cobrar) ? d.cobrar : undefined;
     return elObjeto(env).fetch('https://avisos/racha', {
       method: 'POST', body: JSON.stringify({ quien: q.id, cobrar, solo: d.solo === 'cruce' || d.solo === 'staff' ? d.solo : undefined }), headers: { 'content-type': 'application/json' },
     });
@@ -13494,7 +13498,7 @@ export class Avisos {
           const r = await this.siPuede('racha', () => this.rachaDe(q)) || {};
           return json(Object.assign(r, { bienvenida: b && !b.error ? b : (b && b.error === 'no' ? null : b), cobrado: b && b.cobrado, error: b && b.error }, await this.rachaMas(q)));
         }
-        const r = d.cobrar === 'dia' ? this.cobrarDia(q) : this.rachaDe(q);
+        const r = d.cobrar === 'dia' || d.cobrar === 'gira' ? this.cobrarDia(q, d.cobrar === 'gira') : this.rachaDe(q);
         const bien = await this.siPuede('bienvenida', () => this.bienvenidaDe(q));
         return json(Object.assign(r, { bienvenida: bien === undefined ? null : bien }, await this.rachaMas(q)));
       }
@@ -24739,19 +24743,24 @@ export class Avisos {
   }
 
   /** 🔥 Cobrar el premio de hoy. Estar en la página ya es entrar: el día se anota primero */
-  cobrarDia(quien) {
+  cobrarDia(quien, gira = false, azar = Math.random) {
     const hoy = diaET();
     this.diaActivo(quien, hoy);
     const x = this.rachaDe(quien);
     const p = x.premios.find((y) => y[0] === hoy);
     if (!p || p[2]) return Object.assign(x, { error: p && p[2] ? 'ya' : 'no' });
+    const g = gira ? Math.floor(azar() * RULETA.length) : -1;
+    if (g >= 0) {
+      p[1] = RULETA[g];
+      if (!p[1]) this.dropDar(quien, 'ruleta:' + hoy);
+    }
     this.sql.exec('INSERT OR IGNORE INTO tienda (id, ref, quien, monto, t) VALUES (?, 0, ?, ?, ?)', 'rdia:' + hoy + ':' + quien, quien, p[1], Date.now());
     // ya está pagado: si no se puede volver a leer, va la de recién con el de hoy marcado como cobrado
     p[2] = 1;
     p[3] = 0;
     let y = x;
     try { y = this.rachaDe(quien); } catch (e) { y = x; }
-    return Object.assign(y, { cobrado: p[1] });
+    return Object.assign(y, { cobrado: p[1] }, g >= 0 ? { gira: g } : {});
   }
 
   /** Lo que devuelve `f`, o `undefined` si falla: queda en `ultimo_error` (el Dashboard), pero no se lleva la respuesta */

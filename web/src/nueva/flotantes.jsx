@@ -2,7 +2,7 @@
 // (final_27), con sus mismas clases: los círculos sueltos de lo que tienes ahora (`cir`), el botón que guarda el resto
 // (`flo`) y la radio (`radio.jsx`). Se baja aparte (lo pide `cascara.jsx`): arrastra el escenario de los Drops.
 // ⚠️ Cada círculo sale sólo si hay con qué: un Drop sin abrir, una encuesta sin votar, un sorteo abierto, una plaza cerca.
-// La ruleta y la oferta suelta de la maqueta no existen de verdad: no se dibujan.
+// La ruleta del día (`ruleta.jsx`, 28/12/2026) sale a quien no está en un camino. La oferta suelta de la maqueta no existe.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../css.js';
 import { abrirPrimero, useDrops } from '../drops.jsx';
@@ -13,6 +13,8 @@ import { pedirRef } from '../referidos.js';
 import { useAjx } from './ajustes_nueva.js';
 import { Camino, Chico, useCamino, useSeAbre } from './camino.jsx';
 import css from './flotantes.css?inline';
+import { Ruleta, RuletaChica } from './ruleta.jsx';
+import { useRacha } from '../racha.js';
 import { Cara, Escudo, Foto } from './piezas.jsx';
 import { gpsGuardado, km } from './paginas/plazas_util.jsx';
 import Radio from './radio.jsx';
@@ -155,6 +157,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   const [So, entro] = useSorteo(dc);
   const V = useVotos();
   const [Cam, lleva] = useCamino(dc);
+  const Ra = useRacha(!!dc), diaR = Ra && !Cam && Ra.premios ? Ra.premios.find((p) => p[0] === Ra.hoy) : null;
   const plaza = usePlaza(liga, ruta && ruta.pagina === 'plazas');
   const [vista, setVista] = useState(() => S1('plaza-vista'));
   const [ven, setVen] = useState('');
@@ -175,13 +178,14 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   const nd = D ? (D.cerrados || []).filter((c) => !(D.miembro === false && /merito/.test(String(c.origen || '')))).length : 0;
   if (nd) H.push({ id: 'drop', et: 'Drop', al: nd > 1 ? 'Tienes ' + nd + ' Drops sin abrir' : 'Tu Drop, falta abrirlo', dib: drop, n: nd });
   if (Cam) H.push({ id: 'dia', et: 'Tu camino', al: Cam.t + ', paso ' + Math.min(lleva + 1, Cam.P.length) + ' de ' + Cam.P.length, dib: <Chico C={Cam} />, n: Cam.P.some((x) => x.cobra) ? 1 : 0 });
+  else if (diaR) { const n = (Ra.racha && Ra.racha.actual) || 0; H.push({ id: 'dia', et: diaR[2] ? n + (n === 1 ? ' día' : ' días') : 'Gira', al: diaR[2] ? 'La ruleta de hoy: ya giraste' : 'La ruleta de hoy', dib: <RuletaChica />, n: diaR[2] ? 0 : 1 }); }
   const E = liga.pre ? null : ['x2', 'elegido'].map((t) => liga.encuesta(t)).find((e) => e && !V.mio[e.id]) || null;
   if (E) H.push({ id: 'enc', et: 'Encuesta', al: 'Encuesta: falta tu voto', dib: ENC, n: 1, E });
   const abierto = !!(So && So.sorteo && Date.now() < So.sorteo.cierra && !So.mio && !So.premium);
   if (abierto) H.push({ id: 'sor', et: 'Sorteo', al: 'Sorteo de Premium abierto', dib: <span className="cr-s"><svg viewBox="0 0 72 72" aria-hidden="true"><path d={SOL} transform="translate(1.800 .1) scale(.95)" fill="#ffd84d" /></svg>{r2 ? <Foto src={r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}</span> });
   // dónde va cada uno, como en la maqueta: en el Lobby de computadora, a los dos lados; en las demás, en fila; en el celular, uno solo
   const MIO = ['dia', 'drop', 'enc', 'sor'], IZQ = ['drop', 'dia', 'enc'];
-  const uno = ce ? MIO.map((k) => H.find((x) => x.id === k)).find(Boolean) : null;
+  const uno = ce ? MIO.map((k) => H.find((x) => x.id === k && (x.n || k !== 'dia' || Cam))).find(Boolean) || H.find((x) => x.id === 'dia') : null;
   const der = ce ? (uno ? [uno] : []) : lobby ? H.filter((x) => !IZQ.includes(x.id)) : H.filter((x) => MIO.includes(x.id));
   const izq = !ce && lobby ? H.filter((x) => IZQ.includes(x.id)) : [];
   const gru = H.filter((x) => !der.includes(x) && !izq.includes(x));
@@ -241,6 +245,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
       ) : null}
       {ven === 'sor' && So && So.sorteo ? <Sorteo liga={liga} S={So} entro={entro} alCerrar={() => setVen('')} /> : null}
       {ven === 'dia' && Cam ? <Camino liga={liga} dc={dc} C={Cam} ir={ir} onRedes={onRedes} alCerrar={() => setVen('')} /> : null}
+      {ven === 'dia' && !Cam && diaR ? <Ruleta liga={liga} R={Ra} alCerrar={() => setVen('')} /> : null}
       {ven === 'enc' && enc ? <Encuesta liga={liga} E={enc} alCerrar={() => { setVen(''); setEnc(null); }} /> : null}
     </div>
   );
