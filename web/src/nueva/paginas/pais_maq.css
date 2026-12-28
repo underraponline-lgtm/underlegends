@@ -127,5 +127,5 @@
 }
 .su img.su-c{object-fit:contain}
 
-.su .gr{word-spacing:.06em}.su .an{width:min(1360px,100%)}
+.su .bt.k2{color:#111}.su .bt.k2:before{background-color:var(--b)}.su .gr{word-spacing:.06em}.su .an{width:min(1360px,100%)}
 @media(max-width:740px){.su .bt{font-size:30px}.su .bt.n{font-size:24px}}
