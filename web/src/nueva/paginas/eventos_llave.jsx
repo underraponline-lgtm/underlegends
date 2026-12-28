@@ -33,13 +33,20 @@ const idDe = (n) => norm(limpio(String(n || '').replace(BANDERAS, '')));
 const nota1 = (v) => Number(v).toFixed(1).replace('.', ',');
 
 const UNA = {};
+let TODAS = null;
+const tapa = (l, n) => { if (l && l.nombre && W.evTapado) l.nombre = W.evTapado(l.nombre, l.n || n); return l; };
+/** El respaldo de la de hoy: si el archivo de esa llave no baja, se busca en `/api/llaves`, que las trae todas. Se pide una sola vez */
+const deTodas = (n) => {
+  if (!TODAS) TODAS = fetch('/api/llaves', { headers: { accept: 'application/json' } }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(() => { TODAS = null; return null; });
+  return TODAS.then((t) => (t ? tapa(t[n] || null, n) : 'error'));
+};
 function pedirUna(n, r2) {
-  if (!/^\d+$/.test(String(n)) || !r2) return Promise.resolve(null);
+  if (!/^\d+$/.test(String(n)) || !r2) return deTodas(n);
   if (!UNA[n]) {
     UNA[n] = fetch(r2 + '/llaves/' + n + '.json', { headers: { accept: 'application/json' } })
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then((l) => { if (l && l.nombre && W.evTapado) l.nombre = W.evTapado(l.nombre, l.n || n); return l; })
-      .catch(() => { delete UNA[n]; return 'error'; });
+      .then((l) => tapa(l, n))
+      .catch(() => { delete UNA[n]; return deTodas(n); });
   }
   return UNA[n];
 }

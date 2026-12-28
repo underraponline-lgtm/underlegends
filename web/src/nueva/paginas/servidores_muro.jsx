@@ -449,7 +449,7 @@ export default function Muro({ liga, ir, ESC }) {
             <div className="so-fi" role="group" aria-label="Encender sólo algunos">
               <button type="button" aria-pressed={fil === 't' && !ftco} onClick={() => { setFil('t'); setDi(''); setPais(''); setFtco(false); }}>Todos</button>
               <button type="button" aria-pressed={fil === 'a'} onClick={() => setFil('a')}>Con evento</button>
-              <label><span className="ocu">Qué día puedes rapear</span><select value={di} onChange={(e) => setDi(e.target.value)}><option value="">Qué día</option>{DIAS.map((x, i) => <option key={x} value={i}>{mayus(x)}</option>)}</select></label>
+              <label><span className="ocu">Qué día puedes rapear</span><select value={di} onChange={(e) => setDi(e.target.value)}><option value="">Qué día</option>{[1, 2, 3, 4, 5, 6, 0].map((i) => <option key={i} value={i}>{mayus(DIAS[i])}</option>)}</select></label>
               <label><span className="ocu">De qué país es su gente</span><select value={pais} onChange={(e) => setPais(e.target.value)}><option value="">País</option>{paises.map((p) => <option key={p} value={p}>{PAIS[p]}</option>)}</select></label>
               <button type="button" aria-pressed={ftco} onClick={() => setFtco((v) => !v)}>Cuenta para el Competitivo</button>
             </div>
