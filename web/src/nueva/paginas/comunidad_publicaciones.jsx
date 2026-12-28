@@ -5,13 +5,13 @@
 // ⚠️ Sin dato no hay pieza: cada sección se apaga sola. Lo que la maqueta dibuja y hoy no sale de ningún lado (quién puso
 // cada reacción, la letra del chat de cada servidor, las horas del día de un chat) no se dibuja.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ksDe, limpio, nombreEv, num, quienMira, siglaDe, utc, DUENO } from '../../liga.js';
+import { ksDe, hora, limpio, nombreEv, num, quienMira, siglaDe, utc, DUENO } from '../../liga.js';
 import { miReaccion, reaccionesDe, useAplausos } from '../../aplausos.js';
 import { autorDe, delHilo, pjDe, useComentarios } from '../../comentarios.jsx';
 import { usePase } from '../../pase.js';
-import { promoAbierta } from '../../piezas.jsx';
-import { Boton, Cara, Hora } from '../piezas.jsx';
-import { diaCorto, escena } from './eventos_util.jsx';
+import { Boton, Cara } from '../piezas.jsx';
+import { diaCorto, escena, useLista } from './eventos_util.jsx';
+import { ImgVideo, OirEvento, VerVideo, formaDe } from './comunidad_oir.jsx';
 import { Copia, Flecha, HUB, Img, ImgTarjeta, W, aTarjeta, cls, entrar, llano, mayus, quieto, tieneTarjeta } from './comunidad_util.jsx';
 
 const Palma = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" aria-hidden="true"><path d="M7 11v9H3v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h6c1 0 2 1 2 2l-2 7c0 1-1 1-2 1H7" /></svg>;
@@ -21,11 +21,11 @@ const Play = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 
 // ── qué es cada publicación del muro: su forma (`ty`, la de la maqueta), su filtro y su etiqueta ──
 const FORMA = { campeon: 'cam', ligahito: 'cam', podio: 'cam', mesaward: 'cam', rango: 'ran', top10: 'ran', subio: 'ran', racha: 'ran',
   caza: 'caz', precio: 'caz', sobrevivio: 'caz', elegido: 'caz', pase: 'pas', sorteo: 'pas', tarjeta: 'car', promo: 'vid', svred: 'vid',
-  crewunion: 'cre', crewnueva: 'cre', crewtier: 'cre', svtop: 'sv', svrecord: 'sv', svmeta: 'sv', svchat: 'sv', svnuevo: 'sv', svtier: 'sv' };
-const FILTRO = { cam: 'campeones', ran: 'rangos', caz: 'busca', pas: 'pase', car: 'cartas', vid: 'videos', cre: 'crews', sv: 'servidores' };
+  crewunion: 'cre', crewnueva: 'cre', crewtier: 'cre', svtop: 'sv', svrecord: 'sv', svmeta: 'sv', svchat: 'cha', svnuevo: 'sv', svtier: 'sv' };
+const FILTRO = { cam: 'campeones', ran: 'rangos', caz: 'busca', pas: 'pase', car: 'cartas', vid: 'videos', cre: 'crews', sv: 'servidores', cha: 'servidores' };
 const FILTROS = [['', 'Todo'], ['campeones', 'Campeones'], ['rangos', 'Rangos'], ['busca', 'Se busca'], ['pase', 'Pase'], ['cartas', 'Tarjetas'],
   ['videos', 'Videos'], ['servidores', 'Servidores'], ['crews', 'Crews']];
-const ETIQUETA = { cam: 'Campeón', ran: 'Rango nuevo', caz: 'Se busca', pas: 'Pase', car: 'Tarjetas nuevas', vid: 'Video', cre: 'Crews', sv: 'Servidores' };
+const ETIQUETA = { cam: 'Campeón', ran: 'Rango nuevo', caz: 'Se busca', pas: 'Pase', car: 'Tarjetas nuevas', vid: 'Video', cre: 'Crews', sv: 'Servidores', cha: 'En los chats' };
 // lo que se puede felicitar (lo mismo que `APLAUDIBLES` de bot/avisos.js y `LOGROS` de publicaciones2.jsx)
 const FELICITA = { campeon: 1, rango: 1, caza: 1, sobrevivio: 1, pase: 1, sorteo: 1, ligahito: 1, mesaward: 1, podio: 1, top10: 1, subio: 1, racha: 1, svtop: 1 };
 const FUERTE = (it) => it.tipo === 'campeon' || it.tipo === 'caza' || it.tipo === 'precio' || it.tipo === 'sobrevivio' || it.tipo === 'elegido'
@@ -58,7 +58,7 @@ function armar(liga, it) {
   else if (it.tipo === 'elegido') { ti = y(ns) + ' es El Elegido'; p = it.de ? 'Lo votó la gente: ' + it.votos + ' de ' + it.de + ' votos.' : ''; }
   else if (it.tipo === 'pase') {
     ti = it.completo ? y(ns) + ' completó el Pase' : y(ns) + ' llegó al ' + it.nivel + ' del Pase';
-    p = it.premio ? 'Se lleva «' + limpio(it.premio) + '».' : '';
+    p = '';
   } else if (it.tipo === 'sorteo') { ti = y(ns) + ' ganó el sorteo del Pase'; p = it.personas ? num(it.personas) + ' personas entraron gratis.' : ''; }
   else if (it.tipo === 'mesaward') {
     if (it.cat === 'otras' || String(it.cat || '').startsWith('sv:') || !ns.length) return null;
@@ -67,9 +67,40 @@ function armar(liga, it) {
   else if (it.tipo === 'promo') { if (!it.vid && !it.img) return null; ti = sinEtiquetas(it.tit); p = y(ns); et = 'Lo subieron'; }
   else if (it.tipo === 'svnuevo') { ti = nsv + ' entró a la Liga'; }
   else if (it.tipo === 'svtier') return null;
+  else if (it.tipo === 'svmeta' && Array.isArray(it.meta)) { ti = (nsv || siglaDe(sv)) + ' cumplió su meta'; p = (nsv || siglaDe(sv)) + ' quería que compitieran ' + it.meta[1] + ' y ya van ' + it.meta[0] + '.'; }
+  else if (it.tipo === 'svchat') {
+    const ct = liga.chatTexto(it, false);
+    if (!ct || !ct.tit) return null;
+    ti = ct.tit; p = it.msgs ? num(it.msgs) + ' mensajes en el día' + (it.en_h ? ', ' + num(it.en_h) + ' en una hora.' : '.') : '';
+  }
   else if (v && v[1]) { ti = it.tipo === 'svred' ? sinEtiquetas(v[1]) : aTarjeta(v[1]); }
   if (!ti) return null;
-  return { it, id: it.id || '', ty, f: FILTRO[ty], ks, ns, ti, p, sv, nsv, bg: escena(sv), et, a: it.a ? ((liga.quien(it.a) || {}).k || '') : '' };
+  return { it, id: it.id || '', ty, f: FILTRO[ty], ks, ns, ti, p, sv, nsv, bg: escena(sv), et, a: it.a ? ((liga.quien(it.a) || {}).k || '') : '', na: it.a ? liga.aka(it.a) : '' };
+}
+/** Lo que hizo, en pocas palabras: «Ganó Nave de funa», «Subió a rango S» (para «Felicítalos» y la portada) */
+function hizo(x) {
+  const it = x.it, v = x.ns.length > 1;
+  if (it.tipo === 'campeon') return (v ? 'Ganaron ' : 'Ganó ') + nombreEv(it.ev, it.ll);
+  if (it.tipo === 'rango') return 'Subió a rango ' + it.rg;
+  if (it.tipo === 'top10') return 'Entró al top 10' + (it.pos ? ', puesto ' + it.pos : '');
+  if (it.tipo === 'caza' || it.tipo === 'precio') return 'Le ganó a ' + (x.na || 'un buscado');
+  if (it.tipo === 'sobrevivio') return 'Sobrevivió a Se busca';
+  if (it.tipo === 'pase') return it.completo ? 'Completó el Pase' : 'Llegó al nivel ' + it.nivel + ' del Pase';
+  if (it.tipo === 'sorteo') return 'Ganó el sorteo del Pase';
+  if (it.tipo === 'podio') return (it.puesto ? it.puesto + ' en ' : 'Podio en ') + nombreEv(it.ev, it.ll);
+  if (it.tipo === 'svtop') return 'Es el 1 de ' + (x.nsv || 'su servidor');
+  if (it.tipo === 'mesaward') return 'Lo mejor del mes';
+  return x.et;
+}
+/** Las dos líneas de su pestaña en la portada: «Ganó MCO» y «19 Cup» */
+function pestana(x) {
+  const it = x.it, n = x.ns[0] || '', v = x.ns.length > 1;
+  if (x.it.tipo === 'campeon') return [v ? 'Ganaron ' + (x.ns.length === 2 ? 'dos' : x.ns.length === 3 ? 'tres' : x.ns.length) : 'Ganó ' + n, mayus(nombreEv(it.ev, it.ll))];
+  if (it.tipo === 'rango') return ['Subió ' + n, 'Rango ' + it.rg];
+  if (it.tipo === 'caza' || it.tipo === 'precio') return ['Cobró ' + n, it.pts ? num(it.pts) + ' puntos' : 'Se busca'];
+  if (it.tipo === 'sobrevivio') return ['Sobrevivió ' + n, 'Se busca'];
+  if (it.tipo === 'elegido') return [n, 'El Elegido'];
+  return [n || x.nsv || x.et, x.et];
 }
 const esPropia = (liga, x) => !!(liga.yo && x.ks.includes(liga.yo.k));
 const seFelicita = (liga, x) => !!(x.id && FELICITA[x.it.tipo] && x.ks.length && !esPropia(liga, x));
@@ -309,42 +340,81 @@ function Visual({ liga, x }) {
     const img = it.vid ? 'https://i.ytimg.com/vi/' + it.vid + '/hqdefault.jpg' : it.img;
     return <><Img className="bg" src={img} /><div className="so" /><span className="pl" /></>;
   }
+  if (x.ty === 'cha') return Array.isArray(it.hs) && it.hs.length === 24 ? <Horas hs={it.hs} /> : null;
   if (x.ty === 'cre') return <>{k ? <Cara className="cm-c" k={k} t={0} /> : null}</>;
   return <>{x.sv ? <Img className="lo" src={liga.logo(x.sv)} /> : null}<div className="so" />{k ? <Cara className="cm-c" k={k} t={0} /> : null}</>;
+}
+
+/** Las 24 horas de un chat, en barras: la más alta va marcada */
+function Horas({ hs }) {
+  const m = Math.max(1, ...hs);
+  return (
+    <div>
+      <div className="cm-ho" aria-hidden="true">{hs.map((v, i) => <i key={i} className={v === m ? 'mx' : undefined} style={{ height: (v / m) * 100 + '%' }} />)}</div>
+      <div className="cm-hh"><span>12 AM</span><span>12 PM</span><span>11 PM</span></div>
+    </div>
+  );
+}
+/** «Hoy, 6:27 PM», «Ayer, 2:45 PM», «Vie 25, 3:35 PM» */
+const cuandoFue = (liga, t) => { const d = utc(t); return isNaN(d) ? '' : diaBreve(liga.diaClave(t), liga.diaClave(liga.ahora)) + ', ' + hora(d); };
+
+/** Los comentarios que flotan en una publicación: entran de a uno, como en un vivo. `turno` sube cuando le toca a ésta */
+function Flota({ liga, hilo, u1, turno, alTocar }) {
+  const [n, setN] = useState(0);
+  const caja = useRef(null);
+  const visto = useRef(turno);
+  useEffect(() => { if (turno !== visto.current) { visto.current = turno; if (hilo.length > 1) setN((v) => (v + 1) % hilo.length); } }, [turno, hilo.length]);
+  const a = n % hilo.length, b = (a - 1 + hilo.length) % hilo.length;
+  // el que estaba sube lo que mide el que entra
+  useEffect(() => {
+    const el = caja.current; if (!el) return;
+    const ea = el.querySelector('.a'), eb = el.querySelector('.b');
+    if (ea && eb) eb.style.setProperty('--y', -(ea.offsetHeight + 8) + 'px');
+  });
+  return (
+    <div className={cls('cm-vu', u1 && 'u1')} aria-hidden="true" ref={caja} onClick={alTocar}>
+      {hilo.map((c, i) => (
+        <div key={c.id} className={i === a ? 'a' : hilo.length > 1 && i === b ? 'b' : undefined}>
+          <CaraCm liga={liga} c={c} /><p><b>{autorDe(liga, c)}{c.et === 's' ? <i>simulado</i> : c.et === 'l' ? <i>Liga</i> : null}</b><span>{c.tx}</span></p>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 const urlDe = (it) => (it.url && /^https:\/\//i.test(it.url) ? it.url : it.vid ? 'https://www.youtube.com/watch?v=' + it.vid : it.link && /^https:\/\//i.test(it.link) ? it.link : '');
 
 /** Una publicación de la pared */
-function Tapa({ liga, x, A, P, E, ir, ancho, abierta, alAbrir, bandeja, alBandeja, redibuja }) {
+function Tapa({ liga, x, A, P, E, ir, ancho, abierta, alAbrir, bandeja, alBandeja, redibuja, turno, oye, alOir, alVer }) {
   const it = x.it;
   const hilo = x.id ? delHilo(it, Date.now()) : [];
   const fel = seFelicita(liga, x);
   const u = x.ty === 'vid' ? urlDe(it) : '';
-  const ult = hilo[hilo.length - 1];
-  const amar = x.ty === 'caz' || x.ty === 'sv' || x.ty === 'cam', negra = x.ty === 'pas' || x.ty === 'ran' || x.ty === 'cre';
+  const flota = hilo.slice(-6);
+  const premio = x.ty === 'pas' && it.premio ? limpio(it.premio) : '';
+  const amar = x.ty === 'caz' || x.ty === 'sv' || x.ty === 'cam', negra = x.ty === 'pas' || x.ty === 'ran' || x.ty === 'cre' || x.ty === 'cha';
   const color = x.ty === 'ran' && it.rg ? { '--c': liga.colorRg(it.rg), '--t': '#04110e' } : undefined;
   return (
     <article className={cls('cm-po', 't-' + x.ty, x.uno && 'uno', ancho)} style={color} id={x.id ? 'pub-' + x.id : undefined}>
       <div className="cm-pc">
         <Visual liga={liga} x={x} />
         <span className={cls('cm-et', amar && 'am', negra && 'ne')}>{x.et}</span>
-        <Hora t={it.t} />
-        {ult && !abierta ? (
-          <div className={cls('cm-vu', /cam|pas|caz/.test(x.ty) && 'u1')} aria-hidden="true">
-            <div className="a"><CaraCm liga={liga} c={ult} /><p><b>{autorDe(liga, ult)}{ult.et === 's' ? <i>simulado</i> : ult.et === 'l' ? <i>Liga</i> : null}</b><span>{ult.tx}</span></p></div>
-          </div>
-        ) : null}
+        <time dateTime={it.t}>{cuandoFue(liga, it.t)}</time>
+        {flota.length && !abierta ? <Flota liga={liga} hilo={flota} u1={/cam|pas|caz/.test(x.ty)} turno={turno} alTocar={alAbrir} /> : null}
         <h3 className="gr">{x.ti}</h3>
+        {x.ty === 'sv' && Array.isArray(it.meta) && it.meta[1] ? <div className="cm-ba"><i style={{ width: Math.min(100, (it.meta[0] / it.meta[1]) * 100) + '%' }} /></div> : null}
         {x.p ? <p>{x.p}</p> : null}
+        {premio ? <div className="cm-pm"><Img src={liga.d.r2 ? liga.d.r2 + '/web/k-caja.webp' : ''} /><span><b>{premio}</b>{it.completo ? 'El premio del último nivel' : 'El premio del nivel ' + it.nivel}</span></div> : null}
         {it.ll != null && x.ty === 'cam' ? (
-          <div className="cm-ois"><button type="button" className="cm-oi" onClick={() => ir('llave/' + encodeURIComponent(it.ll))}><Play />Ver la llave</button></div>
+          <div className="cm-ois">{oye ? <button type="button" className="cm-oi" onClick={alOir}><Play />Escuchar el evento</button>
+            : <button type="button" className="cm-oi" onClick={() => ir('llave/' + encodeURIComponent(it.ll))}><Play />Ver la llave</button>}</div>
         ) : null}
       </div>
       <div className="cm-hi" hidden={!abierta}>{abierta ? <Hilo liga={liga} x={x} E={E} redibuja={redibuja} /> : null}</div>
       <div className="cm-rz">{bandeja ? <Bandeja x={x} A={A} P={P} ir={ir} alElegir={alBandeja} /> : null}</div>
       <div className="cm-ab">
-        {u ? <a href={u} target="_blank" rel="noopener" onClick={() => { if (it.tipo === 'promo') promoAbierta(it.id); }}>Ver el video</a>
+        {u && alVer ? <button type="button" onClick={alVer}>Ver el video</button>
+          : u ? <a href={u} target="_blank" rel="noopener">Ver el video</a>
           : fel ? <BotonFelicitar x={x} A={A} abierto={bandeja} alTocar={alBandeja} /> : null}
         {x.id ? (
           <button type="button" aria-expanded={abierta} className={u || fel ? undefined : 'un'} onClick={alAbrir}>
@@ -356,8 +426,16 @@ function Tapa({ liga, x, A, P, E, ir, ancho, abierta, alAbrir, bandeja, alBandej
   );
 }
 
+/** «Campeón de hoy», «Campeones de ayer»: la etiqueta de la portada con su día */
+function etiquetaDia(liga, x) {
+  if (x.it.tipo !== 'campeon') return x.et;
+  const d = diaCorto(liga.diaClave(x.it.t), liga.diaClave(liga.ahora));
+  const q = x.ns.length > 1 ? 'Campeones' : 'Campeón';
+  return d === 'Hoy' || d === 'Ayer' ? q + ' de ' + d.toLowerCase() : q;
+}
+
 /** Lo más grande de estos días: hasta cuatro, que pasan solas cada 7 segundos hasta que tocas algo */
-function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja }) {
+function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja, oyen, alOir }) {
   const [n, setN] = useState(0);
   const [mano, setMano] = useState(quieto);
   const [encima, setEncima] = useState(false);
@@ -389,7 +467,10 @@ function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja }) {
   const fel = seFelicita(liga, x);
   const k = x.ty === 'caz' ? (x.ks[0] || x.a) : x.ks[0] || '';
   const botones = [
-    it.ll != null ? <button key="p" type="button" className="go" onClick={() => ir('llave/' + encodeURIComponent(it.ll))}><Play /><span>Ver la llave</span></button>
+    it.ll != null && oyen.has(String(it.ll)) ? <button key="p" type="button" className="go" onClick={() => { setMano(true); alOir(x); }}><Play /><span>Escuchar<i> el evento</i></span></button>
+      : it.ll != null ? <button key="p" type="button" className="go" onClick={() => ir('llave/' + encodeURIComponent(it.ll))}><Play /><span>Ver la llave</span></button>
+      : x.ty === 'caz' ? <button key="p" type="button" className="go" onClick={() => ir('ranking/mw')}><span>Ver Se busca</span></button>
+      : k && tieneTarjeta(liga, k) ? <button key="p" type="button" className="go" onClick={() => ir('r/' + encodeURIComponent(k))}><span>Ver su tarjeta</span></button>
       : k ? <button key="p" type="button" className="go" onClick={() => ir('r/' + encodeURIComponent(k))}><span>Ver su perfil</span></button> : null,
     fel ? <BotonFelicitar key="f" x={x} A={A} abierto={band} alTocar={() => { setMano(true); setBand(!band); setHilo(false); }} /> : null,
     x.id ? <button key="c" type="button" aria-expanded={hilo} onClick={() => { setMano(true); setHilo(!hilo); setBand(false); }}><Globo /><span>{hilo ? 'Cerrar' : 'Comentar' + (com.length ? ' ' + com.length : '')}</span></button> : null,
@@ -403,9 +484,9 @@ function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja }) {
       <div className="an">
         <div className="cm-pg">
           <div className="cm-pt">
-            <div><span className={cls('cm-et', x.ty === 'cam' && 'am')}>{x.et}</span></div>
+            <div><span className={cls('cm-et', x.it.tipo === 'campeon' && 'am')}>{etiquetaDia(liga, x)}</span></div>
             <div className="cm-st">{xs.map((s, j) => (j === i ? <h1 key={j} className="gr">{s.ti}</h1> : <span key={j} className="gr cm-h1" aria-hidden="true">{s.ti}</span>))}</div>
-            <div className="cm-st">{xs.map((s, j) => <p key={j} aria-hidden={j === i ? undefined : true}>{[s.p, mayus(liga.cuando(s.it.t) || '')].filter(Boolean).join(' ')}</p>)}</div>
+            <div className="cm-st">{xs.map((s, j) => <p key={j} aria-hidden={j === i ? undefined : true}>{[s.p, mayus(cuandoFue(liga, s.it.t)) + '.'].filter(Boolean).join(' ')}</p>)}</div>
           </div>
           <div className="cm-pq">{k ? (tieneTarjeta(liga, k) ? <ImgTarjeta liga={liga} k={k} /> : <Cara className="cm-q" k={k} t={0} lazy={false} />) : null}</div>
           <div className="cm-ac" data-n={botones.length}>
@@ -425,7 +506,7 @@ function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja }) {
           <div className="cm-pf" role="group" aria-label="Lo más grande de estos días">
             {xs.map((s, j) => (
               <button key={j} type="button" aria-pressed={j === i} onClick={() => pon(j)}>
-                <b className="gr">{s.ns[0] || s.nsv || s.et}</b><span>{s.et}</span>{s.ks[0] ? <Cara className="cm-c" k={s.ks[0]} t={0} /> : null}
+                <b className="gr">{pestana(s)[0]}</b><span>{pestana(s)[1]}</span>{s.ks[0] ? <Cara className="cm-c" k={s.ks[0]} t={0} /> : null}
               </button>
             ))}
             {quieto() ? null : <button type="button" className="rt-b" onClick={() => setMano(!mano)}>{mano ? 'Pasar solos' : 'Pausar'}</button>}
@@ -437,7 +518,9 @@ function Entrada({ liga, xs, A, P, E, ir, bajar, redibuja }) {
 }
 
 /** A quién nadie felicitó todavía: cuatro a la vez; cuando felicitas a uno, aparece otro */
-function Felicitalos({ liga, xs, A }) {
+function Felicitalos({ liga, xs, A, P }) {
+  const { dc } = quienMira();
+  const [band, setBand] = useState('');
   const cola = useMemo(() => {
     const vistos = new Set();
     return xs.filter((x) => seFelicita(liga, x) && !Number(A.cu[x.id] || 0) && !A.mios[x.id] && !vistos.has(x.ks[0]) && vistos.add(x.ks[0]));
@@ -448,9 +531,11 @@ function Felicitalos({ liga, xs, A }) {
   const porId = (id) => xs.find((x) => x.id === id);
   const quedan = cola.filter((x) => !A.mios[x.id]).length;
   if (!ids.length) return null;
-  const felicita = (x, pos) => {
+  const { mias, todas } = reaccionesTodas(P);
+  const felicita = (x, pos, e) => {
     if (!W.felicitar) return;
-    W.felicitar(x.id);
+    setBand('');
+    W.felicitar(x.id, e);
     setHechos((h) => h + 1);
     const sig = cola.find((c) => !ids.includes(c.id) && !A.mios[c.id]);
     if (sig) setTimeout(() => setPuestos((p) => { const q = (p || ids).slice(); if (q[pos] === x.id) q[pos] = sig.id; return q; }), 1400);
@@ -460,8 +545,8 @@ function Felicitalos({ liga, xs, A }) {
     <section className="cm-a"><div className="an cm-fg">
       <div>
         <h2 className="gr">Felicítalos tú primero</h2>
-        <p>No hace falta conocerlos. Cuando felicitas a uno, le llega y aparece otro.</p>
-        <b className="cm-mu" role="status">{quedan ? (hechos ? 'Van ' + hechos + '. Quedan ' + quedan + '.' : 'Hay ' + quedan + ' esperando.') : 'Ya les llegó a todos. Buena esa.'}</b>
+        <p>{dc ? 'Elige con qué y les llega. Cuando felicitas a uno, aparece otro.' : 'No hace falta conocerlos. Elige con qué y les llega.'}</p>
+        <b className="cm-mu" role="status" style={{ fontSize: 18 }}>{quedan ? (hechos ? 'Van ' + hechos + '. Quedan ' + quedan + '.' : 'Hay ' + quedan + ' esperando.') : 'Ya les llegó a todos. Buena esa.'}</b>
       </div>
       <ul className="cm-fl">
         {ids.map((id, pos) => {
@@ -471,9 +556,22 @@ function Felicitalos({ liga, xs, A }) {
           return (
             <li key={id}>
               <Cara className="cm-q" k={x.ks[0]} t={0} />
-              <div className="cm-f1"><b>{x.ns[0] || liga.nombreDe(x.ks[0], '')}</b><span>{x.et}</span></div>
-              <div className="cm-rz" />
-              <button type="button" className="cm-fb" aria-pressed={ya} disabled={ya || !!A.va[id]} onClick={() => felicita(x, pos)}>{ya ? '👏 Felicitado' : 'Felicitar'}</button>
+              <div className="cm-f1"><b>{x.ns[0] || liga.nombreDe(x.ks[0], '')}</b><span>{hizo(x)}</span></div>
+              <div className="cm-rz">
+                {band === id && !ya ? (
+                  <div className="cm-rx ch" role="group" aria-label="Con qué felicitas"><div className="ops">
+                    {todas.map(([e, nv]) => {
+                      const tengo = mias.includes(e);
+                      return (
+                        <button key={e} type="button" className={tengo ? undefined : 'no'} aria-pressed={false} aria-label={tengo ? 'Felicitar con ' + e : e + ', se gana en el nivel ' + nv + ' de Premium'}
+                          onClick={() => { if (tengo) felicita(x, pos, e); }}><b>{e}</b><span>{tengo ? (nv ? 'Tuya' : 'De todos') : 'Nivel ' + nv}</span></button>
+                      );
+                    })}
+                  </div></div>
+                ) : null}
+              </div>
+              <button type="button" className="cm-fb" aria-pressed={ya} aria-expanded={band === id} disabled={ya || !!A.va[id]}
+                onClick={() => { if (!dc) { entrar(); return; } setBand(band === id ? '' : id); }}>{ya ? (miReaccion(A, id) || '👏') + ' Felicitado' : band === id ? 'Cerrar' : 'Felicitar'}</button>
             </li>
           );
         })}
@@ -509,13 +607,37 @@ export default function Publicaciones({ liga, ruta, ir }) {
   const [sigoPrimero, setSigoPrimero] = useState(false);
   const [dias, setDias] = useState({});
   const pared = useRef(null);
+  // escuchar un evento y ver un video, sin salir de la página
+  const grabados = useLista();
+  const oyen = useMemo(() => new Set((grabados || []).map((e) => String(e.ll))), [grabados]);
+  const [oir, setOir] = useState(null);
+  const [ver, setVer] = useState(-1);
+  const [vistas, setVistas] = useState(() => new Set());
+  const [premio, setPremio] = useState(null);
+  const [otrosChats, setOtrosChats] = useState(false);
+  // los comentarios pasan de a uno en toda la pared, cada cuatro segundos; se paran con el botón, con el mouse o el teclado encima
+  const [paro, setParo] = useState(false);
+  const [turno, setTurno] = useState([0, '']);
+  // «Lo mío sale solo»: lo guarda la misma ruta de Tu cuenta (`/api/avisos/muro-mio`)
+  const [mio, setMio] = useState(null);
+  const [mioVa, setMioVa] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    if (dc && W.conCuenta) Promise.resolve(W.conCuenta('/api/avisos/muro-mio', {})).then((j) => { if (vivo && j && j.ok) setMio(j); }).catch(() => {});
+    return () => { vivo = false; };
+  }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cambiaMio = async () => {
+    if (!W.conCuenta || !mio || mioVa) return;
+    setMioVa(true);
+    try { const j = await W.conCuenta('/api/avisos/muro-mio', { publicar: mio.publica === false }, 'p'); if (j && j.ok) setMio(j); } catch (e) { /* queda como estaba */ } finally { setMioVa(false); }
+  };
   const todos = useMemo(() => liga.muroLimpio().filter((it) => it.tipo !== 'anuncio').map((it) => {
     const x = armar(liga, it);
     if (!x) return null;
     const f = x.ty === 'pas' && x.ks.length === 1 ? liga.quienK(x.ks[0]) : null;
     x.uno = !!(f && f.cc && tieneTarjeta(liga, x.ks[0]));
     // un rango nuevo, un top 10 o una racha: con la escena de su servidor y su tarjeta, como un campeón (sola quedaba vacía)
-    if (x.ty === 'ran' && x.ks[0] && (x.bg || tieneTarjeta(liga, x.ks[0]))) x.ty = 'cam';
+    if (x.ty === 'ran' && !it.rg && x.ks[0] && (x.bg || tieneTarjeta(liga, x.ks[0]))) x.ty = 'cam';
     if (it.tipo === 'tarjeta') x.cartas = it.carta ? [it.carta] : [];
     return x;
   }).filter(Boolean).reduce((out, x) => {
@@ -556,7 +678,33 @@ export default function Publicaciones({ liga, ruta, ir }) {
   const bajar = () => { if (pared.current) pared.current.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }); };
   // lo que se dijo en los chats (los días fuertes de cada servidor) y lo que subió la gente
   const chats = useMemo(() => liga.muroLimpio().filter((it) => it.tipo === 'svchat').map((it) => { const ct = liga.chatTexto(it, false); return ct && ct.tit ? { it, ct } : null; }).filter(Boolean).slice(0, 4), [liga]);
-  const promos = useMemo(() => todos.filter((x) => x.it.tipo === 'promo').slice(0, 12), [todos]);
+  const promos = useMemo(() => todos.filter((x) => x.it.tipo === 'promo' && urlDe(x.it)).slice(0, 12), [todos]);
+  const mirar = (x) => {
+    const i = promos.indexOf(x);
+    if (i < 0) return;
+    setVer(i);
+    setVistas((v) => new Set(v).add(x.id));
+    // el premio lo decide el servidor: 50 puntos, hasta tres al día (`/api/avisos/promo-vio`)
+    if (x.id && W.conCuenta && W.DC) {
+      Promise.resolve(W.conCuenta('/api/avisos/promo-vio', { id: x.id })).then((j) => {
+        if (!j || !j.ok) return;
+        setPremio(j);
+        if (j.nuevo) W.dispatchEvent(new CustomEvent('lg:promo', { detail: j }));
+      }).catch(() => {});
+    }
+  };
+  const notaPremio = !dc ? 'Con cuenta, cada una te da 50 Puntos de Tienda.'
+    : premio ? (premio.pago ? 'Ganaste ' + num(premio.pago) + ' Puntos de Tienda. ' : '') + 'Llevas ' + Math.min(premio.tope || 3, premio.hoy || 0) + ' de ' + (premio.tope || 3) + ' por hoy.' : '';
+  useEffect(() => {
+    if (paro || quieto()) return undefined;
+    const t = setInterval(() => {
+      const w = pared.current && pared.current.querySelector('.cm-w');
+      if (!w || document.hidden || w.matches(':hover') || w.contains(w.getRootNode().activeElement)) return;
+      const L = [...w.querySelectorAll('.cm-po')].filter((a) => { const r = a.getBoundingClientRect(); return r.bottom > 90 && r.top < W.innerHeight - 60 && a.querySelectorAll('.cm-vu>div').length > 1; });
+      if (L.length) setTurno(([n]) => [n + 1, L[(n + 1) % L.length].id]);
+    }, 4000);
+    return () => clearInterval(t);
+  }, [paro]);
   const tira = useRef(null);
   // los otros días: de cada día anterior, lo más fuerte y hasta tres cosas más
   const hoyK = liga.diaClave(liga.ahora);
@@ -567,10 +715,11 @@ export default function Publicaciones({ liga, ruta, ir }) {
   }, [todos, liga, hoyK]);
   return (
     <>
-      <Entrada liga={liga} xs={destacadas} A={A} P={P} E={E} ir={ir} bajar={bajar} redibuja={redibuja} />
-      <Felicitalos liga={liga} xs={todos} A={A} />
+      <Entrada liga={liga} xs={destacadas} A={A} P={P} E={E} ir={ir} bajar={bajar} redibuja={redibuja} oyen={oyen} alOir={setOir} />
+      <Felicitalos liga={liga} xs={todos} A={A} P={P} />
       <section className="cm-b" ref={pared} aria-labelledby="cmt3"><div className="an">
-        <div className="cm-t"><h2 className="gr" id="cmt3">Todo lo que pasó</h2><div><p>Sale solo, apenas pasa. Nadie tiene que escribir nada: el día que compitas, sales tú.</p></div></div>
+        <div className="cm-t"><h2 className="gr" id="cmt3">Todo lo que pasó</h2><div><p>{dc ? 'Sale solo, apenas pasa. Los comentarios juntan lo que escriben aquí y lo que se dijo de cada cosa.' : 'Nadie tiene que escribir nada: la Liga lo cuenta sola. El día que compitas, sales tú.'}</p>
+          <button type="button" className="lk cm-vp" aria-pressed={paro} onClick={() => setParo(!paro)}>{paro ? 'Que sigan pasando' : 'Parar los comentarios'}</button></div></div>
         <div className="cm-mf">
           <div className="cm-ch" role="group" aria-label="Qué quieres ver">
             {FILTROS.map(([k, t]) => { const c = cuenta(k); return c ? <button key={k} type="button" aria-pressed={fil === k} onClick={() => { setFil(k); setMas(1); setAbierta(''); }}>{t}<i>{c}</i></button> : null; })}
@@ -581,7 +730,9 @@ export default function Publicaciones({ liga, ruta, ir }) {
           {n ? L.map((x, i) => (
             <Tapa key={x.id || x.ti + i} liga={liga} x={x} A={A} P={P} E={E} ir={ir} ancho={anchoDe(i)} redibuja={redibuja}
               abierta={!!x.id && abierta === x.id} alAbrir={() => { setAbierta(abierta === x.id ? '' : x.id); setBand(''); }}
-              bandeja={!!x.id && band === x.id} alBandeja={() => { if (!dc) { entrar(); return; } setBand(band === x.id ? '' : x.id); }} />
+              bandeja={!!x.id && band === x.id} alBandeja={() => { if (!dc) { entrar(); return; } setBand(band === x.id ? '' : x.id); }}
+              turno={x.id && turno[1] === 'pub-' + x.id ? turno[0] : 0} oye={x.it.ll != null && oyen.has(String(x.it.ll))} alOir={() => setOir(x)}
+              alVer={promos.includes(x) ? () => mirar(x) : null} />
           )) : (
             <div className="cm-nada">
               <h3 className="gr">{q.trim() ? 'Nada con «' + q.trim() + '»' : 'Todavía no hay publicaciones'}</h3>
@@ -597,9 +748,11 @@ export default function Publicaciones({ liga, ruta, ir }) {
       </div></section>
       {chats.length ? (
         <section className="cm-m" aria-labelledby="cmt4"><div className="an">
-          <div className="cm-t"><h2 className="gr" id="cmt4">Lo que dice la gente</h2></div>
-          <div className="cm-c2c">
-            {chats.map(({ it, ct }) => {
+          <div className="cm-t"><h2 className="gr" id="cmt4">Lo que dice la gente</h2>
+            {chats.length > 2 ? <Boton tono="n" chico className="n k" id="cmcv" aria-expanded={otrosChats} onClick={() => setOtrosChats(!otrosChats)}>{otrosChats ? 'Ver menos' : 'Ver los otros ' + (chats.length - 2)}</Boton> : null}</div>
+          {[chats.slice(0, 2), otrosChats ? chats.slice(2) : []].map((grupo, gi) => (grupo.length ? (
+          <div className="cm-c2c" id={gi ? 'cmcr' : undefined} key={gi}>
+            {grupo.map(({ it, ct }) => {
               const hl = it.id ? delHilo(it, Date.now()).slice(0, 2) : [];
               return (
                 <article key={it.id || ct.tit} className="cm-cc">
@@ -609,18 +762,21 @@ export default function Publicaciones({ liga, ruta, ir }) {
               );
             })}
           </div>
+          ) : null))}
         </div></section>
       ) : null}
       {promos.length ? (
         <section className="cm-n" aria-labelledby="cmt5"><div className="an">
-          <div className="cm-t"><div><h2 className="gr" id="cmt5">Lo que subieron</h2><p style={{ marginTop: 12 }}>Temas y batallas de la gente. Cada uno dura una semana aquí.</p></div></div>
+          <div className="cm-t"><div><h2 className="gr" id="cmt5">Lo que subieron</h2><p style={{ marginTop: 12 }}>Temas y batallas de la gente. Cada uno dura una semana aquí. Ver uno te da 50 Puntos de Tienda, hasta tres al día.</p></div>
+            <div className="cm-mt">{dc ? <><i aria-hidden="true">{[0, 1, 2].map((i) => <u key={i} className={premio && i < Math.min(3, premio.hoy || 0) ? 's' : undefined} />)}</i>
+              <span role="status">{premio ? ((premio.hoy || 0) < (premio.tope || 3) ? 'Llevas ' + (premio.hoy || 0) + ' de ' + (premio.tope || 3) + ' por hoy' : 'Listo por hoy') : 'Hasta 3 por día'}</span></>
+              : <span>Con cuenta, cada una te da 50 puntos</span>}</div></div>
           <div className="cm-tira" ref={tira} tabIndex={0} role="group" aria-label="Lo que subió la gente esta semana">
             {promos.map((x) => {
               const it = x.it, u = urlDe(it);
-              const img = it.vid ? 'https://i.ytimg.com/vi/' + it.vid + '/hqdefault.jpg' : it.img;
               return u ? (
-                <button key={x.id || x.ti} type="button" className="f-h" onClick={() => { promoAbierta(it.id); W.open(u, '_blank', 'noopener'); }}>
-                  <Img className="im" src={img} /><span className="pl2"><Play /></span><span className="tx"><b>{x.ti}</b><span>{x.p}</span></span>
+                <button key={x.id || x.ti} type="button" className={'f-' + formaDe(it)} onClick={() => { mirar(x); }}>
+                  <ImgVideo it={it} className="im" /><span className="pl2"><Play /></span>{vistas.has(x.id) ? <span className="vi">Vista</span> : null}<span className="tx"><b>{x.ti}</b><span>{x.p}</span></span>
                 </button>
               ) : null;
             })}
@@ -628,7 +784,7 @@ export default function Publicaciones({ liga, ruta, ir }) {
           <div className="cm-ms"><div className="cm-fx">
             <button type="button" aria-label="Anteriores" onClick={() => tira.current && tira.current.scrollBy({ left: -tira.current.clientWidth * 0.8, behavior: quieto() ? 'auto' : 'smooth' })}><Flecha izq /></button>
             <button type="button" aria-label="Siguientes" onClick={() => tira.current && tira.current.scrollBy({ left: tira.current.clientWidth * 0.8, behavior: quieto() ? 'auto' : 'smooth' })}><Flecha /></button>
-          </div></div>
+          </div><button type="button" className="lk" onClick={() => ir('tienda')}>Subir lo mío</button></div>
         </div></section>
       ) : null}
       {otros.length || dc ? (
@@ -649,11 +805,16 @@ export default function Publicaciones({ liga, ruta, ir }) {
           <div className="cm-lt">
             {otros.length ? <h3 className="gr" style={{ marginBottom: 16 }}>Que salga lo tuyo</h3> : null}
             <div className="cm-tg">
-              {dc ? (sigo.length ? (
-                <button type="button" role="switch" aria-checked={sigoPrimero} onClick={() => { setSigoPrimero(!sigoPrimero); setMas(1); }}>
-                  <span><b>Primero la gente que sigo</b>Sube arriba lo de las {sigo.length === 1 ? 'persona que sigues' : sigo.length + ' personas que sigues'}.</span><i />
-                </button>
-              ) : <p style={{ fontSize: 18, lineHeight: 1.45 }}>Cuando ganas, subes o sacas tarjeta, sale aquí con tu nombre. Sigue a alguien desde su perfil y lo suyo te sale primero.</p>) : (
+              {dc ? (
+                <>
+                  <button type="button" role="switch" aria-checked={!!mio && mio.publica !== false} disabled={!mio || mioVa} onClick={cambiaMio}>
+                    <span><b>Lo mío sale solo</b>Cuando ganas, subes o sacas tarjeta, sale con tu nombre. Lo apagas cuando quieras.</span><i />
+                  </button>
+                  <button type="button" role="switch" aria-checked={sigoPrimero && !!sigo.length} disabled={!sigo.length} onClick={() => { setSigoPrimero(!sigoPrimero); setMas(1); }}>
+                    <span><b>Primero la gente que sigo</b>{sigo.length ? 'Sube arriba lo de ' + y(sigo.slice(0, 3).map((k) => liga.nombreDe(k, '')).filter(Boolean)) + (sigo.length > 3 ? ' y los demás' : '') + '.' : 'Todavía no sigues a nadie.'}</span><i />
+                  </button>
+                </>
+              ) : (
                 <p style={{ fontSize: 18, lineHeight: 1.45, marginBottom: 18 }}>Con tu cuenta, lo que ganas sale aquí solo, eliges a quién seguir y te suena cuando te contestan.</p>
               )}
             </div>
@@ -661,6 +822,8 @@ export default function Publicaciones({ liga, ruta, ir }) {
           </div>
         </div></section>
       ) : null}
+      {oir ? <OirEvento liga={liga} ll={oir.it.ll} sv={oir.sv} nombre={nombreEv(oir.it.ev, oir.it.ll)} alCerrar={() => setOir(null)} /> : null}
+      {ver >= 0 && promos[ver] ? <VerVideo lista={promos} i={ver} nota={notaPremio} alCambiar={(i) => mirar(promos[i])} alCerrar={() => setVer(-1)} /> : null}
     </>
   );
 }

@@ -4,16 +4,16 @@
 // ⚠️ Todos los números (cuánto da cada invitado, el tope, las metas) vienen del servidor: aquí no se escribe ninguno. Lo
 // que el servidor no manda (la imagen del marco, «al evento de hoy») no se dibuja.
 import { useEffect, useState } from 'react';
-import { MESES, limpio, num, quienMira } from '../../liga.js';
+import { MESES, hora, limpio, num, quienMira, siglaDe, utc } from '../../liga.js';
 import { REF_ERROR, pedirRef, useRefPendiente } from '../../referidos.js';
 import { useCrews } from '../../crews.js';
-import { Boton, Cara, Tarjeta, escena } from '../piezas.jsx';
-import { usePerfilesLiga } from './eventos_util.jsx';
+import { Boton, Cara, Tarjeta } from '../piezas.jsx';
+import { armarCal, usePerfilesLiga } from './eventos_util.jsx';
 import { Copia, HUB, Img, Preguntas, cls, entrar } from './comunidad_util.jsx';
 
 const premioTx = (pr) => {
   const [t, x] = pr || [];
-  if (t === 'drop') return x === 1 ? 'Un Dragón Drop' : x + ' Dragón Drops';
+  if (t === 'drop') return x === 1 ? 'Un Dragón Drop' : (['', '', 'Dos', 'Tres', 'Cuatro', 'Cinco'][x] || x) + ' Dragón Drops';
   if (t === 'pdt') return num(x) + ' Puntos de Tienda';
   if (t === 'titulo') return 'El título ' + x;
   if (t === 'marco') return 'El marco ' + (x === 'embajador' ? 'Embajador' : x);
@@ -36,19 +36,21 @@ function pasoDe(x, R, P) {
 }
 
 /** Quien llegó por el enlace de otro y todavía no puede invitar: la página es su bienvenida */
-function Llegaste({ liga, rp, dc }) {
+function Llegaste({ liga, rp, dc, bien, alVolver }) {
   const quien = liga.nombreDe(rp.k, '');
   return (
     <>
       <section className="cm-h cm-i2" aria-label="Te invitaron">
+        <Img className="cm-fo" src={liga.d.r2 ? liga.d.r2 + '/web/ia-dragon-rosa.webp' : ''} />
         <div className="an cm-pg">
           <div className="cm-pt">
-            <span className="cm-et am" style={{ justifySelf: 'start' }}>Te invitaron</span>
+            <span className="cm-et am" style={{ justifySelf: 'start' }}>{alVolver ? 'Así lo ve quien llega' : 'Te invitaron'}</span>
             <h1 className="gr">{quien ? quien + ' te guardó un lugar' : 'Te guardaron un lugar'}</h1>
-            <p>Under Legends es la liga de freestyle en español. Te anotas gratis, rapeas por voz y cada batalla cuenta.</p>
+            <p>Under Legends es la liga de freestyle en español. Te anotas gratis, rapeas por voz y cada batalla cuenta.{bien ? ' Te esperan ' + num(bien) + ' Puntos de Tienda cuando te verifiques y hagas dos Tareas.' : ''}</p>
             {rp.r && REF_ERROR[rp.r] ? <p role="status"><b>{REF_ERROR[rp.r].replace(/Discord/g, 'tu cuenta').replace(/\blink\b/g, 'enlace')}</b></p> : null}
             <div className="cm-bo">
-              {dc ? <Boton onClick={() => { location.hash = '#/cuenta'; }}>{dc.clave ? 'Ir a mi cuenta' : 'Verificarme'}</Boton> : <Boton onClick={() => entrar()}>Entrar</Boton>}
+              {alVolver ? <><Boton onClick={alVolver}>Entrar</Boton><button type="button" className="lk" onClick={alVolver}>Volver a lo mío</button></>
+                : dc ? <Boton onClick={() => { location.hash = '#/cuenta'; }}>{dc.clave ? 'Ir a mi cuenta' : 'Verificarme'}</Boton> : <Boton onClick={() => entrar()}>Entrar</Boton>}
             </div>
           </div>
           <div className="cm-pq"><Tarjeta k={rp.k} chica /></div>
@@ -77,6 +79,7 @@ export default function Invita({ liga }) {
   const [va, setVa] = useState(false);
   const [err, setErr] = useState('');
   const [aQue, setAQue] = useState(0);
+  const [demo, setDemo] = useState(false);
   useEffect(() => {
     setFallo('');
     if (!dc) { setR(null); return undefined; }
@@ -85,6 +88,7 @@ export default function Invita({ liga }) {
     return () => { vivo = false; };
   }, [dc && dc.id, otra]); // eslint-disable-line react-hooks/exhaustive-deps
   if (rp && !(R && R.k === rp.k) && !(R && R.puede)) return <Llegaste liga={liga} rp={rp} dc={dc} />;
+  if (demo && liga.yo) return <Llegaste liga={liga} rp={{ k: liga.yo.k }} dc={dc} bien={R && R.bien} alVolver={() => { setDemo(false); window.scrollTo({ top: 0 }); }} />;
   const abrir = async () => {
     setVa(true); setErr('');
     const j = await pedirRef('activar');
@@ -99,7 +103,12 @@ export default function Invita({ liga }) {
   const url = R && R.k ? HUB + '/i/' + encodeURIComponent(R.k) : '';
   const corto = R && R.k ? 'underlegends.pages.dev/i/' + R.k : '';
   const crew = mia && mia.crew ? limpio(mia.crew.nombre) : '';
+  // el próximo evento de hoy, para invitar a ése (el calendario de siempre)
+  const hoyK = liga.diaClave(liga.ahora);
+  const hoyEv = armarCal(liga).filter((c) => c && c.t && c.sv && !c.ll && liga.diaClave(c.t) === hoyK && utc(c.t).getTime() > liga.ahora && !(liga.esCancelado && liga.esCancelado(c)))
+    .sort((a, b) => utc(a.t) - utc(b.t))[0] || null;
   const mensajes = R ? [['A la Liga', 'Vente a rapear a Under Legends, es gratis.' + (R.bien ? ' Entra con mi enlace y gana ' + num(R.bien) + ' Puntos de Tienda con tus dos primeras Tareas:' : ' Entra con mi enlace:')]]
+    .concat(hoyEv ? [['Al evento de hoy', 'Hoy a las ' + hora(utc(hoyEv.t)) + ' hay evento en ' + limpio((liga.svs[hoyEv.sv] || {}).nombre || siglaDe(hoyEv.sv)) + ' y se entra gratis. Vente conmigo:']] : [])
     .concat(crew ? [['A mi crew', 'Te quiero en mi crew, ' + crew + '. Entra con mi enlace y te espero adentro:']] : []) : [];
   const q = Math.min(aQue, Math.max(0, mensajes.length - 1));
   const texto = mensajes.length ? mensajes[q][1] + ' ' + url : '';
@@ -137,8 +146,8 @@ export default function Invita({ liga }) {
                 ) : null}
                 <div className="cm-ms2">{mensajes.map((m, i) => <p key={m[0]} aria-hidden={i === q ? undefined : true}>{m[1]} <b>{corto}</b></p>)}</div>
                 <div className="cm-co2">
-                  <Boton tono="v" chico href={'https://wa.me/?text=' + encodeURIComponent(texto)}>Mandar por WhatsApp</Boton>
-                  <Copia className="bt nv-bt nv-t-n nv-bt-ch" texto={texto}>Copiar</Copia>
+                  <Boton tono="v" chico className="n v" href={'https://wa.me/?text=' + encodeURIComponent(texto)}>Mandar por WhatsApp</Boton>
+                  <Copia className="bt nv-bt nv-t-n nv-bt-ch n k" texto={texto}>Copiar</Copia>
                 </div>
               </div>
             )}
@@ -169,12 +178,13 @@ export default function Invita({ liga }) {
       {metas.length ? (
         <section className="cm-n" aria-labelledby="cmi2"><div className="an">
           <div className="cm-t"><h2 className="gr" id="cmi2">Y mientras más traes</h2>
-            <p>{prox ? (n ? (prox[0] - n === 1 ? 'Te falta uno' : 'Te faltan ' + (prox[0] - n)) + ' para la próxima meta.' : 'Con el primero que traigas ya te toca algo.') : 'Ya llegaste a todas.'}</p></div>
+            <p>{prox ? (n ? (prox[0] - n === 1 ? 'Te falta uno' : 'Te faltan ' + (prox[0] - n)) + ' para ' + (premioTx((prox[1] || [])[0]).replace(/^./, (c) => c.toLowerCase()) || 'la próxima meta') + '.' : 'Con el primero que traigas ya te toca algo.') : 'Ya llegaste a todas.'}</p></div>
           <ol className="cm-me">{metas.map(([cuantos, prs]) => (
             <li key={cuantos} className={cls(n >= cuantos && 's')}>
               <b className="gr">{cuantos}</b>
-              <span className="im">{(prs || []).some((p) => p[0] === 'drop') ? Array.from({ length: Math.min(3, ((prs || []).find((p) => p[0] === 'drop') || [0, 1])[1]) }, (_, i) => <Img key={i} src={escena(liga, 'drop')} />)
-                : <i className="gr">{((prs || [])[0] || [])[0] === 'titulo' ? prs[0][1] : ((prs || [])[0] || [])[0] === 'marco' ? 'Marco' : ''}</i>}</span>
+              <span className="im">{(prs || []).some((p) => p[0] === 'drop') ? Array.from({ length: Math.min(3, ((prs || []).find((p) => p[0] === 'drop') || [0, 1])[1]) }, (_, i) => <Img key={i} src={liga.d.r2 ? liga.d.r2 + '/web/dr-drop.webp' : ''} />)
+                : ((prs || [])[0] || [])[0] === 'marco' && liga.d.r2 ? <Img src={liga.d.r2 + '/web/k-marco.webp'} />
+                  : <i className="gr">{((prs || [])[0] || [])[0] === 'titulo' ? prs[0][1] : ((prs || [])[0] || [])[0] === 'marco' ? 'Marco' : ''}</i>}</span>
               <div>
                 <strong>{premioTx((prs || [])[0])}</strong>
                 <span>{(prs || []).length > 1 ? 'Y ' + (prs || []).slice(1).map(premioTx).join(' y ').replace(/^./, (c) => c.toLowerCase()) + '.' : premioSub((prs || [])[0])}</span>
@@ -185,10 +195,11 @@ export default function Invita({ liga }) {
         </div></section>
       ) : null}
       <section className="cm-b" aria-labelledby="cmi3"><div className="an cm-in3">
-        <div><h2 className="gr" id="cmi3">Qué hace tu amigo</h2><p>Cuatro pasos, y los tres primeros se hacen en un rato. Si se queda a medias, le mandas un recordatorio.</p></div>
+        <div><h2 className="gr" id="cmi3">Qué hace tu amigo</h2><p>Cuatro pasos, y los tres primeros se hacen en un rato. Si se queda a medias, le mandas un recordatorio.</p>
+          {liga.yo ? <Boton tono="n" chico className="n k" onClick={() => { setDemo(true); window.scrollTo({ top: 0 }); }}>Mira cómo lo recibimos</Boton> : null}</div>
         <ol className="cm-iv p">
           {[['Entra con tu enlace', 'Con la cuenta que ya usa. No llena nada.'], ['Se verifica en DRA', 'Es el servidor central. Dice su nombre y su país.'],
-            ['Hace dos Tareas del Pase', 'Son retos cortos de cada día.' + (R && R.pdt ? ' A ti te llegan ' + num(R.pdt) + '.' : '')],
+            ['Hace dos Tareas del Pase', 'Son retos cortos de cada día.' + (R && R.pdt ? (R.bien ? ' Le llegan sus ' + num(R.bien) + ' y a ti ' : ' A ti te llegan ') + num(R.pdt) + '.' : '')],
             ['Compite por primera vez', R && R.jugo ? 'A ti te llegan ' + num(R.jugo) + ' más y un Dragón Drop.' : 'Ya es uno más de la Liga.']]
             .map((p, i) => <li key={i}><b className="gr">{i + 1}</b><span>{p[0]}<small>{p[1]}</small></span></li>)}
         </ol>
