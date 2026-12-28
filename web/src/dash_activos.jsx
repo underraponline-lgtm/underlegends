@@ -51,12 +51,12 @@ export function MasActivos({ quienTxt }) {
         : d === null ? <small className="nc-p">Cargando…</small>
           : d === false ? <small className="nc-p">No se pudo cargar. Elige otra vez el rango.</small> : <>
             <small className="nc-p">{hist ? 'Días activos en la Liga: entraron a la página, usaron el bot o rapearon en un evento.' + (de.dias ? ' Hay datos desde el ' + dia(de.dias) + '.' : '')
-              : 'Días que entraron a la página con su cuenta' + (pedido ? ', del ' + dia(pedido) + ' al ' + dia(d.b) : '') + '.'} {pl(d.total, 'persona', 'personas')}.</small>
+              : 'Quienes entraron a la página con su cuenta o usaron el bot' + (pedido ? ', del ' + dia(pedido) + ' al ' + dia(d.b) : '') + '.'} {pl(d.total, 'persona', 'personas')}.</small>
             {tarde.length ? <small className="nc-p aq-ojo">Antes no se guardaba: {tarde.map(([t, x]) => t + ' desde el ' + dia(x)).join(', ')}.</small> : null}
             {xs.length ? (
               <ol className="aq-top">{xs.map((x) => (
                 <li key={x.quien}><b>{x.k ? <a href={'#/r/' + encodeURIComponent(x.k)}>{quienTxt(x)}</a> : quienTxt(x)}</b>
-                  <span>{[pl(x.dias, 'día', 'días'), hist ? '' : mins(x.min), hist || !x.acc ? '' : pl(x.acc, 'cosa hecha', 'cosas hechas'), hist || !x.bot ? '' : pl(x.bot, 'día con el bot', 'días con el bot'),
+                  <span>{[hist || x.dias ? pl(x.dias, 'día', 'días') + (hist ? '' : ' en la página') : '', hist ? '' : mins(x.min), hist || !x.acc ? '' : pl(x.acc, 'cosa hecha', 'cosas hechas'), hist || !x.bot ? '' : pl(x.bot, 'día con el bot', 'días con el bot'),
                     hist && x.pri ? 'desde el ' + dia(x.pri) : ''].filter(Boolean).join(' · ')}</span></li>
               ))}</ol>
             ) : <small className="nc-p">Nadie en esas fechas.</small>}
