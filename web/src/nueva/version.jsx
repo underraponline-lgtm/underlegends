@@ -25,6 +25,8 @@ export default function Version({ ruta, ir }) {
   const vista = leerVista();
   if (cerrada === c.version || (vista && !nuevaQue(c.version, vista))) return null;
   const recargar = hayQueRecargar(c);
+  // 🪟 el Lobby ya tiene su ventana del día: ahí sólo sale si hay que recargar; lo que cambió, en la página que abra después
+  if (!recargar && (ruta.pagina || 'lobby') === 'lobby') return null;
   const cerrar = () => { guardarVista(c.version); setCerrada(c.version); };
   return (
     <aside className="nvv" role="status">

@@ -4,6 +4,8 @@
 // Tres situaciones, por quién mira: nuevo (sin cuenta), sin verificar (con cuenta, sin nombre guardado) y verificado.
 // ⚠️ Sin dato no hay pieza: cada bloque se apaga solo si no tiene con qué. Nada de aquí es de ejemplo.
 // ⚠️ Una sola ventana sola por día (`unaPorDia()`): lo demás espera a que lo toquen.
+// ✍️ la letra a mano sale de la página misma: la regla de seguridad (`font-src` de _headers) no deja traerla del R2 (28/12/2026)
+import LETRA_MANO from '../letras/caveat-brush.woff2?url';
 import { cerrarLaDeHoy, quiereCamino, unaPorDia } from '../una_dia.js';
 import { LoQuePaso } from './lobby_paso.jsx';
 import { useAjx } from '../ajustes_nueva.js';
@@ -84,17 +86,16 @@ function usePlazas() {
  * sale con Archivo, como hasta ahora.
  */
 let letraMano = false;
-function useLetraMano(liga) {
-  const r2 = liga && liga.d && liga.d.r2;
+function useLetraMano() {
   const [hay, setHay] = useState(() => { try { return !!(document.fonts && document.fonts.check("27px 'Caveat Brush'")); } catch (e) { return false; } });
   useEffect(() => {
-    if (letraMano || !r2 || typeof FontFace === 'undefined' || !document.fonts) return;
+    if (letraMano || typeof FontFace === 'undefined' || !document.fonts) return;
     letraMano = true;
     try {
-      const f = new FontFace('Caveat Brush', "url('" + r2 + "/web/caveat-brush.woff2') format('woff2')", { weight: '400', display: 'swap' });
+      const f = new FontFace('Caveat Brush', "url('" + LETRA_MANO + "') format('woff2')", { weight: '400', display: 'swap' });
       f.load().then((x) => { document.fonts.add(x); setHay(true); }).catch(() => {});
     } catch (e) { /* sin la letra, sigue con Archivo */ }
-  }, [r2]);
+  }, []);
   return hay;
 }
 
@@ -763,7 +764,7 @@ export default function Lobby({ liga, ruta, ir }) {
     const t = setTimeout(() => { pedirCompetencias().then((x) => { if (vivo && x) setC(x); }).catch(() => {}); }, 1500);
     return () => { vivo = false; clearTimeout(t); };
   }, [dc && dc.clave]); // eslint-disable-line react-hooks/exhaustive-deps
-  const mano = useLetraMano(liga);
+  const mano = useLetraMano();
   usarCssAnotar();
   const X = useAjx();
   const ev = useMemo(() => eventoDeHoy(liga), [liga]);
