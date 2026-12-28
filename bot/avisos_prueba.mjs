@@ -4492,7 +4492,8 @@ const ok = (cond, que, det) => {
       const lista = (re) => (re.exec(med) || ['', ''])[1];
       const suyas = lista(/const SECC = new Set\(\[([^\]]+)\]/).match(/'[a-z-]+'/g).map((x) => x.slice(1, -1));
       const palabra = Object.fromEntries([...lista(/const PALABRA = \{([^}]+)\}/).matchAll(/(?:'([^']*)'|(\w+)): '([a-z]+)'/g)].map((m) => [m[1] || m[2] || '', m[3]]));
-      const rutas = Object.keys(JSON.parse(readFileSync(join(aqui, '..', 'web', 'src', 'nueva', 'rutas.json'), 'utf8')).paginas).map((x) => palabra[x] || x);
+      const rutas = Object.keys(JSON.parse(readFileSync(join(aqui, '..', 'web', 'src', 'nueva', 'rutas.json'), 'utf8')).paginas).filter((x) => x !== 'dashboard') // el Dashboard es sólo del staff: tampoco se cuenta en la de hoy
+        .map((x) => palabra[x] || x);
       const faltan = [...suyas.filter((x) => !A.SECC_EV.has(x)), ...rutas.filter((x) => !suyas.includes(x))];
       ok(suyas.length > 20 && !faltan.length, 'cada página de la otra versión se cuenta, y el Worker la conoce', faltan.join(',')); }
     // 🔴 y la PUERTA (`rutaAvisos()`), que es por donde llega de verdad: la página de un servidor (`sv-FFA`) pasa y la

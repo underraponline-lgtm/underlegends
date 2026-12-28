@@ -63,7 +63,7 @@ function Adentro({ liga, dc, ir, cerrar }) {
   const llega = !!dc && !sinVer && P === undefined;
   const puede = !tiene && (e === 'puede' || e === 'entrar' || llega);
   const boton = tiene ? ['Ver mis premios', () => va('pase')]
-    : e === 'entrar' ? ['Entrar', () => { cerrar(); W.location.assign(typeof W.urlLogin === 'function' ? W.urlLogin() : '/api/discord'); }]
+    : e === 'entrar' ? ['Entrar', () => { cerrar(); W.location.assign(typeof W.urlLogin === 'function' ? W.urlLogin() : '/freestyle-rap/entrada'); }]
       : sinVer ? ['Verificarme', () => va('cuenta/verificar')]
         : puede ? ['Empezar ahora', pedir] : ['Cómo conseguirlo', () => va('pase/premium')];
   const Img = ({ n, red }) => (r2 ? <img src={r2 + n + '.webp'} alt="" loading="lazy" style={red ? { borderRadius: '50%', objectFit: 'cover' } : undefined} /> : null);

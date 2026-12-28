@@ -13,7 +13,7 @@ const CSS = `.nvv{position:fixed;z-index:58;left:50%;bottom:calc(24px + var(--sb
 .nvv p b{display:block;font-weight:900;font-size:19px}
 .nvv .va{flex:none;min-height:48px;padding:0 18px;border:0;background:var(--m);color:#fff;font:inherit;font-weight:900;font-size:18px;cursor:pointer;text-decoration:none;display:grid;place-items:center}
 .nvv .x{flex:none;width:44px;height:48px;border:0;background:none;color:#0b0b0c;display:grid;place-items:center;cursor:pointer}
-@media(max-width:740px){.nvv{bottom:calc(88px + var(--sb,0px));width:calc(100vw - 28px);padding-left:16px;gap:6px 10px}.nvv p b{font-size:18px}.nvv p{font-size:16px}.nvv .va{padding:0 14px;font-size:17px}}
+@media(max-width:740px){.nvv{bottom:calc(164px + var(--sb,0px));width:calc(100vw - 28px);padding-left:16px;gap:6px 10px}.nvv p b{font-size:18px}.nvv p{font-size:16px}.nvv .va{padding:0 14px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.nvv{animation:none}}
 .calma .nvv{animation:none}`;
 
