@@ -1,16 +1,9 @@
 // 🏆 Lo que comparten las piezas del Ranking nuevo (ranking.jsx, ranking_semana.jsx, ranking_tarjeta.jsx): cuentas chicas,
-// la cara de una fila y a dónde lleva tocarla. Nada de aquí pide datos.
+// la cara de cada fila, la imagen de una tarjeta y a dónde lleva tocar a alguien. Nada de aquí pide datos.
 import { useState } from 'react';
-import { Cara, Bandera, escena } from '../piezas.jsx';
-import { PAIS, limpio, num, srcLogo } from '../../liga.js';
+import { Cara, Bandera } from '../piezas.jsx';
+import { MESES, PAIS, limpio, num, srcLogo } from '../../liga.js';
 
-// 🖼️ Lo que la maqueta usa y hoy no está publicado: el escenario de arriba, la pared de la tabla, el papel de los escalones
-// y el borde rasgado. Sus rutas están en la lista de escenas de ../piezas.jsx (en el R2 público) y se piden con `escena()`:
-// mientras no estén subidas, el <img> no se dibuja y los fondos quedan en su color plano.
-export const ESCENAS = ['escena', 'muro', 'papel2', 'rasgado'];
-export const fondoCss = (liga, k) => { const u = ESCENAS.indexOf(k) >= 0 ? escena(liga, k) : ''; return u ? "url('" + u + "')" : 'none'; };
-
-// ── lo copiado de web/src/ranking.jsx (no está exportado) ──────────────────────────────────────────────────────────────
 export const pct = (x) => parseFloat(String(x == null ? '' : x).replace(',', '.')) || 0;
 export const coma = (x, d = 1) => Number(x || 0).toFixed(d).replace('.', ',');
 export const evcDe = (f) => (f && typeof f.evc === 'number' ? f.evc : (f && f.ev) || 0);
@@ -36,22 +29,39 @@ export const rgDe = (c, f) => (f && f.rg && evcDe(f) >= c.pide ? f.rg : '');
 export const de = (x, c, ...a) => (typeof x === 'function' ? x(c, ...a) : x);
 export const idDe = (f) => f.kk || f.k || f.nn;
 export const reyes = (L) => L.filter((x) => x.p);
-
-// la cara de una fila: una bandera, el logo de una crew o la persona
-export function Quien({ f, t = 48 }) {
+// la cara de una fila (`.cr` del artifact): una bandera, el logo de una crew o la persona. `t`: su lado (sin `t`, el del CSS)
+export function Quien({ f, t, cls = '' }) {
   const [mal, setMal] = useState(false);
-  if (f.bd) return <span className="rk-cr rk-bd" style={{ '--s': t + 'px' }}><Bandera cc={f.bd} /></span>;
+  const st = t ? { '--s': t + 'px' } : undefined;
+  const c = 'cr' + (cls ? ' ' + cls : '');
+  if (f.bd) return <span className={c + ' bd'} style={st}><Bandera cc={f.bd} /></span>;
   if (f.cr) {
     // ⚠️ el escudo armado de una crew (escudo.jsx de hoy) no se trae: dibuja con las clases de hoy. Va su logo, o sus letras
     const src = f.cr.logo && !mal ? srcLogo(f.cr.logo) : '';
-    return (
-      <span className="rk-cr rk-sq" style={{ '--s': t + 'px' }}>
-        {src ? <img alt="" src={src} loading="lazy" onError={() => setMal(true)} /> : f.nn.slice(0, 2).toUpperCase()}
-      </span>
-    );
+    if (src) return <span className={c + ' sq'} style={st}><img alt="" src={src} loading="lazy" onError={() => setMal(true)} /></span>;
+    return <span className={c} style={st} aria-hidden="true">{f.nn.slice(0, 2).toUpperCase()}</span>;
   }
-  if (f.k) return <span className="rk-cr" style={{ '--s': t + 'px' }}><Cara n={f.n} k={f.k} t={t} /></span>;
-  return <span className="rk-cr" style={{ '--s': t + 'px' }} aria-hidden="true">{(f.nn.replace(/[^\p{L}\p{N}]/gu, '').charAt(0) || '?').toUpperCase()}</span>;
+  if (f.k) return <span className={c} style={st}><Cara n={f.n} k={f.k} t={t || 0} /></span>;
+  return <span className={c} style={st} aria-hidden="true">{(f.nn.replace(/[^\p{L}\p{N}]/gu, '').charAt(0) || '?').toUpperCase()}</span>;
+}
+// 🃏 qué tarjeta de alguien se enseña (`TA()` del artifact): la que pide este ranking; si no la tiene, la primera que tenga
+export function cartaDe(f, pide) {
+  if (!f || !f.k) return '';
+  const c = f.c || [];
+  return [pide, 'temporada', 'competitivo', 'servidor'].find((x) => x && c.includes(x)) || '';
+}
+/** La imagen de una tarjeta, suelta (el artifact la dibuja con un `<img>` y su CSS la mide): si la chica no existe, la grande;
+ *  si tampoco, nada. Las anchas (con estilos de juego) las acomoda `vigilar()` de ancha.js, que main.jsx prende en toda la página */
+export function Carta({ liga, k, carta, chica = false, className, alt = '' }) {
+  const [n, setN] = useState(0);
+  const g = liga && k && carta ? liga.cartaUrl(k, carta) : null;
+  if (!g || n > 1) return null;
+  return <img className={className} alt={alt} src={chica && !n ? liga.cartaUrl(k, carta, true) : g} loading="lazy" decoding="async" onError={() => setN(n + 1)} />;
+}
+// «18 de diciembre», de una fecha ISO, en la zona de quien mira
+export function diaMes(t) {
+  const d = new Date(/^\d{4}-\d\d-\d\d$/.test(String(t)) ? t + 'T17:00:00Z' : t);
+  return Number.isNaN(d.getTime()) ? '' : d.getDate() + ' de ' + MESES[d.getMonth()];
 }
 export const tieneCarta = (f, carta) => !!(f.k && carta && (f.c || []).includes(carta));
 

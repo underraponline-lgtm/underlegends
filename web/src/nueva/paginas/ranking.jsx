@@ -9,20 +9,23 @@
 // si cambia allá, cambia acá.
 // ⚠️ Ningún color de rango, de división ni de servidor vive en ranking.css: salen de `liga.d.rangos`, `liga.d.div.c` y
 // `liga.svs`, y se ponen en línea.
-import { ver } from '../../visto.js';
+import { ver as ver_ } from '../../visto.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './ranking.css?inline';
-import { Boton, Vacio, Bandera, Escudo, Tarjeta, escena } from '../piezas.jsx';
-import { limpio, norm, num, quienMira, resultado, siglaDe } from '../../liga.js';
+import { Boton, Vacio, Bandera, escena } from '../piezas.jsx';
+import { limpio, norm, num, quienMira, resultado, siglaDe, srcLogo } from '../../liga.js';
 import { useMira } from '../../porque.jsx';
-import { fondoPropio, useFondos } from '../../fondos.js';
+import { fondoOpcion, fondoPropio, ponerFondoLugar, useFondos } from '../../fondos.js';
+import { useCompetencias } from '../../competencias_datos.js';
+import { enlace, usePerfiles } from '../../piezas.jsx';
+import Semana from './ranking_semana.jsx';
+import QueDice from './ranking_tarjeta.jsx';
 import { conCrewsVivas } from '../../crews.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
-import { vigilar } from '../../ancha.js';
 import { Misiones } from '../../misiones.jsx';
-import { Quien, actDe, coma, de, destino, duDe, evcDe, fondoCss, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
+import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
 
 // 📈 semana a semana, de `/api/semanas` (`useSemanas()` de ranking.jsx): una vez por visita; lo que falla no se guarda
 let SEM = null, semPidiendo = null;
@@ -100,7 +103,7 @@ function useAngosto(q) {
 // el color de cada ranking: [fondo, letra]. Son los de la marca (variables de kit/base.css), no datos
 const TONO = { v: ['var(--v)', '#04110e'], m: ['var(--m)', '#fff'], a: ['var(--a)', '#111'], b: ['var(--b)', '#111'] };
 const CUATRO = ['tem', 'com', 'elo', 'glo'];
-const MAS = ['cre', 'pai', 'ser', 'due', 'pod', 'rac', 'act', 'asc', 'caz'];
+const MAS = ['cre', 'pai', 'ser', 'due', 'pod', 'rac', 'act', 'lig', 'asc', 'caz'];   // `lig` no es un ranking: lleva a la página de Ligas
 // la dirección de cada uno es la de hoy (`#/ranking/<sub>`): son las que circulan
 const RUTA = { tem: 'temporada', com: 'competitivo', elo: 'divisiones', glo: 'global', cre: 'crews', pai: 'paises', ser: 'servidores',
   due: 'duelos', pod: 'podios', rac: 'rachas', act: 'eventos', asc: 'ascensos', caz: 'mw' };
@@ -118,8 +121,8 @@ function gente(fs, cmp) {
 const celda = (a, b) => <span>{a}{b != null ? <small>{b}</small> : null}</span>;
 function Rango({ c, f }) {
   const rg = rgDe(c, f);
-  if (!rg) return <span className="rk-nada">Le falta</span>;
-  return <span className="rk-rgo" style={{ background: c.liga.colorRg(rg) }}>{rg}</span>;
+  if (!rg) return <span>Le falta</span>;
+  return <span className="rgo" style={{ '--r': c.liga.colorRg(rg) }}>{rg}</span>;
 }
 function Barras({ g }) {
   const xs = (g || []).slice(-6);
@@ -128,10 +131,31 @@ function Barras({ g }) {
   const u = xs[xs.length - 1] || 0;
   return (
     <span>
-      <span className="rk-bar" aria-hidden="true">{xs.map((v, i) => <i key={i} style={{ height: Math.max(8, Math.round((100 * v) / m)) + '%' }} />)}</span>
+      <span className="bar" aria-hidden="true">{xs.map((v, i) => <i key={i} style={{ '--h': Math.max(8, Math.round((100 * v) / m)) + '%' }} />)}</span>
       <small>{u ? '+' + num(u) : '0'}</small>
     </span>
   );
+}
+
+// 🌎 LOS PAÍSES, CON CADA UNO DE LOS CUATRO RANKINGS (`kch` del artifact). En la Temporada, lo de siempre: la suma de puntos de
+// su gente (`liga.d.paises`). En los otros tres, el promedio de sus cinco mejores; con menos de cinco no hay puesto
+const VALOR = { com: (f) => f.sc || 0, elo: (f) => f.elo || 0, glo: (f) => f.pg || 0 };
+function paisesDe(c) {
+  const cat = c.e.pcat;
+  let i = 0;
+  if (cat === 'tem') {
+    return (c.liga.d.paises || []).filter((x) => x.n).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0)).map((x) => {
+      const m = (c.liga.d.tabla || []).find((y) => y.cc === x.cc && !y.fc);
+      return { k: x.cc, bd: x.cc, n: nombrePais(x.cc), nn: nombrePais(x.cc), pts: x.pts || 0, np: x.n || 0, me: m ? limpio(m.n) : '', p: x.pts ? ++i : 0 };
+    });
+  }
+  const G = {};
+  R[cat].L(c).forEach((f) => { if (f.cc && f.p) (G[f.cc] = G[f.cc] || []).push(f); });
+  return Object.keys(G).map((cc) => {
+    const xs = G[cc], v = xs.map(VALOR[cat]).sort((a, b) => b - a).slice(0, 5);
+    const pts = xs.length >= 5 ? v.reduce((a, b) => a + b, 0) / 5 : 0;
+    return { k: cc, bd: cc, n: nombrePais(cc), nn: nombrePais(cc), pts: cat === 'elo' ? Math.round(pts) : Math.round(pts * 10) / 10, np: xs.length, me: xs[0].nn };
+  }).sort((a, b) => b.pts - a.pts || b.np - a.np).map((x) => Object.assign(x, { p: x.pts ? ++i : 0 }));
 }
 
 // 🔑 CADA RANKING CONTESTA UNA PREGUNTA. `L(c)`: sus filas en orden, cada una con `k`, `nn` (el nombre limpio) y `p` (su
@@ -139,7 +163,7 @@ function Barras({ g }) {
 // `w`: las tres columnas del medio; `g(a, b)`: qué le falta a `a` para pasar a `b`; `s2`: cómo subir; `nu`: cómo se entra
 const R = {
   tem: {
-    t: 'Temporada', s: 'Quién hizo más', c: 'v', q: '¿Quién hizo más en la temporada?', carta: 'temporada',
+    t: 'Temporada', s: 'Quién hizo más', c: 'v', q: (c) => '¿Quién hizo más en la ' + (c.liga.temp || 'temporada') + '?', carta: 'temporada',
     L: (c) => { const L = gente(c.liga.d.tabla || []); L.forEach((f) => { f.p = f.fc ? 0 : f.pos || 0; }); return L; },
     v: (f) => num(f.ovr || 0), u: 'OVR', chico: (f) => mil(f.pts || 0) + ' puntos',
     d: (f, c) => (c.sem ? (semDe(c.sem, f.k) ? '+' + num(semDe(c.sem, f.k)) : '0') + ' esta semana' : mil(f.pts || 0) + ' puntos'),
@@ -147,12 +171,14 @@ const R = {
     e: (L) => 'Suma todo lo que haces. ' + L[0].nn + ' va primero: compitió en ' + pl(L[0].ev || 0, 'evento') + '.',
     h: ['Puntos por cada evento, según tu puesto y cuánta gente fue', 'Tus podios y cuánto ganas', 'Lo que cobras en Se busca'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(num(f.ev || 0))], ['Esta semana', (f, c) => <Barras g={c.sem && c.sem.g && c.sem.g[f.k]} />]],
-    corte: () => [16, 'Hasta aquí clasifican a la Clausura', 'ligas/clausura'],
+    corte: (c) => [16, 'Hasta aquí entran a la Clausura', 'ligas/clausura', 'los 16 primeros' + (c.fin ? ' al ' + c.fin : ''), 'Dentro de la Clausura', 'entrar a la Clausura'],
     g: (a, b) => ((b.pts || 0) > (a.pts || 0) ? 'Te faltan ' + num(b.pts - a.pts) + ' puntos' : 'Van empatados en puntos'),
-    s2: (a, b) => {
+    s2: (a, b, c) => {
       const porEv = (a.pts || 0) / Math.max(1, a.ev || 0);
       const n = porEv ? Math.max(1, Math.ceil(((b.pts || 0) - (a.pts || 0)) / porEv)) : 0;
-      return [n ? 'A tu ritmo son ' + pl(n, 'evento') + ' más' : '', 'Llegar más lejos en un evento suma más que ir a varios', 'Los eventos con más gente dan más puntos'].filter(Boolean);
+      const T = Object.fromEntries((((c.liga.d.guia || {}).puntos || {}).tablas || {})['16+'] || []);
+      return [n ? 'A tu ritmo son ' + pl(n, 'evento') + ' más' : '', T['Campeón'] && T.Semifinal ? 'Ganar uno de 16 raperos da ' + num(T['Campeón']) + ' puntos. Llegar a semis, ' + num(T.Semifinal) : 'Llegar más lejos en un evento suma más que ir a varios',
+        c.liga.pre ? 'Los eventos con más gente dan más puntos' : 'Las misiones de la semana también suman'].filter(Boolean);
     },
     nu: () => ['1 evento', 'Con tu primer evento entras a la tabla'],
   },
@@ -160,10 +186,10 @@ const R = {
     t: 'Competitivo', s: 'A quién le va mejor', c: 'm', q: '¿A quién le va mejor?', carta: 'competitivo',
     L: (c) => gente((c.liga.d.tabla || []).filter((f) => rgDe(c, f)), (a, b) => (b.sc || 0) - (a.sc || 0)),
     v: (f) => coma(f.sc), u: 'Score', d: (f) => 'con ' + pl(evcDe(f), 'evento'), m: (f) => pl(evcDe(f), 'evento') + (f.wr ? ', gana ' + wrDe(f) + '%' : ''),
-    e: (L) => 'Mide cómo te va, no cuánto compites. ' + L[0].nn + ' manda con ' + pl(evcDe(L[0]), 'evento') + '.',
+    e: (L) => 'Mide cómo te va, no cuánto compites. ' + L[0].nn + ' manda con sólo ' + pl(evcDe(L[0]), 'evento') + '.',
     h: ['Cuántos puntos sacas por evento', 'Qué tan seguido llegas a semis y cuántos ganas', 'Si te va bien en varios servidores, no en uno solo'],
     w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(num(evcDe(f)))], ['Gana', (f) => celda(f.wr ? wrDe(f) + '%' : 'Sin dato')]],
-    corte: () => [16, 'Hasta aquí clasifican al evento de enero', 'ligas/competitivo'],
+    corte: () => [16, 'Hasta aquí entran al evento de enero', 'ligas/competitivo', 'los 16 primeros', 'Dentro del evento de enero', 'entrar al evento de enero'],
     g: (a, b) => 'Te faltan ' + coma(Math.max(0.1, (b.sc || 0) - (a.sc || 0))) + ' de Score',
     s2: () => ['Llega a semis más seguido: caer antes te baja', 'Gana eventos: es lo que más separa a los de arriba', 'Suma en más de un servidor'],
     nu: (c) => [pl(c.pide, 'evento'), 'Entras cuando llegas a ' + pl(c.pide, 'evento') + ' de la temporada'],
@@ -183,24 +209,24 @@ const R = {
       out.forEach((f, i) => { f.p = i + 1; });
       return out;
     },
-    v: (f) => num(f.elo), u: 'ELO', d: (f) => pl(f.bt, 'batalla'), m: (f, c) => ((c.liga.d.div.n || [])[f.dv] || '') + ', ' + pl(f.bt, 'batalla'),
+    v: (f) => num(f.elo), u: 'ELO', d: (f) => pl(f.bt, 'batalla'), m: (f) => pl(f.bt, 'batalla'),
     e: (L) => 'Subes si le ganas a alguien, y más si es mejor que tú. ' + L[0].nn + ' es el más alto.',
     h: (c) => ['Cada batalla uno contra uno te sube o te baja', 'Ganarle a alguien de más ELO vale más',
       (c.liga.d.div.n || []).length ? 'Hay ' + pl(c.liga.d.div.n.length, 'división', 'divisiones') + ', de ' + c.liga.d.div.n[c.liga.d.div.n.length - 1] + ' a ' + c.liga.d.div.n[0] : ''].filter(Boolean),
-    w: [['División', (f, c) => <span className="rk-dv"><i style={{ background: (c.liga.d.div.c || [])[f.dv] }} />{(c.liga.d.div.n || [])[f.dv] || ''}</span>],
+    w: [['División', (f, c) => <span className="dv" style={{ '--r': (c.liga.d.div.c || [])[f.dv] }}>{(c.liga.d.div.n || [])[f.dv] || ''}</span>],
       ['Batallas', (f) => celda(num(f.bt))], ['Gana', (f) => celda(f.wr ? wrDe(f) + '%' : 'Sin dato')]],
     g: (a, b) => 'Te faltan ' + pl(Math.max(1, b.elo - a.elo + 1), 'punto') + ' de ELO',
-    s2: () => ['Busca a alguien con más ELO que tú: ganarle vale más', 'Perder contra alguien de menos ELO es lo que más baja'],
-    nu: () => ['1 batalla', 'Con tu primera batalla uno contra uno empieza tu ELO'],
+    s2: (a, b) => [b.elo - a.elo < 12 ? 'Con una victoria pasas a ' + b.nn : 'Dos o tres victorias seguidas te acercan', 'Busca a alguien con más ELO que tú: ganarle vale más', 'Perder contra alguien de menos ELO es lo que más baja'],
+    nu: () => ['1 duelo', 'Con tu primer duelo empieza tu ELO'],
   },
   glo: {
-    t: 'Global', s: 'Tú contra los pros', c: 'b', q: '¿Quién manda en español?', carga: (c) => !c.G && !c.Gmal,
+    t: 'Global', s: 'Tú contra los pros', c: 'b', q: '¿Quién manda en español?', carta: 'temporada', carga: (c) => !c.G && !c.Gmal,
     L: (c) => ((c.G && c.G.g) || []).map((g, i) => {
       const f = (g.lg || g.esc === 'liga') ? c.liga.quien(g.n, g.lg) : null;
       return { k: (f && f.k) || '', kk: 'glo:' + g.k, gk: g.k, n: g.n, nn: limpio(g.n), cc: g.cc || '', esc: g.esc, pg: g.p || 0, nb: g.nb || 0, jb: g.jb || 0,
         p: g.p > 0 ? i + 1 : 0, pos: f ? f.pos : 0, c: f ? f.c : [], sv: f ? f.sv : '' };
     }),
-    v: (f) => (f.pg ? coma(f.pg) : '–'), u: 'Puntos', d: (f) => coma(f.pg) + ' puntos', m: (f) => ({ pro: 'Pro', plaza: 'Plazas' })[f.esc] || 'La Liga',
+    v: (f) => (f.pg ? coma(f.pg) : '–'), u: 'Puntos', d: (f) => coma(f.pg) + ' puntos', m: (f) => ({ pro: 'Pro', plaza: 'Plazas' })[f.esc] || 'Liga',
     e: (L) => 'Los pros, las plazas y nosotros, en una sola tabla de ' + pl(L.length, 'rapero') + '.',
     h: ['Cuentan tus mejores batallas', 'Una final internacional vale más que una de plaza, y una de plaza más que una nuestra', 'Tus mejores títulos suman aparte'],
     w: [['Viene de', (f) => celda(({ pro: 'Los pros', plaza: 'Las plazas' })[f.esc] || 'La Liga')], ['Batallas', (f) => celda(num(f.nb), f.jb > 0 && f.nb < 3 ? 'Provisional' : null)],
@@ -212,39 +238,48 @@ const R = {
     pie: 'Tiene gente que no es de la Liga: sale de sus batallas en competencias públicas.',
   },
   cre: {
-    t: 'Crews', c: 'v', q: '¿Qué crew suma más?', g0: 'crew',
+    t: 'Crews', c: 'v', q: '¿Qué crew suma más?', g0: 'crew', l: 1,
     L: (c) => {
       const cs = conCrewsVivas(c.liga.d.crews || []).slice().sort((a, b) => ((b.rk !== 0) - (a.rk !== 0)) || (b.pts - a.pts) || (b.n - a.n));
       let i = 0;
       return cs.map((x) => ({ k: x.clave || x.crew, n: x.crew, nn: limpio(x.crew), cr: x, pts: x.pts || 0, np: x.n || 0, tier: x.tier || 0, me: x.mejor || '', p: x.rk === 0 ? 0 : ++i }));
     },
     v: (f) => num(f.pts), u: 'Puntos', d: (f) => pl(f.np, 'rapero'), m: (f, c) => [c.tiers[f.tier], pl(f.np, 'rapero')].filter(Boolean).join(', '),
-    e: () => 'Suma lo que hace toda su gente. Con tres raperos ya tiene puesto.',
+    e: () => 'Suma lo que hace toda su gente. Con tres raperos ya tienes puesto.',
     h: ['Los puntos de cada rapero de la crew', 'Hacen falta tres para tener puesto', 'Cada lunes suben o bajan de categoría'],
     w: [['Categoría', (f, c) => celda(c.tiers[f.tier] || '–')], ['Raperos', (f) => celda(num(f.np))], ['Su mejor', (f) => celda(limpio(f.me) || 'Nadie aún')]],
     g: (a, b) => 'Les faltan ' + num(Math.max(1, b.pts - a.pts)) + ' puntos',
-    s2: () => ['Todo lo que sumas tú, lo suma tu crew', 'Traer a alguien que compite suma desde su primer evento'],
+    s2: () => ['Todo lo que sumas tú, lo suma tu crew', 'Traer a alguien que compite suma desde el primer evento'],
     nu: () => ['', 'Únete a una o arma la tuya'], ir: ['Ver crews', 'crews'],
   },
   pai: {
-    t: 'Países', c: 'm', dentro: 1,
-    q: (c) => (c.e.pm ? '¿Quién manda en ' + nombrePais(c.e.pais) + '?' : '¿Qué país manda?'),
-    g0: (c) => (c.e.pm ? '' : 'pais'), carta: 'pais',
+    t: 'Países', c: 'm', dentro: 1, no: 1,
+    q: (c) => (c.e.pm ? '¿Quién manda?' : '¿Qué país manda?'),
+    g0: (c) => (c.e.pm ? '' : 'pais'), carta: (c) => de(R[c.e.pcat].carta, c), l: (c) => !c.e.pm,
     L: (c) => {
-      if (c.e.pm) return gente((c.liga.d.tabla || []).filter((f) => f.cc === c.e.pais));
-      let i = 0;
-      return (c.liga.d.paises || []).filter((x) => x.n).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0))
-        .map((x) => ({ k: x.cc, bd: x.cc, n: nombrePais(x.cc), nn: nombrePais(x.cc), pts: x.pts || 0, np: x.n || 0, p: x.pts ? ++i : 0 }));
+      if (c.e.pm) { let i = 0; return R[c.e.pcat].L(c).filter((f) => f.cc === c.e.pais).map((f) => Object.assign({}, f, { p: f.fc || !f.p ? 0 : ++i })); }
+      return paisesDe(c);
     },
-    v: (f, c) => (c.e.pm ? R.tem.v(f) : num(f.pts)), u: (c) => (c.e.pm ? 'OVR' : 'Puntos'), chico: (f, c) => (c.e.pm ? R.tem.chico(f) : ''),
-    d: (f, c) => (c.e.pm ? R.tem.d(f, c) : pl(f.np, 'rapero')), m: (f, c) => (c.e.pm ? R.tem.m(f) : pl(f.np, 'rapero')),
+    v: (f, c) => (c.e.pm ? R[c.e.pcat].v(f, c) : f.pts ? (c.e.pcat === 'com' || c.e.pcat === 'glo' ? coma(f.pts) : num(f.pts)) : '–'),
+    u: (c) => (c.e.pm ? de(R[c.e.pcat].u, c) : c.e.pcat === 'tem' ? 'Puntos' : 'Promedio'),
+    chico: (f, c) => (c.e.pm && R[c.e.pcat].chico ? R[c.e.pcat].chico(f, c) : ''),
+    d: (f, c) => (c.e.pm ? R[c.e.pcat].d(f, c) : pl(f.np, 'rapero')),
+    m: (f, c) => (c.e.pm ? R[c.e.pcat].m(f, c) : f.p ? num(f.np) + ' raperos' : pl(f.np, 'rapero') + (c.e.pcat === 'tem' ? '' : ': hacen falta 5')),
     e: () => '',
-    h: (c) => (c.e.pm ? R.tem.h : ['Se suman los puntos de la temporada de toda su gente', 'Cuenta la bandera de tu cuenta']),
-    w: (c) => (c.e.pm ? R.tem.w : [['Raperos', (f) => celda(num(f.np))], ['Por rapero', (f) => celda(f.np ? num(Math.round(f.pts / f.np)) : '–')],
-      ['Su mejor', (f) => { const m = (c.liga.d.tabla || []).find((x) => x.cc === f.k && !x.fc); return celda(m ? limpio(m.n) : 'Nadie aún'); }]]),
-    g: (a, b, c) => (c.e.pm ? R.tem.g(a, b) : 'Le faltan ' + num(Math.max(1, b.pts - a.pts)) + ' puntos'),
-    s2: (a, b, c) => (c.e.pm ? R.tem.s2(a, b) : ['Cada evento tuyo suma para tu bandera', 'Traer gente de tu país es lo que más mueve esta tabla']),
-    nu: (c) => (c.e.pm ? R.tem.nu() : ['', 'Tu primer evento ya suma para tu país']),
+    h: (c) => (c.e.pm ? de(R[c.e.pcat].h, c) : c.e.pcat === 'tem' ? ['Se suman los puntos de la temporada de toda su gente', 'Cuenta la bandera de tu cuenta']
+      : ['Es el promedio de los cinco mejores de cada país', 'Con menos de cinco raperos todavía no hay puesto', 'Así un país chico le puede ganar a uno grande']),
+    w: (c) => (c.e.pm ? de(R[c.e.pcat].w, c) : [['Raperos', (f) => celda(num(f.np))],
+      c.e.pcat === 'tem' ? ['Por rapero', (f) => celda(f.np ? num(Math.round(f.pts / f.np)) : '–')] : ['Le faltan', (f) => celda(f.np < 5 ? 5 - f.np : 'Completo')],
+      ['Su mejor', (f) => celda(f.me || 'Nadie aún')]]),
+    g: (a, b, c) => {
+      if (c.e.pm) return R[c.e.pcat].g(a, b, c);
+      const dec = c.e.pcat === 'com' || c.e.pcat === 'glo';
+      return 'Le faltan ' + (dec ? coma(Math.max(0.1, b.pts - a.pts)) : num(Math.max(1, b.pts - a.pts))) + (c.e.pcat === 'tem' ? ' puntos' : ' de promedio');
+    },
+    s2: (a, b, c) => (c.e.pm ? R[c.e.pcat].s2(a, b, c) : c.e.pcat === 'tem' ? ['Cada evento tuyo suma para tu bandera', 'Traer gente de tu país es lo que más mueve esta tabla']
+      : ['Cuentan los cinco mejores: si entras ahí, subes a tu país', 'Un rapero más arriba vale más que muchos abajo']),
+    nu: (c) => (c.e.pm ? R[c.e.pcat].nu(c) : ['', 'Tu primer evento ya suma para tu país']),
+    carga: (c) => !!(R[c.e.pcat].carga && R[c.e.pcat].carga(c)),
   },
   ser: {
     t: 'Servidores', c: 'a', q: '¿Quién manda?', carta: 'servidor', porSv: 1,
@@ -288,7 +323,7 @@ const R = {
     t: 'Rachas', c: 'a', q: '¿Quién aguanta más arriba?', carta: 'temporada',
     L: (c) => gente((c.liga.d.tabla || []).filter((f) => rch(f, 1) > 0), (a, b) => (rch(b, 1) - rch(a, 1)) || (rch(b, 0) - rch(a, 0)) || ((b.ev || 0) - (a.ev || 0))),
     v: (f) => num(rch(f, 1)), u: 'Seguidos', d: (f) => rch(f, 1) + ' seguidos', m: (f) => (rch(f, 0) ? 'Ahora lleva ' + rch(f, 0) : 'Ya se le cortó'),
-    e: (L) => 'Eventos seguidos llegando arriba de la llave. ' + L[0].nn + ' encadenó ' + rch(L[0], 1) + '.',
+    e: (L) => 'Eventos seguidos llegando a semis o más. ' + L[0].nn + ' encadenó ' + rch(L[0], 1) + '.',
     h: ['En eventos chicos hay que llegar a la final; en los más grandes alcanza con cuartos', 'Caer antes la corta y empieza otra'],
     w: [['Ahora', (f) => celda(rch(f, 0) || 'Cortada')], ['Último evento', (f) => celda((f.ult || [])[0] ? resultado(f.ult[1], true) : 'Sin dato')], ['Eventos', (f) => celda(num(f.ev || 0))]],
     g: (a, b) => (rch(b, 1) > rch(a, 1) ? 'Te faltan ' + pl(rch(b, 1) - rch(a, 1), 'seguido') : 'Van empatados'),
@@ -307,59 +342,147 @@ const R = {
     nu: () => ['1 evento', 'Con aparecer una vez ya estás'],
   },
   asc: {
-    t: 'Ascensos', c: 'm', q: '¿Quién está por subir?', dentro: 1, carta: 'temporada', carga: (c) => !c.ligas,
+    t: 'Ascensos', c: 'm', q: '¿Quién está por subir?', dentro: 1, no: 1, l: 1, carta: 'temporada', carga: (c) => !c.ligas,
     hay: (c) => !!(c.liga.d.ligas && c.liga.d.ligas.asc && Object.keys(c.liga.d.ligas.asc).length),
     L: (c) => ((c.A && c.A.filas) || []).map((x, i) => {
       const f = x[4] ? c.liga.persona(x[4]) : null;
       return Object.assign({}, f || {}, { k: x[4] || '', kk: 'asc:' + i, n: f ? f.n : x[0], nn: limpio(f ? f.n : x[0]) || 'Sin nombre', cc: (f && f.cc) || x[1] || '', pa: x[2] || 0, suma: x[3] || 0, p: i + 1 });
     }),
     v: (f) => num(f.pa), u: 'Puntos', d: (f) => num(f.pa) + ' puntos', m: (f) => (f.pos ? f.pos + '.º en la Temporada' : ''),
-    e: (L, c) => (c.A && c.A.suben ? 'Los ' + c.A.suben + ' de arriba suben a la ' + c.A.n + '.' : 'Hoy esta tabla no lleva a ninguna liga.'),
-    h: (c) => ['Sólo suman los eventos de ' + siglaDe(c.e.asv), 'Es su tabla oficial más lo que vino después', 'Las reglas las pone cada servidor: lo oficial lo decide su staff'],
-    w: [['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'No está')], ['Sumó', (f) => celda(f.suma ? '+' + num(f.suma) : '0')], ['Rango', (f, c) => <Rango c={c} f={f} />]],
-    corte: (c) => (c.A && c.A.suben ? [c.A.suben, 'Hasta aquí suben a la ' + c.A.n, c.A.dest ? 'ligas/' + c.A.dest : ''] : null),
+    e: (L, c) => (c.A && c.A.suben ? 'Los ' + c.A.suben + ' de arriba suben a la liga grande.' : 'Hoy esta tabla no lleva a ninguna liga.'),
+    h: (c) => ['Sólo suman los eventos de ' + siglaDe(c.e.asv), (c.A && c.A.of ? 'Es su tabla del ' + diaMes(c.A.of) : 'Es su tabla oficial') + ' más lo que vino después', 'Las reglas las pone cada servidor'],
+    w: [['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'No está')], ['Eventos', (f) => celda(f.ev ? num(f.ev) : 'Sin dato')], ['Rango', (f, c) => <Rango c={c} f={f} />]],
+    corte: (c) => (c.A && c.A.suben ? [c.A.suben, 'Hasta aquí suben a ' + c.A.n, c.A.dest ? 'ligas/' + c.A.dest : '', 'los ' + c.A.suben + ' primeros', 'Hoy subirías', 'subir'] : null),
     g: (a, b) => 'Te faltan ' + num(Math.max(1, b.pa - a.pa)) + ' puntos',
     s2: (a, b, c) => ['Sólo cuentan los eventos de ' + siglaDe(c.e.asv), 'Llegar más lejos en uno suma más que ir a varios'],
     nu: () => ['1 evento', 'Entras con tu primer evento ahí'],
   },
   caz: {
-    t: 'Cazadores', c: 'a', q: '¿Quién caza más?', carta: 'temporada',
+    t: 'Cazadores', c: 'a', q: '¿Quién caza más?', l: 1, carta: 'temporada',
     hay: (c) => { const mw = c.liga.d.mw; return !!(mw && ((mw.b || []).length || (c.liga.pre && (mw.caz || []).length))); },
     L: (c) => ((c.liga.d.mw && c.liga.d.mw.caz) || []).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0)).map((x, i) => {
       const f = c.liga.T[x.k];
       return Object.assign({}, f || {}, { k: x.k, n: x.n, nn: limpio(x.n), cc: x.cc, sv: x.sv, cz: x.pts || 0, caz: x.caz || 0, czd: x.czd || 0, sob: x.sob || 0, p: i + 1 });
     }),
-    v: (f) => num(f.cz), u: 'Cobrado', d: (f) => 'Cobró ' + num(f.cz), m: (f) => 'Cazó ' + f.caz + ', sobrevivió ' + f.sob,
+    v: (f) => num(f.cz), u: 'Cobrado', d: (f) => 'Cobró ' + num(f.cz), m: (f, c) => (f.k && c.liga.T[f.k] ? 'Rango ' + (rgDe(c, f) || 'en camino') : 'En la Liga'),
     e: (L) => 'Lo que cobraron por ganarles a los de Se busca. ' + L[0].nn + ' va primero.',
     h: ['Cada buscado tiene un precio', 'Le ganas en un evento y lo cobras', 'También suma a tu Temporada'],
-    w: [['Cazó', (f) => celda(num(f.caz))], ['Cazado', (f) => celda(num(f.czd))], ['Sobrevivió', (f) => celda(num(f.sob))]],
+    w: [['Rango', (f, c) => <Rango c={c} f={f} />], ['Eventos', (f) => celda(f.ev ? num(f.ev) : 'Sin dato')], ['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'Sin puesto')]],
     g: (a, b) => (b.cz > a.cz ? 'Te faltan ' + num(b.cz - a.cz) + ' por cobrar' : 'Van empatados'),
-    s2: () => ['Mira quién vale más en Se busca', 'Con cazar a uno solo ya pasas a varios'],
+    s2: () => ['Mira quién vale más en Se busca', 'Con cazar a uno solo ya los pasas a varios'],
     nu: () => ['1 presa', 'Gánale a un buscado y entras'],
     vacio: () => 'Todavía nadie cazó a un buscado.',
   },
 };
 
-function Podio({ r, c, L, ir }) {
+const PCAT = [['tem', 'Temporada'], ['com', 'Competitivo'], ['elo', 'ELO'], ['glo', 'Global']];
+const SIGLA_CARTA = { temporada: 'PTS', competitivo: 'EFI', servidor: 'cada ícono' };
+const LETRA_CARTA = { temporada: 't', competitivo: 'c', servidor: 's' };
+
+// un grupo de botones de adentro de la pregunta (`botes()` del artifact)
+function Botes({ cls, L, v, al, lab }) {
+  return (
+    <div className={cls} role="group" aria-label={lab}>
+      {L.map(([k, t]) => <button key={k} type="button" aria-pressed={k === v} onClick={() => al(k)}>{t}</button>)}
+    </div>
+  );
+}
+
+// la pregunta que contesta el ranking, sus selectores de adentro y cómo se cuenta (`pregunta()` del artifact)
+function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
+  const L = reyes(r.L(c));
+  const cargando = r.carga && r.carga(c);
+  const expl = !cargando && L.length ? r.e(L, c) : '';
+  const como = de(r.h, c) || [];
+  const g0 = de(r.g0, c);
+  const carta = de(r.carta, c);
+  const e = c.e;
+  let k = null;
+  if (rk === 'pai') {
+    k = (
+      <div className="kpk">
+        <Botes cls="ksg" L={[[0, 'Entre países'], [1, 'Dentro de uno']]} v={e.pm} al={(v) => pon({ pm: v })} lab="Qué comparar" />
+        <Botes cls="kch" L={PCAT.filter(([id]) => !R[id].hay || R[id].hay(c))} v={e.pcat} al={(v) => pon({ pcat: v })} lab="Con qué ranking" />
+        <label className={'kse ksc' + (e.pm ? '' : ' inv')}><span className="ocu">Qué país</span>
+          <select value={e.pais} onChange={(ev) => pon({ pais: ev.target.value })}>{listas.paises.map((cc) => <option key={cc} value={cc}>En {nombrePais(cc)}</option>)}</select></label>
+      </div>
+    );
+  } else if (rk === 'ser' && listas.svs.length) {
+    k = (
+      <label className="kse ksc"><span className="ocu">Qué servidor</span>
+        <select value={e.svr} onChange={(ev) => pon({ svr: ev.target.value })}>{listas.svs.map((s) => <option key={s} value={s}>En {siglaDe(s)}</option>)}</select></label>
+    );
+  } else if (rk === 'asc' && listas.ascSvs.length) {
+    const A = (c.liga.d.ligas && c.liga.d.ligas.asc) || {};
+    const con = listas.ascSvs.filter((s) => (A[s] || [])[1]), sin = listas.ascSvs.filter((s) => !(A[s] || [])[1]);
+    const op = (s) => <option key={s} value={s}>{(A[s] || [])[0] || siglaDe(s)}</option>;
+    k = (
+      <label className="kse ksc"><span className="ocu">A qué liga se sube</span>
+        <select value={e.asv} onChange={(ev) => pon({ asv: ev.target.value })}>
+          {con.length ? <optgroup label="Suben a una liga">{con.map(op)}</optgroup> : null}
+          {sin.length ? <optgroup label="Tabla propia, sin liga">{sin.map(op)}</optgroup> : null}
+        </select></label>
+    );
+  }
+  return (
+    <div className={'kpr' + (cuenta ? ' ab' : '')}>
+      <h1 className="gr">{de(r.q, c)}</h1>
+      {k}
+      <p hidden={!expl}>{expl}</p>
+      <h2 className="kcc">{k ? '' : 'Cómo se cuenta'}</h2>
+      <ul className={cuenta ? 've' : undefined}>{como.map((x) => <li key={x}>{x}</li>)}</ul>
+      <div className="kpi">
+        <button type="button" className="lk kcb" aria-expanded={cuenta} onClick={() => setCuenta(!cuenta)}>{cuenta ? 'Listo' : '¿Cómo se cuenta?'}</button>
+        {!g0 && SIGLA_CARTA[carta] ? <button type="button" className={'lk' + (carta === 'temporada' && k ? ' kq2' : '')} onClick={() => explica(LETRA_CARTA[carta])}>{'¿Qué es ' + SIGLA_CARTA[carta] + '?'}</button> : null}
+      </div>
+    </div>
+  );
+}
+
+// 📏 EL ALTO DE ARRIBA SE MIDE CON EL RANKING MÁS LARGO (`mide()` del artifact): cambiar de uno a otro no mueve nada, y el podio
+// crece hasta ese alto. Todas las preguntas se dibujan escondidas en la misma casilla y su alto va a `--hp`
+function Medida({ c, hay, listas, al }) {
   const ref = useRef(null);
-  // 🎭 las tarjetas con estilos de juego son más anchas: `vigilar()` las deja del mismo tamaño que la de al lado
-  useEffect(() => { if (ref.current) vigilar(ref.current); }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver !== 'function') return undefined;
+    const ro = new ResizeObserver(() => al(Math.ceil(el.getBoundingClientRect().height)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [al]);
+  const nada = () => {};
+  const V = [];
+  CUATRO.concat(MAS).filter((id) => id !== 'pai' && id !== 'lig' && hay(id)).forEach((id) => V.push([id, id, c]));
+  if (hay('pai')) PCAT.filter(([id]) => hay(id)).forEach(([id]) => [0, 1].forEach((pm) => V.push(['pai' + id + pm, 'pai', Object.assign({}, c, { e: Object.assign({}, c.e, { pm, pcat: id }) })])));
+  return (
+    <div className="kmd" ref={ref} aria-hidden="true" inert="">
+      {V.map(([key, id, cv]) => <Pregunta key={key} r={R[id]} rk={id} c={cv} cuenta={false} setCuenta={nada} pon={nada} listas={listas} explica={nada} />)}
+    </div>
+  );
+}
+
+function Podio({ r, c, L, ir }) {
+  const [mal, setMal] = useState([]);   // los logos de crew que no cargaron: va su cara de letras
   const top = reyes(L).slice(0, 3);
   const carta = de(r.carta, c);
   return (
-    <div className="rk-po" ref={ref}>
+    <div className="kpo">
       {[1, 0, 2].map((n) => {
         const f = top[n];
+        const cual = f && !f.bd && !f.cr ? cartaDe(f, carta) : '';
+        const logo0 = f && f.cr && f.cr.logo ? srcLogo(f.cr.logo) : '';
+        const logo = logo0 && !mal.includes(logo0) ? logo0 : '';
         return (
-          <div key={n} className={n ? '' : 'rk-u'}>
-            {f ? (
-              <button type="button" className={tieneCarta(f, carta) ? 'rk-pt' : 'rk-lo'} aria-label={(n + 1) + '.º, ' + f.nn} disabled={!destino(f)} onClick={() => ir(destino(f))}>
-                {tieneCarta(f, carta) ? <Tarjeta k={f.k} carta={carta} chica={n > 0} /> : <Quien f={f} t={n ? 110 : 150} />}
+          <div key={n} className={n ? undefined : 'u'}>
+            {!f ? <div className="kvc">Libre</div> : (
+              <button type="button" className={f.bd ? 'lo ba' : logo ? 'lo' : cual ? undefined : 'lo av'} aria-label={(n + 1) + '.º, ' + f.nn} disabled={!destino(f)} onClick={() => ir(destino(f))}>
+                {f.bd ? <img alt="" src={'/banderas/xl/' + f.bd + '.webp'} onError={(ev) => { const g = '/banderas/g/' + f.bd + '.webp'; if (!ev.currentTarget.src.endsWith(g)) ev.currentTarget.src = g; }} />
+                  : logo ? <img alt="" src={logo} onError={() => setMal(mal.concat(logo))} /> : cual ? <Carta liga={c.liga} k={f.k} carta={cual} chica={n > 0} /> : <Quien f={f} />}
               </button>
-            ) : <div className="rk-vc">Libre</div>}
-            <div className="rk-pl0">
+            )}
+            <div className="kpl0">
               <b>{n + 1}</b>
-              {f ? <span><b className={f.nn.split(/\s/).some((x) => x.length > 8) ? 'rk-lg' : ''}>{f.nn}</b>{r.d(f, c)}</span> : null}
+              {f ? <span><b className={f.nn.split(/\s/).some((x) => x.length > 8) ? 'lg' : undefined}>{f.nn}</b>{r.d(f, c)}</span> : null}
             </div>
           </div>
         );
@@ -368,7 +491,7 @@ function Podio({ r, c, L, ir }) {
   );
 }
 
-// tu puesto: qué te falta y contra quién. Sin sesión, te buscas por tu nombre
+// tu puesto: qué te falta y contra quién (`pelea()` del artifact). Sin sesión, te buscas por tu nombre
 function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila }) {
   const [como, setComo] = useState(false);
   const [bus, setBus] = useState('');
@@ -377,46 +500,48 @@ function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila }) 
   const R0 = reyes(L);
   const i = yoK ? R0.findIndex((x) => x.k === yoK) : -1;
   const yo = i >= 0 ? R0[i] : null;
-  if (miraEst === 'buscando') return null;
+  if (miraEst === 'buscando') return <div className="kpe" />;
   if (!yoK && miraEst === 'entrar') {
     return (
-      <div className="rk-pe">
+      <div className="kpe">
         <h2>Tu sesión se cerró</h2>
-        <p className="rk-cc"><span /><span>Entra de nuevo con tu cuenta para ver tu puesto.</span></p>
-        <div className="rk-ac"><Boton tono="m" onClick={() => ir('cuenta')}>Entrar</Boton></div>
+        <p className="cc"><span /><span>Entra de nuevo con tu cuenta para ver tu puesto.</span></p>
+        <div className="ac"><Boton tono="m" onClick={() => ir('cuenta')}>Entrar</Boton></div>
       </div>
     );
   }
-  if (!yoK && !sesion && !g0) {
+  if (!yoK && !sesion) {
     const tabla = (c.liga.d.tabla || []).filter((f) => !f.fc && f.pos);
     const t = norm(bus.trim());
     const H = t ? tabla.filter((f) => norm(limpio(f.n)).includes(t)).sort((a, b) => norm(limpio(a.n)).indexOf(t) - norm(limpio(b.n)).indexOf(t)).slice(0, 3) : [];
+    // a quién mirar si no se te ocurre nadie: el primero y los dos que más subieron
+    const s = tabla.filter((f) => f.pos > 10 && f.mv > 0).sort((a, b) => b.mv - a.mv);
+    const su = [tabla[0], s[0], s[1]].filter(Boolean).sort((a, b) => a.pos - b.pos);
+    const fi = (f) => <button key={f.k} type="button" onClick={() => ponMira(f.k)}><Quien f={Object.assign({ nn: limpio(f.n) }, f)} t={44} /><span>{limpio(f.n)}</span><b>{f.pos}.º</b></button>;
     return (
-      <div className="rk-pe">
+      <div className="kpe">
         <h2>¿Ya competiste? Búscate</h2>
         <form onSubmit={(e) => { e.preventDefault(); if (H[0]) ponMira(H[0].k); }}>
           <input value={bus} onChange={(e) => setBus(e.target.value)} placeholder="Tu nombre de rapero" aria-label="Tu nombre de rapero" autoComplete="off" />
         </form>
-        <div className="rk-rs">
+        <div className="rs">
+          {!t ? <p>Si fuiste a un evento, ya tienes puesto. O mira el de ellos:</p> : null}
           {t && !H.length ? <p>No hay nadie con «{bus.trim()}» entre los {num(tabla.length)} primeros. Con tu primer evento entras.</p> : null}
-          {!t ? <p>Si fuiste a un evento, ya tienes puesto.</p> : null}
-          {H.map((f) => (
-            <button key={f.k} type="button" onClick={() => ponMira(f.k)}><Quien f={Object.assign({ nn: limpio(f.n) }, f)} t={44} /><span>{limpio(f.n)}</span><b>{f.pos}.º</b></button>
-          ))}
+          {(t ? (H.length ? H : su.slice(0, 2)) : su).map(fi)}
         </div>
-        <div className="rk-ac"><Boton tono="m" onClick={() => ir('cuenta')}>Entrar</Boton></div>
+        <div className="ac"><Boton tono="m" onClick={() => ir('cuenta')}>Entrar</Boton></div>
       </div>
     );
   }
   if (!yo) {
     const nu = de(r.nu, c) || ['', ''];
-    const va = r.ir || ['Ver eventos', 'eventos'];
+    const va = r.ir || (g0 === 'crew' ? ['Ver crews', 'crews'] : ['Ver eventos', 'eventos']);
     return (
-      <div className="rk-pe">
-        <h2>{g0 === 'crew' ? 'Tu crew todavía no está' : g0 === 'pais' ? 'Tu país todavía no está' : 'Aquí todavía no estás'}</h2>
-        <p className="rk-nu rk-la"><b>{nu[0] || 'Tu lugar'}</b><span>{nu[0] ? 'y entras' : 'te espera'}</span></p>
-        <p className="rk-cc"><span /><span>{nu[1]}</span></p>
-        <div className="rk-ac"><Boton tono="m" onClick={() => ir(va[1])}>{va[0]}</Boton></div>
+      <div className="kpe">
+        <h2>{g0 ? 'Todavía no estás aquí' : 'Aquí todavía no estás'}</h2>
+        <p className="nu la"><b>{nu[0] || 'Tu lugar'}</b><span>{nu[0] ? 'y entras' : 'te espera'}</span></p>
+        <p className="cc"><span /><span>{nu[1]}</span></p>
+        <div className="ac"><Boton tono="m" onClick={() => ir(va[1])}>{va[0]}</Boton></div>
       </div>
     );
   }
@@ -425,215 +550,140 @@ function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila }) 
   const tuyo = !mira;
   const corte = r.corte ? r.corte(c) : null;
   const mv = r === R.tem && yo.mv > 0 ? yo.mv : 0;
-  const linea = mv ? (tuyo ? 'Subiste ' : 'Subió ') + pl(mv, 'puesto') + ' esta semana' : yo.p === 1 ? 'Nadie arriba' : yo.p <= 3 ? 'En el podio'
-    : corte && yo.p <= corte[0] ? 'Dentro del corte' : corte ? 'A ' + (yo.p - corte[0]) + ' del corte' : 'de ' + num(R0.length);
+  const linea = mv ? (tuyo ? 'Subiste ' : 'Subió ') + mv + ' esta semana' : yo.p === 1 ? 'Nadie arriba' : yo.p <= 3 && r !== R.asc ? 'En el podio'
+    : corte && yo.p <= corte[0] ? corte[4] : corte ? 'A ' + (yo.p - corte[0]) + ' de ' + corte[5] : 'de ' + num(R0.length);
   const persona = (t) => (tuyo ? t : t.replace(/^Te /, 'Le ').replace(/^A tu ritmo/, 'A su ritmo'));
+  const falta = arriba ? r.g(yo, arriba, c) : '';
   return (
-    <div className="rk-pe">
+    <div className="kpe">
       <h2>{g0 === 'crew' ? 'Tu crew' : g0 === 'pais' ? 'Tu país' : tuyo ? 'Tu puesto' : yo.nn}</h2>
-      <p className={'rk-nu' + (yo.p > 99 ? ' rk-la' : '')}><b>{yo.p}</b><span>{linea}</span></p>
+      <p className={'nu' + (yo.p > 99 ? ' la' : '')}><b>{yo.p}</b><span>{linea}</span></p>
       {como && arriba ? <ul>{r.s2(yo, arriba, c).map((t) => <li key={t}>{persona(t)}</li>)}</ul> : arriba ? (
         <>
-          <p className="rk-cc"><Quien f={arriba} t={56} /><span><b>{persona(r.g(yo, arriba, c))}</b>{/empatad|iguales/.test(r.g(yo, arriba, c)) ? '. ' + arriba.nn + ' va justo arriba' : ' para pasar a ' + arriba.nn}</span></p>
-          {detras && !g0 ? <p className="rk-cc rk-de"><Quien f={detras} t={40} /><span><b>{detras.nn}</b>{tuyo ? ' viene detrás de ti' : ' viene justo atrás'}</span></p> : null}
+          <p className="cc"><Quien f={arriba} t={56} /><span><b>{persona(falta)}</b>{/empatad|iguales/.test(falta) ? '. ' + arriba.nn + ' va justo arriba' : ' para pasar a ' + arriba.nn}</span></p>
+          {detras && !g0 ? <p className="cc de"><Quien f={detras} t={40} /><span><b>{detras.nn}</b>{tuyo ? ' viene detrás de ti' : ' viene justo atrás'}</span></p> : null}
         </>
-      ) : R0.slice(1, 3).map((z, j) => (
-        <p className="rk-cc" key={idDe(z)}><Quien f={z} t={56} /><span><b>{z.nn}</b>{j ? ' va tercero' : ' viene justo atrás'}</span></p>
-      ))}
-      <div className="rk-ac">
+      ) : R0.slice(1, 3).map((z, j) => {
+        const d = (r.g(z, yo, c) || '').replace(/^(Te|Les?) faltan? /, '');
+        return <p className="cc" key={idDe(z)}><Quien f={z} t={56} /><span><b>{z.nn}</b>{(j ? ' va tercero' : ' viene justo atrás') + (/^[\d.,]+ /.test(d) ? ', a ' + d : '')}</span></p>;
+      })}
+      <div className="ac">
         {arriba ? <Boton tono="m" onClick={() => setComo(!como)}>{como ? 'Volver' : g0 ? '¿Cómo subimos?' : tuyo ? '¿Cómo lo paso?' : '¿Cómo lo pasa?'}</Boton> : null}
-        <button type="button" className="rk-lk" onClick={irAMiFila}>{tuyo ? 'Ver mi fila' : 'Ver su fila'}</button>
-        {mira ? <button type="button" className="rk-lk" onClick={() => ponMira('')}>No soy yo</button> : null}
-        {mira ? <button type="button" className="rk-lk" onClick={() => ir('cuenta')}>Soy yo, entrar</button> : null}
+        {!arriba && !tuyo && destino(yo) ? <Boton tono="m" onClick={() => ir(destino(yo))}>Ver su perfil</Boton> : null}
+        {tuyo ? (!arriba ? <Boton tono="m" onClick={irAMiFila}>Ver mi fila</Boton> : <button type="button" className="lk" onClick={irAMiFila}>Ver mi fila</button>)
+          : <button type="button" className="lk" onClick={() => ponMira('')}>No soy yo</button>}
+        {!tuyo ? <button type="button" className="lk" onClick={() => ir('cuenta')}>Soy yo, entrar</button> : null}
       </div>
     </div>
   );
 }
 
-// lo que cambió desde el lunes. Sale de lo que hay: lo sumado en la semana (`/api/semanas`), los puestos que se movieron
-// (`mv`, sólo la Temporada) y la pelea más cerrada de arriba (la cuenta de `peleaDe()` de ranking_a.jsx)
-function Cambios({ r, c, L, ir }) {
-  const [pag, setPag] = useState(0);
-  const esTem = r === R.tem;
-  const cartas = [];
-  if (esTem && c.sem && c.sem.g) {
-    const xs = L.filter((f) => semDe(c.sem, f.k) > 0).sort((a, b) => semDe(c.sem, b.k) - semDe(c.sem, a.k));
-    if (xs[0]) cartas.push({ f: [xs[0]], t: '+' + num(semDe(c.sem, xs[0].k)) + ' puntos', s: xs[0].nn + ' fue quien más sumó' });
-  }
-  const mov = esTem ? L.filter((f) => f.mv && f.p) : [];
-  const sube = mov.filter((f) => f.mv > 0).sort((a, b) => b.mv - a.mv || a.p - b.p);
-  const baja = mov.filter((f) => f.mv < 0).sort((a, b) => a.mv - b.mv || a.p - b.p);
-  if (sube[0]) cartas.push({ f: [sube[0]], t: 'Subió ' + pl(sube[0].mv, 'puesto'), s: sube[0].nn + ' ahora va ' + sube[0].p + '.º' });
-  if (esTem) {
-    const xs = reyes(L).slice(0, 30);
-    let p = null;
-    for (let i = 1; i < xs.length; i += 1) {
-      const a = xs[i - 1], b = xs[i];
-      const d = (a.ovr || 0) - (b.ovr || 0), d2 = (a.pts || 0) - (b.pts || 0);
-      if (!p || d < p.d || (d === p.d && d2 < p.d2)) p = { a, b, d, d2 };
-    }
-    if (p) cartas.push({ f: [p.a, p.b], t: 'La pelea más cerrada', s: p.a.nn + ' y ' + p.b.nn + ', a ' + (p.d ? p.d + ' de OVR' : num(p.d2) + ' puntos') });
-  }
-  if (!cartas.length) return null;
-  const otros = sube.slice(1).concat(baja);
-  const POR = 6;
-  const ver = otros.slice(pag * POR, pag * POR + POR);
-  return (
-    <section className="rk-sm" style={{ '--rk-rasgado': fondoCss(c.liga, 'rasgado') }}>
-      <div className="rk-an">
-        <h2 className="rk-gr">Lo que cambió desde el lunes</h2>
-        <ul className="rk-cm">
-          {cartas.map((x) => (
-            <li key={x.t} className={x.f.length > 1 ? 'rk-c3' : ''}>
-              <button type="button" onClick={() => ir(destino(x.f[0]))}>
-                {x.f.map((f) => <Quien key={idDe(f)} f={f} t={84} />)}
-                <span><b className="rk-gr">{x.t}</b><span>{x.s}</span></span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        {ver.length ? (
-          <div className="rk-mo">
-            <h3>También se movieron</h3>
-            <ul>
-              {ver.map((f) => (
-                <li key={f.k}>
-                  <button type="button" onClick={() => ir(destino(f))}>
-                    <Quien f={f} t={36} /><span className="rk-nn">{f.nn}</span>
-                    <span className={'rk-sub ' + (f.mv > 0 ? 'rk-s' : 'rk-b')}>{Math.abs(f.mv)}<span className="rk-ocu">{f.mv > 0 ? ' puestos arriba' : ' puestos abajo'}</span></span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            {otros.length > POR ? <button type="button" className="rk-lk" onClick={() => setPag((pag + 1) * POR >= otros.length ? 0 : pag + 1)}>Ver otros</button> : null}
-          </div>
-        ) : null}
-      </div>
-      <i className="rk-ras" aria-hidden="true" />
-    </section>
-  );
-}
-
-// cara a cara: tú contra quien tocaste. Sin ti en la tabla, sus números solos
+// cara a cara (`cara2()` del artifact): tú contra quien tocaste. Sin ti en la tabla, sus números solos
 const EJES = [
   ['OVR', (f) => f.ovr || 0, String], ['Puntos', (f) => f.pts || 0, num], ['Score', (f, c) => (rgDe(c, f) ? f.sc || 0 : 0), (v) => (v ? coma(v) : '–')],
   ['Eventos', (f) => f.ev || 0, String], ['Gana', (f) => wrDe(f), (v) => v + '%'], ['Títulos', (f) => f.oro || 0, String],
-  ['Esta semana', (f, c) => semDe(c.sem, f.k), (v) => (v ? '+' + num(v) : '0')],
+  ['Esta semana', (f, c) => semDe(c.sem, f.k), (v) => num(v)],
 ];
-function CaraACara({ c, f, yo, ir, carta }) {
-  const t = c.liga.T[f.k];
-  const dos = !!(yo && t && yo.k !== t.k);
-  const de1 = t || f;
-  const ejes = t ? EJES : [];
+const OPCIONES = [['auto', 'Negro'], ['bandera', 'Tu bandera'], ['servidor', 'Tu servidor'], ['crew', 'Tu crew'], ['mia', 'Tu imagen']];
+function CaraACara({ r, rk, c, f, yoK, mira, fondos, ir, explica }) {
+  const [va, setVa] = useState('');
+  const liga = c.liga;
+  const g0 = de(r.g0, c);
+  const t = !g0 && f.k ? liga.T[f.k] : null;
+  const carta = de(r.carta, c);
+  const cual = !g0 ? cartaDe(t || f, carta) : '';
+  const L = r.L(c);
+  const mia = yoK ? L.find((x) => x.k === yoK) : null;
+  const tu = yoK ? (g0 ? mia || null : liga.T[yoK] ? Object.assign({}, liga.T[yoK], mia || {}, { nn: limpio(liga.T[yoK].n) }) : null) : null;
+  const yo_ = !!tu && tu.k === f.k;
+  const dos = !!tu && !yo_;
+  const u = de(r.u, c);
+  const base = rk === 'pai' && c.e.pm ? c.e.pcat : rk;
+  let E;
+  if (g0) E = [[u, (x) => x.pts || 0, (v) => (Number.isInteger(v) ? num(v) : coma(v))], ['Raperos', (x) => x.np || 0, num]].concat(u === 'Puntos' ? [['Por rapero', (x) => (x.np ? Math.round((x.pts || 0) / x.np) : 0), num]] : []);
+  else if (base === 'glo') E = [['Puntos', (x) => x.pg || 0, (v) => coma(v)], ['Batallas que cuentan', (x) => x.nb || 0, num]].concat(t ? [EJES[0], EJES[2], EJES[3]] : []);
+  else if (t) E = EJES;
+  else E = [[u, (x) => x.g || x.cz || x.elo || x.pa || 0, num]];
+  const val = (g, x) => g(g0 || base === 'glo' ? x : Object.assign({}, liga.T[x.k] || {}, x), c);
+  const pais = !g0 && f.cc ? nombrePais(f.cc) : '';
+  const crew = t && liga.crewDe ? limpio((liga.crewDe(t) || {}).crew || '') : '';
+  const fo = fondos && yoK ? fondos[yoK] : null;
+  const elegido = (fo && fo[3] && fo[3].fila) || 'auto';
+  const quien = t ? { cc: t.cc, sv: t.sv, cw: liga.crewDe ? liga.crewDe(t) : null } : {};
+  const poner = (op) => { setVa(op); ponerFondoLugar(yoK, 'fila', op).then(() => setVa(''), () => { setVa(''); ir('cuenta/fondos'); }); };
   return (
-    <div className="rk-co">
-      <div className="rk-hd">
-        {tieneCarta(de1, carta) ? <Tarjeta k={de1.k} carta={carta} chica /> : <Quien f={f} t={124} />}
-        <div><h3>{dos ? 'Tú contra ' + f.nn : f.nn}</h3><p>{[f.p ? f.p + '.º aquí' : '', de1.sv ? siglaDe(de1.sv) : ''].filter(Boolean).join(', ')}</p></div>
+    <aside className="kco" aria-label="Cara a cara" aria-live="polite">
+      <div className="hd">
+        {cual ? <Carta liga={liga} k={f.k} carta={cual} chica /> : <Quien f={f} />}
+        <div>
+          <h3>{f.nn}</h3>
+          <p>{g0 ? r.v(f, c) + ' puntos' : (f.p ? f.p + '.º' : 'Sin puesto') + ' en ' + r.t}</p>
+          {pais ? <p>{pais + (crew ? ', ' + crew : '')}</p> : null}
+          {cual && LETRA_CARTA[carta] ? <button type="button" className="lk" onClick={() => explica(LETRA_CARTA[carta])}>{carta === 'servidor' ? '¿Qué es cada ícono?' : '¿Qué significan las siglas?'}</button> : null}
+        </div>
       </div>
-      {ejes.length ? (
-        <dl className={dos ? '' : 'rk-solo'}>
-          {dos ? <div className="rk-hh"><dd>Tú</dd><dt /><dd>{f.nn}</dd></div> : null}
-          {ejes.map(([n, val, tx]) => {
-            const b = val(t, c), a = dos ? val(yo, c) : 0;
-            return dos ? <div key={n}><dd className={a > b ? 'rk-g' : ''}>{tx(a)}</dd><dt>{n}</dt><dd className={b > a ? 'rk-g' : ''}>{tx(b)}</dd></div>
-              : <div key={n}><dt>{n}</dt><dd>{tx(b)}</dd></div>;
-          })}
-        </dl>
+      {yo_ && !g0 && !mira && fondos ? (
+        <div className="kfo">
+          <h4>El fondo de tu fila</h4>
+          <div className="kfg" role="group" aria-label="El fondo de tu fila">
+            {OPCIONES.filter(([op]) => op === 'auto' || (op === 'mia' ? !!(fo && fo[0]) : !!fondoOpcion(fo, op, quien))).map(([op, n]) => (
+              <button key={op} type="button" aria-pressed={elegido === op} disabled={!!va} onClick={() => poner(op)}>
+                <i style={{ backgroundImage: op === 'auto' ? undefined : fondoOpcion(fo, op, quien) || undefined }} /><span>{n}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       ) : null}
-      <div className="rk-ac">{destino(f) ? <Boton tono="b" onClick={() => ir(destino(f))}>Ver su perfil</Boton> : null}</div>
-    </div>
-  );
-}
-
-// qué dice tu tarjeta: cada número, qué es y cuánto vale el tuyo; y la escalera de rangos, del payload
-function QueDice({ c, yo, ir }) {
-  const [cual, setCual] = useState('temporada');
-  const f = yo || (c.liga.d.tabla || []).find((x) => !x.fc && x.pos) || null;
-  const rangos = (c.liga.d.rangos || []).slice().sort((a, b) => (a.min || 0) - (b.min || 0));
-  if (!f && !rangos.length) return null;
-  const rg = f ? rgDe(c, f) : '';
-  const PARTES = {
-    temporada: ['Temporada', 'Cuenta todo lo que hiciste en la temporada.', [
-      ['OVR', f && f.ovr, 'El número grande', 'Tu temporada en un solo número, de 40 a 99. Es el que ordena la tabla.'],
-      ['Puntos', f && num(f.pts || 0), 'Lo que sumaste', 'Cada evento suma según tu puesto y cuánta gente compitió.'],
-      ['Eventos', f && (f.ev || 0), 'Cuántas veces competiste', 'Todos los eventos de la temporada, en cualquier servidor.'],
-      ['Rango', rg, 'Tu letra', 'Sale del Score, no del OVR: por eso es la misma en todas tus tarjetas.' + (c.pide ? ' Aparece con ' + pl(c.pide, 'evento') + '.' : '')],
-    ]],
-    competitivo: ['Competitiva', 'Mide cómo te va, no cuánto compites.', [
-      ['Score', f && rg && coma(f.sc), 'El número grande', 'De 0 a 100. De ahí sale tu rango.'],
-      ['Rango', rg, 'Tu letra', 'De E a SSS, la misma en todas tus tarjetas.'],
-      ['Eventos', f && evcDe(f), 'Los que cuentan', c.pide ? 'Hacen falta ' + pl(c.pide, 'evento') + ' para tener esta tarjeta.' : 'Los eventos de la temporada.'],
-      ['Gana', f && f.wr ? wrDe(f) + '%' : '', 'Duelos ganados', 'De cada cien duelos, cuántos te llevas.'],
-    ]],
-    servidor: ['Servidor', 'Sólo lo que hiciste en tu servidor.', [
-      ['OVR ahí', f && f.osv, 'El número grande', 'Tu OVR contando sólo los eventos de ese servidor.'],
-      ['Servidor', f && f.sv ? siglaDe(f.sv) : '', 'Dónde más sumaste', 'Tu servidor es aquél donde hiciste más puntos.'],
-    ]],
-  };
-  const P = PARTES[cual];
-  const filas = P[2].filter((x) => x[1] || x[1] === 0);
-  const iYo = rg ? rangos.findIndex((x) => x.r === rg) : -1;
-  return (
-    <section className="rk-qu">
-      <div className="rk-an">
-        <div className="rk-fil2"><h2>{yo ? 'Qué dice tu tarjeta' : f ? 'Qué dice la tarjeta de ' + limpio(f.n) : 'Qué dice una tarjeta'}</h2>
-          <button type="button" className="rk-lk" onClick={() => ir('guia')}>Ver la guía</button></div>
-        {f ? (
-          <div className="rk-tj">
-            <div className="rk-tb" role="group" aria-label="Qué tarjeta explicar">
-              {Object.keys(PARTES).map((id) => <button key={id} type="button" className="rk-gr" aria-pressed={id === cual} onClick={() => setCual(id)}>{PARTES[id][0]}</button>)}
-            </div>
-            <div className="rk-tc">{tieneCarta(f, cual) ? <Tarjeta k={f.k} carta={cual} /> : <div className="rk-vc">{yo ? 'Todavía no tienes esta tarjeta' : 'Sin esta tarjeta'}</div>}</div>
-            <div className="rk-td">
-              <p>{P[1]}</p>
-              <ul>
-                {filas.map(([n, v, t, x]) => (
-                  <li key={n}><span className="rk-t1"><b className="rk-gr">{v}</b><small>{n}</small></span><span className="rk-t2"><b>{t}</b><small>{x}</small></span></li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : null}
-        {rangos.length ? (
-          <div className="rk-es2">
-            <h3 className="rk-gr">La escalera de rangos</h3>
-            <p>Tu rango sale de tu Score{c.pide ? ' y aparece cuando llegas a ' + pl(c.pide, 'evento') : ''}.</p>
-            <ol className="rk-esc">
-              {rangos.map((x, i) => (
-                <li key={x.r} className={i === iYo ? 'rk-tu' : ''} style={{ background: x.color, height: 86 + i * 26 + 'px', '--w': 46 + i * 7 + '%' }}>
-                  {i === iYo ? <em>{yo ? 'Tú' : limpio(f.n)}</em> : null}<b>{x.r}</b><span>{x.min ? 'desde ' + x.min : 'el comienzo'}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ) : null}
+      <dl className={dos ? undefined : 'solo'}>
+        {dos ? <div className="hh"><dd>{mira ? tu.nn.slice(0, 9) : g0 === 'crew' ? 'La tuya' : g0 ? 'El tuyo' : 'Tú'}</dd><dt /><dd>{f.nn.length > 9 ? f.nn.slice(0, 8) + '.' : f.nn}</dd></div> : null}
+        {E.map(([n, g, tx]) => {
+          const a = val(g, f), m = dos ? val(g, tu) : 0;
+          const lar = a > 99999 || m > 99999 ? ' lg' : '';
+          return dos ? <div key={n}><dd className={(m >= a ? 'g' : '') + lar}>{tx(m)}</dd><dt>{n}</dt><dd className={(a >= m ? 'g' : '') + lar}>{tx(a)}</dd></div>
+            : <div key={n}><dt>{n}</dt><dd className={lar.trim() || undefined}>{tx(a)}</dd></div>;
+        })}
+      </dl>
+      {f.fc ? <p className="fr">Compite, pero todavía no tiene cuenta. Por eso no ocupa puesto.</p> : null}
+      <div className="ac">
+        {destino(f) ? <Boton tono="m" onClick={() => ir(destino(f))}>{yo_ ? 'Ver mi perfil' : g0 ? 'Ver su gente' : 'Ver su perfil'}</Boton> : null}
+        {!yo_ && !g0 && !mira && yoK && base !== 'glo' && t ? <button type="button" className="lk" onClick={() => ir('rival')}>Invitar a rapear</button> : null}
       </div>
-    </section>
+    </aside>
   );
 }
 
-function Fila({ r, c, f, i, w, mia, sel, alTocar, fondo, children }) {
-  const grupo = !!(f.bd || f.cr);
+function Fila({ r, rk, c, f, i, w, mia, tuya, sel, alTocar, fondo, children }) {
+  const g0 = de(r.g0, c);
   const chico = r.chico ? r.chico(f, c) : '';
+  const quien = !f.p ? 'Todavía sin puesto' : g0 ? '' : [f.sv && !f.cr ? siglaDe(f.sv) : '', f.crew && c.liga.crewDe ? limpio((c.liga.crewDe(f) || {}).crew || '') : ''].filter(Boolean).join(', ');
   return (
-    <li className={(mia ? 'rk-mia' : '')} style={{ '--i': i }} data-k={idDe(f)}>
-      <button type="button" className={'rk-fl' + (fondo ? ' rk-cf' : '')} aria-pressed={grupo ? undefined : sel} onClick={alTocar}>
-        {fondo ? <i className="rk-fo" style={{ backgroundImage: fondo }} aria-hidden="true" /> : null}
-        <b className={f.p && f.p <= 3 ? 'rk-p' + f.p : ''}>{f.p || '–'}</b>
-        <Quien f={f} t={48} />
-        <span className="rk-no2">
-          <span>{f.cc && !f.bd ? <Bandera cc={f.cc} /> : null}{f.nn}</span>
-          <small className="rk-esq">{[f.sv && !f.cr ? siglaDe(f.sv) : '', !grupo && f.crew && c.liga.crewDe ? limpio((c.liga.crewDe(f) || {}).crew || '') : ''].filter(Boolean).join(', ')}</small>
-          <small className="rk-mov">{r.m(f, c)}</small>
+    <li className={mia ? 'mia' : undefined} style={{ '--i': Math.min(i, 9) }} data-k={idDe(f)}>
+      <button type="button" className={'kfl' + (fondo ? ' cf' : '')} aria-pressed={sel} onClick={alTocar}>
+        <b className={f.p && f.p < 4 && !mia ? 'p' + f.p : undefined}>{f.p || '–'}</b>
+        <Quien f={f} />
+        <span className="no2">
+          <span>
+            {tuya ? 'Tú, ' + f.nn : f.nn}
+            {f.cc && !f.bd ? <Bandera cc={f.cc} /> : null}
+            {rk === 'tem' && f.mv ? <i className={'sub ' + (f.mv > 0 ? 's' : 'b')} style={{ fontStyle: 'normal' }} aria-label={f.mv > 0 ? 'subió' : 'bajó'}>{Math.abs(f.mv)}</i> : null}
+          </span>
+          {quien ? <small className="es">{quien}</small> : null}
+          <small className="mo">{f.p || g0 ? r.m(f, c) : 'Todavía sin puesto'}</small>
+          {tuya && !fondo ? <small className="pf">Toca y ponle tu fondo</small> : null}
         </span>
-        {w.map(([n, v], j) => <span key={n} className={'rk-colu' + (j === 2 ? ' rk-x3' : '')}>{v(f, c)}</span>)}
-        <span className="rk-va">{r.v(f, c)}{chico ? <small>{chico}</small> : null}</span>
+        {w.map(([n, v], j) => <span key={n} className={'co x' + (j + 1)}>{v(f, c)}</span>)}
+        <span className={'va' + (de(r.l, c) ? ' l' : '')}>{r.v(f, c)}{chico ? <small>{chico}</small> : null}</span>
+        {fondo ? <i className={'fo' + (/gradient/.test(fondo) ? ' cw' : '')} style={{ backgroundImage: fondo }} aria-hidden="true" /> : null}
       </button>
       {children}
     </li>
   );
 }
+
+const hace = (ms) => {
+  const m = Math.round(ms / 60000);
+  return m < 1 ? 'hace un momento' : m === 1 ? 'hace 1 minuto' : m < 60 ? 'hace ' + m + ' minutos' : m < 120 ? 'hace 1 hora' : 'hace ' + Math.round(m / 60) + ' horas';
+};
 
 export default function Ranking({ liga, ruta, ir }) {
   usarCss('n-ranking', css);
@@ -649,35 +699,41 @@ export default function Ranking({ liga, ruta, ir }) {
   const [mira, ponMira] = useState('');   // sin sesión: a quién elegiste mirar (no es entrar)
   const yoF = liga.yo || miraF || (mira ? liga.T[mira] : null) || null;
   const sesion = !!(liga.yo || (dc && dc.id));
+  const mirando = !liga.yo && !miraF && mira ? mira : '';
 
   const svs = useMemo(() => {
     const n = {};
     (liga.d.tabla || []).forEach((f) => { if (f.osv && f.sv && !f.fc) n[f.sv] = (n[f.sv] || 0) + 1; });
-    return Object.keys(n).sort((a, b) => n[b] - n[a]);
+    return Object.keys(n).sort((a, b) => siglaDe(a).localeCompare(siglaDe(b), 'es'));
   }, [liga]);
   const ascSvs = useMemo(() => Object.keys((liga.d.ligas && liga.d.ligas.asc) || {}), [liga]);
   const paises = useMemo(() => Array.from(new Set((liga.d.tabla || []).map((f) => f.cc).filter(Boolean))).sort((a, b) => nombrePais(a).localeCompare(nombrePais(b), 'es')), [liga]);
-  const [e, setE] = useState(() => ({ pm: 0, pais: '', svr: '', asv: '' }));
+  const [e, setE] = useState(() => ({ pm: 0, pais: '', svr: '', asv: '', pcat: 'tem' }));
   const est = {
-    pm: e.pm,
+    pm: e.pm, pcat: e.pcat,
     pais: e.pais || (yoF && yoF.cc) || paises[0] || '',
     svr: svs.includes(e.svr) ? e.svr : (yoF && svs.includes(yoF.sv) ? yoF.sv : svs[0] || ''),
     asv: ascSvs.includes(e.asv) ? e.asv : ascSvs[0] || '',
   };
+  const enGlo = pedido === 'glo' || (pedido === 'pai' && est.pcat === 'glo');
 
   const sem = useSemanas(true);
   const duelos = useDuelos(pedido === 'due', liga.d.sello);
-  const [G, Gmal] = useGlobal(pedido === 'glo');
+  const [G, Gmal] = useGlobal(enGlo);
   const ligas = useLigas(pedido === 'asc', liga.d.sello);
   const fondos = useFondos();
+  const C = useCompetencias();
+  const perf = usePerfiles();
   const angosto = useAngosto('(max-width: 900px)');
 
   const c = useMemo(() => {
     const dest = ((liga.d.ligas && liga.d.ligas.asc && liga.d.ligas.asc[est.asv]) || [])[1];
     const A = !ligas ? null : dest ? ((ligas.ligas || {})[dest] || {}).asc || null : (ligas.ascsv || {})[est.asv] || null;
+    const fase = liga.d.fase || null;
     return { liga, sem, duelos: duelos || (liga.d.duelos || null), G, Gmal, ligas, A, e: est, pide: req(liga, 'competitivo') || 10,
+      fin: fase && fase.termina && !liga.pre ? diaMes(fase.termina) : '',
       tiers: (liga.d.crews_tiers && liga.d.crews_tiers.nombres) || [] };
-  }, [liga, sem, duelos, G, Gmal, ligas, est.pm, est.pais, est.svr, est.asv]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [liga, sem, duelos, G, Gmal, ligas, est.pm, est.pcat, est.pais, est.svr, est.asv]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const hay = (id) => !R[id].hay || R[id].hay(c);
   const rk = hay(pedido) ? pedido : 'tem';
@@ -690,7 +746,7 @@ export default function Ranking({ liga, ruta, ir }) {
   // los cuatro de arriba: quién va primero en cada uno (el Global no se baja para esto)
   const primeros = useMemo(() => {
     const o = {};
-    CUATRO.forEach((id) => { if (id !== 'glo' && (!R[id].hay || R[id].hay(c))) o[id] = reyes(R[id].L(c))[0] || null; });
+    CUATRO.forEach((id) => { if ((id !== 'glo' || c.G) && (!R[id].hay || R[id].hay(c))) o[id] = reyes(R[id].L(c))[0] || null; });
     return o;
   }, [c]);
 
@@ -698,58 +754,83 @@ export default function Ranking({ liga, ruta, ir }) {
   const [bus, setBus] = useState('');
   const [fsv, setFsv] = useState('');
   const [fcc, setFcc] = useState('');
+  const [ftq, setFtq] = useState('');
   const [tope, setTope] = useState(20);
   const [sel, setSel] = useState('');
   const [cuenta, setCuenta] = useState(false);
   const [luz, setLuz] = useState(false);
+  const [tj, setTj] = useState('t');
+  const [dijo, setDijo] = useState('');
+  const [flechas, setFlechas] = useState([false, false]);
   const lista = useRef(null);
-  useEffect(() => { setBus(''); setFsv(''); setFcc(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pais, est.svr, est.asv]);
-  const personas = !g0 && rk !== 'glo';
-  const conSv = personas && rk !== 'ser' && rk !== 'asc' && L.some((f) => f.sv);
-  const conCc = (personas || rk === 'glo') && !(rk === 'pai') && L.some((f) => f.cc);
+  const grilla = useRef(null);
+  const abajo = useRef(null);
+  const mas = useRef(null);
+  useEffect(() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv]);
+  const suelta = !!(g0 || r.no);          // los que se dividen por dentro no llevan filtros
   const t = norm(bus.trim());
-  const vis = L.filter((f) => (!t || norm(f.nn).includes(t)) && (!fsv || f.sv === fsv) && (!fcc || f.cc === fcc));
-  const sinFiltro = !t && !fsv && !fcc;
-  const iYo = yoK ? vis.findIndex((f) => f.k === yoK) : -1;
+  const sigo = useMemo(() => new Set(liga.sigue || []), [liga]);
+  const vis = L.filter((f) => (!t || norm(f.nn).includes(t)) && (suelta || ((!fsv || rk === 'ser' || f.sv === fsv) && (!fcc || f.cc === fcc)
+    && (!ftq || (ftq === 's' ? sigo.has(f.k) || f.k === yoK : (f.pts || 0) > 0 && semDe(sem, f.k) >= (f.pts || 0))))));
+  const filt = !!(t || (!suelta && (fcc || (fsv && rk !== 'ser') || ftq)));
   const ver = vis.slice(0, tope);
-  const corte = sinFiltro && r.corte ? r.corte(c) : null;
-  const corteK = corte ? (reyes(L)[corte[0] - 1] || {}) : null;
+  const corte = !filt && r.corte ? r.corte(c) : null;
   const w = de(r.w, c);
   const u = de(r.u, c);
-  const yoFila = yoF && liga.T[yoF.k] ? liga.T[yoF.k] : yoF;
-  const selF = sel ? L.find((f) => idDe(f) === sel) : null;
-  const svsTabla = useMemo(() => Array.from(new Set(L.map((f) => f.sv).filter(Boolean))).sort((a, b) => siglaDe(a).localeCompare(siglaDe(b), 'es')), [L]);
-  const ccTabla = useMemo(() => Array.from(new Set(L.map((f) => f.cc).filter(Boolean))).sort((a, b) => nombrePais(a).localeCompare(nombrePais(b), 'es')), [L]);
+  const svsTabla = useMemo(() => Array.from(new Set((liga.d.tabla || []).map((f) => f.sv).filter(Boolean))).sort((a, b) => siglaDe(a).localeCompare(siglaDe(b), 'es')), [liga]);
+  const ccTabla = paises;
+  const iYo = yoK && !filt ? vis.findIndex((f) => f.k === yoK) : -1;
+  // tu fila, aunque quede más abajo de lo que se ve: con la de arriba y la de abajo
+  const desde = iYo >= tope ? Math.max(tope, iYo - 1) : -1;
+  const cola = desde >= 0 ? vis.slice(desde, iYo + 2) : [];
+  const selF = sel ? L.find((f) => idDe(f) === sel) || null : null;
+  const deLado = selF || (!angosto ? reyes(L).find((x) => x.k !== yoK) || null : null);
+
+  const kf = () => { const m = mas.current; if (m) setFlechas([m.scrollLeft >= 8, m.scrollLeft + m.clientWidth <= m.scrollWidth - 8]); };
+  useEffect(() => { kf(); window.addEventListener('resize', kf); return () => window.removeEventListener('resize', kf); }, []);
+  const alMedir = useMemo(() => (h) => { if (grilla.current) grilla.current.style.setProperty('--hp', h + 'px'); }, []);
 
   const irAMiFila = () => {
-    setBus(''); setFsv(''); setFcc('');
+    setBus(''); setFsv(''); setFcc(''); setFtq('');
     const i = L.findIndex((f) => f.k === yoK);
     if (i < 0) return;
-    if (i >= tope) setTope(Math.ceil((i + 1) / 20) * 20);
+    if (i >= tope) setTope(Math.ceil((i + 3) / 20) * 20);
+    if (!angosto && !g0) setSel(idDe(L[i]));
     setLuz(true);
     setTimeout(() => {
-      const li = lista.current && lista.current.querySelector('.rk-mia');
+      const li = lista.current && lista.current.querySelector('.mia');
       if (li && li.scrollIntoView) li.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }, 60);
     setTimeout(() => setLuz(false), 2000);
   };
   const elegir = (id) => ir('ranking/' + RUTA[id]);
-  const tocar = (f) => {
-    if (f.bd || f.cr || !liga.T[f.k]) { if (destino(f)) ir(destino(f)); return; }
-    setSel(sel === idDe(f) ? '' : idDe(f));
+  const pon = (x) => setE(Object.assign({}, e, x));
+  const tocar = (f) => setSel(angosto && sel === idDe(f) ? '' : idDe(f));
+  const explica = (letra) => {
+    setTj(letra);
+    setTimeout(() => { if (abajo.current && abajo.current.scrollIntoView) abajo.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30);
   };
   const fondoDe = (f) => {
-    if (!personas || !f.k || !fondos) return '';
+    if (g0 || rk === 'glo' || !f.k || !fondos) return '';
     return fondoPropio(fondos[f.k], 'fila', { cc: f.cc, sv: f.sv, cw: liga.crewDe ? liga.crewDe(f) : null }) || '';
+  };
+  const compartir = async () => {
+    const url = enlace('#/ranking/' + RUTA[rk]);
+    const tactil = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (navigator.share && tactil) {
+      try { await navigator.share({ title: 'Under Legends', text: 'El Ranking de ' + r.t, url }); return; } catch (x) { if (x && x.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); setDijo('Enlace copiado'); } catch (x) { setDijo(url); }
+    setTimeout(() => setDijo(''), 2600);
   };
 
   // 🎯 las misiones de la semana siguen abriendo en su dirección de siempre: la vista es la de hoy
   if (sub === 'misiones') {
     return (
-      <div className="rk-pag">
-        <section {...ver('misiones')} className="rk-es rk-solo-m" style={{ '--k': TONO.v[0], '--kt': TONO.v[1] }}>
-          <div className="rk-an">
-            <div className="rk-fil2"><h1 className="rk-gr">Misiones de la semana</h1><button type="button" className="rk-lk" onClick={() => ir('ranking')}>Ver el Ranking</button></div>
+      <div id="rk" className="rk-pag">
+        <section {...ver_('misiones')} className="kes solo-m" style={{ '--k': TONO.v[0], '--kt': TONO.v[1] }}>
+          <div className="an">
+            <div className="fil2"><h1 className="gr">Misiones de la semana</h1><button type="button" className="lk" onClick={() => ir('ranking')}>Ver el Ranking</button></div>
             {liga.d.mis ? <Misiones liga={liga} /> : <Vacio titulo="Todavía no hay misiones" texto="Son cinco por semana, las mismas para todos, y se cumplen compitiendo." />}
           </div>
         </section>
@@ -760,122 +841,104 @@ export default function Ranking({ liga, ruta, ir }) {
 
   const cargando = r.carga && r.carga(c);
   const R0 = reyes(L);
-  const expl = !cargando && R0.length ? r.e(R0, c) : '';
-  const como = de(r.h, c) || [];
-  const vacioTx = !L.length ? (cargando ? 'Cargando…' : (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.') : '';
+  const listas = { paises, svs, ascSvs };
+  const divs = rk === 'elo' ? L.reduce((o, f) => { o[f.dv] = (o[f.dv] || 0) + 1; return o; }, {}) : null;
+  const sello = liga.d.sello ? liga.ahora - new Date(liga.d.sello) : NaN;
+  const fila = (f, i) => {
+    const k = idDe(f);
+    const mia = !!yoK && f.k === yoK;
+    const abierta = (selF ? sel : deLado && !angosto ? idDe(deLado) : '') === k;
+    const ant = i > 0 ? ver[i - 1] : null;
+    return [
+      divs && !filt && i < tope && (!ant || ant.dv !== f.dv) ? (
+        <li key={'dv' + f.dv} className="cor2" style={{ background: (liga.d.div.c || [])[f.dv] }}>{(liga.d.div.n || [])[f.dv] || ''}<span>{pl(divs[f.dv], 'rapero')}</span></li>
+      ) : null,
+      <Fila key={k} r={r} rk={rk} c={c} f={f} i={i} w={w} mia={mia} tuya={mia && !g0 && !mirando} sel={abierta} alTocar={() => tocar(f)} fondo={fondoDe(f)}>
+        {abierta && angosto && selF ? <CaraACara r={r} rk={rk} c={c} f={selF} yoK={yoK} mira={mirando} fondos={fondos} ir={ir} explica={explica} /> : null}
+      </Fila>,
+      corte && f.p === corte[0] ? <li key="corte" className="cor2">{corte[1]}<span>{corte[3]}</span></li> : null,
+    ];
+  };
 
   return (
-    <div className="rk-pag" style={{ '--k': tono[0], '--kt': tono[1] }}>
-      <section className="rk-es" style={{ '--rk-papel': fondoCss(liga, 'papel2') }}>
-        {escena(liga, 'escena') ? <img className="rk-fd" src={escena(liga, 'escena')} alt="" onError={(ev) => { ev.currentTarget.hidden = true; }} /> : null}
-        <div className="rk-an">
-          <div className="rk-el" role="group" aria-label="Los cuatro rankings principales">
+    <div id="rk" className="rk-pag">
+      <section className="kes" style={{ '--k': tono[0], '--kt': tono[1] }}>
+        {escena(liga, 'escena') ? <img className="kfd" src={escena(liga, 'escena')} alt="" onError={(ev) => { ev.currentTarget.hidden = true; }} /> : null}
+        <div className="an">
+          <div className="kel" role="group" aria-label="Los cuatro rankings principales">
             {CUATRO.filter(hay).map((id) => {
               const x = R[id], p = primeros[id];
               return (
                 <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)} style={{ '--k': TONO[x.c][0], '--kt': TONO[x.c][1] }}>
-                  <b className="rk-gr">{x.t}</b>
+                  <b className="gr">{x.t}</b>
                   <small>{p ? 'Va primero ' + p.nn : x.s}</small>
-                  {p ? <i><Quien f={p} t={56} /></i> : null}
+                  <i>{p ? <Quien f={p} t={56} /> : null}</i>
                 </button>
               );
             })}
           </div>
-          <div className="rk-ma" role="group" aria-label="Más rankings">
-            {MAS.filter(hay).map((id) => <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)}>{R[id].t}</button>)}
-          </div>
-          <div className="rk-grd">
-            <div className={'rk-pr' + (cuenta ? ' rk-ab' : '')}>
-              <h1 className="rk-gr">{de(r.q, c)}</h1>
-              {rk === 'pai' ? (
-                <div className="rk-pk">
-                  <div className="rk-sg" role="group" aria-label="Qué comparar">
-                    <button type="button" aria-pressed={!est.pm} onClick={() => setE(Object.assign({}, e, { pm: 0 }))}>Entre países</button>
-                    <button type="button" aria-pressed={!!est.pm} onClick={() => setE(Object.assign({}, e, { pm: 1 }))}>Dentro de uno</button>
-                  </div>
-                  {est.pm ? (
-                    <label className="rk-se"><span className="rk-ocu">Qué país</span>
-                      <select value={est.pais} onChange={(ev) => setE(Object.assign({}, e, { pais: ev.target.value }))}>{paises.map((cc) => <option key={cc} value={cc}>En {nombrePais(cc)}</option>)}</select></label>
-                  ) : null}
-                </div>
-              ) : null}
-              {rk === 'ser' && svs.length ? (
-                <label className="rk-se rk-sc"><span className="rk-ocu">Qué servidor</span>
-                  <select value={est.svr} onChange={(ev) => setE(Object.assign({}, e, { svr: ev.target.value }))}>{svs.map((s) => <option key={s} value={s}>En {siglaDe(s)}</option>)}</select></label>
-              ) : null}
-              {rk === 'asc' && ascSvs.length > 1 ? (
-                <label className="rk-se rk-sc"><span className="rk-ocu">De qué servidor</span>
-                  <select value={est.asv} onChange={(ev) => setE(Object.assign({}, e, { asv: ev.target.value }))}>
-                    {ascSvs.map((s) => <option key={s} value={s}>{siglaDe(s)}: {liga.d.ligas.asc[s][0]}</option>)}</select></label>
-              ) : null}
-              {expl ? <p>{expl}</p> : null}
-              {como.length ? <h2 className="rk-cc0">Cómo se cuenta</h2> : null}
-              {como.length ? <ul className={cuenta ? 'rk-ve' : ''}>{como.map((x) => <li key={x}>{x}</li>)}</ul> : null}
-              {como.length ? <div className="rk-pi"><button type="button" className="rk-lk rk-cb" aria-expanded={cuenta} onClick={() => setCuenta(!cuenta)}>{cuenta ? 'Listo' : '¿Cómo se cuenta?'}</button></div> : null}
-              {rk === 'ser' && est.svr ? <div className="rk-svl"><Escudo sv={est.svr} t={44} /><button type="button" className="rk-lk" onClick={() => ir('sv/' + encodeURIComponent(siglaDe(est.svr)))}>Ver {siglaDe(est.svr)}</button></div> : null}
+          <div className="kmw">
+            <button type="button" className="kfa" aria-label="Rankings de antes" tabIndex={-1} hidden={!flechas[0]} onClick={() => mas.current && mas.current.scrollBy({ left: -mas.current.clientWidth * 0.7, behavior: 'smooth' })}><i /></button>
+            <div className="kma" role="group" aria-label="Más rankings" ref={mas} onScroll={kf}>
+              {MAS.filter((id) => id === 'lig' || hay(id)).map((id) => (id === 'lig'
+                ? <button key={id} type="button" aria-pressed={false} onClick={() => ir('ligas')}>Ligas</button>
+                : <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)}>{R[id].t}</button>))}
             </div>
-            {R0.length ? <Podio key={rk + est.pm + est.pais + est.svr + est.asv} r={r} c={c} L={L} ir={ir} /> : <div className="rk-po rk-po0"><p>{vacioTx}</p></div>}
-            {!cargando ? <Pelea r={r} c={c} L={L} yoK={yoK} mira={!liga.yo && !miraF && mira ? mira : ''} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
+            <button type="button" className="kfa si" aria-label="Más rankings" tabIndex={-1} hidden={!flechas[1]} onClick={() => mas.current && mas.current.scrollBy({ left: mas.current.clientWidth * 0.7, behavior: 'smooth' })}><i /></button>
+          </div>
+          <div className="kgr" ref={grilla}>
+            <Medida c={c} hay={hay} listas={listas} al={alMedir} />
+            <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} />
+            {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv} r={r} c={c} L={L} ir={ir} />
+              : <div className="kpo kpo0"><p>{cargando ? 'Cargando…' : (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.'}</p></div>}
+            {!cargando ? <Pelea r={r} c={c} L={L} yoK={yoK} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : <div className="kpe" />}
           </div>
         </div>
       </section>
 
-      <Cambios key={'c' + rk} r={r} c={c} L={L} ir={ir} />
+      <Semana key={'s' + rk} r={r} rk={rk} c={c} L={L} ir={ir} C={C} perf={perf} />
 
-      <section className="rk-ta" style={{ '--rk-muro': fondoCss(liga, 'muro') }}>
-        <div className="rk-an">
-          <div className="rk-fil2"><h2>{rk === 'ser' ? 'La tabla de ' + siglaDe(est.svr) : rk === 'pai' && est.pm ? 'La tabla de ' + nombrePais(est.pais) : 'La tabla'}</h2>
-            {L.length ? <p className="rk-ac0"><span>{pl(L.length, de(r.g0, c) === 'crew' ? 'crew' : de(r.g0, c) === 'pais' ? 'país' : 'rapero', de(r.g0, c) === 'pais' ? 'países' : undefined)}</span></p> : null}</div>
-          {L.length ? (
-            <div className={'rk-fi' + (conSv || conCc ? '' : ' rk-no')}>
-              <label className="rk-bu"><span className="rk-ocu">Buscar en la tabla</span><input value={bus} onChange={(ev) => { setBus(ev.target.value); setTope(20); }} placeholder="Busca un nombre" autoComplete="off" /></label>
-              {conSv ? (
-                <label className="rk-se"><span className="rk-ocu">Servidor</span>
-                  <select value={fsv} onChange={(ev) => { setFsv(ev.target.value); setTope(20); }}><option value="">Todos los servidores</option>{svsTabla.map((s) => <option key={s} value={s}>{siglaDe(s)}</option>)}</select></label>
-              ) : null}
-              {conCc ? (
-                <label className="rk-se"><span className="rk-ocu">País</span>
-                  <select value={fcc} onChange={(ev) => { setFcc(ev.target.value); setTope(20); }}><option value="">Todos los países</option>{ccTabla.map((cc) => <option key={cc} value={cc}>{nombrePais(cc)}</option>)}</select></label>
-              ) : null}
-              <button type="button" className="rk-mi" disabled={!(yoK && L.some((f) => f.k === yoK))} onClick={irAMiFila}>Ir a mi puesto</button>
-            </div>
-          ) : null}
-          <div className="rk-do">
+      <section className={'kta' + (de(r.l, c) || r.chico ? ' lar' : '')} style={{ '--k': tono[0], '--kt': tono[1] }}>
+        <div className="an">
+          <div className="fil2"><h2>La tabla</h2>
+            <p className="kac">{Number.isFinite(sello) && sello >= 0 ? <span>{'Actualizada ' + hace(sello)}</span> : null}<button type="button" className="lk" onClick={compartir}><span role="status">{dijo || 'Compartir'}</span></button></p></div>
+          <div className={'ft-ch' + (suelta ? ' no' : '')} role="group" aria-label="A quién ver">
+            {[['', 'Todos']].concat(sesion || mirando ? [['s', 'A quién sigues']] : [], [['n', 'Nuevos']]).map(([k, n]) => (
+              <button key={k} type="button" aria-pressed={ftq === k} onClick={() => { setFtq(k); setTope(20); }}>{n}</button>
+            ))}
+          </div>
+          <div className={'kfi' + (suelta ? ' no' : '')}>
+            <label className="kbu"><span className="ocu">Buscar en la tabla</span><input value={bus} onChange={(ev) => { setBus(ev.target.value); setTope(20); }} placeholder={g0 === 'crew' ? 'Busca una crew' : g0 ? 'Busca un país' : 'Busca un nombre'} autoComplete="off" /></label>
+            <label className="kse"><span className="ocu">Servidor</span>
+              <select value={rk === 'ser' ? est.svr : fsv} onChange={(ev) => { if (rk === 'ser') pon({ svr: ev.target.value || est.svr }); else setFsv(ev.target.value); setTope(20); }}>
+                <option value="" disabled={rk === 'ser'}>Servidor</option>{(rk === 'ser' ? svs : svsTabla).map((s) => <option key={s} value={s}>{siglaDe(s)}</option>)}</select></label>
+            <label className="kse"><span className="ocu">País</span>
+              <select value={fcc} onChange={(ev) => { setFcc(ev.target.value); setTope(20); }}><option value="">País</option>{ccTabla.map((cc) => <option key={cc} value={cc}>{nombrePais(cc)}</option>)}</select></label>
+            <button type="button" className="kmi" disabled={!(yoK && L.some((f) => f.k === yoK))} onClick={irAMiFila}>{g0 === 'crew' ? 'Ir a mi crew' : g0 ? 'Ir a mi país' : mirando ? 'Ir a su puesto' : 'Ir a mi puesto'}</button>
+          </div>
+          <div className="kdo">
             <div>
-              {ver.length ? (
-                <div className="rk-ca" aria-hidden="true"><span>#</span><span>{g0 === 'crew' ? 'Crew' : g0 === 'pais' ? 'País' : 'Rapero'}</span>{w.map(([n], j) => <span key={n} className={j === 2 ? 'rk-x3' : ''}>{n}</span>)}<span>{u}</span></div>
-              ) : null}
-              <ol className={'rk-li' + (luz ? ' rk-luz' : '')} ref={lista}>
-                {ver.map((f, i) => {
-                  const k = idDe(f);
-                  const abierta = sel === k;
-                  return (
-                    <Fila key={k} r={r} c={c} f={f} i={i} w={w} mia={!!yoK && f.k === yoK} sel={abierta} alTocar={() => tocar(f)} fondo={fondoDe(f)}>
-                      {abierta && angosto && selF ? <CaraACara c={c} f={selF} yo={yoFila} ir={ir} carta={de(r.carta, c)} /> : null}
-                      {corteK && corteK === f ? (
-                        <button type="button" className="rk-cor2" disabled={!corte[2]} onClick={() => ir(corte[2])}>{corte[1]}<span>los {corte[0]} primeros</span></button>
-                      ) : null}
-                    </Fila>
-                  );
-                })}
+              <div className="kca" aria-hidden="true"><span>#</span><span>{g0 === 'crew' ? 'Crew' : g0 ? 'País' : 'Rapero'}</span>{w.map(([n], j) => <span key={n} className={'x' + (j + 1)}>{n}</span>)}<span>{u}</span></div>
+              <ol className={'kli' + (luz ? ' luz' : '')} ref={lista}>
+                {ver.map(fila)}
+                {desde > tope ? <li key="mas-abajo" className="cor2 osc">{'Más abajo, ' + (g0 || !mirando ? 'tú' : (liga.T[yoK] ? limpio(liga.T[yoK].n) : ''))}<span>{(desde - tope) + ' en el medio'}</span></li> : null}
+                {cola.map((f, j) => fila(f, tope + j))}
               </ol>
-              {!ver.length ? <p className="rk-no0" role="status">{vacioTx || (t ? 'No hay nadie con «' + bus.trim() + '» en esta tabla.' : 'Nadie con ese filtro.')}
-                {!sinFiltro ? <button type="button" className="rk-lk" onClick={() => { setBus(''); setFsv(''); setFcc(''); }}>Quitar filtros</button> : null}</p> : null}
-              {iYo >= tope ? <p className="rk-no0">Tu fila está más abajo, en el puesto {vis[iYo].p}. <button type="button" className="rk-lk" onClick={irAMiFila}>Ir a mi puesto</button></p> : null}
-              {vis.length > tope ? <div className="rk-vm"><Boton tono="b" onClick={() => setTope(tope + 20)}>Ver más</Boton></div> : null}
-              {r.pie && L.length ? <p className="rk-pie">{r.pie}</p> : null}
+              <p className="kno" role="status">
+                {!vis.length ? (cargando ? 'Cargando…' : !L.length ? (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.'
+                  : t ? 'Nadie con «' + bus.trim() + '» en esta tabla.' : ftq === 'n' ? 'Esta semana no entró nadie nuevo a esta tabla. El próximo sale aquí.'
+                    : ftq === 's' ? 'De la gente que sigues, nadie está en esta tabla todavía.'
+                      : 'Nadie' + (fcc ? ' de ' + nombrePais(fcc) : '') + (fsv ? ' de ' + siglaDe(fsv) : '') + ' en esta tabla todavía.') : null}
+                {!vis.length && L.length ? <button type="button" className="lk" onClick={() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); }}>Ver a todos</button> : null}
+              </p>
+              <button type="button" className="bt k kvm" hidden={vis.length <= tope} onClick={() => setTope(tope + 20)}>Ver más raperos</button>
             </div>
-            {!angosto && personas && ver.length ? (
-              <aside aria-label="Cara a cara" aria-live="polite">
-                {selF || ver.find((x) => !yoFila || x.k !== yoFila.k) ? <CaraACara c={c} f={selF || ver.find((x) => !yoFila || x.k !== yoFila.k)} yo={yoFila} ir={ir} carta={de(r.carta, c)} />
-                  : <div className="rk-co rk-co0"><h3>Cara a cara</h3><p>Toca a alguien de la tabla{yoFila ? ' y lo ves contra ti, número por número.' : ' y ves sus números.'}</p></div>}
-              </aside>
-            ) : null}
+            {!angosto && deLado ? <CaraACara r={r} rk={rk} c={c} f={deLado} yoK={yoK} mira={mirando} fondos={fondos} ir={ir} explica={explica} /> : !angosto ? <aside className="kco" aria-label="Cara a cara" /> : null}
           </div>
         </div>
       </section>
 
-      <QueDice c={c} yo={yoFila && liga.T[yoFila.k] ? yoFila : null} ir={ir} />
+      <QueDice c={c} yo={yoF && liga.T[yoF.k] ? liga.T[yoF.k] : null} tj={tj} setTj={setTj} perf={perf} ir={ir} alRef={abajo} />
     </div>
   );
 }
