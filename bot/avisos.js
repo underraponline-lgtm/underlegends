@@ -18688,7 +18688,7 @@ export class Avisos {
     }
     const ahora = Date.now();
     if (d.que === 'pagina') {
-      const f = PB.falla(this, d, PB.veNueva(this, quien, { dueno: DUENO, roles: () => this.rolesPanelDe(quien), ahora }) === 1, ahora);
+      const f = PB.falla(this, d, PB.veNueva(this, quien, { dueno: DUENO, roles: () => this.rolesPanelDe(quien), maneja: () => this.sociosDe(quien).lista.length > 0, ahora }) === 1, ahora);
       return json(f, f.estado || 200);
     }
     const texto = String(d.texto || '').slice(0, 300);
@@ -24812,7 +24812,7 @@ export class Avisos {
    */
   async rachaMas(q) {
     return { lob: await this.siPuede('lob', () => LE.tuyo(this, q, Date.now(), DUENO)), prob: await this.siPuede('prob', () => PB.tuyo(this, q)),
-      nueva: await this.siPuede('nueva', () => PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q) })),
+      nueva: await this.siPuede('nueva', () => PB.veNueva(this, q, { dueno: DUENO, roles: () => this.rolesPanelDe(q), maneja: () => this.sociosDe(q).lista.length > 0 })),
       cruce: await this.siPuede('cruce', () => MC.tuyo(this, MC_H, q)) };
   }
 

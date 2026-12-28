@@ -117,13 +117,15 @@ export const PUERTAS = ['yo', 'staff', 'probadores', 'socios'];
 export const puertas = (o) => { const x = (o.leer('probadores') || {}).nueva || {}; return Object.fromEntries(PUERTAS.map((k) => [k, x[k] ? 1 : 0])); };
 
 /** `1` si a esta persona le toca la versión aparte, o `undefined` (así no viaja). Va en `/api/avisos/racha` (`nueva`). `roles`: los del panel, o una
- * función que los trae: sólo se piden si esa puerta está abierta. */
-export function veNueva(o, quien, { dueno = '', roles = [], ahora = Date.now() } = {}) {
+ * función que los trae: sólo se piden si esa puerta está abierta. `maneja`: si es dueño o staff de un servidor en su panel (28/12/2026: la
+ * puerta de los socios sólo miraba el emblema Representante, que no tenía nadie, y el dueño no entraba). */
+export function veNueva(o, quien, { dueno = '', roles = [], maneja = null, ahora = Date.now() } = {}) {
   const q = String(quien || '');
   if (!QUIEN.test(q)) return undefined;
   const p = puertas(o);
   if (!PUERTAS.some((k) => p[k])) return undefined;
   const si = (p.yo && q === String(dueno)) || (p.staff && (typeof roles === 'function' ? roles() : roles).length > 0) || (p.probadores && esProbador(o, q, ahora))
+    || (p.socios && typeof maneja === 'function' && maneja())
     || (p.socios && Object.values(o.leer('socio_repre') || {}).some((xs) => (Array.isArray(xs) ? xs : []).some((y) => String((y && y.id) || '') === q)));
   return si ? 1 : undefined;
 }

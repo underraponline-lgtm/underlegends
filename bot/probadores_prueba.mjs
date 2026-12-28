@@ -167,9 +167,16 @@ else {
   await abre('staff');
   ok(nv(ANA, { roles: ['asistente'] }) === 1 && nv(ANA, { roles: [] }) === undefined && nv(ANA) === undefined, 'después, quien tiene un rol del Dashboard');
   const rep = o.leer('socio_repre');
+  const ti0 = o.leer('tiers'), eq0 = o.leer('socio_equipo');
+  o.guardar('tiers', { servidores: [{ sv: 'FFA', tier: 1, dueno: BEA }] }); o.guardar('socio_equipo', { FFA: [{ id: CIRO, rol: 'asistente' }] });
+  const so0 = [(await pedir('racha', { quien: BEA })).nueva, (await pedir('racha', { quien: CIRO })).nueva];
   o.guardar('socio_repre', { FFA: [{ id: EVA, n: 'Eva' }] });
   const ev0 = nv(EVA); await abre('socios');
   ok(ev0 === undefined && nv(EVA) === 1 && nv(CIRO) === undefined, 'al final, los representantes de los socios');
+  const so1 = [(await pedir('racha', { quien: BEA })).nueva, (await pedir('racha', { quien: CIRO })).nueva];
+  ok(!so0[0] && !so0[1] && so1[0] === 1 && so1[1] === 1, 'y el dueño de un servidor y su staff del panel', [so0, so1]);
+  o.guardar('tiers', ti0 || {}); o.guardar('socio_equipo', eq0 || {});
+  ok(!(await pedir('racha', { quien: BEA })).nueva, 'quien deja de manejar un servidor, deja de verla');
   await due({ op: 'sumar', id: CIRO, grupo: 3 }); await due({ op: 'fechas', grupo: 3, desde: hoy, hasta: dia(2) }); await abre('probadores');
   const ci0 = nv(CIRO); await yo(CIRO, 'aceptar');
   ok(ci0 === undefined && nv(CIRO) === 1 && (await pedir('racha', { quien: CIRO })).nueva === 1 && nv(CIRO, { ahora: Date.now() + 9 * DIA }) === undefined, 'un beta tester la ve si aceptó y mientras su grupo está abierto');

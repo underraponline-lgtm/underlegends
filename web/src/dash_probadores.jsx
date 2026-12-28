@@ -205,7 +205,7 @@ function Vista({ tareas }) {
 
 //: las puertas de la versión aparte, en el orden en que se abren (bot/probadores.js, `PUERTAS`)
 const PUERTAS = [['yo', 'Tú', 'sólo tu cuenta'], ['staff', 'Staff de la página', 'quien tiene un rol en el Dashboard'],
-  ['probadores', 'Beta testers', 'los que aceptaron, mientras su grupo está abierto'], ['socios', 'Servidores socios', 'los representantes de cada uno']];
+  ['probadores', 'Beta testers', 'los que aceptaron, mientras su grupo está abierto'], ['socios', 'Servidores socios', 'el dueño de cada uno, su staff del panel y sus representantes']];
 
 export function Probadores({ dir, sec, nombreSecc }) {
   const [d, setD] = useState(null);
@@ -247,7 +247,7 @@ export function Probadores({ dir, sec, nombreSecc }) {
         <ul className="pbd-l">{PUERTAS.map(([k, t, que]) => <li key={k}><b>{t}</b> <span>{que}</span>
           <button type="button" className={'btn chico ' + (d.nueva[k] ? 'verde' : 'borde2')} aria-pressed={!!d.nueva[k]} disabled={ocup || !d.todo}
             onClick={() => hacer({ op: 'nueva', puerta: k, si: !d.nueva[k] })}>{d.nueva[k] ? 'La ven' : 'Cerrada'}</button></li>)}</ul>
-        <p className="db-tx">A quien no le toca, la página de siempre. Mientras no haya una parte nueva publicada, abrirlas no cambia nada.</p>
+        <p className="db-tx">A quien no le toca, la página de siempre. Quien la ve la encuentra la próxima vez que abra la página, y vuelve a la de hoy cuando quiera con «Ver la de hoy».</p>
       </>) : null}
       {sec('pb-grupos', 'LOS TRES GRUPOS', 'entran por turnos', <div className="pbd-gs">{d.grupos.map((g) => <Grupo key={g.g + g.desde + g.hasta} g={g} d={d} hacer={hacer} ocup={ocup} />)}</div>)}
       {sec('pb-sumar', 'A QUIÉN AÑADIR', 'con la razón al lado', <Sumar d={d} dir={dir} hacer={hacer} ocup={ocup} />)}
