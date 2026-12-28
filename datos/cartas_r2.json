@@ -3251,6 +3251,10 @@
   "sv-frz": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvs/sv-frz.webp",
   "sv-fvs": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/lvs/sv-fvs.webp"
  },
+ "m4": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/m4/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/m4/sv-dra.webp"
+ },
  "m4sk": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/m4sk/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/m4sk/sv-dra.webp"
