@@ -280,7 +280,8 @@ function Escribir({ it, de }) {
   const campo = useRef(null);
   if (!it.id) return null;
   const mandar = async (tx) => {
-    if (va || !String(tx || '').trim()) return;
+    if (va) return;
+    if (!String(tx || '').trim()) { if (campo.current) campo.current.focus(); return; }
     if (!quienMira().dc) { if (W.urlLogin) location.href = W.urlLogin('s'); return; }
     setVa(true); setMsg('');
     const r = await comentar(it, String(tx).trim()).catch(() => ({ ok: false, msg: '' }));
@@ -642,7 +643,8 @@ export function Noticias({ liga, ir }) {
   };
   const paso = (d) => { setVe(false); setMsg(''); setI((n + d + N.length) % N.length); };
   const mandar = async (t) => {
-    if (va || !String(t || '').trim()) return;
+    if (va) return;
+    if (!String(t || '').trim()) { if (campo.current) campo.current.focus(); return; }
     if (!quienMira().dc) { if (W.urlLogin) location.href = W.urlLogin('s'); return; }
     setVa(true); setMsg('');
     const r = await comentar(x.it, String(t).trim()).catch(() => ({ ok: false }));

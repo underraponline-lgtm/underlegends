@@ -202,7 +202,8 @@ function Pie({ liga, it, A, P, dc, destino }) {
   const llave = destino ? <button type="button" className="pf-zlx" onClick={destino}>La llave</button> : null;
   const mandar = (e) => {
     e.preventDefault();
-    if (!tx.trim() || va) return;
+    if (va) return;
+    if (!tx.trim()) { const c = e.currentTarget.querySelector('input'); if (c) c.focus(); return; }
     if (!dc) { accion.entrar(); return; }
     setVa(true);
     comentar(it, tx.trim()).then((r) => { setVa(false); if (r && r.ok) { setTx(''); setMsg(''); setModo(''); } else setMsg(sinD((r && r.msg) || 'No se pudo: prueba de nuevo.')); });

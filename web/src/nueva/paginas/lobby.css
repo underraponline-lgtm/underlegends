@@ -742,8 +742,8 @@
 .lb .pos .esc{margin-left:-106px}
 .lb .res{padding:20px 16px 8px}
 .lb .res h3{font-size:13vw}
-.lb .not[data-s="n r"]{display:none}
-.lb .prim .not[data-s="n r"]{display:block}
+.lb .tri:has(.tir) .not:not(.lb-cru){display:none}
+.lb .prim .tri:has(.tir) .not{display:block}
 .lb .toca .med{order:0}
 .lb .prim .med{order:0}
 .lb .prim .tri{margin-top:20px}

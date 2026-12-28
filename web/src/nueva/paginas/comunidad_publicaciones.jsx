@@ -165,7 +165,8 @@ function Hilo({ liga, x, E, redibuja }) {
     return true;
   };
   const mandar = async (texto) => {
-    if (!String(texto || '').trim() || va || !W.conCuenta || !pide()) return;
+    if (va || !W.conCuenta || !pide()) return;
+    if (!String(texto || '').trim()) { if (caja.current) caja.current.focus(); return; }
     setVa(true); setMsg('');
     try {
       const j = await W.conCuenta('/api/avisos/comentar', { id: it.id, tx: texto, resp: resp ? resp.id : '' }, 'p');

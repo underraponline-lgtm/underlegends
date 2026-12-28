@@ -142,7 +142,8 @@ function Comentarios({ liga, it }) {
   const todos = delHilo(it, Date.now());
   const manda = async (e) => {
     e.preventDefault();
-    if (!tx.trim() || va) return;
+    if (va) return;
+    if (!tx.trim()) { const c = e.currentTarget.querySelector('input'); if (c) c.focus(); return; }
     if (!quienId()) { entrar(); return; }
     setVa(true); setMsg('');
     let r = null;
