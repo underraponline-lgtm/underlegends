@@ -16,7 +16,7 @@ export const LLAVES = [['4-7', '4 a 7'], ['8-15', '8 a 15'], ['16+', '16 o más'
 export const puestoLargo = (p) => (p === 'Cuarto' ? '4.º puesto' : p === 'Cuartos' ? 'Cuartos de final' : p);
 
 /** `**negrita**` y `` `comando` `` de los textos */
-export const rico = (t) => String(t || '').split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((p, i) => (p.startsWith('**') && p.length > 4 ? <b key={i}>{p.slice(2, -2)}</b>
+export const rico = (t) => String(t || '').split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((p, i) => (p.startsWith('**') && p.length > 4 ? <b key={i}>{p.includes('`') ? rico(p.slice(2, -2)) : p.slice(2, -2)}</b>
   : p.startsWith('`') && p.length > 2 ? <code key={i}>{p.slice(1, -1)}</code> : p));
 export const plano = (t) => String(t || '').replace(/\*\*|`/g, '');
 export const sin = (s) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

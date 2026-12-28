@@ -8,3 +8,8 @@
 .gu mark{background:var(--a);color:#0b0b0c}
 .gu .nv-cara{display:block;object-fit:cover}
 .gu :is(.gu-bus,.gu-mv) .nv-cara{border-radius:0}
+/* la cuenta del Changelog comparte clase con la tarjeta del rango: aquí es una línea de texto, y el botón del día va sobre blanco */
+.gu#gum #gcve{position:static;width:auto;max-width:none;height:auto;aspect-ratio:auto;font-size:18px;margin:0 0 16px}
+.gu#gum #gcve b{position:static;display:inline;transform:none;translate:none;font-size:44px;line-height:1;color:var(--a)}
+.gu#gum .gu-dy .gu-ot{display:block;margin:0;border:0}
+.gu#gum .gu-dy .gu-ot .lk{color:#0b0b0c}

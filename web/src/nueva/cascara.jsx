@@ -62,7 +62,7 @@ export const MENU = [
 // qué palabra del menú queda marcada en cada página
 const DE_MENU = { '': 'Lobby', eventos: 'Eventos', llave: 'Eventos', ligas: 'Eventos', competencias: 'Eventos', pro: 'Eventos', ranking: 'Ranking', global: 'Comunidad', competencia: 'Comunidad',
   videos: 'Videos', plazas: 'Plazas', publicaciones: 'Comunidad', comunidad: 'Comunidad', rival: 'Comunidad', crews: 'Comunidad', crew: 'Comunidad', socios: 'Comunidad', sv: 'Comunidad',
-  tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', soporte: 'Comunidad', colabora: 'Comunidad', postula: 'Comunidad', postulaciones: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
+  tarjetas: 'Comunidad', salon: 'Comunidad', invitar: 'Comunidad', guia: 'Comunidad', cambios: 'Comunidad', soporte: 'Comunidad', colabora: 'Comunidad', postula: 'Comunidad', postulaciones: 'Comunidad', tienda: 'Tienda', pase: 'Tienda', inventario: 'Tienda' };
 
 const Lupa = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>;
 const Campana = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M5 17h14l-1.8-2.6V10a5.2 5.2 0 0 0-10.4 0v4.4zM10 20.5h4" /></svg>;

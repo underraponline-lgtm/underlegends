@@ -6,7 +6,7 @@ import { contar } from '../contar.js';
 import { LLEGO_DE, anotarLlegada, anotarPaso, codigoPestana, contarClic, esDuenoAca } from '../toques.js';
 import { tocado } from '../visto.js';
 
-const SECC = new Set(['inicio', 'eventos', 'ranking', 'perfil', 'servidor', 'crew', 'pais', 'llave', 'cuenta', 'ajustes', 'inventario', 'guia', 'reels', 'competencias',
+const SECC = new Set(['inicio', 'eventos', 'ranking', 'perfil', 'servidor', 'crew', 'pais', 'llave', 'cuenta', 'ajustes', 'inventario', 'guia', 'cambios', 'reels', 'competencias',
   'publicaciones', 'ligas', 'salon', 'pase', 'tienda', 'invitar', 'socios', 'socio', 'crews', 'plazas', 'pro', 'bienvenida',
   // las que la de hoy no tiene
   'comunidad', 'rival', 'tag', 'soporte', 'colabora', 'postula']);
