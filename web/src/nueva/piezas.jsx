@@ -23,6 +23,7 @@ export const ESCENAS = {
   'rasgado2-am': 'web/rasgado2-am.webp',
   muro: 'web/muro.webp',
   escena: 'web/escena.webp',
+  'ia-callejon': 'web/ia-callejon.webp',
   premium: 'web/k-insignia-premium.webp',
   drop: 'web/k-drop.webp',
 };

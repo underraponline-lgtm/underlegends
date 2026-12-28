@@ -1,5 +1,6 @@
 // Lo que comparten las partes del perfil de un rapero (`perfiles_rapero.jsx` y `perfiles_abajo.jsx`): textos, fechas,
 // la cara por nombre, la tarjeta en su caja y la copa de la vitrina. Las clases son las de la maqueta con `pf-` delante.
+import { useEffect, useRef } from 'react';
 import { MESES, capital, diaISO, limpio } from '../../liga.js';
 import { sinB } from '../../perfil_datos.js';
 import { Cara, Tarjeta } from '../piezas.jsx';
@@ -41,6 +42,25 @@ export function rangoDe(liga, f) {
 export function CaraN({ liga, n, k, className }) {
   const q = k ? null : n ? liga.quien(n) : null;
   return <Cara k={k || (q ? q.k : '')} n={sinB(n)} t={null} className={className} />;
+}
+
+/** El nombre grande en su renglón: con letras anchas (M, C) o muchas, se achica hasta que entra; también al girar el celular */
+export function useCabe(n) {
+  const h = useRef(null);
+  useEffect(() => {
+    const medir = () => {
+      const e = h.current;
+      if (!e) return;
+      e.style.fontSize = '';
+      const f = e.clientWidth / Math.max(1, e.scrollWidth);
+      if (f < 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * f * 0.995) + 'px';
+    };
+    medir();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    window.addEventListener('resize', medir);
+    return () => window.removeEventListener('resize', medir);
+  }, [n]);
+  return h;
 }
 
 /** Una tarjeta en la caja de la maqueta (`.zt`). Sin esa tarjeta, nada */

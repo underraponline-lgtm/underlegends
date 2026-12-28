@@ -1190,3 +1190,46 @@ button.pf-zga{width:100%;height:100%}
 .pf-zy2 .pf-zt img{height:100%;width:100%;rotate:none;filter:none}
 .pf-zhi span .pf-zcwi,.pf-zhi span .pf-zt span{border:0;padding:0;margin:0;background:none}
 .pf-zrv button>.nv-cara{border-radius:0}
+/* ===== quien lleva una sola noche (perfiles_poco.jsx), de la maqueta (`#zpo`) ===== */
+.pf-zno.pf-lar{display:block;white-space:nowrap;font-size:min(var(--no),calc(100cqw/(var(--l)*.545)));line-height:.88}
+.pf-zno.pf-lar span{display:block}
+.pf-zt6{margin:18px 0 0}
+.pf-poco .pf-zva{margin-inline:auto;width:min(270px,70vw)}
+.pf-poco .pf-zhg{padding-bottom:34px}
+.pf-poco .pf-zfa .pf-p1{transform:translateX(24%) rotate(7deg) scale(.86)}
+.pf-poco .pf-zti{margin:6px 0}
+.pf-znl9.nv-escudo,.pf-znl9{position:absolute;left:36px;top:56px;width:140px;height:140px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:none}
+.pf-zrk.pf-zs9>.pf-an{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.pf-zrk.pf-zs9 .pf-zno2{min-height:310px}
+.pf-zas.pf-ne .pf-zba0{background:#33333a}
+.pf-zas.pf-ne .pf-zfa0 li,.pf-zc9 .pf-zfa0 li{padding-bottom:14px}
+.pf-zas.pf-ne h3{margin-bottom:12px}
+.pf-zlh{margin-bottom:14px}
+.pf-zvq9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:30px}
+.pf-zvq9 a{text-decoration:none;color:inherit}
+.pf-zvq9 span{display:block;aspect-ratio:16/9;overflow:hidden;background:#0b0b0d;margin-bottom:8px}
+.pf-zvq9 img{width:100%;height:100%;object-fit:cover;transition:scale .25s var(--sale)}
+.pf-zvq9 b{display:block;font-weight:900;font-size:18px;line-height:1.2}
+.pf-zvq9 small{font-size:16px;line-height:1.25;color:#44444a;display:block}
+.pf-zvq8{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin:14px 0 0}.pf-zvq8 small{color:inherit}
+.pf-zas.pf-zc9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;align-items:start;padding:0;min-height:0}
+.pf-zi9 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;border-top:2px solid #cfcfcb;padding:9px 0}
+.pf-zi9 li:first-child{border:0;padding-top:0}
+.pf-zi9 i{font-style:normal;font-size:32px;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.pf-zi9 b{display:block}
+@media(hover:hover){.pf-zvq9 a:hover img{scale:1.04}.pf-zvq9 a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}}
+@media(max-width:1080px){.pf-zrk.pf-zs9>.pf-an{grid-template-columns:minmax(0,1fr)}.pf-zvq9{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.pf-zvq9{gap:14px}.pf-zas.pf-zc9{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.pf-poco .pf-zfb strong{font-size:25px}}
+@media(min-width:1081px){
+.pf-poco .pf-zrk:not(.pf-zs9) .pf-zno2{grid-template-columns:minmax(0,282px) minmax(0,1fr)}
+.pf-poco .pf-zrk:not(.pf-zs9) .pf-zno2 .pf-zn2 .pf-zt{height:356px;top:calc(50% - 178px);left:20px}
+.pf-poco .pf-zrk:not(.pf-zs9) .pf-zno2 .pf-zn3{padding-top:34px}
+.pf-poco .pf-zrk:not(.pf-zs9) .pf-zno2 h3{font-size:34px;margin-bottom:12px}
+.pf-poco .pf-zrk:not(.pf-zs9) .pf-zno2 ul{margin:24px 0 22px}
+.pf-poco .pf-zrk:not(.pf-zs9) .pf-zno2 li :is(img,i){width:76px;height:76px}
+.pf-poco .pf-zrk:not(.pf-zs9) .pf-zn4 b{font-size:48px}
+}
+.pf-zsil{display:block;border-color:#fff}
+.pf-ztu .pf-bt{white-space:nowrap;width:auto;justify-self:start}
+.pf-ztu .pf-bt.pf-n{font-size:25px;min-height:54px;padding:0 24px}

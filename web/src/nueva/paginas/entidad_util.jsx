@@ -3,6 +3,7 @@
 // `pf-` (las del perfil de un rapero, una crew y un país) se pisarían.
 import { useEffect, useRef, useState } from 'react';
 import { Bandera, Cara } from '../piezas.jsx';
+import { useCabe } from './perfiles_util.jsx';
 import { enlace } from '../../piezas.jsx';
 
 const SVG = {
@@ -27,17 +28,7 @@ export function Nomb({ n }) {
     const z = Math.ceil(n.length / Math.ceil(n.length / 12));
     L = n.match(new RegExp('.{1,' + z + '}', 'g')) || [n];
   }
-  // las letras anchas (M, C) pueden pasarse: se achica hasta que entra, también al girar el celular
-  const h = useRef(null);
-  useEffect(() => {
-    const e = h.current;
-    if (!e) return undefined;
-    const medir = () => { e.style.fontSize = ''; const f = e.clientWidth / Math.max(1, e.scrollWidth); if (f < 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * f * 0.995) + 'px'; };
-    medir();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
-    window.addEventListener('resize', medir);
-    return () => window.removeEventListener('resize', medir);
-  }, [n]);
+  const h = useCabe(n);
   return <h1 ref={h} className="gr px-no" style={{ '--l': Math.max(...L.map((x) => x.length), 5), '--r': L.length }} aria-label={n}>{L.map((x, i) => <span key={i} aria-hidden="true">{x}</span>)}</h1>;
 }
 /** Una fila que se arrastra; en la computadora, con flechas a los costados */
