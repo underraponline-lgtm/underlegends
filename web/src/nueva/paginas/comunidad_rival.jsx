@@ -4,7 +4,7 @@
 // «Gente de tu nivel» sale del ELO de la semana (`liga.d.div`), del historial (`/api/perfiles`: lo último de cada uno y
 // lo que pasó entre ustedes) y el reto es una batalla libre (`libres.js`: `libre-crear`, a las 6 o a las 9 PM del este).
 // La cuenta de los 45 minutos corre desde que tocaste «Buscar» en este navegador (el servidor no dice desde cuándo).
-// ⚠️ No se dibuja: «Dupla» ni «Buscan dupla» (el servidor sólo conoce `voz` y `escrita`).
+// 🤝 «Dupla» y «Buscan dupla» no son la fila: van por su lado (comunidad_dupla.jsx).
 import { useEffect, useMemo, useState } from 'react';
 import { hora, limpio, num, quienMira, siglaDe, utc } from '../../liga.js';
 import { ERR_LIBRE, libreAccion, useLibres } from '../../libres.js';
@@ -12,6 +12,7 @@ import { HOJA } from '../../busco.jsx';
 import { Bandera, Boton, Cara, Vacio } from '../piezas.jsx';
 import { useAhora } from '../../ahora_mismo.jsx';
 import { armarCal, diaCorto, escena, tituloDe, usePerfilesLiga } from './eventos_util.jsx';
+import { BuscanDupla, useDupla } from './comunidad_dupla.jsx';
 import { Img, ImgTarjeta, Preguntas, W, cls, entrar, tieneTarjeta } from './comunidad_util.jsx';
 
 const NO = {
@@ -21,6 +22,7 @@ const NO = {
 const MODO = {
   escrita: ['Escrita', 'Dos rondas de cuatro barras, por turnos. Vota la gente y quien gana se lleva un Dragón Drop, un premio sorpresa.'],
   voz: ['Con voz', 'Se abre un hilo para los dos y les dice a qué sala entrar. Es amistosa y nadie la puntúa.'],
+  dupla: ['Dupla', 'Te ve la gente que también busca. Si uno acepta, se anotan juntos a los eventos por parejas.'],
 };
 // las salas que suenan todo el día (los mismos nombres que el Lobby)
 const SALA = { boombap: 'Boombap', tempo: 'Doble tempo', drill: 'Drill', mix: 'Mix' };
@@ -160,8 +162,12 @@ async function pedir(ruta, cuerpo) {
   } catch (e) { return null; }
 }
 
+/** Las dos frases ocupan el mismo sitio: cambiar de opción no mueve nada */
+const Dos = ({ a, b, d }) => <><span aria-hidden={d || undefined}>{a}</span><span aria-hidden={!d || undefined}>{b}</span></>;
+
 export default function Rival({ liga, ir }) {
   const { dc } = quienMira();
+  const U = useDupla(dc), P = usePerfilesLiga();
   const [R, setR] = useState(null);
   const [fallo, setFallo] = useState(false);
   const [modo, setModo] = useState('escrita');
@@ -183,9 +189,12 @@ export default function Rival({ liga, ir }) {
       : <section className="cm-b" role="status"><div className="an"><p className="cm-mu">Cargando</p></div></section>;
   }
   if (!R.on) return <section className="cm-b"><div className="an"><Vacio titulo="Buscar rival todavía no abre" texto="Mientras tanto, mira dónde se compite hoy." boton={{ texto: 'Ver eventos', onClick: () => ir('eventos') }} /></div></section>;
-  const modos = (R.escritaOn ? ['escrita'] : []).concat(['voz']);
+  const modos = (R.escritaOn ? ['escrita'] : []).concat(['voz', 'dupla']);
   const m = modos.includes(modo) ? modo : 'voz';
   const rival = !R.yo && R.ult && R.ult.hilo ? R.ult : null;
+  // en «Dupla» manda lo suyo: ya tienes una, estás en la lista o todavía no
+  const d2 = m === 'dupla' && !R.yo && !rival, con = U.D.con, nCon = con ? limpio(liga.nombreDe(con)) : '';
+  const buscarDupla = async () => { if (!dc) { entrar(); return; } if (!dc.clave) { setNota('Primero verifícate: así sale tu nombre.'); return; } setYendo(true); setNota(''); await U.busca(!U.enLista); setYendo(false); };
   const entrarFila = async () => {
     if (yendo) return;
     if (!R.entro) { entrar(); return; }
@@ -215,8 +224,8 @@ export default function Rival({ liga, ir }) {
         <Img className="cm-fo" src={web(liga, rival ? 'ia-plaza' : 'ia-metro')} />
         <div className="an cm-bg">
           <div className="cm-bi">
-            <h1 className="gr cm-st"><span>{rival ? 'Te tocó ' + limpio(rival.rival || 'alguien') : R.yo ? 'Buscando a tu rival' : 'Encuentra con quién rapear'}</span></h1>
-            <p className="cm-bp">{rival ? 'Es de tu mismo nivel. Van uno a uno entre ustedes.' : R.yo ? 'Te suena la campana cuando aparezca. Puedes cerrar la página.'
+            <h1 className="gr cm-st"><Dos d={d2} a={rival ? 'Te tocó ' + limpio(rival.rival || 'alguien') : R.yo ? 'Buscando a tu rival' : 'Encuentra con quién rapear'} b={con ? nCon + ' va contigo' : U.enLista ? 'Buscando a tu dupla' : 'Encuentra a tu dupla'} /></h1>
+            <p className="cm-bp">{d2 ? (con ? 'Ya pueden anotarse juntos.' : U.enLista ? 'Te suena la campana cuando alguien te lo pida. Puedes cerrar la página.' : 'Alguien que vaya contigo al próximo dos contra dos. Es gratis.') : rival ? 'Es de tu mismo nivel. Van uno a uno entre ustedes.' : R.yo ? 'Te suena la campana cuando aparezca. Puedes cerrar la página.'
               : 'Te juntamos con alguien de tu nivel. Es amistosa: no mueve tus puntos ni tu nivel.'}</p>
             <div className="cm-bz">
               {rival ? (
@@ -237,21 +246,29 @@ export default function Rival({ liga, ir }) {
                     </div>
                   ) : null}
                   <div className="cm-st">{modos.map((k) => <p key={k} className="cm-bd" aria-hidden={k === m ? undefined : true}>{MODO[k][1]}</p>)}</div>
-                  <Boton cargando={yendo} onClick={entrarFila}>{R.entro ? 'Buscar rival' : 'Entrar para buscar'}</Boton>
+                  {d2 ? (con ? (
+                    <><div className="cm-bs"><b className="gr">Ya son dupla</b><span>Anótense con los dos nombres en el próximo evento por parejas.</span></div>
+                      <p className="cm-dub"><Boton onClick={() => ir('eventos')}>Ver eventos</Boton><button type="button" className="lk" onClick={() => U.hace('suelta')}>Soltar la dupla</button></p></>
+                  ) : U.enLista ? (
+                    <><div className="cm-bs"><b className="gr">Ya te ven</b><span>Sales en la lista de abajo. Si alguien te gusta, pídeselo tú.</span></div>
+                      <Boton tono="v" chico cargando={yendo} onClick={buscarDupla}>Salir de la lista</Boton></>
+                  ) : <Boton cargando={yendo} onClick={buscarDupla}>{dc ? 'Buscar dupla' : 'Entrar para buscar'}</Boton>)
+                    : <Boton cargando={yendo} onClick={entrarFila}>{R.entro ? 'Buscar rival' : 'Entrar para buscar'}</Boton>}
                 </>
               )}
             </div>
-            <p className="cm-mu cm-bn" role="status">{nota || (rival ? 'También la tienes en tu campana.' : R.yo ? (cuantos > 1 ? 'Hay ' + cuantos + ' en la fila.' : 'Eres el único en la fila por ahora.')
+            <p className="cm-mu cm-bn" role="status">{nota || (d2 ? (U.m || (con ? 'También la tienes en tu campana.' : U.L.length ? (U.L.length === 1 ? 'Hay una persona buscando dupla.' : 'Hay ' + U.L.length + ' buscando dupla.') + ' Están aquí abajo.' : 'Todavía no busca nadie. Si te anotas, sales en la lista.')) : rival ? 'También la tienes en tu campana.' : R.yo ? (cuantos > 1 ? 'Hay ' + cuantos + ' en la fila.' : 'Eres el único en la fila por ahora.')
               : cuantos ? (cuantos === 1 ? 'Hay una persona buscando ahora.' : 'Hay ' + cuantos + ' personas buscando ahora.') : 'Ahora mismo no hay nadie en la fila. Si entras, avisamos nosotros.')}</p>
           </div>
-          <div className="cm-bv">
+          <div className={cls('cm-bv', d2 && 'du')}>
             {yoK && tieneTarjeta(liga, yoK) ? <ImgTarjeta liga={liga} k={yoK} alt="Tu tarjeta" /> : <span className="cm-si cm-s2 gr">Tú</span>}
-            <b className="gr" aria-hidden="true">VS</b>
-            {rival ? <span className="cm-si cm-s3"><Cara className="cm-q" n={limpio(rival.rival || '')} t={0} /><b className="gr">{limpio(rival.rival || 'Tu rival')}</b></span>
-              : <span className={cls('cm-si gr', R.yo && 'va')} role="img" aria-label="Todavía no se sabe">?</span>}
+            <b className="gr" aria-hidden="true">{d2 ? '+' : 'VS'}</b>
+            {d2 && con ? <span className="cm-si cm-s3"><Cara className="cm-q" k={con} n={nCon} t={0} /><b className="gr">{nCon}</b></span> : rival ? <span className="cm-si cm-s3"><Cara className="cm-q" n={limpio(rival.rival || '')} t={0} /><b className="gr">{limpio(rival.rival || 'Tu rival')}</b></span>
+              : <span className={cls('cm-si gr', (R.yo || (d2 && U.enLista)) && 'va')} role="img" aria-label="Todavía no se sabe">?</span>}
           </div>
         </div>
       </section>
+      <BuscanDupla liga={liga} dc={dc} U={U} P={P} ir={ir} />
       <section className="cm-a" aria-labelledby="cmr2"><div className="an">
         <h2 className="gr" id="cmr2">Qué pasa cuando te anotas</h2>
         <ol className="cm-ps">{PASOS.map((p) => <li key={p[0]}><b className="gr">{p[0]}</b><strong>{p[1]}</strong><span>{p[2]}</span></li>)}</ol>

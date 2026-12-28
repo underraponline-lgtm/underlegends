@@ -876,3 +876,18 @@
 .cm-tg button[disabled]{opacity:.6}
 .cm-vr .cm-ch{display:flex;flex-wrap:wrap;gap:8px}
 .cm-vr .cm-mu{font-size:16px}
+/* 🤝 «Buscan dupla», regla por regla de la maqueta */
+.cm-bv.du>b.gr{background:var(--v)}
+.cm-du{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.cm-du li{background:#0b0b0d;color:#fff;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px;align-items:start;min-width:0}
+.cm-du .cm-q,.cm-du .cm-q.nv-cara{width:112px;height:112px;object-fit:cover;font-size:52px;border-radius:0}
+.cm-du h3{font-size:31px;line-height:.92;margin:14px 12px 7px 0;overflow-wrap:anywhere}
+.cm-du h3 button{font:inherit;color:inherit;text-transform:inherit;text-align:left}
+.cm-du h3+p{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;margin-right:10px}
+.cm-du h3+p .nv-bandera{width:26px;height:auto}
+.cm-du div+p{grid-column:1/-1;font-size:17px;line-height:1.36;padding:14px 16px 0;min-height:4.9em}
+.cm-du>li>.bt,.cm-du .cm-dub{grid-column:1/-1;justify-self:start;margin:4px 16px 18px}
+.cm-dub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+@media(max-width:1100px){.cm-du{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.cm-du{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(18px,3vw,40px));padding:0 clamp(18px,3vw,40px);scroll-padding-inline:18px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cm-du::-webkit-scrollbar{display:none}.cm-du li{flex:0 0 82%;scroll-snap-align:start}}
