@@ -371,7 +371,7 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .nv-lin-g ul{display:grid;gap:2px;padding:4px 0 14px 4px}
 .nv-lin-g li button{min-height:48px;font-weight:800;font-size:20px}
 .nv-lin-pre{color:var(--m)}
-.leg a{min-height:48px;display:inline-flex;align-items:center;font-weight:800}
+.leg a{min-height:48px;display:inline-flex;align-items:center}
 .aba .nv-cara,.aba .nv-yo-ul{width:26px!important;height:26px!important;padding:0}
 .aba{padding-bottom:var(--sb)}
 #h-yo .nv-tj{padding-inline:0}

@@ -289,8 +289,11 @@ function Buscar({ liga, ir, cerrar }) {
 }
 
 // ── el pie ──
+// el orden de la maqueta
+const ORDEN_REDES = ['instagram', 'tiktok', 'youtube', 'facebook', 'threads', 'x', 'twitch', 'kick'];
 function Pie({ liga, ir, onRedes }) {
-  const redes = ((liga.d && liga.d.redes) || []).filter((r) => r && RED_SVG[r[0]] && /^https:\/\//.test(String(r[1] || '')));
+  const redes = ((liga.d && liga.d.redes) || []).filter((r) => r && RED_SVG[r[0]] && /^https:\/\//.test(String(r[1] || '')))
+    .slice().sort((a, b) => ORDEN_REDES.indexOf(a[0]) - ORDEN_REDES.indexOf(b[0]));
   const fase = (liga.d && liga.d.fase) || null;
   let temporada = '';
   if (fase && fase.termina && !liga.pre) {
@@ -309,9 +312,11 @@ function Pie({ liga, ir, onRedes }) {
       <div className="leg">
         {onRedes ? <button type="button" className="nv-leg-rp" onClick={onRedes}>Síguenos y gana</button> : null}
         <button type="button" onClick={() => ir('guia')}>Guía</button>
+        <button type="button" onClick={() => ir('soporte')}>Soporte</button>
         <a href="/privacidad.html">Privacidad</a>
         <a href="/terminos.html">Términos</a>
-        <button type="button" onClick={() => ir('socios/sumar')}>Colabora</button>
+        <button type="button" onClick={() => ir('postula')}>Postulaciones</button>
+        <button type="button" onClick={() => ir('colabora')}>Colabora</button>
         <button type="button" onClick={() => ir('cambios')}>Changelog</button>
         {temporada ? <p className="tmp">{temporada}</p> : null}
       </div>

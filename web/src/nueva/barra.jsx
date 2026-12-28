@@ -103,7 +103,9 @@ function ahora(liga) {
     const v = liga.vivo();
     if (v.length) return { t: 'En vivo', vivo: true, sv: v[0].sv, di: 'En vivo ahora: ' + v[0].nombre };
     const ya = Date.now();
-    const e = liga.proximos().filter((x) => !x.sin_hora && !liga.esCancelado(x) && !liga.enPausa(x))
+    // el calendario también: un evento recién anunciado puede estar ahí y todavía no en los próximos
+    const cal = (liga.d.calendario || []).filter((c) => c && c.t && !c.ll && !c.jugado).map((c) => ({ nombre: c.n, sv: c.sv, cuando: c.t, link: c.link, sin_hora: c.sin_hora }));
+    const e = liga.proximos().concat(cal).filter((x) => !x.sin_hora && !liga.esCancelado(x) && !liga.enPausa(x))
       .map((x) => ({ x, c: liga.cuandoDe(x), t: utc(liga.cuandoDe(x)).getTime() }))
       .filter((o) => o.t > ya).sort((m, n) => m.t - n.t)[0];
     if (!e) return null;
