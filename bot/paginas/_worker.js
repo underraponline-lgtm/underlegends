@@ -892,11 +892,20 @@ const PAGINAS = {
   invitar: ['Invita y gana', 'Tu link de invitación: quien entra con él recibe 500 Puntos de Tienda.'],
   inventario: ['Inventario', 'Tus marcos, TAGs, fondos y estilos: arma tu carta.'],
   // 🎬 (24/11/2026) los shorts de las batallas: sin imagen propia todavía, va og.png
+  // 🆕 las que no tenían la suya (28/12/2026)
+  comunidad: ['Comunidad', 'Lo que pasa en todos los servidores, y alguien para rapear ahora mismo.'],
+  rival: ['¿Alguien para rapear?', 'Encuentra a alguien para rapear ahora. Nadie gana ni pierde puntos.'],
+  avisos: ['Avisos', 'Elige de qué servidores quieres enterarte y te suena cuando sale un evento.'],
+  soporte: ['Soporte', 'Cuéntanos qué pasó y te contestamos.'],
+  colabora: ['Colabora', 'Para marcas y comunidades que quieran hacer algo con nosotros.'],
+  postula: ['Únete al equipo', 'Organiza, conduce, sé jurado o DJ en las comunidades de freestyle online.'],
+  tag: ['Tu tag', 'Tu nombre con tu propia letra.'],
+  votar: ['Votar', 'Las votaciones abiertas de la Liga.'],
   reels: ['Videos', 'Los mejores momentos de las batallas de freestyle, con quién es quién.'],
 };
-const SIN_PNG = new Set(['competencias', 'invitar', 'inventario', 'reels']);
+const SIN_PNG = new Set(['competencias', 'invitar', 'inventario', 'reels', 'comunidad', 'rival', 'avisos', 'soporte', 'colabora', 'postula', 'tag', 'votar']);
 // los nombres viejos de algunas páginas, que siguen abriendo lo mismo: la misma vista previa
-const ALIAS = { avisos: 'eventos', mundo: 'socios', duelos: 'ranking', videos: 'reels' };
+const ALIAS = { mundo: 'socios', duelos: 'ranking', videos: 'reels', postulaciones: 'postula' };
 // `/cuenta` y `/cambios` son de toda la marca y viven en la raíz (`EN_RAIZ` de web/montar.py); el resto, en /freestyle-rap
 const RUTA_PAGINA = new RegExp('^/(?:freestyle-rap/)?(' + Object.keys(PAGINAS).concat(Object.keys(ALIAS), ['llave', 'pais']).join('|') + ')(?:/|$)');
 const R2_CREWS = /^https:\/\/pub-[a-z0-9]+\.r2\.dev\/crews\/[\w.-]+$/;
@@ -1375,7 +1384,8 @@ export default {
 
     // 🔔 EL AVISO AL TOQUE DE LAS PLAZAS (05/12/2026, bot/plazas.js): prenderlo (con tu punto, sólo con el Pase), apagarlo o
     // ver si lo tienes. Con la sesión, así que NUNCA por el borde
-    if (url.pathname === '/api/plazas/aviso' || url.pathname === '/api/plazas/enviar' || url.pathname === '/api/plazas/mis-envios') {
+    if (url.pathname === '/api/plazas/aviso' || url.pathname === '/api/plazas/enviar' || url.pathname === '/api/plazas/mis-envios'
+      || url.pathname === '/api/plazas/voy') {
       if (req.method !== 'POST') return new Response('no', { status: 405 });
       const cab = { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' };
       // sin sesión también va: el Worker contesta «sin_sesion» (como todas las de la cuenta)
