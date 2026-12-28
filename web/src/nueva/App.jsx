@@ -6,6 +6,7 @@ import { Component, Suspense, useEffect, useMemo, useState } from 'react';
 import { Liga, aQuienSigo, quienMira } from '../liga.js';
 import { useAccesible } from '../accesible.js';
 import { useCalma } from '../anima.js';
+import { clasesAjx, estiloAjx, useAjx } from './ajustes_nueva.js';
 import { pedirLigas } from '../ligas_datos.js';
 import { pedirCalendario, juntarCalendario } from '../calendario_datos.js';
 import { pedirRacha } from '../racha.js';
@@ -105,7 +106,7 @@ export default function App() {
   const [perfV, setPerfV] = useState(0);
   const [, setUiN] = useState(0);
   const calma = useCalma();
-  const axCls = useAccesible();
+  const axCls = useAccesible(), X = useAjx();
 
   useEffect(() => {
     const datos = () => { setD(W.D || null); setAhora(new Date()); setYo(quienMira()); };
@@ -264,12 +265,12 @@ export default function App() {
   }, [!Pagina, !!D]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ♿ lo de Tu cuenta → La app: letra grande, alto contraste, modo daltónico y «menos animaciones». Las mismas clases que hoy
-  const ax = (calma ? ' calma' : '') + axCls;
+  const ax = (calma ? ' calma' : '') + axCls + clasesAjx(X);
   if (!liga) return null;
   const reinicio = ((D && D.sello) || '') + '|' + lugar + '|' + perfV;
   return (
     <LigaCtx.Provider value={liga}>
-      <div className={'nv' + ax} style={escenasCss(liga)} data-pagina={ruta.nombre || undefined}>
+      <div className={'nv' + ax} style={Object.assign({}, X.datos ? null : escenasCss(liga), estiloAjx(X, (liga.d && liga.d.r2) || ''))} data-pagina={ruta.nombre || undefined}>
         <Aislada n="probando" reinicio={reinicio}><Probando dc={yo.dc} ruta={ruta} seccion={seccion} /></Aislada>
         {/* la Entrada no lleva la barra de aviso: taparía la suya */}
         {ruta.pagina === 'entrada' ? null : <Aislada n="avisoweb" reinicio={reinicio}><AvisoWeb dc={yo.dc} /></Aislada>}

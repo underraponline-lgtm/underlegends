@@ -9,6 +9,7 @@
 // `useReproductor()` de web/src/reels.jsx, copiado, porque allá no está exportado.
 import { anotarMira } from '../../mira.js';
 import { useEffect, useRef, useState } from 'react';
+import { ajx } from '../ajustes_nueva.js';
 import { ponBarraEn } from '../barra.jsx';
 import { Cara, Escudo, Hoja, useLiga } from '../piezas.jsx';
 import { limpio, quienMira, siglaDe } from '../../liga.js';
@@ -144,7 +145,7 @@ function useYT({ alTerminar }) {
     if (w) w.postMessage(JSON.stringify({ event: 'listening', id: 'vd', channel: 'widget' }), ORIGEN_YT);
   };
   const src = vid ? ORIGEN_YT + '/embed/' + encodeURIComponent(vid) + '?enablejsapi=1&autoplay=1&playsinline=1&rel=0&modestbranding=1'
-    + (nacioMudo ? '&mute=1' : '') + '&origin=' + encodeURIComponent(location.origin) : '';
+    + (nacioMudo ? '&mute=1' : '') + (ajx().cc ? '&cc_load_policy=1&cc_lang_pref=es' : '') + '&origin=' + encodeURIComponent(location.origin) : '';
   return {
     mudo,
     marco: vid ? <iframe ref={marco} className="vd-yt" src={src} title="Reproductor de YouTube" onLoad={alCargar}

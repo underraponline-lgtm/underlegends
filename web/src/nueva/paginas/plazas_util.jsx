@@ -266,11 +266,11 @@ export async function compartir(M, p, e) {
   try { await navigator.clipboard.writeText(text + ': ' + url); return 'Enlace copiado'; } catch (err) { return 'No se pudo copiar el enlace'; }
 }
 
-/** La ubicación guardada en este aparato (la exacta, o la ciudad que escribiste). Vale siete días */
+/** La ubicación guardada en este aparato (la exacta, o la ciudad que escribiste). La exacta vale siete días; la escrita, hasta que la cambies */
 export function gpsGuardado() {
   try {
     const g = JSON.parse(localStorage.getItem(GPS_KEY) || 'null');
-    return g && Date.now() - g.t < 7 * 864e5 && Number.isFinite(g.lat) && Number.isFinite(g.lng) ? { lat: g.lat, lng: g.lng, mano: !!g.mano, nom: g.nom || '' } : null;
+    return g && (g.mano || Date.now() - g.t < 7 * 864e5) && Number.isFinite(g.lat) && Number.isFinite(g.lng) ? { lat: g.lat, lng: g.lng, mano: !!g.mano, nom: g.nom || '' } : null;
   } catch (e) { return null; }
 }
 export function guardarGps(g) {

@@ -26,7 +26,9 @@ export function useCuentaEst() {
     W.addEventListener('lg:cuenta', f);
     return () => { W.removeEventListener('lg:cuentaest', f); W.removeEventListener('lg:cuenta', f); };
   }, []);
-  return { MIFOTO: W.MIFOTO || null, MIFOTO_EST: W.MIFOTO_EST || {}, MISV: W.MISV || null, ENTRAR_ERR: W.ENTRAR_ERR || '' };
+  return { FOTO: W.FOTO || null, REDES: W.REDES_MIAS || null, token: !!W.DC_TOKEN, MISV: W.MISV || null,
+    MISV_EST: W.MISV_EST || {}, ME_SIGUEN: W.ME_SIGUEN || null, MIFOTO: W.MIFOTO || null, MIFOTO_EST: W.MIFOTO_EST || {},
+    MIBATS: W.MIBATS || null, MIBATS_EST: W.MIBATS_EST || {}, ENTRAR_ERR: W.ENTRAR_ERR || '' };
 }
 
 /** Tus Puntos de Tienda (`window.BILL`, que pide la cañería), o `null` si todavía no se saben */

@@ -225,13 +225,13 @@ function Escribir({ it, de }) {
   );
 }
 
-export function Publicaciones({ liga, ir }) {
+export function Publicaciones({ liga, ir, sinVid, sinGente }) {
   const [f, setF] = useState('');
   const com = useComentarios().por;
   const A = useAplausos();
   const cat = useCatalogo(liga);
   const muro = useMemo(() => {
-    if (!liga.muroListo) return { cam: null, gente: [], flyers: [] };
+    if (!liga.muroListo || sinGente) return { cam: null, gente: [], flyers: [] };
     const con = (k, c) => !!(k && liga.T[k] && (liga.T[k].c || []).includes(c));
     let cam = null, camHabla = false;
     const gente = [], flyers = [];
@@ -260,11 +260,11 @@ export function Publicaciones({ liga, ir }) {
       gente.push({ it, k: ks[0], carta, nom, que });
     }
     return { cam, gente, flyers };
-  }, [liga, com]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [liga, com, sinGente]); // eslint-disable-line react-hooks/exhaustive-deps
   const videos = useMemo(() => {
-    const L = cat.liga || [];
+    const L = sinVid ? [] : cat.liga || [];
     return { largos: L.filter((x) => !x.co).slice(0, 3), corto: L.find((x) => x.co) || null };
-  }, [cat.liga]);
+  }, [cat.liga, sinVid]);
   const llaves = useMemo(() => liga.llavesPorFecha().filter((ll) => liga.campeon(ll).length && !SIN_NOMBRE.test(liga.nombreLlave(ll))).slice(0, 3), [liga]);
   // 🎧 qué eventos se grabaron: la lista se pide al acercarse a «Así terminaron», no al cargar
   const [grab, setGrab] = useState(null);

@@ -4,6 +4,7 @@
 // ⚠️ Sin dato no hay pieza: cuántos rapean ahora, el evento de hoy, las noticias, las comunidades y las tarjetas salen de la
 // Liga y de `/api/ahora`. Lo que no llega no se dibuja. No lleva radio ni nada flotando.
 // ⚠️ Cuándo se abre sola no se decide aquí: esta página vive en su ruta (`#/entrada`).
+import { videosSolos } from '../ajustes_nueva.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './entrada.css?inline';
@@ -129,7 +130,7 @@ function Puertas({ liga, ir }) {
   // sólo el que se mira corre; los demás se pausan donde iban
   const cual = va.ve ? (chico ? va.cen : on) : -1;
   useEffect(() => {
-    if (quieto || !lista.current) return;
+    if (quieto || !lista.current || !videosSolos()) return;
     Array.from(lista.current.children).forEach((li, i) => {
       const v = li.querySelector('video');
       if (!v) return;

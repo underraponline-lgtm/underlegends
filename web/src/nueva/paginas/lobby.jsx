@@ -4,6 +4,7 @@
 // Tres situaciones, por quién mira: nuevo (sin cuenta), sin verificar (con cuenta, sin nombre guardado) y verificado.
 // ⚠️ Sin dato no hay pieza: cada bloque se apaga solo si no tiene con qué. Nada de aquí es de ejemplo.
 // ⚠️ Una sola ventana sola por día (`unaPorDia()`): lo demás espera a que lo toquen.
+import { useAjx } from '../ajustes_nueva.js';
 import { ver } from '../../visto.js';
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
@@ -593,10 +594,10 @@ function VotaDoble({ liga }) {
   );
 }
 
-function GanaHoy({ liga, ir, dc, R }) {
-  const a = <SeBusca key="a" liga={liga} ir={ir} />;
+function GanaHoy({ liga, ir, dc, R, sinBus }) {
+  const a = sinBus ? null : <SeBusca key="a" liga={liga} ir={ir} />;
   const b = <Misiones key="b" liga={liga} />;
-  const hayA = !liga.pre && (((liga.d && liga.d.mw) || {}).b || []).some((x) => x && x.e === 'suelto' && x.n);
+  const hayA = !sinBus && !liga.pre && (((liga.d && liga.d.mw) || {}).b || []).some((x) => x && x.e === 'suelto' && x.n);
   const hayB = !liga.pre && !!(liga.d && liga.d.mis && (liga.d.mis.lista || []).length);
   const hayVoto = !liga.pre && !!liga.encuesta('x2');
   const hayC = true;
@@ -742,6 +743,7 @@ export default function Lobby({ liga, ruta, ir }) {
   }, [dc && dc.clave]); // eslint-disable-line react-hooks/exhaustive-deps
   const mano = useLetraMano(liga);
   usarCssAnotar();
+  const X = useAjx();
   const ev = useMemo(() => eventoDeHoy(liga), [liga]);
   const cruce = useCruce(R, !!(ev.vivo && ev.mio));
   const estado = useAnotarse();
@@ -755,15 +757,16 @@ export default function Lobby({ liga, ruta, ir }) {
   }, [vuelta, ev]);
   const salas = useMemo(() => ((ahora && ahora.ll) || []).filter((x) => x && liga.svs[x.sv] && x.p > 0).sort((a, b) => b.p - a.p), [ahora, liga]);
   return (
-    <main className={'lb' + (dc ? (dc.clave ? ' lb-ver' : ' lb-sin') : ' lb-nue') + (mano ? ' lb-mano' : '')}>
+    <main className={'lb' + (dc ? (dc.clave ? ' lb-ver' : ' lb-sin') : ' lb-nue') + (mano ? ' lb-mano' : '') + (X.pri === 'ev' ? ' lb-pri' : '')}>
       <Comunidades liga={liga} ir={ir} />
+      {X.pri === 'ah' ? <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} dc={dc} /> : null}
       <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} cruce={cruce} C={C} />
       <UltimaHora liga={liga} ir={ir} />
       <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} C={C} />
-      <Plazas liga={liga} ir={ir} d={plazas} />
-      <GanaHoy liga={liga} ir={ir} dc={dc} R={R} />
-      <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} dc={dc} />
-      <Publicaciones liga={liga} ir={ir} />
+      {X.sinplz ? null : <Plazas liga={liga} ir={ir} d={plazas} />}
+      <GanaHoy liga={liga} ir={ir} dc={dc} R={R} sinBus={X.sinbus} />
+      {X.pri === 'ah' ? null : <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} dc={dc} />}
+      {X.sinpub && X.sinvid ? null : <Publicaciones liga={liga} ir={ir} sinVid={X.sinvid} sinGente={X.sinpub} />}
       <LosQueMandan liga={liga} ir={ir} />
       <Sola ir={ir} dc={dc} P={P} />
       <VentanaAnotar liga={liga} c={anotar} estado={estado} alCerrar={() => setAnotar(null)} ir={ir} />

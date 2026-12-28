@@ -511,3 +511,11 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .nv :is(.cm-nav a,.lg-nv a,.ps-nv nav>*){font-size:clamp(25px,2.5vw,32px);line-height:1;min-height:68px;padding:4px clamp(12px,1.8vw,24px) 0}
 .nv :is(.cm-nav a,.lg-nv a):not([aria-current]):hover,.nv .ps-nv nav>:not([aria-current=page]):hover{background:#1d1d24;color:#fff}
 }
+
+/* ── Ajustes → Accesibilidad, lo de este dispositivo (ajustes_nueva.js) ── */
+.nv.ax-ancha *{font-stretch:100%!important;letter-spacing:.02em;word-spacing:.12em}
+.nv.ax-ancha p{line-height:1.7}
+.nv.ax-sub a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.nv.ax-grande :is(button,a.bt,select,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-height:56px}
+.nv.ax-liso :is(h1,h2,h3,p){text-shadow:none!important}
+.nv.ax-liso :is(h1,h2,h3,p):not(:empty){background-color:#0b0b0d;color:#f6f6f6;box-decoration-break:clone;-webkit-box-decoration-break:clone}

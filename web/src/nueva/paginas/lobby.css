@@ -927,3 +927,5 @@
 .lb .tab .lb-ecr{width:46px;height:46px;border-radius:50%;object-fit:cover;display:block}
 .lb .tab span.lb-ecr{border-radius:0}
 .lb .tab span.lb-ecr svg{width:100%;height:100%;display:block}
+/* Ajustes, Tu Lobby, «Lo primero que ves»: en el celular, el evento de hoy va antes que tu tarjeta */
+@media(max-width:740px){.lb.lb-pri .med{order:2}}

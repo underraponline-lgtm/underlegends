@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Foto } from './piezas.jsx';
 import { quienMira } from '../liga.js';
+import { ajx, ponAjx, useAjx } from './ajustes_nueva.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const CN = { canciones: 'Temas', beats: 'Beats', rimas: 'Rimas' };
@@ -132,14 +133,16 @@ const chico = () => W.innerWidth <= 740;
 
 export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
   const [R, setR] = useState(null);
-  const [cn, setCn] = useState(() => Number(S('cn')) || 0);
-  const [on, setOn] = useState(() => S('on') !== '0');
+  const [cn, setCn] = useState(() => (S('cn') == null ? ajx().canal || 0 : Number(S('cn')) || 0));
+  const [on, setOn] = useState(() => S('on') !== '0' && !(ajx().callado && S('on') !== '1'));
   const [toco, setToco] = useState(false);
-  const [vo, setVo] = useState(() => Number(S('vol')) || 30);
+  const [vo, setVo] = useState(() => Number(S('vol')) || ajx().vol || 30);
   const [ab, setAb] = useState(false);
   const [aj, setAj] = useState(false);
   const [vi, setVi] = useState(() => L('vista') || '');
-  const [la, setLa] = useState(() => L('lado') || 'i');
+  // el lado se elige aquí o en Ajustes → Radio y sonidos: es uno solo
+  const la = useAjx().lado || 'i';
+  const setLa = (l) => ponAjx({ lado: l === 'd' ? 'd' : undefined });
   const [cy, setCy] = useState(() => (S('pie') ? Number(S('pie')) : null));
   const [ar, setAr] = useState(false);
   const [ya, setYa] = useState(false);
@@ -250,7 +253,7 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
   }, [ab]);
   if (!s) return null;
 
-  const mueve = (l, yc) => { const c = Math.max(0, W.innerHeight - yc - n.current.offsetHeight / 2); setLa(l); setCy(c); L('lado', l); S('pie', c); };
+  const mueve = (l, yc) => { const c = Math.max(0, W.innerHeight - yc - n.current.offsetHeight / 2); setLa(l); setCy(c); S('pie', c); };
   const agarra = (e) => {
     if (e.button || e.target.closest('input')) return;
     const id = e.pointerId, X = e.clientX, y0 = e.clientY, r = n.current.getBoundingClientRect(), c0 = r.top + r.height / 2, raton = e.pointerType === 'mouse';
@@ -326,8 +329,8 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
           <div className="u-vi" id="ulr-vi" role="group" aria-label="Cómo la ves">
             <button type="button" data-r="vi" aria-pressed={vista === 'n'} onClick={() => { setVi('n'); L('vista', 'n'); }}><i className="u-m1" />Con nombre</button>
             <button type="button" data-r="vi" aria-pressed={vista === 'c'} onClick={() => { setVi('c'); L('vista', 'c'); }}><i />Sólo círculo</button>
-            <button type="button" data-r="la" aria-pressed={la !== 'd'} onClick={() => { setLa('i'); L('lado', 'i'); }}>Izquierda</button>
-            <button type="button" data-r="la" aria-pressed={la === 'd'} onClick={() => { setLa('d'); L('lado', 'd'); }}>Derecha</button>
+            <button type="button" data-r="la" aria-pressed={la !== 'd'} onClick={() => { setLa('i'); }}>Izquierda</button>
+            <button type="button" data-r="la" aria-pressed={la === 'd'} onClick={() => { setLa('d'); }}>Derecha</button>
           </div>
         </div>
       </aside>

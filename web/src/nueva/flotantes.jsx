@@ -10,6 +10,7 @@ import { hora, limpio, num, quienMira, siglaDe, utc } from '../liga.js';
 import { useSorteo } from '../panel.jsx';
 import { pasePost } from '../pase.js';
 import { pedirRef } from '../referidos.js';
+import { useAjx } from './ajustes_nueva.js';
 import css from './flotantes.css?inline';
 import { Cara, Escudo, Foto } from './piezas.jsx';
 import { gpsGuardado, km } from './paginas/plazas_util.jsx';
@@ -210,10 +211,13 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes }) {
   const saleR = raton(() => { clearTimeout(t1.current); if (!fijo.current) t1.current = setTimeout(guarda, 340); });
   const cuantos = gru.length;
   const pasaRa = useCallback((x) => setRa((a) => (JSON.stringify(a) === JSON.stringify(x) ? a : x)), []);
+  const X = useAjx();
+  // «Esconder los círculos flotantes» (Ajustes → Accesibilidad): nada flota. La radio también se apaga sola desde «Radio»
+  if (X.sinflo) return null;
   const abajoIzq = ra && ra.izq ? ra.y + ra.h + 24 : 106;
   return (
     <div className={'nv-fl' + (lobby ? ' f-lob' : '')} ref={raiz}>
-      <Radio liga={liga} ir={ir} lobby={lobby} conBarra={lobby} alMover={pasaRa} />
+      {X.noradio ? null : <Radio liga={liga} ir={ir} lobby={lobby} conBarra={lobby} alMover={pasaRa} />}
       {der.length ? <aside className={'cir' + (!ce && !lobby ? ' fila' : '')} aria-label="Lo que tienes ahora">{der.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
       {izq.length ? <aside className="cir iz" aria-label="Lo que tienes ahora" style={{ bottom: abajoIzq }}>{izq.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
       <aside ref={flo} className={'flo' + (gr ? ' f-gr' : '')} aria-label="Tus premios y traer gente" onPointerEnter={entraR} onPointerLeave={saleR}>
