@@ -385,8 +385,14 @@ export function Publicaciones({ liga, ir }) {
   );
 }
 
-// ── los que mandan: los seis rankings, de a cinco, y tu fila ──
+// ── los que mandan: los seis rankings. Los tres primeros, y tú con quien tienes justo arriba y cuánto te falta para pasarlo ──
 const coma = (x) => Number(x || 0).toFixed(1).replace('.', ',');
+/** La cara de una fila: la de la Liga, o la foto del pro (`ft`, de R2). Si no carga, su silueta */
+function CaraFila({ x, className }) {
+  const [mal, setMal] = useState('');
+  if (!x.k && x.ft && mal !== x.ft) return <img src={x.ft} alt="" className={className} loading="lazy" decoding="async" onError={() => setMal(x.ft)} />;
+  return <Cara k={x.k || undefined} n={x.n} t={0} className={className} grande={!!className} />;
+}
 export function LosQueMandan({ liga, ir }) {
   const [sel, setSel] = useState('tem');
   const [G, setG] = useState(() => globalListo());
@@ -402,7 +408,7 @@ export function LosQueMandan({ liga, ir }) {
   // cada fila: { id, p, k, n, v, ch, ir, mia, cc, crew }
   const tablas = useMemo(() => {
     const of = liga.oficiales();
-    const per = (f, p, v, ch) => ({ id: f.k, p, k: f.k, n: limpio(f.n), v, ch, ir: 'r/' + encodeURIComponent(f.k), mia: !!(yo && f.k === yo.k) });
+    const per = (f, p, v, q, u) => ({ q, u, id: f.k, p, k: f.k, n: limpio(f.n), v, ir: 'r/' + encodeURIComponent(f.k), mia: !!(yo && f.k === yo.k) });
     const comp = of.filter((f) => f.rg).sort((a, b) => (b.sc || 0) - (a.sc || 0));
     const D = liga.d.div && liga.d.div.m === 'elo' ? liga.d.div : null;
     const elo = [];
@@ -412,38 +418,55 @@ export function LosQueMandan({ liga, ir }) {
     }
     const glo = ((G && G.g) || []).filter((g) => g.p > 0).map((g, i) => {
       const f = (g.lg || g.esc === 'liga') ? liga.quien(g.n, g.lg) : null;
-      return { id: 'g' + g.k, p: i + 1, k: f ? f.k : '', n: limpio(g.n), v: coma(g.p), ch: ({ pro: 'Pro', plaza: 'Plazas' })[g.esc] || 'Liga', ir: f ? 'r/' + encodeURIComponent(f.k) : 'global/' + encodeURIComponent(g.k), mia: !!(yo && f && f.k === yo.k), cc: g.cc || '' };
+      return { id: 'g' + g.k, p: i + 1, k: f ? f.k : '', n: limpio(g.n), v: g.p >= 100 ? num(Math.round(g.p)) : coma(g.p), q: g.p, pie: num(Math.round(g.p)) + ' puntos' + (PAIS[g.cc] ? ', ' + PAIS[g.cc] : ''), ir: f ? 'r/' + encodeURIComponent(f.k) : 'global/' + encodeURIComponent(g.k), mia: !!(yo && f && f.k === yo.k), cc: g.cc || '', ft: g.ft || '' };
     });
-    const pais = cc ? of.filter((f) => f.cc === cc).map((f, i) => per(f, i + 1, num(f.ovr || 0), num(f.pts || 0) + ' puntos'))
+    const pais = cc ? of.filter((f) => f.cc === cc).map((f, i) => per(f, i + 1, num(f.ovr || 0), f.pts || 0, 'puntos'))
       : (liga.d.paises || []).filter((x) => x.n && x.pts).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0))
         .map((x, i) => ({ id: x.cc, p: i + 1, k: '', n: PAIS[x.cc] || String(x.cc).toUpperCase(), v: num(x.pts), ch: num(x.n) + (x.n === 1 ? ' rapero' : ' raperos'), ir: 'pais/' + x.cc, cc: x.cc, bandera: 1 }));
+    const PS = (liga.d.paises || []).filter((x) => x.n && x.pts).slice().sort((a, b) => (b.pts || 0) - (a.pts || 0)), pi = PS.findIndex((x) => x.cc === cc);
+    const suPais = cc && pi >= 0 ? { id: 'su-pais', p: pi + 1, k: '', n: PAIS[cc] + ' contra los demás', v: num(PS[pi].pts), cc, bandera: 1, ir: 'ranking/paises' } : null;
+    // lo que cada crew sumó esta semana (`crews_tiers.gente`), como el cuadro de tu crew
+    const G2 = (liga.d.crews_tiers || {}).gente || {};
+    const semana = (x) => Object.values(G2[x.crew] || {}).reduce((s, p) => s + (Number(p) || 0), 0);
     let ci = 0;
-    const crews = conCrewsVivas(liga.d.crews || []).slice().sort((a, b) => ((b.rk !== 0) - (a.rk !== 0)) || (b.pts - a.pts) || (b.n - a.n)).filter((x) => x.rk !== 0)
-      .map((x) => ({ id: x.clave || x.crew, p: ++ci, k: '', n: limpio(x.crew), v: num(x.pts || 0), ch: num(x.n || 0) + ((x.n || 0) === 1 ? ' rapero' : ' raperos'), ir: 'crew/' + encodeURIComponent(x.clave || x.crew), crew: x,
-        mia: !!(miCrew && (miCrew.clave || miCrew.crew) === (x.clave || x.crew)) }));
+    const crews = conCrewsVivas(liga.d.crews || []).filter((x) => x.rk !== 0).map((x) => ({ x, s: semana(x), mia: !!(miCrew && (miCrew.clave || miCrew.crew) === (x.clave || x.crew)) }))
+      .filter((c) => c.s > 0 || c.mia).sort((a, b) => b.s - a.s || (b.x.pts || 0) - (a.x.pts || 0))
+      .map(({ x, s, mia }) => ({ id: x.clave || x.crew, p: ++ci, k: '', n: limpio(x.crew), v: num(s), q: s, u: 'puntos', ir: 'crew/' + encodeURIComponent(x.clave || x.crew), crew: x, mia }));
+    const c1 = crews[0], m1 = c1 ? Object.entries(G2[c1.crew.crew] || {}).sort((a, b) => b[1] - a[1])[0] : null, f1 = m1 && liga.T[m1[0]];
+    const donde = (n) => { const x = glo.find((g) => g.n.toLowerCase() === n.toLowerCase()); return x ? n + ' va ' + x.p + '.º' : ''; };
+    const pros = [donde('Aczino'), donde('Chuty').replace(' va ', ' ')].filter(Boolean);
     return [
-      { id: 'tem', t: 'Temporada', x: 'Todo lo que haces suma. El número grande es el de tu tarjeta, y es el que ordena.', L: of.map((f) => per(f, f.pos, num(f.ovr || 0), num(f.pts || 0) + ' puntos')), ir: 'ranking/temporada', carta: 'temporada' },
-      { id: 'com', t: 'Competitivo', x: 'Qué tan bien te va. Se entra con 10 eventos.', L: comp.map((f, i) => per(f, i + 1, f.rg, f.sc ? 'Score ' + coma(f.sc) : '')), ir: 'ranking/competitivo', carta: 'competitivo' },
-      { id: 'glo', t: 'Global', x: 'Los pros, las plazas y nosotros, en una sola tabla.', L: glo, ir: 'ranking/global', carta: 'temporada', carga: !G },
-      { id: 'elo', t: 'ELO', x: 'Cada batalla uno contra uno te sube o te baja. Ganarle a alguien de más ELO vale más.', L: elo.map((e, i) => ({ id: 'e' + e.n, p: i + 1, k: e.f ? e.f.k : '', n: e.n, v: num(e.elo), ch: num(e.bt) + (e.bt === 1 ? ' batalla' : ' batallas'), ir: e.f ? 'r/' + encodeURIComponent(e.f.k) : 'ranking/divisiones', mia: !!(yo && e.f && e.f.k === yo.k) })), ir: 'ranking/divisiones', carta: 'competitivo', sin: !D },
-      { id: 'pai', t: cc ? PAIS[cc] : 'Países', x: cc ? 'Los de ' + PAIS[cc] + ', en el orden de la temporada.' : 'Cada país suma lo que hace su gente.', L: pais, ir: 'ranking/paises', carta: 'pais' },
-      { id: 'cre', t: 'Crews', x: 'Suma lo que hace toda su gente. Con tres raperos ya tiene puesto.', L: crews, ir: 'ranking/crews', carta: '' },
+      { id: 'tem', t: 'Temporada', x: 'Suma todo lo que haces. Quien más compite, más sube.', L: of.map((f) => per(f, f.pos, num(f.ovr || 0), f.pts || 0, 'puntos')), ir: 'ranking/temporada', carta: 'temporada' },
+      { id: 'com', t: 'Competitivo', x: 'Mide qué tan bien te va, no cuánto compites.', L: comp.map((f, i) => per(f, i + 1, f.sc ? num(Math.round(f.sc)) : f.rg, f.sc || 0, 'c')), ir: 'ranking/competitivo', carta: 'competitivo' },
+      { id: 'glo', t: 'Global', x: 'Todos los que rapean en español: los pros, las plazas y nosotros.' + (pros.length ? ' ' + pros.join(' y ') + '.' : ''), L: glo, ir: 'ranking/global', carta: 'temporada', carga: !G },
+      { id: 'elo', t: 'ELO', x: 'Sube si le ganas a alguien mejor que tú. Baja si pierdes.', L: elo.map((e, i) => ({ id: 'e' + e.n, p: i + 1, k: e.f ? e.f.k : '', n: e.n, v: num(e.elo), q: e.elo, ir: e.f ? 'r/' + encodeURIComponent(e.f.k) : 'ranking/divisiones', mia: !!(yo && e.f && e.f.k === yo.k) })), ir: 'ranking/divisiones', carta: 'competitivo', sin: !D },
+      { id: 'pai', t: cc ? PAIS[cc] : 'Países', x: cc ? 'La gente de tu país.' + (suPais ? ' ' + PAIS[cc] + ' va ' + suPais.p + '.º entre los ' + PS.length + ' de la Liga.' : '') : 'Los puntos de toda la gente de cada país, juntos.', L: pais, fin: suPais, ir: 'ranking/paises', carta: 'pais' },
+      { id: 'cre', t: 'Crews', x: 'Lo que cada crew sumó esta semana. Cierra el lunes.' + (f1 ? ' ' + limpio(f1.n) + ' puso ' + num(m1[1]) + ' de ' + c1.n + '.' : ''), L: crews, ir: 'ranking/crews', carta: 'temporada', cara: f1 || null },
     ].filter((t) => !t.sin && (t.L.length || t.carga));
   }, [liga, G, cc, yo, miCrew]);
   if (!tablas.length) return null;
   const T = tablas.find((t) => t.id === sel) || tablas[0];
-  const filas = T.L.slice(0, 5);
-  const mia = T.L.find((x) => x.mia);
-  const lejos = !!(mia && !filas.includes(mia));
+  const mi = T.L.findIndex((x) => x.mia), mia = T.L[mi];
+  // los tres primeros siempre; si vas más abajo, tú y quien tienes justo arriba. Sin puesto todavía, los cinco primeros
+  const filas = T.L.slice(0, mi < 0 && !T.fin ? 5 : 3), cerca = mi > 2 ? T.L.slice(Math.max(3, mi - 1), mi + 1) : [];
+  const falta = (x) => {
+    const a = T.L[T.L.indexOf(x) - 1];
+    if (!a || x.q === undefined) return 'Vas primero';
+    const d = a.q - x.q;
+    if (x.crew) return 'Es la tuya. ' + (d > 0 ? 'Le faltan ' + num(d) + ' para pasar a ' + a.n : 'Va igual que ' + a.n);
+    if (!(d > 0)) return 'Vas igual que ' + a.n;
+    const n = Number.isInteger(d) ? num(d) : coma(Math.max(0.1, d));
+    return (d < 2 ? 'Te falta ' : 'Te faltan ') + n + (x.u === 'puntos' ? (d === 1 ? ' punto' : ' puntos') : '') + ' para pasar a ' + a.n;
+  };
   const rey = T.L[0] || null;
-  const f0 = rey && rey.k ? liga.T[rey.k] : null;
-  const carta = f0 && T.carta ? ((f0.c || []).includes(T.carta) ? T.carta : liga.cartaDe(rey.k)) : '';
-  const src = carta ? liga.cartaUrl(rey.k, carta, true) : null;
+  const f0 = T.cara || (rey && rey.k ? liga.T[rey.k] : null), kc = f0 ? f0.k : '';
+  const carta = f0 && T.carta ? ((f0.c || []).includes(T.carta) ? T.carta : liga.cartaDe(kc)) : '';
+  const src = carta ? liga.cartaUrl(kc, carta, true) : null;
   const fila = (x) => (
     <li key={x.id} className={x.mia ? 'mio' : undefined}>
       <b>{x.p}</b>
-      {x.bandera ? <Bandera cc={x.cc} className="bnd" /> : x.crew ? <Cara n={x.n} t={0} /> : <Cara k={x.k || undefined} n={x.n} t={0} />}
-      <span><button type="button" className="lb-nom" onClick={() => ir(x.ir)}>{x.n}</button>{x.mia ? <small>Aquí vas tú{x.ch ? '. ' + x.ch : ''}</small> : null}</span>
+      {x.bandera ? <Bandera cc={x.cc} className="bnd" /> : x.crew ? <EscudoCrew logo={x.crew.logo} nombre={x.n} sigla={x.crew.sigla} className="lb-ecr" /> : <CaraFila x={x} />}
+      <span><button type="button" className="lb-nom" onClick={() => ir(x.ir)}>{x.mia && !x.crew ? 'Tú' : x.n}</button>{x.mia ? <small>{falta(x)}</small> : null}</span>
       <b>{x.v}</b>
     </li>
   );
@@ -452,8 +475,8 @@ export function LosQueMandan({ liga, ir }) {
       {src ? <button type="button" className="rey" aria-label={'El perfil de ' + rey.n + ', en el primer puesto'} onClick={() => ir(rey.ir)}><Foto src={src} alt={rey.n + ', primero'} /></button>
         : rey ? (
           <button type="button" className="rey car2" onClick={() => ir(rey.ir)}>
-            {rey.bandera ? <Bandera cc={rey.cc} className="ban" /> : <Cara k={rey.k || undefined} n={rey.n} t={0} className="fot" />}
-            <span id="rec"><b className="gr">{rey.n}</b><span>{[rey.v, rey.ch].filter(Boolean).join('. ')}</span></span>
+            {rey.bandera ? <Bandera cc={rey.cc} className="ban" /> : <CaraFila x={rey} className="fot" />}
+            <span id="rec"><b className="gr">{rey.n}</b><span>{rey.pie || rey.v}</span></span>
           </button>
         ) : null}
       <div>
@@ -464,9 +487,10 @@ export function LosQueMandan({ liga, ir }) {
         <p className="exp" id="exp">{T.carga ? 'Cargando la tabla.' : T.x}</p>
         <ol className="tab" id="tab">
           {filas.map(fila)}
-          {lejos ? <><li className="sal" aria-hidden="true" />{fila(mia)}</> : null}
+          {cerca.length || T.fin ? <li className="sal" aria-hidden="true" /> : null}
+          {cerca.map(fila)}
+          {T.fin ? fila(T.fin) : null}
         </ol>
-        {lejos ? <button type="button" className="lk" onClick={() => ir(T.ir)}>Ir a tu fila</button> : null}
       </div>
     </div></section>
   );

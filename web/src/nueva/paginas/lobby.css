@@ -924,3 +924,6 @@
 .lb .his .fle i{position:static;translate:none;background:none;padding:0;width:15px;height:15px;border:solid #fff;border-width:4px 0 0 4px;rotate:-45deg;margin-left:6px}
 .lb .his .fle.si i{rotate:135deg;margin:0 6px 0 0}
 @media(hover:none){.lb .his .fle{display:none}}
+.lb .tab .lb-ecr{width:46px;height:46px;border-radius:50%;object-fit:cover;display:block}
+.lb .tab span.lb-ecr{border-radius:0}
+.lb .tab span.lb-ecr svg{width:100%;height:100%;display:block}

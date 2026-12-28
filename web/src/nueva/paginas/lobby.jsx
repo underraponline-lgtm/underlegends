@@ -528,7 +528,11 @@ function SeBusca({ liga, ir }) {
   );
 }
 
-function Misiones({ liga, ir }) {
+// en la libreta va la frase corta de la maqueta; la completa está en Misiones
+const CORTA = [[/^Compite en un evento del servidor con el multiplicador más alto$/, 'Compite donde los puntos valen más'], [/^Haz podio en (\d+) eventos$/, 'Haz podio en $1'],
+  [/^Gánale un duelo a (?!alguien)(.+)$/, 'Gánale al rapero $1'], [/^Gánale un duelo a /, 'Gánale a ']];
+const corta = (t) => CORTA.reduce((s, [a, b]) => s.replace(a, b), limpio(t || ''));
+function Misiones({ liga }) {
   const M = (liga.d && liga.d.mis) || null;
   if (liga.pre || !M || !Array.isArray(M.lista) || !M.lista.length) return null;
   const mio = liga.yo ? Object.keys(M.prog || {}).find((r) => liga.esDe(r, liga.yo.k)) : null;
@@ -543,14 +547,13 @@ function Misiones({ liga, ir }) {
         return (
           <li key={x.id || j} className={h >= x.m ? 'ok' : undefined}>
             <span className="cj" aria-label={h + ' de ' + x.m}>{Array.from({ length: cajas }, (_, q) => <i key={q} className={(x.m > 4 ? h >= x.m : q < h) ? 'si' : undefined} />)}</span>
-            <span>{limpio(x.t || '')}</span>
+            <span>{corta(x.t)}</span>
             {x.p ? <b>+{num(x.p)}</b> : null}
           </li>
         );
       })}</ul>
       <p className="bon">
-        {M.fin ? 'Hasta ' + liga.vence(M.fin) + '. ' : ''}{M.bono ? 'Con las tres primeras sumas ' + num(M.bono) + ' más. ' : ''}
-        <button type="button" className="lk" onClick={() => ir('ranking/misiones')}>Ver todas</button>
+        {todas ? (M.bono ? 'Sumaste ' + num(M.bono) + ' más. ' : '') + 'El lunes hay nuevas.' : (M.fin ? 'Hasta ' + liga.vence(M.fin).replace(/ (\d)/, ' a las $1') + '. ' : '') + (M.bono ? 'Si haces las tres primeras, sumas ' + num(M.bono) + ' más.' : '')}
       </p>
     </div>
   );
@@ -592,7 +595,7 @@ function VotaDoble({ liga }) {
 
 function GanaHoy({ liga, ir, dc, R }) {
   const a = <SeBusca key="a" liga={liga} ir={ir} />;
-  const b = <Misiones key="b" liga={liga} ir={ir} />;
+  const b = <Misiones key="b" liga={liga} />;
   const hayA = !liga.pre && (((liga.d && liga.d.mw) || {}).b || []).some((x) => x && x.e === 'suelto' && x.n);
   const hayB = !liga.pre && !!(liga.d && liga.d.mis && (liga.d.mis.lista || []).length);
   const hayVoto = !liga.pre && !!liga.encuesta('x2');
