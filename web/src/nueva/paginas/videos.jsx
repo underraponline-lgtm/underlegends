@@ -17,10 +17,12 @@ import { Cara, Escudo, Foto, escena } from '../piezas.jsx';
 import { BarraSonando } from './eventos_grabaciones.jsx';
 import { RONDAS, TIPOS, buscaAfuera, esServidor, esTipo, eventoDe, fechaTxt, genteDe, llano, mil, partir, pasaTexto, quieto, subDe, useAngosta, useCatalogo, useMios } from './videos_datos.jsx';
 import { Carta, DER, Flecha, IZQ, Mini, Titulo, VentanaCortos, VentanaVideo, deFuente, nombreDe, videosDe } from './videos_piezas.jsx';
+import { usePantalla } from './videos_pantalla.js';
 import { Suma, Tuyas } from './videos_tuyos.jsx';
 import { usarCssAnotar } from './eventos_anotar.jsx';
 
 const Equis = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>;
+const Bocina = ({ mudo }) => <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M1 8h5l7-6v20l-7-6H1z" fill="currentColor" />{mudo ? <path d="M17 8l7 8M24 8l-7 8" stroke="currentColor" strokeWidth="3" fill="none" /> : <path d="M17 7q4 5 0 10M20.500 3.500q7 8.500 0 17" stroke="currentColor" strokeWidth="2.600" fill="none" />}</svg>;
 /** Baja hasta una sección de la página (vive en el shadow root) */
 function bajarA(id) {
   const h = document.getElementById('inicio-nuevo');
@@ -32,14 +34,16 @@ function bajarA(id) {
 const digo = (x, ahora) => { const a = [RONDAS[x.r], eventoDe(x)].filter(Boolean).join(' de '), f = fechaTxt(x.f, ahora); return [a, x.fuera || !x.canal || x.nuestro ? '' : 'En ' + x.canal, f ? 'Salió el ' + f : ''].filter(Boolean).join('. ') + '.'; };
 const esLargo = (x) => { const p = partir(x.t); return (p.lados.length ? p.lados.join('') : x.t).length > 30; };
 /** 1. En pantalla: cinco para elegir, y adentro de la misma escena las tres puertas a los cortos */
-function EnPantalla({ liga, picks, abrir, ahora, puertas, abrirCortos }) {
+function EnPantalla({ liga, picks, abrir, ahora, puertas, abrirCortos, tapado }) {
   const [sel, setSel] = useState(0);
   const [tomo, setTomo] = useState(false);
-  const caja = useRef(null), T = useRef(null);
+  const caja = useRef(null), T = useRef(null), sc = useRef(null);
   const i = Math.min(sel, picks.length - 1), x = picks[i].x, kk = picks[i].kk;
-  // pasan solos cada 20 s, hasta que tocas uno; quietos si el mouse está encima, si no se ven o si pediste menos movimiento
+  // el video: a los 10 s arranca, la radio baja, y a los 20 pasa al que sigue (videos_pantalla.js)
+  const V = usePantalla({ x, caja: sc, tapado, sigue: () => setSel((n) => (Math.min(n, picks.length - 1) + 1) % picks.length) });
+  // sin videos que arranquen solos (datos del teléfono, «Gastar menos internet») pasa la foto, hasta que tocas uno; quietos si el mouse está encima, si no se ven o si pediste menos movimiento
   useEffect(() => {
-    if (tomo || picks.length < 2 || quieto()) return undefined;
+    if (V.solo || tomo || picks.length < 2 || quieto()) return undefined;
     const r = setInterval(() => {
       const el = caja.current;
       if (!el || document.hidden || el.matches(':hover') || el.matches(':focus-within')) return;
@@ -47,7 +51,7 @@ function EnPantalla({ liga, picks, abrir, ahora, puertas, abrirCortos }) {
       if (b.bottom > 200 && b.top < window.innerHeight / 2) setSel((n) => (n + 1) % picks.length);
     }, 20000);
     return () => clearInterval(r);
-  }, [tomo, picks.length]);
+  }, [V.solo, tomo, picks.length]);
   // el alto se reserva para el texto más largo: cambiar de video no mueve la página
   useEffect(() => {
     const el = T.current;
@@ -76,12 +80,15 @@ function EnPantalla({ liga, picks, abrir, ahora, puertas, abrirCortos }) {
       {fondo ? <img src={fondo} alt="" /> : null}
       <div className="an">
         <div className="vd-pa">
-          <div className="vd-sc"><button type="button" aria-label={'Ver entero: ' + nombreDe(x)} onClick={() => abrir(x)}><Mini x={x} grande lazy={false} sello={false} /></button></div>
+          <div className={'vd-sc' + (V.ok ? ' corre' : '')} ref={sc} data-suena={V.so ? '' : undefined}><button type="button" aria-label={'Ver entero: ' + nombreDe(x)} onClick={() => abrir(x)}><Mini x={x} grande lazy={false} sello={false} /></button>
+            {V.src ? <iframe ref={V.marco} className="vd-ps" src={V.src} title="El video de la portada" tabIndex={-1} onLoad={V.alCargar} allow="autoplay; encrypted-media" /> : null}
+          </div>
           <div className={'vd-tx' + (esLargo(x) ? ' lar' : '')} ref={T}>
             <p className="kk">{kk}</p>
             <Titulo x={x} />
             <p>{digo(x, ahora)}</p>
-            <button type="button" className="bt" onClick={() => abrir(x)}>Verlo entero</button>
+            <div className="vd-ve"><button type="button" className="bt" onClick={() => abrir(x)}>Verlo entero</button>
+              {V.solo ? <button type="button" className={'vd-so' + (V.ok ? '' : ' no')} aria-hidden={!V.ok || undefined} tabIndex={V.ok ? undefined : -1} aria-label={V.so ? 'Quitarle el sonido' : 'Oír el video'} onClick={V.cambia}><Bocina mudo={!V.so} />{V.so ? null : <b>Con sonido</b>}</button> : null}</div>
           </div>
         </div>
         {picks.length > 1 ? (
@@ -317,7 +324,7 @@ export default function Videos({ liga, ruta, ir }) {
         </form>
       </div></div>
 
-      {picks.length ? <EnPantalla liga={liga} picks={picks} abrir={abrir} ahora={ahora} puertas={puertas} abrirCortos={abrirCortos} /> : null}
+      {picks.length ? <EnPantalla liga={liga} picks={picks} abrir={abrir} ahora={ahora} puertas={puertas} abrirCortos={abrirCortos} tapado={!!(video || cortos)} /> : null}
 
       <section className="vd-bu" id="vdbu" aria-labelledby="vdb1"><div className="an">
         <div className="vd-ba">

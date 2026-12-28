@@ -148,7 +148,7 @@ export const Obj = ({ x, onClick }) => (
   <button type="button" data-c={x.id} aria-label={x.al} onClick={onClick}><span className="cr-d">{x.dib}</span><b>{x.et}</b>{x.n ? <i>{x.n}</i> : null}</button>
 );
 
-export default function Flotantes({ liga, dc, ir, ruta, onRedes }) {
+export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   usarCss('n-flotantes', css);
   const lobby = !!ruta && ruta.nombre === 'lobby';
   const D = useDrops(dc);
@@ -220,7 +220,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes }) {
   if (X.sinflo) return null;
   const abajoIzq = ra && ra.izq ? ra.y + ra.h + 24 : 106;
   return (
-    <div className={'nv-fl' + (lobby ? ' f-lob' : '')} ref={raiz}>
+    <div className={'nv-fl' + (lobby ? ' f-lob' : conUlaya ? ' f-ula' : '')} ref={raiz}>
       {X.noradio ? null : <Radio liga={liga} ir={ir} lobby={lobby} conBarra={lobby} alMover={pasaRa} />}
       {der.length ? <aside className={'cir' + (!ce && !lobby ? ' fila' : '')} aria-label="Lo que tienes ahora">{der.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
       {izq.length ? <aside className="cir iz" aria-label="Lo que tienes ahora" style={{ bottom: abajoIzq }}>{izq.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}

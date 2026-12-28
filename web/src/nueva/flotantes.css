@@ -401,3 +401,5 @@
 }
 /* mientras hay una ventana abajo a la izquierda, no se enciman */
 .nv:has(.lb .pop) .nv-fl :is(.ulr,.cir.iz){visibility:hidden}
+/* ULAYA va abajo a la derecha en todas (28/12/2026): los premios le dejan su lugar */
+@media(min-width:741px){.nv-fl.f-ula .flo{right:108px}.nv-fl.f-ula .cir.fila{right:186px}}

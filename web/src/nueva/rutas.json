@@ -40,6 +40,8 @@
     "postula": "postula",
     "postulaciones": "postula"
   },
+  "quietas": ["entrada", "tag", "colabora", "postula", "postulaciones", "soporte", "ajustes", "cambios", "socio"],
+  "cuenta_con_todo": ["", "publico", "tuyo", "inventario"],
   "alias": {
     "comunidad/rival": "rival",
     "comunidad/publicaciones": "publicaciones",

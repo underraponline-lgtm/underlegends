@@ -10,6 +10,7 @@ import { RED_NOMBRE, RED_SVG } from '../redes_ico.jsx';
 import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.jsx';
 import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 import { Abajo, useBarra } from './barra.jsx';
+import { esQuieta } from './rutas.js';
 import { quiereCamino } from './una_dia.js';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -346,11 +347,11 @@ function useUlaya() {
   }, []);
   return { oculta, abierta, boton, esconder, cerrar, abrir: () => setAbierta(true) };
 }
-/** El botón de ULAYA: en el Lobby de computadora flota abajo a la derecha; en las demás, arriba junto al buscador (en el celular vive en el Menú) */
-function BotonUlaya({ U, lobby }) {
+/** El botón de ULAYA: en la computadora flota abajo a la derecha; donde no flota nada, arriba junto al buscador (en el celular vive en el Menú) */
+function BotonUlaya({ U, abajo }) {
   if (U.oculta) return null;
   return (
-    <div className={'ula' + (lobby ? ' ula-lob' : '')} id="ula">
+    <div className={'ula' + (abajo ? ' ula-lob' : '')} id="ula">
       <button type="button" id="ulb" ref={U.boton} aria-label="Pregúntale a ULAYA" aria-haspopup="dialog" aria-expanded={U.abierta} onClick={U.abrir}>
         <img src="/pj/ulaya.webp" alt="" width="128" height="128" decoding="async" /><i aria-hidden="true">?</i>
       </button>
@@ -362,8 +363,6 @@ function BotonUlaya({ U, lobby }) {
 const Flotantes = lazy(() => import('./flotantes.jsx'));
 // quien entró y no se verificó todavía: sólo su camino (`Tus primeros pasos`)
 const CaminoSolo = lazy(() => import('./camino.jsx'));
-// las páginas serias no llevan nada flotando
-const SERIAS = new Set(['cuenta', 'ajustes', 'entrada', 'soporte']);
 
 /** Todo lo que rodea a una página. `children` es la página */
 export function Cascara({ liga, ruta, ir, dc, children }) {
@@ -372,7 +371,8 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
   const B = useBandeja(dc);
   const U = useUlaya();
   const RP = useRedesPremio();
-  const hayRedes = !!(RP && RP.on && !SERIAS.has(ruta.pagina));
+  const seria = esQuieta(ruta);
+  const hayRedes = !!(RP && RP.on && !seria);
   const sola = ruta.pagina === 'entrada';
   const cerrar = useCallback(() => setHoja(''), []);
   const cerrarMenu = useCallback(() => setMenu(false), []);
@@ -391,14 +391,14 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
     <>
       <a className="sal0" href="#nv-pagina" onClick={(e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); const el = r.getElementById && r.getElementById('nv-pagina'); if (el) el.focus(); }}>Saltar al contenido</a>
       {/* la Entrada trae su propia barra (como en la maqueta): sin la cabecera ni la barra de abajo */}
-      {sola ? null : <Cabecera liga={liga} ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} lobby={ruta.nombre === 'lobby'} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
+      {sola ? null : <Cabecera liga={liga} ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} abajo={!seria} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
       <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} conUlaya={!U.oculta} />
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
       <Pie liga={liga} ir={ir} onRedes={hayRedes ? () => abrir('red') : null} />
       {sola ? null : <Abajo liga={liga} ruta={ruta} ir={ir} dc={dc} menu={MENU} onYo={() => abrir('yo')} />}
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
-      {dc && dc.clave && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
-      {dc && !dc.clave && quiereCamino() && !SERIAS.has(ruta.pagina) ? <Suspense fallback={null}><CaminoSolo liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
+      {dc && dc.clave && !seria ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} conUlaya={!U.oculta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
+      {dc && !dc.clave && quiereCamino() && !seria ? <Suspense fallback={null}><CaminoSolo liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <Hoja abierta={hoja === 'yo'} alCerrar={cerrar} etiqueta="Tu cuenta" lado="der" fondo={muro && !dc ? muro : 'negro'}>{hoja === 'yo' ? <Yo liga={liga} dc={dc} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <RedesPremio abierta={hoja === 'red'} alCerrar={cerrar} ir={ir} />

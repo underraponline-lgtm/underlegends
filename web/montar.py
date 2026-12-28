@@ -254,7 +254,8 @@ def listas_nueva():
     if not os.path.isfile(p) or not os.path.isfile(os.path.join(PAG, 'nueva', 'nueva.js')):
         return {'listas': [], 'alias': {}}
     d = json.load(io.open(p, encoding='utf-8'))
-    return {'todos': int(NUEVA_PARA_TODOS), 'listas': [str(x) for x in d.get('listas', [])], 'alias': {str(k): str(v) for k, v in d.get('alias', {}).items()}}
+    t = json.load(io.open(os.path.join(WEB, 'src', 'nueva', 'rutas.json'), encoding='utf-8'))
+    return {'todos': int(NUEVA_PARA_TODOS), 'quietas': t['quietas'], 'cuenta': t['cuenta_con_todo'], 'listas': [str(x) for x in d.get('listas', [])], 'alias': {str(k): str(v) for k, v in d.get('alias', {}).items()}}
 
 
 #: 🚪 QUÉ APP BAJA ESTA VISITA: la de hoy (`inicio`) o la nueva (`nueva`). Síncrono y sin red, lo primero de la página.
@@ -290,6 +291,20 @@ SELECTOR = """(function () {
     } catch (e) { return 'inicio'; }
   }
   var C = window.__lgCual = cual();
+  // 🚪 quien llega por primera vez, por la portada y sin nada guardado, empieza en la Entrada (como en la maqueta). Va en el
+  // mismo lugar del historial: «atrás» no rebota. Con un link a otra cosa, va directo a eso
+  try {
+    if (C === 'nueva' && N.todos && tramo() === '' && !location.hash && !/[?&]h(istoria)?=/.test(location.search) && !localStorage.getItem('lg:tuto') &&
+      !['lg:visita', 'lg:dc', 'lg:yo', 'lg:historias2', 'lg:historias', 'lg:cambios', 'lg:sigo', 'lg:ajustes'].some(function (k) { return localStorage.getItem(k) != null; }))
+      history.replaceState(history.state, '', '/freestyle-rap/entrada' + location.search);
+  } catch (e) {}
+  // 🤫 las páginas quietas no llevan pantalla de carga (`quietas` de web/src/nueva/rutas.json; ver `esQuieta()` en rutas.js)
+  window.__lgQuieta = C === 'nueva' && (function () {
+    var t = tramo();
+    if (t !== 'cuenta') return (N.quietas || []).indexOf(t) >= 0;
+    var r = /^#\\//.test(location.hash) ? location.hash.slice(2) : location.pathname.replace(/^\\/freestyle-rap/i, '').replace(/^\\/+/, '');
+    return N.cuenta.indexOf((r.split('?')[0].split('/')[1] || '')) < 0;
+  })();
   // con la página abierta para todos, la línea de «página de prueba» no va (web/src/nueva/probando.jsx)
   window.__lgTodos = N.todos ? 1 : 0;
   // el código de la app elegida se baja ya; corre cuando la pantalla de carga entró (ver SCRIPTS)
@@ -425,6 +440,13 @@ def html_carga():
   };
   // 🇬🇧 en la vista en inglés no hay pantalla de carga: sus consejos están en castellano y es la «intro» que no se quiere
   if (!el || !h.classList.contains('ini-nuevo') || h.classList.contains('lg-en')) { entro(); return; }
+  // 🤫 ni en las páginas quietas de la nueva: la página sale directo, y las demás se precargan cuando ya se ve
+  if (window.__lgQuieta) {
+    h.classList.add('lg-fuera');
+    entro();
+    setTimeout(function () { var cx = navigator.connection; if (!(cx && (cx.saveData || /2g/.test(cx.effectiveType || ''))) && window.__lgPrecargar) window.__lgPrecargar(); }, 6000);
+    return;
+  }
   try {
     h.classList.add('lg-carga-js');
     var C = window.__lgC || { p: [] }, src = window.__lgFondo || '';

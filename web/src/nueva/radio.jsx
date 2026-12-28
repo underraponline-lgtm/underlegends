@@ -191,7 +191,7 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
       if (!r || !r.querySelectorAll) return;
       const oye = [...r.querySelectorAll('video,audio')].some((v) => !v.paused && !v.muted && v.volume > 0)
         || [...r.querySelectorAll('iframe')].some((f) => /youtube|twitch|kick|tiktok/.test(f.src) && !/[?&]mute[d]?=(1|true)/.test(f.src) && f.offsetWidth > 0)
-        || !!r.querySelector('.hsv > *');
+        || !!r.querySelector('.hsv > *,[data-suena]');
       setCede(oye);
       const p = P.a && src ? sonando(R, canal) : null;
       if (n.current && (p || s)) n.current.style.setProperty('--p', ((p || sonando(R, canal) || s).en / s.dura).toFixed(4));

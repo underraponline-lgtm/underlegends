@@ -33,6 +33,14 @@ export function alias(partes) {
   return null;
 }
 
+/**
+ * 🤫 LAS PÁGINAS QUIETAS: ni radio, ni nada flotando, ni pantalla de carga (Dlx, 28/12/2026: son las mismas para las tres
+ * cosas). La lista es `quietas` de `rutas.json`, y la leen esto y el primer script de la página (`web/montar.py`). De
+ * «Tu cuenta», tu perfil, Lo tuyo y el Inventario sí llevan todo; Ajustes y Verificarse, no
+ */
+export const esQuieta = (ruta) => TABLA.quietas.indexOf(ruta.pagina) >= 0
+  || (ruta.pagina === 'cuenta' && TABLA.cuenta_con_todo.indexOf(ruta.partes[0] || '') < 0);
+
 const decod = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
 
 /**
