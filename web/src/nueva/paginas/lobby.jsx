@@ -10,12 +10,14 @@ import { usarCss } from '../../css.js';
 import css from './lobby.css?inline';
 import { PAIS, limpio, mult, num, quienMira, siglaDe, utc } from '../../liga.js';
 import { cobrarRacha, useRacha } from '../../racha.js';
+import { dondeEstoy, enFrase, nombreDe as nombreComp, pedirCompetencias, todasLasLigas } from '../../competencias_datos.js';
 import { useCruce } from '../cruce.js';
 import { avance, usePase } from '../../pase.js';
 import { linksDe, useAhora } from '../../ahora_mismo.jsx';
 import { abrirPrimero, useDrops } from '../../drops.jsx';
-import { Boton, Cara, Escudo, Foto, escena } from '../piezas.jsx';
+import { Boton, Cara, Escudo, Foto, Hoja, escena } from '../piezas.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
+import { LosQueMandan, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 
 /** El nombre de una sala sin sus adornos de adelante («・ Cypher», «⌈⌋ 1vs1»). */
@@ -24,8 +26,6 @@ const canal = (n) => { const t = limpio(n); return t.replace(/^[^\p{L}\p{N}]+/u,
 const W = typeof window !== 'undefined' ? window : {};
 const CARTAS = ['temporada', 'competitivo', 'servidor', 'pais'];
 const NOMBRE_CARTA = { temporada: 'Temporada', competitivo: 'Competitiva', servidor: 'Servidor', pais: 'País' };
-const DIA_CORTO = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-const MES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 const hoyET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
 /** ¿Le toca saltar sola a una ventana hoy? Una por día y por navegador: la primera que pregunta se la lleva */
@@ -87,6 +87,26 @@ function usePlazas() {
     return () => { vivo = false; };
   }, []);
   return d;
+}
+
+/**
+ * La letra a mano de las misiones («Caveat Brush», la de la maqueta). Un `@font-face` dentro del shadow root no se
+ * registra: se carga en el documento, una vez, desde nuestro R2 (nada de fuentes por CDN). Sin el archivo, la lista
+ * sale con Archivo, como hasta ahora.
+ */
+let letraMano = false;
+function useLetraMano(liga) {
+  const r2 = liga && liga.d && liga.d.r2;
+  const [hay, setHay] = useState(() => { try { return !!(document.fonts && document.fonts.check("27px 'Caveat Brush'")); } catch (e) { return false; } });
+  useEffect(() => {
+    if (letraMano || !r2 || typeof FontFace === 'undefined' || !document.fonts) return;
+    letraMano = true;
+    try {
+      const f = new FontFace('Caveat Brush', "url('" + r2 + "/web/caveat-brush.woff2') format('woff2')", { weight: '400', display: 'swap' });
+      f.load().then((x) => { document.fonts.add(x); setHay(true); }).catch(() => {});
+    } catch (e) { /* sin la letra, sigue con Archivo */ }
+  }, [r2]);
+  return hay;
 }
 
 // ── las comunidades y cuánto valen ahí tus puntos esta semana ──
@@ -315,7 +335,35 @@ function Noticias({ liga, ir }) {
   );
 }
 
-function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce }) {
+/** Debajo de la nota: tu cruce de la semana («Contra…»); en un día sin evento, la gente de tu nivel */
+function Debajo({ liga, ir, dc, C, hayEvento }) {
+  const k = dc.clave;
+  const D = C ? dondeEstoy(C, k) : null;
+  const p = D && D.prox;
+  if (p && p[1] && p[1].rival) {
+    const rival = p[1].rival, n = nombreComp(liga, C, rival), w = Math.round(Math.max(0, Math.min(1, Number(p[1].p) || 0.5)) * 100);
+    return (
+      <button type="button" className="vs" onClick={() => ir('competencias')}>
+        <Cara k={k} t={0} />
+        <span><b>Contra {n}</b><span className="bar2" style={{ '--w': w + '%', display: 'block' }}><i /></span><small>{String(p[0]).replace(/ · /g, ', ')}{p[2] ? '. ' + mayus(enFrase(p[2], 'cierra en ')) : ''}</small></span>
+        <Cara k={liga.existe(rival) ? rival : undefined} n={n} t={0} />
+      </button>
+    );
+  }
+  if (hayEvento) return null;
+  const of = liga.oficiales(), i = of.findIndex((f) => f.k === k);
+  const cerca = i < 0 ? [] : [of[i - 1], of[i + 1], of[i - 2], of[i + 2]].filter(Boolean).slice(0, 3);
+  if (!cerca.length) return null;
+  const ns = cerca.map((f) => limpio(f.n));
+  return (
+    <button type="button" className="vs tr" onClick={() => ir('rival')}>
+      <div>{cerca.map((f) => <Cara key={f.k} k={f.k} n={f.n} t={0} />)}</div>
+      <span><b>Pide una batalla</b><small>{ns.length > 1 ? ns.slice(0, -1).join(', ') + ' y ' + ns[ns.length - 1] + ' son' : ns[0] + ' es'} de tu nivel</small></span>
+    </button>
+  );
+}
+
+function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C }) {
   const sec = useRef(null);
   const alMedir = useCallback((z) => { if (sec.current) sec.current.style.setProperty('--en', (z * (W.innerWidth < 741 ? 0.05 : 0.22)).toFixed(1) + 'px'); }, []);
   const verificado = !!(dc && dc.clave);
@@ -338,7 +386,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce }) {
     <div className="tir">
       <Escudo sv={e.sv} t={44} />
       <span><b>{tituloDe(liga, e, true)}</b>{ev.vivo ? 'En vivo ahora' : e.sh ? 'Hoy' : mayus(liga.dia(ev.cuando))}</span>
-      <button type="button" onClick={() => ir('eventos')}>Ver</button>
+      {estado && estado.on ? <button type="button" id="an2" onClick={() => abrirAnotar(e)}>{ev.mio ? 'Anotado' : 'Anotarme'}</button> : <button type="button" onClick={() => ir('eventos')}>Ver</button>}
     </div>
   ) : null;
   return (
@@ -359,7 +407,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce }) {
                 <div><img src="/ul.png" alt="" className="lb-ul" /></div>
                 <span><b>Verifica tu cuenta</b><small>Con eso guardamos tu nombre y tu tarjeta es sólo tuya</small></span>
               </button>
-            ) : null}
+            ) : <Debajo liga={liga} ir={ir} dc={dc} C={C} hayEvento={!!ev.c} />}
           </div>
           <div className="med">
             {conCartas ? <Abanico liga={liga} k={dc.clave} ir={ir} tira={tira} />
@@ -387,94 +435,69 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce }) {
   );
 }
 
+/** Cuántos compiten esta semana: los de todas las ligas de la competencia */
+const compiten = (C) => todasLasLigas(C).reduce((s, g) => s + ((g.t || []).length), 0);
+
 // ── lo tuyo: cada papel con la cosa de verdad ──
-function LoTuyo({ liga, ir, dc, salas, P, saldo }) {
+const SEMANA = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+function LoTuyo({ liga, ir, dc, salas, P, saldo, C }) {
   const verificado = !!(dc && dc.clave);
   const f = verificado ? liga.persona(dc.clave) : null;
   const cartas = f ? CARTAS.filter((c) => (f.c || []).includes(c)) : [];
   const av = P && P.listo ? avance(P) : null;
-  const papeles = [];
-  if (salas.length) {
-    const a = salas[0];
-    papeles.push(
-      <li className="riv" key="riv"><button type="button" onClick={(e) => { if (!bajarA(e.currentTarget, 'lb-aho')) ir('eventos'); }}>
-        <b className="gr">Rapear ahora</b>
-        <span className="ob lgs">{[...new Set(salas.map((x) => x.sv))].slice(0, 2).map((sv) => <Foto key={sv} src={liga.logo(sv)} />)}</span>
-        <small>{a.p} en {canal(a.n || 'la llamada')} de {nombreSv(liga, a.sv)}</small>
-      </button></li>,
-    );
-  }
-  if (P && P.listo && P.niveles) {
-    papeles.push(
-      <li className="pas2" key="pas"><button type="button" onClick={() => ir('pase')}>
-        <b className="gr">Pase Rapero</b>
-        <span className="ob"><b className="num">{P.nivel || 0}</b></span>
-        <small>{av && av.falta ? 'Tu nivel. Faltan ' + num(av.falta) + ' para el que sigue' : 'Tu nivel, de ' + P.niveles}</small>
-      </button></li>,
-    );
-  }
-  if (cartas.length) {
-    papeles.push(
-      <li className="inv" key="inv"><button type="button" onClick={() => ir('inventario')}>
-        <b className="gr">Inventario</b>
-        <span className="ob">{cartas.slice(0, 2).map((c) => <Foto key={c} src={liga.cartaUrl(dc.clave, c, true)} />)}</span>
-        <small>Viste tu tarjeta</small>
-      </button></li>,
-    );
-  }
-  if (saldo !== null) {
-    papeles.push(
-      <li className="tie" key="tie"><button type="button" onClick={() => ir('tienda')}>
-        <b className="gr">Tienda</b>
-        <span className="ob"><b className="num lb-num">{num(saldo)}</b></span>
-        <small>Tus Puntos de Tienda</small>
-      </button></li>,
-    );
-  }
-  if (verificado && f) {
-    papeles.push(
-      <li className="nus" key="nus"><button type="button" onClick={() => ir('r/' + encodeURIComponent(dc.clave))}>
-        <b className="gr">Tus números</b>
-        <span className="ob"><b className="num">{num(f.oro || 0)}</b></span>
-        <small>{f.ev ? (f.oro === 1 ? 'título' : 'títulos') + ' y ' + num(f.pod || 0) + (f.pod === 1 ? ' podio' : ' podios') : 'Empiezan con tu primer evento'}</small>
-      </button></li>,
-    );
-  }
-  if (!papeles.length) return null;
-  return <section className="doc" aria-label="Lo tuyo"><div className="an"><ul>{papeles}</ul></div></section>;
-}
-
-// ── rapea en la calle ──
-function Plazas({ liga, ir }) {
-  const d = usePlazas();
-  const filas = useMemo(() => {
-    if (!d) return [];
-    const hoy = liga.diaClave(liga.ahora);
-    const por = {};
-    (d.plazas || []).forEach((p) => { if (p && p.ig) por[p.ig] = p; });
-    return (d.eventos || []).filter((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.fecha || '')) && e.fecha >= hoy && por[e.ig])
-      .sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0)).slice(0, 6).map((e) => ({ e, p: por[e.ig], hoy: e.fecha === hoy }));
-  }, [d, liga]);
-  if (!filas.length) return null;
+  const a = salas[0] || null;
+  const logos = (salas.length ? [...new Set(salas.map((x) => x.sv))] : Object.keys(liga.svs || {})).slice(0, 2);
+  // qué día es hoy en la hora del este, con el lunes primero
+  const hoy = (['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date(liga.ahora))) + 7) % 7;
+  const ligas = liga.ligas();
+  const afiche = liga.muroListo ? liga.muroLimpio().find((it) => it && it.tipo === 'flyer' && it.img) || null : null;
+  const r2 = liga.d && liga.d.r2;
   return (
-    <section className="pla pap cla" aria-label="Rapea en la calle">
-      <i className="ras" style={{ top: -43 }} />
-      <div className="an">
-        <div className="fil2"><h2>Rapea en la calle</h2><button type="button" className="lk" onClick={() => ir('plazas')}>Ver el mapa</button></div>
-        <ul id="plz">{filas.map(({ e, p, hoy }) => {
-          const [a, m, dd] = e.fecha.split('-').map(Number);
-          const sem = new Date(Date.UTC(a, m - 1, dd)).getUTCDay();
-          return (
-            <li key={e.ig + e.fecha}><button type="button" onClick={() => ir('plazas')}>
-              <span className={'fec' + (hoy ? ' ya' : '')}>{hoy ? <b>Hoy</b> : <>{DIA_CORTO[sem]}<b>{dd}</b>{MES_CORTO[m - 1]}</>}</span>
-              <span className="inf"><b>{limpio(p.nombre || '')}</b><small>{[e.hora, e.lugar || p.ciudad].filter(Boolean).map((x) => limpio(String(x))).join(', ')}</small></span>
-              {/^https:\/\//.test(String(p.logo || '')) ? <Foto className="log" src={p.logo} /> : null}
-            </button></li>
-          );
-        })}</ul>
-      </div>
-      <i className="ras ab" style={{ bottom: -43 }} />
-    </section>
+    <section className="doc" aria-label="Lo tuyo"><div className="an"><ul>
+      <li className="riv"><button type="button" onClick={(e) => { if (!bajarA(e.currentTarget, 'lb-aho')) ir('eventos'); }}>
+        <b className="gr">Rapear ahora</b>
+        <span className="ob lgs">{logos.map((sv) => <Foto key={sv} src={liga.logo(sv)} />)}</span>
+        <small>{a ? a.p + ' en ' + canal(a.n || 'la llamada') + ' de ' + nombreSv(liga, a.sv) : 'Nadie en llamada: empieza tú'}</small>
+      </button></li>
+      <li className="pas2"><button type="button" onClick={() => ir('pase')}>
+        <b className="gr">Pase Rapero</b>
+        <span className="ob"><b className="num">{P && P.listo && dc ? P.nivel || 0 : (P && P.niveles) || 50}</b></span>
+        <small>{P && P.listo && dc ? (av && av.falta ? 'Tu nivel. Faltan ' + num(av.falta) + ' para el que sigue' : 'Tu nivel, de ' + (P.niveles || 50)) : 'niveles con premio'}</small>
+      </button></li>
+      {liga.pre ? null : (
+        <li className="sem"><button type="button" onClick={() => ir('competencias')}>
+          <b className="gr">La Semana</b>
+          <span className="ob">{SEMANA.map((d, i) => <i key={i} className={i === hoy ? 'hoy' : undefined}>{d}</i>)}</span>
+          <small>{C && compiten(C) ? num(compiten(C)) + ' compiten. ' : ''}Cierra el lunes</small>
+        </button></li>
+      )}
+      {ligas.length ? (
+        <li className="lig"><button type="button" onClick={() => ir('ligas')}>
+          <b className="gr">Ligas</b>
+          <span className="ob">{afiche ? <Foto src={afiche.img} /> : <Foto src={liga.logo(ligas[0].sv)} className="lb-lgo" />}</span>
+          <small>{ligas.length === 1 ? limpio(ligas[0].n || ligas[0].nombre || 'Una liga') + ' está en juego' : ligas.length + ' ligas en juego'}</small>
+        </button></li>
+      ) : null}
+      {cartas.length ? (
+        <li className="inv"><button type="button" onClick={() => ir('inventario')}>
+          <b className="gr">Inventario</b>
+          <span className="ob">{cartas.slice(0, 2).map((c) => <Foto key={c} src={liga.cartaUrl(dc.clave, c, true, true)} />)}</span>
+          <small>Viste tu tarjeta</small>
+        </button></li>
+      ) : null}
+      <li className="tie"><button type="button" onClick={() => ir('tienda')}>
+        <b className="gr">Tienda</b>
+        <span className="ob">{r2 ? <Foto src={r2 + '/web/camiseta-real.webp'} /> : null}</span>
+        <small>{saldo !== null ? 'Tienes ' + num(saldo) + (saldo === 1 ? ' punto' : ' puntos') : 'Viste tu tarjeta con tus puntos'}</small>
+      </button></li>
+      {verificado && f ? (
+        <li className="nus"><button type="button" onClick={() => ir('r/' + encodeURIComponent(dc.clave))}>
+          <b className="gr">Tus números</b>
+          <span className="ob"><b className="num">{num(f.oro || 0)}</b></span>
+          <small>{f.ev ? (f.oro === 1 ? 'título' : 'títulos') + ' y ' + num(f.pod || 0) + (f.pod === 1 ? ' podio' : ' podios') : 'Empiezan con tu primer evento'}</small>
+        </button></li>
+      ) : null}
+    </ul></div></section>
   );
 }
 
@@ -529,7 +552,7 @@ function Misiones({ liga, ir }) {
   const lista = M.lista.slice(0, 4);
   const todas = lista.every((x, j) => llevo(j) >= x.m);
   return (
-    <div {...ver('misiones')} className="lib rep">
+    <div {...ver('misiones')} className="lib rep" style={{ '--i': 1 }}>
       <h3 className="gr">{todas ? 'Hiciste todo' : liga.yo ? 'Tus misiones' : 'Las misiones'}</h3>
       <ul>{lista.map((x, j) => {
         const h = Math.min(llevo(j), x.m), cajas = Math.min(4, Math.max(1, Number(x.m) || 1));
@@ -551,15 +574,14 @@ function Misiones({ liga, ir }) {
 
 function Drops({ liga, ir, dc }) {
   const D = useDrops(dc);
-  if (!dc || !D) return null;
-  const n = (D.cerrados || []).length;
-  const dia = D.dia || null;
+  const n = ((D && D.cerrados) || []).length;
+  const dia = (D && D.dia) || null;
   const img = escena(liga, 'drop');
   return (
-    <button type="button" className="dro rep" onClick={(e) => { if (n) abrirPrimero(e.currentTarget); else ir('ranking/misiones'); }}>
-      <span className="gr">Dragón Drops</span>
+    <button type="button" className="dro rep" style={{ '--i': 2 }} onClick={(e) => { if (n) abrirPrimero(e.currentTarget); else ir(dc ? 'ranking/misiones' : 'pase'); }}>
+      <span className="gr" style={{ display: 'block' }}>Dragón Drops</span>
       <small>{n ? (n === 1 ? 'Tienes uno por abrir. Tócalo.' : 'Tienes ' + n + ' por abrir. Toca y abre el primero.') : dia && dia.de ? 'Cumple tus Tareas y abres uno. Van ' + (dia.pasos || 0) + ' de ' + dia.de + '.' : 'Cumple una misión y abres uno.'}</small>
-      {dia && dia.de ? <span className="pts">{Array.from({ length: Math.min(8, dia.de) }, (_, q) => <i key={q} className={q < (dia.pasos || 0) ? 'si' : undefined} />)}</span> : null}
+      <span className="pts" id="pts">{Array.from({ length: dia && dia.de ? Math.min(8, dia.de) : 6 }, (_, q) => <i key={q} className={dia && q < (dia.pasos || 0) ? 'si' : undefined} />)}</span>
       {img ? <Foto src={img} className="cal" /> : null}
     </button>
   );
@@ -572,9 +594,9 @@ function VotaDoble({ liga }) {
   const mi = mio[E.id] && E.op.includes(mio[E.id]) ? mio[E.id] : '';
   const e = est[E.id] || {};
   return (
-    <div className="vot rep">
+    <div className="vot rep" style={{ '--i': 3 }}>
       <b>¿Quién da el doble desde el lunes?</b>
-      <div>{E.op.slice(0, 5).map((sv) => (
+      <div id="vot">{E.op.slice(0, 5).map((sv) => (
         <button key={sv} type="button" aria-label={nombreSv(liga, sv)} aria-pressed={mi === sv} disabled={!!mi || !!e.va} onClick={() => { if (W.votar) W.votar(E.id, sv); }}>
           <Escudo sv={sv} t={62} /><span>{siglaDe(sv)}</span>
         </button>
@@ -584,13 +606,13 @@ function VotaDoble({ liga }) {
   );
 }
 
-function GanaHoy({ liga, ir, dc, R, drops }) {
+function GanaHoy({ liga, ir, dc, R }) {
   const a = <SeBusca key="a" liga={liga} ir={ir} />;
   const b = <Misiones key="b" liga={liga} ir={ir} />;
   const hayA = !liga.pre && (((liga.d && liga.d.mw) || {}).b || []).some((x) => x && x.e === 'suelto' && x.n);
   const hayB = !liga.pre && !!(liga.d && liga.d.mis && (liga.d.mis.lista || []).length);
   const hayVoto = !liga.pre && !!liga.encuesta('x2');
-  const hayC = !!(dc && drops) || hayVoto;
+  const hayC = true;
   const cols = [hayA, hayB, hayC].filter(Boolean).length;
   const hayRacha = !!(R && R.racha);
   if (!cols && !hayRacha) return null;
@@ -600,7 +622,7 @@ function GanaHoy({ liga, ir, dc, R, drops }) {
       {cols ? (
         <div className={'cuad lb-c' + cols + (hayA ? '' : ' lb-sin-a')}>
           {a}{b}
-          {hayC ? <div className={'col' + (dc && drops && hayVoto ? '' : ' lb-una')}><Drops liga={liga} ir={ir} dc={dc} /><VotaDoble liga={liga} /></div> : null}
+          {hayC ? <div className={'col' + (hayVoto ? '' : ' lb-una')}><Drops liga={liga} ir={ir} dc={dc} /><VotaDoble liga={liga} /></div> : null}
         </div>
       ) : null}
     </div></section>
@@ -609,14 +631,16 @@ function GanaHoy({ liga, ir, dc, R, drops }) {
 
 // ── suena ahora ──
 const ESTILO_SALA = { boombap: 'Boombap', tempo: 'Doble tempo', drill: 'Drill', mix: 'Mix' };
-function SuenaAhora({ liga, salas, fijas }) {
+function SuenaAhora({ liga, salas, fijas, dc }) {
   const [k, setK] = useState(0);
+  const [todas, setTodas] = useState(false);
   const F = (fijas || []).filter((s) => s && ESTILO_SALA[s.e] && /^\d{15,22}$/.test(String(s.g)) && /^\d{15,22}$/.test(String(s.c)));
   if (!salas.length && !F.length) return null;
   if (!salas.length) {
     return (
       <section className="aho lb-solo-cas" id="lb-aho" aria-label="Suena ahora"><div className="an">
-        <div className="atx"><h2>Suena ahora</h2><div className="lb-ati"><p className="gr">Falta el primero</p><p className="anu">Nadie en llamada ahora. Entra a una sala y se arma.</p></div></div>
+        <div className="atx"><h2>Suena ahora</h2><div className="lb-ati"><p className="gr">Falta el primero</p><p className="anu">Nadie en llamada ahora. Entra tú y se arma.</p></div></div>
+        <Rueda gente={0} yo={dc} />
         <Casetes F={F} />
       </div></section>
     );
@@ -640,13 +664,19 @@ function SuenaAhora({ liga, salas, fijas }) {
         {salas.length > 1 ? (
           <div className="rms">
             <h3>Salas abiertas ahora</h3>
-            <ul>{salas.slice(0, 6).map((s, i) => (
+            <ul>{salas.slice(0, salas.length > 5 ? 5 : 6).map((s, i) => (
               <li key={s.g + '/' + s.c}><button type="button" className="rm" aria-pressed={i === Math.min(k, salas.length - 1)} aria-label={canal(s.n || 'Llamada') + ' en ' + nombreSv(liga, s.sv) + ', ' + s.p + ' personas'} onClick={() => setK(i)}>
                 <Foto src={liga.logo(s.sv)} /><em>{s.p}</em><span>{canal(s.n || siglaDe(s.sv))}</span>
               </button></li>
-            ))}</ul>
+            ))}{salas.length > 5 ? <li><button type="button" className="rm to" aria-haspopup="dialog" onClick={() => setTodas(true)}><b>{salas.length}</b><span>Ver todas</span></button></li> : null}</ul>
+            <Hoja titulo="Salas abiertas ahora" abierta={todas} alCerrar={() => setTodas(false)} className="lb-salas">
+              <ul>{salas.map((s) => { const l = linksDe(s, liga.svs[s.sv]); const u = l.canal || l.inv; return (
+                <li key={s.g + '/' + s.c}><Escudo sv={s.sv} t={44} /><span><b>{canal(s.n || 'Llamada')}</b>{nombreSv(liga, s.sv)}, {s.p} en la llamada</span>{u ? <a className="un" href={u} target="_blank" rel="noopener">Unirme</a> : null}</li>
+              ); })}</ul>
+            </Hoja>
           </div>
         ) : null}
+        <Rueda gente={x.p} hablan={x.m || 0} yo={dc} />
         <Casetes F={F} />
       </div>
     </section>
@@ -656,9 +686,9 @@ function SuenaAhora({ liga, salas, fijas }) {
 function Casetes({ F }) {
   if (!F.length) return null;
   return (
-    <div className="cas">
+    <div className="cas" id="vwsal">
       <h3>Salas 24/7</h3>
-      <p>El beat nunca para. Entra a la llamada cuando quieras.</p>
+      <p>El beat nunca para. Únete a la llamada cuando quieras.</p>
       <div id="sal">{F.map((s) => {
         const u = 'https://discord.com/channels/' + s.g + '/' + s.c;
         return (
@@ -669,91 +699,6 @@ function Casetes({ F }) {
         );
       })}</div>
     </div>
-  );
-}
-
-// ── publicaciones: lo último que pasó ──
-function Publicaciones({ liga, ir }) {
-  const filas = useMemo(() => {
-    if (!liga.muroListo) return [];
-    const out = [];
-    for (const it of liga.muroLimpio()) {
-      if (!it || it.tipo === 'anuncio' || it.tipo === 'promo') continue;
-      let x = null;
-      try { x = liga.itemMuro(it); } catch (e) { x = null; }
-      if (x && x[1]) out.push({ id: it.id || out.length, t: String(x[1]).replace(/\bcartas\b/g, 'tarjetas').replace(/\bcarta\b/g, 'tarjeta'), v: x[2] || [], c: x[3] || '', d: x[4] || null });
-      if (out.length >= 3) break;
-    }
-    return out;
-  }, [liga]);
-  if (!filas.length) return null;
-  const abrir = (d) => {
-    if (!d) return ir('publicaciones');
-    if (d.carta) return ir('r/' + encodeURIComponent(d.carta));
-    if (d.perfil) return ir('r/' + encodeURIComponent(d.perfil));
-    if (d.llave != null) return ir('llave/' + encodeURIComponent(d.llave));
-    if (d.ruta) return ir(d.ruta);
-    if (d.link) return abrirAfuera(d.link);
-    return ir('publicaciones');
-  };
-  return (
-    <section className="pub"><div className="an">
-      <div className="fil2"><h2>Publicaciones</h2><button type="button" className="lk" onClick={() => ir('publicaciones')}>Ver todo</button></div>
-      <ul className="lb-pub">{filas.map((f) => {
-        const k = f.v[0] === 'carta' || f.v[0] === 'cara' ? f.v[1] : '';
-        const src = f.v[0] === 'carta' && k ? liga.cartaUrl(k, f.v[2] || 'temporada', true) : null;
-        return (
-          <li key={f.id}><button type="button" onClick={() => abrir(f.d)}>
-            {src ? <Foto src={src} className="lb-pub-c" /> : k ? <Cara k={k} t={0} className="lb-pub-k" /> : f.v[0] === 'sv' && f.v[1] ? <Escudo sv={f.v[1]} t={84} className="lb-pub-sv" /> : <img src="/ul-blanco.png" alt="" className="lb-pub-k lb-pub-ul" loading="lazy" />}
-            <span><b>{f.t}</b>{f.c ? <small>{mayus(f.c)}</small> : null}</span>
-          </button></li>
-        );
-      })}</ul>
-    </div></section>
-  );
-}
-
-// ── los que mandan ──
-function LosQueMandan({ liga, ir }) {
-  const [n, setN] = useState(0);
-  const yo = liga.yo;
-  const tablas = useMemo(() => {
-    const of = liga.oficiales();
-    const comp = of.filter((f) => f.rg).sort((a, b) => (b.sc || 0) - (a.sc || 0));
-    return [
-      ['Temporada', 'Todo lo que haces suma. El número grande es el de tu tarjeta, y es el que ordena.', of.map((f) => [f, f.pos, num(f.ovr || 0), num(f.pts || 0) + ' puntos']), 'ranking/temporada', 'temporada'],
-      ['Competitivo', 'Qué tan bien te va. Se entra con 10 eventos.', comp.map((f, i) => [f, i + 1, f.rg, f.sc ? 'Score ' + String(Math.round(f.sc * 10) / 10).replace('.', ',') : '']), 'ranking/competitivo', 'competitivo'],
-    ].filter((t) => t[2].length);
-  }, [liga]);
-  if (!tablas.length) return null;
-  const T = tablas[Math.min(n, tablas.length - 1)];
-  const filas = T[2].slice(0, 5);
-  const mia = yo ? T[2].find((x) => x[0].k === yo.k) : null;
-  if (mia && !filas.includes(mia)) filas.push(mia);
-  const rey = T[2][0][0];
-  const carta = (rey.c || []).includes(T[4]) ? T[4] : liga.cartaDe(rey.k);
-  const src = carta ? liga.cartaUrl(rey.k, carta, true) : null;
-  return (
-    <section className="ran"><div className={'an' + (src ? '' : ' lb-sin-rey')}>
-      {src ? <button type="button" className="rey" aria-label={'El perfil de ' + limpio(rey.n) + ', en el primer puesto'} onClick={() => ir('r/' + encodeURIComponent(rey.k))}><Foto src={src} /></button> : null}
-      <div>
-        <div className="fil2"><h2>Los que mandan</h2><button type="button" className="lk" onClick={() => ir('ranking')}>Ver todos</button></div>
-        {tablas.length > 1 ? (
-          <div className="cua" role="group" aria-label="Qué ranking">
-            {tablas.map((t, i) => <button key={t[0]} type="button" aria-pressed={i === Math.min(n, tablas.length - 1)} onClick={() => setN(i)}>{t[0]}</button>)}
-          </div>
-        ) : null}
-        <p className="exp">{T[1]}</p>
-        <ol className="tab">{filas.map(([f, p, v, ch]) => (
-          <li key={f.k} className={yo && f.k === yo.k ? 'mio' : undefined}>
-            <b>{p}</b>
-            <Cara k={f.k} n={f.n} t={0} />
-            <span><button type="button" className="lb-nom" onClick={() => ir('r/' + encodeURIComponent(f.k))}>{limpio(f.n)}</button>{yo && f.k === yo.k ? <small>Aquí vas tú{ch ? '. ' + ch : ''}</small> : ch ? <small>{ch}</small> : null}</span>
-            <b>{v}</b>
-          </li>
-        ))}</ol>
-      </div>
-    </div></section>
   );
 }
 
@@ -799,6 +744,16 @@ export default function Lobby({ liga, ruta, ir }) {
   const saldo = useSaldo(dc);
   const drops = useDrops(dc);
   const ahora = useAhora();
+  const plazas = usePlazas();
+  // 🏟️ la competencia de la semana: sólo con cuenta, y un rato después de cargar (no compite con la portada)
+  const [C, setC] = useState(null);
+  useEffect(() => {
+    if (!dc || !dc.clave) return undefined;
+    let vivo = true;
+    const t = setTimeout(() => { pedirCompetencias().then((x) => { if (vivo && x) setC(x); }).catch(() => {}); }, 1500);
+    return () => { vivo = false; clearTimeout(t); };
+  }, [dc && dc.clave]); // eslint-disable-line react-hooks/exhaustive-deps
+  const mano = useLetraMano(liga);
   usarCssAnotar();
   const ev = useMemo(() => eventoDeHoy(liga), [liga]);
   const cruce = useCruce(R, !!(ev.vivo && ev.mio));
@@ -813,13 +768,14 @@ export default function Lobby({ liga, ruta, ir }) {
   }, [vuelta, ev]);
   const salas = useMemo(() => ((ahora && ahora.ll) || []).filter((x) => x && liga.svs[x.sv] && x.p > 0).sort((a, b) => b.p - a.p), [ahora, liga]);
   return (
-    <main className={'lb' + (dc ? (dc.clave ? ' lb-ver' : ' lb-sin') : ' lb-nue')}>
+    <main className={'lb' + (dc ? (dc.clave ? ' lb-ver' : ' lb-sin') : ' lb-nue') + (mano ? ' lb-mano' : '')}>
       <Comunidades liga={liga} ir={ir} />
-      <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} cruce={cruce} />
-      <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} />
-      <Plazas liga={liga} ir={ir} />
-      <GanaHoy liga={liga} ir={ir} dc={dc} R={R} drops={drops} />
-      <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} />
+      <Escenario liga={liga} ir={ir} dc={dc} hayAhora={salas.length > 0} ev={ev} estado={estado} abrirAnotar={setAnotar} cruce={cruce} C={C} />
+      <UltimaHora liga={liga} ir={ir} />
+      <LoTuyo liga={liga} ir={ir} dc={dc} salas={salas} P={P} saldo={saldo} C={C} />
+      <Plazas liga={liga} ir={ir} d={plazas} />
+      <GanaHoy liga={liga} ir={ir} dc={dc} R={R} />
+      <SuenaAhora liga={liga} salas={salas} fijas={ahora && ahora.salas} dc={dc} />
       <Publicaciones liga={liga} ir={ir} />
       <LosQueMandan liga={liga} ir={ir} />
       <Sola ir={ir} dc={dc} drops={drops} P={P} />
