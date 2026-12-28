@@ -13,7 +13,8 @@
 @media(hover:hover) and (pointer:fine){.mdz-b:hover{background:#fff;color:#111}}
 @media(max-width:740px){
 .mdz-b,.nv:has(.nv-fl.f-lob) .mdz-b{left:14px;right:auto;bottom:calc(84px + var(--sb,0px));width:52px;height:52px}
-.nv:has(.ulr) .mdz-b,.nv:has(.nv-fl.f-lob):has(.ulr) .mdz-b{bottom:calc(150px + var(--sb,0px))}
+.nv:has(.ulr) .mdz-b{bottom:calc(150px + var(--sb,0px))}
+.nv:has(.nv-fl.f-lob):has(.ulr) .mdz-b{bottom:calc(84px + var(--sb,0px))}
 .mdz-b>svg{width:26px;height:26px}
 }
 .mdz-d{display:grid;justify-items:center;gap:14px;color:#fff}

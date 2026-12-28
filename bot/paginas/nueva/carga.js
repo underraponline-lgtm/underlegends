@@ -45,6 +45,8 @@
 
     // ── el sonido: la firma de ese fondo y, si sonó, la de salir. El navegador sólo lo deja si ya tocaste la página o la
     // visitas mucho; si no, espera un toque mientras carga, y si no tocas entra callada. En una vuelta corta, callada
+    // 📱 Safari en iPhone nunca lo deja sin un toque: se baja desde el principio (antes se pedía al tocar y llegaba tarde) y en
+    // pantallas táctiles se dice que se toque (`lg-son`, 28/12/2026)
     var ax = null, bf = {}, ya = !primera || !!obj('lg:ajx').callado || !!(navigator.connection && navigator.connection.saveData), sono = false;
     var baja = function (k) {
       if (!bf[k]) bf[k] = fetch(G.r2 + '/web/carga-' + k + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (b) { return ax.decodeAudioData(b); }).catch(function () { return null; });
@@ -58,12 +60,19 @@
         s.buffer = b; g.gain.value = v; s.connect(g); g.connect(ax.destination); s.start();
       });
     };
-    var una = function () { if (ya || h.classList.contains('lg-sale') || !ax || ax.state !== 'running') return; ya = true; sono = true; toca(G.n, 0.8); baja('sale'); };
+    var son = null;
+    var una = function () { if (ya || h.classList.contains('lg-sale') || !ax || ax.state !== 'running') return; ya = true; sono = true; if (son) son.remove(); toca(G.n, 0.8); baja('sale'); };
     var dedo = function () { if (!ax || ya) return; if (ax.state === 'running') una(); else ax.resume().then(una, function () { /* no deja */ }); };
     var OIDOS = ['pointerdown', 'keydown', 'touchend'];
     if (!ya) {
-      try { ax = new (W.AudioContext || W.webkitAudioContext)(); if (ax.state === 'running') baja(G.n); } catch (e) { ax = null; ya = true; }
+      try { ax = new (W.AudioContext || W.webkitAudioContext)(); baja(G.n); } catch (e) { ax = null; ya = true; }
       OIDOS.forEach(function (e) { addEventListener(e, dedo, { passive: true, capture: true }); });
+      if (ax) setTimeout(function () {
+        if (ya || ax.state === 'running' || !matchMedia('(pointer: coarse)').matches) return;
+        son = document.createElement('span'); son.className = 'lg-son';
+        son.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg>Toca y suena';
+        el.appendChild(son);
+      }, 500);
     }
 
     // ── entra: la letra lista, y la foto decodificada antes de mostrarla ──

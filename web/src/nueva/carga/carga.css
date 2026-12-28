@@ -189,3 +189,9 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
 @media(max-width:899.98px) and (min-aspect-ratio:1/2) and (max-aspect-ratio:4/5){#lg-carga:not([data-f=afiches]) .lg-img{inset:-12% 0 12%;background-position:50% 0}}
 @media(min-width:600px) and (max-width:899.98px){#lg-carga .lg-pie[data-q]:not([data-q=""])::before{font-size:32px}}
 @media(max-width:899.98px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:4/5){#lg-carga:not([data-f=afiches]) .lg-img{inset:-24% 0 24%;-webkit-mask-image:linear-gradient(#000 78%,transparent 97%);mask-image:linear-gradient(#000 78%,transparent 97%)}}#lg-carga.lg-toca{cursor:pointer}/* el nido en tableta: baja un poco para que el logo no tape las fotos */@media(max-width:899.98px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:4/5){#lg-carga[data-f=afiches] .lg-img{background-position:50% 38%}}
+/* 📱 en el teléfono el sonido espera un toque: se dice */
+#lg-carga .lg-son{position:absolute;z-index:5;left:16px;top:calc(84px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:9px 13px 9px 10px;background:#ffd84d;color:#111;font:900 17px/1 Archivo,Impact,sans-serif;font-stretch:80%;animation:lg-son .25s ease-out both}
+#lg-carga .lg-son svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#lg-carga .lg-son path+path{fill:none}
+@keyframes lg-son{from{opacity:0}}
+.lg-sale #lg-carga .lg-son{display:none}

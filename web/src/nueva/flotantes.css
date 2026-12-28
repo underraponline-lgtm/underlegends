@@ -410,3 +410,8 @@
 .nv-fl.f-ula .flo{right:calc(var(--pzr,22px) + 86px)}
 .nv-fl.f-ula .cir.fila{right:calc(var(--pzr,22px) + 164px)}
 }
+/* el celular: ULAYA en la esquina, los premios encima y lo que tienes ahora más arriba, igual en todas (28/12/2026) */
+@media(max-width:740px){
+.nv-fl.f-ula .flo{bottom:calc(158px + var(--sb,0px))}
+.nv-fl.f-ula .cir{bottom:calc(224px + var(--sb,0px))}
+}

@@ -1,7 +1,7 @@
 // 🔎 QUIEN PRUEBA LA PÁGINA NUEVA ANTES DE QUE ABRA (Dlx, 27/12/2026: él, los socios, el staff y los beta testers). Una línea arriba de
 // todo, que se va al bajar: decir qué falla sin salir de donde está, y volver a la página de hoy. El día que abra para todos
 // (`NUEVA_PARA_TODOS` de web/montar.py, `__lgTodos`) no se dibuja más.
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Boton, Hoja } from './piezas.jsx';
 import { Probador } from '../probador.jsx';
 import { usarCss } from '../css.js';
@@ -51,18 +51,32 @@ function Falla({ donde, onListo }) {
   );
 }
 
+/** Lo mismo que la línea de arriba, en «Tú»: para quien la quitó (Dlx, 28/12/2026: «que se pueda quitar») */
+export function DePrueba({ cerrar }) {
+  if (W.__lgTodos) return null;
+  return (
+    <p className="pie2"><button type="button" className="lk" onClick={() => { cerrar(); W.dispatchEvent(new Event('lg:falla')); }}>Algo falla</button>
+      <button type="button" className="lk" onClick={aLaDeHoy}>Ver la página de hoy</button></p>
+  );
+}
+
+const FUERA = 'lg:prueba-no';
 export function Probando({ dc, ruta, seccion }) {
   usarCss('n-probando', CSS);
   const [abre, setAbre] = useState(false);
+  const [fuera, setFuera] = useState(() => { try { return !!localStorage.getItem(FUERA); } catch (e) { return false; } });
+  useEffect(() => { const f = () => setAbre(true); W.addEventListener('lg:falla', f); return () => W.removeEventListener('lg:falla', f); }, []);
+  const quitar = () => { setFuera(true); try { localStorage.setItem(FUERA, '1'); } catch (e) { /* se quita por esta visita */ } };
   if (!dc || W.__lgTodos) return null;
   const donde = ((ruta.pagina || 'lobby') + (ruta.partes[0] ? '/' + ruta.partes[0] : '')).toLowerCase().replace(/[^a-z0-9/_-]+/g, '-').slice(0, 60);
   return (
     <>
-      <div className="pbn" role="region" aria-label="Página de prueba">
+      {fuera ? null : <div className="pbn" role="region" aria-label="Página de prueba">
         <p><b>Página nueva, de prueba.</b><span> Lo que hagas aquí es de verdad: compras, comentarios y votos cuentan.</span></p>
         <button type="button" onClick={() => setAbre(true)}>Algo falla</button>
         <button type="button" onClick={aLaDeHoy}>Ver la de hoy</button>
-      </div>
+        <button type="button" className="pbn-x" aria-label="Quitar este aviso" title="Quitar este aviso" onClick={quitar}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+      </div>}
       <Hoja abierta={abre} alCerrar={() => setAbre(false)} titulo="¿Qué falla?">{abre ? <Falla donde={donde} onListo={() => setAbre(false)} /> : null}</Hoja>
       <div className="nv-hoy"><Suspense fallback={null}><Probador dc={dc} pag={seccion} /></Suspense></div>
     </>

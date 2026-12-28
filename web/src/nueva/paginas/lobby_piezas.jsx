@@ -9,7 +9,7 @@ import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.js
 import { conCrewsVivas } from '../../crews.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Bandera, Cara, Escudo, Foto } from '../piezas.jsx';
-import { cercaTx, gpsGuardado, km } from './plazas_util.jsx';
+import { cercaTx, gpsGuardado, guardarGps, km } from './plazas_util.jsx';
 import { miniatura, useCatalogo } from './videos_datos.jsx';
 import { pedirLista } from './eventos_util.jsx';
 import { useDetalle } from './ligas_util.jsx';
@@ -131,11 +131,15 @@ export function Rueda({ gente = 0, hablan = 0, yo }) {
   );
 }
 
-// ── rapea en la calle: las fechas de las plazas, con el día en negro, y las ciudades arriba ──
+// ── rapea en la calle: las fechas más cerca de ti (Dlx, 28/12/2026), con el día en negro, y las ciudades arriba. Desde dónde: la
+// ubicación que diste, o la zona de tu conexión (`geo` de `/api/plazas`, la misma que usa Plazas). El permiso se pide sólo si lo tocas ──
 export function Plazas({ liga, ir, d }) {
   const [ciu, setCiu] = useState('');
-  const [cerca, setCerca] = useState(false);
-  const gps = useMemo(() => gpsGuardado(), []);
+  const [cerca, setCerca] = useState(true);
+  const [gps, setGps] = useState(() => gpsGuardado());
+  const [pide, setPide] = useState('');
+  const zona = d && d.geo && Number.isFinite(d.geo.lat) && Number.isFinite(d.geo.lng) ? d.geo : null;
+  const yo = gps || zona;
   const todas = useMemo(() => {
     if (!d) return [];
     const hoy = liga.diaClave(liga.ahora);
@@ -143,29 +147,45 @@ export function Plazas({ liga, ir, d }) {
     (d.plazas || []).forEach((p) => { if (p && p.ig) por[p.ig] = p; });
     return (d.eventos || []).filter((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.fecha || '')) && e.fecha >= hoy && por[e.ig])
       .sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0))
-      .map((e) => { const p = por[e.ig]; return { e, p, hoy: e.fecha === hoy, km: gps && Number.isFinite(p.lat) && Number.isFinite(p.lng) ? km(gps, p) : null }; });
-  }, [d, liga, gps]);
+      .map((e) => { const p = por[e.ig]; return { e, p, hoy: e.fecha === hoy, km: yo && Number.isFinite(p.lat) && Number.isFinite(p.lng) ? km(yo, p) : null }; });
+  }, [d, liga, yo]);
   const ciudades = useMemo(() => {
-    const n = {};
-    todas.forEach(({ p }) => { const c = limpio(p.ciudad || ''); if (c) n[c] = (n[c] || 0) + 1; });
-    return Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b)).slice(0, 4);
+    const n = {}, k = {};
+    todas.forEach(({ p, km: x }) => { const c = limpio(p.ciudad || ''); if (c) { n[c] = (n[c] || 0) + 1; k[c] = Math.min(k[c] === undefined ? Infinity : k[c], x === null ? Infinity : x); } });
+    return Object.keys(n).sort((a, b) => (k[a] === k[b] ? 0 : k[a] - k[b]) || n[b] - n[a] || a.localeCompare(b)).slice(0, 4);
   }, [todas]);
   if (!todas.length) return null;
   let filas = ciu ? todas.filter(({ p }) => limpio(p.ciudad || '') === ciu) : todas;
-  if (cerca && gps) filas = filas.filter((x) => x.km !== null).sort((a, b) => a.km - b.km);
+  // de cada plaza, su próxima fecha: si no, la de al lado llenaba las cuatro
+  const desde = !ciu && cerca && !!yo;
+  if (desde) filas = filas.filter((x, i) => x.km !== null && filas.findIndex((y) => y.e.ig === x.e.ig) === i).sort((a, b) => a.km - b.km);
   filas = filas.slice(0, 4);
+  const pedir = () => {
+    setCiu('');
+    if (gps) { setCerca((v) => !v || !!ciu); return; }
+    setCerca(true);
+    if (!navigator.geolocation) { setPide('no'); return; }
+    setPide('va');
+    navigator.geolocation.getCurrentPosition((x) => {
+      const g = { lat: Math.round(x.coords.latitude * 100) / 100, lng: Math.round(x.coords.longitude * 100) / 100 };
+      guardarGps(g); setGps(g); setPide('');
+    }, () => setPide('no'), { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  };
+  const nota = pide === 'va' ? 'Buscando dónde estás' : pide === 'no' ? 'No pudimos ver tu ubicación. ' + (zona ? 'Vamos por tu conexión.' : 'Elige una ciudad.')
+    : !desde || !filas.length ? '' : filas[0].km > 300 ? 'Cerca de ti no hay fechas anotadas. Éstas son las que te quedan más cerca.' : gps ? '' : 'Por tu conexión, más o menos.';
   return (
     <section className="pla pap cla" aria-label="Rapea en la calle">
       <i className="ras" style={{ top: -43 }} />
       <div className="an">
         <div className="fil2"><h2>Rapea en la calle</h2><button type="button" className="lk" onClick={() => ir('plazas')}>Ver el mapa</button></div>
         <div className="ciu" id="ciu" role="group" aria-label="Desde dónde">
-          <button type="button" className="ubi" id="ubi" aria-pressed={cerca && !!gps} onClick={() => { if (!gps) return ir('plazas'); setCiu(''); setCerca((v) => !v); return undefined; }}>
+          <button type="button" className="ubi" id="ubi" aria-pressed={desde} onClick={pedir}>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2m0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600" /></svg><span>Cerca de mí</span>
           </button>
           {ciudades.length ? <span className="ocu">o elige una ciudad</span> : null}
-          {ciudades.map((c) => <button key={c} type="button" aria-pressed={ciu === c} onClick={() => { setCerca(false); setCiu(ciu === c ? '' : c); }}>{c}</button>)}
+          {ciudades.map((c) => <button key={c} type="button" aria-pressed={ciu === c} onClick={() => setCiu(ciu === c ? '' : c)}>{c}</button>)}
         </div>
+        {nota ? <p className="lb-plz" role="status">{nota}</p> : null}
         <ul id="plz">{filas.map(({ e, p, hoy, km: k }) => {
           const [a, m, dd] = e.fecha.split('-').map(Number);
           const sem = new Date(Date.UTC(a, m - 1, dd)).getUTCDay();

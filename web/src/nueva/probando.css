@@ -3,6 +3,8 @@
 .pbn b{font-weight:800}
 .pbn button{flex:none;min-height:48px;padding:0 12px;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;color:#111}
 .pbn button:active{scale:.97}
+.pbn .pbn-x{display:grid;place-items:center;width:44px;padding:0;margin-left:2px}
+.pbn-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.4}
 .pbn-f{display:grid;gap:12px}
 .pbn-f label{font-weight:800}
 .pbn-f textarea{width:100%;min-height:120px;padding:14px;font:inherit;font-size:17px;color:#111;background:#fff;border:3px solid #111;border-radius:0;resize:vertical}
@@ -10,7 +12,7 @@
 .pbn-e{min-height:24px;font-weight:800}
 .pbn-bs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 @media(max-width:759px){
-.pbn{padding-inline:16px 6px}
+.pbn{padding-inline:14px 2px;gap:4px 2px}
 .pbn p span{display:none}
 .pbn button{padding-inline:8px}
 }

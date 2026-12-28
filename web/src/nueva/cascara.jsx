@@ -11,6 +11,7 @@ import { RED_NOMBRE, RED_SVG } from '../redes_ico.jsx';
 import { Bandera, Boton, Cara, Escudo, Hoja, Tarjeta, escena } from './piezas.jsx';
 import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 import { Abajo, useBarra } from './barra.jsx';
+import { DePrueba } from './probando.jsx';
 import { esQuieta } from './rutas.js';
 import { quiereCamino } from './una_dia.js';
 import { burbuja } from './ulaya_burbuja.js';
@@ -258,6 +259,7 @@ function Yo({ liga, dc, ir, cerrar }) {
         <button type="button" className="lk" onClick={() => va('guia')}>Ayuda</button>
         <button type="button" className="lk" onClick={() => { cerrar(); if (W.cuentaSalir) setTimeout(() => W.cuentaSalir(), 0); }}>Salir</button>
       </p>
+      <DePrueba cerrar={cerrar} />
     </div>
   );
 }

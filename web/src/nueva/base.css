@@ -415,6 +415,15 @@ img[src$="k-pdt.webp"],img[src$="k-caja.webp"]{object-fit:contain}
 .cab .ula.ula-lob>button i{right:-5px;top:-5px;width:28px;height:28px;font-size:19px;line-height:28px}
 }
 
+/* en el celular también, en su lugar de la maqueta: encima de la barra (Dlx, 28/12/2026) */
+@media(max-width:740px){
+.cab .ula.ula-lob{display:flex;position:fixed;z-index:56;right:14px;bottom:calc(84px + var(--sb,0px))}
+.nv:has(.lb .pop) .cab .ula.ula-lob{visibility:hidden}
+.cab .ula.ula-lob>button,.cab .ula.ula-lob>button img{width:56px;height:56px;margin:0}
+.cab .ula.ula-lob>button img{border-width:3px;box-shadow:3px 4px 0 rgba(3,3,4,.7)}
+.cab .ula.ula-lob>button i{right:-4px;top:-5px;width:24px;height:24px;font-size:17px;line-height:24px}
+}
+
 /* ── lo de Tu cuenta → La app: menos animaciones, letra grande y alto contraste (las clases las pone la app, como hoy) ── */
 .nv.calma *,.nv.calma *:before,.nv.calma *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .nv.ax-l1{zoom:1.12;--ax-z:1.12}
