@@ -24,6 +24,13 @@ export async function pide(ruta, cuerpo) {
 export const porque = (j) => ({ red: 'No hay conexión. Prueba de nuevo.', 401: 'Tu sesión venció. Entra de nuevo.', 403: 'Tu rol no puede hacer esto.', sesion: 'Tu sesión venció. Entra de nuevo.' }[(j && (j.error || j.status)) || '']
   || (j && j.status === 401 ? 'Tu sesión venció. Entra de nuevo.' : j && j.status === 403 ? 'Tu rol no puede hacer esto.' : 'No se pudo guardar. Prueba de nuevo.'));
 
+// 💾 EL DASHBOARD ABRE SIEMPRE (28/12/2026, Dlx: «me debería abrirlo siempre»). Lo último que se leyó bien queda en este aparato, y si el
+// servidor no contesta se abre eso, con su hora. Es de una sola cuenta y se borra al salir (`cerrarSesion()` de cuenta.js) o si pierde el permiso
+const CAJA = 'lg-dash';
+const guardaCopia = async (id, d) => { try { await (await W.caches.open(CAJA)).put('/dash-copia', new Response(JSON.stringify({ id, t: Date.now(), d }))); } catch (e) { /* sin lugar o sin caché: sigue igual */ } };
+const leeCopia = async (id) => { try { const r = await (await W.caches.open(CAJA)).match('/dash-copia'), j = r ? await r.json() : null; return j && j.id === id && j.d ? j : null; } catch (e) { return null; } };
+const borraCopia = () => { try { W.caches.delete(CAJA).catch(() => {}); } catch (e) { /* no había */ } };
+
 /** Todo lo del Dashboard: `{ cargando, sinCuenta, no, error, d }` y con qué ponerlo al día */
 export function useDueno(dc) {
   const [st, setSt] = useState({ cargando: true }), [vez, setVez] = useState(0);
@@ -32,10 +39,12 @@ export function useDueno(dc) {
     if (!id) { setSt({ sinCuenta: true }); return undefined; }
     let vivo = true;
     // si la conexión se corta, prueba otra vez sola antes de decir que no se pudo
-    pide('dueno').then((j) => (j.status === 0 || j.status >= 500 ? new Promise((r) => setTimeout(r, 1500)).then(() => (vivo ? pide('dueno') : j)) : j)).then((j) => {
+    pide('dueno').then((j) => (j.status === 0 || j.status >= 500 ? new Promise((r) => setTimeout(r, 1500)).then(() => (vivo ? pide('dueno') : j)) : j)).then(async (j) => {
+      const cae = !j.ok && (j.status === 0 || j.status === 429 || j.status >= 500), c = cae ? await leeCopia(id) : null;
       if (!vivo) return;
-      if (j.ok) setSt({ d: j, t: Date.now() });
-      else setSt((x) => (x.d && j.status !== 401 && j.status !== 403 ? x : j.status === 403 ? { no: true } : j.status === 401 ? { sinCuenta: true } : { error: j.error }));
+      if (j.ok) { setSt({ d: j, t: Date.now() }); guardaCopia(id, j); return; }
+      if (j.status === 401 || j.status === 403) borraCopia();
+      setSt((x) => (x.d && cae ? Object.assign({}, x, { copia: true }) : c ? { d: c.d, t: c.t, copia: true } : x.d && j.status !== 401 && j.status !== 403 ? x : j.status === 403 ? { no: true } : j.status === 401 ? { sinCuenta: true } : { error: j.error, cae: j.status >= 500 }));
     });
     return () => { vivo = false; };
   }, [id, vez]);

@@ -7,6 +7,7 @@ import { quienMira } from '../../liga.js';
 import { escena } from '../piezas.jsx';
 import maq from './dash_maq.css?inline';
 import css from './dash.css?inline';
+import { diaDicho, horaCorta } from './dash_gente_piezas.jsx';
 import { PARTES } from './dash_partes.js';
 import { Bt, Cargando, cls, cuentaCola, entrar, useDueno, useGuardar } from './dash_nucleo.jsx';
 
@@ -74,7 +75,8 @@ export default function Dash({ liga, ruta, ir }) {
       <div className="sf-vi"><div className="an"><h1 className="ocu">{m ? 'Mods: corregir la página' : 'Dashboard: lo que hay que contestar hoy'}</h1>
         <div role="group" aria-label="Las dos herramientas del equipo"><button type="button" className="gr" aria-pressed={!m} onClick={() => va('hoy')}>Dashboard{D && D.n.total && m ? <i>{D.n.total}</i> : null}</button><button type="button" className="gr" aria-pressed={m} onClick={() => va('mods')}>Mods</button></div>
         {D ? (D.owner ? <span className="sf-yo d"><b>{d.yo || 'Dlx'}</b><i>, ves todo</i></span> : <span className="sf-yo"><b>{d.yo || 'Equipo'}</b><i>, ves lo del equipo</i></span>) : null}</div></div>
-      {!D ? <div className="sf-pb"><div className="an sf-solo">{st.error ? <div className="sf-c"><h3 className="gr">No se pudo abrir</h3><p>Puede ser tu conexión. Prueba de nuevo.</p><Bt k="v" onClick={otraVez}>Probar de nuevo</Bt></div> : <Cargando t="Abriendo el Dashboard" />}</div></div>
+      {D && st.copia ? <div className="sf-copia" role="status"><div className="an"><p><b>Sin servidor ahora.</b> Ves lo guardado {diaDicho(st.t)} a las {horaCorta(st.t)}. Puedes mirar, pero no guardar cambios.</p><Bt k="n" onClick={otraVez}>Probar de nuevo</Bt></div></div> : null}
+      {!D ? <div className="sf-pb"><div className="an sf-solo">{st.error ? <div className="sf-c"><h3 className="gr">No se pudo abrir</h3><p>{st.cae ? 'El servidor no contesta. Si llegó a su tope del día, vuelve solo a las ' + horaCorta((Math.floor(Date.now() / 864e5) + 1) * 864e5) + '.' : 'Puede ser tu conexión. Prueba de nuevo.'}</p><Bt k="v" onClick={otraVez}>Probar de nuevo</Bt></div> : <Cargando t="Abriendo el Dashboard" />}</div></div>
         : m ? <Suspense fallback={<div className="an"><Cargando /></div>}><Mods D={T} partes={ruta.partes} /></Suspense>
           : (
             <div className="sf-pb"><div className="an">

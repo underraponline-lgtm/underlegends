@@ -385,6 +385,8 @@ function refrescarVerificado() {
   }).catch(function () { /* queda como estaba */ });
 }
 function cerrarSesion() {
+  // 💾 la copia del Dashboard de este aparato se va con la sesión (web/src/nueva/paginas/dash_nucleo.jsx)
+  try { if (window.caches) caches.delete('lg-dash').catch(function () {}); } catch (e) { /* no había */ }
   DC_TOKEN = null;
   BILL = null;
   VERIF = null;
