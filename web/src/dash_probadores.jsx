@@ -7,6 +7,8 @@ import { usarCss } from './css.js';
 import { limpio, num, siglaDe } from './liga.js';
 import { DosToques } from './piezas.jsx';
 import { Barra } from './probador_barra.jsx';
+import { irALaNueva } from './probar_nueva.jsx';
+import { pedirRacha } from './racha.js';
 import CSS from './css/dash_probadores.css?inline';
 
 usarCss('dash_probadores', CSS);
@@ -246,8 +248,9 @@ export function Probadores({ dir, sec, nombreSecc }) {
       {d.nueva ? sec('pb-nueva', 'QUIÉN VE LA PÁGINA NUEVA', d.todo ? 'se abre y se cierra al momento' : 'lo abre Dlx', <>
         <ul className="pbd-l">{PUERTAS.map(([k, t, que]) => <li key={k}><b>{t}</b> <span>{que}</span>
           <button type="button" className={'btn chico ' + (d.nueva[k] ? 'verde' : 'borde2')} aria-pressed={!!d.nueva[k]} disabled={ocup || !d.todo}
-            onClick={() => hacer({ op: 'nueva', puerta: k, si: !d.nueva[k] })}>{d.nueva[k] ? 'La ven' : 'Cerrada'}</button></li>)}</ul>
-        <p className="db-tx">A quien no le toca, la página de siempre. Quien la ve la encuentra la próxima vez que abra la página, y vuelve a la de hoy cuando quiera con «Ver la de hoy».</p>
+            onClick={() => hacer({ op: 'nueva', puerta: k, si: !d.nueva[k] }, pedirRacha)}>{d.nueva[k] ? 'La ven' : 'Cerrada'}</button></li>)}</ul>
+        {d.todo && d.nueva.yo ? <button type="button" className="btn verde" disabled={ocup} onClick={async () => { setOcup(true); await pedirRacha(); irALaNueva('/freestyle-rap/'); }}>Abrir la página nueva</button> : null}
+        <p className="db-tx">A quien no le toca, la página de siempre. Al resto le sale un botón amarillo, «Probar la página nueva», cuando abre la página. Vuelve a la de hoy cuando quiera con «Ver la de hoy».</p>
       </>) : null}
       {sec('pb-grupos', 'LOS TRES GRUPOS', 'entran por turnos', <div className="pbd-gs">{d.grupos.map((g) => <Grupo key={g.g + g.desde + g.hasta} g={g} d={d} hacer={hacer} ocup={ocup} />)}</div>)}
       {sec('pb-sumar', 'A QUIÉN AÑADIR', 'con la razón al lado', <Sumar d={d} dir={dir} hacer={hacer} ocup={ocup} />)}

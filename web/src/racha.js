@@ -45,7 +45,13 @@ export function pedirRacha() {
     try {
       const id = W.DC && W.DC.id;
       if (d && d.racha && id) {
-        if (d.nueva) localStorage.setItem('lg:nueva', JSON.stringify({ id: String(id), t: Date.now() }));
+        if (d.nueva) {
+          // la primera vez esta pestaña ya abrió la de hoy: se le ofrece pasar (web/src/probar_nueva.jsx), sin recargar a ciegas dos veces
+          let m = null;
+          try { m = JSON.parse(localStorage.getItem('lg:nueva') || 'null'); } catch (e) { /* mal escrita: como si no estuviera */ }
+          if (W.__lgCual !== 'nueva' && (!m || String(m.id) !== String(id) || Date.now() - m.t > 7 * 864e5)) W.__lgRecien = 1;
+          localStorage.setItem('lg:nueva', JSON.stringify({ id: String(id), t: Date.now() }));
+        }
         else localStorage.removeItem('lg:nueva');
       }
     } catch (e) { /* sin almacenamiento */ }
