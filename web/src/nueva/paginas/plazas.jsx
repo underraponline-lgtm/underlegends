@@ -172,7 +172,7 @@ function useVoy({ R, cuenta, dice }) {
       setYo((x) => Object.assign({}, x, { [e.id]: si }));
       const j = await fetch('/api/plazas/voy', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: e.id, si }) }).then((r) => r.json()).catch(() => null);
       if (j && j.ok) dice(si ? 'Listo, dijiste que vas' : 'Ya no vas');
-      else { setYo((x) => Object.assign({}, x, { [e.id]: !si })); dice('No se pudo guardar. Prueba de nuevo.'); }
+      else { setYo((x) => Object.assign({}, x, { [e.id]: !si })); dice({ paso: 'Esa fecha ya pasó.', muchas: 'Ya dijiste que vas a 40 fechas. Quita una para sumar otra.' }[j && j.error] || 'No se pudo guardar. Prueba de nuevo.'); }
     },
   };
 }
