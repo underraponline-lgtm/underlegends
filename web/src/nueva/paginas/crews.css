@@ -196,7 +196,7 @@
 @media(max-width:430px){.cm-fc .nu dd{font-size:21px}}
 .cm-ec .pa em{border-radius:50%}
 .cm-fv,.cm-fc .es{background-size:cover!important;background-position:center!important}
-.cm-fo2{height:189px}
+.cm-fo2{height:253px}
 #cmap .cm-fo2{margin-top:10px;height:auto}
 @media(max-width:740px){.cm-fo2.co{grid-template-columns:none!important;grid-template-rows:repeat(3,56px);grid-auto-flow:column;grid-auto-columns:56px;height:200px;overflow-x:auto;scrollbar-width:none;padding:5px;margin-inline:-5px;overscroll-behavior-x:contain}}
 @media(max-width:740px){.cm-fo2.co button{width:56px;height:56px;max-height:none}}
