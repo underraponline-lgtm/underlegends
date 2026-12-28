@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { limpio, quienMira } from '../../liga.js';
 import { PREVIA_S, filasDe, useGrabados } from '../../grabado.js';
-import { Boton, Escudo, useLiga } from '../piezas.jsx';
+import { Boton, Cara, Escudo, Tarjeta, useLiga } from '../piezas.jsx';
 import { conEscena, conPuesto, diaCorto, gano, ladoTxt, mmss, nombreLl, nombreSv, pl } from './eventos_util.jsx';
 
 const RONDA = { dieciseisavos: 'Dieciseisavos', octavos: 'Octavos', cuartos: 'Cuartos', semifinales: 'Semifinal', semifinal: 'Semifinal', tercer: 'Tercer puesto', final: 'Final' };
@@ -91,14 +91,14 @@ function Reloj({ y, suena }) {
 }
 
 /** Una batalla para escuchar. `S`: lo de `useSonando()` */
-export function FilaBatalla({ ll, titulo, xs, y, S }) {
+export function FilaBatalla({ ll, titulo, xs, y, S, gano: quien = '' }) {
   const liga = useLiga();
   const esta = String(S.ll) === String(ll) && S.y && String(S.y.k) === String(y.k);
   return (
     <button type="button" className={'ev-gb' + (esta ? ' es' : '') + (esta && S.on ? ' so' : '')} aria-pressed={!!(esta && S.on)}
       onClick={() => tocar(ll, titulo, xs, y.k)}>
       <span className="pl" aria-hidden="true" />
-      <span><b>{vsTxt(y, liga)}</b><small>{rondaTxt(y.ronda)}{y.tuya ? <>{rondaTxt(y.ronda) ? ', ' : ''}<mark>la tuya, entera</mark></> : y.previa ? (rondaTxt(y.ronda) ? ', ' : '') + 'un adelanto' : ''}</small></span>
+      <span><b>{vsTxt(y, liga)}</b><small>{rondaTxt(y.ronda)}{y.tuya ? <>{rondaTxt(y.ronda) ? ', ' : ''}<mark>la tuya, entera</mark></> : y.previa ? (rondaTxt(y.ronda) ? ', ' : '') + 'un adelanto' : ''}</small>{quien ? <span className="lv-gz">Ganó {quien}</span> : null}</span>
       {esta ? <Reloj y={y} suena /> : <time>{mmss(largoDe(y))}</time>}
       {esta ? <Avance y={y} /> : <u />}
     </button>
@@ -142,6 +142,7 @@ export function BarraSonando({ alTitulo }) {
   );
 }
 
+const conPlato = (sv) => conEscena(sv, 'linear-gradient(90deg,rgba(3,3,4,.35),rgba(3,3,4,.86) 60%),');
 /** El panel de un evento grabado: quién ganó, sus batallas y los botones */
 function Panel({ liga, e, abrirLlave, ir }) {
   const G = useGrabados(e.ll, quienId());
@@ -151,14 +152,15 @@ function Panel({ liga, e, abrirLlave, ir }) {
   const ll = (liga.d.llaves || {})[e.ll] || null;
   const titulo = nombreLl(liga, ll, e.nombre);
   const camp = conPuesto(liga, ll, 'Campeón');
+  const conTj = camp.filter((x) => x.k && liga.cartaUrl(x.k, 'temporada')).slice(0, 3);
   const hoyK = liga.diaClave(liga.ahora);
   const esta = String(S.ll) === String(e.ll);
   return (
     <>
-      <div className="ev-pt" style={conEscena(e.sv)}>
-        <b className="ev-tg">{titulo}</b>
-        <span>{nombreSv(liga, e.sv)}{e.dia ? ', ' + diaCorto(e.dia, hoyK).toLowerCase() : ''}{camp.length ? '. ' + gano(camp) : ''}</span>
-      </div>
+      <div className="ft-sc"><div className="ft-pr" style={conPlato(e.sv)}>
+        {conTj.length ? <span>{conTj.map((x) => <Tarjeta key={x.k} k={x.k} chica />)}</span> : camp.length ? <span>{camp.slice(0, 3).map((x, i) => <Cara key={i} k={x.k} n={x.n} t={104} className="ev-k" />)}</span> : null}
+        <div><b className="ev-tg">{titulo}</b><small>{nombreSv(liga, e.sv)}{e.dia ? ', ' + diaCorto(e.dia, hoyK).toLowerCase() : ''}</small>{camp.length ? <small>{gano(camp)}</small> : null}</div>
+      </div></div>
       <div className="ev-gx" role="status" aria-busy={G === undefined}>
         {xs.map((y) => <FilaBatalla key={y.k} ll={e.ll} titulo={titulo} xs={xs} y={y} S={S} />)}
         {G === undefined ? <p className="ev-gv">Cargando las batallas</p> : null}

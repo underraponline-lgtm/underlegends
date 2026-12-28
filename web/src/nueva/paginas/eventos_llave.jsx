@@ -8,11 +8,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { limpio, norm, num } from '../../liga.js';
 import { PREVIA_S, filasDe, useGrabados } from '../../grabado.js';
 import { useAplausos } from '../../aplausos.js';
+import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.jsx';
+import { entrar } from './comunidad_util.jsx';
 import { usarCss } from '../../css.js';
 import css from './eventos.css?inline';
 import { Boton, Cara, Escudo, Foto, Tarjeta, Vacio } from '../piezas.jsx';
 import { W, copiar, diaLargo, enlaceLlave, escena, formatoTxt, ju, ladoTxt, mmss, nombreLl, nombreSv, pl, pubsDe, quieto } from './eventos_util.jsx';
 import { BajarAudio, BarraSonando, FilaBatalla, alternar, enOrden, mover, quienId, saltar, tocar, useAvance, useSonando, vsTxt } from './eventos_grabaciones.jsx';
+import { llano, miniatura, useCatalogo } from './videos_datos.jsx';
 
 const ORD_P = ['En pie', 'Campeón', 'Subcampeón', 'Tercero', 'Tercer puesto', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
 const CORTO = { Campeón: '1.º', Subcampeón: '2.º', Tercero: '3.º', 'Tercer puesto': '3.º', Cuarto: '4.º', Semifinal: 'Semi', Cuartos: 'Cua', Octavos: 'Oct' };
@@ -119,6 +122,50 @@ function Controles({ ll, titulo, xs, S }) {
   );
 }
 
+/** «¿Qué te pareció?»: los comentarios de la publicación de este evento, aquí mismo */
+function Comentarios({ liga, it }) {
+  useComentarios();
+  const [tx, setTx] = useState('');
+  const [msg, setMsg] = useState('');
+  const [va, setVa] = useState(false);
+  const todos = delHilo(it, Date.now());
+  const manda = async (e) => {
+    e.preventDefault();
+    if (!tx.trim() || va) return;
+    if (!quienId()) { entrar(); return; }
+    setVa(true); setMsg('');
+    let r = null;
+    try { r = await comentar(it, tx.trim()); } catch (x) { r = { ok: false, msg: 'Sin conexión: prueba de nuevo.' }; }
+    setVa(false);
+    if (r.ok) setTx(''); else setMsg(r.msg || '');
+  };
+  return (
+    <>
+      <ul id="evcu">{todos.slice(-6).map((c) => <li key={c.id}><b>{autorDe(liga, c)}{c.et === 's' ? ', simulado' : ''}</b> {c.tx}</li>)}</ul>
+      <form id="evcf" onSubmit={manda}>
+        <label className="ev-ocu" htmlFor="evci">Tu comentario</label>
+        <input id="evci" maxLength={200} autoComplete="off" value={tx} onChange={(e) => setTx(e.target.value)} placeholder={todos.length ? 'Di algo más' : 'Sé el primero en decir algo'} />
+        <button type="submit" disabled={va}>Enviar</button>
+      </form>
+      {msg ? <p role="status">{msg}</p> : null}
+    </>
+  );
+}
+
+/** «Lo mejor, en corto»: los cortos cuyo título nombra este evento y en los que sale su gente */
+function Cortos({ liga, ll, titulo, gente, ir }) {
+  const C = useCatalogo(liga);
+  const t = llano(titulo);
+  const xs = t.length < 6 || /sin (nombre|titulo)/.test(t) ? [] : (C.liga || []).filter((x) => x.co && (!x.sv || x.sv === ll.sv) && x.b.includes(t) && x.ks.some((k) => gente.has(k))).slice(0, 10);
+  if (!xs.length) return null;
+  return (
+    <section className="lv-vi" aria-label="Lo mejor, en corto"><div className="ev-an"><h3 className="ev-tg">Lo mejor, en corto</h3>
+      <div className="ev-vs">{xs.map((x) => (
+        <button type="button" key={x.i} onClick={() => ir('videos/' + x.i)}><img src={miniatura(x.i, 'alta')} alt="" loading="lazy" onError={(e) => { const z = e.currentTarget; const m = miniatura(x.i); if (z.src !== m) z.src = m; }} /><b>{x.t}</b></button>
+      ))}</div></div></section>
+  );
+}
+
 /**
  * La ventana de una llave. `n`: su número, o `null` para cerrarla. `abrir(n)`: pasa a otra llave (antes, después).
  * `alCerrar()`; `ir`: el de la página.
@@ -126,6 +173,7 @@ function Controles({ ll, titulo, xs, S }) {
 export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
   usarCss('n-eventos', css);
   const ref = useRef(null);
+  const [quienGano, setQuienGano] = useState(false);
   const llRef = useRef(null);
   const antes = useRef(null);
   const [L, otraVez] = useLlave(liga, n);
@@ -289,6 +337,8 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
         {notaDe(l.s) != null ? <i className={'lvn' + (N.mvp && partes(l.s).some((s) => String(s).replace(BANDERAS, '').trim().toLowerCase() === N.mvp) ? ' f' : '')} title="Su nota">{nota1(notaDe(l.s))}</i> : null}
       </button>
     );
+    const idsY = (z) => (z.nombres || []).reduce((o, s) => o.concat(partes(s).map(idDe)), []).sort().join('|');
+    const ganoDe = (y) => { const a = idsY(y); if (!a) return ''; const b = D.rondas.reduce((o, r) => o.concat(r.b), []).find((z) => a === z.lados.reduce((o, l) => o.concat(l.ids), []).sort().join('|')); return b ? ju(b.lados.filter((l) => l.g).reduce((o, l) => o.concat(partes(l.s).map((s) => nom(s))), [])) : ''; };
     const batalla = (b, j, conPliegue) => {
       const gs = b.lados.filter((l) => l.g), ps = b.lados.filter((l) => !l.g);
       const y = g ? g.find((z) => { const a = (z.nombres || []).reduce((o, s) => o.concat(partes(s).map(idDe)), []).sort().join('|'); return a && a === b.lados.reduce((o, l) => o.concat(l.ids), []).sort().join('|'); }) : null;
@@ -342,13 +392,14 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                   <Controles ll={n} titulo={titulo} xs={xs} S={S} />
                 </div>
                 <div className="lv-ls">
-                  <div className="lv-lh"><h3 className="ev-tg">La grabación</h3>
+                  <div className="lv-lh"><h3 className="ev-tg">{g.length >= D.bats ? 'La grabación completa' : 'La grabación'}</h3>
                     <p id="lvah">{String(S.ll) === String(n) && S.y ? vsTxt(S.y, liga) : g.length < D.bats ? 'Se ' + (g.length > 1 ? 'grabaron ' : 'grabó ') + g.length + ' de sus ' + D.bats + ' batallas' : g.length > 1 ? g.length + ' batallas, de la primera a la última' : 'La batalla entera'}</p></div>
                   <div className="lv-lb">
-                    {g.slice(0, 4).map((y) => <FilaBatalla key={y.k} ll={n} titulo={titulo} xs={xs} y={y} S={S} />)}
+                    {g.slice(0, 4).map((y) => <FilaBatalla key={y.k} ll={n} titulo={titulo} xs={xs} y={y} S={S} gano={quienGano ? ganoDe(y) : ''} />)}
                     {g.length > 4 ? <button type="button" className="lv-mas" aria-expanded={mas} onClick={() => setMas(!mas)}>{mas ? 'Mostrar menos' : 'Mostrar ' + (g.length - 4) + ' más'}</button> : null}
-                    {g.length > 4 && mas ? <div className="lv-rs">{g.slice(4).map((y) => <FilaBatalla key={y.k} ll={n} titulo={titulo} xs={xs} y={y} S={S} />)}</div> : null}
+                    {g.length > 4 && mas ? <div className="lv-rs">{g.slice(4).map((y) => <FilaBatalla key={y.k} ll={n} titulo={titulo} xs={xs} y={y} S={S} gano={quienGano ? ganoDe(y) : ''} />)}</div> : null}
                   </div>
+                  {g.some(ganoDe) ? <button type="button" className="ev-lk lv-qg" aria-pressed={quienGano} onClick={() => setQuienGano(!quienGano)}>{quienGano ? 'Esconder quién ganó' : 'Mostrar quién ganó'}</button> : null}
                   <BajarAudio G={G} ir={(r) => { cerrar(); ir(r); }} />
                 </div>
               </div>
@@ -380,16 +431,14 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
               {G === null && lista ? <p className="lv-na">Nadie la grabó.</p> : null}
             </div>
             <div className="lv-ka">
-              {U.length ? (
                 <>
                   <h3 className="ev-tg">Quiénes la hicieron</h3>
-                  <ul className="lv-fs">{U.map(([t, l], i) => (
+                  <ul className="lv-fs">{!U.length ? <li><Escudo sv={ll.sv} t={46} className="ev-log" /><p><small>Organizó</small><b>El staff de {nombreSv(liga, ll.sv)}</b></p></li> : U.map(([t, l], i) => (
                     <li key={i}><span className="lv-mc">{l.slice(0, 3).map((x, j) => <Cara key={j} k={x.k} n={x.n} t={46} className="ev-k" />)}</span>
                       <p><small>{junta(t)}</small><b>{l.map((x, j) => [j ? (j === l.length - 1 ? ' y ' : ', ') : '', x.k
                         ? <a key={j} href={'#/r/' + encodeURIComponent(x.k)} onClick={(e) => { e.preventDefault(); cerrar(); ir('r/' + encodeURIComponent(x.k)); }}>{x.n}</a> : x.n])}</b></p></li>
                   ))}</ul>
                 </>
-              ) : null}
               <dl className="lv-fn">
                 {[[D.enLlave.size || D.tabla.length, (D.enLlave.size || D.tabla.length) === 1 ? 'compitió' : 'compitieron'], D.bats ? [D.bats, D.bats === 1 ? 'batalla' : 'batallas'] : null,
                   g && g.length <= D.bats ? [g.length, g.length === 1 ? 'grabada' : 'grabadas'] : null].filter((x) => x && x[0]).map((x, i) => <div key={i}><dd className="ev-tg">{x[0]}</dd><dt>{x[1]}</dt></div>)}
@@ -426,7 +475,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                   <ol>{r.b.map((b, j) => batalla(b, j, !v5))}</ol></div>
               )) : <p>Este evento no tiene la llave cargada.</p>}
             </div>
-            {D.fuera.length && D.rondas.length ? <p className="ev-tb2">También estuvieron: {ju(D.fuera.slice(0, 24).map((x) => nom(x[0], x[3])))}{D.fuera.length > 24 ? ' y ' + (D.fuera.length - 24) + ' más' : ''}.</p> : null}
+            {D.fuera.length && D.rondas.length ? <p className="ev-tb2">{/nave/i.test(String(inf.mod || '') + titulo) ? 'Cayeron en la nave' : 'También estuvieron'}: {ju(D.fuera.slice(0, 24).map((x) => nom(x[0], x[3])))}{D.fuera.length > 24 ? ' y ' + (D.fuera.length - 24) + ' más' : ''}.</p> : null}
           </div>
         </section>
 
@@ -435,11 +484,11 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
             <div className="ev-an">
               <div className="lv-ps" role="group" aria-label="Qué ver">
                 <button type="button" aria-pressed={!ver} onClick={() => setVer(false)}>Puntos y notas</button>
-                <button type="button" aria-pressed={ver} onClick={() => setVer(true)}>¿Algo está mal?</button>
+                <button type="button" aria-pressed={ver} onClick={() => setVer(true)}>Cómo se revisó</button>
               </div>
               <div className="lv-tb" id="lvtb" tabIndex={0} role="region" aria-label="Detalle">
                 {ver ? (
-                  <div className="lv-ve"><div><h3>¿Algo está mal?</h3><p>Dinos qué es y lo revisa una persona. Si tienes razón, se corrige y los puntos se calculan otra vez.</p>
+                  <div className="lv-ve"><ul>{[cal && cal.link && !(ll.links || []).includes(cal.link) ? 'La anunciaron antes en el servidor' : '', orgs.length ? (orgs.some((o) => D.tabla.some((x) => partes(x[0]).map(idDe).includes(idDe(o.n)))) ? 'Quien la organizó también compitió' : 'Quien la organizó no compitió') : '', g ? 'Quedó' + (g.length === 1 ? ' grabada una batalla' : ' con ' + g.length + ' batallas grabadas') : '', 'No es copia de otra llave'].filter(Boolean).map((x) => <li key={x}>{x}</li>)}</ul><div><h3>¿Algo está mal?</h3><p>Dinos qué es y lo revisa una persona. Si tienes razón, se corrige y los puntos se calculan otra vez.</p>
                     <Boton tono="n" chico className="ev-bt" onClick={() => { cerrar(); ir('cuenta/soporte'); }}>Avisar</Boton></div></div>
                 ) : (
                   <ol className="lv-pu">{D.tabla.map((t, i) => {
@@ -462,8 +511,10 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
           </section>
         ) : null}
 
+        <Cortos liga={liga} ll={ll} titulo={titulo} gente={new Set(D.tabla.reduce((o, x) => o.concat(partes(x[0]).map((s) => (q(s) || {}).k)), []).filter(Boolean))} ir={(r) => { cerrar(); ir(r); }} />
+
         <div className="ev-cm"><div className="ev-an lv-co">
-          {pub ? <div><h3 className="ev-tg">¿Qué te pareció?</h3><button type="button" className="ev-lk" onClick={() => { cerrar(); ir('publicaciones/' + encodeURIComponent(pub.id)); }}>Comentar en su publicación</button></div> : null}
+          {pub ? <div><h3 className="ev-tg">¿Qué te pareció?</h3><Comentarios liga={liga} it={pub} /></div> : null}
           <div className="lv-px"><Escudo sv={ll.sv} t={48} className="ev-log" /><h3 className="ev-tg">¿Vas a la próxima de {nombreSv(liga, ll.sv)}?</h3><p>Te suena la campana cuando la anuncien.</p>
             <button type="button" className="ev-lk" onClick={() => { cerrar(); ir('eventos/avisos'); }}>Avísame cuando organicen otro</button></div>
           {delDia.length > 1 && kDia >= 0 && abrir ? (

@@ -73,7 +73,9 @@ function Hoy({ liga, hoy, est, estado, abrirAnotar, abrirLlave, verQuienes, baja
     const cuando = est.cuando(c);
     const fmt = formatoTxt(c.mod || px.modalidad);
     const mult = multTxt(liga.multEn(c.sv, c.t));
-    const anotTxt = anot.length ? anot.length + (estoy ? ', contigo' : '') : '';
+    // tres o menos: quiénes son, con su cara; más, cuántos
+    const uno = (x) => (x.f ? { k: x.f.k, n: limpio(x.f.n) } : { k: '', n: limpio(x.n || '') });
+    const anotTxt = !anot.length ? '' : anot.length < 4 && anot.every((x) => uno(x).n) ? <span className="ev-aq">{anot.map((x, i) => { const u = uno(x); return <span key={i}><Cara k={u.k} n={u.n} t={34} className="ev-k" />{yoK && u.k === yoK ? 'tú' : u.n}</span>; })}</span> : anot.length + (estoy ? ', contigo' : '');
     const quienes = anot.length ? <button type="button" className="ev-lk" onClick={() => verQuienes(c)}>Quiénes van</button> : null;
     const d = aDonde(liga, c, true);
     if (e === 'vivo') {
@@ -137,7 +139,7 @@ function Hoy({ liga, hoy, est, estado, abrirAnotar, abrirLlave, verQuienes, baja
         <>
           <p className="kk"><mark className="t">Terminó</mark><Escudo sv={c.sv} t={44} /><span>{sv}, a las {hora(c.t)}</span></p>
           <h2 className="ev-tg">{camp.length ? gano(camp) : T && T.camp ? 'Ganó ' + T.camp : titulo}</h2>
-          <p>{camp.length || (T && T.camp) ? titulo + '. ' : ''}{[fmt, ll && ll.tabla ? pl(ll.tabla.length, 'rapero') : ''].filter(Boolean).join(', ')}{!c.ll && !(T && T.camp) ? 'Terminó y todavía no anunciaron campeón.' : ''}</p>
+          <p>{camp.length || (T && T.camp) ? titulo + '. ' : ''}{[[fmt, ll && ll.tabla ? pl(ll.tabla.length, 'rapero') : ''].filter(Boolean).join(', '), !c.ll && !(T && T.camp) ? 'Terminó y todavía no anunciaron campeón' : ''].filter(Boolean).map((x) => x + '.').join(' ')}</p>
           {camp.length ? <ul className="ev-pd">{podio.map(([r, l]) => l.map((x, i) => <li key={r + i}><Cara k={x.k} n={x.n} t={46} className="ev-k" /><span>{x.n}<small>{r}</small></span></li>))}</ul> : null}
           <div className="ev-ac">
             {c.ll ? <Boton className="ev-bt" onClick={() => abrirLlave(c.ll)}>Ver la llave</Boton> : T && T.L ? <Boton className="ev-bt" onClick={() => ir('llave/v:' + T.L.id)}>Ver la llave</Boton> : null}
@@ -380,7 +382,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
     <section className="ev-ca" id="evca" aria-labelledby="evc1">
       <div className="ev-an">
         <div className="ev-cc">
-          <div><h2 className="ev-tg" id="evc1">Calendario</h2><p>{pl(cal.length, 'evento')} esta temporada, {sem7} en los últimos siete días. Toca un día y mira qué hubo. Las horas van en tu hora.</p></div>
+          <div><h2 className="ev-tg" id="evc1">Calendario</h2><p>{pl(cal.length, 'evento')} esta temporada, {sem7} en los últimos siete días. {Object.keys(grab).length ? 'Casi todos los días tienen algo grabado: toca uno y escucha.' : 'Toca un día y mira qué hubo.'} Las horas van en tu hora.</p></div>
           <form role="search" onSubmit={(e) => e.preventDefault()}>
             <label className="ev-ocu" htmlFor="evin">Busca un rapero o un evento</label>
             <input id="evin" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" placeholder="Rapero o evento" value={texto} onChange={(e) => setTexto(e.target.value)} />
@@ -389,7 +391,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
         </div>
         <div className="ev-des"><div className="ev-sv" role="group" aria-label="Servidor">
           <button type="button" aria-pressed={!ser} onClick={() => setSer('')}><span className="td">Todo</span>Todos<small>{cal.length}</small></button>
-          {svs.map((s) => <button type="button" key={s} aria-pressed={ser === s} aria-label={nombreSv(liga, s) + ', ' + pl(cuenta[s], 'evento')} onClick={() => setSer(ser === s ? '' : s)}><Escudo sv={s} t={34} />{siglaDe(s)}<small>{cuenta[s]}</small></button>)}
+          {svs.map((s) => <button type="button" key={s} aria-pressed={ser === s} aria-label={nombreSv(liga, s) + ', ' + pl(cuenta[s], 'evento')} onClick={() => setSer(ser === s ? '' : s)}><Escudo sv={s} t={48} />{siglaDe(s)}<small>{cuenta[s]}</small></button>)}
         </div></div>
         <div className="ev-cb">
           <div className="ev-mn">
@@ -414,12 +416,14 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
 }
 
 /** 3. Los últimos campeones */
-function Campeones({ liga, abrirLlave, ir }) {
+function Campeones({ liga, abrirLlave, ir, P }) {
   const A = useAplausos();
   const ro = useRef(null);
   const [fin, setFin] = useState([true, false]);
   const ls = useMemo(() => liga.llavesPorFecha().filter((x) => liga.campeon(x).length).slice(0, 9), [liga]);
   const pubs = useMemo(() => pubsDe(liga), [liga]);
+  // quiénes ganaron más eventos en la temporada
+  const mas = useMemo(() => Object.entries((P && P.p) || {}).map(([k, v]) => [k, (v.ev || []).filter((r) => r[1] === 'Campeón').length]).filter((x) => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 3), [P]);
   const hoyK = liga.diaClave(liga.ahora);
   const mide = () => { const r = ro.current; if (r) setFin([r.scrollLeft < 8, r.scrollLeft + r.clientWidth > r.scrollWidth - 8]); };
   useEffect(() => { mide(); }, [ls.length]);
@@ -457,7 +461,7 @@ function Campeones({ liga, abrirLlave, ir }) {
           );
         })}
       </ul>
-      <div className="ev-an"><p className="ev-tt"><button type="button" className="ev-lk" onClick={() => ir('ranking/podios')}>Ver los podios</button></p></div>
+      <div className="ev-an"><p className="ev-tt">{mas.length === 3 ? <span>Los que más ganaron esta temporada: {mas.map(([k, n], i) => <span key={k}>{i === 1 ? '; ' : i ? ' y ' : ''}<b>{liga.nombreDe(k)}</b>, {n}</span>)}.</span> : null}<button type="button" className="ev-lk" onClick={() => ir('ranking/podios')}>Ver los podios</button></p></div>
     </section>
   );
 }
@@ -505,7 +509,7 @@ function AsiTeFue({ liga, P, hayHoy, abrirLlave, bajarA, ir }) {
       <div className="ev-td" role="status">
         <Escudo sv={x.e[1]} t={48} className="ev-log" />
         <div><b>{nom(x)}</b>{k ? mayus(diaLargo(k)) + ', ' : ''}{nombreSv(liga, x.e[1])}. {x.puesto}{x.pts ? ' y ' + num(x.pts) + ' puntos' : ''}.</div>
-        <Boton tono="n" chico className="ev-bt" onClick={() => abrirLlave(x.ll)}>Ver la llave</Boton>
+        <Boton tono="m" chico className="ev-bt" onClick={() => abrirLlave(x.ll)}>Ver la llave</Boton>
         <button type="button" className="ev-lk" onClick={() => ir('r/' + encodeURIComponent(yo.k))}>Todo tu historial</button>
       </div>
     </div></div></section>
@@ -524,10 +528,16 @@ function useCampana() {
   }, []);
   return e;
 }
-function Avisos({ liga }) {
+function Avisos({ liga, cal }) {
   const e = useCampana();
   const C = W.Campana;
   const [dijo, setDijo] = useState('');
+  // antes de activar eliges tus servidores; se guardan recién cuando el teléfono dio permiso
+  const [quiero, setQuiero] = useState(null);
+  const manda = useRef(null);
+  const activa = !!(e && e.activa);
+  useEffect(() => { if (activa && manda.current && C) { const l = manda.current; manda.current = null; l.forEach((s) => C.elegir(s)); } }, [activa, C]);
+  const deA = useMemo(() => { const n = {}; (cal || []).forEach((c) => { n[c.sv] = (n[c.sv] || 0) + 1; }); return n; }, [cal]);
   const ICS = typeof location !== 'undefined' && !/^(localhost|127\.|\[::1\])/.test(location.hostname) ? location.host + '/calendario.ics' : 'underlegends.pages.dev/calendario.ics';
   const tactil = !!(W.matchMedia && W.matchMedia('(pointer: coarse)').matches);
   const android = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
@@ -541,7 +551,18 @@ function Avisos({ liga }) {
     };
     if (!e.soporta) cuerpo = <><h3 className="ev-tg">Que te avise</h3><p>{e.ios && !e.instalada ? 'En iPhone los avisos llegan con la página en tu pantalla de inicio: toca Compartir, «Agregar a inicio», y ábrela desde ese ícono.' : 'Este navegador no puede recibir avisos. Prueba con Chrome, Firefox o Edge.'}</p></>;
     else if (e.negado) cuerpo = <><h3 className="ev-tg">Que te avise</h3><p>Los avisos de esta página están bloqueados. Toca el candado al lado de la dirección, permite las notificaciones y recarga.</p></>;
-    else if (!e.activa) cuerpo = <><h3 className="ev-tg">Que te avise</h3><p>Te suena en el celular apenas anuncien un evento. Un aviso por evento, nada más.</p><Boton tono="n" className="ev-bt" onClick={() => C.activar()}>Activar avisos</Boton></>;
+    else if (!e.activa) {
+      const ls = (e.svs.length ? e.svs.map((s) => s.sv).filter((s) => s !== e.pruebaSv) : Object.keys(deA)).sort((a, b) => (deA[b] || 0) - (deA[a] || 0)).slice(0, 8);
+      const q = quiero || new Set();
+      const alt = (s) => { const n = new Set(q); if (n.has(s)) n.delete(s); else n.add(s); setQuiero(n); };
+      cuerpo = (
+        <>
+          <h3 className="ev-tg">Que te avise</h3><p>Elige tus servidores. Te suena en el celular apenas anuncien uno.</p>
+          <div className="ev-as" role="group" aria-label="Servidores">{ls.map((s) => <button type="button" key={s} aria-pressed={q.has(s)} aria-label={nombreSv(liga, s)} onClick={() => alt(s)}><Escudo sv={s} t={50} />{siglaDe(s)}</button>)}</div>
+          <Boton tono="n" className="ev-bt" onClick={() => { manda.current = q.size ? [...q] : null; C.activar(); }}>{q.size ? 'Activar ' + pl(q.size, 'aviso') : 'Activar todos'}</Boton>
+        </>
+      );
+    }
     else {
       const on = e.svs.filter((s) => prendido(s.sv) && s.sv !== e.pruebaSv);
       cuerpo = (
@@ -573,7 +594,7 @@ function Avisos({ liga }) {
 const BLOQUES = [8, 10, 12, 14, 16, 18, 20, 22, 0];
 const bloqueDe = (m) => { const h = Math.floor(m / 120) * 2; return h === 2 ? 0 : h === 4 || h === 6 ? 8 : h; };
 const h2 = tramoHoras;
-function Cuando({ liga, J }) {
+function Cuando({ liga, J, cal }) {
   const { C, max, mejor, semanas, desde } = useMemo(() => {
     const c = {};
     let mx = 0, pri = '';
@@ -609,7 +630,7 @@ function Cuando({ liga, J }) {
           <p className="ev-nr" role="status">{nota}</p>
         </div>
       ) : <div className="ev-nz"><h2 className="ev-tg" id="evn1">Que no se te pase</h2></div>}
-      <Avisos liga={liga} />
+      <Avisos liga={liga} cal={cal} />
     </div></section>
   );
 }
@@ -782,10 +803,10 @@ export default function Eventos({ liga, ruta, ir }) {
       <Hoy liga={liga} hoy={hoy} est={est} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave} verQuienes={setQuienes} bajarA={bajarA} ir={ir} J={J} />
       <Calendario liga={liga} cal={cal} est={est} grab={grab} mios={mios} J={J} diaRuta={diaRuta} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave}
         alDeHoy={() => bajarA('arriba')} bajarA={bajarA} />
-      <Campeones liga={liga} abrirLlave={abrirLlave} ir={ir} />
+      <Campeones liga={liga} abrirLlave={abrirLlave} ir={ir} P={P} />
       <Grabaciones liga={liga} lista={lista} abrirLlave={abrirLlave} ir={ir} />
       {dc || liga.yo ? <AsiTeFue liga={liga} P={P} hayHoy={hoy.some((c) => est(c) === 'vivo' || est(c) === 'prox')} abrirLlave={abrirLlave} bajarA={bajarA} ir={ir} /> : null}
-      <Cuando liga={liga} J={J} />
+      <Cuando liga={liga} J={J} cal={cal} />
       <Formatos liga={liga} nuevo={!dc} abrirLlave={abrirLlave} />
       <section className="ev-or" aria-labelledby="evr1">
         <Foto src={escena('ch')} />
