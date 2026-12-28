@@ -329,9 +329,9 @@
 .en .a4 b{font-size:20px;line-height:1.2;margin-top:auto}
 .en .af .lo{position:absolute;right:16px;bottom:16px;width:58px;height:58px;border-radius:50%;border:4px solid #fff;box-shadow:2px 3px 0 rgba(3,3,4,.35);rotate:7deg}
 .en .a4 .lo{width:52px;height:52px;right:12px;bottom:auto;top:-18px}
-.en .pas>.cbl{position:absolute;z-index:0}
-.en .cbl{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(330px,31vw,400px);overflow:visible;pointer-events:none}
-.en .cbl path{fill:none;stroke:#0a0a0b;stroke-width:11;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.en .pas>.pcab{position:absolute;z-index:0}
+.en .pcab{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(330px,31vw,400px);overflow:visible;pointer-events:none}
+.en .pcab path{fill:none;stroke:#0a0a0b;stroke-width:11;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .en .ser{background:linear-gradient(rgba(255,216,77,.86),rgba(255,216,77,.9)),var(--i-muro, none) center/cover;color:#111}
 .en .a1:before,.en .a4:before{display:none}
 .en .a2{background:#08080a;color:#fff;border:5px solid #fff;overflow:clip}
@@ -368,7 +368,7 @@
 .en .a4 .gr{font-size:15.5vw!important}
 .en .a4 .lo{top:auto;bottom:14px;right:14px}
 .en .a4 b,.en .a4 small{padding-right:70px}
-.en .pas>.cbl{display:none!important}
+.en .pas>.pcab{display:none!important}
 }
 @media(max-width:620px){
 .en .a2 .gr,.en .a2 .col{padding-right:0}

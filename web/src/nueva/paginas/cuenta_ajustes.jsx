@@ -100,7 +100,7 @@ function TusFondos({ liga, k, ir, abrir, prem }) {
       <Op t="En tu perfil" ops={ops('El de la Liga')} v={lee('perfil')} alCambiar={pon('perfil')} />
       <Op t="Cuando te toca batalla" ops={ops('Automático')} v={lee('vs')} alCambiar={pon('vs')} />
       {msg ? <p role="alert">{msg}</p> : null}
-      <Ir t="Subir o cambiar tu imagen" d={prem ? 'Pasa por una revisión antes de verse' : 'Es de Premium'} onClick={() => (prem ? abrir('fondo') : ir('premium'))} /></>
+      <Ir t="Subir o cambiar tu imagen" d={prem ? 'Pasa por una revisión antes de verse' : 'Es de Premium'} onClick={() => (prem ? abrir('fondo') : ir('pase/premium'))} /></>
   );
 }
 const VID_ERR = { sin_verificar: 'Sólo los verificados pueden sumar videos.', link: 'Ese enlace no parece de YouTube. Revísalo.', muchos: 'Ya mandaste cinco hoy: prueba mañana.', espera: 'Tienes diez esperando: espera a que se revisen.', ya: 'Ese ya lo mandaste.', sin_sesion: 'Tu sesión venció: entra de nuevo.' };
@@ -131,7 +131,7 @@ function TuCiudad({ prem, ir }) {
   };
   const avisa = (si) => {
     setMsg('');
-    if (si && !prem) { ir('premium'); return; }
+    if (si && !prem) { ir('pase/premium'); return; }
     if (si && !g) { setMsg('Primero guarda tu ciudad.'); return; }
     manda(si ? { accion: 'si', lat: g.lat, lng: g.lng } : { accion: 'no' }).then((j) => { if (j && j.ok) setAv(!!j.on); else setMsg('No se pudo. Prueba de nuevo.'); }).catch(() => setMsg('No se pudo. Prueba de nuevo.'));
   };
@@ -212,7 +212,7 @@ function Personaliza({ liga, prem, sv, ir }) {
           <div className="mia-c"><img src="/ul-blanco.png" alt="" /><b>Under Legends</b><i /><i /><u /></div>
           <div className="mia-l"><small>{px ? mayus(liga.dia(est.cuando(px))) : 'Hoy'}</small><strong className="gr">{px ? tituloDe(liga, px, true) : 'Tu próximo evento'}</strong><p><span className="mia-1">Unirme</span><span className="mia-2">Ver la llave</span></p></div>
           <div className="mia-t"><div><b className="gr">{p.pos || '1'}</b>Tu puesto</div><div><b className="gr">{du.length ? Math.round((100 * gan) / du.length) : 50}%</b>Duelos ganados</div><div className="mia-x"><b className="gr">3</b>Premios</div></div></div>
-        <div className="mia-n" role="status">{prem ? 'Elige el tono que quieras: la página ajusta la luz para que la letra siempre se lea.' : Object.keys(pru).length ? <><b>Lo estás probando.</b> Con Premium se queda puesto en toda la página.<button type="button" className="bt n" onClick={() => ir('premium')}>Ver Premium</button></> : 'Con Premium eliges tus propios colores y el fondo. Tócalos y mira cómo te quedaría.'}</div>
+        <div className="mia-n" role="status">{prem ? 'Elige el tono que quieras: la página ajusta la luz para que la letra siempre se lea.' : Object.keys(pru).length ? <><b>Lo estás probando.</b> Con Premium se queda puesto en toda la página.<button type="button" className="bt n" onClick={() => ir('pase/premium')}>Ver Premium</button></> : 'Con Premium eliges tus propios colores y el fondo. Tócalos y mira cómo te quedaría.'}</div>
         <button type="button" className="bt k n" onClick={() => { setPru({}); ponAjx({ m: undefined, v: undefined, f: undefined, tsv: undefined }); }}>Volver al de la Liga</button></div></div></>
   );
 }
@@ -394,7 +394,7 @@ export default function Ajustes({ liga, dc, abre, ir }) {
       dc && !verificado ? ['verificar', 'Verificarme', 'verificar verificarme verificado tarjeta país miembro', 'Te da tu tarjeta de Servidor', () => <Ir t="Verificar mi cuenta" d="Te da tu tarjeta de Servidor y abre lo tuyo" onClick={() => ir('cuenta/verificar')} />] : null,
       dc ? ['premium', 'Premium', 'premium pase aka letra nombre', prem ? 'Prendido' : 'Sin prender', () => (prem
         ? <><p><b>Eres Premium.</b> Tu nombre lleva su letra, cada nivel del Pase te da otro premio, ves todas las plazas, personalizas la página y subes tu propia imagen de fondo.</p><Ir t="Lo que te da" d="Todo, en una página" href="#/premium" /><Ir t="Elegir mi letra" d="La de tu nombre" href="#/inventario/temporada/nombre" /></>
-        : <><p><b>Todavía no tienes Premium.</b> Con él personalizas la página, subes tu propio fondo, ves todas las plazas y ganas otro premio en cada nivel del Pase.</p><button type="button" className="bt k" onClick={() => ir('premium')}>Ver Premium</button></>)] : null,
+        : <><p><b>Todavía no tienes Premium.</b> Con él personalizas la página, subes tu propio fondo, ves todas las plazas y ganas otro premio en cada nivel del Pase.</p><button type="button" className="bt k" onClick={() => ir('pase/premium')}>Ver Premium</button></>)] : null,
       dc ? ['privacidad', 'Privacidad y datos', 'ocultar foto comentarios datos batallas publicar grabar videos borrar', est.MIBATS && est.MIBATS.no ? 'Tus batallas no se publican' : 'Tu foto y tus batallas', () => <Privacidad dc={dc} est={est} abrir={abrir} />] : null,
       dc ? ['seguridad', 'Seguridad', 'dispositivos sesión cerrar celular borrar cuenta', 'Este dispositivo', () => <Seguridad />] : null,
       ['algo-mal', 'Soporte', 'ayuda país error guía novedades términos cuenta perdida introducción premio hackearon', 'Pide ayuda', () => <Soporte dc={dc} abrir={abrir} />],

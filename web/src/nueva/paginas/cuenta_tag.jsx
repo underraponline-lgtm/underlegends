@@ -184,7 +184,7 @@ export default function TagPropio({ liga, dc, ir }) {
   }
   let pido = null;
   if (!ops.length && P) pido = <p className="di">Lo estamos dibujando. Cuando salga, lo eliges aquí mismo.</p>;
-  else if (!ops.length && !T.premium) pido = <div className="bs2"><Bt onClick={() => ir('premium')}>El mío, con Premium</Bt></div>;
+  else if (!ops.length && !T.premium) pido = <div className="bs2"><Bt onClick={() => ir('pase/premium')}>El mío, con Premium</Bt></div>;
   else if (!ops.length) {
     pido = (
       <form onSubmit={(e) => { e.preventDefault(); if (largo >= 3 && !va) mandar({ accion: 'pedir', texto: texto.trim(), precio }, 'Recibido. Lo estamos dibujando.'); }}>

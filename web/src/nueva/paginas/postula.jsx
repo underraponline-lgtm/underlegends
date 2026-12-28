@@ -201,7 +201,7 @@ export default function Postula({ liga, ruta, ir }) {
   const evDe = (g) => { const x = sv2(g); return x && r2 ? { backgroundImage: "url('" + r2 + '/web/ev-' + siglaDe(x) + ".webp')" } : undefined; };
   const hecha = enviada || recien;
   const boton = !dentro ? <Boton onClick={entrar}>Entrar</Boton>
-    : !verificado ? <Boton onClick={() => ir('verificar')}>Verificarme</Boton>
+    : !verificado ? <Boton onClick={() => ir('cuenta/verificar')}>Verificarme</Boton>
       : hecha ? <Boton onClick={bajar}>Ver la que mandaste</Boton>
         : <Boton onClick={bajar}>{'Postularme: ' + p.n}</Boton>;
   const quienes = recien && recien.a.length ? recien.a : enviada ? (enviada.donde || []).map((d) => limpio(d.n || '')).filter(Boolean) : [];

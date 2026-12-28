@@ -195,7 +195,7 @@ function Facil({ liga, nombre }) {
     <section className="fac"><div className="an">
       <h2>Así de fácil</h2>
       <ol className="pas">
-        <li className="cbl" aria-hidden="true"><svg viewBox="0 0 1200 400" preserveAspectRatio="none" width="100%" height="100%"><path pathLength="1" d="M230 215C225 420 330 440 372 356S420 250 470 270M770 300C836 250 850 90 800 130S820 400 900 372 960 250 1010 330 1120 420 1130 470" /></svg></li>
+        <li className="pcab" aria-hidden="true"><svg viewBox="0 0 1200 400" preserveAspectRatio="none" width="100%" height="100%"><path pathLength="1" d="M230 215C225 420 330 440 372 356S420 250 470 270M770 300C836 250 850 90 800 130S820 400 900 372 960 250 1010 330 1120 420 1130 470" /></svg></li>
         <li><span className="gr">Entras</span><p>Un toque y ya estás. No pagas nada.</p>
           <div className="obj"><div className="pase"><i className="cin x3" /><small>Tu entrada</small><i className="sel">Dentro</i><Cabe tag="b">{nombre || 'Tu nombre'}</Cabe><em>Gratis</em></div></div></li>
         <li><span className="gr">Eliges sala</span><p>{salas.length ? 'Suenan las 24 horas. Toca una y oye su ritmo.' : 'Hay salas con beat a toda hora. Entras a la que quieras.'}</p>

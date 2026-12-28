@@ -41,7 +41,14 @@
     "postulaciones": "postula"
   },
   "alias": {
+    "comunidad/rival": "rival",
+    "comunidad/publicaciones": "publicaciones",
+    "comunidad/crews": "crews",
+    "comunidad/invita": "invitar",
+    "comunidad/invitar": "invitar",
     "ranking/ligas": "ligas",
+    "premium": "pase/premium",
+    "verificar": "cuenta/verificar",
     "misiones": "pase/misiones",
     "ranking/misiones": "pase/misiones",
     "duelos": "ranking/duelos",

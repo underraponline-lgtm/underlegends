@@ -28,7 +28,7 @@
 @media(hover:hover){.pf-ft-pa:hover{text-decoration-color:var(--m)}}
 
 /* lo que es de la página de verdad y no de la maqueta */
-.pf-zna0{padding:40px 0;font-size:18px}
+.pf-zna0{padding-block:40px;font-size:18px}
 .pf-zt .nv-tj{display:block;width:100%;height:100%;padding:0}
 .pf-cta .pf-zlo9{border-radius:50%;object-fit:cover}
 .pf-zpa i{color:#111}
