@@ -3,6 +3,7 @@
 // (`flo`) y la radio (`radio.jsx`). Se baja aparte (lo pide `cascara.jsx`): arrastra el escenario de los Drops.
 // ⚠️ Cada círculo sale sólo si hay con qué: un Drop sin abrir, una encuesta sin votar, un sorteo abierto, una plaza cerca.
 // La ruleta del día (`ruleta.jsx`, 28/12/2026) sale a quien no está en un camino. La oferta suelta de la maqueta no existe.
+import { Libre, useVotos } from './votacion.jsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../css.js';
 import { abrirPrimero, useDrops } from '../drops.jsx';
@@ -33,12 +34,6 @@ const hastaTx = (liga, t) => { const f = utc(t), d = liga.diaClave(f), hoy = lig
 const minus = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const S1 = (k, v) => { try { return v === undefined ? localStorage.getItem('lg:' + k) : localStorage.setItem('lg:' + k, v); } catch (e) { return null; } };
 
-/** Los votos de esta cuenta, al día (los guarda `window.votar`) */
-function useVotos() {
-  const [, setN] = useState(0);
-  useEffect(() => { const f = () => setN((x) => x + 1); W.addEventListener('lg:enc', f); return () => W.removeEventListener('lg:enc', f); }, []);
-  return { mio: W.ENC_MIO || {}, est: W.ENC_EST || {} };
-}
 /** La plaza con fecha más cerca de ti, hoy o en dos días. Sólo si ya diste tu ubicación en Plazas: aquí no se pide */
 function usePlaza(liga, fuera) {
   const [d, setD] = useState(null);
@@ -81,14 +76,16 @@ function Sorteo({ liga, S, entro, alCerrar }) {
     const d = await pasePost('sorteo-entrar', {});
     setVa(false);
     if (d && d._ok) entro(d);
+    else if (d && d.error === 'quien') setMsg(d.mensaje || 'Este no es para tu cuenta.');
     else setMsg({ premium: 'Es para quien todavía no tiene Premium.', miembro: 'Es para verificados. Verifícate y entra.', cerrado: 'Ya cerró.' }[d && d.error] || 'No se pudo. Prueba de nuevo.');
   };
   return (
-    <Ventana etiqueta="Sorteo de Premium" alCerrar={alCerrar}>{(cerrar) => (
+    <Ventana etiqueta={s.premio ? 'Sorteo' : 'Sorteo de Premium'} alCerrar={alCerrar}>{(cerrar) => (
       <>
-        <h2>{S.mio ? 'Estás adentro' : 'Sorteo de Premium'}</h2>
+        <h2>{S.mio ? 'Estás adentro' : s.premio && s.tipo !== 'premium' ? 'Sorteo abierto' : 'Sorteo de Premium'}</h2>
         <div className="gs">{liga.d.r2 ? <Foto src={liga.d.r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}<dl>
-          <div><dt>Se lleva</dt><dd>El Pase Premium, una persona</dd></div>
+          <div><dt>Se lleva</dt><dd>{(s.premio || 'El Pase Premium') + ', una persona'}</dd></div>
+          {s.para ? <div><dt>Pueden entrar</dt><dd>{s.para}</dd></div> : null}
           <div><dt>Se sortea</dt><dd>{hastaTx(liga, new Date(s.cuando).toISOString())}</dd></div>
           {s.personas ? <div><dt>Anotados</dt><dd>{num(s.personas)}</dd></div> : null}
           {S.mio ? <div><dt>Tus boletos</dt><dd>{S.mio}</dd></div> : null}
@@ -103,6 +100,7 @@ function Encuesta({ liga, E, alCerrar }) {
   const { mio, est } = useVotos();
   const x2 = E.tipo === 'x2', mi = mio[E.id], va = (est[E.id] || {}).va, mal = (est[E.id] || {}).error;
   const nombre = (op) => (x2 ? limpio((liga.svs[op] || {}).nombre || siglaDe(op)) : limpio((liga.fila(op) || {}).n || op));
+  if (E.tipo === 'libre') return <Ventana etiqueta="Encuesta" alCerrar={alCerrar}>{() => <><h2>{E.t}</h2><Libre E={E} mi={mi} e={est[E.id] || {}} /></>}</Ventana>;
   // en El Elegido hay decenas: van los primeros de la lista, y el tuyo si ya votaste
   const ops = E.op.slice(0, 6), yo = quienMira().dc;
   if (mi && !ops.includes(mi)) ops.push(mi);
@@ -179,10 +177,10 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   if (nd) H.push({ id: 'drop', et: 'Drop', al: nd > 1 ? 'Tienes ' + nd + ' Drops sin abrir' : 'Tu Drop, falta abrirlo', dib: drop, n: nd });
   if (Cam) H.push({ id: 'dia', et: 'Tu camino', al: Cam.t + ', paso ' + Math.min(lleva + 1, Cam.P.length) + ' de ' + Cam.P.length, dib: <Chico C={Cam} />, n: Cam.P.some((x) => x.cobra) ? 1 : 0 });
   else if (diaR) { const n = (Ra.racha && Ra.racha.actual) || 0; H.push({ id: 'dia', et: diaR[2] ? n + (n === 1 ? ' día' : ' días') : 'Gira', al: diaR[2] ? 'La ruleta de hoy: ya giraste' : 'La ruleta de hoy', dib: <RuletaChica />, n: diaR[2] ? 0 : 1 }); }
-  const E = liga.pre ? null : ['x2', 'elegido'].map((t) => liga.encuesta(t)).find((e) => e && !V.mio[e.id]) || null;
+  const E = liga.pre ? null : ['x2', 'elegido', 'libre'].map((t) => liga.encuesta(t)).find((e) => e && !V.mio[e.id]) || null;
   if (E) H.push({ id: 'enc', et: 'Encuesta', al: 'Encuesta: falta tu voto', dib: ENC, n: 1, E });
   const abierto = !!(So && So.sorteo && Date.now() < So.sorteo.cierra && !So.mio && !So.premium);
-  if (abierto) H.push({ id: 'sor', et: 'Sorteo', al: 'Sorteo de Premium abierto', dib: <span className="cr-s"><svg viewBox="0 0 72 72" aria-hidden="true"><path d={SOL} transform="translate(1.800 .1) scale(.95)" fill="#ffd84d" /></svg>{r2 ? <Foto src={r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}</span> });
+  if (abierto) H.push({ id: 'sor', et: 'Sorteo', al: So.sorteo.premio ? 'Sorteo abierto: ' + So.sorteo.premio : 'Sorteo de Premium abierto', dib: <span className="cr-s"><svg viewBox="0 0 72 72" aria-hidden="true"><path d={SOL} transform="translate(1.800 .1) scale(.95)" fill="#ffd84d" /></svg>{r2 ? <Foto src={r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}</span> });
   // dónde va cada uno, como en la maqueta: en el Lobby de computadora, a los dos lados; en las demás, en fila; en el celular, uno solo
   const MIO = ['dia', 'drop', 'enc', 'sor'], IZQ = ['drop', 'dia', 'enc'];
   const uno = ce ? MIO.map((k) => H.find((x) => x.id === k && (x.n || k !== 'dia' || Cam))).find(Boolean) || H.find((x) => x.id === 'dia') : null;

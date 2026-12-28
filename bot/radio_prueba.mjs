@@ -37,6 +37,26 @@ ok((await hit('/radio/mando', 'POST', { accion: 'quitar', id: 'zzzz' }, 'DUENO')
 const ids = m3.canales[0].l.map((x) => x[0]);
 await Promise.all([hit('/radio/mando', 'POST', { accion: 'quitar', id: ids[0] }, 'DUENO'), hit('/radio/mando', 'POST', { accion: 'quitar', id: ids[1] }, 'DUENO')]);
 ok(est.fuera.slice().sort().join() === ids.slice(0, 2).sort().join(), 'dos «quitar» a la vez sacan las dos', est);
+// 🎚️ lo del Dashboard (28/12/2026): cambiar de canal, sumar, las dudas, la cola, cuántas seguidas y lo que hace solo
+est = { on: true, ep: {}, fuera: [] };
+const arr = {}; env.CARTAS = { put: async (k, b, x) => { arr[k] = x; }, head: async (k) => arr[k] || null };
+const man = async (c) => hit('/radio/mando', 'POST', c, 'DUENO'), can = (r, c) => r[1].canales.find((x) => x.c === c);
+const antes = can(await man({}), 'canciones').ahora, otro = ['aaaa', 'bbbb', 'cccc'].find((x) => x !== antes.id), v2 = await man({ accion: 'mover', id: otro, va: 'beats' });
+ok(can(v2, 'canciones').l.length === 2 && can(v2, 'canciones').ahora.id === antes.id && can(v2, 'beats').l.some((x) => x[0] === otro && x[4] === 'canciones'), 'cambiarla de canal no corta la que suena, y se sabe en qué carpeta está', v2);
+ok(can(await man({ accion: 'mover', id: otro, va: 'canciones' }), 'canciones').l.every((x) => !x[4]) && !Object.keys(est.mueve).length, 'y volver a su canal no deja rastro');
+const sube = async (c, h, ses) => { const r = await R.ruta(new Request('https://x/radio/subir?canal=' + c, { method: 'POST', body: 'x'.repeat(30000), headers: h }), env, false, async () => ses || '', { dueno: 'DUENO', base: 'https://r2.x' }); return [r.status, await r.json()]; };
+ok((await sube('beats', { 'content-type': 'audio/mpeg', 'content-length': '30000' }, 'OTRO'))[0] === 403 && (await sube('beats', { 'content-type': 'text/html', 'content-length': '30000' }, 'DUENO'))[0] === 400 && (await sube('beats', { 'content-type': 'audio/mpeg', 'content-length': '99000000' }, 'DUENO'))[0] === 413, 'subir: sólo el dueño, sólo audio y con tope');
+const nu = (await sube('beats', { 'content-type': 'audio/x-m4a', 'content-length': '30000' }, 'DUENO'))[1].id;
+ok((await man({ accion: 'sumar', id: 'zzzzz', canal: 'beats', t: 'T', q: 'Q', s: 60 }))[0] === 404, 'lo que no está arriba no suena');
+const v3 = await man({ accion: 'sumar', id: nu, canal: 'beats', t: 'Nuevo <b>', q: 'Q', s: 60, duda: 1 });
+ok(can(v3, 'beats').l.length === 2 && v3[1].duda.length === 1 && !JSON.stringify(can(v3, 'beats').l).includes('<'), 'sumada, y ULAYA pregunta', v3);
+const v4 = await man({ accion: 'duda', id: nu, va: 'no' }), v5 = await man({ accion: 'duda', id: nu, va: '' });
+ok(v4[1].fuera.length === 1 && v4[1].duda[0][3] === 'no' && !v5[1].fuera.length && can(v5, 'beats').l.length === 2, 'contestar la duda, y deshacerlo');
+const v6 = await man({ accion: 'encolar', u: 'https://y.x/1', t: 'T', q: 'Q' });
+ok(v6[1].cola.length === 1 && (await man({ accion: 'encolar', u: 'javascript:1', t: 'T', q: 'Q' }))[0] === 400 && !(await man({ accion: 'desencolar', id: v6[1].cola[0].i }))[1].cola.length, 'un enlace espera en la cola');
+const mz = (n) => R.mezcla(['A', 'A', 'A', 'A', 'B', 'B', 'C', 'C'].map((q, i) => ['id' + i, '', q, 1]), n).map((x) => x[2]).join('');
+ok((await man({ accion: 'estado' }))[1].lista === true && (await man({ accion: 'solas', k: 'lista', va: false }))[1].lista === false && (await man({ accion: 'solas', k: 'on', va: true }))[0] === 400, 'lo que hace solo se prende y se apaga', '');
+ok(!/AA|BB|CC/.test(mz(1)) && /AA/.test(mz(2)) && !/AAA/.test(mz(2)) && (await man({ accion: 'seguidas', n: 2 }))[1].seguidas === 2, 'cuántas seguidas de la misma persona', [mz(1), mz(2)]);
 const cae = await R.ruta(new Request('https://x/radio'), Object.assign({}, env, { AVISOS: { idFromName: () => 'x', get: () => ({ fetch: async () => { throw new Error('x'); } }) } }), false, async () => '', {});
 ok(cae.status === 502, 'un tropiezo no se guarda como «apagada»', cae.status);
 const w = readFileSync(new URL('./paginas/_worker.js', import.meta.url), 'utf8'), dep = readFileSync(new URL('./desplegar.py', import.meta.url), 'utf8');

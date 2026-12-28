@@ -2871,7 +2871,7 @@ function AjServidores({ liga, aj, hacer, ocup, chat }) {
 
 // ── 🕓 LOS ÚLTIMOS CAMBIOS, CON «DESHACER» (13/10/2026): lo anota el objeto en cada ajuste (`ajuste()` en avisos.js), con
 // lo que había antes. «Deshacer» sólo en el último cambio de cada ajuste: deshacer uno más viejo pisaría los de después
-export const NOMBRE_AJ = { siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', turno_boton: 'El botón «Avísame cuando me toque»', ulaya_ia: 'La IA de ULAYA', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
+export const NOMBRE_AJ = { redes_no: 'Dónde sale el directo', votacion_gente: 'La votación de la gente', pase_sorteo_fila: 'La fila de sorteos', siglas: 'Las siglas de los servidores', campana_pausada: 'La campana', aviso_anotado: 'El aviso de 15 minutos antes', turno_boton: 'El botón «Avísame cuando me toque»', ulaya_ia: 'La IA de ULAYA', pase_sorteo: 'El sorteo del premium', multiplicadores: 'El multiplicador de la semana', aviso_web: 'El aviso en la página',
   en_vivo: 'El bot en vivo', en_vivo_nivel: 'Cuánto habla el bot en vivo', ritmo: 'El ritmo del bot en vivo', silencio: 'El horario de silencio',
   jurado: 'ULAYA opina en vivo', invitar_oyentes: 'La invitación a quien escucha',
   apuestas: 'Las apuestas', aviso_evento: 'Dónde va el aviso de cada evento', avisos_nivel: 'Cuánto dice el aviso de cada evento',

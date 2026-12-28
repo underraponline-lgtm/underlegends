@@ -45,7 +45,7 @@ PEDIDO_ARCHIVO = 'bot/recordatorios.js'
 PEDIDO_OK = re.compile(r"recipient_id['\"]?\s*:\s*pidio\b")
 #: 🤐 «Callar todo» (28/12/2026): estos tres nombran la dirección para RECONOCERLA y no abren ningún DM. Valen sólo mientras no
 #: nombren a ningún destinatario en todo el archivo: sin `recipient_id`, Discord no abre nada
-SOLO_RECONOCE = ('bot/callado/sitecustomize.py', 'bot/callado_prueba.py', 'bot/mando_prueba.mjs')
+SOLO_RECONOCE = ('bot/callado/sitecustomize.py', 'bot/callado_prueba.py', 'bot/mando_prueba.mjs', 'grabador/mando_prueba.js')
 YO = os.path.abspath(__file__)
 
 

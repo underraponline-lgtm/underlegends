@@ -107,6 +107,12 @@ export function deshechaMods(t) {
   try { localStorage.setItem(HIST, JSON.stringify(xs)); } catch (e) { /* nada */ }
   W.dispatchEvent(new Event('lg:mods-hist'));
 }
+/** Y al revés: lo deshecho se volvió a hacer («Rehacer» del Registro) */
+export function rehechaMods(t) {
+  const xs = historialMods().map((x) => { if (x.t !== t) return x; const y = Object.assign({}, x); delete y.deshecha; return y; });
+  try { localStorage.setItem(HIST, JSON.stringify(xs)); } catch (e) { /* nada */ }
+  W.dispatchEvent(new Event('lg:mods-hist'));
+}
 export function useHistorialMods() {
   const [h, setH] = useState(historialMods);
   useEffect(() => {
@@ -127,7 +133,7 @@ export function useQuienMod(dc, k, sv) {
   return {
     owner,
     admin: owner || rs.includes('admin'),
-    mod: owner || rs.some((x) => ['admin', 'moderador', 'asistente'].includes(x)),
+    mod: owner || rs.some((x) => ['admin', 'moderador', 'asistente', 'persona'].includes(x)),
     socio: !!socio,
   };
 }

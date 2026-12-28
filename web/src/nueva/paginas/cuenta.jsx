@@ -106,7 +106,7 @@ function TuCuenta({ liga, ruta, ir }) {
 
   // el botón del Dashboard: el dueño y quien tiene un rol que lo abre; el panel de un servidor, su dueño (como hoy)
   const roles = ((useRoles() || {})[k] || []).map((x) => x[0]);
-  const dueno = !!dc && (String(dc.id) === DUENO || roles.some((r) => ['admin', 'asistente', 'moderador'].indexOf(r) >= 0));
+  const dueno = !!dc && (String(dc.id) === DUENO || roles.some((r) => ['admin', 'asistente', 'moderador', 'persona'].indexOf(r) >= 0));
   const socio = useSocio(!!dc);
 
   // ¿te verificaste en otra visita? Se pregunta una vez por carga (como hoy)

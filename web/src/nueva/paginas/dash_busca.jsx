@@ -25,7 +25,7 @@ export default function Busca({ D, cerrar }) {
     (D.liga.d.tabla || []).forEach((g) => a(limpio(g.n), 'Su perfil', () => D.ir('r/' + encodeURIComponent(g.k))));
     return L;
   }, [D.d, D.liga]); // eslint-disable-line react-hooks/exhaustive-deps
-  const s = sin(q).trim(), primeros = ['Decisiones', 'Sorteos', 'Votaciones', 'Transmitir y grabar', 'Dar Puntos, insignias o país', 'Lanzar un video', 'Mods', 'Reportes'];
+  const s = sin(q).trim(), primeros = ['Decisiones', 'Cómo va el día', 'Sorteos', 'Votaciones', 'Transmitir y grabar', 'Dar Puntos, insignias o país', 'Mods', 'Reportes'];
   const L = (s ? todo.filter((x) => sin(x[0] + ' ' + x[1]).includes(s)).sort((x, y) => sin(y[0]).startsWith(s) - sin(x[0]).startsWith(s)) : primeros.map((t) => todo.find((x) => x[0] === t)).filter(Boolean)).slice(0, 8);
   const abre = (x) => { if (!x) return; cerrar(); x[2](); };
   return (

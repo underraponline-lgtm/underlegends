@@ -18,14 +18,15 @@ const kDe = (dir, n) => { const p = dir.find((x) => plana(x[1]) === plana(n)); r
 /* ── el staff ── */
 const ROL = { org: 'organiza', host: 'conduce', jurado: 'es jurado', dj: 'es DJ' };
 const lista = (xs) => (xs.length > 1 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : xs[0] || '');
-function Sueldo({ S, dir, owner }) {
+function Sueldo({ S, dir, owner, D }) {
   const [todos, setTodos] = useState(false);
   if (!S) return <Caja t="El sueldo de cada lunes"><p>{owner ? 'La lista llega en la próxima revisión.' : 'Esto lo ve sólo Dlx.'}</p></Caja>;
   const cobran = S.gente.filter((x) => x.cobra), pierden = cobran.filter((x) => x.pierde), xs = S.gente.slice().sort((a, b) => (b.cobra ? 1 : 0) - (a.cobra ? 1 : 0) || (a.pierde ? 1 : 0) - (b.pierde ? 1 : 0) || b.ev - a.ev);
   const como = (x) => (!x.cobra ? ['Cobra el ' + fechaCorta(S.proximo), ''] : x.pierde ? ['Lo pierde', 'no'] : x.pagado ? ['Cobró', ''] : [S.activo ? 'Cobra' : 'Cobraría', '']);
   return (
     <Caja t="El sueldo de cada lunes">
-      <ul className="sf-aj"><li className="dg-uno"><div><b>{S.activo ? 'Está prendido' : 'Está apagado'}</b><span>{S.activo ? 'Se paga solo cada lunes. El próximo es el ' + fechaLarga(S.proximo) + '.' : 'Esto es lo que saldría. No se paga ni se avisa nada.'}</span></div></li></ul>
+      <ul className="sf-aj"><Fila t="Pagar el sueldo" d={S.activo ? 'Se paga solo cada lunes. El próximo es el ' + fechaLarga(S.proximo) + '.' : 'Está apagado. Esto es lo que saldría'}><Sw on={S.activo} t="Pagar el sueldo" ocup={D.ocup === 'sueldo_staff'}
+        pon={async (v) => { if (await D.guarda('sueldo_staff', v, v ? 'El sueldo se paga cada lunes.' : 'El sueldo queda apagado.')) D.cambiarD({ staff_lunes: Object.assign({}, S, { activo: v }) }); }} /></Fila></ul>
       <p className="dg-p">Semana del {fechaLarga(S.lunes, true)}: {pl(cobran.length, 'persona cobra', 'personas cobran')} {mil(S.puntos)} Puntos de Tienda y el Premium. Son {mil(cobran.length * S.puntos)} Puntos en total.
         {pierden.length ? ' ' + (pierden.length === 1 ? 'Una lo pierde' : mil(pierden.length) + ' lo pierden') + ' el ' + fechaLarga(S.proximo, true) + ' si no ' + (pierden.length === 1 ? 'ayuda' : 'ayudan') + ' antes.' : ''}</p>
       {xs.length ? <ul className="sf-fs">{xs.slice(0, todos ? 400 : 8).map((x, i) => {
@@ -48,13 +49,14 @@ function Sueldo({ S, dir, owner }) {
 const AREA = { constante: 'Más constancia', llena: 'Más gente en sus eventos', vuelve: 'Su gente vuelve', jurado: 'Jurado más activo' };
 const mesDe = (m) => new Intl.DateTimeFormat('es', { timeZone: 'UTC', month: 'long' }).format(new Date(m + '-15T12:00:00Z'));
 const finDe = (m) => new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5, 7)), 0)).getUTCDate();
-function Extra({ S, dir, owner }) {
+function Extra({ S, dir, owner, D }) {
   const ms = (S && S.meses) || [], [mes, setMes] = useState(''), [mas, setMas] = useState('');
   if (!S) return <Caja t="El extra del mes"><p>{owner ? 'La lista llega en la próxima revisión.' : 'Esto lo ve sólo Dlx.'}</p></Caja>;
   const m = ms.find((x) => x.mes === mes) || ms.find((x) => x.va) || ms[ms.length - 1];
   return (
     <Caja t="El extra del mes">
-      <ul className="sf-aj"><li className="dg-uno"><div><b>{S.activo ? 'Está prendido' : 'Está apagado'}</b><span>{mil(S.puntos)} Puntos de Tienda a quien gana cada área, desde el día {S.dia} del mes siguiente. Uno por persona.{S.activo ? '' : ' Por ahora no se paga ni se avisa nada.'}</span></div></li></ul>
+      <ul className="sf-aj"><Fila t="Dar el extra" d={mil(S.puntos) + ' Puntos de Tienda a quien gana cada área, uno por persona, el día ' + S.dia + ' del mes siguiente'}><Sw on={S.activo} t="Dar el extra" ocup={D.ocup === 'extra_staff'}
+        pon={async (v) => { if (await D.guarda('extra_staff', v, v ? 'El extra se da cada mes.' : 'El extra queda apagado.')) D.cambiarD({ staff_mes: Object.assign({}, S, { activo: v }) }); }} /></Fila></ul>
       {ms.length > 1 ? <Tab et="De qué mes" on={m.mes} va={(k) => { setMes(k); setMas(''); }} L={ms.map((x) => [x.mes, mayus(mesDe(x.mes))])} /> : null}
       {m ? <ul className="sf-fs">{m.areas.map((a) => {
         const g = a.pagado || a.top[a.gana], otros = a.top.filter((x, i) => !(a.pagado ? x.n === a.pagado.n : i === a.gana));
@@ -129,7 +131,7 @@ export default function Gente({ D, partes }) {
   return (
     <div className="sf-an"><Tab L={PARTES} on={en} va={(k) => D.va('gente/' + k)} et="Qué parte" />
       {en === 'pro' ? <Suspense fallback={<Cargando />}><Probadores D={D} dir={dir} /></Suspense> : null}
-      {en === 'sta' ? <div className="sf-g2"><Sueldo S={D.d.staff_lunes} dir={dir} owner={D.owner} /><Extra S={D.d.staff_mes} dir={dir} owner={D.owner} /></div> : null}
+      {en === 'sta' ? <div className="sf-g2"><Sueldo S={D.d.staff_lunes} dir={dir} owner={D.owner} D={D} /><Extra S={D.d.staff_mes} dir={dir} owner={D.owner} D={D} /></div> : null}
       {en === 'ver' ? <div className="sf-g2 a"><SinVerificar S={D.d.sin_verificar} D={D} />{D.ve('ajustes') ? <EventosNuevos D={D} /> : <Caja t="Eventos de nuevos"><p>Tu rol no puede marcar eventos.</p></Caja>}</div> : null}
     </div>
   );

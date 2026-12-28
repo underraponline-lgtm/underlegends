@@ -59,7 +59,7 @@ function armar(liga, it) {
   else if (it.tipo === 'pase') {
     ti = it.completo ? y(ns) + ' completó el Pase' : y(ns) + ' llegó al ' + it.nivel + ' del Pase';
     p = '';
-  } else if (it.tipo === 'sorteo') { ti = y(ns) + ' ganó el sorteo del Pase'; p = it.personas ? num(it.personas) + ' personas entraron gratis.' : ''; }
+  } else if (it.tipo === 'sorteo') { ti = y(ns) + ' ganó ' + (it.premio ? 'el sorteo: ' + it.premio : 'el sorteo del Pase'); p = it.personas ? num(it.personas) + ' personas entraron gratis.' : ''; }
   else if (it.tipo === 'mesaward') {
     if (it.cat === 'otras' || String(it.cat || '').startsWith('sv:') || !ns.length) return null;
     ti = y(ns) + ', lo mejor del mes'; et = 'MES AWARDS';

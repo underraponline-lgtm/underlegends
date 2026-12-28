@@ -142,10 +142,32 @@ def pagina(ahora=None):
     return {'id': 'pg:' + pid, 'tipo': 'pagina', 'hasta': _iso(fin), 'min': MIN_VOTOS, 'op': list(OPINION)}
 
 
+_AJ = {}
+
+
+def libre(ahora=None, ajustes=None):
+    """La que abrió Dlx en el Dashboard (ajuste `votacion_gente`, `bot/voto_gente.js`), o `None`. Los ajustes se piden una vez por corrida."""
+    if ajustes is None:
+        if 'a' not in _AJ:
+            import multiplicadores as MU
+            _AJ['a'] = MU.ajustes_dueno() or {}
+        ajustes = _AJ['a']
+    ahora = ahora or dt.datetime.now(dt.timezone.utc)
+    v = (ajustes.get('ajustes') or ajustes).get('votacion_gente') or {}
+    if not v.get('id') or len(v.get('op') or []) < 2:
+        return None
+    fin = dt.datetime.fromtimestamp(int(v['cierra']) / 1000, dt.timezone.utc)
+    if ahora >= fin:
+        return None
+    return {'id': v['id'], 'tipo': 'libre', 't': v['t'], 'hasta': _iso(fin), 'min': 1, 'op': list(v['op'])}
+
+
 def abiertas(ahora=None, datos=None):
     """Las que se pueden votar ahora. Para la página y para el Worker."""
     out = []
-    for f in (lambda: elegido(ahora, datos), lambda: x2(ahora), lambda: pagina(ahora)):
+    for f in (lambda: elegido(ahora, datos), lambda: x2(ahora), lambda: pagina(ahora),
+              # con `datos` es una prueba: no sale a la red
+              lambda: libre(ahora, {} if datos else None)):
         try:
             e = f()
         except Exception as ex:                          # noqa: BLE001
@@ -304,6 +326,10 @@ def _self_check():
 
     # «¿qué te parece la página?»: la de la semana de ahora, hasta el lunes que viene
     pg = pagina(dt.datetime(2026, 11, 13, 1, 0, tzinfo=et))
+    _v = {'votacion_gente': {'id': 'vg:abcd', 't': 'Mejor batalla', 'op': ['A', 'B'], 'cierra': 1798700400000}}
+    _t = dt.datetime.fromtimestamp(1798700400, dt.timezone.utc)
+    ok(libre(_t - dt.timedelta(hours=1), _v)['tipo'] == 'libre' and libre(_t, _v) is None and libre(_t, {}) is None,
+       'la votación de Dlx está hasta que cierra')
     ok(pg and pg['id'] == 'pg:2026-11-09' and pg['hasta'] == '2026-11-16T16:00:00Z' and pg['op'] == OPINION
        and pg['tipo'] == 'pagina',
        'la de la página: una por semana, de lunes a lunes, hasta las 11 AM ET  %s' % (pg and pg['id'],))

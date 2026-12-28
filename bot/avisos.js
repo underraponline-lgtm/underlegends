@@ -93,6 +93,9 @@ import * as FRE from './frenado.js';
 // 🎙️ los eventos que ULAYA no grabó, a Pendientes (26/12/2026). Quien compara: bot/auditar_grabaciones.py
 import * as SGR from './sin_grabar.js';
 import * as MD from './mando.js';
+import * as SP from './sorteo_premios.js';
+// 🗳️ la votación que abre Dlx para toda la gente (28/12/2026). bot/voto_gente.js
+import * as VG from './voto_gente.js';
 // 🏅 el extra de cada mes para el staff, uno por área (26/12/2026). bot/staff_mes.js
 import * as SM from './staff_mes.js';
 // 🔎 los probadores de la página (26/12/2026): vacío y cerrado de fábrica. bot/probadores.js
@@ -5722,7 +5725,7 @@ export function validarVoto(defs, d, id, ahora, elegido) {
   }
   // 🔒 el ×2 y El Elegido se votan UNA VEZ (Dlx, 12/11/2026: «se vota 1 vez por semana, deberíamos quitar eso de que se
   // pueda cambiar de voto»). Los MES AWARDS siguen cambiándose hasta que cierran, como dicen sus páginas
-  return { enc: e.id, op: d.op, fijo: e.tipo === 'x2' || e.tipo === 'elegido' };
+  return { enc: e.id, op: d.op, fijo: e.tipo === 'x2' || e.tipo === 'elegido', ...(e.tipo === 'libre' ? { libre: true } : {}) };
 }
 
 /**
@@ -6155,6 +6158,24 @@ export function validarPermisos(v) {
     out[k] = ROLES_PANEL.filter((r) => v[k].includes(r));
   }
   return out;
+}
+// 👤 PERSONA POR PERSONA (28/12/2026): encima del rol, Dlx le da o le quita un permiso a una sola persona (`permisos_persona`:
+// `{id: {si: [], no: [], hasta}}`). Quien tiene algo dado lleva además el rol `persona`, y su tabla es la de todos con lo suyo cambiado.
+// Con algo dado entra al Dashboard: sin eso, lo demás no le serviría. Nunca «roles»
+export const ROL_PERSONA = 'persona';
+export function validarPersona(v, ahora = Date.now()) {
+  if (!v || typeof v !== 'object' || !/^\d{5,25}$/.test(String(v.id || '')) || String(v.id) === DUENO) return null;
+  const L = (x) => (Array.isArray(x) && x.every((k) => PERMISOS_EDITABLES.includes(k)) ? [...new Set(x)] : null), si = L(v.si), no = L(v.no), h = v.hasta === null || v.hasta === undefined ? null : Number(v.hasta);
+  if (!si || !no || si.some((k) => no.includes(k)) || (h !== null && !(h > ahora && h < ahora + 400 * 864e5))) return null;
+  if (si.length && !si.includes('panel') && !no.includes('panel')) si.push('panel');
+  return { id: String(v.id), si, no, hasta: h };
+}
+export function conPersona(tabla, p, ahora = Date.now()) {
+  if (!p || (p.hasta && ahora >= p.hasta)) return tabla;
+  const t = Object.assign({}, tabla);
+  (p.si || []).forEach((k) => { t[k] = (t[k] || []).concat([ROL_PERSONA]); });
+  (p.no || []).forEach((k) => { t[k] = []; });
+  return t;
 }
 //: ¿esos roles pueden hacer eso? Owner, todo. `tabla`, la vigente (sin ella, la de siempre)
 export const puedeRol = (roles, que, tabla) => (roles || []).includes('owner')
@@ -7000,8 +7021,12 @@ export function ajusteValido(cual, valor) {
     if (valor === null) return null;
     const id = String((valor && valor.id) || ''), c = Date.parse((valor && valor.cierra) || ''), so = Date.parse((valor && valor.sorteo) || '');
     if (!/^[a-z0-9-]{3,30}$/.test(id) || !Number.isFinite(c) || !Number.isFinite(so) || c > so) return undefined;
-    return { id, cierra: new Date(c).toISOString(), sorteo: new Date(so).toISOString() };
+    // 🎟️ y desde el 28/12/2026, qué se sortea y quién entra (bot/sorteo_premios.js); sin ellos, el de siempre
+    const ex = SP.extras(valor);
+    return ex ? { id, cierra: new Date(c).toISOString(), sorteo: new Date(so).toISOString(), ...ex } : undefined;
   }
+  if (cual === SP.FILA) return SP.filaValida(valor);
+  if (cual === VG.AJ) return VG.valida(valor);
   // 👥 las crews (19/10/2026): cuánto cuesta crear una (Puntos de Tienda) y cómo se arma su ranking (`{modo, n}`)
   if (cual === 'crew_precio') return CW.precioValido(valor);
   // 💸 y cuánto cuesta cambiarle el nombre (o la sigla) y el logo (Dlx, 19/10/2026: «cuesta plata»)
@@ -8073,7 +8098,7 @@ export async function rutaAvisos(req, env, ruta) {
     // 🧠 la IA de ULAYA la prende y la apaga sólo Dlx: lo que gasta sale del mismo cupo que el lector de llaves
     if (d.cual === UL.AJUSTE && q.id !== DUENO) return json({ error: 'no' }, 403);
     // 💼 y lo que se le paga al staff, y qué se graba, también
-    if ([MD.NO_GRABA, MD.SUELDO, MD.EXTRA].includes(d.cual) && q.id !== DUENO) return json({ error: 'no' }, 403);
+    if ([MD.NO_GRABA, MD.REDES_NO, MD.SUELDO, MD.EXTRA].includes(d.cual) && q.id !== DUENO) return json({ error: 'no' }, 403);
     const v = ajusteValido(String(d.cual || ''), d.valor);
     if (v === undefined) return json({ error: 'valor' }, 400);
     return elObjeto(env).fetch('https://avisos/ajuste', {
@@ -8431,7 +8456,7 @@ export async function rutaAvisos(req, env, ruta) {
     // 🎁 y las de los MES AWARDS de ese servidor ese mes: votarlas todas da un Cajón de discos (`cofreMes()`)
     const mesSv = encuestasMesSv(defs, v.enc, ahoraV);
     return elObjeto(env).fetch('https://avisos/votar', {
-      method: 'POST', body: JSON.stringify({ enc: v.enc, op: v.op, quien: id, fijo: v.fijo === true,
+      method: 'POST', body: JSON.stringify({ enc: v.enc, op: v.op, quien: id, fijo: v.fijo === true, libre: v.libre === true, txt: v.libre && typeof d.txt === 'string' ? d.txt.slice(0, 200) : undefined,
         semana: sem.map((e) => String(e.id).slice(0, 40)), hasta: sem.map((e) => String(e.hasta).slice(0, 10)).sort().pop() || '',
         mes_sv: mesSv.ids, mes_clave: mesSv.clave }),
       headers: { 'content-type': 'application/json' },
@@ -9712,8 +9737,8 @@ export async function rutaAvisos(req, env, ruta) {
       console.warn('[seguridad] cambiar los permisos lo pidió alguien que no es el dueño');
       return json({ error: 'no' }, 403);
     }
-    const cuerpo = d.siempre === true ? { siempre: true, por: q.id } : { cambios: validarPermisos(d.cambios), por: q.id };
-    if (!cuerpo.siempre && !cuerpo.cambios) return json({ error: 'cambios' }, 400);
+    const cuerpo = d.persona ? { persona: validarPersona(d.persona), por: q.id } : d.siempre === true ? { siempre: true, por: q.id } : { cambios: validarPermisos(d.cambios), por: q.id };
+    if (!cuerpo.siempre && !cuerpo.cambios && !cuerpo.persona) return json({ error: 'cambios' }, 400);
     return elObjeto(env).fetch('https://avisos/dueno-permisos', {
       method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' },
     });
@@ -11566,6 +11591,8 @@ export class Avisos {
         'n INTEGER NOT NULL, boletos INTEGER NOT NULL, t INTEGER NOT NULL, motivo TEXT NOT NULL, rehecho INTEGER NOT NULL)');
       // 🎟️ y si el de antes tenía el rol «Pase Premium» (21/11/2026): 1 puesto, 2 se lo sacó Dlx. Ver `sorteoDueno()`
       try { this.sql.exec('ALTER TABLE sorteo_hist ADD COLUMN rol INTEGER NOT NULL DEFAULT 0'); } catch (e) { /* ya estaba */ }
+      // 🎁 y desde el 28/12/2026, qué se sorteó (`premio`, '' el rol de siempre) y qué se le dio (`dado`). Ver bot/sorteo_premios.js
+      for (const tb of ['sorteo_res', 'sorteo_hist']) for (const col of ['premio', 'dado']) try { this.sql.exec('ALTER TABLE ' + tb + ' ADD COLUMN ' + col + " TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
       // ⭐ LO QUE SUBE EL NIVEL ADEMÁS DE JUGAR (14/10/2026): cada cosa hecha, una vez cada una (`que` de `XP_FUENTES`,
       // `ref` qué fue). No se borra con el tiempo —los aplausos se van a los 30 días y la XP no tiene que bajar—: sólo
       // con «olvidarme». Ver `xpVio()` y `xpDe()`
@@ -13372,7 +13399,7 @@ export class Avisos {
       }
       if (ruta === '/decidir-estados') return json(this.decidirEstados(d));
       if (ruta === '/roles-estados') return json(this.rolesEstados(d));
-      if (ruta === '/rol-de') return json({ roles: this.rolesPanelDe(String(d.quien || '')), tabla: this.tablaPermisos() });
+      if (ruta === '/rol-de') return json({ roles: this.rolesPanelDe(String(d.quien || '')), tabla: this.tablaPermisos(String(d.quien || '')) });
       if (ruta === '/fondo') return json(await this.fondo(d));
       if (ruta === '/mi-fondo') return json(this.fondoDe(String(d.quien || '')));
       if (ruta === '/dueno-fondo') return json(await this.duenoFondo(d));
@@ -14263,6 +14290,7 @@ export class Avisos {
     // 🔥 y la racha que se corta hoy, a la noche. Nunca frena al vigía: ver `recordarRacha()`
     // 🎟️ el aviso semanal del Pase (sólo a quien lo prendió) y el sorteo del premium cuando llega su hora
     try { await this.avisarPase(ahora); } catch (e) { /* nunca frena al vigía */ }
+    try { SP.promover(this, (S) => this.sorteoQuedan(S, ahora) > 0, ahora); } catch (e) { /* nunca frena al vigía */ }
     try { await this.sortear(ahora); } catch (e) { /* nunca frena al vigía */ }
     try { await this.sorteoRol(ahora); } catch (e) { /* nunca frena al vigía */ }
     try { await this.recordarRacha(ahora); } catch (e) {
@@ -18600,6 +18628,8 @@ export class Avisos {
     // 📸🗳️ y la foto que le pusieron para los videos, sus votos de las rimas y las rimas suyas que se votaban (19/12/2026)
     try { await FV.olvidar(this, String(d.quien), String(d.clave || '') || this.claveDe(String(d.quien)), FV_H); } catch (e) { /* lo que no se borró de R2 queda en `foto_video_resto` */ }
     try { await RV.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
+    { const L = Object.assign({}, this.leer('permisos_persona') || {}); if (L[String(d.quien)]) { delete L[String(d.quien)]; this.guardar('permisos_persona', L); } }
+    try { VG.olvidar(this, String(d.quien)); } catch (e) { /* ídem */ }
     // ✅ y lo de verificarse en Discord (28/11/2026): su AKA tomado, su historia, sus invitaciones y sus saludos
     try { VD.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     // 🔑 Y SU BILLETERA: lo cobrado se borra; lo que puso queda SIN NOMBRE —si
@@ -19509,8 +19539,9 @@ export class Avisos {
     if (quien === DUENO) return ['owner'];
     if (!/^\d{5,25}$/.test(quien)) return [];
     this.rolesV2();
+    const p = (this.leer('permisos_persona') || {})[quien], dado = p && (p.si || []).length && !(p.hasta && Date.now() >= p.hasta);
     return this.sql.exec('SELECT rol FROM roles_manual WHERE quien = ? AND si = 1', quien).toArray()
-      .map((r) => r.rol).filter((r) => ROLES_PANEL.includes(r));
+      .map((r) => r.rol).filter((r) => ROLES_PANEL.includes(r)).concat(dado ? [ROL_PERSONA] : []);
   }
 
   /** 🔐 El nombre de quien hizo algo, para el historial: Dlx, o el de la Lista (del directorio de los roles). */
@@ -19615,12 +19646,22 @@ export class Avisos {
   }
 
   /** 🎛️ La tabla de permisos vigente: la de siempre con lo que Dlx cambió en Roles (`permisos_roles`). */
-  tablaPermisos() {
-    return tablaPermisos(this.leer('permisos_roles'));
+  tablaPermisos(quien) {
+    const t = tablaPermisos(this.leer('permisos_roles'));
+    return quien && quien !== DUENO ? conPersona(t, (this.leer('permisos_persona') || {})[quien]) : t;
   }
 
   /** 🎛️ Dlx cambia qué puede cada rol (`{cambios: {permiso: [roles]}}`), o vuelve a lo de siempre (`{siempre: true}`). */
   duenoPermisos(d) {
+    if (d && d.persona) {
+      const v = validarPersona(d.persona), L = Object.assign({}, this.leer('permisos_persona') || {});
+      if (!v) return { error: 'cambios' };
+      if (v.si.length || v.no.length) L[v.id] = { si: v.si, no: v.no, hasta: v.hasta, t: Date.now(), por: this.nombrePor(d.por) }; else delete L[v.id];
+      // los que ya vencieron se van solos
+      Object.keys(L).forEach((k) => { if (L[k].hasta && Date.now() >= L[k].hasta) delete L[k]; });
+      this.guardar('permisos_persona', L);
+      return { ok: true, permisos: this.permisosDueno() };
+    }
     const antes = this.tablaPermisos();
     let nuevo;
     if (d && d.siempre === true) nuevo = {};
@@ -19716,7 +19757,7 @@ export class Avisos {
 
   /** 🎛️ Para el Dashboard: la tabla vigente, la de siempre y los últimos cambios. */
   permisosDueno() {
-    return { tabla: this.tablaPermisos(), siempre: PERMISOS, editables: PERMISOS_EDITABLES, roles: ROLES_PANEL,
+    return { tabla: this.tablaPermisos(), siempre: PERMISOS, editables: PERMISOS_EDITABLES, roles: ROLES_PANEL, personas: this.leer('permisos_persona') || {},
       hist: (this.leer('permisos_hist') || []).slice(0, 10) };
   }
 
@@ -20052,7 +20093,7 @@ export class Avisos {
     }
     const e = this.leer('directo_extra');
     const extra = e && e.clave && Number(e.hasta) > ahora ? { pl: e.pl, url: e.url, clave: e.clave } : null;
-    return { ok: true, t: ahora, vs, extra };
+    return { ok: true, t: ahora, vs, extra, no: this.ajustes()[MD.REDES_NO] || [] };
   }
 
   /** «A mano» para el Dashboard: los últimos pedidos, lo que se puede elegir, los topes y cuándo pasó el ciclo. */
@@ -23937,6 +23978,8 @@ export class Avisos {
       return json({ error: 'faltan datos' }, 400);
     }
     const ahora = Date.now();
+    // 🗳️ la que abrió Dlx: puede haberla cerrado antes de que la copia de KV se entere
+    if (d.libre || d.enc.startsWith('vg:')) { const no = VG.noVale(this, d.enc, d.op, ahora); if (no) return json({ error: no }, 409); }
     // 🔒 el ×2 y El Elegido, una vez (`fijo`, de `validarVoto()`): el segundo voto no cambia nada
     if (d.fijo) {
       const ya = this.sql.exec('SELECT op FROM votos WHERE enc = ? AND quien = ?', d.enc.slice(0, 40), String(d.quien)).toArray()[0];
@@ -23945,6 +23988,7 @@ export class Avisos {
     this.sql.exec('INSERT INTO votos (enc, quien, op, t) VALUES (?, ?, ?, ?) ' +
       'ON CONFLICT(enc, quien) DO UPDATE SET op = excluded.op, t = excluded.t',
     d.enc.slice(0, 40), String(d.quien), d.op.slice(0, 80), ahora);
+    if (typeof d.txt === 'string') VG.escribe(this, d.enc, String(d.quien), d.txt, ahora);
     this.xpVio(String(d.quien), 'voto', d.enc.slice(0, 40), ahora);
     this.pasoDia(String(d.quien), 'voto', ahora);
     const cofreSem = this.cofreEncuestas(String(d.quien), d.semana, d.hasta, ahora);
@@ -26077,14 +26121,15 @@ export class Avisos {
     // 💎 QUIEN YA TIENE EL PREMIUM NO LO VE (Dlx, 01/12/2026: «que no puedan participar ni ver los sorteos las personas que
     // ya tienen premium… las que sí pueden serían las de free tier»). Salvo el ganador de este sorteo (el premio ES el
     // Premium: si no, se le iba su «¡eres tú!») y el dueño, que lo maneja desde el Dashboard (lo ve con `premium: true`)
-    const prem = !!quien && this.sorteoPremium(quien);
+    const prem = !!quien && SP.sinPremium(S) && this.sorteoPremium(quien);
     if (prem && quien !== DUENO && !this.sql.exec('SELECT 1 AS x FROM sorteo_res WHERE sorteo = ? AND ganador = ?', S.id, quien).toArray()[0]) {
       return { sorteo: null, premium: true };
     }
     const parts = this.sql.exec('SELECT COUNT(*) AS n, COALESCE(SUM(boletos), 0) AS b FROM sorteo_part WHERE sorteo = ?', S.id).toArray()[0];
     const r = this.sql.exec('SELECT ganador, semilla, n, boletos, rol, t FROM sorteo_res WHERE sorteo = ?', S.id).toArray()[0];
     const mio = quien ? this.sql.exec('SELECT boletos FROM sorteo_part WHERE sorteo = ? AND quien = ?', S.id, quien).toArray()[0] : null;
-    const out = { sorteo: { id: S.id, cierra: Date.parse(S.cierra), cuando: Date.parse(S.sorteo), personas: parts.n, boletos: parts.b },
+    const out = { sorteo: { id: S.id, cierra: Date.parse(S.cierra), cuando: Date.parse(S.sorteo), personas: parts.n, boletos: parts.b,
+      ...(S.premio ? { premio: SP.dicho(SP.codigo(S)), para: SP.paraDicho(S), tipo: S.premio } : {}) },
       mio: mio ? mio.boletos : 0 };
     if (prem) out.premium = true;
     if (r) {
@@ -26109,9 +26154,9 @@ export class Avisos {
   async sorteoDueno(d) {
     const S = this.ajustes().pase_sorteo, ahora = Date.now();
     const motivo = String((d && d.motivo) || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-    const res = () => (S ? this.sql.exec('SELECT ganador, semilla, n, boletos, rol, t FROM sorteo_res WHERE sorteo = ?', S.id).toArray()[0] : null);
-    const aHist = (r, por) => this.sql.exec('INSERT INTO sorteo_hist (sorteo, ganador, semilla, n, boletos, t, motivo, rehecho, rol) ' +
-      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', S.id, r.ganador, r.semilla, r.n, r.boletos, r.t, por, ahora, r.rol === 1 ? 1 : r.rol === 2 ? 2 : 0);
+    const res = () => (S ? this.sql.exec('SELECT sorteo, ganador, semilla, n, boletos, rol, t, premio, dado FROM sorteo_res WHERE sorteo = ?', S.id).toArray()[0] : null);
+    const aHist = (r, por) => this.sql.exec('INSERT INTO sorteo_hist (sorteo, ganador, semilla, n, boletos, t, motivo, rehecho, rol, premio, dado) ' +
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', S.id, r.ganador, r.semilla, r.n, r.boletos, r.t, por, ahora, r.rol === 1 ? 1 : r.rol === 2 ? 2 : 0, r.premio, r.dado);
     const accion = (d && d.accion) || 'ver';
     let hecho = '';
     if (accion !== 'ver' && !S) return { error: 'no hay sorteo' };
@@ -26123,7 +26168,7 @@ export class Avisos {
       if (!r) return { error: 'todavía no se sorteó' };
       // 💎 y quien tiene el Premium no cuenta: el vigía lo saltea (`sortear()`)
       const quedan = this.sql.exec('SELECT quien FROM sorteo_part WHERE sorteo = ? AND quien != ?', S.id, r.ganador).toArray()
-        .filter((p) => !this.sorteoPremium(p.quien, ahora)).length;
+        .filter((p) => !this.sorteoNo(S, p.quien, ahora)).length;
       if (!quedan) return { error: 'no queda nadie más para sortear' };
       aHist(r, motivo || (r.rol === -1 ? 'ya no estaba en DRA' : 'se volvió a sortear'));
       this.sql.exec('DELETE FROM sorteo_part WHERE sorteo = ? AND quien = ?', S.id, r.ganador);
@@ -26140,19 +26185,21 @@ export class Avisos {
         aHist(r, motivo || 'se eligió a otro ganador');
         this.sql.exec('DELETE FROM sorteo_res WHERE sorteo = ?', S.id);
       }
-      this.sql.exec('INSERT INTO sorteo_res (sorteo, ganador, semilla, n, boletos, rol, t) VALUES (?, ?, ?, ?, ?, 0, ?)',
-        S.id, p.quien, 'a-mano', tot.n, tot.b, ahora);
+      this.sql.exec('INSERT INTO sorteo_res (sorteo, ganador, semilla, n, boletos, rol, t, premio) VALUES (?, ?, ?, ?, ?, 0, ?, ?)',
+        S.id, p.quien, 'a-mano', tot.n, tot.b, ahora, SP.codigo(S));
       await this.perfilDe(p.quien, ahora);
       hecho = 'elegido';
     } else if (accion === 'sacar_rol') {
       // 🎟️ el rol «Pase Premium», fuera: al ganador de ahora (`cual: 'ganador'`) o a uno de antes (su fila en `sorteo_hist`)
       const P = this.paseDatos();
       const rol = P.cfg && /^[0-9]{5,25}$/.test(String(P.cfg.rol_regalo || '')) ? String(P.cfg.rol_regalo) : '';
-      if (!rol || !this.env.DISCORD_TOKEN) return { error: 'no sé cuál es el rol' };
-      const de = d.cual === 'ganador' ? res() : this.sql.exec('SELECT ganador, rol FROM sorteo_hist WHERE rowid = ?', Number(d.cual) || 0).toArray()[0];
+      const de = d.cual === 'ganador' ? res() : this.sql.exec('SELECT sorteo, ganador, rol, premio, dado FROM sorteo_hist WHERE rowid = ?', Number(d.cual) || 0).toArray()[0];
       if (!de) return { error: 'no encontré a quién' };
-      let st = 0;
-      try {
+      // 🎁 lo que no es el rol (días de Premium, un marco, un Drop) se saca aquí mismo
+      if (de.premio) { const q = SP.quitar(this, de, ahora); if (q.error) return q; }
+      if (!de.premio && (!rol || !this.env.DISCORD_TOKEN)) return { error: 'no sé cuál es el rol' };
+      let st = de.premio ? 204 : 0;
+      if (!st) try {
         st = (await fetch(`${DC}/guilds/${GUILD_LOGS}/members/${de.ganador}/roles/${rol}`, { method: 'DELETE',
           headers: { Authorization: 'Bot ' + this.env.DISCORD_TOKEN, 'User-Agent': UA,
             'X-Audit-Log-Reason': encodeURIComponent('Dlx le sacó el premio del sorteo del Pase premium') } })).status;
@@ -26170,8 +26217,8 @@ export class Avisos {
     }
     // 👤 lo que se ve: por clave de perfil, y quien no tiene, con su nombre de Discord (sólo acá: es del staff)
     const partes = S ? this.sql.exec('SELECT rowid AS r, quien, boletos, t FROM sorteo_part WHERE sorteo = ? ORDER BY t', S.id).toArray() : [];
-    const hist = this.sql.exec('SELECT sorteo, ganador, n, boletos, rol, t, semilla FROM sorteo_res ORDER BY t DESC LIMIT 20').toArray();
-    const reh = this.sql.exec('SELECT rowid AS r, sorteo, ganador, motivo, rehecho, rol FROM sorteo_hist ORDER BY rehecho DESC LIMIT 20').toArray();
+    const hist = this.sql.exec('SELECT sorteo, ganador, n, boletos, rol, t, semilla, premio FROM sorteo_res ORDER BY t DESC LIMIT 20').toArray();
+    const reh = this.sql.exec('SELECT rowid AS r, sorteo, ganador, motivo, rehecho, rol, premio FROM sorteo_hist ORDER BY rehecho DESC LIMIT 20').toArray();
     const r = res();
     await this.sorteoCalentar([...partes.map((p) => p.quien), ...hist.map((h) => h.ganador), ...reh.map((h) => h.ganador)]);
     const nom = {};
@@ -26186,12 +26233,12 @@ export class Avisos {
     // `pub`: lo público como lo ve alguien sin cuenta (el Dashboard lo usa si `/avisos/sorteo` no le manda nada a quien tiene
     // el Premium, 01/12/2026)
     return { ok: true, rehecho: hecho === 'rehecho', hecho, pub: this.sorteoDe(''),
-      ganador: r ? Object.assign(quienEs(r.ganador), { mano: r.semilla === 'a-mano' }) : null,
+      ganador: r ? Object.assign(quienEs(r.ganador), { mano: r.semilla === 'a-mano' }, r.premio ? { premio: SP.dicho(r.premio), saca: !/^puntos/.test(r.dado) && r.dado !== 'ya' } : {}) : null,
       // 💎 `prem`: ya tiene el Premium, así que el vigía no lo sortea (01/12/2026). Su fila queda: entró siendo free
       partes: partes.map((p) => Object.assign(quienEs(p.quien), { ref: p.r, b: p.boletos, t: p.t, gana: !!r && r.ganador === p.quien },
-        this.sorteoPremium(p.quien, ahora) ? { prem: true } : {})),
-      hist: hist.map((h) => Object.assign(quienEs(h.ganador), { id: h.sorteo, n: h.n, b: h.boletos, rol: h.rol, t: h.t, mano: h.semilla === 'a-mano' })),
-      rehechos: reh.map((h) => Object.assign(quienEs(h.ganador), { ref: h.r, id: h.sorteo, motivo: h.motivo, t: h.rehecho, rol: h.rol })) };
+        this.sorteoNo(S, p.quien, ahora) ? { prem: true } : {})),
+      hist: hist.map((h) => Object.assign(quienEs(h.ganador), { id: h.sorteo, n: h.n, b: h.boletos, rol: h.rol, t: h.t, mano: h.semilla === 'a-mano' }, h.premio ? { premio: SP.dicho(h.premio) } : {})),
+      rehechos: reh.map((h) => Object.assign(quienEs(h.ganador), { ref: h.r, id: h.sorteo, motivo: h.motivo, t: h.rehecho, rol: h.rol }, h.premio ? { premio: SP.dicho(h.premio) } : {})) };
   }
 
   /**
@@ -26208,6 +26255,13 @@ export class Avisos {
     if (!temp) return q === DUENO;
     const pr = this.pasePremium(q, temp);
     return !!pr && (pr[1] == null || pr[1] > ahora);
+  }
+
+  /** ¿Queda afuera de ESTE sorteo por tener ya el Premium? Sólo en los que son para quien no lo tiene (bot/sorteo_premios.js) */
+  sorteoNo(S, quien, ahora) { return SP.sinPremium(S) && this.sorteoPremium(quien, ahora); }
+  /** Cuántos de los que entraron pueden ganarlo */
+  sorteoQuedan(S, ahora) {
+    return this.sql.exec('SELECT quien FROM sorteo_part WHERE sorteo = ?', S.id).toArray().filter((p) => !this.sorteoNo(S, p.quien, ahora)).length;
   }
 
   /** 🎟️ La clave del perfil de quien entró o ganó el sorteo, con el respaldo del dueño (como `pases()`) */
@@ -26257,9 +26311,11 @@ export class Avisos {
     const S = this.ajustes().pase_sorteo, ahora = Date.now();
     if (!S || ahora >= Date.parse(S.cierra)) return { error: 'cerrado' };
     // 💎 el sorteo es para quien todavía no tiene el Premium (Dlx, 01/12/2026): ni el de pago, ni el regalado, ni la prueba
-    if (this.sorteoPremium(quien, ahora)) return { error: 'premium', mensaje: SORTEO_SOLO_FREE };
+    if (this.sorteoNo(S, quien, ahora)) return { error: 'premium', mensaje: SORTEO_SOLO_FREE };
     const P = this.paseDatos();
     if (!P.cfg || !P.miembros.has(quien)) return { error: 'miembro' };
+    const no = SP.noEntra(this, S, quien, ahora);
+    if (no) return { error: 'quien', mensaje: no };
     let llenas = 0;
     for (const s of P.sem) {
       if (s[2] > ahora) continue;
@@ -26288,7 +26344,7 @@ export class Avisos {
     let ps = this.sql.exec('SELECT quien, boletos FROM sorteo_part WHERE sorteo = ? ORDER BY quien', S.id).toArray();
     // 💎 SIN NADIE FREE NO SE SORTEA (01/12/2026): quien entró siendo free y ya tiene el Premium no puede ganarlo. Sin esta
     // vuelta, la de abajo anotaría a todos en el historial cada minuto
-    if (!ps.some((p) => !this.sorteoPremium(p.quien, ahora))) return null;
+    if (!ps.some((p) => !this.sorteoNo(S, p.quien, ahora))) return null;
     for (;;) {
       const lista = ps.map((p) => p.quien + 'x' + p.boletos).join(',');
       const dig = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(S.id + ':' + lista));
@@ -26296,7 +26352,7 @@ export class Avisos {
       const total = ps.reduce((acc, p) => acc + p.boletos, 0);
       let i = Number(BigInt('0x' + hex) % BigInt(total)), ganador = ps[0].quien;
       for (const p of ps) { if (i < p.boletos) { ganador = p.quien; break; } i -= p.boletos; }
-      if (this.sorteoPremium(ganador, ahora)) {
+      if (this.sorteoNo(S, ganador, ahora)) {
         // 💎 salió alguien que ya tiene el Premium (entró siendo free): como «ya no está en DRA» en «Volver a sortear»
         // (`sorteoDueno()`), queda en el historial con su motivo y se vuelve a sortear entre los demás, con la misma
         // cuenta sobre la lista sin él. Su fila de `sorteo_part` no se borra
@@ -26308,8 +26364,8 @@ export class Avisos {
         ps = ps.filter((p) => p.quien !== ganador);
         continue;
       }
-      this.sql.exec('INSERT OR IGNORE INTO sorteo_res (sorteo, ganador, semilla, n, boletos, t) VALUES (?, ?, ?, ?, ?, ?)',
-        S.id, ganador, hex, ps.length, total, ahora);
+      this.sql.exec('INSERT OR IGNORE INTO sorteo_res (sorteo, ganador, semilla, n, boletos, t, premio) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        S.id, ganador, hex, ps.length, total, ahora, SP.codigo(S));
       try { await this.perfilDe(ganador, ahora); } catch (e) { /* se busca al mostrarlo */ }
       return ganador;
     }
@@ -26322,11 +26378,16 @@ export class Avisos {
    * minuto hasta que sale; con el rol, el ciclo siguiente le prende el premium (`verificados.guardar_premium()`)
    */
   async sorteoRol(ahora) {
+    // 🎁 lo que no es el rol se entrega aquí mismo (bot/sorteo_premios.js)
+    for (const r of this.sql.exec("SELECT sorteo, ganador, premio FROM sorteo_res WHERE rol = 0 AND premio != '' ORDER BY t LIMIT 3").toArray()) {
+      const dado = SP.entregar(this, r, ahora);
+      if (dado) this.sql.exec('UPDATE sorteo_res SET rol = 1, dado = ? WHERE sorteo = ?', dado, r.sorteo);
+    }
     const P = this.paseDatos();
     const rol = P.cfg && /^[0-9]{5,25}$/.test(String(P.cfg.rol_regalo || '')) ? String(P.cfg.rol_regalo) : '';
     if (!rol || !this.env.DISCORD_TOKEN) return 0;
     let puestos = 0;
-    for (const r of this.sql.exec('SELECT sorteo, ganador FROM sorteo_res WHERE rol = 0 ORDER BY t LIMIT 3').toArray()) {
+    for (const r of this.sql.exec('SELECT sorteo, ganador FROM sorteo_res WHERE rol = 0 AND premio = \'\' ORDER BY t LIMIT 3').toArray()) {
       let st = 0;
       try {
         st = (await fetch(`${DC}/guilds/${GUILD_LOGS}/members/${r.ganador}/roles/${rol}`, { method: 'PUT',
@@ -26408,9 +26469,9 @@ export class Avisos {
     const kt = this.clavesTemp();
     const hitos = this.sql.exec('SELECT quien, nivel, t FROM pase_hito WHERE temp = ? ORDER BY t', P.cfg.temp).toArray()
       .map((h) => [h.quien, h.nivel, h.t, kt[h.quien] || this.claveDe(h.quien)]);
-    // 🎟️ los sorteos del premium ya hechos, para Publicaciones (`bot/muro.py`): `[id, clave, ms, personas, boletos, semilla]`
-    const sorteos = this.sql.exec('SELECT sorteo, ganador, t, n, boletos, semilla FROM sorteo_res ORDER BY t').toArray()
-      .map((r) => [r.sorteo, this.kSorteo(r.ganador), r.t, r.n, r.boletos, r.semilla]);
+    // 🎟️ los sorteos del premium ya hechos, para Publicaciones (`bot/muro.py`): `[id, clave, ms, personas, boletos, semilla]`, y qué se sorteó si no fue el rol
+    const sorteos = this.sql.exec('SELECT sorteo, ganador, t, n, boletos, semilla, premio FROM sorteo_res ORDER BY t').toArray()
+      .map((r) => [r.sorteo, this.kSorteo(r.ganador), r.t, r.n, r.boletos, r.semilla, ...(r.premio ? [SP.dicho(r.premio)] : [])]);
     return { t: Date.now(), temp: P.cfg.temp, niveles: out, hitos, sorteos };
   }
 
@@ -27545,7 +27606,14 @@ export class Avisos {
   genteDe(d, ahora = Date.now()) {
     const r = d.rango, hoy = diaET(ahora);
     if (r === 'hist') return this.delMinuto('resumen:gente:hist', 3600, () => this._genteHist());
-    if (r === 'fechas') return this._genteEntre(String(d.desde), String(d.hasta), 'fechas');
+    // el último par de fechas queda 10 minutos (28/12/2026): son cinco lecturas de tablas enteras, y volver a mirar las mismas las repetía
+    if (r === 'fechas') {
+      const k = String(d.desde) + '|' + String(d.hasta), g = this.leer('gente_fechas');
+      if (g && g.k === k && ahora - g.t < 600000) return g.v;
+      const v = this._genteEntre(String(d.desde), String(d.hasta), 'fechas');
+      this.guardar('gente_fechas', { k, t: ahora, v });
+      return v;
+    }
     if (r === '7d') return this.delMinuto('resumen:gente:7d', 600, () => this._genteEntre(diaET(ahora - 6 * DIA_MS), hoy, '7d'));
     return this.delMinuto('resumen:gente:temp', 3600, () => this._genteEntre(String((this.leer('pasos_temp') || {}).corte || ''), hoy, 'temp'));
   }
@@ -28477,7 +28545,7 @@ export class Avisos {
     // 🔐 QUIÉN LO PIDE Y QUÉ PUEDE (13/10/2026). Sin roles es Dlx (las pruebas y los llamados de siempre). Admin ve todo;
     // Asistente y Moderador, sólo sus partes
     const roles = d && Array.isArray(d.roles) ? d.roles : ['owner'];
-    const tabla = this.tablaPermisos();
+    const tabla = this.tablaPermisos(d && d.quien ? String(d.quien) : '');
     const permisos = Object.keys(PERMISOS).filter((k) => puedeRol(roles, k, tabla));
     // 🔐 LOS DATOS SIGUEN LA TABLA, NO EL NOMBRE DEL ROL (la revisión del 11/11/2026). Antes el Admin recibía todo aunque
     // Dlx le sacara un permiso, y un Moderador al que se le daban los ajustes recibía el panel corto, sin con qué

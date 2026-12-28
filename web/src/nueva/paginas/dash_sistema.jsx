@@ -64,12 +64,31 @@ function Revisiones({ d }) {
   );
 }
 
-function Hacer({ D }) {
-  const L = [['Sorteos', 'sorteos'], ['Votaciones', 'votaciones'], ['Transmitir y grabar', 'grabar'], ['Dar Puntos', 'puntos']];
-  const O = [D.ve('ajustes') && ['Avisar en la página', 'Un mensaje arriba, para todos', 'ajustes/pagina'], D.ve('decidir') && ['Contestar quién es quién', pl(D.n.quien, 'pregunta abierta', 'preguntas abiertas') + ' de las llaves', 'decisiones'],
-    (D.ve('reportes') || D.ve('reportes_cerrar')) && ['Ver los reportes', pl(D.n.reportes, 'sin cerrar', 'sin cerrar'), 'reportes']].filter(Boolean);
+/** «Callar todo» (`sisX()`): el ajuste `bot_callado`. Lo respetan el Worker, el ciclo y el grabador (bot/mando.js) */
+function Callar({ D }) {
+  const on = D.aj.bot_callado === true, [seg, dos] = useDosToques(), oc = D.ocup === 'bot_callado';
   return (
-    <Caja t="Hacer algo ahora">{O.length ? <ul className="sf-fs">{O.map(([t, x, r]) => <li key={t}><div><b>{t}</b><span>{x}</span></div><Bt k="f" onClick={() => D.va(r)}>Abrir</Bt></li>)}</ul> : null}
+    <section className={cls('sf-cal', on && 'on')}><div><h3 className="gr">{on ? 'El bot está callado' : 'Callar todo'}</h3>
+      <p>{on ? 'No escribe en ningún servidor desde ahora. Las llaves siguen entrando.' : 'Si algo sale mal, el bot deja de escribir en todos los servidores con dos toques. Las llaves siguen entrando.'} <em className="sf-nue">Nuevo</em></p></div>
+      <Bt k={cls('g w', seg === 'par' && !on && 'm')} disabled={oc} aria-busy={oc || undefined} onClick={() => (on ? D.guarda('bot_callado', null, 'El bot vuelve a hablar.') : dos('par', () => D.guarda('bot_callado', true, 'El bot está callado en todos los servidores.')))}>{on ? 'Que vuelva a hablar' : seg === 'par' ? '¿Seguro?' : 'Callar el bot'}</Bt></section>
+  );
+}
+
+function Hacer({ D }) {
+  const L = [['Sorteos', 'sor'], ['Votaciones', 'vot'], ['Transmitir y grabar', 'tra'], ['Dar Puntos', 'dar']], M = D.d.mando || {}, [st, setSt] = useState({});
+  const C = [D.ve('ciclo') && ['tarjetas', 'Rehacer tarjetas', 'Las de quienes cambiaron hoy', 'Rehacerlas'], D.ve('ciclo') && ['ranking', 'Rehacer el Ranking', 'Todos los puestos, ahora', 'Rehacerlo'],
+    D.ve('ajustes') && ['copia', 'Copia de seguridad', M.copia ? 'La última fue ' + haceD(M.copia) : 'Una sola cada día, a las 4 AM', 'Hacerla ya'], D.ve('ciclo') && ['anuncios', 'Leer los anuncios', 'Busca eventos nuevos', 'Leerlos']].filter(Boolean);
+  const pon = (k, v) => setSt((x) => Object.assign({}, x, { [k]: v }));
+  const haz = async (k) => {
+    pon(k, 'va');
+    const j = k === 'copia' ? await pide('dueno/mando', { op: 'copia' }) : await pide('dueno/ciclo', { que: k });
+    pon(k, j.ok ? 'si' : '');
+    if (!j.ok) D.di({ mal: true, t: j.error === 'espera' ? 'Ya se pidió hace poco. Prueba en ' + pl(j.minutos || 10, 'minuto', 'minutos') + '.' : j.error === 'madrugada' ? 'De 3 a 11 de la mañana no se corre. Prueba después de las 11.' : porque(j).replace('guardar', 'hacer') });
+    else if (k === 'copia') D.cambiarD({ mando: Object.assign({}, M, { copia: (j.copias || [])[0] || Date.now() }) });
+  };
+  return (
+    <Caja t="Hacer algo ahora">{C.length ? <ul className="sf-fs">{C.map(([k, t, x, b]) => <li key={k}><div><b>{t}</b><span>{st[k] === 'si' ? <em>{k === 'copia' ? 'Listo, hecho ahora' : 'Listo, empieza en un minuto'}</em> : x}</span></div>
+      <Bt k="f" disabled={st[k] === 'va'} aria-busy={st[k] === 'va' || undefined} onClick={() => haz(k)}>{st[k] === 'va' ? 'Haciéndolo' : b}</Bt></li>)}</ul> : null}
       {D.hay.amano ? <><h4>También a mano</h4><div className="sf-op">{L.map(([t, r]) => <button key={r} type="button" onClick={() => D.va('amano/' + r)}>{t}</button>)}</div></> : null}</Caja>
   );
 }
@@ -211,6 +230,7 @@ export default function Sistema({ D }) {
   return (
     <div className="sf-an"><Estado D={D} q={q || null} />
       <div className="sf-g2"><Partes d={d} q={q} logs={l} /><Revisiones d={d} /></div>
+      {D.ve('ajustes') ? <Callar D={D} /> : null}
       <div className="sf-g2"><Hacer D={D} /><Gasto q={q} /></div>
       <div className="sf-g2"><Errores d={d} /><Cambios D={D} /></div>
       <AMano D={D} />

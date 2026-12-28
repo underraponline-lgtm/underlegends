@@ -2385,6 +2385,12 @@ const ok = (cond, que, det) => {
       && !PR(['moderador'], 'ajustes') && !PR([], 'panel') && !PR(['competidor', 'staff'], 'panel'),
     'qué puede cada rol: Owner todo, Admin todo menos Roles, Moderador corrige, Asistente sólo lo que no mueve puntos, los demás nada');
     // 🎛️ la tabla la cambia Dlx (11/11/2026): sólo roles del Dashboard y permisos que existen; «roles» nunca
+    {
+      const T0 = A.tablaPermisos(null), hoy = 1e12, vp = (x) => A.validarPersona({ id: '222222222222222222', si: [], no: [], ...x }, hoy), a = vp({ si: ['decidir'] }), b = vp({ no: ['reportes'], hasta: hoy + 5 });
+      ok(a && a.si.includes('panel') && A.puedeRol([A.ROL_PERSONA], 'decidir', A.conPersona(T0, a, hoy)) && !A.puedeRol([A.ROL_PERSONA], 'ajustes', A.conPersona(T0, a, hoy)), 'a una persona se le da un permiso, y entra al Dashboard', '');
+      ok(b && !A.puedeRol(['admin'], 'reportes', A.conPersona(T0, b, hoy)) && A.puedeRol(['admin'], 'reportes', A.conPersona(T0, b, hoy + 6)) && A.puedeRol(['admin'], 'ajustes', A.conPersona(T0, b, hoy)), 'o se le quita, hasta la fecha', '');
+      ok(!vp({ si: ['roles'] }) && !vp({ si: ['decidir'], no: ['decidir'] }) && !vp({ hasta: hoy - 1 }) && !A.validarPersona({ id: A.DUENO || '1', si: [], no: [] }), 'dar roles es sólo de Dlx', '');
+    }
     const TP = A.tablaPermisos, VP = A.validarPermisos;
     const tp = TP({ decidir: ['asistente', 'competidor'], roles: ['admin'], nada: ['admin'] });
     ok(JSON.stringify(tp.decidir) === '["asistente"]' && JSON.stringify(tp.roles) === '[]' && !tp.nada

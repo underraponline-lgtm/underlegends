@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { siglaDe } from '../../liga.js';
 import { AYUDA_CAMINO, META_LOBBY, hace, marcasPorSemana, masDias, useCambios, useRetencion, wilson } from '../../dashboard.jsx';
 import { AVISO, HECHO, nombrePaso } from '../../camino.jsx';
+import Consola from './dash_consola.jsx';
 import { Barras, Bt, Cargando, Colum, Ini, Sel, Tab, cls, mil, nomSv, pide, pl, porque, useDosToques } from './dash_nucleo.jsx';
 import { BarrasD, Grandes, Haz, Lista, Mas, Mayu, Nada, PrimeraIni, PrimeraSv, Quien, Tabla, cien, corto, deCuantos, elDia, haceDias, juntas, limpiaT, parte, signo, suma, veredicto } from './dash_numeros_piezas.jsx';
 
@@ -132,7 +133,7 @@ export function Dias({ D, S, hoy }) {
       {L.length ? <><p>Raperos que compitieron cada día, los últimos 14.</p><Colum L={L.map((x) => [Number(x[0].slice(8)), x[3]])} /><Mas t="Ver la tabla"><Tabla et="Día por día" H={['', 'Raperos', 'Eventos']} L={L.slice().reverse().map((x) => [Mayu(DS[new Date(x[0] + 'T12:00:00Z').getUTCDay()]) + ' ' + corto(x[0]), mil(x[3]), mil(x[2])])} /></Mas></> : <Nada>No se pudieron leer los días.</Nada>}
       <Horas D={D} />
       {U.length ? <Mas t="La página y el bot, día por día"><p>Cuentas que entraron a la página, personas que usaron el bot y veces que se abrió la página.</p><Tabla et="La página y el bot, día por día" H={['', 'Con su cuenta', 'Usaron el bot', 'La abrieron']} L={U.slice().reverse().map((x) => [corto(x.dia), mil(x.web), mil(x.bot), mil(x.visitas)])} /></Mas> : null}
-      <Haz b="Ver el calendario" va={() => D.ir('eventos')}>{a && z && a !== z ? 'En las últimas semanas, los ' + pal(a[0]) + ' compiten ' + mil(a[1]) + ' en promedio y los ' + pal(z[0]) + ' ' + mil(z[1]) + '. Si un evento puede elegir día, que no caiga encima de otro el ' + a[0] + '.' : 'Cuando haya un par de semanas, aquí se ve qué día conviene.'}</Haz></Vista>
+      <Haz b="Ver el calendario" va={() => D.ir('eventos')}>{a && z && a !== z ? 'En las últimas semanas, los ' + pal(a[0]) + ' compiten ' + mil(a[1]) + ' en promedio y los ' + pal(z[0]) + ' ' + mil(z[1]) + '. Si un evento puede elegir día, que no caiga encima de otro el ' + a[0] + '.' : 'Cuando haya un par de semanas, aquí se ve qué día conviene.'}</Haz><Consola D={D} /></Vista>
   );
 }
 

@@ -81,7 +81,7 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            # 📋 el tablero de la Directiva (15/12/2026)
            'directiva.js',
            # 📸🗳️ las fotos de los raperos para los videos y la votación de las rimas (19/12/2026)
-           'fotos_video.js', 'voto_rimas.js',
+           'fotos_video.js', 'voto_rimas.js', 'voto_gente.js',
            # 🎟️ el sorteo desde Discord (15/12/2026)
            'sorteos_dc.js',
            # 🎁 `premium_regalos.js` desde el 28/11/2026 (la prueba del Premium y la temporada de los eventos de nuevos): avisos.js
@@ -148,6 +148,8 @@ MODULOS = ('worker.js', 'avisos.js', 'pasos.js', 'llave_vivo.js', 'antiraid.js',
            'sin_grabar.js',
            # 🎛️ `mando.js` desde el 28/12/2026 (callar todo, el resumen con IA, grabar ahora y la copia): avisos.js y los del staff
            'mando.js',
+           # 🎁 `sorteo_premios.js` desde el 28/12/2026 (qué se sortea, quién entra y la fila): avisos.js y sorteos_dc.js
+           'sorteo_premios.js',
            # 🚀 `lanzar.js` desde el 26/12/2026 (lanzar un video a las redes desde el Dashboard): avisos.js
            'lanzar.js',
            # 📈 `redes_panel.js` desde el 26/12/2026 (los números de las seis redes en el Dashboard): avisos.js

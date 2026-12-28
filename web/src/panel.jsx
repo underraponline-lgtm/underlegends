@@ -380,18 +380,18 @@ function SorteoCorto({ liga, dc, S, entro }) {
     setOcup(true); setMsg('');
     const d = await pasePost('sorteo-entrar', {});
     if (d && d._ok) entro(d);
-    else setMsg(d && d.error === 'premium' ? 'Es para quien todavía no tiene el Premium' : d && d.error === 'miembro' ? 'Es de los miembros de DRA: verifícate' : d && d.error === 'cerrado' ? 'Ya cerró' : 'No se pudo: prueba de nuevo');
+    else setMsg(d && d.error === 'quien' ? d.mensaje : d && d.error === 'premium' ? 'Es para quien todavía no tiene el Premium' : d && d.error === 'miembro' ? 'Es de los miembros de DRA: verifícate' : d && d.error === 'cerrado' ? 'Ya cerró' : 'No se pudo: prueba de nuevo');
     setOcup(false);
   };
   // 💎 con el Premium no se entra (sólo le llega al dueño: a los demás el objeto no se lo manda)
   const puedeEntrar = abierto && !S.mio && !S.premium;
   const tit = res ? 'Ganó ' + nombre(res.k) : S.mio ? 'Estás adentro con ' + S.mio + (S.mio === 1 ? ' boleto' : ' boletos')
-    : abierto && S.premium ? 'Sorteo del Pase premium abierto'
+    : abierto && S.premium ? 'Sorteo abierto: ' + (s.premio || 'Pase premium')
     : abierto ? 'Entra gratis al sorteo'
       // pasada la hora, mientras llega el ganador: «ahora», no «Se sortea en cerrado» (13/11/2026)
       : ahora >= s.cuando ? 'Se sortea ahora' : 'Se sortea en ' + faltaTxt(iso(s.cuando));
-  const sub = msg || (res ? 'El sorteo del Pase premium · míralo en el Pase'
-    : puedeEntrar ? 'Pase premium · cierra en ' + faltaTxt(iso(s.cierra))
+  const sub = msg || (res ? (s.premio || 'El sorteo del Pase premium') + ' · míralo en el Pase'
+    : puedeEntrar ? (s.premio || 'Pase premium') + ' · cierra en ' + faltaTxt(iso(s.cierra))
       : abierto ? 'Se sortea en ' + faltaTxt(iso(s.cuando)) + ', en vivo en el Pase'
         : num(s.personas || 0) + (s.personas === 1 ? ' entró' : ' entraron') + ' · en vivo en el Pase');
   const props = { className: 'pn-gratis pn-srt' + (puedeEntrar ? ' hacer' : ' listo'), 'aria-label': 'Sorteo: ' + tit + '. ' + sub };

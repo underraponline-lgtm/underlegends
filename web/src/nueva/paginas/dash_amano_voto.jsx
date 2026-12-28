@@ -1,10 +1,11 @@
 // 🗳️ LAS VOTACIONES DE LOS VIDEOS, en «A mano» (28/12/2026). El dibujo es `votar()` del artifact; lo que hace, `dash_voto.jsx` del Dashboard de
 // hoy, con las mismas órdenes de `/api/voto/dueno`. La página donde se vota y las reglas (en ciego, sin votarse) no cambian.
 //
-// ⚠️ NO SE DIBUJA pegar una lista de rimas, «Mejor batalla del mes», los nominados de los premios ni crear otra votación: el servidor no lo hace.
+// La votación de la gente, pegar una lista y los premios del mes están en dash_amano_voto_gente.jsx.
 import { useEffect, useState } from 'react';
 import { limpio } from '../../liga.js';
 import { Bt, Caja, Cargando, cls, pl, useDosToques } from './dash_nucleo.jsx';
+import { Gente, Pegar, Premios } from './dash_amano_voto_gente.jsx';
 import { AMano0, copia, diaDicho, horaCorta } from './dash_gente_piezas.jsx';
 
 async function voto(cuerpo) {
@@ -17,7 +18,7 @@ async function voto(cuerpo) {
   if (!r.ok || j.error) throw new Error(MAL[j.error] || (r.status === 401 ? 'Tu sesión se cerró. Entra de nuevo.' : r.status === 404 ? 'El servidor todavía no se actualizó.' : 'No se pudo: ' + (j.error || r.status) + '.'));
   return j;
 }
-const MAL = { vacia: 'Las rimas llegaron mal del programa.', formato: 'Las rimas llegaron mal del programa.', nombre: 'Escribe quién las mandó.', pocas: 'Hacen falta al menos tres notas.', ya_voto: 'Esa persona ya votó en la página: valen las de ahí.' };
+const MAL = { vacia: 'Las rimas llegaron mal del programa.', formato: 'Las rimas llegaron mal del programa.', nombre: 'Escribe quién las mandó.', pocas: 'Hacen falta al menos tres notas.', pocas_rimas: 'Hacen falta al menos dos rimas.', ya_voto: 'Esa persona ya votó en la página: valen las de ahí.' };
 const linkDe = (v) => location.origin + (window.urlLG ? window.urlLG('#/votar/' + v) : '/#/votar/' + v);
 const coma = (x) => (x == null ? '' : x.toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 const dicho = (t) => diaDicho(t) + ' a las ' + horaCorta(t);
@@ -78,7 +79,7 @@ function Resultado({ v, alUsar, alVer, D }) {
   );
 }
 
-function Una({ x, D, hacer, ocup, alUsar, notas }) {
+function Una({ sola, x, D, hacer, ocup, alUsar, notas }) {
   const [ver, setVer] = useState(false), [cop, setCop] = useState(''), [vez, setVez] = useState(0), [dias, setDias] = useState(0), [seg, dos] = useDosToques(), tras = () => setVez((n) => n + 1), k = x.v;
   return (
     <section className="sf-c w dv-u"><h3 className="gr">{x.nombre}</h3><p>{pl(x.n, 'rima', 'rimas')}. {x.cerrada ? 'Cerró ' + dicho(x.cierra) + '. Ya no entran más notas.' : 'Vota el equipo y cierra ' + dicho(x.cierra) + '.'}{x.usado ? ' El video ya usa su orden.' : ''}</p>
@@ -90,20 +91,20 @@ function Una({ x, D, hacer, ocup, alUsar, notas }) {
         <Bt k="f" aria-expanded={ver} onClick={() => setVer(!ver)}>{ver ? 'Ocultar el resultado' : 'Ver el resultado'}</Bt></div>
       {cop === 'mano' ? <AMano0 t={linkDe(k)} et="El enlace, para copiar a mano" /> : null}
       {ver ? <Resultado key={vez} v={k} D={D} alUsar={alUsar} alVer={() => voto({ op: 'lista' }).then(alUsar).catch(() => { /* queda como estaba */ })} /> : null}
-      <p className="sf-es">{x.cerrada ? '' : 'El enlace sólo lo abre el equipo de la página y la Directiva. '}Si ves el resultado antes de votar, tu voto ya no cuenta.</p>
+      <p className="sf-es">Si ves el resultado antes de votar, tu voto ya no cuenta.</p>
       {x.nueva ? <p><b>Hay rimas nuevas para esta votación.</b> Para traerlas, cambia cuándo cierra.</p> : null}
       <div className="sf-bs dv-ci"><label className="sf-inl"><span>{x.cerrada ? 'Abrirla de nuevo' : 'Cierra'}</span><select value={dias} onChange={(e) => setDias(Number(e.target.value))}><option value={0}>{x.cerrada ? 'elige hasta cuándo' : diaDicho(x.cierra)}</option>{DIAS.map(([n, t]) => <option key={n} value={n}>{t}</option>)}</select></label>
         {dias ? <Bt k="v" disabled={ocup} onClick={() => hacer({ op: 'abrir', v: k, dias }, x.cerrada ? 'Abierta otra vez.' : 'Listo, cambió cuándo cierra.').then(() => setDias(0))}>{x.cerrada ? 'Abrirla' : 'Guardar'}</Bt> : null}
-        {x.cerrada ? null : <Bt k={seg === 'cer' ? 'f m' : 'f'} disabled={ocup} onClick={() => dos('cer', () => hacer({ op: 'cerrar', v: k }, 'Cerrada. Ya no entran más notas.'))}>{seg === 'cer' ? '¿Seguro?' : 'Cerrarla ya'}</Bt>}<Bt k="f" onClick={() => notas(x)}>Notas de alguien, a mano</Bt></div></section>
+        {x.cerrada ? null : <Bt k={seg === 'cer' ? 'f m' : 'f'} disabled={ocup} onClick={() => dos('cer', () => hacer({ op: 'cerrar', v: k }, 'Cerrada. Ya no entran más notas.'))}>{seg === 'cer' ? '¿Seguro?' : 'Cerrarla ya'}</Bt>}{x.cerrada || !x.votantes.length ? null : <Bt k={seg === 'cero' ? 'f m' : 'f'} disabled={ocup} onClick={() => dos('cero', () => hacer({ op: 'cero', v: k }, 'Empezó de cero. Todos votan otra vez.').then(tras))}>{seg === 'cero' ? '¿Seguro? Borra todas las notas' : 'Empezar de cero'}</Bt>}{sola ? null : <Bt k="f" onClick={() => notas(x)}>Notas de alguien, a mano</Bt>}</div></section>
   );
 }
 function Nueva({ x, hacer, ocup }) {
   const [d, setD] = useState(3);
-  return <li><div><b>{x.nombre}</b><span>{pl(x.n, 'rima', 'rimas')} que ya encontró el programa</span></div><div className="dv-ab"><Dias v={d} pon={setD} /><Bt k="w" disabled={ocup} onClick={() => hacer({ op: 'abrir', v: x.v, dias: d }, 'Abierta. Copia el enlace y compártelo.')}>Abrir la votación</Bt></div></li>;
+  return <li><div><b>Listas para votar: {x.nombre}</b><span>{pl(x.n, 'rima', 'rimas')} que ya encontró el programa</span></div><div className="dv-ab"><Dias v={d} pon={setD} /><Bt k="w" disabled={ocup} onClick={() => hacer({ op: 'abrir', v: x.v, dias: d }, 'Abierta. Copia el enlace y compártelo.')}>Abrir la votación</Bt></div></li>;
 }
 
 export default function Votaciones({ D }) {
-  const [d, setD] = useState(null), [mal, setMal] = useState(''), [ocup, setOcup] = useState(false), [cambio, setCambio] = useState(null), [notas, setNotas] = useState(null), [seg, dos] = useDosToques();
+  const [d, setD] = useState(null), [mal, setMal] = useState(''), [ocup, setOcup] = useState(false), [cambio, setCambio] = useState(null), [notas, setNotas] = useState(null), [crear, setCrear] = useState(false), [seg, dos] = useDosToques();
   const trae = () => { setMal(''); voto({ op: 'lista' }).then(setD).catch((e) => setMal(e.message)); };
   useEffect(trae, []);
   const hacer = async (c, t) => {
@@ -117,9 +118,11 @@ export default function Votaciones({ D }) {
       {cambio ? <section className="sf-c w dv-cam" role="alert"><h3 className="gr">Las rimas cambiaron</h3><p>Ya hay {pl(cambio.votos, 'nota puesta', 'notas puestas')}. Si la abres con las nuevas, esas notas se borran y todos votan otra vez.</p>
         <div className="sf-bs"><Bt k={seg === 'cero' ? 'f m' : 'f'} disabled={ocup} onClick={() => dos('cero', () => hacer({ op: 'abrir', v: cambio.v, dias: cambio.dias, denuevo: true }, 'Empezó de cero, con las rimas nuevas.'))}>{seg === 'cero' ? '¿Seguro? Se borran ' + pl(cambio.votos, 'nota', 'notas') : 'Empezar de cero'}</Bt><Bt k="n" onClick={() => setCambio(null)}>Dejarla como está</Bt></div></section> : null}
       {notas ? <Notas key={notas.v} x={notas} di={D.di} alUsar={setD} cerrar={() => setNotas(null)} /> : null}
-      {d.votaciones.length ? <div className={d.votaciones.length > 1 ? 'sf-g2' : undefined}>{d.votaciones.map((x) => <Una key={x.v} x={x} D={D} hacer={hacer} ocup={ocup} alUsar={setD} notas={setNotas} />)}</div> : null}
-      {d.sin_abrir.length ? <Caja t="Listas para votar"><ul className="sf-fs dv-nu">{d.sin_abrir.map((x) => <Nueva key={x.v} x={x} hacer={hacer} ocup={ocup} />)}</ul></Caja>
-        : !d.votaciones.length ? <Caja t="Las votaciones"><p>{d.mal ? 'No se pudo leer si hay rimas nuevas. Prueba en un rato.' : 'No hay ninguna. Cuando el programa junte las rimas de un video, salen aquí para abrir la votación.'}</p></Caja> : null}
+      <div className="sf-g2">{d.votaciones.length ? <Una key={d.votaciones[0].v} sola x={d.votaciones[0]} D={D} hacer={hacer} ocup={ocup} alUsar={setD} notas={setNotas} /> : <section className="sf-c w"><h3 className="gr">Las rimas</h3><p>No hay ninguna votación de rimas. Cuando el programa junte las de un video, salen abajo para abrirla.</p></section>}
+        <Gente key={(d.gente || {}).id} D={D} g={d.gente} tras={trae} crear={crear} setCrear={setCrear} /></div>
+      <div className="sf-g2"><Caja t="Cargar rimas">{d.sin_abrir.length ? <ul className="sf-fs dv-nu">{d.sin_abrir.map((x) => <Nueva key={x.v} x={x} hacer={hacer} ocup={ocup} />)}</ul> : null}{d.mal ? <p>No se pudo leer si hay rimas nuevas. Prueba en un rato.</p> : null}<Pegar voto={voto} hacer={hacer} ocup={ocup}>{d.votaciones.length ? <Bt k="f" onClick={() => setNotas(d.votaciones[0])}>Notas de alguien, a mano</Bt> : null}</Pegar></Caja>
+        <Premios D={D} alCrear={() => { setCrear(true); setTimeout(() => { const n = document.getElementById('inicio-nuevo'); const e = n && n.shadowRoot && n.shadowRoot.getElementById('dvge'); if (e) e.scrollIntoView({ block: 'center' }); }, 60); }} /></div>
+      {d.votaciones.length > 1 ? <div className="sf-g2">{d.votaciones.slice(1).map((x) => <Una key={x.v} x={x} D={D} hacer={hacer} ocup={ocup} alUsar={setD} notas={setNotas} />)}</div> : null}
     </>
   );
 }

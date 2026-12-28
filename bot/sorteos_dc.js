@@ -9,6 +9,7 @@
 // ⚠️ El panel es fijo: no se edita con cada persona que entra (Dlx: lo que se edita en vivo «ocupa bastante»). «Cómo va»
 // lo cuenta a quien lo pide.
 import * as V from './vista.js';
+import { codigo, dicho, paraDicho } from './sorteo_premios.js';
 import { BANNERS } from './banners_dra.js';
 
 const URL = 'https://underlegends.pages.dev/freestyle-rap/pase';
@@ -28,7 +29,8 @@ export function panelMsg() {
 /** 🎁 El sorteo SORPRESA, en dinámicas y retos (V2, público): sale una vez por sorteo, cuando hay uno abierto. Pura. */
 export function sorpresaMsg(S) {
   const cierra = S && S.cierra ? Date.parse(S.cierra) : 0;
-  const dentro = [V.T('## 🎁 ¡Sorteo sorpresa!\nSe abrió un sorteo del **Pase Premium**. Entra gratis: es el mismo de la página.\n'
+  const dentro = [V.T('## 🎁 ¡Sorteo sorpresa!\n'
+    + (S && S.premio ? 'Se sortea: **' + dicho(codigo(S)) + '**. Pueden entrar: ' + paraDicho(S).toLowerCase() + '.' : 'Se abrió un sorteo del **Pase Premium**.') + ' Entra gratis: es el mismo de la página.\n'
     + (cierra ? '-# Se cierra ' + '<t:' + Math.floor(cierra / 1000) + ':R>' + '. Las semanas que completas tus Tareas semanales te dan boletos extra.' : ''))];
   if (BANNERS.drop) dentro.push(V.galeria({ media: { url: BANNERS.drop }, description: 'Sorteo sorpresa' }));
   return V.mensaje({ color: V.COLOR.mag, efimero: false, menciones: { parse: [] }, sinVincular: true, dentro, filas: [
@@ -59,6 +61,7 @@ export function entrarTxt(r) {
   if (r.ok) return '🎟️ **¡Estás adentro!** Con **' + (r.mio || 1) + '** boleto' + ((r.mio || 1) === 1 ? '' : 's') + '.'
     + (r.sorteo && r.sorteo.cuando ? '\n-# Se sortea el ' + fecha(r.sorteo.cuando) + '. Lo ves también en la página.' : '');
   if (r.error === 'premium') return '💎 ' + (r.mensaje || 'Ya tienes el Pase Premium: el sorteo es para quien todavía no lo tiene.');
+  if (r.error === 'quien') return '🎟️ ' + (r.mensaje || 'Este sorteo no es para tu cuenta.');
   if (r.error === 'miembro') return '🔒 Para entrar tienes que estar verificado en DRA (el rol Miembro). Toca **/verificar**.';
   if (r.error === 'cerrado') return '⏳ Ahora no hay un sorteo abierto. Cuando haya uno nuevo, lo vas a ver acá y en la página.';
   return 'No pude: prueba de nuevo en un minuto.';
@@ -69,7 +72,7 @@ export function verTxt(r) {
   const s = r && r.sorteo;
   if (!s) return r && r.premium ? '💎 Ya tienes el Pase Premium: este sorteo es para quien todavía no lo tiene.'
     : '⏳ Ahora no hay un sorteo abierto.';
-  const lineas = ['### 📊 El sorteo', '👥 **' + s.personas + '** persona' + (s.personas === 1 ? '' : 's') + ' · 🎟️ **' + s.boletos + '** boletos'];
+  const lineas = ['### 📊 El sorteo' + (s.premio ? ': ' + s.premio : ''), '👥 **' + s.personas + '** persona' + (s.personas === 1 ? '' : 's') + ' · 🎟️ **' + s.boletos + '** boletos'];
   if (r.resultado) lineas.push(r.resultado.yo ? '🏆 **¡Ganaste tú!**' : '🏆 Ya se sorteó: el ganador está en la página.');
   else {
     lineas.push('⏰ Se cierra el ' + fecha(s.cierra) + ' · se sortea el ' + fecha(s.cuando));

@@ -35,17 +35,18 @@ function Sorteo({ liga, dc, miembro, tiene, ir }) {
     const d = await pasePost('sorteo-entrar', {});
     setOcup(false);
     if (d && d._ok) setS(d);
-    else setMsg(d && d.error === 'premium' ? 'El sorteo es para quien todavía no tiene Premium.' : d && d.error === 'miembro' ? 'Primero verifica tu cuenta.' : d && d.error === 'cerrado' ? 'Ya cerró.' : 'No se pudo: prueba de nuevo.');
+    else setMsg(d && d.error === 'quien' ? d.mensaje : d && d.error === 'premium' ? 'El sorteo es para quien todavía no tiene Premium.' : d && d.error === 'miembro' ? 'Primero verifica tu cuenta.' : d && d.error === 'cerrado' ? 'Ya cerró.' : 'No se pudo: prueba de nuevo.');
   };
-  const frase = tiene ? 'No entras: ya lo tienes.' : 'Un boleto gratis y uno más por cada semana que completes tus tareas, hasta tres.';
+  const otro = !!(s && s.premio && s.tipo !== 'premium'), libre = !tiene || (otro && s.para !== 'Quien no tiene Premium');
+  const frase = otro ? 'Se sortea: ' + s.premio + '. Pueden entrar: ' + s.para.toLowerCase() + '.' : tiene ? 'No entras: ya lo tienes.' : 'Un boleto gratis y uno más por cada semana que completes tus tareas, hasta tres.';
   const cuando = !s ? (S === undefined ? '' : ' Ahora no hay ninguno abierto.') : res ? ' ' + pl(res.personas, 'entró', 'entraron') + '.'
     : abierto ? ' Cierra en ' + reloj(s.cierra - ahora) + (S.mio ? ' y tienes ' + pl(S.mio, 'boleto') : '') + '.' : ahora < s.cuando ? ' Ya cerró. Se sortea en ' + reloj(s.cuando - ahora) + '.' : !s.personas ? ' El último no se hizo: nadie entró.' : ' Sorteando.';
   return (
-    <li><b>El sorteo</b><p>{frase}{tiene ? '' : cuando}</p>
+    <li><b>El sorteo</b><p>{frase}{libre ? cuando : ''}</p>
       {msg ? <p role="alert"><b>{msg}</b></p> : null}
-      {res ? (ver ? <p className="pz-sg"><Cara k={res.k} t={56} /><span>Ganó <b>{liga.nombreDe(res.k)}</b>{res.yo ? ': ¡eres tú! Tu Premium se prende solo en un rato.' : '.'}</span></p>
+      {res ? (ver ? <p className="pz-sg"><Cara k={res.k} t={56} /><span>Ganó <b>{liga.nombreDe(res.k)}</b>{res.yo ? ': ¡eres tú! ' + (otro ? 'Ya es tuyo.' : 'Tu Premium se prende solo en un rato.') : '.'}</span></p>
         : <button type="button" className="lk" onClick={() => setVer(true)}>Ver quién ganó</button>)
-        : tiene || !s || !abierto ? (!dc ? <Boton tono="n" chico onClick={entrar}>Entrar</Boton> : null)
+        : !libre || !s || !abierto ? (!dc ? <Boton tono="n" chico onClick={entrar}>Entrar</Boton> : null)
           : !dc ? <Boton tono="n" chico onClick={entrar}>Entrar</Boton>
             : S.mio ? <Boton tono="n" chico hecho disabled>Estás en el sorteo</Boton>
               : miembro ? <Boton tono="n" chico cargando={ocup} onClick={mete}>Entrar al sorteo</Boton>

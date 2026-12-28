@@ -233,13 +233,13 @@ function Sorteo({ liga, dc, miembro }) {
     setOcup(true); setMsg('');
     const d = await pasePost('sorteo-entrar', {});
     if (d && d._ok) setS(d);
-    else setMsg(d && d.error === 'premium' ? (d.mensaje || 'El sorteo es para quien todavía no tiene el Premium.')
+    else setMsg(d && d.error === 'quien' ? d.mensaje : d && d.error === 'premium' ? (d.mensaje || 'El sorteo es para quien todavía no tiene el Premium.')
       : d && d.error === 'miembro' ? 'Es de los miembros de DRA con el Pase: verifícate primero.' : d && d.error === 'cerrado' ? 'Ya cerró.' : 'No se pudo: prueba de nuevo.');
     setOcup(false);
   };
   return (
     <section className="ps-srt">
-      <div className="ps-blk"><h3>El sorteo del premium<small>gratis</small></h3></div>
+      <div className="ps-blk"><h3>{s.premio ? 'El sorteo: ' + s.premio : 'El sorteo del premium'}<small>gratis</small></h3></div>{s.para ? <p className="ps-sub">Pueden entrar: {s.para.toLowerCase()}.</p> : null}
       {res ? (
         <div className="ps-srt-res">
           <div className={'ps-rueda' + (rueda && rueda.fin ? ' fin' : '')}>

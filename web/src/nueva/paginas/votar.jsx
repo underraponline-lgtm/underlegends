@@ -4,8 +4,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import maq from './votar_maq.css?inline';
+import css from './votar.css?inline';
 import { hora, quienMira } from '../../liga.js';
 import { Foto } from '../piezas.jsx';
+import { Libre, useVotos } from '../votacion.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const mm = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
@@ -110,11 +112,11 @@ function Votando({ v, d, setD, traer }) {
         <div className="vo-c"><h1 className="gr" id="voh">{d.nombre}</h1><p>Hasta el {cuando(d.cierra)}</p></div>
         <div className="vo-b" role="img" aria-label={(N - falta.length) + ' de ' + N + ' votadas'}>{R.map((r, j) => <i key={r.c} className={j === i ? 'a' : r.nota !== null ? 'o' : ''} />)}</div>
         <div className="vo-l"><blockquote className="gr">{x.letra || 'Escúchala: esta no tiene la letra escrita'}</blockquote><p>Rima {i + 1} de {N}.{x.ev ? ' ' + x.ev + '.' : ''}</p></div>
-        <Sonido key={x.c} src={x.audio} dur={x.dur} alFallar={() => {
+        {x.audio ? <Sonido key={x.c} src={x.audio} dur={x.dur} alFallar={() => {
           // el enlace del audio vence a las dos horas: se pide uno nuevo, una vez por rima
           if (nuevo.current === x.audio) return false;
           nuevo.current = x.audio; traer(); return true;
-        }} />
+        }} /> : null}
         <div className="vo-n" role="group" aria-label="Tu nota, del 1 al 10">{Array.from({ length: 10 }, (_, k) => <button key={k} type="button" aria-pressed={x.nota === k + 1} onClick={() => poner(k + 1)}>{k + 1}</button>)}</div>
         <div className="vo-e"><span>1, floja</span><b>Ponle nota</b><span>10, abre el video</span></div>
         <div className="vo-s"><button type="button" className="vo-no" aria-pressed={x.nota === 0} onClick={() => poner(0)}>No va en el video</button><span role="status">{men}</span>
@@ -129,8 +131,16 @@ function Votando({ v, d, setD, traer }) {
   );
 }
 
+/** La votación que abre Dlx para toda la gente (`#/votar/gente`): los votos son los de las encuestas de siempre */
+function DeGente({ liga, ini }) {
+  const { mio, est } = useVotos(), E = liga.encuesta('libre');
+  if (!E) return <Alto t="No hay nada para votar" p="La votación ya cerró, o todavía no sale. Prueba en un rato." b="Ir al inicio" hace={ini} />;
+  return <div className="vo-f vo-g"><h1 className="gr" id="voh">{E.t}</h1><p>Cierra el {elDia(Date.parse(E.hasta))}.</p><Libre E={E} mi={mio[E.id]} e={est[E.id] || {}} /></div>;
+}
+
 export default function Votar({ liga, ruta, ir }) {
   usarCss('n-votar', maq);
+  usarCss('n-votar-ge', css);
   const v = ruta.partes[0] || '';
   const dc = quienMira().dc;
   const [d, setD] = useState(null);
@@ -139,10 +149,11 @@ export default function Votar({ liga, ruta, ir }) {
     setD((x) => (j.ok || !x || !x.ok ? j : x));
   }, [v]);
   const id = dc && dc.id;
-  useEffect(() => { traer(); }, [traer, id]);
+  useEffect(() => { if (v !== 'gente') traer(); }, [traer, id, v]);
   const ini = () => ir('');
   let c;
-  if (!d) c = <Alto t="Las rimas" p="Buscando las que te tocan." />;
+  if (v === 'gente') c = <DeGente liga={liga} ini={ini} />;
+  else if (!d) c = <Alto t="Las rimas" p="Buscando las que te tocan." />;
   else if (d.estado === 401) {
     c = d.venc ? <Alto t="Se cerró tu sesión" p={'Entra otra vez y sigues en la rima ' + d.venc + '. Tus notas están guardadas.'} b="Entrar y seguir" hace={entrar} />
       : <Alto t="Entra para votar" p="Esta votación es del staff. Con tu cuenta sabemos que eres tú y guardamos cada nota." b="Entrar" hace={entrar} />;

@@ -210,9 +210,9 @@ function contenido(liga, it, pub) {
       : <>Llegué al nivel <b>{it.nivel}</b> del Pase de rapero{it.premio ? <>: <b>«{it.premio}»</b></> : null}</>;
     c.acc = <a className="pb-a" href="#/pase">Ver el Pase</a>;
   } else if (it.tipo === 'sorteo') {
-    c.cat = 'Sorteo del Pase premium';
+    c.cat = it.premio ? 'Sorteo' : 'Sorteo del Pase premium';
     c.vis = cara;
-    c.txt = <>Gané el sorteo y me llevo el rol <b>«Pase Premium»</b> de DRA</>;
+    c.txt = <>Gané el sorteo y me llevo {it.premio ? <b>{it.premio}</b> : <>el rol <b>«Pase Premium»</b> de DRA</>}</>;
     c.det = num(it.personas) + ' entraron gratis · ' + num(it.boletos) + ' boletos · ' + (it.semilla === 'a-mano' ? 'lo eligió la Liga' : 'semilla ' + String(it.semilla || '').slice(0, 12) + '…');
     c.acc = <a className="pb-a" href="#/pase">Ver el Pase</a>;
   } else if (it.tipo === 'precio') {

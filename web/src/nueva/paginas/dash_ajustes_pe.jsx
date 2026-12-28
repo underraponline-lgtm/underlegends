@@ -1,8 +1,9 @@
 // 🎛️ AJUSTES, PERMISOS (`permisos()` del artifact): qué puede hacer cada rol y quién lo tiene. Sólo del dueño, como en el servidor
-// (`dueno/permisos` y `dueno/rol`). Los permisos por persona de la maqueta no existen en el servidor: aquí mandan los roles.
+// (`dueno/permisos` y `dueno/rol`). «Persona por persona» cambia uno para una sola persona, encima de su rol (`permisos_persona`).
 import { useEffect, useState } from 'react';
 import { hace, nombreRol } from '../../dashboard.jsx';
 import { limpio, siglaDe } from '../../liga.js';
+import { Buscador } from './dash_gente_piezas.jsx';
 import { Nada, juntas, may, normN } from './dash_ajustes_nucleo.jsx';
 import { Bt, Caja, Ini, cls, pide, porque, useDosToques } from './dash_nucleo.jsx';
 
@@ -18,7 +19,7 @@ function Tabla({ D }) {
   const tiene = (k, r) => (t[k] || []).includes(r), ed = P.editables || [], cambios = Object.fromEntries(ed.filter((k) => !igual(t[k], P.tabla[k])).map((k) => [k, t[k] || []])), hay = Object.keys(cambios).length, otra = ed.some((k) => !igual(P.tabla[k], (P.siempre || {})[k])), sin = COL.filter(([r]) => !tiene('panel', r)).map((x) => x[1].replace('Asist.', 'Asistente'));
   const manda = async (c, ok) => { setOc(true); setMsg(''); const j = await pide('dueno/permisos', c); setOc(false); if (j.ok && j.permisos) { D.cambiarD({ permisos_roles: j.permisos }); setMsg(ok); } else setMsg(porque(j)); };
   return (
-    <Caja t="Quién puede qué"><p>Toca un cuadro para darlo o quitarlo. Tú puedes todo.</p>
+    <Caja t="Quién puede qué"><p>Toca un cuadro para darlo o quitarlo. Tú puedes todo. Un dueño sólo corrige y oculta en su servidor.</p>
       <div className="sf-tw"><table className="sf-tb"><thead><tr><th><span className="ocu">Permiso</span></th>{COL.map(([r, n]) => <th key={r} scope="col">{n}</th>)}</tr></thead><tbody>{Object.keys(TXT).map((k) => <tr key={k}><th scope="row">{TXT[k]}</th>{ed.includes(k) ? COL.map(([r, n]) => <td key={r}><button type="button" aria-pressed={tiene(k, r)} aria-label={TXT[k] + ', ' + n} disabled={oc} onClick={() => { setMsg(''); setT(Object.assign({}, t, { [k]: tiene(k, r) ? t[k].filter((x) => x !== r) : (t[k] || []).concat(r) })); }}>{tiene(k, r) ? 'Sí' : 'No'}</button></td>) : <td colSpan={3}><span>Sólo tú</span></td>}</tr>)}</tbody></table></div>
       {sin.length ? <p>{juntas(sin)} no {sin.length > 1 ? 'pueden' : 'puede'} entrar al Dashboard, así que lo demás no {sin.length > 1 ? 'les' : 'le'} sirve.</p> : null}
       <div className="sf-bs">{hay ? <><Bt k="v" disabled={oc} onClick={() => manda({ cambios }, 'Guardado. Ya vale para todos.')}>Guardar</Bt><Bt k="f" disabled={oc} onClick={() => setT(P.tabla)}>Descartar</Bt></> : <span className="sf-es" role="status">{msg || 'Sin cambios.'}</span>}{hay && msg ? <span className="sf-es" role="alert">{msg}</span> : null}</div>
@@ -50,4 +51,26 @@ function Equipo({ D }) {
       {(R.hist || []).length ? <><h4>Los últimos cambios</h4><ul className="sf-fs aj-l">{R.hist.slice(0, 8).map((x) => <li key={x.t + x.rol + x.id}><div><b>{limpio(x.n || x.id)}</b><span>{x.si === null ? nR(x.rol) + ', como sale solo' : x.si ? 'Ahora es ' + nR(x.rol) : 'Ya no es ' + nR(x.rol)}, {hace(x.t)}</span></div></li>)}</ul></> : null}</Caja>
   );
 }
-export default function Permisos({ D }) { return <div className="sf-g2 a"><Tabla D={D} /><Equipo D={D} /></div>; }
+//: qué se le cambia a una sola persona: cada fila mueve uno o dos permisos de la tabla. `roles` no está: darlo es sólo tuyo
+const PP = [['Dashboard', 'Entrar y ver los números', ['panel']], ['Escudo de Mods', 'Corregir, ocultar y silenciar', ['reportes', 'reportes_cerrar']], ['Quién es quién', 'Contestar las decisiones', ['decidir']], ['Videos y fondos', 'Revisar lo que sube la gente', ['videos', 'fondos']], ['La página y el bot', 'Prender y apagar cosas', ['ajustes', 'ciclo']]];
+const lunes = () => { const d = new Date(); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); d.setHours(0, 0, 0, 0); return d.getTime(); };
+function PorPersona({ D }) {
+  const P = D.d.permisos_roles || {}, dir = ((D.d.roles || {}).dir || []).filter((x) => x[2]), L = P.personas || {}, T = P.tabla || {}, [id, setId] = useState(''), [bus, setBus] = useState(false), [oc, setOc] = useState(false), [seg, dos] = useDosToques();
+  const rs = (p) => (p[3] || []).map((r) => r[0]).filter((r) => ALTOS.includes(r)), nR = (p) => { const x = (p[3] || []).map((r) => r[0]), a = ALTOS.find((r) => x.includes(r)) || ['socio', 'staff'].find((r) => x.includes(r)); return a ? (ROLES.find((r) => r[0] === a) || [])[1] : 'Rapero'; };
+  const eq = dir.filter((p) => rs(p).length || L[p[2]]).sort((a, b) => ALTOS.findIndex((r) => rs(a).includes(r)) - ALTOS.findIndex((r) => rs(b).includes(r))), elegida = dir.find((p) => p[2] === id), gente = elegida && !eq.includes(elegida) ? eq.concat([elegida]) : eq, p = elegida || gente[0];
+  if (!P.tabla || !dir.length) return null;
+  const x = (p && L[p[2]]) || { si: [], no: [], hasta: null }, porRol = (ks) => ks.every((k) => (T[k] || []).some((r) => rs(p).includes(r))), est = (ks) => (ks.every((k) => x.si.includes(k)) ? 'si' : ks.every((k) => x.no.includes(k)) ? 'no' : 'rol');
+  const manda = async (n, t) => { setOc(true); const j = await pide('dueno/permisos', { persona: { id: p[2], si: n.si, no: n.no, hasta: n.hasta || null } }); setOc(false); if (j.ok && j.permisos) D.cambiarD({ permisos_roles: j.permisos }); D.di(j.ok ? { t } : { mal: true, t: porque(j) }); };
+  const pon = (ks, v) => { const sin = (l) => l.filter((k) => !ks.includes(k)); manda({ si: v === 'si' ? sin(x.si).concat(ks) : sin(x.si), no: v === 'no' ? sin(x.no).concat(ks) : sin(x.no), hasta: x.hasta }, 'Guardado. Ya vale para ' + limpio(p[1]) + '.'); };
+  const fin = Date.parse(((D.liga.d || {}).fase || {}).termina || '') + 28 * 36e5, cuando = [['', 'Siempre'], ['l', 'Hasta el lunes'], ['m', 'Un mes'], ...(fin > Date.now() ? [['t', 'Hasta que termine la temporada']] : []), ...(x.hasta ? [['x', 'Hasta el ' + new Date(x.hasta).toLocaleDateString('es', { day: 'numeric', month: 'long' })]] : [])];
+  const V = p ? PP.filter(([, , ks]) => { const e = est(ks); return e === 'si' || (e === 'rol' && porRol(ks)); }) : [], cambia = x.si.length || x.no.length;
+  return (
+    <Caja t="Persona por persona" k="pp"><p>El rol da lo de siempre. Aquí cambias un panel para una sola persona, sin tocar a los demás.</p>
+      <div className="pp-g"><div className="pp-l" role="group" aria-label="Personas">{gente.slice(0, 12).map((g) => <button key={g[2]} type="button" aria-pressed={!!p && g[2] === p[2]} onClick={() => setId(g[2])}><b>{limpio(g[1])}</b><span>{nR(g)}{L[g[2]] ? ', con cambios' : ''}</span></button>)}<button type="button" aria-expanded={bus} onClick={() => setBus(!bus)}><b>Otra persona</b><span>{bus ? 'Cerrar' : 'Búscala por su nombre'}</span></button></div>
+        {bus ? <div className="pp-b"><Buscador dir={dir} liga={D.liga} v={id} pon={(v) => { setId(v); setBus(false); }} /></div> : !p ? <p>Todavía nadie tiene un rol.</p> : <><ul className="pp-f">{PP.map(([t, d, ks]) => <li key={t}><div><b>{t}</b><span>{d}. Su rol dice que {porRol(ks) ? 'sí' : 'no'}.</span></div><div role="group" aria-label={t}>{[['rol', 'Su rol'], ['si', 'Sí'], ['no', 'No']].map(([v, n]) => <button key={v} type="button" disabled={oc} aria-pressed={est(ks) === v} onClick={() => { if (est(ks) !== v) pon(ks, v); }}>{n}</button>)}</div></li>)}</ul>
+          <div className="pp-v" aria-live="polite"><h4>Lo que {limpio(p[1])} puede usar</h4><p>{V.length ? V.map((v) => <b key={v[0]}>{v[0]}</b>) : 'Ningún panel. Ve la página como cualquiera.'}</p>
+            <label>Por cuánto tiempo<select value={x.hasta ? 'x' : ''} disabled={oc || !cambia} onChange={(e) => { const v = e.target.value; if (v !== 'x') manda({ ...x, hasta: v === 'l' ? lunes() : v === 'm' ? Date.now() + 30 * 864e5 : v === 't' ? fin : null }, 'Guardado.'); }}>{cuando.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select></label>
+            <Bt k={cls('f', seg && 'm')} disabled={oc || !V.length} onClick={() => dos('q', () => manda({ si: [], no: P.editables || [], hasta: x.hasta }, limpio(p[1]) + ' ya no puede usar ningún panel.'))}>{seg ? '¿Seguro?' : 'Quitarle todos'}</Bt></div></>}</div></Caja>
+  );
+}
+export default function Permisos({ D }) { return <div className="sf-g2 a"><Tabla D={D} /><Equipo D={D} /><PorPersona D={D} /></div>; }

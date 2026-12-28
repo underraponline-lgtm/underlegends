@@ -43,7 +43,7 @@ export function sonando(R, canal) {
   let p = (((ahora - Number(canal.ep || 0)) / 1000) % T + T) % T;
   for (const x of l) {
     const s = Number(x[3]) || 0;
-    if (p < s) return { id: x[0], titulo: x[1], quien: x[2], en: p, dura: s };
+    if (p < s) return { id: x[0], titulo: x[1], quien: x[2], en: p, dura: s, dir: x[4] || '' };
     p -= s;
   }
   return null;
@@ -166,7 +166,7 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
   const canales = R && R.on ? (R.canales || []).filter((c) => c && (c.l || []).length) : [];
   const canal = canales[Math.min(cn, canales.length - 1)] || null;
   const s = canal ? sonando(R, canal) : null;
-  const src = s && R.base ? R.base + canal.c + '/' + s.id + '.mp3' : '';
+  const src = s && R.base ? R.base + (s.dir || canal.c) + '/' + s.id + '.mp3' : '';
   const rima = !!canal && canal.c === 'rimas';
   const hay = !!s;
   const suena = on && toco && !cede && hay;

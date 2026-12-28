@@ -44,6 +44,7 @@ const o = { leer: (k) => g[k], guardar: (k, v) => { g[k] = v; }, ajustes: () => 
   sql: { exec: () => ({ toArray: () => [{ sv: 'FFA' }] }) }, state: { storage: { getCurrentBookmark: async () => marcas.shift() } }, env: {} };
 ok(M.grabar(o, { op: 'grabar', sv: 'ffa', por: '1' }, t).grabar.pedido.sv === 'FFA' && M.grabar(o, { op: 'grabar', sv: '../x' }, t).error === 'sv', 'grabar ahora');
 aj[M.NO_GRABA] = ['DRA'];
+ok(JSON.stringify(M.ajusteValido(M.REDES_NO, ['kick', 'kick'])) === '["kick"]' && M.ajusteValido(M.REDES_NO, ['x']) === undefined && M.ajusteValido(M.REDES_NO, []) === null, 'las redes del directo');
 const G = M.paraGrabador(o, { xs: [['FFA', t], ['malo malo', 1]] }, t);
 ok(G.ya.sv === 'FFA' && G.no[0] === 'DRA' && G.callado === false && M.estadoGrabar(o, t).grabando.length === 1, 'lo que lee el grabador', G);
 ok(M.paraGrabador(o, {}, t + M.GRABAR_VALE + 1).ya === null, 'el pedido vence solo');

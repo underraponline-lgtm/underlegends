@@ -23,6 +23,7 @@
 import * as GR from './grabados.js';
 import { DIRECTIVA } from './directiva.js';
 import { firma, plegar } from './fotos_video.js';
+import * as VG from './voto_gente.js';
 
 export const VIDEO = /^[a-z0-9]{2,20}-[0-9]{1,4}$/;
 export const CLAVE_AUDIO = /^motor\/tematico\/voto\/[0-9a-f]{40}\.m4a$/;
@@ -131,6 +132,36 @@ export function leerNotas(texto, cs, alreves = false) {
 }
 
 /** El documento del motor, como se guarda, o `{error}`. Pura. */
+/** 📋 Una lista de rimas pegada (28/12/2026): «Norte: la rima, minuto 4:12», una por renglón. `sobra`: lo que no se entendió */
+export function leerRimas(texto) {
+  const rimas = [], sobra = [];
+  for (const crudo of String(texto || '').slice(0, 12000).split(/\n/)) {
+    const l = crudo.replace(/[*_~`|<>]/g, '').replace(/\s+/g, ' ').trim();
+    if (!l) continue;
+    const m = /^(?:\d{1,2}\s*[.)-]\s*)?([^:]{2,60}):\s*(.+)$/.exec(l);
+    const h = m && /^(.*?)[,.;(\s]*\bmin(?:uto)?\.?\s*(\d{1,3}:\d{2})\)?\.?$/i.exec(m[2]), letra = m ? (h ? h[1] : m[2]).replace(/^["«“']+|["»”']+$/g, '').trim().slice(0, 700) : '';
+    if (!letra || rimas.length >= MAX_CANDIDATAS) { if (sobra.length < 12) sobra.push(l.slice(0, 120)); continue; }
+    rimas.push({ quien: m[1].trim(), letra, min: h ? h[2] : '' });
+  }
+  return { rimas, sobra };
+}
+/** Abre una votación con esa lista, sin audio. Sin `guardar` sólo dice cómo se leyó. No es de ningún video: no toca R2 */
+export async function pegar(o, d, ahora = Date.now()) {
+  const L = leerRimas(d.texto), dias = Number(d.dias) || 3;
+  if (d.guardar !== true) return Object.assign({ ok: true }, L);
+  if (L.rimas.length < 2) return { error: 'pocas_rimas' };
+  if (!(dias > 0 && dias <= 30)) return { error: 'faltan datos' };
+  const n = Math.max(0, ...o.sql.exec("SELECT v FROM rv WHERE v LIKE 'lista-%'").toArray().map((x) => Number(x.v.slice(6)) || 0)) + 1, v = 'lista-' + n;
+  const dir = (o.leer('roles_dir') || {}).dir || [];
+  const doc = { v: 1, id: v, nombre: String(d.nombre || '').replace(/[<>]/g, '').trim().slice(0, 90) || 'Rimas pegadas ' + n, t: ahora, candidatas: L.rimas.map((x, i) => {
+    const q = plegar(x.quien), ids = dir.filter((y) => q && [y.n, y.k].some((z) => plegar(z) === q)).map((y) => String(y.id));
+    return { id: v + ':' + (i + 1), quien: x.quien, ids: ids.length === 1 ? ids : [], ev: x.min ? 'Minuto ' + x.min : '', letra: x.letra, dur: 0, audio: '', s: 0, num: i + 1 };
+  }) };
+  o.sql.exec('INSERT INTO rv (v, doc, abre, cierra) VALUES (?, ?, ?, ?)', v, JSON.stringify(doc), ahora, ahora + dias * DIA);
+  return { ok: true, v };
+}
+const pegada = (v) => String(v).startsWith('lista-');
+
 export function limpiarDoc(d, v) {
   if (!d || typeof d !== 'object' || d.v !== 1 || d.id !== v || !Array.isArray(d.candidatas)) return { error: 'formato' };
   const cs = [], vistos = new Set();
@@ -181,7 +212,7 @@ export async function ver(o, d, ahora = Date.now()) {
   const notas = Object.fromEntries(o.sql.exec('SELECT c, nota FROM rv_voto WHERE v = ? AND quien = ?', d.v, d.quien).toArray().map((x) => [x.c, x.nota]));
   const listo = listoDe(o, d.v, d.quien), cerrada = ahora >= f.cierra;
   const fs = await Promise.all(mias.map(async (c) => ({ c: await ficha(o.env.DISCORD_TOKEN, d.v, d.quien, c.id), letra: c.letra, dur: c.dur,
-    nota: c.id in notas ? notas[c.id] : null, a: { k: c.audio, s: c.s } })));
+    nota: c.id in notas ? notas[c.id] : null, a: c.audio ? { k: c.audio, s: c.s } : null })));
   const out = { ok: true, v: d.v, nombre: f.doc.nombre, cierra: f.cierra, cerrada, enviada: listo, tuyas: cs.length - mias.length,
     rimas: fs.sort((x, y) => (x.c < y.c ? -1 : 1)) };
   if (listo || cerrada) {
@@ -248,10 +279,10 @@ export async function lista(o, dueno, ahora = Date.now()) {
   const votaciones = o.sql.exec('SELECT v FROM rv ORDER BY abre DESC LIMIT 30').toArray().map(({ v }) => {
     const f = filaDe(o, v), m = de.get(v);
     de.delete(v);
-    return { v, nombre: f.doc.nombre, n: f.doc.candidatas.length, abre: f.abre, cierra: f.cierra, cerrada: ahora >= f.cierra, usado: f.usado,
+    return { v, nombre: f.doc.nombre, n: f.doc.candidatas.length, abre: f.abre, cierra: f.cierra, cerrada: ahora >= f.cierra, usado: f.usado, pegada: pegada(v),
       votantes: progreso(o, v, f), listo: listoDe(o, v, dueno), nueva: !!(m && m.t > f.doc.t) };
   });
-  return { ok: true, mal, votaciones, sin_abrir: [...de.values()].sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 12)
+  return { ok: true, mal, gente: VG.panel(o, ahora), votaciones, sin_abrir: [...de.values()].sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 12)
     .map((x) => ({ v: x.id, nombre: String(x.nombre || x.id).slice(0, 90), n: Number(x.n) || 0, t: Number(x.t) || 0 })) };
 }
 
@@ -259,6 +290,11 @@ export async function lista(o, dueno, ahora = Date.now()) {
 export async function abrir(o, d, ahora = Date.now()) {
   const dias = Number(d.dias);
   if (!VIDEO.test(String(d.v || '')) || !(dias > 0 && dias <= 30)) return { error: 'faltan datos' };
+  if (pegada(d.v)) {
+    if (!filaDe(o, d.v)) return { error: 'no_existe' };
+    o.sql.exec('UPDATE rv SET cierra = ? WHERE v = ?', ahora + dias * DIA, d.v);
+    return { ok: true, cierra: ahora + dias * DIA };
+  }
   let x = null;
   try { x = await leerJson(o, await claveDoc(o.env.DISCORD_TOKEN, d.v)); } catch (e) { return { error: 'no pude leer las candidatas' }; }
   if (!x) return { error: 'el motor todavía no dejó las candidatas' };
@@ -338,6 +374,7 @@ export function resultado(o, d, dueno, ahora = Date.now()) {
 export async function usar(o, d, ahora = Date.now()) {
   const f = filaDe(o, String(d.v));
   if (!f) return { error: 'no_existe' };
+  if (pegada(f.v)) return { error: 'esa lista no es de un video' };
   const hay = new Set(f.doc.candidatas.map((c) => c.id));
   const orden = [...new Set((Array.isArray(d.orden) ? d.orden : []).map(String))];
   if (!orden.length || orden.some((x) => !hay.has(x))) return { error: 'faltan datos' };
@@ -369,9 +406,9 @@ export async function olvidar(o, quien) {
     o.sql.exec('UPDATE rv SET doc = ? WHERE v = ?', JSON.stringify(doc), v);
     for (const c of suyas) {
       o.sql.exec('DELETE FROM rv_voto WHERE v = ? AND c = ?', v, c.id);
-      try { await o.env.CARTAS.delete(c.audio); } catch (e) { /* queda con su nombre firmado, que ya no está escrito en ningún lado */ }
+      if (c.audio) try { await o.env.CARTAS.delete(c.audio); } catch (e) { /* queda con su nombre firmado, que ya no está escrito en ningún lado */ }
     }
-    try { await guardarJson(o, await claveDoc(o.env.DISCORD_TOKEN, v), doc); } catch (e) { /* ídem */ }
+    if (!pegada(v)) try { await guardarJson(o, await claveDoc(o.env.DISCORD_TOKEN, v), doc); } catch (e) { /* ídem */ }
   }
 }
 export function mudar(o, viejo, nuevo) {
@@ -438,11 +475,14 @@ export async function rutaObjeto(o, req, camino, dueno) {
     if (d.quien !== dueno) return json({ error: 'no' }, 403);
     if (d.op === 'resultado') return json(resultado(o, d, dueno));
     if (d.op === 'a_mano' && d.guardar !== true) return json(aMano(o, d));
+    if (d.op === 'pegar' && d.guardar !== true) return json(await pegar(o, d));
     let r = null;
     if (d.op === 'a_mano') r = aMano(o, d);
     else if (d.op === 'votante') r = votante(o, d);
+    else if (d.op === 'pegar') r = await pegar(o, d);
     else if (d.op === 'abrir') r = await abrir(o, d);
     else if (d.op === 'usar') r = await usar(o, d);
+    else if (d.op === 'cero') { ['rv_voto', 'rv_listo', 'rv_gente'].forEach((t) => o.sql.exec('DELETE FROM ' + t + ' WHERE v = ?', String(d.v))); r = filaDe(o, String(d.v)) ? { ok: true } : { error: 'no_existe' }; }
     else if (d.op === 'cerrar') { o.sql.exec('UPDATE rv SET cierra = ? WHERE v = ? AND cierra > ?', Date.now(), String(d.v), Date.now()); r = { ok: true }; }
     else if (d.op !== 'lista') return json({ error: 'faltan datos' }, 400);
     return json(r && !r.ok ? r : Object.assign(await lista(o, dueno), r || {}));
@@ -521,7 +561,7 @@ export async function ruta(req, env, sesionDe, dueno, pedir = fetch) {
     body: JSON.stringify(Object.assign(va, { quien })) });
   const j = await r.json().catch(() => ({ error: 'objeto' }));
   for (const y of (j && j.rimas) || []) {
-    y.audio = '/api/voto/a/' + (await GR.sellar({ b: 'c', k: y.a.k, s: y.a.s, ct: 'audio/mp4' }, env.DISCORD_TOKEN));
+    y.audio = y.a ? '/api/voto/a/' + (await GR.sellar({ b: 'c', k: y.a.k, s: y.a.s, ct: 'audio/mp4' }, env.DISCORD_TOKEN)) : '';
     delete y.a;
   }
   return json(j, r.status);

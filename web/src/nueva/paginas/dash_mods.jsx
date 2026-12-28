@@ -3,7 +3,7 @@
 // cada pedido (bot/mods_accion.js), y lo que se corrige queda anotado con el nombre de quien lo hizo.
 import { useEffect, useMemo, useState } from 'react';
 import { DUENO, limpio, siglaDe, utc } from '../../liga.js';
-import { anotarMods, deshechaMods, ponerMod, prendidosMods, useHistorialMods, useModsEstado } from '../../mods.js';
+import { anotarMods, deshechaMods, ponerMod, rehechaMods, prendidosMods, useHistorialMods, useModsEstado } from '../../mods.js';
 import { ponerBotonMods, useBotonMods, useDeLiga } from '../../mods_herramientas.jsx';
 import { ERR_MODS } from '../../mods_persona.jsx';
 import { pedirLlave, pedirMods, pedirStaff } from '../../panelsocio.js';
@@ -38,7 +38,7 @@ export function Quien({ liga, t, v, pon }) {
 const Luz = ({ on, t, d, pon }) => <button type="button" className={cls('sf-lu', on && 'on')} role="switch" aria-checked={!!on} onClick={() => pon(!on)}><b className="gr">{t}</b><span>{d}</span><i className="gr">{on ? 'Sí' : 'No'}</i></button>;
 
 function Moderar({ liga }) {
-  const [k, setK] = useState(''), [n, setN] = useState(''), [e, setE] = useState(null), [msg, setMsg] = useState(''), [va, setVa] = useState(false), [seg, dos] = useDosToques();
+  const [k, setK] = useState(''), [n, setN] = useState(''), [e, setE] = useState(null), [msg, setMsg] = useState(''), [va, setVa] = useState(false), [seg, dos] = useDosToques(), [por, setPor] = useState('');
   useEffect(() => {
     if (!k) return undefined;
     let vivo = true; setE(null); setMsg('');
@@ -48,11 +48,11 @@ function Moderar({ liga }) {
   const err = (j) => ERR_MODS[j && j.error] || 'No se pudo. Prueba de nuevo.';
   const haz = (que, accion, tx, hecho, extra) => {
     setVa(true); setMsg('');
-    pedirMods(que, accion, Object.assign({ k }, extra || {})).then((j) => {
+    pedirMods(que, accion, Object.assign({ k }, extra || {}, hecho && por.trim() ? { por: por.trim() } : {})).then((j) => {
       setVa(false);
       if (!j || !j.ok) { setMsg(err(j)); return; }
-      setE(j); setMsg(tx);
-      if (hecho) anotarMods({ t: Date.now(), que: hecho, donde: 'Perfil, ' + n, ruta: '#/r/' + encodeURIComponent(k), deshacer: { tipo: 'persona', que, k } });
+      setE(j); setMsg(tx); if (hecho) setPor('');
+      if (hecho) anotarMods({ t: Date.now(), que: hecho, donde: 'Perfil, ' + n, ruta: '#/r/' + encodeURIComponent(k), deshacer: Object.assign({ tipo: 'persona', que, k }, extra || {}) });
     }).catch(() => { setVa(false); setMsg(err(null)); });
   };
   const s = e && e.silencio, fo = (e && e.foto) || {}, fr = (e && e.frase) || {}, no = !e || e.error || e.staff;
@@ -65,6 +65,7 @@ function Moderar({ liga }) {
   const nota = msg ? msg + ' ' : !k ? 'Primero elige a quién. ' : !e ? 'Mirando cómo está. ' : e.error ? err(e) + ' ' : e.staff ? ERR_MODS.staff + ' ' : s ? 'En silencio hasta el ' + cuando(s.hasta) + ', lo puso ' + s.por + '. ' : fr.txt ? 'Su frase: «' + fr.txt + '». ' : '';
   return (
     <Caja t="Moderar a alguien"><Quien liga={liga} t="¿A quién?" v={k} pon={(a, b) => { setK(a); setN(b); }} />
+      <label className="sf-in2"><span>¿Por qué?</span><input value={por} maxLength={140} onChange={(ev) => setPor(ev.target.value)} placeholder="Le llega a esa persona" /></label>
       <div className={cls('sf-op g3', no && 'no')}>{op.map(([t, f, x]) => <button key={t} type="button" disabled={!!no || va || !!x} onClick={() => dos(k + t, f)}>{seg === k + t ? '¿Seguro?' : t}</button>)}</div>
       <p className="sf-es" aria-live="polite">{nota}Silenciado no puede comentar ni publicar. Sí puede competir.</p></Caja>
   );
@@ -110,7 +111,7 @@ function Corregir({ D, M, deLiga, boton }) {
       {corrige ? <div className="sf-g2"><Moderar liga={liga} /><Avisos liga={liga} /></div> : <Caja t="Lo tuyo está en el Dashboard"><p>Con tu rol contestas pedidos y revisas imágenes y videos. Corregir una llave es de un moderador.</p><div className="sf-bs"><Bt k="v" onClick={() => D.va('decisiones')}>Ir a Decisiones</Bt></div></Caja>}
       <div className="sf-g2 m">{corrige ? <section className="sf-c w sf-lz"><h3 className="gr">Corrige donde lo ves</h3><p>Esto es una prueba, no cambia nada. Toca a quien pasó y listo.</p>
         <ul className="sf-mb">{PRUEBA.map(([a, b, x], i) => { const G = g[i] === undefined ? x : g[i]; return <li key={a}>{[a, b].map((n, j) => <button key={n} type="button" className={G === j ? 'g' : undefined} disabled={!M.lapices} aria-pressed={G === j} onClick={() => { setG(Object.assign({}, g, { [i]: j })); setLz('Pasó ' + n + '. Así de fácil.'); }}><b>{n}</b><span>{G === j ? 'Pasó' : M.lapices ? 'Tocar si pasó' : ''}</span></button>)}</li>; })}</ul>
-        {ult ? <div className="sf-bs"><Bt k="n" disabled={!M.lapices} onClick={liG('llave/' + encodeURIComponent(ult.n))}>Corregir la última llave</Bt></div> : null}<p className="sf-es" aria-live="polite">{lz || (M.lapices ? 'En una llave de verdad se guarda al tocar.' : 'Los lápices están apagados.')}</p></section> : null}
+        {ult ? <div className="sf-bs"><Bt k="n" disabled={!M.lapices} onClick={liG('llave/' + encodeURIComponent(ult.n))}>Ir al siguiente lápiz</Bt></div> : null}<p className="sf-es" aria-live="polite">{lz || (M.lapices ? 'Se guarda al tocar.' : 'Los lápices están apagados.')}</p></section> : null}
         <section className={cls('sf-c sf-emm', !boton && 'no')}><i aria-hidden="true">M</i><h3 className="gr">Lo que abre el lápiz flotante</h3><p>{boton ? 'Está abajo, junto a la radio y ULAYA.' : 'Está apagado. Préndelo y sale en las páginas.'}</p><div className="sf-bs">{jefe ? <Bt k="f" onClick={() => D.va('mods/mirar')}>Ver como otro</Bt> : null}<Bt k="f" onClick={() => D.va('mods/registro')}>Lo último que hiciste</Bt><Bt k="f" disabled={!prendidosMods(M)} onClick={() => ponerMod(null)}>Apagar todo</Bt></div></section></div>
       {donde.length ? <Caja t="Qué se corrige y dónde"><ul className="sf-do">{donde.map(([a, b, f]) => <li key={a}><button type="button" onClick={f}><b>{a}</b><span>{b}</span></button></li>)}</ul></Caja> : null}
     </>
@@ -118,20 +119,21 @@ function Corregir({ D, M, deLiga, boton }) {
 }
 
 function Mirar({ D, M }) {
-  const { liga, owner } = D, [ver, setVer] = useState(M.vista || ''), [hora, setHora] = useState(M.hora ? String(M.hora) : ''), [otra, setOtra] = useState(''), [idi, setIdi] = useState('es');
+  const { liga, owner } = D, [ver, setVer] = useState(M.vista || ''), [hora, setHora] = useState(M.hora ? String(M.hora) : ''), [otra, setOtra] = useState(''), [idi, setIdi] = useState('es'), [per, setPer] = useState(''), [perN, setPerN] = useState('');
   const HS = useMemo(HORAS, []), de = (HS.find((x) => x[0] === hora) || [])[0];
   const FR = ['Hoy, a esta hora', 'Un viernes a las 10 PM', 'El último día de la temporada', 'La noche de la gala'], TI = ['Ahora', 'Viernes, 10 PM', 'Cierre de la temporada', 'La gala'];
   const abre = () => {
     const v = hora === 'otra' ? (otra ? Date.parse(otra + ':00-05:00') : '') : hora ? Number(hora) : '';
     if (ver) ponerBotonMods(true); // sin el lápiz flotante no habría cómo volver
     const en = (() => { try { return localStorage.getItem('lg:lang') === 'en'; } catch (e) { return false; } })() ? 'en' : 'es';
-    D.ir(''); ponerMod('vista', ver); ponerMod('hora', v);
+    D.ir(ver === 'persona' && per ? 'r/' + encodeURIComponent(per) : ''); ponerMod('vista', ver === 'persona' ? 'usuario' : ver); ponerMod('hora', v);
     if (idi !== en) W.location.href = '/freestyle-rap/?lang=' + idi;
   };
   return (
     <>
-      <section className="sf-mi"><img src={escena(liga, 'lluvia') || (liga.d.r2 || '') + '/web/ia-lluvia.webp'} alt="" /><div><p>Vas a ver la página como</p><h3 className="gr">{ver === 'usuario' ? 'alguien con cuenta' : ver ? 'alguien sin cuenta' : 'tú'}</h3><p>{hora === 'otra' ? (otra ? cuando(Date.parse(otra + ':00-05:00')) : 'Elige la fecha') : FR[HS.findIndex((x) => x[0] === de)] || 'La hora que elegiste'}, en {idi === 'en' ? 'inglés' : 'español'}.</p><Bt k="w g" disabled={hora === 'otra' && !otra} onClick={abre}>Abrir la página así</Bt></div></section>
-      <div className="sf-g2"><Caja t="Quién mira"><div className="sf-op">{[['', 'Tú'], ['usuario', 'Con cuenta'], ['sincuenta', 'Sin cuenta']].map(([k, t]) => <button key={t} type="button" aria-pressed={ver === k} onClick={() => setVer(k)}>{t}</button>)}</div><p>Los botones siguen siendo tuyos: si tocas algo, lo haces tú. Para volver, el lápiz flotante y «Apagar todo».</p>{prendidosMods(M) ? <div className="sf-bs"><Bt k="f" onClick={() => { ponerMod(null); setVer(''); setHora(''); }}>Apagar todo</Bt></div> : null}</Caja>
+      <section className="sf-mi"><img src={escena(liga, 'lluvia') || (liga.d.r2 || '') + '/web/ia-lluvia.webp'} alt="" /><div><p>Vas a ver la página como</p><h3 className="gr">{ver === 'persona' ? perN || 'una persona' : ver === 'usuario' ? 'alguien con cuenta' : ver ? 'alguien sin cuenta' : 'tú'}</h3><p>{hora === 'otra' ? (otra ? cuando(Date.parse(otra + ':00-05:00')) : 'Elige la fecha') : FR[HS.findIndex((x) => x[0] === de)] || 'La hora que elegiste'}, en {idi === 'en' ? 'inglés' : 'español'}.</p><Bt k="w g" disabled={hora === 'otra' && !otra} onClick={abre}>Abrir la página así</Bt></div></section>
+      <div className="sf-g2"><Caja t="Quién mira"><div className="sf-op">{[['', 'Tú'], ['usuario', 'Con cuenta'], ['sincuenta', 'Sin cuenta'], ['persona', 'Una persona']].map(([k, t]) => <button key={t} type="button" aria-pressed={ver === k} onClick={() => setVer(k)}>{t}</button>)}</div>
+        <div className="sf-ap" inert={ver !== 'persona'}><Quien liga={liga} t="Si es una persona, ¿quién?" v={per} pon={(a, b) => { setPer(a); setPerN(b); }} /></div><p>Los botones siguen siendo tuyos: si tocas algo, lo haces tú. Para volver, el lápiz flotante y «Apagar todo».</p>{prendidosMods(M) ? <div className="sf-bs"><Bt k="f" onClick={() => { ponerMod(null); setVer(''); setHora(''); }}>Apagar todo</Bt></div> : null}</Caja>
         <Caja t={owner ? 'Cuándo y en qué idioma' : 'En qué idioma'}>{owner ? <><div className="sf-op">{HS.map(([k], i) => <button key={TI[i]} type="button" aria-pressed={hora === k} onClick={() => setHora(k)}>{TI[i]}</button>)}<button type="button" aria-pressed={hora === 'otra'} onClick={() => setHora('otra')}>Otra fecha</button></div>
           <div className="sf-ap" inert={hora !== 'otra'}><label className="sf-in2"><span>Día y hora, del este</span><input type="datetime-local" value={otra} onChange={(e) => setOtra(e.target.value)} /></label></div></> : null}
           <div className="sf-op">{[['es', 'Español'], ['en', 'Inglés']].map(([k, t]) => <button key={k} type="button" aria-pressed={idi === k} onClick={() => setIdi(k)}>{t}</button>)}</div></Caja></div>
@@ -162,7 +164,8 @@ function Alguien({ liga, ir }) {
 
 function Probar({ D, M }) {
   const { liga } = D, [drop, setDrop] = useState(''), [mal, setMal] = useState(''), niv = Number(M.paseN) || 14, img = (x) => (liga.d.r2 || '') + '/web/' + x + '.webp';
-  const mom = (e, i) => { setMal(''); abrirMomento(e.currentTarget, Object.assign({ botones: [{ txt: 'Listo', blanco: true }] }, FESTEJOS[i][1])).catch(() => setMal('No se pudo abrir. Prueba de nuevo.')); };
+  // los tres seguidos, como cuando subes de rango: cada uno se cierra y abre el que sigue
+  const mom = async (el) => { setMal(''); try { for (let i = 0; i < FESTEJOS.length; i++) await abrirMomento(el, Object.assign({ botones: [{ txt: i < FESTEJOS.length - 1 ? 'Siguiente' : 'Listo', blanco: true }] }, FESTEJOS[i][1])); } catch (e) { setMal('No se pudo abrir. Prueba de nuevo.'); } }; // eslint-disable-line no-await-in-loop
   return (
     <>
       <p className="sf-av0">Nada de esto se guarda ni se cobra. Sólo lo ves tú.</p>
@@ -170,7 +173,7 @@ function Probar({ D, M }) {
         <section className="sf-c"><h3 className="gr">El Pase en otro nivel</h3><div className="sf-gn"><strong className="gr">{niv}</strong><p>de 80. Muévelo y mira qué se abre ahí.</p></div><input type="range" min="1" max="80" value={niv} onChange={(e) => ponerMod('paseN', Number(e.target.value))} aria-label="Nivel del Pase" /><p className="sf-ej"><span>1</span><span>80</span></p>
           <div className="sf-op"><button type="button" aria-pressed={!!M.paseP} onClick={() => ponerMod('paseP', !M.paseP)}>Con Premium</button><button type="button" onClick={() => { ponerMod('paseN', niv); ponerMod('pase', true); D.ir('pase'); }}>Ver el Pase así</button>{M.pase ? <button type="button" onClick={() => ponerMod('pase', false)}>Volver a mi nivel</button> : null}</div></section></div>
       <div className="sf-g2"><section className="sf-c sf-dr"><img src={img('k-drop')} alt="" /><div><h3 className="gr">Abrir un Dragón Drop</h3><p aria-live="polite">{drop ? 'Se abre un ' + drop + '.' : 'Elige cuál te toca.'}</p><div className="sf-op">{RAREZAS.map((o, i) => <button key={o} type="button" aria-pressed={drop === o} onClick={(e) => { setDrop(o); setMal(''); abrirDePrueba(e.currentTarget, i).catch(() => setMal('No se pudo abrir. Prueba de nuevo.')); }}>{o}</button>)}</div></div></section>
-        <Caja t="Ver un momento"><ul className="sf-fs"><li><div><b>El festejo de ganar</b><span>Un día completo, la Caja del Nuevo o un Drop</span></div><span className="sf-bs">{['Día', 'Caja', 'Drop'].map((t, i) => <Bt key={t} k="f" onClick={(e) => mom(e, i)}>{t}</Bt>)}</span></li>
+        <Caja t="Ver un momento"><ul className="sf-fs"><li><div><b>El festejo de ganar</b><span>Tres seguidos, como si subieras de rango</span></div><Bt k="f" onClick={(e) => mom(e.currentTarget)}>Ver festejo</Bt></li>
           <li><div><b>La bienvenida</b><span>Como alguien que entra por primera vez</span></div><Bt k="f" onClick={() => D.ir('entrada')}>Ver bienvenida</Bt></li>
           <li><div><b>El tutorial</b><span>La Guía, desde el primer paso</span></div><Bt k="f" onClick={() => D.ir('guia')}>Ver tutorial</Bt></li></ul>{mal ? <p className="sf-es" role="alert">{mal}</p> : null}</Caja></div>
     </>
@@ -190,10 +193,18 @@ function Registro({ D, deLiga }) {
         : q.tipo === 'persona' ? pedirMods(q.que, q.que === 'silencio' ? 'quitar' : 'poner', q.com ? { com: q.com } : { k: q.k }) : q.tipo === 'aviso' ? pedirMods('aviso', 'reanudar', { ids: q.ids }) : pedirLlave(q.sv, 'corregir', { fix: q.fix });
     p.then((j) => { setVa(0); if (j && j.ok) deshechaMods(x.t); else setErr('No se pudo deshacer. Prueba de nuevo.'); }).catch(() => { setVa(0); setErr('No se pudo deshacer. Prueba de nuevo.'); });
   };
+  // «Rehacer», sólo lo que se puede repetir igual con lo que quedó anotado
+  const otraVez = (q) => (q.tipo === 'muro' ? () => pedirStaff(q.sv, 'muro', 'ocultar', { pub: q.pub }) : q.tipo === 'aviso' ? () => pedirMods('aviso', 'pausar', { ids: q.ids })
+    : q.tipo === 'persona' && q.k && (q.que !== 'silencio' || q.dias) ? () => pedirMods(q.que, q.que === 'silencio' ? 'poner' : 'quitar', Object.assign({ k: q.k }, q.dias ? { dias: q.dias } : {})) : null);
+  const rehace = (x) => {
+    if (va) return;
+    setVa(x.t); setErr('');
+    otraVez(x.deshacer)().then((j) => { setVa(0); if (j && j.ok) rehechaMods(x.t); else setErr('No se pudo rehacer. Prueba de nuevo.'); }).catch(() => { setVa(0); setErr('No se pudo rehacer. Prueba de nuevo.'); });
+  };
   const it = (reg && reg.items) || [], L = PUEDE.map(([k, t]) => [t, D.ve(k)]).concat([['Corregir llaves y ligas, y moderar a alguien', D.owner || deLiga], ['Entrar a cualquier crew como su líder', D.jefe], ['Probar la Tienda y el Pase sin gastar', D.owner]]);
   return (
     <>
-      <div className="sf-g2"><Caja t="Lo que hiciste tú">{H.length ? <ul className="sf-fs">{H.slice(0, 6).map((x) => <li key={x.t}><div><b>{x.que}</b><span>{x.deshecha ? <em>Deshecho</em> : cuando(x.t)}</span></div>{x.deshacer && !x.deshecha ? <Bt k="f" disabled={!!va} onClick={() => deshace(x)}>{va === x.t ? 'Un momento' : 'Deshacer'}</Bt> : null}</li>)}</ul> : <p>Todavía nada en este navegador. Lo que corrijas sale aquí, con su Deshacer.</p>}{err ? <p className="sf-es" role="alert">{err}</p> : null}</Caja>
+      <div className="sf-g2"><Caja t="Lo que hiciste tú">{H.length ? <ul className="sf-fs">{H.slice(0, 6).map((x) => <li key={x.t}><div><b>{x.que}</b><span>{x.deshecha ? <em>Deshecho</em> : cuando(x.t)}</span></div>{x.deshacer && !x.deshecha ? <Bt k="f" disabled={!!va} onClick={() => deshace(x)}>{va === x.t ? 'Un momento' : 'Deshacer'}</Bt> : x.deshacer && x.deshecha && otraVez(x.deshacer) ? <Bt k="f" disabled={!!va} onClick={() => rehace(x)}>{va === x.t ? 'Un momento' : 'Rehacer'}</Bt> : null}</li>)}</ul> : <p>Todavía nada en este navegador. Lo que corrijas sale aquí, con su Deshacer.</p>}{err ? <p className="sf-es" role="alert">{err}</p> : null}</Caja>
         <Caja t={reg && !reg.todo ? 'Tu registro en la Liga' : 'Lo que hizo el equipo'}>{!reg ? <Cargando /> : it.length ? <ul className="sf-fs">{it.slice(0, 8).map((x, i) => <li key={x.t + ':' + i}><Ini n={x.n || x.rol || '?'} k={undefined} z={44} /><div><b>{x.n || x.rol || 'Alguien del equipo'}</b><span>{[x.que + (x.despues ? ': ' + x.despues : ''), x.sv ? siglaDe(x.sv) : '', cuando(x.t)].filter(Boolean).join('. ')}</span></div></li>)}</ul> : <p>Todavía no hay correcciones anotadas.</p>}</Caja></div>
       <Caja t="Qué puedes hacer tú"><ul className="sf-pu2">{L.map(([t, v]) => <li key={t} className={v ? undefined : 'n'}><b>{v ? 'Sí' : 'No'}</b><span>{t}</span></li>)}</ul><p>Quien no es del equipo no ve ni el Dashboard ni Mods.</p>{D.ve('roles') ? <Bt k="f" onClick={() => D.va('ajustes/permisos')}>Cambiar lo que puede cada uno</Bt> : null}</Caja>
       <section className="sf-c sf-te"><h3 className="gr">Con el teclado</h3><dl><div><dt>1 y 2</dt><dd>contestan</dd></div><div><dt>D</dt><dd>la deja para después</dd></div><div><dt>Z</dt><dd>deshace la última</dd></div><div><dt>O</dt><dd>abre las otras respuestas</dd></div></dl></section>

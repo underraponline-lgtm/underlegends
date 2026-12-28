@@ -415,3 +415,7 @@
 .nv-fl.f-ula .flo{bottom:calc(158px + var(--sb,0px))}
 .nv-fl.f-ula .cir{bottom:calc(224px + var(--sb,0px))}
 }
+/* la votación que abre Dlx: decir por qué, después de votar */
+.nv-fl .ge-t{display:grid;gap:10px;margin-top:14px}
+.nv-fl .ge-t span{display:block;font-weight:700;margin-bottom:6px}
+.nv-fl .ge-t input{width:100%;min-height:48px;padding:0 12px;background:#24242c;color:#fff;border:2px solid #6d6d7a;font:600 16px/1.2 Archivo}

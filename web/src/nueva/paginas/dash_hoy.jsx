@@ -1,12 +1,12 @@
 // 🏠 «HOY» DEL DASHBOARD, como en el artifact (`hoy()` de la maqueta; Dlx, 28/12/2026: «simplemente asegúrate que el dashboard sea exacto al
 // artifact»): lo primero es la decisión que más espera con su evidencia a la derecha; abajo, cómo va el día, la fila, lo que hay que saber y
-// las tres cajas. La consola de sonido que estaba aquí vive en Números → «La consola» (`dash_consola.jsx`).
+// las tres cajas. La consola de sonido que estaba aquí vive al final de Números → «Día por día» (`dash_consola.jsx`).
 //
-// «Cómo va el día» en la maqueta lo escribía una IA; aquí se arma solo con números ya contados (`datos/semanas.json`, el calendario y lo
-// que manda `/api/avisos/dueno`), y por eso el pie no dice que lo escribió nadie.
+// «Cómo va el día»: el título y el párrafo de hoy y de ayer los escribe la IA a las 9 AM y a las 9 PM (`d.mando.resumen`, bot/mando.js), con
+// números ya contados. Si todavía no escribió hoy, o no pudo, se arman aquí con esos mismos números y el pie lo dice.
 import { useEffect, useState } from 'react';
 import { atencion, desdeVisita, leerVisita, useControlLigas } from '../../dashboard.jsx';
-import { limpio, siglaDe, utc } from '../../liga.js';
+import { hora as horaDe, limpio, siglaDe, utc } from '../../liga.js';
 import { armarCal, escena, hacerEstado, tituloDe } from './eventos_util.jsx';
 import Decidir from './dash_decidir.jsx';
 import { Bt, Caja, Colum, Lo, cls, mil, nomSv, pide, pl } from './dash_nucleo.jsx';
@@ -29,11 +29,11 @@ const abre = (D, c) => D.ir(c && c.ll ? 'llave/' + encodeURIComponent(c.ll) : 'e
 
 /** «Cómo va el día»: hoy, ayer y desde la última vez que entraste */
 function Resumen({ D, S, ag, logs, prev }) {
-  const [on, setOn] = useState('hoy'), [ocup, setOcup] = useState(false), { d, liga, n } = D, hoy = diaET(), ayer = iso(ms(hoy) - 864e5);
+  const [on, setOn] = useState('hoy'), [ocup, setOcup] = useState(''), { d, liga, n } = D, hoy = diaET(), ayer = iso(ms(hoy) - 864e5);
   const dias = S ? [].concat(...S.semanas.map((w) => w.dias)) : [], de = (k) => dias.find((x) => x[0] === k), prim = {};
   dias.forEach((x) => x[3].forEach((q) => { if (!prim[q]) prim[q] = x[0]; }));
   const nuevosDe = (x) => (x ? x[3].filter((q) => prim[q] === x[0]).length : 0), H = de(hoy), A = de(ayer), S7 = de(iso(ms(ayer) - 7 * 864e5));
-  const uso = (d.dias || []).length ? d.dias[d.dias.length - 1] : null, solas = ((d.decidir || {}).solas || []).length, num = D.hay.numeros;
+  const uso = (d.dias || []).length ? d.dias[d.dias.length - 1] : null, solas = ((d.decidir || {}).solas || []).filter((x) => x.t && diaET(x.t) === hoy).length, num = D.hay.numeros;
   const deHoy = ag.prox.filter((x) => diaET(x.t) === hoy), manana = ag.prox.filter((x) => diaET(x.t) === iso(ms(hoy) + 864e5)), v = ag.vivos[0], p = ag.prox[0];
   const C = S ? cuentas(S, hoy) : null, baja = C ? C.sv.filter((s) => s.m >= 8 && s.e / s.m < 0.3).sort((a, b) => b.m - b.e - (a.m - a.e))[0] : null, nv = C ? C.per[7][0].n : 0;
   const an = (c) => liga.anotados({ link: c.link }).length, bat = (x) => (x && x[6] != null ? x[6] : null);
@@ -58,13 +58,25 @@ function Resumen({ D, S, ag, logs, prev }) {
   };
   if (n.total) R.hoy[4].unshift([verbo(n.total, 'Contesta lo que espera arriba', 'Contesta ' + mil(n.total) + ' cosas, primero la que más espera'), verbo(n.total, 'Contestarla', 'Contestarlas'), () => D.va('decisiones')]);
   else if (manana.length) R.hoy[4].push([verbo(manana.length, 'Mañana hay un evento', 'Mañana hay ' + manana.length + ' eventos'), 'Ver eventos', () => D.ir('eventos')]);
-  const hora = S && S.t ? cuandoTxt(liga, new Date(S.t)) : '';
+  const hora = S && S.t ? cuandoTxt(liga, new Date(S.t)) : '', ia = (d.mando || {}).resumen, deIA = ia && ia.dia === hoy ? ia : null;
+  if (deIA) ['hoy', 'ayer'].forEach((k) => { if (deIA[k]) { R[k][1] = deIA[k].t; R[k][2] = [deIA[k].p]; } });
+  const otra = async () => {
+    setOcup('va');
+    if (!D.ve('ajustes') || on === 'des') { try { await D.otraVez(); } finally { setOcup(''); } return; }
+    const j = await pide('dueno/mando', { op: 'resumen' }), r = j.resumen;
+    if (j.ok && r) { D.cambiarD({ mando: Object.assign({}, d.mando, { resumen: { hoy: r.hoy, ayer: r.ayer, t: r.t, dia: r.dia, error: null } }) }); setOcup('si'); return; }
+    setOcup(''); D.di({ mal: true, t: j.error === 'espera' ? 'Se escribió hace nada. Prueba en dos minutos.' : 'La IA no pudo escribirlo ahora. Los números sí están al día.' });
+  };
+  const pie = S === false ? 'No se pudieron traer los números de los eventos. Lo demás sí está al día.'
+    : deIA && deIA[on] ? 'Lo escribió la IA ' + (ocup === 'si' ? 'ahora' : 'a las ' + horaDe(new Date(deIA.t))) + ' con estos números. Se hace sola a las 9 AM y a las 9 PM.'
+      : on !== 'des' && ia && ia.error && diaET(ia.error) === hoy ? 'Se intentó a las ' + horaDe(new Date(ia.error)) + '. Los números sí están al día.'
+        : 'Se arma solo con los números de la Liga' + (hora ? ', contados ' + hora.replace(/^H/, 'h') : '') + '.';
   return (
     <section className="sf-ia" id="sfia"><header><h3 className="gr">Cómo va el día</h3><div className="sf-ta" role="group" aria-label="De cuándo">{Object.entries(R).map(([k, r]) => <button key={k} type="button" aria-pressed={on === k} onClick={() => setOn(k)}>{r[0]}</button>)}</div></header>
       <div className="sf-ib">{Object.entries(R).map(([k, [, t, ps, ns, hs]]) => <div key={k} className={on === k ? undefined : 'x'} inert={on !== k}><div className="sf-it"><h4 className="gr">{t}</h4><p>{ps.filter(Boolean).join(' ')}</p></div>
         <ul className="sf-inn">{ns.map(([a, x, s]) => { const c = <><strong className="gr">{mil(a)}</strong><i>{x}</i></>; return <li key={x}>{D.hay[s.split('/')[0]] ? <button type="button" onClick={() => D.va(s)}>{c}</button> : <span>{c}</span>}</li>; })}</ul>
         <div className="sf-ih"><b>Yo haría esto, tú decides</b><ul>{hs.filter(Boolean).slice(0, 2).map(([x, l, f]) => <li key={x}><span>{x}</span><Bt k="n f" onClick={f}>{l}</Bt></li>)}{hs.some(Boolean) ? null : <li><span>Nada más por ahora.</span></li>}</ul></div></div>)}</div>
-      <div className="sf-pf"><p>{S === false ? 'No se pudieron traer los números de los eventos. Lo demás sí está al día.' : 'Se arma solo con los números de la Liga' + (hora ? ', contados ' + hora.replace(/^H/, 'h') : '') + '.'}</p><Bt k="n" disabled={ocup} aria-busy={ocup || undefined} onClick={async () => { setOcup(true); try { await D.otraVez(); } finally { setOcup(false); } }}>{ocup ? 'Contando' : 'Hacerlo otra vez'}</Bt></div></section>
+      <div className="sf-pf"><p>{pie}</p><Bt k="n" disabled={ocup === 'va'} aria-busy={ocup === 'va' || undefined} onClick={otra}>{ocup === 'va' ? 'Escribiendo' : ocup === 'si' ? 'Listo, es de ahora' : 'Hacerlo otra vez'}</Bt></div></section>
   );
 }
 

@@ -211,7 +211,7 @@ def sorteos(niv, tabla):
             continue
         t = dt.datetime.fromtimestamp(s[2] / 1000, dt.timezone.utc)
         out.append({'tipo': 'sorteo', 't': _iso(t), 'quien': [nombres[s[1]]], 'ks': [s[1]], 'sorteo': s[0],
-                    'personas': s[3], 'boletos': s[4], 'semilla': s[5]})
+                    'personas': s[3], 'boletos': s[4], 'semilla': s[5], **({'premio': s[6]} if len(s) > 6 and s[6] else {})})
     return out
 
 

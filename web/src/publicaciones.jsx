@@ -114,9 +114,9 @@ export function Pub({ liga, it, A }) {
   } else if (it.tipo === 'sorteo') {
     // 🎟️ el sorteo del Pase premium (Dlx, 25/10/2026: «dale pero en publicaciones»): quién ganó, que entrar era gratis y
     // cómo se eligió, con la semilla para repetir la cuenta (`sortear()` de bot/avisos.js; `sorteos()` de bot/muro.py)
-    cat = 'SORTEO DEL PASE PREMIUM';
+    cat = it.premio ? 'SORTEO' : 'SORTEO DEL PASE PREMIUM';
     vis = <Cara liga={liga} k={ks[0] || ''} nombre={q[0] || '?'} cls="cara pub-cara" />;
-    txt = <>{nombres} ganó el sorteo y se lleva el rol <b>«Pase Premium»</b> de DRA</>;
+    txt = <>{nombres} ganó el sorteo y se lleva {it.premio ? <b>{it.premio}</b> : <>el rol <b>«Pase Premium»</b> de DRA</>}</>;
     det = num(it.personas) + ' entraron gratis · ' + num(it.boletos) + ' boletos · ' + (it.semilla === 'a-mano' ? 'lo eligió la Liga' : 'semilla ' + String(it.semilla || '').slice(0, 12) + '…');
     acc = <a className="pub-a" href="#/pase">Ver el Pase</a>;
   } else if (it.tipo === 'precio') {

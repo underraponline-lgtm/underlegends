@@ -12,8 +12,10 @@
  *   · LA COPIA DE SEGURIDAD (`copias`): el punto exacto al que se puede volver, que da la base de datos de Cloudflare y guarda 30 días.
  *     Uno solo cada día a las 4 AM ET y los que se pidan.
  */
-export const CALLADO = 'bot_callado', NO_GRABA = 'grabar_no', SUELDO = 'sueldo_staff', EXTRA = 'extra_staff';
-export const AJUSTES = [CALLADO, NO_GRABA, SUELDO, EXTRA];
+export const CALLADO = 'bot_callado', NO_GRABA = 'grabar_no', SUELDO = 'sueldo_staff', EXTRA = 'extra_staff', REDES_NO = 'redes_no';
+export const AJUSTES = [CALLADO, NO_GRABA, SUELDO, EXTRA, REDES_NO];
+//: dónde sale solo el directo (grabador/directo.js): se pueden apagar de a una
+export const REDES = ['kick', 'twitch', 'youtube'];
 //: el modelo de `recibidor.js` y `ulaya_ia.js`, que ya se mide contra lo gratis del día
 export const MODELO = '@cf/google/gemma-4-26b-a4b-it';
 const MIN = 60000, HORA = 3600000, DIA = 86400000, SEMANAS = 'https://raw.githubusercontent.com/underraponline-lgtm/underlegends/main/datos/semanas.json';
@@ -25,6 +27,7 @@ export function ajusteValido(cual, valor) {
     if (!Array.isArray(valor) || valor.length > 60 || valor.some((x) => typeof x !== 'string' || !/^[A-Z0-9]{2,6}$/.test(x))) return undefined;
     return valor.length ? [...new Set(valor)].sort() : null;
   }
+  if (cual === REDES_NO) return !Array.isArray(valor) || valor.some((x) => !REDES.includes(x)) ? undefined : valor.length ? [...new Set(valor)].sort() : null;
   return typeof valor === 'boolean' ? valor : undefined;
 }
 
@@ -142,9 +145,11 @@ export function grabar(o, d, ahora = Date.now()) {
   }
   return { ok: true, grabar: estadoGrabar(o, ahora) };
 }
+/** El grabador habla en IDs de Discord y el Dashboard en siglas */
+const siglaDeGuild = (o, k) => { const L = o.leer('guilds') || {}; return Object.keys(L).find((sv) => String(L[sv]) === String(k)) || String(k); };
 export function estadoGrabar(o, ahora = Date.now()) {
   const y = o.leer('grabar_ya'), g = o.leer('grabando_ahora');
-  return { pedido: y && ahora - y.t < GRABAR_VALE ? { sv: y.sv, t: y.t, parar: !!y.parar } : null, grabando: g && ahora - g.t < 10 * MIN ? g.xs : [], visto: g ? g.t : null };
+  return { pedido: y && ahora - y.t < GRABAR_VALE ? { sv: y.sv, t: y.t, parar: !!y.parar } : null, grabando: g && ahora - g.t < 10 * MIN ? g.xs.map(([k, t]) => [siglaDeGuild(o, k), t]) : [], visto: g ? g.t : null };
 }
 /** Lo que pregunta el grabador cada minuto (con la clave del ciclo). `d.xs`: lo que graba ahora, `[[guild o sigla, desde]]` */
 export function paraGrabador(o, d, ahora = Date.now()) {
@@ -154,7 +159,8 @@ export function paraGrabador(o, d, ahora = Date.now()) {
     if (!a || JSON.stringify(a.xs) !== JSON.stringify(xs) || ahora - a.t > 4 * MIN) o.guardar('grabando_ahora', { t: ahora, xs });
   }
   const y = o.leer('grabar_ya'), aj = o.ajustes();
-  return { ok: true, callado: aj[CALLADO] === true, no: aj[NO_GRABA] || [], ya: y && ahora - y.t < GRABAR_VALE ? { sv: y.sv, t: y.t, parar: !!y.parar } : null };
+  const no = aj[NO_GRABA] || [], g = (sv) => (o.guildDe ? o.guildDe(sv) : '');
+  return { ok: true, callado: aj[CALLADO] === true, no, no_g: no.map(g).filter(Boolean), ya: y && ahora - y.t < GRABAR_VALE ? { sv: y.sv, g: g(y.sv), t: y.t, parar: !!y.parar } : null };
 }
 
 // ═══ 💾 la copia de seguridad ═══════════════════════════════════════════════

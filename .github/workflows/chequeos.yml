@@ -299,6 +299,7 @@ jobs:
           # 📸🗳️ las fotos para los videos y la votación de las rimas (19/12/2026): sólo el dueño, en ciego, sin autovoto
           node bot/fotos_video_prueba.mjs
           node bot/voto_rimas_prueba.mjs
+          node bot/voto_gente_prueba.mjs
           node bot/sorteos_dc_prueba.mjs
           # 💼 las postulaciones al staff (29/11/2026): el panel, el formulario y la ficha en los topes, quién decide, y el
           # camino entero (DRA y «a todos», una abierta por puesto, aceptar, el aviso, tomar el rol en DRA, olvidarme)
@@ -333,6 +334,7 @@ jobs:
           node bot/sin_grabar_prueba.mjs
           # 🎛️ callar todo, el resumen con IA, grabar ahora, la copia y el motivo al moderar (28/12/2026)
           node bot/mando_prueba.mjs
+          node bot/sorteo_premios_prueba.mjs
           python bot/callado_prueba.py --auto
           # 🔎 los probadores de la página (26/12/2026): vacío de fábrica, quién puede verlos, las tareas y lo que se guarda de cada uno
           node bot/probadores_prueba.mjs

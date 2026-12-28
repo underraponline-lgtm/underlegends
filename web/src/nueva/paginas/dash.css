@@ -26,3 +26,5 @@
 #sfm .sf-c.w ::placeholder{color:#5c5c66}
 #sfm .sf-bn .sf-lo{flex:none;aspect-ratio:1;object-fit:cover}
 #sfm .sf-lo img{display:block;width:100%;height:100%}
+/* «Nuevo», al lado de lo que se estrena */
+#sfm .sf-nue{display:inline-block;vertical-align:middle;font:800 16px/1 Archivo!important;background:var(--a);color:#111!important;padding:3px 7px;white-space:nowrap}

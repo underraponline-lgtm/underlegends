@@ -1452,6 +1452,13 @@ export default {
       return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/radio', { headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store', 'x-lg-ahora': String(Date.now()) }, false);
     }
+    // 📤 un audio del dueño, derecho a R2 (28/12/2026): el cuerpo no se lee acá
+    if (url.pathname === '/api/radio/subir') {
+      if (req.method !== 'POST' || !sesion(req)) return new Response('no', { status: req.method === 'POST' ? 401 : 405 });
+      const r = await alBot(ORIGEN + '/radio/subir?canal=' + encodeURIComponent(url.searchParams.get('canal') || ''), { method: 'POST', body: req.body,
+        headers: { 'content-type': req.headers.get('content-type') || '', 'content-length': req.headers.get('content-length') || '', 'x-lg-ses': sesion(req), 'x-lg-ip': ipDe(req) } });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
     if (url.pathname === '/api/radio/mando') {
       if (req.method !== 'POST') return new Response('no', { status: 405 });
       const hs = { accept: 'application/json', 'content-type': 'application/json', 'x-lg-ip': ipDe(req) };
