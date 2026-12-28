@@ -13,6 +13,7 @@ import { Ajustes, AvisoUlaya, ConsejoStaff, Equipo, EstiloStaff, FondoVs, LETRAS
   RedesPanel, Representantes, SinCartaSv, TuPagina, ochoSemanas } from '../../socio2.jsx';
 import { Boton, Cara, Escudo } from '../piezas.jsx';
 import Anunciar from './duenos_anunciar.jsx';
+import { Ayudar, CambioEv, Invitar, usePanelX } from './duenos_mas.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const GR = [['hoy', 'Hoy'], ['con', 'Contestar'], ['eve', 'Eventos'], ['gen', 'Estadísticas'], ['equ', 'Tu equipo'], ['pag', 'Tu página'], ['pre', 'Premios'], ['bot', 'Tu bot']];
@@ -78,6 +79,7 @@ export default function Dueno({ liga, x, svs, alElegir, permisos, ir, ideal, alC
   const dueno = x.rol === 'dueno' || x.rol === 'dlx';
   const [ar, setAr] = useState('hoy');
   const [preg, setPreg] = useState(x.preguntas || []);
+  const X = usePanelX(x.sv);
   const menu = useRef(null), cuerpo = useRef(null);
   useEffect(() => { const m = menu.current, b = m && m.querySelector('[aria-current=true]'); if (b && m.scrollWidth > m.clientWidth) m.scrollLeft = b.offsetLeft - 20; }, [ar]);
   const irA = (k) => { setAr(k); const c = cuerpo.current; if (c && c.getBoundingClientRect().top < 0) W.scrollBy({ top: c.getBoundingClientRect().top - 150 }); };
@@ -124,7 +126,8 @@ export default function Dueno({ liga, x, svs, alElegir, permisos, ir, ideal, alC
         <div className="so-g2 a">
           <Cj t="Hoy en tu servidor" p={semana.length ? pl(semana[2] || 0, 'rapero', 'raperos') + ' y ' + pl(semana[3] || 0, 'persona nueva', 'personas nuevas') + ' esta semana.' : ''}>
             {hoy.length ? <ul className="so-hy">{hoy.map((c) => (
-              <li key={c.t + c.n}><b className="gr">{hora(c.t)}</b><div><b>{nomEv(c.n)}</b><span>{c.ll ? 'La llave ya está' : Date.parse(c.t) > +liga.ahora ? 'Todavía no empieza' : 'Sin llave todavía'}</span></div>
+              !c.ll && p_('eventos') && X.idDe(c) ? <CambioEv key={c.t + c.n} c={c} X={X} hora={hora(c.t)} n={nomEv(c.n)} futuro={Date.parse(c.t) > +liga.ahora} />
+              : <li key={c.t + c.n}><b className="gr">{hora(c.t)}</b><div><b>{nomEv(c.n)}</b><span>{c.ll ? 'La llave ya está' : Date.parse(c.t) > +liga.ahora ? 'Todavía no empieza' : 'Sin llave todavía'}</span></div>
                 <div className="so-hb">{c.ll ? <button type="button" className="so-b" onClick={() => ir('llave/' + c.ll)}>Ver la llave</button> : c.link ? <a className="so-b" href={c.link} target="_blank" rel="noopener noreferrer">Ver el anuncio</a> : null}</div></li>
             ))}</ul> : <><p className="so-va">Hoy no anunciaste ninguno.</p><button type="button" className="so-b" onClick={() => irA('eve')}>Anunciar uno</button></>}</Cj>
           <Cj t="Arregla esto" k="am">{grab ? <Pieza><AvisoUlaya a={x.grabador} /></Pieza> : null}
@@ -170,6 +173,7 @@ export default function Dueno({ liga, x, svs, alElegir, permisos, ir, ideal, alC
             {V7.length ? <ul className="so-br">{V7.map(([w, t, a]) => <Barra key={w} t={t} x={pct(a[1], a[0]) + '%'} w={a[1] / a[0]} />)}</ul> : null}
             {rt.consejo ? <p className="so-cp">{rt.consejo}</p> : null}</Cj>
             {crews.length ? <Cj t="Crews en tu casa"><ul className="so-cw">{crews.slice(0, 4).map(([id, n, cu]) => <li key={id}><b>{limpio(n)}</b><span>{pl(cu, 'persona', 'personas')}</span></li>)}</ul></Cj> : null}</div>
+          <Invitar liga={liga} v={v} Cj={Cj} pl={pl} ir={ir} />
           <div className="so-g2">
             <Cj t="Qué día viene más gente" p={mejor >= 0 ? 'Raperos por evento, de promedio.' : ''}>{mejor >= 0 ? <ul className="so-br">{DIA.map((t, i) => { const d = dias[i] || [0, 0]; return <Barra key={t} t={t} x={d[0] ? coma(d[1]) : '0'} w={d[1] / mDia} m={i === mejor} />; })}</ul> : <p className="so-va">Sale cuando repitas un día.</p>}</Cj>
             <Cj t="A qué hora" p={fr.some((f) => f[0]) ? 'Raperos por evento, en hora del este.' : ''}>{fr.some((f) => f[0]) ? <ul className="so-br">{FRA.map((t, i) => { const d = fr[i] || [0, 0]; return d[0] ? <Barra key={t} t={t} x={coma(d[1])} w={d[1] / mFr} m={d[1] === mFr} /> : null; })}</ul> : <p className="so-va">Sale cuando repitas una hora.</p>}</Cj></div>
@@ -211,7 +215,7 @@ export default function Dueno({ liga, x, svs, alElegir, permisos, ir, ideal, alC
         <Cj t="Tu equipo" p="Entran a este panel con su propia cuenta.">{dueno ? <Pieza><Equipo sv={x.sv} /></Pieza> : <p className="so-va">Sólo el dueño suma o saca gente.</p>}
           <dl className="so-ro"><div><dt>Admin</dt><dd>Todo, menos cambiar el equipo.</dd></div><div><dt>Moderador</dt><dd>Eventos, llaves, ligas y quién ganó.</dd></div><div><dt>Asistente</dt><dd>Sugiere, y otro lo aprueba.</dd></div></dl></Cj>
         <Cj t="Quién te representa">{p_('repre') ? <Pieza><Representantes sv={x.sv} /></Pieza> : <p className="so-cp">Vota en el consejo y habla por tu gente cuando la Liga pregunta. Lo eligen el dueño y los admins.</p>}</Cj>
-        {p_('ajustes') ? <Cj t="Quién quiere ayudarte" k="an2"><p className="so-cp">Quien se postula al staff puede mandártela también a ti. Llega al canal que elijas: tú aceptas, pides una entrevista o dices que no. La entrevista y los roles son cosa tuya.</p><button type="button" className="so-b" onClick={() => irA('bot')}>Elegir el canal</button></Cj> : null}</div>
+        {p_('ajustes') ? <Cj t="Quién quiere ayudarte" k="an2"><Ayudar X={X} alCanal={() => irA('bot')} /></Cj> : null}</div>
     ),
   };
   return (

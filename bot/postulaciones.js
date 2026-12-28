@@ -22,6 +22,8 @@
 import * as V from './vista.js';
 import * as DR from './dragon.js';
 
+import { preferencias } from './panel_extras.js';
+
 export const GUILD_DRA = '841017460341604382';
 export const CANAL_DRA = '1501046162025611285';          // 💼˚┊postulaciones
 export const FORO_REPORTES = '1469848801362579529';     // 「🚨」reportes del staff: el hilo POSTULACIONES vive ahí
@@ -177,7 +179,7 @@ export function fichaMsg(p, e = {}, dra = false) {
   const cab = '### ' + P.e + ' Postulación · ' + P.n + '\n' + quien + ' · <@' + p.quien + '>' + (p.pais ? ' · ' + seguro(p.pais, 30) : '');
   const r = p.r || {};
   const cuerpo = ['**Experiencia**\n' + seguro(r.exp), '**Disponibilidad**\n' + seguro(r.disp, 120), '**¿Por qué quiere entrar?**\n' + seguro(r.porq),
-    '**' + P.q[0] + '**\n' + seguro(r.extra)].join('\n\n');
+    '**' + P.q[0] + '**\n' + seguro(r.extra)].concat(r.sv && Array.isArray(r.sv[e.g]) ? ['**' + seguro(r.sv[e.g][0], 90) + '**\n' + seguro(r.sv[e.g][1], 200)] : []).join('\n\n');
   const de = p.web ? 'Se postuló desde la página' : 'Se postuló desde DRA';
   const donde = p.destino === 'todos' && (p.n || 0) > 1 ? de + ' a ' + p.n + ' servidores de la Liga a la vez: cada uno decide la suya.'
     : de + '.';
@@ -317,7 +319,7 @@ export function nueva(o, d, ahora = Date.now()) {
   if (tope) return tope;
   const s = (x, n) => String(x == null ? '' : x).slice(0, n);
   o.sql.exec('INSERT INTO postula (quien, puesto, r, destino, nombre, aka, pais, foto, t, ev, rg, clave, web) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-    quien, d.puesto, JSON.stringify(d.r || {}).slice(0, 2400), d.destino === 'todos' ? 'todos' : 'dra', s(d.nombre, 80), s(d.aka, 40), s(d.pais, 40),
+    quien, d.puesto, JSON.stringify(d.r || {}).slice(0, 9000), d.destino === 'todos' ? 'todos' : 'dra', s(d.nombre, 80), s(d.aka, 40), s(d.pais, 40),
     /^https:\/\//.test(String(d.foto || '')) ? s(d.foto, 300) : '', ahora, Number(d.ev) || 0, s(d.rg, 4), s(d.clave, 60), d.web ? 1 : 0);
   const id = Number((fila1(o.sql, 'SELECT last_insert_rowid() AS id') || {}).id || 0);
   return { id };
@@ -526,6 +528,8 @@ export async function destinos(env) {
     return Array.isArray(xs) ? xs.filter((x) => x && esId(x.g) && esId(x.canal) && x.g !== GUILD_DRA) : [];
   } catch (e) { return []; }
 }
+/** 🚪 Los que buscan gente hoy: quien cerró las suyas en «Tu panel» no sale, pero si lo eligen igual le llega */
+const abiertos = async (env) => { const p = await preferencias(env); return (await destinos(env)).filter((x) => !p[x.g] || p[x.g].abre).map((x) => Object.assign({}, x, { preg: (p[x.g] || {}).preg || '' })); };
 const nombreDe = (i) => {
   const m = (i && i.member) || {}, u = m.user || (i && i.user) || {};
   return String(m.nick || u.global_name || u.username || '').slice(0, 80);
@@ -678,7 +682,7 @@ async function enviar(env, x) {
   const p = Object.assign({ id: n.id, n: x.todos.length }, base);
   const llego = [];
   for (const d of x.todos) {
-    const m = await discord(env, 'POST', '/channels/' + d.canal + '/messages', fichaMsg(p, {}, d.g === GUILD_DRA));
+    const m = await discord(env, 'POST', '/channels/' + d.canal + '/messages', fichaMsg(p, { g: d.g }, d.g === GUILD_DRA));
     if (m && esId(m.id)) {
       await alObjeto(env, 'postula-envio', { id: n.id, g: d.g, n: d.n, canal: d.canal, msg: m.id });
       llego.push(d.n);
@@ -728,7 +732,7 @@ export async function rutaWeb(req, env, sesionDe, H = {}, ctx = null) {
   const est = ((await alObjeto(env, 'postula-panel', {})) || {}).estado || {}, on = est.web === true;
   if (req.method === 'GET') {
     const mias = ((await alObjeto(env, 'postula-mias', { quien })) || {}).mias || [];
-    return json({ ok: true, on, dra: GUILD_DRA, destinos: on ? (await destinos(env)).map((x) => ({ g: x.g, n: x.n })) : [], mias });
+    return json({ ok: true, on, dra: GUILD_DRA, destinos: on ? (await abiertos(env)).map((x) => Object.assign({ g: x.g, n: x.n }, x.preg ? { q: x.preg } : null)) : [], mias });
   }
   if (!on) return json({ error: 'apagado' }, 409);
   const crudo = await req.text();
@@ -738,7 +742,13 @@ export async function rutaWeb(req, env, sesionDe, H = {}, ctx = null) {
   const f = deModal(d.r);
   if (!f.ok) return json({ error: 'faltan', falta: f.falta }, 400);
   const pide = new Set(d.puesto === 'web' ? [GUILD_DRA] : (Array.isArray(d.sv) ? d.sv : []).map(String).slice(0, 40));
-  const otros = (await destinos(env)).filter((x) => pide.has(x.g));
+  const todosD = (await destinos(env)), pref = await preferencias(env), otros = todosD.filter((x) => pide.has(x.g));
+  // ✍️ la pregunta propia de cada servidor: la contesta quien lo eligió, y sólo la ve ese servidor
+  const suyas = d.suyas && typeof d.suyas === 'object' ? d.suyas : {}, sv = {};
+  for (const g of [GUILD_DRA].concat(otros.map((x) => x.g))) {
+    const q = pref[g] && pref[g].preg, a = String(suyas[g] || '').trim().slice(0, 200);
+    if (q && a && pide.has(g) && Object.keys(sv).length < 12) sv[g] = [q, a];
+  }
   if (!pide.has(GUILD_DRA) && !otros.length) return json({ error: 'servidores' }, 400);
   const tp = await alObjeto(env, 'postula-topes', { quien });
   const tope = (t) => json(t.espera ? { error: 'espera', s: Math.ceil(t.espera / 1000) } : { error: t.dia ? 'dia' : 'lleno' }, 429);
@@ -749,7 +759,7 @@ export async function rutaWeb(req, env, sesionDe, H = {}, ctx = null) {
   if (!(m.roles || []).includes(ROL_MIEMBRO)) return json({ error: 'miembro' }, 403);
   let per = null;
   try { per = typeof H.persona === 'function' ? await H.persona(quien) : null; } catch (e) { per = null; }
-  const yendo = (pide.has(GUILD_DRA) ? destinoDRA(env, est) : Promise.resolve([])).then((dra) => enviar(env, { quien, puesto: d.puesto, r: f.r, nombre: nombreDe({ member: m }), foto: fotoDe({ member: m }), per, web: true,
+  const yendo = (pide.has(GUILD_DRA) ? destinoDRA(env, est) : Promise.resolve([])).then((dra) => enviar(env, { quien, puesto: d.puesto, r: Object.keys(sv).length ? Object.assign({ sv }, f.r) : f.r, nombre: nombreDe({ member: m }), foto: fotoDe({ member: m }), per, web: true,
     todos: dra.concat(otros) }));
   // aunque cierre la pestaña, llega a todos los que eligió
   luego(ctx, yendo);

@@ -94,7 +94,7 @@ def como_anuncios(anuncios=None, agenda=None):
                for sv, t, p, n in reales):
             continue
         out.append({'nombre': a['nombre'], 'servidor': a['sv'], 'canal': '', 'msg_id': str(a['id']) if a.get('ev') else 'ag-%s' % a['id'],
-                    'cuando': _iso(a['t']), 'guild_id': a.get('g') or '', 'canal_id': '', 'organizador': '',
+                    'cuando': _iso(a['t']), 'guild_id': a.get('g') or '', 'canal_id': '', 'organizador': a.get('org') or '',
                     'horario': '<t:%d:F>' % (a['ini'] // 1000), 'modalidad': a.get('formato') or '', 'fecha': '',
                     'premios': '', 'rango': '', 'cupos_texto': '', 'agenda': True})
         if a.get('ev'):

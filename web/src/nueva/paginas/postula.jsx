@@ -137,11 +137,13 @@ export default function Postula({ liga, ruta, ir }) {
     Object.values(liga.svs).forEach((s) => { const x = /\/icons\/(\d+)\//.exec((s && s.logo) || ''); if (x) m[x[1]] = s.sv; });
     return m;
   }, [liga]);
-  const destinos = useMemo(() => [{ g: dra, n: 'DRA', dra: true }].concat(((D && D.destinos) || []).filter((x) => x && x.g && x.g !== dra).map((x) => ({ g: x.g, n: limpio(x.n || '') || 'Servidor' }))), [D, dra]);
+  const destinos = useMemo(() => [{ g: dra, n: 'DRA', dra: true }].concat(((D && D.destinos) || []).filter((x) => x && x.g && x.g !== dra).map((x) => ({ g: x.g, n: limpio(x.n || '') || 'Servidor', q: limpio(x.q || '') }))), [D, dra]);
   const corto = (x) => (x.dra ? 'DRA' : svDe[x.g] ? siglaDe(svDe[x.g]) : x.n.split(' ')[0].slice(0, 9));
   const principales = destinos.filter((x) => x.dra || (svDe[x.g] && (liga.svs[svDe[x.g]] || {}).tier === 1));
   const elegidos = k === 'web' ? [dra] : des === 'dra' ? [dra] : des === 'pri' ? principales.map((x) => x.g) : des === 'yo' ? destinos.filter((x) => mios.includes(x.g)).map((x) => x.g) : destinos.map((x) => x.g);
   const p = PU[k];
+  // ✍️ la pregunta propia de cada servidor que eliges: se contesta si quieres, y sólo la ve ese servidor
+  const propias = k === 'web' ? [] : destinos.filter((x) => x.q && elegidos.includes(x.g)).slice(0, 12);
   const mias = (D && Array.isArray(D.mias) ? D.mias : []).slice().sort((a, b) => (b.t || 0) - (a.t || 0));
   const abierta = (x) => (x.donde || []).some((d) => d.estado === 'p' || d.estado === 'e');
   const enviada = mias.find((x) => x.puesto === k && abierta(x)) || null;
@@ -171,7 +173,7 @@ export default function Postula({ liga, ruta, ir }) {
     if (!con) { entrar(); return; }
     if (apagada) { setMsg('Las postulaciones desde la página todavía no están abiertas. Por ahora se mandan en el servidor de DRA.'); return; }
     setOcupado(true); setMsg('');
-    fetch('/api/postular', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ puesto: k, r, sv: elegidos }) })
+    fetch('/api/postular', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ puesto: k, r, sv: elegidos, suyas: Object.fromEntries(propias.map((x) => [x.g, ((F.suyas || {})[x.g] || '').trim()]).filter((x) => x[1])) }) })
       .then((x) => x.json().catch(() => ({})).then((d) => Object.assign({}, d, { st: x.status }))).catch(() => ({ st: 0 }))
       .then((d) => {
         setOcupado(false);
@@ -325,6 +327,8 @@ export default function Postula({ liga, ruta, ir }) {
                 <b>{corto(x)}</b><span>Busca</span>
               </button>); })}
           </div>
+          {!hecha && propias.length ? <div className="po-su"><h3 className="gr">{propias.length > 1 ? 'Lo que te preguntan ellos' : 'Lo que te pregunta ' + corto(propias[0])}</h3><p>Es opcional, y sólo le llega a ese servidor.</p>
+            {propias.map((x) => <label key={x.g}><span><b>{corto(x)}</b> {x.q}</span><textarea rows={2} maxLength={200} value={(F.suyas || {})[x.g] || ''} onChange={(e) => pon({ suyas: Object.assign({}, F.suyas, { [x.g]: e.target.value }) })} /></label>)}</div> : null}
           <div className="po-ab">
             <div className="po-en">
               {hecha ? <Boton tono="n" onClick={() => { const o = ORDEN.find((x) => x !== k && !mias.some((m) => m.puesto === x && abierta(m))) || k; elegir(o, true); }}>Ver otro puesto</Boton>

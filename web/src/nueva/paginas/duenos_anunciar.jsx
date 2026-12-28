@@ -3,7 +3,7 @@
 // El día sale en siete botones y la hora en una lista, como el dibujo; «Otro día u otra hora» abre el campo de fecha, porque
 // se puede anunciar hasta con 60 días y hay eventos que empiezan a y media.
 import { useEffect, useMemo, useState } from 'react';
-import { limpio, msDeLocal, nombreEv, siglaDe } from '../../liga.js';
+import { limpio, msDeLocal, nombreEv, quienMira, siglaDe } from '../../liga.js';
 import { pedirStaff, puede } from '../../panelsocio.js';
 import { choquesDe, errStaff } from '../../socio2.jsx';
 import { Boton, Escudo } from '../piezas.jsx';
@@ -22,13 +22,15 @@ const elDia = (liga, n) => { const c = liga.diaClave(new Date(+liga.ahora + n * 
 export default function Anunciar({ liga, x, permisos, foto, estilo, ligas }) {
   const sv = x.sv, p = x.panel || {};
   const [j, setJ] = useState(null);
-  const [f, setF] = useState({ n: '', d: 0, h: '20', m: FORMAS[0], otra: false, cuando: '' });
+  const [f, setF] = useState({ n: '', d: 0, h: '20', m: FORMAS[0], otra: false, cuando: '', o: '' });
+  const [eq, setEq] = useState([]);             // tu equipo, para «Quién lo organiza»
+  const yo = limpio(((quienMira() || {}).dc || {}).rapero || '');
   const [ocup, setOcup] = useState(false);
   const [msg, setMsg] = useState('');
   const [sac, setSac] = useState('');
   useEffect(() => {
     let vivo = true;
-    pedirStaff(sv, 'agenda', 'ver').then((r) => { if (vivo) setJ(r || { error: 'red' }); });
+    pedirStaff(sv, 'agenda', 'ver').then((r) => { if (vivo) { setJ(r || { error: 'red' }); setEq((r && r.equipo) || []); } });
     return () => { vivo = false; };
   }, [sv]);
   const dias = useMemo(() => [1, 2, 3, 4, 5, 6, 7].map((n) => [n, elDia(liga, n)]), [liga]);
@@ -52,7 +54,7 @@ export default function Anunciar({ liga, x, permisos, foto, estilo, ligas }) {
     if (ocup) return;
     if (!f.n.trim()) { setMsg('Ponle un nombre al evento.'); return; }
     if (!Number.isFinite(ini)) { setMsg('Elige el día.'); return; }
-    hacer('agregar', { nombre: f.n.trim(), ini, formato: f.m }, 'Anunciado. Sale en Eventos y en la campana en la próxima media hora.');
+    hacer('agregar', { nombre: f.n.trim(), ini, formato: f.m, org: f.o || yo }, 'Anunciado. Sale en Eventos y en la campana en la próxima media hora.');
   };
   const xs = (j && j.ok && j.agenda) || [];
   const texto = Number.isFinite(ini) ? may(DIAS[w]) + ' ' + Number(cuando.slice(8, 10)) + ', ' + hora(ini) : 'Elige el día';
@@ -65,6 +67,7 @@ export default function Anunciar({ liga, x, permisos, foto, estilo, ligas }) {
             : <div><span className="so-l">Qué día</span><div className="so-di" role="group" aria-label="Qué día">{dias.map(([n, d]) => <button key={n} type="button" aria-pressed={f.d === n} aria-label={DIAS[d.w] + ' ' + d.d} onClick={() => pon({ d: n })}><small>{DIAS[d.w].slice(0, 3)}</small>{d.d}</button>)}</div></div>}
           <div className="so-f2">{f.otra ? null : <label><span>A qué hora</span><select value={f.h} onChange={(e) => pon({ h: e.target.value })}>{HORAS.map((h) => <option key={h} value={h}>{h - 12} PM</option>)}</select></label>}
             <label><span>Formato</span><select value={f.m} onChange={(e) => pon({ m: e.target.value })}>{FORMAS.map((m) => <option key={m}>{m}</option>)}</select></label></div>
+          <label><span>Quién lo organiza</span><select value={f.o} onChange={(e) => pon({ o: e.target.value })}><option value="">Tú</option>{eq.filter((n) => limpio(n) !== yo).map((n) => <option key={n} value={limpio(n)}>{limpio(n)}</option>)}</select></label>
           <button type="button" className="lk so-ot2" onClick={() => pon({ otra: !f.otra, cuando: '' })}>{f.otra ? 'Elegir en los próximos siete días' : 'Otro día u otra hora'}</button>
           <p className="so-ho" role="status">{msg || (choques.length ? 'A esa hora ya está ' + nombreEv(choques[0].p.nombre) + ', de ' + siglaDe(choques[0].p.sv) + (choques.length > 1 ? ', y ' + (choques.length - 1) + ' más' : '') + '. Puedes anunciarlo igual.'
             : li ? 'Los ' + plural(DIAS[w]) + ' la Liga tiene ' + coma(li[0]) + ' eventos.' + (mi && mi[0] > 1 ? ' Los tuyos juntan ' + coma(mi[1]) + ' raperos.' : ' Tú todavía no pruebas ese día.') : 'Elige el día y te digo cómo suele ir.')}</p>

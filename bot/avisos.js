@@ -106,6 +106,8 @@ import * as TP from './tag_propio.js';
 import * as GU from './gustos.js';
 // 🛒 los temas, las historias pagadas y «avísame» (28/12/2026): bot/extras.js
 import * as EX from './extras.js';
+// 🏠 lo que faltaba en «Tu panel» (28/12/2026): bot/panel_extras.js
+import * as PX from './panel_extras.js';
 // 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
 import * as RD from './radio.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026). Apagado de fábrica. bot/redes_premio.js
@@ -10414,7 +10416,7 @@ export async function rutaAvisos(req, env, ruta) {
     if (!d || typeof d !== 'object' || (d.token && !/^[A-Za-z0-9._-]{10,300}$/.test(String(d.token)))
         || !/^[A-Z]{2,6}$/.test(String(d.sv || '')) || !['quien', 'nombres', 'vs', 'agenda', 'muro', 'estilo', 'consejo'].includes(d.que)
         || !/^[a-z]{2,10}$/.test(String(d.accion || 'ver')) || (d.id !== undefined && !/^[A-Za-z0-9:_-]{1,40}$/.test(String(d.id)))
-        || !corto(d.r, 80) || !corto(d.nombre, 80) || !corto(d.es, 80) || !corto(d.fondo, 20) || !corto(d.formato, 60) || !corto(d.pub, 20)
+        || !corto(d.r, 80) || !corto(d.nombre, 80) || !corto(d.es, 80) || !corto(d.fondo, 20) || !corto(d.formato, 60) || !corto(d.pub, 20) || !corto(d.org, 40)
         || (d.ini !== undefined && !Number.isFinite(Number(d.ini)))) {
       return json({ error: 'faltan datos' }, 400);
     }
@@ -10424,7 +10426,7 @@ export async function rutaAvisos(req, env, ruta) {
     return elObjeto(env).fetch('https://avisos/socio-staff', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ quien: q.id, jefe, sv: d.sv, que: d.que, accion: d.accion || 'ver', id: d.id, r: d.r, borrar: d.borrar === true,
-        nombre: d.nombre, es: d.es, fondo: d.fondo, ini: d.ini !== undefined ? Number(d.ini) : undefined, formato: d.formato, pub: d.pub }),
+        nombre: d.nombre, es: d.es, fondo: d.fondo, ini: d.ini !== undefined ? Number(d.ini) : undefined, formato: d.formato, pub: d.pub, org: d.org }),
     });
   }
   // 🪪 LOS NOMBRES QUE PUSO EL STAFF DE CADA SERVIDOR, PARA EL CICLO (`bot/reportes.py`): con su clave
@@ -11138,6 +11140,8 @@ export class Avisos {
       this.sql.exec('CREATE TABLE IF NOT EXISTS agenda (id INTEGER PRIMARY KEY AUTOINCREMENT, sv TEXT NOT NULL, g TEXT NOT NULL, ' +
         "quien TEXT NOT NULL, nombre TEXT NOT NULL, ini INTEGER NOT NULL, formato TEXT NOT NULL DEFAULT '', t INTEGER NOT NULL, " +
         'borrado INTEGER NOT NULL DEFAULT 0)');
+      // 🎙️ quién lo organiza (28/12/2026), lo elige quien lo anuncia en «Tu panel»
+      try { this.sql.exec("ALTER TABLE agenda ADD COLUMN org TEXT NOT NULL DEFAULT ''"); } catch (e) { /* ya estaba */ }
       // ⭐ «ALGUIEN TE SIGUE» (02/10/2026): qué seguimiento ya se avisó, y cuándo fue el último aviso de cada perfil.
       // ⚠️ LO QUE YA EXISTÍA NACE AVISADO (DEFAULT 1): si no, la primera vuelta le diría a cada uno «N personas nuevas
       // te siguen» por lo de siempre. `seguir()` anota 0. Ver `avisarSeguidores()`
@@ -11577,6 +11581,7 @@ export class Avisos {
       TP.tablas(this.sql);
       GU.tablas(this.sql);
       EX.tablas(this.sql);
+      PX.tablas(this.sql);
       RDP.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
@@ -13173,6 +13178,7 @@ export class Avisos {
         if (rr) return json(rr);
       }
       if (ruta.startsWith('/gustos-')) { const rg = await GU.rutaObjeto(this, ruta, d || {}, () => this.tablasQuien()); if (rg) return json(rg); }
+      if (ruta.startsWith('/panelx-')) { const rp = PX.rutaObjeto(this, ruta, d || {}, socioPuede); if (rp) return json(rp); }
       if (ruta.startsWith('/extras-')) { const rx = await EX.rutaObjeto(this, ruta, d || {}); if (rx) return json(rx); }
       if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
       if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
@@ -15536,8 +15542,14 @@ export class Avisos {
       const quien = ev && this.sql.exec('SELECT autor FROM anuncio_autor WHERE id = ?', ev.id).toArray()[0];
       if (!quien || !quien.autor || quien.autor !== String((m.author && m.author.id) || '')) return false;
     }
+    return this.ponerEstado(m.id, c.sv, e, texto, pub, ev, ahora);
+  }
+
+  /** 📢 Deja anotado que un evento se canceló, está en pausa o se atrasó, y le avisa a quien ya sabía de él. Lo llaman el mensaje
+   *  del organizador (`anotarEstado()`) y su panel (bot/panel_extras.js, 28/12/2026) */
+  ponerEstado(id, sv, e, texto, pub, ev, ahora) {
     this.sql.exec('INSERT OR REPLACE INTO estados (id, sv, tipo, nueva, mas, texto, pub, evento, t) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      m.id, c.sv, e.tipo, e.nueva || 0, e.mas || 0, texto, pub, ev ? ev.id : '', ahora);
+      id, sv, e.tipo, e.nueva || 0, e.mas || 0, texto, pub, ev ? ev.id : '', ahora);
     // 🔔 Y A QUIEN LE LLEGÓ EL AVISO DE ESE EVENTO, que se pausó o se atrasó (Dlx, 07/10/2026, las mejoras: «dale, haz
     // todo»). Como el «cancelado» de `cancelaciones()`: sólo a quien ya le había llegado (`hs`), con el mismo `tag` —en
     // el teléfono reemplaza al del evento— y una vez por evento y por tipo. El cancelado ya va por `cancelaciones()`
@@ -18262,15 +18274,15 @@ export class Avisos {
     if (hay >= 20) return { error: 'muchos' };
     // el mismo nombre otra vez es corregirlo: se reemplaza el que estaba
     this.sql.exec('UPDATE agenda SET borrado = 1 WHERE sv = ? AND lower(nombre) = lower(?) AND borrado = 0', sv, nombre);
-    this.sql.exec('INSERT INTO agenda (sv, g, quien, nombre, ini, formato, t) VALUES (?, ?, ?, ?, ?, ?, ?)', sv,
-      String(d.g || ''), String(d.quien), nombre, Math.round(d.ini), String(d.formato || ''), ahora);
+    this.sql.exec('INSERT INTO agenda (sv, g, quien, nombre, ini, formato, t, org) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', sv,
+      String(d.g || ''), String(d.quien), nombre, Math.round(d.ini), String(d.formato || ''), ahora, String(d.org || '').slice(0, 40));
     this.sql.exec('DELETE FROM agenda WHERE ini < ?', ahora - 30 * DIA_MS);
     return { ok: true };
   }
 
   /** Para el ciclo: lo agendado de los últimos 30 días y lo que viene, sin lo borrado. */
   agendaCiclo() {
-    return { agenda: this.sql.exec('SELECT id, sv, g, nombre, ini, formato, t, quien FROM agenda WHERE borrado = 0 AND ini > ? ' +
+    return { agenda: this.sql.exec('SELECT id, sv, g, nombre, ini, formato, t, quien, org FROM agenda WHERE borrado = 0 AND ini > ? ' +
       'ORDER BY ini', Date.now() - 30 * DIA_MS).toArray(),
       // ⏰ las horas que contestaron los organizadores (bot/hora.js): `bot/anuncios.py` se las pone al anuncio sin hora
       horas: HR.horasCiclo(this),
@@ -23492,7 +23504,7 @@ export class Avisos {
     if (que === 'agenda') {
       const lista = () => this.sql.exec('SELECT id, nombre, ini, formato FROM agenda WHERE sv = ? AND borrado = 0 AND ini > ? ORDER BY ini LIMIT 20',
         sv, ahora - 6 * HORA).toArray();
-      if (accion === 'ver') return { ok: true, rol, agenda: lista() };
+      if (accion === 'ver') return { ok: true, rol, agenda: lista(), equipo: ((this.leer('socio_equipo') || {})[sv] || []).map((a) => String(a.n || '')).filter(Boolean).slice(0, 20) };
       if (!socioPuede(rol, 'eventos')) return { error: 'no_rol' };
       const n = txt(d.nombre, 80);
       if (!n) return { error: 'falta el nombre' };
@@ -23506,7 +23518,7 @@ export class Avisos {
       const ini = Number(d.ini);
       if (!Number.isFinite(ini) || ini < ahora - HORA || ini > ahora + 60 * DIA_MS) return { error: 'falta el día' };
       if (!this.cuentaCambio(quien, 'socio_agenda', 20)) return { error: 'tope' };
-      const r = this.agendar({ sv, g: this.guildDe(sv) || '', quien, nombre: n, ini, formato: txt(d.formato, 40) });
+      const r = this.agendar({ sv, g: this.guildDe(sv) || '', quien, nombre: n, ini, formato: txt(d.formato, 40), org: txt(d.org, 40) });
       if (r.error) return r;
       this.socioAnotar(sv, quien, rol, 'agenda: anuncia', '', n + ' · ' + new Date(ini).toISOString().slice(0, 16), nombre);
       aDlx('📅 ' + (nombre || 'El staff') + ' (' + sv + ') anunció un evento', n + ', ' + new Date(ini).toISOString().slice(0, 16).replace('T', ' ') + ' UTC',

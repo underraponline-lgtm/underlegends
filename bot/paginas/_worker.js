@@ -1494,6 +1494,14 @@ export default {
       return delBorde(ctx, url, 60, () => alBot(ORIGEN + '/extras/historias', { headers: { accept: 'application/json' } }),
         { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60' }, false);
     }
+    // 🏠 lo que faltaba en «Tu panel» (28/12/2026, bot/panel_extras.js): sólo POST, con tu sesión
+    if (url.pathname === '/api/panel-extras') {
+      if (req.method !== 'POST') return new Response('no', { status: 405 });
+      const hp = { accept: 'application/json', 'x-lg-ip': ipDe(req), 'content-type': 'application/json' };
+      if (sesion(req)) hp['x-lg-ses'] = sesion(req);
+      const r = await alBot(ORIGEN + '/panel-extras', { method: 'POST', headers: hp, body: (await req.text()).slice(0, 1000) });
+      return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
+    }
     if (url.pathname === '/api/extras') {
       const post = req.method === 'POST';
       if (!post && req.method !== 'GET') return new Response('no', { status: 405 });

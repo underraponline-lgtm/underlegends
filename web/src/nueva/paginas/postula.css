@@ -138,3 +138,7 @@
 .po-mq li:nth-child(4){background:#f6f6f6;color:#030304}
 .po-tj>.nv-bandera{position:absolute;left:16px;top:104px;width:48px;height:32px;border:2px solid #fff;object-fit:cover}
 .po-en .lk{display:inline;min-height:0}
+/* ✍️ la pregunta propia de cada servidor (28/12/2026) */
+.po-su{margin-top:22px;display:grid;gap:12px}.po-su h3{font-size:30px;line-height:1}.po-su>p{font-size:17px}
+.po-su label{display:grid;gap:6px;font-size:17px;line-height:1.35}.po-su textarea{width:100%;border:2px solid #111;border-radius:0;background:#fff;color:#111;font:500 18px/1.4 Archivo;padding:11px 14px;resize:vertical}
+.po-sv button>.po-ini{position:static;width:56px;height:56px;padding:0;background:#23232b;color:#fff;font-size:20px;font-weight:900}
