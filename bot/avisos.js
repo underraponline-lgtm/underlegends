@@ -12925,7 +12925,7 @@ export class Avisos {
       if (ruta.startsWith('/grabados-')) return GR.rutaObjeto(this, req, ruta);
       // 🗺️ las plazas: «¿es Premium?», el aviso al toque (prenderlo con tu punto) y las fechas nuevas del motor. bot/plazas.js
       if (ruta === '/plazas-premium' || ruta === '/plazas-aviso' || ruta === '/plazas-nuevas' || ruta === '/plazas-enviar'
-        || ruta === '/plazas-mis-envios' || ruta === '/plazas-envios' || ruta === '/plazas-envios-hecho') return PZ.rutaObjeto(this, req, ruta);
+        || ruta === '/plazas-mis-envios' || ruta === '/plazas-envios' || ruta === '/plazas-envios-hecho' || ruta === '/plazas-voy') return PZ.rutaObjeto(this, req, ruta);
       // 📸🗳️ las fotos para los videos y la votación de las rimas (19/12/2026): el Worker ya comprobó quién pide
       if (ruta === '/fotos-video') return FV.rutaObjeto(this, req, FV_H);
       if (ruta.startsWith('/rv-')) return RV.rutaObjeto(this, req, ruta, DUENO);
@@ -18464,6 +18464,7 @@ export class Avisos {
     try { SW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { SL.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { SM.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    for (const t of PZ.TABLAS_QUIEN) { try { this.sql.exec(`DELETE FROM ${t} WHERE quien = ?`, String(d.quien)); } catch (e) { /* sin la tabla */ } }
     try { PB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20745,6 +20746,8 @@ export class Avisos {
       ...SL.TABLAS_QUIEN,
       // 🏅 y los extras del mes que ganó
       ...SM.TABLAS_QUIEN,
+      // 🗺️ y lo de Plazas: su punto para los avisos, lo que mandó y a qué fechas va
+      ...PZ.TABLAS_QUIEN,
       // 🔎 y sus tareas de probador
       ...PB.TABLAS_QUIEN,
       ...MV.TABLAS_QUIEN,
@@ -21251,7 +21254,9 @@ export class Avisos {
       'ORDER BY t_abierto DESC LIMIT 12', quien).toArray().map((r) => {
       let pr = {};
       try { pr = JSON.parse(r.premio) || {}; } catch (e) { pr = {}; }
-      return { id: r.id, origen: r.origen, rareza: r.rareza, puntos: pr.puntos || 0, titulo: pr.titulo || '', t: r.t_abierto };
+      return { id: r.id, origen: r.origen, rareza: r.rareza, puntos: pr.puntos || 0,
+        // un Nido trae varios premios: sus títulos van juntos (28/12/2026, la página decía «Una pieza»)
+        titulo: pr.titulo || (Array.isArray(pr.titulos) ? pr.titulos.join(' y ') : ''), t: r.t_abierto };
     });
     const hechos = this.sql.exec('SELECT que FROM dia_pasos WHERE quien = ? AND dia = ?', quien, dia).toArray().map((r) => r.que);
     return { ok: true, cerrados, abiertos, miembro: this.dropMiembro(quien), dia: { pasos: hechos.length, hechos, de: Object.keys(PASOS_QUE).length, drops: DROP_PASOS },

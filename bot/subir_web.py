@@ -4605,6 +4605,12 @@ def _mult():
               'votado'):
         if s.get(k):
             out[k] = s[k]
+    # ⚔️ cuánto lleva cada uno de la guerra, en puntos por rapero (28/12/2026): la misma cuenta que la cierra
+    if (s.get('guerra') or {}).get('pares'):
+        try:
+            out['guerra'] = dict(s['guerra'], van=_MU.resultado_guerra(s, _MU.eventos_de())['ppp'])
+        except Exception as e:                           # noqa: BLE001
+            print('   ⚠️ la guerra sale sin cuánto lleva cada uno (%s)' % type(e).__name__)
     semanas = _MU.leer().get('semanas') or []
     # 📅 las semanas de antes, con su multiplicador de cada servidor: un evento jugado dice el de SU semana (Dlx,
     # 14/10/2026, con «URB VA ×3 ESTA SEMANA» en un evento del 1/10: «¿en ese momento era ×3 o esta semana? haz que

@@ -154,6 +154,18 @@ ok(await pide(YO) === true && await pide(OTRO) === false && await pide(VENCIDO) 
     const c3 = sql.exec('SELECT titulo, cuerpo FROM bandeja WHERE quien = ? AND clave = ?', OTRO, 'plzenv:' + pend[2].id).toArray()[0];
     ok(!pend3.some((x) => x.id === pend[2].id) && c3 && /ya está en Plazas$/.test(c3.titulo) && c3.cuerpo === 'Ya estaba en el mapa. Toca para verla.',
       'y si ya salía en el mapa, «Entró» con «Ya estaba en el mapa.» (y no se reabre de nuevo)', JSON.stringify(c3));
+    // 🙋 «Voy»
+    const vy = async (d) => (await o.fetch(new Request('https://avisos/plazas-voy', { method: 'POST', body: JSON.stringify(d) }))).json();
+    const ID = 'c42030-12-06';
+    ok((await vy({ quien: YO, id: ID, si: true })).n === 1 && (await vy({ quien: YO, id: ID, si: true })).n === 1 && (await vy({ quien: OTRO, id: ID, si: true })).n === 2,
+      '«Voy» cuenta a cada quien una vez');
+    ok((await vy({ quien: YO, id: 'c42020-01-01', si: true })).error === 'paso' && (await vy({ quien: YO, id: "x' OR 1", si: true })).error && (await vy({ quien: '', id: ID, si: true })).error,
+      'ni una fecha pasada, ni una clave rara, ni sin cuenta');
+    const todos = await vy({}), mio = (await (await o.fetch(new Request('https://avisos/plazas-premium', { method: 'POST', body: JSON.stringify({ quien: YO }) }))).json()).voy;
+    ok(todos.n[ID] === 2 && !todos.mios.length && mio.mios.join() === ID && !JSON.stringify([todos, mio]).includes(OTRO), 'se dice cuántos, nunca quiénes; y a cada uno, las suyas', JSON.stringify([todos, mio]));
+    ok((await vy({ quien: YO, id: ID, si: false })).n === 1, 'y se puede dejar de ir');
+    await o.olvidar({ quien: OTRO });
+    ok(PZ.TABLAS_QUIEN.every((t) => sql.exec('SELECT COUNT(*) AS n FROM ' + t + ' WHERE quien = ?', OTRO).toArray()[0].n === 0), '«olvidarme» borra el punto, lo que mandó y a dónde iba');
     r = await av({ quien: YO, accion: 'no' });
     ok(r.ok && !r.on && sql.exec('SELECT COUNT(*) AS n FROM plaza_aviso').toArray()[0].n === 0, 'al apagarlo se borra el punto');
     Date.now = relojR;
@@ -177,12 +189,14 @@ PZ.olvidarMemo();
 const conGeo = (h) => new Request('https://w/plazas', { headers: Object.assign({ 'x-lg-geo': '-33.4,-70.7,ip', 'x-lg-pais': 'cl' }, h || {}) });
 let r = await PZ.ruta(conGeo(), envDe(true), ses(''));
 let j = await r.json();
-ok(r.status === 200 && !j.premium && j.cuenta === false && alObjeto === 0 && /public/.test(r.headers.get('cache-control'))
+ok(r.status === 200 && !j.premium && j.cuenta === false && alObjeto === 1 && !j.voy && /public/.test(r.headers.get('cache-control'))
   && j.plazas[0].ig === 'c1' && j.plazas[0].km < 10,
-  'sin sesión: todo, ordenado desde su zona (lo dice el proxy), sin preguntarle al objeto y con caché pública', r.headers.get('cache-control'));
+  'sin sesión: todo, ordenado desde su zona (lo dice el proxy), con una sola pregunta al objeto (cuántos van) y con caché pública', r.headers.get('cache-control'));
+await PZ.ruta(conGeo(), envDe(true), ses(''));
+ok(alObjeto === 1, 'y la siguiente visita sin sesión no le vuelve a preguntar');
 r = await PZ.ruta(conGeo(), envDe(true), ses(YO));
 j = await r.json();
-ok(j.premium && j.plazas.length === 6 && alObjeto === 1 && /no-store/.test(r.headers.get('cache-control')),
+ok(j.premium && j.plazas.length === 6 && alObjeto === 2 && /no-store/.test(r.headers.get('cache-control')),
   'con sesión y Premium: todo, y nunca guardado');
 r = await PZ.ruta(conGeo(), envDe(true, true), ses(YO));
 j = await r.json();
@@ -190,6 +204,14 @@ ok(!j.premium && j.plazas.length === 6, 'si el objeto no contesta, no es Premium
 ok(lecturas === 1, 'KV se lee una vez y el resto sale de lo guardado en la instancia', lecturas);
 r = await PZ.ruta(new Request('https://w/plazas', { method: 'POST' }), envDe(true), ses(''));
 ok(r.status === 405, 'sólo GET');
+{
+  const va = (cuerpo, q) => PZ.ruta(new Request('https://w/plazas/voy', { method: 'POST', body: JSON.stringify(cuerpo) }), envDe(true), ses(q));
+  const antes = alObjeto;
+  ok((await va({ id: 'c42026-12-06', si: true }, '')).status === 401 && (await va({ id: 'c42026-12-07', si: true }, YO)).status === 404
+    && (await va({ id: 'inventada2027-01-01', si: true }, YO)).status === 404 && alObjeto === antes, '«Voy»: con sesión y sólo a una fecha anunciada');
+  ok((await va({ id: 'c42026-12-06', si: true }, YO)).status === 200 && (await va({ id: 'c32026-12-07', si: true }, YO)).status === 200
+    && (await va({ id: 'inventada2027-01-01', si: false }, YO)).status === 200 && alObjeto === antes + 3, 'vale una anunciada, el próximo lunes de una fija, y dejar de ir siempre');
+}
 Date.now = relojReal;
 
 // el proxy de la página

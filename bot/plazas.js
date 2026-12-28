@@ -309,6 +309,46 @@ export function enviosHecho(o, d, ahora = Date.now()) {
 }
 
 /** Lo del objeto: `/plazas-premium` («¿es Premium?»), `/plazas-aviso`, `/plazas-nuevas` y los envíos. */
+// ── 🙋 «VOY» (28/12/2026): decir que vas a una fecha ───────────────────────────────────────────────
+// De quién va a cada una sólo sale CUÁNTOS, nunca quiénes: el sitio y la hora de una persona no se publican. `id` es la
+// plaza más el día (`<ig><AAAA-MM-DD>`), y el Worker comprobó que esa fecha existe (`fechasDe()`). Al pasar el día, se borra
+export const TABLAS_QUIEN = ['plaza_aviso', 'plaza_envio', 'plaza_voy'];
+export const VOY_MAX = 40;
+const tablaVoy = (o) => o.sql.exec('CREATE TABLE IF NOT EXISTS plaza_voy (quien TEXT NOT NULL, id TEXT NOT NULL, f TEXT NOT NULL, PRIMARY KEY (id, quien)) WITHOUT ROWID');
+/** `{n: {<id>: cuántos}, mios: [ids]}`, de hoy en adelante */
+export function voyDe(o, quien, ahora = Date.now()) {
+  tablaVoy(o);
+  const r = { n: {}, mios: [] }, hoy = hoyET(ahora);
+  for (const x of o.sql.exec('SELECT id, COUNT(*) AS n, MAX(quien = ?) AS mio FROM plaza_voy WHERE f >= ? GROUP BY id LIMIT 500', String(quien || ''), hoy).toArray()) {
+    r.n[x.id] = Number(x.n);
+    if (x.mio) r.mios.push(x.id);
+  }
+  return r;
+}
+export function voy(o, d, ahora = Date.now()) {
+  const quien = String(d.quien || ''), id = String(d.id || ''), f = id.slice(-10), hoy = hoyET(ahora);
+  if (!/^[0-9]{5,25}$/.test(quien) || !/^[\w.]{1,40}[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(id) || typeof d.si !== 'boolean') return { error: 'faltan datos' };
+  tablaVoy(o);
+  if (!d.si) o.sql.exec('DELETE FROM plaza_voy WHERE id = ? AND quien = ?', id, quien);
+  else {
+    if (f < hoy) return { error: 'paso' };
+    o.sql.exec('DELETE FROM plaza_voy WHERE f < ?', hoy);
+    if (o.sql.exec('SELECT COUNT(*) AS n FROM plaza_voy WHERE quien = ?', quien).toArray()[0].n >= VOY_MAX) return { error: 'muchas' };
+    o.sql.exec('INSERT OR IGNORE INTO plaza_voy (quien, id, f) VALUES (?, ?, ?)', quien, id, f);
+  }
+  return { ok: true, si: d.si, n: Number(o.sql.exec('SELECT COUNT(*) AS n FROM plaza_voy WHERE id = ?', id).toArray()[0].n) };
+}
+/** Las fechas a las que se puede ir: las anunciadas, y la próxima de cada plaza con día fijo. Pura */
+export function fechasDe(d, ahora = Date.now()) {
+  const hoy = hoyET(ahora), S = new Set();
+  for (const L of [d && d.eventos, d && d.eventos_pro]) for (const e of Array.isArray(L) ? L : []) if (e && e.ig && String(e.fecha || '') >= hoy) S.add(e.ig + e.fecha);
+  for (const L of [d && d.plazas, d && d.pros]) for (const p of Array.isArray(L) ? L : []) {
+    const f = p && p.ig && p.fija ? proximoDia(p.fija.dia, hoy) : '';
+    if (f) S.add(p.ig + f);
+  }
+  return S;
+}
+
 export async function rutaObjeto(o, req, ruta = '/plazas-premium', ahora = Date.now()) {
   const d = await req.json().catch(() => null);
   if (ruta === '/plazas-aviso') return json(avisoPlazas(o, d || {}, ahora));
@@ -317,7 +357,10 @@ export async function rutaObjeto(o, req, ruta = '/plazas-premium', ahora = Date.
   if (ruta === '/plazas-mis-envios') return json(misEnvios(o, d || {}));
   if (ruta === '/plazas-envios') return json(enviosPendientes(o));
   if (ruta === '/plazas-envios-hecho') return json(enviosHecho(o, d || {}, ahora));
-  return json({ premium: premiumObjeto(o, d && d.quien, ahora) });
+  if (ruta === '/plazas-voy') return json(d && d.id !== undefined ? voy(o, d, ahora) : voyDe(o, '', ahora));
+  let va;
+  try { va = voyDe(o, d && d.quien, ahora); } catch (e) { va = undefined; }                       // sin esto se ve el mapa igual
+  return json({ premium: premiumObjeto(o, d && d.quien, ahora), voy: va });
 }
 
 // ── el Worker ─────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -330,8 +373,21 @@ async function leer(env, ahora) {
   if (d && typeof d === 'object') MEMO = { t: ahora, d };
   return d && typeof d === 'object' ? d : null;
 }
+// cuántos van, para quien no entró: el objeto se pregunta una vez cada 5 minutos por instancia, no por visita
+const VOY_MS = 5 * 60000;
+let MEMO_VOY = { t: 0, d: null };
+async function voyDeTodos(env, ahora) {
+  if (MEMO_VOY.t && ahora - MEMO_VOY.t < VOY_MS) return MEMO_VOY.d;
+  let d = null;
+  try {
+    const r = await alObjeto(env, '/plazas-voy', {});
+    d = r.ok ? await r.json() : null;
+  } catch (e) { d = null; }
+  MEMO_VOY = { t: ahora, d: d && d.n ? d : null };
+  return MEMO_VOY.d;
+}
 /** Para las pruebas: olvidar lo guardado en la instancia */
-export function olvidarMemo() { MEMO = { t: 0, d: null }; }
+export function olvidarMemo() { MEMO = { t: 0, d: null }; MEMO_VOY = { t: 0, d: null }; }
 
 const alObjeto = (env, ruta, cuerpo) => env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos' + ruta,
   { method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' } });
@@ -341,7 +397,8 @@ const alObjeto = (env, ruta, cuerpo) => env.AVISOS.get(env.AVISOS.idFromName('li
 export async function ruta(req, env, sesionDe, esCiclo = false) {
   const camino = new URL(req.url).pathname;
   const DEL_CICLO = { '/plazas/nuevas': '/plazas-nuevas', '/plazas/envios': '/plazas-envios', '/plazas/envios-hecho': '/plazas-envios-hecho' };
-  const CON_SESION = { '/plazas/aviso': '/plazas-aviso', '/plazas/enviar': '/plazas-enviar', '/plazas/mis-envios': '/plazas-mis-envios' };
+  const CON_SESION = { '/plazas/aviso': '/plazas-aviso', '/plazas/enviar': '/plazas-enviar', '/plazas/mis-envios': '/plazas-mis-envios',
+    '/plazas/voy': '/plazas-voy' };
   if (DEL_CICLO[camino] || CON_SESION[camino]) {
     if (req.method !== 'POST') return json({ error: 'método' }, 405);
     if (!env.AVISOS) return json({ error: 'sin objeto' }, 503);
@@ -357,6 +414,12 @@ export async function ruta(req, env, sesionDe, esCiclo = false) {
     const quien = sesionDe ? await sesionDe(env, req) : '';
     if (!quien) return json({ error: 'sin_sesion' }, 401);
     if (camino === '/plazas/aviso') return alObjeto(env, '/plazas-aviso', { quien, accion: String(d.accion || '').slice(0, 4), lat: Number(d.lat), lng: Number(d.lng) });
+    if (camino === '/plazas/voy') {
+      const id = String(d.id || '').slice(0, 60);
+      // para dejar de ir no hace falta que la fecha siga anunciada
+      if (d.si === true && !fechasDe(await leer(env, Date.now())).has(id)) return json({ error: 'no_existe' }, 404);
+      return alObjeto(env, '/plazas-voy', { quien, id, si: d.si === true });
+    }
     if (camino === '/plazas/mis-envios') return alObjeto(env, '/plazas-mis-envios', { quien });
     return alObjeto(env, '/plazas-enviar', { quien, tipo: String(d.tipo || '').slice(0, 6), ig: String(d.ig || '').slice(0, 120), cc: String(d.cc || '').slice(0, 2),
       ciudad: String(d.ciudad || '').slice(0, 80), que: String(d.que || '').slice(0, 12), nombre: String(d.nombre || '').slice(0, 80), link: String(d.link || '').slice(0, 200) });
@@ -368,16 +431,20 @@ export async function ruta(req, env, sesionDe, esCiclo = false) {
   // contesta por el Premium. Con `cuenta` en sí —trajo su sesión— y sin guardarse, para que no quede como «sin cuenta»
   let quien = '', caida = false;
   try { quien = sesionDe ? await sesionDe(env, req) : ''; } catch (e) { caida = true; }
-  let premium = false;
+  let premium = false, va = null;
   if (quien && env.AVISOS) {
     try {
       const r = await env.AVISOS.get(env.AVISOS.idFromName('liga')).fetch('https://avisos/plazas-premium',
         { method: 'POST', body: JSON.stringify({ quien }), headers: { 'content-type': 'application/json' } });
-      premium = !!(r.ok && (await r.json()).premium);
+      const x = r.ok ? await r.json() : {};
+      premium = !!x.premium;
+      va = x.voy || null;
     } catch (e) { premium = false; }                       // si el objeto no contesta, se ve lo de todos (nunca de más)
   }
   const d = await leer(env, ahora);
   const R = recortar(d || {}, premium, ahora, geoDe(req.headers.get('x-lg-geo'), req.headers.get('x-lg-pais')));
+  if (!quien && !caida && env.AVISOS) va = await voyDeTodos(env, ahora);
+  if (va) R.voy = va;
   R.cuenta = !!quien || caida;
   return json(R, 200, R.cuenta ? 'private, no-store' : 'public, max-age=300');
 }
