@@ -1,4 +1,13 @@
 /* Lo nuestro del Dashboard, encima de lo generado del artifact (dash_maq.css) */
+/* en pantallas anchas todo va un 12 % más grande, como `main{zoom:1.12}` del artifact: el Dashboard no lleva <main> y no le llegaba */
+@media(min-width:1520px){#sfm{zoom:1.12}}
+/* reglas del artifact que `genera_dash.py` dejó fuera, por no llevar `sf-` en el nombre */
+#sfm .sf-de.en:not(.dd-lar)>header{display:none}
+#sfm .t-sis header span{color:#b80d5b!important;font-weight:800}
+#sfm .ya>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sfm .ya h2{margin:0 0 10px;font-size:76px}
+#sfm .ya p{font-weight:600;line-height:1.35;margin-bottom:16px}
+@media(max-width:620px){#sfm .ya h2{font-size:56px}}
 #sfm .sf-carg{padding:60px 0;font-size:19px;font-weight:700;color:#d0d0d8}
 #sfm .sf-lo:not(img){flex:none;display:block;width:var(--z);height:var(--z);background:none}
 #sfm .sf-lo .nv-escudo{border-radius:50%}

@@ -1952,7 +1952,7 @@ const ok = (cond, que, det) => {
     const cz = o.causasDueno(Date.now());
     const vc = V({ id: 9, accion: 'listo', causa: 'organizador' });
     ok(vn.causa === 'nombre_bot' && vg.causa === 'llave_bot' && V({ id: 1, accion: 'prueba' }).causa === 'prueba'
-      && vc.causa === 'organizador' && V({ id: 9, accion: 'listo' }).causa === '' && V({ id: 9, accion: 'listo', causa: 'x' }).error
+      && vc.causa === 'organizador' && V({ id: 9, accion: 'listo', causa: 'ya_arreglado' }).causa === 'ya_arreglado' && V({ id: 9, accion: 'listo' }).causa === '' && V({ id: 9, accion: 'listo', causa: 'x' }).error
       && cz.find((x) => x.causa === 'nombre_bot').n7 === 1 && cz.find((x) => x.causa === 'prueba').n120 === 1 && Array.isArray(d1.reportes_causas),
     'cada reporte cerrado guarda por qué (de una lista fija) y el Dashboard cuenta cuál falla más', JSON.stringify([cz, vc]));
     // 👀 «lo estoy viendo»: cada uno ve lo que miran los otros, no lo suyo; un caso por persona; vence a los 10 minutos

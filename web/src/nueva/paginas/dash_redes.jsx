@@ -35,7 +35,7 @@ function porDia(serie) {
 const abre = (u) => window.open(u, '_blank', 'noopener');
 
 function Van({ D, R, lanzar }) {
-  const [red, setRed] = useState('t'), [per, setPer] = useState('30'), [n, setN] = useState(5);
+  const [red, setRed] = useState('t'), [per, setPer] = useState('7'), [n, setN] = useState(5);
   const xs = REDES.map(([k]) => R.redes.find((x) => x.red === k)).filter(Boolean), con = xs.filter((r) => r.vistas && r.vistas.n != null), r = xs.find((x) => x.red === red), v = r && r.vistas;
   const comp = con.filter((x) => x.vistas.antes != null), dif = r ? (v.n != null && v.antes != null ? v.n - v.antes : null) : comp.length ? suma(comp, (x) => x.vistas.n - x.vistas.antes) : null;
   const total = r ? v.n : con.length ? suma(con, (x) => x.vistas.n) : null, tope = Math.max(1, ...con.map((x) => Math.max(x.vistas.n, x.vistas.antes || 0))), dias = r ? porDia(r.serie || []) : [];
@@ -60,7 +60,7 @@ function Van({ D, R, lanzar }) {
         <li><div><b>{cm ? <em className="no">{cx}</em> : cx}</b><span>{r.leido ? 'Se leyó el ' + elDia(new Date(r.leido * (r.leido < 1e12 ? 1000 : 1)).toISOString()) : 'Todavía no se leyó'}</span></div></li></ul>
         <div className="sf-bs"><Bt k="w" onClick={() => abre(DE[red][1])}>Abrir {DE[red][2]}</Bt><Bt k="f" onClick={() => abre(DE[red][0])}>Ver el perfil</Bt></div></Caja>
         : <Caja t="¿Cuántos llegaron a la página?">{llega.some((x) => x[1]) ? <BarrasD L={llega} /> : <Nada>Nadie todavía en 30 días.</Nada>}<p className="d2">En 30 días, por el enlace de cada perfil.</p></Caja>}</div>
-      <div className="sf-g2 a"><Caja t="¿Qué funcionó?"><Tab L={[['7', '7 días'], ['30', '30 días'], ['90', '90 días']]} on={per} va={(k) => { setPer(k); setN(5); }} et="Desde cuándo" />
+      <Caja t="¿Qué funcionó?"><Tab L={[['7', '7 días'], ['30', '30 días'], ['90', '90 días']]} on={per} va={(k) => { setPer(k); setN(5); }} et="Desde cuándo" />
         {V.length ? <ul className="sf-fs sf-vd">{V.slice(0, n).map((x) => {
           const en = REDES.filter(([k]) => x.r[k]).map((y) => y[1]), fa = REDES.filter(([k]) => !x.r[k]).map((y) => y[1]), m = x.r[red], mejor = Object.entries(x.r).sort((a, b) => (b[1].v || 0) - (a[1].v || 0))[0];
           return <li key={x.v}>{x.p ? <img src={x.p} alt="" loading="lazy" /> : null}<div><b>{x.n || 'Sin título'}</b><span>{r && m.v == null ? 'Sin dato de vistas' : <em>{pl(Math.max(0, vis(x)), 'vista', 'vistas')}</em>}{r ? ' en ' + NOM[red] : en.length > 1 && mejor ? ', la mayoría en ' + NOM[mejor[0]] : ''}. {x.q}</span>
@@ -68,7 +68,7 @@ function Van({ D, R, lanzar }) {
             {!r && en.length ? <Mas t="Red por red"><Tabla et={'Cómo le fue a ' + x.n} H={['', 'Vistas', 'Me gusta', 'Comentarios', 'Compartidos']} L={REDES.filter(([k]) => x.r[k]).map(([k, t]) => { const y = x.r[k], z = (w) => (w == null ? 'sin dato' : mil(w)); return [y.k ? <a key="a" href={y.k} target="_blank" rel="noopener noreferrer">{t}</a> : t, z(y.v), z(y.l), z(y.c), z(y.s)]; })} /></Mas> : null}</div>
             {D.d.lanzar && x.f !== 'largo' && fa.length ? <Bt k="f" onClick={() => lanzar(x.v)}>Lanzarlo</Bt> : null}</li>;
         })}</ul> : <Nada>Ningún video en ese tiempo.</Nada>}{V.length > n ? <Bt k="f" onClick={() => setN(n + 10)}>Ver más ({mil(V.length - n)})</Bt> : null}</Caja>
-      <Caja t="¿Qué hago con eso?">{R.saber.length ? <ul className="sf-pbs">{R.saber.map((s, i) => <li key={i} className={cls(s.ok === 'si' && 'si')}><b>{s.t}</b><i>{s.ok === 'si' ? 'Seguro' : s.ok === 'pocos' ? 'Pista' : 'Falta'}</i><span>{s.x}</span></li>)}</ul> : <Nada>Todavía no hay suficientes videos para sacar algo en limpio.</Nada>}</Caja></div></>
+      <Caja t="¿Qué hago con eso?">{R.saber.length ? <ul className="sf-pbs">{R.saber.map((s, i) => <li key={i} className={cls(s.ok === 'si' && 'si')}><b>{s.t}</b><i>{s.ok === 'si' ? 'Seguro' : s.ok === 'pocos' ? 'Pista' : 'Falta'}</i><span>{s.x}</span></li>)}</ul> : <Nada>Todavía no hay suficientes videos para sacar algo en limpio.</Nada>}</Caja></>
   );
 }
 

@@ -1,5 +1,5 @@
 /* Decisiones y Reportes: lo que el artifact no necesitaba porque sus datos eran siempre del mismo largo. Lo demás es dash_maq.css */
-#sfm .sf-de.en{height:auto;min-height:500px;grid-template-rows:auto auto minmax(min-content,1fr) minmax(158px,auto) 54px}
+#sfm .sf-de.en{height:auto;min-height:500px;grid-template-rows:auto minmax(min-content,1fr) minmax(158px,auto) 54px}
 #sfm .sf-de.en>h2{overflow-wrap:anywhere}
 #sfm .sf-de.en .sf-pr{overflow:visible;padding-bottom:14px}
 #sfm .sf-de.en .sf-im{min-height:190px;height:190px}
@@ -72,4 +72,15 @@
 #sfm .dd-tec{color:#b4b4bf;font-size:16px;line-height:1.5}
 #sfm .dd-tec kbd{font:800 16px/1 Archivo;background:#25252e;color:#fff;padding:3px 8px}
 @media(hover:none),(max-width:900px){#sfm .dd-tec{display:none}}
-@media(max-width:620px){#sfm .sf-de.en{height:auto;min-height:372px;grid-template-rows:auto auto minmax(min-content,1fr) minmax(106px,auto) 46px}#sfm .sf-de.dd-lar{min-height:0;grid-template-rows:auto 1fr 46px}#sfm .sf-ch.tres b{font-size:22px}#sfm .sf-ch b.xl{font-size:19px}#sfm .sf-de.en .sf-im{height:150px;min-height:150px}#sfm .sf-pe b.l{font-size:19px}#sfm .dd-dos{grid-template-columns:minmax(0,1fr)}#sfm .dd-hace .sf-hl li{grid-template-columns:minmax(0,1fr);gap:2px}#sfm .sf-nn{grid-template-columns:auto minmax(0,1fr)}#sfm .sf-nn .sf-b{grid-column:1/-1}}
+@media(max-width:620px){#sfm .sf-de.en{height:auto;min-height:372px;grid-template-rows:auto minmax(min-content,1fr) minmax(106px,auto) 46px}#sfm .sf-de.dd-lar{min-height:0;grid-template-rows:auto 1fr 46px}#sfm .sf-ch.tres b{font-size:22px}#sfm .sf-ch b.xl{font-size:19px}#sfm .sf-de.en .sf-im{height:150px;min-height:150px}#sfm .sf-pe b.l{font-size:19px}#sfm .dd-dos{grid-template-columns:minmax(0,1fr)}#sfm .dd-hace .sf-hl li{grid-template-columns:minmax(0,1fr);gap:2px}#sfm .sf-nn{grid-template-columns:auto minmax(0,1fr)}#sfm .sf-nn .sf-b{grid-column:1/-1}}
+
+/* «Hoy»: la tarjeta de 600 del artifact, que sólo crece si el texto real no cabe, y la evidencia del mismo alto que ella */
+@media(min-width:901px){#sfm .sf-pc.hoy>.sf-ma>.sf-de:not(.ya):not(.dd-lar){height:auto;min-height:600px;grid-template-rows:46px auto minmax(min-content,1fr) 158px 54px}
+#sfm .sf-pc.hoy>.sf-ev{align-self:stretch;height:0;min-height:max(100%,672px);overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#4a4a58 #16161c}
+#sfm .sf-pc.hoy>.sf-ev>*{flex:none}
+#sfm .sf-pc.hoy>.sf-ev>.sf-pf{margin-top:auto;position:sticky;bottom:-14px;margin-bottom:-14px;padding:10px 0 14px;background:#16161c;z-index:1}}
+#sfm .sf-pc.hoy .sf-de>h2{overflow-wrap:anywhere}
+#sfm .sf-c:has(>.dh-ot){position:relative}
+#sfm .dh-ot{position:absolute;right:24px;top:16px}
+@media(max-width:620px){#sfm .dh-ot{position:static;margin-top:10px;width:100%}}
+#sfm .sf-tr .dh-svs{flex-wrap:wrap}

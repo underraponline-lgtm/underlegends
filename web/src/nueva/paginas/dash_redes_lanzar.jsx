@@ -5,7 +5,7 @@ import { siglaDe } from '../../liga.js';
 import { Bt, Caja, Cargando, Fila, Sw, mil, useDosToques } from './dash_nucleo.jsx';
 import { Mas, Nada, corto, juntas } from './dash_numeros_piezas.jsx';
 
-export const REDES = [['youtube', 'YouTube'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook'], ['x', 'X'], ['threads', 'Threads']];
+export const REDES = [['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['threads', 'Threads'], ['x', 'X']];
 export const NOM = Object.fromEntries(REDES);
 const redesTx = (rs) => juntas(REDES.filter(([r]) => rs.includes(r)).map(([, n]) => n));
 /** Como cuenta X: un emoji vale dos (la misma cuenta que bot/lanzar.js) */

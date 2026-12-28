@@ -5992,9 +5992,9 @@ export function validarCambioLiga(d) {
   if (!c) return { error: 'falta el campeón' };
   return { tipo, dato: { c } };
 }
-//: por qué se cerró un reporte: el bot leyó mal un nombre, el bot leyó mal la llave, se equivocó el organizador, estaba bien
-// o era una prueba. El Dashboard los cuenta (`causasDueno()`): cuál sube primero es lo que hay que arreglar primero
-export const CAUSAS_REPORTE = ['nombre_bot', 'llave_bot', 'organizador', 'no_corresponde', 'prueba'];
+//: por qué se cerró un reporte: el bot leyó mal un nombre, el bot leyó mal la llave, se equivocó el organizador, estaba bien,
+// ya estaba arreglado (28/12/2026) o era una prueba. El Dashboard los cuenta (`causasDueno()`): cuál sube primero es lo que hay que arreglar primero
+export const CAUSAS_REPORTE = ['nombre_bot', 'llave_bot', 'organizador', 'no_corresponde', 'ya_arreglado', 'prueba'];
 //: 🗂️ LAS ETIQUETAS DE UNA NOTA DEL STAFF (25/10/2026, el research: «notas con pocas etiquetas fijas», como las Mod Notes
 // de Reddit). La sanción puede tener fecha de fin: es informativa, no frena nada sola
 export const NOTA_ETIQUETAS = ['nota', 'ayuda', 'aviso', 'sancion'];

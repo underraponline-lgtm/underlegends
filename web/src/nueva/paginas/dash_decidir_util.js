@@ -93,8 +93,10 @@ export function deReporte(r, liga, edita) {
   const sug = s && num && edita ? { t: '«' + limpio(s.nombre) + '» era ' + (s.reporta ? de : limpio(s.es_txt || s.es)), d: 'Lo que encontró el bot', s: true, k: 'sug' } : null;
   const cerrar = { t: 'Cerrarlo', d: 'Dices qué pasó', hoja: 'causas' }, corr = edita && (num || lg) ? { t: sug ? 'Era otra cosa' : 'Corregir', d: lg ? 'Un nombre, una batalla o puntos' : 'Un nombre o un ganador', hoja: 'corregir' } : null;
   const frase = edita && per ? { t: 'Quitar su frase', d: 'Se va de su perfil', k: 'frase', dos: true } : null, bien = { t: 'Estaba bien', d: 'Se cierra sin tocar nada', k: 'causa:no_corresponde' };
-  const main = sug ? [sug, corr] : corr ? [corr, cerrar] : frase ? [frase, cerrar] : [cerrar, bien];
-  const extras = [sug ? cerrar : null, main.includes(bien) ? null : bien, edita && num ? { t: 'La llave no cuenta', d: 'Sale del ranking para todos', k: 'nocuenta', dos: true } : null].filter(Boolean);
+  // lo que ya se corrigió por otro lado (Dlx, 28/12/2026: «¿cómo marco que ya está solucionado?»)
+  const ya = { t: 'Ya está arreglado', d: 'Se cierra sin cambiar nada', k: 'causa:ya_arreglado' };
+  const main = sug ? [sug, corr] : corr ? [corr, ya] : frase ? [frase, ya] : [ya, cerrar];
+  const extras = [main.includes(ya) ? null : ya, main.includes(cerrar) ? null : cerrar, bien, edita && num ? { t: 'La llave no cuenta', d: 'Sale del ranking para todos', k: 'nocuenta', dos: true } : null].filter(Boolean);
   const ti = QUE_REP[r.que] || r.que || '';
   return { t: 'reporte', sv, ev: donde, n: num ? l : '', f: may(ti), d: cuando(r.t), v: dias(r.t) >= 1, q: r.que === 'ganador' ? '¿Quién ganó de verdad?' : r.que === 'nombre' ? '¿Está mal ese nombre?' : r.que === 'gente' ? '¿Falta o sobra alguien?' : per ? '¿Qué hacemos con su perfil?' : '¿Tiene razón?',
     de, dek: r.de || '', c: String(r.texto || '').trim() || 'No escribió nada: sólo marcó ' + (ti || 'el error') + '.', bot: [r.batalla ? 'Habla de ' + limpio(r.batalla) + '.' : '', r.estado === 'no_pude' ? 'No se pudo corregir' + (r.resultado ? ': ' + r.resultado : '') + '.' : ''].filter(Boolean).join(' ') || donde + '.',

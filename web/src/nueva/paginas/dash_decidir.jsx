@@ -69,11 +69,11 @@ function Hoja({ v, D, T }) {
   return <div className="sf-ho"><h3 className="gr">{TITH[h]}</h3><div>{c}</div></div>;
 }
 
-/** La tarjeta abierta (`carta(x, 1)`) con su evidencia */
-function Tarjeta({ v, D, T }) {
-  const ev = useRef(null), mio = T.mio(v.id), mira = T.mira(v.id), acl = (T.acl[v.id] || '').trim();
+/** La tarjeta (`carta(x)`); en la lista va con `en` (`carta(x, 1)`) */
+function Carta({ v, D, T, en, ev }) {
+  const mio = T.mio(v.id), mira = T.mira(v.id), acl = (T.acl[v.id] || '').trim();
   return (
-    <><article className={cls('sf-de en t-' + v.t, T.hoja === 'corregir' && 'dd-lar')} aria-label={v.q}>
+    <article className={cls('sf-de t-' + v.t, en && 'en', T.hoja === 'corregir' && 'dd-lar')} aria-label={v.q}>
       <header>{v.sv ? <Lo sv={v.sv} z={40} /> : v.cara ? <Ini k={v.cara} n={v.de} z={40} /> : v.logo && v.cual === 'carta' ? <img className="sf-lo" style={{ '--z': '40px' }} src={v.logo} alt="" /> : <Lo z={40} />}
         <p><b>{v.ev}</b><span>{v.f ? v.f + '. ' : ''}{v.d ? <span className={v.v ? 'v' : undefined}>{v.d}</span> : null}{mio ? '. La tienes tú' : T.toma(v.id) ? '. La tomó ' + T.toma(v.id) : mira ? '. ' + mira + ' la mira ahora' : ''}</span></p>
         <Bt k="vl" onClick={() => ev.current && ev.current.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Evidencia</Bt></header>
@@ -81,8 +81,13 @@ function Tarjeta({ v, D, T }) {
       <Hoja key={T.hoja} v={v} D={D} T={T} />
       <div className={cls('sf-ch', v.t === 'quien' && v.r.length === 2 && 'dos', v.r.length === 3 && 'tres', v.r.length === 1 && 'uno')}>{v.r.length ? v.r.map((r) => { const s = T.seg === v.id + ':' + r.t, t = s ? '¿Seguro?' : r.t; return <button key={r.t} type="button" disabled={T.ocup} className={cls(r.s && 's', s && 'm')} onClick={() => T.toca(v, r)}><b className={cls('gr', t.length > 26 ? 'l xl' : t.length > 16 ? 'l' : t.length > 11 && 'm')}>{t}</b><small>{s ? 'Toca otra vez' : r.d}</small></button>; }) : <p>Ésta no trae respuestas para elegir. Déjala para después o deja una nota.</p>}</div>
       <div className="sf-pi">{T.hoja ? <span /> : <Bt k="tx" onClick={() => T.despues(v)}>Después</Bt>}<Bt k="tx" aria-expanded={!!T.hoja} onClick={() => T.ponHoja(T.hoja === 'nota' || T.hoja === 'lista' ? 'otras' : T.hoja ? '' : 'otras')}>{T.hoja ? 'Volver' : v.extras.length ? 'Otras respuestas' : 'Más'}</Bt></div>
-    </article><Evid v={v} D={D} T={T} refe={ev} /></>
+    </article>
   );
+}
+/** La tarjeta abierta en la lista, con su evidencia */
+function Tarjeta({ v, D, T }) {
+  const ev = useRef(null);
+  return <><Carta v={v} D={D} T={T} en ev={ev} /><Evid v={v} D={D} T={T} refe={ev} /></>;
 }
 
 /** Lo que ya se ve: quitarlo con dos toques y con su motivo */
@@ -105,13 +110,13 @@ function SirveEscribir({ F: f, des, ocup }) {
     {(f.esc || []).length ? <><h4>Ya les escribieron</h4><ul className="sf-fs">{f.esc.map((x) => <li key={x.i}><div><b>{q(x)}</b>{x.por ? <span>{x.por}</span> : null}</div><Bt k="f" disabled={ocup} onClick={() => des(x.i)}>Deshacer</Bt></li>)}</ul></> : null}<p>Salen dos por semana como mucho. A cada quien se le compara con su propio ritmo.</p></Caja>;
 }
 
-export default function Decidir({ D, area, partes = [] }) {
+export default function Decidir({ D, area, partes = [], despues: abajo = null }) {
   usarCss('n-dash-decidir', css);
-  const { d, liga, ve, di, cambiarD } = D, rep = area === 'reportes', yo = d.yo, p0 = partes[0] ? decodeURIComponent(partes[0]) : '';
+  const { d, liga, ve, di, cambiarD } = D, rep = area === 'reportes', enHoy = area === 'hoy', yo = d.yo, p0 = partes[0] ? decodeURIComponent(partes[0]) : '';
   const [fil, setFil] = useState(SUB[p0] || ''), [q, setQ] = useState(''), [ab, setAb] = useState(!SUB[p0] && p0 ? p0 : null), [hoja, setHoja] = useState(''), [sel, setSel] = useState(null), [vis, setVis] = useState(20);
   const [ul, setUl] = useState(null), [mias, setMias] = useState([]), [posp, setPosp] = useState(leePosp), [sueltas, setSueltas] = useState(() => new Set()), [sueltos, setSueltos] = useState(() => new Set()), [fuera, setFuera] = useState(() => new Set());
   const [notas, setNotas] = useState({}), [acl, setAcl] = useState({}), [ocup, setOcup] = useState(false), [seg, dos] = useDosToques(), [fic, setFic] = useState(''), [nLote, setNLote] = useState(''), [solasN, setSolasN] = useState(3), [cer, setCer] = useState(p0 === 'cerrados');
-  const lat = useRef(null), bus = useRef(null), dec = d.decidir || {}, resp = dec.respuestas || {}, edita = ve('reportes'), dA = useRef(d); dA.current = d;
+  const lat = useRef(null), evH = useRef(null), cabH = useRef(null), bus = useRef(null), dec = d.decidir || {}, resp = dec.respuestas || {}, edita = ve('reportes'), dA = useRef(d); dA.current = d;
   useEffect(() => { setAb(rep ? undefined : !SUB[p0] && p0 ? p0 : null); setHoja(''); setSel(null); }, [rep]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ver = { quien: ve('decidir'), llave: ve('reportes') || ve('reportes_cerrar'), imagen: ve('fondos'), video: ve('videos') || ve('fondos'), pedido: ve('reportes_cerrar'), freno: edita && !!d.frenado, grab: edita && !!d.sin_grabar };
@@ -122,17 +127,19 @@ export default function Decidir({ D, area, partes = [] }) {
   const mira = (k) => { const m = (d.viendo || []).find((x) => x.k === kv(k) && x.por !== yo && Date.now() - x.t < 6e5); return m ? m.por : ''; };
   const cu = (v) => (v.t === 'lote' || v.x0.mal ? v.x0.ps.length : 1), suma = (L) => L.reduce((a, v) => a + cu(v), 0);
   const QR = Q.filter((v) => v.t === 'reporte'), L0 = rep ? QR : fil === 'viejo' ? Q.filter((v) => v.v) : fil === 'mio' ? Q.filter((v) => mio(v.id)) : TP[fil] ? Q.filter((v) => v.t === fil) : Q;
-  const L = q.trim() ? L0.filter((v) => contiene([v.nom, v.sub, v.ev, v.q, v.sv, siglaDe(v.sv), ((liga.svs || {})[v.sv] || {}).n].concat(v.busca).filter(Boolean), q)) : L0;
-  const abK = ab === undefined && rep ? (L[0] || {}).id : ab;
+  const L = q.trim() ? L0.filter((v) => contiene([v.nom, v.sub, v.ev, v.q, v.sv, siglaDe(v.sv), ((liga.svs || {})[v.sv] || {}).nombre].concat(v.busca).filter(Boolean), q)) : L0;
+  const abK = ab === undefined && rep ? (L[0] || {}).id : enHoy && !L.some((v) => v.id === ab) ? (L[0] || {}).id : ab;
+  // en «Hoy» la que se ve queda fija: si entra otra mientras la lees, no te la cambia
+  useEffect(() => { if (enHoy && abK && abK !== ab) setAb(abK); }, [enHoy, abK]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // 👀 quién lo está mirando: se avisa al abrirlo y cada 30 segundos mientras se ve
   useEffect(() => {
-    if (!abK || sel) return undefined;
+    if (!abK || sel || (enHoy && !hoja)) return undefined;
     let vivo = true;
     const f = () => { if (document.visibilityState === 'visible') pide('dueno/viendo', { k: kv(abK) }).then((j) => { if (vivo && j.ok && j.viendo) cambiarD({ viendo: j.viendo }); }); };
     f(); const id = setInterval(f, 30000);
     return () => { vivo = false; clearInterval(id); };
-  }, [abK, !!sel]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [abK, !!sel, enHoy && !!hoja]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const abre = (k) => { setAb(k); setHoja(''); };
   // al contestar una, se abre la que sigue, así no hay que buscarla
@@ -257,13 +264,25 @@ export default function Decidir({ D, area, partes = [] }) {
     const on = abK === v.id, quien = mio(v.id) ? 'La tienes tú' : toma(v.id) ? 'La tomó ' + toma(v.id) : mira(v.id) ? 'La mira ' + mira(v.id) : '';
     return <li key={v.id} className={on ? 'ab' : undefined}><button type="button" className="sf-rg" aria-expanded={on} onClick={() => abre(on ? null : v.id)}>{v.sv ? <Lo sv={v.sv} z={44} /> : v.cara ? <Ini k={v.cara} n={v.de} z={44} /> : <Lo z={44} />}<span><b>{v.nom}</b>{v.sub}</span><small className={v.v ? 'v' : undefined}>{v.d}{quien ? (v.d ? '. ' : '') + quien : ''}</small><i aria-hidden="true" /></button>{on ? <Tarjeta v={v} D={D} T={T} /> : null}</li>;
   };
-  const tira = (n, t, s) => <div className="sf-ti" aria-live="polite"><strong className="gr">{mil(n)}</strong><p><b>{t}</b><span>{ocup ? 'Guardando' : ul ? <><em>Guardado.</em> {ul.t}</> : n ? s : 'No te espera nadie'}</span></p>{ul && ul.des ? <Bt k="a" disabled={ocup} onClick={ul.des}>Deshacer</Bt> : null}</div>;
+  const tira = (n, t, s, dia) => <div className="sf-ti" aria-live="polite"><strong className="gr">{mil(n)}</strong><p><b>{t}</b><span>{ocup ? 'Guardando' : ul ? <><em>Guardado.</em> {ul.t}</> : n ? s : 'No te espera nadie'}</span></p>{ul && ul.des ? <Bt k="a" disabled={ocup} onClick={ul.des}>Deshacer</Bt> : dia || null}</div>;
   const lista = (na) => <ul className="sf-rs">{L.length ? L.slice(0, Math.max(vis, L.findIndex((v) => v.id === abK) + 1)).map(renglon) : <li className="na"><b className="gr">{na[0]}</b><span>{na[1]}</span></li>}</ul>;
   const mas = L.length > vis ? <Bt k="f g" onClick={() => setVis(vis + 40)}>{'Ver ' + Math.min(40, L.length - vis) + ' más de ' + L.length}</Bt> : null;
   const ficha = <div className="dd-ficha"><Ficha D={D} k={fic} pon={setFic} /></div>;
 
+  const alDia = <article className="sf-de ya"><img src={(liga.d.r2 || '') + '/web/ia-luna.webp'} alt="" /><div><h2 className="gr">Estás al día</h2><p>Si llega algo, te aparece aquí y suena en tu campana.</p><Bt k="v g" onClick={() => (D.hay.numeros ? D.va('numeros') : enHoy ? D.va('decisiones/hecho') : setFil('hecho'))}>{D.hay.numeros ? 'Ver los números' : 'Ver lo contestado'}</Bt></div></article>;
+
+  // ── Hoy (`hoy()` del artifact): una sola decisión con su evidencia al lado, y abajo la fila ──
+  if (enHoy) {
+    const v = L.find((x) => x.id === abK), F = L.filter((x) => x !== v).slice(0, 6), sube = (e) => e && e.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    const fila = <section className="sf-co"><h3 className="gr">La fila</h3>{F.length ? <><ol>{F.map((x) => <li key={x.id}><button type="button" onClick={() => { abre(x.id); sube(cabH.current); }}>{x.sv ? <Lo sv={x.sv} z={38} /> : x.cara ? <Ini k={x.cara} n={x.de} z={38} /> : <Lo z={38} />}<span><b>{x.nom}</b>{x.sub}</span></button></li>)}</ol><Bt k="f" onClick={() => D.va('decisiones')}>{'Ver las ' + mil(suma(Q))}</Bt></>
+      : <><p>No viene nadie más.{mias.length ? ' Esto fue lo último que contestaste:' : ''}</p>{mias.length ? <ul className="sf-fs">{mias.slice(0, 3).map((y) => <li key={y.id}><Lo sv={y.sv} z={38} /><div><b>{y.t}</b><span>{[y.nom, y.ev].filter(Boolean).join('. ')}</span></div>{y.des ? <Bt k="f" disabled={ocup} onClick={y.des}>Deshacer</Bt> : null}</li>)}</ul> : null}<Bt k="f" onClick={() => D.va('decisiones/hecho')}>Ver todo lo contestado</Bt></>}</section>;
+    return (
+      <><div className="sf-ma" ref={cabH}>{tira(suma(Q), 'por contestar', 'Primero la que más espera', <Bt k="f" onClick={(e) => sube(e.currentTarget.closest('.sf-pc').querySelector('.sf-ia'))}>Ver el día</Bt>)}{v ? <Carta key={v.id} v={v} D={D} T={T} ev={evH} /> : alDia}</div>
+        {v ? <Evid key={v.id} v={v} D={D} T={T} refe={evH} /> : fila}{abajo}{v ? fila : null}{fic ? <div className="sf-ab"><div className="sf-la" ref={lat}>{ficha}</div></div> : null}</>
+    );
+  }
   if (rep) {
-    const cr = (d.reportes || []).filter((r) => !abierto(r)).map((r) => ({ r, v: deReporte(r, liga, edita) })), ss = QR.filter(puedeSug), causas = (d.reportes_causas || []).filter((c) => c.n30 && c.causa !== 'prueba').sort((a, b) => b.n30 - a.n30);
+    const cr = (d.reportes || []).filter((r) => !abierto(r)).map((r) => ({ r, v: deReporte(r, liga, edita) })), ss = QR.filter(puedeSug), causas = (d.reportes_causas || []).filter((c) => c.n30 && c.causa !== 'prueba' && c.causa !== 'ya_arreglado').sort((a, b) => b.n30 - a.n30);
     return (
       <><div className="sf-ma wi">{tira(QR.length, QR.length === 1 ? 'reporte por contestar' : 'reportes por contestar', 'También están en Decisiones')}
         <Tab et="Qué reportes ver" on={cer ? 'cer' : 'por'} va={(k) => { setCer(k === 'cer'); setAb(null); setHoja(''); }} L={[['por', 'Por contestar', QR.length], ['cer', 'Cerrados']]} />
@@ -284,7 +303,7 @@ export default function Decidir({ D, area, partes = [] }) {
       <div className="sf-fi"><input type="search" ref={bus} value={q} placeholder="Busca un nombre o un evento" aria-label="Busca un nombre o un evento" onChange={(e) => { setQ(e.target.value); setVis(20); }} />
         <Tab et="Qué ver" on={fil} va={(k) => { setFil(k); setAb(null); setHoja(''); setSel(null); setVis(20); }} L={[['', 'Todo', n], ...hay.map(([t, c]) => [t, TP[t], c]), nV || fil === 'viejo' ? ['viejo', 'De ayer o antes', nV] : null, nM || fil === 'mio' ? ['mio', 'Las tuyas', nM] : null, ['hecho', 'Contestadas', hechas.length]]} /></div>
       {fil === 'hecho' ? <div className="sf-c">{hechas.length ? <ul className="sf-fs">{hechas.slice(0, vis + 10).map((y) => <li key={y.id}><Lo sv={y.sv} z={38} /><div><b>{y.t}</b><span>{[y.nom, y.ev && y.ev !== y.nom ? y.ev : '', y.por && y.por !== yo ? y.por : '', y.c ? cuando(y.c) : ''].filter(Boolean).join('. ')}</span></div>{y.des ? <Bt k="f" disabled={ocup} onClick={y.des}>Deshacer</Bt> : null}</li>)}</ul> : <p>Todavía no contestas ninguna.</p>}{hechas.length > vis + 10 ? <Bt k="f" onClick={() => setVis(vis + 40)}>Ver más</Bt> : null}</div>
-        : <>{varias}{L.length || Q.length ? lista(['Nada por aquí', fil === 'mio' ? 'Las que tomes con «La tomo yo» quedan en esta lista.' : 'Prueba con otro grupo.']) : <article className="sf-de ya"><img src={(liga.d.r2 || '') + '/web/ia-luna.webp'} alt="" /><div><h2 className="gr">Estás al día</h2><p>Si llega algo, te aparece aquí y suena en tu campana.</p><Bt k="v g" onClick={() => (D.hay.numeros ? D.va('numeros') : setFil('hecho'))}>{D.hay.numeros ? 'Ver los números' : 'Ver lo contestado'}</Bt></div></article>}{mas}</>}
+        : <>{varias}{L.length || Q.length ? lista(['Nada por aquí', fil === 'mio' ? 'Las que tomes con «La tomo yo» quedan en esta lista.' : 'Prueba con otro grupo.']) : alDia}{mas}</>}
       {L.length > 1 && fil !== 'hecho' ? <p className="dd-tec">Con el teclado: <kbd>J</kbd> y <kbd>K</kbd> pasan de una a otra, <kbd>H</kbd> la deja para después y <kbd>/</kbd> busca.</p> : null}</div>
       <div className="sf-la" ref={lat}><Caja t="Para después">{pd.length ? <ul className="sf-fs">{pd.map((v) => <li key={v.id}><div><b>{v.t === 'quien' || v.t === 'persona' ? v.nom : v.q}</b><span>Vuelve mañana. {v.ev}</span></div><Bt k="f" onClick={() => { vuelve(v.id); setFil(''); setQ(''); abre(v.id); }}>Contestarla</Bt></li>)}</ul> : <p>Lo que dejes para después vuelve solo a las 24 horas, o antes si algo cambia.</p>}</Caja>
         {fil === 'freno' && d.frenado ? <SirveEscribir F={d.frenado} des={desF} ocup={ocup} /> : null}

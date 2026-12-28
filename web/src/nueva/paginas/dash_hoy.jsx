@@ -1,210 +1,112 @@
-// 🎚️ «HOY» DEL DASHBOARD, la consola de sonido que Dlx aprobó (artifact «Dashboard visual», 28/12/2026): cuánta gente compite, lo que te toca
-// contestar, cada servidor como un canal de la consola, los días llenos, los nuevos que vuelven, los que más suman y los últimos campeones.
+// 🏠 «HOY» DEL DASHBOARD, como en el artifact (`hoy()` de la maqueta; Dlx, 28/12/2026: «simplemente asegúrate que el dashboard sea exacto al
+// artifact»): lo primero es la decisión que más espera con su evidencia a la derecha; abajo, cómo va el día, la fila, lo que hay que saber y
+// las tres cajas. La consola de sonido que estaba aquí vive en Números → «La consola» (`dash_consola.jsx`).
 //
-// De dónde sale: `datos/semanas.json` (bot/semanas.py, lo rehace el ciclo): cada día con sus raperos, sus servidores y quién ganó, y la foto
-// del ranking de cada lunes. Todo eso ya es público. Lo que espera respuesta sale de `/api/avisos/dueno`, con el permiso de quien mira.
-// El dibujo es `dash_hoy_maq.css`, generado del artifact; aquí van las mismas clases y el mismo orden.
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { usarCss } from '../../css.js';
+// «Cómo va el día» en la maqueta lo escribía una IA; aquí se arma solo con números ya contados (`datos/semanas.json`, el calendario y lo
+// que manda `/api/avisos/dueno`), y por eso el pie no dice que lo escribió nadie.
+import { useEffect, useState } from 'react';
+import { atencion, desdeVisita, leerVisita, useControlLigas } from '../../dashboard.jsx';
 import { limpio, siglaDe, utc } from '../../liga.js';
-import { atencion, useControlLigas } from '../../dashboard.jsx';
-import maq from './dash_hoy_maq.css?inline';
-import css from './dash_hoy.css?inline';
-import { Bt, Cargando, Ini, Lo, cls, mil, nomSv, pide, pl } from './dash_nucleo.jsx';
+import { armarCal, escena, hacerEstado, tituloDe } from './eventos_util.jsx';
+import Decidir from './dash_decidir.jsx';
+import { Bt, Caja, Colum, Lo, cls, mil, nomSv, pide, pl } from './dash_nucleo.jsx';
+import { cuentas, diaET, dsem, iso, ms, useSemanas } from './dash_consola.jsx';
 
-const DIA = 864e5, RAW = 'https://raw.githubusercontent.com/underraponline-lgtm/underlegends/main/datos/';
-const DI = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'], DL = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], MESL = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-/** La meta de raperos por semana que puso Dlx (metas del 20/12/2026); después de esa fecha la línea se va */
-const META = { n: 200, hasta: '2027-01-31', t: 'Meta del 31/1' };
-const ms = (d) => Date.parse(d + 'T12:00:00Z'), iso = (t) => new Date(t).toISOString().slice(0, 10), dm = (d) => d.slice(8) + '/' + d.slice(5, 7), dsem = (d) => (new Date(ms(d)).getUTCDay() + 6) % 7;
-const diaET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-const suma = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
-
-let P0 = null;
-function useSemanas() {
-  const [s, setS] = useState(null);
-  useEffect(() => {
-    let vivo = true;
-    P0 = P0 || fetch(RAW + 'semanas.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    P0.then((x) => { if (!x) P0 = null; if (vivo) setS(x || false); });
-    return () => { vivo = false; };
-  }, []);
-  return s;
-}
-
-/** Los números de la consola, de `semanas.json`. `hoy` es el día del este */
-export function cuentas(S, hoy) {
-  const dias = [].concat(...S.semanas.map((w) => w.dias)).filter((x) => x[0] <= hoy).map((x) => ({ d: x[0], e: x[1], g: x[3], sv: x[4] || null, gana: x[5] || [] }));
-  const prim = {}, ini = S.semanas[0].lunes < '2026-09-22' ? '2026-09-22' : S.semanas[0].lunes, cc = S.cc || {};
-  dias.forEach((x) => x.g.forEach((n) => { if (!prim[n]) prim[n] = x.d; }));
-  const tramo = (a, b) => {
-    const xs = dias.filter((x) => x.d >= a && x.d <= b), g = new Set([].concat(...xs.map((x) => x.g)));
-    return { g: g.size, n: [...g].filter((n) => prim[n] >= a).length, e: suma(xs, (x) => x.e), p: new Set([...g].map((n) => cc[n]).filter(Boolean)).size };
-  };
-  const lun = S.semanas[S.semanas.length - 1].lunes, va = Math.round((ms(hoy) - ms(lun)) / DIA), menos = (d, n) => iso(ms(d) - n * DIA);
-  const per = { 7: [tramo(lun, hoy), tramo(menos(lun, 7), menos(lun, 7 - va))], 30: [tramo(menos(hoy, 29), hoy), tramo(menos(hoy, 59), menos(hoy, 30))], t: [tramo(ini, hoy), null] };
-  // cada servidor: eventos y raperos de 30 días, su mejor mes, sus semanas y su último evento
-  const conSv = dias.some((x) => x.sv), svs = {};
-  if (conSv) dias.forEach((x) => Object.entries(x.sv || {}).forEach(([k, [e, q]]) => { (svs[k] = svs[k] || []).push({ d: x.d, e, g: q.map((i) => x.g[i]) }); }));
-  else S.semanas.forEach((w) => Object.entries(w.sv).forEach(([k, [e]]) => { (svs[k] = svs[k] || []).push({ d: w.lunes, e, g: [] }); }));
-  const total = Math.round((ms(hoy) - ms(ini)) / DIA) + 1;
-  const sv = Object.entries(svs).map(([k, xs]) => {
-    const a = menos(hoy, 29), en = xs.filter((x) => x.d >= a);
-    let mejor = 0;
-    for (let i = 0; i <= Math.max(0, total - 30); i++) { const b = menos(ini, -i), c = menos(b, -29); mejor = Math.max(mejor, suma(xs, (x) => (x.d >= b && x.d <= c ? x.e : 0))); }
-    return { k, e: suma(en, (x) => x.e), g: new Set([].concat(...en.map((x) => x.g))).size, m: mejor, t: suma(xs, (x) => x.e), u: xs[xs.length - 1].d, w: S.semanas.map((w) => (w.sv[k] || [0])[0]) };
-  }).sort((a, b) => b.t - a.t);
-  // los nuevos de cada mes que volvieron en menos de 14 días; el último tramo, sólo quienes ya tuvieron sus 14 días
-  const otra = {}, corte = menos(hoy, 14), mes = {};
-  dias.forEach((x) => x.g.forEach((n) => { if (x.d > prim[n] && !otra[n] && ms(x.d) - ms(prim[n]) < 14 * DIA) otra[n] = 1; }));
-  Object.entries(prim).forEach(([n, d]) => { if (d > corte) return; const q = (mes[d.slice(0, 7)] = mes[d.slice(0, 7)] || [0, 0]); q[0]++; if (otra[n]) q[1]++; });
-  const vuelve = Object.keys(mes).sort().slice(-4).map((k) => { const m = Number(k.slice(5)) - 1, medio = k === corte.slice(0, 7) && Number(corte.slice(8)) < 28; return { t: medio ? '1 al ' + Number(corte.slice(8)) + ' ' + MES[m] : MESL[m], l: MESL[m].toLowerCase(), a: mes[k][0], b: mes[k][1] }; });
-  // quién sumó más: los puntos de ahora menos los de la foto de ese lunes
-  const ah = (S.ultima || {}).foto || {}, lunes = Object.keys(S.fotos || {}).sort();
-  const top = (foto, desde) => {
-    const gan = {}; dias.forEach((x) => { if (x.d >= desde) x.gana.forEach((n) => { gan[n] = (gan[n] || 0) + 1; }); });
-    return Object.entries(ah).map(([n, [, p]]) => [n, p - ((foto[n] || [0, 0])[1])]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, p]) => ({ n, p, w: gan[n] || 0 }));
-  };
-  const l30 = lunes.filter((x) => x <= menos(hoy, 27)).pop();
-  const tops = { 7: top(S.fotos[lun] || ah, lun), 30: l30 ? top(S.fotos[l30], l30) : [], t: top({}, ini) };
-  return { dias, per, sv, vuelve, tops, l30, ini, sem: S.semanas.map((w) => ({ l: w.lunes, g: w.raperos, n: w.debut.length, e: w.eventos })) };
-}
-
-const est = (x) => (x >= 0.6 ? ['#29b298', 'Suena bien'] : x >= 0.3 ? ['#ffd84d', 'Bajó'] : ['#e41373', 'En silencio']);
-const HE = ['#1d1d24', '#123f38', '#17695b', '#1f8f7b', '#29b298', '#8be6d3'], he = (g) => HE[g ? Math.min(5, 1 + Math.floor(g / 20)) : 0];
-
-/** La ventana de «Ver los números» y la de un servidor */
-function Ventana({ t, sv, cerrar, children }) {
-  const r = useRef(null);
-  useEffect(() => { const d = r.current, a = document.activeElement; if (d && !d.open) d.showModal(); return () => { if (a && a.focus) a.focus({ preventScroll: true }); }; }, []);
-  return (
-    <dialog ref={r} className="dh-dlg" aria-label={t} onClose={cerrar} onClick={(e) => { if (e.target === r.current) r.current.close(); }}>
-      <div className="dc"><h2 className="gr">{sv ? <Lo sv={sv} z={48} /> : null}{t}</h2><button type="button" onClick={() => r.current.close()}>Cerrar</button></div><div className="dd">{children}</div></dialog>
-  );
-}
-const Tabla = ({ c, f }) => <table><thead><tr>{c.map((x) => <th key={x} scope="col">{x}</th>)}</tr></thead><tbody>{f.map((r, i) => <tr key={i}>{r.map((x, j) => <td key={j}>{x}</td>)}</tr>)}</tbody></table>; // eslint-disable-line react/no-array-index-key
-
+const D2 = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'], DL = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], T4 = 4;
 // a qué parte de ahora va cada área del Dashboard de antes, para lo que «pide atención»
 const AREA = { pendientes: 'reportes', servidores: 'ajustes/servidores', web: 'ajustes', salud: 'sistema', numeros: 'numeros', historial: 'ajustes', roles: 'ajustes' };
+const ET = { '🔴': ['Urgente', 'u'], '⏸': ['En pausa', 'p'], '📋': ['Revisar', 'r'] };
+const may = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
+const verbo = (n, a, b) => (n === 1 ? a : b);
 
-/** 👋 Lo que hay que saber: lo que está en pausa, lo que falla y lo que está en vivo. Sin nada, no se dibuja */
-function Sepas({ D }) {
-  const [logs, setLogs] = useState(null), puede = D.ve('ajustes'), ctl = useControlLigas(puede);
+/** Los eventos de ahora y los que vienen, con la misma cuenta que la página de Eventos */
+function agenda(liga) {
+  const cal = armarCal(liga), est = hacerEstado(liga);
+  return { vivos: cal.filter((c) => est(c) === 'vivo'), prox: cal.filter((c) => est(c) === 'prox').map((c) => ({ c, t: utc(est.cuando(c)) })).sort((a, b) => a.t - b.t) };
+}
+const cuandoTxt = (liga, t) => { const x = liga.dia(t); return x + (/M$/.test(x) ? ' ET' : ''); };
+const abre = (D, c) => D.ir(c && c.ll ? 'llave/' + encodeURIComponent(c.ll) : 'eventos');
+
+/** «Cómo va el día»: hoy, ayer y desde la última vez que entraste */
+function Resumen({ D, S, ag, logs, prev }) {
+  const [on, setOn] = useState('hoy'), [ocup, setOcup] = useState(false), { d, liga, n } = D, hoy = diaET(), ayer = iso(ms(hoy) - 864e5);
+  const dias = S ? [].concat(...S.semanas.map((w) => w.dias)) : [], de = (k) => dias.find((x) => x[0] === k), prim = {};
+  dias.forEach((x) => x[3].forEach((q) => { if (!prim[q]) prim[q] = x[0]; }));
+  const nuevosDe = (x) => (x ? x[3].filter((q) => prim[q] === x[0]).length : 0), H = de(hoy), A = de(ayer), S7 = de(iso(ms(ayer) - 7 * 864e5));
+  const uso = (d.dias || []).length ? d.dias[d.dias.length - 1] : null, solas = ((d.decidir || {}).solas || []).length, num = D.hay.numeros;
+  const deHoy = ag.prox.filter((x) => diaET(x.t) === hoy), manana = ag.prox.filter((x) => diaET(x.t) === iso(ms(hoy) + 864e5)), v = ag.vivos[0], p = ag.prox[0];
+  const C = S ? cuentas(S, hoy) : null, baja = C ? C.sv.filter((s) => s.m >= 8 && s.e / s.m < 0.3).sort((a, b) => b.m - b.e - (a.m - a.e))[0] : null, nv = C ? C.per[7][0].n : 0;
+  const an = (c) => liga.anotados({ link: c.link }).length, bat = (x) => (x && x[6] != null ? x[6] : null);
+  const lasDe = (x, fin) => [bat(x) != null ? [bat(x), verbo(bat(x), 'batalla', 'batallas'), 'numeros/di'] : null, x ? [x[1], verbo(x[1], 'evento', 'eventos'), 'numeros/di'] : [0, 'eventos', 'numeros/di']].concat(fin).filter(Boolean).slice(0, 4);
+  const vs = desdeVisita(d, prev, logs), cu = (re) => (vs || []).filter((x) => re.test(x[1])).length, ll = prev ? liga.llavesPorFecha().filter((x) => x.t && +new Date(x.t) > prev).length : 0;
+  const R = {
+    hoy: ['Hoy', v ? (ag.vivos.length > 1 ? 'Hay ' + ag.vivos.length + ' eventos en vivo' : 'Se está rapeando ahora') : H ? 'Hoy ya se compitió' : deHoy.length ? 'Hoy hay ' + pl(deHoy.length, 'evento', 'eventos') : 'Hoy no hay eventos anunciados',
+      [v ? tituloDe(liga, v) + ' está en vivo en ' + nomSv(liga, v.sv) + '.' : '', H ? verbo(H[3].length, 'Compitió ', 'Compitieron ') + pl(H[3].length, 'rapero', 'raperos') + ' en ' + pl(H[1], 'evento', 'eventos') + '.' : '',
+        p ? 'Lo próximo es ' + tituloDe(liga, p.c) + ', ' + cuandoTxt(liga, p.t).replace(/^[HM]/, (c) => c.toLowerCase()) + '.' : '', n.total ? verbo(n.total, 'Te espera ', 'Te esperan ') + pl(n.total, 'cosa', 'cosas') + ' por contestar.' : 'No te espera nadie.'],
+      [dias.some((x) => x[6] != null) ? [bat(H) || 0, verbo(bat(H), 'batalla', 'batallas'), 'numeros/di'] : [H ? H[3].length : 0, verbo(H ? H[3].length : 0, 'compitió', 'compitieron'), 'numeros/di'], uso ? [uso.visitas || 0, 'abrieron la página', 'numeros/pa'] : [H ? H[3].length : 0, 'compitieron', 'numeros/di'], uso ? [uso.bot || 0, 'usaron el bot', 'numeros/ac'] : [H ? H[1] : 0, 'eventos', 'numeros/di'], [solas, 'ULAYA, en 14 días', 'decisiones']],
+      [p && an(p.c) < 8 && p.t - Date.now() < 2 * 864e5 ? ['A ' + tituloDe(liga, p.c) + ' le faltan anotados: ' + (an(p.c) ? 'van ' + an(p.c) : 'todavía no hay'), 'Ver el evento', () => abre(D, p.c)] : null,
+        baja && D.hay.ajustes ? [nomSv(liga, baja.k) + ' bajó de ' + baja.m + ' a ' + pl(baja.e, 'evento', 'eventos') + ' en 30 días', 'Ver el servidor', () => D.va('ajustes/servidores/' + baja.k)] : null,
+        nv && num ? [pl(nv, 'persona nueva compitió', 'personas nuevas compitieron') + ' esta semana', 'Ver quiénes', () => D.va('numeros/vu')] : null]],
+    ayer: ['Ayer', A ? (S7 && A[3].length > S7[3].length ? 'Mejor que el ' + DL[dsem(ayer)] + ' anterior' : S7 && A[3].length < S7[3].length ? 'Más tranquilo que el ' + DL[dsem(ayer)] + ' anterior' : 'Así estuvo el ' + DL[dsem(ayer)]) : 'Ayer no hubo eventos',
+      [A ? verbo(A[3].length, 'Compitió ', 'Compitieron ') + pl(A[3].length, 'rapero', 'raperos') + (S7 ? ' contra ' + mil(S7[3].length) + ' del ' + DL[dsem(ayer)] + ' anterior.' : '.') : 'Ninguna llave con fecha de ayer.', A && (A[5] || []).length ? 'Ganó ' + [...new Set(A[5])].slice(0, 3).map(limpio).join(', ').replace(/, ([^,]*)$/, ' y $1') + '.' : '', A && nuevosDe(A) ? 'De ellos, ' + pl(nuevosDe(A), 'competía', 'competían') + ' por primera vez.' : ''],
+      lasDe(A, [[nuevosDe(A), verbo(nuevosDe(A), 'nuevo', 'nuevos'), 'numeros/vu'], [A ? A[3].length : 0, verbo(A ? A[3].length : 0, 'compitió', 'compitieron'), 'numeros/di']]),
+      [A && nuevosDe(A) && num ? ['Saluda a los que compitieron por primera vez', 'Ver quiénes', () => D.va('numeros/vu')] : null, num ? ['Mira la semana entera, día por día', 'Ver los días', () => D.va('numeros/di')] : null]],
+    des: ['Desde que te fuiste', !prev ? 'Es tu primera vez aquí' : vs && vs.length ? 'Esto pasó sin ti' : 'Todo sigue igual',
+      [!prev ? 'Desde la próxima vez, aquí ves lo que pasó mientras no estabas.' : vs && vs.length ? 'Lo último: ' + may(String(vs[0][1])) + '.' : 'No entró nada nuevo desde tu última visita.', prev && n.total ? verbo(n.total, 'Te espera ', 'Te esperan ') + pl(n.total, 'cosa', 'cosas') + ' en total.' : ''],
+      [[n.total, 'por contestar', 'decisiones'], [ll, verbo(ll, 'llave nueva', 'llaves nuevas'), 'numeros/di'], [cu(/reporte/i), 'reportes nuevos', 'reportes'], [cu(/cambi/i), 'ajustes cambiados', 'ajustes']].filter((x) => D.hay[x[2].split('/')[0]]),
+      vs && vs.length ? vs.slice(0, 2).map((x) => [may(String(x[1])), 'Ver', () => D.va(AREA[x[2]] || 'decisiones')]) : []],
+  };
+  if (n.total) R.hoy[4].unshift([verbo(n.total, 'Contesta lo que espera arriba', 'Contesta ' + mil(n.total) + ' cosas, primero la que más espera'), verbo(n.total, 'Contestarla', 'Contestarlas'), () => D.va('decisiones')]);
+  else if (manana.length) R.hoy[4].push([verbo(manana.length, 'Mañana hay un evento', 'Mañana hay ' + manana.length + ' eventos'), 'Ver eventos', () => D.ir('eventos')]);
+  const hora = S && S.t ? cuandoTxt(liga, new Date(S.t)) : '';
+  return (
+    <section className="sf-ia" id="sfia"><header><h3 className="gr">Cómo va el día</h3><div className="sf-ta" role="group" aria-label="De cuándo">{Object.entries(R).map(([k, r]) => <button key={k} type="button" aria-pressed={on === k} onClick={() => setOn(k)}>{r[0]}</button>)}</div></header>
+      <div className="sf-ib">{Object.entries(R).map(([k, [, t, ps, ns, hs]]) => <div key={k} className={on === k ? undefined : 'x'} inert={on !== k}><div className="sf-it"><h4 className="gr">{t}</h4><p>{ps.filter(Boolean).join(' ')}</p></div>
+        <ul className="sf-inn">{ns.map(([a, x, s]) => { const c = <><strong className="gr">{mil(a)}</strong><i>{x}</i></>; return <li key={x}>{D.hay[s.split('/')[0]] ? <button type="button" onClick={() => D.va(s)}>{c}</button> : <span>{c}</span>}</li>; })}</ul>
+        <div className="sf-ih"><b>Yo haría esto, tú decides</b><ul>{hs.filter(Boolean).slice(0, 2).map(([x, l, f]) => <li key={x}><span>{x}</span><Bt k="n f" onClick={f}>{l}</Bt></li>)}{hs.some(Boolean) ? null : <li><span>Nada más por ahora.</span></li>}</ul></div></div>)}</div>
+      <div className="sf-pf"><p>{S === false ? 'No se pudieron traer los números de los eventos. Lo demás sí está al día.' : 'Se arma solo con los números de la Liga' + (hora ? ', contados ' + hora.replace(/^H/, 'h') : '') + '.'}</p><Bt k="n" disabled={ocup} aria-busy={ocup || undefined} onClick={async () => { setOcup(true); try { await D.otraVez(); } finally { setOcup(false); } }}>{ocup ? 'Contando' : 'Hacerlo otra vez'}</Bt></div></section>
+  );
+}
+
+/** «Para que lo sepas»: lo que falla, lo que está en pausa y lo que hay que revisar; si no hay nada, lo de mañana */
+function Sepas({ D, ag, logs }) {
+  const puede = D.ve('ajustes'), ctl = useControlLigas(puede), man = ag.prox.filter((x) => diaET(x.t) === iso(ms(diaET()) + 864e5)).length, [pag, setPag] = useState(0);
+  let xs = [];
+  if (puede) { try { xs = atencion(D.d, D.liga, null, logs, ctl); } catch (e) { xs = []; } }
+  const van = Math.max(1, Math.ceil(xs.length / 3)), i = pag % van, L = xs.slice(i * 3, i * 3 + 3).map(([ic, t, s, a]) => { const [et, k] = ET[ic] || ['Ojo', 'p']; return [et, k, t, s, a ? ['Ver', () => D.va(AREA[a] || 'hoy')] : null]; });
+  if (xs.length < 3) L.push(['Mañana', 'r', man ? verbo(man, 'Sale 1 evento', 'Salen ' + man + ' eventos') : 'Todavía no hay eventos anunciados', '', ['Ver eventos', () => D.ir('eventos')]]);
+  return <Caja t="Para que lo sepas" k="w"><ul className="sf-at">{L.map(([et, k, t, s, b]) => <li key={t} className={k} title={s || undefined}><b>{et}</b><span>{t}</span>{b ? <Bt k="f" onClick={b[1]}>{b[0]}</Bt> : null}</li>)}</ul>{van > 1 ? <Bt k="f dh-ot" onClick={() => setPag(i + 1)}>{'Ver otras, ' + (i + 1) + ' de ' + van}</Bt> : null}</Caja>;
+}
+
+/** Lo que está en vivo o, si no hay nada, lo próximo */
+function Ahora({ D, ag }) {
+  const { liga } = D, v = ag.vivos[0], x = v ? { c: v } : ag.prox[0];
+  if (!x) return <section className="sf-vv"><img src={(liga.d.r2 || '') + '/web/ia-callejon.webp'} alt="" /><div><Lo z={64} /><div><p>En vivo ahora</p><h3 className="gr">Nada todavía</h3><p>Cuando un servidor anuncie el próximo, sale aquí.</p></div><Bt k="w" onClick={() => D.ir('eventos')}>Ver el calendario</Bt></div></section>;
+  const n = liga.anotados({ link: x.c.link }).length;
+  return (
+    <section className="sf-vv"><img src={escena(x.c.sv) || (liga.d.r2 || '') + '/web/ia-callejon.webp'} alt="" /><div><Lo sv={x.c.sv} z={64} /><div><p>{v ? 'En vivo ahora' : 'Lo próximo'}</p><h3 className="gr">{tituloDe(liga, x.c)}</h3>
+      <p>{v ? '' : may(cuandoTxt(liga, x.t)) + '. '}{n ? pl(n, 'anotado', 'anotados') + '.' : 'En ' + nomSv(liga, x.c.sv) + '.'}</p></div><Bt k="w" onClick={() => abre(D, x.c)}>{v ? 'Ver la llave' : 'Ver el evento'}</Bt></div></section>
+  );
+}
+
+export default function Hoy({ D }) {
+  const S = useSemanas(), { liga, d } = D, hoy = diaET(), ag = agenda(liga), [logs, setLogs] = useState(null), [prev] = useState(leerVisita), puede = D.ve('ajustes');
   useEffect(() => {
     if (!puede) return undefined;
     let vivo = true;
     pide('dueno-logs').then((l) => { if (vivo) setLogs(l.ok ? l : null); });
     return () => { vivo = false; };
   }, [puede]);
-  let xs = [];
-  if (puede) { try { xs = atencion(D.d, D.liga, null, logs, ctl); } catch (e) { xs = []; } }
-  const ET = { '🔴': ['Urgente', 'u'], '⏸': ['En pausa', 'p'], '📋': ['Revisar', 'r'] };
-  if (!xs.length) return null;
+  // los últimos siete días; las batallas de cada día llegan con `semanas.json`, y mientras no estén se cuenta la gente
+  const dias = S ? [].concat(...S.semanas.map((w) => w.dias)) : [], conB = dias.some((x) => x[6] != null);
+  const L7 = [6, 5, 4, 3, 2, 1, 0].map((i) => { const k = iso(ms(hoy) - i * 864e5), x = dias.find((y) => y[0] === k); return [k, x ? (conB ? x[6] || 0 : x[3].length) : 0]; }), top = L7.slice(0, 6).reduce((a, x) => (x[1] > a[1] ? x : a), L7[0]);
+  const el = (d.ajustes || {}).tiers || {}, tv = ((d.tiers || {}).servidores || []).length ? d.tiers.servidores : Object.values(liga.svs || {}).filter((x) => x.tier).map((x) => ({ sv: x.sv, tier: x.tier }));
+  const porT = [1, 2, 3, T4].map((t) => [t, tv.filter((x) => (el[x.sv] || x.tier || 1) === t)]).filter((x) => x[1].length);
   return (
-    <section className="c dh-sep"><h2 className="gr">Para que lo sepas</h2><ul>{xs.map(([ic, t, s, a]) => {
-      const [et, k] = ET[ic] || ['Ojo', 'p'];
-      return <li key={t} className={k}><b>{et}</b><span>{t}{s ? <small>{s}</small> : null}</span>{a ? <Bt k="f" onClick={() => D.va(AREA[a] || 'hoy')}>Ver</Bt> : null}</li>;
-    })}</ul></section>
+    <><Decidir D={D} area="hoy" despues={<Resumen D={D} S={S} ag={ag} logs={logs} prev={prev} />} />
+      <div className="sf-ab"><Sepas D={D} ag={ag} logs={logs} /><Ahora D={D} ag={ag} /></div>
+      <div className="sf-ab b"><Caja t={conB || !S ? 'Batallas de la semana' : 'La gente de la semana'}><p>{S === false ? 'No se pudieron traer los números.' : (L7[6][1] ? 'Van ' + mil(L7[6][1]) + ' hoy.' : 'Hoy todavía no hay.') + (top[1] ? ' El ' + DL[dsem(top[0])] + (conB ? ' hubo ' : ' compitieron ') + mil(top[1]) + '.' : '')}</p><Colum L={L7.map(([k, n], i) => [i === 6 ? 'Hoy' : D2[dsem(k)], n])} ul /></Caja>
+        <Caja t="Lo que viene">{ag.prox.length ? <ul className="sf-fs">{ag.prox.slice(0, 3).map(({ c, t }) => { const n = liga.anotados({ link: c.link }).length; return <li key={(c.link || '') + c.n + t}><Lo sv={c.sv} z={40} /><div><b>{tituloDe(liga, c)}</b><span>{may(cuandoTxt(liga, t))}{n ? '. ' + verbo(n, 'Va 1 anotado', 'Van ' + n + ' anotados') : ''}</span></div></li>; })}</ul> : <p>Todavía no hay eventos anunciados.</p>}<Bt k="f" onClick={() => D.ir('eventos')}>Ver el calendario</Bt></Caja>
+        <Caja t="Los servidores"><ul className="sf-tr">{porT.map(([t, xs]) => <li key={t}><b className="gr">{t === T4 ? 'Sólo reconocidos' : 'Tier ' + t}</b><span className={cls('dh-svs')}>{xs.map((x) => <span key={x.sv} title={siglaDe(x.sv)}><Lo sv={x.sv} z={40} /></span>)}</span></li>)}</ul>{D.hay.ajustes ? <Bt k="f" onClick={() => D.va('ajustes/servidores')}>Abrir los ajustes</Bt> : null}</Caja></div></>
   );
-}
-
-function Toca({ D, C, abreSv }) {
-  const n = D.n, T = { Identidad: 'Cuentas', Nombre: 'Nombres', Evento: 'Eventos', Ligas: 'Ligas', Batalla: 'Batallas', Reporte: 'Reportes' }, q = {};
-  const dec = D.d.decidir || {}, suma1 = (k, x) => { if (x) q[k] = (q[k] || 0) + x; };
-  if (n.quien) (dec.preguntas || []).forEach((p) => { if (!((dec.respuestas || {})[p.id])) { const t = String(p.tipo || p.t || '').replace(/^\S*\p{Extended_Pictographic}\S*\s*/u, ''); suma1(T[t] || t || 'Nombres', 1); } });
-  suma1('Reportes', n.reportes); suma1('Imágenes', n.imagenes); suma1('Videos', n.videos); suma1('Pedidos', n.pedidos); suma1('Se frenaron', n.frenados); suma1('Sin grabar', n.singrabar);
-  const L = Object.entries(q).sort((a, b) => b[1] - a[1]), M = L.length ? L[0][1] : 1;
-  const nuevos = C ? C.per[7][0].n : 0, baja = C ? C.sv.filter((s) => s.m >= 8 && s.e / s.m < 0.3).sort((a, b) => b.m - b.e - (a.m - a.e))[0] : null;
-  return (
-    <section className="c g2 toca"><h2 className="gr">{n.total ? 'Te toca a ti' : 'Estás al día'}</h2>
-      <div className="gd"><strong className="gr">{mil(n.total)}</strong><p>{n.total === 1 ? 'cosa sin' : 'cosas sin'}<br />contestar</p></div>
-      {L.length ? <ul className="tip">{L.slice(0, 7).map(([t, v]) => <li key={t}>{t}<i style={{ width: Math.max(3, (v / M) * 100) + '%' }} /><b>{v}</b></li>)}</ul> : <p className="dh-ya">Si llega algo, te aparece aquí y suena en tu campana.</p>}
-      <div className="ot">{nuevos && D.hay.numeros ? <button type="button" onClick={() => D.va('numeros/nuevos')}><span className="gr">{nuevos}</span>{nuevos === 1 ? 'Saluda al nuevo de la semana' : 'Saluda a los nuevos de la semana'}</button> : null}
-        {baja && D.hay.ajustes ? <button type="button" onClick={() => abreSv(baja.k)}><Lo sv={baja.k} z={38} /><span className="dh-tx">Escríbele a {siglaDe(baja.k)}: bajó de {baja.m} a {pl(baja.e, 'evento', 'eventos')}</span></button> : null}</div>
-      <button type="button" className="bn" onClick={() => D.va(n.total ? 'decisiones' : D.hay.numeros ? 'numeros' : 'decisiones')}>{n.total ? 'Contestar la primera' : D.hay.numeros ? 'Ver los números' : 'Ver lo contestado'} <span aria-hidden="true">→</span></button></section>
-  );
-}
-
-export default function Hoy({ D }) {
-  usarCss('n-dash-hoy-maq', maq); usarCss('n-dash-hoy', css);
-  const S = useSemanas(), hoy = diaET(), { liga } = D;
-  const C = useMemo(() => { try { return S ? cuentas(S, hoy) : null; } catch (e) { return null; } }, [S, hoy]);
-  const [per, setPer] = useState('7'), [win, setWin] = useState(null), [gl, setGl] = useState(null), caja = useRef(null), glr = useRef(null);
-  // el globo con el detalle: sigue al mouse, y con el dedo se queda sobre lo que tocaste
-  const globo = (e, dedo) => {
-    const b = e.target && e.target.closest && e.target.closest('[data-g]');
-    if (!b) { setGl(null); return; }
-    const r = b.getBoundingClientRect();
-    setGl({ t: b.dataset.g.split('|'), x: dedo ? r.left + r.width / 2 : e.clientX, y: dedo ? r.top : e.clientY });
-  };
-  useEffect(() => {
-    const g = glr.current; if (!g || !gl) return;
-    const r = g.getBoundingClientRect(), y = gl.y - r.height - 14;
-    g.style.transform = 'translate(' + Math.round(Math.max(8, Math.min(innerWidth - r.width - 8, gl.x - r.width / 2))) + 'px,' + Math.round(y < 8 ? gl.y + 22 : y) + 'px)';
-  }, [gl]);
-  useEffect(() => { const f = () => setGl(null); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
-  const abreSv = (k) => { setGl(null); setWin({ sv: k }); };
-  const cuatro = useMemo(() => liga.llavesPorFecha().filter((ll) => liga.campeon(ll)).slice(0, 4), [liga]);
-  if (S === null) return <Cargando t="Contando a la gente" />;
-  if (!C) return <div className="dhc"><Toca D={D} C={null} abreSv={abreSv} /><section className="c g1"><h2 className="gr">No se pudieron traer los números</h2><p className="su">Puede ser tu conexión. Vuelve a entrar en un momento.</p></section><Sepas D={D} /></div>;
-  const [a, b] = C.per[per], fl = (x, y) => (b ? (x === y ? 'Igual' : (x > y ? '▲ ' : '▼ ') + mil(Math.abs(x - y)) + (x > y ? ' más' : ' menos')) : '');
-  const M = Math.max(Math.ceil((Math.max(...C.sem.map((x) => x.g)) * 1.05) / 20) * 20, META.n + 40), ejes = [0, 1, 2, 3].map((i) => i * 100).filter((v) => v <= M), conMeta = hoy <= META.hasta;
-  const pico = C.sem.reduce((m, x, i) => (x.g > C.sem[m].g ? i : m), 0), nS = C.sem.length;
-  const socios = new Set(((D.d.tiers || {}).servidores || []).map((x) => x.sv)), deLiga = (s) => !socios.size || socios.has(s.k) || s.e > 0;
-  const CH = C.sv.filter((s) => s.m >= 5 && deLiga(s)).slice(0, 14), RE = C.sv.filter((s) => s.m < 5 && s.e > 0), callados = CH.filter((s) => est(s.e / s.m)[1] === 'En silencio').length;
-  // el mapa: una fila por día de la semana y una columna por semana (las últimas 14)
-  const L14 = C.sem.slice(-14).map((x) => x.l), porDia = {}; C.dias.forEach((x) => { porDia[x.d] = x; });
-  const prom = DL.map((_, i) => { const xs = C.dias.filter((x) => dsem(x.d) === i); return { m: xs.length ? Math.round(suma(xs, (x) => x.g.length) / xs.length) : 0, x: Math.max(0, ...xs.map((x) => x.g.length)), e: suma(xs, (x) => x.e) }; });
-  const lleno = prom.reduce((m, x, i) => (x.m > prom[m].m ? i : m), 0), cols = { gridTemplateColumns: 'var(--c0) repeat(' + L14.length + ',1fr)' };
-  const V = C.vuelve, ult = V[V.length - 1], diez = (x) => Math.round((x.b / x.a) * 10), antes = [...V].reverse().find((x) => x !== ult && diez(x) !== diez(ult));
-  const pT = per === '7' && !C.tops[7].length ? '30' : per, TP = C.tops[pT], tm = TP.length ? TP[0].p : 1, clave = (n) => { const f = liga.quien(n); return f && f.k ? f.k : ''; }, ve = liga.sigue && limpio(liga.sigue.nombre || '') ? liga.sigue : null;
-  const sW = win && win.sv ? C.sv.find((x) => x.k === win.sv) : null, mW = sW ? Math.max(1, ...sW.w) : 1;
-  return (
-    <div className="dhc" ref={caja} onPointerMove={(e) => { if (e.pointerType === 'mouse') globo(e); }} onPointerLeave={() => setGl(null)} onClick={(e) => { if (window.matchMedia('(hover:none)').matches) globo(e, true); }} onFocus={(e) => { if (e.target.matches(':focus-visible')) globo(e, true); }}>
-      <section className="c g1"><div className="ce"><h2 className="gr">Cuánta gente compite</h2><div className="sel" role="group" aria-label="Periodo">{[['7', 'Esta semana'], ['30', '30 días'], ['t', 'Temporada']].map(([k, t]) => <button key={k} type="button" aria-pressed={per === k} onClick={() => setPer(k)}>{t}</button>)}</div></div>
-        <div className="hd"><div><strong className="gr nu">{mil(a.g)}</strong><p>{(a.g === 1 ? 'rapero compitió ' : 'raperos compitieron ') + (per === 't' ? 'en la T1' : per === '7' ? 'esta semana' : 'en 30 días')}<span>{b ? (a.g === b.g ? 'Igual que antes' : mil(Math.abs(a.g - b.g)) + (a.g > b.g ? ' más ' : ' menos ') + (per === '7' ? 'que la pasada en los mismos días' : 'que el mes anterior')) : 'Desde el ' + dm(C.ini)}</span></p></div>
-          <dl className="tri">{[[a.n, 'Nuevos', b && b.n], [a.e, 'Eventos', b && b.e], [a.p, 'Países', b && b.p]].map(([x, t, y]) => <div key={t}><dd className="gr">{mil(x)}</dd><dt>{t}</dt><small>{b ? fl(x, y) : ''}</small></div>)}</dl></div>
-        <div className="gra"><div className="ej">{ejes.map((v) => <span key={v} style={{ '--y': (v / M) * 100 }}><b>{v}</b></span>)}</div>{conMeta ? <div className="meta" style={{ '--mt': META.n / M }}><b>{META.t}: {META.n}</b></div> : null}
-          <div className={cls('co sube', nS > 14 && 'ap')} style={{ gridTemplateColumns: 'repeat(' + nS + ',1fr)' }}>{C.sem.map((s, i) => { const v = s.g - s.n; return (
-            <button key={s.l} type="button" data-g={'Semana del ' + dm(s.l) + '|' + pl(s.g, 'rapero', 'raperos') + '|' + v + ' que ya competían|' + (i ? pl(s.n, 'nuevo', 'nuevos') : 'Era la primera: todos cuentan como nuevos') + '|' + pl(s.e, 'evento', 'eventos')} aria-label={'Semana del ' + dm(s.l) + ': ' + pl(s.g, 'rapero', 'raperos') + ', ' + pl(s.n, 'nuevo', 'nuevos') + ', ' + pl(s.e, 'evento', 'eventos')}>
-              {i === nS - 1 || i === pico ? <span className="va">{s.g}</span> : null}{s.n ? <i className="dh-n" style={{ '--i': i, height: 'calc(' + (s.n / M) * 100 + '% - 2px)' }} /> : null}<i style={{ '--i': i, height: (v / M) * 100 + '%', borderRadius: s.n ? undefined : '4px 4px 0 0' }} /><em>{i === nS - 1 ? 'Hoy' : dm(s.l).replace(/^0/, '')}</em></button>
-          ); })}</div></div>
-        <div className="ce"><div className="ley"><span><i style={{ background: 'var(--v)' }} />Ya competían</span><span><i style={{ background: '#cfcfd8' }} />Nuevos</span></div><button type="button" className="nm" style={{ marginTop: 8 }} onClick={() => setWin({ t: 'sem' })}>Ver los números</button></div></section>
-      <Toca D={D} C={C} abreSv={abreSv} />
-      <section className="c g3 con"><img src={(liga.d.r2 || '') + '/web/ia-estudio.webp'} alt="" /><div className="ce"><div><h2 className="gr">{callados ? callados + ' de ' + CH.length + ' servidores están en silencio' : 'Los ' + CH.length + ' servidores suenan'}</h2><p className="su">Eventos de los últimos 30 días. La barra llena es el mejor mes de cada uno.</p></div><button type="button" className="nm" onClick={() => setWin({ t: 'con' })}>Ver los números</button></div>
-        <div className="can" style={{ '--sv': CH.length }}>{CH.map((s, j) => { const p = s.m ? s.e / s.m : 0, on = s.e ? Math.max(1, Math.round(p * 10)) : 0, [c, t] = est(p); return (
-          <button key={s.k} type="button" style={{ '--k': c, '--j': j }} onClick={() => abreSv(s.k)} data-g={nomSv(liga, s.k) + '|' + pl(s.e, 'evento', 'eventos') + ' en 30 días|Su mejor mes: ' + s.m + '|' + t} aria-label={nomSv(liga, s.k) + ': ' + s.e + ' eventos en 30 días, su mejor mes fue ' + s.m + '. ' + t}>
-            <span className="vu">{Array.from({ length: 10 }, (_, i) => <i key={i} className={10 - i <= on ? 'on' : undefined} style={{ '--i': 9 - i, '--o': 9 - i }} />)}</span><Lo sv={s.k} z={42} /><b>{siglaDe(s.k)}</b><span className="q gr">{s.e}</span><small>de {s.m}</small></button>
-        ); })}</div>
-        <div className="pie"><div className="ley"><span><i style={{ background: 'var(--v)' }} />Suena bien</span><span><i style={{ background: 'var(--a)' }} />Bajó</span><span><i style={{ background: 'var(--m)' }} />En silencio</span></div>{RE.length ? <p className="rec">Recién empiezan: {RE.slice(0, 8).map((s) => <button type="button" key={s.k} onClick={() => abreSv(s.k)} aria-label={nomSv(liga, s.k)} data-g={nomSv(liga, s.k) + '|' + pl(s.e, 'evento', 'eventos') + ' en 30 días'}><Lo sv={s.k} z={32} /></button>)}</p> : null}</div></section>
-      <section className="c g4"><div className="ce"><div><h2 className="gr">El {DL[lleno]} es el día más lleno</h2><p className="su">{pl(prom[lleno].m, 'rapero', 'raperos')} en promedio. Cada cuadro es un día.</p></div><button type="button" className="nm" onClick={() => setWin({ t: 'dia' })}>Ver los números</button></div>
-        <div className="cal" style={cols}>{DI.map((t, r) => [<span key={t}>{t}</span>].concat(L14.map((l) => { const d = iso(ms(l) + r * DIA), x = porDia[d]; return d > hoy || d < C.ini ? <button key={d} type="button" disabled style={{ '--h': 'transparent' }} aria-hidden="true" /> : <button key={d} type="button" style={{ '--h': he(x ? x.g.length : 0) }} data-g={DL[r][0].toUpperCase() + DL[r].slice(1) + ' ' + dm(d) + '|' + (x ? pl(x.g.length, 'rapero', 'raperos') + '|' + pl(x.e, 'evento', 'eventos') : 'Sin eventos')} aria-label={DL[r] + ' ' + dm(d) + ': ' + pl(x ? x.g.length : 0, 'rapero', 'raperos') + ', ' + pl(x ? x.e : 0, 'evento', 'eventos')} />; })))}
-          {L14.map((l, i) => (i === 0 || l.slice(5, 7) !== L14[i - 1].slice(5, 7) ? <span key={'m' + l} className="me1" style={{ gridColumn: i + 2 }}>{MES[Number(l.slice(5, 7)) - 1]}</span> : null))}</div>
-        <p className="esc"><span>0 raperos</span>{HE.map((c) => <i key={c} style={{ background: c }} />)}<span>100 o más</span></p></section>
-      {ult ? <section className="c g5"><h2 className="gr">De cada 10 nuevos, {diez(ult) || 'ninguno'} {diez(ult) > 1 ? 'vuelven' : 'vuelve'}</h2><p className="su">Volvieron a competir en menos de 14 días.{antes ? ' En ' + antes.l + ' eran ' + diez(antes) + '.' : ''}</p>
-        <ul className="vv">{V.map((x) => { const p = Math.round((x.b / x.a) * 100), k = Math.round(p / 10); return <li key={x.t}><b>{x.t}<small>{x.b} de {x.a}</small></b><span className="pe" role="img" aria-label={k + ' de cada 10'}>{Array.from({ length: 10 }, (_, i) => <svg key={i} viewBox="0 0 24 30" className={i < k ? 'on' : undefined}><path d="M12 1.5a5 5 0 0 1 5 5v1.2h3.2v1.8H17a5 5 0 0 1-10 0V6.5a5 5 0 0 1 5-5zM2 30c0-8.500 3-14 10-14s10 5.500 10 14z" /></svg>)}</span><strong className="gr">{p} %</strong></li>; })}</ul></section> : null}
-      <section className="c g4"><div className="ce"><div><h2 className="gr">Los que más suman</h2><p className="su">{pT === '7' ? 'Puntos de esta semana' : pT === '30' ? 'Puntos desde el ' + dm(C.l30 || hoy) : 'Puntos de toda la T1'}</p></div></div>
-        {TP.length ? <div className="top">{TP.map((x) => { const k = clave(x.n), n = limpio(x.n); return <button key={x.n} type="button" disabled={!k} onClick={() => D.ir('r/' + encodeURIComponent(k))} data-g={n + '|' + mil(x.p) + ' puntos|' + (x.w ? pl(x.w, 'evento ganado', 'eventos ganados') : 'Sin eventos ganados')} aria-label={n + ': ' + mil(x.p) + ' puntos'}><span className="dh-fo"><Ini k={k || undefined} n={n} z={0} /></span><span className="no">{n}</span><span className="ba" style={{ '--h': x.p / tm }}><strong className="gr">{x.p >= 1000 ? mil(x.p / 1000) + ' mil' : mil(x.p)}</strong></span></button>; })}</div> : <p className="su">Todavía nadie sumó puntos en estos días.</p>}</section>
-      <section className="c g5"><h2 className="gr">Los últimos campeones</h2><ul className="ul">{cuatro.map((ll) => <li key={ll.n}><Lo sv={ll.sv} z={44} /><button type="button" onClick={() => D.ir('llave/' + encodeURIComponent(ll.n))}><b>{liga.campeon(ll)}</b><span>{liga.nombreLlave(ll) || 'Evento de ' + siglaDe(ll.sv)}</span></button><time>{ll.fecha}<br />{pl(ll.participantes, 'rapero', 'raperos')}</time></li>)}</ul>
-        {ve ? <button type="button" className="vie" onClick={() => D.ir('eventos')}><span><span className="gr">{limpio(ve.nombre)}</span><span className="dh-p">En {siglaDe(ve.sv)}, {liga.dia(utc(ve.cuando))}{/M$/.test(liga.dia(utc(ve.cuando))) ? ' ET' : ''}</span></span><Lo sv={ve.sv} z={44} /></button> : null}</section>
-      <Sepas D={D} />
-      <p className="nota">Números reales de la T1, contados el {dm(String(S.t).slice(0, 10))}. Septiembre sale alto porque ahí cuentan los de siempre, y por eso la primera barra sale toda gris.</p>
-      {gl ? <div className="gl" ref={glr} aria-hidden="true">{gl.t.map((x, i) => (i ? <span key={x}>{x}</span> : <b key={x}>{x}</b>))}</div> : null}
-      {win && win.t === 'sem' ? <Ventana t="Semana por semana" cerrar={() => setWin(null)}><Tabla c={['Semana del', 'Raperos', 'Nuevos', 'Eventos']} f={[...C.sem].reverse().map((x) => [dm(x.l), x.g, x.n, x.e])} /></Ventana> : null}
-      {win && win.t === 'con' ? <Ventana t="Los servidores" cerrar={() => setWin(null)}><Tabla c={['Servidor', '30 días', 'Mejor mes', 'Raperos', 'Último']} f={C.sv.map((s) => [siglaDe(s.k), s.e, s.m, s.g || '', dm(s.u)])} /></Ventana> : null}
-      {win && win.t === 'dia' ? <Ventana t="Día por día" cerrar={() => setWin(null)}><Tabla c={['Día', 'Raperos, promedio', 'Su mejor día', 'Eventos en la T1']} f={DL.map((t, i) => [t[0].toUpperCase() + t.slice(1), prom[i].m, prom[i].x, prom[i].e])} /></Ventana> : null}
-      {sW ? <Ventana key={sW.k} t={nomSv(liga, sW.k)} sv={sW.k} cerrar={() => setWin(null)}><dl className="da"><div><dd className="gr">{sW.e}</dd><dt>eventos en 30 días</dt></div><div><dd className="gr">{sW.m}</dd><dt>en su mejor mes</dt></div><div><dd className="gr">{sW.g || '0'}</dd><dt>raperos en 30 días</dt></div><div><dd className="gr">{dm(sW.u)}</dd><dt>último evento</dt></div></dl>
-        <div className="mi" role="img" style={{ gridTemplateColumns: 'repeat(' + sW.w.length + ',1fr)' }} aria-label={'Eventos por semana: ' + sW.w.join(', ')}>{sW.w.map((x, i) => <i key={C.sem[i].l} style={{ '--h': (x / mW) * 0.84 }}>{x === mW && sW.w.indexOf(mW) === i ? <b>{x}</b> : null}</i>)}</div><p className="mx"><span>{dm(C.sem[0].l)}</span><span>Eventos por semana</span><span>Hoy</span></p>
-        <div className={cls('db', !D.hay.ajustes && 'uno')}><Escribir s={sW} liga={liga} />{D.hay.ajustes ? <button type="button" onClick={() => { setWin(null); D.va('ajustes/servidores/' + sW.k); }}>Ver sus ajustes</button> : null}</div></Ventana> : null}
-    </div>
-  );
-}
-
-/** Un mensaje listo para copiar, con sus números: escribirles lo haces tú */
-function Escribir({ s, liga }) {
-  const [ya, setYa] = useState('');
-  const n = nomSv(liga, s.k), t = '¡Hola, equipo de ' + n + '! En los últimos 30 días hicieron ' + pl(s.e, 'evento', 'eventos') + (s.m > s.e ? ', y en su mejor mes fueron ' + s.m : ', su mejor mes hasta ahora') + '. ¿Qué tienen en mente para las próximas semanas? Si les sirve que lo anunciemos o les armemos la llave, cuenten con nosotros.';
-  const copia = () => { const p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject(new Error('sin')); p.then(() => setYa('ok'), () => setYa('no')); };
-  return <><button type="button" onClick={copia}>{ya === 'ok' ? 'Copiado, ya puedes pegarlo' : 'Copiar un mensaje para ellos'}</button>{ya ? <p className="dh-msj" role="status">{t}</p> : null}</>;
 }

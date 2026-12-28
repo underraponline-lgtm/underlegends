@@ -1,5 +1,4 @@
-/* Lo nuestro de «Hoy», encima de lo generado del artifact (dash_hoy_maq.css) */
-#sfm .sf-pc.hoy{display:block;min-height:0}
+/* Lo nuestro de La consola, encima de lo generado del artifact (dash_consola_maq.css) */
 #sfm .dhc{padding-block:0 20px;color:var(--b);font-size:16px;line-height:1.4}
 #sfm .dhc .cal{--c0:42px}
 #sfm .dhc .gra .meta{bottom:calc(28px + (100% - 28px)*var(--mt))}
@@ -18,16 +17,7 @@
 #sfm .dhc .gl span{display:block}
 #sfm .dhc .db.uno{grid-template-columns:1fr}
 #sfm .dhc .db .dh-msj{grid-column:1/-1;color:#d6d6de}
-#sfm .dhc .dh-sep{grid-column:1/-1}
-#sfm .dhc .dh-sep ul{margin-top:12px}
-#sfm .dhc .dh-sep li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:62px;padding:8px 0;border-top:1px solid var(--li)}
-#sfm .dhc .dh-sep li:first-child{border:0}
-#sfm .dhc .dh-sep li>b{font-weight:900;color:var(--a)}
-#sfm .dhc .dh-sep li.u>b{color:#ff7fb6}
-#sfm .dhc .dh-sep li.r>b{color:#8be6d3}
-#sfm .dhc .dh-sep li>span{font-weight:700}
-#sfm .dhc .dh-sep small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:500;color:var(--g)}
-@media(max-width:640px){#sfm .dhc .cal{--c0:34px}#sfm .dhc .dh-sep li{grid-template-columns:minmax(0,1fr) auto}#sfm .dhc .dh-sep li>b{grid-column:1/-1;margin-bottom:-10px}}
+@media(max-width:640px){#sfm .dhc .cal{--c0:34px}}
 /* los nuevos de cada semana: en el artifact es `.nv`, que aquí es el marco de toda la página */
 #sfm .dhc .co i.dh-n{background:#cfcfd8;border-radius:4px 4px 0 0}
 /* más de 14 semanas: una fecha sí y una no, contando desde hoy */

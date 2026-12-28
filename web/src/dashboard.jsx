@@ -5261,13 +5261,13 @@ const VISITA = 'lg:db-visita';
 // ⚠️ UNA VEZ POR CARGA DE LA PÁGINA, no por montaje: la página monta el Dashboard más de una vez al abrirlo (el lazy y el
 // respaldo), y el segundo montaje leía la visita que acababa de anotar el primero («desde tu última visita: recién»)
 let visitaPrevia = null;
-function leerVisita() {
+export function leerVisita() {
   if (visitaPrevia === null) {
     try { visitaPrevia = Number(localStorage.getItem(VISITA)) || 0; localStorage.setItem(VISITA, String(Date.now())); } catch (e) { visitaPrevia = 0; }
   }
   return visitaPrevia;
 }
-function desdeVisita(d, prev, logs) {
+export function desdeVisita(d, prev, logs) {
   if (!prev) return null;
   const xs = [];
   for (const h of d.ajustes_hist || []) if (msDe(h.t) > prev) xs.push([msDe(h.t), (NOMBRE_AJ[h.cual] || h.cual) + ' cambió' + (h.por && h.por !== 'Dlx' ? ' (lo cambió ' + h.por + ')' : ''), 'historial']);
@@ -5441,10 +5441,10 @@ function DetalleVideo({ it, alCambiar }) {
 export const CAUSAS = [['nombre_bot', 'El bot leyó mal un nombre', 'nombres mal leídos', 'nombre mal leído'],
   ['llave_bot', 'El bot leyó mal la llave', 'llaves mal leídas', 'llave mal leída'],
   ['organizador', 'Se equivocó el organizador', 'del organizador', 'del organizador'], ['no_corresponde', 'Estaba bien', 'estaban bien', 'estaba bien'],
-  ['prueba', 'Era una prueba', 'pruebas', 'prueba']];
+  ['ya_arreglado', 'Ya está arreglado', 'ya arreglados', 'ya arreglado'], ['prueba', 'Era una prueba', 'pruebas', 'prueba']];
 // «qué falla más», en una línea: los últimos 30 días, de más a menos (sin quién: sólo cuántos)
 function CausasLinea({ cs }) {
-  const xs = (cs || []).filter((c) => c.n30 && c.causa !== 'prueba').sort((a, b) => b.n30 - a.n30);
+  const xs = (cs || []).filter((c) => c.n30 && c.causa !== 'prueba' && c.causa !== 'ya_arreglado').sort((a, b) => b.n30 - a.n30);
   if (!xs.length) return null;
   return (
     <p className="dz-causas"><b>Qué falló en 30 días:</b> {xs.map((c, i) => (
@@ -6679,7 +6679,7 @@ function SemanaCorta({ d, retencion, ir, clase }) {
   const enSemana = (x) => x >= lun.toISOString().slice(0, 10) && x <= dom.toISOString().slice(0, 10);
   const nuevosSolos = (P.una || []).filter((f) => enSemana(f[2])).length;
   const avisados = Object.values(d.vuelve || {}).filter((v) => Date.now() - v[0] < 7 * 864e5).length;
-  const top = (d.reportes_causas || []).filter((c) => c.n7 && c.causa !== 'prueba').sort((a, b) => b.n7 - a.n7)[0];
+  const top = (d.reportes_causas || []).filter((c) => c.n7 && c.causa !== 'prueba' && c.causa !== 'ya_arreglado').sort((a, b) => b.n7 - a.n7)[0];
   // 🔤 con su singular, como CausasLinea (18/11/2026): el arreglo del 12/11 quedó en un lugar de dos, «1 nombres mal leídos»
   const lineas = [
     ult ? ['La vuelta al segundo evento', Math.round((100 * ult.volvieron) / ult.nuevos) + ' % (' + num(ult.volvieron) + ' de ' + num(ult.nuevos) + ', los que debutaron la semana del ' + corto(ult.semana) + ')', 'numeros', 'nu-vuelta'] : null,

@@ -4,7 +4,7 @@
 //
 // ⚠️ La puerta de verdad es el Worker, que contesta 403: aquí `ve()` sólo decide qué se dibuja.
 import { useEffect, useRef, useState } from 'react';
-import { siglaDe } from '../../liga.js';
+import { limpio, siglaDe } from '../../liga.js';
 import { Cara, Escudo, useLiga } from '../piezas.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -106,7 +106,7 @@ export const entrar = () => { if (W.urlLogin) location.href = W.urlLogin(); };
 export { useLiga };
 
 /** Los servidores, como los nombra la gente */
-export const nomSv = (liga, sv) => ((liga.svs || {})[sv] || {}).n || siglaDe(sv);
+export const nomSv = (liga, sv) => limpio(((liga.svs || {})[sv] || {}).nombre || '') || siglaDe(sv);
 
 /** Lo que espera respuesta, contado como lo cuenta el servidor. `ve` = el permiso */
 export function cuentaCola(d, ve) {

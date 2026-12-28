@@ -58,13 +58,13 @@ def _dia(k, x):
     """Un día, para el archivo: los raperos de cada servidor van por su lugar en la lista de ese día (ocupa cinco veces menos)."""
     ns = sorted(x[2])
     en = {n: i for i, n in enumerate(ns)}
-    return [k, x[0], x[1], ns, {s: [q[0], sorted(en[n] for n in q[1])] for s, q in sorted(x[3].items())}, x[4]]
+    return [k, x[0], x[1], ns, {s: [q[0], sorted(en[n] for n in q[1])] for s, q in sorted(x[3].items())}, x[4], x[5]]
 
 
 def semanas(llaves, hasta):
     """Las semanas desde `INICIO` hasta la de `hasta` (una fecha): `[{lunes, completa, eventos, part, batallas,
     raperos, sv: {sigla: [eventos, raperos]}, dias: [[día, eventos, part, [nombres], {sigla: [eventos, [cuáles de
-    esos nombres]]}, [los que ganaron, uno por evento]]], debut, regreso, fuera, volvieron}]`. `fuera` son los que jugaron la semana anterior y ésta no (de una semana que va por la mitad, todavía
+    esos nombres]]}, [los que ganaron, uno por evento], batallas]], debut, regreso, fuera, volvieron}]`. `fuera` son los que jugaron la semana anterior y ésta no (de una semana que va por la mitad, todavía
     no se sabe: va vacío)."""
     por_semana = {}
     for v in (llaves or {}).values():
@@ -81,7 +81,7 @@ def semanas(llaves, hasta):
         dias, sv, gente, part, bat = {}, {}, set(), 0, 0
         for v in sorted(evs, key=lambda x: (x.get('dia') or '', str(x.get('n') or ''))):
             nombres = {f[0] for f in v.get('tabla') or [] if f and f[0]}
-            d = dias.setdefault(v['dia'], [0, 0, set(), {}, []])
+            d = dias.setdefault(v['dia'], [0, 0, set(), {}, [], 0])
             d[0] += 1
             d[1] += len(nombres)
             d[2] |= nombres
@@ -95,7 +95,9 @@ def semanas(llaves, hasta):
             s[1] |= nombres
             gente |= nombres
             part += len(nombres)
-            bat += sum(len(r.get('b') or []) for r in v.get('rondas') or [])
+            b = sum(len(r.get('b') or []) for r in v.get('rondas') or [])
+            bat += b
+            d[5] += b
         completa = lun + dt.timedelta(days=7) <= hasta
         volvieron = gente & vistos
         out.append({
@@ -179,7 +181,7 @@ def _self_check():
     ok(c['regreso'] == ['Ana'] and not c['completa'] and c['fuera'] == [],
        'vuelve quien faltó una semana (Ana); de una semana sin terminar, «se fueron» todavía no se sabe', str(c))
     ok(a['dias'][0][:4] == ['2026-09-22', 1, 2, ['Ana', 'Bea']], 'el día a día, para comparar a igual día', str(a['dias']))
-    ok(a['dias'][0][4] == {'FFA': [1, [0, 1]]} and a['dias'][0][5] == ['Ana'], 'y de cada día, los servidores con su gente y quién ganó', str(a['dias'][0]))
+    ok(a['dias'][0][4] == {'FFA': [1, [0, 1]]} and a['dias'][0][5] == ['Ana'] and a['dias'][0][6] >= 1, 'y de cada día, los servidores con su gente y quién ganó', str(a['dias'][0]))
     pool = [{'raw': 'Ana', 'pos': '1', 'pts': 900}, {'raw': 'Fu', 'pos': '', 'pts': 50}]
     f, u = fotos_al_dia({}, {'lunes': '2026-09-28', 'foto': {'Ana': [2, 400]}}, pool, '2026-10-05')
     ok(f == {'2026-10-05': {'Ana': [2, 400]}} and u == {'lunes': '2026-10-05', 'foto': {'Ana': [1, 900], 'Fu': [0, 50]}},

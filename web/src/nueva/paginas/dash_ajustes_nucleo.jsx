@@ -71,7 +71,7 @@ export const todosSv = (D) => {
   const xs = [...new Set([...((D.d.tiers || {}).servidores || []).map((x) => x.sv), ...svsVivo(D)])], p = (s) => (filaDe(D, s) || {}).puntos || 0;
   return xs.sort((a, b) => (tierDe(D, a) || 9) - (tierDe(D, b) || 9) || p(b) - p(a) || siglaDe(a).localeCompare(siglaDe(b)));
 };
-export const nomDe = (D, sv) => limpio((filaDe(D, sv) || {}).nombre || ((D.liga.svs || {})[sv] || {}).n || '') || siglaDe(sv);
+export const nomDe = (D, sv) => limpio((filaDe(D, sv) || {}).nombre || ((D.liga.svs || {})[sv] || {}).nombre || '') || siglaDe(sv);
 export const prendido = (D, sv) => { const v = D.aj.en_vivo || {}, a = (D.d.chat || {}).admin || {}; return v[sv] !== false && (!!a[sv] || v[sv] === true); };
 export const niveles = (D) => (D.d.chat || {}).niveles || NIVELES_VIVO;
 /** El nombre de una cuenta por su número, si está en la Lista */
