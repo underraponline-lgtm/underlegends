@@ -20,11 +20,15 @@ Object.keys(ARCHIVOS).forEach((ruta) => {
 /** El primer tramo de la dirección de cada página nueva lista (`''` es el Lobby) */
 export const LISTAS = Object.keys(TABLA.paginas).filter((seg) => PAGINAS[TABLA.paginas[seg]]);
 
+// una dirección a medias (`#/global`, `#/pais`): a la página donde se elige
+const A_MEDIAS = { global: 'ranking/global', pais: 'ranking/paises', sv: 'socios', crew: 'crews', r: 'ranking' };
+
 /** Un link viejo, en su dirección de ahora: `['ranking', 'ligas', 'x']` → `['ligas', 'x']`. `null` si no es un alias */
 export function alias(partes) {
   const A = TABLA.alias;
   const dos = partes.slice(0, 2).join('/');
   if (partes.length > 1 && A[dos]) return A[dos].split('/').concat(partes.slice(2));
+  if (A_MEDIAS[partes[0]] && !partes[1]) return A_MEDIAS[partes[0]].split('/');
   if (A[partes[0]]) return A[partes[0]].split('/').concat(partes.slice(1));
   return null;
 }
