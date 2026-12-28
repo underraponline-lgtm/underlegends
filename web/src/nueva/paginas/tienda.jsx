@@ -80,7 +80,7 @@ export default function Tienda({ liga, ruta, ir }) {
   // sin cuenta, todo se ve en la tarjeta del primero de la temporada
   const k = yoK || (!dc && muestra ? muestra.k : '');
   const [S, pedir, reintentar] = useTienda(dc);
-  const A = useArte(S && S.ok ? S.arte_v : '', !!(S && S.anon));
+  const A0 = useArte(S && S.ok ? S.arte_v : '', !!(S && S.anon)), A = A0 && !A0.mal ? A0 : null;
   const pub = usePases();
   const raiz = useRef(null), movil = useMovil();
   useFotosVivas(raiz);
@@ -139,6 +139,7 @@ export default function Tienda({ liga, ruta, ir }) {
   }, [listo, pide]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fondos = Object.fromEntries(PAPEL.map((n) => ['--i-' + n, "url('" + liga.d.r2 + '/web/' + n + ".webp')"]));
+  if (A0 && A0.mal) return <main className="tt" id="tdm" ref={raiz} style={fondos}><div className="an tt-esp"><Vacio titulo="No pude cargar la Tienda" texto="El servidor no contestó, o no hay conexión." boton={{ texto: 'Probar de nuevo', onClick: () => W.location.reload() }} /></div></main>;
   if (!S || (lista && !X)) return <main className="tt" id="tdm" ref={raiz} style={fondos}><div className="an tt-esp" role="status"><p className="gr">Cargando la Tienda…</p></div></main>;
   if (!lista) {
     return (

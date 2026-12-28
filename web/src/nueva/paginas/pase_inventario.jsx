@@ -77,7 +77,7 @@ export function Inventario({ liga, dc, carta0, ranura0, ir }) {
     Promise.resolve(p).then((j) => { if (vivo) setS(j && j.ok && j.cat && (j.abierta || j.ensayo) ? Object.assign({}, j, { yo: Object.assign({}, YO_VACIO, j.yo || {}) }) : null); }).catch(() => {});
     return () => { vivo = false; };
   }, [dcId, vuelta]); // eslint-disable-line react-hooks/exhaustive-deps
-  const A = useArte(S ? S.arte_v : '', !con);
+  const A0 = useArte(S ? S.arte_v : '', !con), A = A0 && !A0.mal ? A0 : null;
   useEffect(() => { let vivo = true; if (S && S.arte_v) pedirArte(S.arte_v).then((a) => { if (vivo && a) setArte(a); }); return () => { vivo = false; }; }, [S && S.arte_v]); // eslint-disable-line react-hooks/exhaustive-deps
   const X = useMemo(() => (S && A ? armarX(liga, con ? dc : null, k, A.p, S.cat.piezas) : null), [S, A, liga, k]); // eslint-disable-line react-hooks/exhaustive-deps
   useFotosVivas(raiz);

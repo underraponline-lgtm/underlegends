@@ -215,7 +215,7 @@ export function useTienda(dc) {
 }
 
 function leerArte() { try { return JSON.parse(sessionStorage.getItem('lg:tienda-arte') || 'null'); } catch (e) { return null; } }
-/** El arte de la Tienda (los moldes de cada pieza y su CSS), una vez por versión: `{ v, css, p }` o `null`. Es el mismo pedido y la misma copia que usa la de hoy */
+/** El arte de la Tienda (los moldes de cada pieza y su CSS), una vez por versión: `{ v, css, p }`, `null` mientras llega o `{ mal }` si no se pudo. Es el mismo pedido y la misma copia que usa la de hoy */
 export function useArte(v, anon) {
   const [A, setA] = useState(() => { const c = leerArte(); return c && c.v === v ? c : null; });
   useEffect(() => {
@@ -223,6 +223,8 @@ export function useArte(v, anon) {
     const c = leerArte();
     if (c && c.v === v && c.p) { usarCss('tienda-arte-' + v, c.css); setA(c); return undefined; }
     let vivo = true, otra = null, veces = 0;
+    // a la tercera se dice que no se pudo (`mal`): sin esto la Tienda se quedaba en «Cargando» para siempre
+    const seguir = () => { if (!vivo) return; if (++veces < 3) otra = setTimeout(pide, 2500 * veces); else setA({ mal: true }); };
     const pide = () => {
       const p = anon || typeof W.conCuenta !== 'function' ? postAnon('/api/avisos/tienda-arte') : W.conCuenta('/api/avisos/tienda-arte', { v: '' });
       Promise.resolve(p).then((j) => {
@@ -232,8 +234,8 @@ export function useArte(v, anon) {
           try { sessionStorage.setItem('lg:tienda-arte', JSON.stringify(a)); } catch (e) { /* igual */ }
           usarCss('tienda-arte-' + a.v, a.css);
           setA(a);
-        } else if (++veces < 3) otra = setTimeout(pide, 4000 * veces);
-      }).catch(() => { if (vivo && ++veces < 3) otra = setTimeout(pide, 4000 * veces); });
+        } else seguir();
+      }).catch(seguir);
     };
     pide();
     return () => { vivo = false; clearTimeout(otra); };
