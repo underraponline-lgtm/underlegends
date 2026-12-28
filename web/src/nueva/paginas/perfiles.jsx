@@ -1,13 +1,13 @@
 // Los perfiles de la página nueva: un rapero (`#/r/<clave>`), un servidor (`#/sv/<SIGLA>`), una crew (`#/crew/<id>`), un
 // país (`#/pais/<cc>`), un famoso del Ranking Global (`#/global/<persona>`) y una competencia grande
-// (`#/competencia/<id>`). Cada uno se dibuja en su archivo. El CSS del rapero es `perfiles.css`; el de la crew y el país,
+// (`#/competencia/<id>`). Cada uno se dibuja en su archivo. El CSS del rapero es `perfiles.css`; el del país, `pais_maq.css`; el de la crew,
 // `perfiles_entidad.css`; el del servidor, el famoso y la competencia, `entidad_maq.css` con `entidad.css`.
 import { Vacio } from '../piezas.jsx';
 import PerfilRapero from './perfiles_rapero.jsx';
 import PerfilServidor from './perfiles_sv.jsx';
 import Global from './perfiles_global.jsx';
 import PerfilCrew from './perfiles_crew.jsx';
-import PerfilPais from './perfiles_pais.jsx';
+import PerfilPais from './pais.jsx';
 
 export default function Perfiles({ liga, ruta, ir }) {
   const que = ruta.pagina;
