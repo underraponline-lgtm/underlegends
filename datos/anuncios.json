@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-28T16:56:09+00:00",
+ "cuando": "2026-12-28T17:26:30+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -23,40 +23,7 @@
    "staff": {},
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
-   "categoria_id": "1497457390637809837",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
-  },
-  {
-   "nombre": "HEINEKEN FREE",
-   "servidor": "FFA",
-   "canal": "✦🏆—eventos",
-   "msg_id": "1586893976097657006",
-   "cuando": "2026-12-27T23:50:06",
-   "canal_id": "1487206325602484295",
-   "guild_id": "1468472442925092958",
-   "organizador": "@nachonc_",
-   "orgs": [
-    {
-     "n": "nachonc_",
-     "id": ""
-    }
-   ],
-   "autor_h": "46b9d2f4c4b6ec95",
-   "cupos_texto": "",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "bronce",
-   "modalidad": "2v2",
-   "horario": "EN 1 HORA",
-   "fecha": "",
-   "premios": "aura",
-   "staff": {},
-   "autor": "nc",
-   "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1497457390637809837"
   },
   {
    "nombre": "Hades",
@@ -97,9 +64,7 @@
    "staff_cuentas": {
     "Kravitz": "1345962362615894027"
    },
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "HEINEKEN FREE",
@@ -128,9 +93,7 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "SHONEN VERSE BATTLES",
@@ -158,9 +121,7 @@
    },
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "Persephone & Hades",
@@ -201,9 +162,7 @@
    "staff_cuentas": {
     "Kravitz": "1345962362615894027"
    },
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "HEINEKEN FREE",
@@ -232,9 +191,7 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "Anything Goes",
@@ -263,9 +220,7 @@
    "staff": {},
    "autor": "xxxxxx.lf",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "Huzz",
@@ -294,9 +249,7 @@
    "staff": {},
    "autor": "𓂀",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "DISCORD TIENE LETRA BORN AGAIN III",
@@ -325,9 +278,7 @@
    "staff": {},
    "autor": "Mark",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "HEINEKEN FREE",
@@ -356,9 +307,7 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "HEINEKEN FREE",
@@ -387,9 +336,7 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "DESGRACIAS EN TOKYO VOL 37 2vs2",
@@ -423,9 +370,7 @@
    },
    "autor": "Lewito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "KOM VOL.14",
@@ -454,9 +399,7 @@
    "staff": {},
    "autor": "Fuentes🎸💤",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "HEINEKEN FREE",
@@ -485,9 +428,7 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "HEINEKEN FREE",
@@ -516,9 +457,7 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "ALIENS CUP",
@@ -559,9 +498,7 @@
    "staff_cuentas": {
     "Ø.Ē.P 🇨🇴🗣️👺": "817432890807156756"
    },
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "DESGRACIAS EN TOKYO VOL 36 PANDILLAS",
@@ -595,9 +532,7 @@
    },
    "autor": "Lewito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "mussito",
@@ -634,9 +569,7 @@
    "staff": {},
    "autor": "mussito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "qcyo rapeen 19",
@@ -665,9 +598,7 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "server muerto, raideenlo",
@@ -696,9 +627,7 @@
    "staff": {},
    "autor": "BETELGEUSE",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "DISCORD TIENE LETRA BORN AGAIN III",
@@ -727,9 +656,7 @@
    "staff": {},
    "autor": "Mark",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "qcyo rapeen 19",
@@ -758,9 +685,7 @@
    "staff": {},
    "autor": "nc",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "DISCORD TIENE LETRA BORN AGAIN",
@@ -789,9 +714,7 @@
    "staff": {},
    "autor": "Mark",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "estoy aburrido vol 1",
@@ -820,9 +743,7 @@
    "staff": {},
    "autor": "Colesito",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "DISCORD TIENE LETRA BORN AGAIN",
@@ -851,9 +772,36 @@
    "staff": {},
    "autor": "Mark",
    "staff_cuentas": {},
-   "categoria_id": "1468478330826260500",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468478330826260500"
+  },
+  {
+   "nombre": "mesi",
+   "servidor": "FFA",
+   "canal": "✦🏆—eventos",
+   "msg_id": "1575750398981972011",
+   "cuando": "2026-11-27T05:49:31",
+   "canal_id": "1487206325602484295",
+   "guild_id": "1468472442925092958",
+   "organizador": "@nc02467 @gocho444.",
+   "orgs": [
+    {
+     "n": "nc02467 @gocho444",
+     "id": ""
+    }
+   ],
+   "autor_h": "46b9d2f4c4b6ec95",
+   "cupos_texto": "8",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "bronce",
+   "modalidad": "1v1",
+   "horario": "YA",
+   "fecha": "",
+   "premios": "PUNTOS DE RANKING",
+   "staff": {},
+   "autor": "nc",
+   "staff_cuentas": {},
+   "categoria_id": "1468478330826260500"
   },
   {
    "nombre": "¡EL RANKING DE FREESTYLE FOR ALL ESTÁ DE REGRESO!",
@@ -877,9 +825,7 @@
    "staff": {},
    "autor": "LIL DRAKO RAP",
    "staff_cuentas": {},
-   "categoria_id": "1468472443843776657",
-   "inscripciones": "abiertas",
-   "inscripciones_cuando": "2026-12-27T23:50:06"
+   "categoria_id": "1468472443843776657"
   },
   {
    "nombre": "FLEIVA FREE",
