@@ -99,7 +99,7 @@ function Sorteo({ liga, S, entro, alCerrar }) {
 }
 function Encuesta({ liga, E, alCerrar }) {
   const { mio, est } = useVotos();
-  const x2 = E.tipo === 'x2', mi = mio[E.id], va = (est[E.id] || {}).va;
+  const x2 = E.tipo === 'x2', mi = mio[E.id], va = (est[E.id] || {}).va, mal = (est[E.id] || {}).error;
   const nombre = (op) => (x2 ? limpio((liga.svs[op] || {}).nombre || siglaDe(op)) : limpio((liga.fila(op) || {}).n || op));
   // en El Elegido hay decenas: van los primeros de la lista, y el tuyo si ya votaste
   const ops = E.op.slice(0, 6), yo = quienMira().dc;
@@ -116,7 +116,7 @@ function Encuesta({ liga, E, alCerrar }) {
             </button>
           );
         })}</div>
-        <p role="status">{mi ? 'Gracias. Es un voto por semana, y el tuyo ya quedó.' : (x2 ? 'El más votado da el doble de puntos desde el lunes.' : 'El más votado entra a Se busca como El Elegido.') + ' Nadie ve a quién votaste. Cierra ' + minus(hastaTx(liga, E.hasta)) + '.'}</p>
+        <p role="status">{mi ? 'Gracias. Es un voto por semana, y el tuyo ya quedó.' : mal ? String(W.errorEnc ? W.errorEnc(est[E.id]) : 'No pude guardar tu voto.').replace(/<[^>]+>/g, '') + ' Puedes probar otra vez.' : (x2 ? 'El más votado da el doble de puntos desde el lunes.' : 'El más votado entra a Se busca como El Elegido.') + ' Nadie ve a quién votaste. Cierra ' + minus(hastaTx(liga, E.hasta)) + '.'}</p>
       </>
     )}</Ventana>
   );

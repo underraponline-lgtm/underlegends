@@ -86,7 +86,7 @@
 }
 
 /* ===== el tag propio ===== */
-.ct-tp{padding:8px 0 0}
+.ct-tp{padding-block:26px 44px}
 /* la tinta del tag: blanca con transparencia, se usa de máscara y se pinta con el color */
 .ct-ti{display:block;width:100%;height:62px;background:var(--k,#fff);-webkit-mask:var(--u) center/contain no-repeat;mask:var(--u) center/contain no-repeat}
 .ct-dl img{display:block;width:100%;max-height:56dvh;object-fit:contain;background:#55555f;margin-bottom:14px}
