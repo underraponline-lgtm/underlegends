@@ -391,6 +391,9 @@
   "Choloma": {
    "servidor": "d777d545be0a:1d4557c5a044:aa8232"
   },
+  "Chompi": {
+   "servidor": "79605ae09ff9:1d4557c5a044:055f77"
+  },
   "Chop": {},
   "Cinexfilo": {
    "competitivo": "2d526e6ab18b:72893c10cc1a",
@@ -2281,7 +2284,7 @@
    "competitivo": "6c0d02fc3cfb:72893c10cc1a",
    "pais": "0f00f84508b3:75e0efad16ef",
    "servidor": "58bf33f5993f:1d4557c5a044:43d041",
-   "temporada": "3d1e6f6cbed6:fa75d2315209"
+   "temporada": "f1e9727f2995:fa75d2315209"
   },
   "Vandu": {
    "competitivo": "e353f7660215:72893c10cc1a",
@@ -2358,7 +2361,7 @@
    "competitivo": "a1caec05ccb2:72893c10cc1a",
    "pais": "2aecbc4a1acd:75e0efad16ef",
    "servidor": "e49e9d14d2d4:1d4557c5a044:35630e",
-   "temporada": "9c00648791fd:fa75d2315209"
+   "temporada": "4541a08e3c76:fa75d2315209"
   },
   "Xhay": {
    "servidor": "49b45c822ffe:1d4557c5a044:2e02e1"
@@ -2554,7 +2557,7 @@
    "competitivo": "6a165a99ebc3:72893c10cc1a",
    "pais": "0f2cac96d800:75e0efad16ef",
    "servidor": "4c0b123ea1dd:1d4557c5a044:c82496",
-   "temporada": "496a99b7fbfa:fa75d2315209"
+   "temporada": "007ace8def38:fa75d2315209"
   },
   "hz": {
    "servidor": "c9694ff0bafc:1d4557c5a044:9e75da",
@@ -2706,5 +2709,5 @@
    "servidor": "7f8885a35a6d:1d4557c5a044:71cf5a"
   }
  },
- "cuando": "2026-12-28T06:19:45+00:00"
+ "cuando": "2026-12-28T06:24:55+00:00"
 }
