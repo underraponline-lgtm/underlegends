@@ -54,3 +54,15 @@
 .su .sv-p>.sv-fo{margin-bottom:18px}
 .su .du-in input{color-scheme:light}
 .su .du-in .sp-fila:has(.sp-sw){grid-template-columns:minmax(0,1fr) 190px}
+
+/* lo que el dibujo de «Tu panel» no trae: nombre en h1, más de dos lados, y nada estirado cuando la fila es alta */
+#som .so-cz h1{font-size:clamp(46px,5.4vw,82px)}
+#som .so-co{align-items:start}
+#som .so-br{align-content:start}
+#som .so-q2.mas{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}#som .so-q2.mas>span{display:none}
+#som .so-ya em button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#som a.so-b{text-decoration:none}
+#som .so-co .du-in .sp-h:first-child{display:none}
+@media(max-width:740px){#som .so-cz h1{font-size:42px}}
+#som .so-ot2{justify-self:start;min-height:44px}
+@media(max-width:740px){#som .so-cz .an>*:first-child{width:68px;height:68px}}

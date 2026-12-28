@@ -7,7 +7,7 @@
 //   #/socios/sumar            Agrega tu servidor de Discord
 //   #/socio  (#/socio?sv=X)   Tu panel (el que mandan los avisos del bot)
 // La página de cada servidor (`#/sv/<SIGLA>`) es de Perfiles: aquí sólo se enlaza.
-import { Suspense, lazy, useEffect, useRef } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './servidores.css?inline';
 import TABLA from '../rutas.json';
@@ -35,10 +35,11 @@ export default function Servidores({ liga, ruta, ir }) {
     const c = barra.current, a = c && c.querySelector('[aria-current=page]');
     if (c && a) c.scrollLeft = Math.max(0, a.offsetLeft - (c.clientWidth - a.offsetWidth) / 2);
   }, [vista]);
+  const [n, setN] = useState(0); // lo que te falta contestar: lo cuenta el panel cuando llega
   const r2 = liga.d.r2 || '';
   const ESC = { tiers: r2 ? r2 + '/' + ESCENAS.tiers : '', fin: r2 ? r2 + '/' + ESCENAS.fin : '' };
   const va = (r) => (e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); ir(r); };
-  const parte = (r, v, t) => <a className="gr" href={'#/' + r} aria-current={vista === v ? 'page' : undefined} onClick={va(r)}>{t}</a>;
+  const parte = (r, v, t) => <a className="gr" href={'#/' + r} aria-current={vista === v ? 'page' : undefined} onClick={va(r)}>{t}{v === 'pa' && n ? <i role="img" aria-label={n + ' por contestar'}>{n}</i> : null}</a>;
   return (
     <main className="so" id="som">
       <nav className="so-vi" aria-label="Las partes de Servidores"><div className="an" ref={barra}>
@@ -53,7 +54,7 @@ export default function Servidores({ liga, ruta, ir }) {
       </div></nav>
       {vista === 'sv' ? <Muro liga={liga} ir={ir} ESC={ESC} /> : (
         <Suspense fallback={<p className="so-pc0" role="status">Cargando</p>}>
-          {vista === 'su' ? <Sumar liga={liga} ir={ir} /> : <Panel liga={liga} ruta={ruta} ir={ir} />}
+          {vista === 'su' ? <Sumar liga={liga} ir={ir} /> : <Panel liga={liga} ruta={ruta} ir={ir} alContar={setN} />}
         </Suspense>
       )}
     </main>

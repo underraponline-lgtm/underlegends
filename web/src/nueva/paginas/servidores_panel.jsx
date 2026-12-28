@@ -65,9 +65,9 @@ function Puerta({ que, hace }) {
   );
 }
 
-export default function Panel({ liga, ruta, ir }) {
+export default function Panel({ liga, ruta, ir, alContar }) {
   usarCss('n-servidores-hoy', cssHoy);
-  usarCss('n-duenos', maqD + cssD);
+  usarCss('n-panel-puerta', maqD + cssD);
   const [j, setJ] = useState(null);
   const [perm, setPerm] = useState(null);
   const [otra, setOtra] = useState(0);
@@ -90,6 +90,7 @@ export default function Panel({ liga, ruta, ir }) {
   else if (!j.ok) c = <Puerta que="error" hace={() => setOtra((n) => n + 1)} />;
   else if (!x) c = <Puerta que="nada" hace={() => ir('socios/sumar')} />;
   // la `key`: cada servidor arranca de cero (sin ella, la respuesta tardía de uno pisaba al otro)
-  else c = <Dueno key={x.sv} liga={liga} x={x} svs={svs} alElegir={(s) => { setSel(s); W.scrollTo(0, 0); }} permisos={perm} ir={ir} ideal={puede(x.rol, 'pagina', perm) ? <IdealPara sv={x.sv} /> : null} />;
+  else c = <Dueno key={x.sv} liga={liga} x={x} svs={svs} alElegir={(s) => { setSel(s); W.scrollTo(0, 0); }} permisos={perm} ir={ir} alContar={alContar} ideal={puede(x.rol, 'pagina', perm) ? <IdealPara sv={x.sv} /> : null} />;
+  if (x && j && j.ok) return c;
   return <div className="su"><section className="sv" id="sv"><div className="an">{c}</div></section></div>;
 }

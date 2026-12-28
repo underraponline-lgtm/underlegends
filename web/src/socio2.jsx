@@ -1608,7 +1608,7 @@ const ERR_STAFF = { no: 'Este servidor no es tuyo.', no_rol: 'Tu rol no puede ha
   'falta el nombre': 'Escribe el nombre.', 'falta el campeón': 'Elige al campeón.', red: 'No hay conexión: prueba de nuevo en un rato.',
   // 🎭🏛️ los eventos de estilo y el consejo son de los Tier 1 y 2 (20/11/2026)
   tier: 'Esto es de los servidores Tier 1 y 2.', cerrada: 'La votación ya cerró.', no_esta: 'Esa propuesta ya no está.' };
-const errStaff = (x) => ERR_STAFF[x && x.error] || 'No se pudo: ' + ((x && x.error) || 'la red') + '.';
+export const errStaff = (x) => ERR_STAFF[x && x.error] || 'No se pudo: ' + ((x && x.error) || 'la red') + '.';
 
 // 🛠️ TUS LLAVES: lo que reportó la gente de tus llaves y lo que sugirió tu equipo. Corregir se hace en la llave misma
 const QUE_LL = { ganador: 'El ganador está mal', gente: 'Falta o sobra alguien', nombre: 'Un nombre está mal', otro: 'Otra cosa',
@@ -1916,7 +1916,7 @@ export function QuienStaff({ sv, rol, permisos }) {
 // la hora elegida (`liga.proximos()`: lo del payload y lo que el vigía vio después, sin los cancelados). Avisa y nada más:
 // anunciar igual se puede. Las 2 h son las de `MISMO_EVENTO_H` de la llave: lo que dura un evento de los de la Liga
 const CHOQUE_MS = 2 * 3600 * 1000;
-function choquesDe(liga, sv, ini) {
+export function choquesDe(liga, sv, ini) {
   if (!liga || !liga.proximos || !Number.isFinite(ini)) return [];
   const vistos = new Set();
   return liga.proximos().filter((p) => p.sv && p.sv !== sv && !(liga.esCancelado && liga.esCancelado(p)))
