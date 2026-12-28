@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { hora, num, utc } from '../../liga.js';
 import { dondeEstoy, nombreDe, nombreLiga, todasLasLigas, useCompetencias } from '../../competencias_datos.js';
 import { Boton } from '../piezas.jsx';
-import { Car, Faq, Flechas, aPerfil, cap, coma, diaDe, escenaLg, fondoH, ju, pl, useFila } from './ligas_util.jsx';
+import { Car, Faq, Flechas, aPerfil, cap, coma, diaDe, enPalabras, escenaLg, fondoH, ju, ordinal, pl, useFila } from './ligas_util.jsx';
 
 const pct = (p) => Math.round((p || 0) * 100);
 const GRAD = 'linear-gradient(90deg,rgba(3,3,4,.93) 0 38%,rgba(3,3,4,.35)),linear-gradient(0deg,#030304 1%,transparent 40%)';
@@ -23,9 +23,17 @@ const FAQ = [
   ['¿Por qué no aparezco?', 'Entra quien compitió en al menos un evento en las dos semanas antes del lunes. En la Liga de 10 empiezas en Ascenso, el primer nivel.'],
   ['¿Qué es la Élite?', 'Los 10 mejores del Competitivo que están activos y tienen su tarjeta Competitiva. La disputan además de su grupo.'],
   ['¿Qué hace falta para cobrar?', 'Haber competido en al menos un evento mientras duraba.'],
+  ['¿Cuántos niveles hay?', ''],
   ['¿Y si empatan en puntos?', 'Va primero el que tiene más PTB, los votos de jurado a favor. Después cuentan las victorias de verdad y el nivel.'],
 ];
 // los premios chicos de la semana que son una lista: qué son, y cómo se lee cada renglón
+// «Lo que puede venir»: formatos sin fecha, los de la maqueta
+const QV = [['La Copa de las Banderas', 'Cada país arma un equipo de cinco: son cinco batallas y pasa el país que gane tres.'],
+  ['Dos contra dos', 'Rapeas con tu dupla, se turnan los minutos y el jurado vota a la dupla entera.'],
+  ['Pandillas', 'Cinco contra cinco: el que pierde sale, y gana la pandilla que se quede con gente.'],
+  ['El choque de servidores', 'Cada servidor manda a sus tres mejores y la victoria la suma el servidor.'],
+  ['El relevo', 'Equipos de tres: en cada batalla puedes pasarle el micrófono a un compañero una sola vez.']];
+const NIVEL = { oro: 'Oro', plata: 'Plata', bronce: 'Bronce', ascenso: 'Ascenso' };
 const MINIS = {
   batacazo: ['Ganarle a alguien que era favorito.', (N, f) => [f[0], 'a ' + N(f[1]) + ', con ' + pct(f[2]) + ' de 100']],
   maraton: ['El que compite en más eventos.', (N, f) => [f[0], pl(f[1], 'evento', 'eventos')]],
@@ -141,7 +149,7 @@ export default function Competencias({ liga, sub }) {
   const E = elegido(cual);
   const PZ = [
     ['l', String((todas[0] || { t: [] }).t.length || 10), 'La Liga de 10', 'Diez de tu nivel, todos contra todos. Los dos primeros suben.',
-      M.liga && M.liga.elite ? num(M.liga.elite[0]) + ' para el campeón de la Élite' : ''],
+      M.liga && M.liga.elite ? (M.liga.ascenso ? num(M.liga.ascenso[0]) + ' para el campeón en el primer nivel, ' + num(M.liga.elite[0]) + ' en la Élite' : num(M.liga.elite[0]) + ' para el campeón de la Élite') : ''],
     ['c', String(((listas.c[0] || { r: [{ p: [] }] }).r[0].p.length * 2) || ''), 'La Copa', 'Una llave. Pierdes una y sales.',
       M.copa ? num(M.copa[0]) + ' para el campeón' + (M.copa[1] ? ', ' + num(M.copa[1]) + ' para el segundo' : '') : ''],
     ['r', String(((listas.r[0] || { r: [{ p: [] }] }).r[0].p.length * 2) || ''), 'La Rapid', 'Ocho de tu nivel. Tres batallas y eres campeón.', M.rapid ? num(M.rapid) + ' para el campeón' : ''],
@@ -154,12 +162,18 @@ export default function Competencias({ liga, sub }) {
   const jurados = Object.entries(C.jur || {}).filter(([, f]) => f && f.nota != null && f.v).sort((a, b) => b[1].nota - a[1].nota || b[1].v - a[1].v).slice(0, 4);
   const cobro = (C.premios && C.premios.u) || [];
   const N = (k) => nombreDe(liga, C, k);
+  // «¿Cuántos niveles hay?»: contado de los grupos de esta temporada, con sus cierres
+  const porNv = {};
+  todas.forEach((g) => { if (g.id !== 'elite' && g.nv) porNv[g.nv] = (porNv[g.nv] || 0) + 1; });
+  const dC = [...new Set((L.cierres || []).map((d) => diaDe(liga.diaClave(d)).split(' ')[0]))];
+  const niveles = Object.keys(NIVEL).some((nv) => porNv[nv]) ? Object.keys(NIVEL).filter((nv) => porNv[nv]).map((nv) => NIVEL[nv] + ', ' + (porNv[nv] === 1 ? 'un grupo' : enPalabras(porNv[nv]) + ' grupos')).join('. ')
+    + '. Cada uno tiene unos 10 raperos' + (nJ ? ' y ' + nJ + ' jornadas' + (dC.length && dC.length < 4 ? ', que cierran ' + ju(dC) + ' a las ' + hora(L.cierres[0]) : '') : '') + '.' : '';
   return (
     <>
       <section className="lg-h co" style={fondoH(escenaLg(liga, 'mercado'), GRAD)}>
         <div className="an">
           <div className="lg-tx">
-            <h1 className="gr la">{dl ? 'Vas ' + dl.pos + '.º en ' + (dl.g.id === 'elite' ? 'la Élite' : nombreLiga(C, dl.g)) : 'Entras solo, con rapear en un evento'}</h1>
+            <h1 className="gr la">{dl ? 'Vas ' + ordinal(dl.pos) + ' en ' + (dl.g.id === 'elite' ? 'la Élite' : nombreLiga(C, dl.g)) : 'Entras solo, con rapear en un evento'}</h1>
             <p className="q">{dl ? 'Si te cruzas con tu rival uno contra uno en cualquier evento antes del cierre, vale esa batalla. Si no, se decide por pronóstico.'
               : 'La Liga de 10, la Copa y la Rapid se disputan solas con tus batallas de siempre.' + (C.activos ? ' Hoy compiten ' + num(C.activos) + '.' : '')}</p>
             <div className="ac"><Boton href="#/eventos">Ver eventos</Boton><a className="lk" href="#/competencias/como">Cómo funciona</a></div>
@@ -197,7 +211,8 @@ export default function Competencias({ liga, sub }) {
           <div className="an">
             <div className="lg-ph">
               <div><h2 className="gr">{(PZ.find((p) => p[0] === cual) || [])[2]}</h2>
-                <p>{cual === 'l' ? pl(todas.length, 'grupo', 'grupos') + ' por nivel.' + (L.jornada ? ' Va la jornada ' + L.jornada + (nJ ? ' de ' + nJ : '') + '.' : '')
+                <p>{cual === 'l' ? pl(todas.length, 'grupo', 'grupos') + ' por nivel.' + (mias.length > 1 ? ' Estás en ' + enPalabras(mias.length) + ': ' + ju(mias.map((g) => (g.id === 'elite' ? 'la Élite' : nombreLiga(C, g)))) + '.'
+                  : L.jornada ? ' Va la jornada ' + L.jornada + (nJ ? ' de ' + nJ : '') + '.' : '')
                   : pl(listas[cual].length, 'llave', 'llaves') + ' en marcha esta semana.' + (mio[cual] ? '' : yo ? ' En éstas no estás.' : '')}</p></div>
               {listas[cual].length > 1 ? (
                 <label><span>{cual === 'l' ? 'Elige el grupo' : cual === 'c' ? 'Elige la copa' : 'Elige la rapid'}</span>
@@ -214,7 +229,7 @@ export default function Competencias({ liga, sub }) {
       {nJ ? (
         <section className="lg-cj">
           <div className="an">
-            <h2 className="gr">Las {nJ} jornadas</h2>
+            <h2 className="gr">Las {enPalabras(nJ, true)} jornadas</h2>
             <ol>{L.cierres.map((d, i) => {
               const n = i + 1;
               return (
@@ -256,7 +271,7 @@ export default function Competencias({ liga, sub }) {
       {minis.length ? (
         <section className="lg-mi">
           <div className="an">
-            <h2 className="gr">Además, {pl(minis.length, 'premio', 'premios')}{M.mini ? ' de ' + num(M.mini) : ''} por semana</h2>
+            <h2 className="gr">Además, {enPalabras(minis.length)} {minis.length === 1 ? 'premio' : 'premios'}{M.mini ? ' de ' + num(M.mini) : ''} por semana</h2>
             <ul>
               {minis.map((x) => (x.id === 'revancha' ? (
                 <li key={x.id}><h3 className="gr">{x.nombre}</h3><p>Ganarle a alguien que te había ganado.</p>
@@ -270,6 +285,12 @@ export default function Competencias({ liga, sub }) {
           </div>
         </section>
       ) : null}
+      <section className="lg-qv">
+        <div className="an">
+          <div className="cb"><h2 className="gr">Lo que puede venir</h2><p>Todavía sin fecha.</p></div>
+          <ul>{QV.map((q, i) => <li key={q[0]} className={'q' + i}><div><h3 className="gr">{q[0]}</h3><p>{q[1]}</p></div></li>)}</ul>
+        </div>
+      </section>
       {cobro.length ? (
         <section className="lg-co pb">
           <div className="an lg-cb"><div><h2 className="gr">Ya cobraron</h2><p>Puntos de Tienda del último cierre.</p></div><Flechas fila={fCo} que="Los que cobraron" /></div>
@@ -278,7 +299,7 @@ export default function Competencias({ liga, sub }) {
           </ul>
         </section>
       ) : null}
-      <div id="lgs-como"><Faq titulo="Lo que hay que saber" L={FAQ} /></div>
+      <div id="lgs-como"><Faq titulo="Lo que hay que saber" L={FAQ.map((q) => (q[1] ? q : [q[0], niveles])).filter((q) => q[1])} /></div>
     </>
   );
 }

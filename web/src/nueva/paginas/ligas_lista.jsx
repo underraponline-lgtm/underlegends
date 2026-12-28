@@ -9,16 +9,18 @@ import { limpio, num, siglaDe } from '../../liga.js';
 import { nomTexto, useSalon } from '../../mesawards.jsx';
 import { nominadoDe } from '../../mesvoto.jsx';
 import { ligasPara, razonesLiga } from '../../parati.js';
+import { Boton, Hoja } from '../piezas.jsx';
 import { escena, nombreSv, usePerfilesLiga } from './eventos_util.jsx';
 import { Avisame, CIERRE, Car, Faq, Flechas, Lo, Nom, aLiga, aPerfil, cap, cartaLiga, cerradaDe, cierreDe, coma, conDetalle, cuentas, diaDe, diaSin,
-  elDia, estadoLiga, fondoH, herramientas, pl, quieto, topCierre, useAhora, useDetalle, useFila } from './ligas_util.jsx';
+  elDia, enPalabras, estadoLiga, feDia, fkDia, fondoH, herramientas, ju, ordinal, pl, quieto, ritmoDe, tituloVideo, topCierre, useAhora, useDetalle, useFila } from './ligas_util.jsx';
 
 const INVICTO = 5;
+const hayPt = (v) => v !== '' && v != null && Number.isFinite(Number(v));
 const largo = (t) => (t.length > 38 ? ' xl' : t.length > 26 ? ' la' : '');
 const PASOS = [['Entras a la de tu servidor', 'Te invitan, te fichan o subes compitiendo en sus eventos.'],
   ['Cada batalla suma', 'Ganar directo vale 3. Si hay que rapear de nuevo para decidir (réplica), 2 para el que gana y 1 para el que pierde.'],
   ['El primero es campeón', 'Y se lleva una temporada de Premium.']];
-const FAQL = [['¿Cómo entro a una liga?', 'Cada servidor elige a los suyos: por invitación, por fichaje o por ascenso. Abre la liga que te interese y mira «Cómo funciona».'],
+const faqL = (asc) => [['¿Cómo entro a una liga?', 'Cada servidor elige a los suyos: por invitación, por fichaje o por ascenso.' + (asc.length ? ' En ' + ju(asc) + ' subes compitiendo en sus eventos.' : '') + ' Abre la liga que te interese y mira «Cómo funciona».'],
   ['¿Quién pone los puntos?', 'El servidor que organiza. Nosotros leemos sus resultados y, si la liga publica su tabla, mostramos ésa. Si algo está mal, dentro de cada liga puedes avisarnos.'],
   ['¿Qué es el PTB?', 'La suma de lo que te dieron los jurados en todas tus batallas. Si dos terminan con los mismos puntos, va primero el que tiene más. En la Liga de 10, de Competencias, también desempata, pero ahí son votos: tres por batalla.']];
 const FILTROS = [['', 'Todas', () => true], ['d', 'Muy parejas', (e) => e.k === 'decide'], ['a', 'En marcha', (e) => e.c === 'juego' || e.c === 'prox'],
@@ -64,9 +66,10 @@ export function Cuando({ liga, L, e, vivo }) {
       <div>
         <dt>{vivo ? 'Ahora' : 'Lo que viene'}</dt>
         <dd>{vivo ? <span className="viv">En vivo</span> : e.c === 'fin' ? 'Ya terminó' : P ? cap(e.dias === 0 ? 'hoy' : e.dias === 1 ? 'mañana' : diaDe(e.dia)) : 'Todavía sin anunciar'}
-          {P && !vivo ? <small>{[P.j ? 'Jornada ' + P.j : '', P.t ? elDia(liga, P.t) : 'La hora la dice su servidor'].filter(Boolean).join('. ')}</small> : null}</dd>
+          {P && !vivo ? <small>{[P.j ? 'Jornada ' + P.j : '', P.t ? elDia(liga, P.t) : 'La hora la dice su servidor'].filter(Boolean).join('. ')}</small>
+            : !vivo && e.c !== 'fin' && ritmoDe(L) > 1 ? <small>Suele haber cada {ritmoDe(L)} días</small> : null}</dd>
       </div>
-      {L.ult_t && !vivo ? <div><dt>Última</dt><dd>{cap(liga.cuando(L.ult_t))}{L.bat ? <small>{pl(L.bat, 'batalla', 'batallas')} en la tabla</small> : null}</dd></div> : null}
+      {L.ult_t && !vivo ? <div><dt>Última</dt><dd>{cap(feDia(liga, L.ult_t))}{L.bat ? <small>{pl(L.bat, 'batalla', 'batallas')} en la tabla</small> : null}</dd></div> : null}
     </dl>
   );
 }
@@ -107,10 +110,11 @@ export function Afiche({ liga, L, e, h, vivo }) {
         <span className="pp">
           {L.fl ? <img src={L.fl} alt="" loading="lazy" decoding="async" /> : <>{fo ? <img src={fo} alt="" loading="lazy" decoding="async" /> : null}<b className="gr">{L.n}</b></>}
           <Marca e={e} vivo={vivo} />
+          {(L.vids || []).length ? <i className="vi">{pl(L.vids.length, 'video', 'videos')}</i> : null}
         </span>
         <b className="t">{L.n}</b>
         <span className="d">{estTxt(L, e, h, vivo)}</span>
-        <small>{siglaDe(L.sv)}{L.ult_t ? ', última ' + liga.cuando(L.ult_t) : ', sin empezar'}</small>
+        <small>{siglaDe(L.sv)}, {L.ult_t ? 'última ' + fkDia(liga, L.ult_t) : 'sin empezar'}</small>
       </a>
     </li>
   );
@@ -174,7 +178,7 @@ export function Estante({ liga, titulo, n, id }) {
                 <span className="tr">{u ? <img src={u} alt="" loading="lazy" decoding="async" /> : <span className="sc"><Car k={k} n={x.c} z={170} /></span>}</span>
                 <b className={'gr' + (liga.aka(x.c, k).length > 14 ? ' xl' : liga.aka(x.c, k).length > 9 ? ' la' : '')}>{liga.aka(x.c, k)}</b>
                 <span>{x.n}{x.lt ? ', Temporada ' + x.lt : ''}</span>
-                {t ? <small>{liga.cuando(t)}</small> : null}
+                {t ? <small>{diaSin(liga.diaClave(t))}</small> : null}
               </a>
             </li>
           );
@@ -196,8 +200,9 @@ function BandaClausura({ liga }) {
       <div className="an">
         <div>
           <h2 className="gr">La Clausura: los {CIERRE} mejores de la Temporada, a matar o morir</h2>
-          <p>{liga.pre ? 'La Temporada ya cerró. Los ' : fin ? 'El ' + diaDe(fin) + ' se cierra la Temporada y los ' : 'Los '}{CIERRE} primeros van a una llave desde octavos. Es en enero y la fecha está por anunciarse.
-            {i >= 0 ? (liga.pre ? ' Compites como ' : ' Hoy entrarías como ') + (i + 1) + '.º.' : ''}</p>
+          <p>{liga.pre ? 'La Temporada ya cerró. Los ' : fin ? 'El ' + diaDe(fin) + ' se cierra la Temporada y los ' : 'Los '}{CIERRE} primeros van a octavos.
+            {i >= 0 ? (liga.pre ? ' Compites como ' : ' Hoy entrarías como ') + (i + 1) + '.º.'
+              : yo && yo.pos && !yo.fc && !liga.pre ? ' Tú vas ' + yo.pos + 'º' + (yo.ovr ? ', con ' + yo.ovr + ' de nota (OVR)' : '') + '.' + (top[CIERRE - 1] && top[CIERRE - 1].ovr ? ' El ' + CIERRE + ' tiene ' + top[CIERRE - 1].ovr + '.' : '') : ''}</p>
           <a className="bt k" href="#/ligas/clausura">Ver los cruces</a>
         </div>
         <ul>{top.map((f, n) => <li key={f.k}><Car k={f.k} n={f.n} z={92} /><b><i>{n + 1}</i> {limpio(f.n)}</b></li>)}</ul>
@@ -225,12 +230,12 @@ function LigasParaTi({ liga, ld, hs, est }) {
   return (
     <section className="lg-pt"><div className="an">
       <h2 className="gr">Ligas para ti</h2>
-      <p>Se disputan donde tú compites y todavía no estás. Para entrar, pregunta en su servidor.</p>
+      <p>Se disputan donde tú compites y todavía no estás. Cada servidor elige a los suyos: pregunta en el suyo.</p>
       <ul>{xs.map((x) => (
         <li key={x.L.id}>
           <a href={aLiga(x.L.id)}>
             <span className="fo" style={fondoH(escena(x.L.sv), 'linear-gradient(rgba(3,3,4,.35),rgba(3,3,4,.6))')}><img src={liga.logo(x.L.sv)} alt="" loading="lazy" /></span>
-            <span className="tx"><b className="gr">{x.L.n}</b><strong>{razonesLiga(x, siglaDe).join(', ')}</strong><small>{nombreSv(liga, x.L.sv)}</small></span>
+            <span className="tx"><b className="gr">{x.L.n}</b><strong>{razonesLiga(x, (sv) => nombreSv(liga, sv)).join(', ')}</strong><small>{pl((x.L.tabla || []).length, 'rapero', 'raperos')}. {estTxt(x.L, est[x.L.id], hs[x.L.id], null)}</small></span>
           </a>
         </li>
       ))}</ul>
@@ -284,10 +289,24 @@ export default function Lista({ liga, falta }) {
   useEffect(() => { if (muro.current) muro.current.scrollLeft = 0; }, [fe, fs, muro]);
 
   // ── lo último, los videos y las cuentas ──
-  const ultimas = ld.filter((L) => (L.ult || []).length && L.ult_t).sort(nuevo).slice(0, 6);
+  // lo último: las batallas de la última fecha de cada liga (con su puntaje si la liga lo publicó); sin el detalle, la última de cada una
+  const ultimas = useMemo(() => {
+    const o = [];
+    ld.forEach((L) => {
+      const f = (L.fechas || [])[0];
+      const bs = f ? f.b.filter((b) => b[2]) : [];
+      if (bs.length) bs.forEach((b) => o.push({ L, b, t: f.t || L.ult_t || f.d }));
+      else if ((L.ult || []).length && L.ult_t) o.push({ L, b: L.ult[0].slice(0, 4), t: L.ult_t });
+    });
+    return o.sort((x, y) => String(y.t).localeCompare(String(x.t))).slice(0, 6);
+  }, [ld]);
+  const [video, setVideo] = useState(null);
   const fvid = useFila();
   const vids = [];
   ld.forEach((L) => (L.vids || []).slice(0, 2).forEach((v) => { if (vids.length < 12) vids.push([L, v]); }));
+  const svVid = [...new Set(vids.map(([L]) => L.sv))];
+  // los servidores donde se sube compitiendo: los que publican su ranking de ascenso
+  const svAsc = [...new Set(ld.filter((L) => L.asc && L.asc.suben).map((L) => nombreSv(liga, L.asc.sv || L.sv)))];
   const carr = useMemo(() => cuentas(liga, ld, hs, det), [liga, ld, hs, det]);
   const invictos = [];
   ld.forEach((L) => (L.tabla || []).forEach(([raw, pj, pg]) => { if (pg >= INVICTO && pg === pj) invictos.push({ raw, pg, L }); }));
@@ -380,14 +399,15 @@ export default function Lista({ liga, falta }) {
         <section className="lg-ul pb">
           <div className="an">
             <h2 className="gr">Lo último</h2>
-            <ol>{ultimas.map((L) => {
-              const [a, b, g, como] = L.ult[0];
+            <ol>{ultimas.map(({ L, b: [a, b, g, como, pa, pb], t }, n) => {
               const h = hs[L.id];
+              const pg = g === a ? pa : pb, pp = g === a ? pb : pa;
               return (
-                <li key={L.id}>
+                <li key={L.id + n}>
                   <a href={aLiga(L.id)}>
                     <Car k={h.kDe(g)} n={g} z={56} />
-                    <span><b>{h.ak(g)} le ganó a {h.ak(g === a ? b : a)}</b><small>{L.n}, {liga.cuando(L.ult_t)}{como === 'replica' ? ', en réplica' : ''}</small></span>
+                    <span><b>{h.ak(g)} le ganó a {h.ak(g === a ? b : a)}</b><small>{L.n}, {feDia(liga, t)}{como === 'replica' ? ', en réplica' : ''}</small></span>
+                    {hayPt(pg) && hayPt(pp) && Number(pg) > Number(pp) ? <em className="gr">{coma(pg)}<small>a {coma(pp)}</small></em> : null}
                   </a>
                 </li>
               );
@@ -399,9 +419,10 @@ export default function Lista({ liga, falta }) {
         <section className="lg-tu">
           <div className="an">
             <div>
-              <h2 className="gr">{asc.m < (asc.A.suben || 0) ? 'Hoy estarías subiendo a la ' + asc.A.n
-                : asc.A.suben ? 'Estás a ' + num(asc.A.filas[asc.A.suben - 1][2] - asc.A.filas[asc.m][2]) + ' puntos de subir a la ' + asc.A.n : 'Vas ' + (asc.m + 1) + '.º en el ascenso a la ' + asc.A.n}</h2>
-              <p>Vas {asc.m + 1}.º en el ascenso de {nombreSv(liga, asc.A.sv || asc.L.sv)}.{asc.A.suben ? ' Suben los ' + asc.A.suben + ' primeros' + (asc.A.po ? ' y ' + (asc.A.po === 1 ? 'el siguiente va' : 'los ' + asc.A.po + ' siguientes van') + ' a un repechaje' : '') + '.' : ''} Lo oficial lo decide su equipo.</p>
+              <h2 className="gr">{asc.m < (asc.A.suben || 0) ? 'Hoy estarías entrando a la ' + asc.A.n
+                : asc.A.suben ? 'Estás a ' + num(asc.A.filas[asc.A.suben - 1][2] - asc.A.filas[asc.m][2]) + ' puntos de entrar a la ' + asc.A.n : 'Vas ' + ordinal(asc.m + 1) + ' en el ascenso a la ' + asc.A.n}</h2>
+              <p>Vas {ordinal(asc.m + 1)} en el ascenso de {nombreSv(liga, asc.A.sv || asc.L.sv)} ({siglaDe(asc.A.sv || asc.L.sv)}).{asc.A.suben ? ' ' + (asc.A.suben === 1 ? 'Sube el primero' : 'Suben los ' + enPalabras(asc.A.suben) + ' primeros')
+                + (asc.A.po ? (asc.m >= asc.A.suben && asc.m < asc.A.suben + asc.A.po ? ' y tú irías a un repechaje' : ' y ' + (asc.A.po === 1 ? 'el siguiente va' : 'los ' + enPalabras(asc.A.po) + ' siguientes van') + ' a un repechaje') : '') + '.' : ''}</p>
               <a className="bt k" href={aLiga(asc.A.dest || asc.L.id, 'ascenso')}>Ver el ascenso</a>
             </div>
             <ol>{asc.A.filas.slice(0, Math.max(5, Math.min(asc.m + 1, 8))).map((f, i) => (
@@ -438,16 +459,19 @@ export default function Lista({ liga, falta }) {
           </ul>
           {vids.length ? (
             <>
-              <div className="an lg-cb mv"><h3 className="gr">Videos de las ligas</h3><Flechas fila={fvid} que="Videos" /></div>
+              <div className="an lg-cb mv"><h3 className="gr">Videos de {svVid.length && svVid.length < 4 ? ju(svVid.map((sv) => nombreSv(liga, sv))) : 'las ligas'}</h3><Flechas fila={fvid} que="Videos" /></div>
               <ul className="lg-ro lg-vv" ref={fvid}>
-                {vids.map(([L, v]) => (
-                  <li key={v[0]}>
-                    <a href={'https://www.youtube.com/watch?v=' + encodeURIComponent(v[0])} target="_blank" rel="noopener">
-                      <span className="th"><img src={'https://i.ytimg.com/vi/' + encodeURIComponent(v[0]) + '/mqdefault.jpg'} alt="" loading="lazy" decoding="async" width="320" height="180" /></span>
-                      <b>{v[1]}</b><small>{L.n}</small>
-                    </a>
-                  </li>
-                ))}
+                {vids.map(([L, v]) => {
+                  const [tt, de] = tituloVideo(v[1], hs[L.id].ak);
+                  return (
+                    <li key={v[0]}>
+                      <button type="button" onClick={() => setVideo({ vid: v[0], tt })}>
+                        <span className="th"><img src={'https://i.ytimg.com/vi/' + encodeURIComponent(v[0]) + '/mqdefault.jpg'} alt="" loading="lazy" decoding="async" width="480" height="270" /></span>
+                        <b>{tt}</b><small>{L.n}{de ? ', ' + de : ''}</small>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </>
           ) : null}
@@ -471,7 +495,7 @@ export default function Lista({ liga, falta }) {
             {invictos.length ? (
               <div>
                 <h3 className="gr">Sin perder ninguna</h3>
-                <ul className="lg-iv">{invictos.slice(0, 6).map((x) => (
+                <ul className="lg-iv">{invictos.slice(0, 8).map((x) => (
                   <li key={x.L.id + x.raw}>
                     <Car k={hs[x.L.id].kDe(x.raw)} n={x.raw} z={52} />
                     <span><b>{hs[x.L.id].ak(x.raw)}</b><small>{x.L.n}</small></span>
@@ -485,7 +509,15 @@ export default function Lista({ liga, falta }) {
       ) : null}
       <BandaClausura liga={liga} />
       <Estante liga={liga} titulo="Los que ya salieron campeones" n={6} id="lgs-campeones" />
-      <Faq titulo="Cómo funcionan las ligas" L={FAQL} />
+      <Faq titulo="Cómo funcionan las ligas" L={faqL(svAsc)} />
+      <Hoja abierta={!!video} alCerrar={() => setVideo(null)} titulo={video ? video.tt : ''} className="lg-hoja">
+        {video ? (
+          <div className="lg-yt">
+            <img src={'https://i.ytimg.com/vi/' + encodeURIComponent(video.vid) + '/hqdefault.jpg'} alt="" />
+            <Boton href={'https://www.youtube.com/watch?v=' + encodeURIComponent(video.vid)}>Mirarla en YouTube</Boton>
+          </div>
+        ) : null}
+      </Hoja>
     </>
   );
 }

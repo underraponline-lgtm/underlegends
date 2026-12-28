@@ -59,6 +59,38 @@ export function elDia(liga, t) {
   const d = k === hoy ? 'hoy' : k === sumaDias(hoy, 1) ? 'mañana' : 'el ' + (k.slice(0, 7) === hoy.slice(0, 7) ? diaDe(k).replace(/ de \S+$/, '') : diaDe(k));
   return d + (/^1(:|\s|$)/.test(h) ? ' a la ' : ' a las ') + h;
 }
+/** El día de un instante como lo dice la maqueta: «hoy», «ayer» o «lunes 21 de diciembre» */
+export function feDia(liga, t) {
+  if (!t) return '';
+  const k = /T/.test(String(t)) ? liga.diaClave(t) : String(t).slice(0, 10), hoy = liga.diaClave(liga.ahora);
+  return k === hoy ? 'hoy' : k === sumaDias(hoy, -1) ? 'ayer' : diaDe(k);
+}
+/** Lo mismo, corto: «hoy», «ayer» o «21 dic» */
+export function fkDia(liga, t) {
+  const x = feDia(liga, t);
+  return x === 'hoy' || x === 'ayer' ? x : diaCorto(/T/.test(String(t)) ? liga.diaClave(t) : t);
+}
+const PAL = ['cero', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'];
+/** Un número chico en palabras («nueve»); de 13 en adelante, en cifras. `f`: en femenino («una») */
+export const enPalabras = (n, f) => (n === 1 ? (f ? 'una' : 'un') : PAL[n] || String(n));
+const ORD = ['', 'primero', 'segundo', 'tercero', 'cuarto', 'quinto', 'sexto', 'séptimo', 'octavo', 'noveno', 'décimo'];
+/** «primero», «segundo»…; de 11 en adelante, «11.º» */
+export const ordinal = (n) => ORD[n] || n + '.º';
+/** El título de un video de batalla sin lo de YouTube: `[«Ceko contra Dynoco», «Temporada 17, Jornada 1»]`. `ak`: cómo se lee un nombre */
+export function tituloVideo(t, ak) {
+  const ps = String(t || '').split(/\s*\|+\s*/).map((x) => x.replace(/#\S+/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const m = /^(.+?)\s+(?:vs\.?|🆚|contra)\s+(.+)$/i.exec(ps[0] || '');
+  if (!m) return [ps[0] || String(t || ''), ps.slice(1).join(', ')];
+  const nom = (x) => { const y = ak ? ak(x) : x; return y === y.toUpperCase() && y.length > 3 ? y.charAt(0) + y.slice(1).toLowerCase() : y; };
+  return [nom(m[1].trim()) + ' contra ' + nom(m[2].trim()), ps.slice(1).map((x) => (x === x.toUpperCase() ? x.charAt(0) + x.slice(1).toLowerCase() : x)).join(', ')];
+}
+/** Cada cuántos días suele haber fecha (la mediana entre las últimas), o 0 si no alcanza para decirlo */
+export function ritmoDe(L) {
+  const ds = [...new Set((L.fechas || []).map((f) => f.d).filter(Boolean))].sort().slice(-7);
+  if (ds.length < 4) return 0;
+  const g = ds.slice(1).map((d, i) => Math.round((Date.parse(d) - Date.parse(ds[i])) / 86400000)).sort((x, y) => x - y);
+  return g[Math.floor(g.length / 2)];
+}
 /** El nombre de una fecha: su jornada si el veredicto la dijo; si no, la semana en que se cerró. No se inventa una jornada */
 export function tituloFecha(f) {
   if (f.j) return 'Jornada ' + f.j;
@@ -389,7 +421,7 @@ export function cuentas(liga, ls, hs, det) {
       });
     }));
   });
-  return Object.values(gente).filter((q) => q.g).sort((a, b) => b.g - a.g || a.j - b.j).slice(0, 6);
+  return Object.values(gente).filter((q) => q.g).sort((a, b) => b.g - a.g || a.j - b.j).slice(0, 8);
 }
 
 // ── los números de una liga (de sus fechas). Los invitados no cuentan, y un PTB muy lejos del resto es otra escala ──

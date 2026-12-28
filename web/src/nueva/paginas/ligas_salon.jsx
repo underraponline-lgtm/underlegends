@@ -5,16 +5,20 @@
 // `filasFig()`) está copiado en chico.
 // ⚠️ Sin dato no hay pieza: cada sección se apaga sola, y mientras `/api/salon` no llega no se dibuja lo que sale de ahí.
 import { useState } from 'react';
-import { limpio, num, siglaDe } from '../../liga.js';
+import { MESES, limpio, num, siglaDe } from '../../liga.js';
 import { useSalon } from '../../mesawards.jsx';
 import { usePases } from '../../pase.js';
+import { fondoEn, fondoPropio, useFondos } from '../../fondos.js';
 import { Tarjeta } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { BandaNominados, Estante } from './ligas_lista.jsx';
-import { Car, Flechas, aPerfil, cap, coma, cierreDe, diaCorto, diaDe, diaSin, ju, pl, sumaDias, useFila } from './ligas_util.jsx';
+import { Car, Flechas, aPerfil, cap, coma, cierreDe, diaCorto, diaDe, diaSin, escenaLg, feDia, ju, pl, sumaDias, useFila } from './ligas_util.jsx';
 
 const DIFICIL = 25;
-const UNIDAD = { racha: 'eventos seguidos', mev: 'puntos', grande: 'raperos', dia: 'eventos', rdu: 'ganados seguidos' };
+// cómo se dice cada récord (los de la maqueta), por su id
+const RQ = { ovr: 'La nota más alta en su tarjeta', pts: 'Puntos de Temporada', ev: 'Eventos en una temporada', wr: 'De sus duelos, ganados', pod: 'Podios en una temporada', racha: 'Podios seguidos',
+  fin: 'Finales', sem: 'Semifinales', srv: 'Servidores donde compitió', duv: 'Duelos ganados', mev: 'Puntos en un solo evento', grande: 'Raperos en una sola llave', dia: 'Eventos en un solo día', rdu: 'Duelos ganados seguidos' };
+const G_SH = 'linear-gradient(90deg,rgba(3,3,4,.35),rgba(3,3,4,.72) 34%,rgba(3,3,4,.5) 70%)', G_DOS = 'linear-gradient(90deg,rgba(3,3,4,.72),rgba(3,3,4,.25))', G_AH = 'linear-gradient(90deg,rgba(3,3,4,.2),rgba(3,3,4,.66) 45%)';
 const detalle = (r) => {
   if (!r.x || r.id === 'dia' || r.id === 'rdu') return '';
   if (r.id === 'grande') return siglaDe(String(r.x).replace(/^raperos\s*·\s*/, '').trim());
@@ -40,6 +44,9 @@ export default function Salon({ liga }) {
   const pub = usePases();
   const [todas, setTodas] = useState(false);
   const fIns = useFila();
+  const FO = useFondos() || {};
+  // el fondo de cada uno es el suyo (el que eligió para su perfil): sin fondo, el color plano
+  const fondoDe = (k, grad, otro) => { const f = liga.T && liga.T[k]; const q = f ? { cc: f.cc, sv: f.sv } : {}; const u = (k && (fondoEn(FO[k], 'perfil', q) || fondoPropio(FO[k], 'fila', q))) || (otro ? "url('" + otro + "')" : ''); return u ? { backgroundImage: grad + ',' + u } : undefined; };
   const kDe = (n) => (liga.fila(n) || liga.fila(limpio(n)) || {}).k || '';
   const camp = (S && S.campeones) || null;
   const top = ((camp && camp.top) || []).map(([n, t]) => ({ n, t, k: kDe(n) }));
@@ -57,20 +64,24 @@ export default function Salon({ liga }) {
   const nada = S && !top.length && !tem && !com && !recs.length;
   // en qué escalón van los que más arriba están: `[nombre, podios, índice del escalón]`
   const enPaso = (j) => (esc.top || []).filter((x) => x[2] === j).slice(0, 3);
+  // tu escalón: los podios de tu fila de la escalera (`top` trae a los de más arriba) o los de tu perfil, de todas las temporadas
+  const miFila = esc && liga.yo ? (esc.top || []).find((x) => kDe(x[0]) === liga.yo.k) : null;
+  const misPod = miFila ? miFila[1] : (liga.yo && Number(liga.yo.pod)) || 0;
+  const mio = esc && misPod ? (esc.pasos || []).reduce((m, p, i) => (p[0] <= misPod ? i : m), -1) : -1;
   const fig = (x) => (x ? <><Car k={x[0]} n={x[1]} z={48} /><span>{x[0] ? liga.nombreDe(x[0], x[1]) : limpio(x[1])}{x[2] ? <small>{num(x[2])} puntos</small> : null}</span></> : null);
   return (
     <>
       {top.length ? (
-        <section className="lg-sh">
+        <section className="lg-sh" style={fondoDe(top[0].k, G_SH)}>
           <div className="an">
             {top[0].k ? <Tarjeta k={top[0].k} lazy={false} /> : <Car n={top[0].n} z={236} />}
             <div>
               <h1 className="gr"><span>{top[0].k ? liga.nombreDe(top[0].k, top[0].n) : limpio(top[0].n)}</span><b>{top[0].t}</b><span>{top[0].t === 1 ? 'título' : 'títulos'}</span></h1>
-              <p className="q">Nadie ganó más en la Temporada.</p>
+              <p className="q">Nadie ganó más.{camp.total ? ' Entre todos van ' + num(camp.total) + ' desde que empezó la Temporada.' : ''}</p>
             </div>
             {top.length > 1 ? (
-              <ol>{top.slice(1, 6).map((t, i) => (
-                <li key={t.n} className={i ? '' : 'dos'}><Car k={t.k} n={t.n} z={i ? 60 : 84} /><span>{t.k ? <a href={aPerfil(t.k)}>{liga.nombreDe(t.k, t.n)}</a> : limpio(t.n)}</span><b className="gr">{t.t}</b></li>
+              <ol>{top.slice(1, 9).map((t, i) => (
+                <li key={t.n} className={i ? '' : 'dos'} style={i ? undefined : fondoDe(t.k, G_DOS)}><Car k={t.k} n={t.n} z={i ? 60 : 84} /><span>{t.k ? <a href={aPerfil(t.k)}>{liga.nombreDe(t.k, t.n)}</a> : limpio(t.n)}</span><b className="gr">{t.t}</b></li>
               ))}</ol>
             ) : null}
           </div>
@@ -81,11 +92,11 @@ export default function Salon({ liga }) {
       {tem || com ? (
         <section className="lg-ah">
           <div className="an">
-            <h2 className="gr">{liga.pre ? 'Los que terminaron primero' : 'Los que van primero ahora'}</h2>
+            <h2 className="gr">{liga.pre ? 'Los ' + (tem && com ? 'dos ' : '') + 'que terminaron primero' : 'Los ' + (tem && com ? 'dos ' : '') + 'que van primero ahora'}</h2>
             <p>{liga.pre ? 'Así cerró la Temporada.' : fin ? 'Queda escrito cuando cierre la Temporada, el ' + diaDe(fin) + '.' : 'Queda escrito cuando cierre la Temporada.'}</p>
             <ul>
-              {tem ? <li><Tarjeta k={tem.k} /><span><small>Temporada</small><b className="gr"><a href={aPerfil(tem.k)}>{limpio(tem.n)}</a></b>{tem.pts ? num(tem.pts) + ' puntos. ' : ''}El que más hizo.</span></li> : null}
-              {com ? <li><Tarjeta k={com.k} carta="competitivo" /><span><small>Competitivo</small><b className="gr"><a href={aPerfil(com.k)}>{limpio(com.n)}</a></b>{coma(com.sc)} de 100. El que mejor lo hizo.</span></li> : null}
+              {tem ? <li style={fondoDe(tem.k, G_AH)}><Tarjeta k={tem.k} /><span><small>Temporada</small><b className="gr"><a href={aPerfil(tem.k)}>{limpio(tem.n)}</a></b>{tem.pts ? num(tem.pts) + ' puntos. ' : ''}El que más hizo.</span></li> : null}
+              {com ? <li style={fondoDe(tem && com.k === tem.k ? '' : com.k, G_AH, escenaLg(liga, 'metro'))}><Tarjeta k={com.k} carta="competitivo" /><span><small>Competitivo</small><b className="gr"><a href={aPerfil(com.k)}>{limpio(com.n)}</a></b>{coma(com.sc)} de 100. El que mejor lo hizo.</span></li> : null}
             </ul>
           </div>
         </section>
@@ -95,10 +106,10 @@ export default function Salon({ liga }) {
         <section className="lg-ec" id="lgs-escalera">
           <div className="an">
             <h2 className="gr">La escalera</h2>
-            <p>Cada podio te sube. Con el primero ya estás adentro, y no se baja nunca.</p>
+            <p>Cada podio te sube.{mio >= 0 ? ' Llevas ' + misPod + ': estás en ' + esc.pasos[mio][2] + (esc.pasos[mio + 1] ? ' y te ' + (esc.pasos[mio + 1][0] - misPod === 1 ? 'falta uno' : 'faltan ' + (esc.pasos[mio + 1][0] - misPod)) + ' para ' + esc.pasos[mio + 1][2] : '') + '.' : ' Con el primero ya estás adentro.'}</p>
             <ol>{esc.pasos.map(([u, , nom, n], i) => (
-              <li key={nom} style={{ '--i': i }}>
-                <span className="ca">{enPaso(i).map((x) => <Car key={x[0]} k={kDe(x[0])} n={x[0]} z={56} />)}</span>
+              <li key={nom} style={{ '--i': i }} className={i === mio ? 'soy' : ''}>
+                <span className="ca">{i === mio ? <><Car k={liga.yo.k} n={liga.yo.n} z={56} /><em>Tú</em></> : enPaso(i).map((x) => <Car key={x[0]} k={kDe(x[0])} n={x[0]} z={56} />)}</span>
                 <div><b className="gr">{nom}</b><small>{pl(u, 'podio', 'podios')}</small><span>{pl(n || 0, 'rapero', 'raperos')}</span></div>
               </li>
             ))}</ol>
@@ -110,14 +121,15 @@ export default function Salon({ liga }) {
         <section className="lg-re">
           <div className="an">
             <h2 className="gr">Los récords</h2>
-            <ul>{recs.map((r, i) => {
+            <ul>{recs.filter((r) => RQ[r.id]).map((r, i) => {
               const v = typeof r.v === 'number' ? num(r.v) : r.id === 'wr' ? String(r.v).replace('.', ',') : String(r.v);
               const d = detalle(r);
               return (
                 <li key={r.id} className={'r' + (i % 5)}>
                   <b className="gr">{v}</b>
-                  <span>{r.que}{UNIDAD[r.id] ? ', ' + UNIDAD[r.id] : ''}</span>
-                  <div>{r.k ? <Car k={r.k} n={r.n} z={48} /> : null}<strong>{r.k ? <a href={aPerfil(r.k)}>{liga.nombreDe(r.k, r.n)}</a> : cap(limpio(r.n || ''))}{d ? ', ' + d : ''}</strong></div>
+                  <span>{RQ[r.id]}</span>
+                  <div>{r.k ? <Car k={r.k} n={r.n} z={48} /> : null}<strong>{r.k ? <a href={aPerfil(r.k)}>{liga.nombreDe(r.k, r.n)}</a> : r.id === 'dia' && /^\d+\/\d+$/.test(String(r.n)) ? Number(String(r.n).split('/')[0]) + ' de ' + MESES[Number(String(r.n).split('/')[1]) - 1]
+                    : cap(limpio(r.n || '').toLowerCase())}{d && !r.k && r.id !== 'grande' ? ', ' + d : ''}</strong></div>
                 </li>
               );
             })}</ul>
@@ -160,7 +172,7 @@ export default function Salon({ liga }) {
                 <a href={'#/llave/' + encodeURIComponent(x.ll)}>
                   {x.eq ? null : (x.camp || []).slice(0, 3).map((n) => <Car key={n} k={kDe(n)} n={n} z={56} />)}
                   <span><b>{x.eq ? 'El equipo ' + String((x.camp || [])[0] || '') : ju((x.camp || []).map((n) => limpio(n)))}</b>
-                    <small>{limpio(x.ev || '') || 'Evento de ' + siglaDe(x.sv)}, {siglaDe(x.sv)}{x.dia ? ', ' + diaSin(x.dia) : ''}</small></span>
+                    <small>{limpio(x.ev || '') || 'Evento de ' + siglaDe(x.sv)}, {siglaDe(x.sv)}{x.dia ? ', ' + feDia(liga, x.dia) : ''}</small></span>
                   {x.n > 1 ? <em className="gr">{x.n}<small>{x.n === 1 ? 'título' : 'títulos'}</small></em> : null}
                 </a>
               </li>
@@ -173,7 +185,7 @@ export default function Salon({ liga }) {
         <section className="lg-ps5">
           <div className="an">
             <h2 className="gr">Terminaron los 50 niveles del Pase</h2>
-            <ul>{pases.map(([k, cuando]) => <li key={k}><Car k={k} z={140} /><b className="gr"><a href={aPerfil(k)}>{liga.nombreDe(k, '')}</a></b><small>{cuando ? liga.cuando(new Date(cuando).toISOString()) : ''}</small></li>)}</ul>
+            <ul>{pases.map(([k, cuando]) => <li key={k}><Car k={k} z={140} /><b className="gr"><a href={aPerfil(k)}>{liga.nombreDe(k, '')}</a></b><small>{cuando ? cap((() => { const d = feDia(liga, new Date(cuando).toISOString()); return d === 'hoy' || d === 'ayer' ? d : d.replace(/^\S+ /, ''); })()) : ''}</small></li>)}</ul>
             <a className="lk" href="#/pase">Ver el Pase</a>
           </div>
         </section>

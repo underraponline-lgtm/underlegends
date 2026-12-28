@@ -8,7 +8,7 @@ import { limpio, num, siglaDe, utc } from '../../liga.js';
 import { Boton, Hoja } from '../piezas.jsx';
 import { escena, nombreSv, copiar } from './eventos_util.jsx';
 import { Avisame, CIERRE, Car, Faq, Flecha, Flechas, Lo, Nom, W, aLiga, aPerfil, cap, cartaLiga, cierreDe, coma, conDetalle, diaCorto, diaDe, diaSin, estadoLiga,
-  etiquetaTemp, fondoH, herramientas, ju, numerosDe, pl, tituloFecha, topCierre, useAhora, useDetalle, useFila, useVotoLiga } from './ligas_util.jsx';
+  enPalabras, etiquetaTemp, fondoH, herramientas, ju, numerosDe, pl, tituloFecha, tituloVideo, topCierre, useAhora, useDetalle, useFila, useVotoLiga } from './ligas_util.jsx';
 import { Afiche, Cuando, Marca, Punteros, bajada, titular } from './ligas_lista.jsx';
 
 const largo = (t) => (t.length > 38 ? ' xl' : t.length > 26 ? ' la' : '');
@@ -325,14 +325,17 @@ export function Liga({ liga, id }) {
         <section className="lg-vd" id="lgs-videos">
           <div className="an lg-cb"><h2 className="gr">Para mirar</h2><Flechas fila={fVid} que="Videos" /></div>
           <ul className="lg-ro" ref={fVid}>
-            {L.vids.map(([vid, tt]) => (
-              <li key={vid}>
-                <button type="button" onClick={() => setVideo({ vid, tt })}>
-                  <span className="th"><img src={'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg'} alt="" loading="lazy" decoding="async" width="480" height="360" /></span>
-                  <b>{tt}</b><small>{L.n}</small>
-                </button>
-              </li>
-            ))}
+            {L.vids.map(([vid, cruda]) => {
+              const [tt, de] = tituloVideo(cruda, h.ak);
+              return (
+                <li key={vid}>
+                  <button type="button" onClick={() => setVideo({ vid, tt })}>
+                    <span className="th"><img src={'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg'} alt="" loading="lazy" decoding="async" width="480" height="360" /></span>
+                    <b>{tt}</b><small>{de || L.n}</small>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}
@@ -341,9 +344,10 @@ export function Liga({ liga, id }) {
           <div className="an">
             <div>
               <h2 className="gr">Quién está por subir</h2>
-              <p>{A.suben ? 'Suben los ' + A.suben + ' primeros de este ranking' + (A.n ? ' a la ' + A.n : '') + '.' : ''}{A.po ? ' ' + (A.po === 1 ? 'El siguiente va' : 'Los ' + A.po + ' siguientes van') + ' a un repechaje.' : ''} Es
-                la tabla oficial de {siglaDe(A.sv || L.sv)}{A.of ? ' del ' + diaSin(A.of) : ''} más lo que se disputó después, con sus mismas reglas. Lo oficial lo decide su equipo.</p>
-              {A.dest && A.dest !== L.id ? <Boton tono="n" href={aLiga(A.dest)}>Ver la {A.n}</Boton> : <Boton tono="n" href={'#/sv/' + encodeURIComponent(siglaDe(L.sv))}>Ver sus eventos</Boton>}
+              <p>{A.suben ? (A.suben === 1 ? 'Sube el primero' : 'Suben los ' + enPalabras(A.suben) + ' primeros') + ' de este ranking.' : ''}{A.po ? ' ' + (A.po === 1 ? 'El siguiente va' : 'Los ' + enPalabras(A.po) + ' siguientes van') + ' a un repechaje.' : ''} Se
+                suma compitiendo en los eventos de {sv}. Es la tabla oficial de {siglaDe(A.sv || L.sv)}{A.of ? ' del ' + diaSin(A.of) : ''} más lo que se disputó después.</p>
+              <Boton tono="n" href={'#/sv/' + encodeURIComponent(siglaDe(L.sv))}>Ver sus eventos</Boton>
+              {A.dest && A.dest !== L.id ? <a className="lk" href={aLiga(A.dest)}>Ver la {A.n}</a> : null}
             </div>
             <ol>{A.filas.slice(0, 8).map((f, i) => (
               <li key={i + f[0]} className={f[4] && f[4] === h.miK ? 'soy' : ''}>
