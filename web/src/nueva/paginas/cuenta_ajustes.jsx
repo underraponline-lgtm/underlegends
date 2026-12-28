@@ -6,8 +6,8 @@
 // y la privacidad (`mi-foto`, `mis-batallas`, `cm-mio`, `muro-mio`). Lo que es una lista o un trámite se abre en una ventana con la
 // pieza de hoy (`Parte` de web/src/cuenta.jsx). Lo de este dispositivo vive en `lg:ajustes` y en `lg:ajx` (../ajustes_nueva.js).
 //
-// ⚠️ De la maqueta NO se dibuja lo que todavía no existe (un botón que no hace nada es peor que no tenerlo): tu ciudad, bloqueados,
-// retos y duplas, los avisos por tipo, los videos que empiezan solos, quién te comenta y la lista de dispositivos abiertos.
+// Retos y duplas, Bloqueados, los avisos por tipo, quién te comenta y tus dispositivos: ./cuenta_gustos.jsx.
+// ⚠️ De la maqueta NO se dibuja «Mostrar cuando estoy rapeando»: «¿Quién rapea ahora?» cuenta cuántos hay y nunca dice quiénes.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Parte } from '../../cuenta.jsx';
 import { ParteBuzon } from '../../buzon_ajuste.jsx';
@@ -23,6 +23,7 @@ import { Ventana } from '../ventana.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
 import { armarCal, hacerEstado, tituloDe } from './eventos_util.jsx';
 import { gpsGuardado, guardarGps, hoyET, sin } from './plazas_util.jsx';
+import { AvisosPorTipo, BajarDatos, Bloqueados, Dispositivos, QuienComenta, RetosYDuplas, cuantos, resReta, useAnotado, useGustos } from './cuenta_gustos.jsx';
 import cssHoy from './cuenta_hoy.css?inline';
 import { Hoy, W, ajustes, guardarAjustes, leer, llano, salir, useCuentaEst } from './cuenta_util.jsx';
 
@@ -244,13 +245,14 @@ function TuLobby() {
 }
 /** El hilo de avisos, con la forma de aquí (la pieza de hoy pide una `Caja` para dibujarse) */
 const Caja = ({ d, children }) => <div className="zhy">{children}{d ? <small>{d}</small> : null}</div>;
-function Avisos({ camp, svs, dc }) {
-  const on = camp ? !!camp.activa : !!leer('campana:activada', false);
+function Avisos({ camp, svs, dc, gu, an }) {
+  const on = camp ? !!camp.activa : !!leer('campana:activada', false), irEv = () => { location.hash = '#/eventos/avisos'; };
+  const cuales = on ? (svs.length ? svs.map(siglaDe).join(', ') : 'De todos los servidores') : 'Al minuto de que un servidor anuncia uno';
   return (
     <><h4 className="ajg">De qué te avisamos</h4>
-      <Ir t={on ? 'Eventos nuevos de tus servidores' : 'Prender los avisos aquí'} d={on ? (svs.length ? svs.map(siglaDe).join(', ') : 'De todos los servidores') + '. Toca para cambiarlos' : 'Al minuto de que un servidor anuncia un evento'} href="#/eventos/avisos" />
-      <ParteBuzon Caja={Caja} dc={dc} />
-      <p className="ajp">Cuando te toca batalla y 15 minutos antes de un evento donde te anotaste, te avisamos siempre.</p></>
+      {dc ? <AvisosPorTipo G={gu[0]} pon={gu[1]} Op={Op} Sw={Sw} eventos={on} svs={cuales} irEventos={irEv} anotado={an[0]} ponAnotado={an[1]} />
+        : <Ir t={on ? 'Eventos nuevos de tus servidores' : 'Prender los avisos aquí'} d={cuales + (on ? '. Toca para cambiarlos' : '')} href="#/eventos/avisos" />}
+      <ParteBuzon Caja={Caja} dc={dc} /></>
   );
 }
 const LETRAS = [[0, 'Normal', 26], [1, 'Grande', 36], [2, 'Muy grande', 48]];
@@ -316,7 +318,7 @@ function useRemoto(dc, ruta, lee) {
   const pon = (c) => Promise.resolve(W.conCuenta(ruta, c, 's')).then((j) => { if (j && j.ok) { setSt(j); return ''; } return j && j.error === 'espera' ? 'Ya lo cambiaste muchas veces hoy: prueba mañana.' : 'No se pudo. Prueba de nuevo.'; }).catch(() => 'No se pudo. Prueba de nuevo.');
   return [st && st.ok ? lee(st) : null, pon];
 }
-function Privacidad({ dc, est, abrir }) {
+function Privacidad({ dc, est, abrir, gu }) {
   const id = dc && dc.id;
   useEffect(() => { if (id) { if (W.pedirMiFoto) W.pedirMiFoto(); if (W.pedirMisBatallas) W.pedirMisBatallas(); } }, [id]);
   const [cara, ponCara] = useRemoto(dc, '/api/avisos/cm-mio', (s) => s.estado !== 'no');
@@ -331,14 +333,16 @@ function Privacidad({ dc, est, abrir }) {
       {F && F.video ? <Sw t="Usar una foto mía en los videos" d="Si lo apagas, los videos no usan la foto que te haya puesto la Liga" v={!F.video.no} quieto={e.va} alCambiar={(x) => { if (W.cuentaMiFoto) W.cuentaMiFoto(undefined, x); }} /> : null}
       {cara != null ? <Sw t="Dejar que la Liga comente con mi foto" d="Sales con la etiqueta «simulado». Si lo apagas, no apareces en ninguno" v={cara} alCambiar={(x) => dice(ponCara({ quiero: x }))} /> : null}
       {publ != null ? <Sw t="Publicar lo mío solo" d="Cuando ganas, subes o cazas a alguien" v={publ} alCambiar={(x) => dice(ponPubl({ publicar: x }))} /> : null}
+      <QuienComenta G={gu[0]} pon={gu[1]} Op={Op} />
       <p role="status">{e.error || b.error || msg}</p>
+      <BajarDatos Ir={Ir} />
       <Ir t="Mis datos" d="Qué guarda la Liga de ti y cómo borrarlo" href="/privacidad" /></>
   );
 }
-function Seguridad() {
+function Seguridad({ gu }) {
   const [seguro, setSeguro] = useState(false);
   return (
-    <><div className="ajv2"><p><b>Este dispositivo</b>Abierta ahora</p></div>
+    <><Dispositivos G={gu[0]} pon={gu[1]} Sw={Sw} Ir={Ir} />
       <Ir t="Cerrar mi cuenta aquí" d="Vuelves a entrar cuando quieras" onClick={salir} />
       <Ir t={seguro ? 'Sí, olvidar este dispositivo' : 'Olvidar este dispositivo'} d={seguro ? 'Toca otra vez para confirmar' : 'Borra de aquí quién eres, tus ajustes y tus avisos. Tu cuenta no se toca'} onClick={() => { if (seguro && W.cuentaOlvidarTodo) W.cuentaOlvidarTodo(); else setSeguro(true); }} />
       <Ir pel t="Borrar mi cuenta" d="Borra tus tarjetas, tu foto y todo lo tuyo. No se puede deshacer" href="/privacidad" /></>
@@ -382,6 +386,7 @@ export default function Ajustes({ liga, dc, abre, ir }) {
   const acc = nAx ? (nAx === 1 ? '1 prendido' : nAx + ' prendidos') : aj.letra ? 'Letra ' + LETRAS[aj.letra][1].toLowerCase() : 'Normal';
   const tema = X.tsv ? siglaDe(X.tsv) : X.m != null || X.v != null || X.f ? 'La tuya' : 'La Liga';
   const abrir = setVen;
+  const gu = useGustos(dc), an = useAnotado(dc), gG = gu[0] && gu[0].g, nAv = cuantos(gu[0], avisos, an[0]), nSes = ((gu[0] && gu[0].ses) || []).length, nBl = ((gu[0] && gu[0].bloq) || []).length;
   const fondos = useFondos(), fPer = { auto: 'El de la Liga', bandera: 'Tu bandera', servidor: 'Tu servidor', crew: 'Tu crew', mia: 'Tu imagen' }[eleccion(fondos && fondos[k], 'perfil')] || 'El de la Liga';
   const crL = liga.crewDe ? liga.crewDe(liga.T[k] || yo) : null;
   const G = [
@@ -397,11 +402,13 @@ export default function Ajustes({ liga, dc, abre, ir }) {
         ['servidor', 'Tu servidor', 'servidor comunidad casa representas cambiar', sv ? siglaDe(sv) : 'Sin elegir', () => <TuServidor liga={liga} k={k} sv={sv} abrir={abrir} />],
         verificado ? ['crew', 'Tu crew', 'crew equipo grupo invitaciones invitar salir', crew && crew.c ? limpio(crew.c.nombre) : 'Sin crew', () => <TuCrew liga={liga} k={k} ir={ir} abrir={abrir} cr={crL} />] : null,
         ['siguiendo', 'A quién sigues', 'seguidores siguiendo organizadores', String(sigue), () => <><Ir t={'Sigues a ' + sigue} d="Raperos, servidores y organizadores" onClick={() => abrir('siguiendo')} />{me && me.n ? <Ir t={'Te siguen ' + me.n} d="Sólo tú ves la lista" onClick={() => abrir('siguiendo')} /> : null}<Ir t="Gente que te puede gustar" d="Rivales y compañeros de tus eventos" onClick={() => abrir('siguiendo')} /></>],
+        verificado ? ['retos', 'Retos y duplas', 'retar rival practicar pareja horario dupla 2vs2 disponible', resReta(gu[0]), () => <RetosYDuplas G={gu[0]} pon={gu[1]} Op={Op} Sw={Sw} />] : null,
+        dc ? ['bloqueados', 'Bloqueados', 'bloquear acoso molestan molesta insulta hater quitar', nBl ? String(nBl) : 'Nadie', () => <Bloqueados liga={liga} G={gu[0]} pon={gu[1]} Ca={Ca} Ir={Ir} />] : null,
       ]],
     ['La página', <b key="a" className="gr" aria-hidden="true">Aa</b>, tema + ', ' + minus(acc).replace(/^normal$/, 'letra normal') + ', avisos ' + (avisos ? 'prendidos' : 'apagados'), [
       ['pagina', 'Personaliza tu página', 'tema oscuro claro color fondo apariencia', tema, () => <Personaliza liga={liga} prem={prem} sv={sv} ir={ir} />],
       ['lobby', 'Tu Lobby', 'inicio orden secciones esconder portada', X.pri === 'ev' ? 'Eventos de hoy' : X.pri === 'ah' ? 'Quién rapea ahora' : 'Tu tarjeta', () => <TuLobby />],
-      ['avisos', 'Avisos', 'notificaciones eventos buzón recordatorio campana hilo', avisos ? 'Prendidos' : 'Apagados', () => <Avisos camp={camp} svs={leer('campana:svs', []) || []} dc={dc} />],
+      ['avisos', 'Avisos', 'notificaciones eventos buzón recordatorio campana hilo resultados retar racha drops no molestar', gG ? nAv + ' de 7' : avisos ? 'Prendidos' : 'Apagados', () => <Avisos camp={camp} svs={leer('campana:svs', []) || []} dc={dc} gu={gu} an={an} />],
       ['accesibilidad', 'Accesibilidad', 'letra grande contraste colores daltónico daltonismo animaciones movimiento leer ver', acc, () => <Accesibilidad />],
       ['radio', 'Radio y sonidos', 'radio música cancion volumen sonidos silencio', X.noradio ? 'Radio apagada' : 'Radio a la ' + (X.lado === 'd' ? 'derecha' : 'izquierda'), () => <Radio />],
       ['datos', 'Videos y datos', 'videos wifi megas internet lento reproducir', X.datos ? 'Gasta menos' : { si: 'Siempre', no: 'Nunca' }[X.solos] || 'Con wifi', () => <VideosYDatos />],
@@ -413,8 +420,8 @@ export default function Ajustes({ liga, dc, abre, ir }) {
       dc ? ['premium', 'Premium', 'premium pase aka letra nombre', prem ? 'Prendido' : 'Sin prender', () => (prem
         ? <><p><b>Eres Premium.</b> Tu nombre lleva su letra, cada nivel del Pase te da otro premio, ves todas las plazas, personalizas la página y subes tu propia imagen de fondo.</p><Ir t="Lo que te da" d="Todo, en una página" href="#/premium" /><Ir t="Elegir mi letra" d="La de tu nombre" href="#/inventario/temporada/nombre" /></>
         : <><p><b>Todavía no tienes Premium.</b> Con él personalizas la página, subes tu propio fondo, ves todas las plazas y ganas otro premio en cada nivel del Pase.</p><button type="button" className="bt k" onClick={() => ir('pase/premium')}>Ver Premium</button></>)] : null,
-      dc ? ['privacidad', 'Privacidad y datos', 'ocultar foto comentarios datos batallas publicar grabar videos borrar', est.MIBATS && est.MIBATS.no ? 'Tus batallas no se publican' : 'Tu foto y tus batallas', () => <Privacidad dc={dc} est={est} abrir={abrir} />] : null,
-      dc ? ['seguridad', 'Seguridad', 'dispositivos sesión cerrar celular borrar cuenta', 'Este dispositivo', () => <Seguridad />] : null,
+      dc ? ['privacidad', 'Privacidad y datos', 'ocultar foto comentarios datos batallas publicar grabar videos borrar', est.MIBATS && est.MIBATS.no ? 'Tus batallas no se publican' : gG ? 'Comentan: ' + { t: 'todos', s: 'quien yo sigo', n: 'nadie' }[gG.comentan] : 'Tu foto y tus batallas', () => <Privacidad dc={dc} est={est} abrir={abrir} gu={gu} />] : null,
+      dc ? ['seguridad', 'Seguridad', 'dispositivos sesión cerrar celular borrar cuenta', nSes > 1 ? nSes + ' dispositivos' : 'Este dispositivo', () => <Seguridad gu={gu} />] : null,
       ['algo-mal', 'Soporte', 'ayuda país error guía novedades términos cuenta perdida introducción premio hackearon', 'Pide ayuda', () => <Soporte dc={dc} abrir={abrir} />],
     ]],
   ].map((g) => [g[0], g[1], g[2], g[3].filter(Boolean)]).filter((g) => g[3].length);

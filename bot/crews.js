@@ -51,6 +51,7 @@
 // la página y los MES AWARDS (`bot/crews_vivas.py`).
 
 import * as EP from './escudo_piezas.js';
+import { bloqueo } from './gustos.js';
 import * as CC from './crew_carta.js';
 
 export const CREW_MAX = 20;
@@ -1117,6 +1118,8 @@ export function crewAccion(o, d) {
     const suyo = miembroDe(o, a2);
     if (suyo && suyo.crew === c.id) return mal('ya_en_crew', 409);
     if (suyo && !recibe(o, a2)) return mal('no_recibe', 409);
+    // 🔒 a quien te bloqueó no lo invitas, y no se le dice por qué (bot/gustos.js)
+    if (o.quienesDeClave && o.quienesDeClave(a2).some((q) => bloqueo(o, q, k))) return mal('no_recibe', 409);
     if (cuantos(o, c.id) >= CREW_MAX) return mal('llena', 409, { max: CREW_MAX });
     if (fila(o, 'SELECT 1 AS x FROM crew_inv WHERE crew = ? AND k = ? AND t > ?', c.id, a2, ahora - VENCE_MS)) return { ok: true, ya: true };
     if (!o.cuentaCambio(quien, 'crew-inv', INV_DIA)) return mal('espera_dia', 429);

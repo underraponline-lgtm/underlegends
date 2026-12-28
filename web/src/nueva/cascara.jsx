@@ -259,39 +259,7 @@ function Yo({ liga, dc, ir, cerrar }) {
   );
 }
 
-/** El buscador: raperos de la tabla, servidores y crews, por nombre. Sin texto no lista nada */
-function Buscar({ liga, ir, cerrar }) {
-  const [q, setQ] = useState('');
-  const caja = useRef(null);
-  useEffect(() => { const t = setTimeout(() => { if (caja.current) caja.current.focus(); }, 60); return () => clearTimeout(t); }, []);
-  const res = useMemo(() => {
-    const s = norm(q).toLowerCase().trim();
-    if (s.length < 2) return [];
-    const da = (n) => { const x = norm(limpio(n)).toLowerCase(); return x.startsWith(s) ? 2 : x.includes(s) ? 1 : 0; };
-    const out = [];
-    (liga.d.tabla || []).forEach((f) => { const p = da(f.n); if (p) out.push({ p, tipo: 'r', k: f.k, n: limpio(f.n), cc: f.cc, sub: f.pos ? 'Puesto ' + f.pos : '', ruta: 'r/' + encodeURIComponent(f.k) }); });
-    Object.values(liga.svs || {}).forEach((x) => { const p = Math.max(da(x.nombre || ''), da(siglaDe(x.sv))); if (p) out.push({ p, tipo: 'sv', sv: x.sv, n: x.nombre || siglaDe(x.sv), sub: 'Servidor', ruta: 'sv/' + encodeURIComponent(siglaDe(x.sv)) }); });
-    (liga.d.crews || []).forEach((c) => { const p = da(c.crew); if (p) out.push({ p, tipo: 'crew', n: limpio(c.crew), sub: 'Crew', ruta: 'crew/' + encodeURIComponent(c.clave || c.crew) }); });
-    return out.sort((a, b) => b.p - a.p || a.n.length - b.n.length).slice(0, 12);
-  }, [q, liga]);
-  const va = (r) => { cerrar(); ir(r); };
-  return (
-    <div id="h-bus">
-      <form id="bfo" role="search" onSubmit={(e) => { e.preventDefault(); if (res[0]) va(res[0].ruta); }}>
-        <label className="ocu" htmlFor="bin">Qué buscas</label>
-        <input id="bin" ref={caja} type="text" inputMode="search" placeholder="Un rapero, una crew, un servidor" autoComplete="off" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} />
-      </form>
-      <p className="gra" id="bno" role="status">{q.trim().length >= 2 && !res.length ? 'No encontré a nadie con ese nombre.' : ''}</p>
-      <ul id="bre">{res.map((x) => (
-        <li key={x.tipo + x.ruta}><button type="button" className="fi" onClick={() => va(x.ruta)}>
-          {x.tipo === 'r' ? <Cara k={x.k} n={x.n} t={54} /> : x.tipo === 'sv' ? <Escudo sv={x.sv} t={54} /> : <img src="/ul.png" alt="" className="cua2" loading="lazy" />}
-          <span><b>{x.n}</b>{x.sub}</span>
-          {x.tipo === 'r' ? <Bandera cc={x.cc} /> : null}
-        </button></li>
-      ))}</ul>
-    </div>
-  );
-}
+const Buscar = lazy(() => import('./busca.jsx'));
 
 // ── el pie ──
 // el orden de la maqueta
@@ -420,7 +388,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       <Hoja abierta={hoja === 'avi'} alCerrar={cerrar} titulo="Avisos" lado="der">{hoja === 'avi' ? <Avisos B={B} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <Hoja abierta={hoja === 'yo'} alCerrar={cerrar} etiqueta="Tu cuenta" lado="der" fondo={muro && !dc ? muro : 'negro'}>{hoja === 'yo' ? <Yo liga={liga} dc={dc} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <RedesPremio abierta={hoja === 'red'} alCerrar={cerrar} ir={ir} />
-      <Hoja abierta={hoja === 'bus'} alCerrar={cerrar} etiqueta="Buscar" lado="arr">{hoja === 'bus' ? <Buscar liga={liga} ir={ir} cerrar={cerrar} /> : null}</Hoja>
+      <Hoja abierta={hoja === 'bus'} alCerrar={cerrar} etiqueta="Buscar" lado="arr">{hoja === 'bus' ? <Suspense fallback={null}><Buscar liga={liga} ir={ir} cerrar={cerrar} menu={MENU} /></Suspense> : null}</Hoja>
     </>
   );
 }

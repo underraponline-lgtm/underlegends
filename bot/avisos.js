@@ -102,6 +102,8 @@ import * as MV from './muro_votos.js';
 import * as AW from './anotarse.js';
 // ✒️ un tag para cada quien (27/12/2026). Apagado de fábrica. bot/tag_propio.js
 import * as TP from './tag_propio.js';
+// ⚙️ lo que cada quien elige de su cuenta (28/12/2026): bot/gustos.js
+import * as GU from './gustos.js';
 // 📻 la radio (27/12/2026): prendida o no, desde dónde va cada canal y qué se quitó. bot/radio.js
 import * as RD from './radio.js';
 // 🎁 los premios por seguir nuestras redes, por escalones (27/12/2026). Apagado de fábrica. bot/redes_premio.js
@@ -11556,6 +11558,7 @@ export class Avisos {
       MV.tablas(this.sql);
       AW.tablas(this.sql);
       TP.tablas(this.sql);
+      GU.tablas(this.sql);
       RDP.tablas(this.sql);
       // 🚀 los videos lanzados a las redes a mano: cada pedido, y cómo le fue en cada red. Ver bot/lanzar.js
       LZ.tablas(this.sql);
@@ -13151,6 +13154,7 @@ export class Avisos {
         const rr = RDP.rutaObjeto(this, ruta, d || {}, { azar, rarezaDrop, rarezaNido, STAR_MIN, NIDO_MIN });
         if (rr) return json(rr);
       }
+      if (ruta.startsWith('/gustos-')) { const rg = await GU.rutaObjeto(this, ruta, d || {}, () => this.tablasQuien()); if (rg) return json(rg); }
       if (ruta.startsWith('/tag-propio-')) { const rt = await TP.rutaObjeto(this, ruta, d || {}); if (rt) return json(rt); }
       if (ruta.startsWith('/anotarse-')) { const ra = await AW.rutaObjeto(this, ruta, d || {}); if (ra) return json(ra); }
       if (ruta === '/muro-voto') return json(MV.votar(this, d));
@@ -13328,6 +13332,7 @@ export class Avisos {
       if (ruta === '/ref') { const v = d.accion === 'llegue' ? this.refLlegue(d) : this.refMio(d); return json(v, v.error ? 400 : 200); }
       if (ruta === '/libres') return json(this.libresDe(String(d.quien || '')));
       if (ruta === '/libre-crear' || ruta === '/libre-resultado' || ruta === '/libre-cancelar') {
+        if (ruta === '/libre-crear' && !(await this.recibeReto(d))) return json({ error: 'no_recibe' }, 403);
         const v = ruta === '/libre-crear' ? this.libreCrear(d) : ruta === '/libre-resultado' ? this.libreResultado(d) : this.libreCancelar(d);
         return json(v, v.error ? 400 : 200);
       }
@@ -16225,7 +16230,7 @@ export class Avisos {
     cands.sort((a, b) => (a.tipo === 'ahora' ? 0 : 1) - (b.tipo === 'ahora' ? 0 : 1) || a.n - b.n);
     let enviados = 0, pedidos = 0, sinVinculo = 0, enLlamada = 0, privados = 0, cerrados = 0;
     for (const c of cands) {
-      const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', c.did).toArray();
+      const subs = GU.subsDe(this, c.did, 'turno', ahora);
       // 🔔 si lo pidió con el botón, también por privado: una vez por aviso, no los tres toques de «¡Te toca!»
       const dm = c.n === 1 ? TB.pide(this, c.ev, c.did) : '';
       if (!subs.length && !dm) { sinVinculo++; continue; }
@@ -17715,7 +17720,7 @@ export class Avisos {
     for (const quien of quienes) {
       const id = 'lv:' + b.id + ':' + quien;
       if (this.yaHecho(id)) continue;
-      const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', quien).toArray();
+      const subs = GU.subsDe(this, quien, 'liga', ahora);
       if (pedidos + subs.length > TOPE_LIGAS && pedidos) { quedan++; continue; }
       this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', id, ahora);
       this.aBandeja(quien, 'lv:' + b.id, 'liga', titulo.slice(0, 120), cuerpo.slice(0, 240), url, '', ahora);
@@ -17977,7 +17982,7 @@ export class Avisos {
     let enviados = 0;
     for (const f of filas) {
       this.sql.exec('UPDATE org_cola SET hecho = 1 WHERE id = ?', f.id);
-      const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', f.quien).toArray();
+      const subs = GU.subsDe(this, f.quien, 'seguidos', ahora);
       if (!subs.length) continue;
       const c = cuerpoPersonal({ id: f.clave, titulo: f.titulo, cuerpo: f.cuerpo, url: f.url });
       const estados = await Promise.all(subs.map((s) => empujar(s, c, { ttl: 6 * 3600, topic: f.clave.slice(0, 32) }, this.env, new Map())));
@@ -18469,6 +18474,7 @@ export class Avisos {
     try { MV.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await AW.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { await TP.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
+    try { GU.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { RDP.olvidar(this, String(d.quien)); } catch (e) { /* sin las tablas */ }
     try { ESC.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
     try { BB.olvidar(this, String(d.quien)); } catch (e) { /* sin la tabla */ }
@@ -20319,7 +20325,7 @@ export class Avisos {
       for (const f of fs) {
         const id = 'sg:' + c.pub + ':' + f.quien;
         if (this.yaHecho(id)) continue;
-        const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', f.quien).toArray();
+        const subs = GU.subsDe(this, f.quien, 'seguidos', ahora);
         if (pedidos + subs.length > TOPE_SEGUIDOS && pedidos) { quedan++; todos = false; continue; }
         this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', id, ahora);
         // 🔔 y a su bandeja, con la cara de quien ganó (ver `aBandeja()`)
@@ -20357,7 +20363,7 @@ export class Avisos {
       for (const q of this.quienesDeClave(c.k)) {
         this.aBandeja(q, 'tv:' + c.pub, 'tuvideo', c.titulo, c.cuerpo, c.url, c.k, c.t || ahora);
         bandeja++;
-        const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', q).toArray();
+        const subs = GU.subsDe(this, q, 'result', ahora);
         if (!subs.length) continue;
         const cuerpo = cuerpoPersonal({ id: 'tv' + c.pub, titulo: c.titulo, cuerpo: c.cuerpo, url: c.url });
         const estados = await Promise.all(subs.map((s) => empujar(s, cuerpo, { ttl: 24 * 3600, topic: ('tv' + c.pub).slice(0, 32) }, this.env, new Map())));
@@ -20422,7 +20428,7 @@ export class Avisos {
       for (const f of fs) {
         const id = 'lg:' + it.id + ':' + f.quien;
         if (this.yaHecho(id)) continue;
-        const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', f.quien).toArray();
+        const subs = GU.subsDe(this, f.quien, 'liga', ahora);
         if (pedidos + subs.length > TOPE_LIGAS && pedidos) { quedan++; todos = false; continue; }
         this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', id, ahora);
         this.aBandeja(f.quien, 'lg:' + it.id, 'liga', String(it.titulo || '').slice(0, 120), String(it.cuerpo || '').slice(0, 240),
@@ -20483,7 +20489,7 @@ export class Avisos {
       if (ult && ahora - ult.t < SEGUIDOR_ENTRE) continue;      // espera su hora: siguen anotados
       if (pedidos >= TOPE_NUEVOS_SEGUIDORES) { quedan++; continue; }
       const did = await this.cuentaDe(a, ahora, idx);
-      const subs = did ? this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', did).toArray() : [];
+      const subs = did ? GU.subsDe(this, did, 'social', ahora) : [];
       // ⚠️ se anota antes de mandar (dos minutos que se pisan no avisan dos veces); sin cuenta o sin dispositivo, también:
       // un aviso que no tiene adónde ir no se guarda para después
       for (const f of fs) listo(a, f.quien);
@@ -20703,16 +20709,9 @@ export class Avisos {
     return { ok: true, n };
   }
 
-  /**
-   * 🔁 PASAR TODO DE UNA CUENTA A OTRA (Dlx, 17/10/2026, «Todo»: perdió su cuenta de Discord y tiene una nueva). Las mismas
-   * tablas que borra «olvidarme» (`olvidar()`), pero en vez de borrar se mudan: si la nueva ya tiene lo mismo (votó la
-   * misma encuesta, sigue al mismo), queda lo de la nueva. Las sesiones de la vieja se cierran: ya no entra como él.
-   * Lo llama el ciclo con su clave, después de pasar la fila de la Lista (`bot/pedidos.py`).
-   */
-  async mudarCuenta(d) {
-    const viejo = String((d && d.viejo) || ''), nuevo = String((d && d.nuevo) || '');
-    if (!/^[0-9]{5,25}$/.test(viejo) || !/^[0-9]{5,25}$/.test(nuevo) || viejo === nuevo) return { error: 'faltan datos' };
-    const tablas = ['subs', 'votos', 'liga_voto', 'tienda', 'precios', 'sigue', 'servidor', 'activo', 'jugo_temp', 'foto_oculta', 'batallas_no',
+  /** Las tablas donde hay algo de una persona, por la columna `quien`: para pasar de cuenta y para darle su copia */
+  tablasQuien() {
+    return ['subs', 'votos', 'liga_voto', 'tienda', 'precios', 'sigue', 'servidor', 'activo', 'jugo_temp', 'foto_oculta', 'batallas_no',
       'reportes', 'aplausos', 'pase_hecho', 'pase_vivo', 'pase_log', 'pase_hito', 'xp_log', 'promo_visto', 'promo_extra',
       'uso', 'bandeja', 'fondos', 'fotos_carta', 'postulaciones', 'sigue_org', 'sigue_sv', 'org_cola', 'videos_pedidos',
       'videos_reportes', 'agenda', 'cambios_dia', 'apostado', 'qg_voto', 'roles_manual', 'liga_sigue', 'publico',
@@ -20754,10 +20753,23 @@ export class Avisos {
       ...AW.TABLAS_QUIEN,
       // ✒️ y sus tags
       ...TP.TABLAS_QUIEN,
+      ...GU.TABLAS_QUIEN,
       // 🎁 y qué redes sigue y qué escalones ya cobró: en la cuenta nueva no los cobra otra vez
       ...RDP.TABLAS_QUIEN,
       // 🚀 y quién lanzó cada video a las redes
       ...LZ.TABLAS_QUIEN];
+  }
+
+  /**
+   * 🔁 PASAR TODO DE UNA CUENTA A OTRA (Dlx, 17/10/2026, «Todo»: perdió su cuenta de Discord y tiene una nueva). Las mismas
+   * tablas que borra «olvidarme» (`olvidar()`), pero en vez de borrar se mudan: si la nueva ya tiene lo mismo (votó la
+   * misma encuesta, sigue al mismo), queda lo de la nueva. Las sesiones de la vieja se cierran: ya no entra como él.
+   * Lo llama el ciclo con su clave, después de pasar la fila de la Lista (`bot/pedidos.py`).
+   */
+  async mudarCuenta(d) {
+    const viejo = String((d && d.viejo) || ''), nuevo = String((d && d.nuevo) || '');
+    if (!/^[0-9]{5,25}$/.test(viejo) || !/^[0-9]{5,25}$/.test(nuevo) || viejo === nuevo) return { error: 'faltan datos' };
+    const tablas = this.tablasQuien();
     const movidas = {}, fallas = [];
     // 🔴 LAS CLAVES DE LA TIENDA LLEVAN EL ID ADENTRO (pasada del 19/10/2026): `rhito:<id>:…`, `racha:<id>:…`,
     // `rdia:<día>:<id>`, `bien:<id>:<paso>`, `pase:…:<id>:<nivel>`… Pasaba la fila a la cuenta nueva con la clave vieja,
@@ -20899,6 +20911,25 @@ export class Avisos {
     return json({ ok: true, id: p.id, n, e, por, ya: !r.rowsWritten, t: ahora });
   }
 
+  /** ¿`k` no puede comentar acá? El primero de la publicación manda con lo que eligió; los demás, sólo si lo bloquearon */
+  async noRecibe(p, resp, quien, k, ahora) {
+    try {
+      const todos = Array.isArray(p.ks) ? p.ks : [], ks = todos.filter(claveValida), nn = Array.isArray(p.quien) ? p.quien : [];
+      if (ks.length && ks.indexOf(k) < 0) {
+        const idx = await this.indiceNombres(ahora);
+        for (let i = 0; i < ks.length; i++) {
+          const did = await this.cuentaDe(ks[i], ahora, idx, nn[todos.indexOf(ks[i])]);
+          if (did && did !== quien && (i ? GU.bloqueo(this, did, k) : !GU.puede(this, did, k, 'comentan'))) return true;
+        }
+      }
+      if (/^c[0-9]+$/.test(resp)) {
+        const a = this.sql.exec('SELECT quien FROM comentario WHERE id = ?', Number(resp.slice(1))).toArray()[0];
+        if (a && a.quien !== quien && GU.bloqueo(this, a.quien, k)) return true;
+      }
+    } catch (e) { /* una falla nuestra no frena el comentario */ }
+    return false;
+  }
+
   /**
    * 💬 UN COMENTARIO DE VERDAD (ver `validarComentario()`). Con tope por día, sin repetir el mismo texto en la misma
    * publicación, y con aviso a la bandeja de cada dueño de la publicación —nunca a uno mismo—: el aviso se pisa
@@ -20920,6 +20951,8 @@ export class Avisos {
     // 🔇 en silencio (Mods, 22/12/2026): no comenta hasta esa hora
     const callado = MA.silenciado(this, quien, ahora);
     if (callado) return json({ error: 'silenciado', hasta: callado }, 403);
+    // 🔒 de quien es la publicación, o a quien le contestas, lo bloqueó o no recibe comentarios (bot/gustos.js)
+    if (await this.noRecibe(p, resp, quien, k, ahora)) return json({ error: 'no_recibe' }, 403);
     if (igual) return json({ ok: true, ya: true, c: igual.id, k: igual.k, n: igual.n, tx: igual.tx, resp: igual.resp, t: igual.t });
     if (!this.cuentaCambio(quien, 'comentario', COMENT_DIA)) return json({ error: 'espera' }, 429);
     let n = '';
@@ -21152,6 +21185,22 @@ export class Avisos {
   }
 
   // ── ⚔️ LAS BATALLAS LIBRES ─────────────────────────────────────────────
+  /** 📲 Un toque al celular de estas cuentas, si no callaron ese tipo (bot/gustos.js). No frena a quien lo pide */
+  alCelular(quienes, tipo, id, titulo, cuerpo, url, ahora = Date.now()) {
+    if (this.pausada()) return Promise.resolve(0);
+    const c = cuerpoPersonal({ id, titulo, cuerpo, url });
+    return Promise.all(quienes.flatMap((q) => GU.subsDe(this, q, tipo, ahora)).slice(0, 10).map((s) => empujar(s, c, { ttl: 6 * 3600, topic: id.slice(0, 32) }, this.env, new Map())
+      .then((e) => { if (MUERTA(e)) this.sql.exec('DELETE FROM subs WHERE id = ?', s.id); return e; }))).catch(() => 0);
+  }
+  /** 🔒 ¿Ese rival recibe retos de quien reta? (Ajustes → Retos y duplas, Bloqueados: bot/gustos.js) */
+  async recibeReto(d) {
+    try {
+      const a = this.claveDe(String(d.quien || '')), b = String(d.rival || ''), ahora = Date.now();
+      if (!a || !claveValida(b) || a === b) return true;                       // lo contesta `libreCrear()`
+      const did = await this.cuentaDe(b, ahora, await this.indiceNombres(ahora));
+      return !did || GU.puede(this, did, a, 'retan');
+    } catch (e) { return true; }
+  }
   /** Retar (`/avisos/libre-crear`): `rival` es su clave y `t` la hora (ISO). Hasta 3 pendientes por persona, una por pareja */
   libreCrear(d) {
     const quien = String(d.quien || '');
@@ -21171,6 +21220,7 @@ export class Avisos {
     const id = this.sql.exec('SELECT last_insert_rowid() AS id').toArray()[0].id;
     // 🔔 a quien retaron le llega a su bandeja (la campana de la página; nunca por DM)
     for (const q of this.quienesDeClave(b)) this.aBandeja(q, 'libre:' + id, 'libre', '⚔️ Te retaron a una batalla libre', 'Míralo en tu Inicio: cuando la disputen, cada uno dice quién ganó.', '/freestyle-rap/', a, ahora);
+    this.alCelular(this.quienesDeClave(b), 'reto', 'lb' + id, '⚔️ Te retaron a una batalla libre', 'Entra a tu Inicio para ver quién y a qué hora.', '/freestyle-rap/', ahora);
     return { ok: true, id, libres: this.libresDe(quien).libres };
   }
 
@@ -21881,7 +21931,7 @@ export class Avisos {
       const c = cuerpoPersonal({ id: 'ap' + f.id, titulo, cuerpo, url: HUB + '/freestyle-rap/publicaciones' });
       let llego = 0, reintentar = false;
       for (const did of dids) {
-        const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', did).toArray();
+        const subs = GU.subsDe(this, did, 'social', ahora);
         if (!subs.length) { sinVinculo++; continue; }
         pedidos += subs.length;
         const estados = await Promise.all(subs.map((s) => empujar(s, c,
@@ -23853,6 +23903,7 @@ export class Avisos {
       // (por `vence`, que se corre con el uso: por `t` caía el celular de siempre, 22/12/2026)
       this.sql.exec('DELETE FROM sesiones WHERE quien = ? AND h NOT IN ' +
         '(SELECT h FROM sesiones WHERE quien = ? ORDER BY vence DESC, t DESC LIMIT 10)', String(d.quien), String(d.quien));
+      GU.entro(this, String(d.quien), ahora);
       // 🪪 y su nombre de Discord, para «quién está en la página» (23/11/2026, ver `cuenta_nombre`)
       const n = typeof d.n === 'string' ? d.n.replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40) : '';
       if (n && !FUERA_DE_NUMEROS.has(String(d.quien))) {
@@ -24272,7 +24323,7 @@ export class Avisos {
       if (this.yaHecho(idA)) continue;
       const a = texto(q, lo, idA);
       if (!a) { this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', idA, ahora); continue; }
-      const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', q).toArray();
+      const subs = GU.subsDe(this, q, 'result', ahora);
       if (pedidos + subs.length > TOPE_MES && pedidos) { quedan++; continue; }
       this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', idA, ahora);
       this.aBandeja(q, idA, 'personal', a.titulo, a.cuerpo, a.url, '', ahora);
@@ -24316,8 +24367,7 @@ export class Avisos {
         }
         continue;
       }
-      const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?',
-        String(a.quien)).toArray();
+      const subs = GU.subsDe(this, String(a.quien), 'result', ahora);
       // 🔴 CON TOPE POR MINUTO: el vigía comparte con la lectura de los canales
       // el tope de pedidos de una invocación, y pasado ese tope `empujar()`
       // devuelve 0 sin mandar nada. Lo que no entra, sale al minuto siguiente.
@@ -24382,7 +24432,7 @@ export class Avisos {
       if (!r) continue;
       const id = 'racha-aviso:' + quien + ':' + hoy;
       if (this.yaHecho(id)) continue;
-      const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', quien).toArray();
+      const subs = GU.subsDe(this, quien, 'drops', ahora);
       if (!subs.length) continue;
       if (pedidos + subs.length > TOPE_PERSONALES && pedidos) { quedan++; continue; }
       this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', id, ahora);
@@ -25858,7 +25908,7 @@ export class Avisos {
       if (nivel >= P.cfg.niveles) continue;
       const falta = P.cfg.umbrales[nivel] - xp;
       const pend = this.paseLista(quien, this.semanalesDe(P.cfg, s[1]), s[1], s[2], P, this.paseYa(quien, P.cfg.temp, s[0]), true).filter((t) => !t.hecha);
-      const subs = this.sql.exec('SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', quien).toArray();
+      const subs = GU.subsDe(this, quien, 'drops', ahora);
       if (!subs.length) continue;
       if (pedidos + subs.length > TOPE_PERSONALES && pedidos) { quedan++; continue; }
       this.sql.exec('INSERT OR IGNORE INTO hechos (id, t) VALUES (?, ?)', id, ahora);

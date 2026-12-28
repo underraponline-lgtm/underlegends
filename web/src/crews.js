@@ -229,7 +229,7 @@ export function errorCrew(j) {
     links_max: 'Ya tienen ' + ((j && j.max) || 5) + ' links abiertos: borra uno para armar otro.',
     cod: 'Ese link está mal copiado: pídelo de nuevo.',
     ya_en_crew: 'Ya está en esa crew.',
-    no_recibe: 'Esa persona no recibe invitaciones mientras está en su crew.',
+    no_recibe: 'Esa persona no recibe invitaciones por ahora.',
     no_verificado: 'Esa persona todavía no es Miembro verificado de DRA: las crews son sólo de verificados.',
     requisitos: 'Esa crew pide ' + ((j && j.falta) || []).join(' y ') + ': todavía no llegas.',
     req: 'Los requisitos no valen: una letra de la Liga y de 0 a 100 eventos.',

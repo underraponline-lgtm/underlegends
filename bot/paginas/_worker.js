@@ -1460,6 +1460,25 @@ export default {
       return new Response(r.body, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' } });
     }
 
+    // ⚙️ LO QUE CADA QUIEN ELIGE DE SU CUENTA (28/12/2026, bot/gustos.js): la lista de duplas es pública y va por el borde; lo
+    // tuyo, con la sesión y nunca por ahí
+    if (url.pathname === '/api/gustos/duplas') {
+      if (req.method !== 'GET') return new Response('no', { status: 405 });
+      return delBorde(ctx, url, 300, () => alBot(ORIGEN + '/gustos/duplas', { headers: { accept: 'application/json' } }),
+        { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'public, max-age=60' }, false);
+    }
+    if (url.pathname === '/api/gustos' || url.pathname === '/api/gustos/copia') {
+      const post = req.method === 'POST', copia = url.pathname === '/api/gustos/copia';
+      if ((post && copia) || (!post && req.method !== 'GET')) return new Response('no', { status: 405 });
+      const hs = { accept: 'application/json', 'x-lg-ip': ipDe(req) };
+      if (sesion(req)) hs['x-lg-ses'] = sesion(req);
+      if (post) hs['content-type'] = 'application/json';
+      const r = await alBot(ORIGEN + url.pathname.slice(4), { method: req.method, headers: hs, body: post ? (await req.text()).slice(0, 1000) : undefined });
+      const sale = { 'content-type': 'application/json; charset=utf-8', ...SEGURO, 'cache-control': 'no-store' };
+      if (copia && r.status === 200) sale['content-disposition'] = 'attachment; filename="mis-datos-under-legends.json"';
+      return new Response(r.body, { status: r.status, headers: sale });
+    }
+
     // ✒️ UN TAG PARA CADA QUIEN (27/12/2026, bot/tag_propio.js): los puestos son públicos y van por el borde; lo tuyo, con la
     // sesión y nunca por ahí. Apagado hasta la página nueva: contesta `on: 0`
     if (url.pathname === '/api/tag-propio/todos') {

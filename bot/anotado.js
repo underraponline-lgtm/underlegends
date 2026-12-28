@@ -29,6 +29,7 @@ import { autorDe } from './anotarse.js';
 import * as V from './vista.js';
 import * as BZ from './buzon.js';
 import * as MA from './mods_accion.js';
+import * as GU from './gustos.js';
 
 const MIN = 60 * 1000;
 const HORA = 60 * MIN;
@@ -255,10 +256,13 @@ export async function vuelta(o, g, H, ahora = Date.now()) {
   // con la campana en pausa (Dashboard) no sale nada, tampoco una corrección: esperan
   if (o.pausada()) return num;
   await corregir(o, H, ahora, num);
+  // ⏰ quien eligió 30 minutos o 1 hora en Ajustes (bot/gustos.js) lo recibe antes; los demás, a los 15 de siempre
+  const conT = GU.conTiempo(o), masT = Math.max(0, ...Object.values(conT)) * MIN;
   for (const e0 of (g && g.evs) || []) {
     if (num.pedidos >= TOPE) break;
     const h = horaDe(o, e0.id, e0.ini);
-    if (h.est !== 'ok' || !h.ini || ahora < h.ini - ANTES || ahora > h.ini - YA_TARDE) continue;
+    if (h.est !== 'ok' || !h.ini || ahora < h.ini - Math.max(ANTES, masT) || ahora > h.ini - YA_TARDE) continue;
+    const pronto = ahora < h.ini - ANTES;
     // ⏸ el aviso de ESTE evento, en pausa desde Mods
     if (MA.avisoPausado(o, e0.id)) continue;
     const l0 = (g.por || {})[e0.id] || [];
@@ -270,7 +274,7 @@ export async function vuelta(o, g, H, ahora = Date.now()) {
     const cup = /^\s*\d+\s*$/.test(String(e0.cup || '')) ? Number(e0.cup) : 0;
     // los suplentes no: todavía no tienen lugar. Si entran antes de que empiece, les llega en la vuelta siguiente
     // ⏰ con la hora contestada por el organizador (`hc`), quien se anotó antes no vio ninguna: a ése sí
-    const lista = (cup ? l.slice(0, cup) : l).filter((y) => Number(y.msg) <= Math.max(h.ini - ANTES - MARGEN, e.hc || 0));
+    const lista = (cup ? l.slice(0, cup) : l).filter((y) => Number(y.msg) <= Math.max((pronto ? ahora : h.ini - ANTES) - MARGEN, e.hc || 0));
     if (!lista.length) continue;
     const mensajes = {};
     for (const y of l) (mensajes[y.autor] = mensajes[y.autor] || new Set()).add(y.msg);
@@ -287,7 +291,8 @@ export async function vuelta(o, g, H, ahora = Date.now()) {
       const q = deQuien(y, { k, mensajes: (mensajes[y.autor] || new Set()).size, cuenta, cc }, H.claveDeNombre);
       if (!q) { num.sin_saber++; continue; }
       if (ya.has(q.id) || noQuiere(o, q.id)) continue;
-      const subs = filas(o, 'SELECT id, endpoint, p256dh, auth FROM subs WHERE quien = ?', q.id);
+      if (pronto && !(conT[q.id] && ahora >= h.ini - conT[q.id] * MIN)) continue;
+      const subs = GU.subsDe(o, q.id, 'turno', ahora);
       const hilo = una(o, 'SELECT 1 AS x FROM buzon_no WHERE quien = ?', q.id) ? '' : BZ.suHilo(o, { quien: q.id }, ahora).hilo || '';
       // ⚠️ la persona entera o nada: si no entra en el tope de este minuto, sale en el siguiente
       if (num.pedidos && num.pedidos + subs.length + (hilo ? 1 : 0) > TOPE) return cerrar(o, num, ahora);
