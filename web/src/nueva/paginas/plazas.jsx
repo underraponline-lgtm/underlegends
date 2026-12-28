@@ -201,6 +201,17 @@ export default function Plazas({ liga, ruta, ir }) {
   const [abierta, setAbierta] = useState(false);
   const [pre, setPre] = useState({ n: 0 });
   const mapa = useRef(null), panel = useRef(null), lista = useRef(null), entrada = useRef(null), pros = useRef(null), tAv = useRef(0);
+  // los círculos flotantes van a la izquierda del panel blanco, no encima de sus botones (igual que en la maqueta)
+  useEffect(() => {
+    const raiz = document.documentElement, mide = () => {
+      const x = panel.current && panel.current.getBoundingClientRect();
+      if (x && x.width) raiz.style.setProperty('--pzr', Math.round(raiz.clientWidth - x.left + 22) + 'px');
+    };
+    mide();
+    const t = setTimeout(mide, 600);
+    window.addEventListener('resize', mide);
+    return () => { clearTimeout(t); window.removeEventListener('resize', mide); raiz.style.removeProperty('--pzr'); };
+  }, [R]);
   const dice = (t) => { setAviso(t); clearTimeout(tAv.current); tAv.current = setTimeout(() => setAviso(''), 2600); };
   useEffect(() => () => clearTimeout(tAv.current), []);
   useEffect(() => { document.title = (ruta.pagina === 'pro' ? 'Fechas de los pros' : 'Plazas cerca de ti') + ' · Under Legends'; }, [ruta.pagina]);

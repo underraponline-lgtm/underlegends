@@ -13,6 +13,7 @@ import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 import { Abajo, useBarra } from './barra.jsx';
 import { esQuieta } from './rutas.js';
 import { quiereCamino } from './una_dia.js';
+import { burbuja } from './ulaya_burbuja.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const Equipo = lazy(() => import('./equipo.jsx'));
@@ -343,11 +344,22 @@ function useUlaya() {
     try { if (si) localStorage.setItem('lg:ulaya', 'no'); else localStorage.removeItem('lg:ulaya'); } catch (e) { /* hasta recargar */ }
     setOculta(si);
   }, []);
+  const cerro = useRef(0);
   const cerrar = useCallback((volver) => {
+    cerro.current = Date.now();
     setAbierta(false);
     if (volver) requestAnimationFrame(() => { if (boton.current) boton.current.focus({ preventScroll: true }); });
   }, []);
-  return { oculta, abierta, boton, esconder, cerrar, abrir: () => setAbierta(true) };
+  // dónde sale la burbuja: a la izquierda del botón cuando flota abajo, debajo de él cuando va en la cabecera (medido al abrir)
+  const lugar = () => {
+    const x = boton.current && boton.current.getBoundingClientRect(), an = document.documentElement.clientWidth;
+    if (!x || !x.width) return undefined;
+    return x.top > W.innerHeight / 2 ? { '--ubr': Math.round(an - x.left + 12) + 'px', '--ubb': Math.round(W.innerHeight - x.bottom) + 'px' }
+      : { '--ubr': Math.round(Math.max(14, an - x.right - 60)) + 'px', '--ubt': Math.round(x.bottom + 12) + 'px', '--ubb': 'auto' };
+  };
+  return { oculta, abierta, boton, esconder, cerrar, lugar,
+    // tocar el botón con la burbuja abierta ya la cerró (es tocar afuera): ese mismo toque no la vuelve a abrir
+    abrir: () => { if (Date.now() - cerro.current > 400) setAbierta(true); } };
 }
 /** El botón de ULAYA: en la computadora flota abajo a la derecha; donde no flota nada, arriba junto al buscador (en el celular vive en el Menú) */
 function BotonUlaya({ U, abajo }) {
@@ -401,7 +413,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
       <Pie liga={liga} ir={ir} onRedes={hayRedes ? () => abrir('red') : null} />
       {sola ? null : <Abajo liga={liga} ruta={ruta} ir={ir} dc={dc} menu={MENU} onYo={() => abrir('yo')} />}
-      {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
+      {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya liga={liga} pagina={ruta.pagina} burbuja={burbuja([ruta.pagina].concat(ruta.partes), !!(dc && dc.id))} estilo={U.lugar()} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
       {dc && dc.clave && !seria ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} conUlaya={!U.oculta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
       {dc && !dc.clave && quiereCamino() && !seria ? <Suspense fallback={null}><CaminoSolo liga={liga} dc={dc} ir={ir} ruta={ruta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
       {!seria && entroAlguien() ? <Suspense fallback={null}><Moderar ruta={ruta} ir={ir} /></Suspense> : null}

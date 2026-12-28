@@ -109,10 +109,12 @@ function Respuesta({ r, sug, onIr, onTema, onNinguna }) {
   );
 }
 
-export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar }) {
+/** `burbuja` (`{t, temas}`) es la de la página nueva: el título de donde estás, sus cuatro dudas y una respuesta a la vez */
+export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar, burbuja, estilo }) {
   const [charla, setCharla] = useState(CHARLA);
   const [q, setQ] = useState('');
   const [lista, setLista] = useState(false);
+  const [casa, setCasa] = useState(true);      // en la burbuja: las dudas, o la última respuesta
   const caja = useRef(null);
   const campo = useRef(null);
   const hilo = useRef(null);
@@ -161,7 +163,7 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar }) {
     if (u) h.scrollTop = u.offsetTop - 12;
   }, [charla]);
 
-  const sumar = (p, r) => { N += 1; const n = N; setCharla((c) => c.concat({ n, p, r }).slice(-12)); return n; };
+  const sumar = (p, r) => { N += 1; const n = N; setCasa(false); setCharla((c) => c.concat({ n, p, r }).slice(-12)); return n; };
   // lo que la Guía no supo: a la IA, con la pregunta de verdad (`q0`) aunque en el hilo diga «No, es otra cosa»
   const aIA = async (p, q0, sino) => {
     const n = sumar(p, { pensando: true });
@@ -188,6 +190,32 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar }) {
   const vistas = new Set(charla.map((c) => c.r.id));
   const sug = sugeridas(pagina).filter((id) => !vistas.has(id)).slice(0, charla.length ? 2 : 4);
 
+  if (burbuja) {
+    const u = !casa && charla.length ? charla[charla.length - 1] : null;
+    const otra = u && !u.r.pensando && !u.r.duda && !u.r.ops ? burbuja.temas.find((id) => id !== u.r.id && !vistas.has(id)) : '';
+    return (
+      <section ref={caja} tabIndex={-1} className={'ulb-p ulb-bu' + (lista ? ' ya' : '') + (u ? ' con' : '')} style={estilo} role="dialog" aria-label="Pregúntale a ULAYA">
+        <h2>{u ? u.p : burbuja.t}</h2>
+        <button type="button" className="ulb-x" aria-label="Cerrar" onClick={() => onCerrar(true)}><Ico n="cerrar" t={20} /></button>
+        <div className="ulb-bh" ref={hilo} aria-live="polite">
+          {u ? (
+            <>
+              <Respuesta r={u.r.t === u.p ? { ...u.r, t: '' } : u.r} sug={burbuja.temas.slice(0, 3)} onIr={ir} onTema={tema} onNinguna={() => { if (!pensando) aIA('No, es otra cosa', u.p, NOSE); }} />
+              {pensando ? null : <div className="ulb-pi">
+                {otra ? <button type="button" className="ulb-q" onClick={() => tema(otra, '')}>{POR_ID[otra].t}</button> : null}
+                <button type="button" className="ulb-ot" onClick={() => setCasa(true)}>Otras dudas</button>
+                <button type="button" className="ulb-oc" onClick={() => onOcultar(!oculta)}>{oculta ? 'Mostrar mi botón' : 'Esconder mi botón'}</button>
+              </div>}
+            </>
+          ) : burbuja.temas.map((id) => <button key={id} type="button" className="ulb-q" onClick={() => tema(id, '')}>{POR_ID[id].t}</button>)}
+        </div>
+        {u ? null : <form className="ulb-bf" onSubmit={mandar}>
+          <input ref={campo} value={q} onChange={(e) => setQ(e.target.value)} maxLength={160} placeholder="O escribe tu duda" aria-label="Escríbele tu duda a ULAYA" enterKeyHint="send" autoComplete="off" />
+          <button type="submit" aria-label="Preguntar" disabled={pensando}><Ico n="flecha" t={22} /></button>
+        </form>}
+      </section>
+    );
+  }
   return (
     <section ref={caja} tabIndex={-1} className={'ulb-p' + (lista ? ' ya' : '')} role="dialog" aria-label="Pregúntale a ULAYA">
       <header className="ulb-cab">

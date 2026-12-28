@@ -403,3 +403,10 @@
 .nv:has(.lb .pop) .nv-fl :is(.ulr,.cir.iz){visibility:hidden}
 /* ULAYA va abajo a la derecha en todas (28/12/2026): los premios le dejan su lugar */
 @media(min-width:741px){.nv-fl.f-ula .flo{right:108px}.nv-fl.f-ula .cir.fila{right:186px}}
+/* Plazas: todo a la izquierda del panel blanco. `--pzr` la pone `plazas.jsx` mientras está abierta; en las demás vale lo de siempre */
+@media(min-width:1001px){
+.nv-fl:not(.f-lob):not(.f-ula) .flo{right:var(--pzr,26px)}
+.nv-fl:not(.f-lob):not(.f-ula) .cir.fila{right:calc(var(--pzr,26px) + 78px)}
+.nv-fl.f-ula .flo{right:calc(var(--pzr,22px) + 86px)}
+.nv-fl.f-ula .cir.fila{right:calc(var(--pzr,22px) + 164px)}
+}
