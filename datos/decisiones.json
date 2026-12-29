@@ -1078,6 +1078,25 @@
    "cuando": "2026-12-27 1:45 AM ET",
    "por": "Dlx (chat)",
    "nota": "#773: en cuartos, Bau contra Rödas; ganó Bau y Rödas pasó por su otra batalla."
+  },
+  "VERSO STYLE everyone · WOF · 01/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "Exhalación 🇨🇱",
+      "MCO 🇦🇷"
+     ]
+    ],
+    "pasaron": [
+     "Panchok 🇨🇱"
+    ]
+   },
+   "cuando": "2026-12-29 12:08 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -3163,6 +3182,13 @@
    "cuando": "2026-12-26 10:01 PM ET",
    "por": "el organizador, con el botón (<@1345962362615894027>)",
    "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "criszvsmilidel|WOF|01/12|cuartos|sinlimites|vice": {
+   "ganador": "(nadie siguió)",
+   "batalla": "Crisz vsMi lidel · WOF · 01/12 · cuartos · Sin límites 🇵🇪 🆚 Vice 🇨🇷",
+   "cuando": "2026-12-29 12:08 AM ET",
+   "por": "el ciclo (R25)",
+   "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
   }
  },
  "anuncios_fuera": {
