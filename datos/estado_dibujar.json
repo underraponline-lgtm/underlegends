@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-29T05:14:12Z",
+ "cuando": "2026-12-29T06:50:38Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 230.7,
+ "dur_s": 4212.5,
  "pasos": [
   {
    "n": "2f",
@@ -21,67 +21,67 @@
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.9
+   "s": 0.7
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 22.7
+   "s": 21.2
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 27.2
+   "s": 23.6
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 2 persona(s)",
+   "que": "tanda 1 de 6 · 40 persona(s)",
    "ok": true,
-   "s": 29.6
+   "s": 3989.1
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
    "ok": true,
-   "s": 75.5
+   "s": 99.1
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 71.7
+   "s": 75.5
   }
  ],
  "fallas": [],
  "ultimo_evento": {
-  "n": "851",
-  "nombre": "BATTLEWORD",
-  "sv": "DDF",
-  "dia": "2026-12-28"
+  "n": "852",
+  "nombre": "VERSO STYLE everyone",
+  "sv": "WOF",
+  "dia": "2026-12-01"
  },
  "cuotas": {
   "kv": {
-   "write": 137,
-   "read": 18888
+   "write": 188,
+   "read": 23837
   },
   "objeto": {
-   "leidas": 475394,
-   "escritas": 20310,
-   "pedidos": 6651
+   "leidas": 637165,
+   "escritas": 26128,
+   "pedidos": 8923
   },
   "worker": {
-   "pedidos": 26089,
+   "pedidos": 25299,
    "errores": 5031,
-   "sub": 33211,
+   "sub": 32568,
    "cortados": 5031,
-   "p50_ms": 1.33,
-   "p99_ms": 19.8,
+   "p50_ms": 1.35,
+   "p99_ms": 19.94,
    "cpu": {
-    "total": 54875,
-    "objeto_10": 2159,
-    "worker_10": 2062
+    "total": 53518,
+    "objeto_10": 2154,
+    "worker_10": 2007
    }
   },
   "r2": {
