@@ -2292,6 +2292,27 @@
      ]
     ],
     [
+     "Afinnpapa",
+     1016,
+     6,
+     3,
+     0,
+     [
+      [
+       -5,
+       "Panchok"
+      ],
+      [
+       15,
+       "Kaotico"
+      ],
+      [
+       -15,
+       "Majiztral"
+      ]
+     ]
+    ],
+    [
      "Kuni",
      1015,
      18,
@@ -5572,27 +5593,6 @@
      ]
     ],
     [
-     "Afinnpapa",
-     1018,
-     4,
-     5,
-     2,
-     [
-      [
-       -5,
-       "Panchok"
-      ],
-      [
-       15,
-       "Kaotico"
-      ],
-      [
-       -7,
-       "Panchok"
-      ]
-     ]
-    ],
-    [
      "SOUTHSIDEFLAVA🇦🇪",
      1018,
      3,
@@ -7082,23 +7082,6 @@
       [
        -15,
        "Lizeninn"
-      ]
-     ]
-    ],
-    [
-     "ALFINPAPA",
-     998,
-     2,
-     5,
-     2,
-     [
-      [
-       -14,
-       "Majiztral"
-      ],
-      [
-       13,
-       "Tmax Turbo [PN]"
       ]
      ]
     ],
@@ -12699,7 +12682,7 @@
   "Abyssus": 15,
   "Acry": 0,
   "Adriagner": 6,
-  "Afinnpapa": 0,
+  "Afinnpapa": 6,
   "Agenda motta 🇨🇦 🇦🇷": 0,
   "Agente sombra": 0,
   "Agre": 0,
@@ -13422,7 +13405,7 @@
   "Abyssus": 1,
   "Acry": 5,
   "Adriagner": 4,
-  "Afinnpapa": 5,
+  "Afinnpapa": 3,
   "Agenda motta 🇨🇦 🇦🇷": 5,
   "Agente sombra": 5,
   "Agre": 5,
@@ -15783,6 +15766,16 @@
   ],
   [
    "2026-11-16",
+   "Afinnpapa",
+   4
+  ],
+  [
+   "2026-11-16",
+   "Afinnpapa",
+   3
+  ],
+  [
+   "2026-11-16",
    "Assuan",
    2
   ],
@@ -16957,6 +16950,30 @@
    "2026-11-16",
    "Abyssus",
    1,
+   2
+  ],
+  [
+   "2026-11-16",
+   "Afinnpapa",
+   5,
+   1
+  ],
+  [
+   "2026-11-16",
+   "Afinnpapa",
+   5,
+   2
+  ],
+  [
+   "2026-11-16",
+   "Afinnpapa",
+   4,
+   1
+  ],
+  [
+   "2026-11-16",
+   "Afinnpapa",
+   4,
    2
   ],
   [

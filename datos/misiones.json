@@ -8653,13 +8653,6 @@
      0,
      0
     ],
-    "ALFINPAPA": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "Abel": [
      0,
      0,
@@ -12422,7 +12415,8 @@
       2
      ],
      "s": [
-      "WOF"
+      "WOF",
+      "CEU"
      ]
     },
     "Agente sombra": {
@@ -13231,16 +13225,6 @@
       "DW"
      ]
     },
-    "Tmax Turbo [PN]": {
-     "d": [
-      2,
-      3
-     ],
-     "s": [
-      "WOF",
-      "CEU"
-     ]
-    },
     "TøKīØ🦠🧠": {
      "d": [
       3,
@@ -13464,12 +13448,6 @@
     ],
     "AKAPELLA 🇻🇪": [
      "Shadow",
-     "escena",
-     null,
-     0
-    ],
-    "ALFINPAPA": [
-     "Tmax Turbo [PN]",
      "escena",
      null,
      0
@@ -13740,7 +13718,7 @@
      1
     ],
     "Bohemico": [
-     "Afinnpapa",
+     "Kusoh",
      "escena",
      null,
      0
@@ -14278,7 +14256,7 @@
      0
     ],
     "G Master": [
-     "Afinnpapa",
+     "Kusoh",
      "escena",
      null,
      0
@@ -14523,7 +14501,7 @@
      0
     ],
     "Julda": [
-     "Yor",
+     "Thaniel",
      "escena",
      null,
      0
@@ -14685,7 +14663,7 @@
      0
     ],
     "Kusoh": [
-     "romeo",
+     "Afinnpapa",
      "escena",
      null,
      0
@@ -15826,7 +15804,7 @@
      0
     ],
     "Thaniel": [
-     "Revo",
+     "Julda",
      "escena",
      null,
      0
@@ -16324,7 +16302,7 @@
      0
     ],
     "mesaleelsemenrosa": [
-     "Afinnpapa",
+     "Kusoh",
      "escena",
      null,
      0
@@ -28972,7 +28950,7 @@
      0
     ],
     "Afinnpapa": [
-     "Garxzii",
+     "Kaizz",
      "escena",
      null,
      0
