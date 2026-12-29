@@ -20,15 +20,16 @@
   "_hyQA9t7C8s",
   "adwcLNwVL6o",
   "bQnArgTqoac",
-  "bYr6USNDN2c",
   "hDboEtyL8W8",
   "jam4VtzuA5k",
   "l-X1iqiDddk",
   "qE7c3LhY6rI",
   "qhk0YQgaEto",
+  "t1u-CEcr-ds",
   "w4RqP96Z6hg",
   "yh7A89W3i5Y",
   "yygqYwupCCs",
+  "bYr6USNDN2c",
   "9d6l02wWa8M",
   "Is3v7v_cdwo",
   "K34J8WloqGI",
@@ -2549,6 +2550,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "t1u-CEcr-ds",
+    "RIMÓ UNA MORDIDA DE BRONCOS 🤯 | Soulb vs EIDP #batallasderap #freestyle"
+   ],
    [
     "LkSfFSNYJmY",
     "NADIE LO ESPERABA 😮 | DarnBless vs MCO #batallasderap #freestyle"
@@ -5112,7 +5117,7 @@
   ],
   "4wOsiOeQ5S8": [
    "2026-12-21T12:00:09Z",
-   65
+   66
   ],
   "5S8aayW6nsE": [
    "2025-10-18T19:45:45Z",
@@ -5260,7 +5265,7 @@
   ],
   "DfEiKJHPwUM": [
    "2026-12-26T19:00:12Z",
-   1014
+   1015
   ],
   "EArxcMi3PUs": [
    "2025-11-26T03:26:54Z",
@@ -5316,7 +5321,7 @@
   ],
   "G_qIdP_7hDk": [
    "2026-12-28T19:00:28Z",
-   28
+   32
   ],
   "GhdTIOp-rhc": [
    "2026-12-14T22:24:01Z",
@@ -5376,7 +5381,7 @@
   ],
   "In2BFSwzfcQ": [
    "2026-12-27T21:54:31Z",
-   110
+   120
   ],
   "Ir8F3a_Hcoo": [
    "2026-11-26T07:08:45Z",
@@ -5428,7 +5433,7 @@
   ],
   "LkSfFSNYJmY": [
    "2026-12-29T00:54:06Z",
-   2
+   1
   ],
   "M5gK-zlWdGs": [
    "2026-11-28T00:30:33Z",
@@ -5584,7 +5589,7 @@
   ],
   "VTn9ELuGBBk": [
    "2026-12-27T18:54:50Z",
-   137
+   139
   ],
   "VeDQF_rYTu4": [
    "2026-12-17T00:24:06Z",
@@ -5928,7 +5933,7 @@
   ],
   "l-X1iqiDddk": [
    "2026-12-28T02:00:29Z",
-   954
+   975
   ],
   "lxC_AjDVBR4": [
    "2026-12-12T04:23:36Z",
@@ -6057,6 +6062,10 @@
   "sf3pyb9FUr8": [
    "2026-12-19T18:23:14Z",
    69
+  ],
+  "t1u-CEcr-ds": [
+   "2026-12-29T01:55:38Z",
+   1
   ],
   "tf3voRfPPzw": [
    "2025-12-08T19:28:02Z",
@@ -6427,6 +6436,7 @@
    "YJpVAmGAu3w"
   ],
   "EIDP": [
+   "t1u-CEcr-ds",
    "VTn9ELuGBBk",
    "qhk0YQgaEto",
    "qE7c3LhY6rI",
@@ -7002,6 +7012,7 @@
    "sEaoJ9OKdO0"
   ],
   "Soulb": [
+   "t1u-CEcr-ds",
    "In2BFSwzfcQ",
    "HWequHE8CLU"
   ],
@@ -11958,6 +11969,14 @@
     "Ariaxer"
    ]
   ],
+  "t1u-CEcr-ds": [
+   "RIMÓ UNA MORDIDA DE BRONCOS 🤯 | Soulb vs EIDP #batallasderap #freestyle",
+   "DRA",
+   [
+    "Soulb",
+    "EIDP"
+   ]
+  ],
   "t6sI9dc9Mck": [
    "RAEZER vs DAVID CM | FMS DISCORD 2025 Jornada 3 | #freestylezone",
    "FRZ",
@@ -12468,5 +12487,5 @@
    ]
   ]
  },
- "visto": "2026-12-29T01:30:14+00:00"
+ "visto": "2026-12-29T02:01:43+00:00"
 }
