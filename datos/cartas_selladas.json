@@ -1355,7 +1355,7 @@
    "competitivo": "01fca01b158d:1f7bb4400f85",
    "pais": "3bdeda62a440:95f53dd2ce69",
    "servidor": "e38867d9ac78:d84ec361bf15:74d240",
-   "temporada": "5686ef60bae2:8f98b039cb0e"
+   "temporada": "9ffcdf71f6c5:8f98b039cb0e"
   },
   "MCO": {
    "competitivo": "eb73dd8aae67:1f7bb4400f85",
@@ -1500,7 +1500,7 @@
    "temporada": "39ba0b0cef54:8f98b039cb0e"
   },
   "Miniboy": {
-   "competitivo": "e005ee0fe8d9:1f7bb4400f85",
+   "competitivo": "7f0f4828b702:1f7bb4400f85",
    "pais": "7952019bbf9b:95f53dd2ce69",
    "servidor": "cb0ba938348a:d84ec361bf15:26f01b",
    "temporada": "984e7fca0035:8f98b039cb0e"
@@ -2604,10 +2604,10 @@
    "temporada": "e794afb98241:8f98b039cb0e"
   },
   "mats": {
-   "competitivo": "cb243e5207a3:1f7bb4400f85",
-   "pais": "e09f5f741992:95f53dd2ce69",
-   "servidor": "c2ec78178d6a:d84ec361bf15:54835f",
-   "temporada": "9d62d861dabf:8f98b039cb0e"
+   "competitivo": "1abb7ff93154:1f7bb4400f85",
+   "pais": "bf032d52ba90:95f53dd2ce69",
+   "servidor": "5e7802336162:d84ec361bf15:54835f",
+   "temporada": "14ccc3122f61:8f98b039cb0e"
   },
   "mc zenit": {
    "servidor": "9528a9e47e44:d84ec361bf15:055f77"
@@ -2720,5 +2720,5 @@
    "servidor": "7f8885a35a6d:d84ec361bf15:71cf5a"
   }
  },
- "cuando": "2026-12-29T18:02:52+00:00"
+ "cuando": "2026-12-29T18:10:40+00:00"
 }
