@@ -459,7 +459,12 @@
 },
 "drexx": {
 "rg": "C",
-"c": []
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "eidp": {
 "rg": "C",
@@ -3055,40 +3060,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-06T04:37:13Z",
-"quien": [
-"JEIXDER"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "rango",
-"t": "2026-11-07T03:06:32Z",
-"quien": [
-"Drexx"
-],
-"rg": "C",
-"primero": false
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-07T03:06:32Z",
-"quien": [
-"Mathhias"
-],
-"carta": "competitivo"
-},
-{
-"tipo": "rango",
-"t": "2026-11-07T22:38:08Z",
-"quien": [
-"MaYeuTyK"
-],
-"rg": "D",
-"primero": true
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-08T23:59:59Z",
@@ -6717,6 +6688,38 @@
 "panchok"
 ],
 "pts": 505685
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-29T18:06:58Z",
+"quien": [
+"Drexx"
+],
+"carta": "competitivo"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-29T18:06:58Z",
+"quien": [
+"Drexx"
+],
+"carta": "pais"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-29T18:06:58Z",
+"quien": [
+"Drexx"
+],
+"carta": "servidor"
+},
+{
+"tipo": "tarjeta",
+"t": "2026-12-29T18:06:58Z",
+"quien": [
+"Drexx"
+],
+"carta": "temporada"
 }
 ],
 "noche_antes": {
