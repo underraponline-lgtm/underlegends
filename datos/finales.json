@@ -3925,5 +3925,31 @@
   "sv": "FFA",
   "t_pregunta": "2026-12-27T02:49:50+00:00"
  },
+ "1587223380170506271": {
+  "autor": "1150099153238630410",
+  "canal": "1470097588635176960",
+  "canal_pregunta": "1470097588635176960",
+  "cuando": "2026-12-28T21:39:03.017000+00:00",
+  "donde": "llave",
+  "evento": "BATTLEWORD",
+  "fecha": "28/12",
+  "llave": "1587223380170506271",
+  "pregunta": "1587265366667825365",
+  "preguntada": "2026-12-28 7:25 PM ET",
+  "preguntas": [
+   {
+    "lados": [
+     "Miniboy 🇨🇱",
+     "lil🇦🇷"
+    ],
+    "ronda": "CUARTOS"
+   }
+  ],
+  "respondidas": {},
+  "sin_permiso": false,
+  "staff_probado": false,
+  "sv": "DDF",
+  "t_pregunta": "2026-12-29T00:25:54+00:00"
+ },
  "_leeme": "Las llaves que el ciclo no entendió y se las preguntó a quien las publicó, con botones o un menú (bot/finales.py). Una vez por llave, por su ID: así nunca se pregunta dos veces. Dlx, 12/10/2026."
 }
