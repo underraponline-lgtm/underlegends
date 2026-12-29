@@ -92243,12 +92243,19 @@
      ],
      [
       [
-       "Black live",
-       "DarnBless 🇨🇴",
+       "black live",
+       "DarnBless"
+      ],
+      "",
+      "cobra: Black live; cobra: DarnBless 🇨🇴; cobra: ALEXX; nadie siguió: ✅ Decidir"
+     ],
+     [
+      [
+       "black live",
        "ALEXX"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Black live; cobra: DarnBless 🇨🇴; cobra: ALEXX; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Octavos"
@@ -92281,11 +92288,11 @@
      ],
      [
       [
-       "O.E.P 🇨🇴",
-       "Vice 🇳🇮"
+       "OEP",
+       "Vize"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: O.E.P 🇨🇴; cobra: Vice 🇳🇮; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -92335,12 +92342,22 @@
     2500
    ],
    [
+    "OEP",
+    "Cuartos",
+    2500
+   ],
+   [
     "Sombra",
     "Cuartos",
     2500
    ],
    [
     "Tmax Turbo [PN]",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Vize",
     "Cuartos",
     2500
    ],
@@ -92358,6 +92375,11 @@
     "Panchok",
     "Semifinal",
     1312
+   ],
+   [
+    "ALEXX",
+    "Octavos",
+    1250
    ],
    [
     "DarnBless",

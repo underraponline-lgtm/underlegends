@@ -226,7 +226,7 @@
   "tg_c": {
    "bestia": 3,
    "clasico": 4,
-   "dg": 86,
+   "dg": 87,
    "fg": 19,
    "fp": 4,
    "riv": 76,
@@ -239,7 +239,7 @@
   },
   "nac": {
    "evn": 13,
-   "evi": 41,
+   "evi": 42,
    "com": 12,
    "top": [
     1,
@@ -848,7 +848,7 @@
   "tg_c": {
    "bestia": 3,
    "clasico": 3,
-   "dg": 66,
+   "dg": 67,
    "fg": 10,
    "fp": 5,
    "riv": 92,
@@ -861,7 +861,7 @@
   },
   "nac": {
    "evn": 40,
-   "evi": 70,
+   "evi": 71,
    "com": 22,
    "top": [
     1,
@@ -2720,12 +2720,12 @@
   "tg_c": {
    "bestia": 3,
    "clasico": 6,
-   "dg": 36,
+   "dg": 37,
    "fg": 3,
    "fp": 2,
    "mata": 1,
-   "riv": 55,
-   "venc": 30,
+   "riv": 57,
+   "venc": 31,
    "vengo": 2
   },
   "tg_p": {
@@ -2734,7 +2734,7 @@
   },
   "nac": {
    "evn": 22,
-   "evi": 39,
+   "evi": 40,
    "com": 9,
    "top": [
     1,
@@ -4819,12 +4819,12 @@
   "tg_c": {
    "bestia": 3,
    "clasico": 3,
-   "dg": 33,
+   "dg": 35,
    "fg": 4,
    "fp": 2,
    "mata": 1,
-   "riv": 49,
-   "venc": 30,
+   "riv": 50,
+   "venc": 31,
    "vengo": 2
   },
   "tg_p": {
@@ -4833,7 +4833,7 @@
   },
   "nac": {
    "evn": 11,
-   "evi": 42,
+   "evi": 43,
    "com": 3,
    "top": [
     3,
@@ -7458,7 +7458,7 @@
    "bestia": 1,
    "clasico": 2,
    "dg": 3,
-   "riv": 16,
+   "riv": 17,
    "venc": 3,
    "vengo": 1
   },
@@ -7688,11 +7688,11 @@
    "bestia": 1,
    "clasico": 1,
    "dg": 3,
-   "riv": 12,
+   "riv": 13,
    "venc": 3
   },
   "tg_p": {
-   "paises": 5,
+   "paises": 6,
    "paisesg": 2
   },
   "nac": {
@@ -11218,7 +11218,7 @@
    "clasico": 4,
    "dg": 6,
    "mata": 1,
-   "riv": 30,
+   "riv": 31,
    "venc": 6,
    "vengo": 1
   },
@@ -12038,17 +12038,17 @@
    "dg": 11,
    "fp": 1,
    "mata": 2,
-   "riv": 38,
+   "riv": 39,
    "venc": 11,
    "vengo": 1
   },
   "tg_p": {
-   "paises": 11,
+   "paises": 12,
    "paisesg": 5
   },
   "nac": {
    "evn": 9,
-   "evi": 42,
+   "evi": 43,
    "com": 1,
    "top": [
     1,
@@ -22802,16 +22802,24 @@
   "pos_sv": "123/186",
   "arc_sv": 34,
   "tg_c": {
+   "bestia": 1,
    "clasico": 1,
-   "riv": 5
+   "dg": 1,
+   "riv": 6,
+   "venc": 1
   },
   "tg_p": {
-   "paises": 5
+   "paises": 5,
+   "paisesg": 1
   },
   "nac": {
    "evn": 1,
-   "evi": 7,
-   "com": 0
+   "evi": 8,
+   "com": 0,
+   "top": [
+    6,
+    "uy"
+   ]
   }
  },
  {
@@ -25671,18 +25679,22 @@
   "tg_c": {
    "bestia": 1,
    "clasico": 1,
-   "dg": 1,
-   "riv": 2,
-   "venc": 1
+   "dg": 2,
+   "riv": 4,
+   "venc": 2
   },
   "tg_p": {
-   "paises": 2,
-   "paisesg": 1
+   "paises": 3,
+   "paisesg": 2
   },
   "nac": {
    "evn": 1,
-   "evi": 2,
-   "com": 1
+   "evi": 3,
+   "com": 1,
+   "top": [
+    14,
+    "co"
+   ]
   }
  },
  {
@@ -31630,14 +31642,14 @@
   "arc_sv": 29,
   "tg_c": {
    "clasico": 1,
-   "riv": 2
+   "riv": 3
   },
   "tg_p": {
-   "paises": 2
+   "paises": 3
   },
   "nac": {
    "evn": 0,
-   "evi": 3,
+   "evi": 4,
    "com": 0
   }
  },

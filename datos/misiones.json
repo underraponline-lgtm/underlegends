@@ -21999,6 +21999,14 @@
      0,
      0
     ],
+    "ALEXX": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "Abyssus": [
      5,
      5,
@@ -23079,6 +23087,14 @@
      0,
      0
     ],
+    "OEP": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
     "OG": [
      1,
      2,
@@ -23385,7 +23401,7 @@
     ],
     "Vize": [
      0,
-     1,
+     2,
      0,
      0,
      0,
@@ -24565,7 +24581,9 @@
      ]
     },
     "Vize": {
-     "d": [],
+     "d": [
+      1
+     ],
      "s": [
       "WOF"
      ]
@@ -24682,6 +24700,12 @@
       "06/12",
       "octavos"
      ],
+     0
+    ],
+    "ALEXX": [
+     "black live",
+     "escena",
+     null,
      0
     ],
     "ALUVION🇨🇱": [
@@ -24825,14 +24849,9 @@
      0
     ],
     "Astral": [
-     "Drexx",
-     "revancha",
-     [
-      461,
-      "FVS",
-      "26/09",
-      "cuartos"
-     ],
+     "Luz",
+     "escena",
+     null,
      0
     ],
     "BLACKLIST": [
@@ -25157,7 +25176,7 @@
      0
     ],
     "DarkoMC": [
-     "R-Flow",
+     "Vize",
      "escena",
      null,
      0
@@ -26285,6 +26304,17 @@
      null,
      0
     ],
+    "OEP": [
+     "Makmah",
+     "revancha",
+     [
+      564,
+      "URBF",
+      "03/11",
+      "cuartos"
+     ],
+     0
+    ],
     "OG": [
      "Keozz",
      "revancha",
@@ -26989,7 +27019,7 @@
      0
     ],
     "black live": [
-     "R-Flow",
+     "Vize",
      "escena",
      null,
      0
@@ -28896,6 +28926,12 @@
      ],
      0
     ],
+    "ALEXX": [
+     "Gus",
+     "escena",
+     null,
+     0
+    ],
     "ALEXXX 🇦🇷": [
      "Player",
      "revancha",
@@ -30187,6 +30223,17 @@
      null,
      0
     ],
+    "OEP": [
+     "Makmah",
+     "revancha",
+     [
+      564,
+      "URBF",
+      "03/11",
+      "cuartos"
+     ],
+     0
+    ],
     "OG": [
      "Prosu",
      "revancha",
@@ -30648,7 +30695,7 @@
      0
     ],
     "Vize": [
-     "DarnBless",
+     "Gus",
      "escena",
      null,
      0
@@ -36647,7 +36694,7 @@
      0
     ],
     "Molt": [
-     "Karma",
+     "Ariaxer",
      "escena",
      null,
      0
@@ -37162,7 +37209,7 @@
      0
     ],
     "Vize": [
-     "alvarz",
+     "hvnzo",
      "escena",
      null,
      0
