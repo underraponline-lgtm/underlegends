@@ -223,17 +223,6 @@
     }
    }
   },
-  "3279 🇧🇭": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 5625,
-    "racha": "0/0"
-   }
-  },
   "4'C 🇲🇽": {
    "FDS": {
     "duelos": "",
@@ -3815,7 +3804,7 @@
     }
    }
   },
-  "Colo": {
+  "Colo el rojito": {
    "FFA": {
     "duelos": "",
     "ev": 1,
@@ -7263,12 +7252,12 @@
     }
    },
    "FFA": {
-    "duelos": "5/16",
-    "ev": 34,
+    "duelos": "6/18",
+    "ev": 36,
     "oro": 2,
-    "ovr": 58,
+    "ovr": 59,
     "pod": 2,
-    "pts": 159848,
+    "pts": 183098,
     "racha": "1/2",
     "tg": {
      "fin": 2
@@ -10942,17 +10931,6 @@
     "pod": 0,
     "pts": 5812,
     "racha": "0/0"
-   }
-  },
-  "Lautaro la sinceridad 🇨🇨": {
-   "FFA": {
-    "duelos": "1/2",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 45,
-    "pod": 0,
-    "pts": 31125,
-    "racha": "1/1"
    }
   },
   "Leandro Katana": {
@@ -16672,11 +16650,11 @@
    },
    "FFA": {
     "duelos": "16/30",
-    "ev": 49,
+    "ev": 50,
     "oro": 4,
     "ovr": 67,
     "pod": 14,
-    "pts": 301592,
+    "pts": 302425,
     "racha": "2/3",
     "tg": {
      "fin": 14
@@ -17186,25 +17164,23 @@
     "racha": "0/0"
    }
   },
-  "Reyes": {
+  "ReyexXMC": {
    "ACAD": {
     "duelos": "",
     "ev": 1,
     "oro": 0,
-    "ovr": 41,
+    "ovr": 42,
     "pod": 0,
-    "pts": 625,
+    "pts": 938,
     "racha": "0/0"
-   }
-  },
-  "ReyexXMC": {
+   },
    "FFA": {
     "duelos": "1/2",
     "ev": 4,
     "oro": 1,
     "ovr": 45,
     "pod": 1,
-    "pts": 8918,
+    "pts": 8293,
     "racha": "0/1"
    }
   },
@@ -18867,12 +18843,12 @@
   "Six": {
    "FFA": {
     "duelos": "14/24",
-    "ev": 42,
+    "ev": 43,
     "oro": 7,
     "ovr": 69,
     "pod": 17,
-    "pts": 347262,
-    "racha": "0/9",
+    "pts": 352887,
+    "racha": "0/7",
     "tg": {
      "fin": 17,
      "fund": true
@@ -23840,17 +23816,6 @@
     "pod": 0,
     "pts": 2625,
     "racha": "1/1"
-   }
-  },
-  "xx🇮🇨": {
-   "FFA": {
-    "duelos": "",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 41,
-    "pod": 0,
-    "pts": 833,
-    "racha": "0/0"
    }
   },
   "xz": {

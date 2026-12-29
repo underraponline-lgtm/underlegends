@@ -3564,7 +3564,7 @@
      0,
      0
     ],
-    "Colo": [
+    "Colo el rojito": [
      0,
      0,
      4,
@@ -5750,7 +5750,7 @@
     ],
     "Geoka": [
      1,
-     6,
+     8,
      1,
      0,
      0
@@ -5996,13 +5996,6 @@
     "Lambroggini": [
      0,
      0,
-     0,
-     0,
-     0
-    ],
-    "Lautaro la sinceridad 🇨🇨": [
-     0,
-     2,
      0,
      0,
      0
@@ -7017,7 +7010,6 @@
     "LAST": 600,
     "LRS": 900,
     "LSO": 300,
-    "Lautaro la sinceridad 🇨🇨": 600,
     "Liberia": 900,
     "Lilñaño": 600,
     "Lizeninn": 1600,
@@ -10656,13 +10648,6 @@
      0,
      0
     ],
-    "xx🇮🇨": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "y Jahno 🇧🇧": [
      0,
      0,
@@ -13104,6 +13089,15 @@
       "WOF"
      ]
     },
+    "Provenza": {
+     "d": [
+      2,
+      6
+     ],
+     "s": [
+      "FFA"
+     ]
+    },
     "Raizer": {
      "d": [
       3
@@ -13516,7 +13510,7 @@
      0
     ],
     "Abyssus": [
-     "Geoka",
+     "yinn",
      "escena",
      null,
      0
@@ -14369,9 +14363,14 @@
      0
     ],
     "Gus": [
-     "Assuan",
-     "escena",
-     null,
+     "Provenza",
+     "revancha",
+     [
+      558,
+      "FFA",
+      "01/11",
+      "semifinales"
+     ],
      0
     ],
     "Gustabine": [
@@ -15681,7 +15680,7 @@
      0
     ],
     "Sin Limites": [
-     "Soulb",
+     "Provenza",
      "escena",
      null,
      0
@@ -16308,9 +16307,14 @@
      0
     ],
     "mats": [
-     "1200",
-     "escena",
-     null,
+     "Geoka",
+     "revancha",
+     [
+      539,
+      "FFA",
+      "27/10",
+      "cuartos"
+     ],
      0
     ],
     "melomaniaco": [
@@ -16442,12 +16446,6 @@
     ],
     "xr 🇧🇼": [
      "Thaniel",
-     "escena",
-     null,
-     0
-    ],
-    "xx🇮🇨": [
-     "MauzzitoEmeces",
      "escena",
      null,
      0
@@ -21985,14 +21983,6 @@
      0,
      0
     ],
-    "3279 🇧🇭": [
-     1,
-     1,
-     0,
-     0,
-     0,
-     0
-    ],
     "AGUSTÍN51K": [
      0,
      2,
@@ -23282,8 +23272,8 @@
      0
     ],
     "Six": [
-     0,
-     2,
+     1,
+     3,
      0,
      0,
      0,
@@ -23547,7 +23537,6 @@
     ]
    },
    "pts": {
-    "3279 🇧🇭": 300,
     "ALEFH": 300,
     "Abyssus": 1500,
     "Adriagner": 900,
@@ -23638,6 +23627,7 @@
     "Saiko": 600,
     "Sankabel": 300,
     "Shadow": 300,
+    "Six": 300,
     "Snow": 300,
     "Tam": 300,
     "Teito": 300,
@@ -24362,7 +24352,7 @@
     "Provenza": {
      "d": [
       0,
-      4
+      2
      ],
      "s": [
       "FFA"
@@ -24593,12 +24583,6 @@
     ],
     "19 FLEIVA WACK": [
      "Crk",
-     "escena",
-     null,
-     0
-    ],
-    "3279 🇧🇭": [
-     "Gcnehitor",
      "escena",
      null,
      0
@@ -28807,12 +28791,6 @@
      null,
      0
     ],
-    "3279 🇧🇭": [
-     "Gus",
-     "escena",
-     null,
-     0
-    ],
     "AGUSTÍN51K": [
      "ForceGP",
      "revancha",
@@ -30018,7 +29996,7 @@
      0
     ],
     "NC": [
-     "OG",
+     "Sin Limites",
      "escena",
      null,
      0
@@ -32710,7 +32688,7 @@
      0
     ],
     "Dominick": [
-     "NC",
+     "LAST",
      "escena",
      null,
      0
@@ -33421,7 +33399,7 @@
      0
     ],
     "NC": [
-     "Dominick",
+     "Sin Limites",
      "escena",
      null,
      0
@@ -37301,7 +37279,6 @@
   "19": 900,
   "19 FLEIVA WACK": 7300,
   "23": 600,
-  "3279 🇧🇭": 300,
   "99 🇨🇱": 1000,
   "AGUSTÍN51K": 1900,
   "AKARK": 600,
@@ -37530,7 +37507,6 @@
   "Lalox": 1200,
   "Lambroggini": 1300,
   "Launok": 300,
-  "Lautaro la sinceridad 🇨🇨": 600,
   "Left🇺🇾": 300,
   "Leiter": 600,
   "Leonart": 4900,
@@ -37684,7 +37660,7 @@
   "Senticide": 900,
   "Shadow": 900,
   "Sin Limites": 4600,
-  "Six": 9200,
+  "Six": 9500,
   "Skala": 300,
   "Snow": 8600,
   "Soneto": 300,

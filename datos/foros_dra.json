@@ -369,13 +369,13 @@
    "titulo": "[FRE] FMS Argentina"
   },
   "fzl": {
-   "firma": "f360636990912939",
+   "firma": "451241dea4118b9a",
    "hilo": "1586234009082536027",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-82e6016470.png",
-   "img_h": "82e6016470",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/fzl-9b68a8823b.png",
+   "img_h": "9b68a8823b",
    "mas": [],
    "msg": "1586234009082536027",
-   "t": "2026-12-28T19:42:09Z",
+   "t": "2026-12-29T01:36:13Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721729"
@@ -696,13 +696,13 @@
    "titulo": "[FRE] Freestyle Master"
   },
   "FRZ": {
-   "firma": "02fe75240db928ca",
+   "firma": "f37847a8f7f2c57e",
    "hilo": "1576365430279503936",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-e65bc3b737.png",
-   "img_h": "e65bc3b737",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/frz-2e25df5cad.png",
+   "img_h": "2e25df5cad",
    "mas": [],
    "msg": "1576365430279503936",
-   "t": "2026-12-28T19:42:12Z",
+   "t": "2026-12-29T01:36:17Z",
    "tags": [
     "1501024637276917831",
     "1576364121161732117"
@@ -764,13 +764,13 @@
    "titulo": "[SNK] Snake Rap"
   },
   "UFLUC": {
-   "firma": "92a4cbb5bcb5c3fc",
+   "firma": "cdedd1e2867f9000",
    "hilo": "1576365712090472458",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/ufluc-73cb968477.png",
    "img_h": "73cb968477",
    "mas": [],
    "msg": "1576365712090472458",
-   "t": "2026-12-28T19:42:14Z",
+   "t": "2026-12-29T01:36:20Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -817,5 +817,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-29T00:36:55Z"
+ "t": "2026-12-29T01:36:21Z"
 }

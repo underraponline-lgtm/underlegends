@@ -51,19 +51,6 @@
    "vence": "2027-01-03T00:40:19+00:00",
    "vencido": false
   },
-  "3279": {
-   "avisado": "2026-12-02",
-   "chat": "2026-12-01",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-02T02:56:28+00:00",
-   "did": "",
-   "evento": "qcyo rapeen",
-   "n": 739,
-   "sv": "FFA",
-   "vence": "2026-12-09T02:56:28+00:00",
-   "vencido": true
-  },
   "4'C": {
    "avisado": "2026-11-13",
    "chat": "2026-11-13",
@@ -1113,13 +1100,11 @@
    "vence": "2026-12-30T20:32:07+00:00",
    "vencido": false
   },
-  "Colo": {
-   "avisado": "2026-10-25",
-   "chat": "2026-10-25",
+  "Colo el rojito": {
    "con": null,
    "cumplido": "",
    "debut": "2026-10-25T00:48:12+00:00",
-   "did": "",
+   "did": "972537790921338960",
    "evento": "FREESTYLE FOR ALL ESPECIAL 1800 2v2",
    "n": 512,
    "sv": "FFA",
@@ -3221,19 +3206,6 @@
    "sv": "DDF",
    "vence": "2026-11-11T23:12:55+00:00",
    "vencido": true
-  },
-  "Lautaro la sinceridad": {
-   "avisado": "2026-10-27",
-   "avisado_cumplido": "2026-10-28",
-   "con": 539,
-   "cumplido": "2026-10-28T02:00:00+00:00",
-   "debut": "2026-10-27T03:32:41+00:00",
-   "did": "",
-   "evento": "qcyo rapeen 4",
-   "n": 532,
-   "sv": "FFA",
-   "vence": "2026-11-03T03:32:41+00:00",
-   "vencido": false
   },
   "Leandro Katana": {
    "avisado": "2026-11-09",
@@ -6830,19 +6802,6 @@
    "n": 647,
    "sv": "FFA",
    "vence": "2026-11-22T23:33:06+00:00",
-   "vencido": true
-  },
-  "xx": {
-   "avisado": "2026-11-11",
-   "chat": "2026-11-12",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-12T01:06:26+00:00",
-   "did": "",
-   "evento": "ALL VALLEY",
-   "n": 609,
-   "sv": "FFA",
-   "vence": "2026-11-19T01:06:26+00:00",
    "vencido": true
   },
   "y Jahno": {

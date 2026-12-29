@@ -891,6 +891,27 @@
      ]
     ],
     [
+     "Geoka",
+     81,
+     12,
+     4,
+     0,
+     [
+      [
+       -14,
+       "Molusco"
+      ],
+      [
+       8,
+       "Xervoe"
+      ],
+      [
+       6,
+       "Agente sombra"
+      ]
+     ]
+    ],
+    [
      "linkel",
      81,
      4,
@@ -908,27 +929,6 @@
       [
        16,
        "MATADOR 🇨🇴"
-      ]
-     ]
-    ],
-    [
-     "Geoka",
-     80,
-     12,
-     4,
-     0,
-     [
-      [
-       -14,
-       "Molusco"
-      ],
-      [
-       8,
-       "Xervoe"
-      ],
-      [
-       6,
-       "Agente sombra"
       ]
      ]
     ],
@@ -2135,7 +2135,7 @@
      1,
      [
       [
-       -18,
+       -19,
        "OG"
       ],
       [
@@ -3472,7 +3472,7 @@
        "Keider"
       ],
       [
-       -16,
+       -17,
        "Geoka"
       ]
      ]
@@ -6673,14 +6673,6 @@
      ]
     ],
     [
-     "3279 🇧🇭",
-     0,
-     0,
-     5,
-     0,
-     []
-    ],
-    [
      "ANTROPOMORFO 🇨🇱",
      0,
      0,
@@ -7402,7 +7394,7 @@
   "ACH": 986,
   "ADEUXE🇨🇦": 977,
   "ADEYEMI": 1024,
-  "AFIN": 1023,
+  "AFIN": 1024,
   "AGUSTÍN51K": 994,
   "AKAPELLA 🇻🇪": 978,
   "AL3": 1018,
@@ -7501,7 +7493,7 @@
   "CROQUETA🇪🇸": 989,
   "CULT": 989,
   "Cabece": 932,
-  "Cajita": 996,
+  "Cajita": 995,
   "Calíz": 843,
   "Camila": 1011,
   "Campoy": 1089,
@@ -7556,7 +7548,7 @@
   "Demon 🇨🇱": 958,
   "Denik": 961,
   "Desio": 981,
-  "Deuxs": 968,
+  "Deuxs": 969,
   "Dev": 976,
   "Dinamight": 967,
   "Dios": 1038,
@@ -7579,7 +7571,7 @@
   "EL MOTOR V8": 1026,
   "Eber": 1031,
   "Eclipsito": 1013,
-  "Efimero": 923,
+  "Efimero": 924,
   "El Cuicho🇪🇨": 973,
   "El J": 969,
   "El Wachin": 1023,
@@ -7647,7 +7639,7 @@
   "Gal_Mc": 976,
   "Galaby": 930,
   "Garxzii": 941,
-  "Geoka": 1057,
+  "Geoka": 1059,
   "Gero": 994,
   "Gerox": 982,
   "Gian": 999,
@@ -7794,7 +7786,6 @@
   "Lalox": 999,
   "Lambroggini": 1096,
   "Launok": 976,
-  "Lautaro la sinceridad 🇨🇨": 1013,
   "Left🇺🇾": 990,
   "Leiter": 1067,
   "Leonart": 1002,
@@ -7840,7 +7831,7 @@
   "MZK": 994,
   "MaYeuTyK": 998,
   "Mad dog": 1000,
-  "Magic": 970,
+  "Magic": 971,
   "Mail O": 969,
   "Majiztral": 1040,
   "Mak Dok": 984,
@@ -7871,7 +7862,7 @@
   "MetriOdin": 956,
   "Millonari-O": 954,
   "Milo": 1096,
-  "Miniboy": 933,
+  "Miniboy": 934,
   "Minis": 969,
   "Misterioso": 1026,
   "Mknoli": 1029,
@@ -8016,7 +8007,7 @@
   "SONIC_DORADITO": 834,
   "SOPHIA🇦🇷": 975,
   "SOUTHSIDEFLAVA🇦🇪": 1027,
-  "SULTAN": 910,
+  "SULTAN": 911,
   "SWEET P 🇪🇸": 1026,
   "SYEPORUTE 🏴‍☠️": 988,
   "Sadik": 1057,
@@ -8030,7 +8021,7 @@
   "Santi": 985,
   "Sara Socas 🇪🇸": 980,
   "Saz": 1058,
-  "Scot": 902,
+  "Scot": 903,
   "Scritura": 923,
   "Senticide": 1037,
   "Sentpa": 976,
@@ -8041,7 +8032,7 @@
   "Siaek": 973,
   "SikoV": 978,
   "Simon": 976,
-  "Sin Limites": 942,
+  "Sin Limites": 943,
   "Six": 1126,
   "Skala": 943,
   "Skiller": 946,
@@ -8101,7 +8092,7 @@
   "Vacile🇪🇸": 1034,
   "Valdoza": 914,
   "Valdrax": 989,
-  "Valen": 1172,
+  "Valen": 1173,
   "Vandu": 1071,
   "Vargas": 979,
   "Velatz": 1003,
@@ -8208,7 +8199,7 @@
   "maRIHUANATICO": 989,
   "manu🇦🇷": 1028,
   "martines": 995,
-  "mats": 1179,
+  "mats": 1178,
   "mc mecagoentuputamadre🇳🇮": 992,
   "melomaniaco": 914,
   "melztube": 987,
@@ -8252,7 +8243,6 @@
   "19 FLEIVA WACK": 2,
   "23": 0,
   "29 🇦🇷": 0,
-  "3279 🇧🇭": 0,
   "AGUSTÍN51K": 0,
   "ALEFH": 0,
   "ALEXXX 🇦🇷": 0,
@@ -8731,7 +8721,6 @@
   "19 FLEIVA WACK": 5,
   "23": 5,
   "29 🇦🇷": 5,
-  "3279 🇧🇭": 5,
   "AGUSTÍN51K": 5,
   "ALEFH": 5,
   "ALEXXX 🇦🇷": 5,
