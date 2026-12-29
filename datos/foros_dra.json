@@ -195,16 +195,16 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "7d7a8288c9cd7044",
+ "info_h": "769f47bb1a487104",
  "ligas": {
   "ceu-fms-ceuta": {
-   "firma": "c8c8b0604604694b",
+   "firma": "c389e6e64e48d022",
    "hilo": "1576364286765301810",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/ligas/ceufmsceuta-469f050faa.png",
    "img_h": "469f050faa",
    "mas": [],
    "msg": "1576364286765301810",
-   "t": "2026-12-26T04:07:35Z",
+   "t": "2026-12-29T22:36:07Z",
    "tags": [
     "1576364134860193827",
     "1576364134868721725",
@@ -843,5 +843,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-29T21:38:31Z"
+ "t": "2026-12-29T22:36:09Z"
 }
