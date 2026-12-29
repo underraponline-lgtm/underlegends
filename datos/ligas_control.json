@@ -1,6 +1,6 @@
 {
  "_leeme": "Cada liga contra la tabla que publicó (bot/ligas_oficial.py, control()). dif: [nombre, sus puntos, los leídos hasta ese día]. sin: las que no se pudieron comprobar y por qué. reclamos: los de una liga, abiertos hace más de 2 días. Lo muestra el Dashboard.",
- "t": "2026-12-29T08:03:16Z",
+ "t": "2026-12-29T16:36:27Z",
  "ligas": [
   {
    "id": "ceu-fms-ceuta",
@@ -17,7 +17,7 @@
     [
      "Trot",
      9,
-     402
+     405
     ],
     [
      "Medster",
@@ -588,12 +588,5 @@
    "por": "no ha publicado una tabla con puntos en esta temporada"
   }
  ],
- "reclamos": [
-  {
-   "id": 21,
-   "que": "liga",
-   "liga": "fms-fms-arg",
-   "dias": 16
-  }
- ]
+ "reclamos": []
 }

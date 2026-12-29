@@ -92084,11 +92084,11 @@
      ],
      [
       [
-       "Miniboy 🇨🇱",
-       "lil🇦🇷"
+       "Miniboy",
+       "lil"
       ],
-      "",
-      "sin ganador: espera en ✅ Decidir"
+      "Miniboy",
+      "ganador: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -92156,7 +92156,17 @@
     2000
    ],
    [
+    "Miniboy",
+    "Cuartos",
+    2000
+   ],
+   [
     "Prosu",
+    "Cuartos",
+    2000
+   ],
+   [
+    "lil",
     "Cuartos",
     2000
    ],

@@ -3952,7 +3952,15 @@
     "ronda": "CUARTOS"
    }
   ],
-  "respondidas": {},
+  "resp": {
+   "0": {
+    "por": "org",
+    "t": 1798559817906
+   }
+  },
+  "respondidas": {
+   "0": "Miniboy 🇨🇱"
+  },
   "sin_permiso": false,
   "staff_probado": false,
   "sv": "DDF",

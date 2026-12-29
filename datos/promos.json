@@ -17,7 +17,7 @@
 "1344154215924371508"
 ]
 },
-"canales_t": "2026-12-28T08:00:41Z",
+"canales_t": "2026-12-29T16:32:52Z",
 "ult": {
 "1498327465251045418": "1586611263528763424",
 "937392432276992010": "1586987113331822744",
@@ -122,14 +122,6 @@
 "tit": "X SI NO HAY MAÑANA - INFLOX & SANTAKALAS",
 "de": "Inflox",
 "img": "https://i.ytimg.com/vi/LK0Ekz2ta_w/hqdefault.jpg"
-},
-{
-"id": "1576553188528750754-0",
-"t": "2026-11-29T10:59:31Z",
-"sv": "URBF",
-"quien": "efe",
-"url": "https://on.soundcloud.com/Nq9dXLCvSNEA7fFOMz",
-"plat": "sc"
 }
 ],
 "liga": [
@@ -1195,6 +1187,22 @@
 "img": "https://i.ytimg.com/vi/4rn7Jy6TSVc/hqdefault.jpg"
 },
 {
+"id": "v-GhdTIOp-rhc",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-14T22:24:01Z",
+"sv": "DRA",
+"quien": [
+"Drexx"
+],
+"url": "https://www.youtube.com/watch?v=GhdTIOp-rhc",
+"plat": "yt",
+"vid": "GhdTIOp-rhc",
+"tit": "2 CONTRA 1 🔥 | Drexx y NXUZ vs Magic #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/GhdTIOp-rhc/hqdefault.jpg"
+},
+{
 "id": "v-G25RLbfG_dk",
 "o": "liga",
 "por": "socio",
@@ -2244,40 +2252,6 @@
 "tit": "OEP vs Gus · Octavos · VERSO STYLE EVERYONE #shorts",
 "de": "",
 "img": "https://i.ytimg.com/vi/cmdUltDn1L8/hqdefault.jpg"
-},
-{
-"id": "v-UzmUYfZGiDo",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-29T09:00:35Z",
-"sv": "FRZ",
-"quien": [
-"Ceko",
-"Dynoco"
-],
-"url": "https://www.youtube.com/watch?v=UzmUYfZGiDo",
-"plat": "yt",
-"vid": "UzmUYfZGiDo",
-"tit": "CEKO vs DYNOCO | #FMSDISCORD 2026/27 | Jornada 1 - Temporada 17 | Freestyle Zone",
-"de": "",
-"img": "https://i.ytimg.com/vi/UzmUYfZGiDo/hqdefault.jpg"
-},
-{
-"id": "v-BHKKJbVnXyQ",
-"o": "liga",
-"por": "socio",
-"t": "2026-11-29T09:00:01Z",
-"sv": "FRZ",
-"quien": [
-"Olaf",
-"BM"
-],
-"url": "https://www.youtube.com/watch?v=BHKKJbVnXyQ",
-"plat": "yt",
-"vid": "BHKKJbVnXyQ",
-"tit": "OLAF vs BM | #FMSDISCORD 2026/27 | Jornada 1 - Temporada 17 | Freestyle Zone",
-"de": "",
-"img": "https://i.ytimg.com/vi/BHKKJbVnXyQ/hqdefault.jpg"
 }
 ],
 "extra": {
@@ -2286,7 +2260,6 @@
 "mano": [],
 "quitar": [],
 "oembed": {
-"https://on.soundcloud.com/Nq9dXLCvSNEA7fFOMz": {},
 "https://www.youtube.com/watch?v=LK0Ekz2ta_w": {
 "tit": "X SI NO HAY MAÑANA - INFLOX & SANTAKALAS",
 "de": "Inflox",

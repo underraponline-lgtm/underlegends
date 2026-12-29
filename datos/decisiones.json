@@ -1097,6 +1097,22 @@
    "cuando": "2026-12-29 12:08 AM ET",
    "por": "el ciclo (R26)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "(sin titulo) · LKR · 16/12": {
+   "campeon": {
+    "ganador": "Monet 🇲🇽",
+    "ronda": "final",
+    "batallas": [
+     [
+      "Monet 🇲🇽",
+      "Last🇺🇾🇪🇸"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-29 11:40 AM ET",
+   "por": "Dlx (✅ Decidir)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó Monet 🇲🇽. La llave no decía el campeón: Monet 🇲🇽 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
@@ -3203,6 +3219,19 @@
    "cuando": "2026-12-29 12:38 AM ET",
    "por": "el ciclo (R25)",
    "nota": "nadie dijo quién ganó en 28 días: cada uno cobra la ronda, como las 48 h cuando se le pudo preguntar al organizador"
+  },
+  "battleword|DDF|28/12|cuartos|lil|miniboy": {
+   "ganador": "Miniboy 🇨🇱",
+   "batalla": "BATTLEWORD · DDF · 28/12 · cuartos · Miniboy 🇨🇱 🆚 lil🇦🇷",
+   "cuando": "2026-12-29 11:14 AM ET",
+   "por": "el organizador, con el botón (<@1150099153238630410>)",
+   "nota": "bot/finales.py: el lector no entendió esa batalla y se la preguntó a quien publicó la llave"
+  },
+  "darnblessvvsefimero|WOF|16/12|cuartos|mats|monet": {
+   "ganador": "(nadie siguió)",
+   "batalla": "Darnbless vVSEfimero · WOF · 16/12 · cuartos · Monet 🇨🇳 🆚 mats 🇺🇾",
+   "cuando": "2026-12-29 11:40 AM ET",
+   "por": "Dlx (✅ Decidir)"
   }
  },
  "anuncios_fuera": {

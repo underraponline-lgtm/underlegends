@@ -47,8 +47,26 @@
    0,
    0
   ],
+  "lil": [
+   4500,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
   "makmah": [
    12375,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "miniboy": [
+   4500,
    0,
    0,
    0,
@@ -99,6 +117,12 @@
    [
     "colesito",
     "vandu"
+   ]
+  ],
+  "Galacticos del Freestyle": [
+   [
+    "adriagner",
+    "dominick"
    ]
   ],
   "KS": [
@@ -643,7 +667,9 @@
   "btrx": 4500,
   "erian": 3938,
   "last": 4500,
+  "lil": 4500,
   "makmah": 12375,
+  "miniboy": 4500,
   "prosu": 4500
  },
  "sem": "2026-12-28",

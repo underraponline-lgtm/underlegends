@@ -66,6 +66,19 @@
    ],
    "titulo": "[FRP] Full Raper"
   },
+  "Galacticos del Freestyle": {
+   "firma": "8c0ed20612b1b4ec",
+   "hilo": "1587510343297663016",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/galacticosdelfreestyle-0e9688ab50.png",
+   "img_h": "0e9688ab50",
+   "mas": [],
+   "msg": "1587510343297663016",
+   "t": "2026-12-29T16:39:20Z",
+   "tags": [
+    "1576364129797546091"
+   ],
+   "titulo": "[GDF] Galacticos del Freestyle"
+  },
   "KS": {
    "firma": "cadec6692439ff4d",
    "hilo": "1576364832473751742",
@@ -182,7 +195,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "fd1441cc66dbeef8",
+ "info_h": "68a38adee66341d9",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c8c8b0604604694b",
@@ -628,13 +641,13 @@
    "titulo": "[DNW] DANGER WORLD"
   },
   "FDS": {
-   "firma": "c7b4360b1744808e",
+   "firma": "f00c1a94bb7f29a3",
    "hilo": "1576365530833485934",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fds-7252be7cc0.png",
    "img_h": "7252be7cc0",
    "mas": [],
    "msg": "1576365530833485934",
-   "t": "2026-12-26T05:17:15Z",
+   "t": "2026-12-29T16:39:23Z",
    "tags": [
     "1501024646202523679",
     "1576364121161732117"
@@ -817,5 +830,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-29T07:06:44Z"
+ "t": "2026-12-29T16:39:24Z"
 }

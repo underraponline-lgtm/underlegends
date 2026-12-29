@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-29T07:57:06+00:00",
+ "cuando": "2026-12-29T16:22:46+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -4052,9 +4052,7 @@
    "staff": {},
    "autor": "Drexx",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-28T21:33:32"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "ULTIMO INTENTO DE DDF",
@@ -4078,9 +4076,7 @@
    "staff": {},
    "autor": "Drexx",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-28T21:33:32"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "ZONA MORTAL",
@@ -4104,9 +4100,7 @@
    "staff": {},
    "autor": "KEIDER",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-28T21:33:32"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "EL PARAISO DEL INFRAMUNDO",
@@ -4135,9 +4129,7 @@
    "staff": {},
    "autor": "Drexx",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-28T21:33:32"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "COMPE PANDILLAS",
@@ -4182,9 +4174,7 @@
     "Drexx": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-28T21:33:32"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "RED BULL INTERNACIONAL",
@@ -4208,9 +4198,7 @@
    "staff": {},
    "autor": "Evan†geline",
    "staff_cuentas": {},
-   "categoria_id": "1469944166137073857",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-28T21:33:32"
+   "categoria_id": "1469944166137073857"
   },
   {
    "nombre": "GALACTICOS DEL FREESTYLE VOL.16",
@@ -4251,9 +4239,7 @@
    "staff_cuentas": {
     "adriagner": "1316490165836972104"
    },
-   "categoria_id": "1558257515525836950",
-   "inscripciones": "cerradas",
-   "inscripciones_cuando": "2026-12-28T21:33:32"
+   "categoria_id": "1558257515525836950"
   },
   {
    "nombre": "FAT BATTLES PALOOZA T.3 FECHA 4 🏆 ( DOMINGO - MAÑANA )",
@@ -9210,6 +9196,15 @@
  ],
  "oficiales": [
   {
+   "servidor": "LKR",
+   "canal": "『🔔』Anuncios",
+   "tit": "YA TENEMOS TABLA Y EL TITULO ES CADA VEZ MÁS GRANDE 🏆",
+   "tx": "5 Competidores Luchan por la gloria eterna quien crees que lo lograrás? Tenemos a lordviruzz 🇨🇴, Lil ñaño 🇪🇨🇺🇸, Makmah 🇻🇪, Mco 🇦🇷, Carlos 🇪🇨, Los resultados pueden o no ayudar a otros así que a partir de la jornada 5 ver",
+   "cuando": "2026-12-29T15:07:16",
+   "msg_id": "1587487175426052147",
+   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1587487175426052147"
+  },
+  {
    "servidor": "FFA",
    "canal": "✦📢—anuncios",
    "tit": "🐉 🟠 SHONEN VERSE BATTLES 🟠 🐉",
@@ -9325,15 +9320,6 @@
    "cuando": "2026-12-24T03:05:30",
    "msg_id": "1585493596822569023",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1585493596822569023"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "『🔔』Anuncios",
-   "tit": "GENTE EN UNA HORA SERÁ LA BATALLA QUE DEFINE EL 90% DE LA LIGA, MCO 🇦🇷 🆚 MAKMAH 🇻🇪, AMBOS ",
-   "tx": "",
-   "cuando": "2026-12-23T00:58:29",
-   "msg_id": "1585099245298520126",
-   "link": "https://discord.com/channels/1558611504046153750/1567688556460244992/1585099245298520126"
   },
   {
    "servidor": "FRZ",
@@ -9596,15 +9582,15 @@
   {
    "servidor": "DDF",
    "canal": "『📑』Inscripciones",
-   "discord_id": "1345454905325781012",
-   "msg_id": "1587221759898292346",
+   "discord_id": "950011515434573824",
+   "msg_id": "1587221757167804498",
    "cuando": "2026-12-28T21:32:36"
   },
   {
    "servidor": "DDF",
    "canal": "『📑』Inscripciones",
-   "discord_id": "950011515434573824",
-   "msg_id": "1587221757167804498",
+   "discord_id": "1345454905325781012",
+   "msg_id": "1587221759898292346",
    "cuando": "2026-12-28T21:32:36"
   },
   {
