@@ -1365,6 +1365,9 @@
   "MICBOOM": {
    "servidor": "52824a14b414:d84ec361bf15:24d71d"
   },
+  "MR CACAS": {
+   "servidor": "c7201a76ecc5:d84ec361bf15:055f77"
+  },
   "MTZ": {
    "competitivo": "81f79e346271:1f7bb4400f85",
    "pais": "9a2ae23d79c2:95f53dd2ce69",
@@ -2055,6 +2058,9 @@
   "Serrano": {
    "servidor": "4de0d26e3ce4:d84ec361bf15:055f77"
   },
+  "Sexkone": {
+   "servidor": "c1740bb84eee:d84ec361bf15:055f77"
+  },
   "Sexo": {},
   "Shadow": {
    "competitivo": "4455d8c867c9:1f7bb4400f85",
@@ -2706,5 +2712,5 @@
    "servidor": "7f8885a35a6d:d84ec361bf15:71cf5a"
   }
  },
- "cuando": "2026-12-29T03:38:18+00:00"
+ "cuando": "2026-12-29T04:10:03+00:00"
 }

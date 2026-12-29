@@ -3798,6 +3798,10 @@
   "sv-urbf": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/sv-urbf.webp",
   "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/motera/temporada.webp"
  },
+ "mrcacas": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mrcacas/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mrcacas/sv-dra.webp"
+ },
  "mspedrito": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mspedrito/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/mspedrito/sv-dra.webp"
@@ -4966,6 +4970,10 @@
  "serrano": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/serrano/servidor.webp",
   "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/serrano/sv-dra.webp"
+ },
+ "sexkone": {
+  "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sexkone/servidor.webp",
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/sexkone/sv-dra.webp"
  },
  "shadow": {
   "bloq-competitivo": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/shadow/bloq-competitivo.webp",
