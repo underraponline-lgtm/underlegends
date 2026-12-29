@@ -1932,8 +1932,8 @@
   "crew": "",
   "discord_id": "597240876573392946",
   "verificado": true,
-  "pts": 180407,
-  "ev": 20,
+  "pts": 182407,
+  "ev": 21,
   "wr": "75.0%",
   "pod": 9,
   "oro": 7,
@@ -1946,7 +1946,7 @@
   "mis": 8,
   "srv": 6,
   "racha": 6,
-  "racha_act": 6,
+  "racha_act": 0,
   "score": 49.1,
   "av": "",
   "ovr": 64,
@@ -3272,8 +3272,8 @@
   "crew": "",
   "discord_id": "1501320596485701642",
   "verificado": false,
-  "pts": 131654,
-  "ev": 26,
+  "pts": 135154,
+  "ev": 27,
   "wr": "42.1%",
   "pod": 6,
   "oro": 1,
@@ -3296,7 +3296,7 @@
   "total": 317,
   "rango": "C",
   "tg_t": {
-   "dobles": 4,
+   "dobles": 5,
    "svc": 1,
    "trios": 3
   }
@@ -3332,6 +3332,7 @@
   "total": 317,
   "rango": "C",
   "tg_t": {
+   "cab": 1,
    "dobles": 3,
    "rey": true,
    "solo": 1,

@@ -2905,11 +2905,17 @@
     "org": "NC",
     "clave": "nc"
    },
-   "organizadores": [],
+   "organizadores": [
+    [
+     "Drexx",
+     9,
+     1
+    ]
+   ],
    "semillero": {
     "nuevos": {},
     "gente": {
-     "DDF": 7
+     "DDF": 9
     },
     "gana": null
    },
@@ -2917,7 +2923,7 @@
     "ACAD": 0,
     "CEU": 0,
     "CH": 0,
-    "DDF": 7,
+    "DDF": 9,
     "DDS": 0,
     "DRA": 0,
     "DW": 0,

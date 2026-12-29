@@ -1,6 +1,6 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-29 11:40 AM ET",
+ "cuando": "2026-12-29 11:58 AM ET",
  "listas": {},
  "podios": {
   "1559254374419529891": {
@@ -151,13 +151,6 @@
    "t": "2026-12-11T20:53:13.701000+00:00",
    "v": 1798562397
   },
-  "1582861608655261828": {
-   "a": "7a21896cbf13d798",
-   "c": "Last 🇺🇾",
-   "s": "Dios 🇲🇽",
-   "t": "2026-12-16T22:08:35.131000+00:00",
-   "v": 1797709027
-  },
   "1582897119692333198": {
    "a": "df0d073530241a52",
    "c": "",
@@ -191,13 +184,6 @@
   "1534bbbcd0": {
    "cuando": "2026-12-19 2:37 PM ET",
    "h": "f809a57a111b",
-   "no": "los dos modelos no coinciden",
-   "porque": "",
-   "r": ""
-  },
-  "2b42a6ed0c": {
-   "cuando": "2026-12-19 4:07 PM ET",
-   "h": "0ef1aba5cd3b",
    "no": "los dos modelos no coinciden",
    "porque": "",
    "r": ""

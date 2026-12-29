@@ -31836,6 +31836,13 @@
      0,
      0
     ],
+    "mats": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
     "nueve7": [
      1,
      0,
@@ -31989,6 +31996,16 @@
      "d": [],
      "s": [
       "FRZ"
+     ]
+    },
+    "DarnBless": {
+     "d": [
+      2,
+      4
+     ],
+     "s": [
+      "FFA",
+      "WOF"
      ]
     },
     "Dios": {
@@ -34232,6 +34249,12 @@
      null,
      0
     ],
+    "mats": [
+     "DarnBless",
+     "escena",
+     null,
+     0
+    ],
     "nueve7": [
      "Eric",
      "escena",
@@ -35566,6 +35589,7 @@
     },
     "Monet": {
      "d": [
+      2,
       5
      ],
      "s": [
@@ -36131,7 +36155,7 @@
      0
     ],
     "Efimero": [
-     "DarnBless",
+     "Monet",
      "escena",
      null,
      0
@@ -37347,6 +37371,12 @@
     ],
     "linkel": [
      "Gus",
+     "escena",
+     null,
+     0
+    ],
+    "mats": [
+     "DarnBless",
      "escena",
      null,
      0

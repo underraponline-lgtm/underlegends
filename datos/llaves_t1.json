@@ -87496,11 +87496,11 @@
      ],
      [
       [
-       "Monet 🇨🇳",
-       "mats 🇺🇾"
+       "Monet",
+       "mats"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Monet 🇨🇳; cobra: mats 🇺🇾; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -87581,7 +87581,17 @@
     2000
    ],
    [
+    "Monet",
+    "Cuartos",
+    2000
+   ],
+   [
     "Ruvick",
+    "Cuartos",
+    2000
+   ],
+   [
+    "mats",
     "Cuartos",
     2000
    ]
