@@ -86966,11 +86966,11 @@
      ],
      [
       [
-       "Sin límites 🇵🇪",
-       "Vice 🇨🇷"
+       "Sin Limites",
+       "Vize"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Sin límites 🇵🇪; cobra: Vice 🇨🇷; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -87034,6 +87034,16 @@
    ],
    [
     "DarnBless",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Sin Limites",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Vize",
     "Cuartos",
     2000
    ],
@@ -92158,6 +92168,215 @@
   ],
   "ver": {
    "min": 58,
+   "v": 1
+  }
+ },
+ "852": {
+  "dia": "2026-12-01",
+  "escala": "16+",
+  "fecha": "01/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1577376016156860582"
+  ],
+  "n": 852,
+  "nombre": "VERSO STYLE everyone",
+  "participantes": 22,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Majiztral",
+       "Tmax Turbo [PN]"
+      ],
+      "Majiztral",
+      "Revivido: TMAX 🇪🇸"
+     ],
+     [
+      [
+       "CrisZJ",
+       "EmiZor"
+      ],
+      "CrisZJ",
+      "Revivido: Emi🇲🇽"
+     ],
+     [
+      [
+       "OEP",
+       "Gus"
+      ],
+      "OEP",
+      "Revivido: gus 🇺🇾"
+     ],
+     [
+      [
+       "Vize",
+       "black live"
+      ],
+      "Vize",
+      ""
+     ],
+     [
+      [
+       "Sombra",
+       "DarnBless"
+      ],
+      "Sombra",
+      ""
+     ],
+     [
+      [
+       "EXALACION 🇨🇱",
+       "Shadow"
+      ],
+      "EXALACION 🇨🇱",
+      ""
+     ],
+     [
+      [
+       "Tmax Turbo [PN]",
+       "EmiZor",
+       "Gus"
+      ],
+      "Tmax Turbo [PN]",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Black live",
+       "DarnBless 🇨🇴",
+       "ALEXX"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Majiztral",
+       "CrisZJ"
+      ],
+      "Majiztral",
+      ""
+     ],
+     [
+      [
+       "EXALACION 🇨🇱",
+       "Sombra"
+      ],
+      "EXALACION 🇨🇱",
+      ""
+     ],
+     [
+      [
+       "MCO",
+       "Tmax Turbo [PN]"
+      ],
+      "MCO",
+      "Walk-in 1: MCO 🇦🇷"
+     ],
+     [
+      [
+       "O.E.P 🇨🇴",
+       "Vice 🇳🇮"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Panchok",
+       "Majiztral"
+      ],
+      "Panchok",
+      "Walk-in 2: Panchok 🇨🇱; cobra: Panchok 🇨🇱; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ],
+     [
+      [
+       "Exhalación 🇨🇱",
+       "MCO"
+      ],
+      "",
+      "cobra: Exhalación 🇨🇱; cobra: MCO 🇦🇷; sin final: ✅ Decidir (la llave llega sólo a las semis)"
+     ]
+    ],
+    "r": "Semifinales"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Exhalación 🇨🇱",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Majiztral",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    2625
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Sombra",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2500
+   ],
+   [
+    "EmiZor",
+    "Octavos",
+    1875
+   ],
+   [
+    "Gus",
+    "Octavos",
+    1875
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    1312
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Shadow",
+    "Octavos",
+    1250
+   ],
+   [
+    "black live",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 23,
    "v": 1
   }
  }

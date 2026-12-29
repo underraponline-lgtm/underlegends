@@ -87172,5 +87172,215 @@
    ]
   ],
   "v": 2
+ },
+ "852": {
+  "antes": {
+   "CrisZJ": [
+    319,
+    39,
+    true
+   ],
+   "DarnBless": [
+    66,
+    81,
+    false
+   ],
+   "EmiZor": [
+    342,
+    113,
+    true
+   ],
+   "Gus": [
+    80,
+    102,
+    false
+   ],
+   "MCO": [
+    3,
+    3,
+    false
+   ],
+   "Majiztral": [
+    33,
+    35,
+    false
+   ],
+   "Panchok": [
+    5,
+    5,
+    false
+   ],
+   "Shadow": [
+    84,
+    109,
+    false
+   ],
+   "Sombra": [
+    209,
+    382,
+    false
+   ],
+   "Tmax Turbo [PN]": [
+    112,
+    148,
+    false
+   ],
+   "black live": [
+    204,
+    371,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Majiztral",
+    "Tmax Turbo [PN]",
+    "Majiztral"
+   ],
+   [
+    "CrisZJ",
+    "EmiZor",
+    "CrisZJ"
+   ],
+   [
+    "OEP",
+    "Gus",
+    "OEP"
+   ],
+   [
+    "Vize",
+    "black live",
+    "Vize"
+   ],
+   [
+    "Sombra",
+    "DarnBless",
+    "Sombra"
+   ],
+   [
+    "EXALACION 🇨🇱",
+    "Shadow",
+    "EXALACION 🇨🇱"
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "EmiZor",
+    "Tmax Turbo [PN]"
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Gus",
+    "Tmax Turbo [PN]"
+   ],
+   [
+    "Majiztral",
+    "CrisZJ",
+    "Majiztral"
+   ],
+   [
+    "EXALACION 🇨🇱",
+    "Sombra",
+    "EXALACION 🇨🇱"
+   ],
+   [
+    "MCO",
+    "Tmax Turbo [PN]",
+    "MCO"
+   ],
+   [
+    "Panchok",
+    "Majiztral",
+    "Panchok"
+   ],
+   [
+    "Exhalación 🇨🇱",
+    "MCO",
+    ""
+   ]
+  ],
+  "ev_antes": {
+   "CrisZJ": 51,
+   "DarnBless": 52,
+   "EmiZor": 22,
+   "Gus": 27,
+   "MCO": 86,
+   "Majiztral": 47,
+   "Panchok": 47,
+   "Shadow": 46,
+   "Sombra": 2,
+   "Tmax Turbo [PN]": 25,
+   "black live": 3
+  },
+  "fecha": "01/12",
+  "nombre": "VERSO STYLE everyone",
+  "num": 852,
+  "participantes": 22,
+  "sello": {},
+  "sv": "WOF",
+  "t": "2026-12-29T05:26:11Z",
+  "tabla": [
+   [
+    "Majiztral",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Exhalación 🇨🇱",
+    "Semifinal",
+    5250
+   ],
+   [
+    "MCO",
+    "Semifinal",
+    2625
+   ],
+   [
+    "CrisZJ",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Sombra",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Tmax Turbo [PN]",
+    "Cuartos",
+    2500
+   ],
+   [
+    "EmiZor",
+    "Octavos",
+    1875
+   ],
+   [
+    "Gus",
+    "Octavos",
+    1875
+   ],
+   [
+    "Panchok",
+    "Semifinal",
+    1312
+   ],
+   [
+    "black live",
+    "Octavos",
+    1250
+   ],
+   [
+    "DarnBless",
+    "Octavos",
+    1250
+   ],
+   [
+    "Shadow",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }
