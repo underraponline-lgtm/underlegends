@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-29T18:46:48+00:00",
+ "cuando": "2026-12-29T19:04:16+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6458,249 +6458,6 @@
    "categoria_id": "1489848582189224103"
   },
   {
-   "nombre": "COMPE SORPRESA",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1576401785663529081",
-   "cuando": "2026-11-29T00:57:53",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "@⚡ 𝑴𝒂𝒖𝒓𝒐𝒍𝒐𝒄𝒓𝒂𝒛𝒚 ⚡",
-   "orgs": [],
-   "autor_h": "187b29f00f240696",
-   "cupos_texto": "(24)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "sorpresa",
-   "horario": "",
-   "fecha": "29/11/26",
-   "premios": "+ SUMA TUS PRIMEROS PUNTOS DEL NUEVO RANKING 2026 - 2027",
-   "staff": {},
-   "autor": "⚡ Maurolocrazy ⚡",
-   "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
-  },
-  {
-   "nombre": "win:💫 FREESTYLE ESTELAR💫:win",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1576097468515622942",
-   "cuando": "2026-11-28T04:48:38",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "@lrs37895",
-   "orgs": [
-    {
-     "n": "lrs37895",
-     "id": ""
-    }
-   ],
-   "autor_h": "c4ceca995f8ee94d",
-   "cupos_texto": "8 CUPOS",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "",
-   "horario": "en 10 minutos",
-   "fecha": "",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "lrs37895"
-    ],
-    "host": [
-     "lrs37895"
-    ]
-   },
-   "autor": "Lrs la sustancia💫",
-   "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
-  },
-  {
-   "nombre": "REY DEL INGENIO",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1574820413500956694",
-   "cuando": "2026-11-24T16:14:05",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "e47bec0a64a24242",
-   "cupos_texto": "(16)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "INGENIOSO 🧐",
-   "horario": "HORARIOS DE INSCRIPCION:",
-   "fecha": "24/11/26",
-   "premios": "",
-   "staff": {},
-   "autor": "Designo",
-   "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
-  },
-  {
-   "nombre": "COMPE 1 VS 1",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1573863589201182771",
-   "cuando": "2026-11-22T00:52:00",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "@⚡ 𝑴𝒂𝒖𝒓𝒐𝒍𝒐𝒄𝒓𝒂𝒛𝒚 ⚡",
-   "orgs": [],
-   "autor_h": "187b29f00f240696",
-   "cupos_texto": "(24)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "1 vs 1",
-   "horario": "",
-   "fecha": "21/11/26",
-   "premios": "+ SUMA TUS PRIMEROS PUNTOS DEL NUEVO RANKING 2026 - 2027",
-   "staff": {},
-   "autor": "⚡ Maurolocrazy ⚡",
-   "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
-  },
-  {
-   "nombre": "CHOP COMPE NOCTURNA V1",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1573061873710928053",
-   "cuando": "2026-11-19T19:46:16",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "17ba9bb10e33206e",
-   "cupos_texto": "(16)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "4x4/8x8/60-40/acapella",
-   "horario": "HORARIOS DE INSCRIPCION:",
-   "fecha": "19/11/2026",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "CHOP⁴ SANITY"
-    ]
-   },
-   "autor": "CHOP⁴ SANITY",
-   "staff_cuentas": {
-    "CHOP⁴ SANITY": "1364747464170668042"
-   },
-   "categoria_id": "1080379388320817233"
-  },
-  {
-   "nombre": "COMPE CHOP CEO V4",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1572443299606700083",
-   "cuando": "2026-11-18T02:48:17",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "17ba9bb10e33206e",
-   "cupos_texto": "(24)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "4x4/8x8/60-40/acapella",
-   "horario": "HORARIOS DE INSCRIPCION:",
-   "fecha": "17/11/2026",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "CHOP⁴ SANITY",
-     "dyzzmc",
-     "Diego🦉"
-    ]
-   },
-   "autor": "CHOP⁴ SANITY",
-   "staff_cuentas": {
-    "CHOP⁴ SANITY": "1364747464170668042",
-    "Diego🦉": "559905831932526603"
-   },
-   "categoria_id": "1080379388320817233"
-  },
-  {
-   "nombre": "COMPE SABADEÑA",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1571604560903151621",
-   "cuando": "2026-11-15T19:15:26",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "5da160fbc5d330ad",
-   "cupos_texto": "(16)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "ATERRADOR EMOJIS TEMATICA SITUACIÓN 4X4",
-   "horario": "HORARIOS DE INSCRIPCION:",
-   "fecha": "15/11/2026",
-   "premios": "",
-   "staff": {},
-   "autor": "CNC ®",
-   "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
-  },
-  {
-   "nombre": "COMPE ATERRADORA",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1566916377732718593",
-   "cuando": "2026-11-02T20:46:16",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "",
-   "orgs": [],
-   "autor_h": "e47bec0a64a24242",
-   "cupos_texto": "(16)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "ATERRADOR EMOJIS TEMATICA SITUACIÓN 4X4",
-   "horario": "HORARIOS DE INSCRIPCION:",
-   "fecha": "02/11/26",
-   "premios": "",
-   "staff": {},
-   "autor": "Designo",
-   "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
-  },
-  {
-   "nombre": "MINUTOS A SANGRE - D3ATHROWCHAMPS VOL 3",
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "msg_id": "1564315277947179058",
-   "cuando": "2026-10-26T16:30:25",
-   "canal_id": "1081721420373041264",
-   "guild_id": "1074328197400887388",
-   "organizador": "@.",
-   "orgs": [],
-   "autor_h": "168136f1008004d4",
-   "cupos_texto": "(16)",
-   "inscriptos": null,
-   "cupo_total": null,
-   "rango": "",
-   "modalidad": "30S, y MINUTOS",
-   "horario": "<t:1793052000:F>",
-   "fecha": "<t:1793052000:F>",
-   "premios": "ROL",
-   "staff": {},
-   "autor": ".",
-   "staff_cuentas": {},
-   "categoria_id": "1080379388320817233"
-  },
-  {
    "nombre": "Horarios de la competencia",
    "servidor": "DDS",
    "canal": "📢]ANUNCIOS-LEVEL-UP",
@@ -9439,15 +9196,6 @@
    "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1583799724891185294"
   },
   {
-   "servidor": "CH",
-   "canal": "📢—anuncios",
-   "tit": "🎄🔥 CYPHERHOOD CHRISTMAS RAP PARTY: CLASIFICATORIA 🔥🎄",
-   "tx": "¡Llegó el momento de demostrar quién tiene el nivel para estar en la gran batalla navideña! Esta noche los MCs tendrán la oportunidad de conseguir su lugar en el CYPHERHOOD CHRISTMAS RAP PARTY 2026. Pero ojo, ¡solo habrá",
-   "cuando": "2026-12-19T01:15:10",
-   "msg_id": "1583653889109131284",
-   "link": "https://discord.com/channels/1074328197400887388/1081721420373041264/1583653889109131284"
-  },
-  {
    "servidor": "URBF",
    "canal": "⋆📢│Anuncios",
    "tit": "mola que esto llegue a 500 usuarios aún estando muertos los quiero comunidad de nicho",
@@ -9464,6 +9212,15 @@
    "cuando": "2026-12-18T19:05:02",
    "msg_id": "1583560742911869020",
    "link": "https://discord.com/channels/1300152346189496330/1394902437990629437/1583560742911869020"
+  },
+  {
+   "servidor": "FDS",
+   "canal": "📢・anuncios-generales",
+   "tit": "GENTE LOS QUE QUIERAN FREE ESTOY HACIENDO COMPE 2 vs 2 EN UN SERVER SI LES DA INTERES ESCR",
+   "tx": "",
+   "cuando": "2026-12-16T14:04:02",
+   "msg_id": "1582760219551731917",
+   "link": "https://discord.com/channels/1489848581203689535/1489852871188152461/1582760219551731917"
   }
  ],
  "inscripciones": [
