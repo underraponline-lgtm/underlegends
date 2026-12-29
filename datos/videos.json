@@ -6,7 +6,6 @@
   "4wOsiOeQ5S8",
   "6QHtp8k47CQ",
   "9QyNHytcGW0",
-  "9d6l02wWa8M",
   "D8cFKb1PJR4",
   "DfEiKJHPwUM",
   "GXymA9Pj25A",
@@ -15,6 +14,7 @@
   "HfbFYkQ_WwA",
   "In2BFSwzfcQ",
   "JoGeHpRgdtk",
+  "LkSfFSNYJmY",
   "Ruay8MNgAV4",
   "VTn9ELuGBBk",
   "_hyQA9t7C8s",
@@ -29,6 +29,7 @@
   "w4RqP96Z6hg",
   "yh7A89W3i5Y",
   "yygqYwupCCs",
+  "9d6l02wWa8M",
   "Is3v7v_cdwo",
   "K34J8WloqGI",
   "ZFLAVQgSb8w",
@@ -2548,6 +2549,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "LkSfFSNYJmY",
+    "NADIE LO ESPERABA 😮 | DarnBless vs MCO #batallasderap #freestyle"
+   ],
    [
     "G_qIdP_7hDk",
     "10 RESPUESTAS que los dejaron callados 🤐 Batallas de rap y mejores rimas"
@@ -5255,7 +5260,7 @@
   ],
   "DfEiKJHPwUM": [
    "2026-12-26T19:00:12Z",
-   1013
+   1009
   ],
   "EArxcMi3PUs": [
    "2025-11-26T03:26:54Z",
@@ -5311,7 +5316,7 @@
   ],
   "G_qIdP_7hDk": [
    "2026-12-28T19:00:28Z",
-   9
+   24
   ],
   "GhdTIOp-rhc": [
    "2026-12-14T22:24:01Z",
@@ -5371,7 +5376,7 @@
   ],
   "In2BFSwzfcQ": [
    "2026-12-27T21:54:31Z",
-   110
+   106
   ],
   "Ir8F3a_Hcoo": [
    "2026-11-26T07:08:45Z",
@@ -5420,6 +5425,10 @@
   "LZntrBdOs1U": [
    "2026-11-27T11:47:34Z",
    75
+  ],
+  "LkSfFSNYJmY": [
+   "2026-12-29T00:54:06Z",
+   1
   ],
   "M5gK-zlWdGs": [
    "2026-11-28T00:30:33Z",
@@ -5575,7 +5584,7 @@
   ],
   "VTn9ELuGBBk": [
    "2026-12-27T18:54:50Z",
-   129
+   130
   ],
   "VeDQF_rYTu4": [
    "2026-12-17T00:24:06Z",
@@ -5843,7 +5852,7 @@
   ],
   "hDboEtyL8W8": [
    "2026-12-26T22:54:00Z",
-   12
+   11
   ],
   "hJCWaddQgw0": [
    "2026-12-06T06:53:51Z",
@@ -5919,7 +5928,7 @@
   ],
   "l-X1iqiDddk": [
    "2026-12-28T02:00:29Z",
-   954
+   953
   ],
   "lxC_AjDVBR4": [
    "2026-12-12T04:23:36Z",
@@ -6007,7 +6016,7 @@
   ],
   "qhk0YQgaEto": [
    "2026-12-27T17:54:21Z",
-   43
+   41
   ],
   "qz4AZbYhYIY": [
    "2025-11-09T01:35:46Z",
@@ -6352,6 +6361,7 @@
    "xDxEQDyQ5ak"
   ],
   "DarnBless": [
+   "LkSfFSNYJmY",
    "9QyNHytcGW0",
    "-ZqzHcgqFao",
    "GPNFQE43-Fo",
@@ -6654,6 +6664,7 @@
    "HWequHE8CLU"
   ],
   "MCO": [
+   "LkSfFSNYJmY",
    "MYvo44IwC74",
    "zJ2EgCUubM0",
    "pU6527iVFqU",
@@ -6664,8 +6675,7 @@
    "TQDtdk_GF2A",
    "bLHOnPDKXnc",
    "nX-hl1H-HPI",
-   "cJ07yUd3kQ0",
-   "6VHyv_dt7UY"
+   "cJ07yUd3kQ0"
   ],
   "MTZ": [
    "v5x-SHcQm3I",
@@ -9012,6 +9022,14 @@
    "FRZ",
    [
     "Céim"
+   ]
+  ],
+  "LkSfFSNYJmY": [
+   "NADIE LO ESPERABA 😮 | DarnBless vs MCO #batallasderap #freestyle",
+   "DRA",
+   [
+    "DarnBless",
+    "MCO"
    ]
   ],
   "LnphIqFvk6k": [
@@ -12450,5 +12468,5 @@
    ]
   ]
  },
- "visto": "2026-12-29T00:30:37+00:00"
+ "visto": "2026-12-29T01:01:07+00:00"
 }

@@ -134,6 +134,23 @@
 ],
 "liga": [
 {
+"id": "v-LkSfFSNYJmY",
+"o": "liga",
+"por": "socio",
+"t": "2026-12-29T00:54:06Z",
+"sv": "DRA",
+"quien": [
+"DarnBless",
+"MCO"
+],
+"url": "https://www.youtube.com/watch?v=LkSfFSNYJmY",
+"plat": "yt",
+"vid": "LkSfFSNYJmY",
+"tit": "NADIE LO ESPERABA 😮 | DarnBless vs MCO #batallasderap #freestyle",
+"de": "",
+"img": "https://i.ytimg.com/vi/LkSfFSNYJmY/hqdefault.jpg"
+},
+{
 "id": "v-l-X1iqiDddk",
 "o": "liga",
 "por": "socio",
@@ -2289,6 +2306,11 @@
 "tit": "Trola Trola - Geekto - Ft ( Snz, Poxyran, Sant el gede)",
 "de": "Geekto",
 "img": "https://i.ytimg.com/vi/yPM-9UIVD2E/hqdefault.jpg"
+},
+"https://www.youtube.com/playlist?list=PLJuSY6CKY1sI": {
+"tit": "ACHIMEGA 21 - DJ BOOTRAX",
+"de": "DJ Bootrax",
+"img": "https://i.ytimg.com/vi/qd0qqOEr9ic/hqdefault.jpg"
 }
 }
 }

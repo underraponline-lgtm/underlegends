@@ -24601,7 +24601,7 @@
    "Vilca": 1
   },
   "fecha": "22/10",
-  "firma": "5d5b061114176fa1",
+  "firma": "e8724b10a4492d66",
   "msg": "1564147714000953499",
   "nombre": "GG SANGRERAP 4",
   "num": 525,
@@ -33815,7 +33815,7 @@
    "OEP": 2
   },
   "fecha": "03/11",
-  "firma": "352fb905eb5b7685",
+  "firma": "ea19232a0a2ef8e3",
   "msg": "1567309579967144037",
   "nombre": "Rayos y Centellas",
   "num": 564,
@@ -36760,7 +36760,7 @@
    "Yor": 4
   },
   "fecha": "06/11",
-  "firma": "ef3351cf61c7567c",
+  "firma": "71ab200fc0db441e",
   "msg": "1568457450267484231",
   "nombre": "FAT BATTLES PALOOZA FECHA 10 FINALS",
   "num": 576,
@@ -38028,7 +38028,7 @@
    "botrax": 1
   },
   "fecha": "27/10",
-  "firma": "a8845bd775696a97",
+  "firma": "0bc70965d1582c98",
   "msg": "1569508015298715659",
   "nombre": "SIX SEVEN STYLE",
   "num": 582,
@@ -40662,7 +40662,7 @@
    "black live": 1
   },
   "fecha": "09/11",
-  "firma": "25504938981f6afe",
+  "firma": "76ed5f6cb3b801eb",
   "msg": "1569508072605618221",
   "nombre": "COMPE MAÑANERA",
   "num": 594,
@@ -45861,7 +45861,7 @@
    "crakero": 7
   },
   "fecha": "12/11",
-  "firma": "39825dd0d8f270af",
+  "firma": "8e85352ea00136b8",
   "msg": "1570578147399827479",
   "nombre": "CUPO A LA MULTIVERS",
   "num": 624,
@@ -48334,7 +48334,7 @@
    "Teito": 39
   },
   "fecha": "14/11",
-  "firma": "9ac1d7f5f053df0f",
+  "firma": "f507e6064c498b8c",
   "msg": "1571194503703035995",
   "nombre": "COMPE DEMASIADO MAÑANERA",
   "num": 635,
@@ -50600,7 +50600,7 @@
    "Yor": 5
   },
   "fecha": "15/11",
-  "firma": "6c2b0b86dfa30903",
+  "firma": "f77ddc7d644ce154",
   "msg": "1571735800801136702",
   "nombre": "CHOP COMPE CEO V.3",
   "num": 648,
@@ -51340,7 +51340,7 @@
    "Mito": 41
   },
   "fecha": "16/11",
-  "firma": "828c0034fbdff95a",
+  "firma": "f639b318a4078105",
   "msg": "1571969969833517087",
   "nombre": "SIX SEVEN STYLE 3",
   "num": 652,
@@ -87040,6 +87040,135 @@
     "Julda",
     "Cuartos",
     2000
+   ]
+  ],
+  "v": 2
+ },
+ "851": {
+  "antes": {
+   "19 FLEIVA WACK": [
+    330,
+    76,
+    true
+   ],
+   "BTRX": [
+    38,
+    41,
+    false
+   ],
+   "Bloody": [
+    25,
+    26,
+    false
+   ],
+   "Erian": [
+    4,
+    4,
+    false
+   ],
+   "LAST": [
+    37,
+    40,
+    false
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Prosu": [
+    59,
+    69,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "19 FLEIVA WACK",
+    "BTRX",
+    "19 FLEIVA WACK"
+   ],
+   [
+    "Bloody",
+    "Prosu",
+    "Bloody"
+   ],
+   [
+    "Makmah",
+    "LAST",
+    "Makmah"
+   ],
+   [
+    "Bloody",
+    "19 FLEIVA WACK",
+    "Bloody"
+   ],
+   [
+    "Makmah",
+    "Erian",
+    "Makmah"
+   ],
+   [
+    "Bloody",
+    "Makmah",
+    "Bloody"
+   ]
+  ],
+  "ev_antes": {
+   "19 FLEIVA WACK": 13,
+   "BTRX": 29,
+   "Bloody": 44,
+   "Erian": 96,
+   "LAST": 51,
+   "Makmah": 160,
+   "Prosu": 20
+  },
+  "fecha": "28/12",
+  "noche": true,
+  "nombre": "BATTLEWORD",
+  "num": 851,
+  "participantes": 9,
+  "sello": {
+   "Bloody": "2b65c423b871:8f98b039cb0e"
+  },
+  "sv": "DDF",
+  "t": "2026-12-29T00:55:29Z",
+  "tabla": [
+   [
+    "Bloody",
+    "Campeón",
+    7500
+   ],
+   [
+    "Makmah",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "19 FLEIVA WACK",
+    "Semifinal",
+    3500
+   ],
+   [
+    "BTRX",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Prosu",
+    "Cuartos",
+    2000
+   ],
+   [
+    "LAST",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Erian",
+    "Semifinal",
+    1750
    ]
   ],
   "v": 2
