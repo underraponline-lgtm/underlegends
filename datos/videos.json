@@ -1,6 +1,20 @@
 {
  "_leeme": "Las batallas en video de cada rapero, de los canales de YouTube de los socios (bot/videos.py). Dlx, 12/10/2026.",
  "cortos": [
+  "D8cFKb1PJR4",
+  "DfEiKJHPwUM",
+  "HWequHE8CLU",
+  "In2BFSwzfcQ",
+  "LkSfFSNYJmY",
+  "VTn9ELuGBBk",
+  "hDboEtyL8W8",
+  "jam4VtzuA5k",
+  "l-X1iqiDddk",
+  "qE7c3LhY6rI",
+  "qhk0YQgaEto",
+  "t1u-CEcr-ds",
+  "xpN-gNB6OwE",
+  "yygqYwupCCs",
   "45dcptxTctk",
   "4wOsiOeQ5S8",
   "6QHtp8k47CQ",
@@ -16,19 +30,6 @@
   "Ruay8MNgAV4",
   "w4RqP96Z6hg",
   "9QyNHytcGW0",
-  "D8cFKb1PJR4",
-  "DfEiKJHPwUM",
-  "HWequHE8CLU",
-  "In2BFSwzfcQ",
-  "LkSfFSNYJmY",
-  "VTn9ELuGBBk",
-  "hDboEtyL8W8",
-  "jam4VtzuA5k",
-  "l-X1iqiDddk",
-  "qE7c3LhY6rI",
-  "qhk0YQgaEto",
-  "t1u-CEcr-ds",
-  "yygqYwupCCs",
   "bYr6USNDN2c",
   "9d6l02wWa8M",
   "Is3v7v_cdwo",
@@ -2550,6 +2551,10 @@
    ]
   ],
   "UCnuSKqHzVgjQYLkLual97WA": [
+   [
+    "xpN-gNB6OwE",
+    "LE DIJO QUE LA VIDA QUIERE INTEGRIDAD 🤯 | Valen vs Makmah #batallasderap #freestyle"
+   ],
    [
     "t1u-CEcr-ds",
     "RIMÓ UNA MORDIDA DE BRONCOS 🤯 | Soulb vs EIDP #batallasderap #freestyle"
@@ -5265,7 +5270,7 @@
   ],
   "DfEiKJHPwUM": [
    "2026-12-26T19:00:12Z",
-   1014
+   1015
   ],
   "EArxcMi3PUs": [
    "2025-11-26T03:26:54Z",
@@ -5321,7 +5326,7 @@
   ],
   "G_qIdP_7hDk": [
    "2026-12-28T19:00:28Z",
-   28
+   84
   ],
   "GhdTIOp-rhc": [
    "2026-12-14T22:24:01Z",
@@ -5329,7 +5334,7 @@
   ],
   "HWequHE8CLU": [
    "2026-12-26T16:24:24Z",
-   222
+   224
   ],
   "Heye5aNmWo0": [
    "2026-03-09T18:09:54Z",
@@ -5381,7 +5386,7 @@
   ],
   "In2BFSwzfcQ": [
    "2026-12-27T21:54:31Z",
-   122
+   132
   ],
   "Ir8F3a_Hcoo": [
    "2026-11-26T07:08:45Z",
@@ -5433,7 +5438,7 @@
   ],
   "LkSfFSNYJmY": [
    "2026-12-29T00:54:06Z",
-   2
+   90
   ],
   "M5gK-zlWdGs": [
    "2026-11-28T00:30:33Z",
@@ -5589,7 +5594,7 @@
   ],
   "VTn9ELuGBBk": [
    "2026-12-27T18:54:50Z",
-   137
+   156
   ],
   "VeDQF_rYTu4": [
    "2026-12-17T00:24:06Z",
@@ -5933,7 +5938,7 @@
   ],
   "l-X1iqiDddk": [
    "2026-12-28T02:00:29Z",
-   976
+   987
   ],
   "lxC_AjDVBR4": [
    "2026-12-12T04:23:36Z",
@@ -6021,7 +6026,7 @@
   ],
   "qhk0YQgaEto": [
    "2026-12-27T17:54:21Z",
-   43
+   48
   ],
   "qz4AZbYhYIY": [
    "2025-11-09T01:35:46Z",
@@ -6065,7 +6070,7 @@
   ],
   "t1u-CEcr-ds": [
    "2026-12-29T01:55:38Z",
-   4
+   44
   ],
   "tf3voRfPPzw": [
    "2025-12-08T19:28:02Z",
@@ -6123,6 +6128,10 @@
    "2026-12-02T17:58:13Z",
    18
   ],
+  "xpN-gNB6OwE": [
+   "2026-12-29T03:26:29Z",
+   11
+  ],
   "y6AYOHl-Mmk": [
    "2026-01-27T18:27:51Z",
    219
@@ -6145,7 +6154,7 @@
   ],
   "yygqYwupCCs": [
    "2026-12-26T20:53:46Z",
-   27
+   33
   ],
   "zJ2EgCUubM0": [
    "2026-12-20T17:24:11Z",
@@ -6704,6 +6713,7 @@
    "cwYSaukj44k"
   ],
   "Makmah": [
+   "xpN-gNB6OwE",
    "wrUPeUkH3-g",
    "kiyYaiFqTzw",
    "M0RI52mqiQc",
@@ -7036,6 +7046,9 @@
   ],
   "Valdrax": [
    "hnoXlKNthGM"
+  ],
+  "Valen": [
+   "xpN-gNB6OwE"
   ],
   "Vandu": [
    "5kTjIS3fgEc",
@@ -12334,6 +12347,14 @@
     "Ceko"
    ]
   ],
+  "xpN-gNB6OwE": [
+   "LE DIJO QUE LA VIDA QUIERE INTEGRIDAD 🤯 | Valen vs Makmah #batallasderap #freestyle",
+   "DRA",
+   [
+    "Valen",
+    "Makmah"
+   ]
+  ],
   "y6AYOHl-Mmk": [
    "Carlosmo Vs Kourier [FFS Bull Internacional] - FFS - Discord - Cuartos",
    "FFS",
@@ -12487,5 +12508,5 @@
    ]
   ]
  },
- "visto": "2026-12-29T06:30:10+00:00"
+ "visto": "2026-12-29T07:00:19+00:00"
 }
