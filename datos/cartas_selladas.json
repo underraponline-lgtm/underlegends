@@ -15,7 +15,8 @@
    "servidor": "9bfd1829f167:d84ec361bf15:67201a"
   },
   "A.M.M.O": {
-   "servidor": "2c4cfed31fe5:d84ec361bf15:055f77"
+   "servidor": "2c4cfed31fe5:d84ec361bf15:055f77",
+   "temporada": "75064cef2769:8f98b039cb0e"
   },
   "AF": {
    "servidor": "79b770148d0f:d84ec361bf15:9e75da"
@@ -2705,5 +2706,5 @@
    "servidor": "7f8885a35a6d:d84ec361bf15:71cf5a"
   }
  },
- "cuando": "2026-12-29T02:41:47+00:00"
+ "cuando": "2026-12-29T03:38:18+00:00"
 }

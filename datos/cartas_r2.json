@@ -292,7 +292,8 @@
  },
  "ammo": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ammo/servidor.webp",
-  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ammo/sv-dra.webp"
+  "sv-dra": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ammo/sv-dra.webp",
+  "temporada": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ammo/temporada.webp"
  },
  "ampere": {
   "servidor": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/ampere/servidor.webp",
