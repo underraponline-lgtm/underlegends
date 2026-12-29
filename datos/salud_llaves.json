@@ -4,13 +4,13 @@
   "decidir": {
    "batalla": 4,
    "evento": 32,
-   "nombre": 31
+   "nombre": 30
   },
   "duplicados": 0,
   "esperan": 16,
   "esperan_campeon": 15
  },
- "cuando": "2026-12-29T17:06:12Z",
+ "cuando": "2026-12-29T19:28:13Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
@@ -429,7 +429,7 @@
    "decidir": {
     "batalla": 1,
     "evento": 6,
-    "nombre": 7
+    "nombre": 6
    },
    "desde": "2026-11-30",
    "en_curso": false,
