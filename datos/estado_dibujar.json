@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-29T00:17:13Z",
+ "cuando": "2026-12-29T00:47:41Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 3000.0,
+ "dur_s": 1778.8,
  "pasos": [
   {
    "n": "2f",
@@ -15,55 +15,46 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.0
+   "s": 0.9
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.5
+   "s": 0.3
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 17.4
+   "s": 17.9
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 37.3
+   "s": 42.2
   },
   {
    "n": "5",
-   "que": "tanda 1 de 8 · 40 persona(s)",
+   "que": "tanda 1 de 2 · 40 persona(s)",
    "ok": true,
-   "s": 1338.6
+   "s": 314.4
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
-   "ok": false,
-   "s": 1522.6
+   "ok": true,
+   "s": 1331.7
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 80.3
+   "s": 66.1
   }
  ],
- "fallas": [
-  {
-   "paso": "5b",
-   "que": "bot/og_links.py --subir"
-  },
-  {
-   "paso": "5b",
-   "que": "bot/cartas_crew.py"
-  }
- ],
+ "fallas": [],
  "ultimo_evento": {
   "n": "851",
   "nombre": "BATTLEWORD",
@@ -72,25 +63,25 @@
  },
  "cuotas": {
   "kv": {
-   "write": 1,
-   "read": 250
+   "write": 22,
+   "read": 2525
   },
   "objeto": {
-   "leidas": 0,
-   "escritas": 0,
-   "pedidos": 0
+   "leidas": 12659,
+   "escritas": 1852,
+   "pedidos": 53
   },
   "worker": {
-   "pedidos": 29529,
-   "errores": 4593,
-   "sub": 36561,
-   "cortados": 4593,
+   "pedidos": 29631,
+   "errores": 5031,
+   "sub": 36662,
+   "cortados": 5031,
    "p50_ms": 1.21,
-   "p99_ms": 18.9,
+   "p99_ms": 18.94,
    "cpu": {
-    "total": 61752,
-    "objeto_10": 2446,
-    "worker_10": 2075
+    "total": 61663,
+    "objeto_10": 2365,
+    "worker_10": 2130
    }
   },
   "r2": {

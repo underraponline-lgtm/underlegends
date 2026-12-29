@@ -53,14 +53,6 @@
   "t": "2026-12-28T02:37:43.976216+00:00",
   "texto": "4 corridas del ciclo se cancelaron esperando su turno de dibujar (27/12 9:37 PM ET): la anterior tardó de más. Lo que no dibujaron lo dibuja la próxima.\nhttps://github.com/underraponline-lgtm/underlegends/actions/runs/52198056525"
  },
- "cuenta:dibujar": {
-  "n": 1,
-  "que": [
-   "bot/cartas_crew.py",
-   "bot/og_links.py --subir"
-  ],
-  "t": "2026-12-29T00:17:15.820857+00:00"
- },
  "grabaciones:FRZ": {
   "t": "2026-11-26T17:28:05.519425+00:00",
   "texto": "ULAYA no grabó 2 eventos de FRZ entre el 23/11 y el 25/11:\n· 24/11 10:57 PM ET · - DEM BATTLES - — ULAYA está aislada (timeout) ahí ahora, hasta el 02/12 a las 9:32 PM ET; entrega vacía: «entró a las 11:17 PM ET y salió porque se reinició el grabador»\n· 25/11 8:54 PM ET · - SHAOLIN BATTLES - — ULAYA"
@@ -76,10 +68,6 @@
  "objeto": {
   "t": "2026-12-28T19:28:14.707370+00:00",
   "texto": "El objeto de la página no contesta (Expecting value: line 1 column 1 (char 0)). Sin él no funciona entrar con Discord, lo en vivo ni los avisos. Si se acabó la cuota de filas, vuelve solo cerca de las 28/12 7:00 PM ET. (28/12 2:28 PM ET)"
- },
- "objeto_personas": {
-  "t": "2026-12-28T23:25:25.817986+00:00",
-  "texto": "Los datos de cada persona no se subieron al objeto: /card muestra los de la corrida anterior hasta que la próxima lo logre. El motivo, en el log del ciclo (subir_datos)."
  },
  "recordado:a7": {
   "t": "2026-09-26T03:54:52.348453+00:00",
