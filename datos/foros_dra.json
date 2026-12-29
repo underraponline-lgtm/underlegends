@@ -41,13 +41,13 @@
    "titulo": "[FFA] FFA CREW"
   },
   "Follombia": {
-   "firma": "7c5cbd5c75547466",
+   "firma": "d71fa4ce3ebe5ae8",
    "hilo": "1576364789414895828",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/follombia-ff96162994.png",
    "img_h": "ff96162994",
    "mas": [],
    "msg": "1576364789414895828",
-   "t": "2026-12-29T00:36:50Z",
+   "t": "2026-12-29T23:39:03Z",
    "tags": [
     "1576364129806192690"
    ],
@@ -67,13 +67,13 @@
    "titulo": "[FRP] Full Raper"
   },
   "Galacticos del Freestyle": {
-   "firma": "f3754ce0b9d328ea",
+   "firma": "de82491cff95311c",
    "hilo": "1587510343297663016",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/galacticosdelfreestyle-9c8b4d4493.png",
    "img_h": "9c8b4d4493",
    "mas": [],
    "msg": "1587510343297663016",
-   "t": "2026-12-29T21:38:23Z",
+   "t": "2026-12-29T23:39:13Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -119,13 +119,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "a8a91720f20e979c",
+   "firma": "2310b4e2a67307eb",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-dfcdd90491.png",
    "img_h": "dfcdd90491",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-29T21:38:19Z",
+   "t": "2026-12-29T23:39:08Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -145,13 +145,13 @@
    "titulo": "[CRP] Rap tico"
   },
   "VENECOMAFIA": {
-   "firma": "86813a741145c8b5",
+   "firma": "0c594619b274672c",
    "hilo": "1576364982151413966",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/venecomafia-7c3a4d209d.png",
    "img_h": "7c3a4d209d",
    "mas": [],
    "msg": "1576364982151413966",
-   "t": "2026-12-29T00:36:51Z",
+   "t": "2026-12-29T23:39:10Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -171,13 +171,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "26e161994a1ee1f4",
+   "firma": "55d6e70983cd15f8",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-28T16:40:02Z",
+   "t": "2026-12-29T23:39:06Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -195,7 +195,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "769f47bb1a487104",
+ "info_h": "30abc3ab049f5732",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -804,26 +804,26 @@
    "titulo": "[UFL] Under Freestyle Legion"
   },
   "URBF": {
-   "firma": "f314761d3d4216fa",
+   "firma": "9e2cabc3a43c8dfd",
    "hilo": "1576365251329401042",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/urbf-9e2395aeeb.png",
    "img_h": "9e2395aeeb",
    "mas": [],
    "msg": "1576365251329401042",
-   "t": "2026-12-28T16:40:43Z",
+   "t": "2026-12-29T23:39:16Z",
    "tags": [
     "1501024626937954375"
    ],
    "titulo": "[URB] Urban Freestyle"
   },
   "WOF": {
-   "firma": "4bb4c1662795f73a",
+   "firma": "9650f7dccc3c9764",
    "hilo": "1576365633921359965",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/wof-f5509c7bbc.png",
    "img_h": "f5509c7bbc",
    "mas": [],
    "msg": "1576365633921359965",
-   "t": "2026-12-29T05:52:34Z",
+   "t": "2026-12-29T23:39:19Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -843,5 +843,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-29T22:36:09Z"
+ "t": "2026-12-29T23:39:20Z"
 }

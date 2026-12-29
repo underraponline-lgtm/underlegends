@@ -5236,6 +5236,55 @@
    ]
   ]
  },
+ "144981249": {
+  "dia": "2026-12-29",
+  "escala": "8-15",
+  "fecha": "29/12",
+  "links": [
+   "https://discord.com/channels/1570132805663596675/1574514961957392484/1587610475644981249"
+  ],
+  "n": 144981249,
+  "nombre": "FMS VRG",
+  "ns": 1,
+  "participantes": 9,
+  "personas": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Trot",
+       "Campoy"
+      ],
+      "Trot",
+      ""
+     ],
+     [
+      [
+       "LAST",
+       "Jaber"
+      ],
+      "LAST",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   }
+  ],
+  "sv": "KUR",
+  "tabla": [
+   [
+    "Campoy",
+    "Cuartos",
+    0
+   ],
+   [
+    "Jaber",
+    "Cuartos",
+    0
+   ]
+  ]
+ },
  "147652926": {
   "dia": "2026-11-25",
   "escala": "8-15",

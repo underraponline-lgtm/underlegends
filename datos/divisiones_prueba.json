@@ -1211,7 +1211,7 @@
     ],
     [
      "Motera",
-     108,
+     109,
      5,
      4,
      1,
@@ -1221,7 +1221,7 @@
        "Makmah"
       ],
       [
-       18,
+       19,
        "Campoy"
       ],
       [
@@ -1822,10 +1822,14 @@
     [
      "BNA",
      50,
-     8,
+     9,
      5,
      2,
      [
+      [
+       -20,
+       "Jupiter"
+      ],
       [
        -9,
        "Salmón"
@@ -1833,10 +1837,6 @@
       [
        -10,
        "Soulb"
-      ],
-      [
-       18,
-       "Prosu"
       ]
      ]
     ],
@@ -2370,7 +2370,7 @@
      1,
      [
       [
-       -18,
+       -19,
        "Motera"
       ],
       [
@@ -3541,6 +3541,27 @@
      ]
     ],
     [
+     "Jupiter",
+     9,
+     4,
+     5,
+     0,
+     [
+      [
+       -11,
+       "Makmah"
+      ],
+      [
+       20,
+       "BNA"
+      ],
+      [
+       -8,
+       "Yeyox"
+      ]
+     ]
+    ],
+    [
      "Zamo",
      8,
      3,
@@ -3621,27 +3642,6 @@
       [
        -15,
        "Thaniel"
-      ]
-     ]
-    ],
-    [
-     "Jupiter",
-     6,
-     4,
-     5,
-     0,
-     [
-      [
-       -11,
-       "Makmah"
-      ],
-      [
-       17,
-       "Benjamin la reliquia🇦🇷"
-      ],
-      [
-       -8,
-       "Yeyox"
       ]
      ]
     ],
@@ -5369,19 +5369,6 @@
       [
        -16,
        "Saiko"
-      ]
-     ]
-    ],
-    [
-     "Benjamin la reliquia🇦🇷",
-     0,
-     1,
-     5,
-     0,
-     [
-      [
-       -17,
-       "Jupiter"
       ]
      ]
     ],
@@ -7509,11 +7496,11 @@
   "Adriagner": [
    853
   ],
+  "BNA": [
+   854
+  ],
   "BTRX": [
    851
-  ],
-  "Benjamin la reliquia🇦🇷": [
-   854
   ],
   "Bloody": [
    851
@@ -7674,7 +7661,7 @@
   "BLITZ": 903,
   "BLUE BURKA🇦🇪": 992,
   "BM": 976,
-  "BNA": 1064,
+  "BNA": 1049,
   "BOTRAXX": 999,
   "BRAGEURITHER 🇦🇪": 989,
   "BROTAXX": 977,
@@ -7686,7 +7673,6 @@
   "Baut_N": 986,
   "Benja": 988,
   "Benja mvp": 976,
-  "Benjamin la reliquia🇦🇷": 973,
   "Benjixo": 990,
   "Berrun": 1065,
   "Bishop": 950,
@@ -7936,7 +7922,7 @@
   "Julda": 989,
   "Julix🇧🇴": 997,
   "Jult": 920,
-  "Jupiter": 963,
+  "Jupiter": 965,
   "K-Oz": 907,
   "K1NGT0": 972,
   "KARDIOLOGO": 989,
@@ -10870,18 +10856,18 @@
    0,
    0
   ],
-  "BTRX": [
-   4500,
+  "BNA": [
    0,
+   2062,
    0,
    0,
    0,
    0,
    0
   ],
-  "Benjamin la reliquia🇦🇷": [
+  "BTRX": [
+   4500,
    0,
-   2062,
    0,
    0,
    0,
@@ -10989,7 +10975,7 @@
   ],
   "Makmah": [
    12375,
-   12375,
+   13613,
    0,
    0,
    0,
@@ -11126,8 +11112,8 @@
  "pts_sem": {
   "19 FLEIVA WACK": 7875,
   "Adriagner": 7875,
+  "BNA": 2062,
   "BTRX": 4500,
-  "Benjamin la reliquia🇦🇷": 2062,
   "Bloody": 18562,
   "Campoy": 8662,
   "Dios": 2062,
@@ -11139,7 +11125,7 @@
   "LAST": 4500,
   "Leyenda": 4125,
   "Llave 1 k-oz 🇨🇱": 4500,
-  "Makmah": 24750,
+  "Makmah": 25988,
   "Marcos": 4500,
   "Miniboy": 4500,
   "Motera": 8250,

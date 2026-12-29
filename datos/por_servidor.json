@@ -1955,6 +1955,18 @@
     "pod": 0,
     "pts": 4500,
     "racha": "0/0"
+   },
+   "URBF": {
+    "duelos": "0/1",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 2062,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "BOTRAXX": {
@@ -2202,20 +2214,6 @@
     "pod": 0,
     "pts": 3300,
     "racha": "0/0"
-   }
-  },
-  "Benjamin la reliquia🇦🇷": {
-   "URBF": {
-    "duelos": "0/1",
-    "ev": 1,
-    "oro": 0,
-    "ovr": 42,
-    "pod": 0,
-    "pts": 2062,
-    "racha": "0/0",
-    "tg": {
-     "nuevo": true
-    }
    }
   },
   "Benjixo": {
@@ -3193,6 +3191,7 @@
     "pts": 37500,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1
     }
    }
@@ -5641,7 +5640,6 @@
     "pts": 29813,
     "racha": "0/1",
     "tg": {
-     "dv": true,
      "fin": 1
     }
    }
@@ -6859,7 +6857,6 @@
     "pts": 92400,
     "racha": "3/3",
     "tg": {
-     "dv": true,
      "fin": 2
     }
    }
@@ -9109,6 +9106,7 @@
     "pts": 22000,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "fund": true
     }
@@ -12253,7 +12251,6 @@
     "pts": 72475,
     "racha": "5/5",
     "tg": {
-     "dv": true,
      "fin": 4,
      "fund": true
     }
@@ -12960,7 +12957,7 @@
     "oro": 1,
     "ovr": 51,
     "pod": 3,
-    "pts": 101029,
+    "pts": 102267,
     "racha": "4/4",
     "tg": {
      "fin": 3
@@ -14305,7 +14302,6 @@
     "racha": "4/4",
     "tg": {
      "bcasa": true,
-     "dv": true,
      "fin": 4,
      "fund": true
     }
@@ -15861,7 +15857,7 @@
     "duelos": "26/33",
     "ev": 28,
     "oro": 15,
-    "ovr": 71,
+    "ovr": 70,
     "pod": 22,
     "pts": 370871,
     "racha": "1/9",
@@ -16053,6 +16049,7 @@
     "pts": 16500,
     "racha": "1/1",
     "tg": {
+     "dv": true,
      "fin": 1,
      "fund": true
     }
@@ -21404,7 +21401,7 @@
     "duelos": "6/10",
     "ev": 12,
     "oro": 2,
-    "ovr": 56,
+    "ovr": 55,
     "pod": 4,
     "pts": 40750,
     "racha": "0/1",

@@ -3479,6 +3479,13 @@
   }
  },
  "campoy": {
+  "pais": {
+   "INTERNACIONAL": [
+    "INTERNACIONAL",
+    "t1",
+    1798587612715
+   ]
+  },
   "servidor": {
    "⚔️ DUELISTA": [
     "⚔️ DUELISTA",
@@ -7457,6 +7464,11 @@
     "t1",
     1794966005861
    ],
+   "🤜 CLÁSICO": [
+    "🤜 CLÁSICO",
+    "t1",
+    1798587612715
+   ],
    "🤝 SIN MIEDO": [
     "🤝 SIN MIEDO",
     "t1",
@@ -10397,6 +10409,11 @@
     "🤜 CLÁSICO",
     "t1",
     1793029252929
+   ],
+   "🤝 SIN MIEDO": [
+    "🤝 SIN MIEDO",
+    "t1",
+    1798587612715
    ]
   },
   "pais": {

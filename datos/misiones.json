@@ -37403,17 +37403,17 @@
      0,
      0
     ],
+    "BNA": [
+     0,
+     1,
+     16,
+     0,
+     0
+    ],
     "BTRX": [
      0,
      0,
      8,
-     0,
-     0
-    ],
-    "Benjamin la reliquia🇦🇷": [
-     0,
-     1,
-     16,
      0,
      0
     ],
@@ -37460,7 +37460,7 @@
      0
     ],
     "Jupiter": [
-     0,
+     1,
      0,
      8,
      0,
@@ -37602,11 +37602,12 @@
    },
    "pts": {
     "19 FLEIVA WACK": 300,
-    "Benjamin la reliquia🇦🇷": 600,
+    "BNA": 600,
     "Bloody": 1300,
     "Campoy": 300,
     "Dios": 600,
     "Jaber": 1000,
+    "Jupiter": 300,
     "Konan": 1700,
     "Leyenda": 300,
     "Llave 1 k-oz 🇨🇱": 600,
@@ -37665,12 +37666,11 @@
   "BENJI 🇵🇪": 1000,
   "BLACKLIST": 300,
   "BLITZ": 2500,
-  "BNA": 6100,
+  "BNA": 6700,
   "BTRX": 4000,
   "Badterne": 4500,
   "BastyRetro": 4500,
   "Bau": 1000,
-  "Benjamin la reliquia🇦🇷": 600,
   "Benjixo": 2200,
   "Berrun": 600,
   "Blaxx": 300,
@@ -37819,7 +37819,7 @@
   "Julix": 900,
   "Julix🇧🇴": 1000,
   "Jult": 900,
-  "Jupiter": 2200,
+  "Jupiter": 2500,
   "KIRITO": 300,
   "KSAI 🇪🇸": 300,
   "KZAONE": 300,

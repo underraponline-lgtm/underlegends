@@ -1396,6 +1396,14 @@
 "temporada"
 ]
 },
+"konan": {
+"rg": "",
+"c": [
+"pais",
+"servidor",
+"temporada"
+]
+},
 "zanti": {
 "rg": "",
 "c": []
@@ -3067,14 +3075,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-09T20:31:58Z",
-"quien": [
-"crakero"
-],
-"carta": "temporada"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-09T21:41:57Z",
@@ -6733,6 +6733,16 @@
 "juanpa"
 ],
 "pts": 105325
+},
+{
+"tipo": "svmeta",
+"t": "2026-12-29T23:38:13Z",
+"sv": "URBF",
+"sem": "2026-12-28",
+"meta": [
+14,
+8
+]
 }
 ],
 "noche_antes": {
@@ -8858,22 +8868,22 @@
 ],
 "suben": [
 {
+"n": "Konan",
+"k": "konan",
+"de": 171,
+"a": 137
+},
+{
 "n": "Jaber",
 "k": "jaber",
 "de": 172,
-"a": 139
+"a": 140
 },
 {
 "n": "alvarz",
 "k": "",
 "de": 250,
-"a": 221
-},
-{
-"n": "Zeta",
-"k": "zeta",
-"de": 154,
-"a": 132
+"a": 222
 }
 ],
 "sorpresas": [
@@ -8928,7 +8938,9 @@
 },
 "meta": [
 "2026-12-28",
-[]
+[
+"URBF"
+]
 ],
 "top10": {
 "temporada": [
@@ -9214,7 +9226,8 @@
 "zafeyn": 2,
 "lizeninn": 0,
 "molt": 0,
-"jaber": 2
+"jaber": 2,
+"konan": 0
 },
 "sem": {
 "id": "2026-12-28",
