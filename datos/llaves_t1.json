@@ -92421,5 +92421,141 @@
    "min": 23,
    "v": 1
   }
+ },
+ "853": {
+  "dia": "2026-12-29",
+  "escala": "8-15",
+  "fecha": "29/12",
+  "links": [
+   "https://discord.com/channels/1558593868587339868/1558623675224293536/1587586364294168729"
+  ],
+  "n": 853,
+  "nombre": "(sin titulo)",
+  "participantes": 8,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Ztiven🇵🇷",
+       "Llave 1 k-oz 🇨🇱"
+      ],
+      "Ztiven🇵🇷",
+      ""
+     ],
+     [
+      [
+       "Adriagner",
+       "marcocks🇪🇸"
+      ],
+      "Adriagner",
+      ""
+     ],
+     [
+      [
+       "Jaber",
+       "hvnzo"
+      ],
+      "Jaber",
+      ""
+     ],
+     [
+      [
+       "Julda, Zeta",
+       "alvarz"
+      ],
+      "Julda, Zeta",
+      ""
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Ztiven🇵🇷",
+       "Adriagner"
+      ],
+      "Ztiven🇵🇷",
+      ""
+     ],
+     [
+      [
+       "Jaber",
+       "Julda, Zeta"
+      ],
+      "Jaber",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Jaber",
+       "Ztiven🇵🇷"
+      ],
+      "Jaber",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "WOF",
+  "tabla": [
+   [
+    "Jaber",
+    "Campeón",
+    7500
+   ],
+   [
+    "Ztiven🇵🇷",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Llave 1 k-oz 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "alvarz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "marcocks🇪🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Julda",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Zeta",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "ver": {
+   "min": 62,
+   "v": 1
+  }
  }
 }

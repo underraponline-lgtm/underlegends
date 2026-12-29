@@ -9559,6 +9559,18 @@
   }
  },
  "jaber": {
+  "servidor": {
+   "🏅 PODIOS": [
+    "🏅 PODIOS",
+    "t1",
+    1798585715419
+   ],
+   "🏆 CAMPEÓN": [
+    "🏆 CAMPEÓN",
+    "t1",
+    1798585715419
+   ]
+  },
   "temporada": {
    "📈 EN ASCENSO": [
     "📈 EN ASCENSO",
@@ -10225,6 +10237,11 @@
     "🎖️ CURTIDO",
     "t1",
     1797719819015
+   ],
+   "🏁 SEMIFINALISTA SERIAL": [
+    "🏁 SEMIFINALISTA SERIAL",
+    "t1",
+    1798585715419
    ],
    "👑 CAMPEÓN x%d": [
     "👑 CAMPEÓN x1",
@@ -27071,6 +27088,20 @@
     "🧳 VIAJERO",
     "t1",
     1793029252929
+   ]
+  }
+ },
+ "ztiven": {
+  "temporada": {
+   "🌱 PROMESA": [
+    "🌱 PROMESA",
+    "t1",
+    1798585715419
+   ],
+   "🥉 AL PODIO": [
+    "🥉 AL PODIO",
+    "t1",
+    1798585715419
    ]
   }
  }

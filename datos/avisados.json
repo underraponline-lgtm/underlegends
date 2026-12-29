@@ -87382,5 +87382,143 @@
    ]
   ],
   "v": 2
+ },
+ "853": {
+  "antes": {
+   "Adriagner": [
+    35,
+    37,
+    false
+   ],
+   "Jaber": [
+    172,
+    272,
+    false
+   ],
+   "Julda": [
+    63,
+    74,
+    false
+   ],
+   "Zeta": [
+    154,
+    227,
+    false
+   ],
+   "alvarz": [
+    252,
+    559,
+    false
+   ],
+   "hvnzo": [
+    141,
+    202,
+    false
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Ztiven🇵🇷",
+    "Llave 1 k-oz 🇨🇱",
+    "Ztiven🇵🇷"
+   ],
+   [
+    "Adriagner",
+    "marcocks🇪🇸",
+    "Adriagner"
+   ],
+   [
+    "Jaber",
+    "hvnzo",
+    "Jaber"
+   ],
+   [
+    "Julda, Zeta",
+    "alvarz",
+    "Julda, Zeta"
+   ],
+   [
+    "Ztiven🇵🇷",
+    "Adriagner",
+    "Ztiven🇵🇷"
+   ],
+   [
+    "Jaber",
+    "Julda, Zeta",
+    "Jaber"
+   ],
+   [
+    "Jaber",
+    "Ztiven🇵🇷",
+    "Jaber"
+   ]
+  ],
+  "ev_antes": {
+   "Adriagner": 46,
+   "Jaber": 4,
+   "Julda": 28,
+   "Zeta": 7,
+   "alvarz": 3,
+   "hvnzo": 8
+  },
+  "fecha": "29/12",
+  "noche": true,
+  "nombre": "(sin titulo)",
+  "num": 853,
+  "participantes": 8,
+  "sello": {
+   "Jaber": "30c200614228:8f98b039cb0e"
+  },
+  "sv": "WOF",
+  "t": "2026-12-29T22:56:18Z",
+  "tabla": [
+   [
+    "Jaber",
+    "Campeón",
+    7500
+   ],
+   [
+    "Ztiven🇵🇷",
+    "Subcampeón",
+    5000
+   ],
+   [
+    "Adriagner",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Llave 1 k-oz 🇨🇱",
+    "Cuartos",
+    2000
+   ],
+   [
+    "marcocks🇪🇸",
+    "Cuartos",
+    2000
+   ],
+   [
+    "hvnzo",
+    "Cuartos",
+    2000
+   ],
+   [
+    "alvarz",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Julda",
+    "Semifinal",
+    1750
+   ],
+   [
+    "Zeta",
+    "Semifinal",
+    1750
+   ]
+  ],
+  "v": 2
  }
 }

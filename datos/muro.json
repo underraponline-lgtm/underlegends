@@ -282,6 +282,14 @@
 "temporada"
 ]
 },
+"adriagner": {
+"rg": "C",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "walker": {
 "rg": "S",
 "c": [
@@ -301,14 +309,6 @@
 ]
 },
 "zignos": {
-"rg": "C",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
-"adriagner": {
 "rg": "C",
 "c": [
 "competitivo",
@@ -1411,6 +1411,13 @@
 "corvo": {
 "rg": "",
 "c": []
+},
+"jaber": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
 },
 "chase": {
 "rg": "",
@@ -7785,89 +7792,6 @@
 }
 },
 "noches": {
-"2026-12-15": {
-"tipo": "resnoche",
-"t": "2026-12-16T08:00:00Z",
-"dia": "2026-12-15",
-"eventos": 3,
-"part": 28,
-"campeones": [
-{
-"ev": "Opening Especial Pashion 2",
-"sv": "ACAD",
-"ll": 798,
-"quien": [
-[
-"Zanti",
-"zanti"
-]
-]
-},
-{
-"ev": "HIPNOSIS BATTELS",
-"sv": "UFLUC",
-"ll": 799,
-"quien": [
-[
-"OG",
-"og"
-]
-]
-},
-{
-"ev": "- RED BULL PERÚ -",
-"sv": "FRZ",
-"ll": 800,
-"quien": [
-[
-"Juasmio",
-"juasmio"
-]
-]
-}
-],
-"suman": [
-{
-"n": "Juasmio",
-"k": "juasmio",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "OG",
-"k": "og",
-"pts": 7500,
-"ev": 1
-},
-{
-"n": "Vandu",
-"k": "vandu",
-"pts": 7500,
-"ev": 1
-}
-],
-"suben": [
-{
-"n": "MAT MC",
-"k": "matmc",
-"de": 349,
-"a": 140
-},
-{
-"n": "Zanti",
-"k": "zanti",
-"de": 393,
-"a": 349
-},
-{
-"n": "Juasmio",
-"k": "juasmio",
-"de": 128,
-"a": 107
-}
-],
-"sorpresas": []
-},
 "2026-12-16": {
 "tipo": "resnoche",
 "t": "2026-12-17T08:00:00Z",
@@ -8873,6 +8797,75 @@
 }
 ],
 "sorpresas": []
+},
+"2026-12-29": {
+"tipo": "resnoche",
+"t": "2026-12-30T08:00:00Z",
+"dia": "2026-12-29",
+"eventos": 1,
+"part": 8,
+"campeones": [
+{
+"ev": "(sin titulo)",
+"sv": "WOF",
+"ll": 853,
+"quien": [
+[
+"Jaber",
+"jaber"
+]
+]
+}
+],
+"suman": [
+{
+"n": "Jaber",
+"k": "jaber",
+"pts": 7500,
+"ev": 1
+},
+{
+"n": "Ztiven🇵🇷",
+"k": "",
+"pts": 5000,
+"ev": 1
+},
+{
+"n": "Adriagner",
+"k": "adriagner",
+"pts": 3500,
+"ev": 1
+}
+],
+"suben": [
+{
+"n": "Jaber",
+"k": "jaber",
+"de": 172,
+"a": 138
+},
+{
+"n": "alvarz",
+"k": "",
+"de": 250,
+"a": 221
+},
+{
+"n": "Zeta",
+"k": "",
+"de": 154,
+"a": 141
+}
+],
+"sorpresas": [
+{
+"n": "Jaber",
+"k": "jaber",
+"que": "primer",
+"ev": "(sin titulo)",
+"desde": 172
+}
+]
 }
 },
 "extra": {
@@ -9201,7 +9194,8 @@
 "saz": 0,
 "zafeyn": 2,
 "lizeninn": 0,
-"molt": 0
+"molt": 0,
+"jaber": 2
 },
 "sem": {
 "id": "2026-12-28",

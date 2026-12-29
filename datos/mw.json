@@ -165,10 +165,26 @@
     "cond": "abajo",
     "cond_t": "sólo lo caza alguien fuera del top 30",
     "mult": 1.5,
-    "estado": "suelto",
-    "ev": 0,
-    "fase": "",
-    "valor": 7500
+    "estado": "cazado",
+    "ev": 1,
+    "fase": "Cuartos",
+    "valor": 7500,
+    "caza": {
+     "n": 853,
+     "evento": "(sin titulo)",
+     "sv": "WOF",
+     "t": "2026-12-29T21:41:25Z",
+     "por": [
+      {
+       "n": "Julda",
+       "cobra": 3750
+      },
+      {
+       "n": "Zeta",
+       "cobra": 3750
+      }
+     ]
+    }
    },
    {
     "n": "Sin Limites",

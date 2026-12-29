@@ -883,12 +883,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 1,
-    "ovr": 44,
+    "ovr": 45,
     "pod": 1,
-    "pts": 7500,
-    "racha": "1/1",
+    "pts": 15375,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }
@@ -8725,14 +8725,14 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 2,
-    "oro": 0,
-    "ovr": 44,
-    "pod": 1,
-    "pts": 7750,
-    "racha": "1/1",
+    "ev": 3,
+    "oro": 1,
+    "ovr": 47,
+    "pod": 2,
+    "pts": 24625,
+    "racha": "2/2",
     "tg": {
-     "fin": 1
+     "fin": 2
     }
    }
   },
@@ -9146,12 +9146,12 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
     "ovr": 45,
     "pod": 1,
-    "pts": 7812,
-    "racha": "1/1",
+    "pts": 11750,
+    "racha": "0/1",
     "tg": {
      "fin": 1
     }
@@ -11596,6 +11596,20 @@
     "pod": 0,
     "pts": 4125,
     "racha": "0/0"
+   }
+  },
+  "Llave 1 k-oz 🇨🇱": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "Lobatn": {
@@ -21826,11 +21840,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 1,
+    "ev": 2,
     "oro": 0,
-    "ovr": 42,
+    "ovr": 43,
     "pod": 0,
-    "pts": 1250,
+    "pts": 5188,
     "racha": "0/0"
    }
   },
@@ -21969,6 +21983,21 @@
     "racha": "0/0"
    }
   },
+  "Ztiven🇵🇷": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 44,
+    "pod": 1,
+    "pts": 11250,
+    "racha": "1/1",
+    "tg": {
+     "fin": 1,
+     "nuevo": true
+    }
+   }
+  },
   "_Mateo": {
    "DW": {
     "duelos": "",
@@ -22068,11 +22097,11 @@
   "alvarz": {
    "WOF": {
     "duelos": "",
-    "ev": 3,
+    "ev": 4,
     "oro": 0,
-    "ovr": 43,
+    "ovr": 44,
     "pod": 0,
-    "pts": 6138,
+    "pts": 10638,
     "racha": "0/0",
     "tg": {
      "nuevo": true
@@ -22710,11 +22739,11 @@
    },
    "WOF": {
     "duelos": "",
-    "ev": 5,
+    "ev": 6,
     "oro": 1,
     "ovr": 46,
     "pod": 1,
-    "pts": 15047,
+    "pts": 19547,
     "racha": "0/1",
     "tg": {
      "fin": 1
@@ -23098,6 +23127,20 @@
     "pod": 0,
     "pts": 2812,
     "racha": "0/0"
+   }
+  },
+  "marcocks🇪🇸": {
+   "WOF": {
+    "duelos": "",
+    "ev": 1,
+    "oro": 0,
+    "ovr": 42,
+    "pod": 0,
+    "pts": 4500,
+    "racha": "0/0",
+    "tg": {
+     "nuevo": true
+    }
    }
   },
   "martines": {
