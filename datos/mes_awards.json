@@ -17767,6 +17767,32 @@
      "orgs": [],
      "organizador": "DREXX🇬🇵",
      "cuentas": {}
+    },
+    "1587575341231120469": {
+     "sv": "URBF",
+     "nombre": "REVIVIENDO URBAN",
+     "mo": "2026-12-29T21:15:00Z",
+     "staff": {
+      "jurado": [
+       "efe"
+      ],
+      "host": [
+       "efe"
+      ],
+      "dj": [
+       "efe"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "efe",
+       "id": "1320135304916762695"
+      }
+     ],
+     "organizador": "efe",
+     "cuentas": {
+      "efe": "1320135304916762695"
+     }
     }
    },
    "ver": {

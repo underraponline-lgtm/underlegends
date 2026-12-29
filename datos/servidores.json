@@ -1093,6 +1093,42 @@
      "1582844847872675914"
     ]
    }
+  },
+  "KUR": {
+   "nombre": "Kuraza freestyle",
+   "guild_id": "1570132805663596675",
+   "en_el_sheet": false,
+   "confirmado": true,
+   "sigla": "KUR",
+   "tier": 3,
+   "alta": "setup",
+   "nota": "entró solo con /setup el 29/12/2026 (bot/tiers.py `altas_setup()`): sus puntos de Temporada esperan la aprobación de Dlx (`setup_suma`)",
+   "setup": {
+    "plantilla": "completa",
+    "aviso": "1570132807571738778",
+    "desde": "2026-12-29"
+   },
+   "invitacion": "https://discord.gg/xTjdYgXDsA",
+   "invitacion_liga": {
+    "codigo": "xTjdYgXDsA",
+    "canal": "「🌐」-𝐆𝐄𝐍𝐄𝐑𝐀𝐋",
+    "canal_id": "1570132807571738778",
+    "creada": "2026-12-29"
+   },
+   "canales_setup": {
+    "an": "1570133256693612604",
+    "in": "1587576077255966771",
+    "ve": "1587576144583065711",
+    "ge": "1570132807571738778",
+    "ll": [
+     "1574514961957392484"
+    ],
+    "ev": [
+     "1570133256693612604",
+     "1587576077255966771",
+     "1587576144583065711"
+    ]
+   }
   }
  },
  "_fuera_de_la_tabla": [

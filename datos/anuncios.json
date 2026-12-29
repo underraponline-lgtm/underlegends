@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-29T20:54:11+00:00",
+ "cuando": "2026-12-29T21:08:20+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -2413,6 +2413,47 @@
    "categoria_id": "867553625508282369"
   },
   {
+   "nombre": "REVIVIENDO URBAN",
+   "servidor": "URBF",
+   "canal": "⋆🏆│Eventos",
+   "msg_id": "1587575341231120469",
+   "cuando": "2026-12-29T20:57:37",
+   "canal_id": "1511963470956990494",
+   "guild_id": "1467763447117778989",
+   "organizador": "efe",
+   "orgs": [
+    {
+     "n": "efe",
+     "id": "1320135304916762695"
+    }
+   ],
+   "autor_h": "1af6997303a7f83e",
+   "cupos_texto": "ilimitados",
+   "inscriptos": null,
+   "cupo_total": null,
+   "rango": "(2k puntos de ascenso al primero y un campeonato)",
+   "modalidad": "1vs1",
+   "horario": "22:15 españa",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "efe"
+    ],
+    "host": [
+     "efe"
+    ],
+    "dj": [
+     "efe"
+    ]
+   },
+   "autor": "efe",
+   "staff_cuentas": {
+    "efe": "1320135304916762695"
+   },
+   "categoria_id": "1511963280128868504"
+  },
+  {
    "nombre": "SERVER MUERTO EQUISDE",
    "servidor": "URBF",
    "canal": "⋆🏆│Eventos",
@@ -3292,47 +3333,6 @@
    "autor": "Carlos",
    "staff_cuentas": {
     "Carlos": "734172184737480745"
-   },
-   "categoria_id": "1511963280128868504"
-  },
-  {
-   "nombre": "WACHINTON",
-   "servidor": "URBF",
-   "canal": "⋆🏆│Eventos",
-   "msg_id": "1547053844570185728",
-   "cuando": "2026-09-09T01:19:39",
-   "canal_id": "1511963470956990494",
-   "guild_id": "1467763447117778989",
-   "organizador": "Erian 恵理久",
-   "orgs": [
-    {
-     "n": "Erian 恵理久",
-     "id": "1055474244089286706"
-    }
-   ],
-   "autor_h": "78a9632c77e88d80",
-   "cupos_texto": "4/8",
-   "inscriptos": 4,
-   "cupo_total": 8,
-   "rango": "(3K puntos de ascenso al primero y +3 campeonatos)",
-   "modalidad": "PANDILLAS",
-   "horario": "Cuando se llene",
-   "fecha": "",
-   "premios": "",
-   "staff": {
-    "jurado": [
-     "Erian 恵理久"
-    ],
-    "host": [
-     "Erian 恵理久"
-    ],
-    "dj": [
-     "Erian 恵理久"
-    ]
-   },
-   "autor": "Erian 恵理久",
-   "staff_cuentas": {
-    "Erian 恵理久": "1055474244089286706"
    },
    "categoria_id": "1511963280128868504"
   },
@@ -9224,6 +9224,111 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1204164715350196284",
+   "msg_id": "1587576234110615573",
+   "cuando": "2026-12-29T21:01:09"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "803600126156734475",
+   "msg_id": "1587576226543829006",
+   "cuando": "2026-12-29T21:01:08"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1533174828855722102",
+   "msg_id": "1587576125318504499",
+   "cuando": "2026-12-29T21:00:44"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1426313940605993021",
+   "msg_id": "1587576084189290640",
+   "cuando": "2026-12-29T21:00:34"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "849765868819972166",
+   "msg_id": "1587575802386583825",
+   "cuando": "2026-12-29T20:59:27"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1247306019839938754",
+   "msg_id": "1587575669032755271",
+   "cuando": "2026-12-29T20:58:55"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1577706142665015471",
+   "msg_id": "1587575567652356238",
+   "cuando": "2026-12-29T20:58:31"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1055474244089286706",
+   "msg_id": "1587575542448787538",
+   "cuando": "2026-12-29T20:58:25"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1358539185778327612",
+   "msg_id": "1587575534500712479",
+   "cuando": "2026-12-29T20:58:23"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "680268290962227243",
+   "msg_id": "1587575533804453950",
+   "cuando": "2026-12-29T20:58:22"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "817387658656874536",
+   "msg_id": "1587575490401665155",
+   "cuando": "2026-12-29T20:58:12"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "826494792556871751",
+   "msg_id": "1587575479349674017",
+   "cuando": "2026-12-29T20:58:10"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1413305434881658960",
+   "msg_id": "1587575478682919174",
+   "cuando": "2026-12-29T20:58:09"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "1151966158233280615",
+   "msg_id": "1587575450102931467",
+   "cuando": "2026-12-29T20:58:03"
+  },
+  {
+   "servidor": "URBF",
+   "canal": "《📑》Inscripciones",
+   "discord_id": "595648807920861205",
+   "msg_id": "1587575448198451201",
+   "cuando": "2026-12-29T20:58:02"
+  },
   {
    "servidor": "CH",
    "canal": "📜—inscripciones",
@@ -37118,111 +37223,6 @@
    "discord_id": "1525996330042921081",
    "msg_id": "1570995482560299039",
    "cuando": "2026-11-14T02:55:10"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1570976299441197108",
-   "cuando": "2026-11-14T01:38:57"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1485505764452728874",
-   "msg_id": "1570975741254828113",
-   "cuando": "2026-11-14T01:36:44"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1355393300672020570",
-   "msg_id": "1570974948791423152",
-   "cuando": "2026-11-14T01:33:35"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1358539185778327612",
-   "msg_id": "1570974917892120709",
-   "cuando": "2026-11-14T01:33:27"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "938630042764845107",
-   "msg_id": "1570974737662869505",
-   "cuando": "2026-11-14T01:32:44"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1570974573057417341",
-   "cuando": "2026-11-14T01:32:05"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1204164715350196284",
-   "msg_id": "1570974560923426907",
-   "cuando": "2026-11-14T01:32:02"
-  },
-  {
-   "servidor": "FDS",
-   "canal": "✅╏inscripciones-express",
-   "discord_id": "1374555884868337738",
-   "msg_id": "1570974488059707443",
-   "cuando": "2026-11-14T01:31:45"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1570973679255552072",
-   "cuando": "2026-11-14T01:28:32"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1370860602972569632",
-   "msg_id": "1570972683489779803",
-   "cuando": "2026-11-14T01:24:35"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "653011056184000513",
-   "msg_id": "1570972661402697879",
-   "cuando": "2026-11-14T01:24:29"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1089661639508377630",
-   "msg_id": "1570972362520789188",
-   "cuando": "2026-11-14T01:23:18"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1570972272863355025",
-   "cuando": "2026-11-14T01:22:57"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1325042155819106324",
-   "msg_id": "1570972211916046467",
-   "cuando": "2026-11-14T01:22:42"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "979878316846768139",
-   "msg_id": "1570972198787620955",
-   "cuando": "2026-11-14T01:22:39"
   }
  ]
 }

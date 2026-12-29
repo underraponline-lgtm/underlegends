@@ -16,6 +16,7 @@
   "FRE": 3,
   "FRZ": 2,
   "FVS": 2,
+  "KUR": 3,
   "LKR": 3,
   "SGR": 3,
   "SR": 2,
@@ -174,6 +175,16 @@
    "duelos": true,
    "perfil": false
   },
+  "KUR": {
+   "pagina": true,
+   "calendario": true,
+   "ligas": true,
+   "panel": true,
+   "suma": false,
+   "competitivo": false,
+   "duelos": false,
+   "perfil": false
+  },
   "LKR": {
    "pagina": true,
    "calendario": true,
@@ -252,6 +263,7 @@
   "FRE": "2026-12-17",
   "FRZ": "2026-10-14",
   "FVS": "2026-10-12",
+  "KUR": "2026-12-29",
   "LKR": "2026-10-21",
   "SGR": "2026-11-24",
   "SR": "2026-09-22",

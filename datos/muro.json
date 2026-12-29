@@ -3066,14 +3066,6 @@
 "quien": [
 "BTRX"
 ],
-"carta": "competitivo"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-08T23:59:59Z",
-"quien": [
-"BTRX"
-],
 "carta": "servidor"
 },
 {
@@ -6720,6 +6712,12 @@
 "Drexx"
 ],
 "carta": "temporada"
+},
+{
+"tipo": "svnuevo",
+"t": "2026-12-29T21:16:53Z",
+"sv": "KUR",
+"tier": 3
 }
 ],
 "noche_antes": {
@@ -8913,7 +8911,8 @@
 "SGR": 3,
 "CYH": 1,
 "FMS": 3,
-"FRE": 3
+"FRE": 3,
+"KUR": 3
 },
 "meta": [
 "2026-12-28",
