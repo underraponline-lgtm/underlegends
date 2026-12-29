@@ -3895,6 +3895,13 @@
   "autor": "1345962362615894027",
   "canal": "1468472443843776659",
   "canal_pregunta": "1468472443843776659",
+  "cerrada": {
+   "como": "nadie siguió",
+   "n": 0,
+   "sin": 0,
+   "t": "2026-12-28 9:53 PM ET",
+   "tot": 0
+  },
   "cuando": "2026-12-27T00:27:27.166000+00:00",
   "donde": "llave",
   "evento": "(sin titulo)",
