@@ -1485,7 +1485,7 @@
    "temporada": "b61c004eeb81:8f98b039cb0e"
   },
   "MeteoroTG": {
-   "servidor": "fe03b7ddfaf0:d84ec361bf15:15af16",
+   "servidor": "fe03b7ddfaf0:d84ec361bf15:aa8232",
    "temporada": "c1966f02abf1:8f98b039cb0e"
   },
   "MetriOdin": {
@@ -2013,7 +2013,7 @@
   "Sami": {
    "competitivo": "b811d2d2d97c:1f7bb4400f85",
    "pais": "1e95f5ca1608:95f53dd2ce69",
-   "servidor": "e47700794286:d84ec361bf15:0deb3e",
+   "servidor": "e47700794286:d84ec361bf15:16bc7a",
    "temporada": "a50742994db4:8f98b039cb0e"
   },
   "Samjiva": {
@@ -2712,5 +2712,5 @@
    "servidor": "7f8885a35a6d:d84ec361bf15:71cf5a"
   }
  },
- "cuando": "2026-12-29T04:10:03+00:00"
+ "cuando": "2026-12-29T05:11:45+00:00"
 }
