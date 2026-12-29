@@ -138,5 +138,6 @@
  "850": {"id": "897942226955563068", "n": "Makma", "u": "geronimo_mkh", "bot": 0, "rol": ["staff"], "msg": "1587002362726322229"},
  "851": {"id": "1150099153238630410", "n": "Drexx", "u": "manuxxx0789_78781", "bot": 0, "rol": ["dueño", "host", "jurado", "organizador", "staff"], "msg": "1587223380170506271"},
  "852": {"id": "345317656288559125", "n": "onzas.s", "u": "onzas.s", "bot": 0, "rol": ["staff"], "msg": "1577376016156860582"},
- "853": {"id": "1400844754308042812", "n": "alvarz", "u": "widervarox_07462", "bot": 0, "rol": ["jurado", "organizador", "staff"], "msg": "1587586364294168729"}
+ "853": {"id": "1400844754308042812", "n": "alvarz", "u": "widervarox_07462", "bot": 0, "rol": ["jurado", "organizador", "staff"], "msg": "1587586364294168729"},
+ "854": {"id": "1320135304916762695", "n": "efe", "u": "chikaotaku_03124", "bot": 0, "rol": ["jurado", "organizador"], "msg": "1587582286423924831"}
 }

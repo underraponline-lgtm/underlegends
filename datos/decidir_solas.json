@@ -123759,6 +123759,141 @@
     "santiki"
    ],
    "escribio": {}
+  },
+  {
+   "id": "e185e10f27",
+   "tipo": "Nombre desconocido",
+   "sec": "REVIVIENDO EL SERVER · URBF · 29/12 · #854",
+   "que": "¿Quién es «Benjamin la reliquia🇦🇷»?",
+   "r": "Es BNA (en este evento)",
+   "regla": "R21 · la cuenta que se anotó así para ese evento es de alguien de la Lista que esa noche no jugó con su nombre",
+   "rk": "R21",
+   "por": "el ciclo",
+   "porque": "la cuenta @benjaclink31 (en Discord: «Hinjkybesuk», «VocesDeLokendo») · en la Lista: BNA se anotó como «Benjamin la reliquia» para ese evento, no es staff de URBF y esa noche no jugó con su nombre",
+   "t": 1798586619053,
+   "filas": [
+    2434
+   ],
+   "variantes": [
+    "Benjamin la reliquia🇦🇷"
+   ],
+   "escribio": {
+    "quien": "REVIVIENDO EL SERVER · URBF · 29/12 · Benjamin la reliquia🇦🇷"
+   }
+  },
+  {
+   "id": "737a22574d",
+   "tipo": "Nombre desconocido",
+   "sec": "PORNO MASCOTAS. · CEU · 29/10 · #640",
+   "que": "¿Quién es «PENESCROTO»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798586619053,
+   "filas": [
+    1405
+   ],
+   "variantes": [
+    "PENESCROTO"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "41e048fcb3",
+   "tipo": "Nombre desconocido",
+   "sec": "DISCORD STYLE ED. 15 · DDS · 07/10 · #578",
+   "que": "¿Quién es «CHSE»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798586619053,
+   "filas": [
+    1545
+   ],
+   "variantes": [
+    "CHSE"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "5866a7bc23",
+   "tipo": "Nombre desconocido",
+   "sec": "NOMBRE COMPETENCIA · UFLUC · 07/10 · #683",
+   "que": "¿Quién es «Uzi :CL:»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798586619053,
+   "filas": [
+    1586
+   ],
+   "variantes": [
+    "Uzi :CL:"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "98b963f7db",
+   "tipo": "Nombre desconocido",
+   "sec": "(sin titulo) · SGR · 20/10 · #701",
+   "que": "¿Quién es «MOTOR V8»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798586619053,
+   "filas": [
+    1911
+   ],
+   "variantes": [
+    "MOTOR V8"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "4270be5e8d",
+   "tipo": "Nombre desconocido",
+   "sec": "RAP SIN GROSERIAS 4 · FDS · 08/11 · #591",
+   "que": "¿Quién es «santiki»?",
+   "r": "Ya no hace falta",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "ya no está en ningún resultado: el lector lo lee distinto, o ya es alias de alguien",
+   "t": 1798586619053,
+   "filas": [
+    2208
+   ],
+   "variantes": [
+    "santiki"
+   ],
+   "escribio": {}
+  },
+  {
+   "id": "f547087af1",
+   "tipo": "Alias posible",
+   "sec": "🪪 Identidad",
+   "que": "¿«marcocks» es Marcos? La cuenta de Marcos en la Lista se anotó como «marcocks», y en el ranking suman aparte. Si es la misma persona, los puntos de «marcocks» pasan a Marcos.\nLa cuenta: https://discord.com/users/1294600140815990858",
+   "r": "Es la misma persona",
+   "regla": "cierre · ya no hacía falta preguntarlo",
+   "rk": "cierre",
+   "por": "el ciclo",
+   "porque": "la misma persona: «marcocks» ya es alias de Marcos",
+   "t": 1798586619053,
+   "filas": [
+    2431
+   ],
+   "variantes": [
+    "DOS NOMBRES: «marcocks» → «Marcos» · cuenta 1294600140815990858"
+   ],
+   "escribio": {}
   }
  ],
  "deshechas": [
@@ -123825,6 +123960,8 @@
   "4da412ef28": "2026-12-22",
   "8a610b62bf": "2026-12-22",
   "255a7239af": "2026-12-24",
+  "a18f3eabe7": "2026-12-29",
+  "4af420062f": "2026-12-29",
   "30055e74a9": "",
   "9f2b381917": "",
   "25d5f269d2": "",
@@ -124170,7 +124307,7 @@
   "70e5e965fc": "2026-12-19",
   "2846fbd6b5": "2026-12-21",
   "4c0b56b5ea": "2026-12-22",
-  "f547087af1": "2026-12-29",
+  "9425796d11": "2026-12-29",
   "0f56b709ec": "",
   "5e2b7e1199": "",
   "fcfca46fdf": "",

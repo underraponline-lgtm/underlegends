@@ -37410,10 +37410,31 @@
      0,
      0
     ],
+    "Benjamin la reliquia🇦🇷": [
+     0,
+     1,
+     16,
+     0,
+     0
+    ],
     "Bloody": [
      2,
      0,
      1,
+     0,
+     0
+    ],
+    "Campoy": [
+     2,
+     0,
+     4,
+     0,
+     0
+    ],
+    "Dios": [
+     0,
+     1,
+     16,
      0,
      0
     ],
@@ -37438,8 +37459,29 @@
      0,
      0
     ],
+    "Jupiter": [
+     0,
+     0,
+     8,
+     0,
+     0
+    ],
+    "Konan": [
+     1,
+     1,
+     8,
+     1,
+     0
+    ],
     "LAST": [
      0,
+     0,
+     8,
+     0,
+     0
+    ],
+    "Leyenda": [
+     1,
      0,
      8,
      0,
@@ -37453,9 +37495,16 @@
      0
     ],
     "Makmah": [
-     2,
+     4,
      0,
      2,
+     0,
+     0
+    ],
+    "Marcos": [
+     0,
+     0,
+     8,
      0,
      0
     ],
@@ -37466,9 +37515,44 @@
      0,
      0
     ],
+    "Motera": [
+     2,
+     0,
+     1,
+     0,
+     0
+    ],
+    "ONDADISKO": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
+    "Player": [
+     0,
+     0,
+     16,
+     0,
+     0
+    ],
     "Prosu": [
      0,
      1,
+     8,
+     0,
+     0
+    ],
+    "Trot": [
+     1,
+     0,
+     4,
+     0,
+     0
+    ],
+    "Yeyox": [
+     1,
+     0,
      8,
      0,
      0
@@ -37480,10 +37564,17 @@
      0,
      0
     ],
-    "Ztiven🇵🇷": [
+    "Ztiven": [
      0,
      1,
      2,
+     0,
+     0
+    ],
+    "_Mateo": [
+     0,
+     1,
+     16,
      0,
      0
     ],
@@ -37507,25 +37598,26 @@
      8,
      0,
      0
-    ],
-    "marcocks🇪🇸": [
-     0,
-     1,
-     8,
-     0,
-     0
     ]
    },
    "pts": {
     "19 FLEIVA WACK": 300,
+    "Benjamin la reliquia🇦🇷": 600,
     "Bloody": 1300,
+    "Campoy": 300,
+    "Dios": 600,
     "Jaber": 1000,
+    "Konan": 1700,
+    "Leyenda": 300,
     "Llave 1 k-oz 🇨🇱": 600,
     "Makmah": 1300,
+    "Motera": 1300,
     "Prosu": 600,
-    "Ztiven🇵🇷": 1600,
-    "lil": 600,
-    "marcocks🇪🇸": 600
+    "Trot": 300,
+    "Yeyox": 300,
+    "Ztiven": 1600,
+    "_Mateo": 600,
+    "lil": 600
    }
   }
  },
@@ -37578,6 +37670,7 @@
   "Badterne": 4500,
   "BastyRetro": 4500,
   "Bau": 1000,
+  "Benjamin la reliquia🇦🇷": 600,
   "Benjixo": 2200,
   "Berrun": 600,
   "Blaxx": 300,
@@ -37592,7 +37685,7 @@
   "CURTUA": 300,
   "Cajita": 300,
   "Calíz": 6300,
-  "Campoy": 300,
+  "Campoy": 600,
   "Carlosmo": 2500,
   "Carlosss": 9400,
   "Catarsis": 900,
@@ -37626,7 +37719,7 @@
   "Denik": 300,
   "Desio": 600,
   "Deuxs": 2500,
-  "Dios": 7900,
+  "Dios": 8500,
   "Dominic 🇲🇽": 600,
   "Dominick": 7100,
   "Drakm": 300,
@@ -37740,7 +37833,7 @@
   "Kminant": 900,
   "Kochi": 300,
   "Kochi2011": 2900,
-  "Konan": 300,
+  "Konan": 2000,
   "Koppakidd": 300,
   "Korey": 300,
   "Kourier": 1800,
@@ -37766,7 +37859,7 @@
   "Left🇺🇾": 300,
   "Leiter": 600,
   "Leonart": 4900,
-  "Leyenda": 1200,
+  "Leyenda": 1500,
   "Liam": 300,
   "Liberia": 8000,
   "Lil supadrastro 🇨🇴": 300,
@@ -37824,7 +37917,7 @@
   "Monet": 3700,
   "Mony": 300,
   "Mosquitrap 🦟": 5600,
-  "Motera": 4500,
+  "Motera": 5800,
   "Mr.Kude": 1400,
   "Musicdum": 600,
   "N1k": 600,
@@ -37939,7 +38032,7 @@
   "Tmax Turbo [PN]": 900,
   "Tony": 1300,
   "Trelok": 5400,
-  "Trot": 2100,
+  "Trot": 2400,
   "Tuca": 5400,
   "Tusicario": 300,
   "TøKīØ🦠🧠": 8400,
@@ -37966,7 +38059,7 @@
   "Xubaru": 4500,
   "YIN-SON 🇺🇸": 1000,
   "YOUNG VLAD": 1300,
-  "Yeyox": 900,
+  "Yeyox": 1200,
   "Yor": 1200,
   "Yunque la Ataraxia": 300,
   "Zafeyn": 5300,
@@ -37977,7 +38070,8 @@
   "Zeta": 300,
   "Zetryko": 1600,
   "Zignos": 8200,
-  "Ztiven🇵🇷": 1600,
+  "Ztiven": 1600,
+  "_Mateo": 600,
   "afinn": 600,
   "alejoz": 1000,
   "araya": 600,
@@ -38005,7 +38099,6 @@
   "lil monja": 300,
   "luisito 🏆": 300,
   "manu🇦🇷": 300,
-  "marcocks🇪🇸": 600,
   "mats": 6500,
   "melomaniaco": 1500,
   "mito del coito 🇵🇦": 300,

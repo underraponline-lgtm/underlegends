@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1095
+   "vistas": 1096
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,7 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1722
+   "vistas": 1723
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -73,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 953
+   "vistas": 954
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -100,7 +100,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 960
+   "vistas": 961
   },
   "1581027964907294874": {
    "canal": "1558623675224293536",
@@ -152,7 +152,7 @@
    "por": "R27",
    "ronda": "CUARTOS",
    "sv": "WOF",
-   "vistas": 417
+   "vistas": 418
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -179,7 +179,50 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 521
+   "vistas": 522
+  },
+  "1587582286423924831": {
+   "canal": "1511963625793912892",
+   "desde": "2026-12-29T23:11:22+00:00",
+   "evento": "REVIVIENDO EL SERVER",
+   "fecha": "29/12",
+   "pares": [
+    [
+     "agustinlareliquia",
+     "odiceo"
+    ],
+    [
+     "benjaminlareliquia",
+     "jupiter"
+    ],
+    [
+     "campoy",
+     "player"
+    ],
+    [
+     "dcet",
+     "hvnzo"
+    ],
+    [
+     "dios",
+     "konan"
+    ],
+    [
+     "erian",
+     "makmah"
+    ],
+    [
+     "leyendax5",
+     "mateo"
+    ],
+    [
+     "ondadisko",
+     "yeyox"
+    ]
+   ],
+   "ronda": "OCTAVOS",
+   "sv": "URBF",
+   "vistas": 1
   }
  }
 }

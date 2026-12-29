@@ -142,14 +142,6 @@
 "temporada"
 ]
 },
-"dios": {
-"rg": "B",
-"c": [
-"competitivo",
-"servidor",
-"temporada"
-]
-},
 "verc": {
 "rg": "A",
 "c": [
@@ -164,6 +156,14 @@
 "c": [
 "competitivo",
 "pais",
+"servidor",
+"temporada"
+]
+},
+"dios": {
+"rg": "B",
+"c": [
+"competitivo",
 "servidor",
 "temporada"
 ]
@@ -243,15 +243,6 @@
 "temporada"
 ]
 },
-"nc": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "molusco": {
 "rg": "C",
 "c": [
@@ -261,9 +252,14 @@
 "temporada"
 ]
 },
-"tam": {
-"rg": "B",
-"c": []
+"nc": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "mayeutyk": {
 "rg": "C",
@@ -281,6 +277,10 @@
 "servidor",
 "temporada"
 ]
+},
+"tam": {
+"rg": "B",
+"c": []
 },
 "adriagner": {
 "rg": "C",
@@ -328,15 +328,6 @@
 "temporada"
 ]
 },
-"last": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "btrx": {
 "rg": "B",
 "c": [
@@ -364,17 +355,8 @@
 "temporada"
 ]
 },
-"caliz": {
+"last": {
 "rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"velatz": {
-"rg": "C",
 "c": [
 "competitivo",
 "pais",
@@ -422,6 +404,24 @@
 "temporada"
 ]
 },
+"caliz": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"velatz": {
+"rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "dynoco": {
 "rg": "B",
 "c": [
@@ -449,10 +449,6 @@
 "temporada"
 ]
 },
-"xclusivo": {
-"rg": "C",
-"c": []
-},
 "zafeyn": {
 "rg": "A",
 "c": []
@@ -466,10 +462,23 @@
 "temporada"
 ]
 },
+"xclusivo": {
+"rg": "C",
+"c": []
+},
 "eidp": {
 "rg": "C",
 "c": [
 "competitivo",
+"servidor",
+"temporada"
+]
+},
+"motera": {
+"rg": "",
+"c": [
+"competitivo",
+"pais",
 "servidor",
 "temporada"
 ]
@@ -489,6 +498,15 @@
 },
 "keider": {
 "rg": "C",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
+"julda": {
+"rg": "D",
 "c": [
 "competitivo",
 "pais",
@@ -536,15 +554,6 @@
 "temporada"
 ]
 },
-"motera": {
-"rg": "",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "trot": {
 "rg": "D",
 "c": [
@@ -585,15 +594,6 @@
 ]
 },
 "dyzz": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
-"julda": {
 "rg": "D",
 "c": [
 "competitivo",
@@ -726,15 +726,6 @@
 "temporada"
 ]
 },
-"cinexfilo": {
-"rg": "D",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
-},
 "ariaxer": {
 "rg": "E",
 "c": [
@@ -787,6 +778,15 @@
 "1200": {
 "rg": "E",
 "c": []
+},
+"cinexfilo": {
+"rg": "D",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
 },
 "gus": {
 "rg": "D",
@@ -981,6 +981,10 @@
 "temporada"
 ]
 },
+"leyenda": {
+"rg": "E",
+"c": []
+},
 "artezzy": {
 "rg": "",
 "c": [
@@ -1031,10 +1035,6 @@
 "servidor",
 "temporada"
 ]
-},
-"leyenda": {
-"rg": "E",
-"c": []
 },
 "jult": {
 "rg": "E",
@@ -1114,6 +1114,13 @@
 "temporada"
 ]
 },
+"yeyox": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "tmaxturbopn": {
 "rg": "",
 "c": [
@@ -1150,13 +1157,6 @@
 "temporada"
 ]
 },
-"yeyox": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
 "bastyretro": {
 "rg": "",
 "c": [
@@ -1179,15 +1179,6 @@
 "lambroggini": {
 "rg": "",
 "c": []
-},
-"sultan": {
-"rg": "E",
-"c": [
-"competitivo",
-"pais",
-"servidor",
-"temporada"
-]
 },
 "soneto": {
 "rg": "E",
@@ -1261,6 +1252,15 @@
 "rg": "",
 "c": []
 },
+"sultan": {
+"rg": "E",
+"c": [
+"competitivo",
+"pais",
+"servidor",
+"temporada"
+]
+},
 "zekha": {
 "rg": "",
 "c": [
@@ -1326,6 +1326,13 @@
 "rg": "",
 "c": []
 },
+"zeta": {
+"rg": "",
+"c": [
+"servidor",
+"temporada"
+]
+},
 "eliot": {
 "rg": "",
 "c": []
@@ -1343,6 +1350,10 @@
 ]
 },
 "ezze": {
+"rg": "",
+"c": []
+},
+"campoy": {
 "rg": "",
 "c": []
 },
@@ -1365,10 +1376,6 @@
 "servidor",
 "temporada"
 ]
-},
-"campoy": {
-"rg": "",
-"c": []
 },
 "compare": {
 "rg": "",
@@ -1408,16 +1415,16 @@
 "temporada"
 ]
 },
-"corvo": {
-"rg": "",
-"c": []
-},
 "jaber": {
 "rg": "",
 "c": [
 "servidor",
 "temporada"
 ]
+},
+"corvo": {
+"rg": "",
+"c": []
 },
 "chase": {
 "rg": "",
@@ -1492,13 +1499,6 @@
 "c": []
 },
 "lewito": {
-"rg": "",
-"c": [
-"servidor",
-"temporada"
-]
-},
-"zeta": {
 "rg": "",
 "c": [
 "servidor",
@@ -3067,22 +3067,6 @@
 }
 },
 "cambios": [
-{
-"tipo": "tarjeta",
-"t": "2026-11-08T23:59:59Z",
-"quien": [
-"BTRX"
-],
-"carta": "servidor"
-},
-{
-"tipo": "tarjeta",
-"t": "2026-11-09T20:31:58Z",
-"quien": [
-"crakero"
-],
-"carta": "pais"
-},
 {
 "tipo": "tarjeta",
 "t": "2026-11-09T20:31:58Z",
@@ -6725,6 +6709,30 @@
 "t": "2026-12-29T21:16:53Z",
 "sv": "KUR",
 "tier": 3
+},
+{
+"tipo": "svtop",
+"t": "2026-12-29T23:22:30Z",
+"sv": "URBF",
+"quien": [
+"Motera"
+],
+"ks": [
+"motera"
+],
+"pts": 148133
+},
+{
+"tipo": "svtop",
+"t": "2026-12-29T23:22:30Z",
+"sv": "SR",
+"quien": [
+"Juanpa"
+],
+"ks": [
+"juanpa"
+],
+"pts": 105325
 }
 ],
 "noche_antes": {
@@ -8802,9 +8810,20 @@
 "tipo": "resnoche",
 "t": "2026-12-30T08:00:00Z",
 "dia": "2026-12-29",
-"eventos": 1,
-"part": 8,
+"eventos": 2,
+"part": 27,
 "campeones": [
+{
+"ev": "REVIVIENDO EL SERVER",
+"sv": "URBF",
+"ll": 854,
+"quien": [
+[
+"Motera",
+"motera"
+]
+]
+},
 {
 "ev": "(sin titulo)",
 "sv": "WOF",
@@ -8825,15 +8844,15 @@
 "ev": 1
 },
 {
-"n": "Ztiven🇵🇷",
-"k": "",
-"pts": 5000,
+"n": "Makmah",
+"k": "makmah",
+"pts": 7500,
 "ev": 1
 },
 {
-"n": "Adriagner",
-"k": "adriagner",
-"pts": 3500,
+"n": "Campoy",
+"k": "campoy",
+"pts": 5250,
 "ev": 1
 }
 ],
@@ -8842,7 +8861,7 @@
 "n": "Jaber",
 "k": "jaber",
 "de": 172,
-"a": 138
+"a": 139
 },
 {
 "n": "alvarz",
@@ -8852,9 +8871,9 @@
 },
 {
 "n": "Zeta",
-"k": "",
+"k": "zeta",
 "de": 154,
-"a": 141
+"a": 132
 }
 ],
 "sorpresas": [
@@ -8874,8 +8893,8 @@
 "DDF": "carlosss",
 "ACAD": "kourier",
 "FDS": "dios",
-"URBF": "carlosmo",
-"SR": "prosu",
+"URBF": "motera",
+"SR": "juanpa",
 "CEU": "motera",
 "DDS": "nxuz",
 "LKR": "mayeutyk",
@@ -8943,7 +8962,7 @@
 "temporada:og": "2026-12-27T07:09:49Z"
 },
 "racha": {
-"makmah": 1,
+"makmah": 2,
 "oasis": 2,
 "pichulamc": 0,
 "erian": 0,
@@ -8988,7 +9007,7 @@
 "tenor": 1,
 "lrs": 0,
 "xclusivo": 1,
-"trot": 0,
+"trot": 1,
 "adriagner": 0,
 "btrx": 0,
 "polosport": 2,
@@ -9027,7 +9046,7 @@
 "crk": 1,
 "cinexfilo": 0,
 "kravitz": 1,
-"motera": 1,
+"motera": 2,
 "jj": 0,
 "player": 0,
 "ariaxer": 0,
@@ -9127,7 +9146,7 @@
 "dantemx": 0,
 "yor": 0,
 "eze": 3,
-"campoy": 0,
+"campoy": 1,
 "doc": 0,
 "letrao": 2,
 "number": 0,
@@ -9156,7 +9175,7 @@
 "julda": 0,
 "lalox": 1,
 "beneroo": 0,
-"yeyox": 3,
+"yeyox": 0,
 "magic": 1,
 "tho": 0,
 "mark98": 1,

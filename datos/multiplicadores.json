@@ -2913,9 +2913,12 @@
     ]
    ],
    "semillero": {
-    "nuevos": {},
+    "nuevos": {
+     "WOF": 2
+    },
     "gente": {
-     "DDF": 9
+     "DDF": 9,
+     "WOF": 9
     },
     "gana": null
    },
@@ -2936,7 +2939,7 @@
     "SR": 0,
     "UFLUC": 0,
     "URBF": 0,
-    "WOF": 0
+    "WOF": 9
    }
   }
  ]

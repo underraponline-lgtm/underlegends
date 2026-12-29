@@ -1644,7 +1644,8 @@
   "Fin": 8000,
   "Miniboy": 850,
   "Thaniel": 850,
-  "Lizeninn": 1700
+  "Lizeninn": 1700,
+  "Trot": 1700
  },
  "rachas": {
   "activas": [
@@ -1710,12 +1711,6 @@
    },
    {
     "cabeza": "rodrilp",
-    "racha": 3,
-    "maxima": 3,
-    "monto": 1700
-   },
-   {
-    "cabeza": "Yeyox",
     "racha": 3,
     "maxima": 3,
     "monto": 1700
@@ -1962,6 +1957,24 @@
      "nombre": "ESPECIAL NAVIDEÑO 2026",
      "sv": "CH",
      "t": "2026-12-27T00:40:19Z"
+    }
+   },
+   {
+    "cabeza": "Yeyox",
+    "racha": 3,
+    "maxima": 3,
+    "monto": 1700,
+    "por": [
+     [
+      "Trot",
+      1700
+     ]
+    ],
+    "ev": {
+     "n": 854,
+     "nombre": "REVIVIENDO EL SERVER",
+     "sv": "URBF",
+     "t": "2026-12-29T21:25:12Z"
     }
    }
   ]

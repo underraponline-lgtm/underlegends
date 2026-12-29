@@ -92437,16 +92437,16 @@
     "b": [
      [
       [
-       "Ztiven🇵🇷",
+       "Ztiven",
        "Llave 1 k-oz 🇨🇱"
       ],
-      "Ztiven🇵🇷",
+      "Ztiven",
       ""
      ],
      [
       [
        "Adriagner",
-       "marcocks🇪🇸"
+       "Marcos"
       ],
       "Adriagner",
       ""
@@ -92474,10 +92474,10 @@
     "b": [
      [
       [
-       "Ztiven🇵🇷",
+       "Ztiven",
        "Adriagner"
       ],
-      "Ztiven🇵🇷",
+      "Ztiven",
       ""
      ],
      [
@@ -92496,7 +92496,7 @@
      [
       [
        "Jaber",
-       "Ztiven🇵🇷"
+       "Ztiven"
       ],
       "Jaber",
       ""
@@ -92513,7 +92513,7 @@
     7500
    ],
    [
-    "Ztiven🇵🇷",
+    "Ztiven",
     "Subcampeón",
     5000
    ],
@@ -92528,17 +92528,17 @@
     2000
    ],
    [
+    "Marcos",
+    "Cuartos",
+    2000
+   ],
+   [
     "alvarz",
     "Cuartos",
     2000
    ],
    [
     "hvnzo",
-    "Cuartos",
-    2000
-   ],
-   [
-    "marcocks🇪🇸",
     "Cuartos",
     2000
    ],
@@ -92555,6 +92555,236 @@
   ],
   "ver": {
    "min": 62,
+   "v": 1
+  }
+ },
+ "854": {
+  "dia": "2026-12-29",
+  "escala": "16+",
+  "fecha": "29/12",
+  "links": [
+   "https://discord.com/channels/1467763447117778989/1511963625793912892/1587582286423924831"
+  ],
+  "n": 854,
+  "nombre": "REVIVIENDO EL SERVER",
+  "participantes": 19,
+  "rondas": [
+   {
+    "b": [
+     [
+      [
+       "Yeyox",
+       "ONDADISKO"
+      ],
+      "Yeyox",
+      ""
+     ],
+     [
+      [
+       "Makmah",
+       "Erian"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Jupiter",
+       "Benjamin la reliquia🇦🇷"
+      ],
+      "Jupiter",
+      ""
+     ],
+     [
+      [
+       "Leyenda",
+       "_Mateo"
+      ],
+      "Leyenda",
+      ""
+     ],
+     [
+      [
+       "Campoy",
+       "Player"
+      ],
+      "Campoy",
+      ""
+     ],
+     [
+      [
+       "Konan",
+       "Dios"
+      ],
+      "Konan",
+      ""
+     ],
+     [
+      [
+       "Agustín la reliquia 🇺🇾",
+       "odiceo"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ],
+     [
+      [
+       "hvnzo🇨🇱",
+       "Dcet 🇻🇪"
+      ],
+      "",
+      "sin ganador: espera en ✅ Decidir"
+     ]
+    ],
+    "r": "Octavos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Trot",
+       "Yeyox"
+      ],
+      "Trot",
+      "Walk-in 1: Trot🇪🇸"
+     ],
+     [
+      [
+       "Makmah",
+       "Jupiter"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Campoy",
+       "Leyenda"
+      ],
+      "Campoy",
+      ""
+     ],
+     [
+      [
+       "Motera",
+       "Konan"
+      ],
+      "Motera",
+      "Walk-in 1: Motera🇪🇸"
+     ]
+    ],
+    "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Makmah",
+       "Trot"
+      ],
+      "Makmah",
+      ""
+     ],
+     [
+      [
+       "Motera",
+       "Campoy"
+      ],
+      "Motera",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Motera",
+       "Makmah"
+      ],
+      "Motera",
+      ""
+     ]
+    ],
+    "r": "Final"
+   }
+  ],
+  "sv": "URBF",
+  "tabla": [
+   [
+    "Makmah",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Campoy",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Motera",
+    "Campeón",
+    5000
+   ],
+   [
+    "Trot",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Jupiter",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Konan",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Yeyox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Benjamin la reliquia🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dios",
+    "Octavos",
+    1250
+   ],
+   [
+    "Erian",
+    "Octavos",
+    1250
+   ],
+   [
+    "ONDADISKO",
+    "Octavos",
+    1250
+   ],
+   [
+    "Player",
+    "Octavos",
+    1250
+   ],
+   [
+    "_Mateo",
+    "Octavos",
+    1250
+   ]
+  ],
+  "ver": {
+   "min": 91,
    "v": 1
   }
  }

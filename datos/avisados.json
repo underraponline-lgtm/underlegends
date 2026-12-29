@@ -87520,5 +87520,240 @@
    ]
   ],
   "v": 2
+ },
+ "854": {
+  "antes": {
+   "Campoy": [
+    374,
+    189,
+    true
+   ],
+   "Dios": [
+    17,
+    17,
+    false
+   ],
+   "Erian": [
+    4,
+    4,
+    false
+   ],
+   "Jupiter": [
+    82,
+    104,
+    false
+   ],
+   "Konan": [
+    172,
+    270,
+    false
+   ],
+   "Leyenda": [
+    350,
+    135,
+    true
+   ],
+   "Makmah": [
+    1,
+    1,
+    false
+   ],
+   "Motera": [
+    58,
+    66,
+    false
+   ],
+   "ONDADISKO": [
+    462,
+    332,
+    true
+   ],
+   "Player": [
+    54,
+    62,
+    false
+   ],
+   "Trot": [
+    59,
+    67,
+    false
+   ],
+   "Yeyox": [
+    116,
+    153,
+    false
+   ],
+   "_Mateo": [
+    633,
+    568,
+    true
+   ]
+  },
+  "canal": "",
+  "duelos": [
+   [
+    "Yeyox",
+    "ONDADISKO",
+    "Yeyox"
+   ],
+   [
+    "Makmah",
+    "Erian",
+    "Makmah"
+   ],
+   [
+    "Jupiter",
+    "Benjamin la reliquia🇦🇷",
+    "Jupiter"
+   ],
+   [
+    "Leyenda",
+    "_Mateo",
+    "Leyenda"
+   ],
+   [
+    "Campoy",
+    "Player",
+    "Campoy"
+   ],
+   [
+    "Konan",
+    "Dios",
+    "Konan"
+   ],
+   [
+    "Trot",
+    "Yeyox",
+    "Trot"
+   ],
+   [
+    "Makmah",
+    "Jupiter",
+    "Makmah"
+   ],
+   [
+    "Campoy",
+    "Leyenda",
+    "Campoy"
+   ],
+   [
+    "Motera",
+    "Konan",
+    "Motera"
+   ],
+   [
+    "Makmah",
+    "Trot",
+    "Makmah"
+   ],
+   [
+    "Motera",
+    "Campoy",
+    "Motera"
+   ],
+   [
+    "Motera",
+    "Makmah",
+    "Motera"
+   ]
+  ],
+  "ev_antes": {
+   "Campoy": 4,
+   "Dios": 54,
+   "Erian": 96,
+   "Jupiter": 19,
+   "Konan": 3,
+   "Leyenda": 27,
+   "Makmah": 160,
+   "Motera": 14,
+   "ONDADISKO": 2,
+   "Player": 35,
+   "Trot": 33,
+   "Yeyox": 5,
+   "_Mateo": 2
+  },
+  "fecha": "29/12",
+  "noche": true,
+  "nombre": "REVIVIENDO EL SERVER",
+  "num": 854,
+  "participantes": 19,
+  "sello": {
+   "Motera": "f298c5ea7d2e:8f98b039cb0e"
+  },
+  "sv": "URBF",
+  "t": "2026-12-29T23:11:57Z",
+  "tabla": [
+   [
+    "Makmah",
+    "Subcampeón",
+    7500
+   ],
+   [
+    "Campoy",
+    "Semifinal",
+    5250
+   ],
+   [
+    "Motera",
+    "Campeón",
+    5000
+   ],
+   [
+    "Trot",
+    "Semifinal",
+    2625
+   ],
+   [
+    "Yeyox",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Jupiter",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Leyenda",
+    "Cuartos",
+    2500
+   ],
+   [
+    "Konan",
+    "Cuartos",
+    2500
+   ],
+   [
+    "ONDADISKO",
+    "Octavos",
+    1250
+   ],
+   [
+    "Erian",
+    "Octavos",
+    1250
+   ],
+   [
+    "Benjamin la reliquia🇦🇷",
+    "Octavos",
+    1250
+   ],
+   [
+    "_Mateo",
+    "Octavos",
+    1250
+   ],
+   [
+    "Player",
+    "Octavos",
+    1250
+   ],
+   [
+    "Dios",
+    "Octavos",
+    1250
+   ]
+  ],
+  "v": 2
  }
 }

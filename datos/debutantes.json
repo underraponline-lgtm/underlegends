@@ -722,6 +722,19 @@
    "vence": "2026-12-13T01:13:34+00:00",
    "vencido": true
   },
+  "Benjamin la reliquia": {
+   "avisado": "2026-12-29",
+   "chat": "2026-12-29",
+   "con": null,
+   "cumplido": "",
+   "debut": "2026-12-29T21:25:12+00:00",
+   "did": "",
+   "evento": "REVIVIENDO EL SERVER",
+   "n": 854,
+   "sv": "URBF",
+   "vence": "2027-01-05T21:25:12+00:00",
+   "vencido": false
+  },
   "Berrun": {
    "avisado": "2026-11-05",
    "chat": "2026-11-06",
@@ -3296,6 +3309,7 @@
    "vencido": false
   },
   "Llave 1 k-oz": {
+   "avisado": "2026-12-29",
    "chat": "2026-12-29",
    "con": null,
    "cumplido": "",
@@ -5803,11 +5817,12 @@
    "vencido": true
   },
   "Ztiven": {
+   "avisado": "2026-12-29",
    "chat": "2026-12-29",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-29T21:41:25+00:00",
-   "did": "",
+   "did": "1307749776887910431",
    "evento": "(sin titulo)",
    "n": 853,
    "sv": "WOF",
@@ -6354,6 +6369,7 @@
    "vencido": false
   },
   "lil": {
+   "avisado": "2026-12-29",
    "con": null,
    "cumplido": "",
    "debut": "2026-12-28T21:39:03+00:00",
@@ -6435,18 +6451,6 @@
    "sv": "FFA",
    "vence": "2026-12-11T20:57:59+00:00",
    "vencido": true
-  },
-  "marcocks": {
-   "chat": "2026-12-29",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-29T21:41:25+00:00",
-   "did": "",
-   "evento": "(sin titulo)",
-   "n": 853,
-   "sv": "WOF",
-   "vence": "2027-01-05T21:41:25+00:00",
-   "vencido": false
   },
   "martines": {
    "avisado_cumplido": "2026-12-19",
