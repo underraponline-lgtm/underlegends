@@ -1,9 +1,9 @@
 {
  "v": 1,
- "cuando": "2026-12-28T18:21:41Z",
+ "cuando": "2026-12-29T00:17:13Z",
  "trabajo": "dibujar",
  "codigo": 0,
- "dur_s": 322.5,
+ "dur_s": 3000.0,
  "pasos": [
   {
    "n": "2f",
@@ -15,73 +15,82 @@
    "n": "2f2",
    "que": "los TAGs elegidos",
    "ok": true,
-   "s": 1.2
+   "s": 1.0
   },
   {
    "n": "2f3",
    "que": "los estilos de juego elegidos",
    "ok": true,
-   "s": 0.8
+   "s": 0.5
   },
   {
    "n": "3",
    "que": "qué cambió",
    "ok": true,
-   "s": 21.1
+   "s": 17.4
   },
   {
    "n": "4",
    "que": "las caras, desde R2",
    "ok": true,
-   "s": 23.2
+   "s": 37.3
   },
   {
    "n": "5",
-   "que": "tanda 1 de 1 · 1 persona(s)",
+   "que": "tanda 1 de 8 · 40 persona(s)",
    "ok": true,
-   "s": 21.5
+   "s": 1338.6
   },
   {
    "n": "5b",
    "que": "las Bloqueadas",
-   "ok": true,
-   "s": 180.4
+   "ok": false,
+   "s": 1522.6
   },
   {
    "n": "6",
    "que": "refrescar KV",
    "ok": true,
-   "s": 72.6
+   "s": 80.3
   }
  ],
- "fallas": [],
+ "fallas": [
+  {
+   "paso": "5b",
+   "que": "bot/og_links.py --subir"
+  },
+  {
+   "paso": "5b",
+   "que": "bot/cartas_crew.py"
+  }
+ ],
  "ultimo_evento": {
-  "n": "850",
-  "nombre": "EL INICIO DEL FIN VOL. 4",
-  "sv": "DW",
+  "n": "851",
+  "nombre": "BATTLEWORD",
+  "sv": "DDF",
   "dia": "2026-12-28"
  },
  "cuotas": {
   "kv": {
-   "write": 331,
-   "read": 39074
+   "write": 1,
+   "read": 250
   },
   "objeto": {
-   "leidas": 4714549,
-   "escritas": 59096,
-   "pedidos": 26565
+   "leidas": 0,
+   "escritas": 0,
+   "pedidos": 0
   },
   "worker": {
-   "pedidos": 32055,
-   "errores": 0,
-   "sub": 39784,
-   "cortados": 0,
-   "p50_ms": 1.17,
-   "p99_ms": 19.3,
+   "pedidos": 29529,
+   "errores": 4593,
+   "sub": 36561,
+   "cortados": 4593,
+   "p50_ms": 1.21,
+   "p99_ms": 18.9,
    "cpu": {
-    "total": 71305,
-    "objeto_10": 3650,
-    "worker_10": 1998
+    "total": 61752,
+    "objeto_10": 2446,
+    "worker_10": 2075
    }
   },
   "r2": {
