@@ -458,6 +458,9 @@
   "3279": "Six",
   "alfinpapa": "Afinnpapa",
   "marcocks": "Marcos",
+  "afin": "Afinnpapa",
+  "zasko": "Shadow",
+  "alexxx": "Shadow",
   "zetryco": "Zetryko",
   "martynez": "MaYeuTyK",
   "basty": "BastyRetro",
@@ -2419,6 +2422,18 @@
   [
    "marcocks",
    "Marcos"
+  ],
+  [
+   "AFIN",
+   "Afinnpapa"
+  ],
+  [
+   "ZASKO",
+   "Shadow"
+  ],
+  [
+   "ALEXXX",
+   "Shadow"
   ],
   [
    "Zetryco",

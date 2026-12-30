@@ -396,13 +396,8 @@
    "servidor": "Kuraza freestyle"
   }
  },
- "ultimo_completo": "2026-12-29T16:19:42+00:00",
+ "ultimo_completo": "2026-12-30T16:29:11+00:00",
  "veredictos": {
-  "1222380923048296459": {
-   "canal": "📥—veredictos",
-   "guild": "1074328197400887388",
-   "servidor": "CYPHERHOOD™ | Hip-Hop, Freestyle & Producción Musical"
-  },
   "1309238412976590908": {
    "canal": "✅┇votaciones",
    "guild": "765045834647339038",
@@ -633,6 +628,11 @@
    "guild": "1558593868587339868",
    "servidor": "𝐖𝐎𝐑𝐋𝐃   𝐎𝐅  𝐅𝐑𝐄𝐄        |      𓆩    ⚡    𓆪"
   },
+  "1570133558868316222": {
+   "canal": "「⚖️」-VEREDICTOS",
+   "guild": "1570132805663596675",
+   "servidor": "Kuraza freestyle"
+  },
   "1570225300472860783": {
    "canal": "╭・⚖️・VEREDICTOS",
    "guild": "1558611504046153750",
@@ -658,6 +658,11 @@
    "guild": "1558593868587339868",
    "servidor": "𝐖𝐎𝐑𝐋𝐃   𝐎𝐅  𝐅𝐑𝐄𝐄        |      𓆩    ⚡    𓆪"
   },
+  "1577016012979839066": {
+   "canal": "「⚖️」-VEREDICTOS",
+   "guild": "1570132805663596675",
+   "servidor": "Kuraza freestyle"
+  },
   "1578164819318804590": {
    "canal": "veredictos",
    "guild": "1558611504046153750",
@@ -682,6 +687,11 @@
    "canal": "veredictos",
    "guild": "1558611504046153750",
    "servidor": "🔥LKR (Champios Legue)🐉"
+  },
+  "1587576144583065711": {
+   "canal": "veredictos",
+   "guild": "1570132805663596675",
+   "servidor": "Kuraza freestyle"
   },
   "838749975621533757": {
    "canal": "➣「📝」veredictos",

@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-30T07:56:10+00:00",
+ "cuando": "2026-12-30T16:31:51+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -6620,7 +6620,7 @@
      "id": "987149314591719474"
     },
     {
-     "n": "VILCA",
+     "n": "VALKI",
      "id": "846870712950194196"
     }
    ],
@@ -7929,7 +7929,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinnPapá☁️",
+   "autor": "AFin",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8001,7 +8001,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinnPapá☁️",
+   "autor": "AFin",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8025,7 +8025,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinnPapá☁️",
+   "autor": "AFin",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8049,7 +8049,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinnPapá☁️",
+   "autor": "AFin",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8121,7 +8121,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFinnPapá☁️",
+   "autor": "AFin",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8955,20 +8955,56 @@
   {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
-   "tit": "Ya deja el fastidio amigo",
+   "tit": "Pues no hablés mucho porque puede pasar lo contrario",
    "tx": "",
-   "cuando": "2026-12-30T07:35:12",
-   "msg_id": "1587735795509362691",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587735795509362691"
+   "cuando": "2026-12-30T16:10:52",
+   "msg_id": "1587865568432750855",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587865568432750855"
   },
   {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
-   "tit": "4 días después",
-   "tx": "\"Hola chicos, volví de cortarme, romperme la vena y mi mamá me encontrara por 4 vez en el mes intentando quitarme la vida 🐒\"",
-   "cuando": "2026-12-30T03:22:50",
-   "msg_id": "1587672286473748633",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587672286473748633"
+   "tit": "No, pero a ti si te gano xd",
+   "tx": "",
+   "cuando": "2026-12-30T16:10:35",
+   "msg_id": "1587865495938277489",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587865495938277489"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
+   "tit": "Y tu piensas que la ganas todas🤣",
+   "tx": "",
+   "cuando": "2026-12-30T16:10:17",
+   "msg_id": "1587865421640503376",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587865421640503376"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "anuncios",
+   "tit": "Lo q pasa q contra eo adrianex no me salia de los cojones",
+   "tx": "",
+   "cuando": "2026-12-30T11:14:46",
+   "msg_id": "1587791053766000813",
+   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1587791053766000813"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "anuncios",
+   "tit": "Pero si yo hago mas metricas ahora",
+   "tx": "",
+   "cuando": "2026-12-30T11:14:31",
+   "msg_id": "1587790990024900640",
+   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1587790990024900640"
+  },
+  {
+   "servidor": "CEU",
+   "canal": "anuncios",
+   "tit": "¿ Haces metricas y no haces punchline ?",
+   "tx": "Crees q tus metricas no se valoran Esta es tu crew METRICOS en la Liga Global https://underlegends.pages.dev/freestyle-rap/crew/METRICOS",
+   "cuando": "2026-12-30T10:58:28",
+   "msg_id": "1587786948301291683",
+   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1587786948301291683"
   },
   {
    "servidor": "SGR",
@@ -8978,15 +9014,6 @@
    "cuando": "2026-12-30T03:07:57",
    "msg_id": "1587668541363060828",
    "link": "https://discord.com/channels/1343820906358771798/1344845104052965406/1587668541363060828"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "en 3 días los tenemos devuelta",
-   "tx": "",
-   "cuando": "2026-12-30T00:08:44",
-   "msg_id": "1587623438351339533",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587623438351339533"
   },
   {
    "servidor": "KUR",
@@ -9050,24 +9077,6 @@
    "cuando": "2026-12-26T22:23:34",
    "msg_id": "1586509809400676373",
    "link": "https://discord.com/channels/1468472442925092958/1468478722884501709/1586509809400676373"
-  },
-  {
-   "servidor": "CEU",
-   "canal": "anuncios",
-   "tit": "📢 ¡FMS CEUTA BUSCA NUEVOS INTEGRANTES! 🇪🇸🔥",
-   "tx": "Desde FMS Ceuta estamos buscando gente para formar parte a una liga que se realizará entre varios servidores. Necesitamos incorporar: 🔹 1 Submaster – Que tenga experiencia, compromiso y ganas de ayudar con la organizació",
-   "cuando": "2026-12-26T18:44:44",
-   "msg_id": "1586454739212570765",
-   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1586454739212570765"
-  },
-  {
-   "servidor": "CEU",
-   "canal": "anuncios",
-   "tit": "FELIZ NAVIDAD 🎁🎄",
-   "tx": "Este año han pasado muchas cosas , os deseo una feliz navidad y os prometo que en 2027 revivire el server . Ahora descansad y el 8 de enero volvemos con la T4 DEL SERVER Con esto finalizamos con la temporada 3 con 173 mi",
-   "cuando": "2026-12-25T09:50:29",
-   "msg_id": "1585957901686677656",
-   "link": "https://discord.com/channels/1513624656538636459/1517230575369584821/1585957901686677656"
   },
   {
    "servidor": "URBF",
@@ -9212,15 +9221,6 @@
    "cuando": "2026-12-19T16:29:29",
    "msg_id": "1583883986009063516",
    "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1583883986009063516"
-  },
-  {
-   "servidor": "WOF",
-   "canal": "🔔・vs・Anuncios-de-eventos",
-   "tit": "🏆 RANDOM BATTLES",
-   "tx": "– 3.ª EDICIÓN 🏆 Las batallas de gallos con imágenes están de vuelta. Nuevos enfrentamientos, nuevas caras y mucha rivalidad. 👀 🤝 EN COLABORACIÓN CON Pero esta vez hay algo diferente… 👁️ 🆕 ¡UN NUEVO FORMATO! Su funcionami",
-   "cuando": "2026-12-19T10:54:39",
-   "msg_id": "1583799724891185294",
-   "link": "https://discord.com/channels/1558593868587339868/1558598645874430013/1583799724891185294"
   }
  ],
  "inscripciones": [
