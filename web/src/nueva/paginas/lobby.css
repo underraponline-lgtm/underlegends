@@ -1013,3 +1013,9 @@
 .lb .his .viv b{max-width:88px;overflow:hidden;text-overflow:ellipsis}
 /* tableta acostada: aire a los costados para el regalo y ULAYA, parejo para que la tarjeta siga al centro (30/12/2026) */
 @media(min-width:900px) and (max-width:1180px){.lb .tri{padding-inline:48px}}
+/* 📰 LA FOTO DE LA NOTICIA VA DETRÁS DEL TEXTO, ENTERA (30/12/2026). Tenía su propia fila, la que sobraba: con un título de dos renglones eran
+   38 px en la computadora y 5 en el celular. Y en el celular la caja guarda su alto, para que pasar de una noticia a otra no mueva la página */
+.lb .dia figure,.lb .dia figure.do{position:absolute;inset:0;margin:0}
+.lb .dia figure img{border-radius:0;object-position:50% 26%}
+.lb .dia figure:after,.lb .dia figure.do:after{background:linear-gradient(rgba(8,8,10,.08),rgba(8,8,10,.5) 42%,rgba(8,8,10,.8) 78%,#08080a)}
+@media(max-width:740px){.lb .dia .hj{min-height:232px}}
