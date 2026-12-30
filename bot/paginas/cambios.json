@@ -13,6 +13,18 @@
   ],
   "cambios": [
     {
+      "version": "9.81",
+      "dia": "2026-12-30",
+      "cuando": "2026-12-30T16:09:00-05:00",
+      "titulo": "La página nueva ya es para todos",
+      "items": [
+        "**La página es nueva de principio a fin**, y ya no hace falta ninguna invitación para verla. Tus links de siempre abren lo mismo.",
+        "**Gana un Pase Premium de la Temporada 2.** Hasta el lunes 4 de enero: 8 tareas cortas, nos cuentas qué te gustó y contestas 10 preguntas sobre la página. Con 9 o 10 bien es tuyo, y con menos también te llevas algo. Hay que estar verificado, y es gratis.",
+        "**Si tienes más de 10 Drops, los abres todos juntos**, y cada apertura sale distinta.",
+        "¿Algo no te funciona? Cuéntalo en **Soporte**."
+      ]
+    },
+    {
       "version": "9.80",
       "dia": "2026-12-27",
       "cuando": "2026-12-27T03:50:00-05:00",
