@@ -38,15 +38,16 @@ export function useVueltaAnotar() {
   return ev;
 }
 /** `null` mientras llega; después `{on, ev:[ids], aka, cc, entrar}`. Con `on` falso no se abre la ventana */
-export function useAnotarse() {
-  const [a, setA] = useState(null);
+/** `pide = false`: sólo mira lo que ya se sabe, sin preguntarle al servidor (el pie de la página) */
+export function useAnotarse(pide = true) {
+  const [a, setA] = useState(pide ? null : ultimo);
   useEffect(() => {
     let vivo = true;
     const f = (x) => { if (vivo) setA(x); };
     oyentes.add(f);
-    pedirEstado().then(f);
+    if (pide) pedirEstado().then(f);
     return () => { vivo = false; oyentes.delete(f); };
-  }, []);
+  }, [pide]);
   return a;
 }
 // un 5xx es «se cayó algo», no una respuesta: se trata como sin conexión y se puede probar otra vez

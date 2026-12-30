@@ -292,7 +292,24 @@ const ORDEN_REDES = ['instagram', 'tiktok', 'youtube', 'facebook', 'threads', 'x
 // ⚠️ el ancho y el aire de abajo son los de la maqueta, página por página: 1280 en estas, 1360 en las demás; y donde flota la
 // radio, el pie deja lugar debajo para que no le tape el último renglón
 const PIE_ANGOSTO = ['', 'cambios', 'dashboard', 'mods', 'guia', 'plazas', 'pro', 'postula', 'postulaciones'];
+const PieEvento = lazy(() => import('./proximo.jsx').then((m) => ({ default: m.PieEvento })));
+const PC = '(min-width:1081px)';
+/** El pie de la computadora (30/12/2026, Dlx: la B, «acomodar mejor todo»): lo próximo, las redes y las páginas, cada cosa en su
+ * columna. En el celular, en la tableta y en las páginas serias queda el de siempre */
+function useCercaDelPie(si) {
+  const caja = useRef(null), [ya, setYa] = useState(false), [pc, setPc] = useState(() => !!(W.matchMedia && W.matchMedia(PC).matches));
+  useEffect(() => { const m = W.matchMedia && W.matchMedia(PC), f = () => setPc(m.matches); if (!m || !m.addEventListener) return undefined; m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+  useEffect(() => {
+    if (!si || !pc || ya || !caja.current) return undefined;
+    if (!W.IntersectionObserver) { setYa(true); return undefined; }
+    const o = new IntersectionObserver((L) => { if (L.some((x) => x.isIntersecting)) setYa(true); }, { rootMargin: '500px' });
+    o.observe(caja.current);
+    return () => o.disconnect();
+  }, [si, pc, ya]);
+  return [caja, si && pc, ya];
+}
 function Pie({ liga, ir, onRedes, ruta, quieta }) {
+  const [caja, ancho, ya] = useCercaDelPie(!quieta);
   const redes = ((liga.d && liga.d.redes) || []).filter((r) => r && RED_SVG[r[0]] && /^https:\/\//.test(String(r[1] || '')))
     .slice().sort((a, b) => ORDEN_REDES.indexOf(a[0]) - ORDEN_REDES.indexOf(b[0]));
   const fase = (liga.d && liga.d.fase) || null;
@@ -302,8 +319,23 @@ function Pie({ liga, ir, onRedes, ruta, quieta }) {
     // el pie dice «el 3 de enero», sin el día de la semana (así lo escribe la maqueta)
     if (t) temporada = 'Temporada ' + liga.temp.replace(/^T/, '') + ', termina ' + (t === 'hoy' || t === 'ayer' ? t : 'el ' + t.replace(/^(lunes|martes|miércoles|jueves|viernes|sábado|domingo),? /, ''));
   }
+  const L = {
+    gana: onRedes ? <button key="gana" type="button" className="nv-leg-rp" onClick={onRedes}>Síguenos y gana</button> : null,
+    guia: <button key="guia" type="button" onClick={() => ir('guia')}>Guía</button>,
+    soporte: <button key="soporte" type="button" onClick={() => ir('soporte')}>Soporte</button>,
+    priv: <a key="priv" href="/privacidad.html">Privacidad</a>,
+    term: <a key="term" href="/terminos.html">Términos</a>,
+    postula: <button key="postula" type="button" onClick={() => ir('postula')}>Postulaciones</button>,
+    colabora: <button key="colabora" type="button" onClick={() => ir('colabora')}>Colabora</button>,
+    cambios: <button key="cambios" type="button" onClick={() => ir('cambios')}>Changelog</button>,
+  };
+  const orden = (ancho ? 'guia soporte cambios postula colabora gana priv term' : 'gana guia soporte priv term postula colabora cambios').split(' ').map((x) => L[x]);
+  const fin = temporada ? <p className="tmp">{temporada}</p> : null;
+  // sin nada en los próximos días, el calendario; mientras baja, el lugar vacío del mismo alto
+  const sin = <div className="px px-t"><p><span>Toda la semana</span><b className="gr">Los eventos</b></p><button type="button" className="gr" onClick={() => ir('eventos')}>Verlos</button></div>, espera = <div className="px" />;
   return (
-    <footer className={(ruta.pagina === 'entrada' ? 'pie-en' : PIE_ANGOSTO.includes(ruta.pagina) ? 'pie-an' : '') + (quieta ? '' : ' pie-fl')}><PieTema liga={liga} /><div className="an">
+    <footer ref={caja} className={(ruta.pagina === 'entrada' ? 'pie-en' : PIE_ANGOSTO.includes(ruta.pagina) ? 'pie-an' : '') + (quieta ? '' : ' pie-fl') + (ancho ? ' pie-n' : '')}><PieTema liga={liga} /><div className="an">
+      {ancho ? (ya ? <Suspense fallback={espera}><PieEvento liga={liga} k={(liga.yo && liga.yo.k) || ''} ir={ir} sin={sin} /></Suspense> : espera) : null}
       {redes.length ? (
         <nav className="red" aria-label="Nuestras redes">
           {redes.map(([r, u]) => (
@@ -312,16 +344,10 @@ function Pie({ liga, ir, onRedes, ruta, quieta }) {
         </nav>
       ) : null}
       <div className="leg">
-        {onRedes ? <button type="button" className="nv-leg-rp" onClick={onRedes}>Síguenos y gana</button> : null}
-        <button type="button" onClick={() => ir('guia')}>Guía</button>
-        <button type="button" onClick={() => ir('soporte')}>Soporte</button>
-        <a href="/privacidad.html">Privacidad</a>
-        <a href="/terminos.html">Términos</a>
-        <button type="button" onClick={() => ir('postula')}>Postulaciones</button>
-        <button type="button" onClick={() => ir('colabora')}>Colabora</button>
-        <button type="button" onClick={() => ir('cambios')}>Changelog</button>
-        {temporada ? <p className="tmp">{temporada}</p> : null}
+        {orden}
+        {ancho ? null : fin}
       </div>
+      {ancho ? fin : null}
     </div></footer>
   );
 }

@@ -11,8 +11,8 @@ import { useBatallas } from './tu.jsx';
 const DIA = 864e5;
 /** `{x, mio, vivo}`: tu evento de los próximos días o, si no te anotaste a ninguno, el que sigue. Sale del mismo calendario que el
  * Lobby (`armarCal`), sin los cancelados ni los que están en pausa. `null` si no hay */
-export function useProximo(liga, k) {
-  const est = useAnotarse(), mios = est && est.ev;
+export function useProximo(liga, k, pide = true) {
+  const est = useAnotarse(pide), mios = est && est.ev;
   return useMemo(() => {
     const de = hacerEstado(liga), a = Number(liga.ahora);
     const L = armarCal(liga).map((c) => ({ c, e: de(c), t: Number(utc(de.cuando(c))) })).filter((y) => (y.e === 'vivo' || (y.e === 'prox' && y.t < a + 7 * DIA))).sort((y, z) => y.t - z.t);
@@ -34,6 +34,20 @@ export function TiraEvento({ liga, k, ir }) {
       <Escudo sv={x.sv} t={48} />
       <p><small>{P.vivo ? 'Tu evento, ahora mismo' : (mio ? 'Te anotaste, ' : 'Tu próximo evento, ') + cuando(liga, x).replace(/^./, (c) => c.toLowerCase())}</small><b className="gr">{limpio(x.nombre)}</b></p>
       <button type="button" className={mio ? 'si' : undefined} onClick={() => ir(sitio(x, mio))}>{mio ? 'Verlo' : 'Anotarme'}</button>
+    </div>
+  );
+}
+
+/** El del pie, en computadora: el mismo evento, sobre negro y sin preguntarle nada al servidor */
+export function PieEvento({ liga, k, ir, sin }) {
+  const P = useProximo(liga, k, false);
+  if (!P) return sin;
+  const { x, mio } = P;
+  return (
+    <div className="px">
+      <Escudo sv={x.sv} t={84} />
+      <p><span>{P.vivo ? 'Ahora mismo' : (mio ? 'Te anotaste, ' : 'Lo próximo, ') + cuando(liga, x).replace(/^./, (c) => c.toLowerCase())}</span><b className="gr">{limpio(x.nombre)}</b></p>
+      <button type="button" className="gr" onClick={() => ir(sitio(x, mio))}>{mio ? 'Verlo' : P.vivo ? 'Entrar' : 'Anotarme'}</button>
     </div>
   );
 }
