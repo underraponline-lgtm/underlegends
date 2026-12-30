@@ -4,8 +4,10 @@
 import { useEffect, useState } from 'react';
 import { usarCss } from './css.js';
 
-const CSS = `.prn{position:fixed;z-index:25;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);translate:-50% 0;min-height:48px;padding:0 20px;
+// abajo y no arriba (30/12/2026): arriba tapaba las historias. Con la invitación puesta (`.prb.inv`) no sale, que ya lleva ahí; con la tarea, arriba
+const CSS = `.prn{position:fixed;z-index:25;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);translate:-50% 0;min-height:48px;padding:0 20px;
 border:2px solid #111;border-radius:0;background:#ffd84d;color:#111;font:800 16px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
+@media(min-width:900px){.prn{bottom:24px}}.app:has(.aviso-version) .prn{bottom:calc(env(safe-area-inset-bottom,0px) + 158px)}.prb.inv~.prn,.app:has(.pfl) .prn{display:none}.prb~.prn{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 74px)}
 .prn:active{scale:.97}.prn:focus-visible{outline:3px solid #111;outline-offset:3px}`;
 
 const W = typeof window !== 'undefined' ? window : {};

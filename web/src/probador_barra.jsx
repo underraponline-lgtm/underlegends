@@ -97,7 +97,7 @@ export function Barra({ p, hacer, cls = '' }) {
         {p.e === 'invitado' ? <button type="button" className="prb-no" disabled={ocup} onClick={() => hacer('cerrar')}>Ahora no</button> : null}
       </div> : null}
       {aviso}
-    </>);
+    </>, p.e === 'invitado' ? ' inv' : '');
   }
 
   if (chica) return marco(<button type="button" className="prb-pas" aria-expanded="false" onClick={() => setChica(false)}><b>Tarea {p.i} de {p.n}</b><em>{p.t}</em><span>Ver</span></button>, ' chica');
