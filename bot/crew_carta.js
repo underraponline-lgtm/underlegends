@@ -355,6 +355,43 @@ export function cajaTag(carta, aire = aireDe(carta)) {
   return { x: lado === 'izq' ? x : lado === 'der' ? x + todo - w : x + (todo - w) / 2, y: alturaDe(corte, aire, false), w, h: TAG_ALTO, lado };
 }
 function tagCortado(carta, aire) { const r = carta.tag ? cajaTag(carta, aire) : null; return !!r && !(carta.tag.lugar === 'foto' && alBorde(carta, 'foto')) && seCortaPx(carta.silueta, r); }
+/**
+ * 🐉 EL DRAGÓN DE UNDER LEGENDS VA EN TODAS (30/12/2026, Dlx: «poner el dragón… blanco en alguna parte de la tarjeta y que sea
+ * obligatorio»). No es una pieza: no se elige, no se mueve, no se guarda y no se puede sacar. El lugar sale solo, el primero que esté
+ * libre: al final del renglón del TAG, como en la Temporada; una esquina de arriba de su foto; o cualquier hueco de la tarjeta.
+ * Nunca tapa otra pieza, el TAG, los estilos ni la cara, y ninguna forma lo corta (la prueba arma todas).
+ */
+/** Lo que mide en la Temporada (`.c-ul` de 01_Temporada/normal_v3.css): 25 de alto, que es también el renglón del TAG. */
+export const UL_ANCHO = 31, UL_ALTO = 25;
+/** Lo que queda libre entre el dragón y el borde de la tarjeta: por ahí pasan los marcos. */
+const UL_BORDE = 13;
+/** Los estilos se salen de la tarjeta: hasta dónde llegan hacia adentro. */
+const ESTILOS_ENTRAN = 25;
+/** Dónde va: `{x, y, w, h, en}` en píxeles. `en`: 'tag', 'foto' o 'libre'. */
+export function cajaUL(carta, aire = aireDe(carta)) {
+  const w = UL_ANCHO, h = UL_ALTO, fondo = esFondo(carta, 'foto'), rf = enPixeles(fondo ? CARA : caja(carta, 'foto'), aire), t = carta.tag ? cajaTag(carta, aire) : null;
+  // la cara: el centro de su foto, sin las esquinas
+  const cara = fondo ? rf : { x: rf.x + rf.w * 0.29, y: rf.y + rf.h * 0.12, w: rf.w * 0.42, h: rf.h * 0.8 };
+  const ej = { x: carta.estilos === 'izq' ? 0 : ANCHO - ESTILOS_ENTRAN, y: ESTILOS_ZONA[0], w: ESTILOS_ENTRAN, h: ESTILOS_ZONA[1] - ESTILOS_ZONA[0] };
+  const otras = sueltas(carta).filter((q) => q !== 'foto').map((q) => enPixeles(caja(carta, q), aire)).concat(cara, ej, t || []);
+  const va = (x, y) => { const r = { x, y, w, h }; return x >= UL_BORDE && y >= UL_BORDE && x + w <= ANCHO - UL_BORDE && y + h <= ALTO - UL_BORDE && !otras.some((o) => encima(r, o)) && !seCortaPx(carta.silueta, r); };
+  const primero = (xs, en) => { const p = xs.find(([x, y]) => va(x, y)); return p ? { x: p[0], y: p[1], w, h, en } : null; };
+  const der = ANCHO - UL_BORDE - w, pasos = [0, 4, 8, 12, 16, 20, 26, 32], lados = rf.x + rf.w / 2 > ANCHO / 2 ? [1, 0] : [0, 1]; // primero la esquina de afuera
+  let r = null;
+  if (t && carta.tag.lugar !== 'foto') {
+    const y = t.y + (t.h - h) / 2;
+    r = primero(pasos.flatMap((d) => (t.lado === 'der' ? [[UL_BORDE + d, y], [der - d, y]] : [[der - d, y], [UL_BORDE + d, y]])), 'tag');
+  }
+  // adentro de la foto y no sobre su borde de papel
+  const b = { papel: 13, parche: 13, rasgada: 10 }[(carta.piezas.foto || {}).piel] || 6;
+  if (!r && !fondo) r = primero(pasos.flatMap((d) => [0, 4, 8, 12].flatMap((e) => lados.map((l) => [l ? rf.x + rf.w - w - b - d : rf.x + b + d, rf.y + b + e]))), 'foto');
+  // la foto que llena la tarjeta: a un costado de la cara, debajo de lo que haya en esa esquina
+  if (!r && fondo) for (let y = UL_BORDE; !r && y + h + 6 <= ESTILOS_ZONA[0]; y += 3) r = [der, UL_BORDE].filter((x) => va(x, y - (y > UL_BORDE + 6 ? 6 : 0))).map((x) => primero([[x, y]], 'foto'))[0] || null;
+  if (r) return r;
+  const libres = [];
+  for (let y = ALTO - UL_BORDE - h; y >= UL_BORDE; y -= 3) for (let x = der; x >= UL_BORDE; x -= 3) libres.push([x, y]);
+  return primero(libres, 'libre');
+}
 /** ⚪ Dónde va una fila de puntos (un efecto de la Tienda pone uno por evento): al pie de su foto, y si ahí está el TAG, encima de
  *  él. `[x, y, ancho]` en píxeles, sin meterse debajo de sus estilos. */
 export function filaPuntos(carta) {

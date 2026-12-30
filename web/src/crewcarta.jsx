@@ -359,6 +359,9 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   const aire = (r, lado) => (!tapa(r) ? r : lado === 'centro' ? { ...r, x: r.x + EST_AIRE, w: r.w - EST_AIRE * 2 } : { ...r, x: izq ? r.x + EST_AIRE : r.x, w: r.w - EST_AIRE });
   // 🏷️ su TAG: sólo una guardada de antes, sin validar, podría no traer dónde va
   const rt = c.tag ? C.cajaTag(c, M) : null, tag = rt ? <Tag id={id} r={aire(rt, rt.lado === 'centro' ? 'der' : rt.lado)} tg={yo.tg || (yo.ev ? TAG_PISO : TAG_NUEVO)} forma={c.tag.forma} /> : null;
+  // 🐉 el dragón de Under Legends, en todas y siempre: el lugar lo elige `cajaUL()`, no el Líder. El borde negro es para que el blanco
+  // se vea también sobre una foto clara o un color claro
+  const ru = C.cajaUL(c, M), dragon = ru ? <image className="cc-ul" href="/ul-blanco.png" x={ru.x} y={ru.y} width={ru.w} height={ru.h} style={{ filter: 'drop-shadow(0 0 .8px #030304) drop-shadow(0 0 .8px #030304) drop-shadow(0 1px 2px rgba(3,3,4,.75))' }} /> : null;
   const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 24, w: 390, h: 390 } : aire(caja('logo'), 'der');
   const lado = Math.min(rl.w, rl.h) - 10, esc = escudoDe(v.logo, nombre);
   const lx = L.lado === 'izq' ? rl.x + 5 : L.lado === 'der' ? rl.x + rl.w - lado - 5 : rl.x + (rl.w - lado) / 2, ly = rl.y + (rl.h - lado) / 2;
@@ -471,7 +474,7 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
         {F.t === 'fondo' ? esClara(c) ? <>{retrato}<Papel c={c} id={id + 'f'} letras={letras} /></> : <>{retrato}<filter id={id + 'wb'} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter><linearGradient id={id + 'wg'} gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="370"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#000" /></linearGradient><mask id={id + 'wm'} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height={C.ALTO}><g filter={'url(#' + id + 'wb)'}>{letras.map((r, i) => <rect key={i} x={r.x - 8} y={r.y - 6} width={r.w + 16} height={r.h + 12} fill={'url(#' + id + 'wg)'} />)}</g></mask>
           <g mask={'url(#' + id + 'wm)'}><g opacity={C.VELO_FOTO}><Fondo c={c} id={id + 'w'} /></g></g></> : null}
         {quieta ? null : <Efecto c={c} id={id} logo={rl} />}
-        {L.t === 'fondo' ? null : logo}{c.fondo === 'persiana' && c.escena === 'ninguna' ? <Lamas id={id} /> : null}{piezas}{tag}
+        {L.t === 'fondo' ? null : logo}{c.fondo === 'persiana' && c.escena === 'ninguna' ? <Lamas id={id} /> : null}{piezas}{tag}{dragon}
         <Tela c={c} id={id} /><Marco c={c} d={d} id={id} />
       </g>
       <Estilos c={c} id={id} de={ej} />
