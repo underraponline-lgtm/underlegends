@@ -63,7 +63,7 @@
 .fdw .in-t i:nth-child(-n+3){order:2}
 .fdw .in-t .ul{scale:1.5}
 }
-@media(max-width:740px)and(max-height:700px){
+@media(max-width:740px) and (max-height:700px){
 .fdw .cp-b{width:150px}
 .fdw .rc-f{height:92px}
 }
