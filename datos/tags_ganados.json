@@ -1002,15 +1002,6 @@
    ]
   }
  },
- "afin": {
-  "temporada": {
-   "🥉 AL PODIO": [
-    "🥉 AL PODIO",
-    "t1",
-    1798649113356
-   ]
-  }
- },
  "afinn": {
   "temporada": {
    "👑 CAMPEÓN x%d": [
@@ -1034,6 +1025,11 @@
    ]
   },
   "temporada": {
+   "🥈 SIEMPRE EN LA FINAL": [
+    "🥈 SIEMPRE EN LA FINAL",
+    "t1",
+    1798650452925
+   ],
    "🥉 AL PODIO": [
     "🥉 AL PODIO",
     "t1",

@@ -86,7 +86,7 @@
     ],
     [
      "Soulb",
-     217,
+     216,
      30,
      2,
      0,
@@ -278,27 +278,6 @@
      ]
     ],
     [
-     "TøKīØ🦠🧠",
-     161,
-     18,
-     3,
-     1,
-     [
-      [
-       16,
-       "Dios"
-      ],
-      [
-       17,
-       "Player"
-      ],
-      [
-       -19,
-       "Molt"
-      ]
-     ]
-    ],
-    [
      "LAST",
      160,
      38,
@@ -316,6 +295,27 @@
       [
        -13,
        "Bloody"
+      ]
+     ]
+    ],
+    [
+     "TøKīØ🦠🧠",
+     160,
+     18,
+     3,
+     1,
+     [
+      [
+       16,
+       "Dios"
+      ],
+      [
+       17,
+       "Player"
+      ],
+      [
+       -19,
+       "Molt"
       ]
      ]
     ],
@@ -541,7 +541,7 @@
      1,
      [
       [
-       -15,
+       -16,
        "Lizeninn"
       ],
       [
@@ -618,27 +618,6 @@
      ]
     ],
     [
-     "Adriagner",
-     103,
-     30,
-     4,
-     1,
-     [
-      [
-       14,
-       "Marcos"
-      ],
-      [
-       -22,
-       "Neo"
-      ],
-      [
-       17,
-       "EIDP"
-      ]
-     ]
-    ],
-    [
      "DarnBless",
      102,
      33,
@@ -656,6 +635,27 @@
       [
        -19,
        "kaotiko 92"
+      ]
+     ]
+    ],
+    [
+     "Adriagner",
+     102,
+     30,
+     4,
+     1,
+     [
+      [
+       14,
+       "Marcos"
+      ],
+      [
+       -22,
+       "Neo"
+      ],
+      [
+       17,
+       "EIDP"
       ]
      ]
     ],
@@ -692,7 +692,7 @@
        "Oasis"
       ],
       [
-       26,
+       25,
        "Sainos"
       ],
       [
@@ -766,7 +766,7 @@
     ],
     [
      "Sainos",
-     94,
+     90,
      10,
      4,
      1,
@@ -892,7 +892,7 @@
     ],
     [
      "Marcos",
-     83,
+     82,
      23,
      4,
      0,
@@ -976,7 +976,7 @@
     ],
     [
      "Sin Limites",
-     79,
+     80,
      25,
      4,
      0,
@@ -1059,27 +1059,6 @@
      ]
     ],
     [
-     "Lizeninn",
-     77,
-     50,
-     4,
-     0,
-     [
-      [
-       -22,
-       "Salmón"
-      ],
-      [
-       15,
-       "Kuni"
-      ],
-      [
-       -19,
-       "Marcos"
-      ]
-     ]
-    ],
-    [
      "Fin",
      77,
      9,
@@ -1097,6 +1076,27 @@
       [
        22,
        "Julda"
+      ]
+     ]
+    ],
+    [
+     "Lizeninn",
+     76,
+     50,
+     4,
+     0,
+     [
+      [
+       -22,
+       "Salmón"
+      ],
+      [
+       16,
+       "Kuni"
+      ],
+      [
+       -19,
+       "Marcos"
       ]
      ]
     ],
@@ -1196,7 +1196,7 @@
        "Twenty"
       ],
       [
-       -15,
+       -14,
        "Lizeninn"
       ],
       [
@@ -2768,27 +2768,6 @@
      ]
     ],
     [
-     "Cinexfilo",
-     18,
-     10,
-     5,
-     0,
-     [
-      [
-       -7,
-       "Over"
-      ],
-      [
-       -11,
-       "Lizeninn"
-      ],
-      [
-       15,
-       "Meta"
-      ]
-     ]
-    ],
-    [
      "Paria",
      18,
      8,
@@ -2950,6 +2929,27 @@
       [
        -8,
        "Adriagner"
+      ]
+     ]
+    ],
+    [
+     "Cinexfilo",
+     17,
+     10,
+     5,
+     0,
+     [
+      [
+       -7,
+       "Over"
+      ],
+      [
+       -11,
+       "Lizeninn"
+      ],
+      [
+       14,
+       "Meta"
       ]
      ]
     ],
@@ -3544,11 +3544,11 @@
        "Shadow"
       ],
       [
-       -15,
+       -14,
        "Cinexfilo"
       ],
       [
-       14,
+       13,
        "SONIC_DORADITO"
       ]
      ]
@@ -3990,7 +3990,7 @@
     [
      "Shadow",
      0,
-     11,
+     12,
      5,
      0,
      [
@@ -4100,7 +4100,7 @@
      0,
      [
       [
-       -14,
+       -13,
        "Meta"
       ],
       [
@@ -4230,7 +4230,7 @@
        "hvnzo"
       ],
       [
-       -14,
+       -13,
        "Cinexfilo"
       ],
       [
@@ -5184,11 +5184,11 @@
      0,
      [
       [
-       -15,
+       -14,
        "Sainos"
       ],
       [
-       14,
+       13,
        "Zoro"
       ]
      ]
@@ -5391,14 +5391,6 @@
     ],
     [
      "29 🇦🇷",
-     0,
-     1,
-     5,
-     0,
-     []
-    ],
-    [
-     "ALEXXX 🇦🇷",
      0,
      1,
      5,
@@ -6741,7 +6733,7 @@
      0,
      [
       [
-       -14,
+       -13,
        "Ragna"
       ]
      ]
@@ -7805,12 +7797,10 @@
   "ACH": 986,
   "ADEUXE🇨🇦": 977,
   "ADEYEMI": 1024,
-  "AFIN": 1024,
   "AGUSTÍN51K": 994,
   "AKAPELLA 🇻🇪": 978,
   "AL3": 1018,
   "ALEFH": 976,
-  "ALEXXX 🇦🇷": 974,
   "ALTER 🇨🇱": 976,
   "ALUVION🇨🇱": 978,
   "ANTONIO🇵🇾": 991,
@@ -7828,7 +7818,7 @@
   "Acry": 975,
   "Adriagner": 1017,
   "Adrianex": 1023,
-  "Afinnpapa": 1018,
+  "Afinnpapa": 1034,
   "Agente sombra": 957,
   "Agre": 975,
   "Agus": 1196,
@@ -8071,7 +8061,7 @@
   "HOTU": 1057,
   "Habraham 🇭🇳": 998,
   "Hades": 920,
-  "Hammer 🇺🇾": 1048,
+  "Hammer 🇺🇾": 1047,
   "Hardcore": 957,
   "Hassan": 1197,
   "HatshepsuT": 984,
@@ -8146,10 +8136,10 @@
   "KSAI 🇪🇸": 988,
   "KZAONE": 991,
   "Kain": 975,
-  "KairoX": 997,
+  "KairoX": 988,
   "Kaizz": 951,
   "Kalu": 993,
-  "Kaotico": 953,
+  "Kaotico": 954,
   "Karma": 972,
   "Karumailafmasha🇹🇼": 976,
   "Kastigoz": 964,
@@ -8240,7 +8230,7 @@
   "METRA": 989,
   "METRO": 976,
   "MHS": 919,
-  "MP 🇦🇷": 993,
+  "MP 🇦🇷": 992,
   "MTZ": 1078,
   "MZK": 994,
   "MaYeuTyK": 998,
@@ -8360,7 +8350,7 @@
   "Pipe": 919,
   "Pipelindo": 1001,
   "Playazo12": 994,
-  "Player": 1024,
+  "Player": 1019,
   "Polosport": 1030,
   "Pomberito": 1116,
   "Poxe": 935,
@@ -8441,7 +8431,7 @@
   "Senticide": 1037,
   "Sentpa": 976,
   "Sexo": 1000,
-  "Shadow": 759,
+  "Shadow": 749,
   "Shaggy 🇵🇷": 1014,
   "Shitka": 975,
   "Siaek": 973,
@@ -8484,7 +8474,7 @@
   "Tiagoms": 990,
   "Tier": 984,
   "Tizi": 973,
-  "Tmax Turbo [PN]": 858,
+  "Tmax Turbo [PN]": 859,
   "Tony": 1034,
   "Toretto Mexicano": 988,
   "Tormenta 🇦🇷": 997,
@@ -8539,7 +8529,6 @@
   "Yukan": 1009,
   "Yunque la Ataraxia": 993,
   "ZAFK": 974,
-  "ZASKO 🇪🇸": 976,
   "ZBK": 988,
   "ZEKROM": 980,
   "Zaamei": 1008,
@@ -8624,7 +8613,7 @@
   "mc mecagoentuputamadre🇳🇮": 992,
   "melomaniaco": 914,
   "melztube": 987,
-  "mesaleelsemenrosa": 976,
+  "mesaleelsemenrosa": 978,
   "mi lidel": 1027,
   "mito del coito 🇵🇦": 1046,
   "nebu": 1023,
@@ -8669,7 +8658,6 @@
   "AGUSTÍN51K": 0,
   "ALEFH": 1,
   "ALEXX": 0,
-  "ALEXXX 🇦🇷": 0,
   "ALTER 🇨🇱": 0,
   "ALUVION🇨🇱": 0,
   "ANTROPOMORFO 🇨🇱": 0,
@@ -8679,7 +8667,7 @@
   "AbrahamH": 1,
   "Aby": 0,
   "Abyssus": 4,
-  "Adriagner": 4,
+  "Adriagner": 3,
   "Adrianex": 0,
   "Afinnpapa": 0,
   "Agente sombra": 0,
@@ -9160,7 +9148,6 @@
   "AGUSTÍN51K": 5,
   "ALEFH": 5,
   "ALEXX": 5,
-  "ALEXXX 🇦🇷": 5,
   "ALTER 🇨🇱": 5,
   "ALUVION🇨🇱": 5,
   "ANTROPOMORFO 🇨🇱": 5,
@@ -10938,12 +10925,6 @@
     "1200",
     4,
     2
-   ],
-   [
-    "2026-12-21",
-    "Adriagner",
-    4,
-    1
    ],
    [
     "2026-12-21",

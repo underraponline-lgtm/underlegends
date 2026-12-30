@@ -5265,13 +5265,6 @@
      0,
      0
     ],
-    "AFIN": [
-     0,
-     1,
-     0,
-     0,
-     0
-    ],
     "AFR": [
      0,
      0,
@@ -5316,7 +5309,7 @@
     ],
     "Afinnpapa": [
      0,
-     1,
+     2,
      0,
      0,
      0
@@ -6966,6 +6959,7 @@
     "19 FLEIVA WACK": 1600,
     "Abyssus": 300,
     "Adriagner": 900,
+    "Afinnpapa": 600,
     "Agus": 600,
     "Akuseru": 600,
     "Andres": 900,
@@ -8141,9 +8135,9 @@
      0
     ],
     "Shadow": [
-     4,
+     5,
      0,
-     8,
+     4,
      0,
      0
     ],
@@ -8314,13 +8308,6 @@
      8,
      0,
      1
-    ],
-    "ZASKO 🇪🇸": [
-     1,
-     0,
-     4,
-     0,
-     0
     ],
     "afinn": [
      1,
@@ -13505,7 +13492,7 @@
      0
     ],
     "Afinnpapa": [
-     "Kusoh",
+     "Rbk",
      "escena",
      null,
      0
@@ -14663,7 +14650,7 @@
      0
     ],
     "Kusoh": [
-     "Afinnpapa",
+     "romeo",
      "escena",
      null,
      0
@@ -14891,7 +14878,7 @@
      0
     ],
     "Lvel": [
-     "LAST",
+     "Shadow",
      "escena",
      null,
      0
@@ -15247,7 +15234,7 @@
      0
     ],
     "Number VE": [
-     "Lvel",
+     "Shadow",
      "escena",
      null,
      0
@@ -15634,7 +15621,7 @@
      0
     ],
     "Shadow": [
-     "Lvel",
+     "1200",
      "escena",
      null,
      0
@@ -27376,13 +27363,6 @@
     ]
    },
    "prog": {
-    "ALEXXX 🇦🇷": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
     "ARON": [
      0,
      0,
@@ -28021,7 +28001,7 @@
      0
     ],
     "Player": [
-     1,
+     2,
      0,
      2,
      0,
@@ -29113,17 +29093,6 @@
      null,
      0
     ],
-    "ALEXXX 🇦🇷": [
-     "Player",
-     "revancha",
-     [
-      782,
-      "FRZ",
-      "11/12",
-      "octavos"
-     ],
-     0
-    ],
     "ARON": [
      "Agus",
      "revancha",
@@ -29153,7 +29122,7 @@
      0
     ],
     "Afinnpapa": [
-     "Kaizz",
+     "Xplicit",
      "escena",
      null,
      0
@@ -30421,7 +30390,7 @@
      0
     ],
     "Number VE": [
-     "Shadow",
+     "Dynoco",
      "cerca",
      null,
      0
@@ -30730,9 +30699,14 @@
      0
     ],
     "Shadow": [
-     "DarnBless",
-     "escena",
-     null,
+     "Player",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
      0
     ],
     "Sin Limites": [
@@ -32767,17 +32741,6 @@
      ],
      0
     ],
-    "ALEXXX 🇦🇷": [
-     "Player",
-     "revancha",
-     [
-      782,
-      "FRZ",
-      "11/12",
-      "octavos"
-     ],
-     0
-    ],
     "ARON": [
      "MCO",
      "escena",
@@ -34166,9 +34129,14 @@
      0
     ],
     "Shadow": [
-     "DarnBless",
-     "escena",
-     null,
+     "Player",
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
      0
     ],
     "Shaggy 🇵🇷": [
@@ -37477,8 +37445,13 @@
     ],
     "Shadow": [
      "Player",
-     "escena",
-     null,
+     "revancha",
+     [
+      782,
+      "FRZ",
+      "11/12",
+      "octavos"
+     ],
      0
     ],
     "Shaggy 🇵🇷": [
@@ -38152,6 +38125,7 @@
   "Abyssus": 8000,
   "Adriagner": 7900,
   "Adrianex": 300,
+  "Afinnpapa": 600,
   "Agente sombra": 600,
   "Agus": 10600,
   "Akuseru": 1500,
