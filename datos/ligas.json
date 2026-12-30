@@ -1,6 +1,6 @@
 {
  "_leeme": "Las ligas de los servidores: cada batalla y su resultado, y la tabla que sale de eso. Lo arma bot/ligas.py en cada corrida; las reglas viven ahí. Sin los mensajes: el repo es público. `batallas`: [id del mensaje, instante, jornada, a, b, ganador (vacío: pendiente), directa|replica, extras]. Las batallas con resultado cuentan como duelos (Ranking Duelos y Win%; el Score no). `flyer`: el último afiche de su canal de anuncios, re-alojado en R2 (`url`); `prox`: la próxima fecha que anunció (`d` el día, `t` el instante si lo dijo). Desde el 17/10/2026: `ptb` {id de la batalla: [PTB de a, de b]}, `flyers` (la galería, en R2), `staff` [[discord_id, nombre, mensajes en anuncios, en veredictos, último]] y `nov` (lo nuevo de las últimas horas, para «Seguir la liga»). Desde el 11/11/2026: `temps` [{t, c, n, msg, p, ult, desde}] (cada campeón que anunció su servidor: cierra esa temporada), `tn` (el número de la temporada que juega, si lo dice), `cerrada` {t} (sus canales ya no están) y, arriba, `nuevas` (las ligas que el bot encontró solo: `fam` vacío hasta que un lector entienda sus veredictos). Desde el 20/11/2026, `alarmas` {liga: {que, desde, n, c}}: la liga que no cierra sus batallas (`cero`) o cierra mucho menos que las de su lector (`bajo`), ya avisada a Logs.",
- "t": "2026-12-30T23:02:57Z",
+ "t": "2026-12-30T23:33:02Z",
  "ligas": {
   "fmh-albiceleste": {
    "n": "FMH Albiceleste",
@@ -7953,6 +7953,16 @@
      ""
     ],
     [
+     "1584736374324727899",
+     "2026-12-22T00:56:34Z",
+     null,
+     "NUMBER",
+     "GUS",
+     "NUMBER",
+     "directa",
+     ""
+    ],
+    [
      "1585423091318788107",
      "2026-12-23T22:25:20Z",
      null,
@@ -8015,6 +8025,12 @@
      8
     ],
     [
+     "NUMBER",
+     4,
+     2,
+     8
+    ],
+    [
      "LHYON",
      7,
      2,
@@ -8027,12 +8043,6 @@
      7
     ],
     [
-     "NUMBER",
-     3,
-     1,
-     5
-    ],
-    [
      "GP",
      3,
      1,
@@ -8040,7 +8050,7 @@
     ],
     [
      "GUS",
-     6,
+     7,
      1,
      3
     ],
@@ -8176,6 +8186,10 @@
     "1587174587899318424": [
      139.0,
      139.5
+    ],
+    "1584736374324727899": [
+     120.0,
+     113.5
     ]
    },
    "staff": [
@@ -8183,7 +8197,7 @@
      "847124099243180042",
      "gxbrrlaljndrr",
      0,
-     25,
+     26,
      "2026-12-28T18:25:10Z"
     ],
     [
@@ -8197,7 +8211,7 @@
      "694719521461764126",
      "Jothazé",
      0,
-     8,
+     10,
      "2026-12-28T18:18:59Z"
     ],
     [
@@ -8214,6 +8228,16 @@
      2,
      "2026-12-14T13:28:47Z"
     ]
+   ],
+   "nov": [
+    {
+     "id": "r:snake-new-chapter:1584736374324727899",
+     "t": "2026-12-30T23:33:39Z",
+     "que": "res",
+     "ids": [
+      "1584736374324727899"
+     ]
+    }
    ],
    "of": [
     {
@@ -12633,7 +12657,7 @@
      "TROT",
      9,
      9,
-     606
+     609
     ],
     [
      "MARCOS",
@@ -12888,6 +12912,13 @@
      "2026-11-28T19:15:20Z",
      3,
      "ADRIANEX",
+     3
+    ],
+    [
+     "1576315577277096068-2",
+     "2026-11-28T19:15:20Z",
+     3,
+     "TROT",
      3
     ],
     [
