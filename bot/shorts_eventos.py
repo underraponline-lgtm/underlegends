@@ -93,6 +93,24 @@ def _token():
 HORAS_ATRAS = 40        # cuánto de Logs se lee: de la grabación de la tarde a la madrugada siguiente, y una noche de más
 
 
+def _abrir(r, abre=None, dormir=None):
+    """Lee de Discord. Si pide esperar (429), espera lo que dice (de 1 a 15 s) y prueba otra vez, hasta 4 veces. El 29/12/2026 a las
+    9:52 PM un solo 429 hizo que la vuelta se saltara los pasos de YouTube e Instagram."""
+    import time, urllib.error
+    abre, dormir = abre or (lambda q: urllib.request.urlopen(q, timeout=20).read()), dormir or time.sleep
+    for k in range(4):
+        try:
+            return abre(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == 3:
+                raise
+            try:
+                s = float((e.headers or {}).get('Retry-After') or 1)
+            except ValueError:
+                s = 1.0
+            dormir(min(15.0, max(1.0, s + 0.3)))
+
+
 def mensajes():
     """Los mensajes de Logs de las últimas `HORAS_ATRAS`, del más viejo al más nuevo (de a 100, hasta 15 páginas)."""
     import datetime as dt
@@ -101,7 +119,7 @@ def mensajes():
     for _ in range(15):
         u = 'https://discord.com/api/v10/channels/%s/messages?limit=100' % LOGS + ('&before=%s' % antes if antes else '')
         r = urllib.request.Request(u, headers={'Authorization': 'Bot ' + _token(), 'User-Agent': 'DiscordBot (liga, 1)'})
-        ms = json.loads(urllib.request.urlopen(r, timeout=20).read().decode('utf-8'))
+        ms = json.loads(_abrir(r).decode('utf-8'))
         if not ms:
             break
         out += ms
@@ -541,6 +559,24 @@ def _auto():
         nonlocal ok
         print('  %s %s' % ('✅' if cond else '❌', txt))
         ok = ok and bool(cond)
+    # ⏳ Discord pide esperar: se espera y se sigue; otro error, o el cuarto 429, se dice
+    import urllib.error
+    def _fallas(*cs):
+        L = list(cs)
+        def abre(q):
+            c = L.pop(0)
+            if c != 200:
+                raise urllib.error.HTTPError('u', c, 'x', {'Retry-After': '0.4'}, None)
+            return b'[]'
+        return abre
+    def _codigo(*cs):
+        esp = []
+        try:
+            return _abrir(None, _fallas(*cs), esp.append), esp
+        except urllib.error.HTTPError as e:
+            return e.code, esp
+    mira(_codigo(429, 429, 200) == (b'[]', [1.0, 1.0]), 'un 429 de Discord se espera y se vuelve a probar')
+    mira(_codigo(429, 429, 429, 429)[0] == 429 and _codigo(403, 200) == (403, []), 'cuatro 429, o cualquier otro error, no se esconden')
     # 🩺 las causas, con lo que de verdad dijeron corridas del 01 al 13/12 (sus registros públicos)
     C = {
         # 12/12 00:40 V.S, las dos vueltas: la batalla sin audio (clip: null) tumbaba el evento

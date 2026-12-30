@@ -5,11 +5,13 @@
     python bot/pruebas_privadas.py              qué guardaría hoy (no escribe)
     python bot/pruebas_privadas.py --aplicar    lo guarda (lo corre el ciclo, paso 2d)
     python bot/pruebas_privadas.py --cuanto     cuántos días hay y cuánto pesan
+    python bot/pruebas_privadas.py --horas      cuántas horas de llamada suma la temporada (cuántas, nunca de quién)
 
 🔑 Dlx, 19/12/2026 («sí»): para saber quién es un nombre hace falta lo que Discord no guarda. Hasta hoy se perdía:
     apodos   cuándo alguien cambió su apodo o su nombre, en qué servidor, y cuál tenía antes
     llaves   el texto de cada llave y cada edición (de 512 llaves de la T1, 36 ya no existen: la #599 no se puede volver a leer)
-    voz      quién estuvo en la llamada de un evento y a qué hora (vencía a los 14 días)
+    voz      quién estuvo en la llamada de un evento y a qué hora (vencía a los 14 días). De acá salen las horas de cada uno en la
+             temporada: `horas()` (Dlx, 30/12/2026, a si se guardan para la T2: «Sí»)
     mic      quién abrió el micrófono en qué batalla (también 14 días)
 
 LO MÍNIMO: sólo los servidores socios, sólo las cuentas de la Lista o que se anotaron alguna vez, sólo llaves. ⛔ Ni mensajes de
@@ -20,9 +22,10 @@ chat, ni audio, ni transcripciones.
 `datos/`, que es público, y el log dice cuántos, nunca quién. ⚠️ Si se cambia el token, cambia la clave: antes hay que mudarlo.
 
 HASTA CUÁNDO. Lo que dura la temporada (`comun/temporada.py`): al empezar otra, lo de la anterior se borra (`limpiar()`).
-Y `bot/olvidar.py` borra a quien pide salir de todos los días guardados (`borrar_persona()`).
+Y `bot/olvidar.py` y `bot/bajas.py` borran a quien pide salir de todos los días guardados (`borrar_persona()`).
 
-CUÁNTO CUESTA. Una lectura y, si algo cambió, una escritura por corrida, en un solo archivo por día: 0 escrituras de KV."""
+CUÁNTO CUESTA. Tres lecturas y, si algo cambió, una o dos escrituras por corrida, en un solo archivo por día: 0 escrituras de KV.
+Al empezar el día se repasan los de atrás (`dias_a_repasar()`)."""
 import datetime
 import gzip
 import hashlib
@@ -140,6 +143,33 @@ def voz_del_dia(guardado, desde, hasta):
     return out
 
 
+def dias_a_repasar(hoy, nuevo, desde='', atras=13):
+    """Los días anteriores a los que les puede faltar llamada, del más nuevo al más viejo: ayer siempre y, si el de hoy recién empieza
+    (`nuevo`), los `atras` que KV todavía guarda. Nunca uno de antes de la temporada (`desde`). Pura.
+
+    🔴 POR QUÉ (medido el 30/12/2026): cada corrida guardaba sólo HOY, así que lo que va de la última corrida a la medianoche no lo
+    guardaba nadie, y a esa hora es cuando más se compite: el 26/12 faltaban 901 minutos de 9.594."""
+    d = datetime.date.fromisoformat(hoy)
+    out = [(d - datetime.timedelta(days=i)).isoformat() for i in range(1, (atras if nuevo else 1) + 1)]
+    return [x for x in out if x >= desde]
+
+
+def sumar_minutos(dias, desde='', hasta=''):
+    """`{cuenta: minutos}` de `[(día, archivo)]`, entre esos dos días inclusive. Un minuto cuenta una vez, aunque dos servidores la
+    hayan visto. ⚠️ Es estar en la llamada de un evento: quien sólo escuchó también suma. Pura."""
+    out = {}
+    for n, d in dias:
+        if (desde and n < desde) or (hasta and n > hasta):
+            continue
+        hoy = {}
+        for g in ((d or {}).get('voz') or {}).values():
+            for c, ts in g.items():
+                hoy.setdefault(str(c), set()).update(ts)
+        for c, ts in hoy.items():
+            out[c] = out.get(c, 0) + len(ts)
+    return out
+
+
 def sin_persona(dia, did, nombres=()):
     """El archivo de un día sin esa cuenta: sus apodos, su voz, su micrófono, y su mención y sus nombres en las llaves. Pura."""
     did = str(did)
@@ -235,11 +265,18 @@ def correr(aplicar=False):
         hoy = None
     cambios = cambios_de_apodo(estado.get('apodos') or {}, hoy, t) if hoy is not None else []
     import en_llamada as EN
-    voz = {}
-    for sv in sorted(socios):
-        x = voz_del_dia(EN.leer(sv), desde, desde + 86400000)
-        if x:
-            voz[sv] = x
+    import olvidar as O
+    # 🚪 KV todavía tiene los minutos de quien pidió salir (vencen a los 14 días): sin esto volverían a entrar acá
+    fuera = {str(x) for x in O.olvidados()}
+
+    def voz_de(a, b):
+        out = {}
+        for sv in sorted(socios):
+            x = {d: ts for d, ts in voz_del_dia(EN.leer(sv), a, b).items() if d not in fuera}
+            if x:
+                out[sv] = x
+        return out
+    voz = voz_de(desde, int((ini + datetime.timedelta(days=1)).timestamp() * 1000))
     mic = []
     try:
         import decidir as D
@@ -259,6 +296,24 @@ def correr(aplicar=False):
             g.poner('estado.json.gz', est)
         if not dia:
             limpiar(g)
+    # 🕛 y lo que se compitió entre la última corrida de cada día y la medianoche
+    from comun import temporada as T
+    suma = 0
+    # sólo desde el primer día guardado: repasar completa un día, no trae los de antes de que existiera este archivo
+    hay = [k.rsplit('/', 1)[-1][:10] for k in g.dias() if not k.endswith('estado.json.gz')] or [n[:10]]
+    for d in dias_a_repasar(n[:10], not dia, max(min(hay), (T.FECHAS.get(T.ACTUAL) or ('',))[0])):
+        a = datetime.datetime.fromisoformat(d).replace(tzinfo=et)
+        v = voz_de(int(a.timestamp() * 1000), int((a + datetime.timedelta(days=1)).timestamp() * 1000))
+        if not v:
+            continue
+        viejo = g.leer(d + '.json.gz')
+        otro, _v, falta = sumar(viejo, t, voz=v)
+        if falta:
+            suma += sum(sumar_minutos([(d, otro)]).values()) - sum(sumar_minutos([(d, viejo)]).values())
+            if aplicar:
+                g.poner(d + '.json.gz', otro)
+    if suma:
+        print('   🗄️ y %d minuto(s) de llamada que faltaban de días anteriores' % suma)
     print('   🗄️ %d lectura(s) y %d escritura(s) de R2, %.0f KB' % (g.lee, g.escribe, g.pesa / 1024))
     return 0
 
@@ -274,8 +329,19 @@ def leer_todo():
         return []
 
 
+def horas():
+    """`{cuenta: minutos}` en la llamada de los eventos de esta temporada. ⚠️ Hay que leerlo ANTES de cambiar `ACTUAL`: al empezar
+    la que sigue, `limpiar()` borra los días de ésta. ⚠️ Si R2 falla, revienta: un total a medias parecería uno bueno."""
+    from comun import temporada as T
+    g = Guarda()
+    if not g.pre:
+        raise RuntimeError('sin el token del bot no se puede leer')
+    dias = [(k.rsplit('/', 1)[-1][:10], g.leer(k[len(g.pre):])) for k in g.dias() if not k.endswith('estado.json.gz')]
+    return sumar_minutos(dias, *(T.FECHAS.get(T.ACTUAL) or ('', '')))
+
+
 def borrar_persona(did, nombres=()):
-    """🚪 Lo llama `bot/olvidar.py`. Reescribe cada día sin esa persona. Devuelve cuántos archivos cambió."""
+    """🚪 Lo llaman `bot/olvidar.py` y `bot/bajas.py`. Reescribe cada día sin esa persona. Devuelve cuántos archivos cambió."""
     g = Guarda()
     if not g.pre:
         return 0
@@ -322,6 +388,17 @@ def _self_check():
        and '<@1>' not in json.dumps(s) and 'mito' in json.dumps(s), 'quien pide salir se va de todo: apodos, voz, micrófono y su nombre en las llaves')
     ok(voz_del_dia({'gente': {'1': {'t': [0, 60000, 61000, 10 ** 12]}, '2': {'t': [10 ** 12]}}}, 0, 86400000) == {'1': [0, 1]},
        'de la llamada, sólo a qué minuto se lo vio ese día')
+    ok(dias_a_repasar('2027-03-02', False) == ['2027-03-01'] and len(dias_a_repasar('2027-03-02', True)) == 13
+       and dias_a_repasar('2027-02-02', True, '2027-02-01') == ['2027-02-01'] and dias_a_repasar('2027-02-01', True, '2027-02-01') == [],
+       'se repasa ayer; al empezar el día, los 13 que KV guarda; nunca uno de antes de la temporada')
+    noche = {'gente': {'1': {'t': [(1438 + i) * 60000 for i in range(4)]}}}
+    a1, _v, c4 = sumar({'voz': {'FFA': {'1': [1437]}}}, 1, voz={'FFA': voz_del_dia(noche, 0, 86400000)})
+    ok(c4 and a1['voz']['FFA']['1'] == [1437, 1438, 1439] and not sumar(a1, 2, voz={'FFA': voz_del_dia(noche, 0, 86400000)})[2],
+       'lo de antes de la medianoche se suma al día que era, y repasarlo otra vez no cambia nada')
+    H = [('2027-02-01', {'voz': {'FFA': {'1': [1, 2], '2': [5]}, 'DRA': {'1': [2, 3]}}}), ('2027-02-02', {'voz': {'FFA': {'1': [1]}}}),
+         ('2027-01-31', {'voz': {'FFA': {'1': [9]}}}), ('2027-02-03', {})]
+    ok(sumar_minutos(H, '2027-02-01', '2027-02-02') == {'1': 4, '2': 1} and sumar_minutos([]) == {},
+       'las horas: un minuto visto en dos servidores cuenta una vez, y sólo los días de la temporada')
     print()
     return 1 if mal else 0
 
@@ -333,6 +410,10 @@ def main():
         g = Guarda()
         ks = g.dias()
         print('   🗄️ %d archivo(s) de la temporada' % len(ks))
+        return 0
+    if '--horas' in sys.argv:
+        h = horas()
+        print('   🎧 %d cuenta(s) · %.0f horas en total' % (len(h), sum(h.values()) / 60))
         return 0
     return correr(aplicar='--aplicar' in sys.argv)
 

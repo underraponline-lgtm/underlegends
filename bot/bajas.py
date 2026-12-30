@@ -18,6 +18,7 @@ QUÉ SE VA (`limpiar_datos()` y `limpiar_kv()`):
   · servidores_de, verificados y verificados_desde: si NO está en la Lista de raperos. De alguien de la Lista se quedan el
     nombre y la cuenta, porque sus resultados están a su nombre (y sin la cuenta el ciclo lo volvería a buscar)
   · KV: sus frases de las historias y del archivo de la temporada, y lo suyo de «lo importante»
+  · las pruebas guardadas en privado (`pruebas_privadas.py`): sus apodos, sus minutos en la llamada y su nombre en las llaves
 
 QUÉ NO: sus resultados (la privacidad lo dice) y lo que no se puede deshacer solo: el historial de git, los videos, las
 grabaciones de Logs y las hojas del Sheet. Eso se hace a mano cuando alguien lo pide.
@@ -247,6 +248,21 @@ def limpiar_kv(fuera, kv=None):
     return n1 + n2
 
 
+def limpiar_pruebas(fuera, borrar=None):
+    """🗄️ Los saca de las pruebas guardadas en privado: sus apodos, sus minutos en la llamada y su nombre en las llaves. `False` si no
+    se pudo, y se vuelve a intentar. Hasta el 30/12/2026 sólo lo hacía `olvidar.py`, a mano: con `/borrar-mis-datos` seguían ahí."""
+    try:
+        if borrar is None:
+            import pruebas_privadas as PP
+            borrar = PP.borrar_persona
+        lista = de_la_lista(os.path.join(BASE, 'datos'))
+        for did in sorted(fuera):
+            borrar(did, [lista[did]] if did in lista else [])
+        return True
+    except Exception:                                    # noqa: BLE001 — sin decir de quién: el log es público
+        return False
+
+
 def correr():
     """Al principio del ciclo, con las bajas ya traídas (`olvidar.traer()`): los archivos, y KV una sola vez por baja."""
     import olvidar
@@ -257,8 +273,8 @@ def correr():
     faltan = set(olvidar.PENDIENTES) & fuera
     if faltan:
         n = limpiar_kv(faltan)
-        if n is None:
-            print('      ⚠️ no pude sacar sus frases de KV: se intenta en la próxima corrida')
+        if n is None or not limpiar_pruebas(faltan):
+            print('      ⚠️ no pude sacar sus frases de KV o sus pruebas guardadas: se intenta en la próxima corrida')
         else:
             olvidar.marcar_kv(faltan)
             print('      🗑️ %d frase(s) de KV de %d baja(s)' % (n, len(faltan)))
@@ -334,6 +350,12 @@ def _self_check():
         ok(limpiar_kv({YO}, kv) == 3 and YO not in json.dumps(K) and K[CH.CITAS_KV]['2026-12-01']['FFA'] == [f(OTRA)]
            and K[CH.ARCHIVO_KV % ACTUAL]['imp'] == [{'id': '2', 'autor': OTRA}], 'sus frases y sus mensajes marcados se van de KV')
         ok(limpiar_kv({YO}, (lambda c: None, lambda c, x: True)) is None, 'si KV no contesta, queda pendiente y no pisa nada')
+        vistos = []
+        ok(limpiar_pruebas({NADIE, YO}, lambda d, n: vistos.append(d)) and vistos == [YO, NADIE], 'y de las pruebas guardadas en privado')
+
+        def falla(_d, _n):
+            raise RuntimeError('R2 contestó 500')
+        ok(limpiar_pruebas({YO}, falla) is False, 'si R2 no contesta, queda pendiente')
         with io.open(os.path.join(BASE, 'bot', 'ci', 'guardar.sh'), encoding='utf-8') as g:
             ok('bot/bajas.py --datos' in g.read(), 'se limpia antes de commitear (guardar.sh)')
     finally:
