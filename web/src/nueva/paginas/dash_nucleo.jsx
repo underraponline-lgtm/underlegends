@@ -110,7 +110,7 @@ export const Sel = ({ v, op, t, pon, ocup }) => <select aria-label={t} value={v}
 /** Una fila de ajuste (`fila()`): qué es, qué hace y su control. `est`: 'ok' «Guardado», 'pen' «Sin guardar» */
 export const Fila = ({ t, d, est, children }) => <li><div><b>{t}</b><span>{est === 'pen' ? <em className="no">Sin guardar</em> : est === 'ok' ? <em>Guardado</em> : d}</span></div>{children}</li>;
 /** El logo de un servidor en círculo (`lo()`); sin servidor, el de Under Legends */
-export const Lo = ({ sv, z = 44 }) => (sv ? <span className="sf-lo" style={{ '--z': z + 'px' }}><Escudo sv={sv} t={z} alt={siglaDe(sv)} /></span> : <img className="sf-lo" style={{ '--z': z + 'px' }} src="/ul.png" alt="Under Legends" width={z} height={z} />);
+export const Lo = ({ sv, z = 44 }) => (sv ? <span className="sf-lo" style={{ '--z': z + 'px' }}><Escudo sv={sv} t={z} alt={siglaDe(sv)} /></span> : <img className="sf-lo" style={{ '--z': z + 'px' }} src="/ul-192.webp" alt="Under Legends" width={z} height={z} />);
 /** La cara de alguien en círculo (en el artifact es una inicial de color: aquí va su foto) */
 export const Ini = ({ k, n, z = 44 }) => <span className="sf-in" style={{ '--z': z + 'px' }} aria-hidden="true"><Cara k={k} n={n} t={z} /></span>;
 /** Las columnas (`colum()`): `L` = `[[etiqueta, número]]`; con `ul`, la resaltada es la última */

@@ -86,7 +86,7 @@ export default function Historias({ liga, ir }) {
   const x = (sv) => { const m = liga.pre ? null : liga.multEn(sv, liga.ahora); return m && m.esta ? Number(m.x) || 1 : 1; };
   const cara = (g) => {
     if (g.tipo === 'sv' || g.tipo === 'vivo') return <Escudo sv={g.sv} t={46} className="lb-aro" />;
-    if (g.tipo === 'liga') return <img src="/ul.png" alt="" className="ent" />;
+    if (g.tipo === 'liga') return <img src="/ul-192.webp" alt="" className="ent" />;
     if (g.tipo === 'pais') return <img src={'/banderas/g/' + g.cc + '.webp'} alt="" />;
     if (g.tipo === 'crew') return <CrewCirculo c={g.crew} />;
     if (g.tipo === 'promos') return <img src={liga.d.r2 + '/web/ia-dragon-rosa.webp'} alt="" />;

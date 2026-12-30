@@ -98,7 +98,7 @@ export function UltimaHora({ liga, ir }) {
     <section className="uh" aria-label="Última hora" ref={tira} onPointerEnter={(e) => { if (e.pointerType === 'mouse') frena(); }} onPointerLeave={sigue} onFocus={frena} onBlur={sigue}><div className="an">
       <div className="uh-l co" id="uhl" key={o.k}><b id="uhb">Última hora</b>
         <button type="button" className="uh-t" id="uht" onClick={abrir}>
-          {o.sv ? <Escudo sv={o.sv} t={36} /> : <img src="/ul.png" alt="" />}
+          {o.sv ? <Escudo sv={o.sv} t={36} /> : <img src="/ul-192.webp" alt="" />}
           <span><b>{o.a}</b>{o.b ? ' ' + o.b : ''}</span>
         </button>
         <button type="button" className="uh-c" id="uhc" aria-label="Ver la siguiente noticia" disabled={ult} onClick={() => { verUH(o.k); setI(j + 1); }}>{ult ? (n > 1 ? 'Última' : '') : (j + 1) + ' de ' + n}</button>

@@ -128,7 +128,7 @@ export default function Buscar({ liga, ir, cerrar, menu }) {
     return G.concat(L.filter(m).slice(0, Math.max(4, 12 - G.length))).map((y) => y.x);
   }, [q, ch, todo, tuyo]);
   const va = (r) => { cerrar(); ir(r); };
-  const ico = ([t, n, , , e]) => (t === 'r' ? <Cara k={e.k} n={n} t={54} /> : t === 'g' ? (e.ft ? <img className="nv-cara" src={e.ft} alt="" loading="lazy" onError={(z) => { z.currentTarget.src = '/ul.png'; }} /> : <Cara k={e.k} n={n} t={54} />)
+  const ico = ([t, n, , , e]) => (t === 'r' ? <Cara k={e.k} n={n} t={54} /> : t === 'g' ? (e.ft ? <img className="nv-cara" src={e.ft} alt="" loading="lazy" onError={(z) => { z.currentTarget.src = '/ul-192.webp'; }} /> : <Cara k={e.k} n={n} t={54} />)
     : e.sv ? <Escudo sv={e.sv} t={54} /> : e.crew ? <EscudoCrew logo={e.crew.logo} nombre={n} sigla={e.crew.sigla} className="bu-cr" />
       : t === 'pz' && e.lo && liga.d.r2 ? <img className="nv-cara" src={liga.d.r2 + '/' + e.lo} alt="" loading="lazy" onError={(z) => { z.currentTarget.src = '/ul-blanco.png'; }} /> : t === 'pais' && e.cc ? <Bandera cc={e.cc} className="bu-pa" /> : t === 'vid' ? <img src={'https://i.ytimg.com/vi/' + e.vid + '/default.jpg'} alt="" className="cua2" loading="lazy" /> : <img src="/ul-blanco.png" alt="" className="cua2" loading="lazy" />);
   return (

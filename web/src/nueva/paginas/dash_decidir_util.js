@@ -9,7 +9,7 @@ import { elOtro, nombrePais, personaDe } from './dash_decidir_gente.js';
 export const TP = { quien: '¿Quién ganó?', persona: 'Nombres', reporte: 'Reportes', evento: 'Eventos', imagen: 'Imágenes', video: 'Videos', pedido: 'Pedidos', freno: 'Se frenaron', grab: 'Sin grabar', lote: 'Todas juntas' };
 export const ORDEN = Object.keys(TP);
 /** Los enlaces de la dirección de antes (`#/dashboard/pendientes/<sub>`) y los nombres de cada grupo */
-export const SUB = { quien: 'quien', persona: 'persona', nombres: 'persona', eventos: 'evento', evento: 'evento', llaves: 'reporte', reportes: 'reporte', imagenes: 'imagen', videos: 'video', pedidos: 'pedido', frenados: 'freno', singrabar: 'grab', hecho: 'hecho', contestadas: 'hecho', viejos: 'viejo', mias: 'mio' };
+export const SUB = { quien: 'quien', persona: 'persona', nombres: 'persona', eventos: 'evento', evento: 'evento', llaves: 'reporte', reportes: 'reporte', imagenes: 'imagen', videos: 'video', pedidos: 'pedido', frenados: 'freno', singrabar: 'grab', hecho: 'hecho', contestadas: 'hecho', viejos: 'viejo', mias: 'mio', despues: 'luego', ulaya: 'solas', vigila: 'vigila', vistas: 'yase' };
 
 const TZ = 'America/New_York', DIA = 864e5;
 const F = (o) => new Intl.DateTimeFormat('es', Object.assign({ timeZone: TZ }, o));

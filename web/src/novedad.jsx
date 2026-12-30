@@ -5,7 +5,7 @@
 // La versión vista es la del changelog (`lg:cambios`, la misma que marca «Nuevo» en Mi cuenta y que guarda abrir
 // `#/cambios`): cerrar el cuadro es haberla visto. ⚠️ A quien entra por primera vez no le sale —para él no hay nada
 // «nuevo»—: se le anota la de hoy en silencio. Y no sale con el tutorial abierto ni estando en Novedades.
-// `cambios.json` es un archivo estático de Pages: pedirlo no toca el Worker. Con la página a la vista, cada 10 minutos
+// `version.json` es un archivo estático de Pages (las dos versiones más nuevas): pedirlo no toca el Worker. Con la página a la vista, cada 10 minutos
 //
 // 🎬 EL TRÁILER (20/11/2026, Dlx eligió la B de la maqueta privada del aviso: «el B pero que sea directo en lo que es
 // también», y «que recargue bien la página»). En la compu, un fotograma en formato cine —el mismo fondo de la pantalla
@@ -29,10 +29,7 @@ export const guardarVista = (v) => {
 };
 // la última versión y la de antes (la de antes, para que el código de tiempo gire de una a otra)
 async function ultima() {
-  const r = await fetch('/cambios.json', { cache: 'no-cache' });
-  if (!r.ok) throw new Error(String(r.status));
-  const d = await r.json();
-  const cs = (d && d.cambios) || [];
+  const cs = await window.pedirVersion();   // `/version.json`, y si no está, el historial (bot/paginas/datos.js)
   return cs[0] ? { ...cs[0], antes: (cs[1] && cs[1].version) || '' } : null;
 }
 //: la versión con la que se abrió la página: si después aparece otra, hay que recargar para verla
@@ -65,7 +62,7 @@ export function recargarVersion(u) {
   } catch (e) { /* igual recarga */ }
   // la nueva tiene su propio código (`__lgCual`, web/montar.py)
   const suyo = window.__lgCual === 'nueva' ? ['/nueva/nueva.js', '/nueva/carga.js', '/nueva/carga.css'] : ['/inicio/inicio.js', '/inicio/inicio.css'];
-  const pide = suyo.concat('/cambios.json', location.pathname)
+  const pide = suyo.concat('/version.json', location.pathname)
     .map((x) => fetch(x, { cache: 'reload', credentials: 'same-origin' }).catch(() => null));
   const ir = () => {
     try {

@@ -88,6 +88,18 @@ def archivos():
     return sorted(out)
 
 
+def version_corta(fs):
+    """🪶 Las dos versiones más nuevas de `cambios.json`, solas, en `/version.json` (29/12/2026). Cada visita bajaba el historial
+    entero —859 versiones, 291 KB comprimidos, el archivo más pesado de la página— sólo para saber cuál es la última. Se arma al
+    subir, así nunca queda viejo: no hay un archivo que alguien tenga que acordarse de rehacer. `None` si no hay de dónde"""
+    d = dict(fs).get('cambios.json')
+    try:
+        cs = json.loads(d.decode('utf-8'))['cambios'][:2]
+    except (AttributeError, ValueError, KeyError, TypeError):
+        return None
+    return json.dumps({'cambios': cs}, ensure_ascii=False, separators=(',', ':')).encode('utf-8') if cs else None
+
+
 #: 🔎 la dirección pública del sitio (la del mapa, la de los datos que lo arman)
 WEB = 'https://underlegends.pages.dev'
 #: las páginas fijas del mapa del sitio. Sin las de cada cuenta o del dueño (Mi cuenta, el Dashboard, el panel del socio,
@@ -310,6 +322,9 @@ def main():
                        timeout=30).json()['result'][0]['id']
 
     fs = archivos()
+    corta = version_corta(fs)
+    if corta:
+        fs = sorted([x for x in fs if x[0] != 'version.json'] + [('version.json', corta)])
     # 🔎 el mapa del sitio, armado con lo publicado (ver `sitemap()`); uno escrito a mano en paginas/ manda sobre éste
     if not any(r == 'sitemap.xml' for r, _d in fs):
         mapa, n, de = sitemap(requests)

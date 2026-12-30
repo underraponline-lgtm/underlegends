@@ -421,8 +421,18 @@ function pedirMuro() {
    visto, y lo que es de después se marca. */
 var CAMBIOS = null;
 var CAMBIOS_VISTO = leerLS('lg:cambios', '');
+// 🪶 las dos versiones más nuevas, solas (`/version.json`, lo arma `bot/paginas_subir.py` al subir): para saber cuál es la última
+// no hace falta bajar el historial entero (291 KB). Si todavía no está publicado, Pages contesta el HTML: se usa el historial
+var CAMBIOS_ULT = null;
+function pedirVersion() {
+  var lista = function (d) { var c = (d && d.cambios) || []; if (!c.length) throw new Error('sin versiones'); return c; };
+  return fetch('/version.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(lista)
+    .catch(function () { return fetch('/cambios.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(lista); });
+}
 function cargarCambios(listo) {
   if (CAMBIOS) { if (listo) listo(); return; }
+  // al abrir la página nadie está mirando el changelog: alcanza con la última
+  if (!listo) { pedirVersion().then(function (c) { CAMBIOS_ULT = c; puntoCambios(); }).catch(function () { /* sin el punto de «nuevo» */ }); return; }
   fetch('cambios.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { CAMBIOS = (d && d.cambios) || []; puntoCambios(); if (listo) listo(); })

@@ -178,7 +178,7 @@ function resumenAx(aj) {
 function grupos(liga, dc, tema, temaSv, camp) {
   const yo = liga.yo;
   const { z, f, aj } = horaYZona();
-  const C = W.CAMBIOS;
+  const C = W.CAMBIOS || W.CAMBIOS_ULT;
   const ult = Array.isArray(C) && C[0] ? C[0].version : '';
   const nuevo = !!ult && nuevaQue(ult, W.CAMBIOS_VISTO);
   // 🔔 el estado de verdad de la campana (18/11/2026): `campana:activada` es una marca —esconde la invitación del

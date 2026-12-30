@@ -391,12 +391,12 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
             <Nota liga={liga} ir={ir} hayAhora={hayAhora} ev={ev} estado={estado} abrirAnotar={abrirAnotar} cruce={cruce} rapear={rapear} />
             {!dc ? (
               <button type="button" className="vs tr" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }}>
-                <div><img src="/ul.png" alt="" className="lb-ul" /></div>
+                <div><img src="/ul-192.webp" alt="" className="lb-ul" /></div>
                 <span><b>Entra con tu cuenta</b><small>Para anotarte, votar y tener tu tarjeta</small></span>
               </button>
             ) : !verificado ? (
               <button type="button" className="vs tr" onClick={() => ir('cuenta/verificar')}>
-                <div><img src="/ul.png" alt="" className="lb-ul" /></div>
+                <div><img src="/ul-192.webp" alt="" className="lb-ul" /></div>
                 <span><b>Verifica tu cuenta</b><small>Con eso guardamos tu nombre y tu tarjeta es sólo tuya</small></span>
               </button>
             ) : <Debajo liga={liga} ir={ir} dc={dc} C={C} hayEvento={!!ev.c} />}
@@ -414,7 +414,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
               <MiCrew liga={liga} crew={crew} k={dc && dc.clave} ir={ir} />
             ) : nCrews ? (
               <button type="button" className="vs crw" onClick={() => ir('crews')}>
-                <img src="/ul.png" alt="" className="lb-ul" />
+                <img src="/ul-192.webp" alt="" className="lb-ul" />
                 <span><b>Únete a una crew</b><small>Ya hay {nCrews}. O arma la tuya con tus amigos</small></span>
               </button>
             ) : null}

@@ -169,7 +169,7 @@ export function SalHistorias({ T, dc, vhi, ini }) {
     <section className="td-hi" aria-labelledby="tdt0"><div className="an td-hh" id="tdhi">
       <div className="hv"><img className="hvf" src={w + 'h-' + q + '.webp'} alt="" loading="lazy" /><span className="hvb" aria-hidden="true"><i /></span><p className="hvn"><Cara k={k} n={n} t={38} /><b>{n}</b></p><p className="gr hvt">{HS[q][1]}</p>{q === 'carta' && carta ? <Tarjeta k={k} carta={carta} chica /> : null}</div>
       <div className="hd"><ul className="hc" aria-hidden="true"><li className="hyo"><span><Cara k={k} n={n} t={64} /></span><b>{n}</b></li>
-        {otros.map((x) => <li key={x.k}><span><Cara k={x.k} n={x.n} t={64} /></span><b>{limpio(x.n)}</b></li>)}<li><span><img src="/ul.png" alt="" /></span><b>La Liga</b></li>
+        {otros.map((x) => <li key={x.k}><span><Cara k={x.k} n={x.n} t={64} /></span><b>{limpio(x.n)}</b></li>)}<li><span><img src="/ul-192.webp" alt="" /></span><b>La Liga</b></li>
         {svs.filter((s) => (liga.svs || {})[s]).map((s) => <li key={s}><span><img src={liga.logo(s)} alt="" /></span><b>{siglaDe(s)}</b></li>)}</ul>
         <h2 className="gr" id="tdt0">Sal en las historias</h2><p>Un círculo con tu cara, de primero en el lobby de todos, durante 24 horas. {q === 'tema' ? 'Y tu tema sale en la ventana del inicio.' : 'Tú eliges qué muestra.'}</p>
         <div className="hq" role="group" aria-label="Qué muestra tu historia">{Object.keys(HS).map((x) => <button type="button" key={x} aria-pressed={x === q} onClick={() => { setQ(x); setSeguro(false); }}>{HS[x][0]}</button>)}</div>

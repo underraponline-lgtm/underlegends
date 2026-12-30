@@ -256,7 +256,7 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
         {/* sin cuenta, «Entrar» ya está arriba: abajo va la Guía (une.js del dibujo) */}
         {dc ? (
           <button type="button" className={tu ? 'on' : undefined} aria-current={tu ? 'page' : undefined} onClick={() => { setSub(''); onYo(); }}>
-            {dc.clave ? <Cara k={dc.clave} n={dc.n} t={29} lazy={false} /> : <img src="/ul.png" alt="" className="nv-yo-ul" />}Tú
+            {dc.clave ? <Cara k={dc.clave} n={dc.n} t={29} lazy={false} /> : <img src="/ul-192.webp" alt="" className="nv-yo-ul" />}Tú
           </button>
         ) : (
           <button type="button" className={guia ? 'on' : undefined} aria-current={guia ? 'page' : undefined} onClick={() => { setSub(''); ir('guia'); }}>

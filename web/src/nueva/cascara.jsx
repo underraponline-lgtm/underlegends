@@ -163,7 +163,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
         ) : null}
         {dc ? (
           <button type="button" className="yo" aria-label="Tu cuenta" onClick={() => onAbrir('yo')}>
-            {dc.clave ? <Cara k={dc.clave} n={dc.n} t={42} lazy={false} /> : <img src="/ul.png" alt="" className="nv-yo-ul" />}
+            {dc.clave ? <Cara k={dc.clave} n={dc.n} t={42} lazy={false} /> : <img src="/ul-192.webp" alt="" className="nv-yo-ul" />}
           </button>
         ) : <button type="button" className="yo ulen" aria-current={ruta.pagina === 'verificar' ? 'page' : undefined} onClick={() => va('verificar')}>Entrar</button>}
       </div>

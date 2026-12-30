@@ -1062,7 +1062,7 @@ export function Menu({ liga, abierto, onCerrar, tema, onTema, temaSv, pagina = '
   if (!ver) return null;
   // el changelog, con su «NUEVO» si hay una versión que no viste (lo que app.js ya cargó para el punto del menú). Cada
   // línea, una frase entera en un solo texto: `/en` traduce por texto, y partida en tres no la encontraba
-  const C = window.CAMBIOS;
+  const C = window.CAMBIOS || window.CAMBIOS_ULT;
   const ult = Array.isArray(C) && C[0] ? C[0].version : '';
   const nuevo = !!ult && nuevaQue(ult, window.CAMBIOS_VISTO);
   const cambios = (
