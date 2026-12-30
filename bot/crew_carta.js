@@ -350,24 +350,56 @@ export function cajaTag(carta, aire = aireDe(carta)) {
   }
   const corte = corteTag(carta, lugar), cols = corte < 0 ? null : columnasTag(carta, corte);
   if (!cols) return null;
+  // debajo o encima de su nombre, arranca donde arranca el nombre: si no, los dos quedan corridos
+  const nom = lugar === 'sobre' || lugar === 'bajo' ? caja(carta, 'rapero') : null;
+  if (nom && carta.piezas.rapero.lado === 'izq') cols[0] = Math.max(cols[0], Math.min(nom.x, cols[1] - 7));
+  if (nom && carta.piezas.rapero.lado === 'der') cols[1] = Math.min(cols[1], Math.max(nom.x + nom.w, cols[0] + 7));
   const cw = (ANCHO - aire[0] - aire[2]) / COLS, x = aire[0] + cols[0] * cw, todo = (cols[1] - cols[0]) * cw, w = Math.min(TAG_ANCHO, todo);
   const lado = lugar === 'sobre' || lugar === 'bajo' ? carta.piezas.rapero.lado : 'centro';
   return { x: lado === 'izq' ? x : lado === 'der' ? x + todo - w : x + (todo - w) / 2, y: alturaDe(corte, aire, false), w, h: TAG_ALTO, lado };
 }
 function tagCortado(carta, aire) { const r = carta.tag ? cajaTag(carta, aire) : null; return !!r && !(carta.tag.lugar === 'foto' && alBorde(carta, 'foto')) && seCortaPx(carta.silueta, r); }
+/** Los estilos se salen de la tarjeta: hasta dónde llegan hacia adentro. */
+const ESTILOS_ENTRAN = 25;
+/** Achicado más que esto, el logo deja de leerse. */
+const LOGO_MIN = 42;
+/**
+ * 🎯 DÓNDE SE DIBUJA EL LOGO: `{x, y, lado}` en píxeles. `hasta`: hasta qué altura bajan sus estilos (0: no tiene). Un logo centrado
+ * se queda en el centro de su columna, debajo del OVR: si los estilos lo pisan, se achica o sube, y no se corre a un costado
+ * (30/12/2026, Dlx: «centrar ahí el círculo»).
+ */
+export function cajaLogo(carta, aire = aireDe(carta), hasta = 0) {
+  const p = carta.piezas.logo, r = enPixeles(caja(carta, 'logo'), aire), todo = Math.min(r.w, r.h) - 10, izq = carta.estilos === 'izq', dentro = izq ? ESTILOS_ENTRAN : ANCHO - ESTILOS_ENTRAN;
+  const pisa = hasta && r.y < hasta && r.y + r.h > ESTILOS_ZONA[0] && (izq ? r.x < dentro : r.x + r.w > dentro);
+  const eje = p.lado === 'izq' ? r.x + 5 + todo / 2 : p.lado === 'der' ? r.x + r.w - 5 - todo / 2 : r.x + r.w / 2;
+  const alLado = pisa ? 2 * (Math.abs(dentro - eje) - 4) : todo, arriba = pisa ? ESTILOS_ZONA[0] - 6 - r.y : todo, cabe = Math.min(todo, Math.max(alLado, arriba));
+  if (!pisa || cabe >= LOGO_MIN) return { x: eje - cabe / 2, y: cabe > alLado ? r.y + Math.max(0, (arriba - cabe) / 2) : r.y + (r.h - cabe) / 2, lado: cabe };
+  // no hay lugar ni achicándolo: ahí sí se corre hacia adentro
+  const w = r.w - 16, x = izq ? r.x + 16 : r.x, lado = Math.min(w, r.h) - 10;
+  return { x: p.lado === 'izq' ? x + 5 : p.lado === 'der' ? x + w - lado - 5 : x + (w - lado) / 2, y: r.y + (r.h - lado) / 2, lado };
+}
+/** Cuánto se corre el OVR con su logo, en píxeles, cuando van uno debajo del otro y los estilos empujan al logo: la columna se mueve entera. */
+export function correOVR(carta, aire = aireDe(carta), hasta = 0) {
+  const o = caja(carta, 'ovr'), b = esFondo(carta, 'logo') ? null : caja(carta, 'logo');
+  if (!b || !hasta || o.w > 4 || Math.abs(o.x + o.w / 2 - b.x - b.w / 2) > 0.6) return 0;
+  const l = cajaLogo(carta, aire, hasta), l0 = cajaLogo(carta, aire);
+  return l.x + l.lado / 2 - l0.x - l0.lado / 2;
+}
+/** La línea de corte de la Entrada, en píxeles: baja y sube con sus piezas. Fija, con otra forma tachaba el rol. */
+export const lineaCorte = (carta) => (carta.molde === 'entrada' ? alturaDe(11, aireDe(carta), true) : ALTO * 0.68);
 /**
  * 🐉 EL DRAGÓN DE UNDER LEGENDS VA EN TODAS (30/12/2026, Dlx: «poner el dragón… blanco en alguna parte de la tarjeta y que sea
  * obligatorio»). No es una pieza: no se elige, no se mueve, no se guarda y no se puede sacar. El lugar sale solo, el primero que esté
- * libre: al final del renglón del TAG, como en la Temporada; una esquina de arriba de su foto; o cualquier hueco de la tarjeta.
+ * libre: con la foto que llena la tarjeta, debajo del logo de la crew; al final del renglón del TAG, como en la Temporada; una esquina
+ * de arriba de su foto; o cualquier hueco de la tarjeta. Si queda en la columna del logo o del OVR, va en su mismo centro (Dlx:
+ * «debajo del icono de crew el logo de UL centrado, no así chueco»).
  * Nunca tapa otra pieza, el TAG, los estilos ni la cara, y ninguna forma lo corta (la prueba arma todas).
  */
 /** Lo que mide en la Temporada (`.c-ul` de 01_Temporada/normal_v3.css): 25 de alto, que es también el renglón del TAG. */
 export const UL_ANCHO = 31, UL_ALTO = 25;
 /** Lo que queda libre entre el dragón y el borde de la tarjeta: por ahí pasan los marcos. */
 const UL_BORDE = 13;
-/** Los estilos se salen de la tarjeta: hasta dónde llegan hacia adentro. */
-const ESTILOS_ENTRAN = 25;
-/** Dónde va: `{x, y, w, h, en}` en píxeles. `en`: 'tag', 'foto' o 'libre'. */
+/** Dónde va: `{x, y, w, h, en}` en píxeles. `en`: 'logo', 'tag', 'foto' o 'libre'. */
 export function cajaUL(carta, aire = aireDe(carta)) {
   const w = UL_ANCHO, h = UL_ALTO, fondo = esFondo(carta, 'foto'), rf = enPixeles(fondo ? CARA : caja(carta, 'foto'), aire), t = carta.tag ? cajaTag(carta, aire) : null;
   // la cara: el centro de su foto, sin las esquinas
@@ -377,10 +409,15 @@ export function cajaUL(carta, aire = aireDe(carta)) {
   const va = (x, y) => { const r = { x, y, w, h }; return x >= UL_BORDE && y >= UL_BORDE && x + w <= ANCHO - UL_BORDE && y + h <= ALTO - UL_BORDE && !otras.some((o) => encima(r, o)) && !seCortaPx(carta.silueta, r); };
   const primero = (xs, en) => { const p = xs.find(([x, y]) => va(x, y)); return p ? { x: p[0], y: p[1], w, h, en } : null; };
   const der = ANCHO - UL_BORDE - w, pasos = [0, 4, 8, 12, 16, 20, 26, 32], lados = rf.x + rf.w / 2 > ANCHO / 2 ? [1, 0] : [0, 1]; // primero la esquina de afuera
+  // el centro de la columna del logo y el de la del OVR
+  const lg = esFondo(carta, 'logo') ? null : cajaLogo(carta, aire), po = carta.piezas.ovr, ro = enPixeles(caja(carta, 'ovr'), aire);
+  const ejes = [lg && lg.x + lg.lado / 2, po.lado === 'centro' ? ro.x + ro.w / 2 : null].filter((x) => x !== null).map((x) => x - w / 2);
   let r = null;
-  if (t && carta.tag.lugar !== 'foto') {
+  if (fondo) r = primero([lg && [ejes[0], Math.max(lg.y + lg.lado + 6, enPixeles(caja(carta, 'logo'), aire).y + enPixeles(caja(carta, 'logo'), aire).h)], po.lado === 'centro' && [ejes[ejes.length - 1], ro.y + ro.h + 4]].filter((p) => p && p[1] + h + 6 <= ESTILOS_ZONA[0]), 'logo');
+  if (!r && t && carta.tag.lugar !== 'foto') {
     const y = t.y + (t.h - h) / 2;
-    r = primero(pasos.flatMap((d) => (t.lado === 'der' ? [[UL_BORDE + d, y], [der - d, y]] : [[der - d, y], [UL_BORDE + d, y]])), 'tag');
+    const cerca = ejes.filter((x) => (t.lado === 'der' ? x < UL_BORDE + 24 : x > der - 24)).map((x) => [x, y]);
+    r = primero(cerca.concat(pasos.flatMap((d) => (t.lado === 'der' ? [[UL_BORDE + d, y], [der - d, y]] : [[der - d, y], [UL_BORDE + d, y]]))), 'tag');
   }
   // adentro de la foto y no sobre su borde de papel
   const b = { papel: 13, parche: 13, rasgada: 10 }[(carta.piezas.foto || {}).piel] || 6;
@@ -579,7 +616,7 @@ export const PLANTILLAS = {
     piezas: { foto: P(4, 1, 'g', 'der', { piel: 'fundida' }), ovr: P(0, 1, 'm', 'izq'), logo: P(0, 6, 'c', 'izq', { piel: 'pegatina' }), rapero: P(0, 9, 'g', 'izq'), nombre: P(0, 11, 'm', 'izq', { piel: 'papel' }), suyas: P(0, 13) },
     huecos: [H(0, 4, 3, 2, 'izq', 'rango'), H(8, 11, 4, 2, 'der', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['rapero'], ['nombre', 'h1'], ['suyas']], bandas: [['foto', 'ovr', 'h0', 'logo']] },
   pared: { nombre: 'Pared pintada', tag: ['foto', 'cinta'], silueta: 'recta', fondo: 'rasgado', textura: 'ladrillo', marco: 'fino', letra: 'sombra',
-    piezas: { nombre: P(0, 0, 'x', 'centro', { tinta: 'acento', giro: -2 }), foto: P(0, 3, 'g', 'izq', { piel: 'papel', giro: -2 }), ovr: P(8, 3, 'g', 'centro'), logo: P(8, 7, 'c', 'der', { piel: 'pegatina' }), rapero: P(0, 11, 'x', 'izq'), suyas: P(0, 14) },
+    piezas: { nombre: P(0, 0, 'x', 'centro', { tinta: 'acento', giro: -2 }), foto: P(0, 3, 'g', 'izq', { piel: 'papel', giro: -2 }), ovr: P(8, 3, 'g', 'centro'), logo: P(8.5, 7, 'c', 'centro', { piel: 'pegatina' }), rapero: P(0, 11, 'x', 'izq'), suyas: P(0, 14) },
     turnos: [['nombre', 'rapero'], ['ovr', 'logo']], pila: [['rapero'], ['suyas']], bandas: [['foto', 'ovr', 'logo']] },
   clasica: { nombre: 'Clásica', silueta: 'recta', letra: 'gruesa',
     piezas: { ovr: P(0, 0, 'm', 'izq'), logo: P(0, 3, 'c', 'izq'), foto: P(3, 0, 'q', 'der'), rapero: P(0, 9, 'g'), suyas: P(0, 11), nombre: P(0, 14, 'g', 'centro', { piel: 'pleno' }) },
@@ -588,7 +625,7 @@ export const PLANTILLAS = {
     piezas: { suyas: P(0, 2, '', 'centro', { piel: 'pleno' }), foto: P(3, 0, 'q', 'der', { piel: 'borde' }), ovr: P(3, 9, 'g', 'izq'), logo: P(8, 9, 'c', 'der'), rapero: P(3, 12, 'm', 'izq'), nombre: P(3, 14, 'm', 'izq', { tinta: 'acento' }) },
     turnos: [['ovr', 'logo'], ['rapero', 'nombre']], pila: [['ovr', 'logo'], ['rapero'], ['nombre']], bandas: [['suyas', 'foto', 'ovr', 'logo', 'rapero', 'nombre']] },
   numero: { nombre: 'El número manda', tag: ['bajo', 'bloque'], silueta: 'pico', fondo: 'liso', suyas: 'tres',
-    piezas: { ovr: P(0, 0, 'x', 'centro'), nombre: P(0, 5, 'b', 'centro', { tinta: 'acento' }), foto: P(6, 0, 'a', 'der', { piel: 'borde' }), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), logo: P(1, 11, 'c', 'centro'), suyas: P(5, 11) },
+    piezas: { ovr: P(0, 0, 'x', 'centro'), nombre: P(0, 5, 'b', 'centro', { tinta: 'acento' }), foto: P(6, 0, 'a', 'der', { piel: 'borde' }), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), logo: P(1.5, 11, 'c', 'centro'), suyas: P(5, 11) },
     huecos: [H(0, 7, 6, 1, 'centro', 'rol')], pila: [['ovr'], ['nombre'], ['h0']], bandas: [['ovr', 'nombre', 'h0', 'foto'], ['logo', 'suyas']] },
   mural: { nombre: 'Mural', silueta: 'recta', fondo: 'disco',
     piezas: { logo: P(0, 0, 'fondo'), ovr: P(0, 0, 'm', 'izq'), foto: P(3, 0, 'q', 'der', { piel: 'escudo' }), nombre: P(0, 9, 'g', 'centro', { tinta: 'acento' }), rapero: P(0, 11, 'x'), suyas: P(0, 14) },
@@ -601,14 +638,14 @@ export const PLANTILLAS = {
     huecos: [H(3, 11, 4, 1, 'izq', 'rol')], turnos: [['ovr', 'logo'], ['rapero', 'nombre']], bandas: [['rapero', 'ovr', 'logo', 'h0', 'nombre']] },
   // de un lado, él; del otro, su crew; y su nombre los une
   mitad: { nombre: 'Mitad y mitad', silueta: 'muesca', fondo: 'partido', marco: 'fino', letra: 'gruesa', textura: 'ninguna', suyas: 'tres',
-    piezas: { foto: P(0, 0, 'a', 'izq', { piel: 'borde' }), logo: P(7, 1, 'm', 'centro', { piel: 'redondo' }), nombre: P(6, 6, 'b', 'centro'), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), ovr: P(0, 10, 'x', 'centro'), suyas: P(6, 11) },
+    piezas: { foto: P(0, 0, 'a', 'izq', { piel: 'borde' }), logo: P(6.5, 1, 'm', 'centro', { piel: 'redondo' }), nombre: P(6, 6, 'b', 'centro'), rapero: P(0, 8, 'g', 'centro', { piel: 'pleno' }), ovr: P(0, 10, 'x', 'centro'), suyas: P(6, 11) },
     bandas: [['foto', 'logo', 'nombre'], ['ovr', 'suyas']] },
   // los tres que dibujó el remake el 27/12/2026: la tela de la tribuna, la etiqueta que se pega en el poste y el mural en la cortina de un local
   tribuna: { nombre: 'Tira de tribuna', tag: ['foto', 'parche'], silueta: 'tela', fondo: 'liso', marco: 'costura', textura: 'tela', letra: 'llena', suyas: 'tres',
     piezas: { nombre: P(0, 1, 'v', 'centro', { piel: 'pleno' }), foto: P(4, 0, 'l', 'centro', { piel: 'parche' }), ovr: P(4, 6, 'm', 'izq'), logo: P(8, 6, 'c', 'der', { piel: 'parche' }), rapero: P(4, 9, 'm', 'izq'), suyas: P(5, 11) },
     turnos: [['ovr', 'logo']], pila: [['foto'], ['ovr', 'logo'], ['rapero']], bandas: [['nombre', 'foto', 'ovr', 'logo', 'rapero', 'suyas']] },
   hola: { nombre: 'Hola, soy de', silueta: 'etiqueta', fondo: 'liso', marco: 'pegatina', textura: 'ninguna', letra: 'marcador',
-    piezas: { hola: P(0, 0, 'm', 'centro', { piel: 'pleno' }), nombre: P(0, 1, 'x', 'centro', { piel: 'pleno' }), foto: P(0, 4, 'l', 'izq', { piel: 'borde' }), ovr: P(8, 4, 'g', 'centro'), logo: P(8, 7, 'c', 'centro', { piel: 'pegatina' }), rapero: P(0, 10, 'x', 'centro', { giro: -2 }), suyas: P(0, 13, '', 'centro', { piel: 'pleno' }) },
+    piezas: { hola: P(0, 0, 'm', 'centro', { piel: 'pleno' }), nombre: P(0, 1, 'x', 'centro', { piel: 'pleno' }), foto: P(0, 4, 'l', 'izq', { piel: 'borde' }), ovr: P(8, 4, 'g', 'centro'), logo: P(8.5, 7, 'c', 'centro', { piel: 'pegatina' }), rapero: P(0, 10, 'x', 'centro', { giro: -2 }), suyas: P(0, 13, '', 'centro', { piel: 'pleno' }) },
     huecos: [H(0, 15, 6, 1, 'izq', 'rol', { fijo: true, piel: 'pleno' })], turnos: [['ovr', 'logo']], bandas: [['foto', 'ovr', 'logo']] },
   persiana: { nombre: 'La persiana', ancla: 5, tag: ['foto', 'cinta'], silueta: 'recta', fondo: 'persiana', marco: 'riel', textura: 'ninguna', letra: 'llena', suyas: 'grilla',
     piezas: { logo: P(1, 0, 'm', 'centro', { piel: 'blanco' }), ovr: P(6, 0, 'x', 'centro'), nombre: P(0, 5, 'g', 'centro', { piel: 'pleno' }), suyas: P(0, 7, '', 'izq'), foto: P(4, 7, 'l', 'der', { piel: 'papel', giro: 2 }), rapero: P(0, 13, 'x', 'izq') },

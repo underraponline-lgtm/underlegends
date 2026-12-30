@@ -113,6 +113,19 @@ ok(plan.every((p) => C.vaCon(p, 'marco', C.PLANTILLAS[p].marco || 'fino')) && !C
     } }
   ok(n > 5000 && !sin.length, 'el dragón tiene lugar en cada orden, cada forma y cada TAG (' + n + ', sin lugar ' + sin.slice(0, 4) + ')');
   ok(!mal.length, 'y no tapa ni una pieza, ni la cara, ni el TAG, ni los estilos, ni se corta (' + mal.length + ': ' + mal.slice(0, 4) + ')');
+  // 🎯 derechos: el dragón debajo del logo va en su mismo centro, y el logo centrado debajo del OVR también, tenga o no estilos
+  const eje = [], est = []; let pares = 0;
+  for (const p of plan) { const c = C.desdePlantilla(p, 'liga'); for (const silueta of Object.keys(C.SILUETAS)) for (const turnos of prod(c.turnos.map(perm))) for (const estilos of ['izq', 'der']) {
+    const x = C.armar({ ...c, turnos, silueta, estilos }), M = C.aireDe(x), q = p + '>' + silueta + ':' + estilos; if (x.piezas.logo.t === 'fondo') continue;
+    const o = C.enPixeles(C.caja(x, 'ovr'), M), b = C.enPixeles(C.caja(x, 'logo'), M), centro = (r) => r.x + r.w / 2, u = C.cajaUL(x), l0 = C.cajaLogo(x, M);
+    if (u.en === 'logo') { pares += 1; const de = [l0.x + l0.lado / 2, centro(o)].map((v) => Math.abs(u.x + u.w / 2 - v)); if (Math.min(...de) > 0.01) eje.push(q + ' dragón'); }
+    for (const hasta of [195, 244, 293]) { const l = C.cajaLogo(x, M, hasta), z = { x: x.estilos === 'izq' ? 0 : C.ANCHO - 23, y: C.ESTILOS_ZONA[0], w: 23, h: hasta - C.ESTILOS_ZONA[0] };
+      if (l.lado < 36 || pisa({ x: l.x, y: l.y, w: l.lado, h: l.lado }, z)) est.push(q + ' ' + Math.round(l.lado));
+      if (x.piezas.ovr.lado === 'centro' && x.piezas.logo.lado === 'centro' && Math.min(b.y + b.h, o.y + o.h) <= Math.max(b.y, o.y) + 1 && Math.abs(centro(o) - centro(b)) < 20) { pares += 1; if (Math.abs(l.x + l.lado / 2 - centro(o) - C.correOVR(x, M, hasta)) > 0.01 || Math.abs(C.correOVR(x, M, hasta)) > 12) eje.push(q + ' logo'); } } } }
+  ok(pares > 300 && !eje.length, 'el OVR, el logo y el dragón que van uno debajo del otro comparten el centro (' + pares + ', corridos ' + eje.length + ': ' + eje.slice(0, 4) + ')');
+  ok(['bajo', 'sobre', 'abajo'].every((lugar) => { const x = C.ponerTag(C.desdePlantilla('entrada', 'liga'), { lugar }); return Math.abs(C.lineaCorte(x) - 298) < 2; }) && Object.keys(C.SILUETAS).every((silueta) => { const x = C.armar({ ...C.desdePlantilla('entrada', 'liga'), silueta }), l = C.lineaCorte(x), M = C.aireDe(x);
+    return Object.keys(x.piezas).filter((k) => k !== 'foto').every((k) => { const b = C.enPixeles(C.caja(x, k), M); return b.y > l - 1 || b.y + b.h < l + 1; }); }), 'la línea de corte de la Entrada pasa por sus mordiscos y no tacha ninguna pieza');
+  ok(!est.length, 'y el logo no queda debajo de los estilos ni demasiado chico (' + est.length + ': ' + est.slice(0, 4) + ')');
   const r = C.cartaValida({ ...copia(base), ul: false, dragon: null }); ok(r.carta && igual(r.carta, C.cartaValida(base).carta), 'mandar «sin dragón» no hace nada: no se guarda, así que no se puede sacar');
   const jsx = readFileSync(new URL('../web/src/crewcarta.jsx', import.meta.url), 'utf8'); ok(/\{piezas\}\{tag\}\{dragon\}/.test(jsx) && jsx.includes('href="/ul-blanco.png"'), 'y la página lo dibuja siempre, en blanco'); }
 // ✂️ los efectos de la Tienda siguen la forma de la tarjeta (web/src/forma.js)
