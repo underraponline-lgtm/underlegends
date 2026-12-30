@@ -16614,6 +16614,77 @@
      []
     ]
    ]
+  },
+  "1587957747641745512": {
+   "id": "1587957747641745512",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1500675902042931280",
+   "pub": 1798669029866,
+   "ed": 1798669187934,
+   "texto": "`[ CUARTOS ]`\n⌞MCAREPA 🇻🇪⌝ 🆚 ⌞VILCA 🇵🇪⌝\n⌞RAIZER 🇵🇪⌝ 🆚 ⌞LEYENDA.X5 🇦🇷⌝\n⌞KRISH 🇪🇸⌝ 🆚 ⌞EVANGELINE 🇧🇴⌝\n⌞XPLICIT 🇨🇱⌝ 🆚 ⌞ARTEZZY 🇵🇪⌝\n`[ SEMIFINALES ]`\n⌞VILCA 🇵🇪⌝ 🆚 ⌞LEYENDA. X5🇦🇷⌝\n⌞EVANGELINE🇧🇴⌝ 🆚 ⌞XPLICIT🇨🇱⌝",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "MCAREPA 🇻🇪",
+      "VILCA 🇵🇪"
+     ],
+     "VILCA 🇵🇪",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "RAIZER 🇵🇪",
+      "LEYENDA.X5 🇦🇷"
+     ],
+     "LEYENDA.X5 🇦🇷",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "KRISH 🇪🇸",
+      "EVANGELINE 🇧🇴"
+     ],
+     "EVANGELINE 🇧🇴",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "XPLICIT 🇨🇱",
+      "ARTEZZY 🇵🇪"
+     ],
+     "XPLICIT 🇨🇱",
+     "ronda siguiente",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "VILCA 🇵🇪",
+      "LEYENDA. X5🇦🇷"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "SEMIFINALES",
+     [
+      "EVANGELINE🇧🇴",
+      "XPLICIT🇨🇱"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
   }
  }
 }

@@ -31,6 +31,33 @@
    ],
    "ronda": "CUARTOS",
    "sv": "WOF"
+  },
+  "1587951295879450808": {
+   "canal": "1500675902042931280",
+   "de": [
+    "1587957747641745512"
+   ],
+   "fecha": "30/12",
+   "pares": [
+    [
+     "artezzy",
+     "xplicit"
+    ],
+    [
+     "evangeline",
+     "krish"
+    ],
+    [
+     "leyendax5",
+     "raizer"
+    ],
+    [
+     "mcarepa",
+     "vilca"
+    ]
+   ],
+   "ronda": "CUARTOS",
+   "sv": "FDS"
   }
  },
  "llaves": {

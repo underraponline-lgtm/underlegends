@@ -1,6 +1,6 @@
 {
  "_leeme": "Lo que bot/decidir_ia.py propone para ✅ Decidir: «listas» se aplica (decidir.aplicar_propuestas(), con su Deshacer), «sugiere» va a las Pistas. «podios»: lo que dice hoy el podio de cada llave con una pregunta abierta. «preguntado»: lo que contestó la IA, para no repetirlo si las pruebas son las mismas. 19/12/2026.",
- "cuando": "2026-12-30 5:17 PM ET",
+ "cuando": "2026-12-30 5:35 PM ET",
  "listas": {},
  "podios": {
   "1559254374419529891": {
@@ -178,6 +178,13 @@
    "s": "",
    "t": "2026-12-22T01:46:59.871000+00:00",
    "v": 1798649075
+  },
+  "1587957747641745512": {
+   "a": "44857fdec4e27b54",
+   "c": "VILCA🇵🇪",
+   "s": "XPLICIT🇨🇱",
+   "t": "2026-12-30T22:19:47.934000+00:00",
+   "v": 1798670140
   }
  },
  "preguntado": {
