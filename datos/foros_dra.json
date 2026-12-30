@@ -15,13 +15,13 @@
    "titulo": "[CFM] CFM"
   },
   "Cono Cimiento sur": {
-   "firma": "a9612c230f56714e",
+   "firma": "b74c6f909ce7d0c7",
    "hilo": "1587645671513661512",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/conocimientosur-bd8d6823ff.png",
-   "img_h": "bd8d6823ff",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/conocimientosur-8d104555ea.png",
+   "img_h": "8d104555ea",
    "mas": [],
    "msg": "1587645671513661512",
-   "t": "2026-12-30T04:37:44Z",
+   "t": "2026-12-30T20:08:11Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -80,13 +80,13 @@
    "titulo": "[FRP] Full Raper"
   },
   "Galacticos del Freestyle": {
-   "firma": "de82491cff95311c",
+   "firma": "722b38b7a2b2de94",
    "hilo": "1587510343297663016",
-   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/galacticosdelfreestyle-9c8b4d4493.png",
-   "img_h": "9c8b4d4493",
+   "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/galacticosdelfreestyle-8d2c271d6a.png",
+   "img_h": "8d2c271d6a",
    "mas": [],
    "msg": "1587510343297663016",
-   "t": "2026-12-30T04:37:39Z",
+   "t": "2026-12-30T20:08:08Z",
    "tags": [
     "1576364129797546091"
    ],
@@ -871,5 +871,5 @@
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-30T19:06:32Z"
+ "t": "2026-12-30T20:08:12Z"
 }
