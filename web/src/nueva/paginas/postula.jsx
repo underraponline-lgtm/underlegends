@@ -25,9 +25,9 @@ import { limpio, quienMira, siglaDe } from '../../liga.js';
 import { CANAL_DRA, GUILD_DRA } from '../../../../bot/postulaciones.js';
 import { Bandera, Boton, Escudo, Hora, escena } from '../piezas.jsx';
 import { misSvs } from '../mis_svs.js';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
-const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
 export const ESCENAS = {
   hero: 'web/ia-dragon-rosa.webp',

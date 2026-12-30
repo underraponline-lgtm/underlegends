@@ -8,6 +8,7 @@ import { Boton } from '../piezas.jsx';
 import { Tiras, Ventana } from '../ventana.jsx';
 import { W, img } from './pase_util.jsx';
 import { RAREZAS } from './tienda_util.jsx';
+import { quieto } from '../../anima.js';
 
 export const DE_A = 10;
 const COL = ['#c3cad6', '#29B298', '#A976FF', '#FF5C9C', '#F5C542', '#BFF4FF'];
@@ -21,7 +22,7 @@ export default function VariosDrops({ liga, lote, quedan, hecho, mas, alCerrar }
   useEffect(() => {
     vivo.current = true; setL([]); setFin(false); setCorto(false);
     (async () => {
-      const calma = W.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      const calma = quieto();
       for (const x of lote) {
         const j = W.conCuenta ? await Promise.all([W.conCuenta('/api/avisos/drop-abrir', { id: x.id }).catch(() => null), espera(calma ? 0 : 230)]).then((r) => r[0]) : null;
         if (j && j.ok) hecho(x.id, j);

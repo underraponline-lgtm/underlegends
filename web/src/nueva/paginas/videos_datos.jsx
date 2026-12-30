@@ -9,6 +9,8 @@
 // lo que alguien ya vio o guardó allá sigue visto y guardado aquí.
 import { useEffect, useState } from 'react';
 import { limpio, norm, siglaDe } from '../../liga.js';
+import { quieto } from '../../anima.js';
+export { quieto };
 
 export const W = typeof window !== 'undefined' ? window : {};
 export const RONDAS = ['', 'Filtros', 'Dieciseisavos', 'Octavos', 'Cuartos', 'Semifinal', 'Tercer puesto', 'Final'];
@@ -21,7 +23,6 @@ export const llano = (s) => norm(String(s || '')).toLowerCase().replace(/[^a-z0-
 export const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b || a + 's');
 export const mil = (n) => String(Math.trunc(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 export const dur = (s) => (s > 0 ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '');
-export const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 export const junta = (l) => (l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + (/^h?i/i.test(l[l.length - 1]) ? ' e ' : ' y ') + l[l.length - 1]);
 
 /** «27 de diciembre», con el año si no es el de ahora. Sin fecha, nada */
@@ -33,17 +34,20 @@ export function fechaTxt(f, ahora) {
 }
 
 // ── el catálogo ──
-const pedidos = {};
+const pedidos = {}, LISTOS = {}, FILAS = {};
 function pedir(cual) {
   if (!pedidos[cual]) {
     pedidos[cual] = fetch('/videos_' + cual + '.json', { headers: { accept: 'application/json' } })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => (j && Array.isArray(j.c) && Array.isArray(j.cs) ? j : null))
       .catch(() => null)
-      .then((j) => { if (!j) delete pedidos[cual]; return j; });
+      .then((j) => { if (j) LISTOS[cual] = j; else delete pedidos[cual]; return j; });
   }
   return pedidos[cual];
 }
+
+/** Lo que falta para dibujar la página de videos con sus videos puestos: una promesa, o `null` si el catálogo ya está (rutas.js) */
+export const faltaCatalogo = () => (LISTOS.liga ? null : pedir('liga'));
 
 /** Una fila del catálogo, lista para dibujar y para buscar. `fuera`: viene del catálogo de afuera */
 function fila(a, J, liga, fuera, n) {
@@ -70,26 +74,33 @@ function fila(a, J, liga, fuera, n) {
   };
 }
 
+// las filas de un catálogo, armadas una vez por corrida de datos: las piden el Lobby, Videos y la ventana de la llave
+function filas(cual, j, liga) {
+  const s = liga.d.sello || '', y = FILAS[cual];
+  if (!y || y.j !== j || y.s !== s) FILAS[cual] = { j, s, L: j.c.map((a, n) => fila(a, j, liga, cual === 'fuera', (cual === 'fuera' ? 100000 : 0) + n)) };
+  return FILAS[cual].L;
+}
+
 /**
  * El catálogo, ya leído: `{liga: [...] | null, fuera: [...] | null, cargando, pedirFuera()}`. El de la Liga se pide al
  * abrir la página; el de afuera, sólo cuando `pedirFuera()` (alguien eligió buscar afuera).
  */
 export function useCatalogo(liga) {
-  const [L, setL] = useState(null);
-  const [m, setM] = useState(0);
+  const [L, setL] = useState(() => (LISTOS.liga ? filas('liga', LISTOS.liga, liga) : null));
+  const [m, setM] = useState(() => (LISTOS.liga ? Number(LISTOS.liga.m) || 0 : 0));
   const [F, setF] = useState(null);
   const [quiere, setQuiere] = useState(false);
   const [fallo, setFallo] = useState(false);
   const sello = liga.d.sello || '';
   useEffect(() => {
     let vivo = true;
-    pedir('liga').then((j) => { if (!vivo) return; if (j) { setL(j.c.map((a, n) => fila(a, j, liga, false, n))); setM(Number(j.m) || 0); } else setFallo(true); });
+    pedir('liga').then((j) => { if (!vivo) return; if (j) { setL(filas('liga', j, liga)); setM(Number(j.m) || 0); } else setFallo(true); });
     return () => { vivo = false; };
   }, [sello]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!quiere) return undefined;
     let vivo = true;
-    pedir('fuera').then((j) => { if (vivo && j) setF(j.c.map((a, n) => fila(a, j, liga, true, 100000 + n))); if (vivo && !j) setQuiere(false); });
+    pedir('fuera').then((j) => { if (vivo && j) setF(filas('fuera', j, liga)); if (vivo && !j) setQuiere(false); });
     return () => { vivo = false; };
   }, [quiere, sello]); // eslint-disable-line react-hooks/exhaustive-deps
   return { liga: L, sumadas: m, fuera: F, fallo, cargandoFuera: quiere && !F, pedirFuera: () => setQuiere(true) };

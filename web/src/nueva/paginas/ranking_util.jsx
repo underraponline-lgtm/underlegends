@@ -2,7 +2,7 @@
 // la cara de cada fila, la imagen de una tarjeta y a dónde lleva tocar a alguien. Nada de aquí pide datos.
 import { useState } from 'react';
 import { Escudo, escudoDe } from '../../escudo.jsx';
-import { Cara, Bandera } from '../piezas.jsx';
+import { Cara, Bandera, trae, useSinHueco } from '../piezas.jsx';
 import { MESES, PAIS, limpio, num, srcLogo } from '../../liga.js';
 
 export const pct = (x) => parseFloat(String(x == null ? '' : x).replace(',', '.')) || 0;
@@ -59,9 +59,10 @@ export function cartaDe(f, pide) {
  *  si tampoco, nada. Las anchas (con estilos de juego) las acomoda `vigilar()` de ancha.js, que main.jsx prende en toda la página */
 export function Carta({ liga, k, carta, chica = false, className, alt = '' }) {
   const [n, setN] = useState(0);
-  const g = liga && k && carta ? liga.cartaUrl(k, carta) : null;
+  const g = useSinHueco(liga && k && carta ? liga.cartaUrl(k, carta, chica) : null);
   if (!g || n > 1) return null;
-  return <img className={className} alt={alt} src={chica && !n ? liga.cartaUrl(k, carta, true) : g} loading="lazy" decoding="async" onError={() => setN(n + 1)} />;
+  const src = chica && n ? g.replace('.chica.webp', '.webp') : g;
+  return <img className={className} alt={alt} src={src} {...trae(src)} onError={() => setN(n + 1)} />;
 }
 // «18 de diciembre», de una fecha ISO, en la zona de quien mira
 export function diaMes(t) {

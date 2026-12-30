@@ -15,6 +15,24 @@ export function trasAcomodar(el, fn) {
   return () => o.disconnect();
 }
 
+/** Corre `fn` cuando terminan de llegar las letras; si no falta ninguna, no hace nada (lo ya medido vale).
+ *  ⚠️ Nunca `document.fonts.ready` suelto: el navegador acomoda la página ENTERA cada vez que se le pregunta, por si hay letras por pedir.
+ *  Medido el 30/12/2026: 0,8 segundos al entrar a Eventos, por una ventana que ni estaba abierta. Con la página ya acomodada es gratis */
+export function trasLetras(fn, el = document.documentElement) {
+  const F = document.fonts;
+  if (!F || !F.ready) return () => {};
+  let vive = true;
+  const no = trasAcomodar(el, () => { if (F.status !== 'loaded') F.ready.then(() => { if (vive) fn(); }).catch(() => {}); });
+  return () => { vive = false; no(); };
+}
+/** Lo de siempre para lo que se mide: ya acomodado, cuando llegan las letras y al cambiar el tamaño. Devuelve cómo soltarlo */
+export function alMedir(el, fn) {
+  if (!el) return () => {};
+  const a = trasAcomodar(el, fn), b = trasLetras(fn, el);
+  window.addEventListener('resize', fn);
+  return () => { a(); b(); window.removeEventListener('resize', fn); };
+}
+
 // 🔤 LOS NOMBRES QUE TIENEN QUE ENTRAR EN SU LUGAR. Primero se leen todos y después se escriben todos (mezclado, cada uno obligaba a acomodar
 // la página entera). El que ya se midió no se vuelve a medir mientras no cambie su texto, su lugar o las letras que llegaron.
 const YA = new WeakMap();

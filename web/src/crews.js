@@ -51,6 +51,18 @@ export function pedirCrews(forzar = false) {
   }).catch(() => { espera.mal(); E.pidiendo = false; E.todasNo = 'red'; avisar(); otra(); });
 }
 
+/** Lo que falta para tener la lista de crews: una promesa (que también se cumple si falla), o `null` si ya está */
+export function faltanCrews() {
+  if (E.todas) return null;
+  return new Promise((ok) => {
+    const f = () => { if (E.todas || E.todasNo) { E.oyentes.delete(f); ok(); } };
+    E.oyentes.add(f);
+    pedirCrews();
+    if (!E.pidiendo) f();
+    if (E.oyentes.has(f) && !E.pidiendo) { E.oyentes.delete(f); ok(); }
+  });
+}
+
 export function pedirMia(forzar = false) {
   if (!W.conCuenta || !W.DC || ((E.mia && !forzar) || E.pidiendoMia)) return;
   E.pidiendoMia = true;

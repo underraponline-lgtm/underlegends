@@ -16,10 +16,10 @@ import { Rangos } from './guia_rangos.jsx';
 import { Semana } from './guia_semana.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { pedirToques } from '../toques.js';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const mq = (q) => !!(W.matchMedia && W.matchMedia(q).matches);
-const quieto = () => mq('(prefers-reduced-motion:reduce)');
 // los links de la Guía de hoy (`#/guia/<parte>`) siguen abriendo su tema
 const VIEJAS = { basico: 'empieza', aprende: 'empieza', empezar: 'empieza', mw: 'busca', palabras: 'empieza', preguntas: 'empieza', org: 'organizar' };
 const ulaya = () => W.dispatchEvent(new Event('lg:ulaya'));

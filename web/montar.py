@@ -42,6 +42,8 @@ except AttributeError:
 #: app.js): lo que hereda la app adentro de su shadow root —el color y la letra— tiene que seguir siendo lo mismo
 CSS = '''*{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:0}
+html.calma{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:#030304;color:#EDEDF2;overflow-x:hidden;font:17px/1.55 Archivo,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 #inicio-nuevo{display:block;position:relative;z-index:4}
 html.sin-pagina #inicio-nuevo,html.sin-pagina #lg-carga{display:none!important}

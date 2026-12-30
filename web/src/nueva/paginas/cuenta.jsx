@@ -13,7 +13,7 @@
 //
 // ⚠️ La sesión no se toca: entrar y salir son los de bot/paginas/cuenta.js (ver cuenta_util.jsx).
 // ⚠️ Las partes pesadas (Ajustes y el Inventario traen las piezas de hoy) se bajan al abrirlas.
-import { Component, Suspense, lazy, useEffect } from 'react';
+import { Component, Suspense, useEffect } from 'react';
 import { usarCss } from '../../css.js';
 import maq from './cuenta_maq.css?inline';
 import css from './cuenta.css?inline';
@@ -24,18 +24,19 @@ import { useSocio } from '../../panelsocio.js';
 import { escenaDe } from '../../fondos.js';
 import { W, entrar, useCuentaEst } from './cuenta_util.jsx';
 import LoTuyo from './cuenta_inicio.jsx';
+import { perezosa } from '../perezosa.js';
 
-const Ajustes = lazy(() => import('./cuenta_ajustes.jsx'));
+const Ajustes = perezosa(() => import('./cuenta_ajustes.jsx'));
 // el Inventario de la maqueta es una vista de la Tienda (pase.jsx); lo que ella no trae (tu estilo de juego, la frase, los
 // emblemas, la foto y la colección) sigue en el de hoy, en su dirección de siempre
-const Inventario = lazy(() => import('./cuenta_inventario.jsx'));
-const Pase = lazy(() => import('./pase.jsx'));
+const Inventario = perezosa(() => import('./cuenta_inventario.jsx'));
+const Pase = perezosa(() => import('./pase.jsx'));
 const DEL_DE_HOY = ['juego', 'frase', 'emblemas', 'foto', 'coleccion', 'fondo', 'principal'];
-const TagPropio = lazy(() => import('./cuenta_tag.jsx'));
-const Verificar = lazy(() => import('./verificar.jsx'));
+const TagPropio = perezosa(() => import('./cuenta_tag.jsx'));
+const Verificar = perezosa(() => import('./verificar.jsx'));
 // tu perfil, como lo ven todos: es la página de perfiles con tu clave. Si todavía no existe, la pestaña es un link
 const PERFILES = import.meta.glob('./perfiles.jsx');
-const Perfil = PERFILES['./perfiles.jsx'] ? lazy(PERFILES['./perfiles.jsx']) : null;
+const Perfil = PERFILES['./perfiles.jsx'] ? perezosa(PERFILES['./perfiles.jsx']) : null;
 
 // las partes de la cuenta de hoy (`#/cuenta/<parte>`): todas viven ahora en Ajustes
 const DE_HOY = ['perfil', 'estilo', 'fondo', 'fondos', 'crew', 'siguiendo', 'servidor', 'gente', 'avisos', 'hora', 'accesibilidad',
@@ -55,6 +56,14 @@ function vistaDe(ruta) {
   if (a === 'verificar') return { v: 'ver' };
   if (DE_HOY.indexOf(a) >= 0) return { v: 'aju', abre: a };
   return { v: '' };
+}
+
+/** La parte que esa dirección abre, si todavía no bajó (`perezosa.js`) */
+export function antes(ruta) {
+  const q = vistaDe(ruta), dc = quienMira().dc;
+  const C = q.v === 'inv' ? (DEL_DE_HOY.indexOf(q.ranura) < 0 ? Pase : dc && Inventario) : q.v === 'ver' ? Verificar : q.v === 'aju' ? Ajustes
+    : q.v === 'tag' ? dc && TagPropio : q.v === 'per' || (!q.v && dc && dc.clave) ? Perfil : null;
+  return C ? C.falta() : null;
 }
 
 /** Una parte que falla no apaga la barra: dice qué pasó y deja seguir */

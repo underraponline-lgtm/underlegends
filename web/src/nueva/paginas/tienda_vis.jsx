@@ -5,6 +5,7 @@ import { limpio } from '../../liga.js';
 import { armarX, arteFondo, avatar, nombre, vista } from '../../tienda_vista.js';
 import { W, pts } from './tienda_util.jsx';
 import { entran, trasAcomodar } from '../medida.js';
+import { quieto } from '../../anima.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const Html = ({ c, h }) => <span className={c} dangerouslySetInnerHTML={{ __html: h || '' }} />;
@@ -102,7 +103,7 @@ export function useTiendaViva(raiz, movil) {
   }, [raiz]);
   useEffect(() => {
     const h = raiz.current;
-    if (!h || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) return undefined;
+    if (!h || quieto()) return undefined;
     const r = requestAnimationFrame(() => h.querySelectorAll(QUIETAS).forEach((b) => fija(b, b.getAttribute('aria-pressed') === 'true', movil)));
     return () => cancelAnimationFrame(r);
   });

@@ -4,9 +4,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { num } from '../../liga.js';
 import { quienCon, rico } from './guia_util.jsx';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
-const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 const SV = 25;
 const li = (x, a, b) => Math.max(a, Math.min(b, x));
 const un = (n, a, b) => num(n) + ' ' + (n === 1 ? a : b);

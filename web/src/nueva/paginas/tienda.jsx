@@ -20,6 +20,7 @@ import { usarCss } from '../../css.js';
 import maq from './tienda_maq.css?inline';
 import css from './tienda.css?inline';
 import { quienMira } from '../../liga.js';
+import { PorPartes } from '../partes.jsx';
 import { ranuraDe } from '../../puesto.js';
 import { refrescarPases, usePases } from '../../pase.js';
 import { abrirConEscenario, pedirDrops } from '../../drops.jsx';
@@ -27,12 +28,14 @@ import { sonar } from '../../sonidos.js';
 import { Cara, Vacio } from '../piezas.jsx';
 import { abrirPremium } from '../premium.jsx';
 import { RedesPremio, useRedesPremio } from '../redes_premio.jsx';
+import { Saldo } from '../mueve.js';
 import { Catalogo, LC, LU, Llevan, Yo, cor, listaDe, mia1, pre, subDe } from './tienda_piezas.jsx';
 import { Colecciones, ConPremium, Preguntas, Ropa, SalHistorias, SeVan, Tambien } from './tienda_secciones.jsx';
 import { HojaAka, HojaCombo, HojaDeshacer, HojaPrecio, HojaPromo, HojaRegalar } from './tienda_hojas.jsx';
-import { W, accionTienda, compraDe, entrar, errorTienda, esGratis, hastaDia, medianocheEste, precioCol, pts, reloj, seCombina, seVende, sorpresas, useArte, useFotosVivas, useSegundo, useTienda, useVista } from './tienda_util.jsx';
+import { W, accionTienda, compraDe, entrar, errorTienda, esGratis, hastaDia, medianocheEste, precioCol, pts, reloj, seCombina, seVende, sorpresas, useArte, useFotosVivas, useSegundo, useTienda, faltaTienda, useVista } from './tienda_util.jsx';
 import { Bt, Lk, VFoto, Vis, armarReal, useMovil, useTiendaViva } from './tienda_vis.jsx';
 import { tagPropio } from './cuenta_util.jsx';
+import { quieto } from '../../anima.js';
 
 const PUERTAS = [['Tienda', 'tienda'], ['Pase', 'pase'], ['Misiones', 'pase/misiones'], ['Drops', 'pase/drops'], ['Inventario', 'inventario']];
 const PAPEL = ['mural', 'ia-lluvia', 'mercado'];
@@ -76,6 +79,9 @@ function Fundas({ T, G, abriendo, destapar }) {
 
 const leeMeta = () => { try { return JSON.parse(localStorage.getItem('lg:tienda-meta') || 'null'); } catch (e) { return null; } };
 
+/** Lo que le falta para salir entera: se pide mientras se va la otra página (App.jsx) */
+export const antes = () => faltaTienda(quienMira().dc);
+
 export default function Tienda({ liga, ruta, ir }) {
   usarCss('n-tienda-maq', maq);
   usarCss('n-tienda', css);
@@ -109,6 +115,7 @@ export default function Tienda({ liga, ruta, ir }) {
   const [gsel, setGsel] = useState('');
   const [preg, setPreg] = useState(0);
   const [brilla, setBrilla] = useState(false);
+  const [, setPuestas] = useState(0);       // con todas las secciones ya puestas se dibuja una vez más: ahí se miden y se congelan las suyas
   useEffect(() => { document.title = 'Tienda · Under Legends'; }, []);
   useEffect(() => { let vivo = true; if (dc) tagPropio().then((j) => { if (vivo && j && j.on) setConTag(true); }); return () => { vivo = false; }; }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!dicho) return undefined; const t = setTimeout(() => setDicho(''), 2600); return () => clearTimeout(t); }, [dicho]);
@@ -251,7 +258,8 @@ export default function Tienda({ liga, ruta, ir }) {
   const faltaMg = mg && Array.isArray(mg.ids) ? mg.ids.filter((id) => P[id] && !tengo.has(id)) : [];
   const meta = mg && mg.k === 'h' ? { n: mg.n, t: '', p: 4000, f: () => { setVhi(true); setTimeout(() => bajar('tdhi'), 60); } } : faltaMg.length ? { n: mg.n, t: '', p: mg.k[0] === 'c' && cat.colecciones[mg.k.slice(2)] ? precioCol(S, mg.k.slice(2), tengo).p : faltaMg.reduce((a, i) => a + pre(T, i), 0), f: () => bajar(mg.k[0] === 'c' ? 'tdco' : 'tdge') }
     : des.length ? { n: P[des[0]].n, t: des.length > 1 ? ' y ' + (des.length - 1) + ' más' : '', p: pre(T, des[0]), on: T.sel === des[0], f: () => T.elige(des[0]) } : null;
-  const bajar = (id) => { const e = raiz.current && raiz.current.querySelector('#' + id); if (e) e.scrollIntoView({ behavior: W.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  // las de más abajo entran un momento después que la portada: si todavía no está, se la espera
+  const bajar = (id, n = 20) => { const e = raiz.current && raiz.current.querySelector('#' + id); if (e) e.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth' }); else if (n && raiz.current) setTimeout(() => bajar(id, n - 1), 80); };
   const mas = () => { setPreg(0); bajar('tdpf'); };
   const D = liga.d.div, DT = liga.d.tienda;
   const FAQ = [
@@ -275,7 +283,7 @@ export default function Tienda({ liga, ruta, ir }) {
       <nav className="td-nv gr" aria-label="La Tienda y lo tuyo">{PUERTAS.map(([t, a]) => <a key={a} href={'#/' + a} aria-current={a === 'tienda' ? 'page' : undefined} onClick={(e) => { e.preventDefault(); if (a !== 'tienda') ir(a); }}>{t}</a>)}</nav>
       <section className="td-h" id="arriba" aria-labelledby="tdh1"><img className="td-fo" src={w + 'mercado.webp'} alt="" /><div className="an td-hg"><Yo T={T} k="h" /><div className="td-de">
         <div className="td-dt"><h1 className="gr" id="tdh1">Tienda</h1><div className="td-pu" id="tdpu">{S.anon ? <><p><b>5.000 puntos</b> de regalo al entrar. Pruébate todo sin cuenta.</p><Lk onClick={entrar}>Entrar con tu cuenta</Lk></> : (
-          <><span className="td-sa"><img src={w + 'k-pdt.webp'} alt="" width="52" height="52" /><b className="gr">{pts(yo.saldo)}</b><span>Puntos<br />de Tienda</span></span>
+          <><span className="td-sa"><img src={w + 'k-pdt.webp'} alt="" width="52" height="52" /><b className="gr"><Saldo v={yo.saldo} f={pts} /></b><span>Puntos<br />de Tienda</span></span>
             {meta ? <button type="button" className="td-me" aria-pressed={meta.on} onClick={meta.f}><span>Tu meta: <b>{meta.n}</b>{meta.t}</span><i><u style={{ width: Math.min(100, (yo.saldo / Math.max(1, meta.p)) * 100) + '%' }} /></i><span>{yo.saldo >= meta.p ? 'Ya te alcanza' : 'Te faltan ' + pts(meta.p - yo.saldo)}</span></button> : (
               // sin meta se dice cómo ponerla, y la portada no cambia de alto al elegir una
               <button type="button" className="td-me" onClick={() => bajar('tdca')}><span>Tu meta: <b>elige una</b></span><i><u style={{ width: 0 }} /></i><span>Marca la que quieras</span></button>)}
@@ -289,6 +297,7 @@ export default function Tienda({ liga, ruta, ir }) {
           <LugarRedes ir={ir} /></div>
       </div></div></section>
 
+      <PorPartes primero={pide || aHist ? 99 : movil ? 0 : 1} alPoner={() => setPuestas((v) => v + 1)}>
       <Catalogo T={T} />
       <Llevan T={T} pub={pub} armar={(q) => armarReal(liga, null, q, A.p, P)} />
       <Colecciones T={T} />
@@ -299,6 +308,7 @@ export default function Tienda({ liga, ruta, ir }) {
       {movil ? <SalHistorias T={T} dc={dc} vhi={vhi} ini={aHist} /> : null}
       <Ropa T={T} />
       <Preguntas T={T} lista={FAQ} n={preg} setN={setPreg} />
+      </PorPartes>
       {baja ? <Yo T={T} k="b" /> : null}
       {dicho ? <p className="tt-di" role="status">{dicho}</p> : null}
 

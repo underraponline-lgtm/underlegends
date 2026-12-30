@@ -82,11 +82,21 @@ function useVistos() {
   return [vistos, visto];
 }
 
+// armar los grupos cuesta, y al volver al Lobby son los mismos: valen un minuto con los mismos datos
+const GRUPOS = new WeakMap();
+const gruposDe = (liga) => {
+  const g = GRUPOS.get(liga);
+  if (g && Date.now() - g.t < 60000) return g.L;
+  const L = gruposHistorias(liga);
+  GRUPOS.set(liga, { t: Date.now(), L });
+  return L;
+};
+
 export default function Historias({ liga, ir }) {
   usarCss('n-historias', css);
   const [vistos, visto] = useVistos();
   const [abierta, setAbierta] = useState(null);
-  const base = useMemo(() => { try { return gruposHistorias(liga); } catch (e) { console.error('[lobby] las historias:', e); return []; } }, [liga]);
+  const base = useMemo(() => { try { return gruposDe(liga); } catch (e) { console.error('[lobby] las historias:', e); return []; } }, [liga]);
   const [paga, setPaga] = useState(null), [suya, setSuya] = useState(''), hayAbierta = abierta !== null || !!paga || !!suya;
   // lo visto pasa a la derecha recién al cerrar: los círculos no se corren mientras se mira. Y lo que llega de tus otros aparatos los
   // acomoda sólo con la pantalla de carga puesta; después se apagan en su lugar, para que no se muevan debajo del dedo

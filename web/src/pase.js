@@ -48,9 +48,15 @@ export function usePase(activo, fresco) {
 let pases = null, pasesT = 0, pasesP = null;
 const pasesE = esperaTrasFallo();
 /** 🃏 la carta principal que eligió ese perfil, si ya llegaron los datos del Pase (`cp`), o '' */
-export function cartaPrincipalDe(k) { return (pases && pases.cp && pases.cp[k]) || ''; }
+// 🧠 los dos datos que deciden QUÉ IMAGEN de tarjeta se pide llegan después que la página: con lo de la visita anterior se pide la buena de
+// una vez. Sin esto, a quien se redibujó a pedido se le bajaban sus cuatro tarjetas dos veces, y parpadeaban (30/12/2026)
+let antes = null;
+try { antes = JSON.parse(localStorage.getItem('lg:pases') || 'null'); } catch (e) { /* sin memoria */ }
+const guarda = (d) => { try { localStorage.setItem('lg:pases', JSON.stringify({ cp: d.cp || {}, vr: d.vr || {} })); } catch (e) { /* sin memoria */ } };
+const deTarjeta = (que, k) => { const d = pases || antes; return d && d[que] && d[que][k]; };
+export function cartaPrincipalDe(k) { return deTarjeta('cp', k) || ''; }
 /** ⚡ cuándo se redibujó a pedido (`vr`), para la URL de sus cartas, o 0 */
-export function versionRedibujo(k) { return (pases && pases.vr && pases.vr[k]) || 0; }
+export function versionRedibujo(k) { return deTarjeta('vr', k) || 0; }
 /**
  * Lo público del Pase, cinco minutos en memoria: `{n: {clave: [nivel, título, color]}, cfg: {temp, niveles, umbrales,
  * cola, diarias, por_dia, semanales, temporada, premios}, salon: {temporada: [[clave, ms], …]}}`. Por clave de perfil,
@@ -68,7 +74,7 @@ export function usePases() {
     if ((pases && Date.now() - pasesT < 300000) || (!pasesP && !pasesE.puede())) return undefined;
     let vivo = true;
     pasesP = pasesP || fetch('/api/avisos/pases').then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((d) => { pasesP = null; if (d && d.n) { pases = d; pasesT = Date.now(); pasesE.bien(); } else pasesE.mal(); return pases; });
+      .then((d) => { pasesP = null; if (d && d.n) { pases = d; pasesT = Date.now(); guarda(d); pasesE.bien(); } else pasesE.mal(); return pases; });
     pasesP.then((x) => { if (vivo) setN(x); });
     return () => { vivo = false; };
   }, []);
@@ -82,7 +88,7 @@ export function refrescarPases() {
   // esto traía la lista vieja y la carta «se revertía» aunque el cambio estaba guardado (Dlx: «me mostró el preview, lo
   // cambié pero no cambió en la página… dijo que los cambios fueron guardados»)
   return fetch('/api/avisos/pases?r=' + Date.now(), { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-    .then((d) => { if (d && d.n) { pases = d; pasesT = Date.now(); } try { W.dispatchEvent(new Event('lg:pases')); } catch (e) { /* nada */ } return pases; });
+    .then((d) => { if (d && d.n) { pases = d; pasesT = Date.now(); guarda(d); } try { W.dispatchEvent(new Event('lg:pases')); } catch (e) { /* nada */ } return pases; });
 }
 
 /** El nivel, el título y el color del Pase de un perfil, para su nombre; `null` si no tiene */

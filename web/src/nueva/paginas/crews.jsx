@@ -9,7 +9,7 @@ import { useMemo, useState } from 'react';
 import { num, quienMira, siglaDe } from '../../liga.js';
 import { razonesCrew } from '../../parati.js';
 import { usarCss } from '../../css.js';
-import { accionCrew, armarCrews, errorCrew, pedirCrews, pedirMia, useCrews } from '../../crews.js';
+import { accionCrew, armarCrews, errorCrew, faltanCrews, pedirCrews, pedirMia, useCrews } from '../../crews.js';
 import { paraAbrir } from '../../crew_semana.jsx';
 import css from './comunidad.css?inline';
 import cssCrews from './crews.css?inline';
@@ -119,6 +119,9 @@ function ParaTi({ liga, xs, mia, dc, ir }) {
     </div></section>
   );
 }
+
+/** Lo que le falta para salir entera: se pide mientras se va la otra página (App.jsx) */
+export const antes = () => faltanCrews();
 
 export default function Crews({ liga, ruta, ir }) {
   usarCss('n-comunidad', css);

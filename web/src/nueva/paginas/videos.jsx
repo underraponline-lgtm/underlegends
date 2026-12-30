@@ -10,26 +10,27 @@
 // (`/videos_fuera.json`) entra solo cuando lo demás ya se ve, y ahí «Todo» mezcla los de la Liga y los de afuera, uno y uno.
 // ⚠️ Sin dato no hay pieza: sin cortos no hay puertas ni fila; sin minutazos no hay sección. Comentar un video no se
 // dibuja: todavía no tiene de dónde salir. Tampoco «Pro» y «Under»: el catálogo de afuera no lo dice.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { quienMira, siglaDe } from '../../liga.js';
 import { usarCss } from '../../css.js';
 import css from './videos.css?inline';
 import { Cara, Escudo, Foto, escena } from '../piezas.jsx';
 import { BarraSonando } from './eventos_grabaciones.jsx';
-import { RONDAS, TIPOS, buscaAfuera, esServidor, esTipo, eventoDe, fechaTxt, genteDe, llano, mil, partir, pasaTexto, quieto, subDe, useAngosta, useCatalogo, useMios } from './videos_datos.jsx';
+import { RONDAS, TIPOS, buscaAfuera, esServidor, esTipo, eventoDe, faltaCatalogo, fechaTxt, genteDe, llano, mil, partir, pasaTexto, quieto, subDe, useAngosta, useCatalogo, useMios } from './videos_datos.jsx';
 import { Carta, DER, Flecha, IZQ, Mini, Titulo, VentanaCortos, VentanaVideo, deFuente, nombreDe, videosDe } from './videos_piezas.jsx';
 import { usePantalla } from './videos_pantalla.js';
 import { Suma, Tuyas } from './videos_tuyos.jsx';
 import { useBajarA } from './eventos_util.jsx';
 import { usarCssAnotar } from './eventos_anotar.jsx';
+import { alMedir, trasAcomodar } from '../medida.js';
+import { PorPartes, cuandoEste } from '../partes.jsx';
 
 const Equis = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>;
 const Bocina = ({ mudo }) => <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M1 8h5l7-6v20l-7-6H1z" fill="currentColor" />{mudo ? <path d="M17 8l7 8M24 8l-7 8" stroke="currentColor" strokeWidth="3" fill="none" /> : <path d="M17 7q4 5 0 10M20.500 3.500q7 8.500 0 17" stroke="currentColor" strokeWidth="2.600" fill="none" />}</svg>;
 /** Baja hasta una sección de la página (vive en el shadow root) */
 function bajarA(id) {
-  const h = document.getElementById('inicio-nuevo');
-  const el = h && h.shadowRoot ? h.shadowRoot.getElementById(id) : null;
-  if (el) el.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' });
+  cuandoEste(() => { const h = document.getElementById('inicio-nuevo'); return h && h.shadowRoot ? h.shadowRoot.getElementById(id) : null; },
+    (el) => el.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }));
 }
 
 /** Lo que dice de cada video la portada: la ronda y el evento, y cuándo salió */
@@ -71,10 +72,7 @@ function EnPantalla({ liga, picks, abrir, ahora, puertas, abrirCortos, tapado })
       c.remove();
       el.style.setProperty('--al', m + 'px');
     };
-    mide();
-    window.addEventListener('resize', mide);
-    if (document.fonts) document.fonts.ready.then(mide).catch(() => {});
-    return () => window.removeEventListener('resize', mide);
+    return alMedir(el, mide);
   }, [picks, ahora]);
   const fondo = escena(liga, 'escena');
   return (
@@ -139,6 +137,9 @@ function Tira({ className, children, ...resto }) {
 }
 
 const PARTES = { finales: 'vdbu', minutazos: 'vdmi', cortos: 'vdco', tuyas: 'vdtu' };
+/** Se entra con los videos ya puestos: sin esto «En pantalla» aparecía un segundo después y empujaba la página entera para abajo */
+export const antes = () => faltaCatalogo();
+
 export default function Videos({ liga, ruta, ir }) {
   usarCss('n-videos', css);
   usarCssAnotar();   // la barra de lo que suena es la de Eventos
@@ -314,7 +315,8 @@ export default function Videos({ liga, ruta, ir }) {
   // las flechas de los cortos se apagan en las puntas
   const [punta, setPunta] = useState([true, false]);
   const midePunta = () => { const el = rodillo.current; if (el) { const a = el.scrollLeft < 9, b = el.scrollLeft + el.clientWidth > el.scrollWidth - 9; setPunta((p) => (p[0] === a && p[1] === b ? p : [a, b])); } };
-  useEffect(midePunta, [fila.length]);
+  useEffect(() => trasAcomodar(rodillo.current, midePunta), [fila.length]); // eslint-disable-line react-hooks/exhaustive-deps
+  const ponRodillo = useCallback((el) => { rodillo.current = el; if (el) trasAcomodar(el, midePunta); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <main className="vd" id="vdm">
@@ -382,6 +384,7 @@ export default function Videos({ liga, ruta, ir }) {
         </div>
       </div></section>
 
+      <PorPartes primero={0}>
       {fila.length ? (
         <section className="vd-co" id="vdco" aria-labelledby="vdc1">
           <div className="an vd-cb">
@@ -392,7 +395,7 @@ export default function Videos({ liga, ruta, ir }) {
               <button type="button" aria-label="Más cortos" disabled={punta[1]} onClick={() => mueve(1)}><Flecha d={DER} /></button>
             </div>
           </div>
-          <div className="vd-ro" ref={rodillo} role="group" aria-label="Cortos" tabIndex={0} onScroll={midePunta}>
+          <div className="vd-ro" ref={ponRodillo} role="group" aria-label="Cortos" tabIndex={0} onScroll={midePunta}>
             {fila.map((x) => (
               <button type="button" key={x.i} onClick={() => abrirCorto(x, '', fila)}>
                 <Mini x={x} alta sello={false} /><b>{nombreDe(x)}</b><small>{[RONDAS[x.r], x.sv ? siglaDe(x.sv) : x.canal].filter(Boolean).join(', ')}</small>
@@ -419,6 +422,7 @@ export default function Videos({ liga, ruta, ir }) {
 
       <Tuyas liga={liga} ir={ir} />
       <Suma dc={dc} sumadas={cat.sumadas} />
+      </PorPartes>
 
       <VentanaVideo v={video} mios={mios} ahora={ahora} alCerrar={cerrarVideo} abrir={(y) => abrir(y)} alSv={alSv} />
       <VentanaCortos c={cortos} todo={todo} mios={mios} ahora={ahora} alCerrar={cerrarCortos} fuente={otraFuente} abrir={(y, f) => (y.co ? abrirCorto(y, f || '') : abrir(y))} alSv={alSv} mover={(i) => setCortos((c) => (c ? Object.assign({}, c, { i }) : c))} ir={ir} />

@@ -8,9 +8,9 @@ import camino from './camino.css?inline';
 import css from './ruleta.css?inline';
 import { RC, RD } from './ruleta_partes.js';
 import { Semana } from './semana.jsx';
+import { quieto } from '../anima.js';
 
 const pt = (a, q) => { const w = (a * Math.PI) / 180; return (128 + q * Math.sin(w)).toFixed(1) + ' ' + (128 - q * Math.cos(w)).toFixed(1); };
-const quieto = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
 const son = () => { try { return localStorage.getItem('lg:rul-son') !== '0'; } catch (e) { return true; } };
 
 // ── el sonido: el tic de la aguja y el acorde de ganar, hechos aquí (nada que bajar) ──

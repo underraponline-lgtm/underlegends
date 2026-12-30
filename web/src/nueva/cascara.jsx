@@ -5,6 +5,7 @@
 // lo resuelve el primer script de la página, con una recarga.
 // ⚠️ Lo que flota abajo (`flotantes.jsx`) se dibuja sólo con dato real: un Drop por abrir, la radio si está prendida.
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { usePresencia } from '../anima.js';
 import Volver from './volver.jsx';
 import { limpio, norm, num, siglaDe } from '../liga.js';
 import { RED_NOMBRE, RED_SVG } from '../redes_ico.jsx';
@@ -13,6 +14,7 @@ import { TuNivel, TusFilas, VentanaNivel } from './tu.jsx';
 import { VentanaPremium, useYaPremium } from './premium.jsx';
 import { RedesPremio, useRedesPremio } from './redes_premio.jsx';
 import { Abajo, useBarra } from './barra.jsx';
+import { useYendo } from './mueve.js';
 import { DePrueba } from './probando.jsx';
 import { esQuieta } from './rutas.js';
 import { quiereCamino } from './una_dia.js';
@@ -119,7 +121,7 @@ const SIN_LEMA = ['', 'videos', 'ranking', 'cuenta', 'ajustes'];
 function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ulaya }) {
   const [mega, setMega] = useState(-1);
   const caja = useRef(null);
-  const marcada = DE_MENU[ruta.pagina] || '';
+  const marcada = DE_MENU[useYendo(ruta.pagina)] || '';
   const yaPremium = useYaPremium();
   const barra = useBarra(caja, mega, setMega, marcada);
   const enVivo = !!(liga.d && liga.vivo().length);
@@ -134,7 +136,10 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
     return () => { W.removeEventListener('keydown', tecla); W.removeEventListener('pointerdown', afuera); };
   }, [mega]);
   const va = (r) => { barra.quieto(); setMega(-1); ir(r); };
-  const G = mega >= 0 ? MENU[mega] : null;
+  // al cerrarse, el menú se despide con lo que tenía
+  const [verG, saleG] = usePresencia(mega >= 0, 120), ultG = useRef(null);
+  if (mega >= 0) ultG.current = MENU[mega];
+  const G = verG ? ultG.current : null;
   return (
     <header className="cab" ref={caja}>
       <div className="an">
@@ -168,11 +173,12 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
         ) : <button type="button" className="yo ulen" aria-current={ruta.pagina === 'verificar' ? 'page' : undefined} onClick={() => va('verificar')}>Entrar</button>}
       </div>
       {G && G[2] ? (
-        <div className="meg" id="meg" {...barra.menu}><div className="mg"><DibujoMenu key={G[0]} liga={liga} t={G[0]} /><ul>
+        <div className={'meg' + (saleG ? ' sale' : '')} id="meg" {...barra.menu}><div className="mg"><DibujoMenu key={G[0]} liga={liga} t={G[0]} /><ul>
           {G[2].map(([a, r, x]) => <li key={a + r}><button type="button" onClick={() => va(r)}><b className="gr">{a}</b>{x}</button></li>)}
         </ul></div></div>
       ) : null}
       <BarraTema liga={liga} />
+      <span className="mv-tr" aria-hidden="true"><i /></span>
     </header>
   );
 }
@@ -192,10 +198,11 @@ function MenuEntero({ abierto, dc, ir, onCerrar, onPremium, conUlaya }) {
     raiz.style.overflow = 'hidden';
     return () => { W.removeEventListener('keydown', tecla); atras.forEach((x) => { x.inert = false; }); raiz.style.overflow = ov; };
   }, [abierto, onCerrar]);
-  if (!abierto) return null;
+  const [ver, sale] = usePresencia(abierto, 140);
+  if (!ver) return null;
   const va = (r) => { onCerrar(); ir(r); };
   return (
-    <div className="lis" id="lis"><nav aria-label="Menú" id="lin">
+    <div className={'lis' + (sale ? ' sale' : '')} id={sale ? undefined : 'lis'} inert={sale ? '' : undefined}><nav aria-label="Menú" id="lin">
       {MENU.filter((x) => x[1]).map(([t, r, sub]) => (sub ? (
         <div key={t} className="nv-lin-g">
           <button type="button" className="gr" aria-expanded={cual === t} onClick={() => setCual(cual === t ? '' : t)}>{t}</button>

@@ -24,8 +24,10 @@ import { linksDe, useAhora } from '../../ahora_mismo.jsx';
 import { abrirPrimero, useDrops } from '../../drops.jsx';
 import { Boton, Cara, Escudo, Foto, Hoja, escena } from '../piezas.jsx';
 import { AltoFijo } from '../alto.jsx';
-import { trasAcomodar } from '../medida.js';
-import { PorPartes } from '../partes.jsx';
+import { trasAcomodar, trasLetras } from '../medida.js';
+import { PorPartes, cargando } from '../partes.jsx';
+import { perezosa } from '../perezosa.js';
+import { faltaAnotarse } from './anotarse_estado.js';
 import { callaBeat, suenaBeat } from './lobby_beat.js';
 import { VentanaRapear, svDe } from './lobby_rapea.jsx';
 import { Portada } from './lobby_portada.jsx';
@@ -35,10 +37,17 @@ import { estadoLiga } from './ligas_util.jsx';
 import { CuadroLigas, LosQueMandan, MiCrew, Noticias, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 import { bajarPlazas, plazasListas } from '../plazas_datos.js';
+import { quieto } from '../../anima.js';
 
 // las historias se bajan aparte, con el Lobby ya dibujado; mientras tanto (o si fallan) quedan los servidores solos
 const AlInicio = lazy(() => import('./lobby_promo.jsx').catch(() => ({ default: () => null })));
-const Historias = lazy(() => import('../historias.jsx').catch(() => ({ default: () => null })));
+const Historias = perezosa(() => import('../historias.jsx').catch(() => ({ default: () => null })));
+
+/** Al llegar desde otra página se espera (poco) lo que cambiaría la primera pantalla a la vista: tus historias y si ya te anotaste */
+export const antes = () => {
+  const h = Historias.falta(), a = faltaAnotarse();
+  return h || a ? Promise.all([h, a && Promise.race([a, new Promise((ok) => { setTimeout(ok, 700); })])]) : null;
+};
 
 /** El nombre de una sala sin sus adornos de adelante («・ Cypher», «⌈⌋ 1vs1»). */
 const canal = (n) => { const t = limpio(n); return t.replace(/^[^\p{L}\p{N}]+/u, '') || t; };
@@ -124,9 +133,10 @@ function Comunidades({ liga, ir }) {
     const o = new MutationObserver(() => { no(); no = trasAcomodar(c, mira); }); o.observe(c, { childList: true, subtree: true });
     return () => { c.removeEventListener('scroll', mira, true); W.removeEventListener('resize', mira); o.disconnect(); no(); };
   }, []);
-  const mover = (d) => { const u = caja.current && caja.current.querySelector('ul'); if (u) u.scrollBy({ left: d * u.clientWidth * 0.7, behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); };
-  const [listo, setListo] = useState(false);
-  useEffect(() => { const r = setTimeout(() => setListo(true), 600); return () => clearTimeout(r); }, []);
+  const mover = (d) => { const u = caja.current && caja.current.querySelector('ul'); if (u) u.scrollBy({ left: d * u.clientWidth * 0.7, behavior: quieto() ? 'instant' : 'smooth' }); };
+  // con la pantalla de carga puesta, las historias se arman un poco después; al volver de otra página ya están bajadas y salen de una vez
+  const [listo, setListo] = useState(() => !cargando() && !Historias.falta());
+  useEffect(() => { if (listo) return undefined; const r = setTimeout(() => setListo(true), 600); return () => clearTimeout(r); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!svs.length) return null;
   const solos = (
     <>
@@ -187,8 +197,8 @@ function Nombre({ texto, alMedir, letra, tope }) {
     let an = W.innerWidth;
     const f = () => { if (W.innerWidth !== an) { an = W.innerWidth; cabe(); } };
     W.addEventListener('resize', f);
-    if (faltaba) document.fonts.ready.then(() => { if (vive) cabe(); }).catch(() => {});
-    return () => { vive = false; no(); W.removeEventListener('resize', f); };
+    const nl = faltaba ? trasLetras(cabe) : null;
+    return () => { vive = false; no(); if (nl) nl(); W.removeEventListener('resize', f); };
   }, [lineas, alMedir, letra, tope]);
   const tilde = /[ÁÉÍÓÚÑáéíóúñ]/.test(lineas[0] || '');
   return <h1 className={'nom gr' + (lineas.length > 1 ? ' dos' : '') + (letra ? ' pro' : tilde ? ' lb-tilde' : '')} style={letra ? { fontFamily: "'" + letra + "',Anton,sans-serif" } : undefined} ref={ref}>{lineas.map((x, i) => <span key={i}>{x}</span>)}</h1>;
@@ -671,12 +681,12 @@ function SuenaAhora({ liga, salas, fijas: F, dc }) {
       const h = Math.max(...cinco.split('|').map((t) => { g.textContent = t; return c.offsetHeight; }));
       c.remove(); m.style.minHeight = h + 'px';
     };
-    let no = trasAcomodar(m, mide);
+    const no = trasAcomodar(m, mide);
     let an = W.innerWidth;
     const f = () => { if (W.innerWidth !== an) { an = W.innerWidth; mide(); } };
     W.addEventListener('resize', f);
-    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (m.isConnected) { no(); no = trasAcomodar(m, mide); } }).catch(() => {});
-    return () => { no(); W.removeEventListener('resize', f); };
+    const nl = trasLetras(mide);
+    return () => { no(); nl(); W.removeEventListener('resize', f); };
   }, [cinco]);
   if (!salas.length && !F.length) return null;
   if (!salas.length) {

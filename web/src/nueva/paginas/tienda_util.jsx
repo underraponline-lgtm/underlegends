@@ -161,15 +161,30 @@ export function useFotosVivas(ref) {
 export const YO_VACIO = { saldo: 0, prem: false, jugo: false, verificado: false, inv: [], puesto: {}, deseos: [], deseo_publico: false,
   colecciones: {}, numeros: {}, regalos_quedan: 0, regalos: [] };
 const postAnon = (ruta) => fetch(ruta, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"anon":1}' }).then((r) => r.json());
+// lo último que contestó, para volver a entrar sin «Cargando»: se ve al instante y se refresca atrás
+let ULTIMA = { id: null, t: 0, S: null }, VIENE = null;    // `VIENE`: `{id, p}`, el pedido que ya salió, para no hacerlo dos veces
+const armada = (j) => (j.yo ? Object.assign({}, j, { yo: Object.assign({}, YO_VACIO, j.yo) }) : Object.assign({}, j, { yo: YO_VACIO, anon: true }));
+/** Lo que falta para dibujar la Tienda entera (los datos y el arte): una promesa, o `null` si ya está todo. Se pide mientras se va la otra página */
+export function faltaTienda(dc) {
+  const id = (dc && dc.id) || '';
+  if (ULTIMA.id === id) return leerArte() ? null : bajaArte(!!ULTIMA.S.anon).catch(() => null);
+  const con = dc && typeof W.conCuenta === 'function';
+  if (!VIENE || VIENE.id !== id) {
+    const p = (con ? W.conCuenta('/api/avisos/tienda', {}) : postAnon('/api/avisos/tienda')).then((j) => { if (j && j.ok) ULTIMA = { id, t: Date.now(), S: armada(j) }; })
+      .catch(() => null).then(() => { VIENE = null; });
+    VIENE = { id, p };
+  }
+  return Promise.all([VIENE.p, leerArte() ? null : bajaArte(!con)]).catch(() => null);
+}
 /**
  * La Tienda de quien mira: `[S, pedir, reintentar]`. `S`: `null` mientras llega, `{ ok: false }` si no se pudo, y si no lo
  * que contesta el servidor (`{ ok, abierta, cat, yo, arte_v }`; sin cuenta, `yo` vacío y `anon`). Un refresco que falla
  * deja lo último bueno de la misma persona. Con la sesión vencida (401, y sólo 401) se ve como sin cuenta, y no se insiste.
  */
 export function useTienda(dc) {
-  const [S, setS] = useState(null);
   const id = (dc && dc.id) || '';
-  const de = useRef(null), n = useRef(0), ya = useRef(0), vencida = useRef(false);
+  const [S, setS] = useState(() => (ULTIMA.id === id ? ULTIMA.S : null));
+  const de = useRef(ULTIMA.id === id ? id : null), n = useRef(0), ya = useRef(0), vencida = useRef(false);
   const pedir = useCallback(() => {
     const este = ++n.current;
     const falla = () => { if (este >= ya.current) setS((prev) => (prev && prev.ok && de.current === id ? prev : { ok: false })); };
@@ -177,7 +192,9 @@ export function useTienda(dc) {
       if (este < ya.current) return;
       if (!(j && j.ok)) { falla(); return; }
       ya.current = este; de.current = id;
-      setS(j.yo ? Object.assign({}, j, { yo: Object.assign({}, YO_VACIO, j.yo) }) : Object.assign({}, j, { yo: YO_VACIO, anon: true }));
+      const x = armada(j);
+      ULTIMA = { id, t: Date.now(), S: x };
+      setS(x);
     };
     const anon = () => postAnon('/api/avisos/tienda').then(listo).catch(falla);
     if (!dc || typeof W.conCuenta !== 'function') return anon();
@@ -190,7 +207,13 @@ export function useTienda(dc) {
       return undefined;
     }).catch(falla);
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { pedir(); }, [pedir]);
+  useEffect(() => {
+    const falta = () => ULTIMA.id !== id || Date.now() - ULTIMA.t > 4000;
+    let vivo = true;
+    const usa = () => { if (!vivo) return; if (falta()) pedir(); else { de.current = id; setS(ULTIMA.S); } };
+    if (VIENE && VIENE.id === id) VIENE.p.then(usa); else usa();
+    return () => { vivo = false; };
+  }, [pedir]); // eslint-disable-line react-hooks/exhaustive-deps
   const reintentar = useCallback(() => { setS(null); pedir(); }, [pedir]);
   // el saldo no se queda viejo: al volver a la pestaña, y cada 15 s mientras se ve. A los cinco minutos sin tocarla, cada
   // minuto; en cuanto te mueves, al instante (lo mismo que `QUIETA_MS` de ../../tienda2.jsx)
@@ -216,7 +239,21 @@ export function useTienda(dc) {
   return [S, pedir, reintentar];
 }
 
-function leerArte() { try { return JSON.parse(sessionStorage.getItem('lg:tienda-arte') || 'null'); } catch (e) { return null; } }
+// el arte, ya leído: es un texto grande, y leerlo de la memoria del navegador en cada entrada costaba
+let ARTE = null;
+function leerArte() {
+  if (ARTE) return ARTE;
+  try { ARTE = JSON.parse(sessionStorage.getItem('lg:tienda-arte') || 'null'); } catch (e) { ARTE = null; }
+  return ARTE;
+}
+let arteP = null;
+const bajaArte = (anon) => arteP || (arteP = Promise.resolve(anon || typeof W.conCuenta !== 'function' ? postAnon('/api/avisos/tienda-arte') : W.conCuenta('/api/avisos/tienda-arte', { v: '' })).then((j) => {
+  if (!(j && j.ok && j.p)) return null;
+  ARTE = { v: j.v, css: j.css, p: j.p };
+  try { sessionStorage.setItem('lg:tienda-arte', JSON.stringify(ARTE)); } catch (e) { /* igual */ }
+  usarCss('tienda-arte-' + ARTE.v, ARTE.css);
+  return ARTE;
+}).finally(() => { arteP = null; }));
 /** El arte de la Tienda (los moldes de cada pieza y su CSS), una vez por versión: `{ v, css, p }`, `null` mientras llega o `{ mal }` si no se pudo. Es el mismo pedido y la misma copia que usa la de hoy */
 export function useArte(v, anon) {
   const [A, setA] = useState(() => { const c = leerArte(); return c && c.v === v ? c : null; });
@@ -228,16 +265,7 @@ export function useArte(v, anon) {
     // a la tercera se dice que no se pudo (`mal`): sin esto la Tienda se quedaba en «Cargando» para siempre
     const seguir = () => { if (!vivo) return; if (++veces < 3) otra = setTimeout(pide, 2500 * veces); else setA({ mal: true }); };
     const pide = () => {
-      const p = anon || typeof W.conCuenta !== 'function' ? postAnon('/api/avisos/tienda-arte') : W.conCuenta('/api/avisos/tienda-arte', { v: '' });
-      Promise.resolve(p).then((j) => {
-        if (!vivo) return;
-        if (j && j.ok && j.p) {
-          const a = { v: j.v, css: j.css, p: j.p };
-          try { sessionStorage.setItem('lg:tienda-arte', JSON.stringify(a)); } catch (e) { /* igual */ }
-          usarCss('tienda-arte-' + a.v, a.css);
-          setA(a);
-        } else seguir();
-      }).catch(seguir);
+      bajaArte(anon).then((a) => { if (!vivo) return; if (a) setA(a); else seguir(); }).catch(seguir);
     };
     pide();
     return () => { vivo = false; clearTimeout(otra); };

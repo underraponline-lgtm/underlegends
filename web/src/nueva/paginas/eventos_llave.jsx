@@ -20,6 +20,7 @@ import { BajarAudio, BarraSonando, FilaBatalla, alternar, enOrden, mover, quienI
 import { llano, miniatura, partir, useCatalogo } from './videos_datos.jsx';
 import { esDoble } from '../../arriba.jsx';
 import { useAltoDe } from '../alto.jsx';
+import { alMedir } from '../medida.js';
 
 const Moderar = lazy(() => import('../moderar.jsx'));
 const Doble = lazy(() => import('./llave_doble.jsx').then((m) => ({ default: m.DobleEnVentana })));
@@ -349,10 +350,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, a
       const w = p.clientWidth, s = p.scrollWidth;
       if (s > w && w > 0) p.style.setProperty('--k', Math.floor((w / s) * 990) / 1000);
     };
-    f();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(f);
-    W.addEventListener('resize', f);
-    return () => W.removeEventListener('resize', f);
+    return n == null ? undefined : alMedir(ref.current, f);
   }, [n, L]);
   useLayoutEffect(() => {
     const f = () => lineas(llRef.current, sg);

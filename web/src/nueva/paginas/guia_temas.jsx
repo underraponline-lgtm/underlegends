@@ -11,9 +11,9 @@ import TAGS from '../../tags_catalogo.json';
 import { Cara } from '../piezas.jsx';
 import { BUSCA, COMO, MIDE, NOTAS, PAGINAS, PIDE } from './guia_textos.jsx';
 import { CARTAS, DURA, LLAVES, NOMBRE_CARTA, RAREZA, destino, nombreTag, puestoLargo, quienCon, rico } from './guia_util.jsx';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
-const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 const img = (liga, f) => (liga.d.r2 ? liga.d.r2 + '/web/' + f + '.webp' : '');
 
 // ── cuatro tarjetas: se toca un número y se lee qué es ──

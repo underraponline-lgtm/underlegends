@@ -11,6 +11,8 @@ import { pedirLigas } from '../../ligas_datos.js';
 import { Boton, Cara, Escudo, useLiga } from '../piezas.jsx';
 import { TagsCtx } from '../tags.js';
 import { errExtra, extra, useExtras } from '../extras.js';
+import { quieto } from '../../anima.js';
+export { quieto };
 
 export const W = typeof window !== 'undefined' ? window : {};
 
@@ -25,7 +27,6 @@ export const ESCENAS = {
 export const escenaLg = (liga, k) => (liga && liga.d && liga.d.r2 && ESCENAS[k] ? liga.d.r2 + '/' + ESCENAS[k] : '');
 /** El fondo de una portada: el degradado de la maqueta encima de la imagen (si hay) */
 export const fondoH = (u, grad) => ({ backgroundImage: (grad || 'linear-gradient(90deg,rgba(3,3,4,.94) 0 32%,rgba(3,3,4,.45) 66%,rgba(3,3,4,.62)),linear-gradient(0deg,#030304 1%,transparent 40%)') + (u ? ",url('" + u + "')" : '') });
-export const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 export const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 export const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 export const coma = (x) => String(x == null ? '' : x).replace('.', ',');

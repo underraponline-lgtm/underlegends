@@ -9,6 +9,7 @@ import { abrirTemas, errExtra, extra, ponerTema, probando, probarTema, temaPuest
 import { Boton, Escudo } from './piezas.jsx';
 import { PRECIO_TEMA, TEMAS, esDeLiga, varsTema } from './temas.js';
 import { Ventana } from './ventana.jsx';
+import { riega } from './mueve.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const IDS = [''].concat(Object.keys(TEMAS));
@@ -98,7 +99,7 @@ export function TuTema({ liga, dc, cerrar }) {
     <div id="ftyo"><h3 className="gr tm-h">Tu tema</h3>
       <button type="button" className="tm-a" style={varsTema(id, liga.d.r2, true)} onClick={() => { cerrar(); setTimeout(() => abrirTemas(), 0); }}><span><b className="gr">{gusto ? 'A tu gusto' : lugarTema(id)}</b><small>{gusto ? 'Lo armaste tú' : nomTema(liga, id)}</small></span><i>Cambiar</i></button>
       <div className="tm-m" role="group" aria-label="Los que ya son tuyos">{mios(liga, E).map((x) => (
-        <button type="button" key={x || 'liga'} aria-pressed={!gusto && id === x} aria-label={nomTema(liga, x)} title={nomTema(liga, x)} onClick={() => ponerTema(x)}>{x && !esDeLiga(x) ? <Escudo sv={x} t={40} /> : <i style={{ background: 'linear-gradient(135deg,' + (x ? TEMAS[x][0] : '#e41373') + ' 50%,' + (x ? TEMAS[x][1] : '#29b298') + ' 50%)' }} />}</button>))}
+        <button type="button" key={x || 'liga'} aria-pressed={!gusto && id === x} aria-label={nomTema(liga, x)} title={nomTema(liga, x)} onClick={(e) => riega(e, () => ponerTema(x))}>{x && !esDeLiga(x) ? <Escudo sv={x} t={40} /> : <i style={{ background: 'linear-gradient(135deg,' + (x ? TEMAS[x][0] : '#e41373') + ' 50%,' + (x ? TEMAS[x][1] : '#29b298') + ' 50%)' }} />}</button>))}
         <span>{miSv(liga) ? '' : 'Elige qué servidor representas y su tema te sale gratis.'}</span></div></div>
   );
 }

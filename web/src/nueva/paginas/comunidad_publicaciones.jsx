@@ -10,9 +10,11 @@ import { miReaccion, reaccionesDe, useAplausos } from '../../aplausos.js';
 import { autorDe, delHilo, pjDe, useComentarios } from '../../comentarios.jsx';
 import { usePase } from '../../pase.js';
 import { Boton, Cara } from '../piezas.jsx';
+import { PorPartes, cuandoEste } from '../partes.jsx';
 import { SIN_NOMBRE, diaCorto, escena, useLista } from './eventos_util.jsx';
 import { ImgVideo, OirEvento, VerVideo, formaDe } from './comunidad_oir.jsx';
 import { Copia, Flecha, HUB, Img, ImgTarjeta, W, aTarjeta, cls, entrar, llano, mayus, quieto, tieneTarjeta } from './comunidad_util.jsx';
+import { salpica } from '../mueve.js';
 
 const Palma = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" aria-hidden="true"><path d="M7 11v9H3v-9zM7 11l4-8c2 0 3 1 3 3l-1 4h6c1 0 2 1 2 2l-2 7c0 1-1 1-2 1H7" /></svg>;
 const Globo = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h18v13H11l-5 4v-4H3z" /></svg>;
@@ -250,7 +252,7 @@ function Hilo({ liga, x, E, redibuja }) {
                   <button type="button" className="ft-rs" onClick={() => { if (!pide()) return; setResp(c); if (caja.current) caja.current.focus({ preventScroll: true }); }}>
                     Responder<span className="ocu"> a {nombre}</span></button>
                   {c.c && !mio && (yo || n) ? (
-                    <button type="button" className="ft-rs mg7" aria-pressed={meG} disabled={!yo} onClick={() => gusta(c)}>{meG ? 'Te gusta' : 'Me gusta'}{n ? ' ' + n : ''}</button>
+                    <button type="button" className="ft-rs mg7" aria-pressed={meG} disabled={!yo} onClick={(e) => { if (!meG) salpica(e.currentTarget); gusta(c); }}>{meG ? 'Te gusta' : 'Me gusta'}{n ? ' ' + n : ''}</button>
                   ) : c.c && n ? <span className="ft-rs mg7">{n === 1 ? 'A 1 le gusta' : 'A ' + n + ' les gusta'}</span> : null}
                 </span>
               </p>
@@ -701,8 +703,9 @@ export default function Publicaciones({ liga, ruta, ir }) {
     if (i < 0) return undefined;
     setMas((m) => Math.max(m, Math.ceil((i + 1) / porPagina())));
     setAbierta(foco);
-    const t = setTimeout(() => { const el = pared.current && pared.current.querySelector('#pub-' + foco); if (el) el.scrollIntoView({ block: 'center' }); }, 120);
-    return () => clearTimeout(t);
+    let deja = null;
+    const t = setTimeout(() => { deja = cuandoEste(() => pared.current && pared.current.querySelector('#pub-' + foco), (el) => el.scrollIntoView({ block: 'center' })); }, 120);
+    return () => { clearTimeout(t); if (deja) deja(); };
   }, [foco, todos.length]); // eslint-disable-line react-hooks/exhaustive-deps
   const cuenta = (k) => (k ? todos.filter((x) => x.f === k).length : todos.length);
   const pag = porPagina();
@@ -748,6 +751,7 @@ export default function Publicaciones({ liga, ruta, ir }) {
   }, [todos, liga, hoyK]);
   return (
     <>
+      <PorPartes primero={W.innerWidth > 740 ? 3 : 2}>
       <Entrada liga={liga} xs={destacadas} A={A} P={P} E={E} ir={ir} bajar={bajar} redibuja={redibuja} oyen={oyen} alOir={setOir} />
       <Felicitalos liga={liga} xs={todos} A={A} P={P} />
       <section className="cm-b" ref={pared} aria-labelledby="cmt3"><div className="an">
@@ -857,6 +861,7 @@ export default function Publicaciones({ liga, ruta, ir }) {
           </div>
         </div></section>
       ) : null}
+      </PorPartes>
       {oir ? <OirEvento liga={liga} ll={oir.it.ll} sv={oir.sv} nombre={nombreEv(oir.it.ev, oir.it.ll)} alCerrar={() => setOir(null)} /> : null}
       {ver >= 0 && promos[ver] ? <VerVideo lista={promos} i={ver} nota={notaPremio} alCambiar={(i) => mirar(promos[i])} alCerrar={() => setVer(-1)} /> : null}
     </>

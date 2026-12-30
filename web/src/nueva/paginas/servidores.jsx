@@ -7,14 +7,18 @@
 //   #/socios/sumar            Agrega tu servidor de Discord
 //   #/socio  (#/socio?sv=X)   Tu panel (el que mandan los avisos del bot)
 // La página de cada servidor (`#/sv/<SIGLA>`) es de Perfiles: aquí sólo se enlaza.
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './servidores.css?inline';
 import TABLA from '../rutas.json';
 import Muro from './servidores_muro.jsx';
+import { perezosa } from '../perezosa.js';
 
-const Sumar = lazy(() => import('./servidores_sumar.jsx'));
-const Panel = lazy(() => import('./servidores_panel.jsx'));
+const Sumar = perezosa(() => import('./servidores_sumar.jsx'));
+const Panel = perezosa(() => import('./servidores_panel.jsx'));
+const vistaDe = (ruta) => (ruta.pagina === 'socio' ? 'pa' : ruta.partes[0] === 'sumar' ? 'su' : 'sv');
+/** La parte que esa dirección abre, si todavía no bajó (`perezosa.js`) */
+export function antes(ruta) { const v = vistaDe(ruta); return v === 'sv' ? null : (v === 'su' ? Sumar : Panel).falta(); }
 
 /** Las escenas de la maqueta que hoy no están publicadas: su ruta dentro del R2 público. Mientras no estén, la sección
  *  va sin fondo (la imagen que no carga no se dibuja) */
@@ -27,7 +31,7 @@ const TITULO = { sv: 'Servidores', su: 'Agrega tu servidor', pa: 'Tu panel' };
 
 export default function Servidores({ liga, ruta, ir }) {
   usarCss('n-servidores', css);
-  const vista = ruta.pagina === 'socio' ? 'pa' : ruta.partes[0] === 'sumar' ? 'su' : 'sv';
+  const vista = vistaDe(ruta);
   useEffect(() => { document.title = TITULO[vista] + ' · Under Legends'; }, [vista]);
   // la pestaña en la que estás queda a la vista sola (en celular la barra se desliza de costado)
   const barra = useRef(null);

@@ -7,6 +7,7 @@ import { nombreDe, nombreLiga, todasLasLigas, useCompetencias } from '../../comp
 import { Boton } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { Car, cierraEl, enPalabras } from './ligas_util.jsx';
+import { quieto } from '../../anima.js';
 
 const W = typeof window === 'undefined' ? {} : window;
 const HORAS = [12, 14, 17, 19, 21];
@@ -100,7 +101,7 @@ function Cuadro({ liga, m, l, n, ocupadas, suele, pide }) {
 export function AcordarLink() {
   const [n, setN] = useState(HAY.n);
   useEffect(() => { HAY.oyen.add(setN); return () => { HAY.oyen.delete(setN); }; }, []);
-  return n ? <button type="button" className="lk" onClick={(e) => { const x = e.currentTarget.getRootNode().getElementById('acordar'); if (x) x.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); }}>Acordar la hora</button> : null;
+  return n ? <button type="button" className="lk" onClick={(e) => { const x = e.currentTarget.getRootNode().getElementById('acordar'); if (x) x.scrollIntoView({ behavior: quieto() ? 'instant' : 'smooth' }); }}>Acordar la hora</button> : null;
 }
 const HAY = { n: 0, oyen: new Set() };
 

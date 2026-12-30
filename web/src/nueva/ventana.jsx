@@ -4,6 +4,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { usarCss } from '../css.js';
 import css from './ventana.css?inline';
+import { despide } from './mueve.js';
 
 const COL = ['#ffd84d', '#f6f6f6', '#e41373', '#29b298', '#0b0b0d'];
 /** Las tiras que caen al terminar algo bueno */
@@ -16,7 +17,7 @@ export function Ventana({ abierta, alCerrar, k = 'v', v, titulo, p, paso, classN
   usarCss('n-ventana', css);
   const ref = useRef(null), tit = useRef(null), de = useRef(null), cierra = useRef(alCerrar), antes = useRef(''), afuera = useRef(false), dedo = useRef(null);
   cierra.current = alCerrar;
-  const pide = () => { const d = ref.current; if (d && d.open) d.close(); };
+  const pide = () => { const d = ref.current; if (d && d.open) despide(d, () => { if (d.open) d.close(); }); };
   useLayoutEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -35,7 +36,7 @@ export function Ventana({ abierta, alCerrar, k = 'v', v, titulo, p, paso, classN
     // deslizar hacia abajo la cierra (sólo en el teléfono, y con la lista arriba del todo)
     const baja = (e) => { const c = e.target.closest('.fd-c'); dedo.current = window.innerWidth > 740 || (c && c.scrollTop > 0) || e.target.closest('input,textarea,select') ? null : [e.touches[0].clientY, 0]; };
     const mueve = (e) => { const q = dedo.current; if (!q) return; q[1] = e.touches[0].clientY - q[0]; d.style.transition = 'none'; d.style.translate = '0 ' + Math.max(0, q[1]) + 'px'; };
-    const suelta = () => { const q = dedo.current; dedo.current = null; if (!q) return; d.style.transition = ''; d.style.translate = ''; if (q[1] > 90) d.close(); };
+    const suelta = () => { const q = dedo.current; dedo.current = null; if (!q) return; d.style.transition = ''; if (q[1] > 90) despide(d, () => { if (d.open) d.close(); }); else d.style.translate = ''; };
     d.addEventListener('close', alCierre);
     d.addEventListener('touchstart', baja, { passive: true });
     d.addEventListener('touchmove', mueve, { passive: true });
@@ -45,6 +46,7 @@ export function Ventana({ abierta, alCerrar, k = 'v', v, titulo, p, paso, classN
   const borde = (e) => { const q = ref.current.getBoundingClientRect(); return e.target === ref.current && (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom); };
   return (
     <dialog ref={ref} className={'fdw k' + k + (className ? ' ' + className : '')} aria-label={typeof titulo === 'string' ? titulo : undefined}
+      onCancel={(e) => { if (e.target === ref.current) { e.preventDefault(); pide(); } }}
       onPointerDown={(e) => { afuera.current = borde(e); }} onClick={(e) => { if (afuera.current && borde(e)) pide(); }}>
       {abierta ? (
         <><div className="fd-v">{v}</div><div className="fd-c"><h2 className="gr" tabIndex={-1} ref={tit}>{titulo}</h2>{children}</div>{p ? <div className="fd-p">{p}</div> : null}

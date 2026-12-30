@@ -6,6 +6,7 @@ import { useAltoDe } from '../alto.jsx';
 import { ju } from './eventos_util.jsx';
 import { Persona } from './entidad_util.jsx';
 import { nr, partes } from './llave_forma.js';
+import { alMedir } from '../medida.js';
 
 /** El nombre de un lado, con el nombre oficial de cada uno: «A y B» si es un equipo */
 export const nomLado = (liga, s) => ju(partes(s).map((x) => liga.aka(x)));
@@ -53,10 +54,7 @@ export function Columnas({ R, on, id, raya = false, h: H = 'h3', cruce }) {
   useLayoutEffect(() => {
     if (!raya) return undefined;
     const f = () => rayas(z.current);
-    f();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(f);
-    window.addEventListener('resize', f);
-    return () => window.removeEventListener('resize', f);
+    return alMedir(z.current, f);
   });
   const n = R.length;
   return (

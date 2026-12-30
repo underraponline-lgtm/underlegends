@@ -12,9 +12,9 @@ import { crewDe, useCrews } from '../../crews.js';
 import { NuevaHistoria, borrarHistoria, fondoH, haceH, useHistorias } from '../mi_historia.jsx';
 import { arteDe, loTuyo } from '../historia_nueva.jsx';
 import { CaraN, Tj, cl, coma, fechaL, nomEvento, rangoDe, tuSu } from './perfiles_util.jsx';
+import { quieto } from '../../anima.js';
 
 const esVideo = (v) => Array.isArray(v) && /^[\w-]{6,20}$/.test(String(v[0] || ''));
-const quieto = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /** La ventana: una lámina por vez; tocar la mitad derecha avanza, la izquierda vuelve, y al final pasa al círculo que sigue */
 function Ventana({ M, m0, alCerrar, alAgregar, alBorrar }) {

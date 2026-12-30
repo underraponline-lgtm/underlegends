@@ -4,18 +4,29 @@
 // con las que de verdad existen) y el primer script de la página (`web/montar.py`), que decide con ella si esta visita abre
 // la página nueva o la de hoy. Una ruta que no está ahí abre la página de hoy, entera.
 // ⚠️ Una página se registra sola al existir su archivo `paginas/<nombre>.jsx`: sin archivo, su ruta sigue siendo de hoy.
-import { lazy } from 'react';
+import { perezosa } from './perezosa.js';
 import TABLA from './rutas.json';
 
 // cada página, en su pedazo. Las partes de una página (`eventos_llave.jsx`) no son páginas: van con la suya
 const ARCHIVOS = import.meta.glob(['./paginas/*.jsx', '!./paginas/*_*.jsx']);
 
+const LISTO = {};
+
 /** `{ nombre: Componente perezoso }` de las páginas que existen */
 export const PAGINAS = {};
 Object.keys(ARCHIVOS).forEach((ruta) => {
   const m = /\/([a-z0-9]+)\.jsx$/.exec(ruta);
-  if (m) PAGINAS[m[1]] = lazy(ARCHIVOS[ruta]);
+  if (!m) return;
+  const n = m[1];
+  PAGINAS[n] = perezosa(() => ARCHIVOS[ruta]().then((x) => { LISTO[n] = x; return x; }));
 });
+
+/** Lo que falta bajar para dibujar esa dirección entera, la página y sus partes: una promesa, o `null` si ya está todo */
+export function faltaDe(ruta) {
+  const n = ruta.nombre, sus = (m) => (m && m.antes ? m.antes(ruta) : null);
+  if (!n || !PAGINAS[n]) return null;
+  return LISTO[n] ? sus(LISTO[n]) : PAGINAS[n].falta().then(sus);
+}
 
 /** El primer tramo de la dirección de cada página nueva lista (`''` es el Lobby) */
 export const LISTAS = Object.keys(TABLA.paginas).filter((seg) => PAGINAS[TABLA.paginas[seg]]);

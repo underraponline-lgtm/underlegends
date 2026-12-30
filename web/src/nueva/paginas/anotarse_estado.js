@@ -38,9 +38,11 @@ export function useVueltaAnotar() {
   return ev;
 }
 /** `null` mientras llega; después `{on, ev:[ids], aka, cc, entrar}`. Con `on` falso no se abre la ventana */
+/** Lo que falta para saber en cuáles te anotaste: una promesa, o `null` si ya se sabe (o si no entraste) */
+export const faltaAnotarse = () => (ultimo || !W.DC ? null : pedirEstado());
 /** `pide = false`: sólo mira lo que ya se sabe, sin preguntarle al servidor (el pie de la página) */
 export function useAnotarse(pide = true) {
-  const [a, setA] = useState(pide ? null : ultimo);
+  const [a, setA] = useState(ultimo);      // lo que ya se sabe de esta visita, desde el primer cuadro: al volver, el botón no cambia de texto
   useEffect(() => {
     let vivo = true;
     const f = (x) => { if (vivo) setA(x); };

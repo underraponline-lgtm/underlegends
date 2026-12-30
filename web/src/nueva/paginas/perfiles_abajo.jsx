@@ -20,6 +20,7 @@ import { EscudoCrew } from './comunidad_util.jsx';
 import { SIN_NOMBRE } from './eventos_util.jsx';
 import { Notas, useNotas } from './perfiles_coment.jsx';
 import { CaraN, Tj, aTarjeta, cl, coma, fechaL, nomEvento, plural, corto, rangoDe, tuSu } from './perfiles_util.jsx';
+import { quieto } from '../../anima.js';
 
 const DIAS_N = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
 const MES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -750,7 +751,7 @@ export default function Abajo({ liga, k, f, p, D, dc, esYo, mio, sob, ir, tab0, 
     if (lat) setTab('sob');
     const id = setTimeout(() => {
       const x = caja.current && (caja.current.querySelector('.pf-p-sob [data-sb="' + sob.q + '"]') || caja.current.querySelector('.pf-p-sob'));
-      if (x) x.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (x) x.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' });
     }, 60);
     return () => clearTimeout(id);
   }, [sob]); // eslint-disable-line react-hooks/exhaustive-deps

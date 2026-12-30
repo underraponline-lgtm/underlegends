@@ -5,11 +5,12 @@ import { useEffect, useRef, useState } from 'react';
 import { achicar } from '../../imagen.js';
 import { limpio } from '../../liga.js';
 import { Escudo as EscudoDibujado, escudoDe } from '../../escudo.jsx';
+import { quieto } from '../../anima.js';
+export { quieto };
 
 export const W = typeof window !== 'undefined' ? window : {};
 export const HUB = 'https://underlegends.pages.dev';
 export const cls = (...xs) => xs.filter(Boolean).join(' ');
-export const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 /** Entrar con tu cuenta (`urlLogin` es de bot/paginas/cuenta.js: vuelve a esta misma dirección) */
 export function entrar(modo) { if (W.urlLogin) location.href = W.urlLogin(modo); }
 /** «carta» es la palabra de antes: en la página se dice «tarjeta» */

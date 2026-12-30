@@ -4,6 +4,7 @@
 // ⚠️ «Ahora» y «Sigue» sólo si la llave se rapea en orden (`leerViva()`): si no, se dice lo que falta y no se adivina.
 // ⚠️ Un 5 vidas y una nave de funa no son un cuadro: van con la gente y la lista de batallas. La doble eliminación tiene su página.
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { quieto } from '../../anima.js';
 import { usarCss } from '../../css.js';
 import maqE from './entidad_maq.css?inline';
 import cssE from './entidad.css?inline';
@@ -180,7 +181,7 @@ export default function LlaveViva({ liga, id, ir }) {
   const anot = ev ? liga.anotados(ev).length : 0;
   const dd = aDiscord(liga, ev ? { sv, link: ev.link } : { sv, link: (L.links || [])[0] }, true);
   const irDc = dd ? <Boton href={dd.url}>{'Ir a ' + siglaDe(sv)}</Boton> : null;
-  const alCamino = (s) => { setQl(s); const e = kaR.current; if (e) e.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  const alCamino = (s) => { setQl(s); const e = kaR.current; if (e) e.scrollIntoView({ block: 'nearest', behavior: quieto() ? 'auto' : 'smooth' }); };
   const alaLlave = (e) => bajar(e, 'pfll');
   const fin = libre ? !!L.terminada : F.fin;
   const ultV = libre && libre.bats.length ? libre.bats[libre.bats.length - 1] : null;

@@ -9,6 +9,7 @@ import { limpio, siglaDe, utc } from '../liga.js';
 import { siluetaDe } from '../sin_foto.js';
 import { temaPuesto } from './extras.js';
 import { TEMAS } from './temas.js';
+import { despide } from './mueve.js';
 
 /** La `Liga` de esta visita (`web/src/liga.js`). Dentro de una página nunca es `null` */
 export const LigaCtx = createContext(null);
@@ -96,7 +97,7 @@ export function Hoja({ titulo, fondo = 'negro', abierta, alCerrar, lado = '', et
   // si la página se desmonta con la ventana abierta, no queda nada trabado
   useEffect(() => () => { const d = ref.current; if (d && d.open) { try { d.close(); } catch (e) { /* ya cerrada */ } } }, []);
   const esImagen = /[/.]/.test(fondo || '');
-  const pide = () => { const d = ref.current; if (d && d.open) { try { d.close(); } catch (e) { if (cerrar.current) cerrar.current(); } } };
+  const pide = () => { const d = ref.current; if (d && d.open) despide(d, () => { try { d.close(); } catch (e) { if (cerrar.current) cerrar.current(); } }); };
   return (
     <dialog ref={ref} className={cls('nv-hoja', lado && 'nv-hoja-' + lado, !esImagen && 'nv-f-' + fondo, esImagen && 'nv-f-img', className)}
       aria-label={etiqueta || titulo || 'Ventana'}
@@ -139,6 +140,29 @@ export function Boton({ tono = 'm', onClick, href, cargando = false, chico = fal
  * La cara de alguien, redonda. `k`: su clave; `n`: su nombre (para quien no está en la tabla y para la silueta); `t`: el
  * lado en píxeles (`0`: la medida la pone el CSS de quien la usa). La foto sale de la Liga, que ya respeta «Ocultar mi foto»: sin foto, o si no carga, la silueta.
  */
+// lo que ya se vio en esta visita está en la memoria: al volver a una página sale en el mismo cuadro, sin el hueco de «se está pidiendo»
+const VISTAS = new Set();
+export const trae = (src, lazy = true) => ({ loading: lazy && !VISTAS.has(src) ? 'lazy' : undefined, decoding: VISTAS.has(src) ? 'sync' : 'async', onLoad: () => { VISTAS.add(src); } });
+
+
+/** La imagen que se dibuja cuando `src` cambia SÓLO de versión (`?v=`, `?r=`): la de antes se queda puesta hasta que la nueva termina de
+ *  bajar. Otra persona u otra tarjeta entra de una vez */
+const sinV = (u) => String(u || '').split('?')[0];
+export function useSinHueco(src) {
+  const [ve, setVe] = useState(src);
+  const espera = !!(ve && src && ve !== src && sinV(ve) === sinV(src));
+  useEffect(() => {
+    if (ve === src) return undefined;
+    if (!espera) { setVe(src); return undefined; }
+    const i = new Image();
+    i.onload = () => { VISTAS.add(src); setVe(src); };
+    i.onerror = () => setVe(src);
+    i.src = src;
+    return () => { i.onload = null; i.onerror = null; };
+  }, [src, ve, espera]);
+  return espera ? ve : src;
+}
+
 export function Cara({ n, k, t = 48, className, lazy = true, grande = false }) {
   const liga = useLiga();
   const [mal, setMal] = useState('');
@@ -148,16 +172,16 @@ export function Cara({ n, k, t = 48, className, lazy = true, grande = false }) {
   const usa = src && mal !== src ? src : siluetaDe(nombre);
   return (
     <img className={cls('nv-cara', usa !== src && 'nv-sil', className)} alt="" src={usa} width={t || undefined} height={t || undefined} style={!t ? undefined : /\bev-k\b/.test(className || '') ? { '--z': t + 'px' } : { width: t, height: t }}
-      loading={lazy ? 'lazy' : undefined} decoding="async" data-fk={k || undefined}
+      {...trae(usa, lazy)} data-fk={k || undefined}
       onError={() => { if (usa === src) setMal(src); }} />
   );
 }
 
 /** Una imagen que, si no carga, no deja el cuadrito roto: no se dibuja. `alt` vacío si sólo adorna */
-export function Foto({ src, alt = '', className, lazy = true, ...resto }) {
-  const [mal, setMal] = useState('');
+export function Foto({ src: pide, alt = '', className, lazy = true, ...resto }) {
+  const [mal, setMal] = useState(''), src = useSinHueco(pide);
   if (!src || mal === src) return null;
-  return <img className={cls('nv-foto', className)} src={src} alt={alt} loading={lazy ? 'lazy' : undefined} decoding="async" onError={() => setMal(src)} {...resto} />;
+  return <img className={cls('nv-foto', className)} src={src} alt={alt} {...trae(src, lazy)} onError={() => setMal(src)} {...resto} />;
 }
 
 /**
@@ -206,17 +230,17 @@ const NOMBRE_CARTA = { temporada: 'Temporada', competitivo: 'Competitiva', servi
 export function Tarjeta({ k, carta = 'temporada', chica = false, onClick, className, lazy = true, etiqueta }) {
   const liga = useLiga();
   const [fallo, setFallo] = useState({ src: '', n: 0 });
-  const grande = liga && k ? liga.cartaUrl(k, carta) : null;
-  if (!grande) return null;
-  const fallas = fallo.src === grande ? fallo.n : 0;
+  const va = useSinHueco(liga && k ? liga.cartaUrl(k, carta, chica) : null);
+  if (!va) return null;
+  const fallas = fallo.src === va ? fallo.n : 0;
   if (fallas > 1) return null;
   // si la chica no existe todavía, entra la grande
-  const src = chica && !fallas ? liga.cartaUrl(k, carta, true) : grande;
+  const src = chica && fallas ? va.replace('.chica.webp', '.webp') : va;
   const nombre = liga.nombreDe(k, '');
   const texto = etiqueta || ('Tarjeta de ' + (NOMBRE_CARTA[carta] || carta) + (nombre ? ' de ' + nombre : ''));
   const img = (
-    <img alt={onClick ? '' : texto} src={src} loading={lazy ? 'lazy' : undefined} decoding="async"
-      onError={() => setFallo((x) => ({ src: grande, n: (x.src === grande ? x.n : 0) + 1 }))} />
+    <img alt={onClick ? '' : texto} src={src} {...trae(src, lazy)}
+      onError={() => setFallo((x) => ({ src: va, n: (x.src === va ? x.n : 0) + 1 }))} />
   );
   if (onClick) return <button type="button" className={cls('nv-tj', className)} onClick={onClick} aria-label={texto}>{img}</button>;
   return <span className={cls('nv-tj', className)}>{img}</span>;

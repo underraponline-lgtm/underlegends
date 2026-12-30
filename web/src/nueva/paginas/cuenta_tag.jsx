@@ -20,6 +20,7 @@ import css from './cuenta_tag.css?inline';
 import { num } from '../../liga.js';
 import { tagPropio, useTagPropio } from './cuenta_util.jsx';
 import { abrirPremium } from '../premium.jsx';
+import { quieto } from '../../anima.js';
 
 const COLORES = [['Blanco', '#ffffff'], ['Negro', '#0b0b0c'], ['Rosa', '#e41373'], ['Verde', '#29b298'], ['Amarillo', '#ffd84d'], ['Dorado', 'oro']];
 const ORO = 'linear-gradient(160deg,#fff6be,#ffd84d 35%,#cd8c14 60%,#ffe278 78%,#b0700a)';
@@ -165,7 +166,7 @@ export default function TagPropio({ liga, dc, ir }) {
   const cambiaEj = () => {
     if (!abre) { setAbre(true); return; }
     setAbre(false);
-    setTimeout(() => { setTanda((n) => 1 - n); setEj(''); setAbre(true); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 900);
+    setTimeout(() => { setTanda((n) => 1 - n); setEj(''); setAbre(true); }, quieto() ? 0 : 900);
   };
   const lado = (k) => (
     <div className="la"><Cara k={k === 'mco' ? claveEj : k} n={k === 'mco' ? quien : NOMBRES[k]} t={72} className="f" /><div className="cj"><b className="L gr">{k === 'mco' ? quien : NOMBRES[k]}</b>{k === 'mco' && suyo ? <span className="T"><Tinta u={ejemplo} color={opm ? colOp : colMio} /></span> : <img className="T" src={k === 'mco' ? ejemplo : tg(k)} alt={'Tag de ' + NOMBRES[k]} loading="lazy" />}</div></div>

@@ -688,6 +688,7 @@
 .lv-no .ev-tg{font-size:34px;line-height:1}
 /* 28/12: llegando por «Resultados» del menú, el título queda debajo de la cabecera pegada */
 #evco{scroll-margin-top:40px}
+#evav{scroll-margin-top:120px}
 /* 28/12: la ventana de anotarse y la de «Rapear ahora», del ancho y con la ✕ de la maqueta (`#anx`): antes quedaba en 720 con un marco negro */
 .nv-hoja.ev-ax.ev-ax{padding:0;width:min(980px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:#0f0f12}
 .nv-hoja.ev-ax.ev-ax::backdrop{background:rgba(3,3,4,.78)}

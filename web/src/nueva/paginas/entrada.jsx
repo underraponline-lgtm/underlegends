@@ -13,6 +13,8 @@ import { useAhora } from '../../ahora_mismo.jsx';
 import { Boton, Cara, Escudo, Foto, Tarjeta, escena } from '../piezas.jsx';
 import { Salas } from './entrada_pasos.jsx';
 import { Barra, usePortada } from './entrada_portada.jsx';
+import { quieto as sinMover } from '../../anima.js';
+import { alMedir } from '../medida.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 
@@ -114,7 +116,7 @@ function Puertas({ liga, ir }) {
   const [va, setVa] = useState({ ve: false, cen: 0 });
   const [suena, setSuena] = useState({});
   const [chico, setChico] = useState(() => !!(W.matchMedia && W.matchMedia('(max-width:740px)').matches));
-  const quieto = useMemo(() => !!((W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches) || (navigator.connection && navigator.connection.saveData)), []);
+  const quieto = useMemo(() => !!(sinMover() || (navigator.connection && navigator.connection.saveData)), []);
   useEffect(() => {
     const L = lista.current;
     if (quieto || !L || typeof IntersectionObserver === 'undefined') return undefined;
@@ -179,10 +181,7 @@ function Cabe({ children, className, tag: T = 'span' }) {
       const an = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (an > 0 && e.offsetWidth > an) e.style.fontSize = (parseFloat(getComputedStyle(e).fontSize) * an) / e.offsetWidth + 'px';
     };
-    cabe();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe).catch(() => {});
-    W.addEventListener('resize', cabe);
-    return () => W.removeEventListener('resize', cabe);
+    return alMedir(e, cabe);
   }, [children]);
   return <T ref={ref} className={className}>{children}</T>;
 }

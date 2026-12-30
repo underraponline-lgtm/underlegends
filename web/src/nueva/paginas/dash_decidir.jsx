@@ -5,6 +5,7 @@
 // · Lo que no se puede deshacer pide dos toques; lo que sí, deja «Deshacer» arriba, donde se ve lo último que hiciste.
 // · Un asistente ve sólo lo que su rol contesta: el Worker ya no le manda lo demás.
 import { Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { quieto } from '../../anima.js';
 import { usarCss } from '../../css.js';
 import { contiene, itemsBandeja, firmaDe, kViendo, sinMarcas, BANDERA_RE, planoB, CAUSAS } from '../../dashboard.jsx';
 import { ARREGLOS } from '../../dash_crewcarta.jsx';
@@ -117,7 +118,7 @@ function Carta({ v, D, T, ev, todas, medio }) {
     <article className={cls('sf-de t-' + v.t, T.hoja === 'corregir' && 'dd-lar')} aria-label={v.q} tabIndex={todas ? -1 : undefined}>
       <header>{v.sv ? <Lo sv={v.sv} z={40} /> : v.cara ? <Ini k={v.cara} n={v.de} z={40} /> : v.logo && v.cual === 'carta' ? <img className="sf-lo" style={{ '--z': '40px' }} src={v.logo} alt="" /> : <Lo z={40} />}
         <p><b>{v.ev}</b><span>{v.f ? v.f + '. ' : ''}{v.d ? <span className={v.v ? 'v' : undefined}>{mesCorto(v.d)}</span> : null}{mio ? '. La tienes tú' : T.toma(v.id) ? '. La tomó ' + T.toma(v.id) : mira ? '. ' + mira + ' la mira ahora' : ''}</span></p>
-        {todas ? null : <Bt k="vl" onClick={() => ev.current && ev.current.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Evidencia</Bt>}</header>
+        {todas ? null : <Bt k="vl" onClick={() => ev.current && ev.current.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' })}>Evidencia</Bt>}</header>
       <h2 className="gr">{v.q}</h2>{medio ? <div className="dd-med"><div className="sf-pr"><Prueba v={v} liga={D.liga} nota={acl} /></div>{medio}</div> : <div className="sf-pr"><Prueba v={v} liga={D.liga} nota={acl} /></div>}
       <Hoja key={T.hoja} v={v} D={D} T={T} todas={todas} />
       <div className={cls('sf-ch', v.t === 'quien' && R.length === 2 && 'dos', R.length === 3 && !todas && 'tres', R.length === 1 && 'uno', (R.length > 3 || (todas && R.length > 2)) && 'dd-muc')}>{R.length ? R.map((r, i) => { const s = T.seg === v.id + ':' + r.t, t = s ? '¿Seguro?' : r.t; return <button key={r.t} type="button" disabled={T.ocup} className={cls(r.s && 's', s && 'm', r.pel && !s && 'pel')} onClick={() => T.toca(v, r)}>{todas && i < 9 ? <kbd aria-hidden="true">{i + 1}</kbd> : null}<b className={cls('gr', t.length > 26 ? 'l xl' : t.length > 16 ? 'l' : t.length > 11 && 'm')}>{t}</b><small>{s ? 'Toca otra vez' : r.d}</small></button>; }) : <p>Ésta no trae respuestas para elegir. Déjala para después o deja una nota.</p>}</div>

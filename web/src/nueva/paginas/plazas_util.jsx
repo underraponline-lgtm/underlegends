@@ -7,9 +7,11 @@
 // (`web/src/plazas.jsx`, que no las exporta: copiadas). Lo que cambia es el dibujo.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { DIAS, MESES, PAIS, hora, limpio, num } from '../../liga.js';
+import { quieto } from '../../anima.js';
+import { trasLetras } from '../medida.js';
+export { quieto };
 
 export const W = typeof window !== 'undefined' ? window : {};
-export const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 export const TIPO = { plaza: 'Plaza', liga: 'Liga', colectivo: 'Colectivo', torneo: 'Torneo', productora: 'Productora', pro: 'Liga oficial' };
 export const GPS_KEY = 'lg:plazas-gps';
 export const nomPais = (cc) => PAIS[cc] || String(cc || '').toUpperCase();
@@ -191,11 +193,11 @@ export function Cabe({ como: T = 'h3', max, min, suelto, className = 'gr', child
   const r = useRef(null);
   const [fuentes, setFuentes] = useState(0);
   useEffect(() => {
-    let vivo = true, t = 0, ant = W.innerWidth;
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (vivo) setFuentes((n) => n + 1); });
+    let t = 0, ant = W.innerWidth;
+    const no = trasLetras(() => setFuentes((n) => n + 1));
     const f = () => { if (W.innerWidth === ant) return; ant = W.innerWidth; clearTimeout(t); t = setTimeout(() => setFuentes((n) => n + 1), 200); };
     W.addEventListener('resize', f);
-    return () => { vivo = false; clearTimeout(t); W.removeEventListener('resize', f); };
+    return () => { no(); clearTimeout(t); W.removeEventListener('resize', f); };
   }, []);
   useLayoutEffect(() => {
     const x = r.current;

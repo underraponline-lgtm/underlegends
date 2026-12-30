@@ -12,6 +12,7 @@ import { armarYCompartir } from '../../historia.js';
 import { imagenTarjeta } from '../../historia_tarjeta.js';
 import { Foto } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const TIPOS = ['temporada', 'competitivo', 'servidor', 'pais'];
@@ -43,7 +44,6 @@ const mues = (v, c) => {
 };
 const plural = (n, a, b) => (n === 1 ? a : b);
 const Pais = ({ cc }) => (cc ? <img className="su-fl" src={'/banderas/g/' + cc + '.webp'} alt={PAIS[cc] || ''} width="33" height="22" /> : null);
-const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 const numero = (f, t) => { const v = val(f[KI[t][2]]); return v == null ? '' : dec(t === 'competitivo' ? v : Math.round(v)); };
 
 /** Las de liga: `/api/ligas` trae qué tarjetas hay, por persona: [liga, versión, …, puesto] */

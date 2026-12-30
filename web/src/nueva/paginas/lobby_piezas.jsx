@@ -16,9 +16,9 @@ import { miniatura, useCatalogo } from './videos_datos.jsx';
 import { pedirLista } from './eventos_util.jsx';
 import { useDetalle } from './ligas_util.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
-const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 const mayus = (s) => (s ? s[0].toUpperCase() + s.slice(1) : '');
 const punto = (s) => (/[.!?»]$/.test(s) ? s : s + '.');
 const abrirAfuera = (u) => { if (/^https:\/\//.test(String(u || ''))) W.open(u, '_blank', 'noopener'); };
@@ -399,7 +399,7 @@ export function Publicaciones({ liga, ir, sinVid, sinGente }) {
     setMas((m) => (m[0] === a && m[1] === b ? m : [a, b]));
   };
   useEffect(() => trasAcomodar(fila.current, mide), [muro, videos, f]);
-  const corre = (d) => { tocada.current = true; if (fila.current) fila.current.scrollBy({ left: d * 500, behavior: 'smooth' }); };
+  const corre = (d) => { tocada.current = true; if (fila.current) fila.current.scrollBy({ left: d * 500, behavior: quieto() ? 'auto' : 'smooth' }); };
   const { cam, gente, flyers } = muro;
   if (!cam && !gente.length && !flyers.length && !videos.largos.length && !llaves.length) return null;
   const hay = { l: flyers.length > 0, v: videos.largos.length > 0 || !!videos.corto, r: !!cam || gente.length > 0 || llaves.length > 0 };

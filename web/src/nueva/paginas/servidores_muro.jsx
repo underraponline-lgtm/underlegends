@@ -15,6 +15,7 @@ import { misSvs } from '../mis_svs.js';
 import { claro } from '../color.js';
 import { conEscena, escena } from './eventos_util.jsx';
 import { entrar } from './cuenta_util.jsx';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const pl = (n, a, b) => num(n) + ' ' + (n === 1 ? a : b);
@@ -187,7 +188,7 @@ function Elegido({ s, prox, act, liga }) {
   return (
     <div className="so-fx" ref={el} hidden={!ve} style={{ '--k': claro(s.color || '#29b298') }}>
       <Logo s={s} z={52} /><span><b>{nombre}</b>{u}</span>
-      <button type="button" className="so-b" aria-label={'Ver servidor: ' + nombre} onClick={() => el.current.getRootNode().getElementById('sopu').scrollIntoView({ block: 'center', behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' })}>Ver servidor</button>
+      <button type="button" className="so-b" aria-label={'Ver servidor: ' + nombre} onClick={() => el.current.getRootNode().getElementById('sopu').scrollIntoView({ block: 'center', behavior: quieto() ? 'auto' : 'smooth' })}>Ver servidor</button>
       {https(s.invita) ? <a className="so-b v" href={s.invita} target="_blank" rel="noopener" aria-label={'Entrar a ' + nombre}>Entrar</a> : null}
     </div>
   );

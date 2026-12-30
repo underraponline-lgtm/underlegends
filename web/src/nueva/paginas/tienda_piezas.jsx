@@ -3,6 +3,7 @@
 // ⚠️ Comprar pide confirmar en el mismo botón («Comprar» → «Sí, la quiero») y dice cuántos Puntos te quedan.
 // ⚠️ Lo que ya es tuyo no se vende: el botón te lo pone.
 import { useLayoutEffect, useMemo, useRef } from 'react';
+import { quieto } from '../../anima.js';
 import { limpio } from '../../liga.js';
 import { ranuraDe } from '../../puesto.js';
 import { Bandera, Cara } from '../piezas.jsx';
@@ -179,5 +180,5 @@ export function Llevan({ T, pub, armar }) {
 export function Fila({ movil, children }) {
   if (!movil) return children;
   const v = (e) => { const f = e.currentTarget.firstElementChild; if (f) e.currentTarget.classList.toggle('fin', f.scrollLeft + f.clientWidth >= f.scrollWidth - 6); };
-  return <div className="fil" onScrollCapture={v}>{children}<i /><button type="button" tabIndex={-1} aria-hidden="true" onClick={(e) => { const f = e.currentTarget.parentNode.firstElementChild; f.scrollBy({ left: f.clientWidth * 0.72, behavior: 'smooth' }); }}><FL d="M9 4l8 8-8 8" /></button></div>;
+  return <div className="fil" onScrollCapture={v}>{children}<i /><button type="button" tabIndex={-1} aria-hidden="true" onClick={(e) => { const f = e.currentTarget.parentNode.firstElementChild; f.scrollBy({ left: f.clientWidth * 0.72, behavior: quieto() ? 'auto' : 'smooth' }); }}><FL d="M9 4l8 8-8 8" /></button></div>;
 }

@@ -2,6 +2,8 @@
 // artifact»): su propia barra, la mano con el micro, y tres fotos que rotan con la palabra («¿Quién sigue?», «rapea?»,
 // «gana?», «manda?»). Se detiene al escribir, al bajar, con el botón y con «reducir movimiento».
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { quieto } from '../../anima.js';
+import { alMedir } from '../medida.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 // el aro del botón de pausa avanza con `--q`: dentro de la raíz aparte, `@property` no se registra desde el CSS
@@ -92,10 +94,7 @@ function Letra({ a, b, gira, pal }) {
       if (gira) s[1].style.minWidth = w[1] / 100 + 'em';
       L.style.paddingBottom = Math.max(0, 0.4 * u - 0.128 * z) + 'px';
     };
-    cabe();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe).catch(() => {});
-    W.addEventListener('resize', cabe);
-    return () => W.removeEventListener('resize', cabe);
+    return alMedir(L, cabe);
   }, [a, b, gira]);
   return <div className="let gr" ref={ref} aria-hidden="true"><span>{a}</span><span className="tu" ref={pal}>{b}</span></div>;
 }
@@ -108,7 +107,7 @@ export function usePortada({ liga, nombre, dice, escribe }) {
   const r2 = (liga && liga.d && liga.d.r2) || '';
   const de = (n) => (r2 ? r2 + '/web/' + n + '.webp' : '');
   const [n, setN] = useState(0);
-  const [para, setPara] = useState(() => quiere('(prefers-reduced-motion:reduce)'));
+  const [para, setPara] = useState(() => quieto());
   const [cerca, setCerca] = useState(true);
   const [oculta, setOculta] = useState(false);
   const [lista, setLista] = useState([0]);
@@ -138,7 +137,7 @@ export function usePortada({ liga, nombre, dice, escribe }) {
   const pasa = useCallback(() => {
     const sig = lista[(lista.indexOf(n) + 1) % lista.length];
     const t = pal.current;
-    if (!t || !t.animate || quiere('(prefers-reduced-motion:reduce)')) { setN(sig); return; }
+    if (!t || !t.animate || quieto()) { setN(sig); return; }
     const sale = t.animate([{ clipPath: 'inset(-20% -5% -10% -5%)', transform: 'none' }, { clipPath: 'inset(110% -5% -10% -5%)', transform: 'translateY(-60%)' }], { duration: 190, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
     sale.onfinish = () => {
       setN(sig);

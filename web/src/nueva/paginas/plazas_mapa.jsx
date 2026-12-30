@@ -8,6 +8,7 @@
 import { useEffect, useRef } from 'react';
 import MAPA from '../../plazas_mapa.json';
 import { W, iniciales, nomPais, plural, quieto, tintaDe } from './plazas_util.jsx';
+import { trasLetras } from '../medida.js';
 
 const AM = MAPA.cuadros.am, ES = MAPA.cuadros.es;
 const EX = 712, EY = 16, ES1 = 0.9, ANCHO = 1000, ALTO = 1302;
@@ -293,7 +294,7 @@ function crear(el, avisar) {
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => mide()) : null;
   if (ro) ro.observe(MP);
   mide();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => dib(1));
+  trasLetras(() => dib(1));
   return {
     /** lo que hay que mostrar ahora */
     pon(n) {

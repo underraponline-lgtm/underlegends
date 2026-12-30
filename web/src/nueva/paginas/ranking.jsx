@@ -10,7 +10,8 @@
 // ⚠️ Ningún color de rango, de división ni de servidor vive en ranking.css: salen de `liga.d.rangos`, `liga.d.div.c` y
 // `liga.svs`, y se ponen en línea.
 import { ver as ver_ } from '../../visto.js';
-import { memo, startTransition, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { quieto } from '../../anima.js';
 import { usarCss } from '../../css.js';
 import css from './ranking.css?inline';
 import { Boton, Vacio, Bandera, escena } from '../piezas.jsx';
@@ -27,7 +28,7 @@ import { pedirLigas } from '../../ligas_datos.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
 import { useAltoDe } from '../alto.jsx';
-import { PorPartes, cargando as enCarga, libre, noLibre } from '../partes.jsx';
+import { PorPartes, useLuego } from '../partes.jsx';
 import { loDeLigas, tablasDeLigas } from './ranking_ligas.js';
 
 // 📈 semana a semana, de `/api/semanas` (`useSemanas()` de ranking.jsx): una vez por visita; lo que falla no se guarda
@@ -740,6 +741,8 @@ const hace = (ms) => {
   return m < 1 ? 'hace un momento' : m === 1 ? 'hace 1 minuto' : m < 60 ? 'hace ' + m + ' minutos' : m < 120 ? 'hace 1 hora' : 'hace ' + Math.round(m / 60) + ' horas';
 };
 
+const ALTOS = {};     // lo que midieron las copias la última vez, por ancho de pantalla
+
 export default function Ranking({ liga, ruta, ir }) {
   usarCss('n-ranking', css);
   const partes = (ruta && ruta.partes) || [];
@@ -824,13 +827,10 @@ export default function Ranking({ liga, ruta, ir }) {
   const [flechas, setFlechas] = useState([false, false]);
   const lista = useRef(null);
   const grilla = useRef(null);
-  // las copias que miden, con la pantalla de carga puesta, en otro rato: la tabla aparece antes. Sin ella (se vino de otra página), ya
-  const [copias, setCopias] = useState(() => !enCarga());
-  useEffect(() => {
-    if (copias) return undefined;
-    const t = libre(() => startTransition(() => setCopias(true)));
-    return () => noLibre(t);
-  }, [copias]);
+  const ponGrilla = useCallback((el) => { grilla.current = el; if (el) ['hp', 'he'].forEach((x) => { const h = ALTOS[window.innerWidth + x]; if (h) el.style.setProperty('--' + x, h + 'px'); }); }, []);
+  // las copias que miden y las filas que no se ven, un instante después: la página aparece antes. Las medidas de la última vez, si las hay,
+  // ya están puestas desde el primer dibujo
+  const luego = useLuego();
   const abajo = useRef(null);
   const mas = useRef(null);
   useEffect(() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg]);
@@ -840,7 +840,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const vis = L.filter((f) => (!t || norm(f.nn).includes(t)) && (suelta || ((!fsv || rk === 'ser' || f.sv === fsv) && (!fcc || f.cc === fcc)
     && (!ftq || (ftq === 's' ? sigo.has(f.k) || f.k === yoK : (f.pts || 0) > 0 && semDe(sem, f.k) >= (f.pts || 0))))));
   const filt = !!(t || (!suelta && (fcc || (fsv && rk !== 'ser') || ftq)));
-  const ver = vis.slice(0, tope);
+  const ver = vis.slice(0, luego ? tope : angosto ? 6 : 12);
   const corte = !filt && r.corte ? r.corte(c) : null;
   const w = de(r.w, c);
   const u = de(r.u, c);
@@ -849,15 +849,15 @@ export default function Ranking({ liga, ruta, ir }) {
   const iYo = yoK && !filt ? vis.findIndex((f) => f.k === yoK) : -1;
   // tu fila, aunque quede más abajo de lo que se ve: con la de arriba y la de abajo
   // si quedan tres o menos en el medio, salen: un aviso de «1 en el medio» ocupa más que esa fila
-  const desde = iYo >= tope ? (iYo - 1 - tope <= 3 ? tope : iYo - 1) : -1;
+  const desde = luego && iYo >= tope ? (iYo - 1 - tope <= 3 ? tope : iYo - 1) : -1;
   const cola = desde >= 0 ? vis.slice(desde, iYo + 2) : [];
   const selF = sel ? L.find((f) => idDe(f) === sel) || null : null;
   const deLado = selF || (!angosto ? reyes(L).find((x) => x.k !== yoK) || null : null);
 
   const kf = () => { const m = mas.current; if (m) setFlechas([m.scrollLeft >= 8, m.scrollLeft + m.clientWidth <= m.scrollWidth - 8]); };
   useEffect(() => { kf(); window.addEventListener('resize', kf); return () => window.removeEventListener('resize', kf); }, []);
-  const alMedir = useMemo(() => (h) => { if (grilla.current) grilla.current.style.setProperty('--hp', h + 'px'); }, []);
-  const alMedirE = useMemo(() => (h) => { if (grilla.current) grilla.current.style.setProperty('--he', h + 'px'); }, []);
+  const alMedir = useMemo(() => (h) => { ALTOS[window.innerWidth + 'hp'] = h; if (grilla.current) grilla.current.style.setProperty('--hp', h + 'px'); }, []);
+  const alMedirE = useMemo(() => (h) => { ALTOS[window.innerWidth + 'he'] = h; if (grilla.current) grilla.current.style.setProperty('--he', h + 'px'); }, []);
 
   const irAMiFila = () => {
     setBus(''); setFsv(''); setFcc(''); setFtq('');
@@ -868,7 +868,7 @@ export default function Ranking({ liga, ruta, ir }) {
     setLuz(true);
     setTimeout(() => {
       const li = lista.current && lista.current.querySelector('.mia');
-      if (li && li.scrollIntoView) li.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (li && li.scrollIntoView) li.scrollIntoView({ block: 'center', behavior: quieto() ? 'auto' : 'smooth' });
     }, 60);
     setTimeout(() => setLuz(false), 2000);
   };
@@ -877,7 +877,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const tocar = (f) => setSel(angosto && sel === idDe(f) ? '' : idDe(f));
   const explica = (letra) => {
     setTj(letra);
-    const va = (n) => { if (abajo.current && abajo.current.scrollIntoView) abajo.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); else if (n) setTimeout(() => va(n - 1), 80); };
+    const va = (n) => { if (abajo.current && abajo.current.scrollIntoView) abajo.current.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); else if (n) setTimeout(() => va(n - 1), 80); };
     setTimeout(() => va(12), 30);   // esa sección entra después que la tabla (`PorPartes`): si todavía no está, se la espera
   };
   const fondoDe = (f) => {
@@ -935,15 +935,15 @@ export default function Ranking({ liga, ruta, ir }) {
             })}
           </div>
           <div className="kmw">
-            <button type="button" className="kfa" aria-label="Rankings de antes" tabIndex={-1} hidden={!flechas[0]} onClick={() => mas.current && mas.current.scrollBy({ left: -mas.current.clientWidth * 0.7, behavior: 'smooth' })}><i /></button>
+            <button type="button" className="kfa" aria-label="Rankings de antes" tabIndex={-1} hidden={!flechas[0]} onClick={() => mas.current && mas.current.scrollBy({ left: -mas.current.clientWidth * 0.7, behavior: quieto() ? 'auto' : 'smooth' })}><i /></button>
             <div className="kma" role="group" aria-label="Más rankings" ref={mas} onScroll={kf}>
               {MAS.filter(hay).map((id) => <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)}>{R[id].t}</button>)}
             </div>
-            <button type="button" className="kfa si" aria-label="Más rankings" tabIndex={-1} hidden={!flechas[1]} onClick={() => mas.current && mas.current.scrollBy({ left: mas.current.clientWidth * 0.7, behavior: 'smooth' })}><i /></button>
+            <button type="button" className="kfa si" aria-label="Más rankings" tabIndex={-1} hidden={!flechas[1]} onClick={() => mas.current && mas.current.scrollBy({ left: mas.current.clientWidth * 0.7, behavior: quieto() ? 'auto' : 'smooth' })}><i /></button>
           </div>
-          <div className="kgr" ref={grilla}>
-            {copias ? <Medida c={c} hay={hay} listas={listas} al={alMedir} /> : null}
-            {copias && !cargando && miraEst !== 'buscando' ? <MedidaPelea c={c} hay={hay} al={alMedirE} yoEn={yoEn} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
+          <div className="kgr" ref={ponGrilla}>
+            {luego ? <Medida c={c} hay={hay} listas={listas} al={alMedir} /> : null}
+            {luego && !cargando && miraEst !== 'buscando' ? <MedidaPelea c={c} hay={hay} al={alMedirE} yoEn={yoEn} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
             <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} />
             {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv + est.lg} r={r} c={c} L={L} ir={ir} />
               : <div className="kpo kpo0"><p>{cargando ? 'Cargando…' : (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.'}</p></div>}

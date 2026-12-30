@@ -183,6 +183,18 @@ export function hora(t) {
   if (W.fmtHora) return W.fmtHora(d);
   return d.toLocaleTimeString('es', { hour: 'numeric', minute: '2-digit' });
 }
+// de qué evento del calendario es cada llave, una vez por calendario
+const CAL_LL = new WeakMap();
+function calDe(cal) {
+  if (!cal) return new Map();
+  let x = CAL_LL.get(cal);
+  if (!x || x.n !== cal.length) {
+    x = { n: cal.length, m: new Map() };
+    cal.forEach((e) => { const k = e.ll == null ? '' : String(e.ll); if (k && !x.m.has(k)) x.m.set(k, e); });
+    CAL_LL.set(cal, x);
+  }
+  return x.m;
+}
 export function diaISO(d) {
   if (W.diaDe) return W.diaDe(d);
   const p = (x) => String(x).padStart(2, '0');
@@ -935,7 +947,8 @@ export class Liga {
     return g;
   }
   fechaLlave(ll) {
-    const c = (this.d.calendario || []).find((e) => e.ll === ll.n || String(e.ll) === String(ll.n));
+    // ⚡ con el mapa de `calDe()`: buscarla recorriendo el calendario, una vez por llave y otra por comparación, eran 0,2 s de Eventos
+    const c = ll.n == null ? null : calDe(this.d.calendario).get(String(ll.n));
     // ⚠️ sin fila en el calendario ni `dia` (18/11/2026) daba 'undefinedT23:00:00Z' → NaN, y el orden de
     // `llavesPorFecha()` quedaba indefinido: sin fecha, al final
     return c ? c.t : ll.dia ? ll.dia + 'T23:00:00Z' : '';

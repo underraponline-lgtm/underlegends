@@ -165,18 +165,25 @@ async function pedir(ruta, cuerpo) {
 /** Las dos frases ocupan el mismo sitio: cambiar de opción no mueve nada */
 const Dos = ({ a, b, d }) => <><span aria-hidden={d || undefined}>{a}</span><span aria-hidden={!d || undefined}>{b}</span></>;
 
+// lo último que contestó, para volver sin «Cargando»: se ve al instante y se refresca atrás
+let ULTIMA = { id: null, t: 0, R: null };
+const idDe = (dc) => String((dc && dc.id) || '');
+const busco = async (id) => { const j = await pedir('/api/busco'); if (!(j && j.ok)) return null; ULTIMA = { id, t: Date.now(), R: j }; return j; };
+/** Lo que falta para salir entera: una promesa, o `null` (App.jsx, por `antes()` de comunidad.jsx) */
+export const faltaRival = () => { const id = idDe(quienMira().dc); return ULTIMA.id === id ? null : busco(id); };
+
 export default function Rival({ liga, ir }) {
   const { dc } = quienMira();
   const U = useDupla(dc), P = usePerfilesLiga();
-  const [R, setR] = useState(null);
+  const [R, setR] = useState(() => (ULTIMA.id === idDe(dc) ? ULTIMA.R : null));
   const [fallo, setFallo] = useState(false);
   const [modo, setModo] = useState('escrita');
   const [desde, setDesde] = useState(leeT);
   const [nota, setNota] = useState('');
   const [yendo, setYendo] = useState(false);
   const ahora = useAhora();
-  const traer = async () => { const j = await pedir('/api/busco'); if (j && j.ok) { setR(j); setFallo(false); } else setFallo(true); };
-  useEffect(() => { traer(); }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const traer = async () => { const j = await busco(idDe(dc)); if (j) { setR(j); setFallo(false); } else setFallo(true); };
+  useEffect(() => { if (ULTIMA.id !== idDe(dc) || Date.now() - ULTIMA.t > 4000) traer(); }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // en la fila se pregunta cada 20 s con la pestaña a la vista: así ves cuando te juntan
   const enFila = R && R.yo;
   useEffect(() => {

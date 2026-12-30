@@ -2,7 +2,7 @@
 // pero NUNCA las dos a la vez: qué app baja lo decide el primer script de la página (ver `rutas.js`).
 // Lee lo mismo que la de hoy —`window.D`, la sesión, los eventos `lg:*` de la cañería— y arma la misma `Liga`; lo que
 // cambia es el dibujo. Cada página recibe `{ liga, ruta, ir }` y se baja al abrirla.
-import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Component, Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { Liga, aQuienSigo, quienMira } from '../liga.js';
 import { useAccesible } from '../accesible.js';
 import { useCalma } from '../anima.js';
@@ -19,12 +19,16 @@ import '../referidos.js';
 import '../sync_cuenta.js';
 import { rutaHash, tenderPuente } from './puente.js';
 import { notarRuta } from '../volver.jsx';
-import { PAGINAS, ir, leerRuta } from './rutas.js';
+import { PAGINAS, faltaDe, ir, leerRuta } from './rutas.js';
+import { ENTRA } from './partes.jsx';
 import { LigaCtx, escenasCss } from './piezas.jsx';
 import { Cascara } from './cascara.jsx';
 import { Probando } from './probando.jsx';
 import { AvisoWeb } from './avisoweb.jsx';
 import Version from './version.jsx';
+import { Baja, Llega, sale } from './mueve.js';
+import cssMueve from './mueve.css?inline';
+import { usarCss } from '../css.js';
 import { faltan as faltanToques, pedido as pidenToques } from './toques.js';
 import { abrio, anotarSeccion, anotarVisita, escucharToques, estoyAqui, llego, seccionDe } from './medir.js';
 
@@ -121,12 +125,30 @@ export default function App() {
   const [sigoV, setSigoV] = useState(0);
   const [perfV, setPerfV] = useState(0);
   const [, setUiN] = useState(0);
+  usarCss('n-mueve', cssMueve);
   const calma = useCalma();
   const axCls = useAccesible(), X = useAjx();
 
   useEffect(() => {
     const datos = () => { setD(W.D || null); setAhora(new Date()); setYo(quienMira()); };
-    const ruta = () => { setYo(quienMira()); setHash(rutaHash()); };
+    const pon = () => { espera = false; setYo(quienMira()); setHash(rutaHash()); };
+    let donde = rutaHash(), turno = 0, espera = false, primera = true;
+    // 🚪 al ir a otra página: el trazo de arriba sale ya (mueve.js), la de antes se queda a la vista mientras la nueva se baja, y
+    // cambian de una sola vez. Así no hay un «Cargando» en negro en medio; sólo sale si tarda más de 2,5 s
+    const ruta = () => {
+      const h = rutaHash(), r = leerRuta(h), otra = r.pagina !== leerRuta(donde).pagina;
+      donde = h;
+      const falta = faltaDe(r);
+      if (!otra && (primera || !falta)) { primera = false; if (!espera) pon(); return; }
+      primera = false;
+      const t = ++turno, va = sale(), esta = () => { if (t === turno) pon(); };
+      const sigue = () => { if (document.hidden) esta(); else requestAnimationFrame(() => setTimeout(esta, 0)); };
+      espera = true;
+      ENTRA.hasta = performance.now() + 2600;
+      if (otra) W.dispatchEvent(new CustomEvent('lg:va', { detail: r.pagina }));
+      if (!falta) { if (va) sigue(); else esta(); return; }
+      Promise.race([falta, new Promise((ok) => setTimeout(ok, 2500))]).then(sigue, sigue);
+    };
     const cuenta = () => setYo(quienMira());
     const sigo = () => setSigoV((v) => v + 1);
     const ajustes = () => setAhora(new Date());
@@ -254,7 +276,8 @@ export default function App() {
 
   // cada página abre arriba (el perfil va a su lugar solo)
   const lugar = ruta.pagina + '/' + (ruta.pagina === 'r' || ruta.pagina === 'ranking' || ruta.pagina === 'eventos' ? '' : ruta.partes[0] || '');
-  useEffect(() => { W.scrollTo(0, 0); }, [lugar]);
+  // ⚠️ `instant`: la página lleva `scroll-behavior: smooth`, y viniendo de abajo se veía subir rodando la que recién entraba (30/12/2026)
+  useLayoutEffect(() => { W.scrollTo({ top: 0, behavior: 'instant' }); }, [lugar]);
 
   // qué se abre, una vez por día; y «estoy en la página»
   const seccion = seccionDe(ruta);
@@ -299,7 +322,7 @@ export default function App() {
           <Cascara liga={liga} ruta={ruta} ir={ir} dc={yo.dc}>
             {Pagina ? (
               <Aislada n={ruta.nombre} pagina reinicio={reinicio} key={ruta.nombre}>
-                <Suspense fallback={<Cargando />}><Pagina liga={liga} ruta={ruta} ir={ir} /></Suspense>
+                <Suspense fallback={<><Baja /><Cargando /></>}><Pagina liga={liga} ruta={ruta} ir={ir} /><Llega ruta={ruta} lugar={lugar} /></Suspense>
               </Aislada>
             ) : <Cargando />}
           </Cascara>

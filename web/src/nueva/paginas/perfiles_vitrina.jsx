@@ -10,9 +10,9 @@ import { Copa, fechaL, grande, nomEvento, tuSu } from './perfiles_util.jsx';
 import { Camino } from './perfiles_abajo.jsx';
 import { copa3D } from './copa3d.js';
 import css from './perfiles_vitrina.css?inline';
+import { quieto } from '../../anima.js';
 
 // sin movimiento, por el teléfono o por «Menos movimiento» de Ajustes
-const quieto = () => { try { return window.matchMedia('(prefers-reduced-motion:reduce)').matches || !!JSON.parse(localStorage.getItem('lg:ajustes') || '{}').calma; } catch (e) { return false; } };
 const LLAVE = 'ul:copa';
 const alFrente = () => { try { return Number(localStorage.getItem(LLAVE)) || 0; } catch (e) { return 0; } };
 

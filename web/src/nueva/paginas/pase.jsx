@@ -9,6 +9,7 @@
 // ⚠️ NO SE IMPORTA `../../pase.jsx` (inyecta el CSS de hoy, con el mismo prefijo `ps-`).
 // ⚠️ El Pase se muestra con lo que hoy existe: las paradas y los premios de esta temporada. Nada de la que viene.
 import { useEffect, useRef, useState } from 'react';
+import { quieto } from '../../anima.js';
 import { usarCss } from '../../css.js';
 import css from './pase.css?inline';
 import cssMaq from './pase_maq.css?inline';
@@ -55,7 +56,7 @@ export default function Pase({ liga, ruta, ir }) {
   if (parte === 'drops' || parte === 'misiones') return <main className="pz" ref={raiz} style={fondos}>{puertas(parte)}{parte === 'drops' ? <Drops liga={liga} dc={dc} M={M} ir={ir} bajar={bajar} /> : <Misiones liga={liga} dc={dc} M={M} ir={ir} />}</main>;
   // la gira arranca en tu nivel; quien no entró, en el 1
   const mira = nw || (Q.con ? Math.max(1, Q.nivT) : 1);
-  const alNivel = (n) => { setNw(n); if (gira.current) gira.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+  const alNivel = (n) => { setNw(n); if (gira.current) gira.current.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); };
   return (
     <main className="pz" ref={raiz} style={fondos}>
       {puertas('pase')}

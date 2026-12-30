@@ -16,6 +16,7 @@ import { usarCss } from '../../css.js';
 import css from './colabora.css?inline';
 import { limpio, num, quienMira, siglaDe } from '../../liga.js';
 import { Boton, Cara, Escudo } from '../piezas.jsx';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 /** Las escenas de la maqueta que hoy no están publicadas, con la que va mientras tanto (todas en el R2 público) */
@@ -92,13 +93,13 @@ export default function Colabora({ liga, ruta, ir }) {
     setCb(k); setMal({}); setMsg(''); setLista(null);
     // si lo que se abrió no se ve, la página baja hasta ahí; si ya se ve, no se mueve
     const x = titulo.current;
-    if (x) { const q = x.getBoundingClientRect(); if (q.top < 80 || q.bottom > (W.innerHeight || 800)) x.scrollIntoView({ block: 'start', behavior: W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+    if (x) { const q = x.getBoundingClientRect(); if (q.top < 80 || q.bottom > (W.innerHeight || 800)) x.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' }); }
   };
   // «Elegir otra» (celular y tableta): vuelve a las seis opciones, que quedaron arriba
   const otra = () => {
     const x = opciones.current;
     if (!x) return;
-    x.scrollIntoView({ block: 'center', behavior: W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    x.scrollIntoView({ block: 'center', behavior: quieto() ? 'auto' : 'smooth' });
     const b = x.querySelector('[aria-pressed=true]'); if (b) b.focus({ preventScroll: true });
   };
   const mandar = (ev) => {

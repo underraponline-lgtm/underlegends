@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Bandera, Cara } from '../piezas.jsx';
 import { useCabe } from './perfiles_util.jsx';
 import { enlace } from '../../piezas.jsx';
+import { quieto } from '../../anima.js';
 
 const SVG = {
   ig: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M17 7h.01" /></>,
@@ -36,7 +37,7 @@ export function Fila({ cls = '', que = 'más', children }) {
   const fr = useRef(null), [lim, setLim] = useState([true, false]);
   const medir = () => { const e = fr.current; if (e) { const a = [e.scrollLeft < 8, e.scrollLeft + e.clientWidth > e.scrollWidth - 8]; setLim((b) => (a[0] === b[0] && a[1] === b[1] ? b : a)); } };
   useEffect(() => { medir(); });
-  const mover = (s) => { const e = fr.current; if (e) e.scrollBy({ left: s * e.clientWidth * 0.8, behavior: window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+  const mover = (s) => { const e = fr.current; if (e) e.scrollBy({ left: s * e.clientWidth * 0.8, behavior: quieto() ? 'auto' : 'smooth' }); };
   return (
     <div className={'px-fi ' + cls}>
       <div className="px-fr" ref={fr} tabIndex={0} role="group" aria-label={que} onScroll={medir}>{children}</div>
@@ -78,5 +79,5 @@ export const Paginas = ({ p, t, ir, guarda }) => (t > 1 || guarda ? (
 /** Baja hasta una parte de esta página */
 export const bajar = (e, id) => {
   const r = e.currentTarget.closest('.pfx'), x = r && r.querySelector('#' + id);
-  if (x) x.scrollIntoView({ block: 'start', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  if (x) x.scrollIntoView({ block: 'start', behavior: quieto() ? 'auto' : 'smooth' });
 };

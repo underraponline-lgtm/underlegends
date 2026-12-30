@@ -16,6 +16,7 @@ import { DIAS_PLURAL, W, aDonde, armarCal, colorSv, conEscena, conPuesto, copiar
   tintaSobre, tituloDe, tramoHoras, useBajarA, useLista, usePerfilesLiga } from './eventos_util.jsx';
 import { BotonAnotar, VentanaAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 import { AltoFijo } from '../alto.jsx';
+import { PorPartes, cuandoEste } from '../partes.jsx';
 import { BarraSonando, Grabaciones } from './eventos_grabaciones.jsx';
 import { VentanaLlave } from './eventos_llave.jsx';
 
@@ -52,7 +53,7 @@ function Hoy({ liga, hoy, est, estado, abrirAnotar, abrirLlave, verQuienes, baja
   const e = c ? est(c) : '';
   let cuerpo;
   if (!c) {
-    const s = suele(J, dowDe(hoyK), 1)[0];
+    const s = suele(J(), dowDe(hoyK), 1)[0];
     cuerpo = (
       <>
         <p className="kk"><mark className="t">Hoy, nada anunciado</mark></p>
@@ -308,7 +309,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
     const ll = llaveDe(liga, c);
     const podio = ll ? [['Campeón', conPuesto(liga, ll, 'Campeón')], ['Subcampeón', conPuesto(liga, ll, 'Subcampeón')], ['Semifinal', conPuesto(liga, ll, 'Semifinal').concat(conPuesto(liga, ll, 'Tercero'), conPuesto(liga, ll, 'Cuarto'))]].filter((x) => x[1].length) : [];
     const k = liga.diaClave(c.t);
-    const horas = k >= hoyK ? suele(J, dowDe(k), 3, ser) : [];
+    const horas = k >= hoyK ? suele(J(), dowDe(k), 3, ser) : [];
     if (!podio.length && !horas.length) return null;
     return (
       <div className="na ev-so" key="solo">
@@ -318,7 +319,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
     );
   };
   const sueleUl = (k, n) => {
-    const l = suele(J, dowDe(k), n, ser);
+    const l = suele(J(), dowDe(k), n, ser);
     return l.length ? <ul className="ev-su">{l.map((x) => <li key={x[0]}><Escudo sv={x[1]} t={48} className="ev-log" /><b className="ev-tg">{horaDeMin(x[0] * 60)}</b><span>{nombreSv(liga, x[1])}</span></li>)}</ul> : null;
   };
   let panel;
@@ -376,8 +377,8 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
                 {camp.length ? <small>{ju(camp.map((x) => x.n))}</small> : e === 'vivo' ? <small>En vivo</small> : e === 'cancelado' ? <small>Cancelado</small> : e === 'prox' && est.atrasado(c) ? <small>Más tarde</small> : null}
               </button>
             );
-          }) : k > hoyK && suele(J, dowDe(k), 4, ser).length ? (
-            <><p className="va">Aún nada. Suele haber:</p>{suele(J, dowDe(k), 4, ser).map((x) => <p className="ev-gh" key={x[0]}><b className="ev-tg">{horaDeMin(x[0] * 60)}</b><Escudo sv={x[1]} t={48} className="ev-log" /><span>{siglaDe(x[1])}</span></p>)}</>
+          }) : k > hoyK && suele(J(), dowDe(k), 4, ser).length ? (
+            <><p className="va">Aún nada. Suele haber:</p>{suele(J(), dowDe(k), 4, ser).map((x) => <p className="ev-gh" key={x[0]}><b className="ev-tg">{horaDeMin(x[0] * 60)}</b><Escudo sv={x[1]} t={48} className="ev-log" /><span>{siglaDe(x[1])}</span></p>)}</>
           ) : <p className="va">{ser || bus ? 'Ninguno' : 'Sin eventos'}</p>}
         </div>
       </div>
@@ -624,7 +625,7 @@ function Cuando({ liga, J, cal }) {
   const { C, max, mejor, semanas, desde } = useMemo(() => {
     const c = {};
     let mx = 0, pri = '';
-    J.forEach((x) => { const k = fd(x.k).getUTCDay() + '-' + bloqueDe(x.m); (c[k] = c[k] || []).push(x); mx = Math.max(mx, c[k].length); if (!pri || x.k < pri) pri = x.k; });
+    J().forEach((x) => { const k = fd(x.k).getUTCDay() + '-' + bloqueDe(x.m); (c[k] = c[k] || []).push(x); mx = Math.max(mx, c[k].length); if (!pri || x.k < pri) pri = x.k; });
     const hoyK = liga.diaClave(liga.ahora);
     return { C: c, max: mx, mejor: Object.keys(c).sort((a, b) => c[b].length - c[a].length)[0] || '', desde: pri,
       semanas: pri ? Math.max(1, Math.round((fd(hoyK) - fd(pri)) / (7 * 86400000))) : 0 };
@@ -633,7 +634,7 @@ function Cuando({ liga, J, cal }) {
   const hc = sel || mejor;
   const OR = useMemo(() => {
     const o = {};
-    J.forEach((x) => { const y = x.c ? x.c : x; (liga.orgsDe(y.px && (y.px.org || y.px.os) ? y.px : y) || []).forEach((p) => { const n = limpio(p.f ? p.f.n : p.n); if (n) { const s = o[x.sv] = o[x.sv] || {}; s[n] = (s[n] || 0) + 1; } }); });
+    J().forEach((x) => { const y = x.c ? x.c : x; (liga.orgsDe(y.px && (y.px.org || y.px.os) ? y.px : y) || []).forEach((p) => { const n = limpio(p.f ? p.f.n : p.n); if (n) { const s = o[x.sv] = o[x.sv] || {}; s[n] = (s[n] || 0) + 1; } }); });
     return Object.fromEntries(Object.keys(o).map((s) => [s, Object.keys(o[s]).filter((n) => o[s][n] > 1).sort((a, b) => o[s][b] - o[s][a]).slice(0, 3)]));
   }, [J, liga]);
   const dice = (hc) => {
@@ -776,7 +777,7 @@ function QuienesVan({ liga, c, alCerrar }) {
   );
 }
 
-const PARTES = { resultados: 'evco' };
+const PARTES = { resultados: 'evco', avisos: 'evav' };
 export default function Eventos({ liga, ruta, ir }) {
   usarCss('n-eventos', css);
   const raiz = useRef(null);
@@ -785,7 +786,8 @@ export default function Eventos({ liga, ruta, ir }) {
   const hoyK = liga.diaClave(liga.ahora);
   const cal = useMemo(() => armarCal(liga), [liga]);
   const est = useMemo(() => hacerEstado(liga), [liga]);
-  const J = useMemo(() => jugados(liga, cal), [liga, cal]);
+  // a qué hora suele haber: se cuenta recién cuando alguien lo pregunta (con evento hoy, la primera pantalla no lo usa)
+  const J = useMemo(() => { let x = null; return () => x || (x = jugados(liga, cal)); }, [liga, cal]);
   const lista = useLista();
   const grab = useMemo(() => { const m = {}; (lista || []).forEach((x) => { m[String(x.ll)] = Number(x.n) || 0; }); return m; }, [lista]);
   const P = usePerfilesLiga();
@@ -816,15 +818,9 @@ export default function Eventos({ liga, ruta, ir }) {
       .sort((a, b) => orden[est(a)] - orden[est(b)] || (est(a) === 'hecho' ? (a.t < b.t ? 1 : -1) : (a.t < b.t ? -1 : 1))).slice(0, 6);
   }, [cal, est, liga, hoyK]);
 
-  const bajarA = (id) => { const r = raiz.current; const x = r && r.querySelector('#' + id); if (x) x.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: id === 'evav' ? 'center' : 'start' }); };
-  // `#/eventos/resultados` (el menú de arriba) baja a los últimos campeones
+  const bajarA = (id) => cuandoEste(() => raiz.current && raiz.current.querySelector('#' + id), (x) => x.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: id === 'evav' ? 'center' : 'start' }));
+  // `#/eventos/resultados` (el menú de arriba) baja a los últimos campeones; `#/eventos/avisos` (y el viejo `#/avisos`), a los avisos
   useBajarA('eventos', PARTES);
-  // `#/eventos/avisos` (y el viejo `#/avisos`) baja hasta los avisos
-  useEffect(() => {
-    if (partes[0] !== 'avisos') return undefined;
-    const t = setTimeout(() => bajarA('evav'), 300);
-    return () => clearTimeout(t);
-  }, [partes[0]]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // la ventana de la llave: «atrás» la cierra
   const abrirLlave = (n) => {
@@ -852,6 +848,7 @@ export default function Eventos({ liga, ruta, ir }) {
       <Hoy liga={liga} hoy={hoy} est={est} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave} verQuienes={setQuienes} bajarA={bajarA} ir={ir} J={J} />
       <Calendario liga={liga} cal={cal} est={est} grab={grab} mios={mios} J={J} diaRuta={diaRuta} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave}
         alDeHoy={() => bajarA('arriba')} bajarA={bajarA} />
+      <PorPartes primero={partes[0] === 'resultados' ? 9 : 0}>
       <Campeones liga={liga} abrirLlave={abrirLlave} ir={ir} P={P} />
       <Grabaciones liga={liga} lista={lista} abrirLlave={abrirLlave} ir={ir} />
       {dc || liga.yo ? <AsiTeFue liga={liga} P={P} hayHoy={hoy.some((c) => est(c) === 'vivo' || est(c) === 'prox')} abrirLlave={abrirLlave} bajarA={bajarA} ir={ir} /> : null}
@@ -865,6 +862,7 @@ export default function Eventos({ liga, ruta, ir }) {
           <Boton className="ev-bt" onClick={() => ir('guia/organizar')}>Quiero organizar</Boton>
         </div>
       </section>
+      </PorPartes>
       {llave == null ? <BarraSonando alTitulo={abrirLlave} /> : null}
       <VentanaLlave liga={liga} n={llave} alCerrar={cerrarLlave} abrir={(n) => setLlave(String(n))} ir={ir} aSuSitio={(r) => {
         // la doble eliminación tiene su página: se deshace la entrada de esta ventana y se va para allá

@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { MESES, capital, diaISO, limpio } from '../../liga.js';
 import { sinB } from '../../perfil_datos.js';
 import { Cara, Tarjeta } from '../piezas.jsx';
+import { alMedir } from '../medida.js';
 
 export const cl = (...xs) => xs.filter(Boolean).join(' ');
 /** «tu» o «su», según de quién sea el perfil */
@@ -65,10 +66,7 @@ export function useCabe(n) {
       H.forEach((s) => { s.style.width = ''; });
       if (m > w) e.style.fontSize = Math.floor(((parseFloat(getComputedStyle(e).fontSize) * w) / m) * 0.99) + 'px';
     };
-    medir();
-    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(medir);
-    window.addEventListener('resize', medir);
-    return () => window.removeEventListener('resize', medir);
+    return alMedir(h.current, medir);
   }, [n]);
   return h;
 }

@@ -14,6 +14,7 @@ import { accion } from '../piezas.jsx';
 import css from './toques.css?inline';
 import { estado, guarda, pedido } from './toques.js';
 import { unaPorDia } from './una_dia.js';
+import { quieto as sinMover } from '../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const PASOS = ['sala', 'evento', 'tarjeta'];
@@ -104,7 +105,7 @@ export default function Toques({ liga, dc, ir, alCerrar }) {
     const r = raiz(), cab = r && r.querySelector('.cab'), arriba = cab ? Math.max(0, cab.getBoundingClientRect().bottom) : 0, abajo = f.getBoundingClientRect().top;
     const b = e.getBoundingClientRect(), hueco = abajo - arriba, y = b.height + 60 > hueco ? b.top - arriba - 40 : b.top + b.height / 2 - (arriba + hueco / 2);
     if (Math.abs(y) < 24) return;
-    const quieto = !suave || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches) || !!(r && r.querySelector('.nv.calma'));
+    const quieto = !suave || sinMover() || !!(r && r.querySelector('.nv.calma'));
     W.scrollTo({ top: W.scrollY + y, behavior: quieto ? 'auto' : 'smooth' });
   }, [k]);
   useLayoutEffect(() => { setCaja(null); mide(); }, [mide]);

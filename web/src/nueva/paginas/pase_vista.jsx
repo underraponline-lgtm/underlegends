@@ -16,6 +16,7 @@ import { quieto, useAngosta } from './videos_datos.jsx';
 import { entrar } from './tienda_util.jsx';
 import { conLamina, laminaDe } from './pase_laminas.js';
 import { Calco, PARADAS, TOPE, cuenta, enNuevo, estadoDe, falta as faltaT, img, prDe, premioDe } from './pase_util.jsx';
+import { Saldo } from '../mueve.js';
 
 const mil = (n) => num(Math.max(0, Math.round(Number(n) || 0)));
 const ju = (l) => (l.length < 2 ? l[0] || '' : l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1]);
@@ -28,7 +29,7 @@ export function PuertasPase({ liga, aqui, ir, saldo, dc, premios = 0, drops = 0 
     <div className="ps-nv"><div className="an"><nav className="gr" aria-label="La Tienda y lo tuyo">{PUERTAS.map(([k, t, a]) => {
       const n = k === 'pase' ? premios : k === 'drops' ? drops : 0;
       return <a key={k} href={'#/' + a} aria-current={k === aqui ? 'page' : undefined} onClick={(e) => { e.preventDefault(); ir(a); }}>{t}{k === 'pase' ? <span className="rr"> Rapero</span> : null}{n ? <><i className={n > 9 ? 'dd' : ''}>{n}</i><span className="ocu"> por {k === 'pase' ? 'reclamar' : 'abrir'}</span></> : null}</a>;
-    })}</nav><div className="ps-sa">{saldo != null ? <><span className="ps-mo"><img src={img(liga, 'k-pdt')} alt="" width="34" height="34" /><b className="gr">{mil(saldo)}</b><span className="ocu"> Puntos de Tienda</span></span><span>para la Tienda</span></> : dc ? null : <button type="button" className="lk" onClick={entrar}>Entra a tu cuenta</button>}</div></div></div>
+    })}</nav><div className="ps-sa">{saldo != null ? <><span className="ps-mo"><img src={img(liga, 'k-pdt')} alt="" width="34" height="34" /><b className="gr"><Saldo v={saldo} f={mil} /></b><span className="ocu"> Puntos de Tienda</span></span><span>para la Tienda</span></> : dc ? null : <button type="button" className="lk" onClick={entrar}>Entra a tu cuenta</button>}</div></div></div>
   );
 }
 

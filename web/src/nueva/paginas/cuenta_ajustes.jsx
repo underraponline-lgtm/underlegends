@@ -273,7 +273,7 @@ function Accesibilidad() {
       <Sw t="Sin imágenes detrás de la letra" d="El texto queda sobre un color liso" v={X.liso} alCambiar={ax('liso')} />
       <Sw t="Subrayar los enlaces" v={X.sub} alCambiar={ax('sub')} />
       <h4 className="ajg">Moverse y tocar</h4>
-      <Sw t="Menos movimiento" d="Quita las animaciones" v={aj.calma} alCambiar={pon('calma')} />
+      <Sw t="Menos animaciones" d="Quita las transiciones y lo que se mueve solo" v={aj.calma} alCambiar={pon('calma')} />
       <Sw t="Botones más grandes" d="Más fáciles de tocar" v={X.grande} alCambiar={ax('grande')} />
       <Sw t="Esconder los círculos flotantes" d="La radio y los premios dejan de flotar" v={X.sinflo} alCambiar={ax('sinflo')} />
       <h4 className="ajg">Oír</h4>

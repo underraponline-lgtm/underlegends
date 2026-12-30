@@ -4,6 +4,8 @@
 // `web/src/eventos.jsx` sin exportar (`formato()`, `miFila()`, `patrones()`, el estado de cada evento) está copiado en chico.
 import { useEffect, useRef, useState } from 'react';
 import { DIAS, MESES, esSinTitulo, hora, limpio, minutosDelDia, norm, siglaDe, utc } from '../../liga.js';
+import { quieto } from '../../anima.js';
+export { quieto };
 
 // las escenas de cada servidor que ya están publicadas (`bot/paginas/escenas/`). Sin la suya, queda el color plano
 export const ESCENAS = {
@@ -15,7 +17,6 @@ export const escena = (sv) => { const k = String(sv || '').toLowerCase(); return
 export const conEscena = (sv, antes = '') => { const e = escena(sv); return e ? { backgroundImage: antes + "url('" + e + "')" } : undefined; };
 
 export const W = typeof window !== 'undefined' ? window : {};
-export const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 
 /**
  * Las direcciones que llevan a una parte de la página (`#/videos/cortos`, `#/eventos/resultados`). `pagina`: el primer tramo;

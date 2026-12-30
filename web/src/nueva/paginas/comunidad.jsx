@@ -6,8 +6,11 @@ import { usarCss } from '../../css.js';
 import css from './comunidad.css?inline';
 import { PartesComunidad } from './comunidad_util.jsx';
 import Publicaciones from './comunidad_publicaciones.jsx';
-import Rival from './comunidad_rival.jsx';
+import Rival, { faltaRival } from './comunidad_rival.jsx';
 import Invita from './comunidad_invita.jsx';
+
+/** Lo que le falta para salir entera: se pide mientras se va la otra página (App.jsx) */
+export const antes = (ruta) => (ruta.pagina === 'rival' ? faltaRival() : null);
 
 export default function Comunidad({ liga, ruta, ir }) {
   usarCss('n-comunidad', css);

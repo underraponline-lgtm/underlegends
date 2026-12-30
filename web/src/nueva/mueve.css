@@ -1,0 +1,29 @@
+/* 🎞️ lo que usa mueve.js. Todo lo de acá se apaga con «Menos animaciones» (`.nv.calma` en base.css) y con la opción del celular */
+:host{--mv-m:#e41373;--mv-v:#29b298;--mv-a:#ffd84d}
+/* el trazo que cruza bajo la cabecera al cambiar de página */
+.cab .mv-tr{position:absolute;left:0;right:0;bottom:-4px;height:7px;overflow:hidden;pointer-events:none;z-index:2}
+.mv-tr>i{display:block;width:100%;height:100%;background:var(--m);transform:translateX(-101%);clip-path:polygon(0 34%,2% 6%,38% 0,97% 14%,100% 48%,98% 90%,55% 100%,1.500% 84%)}
+/* el bloque de las pestañas, de una a la otra */
+.mv-qt.mv-qt>*{transition:none!important}
+.mv-na.mv-na{position:relative}
+.mv-na.mv-na>:not(.mv-pe){position:relative;z-index:1}
+.nv.nv.nv .mv-na>[aria-current=page]{background:none;box-shadow:none}
+.mv-pe{position:absolute;z-index:0;transform-origin:0 50%;pointer-events:none}
+/* la tarjeta que vuela y las gotas: van sueltas en la página, por encima de todo */
+.mv-ca{position:fixed;z-index:70;pointer-events:none;object-fit:contain;transform-origin:50% 50%;will-change:transform}
+.mv-go{position:fixed;z-index:70;width:13px;height:13px;border-radius:52% 48% 55% 45%;background:var(--g);pointer-events:none}
+/* todo lo que se toca se hunde un poco */
+@media(prefers-reduced-motion:no-preference){.nv:not(.calma) :where(button,.bt,.nv-tj,a[class]):active{scale:.97}}
+/* el menú entero del celular: baja el telón y las líneas entran una detrás de otra */
+.lis{animation:mv-telon .22s var(--sale)}
+.lis nav>*{animation:mv-linea .36s var(--sale) backwards}
+.lis nav>:nth-child(2){animation-delay:.03s}.lis nav>:nth-child(3){animation-delay:.06s}.lis nav>:nth-child(4){animation-delay:.09s}
+.lis nav>:nth-child(5){animation-delay:.12s}.lis nav>:nth-child(6){animation-delay:.15s}.lis nav>:nth-child(n+7){animation-delay:.18s}
+.lis .nv-lin-g ul{animation:mv-abre .2s var(--sale)}
+.lis.sale{animation:none;opacity:0;transition:opacity .14s ease-out;pointer-events:none}
+/* los menús que se abren arriba y abajo también se van */
+.meg.sale,.abh.sale{animation:none;opacity:0;translate:0 -10px;transition:opacity .12s ease-out,translate .12s ease-out;pointer-events:none}
+.abh.sale{translate:0 16px}
+@keyframes mv-telon{from{opacity:0;clip-path:inset(0 0 40% 0)}to{clip-path:inset(0)}}
+@keyframes mv-linea{from{opacity:0;translate:-26px 0}}
+@keyframes mv-abre{from{opacity:0;translate:0 -8px}}

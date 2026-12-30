@@ -7,6 +7,7 @@
 // ⚠️ Las clases son las de la maqueta con `pf-` delante (`zhe` → `pf-zhe`); un id de la maqueta es una clase (`#zli` → `pf-zli`).
 // (Momentos, Retar, reportar, felicitar y comentar ya están.)
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { quieto } from '../../anima.js';
 import { usarCss } from '../../css.js';
 import css from './perfiles.css?inline';
 import { Bandera, Boton, Cara, Escudo, Foto, Hoja, Vacio, escena } from '../piezas.jsx';
@@ -34,6 +35,7 @@ import { VentanaReporte } from '../reportar.jsx';
 import { VentanaEmblemas } from '../ventanas_cuenta.jsx';
 import { AltoFijo, Medida } from '../alto.jsx';
 import { Ventana } from '../ventana.jsx';
+import { PorPartes } from '../partes.jsx';
 import Poco, { Silueta, partes, unaNoche } from './perfiles_poco.jsx';
 import { TiraEvento } from '../proximo.jsx';
 
@@ -756,7 +758,7 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
   const F = [['Temporada', f.pos, rf && rf.pos, '#', 1], ['Tarjeta', f.ovr, rf && rf.ovr], ['Competitivo', scDe(liga, f), scDe(liga, rf)],
     ['ELO', e1 && e1.elo, e2 && e2.elo], ['Duelos que gana', wrDe(f), wrDe(rf), '%']];
   const ver = (v, s) => (!v ? '—' : s === '#' ? v + '.º' : coma(v) + (s ? ' %' : ''));
-  const mas = () => { const c = fila.current; if (!c) return; const fin = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4; c.scrollTo({ left: fin ? 0 : c.scrollLeft + c.clientWidth * 0.8, behavior: 'smooth' }); };
+  const mas = () => { const c = fila.current; if (!c) return; const fin = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4; c.scrollTo({ left: fin ? 0 : c.scrollLeft + c.clientWidth * 0.8, behavior: quieto() ? 'auto' : 'smooth' }); };
   const nr = sinB(r.n);
   // el marcador contra uno. Los más largos van escondidos: cambiar de rival no mueve lo de abajo
   const duelosCon = (q) => (D.du || []).filter(([, n]) => { const z = liga.quien(n); return (z ? z.k : 'n:' + sinB(n).toLowerCase()) === q.id; });
@@ -856,19 +858,17 @@ export default function PerfilRapero({ liga, k: k0, ruta, ir }) {
       {f.solo ? (
         <section className="pf-zcu0"><div className="pf-an"><p className="pf-zna0">{tuSu(esYo, 'No competiste en eventos esta temporada: estás en la Liga por tu rol.', 'No compitió en eventos esta temporada: está en la Liga por su rol.')}</p></div></section>
       ) : (
-        <>
+        <PorPartes key={k}>
           {mio ? null : <ComoVa liga={liga} k={k} f={f} p={p} esYo={esYo} poco={poco} ir={ir} />}
           <Numeros liga={liga} k={k} f={f} p={p} D={D} cs={cs} esYo={esYo} poco={poco} ir={ir} />
           {P && !poco ? <Momentos liga={liga} k={k} f={f} p={p} D={D} esYo={esYo} ir={ir} /> : null}
           {P === false ? <div className="pf-an pf-zna0"><Vacio titulo="No pude cargar su historial" texto="Lo demás del perfil sale cuando vuelva la conexión." /></div>
-            : !P ? <div className="pf-an pf-zna0" role="status">Cargando…</div> : poco ? <Poco key={k} dc={dc} liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} ir={ir} /> : (
-              <>
-                <Record liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} mio={mio} ir={ir} />
-                <Rivales liga={liga} k={k} f={f} p={p} D={D} esYo={esYo} ir={ir} />
-                <Abajo key={k} liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} mio={mio} sob={sob} ir={ir} compartir={<Compartir ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} />} tab0={(ruta && ruta.partes && ruta.partes[1]) || ''} />
-              </>
-            )}
-        </>
+            : !P ? <div className="pf-an pf-zna0" role="status">Cargando…</div> : poco ? <Poco key={k} dc={dc} liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} ir={ir} /> : [
+                <Record key="rec" liga={liga} k={k} f={f} p={p} P={P} D={D} esYo={esYo} mio={mio} ir={ir} />,
+                <Rivales key="riv" liga={liga} k={k} f={f} p={p} D={D} esYo={esYo} ir={ir} />,
+                <Abajo key={'ab-' + k} liga={liga} k={k} f={f} p={p} D={D} dc={dc} esYo={esYo} mio={mio} sob={sob} ir={ir} compartir={<Compartir ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} />} tab0={(ruta && ruta.partes && ruta.partes[1]) || ''} />,
+              ]}
+        </PorPartes>
       )}
     </div>
   );

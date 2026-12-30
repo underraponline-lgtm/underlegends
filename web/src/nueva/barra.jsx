@@ -8,7 +8,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import { diaISO, hora, utc } from '../liga.js';
 import { Cara, Escudo } from './piezas.jsx';
-import { trasAcomodar } from './medida.js';
+import { trasAcomodar, trasLetras } from './medida.js';
+import { quieto, usePresencia } from '../anima.js';
+import { useYendo } from './mueve.js';
 
 const W = window;
 const CEL = 740;
@@ -143,7 +145,7 @@ export function ponBarraEn(el) { if (hueco === el) return; hueco = el; oyeH.forE
 
 /** La barra de abajo del celular. Tocar el botón de la página en la que ya estás abre lo que tiene adentro */
 export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
-  const p = ruta.pagina;
+  const p = useYendo(ruta.pagina);
   const caja = useRef(null);
   const [sub, setSub] = useState('');
   const [, tic] = useState(0);
@@ -174,8 +176,8 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
   useEffect(() => {
     const f = () => pon(false);
     W.addEventListener('resize', f);
-    if (document.fonts) document.fonts.ready.then(f).catch(() => {});
-    return () => W.removeEventListener('resize', f);
+    const no = trasLetras(f);
+    return () => { no(); W.removeEventListener('resize', f); };
   }, [pon]);
   useEffect(() => {
     if (!sub) return undefined;
@@ -189,7 +191,7 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
     if (!on) { setSub(''); ir(r); return; }
     if (hueco && hueco.isConnected) { hueco.close(); return; }   // desde los cortos, «Videos» vuelve a la página
     const n = t === 'Rapear' ? 'Eventos' : t, m = menu.find((x) => x[0] === n);
-    if (!m || !m[2]) { setSub(''); W.scrollTo({ top: 0, behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
+    if (!m || !m[2]) { setSub(''); W.scrollTo({ top: 0, behavior: quieto() ? 'auto' : 'smooth' }); return; }
     setSub(sub ? '' : n);
   };
   // 👆 deslizar el dedo por la barra: el bloque blanco lo sigue y al soltar se abre esa página (Dlx, 29/12/2026). Un toque sigue
@@ -242,11 +244,13 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
       if (si) b.click(); else pon(true);
     }, 0);
   };
-  const S = sub ? menu.find((x) => x[0] === sub) : null;
+  const [verS, saleS] = usePresencia(!!sub, 120), ultS = useRef('');
+  if (sub) ultS.current = sub;
+  const S = verS ? menu.find((x) => x[0] === ultS.current) : null;
   const barra = (
     <>
       {S ? (
-        <div className="abh" role="group" aria-label={sub}>
+        <div className={'abh' + (saleS ? ' sale' : '')} role="group" aria-label={ultS.current}>
           {S[2].map(([a, r]) => <button key={a} type="button" onClick={() => { setSub(''); ir(r); }}>{a}</button>)}
         </div>
       ) : null}

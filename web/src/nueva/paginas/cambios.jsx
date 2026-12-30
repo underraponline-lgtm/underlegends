@@ -10,9 +10,9 @@ import css from './guia.css?inline';
 import { num } from '../../liga.js';
 import { enlace } from '../../piezas.jsx';
 import { rico, sin, plano } from './guia_util.jsx';
+import { quieto } from '../../anima.js';
 
 const W = typeof window !== 'undefined' ? window : {};
-const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
 const MS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const TEMAS = [['Tarjetas', /tarjeta|carta|\/card|\btag|marco|\/foto|efecto/gi], ['Eventos', /evento|llave|calendario|inscri|en vivo|\bvs\b|anunci|avisos?\b|campana/gi],

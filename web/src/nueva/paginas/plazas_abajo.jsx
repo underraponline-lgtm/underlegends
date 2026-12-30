@@ -9,6 +9,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PAIS, limpio } from '../../liga.js';
 import { Cara, Foto, escena, useLiga } from '../piezas.jsx';
 import { Afiche, Ba, Bt, Cabe, Dia, Logo, TIPO, W, agendar, cercaTx, compartir, horaDe, igUrl, km, mayus, nomPais, plural, quieto, seguidores, urlMapa } from './plazas_util.jsx';
+import { trasLetras } from '../medida.js';
 
 const Flecha = ({ izq }) => <i className={'pl-fle' + (izq ? ' iz' : '')} />;
 
@@ -195,12 +196,12 @@ export function Cartel({ M, r2, verPlaza, paisDe }) {
   useEffect(() => { setPilas([0]); setCorte(null); setSel(''); }, [CS]);
   // al cambiar el ancho o llegar las fuentes, se mide de nuevo desde el principio
   useEffect(() => {
-    let vivo = true, t = 0, ant = W.innerWidth;
+    let t = 0, ant = W.innerWidth;
     const otra = () => { setPilas([0]); setCorte(null); setVez((n) => n + 1); };
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (vivo) otra(); });
+    const no = trasLetras(otra);
     const f = () => { if (W.innerWidth === ant) return; ant = W.innerWidth; clearTimeout(t); t = setTimeout(otra, 220); };
     W.addEventListener('resize', f);
-    return () => { vivo = false; clearTimeout(t); W.removeEventListener('resize', f); };
+    return () => { no(); clearTimeout(t); W.removeEventListener('resize', f); };
   }, []);
   // la página: si empieza a mitad de una ciudad, lleva primero su rótulo
   const piezas = useMemo(() => {
