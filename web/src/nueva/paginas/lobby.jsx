@@ -522,7 +522,7 @@ function SeBusca({ liga, ir }) {
     <div {...ver('buscados')} className="bus rep">
       <b className="gr">Se busca</b>
       <Cara k={b.k} n={b.n} t={0} className="lb-bi" />
-      <AltoFijo justo como="p" otras={sueltos.slice(0, 5).map((x) => <span><b>{limpio(x.n)}</b>{x.m ? limpio(x.m) : ''}</span>)}><b>{limpio(b.n)}</b>{b.m ? limpio(b.m) : ''}</AltoFijo>
+      <AltoFijo justo como="p" otras={sueltos.slice(0, 5).map((x, i) => <span key={i}><b>{limpio(x.n)}</b>{x.m ? limpio(x.m) : ''}</span>)}><b>{limpio(b.n)}</b>{b.m ? limpio(b.m) : ''}</AltoFijo>
       {b.v ? <div className="ctl"><span className="gr">{num(b.v)}<small>puntos si le ganas</small></span></div> : null}
       {sueltos.length > 1 ? (
         <div className="otr" role="group" aria-label="Los otros buscados">

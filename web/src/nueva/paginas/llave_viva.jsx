@@ -77,17 +77,17 @@ function loTuyo({ liga, F, yo, gana, dc, ir, irDc, alCamino, alaLlave }) {
   const rivales = (b) => b.lados.filter((l) => !(l.c.length === 1 && l.c[0] === yo)).map(sinQuien).join(', ');
   const fase = (b) => (b.r === 'Final' ? 'Es la final' : nr(b.r));
   if (F.fin) {
-    return F.camp === yo && yo ? ['fin', 'Eres el campeón', 'Le ganaste la final a ' + nom(F.sub) + '.' + (gana ? ' +' + num(gana) + ' puntos.' : ''), <Boton onClick={() => alCamino(yo)}>Ver tu camino</Boton>]
-      : ['fin', 'Ganó ' + nom(F.camp), 'Le ganó la final a ' + nom(F.sub) + '. Los puntos llegan en un rato.', <Boton onClick={() => alCamino(F.camp)}>Ver su camino</Boton>];
+    return F.camp === yo && yo ? ['fin', 'Eres el campeón', 'Le ganaste la final a ' + nom(F.sub) + '.' + (gana ? ' +' + num(gana) + ' puntos.' : ''), <Boton key="b" onClick={() => alCamino(yo)}>Ver tu camino</Boton>]
+      : ['fin', 'Ganó ' + nom(F.camp), 'Le ganó la final a ' + nom(F.sub) + '. Los puntos llegan en un rato.', <Boton key="b" onClick={() => alCamino(F.camp)}>Ver su camino</Boton>];
   }
-  if (!dc) return ['ent', '¿Rapeas hoy?', 'Entra y aquí te decimos cuándo te toca.', <Boton onClick={() => accion.entrar()}>Entrar</Boton>];
+  if (!dc) return ['ent', '¿Rapeas hoy?', 'Entra y aquí te decimos cuándo te toca.', <Boton key="b" onClick={() => accion.entrar()}>Entrar</Boton>];
   if (yo) {
     if (mia(F.va)) return ['toca', 'Te toca', fase(F.va) + ', contra ' + rivales(F.va) + '. Ya puedes entrar a rapear.', irDc];
     if (mia(F.sigue)) return ['prox', 'Eres el próximo', fase(F.sigue) + ', contra ' + rivales(F.sigue) + '. Ve preparando el micro.', irDc];
     const X = pasos(F, yo, true), p = X.find((x) => x.e === 'p');
-    if (p) return ['esp', 'Llegaste a ' + (p.r === 'Final' ? 'la final' : /^semi/i.test(p.r) ? 'semis' : nr(p.r).toLowerCase()), 'Te ganó ' + ju(p.t[1].map(nom)) + '. Los puntos llegan cuando termine.', <Boton onClick={() => alCamino(yo)}>Ver tu camino</Boton>];
+    if (p) return ['esp', 'Llegaste a ' + (p.r === 'Final' ? 'la final' : /^semi/i.test(p.r) ? 'semis' : nr(p.r).toLowerCase()), 'Te ganó ' + ju(p.t[1].map(nom)) + '. Los puntos llegan cuando termine.', <Boton key="b" onClick={() => alCamino(yo)}>Ver tu camino</Boton>];
     const m = F.seq.find((b) => !b.hecho && mia(b));
-    return ['esp', X.some((x) => x.e === 'g') ? 'Ya pasaste' : 'Espera tu turno', m ? 'Esperas en ' + (m.r === 'Final' ? 'la final' : m.r.toLowerCase()) + ': te toca con ' + rivales(m) + '.' : 'Falta saber contra quién vas.', <Boton onClick={alaLlave}>Ver la llave</Boton>];
+    return ['esp', X.some((x) => x.e === 'g') ? 'Ya pasaste' : 'Espera tu turno', m ? 'Esperas en ' + (m.r === 'Final' ? 'la final' : m.r.toLowerCase()) + ': te toca con ' + rivales(m) + '.' : 'Falta saber contra quién vas.', <Boton key="b" onClick={alaLlave}>Ver la llave</Boton>];
   }
   const f = F.total - F.jugadas;
   return ['esp', 'Mira cómo va', (f === 1 ? 'Falta una batalla' : 'Faltan ' + f + ' batallas') + ' para saber quién gana.', irDc];
@@ -184,15 +184,15 @@ export default function LlaveViva({ liga, id, ir }) {
   const alaLlave = (e) => bajar(e, 'pfll');
   const fin = libre ? !!L.terminada : F.fin;
   const ultV = libre && libre.bats.length ? libre.bats[libre.bats.length - 1] : null;
-  const T = libre ? (fin ? ['fin', 'Ya terminó', 'Los puntos llegan en un rato.', <Boton onClick={alaLlave}>Ver las batallas</Boton>]
-    : !dc ? ['ent', '¿Rapeas hoy?', 'Entra y aquí te decimos cómo vas.', <Boton onClick={() => accion.entrar()}>Entrar</Boton>]
+  const T = libre ? (fin ? ['fin', 'Ya terminó', 'Los puntos llegan en un rato.', <Boton key="b" onClick={alaLlave}>Ver las batallas</Boton>]
+    : !dc ? ['ent', '¿Rapeas hoy?', 'Entra y aquí te decimos cómo vas.', <Boton key="b" onClick={() => accion.entrar()}>Entrar</Boton>]
       : ['esp', yo ? estadoDe(yo)[0] : 'Mira cómo va', yo ? 'Estás en esta llave.' : pl(fila.filter((s) => estadoDe(s)[1] !== 'x').length, 'rapero') + ' en pie.', irDc])
     : loTuyo({ liga, F, yo, gana: F.fin && F.camp === yo ? ((puntosPorPuesto(liga, L.participantes) || [])[0] || [0, 0, 0])[2] * (liga.multSv(L.sv) || 1) : 0, dc, ir, irDc, alCamino, alaLlave });
   // 📏 los cuadros guardan el alto de lo que les puede tocar más tarde: la llave cambia sola cada minuto y nada se corre
   const panel = (t) => <div className={t[0]}><p className="gr">{t[1]}</p><span>{t[2]}</span>{t[3]}</div>;
   const nL = (s) => (s ? nom(s) : ''), larga = todos.map(nL).sort((a, b) => b.length - a.length);
-  const luego = [['fin', 'Ganó ' + (larga[0] || ''), 'Le ganó la final a ' + (larga[1] || '') + '. Los puntos llegan en un rato.', <Boton>Ver su camino</Boton>]]
-    .concat(yo ? [['prox', 'Eres el próximo', 'Semifinal, contra ' + (larga[0] || '') + ' o ' + (larga[1] || '') + '. Ve preparando el micro.', irDc], ['fin', 'Eres el campeón', 'Le ganaste la final a ' + (larga[0] || '') + '.', <Boton>Ver tu camino</Boton>]] : []);
+  const luego = [['fin', 'Ganó ' + (larga[0] || ''), 'Le ganó la final a ' + (larga[1] || '') + '. Los puntos llegan en un rato.', <Boton key="b">Ver su camino</Boton>]]
+    .concat(yo ? [['prox', 'Eres el próximo', 'Semifinal, contra ' + (larga[0] || '') + ' o ' + (larga[1] || '') + '. Ve preparando el micro.', irDc], ['fin', 'Eres el campeón', 'Le ganaste la final a ' + (larga[0] || '') + '.', <Boton key="b">Ver tu camino</Boton>]] : []);
   // la batalla grande: la de ahora; sin orden, la primera que falta; al terminar, la final
   const b0 = libre ? null : F.fin ? F.R[F.R.length - 1].b[0] : F.va || F.falta || F.sigue || null;
   const conGrupos = !libre && F.R[0] && F.R[0].b.some((b) => b.grupo) && b0 && b0.i > 0 ? F.R[0].b.length : 0;

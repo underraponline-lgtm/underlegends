@@ -175,7 +175,7 @@ export function leerDoble(L) {
   return {
     G, P, gran, gente: orden, camino, camp, sub: camp ? gran.ls.find((x) => x !== camp) || '' : '',
     ganG: G.length ? ganador(G[G.length - 1].b[0]) : '',
-    fuera: (u) => !!camp ? u !== camp : cayo(u).length > 1,
+    fuera: (u) => camp ? u !== camp : cayo(u).length > 1,
     donde: (u) => { const x = camino(u).filter((y) => y.q === 'p').pop(); return x ? x.r : (camino(u).pop() || {}).r || ''; },
     jugadas: [].concat(D.G, D.P).reduce((n, r) => n + r.b.filter((b) => ganador(b)).length, 0) + F.filter((b) => b.g).length,
     batallas: [].concat(D.G, D.P).reduce((n, r) => n + r.b.length, 0) + F.length,

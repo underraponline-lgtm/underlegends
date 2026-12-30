@@ -251,13 +251,13 @@ function Pie({ liga, it, A, P, dc, destino }) {
 // cinco que tienen con qué (un título, una caza, un rango) llevan su cartel, y las demás van en texto
 const CON_ARTE = 5;
 function Publicaciones({ liga, k, pubs, dc, ir, mio }) {
-  const movil = useAncho('(max-width:740px)');
+  const movil = useAncho('(max-width:900px)');   // el corte de la maqueta
   const [fil, setFil] = useState('');
   const [pag, setPag] = useState(0);
   const A = useAplausos();
   useComentarios();
   const P = usePase(!!dc);
-  const PQ = movil ? 5 : mio ? 10 : 6;
+  const PQ = mio ? (movil ? 5 : 10) : movil ? (fil ? 3 : 4) : 6;
   // lo que sale con un filtro: los carteles fijos (G) y las demás (L), en hojas de PQ
   const parte = (f) => {
     const L0 = pubs.filter((x) => !f || x.it.tipo === f);

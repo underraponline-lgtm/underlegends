@@ -28,7 +28,9 @@ function useFalta(fin) {
 /** El título y la explicación de una misión, en palabras de la página nueva */
 function dice(liga, x) {
   const nom = (sv) => (liga.svs && liga.svs[sv] && liga.svs[sv].nombre) || sv || '';
-  const t = String(x.t || '').replace(/^Haz podio/, 'Llega al podio').replace(/^Juega/, 'Compite en');
+  const t = String(x.t || '').replace(/^Haz podio/, 'Llega al podio').replace(/^Juega/, 'Compite en')
+    // el título va enorme: esta frase daba siete renglones en una laptop
+    .replace(/servidor donde todavía no compet\S+.*$/, 'servidor nuevo para ti');
   if (x.q === 'multi') {
     const sv = (liga.d.mult && liga.d.mult.sv) || {}, m = Math.max(0, ...Object.values(sv).map(Number)), q = Object.keys(sv).filter((k) => Number(sv[k]) === m);
     if (q.length && m > 1) return ['Compite en un evento de ' + yJunto(q.slice(0, 3)).replace(/ y ([^ ]+)$/, ' o $1'), (q.length === 1 ? q[0] + ' es ' + nom(q[0]) + '. Esta semana es el servidor donde más valen los puntos: ' : 'Esta semana son los servidores donde más valen los puntos: ') + (VECES[m] || 'por ' + String(m).replace('.', ',')) + '.', 'Ver sus eventos'];

@@ -274,7 +274,7 @@ export default function Tienda({ liga, ruta, ir }) {
           <><span className="td-sa"><img src={w + 'k-pdt.webp'} alt="" width="52" height="52" /><b className="gr">{pts(yo.saldo)}</b><span>Puntos<br />de Tienda</span></span>
             {meta ? <button type="button" className="td-me" aria-pressed={meta.on} onClick={meta.f}><span>Tu meta: <b>{meta.n}</b>{meta.t}</span><i><u style={{ width: Math.min(100, (yo.saldo / Math.max(1, meta.p)) * 100) + '%' }} /></i><span>{yo.saldo >= meta.p ? 'Ya te alcanza' : 'Te faltan ' + pts(meta.p - yo.saldo)}</span></button> : (
               // sin meta se dice cómo ponerla, y la portada no cambia de alto al elegir una
-              <button type="button" className="td-me" onClick={() => bajar('tdca')}><span>Tu meta: <b>elige una</b></span><i><u style={{ width: 0 }} /></i><span>Marca una pieza y la ves aquí</span></button>)}
+              <button type="button" className="td-me" onClick={() => bajar('tdca')}><span>Tu meta: <b>elige una</b></span><i><u style={{ width: 0 }} /></i><span>Marca la que quieras</span></button>)}
             <Lk onClick={mas}>Cómo juntar más</Lk><span className="ft-tl"><button type="button" onClick={() => setHoja({ tipo: 'combo' })}>Tu combinación<b>{comboIds.length}</b></button></span></>)}</div></div>
         {yo.regalos.length ? <ul className="tt-rr">{yo.regalos.map((r) => (
           <li key={r.id}>{r.de ? <Cara k={r.de} n={r.dn} t={44} /> : null}<p><b>{r.dn || 'Alguien'}</b> te regaló {(r.piezas || []).map((id) => (P[id] || {}).n).filter(Boolean).join(', ') || 'una pieza'}.{r.msg && r.msg !== 'Sin mensaje' ? ' «' + r.msg + '»' : ''}</p>

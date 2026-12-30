@@ -34,3 +34,6 @@
 .pfx .nv-bt.nv-bt-ch{min-height:54px;padding:0 24px;font-size:25px;gap:14px}
 @media(max-width:740px){.pfx .nv-bt:not(.nv-bt-ch):not(.n){min-height:66px;padding:0 34px 0 36px}}
 .px-hay{padding-block:clamp(40px,8vw,110px)}
+
+/* el alto fijo que sobra va abajo y no se reparte entre las filas */
+.pfx .px-vg:has(>.nv-alto){align-content:start}
