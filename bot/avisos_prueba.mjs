@@ -4479,6 +4479,13 @@ const ok = (cond, que, det) => {
       && uc.semanas.length >= 1 && !!uc.secciones && !JSON.stringify(uc).includes('700000000000000099')
       && uc.filas.hoy.filas['SELECT de prueba'] === 7 && uc.filas.hoy.dia === new Date().toISOString().slice(0, 10),
     'el uso con la clave del ciclo: las cuentas por día y por semana, y lo que leyó cada consulta hoy; ningún ID');
+    // 🧯 un resumen vale 3 horas (rehacerlos era lo que más leía, 30/12/2026); los errores de la página, al momento
+    {
+      const D0 = Date.now, T0 = D0(); let r = 0, e = 0;
+      const pide = (min) => { Date.now = () => T0 + min * 60000; o.delMinuto('resumen:probando', 600, () => { r += 1; return r; }); o.delMinuto('resumen:errores', 300, () => { e += 1; return e; }); };
+      try { sinCopia(o); [0, 11, 60, 179].forEach(pide); const antes = r; pide(185); ok(antes === 1 && r === 2 && e === 5, 'los resúmenes duran 3 horas y los errores no', [antes, r, e]); }
+      finally { Date.now = D0; sinCopia(o); }
+    }
     // ✍️ y lo que escribe (30/12/2026): por tabla, y en `estado` por clave; nunca de quién
     const esc = uc.filas.hoy.escritas || {};
     ok(esc['INSERT visitas'] >= 1 && Object.keys(esc).some((k) => k.startsWith('INSERT estado · medidas')) && !/\d{5}/.test(JSON.stringify(Object.keys(esc)))

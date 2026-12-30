@@ -7555,6 +7555,8 @@ export function horaDeAnuncio(m, base) {
 // 🧯 EL FRENO (28/12/2026). Ese día el objeto pasó los 5 millones de filas a las 2 PM ET y toda la página se quedó sin campana, Tienda ni
 // en vivo hasta las 7 PM. Desde esta cuenta, los resúmenes del Dashboard se rehacen cada 3 horas: lo de la gente va primero
 const FILAS_FRENO = 3500000;
+//: cuánto vale un resumen del Dashboard (`delMinuto('resumen:…')`)
+export const RESUMEN_SEG = 3 * 3600;
 // 📏 CÓMO SE ANOTA UNA CLAVE DE KV EN `medidas`, que es público (`/avisos/estado`): las globales con su nombre y las
 // de alguien —una persona o un servidor— sólo por su prefijo. Al revés que antes, que era una lista de prefijos
 // personales: una clave nueva se colaba con el dueño adentro —`redes:<perfil>`, `pnick:<guild>:<id>`— (revisión del
@@ -11983,8 +11985,10 @@ export class Avisos {
   delMinuto(k, seg, f) {
     const m = this.rutaMem || (this.rutaMem = {});
     const ahora = Date.now();
-    // 🧯 cerca del tope del día, los resúmenes del Dashboard duran 3 horas en vez de 10 minutos: ver `FILAS_FRENO`
-    if (k.startsWith('resumen:') && this.leer('filas_freno') === new Date(ahora).toISOString().slice(0, 10)) seg = Math.max(seg, 3 * 3600);
+    // 🧯 los resúmenes del Dashboard duran 3 horas SIEMPRE (30/12/2026), no sólo cerca del tope (`FILAS_FRENO`): rehacerlos cuesta
+    // ~175.000 filas, el 3,5 % del día, y con 10 minutos el 30/12 se rehicieron nueve veces: medir era lo que más gastaba.
+    // Los errores de la página siguen al momento: son pocos, y se miran para arreglar algo ya
+    if (k.startsWith('resumen:') && k !== 'resumen:errores') seg = Math.max(seg, RESUMEN_SEG);
     if (m[k] && ahora - m[k].t < seg * 1000) return m[k].v;
     // 🔴 Y EN MEMORIA SOLA NO DURABA (09/11/2026): el objeto se duerme a los ~10 s sin pedidos y se despierta de cero,
     // así que casi cada pedido armaba todo de nuevo. Las de un minuto o más quedan también en `estado` (una fila: leerla
