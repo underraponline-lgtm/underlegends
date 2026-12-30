@@ -3457,7 +3457,7 @@
    "n": 858,
    "sv": "KUR",
    "vence": "2026-12-30T19:18:32+00:00",
-   "vencido": false
+   "vencido": true
   },
   "MAT MC": {
    "con": null,
@@ -4305,7 +4305,7 @@
    "n": 858,
    "sv": "KUR",
    "vence": "2026-12-30T19:18:32+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Paup": {
    "avisado": "2026-12-22",
