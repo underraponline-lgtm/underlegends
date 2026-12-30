@@ -760,9 +760,9 @@ export async function ruta(req, env) {
   const cual = r.vivo ? 'en_vivo' : r.etiqueta;
   let escrito = '';
   if (!FIJAS.includes(cual) && env.AI) {
-    const q = RIA.junta(texto, antes), P = RIA.sirve(q) ? await alObjeto(env, 'recibidor-ctx', { q, fijo: RESPUESTAS[cual].texto }) : null;
+    const q = RIA.junta(texto, antes), P = RIA.sirve(q) ? await alObjeto(env, 'recibidor-ctx', { q, fijo: RESPUESTAS[cual].texto, tema: cual }) : null;
     // el grabador corta a los 15 s: lo que quede, y si no alcanza va el texto fijo
-    if (P && P.C) escrito = await RIA.escribir(env, { q, C: P.C, botones: RESPUESTAS[cual].botones.map((b) => (BOTONES[b] || [])[0]).filter(Boolean), espera: Math.min(7000, 12500 - (Date.now() - t0)) });
+    if (P && P.C) escrito = await RIA.escribir(env, { q, tema: cual, C: P.C, botones: RESPUESTAS[cual].botones.map((b) => (BOTONES[b] || [])[0]).filter(Boolean), espera: Math.min(7000, 12500 - (Date.now() - t0)) });
   }
   return json({ ok: true, etiqueta: r.etiqueta, ...(escrito ? { escrito: 1 } : null), responder: respuesta(cual, links, GUILD_DRA, d.viejo && cual === 'practicar' ? null : { nuevo: base.nuevo, canal: base.canal }, escrito, r.esperan),
     // ✅ por el check pregunta cualquiera, no sólo alguien nuevo: no se le avisa al equipo que recibe

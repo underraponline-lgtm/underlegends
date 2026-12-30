@@ -15,6 +15,12 @@ const it = (n, x = {}) => Object.assign({ i: I(n), sv: 'FDS', g: G, c: C, n: '5 
 const paq = (xs, dias = [dia(-3), dia(-2), dia(-1)]) => ({ t: hoy, dias, xs });
 
 ok(S.limpio(paq([it(1)])).xs.length === 1, 'lo del ciclo entra');
+{
+  let F = { t: 1, xs: [], no: [{ g: G, desde: hoy - H, hasta: hoy, por: 'poca gente' }], ok: {} }, guardo = 0;
+  const o = { leer: () => F, guardar: () => { guardo += 1; } };
+  const r = S.ciclo(o, { leer: true }, hoy);
+  ok(r.ok && r.no.length === 1 && r.no[0].por === 'poca gente' && !guardo, 'preguntar los motivos los devuelve y no escribe nada', r);
+}
 ok([null, {}, { t: 1, dias: [dia(0)], xs: [] }, { t: hoy, dias: ['ayer'], xs: [] }, { t: hoy, dias: [], xs: [] }].every((d) => S.limpio(d) === null), 'lo mal escrito no entra');
 const sucio = S.limpio(paq([it(1, { n: 'Copa <@123456789012345678>', por: 'x 123456789012345678 @everyone' }), it(2, { dia: dia(-9) }), it(3, { i: 'x' })]));
 ok(sucio.xs.length === 1 && !/[0-9]{15}|[<>@]/.test(sucio.xs[0].n + sucio.xs[0].por), 'ni una mención, ni un ID en los textos, ni un día que no es', sucio.xs);

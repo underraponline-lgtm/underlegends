@@ -60,8 +60,15 @@ export const SISTEMA = 'Eres ULAYA, la anfitriona de la Liga Global, una liga de
 
 //: lo que ya está arriba, y el renglón del calendario que la IA leyó como «cada evento suma un punto»
 const FUERA = /^Próximos eventos anunciados|^Privacidad|Un punto por evento/;
+//: 📅 «¿para cuándo competencia?» recibió «El Competitivo se abre cuando completes 10 eventos» (28/12/2026): la Guía trae «¿Cómo
+//: sumo puntos?» porque también habla de competir. A un cuándo, de la Guía sólo va lo que habla de los eventos que vienen
+const DE_CUANDO = /me entero de los eventos|^Evento de Nuevos/i;
+const OTRA_COSA = /\bcompetitiv[oa]\b|\branking\b|\bpuntos?\b|\btemporada\b/i;
+const DE_EVENTOS = /\beventos?\b|\bcalendario\b|\d\s*(?:[ap]\.?\s?m\b|(?:de la )?(?:tarde|noche|mañana)\b)/i;
+/** ¿Lo que escribió contesta su tema? Sólo se mira el cuándo: ahí una respuesta de otra cosa se nota enseguida */
+export const delTema = (tema, x) => tema !== 'cuando' || (DE_EVENTOS.test(x) && !OTRA_COSA.test(x));
 /** El contexto: lo de ahora, el texto fijo de su tema y lo que la Guía diga parecido */
-export function armar(texto, fijo, lobby, ahora = Date.now()) {
+export function armar(texto, fijo, lobby, ahora = Date.now(), tema = '') {
   const C = [], ev = eventosAhora(lobby, ahora);
   if (fijo) C.push({ t: 'Lo principal', x: String(fijo).replace(/\*\*|`/g, '').replace(/\n/g, ' ').replace(/[\p{Extended_Pictographic}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim() });
   C.push(PASOS);
@@ -71,7 +78,7 @@ export function armar(texto, fijo, lobby, ahora = Date.now()) {
   let n = C.reduce((a, c) => a + c.x.length, 0);
   const ya = C.map((c) => c.x).join(' ');
   for (const c of G) {
-    if (C.length > 7 || FUERA.test(c.t) || n + c.x.length > 3000 || ya.includes(c.x.slice(0, 60))) continue;
+    if (C.length > 7 || FUERA.test(c.t) || (tema === 'cuando' && !DE_CUANDO.test(c.t)) || n + c.x.length > 3000 || ya.includes(c.x.slice(0, 60))) continue;
     n += c.x.length;
     C.push(c);
   }
@@ -89,11 +96,11 @@ export async function pideCtx(o, d, ahora = Date.now()) {
   let lobby = null;
   try { lobby = JSON.parse((await o.env.KV.get('web:lobby')) || 'null'); } catch (e) { lobby = null; }
   o.guardar('rcb_escribe', { dia: hoy, n: n + 1 });
-  return { C: armar(q, String((d && d.fijo) || '').slice(0, 900), lobby, ahora).C };
+  return { C: armar(q, String((d && d.fijo) || '').slice(0, 900), lobby, ahora, String((d && d.tema) || '')).C };
 }
 
 /** La respuesta escrita y comprobada, o '' (y entonces va el texto fijo). `espera`: lo que queda antes de que corte el grabador */
-export async function escribir(env, { q, C, botones = [], espera = 7000, sistema = SISTEMA }) {
+export async function escribir(env, { q, C, botones = [], espera = 7000, sistema = SISTEMA, tema = '' }) {
   if (!env || !env.AI || !Array.isArray(C) || !C.length || espera < 1500 || !sirve(q)) return '';
   let t = null;
   try {
@@ -103,7 +110,8 @@ export async function escribir(env, { q, C, botones = [], espera = 7000, sistema
     const m = r && r.choices && r.choices[0] && r.choices[0].message;
     const s = m ? m.content : r && (r.response != null ? r.response : r.result);
     // los nombres de los botones valen como dichos, y un texto con muletillas de bot no
-    return U.revisar(typeof s === 'string' ? s : JSON.stringify(s || ''), q + ' ' + botones.join(' '), C, false);
+    const x = U.revisar(typeof s === 'string' ? s : JSON.stringify(s || ''), q + ' ' + botones.join(' '), C, false);
+    return delTema(tema, x) ? x : '';
   } catch (e) {
     console.warn('[recibidor] la IA no escribió:', String((e && e.message) || e).slice(0, 160));
     return '';
