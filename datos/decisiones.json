@@ -1113,6 +1113,44 @@
    "cuando": "2026-12-29 11:40 AM ET",
    "por": "Dlx (✅ Decidir)",
    "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: ganó Monet 🇲🇽. La llave no decía el campeón: Monet 🇲🇽 cobra campeón y el otro, subcampeón (`llaves_a_entrada.con_campeon()`)"
+  },
+  "19 CUP X GDF DDF VOL. 1 · DDF · 02/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "sin_final": true,
+    "ronda": "semifinal",
+    "batallas": [
+     [
+      "SEMI 1",
+      "Adriagner🇳🇮"
+     ],
+     [
+      "SEMI 2",
+      "MARTINEZ"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-30 12:04 AM ET",
+   "por": "el ciclo (R26)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin final. La llave llegaba sólo a las semis: los de las semis cobran la semifinal (`llaves_a_entrada.con_campeon()`)"
+  },
+  "LLAVES COMPETICIÓN DE FREESTYLE · WOF · 02/12": {
+   "campeon": {
+    "ganador": "(sin campeón)",
+    "promedio": true,
+    "ronda": "final",
+    "batallas": [
+     [
+      "jack(sustituyea kourier)",
+      "marcador de marcos 🇪🇸"
+     ]
+    ],
+    "pasaron": []
+   },
+   "cuando": "2026-12-30 12:04 AM ET",
+   "por": "el ciclo (R24)",
+   "nota": "Dlx en ✅ Decidir, a «Bracket incompleto»: sin campeón. La llave no lo decía: los dos finalistas cobran el promedio de 1.º y 2.º (`llaves_a_entrada.con_campeon()`)"
   }
  },
  "no_rankear": {
