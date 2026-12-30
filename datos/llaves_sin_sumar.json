@@ -5266,20 +5266,114 @@
       ],
       "LAST",
       ""
+     ],
+     [
+      [
+       "Dios",
+       "Marcos",
+       "Krish"
+      ],
+      "Dios",
+      "triple (3 bandas)"
+     ],
+     [
+      [
+       "Campoy",
+       "joakko"
+      ],
+      "Campoy",
+      ""
      ]
     ],
     "r": "Cuartos"
+   },
+   {
+    "b": [
+     [
+      [
+       "Trot",
+       "LAST"
+      ],
+      "Trot",
+      ""
+     ],
+     [
+      [
+       "Campoy",
+       "Dios"
+      ],
+      "Campoy",
+      ""
+     ]
+    ],
+    "r": "Semifinales"
+   },
+   {
+    "b": [
+     [
+      [
+       "Dios",
+       "LAST"
+      ],
+      "Dios",
+      "podio: tercer puesto sin batalla en la llave"
+     ]
+    ],
+    "r": "Tercer puesto"
+   },
+   {
+    "b": [
+     [
+      [
+       "Trot",
+       "Campoy"
+      ],
+      "Trot",
+      ""
+     ]
+    ],
+    "r": "Final"
    }
   ],
   "sv": "KUR",
   "tabla": [
    [
+    "Trot",
+    "Campeón",
+    0
+   ],
+   [
     "Campoy",
-    "Cuartos",
+    "Subcampeón",
+    0
+   ],
+   [
+    "Dios",
+    "Tercero",
+    0
+   ],
+   [
+    "LAST",
+    "Cuarto",
     0
    ],
    [
     "Jaber",
+    "Cuartos",
+    0
+   ],
+   [
+    "Krish",
+    "Cuartos",
+    0
+   ],
+   [
+    "Marcos",
+    "Cuartos",
+    0
+   ],
+   [
+    "joakko",
     "Cuartos",
     0
    ]
