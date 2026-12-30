@@ -170,11 +170,13 @@ else {
   const vm = await import('node:vm'), fs = await import('node:fs');
   const viaje = async (vuelta, sinCuenta) => {
     const guarda = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; };
-    const pedidos = [], avisos = [], nada = () => {};
+    const pedidos = [], avisos = [], cuenta = [], nada = () => {};
     const c = { sessionStorage: guarda(), localStorage: guarda(), location: { origin: 'https://x', hash: '', href: '' }, history: { replaceState: (_a, _b, u) => { c.fue = u; } }, console, URL, URLSearchParams,
       document: { addEventListener: nada, getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], body: {}, visibilityState: 'visible' }, navigator: {}, setTimeout: nada, setInterval: nada, clearTimeout: nada,
       Event: class { constructor(n) { this.type = n; } }, dispatchEvent: (e) => { if (e.type === 'lg:anotar') avisos.push(c.ANOTAR); }, addEventListener: nada, DC_APP: '1', D: null, rutaLG: () => 'eventos/123',
-      fetch: async (u, op) => { pedidos.push([u, JSON.parse((op && op.body) || 'null')]); return { status: 200, ok: true, json: async () => (u === '/api/cuenta' ? (sinCuenta ? { error: 'x' } : { id: '7' }) : { ok: true, n: 9 }) }; } };
+      fetch: async (u, op) => { const d = [u, JSON.parse((op && op.body) || 'null')];
+        // el conteo de quién toca «Entrar» (`pasoEntrar()` de cuenta.js) va aparte: no es un paso de anotarse
+        if (u === '/api/avisos/tutorial') cuenta.push(d[1].ev); else pedidos.push(d); return { status: 200, ok: true, json: async () => (u === '/api/cuenta' ? (sinCuenta ? { error: 'x' } : { id: '7' }) : { ok: true, n: 9 }) }; } };
     c.window = c; vm.createContext(c);
     c.leerLS = (_k, x) => x;
     for (const f of ['guardarLS', 'nuevaCuenta', 'pintaPopCuenta', 'errorCuenta', 'quienSoy', 'urlDe']) c[f] = nada;
@@ -185,7 +187,7 @@ else {
     c.__vueltaDC = vuelta(st); vm.runInContext('volverDeDiscord()', c);
     for (let i = 0; i < 20; i += 1) await Promise.resolve();
     await new Promise((r) => setTimeout(r, 5));
-    return { ida, pedidos, avisos, fue: c.fue, queda: c.sessionStorage.getItem('lg:anotar') };
+    return { ida, pedidos, avisos, cuenta, fue: c.fue, queda: c.sessionStorage.getItem('lg:anotar') };
   };
   const v = await viaje((st) => '#access_token=tok1234567890&state=' + st);
   ok(/guilds\.join/.test(v.ida.searchParams.get('scope')) && v.ida.searchParams.get('prompt') === 'consent' && v.fue === '#/eventos/123', 'pide el permiso con la pantalla de Discord y vuelve a donde estabas', [v.ida.href, v.fue]);
@@ -193,6 +195,7 @@ else {
   ok(v.avisos.length === 2 && v.avisos[0].cargando && v.avisos[1].ok && v.avisos[1].ev === '55', 'y la página se entera', v.avisos);
   const no = await viaje((st) => '#error=access_denied&state=' + st), otro = await viaje(() => '#access_token=tok1234567890&state=najeno'), sin = await viaje((st) => '#access_token=tok1234567890&state=' + st, true);
   ok(!no.pedidos.length && no.avisos[0].error === 'cancelado' && !otro.pedidos.length && sin.pedidos.length === 1 && sin.avisos[0].error === 'entrar', 'si cancela, si el permiso es de otro viaje o si no se pudo entrar: no se anota nada', [no, otro, sin].map((x) => [x.pedidos, x.avisos]));
+  ok([v, no, otro, sin].map((x) => x.cuenta.join('+')).join() === 'ent_toca+ent_si,ent_toca+ent_no,ent_toca+ent_mal,ent_toca+ent_mal', 'y se cuenta en qué quedó cada quien: entró, dijo que no o falló', [v, no, otro, sin].map((x) => x.cuenta));
 }
 console.log(fallas ? '🔴 anotarse_prueba: ' + fallas + ' mal, ' + bien + ' bien' : '✅ anotarse_prueba: ' + bien + ' bien');
 process.exit(fallas ? 1 : 0);
