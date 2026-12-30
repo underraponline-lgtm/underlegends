@@ -5879,7 +5879,7 @@
    "n": 859,
    "sv": "KUR",
    "vence": "2026-12-30T20:10:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "alvarz": {
    "con": null,
@@ -6810,7 +6810,7 @@
    "n": 859,
    "sv": "KUR",
    "vence": "2026-12-30T20:10:38+00:00",
-   "vencido": false
+   "vencido": true
   },
   "sh": {
    "avisado": "2026-11-09",

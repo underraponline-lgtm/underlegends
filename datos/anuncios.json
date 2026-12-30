@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-30T19:58:35+00:00",
+ "cuando": "2026-12-30T20:27:04+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -4050,7 +4050,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Drexx",
+   "autor": "Drexx 🕷️",
    "staff_cuentas": {},
    "categoria_id": "1469944166137073857"
   },
@@ -4074,7 +4074,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Drexx",
+   "autor": "Drexx 🕷️",
    "staff_cuentas": {},
    "categoria_id": "1469944166137073857"
   },
@@ -4127,7 +4127,7 @@
    "fecha": "",
    "premios": "",
    "staff": {},
-   "autor": "Drexx",
+   "autor": "Drexx 🕷️",
    "staff_cuentas": {},
    "categoria_id": "1469944166137073857"
   },
@@ -4162,7 +4162,7 @@
     "host": [
      "| ¿--? lizeninn. - 🪆",
      "Y",
-     "Drexx"
+     "Drexx 🕷️"
     ],
     "dj": [
      "Lízeninn"
@@ -4171,7 +4171,7 @@
    "autor": "| ¿--? lizeninn. - 🪆",
    "staff_cuentas": {
     "| ¿--? lizeninn. - 🪆": "1493416945037611140",
-    "Drexx": "1150099153238630410",
+    "Drexx 🕷️": "1150099153238630410",
     "Lízeninn": "1474585358292222015"
    },
    "categoria_id": "1469944166137073857"
@@ -9224,6 +9224,48 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "LKR",
+   "canal": "║✅Inscripciones",
+   "discord_id": "1310075576991875144",
+   "msg_id": "1587924553512919092",
+   "cuando": "2026-12-30T20:05:15"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║✅Inscripciones",
+   "discord_id": "1168982381156388998",
+   "msg_id": "1587924129514782791",
+   "cuando": "2026-12-30T20:03:34"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║✅Inscripciones",
+   "discord_id": "1345962362615894027",
+   "msg_id": "1587924104420393164",
+   "cuando": "2026-12-30T20:03:28"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║✅Inscripciones",
+   "discord_id": "1345962362615894027",
+   "msg_id": "1587924061822918717",
+   "cuando": "2026-12-30T20:03:18"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║✅Inscripciones",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1587923880327258355",
+   "cuando": "2026-12-30T20:02:35"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "║✅Inscripciones",
+   "discord_id": "958103803616444528",
+   "msg_id": "1587923866662211708",
+   "cuando": "2026-12-30T20:02:32"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37181,48 +37223,6 @@
    "discord_id": "950011515434573824",
    "msg_id": "1571236523884548258",
    "cuando": "2026-11-14T18:52:59"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1194813613786026136",
-   "msg_id": "1571236124750254111",
-   "cuando": "2026-11-14T18:51:24"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1564834243039731832",
-   "msg_id": "1571236094891135117",
-   "cuando": "2026-11-14T18:51:17"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1316490165836972104",
-   "msg_id": "1571235893308817612",
-   "cuando": "2026-11-14T18:50:29"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "1523082259870257315",
-   "msg_id": "1571235517524213841",
-   "cuando": "2026-11-14T18:48:59"
-  },
-  {
-   "servidor": "DDF",
-   "canal": "『📑』Inscripciones",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1571227652440850513",
-   "cuando": "2026-11-14T18:17:44"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "897942226955563068",
-   "msg_id": "1571227577736241235",
-   "cuando": "2026-11-14T18:17:26"
   }
  ]
 }
