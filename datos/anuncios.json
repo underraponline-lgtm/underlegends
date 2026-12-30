@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-30T20:57:34+00:00",
+ "cuando": "2026-12-30T21:17:51+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -7929,7 +7929,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFin",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8001,7 +8001,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFin",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8025,7 +8025,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFin",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8049,7 +8049,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFin",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -8121,7 +8121,7 @@
    "fecha": "",
    "premios": "ROL",
    "staff": {},
-   "autor": "AFin",
+   "autor": "AFinPapá☁️",
    "staff_cuentas": {},
    "categoria_id": "1558603971046940712"
   },
@@ -9224,6 +9224,13 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1587942087536677085",
+   "cuando": "2026-12-30T21:14:56"
+  },
   {
    "servidor": "LKR",
    "canal": "║✅Inscripciones",
@@ -37216,13 +37223,6 @@
    "discord_id": "1194813613786026136",
    "msg_id": "1571236542335422516",
    "cuando": "2026-11-14T18:53:03"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "950011515434573824",
-   "msg_id": "1571236523884548258",
-   "cuando": "2026-11-14T18:52:59"
   }
  ]
 }
