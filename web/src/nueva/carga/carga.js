@@ -23,6 +23,12 @@
     el.innerHTML = '@MOLDE@';
     var Q = function (s) { return el.querySelector(s); }, QQ = function (s) { return [].slice.call(el.querySelectorAll(s)); };
     var az = function (L) { return L[Math.floor(Math.random() * L.length)]; };
+    // ⏳ hasta que cierra la Temporada 1 el cartel es el de ella; desde ese minuto, «Pretemporada 2» (30/12/2026: la página se abrió antes)
+    if (Date.now() < +'@FIN1@') {
+      QQ('.lg-t1').forEach(function (e) { e.textContent = 'Temporada'; });
+      QQ('.lg-t2 b').forEach(function (e) { e.textContent = '1'; });
+      Q('.lg-sello').textContent = 'Termina el domingo 3 de enero';
+    }
     var t0 = Date.now(), quieto = false, primera = true;
     try { quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* no se sabe */ }
     if (obj('lg:ajustes').calma) { quieto = true; h.classList.add('calma'); }

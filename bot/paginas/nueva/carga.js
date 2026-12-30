@@ -23,6 +23,12 @@
     el.innerHTML = '<i class="lg-capa v"></i><i class="lg-capa m"></i><i class="lg-capa n"><b class="lg-foto"><b class="lg-img"></b><b class="lg-velo"></b><svg class="lg-grano"><filter id="lg-gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#lg-gr)"/></svg></b></i><i class="lg-flash"></i><div class="lg-c t-corta"><span class="lg-marca"><img src="/ul-blanco.png" alt="" width="160" height="130"><b class="lg-liga">Liga Global<br>de freestyle</b></span><div class="lg-pie"><div class="lg-fila"><span class="lg-sello">Temporada 2 en febrero</span></div><div class="lg-tt"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span><div class="lg-mv am" data-m=".035"><div class="lg-qu" data-m=".035"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span></div></div><div class="lg-mv"><div class="lg-qu"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span></div></div></div><div class="lg-ult"><span class="lg-papel lg-con"></span><b class="lg-pct"><span class="lg-cifras">0%</span></b></div></div></div>';
     var Q = function (s) { return el.querySelector(s); }, QQ = function (s) { return [].slice.call(el.querySelectorAll(s)); };
     var az = function (L) { return L[Math.floor(Math.random() * L.length)]; };
+    // ⏳ hasta que cierra la Temporada 1 el cartel es el de ella; desde ese minuto, «Pretemporada 2» (30/12/2026: la página se abrió antes)
+    if (Date.now() < +'1799038800000') {
+      QQ('.lg-t1').forEach(function (e) { e.textContent = 'Temporada'; });
+      QQ('.lg-t2 b').forEach(function (e) { e.textContent = '1'; });
+      Q('.lg-sello').textContent = 'Termina el domingo 3 de enero';
+    }
     var t0 = Date.now(), quieto = false, primera = true;
     try { quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* no se sabe */ }
     if (obj('lg:ajustes').calma) { quieto = true; h.classList.add('calma'); }

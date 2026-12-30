@@ -386,7 +386,7 @@ def carga_nueva():
     js = lee('carga.js')
     if js.count('@MOLDE@') != 1:
         raise SystemExit('🔴 carga.js tiene que traer @MOLDE@ una vez')
-    js, css = js.replace('@MOLDE@', molde), lee('carga.css')
+    js, css = js.replace('@MOLDE@', molde).replace('@FIN1@', fin_ms('T1')), lee('carga.css')
     return js, css, hashlib.sha256((js + css).encode('utf-8')).hexdigest()[:8]
 
 
