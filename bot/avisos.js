@@ -10885,6 +10885,13 @@ export async function vigilar(env, servidores, dueno, dormido) {
 const DROPS_JUNTOS = 20;
 //: cuántos pedidos con sesión puede hacer una persona (ver `sesionFreno()`)
 export const SESION_FRENO = { minuto: 180, hora: 2500 };
+/** ✍️ Bajo qué nombre se cuenta lo escrito: qué se hizo y en qué tabla. `estado` guarda de todo, así que ahí va también la clave, sin lo
+ *  que siga a los dos puntos ni números largos: nunca de quién */
+export function queEscribe(q, tabla, ps) {
+  const que = (/^\s*(\w+)/.exec(String(q)) || ['', ''])[1].toUpperCase();
+  const k = tabla !== 'estado' ? '' : /\bVALUES\s*\(\s*\?/i.test(String(q)) ? ps[0] : ps[ps.length - 1];
+  return que + ' ' + (tabla || '?') + (typeof k === 'string' && /^[a-z][\w-]{0,60}(:|$)/i.test(k) ? ' · ' + k.split(':')[0].replace(/\d{4,}/g, '#').slice(0, 40) : '');
+}
 export class Avisos {
   constructor(state, env) {
     this.state = state;
@@ -10899,6 +10906,8 @@ export class Avisos {
     this.med = { filas: {}, kv: {}, pedidos: {}, antiraid: {} };
     // 📏 y las filas de HOY aparte (04/11/2026): ver `medidasGuardar()`
     this.medHoy = {};
+    // ✍️ y las que ESCRIBE, por día (30/12/2026): el 27/12 se escribieron 97.103 de las 100.000 gratis y nadie podía decir qué
+    this.medEsc = {};
     // ⚡ LO QUE SE ARMA LEYENDO UNA TABLA ENTERA, EN MEMORIA (09/11/2026): ver `memo()`. Una escritura en una de sus tablas
     // lo tira (abajo, en `exec`), así que nunca se sirve viejo
     this.memos = {};
@@ -10919,6 +10928,8 @@ export class Avisos {
           const t = tablaQueEscribe(q);
           if (t && (cur.rowsWritten !== 0 || !/\bWHERE\b|\bVALUES\b/i.test(String(q)))) this.memoOlvidar(t);
           filas(cur, q);
+          const w = Number(cur.rowsWritten) || 0;
+          if (w) { const k = queEscribe(q, t, ps); this.medEsc[k] = (this.medEsc[k] || 0) + w; }
           return cur;
         }
         return new Proxy(cur, { get: (t, p) => {
@@ -11891,6 +11902,10 @@ export class Avisos {
     }
     for (const [k, n] of Object.entries(this.medHoy)) h.filas[k] = (h.filas[k] || 0) + n;
     this.medHoy = {};
+    h.escritas = h.escritas || {};
+    for (const [k, n] of Object.entries(this.medEsc)) h.escritas[k] = (h.escritas[k] || 0) + n;
+    this.medEsc = {};
+    h.escritas = Object.fromEntries(Object.entries(h.escritas).sort((a, b) => b[1] - a[1]).slice(0, 60));
     // 📏 y cuántas veces se despertó y cuántos pedidos atendió (09/11/2026): con esto se ve cuánto dura despierto y
     // cuántas filas cuesta cada pedido. `medContado` vive en memoria, así que se cuenta una vez por despertar
     if (!this.medContado) { h.despertares = (h.despertares || 0) + 1; this.medContado = true; }

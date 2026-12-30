@@ -195,6 +195,12 @@ def main():
     fi = j.get('filas') or {}
     print('\n'.join(filas_txt(fi.get('hoy'))))
     print('\n'.join(filas_txt(fi.get('ayer'), 8)))
+    print('\nLO QUE MAS ESCRIBIO EL OBJETO (tope: 100.000 por dia)')
+    for cual in ('hoy', 'ayer'):
+        e = (fi.get(cual) or {}).get('escritas') or {}
+        print('%s: %s filas medidas' % ((fi.get(cual) or {}).get('dia', cual), '{:,}'.format(sum(e.values()))))
+        for k, n in sorted(e.items(), key=lambda x: -x[1])[:25]:
+            print('  %9s   %s' % ('{:,}'.format(n), k[:90]))
 
 
 if __name__ == '__main__':

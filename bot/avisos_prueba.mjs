@@ -4479,6 +4479,12 @@ const ok = (cond, que, det) => {
       && uc.semanas.length >= 1 && !!uc.secciones && !JSON.stringify(uc).includes('700000000000000099')
       && uc.filas.hoy.filas['SELECT de prueba'] === 7 && uc.filas.hoy.dia === new Date().toISOString().slice(0, 10),
     'el uso con la clave del ciclo: las cuentas por día y por semana, y lo que leyó cada consulta hoy; ningún ID');
+    // ✍️ y lo que escribe (30/12/2026): por tabla, y en `estado` por clave; nunca de quién
+    const esc = uc.filas.hoy.escritas || {};
+    ok(esc['INSERT visitas'] >= 1 && Object.keys(esc).some((k) => k.startsWith('INSERT estado · medidas')) && !/\d{5}/.test(JSON.stringify(Object.keys(esc)))
+      && A.queEscribe('INSERT INTO estado (k, v) VALUES (?, ?)', 'estado', ['cola:ana', '{}']) === 'INSERT estado · cola'
+      && A.queEscribe("UPDATE estado SET v = ? WHERE k = 'x'", 'estado', ['{"de":"ana"}']) === 'UPDATE estado'
+      && A.queEscribe('DELETE FROM estado WHERE k = ?', 'estado', ['w700000000000000099']) === 'DELETE estado · w#', 'lo que escribe cada cosa hoy, sin de quién');
     // 📏 cuando cambia el día de Cloudflare, lo de hoy pasa a ser lo de ayer
     o.medir('filas', 'SELECT de prueba', 1);
     o.medT = 0;
