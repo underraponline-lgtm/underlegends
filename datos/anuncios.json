@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-30T16:57:00+00:00",
+ "cuando": "2026-12-30T17:27:21+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -8955,6 +8955,15 @@
   {
    "servidor": "LKR",
    "canal": "╔📢FMS-Anuncios",
+   "tit": "Mientras que no reinicies la mía que ya estamos en la última fecha",
+   "tx": "",
+   "cuando": "2026-12-30T17:02:33",
+   "msg_id": "1587878576022093907",
+   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587878576022093907"
+  },
+  {
+   "servidor": "LKR",
+   "canal": "╔📢FMS-Anuncios",
    "tit": "Pues no hablés mucho porque puede pasar lo contrario",
    "tx": "",
    "cuando": "2026-12-30T16:10:52",
@@ -8969,15 +8978,6 @@
    "cuando": "2026-12-30T16:10:35",
    "msg_id": "1587865495938277489",
    "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587865495938277489"
-  },
-  {
-   "servidor": "LKR",
-   "canal": "╔📢FMS-Anuncios",
-   "tit": "Y tu piensas que la ganas todas🤣",
-   "tx": "",
-   "cuando": "2026-12-30T16:10:17",
-   "msg_id": "1587865421640503376",
-   "link": "https://discord.com/channels/1558611504046153750/1570881485055983686/1587865421640503376"
   },
   {
    "servidor": "CEU",
@@ -9224,6 +9224,27 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1508771760709963930",
+   "msg_id": "1587882760461099247",
+   "cuando": "2026-12-30T17:19:11"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1257834603906072590",
+   "msg_id": "1587881942638927933",
+   "cuando": "2026-12-30T17:15:56"
+  },
+  {
+   "servidor": "WOF",
+   "canal": "📜・vs・Inscripciónes",
+   "discord_id": "1400508144920170577",
+   "msg_id": "1587881431005143186",
+   "cuando": "2026-12-30T17:13:54"
+  },
   {
    "servidor": "WOF",
    "canal": "📜・vs・Inscripciónes",
@@ -37202,27 +37223,6 @@
    "discord_id": "613552853302378527",
    "msg_id": "1571224354027470939",
    "cuando": "2026-11-14T18:04:37"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "1114241587262783631",
-   "msg_id": "1571224180295344340",
-   "cuando": "2026-11-14T18:03:56"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "429348374379233280",
-   "msg_id": "1571224134849929229",
-   "cuando": "2026-11-14T18:03:45"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "1493416945037611140",
-   "msg_id": "1571224070228283443",
-   "cuando": "2026-11-14T18:03:30"
   }
  ]
 }
