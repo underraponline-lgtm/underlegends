@@ -159,10 +159,10 @@
    "temporada": "3f4fe0b96338:a2f271582eab"
   },
   "Andy": {
-   "competitivo": "5ebd62160f38:3ecd57e98763",
+   "competitivo": "acae91c56092:3ecd57e98763",
    "pais": "613f86f78eae:8e42e041cfae",
    "servidor": "287f6967b671:3c7f4a9186a5:a25b74",
-   "temporada": "3fe97dba79ac:a2f271582eab"
+   "temporada": "dd0f2059dddb:a2f271582eab"
   },
   "Anniel": {
    "servidor": "f32be6a14caa:d84ec361bf15:055f77",
@@ -184,10 +184,10 @@
    "temporada": "108af1cebbda:a2f271582eab"
   },
   "Artezzy": {
-   "competitivo": "18954a5328f1:3ecd57e98763",
+   "competitivo": "84099ab64051:3ecd57e98763",
    "pais": "ac5973f48ab6:95f53dd2ce69",
    "servidor": "a21f0d99a493:d84ec361bf15:0df841",
-   "temporada": "b5649b40fa72:8f98b039cb0e"
+   "temporada": "cea0f4a721ec:a2f271582eab"
   },
   "Arthur": {
    "servidor": "a63b82c9dce4:d84ec361bf15:9b3a50"
@@ -245,10 +245,10 @@
    "temporada": "6279c2cd2b8e:a2f271582eab"
   },
   "Benjixo": {
-   "competitivo": "fc385c6f14b7:3ecd57e98763",
+   "competitivo": "a418a7009c37:3ecd57e98763",
    "pais": "118d3d5ab45e:8e42e041cfae",
    "servidor": "f5fab0a6be88:3c7f4a9186a5:fbc56e",
-   "temporada": "10e94ef466ec:8f98b039cb0e"
+   "temporada": "8f3112aa9c9c:a2f271582eab"
   },
   "Benju": {},
   "Benshi": {},
@@ -960,10 +960,10 @@
   "JEIXDER": {},
   "JIMMY": {},
   "Jaber": {
-   "competitivo": "56326abebb39:3ecd57e98763",
-   "pais": "5060860ce6ad:8e42e041cfae",
-   "servidor": "29458839685c:3c7f4a9186a5:980594",
-   "temporada": "634433c19149:a2f271582eab"
+   "competitivo": "4d55c249b8e6:3ecd57e98763",
+   "pais": "c86d2b78127a:8e42e041cfae",
+   "servidor": "a2ebbeb90753:3c7f4a9186a5:980594",
+   "temporada": "a933af6a808f:a2f271582eab"
   },
   "Javi": {
    "servidor": "1b54240d32bf:d84ec361bf15:055f77"
@@ -1129,10 +1129,10 @@
    "temporada": "05621962d58d:a2f271582eab"
   },
   "Kravitz": {
-   "competitivo": "829d21cb7f45:3ecd57e98763",
+   "competitivo": "c3842e4b35d9:3ecd57e98763",
    "pais": "5aa802298504:8e42e041cfae",
    "servidor": "e841cc8e6389:3c7f4a9186a5:31690e",
-   "temporada": "c9524cb156ca:a2f271582eab"
+   "temporada": "b775c3d1cc8a:a2f271582eab"
   },
   "Krish": {
    "competitivo": "eda20a9c09a1:3ecd57e98763",
@@ -1174,8 +1174,8 @@
    "temporada": "28a4303d71af:8f98b039cb0e"
   },
   "LAST": {
-   "competitivo": "3734284efb19:3ecd57e98763",
-   "pais": "8c64ee1ccefa:8e42e041cfae",
+   "competitivo": "0e4d34aa366e:3ecd57e98763",
+   "pais": "3f95f66b2d8f:8e42e041cfae",
    "servidor": "767dac74616d:3c7f4a9186a5:42c95f",
    "temporada": "764f7525cdca:a2f271582eab"
   },
@@ -1417,8 +1417,8 @@
   },
   "Malva": {},
   "Marcos": {
-   "competitivo": "c9230f328634:3ecd57e98763",
-   "pais": "dc9f2edb24e0:8e42e041cfae",
+   "competitivo": "1c37dc6b7490:3ecd57e98763",
+   "pais": "cf6ce372ceb4:8e42e041cfae",
    "servidor": "353a73d3501c:3c7f4a9186a5:bcd566",
    "temporada": "81e832a09c92:a2f271582eab"
   },
@@ -1944,10 +1944,10 @@
    "servidor": "311bafdee1f4:d84ec361bf15:20b007"
   },
   "Rodas": {
-   "competitivo": "184b5328e3d4:3ecd57e98763",
+   "competitivo": "99c66955b4fb:3ecd57e98763",
    "pais": "ad4b35001f92:8e42e041cfae",
    "servidor": "e98186c77a19:3c7f4a9186a5:43d041",
-   "temporada": "2def94a2afb9:a2f271582eab"
+   "temporada": "1ba15603f5e2:a2f271582eab"
   },
   "Rodlario": {
    "servidor": "8653848aebad:d84ec361bf15:055f77"
@@ -2736,5 +2736,5 @@
    "servidor": "7f8885a35a6d:d84ec361bf15:71cf5a"
   }
  },
- "cuando": "2026-12-30T03:14:03+00:00"
+ "cuando": "2026-12-30T04:11:40+00:00"
 }
