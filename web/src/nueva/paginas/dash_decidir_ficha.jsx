@@ -6,13 +6,14 @@ import { QUE_REP, etiquetaRep, nombreRol } from '../../dashboard.jsx';
 import { limpio, norm, siglaDe } from '../../liga.js';
 import { Bt, Caja, Ini, cls, mil, pide, pl, porque, useDosToques } from './dash_nucleo.jsx';
 import { PEDT, cuando, may } from './dash_decidir_util.js';
+import { todaLaGente } from './dash_decidir_gente.js';
 
 const min = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const plano = (s) => norm(limpio(s)).replace(/[^\p{L}\p{N}]/gu, '');
 /** `gente()`: escribes y salen cuatro. `v`: la clave de quien está elegido */
 export function Gente({ D, v, pon, t = '¿De quién?' }) {
   const [q, setQ] = useState('');
-  const T = D.liga.d.tabla || [], k = plano(q);
+  const P = usePerfiles(), T = useMemo(() => todaLaGente(D.liga), [D.liga, P]), k = plano(q); // eslint-disable-line react-hooks/exhaustive-deps
   const L = useMemo(() => {
     if (!k) { const el = v && T.find((x) => x.k === v); return (el ? [el] : []).concat(T.filter((x) => x.k !== v)).slice(0, 4); }
     return T.map((x) => [plano(x.n).indexOf(k), x]).filter(([i]) => i >= 0).sort((a, b) => a[0] - b[0] || a[1].n.length - b[1].n.length).slice(0, 4).map((x) => x[1]);
@@ -30,7 +31,7 @@ const PUESTO = (p) => (p === 1 || p === '1' ? 'campeón' : /^\d+$/.test(String(p
 export function Ficha({ D, k: k0, pon, t = 'La ficha de alguien', busca = true }) {
   const [k1, setK1] = useState(k0 || ''), k = pon ? k0 || '' : k1, elige = pon || setK1;
   const [st, setSt] = useState({}), [vez, setVez] = useState(0), [n, setN] = useState({ et: 'nota', texto: '', dias: 0 }), [msg, setMsg] = useState(''), [ocup, setOcup] = useState(false), [seg, dos] = useDosToques();
-  const P = usePerfiles(), puede = D.ve('reportes_cerrar'), f = k ? D.liga.T[k] : null, per = (P && P.p && P.p[k]) || null, ev = (per && per.ev) || [];
+  const P = usePerfiles(), puede = D.ve('reportes_cerrar'), f = k ? D.liga.persona(k) : null, per = (P && P.p && P.p[k]) || null, ev = (per && per.ev) || [];
   useEffect(() => { if (!pon && k0) setK1(k0); }, [k0, pon]);
   useEffect(() => {
     setMsg('');
@@ -71,7 +72,7 @@ export function Ficha({ D, k: k0, pon, t = 'La ficha de alguien', busca = true }
           {n.et === 'sancion' ? <div className="sf-op dd-dur" role="group" aria-label="Cuánto dura">{DUR.map(([a, b]) => <button key={a} type="button" aria-pressed={Number(n.dias) === a} onClick={() => setN(Object.assign({}, n, { dias: a }))}>{b}</button>)}</div> : null}
           {(j.notas || []).length ? <ul className="sf-fs">{j.notas.map((x) => <li key={x.id}><div><b>{x.texto}</b><span>{(ET.find((e) => e[0] === x.et) || [0, 'Nota'])[1]} de {x.por}, {min(cuando(x.t))}{x.hasta ? (x.hasta > Date.now() ? '. Vence ' : '. Venció ') + min(cuando(x.hasta)) : ''}</span></div>{D.ve('ajustes') || x.por === D.d.yo ? <Bt k={cls('f', seg === 'n' + x.id && 'm')} disabled={ocup} onClick={() => dos('n' + x.id, () => nota({ borrar: x.id }, 'Nota borrada.'))}>{seg === 'n' + x.id ? '¿Seguro?' : 'Borrar'}</Bt> : null}</li>)}</ul> : <p>Todavía no hay notas. Sólo las ve el equipo.</p>}</> : null}
         {msg ? <p role="status">{msg}</p> : null}
-        {f ? <Bt k="f" onClick={() => D.ir('r/' + encodeURIComponent(k))}>Ver su perfil</Bt> : null}</>}
+        {f ? <Bt k="f" onClick={() => (D.mira ? D.mira(k) : D.ir('r/' + encodeURIComponent(k)))}>{D.mira ? 'Su perfil y su Discord' : 'Ver su perfil'}</Bt> : null}</>}
     </Caja>
   );
 }

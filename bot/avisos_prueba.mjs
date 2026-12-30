@@ -2012,6 +2012,28 @@ const ok = (cond, que, det) => {
       && b1.error === 'no' && b2.ok && b2.notas.length === 1 && b2.notas[0].id === id1
       && fi.cuenta && fi.saldo >= 11000 && fi.notas.length === 1 && fi.vuelve && fi.vuelve.que === 'evento' && !JSON.stringify(fi).includes('100000031'),
     'la ficha y las notas del staff: etiqueta fija, sanción con fin, borrar la propia (o un Admin), y sin Discord IDs', JSON.stringify(fi).slice(0, 300));
+    // 👤 cómo se ve una cuenta en Discord: su usuario, su foto y su apodo en cada servidor de la Liga; un servidor que no contesta se
+    // cuenta aparte (no es «no está»), y una cuenta que no está en ninguno igual dice cómo se llama
+    {
+      const antesF = globalThis.fetch, antesG = o.leer('guilds'), idC = '175928847299117063', H32 = 'a'.repeat(32), pedidos = [];
+      o.guardar('guilds', { DRA: '100000000000000001', FFA: '100000000000000002', URBF: '100000000000000003' });
+      globalThis.fetch = async (u) => {
+        const s = String(u); pedidos.push(s);
+        const R = (x, st = 200) => new Response(JSON.stringify(x), { status: st });
+        if (s.includes('/members/search')) return R([{ nick: 'Nova FFA', user: { id: idC, username: 'nova' } }, { user: { id: '175928847299117064', username: 'novabot', bot: true } }]);
+        if (s.includes('100000000000000001/members/' + idC)) return R({ nick: 'Nova 🇵🇪', joined_at: '2026-02-01T00:00:00Z', avatar: H32, user: { id: idC, username: 'nova', global_name: 'Nova', avatar: 'a_' + H32 } });
+        if (s.includes('100000000000000002/members/' + idC)) return R({ joined_at: '2026-01-01T00:00:00Z', user: { id: idC, username: 'nova', global_name: 'Nova', avatar: 'a_' + H32 } });
+        if (s.includes('100000000000000003/members/')) return R({}, 500);
+        if (s.includes('/users/175928847299117099')) return R({ id: '175928847299117099', username: 'afuera' });
+        return R({}, 404);
+      };
+      const c1 = await o.duenoCuentaDc({ id: idC }), c2 = await o.duenoCuentaDc({ id: '175928847299117099' }), c3 = await o.duenoCuentaDc({ k: 'nadie-asi' }), c4 = await o.duenoCuentaDc({ sv: 'FFA', q: 'nov' }), c5 = await o.duenoCuentaDc({ sv: 'NOVA', q: 'nov' });
+      globalThis.fetch = antesF; o.guardar('guilds', antesG || {});
+      ok(c1.ok && c1.usuario === 'nova' && c1.nombre === 'Nova' && c1.av.includes('/avatars/') && c1.mal === 1 && c1.sv.map((x) => x.sv + ':' + x.n).join() === 'FFA:,DRA:Nova 🇵🇪'
+        && c1.sv[1].av.includes('/guilds/100000000000000001/') && new Date(c1.creada).getUTCFullYear() === 2016
+        && c2.ok && c2.usuario === 'afuera' && !c2.sv.length && c3.sin && c4.xs.length === 1 && c4.xs[0].nombre === 'Nova FFA' && c5.error === 'sin_guild' && pedidos.length > 5,
+      'una cuenta de Discord para el staff: su usuario, su foto y su apodo en cada servidor nuestro', JSON.stringify([c1, c2, c3, c4, c5]).slice(0, 700));
+    }
     // 🧪 el grupo sin aviso: ~15 % por sorteo fijo de la clave, nunca recibe «Avisarle», y se anota al llegar la lista
     const ks = Array.from({ length: 2000 }, (_, i) => 'r' + i);
     const enC = ks.filter((x) => A.enControlVuelve(x));

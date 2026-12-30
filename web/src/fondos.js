@@ -47,6 +47,20 @@ export async function ponerFondoLugar(k, lugar, op) {
   return j;
 }
 
+/** Lo tuyo de los fondos: tu imagen, si puedes subir una y lo que elegiste en cada lugar (`fondoDe()` de avisos.js) */
+export const pedirMiFondo = () => pedir('mi-fondo');
+/** 🖼️ La portada de tu perfil: lo que elegiste y, con «El de la Liga», tu imagen deja de salir sola ahí (la casilla de siempre, `fo[1]`).
+ *  `url`: la imagen recién subida y aprobada, para que se vea ya */
+export async function ponerFondoPerfil(k, op, url) {
+  await ponerFondoLugar(k, 'perfil', op);
+  const fo = fondos && fondos[k] ? fondos[k].slice() : null, ve = op === 'mia' ? 1 : 0;
+  if (!fo) return;
+  if (url) fo[0] = url;
+  if (urlFondo(fo[0]) && (op === 'mia' || op === 'auto') && !!fo[1] !== !!ve) { await pedir('fondo', { perfil: !!ve }); fo[1] = ve; }
+  fondos = Object.assign({}, fondos, { [k]: fo });
+  oyentes.forEach((f) => f(fondos));
+}
+
 // 🎯 DÓNDE CAE LA PORTADA DE TU PERFIL (28/11/2026, Drako: «quedaría chévere poder ubicar bien el fondo»): `fo[4]`, `[x, y]`
 // en %, de `fondos()` en avisos.js (`posFondo()` la valida). Sin elegir, la de siempre: centrada y un poco arriba
 export const POS_PORTADA = [50, 35];

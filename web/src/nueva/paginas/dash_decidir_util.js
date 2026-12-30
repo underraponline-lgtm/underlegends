@@ -132,7 +132,7 @@ function dePregunta(p, liga) {
 /** Un reporte de la gente. `edita`: puede corregir (permiso `reportes`); sin eso, sólo cerrarlo */
 export function deReporte(r, liga, edita, cierra = true) {
   const l = String(r.llave), num = /^\d+$/.test(l), lg = l.startsWith('liga:'), per = l.startsWith('perfil:'), e = r.evid || {}, s = e.sugerencia;
-  const de = limpio(e.quien) || (r.de && liga.T[r.de] ? limpio(liga.T[r.de].n) : r.de) || 'Alguien', donde = etiquetaRep(r, liga);
+  const de = limpio(e.quien) || (r.de ? liga.nombreDe(r.de) : '') || 'Alguien', donde = etiquetaRep(r, liga);
   const L = lg ? (((liga.d.ligas || {}).ligas) || []).find((x) => 'liga:' + x.id === l) : null, sv = e.sv || (L && L.sv) || '';
   const sug = s && num && edita ? { t: '«' + limpio(s.nombre) + '» era ' + (s.reporta ? de : limpio(s.es_txt || s.es)), d: 'Lo que encontró el bot', s: true, k: 'sug' } : null;
   const cerrar = { t: 'Cerrarlo', d: 'Dices qué pasó', hoja: 'causas' }, corr = edita && (num || lg) ? { t: sug ? 'Era otra cosa' : 'Corregir', d: lg ? 'Un nombre, una batalla o puntos' : 'Un nombre o un ganador', hoja: 'corregir' } : null;
@@ -154,7 +154,7 @@ const PQ = { cuenta: '¿Es su cuenta?', hackeo: '¿Es su cuenta?', pais: '¿Le c
 export const PEDT = (t) => String(PED_TIPO[t] || t).replace(/Mi carta/, 'Mi tarjeta').replace(' de Discord', '');
 const si = { cuenta: ['Sí, es su cuenta', 'Su perfil pasa a esa cuenta'], hackeo: ['Sí, es su cuenta', 'Su perfil pasa a esa cuenta'], pais: ['Sí, cambiarlo', 'En la próxima vuelta'], video: ['Sí, sacarlo', 'Se saca solo'], colabora: ['Ya le contesté', 'Se cierra'], cancion: ['Ya suena', 'Se cierra'] };
 function dePedido(p, liga) {
-  const f = p.k ? liga.T[p.k] : null, de = f ? limpio(f.n) : p.k || 'Alguien', pr = p.prueba || {}, cta = p.tipo === 'cuenta' || p.tipo === 'hackeo';
+  const f = p.k ? liga.quienK(p.k) : null, de = f ? limpio(f.n) : p.k || 'Alguien', pr = p.prueba || {}, cta = p.tipo === 'cuenta' || p.tipo === 'hackeo';
   const nPais = (cc) => { try { return (cc && region.of(cc.toUpperCase())) || ''; } catch (e) { return ''; } }, pais = p.tipo === 'pais';
   const x = pais ? nPais(f && f.cc) || 'Sin país' : cta ? (pr.vieja && pr.vieja.usuario ? '@' + pr.vieja.usuario : 'Sin cuenta') : '', y = pais ? nPais(p.cc) : cta ? (pr.usuario ? '@' + pr.usuario : 'Sin nombre') : '';
   const [st, sd] = si[p.tipo] || ['Ya lo arreglé', 'Es para cuando está hecho'];
@@ -181,7 +181,7 @@ export function vista(x, liga, ve) {
   else if (x.tipo === 'llave') v = deReporte(x.r, liga, edita, ve('reportes_cerrar'));
   else if (x.tipo === 'pedido') v = dePedido(x.ped, liga);
   else if (x.tipo === 'imagen') {
-    const { cual, f, x: c } = x.img, g = f ? liga.T[f.k] : null, de = f ? (g ? limpio(g.n) : f.k || 'Una cuenta') : c.nombre, que = { fondo: 'Fondo de su perfil', foto: 'Foto para su tarjeta', logo: 'Logo de la crew', carta: 'Tarjeta de la crew' }[cual], t = cual === 'carta' ? c.v : (f || c).t;
+    const { cual, f, x: c } = x.img, g = f ? liga.quienK(f.k) : null, de = f ? (g ? limpio(g.n) : f.k || 'Una cuenta') : c.nombre, que = { fondo: 'Fondo de su perfil', foto: 'Foto para su tarjeta', logo: 'Logo de la crew', carta: 'Tarjeta de la crew' }[cual], t = cual === 'carta' ? c.v : (f || c).t;
     v = { t: 'imagen', cual, sv: '', cara: f ? f.k : '', logo: c && (c.logo || c.url), ev: de, n: '', f: que, d: cuando(t), v: !!t && dias(t) >= 1, q: '¿Se puede ver?', de, src: f ? f.pend : c.url || '', nom: de, sub: '¿Se puede ver? ' + que, r: [{ t: 'Aprobar', d: cual === 'carta' ? 'La estrena toda la crew' : 'Sale en la página', k: 'si' }, { t: 'No va', d: 'Se le dice por qué', hoja: 'motivos' }], extras: [], pis: [], guia: '', link: '',
       abre: f ? (f.k ? 'r/' + encodeURIComponent(f.k) : '') : 'crew/' + encodeURIComponent(c.id), busca: [de, que] };
   } else if (x.tipo === 'video') {

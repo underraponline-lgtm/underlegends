@@ -10,13 +10,25 @@ export const nombrePais = (cc) => { try { return (cc && region.of(String(cc).toU
 export const ccDe = (s) => { const m = String(s || '').match(BANDERA_RE); return m ? [...m[0]].map((c) => String.fromCharCode(c.codePointAt(0) - 0x1f1e6 + 97)).join('') : ''; };
 const llano = (s) => planoB(limpio(String(s || '').replace(/\s*\((en este evento|en sus \d+ eventos)\)$/, '')));
 
-const PORN = new WeakMap();
-/** La persona de la tabla que se llama así. Si hay dos, la de la misma bandera; si no se puede separar, nadie */
+// 👥 TODA la gente de la Liga: la tabla trae 200 filas y con perfil hay más de mil (29/12/2026: a «Force», con perfil y un evento, la
+// evidencia le ponía «Sin dato»). Los demás salen de /api/perfiles; quien llama usa `usePerfiles()` y se vuelve a dibujar cuando llegan
+const PORN = new WeakMap(), TODA = new WeakMap(), perfs = () => (typeof window !== 'undefined' && window.PERF && window.PERF.p) || null;
+export function todaLaGente(liga) {
+  const T = liga && liga.T, P = perfs();
+  if (!T) return [];
+  const m = TODA.get(P || T);
+  if (m && m.T === T) return m.L;
+  const L = Object.values(T).filter((f) => f && f.n);
+  if (P) for (const [k, x] of Object.entries(P)) if (x && x.f && x.f.n && !T[k]) L.push(Object.assign({ k }, x.f));
+  TODA.set(P || T, { T, L });
+  return L;
+}
+/** La persona de la Liga que se llama así. Si hay dos, la de la misma bandera; si no se puede separar, nadie */
 export function personaDe(liga, nombre) {
-  const T = liga && liga.T, k = llano(nombre);
-  if (!T || !k) return null;
-  if (!PORN.has(T)) { const m = {}; for (const f of Object.values(T)) if (f && f.n) (m[llano(f.n)] = m[llano(f.n)] || []).push(f); PORN.set(T, m); }
-  const xs = PORN.get(T)[k] || [], cc = ccDe(nombre), mias = cc ? xs.filter((f) => f.cc === cc) : xs;
+  const L = todaLaGente(liga), k = llano(nombre);
+  if (!L.length || !k) return null;
+  if (!PORN.has(L)) { const m = {}; for (const f of L) (m[llano(f.n)] = m[llano(f.n)] || []).push(f); PORN.set(L, m); }
+  const xs = PORN.get(L)[k] || [], cc = ccDe(nombre), mias = cc ? xs.filter((f) => f.cc === cc) : xs;
   return xs.length === 1 ? xs[0] : mias.length === 1 ? mias[0] : null;
 }
 
@@ -90,5 +102,24 @@ export function ladosDePersona(p, liga) {
   if (p.tipo === 'alta') { const c = cand(), A = col('Usó /card', comi[0] || '', hechos(/^Su cuenta: (?!https)/) || hechos(/^Su cuenta:/), url(/^Su cuenta:/)); A.an = anota(/^Su cuenta:/); return { cols: [A, ...c], usadas }; }
   if (p.tipo === 'Nombre desconocido') { const c = cand(); return c.length ? { cols: [col('En la llave', comi[0] || '', null, ''), ...c], usadas } : null; }
   return null;
+}
+/** 👤 Las personas de un caso, para abrir su perfil y su cuenta de Discord: `[{ k, n, id, h, an }]`. Lo que no se reconoce va igual, con
+ *  `k` vacía: la ventana dice que ese nombre no está en la página y lo busca en el Discord del evento */
+export function gentesDe(v, liga, lados, nombres) {
+  const x = v.x0, out = [], idDe = (u) => (String(u || '').match(/users\/(\d{15,22})/) || [])[1] || '';
+  const mas = (n0, f, id, y) => {
+    const n = sinMarcas(limpio(n0)) || String(n0 || '').trim(), k = (f && f.k) || '';
+    if (!n && !k) return;
+    if (out.some((z) => (id && z.id ? z.id === id : k ? z.k === k && (!id || !z.id) : !z.k && llano(z.n) === llano(n)))) return;
+    out.push(Object.assign({ k, n: n || limpio(f.n), raw: n0 || (f && f.n) || '', id: id || '' }, y));
+  };
+  const porK = (k) => k && liga.quienK(k);
+  if (lados) lados.cols.forEach((c) => mas(c.raw, c.f, idDe(c.url), { h: c.h, an: c.an }));
+  else if (x.r) { if (x.r.de) mas((porK(x.r.de) || {}).n || x.r.de, porK(x.r.de) || { k: x.r.de }, '', { et: 'Lo reportó' }); }
+  else if (x.ped) mas((porK(x.ped.k) || {}).n || x.ped.k || ((x.ped.prueba || {}).nombre) || 'Quien lo pide', porK(x.ped.k), idDe('users/' + (x.ped.quien || '')), { et: 'Lo pide' });
+  else if (x.img && x.img.f && x.img.f.k) mas((porK(x.img.f.k) || {}).n || x.img.f.k, porK(x.img.f.k) || { k: x.img.f.k }, '');
+  else if (x.v) mas(x.v[1], personaDe(liga, x.v[1]), '');
+  if (!lados) for (const n of nombres || []) mas(n, personaDe(liga, n), '');
+  return out.slice(0, 8);
 }
 export { llano, siglaDe };

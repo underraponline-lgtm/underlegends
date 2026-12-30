@@ -646,7 +646,8 @@ function Equipo({ liga, p, esYo, ir }) {
 }
 // «Lo que llevas puesto» y «Tu mejor equipo», debajo de las pestañas (en «Tu perfil»). Lo puesto sale de lo público del Pase
 const MARCO = { premium: 'Premium', plata: 'Plata', oro: 'Oro', embajador: 'Embajador' };
-function Puesto({ liga, k, f, p, esYo, ir }) {
+/** Lo que lleva puesto, en filas (`[qué, cuál]`), o `[]` si no hay qué mostrar o no tiene su tarjeta */
+export function useLleva(liga, k, f) {
   const pa = usePaseDe(k);
   const tiene = (f.c || []).includes('temporada') && liga.cartaUrl(k, 'temporada');
   const marco = pa && pa.marco ? MARCO[String(pa.marco).split(':').pop()] || '' : '';
@@ -657,14 +658,18 @@ function Puesto({ liga, k, f, p, esYo, ir }) {
   else if (pa && pa.titulo) filas.push(['Título', capital(limpio(pa.titulo))]);
   if (marco) filas.push(['Marco', marco]);
   if (pa && pa.nivel) filas.push(['Pase', (pa.premium ? 'Premium, nivel ' : 'Nivel ') + pa.nivel]);
-  const eq = p && p.eq && p.eq[1];
-  if (!(tiene && filas.length) && !eq) return null;
+  return tiene ? filas : [];
+}
+export const Lleva = ({ liga, k, filas }) => <div><Tj liga={liga} k={k} carta="temporada" /><ul>{filas.map(([a, b]) => <li key={a}><b>{a}</b>{b}</li>)}</ul></div>;
+function Puesto({ liga, k, f, p, esYo, ir }) {
+  const filas = useLleva(liga, k, f), eq = p && p.eq && p.eq[1];
+  if (!filas.length && !eq) return null;
   return (
     <div className="pf-zas pf-zas2">
-      {tiene && filas.length ? (
+      {filas.length ? (
         <section className="pf-zpt0">
           <h3>{tuSu(esYo, 'Lo que llevas puesto', 'Lo que lleva puesto')}</h3>
-          <div><Tj liga={liga} k={k} carta="temporada" /><ul>{filas.map(([a, b]) => <li key={a}><b>{a}</b>{b}</li>)}</ul></div>
+          <Lleva liga={liga} k={k} filas={filas} />
         </section>
       ) : null}
       <Equipo liga={liga} p={p} esYo={esYo} ir={ir} />

@@ -156,7 +156,7 @@ const AP = {
 const MENU = { a: [['Abre el menú', 'Los tres puntos de arriba, en Chrome.'], ['Toca «Instalar app»', 'En algunos teléfonos dice «Agregar a la pantalla principal».'], AP.a[1][2]],
   c: [['Mira la barra de direcciones', 'A la derecha sale una pantalla con una flecha, en Chrome y en Edge.'], ['Toca «Instalar»', 'El navegador te lo pregunta una vez.'], AP.c[1][2]] };
 const cual = () => { const u = navigator.userAgent || ''; return /iphone|ipad/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1) ? 'i' : /android/i.test(u) ? 'a' : 'c'; };
-const yaApp = () => !!((W.matchMedia && W.matchMedia('(display-mode: standalone)').matches) || navigator.standalone);
+export const yaApp = () => !!((W.matchMedia && W.matchMedia('(display-mode: standalone)').matches) || navigator.standalone);
 const Tel = () => <div className="in-t" aria-hidden="true"><div>{Array.from({ length: 12 }, (_, i) => (i === 5 ? <i key={i} className="ul fd-se"><img src="/ul-blanco.png" alt="" /></i> : <i key={i} />))}</div></div>;
 export function VentanaInstalar({ abierta, alCerrar }) {
   usarCss('n-ventanas-cuenta', css);

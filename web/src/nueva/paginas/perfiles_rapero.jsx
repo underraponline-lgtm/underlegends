@@ -15,7 +15,7 @@ import { diaCorto } from './eventos_util.jsx';
 import { accion, enlace, https, nombrePais, usePerfiles } from '../../piezas.jsx';
 import { datosV10, eloDe, pu, sinB } from '../../perfil_datos.js';
 import { usePerfilExtra } from '../../perfil_extra.js';
-import { escenaDe, fondoEn, fondoPropio, useFondos } from '../../fondos.js';
+import { escenaDe, fondoEn, fondoPropio, posDe, useFondos } from '../../fondos.js';
 import { usePaseDe, usePases } from '../../pase.js';
 import { useNiveles } from '../../racha.js';
 import { textoRol, useRoles } from '../../roles.js';
@@ -28,7 +28,7 @@ import { CaraN, Copa, CopasDefs, NOMBRE, ORDEN, Tj, cl, coma, corto, fechaL, gra
 import { EscudoCrew } from './comunidad_util.jsx';
 import { horasReto } from './comunidad_rival.jsx';
 import { ERR_LIBRE, libreAccion, useLibres } from '../../libres.js';
-import Abajo from './perfiles_abajo.jsx';
+import Abajo, { Lleva, useLleva } from './perfiles_abajo.jsx';
 import Momentos from './perfiles_momentos.jsx';
 import { VentanaReporte } from '../reportar.jsx';
 import { VentanaEmblemas } from '../ventanas_cuenta.jsx';
@@ -36,7 +36,22 @@ import { AltoFijo, Medida } from '../alto.jsx';
 import { Ventana } from '../ventana.jsx';
 import Poco, { Silueta, partes, unaNoche } from './perfiles_poco.jsx';
 
-const Vitrina = lazy(() => import('./perfiles_vitrina.jsx'));
+const Vitrina = lazy(() => import('./perfiles_vitrina.jsx')), Editar = lazy(() => import('./perfiles_editar.jsx'));
+const NUM = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
+const abiertas = (n) => ['Ninguna abierta', 'Una abierta', 'Dos abiertas', 'Tres abiertas', 'Las cuatro abiertas'][n] || n + ' abiertas';
+/** La que sigue y qué le falta, con los números de `comun/requisitos.py` (`req` de /api/perfiles). '' si no se sabe o si ya están todas */
+function loQueSigue(cs, req, cc) {
+  if (!cs.includes('temporada')) return 'La de Temporada sale con el nivel 1 del Pase.';
+  for (const c of ['competitivo', 'pais']) {
+    const r = !cs.includes(c) && req && req[c], x = r && r.find((y) => (Number(y[0]) || 0) < (Number(y[1]) || 0));
+    if (!x) continue;
+    const n = x[1] - (Number(x[0]) || 0), q = (NUM[n] || n) + ' ', s = n === 1 ? '' : 's';
+    if (c === 'competitivo') return 'La Competitiva se abre con ' + q + 'evento' + s + ' más.';
+    if (/BANDERA/.test(x[2])) return 'La de País se abre cuando tenga país.';
+    return 'La de País se abre con ' + q + 'cruce' + s + ' más contra gente de ' + (/INTERNACIONAL/.test(x[2]) ? 'otros países' : nombrePais(cc)) + '.';
+  }
+  return '';
+}
 // las banderas de fondo que la maqueta trae dibujadas (R2, `web/bx-<cc>.webp`); las demás, la bandera de siempre
 const BX = ['ar', 'cl', 'co', 'cr', 'mx', 'pa', 'uy', 've'];
 const urlDe = (fondoCss) => { const m = /url\("?([^")]+)"?\)/.exec(String(fondoCss || '')); return m ? m[1] : ''; };
@@ -275,7 +290,8 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
   const pa = usePaseDe(k);
   const nvs = useNiveles();
   const nv = nvs && nvs[k];
-  const [nivel, setNivel] = useState(false);
+  const [nivel, setNivel] = useState(false), [edi, setEdi] = useState(''); // `edi`: «Editar perfil», y en qué parte abre
+  const [frT, setFrT] = useState(null), [poT, setPoT] = useState(null); // lo que escribes y mueves ahí, para verlo arriba antes de guardarlo
   const rls = (useRoles() || {})[k] || [];
   useCrews();
   const cv = crewDe(k);
@@ -289,7 +305,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
   const cid = cv ? cv.c.id : crew ? crew.clave || crew.crew : '';
   const rol = rls.length ? textoRol(rls[0]) : '';
   const dra = (ex && ex.dra) || '';
-  const fr = (ex && ex.fr) || (p && p.fr) || '';
+  const frG = (ex && ex.fr) || (p && p.fr) || '', fr = frT == null ? frG : frT, donde = poT ? poT[0] + '% ' + poT[1] + '%' : posDe(fo);
   const redes = ((p && p.redes) || []).filter((r) => r && https(r[1]));
   // (de perfil.jsx) para seguir hay que estar verificado, y para que te sigan también. Dejar de seguir se puede siempre
   const seguir = () => {
@@ -359,7 +375,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
   const rpq = rpf ? (rpf[0][0] < rpf[0][1] ? 0 : rpf[1][0] < rpf[1][1] ? 1 : -1) : -1;
   return (
     <section className="pf-zhe" aria-label={'Quién es ' + limpio(f.n)}>
-      <Foto className="pf-zfd pf-zcla" src={fondo} lazy={false} />
+      <Foto className="pf-zfd pf-zcla" src={fondo} lazy={false} style={donde ? { objectPosition: donde } : undefined} />
       <div className="pf-an pf-zhg">
         <div className="pf-zqu">
           <div className="pf-zid">
@@ -384,7 +400,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
           ) : <h1 ref={cabe} className="pf-gr pf-zno" style={pa && pa.color ? { color: pa.color } : undefined}>{limpio(f.n)}</h1>}
           {poco ? <p className="pf-zti">{unaNoche(D, esYo)}</p> : null}
           {fr ? <p className="pf-zfr"><q>{fr}</q></p>
-            : mio ? <p className="pf-zfr"><button type="button" onClick={() => ir('ajustes/perfil')}><q>Aquí va tu frase</q></button></p> : null}
+            : mio ? <p className="pf-zfr"><button type="button" onClick={() => setEdi('fr')}><q>Aquí va tu frase</q></button></p> : null}
           {cn || (emVer.length && !poco) ? (
             <div className="pf-zem">
               {!cn ? null : cid ? (
@@ -401,7 +417,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
           {rol || dra || redes.length || mio ? (
             <div className="pf-zt9">
               {rol || dra ? <p className="pf-zti">{[rol.replace(' · ', ', '), dra ? dra + ' en DRA' : ''].filter(Boolean).join(', ')}</p> : null}
-              {!redes.length && mio ? <span className="pf-zrs9"><button type="button" className="pf-lk" onClick={() => ir('ajustes/perfil')}>Suma tus redes</button></span> : null}
+              {!redes.length && mio ? <span className="pf-zrs9"><button type="button" className="pf-lk" onClick={() => setEdi('re')}>Suma tus redes</button></span> : null}
               {redes.length ? (
                 <span className="pf-zrs9">
                   {redes.map((r) => (
@@ -416,7 +432,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
           {mio ? (
             <div className="pf-zac">
               <Compartir llano ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} />
-              <button type="button" className="pf-lk" onClick={() => ir('ajustes/perfil')}>Editar perfil</button>
+              <button type="button" className="pf-lk" onClick={() => setEdi('fo')}>Editar perfil</button>
             </div>
           ) : (
           <div className="pf-zac">
@@ -501,6 +517,11 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
           ) : null}
         </div></div>
       ) : null}
+      {mio ? (
+        <Hoja lado="abajo" className="pf-ed9" abierta={!!edi} alCerrar={() => setEdi('')} etiqueta="Editar tu perfil">
+          {edi ? <Suspense fallback={<div className="pf-ed0" />}><Editar liga={liga} k={k} f={f} fo={fo} frase={frG} redes={redes} svg={RED_SVG} foco={edi} alEscribir={setFrT} alMover={setPoT} /></Suspense> : null}
+        </Hoja>
+      ) : null}
       {nv ? (
         <Ventana abierta={nivel} alCerrar={() => setNivel(false)} titulo="Hace cuánto está aquí" className="pf-vn"
           v={<div className="pf-vn6"><b className="gr">{nv[0]}</b><p>El nivel de {limpio(f.n)}</p></div>} p={<Boton onClick={() => setNivel(false)}>Listo</Boton>}>
@@ -554,7 +575,7 @@ function ComoVa({ liga, k, f, p, esYo, poco, ir, dentro }) {
 function Numeros({ liga, k, f, p, D, cs, esYo, poco, ir }) {
   const n0 = useSeguidores(k);
   const sigue = n0 == null || typeof window.siguiendoDe !== 'function' ? null : window.siguiendoDe(k);
-  const [hoja, setHoja] = useState('');
+  const [hoja, setHoja] = useState(''), lleva = useLleva(liga, k, f);
   useEffect(() => { setHoja(''); }, [k]);
   const tot = D.g + D.perd;
   const N = [];
@@ -577,11 +598,11 @@ function Numeros({ liga, k, f, p, D, cs, esYo, poco, ir }) {
         {cs.length ? (
           <button type="button" onClick={() => setHoja('t')}>
             <span className="pf-zp3">{(poco ? cs.slice().reverse() : cs).slice(0, 3).map((c) => <img key={c} alt="" src={liga.cartaUrl(k, c, true)} loading="lazy" />)}</span>
-            <b>Tarjetas</b><small>{['', 'Una abierta', 'Dos abiertas', 'Tres abiertas', 'Cuatro abiertas'][cs.length] || cs.length + ' abiertas'}</small>
+            <b>Tarjetas</b><small>{abiertas(cs.length)}</small>
           </button>
         ) : null}
-        {!poco && (esYo || cs.length) ? (
-          <button type="button" onClick={(e) => { if (esYo) { ir('inventario'); return; } const x = e.currentTarget.closest('.pf-cta').querySelector('.pf-zpt0'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>
+        {!poco && (esYo || lleva.length) ? (
+          <button type="button" onClick={() => (esYo ? ir('inventario') : setHoja('i'))}>
             <span className="pf-zp1"><Tj liga={liga} k={k} carta={cs[0] || 'temporada'} /></span><b>Inventario</b><small>{tuSu(esYo, 'Lo que llevas', 'Lo que lleva')}</small>
           </button>
         ) : null}
@@ -595,8 +616,12 @@ function Numeros({ liga, k, f, p, D, cs, esYo, poco, ir }) {
       <Hoja lado="abajo" abierta={hoja === 't'} alCerrar={() => setHoja('')} etiqueta="Tarjetas">
         {hoja === 't' ? (
           <div className="pf-zvt"><h3 className="pf-gr">{tuSu(esYo, 'Tus tarjetas', 'Sus tarjetas')}</h3>
+            <p>{abiertas(cs.length)}. {loQueSigue(cs, p && p.req, f.cc)}</p>
             <div className="pf-ztj">{cs.map((c) => <figure key={c}><Tj liga={liga} k={k} carta={c} chica={false} /><figcaption>{NOMBRE[c]}</figcaption></figure>)}</div></div>
         ) : null}
+      </Hoja>
+      <Hoja lado="abajo" abierta={hoja === 'i'} alCerrar={() => setHoja('')} etiqueta="Lo que lleva puesto">
+        {hoja === 'i' ? <div className="pf-zvt pf-zvi"><h3 className="pf-gr">Lo que lleva puesto</h3><div className="pf-zpt0"><Lleva liga={liga} k={k} filas={lleva} /></div></div> : null}
       </Hoja>
       <Hoja lado="abajo" abierta={hoja === 'v'} alCerrar={() => setHoja('')} etiqueta="Vitrina">
         {hoja === 'v' ? <Suspense fallback={<div className="pf-vt0" />}><Vitrina liga={liga} D={D} nombre={f.n} esYo={esYo} ir={ir} /></Suspense> : null}

@@ -22,6 +22,7 @@ import { FONDOS, ponAjx, tono, useAjx } from '../ajustes_nueva.js';
 import { PRUEBA_DIAS, abrirPremium, estadoPrueba } from '../premium.jsx';
 import { Ventana } from '../ventana.jsx';
 import { VentanaInstalar, VentanaPais, VentanaRecuperar } from '../ventanas_cuenta.jsx';
+import { FilaEstilos } from './estilos_ventana.jsx';
 import { abrirTemas, temaPuesto, useExtras } from '../extras.js';
 import { Muestra, mios, nomTema } from '../temas_piezas.jsx';
 import { EscudoCrew } from './comunidad_util.jsx';
@@ -398,7 +399,7 @@ export default function Ajustes({ liga, dc, abre, ir }) {
   const G = [
     ['Tú', k ? <Cara key="c" k={k} n={nom} t={62} className="fo" lazy={false} /> : null, (nom ? nom + ', ' : '') + (nRed ? nRed + (nRed === 1 ? ' red' : ' redes') : 'sin redes todavía'), !verificado ? [] : [
       ['perfil', 'Nombre y redes', 'aka apodo bio frase descripción instagram youtube tiktok spotify enlaces', nom, () => <NombreYRedes k={k} nombre={nom} ir={ir} est={est} />],
-      ['estilo', 'Tu estilo', 'estilo de juego emblemas looks titulo guardar punchline flow', 'Hasta tres', () => <><Ir t="Tus estilos de juego" d="Hasta tres. Salen al costado de tu tarjeta" href="#/inventario/temporada/juego" /><Ir t="Emblemas" d="Los que muestras junto a tu nombre" href="#/inventario/temporada/emblemas" /><Ir t="Tu título" d="Los que te dio el Pase" href="#/inventario/temporada/tag" /><Ir t="Looks guardados" d="TAG, marco y fondo juntos, para cambiarlos de una" href="#/inventario" /></>],
+      ['estilo', 'Tu estilo', 'estilo de juego emblemas looks titulo guardar punchline flow', 'Hasta tres', () => <><FilaEstilos liga={liga} /><Ir t="Emblemas" d="Los que muestras junto a tu nombre" href="#/inventario/temporada/emblemas" /><Ir t="Tu título" d="Los que te dio el Pase" href="#/inventario/temporada/tag" /><Ir t="Looks guardados" d="TAG, marco y fondo juntos, para cambiarlos de una" href="#/inventario" /></>],
       ['fondo', 'Tus fondos', 'imagen vs escenario perfil bandera', fPer, () => <TusFondos liga={liga} k={k} abrir={abrir} prem={prem} />],
       ['videos', 'Tus videos', 'youtube batallas canal agregar', 'Agregar', () => <TusVideos abrir={abrir} />],
       ['ciudad', 'Tu ciudad', 'plazas cerca ubicacion donde vivo', (gpsGuardado() || {}).nom || 'Sin poner', () => <TuCiudad prem={prem} />],

@@ -602,7 +602,7 @@
 @media(max-width:1100px){.ev-ho .xno i{left:6px}}
 @media(max-width:740px){.ev-ho{grid-template-columns:minmax(0,1fr)}.ev-ho i{left:12px}}
 .ev-m .ev-bj{display:inline-flex;align-items:center;min-height:44px;margin-left:16px}
-.ev-ax{padding:0;color:#0b0b0c}
+.ev-ax{padding:0;color:#0b0b0c;font-size:18px;font-weight:500;line-height:1.42}
 .ev-ax-g{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:min(716px,calc(100dvh - 32px))}
 .ev-ax-g.j{min-height:0}
 .ev-ax-l{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 30px 34px;background:#17131f center/cover;isolation:isolate;color:#fff}

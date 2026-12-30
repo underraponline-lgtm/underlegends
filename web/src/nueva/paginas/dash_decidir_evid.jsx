@@ -5,9 +5,11 @@ import { haceQue, efectoDe, varian, ladosDe, nombresDe, pedirLlaves, rondasDePis
 import { Muestra } from '../../dash_crewcarta.jsx';
 import { limpio, siglaDe } from '../../liga.js';
 import { urlFondo } from '../../fondos.js';
-import { Bt, cls, pl } from './dash_nucleo.jsx';
+import { usePerfiles } from '../../piezas.jsx';
+import { Bt, Ini, cls, pl } from './dash_nucleo.jsx';
 import { cortoDe, cuando, dice, elDia, may, pistas, punto } from './dash_decidir_util.js';
 import { Lado, LadoLiga, ladosDe2 } from './dash_decidir_lado.jsx';
+import { gentesDe, personaDe } from './dash_decidir_gente.js';
 
 const abrir = (u) => window.open(u, '_blank', 'noopener');
 /** La dirección de una imagen sin el `url("…")` del CSS */
@@ -31,7 +33,7 @@ export function useLlave(n) {
 const RON = [[/final$/i, 5], [/semi/i, 4], [/cuarto/i, 3], [/octavo/i, 2]];
 const pesa = (r) => (/semi/i.test(r) ? 4 : (RON.find(([re]) => re.test(r)) || [0, 1])[1]);
 /** `cuadro()`: las rondas en columnas. `abre(lados)` → la clave de otra pregunta de esa misma batalla, y se toca */
-function Cuadro({ rondas, marca, de, abreK }) {
+function Cuadro({ rondas, marca, de, abreK, mira }) {
   const [todas, setTodas] = useState(false);
   const R = rondas.filter((r) => (r.b || []).length).sort((a, b) => pesa(a.r) - pesa(b.r)), toca = (b) => b[0].some((x) => marca.some((m) => m && sinB(x).includes(m)));
   // un cuadro grande se abre entero si se pide: primero, las tres rondas donde está lo que se pregunta
@@ -46,7 +48,7 @@ function Cuadro({ rondas, marca, de, abreK }) {
         return (
           <div key={r.r}><small>{limpio(r.r)}</small>{bs.map((b, i) => {
             const k = !b[1] && abreK ? abreK(b[0]) : null;
-            const L = b[0].map((x, j) => { const g = !!b[1] && sinB(x) === sinB(b[1]), q = marca.some((m) => m && sinB(x).includes(m)); return <span key={j} title={limpio(x)} className={cls(!x && 'va', q && 'q', g ? 'g' : b[1] ? 'p' : '')}>{x ? limpio(x) || x : 'Vacío'}{g ? <i className="ocu">, ganó</i> : null}</span>; });
+            const L = b[0].map((x, j) => { const g = !!b[1] && sinB(x) === sinB(b[1]), q = marca.some((m) => m && sinB(x).includes(m)); return <span key={j} title={limpio(x)} className={cls(!x && 'va', q && 'q', g ? 'g' : b[1] ? 'p' : '')}>{!x ? 'Vacío' : k || !mira ? limpio(x) || x : <button type="button" className="dp-no" onClick={() => mira(x)}>{limpio(x) || x}</button>}{g ? <i className="ocu">, ganó</i> : null}</span>; });
             return k ? <button key={i} type="button" className="sg" onClick={k} aria-label={'Contestar ' + b[0].map(limpio).join(' o ')}>{L}</button> : <p key={i} className={cls(!b[1] && b[0].length > 1 && 'sg')}>{L}</p>;
           })}</div>
         );
@@ -80,6 +82,7 @@ function cuentas(ped) {
 
 /** `v`: lo que da `vista()`. `T`: lo que comparte la lista (abrir otra pregunta, contestar lo sugerido, elegir) */
 export function Evid({ v, D, T, refe }) {
+  usePerfiles(); // cuando llegan, se reconoce también a quien está fuera de los 200 de la tabla
   const { x0: x } = v, esLl = v.t === 'quien' || v.t === 'persona' || v.t === 'evento' || v.t === 'reporte', n = esLl ? v.n : '', L = useLlave(n);
   const p = x.p, ps = x.mal ? x.ps : p ? T.hermanas(p) : [];
   const rondas = L && (L.rondas || []).length ? L.rondas : esLl && p ? rondasDePistas(ps.length ? ps : [p]) : [];
@@ -90,11 +93,16 @@ export function Evid({ v, D, T, refe }) {
   const sinRep = (l) => !rondas.length || !/^\s*[^:]{3,30}:\s*.+\svs\s.+$/i.test(l);
   const Ld = ladosDe2(v, D.liga), pis = p && !Ld ? pistas(String(p.pistas || '').split('\n').filter(sinRep).join('\n')) : Ld ? pistas(String(p.pistas || '').split('\n').filter((l) => !Ld.usadas.has(l.trim()) && !/^¿Será /.test(l.trim())).join('\n')) : v.pis;
   const her = x.r ? T.hermanos(x.r) : [], notas = ((D.d.casos || {})[T.kv(v.id)] || {}).notas || [];
+  // 👤 cada persona del caso, a un toque: su perfil y su cuenta de Discord, sin salir de aquí
+  const deLl = v.t === 'lote' ? v.cada.map((q) => q.nom) : p ? [...new Set(marca.length ? rondas.flatMap((r) => r.b.flatMap((b) => b[0])).filter((y) => y && marca.includes(sinB(y))) : [])] : x.r ? String(x.r.batalla || '').split(/\s+(?:vs|🆚)\s+/i) : [];
+  const G = gentesDe(v, D.liga, Ld, deLl.length ? deLl : p && v.t !== 'evento' ? marca : []), ops = { con: G, sv: v.sv, ficha: T.ficha };
+  const mira = (n) => { const g = G.find((y) => sinB(y.raw) === sinB(n)); if (g) { D.mira(g, ops); return; } const f = personaDe(D.liga, n); D.mira({ k: f ? f.k : '', n: limpio(n) || n, raw: n, id: '' }, { sv: v.sv, ficha: T.ficha }); };
   const tit = x.r && x.r.evid && x.r.evid.sugerencia ? ['El bot encontró algo', 'Mira si es así antes de aplicarlo.'] : s ? ['El bot sugiere: ' + s.t, v.pis.some((y) => y.si) ? 'Abajo está por qué.' : 'Mira la llave antes de aplicarlo.'] : [{ quien: 'Falta el ganador', persona: 'Falta saber quién es', evento: 'Falta tu respuesta', reporte: 'Lo dice una persona', imagen: 'Así la mandó', video: 'Lo reclama una persona', pedido: 'Lo pide una persona', freno: 'Su silencio, contado', grab: 'No hay grabación', lote: 'Son viejas' }[v.t], v.guia || { reporte: 'El bot todavía no encontró más datos.', imagen: 'Nadie la ve hasta que la apruebes.', video: 'Ábrelo y compáralo con su nombre.', pedido: 'Revisa los datos antes de contestar.', freno: 'Se sabe que subía las llaves, no que organizara.', lote: 'Las que elijas se contestan igual.' }[v.t] || ''];
   return (
     <section className="sf-ev" aria-label="La evidencia" ref={refe}><header><h3 className="gr">La evidencia</h3><p><b>{punto(tit[0])}</b> {tit[1]}</p></header>
-      {Ld ? <Lado L={Ld} v={v} D={D} T={T} /> : null}{v.liga ? <LadoLiga L={v.liga} D={D} /> : <Pbs L={x.ped ? cuentas(x.ped) : pis} />}
-      {n && L === undefined ? <p role="status">Trayendo la llave</p> : rondas.length ? <Cuadro rondas={rondas} marca={marca} de={L ? 'La llave como la leyó el bot' : 'Lo que dice la llave'} abreK={abreK} /> : n && !v.pis.length ? <p>Esa llave no está en la página todavía.</p> : null}
+      {G.length && !Ld ? <div className="dp-ge" role="group" aria-label="Ver su perfil y su Discord"><b>Míralos</b>{G.map((g) => <button key={g.id + g.k + g.n} type="button" onClick={() => D.mira(g, ops)}><Ini k={g.k} n={g.n} z={34} /><span>{g.n}</span></button>)}</div> : null}
+      {Ld ? <Lado L={Ld} v={v} D={D} T={T} mira={(i) => D.mira(G.find((g) => g.raw === Ld.cols[i].raw && (!g.id || !Ld.cols[i].url || Ld.cols[i].url.endsWith(g.id))) || G[0], ops)} /> : null}{v.liga ? <LadoLiga L={v.liga} D={D} /> : <Pbs L={x.ped ? cuentas(x.ped) : pis} />}
+      {n && L === undefined ? <p role="status">Trayendo la llave</p> : rondas.length ? <Cuadro rondas={rondas} marca={marca} de={L ? 'La llave como la leyó el bot' : 'Lo que dice la llave'} abreK={abreK} mira={D.mira ? mira : null} /> : n && !v.pis.length ? <p>Esa llave no está en la página todavía.</p> : null}
       {v.t === 'evento' && x.mal ? <Hl L={x.ps.slice(0, 12).map((h, i) => ['Batalla ' + (i + 1), ladosDe(h).length ? String(h.que).split('\n').find((l) => l.includes('🆚')).split('🆚').map((y) => limpio(y)).join(' o ') : limpio(h.que)])} /> : null}
       {v.t === 'imagen' ? (v.cual === 'carta' ? <div className="dd-muestra"><Muestra liga={D.liga} id={x.img.x.id} carta={x.img.x.carta} />{x.img.x.desc ? <p>{x.img.x.desc}</p> : null}</div>
         : <><figure className="sf-pv"><img src={srcDe(v.cual, v.src)} alt="" /><figcaption><b className="gr">{v.de}</b>{v.cual === 'fondo' ? 'Así queda arriba de su perfil' : v.cual === 'foto' ? 'Va en: ' + (x.img.f.cartas || []).join(', ') : 'Así queda en su crew'}</figcaption></figure>{v.cual === 'carta' ? null : <Hl L={[['El filtro', 'No estuvo seguro y te la pasó'], ['Si no va', 'Le llega a su campana con el motivo']]} />}</>) : null}
@@ -109,7 +117,7 @@ export function Evid({ v, D, T, refe }) {
       <div className="sf-pf">{s && v.t !== 'lote' ? <Bt k={cls('v', T.seg === v.id + ':sug' && 'm')} disabled={T.ocup} onClick={() => T.aplica(v, s)}>{'Aplicar lo sugerido: ' + s.t}</Bt> : null}
         {x.ped && x.ped.vid ? <Lk u={'https://youtu.be/' + x.ped.vid}>Ver el video</Lk> : null}{x.ped && /^https:/.test((x.ped.prueba || {}).url || '') ? <Lk u={x.ped.prueba.url}>Escucharla</Lk> : null}
         {v.t === 'imagen' && v.src ? <Lk u={srcDe(v.cual, v.src)}>Verla en grande</Lk> : null}{orig ? <Lk u={orig}>{v.t === 'video' ? 'Ver el video' : v.t === 'grab' ? 'Abrir el mensaje' : 'Abrir el original'}</Lk> : null}
-        {n && L ? <Bt k="f" onClick={() => D.ir('llave/' + n)}>Ver la llave</Bt> : v.abre ? <Bt k="f" onClick={() => D.ir(v.abre)}>{v.t === 'reporte' ? 'Abrirla en la página' : v.t === 'imagen' && x.img.x ? 'Ver la crew' : v.t === 'evento' ? 'Ver la liga' : 'Ver su perfil'}</Bt> : null}
+        {n && L ? <Bt k="f" onClick={() => D.ir('llave/' + n)}>Ver la llave</Bt> : v.abre && !(v.abre.startsWith('r/') && G.length) ? <Bt k="f" onClick={() => D.ir(v.abre)}>{v.t === 'reporte' ? 'Abrirla en la página' : v.t === 'imagen' && x.img.x ? 'Ver la crew' : v.t === 'evento' ? 'Ver la liga' : 'Ver su perfil'}</Bt> : null}
         {T.fichaDe(v) ? <Bt k="f" onClick={() => T.ficha(T.fichaDe(v))}>Su ficha</Bt> : null}</div>
     </section>
   );

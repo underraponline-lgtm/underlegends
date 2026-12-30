@@ -267,6 +267,9 @@ footer svg polygon{fill:#f6f6f6}
 .fi:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px;text-decoration-color:var(--m)}
 }
 #h-avi>.lk{margin-top:18px}
+#h-avi .lb-in{margin-top:22px}
+#h-avi .lb-ic{width:var(--lbi,56px);height:var(--lbi,56px);flex:none;background:var(--m);border-radius:50%;display:grid;place-items:center}
+#h-avi .lb-ic img{width:68%;height:auto;object-fit:contain}
 .av-f{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
 .av-f button{min-height:44px;padding:0 13px;background:#24242b;color:#fff;font:800 16px Archivo,sans-serif}
 .av-f [aria-pressed=true]{background:#fff;color:#0b0b0c}
@@ -352,7 +355,7 @@ footer svg polygon{fill:#f6f6f6}
 /* los perfiles, los servidores y las competencias famosas no llevan <main>: salían 12 % más chicos (29/12/2026) */
 :where(.nv) #nv-pagina>:is(.pfx,.pf-cta,.px-hay){zoom:1.12}
 /* las ventanas van al tamaño de siempre, estén en la página que estén (en el dibujo cuelgan de afuera) */
-:where(.nv) main:not(.en) .fdw,:where(.nv) #nv-pagina>:is(.pfx,.pf-cta,.px-hay) .fdw{zoom:.892857}
+:where(.nv) main:not(.en) :is(.fdw,.ev-ax),:where(.nv) #nv-pagina>:is(.pfx,.pf-cta,.px-hay) :is(.fdw,.ev-ax){zoom:.892858}
 }
 @media(max-width:1319px){
 .cab nav{display:none}

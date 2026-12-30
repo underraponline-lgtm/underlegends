@@ -96,7 +96,7 @@ function Tarjeta({ v, D, T }) {
 /** Lo que ya se ve: quitarlo con dos toques y con su motivo */
 function YaSeVe({ D, quita, seg, ocup }) {
   const { todas } = useCrews('todas'), [m, setM] = useState(MOTIVOS[0]), [n, setN] = useState(4), f = D.d.filtro || {}, c = f.cuenta;
-  const L = (f.vivos || []).map((x) => ({ k: 'v' + (x.tipo || '') + x.quien, a: D.liga.T[x.k] ? limpio(D.liga.T[x.k].n) : x.k || 'Una cuenta', b: x.tipo === 'foto' ? 'Su foto de tarjeta' : 'El fondo de su perfil', src: srcDe(x.tipo === 'foto' ? 'foto' : 'fondo', x.url), va: x.tipo === 'foto' ? ['dueno/foto-carta', { quien: x.quien, si: false }] : ['dueno/fondo', { quien: x.quien, si: false }], t: x.t }))
+  const L = (f.vivos || []).map((x) => ({ k: 'v' + (x.tipo || '') + x.quien, a: x.k ? D.liga.nombreDe(x.k) : 'Una cuenta', b: x.tipo === 'foto' ? 'Su foto de tarjeta' : 'El fondo de su perfil', src: srcDe(x.tipo === 'foto' ? 'foto' : 'fondo', x.url), va: x.tipo === 'foto' ? ['dueno/foto-carta', { quien: x.quien, si: false }] : ['dueno/fondo', { quien: x.quien, si: false }], t: x.t }))
     .concat(((D.d.crews_logos || {}).vistos || []).map((x) => ({ k: 'l' + x.id, a: x.nombre, b: 'Logo de la crew', src: x.url, va: ['dueno/crew', { que: 'logo', crew: x.id, url: x.url, si: false }], t: x.t })),
       ((todas && todas.crews) || []).filter((x) => x.carta).map((x) => ({ k: 'c' + x.id, a: x.nombre, b: 'Tarjeta de la crew', src: x.logo, va: ['dueno/crew', { que: 'carta', crew: x.id, quitar: true }], t: 0, fijo: 'La quitó la Liga' })));
   return (

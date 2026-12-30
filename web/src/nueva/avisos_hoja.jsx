@@ -7,6 +7,7 @@ import { ERR_LIBRE, libreAccion, pedirLibres, useLibres } from '../libres.js';
 import { limpio, utc } from '../liga.js';
 import { errExtra, extra } from './extras.js';
 import { Cara, Escudo } from './piezas.jsx';
+import { VentanaInstalar, yaApp } from './ventanas_cuenta.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const DIA = 864e5;
@@ -82,7 +83,7 @@ function Libre({ x, yo, liga, abrir }) {
 }
 
 export default function Avisos({ B, liga, dc, ir, cerrar, rutaDe }) {
-  const [fil, setFil] = useState('t'), [leido, setLeido] = useState(false), [hechos, setHechos] = useState({});
+  const [inst, setInst] = useState(false), [fil, setFil] = useState('t'), [leido, setLeido] = useState(false), [hechos, setHechos] = useState({});
   const LB = useLibres(dc);
   useEffect(() => { if (dc) pedirLibres(); }, [dc]);
   const abrir = (u) => { const r = rutaDe(u); cerrar(); if (r) ir(r); else W.open(String(u), '_blank', 'noopener'); };
@@ -116,7 +117,9 @@ export default function Avisos({ B, liga, dc, ir, cerrar, rutaDe }) {
         ))}</ul></div>
       ))}
       {listo && !vacio && !dias.length && !hagan.length && !(libres.length && (fil === 't' || fil === 'h')) ? <p className="gra">{fil === 'h' ? 'No te falta nada por hacer.' : 'Nada por aquí en estos días.'}</p> : null}
+      {yaApp() ? null : <ul className="lb-in"><li><button type="button" className="fi" onClick={() => setInst(true)}><span className="lb-ic"><img src="/ul-blanco.png" alt="" /></span><span><b>Ten la Liga en tu pantalla</b>Con su ícono, en tu celular o tu computadora</span></button></li></ul>}
       <button type="button" className="lk" onClick={() => { cerrar(); ir('avisos'); }}>Elegir qué me avisan</button>
+      <VentanaInstalar abierta={inst} alCerrar={() => setInst(false)} />
     </div>
   );
 }

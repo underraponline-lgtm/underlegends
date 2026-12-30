@@ -22,6 +22,7 @@ const Sistema = lazy(() => import('./dash_sistema.jsx'));
 const AMano = lazy(() => import('./dash_amano.jsx'));
 const Mods = lazy(() => import('./dash_mods.jsx'));
 const Busca = lazy(() => import('./dash_busca.jsx'));
+const Persona = lazy(() => import('./dash_persona.jsx'));
 
 // qué componente dibuja cada parte
 const QUIEN = { hoy: Hoy, decisiones: Decidir, reportes: Decidir, ajustes: Ajustes, numeros: Numeros, redes: Redes, gente: Gente, sistema: Sistema, amano: AMano };
@@ -37,7 +38,7 @@ function Puerta({ liga, sinCuenta, ir }) {
 export default function Dash({ liga, ruta, ir }) {
   usarCss('n-dash-maq', maq); usarCss('n-dash', css);
   const { dc } = quienMira(), { st, cambiarD, otraVez } = useDueno(dc), d = st.d;
-  const G = useGuardar(d, cambiarD), [mas, setMas] = useState(false), [bus, setBus] = useState(false), [pen, setPen] = useState([]);
+  const G = useGuardar(d, cambiarD), [mas, setMas] = useState(false), [bus, setBus] = useState(false), [per, setPer] = useState(null), [pen, setPen] = useState([]);
   const m = ruta.pagina === 'mods', quiere = m ? '' : ruta.partes[0] || 'hoy', arriba = useRef(null);
   const D = useMemo(() => {
     if (!d) return null;
@@ -66,7 +67,7 @@ export default function Dash({ liga, ruta, ir }) {
   // 📌 lo que mueve a todos no se guarda al primer toque: `pendiente({ k, t, de, a, guarda })` y abajo sale la barra con Guardar
   const pendiente = (x) => setPen((xs) => xs.filter((y) => y.k !== x.k).concat(x.a === x.de ? [] : x));
   const guardaTodo = async () => { const xs = pen; setPen([]); for (const x of xs) await x.guarda(); }; // eslint-disable-line no-await-in-loop
-  const T = D ? Object.assign({}, D, { cambiarD, otraVez, guarda: G.guarda, hecho: G.hecho, di: G.di, ocup: G.ocup, va, ir, pen, pendiente, t: st.t }) : null;
+  const T = D ? Object.assign({}, D, { cambiarD, otraVez, guarda: G.guarda, hecho: G.hecho, di: G.di, ocup: G.ocup, va, ir, pen, pendiente, t: st.t, mira: (k, o) => setPer({ k, o: o || {} }) }) : null;
   // una dirección que existe pero no es de su rol: se dice, en vez de abrir «Hoy» sin explicar
   const ajena = D && quiere && !D.hay[quiere] ? PARTES.find((x) => x[0] === quiere) : null;
   const vis = D ? PARTES.filter((x) => D.hay[x[0]]) : [], pr = vis.slice(0, 3), ot = vis.slice(3);
@@ -92,6 +93,7 @@ export default function Dash({ liga, ruta, ir }) {
           )}
       {G.hecho ? <p className={cls('sf-hecho', G.hecho.mal && 'mal')} role="status">{G.hecho.t}{G.hecho.deshacer ? <button type="button" onClick={G.hecho.deshacer}>Deshacer</button> : null}</p> : null}
       {bus && T ? <Suspense fallback={null}><Busca D={T} cerrar={() => setBus(false)} /></Suspense> : null}
+      {per && T ? <Suspense fallback={null}><Persona D={T} k={per.k} o={per.o} cerrar={() => setPer(null)} /></Suspense> : null}
     </div>
   );
 }

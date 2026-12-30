@@ -67,7 +67,7 @@ export function veredicto(a, b) {
 /** Su nombre, que lleva a su perfil si es de la Liga */
 export function Quien({ D, n, k }) {
   const f = k ? { k } : D.liga.quien ? D.liga.quien(n) : null;
-  return f && f.k ? <button type="button" className="nu-q" onClick={() => D.ir('r/' + f.k)}>{limpio(n || D.liga.nombreDe(f.k))}</button> : <>{limpio(n)}</>;
+  return f && f.k ? <button type="button" className="nu-q" onClick={() => (D.mira ? D.mira(f.k) : D.ir('r/' + f.k))}>{limpio(n || D.liga.nombreDe(f.k))}</button> : <>{limpio(n)}</>;
 }
 export const PrimeraSv = ({ sv }) => <><Lo sv={sv} z={36} /><span>{siglaDe(sv)}</span></>;
 export const PrimeraIni = ({ k, n }) => <><Ini k={k} n={n} z={36} /><span>{n}</span></>;

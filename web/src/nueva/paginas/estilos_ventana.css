@@ -1,0 +1,18 @@
+/* «Tus estilos de juego» (`.e7…` del dibujo final), sobre el molde de «Anotarme» (`ev-ax-…`, eventos.css) */
+.e7w .ev-ax-l{display:block}
+.e7l{position:sticky;top:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.e7l button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 14px;min-height:150px;background:rgba(3,3,4,.86);color:#fff;border:3px solid transparent;font:800 16px/1.15 Archivo,sans-serif;text-align:center}
+.e7l button[aria-pressed=true]{border-color:#fff}
+.e7l button[disabled]{color:#d6d6d0;opacity:1}
+.e7l i{width:74px;height:74px;display:grid;place-items:center;border:3px dashed #8d8d97;border-radius:50%;font:900 26px/1 Archivo,sans-serif;font-style:normal}
+.e7i{width:74px;height:74px;flex:none}
+.e7g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.e7g button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;min-height:96px;border:3px solid transparent;background:rgba(11,11,12,.06);color:#0b0b0c;font:800 16px/1.1 Archivo,sans-serif;text-align:center}
+.e7g button[disabled]{opacity:1}
+.e7g .e7i{width:50px;height:50px}
+.e7g .e7i path{stroke:#0b0b0c;stroke-width:4}
+.e7g button[aria-pressed=true]{border-color:#0b0b0c;background:#fff}
+.ev-ax-r .e7p{min-height:52px}
+.e7f .le{font-weight:800;margin:18px 0 0}
+.ev-ax-r>.e7b{margin-top:22px;align-self:stretch;flex:none}
+@media(max-width:740px){.e7l button{min-height:124px;font-size:16px}.e7l .e7i,.e7l i{width:56px;height:56px}.e7g{grid-template-columns:repeat(3,1fr)}.e7f .le{margin-top:12px}}

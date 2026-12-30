@@ -8,12 +8,14 @@ import { Bt, nomSv } from './dash_nucleo.jsx';
 import { usarCss } from '../../css.js';
 import css from './dash_decidir.css?inline';
 import { Ficha } from './dash_decidir_ficha.jsx';
+import { usePerfiles } from '../../piezas.jsx';
+import { todaLaGente } from './dash_decidir_gente.js';
 
 const sin = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export default function Busca({ D, cerrar }) {
   usarCss('n-dash-decidir', css);
-  const r = useRef(null), [q, setQ] = useState(''), [fic, setFic] = useState('');
+  const P = usePerfiles(), r = useRef(null), [q, setQ] = useState(''), [fic, setFic] = useState('');
   useEffect(() => {
     const d = r.current, a = document.activeElement;
     if (d && !d.open) d.showModal();
@@ -26,9 +28,9 @@ export default function Busca({ D, cerrar }) {
     INDICE.forEach(([t, d, ruta]) => { if (D.hay[ruta.split('/')[0]]) a(t, d, va(ruta)); });
     if (D.hay.ajustes) Object.keys(D.liga.svs || {}).forEach((s) => a(nomSv(D.liga, s), 'Servidor, ' + siglaDe(s), va('ajustes/servidores/' + s)));
     if (D.ve('decidir')) { const x = D.d.decidir || {}; (x.preguntas || []).filter((p) => !((x.respuestas || {})[p.id])).forEach((p) => a(limpio(String(p.que || p.t || 'Una decisión').split('\n')[0]), 'Decisión', va('decisiones/q' + p.id))); }
-    (D.liga.d.tabla || []).forEach((g) => a(limpio(g.n), 'Su ficha', () => setFic(g.k)));
+    todaLaGente(D.liga).forEach((g) => a(limpio(g.n), 'Su ficha', () => setFic(g.k)));
     return L;
-  }, [D.d, D.liga]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [D.d, D.liga, P]); // eslint-disable-line react-hooks/exhaustive-deps
   const s = sin(q).trim(), primeros = ['Decisiones', 'Cómo va el día', 'Sorteos', 'Votaciones', 'Transmitir y grabar', 'Dar Puntos, insignias o país', 'Mods', 'Reportes'];
   const L = (s ? todo.filter((x) => sin(x[0] + ' ' + x[1]).includes(s)).sort((x, y) => sin(y[0]).startsWith(s) - sin(x[0]).startsWith(s)) : primeros.map((t) => todo.find((x) => x[0] === t)).filter(Boolean)).slice(0, 8);
   // la ficha se abre aquí mismo; lo demás lleva a su parte

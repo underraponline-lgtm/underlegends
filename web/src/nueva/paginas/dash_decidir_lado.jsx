@@ -6,7 +6,7 @@ import { limpio, siglaDe } from '../../liga.js';
 import { Bt, Ini, cls, pl } from './dash_nucleo.jsx';
 import { elDia } from './dash_decidir_util.js';
 import { useDetalle } from './ligas_util.jsx';
-import { eventosDe, indice, juntos, ladosDePersona, nombrePais, ccDe } from './dash_decidir_gente.js';
+import { eventosDe, indice, juntos, ladosDePersona, nombrePais, ccDe, personaDe } from './dash_decidir_gente.js';
 
 /** El índice de las llaves: `undefined` cargando, `null` no se pudo */
 export function useIndice(si) {
@@ -34,7 +34,7 @@ function cruces(L, ix, v) {
 export const ladosDe2 = (v, liga) => (v.t === 'persona' && v.x0.p ? ladosDePersona(v.x0.p, liga) : null);
 /** Con una sanción en pie se ve al lado del nombre, sin abrir la ficha */
 export const San = ({ D, k }) => (k && k in (D.d.sanciones || {}) ? <em className="dd-sanc">Sancionado</em> : null);
-export function Lado({ L, v, D, T }) {
+export function Lado({ L, v, D, T, mira }) {
   const ix = useIndice(true), C = L.cols, a = C[0], svA = new Set((a.h && a.h.sv) || []), pais = (c) => (c.f && c.f.cc) || ccDe(c.raw);
   const en = (c) => eventosDe(ix, c.raw), una = L.mismo ? C[1] : null;
   // cada renglón: el mismo dato de cada uno. Si nadie lo tiene, el renglón no sale
@@ -53,16 +53,19 @@ export function Lado({ L, v, D, T }) {
     <div className={cls('dd-lado', 'n' + C.length)} style={{ '--c': C.length }}>
       {ix === undefined ? <p role="status">Buscando si se han cruzado</p> : X.length ? <ul className="dd-cru">{X.map((x) => <li key={x.t} className={x.ojo ? 'no' : x.si ? 'si' : undefined}>{x.t}</li>)}</ul> : null}
       <table><caption className="ocu">Los datos de cada uno, lado a lado</caption>
-        <thead><tr><td />{C.map((c, i) => <th key={i} scope="col"><small>{c.tit}</small><span><Ini k={c.f ? c.f.k : ''} n={c.nombre} z={44} /><b className={c.nombre.length > 13 ? 'l' : undefined}>{c.nombre}</b></span><San D={D} k={c.f && c.f.k} /></th>)}</tr></thead>
+        <thead><tr><td />{C.map((c, i) => <th key={i} scope="col"><small>{c.tit}</small><button type="button" className="dp-ca" onClick={() => mira(i)}><Ini k={c.f ? c.f.k : ''} n={c.nombre} z={44} /><b className={c.nombre.length > 13 ? 'l' : undefined}>{c.nombre}</b></button><San D={D} k={c.f && c.f.k} /></th>)}</tr></thead>
         <tbody>{F.map(([t, xs]) => <tr key={t}><th scope="row">{t}</th>{C.map((c, i) => { const x = xs[i]; return <td key={i} className={x && x.si ? 'si' : undefined}>{!x ? <i className="na">Sin dato</i> : <>{x.t ? (x.n ? <button type="button" className="dd-lk" onClick={() => D.ir('llave/' + x.n)}>{x.t}</button> : x.t) : null}{x.sv ? <span className="dd-svs">{x.sv.map(([s, dos]) => <em key={s} className={dos ? 'si' : undefined}>{s}</em>)}</span> : null}</>}</td>; })}</tr>)}
-          {C.some((c) => c.url || c.f) ? <tr className="dd-ir"><th scope="row">Míralo</th>{C.map((c, i) => <td key={i}>{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">Su cuenta</a> : null}{c.f && !(L.mismo && i === 0) ? <Bt k="tx" onClick={() => (T && T.ficha ? T.ficha(c.f.k) : D.ir('r/' + encodeURIComponent(c.f.k)))}>{T && T.ficha ? 'Su ficha' : 'Su perfil'}</Bt> : null}</td>)}</tr> : null}</tbody></table>
+          <tr className="dd-ir"><th scope="row">Míralo</th>{C.map((c, i) => <td key={i}><Bt k="tx" onClick={() => mira(i)}>Perfil y Discord</Bt>{c.f && T && T.ficha && !(L.mismo && i === 0) ? <Bt k="tx" onClick={() => T.ficha(c.f.k)}>Su ficha</Bt> : null}</td>)}</tr></tbody></table>
     </div>
   );
 }
 
+/** Un nombre que se toca y muestra quién es, sin salir de aquí */
+export const De = ({ D, n, sv }) => <button type="button" className="dp-no" onClick={() => { const f = personaDe(D.liga, n); D.mira({ k: f ? f.k : '', n: limpio(n) || n, raw: n, id: '' }, { sv }); }}>{limpio(n) || n}</button>;
+
 /** 🏟️ La liga de la que se pregunta: su tabla y sus últimas batallas, para saber si terminó y quién la ganó sin salir de aquí */
 export function LadoLiga({ L, D }) {
-  const { det } = useDetalle((D.liga.d.ligas || {}).t), F = ((det[L.id] || {}).fechas) || [], filas = (L.tabla || []).slice(0, 6), n = (x) => limpio(x) || x;
+  const { det } = useDetalle((D.liga.d.ligas || {}).t), F = ((det[L.id] || {}).fechas) || [], filas = (L.tabla || []).slice(0, 6);
   const ult = F.flatMap((f) => (f.b || []).map((b) => ({ f, b }))).filter(({ b }) => b[0] && b[1]).slice(0, 5);
   return (
     <div className="dd-lado dd-liga">
@@ -71,9 +74,9 @@ export function LadoLiga({ L, D }) {
         {L.pend ? <li className="no">{L.pend === 1 ? 'Le queda una batalla anunciada sin resultado.' : 'Le quedan ' + L.pend + ' batallas anunciadas sin resultado.'}</li> : null}
       </ul>
       <table><caption className="ocu">La tabla de {L.n}</caption><thead><tr><th scope="col">Tabla</th><th scope="col">Batallas</th><th scope="col">Ganó</th><th scope="col">Puntos</th></tr></thead>
-        <tbody>{filas.map((x, i) => <tr key={x[0]}><th scope="row">{i + 1}. {n(x[0])}</th><td>{x[1]}</td><td>{x[2]}</td><td><b>{x[3]}</b></td></tr>)}</tbody></table>
+        <tbody>{filas.map((x, i) => <tr key={x[0]}><th scope="row">{i + 1}. <De D={D} n={x[0]} sv={L.sv} /></th><td>{x[1]}</td><td>{x[2]}</td><td><b>{x[3]}</b></td></tr>)}</tbody></table>
       {ult.length ? <table><caption className="ocu">Sus últimas batallas</caption><thead><tr><th scope="col">Lo último</th><th scope="col" /></tr></thead>
-        <tbody>{ult.map(({ f, b }, i) => <tr key={i}><td>{elDia(f.d)}</td><td>{b[2] ? <><b>{n(b[2])}</b> le ganó a {n(b[2] === b[0] ? b[1] : b[0])}</> : <>{n(b[0])} contra {n(b[1])}, sin resultado</>}</td></tr>)}</tbody></table> : null}
+        <tbody>{ult.map(({ f, b }, i) => <tr key={i}><td>{elDia(f.d)}</td><td>{b[2] ? <><b><De D={D} n={b[2]} sv={L.sv} /></b> le ganó a <De D={D} n={b[2] === b[0] ? b[1] : b[0]} sv={L.sv} /></> : <><De D={D} n={b[0]} sv={L.sv} /> contra <De D={D} n={b[1]} sv={L.sv} />, sin resultado</>}</td></tr>)}</tbody></table> : null}
     </div>
   );
 }

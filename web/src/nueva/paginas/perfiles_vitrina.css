@@ -58,6 +58,7 @@
 .pf-vt-a{display:contents}
 .pf-vt-e{order:1;height:min(42svh,350px);margin-inline:-18px}
 .pf-vt-e p b{display:block}
+.pf-vt-r{order:2}
 .pf-vt-n{order:3}
 .pf-vt-c{order:4;margin-top:24px;border-top:3px solid var(--v);padding-top:18px;min-height:600px}
 .pf-vt-r{margin-top:16px}

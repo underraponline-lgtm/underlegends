@@ -74,6 +74,8 @@ import * as PG from './pings.js';
 import * as STD from './sorteos_dc.js';
 // ⚖️ El Jurado en vivo (13/12/2026): su opinión de cada batalla, los votos y los comentarios. bot/jurado.js
 import * as JUR from './jurado.js';
+// 👤 lo que Discord muestra de una cuenta, para el staff (29/12/2026)
+import * as CDC from './cuenta_dc.js';
 // 🎁 la prueba del Pase Premium y la temporada por jugar un evento de nuevos (28/11/2026): bot/premium_regalos.js
 import * as PRG from './premium_regalos.js';
 import * as RC from './recibidor.js';
@@ -4796,6 +4798,8 @@ const RUTAS = {
   '/avisos/dueno/caso': 'POST',
   // 🗂️ la ficha de una persona para el staff, y las notas del staff sobre ella (25/10/2026). Ver `duenoFicha()`
   '/avisos/dueno/ficha': 'POST', '/avisos/dueno/nota': 'POST',
+  // 👤 cómo se ve una cuenta en Discord, y quién se llama así en un servidor (29/12/2026). Ver `duenoCuentaDc()`
+  '/avisos/dueno/cuenta-dc': 'POST',
   // ✅ Decidir en el Dashboard (13/10/2026, Dlx: «Sí, con Reportes»): el ciclo publica las preguntas y lee lo
   // contestado, con su clave; Dlx contesta. Ver `validarRespuestaDecidir()`, `decidirEstados()` y `duenoDecidir()`
   '/avisos/decidir-ciclo': 'GET', '/avisos/decidir-estados': 'POST', '/avisos/dueno/decidir': 'POST',
@@ -10048,6 +10052,23 @@ export async function rutaAvisos(req, env, ruta) {
       method: 'POST', body: JSON.stringify(cuerpo), headers: { 'content-type': 'application/json' },
     });
   }
+  // 👤 CÓMO SE VE UNA CUENTA EN DISCORD (Dlx, 29/12/2026: «nos aparece su apodo, su username, en qué servidores está y su apodo en cada
+  // servidor, y su imagen»): `{id}` o `{k}`; con `{sv, q}`, quién se llama así ahí. Quien resuelve casos. Ver bot/cuenta_dc.js
+  if (ruta === '/avisos/dueno/cuenta-dc') {
+    const crudo = await req.text();
+    if (crudo.length > 512) return json({ error: 'demasiado grande' }, 413);
+    let d = null;
+    try { d = JSON.parse(crudo || '{}'); } catch (e) { d = null; }
+    const busca = !!(d && d.q !== undefined), txq = String((d && d.q) || '').trim();
+    if (!d || typeof d !== 'object' || (busca ? txq.length < 2 || txq.length > 40 || !/^[A-Za-z0-9]{2,8}$/.test(String(d.sv || ''))
+      : !CDC.idBien(d.id) && !claveValida(String(d.k || '')))) return json({ error: 'falta quién' }, 400);
+    const q = await quienPide(req, env, d);
+    if (!q.id) return json({ error: q.error }, q.estado);
+    const roles = await rolesPanel(q.id);
+    if (!['decidir', 'reportes', 'reportes_cerrar'].some((p) => puedeRol(roles, p, tablaVig))) return json({ error: 'no' }, 403);
+    return elObjeto(env).fetch('https://avisos/dueno-cuenta-dc', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(busca ? { sv: String(d.sv).toUpperCase(), q: txq } : { id: CDC.idBien(d.id), k: claveValida(String(d.k || '')) ? String(d.k) : '' }) });
+  }
   // ✋ LO TOMO Y LAS NOTAS INTERNAS (Dlx, 11/11/2026, la maqueta de ✅ Decidir: «Dale, arma A»). Quien ve el panel
   if (ruta === '/avisos/dueno/caso') {
     // 🔐 cada caso pide el permiso de lo que es (la revisión del 11/11/2026): antes cualquier rol del panel escribía en
@@ -13291,6 +13312,7 @@ export class Avisos {
       if (ruta === '/dueno-sorteo') return json(await this.sorteoDueno(d));
       if (ruta === '/dueno-consejo') return json(this.consejoDueno(d));
       if (ruta === '/dueno-ficha') return json(this.duenoFicha(d));
+      if (ruta === '/dueno-cuenta-dc') return json(await this.duenoCuentaDc(d));
       if (ruta === '/dueno-nota') return json(this.duenoNota(d));
       if (ruta === '/veredictos-vivo') return json(this.veredictosVivo(d));
       if (ruta === '/voz-vivo') return json(this.vozVivo(d));
@@ -18912,6 +18934,26 @@ export class Avisos {
       vuelve: v,
       notas: this.notasDe(k),
     };
+  }
+
+  /** 👤 Lo que Discord muestra de una cuenta (`{id}` o `{k}`), o quién se llama así en un servidor (`{sv, q}`). Ver bot/cuenta_dc.js.
+   *  `k`: el perfil de esa cuenta en la Liga. De perfil a cuenta va por `cuentaDe()`, que ante la duda dice que nadie */
+  async duenoCuentaDc(d) {
+    const pedir = (u) => fetch(u, { headers: { Authorization: 'Bot ' + this.env.DISCORD_TOKEN, 'User-Agent': UA } });
+    const ahora = Date.now();
+    if (d.q) {
+      const g = this.guildDe(String(d.sv || ''));
+      if (!g) return { error: 'sin_guild' };
+      let xs = null;
+      try { xs = await CDC.buscarEn(g, d.q, pedir); } catch (e) { xs = null; }
+      if (!xs) return { error: 'discord' };
+      for (const x of xs) x.k = await this.perfilDe(x.id, ahora); // eslint-disable-line no-await-in-loop
+      return { ok: true, xs };
+    }
+    const id = CDC.idBien(d.id) || CDC.idBien(d.k ? await this.cuentaDe(String(d.k), ahora, await this.indiceNombres(ahora)) : '');
+    if (!id) return { ok: true, sin: true };
+    const c = await CDC.cuentaDe(id, this.leer('guilds') || {}, pedir);
+    return c ? Object.assign({ ok: true, k: await this.perfilDe(id, ahora) }, c) : { ok: true, no_existe: true };
   }
 
   /** 🗂️ Las sanciones que siguen en pie: con fecha de fin que no pasó, o sin fecha y de los últimos 30 días. `{k: hasta}`. */
