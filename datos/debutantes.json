@@ -125,17 +125,6 @@
    "vence": "2026-11-09T21:17:37+00:00",
    "vencido": true
   },
-  "AFIN": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-10-29T15:39:00+00:00",
-   "did": "",
-   "evento": "PORNO MASCOTAS.",
-   "n": 640,
-   "sv": "CEU",
-   "vence": "2026-11-05T15:39:00+00:00",
-   "vencido": true
-  },
   "AKAPELLA": {
    "con": null,
    "cumplido": "",
@@ -207,19 +196,6 @@
    "n": 852,
    "sv": "WOF",
    "vence": "2026-12-08T17:29:08+00:00",
-   "vencido": true
-  },
-  "ALEXXX": {
-   "avisado": "2026-12-11",
-   "chat": "2026-12-11",
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-12T01:31:01+00:00",
-   "did": "",
-   "evento": "- RED BULL ARGENTINA -",
-   "n": 782,
-   "sv": "FRZ",
-   "vence": "2026-12-19T01:31:01+00:00",
    "vencido": true
   },
   "ALUVION": {
@@ -334,15 +310,16 @@
    "vencido": true
   },
   "Afinnpapa": {
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-30",
+   "con": 640,
+   "cumplido": "2026-10-29T15:39:00+00:00",
    "debut": "2026-10-28T19:26:17+00:00",
    "did": "1533933094673973260",
    "evento": "𓆩 𓆪 WORLD OF FREE",
    "n": 720,
    "sv": "WOF",
    "vence": "2026-11-04T19:26:17+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Agenda motta": {
    "avisado": "2026-10-26",
@@ -3480,7 +3457,7 @@
    "n": 858,
    "sv": "KUR",
    "vence": "2026-12-30T19:18:32+00:00",
-   "vencido": false
+   "vencido": true
   },
   "MAT MC": {
    "con": null,
@@ -4328,7 +4305,7 @@
    "n": 858,
    "sv": "KUR",
    "vence": "2026-12-30T19:18:32+00:00",
-   "vencido": false
+   "vencido": true
   },
   "Paup": {
    "avisado": "2026-12-22",
@@ -5715,17 +5692,6 @@
    "n": 526,
    "sv": "LKR",
    "vence": "2026-10-30T20:44:26+00:00",
-   "vencido": true
-  },
-  "ZASKO": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-11-08T02:34:13+00:00",
-   "did": "",
-   "evento": "(sin titulo)",
-   "n": 751,
-   "sv": "LKR",
-   "vence": "2026-11-15T02:34:13+00:00",
    "vencido": true
   },
   "ZEKROM": {
