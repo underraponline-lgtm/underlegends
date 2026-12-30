@@ -674,6 +674,19 @@ if (!DatabaseSync) {
 // `TXT_PREMIUM` dice que ya es el de la frase de la corona)
 const CI = await import('../grabador/check_insc.js').catch(() => null);
 ok(!CI || !CI.TXT_PREMIUM || CI.TXT_CHECK === RC.RESPUESTAS.check.texto, 'lo que ULAYA dice del check: lo mismo en el recibidor y en «@ULAYA ¿y mi check?»');
+// 📅 «¿para cuándo competencia?» recibió lo de los 10 eventos del Competitivo (28/12/2026)
+{
+  const IA = await import('./recibidor_ia.js');
+  const q = 'Para cuando competencia', fijo = RC.RESPUESTAS.cuando.texto;
+  const C = IA.armar(q, fijo, null, Date.now(), 'cuando').C, sin = IA.armar(q, fijo, null, Date.now()).C;
+  ok(sin.some((c) => /Competitivo/.test(c.x)) && !C.some((c) => /Competitivo/.test(c.x)), 'a un «cuándo» no le llega lo del Competitivo');
+  ok(C.some((c) => /campana/.test(c.x)), 'y sí le llega cómo se entera');
+  const dice = (respuesta) => ({ AI: { run: async () => ({ response: JSON.stringify({ cita: 'Los eventos se anuncian en el canal de eventos', respuesta, liga: true, sabe: true }) }) } });
+  const va = (r, tema) => IA.escribir(dice(r), { q, C: sin, tema });
+  ok(await va('El Competitivo se abre cuando completes 10 eventos.', 'cuando') === '', 'si igual contesta otra cosa, va el texto fijo');
+  ok(await va('Los eventos se anuncian poco antes. Activa la campana del calendario.', 'cuando') !== '', 'la que contesta el cuándo, sale');
+  ok(await va('El Competitivo se abre cuando completes 10 eventos.', 'como_funciona') !== '', 'en otro tema no cambia nada');
+}
 Date.now = relojReal;
 console.log(fallas ? `\n  🔴 ${fallas} fallo(s), ${bien} bien\n` : `\n  ✅ el recibidor: ${bien} bien\n`);
 process.exit(fallas ? 1 : 0);
