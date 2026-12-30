@@ -4433,10 +4433,10 @@
   "duel_real": true,
   "dna_v": 0,
   "dna_t": 0,
-  "din_v": 15,
-  "din_t": 25,
+  "din_v": 16,
+  "din_t": 26,
   "crn_t": 1,
-  "cri_t": 49,
+  "cri_t": 50,
   "pos": 46,
   "total": 102,
   "rango": "C",
@@ -4464,7 +4464,7 @@
   },
   "nac": {
    "evn": 1,
-   "evi": 21,
+   "evi": 22,
    "com": 1,
    "top": [
     2,
@@ -44340,7 +44340,7 @@
  {
   "full": "odiceo",
   "raw": "odiceo",
-  "cc": "",
+  "cc": "ar",
   "sv": "URBF",
   "crew": "",
   "discord_id": "440151640612536330",
@@ -44362,9 +44362,9 @@
   "dna_v": 0,
   "dna_t": 0,
   "din_v": 0,
-  "din_t": 0,
+  "din_t": 1,
   "crn_t": 0,
-  "cri_t": 0,
+  "cri_t": 1,
   "pos": 837,
   "total": 102,
   "rango": "",
@@ -44384,7 +44384,7 @@
   },
   "nac": {
    "evn": 0,
-   "evi": 0,
+   "evi": 1,
    "com": 0
   }
  },

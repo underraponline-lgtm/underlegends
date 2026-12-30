@@ -457,6 +457,84 @@
     }
    ],
    "sv": "WOF"
+  },
+  "1587582286423924831": {
+   "dia": "2026-12-29",
+   "h": [
+    {
+     "a": "Yeyox",
+     "de": "host",
+     "l": [
+      "ONDADISKO",
+      "Yeyox"
+     ],
+     "min": 17.0,
+     "r": "Octavos",
+     "seg": 0.63,
+     "t": "gano"
+    },
+    {
+     "a": "Jupiter",
+     "de": "host",
+     "l": [
+      "Jupiter",
+      "benjamín la reliquia"
+     ],
+     "min": 22.5,
+     "r": "Octavos",
+     "seg": 0.63,
+     "t": "gano"
+    },
+    {
+     "a": "Konan",
+     "de": "host",
+     "l": [
+      "Konan",
+      "Dios"
+     ],
+     "min": 26.4,
+     "r": "Octavos",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "a": "Leyenda",
+     "de": "host",
+     "l": [
+      "_Mateo",
+      "Leyenda"
+     ],
+     "min": 31.0,
+     "r": "Octavos",
+     "seg": 0.9,
+     "t": "gano"
+    },
+    {
+     "a": "Makmah",
+     "de": "host",
+     "l": [
+      "Trot",
+      "Makmah"
+     ],
+     "min": 80.1,
+     "r": "Semifinales",
+     "seg": 0.75,
+     "t": "gano"
+    },
+    {
+     "a": "Motera",
+     "de": "host",
+     "l": [
+      "Motera",
+      "Makmah"
+     ],
+     "min": 84.5,
+     "r": "Final",
+     "seg": 0.75,
+     "t": "gano"
+    }
+   ],
+   "sv": "URBF"
   }
  },
  "vistas": [
@@ -475,6 +553,7 @@
   "2026-12-28-72f9a2b7bb",
   "2026-12-28-bac03037f4",
   "2026-12-29-c644efc5c2",
-  "2026-12-29-dd5cf7eebb"
+  "2026-12-29-dd5cf7eebb",
+  "2026-12-30-40eff163c2"
  ]
 }

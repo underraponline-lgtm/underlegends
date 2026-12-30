@@ -14112,11 +14112,21 @@
  {
   "full": "odiceo",
   "raw": "odiceo",
-  "pais": "",
+  "pais": "Argentina",
   "sv": "",
   "verificado": "",
   "discord_id": "440151640612536330",
   "av_sheet": "",
   "notas": "alta automática · estaba en la llamada del evento con ese nombre · 2026-12-29 7:40 PM ET"
+ },
+ {
+  "full": "Sector 🇦🇷",
+  "raw": "Sector",
+  "pais": "Argentina",
+  "sv": "",
+  "verificado": "",
+  "discord_id": "1537995480712089611",
+  "av_sheet": "",
+  "notas": "alta automática · /card en DRA · 29/12/2026 8:00 PM ET"
  }
 ]

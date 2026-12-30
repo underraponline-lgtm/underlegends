@@ -2291,7 +2291,7 @@
   "caz": 0,
   "czd": 0,
   "sob": 0,
-  "mis": 13,
+  "mis": 14,
   "srv": 4,
   "racha": 2,
   "racha_act": 0,
@@ -27451,7 +27451,7 @@
  {
   "full": "odiceo",
   "raw": "odiceo",
-  "cc": "",
+  "cc": "ar",
   "sv": "URBF",
   "crew": "",
   "discord_id": "440151640612536330",
