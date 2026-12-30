@@ -119,13 +119,13 @@
    "titulo": "[LN] Los norteños"
   },
   "METRICOS": {
-   "firma": "2310b4e2a67307eb",
+   "firma": "bbb46a6f589a9308",
    "hilo": "1576364907388211304",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/metricos-dfcdd90491.png",
    "img_h": "dfcdd90491",
    "mas": [],
    "msg": "1576364907388211304",
-   "t": "2026-12-29T23:39:08Z",
+   "t": "2026-12-30T00:39:09Z",
    "tags": [
     "1576364129797546092"
    ],
@@ -171,13 +171,13 @@
    "titulo": "[YPS] YOUNG PROSPECTS"
   },
   "Zeta": {
-   "firma": "55d6e70983cd15f8",
+   "firma": "e1976b9a6c88913f",
    "hilo": "1579265987377897493",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/crews/zeta-069b707cba.png",
    "img_h": "069b707cba",
    "mas": [],
    "msg": "1579265987377897493",
-   "t": "2026-12-29T23:39:06Z",
+   "t": "2026-12-30T00:39:06Z",
    "tags": [
     "1576364129797546093"
    ],
@@ -195,7 +195,7 @@
    "titulo": "📌 Cómo funcionan las crews"
   }
  },
- "info_h": "30abc3ab049f5732",
+ "info_h": "a731c917d69b7c68",
  "ligas": {
   "ceu-fms-ceuta": {
    "firma": "c389e6e64e48d022",
@@ -736,13 +736,13 @@
    "titulo": "[FVS] Freestyle Versus"
   },
   "KUR": {
-   "firma": "81ddf97eac76317d",
+   "firma": "51c0b9fffaefa3fe",
    "hilo": "1587585627896156212",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/kur-3819652d63.png",
    "img_h": "3819652d63",
    "mas": [],
    "msg": "1587585627896156212",
-   "t": "2026-12-29T21:38:29Z",
+   "t": "2026-12-30T00:39:13Z",
    "tags": [
     "1501024646202523679"
    ],
@@ -830,18 +830,18 @@
    "titulo": "[WOF] World Of Freestyle"
   },
   "_fijo": {
-   "firma": "5be2d83c815401f2",
+   "firma": "db5f5db94855cff9",
    "hilo": "1576365050703118548",
    "img": "https://pub-70d5821d06a8432c9cffd0c102195000.r2.dev/paneles/foros/sv/fijo-10672a8aa2.png",
    "img_h": "10672a8aa2",
    "mas": [],
    "msg": "1576365050703118548",
-   "t": "2026-12-29T21:38:26Z",
+   "t": "2026-12-30T00:39:11Z",
    "tags": [
     "1501625168030863500"
    ],
    "titulo": "📌 Tiers y beneficios"
   }
  },
- "t": "2026-12-29T23:39:20Z"
+ "t": "2026-12-30T00:39:14Z"
 }

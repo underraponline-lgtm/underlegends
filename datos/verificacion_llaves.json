@@ -69,6 +69,15 @@
    "min": 73,
    "v": 1
   },
+  "(sin titulo)|KUR|03/12": {
+   "min": 86,
+   "org": "juega",
+   "v": 1
+  },
+  "(sin titulo)|KUR|07/12": {
+   "min": 61,
+   "v": 1
+  },
   "(sin titulo)|LKR|03/12": {
    "min": 382,
    "v": 1
@@ -708,8 +717,30 @@
    "min": 48,
    "v": 1
   },
+  "FMS Concepcion|KUR|21/12": {
+   "min": 45,
+   "v": 1
+  },
+  "FMS ESPAÑA 3:10 PM|KUR|23/12": {
+   "min": 36,
+   "org": "juega",
+   "v": 1
+  },
+  "FMS ESPAÑA|KUR|23/12": {
+   "min": 48,
+   "org": "juega",
+   "v": 1
+  },
+  "FMS ESPAÑA|KUR|25/12": {
+   "min": 51,
+   "v": 1
+  },
   "FMS UNDER|DDF|12/10": {
    "min": 48,
+   "v": 1
+  },
+  "FMS VRG|KUR|29/12": {
+   "min": 36,
    "v": 1
   },
   "FREESTYLE ESTELAR|CH|28/11": {
