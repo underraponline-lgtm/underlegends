@@ -10,17 +10,13 @@
   "esperan": 16,
   "esperan_campeon": 15
  },
- "cuando": "2026-12-29T23:30:45Z",
+ "cuando": "2026-12-30T00:12:34Z",
  "permisos": {
   "ACAD": [
    "Gestionar apodos (el puesto en el apodo)",
    "Gestionar servidor (contar quién entra por la invitación)"
   ],
   "CEU": [
-   "Gestionar apodos (el puesto en el apodo)",
-   "Gestionar servidor (contar quién entra por la invitación)"
-  ],
-  "CH": [
    "Gestionar apodos (el puesto en el apodo)",
    "Gestionar servidor (contar quién entra por la invitación)"
   ],
@@ -32,7 +28,7 @@
    "Gestionar servidor (contar quién entra por la invitación)"
   ]
  },
- "permisos_cuando": "2026-12-28T23:58:36Z",
+ "permisos_cuando": "2026-12-30T00:12:34Z",
  "semanas": [
   {
    "abierta": 9,
@@ -884,7 +880,7 @@
    "finales": {
     "cont": 1,
     "nopub": 0,
-    "preg": 1
+    "preg": 2
    },
    "hasta": "2027-01-04",
    "no_cuenta": 0,
