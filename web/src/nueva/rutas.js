@@ -60,9 +60,7 @@ export function leerRuta(hash) {
   const q = {};
   try { new URLSearchParams(busca || '').forEach((v, k) => { q[k] = v; }); } catch (e) { /* sin búsqueda */ }
   const pagina = partes[0] || '';
-  // la llave que se está armando en vivo (`llave/v:<id>`) la dibuja la página de hoy
-  const deHoy = pagina === 'llave' && /^v(:|%3A)/i.test(partes[1] || '');
-  const nombre = deHoy ? '' : TABLA.paginas[pagina];
+  const nombre = TABLA.paginas[pagina];
   return {
     pagina,
     partes: partes.slice(1).map(decod),

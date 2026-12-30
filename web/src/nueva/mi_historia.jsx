@@ -83,17 +83,20 @@ export function NuevaHistoria({ liga, O, arte, alCerrar, alSubir }) {
 }
 
 /** La de alguien que sigues, en el Lobby: las suyas una por una y al perfil */
-export function VerHistoria({ liga, k, L, ir, cerrar }) {
+export function VerHistoria({ liga, k, L, ir, cerrar, otra, borrar }) {
   usarCss('n-hv', hv);
   usarCss('n-mi-historia', css);
-  const ref = useRef(null), [i, setI] = useState(0), h = L[Math.min(i, L.length - 1)], n = limpio(liga.nombreDe(k));
+  const ref = useRef(null), [i, setI] = useState(0), [msg, setMsg] = useState(''), h = L[Math.min(i, L.length - 1)] || {}, n = limpio(liga.nombreDe(k));
   useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); }, []);
   return (
     <dialog className="hpg" ref={ref} aria-label={'Historia de ' + n} onClose={cerrar} onClick={(e) => { if (e.target === ref.current) ref.current.close(); }}>
       <div className="hv"><img className={'hvf' + (h.u ? ' hnv-fo' : '')} src={fondoH(liga, h)} alt="" /><p className="hvn"><Cara k={k} n={n} t={38} /><b>{n}{L.length > 1 ? ', ' + (i + 1) + ' de ' + L.length : ''}</b></p>
         <p className="gr hvt">{h.x}</p>{h.u ? null : liga.cartaDe(k) ? <Tarjeta k={k} carta={liga.cartaDe(k)} chica /> : <Cara k={k} n={n} t={168} />}
         <button type="button" className="hpx" aria-label="Cerrar" onClick={() => ref.current.close()}>✕</button></div>
-      {i < L.length - 1 ? <Boton onClick={() => setI(i + 1)}>Siguiente</Boton> : <Boton onClick={() => { ref.current.close(); ir('r/' + encodeURIComponent(k)); }}>Ver su perfil</Boton>}
+      {i < L.length - 1 ? <Boton onClick={() => setI(i + 1)}>Siguiente</Boton> : otra ? <Boton onClick={() => { ref.current.close(); otra(); }}>Subir otra</Boton>
+        : <Boton onClick={() => { ref.current.close(); ir('r/' + encodeURIComponent(k)); }}>Ver su perfil</Boton>}
+      {borrar && h.id ? <button type="button" className="lk hnv-bo" onClick={async () => { const e = await borrar(h.id); if (e) setMsg(e); else if (L.length < 2) ref.current.close(); else setI(0); }}>Borrar esta</button> : null}
+      {msg ? <p role="status">{msg}</p> : null}
     </dialog>
   );
 }

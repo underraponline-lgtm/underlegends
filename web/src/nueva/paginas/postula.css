@@ -17,6 +17,7 @@
 @media(max-width:350px){.po-vol :is(a,b){font-size:23px}
 }
 .po-qu .po-lo{--z:92px}
+#pom{background:var(--n);color:#fff;font-size:18px}
 #pom h2{font-size:clamp(48px,5.4vw,82px)}
 .po-lo{width:var(--z);height:var(--z);border-radius:50%;object-fit:cover;flex:none;display:block}
 .po-h{position:relative;isolation:isolate;padding:46px 0 40px;overflow:hidden}.po-hf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}.po-h:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(3,3,4,.5),rgba(3,3,4,.72) 60%,#030304)}
@@ -146,3 +147,15 @@
 .po-sv button>.po-ini{position:static;width:56px;height:56px;padding:0;background:#23232b;color:#fff;font-size:20px;font-weight:900}
 .po-ga .po-mt{width:42px;height:56px;rotate:none;border-radius:6px;padding:0;border:solid var(--c);border-width:3px 3px 15px;background:#111 50% 12%/auto 190%;position:relative}.po-ga .po-mt:after{content:"";position:absolute;left:6px;right:6px;bottom:-11px;height:3px;background:#fff;box-shadow:0 5px 0 -1px #fff}
 .po-lo.nv-escudo{border:0;width:var(--z)!important;height:var(--z)!important}.po-es .po-lo.nv-escudo{--z:72px;box-shadow:none}.po-sv .po-lo.nv-escudo{--z:56px;box-shadow:none}
+/* el cuadro del bot y lo que pregunta cada servidor, como en la maqueta */
+.po-pq{min-height:128px;display:grid;align-content:center;gap:9px}
+.po-pq>p{font-weight:600;line-height:1.4}
+.po-pq input{width:100%;min-height:54px;border:2px solid #111;border-radius:0;background:#fff;color:#111;font:500 18px/1.3 Archivo;padding:10px 14px}
+.po-pq input::placeholder{color:#5c5c66;opacity:1}
+.po-p1{display:grid;gap:7px}
+.po-pq{gap:14px}
+.po-p1 label{line-height:1.3}
+@media(max-width:740px){.po-pq{min-height:146px}}@media(max-width:350px){.po-pq{min-height:176px}}
+/* con cuatro maneras de mandarla (sin «A todos») la fila se llena igual */
+@media(min-width:1181px){.po-ds:has(>button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px){.po-ds>button:nth-child(4):last-child{grid-column:1/-1}}

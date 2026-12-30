@@ -7,9 +7,10 @@
 //  · Servidor: lo que hizo en su servidor, contado en `/api/perfiles` (`ev` y `du` de cada uno, y de qué servidor fue cada evento)
 //  · la escalera: `liga.d.rangos` y cuántos de la tabla llevan cada letra
 // ⚠️ Dónde va el marco amarillo sobre la tarjeta (`POS`) son medidas del dibujo de cada tarjeta: las del artifact.
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { limpio, num, siglaDe } from '../../liga.js';
 import { Carta, coma, mil, rgDe, wrDe } from './ranking_util.jsx';
+import { useAltoDe } from '../alto.jsx';
 
 const TONO = { t: ['var(--v)', '#04110e'], c: ['var(--m)', '#fff'], s: ['var(--a)', '#111'] };
 const CARTA = { t: 'temporada', c: 'competitivo', s: 'servidor' };
@@ -74,6 +75,8 @@ function filas(tj, c, f, perf) {
 
 export default function QueDice({ c, yo, tj, setTj, perf, ir, alRef }) {
   const [ti, setTi] = useState(0);
+  const caja = useRef(null), oculta = useRef(null);
+  useAltoDe(oculta, useCallback((h) => { if (caja.current) caja.current.style.setProperty('--ht', h + 'px'); }, []));
   const liga = c.liga;
   const tabla = (liga.d.tabla || []).filter((x) => !x.fc && x.pos);
   // de quién es la tarjeta que se explica: la tuya; si no tienes ésa (o no hay sesión), la del primero que la tenga
@@ -83,7 +86,6 @@ export default function QueDice({ c, yo, tj, setTj, perf, ir, alRef }) {
   const rangos = (liga.d.rangos || []).slice().sort((a, b) => (a.min || 0) - (b.min || 0));
   if (!f && !rangos.length) return null;
   const nom = f ? limpio(f.n) : '';
-  const max = tj === 't' ? 59 : tj === 'c' ? 100 : 0;
   const F = f ? filas(tj, c, f, perf) : [];
   const i = Math.min(ti, Math.max(0, F.length - 1));
   const x = F[i] ? F[i][6] : null;
@@ -101,6 +103,35 @@ export default function QueDice({ c, yo, tj, setTj, perf, ir, alRef }) {
   const cuenta = {};
   (liga.d.tabla || []).forEach((t) => { const r = rgDe(c, t); if (r) cuenta[r] = (cuenta[r] || 0) + 1; });
   const arriba = rangos.length ? rangos[rangos.length - 1] : null;
+  // lo de la derecha, de cualquiera de las tres: se dibujan las tres escondidas para saber cuál es la más alta
+  const detalle = (t, cual) => {
+    const tope = t === 't' ? 59 : t === 'c' ? 100 : 0;
+    return (
+      <>
+        <p>{(mio ? '' : 'El ejemplo es la de ' + nom + (t === 's' && f.sv ? ', en ' + siglaDe(f.sv) : '') + '. ') + P[t]}</p>
+        <ul>
+          {filas(t, c, f, perf).map((r, j) => (
+            <li key={r[1]}>
+              <button type="button" aria-pressed={j === cual} onClick={() => setTi(j)} onFocus={() => setTi(j)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setTi(j); }}>
+                <span className="kt1"><b className="gr">{r[0]}</b>{r[2] ? <small>{r[2]}</small> : null}</span>
+                <span className="kt2"><b>{r[1]}</b><small>{r[5]}</small></span>
+                <span className="kt3">
+                  {r[3] ? (
+                    <>
+                      <b>{'Pesa ' + r[3] + ' %'}</b>
+                      <span className="kbr" style={{ '--w': (r[3] / 36) * 100 + '%' }}><i style={{ '--w': (r[4] || 1) * 100 + '%' }} /></span>
+                      {tope && (t === 't' || r[2]) ? <small>{(mio ? 'Te' : 'Le') + ' da ' + Math.round((r[3] / 100) * tope * r[4]) + ' de ' + Math.round((r[3] / 100) * tope)}</small> : null}
+                    </>
+                  ) : <small>{r[7]}</small>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="ktn">{Z[t]}</p>
+      </>
+    );
+  };
   return (
     <section className="kqu" ref={alRef} style={{ '--k': TONO[tj][0], '--kt': TONO[tj][1] }}>
       <div className="an">
@@ -116,28 +147,9 @@ export default function QueDice({ c, yo, tj, setTj, perf, ir, alRef }) {
               {tiene(f) ? <Carta liga={liga} k={f.k} carta={CARTA[tj]} alt={'Tarjeta de ' + NOMBRE[tj] + ' de ' + nom} /> : <div className="kvc">{yo ? 'Todavía no tienes esta tarjeta' : 'Sin esta tarjeta'}</div>}
               {tiene(f) && x ? <i style={{ translate: x[0] + 'cqw ' + ((x[1] * ALTO[tj]) / 460).toFixed(2) + 'cqw', width: x[2] + '%', height: x[3] + '%' }} /> : null}
             </div>
-            <div className="ktd">
-              <p>{(mio ? '' : 'El ejemplo es la de ' + nom + (tj === 's' && f.sv ? ', en ' + siglaDe(f.sv) : '') + '. ') + P[tj]}</p>
-              <ul>
-                {F.map((r, j) => (
-                  <li key={r[1]}>
-                    <button type="button" aria-pressed={j === i} onClick={() => setTi(j)} onFocus={() => setTi(j)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setTi(j); }}>
-                      <span className="kt1"><b className="gr">{r[0]}</b>{r[2] ? <small>{r[2]}</small> : null}</span>
-                      <span className="kt2"><b>{r[1]}</b><small>{r[5]}</small></span>
-                      <span className="kt3">
-                        {r[3] ? (
-                          <>
-                            <b>{'Pesa ' + r[3] + ' %'}</b>
-                            <span className="kbr" style={{ '--w': (r[3] / 36) * 100 + '%' }}><i style={{ '--w': (r[4] || 1) * 100 + '%' }} /></span>
-                            {max && (tj === 't' || r[2]) ? <small>{(mio ? 'Te' : 'Le') + ' da ' + Math.round((r[3] / 100) * max * r[4]) + ' de ' + Math.round((r[3] / 100) * max)}</small> : null}
-                          </>
-                        ) : <small>{r[7]}</small>}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <p className="ktn">{Z[tj]}</p>
+            <div className="ktd" ref={caja}>
+              {detalle(tj, i)}
+              <div className="ktm" ref={oculta} aria-hidden="true" inert="">{Object.keys(NOMBRE).map((k) => <div className="ktd" key={k}>{detalle(k, 0)}</div>)}</div>
             </div>
           </div>
         ) : null}

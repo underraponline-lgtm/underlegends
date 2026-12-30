@@ -11,7 +11,7 @@
 #sfm .sf-c:not(.w) .nu-mas{border-color:#33333d}
 #sfm .nu-nada{padding:14px 0;line-height:1.4;font-weight:600}
 #sfm .nu-q{display:inline;padding:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--v);text-decoration-thickness:3px;text-underline-offset:4px;overflow-wrap:anywhere}
-#sfm .nu-q:hover{text-decoration-color:var(--m)}
+@media(hover:hover){#sfm .nu-q:hover{text-decoration-color:var(--m)}}
 #sfm .nu-n{line-height:1.7}
 #sfm .nu-n .nu-q{min-height:30px}
 #sfm .sf-fs+.sf-b,#sfm .sf-tw+.sf-b,#sfm .sf-br+.sf-b,#sfm .sf-qi+.sf-b{margin-top:12px}

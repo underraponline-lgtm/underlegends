@@ -11,6 +11,7 @@ import cssEnt from './perfiles_entidad.css?inline';
 import css from './comunidad.css?inline';
 import cssCrews from './crews.css?inline';
 import { Boton, Cara, Tarjeta, Vacio } from '../piezas.jsx';
+import { AltoFijo } from '../alto.jsx';
 import { limpio, num, quienMira } from '../../liga.js';
 import { ROL_NOMBRE, accionCrew, armarCrews, crewViva, errorCrew, linkCrew, pedirCrews, useCrews } from '../../crews.js';
 import { paraAbrir } from '../../crew_semana.jsx';
@@ -106,9 +107,8 @@ function Gente({ liga, x, T, mia, ir, alInvitar }) {
   const { va, msg, setMsg, hacer } = useHacer();
   const k = G.includes(sel) ? sel : (yo && G.find((o) => o !== yo)) || G[0];
   if (!k) return null;
-  const f = liga.persona(k) || {}, s = pts[k] || 0, nom = liga.nombreDe(k);
-  const mio = (mia && mia.semana) || {}, emp = (mio.emp || []).includes(k), ya = mio.resp || '';
-  const ult = f.ult && f.ult[0] ? 'Lo último: ' + (f.ult[1] ? f.ult[1] + ', ' : '') + hace(f.ult[0], liga.ahora) + '.' : f.ev ? '' : 'Aún no tiene eventos esta temporada.';
+  const f = liga.persona(k) || {};
+  const mio = (mia && mia.semana) || {}, ya = mio.resp || '';
   const elegir = (o) => { setSel(o); setMsg(''); };
   const resto = () => {
     const l = lista.current;
@@ -118,6 +118,22 @@ function Gente({ liga, x, T, mia, ir, alInvitar }) {
     setFin(!f0);
   };
   const tieneCarta = (f.c || []).includes('temporada');
+  const s = pts[k] || 0, ult = f.ult && f.ult[0] ? 'Lo último: ' + (f.ult[1] ? f.ult[1] + ', ' : '') + hace(f.ult[0], liga.ahora) + '.' : f.ev ? '' : 'Aún no tiene eventos esta temporada.';
+  // lo que le puedes hacer a cada quien: tocar a otro no mueve la página, el cuadro guarda el alto del que más botones tiene
+  const botones = (o) => {
+    const s = pts[o] || 0, emp = (mio.emp || []).includes(o);
+    return (
+      <>
+        {yo && o !== yo ? (
+          <>
+            {s ? null : <Boton tono={emp ? 'v' : 'n'} disabled={emp} cargando={va === 'e' + o} onClick={() => hacer('e' + o, { accion: 'empujar', a: o }, '')}>{emp ? 'Le sonó la campana' : 'Darle un empujón'}</Boton>}
+            <Boton tono="n" chico className="k" aria-pressed={ya === o} disabled={!!ya} cargando={va === 'r' + o} onClick={() => hacer('r' + o, { accion: 'respeto', a: o }, '')}>{ya === o ? 'Tiene tu respeto' : 'Darle mi respeto'}</Boton>
+            <button type="button" className="lk" onClick={() => ir('r/' + encodeURIComponent(o))}>Ver su perfil</button>
+          </>
+        ) : <Boton tono="n" chico className="k" onClick={() => ir('r/' + encodeURIComponent(o))}>{yo ? 'Ver mi perfil' : 'Ver su perfil'}</Boton>}
+      </>
+    );
+  };
   return (
     <section className="cm-b" aria-labelledby="cmu2"><div className="an">
       <div className="cm-t"><h2 className="gr" id="cmu2">{G.length === 1 ? 'Por ahora, una persona' : 'Los ' + enLetras(G.length)}</h2>
@@ -132,18 +148,12 @@ function Gente({ liga, x, T, mia, ir, alInvitar }) {
         </div>
         <div className="de" aria-live="polite">
           <div className="ct">{tieneCarta ? <Tarjeta k={k} chica /> : <Cara className="cm-q" k={k} t={0} />}</div>
-          <div className="tx"><h3 className="gr">{nom}</h3>
+          <div className="tx"><h3 className="gr">{liga.nombreDe(k)}</h3>
             <p>{s ? 'Sumó ' + num(s) + ' puntos esta semana.' : 'Esta semana todavía no compitió.'} {ult}</p>
-            <div className="ac">
-              {yo && k !== yo ? (
-                <>
-                  {s ? null : <Boton tono={emp ? 'v' : 'n'} disabled={emp} cargando={va === 'e' + k} onClick={() => hacer('e' + k, { accion: 'empujar', a: k }, '')}>{emp ? 'Le sonó la campana' : 'Darle un empujón'}</Boton>}
-                  <Boton tono="n" chico className="k" aria-pressed={ya === k} disabled={!!ya} cargando={va === 'r' + k} onClick={() => hacer('r' + k, { accion: 'respeto', a: k }, '')}>{ya === k ? 'Tiene tu respeto' : 'Darle mi respeto'}</Boton>
-                  <button type="button" className="lk" onClick={() => ir('r/' + encodeURIComponent(k))}>Ver su perfil</button>
-                </>
-              ) : <Boton tono="n" chico className="k" onClick={() => ir('r/' + encodeURIComponent(k))}>{yo ? 'Ver mi perfil' : 'Ver su perfil'}</Boton>}
+            <AltoFijo justo className="ac" otras={G.map(botones)}>
+              {botones(k)}
               {msg ? <p className="cm-mu" role="status" style={{ minHeight: 0, margin: 0 }}>{msg}</p> : null}
-            </div></div>
+            </AltoFijo></div>
         </div>
       </div>
       {G.length > 6 ? <button type="button" className="lk cm-mg" onClick={resto}>{fin ? 'Volver al principio' : 'Ver el resto de la lista'}</button> : null}

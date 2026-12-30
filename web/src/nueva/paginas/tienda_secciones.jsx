@@ -158,9 +158,9 @@ function Gorra({ dc, corto }) {
 }
 const HS = { carta: ['Tu tarjeta', 'Mira mi tarjeta'], tema: ['Tu tema', 'Escucha mi tema'], rival: ['Busco rival', '¿Quién se anima?'] };
 /** «Sal en las historias»: tu círculo de primero en el Lobby de todos, 24 horas */
-export function SalHistorias({ T, dc, vhi }) {
+export function SalHistorias({ T, dc, vhi, ini }) {
   usarCss('n-hv', hv);
-  const { liga, movil } = T, E = useExtras(dc), [q, setQ] = useState('carta'), [seguro, setSeguro] = useState(false), [m, setM] = useState('');
+  const { liga, movil } = T, E = useExtras(dc), [q, setQ] = useState(ini ? 'tema' : 'carta'), [seguro, setSeguro] = useState(false), [m, setM] = useState('');
   const w = liga.d.r2 + '/web/', k = (dc && dc.clave) || '', yo = liga.yo || {}, n = limpio(yo.n || (dc && dc.n) || 'Tú'), carta = k && liga.cartaDe(k), f = E && E.saldo != null ? 4000 - E.saldo : null, enMeta = !!(T.mg && T.mg.k === 'h');
   if (movil && !vhi) return null;
   const otros = (liga.d.tabla || []).filter((x) => x.k !== k).slice(0, 2), svs = ['FRZ', 'DRA', 'SR'];
@@ -171,7 +171,7 @@ export function SalHistorias({ T, dc, vhi }) {
       <div className="hd"><ul className="hc" aria-hidden="true"><li className="hyo"><span><Cara k={k} n={n} t={64} /></span><b>{n}</b></li>
         {otros.map((x) => <li key={x.k}><span><Cara k={x.k} n={x.n} t={64} /></span><b>{limpio(x.n)}</b></li>)}<li><span><img src="/ul.png" alt="" /></span><b>La Liga</b></li>
         {svs.filter((s) => (liga.svs || {})[s]).map((s) => <li key={s}><span><img src={liga.logo(s)} alt="" /></span><b>{siglaDe(s)}</b></li>)}</ul>
-        <h2 className="gr" id="tdt0">Sal en las historias</h2><p>Un círculo con tu cara, de primero en el lobby de todos, durante 24 horas. Tú eliges qué muestra.</p>
+        <h2 className="gr" id="tdt0">Sal en las historias</h2><p>Un círculo con tu cara, de primero en el lobby de todos, durante 24 horas. {q === 'tema' ? 'Y tu tema sale en la ventana del inicio.' : 'Tú eliges qué muestra.'}</p>
         <div className="hq" role="group" aria-label="Qué muestra tu historia">{Object.keys(HS).map((x) => <button type="button" key={x} aria-pressed={x === q} onClick={() => { setQ(x); setSeguro(false); }}>{HS[x][0]}</button>)}</div>
         <div className="hp"><Mon liga={liga} n="4.000" />{!dc ? <Bt t="v" onClick={() => { if (W.urlLogin) location.href = W.urlLogin('t'); }}>Entra para salir</Bt> : E && E.historia ? <b className="hok">Ya estás en las historias</b>
           : f > 0 ? <Bt t="k2" hecho={enMeta} aria-pressed={enMeta} onClick={() => T.setMg(enMeta ? null : { k: 'h', n: 'Salir en las historias' })}>{enMeta ? 'Es tu meta' : 'Ponla de meta'}</Bt> : <Bt t={seguro ? 'v' : ''} onClick={sale} disabled={!E}>{seguro ? 'Sí, quiero salir' : 'Quiero salir'}</Bt>}

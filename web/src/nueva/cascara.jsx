@@ -17,6 +17,7 @@ import { DePrueba } from './probando.jsx';
 import { esQuieta } from './rutas.js';
 import { quiereCamino } from './una_dia.js';
 import { burbuja } from './ulaya_burbuja.js';
+import SesionCerrada from './sesion.jsx';
 import VentanaTemas, { BarraTema, PieTema, TuTema } from './temas_piezas.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -62,11 +63,8 @@ export const MENU = [
     ['Servidores', 'socios', 'Los lugares donde se rapea'],
     ['Tarjetas', 'tarjetas', 'La de cada rapero'],
     ['Salón de la fama', 'salon', 'Los que ya ganaron'],
-    ['Colabora', 'colabora', 'Hagamos algo juntos'],
-    ['Postulaciones', 'postula', 'Únete al equipo que hace los eventos'],
     ['Invita y gana', 'invitar', 'Trae gente y llévate premios'],
     ['Guía', 'guia', 'Cómo funciona todo'],
-    ['Changelog', 'cambios', 'Todo lo que cambió en la página'],
   ]],
   ['Tienda', 'tienda', [
     ['La Tienda', 'tienda', 'Ropa, marcos y fondos'],
@@ -76,6 +74,9 @@ export const MENU = [
     ['Inventario', 'inventario', 'Todo lo que ya es tuyo'],
   ]],
 ];
+// las que van en el pie y no en el menú (como en el dibujo): el buscador las encuentra igual
+const DEL_PIE = [['Colabora', 'colabora', 'Hagamos algo juntos'], ['Postulaciones', 'postula', 'Únete al equipo que hace los eventos'], ['Changelog', 'cambios', 'Todo lo que cambió en la página'], ['Soporte', 'soporte', 'Cuéntanos qué pasó']];
+const PARA_BUSCAR = MENU.concat(DEL_PIE.map(([t, r, d]) => [t, r, [[t, r, d]]]));
 /** El dibujo de cada menú: `fo`, una foto enmarcada. En Ranking y Comunidad es la tarjeta del primero y del segundo de verdad */
 function DibujoMenu({ liga, t }) {
   const r2 = liga.d && liga.d.r2 ? liga.d.r2 + '/web/' : '', L = (liga.d && liga.d.tabla) || [];
@@ -113,6 +114,8 @@ function rutaDeAviso(u) {
 }
 
 // ── la cabecera ──
+// en estas la maqueta deja sólo el nombre, sin «Rap en español» debajo
+const SIN_LEMA = ['', 'videos', 'ranking', 'cuenta', 'ajustes'];
 function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ulaya }) {
   const [mega, setMega] = useState(-1);
   const caja = useRef(null);
@@ -138,17 +141,18 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
         <Volver />
         <a className="ma" href="#/" aria-label="Under Legends, al Lobby">
           <img src="/ul-blanco.png" alt="" width="57" height="46" />
-          <span className="ma-n">Under Legends{ruta.pagina ? <b>Rap en español</b> : null}</span>
+          <span className="ma-n">Under Legends{SIN_LEMA.includes(ruta.pagina) ? null : <b>Rap en español</b>}</span>
           <b className="mam" aria-hidden="true">Under<br />Legends</b>
         </a>
         <nav aria-label="Páginas" id="nav" {...barra.nav}>
           {/* con el mouse, el menú ya se abrió al pasar por encima: tocar la palabra lleva a su página. Con el dedo o el teclado, lo abre */}
           {MENU.map(([t, r, sub], i) => (sub
             ? <button key={t} type="button" data-m={i} aria-expanded={mega === i} aria-current={marcada === t ? 'page' : undefined} onClick={(e) => { if (e.detail && e.nativeEvent.pointerType === 'mouse') va(r); else setMega(mega === i ? -1 : i); }}>{t}{t === 'Eventos' && enVivo ? <i className="vvo" title="Hay algo en vivo" /> : null}</button>
-            : <button key={t} type="button" data-p={t} aria-current={marcada === t ? 'page' : undefined} onClick={() => va(r)}>{t}</button>))}
+            : <button key={t} type="button" data-p={t} aria-current={marcada === t ? 'page' : undefined} onClick={() => va(r)}>{t === 'Lobby' && !dc ? 'Inicio' : t}</button>))}
           <i className="cbl" aria-hidden="true" />
         </nav>
-        <button type="button" className="nvprb" aria-haspopup="dialog" onClick={() => { barra.quieto(); setMega(-1); onAbrir('pre'); }}>{insignia ? <img src={insignia} alt="" /> : null}<span>{yaPremium && !ruta.pagina ? 'Eres Premium' : 'Premium'}</span></button>
+        {/* sin cuenta no sale Premium arriba (así está en el dibujo): lo primero es entrar */}
+        {!dc ? null : <button type="button" className="nvprb" aria-haspopup="dialog" onClick={() => { barra.quieto(); setMega(-1); onAbrir('pre'); }}>{insignia ? <img src={insignia} alt="" /> : null}<span>{yaPremium && !ruta.pagina ? 'Eres Premium' : 'Premium'}</span></button>}
         <button type="button" className="men" aria-expanded={menuAbierto} onClick={onMenu}>{menuAbierto ? 'Cerrar' : 'Menú'}</button>
         {ulaya}
         <button type="button" className="ico" aria-label="Buscar" onClick={() => onAbrir('bus')}><Lupa /></button>
@@ -157,9 +161,11 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
             <Campana />{nuevas ? <b>{nuevas > 9 ? '9+' : nuevas}</b> : null}
           </button>
         ) : null}
-        <button type="button" className="yo" aria-label={dc ? 'Tu cuenta' : 'Entrar'} onClick={() => onAbrir('yo')}>
-          {dc && dc.clave ? <Cara k={dc.clave} n={dc.n} t={42} lazy={false} /> : <img src="/ul.png" alt="" className="nv-yo-ul" />}
-        </button>
+        {dc ? (
+          <button type="button" className="yo" aria-label="Tu cuenta" onClick={() => onAbrir('yo')}>
+            {dc.clave ? <Cara k={dc.clave} n={dc.n} t={42} lazy={false} /> : <img src="/ul.png" alt="" className="nv-yo-ul" />}
+          </button>
+        ) : <button type="button" className="yo ulen" aria-current={ruta.pagina === 'verificar' ? 'page' : undefined} onClick={() => va('verificar')}>Entrar</button>}
       </div>
       {G && G[2] ? (
         <div className="meg" id="meg" {...barra.menu}><div className="mg"><DibujoMenu key={G[0]} liga={liga} t={G[0]} /><ul>
@@ -179,7 +185,12 @@ function MenuEntero({ abierto, ir, onCerrar, onPremium, conUlaya }) {
     if (!abierto) return undefined;
     const tecla = (e) => { if (e.key === 'Escape') onCerrar(); };
     W.addEventListener('keydown', tecla);
-    return () => W.removeEventListener('keydown', tecla);
+    // lo de atrás ni se mueve ni recibe el teclado (la barra de abajo sí funciona: es otra manera de salir)
+    const raiz = document.documentElement, h = document.getElementById('inicio-nuevo'), R = h && h.shadowRoot;
+    const atras = R ? [...R.querySelectorAll('#nv-pagina,footer')] : [], ov = raiz.style.overflow;
+    atras.forEach((x) => { x.inert = true; });
+    raiz.style.overflow = 'hidden';
+    return () => { W.removeEventListener('keydown', tecla); atras.forEach((x) => { x.inert = false; }); raiz.style.overflow = ov; };
   }, [abierto, onCerrar]);
   if (!abierto) return null;
   const va = (r) => { onCerrar(); ir(r); };
@@ -278,17 +289,21 @@ const Avisos = lazy(() => import('./avisos_hoja.jsx'));
 // ── el pie ──
 // el orden de la maqueta
 const ORDEN_REDES = ['instagram', 'tiktok', 'youtube', 'facebook', 'threads', 'x', 'twitch', 'kick'];
-function Pie({ liga, ir, onRedes }) {
+// ⚠️ el ancho y el aire de abajo son los de la maqueta, página por página: 1280 en estas, 1360 en las demás; y donde flota la
+// radio, el pie deja lugar debajo para que no le tape el último renglón
+const PIE_ANGOSTO = ['', 'cambios', 'dashboard', 'mods', 'guia', 'plazas', 'pro', 'postula', 'postulaciones'];
+function Pie({ liga, ir, onRedes, ruta, quieta }) {
   const redes = ((liga.d && liga.d.redes) || []).filter((r) => r && RED_SVG[r[0]] && /^https:\/\//.test(String(r[1] || '')))
     .slice().sort((a, b) => ORDEN_REDES.indexOf(a[0]) - ORDEN_REDES.indexOf(b[0]));
   const fase = (liga.d && liga.d.fase) || null;
   let temporada = '';
   if (fase && fase.termina && !liga.pre) {
     const t = liga.fechaLarga(/^\d{4}-\d\d-\d\d$/.test(fase.termina) ? fase.termina + 'T17:00:00Z' : fase.termina);
-    if (t) temporada = 'Temporada ' + liga.temp.replace(/^T/, '') + ', termina ' + (t === 'hoy' || t === 'ayer' ? t : 'el ' + t);
+    // el pie dice «el 3 de enero», sin el día de la semana (así lo escribe la maqueta)
+    if (t) temporada = 'Temporada ' + liga.temp.replace(/^T/, '') + ', termina ' + (t === 'hoy' || t === 'ayer' ? t : 'el ' + t.replace(/^(lunes|martes|miércoles|jueves|viernes|sábado|domingo),? /, ''));
   }
   return (
-    <footer><PieTema liga={liga} /><div className="an">
+    <footer className={(ruta.pagina === 'entrada' ? 'pie-en' : PIE_ANGOSTO.includes(ruta.pagina) ? 'pie-an' : '') + (quieta ? '' : ' pie-fl')}><PieTema liga={liga} /><div className="an">
       {redes.length ? (
         <nav className="red" aria-label="Nuestras redes">
           {redes.map(([r, u]) => (
@@ -386,6 +401,8 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
   useEffect(() => { const f = () => abrir('pre'); W.addEventListener('lg:premium', f); return () => W.removeEventListener('lg:premium', f); }, [abrir]);
   // al cambiar de página, nada queda abierto encima
   const donde = ruta.pagina + '/' + ruta.partes.join('/');
+  // iPhone sólo enseña `:active` (el botón que se apaga al tocarlo) si alguien escucha los toques
+  useEffect(() => { const f = () => {}; document.addEventListener('touchstart', f, { passive: true }); return () => document.removeEventListener('touchstart', f); }, []);
   useEffect(() => { setHoja(''); setMenu(false); }, [donde]);
   // el fondo de la ventana de quien eres: el muro pintado, si está publicado
   const muro = escena(liga, 'muro');
@@ -396,7 +413,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       {sola ? null : <Cabecera liga={liga} ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} abajo={!seria} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
       <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} onPremium={() => abrir('pre')} conUlaya={!U.oculta} />
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
-      <Pie liga={liga} ir={ir} onRedes={hayRedes ? () => abrir('red') : null} />
+      <Pie liga={liga} ir={ir} ruta={ruta} quieta={seria} onRedes={hayRedes ? () => abrir('red') : null} />
       {sola ? null : <Abajo liga={liga} ruta={ruta} ir={ir} dc={dc} menu={MENU} onYo={() => abrir('yo')} />}
       {U.abierta ? <div className="nv-hoy"><Suspense fallback={null}><PanelUlaya pide={U.pide} liga={liga} pagina={ruta.pagina} burbuja={burbuja([ruta.pagina].concat(ruta.partes), !!(dc && dc.id))} estilo={U.lugar()} oculta={U.oculta} onOcultar={U.esconder} onCerrar={U.cerrar} /></Suspense></div> : null}
       {dc && dc.clave && !seria ? <Suspense fallback={null}><Flotantes liga={liga} dc={dc} ir={ir} ruta={ruta} conUlaya={!U.oculta} onRedes={hayRedes ? () => abrir('red') : null} /></Suspense> : null}
@@ -406,9 +423,10 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       <Hoja abierta={hoja === 'yo'} alCerrar={cerrar} etiqueta="Tu cuenta" lado="der" fondo={muro && !dc ? muro : 'negro'}>{hoja === 'yo' ? <Yo liga={liga} dc={dc} ir={ir} cerrar={cerrar} /> : null}</Hoja>
       <VentanaPremium liga={liga} dc={dc} ir={ir} abierta={hoja === 'pre'} alCerrar={cerrar} />
       <RedesPremio abierta={hoja === 'red'} alCerrar={cerrar} ir={ir} />
+      {sola ? null : <SesionCerrada dc={dc} B={B} entrar={() => { if (W.urlLogin) location.href = W.urlLogin('s'); }} />}
       <VentanaNivel dc={dc} />
       <VentanaTemas liga={liga} dc={dc} ir={ir} />
-      <Hoja abierta={hoja === 'bus'} alCerrar={cerrar} etiqueta="Buscar" lado="arr">{hoja === 'bus' ? <Suspense fallback={null}><Buscar liga={liga} ir={ir} cerrar={cerrar} menu={MENU} /></Suspense> : null}</Hoja>
+      <Hoja abierta={hoja === 'bus'} alCerrar={cerrar} etiqueta="Buscar" lado="arr">{hoja === 'bus' ? <Suspense fallback={null}><Buscar liga={liga} ir={ir} cerrar={cerrar} menu={PARA_BUSCAR} /></Suspense> : null}</Hoja>
     </>
   );
 }

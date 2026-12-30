@@ -192,7 +192,9 @@ export function Busca({ liga, ir }) {
   const enc = liga.d.enc || [];
   const e1 = enc.find((e) => /^mw:/.test(e.id || '') || e.tipo === 'elegido'), e2 = enc.find((e) => e.tipo === 'x2');
   // el del medio es el primero de la lista; los tres, los que se están votando
-  const op = ((e1 && e1.op) || []).map((o) => (typeof o === 'string' ? o : (o && (o.n || o.k)) || '')).filter(Boolean), con = op.filter((n) => liga.avNombre && liga.avNombre(n)), g3 = (con.length > 2 ? con : op).slice(0, 3), s3 = ((e2 && e2.op) || []).filter((x) => liga.svs[x]).sort((a, b) => ((liga.svs[b] || {}).pts || 0) - ((liga.svs[a] || {}).pts || 0)).slice(0, 3);
+  const op = ((e1 && e1.op) || []).map((o) => (typeof o === 'string' ? o : (o && (o.n || o.k)) || '')).filter(Boolean), con = op.filter((n) => liga.avNombre && liga.avNombre(n)), // 🕳️ entre una votación y la otra no hay opciones: sin esto el texto se aplastaba en la columna del dibujo
+    g3 = (op.length ? (con.length > 2 ? con : op) : B.slice(2).map((b) => b.n).filter((n) => liga.avNombre && liga.avNombre(n))).slice(0, 3),
+    s3 = ((e2 && e2.op) || Object.keys(liga.svs)).filter((x) => liga.svs[x] && liga.logo(x)).sort((a, b) => ((liga.svs[b] || {}).pts || 0) - ((liga.svs[a] || {}).pts || 0)).slice(0, 3);
   const dib = [null,
     g3.length ? <div className="gu-mv v3">{[g3[1], g3[0], g3[2]].filter(Boolean).map((n) => <Cara key={n} n={n} t={0} />)}<b className="gr">{(e1 && e1.min) || 3} votos</b></div> : null,
     s3.length ? <div className="gu-mv v3 lg">{[s3[1], s3[0], s3[2]].filter(Boolean).map((x) => <img key={x} src={liga.logo(x)} alt="" loading="lazy" />)}<b className="gr">×2</b></div> : null,

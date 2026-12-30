@@ -3,6 +3,7 @@
 // (`flo`) y la radio (`radio.jsx`). Se baja aparte (lo pide `cascara.jsx`): arrastra el escenario de los Drops.
 // ⚠️ Cada círculo sale sólo si hay con qué: un Drop sin abrir, una encuesta sin votar, un sorteo abierto, una plaza cerca.
 // La ruleta del día (`ruleta.jsx`, 28/12/2026) sale a quien no está en un camino. La oferta suelta de la maqueta no existe.
+import { bajarPlazas } from './plazas_datos.js';
 import { Libre, useVotos } from './votacion.jsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../css.js';
@@ -41,7 +42,7 @@ function usePlaza(liga, fuera) {
   useEffect(() => {
     if (!gps || fuera) return undefined;
     let vivo = true;
-    const t = setTimeout(() => fetch('/api/plazas', { credentials: 'same-origin', headers: { accept: 'application/json' } }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (vivo && j) setD(j); }).catch(() => {}), 3000);
+    const t = setTimeout(() => bajarPlazas().then((j) => { if (vivo && j) setD(j); }), 3000);
     return () => { vivo = false; clearTimeout(t); };
   }, [gps, fuera]);
   return useMemo(() => {
@@ -223,7 +224,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   const abajoIzq = ra && ra.izq ? ra.y + ra.h + 24 : 106;
   return (
     <div className={'nv-fl' + (lobby ? ' f-lob' : conUlaya ? ' f-ula' : '')} ref={raiz}>
-      {X.noradio ? null : <Radio liga={liga} ir={ir} lobby={lobby} conBarra={lobby} alMover={pasaRa} />}
+      {X.noradio ? null : <Radio liga={liga} ir={ir} conBarra={lobby} alMover={pasaRa} />}
       {der.length ? <aside className={'cir' + (!ce && !lobby ? ' fila' : '')} aria-label="Lo que tienes ahora">{der.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
       {izq.length ? <aside className="cir iz" aria-label="Lo que tienes ahora" style={{ bottom: abajoIzq }}>{izq.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
       <aside ref={flo} className={'flo' + (gr ? ' f-gr' : '')} aria-label="Tus premios y traer gente" onPointerEnter={entraR} onPointerLeave={saleR}>

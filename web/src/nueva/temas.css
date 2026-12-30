@@ -18,7 +18,7 @@
 .tm-c small.si{color:#d5d5d0}
 .tm-c[aria-pressed=true]{outline:4px solid #fff;outline-offset:-4px}
 .tm-el{justify-content:center;border:3px dashed #6a6a75;min-height:150px}
-.tm-c:hover b,.tm-a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+@media(hover:hover){.tm-c:hover b,.tm-a:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}}
 .tm-mu{position:relative;padding:0 22px 22px;background:linear-gradient(rgba(3,3,4,.12),rgba(3,3,4,.72)),var(--f) center/cover;color:#fff;margin:14px 0}
 .tm-ca{display:flex;align-items:center;gap:10px;margin:0 -22px 74px;padding:8px 14px;border-bottom:4px solid var(--m);background:linear-gradient(90deg,#030304 40%,rgba(3,3,4,.55)),var(--tx2) #030304;position:relative}
 .tm-ca>img{width:36px;height:36px;object-fit:contain}

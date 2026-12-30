@@ -185,6 +185,9 @@ export function Gira({ liga, M, ir, bajar, nw, setNw, seccion }) {
   const [cercaV, setCerca] = useState(false);
   const [lado, setLado] = useState('g');
   const gente = useGente(liga, M);
+  // la foto quieta de la parada: se ve de una, y el 3D aparece encima. Con el 3D puesto ya no se cambia (no se baja otra)
+  const ancha = !useAngosta(1000), quieta = useRef('');
+  if (estado3 === '') quieta.current = 'gira-' + Math.floor((nw - 1) / 10) + (ancha ? 'a' : 'c');
   const tuyos = Q.con && Q.nivT > 0;
   const suya = useMemo(() => elige(gente, Math.max(1, Q.nivT), tuyos), [gente, Q.nivT, tuyos]);
   const fe = Math.floor((nw - 1) / 10), g = PARADAS[fe];
@@ -263,6 +266,7 @@ export function Gira({ liga, M, ir, bajar, nw, setNw, seccion }) {
     <section className="ps-gi" id="psgi" ref={seccion} aria-labelledby="psg1" style={{ '--c': g.c, '--f': g.f }}>
       <div className={'m3' + (estado3 === 'ok' ? ' ok' : estado3 === 'sin' ? ' sin' : '') + (cercaV ? ' ce' : '')} id="m3" ref={caja} tabIndex={0} role="group" aria-label="La gira en 3D. Arrastra de lado o usa las flechas para recorrer los niveles, con el Cielo al final"
         onKeyDown={(e) => { if (estado3 !== 'sin') return; if (e.key === 'ArrowLeft') va(nw - 1); else if (e.key === 'ArrowRight') va(nw + 1); }}>
+        {estado3 === 'sin' ? null : <img className="m3-ps" src={img(liga, quieta.current)} alt="" />}
         <canvas aria-hidden="true" />
         <p className="m3-es" role="status">{estado3 === '' ? 'Montando la gira' : ''}</p>
         <div className="m3-iz"><h2 className="gr" id="psg1">La gira</h2><div>

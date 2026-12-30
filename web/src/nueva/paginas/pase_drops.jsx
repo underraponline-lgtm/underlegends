@@ -10,6 +10,8 @@ import { COFRES, abrirConEscenario, pedirDrops, useDrops } from '../../drops.jsx
 import { num } from '../../liga.js';
 import { pedirPase } from '../../pase.js';
 import { Boton } from '../piezas.jsx';
+import { AltoFijo } from '../alto.jsx';
+import VariosDrops, { DE_A } from './pase_drops_varios.jsx';
 import { W, img } from './pase_util.jsx';
 import { RAREZAS, entrar } from './tienda_util.jsx';
 
@@ -48,7 +50,7 @@ export function Drops({ liga, dc, M, ir, bajar }) {
   const [msg, setMsg] = useState('');
   const [ult, setUlt] = useState(null);
   const [cl, setCl] = useState('drop');
-  const [ra, setRa] = useState(0);
+  const [ra, setRa] = useState(1);
   const { P, miembro } = M;
   const con = !!dc && !!D;
   const cer = con ? (D.cerrados || []).filter((x) => x && !hechos.current.has(x.id)).map(queEs) : [];
@@ -66,6 +68,10 @@ export function Drops({ liga, dc, M, ir, bajar }) {
     if (!x.length) { setMsg('Lo ganaste compitiendo: se abre cuando verifiques tu cuenta. Queda guardado.'); return; }
     abre('uno', x, (id) => (W.conCuenta ? W.conCuenta('/api/avisos/drop-abrir', { id }) : Promise.resolve(null)).then((j) => { if (j && j.ok) { hechos.current.add(id); setUlt(j); } return j; }));
   };
+  // con más de diez, también de a diez. Los cofres no: traen drops adentro y se abren de a uno
+  const [lote, setLote] = useState(null);
+  const deUna = cer.filter((x) => x.tipo !== 'cofre' && !traba(x)), otros = lote ? deUna.filter((x) => !lote.includes(x)) : deUna;
+  const abrirDiez = () => { if (!va.current && deUna.length) { setMsg(''); setLote(otros.slice(0, DE_A)); } };
   const abrirHoy = () => {
     if (!dia || hoyYa) return;
     const o = (dia.star ? 'star:' : '') + 'pdia:' + dia.dia;
@@ -80,7 +86,9 @@ export function Drops({ liga, dc, M, ir, bajar }) {
     return Object.values(G).slice(0, 4).map(({ x, n }) => [x, n + ' × ' + llama(x)]);
   })();
   const pesos = { drop: con && D.rarezas ? D.rarezas.map((x) => x[1]) : BASE.drop, nido: con && D.rarezas_nido ? D.rarezas_nido.map((x) => x[1]) : BASE.nido };
-  const PR = cl === 'star' ? porc(pesos.drop, 2) : porc(pesos[cl]);
+  // qué trae cada uno: los otros dos van escondidos y sin dibujos, para guardar el alto del más largo
+  const DICE = { drop: 'El de todos los días. Puede traer cualquier cosa hasta el Legendario.', star: 'Nunca trae menos que un Épico.', nido: 'El 30 % de las veces se parte en dos, cuatro u ocho, todos iguales.' };
+  const tabla = (k, hueco) => { const PR = k === 'star' ? porc(pesos.drop, 2) : porc(pesos[k]); return RAREZAS.map((r, i) => <li key={r} className={PR[i] ? '' : 'no'} style={{ '--r': COL[i] }}><span>{hueco ? null : <Ve liga={liga} k={'r' + i} />}</span><b className="gr">{PR[i] ? String(PR[i]).replace('.', ',') + ' %' : 'No sale'}</b><h3>{r}</h3><p>Repetido: {mil(REP[i])} Puntos</p></li>); };
   const gar = (con && D.garantia) || 120, sin = (con && D.sin) || 0;
   const cf = (i) => { const q = con && (D.cofres || [])[i]; return { n: (q && q.n) || COFRES[i], p: (q && q.puntos) || [0, 1000, 2000, 5000, 10000][i] }; };
   const RAROS = [
@@ -102,12 +110,14 @@ export function Drops({ liga, dc, M, ir, bajar }) {
         <h1 className="gr" id="psd1">Drops</h1><p className="ps-dw">Huevos de dragón, gratis. Cada uno trae algo de la Tienda, y nunca se abre dos veces igual.</p>
         <div className="ps-dq"><div className="ps-dt">
           <p className="ps-dn">{!dc ? 'Hay uno nuevo cada día.' : !D ? 'Buscando los tuyos.' : c ? <><b className="gr">{c}</b> <span>{c === 1 ? 'te espera' : 'te esperan'} para abrir</span></> : ab.length ? 'Los abriste todos.' : 'Tu primero está a un paso.'}</p>
-          <div className="ps-ac">{!dc ? <Boton onClick={entrar}>Entrar y abrir uno</Boton> : c ? <Boton cargando={ocup === 'uno'} onClick={abrir}>{c === 1 ? 'Abrir mi drop' : 'Abrir mis ' + c}</Boton> : hoyYa ? <Boton tono="v" onClick={() => bajar('psdg')}>{pasos > 5 ? 'Ver cuándo hay más' : 'Ganar otro hoy'}</Boton> : null}
+          <div className="ps-ac">{!dc ? <Boton onClick={entrar}>Entrar y abrir uno</Boton> : c ? <Boton cargando={ocup === 'uno'} onClick={abrir}>{c === 1 ? 'Abrir mi drop' : c > DE_A ? 'Abrir uno' : 'Abrir mis ' + c}</Boton> : hoyYa ? <Boton tono="v" onClick={() => bajar('psdg')}>{pasos > 5 ? 'Ver cuándo hay más' : 'Ganar otro hoy'}</Boton> : null}
+            {deUna.length > DE_A ? <Boton tono="b" onClick={abrirDiez}>Abrir 10 de una</Boton> : null}
             {dc && !hoyYa ? deMi('v') : null}
             <p role="status">{msg ? <b>{msg}</b> : ult ? <><b>Te llevaste {ult.titulo ? 'el título «' + ult.titulo + '»' : ult.puntos ? mil(ult.puntos) + ' Puntos' : 'un premio'}.</b> {ult.titulo || !ult.puntos ? 'Ya está en tu Inventario.' : ''}</> : !dc ? 'Entrar es gratis.' : c ? 'El color del huevo dice qué tan raro es.' : dia && !hoyYa ? 'Entras y es tuyo. Mañana hay otro.' : 'Mañana hay otro del día.'}</p></div>
         </div>
         <div className={'ps-dv dn' + Math.max(1, Math.min(5, grupos.length))} aria-hidden="true">{grupos.length ? grupos.map(([x, t]) => <span key={x.id}><Ve liga={liga} k={dib(x)} /><b>{t}</b></span>) : <span className={con && ab.length ? 'va0' : ''}><Ve liga={liga} k="drop" /><b>&nbsp;</b></span>}</div></div>
       </div></section>
+      {lote ? <VariosDrops liga={liga} lote={lote} quedan={otros.length} hecho={(id, j) => { hechos.current.add(id); setUlt(j); }} mas={abrirDiez} alCerrar={() => { setLote(null); pedirDrops(); }} /> : null}
       <section className="ps-dg" id="psdg" aria-labelledby="psd2"><div className="an"><h2 className="gr" id="psd2">Cómo ganas uno hoy</h2><div className="ps-dx">
         <div className="ps-d1"><h3 className="gr">Uno por entrar</h3><p>Cada día que entras te llevas un Dragón Drop. Si abres los seis, el domingo sale un Star Dragon seguro.</p>
           <ol>{DS.map((d, i) => { const t = i === i0 ? hoyYa : !!(dia && dia.semana && dia.semana[i]); return <li key={i} className={(t ? 'si' : '') + (i === i0 ? ' hoy' : '') + (i0 >= 0 && i < i0 && !t ? ' no' : '')}><span><Ve liga={liga} k={i === 6 ? 'star' : 'drop'} /></span><b>{i === i0 ? 'Hoy' : d}</b></li>; })}</ol>{deMi('n')}</div>
@@ -115,9 +125,9 @@ export function Drops({ liga, dc, M, ir, bajar }) {
           <ol>{Object.keys(PASOS).map((k) => { const h = hechosDia.indexOf(k) >= 0; return <li key={k} className={h ? 'si' : ''}><b>{PASOS[k]}</b><span>{h ? <><i className="ps-ok" /><span className="ocu">Hecha</span></> : null}</span></li>; })}</ol>
           <div className="ps-dp"><span className="gr">{pasos} de 6</span><span className="ps-dc" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((n) => <i key={n} className={n <= pasos ? 'si' : ''}>{marcas.includes(n) ? <Ve liga={liga} k="drop" /> : null}</i>)}</span></div></div>
       </div></div></section>
-      <section className="ps-dr" aria-labelledby="psd3"><div className="an"><div className="ps-st"><h2 className="gr" id="psd3">Qué trae cada uno</h2><p>{{ drop: 'El de todos los días. Puede traer cualquier cosa hasta el Legendario.', star: 'Nunca trae menos que un Épico.', nido: 'El 30 % de las veces se parte en dos, cuatro u ocho, todos iguales.' }[cl]}</p></div>
+      <section className="ps-dr" aria-labelledby="psd3"><div className="an"><div className="ps-st"><h2 className="gr" id="psd3">Qué trae cada uno</h2><AltoFijo justo como="p" otras={CLASES.map(([k]) => DICE[k])}>{DICE[cl]}</AltoFijo></div>
         <div className="ps-cl gr ps-rt" role="group" aria-label="Qué drop mirar">{CLASES.map(([k, n]) => <button type="button" key={k} aria-pressed={cl === k} onClick={() => setCl(k)}>{n}</button>)}</div>
-        <ol className="ps-rz">{RAREZAS.map((r, i) => <li key={r} className={PR[i] ? '' : 'no'} style={{ '--r': COL[i] }}><span><Ve liga={liga} k={'r' + i} /></span><b className="gr">{PR[i] ? String(PR[i]).replace('.', ',') + ' %' : 'No sale'}</b><h3>{r}</h3><p>Repetido: {mil(REP[i])} Puntos</p></li>)}</ol>
+        <AltoFijo justo como="ol" className="ps-rz" otras={CLASES.map(([k]) => tabla(k, true))}>{tabla(cl)}</AltoFijo>
         <div className="ps-ga"><p><b>Como mucho en {gar} drops te sale el Legendario.</b> Si no te toca antes, el {gar} lo trae seguro.{con ? ' Llevas ' + sin + '.' : ''}</p><span className="ps-qb" aria-hidden="true"><i style={{ width: Math.min(100, (100 * sin) / gar) + '%' }} /></span><span className="gr">{sin} de {gar}</span></div>
       </div></section>
       <section className="ps-co" aria-labelledby="psd4"><div className="an"><div className="ps-st"><h2 className="gr" id="psd4">Los más raros</h2><p>No salen todos los días. Cada uno dice cómo se consigue.</p></div>

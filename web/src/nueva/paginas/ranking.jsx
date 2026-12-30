@@ -26,6 +26,8 @@ import { conCrewsVivas } from '../../crews.js';
 import { pedirLigas } from '../../ligas_datos.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
+import { useAltoDe } from '../alto.jsx';
+import { loDeLigas, tablasDeLigas } from './ranking_ligas.js';
 
 // 📈 semana a semana, de `/api/semanas` (`useSemanas()` de ranking.jsx): una vez por visita; lo que falla no se guarda
 let SEM = null, semPidiendo = null;
@@ -105,12 +107,12 @@ function useAngosto(q) {
 // el color de cada ranking: [fondo, letra]. Son los de la marca (variables de kit/base.css), no datos
 const TONO = { v: ['var(--v)', '#04110e'], m: ['var(--m)', '#fff'], a: ['var(--a)', '#111'], b: ['var(--b)', '#111'] };
 const CUATRO = ['tem', 'com', 'elo', 'glo'];
-const MAS = ['cre', 'pai', 'ser', 'due', 'pod', 'rac', 'act', 'lig', 'asc', 'caz'];   // `lig` no es un ranking: lleva a la página de Ligas
+const MAS = ['cre', 'pai', 'ser', 'due', 'pod', 'rac', 'act', 'lig', 'asc', 'caz'];
 // la dirección de cada uno es la de hoy (`#/ranking/<sub>`): son las que circulan
 const RUTA = { tem: 'temporada', com: 'competitivo', elo: 'divisiones', glo: 'global', cre: 'crews', pai: 'paises', ser: 'servidores',
-  due: 'duelos', pod: 'podios', rac: 'rachas', act: 'eventos', asc: 'ascensos', caz: 'mw' };
+  due: 'duelos', pod: 'podios', rac: 'rachas', act: 'eventos', lig: 'por-ligas', asc: 'ascensos', caz: 'mw' };
 const DE_RUTA = { temporada: 'tem', competitivo: 'com', divisiones: 'elo', elo: 'elo', global: 'glo', crews: 'cre', paises: 'pai',
-  servidores: 'ser', duelos: 'due', podios: 'pod', rachas: 'rac', eventos: 'act', actividad: 'act', ascensos: 'asc', mw: 'caz' };
+  servidores: 'ser', duelos: 'due', podios: 'pod', rachas: 'rac', eventos: 'act', actividad: 'act', 'por-ligas': 'lig', ascensos: 'asc', mw: 'caz' };
 
 // las personas de la tabla en el orden de este ranking, con su número (`p`): quien está fuera de concurso no lleva
 function gente(fs, cmp) {
@@ -214,7 +216,7 @@ const R = {
     v: (f) => num(f.elo), u: 'ELO', d: (f) => pl(f.bt, 'batalla'), m: (f) => pl(f.bt, 'batalla'),
     e: (L) => 'Subes si le ganas a alguien, y más si es mejor que tú. ' + L[0].nn + ' es el más alto.',
     h: (c) => ['Cada batalla uno contra uno te sube o te baja', 'Ganarle a alguien de más ELO vale más',
-      (c.liga.d.div.n || []).length ? 'Hay ' + pl(c.liga.d.div.n.length, 'división', 'divisiones') + ', de ' + c.liga.d.div.n[c.liga.d.div.n.length - 1] + ' a ' + c.liga.d.div.n[0] : ''].filter(Boolean),
+      (c.liga.d.div.n || []).length ? 'Hay ' + (['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'][c.liga.d.div.n.length] || c.liga.d.div.n.length) + (c.liga.d.div.n.length === 1 ? ' división' : ' divisiones') + ', de ' + c.liga.d.div.n[c.liga.d.div.n.length - 1] + ' a ' + c.liga.d.div.n[0] : ''].filter(Boolean),
     w: [['División', (f, c) => <span className="dv" style={{ '--r': (c.liga.d.div.c || [])[f.dv] }}>{(c.liga.d.div.n || [])[f.dv] || ''}</span>],
       ['Batallas', (f) => celda(num(f.bt))], ['Gana', (f) => celda(f.wr ? wrDe(f) + '%' : 'Sin dato')]],
     g: (a, b) => 'Te faltan ' + pl(Math.max(1, b.elo - a.elo + 1), 'punto') + ' de ELO',
@@ -230,7 +232,7 @@ const R = {
     }),
     v: (f) => (f.pg ? coma(f.pg) : '–'), u: 'Puntos', d: (f) => coma(f.pg) + ' puntos', m: (f) => ({ pro: 'Pro', plaza: 'Plazas' })[f.esc] || 'Liga',
     e: (L) => 'Los pros, las plazas y nosotros, en una sola tabla de ' + pl(L.length, 'rapero') + '.',
-    h: ['Cuentan tus mejores batallas', 'Una final internacional vale más que una de plaza, y una de plaza más que una nuestra', 'Tus mejores títulos suman aparte'],
+    h: ['Cuentan tus 10 mejores batallas', 'Una final de Red Bull o de FMS vale más que una de plaza, y una de plaza más que una nuestra', 'Tus 3 mejores títulos suman aparte'],
     w: [['Viene de', (f) => celda(({ pro: 'Los pros', plaza: 'Las plazas' })[f.esc] || 'La Liga')], ['Batallas', (f) => celda(num(f.nb), f.jb > 0 && f.nb < 3 ? 'Provisional' : null)],
       ['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'No está')]],
     g: (a, b) => 'Te faltan ' + coma(Math.max(0.1, b.pg - a.pg)) + ' puntos',
@@ -343,6 +345,26 @@ const R = {
     s2: () => ['Un evento con dos duelos ya suma tres', 'Las ligas de la semana también cuentan'],
     nu: () => ['1 evento', 'Con aparecer una vez ya estás'],
   },
+  lig: {
+    t: 'Ligas', c: 'a', q: '¿Quién manda en las ligas?', dentro: 1, no: 1, carta: 'temporada',
+    hay: (c) => !!(c.TL && c.TL.todas.length),
+    L: (c) => (!c.TL ? [] : c.e.lg ? c.TL.una(c.e.lg) : c.TL.todas).map((f) => Object.assign({}, f)),
+    v: (f) => num(f.lp != null ? f.lp : f.lw), u: (c) => (c.e.lg ? 'Puntos' : 'Ganadas'),
+    d: (f) => (f.lp != null ? pl(f.lp, 'punto') : f.lw + ' de ' + pl(f.lb, 'batalla')),
+    m: (f) => (f.lp != null ? 'Ganó ' + f.lw + ' de ' + f.lb : pl(f.lb, 'batalla') + ' en ' + pl(f.lq, 'liga')),
+    e: (L, c) => {
+      const x = c.e.lg ? c.TL.L(c.e.lg) : null;
+      return x ? pl(x.bat || 0, 'batalla') + '. ' + (c.TL.ops[2].includes(x) || !x.ult_t ? 'Ya terminó' : 'La última fue el ' + diaMes(x.ult_t)) + '.' : 'Batallas ganadas, sumando las ' + c.TL.Ls.length + ' ligas de la temporada.';
+    },
+    h: ['Cada liga tiene su propia tabla y sus puntos', 'Por eso en «Todas» sólo cuentan las batallas ganadas', 'Ganar directo da más que ganar en réplica'],
+    w: (c) => [['Batallas', (f) => celda(num(f.lb))], c.e.lg ? ['Ganó', (f) => celda(num(f.lw))] : ['En cuántas ligas', (f) => celda(num(f.lq))], ['Gana', (f) => celda((f.lb ? Math.round((100 * f.lw) / f.lb) : 0) + '%')]],
+    g: (a, b) => {
+      const una = b.lp != null, x = una ? b.lp - a.lp : b.lw - a.lw;
+      return x > 0 ? 'Te ' + (x === 1 ? 'falta ' : 'faltan ') + num(x) + (una ? (x === 1 ? ' punto' : ' puntos') : x === 1 ? ' batalla ganada' : ' batallas ganadas') : 'Van empatados';
+    },
+    s2: () => ['Anótate en la próxima fecha de tu liga', 'Ganar sin ir a réplica da más puntos'],
+    nu: () => ['1 batalla', 'Entras con tu primera batalla de liga'], ir: ['Ver las ligas', 'ligas'],
+  },
   asc: {
     t: 'Ascensos', c: 'm', q: '¿Quién está por subir?', dentro: 1, no: 1, l: 1, carta: 'temporada', carga: (c) => !c.ligas,
     hay: (c) => !!(c.liga.d.ligas && c.liga.d.ligas.asc && Object.keys(c.liga.d.ligas.asc).length),
@@ -352,7 +374,7 @@ const R = {
     }),
     v: (f) => num(f.pa), u: 'Puntos', d: (f) => num(f.pa) + ' puntos', m: (f) => (f.pos ? f.pos + '.º en la Temporada' : ''),
     e: (L, c) => (c.A && c.A.suben ? 'Los ' + c.A.suben + ' de arriba suben a la liga grande.' : 'Hoy esta tabla no lleva a ninguna liga.'),
-    h: (c) => ['Sólo suman los eventos de ' + siglaDe(c.e.asv), (c.A && c.A.of ? 'Es su tabla del ' + diaMes(c.A.of) : 'Es su tabla oficial') + ' más lo que vino después', 'Las reglas las pone cada servidor'],
+    h: (c) => ['Sólo suman los eventos de ' + ((c.liga.svs[c.e.asv] || {}).nombre || siglaDe(c.e.asv)), (c.A && c.A.of ? 'Es su tabla del ' + diaMes(c.A.of) : 'Es su tabla oficial') + ' más lo que vino después', 'Las reglas las pone cada servidor'],
     w: [['En la Liga', (f) => celda(f.pos ? f.pos + '.º' : 'No está')], ['Eventos', (f) => celda(f.ev ? num(f.ev) : 'Sin dato')], ['Rango', (f, c) => <Rango c={c} f={f} />]],
     corte: (c) => (c.A && c.A.suben ? [c.A.suben, 'Hasta aquí suben a ' + c.A.n, c.A.dest ? 'ligas/' + c.A.dest : '', 'los ' + c.A.suben + ' primeros', 'Hoy subirías', 'subir'] : null),
     g: (a, b) => 'Te faltan ' + num(Math.max(1, b.pa - a.pa)) + ' puntos',
@@ -414,6 +436,14 @@ function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
       <label className="kse ksc"><span className="ocu">Qué servidor</span>
         <select value={e.svr} onChange={(ev) => pon({ svr: ev.target.value })}>{listas.svs.map((s) => <option key={s} value={s}>En {(c.liga.svs[s] || {}).nombre || siglaDe(s)}</option>)}</select></label>
     );
+  } else if (rk === 'lig' && c.TL) {
+    k = (
+      <label className="kse ksc"><span className="ocu">Qué liga</span>
+        <select value={e.lg} onChange={(ev) => pon({ lg: ev.target.value })}>
+          <option value="">Todas las ligas</option>
+          {['En marcha', 'En pausa', 'Terminadas'].map((t, i) => (c.TL.ops[i].length ? <optgroup key={t} label={t}>{c.TL.ops[i].map((x) => <option key={x.id} value={x.id}>{limpio(x.n) + ' (' + siglaDe(x.sv) + ')'}</option>)}</optgroup> : null))}
+        </select></label>
+    );
   } else if (rk === 'asc' && listas.ascSvs.length) {
     const A = (c.liga.d.ligas && c.liga.d.ligas.asc) || {};
     const con = listas.ascSvs.filter((s) => (A[s] || [])[1]), sin = listas.ascSvs.filter((s) => !(A[s] || [])[1]);
@@ -435,30 +465,36 @@ function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
       <ul className={cuenta ? 've' : undefined}>{como.map((x) => <li key={x}>{x}</li>)}</ul>
       <div className="kpi">
         <button type="button" className="lk kcb" aria-expanded={cuenta} onClick={() => setCuenta(!cuenta)}>{cuenta ? 'Listo' : '¿Cómo se cuenta?'}</button>
-        {!g0 && SIGLA_CARTA[carta] ? <button type="button" className={'lk' + (carta === 'temporada' && k ? ' kq2' : '')} onClick={() => explica(LETRA_CARTA[carta])}>{'¿Qué es ' + SIGLA_CARTA[carta] + '?'}</button> : null}
+        {!g0 && rk !== 'glo' && SIGLA_CARTA[carta] ? <button type="button" className={'lk' + (carta === 'temporada' && k ? ' kq2' : '')} onClick={() => explica(LETRA_CARTA[carta])}>{'¿Qué es ' + SIGLA_CARTA[carta] + '?'}</button> : null}
       </div>
     </div>
   );
 }
 
 // 📏 EL ALTO DE ARRIBA SE MIDE CON EL RANKING MÁS LARGO (`mide()` del artifact): cambiar de uno a otro no mueve nada, y el podio
-// crece hasta ese alto. Todas las preguntas se dibujan escondidas en la misma casilla y su alto va a `--hp`
+// crece hasta ese alto. Todas las preguntas se dibujan escondidas en la misma casilla y su alto va a `--hp`; con «Tu puesto» se hace
+// lo mismo y va a `--he` (29/12/2026: al cambiar de ranking el cuadro crecía o se achicaba y movía lo de abajo)
 function Medida({ c, hay, listas, al }) {
   const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver !== 'function') return undefined;
-    const ro = new ResizeObserver(() => al(Math.ceil(el.getBoundingClientRect().height)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [al]);
+  useAltoDe(ref, al);
   const nada = () => {};
   const V = [];
-  CUATRO.concat(MAS).filter((id) => id !== 'pai' && id !== 'lig' && hay(id)).forEach((id) => V.push([id, id, c]));
+  CUATRO.concat(MAS).filter((id) => id !== 'pai' && hay(id)).forEach((id) => V.push([id, id, c]));
   if (hay('pai')) PCAT.filter(([id]) => hay(id)).forEach(([id]) => [0, 1].forEach((pm) => V.push(['pai' + id + pm, 'pai', Object.assign({}, c, { e: Object.assign({}, c.e, { pm, pcat: id }) })])));
   return (
     <div className="kmd" ref={ref} aria-hidden="true" inert="">
       {V.map(([key, id, cv]) => <Pregunta key={key} r={R[id]} rk={id} c={cv} cuenta={false} setCuenta={nada} pon={nada} listas={listas} explica={nada} />)}
+    </div>
+  );
+}
+
+function MedidaPelea({ c, hay, al, yoEn, ...x }) {
+  const ref = useRef(null);
+  useAltoDe(ref, al);
+  const ids = CUATRO.concat(MAS).filter((id) => hay(id) && (id !== 'glo' || c.G));
+  return (
+    <div className="kmd kmp" ref={ref} aria-hidden="true" inert="">
+      {ids.map((id) => [false, true].map((v) => <Pelea key={id + v} {...x} yoK={yoEn(de(R[id].g0, c))} c={c} r={R[id]} L={R[id].L(c)} como0={v} />))}
     </div>
   );
 }
@@ -498,10 +534,10 @@ function Podio({ r, c, L, ir }) {
 }
 
 // tu puesto: qué te falta y contra quién (`pelea()` del artifact). Sin sesión, te buscas por tu nombre
-function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila }) {
-  const [como, setComo] = useState(false);
+function Pelea({ r, c, L, yoK, mira, ponMira, miraEst, sesion, ir, irAMiFila, como0 = false }) {
+  const [como, setComo] = useState(como0);
   const [bus, setBus] = useState('');
-  useEffect(() => { setComo(false); }, [r, yoK]);
+  useEffect(() => { setComo(como0); }, [r, yoK]); // eslint-disable-line react-hooks/exhaustive-deps
   const g0 = de(r.g0, c);
   const R0 = reyes(L);
   const i = yoK ? R0.findIndex((x) => x.k === yoK) : -1;
@@ -609,6 +645,7 @@ function CaraACara({ r, rk, c, f, yoK, mira, fondos, ir, explica, compartir, dij
   if (g0) E = [[u, (x) => x.pts || 0, (v) => (Number.isInteger(v) ? num(v) : coma(v))], ['Raperos', (x) => x.np || 0, num]].concat(u === 'Puntos' ? [['Por rapero', (x) => (x.np ? Math.round((x.pts || 0) / x.np) : 0), num]] : []);
   else if (base === 'glo') E = [['Puntos', (x) => x.pg || 0, (v) => coma(v)], ['Batallas que cuentan', (x) => x.nb || 0, num]].concat(t ? [EJES[0], EJES[2], EJES[3]] : []);
   else if (t) E = EJES;
+  else if (rk === 'lig') E = [['Batallas', (x) => x.lb || 0, num], ['Ganadas', (x) => x.lw || 0, num]];
   else E = [[u, (x) => x.g || x.cz || x.elo || x.pa || 0, num]];
   const val = (g, x) => g(g0 || base === 'glo' ? x : Object.assign({}, liga.T[x.k] || {}, x), c);
   const pais = !g0 && f.cc ? nombrePais(f.cc) : '';
@@ -714,9 +751,10 @@ export default function Ranking({ liga, ruta, ir }) {
   }, [liga]);
   const ascSvs = useMemo(() => Object.keys((liga.d.ligas && liga.d.ligas.asc) || {}), [liga]);
   const paises = useMemo(() => Array.from(new Set((liga.d.tabla || []).map((f) => f.cc).filter(Boolean))).sort((a, b) => nombrePais(a).localeCompare(nombrePais(b), 'es')), [liga]);
-  const [e, setE] = useState(() => ({ pm: 0, pais: '', svr: '', asv: '', pcat: 'tem' }));
+  const [e, setE] = useState(() => ({ pm: 0, pais: '', svr: '', asv: '', lg: '', pcat: 'tem' }));
+  const TL = useMemo(() => tablasDeLigas(liga), [liga]);
   const est = {
-    pm: e.pm, pcat: e.pcat,
+    lg: TL.L(e.lg) ? e.lg : '', pm: e.pm, pcat: e.pcat,
     pais: e.pais || (yoF && yoF.cc) || paises[0] || '',
     svr: svs.includes(e.svr) ? e.svr : (yoF && svs.includes(yoF.sv) ? yoF.sv : svs[0] || ''),
     asv: ascSvs.includes(e.asv) ? e.asv : ascSvs[0] || '',
@@ -726,20 +764,22 @@ export default function Ranking({ liga, ruta, ir }) {
   const sem = useSemanas(true);
   const duelos = useDuelos(pedido === 'due', liga.d.sello);
   const [G, Gmal] = useGlobal(enGlo);
-  const ligas = useLigas(pedido === 'asc', liga.d.sello);
+  const ligas = useLigas(pedido === 'asc' || pedido === 'lig', liga.d.sello);
   const fondos = useFondos();
   const C = useCompetencias();
   const perf = usePerfiles();
   const angosto = useAngosto('(max-width: 900px)');
 
+  const lunLig = useMemo(() => (pedido === 'lig' && ligas ? loDeLigas(liga, TL, ligas.ligas || {}) : null), [liga, TL, ligas, pedido]);
+
   const c = useMemo(() => {
     const dest = ((liga.d.ligas && liga.d.ligas.asc && liga.d.ligas.asc[est.asv]) || [])[1];
     const A = !ligas ? null : dest ? ((ligas.ligas || {})[dest] || {}).asc || null : (ligas.ascsv || {})[est.asv] || null;
     const fase = liga.d.fase || null;
-    return { liga, sem, duelos: duelos || (liga.d.duelos || null), G, Gmal, ligas, A, e: est, pide: req(liga, 'competitivo') || 10,
+    return { liga, sem, duelos: duelos || (liga.d.duelos || null), G, Gmal, ligas, A, TL, lunLig, e: est, pide: req(liga, 'competitivo') || 10,
       fin: fase && fase.termina && !liga.pre ? diaMes(fase.termina) : '',
       tiers: (liga.d.crews_tiers && liga.d.crews_tiers.nombres) || [] };
-  }, [liga, sem, duelos, G, Gmal, ligas, est.pm, est.pcat, est.pais, est.svr, est.asv]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [liga, sem, duelos, G, Gmal, ligas, TL, lunLig, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const hay = (id) => !R[id].hay || R[id].hay(c);
   const rk = hay(pedido) ? pedido : 'tem';
@@ -747,7 +787,9 @@ export default function Ranking({ liga, ruta, ir }) {
   const L = useMemo(() => r.L(c), [r, c]);
   const tono = TONO[r.c];
   const g0 = de(r.g0, c);
-  const yoK = g0 === 'crew' ? ((liga.crewDe && yoF && liga.crewDe(yoF)) || {}).clave || '' : g0 === 'pais' ? (yoF && yoF.cc) || '' : (yoF && yoF.k) || '';
+  // quién eres en cada ranking: tú, tu crew o tu país
+  const yoEn = (g) => (g === 'crew' ? ((liga.crewDe && yoF && liga.crewDe(yoF)) || {}).clave || '' : g === 'pais' ? (yoF && yoF.cc) || '' : (yoF && yoF.k) || '');
+  const yoK = yoEn(g0);
 
   // los cuatro de arriba: quién va primero en cada uno (el Global llega un poco después)
   const primeros = useMemo(() => {
@@ -772,7 +814,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const grilla = useRef(null);
   const abajo = useRef(null);
   const mas = useRef(null);
-  useEffect(() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv]);
+  useEffect(() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg]);
   const suelta = !!(g0 || r.no);          // los que se dividen por dentro no llevan filtros
   const t = norm(bus.trim());
   const sigo = useMemo(() => new Set(liga.sigue || []), [liga]);
@@ -796,6 +838,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const kf = () => { const m = mas.current; if (m) setFlechas([m.scrollLeft >= 8, m.scrollLeft + m.clientWidth <= m.scrollWidth - 8]); };
   useEffect(() => { kf(); window.addEventListener('resize', kf); return () => window.removeEventListener('resize', kf); }, []);
   const alMedir = useMemo(() => (h) => { if (grilla.current) grilla.current.style.setProperty('--hp', h + 'px'); }, []);
+  const alMedirE = useMemo(() => (h) => { if (grilla.current) grilla.current.style.setProperty('--he', h + 'px'); }, []);
 
   const irAMiFila = () => {
     setBus(''); setFsv(''); setFcc(''); setFtq('');
@@ -855,7 +898,7 @@ export default function Ranking({ liga, ruta, ir }) {
   };
 
   return (
-    <div id="rk" className="rk-pag">
+    <main id="rk" className="rk-pag">
       <section className="kes" style={{ '--k': tono[0], '--kt': tono[1] }}>
         {escena(liga, 'escena') ? <img className="kfd" src={escena(liga, 'escena')} alt="" onError={(ev) => { ev.currentTarget.hidden = true; }} /> : null}
         <div className="an">
@@ -874,16 +917,15 @@ export default function Ranking({ liga, ruta, ir }) {
           <div className="kmw">
             <button type="button" className="kfa" aria-label="Rankings de antes" tabIndex={-1} hidden={!flechas[0]} onClick={() => mas.current && mas.current.scrollBy({ left: -mas.current.clientWidth * 0.7, behavior: 'smooth' })}><i /></button>
             <div className="kma" role="group" aria-label="Más rankings" ref={mas} onScroll={kf}>
-              {MAS.filter((id) => id === 'lig' || hay(id)).map((id) => (id === 'lig'
-                ? <button key={id} type="button" aria-pressed={false} onClick={() => ir('ligas')}>Ligas</button>
-                : <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)}>{R[id].t}</button>))}
+              {MAS.filter(hay).map((id) => <button key={id} type="button" aria-pressed={id === rk} onClick={() => elegir(id)}>{R[id].t}</button>)}
             </div>
             <button type="button" className="kfa si" aria-label="Más rankings" tabIndex={-1} hidden={!flechas[1]} onClick={() => mas.current && mas.current.scrollBy({ left: mas.current.clientWidth * 0.7, behavior: 'smooth' })}><i /></button>
           </div>
           <div className="kgr" ref={grilla}>
             <Medida c={c} hay={hay} listas={listas} al={alMedir} />
+            {!cargando && miraEst !== 'buscando' ? <MedidaPelea c={c} hay={hay} al={alMedirE} yoEn={yoEn} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
             <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} />
-            {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv} r={r} c={c} L={L} ir={ir} />
+            {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv + est.lg} r={r} c={c} L={L} ir={ir} />
               : <div className="kpo kpo0"><p>{cargando ? 'Cargando…' : (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.'}</p></div>}
             {!cargando ? <Pelea r={r} c={c} L={L} yoK={yoK} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : <div className="kpe" />}
           </div>
@@ -933,6 +975,6 @@ export default function Ranking({ liga, ruta, ir }) {
       </section>
 
       <QueDice c={c} yo={yoF && liga.T[yoF.k] ? liga.T[yoF.k] : null} tj={tj} setTj={setTj} perf={perf} ir={ir} alRef={abajo} />
-    </div>
+    </main>
   );
 }

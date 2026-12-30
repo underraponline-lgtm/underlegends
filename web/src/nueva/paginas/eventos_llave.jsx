@@ -17,9 +17,12 @@ import { Boton, Cara, Escudo, Foto, Tarjeta, Vacio } from '../piezas.jsx';
 import { VentanaReporte } from '../reportar.jsx';
 import { W, copiar, diaLargo, enlaceLlave, escena, formatoTxt, ju, ladoTxt, mmss, nombreLl, nombreSv, pl, pubsDe, quieto } from './eventos_util.jsx';
 import { BajarAudio, BarraSonando, FilaBatalla, alternar, enOrden, mover, quienId, saltar, tocar, useAvance, useSonando, vsTxt } from './eventos_grabaciones.jsx';
-import { llano, miniatura, useCatalogo } from './videos_datos.jsx';
+import { llano, miniatura, partir, useCatalogo } from './videos_datos.jsx';
+import { esDoble } from '../../arriba.jsx';
+import { useAltoDe } from '../alto.jsx';
 
 const Moderar = lazy(() => import('../moderar.jsx'));
+const Doble = lazy(() => import('./llave_doble.jsx').then((m) => ({ default: m.DobleEnVentana })));
 
 const ORD_P = ['En pie', 'Campeón', 'Subcampeón', 'Tercero', 'Tercer puesto', 'Cuarto', 'Semifinal', 'Cuartos', 'Octavos', 'Dieciseisavos', 'R32'];
 const CORTO = { Campeón: '1.º', Subcampeón: '2.º', Tercero: '3.º', 'Tercer puesto': '3.º', Cuarto: '4.º', Semifinal: 'Semi', Cuartos: 'Cua', Octavos: 'Oct' };
@@ -30,6 +33,20 @@ const texto = (z) => (typeof z === 'string' ? z : (z || []).join(', '));
 /** los integrantes de un lado: «A, B» o «A + B» es un equipo */
 const partes = (s) => String(s || '').split(/\s*[,+&]\s*/).map((x) => x.trim()).filter(Boolean);
 const idDe = (n) => norm(limpio(String(n || '').replace(BANDERAS, '')));
+/** 📋 El formato cuando el anuncio no lo dijo: lo que dice la forma de la llave (la misma regla que `formato_evento()` de bot/subir_web.py) */
+function formatoLl(ll) {
+  const inf = ll.info || {}, nom = String(ll.nombre || '').normalize('NFKC'), t = llano(nom).replace(/\s+/g, ''), rs = (ll.rondas || []).map((r) => String(r.r || '').toLowerCase());
+  if (ll.funa || t.includes('nave')) return 'Nave de funa';
+  if (rs.some((r) => r.includes('vidas')) || t.includes('5vidas')) return 'Cinco vidas';
+  if (rs.some((r) => /ganadores|perdedores/.test(r)) || t.includes('dobleeliminacion')) return 'Doble eliminación';
+  const dicho = formatoTxt(inf.mod);
+  if (dicho) return dicho;
+  const m = /\b([23])\s*(?:vs?|x)\s*\1\b/i.exec(nom);
+  if (m) return formatoTxt(m[0]);
+  const r0 = ((ll.rondas || [])[0] || {}).b || [];
+  if (!r0.length) return '';
+  return r0.some((b) => (b[0] || []).some((l) => partes(texto(l)).length > 1)) ? 'Por equipos' : 'Uno contra uno';
+}
 const nota1 = (v) => Number(v).toFixed(1).replace('.', ',');
 
 const UNA = {};
@@ -134,7 +151,7 @@ function Controles({ ll, titulo, xs, S }) {
 }
 
 /** «¿Qué te pareció?»: los comentarios de la publicación de este evento, aquí mismo */
-function Comentarios({ liga, it }) {
+export function Comentarios({ liga, it }) {
   useComentarios();
   const [tx, setTx] = useState('');
   const [msg, setMsg] = useState('');
@@ -164,18 +181,39 @@ function Comentarios({ liga, it }) {
   );
 }
 
-/** «Lo mejor, en corto»: los cortos cuyo título nombra este evento y en los que sale su gente */
-function Cortos({ liga, ll, titulo, gente, ir }) {
+/** «Puntos y notas» y «Cómo se revisó»: la caja mide lo de la más larga de las dos, hasta 440, y cambiar no mueve lo de abajo */
+function Detalle({ ver, como, puntos }) {
+  const ref = useRef(null);
+  const [h, setH] = useState(0);
+  useAltoDe(ref, setH, true);
+  return (
+    <div className="lv-tw">
+      <div className="lv-tb" id="lvtb" tabIndex={0} role="region" aria-label="Detalle" key={ver ? 'v' : 'p'} style={h ? { height: Math.min(440, h) + 'px' } : undefined}>{ver ? como : puntos}</div>
+      <span className="nv-alto" ref={ref} aria-hidden="true" inert=""><span className="lv-tb">{como}</span><span className="lv-tb">{puntos}</span></span>
+    </div>
+  );
+}
+
+/** «Lo mejor, en corto»: los de esta llave (el catálogo dice cuál) y los que nombran el evento en su título y sale su gente */
+function Cortos({ n, liga, ll, titulo, gente, ir }) {
   const C = useCatalogo(liga);
   const t = llano(titulo);
-  const xs = t.length < 6 || /sin (nombre|titulo)/.test(t) ? [] : (C.liga || []).filter((x) => x.co && (!x.sv || x.sv === ll.sv) && x.b.includes(t) && x.ks.some((k) => gente.has(k))).slice(0, 10);
+  const porNombre = t.length > 5 && !/sin (nombre|titulo)/.test(t);
+  const xs = (C.liga || []).filter((x) => x.co && (x.ll ? String(x.ll) === String(n) : porNombre && (!x.sv || x.sv === ll.sv) && x.b.includes(t) && x.ks.some((k) => gente.has(k)))).slice(0, 10);
   if (!xs.length) return null;
   return (
     <section className="lv-vi" aria-label="Lo mejor, en corto"><div className="ev-an"><h3 className="ev-tg">Lo mejor, en corto</h3>
       <div className="ev-vs">{xs.map((x) => (
-        <button type="button" key={x.i} onClick={() => ir('videos/' + x.i)}><img src={miniatura(x.i, 'alta')} alt="" loading="lazy" onError={(e) => { const z = e.currentTarget; const m = miniatura(x.i); if (z.src !== m) z.src = m; }} /><b>{x.t}</b></button>
+        <button type="button" key={x.i} onClick={() => ir('videos/' + x.i)}><img src={miniatura(x.i, 'alta')} alt="" loading="lazy" onError={(e) => { const z = e.currentTarget; const m = miniatura(x.i); if (z.src !== m) z.src = m; }} /><b>{partir(x.t).lados.join(' vs ') || x.t}</b></button>
       ))}</div></div></section>
   );
+}
+
+/** «Nadie la grabó», y si quien ganó tiene otra batalla en Videos, el enlace a la última */
+function Otra({ liga, k, ir }) {
+  const C = useCatalogo(liga);
+  const x = k ? (C.liga || []).filter((v) => !v.co && v.gente.length > 1 && v.ks.includes(k)).sort((a, b) => (a.f < b.f ? 1 : -1))[0] : null;
+  return <p className="lv-na">Nadie la grabó.{x ? <> <button type="button" className="ev-lk" onClick={() => ir('videos/' + x.i)}>Otra batalla de {liga.nombreDe(k, '')}</button></> : null}</p>;
 }
 
 /**
@@ -184,7 +222,7 @@ function Cortos({ liga, ll, titulo, gente, ir }) {
  */
 // ⭐ calificar el evento, de 1 a 5: sólo a quien compitió y durante 3 días. Quién puede y el Drop los decide el servidor
 // (`/api/avisos/calificar`); acá se pregunta y se muestra
-function Nota({ n, nombre, ir }) {
+export function Nota({ n, nombre, ir }) {
   const dc = quienMira().dc;
   const [d, setD] = useState(null);
   const [msg, setMsg] = useState('');
@@ -217,7 +255,7 @@ function Nota({ n, nombre, ir }) {
   );
 }
 
-export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
+export function VentanaLlave({ liga, n, alCerrar, abrir, ir, enPagina = false, aSuSitio }) {
   usarCss('n-eventos', css);
   const [rep, setRep] = useState(false);
   const ref = useRef(null);
@@ -269,6 +307,9 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
   }, [alCerrar]);
 
   const ll = L && L !== 'error' ? L : null;
+  // la doble eliminación sin grabación tiene su página (llave_doble.jsx): se cierra esta ventana y se va para allá
+  const aSuPagina = !enPagina && !!ll && G === null && esDoble(ll.rondas);
+  useEffect(() => { if (aSuPagina) (aSuSitio || ir)('llave/' + n); }, [aSuPagina]); // eslint-disable-line react-hooks/exhaustive-deps
   const D = useMemo(() => {
     if (!ll) return null;
     const rondas = (ll.rondas || []).filter((r) => (r.b || []).length).map((r) => ({
@@ -346,6 +387,9 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
     const gente = (xsN) => (Array.isArray(xsN) ? xsN : xsN ? [xsN] : []).map((x) => { const f = q(x); return { n: f ? limpio(f.n) : limpio(x), k: f ? f.k : '' }; }).filter((x) => x.n);
     // el equipo que guardó el servidor (`staff`) manda; si no vino, lo que dice la propia llave
     const del = (p) => (equipo || []).filter((x) => x && x.k && x.puesto === p).map((x) => ({ k: x.k, n: liga.nombreDe(x.k, '') })).filter((x) => x.n);
+    const organ = equipo && del('organizador').length ? del('organizador') : orgs;
+    // cuántos se anotaron: sólo si la lista vino y no son menos que los que compitieron
+    const anot = ((ll.gente || {}).ins || []).length;
     const papeles = (equipo ? [['Organizó', 'Organizaron', del('organizador')], ['Presentó', 'Presentaron', del('host')], ['Fue jurado', 'Fueron jurado', del('jurado')], ['Puso los beats', 'Pusieron los beats', del('dj')]]
       : [['Organizó', 'Organizaron', orgs], ['Presentó', 'Presentaron', gente(st.h)], ['Fue jurado', 'Fueron jurado', gente(st.j)], ['Puso los beats', 'Pusieron los beats', gente(st.d)]])
       .map((x) => [x[2].length > 1 ? x[1] : x[0], x[2]]).filter((x) => x[1].length);
@@ -371,8 +415,8 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
       }
       return <span className="lv-cc">{l.slice(0, 4).map((x, i) => <Cara key={i} k={(fs[i] || {}).k} n={x[0]} t={t || 92} className="ev-k" />)}</span>;
     };
-    const kk = <p className="kk"><Escudo sv={ll.sv} t={48} className="ev-log" /><span>{[nombreSv(liga, ll.sv), diaK ? diaLargo(diaK) : '', fecha && cal ? liga.dia(fecha).split(' · ').pop().replace(/^(hoy|mañana) /, '') : ''].filter(Boolean).join(', ')}</span></p>;
-    const su = <p className="lv-su">{[formatoTxt(inf.mod), D.tabla.length ? pl(D.tabla.length, 'rapero') : ''].filter(Boolean).join(', ')}{orgs.length ? ', organizó ' + ju(orgs.map((o) => o.n)) : ''}</p>;
+    const kk = <p className="kk"><Escudo sv={ll.sv} t={44} className="ev-log" /><span>{[nombreSv(liga, ll.sv), diaK ? diaLargo(diaK) : '', fecha && cal ? liga.dia(fecha).split(' · ').pop().replace(/^(hoy|mañana) /, '') : ''].filter(Boolean).join(', ')}</span></p>;
+    const su = <p className="lv-su">{[formatoLl(ll), D.tabla.length ? pl(D.tabla.length, 'rapero') : ''].filter(Boolean).join(', ')}{organ.length ? ', organizó ' + ju(organ.map((o) => o.n)) : ''}</p>;
     const cabeza = <div className="lv-t">{kk}<h2 className={'ev-tg' + (titulo.length > 22 ? ' lar' : '')}>{titulo}</h2>{su}</div>;
     const sgFila = sg ? D.tabla.find((x) => partes(x[0]).map(idDe).includes(sg)) : null;
     const sgBats = sg ? D.rondas.reduce((a, r) => a + r.b.filter((b) => b.lados.some((l) => l.ids.includes(sg))).length, 0) : 0;
@@ -380,16 +424,26 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
     const toca = (l) => { const i = l.ids.indexOf(sg); setSg(l.ids.length > 1 ? (l.ids[i + 1] || (i < 0 ? l.ids[0] : '')) : sg === l.ids[0] ? '' : l.ids[0]); };
     const lado = (l, j) => (
       <button type="button" key={j} className={(l.g ? 'g' : '') + (sg && l.ids.includes(sg) ? ' si' : '')} data-q={l.ids.join('|')} onClick={() => toca(l)}>
-        <span className="k2">{partes(l.s).slice(0, 3).map((s, i) => <Cara key={i} k={(q(s) || {}).k} n={s} t={40} className="ev-k" />)}</span>
+        <span className="k2">{partes(l.s).slice(0, 3).map((s, i) => <Cara key={i} k={(q(s) || {}).k} n={s} t={0} className="ev-k" />)}</span>
         <span>{ju(partes(l.s).map((s) => nom(s)))}</span>
         {notaDe(l.s) != null ? <i className={'lvn' + (N.mvp && partes(l.s).some((s) => String(s).replace(BANDERAS, '').trim().toLowerCase() === N.mvp) ? ' f' : '')} title="Su nota">{nota1(notaDe(l.s))}</i> : null}
       </button>
     );
-    const idsY = (z) => (z.nombres || []).reduce((o, s) => o.concat(partes(s).map(idDe)), []).sort().join('|');
-    const ganoDe = (y) => { const a = idsY(y); if (!a) return ''; const b = D.rondas.reduce((o, r) => o.concat(r.b), []).find((z) => a === z.lados.reduce((o, l) => o.concat(l.ids), []).sort().join('|')); return b ? ju(b.lados.filter((l) => l.g).reduce((o, l) => o.concat(partes(l.s).map((s) => nom(s))), [])) : ''; };
+    // 🎧 Qué batalla de la llave es cada grabada: los mismos nombres; y si a uno le corrigieron el nombre después de grabar
+    // («Force» en la grabación, «ForceGP» en la llave), la única de esa ronda donde está el otro
+    const idsY = (z) => (z.nombres || []).reduce((o, s) => o.concat(partes(s).map(idDe)), []);
+    const idsB = (z) => z.lados.reduce((o, l) => o.concat(l.ids), []);
+    const deY = new Map(), deB = new Map();
+    const une = (y, b) => { deY.set(y, b); if (!deB.has(b)) deB.set(b, y); };
+    (g || []).forEach((y) => { const a = idsY(y).sort().join('|'); const b = a && D.rondas.reduce((o, r) => o.concat(r.b), []).find((z) => a === idsB(z).sort().join('|')); if (b) une(y, b); });
+    (g || []).filter((y) => !deY.has(y) && y.ronda).forEach((y) => {
+      const a = idsY(y), c1 = D.rondas.filter((r) => norm(String(r.r || '')) === norm(String(y.ronda))).reduce((o, r) => o.concat(r.b), []).filter((z) => !deB.has(z) && idsB(z).some((i) => a.includes(i)));
+      if (c1.length === 1) une(y, c1[0]);
+    });
+    const ganoDe = (y) => { const b = deY.get(y); return b ? ju(b.lados.filter((l) => l.g).reduce((o, l) => o.concat(partes(l.s).map((s) => nom(s))), [])) : ''; };
     const batalla = (b, j, conPliegue) => {
       const gs = b.lados.filter((l) => l.g), ps = b.lados.filter((l) => !l.g);
-      const y = g ? g.find((z) => { const a = (z.nombres || []).reduce((o, s) => o.concat(partes(s).map(idDe)), []).sort().join('|'); return a && a === b.lados.reduce((o, l) => o.concat(l.ids), []).sort().join('|'); }) : null;
+      const y = deB.get(b) || null;
       const esta = y && String(S.ll) === String(n) && S.y && String(S.y.k) === String(y.k);
       return (
         <li className="ev-m" key={j}>
@@ -476,7 +530,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                 {D.rondas.length ? <button type="button" className="ev-lk" onClick={() => bajaA('evll')}>Ver la llave</button> : null}
                 {yoId ? <button type="button" className="ev-lk" onClick={() => { setSg(yoId); bajaA('evsg'); }}>Ver mi camino</button> : null}
               </div>
-              {G === null && lista ? <p className="lv-na">Nadie la grabó.</p> : null}
+              {G === null && lista ? <Otra liga={liga} k={c ? (q(D.camp[0][0], D.camp[0][1]) || {}).k : ''} ir={(r) => { cerrar(); ir(r); }} /> : null}
             </div>
             <div className="lv-ka">
                 <>
@@ -488,7 +542,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                   ))}</ul>
                 </>
               <dl className="lv-fn">
-                {[[D.enLlave.size || D.tabla.length, (D.enLlave.size || D.tabla.length) === 1 ? 'compitió' : 'compitieron'], D.bats ? [D.bats, D.bats === 1 ? 'batalla' : 'batallas'] : null,
+                {[anot >= (D.enLlave.size || D.tabla.length) ? [anot, anot === 1 ? 'anotado' : 'anotados'] : null, [D.enLlave.size || D.tabla.length, (D.enLlave.size || D.tabla.length) === 1 ? 'compitió' : 'compitieron'], D.bats ? [D.bats, D.bats === 1 ? 'batalla' : 'batallas'] : null,
                   g && g.length <= D.bats ? [g.length, g.length === 1 ? 'grabada' : 'grabadas'] : null].filter((x) => x && x[0]).map((x, i) => <div key={i}><dd className="ev-tg">{x[0]}</dd><dt>{x[1]}</dt></div>)}
               </dl>
               {mvp ? (
@@ -501,7 +555,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
           </div>
         </section>
 
-        <section className="lv-ll" aria-label="La llave">
+        {esDoble(ll.rondas) ? <Suspense fallback={null}><Doble liga={liga} ll={ll} /></Suspense> : <section className="lv-ll" aria-label="La llave">
           <div className="ev-an ev-ve">
             <div className="lv-tt"><h3 className="ev-tg">{v5 ? 'Todas las batallas' : 'La llave'}</h3>
               <div className="ev-sg" id="evsg" role="status">
@@ -525,7 +579,7 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
             </div>
             {D.fuera.length && D.rondas.length ? <p className="ev-tb2">{/nave/i.test(String(inf.mod || '') + titulo) ? 'Cayeron en la nave' : 'También estuvieron'}: {ju(D.fuera.slice(0, 24).map((x) => nom(x[0], x[3])))}{D.fuera.length > 24 ? ' y ' + (D.fuera.length - 24) + ' más' : ''}.</p> : null}
           </div>
-        </section>
+        </section>}
 
         {D.tabla.length ? (
           <section className="lv-tl" aria-label="Los detalles">
@@ -534,11 +588,10 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                 <button type="button" aria-pressed={!ver} onClick={() => setVer(false)}>Puntos y notas</button>
                 <button type="button" aria-pressed={ver} onClick={() => setVer(true)}>Cómo se revisó</button>
               </div>
-              <div className="lv-tb" id="lvtb" tabIndex={0} role="region" aria-label="Detalle">
-                {ver ? (
+              <Detalle ver={ver} como={(
                   <div className="lv-ve"><ul>{[cal && cal.link && !(ll.links || []).includes(cal.link) ? 'La anunciaron antes en el servidor' : '', orgs.length ? (orgs.some((o) => D.tabla.some((x) => partes(x[0]).map(idDe).includes(idDe(o.n)))) ? 'Quien la organizó también compitió' : 'Quien la organizó no compitió') : '', g ? 'Quedó' + (g.length === 1 ? ' grabada una batalla' : ' con ' + g.length + ' batallas grabadas') : '', 'No es copia de otra llave'].filter(Boolean).map((x) => <li key={x}>{x}</li>)}</ul><div><h3>¿Algo está mal?</h3><p>Dinos qué es y lo revisa una persona. Si tienes razón, se corrige y los puntos se calculan otra vez.</p>
                     <Boton tono="n" chico className="ev-bt" onClick={() => setRep(true)}>Avisar</Boton></div></div>
-                ) : (
+                )} puntos={(
                   <ol className="lv-pu">{D.tabla.map((t, i) => {
                     const f = q(t[0], t[3]);
                     const nt = notaDe(t[0]);
@@ -553,14 +606,13 @@ export function VentanaLlave({ liga, n, alCerrar, abrir, ir }) {
                       </li>
                     );
                   })}</ol>
-                )}
-              </div>
+                )} />
             </div>
           </section>
         ) : null}
 
         <VentanaReporte tipo="resultado" abierta={rep} alCerrar={() => setRep(false)} de={{ n, nombre: titulo, sub: nombreSv(liga, ll.sv), cara: <Escudo sv={ll.sv} t={64} />, nombres: [...new Set(D.tabla.reduce((o, x) => o.concat(partes(x[0])), []))].slice(0, 60) }} />
-        <Cortos liga={liga} ll={ll} titulo={titulo} gente={new Set(D.tabla.reduce((o, x) => o.concat(partes(x[0]).map((s) => (q(s) || {}).k)), []).filter(Boolean))} ir={(r) => { cerrar(); ir(r); }} />
+        <Cortos n={n} liga={liga} ll={ll} titulo={titulo} gente={new Set(D.tabla.reduce((o, x) => o.concat(partes(x[0]).map((s) => (q(s) || {}).k)), []).filter(Boolean))} ir={(r) => { cerrar(); ir(r); }} />
 
         <Nota n={n} nombre={titulo} ir={(r) => { cerrar(); ir(r); }} />
 

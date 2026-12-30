@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 import { limpio } from '../../liga.js';
 import { pedirPagina, pedirPanel, pedirRoles, puede } from '../../panelsocio.js';
 import { usarCss } from '../../css.js';
+import { Boton } from '../piezas.jsx';
+import { HUB, copiar } from './comunidad_util.jsx';
 import cssHoy from './servidores_hoy.css?inline';
 import Dueno from './duenos.jsx';
 import cssD from './duenos.css?inline';
@@ -49,21 +51,43 @@ function IdealPara({ sv }) {
   );
 }
 
-const PU = {
-  entrar: ['Entra a tu servidor', 'Con tu cuenta vemos de qué servidores eres dueño y te mostramos el panel.', 'Entrar'],
-  nada: ['No eres dueño de ninguno', 'Tu cuenta no está en el equipo de ningún servidor de la Liga. Si ayudas en uno, pídele al dueño que te sume desde Ajustes.', 'Sumar mi servidor'],
-  error: ['No cargó tu panel', 'Puede ser tu conexión o algo nuestro. No se perdió nada de lo que tenías.', 'Probar otra vez'],
-};
-const TRAE = [['Lo que hay que contestar', 'Quién ganó, quién es quién y si una llave está mal.'], ['Tus eventos', 'Los anuncias aquí y salen en toda la Liga.'],
-  ['Tu gente', 'Quién vuelve, quién se fue y a qué hora vienen.'], ['Tu página y ULAYA', 'Cómo se ven, y dónde escribe el bot.']];
-/** La puerta: quien no entró, quien no lleva ningún servidor, o no se pudo traer */
-function Puerta({ que, hace }) {
-  const p = PU[que];
+const PEDIDO = 'Hola, ¿me sumas al panel de tu servidor en Under Legends? Entras a ' + HUB + '/freestyle-rap/socio, abres «Tu bot» y en «Tu equipo» escribes mi nombre.';
+/** La puerta: quien no entró (`entrar`) o no lleva ningún servidor (`nada`). Calcada de la maqueta */
+function Puerta({ que, hace, liga, ir }) {
+  const [msg, setMsg] = useState('');
+  const r2 = liga.d.r2 ? liga.d.r2 + '/web/' : '';
+  const va = (r) => (e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); ir(r); };
+  const copia = () => copiar(PEDIDO).then((ok) => setMsg(ok ? 'Copiado' : 'No se pudo copiar'));
   return (
-    <div className="sv-pu"><div><h1 className="gr">{p[0]}</h1><p>{p[1]}</p><button type="button" className="bt" onClick={hace}>{p[2]}</button></div>
-      <ul>{TRAE.map((x) => <li key={x[0]}><b className="gr">{x[0]}</b>{x[1]}</li>)}</ul></div>
+    <section className="so-dr" aria-labelledby="sodr1"><div className="an">
+      <div className="so-dt">
+        <h2 className="gr" id="sodr1">Tu panel</h2>
+        <p>Desde aquí se anuncia un evento, se corrige una llave y se ve si la gente vuelve. Se abre con la cuenta de quien lleva el servidor.</p>
+        <div className="so-bb">{que === 'entrar' ? <Boton onClick={hace}>Entrar</Boton> : null}<button type="button" className="lk" onClick={() => ir('socios')}>Ver los servidores</button></div>
+        {que === 'entrar' ? null : (
+          <div className="so-t2" role="group" aria-label="Trae tu comunidad">
+            <h3 className="gr">Trae tu comunidad</h3>
+            <a href="#/colabora" onClick={va('colabora')} style={r2 ? { backgroundImage: "url('" + r2 + "co-com.webp')" } : undefined}><b className="gr">Agregar tu comunidad</b><span>Un grupo, una plaza, una crew o un canal</span></a>
+            <a href="#/socios/sumar" onClick={va('socios/sumar')} style={r2 ? { backgroundImage: "url('" + r2 + "co-eve.webp')" } : undefined}><b className="gr">Agregar tu servidor de Discord</b><span>El bot lee tus eventos y arma tu panel</span></a>
+          </div>
+        )}
+      </div>
+      <div className="so-d2">
+        {r2 ? <figure><img src={r2 + 'pan.webp'} width="1200" height="655" alt="El panel de Freestyle For All: la pregunta de quién ganó y su puntaje, 66 de 100" loading="lazy" /><figcaption>Así se ve el de Freestyle For All.</figcaption></figure> : null}
+        <div className="so-ds">
+          <h3 className="gr">¿Eres del staff y no te abre?</h3>
+          <p>El dueño te suma en un minuto:</p>
+          <ol><li>Abre su panel y entra a <b>Tu bot</b>.</li><li>En <b>Tu equipo</b> escribe tu nombre.</li><li>Toca <b>Sumar</b> y elige qué puedes hacer.</li></ol>
+          <button type="button" className="so-b v" onClick={copia} aria-live="polite">{msg || 'Copiar el pedido para el dueño'}</button>
+        </div>
+      </div>
+    </div></section>
   );
 }
+/** No se pudo traer el panel: con su botón de probar otra vez */
+const NoCargo = ({ hace }) => (
+  <div className="sv-pu"><div><h1 className="gr">No cargó tu panel</h1><p>Puede ser tu conexión o algo nuestro. No se perdió nada de lo que tenías.</p><button type="button" className="bt" onClick={hace}>Probar otra vez</button></div></div>
+);
 
 export default function Panel({ liga, ruta, ir, alContar }) {
   usarCss('n-servidores-hoy', cssHoy);
@@ -86,9 +110,9 @@ export default function Panel({ liga, ruta, ir, alContar }) {
   const x = svs.find((s) => s.sv === sel) || svs[0];
   let c;
   if (!j) c = <p role="status">Buscando tu servidor</p>;
-  else if (j.status === 401) c = <Puerta que="entrar" hace={() => pedirPanel(true).then((r) => { if (r) setJ(r); })} />;
-  else if (!j.ok) c = <Puerta que="error" hace={() => setOtra((n) => n + 1)} />;
-  else if (!x) c = <Puerta que="nada" hace={() => ir('socios/sumar')} />;
+  else if (j.status === 401) return <Puerta que="entrar" liga={liga} ir={ir} hace={() => pedirPanel(true).then((r) => { if (r) setJ(r); })} />;
+  else if (!j.ok) c = <NoCargo hace={() => setOtra((n) => n + 1)} />;
+  else if (!x) return <Puerta que="nada" liga={liga} ir={ir} />;
   // la `key`: cada servidor arranca de cero (sin ella, la respuesta tardía de uno pisaba al otro)
   else c = <Dueno key={x.sv} liga={liga} x={x} svs={svs} alElegir={(s) => { setSel(s); W.scrollTo(0, 0); }} permisos={perm} ir={ir} alContar={alContar} ideal={puede(x.rol, 'pagina', perm) ? <IdealPara sv={x.sv} /> : null} />;
   if (x && j && j.ok) return c;

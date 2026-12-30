@@ -252,6 +252,13 @@ export default function Plazas({ liga, ruta, ir }) {
   const proponer = (o) => setPre((x) => ({ n: x.n + 1, modo: 'plaza', ciudad: o.ciudad || (c ? c.ci : ''), cc: o.cc || (c ? c.cc : '') }));
   const mandarFecha = (pl) => setPre((x) => ({ n: x.n + 1, modo: 'fecha', plaza: pl.ig }));
 
+  // `plazas/<cuenta>`: abre esa plaza (viene del buscador o de «Rapea en la calle»)
+  const pedida = ruta.pagina === 'plazas' ? decodeURIComponent(ruta.partes[0] || '') : '';
+  useEffect(() => {
+    const pl = M && pedida && M.PL.find((x) => x.ig === pedida);
+    if (pl) elige(M.CI[pl.cc + '|' + pl.ci], pl, 'ciu', true);
+  }, [!!M, pedida]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // tu ubicación
   const ponGps = (g) => { guardarGps(g); setGpsE(''); setSelK(undefined); setSelIg(''); setPais(undefined); setGps(g); ve('yo'); };
   const pedirGps = () => {

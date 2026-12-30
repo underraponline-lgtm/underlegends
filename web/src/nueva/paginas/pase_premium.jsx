@@ -100,22 +100,24 @@ function DeLiga({ dc, ir }) {
   );
 }
 
-/** Si ya tienes Premium: hasta cuándo, y el color de tu nombre */
+/** Hasta cuándo es tuyo el Premium, si tiene fecha */
 function Tuyo({ liga, M }) {
-  const { P, prem, nivel } = M;
+  const pr = M.P.premium || {};
+  return pr.hasta ? <div className="pz-ty"><p>{pr.prueba ? 'Es tu prueba: dura' : 'Lo tienes'} hasta el <b>{liga.dia(new Date(pr.hasta).toISOString())}</b>.</p></div> : null;
+}
+
+/** Los colores de tu nombre, para elegir (en el Inventario, «Mi nombre»): `null` si todavía no lo tienes */
+export function ColorNombre({ M }) {
+  const { P, prem, nivel, tiene } = M;
   const [col, setCol] = useState((P && P.color_premium) || '');
   const [msg, setMsg] = useState('');
   const nColor = (prem.find((p) => p[2] === 'color') || [7])[0];
-  const elegir = async (c) => { setMsg(''); const d = await pasePost('pase-color', { color: c }); if (d && d._ok) { setCol(c); pedirPase(); } else setMsg('No se pudo: prueba de nuevo.'); };
-  const pr = P.premium || {};
+  if (!P || !tiene || nivel < nColor || !(P.colores || []).length) return null;
+  const elegir = async (c) => { setMsg(''); const d = await pasePost('pase-color', { color: c }); if (d && d._ok) { setCol(c); pedirPase(); setMsg('Listo: ya se ve así.'); } else setMsg('No se pudo: prueba de nuevo.'); };
   return (
-    <div className="pz-ty">
-      {pr.hasta ? <p>{pr.prueba ? 'Es tu prueba: dura' : 'Lo tienes'} hasta el <b>{liga.dia(new Date(pr.hasta).toISOString())}</b>.</p> : null}
-      {nivel >= nColor && (P.colores || []).length ? (
-        <div className="pz-cl" role="group" aria-label="El color de tu nombre"><span>El color de tu nombre{col ? '' : ': elige uno'}</span>
-          {P.colores.map((c) => <button key={c} type="button" style={{ background: c }} aria-label={'Tu nombre en ' + c} aria-pressed={c === col} onClick={() => elegir(c)} />)}</div>
-      ) : null}
-      {msg ? <p role="alert"><b>{msg}</b></p> : null}</div>
+    <><div className="pz-cl" role="group" aria-label="El color de tu nombre">
+      {P.colores.map((c) => <button key={c} type="button" style={{ background: c }} aria-label={'Tu nombre en ' + c} aria-pressed={c === col} onClick={() => elegir(c)} />)}</div>
+    <p className="pz-cm" role="status">{msg || (col ? 'Toca otro para cambiarlo.' : 'Toca el que quieras.')}</p></>
   );
 }
 

@@ -229,5 +229,10 @@
 .co .co-ya2 .co-lo{width:var(--z)!important;height:var(--z)!important}
 .co-tu .nv-cara{width:64px;height:64px}
 .co-ctb button{min-height:54px}
-@media(max-width:740px){.co .co-cx{min-height:1010px!important;justify-content:flex-start}.co.co-cta .co-cx{min-height:1120px!important}.co .co-cb,.co .tb .co-cb{justify-content:flex-start}}
+/* la ficha mide lo mismo con las seis opciones y el cuadro de texto se estira hasta llenarla: elegir otra no mueve la página.
+   Sin cuenta no lleva tu cara ni los datos de contacto (para mandarla se entra): por eso es más baja que la del dibujo */
+.co #cocf textarea{flex:1;min-height:110px!important}
+@media(min-width:741px){.co:not(.co-cta) .co-cx{min-height:960px}}
+@media(max-width:740px){.co:not(.co-cta) .co-cx{min-height:1104px}}
+@media(max-width:350px){.co:not(.co-cta) .co-cx{min-height:1208px}}
 @media(max-width:740px){.co-ce .bt{width:100%}}

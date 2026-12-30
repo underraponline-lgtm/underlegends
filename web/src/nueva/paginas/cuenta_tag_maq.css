@@ -139,3 +139,7 @@
 .tgp .pi button{text-align:center}
 .tgp .la>.f.nv-cara{width:44px!important;height:44px!important}
 @media(min-width:900px){.tgp .la>.f.nv-cara{width:72px!important;height:72px!important}}
+/* la del tag va en su tamaño y con su letra: la maqueta la dibuja sin el 12 % de más de las otras páginas */
+.nv main:has(>.tgp){zoom:1}
+.tgp{font:500 18px/1.45 Archivo,sans-serif}
+.tgp button{text-align:center}

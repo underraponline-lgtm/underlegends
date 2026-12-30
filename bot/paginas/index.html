@@ -49,8 +49,6 @@
     var r = /^#\//.test(location.hash) ? location.hash.slice(2)
       : location.pathname.replace(/^\/freestyle-rap/i, '').replace(/^\/+/, '');
     var p = r.split('?')[0].split('/'), dos = p.slice(0, 2).join('/');
-    // la llave que se está armando en vivo (`llave/v:<id>`) es de la página de hoy
-    if (p[0] === 'llave' && /^v(:|%3A)/i.test(p[1] || '')) return '~hoy';
     if (p.length > 1 && N.alias[dos]) return N.alias[dos].split('/')[0];
     if (N.alias[p[0]]) return N.alias[p[0]].split('/')[0];
     return p[0] || '';
@@ -160,8 +158,8 @@
     if (window.__lgQuieta) return;
     var cg = window.__lgCgForzar || mazo('lg:mazo-f', ['afiches', 'competitivo', 'pared', 'batalla', 'llave', 'disco', 'crews', 'calle']);
     var fo = innerWidth / Math.max(1, innerHeight) < 0.8 ? 'cel' : 'pc';
-    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=b8cf12d4' };
-    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=b8cf12d4'], ['style', '/nueva/carga.css?v=b8cf12d4']].forEach(function (x) {
+    window.__lgCg = { n: cg, r2: C.r2, src: C.r2 + '/web/cg-' + cg + '-' + fo + '.webp?v=4617a197' };
+    [['image', window.__lgCg.src], ['script', '/nueva/carga.js?v=4617a197'], ['style', '/nueva/carga.css?v=4617a197']].forEach(function (x) {
       var l = document.createElement('link'); l.rel = 'preload'; l.as = x[0]; l.href = x[1]; l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
     });
     return;
@@ -633,7 +631,7 @@ html.calma #lg-carga .lg-img{scale:1!important;translate:none!important;transiti
   }
   // 🎬 la nueva trae la suya (web/src/nueva/carga/carga.js). Si no llega, esta pantalla se va cuando la app tiene los datos
   if (window.__lgCual === 'nueva') {
-    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=b8cf12d4"><script src="/nueva/carga.js?v=b8cf12d4"><\/script>');
+    document.write('<link rel="stylesheet" href="/nueva/carga.css?v=4617a197"><script src="/nueva/carga.js?v=4617a197"><\/script>');
     return;
   }
   try {

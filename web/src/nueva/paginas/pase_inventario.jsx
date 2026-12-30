@@ -18,6 +18,7 @@ import { arteFondo, avatar, nombre, vista } from '../../tienda_vista.js';
 import { armarReal } from './tienda_vis.jsx';
 import { Boton, Cara } from '../piezas.jsx';
 import { MARCOS, RR, nTag, tagsDe } from './inv_opciones.js';
+import { ColorNombre } from './pase_premium.jsx';
 import { W, img } from './pase_util.jsx';
 import { YO_VACIO, accionTienda, entrar, errorTienda, seVende, tiene, useArte, useFotosVivas } from './tienda_util.jsx';
 
@@ -39,8 +40,11 @@ const llano = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').to
 /** «🌐 IMPERIO» → «Imperio» */
 const Html = ({ c, h }) => <span className={c} dangerouslySetInnerHTML={{ __html: h }} />;
 
-export function Inventario({ liga, dc, carta0, ranura0, ir }) {
+export function Inventario({ liga, dc, carta0, ranura0, ir, M: pase }) {
   const pub = usePases();
+  // el color de tu nombre: en qué nivel de la fila Premium sale, y si ya es tuyo
+  const nColor = (((pase && pase.prem) || []).find((p) => p[2] === 'color') || [7])[0];
+  const miColor = !!(pase && pase.P && pase.tiene && pase.nivel >= nColor && (pase.P.colores || []).length);
   const con = !!dc;
   // quien no entró se prueba todo con la tarjeta del primero de la temporada
   const muestra = (liga.d.tabla || [])[0];
@@ -307,7 +311,7 @@ export function Inventario({ liga, dc, carta0, ranura0, ir }) {
       ) : null) : cual === 'marco' ? (N.length ? (
         <section className="iv-ma"><h3 className="gr">¿Quieres más?</h3><p>Los marcos se ganan. Toca uno y míralo puesto.</p><div className="ps-gr r-marco">{N.map((x) => celda(x, x.como, ''))}</div><Boton chico onClick={() => ir('pase')}>Ir al Pase</Boton></section>
       ) : null) : quieres}
-      {pes === 'nom' ? <section className="iv-ma"><h3 className="gr">El color de tu nombre</h3><p>Se ve en tu perfil, en el Ranking y cuando comentas. Es del nivel 23 del Pase, con Premium.</p><Boton chico onClick={() => ir('pase/premium')}>Elegir el color</Boton></section> : null}
+      {pes === 'nom' ? <section className="iv-ma"><h3 className="gr">El color de tu nombre</h3><p>Se ve en tu perfil, en el Ranking y cuando comentas. Es del nivel {nColor} del Pase, con Premium.</p>{miColor ? <ColorNombre M={pase} /> : <Boton chico onClick={() => ir('pase/premium')}>Elegir el color</Boton>}</section> : null}
       {conjuntos}
     </>
   );

@@ -10,6 +10,7 @@ import { TEMAS } from '../ajustes_nueva.js';
 import { escenaDe } from '../../fondos.js';
 import { crewDe, useCrews } from '../../crews.js';
 import { NuevaHistoria, borrarHistoria, fondoH, haceH, useHistorias } from '../mi_historia.jsx';
+import { arteDe, loTuyo } from '../historia_nueva.jsx';
 import { CaraN, Tj, cl, coma, fechaL, nomEvento, rangoDe, tuSu } from './perfiles_util.jsx';
 
 const esVideo = (v) => Array.isArray(v) && /^[\w-]{6,20}$/.test(String(v[0] || ''));
@@ -61,12 +62,6 @@ function Ventana({ M, m0, alCerrar, alAgregar, alBorrar }) {
 }
 
 /** El dibujo de una historia: tu tarjeta, o la tuya con la de quien cazaste. Una foto va sola */
-function arteDe(liga, k, q, r) {
-  if (q === 'foto') return null;
-  const u = q === 'cruce' && r ? liga.cartaUrl(r, 'temporada', true) : '', mia = <Tj liga={liga} k={k} carta="temporada" />;
-  return u ? <span className="pf-zduo">{mia}<img src={u} alt={'Tarjeta de ' + limpio(liga.nombreDe(r))} /></span> : mia;
-}
-
 export default function Momentos({ liga, k, f, p, D, esYo }) {
   const [abre, setAbre] = useState(-1), [nueva, setNueva] = useState(false), [dice, setDice] = useState('');
   const todas = useHistorias(), his = useMemo(() => todas.filter((h) => h.k === k), [todas, k]);
@@ -155,17 +150,7 @@ export default function Momentos({ liga, k, f, p, D, esYo }) {
     return o.filter((x) => x.L.length);
   }, [liga, k, f, p, D, esYo, cv, crew, r2, his]);
   // lo tuyo que se puede contar: tu último título, tu mejor noche, a quien cazaste y tu tarjeta
-  const O = useMemo(() => {
-    if (!esYo) return [];
-    const T = D.evs.filter((e) => e.pu === 'Campeón').sort((a, b) => b.t - a.t), N = [...T].sort((a, b) => (b.gente || 0) - (a.gente || 0))[0], out = [];
-    const cz = ((p && p.mu) || []).find((it) => it && it.tipo === 'caza' && it.a), rv = cz ? liga.quien(cz.a) : null;
-    if (T[0]) out.push({ q: 'titulo', et: 'Tu último título', sv: T[0].sv, r: '', x: ('Gané ' + nomEvento(liga, T[0])).slice(0, 60) });
-    if (N && N.gente) out.push({ q: 'noche', et: 'Tu mejor noche', sv: N.sv, r: '', x: ('Gané ' + nomEvento(liga, N) + ', entre ' + N.gente).slice(0, 60) });
-    if (rv && rv.k) out.push({ q: 'cruce', et: 'Tu cruce con ' + sinB(liga.aka(cz.a)), sv: f.sv || '', r: rv.k, x: ('Le gané a ' + sinB(liga.aka(cz.a))).slice(0, 60) });
-    const pos = Number(f.pos) || 0;
-    out.push({ q: 'carta', et: 'Tu tarjeta', sv: '', r: '', x: pos ? 'Voy ' + pos + ' en la Temporada' : 'Mira mi tarjeta' });
-    return out;
-  }, [esYo, D, p, liga, f]);
+  const O = useMemo(() => (esYo ? loTuyo(liga, f, p, D) : []), [esYo, D, p, liga, f]);
   const subible = esYo && !his.length, jefe = String((quienMira().dc || {}).id || '') === DUENO;
   if (!M.length && !subible) return null;
   const cerrar = () => {

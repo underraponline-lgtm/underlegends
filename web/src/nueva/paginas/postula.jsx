@@ -24,6 +24,7 @@ import css from './postula.css?inline';
 import { limpio, quienMira, siglaDe } from '../../liga.js';
 import { CANAL_DRA, GUILD_DRA } from '../../../../bot/postulaciones.js';
 import { Bandera, Boton, Escudo, Hora, escena } from '../piezas.jsx';
+import { misSvs } from '../mis_svs.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const quieto = () => !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion:reduce)').matches);
@@ -78,7 +79,8 @@ const PREGUNTAS = [['¿Necesito experiencia?', 'No. Toca «Es mi primera vez» y
   ['¿Quién decide?', 'El equipo de cada servidor, no un bot. Uno puede decir que sí y otro que no.'],
   ['¿Y si me dicen que no?', 'El motivo te llega sólo a ti. En ese servidor queda marcado que esta vez no.'],
   ['¿Me pagan?', 'Con Puntos de Tienda y Premium, no con dinero. Son 500 Puntos cada lunes desde el lunes 4 de enero, y es uno solo aunque ayudes en varias comunidades.'],
-  ['¿Tengo que estar verificado?', 'Sí. Tu postulación va con tu nombre de rapero y tu país, que salen de tu cuenta verificada. Es gratis y tarda un minuto.'],
+  ['¿Tengo que estar en el servidor?', 'No. Si eliges uno donde no estás, el bot te mete al mandarla. Te pide permiso una vez y te puedes salir cuando quieras.'],
+  ['¿Y si un servidor pregunta algo más?', 'Sale sólo cuando lo eliges, y la respuesta sólo la ve su equipo.'],
   ['¿Quién lee lo que escribo?', 'El equipo de cada servidor que elijas. En algunos llega a su canal de postulaciones y también la ve su gente. La Liga borra lo que guarda a los 90 días.']];
 const BORRADOR = 'lg:borrador:postula';
 const F0 = { pri: false, exp: '', dias: [], hora: 1, porq: '', extra: {} };
@@ -131,6 +133,9 @@ export default function Postula({ liga, ruta, ir }) {
   }, [con, dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const dentro = con && falla !== 'entrar';
   const apagada = !!(D && !D.on);
+  // 🤝 cómo le fue al bot metiéndote en los que elegiste (`unirmeTier1()` de cuenta.js, al volver de Discord)
+  const [U, setU] = useState(() => W.UNIRSE || null);
+  useEffect(() => { const f = () => setU(W.UNIRSE || null); W.addEventListener('lg:unirse', f); return () => W.removeEventListener('lg:unirse', f); }, []);
   const on = !!(D && D.on);
   const dra = (D && D.dra) || GUILD_DRA;
   // de qué servidor de la Liga es cada destino: el número va dentro de la dirección de su logo
@@ -139,13 +144,21 @@ export default function Postula({ liga, ruta, ir }) {
     Object.values(liga.svs).forEach((s) => { const x = /\/icons\/(\d+)\//.exec((s && s.logo) || ''); if (x) m[x[1]] = s.sv; });
     return m;
   }, [liga]);
-  const destinos = useMemo(() => [{ g: dra, n: 'DRA', dra: true }].concat(((D && D.destinos) || []).filter((x) => x && x.g && x.g !== dra).map((x) => ({ g: x.g, n: limpio(x.n || '') || 'Servidor', q: limpio(x.q || '') }))), [D, dra]);
+  // los de la Liga por tier y, dentro, los más activos: así salen todos, los que buscan y los que todavía no las abrieron
+  const enLiga = useMemo(() => Object.values(liga.svs).filter((x) => x && x.tier).sort((a, b) => a.tier - b.tier || (b.pts || 0) - (a.pts || 0)).map((x) => x.sv), [liga]);
+  const lugar = (sv) => { const n = enLiga.indexOf(sv); return n < 0 ? 99 : n; };
+  const destinos = useMemo(() => [{ g: dra, n: 'DRA', dra: true }].concat(((D && D.destinos) || []).filter((x) => x && x.g && x.g !== dra).map((x) => ({ g: x.g, n: limpio(x.n || '') || 'Servidor', q: limpio(x.q || '') }))).sort((a, b) => (b.dra ? 1 : 0) - (a.dra ? 1 : 0) || lugar(svDe[a.g]) - lugar(svDe[b.g])), [D, dra]);
+  // en la fila van todos: los que buscan se tocan, y los que todavía no las abrieron salen en gris
+  const enFila = D && D.on ? destinos.concat(enLiga.filter((sv) => sv !== 'DRA' && !destinos.some((x) => svDe[x.g] === sv)).map((sv) => ({ g: '', sv }))).sort((a, b) => (b.dra ? 1 : 0) - (a.dra ? 1 : 0) || lugar(a.sv || svDe[a.g]) - lugar(b.sv || svDe[b.g])).filter((x, i, l) => x.g || i < Math.max(18, l.reduce((m, y, j) => (y.g ? j + 1 : m), 0))) : destinos;
   const corto = (x) => (x.dra ? 'DRA' : svDe[x.g] ? siglaDe(svDe[x.g]) : x.n.split(' ')[0].slice(0, 9));
   const principales = destinos.filter((x) => x.dra || (svDe[x.g] && (liga.svs[svDe[x.g]] || {}).tier === 1));
   const elegidos = k === 'web' ? [dra] : des === 'dra' ? [dra] : des === 'pri' ? principales.map((x) => x.g) : des === 'yo' ? destinos.filter((x) => mios.includes(x.g)).map((x) => x.g) : destinos.map((x) => x.g);
   const p = PU[k];
   // ✍️ la pregunta propia de cada servidor que eliges: se contesta si quieres, y sólo la ve ese servidor
   const propias = k === 'web' ? [] : destinos.filter((x) => x.q && elegidos.includes(x.g)).slice(0, 12);
+  // dónde no estás todavía, de los que elegiste (sin tu lista de servidores no se sabe)
+  const mis = misSvs(liga);
+  const faltan = k === 'web' ? [] : destinos.filter((x) => !x.dra && svDe[x.g] && elegidos.includes(x.g) && !(mis && (mis.has(svDe[x.g]) || mis.has(siglaDe(svDe[x.g]).toUpperCase())))).map((x) => svDe[x.g]);
   const mias = (D && Array.isArray(D.mias) ? D.mias : []).slice().sort((a, b) => (b.t || 0) - (a.t || 0));
   const abierta = (x) => (x.donde || []).some((d) => d.estado === 'p' || d.estado === 'e');
   const enviada = mias.find((x) => x.puesto === k && abierta(x)) || null;
@@ -183,6 +196,8 @@ export default function Postula({ liga, ruta, ir }) {
           setLlego({ k, r, a: Array.isArray(d.llego) ? d.llego.map((x) => limpio(String(x))) : [] });
           setF(Object.assign({}, F, { exp: '', porq: '', extra: Object.assign({}, F.extra, { [k]: '' }) }));
           setVuelta((v) => v + 1);
+          // y a los que elegiste donde no estás te mete el bot: pide permiso una vez, en la pantalla de Discord, y vuelve aquí
+          if (faltan.length && W.unirmeTier1) W.unirmeTier1(faltan, 'postulaciones');
           return;
         }
         if (d.st === 401) { setFalla('entrar'); setMsg('Entra con tu cuenta para mandarla. Lo que escribiste sigue aquí.'); return; }
@@ -204,6 +219,18 @@ export default function Postula({ liga, ruta, ir }) {
   const sv2 = (g) => (g === dra ? 'DRA' : svDe[g] || '');
   const evDe = (g) => { const x = sv2(g); return x && r2 ? { backgroundImage: "url('" + r2 + '/web/ev-' + siglaDe(x) + ".webp')" } : undefined; };
   const hecha = enviada || recien;
+  // el cuadro del bot: a cuáles te mete, o cómo quedó cuando volviste de Discord
+  const deSv = (xs) => (xs.length > 5 ? 'los ' + xs.length : lista(xs.map((x) => siglaDe(x))));
+  const entro = U && U.res ? Object.keys(U.res).filter((x) => U.res[x] === 'ok' || U.res[x] === 'ya') : [], noPudo = U && U.res ? Object.keys(U.res).filter((x) => !entro.includes(x)) : [];
+  const bot = k === 'web' ? [<b key="b">Ésta va a DRA</b>, 'Ya estás ahí: no hace falta entrar a ninguno más.']
+    : U && U.cargando ? [<b key="b">Te estamos sumando</b>, 'Ya casi: no cierres la página.']
+      : U && (U.error || noPudo.length) ? [<b key="b">{entro.length ? 'Entraste en ' + deSv(entro) : 'El bot no pudo meterte'}</b>, noPudo.length ? 'Falta ' + deSv(noPudo) + ': entra tú desde su página, en Servidores.' : 'Tu postulación llegó igual. Entra tú desde Servidores.']
+        : entro.length ? [<b key="b">Ya estás en {deSv(entro)}</b>, 'El bot te metió al mandarla.']
+          : hecha ? [<b key="b">Ya la mandaste</b>, 'Si te aceptan, desde tu campana tomas el puesto.']
+            : !elegidos.length ? [<b key="b">Elige al menos uno</b>, 'Toca los servidores donde quieres ayudar.']
+              : !mis && faltan.length ? [<b key="b">El bot te mete donde no estés</b>, 'Al mandarla te pide permiso una sola vez.']
+                : faltan.length ? [<b key="b">El bot te mete en {faltan.length > 5 ? 'los ' + faltan.length + ' donde no estás' : deSv(faltan)}</b>, 'Al mandarla te pide permiso una sola vez.']
+                  : [<b key="b">Ya estás en {elegidos.length > 1 ? 'todos' : corto(destinos.find((x) => x.g === elegidos[0]) || { n: 'ése' })}</b>, 'No hace falta entrar a ninguno más.'];
   const boton = !dentro ? <Boton onClick={entrar}>Entrar</Boton>
     : !verificado ? <Boton onClick={() => ir('cuenta/verificar')}>Verificarme</Boton>
       : hecha ? <Boton onClick={bajar}>Ver la que mandaste</Boton>
@@ -322,16 +349,21 @@ export default function Postula({ liga, ruta, ir }) {
                   .map(([v, t, q]) => <button type="button" key={v} aria-pressed={des === v} onClick={() => { setDes(v); if (v === 'yo' && !mios.length) setMios([dra]); setMsg(''); }}><b>{t}</b><span>{q}</span></button>)}
           </div>
           <div className="po-sv" role="group" aria-label="Los servidores">
-            {destinos.map((x) => { const sv = sv2(x.g); return (
+            {enFila.map((x) => { const sv = x.g ? sv2(x.g) : x.sv; return !x.g ? (
+              <button type="button" key={sv} disabled title="Todavía no las abrió" aria-label={liga.svs[sv].n + ': todavía no las abrió'}><Escudo sv={sv} t={56} className="po-lo" /><b>{siglaDe(sv)}</b></button>) : (
               <button type="button" key={x.g} aria-pressed={elegidos.includes(x.g)} disabled={k === 'web' || !!hecha} title={x.n}
                 onClick={() => { const base = des === 'yo' ? mios : elegidos; setDes('yo'); setMios(base.includes(x.g) ? base.filter((g) => g !== x.g) : base.concat(x.g)); setMsg(''); }}>
                 {sv && liga.svs[sv] ? <Escudo sv={sv} t={56} className="po-lo" /> : <span className="po-lo po-ini" style={{ '--z': '56px' }} aria-hidden="true">{x.n.slice(0, 2).toUpperCase()}</span>}
                 <b>{corto(x)}</b><span>Busca</span>
               </button>); })}
           </div>
-          {!hecha && propias.length ? <div className="po-su"><h3 className="gr">{propias.length > 1 ? 'Lo que te preguntan ellos' : 'Lo que te pregunta ' + corto(propias[0])}</h3><p>Es opcional, y sólo le llega a ese servidor.</p>
-            {propias.map((x) => <label key={x.g}><span><b>{corto(x)}</b> {x.q}</span><textarea rows={2} maxLength={200} value={(F.suyas || {})[x.g] || ''} onChange={(e) => pon({ suyas: Object.assign({}, F.suyas, { [x.g]: e.target.value }) })} /></label>)}</div> : null}
           <div className="po-ab">
+            <div className="po-bo"><img src="/pj/ulaya.webp" alt="" width="128" height="128" loading="lazy" /><p>{bot[0]}{bot[1]}</p></div>
+            <div className="po-pq">{hecha ? <p>Los servidores ven lo que escribiste arriba. Lo que te preguntó uno sólo lo ve ése.</p>
+              : propias.length ? propias.map((x) => (
+                <div className="po-p1" key={x.g}><label htmlFor={'popq-' + x.g}><b>{corto(x)} pregunta:</b> {x.q}</label>
+                  <input id={'popq-' + x.g} type="text" maxLength={200} autoComplete="off" placeholder={'Sólo la lee el equipo de ' + corto(x)} value={(F.suyas || {})[x.g] || ''} onChange={(e) => pon({ suyas: Object.assign({}, F.suyas, { [x.g]: e.target.value }) })} /></div>
+              )) : <p>Algunos servidores preguntan algo más. Los que elegiste, no.</p>}</div>
             <div className="po-en">
               {hecha ? <Boton tono="n" onClick={() => { const o = ORDEN.find((x) => x !== k && !mias.some((m) => m.puesto === x && abierta(m))) || k; elegir(o, true); }}>Ver otro puesto</Boton>
                 : <Boton type="submit" form="pofm" cargando={ocupado}>{con ? 'Mandar postulación' : 'Entrar y mandarla'}</Boton>}

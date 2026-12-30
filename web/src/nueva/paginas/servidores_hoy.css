@@ -123,4 +123,4 @@
 @media (prefers-reduced-motion: reduce){.so-hoy .subir,.so-hoy .subir .ico{transition:none}}
 @media (prefers-reduced-motion: reduce){.so-hoy .subir.ver:active{transform:none}}
 .so-hoy .btn.mag{background:var(--mag);color:#000;border-color:var(--mag)}
-.so-hoy .btn.mag:hover,.so-hoy .btn.mag:focus-visible{background:#fff;border-color:#fff}
+.so-hoy .btn.mag:focus-visible{background:#fff;border-color:#fff}@media(hover:hover){.so-hoy .btn.mag:hover{background:#fff;border-color:#fff}}

@@ -3,7 +3,8 @@
 // ⚠️ LA TABLA OFICIAL MANDA: si la liga publicó la suya, es ésa y se dice de cuándo es (`of`); si no, la de los
 // veredictos, y se dice que puede cambiar. Nada se vuelve a contar aquí.
 // ⚠️ Corregir una liga (el equipo de su servidor y los mods) sigue en el panel de hoy: aquí no se dibuja.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AltoFijo } from '../alto.jsx';
 import { limpio, num, siglaDe, utc } from '../../liga.js';
 import { Boton, Hoja } from '../piezas.jsx';
 import { escena, nombreSv, copiar } from './eventos_util.jsx';
@@ -132,14 +133,14 @@ function Vota({ liga, L, h }) {
 }
 
 /** Una batalla de una jornada */
-function Batalla({ b, h, vivo, alVer }) {
+function Batalla({ b, h, vivo, alVer, hueco }) {
   const [a, c, g, como, pa, pb, , vid] = b;
   const w = g ? (g === a ? 1 : 2) : 0;
   const hay = pa !== '' && pa != null && pb !== '' && pb != null;
   const lado = (raw, n) => {
     const k = h.kDe(raw);
     const nombre = <b><Nom k={k} n={h.ak(raw)} /></b>;
-    return <span className={w ? (w === n ? 'g' : 'p') : ''}><Car k={k} n={raw} z={60} />{k ? <a href={aPerfil(k)}>{nombre}</a> : nombre}</span>;
+    return <span className={w ? (w === n ? 'g' : 'p') : ''}>{hueco ? <i className="lg-k" style={{ '--z': '60px' }} /> : <Car k={k} n={raw} z={60} />}{k ? <a href={aPerfil(k)}>{nombre}</a> : nombre}</span>;
   };
   return (
     <li className={vivo ? 'vv' : ''}>
@@ -162,11 +163,18 @@ function Batalla({ b, h, vivo, alVer }) {
 function Jornadas({ L, h, ahora, alVer }) {
   const fs = L.fechas || [];
   const [j, setJ] = useState(0);
+  const tira = useRef(null);
   useEffect(() => { setJ(0); }, [L.id]);
+  const n = Math.min(j, Math.max(0, fs.length - 1));
+  // la jornada elegida siempre se ve en la tira, y correrla no mueve la página
+  useEffect(() => {
+    const q = tira.current, x = q && q.querySelector('[aria-pressed=true]');
+    if (x && (x.offsetLeft < q.scrollLeft || x.offsetLeft + x.offsetWidth > q.scrollLeft + q.clientWidth)) q.scrollTo({ left: x.offsetLeft - q.clientWidth / 2 + x.offsetWidth / 2, behavior: 'instant' });
+  }, [n, L.id]);
   if (!fs.length) return null;
-  const n = Math.min(j, fs.length - 1);
   const F = fs[n];
-  const con = F.b.filter((b) => b[2]).length;
+  const frase = (f) => { const con = f.b.filter((b) => b[2]).length; return tituloFecha(f) + (f.j && f.d ? ', ' + diaDe(f.d) : '') + '. ' + (con === f.b.length ? pl(con, 'batalla', 'batallas') : con + ' de ' + f.b.length + ' con resultado'); };
+  const bats = (f, hueco) => <ol className={'lg-bt jn' + Math.min(f.b.length, 5)}>{f.b.map((b, z) => <Batalla key={z} b={b} h={h} vivo={!hueco && enVivo(b)} alVer={alVer} hueco={hueco} />)}</ol>;
   const corta = (f) => (f.j ? ['Jornada ' + f.j, f.d ? diaCorto(f.d) : ''] : [f.s ? diaCorto(f.s) : cap(diaCorto(f.d)), '']);
   const enVivo = (b) => n === 0 && ahora.some((x) => x.e !== 'terminada' && ((x.a === b[0] && x.b === b[1]) || (x.a === b[1] && x.b === b[0])));
   return (
@@ -174,20 +182,18 @@ function Jornadas({ L, h, ahora, alVer }) {
       <div className="an">
         <div className="lg-cb">
           <div><h2 className="gr">Jornadas</h2>
-            <p aria-live="polite">{tituloFecha(F)}{F.j && F.d ? ', ' + diaDe(F.d) : ''}. {con === F.b.length ? pl(con, 'batalla', 'batallas') : con + ' de ' + F.b.length + ' con resultado'}</p></div>
+            <AltoFijo justo como="p" aria-live="polite" otras={fs.map(frase)}>{frase(F)}</AltoFijo></div>
           <div className="lg-fl">
             <button type="button" aria-label="Jornada anterior" disabled={n >= fs.length - 1} onClick={() => setJ(n + 1)}><Flecha /></button>
             <button type="button" aria-label="Jornada siguiente" disabled={n <= 0} onClick={() => setJ(n - 1)}><Flecha der /></button>
           </div>
         </div>
         {fs.length > 1 ? (
-          <div className="lg-jl" role="group" aria-label="Todas las jornadas">
+          <div className="lg-jl" role="group" aria-label="Todas las jornadas" ref={tira}>
             {fs.map((f, i) => { const [x, y] = corta(f); return <button key={(f.j || '') + (f.s || f.d) + i} type="button" aria-pressed={i === n} onClick={() => setJ(i)}><b>{x}</b>{y ? <small>{y}</small> : null}</button>; }).reverse()}
           </div>
         ) : null}
-        <div className="lg-i-jo">
-          <ol className={'lg-bt jn' + Math.min(F.b.length, 5)}>{F.b.map((b, i) => <Batalla key={i} b={b} h={h} vivo={enVivo(b)} alVer={alVer} />)}</ol>
-        </div>
+        <AltoFijo justo className="lg-i-jo" otras={fs.filter((f) => f.b.length <= 6).map((f) => bats(f, true))}>{bats(F)}</AltoFijo>
         {fs.some((f) => !f.j) ? <p className="nota">Donde sólo hay fecha, la liga no le puso número a la jornada: van por la semana en que se cerraron.</p> : null}
       </div>
     </section>

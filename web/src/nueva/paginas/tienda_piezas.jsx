@@ -2,7 +2,7 @@
 // la maqueta. `T` es lo que comparten todas las partes: lo arma tienda.jsx.
 // ⚠️ Comprar pide confirmar en el mismo botón («Comprar» → «Sí, la quiero») y dice cuántos Puntos te quedan.
 // ⚠️ Lo que ya es tuyo no se vende: el botón te lo pone.
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import { limpio } from '../../liga.js';
 import { ranuraDe } from '../../puesto.js';
 import { Bandera, Cara } from '../piezas.jsx';
@@ -151,6 +151,9 @@ export function Llevan({ T, pub, armar }) {
     return out.sort((a, b) => Object.keys(b[1]).length - Object.keys(a[1]).length || !!b[1].carta - !!a[1].carta || (liga.d.tabla || []).findIndex((f) => f.k === a[0]) - (liga.d.tabla || []).findIndex((f) => f.k === b[0])).slice(0, 9);
   }, [pub, S, liga, yoK]);
   const g = gente.find((x) => x[0] === gsel) || gente[0];
+  // al pasar de una persona a otra el cuadro no se achica: se queda con el alto de quien más lleva, que es la primera
+  const alto = useRef(null);
+  useLayoutEffect(() => { const e = alto.current; if (e && !movil) e.style.minHeight = Math.max(parseFloat(e.style.minHeight) || 0, e.offsetHeight) + 'px'; else if (e) e.style.minHeight = ''; }, [g && g[0], movil]); // eslint-disable-line react-hooks/exhaustive-deps
   const G = useMemo(() => (g && X ? armar(g[0]) : null), [g && g[0], X]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!g) return null;
   const t = g[1], L = ['carta', 'aro', 'deco', 'nom'].map((r) => t[r]).filter(Boolean), f = L.filter((i) => !tengo.has(i)), s = f.reduce((a, i) => a + pre(T, i), 0), x = f.reduce((a, i) => a + base(S, i), 0), nom = limpio(liga.nombreDe(g[0]));
@@ -163,7 +166,7 @@ export function Llevan({ T, pub, armar }) {
   return (
     <section className="td-ge" id="tdge" aria-labelledby="tdg1"><div className="an"><div className="td-gt"><h2 className="gr" id="tdg1">Así lo llevan ellos</h2>
       <Fila movil={movil}><div className="td-gl" id="tdgl" role="group" aria-label="Elige a alguien">{gente.map(([k]) => <button type="button" key={k} aria-pressed={k === g[0]} onClick={() => { setGsel(k); setConf(''); }}><Cara k={k} t={0} />{limpio(liga.nombreDe(k))}</button>)}</div></Fila></div>
-      <div className="td-gv" id="tdgv">{movil ? (
+      <div className="td-gv" id="tdgv" ref={alto}>{movil ? (
         <div className="gmi">{cons}<div className="gmt">{tit}<p>{L.map((i, n) => (n ? (L.length === 2 ? ' y ' : ', ') : '') + S.cat.piezas[i].n.split(' · ')[0]).join('')}</p>{f.length ? <Mon liga={liga} n={s} v={x} /> : <p>Ya lo tienes.</p>}{boton}{mal}</div></div>
       ) : (
         <>{cons}<div className="cjl">{tit}<ul>{L.map((i) => <li key={i}><button type="button" aria-pressed={T.baja && T.sel === i} onClick={() => T.abajo(i)}><b>{S.cat.piezas[i].n}</b><span>{donde(S.cat.piezas[i])}</span>{tengo.has(i) ? <em>Es tuya</em> : <Mon liga={liga} n={pre(T, i)} />}</button></li>)}</ul>

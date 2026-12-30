@@ -47,7 +47,8 @@ function pedir(cual) {
 
 /** Una fila del catálogo, lista para dibujar y para buscar. `fuera`: viene del catálogo de afuera */
 function fila(a, J, liga, fuera, n) {
-  const [i, ic, ks, t, seg, f, co, r] = a;
+  // el noveno: en los de afuera, que es de un Pro; en los nuestros, el número de la llave de ese corto (`de_llave()` del bot)
+  const [i, ic, ks, t, seg, f, co, r, nueve] = a;
   const [sv, canal] = J.cs[ic] || ['', ''];
   const gente = (Array.isArray(ks) ? ks : []).map((k) => {
     const deLiga = !/^g--/.test(k) && liga.existe(k);
@@ -56,7 +57,7 @@ function fila(a, J, liga, fuera, n) {
   const tit = limpio(t || '');
   const svN = sv && liga.svs[sv] ? limpio(liga.svs[sv].nombre || '') : '';
   return {
-    n, i, sv: sv || '', canal: limpio(canal || ''), gente, t: tit, seg: Number(seg) || 0, f: f || '', co: !!co, r: Number(r) || 0, fuera,
+    n, i, sv: sv || '', canal: limpio(canal || ''), gente, t: tit, seg: Number(seg) || 0, f: f || '', co: !!co, r: Number(r) || 0, fuera, pro: fuera && !!nueve, ll: fuera ? 0 : Number(nueve) || 0,
     nuestro: !fuera && CANAL_UL.test(canal || ''),
     mz: /minutazo/i.test(tit),
     ks: gente.map((g) => g.k),
@@ -70,13 +71,14 @@ function fila(a, J, liga, fuera, n) {
  */
 export function useCatalogo(liga) {
   const [L, setL] = useState(null);
+  const [m, setM] = useState(0);
   const [F, setF] = useState(null);
   const [quiere, setQuiere] = useState(false);
   const [fallo, setFallo] = useState(false);
   const sello = liga.d.sello || '';
   useEffect(() => {
     let vivo = true;
-    pedir('liga').then((j) => { if (!vivo) return; if (j) setL(j.c.map((a, n) => fila(a, j, liga, false, n))); else setFallo(true); });
+    pedir('liga').then((j) => { if (!vivo) return; if (j) { setL(j.c.map((a, n) => fila(a, j, liga, false, n))); setM(Number(j.m) || 0); } else setFallo(true); });
     return () => { vivo = false; };
   }, [sello]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
@@ -85,7 +87,7 @@ export function useCatalogo(liga) {
     pedir('fuera').then((j) => { if (vivo && j) setF(j.c.map((a, n) => fila(a, j, liga, true, 100000 + n))); if (vivo && !j) setQuiere(false); });
     return () => { vivo = false; };
   }, [quiere, sello]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { liga: L, fuera: F, fallo, cargandoFuera: quiere && !F, pedirFuera: () => setQuiere(true) };
+  return { liga: L, sumadas: m, fuera: F, fallo, cargandoFuera: quiere && !F, pedirFuera: () => setQuiere(true) };
 }
 
 // ── cómo se nombra un video ──
@@ -128,9 +130,12 @@ export const miniatura = (i, que) => 'https://i.ytimg.com/vi/' + encodeURICompon
 
 // ── los filtros ──
 export const esTipo = (x, t) => !t || (t === 'f' ? x.r === 7 && !x.co : t === 'b' ? !x.co && !x.mz : t === 'c' ? x.co : t === 'm' ? x.mz : true);
-/** `ser`: '' todo, 'l' toda la Liga, 'a' todo lo de afuera, '@Canal' un canal de afuera, o el código de un servidor */
-export const esServidor = (x, s) => !s || (s === 'l' ? !x.fuera : s === 'a' ? x.fuera : s[0] === '@' ? x.fuera && x.canal === s.slice(1) : !x.fuera && x.sv === s);
-export const buscaAfuera = (s) => s === 'a' || (s || '')[0] === '@';
+/** `ser`: '' todo, 'l' toda la Liga, 'a' todo lo de afuera, 'pr' y 'un' lo de afuera con y sin alguien Pro, '@Canal' un canal de afuera, o
+ *  el código de un servidor */
+export const esServidor = (x, s) => !s || (s === 'l' ? !x.fuera : s === 'a' ? x.fuera : s === 'pr' || s === 'un' ? x.fuera && x.pro === (s === 'pr') : s[0] === '@' ? x.fuera && x.canal === s.slice(1) : !x.fuera && x.sv === s);
+export const buscaAfuera = (s) => s === 'a' || s === 'pr' || s === 'un' || (s || '')[0] === '@';
+/** De un video de afuera: «Pro» si ahí compite alguien que en el Ranking global es Pro; si no, «Under» */
+export const nivel = (x) => (x.fuera ? (x.pro ? 'Pro' : 'Under') : '');
 export const pasaTexto = (x, q) => !q || q.split(' ').every((p) => x.b.includes(p));
 
 /** Quiénes salen más en esos videos: `[[clave, nombre, cuántos, deLaLiga]]` */

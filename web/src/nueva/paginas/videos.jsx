@@ -294,7 +294,7 @@ export default function Videos({ liga, ruta, ir }) {
     return cerca.concat(pool.filter((x) => !cerca.includes(x))).slice(0, P - visibles.length);
   }, [visibles.length, lista, P, afuera, cat.fuera, cat.liga, L, quien]);
   const dice = [texto ? 'con «' + q.trim() + '»' : '', quien ? (quien === 'gua' ? 'guardados' : quien === 'vis' ? 'ya vistos' : quien === 'crew' ? 'de tu crew' : quien === 'sig' ? 'de quien sigues' : quien === 'ul' ? 'de Under Legends' : 'de ' + nombreQuien()) : '',
-    ser ? (ser === 'mas' ? 'en otros servidores' : ser === 'l' ? 'de la Liga' : ser === 'a' ? 'fuera de la Liga' : ser[0] === '@' ? 'de ' + ser.slice(1) : 'en ' + nomSv(ser)) : ''].filter(Boolean).join(' ');
+    ser ? (ser === 'mas' ? 'en otros servidores' : ser === 'l' ? 'de la Liga' : ser === 'a' ? 'fuera de la Liga' : ser === 'pr' ? 'con gente Pro' : ser === 'un' ? 'del under de afuera' : ser[0] === '@' ? 'de ' + ser.slice(1) : 'en ' + nomSv(ser)) : ''].filter(Boolean).join(' ');
   const estado = !cat.liga ? (cat.fallo ? 'No pude traer los videos. Prueba de nuevo en un rato.' : 'Cargando los videos')
     : afuera && cat.cargandoFuera ? 'Buscando afuera de la Liga'
       : lista.length ? mil(lista.length) + ' ' + (lista.length === 1 ? 'video' : 'videos') + (dice ? ' ' + dice : '')
@@ -352,6 +352,7 @@ export default function Videos({ liga, ruta, ir }) {
             {mas.length ? filaSv('mas', 'Otros ' + mas.length + ' servidores', <i>+</i>, cuenta('mas')) : null}
             <p className="vd-fu">Fuera de la Liga</p>
             {filaSv('a', 'Todo lo de afuera', <i>+</i>, cat.fuera ? cuenta('a') : null)}
+            {cat.fuera && cat.fuera.some((x) => x.pro) ? [filaSv('pr', 'Pro', <i>PRO</i>, cuenta('pr')), filaSv('un', 'Under', <i>UN</i>, cuenta('un'))] : null}
             {canales.map((c) => filaSv('@' + c, c, <i className="ca">{c.replace(/^(Los|La|El) /, '')[0]}</i>, cuenta('@' + c)))}
           </Tira>
           <div>
@@ -417,7 +418,7 @@ export default function Videos({ liga, ruta, ir }) {
       ) : null}
 
       <Tuyas liga={liga} ir={ir} />
-      <Suma dc={dc} />
+      <Suma dc={dc} sumadas={cat.sumadas} />
 
       <VentanaVideo v={video} mios={mios} ahora={ahora} alCerrar={cerrarVideo} abrir={(y) => abrir(y)} alSv={alSv} />
       <VentanaCortos c={cortos} todo={todo} mios={mios} ahora={ahora} alCerrar={cerrarCortos} fuente={otraFuente} abrir={(y, f) => (y.co ? abrirCorto(y, f || '') : abrir(y))} alSv={alSv} mover={(i) => setCortos((c) => (c ? Object.assign({}, c, { i }) : c))} ir={ir} />

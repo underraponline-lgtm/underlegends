@@ -3,7 +3,7 @@
 :where(.gu) :is(h1,h2,h3,h4,p,ol,ul,figure){margin:0;padding:0}
 :where(.gu) :is(ol,ul){list-style:none}
 :where(.gu) button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left;border-radius:0}
-.gu{display:block;min-height:100svh;background:#030304;color:#fff}
+.gu{display:block;min-height:100svh;background:#030304;color:#f6f6f6}
 .gu [hidden]{display:none!important}
 .gu mark{background:var(--a);color:#0b0b0c}
 .gu .nv-cara{display:block;object-fit:cover}
@@ -13,3 +13,4 @@
 .gu#gum #gcve b{position:static;display:inline;transform:none;translate:none;font-size:44px;line-height:1;color:var(--a)}
 .gu#gum .gu-dy .gu-ot{display:block;margin:0;border:0}
 .gu#gum .gu-dy .gu-ot .lk{color:#0b0b0c}
+@media(min-width:900px){.gu .gu-bus{max-width:579px}}

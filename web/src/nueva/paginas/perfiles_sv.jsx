@@ -21,6 +21,7 @@ import { dicho } from './perfiles_abajo.jsx';
 import { aTarjeta, corto } from './perfiles_util.jsx';
 import { elDia } from './ligas_util.jsx';
 import { Ban, Compartir, Fila, Filtro, Ico, Nomb, Paginas, Persona, Sigue, bajar } from './entidad_util.jsx';
+import { AltoFijo, enPaginas, lasLargas } from '../alto.jsx';
 
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 const DIA = ['un lunes', 'un martes', 'un miércoles', 'un jueves', 'un viernes', 'un sábado', 'un domingo'];
@@ -52,7 +53,7 @@ const escena = (liga, sv) => { const r = liga.d.r2; return r ? r + '/web/' + ((T
 const fondo = (liga, sv) => ({ '--f': 'url("' + escena(liga, sv) + '")' });
 const Logo = ({ liga, sv, c = '' }) => <img className={'px-lo ' + c} src={liga.logo(sv, !!c)} alt="" loading="lazy" width="256" height="256" />;
 
-function Avisame({ sv, c }) {
+export function Avisame({ sv, c }) {
   const dc = quienMira().dc;
   const svs = useSvsSigo(dc);
   const [nota, setNota] = useState('');
@@ -129,11 +130,19 @@ function Eventos({ liga, sv, D, P, ir }) {
     c && c.ant != null ? ['Avisa', antTxt(c.ant)] : null,
     c && (c.ins || {}).canal ? ['Para anotarte', /inscri/i.test(c.ins.canal) ? 'En su canal de inscripciones' : 'En su canal ' + canal(c.ins.canal)] : null,
   ].filter(Boolean);
-  const fila = (e, oro) => (
-    <li key={e.n}><button type="button" onClick={() => ir('llave/' + encodeURIComponent(e.n))}><b className={'gr ' + (oro ? 'o' : '')}>{e.gente}</b>{cara(e)}
+  const fila = (e, oro, hueco) => (
+    <li key={e.n}><button type="button" onClick={() => ir('llave/' + encodeURIComponent(e.n))}><b className={'gr ' + (oro ? 'o' : '')}>{e.gente}</b>{hueco ? <i className="px-a" /> : cara(e)}
       <span><strong>{nomEv(e.nom)}</strong>{oro ? fch(e.iso) : fc2(e.iso)}. {evU(e)}</span></button></li>
   );
   const los = NUMS[ult.length] || ult.length;
+  // elegir otra noche u otro mes no mueve la página: las demás van escondidas y sin fotos, para guardar el alto de la más larga
+  const noche = (e, hueco) => (
+    <>
+      <p className="px-le">{e.camp.slice(0, 4).map((k) => (hueco ? <i key={k} className="px-a" /> : <Persona key={k} k={liga.existe(k) ? k : ''} n={D.nombre(k)} />))}<span><b className="gr">{nomEv(e.nom)}</b>{fch(e.iso)}, {pl(e.gente, 'rapero', 'raperos')}. {evU(e)}.</span></p>
+      <button type="button" className="lk" onClick={() => ir('llave/' + encodeURIComponent(e.n))}>Ver la llave</button>
+    </>
+  );
+  const largas = lasLargas([''].concat(meses.length > 1 ? meses : []).flatMap((m) => enPaginas(D.evs.filter((e) => !m || mesDe(e.iso) === m), N)), (e) => nomEv(e.nom).length + evU(e).length);
   return (
     <section className="px-se" id="pfs2" aria-label="Sus eventos"><div className="an">
       <div className="px-tt"><h2 className="gr">Sus noches</h2><p>{ult.length > 1 ? 'Los últimos ' + los + '. El alto es la gente. Toca una.' : 'Su último evento.'}</p></div>
@@ -142,10 +151,7 @@ function Eventos({ liga, sv, D, P, ir }) {
           <button type="button" key={e.n} aria-pressed={i === sel} aria-label={nomEv(e.nom) + ', ' + e.gente + ' raperos'} onClick={() => setSel(i)}>
             <b>{e.gente}</b><i style={{ '--h': (100 * e.gente) / mx + '%' }} />{cara(e)}<span>{p ? p[2] : ''}<em> {p ? m3(p[1]) : ''}</em></span></button>); })}</div>
       ) : null}
-      <div className="px-fd" aria-live="polite">
-        <p className="px-le">{f.camp.slice(0, 4).map((k) => <Persona key={k} k={liga.existe(k) ? k : ''} n={D.nombre(k)} />)}<span><b className="gr">{nomEv(f.nom)}</b>{fch(f.iso)}, {pl(f.gente, 'rapero', 'raperos')}. {evU(f)}.</span></p>
-        <button type="button" className="lk" onClick={() => ir('llave/' + encodeURIComponent(f.n))}>Ver la llave</button>
-      </div>
+      <AltoFijo justo className="px-fd" aria-live="polite" otras={ult.map((e) => noche(e, true))}>{noche(f)}</AltoFijo>
       <div className="px-s2">
         <div>
           {llenas.length > 1 ? <><h3 className="gr">Las más llenas</h3><ul className="px-ev">{llenas.map((e) => fila(e, true))}</ul></> : null}
@@ -155,8 +161,8 @@ function Eventos({ liga, sv, D, P, ir }) {
           <div>
             <div className="px-fx"><h3 className="gr">Todos, {A.length}</h3>
               {meses.length > 1 ? <Filtro on={mes} poner={(m) => { setMes(m); setPag(0); }} L={[['', 'Toda la temporada']].concat(meses.map((m) => [m, cap(m3(Number(m.slice(5))))]))} /> : null}</div>
-            <ul className="px-ev">{A.slice(pag * N, pag * N + N).map((e) => fila(e))}</ul>
-            <Paginas p={pag} t={tot} ir={setPag} />
+            <AltoFijo justo como="ul" className="px-ev" otras={largas.map((L) => L.map((e) => fila(e, false, true)))}>{A.slice(pag * N, pag * N + N).map((e) => fila(e))}</AltoFijo>
+            <Paginas p={pag} t={tot} ir={setPag} guarda={D.evs.length > N} />
           </div>
         ) : null}
       </div>

@@ -182,7 +182,8 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar, burbuja, esti
     setQ('');
   };
   // lo que se tocó ya dice de qué es: la respuesta no repite el título
-  const tema = (id, sv) => { const r = responder(id, liga, sv); const p = POR_ID[id].t; sumar(p, r ? { ...r, t: r.t === p ? '' : r.t } : NOSE); };
+  const tit = (id) => (burbuja && burbuja.tit && burbuja.tit[id]) || POR_ID[id].t;
+  const tema = (id, sv) => { const r = (burbuja && burbuja.mio && burbuja.mio(id, liga)) || responder(id, liga, sv); const p = tit(id); sumar(p, r ? { ...r, t: r.t === p ? '' : r.t } : NOSE); };
   const ir = () => onCerrar(false);
 
   // con «Sólo contesto cosas de la Liga», las sugeridas ya van en la respuesta
@@ -196,22 +197,22 @@ export function Ulaya({ liga, pagina, oculta, onOcultar, onCerrar, burbuja, esti
     return (
       <section ref={caja} tabIndex={-1} className={'ulb-p ulb-bu' + (lista ? ' ya' : '') + (u ? ' con' : '')} style={estilo} role="dialog" aria-label="Pregúntale a ULAYA">
         <h2>{u ? u.p : burbuja.t}</h2>
-        <button type="button" className="ulb-x" aria-label="Cerrar" onClick={() => onCerrar(true)}><Ico n="cerrar" t={20} /></button>
+        <button type="button" className="ulb-x" aria-label="Cerrar" onClick={() => onCerrar(true)}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="3.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
         <div className="ulb-bh" ref={hilo} aria-live="polite">
           {u ? (
             <>
               <Respuesta r={u.r.t === u.p ? { ...u.r, t: '' } : u.r} sug={burbuja.temas.slice(0, 3)} onIr={ir} onTema={tema} onNinguna={() => { if (!pensando) aIA('No, es otra cosa', u.p, NOSE); }} />
               {pensando ? null : <div className="ulb-pi">
-                {otra ? <button type="button" className="ulb-q" onClick={() => tema(otra, '')}>{POR_ID[otra].t}</button> : null}
+                {otra ? <button type="button" className="ulb-q" onClick={() => tema(otra, '')}>{tit(otra)}</button> : null}
                 <button type="button" className="ulb-ot" onClick={() => setCasa(true)}>Otras dudas</button>
                 <button type="button" className="ulb-oc" onClick={() => onOcultar(!oculta)}>{oculta ? 'Mostrar mi botón' : 'Esconder mi botón'}</button>
               </div>}
             </>
-          ) : burbuja.temas.map((id) => <button key={id} type="button" className="ulb-q" onClick={() => tema(id, '')}>{POR_ID[id].t}</button>)}
+          ) : burbuja.temas.map((id) => <button key={id} type="button" className="ulb-q" onClick={() => tema(id, '')}>{tit(id)}</button>)}
         </div>
         {u ? null : <form className="ulb-bf" onSubmit={mandar}>
           <input ref={campo} value={q} onChange={(e) => setQ(e.target.value)} maxLength={160} placeholder="O escribe tu duda" aria-label="Escríbele tu duda a ULAYA" enterKeyHint="send" autoComplete="off" />
-          <button type="submit" aria-label="Preguntar" disabled={pensando}><Ico n="flecha" t={22} /></button>
+          <button type="submit" aria-label="Preguntar" disabled={pensando}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="3.5" /></svg></button>
         </form>}
       </section>
     );

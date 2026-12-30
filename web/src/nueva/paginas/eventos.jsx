@@ -15,6 +15,7 @@ import { DIAS_PLURAL, W, aDonde, armarCal, colorSv, conEscena, conPuesto, copiar
   gano, gcal, hacerEstado, horaDeMin, idMsg, ju, jugados, llaveDe, llaveEnVivo, lunesDe, mayus, mes3, miFila, nombreLl, nombreSv, pasaBusqueda, pl, pubsDe, quieto, suele,
   tintaSobre, tituloDe, tramoHoras, useBajarA, useLista, usePerfilesLiga } from './eventos_util.jsx';
 import { BotonAnotar, VentanaAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
+import { AltoFijo } from '../alto.jsx';
 import { BarraSonando, Grabaciones } from './eventos_grabaciones.jsx';
 import { VentanaLlave } from './eventos_llave.jsx';
 
@@ -45,9 +46,11 @@ function Hoy({ liga, hoy, est, estado, abrirAnotar, abrirLlave, verQuienes, baja
   const [sel, setSel] = useState('');
   const ultimas = useMemo(() => (hoy.length ? [] : liga.llavesPorFecha().filter((x) => liga.campeon(x).length).slice(0, 3)), [hoy.length, liga]);
   const c = hoy.find((x) => idEv(x) === sel) || hoy[0] || null;
+  const fondoSv = c ? c.sv : (ultimas[0] || {}).sv;
+  // lo de arriba, de cualquiera de los de hoy: los otros se dibujan escondidos y el cuadro guarda el alto del más largo
+  const texto = (c) => {
   const e = c ? est(c) : '';
   let cuerpo;
-  let fondoSv = c ? c.sv : (ultimas[0] || {}).sv;
   if (!c) {
     const s = suele(J, dowDe(hoyK), 1)[0];
     cuerpo = (
@@ -149,11 +152,14 @@ function Hoy({ liga, hoy, est, estado, abrirAnotar, abrirLlave, verQuienes, baja
     }
   }
   const largo = !c || (c && (est(c) === 'hecho' ? 20 : tituloDe(liga, c).length) > 17);
+  return { cls: 'ev-tx' + (largo ? ' lar' : ''), con: cuerpo };
+  };
+  const T0 = texto(c);
   return (
     <section className="ev-h" id="arriba" aria-label="Lo de hoy">
       <div className="ev-fo" aria-hidden="true">{escena(fondoSv) ? <img className="si" alt="" src={escena(fondoSv)} /> : null}</div>
       <div className="ev-an">
-        <div className={'ev-tx' + (largo ? ' lar' : '')}>{cuerpo}</div>
+        <AltoFijo justo className={T0.cls} otras={hoy.map(texto)}>{T0.con}</AltoFijo>
         <div className="ev-ho" role="group" aria-label={hoy.length ? 'Los eventos de hoy' : 'Los últimos eventos'}>
           {hoy.map((x) => {
             const ex = est(x);
@@ -248,7 +254,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
         data-d={k}>
         <b>{fd(k).getUTCDate()}</b>
         {G && !sog ? <i className="gr2" /> : null}
-        {s ? <span className="lo">{y && liga.yo ? <Cara k={liga.yo.k} n={liga.yo.n} t={40} className="ev-k tuy" /> : <Escudo sv={s} t={40} />}{sog ? <small className="oi">{G}</small> : n ? <small>+{n}</small> : null}</span> : null}
+        {s ? <span className="lo">{y && liga.yo ? <Cara k={liga.yo.k} n={liga.yo.n} t={0} className="ev-k tuy" /> : <Escudo sv={s} t={40} />}{sog ? <small className="oi">{G}</small> : n ? <small>+{n}</small> : null}</span> : null}
       </button>
     );
   };
@@ -495,10 +501,23 @@ function AsiTeFue({ liga, P, hayHoy, abrirLlave, bajarA, ir }) {
   const finales = mios.filter((m) => /ampeón/.test(m.puesto)).length, ganados = mios.filter((m) => m.puesto === 'Campeón').length;
   const nom = (m) => nombreLl(liga, (liga.d.llaves || {})[m.ll], m.e[0]);
   // tu nota de esa noche, si la llave la trae (`llaves_web.notas()`)
-  const Lx = (liga.d.llaves || {})[x.ll], mia = miFila(liga, Lx);
-  const nota = mia && Lx.notas && Lx.notas.v ? Lx.notas.v[limpio(mia[0]).toLowerCase()] : null;
-  const t = diaEv(x.e);
-  const k = t ? new Date(t).toISOString().slice(0, 10) : '';
+  const dicho = (x) => {
+    const Lx = (liga.d.llaves || {})[x.ll], mia = miFila(liga, Lx);
+    const nota = mia && Lx.notas && Lx.notas.v ? Lx.notas.v[limpio(mia[0]).toLowerCase()] : null;
+    const t = diaEv(x.e);
+    const k = t ? new Date(t).toISOString().slice(0, 10) : '';
+    return (k ? mayus(diaLargo(k)) + ', ' : '') + nombreSv(liga, x.e[1]) + '. ' + x.puesto + (nota ? ', con nota ' + String(nota).replace('.', ',') : '') + (x.pts ? ' y ' + num(x.pts) + ' puntos' : '') + '.';
+  };
+  const cuadro = (x) => (
+    <>
+      <Escudo sv={x.e[1]} t={48} className="ev-log" />
+      <div><b>{nom(x)}</b>{dicho(x)}</div>
+      <Boton tono="m" chico className="ev-bt" onClick={() => abrirLlave(x.ll)}>Ver la llave</Boton>
+      <button type="button" className="ev-lk" onClick={() => ir('r/' + encodeURIComponent(yo.k))}>Todo tu historial</button>
+    </>
+  );
+  // los tres de texto más largo alcanzan para saber cuánto puede medir
+  const largos = mios.slice().sort((a, b) => (nom(b) + dicho(b)).length - (nom(a) + dicho(a)).length).slice(0, 3);
   return (
     <section className="ev-tu" id="evtu" aria-labelledby="evt1"><div className="ev-an"><div>
       <div className="ev-tc"><h2 className="ev-tg" id="evt1">Así te fue</h2><p>{pl(mios.length, 'evento')} esta temporada. Llegaste a {pl(finales, 'final', 'finales')} y ganaste {ganados}.</p></div>
@@ -509,12 +528,7 @@ function AsiTeFue({ liga, P, hayHoy, abrirLlave, bajarA, ir }) {
         </div>
       </div>
       <p className="ev-ley">Cada barra es un evento: más alta, más lejos llegaste. En rosa, los que ganaste.</p>
-      <div className="ev-td" role="status">
-        <Escudo sv={x.e[1]} t={48} className="ev-log" />
-        <div><b>{nom(x)}</b>{k ? mayus(diaLargo(k)) + ', ' : ''}{nombreSv(liga, x.e[1])}. {x.puesto}{nota ? ', con nota ' + String(nota).replace('.', ',') : ''}{x.pts ? ' y ' + num(x.pts) + ' puntos' : ''}.</div>
-        <Boton tono="m" chico className="ev-bt" onClick={() => abrirLlave(x.ll)}>Ver la llave</Boton>
-        <button type="button" className="ev-lk" onClick={() => ir('r/' + encodeURIComponent(yo.k))}>Todo tu historial</button>
-      </div>
+      <AltoFijo className="ev-td" role="status" otras={largos.map(cuadro)}>{cuadro(x)}</AltoFijo>
     </div></div></section>
   );
 }
@@ -544,8 +558,9 @@ function Avisos({ liga, cal }) {
   const ICS = typeof location !== 'undefined' && !/^(localhost|127\.|\[::1\])/.test(location.hostname) ? location.host + '/calendario.ics' : 'underlegends.pages.dev/calendario.ics';
   const tactil = !!(W.matchMedia && W.matchMedia('(pointer: coarse)').matches);
   const android = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
-  let cuerpo = null;
-  if (e && C) {
+  const dentro = (e, quiero) => {
+    if (!e || !C) return null;
+    let cuerpo = null;
     const prendido = (sv) => (sv === e.pruebaSv ? !!e.prueba : e.todos || e.elegidos.includes(sv));
     const tocar = (sv) => {
       if (sv === e.pruebaSv || !prendido(sv)) { C.elegir(sv); return; }
@@ -578,18 +593,26 @@ function Avisos({ liga, cal }) {
         </>
       );
     }
-  }
-  return (
-    <div className="ev-av" id="evav">
-      {cuerpo}
-      {e && e.msg ? <p role="status">{e.msg}</p> : null}
+    return cuerpo;
+  };
+  const cuerpo = dentro(e, quiero);
+  // los otros estados, para que elegir o activar no mueva la página: sin activar, con uno y con ocho
+  const primeros = Object.keys(deA).sort((a, b) => deA[b] - deA[a]).slice(0, 8);
+  const falso = (activa, elegidos) => Object.assign({}, e, { soporta: true, negado: false, activa, todos: false, elegidos, svs: activa ? primeros.map((sv) => ({ sv })) : [], msg: '' });
+  const pie = (
       <div className="ev-cl">
         <b>{cuerpo ? 'O en tu calendario' : 'En tu calendario'}</b>
         {tactil ? null : <a className="ev-lk" href={'https://calendar.google.com/calendar/render?cid=' + encodeURIComponent('webcal://' + ICS)} target="_blank" rel="noopener">Google Calendar</a>}
         {android ? null : <a className="ev-lk" href={'webcal://' + ICS}>Calendario del iPhone</a>}
         <button type="button" className="ev-lk" aria-live="polite" onClick={async () => { setDijo((await copiar('https://' + ICS)) ? 'Enlace copiado' : 'No se pudo copiar'); setTimeout(() => setDijo(''), 2600); }}>{dijo || 'Copiar el enlace'}</button>
       </div>
-    </div>
+  );
+  return (
+    <AltoFijo className="ev-av" id="evav" otras={C && e && !e.negado ? [falso(false, []), falso(true, [primeros[0]]), falso(true, primeros)].map((f) => <>{dentro(f, new Set(f.activa ? [] : primeros))}{pie}</>) : []}>
+      {cuerpo}
+      {e && e.msg ? <p role="status">{e.msg}</p> : null}
+      {pie}
+    </AltoFijo>
   );
 }
 
@@ -608,15 +631,23 @@ function Cuando({ liga, J, cal }) {
   }, [J, liga]);
   const [sel, setSel] = useState('');
   const hc = sel || mejor;
-  let nota = null;
-  if (hc) {
+  const OR = useMemo(() => {
+    const o = {};
+    J.forEach((x) => { const y = x.c ? x.c : x; (liga.orgsDe(y.px && (y.px.org || y.px.os) ? y.px : y) || []).forEach((p) => { const n = limpio(p.f ? p.f.n : p.n); if (n) { const s = o[x.sv] = o[x.sv] || {}; s[n] = (s[n] || 0) + 1; } }); });
+    return Object.fromEntries(Object.keys(o).map((s) => [s, Object.keys(o[s]).filter((n) => o[s][n] > 1).sort((a, b) => o[s][b] - o[s][a]).slice(0, 3)]));
+  }, [J, liga]);
+  const dice = (hc) => {
+    if (!hc) return null;
     const [d, h] = hc.split('-').map(Number), l = C[hc] || [], c = {};
     l.forEach((x) => { c[x.sv] = (c[x.sv] || 0) + 1; });
     const s = Object.keys(c).sort((a, b) => c[b] - c[a]);
-    nota = l.length
-      ? <><b>{mayus(DIAS[d])}, de {h2(h)}.</b> Hubo {pl(l.length, 'evento')} en {pl(semanas, 'semana')}, {s.length > 1 ? 'sobre todo en ' : 'en '}{nombreSv(liga, s[0])}.</>
+    const q = OR[s[0]] || [];
+    return l.length
+      ? <><b>{mayus(DIAS[d])}, de {h2(h)}.</b> Hubo {pl(l.length, 'evento')} en {pl(semanas, 'semana')}, {s.length > 1 ? 'sobre todo en ' : 'en '}{nombreSv(liga, s[0])}.{q.length ? (q.length > 1 ? ' Ahí suelen organizar ' : ' Ahí suele organizar ') + ju(q) + '.' : ''}</>
       : <><b>{mayus(DIAS[d])}, de {h2(h)}.</b> A esa hora casi nunca hay. Buen momento para organizar el tuyo.</>;
-  }
+  };
+  const mide = Object.keys(C).sort((a, b) => C[b].length - C[a].length);
+  const muestra = mide.filter((k, n) => mide.findIndex((z) => (C[z][0] || {}).sv === (C[k][0] || {}).sv) === n).slice(0, 8);
   return (
     <section className="ev-cn" id="evcn" aria-labelledby="evn1"><div className="ev-an ev-ng">
       {max ? (
@@ -630,7 +661,7 @@ function Cuando({ liga, J, cal }) {
               return <button type="button" key={d + '-' + h} aria-pressed={hc === d + '-' + h} aria-label={DIAS[d] + ', de ' + h2(h) + ': ' + pl(n, 'evento')} style={{ '--f': f.toFixed(2), '--q': f > 0.61 ? '#000' : '#fff' }} onClick={() => setSel(d + '-' + h)}>{n || ''}</button>;
             })))}
           </div>
-          <p className="ev-nr" role="status">{nota}</p>
+          <AltoFijo como="p" className="ev-nr" role="status" otras={muestra.map(dice)}>{dice(hc)}</AltoFijo>
         </div>
       ) : <div className="ev-nz"><h2 className="ev-tg" id="evn1">Que no se te pase</h2></div>}
       <Avisos liga={liga} cal={cal} />
@@ -697,8 +728,16 @@ function dibujo(f) {
 function Formatos({ liga, nuevo, abrirLlave }) {
   const [fs, setFs] = useState('1 vs 1');
   const cuenta = (re) => (liga.d.formatos || []).filter((x) => x && x[0] && re.test(/^\d/.test(String(x[0])) ? formatoClave(x[0]) || String(x[0]) : String(x[0]))).reduce((a, x) => a + (Number(x[1]) || 0), 0);
-  const f = FORMATOS.find((x) => x[0] === fs);
-  const uno = liga.llavesPorFecha().find((ll) => liga.campeon(ll).length && (ll.rondas || []).length > 1 && f[3].test(formatoClave((ll.info || {}).mod) || String((ll.info || {}).mod || '')));
+  const deUno = (f) => liga.llavesPorFecha().find((ll) => liga.campeon(ll).length && (ll.rondas || []).length > 1 && f[3].test(formatoClave((ll.info || {}).mod) || String((ll.info || {}).mod || '')));
+  const cuadros = FORMATOS.map((f) => {
+    const uno = deUno(f);
+    return [f[0], (
+      <>
+        <div><svg viewBox="0 0 400 260" role="img" aria-label="Dibujo de cómo va una ronda" dangerouslySetInnerHTML={{ __html: dibujo(f[0]) }} /></div>
+        <div><p>{f[2]}</p>{uno ? <button type="button" className="ev-lk" onClick={() => abrirLlave(uno.n)}>Mira uno: {nombreLl(liga, uno)}</button> : null}</div>
+      </>
+    )];
+  });
   return (
     <section className="ev-fm" id="evfs" aria-labelledby="evf1"><div className="ev-an">
       <h2 className="ev-tg" id="evf1">{nuevo ? 'Tu primera vez' : '¿Cómo se compite?'}</h2>
@@ -713,10 +752,7 @@ function Formatos({ liga, nuevo, abrirLlave }) {
         <div className="ev-fl2" role="group" aria-label="Formatos">
           {FORMATOS.map((x) => <button type="button" key={x[0]} aria-pressed={x[0] === fs} onClick={() => setFs(x[0])}>{x[1]}{cuenta(x[3]) ? <small>{pl(cuenta(x[3]), 'evento')}</small> : null}</button>)}
         </div>
-        <div className="ev-fd">
-          <div><svg viewBox="0 0 400 260" role="img" aria-label="Dibujo de cómo va una ronda" dangerouslySetInnerHTML={{ __html: dibujo(fs) }} /></div>
-          <div><p>{f[2]}</p>{uno ? <button type="button" className="ev-lk" onClick={() => abrirLlave(uno.n)}>Mira uno: {nombreLl(liga, uno)}</button> : null}</div>
-        </div>
+        <AltoFijo className="ev-fd" otras={cuadros.map((x) => x[1])}>{cuadros.find((x) => x[0] === fs)[1]}</AltoFijo>
       </div>
     </div></section>
   );
@@ -804,7 +840,7 @@ export default function Eventos({ liga, ruta, ir }) {
   };
 
   return (
-    <div id="evm" ref={raiz}>
+    <main id="evm" ref={raiz}>
       <h1 className="ev-ocu">Eventos</h1>
       <Hoy liga={liga} hoy={hoy} est={est} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave} verQuienes={setQuienes} bajarA={bajarA} ir={ir} J={J} />
       <Calendario liga={liga} cal={cal} est={est} grab={grab} mios={mios} J={J} diaRuta={diaRuta} estado={estado} abrirAnotar={setAnotar} abrirLlave={abrirLlave}
@@ -823,9 +859,13 @@ export default function Eventos({ liga, ruta, ir }) {
         </div>
       </section>
       {llave == null ? <BarraSonando alTitulo={abrirLlave} /> : null}
-      <VentanaLlave liga={liga} n={llave} alCerrar={cerrarLlave} abrir={(n) => setLlave(String(n))} ir={ir} />
+      <VentanaLlave liga={liga} n={llave} alCerrar={cerrarLlave} abrir={(n) => setLlave(String(n))} ir={ir} aSuSitio={(r) => {
+        // la doble eliminación tiene su página: se deshace la entrada de esta ventana y se va para allá
+        abierta.current = null; setLlave(null);
+        if (history.state && history.state.ulLlave) { W.addEventListener('popstate', () => setTimeout(() => ir(r), 0), { once: true }); history.back(); } else ir(r);
+      }} />
       <VentanaAnotar liga={liga} c={anotar} estado={estado} alCerrar={() => setAnotar(null)} ir={ir} />
       <QuienesVan liga={liga} c={quienes} alCerrar={() => setQuienes(null)} />
-    </div>
+    </main>
   );
 }

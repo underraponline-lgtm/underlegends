@@ -1,5 +1,7 @@
 /* La burbuja de ULAYA, por página: su título y sus cuatro dudas. Las respuestas son las de siempre (`ulaya_temas.js`); acá sólo
    se elige cuáles se ofrecen. Los títulos salen de la maqueta. */
+import { limpio, num as miles } from '../liga.js';
+
 const LIBRE = 'Pregúntame lo que quieras';
 const T = {
   '': [LIBRE, 'cuando inscribirse practicar mi_puesto'],
@@ -49,6 +51,33 @@ const SIN = { '': 'primer_evento cuando verificarse liga', ranking: 'puntos tarj
 export function burbuja(partes, entro) {
   const a = String((partes || [])[0] || ''), b = String((partes || [])[1] || '');
   const k = T[a + '/' + b] ? a + '/' + b : T[a] ? a : '';
-  return { t: T[k][0], temas: ((!entro && SIN[k]) || T[k][1]).split(' ') };
+  return { t: T[k][0], mio: entro ? mio : null, tit: entro ? TITULO : { most_wanted: TITULO.most_wanted }, temas: ((!entro && SIN[k]) || T[k][1]).split(' ') };
 }
 export const TODAS = Object.values(T).map((x) => x[1]).concat(Object.values(SIN)).flatMap((x) => x.split(' '));
+
+/* LO TUYO (así contesta en el dibujo): con tu cuenta y tu puesto, dos dudas del Ranking se contestan con tus números. Sin
+   eso, `null`, y ULAYA contesta como siempre. `t` es cómo se pregunta en la burbuja. */
+const N1 = (n) => Number(n).toLocaleString('es', { maximumFractionDigits: 1 });
+export const TITULO = { mi_puesto: '¿Cuánto me falta para subir?', rangos: '¿Cómo subo de rango?', most_wanted: '¿Quiénes son los buscados?' };
+export function mio(id, liga) {
+  const f = liga && liga.yo;
+  if (!f || !f.pos) return null;
+  if (id === 'mi_puesto') {
+    const of = liga.oficiales(), i = of.findIndex((x) => x.k === f.k), de = of[i - 1];
+    if (i < 0) return null;
+    const x = !i ? 'Vas primero en la Temporada' + (of[1] ? ', con ' + miles(f.pts - of[1].pts) + ' puntos más que ' + limpio(of[1].n) : '') + '.'
+      : 'Vas ' + miles(f.pos) + '.º en la Temporada. ' + (de.pts > f.pts ? 'Te faltan ' + miles(de.pts - f.pts) + ' puntos para alcanzar a ' + limpio(de.n) + '.' : 'Vas empatado en puntos con ' + limpio(de.n) + '.');
+    return { id, x, b: ['Verme en el Ranking', '#/ranking'] };
+  }
+  if (id === 'rangos') {
+    const R = liga.d.rangos || [], i = R.findIndex((x) => x.r === f.rg), sc = Number(f.sc) || 0;
+    if (i < 0 || !sc) return null;
+    const sube = 'Sube quien llega a semis más seguido y gana eventos: cuenta cómo te va, no cuántos haces.';
+    if (!i) return { id, x: 'Estás en ' + f.rg + ', el rango más alto. ' + sube, b: ['Ver el Competitivo', '#/ranking/competitivo'] };
+    const falta = Math.max(0.1, R[i - 1].min - sc);
+    // el signo es el de su tarjeta Competitiva: cada tramo de A a D, en tercios (`subrango()` de 02_Competitivo/v2/gencomp.py)
+    const t = (sc - (R[i].min || 0)) / (R[i - 1].min - (R[i].min || 0)), signo = 'ABCD'.includes(f.rg) && f.rg.length === 1 ? (t < 1 / 3 ? '−' : t < 2 / 3 ? '' : '+') : '';
+    return { id, x: 'Estás en ' + f.rg + signo + ', a ' + N1(falta) + (N1(falta) === '1' ? ' punto' : ' puntos') + ' del rango ' + R[i - 1].r + '. ' + sube, b: ['Ver el Competitivo', '#/ranking/competitivo'] };
+  }
+  return null;
+}

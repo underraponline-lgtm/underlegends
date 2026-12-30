@@ -7,6 +7,7 @@ import { cobrarRacha } from '../racha.js';
 import camino from './camino.css?inline';
 import css from './ruleta.css?inline';
 import { RC, RD } from './ruleta_partes.js';
+import { Semana } from './semana.jsx';
 
 const pt = (a, q) => { const w = (a * Math.PI) / 180; return (128 + q * Math.sin(w)).toFixed(1) + ' ' + (128 - q * Math.cos(w)).toFixed(1); };
 const quieto = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -104,6 +105,7 @@ export function Ruleta({ liga, R, alCerrar }) {
             {msg ? <p role="status">{msg}</p> : null}
             <ol className="gr-s" aria-label={n + ' días seguidos'}>{[1, 2, 3, 4, 5, 6, 7].map((k) => <li key={k} className={k <= h ? 'si' : k === h + 1 && !cobro ? 'hoy' : undefined}>{k}</li>)}</ol>
             <p style={{ fontSize: 17 }}>{n ? 'Llevas ' + n + (n === 1 ? ' día seguido.' : ' días seguidos.') : 'Hoy es tu primer día.'}{H ? ' A los ' + H[0] + ' te llevas ' + String(H[1]).replace(/\B(?=(\d{3})+$)/g, '.') + ' Puntos de golpe.' : ''}</p>
+            <Semana />
           </div>
         </div>
       </div>

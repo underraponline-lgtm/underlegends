@@ -9,6 +9,7 @@ import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.js
 import { conCrewsVivas } from '../../crews.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Bandera, Cara, Escudo, Foto } from '../piezas.jsx';
+import { AltoFijo } from '../alto.jsx';
 import { cercaTx, gpsGuardado, guardarGps, km } from './plazas_util.jsx';
 import { miniatura, useCatalogo } from './videos_datos.jsx';
 import { pedirLista } from './eventos_util.jsx';
@@ -156,8 +157,10 @@ export function Rueda({ gente = 0, hablan = 0, yo }) {
   );
 }
 
-// ── rapea en la calle: las fechas más cerca de ti (Dlx, 28/12/2026), con el día en negro, y las ciudades arriba. Desde dónde: la
+// ── rapea en la calle: SÓLO lo que tienes cerca (Dlx, 28 y 29/12/2026: «únicamente lo que está cerca de ti»), con el día en negro.
+// Primero las que tienen fecha y después las que no, como en la maqueta; a más de `CERCA` km no se dibuja nada y se dice. Desde dónde: la
 // ubicación que diste, o la zona de tu conexión (`geo` de `/api/plazas`, la misma que usa Plazas). El permiso se pide sólo si lo tocas ──
+const CERCA = 300;
 export function Plazas({ liga, ir, d }) {
   const [ciu, setCiu] = useState('');
   const [cerca, setCerca] = useState(true);
@@ -179,11 +182,22 @@ export function Plazas({ liga, ir, d }) {
     todas.forEach(({ p, km: x }) => { const c = limpio(p.ciudad || ''); if (c) { n[c] = (n[c] || 0) + 1; k[c] = Math.min(k[c] === undefined ? Infinity : k[c], x === null ? Infinity : x); } });
     return Object.keys(n).sort((a, b) => (k[a] === k[b] ? 0 : k[a] - k[b]) || n[b] - n[a] || a.localeCompare(b)).slice(0, 4);
   }, [todas]);
-  if (!todas.length) return null;
-  let filas = ciu ? todas.filter(({ p }) => limpio(p.ciudad || '') === ciu) : todas;
-  // de cada plaza, su próxima fecha: si no, la de al lado llenaba las cuatro
+  // las que quedan cerca y todavía no anunciaron fecha, las más activas primero
+  const sinFecha = useMemo(() => {
+    if (!d || !yo) return [];
+    const con = new Set(todas.map((x) => x.p.ig)), hace = (p) => (liga.ahora - new Date((p.ultimo || '2000-01-01') + 'T12:00:00Z').getTime()) / 864e5;
+    return (d.plazas || []).filter((p) => p && p.ig && !con.has(p.ig) && Number.isFinite(p.lat) && Number.isFinite(p.lng) && hace(p) < 120)
+      .map((p) => ({ e: { ig: p.ig, fecha: '' }, p, km: km(yo, p) })).filter((x) => x.km <= CERCA).sort((a, b) => a.km - b.km).slice(0, 4);
+  }, [d, liga, yo, todas]);
+  if (!d || !(d.plazas || []).length) return null;
+  const pais = liga.yo && liga.yo.cc ? String(liga.yo.cc).toLowerCase() : '';
   const desde = !ciu && cerca && !!yo;
-  if (desde) filas = filas.filter((x, i) => x.km !== null && filas.findIndex((y) => y.e.ig === x.e.ig) === i).sort((a, b) => a.km - b.km);
+  // de cada plaza, su próxima fecha: si no, la de al lado llenaba las cuatro
+  const una = (L) => L.filter((x, i) => L.findIndex((y) => y.e.ig === x.e.ig) === i);
+  const deCiudad = (c) => todas.filter(({ p }) => limpio(p.ciudad || '') === c).slice(0, 4);
+  let filas = ciu ? deCiudad(ciu)
+    : yo ? una(todas).filter((x) => x.km !== null && x.km <= CERCA).concat(sinFecha)
+      : una(todas).filter(({ p }) => pais && p.cc === pais);
   filas = filas.slice(0, 4);
   const pedir = () => {
     setCiu('');
@@ -197,7 +211,23 @@ export function Plazas({ liga, ir, d }) {
     }, () => setPide('no'), { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   };
   const nota = pide === 'va' ? 'Buscando dónde estás' : pide === 'no' ? 'No pudimos ver tu ubicación. ' + (zona ? 'Vamos por tu conexión.' : 'Elige una ciudad.')
-    : !desde || !filas.length ? '' : filas[0].km > 300 ? 'Cerca de ti no hay fechas anotadas. Éstas son las que te quedan más cerca.' : gps ? '' : 'Por tu conexión, más o menos.';
+    : ciu ? '' : !yo ? (filas.length ? 'Las de tu país. Toca «Cerca de mí» y ves las de tu zona.' : 'Toca «Cerca de mí» y te mostramos las de tu zona.')
+      : !filas.length ? 'Todavía no hay plazas anotadas cerca de ti. En el mapa están todas las demás.' : gps ? '' : 'Por tu conexión, más o menos.';
+  // `hueco`: la misma fila sin el logo, escondida, para guardar el alto de la ciudad más larga
+  const fila = ({ e, p, hoy, km: k }, hueco) => {
+    const [a, m, dd] = (e.fecha || '2026-01-01').split('-').map(Number);
+    const sem = new Date(Date.UTC(a, m - 1, dd)).getUTCDay();
+    const donde = [e.hora === '23:59' ? '' : e.hora, e.lugar || p.ciudad].filter(Boolean).map((x) => limpio(String(x))).join(', ');
+    const logo = /^https:\/\//.test(String(p.logo || ''));
+    return (
+      <li key={e.ig + e.fecha}><button type="button" onClick={() => ir('plazas/' + encodeURIComponent(e.ig))}>
+        <span className={'fec' + (!e.fecha ? ' no' : hoy ? ' ya' : '')}>{!e.fecha ? <b>Sin<br />fecha</b> : hoy ? <b>Hoy</b> : <>{DIA_CORTO[sem]}<b>{dd}</b>{MES_CORTO[m - 1]}</>}</span>
+        <span className="inf"><b>{limpio(p.nombre || '')}</b><small>{donde}</small>{k !== null ? <strong>{mayus(cercaTx(k).replace(' de ti', ''))}</strong> : PAIS[p.cc] ? <strong>{PAIS[p.cc]}</strong> : null}</span>
+        {!logo ? null : hueco ? <i className="log" /> : <Foto className="log" src={p.logo} />}
+      </button></li>
+    );
+  };
+  const lista = (n, L, hueco) => <>{n ? <p className="lb-plz" role={hueco ? undefined : 'status'}>{n}</p> : null}<ul>{L.map((x) => fila(x, hueco))}</ul></>;
   return (
     <section className="pla pap cla" aria-label="Rapea en la calle">
       <i className="ras" style={{ top: -43 }} />
@@ -210,19 +240,7 @@ export function Plazas({ liga, ir, d }) {
           {ciudades.length ? <span className="ocu">o elige una ciudad</span> : null}
           {ciudades.map((c) => <button key={c} type="button" aria-pressed={ciu === c} onClick={() => setCiu(ciu === c ? '' : c)}>{c}</button>)}
         </div>
-        {nota ? <p className="lb-plz" role="status">{nota}</p> : null}
-        <ul id="plz">{filas.map(({ e, p, hoy, km: k }) => {
-          const [a, m, dd] = e.fecha.split('-').map(Number);
-          const sem = new Date(Date.UTC(a, m - 1, dd)).getUTCDay();
-          const donde = [e.hora, e.lugar || p.ciudad].filter(Boolean).map((x) => limpio(String(x))).join(', ');
-          return (
-            <li key={e.ig + e.fecha}><button type="button" onClick={() => ir('plazas')}>
-              <span className={'fec' + (hoy ? ' ya' : '')}>{hoy ? <b>Hoy</b> : <>{DIA_CORTO[sem]}<b>{dd}</b>{MES_CORTO[m - 1]}</>}</span>
-              <span className="inf"><b>{limpio(p.nombre || '')}</b><small>{donde}</small>{k !== null ? <strong>{mayus(cercaTx(k))}</strong> : PAIS[p.cc] ? <strong>{PAIS[p.cc]}</strong> : null}</span>
-              {/^https:\/\//.test(String(p.logo || '')) ? <Foto className="log" src={p.logo} /> : null}
-            </button></li>
-          );
-        })}</ul>
+        <AltoFijo justo className="lb-fij" otras={filas.length ? ciudades.map((c) => lista(pide ? nota : '', deCiudad(c), true)) : []}>{lista(nota, filas)}</AltoFijo>
       </div>
       <i className="ras ab" style={{ bottom: -43 }} />
     </section>
@@ -526,11 +544,8 @@ export function LosQueMandan({ liga, ir }) {
   }, [liga, G, cc, yo, miCrew]);
   if (!tablas.length) return null;
   const T = tablas.find((t) => t.id === sel) || tablas[0];
-  const mi = T.L.findIndex((x) => x.mia), mia = T.L[mi];
-  // los tres primeros siempre; si vas más abajo, tú y quien tienes justo arriba. Sin puesto todavía, los cinco primeros
-  const filas = T.L.slice(0, mi < 0 && !T.fin ? 5 : 3), cerca = mi > 2 ? T.L.slice(Math.max(3, mi - 1), mi + 1) : [];
-  const falta = (x) => {
-    const a = T.L[T.L.indexOf(x) - 1];
+  const falta = (x, L) => {
+    const a = L[L.indexOf(x) - 1];
     if (!a || x.q === undefined) return 'Vas primero';
     const d = a.q - x.q;
     if (x.crew) return 'Es la tuya. ' + (d > 0 ? 'Le faltan ' + num(d) + ' para pasar a ' + a.n : 'Va igual que ' + a.n);
@@ -542,14 +557,28 @@ export function LosQueMandan({ liga, ir }) {
   const f0 = T.cara || (rey && rey.k ? liga.T[rey.k] : null), kc = f0 ? f0.k : '';
   const carta = f0 && T.carta ? ((f0.c || []).includes(T.carta) ? T.carta : liga.cartaDe(kc)) : '';
   const src = carta ? liga.cartaUrl(kc, carta, true) : null;
-  const fila = (x) => (
+  const fila = (x, L, hueco) => (
     <li key={x.id} className={x.mia ? 'mio' : undefined}>
       <b>{x.p}</b>
-      {x.bandera ? <Bandera cc={x.cc} className="bnd" /> : x.crew ? <EscudoCrew logo={x.crew.logo} nombre={x.n} sigla={x.crew.sigla} className="lb-ecr" /> : <CaraFila x={x} />}
-      <span><button type="button" className="lb-nom" onClick={() => ir(x.ir)}>{x.mia && !x.crew ? 'Tú' : x.n}</button>{x.mia ? <small>{falta(x)}</small> : null}</span>
+      {hueco ? <i /> : x.bandera ? <Bandera cc={x.cc} className="bnd" /> : x.crew ? <EscudoCrew logo={x.crew.logo} nombre={x.n} sigla={x.crew.sigla} className="lb-ecr" /> : <CaraFila x={x} />}
+      <span><button type="button" className="lb-nom" onClick={() => ir(x.ir)}>{x.mia && !x.crew ? 'Tú' : x.n}</button>{x.mia ? <small>{falta(x, L)}</small> : null}</span>
       <b>{x.v}</b>
     </li>
   );
+  // los tres primeros siempre; si vas más abajo, tú y quien tienes justo arriba. Sin puesto todavía, los cinco primeros.
+  // Los demás rankings van escondidos y sin fotos: guardan el alto del más largo, y pasar de uno a otro no mueve la página
+  const cuerpo = (t, hueco) => {
+    const mi = t.L.findIndex((x) => x.mia);
+    const filas = t.L.slice(0, mi < 0 && !t.fin ? 5 : 3), cerca = mi > 2 ? t.L.slice(Math.max(3, mi - 1), mi + 1) : [];
+    return (<>
+        <p className="exp">{t.carga ? 'Cargando la tabla.' : t.x}</p>
+        <ol className="tab">
+          {filas.map((x) => fila(x, t.L, hueco))}
+          {cerca.length || t.fin ? <li className="sal" aria-hidden="true" /> : null}
+          {cerca.map((x) => fila(x, t.L, hueco))}
+          {t.fin ? fila(t.fin, t.L, hueco) : null}
+        </ol></>);
+  };
   return (
     <section className="ran"><div className={'an' + (src || rey ? '' : ' lb-sin-rey')}>
       {src ? <button type="button" className="rey" aria-label={'El perfil de ' + rey.n + ', en el primer puesto'} onClick={() => ir(rey.ir)}><Foto src={src} alt={rey.n + ', primero'} /></button>
@@ -564,13 +593,7 @@ export function LosQueMandan({ liga, ir }) {
         <div className="cua" id="cua" role="group" aria-label="Qué ranking">
           {tablas.map((t) => <button key={t.id} type="button" id={t.id === 'pai' ? 'pai' : undefined} aria-pressed={t === T} onClick={() => setSel(t.id)}>{t.t}</button>)}
         </div>
-        <p className="exp" id="exp">{T.carga ? 'Cargando la tabla.' : T.x}</p>
-        <ol className="tab" id="tab">
-          {filas.map(fila)}
-          {cerca.length || T.fin ? <li className="sal" aria-hidden="true" /> : null}
-          {cerca.map(fila)}
-          {T.fin ? fila(T.fin) : null}
-        </ol>
+        <AltoFijo justo className="lb-fij" otras={tablas.map((t) => cuerpo(t, true))}>{cuerpo(T)}</AltoFijo>
       </div>
     </div></section>
   );

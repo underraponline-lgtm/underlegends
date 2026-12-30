@@ -52,8 +52,15 @@ export function useCabe(n) {
       const e = h.current;
       if (!e) return;
       e.style.fontSize = '';
-      const f = e.clientWidth / Math.max(1, e.scrollWidth);
-      if (f < 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * f * 0.995) + 'px';
+      // ⚠️ la cuenta es la del artifact, tal cual: el ancho del nombre va con el zoom de las pantallas anchas y el de su casilla no,
+      // así que ahí el nombre deja un poco más de aire a la derecha. Es lo aprobado
+      if (!e.classList.contains('px-no')) {
+        const f = e.clientWidth / Math.max(1, e.scrollWidth);
+        if (f < 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * f * 0.995) + 'px';
+        return;
+      }
+      const w = e.clientWidth, m = Math.max(1, ...Array.from(e.children).map((s) => { s.style.width = 'max-content'; const x = s.getBoundingClientRect().width; s.style.width = ''; return x; }));
+      if (m > w) e.style.fontSize = Math.floor(((parseFloat(getComputedStyle(e).fontSize) * w) / m) * 0.99) + 'px';
     };
     medir();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);

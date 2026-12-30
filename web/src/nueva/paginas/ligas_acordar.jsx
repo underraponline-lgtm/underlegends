@@ -69,6 +69,12 @@ function Cuadro({ liga, m, l, n, ocupadas, suele, pide }) {
       {/* el estado más alto va siempre debajo, invisible: tocar no mueve la página */}
       <div className="az-v">
         {elige(e === 'pon')}
+        <div className="az-b no" aria-hidden="true" inert=""><p>Le llegó a {n}. Te suena la campana cuando toque una.</p>
+          <div className="az-3">{[0, 1, 2].map((i) => <span key={i}>Mañana<b className="gr">12 PM</b></span>)}</div>
+          <div className="az-f"><span className="lk">Cambiar las horas</span></div></div>
+        <div className="az-b ok no" aria-hidden="true"><p>{n} tocó una. Quedaron para:</p><b className="gr az-ok">Mañana, 12 PM</b>
+          <p>Les avisamos media hora antes. Vale si la rapean en un evento antes del cierre.</p>
+          <div className="az-f"><span className="lk">Ponerla en mi calendario</span><span className="lk">Cambiar la hora</span></div></div>
         {e === 'toca' ? (
           <div className="az-b"><p>{n} te propone {vivas.length === 1 ? 'una hora. Tócala y queda.' : enPalabras(vivas.length) + ' horas. Toca una y queda.'}</p>
             <div className="az-3">{vivas.map((t) => <button key={t} type="button" disabled={va} onClick={() => mando({ si: t })}>{P(t)}</button>)}</div>

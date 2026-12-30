@@ -38,7 +38,7 @@
 .en .lis[hidden]{display:none}
 .en .lis nav{display:grid;justify-items:start}
 .en .lis .gr{font-size:min(17vw,10.5svh,104px);line-height:1;min-height:48px;color:#fff;transition:color .15s,translate .2s var(--sale)}
-.en .lis .gr:hover,.en .lis .gr:focus-visible{color:var(--v);translate:10px 0}
+.en .lis .gr:focus-visible{color:var(--v);translate:10px 0}@media(hover:hover){.en .lis .gr:hover{color:var(--v);translate:10px 0}}
 .en .bar img{height:46px;width:auto}
 .en .bar .ma{display:flex;align-items:center;gap:12px;font-weight:900;font-stretch:118%;font-size:19px;line-height:1;margin-right:12px}
 .en .bar nav{display:flex;gap:26px;margin-right:auto;font-weight:800}
@@ -212,6 +212,7 @@
 .en .pie.ya .vio{display:none}
 .en .vio{margin-bottom:14px;font-size:16px;gap:9px;white-space:nowrap}
 .en .lgs :is(img,.log){width:32px;height:32px}
+.en .acc{gap:14px;flex-wrap:wrap}
 .en .bat>.vel{display:none!important}
 .en .let{top:86px;height:auto;flex-direction:column;align-items:center;gap:0;padding:0!important;font-size:calc(34*var(--u))}
 .en .esc:after{inset:calc(var(--ar) + 46*var(--u)) 0 0;background:linear-gradient(transparent,#030304 calc(34*var(--u)))}
@@ -240,9 +241,11 @@
 .en .op>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);opacity:0;transition:opacity .3s}
 .en .op>.fo{object-position:var(--p,50% 50%)}
 .en .op>video.ve{opacity:1}
-@media(min-width:1420px){.en>section{zoom:1.08}}
-@media(min-width:1520px){.en>section{zoom:1.16}}
-@media(min-width:1620px){.en>section{zoom:1.25}}
+/* `.fi` de base.css es la fila de una lista (relleno, raya de arriba): a las figuras de la portada las achicaba */
+.en .fi{display:block;padding:0;border:0;min-height:0;gap:normal}
+@media(min-width:1420px){.en>:is(section,.cor){zoom:1.08}}
+@media(min-width:1520px){.en>:is(section,.cor){zoom:1.16}}
+@media(min-width:1620px){.en>:is(section,.cor){zoom:1.25}}
 
 /* 2. qué quieres hacer */
 .en .pue{padding-block:clamp(56px,5vw,76px) clamp(84px,8vw,116px);position:relative}
@@ -410,11 +413,11 @@
 .en .mia{aspect-ratio:479/700;padding:44px 20px 20px;display:flex;flex-direction:column;justify-content:space-between;background:#0f0f12;color:#fff;box-shadow:0 0 0 10px var(--m),14px 18px 0 10px rgba(3,3,4,.8);text-align:center}
 .en .mia .gr{font-size:clamp(58px,11vw,150px);text-align:left}
 .en .mia svg{width:66%;margin:auto auto 14px;display:block;color:var(--m)}
-.en .mia b{font-weight:900;font-stretch:118%;font-size:clamp(18px,2vw,26px);line-height:1.05;overflow-wrap:anywhere;display:block;text-transform:uppercase}
+.en .mia b{font-weight:900;font-stretch:118%;text-align:center;font-size:clamp(20px,2.1vw,28px);line-height:1.05;overflow-wrap:anywhere;display:block;text-transform:uppercase}
 .en .mia small{display:block;font-size:17px;font-weight:700;line-height:1.3;margin-top:8px}
 
 /* 8. antes de entrar */
-.en .pre{position:relative;padding:clamp(30px,4vw,56px) 0 clamp(92px,9vw,130px)}
+.en .pre{overflow:clip visible;position:relative;padding:clamp(30px,4vw,56px) 0 clamp(92px,9vw,130px)}
 .en .not{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px;margin-top:clamp(30px,4vw,50px)}
 .en .no{position:relative;padding:26px 26px 24px;background:#fff;color:#111;rotate:var(--r)}
 .en .no h3{font-size:21px;font-weight:800;line-height:1.25}

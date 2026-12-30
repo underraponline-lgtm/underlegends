@@ -165,7 +165,7 @@
 .nv-fl .ge button[aria-pressed=true]{--k:var(--v)}
 .nv-fl .ge button[aria-pressed=true]{color:#fff}
 .nv-fl .ge .gz-vo i{opacity:1}
-.nv-fl .gw-b:not([disabled]):hover{background:#ff2b87}
+@media(hover:hover){.nv-fl .gw-b:not([disabled]):hover{background:#ff2b87}}
 .nv-fl .gw.gw{inset:0;margin:auto;border-radius:0;translate:none;rotate:none;scale:none}
 .nv-fl .gw button.gw-b{text-align:center;padding:0 30px;font-size:30px;min-height:58px;width:auto}
 .nv-fl .gw .ge button{background:#24242c;color:#fff}
@@ -298,7 +298,7 @@
 .nv-fl .ulr-d .u-ar small{font-size:16px;font-weight:500;color:#44444b;overflow-wrap:anywhere}
 .nv-fl .ulr-d .u-ar:focus-within{outline:3px solid #111;outline-offset:3px}
 .nv-fl .ulr-d .u-en{height:52px;padding:0 20px;background:var(--m);color:#fff;text-align:center;justify-content:center}
-.nv-fl .ulr-d .u-en:hover{background:#c30d60}
+@media(hover:hover){.nv-fl .ulr-d .u-en:hover{background:#c30d60}}
 .nv-fl .ulr-d .u-er{margin:0;color:#a80a4e;font-weight:700}
 .nv-fl .ulr-d .u-er:empty{display:none}
 .nv-fl .ulr-d :focus-visible{outline:3px solid #111;outline-offset:3px}
@@ -414,6 +414,10 @@
 @media(max-width:740px){
 .nv-fl.f-ula .flo{bottom:calc(158px + var(--sb,0px))}
 .nv-fl.f-ula .cir{bottom:calc(224px + var(--sb,0px))}
+/* el Lobby en el celular: la columna entera sube, para que ULAYA no tape el botón de lo próximo (29/12/2026) */
+.nv:has(.nv-fl.f-lob) .cab .ula.ula-lob{bottom:calc(158px + var(--sb,0px))}
+.nv-fl.f-lob .flo{bottom:calc(230px + var(--sb,0px))}
+.nv-fl.f-lob .cir{bottom:calc(296px + var(--sb,0px))}
 }
 /* la votación que abre Dlx: decir por qué, después de votar */
 .nv-fl .ge-t{display:grid;gap:10px;margin-top:14px}

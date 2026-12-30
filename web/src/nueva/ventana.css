@@ -8,7 +8,7 @@
 .fdw *{box-sizing:border-box}
 .fdw .fd-x{position:absolute;right:14px;top:14px;width:52px;height:52px;background:#0b0b0d;color:#fff;display:grid;place-items:center;z-index:9;border:0}
 .fdw .fd-x svg{width:24px;height:24px}
-.fdw .fd-x:hover{background:var(--m)}
+@media(hover:hover){.fdw .fd-x:hover{background:var(--m)}}
 .fdw .fd-v{grid-row:1/3;contain:size;position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;background:var(--fv,#29b298);color:#0b0b0c}
 .fdw .fd-v:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,rgba(3,3,4,.2) 0 3.4px,transparent 4px) 0 0/19px 19px;mask:linear-gradient(transparent 12%,#000);-webkit-mask:linear-gradient(transparent 12%,#000)}
 .fdw.ka .fd-v{--fv:#ffd84d}

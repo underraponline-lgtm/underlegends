@@ -6,7 +6,7 @@ import { comentar } from '../comentarios.jsx';
 import { ERR_LIBRE, libreAccion, pedirLibres, useLibres } from '../libres.js';
 import { limpio, utc } from '../liga.js';
 import { errExtra, extra } from './extras.js';
-import { Cara } from './piezas.jsx';
+import { Cara, Escudo } from './piezas.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const DIA = 864e5;
@@ -15,11 +15,18 @@ const GENTE = ['seguido', 'seguidor', 'aplauso', 'comentario', 'tuvideo', 'ref',
 const pideDupla = (x) => /^dup:/.test(x.clave) && /piden/i.test(x.titulo) && !!x.cara;
 // «se:fin:»: una fecha de tu liga por marcar en tu panel
 const de = (x) => (pideDupla(x) || x.tipo === 'calificar' || /^se:fin:/.test(x.clave) ? 'h' : GENTE.includes(x.tipo) || /^dup:/.test(x.clave) ? 'g' : 'l');
+/** De qué servidor es un aviso sin cara: el de un evento lleva el id del anuncio; el de una batalla de liga y «El Inicio de un
+ * servidor», su sigla adelante. Si no se sabe, el dragón de la Liga */
+const svDe = (x, liga) => {
+  const ev = /^an:([0-9]{15,22})/.exec(x.clave), e = ev && (liga.d.calendario || []).find((c) => String(c.link || '').endsWith('/' + ev[1]));
+  const s = e ? e.sv : (/\/(?:sv|servidor)\/([A-Za-z0-9]{2,6})(?:[/?#]|$)/.exec(x.url || '') || [])[1];
+  return s && liga.logo(String(s).toUpperCase()) ? String(s).toUpperCase() : '';
+};
 const sinEmoji = (s) => String(s || '').replace(/^(\p{Extended_Pictographic}\uFE0F?\s*)+/u, '');
 /** La publicación de un aviso de alguien que sigues (`sg:<id>`) o de un comentario (`cm:`/`cmr:<id>`) */
 const pub = (x, re) => { const m = re.exec(x.clave); return m ? m[1] : ''; };
 
-function Acciones({ x, liga, alHecho }) {
+function Acciones({ x, liga, alHecho, abrir }) {
   const [abre, setAbre] = useState(false), [tx, setTx] = useState(''), [va, setVa] = useState(false), [msg, setMsg] = useState('');
   const A = W.APLAUSOS || {}, sg = pub(x, /^sg:([0-9a-f]{12})$/), cm = pub(x, /^cmr?:([0-9a-f]{12})$/);
   const n = x.cara ? limpio(liga.nombreDe(x.cara)) : '';
@@ -36,6 +43,8 @@ function Acciones({ x, liga, alHecho }) {
     };
     return <div className="av-a"><button type="button" className="uno" disabled={va} onClick={() => di('si')}>Ir juntos</button><button type="button" disabled={va} onClick={() => di('no')}>Ahora no</button>{msg ? <p role="alert">{msg}</p> : null}</div>;
   }
+  // calificar el evento se hace en su página: el botón lleva ahí
+  if (/^cal:/.test(x.clave) && x.url) return <div className="av-a"><button type="button" className="uno" onClick={() => abrir(x.url)}>Calificarlo</button></div>;
   if (!cm) return null;
   if (!abre) return <div className="av-a"><button type="button" className="uno" onClick={() => setAbre(true)}>Responder</button></div>;
   const manda = async (e) => {
@@ -82,8 +91,10 @@ export default function Avisos({ B, liga, dc, ir, cerrar, rutaDe }) {
   const items = ((B && B.items) || []).filter((x) => !mias.has(x.clave)).slice(0, 40);
   const hacer = items.filter((x) => de(x) === 'h' && !hechos[x.clave] && liga.ahora - x.t < 3 * DIA), nH = libres.length + hacer.length;
   const ve = (x) => fil === 't' || (fil === 'h' ? hacer.includes(x) || !!hechos[x.clave] : (de(x) === 'h' ? 'g' : de(x)) === fil);
-  const dias = [], hoy = liga.diaClave(liga.ahora);
-  items.filter(ve).forEach((x) => {
+  const dias = [], hoy = liga.diaClave(liga.ahora), arriba = (x) => de(x) === 'h' && liga.ahora - x.t < 3 * DIA;
+  // lo que te toca hacer va junto y primero, también después de contestarlo; lo demás, por día
+  const hagan = items.filter((x) => arriba(x) && ve(x));
+  items.filter((x) => ve(x) && !arriba(x)).forEach((x) => {
     const k = liga.diaClave(new Date(x.t)), viejo = liga.ahora - x.t > 7 * DIA, t = k === hoy ? 'Hoy' : viejo ? 'Antes' : k === liga.diaClave(new Date(liga.ahora - DIA)) ? 'Ayer' : 'El ' + liga.fechaLarga(new Date(x.t)).split(' ')[0];
     const g = dias.find((d) => d[0] === t); if (g) g[1].push(x); else dias.push([t, [x]]);
   });
@@ -95,17 +106,16 @@ export default function Avisos({ B, liga, dc, ir, cerrar, rutaDe }) {
           {!leido && items.some((x) => !x.visto) ? <button type="button" className="av-l" onClick={() => setLeido(true)}>Marcar todo como visto</button> : null}</div>
       )}
       {!listo ? <p className="gra" role="status">Cargando tus avisos</p> : vacio ? <p className="gra">Aquí te llega lo tuyo: quién te reta, cuándo te toca y qué ganaste. Por ahora no hay nada.</p> : null}
-      {libres.length && (fil === 't' || fil === 'h') ? <><h3>Por hacer</h3><ul>{libres.map((x) => <Libre key={x.id} x={x} yo={LB.yo} liga={liga} abrir={abrir} />)}</ul></> : null}
-      {dias.map(([t, L]) => (
-        <div key={t}><h3>{t}</h3><ul>{L.map((x) => (
+      {(hagan.length ? [['Para hacer', hagan]] : libres.length && (fil === 't' || fil === 'h') ? [['Para hacer', []]] : []).concat(dias).map(([t, L]) => (
+        <div key={t}><h3>{t}</h3><ul>{t === 'Para hacer' && (fil === 't' || fil === 'h') ? libres.map((x) => <Libre key={x.id} x={x} yo={LB.yo} liga={liga} abrir={abrir} />) : null}{L.map((x) => (
           <li key={x.clave} className={hechos[x.clave] ? 'av-ok' : undefined}><button type="button" className="fi" onClick={() => abrir(x.url)}>
-            {x.cara ? <Cara k={x.cara} t={54} /> : <img src="/ul.png" alt="" className="cua2" loading="lazy" />}
+            {x.cara ? <Cara k={x.cara} t={54} /> : svDe(x, liga) ? <Escudo sv={svDe(x, liga)} t={54} /> : <img src="/ul-blanco.png" alt="" className="ul-b" loading="lazy" />}
             <span><b>{sinEmoji(x.titulo)}</b>{x.cuerpo || ''}</span>
             {!x.visto && !leido && !hechos[x.clave] ? <i className="nue">Nuevo</i> : null}
-          </button><Acciones x={x} liga={liga} alHecho={(c) => setHechos((h) => Object.assign({}, h, { [c]: 1 }))} /></li>
+          </button><Acciones x={x} liga={liga} abrir={abrir} alHecho={(c) => setHechos((h) => Object.assign({}, h, { [c]: 1 }))} /></li>
         ))}</ul></div>
       ))}
-      {listo && !vacio && !dias.length && !(libres.length && fil === 'h') ? <p className="gra">{fil === 'h' ? 'No te falta nada por hacer.' : 'Nada por aquí en estos días.'}</p> : null}
+      {listo && !vacio && !dias.length && !hagan.length && !(libres.length && (fil === 't' || fil === 'h')) ? <p className="gra">{fil === 'h' ? 'No te falta nada por hacer.' : 'Nada por aquí en estos días.'}</p> : null}
       <button type="button" className="lk" onClick={() => { cerrar(); ir('avisos'); }}>Elegir qué me avisan</button>
     </div>
   );

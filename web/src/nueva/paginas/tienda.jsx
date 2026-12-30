@@ -90,7 +90,7 @@ export default function Tienda({ liga, ruta, ir }) {
   useFotosVivas(raiz);
   useTiendaViva(raiz, movil);
   const [sel0, setSel] = useState('');
-  const [vhi, setVhi] = useState(false);
+  const aHist = !!(ruta && ruta.partes && ruta.partes[0] === 'historias'), [vhi, setVhi] = useState(aHist);
   const [hoja, setHoja] = useState(null);   // { tipo: 'combo' | 'regalar' | 'deshacer' | 'precio' | 'promo' | 'aka', … }
   const [va, setVa] = useState('');
   const [mal, setMal] = useState(null);     // [de qué, qué pasó]
@@ -142,6 +142,8 @@ export default function Tienda({ liga, ruta, ir }) {
     const t = setTimeout(() => { const e = raiz.current && raiz.current.querySelector('#tdca'); if (e) e.scrollIntoView({ block: 'start' }); }, 80);
     return () => clearTimeout(t);
   }, [listo, pide]); // eslint-disable-line react-hooks/exhaustive-deps
+  // `tienda/historias` (de la ventana del inicio): baja hasta «Sal en las historias»
+  useEffect(() => { if (!listo || !aHist) return undefined; const t = setTimeout(() => bajar('tdhi'), 250); return () => clearTimeout(t); }, [listo, aHist]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fondos = Object.fromEntries(PAPEL.map((n) => ['--i-' + n, "url('" + liga.d.r2 + '/web/' + n + ".webp')"]));
   if (A0 && A0.mal) return <main className="tt" id="tdm" ref={raiz} style={fondos}><div className="an tt-esp"><Vacio titulo="No pude cargar la Tienda" texto="El servidor no contestó, o no hay conexión." boton={{ texto: 'Probar de nuevo', onClick: () => W.location.reload() }} /></div></main>;
@@ -270,7 +272,9 @@ export default function Tienda({ liga, ruta, ir }) {
       <section className="td-h" id="arriba" aria-labelledby="tdh1"><img className="td-fo" src={w + 'mercado.webp'} alt="" /><div className="an td-hg"><Yo T={T} k="h" /><div className="td-de">
         <div className="td-dt"><h1 className="gr" id="tdh1">Tienda</h1><div className="td-pu" id="tdpu">{S.anon ? <><p><b>5.000 puntos</b> de regalo al entrar. Pruébate todo sin cuenta.</p><Lk onClick={entrar}>Entrar con tu cuenta</Lk></> : (
           <><span className="td-sa"><img src={w + 'k-pdt.webp'} alt="" width="52" height="52" /><b className="gr">{pts(yo.saldo)}</b><span>Puntos<br />de Tienda</span></span>
-            {meta ? <button type="button" className="td-me" aria-pressed={meta.on} onClick={meta.f}><span>Tu meta: <b>{meta.n}</b>{meta.t}</span><i><u style={{ width: Math.min(100, (yo.saldo / Math.max(1, meta.p)) * 100) + '%' }} /></i><span>{yo.saldo >= meta.p ? 'Ya te alcanza' : 'Te faltan ' + pts(meta.p - yo.saldo)}</span></button> : null}
+            {meta ? <button type="button" className="td-me" aria-pressed={meta.on} onClick={meta.f}><span>Tu meta: <b>{meta.n}</b>{meta.t}</span><i><u style={{ width: Math.min(100, (yo.saldo / Math.max(1, meta.p)) * 100) + '%' }} /></i><span>{yo.saldo >= meta.p ? 'Ya te alcanza' : 'Te faltan ' + pts(meta.p - yo.saldo)}</span></button> : (
+              // sin meta se dice cómo ponerla, y la portada no cambia de alto al elegir una
+              <button type="button" className="td-me" onClick={() => bajar('tdca')}><span>Tu meta: <b>elige una</b></span><i><u style={{ width: 0 }} /></i><span>Marca una pieza y la ves aquí</span></button>)}
             <Lk onClick={mas}>Cómo juntar más</Lk><span className="ft-tl"><button type="button" onClick={() => setHoja({ tipo: 'combo' })}>Tu combinación<b>{comboIds.length}</b></button></span></>)}</div></div>
         {yo.regalos.length ? <ul className="tt-rr">{yo.regalos.map((r) => (
           <li key={r.id}>{r.de ? <Cara k={r.de} n={r.dn} t={44} /> : null}<p><b>{r.dn || 'Alguien'}</b> te regaló {(r.piezas || []).map((id) => (P[id] || {}).n).filter(Boolean).join(', ') || 'una pieza'}.{r.msg && r.msg !== 'Sin mensaje' ? ' «' + r.msg + '»' : ''}</p>
@@ -286,9 +290,9 @@ export default function Tienda({ liga, ruta, ir }) {
       <Colecciones T={T} />
       <SeVan T={T} />
       <ConPremium T={T} conTag={conTag} />
-      {movil ? null : <SalHistorias T={T} dc={dc} vhi={vhi} />}
+      {movil ? null : <SalHistorias T={T} dc={dc} vhi={vhi} ini={aHist} />}
       <Tambien T={T} dc={dc} vhi={vhi} setVhi={setVhi} abrir={(tipo, id) => { if (!dc && tipo !== 'precio') { entrar(); return; } setHoja({ tipo, id }); }} />
-      {movil ? <SalHistorias T={T} dc={dc} vhi={vhi} /> : null}
+      {movil ? <SalHistorias T={T} dc={dc} vhi={vhi} ini={aHist} /> : null}
       <Ropa T={T} />
       <Preguntas T={T} lista={FAQ} n={preg} setN={setPreg} />
       {baja ? <Yo T={T} k="b" /> : null}

@@ -17,7 +17,7 @@
     var QUIEN = { afiches: 'La gente de la Liga', competitivo: 'El primero del Competitivo', pared: 'Los que más compiten', batalla: 'Lo mejor del Competitivo y del ELO',
       llave: 'Un rapero por servidor', disco: 'El número uno de la temporada', crews: 'Los mejores de la temporada', calle: '21 países, un rapero de cada uno' };
     var CONSEJOS = ['Prende la campana: te avisa al minuto', 'Toca un nombre y mira su perfil', 'Compara dos tarjetas, número a número', 'Un solo rango en todas tus tarjetas',
-      'Toca una llave y mírala por rondas', 'Felicita un logro: le llega el aviso', 'Una crew suma lo de toda su gente', 'Cada evento sale en tu hora', 'Instala la página como app',
+      'Toca una llave y mírala por rondas', 'Felicita un logro: le llega el aviso', 'Una crew suma lo de toda su gente', 'Cada evento sale en tu hora', /Android/.test(navigator.userAgent) ? 'Instálala como app: el sonido entra solo' : 'Instala la página como app',
       'Pruébate todo gratis en la Tienda', 'Verifícate y sale tu primera tarjeta', 'Tienes 24 horas para deshacer', 'Empiezas con 5.000 Puntos de Tienda'];
     h.classList.add('lg-carga-js');
     el.innerHTML = '<i class="lg-capa v"></i><i class="lg-capa m"></i><i class="lg-capa n"><b class="lg-foto"><b class="lg-img"></b><b class="lg-velo"></b><svg class="lg-grano"><filter id="lg-gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#lg-gr)"/></svg></b></i><i class="lg-flash"></i><div class="lg-c t-corta"><span class="lg-marca"><img src="/ul-blanco.png" alt="" width="160" height="130"><b class="lg-liga">Liga Global<br>de freestyle</b></span><div class="lg-pie"><div class="lg-fila"><span class="lg-sello">Temporada 2 en febrero</span></div><div class="lg-tt"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span><div class="lg-mv am" data-m=".035"><div class="lg-qu" data-m=".035"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span></div></div><div class="lg-mv"><div class="lg-qu"><span class="lg-t"><span class="lg-t1">Pretemporada</span> <span class="lg-t2"><b>2</b></span></span></div></div></div><div class="lg-ult"><span class="lg-papel lg-con"></span><b class="lg-pct"><span class="lg-cifras">0%</span></b></div></div></div>';
@@ -45,16 +45,21 @@
 
     // ── el sonido: la firma de ese fondo y la de salir, en TODAS las cargas (Dlx, 28/12/2026: «este sonido siempre habrá»). Se baja
     // desde el principio. Si el navegador no deja sonar sin un toque (el iPhone, nunca), se pregunta «¿Estás listo?»: el «Sí»
-    // vale mientras carga, y si ya cargó, espera. Quien apagó los sonidos en Ajustes o ahorra datos entra sin pregunta
-    var ax = null, bf = {}, ya = !!obj('lg:ajx').callado || !!(navigator.connection && navigator.connection.saveData), sono = false;
+    // vale mientras carga, y si ya cargó, espera. Quien apagó los sonidos en Ajustes o ahorra datos entra sin pregunta.
+    // ⚠️ LA PREGUNTA SALE UNA SOLA VEZ, LA PRIMERÍSIMA (Dlx, 29/12/2026: «a partir de la segunda vez no aparece más y el sonido
+    // entra solo»): `lg:listo`. Desde ahí suena sola donde el navegador deja (la computadora; Android con la página instalada
+    // como app) y, donde no, con el primer toque: mientras carga o en los 6 segundos de después. El iPhone pide un toque en cada
+    // carga, también instalada: eso lo decide Apple y no hay forma de saltarlo
+    var ax = null, bf = {}, ya = !!obj('lg:ajx').callado || !!(navigator.connection && navigator.connection.saveData), sono = false, listo = lee('lg:listo', '') === '1', suelto_ = null;
     var baja = function (k) {
       if (!bf[k]) bf[k] = fetch(G.r2 + '/web/carga-' + k + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (b) { return ax.decodeAudioData(b); }).catch(function () { return null; });
       return bf[k];
     };
     var toca = function (k, v) {
+      if (suelto_) { suelto_(k, v); return; }
       if (document.hidden || !ax || ax.state !== 'running') return;
       baja(k).then(function (b) {
-        if (!b || h.classList.contains('lg-fuera')) return;
+        if (!b || (h.classList.contains('lg-fuera') && k !== 'sale')) return;
         var s = ax.createBufferSource(), g = ax.createGain();
         s.buffer = b; g.gain.value = v; s.connect(g); g.connect(ax.destination); s.start();
       });
@@ -62,10 +67,18 @@
     // la pregunta, y lo que espera a que contesten
     var son = null, alSi = null;
     var si = function (ms) { if (son) { son.remove(); son = null; el.setAttribute('aria-hidden', 'true'); } if (alSi) { var f = alSi; alSi = null; setTimeout(f, ms); } };
-    var una = function () { if (ya || h.classList.contains('lg-sale') || !ax || ax.state !== 'running') return; ya = true; sono = true; toca(G.n, 0.8); baja('sale'); si(900); };
+    var una = function () { if (ya || h.classList.contains('lg-sale') || !ax || ax.state !== 'running') return; ya = true; sono = true; guarda('lg:listo', '1'); toca(G.n, 0.8); baja('sale'); si(900); };
+    // de la segunda vez en adelante: hay navegadores que dejan sonar un archivo y no el sintetizador
+    var probo = false, solo = function () {
+      if (probo || document.hidden) return;
+      probo = true;
+      var suena = function (k, v) { try { var a = new Audio(G.r2 + '/web/carga-' + k + '.mp3'); a.volume = v; return a.play(); } catch (e) { return Promise.reject(e); } };
+      suena(G.n, 0.8).then(function () { if (ya) return; ya = true; sono = true; suelto_ = function (k, v) { suena(k, v).catch(function () { /* no deja */ }); }; }, function () { /* no deja: con el primer toque */ });
+    };
     var pide = function () {
       if (ya || !ax) return false;
       if (ax.state === 'running') { una(); return false; }
+      if (listo) { solo(); return false; }
       if (!son) {
         son = document.createElement('div'); son.className = 'lg-lis';
         son.innerHTML = '<b>¿Estás listo?</b><button type="button">Sí</button>';
@@ -88,12 +101,14 @@
     };
     var suelta = function () { ses('auto'); if (mudoH) mudoH.pause(); };
     var dedo = function (e) {
-      if (!ax || ya || h.classList.contains('lg-sale') || (e && e.type === 'pointerdown' && e.pointerType !== 'mouse')) return;
+      if (!ax || ya || (e && e.type === 'pointerdown' && e.pointerType !== 'mouse')) return;
       fuerte();
+      // ya entró: el primer toque trae la firma de la salida
+      if (h.classList.contains('lg-sale')) { ax.resume().then(function () { if (!ya) { ya = true; sono = true; toca('sale', 0.5); } }, function () { /* no deja */ }); return; }
       if (ax.state === 'running') { una(); return; }
       ax.resume().then(una, function () { /* no deja */ });
       // tocó y el teléfono no lo deja sonar: entra igual
-      if (son && (!e || e.type !== 'pointerdown')) setTimeout(function () { if (!ya) { ya = true; si(0); } }, 1200);
+      if (son && (!e || e.type !== 'pointerdown')) setTimeout(function () { if (!ya) { ya = true; guarda('lg:listo', '1'); si(0); } }, 1200);
     };
     var OIDOS = ['pointerdown', 'keydown', 'touchend', 'pointerup', 'click'];
     if (!ya) {
@@ -183,8 +198,10 @@
           setTimeout(function () {
             h.classList.add('lg-fuera');
             el.innerHTML = '';
-            OIDOS.forEach(function (e) { removeEventListener(e, dedo, { capture: true }); });
-            if (ax) setTimeout(function () { ax.close(); suelta(); }, 4000);
+            setTimeout(function () {
+              OIDOS.forEach(function (e) { removeEventListener(e, dedo, { capture: true }); });
+              if (ax) setTimeout(function () { ax.close(); suelta(); }, 4000);
+            }, ya ? 0 : 6000);
             precargar();
           }, quieto ? 300 : 1700);
         };

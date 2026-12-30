@@ -2,12 +2,12 @@
 // `flotantes.css`). Una sola emisión para todos: qué suena sale de la hora del servidor, así dos personas oyen lo mismo.
 // ⚠️ No se salta ni se adelanta. Entra y sale de a poco, y cede sola cuando se abre un video o una historia. Con la radio
 // apagada (`on: 0` en `/api/radio`) no se dibuja nada.
-// Se mueve con el dedo, el mouse o las flechas: arriba, abajo y de lado; nunca al medio ni debajo de la cabecera.
+// Vive siempre abajo a la izquierda y no se mueve (Dlx, 29/12/2026); el lápiz de moderador va justo encima (`--ra`).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Foto } from './piezas.jsx';
 import { quienMira } from '../liga.js';
 import { cargaTapa } from '../tapa.js';
-import { ajx, ponAjx, useAjx } from './ajustes_nueva.js';
+import { ajx } from './ajustes_nueva.js';
 
 const W = typeof window !== 'undefined' ? window : {};
 const CN = { canciones: 'Temas', beats: 'Beats', rimas: 'Rimas' };
@@ -132,7 +132,7 @@ function entra(e, dos) {
 }
 const chico = () => W.innerWidth <= 740;
 
-export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
+export default function Radio({ liga, ir, conBarra, alMover }) {
   const [R, setR] = useState(null);
   const [cn, setCn] = useState(() => (S('cn') == null ? ajx().canal || 0 : Number(S('cn')) || 0));
   const [on, setOn] = useState(() => S('on') !== '0' && !(ajx().callado && S('on') !== '1'));
@@ -141,17 +141,12 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
   const [ab, setAb] = useState(false);
   const [aj, setAj] = useState(false);
   const [vi, setVi] = useState(() => L('vista') || '');
-  // el lado se elige aquí o en Ajustes → Radio y sonidos: es uno solo
-  const la = useAjx().lado || 'i';
-  const setLa = (l) => ponAjx({ lado: l === 'd' ? 'd' : undefined });
-  const [cy, setCy] = useState(() => (S('pie') ? Number(S('pie')) : null));
-  const [ar, setAr] = useState(false);
   const [ya, setYa] = useState(false);
   const [suma, setSuma] = useState(false);
   const [cede, setCede] = useState(false);
   const [Y, setY] = useState({ y: 22, su: true });
   const [, setTic] = useState(0);
-  const n = useRef(null), re = useRef(0), qui = useRef(false), ag = useRef(false);
+  const n = useRef(null), re = useRef(0), qui = useRef(false);
 
   useEffect(() => {
     let vivo = true;
@@ -219,17 +214,16 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
     return () => { vivo = false; };
   }, [suena, src]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // dónde va: se guarda a cuánto quedó de abajo, así no se mueve cuando el teléfono esconde su barra
+  // dónde va: siempre abajo a la izquierda; en el celular, encima de la barra (y en el Lobby, encima de lo tuyo)
   const acomoda = useCallback(() => {
     const e = n.current;
     if (!e) return;
-    const h = e.offsetHeight, m = chico(), cab = e.getRootNode().querySelector('.cab');
-    const to = Math.max(m ? 60 : 72, cab ? Math.min(150, cab.getBoundingClientRect().bottom) : 0) + 10;
-    const mi = (la !== 'd' ? 0 : m ? 66 : lobby ? 80 : 0) + (m ? (conBarra ? 158 : 84) : la === 'd' ? 106 : 22);
-    const y = Math.max(mi, Math.min(W.innerHeight - to - h, cy === null ? mi : cy));
-    setY({ y: Math.round(y), su: y + h / 2 < W.innerHeight * 0.55 });
-    if (alMover) alMover({ izq: la !== 'd', y: Math.round(y), h });
-  }, [la, cy, lobby, conBarra, alMover]);
+    const h = e.offsetHeight, y = chico() ? (conBarra ? 158 : 84) : 22, nv = e.closest('.nv');
+    setY({ y, su: true });
+    if (nv) nv.style.setProperty('--ra', y + h + 'px');
+    if (alMover) alMover({ izq: true, y, h });
+  }, [conBarra, alMover]);
+  useEffect(() => { const e = n.current, nv = e && e.closest('.nv'); return nv ? () => nv.style.removeProperty('--ra') : undefined; }, [hay]);
   useLayoutEffect(() => { acomoda(); W.addEventListener('resize', acomoda); return () => W.removeEventListener('resize', acomoda); }, [acomoda, hay]);
   useEffect(() => { if (!hay) { if (alMover) alMover(null); return undefined; } const t = requestAnimationFrame(() => setYa(true)); return () => cancelAnimationFrame(t); }, [hay, alMover]);
   const vista = vi || (chico() ? 'c' : 'n');
@@ -241,7 +235,7 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
 
   const abre = (v, foco) => {
     clearTimeout(re.current);
-    if (ab === v || (v && ag.current)) return;
+    if (ab === v) return;
     setAb(v); if (!v) setAj(false);
     if (foco) requestAnimationFrame(() => { const e = n.current && n.current.querySelector(v ? '[data-r=on]' : '.ulr-p'); if (e) e.focus({ preventScroll: true }); });
   };
@@ -256,37 +250,9 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
   }, [ab]);
   if (!s) return null;
 
-  const mueve = (l, yc) => { const c = Math.max(0, W.innerHeight - yc - n.current.offsetHeight / 2); setLa(l); setCy(c); S('pie', c); };
-  const agarra = (e) => {
-    if (e.button || e.target.closest('input')) return;
-    const id = e.pointerId, X = e.clientX, y0 = e.clientY, r = n.current.getBoundingClientRect(), c0 = r.top + r.height / 2, raton = e.pointerType === 'mouse';
-    let mv = false;
-    ag.current = true;
-    const m = (z) => {
-      if (z.pointerId !== id) return;
-      if (!mv) { if (Math.hypot(z.clientX - X, z.clientY - y0) < 7) return; mv = true; setAb(false); setAj(false); setAr(true); }
-      mueve(z.clientX < W.innerWidth / 2 ? 'i' : 'd', c0 + z.clientY - y0);
-    };
-    const f = () => {
-      W.removeEventListener('pointermove', m); W.removeEventListener('pointerup', f); W.removeEventListener('pointercancel', f);
-      ag.current = false; setAr(false);
-      if (!mv) return;
-      qui.current = raton;
-      // soltar no es tocar
-      const k = (q) => { q.preventDefault(); q.stopImmediatePropagation(); };
-      W.addEventListener('click', k, { capture: true, once: true });
-      setTimeout(() => W.removeEventListener('click', k, true), 60);
-    };
-    W.addEventListener('pointermove', m); W.addEventListener('pointerup', f); W.addEventListener('pointercancel', f);
-  };
   const tecla = (e) => {
     if (e.target.matches('input')) return;
     if (e.key === 'Escape' && ab) { e.stopPropagation(); abre(false, true); return; }
-    const d = { ArrowUp: -40, ArrowDown: 40 }[e.key], l = { ArrowLeft: 'i', ArrowRight: 'd' }[e.key];
-    if (!d && !l) return;
-    e.preventDefault();
-    const r = n.current.getBoundingClientRect();
-    mueve(l || la, r.top + r.height / 2 + (d || 0));
   };
   const yt = /^[\w-]{11}$/.test(s.id) ? 'https://youtu.be/' + s.id : '';
   const r2 = liga.d && liga.d.r2;
@@ -298,10 +264,10 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
   const b = (r, t, c, f) => <button type="button" className={'u-k ' + c} data-r={r} aria-label={t} title={t} onClick={f}><Sv d={I[r]} /></button>;
   return (
     <>
-      <aside ref={n} className={'ulr' + (vista === 'c' ? ' u-vc' : '') + (la === 'd' ? ' u-de' : '') + (Y.su ? ' u-su' : '') + (ya ? ' u-ya' : '') + (ab ? ' u-ab' : '') + (aj ? ' u-aj' : '') + (ar ? ' u-ar' : '') + (on ? '' : ' u-pa')}
-        aria-label="La radio de la Liga. Se mueve con las flechas" style={{ '--v': vo + '%', '--y': Y.y + 'px' }} onKeyDown={tecla} onPointerDown={agarra}
-        onPointerEnter={(e) => { if (e.pointerType === 'mouse' && !ag.current && !qui.current) lue(true, 130); }}
-        onPointerLeave={(e) => { if (e.pointerType !== 'mouse') return; qui.current = false; if (!ag.current) lue(false, 320); }}
+      <aside ref={n} className={'ulr' + (vista === 'c' ? ' u-vc' : '') + (Y.su ? ' u-su' : '') + (ya ? ' u-ya' : '') + (ab ? ' u-ab' : '') + (aj ? ' u-aj' : '') + (on ? '' : ' u-pa')}
+        aria-label="La radio de la Liga" style={{ '--v': vo + '%', '--y': Y.y + 'px' }} onKeyDown={tecla}
+        onPointerEnter={(e) => { if (e.pointerType === 'mouse' && !qui.current) lue(true, 130); }}
+        onPointerLeave={(e) => { if (e.pointerType !== 'mouse') return; qui.current = false; lue(false, 320); }}
         onBlur={(e) => { if (ab && e.relatedTarget && !n.current.contains(e.relatedTarget) && !n.current.matches(':hover')) abre(false); }}>
         <div className="ulr-b" inert={ab ? undefined : ''}>
           <div className="u-le">
@@ -332,8 +298,6 @@ export default function Radio({ liga, ir, lobby, conBarra, alMover }) {
           <div className="u-vi" id="ulr-vi" role="group" aria-label="Cómo la ves">
             <button type="button" data-r="vi" aria-pressed={vista === 'n'} onClick={() => { setVi('n'); L('vista', 'n'); }}><i className="u-m1" />Con nombre</button>
             <button type="button" data-r="vi" aria-pressed={vista === 'c'} onClick={() => { setVi('c'); L('vista', 'c'); }}><i />Sólo círculo</button>
-            <button type="button" data-r="la" aria-pressed={la !== 'd'} onClick={() => { setLa('i'); }}>Izquierda</button>
-            <button type="button" data-r="la" aria-pressed={la === 'd'} onClick={() => { setLa('d'); }}>Derecha</button>
           </div>
         </div>
       </aside>

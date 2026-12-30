@@ -14,6 +14,7 @@ import { enlace, nombrePais } from '../../piezas.jsx';
 import { bajarGlobal, bajarHistoria, globalListo, historiaLista, indiceCompetencias, slugComp, urlLogo } from '../../global_datos.js';
 import { useSigoGlobal } from '../../sigo_global.js';
 import { Ban, Compartir, Filtro, Ico, Nomb, Paginas, Sigue, bajar } from './entidad_util.jsx';
+import { AltoFijo, enPaginas, lasLargas } from '../alto.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
 const pl = (n, a, b) => num(n) + ' ' + (n === 1 ? a : b);
@@ -67,9 +68,9 @@ const Logo = ({ H, n, c = '' }) => {
   return <span className={'px-lc ' + (LLENO.has(((H.logos || {})[n] || '').slice(0, 8)) ? 'op ' : '') + c}><Img src={u} sino={<b className="gr">{String(n).split(/\s+/).map((w) => w[0]).join('').slice(0, 3).toUpperCase()}</b>} /></span>;
 };
 /** Un video de YouTube, con su miniatura */
-const Vid = ({ v, t, s, corto }) => (
+const Vid = ({ v, t, s, corto, hueco }) => (
   <a className="px-v" href={'https://www.youtube.com/' + (corto ? 'shorts/' : 'watch?v=') + encodeURIComponent(v)} target="_blank" rel="noopener noreferrer">
-    <span className="px-vi"><img src={'https://i.ytimg.com/vi/' + encodeURIComponent(v) + '/mqdefault.jpg'} alt="" loading="lazy" width="480" height="270" />
+    <span className="px-vi">{hueco ? <span style={{ display: 'block', aspectRatio: '16 / 9' }} /> : <img src={'https://i.ytimg.com/vi/' + encodeURIComponent(v) + '/mqdefault.jpg'} alt="" loading="lazy" width="480" height="270" />}
       <i><Ico k="play" t={30} /></i></span>
     <b>{lim(t)}</b>{s ? <small>{s}</small> : null}
   </a>
@@ -139,6 +140,13 @@ function Titulos({ h, C, ir }) {
   const [f, setF] = useState(0), [p, setP] = useState(0);
   const A = h.t.filter((t) => !f || t[0] === f), n = 6, t = Math.ceil(A.length / n);
   const hay = [[0, 'Todos'], [1, 'Campeón'], [2, 'Segundo'], [3, 'Tercero']].filter(([k]) => !k || h.t.some((x) => x[0] === k));
+  const fila = (x, i) => (
+    <li key={i}><b className={'gr ' + 'opb'[x[0] - 1]}>{x[0]}.º</b><span>
+      {C && C[slugComp(x[1])] ? <button type="button" className="px-lc2" onClick={() => ir('competencia/' + slugComp(x[1]))}>{x[1]}</button> : <strong>{x[1]}</strong>}
+      {[x[2], x[3]].filter(Boolean).join(', ')}{x[4] ? <>. <u>Por confirmar</u></> : null}</span></li>
+  );
+  // filtrar o pasar de página no mueve lo de abajo: guarda el alto de la página más larga
+  const largas = lasLargas(hay.flatMap(([k]) => enPaginas(h.t.filter((x) => !k || x[0] === k), n)), (x) => [x[1], x[2], x[3], x[4] ? 'Por confirmar' : ''].join(', ').length);
   return (
     <section className="px-gz" id="px-gz" aria-label="Sus títulos"><div className="an">
       <div className="px-tt"><h2 className="gr">Sus títulos</h2><p>Los datos son de Freestylestats</p></div>
@@ -147,12 +155,8 @@ function Titulos({ h, C, ir }) {
           {comps(h).map(([c, m]) => <li key={c}><b>{c}</b><span className="o">{m[0] || ''}</span><span className="p">{m[1] || ''}</span><span className="b">{m[2] || ''}</span></li>)}</ul>
         <div>
           {hay.length > 2 ? <Filtro L={hay} on={f} poner={(k) => { setF(k); setP(0); }} /> : null}
-          <ol className="px-gl">{A.slice(p * n, p * n + n).map((x, i) => (
-            <li key={i}><b className={'gr ' + 'opb'[x[0] - 1]}>{x[0]}.º</b><span>
-              {C && C[slugComp(x[1])] ? <button type="button" className="px-lc2" onClick={() => ir('competencia/' + slugComp(x[1]))}>{x[1]}</button> : <strong>{x[1]}</strong>}
-              {[x[2], x[3]].filter(Boolean).join(', ')}{x[4] ? <>. <u>Por confirmar</u></> : null}</span></li>
-          ))}</ol>
-          <Paginas p={p} t={t} ir={setP} />
+          <AltoFijo justo como="ol" className="px-gl" otras={largas.map((L) => L.map(fila))}>{A.slice(p * n, p * n + n).map(fila)}</AltoFijo>
+          <Paginas p={p} t={t} ir={setP} guarda={h.t.length > n} />
         </div>
       </div>
     </div></section>
@@ -178,6 +182,9 @@ function Famoso({ liga, id, ir }) {
   // ⚠️ los cortos se buscan por el nombre: el de quien se llama como una palabra («Antes», «Once») trae los de otros
   const V = (g.v || []).slice(), vs = COMUN.has(String(g.k).toLowerCase()) ? [] : g.vs || [];
   const cual = !V.length ? 's' : ver;
+  const clips = (que, hueco) => (que === 'h'
+    ? V.slice(0, 6).map((v) => { const q = X.porK.get(v[2]); return <Vid key={v[0]} v={v[0]} corto={!!v[4]} hueco={hueco} t={n + (q ? ' contra ' + nombreG(q) : '')} s={(v[3] ? 'Ganó. ' : '') + evTx((X.ev[v[1]] || [])[1]).replace(/ · .*$/, '').replace(/^FECHA /, 'Fecha ')} />; })
+    : vs.slice(0, 6).map((v) => <Vid key={v[0]} v={v[0]} corto hueco={hueco} t={v[3] || X.cs[v[1]] || 'Corto'} s="Corto" />));
   const por = porQue(g) || (g.jb < 3 ? 'Con ' + pl(g.jb, 'batalla', 'batallas') + ' su puesto se mueve mucho. Desde la tercera queda firme.' : '');
   const invitar = async () => { try { await navigator.clipboard.writeText(enlace('#/invitar')); setCopio(true); setTimeout(() => setCopio(false), 2500); } catch (e) { ir('invitar'); } };
   const gano = g.b.filter((b) => b[3] !== 'PR');
@@ -252,9 +259,7 @@ function Famoso({ liga, id, ir }) {
         <section className="px-gv" id="px-gv" aria-label="Sus videos"><div className="an">
           <div className="px-tt"><h2 className="gr">Sus batallas</h2>
             {V.length && vs.length ? <div className="px-ps" role="group" aria-label="Elige qué ver">{[['h', 'Batallas', V.length], ['s', 'Cortos', vs.length]].map(([a, b, c]) => <button key={a} type="button" aria-pressed={cual === a} onClick={() => setVer(a)}>{b} <span>{c}</span></button>)}</div> : null}</div>
-          <div className="px-vg">{cual === 'h'
-            ? V.slice(0, 6).map((v) => { const q = X.porK.get(v[2]); return <Vid key={v[0]} v={v[0]} corto={!!v[4]} t={n + (q ? ' contra ' + nombreG(q) : '')} s={(v[3] ? 'Ganó. ' : '') + evTx((X.ev[v[1]] || [])[1]).replace(/ · .*$/, '').replace(/^FECHA /, 'Fecha ')} />; })
-            : vs.slice(0, 6).map((v) => <Vid key={v[0]} v={v[0]} corto t={v[3] || X.cs[v[1]] || 'Corto'} s="Corto" />)}</div>
+          <AltoFijo justo className="px-vg" otras={V.length && vs.length ? ['h', 's'].map((q) => clips(q, true)) : []}>{clips(cual)}</AltoFijo>
         </div></section>
       ) : null}
       <YTu liga={liga} X={X} ir={ir} tambien={['Lo que rapeas en los servidores también suma en el Ranking Global.', 'Cada evento que ganas en un servidor te acerca a los que ves en la tele.']} />

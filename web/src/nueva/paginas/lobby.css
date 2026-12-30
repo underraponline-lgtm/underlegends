@@ -578,8 +578,8 @@
 .lb .nt .hil li{grid-template-columns:34px minmax(0,auto);gap:8px}
 .lb .nt .hil img{width:34px;height:34px}
 /* las tres frases enteras, en dos filas: en una sola quedaban cortadas (Dlx, 28/12/2026) */
-.lb .nt .rap{flex-wrap:wrap;margin:0 0 9px;gap:7px}
-.lb .nt .rap button{flex:1 1 auto;padding-inline:9px;font-stretch:88%;text-align:center;justify-content:center}
+.lb .nt .rap{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 9px;padding:0 12px;scrollbar-width:none;gap:7px}
+.lb .nt .rap button{flex:none}
 .lb .nt .env{padding:0 13px}
 .lb .ssv{display:flex;justify-content:center;gap:2px;position:absolute;left:50%;translate:-50%;top:calc(100% + 5px);width:max-content}
 .lb .ssv[hidden]{display:none}
@@ -866,10 +866,8 @@
 .lb .tab .mio span small{color:inherit}
 .lb .cas p{margin:-8px 0 14px;font-size:17px}
 .lb .cas .un{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--a)}
-.lb .pub{padding:clamp(40px,5vw,70px) 0}
 @media(max-width:740px){.lb .esn.nueva .nom{margin-bottom:.3em}}
 .lb.lb{min-height:0}
-@media(max-width:740px){.lb .aho #sal b{font-size:20px;letter-spacing:-.02em;right:26px}}
 /* ⚔️ tu cruce en la llave en vivo: amarilla sólo cuando ya te toca */
 .lb .not.lb-te_toca{background:var(--a);color:#0b0b0c}
 .lb .not.lb-sigues,.lb .not.lb-esperas,.lb .not.lb-pasaste{background:#0b0b0d;box-shadow:inset 0 0 0 5px var(--m),8px 9px 0 rgba(3,3,4,.7)}
@@ -896,11 +894,19 @@
 
 /* Publicaciones: la fila llega a los bordes de la pantalla y empieza donde el título; las flechas, a la derecha */
 .lb .pub .an{position:relative}
-.lb .pub .pl{margin-inline:calc((100% - 100vw)/2);padding-inline:calc((100vw - 100%)/2);scroll-padding-inline:max(18px,calc((100vw - 1200px)/2))}
+/* `--vw` descuenta el zoom de las pantallas anchas: sin eso la fila medía 12 % de más */
+.lb .pub .pl{--vw:100vw;margin-inline:calc((100% - var(--vw))/2);padding-inline:calc((var(--vw) - 100%)/2);scroll-padding-inline:max(18px,calc((var(--vw) - 1200px)/2))}
+@media(min-width:1520px){.lb .pub .pl{--vw:calc(100vw/1.12)}}
+.lb .aho #sal .un{margin:0}
+/* sin votación, el Drop ocupa toda su columna: antes quedaba un hueco debajo */
+.lb .cuad .col.lb-una{grid-template-rows:minmax(0,1fr);align-content:stretch}
+/* el toque de tu nombre no estira tu renglón */
+.lb .tab .mio .lb-nom{margin-block:-10px}
+@media(min-width:741px){.lb .ran .rey img{width:92%;margin-inline:auto}}
 .lb .plf{display:flex;gap:10px;justify-content:flex-end;margin-top:-50px}
 .lb .plf[hidden]{display:none}
 .lb .plf button{width:50px;height:50px;border-radius:50%;background:#030304;border:3px solid #fff;display:grid;place-items:center;transition:background-color .15s}
-.lb .plf button:hover{background:var(--m)}
+@media(hover:hover){.lb .plf button:hover{background:var(--m)}}
 .lb .plf button:disabled{display:none}
 .lb .plf i{width:13px;height:13px;border:solid #fff;border-width:4px 0 0 4px;rotate:-45deg;margin-left:5px}
 .lb .plf .si i{rotate:135deg;margin:0 5px 0 0}
@@ -954,3 +960,27 @@
 .lb-rap .lb-anc p{margin:0}
 .lb-rap .lb-anc b{display:block;font-size:46px;line-height:1}
 .lb-rap .lb-anc span{font-size:16px;color:#4a4845}
+/* ➕ tu historia, la primera de la fila (historias.jsx) */
+.lb .his .lb-mia .aro.sin{border-style:dashed;border-color:#8a8a92}
+.lb .his .lb-mia .aro.sin .nv-cara{filter:brightness(.62)}
+.lb .his .lb-mia em{position:absolute;left:50%;top:32px;margin-left:8px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--m);color:#fff;box-shadow:0 0 0 3px #030304;font:900 22px/1 Archivo,sans-serif}
+/* 📣 la ventana del inicio: un tema promocionado o los servidores que buscan gente (lobby_promo.jsx) */
+.fdw.fpr .lb-pv{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.fdw.fpr .lb-pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fdw.fpr .lb-pv i{position:relative;width:92px;height:92px;display:grid;place-items:center;background:var(--m);clip-path:polygon(3% 5%,97% 0,100% 100%,0 96%);transition:scale .15s}
+.fdw.fpr .lb-pv svg{width:46px;height:46px}
+.fdw.fpr .lb-pv:active i{scale:.95}
+@media(hover:hover){.fdw.fpr .lb-pv:hover i{scale:1.06}}
+.fdw.fpr .lb-pq{display:flex;align-items:center;gap:12px}
+.fdw.fpr .lb-pq span{display:block;line-height:1.2}
+.fdw.fpr .lb-pq span b{display:block;font-weight:900;font-size:20px}
+.fdw.fpr .lb-ps{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:22px}
+.fdw.fpr .fd-c .lk{color:#fff}
+@media(max-width:740px){.fdw.fpr .lb-ps{gap:10px;padding:14px;max-width:360px}.fdw.fpr .lb-ps>*{--t:58px;width:58px!important;height:58px!important}}
+/* 🎨 «Temporada 2», pintado en la pared del escenario: a la izquierda del nombre; en el celular, bajo la tarjeta */
+.lb .lb-t2{position:absolute;z-index:-1;left:max(14px,calc(50% - 800px));top:26px;width:clamp(170px,17vw,290px);height:auto;pointer-events:none}
+.lb .lb-t3{display:none}
+@media(max-width:740px){.lb .lb-t2{display:none}.lb .lb-t3{display:block;width:min(330px,88%);height:auto;margin:18px auto 2px;pointer-events:none}}
+@media(min-width:741px) and (max-width:1100px){.lb .lb-t2{display:none}}
+/* lo que cambia al elegir otra ciudad u otro ranking: guarda el alto del más largo (`AltoFijo`) */
+.lb .lb-fij{display:flow-root}

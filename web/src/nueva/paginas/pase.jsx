@@ -51,7 +51,7 @@ export default function Pase({ liga, ruta, ir }) {
   const Q = cuenta(M);
   const fondos = Object.fromEntries(PAPEL.map((n) => ['--i-' + n, img(liga, n) ? "url('" + img(liga, n) + "')" : 'none']));
   const puertas = (a) => <PuertasPase liga={liga} aqui={a} ir={ir} dc={dc} saldo={saldo} premios={Q.pend} drops={nDrops} />;
-  if (parte === 'inventario') return <main className="pz" ref={raiz} style={fondos}>{puertas(parte)}<Inventario liga={liga} dc={dc} ir={ir} carta0={a0} ranura0={a1} /></main>;
+  if (parte === 'inventario') return <main className="pz" ref={raiz} style={fondos}>{puertas(parte)}<Inventario liga={liga} dc={dc} ir={ir} carta0={a0} ranura0={a1} M={M} /></main>;
   if (parte === 'drops' || parte === 'misiones') return <main className="pz" ref={raiz} style={fondos}>{puertas(parte)}{parte === 'drops' ? <Drops liga={liga} dc={dc} M={M} ir={ir} bajar={bajar} /> : <Misiones liga={liga} dc={dc} M={M} ir={ir} />}</main>;
   // la gira arranca en tu nivel; quien no entró, en el 1
   const mira = nw || (Q.con ? Math.max(1, Q.nivT) : 1);

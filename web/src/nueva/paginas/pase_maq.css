@@ -1338,7 +1338,7 @@
 .pz .iv-ma .ps-q{color:#f6f6f6}
 .pz .iv-ma .ps-q>span:last-child{color:#c9c9c4}
 .pz .iv-ma .ps-gr{margin:0 0 20px}
-.pz .iv-ma .ps-q:hover .ps-qv{box-shadow:0 0 0 5px #fff}
+@media(hover:hover){.pz .iv-ma .ps-q:hover .ps-qv{box-shadow:0 0 0 5px #fff}}
 .pz .iv-ma .ps-q[aria-pressed=true] .ps-qv{box-shadow:0 0 0 5px var(--m)}
 .pz .iv-ma.tg .ps-gr{margin:22px 0 0}
 .pz .iv-ma .ps-q.fa .ps-qv{filter:none}

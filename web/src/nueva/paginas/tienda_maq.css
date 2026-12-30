@@ -894,5 +894,5 @@
 .tt .ft-tl{display:flex;gap:18px}
 .tt .ft-tl button{min-height:44px;padding:0;background:none;border:0;color:inherit;font:700 16px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
 .tt .ft-tl b{display:inline-grid;place-items:center;min-width:26px;height:26px;margin-left:6px;background:var(--m);color:#fff;font-weight:900}
-.tt .ft-tl button:hover{text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){.tt .ft-tl button:hover{text-decoration:underline;text-underline-offset:4px}}
 

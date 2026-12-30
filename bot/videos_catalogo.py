@@ -9,16 +9,21 @@ NO LEE YOUTUBE: junta lo que ya leyeron `videos.py`, `liga_shorts.py`, `global_f
 `global_fuente_shorts.py`, y a quién nombra cada uno sale de SUS reglas (acá no se reconoce a nadie de nuevo). Son dos
 archivos porque la página abre con los de la Liga y pide los de afuera cuando alguien los busca:
 
-    {v, cs: [[sigla o '', nombre del canal]], n: {clave: nombre}, c: [[id, canal, [claves], título, segundos, fecha, corto, ronda]]}
+    {v, cs: [[sigla o '', nombre del canal]], n: {clave: nombre}, c: [[id, canal, [claves], título, segundos, fecha, corto, ronda, llave?]]}
 
   · `claves`: la de su perfil si es de la Liga; si no, `g--<clave del Ranking global>` (la de web/src/sigo_global.js),
     con su nombre en `n`. Lo que alguien quitó de su perfil o pidió corregir («ese video no es mío») no se le ata.
   · `segundos` 0 y `fecha` '' cuando no se saben: no se inventan. ⚠️ De los canales de afuera se guarda el día en que LO VIMOS: los
     2.382 de la primera lectura dirían «25 de noviembre» teniendo años. La fecha sale sólo si apareció después de esa primera vez.
+  · En el de afuera, un 1 al final de la fila dice que ahí compite alguien que en el Ranking global es Pro (`esc`): la página los separa
+    en «Pro» y «Under» (29/12/2026). En el de la Liga, `m` es cuántas batallas sumó la gente a mano (datos/videos_propios.json).
+  · `llave` (sólo si se sabe): el número de la llave de ese corto. El título dice quiénes rapearon («… | A vs B»): es la única
+    llave de los 21 días de antes con esa batalla. Si se cruzaron en dos, no se dice (`de_llave()`).
   · `ronda`: 1 filtros · 2 dieciseisavos · 3 octavos · 4 cuartos · 5 semifinal · 6 tercer puesto · 7 final · 0 no lo dice.
 ⚠️ Sin métricas de YouTube (sus términos): sólo el id, el título limpio y el canal.
 ⚠️ Como `liga_shorts.json`, no se commitea en el ciclo: sale de `datos/` en cada corrida, igual byte a byte si nada cambió.
 """
+import datetime
 import io
 import json
 import os
@@ -53,6 +58,43 @@ def ronda(titulo):
         if re.search(r'(?<![a-z0-9])(?:' + p + r')(?![a-z0-9])', t):
             return n
     return 0
+
+
+_PAR = re.compile(r'\|\s*([^|]+?)\s*(?:[·#].*)?$')
+
+
+def _plano_n(s):
+    s = re.sub('[\U0001F1E6-\U0001F1FF]', '', str(s or ''))
+    return ''.join(c for c in unicodedata.normalize('NFKD', s).lower() if c.isalnum())
+
+
+def _gente(lados):
+    """Quiénes son, sin importar el orden ni los equipos: `'campoy|forcegp'`. Vacío si falta alguno."""
+    xs = sorted(_plano_n(p) for s in lados for p in re.split(r'\s*[+&]\s*|\s+y\s+', str(s or ''), flags=re.I))
+    return '|'.join(xs) if len(xs) > 1 and all(xs) else ''
+
+
+def batallas(llaves):
+    """`{quiénes: {(día, número)}}` de `datos/llaves_t1.json`."""
+    out = {}
+    for n, x in (llaves or {}).items():
+        for r in (x.get('rondas') or []) if isinstance(x, dict) else []:
+            for b in r.get('b') or []:
+                k = _gente([(s if isinstance(s, str) else (s or [''])[0]) for s in b[0] or []])
+                if k and x.get('dia') and str(n).isdigit():
+                    out.setdefault(k, set()).add((x['dia'], int(n)))
+    return out
+
+
+def de_llave(titulo, fecha, bats):
+    """El número de la llave de un corto, o 0 si no se sabe o hay más de una."""
+    m = _PAR.search(str(titulo or ''))
+    if not m or not fecha:
+        return 0
+    k = _gente(re.split(r'\s+vs\.?\s+', m.group(1), flags=re.I))
+    dia = lambda s: datetime.date(*map(int, str(s)[:10].split('-')))  # noqa: E731
+    xs = {n for d, n in bats.get(k, ()) if 0 <= (dia(fecha) - dia(d)).days <= 21} if k else set()
+    return xs.pop() if len(xs) == 1 else 0
 
 
 def ordenar(filas):
@@ -121,8 +163,14 @@ def armar(D):
             suma(fuera, x[2], i, x[0], x[1], dc[x[0]], False, D['gquien'].get(x[0]) or [])
     for i, x in enumerate(D['gshorts']):
         suma(fuera, x[2], i, x[0], x[1], ds[x[0]], True, D['gquien'].get(x[0]) or [])
-    return (archivo([(f[1], f) for f in ordenar(liga)], lambda c: D['canales'][c]),
-            archivo([(f[1], f) for f in ordenar(fuera)], lambda c: ['', D['nombres'].get(c, c)]))
+    pros = D.get('pros') or set()
+    bats = batallas(D.get('llaves'))
+    conll = lambda f: f + [x for x in (de_llave(f[3], f[5], bats) if f[6] else 0,) if x]  # noqa: E731
+    li = archivo([(f[1], conll(f)) for f in ordenar(liga)], lambda c: D['canales'][c])
+    fu = archivo([(f[1], f + [1] if pros.intersection(f[2]) else f) for f in ordenar(fuera)], lambda c: ['', D['nombres'].get(c, c)])
+    if D.get('sumadas'):
+        li['m'] = D['sumadas']
+    return li, fu
 
 
 def leer():
@@ -163,7 +211,10 @@ def leer():
             'canales': {i: [c['sv'] if c['sv'] in svs_ok else '', c.get('nombre') or i] for i, c in cid.items()},
             'quien': quien, 'shorts': fuente, 'clips': clips, 'gshorts': gshorts,
             'socio': {'socio-' + i[-8:].lower(): i for i in cid}, 'nombres': nombres, 'gquien': gquien,
-            'gn': {'g--' + g['k']: g['n'] for g in tabla if not g.get('lg')}, 'titulo': GS.titulo_web}
+            'gn': {'g--' + g['k']: g['n'] for g in tabla if not g.get('lg')}, 'titulo': GS.titulo_web,
+            'llaves': _json('datos', 'llaves_t1.json'),
+            'pros': {clave[g['k']] for g in tabla if g.get('esc') == 'pro'},
+            'sumadas': len({x[0] for xs in (_json('datos', 'videos_propios.json').get('por') or {}).values() for x in xs})}
 
 
 def correr(aplicar=False):
@@ -189,7 +240,7 @@ def _self_check():
          'clips': [['a2', 'Oasis vs Rubik | FINAL', 'socio-c1', 300, '2026-12-18'], ['a0', 'Una vieja', 'socio-c1', 90, '2026-11-25'], ['f1', 'MECHA vs GAZIR - Cuartos', 'dem', 500, '2026-12-25'],
                    ['f2', 'Otra', 'dem', None, '2026-11-25']], 'gshorts': [['g1', 'MINUTAZO', 'dem', '2026-12-26']],
          'socio': {'socio-c1': 'C1'}, 'nombres': {'dem': 'DEM Argentina'}, 'gquien': {'f1': ['g--mecha', 'oasis']}, 'gn': {'g--mecha': 'Mecha', 'g--otro': 'Otro'},
-         'titulo': lambda t: t}
+         'titulo': lambda t: t, 'pros': {'g--mecha'}, 'sumadas': 4}
     li, fu = armar(D)
     L = {r[0]: r for r in li['c']}
     casos = [
@@ -199,9 +250,18 @@ def _self_check():
         ('lo de la primera lectura de un canal: sin fecha, y atrás', L['a0'][5] == '' and fu['c'][-1][5] == '' and fu['c'][1][5] == '2026-12-25'),
         ('un corto es corto y no tiene ronda; sin fecha, vacía', L['a3'][5:] == ['', 1, 0]),
         ('los de afuera: su canal, y el nombre de quien no es de la Liga', fu['cs'] == [['', 'DEM Argentina']] and fu['n'] == {'g--mecha': 'Mecha'}),
+        ('Pro es donde compite uno del Ranking global que es Pro, y lo demás queda igual', [len(r) for r in fu['c']] == [8, 9, 8] and all(len(r) == 8 for r in li['c'])),
+        ('cuántas sumó la gente', li['m'] == 4 and 'm' not in fu),
         ('lo nuevo arriba', [r[0] for r in fu['c']] == ['g1', 'f1', 'f2']),
         ('«Final Internacional» es el torneo, no la ronda', ronda('SAINOS vs CEIM - Cuartos | Final Internacional 2026') == 4 and ronda('Final Nacional 2026') == 0),
         ('«Gran final» y «tercer puesto»', ronda('GRAN FINAL: A vs B') == 7 and ronda('Tercer puesto · Final') == 6 and ronda('finalista') == 0),
+    ]
+    bs = batallas({'790': {'dia': '2026-12-13', 'rondas': [{'b': [[['Campoy🇪🇸', 'ForceGP'], 'Campoy', '']]}]},
+                   '696': {'dia': '2026-12-01', 'rondas': [{'b': [[['Dios', 'May'], 'May', '']]}]}, '806': {'dia': '2026-12-17', 'rondas': [{'b': [[['May', 'Dios'], 'May', '']]}]}})
+    casos += [
+        ('el corto lleva la llave donde rapearon esos dos', de_llave('«Rima» | ForceGP vs Campoy', '2026-12-18', bs) == 790 and de_llave('RIMA | Campoy vs ForceGP · FINAL', '2026-12-13', bs) == 790),
+        ('si se cruzaron en dos llaves, o salió antes, o hace mucho: no se dice', [de_llave(*x, bs) for x in (('A | Dios vs May', '2026-12-18'), ('A | ForceGP vs Campoy', '2026-12-12'), ('A | ForceGP vs Campoy', '2027-02-01'))] == [0, 0, 0]),
+        ('y con una sola en esos días, sí', de_llave('A | Dios vs May', '2026-12-10', bs) == 696),
     ]
     for n, bien in casos:
         print('  %s %s' % ('✅' if bien else '❌', n))

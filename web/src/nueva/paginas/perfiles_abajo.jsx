@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Boton, Hoja } from '../piezas.jsx';
 import { VentanaReporte } from '../reportar.jsx';
+import { AltoFijo, Medida } from '../alto.jsx';
 import { ksDe, limpio, num, rachaDe, siglaDe } from '../../liga.js';
 import { accion, nombrePais } from '../../piezas.jsx';
 import { sinB } from '../../perfil_datos.js';
@@ -257,15 +258,19 @@ function Publicaciones({ liga, k, pubs, dc, ir, mio }) {
   useComentarios();
   const P = usePase(!!dc);
   const PQ = movil ? 5 : mio ? 10 : 6;
-  const L0 = pubs.filter((x) => !fil || x.it.tipo === fil);
+  // lo que sale con un filtro: los carteles fijos (G) y las demás (L), en hojas de PQ
+  const parte = (f) => {
+    const L0 = pubs.filter((x) => !f || x.it.tipo === f);
   // en el perfil de otro, los carteles van fijos a la izquierda: sus títulos y sus cazas más nuevos
-  const G = mio ? [] : L0.filter((x) => (x.it.tipo === 'campeon' || x.it.tipo === 'caza')).slice(0, movil ? 2 : 4);
-  const L = L0.filter((x) => !G.includes(x));
+    const G0 = mio ? [] : L0.filter((x) => (x.it.tipo === 'campeon' || x.it.tipo === 'caza')).slice(0, movil ? 2 : 4);
+    return [G0, L0.filter((x) => !G0.includes(x))];
+  };
+  const [G, L] = parte(fil);
   const n = Math.max(1, Math.ceil(L.length / PQ));
   const pg = Math.min(pag, n - 1);
   const hay = TIPOS.filter(([t]) => pubs.some((x) => x.it.tipo === t));
   const va = (v) => { const d = v[4]; return d && d.llave ? () => ir('llave/' + encodeURIComponent(d.llave)) : null; };
-  const conArte = new Set(!mio ? G.map((x) => x.it) : pubs.filter((x) => ['campeon', 'caza', 'rango'].indexOf(x.it.tipo) >= 0).slice(0, CON_ARTE).map((x) => x.it));
+  const carteles = (g) => new Set(!mio ? g.map((x) => x.it) : pubs.filter((x) => ['campeon', 'caza', 'rango'].indexOf(x.it.tipo) >= 0).slice(0, CON_ARTE).map((x) => x.it));
   const arte = (it) => {
     if (it.tipo === 'rango') return <b className="pf-gr pf-zrs">{it.rg}</b>;
     const es = escenaDe(liga.svDe(it) || '');
@@ -277,7 +282,8 @@ function Publicaciones({ liga, k, pubs, dc, ir, mio }) {
     }
     return <>{fondo}<Tj liga={liga} k={k} carta="temporada" /></>;
   };
-  const una = ({ it, v }) => {
+  // `hueco`: la misma, sin las fotos (la caja del cartel mide igual); van escondidas para guardar el alto de la hoja más larga
+  const una = (conArte, hueco) => ({ it, v }) => {
           const d = va(v);
           const cab = <small>{(TIPOS.find(([t]) => t === it.tipo) || [0, { racha: 'Racha', crewunion: 'Crew' }[it.tipo] || capital(aTarjeta(v[0]))])[1].replace('Tarjetas', 'Tarjeta')}{v[3] ? ', ' + String(v[3]).replace(/^el /, '') : ''}</small>, [tit, sub] = dicho(liga, it, v);
           if (!conArte.has(it)) {
@@ -285,15 +291,25 @@ function Publicaciones({ liga, k, pubs, dc, ir, mio }) {
           }
           return (
             <article key={it.id || v[1]} className="pf-zg">
-              {d ? <button type="button" className="pf-zga" onClick={d}>{arte(it)}<u>Ver la llave</u></button> : <div className="pf-zga">{arte(it)}</div>}
+              {d ? <button type="button" className="pf-zga" onClick={d}>{hueco ? null : arte(it)}<u>Ver la llave</u></button> : <div className="pf-zga">{hueco && it.tipo !== 'rango' ? null : arte(it)}</div>}
               <div className="pf-zgt">{cab}<h3 className="pf-gr">{tit}</h3>{sub ? <p>{sub}</p> : null}<Pie liga={liga} it={it} A={A} P={P} dc={dc} /></div>
             </article>
           );
   };
-  const pie = n > 1 ? (
-          <div className="pf-zpg"><button type="button" disabled={!pg} onClick={() => setPag(pg - 1)}>Más nuevas</button>
-            <span role="status">{pg + 1} de {n}</span><button type="button" disabled={pg >= n - 1} onClick={() => setPag(pg + 1)}>Más viejas</button></div>
-        ) : null;
+  const pie = (h, de) => (de > 1 ? (
+          <div className="pf-zpg"><button type="button" disabled={!h} onClick={() => setPag(h - 1)}>Más nuevas</button>
+            <span role="status">{h + 1} de {de}</span><button type="button" disabled={h >= de - 1} onClick={() => setPag(h + 1)}>Más viejas</button></div>
+        ) : null);
+  const hoja = ([g, l], h, hueco) => {
+    const u = una(carteles(g), hueco), de = Math.max(1, Math.ceil(l.length / PQ)), S = l.slice(h * PQ, h * PQ + PQ);
+    if (mio) return { cls: 'pf-zpb', con: <>{S.map(u)}{pie(h, de)}</> };
+    return { cls: cl('pf-zpb', (!l.length || !g.length) && 'pf-zpb1'), con: <>{g.length ? <div>{g.map(u)}</div> : null}{l.length ? <div className="pf-zpr0">{S.map(u)}{pie(h, de)}</div> : null}</> };
+  };
+  // las hojas que se comparan son las del dibujo: las primeras de «Todo», y la primera de sus títulos y de sus cazas
+  const todo = parte('');
+  const hojas = [0, 1, 2, 3].slice(0, mio ? (movil ? 3 : 2) : movil ? 2 : 4).filter((h) => h * PQ < todo[1].length).map((h) => [todo, h])
+    .concat(['campeon', 'caza'].filter((t) => hay.some((x) => x[0] === t)).map((t) => [parte(t), 0]));
+  const esta = hoja([G, L], pg);
   return (
     <div className="pf-zpn2 pf-p-pub" role="tabpanel" aria-label="Publicaciones">
       {hay.length > 1 ? (
@@ -302,13 +318,7 @@ function Publicaciones({ liga, k, pubs, dc, ir, mio }) {
           {hay.map(([t, n2]) => <button key={t} type="button" aria-pressed={fil === t} onClick={() => { setFil(t); setPag(0); }}>{n2} {pubs.filter((x) => x.it.tipo === t).length}</button>)}
         </div>
       ) : null}
-      {mio ? null : (
-        <div className={cl('pf-zpb', (!L.length || !G.length) && 'pf-zpb1')}>
-          {G.length ? <div>{G.map(una)}</div> : null}
-          {L.length ? <div className="pf-zpr0">{L.slice(pg * PQ, pg * PQ + PQ).map(una)}{pie}</div> : null}
-        </div>
-      )}
-      {mio ? <div className="pf-zpb">{L.slice(pg * PQ, pg * PQ + PQ).map(una)}{pie}</div> : null}
+      <AltoFijo justo className={esta.cls} otras={hojas.length > 1 ? hojas.map(([p, h]) => hoja(p, h, true)) : []}>{esta.con}</AltoFijo>
     </div>
   );
 }
@@ -361,6 +371,14 @@ function Eventos({ liga, k, D, esYo, ir }) {
   const pasa = (e) => (!fil || (fil === 'g' && e.pu === 'Campeón') || (fil === 'p' && /Camp|Subc|Terc/.test(e.pu)))
     && sin(bus).split(' ').every((w) => texto(e).includes(w));
   const L = evs.filter(pasa);
+  // cada renglón mide lo que el más largo, y la lista guarda el lugar de los seis: pasar de hoja o filtrar no mueve los botones
+  const lista = useRef(null);
+  const renglon = (e) => <span><strong>{nomEvento(liga, e)}</strong><small>{e.t ? fechaL(e.t) : 'Sin fecha'}<s className="pf-zlsv">, {siglaDe(e.sv)}</s>{e.gente ? ', ' + e.gente + ' raperos' : ''}</small></span>;
+  const largos = useMemo(() => evs.slice().sort((a, b) => nomEvento(liga, b).length - nomEvento(liga, a).length).slice(0, 5), [evs, liga]);
+  // lo que se lee de una semana
+  const leer = (s) => { const m = s.L.slice().sort((a, b) => b.pts - a.pts)[0]; return (<><b>Semana del {fechaL(s.l + 43200e3)}: {s.p ? num(s.p) + ' puntos' : 'sin puntos'}</b>
+              {s.p === mx && s.p ? 'La mejor de todas. ' : ''}
+              {m ? (s.L.length === 1 ? 'Un evento: ' : s.L.length + ' eventos. El que más dio: ') + nomEvento(liga, m) + ', ' + String(m.pu).toLowerCase() + '.' : tuSu(esYo, 'No competiste.', 'No compitió.')}</>); };
   const n = Math.max(1, Math.ceil(L.length / PP));
   const pg = Math.min(pag, n - 1);
   const elegido = L.find((e) => e.n === sel) || L[0] || null;
@@ -383,11 +401,7 @@ function Eventos({ liga, k, D, esYo, ir }) {
           <div className="pf-zpg pf-zsm"><button type="button" disabled={!si} onClick={() => setSem(si - 1)}>Semana anterior</button>
             <button type="button" disabled={si >= sems.length - 1} onClick={() => setSem(si + 1)}>Siguiente</button></div>
           {S ? (
-            <p className="pf-zle" aria-live="polite"><b>Semana del {fechaL(S.l + 43200e3)}: {S.p ? num(S.p) + ' puntos' : 'sin puntos'}</b>
-              {S.p === mx && S.p ? 'La mejor de todas. ' : ''}
-              {S.L.length ? (S.L.length === 1 ? 'Un evento: ' : S.L.length + ' eventos. El que más dio: ')
-                + nomEvento(liga, S.L.slice().sort((a, b) => b.pts - a.pts)[0]) + ', ' + String(S.L.slice().sort((a, b) => b.pts - a.pts)[0].pu).toLowerCase() + '.'
-                : tuSu(esYo, 'No competiste.', 'No compitió.')}</p>
+            <AltoFijo justo como="p" className="pf-zle" aria-live="polite" otras={sems.map(leer)}>{leer(S)}</AltoFijo>
           ) : null}
         </div>
       ) : null}
@@ -408,7 +422,7 @@ function Eventos({ liga, k, D, esYo, ir }) {
       ) : null}
       <div className="pf-zhi2">
         <div>
-          <ul className="pf-zli">
+          <ul className="pf-zli" ref={lista} style={evs.length > PP ? { minHeight: 'calc(var(--li,86px)*' + PP + ')' } : undefined}>
             {L.slice(pg * PP, pg * PP + PP).map((e) => {
               const es = escenaDe(e.sv);
               return (
@@ -418,12 +432,14 @@ function Eventos({ liga, k, D, esYo, ir }) {
                     <b className="pf-gr">{e.pu}</b>
                     <u className="pf-zth">{es ? <img alt="" src={es} loading="lazy" /> : <i />}
                       {e.pu === 'Campeón' && liga.cartaUrl(k, 'temporada') ? <Tj liga={liga} k={k} carta="temporada" /> : <img className="pf-zts0 pf-zlo9" alt="" src={liga.logo(e.sv)} loading="lazy" />}</u>
-                    <span><strong>{nomEvento(liga, e)}</strong><small>{e.t ? fechaL(e.t) : 'Sin fecha'}<s className="pf-zlsv">, {siglaDe(e.sv)}</s>{e.gente ? ', ' + e.gente + ' raperos' : ''}</small></span>
+                    {renglon(e)}
                     <i>{e.pts ? '+' + num(e.pts) : ''}</i>
                   </button>
                 </li>
               );
             })}
+            {evs.length > 1 ? <Medida al={(h) => { if (lista.current) lista.current.style.setProperty('--li', h + 'px'); }} style={{ '--li': '86px' }} otras={largos.map((e) => (
+              <li key={e.n}><button type="button"><b className="pf-gr">{e.pu}</b><u className="pf-zth"><i /></u>{renglon(e)}<i>{e.pts ? '+' + num(e.pts) : ''}</i></button></li>))} /> : null}
             {!L.length ? <li className="pf-zna"><b>No hay ninguno{bus ? ' con «' + bus.trim() + '»' : ''}.</b> Prueba con un rival, un servidor o un mes.</li> : null}
           </ul>
           <div className="pf-zpg"><button type="button" disabled={!pg} onClick={() => setPag(pg - 1)} aria-label="Los más nuevos">Más nuevos</button>
@@ -466,9 +482,10 @@ function Videos({ vs, propios, k, esYo }) {
 function Insignias({ ins }) {
   const [i, setI] = useState(0);
   const x = ins[Math.min(i, ins.length - 1)];
+  const dice = (y) => <><i aria-hidden="true">{y[1]}</i><p><b>{y[2]}{y[4] ? ', ' + fechaL(y[4]) : ''}</b> {aTarjeta(y[3])}</p></>;
   return (
     <div className="pf-zpn2 pf-p-ins" role="tabpanel" aria-label="Insignias">
-      <div className="pf-zdi" aria-live="polite"><i aria-hidden="true">{x[1]}</i><p><b>{x[2]}{x[4] ? ', ' + fechaL(x[4]) : ''}</b> {aTarjeta(x[3])}</p></div>
+      <AltoFijo justo className="pf-zdi" aria-live="polite" otras={ins.length > 1 ? ins.map(dice) : []}>{dice(x)}</AltoFijo>
       <div className="pf-zpi">
         {ins.map((y, j) => <button key={y[0]} type="button" aria-pressed={j === i} onClick={() => setI(j)} style={{ '--g': ((j % 5) - 2) * 0.7 + 'deg' }}><i aria-hidden="true">{y[1]}</i><b className="pf-gr">{y[2]}</b></button>)}
       </div>
@@ -634,7 +651,10 @@ function Puesto({ liga, k, f, p, esYo, ir }) {
   const tiene = (f.c || []).includes('temporada') && liga.cartaUrl(k, 'temporada');
   const marco = pa && pa.marco ? MARCO[String(pa.marco).split(':').pop()] || '' : '';
   const filas = [];
-  if (pa && pa.titulo) filas.push(['TAG', limpio(pa.titulo).charAt(0).toUpperCase() + limpio(pa.titulo).slice(1).toLowerCase()]);
+  // el TAG es el que se lee en su tarjeta (`tg`, sólo viaja el de quien está en una crew); sin ese, el título del Pase, con su nombre
+  const tag = f.tg && String(f.tg[0] || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+  if (tag) filas.push(['TAG', capital(tag)]);
+  else if (pa && pa.titulo) filas.push(['Título', capital(limpio(pa.titulo))]);
   if (marco) filas.push(['Marco', marco]);
   if (pa && pa.nivel) filas.push(['Pase', (pa.premium ? 'Premium, nivel ' : 'Nivel ') + pa.nivel]);
   const eq = p && p.eq && p.eq[1];

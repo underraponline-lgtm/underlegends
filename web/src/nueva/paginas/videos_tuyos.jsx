@@ -178,7 +178,7 @@ function Contanos({ p, pedir, decir }) {
 }
 
 /** «¿Tienes otra batalla grabada?». `dc`: la cuenta de quien mira (o nada) */
-export function Suma({ dc }) {
+export function Suma({ dc, sumadas = 0 }) {
   const [ps, setPs] = useState(null);
   const [url, setUrl] = useState('');
   const [msg, setMsg] = useState('');
@@ -213,7 +213,7 @@ export function Suma({ dc }) {
     <section className="vd-su" aria-labelledby="vds1"><div className="an">
       <div><h2 className="gr" id="vds1">¿Tienes otra batalla grabada?</h2></div>
       <div>
-        <p>De una plaza o de otro canal. Pega el enlace y sale en tu perfil y en este buscador.</p>
+        <p>De una plaza o de otro canal. Pega el enlace y sale en tu perfil y en este buscador.{sumadas > 1 ? ' La gente ya sumó ' + sumadas + '.' : ''}</p>
         {verificado ? (
           <>
             <form className="vd-sf" onSubmit={mandar}>

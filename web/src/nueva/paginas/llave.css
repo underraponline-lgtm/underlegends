@@ -1,0 +1,32 @@
+/* LO NUESTRO DE LA LLAVE EN VIVO Y LA DOBLE: lo de la maqueta está en llave_maq.css, que escribe el generador. */
+/* la tarjeta llena su casilla, como la imagen de la maqueta */
+.pfx .px-ct>span>.nv-tj{display:block;width:100%;height:100%;padding:0}
+.pfx .px-ct>span>.nv-tj img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(3,3,4,.6))}
+.pfx .px-ct>.px-dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:center}
+/* un grupo de tres o más: las tarjetas en fila */
+.pfx .px-vs.px-va3{grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr))}
+/* cuántas columnas lleva la llave: la maqueta tiene cuatro o seis */
+@media(min-width:741px){
+.pfx .px-ar{grid-template-columns:repeat(var(--nr,4),minmax(0,1fr))}
+.pfx .px-ar.ry{position:relative}
+.pfx .px-ar.ry .px-xw:after,.pfx .px-ar.ry .px-xw:before{display:none}
+}
+.pfx .px-riv li{display:flex;align-items:center;gap:10px}
+.pfx .px-riv li>button:first-child{flex:1;min-width:0}
+/* un cinco vidas: las batallas en el orden en que se rapearon */
+.pfx .px-vb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.pfx .px-come{padding:clamp(34px,4vw,56px) 0;background:var(--c);color:#111}
+/* la portada: la copia que mide y los altos que deja (ver `Arriba` en llave_viva.jsx) */
+.pfx .px-vgw{position:relative}
+.pfx .px-vgw>.px-vg3{min-height:var(--tot,0)}
+.pfx .px-vgm{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;z-index:-1;height:0;overflow:hidden}
+.pfx .px-vgm .px-zt>div{grid-area:1/1}
+@media(max-width:1080px){
+.pfx .px-vgw>.px-vg3{min-height:0}
+.pfx .px-vgw>.px-vg3>.px-zt{min-height:var(--to,0)}
+.pfx .px-vgw>.px-vg3>.px-zv:has(.px-vs){min-height:var(--vs,0)}
+}
+/* sin tarjeta: la cara llena la casilla */
+.pfx .px-ct .s .px-a{flex:1;min-height:0;width:100%;height:auto;border-radius:0;border:0;display:block;overflow:hidden}
+.pfx .px-ct .s .px-a>*{width:100%;height:100%;border-radius:0;object-fit:cover}
+.pfx .px-ct>.px-dupla .s{height:auto;aspect-ratio:460/672}

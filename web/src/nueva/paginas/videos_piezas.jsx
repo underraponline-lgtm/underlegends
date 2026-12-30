@@ -15,7 +15,7 @@ import { Cara, Escudo, Hoja, useLiga } from '../piezas.jsx';
 import { limpio, quienMira, siglaDe } from '../../liga.js';
 import { entrar } from './cuenta_util.jsx';
 import { callar } from './eventos_grabaciones.jsx';
-import { RONDAS, alternarFuego, alternarGuardado, alternarMenos, dur, enYoutube, eventoDe, fechaTxt, junta, marcarVisto, miniatura, partir, subDe, useAngosta } from './videos_datos.jsx';
+import { RONDAS, alternarFuego, alternarGuardado, alternarMenos, dur, enYoutube, eventoDe, fechaTxt, junta, marcarVisto, miniatura, nivel, partir, subDe, useAngosta } from './videos_datos.jsx';
 
 const ORIGEN_YT = 'https://www.youtube-nocookie.com';
 const Flecha = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" aria-hidden="true"><path d={d} /></svg>;
@@ -52,19 +52,30 @@ export const nombreDe = (x) => { const p = partir(x.t); return p.lados.length ? 
  * La miniatura. `alta`: vertical, la de un corto; `grande`: la de portada. Si YouTube no tiene la imagen, un cartel con
  * los nombres: nunca el cuadrito roto.
  */
-export function Mini({ x, alta = false, grande = false, lazy = true, sello = true }) {
+export function Mini({ x, alta = false, grande = false, lazy = true, sello = true, niv = false }) {
+  const liga = useLiga();
   const orden = alta ? ['alta', ''] : grande ? ['grande', ''] : [''];
   const [paso, setPaso] = useState({ i: x.i, n: 0 });
   const n = paso.i === x.i ? paso.n : 0;
   const sigue = () => setPaso({ i: x.i, n: n + 1 });
-  const marca = sello && x.nuestro ? <span className="vd-ni ul"><img src="/ul-blanco.png" alt="Under Legends" /></span> : null;
+  const marca = sello && x.nuestro ? <span className="vd-ni ul"><img src="/ul-blanco.png" alt="Under Legends" /></span> : niv && x.fuera ? <span className={'vd-ni' + (x.pro ? ' p' : '')}>{nivel(x)}</span> : null;
   if (n >= orden.length) {
     const p = partir(x.t);
+    // con uno o dos que tienen tarjeta, el cartel es el de sus tarjetas, como en la maqueta
+    const cs = x.gente.length < 3 && x.gente.length && x.gente.every((g) => g.liga) ? x.gente.map((g) => liga.cartaUrl(g.k, 'temporada', true)).filter(Boolean) : [];
+    const lo = !x.fuera && x.sv ? liga.logo(x.sv) ? <img className="vd-lo" src={liga.logo(x.sv)} alt="" loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} /> : null : null;
+    if (cs.length && cs.length === x.gente.length) {
+      return (
+        <span className={'vd-t car cs' + (alta ? ' ch' : '')}>
+          <span className={'vd-cs' + (cs.length < 2 ? ' un' : '')}>{cs.map((u) => <img key={u} src={u} alt="" loading="lazy" />)}{cs.length < 2 ? lo : null}</span>{marca}
+        </span>
+      );
+    }
     const ls = p.lados.length ? p.lados.slice(0, 3) : [x.t];
     const ch = Math.max(6, ...ls.map((l) => l.length));
     return (
       <span className={'vd-t car' + (p.lados.length ? '' : ' fr') + (alta ? ' ch' : '')} style={{ '--ch': ch }}>
-        {ls.map((l, i) => <em key={i}>{l}</em>)}{marca}
+        {ls.map((l, i) => <em key={i}>{l}</em>)}{ls.length < 3 ? lo : null}{marca}
       </span>
     );
   }
@@ -82,7 +93,7 @@ export function Mini({ x, alta = false, grande = false, lazy = true, sello = tru
 export function Carta({ x, visto, z, ahora, abrir }) {
   return (
     <button type="button" className={'vd-c' + (visto ? ' vis' : '')} onClick={(e) => abrir(x, e.currentTarget)}>
-      <Mini x={x} />
+      <Mini x={x} niv />
       <b>{nombreDe(x)}</b>
       <small className={z ? 'z' : undefined}>{z || subDe(x, ahora)}</small>
     </button>
@@ -323,7 +334,7 @@ export function VentanaVideo({ v, mios, ahora, alCerrar, abrir, alSv }) {
     <Hoja abierta={!!x} alCerrar={alCerrar} className="vd-vh" etiqueta={x ? 'Video: ' + nombreDe(x) : 'Video'}>
       {x ? (
         <>
-          <div className="vd-to"><div className="an"><b>{x.mz ? 'Minutazo' : x.fuera ? 'Fuera de la Liga' : 'Batalla'}{v.n > 1 ? ', ' + (v.i + 1) + ' de ' + v.n : ''}</b>
+          <div className="vd-to"><div className="an"><b>{x.mz ? 'Minutazo' : x.fuera ? 'Fuera de la Liga, ' + nivel(x).toLowerCase() : 'Batalla'}{v.n > 1 ? ', ' + (v.i + 1) + ' de ' + v.n : ''}</b>
             <button type="button" className="vd-x" aria-label="Cerrar el video" onClick={cierraYa}>Cerrar<Cruz /></button></div></div>
           <div className="an vd-ab">
             <div className="vd-iz">

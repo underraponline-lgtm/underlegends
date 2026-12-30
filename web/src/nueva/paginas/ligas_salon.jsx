@@ -45,7 +45,7 @@ export default function Salon({ liga }) {
   const [todas, setTodas] = useState(false);
   const fIns = useFila();
   const FO = useFondos() || {};
-  // el fondo de cada uno es el suyo (el que eligió para su perfil): sin fondo, el color plano
+  // el fondo de cada uno es el suyo (el que eligió para su perfil): sin fondo, una escena nuestra
   const fondoDe = (k, grad, otro) => { const f = liga.T && liga.T[k]; const q = f ? { cc: f.cc, sv: f.sv } : {}; const u = (k && (fondoEn(FO[k], 'perfil', q) || fondoPropio(FO[k], 'fila', q))) || (otro ? "url('" + otro + "')" : ''); return u ? { backgroundImage: grad + ',' + u } : undefined; };
   const kDe = (n) => (liga.fila(n) || liga.fila(limpio(n)) || {}).k || '';
   const camp = (S && S.campeones) || null;
@@ -72,7 +72,7 @@ export default function Salon({ liga }) {
   return (
     <>
       {top.length ? (
-        <section className="lg-sh" style={fondoDe(top[0].k, G_SH)}>
+        <section className="lg-sh" style={fondoDe(top[0].k, G_SH, escenaLg(liga, 'mercado'))}>
           <div className="an">
             {top[0].k ? <Tarjeta k={top[0].k} lazy={false} /> : <Car n={top[0].n} z={236} />}
             <div>
@@ -81,7 +81,7 @@ export default function Salon({ liga }) {
             </div>
             {top.length > 1 ? (
               <ol>{top.slice(1, 9).map((t, i) => (
-                <li key={t.n} className={i ? '' : 'dos'} style={i ? undefined : fondoDe(t.k, G_DOS)}><Car k={t.k} n={t.n} z={i ? 60 : 84} /><span>{t.k ? <a href={aPerfil(t.k)}>{liga.nombreDe(t.k, t.n)}</a> : limpio(t.n)}</span><b className="gr">{t.t}</b></li>
+                <li key={t.n} className={i ? '' : 'dos'} style={i ? undefined : fondoDe(t.k, G_DOS, escenaLg(liga, 'plaza'))}><Car k={t.k} n={t.n} z={i ? 60 : 84} /><span>{t.k ? <a href={aPerfil(t.k)}>{liga.nombreDe(t.k, t.n)}</a> : limpio(t.n)}</span><b className="gr">{t.t}</b></li>
               ))}</ol>
             ) : null}
           </div>
@@ -95,7 +95,7 @@ export default function Salon({ liga }) {
             <h2 className="gr">{liga.pre ? 'Los ' + (tem && com ? 'dos ' : '') + 'que terminaron primero' : 'Los ' + (tem && com ? 'dos ' : '') + 'que van primero ahora'}</h2>
             <p>{liga.pre ? 'Así cerró la Temporada.' : fin ? 'Queda escrito cuando cierre la Temporada, el ' + diaDe(fin) + '.' : 'Queda escrito cuando cierre la Temporada.'}</p>
             <ul>
-              {tem ? <li style={fondoDe(tem.k, G_AH)}><Tarjeta k={tem.k} /><span><small>Temporada</small><b className="gr"><a href={aPerfil(tem.k)}>{limpio(tem.n)}</a></b>{tem.pts ? num(tem.pts) + ' puntos. ' : ''}El que más hizo.</span></li> : null}
+              {tem ? <li style={fondoDe(tem.k, G_AH, escenaLg(liga, 'plaza'))}><Tarjeta k={tem.k} /><span><small>Temporada</small><b className="gr"><a href={aPerfil(tem.k)}>{limpio(tem.n)}</a></b>{tem.pts ? num(tem.pts) + ' puntos. ' : ''}El que más hizo.</span></li> : null}
               {com ? <li style={fondoDe(tem && com.k === tem.k ? '' : com.k, G_AH, escenaLg(liga, 'metro'))}><Tarjeta k={com.k} carta="competitivo" /><span><small>Competitivo</small><b className="gr"><a href={aPerfil(com.k)}>{limpio(com.n)}</a></b>{coma(com.sc)} de 100. El que mejor lo hizo.</span></li> : null}
             </ul>
           </div>

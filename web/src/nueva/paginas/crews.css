@@ -42,7 +42,7 @@
 .cm-tb small{font-size:16px;font-weight:600}
 .cm-tb .ba{height:26px;background:rgba(11,11,13,.13)}
 .cm-tb .ba i{display:block;height:100%;width:100%;transform-origin:0 0;background:#0b0b0d}
-.cm-tb .mi{background:#0b0b0d;color:#fff}
+.cm-tb .mi{background:#0b0b0d;color:#fff;padding-top:22px}
 .cm-tb .mi .ba{background:#3b3b44}
 .cm-tb .mi .ba i{background:var(--m)}
 @media(hover:hover){.cm-tb a:hover{background:rgba(11,11,13,.09)}}
@@ -53,7 +53,7 @@
 .cm-fc h3.gr{font-size:clamp(32px,3.1vw,44px)!important;overflow-wrap:anywhere}
 .cm-fc .ar p{font-weight:700;font-size:17px;line-height:1.25;margin-top:8px}
 .cm-fc .le{padding:18px 20px 4px;font-size:21px;font-weight:800;line-height:1.25;min-height:100px;overflow-wrap:anywhere}
-.cm-fc .ge{display:flex;padding:8px 20px;align-items:center;min-height:72px}
+.cm-fc .ge{display:flex;gap:8px;padding:8px 20px;align-items:center;min-height:72px}
 .cm-fc .ge .cm-c{--w:54px;border:3px solid #f6f6f6;margin-right:-10px}
 .cm-fc .ge b{margin-left:20px;font-size:17px}
 .cm-fc .en{padding:10px 20px;font-size:17px;line-height:1.4}

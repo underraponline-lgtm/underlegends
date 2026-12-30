@@ -36,6 +36,17 @@ export function useYaPremium() {
 /** Abre la ventana desde cualquier página */
 export const abrirPremium = () => { try { W.dispatchEvent(new Event('lg:premium')); } catch (e) { /* sin ventana */ } };
 
+// ✍️ LA LETRA DE TU AKA (Premium): tu nombre grande del Lobby va con ella, como en la maqueta. Sin elegir, la primera.
+// Se guarda en este aparato; que la vean los demás en tu perfil pide servidor
+export const letraMia = () => { let i = 0; try { i = Number(localStorage.getItem('lg:letra')) || 0; } catch (e) { /* sin guardar */ } return LETRAS[i] ? i : 0; };
+export const nombreLetra = (i) => (LETRAS[i] || LETRAS[0])[0];
+export function useLetraMia() {
+  const [i, setI] = useState(letraMia);
+  useEffect(() => { const f = () => setI(letraMia()); W.addEventListener('lg:letra', f); return () => W.removeEventListener('lg:letra', f); }, []);
+  return i;
+}
+const guardarLetra = (i) => { try { localStorage.setItem('lg:letra', String(i)); } catch (e) { /* queda sólo por ahora */ } W.dispatchEvent(new Event('lg:letra')); };
+
 const LETRAS = [['New Rocker', 400], ['Sedgwick Ave Display', 400], ['Rubik Wet Paint', 400], ['Metal Mania', 400]];
 const letra = ([f, w]) => ({ fontFamily: "'" + f + "'", fontWeight: w, fontStretch: '100%', textTransform: 'none' });
 
@@ -49,6 +60,8 @@ function Adentro({ liga, dc, ir, cerrar }) {
   const yo = (dc && dc.clave && liga && liga.persona && liga.persona(dc.clave)) || null;
   const aka = (yo && yo.n) || (dc && dc.n) || 'Tu AKA';
   const tiene = tienePremium(P), e = estadoPrueba(dc, P);
+  // con Premium, se abre con la tuya marcada; tocar otra la cambia de verdad
+  const cualVa = cual >= 0 ? cual : tiene ? letraMia() : -1;
   const sinVer = !!dc && (!dc.clave || e === 'verificar');
   const va = (r) => { cerrar(); ir(r); };
   const pedir = async () => {
@@ -68,7 +81,7 @@ function Adentro({ liga, dc, ir, cerrar }) {
         : puede ? ['Empezar ahora', pedir] : ['Cómo conseguirlo', () => va('pase/premium')];
   const Img = ({ n, red }) => (r2 ? <img src={r2 + n + '.webp'} alt="" loading="lazy" style={red ? { borderRadius: '50%', objectFit: 'cover' } : undefined} /> : null);
   return (
-    <div className="pre-c" style={cual >= 0 ? { '--n': aka.length } : { '--n': aka.length }}>
+    <div className="pre-c" style={{ '--n': aka.length }}>
       <div className="pgd">
         <div>
           {r2 ? <img className="ins" src={r2 + 'k-insignia-premium.webp'} alt="" /> : null}
@@ -80,9 +93,9 @@ function Adentro({ liga, dc, ir, cerrar }) {
           <button type="button" className="bt k" disabled={ocup || llega} onClick={boton[1]}>{ocup ? 'Un momento' : boton[0]}</button>
         </div>
         <div className="aks">
-          <b className="gr akp" style={cual >= 0 ? letra(LETRAS[cual]) : undefined}>{aka}</b>
+          <b className="gr akp" style={cualVa >= 0 ? letra(LETRAS[cualVa]) : undefined}>{aka}</b>
           <p>Tu AKA con su propia letra. Prueba una:</p>
-          <div className="ak2">{LETRAS.map((l, i) => <button type="button" key={l[0]} aria-pressed={i === cual} aria-label={aka + ', letra ' + (i + 1)} style={{ fontFamily: "'" + l[0] + "'", fontWeight: l[1] }} onClick={() => setCual(i)}>{aka}</button>)}</div>
+          <div className="ak2">{LETRAS.map((l, i) => <button type="button" key={l[0]} aria-pressed={i === cualVa} aria-label={aka + ', letra ' + (i + 1)} style={{ fontFamily: "'" + l[0] + "'", fontWeight: l[1] }} onClick={() => { setCual(i); if (tiene) guardarLetra(i); }}>{aka}</button>)}</div>
         </div>
       </div>
       <ul className="ben">

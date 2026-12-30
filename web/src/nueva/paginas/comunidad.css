@@ -900,7 +900,7 @@
 @media(max-width:1100px){.cm-du{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){.cm-du{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(18px,3vw,40px));padding:0 clamp(18px,3vw,40px);scroll-padding-inline:18px;scrollbar-width:none;overscroll-behavior-x:contain}
 .cm-du::-webkit-scrollbar{display:none}.cm-du li{flex:0 0 82%;scroll-snap-align:start}}
-.cm-pt>.cm-te{display:grid}
+.cm-pt>div.cm-te{display:grid;justify-content:stretch;align-items:end;gap:0}
 .cm-te>div{display:grid;gap:16px;justify-items:start}
 @media(max-width:740px){.cm-te>div{gap:12px}}
 #cmm .cm-te .lar :is(h1.gr,.cm-h1){font-size:clamp(46px,5.4vw,88px)}

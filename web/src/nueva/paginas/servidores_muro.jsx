@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PAIS, limpio, mult, num, quienMira, siglaDe, utc } from '../../liga.js';
 import { seguirSv, useSvsSigo } from '../../svs_sigo.js';
 import { Boton, Cara, Escudo, Foto, Hoja, Tarjeta, useLiga } from '../piezas.jsx';
+import { misSvs } from '../mis_svs.js';
 import { claro } from '../color.js';
 import { conEscena, escena } from './eventos_util.jsx';
 import { entrar } from './cuenta_util.jsx';
@@ -82,15 +83,6 @@ function costumbres(liga) {
   return out;
 }
 const losDias = (d) => 'los ' + DIAS[d].replace(/([aeiou])$/, '$1s');
-
-/** Los servidores donde ya está quien mira (códigos y siglas), o `null` si no se sabe */
-function misSvs(liga) {
-  const dc = W.DC || null;
-  if (!dc || !Array.isArray(dc.svs) || !dc.svs.length) return null;
-  const m = new Set();
-  dc.svs.forEach((x) => { const X = String(x || '').toUpperCase(); m.add(X); const s = liga.svs[X]; if (s && s.sigla) m.add(String(s.sigla).toUpperCase()); });
-  return m;
-}
 
 /** El logo de un servidor. Su medida va en `--z`, para que el CSS la cambie en celular; si no carga, su sigla */
 function Logo({ s, z }) {

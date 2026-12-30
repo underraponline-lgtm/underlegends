@@ -297,7 +297,7 @@ export default function Competencias({ liga, sub }) {
           </ul>
         </section>
       ) : null}
-      <div id="lgs-como"><Faq titulo="Lo que hay que saber" L={FAQ.map((q) => (q[1] ? q : [q[0], niveles])).filter((q) => q[1])} /></div>
+      <div id="lgs-como" className="lg-i-como"><Faq titulo="Lo que hay que saber" L={FAQ.map((q) => (q[1] ? q : [q[0], niveles])).filter((q) => q[1])} /></div>
     </>
   );
 }

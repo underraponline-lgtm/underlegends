@@ -70,8 +70,9 @@ export const Ban = ({ cc }) => (cc ? <span className="px-bn"><Bandera cc={cc} />
 export const Filtro = ({ L, on, poner }) => (
   <div className="px-fs" role="group" aria-label="Filtrar">{L.map(([k, t]) => <button key={k} type="button" aria-pressed={k === on} onClick={() => poner(k)}>{t}</button>)}</div>
 );
-export const Paginas = ({ p, t, ir }) => (t > 1 ? (
-  <div className="px-pg"><button type="button" disabled={!p} onClick={() => ir(p - 1)}>Más nuevos</button><span role="status">{p + 1} de {t}</span>
+// `guarda`: sin más páginas no se ve pero ocupa su lugar (al filtrar, lo de abajo no se mueve)
+export const Paginas = ({ p, t, ir, guarda }) => (t > 1 || guarda ? (
+  <div className="px-pg" style={t > 1 ? undefined : { visibility: 'hidden' }}><button type="button" disabled={!p} onClick={() => ir(p - 1)}>Más nuevos</button><span role="status">{p + 1} de {t}</span>
     <button type="button" disabled={p >= t - 1} onClick={() => ir(p + 1)}>Más viejos</button></div>
 ) : null);
 /** Baja hasta una parte de esta página */

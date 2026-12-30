@@ -12,6 +12,8 @@ import { siglaDe } from '../../liga.js';
 import { nomTexto, useSalon } from '../../mesawards.jsx';
 import { deTemporada, nominadoDe, votosGala, votosSv } from '../../mesvoto.jsx';
 import { Bandera, Boton } from '../piezas.jsx';
+import { AltoFijo } from '../alto.jsx';
+import { COFRES } from '../../drops.jsx';
 import { nombreSv } from './eventos_util.jsx';
 import { AvisameDe, Car, Faq, Lo, cap, diaSin, elDia, escenaLg, fondoH, pl, tituloVideo, useEnc } from './ligas_util.jsx';
 
@@ -73,7 +75,12 @@ function Categorias({ liga, enc, cats, x, encId, temporada }) {
   });
 }
 /** El ganador de una categoría cerrada: cómo se decidió y quiénes más estaban */
-function Ganador({ liga, c, nombre, x }) {
+/** El lugar de la cara o la miniatura en las copias que sólo guardan el alto */
+const Hueco = ({ cat, y, z }) => {
+  const vid = cat === 'batalla' && y.d === undefined ? y.op : y.vid;
+  return vid ? <span className="th" style={{ width: z * 1.6 }}><i style={{ display: 'block', aspectRatio: '16 / 9' }} /></span> : <i className="lg-k" style={{ '--z': z + 'px' }} />;
+};
+function Ganador({ liga, c, nombre, x, hueco }) {
   const L = noms(x);
   const w = L.find((y) => y.op === x.gana) || null;
   if (!w) return null;
@@ -84,7 +91,7 @@ function Ganador({ liga, c, nombre, x }) {
   return (
     <li>
       <p className="gr">{nombre}</p>
-      <Quien liga={liga} cat={c} y={w} z={132} />
+      {hueco ? <Hueco cat={c} y={w} z={132} /> : <Quien liga={liga} cat={c} y={w} z={132} />}
       <b className={'gr' + (t.n.length > 14 ? ' la' : '')}>{t.n}</b>
       <span>{dato(t.d)}</span>
       <small>{x.por === 'votos' && tot ? (Number(cu[x.gana]) || 0) + ' de ' + pl(tot, 'voto', 'votos') : 'Lo decidieron los números'}</small>
@@ -92,6 +99,10 @@ function Ganador({ liga, c, nombre, x }) {
     </li>
   );
 }
+
+// 🏆 lo que se lleva cada ganador de la gala: lo paga `de_gala()` de bot/drops_merito.py con los cofres de `COFRES` (bot/avisos.js)
+const PAGA_GALA = [['Rapero', 4, 'cuatro Drops de los buenos y 10.000 puntos'], ['Revelación y Batalla', 3, 'un Drop de los más altos y 5.000 puntos'],
+  ['Las demás de personas', 2, 'tres Drops y 2.000 puntos'], ['Servidor, crew, país y liga', null, 'Su lugar en el Salón']];
 
 /** Mientras llega. Si a los 8 segundos no llegó, lo dice: «Cargando» para siempre no se distingue de una página rota */
 function Espera() {
@@ -136,7 +147,21 @@ export default function Awards({ liga }) {
   const ml = mg && ganaL(mg).length ? mg : hist.find((m) => ganaL(m).length) || null;
   const ligaG = ml ? ganaL(ml) : [];
   const lz = ligaG.find(([c]) => c === luz) || ligaG[0] || null;
-  const lzW = lz ? noms(xDe(ml, LIGA, lz[0])).find((y) => y.op === xDe(ml, LIGA, lz[0]).gana) : null;
+  const ganaEn = (l) => { const x = xDe(ml, LIGA, l[0]); return noms(x).find((y) => y.op === x.gana) || null; };
+  const lzW = lz ? ganaEn(lz) : null;
+  // el premio elegido, en grande: tocar otro no mueve la página
+  const brilla = (l, hueco) => {
+    const w = ganaEn(l), t = nomTexto(liga, l[0], w);
+    return (
+      <>
+        {hueco ? <Hueco cat={l[0]} y={w} z={110} /> : <Quien liga={liga} cat={l[0]} y={w} z={110} />}
+        <div><p>{String(l[1]).replace(/ del mes$/i, ' de ' + String(ml.nombre || 'ese mes').toLowerCase())}</p><b className="gr">{corto(l[0], t.n, ' contra ')}</b>
+          <span>{cap(dato(t.d))}{xDe(ml, LIGA, l[0]).por === 'votos' ? '. Lo eligieron los votos.' : '. Lo decidieron los números del mes.'}</span></div>
+      </>
+    );
+  };
+  // los ganadores de cada servidor: en computadora la lista guarda el alto de la más larga (en celular no, quedaría un hueco)
+  const deSv = (m, s, hueco) => catsDe(S, m, s).map(([c, n]) => <Ganador key={c} liga={liga} c={c} nombre={String(n).replace(/ del mes$/i, '')} x={xDe(m, s, c)} hueco={hueco} />);
 
   // ── la gala ──
   const vG = g && g.cats ? votosGala(enc, S) : null;
@@ -155,7 +180,7 @@ export default function Awards({ liga }) {
           : galaVota ? 'Ya salieron los nominados de toda la Temporada. Se vota hasta ' + elDia(liga, g.cierra) + '.'
             : galaNom ? 'Ya salieron los nominados de toda la Temporada. Se vota desde ' + elDia(liga, g.abre) + ' hasta ' + elDia(liga, g.cierra) + '.'
               : g.nominados ? cap(elDia(liga, g.nominados)) + ' salen los nominados de toda la Temporada.' + (g.abre && g.cierra ? ' Se vota desde ' + elDia(liga, g.abre) + ' hasta ' + elDia(liga, g.cierra) + '.' : '') : ''}
-          {galaFin ? '' : ' Vota cualquiera con cuenta.'}{vG && vG.N && !galaFin ? ' Si votas las ' + vG.N + ' principales te llevas un cofre de Drops.' : ''}</p>
+          {galaFin ? '' : ' Vota cualquiera con cuenta.'}{vG && vG.N && !galaFin ? ' Si votas las ' + vG.N + ' principales te llevas un ' + COFRES[1] + ': cuatro Drops y 1.000 Puntos de Tienda.' : ''}</p>
         {galaFin ? (
           <div className="lg-mw lg-gv"><ul>{gPrinc.concat(gResto).map(([c, n]) => <Ganador key={c} liga={liga} c={c} nombre={deTemporada(n)} x={gx(c)} />)}</ul></div>
         ) : gPrinc.length ? (
@@ -167,6 +192,7 @@ export default function Awards({ liga }) {
             {otras ? <Categorias liga={liga} enc={enc} cats={gResto} x={gx} encId={galaVota ? gEnc : null} temporada /> : null}
           </div>
         ) : null}
+        {!galaFin && !gPrinc.length ? <ul>{PAGA_GALA.map(([t, n, d]) => <li key={t}><b className="gr">{t}</b>{n === null ? d : COFRES[n] + ': ' + d}</li>)}</ul> : null}
         {!galaYa && !galaFin ? <AvisameDe que="gala" texto="Avísame cuando salgan" tono="n" /> : null}
       </div>
     </section>
@@ -242,7 +268,7 @@ export default function Awards({ liga }) {
                   {svsG.map((s) => <button key={s} type="button" aria-pressed={s === sg} aria-label={nombreSv(liga, s)} onClick={() => setSvG(s)}><Lo sv={s} z={48} />{siglaDe(s)}</button>)}
                 </div>
                 <p className="lg-mc lg-i-mn" aria-live="polite">{nombreSv(liga, sg)}, {mg.nombre || mg.mes}</p>
-                <ul>{catsDe(S, mg, sg).map(([c, n]) => <Ganador key={c} liga={liga} c={c} nombre={String(n).replace(/ del mes$/i, '')} x={xDe(mg, sg, c)} />)}</ul>
+                <AltoFijo justo como="ul" className="lg-i-mw" otras={svsG.map((s) => deSv(mg, s, true))}>{deSv(mg, sg)}</AltoFijo>
               </>
             ) : null}
           </div>
@@ -252,11 +278,7 @@ export default function Awards({ liga }) {
         <section className="lg-lu">
           <div className="an">
             <h2 className="gr">Los premios de {ml.nombre || ml.mes}</h2>
-            <div className="luz" aria-live="polite">
-              <Quien liga={liga} cat={lz[0]} y={lzW} z={110} />
-              <div><p>{String(lz[1]).replace(/ del mes$/i, ' de ' + String(ml.nombre || 'ese mes').toLowerCase())}</p><b className="gr">{corto(lz[0], nomTexto(liga, lz[0], lzW).n, ' contra ')}</b>
-                <span>{cap(dato(nomTexto(liga, lz[0], lzW).d))}{xDe(ml, LIGA, lz[0]).por === 'votos' ? '. Lo eligieron los votos.' : '. Lo decidieron los números del mes.'}</span></div>
-            </div>
+            <AltoFijo justo className="luz" aria-live="polite" otras={ligaG.filter(ganaEn).map((l) => brilla(l, true))}>{brilla(lz)}</AltoFijo>
             <ul>{ligaG.map(([c, n, , sec]) => {
               const x = xDe(ml, LIGA, c);
               const w = noms(x).find((y) => y.op === x.gana);
@@ -268,7 +290,7 @@ export default function Awards({ liga }) {
       {galaYa ? null : galaS}
       <Faq titulo="Cómo se elige" L={[['¿De dónde salen los nominados?', 'De los números del mes: los que más hicieron en cada categoría de ese servidor.'],
         ['¿Y si votan pocos?', 'Si no alcanzan los votos, gana quien tiene los mejores números. En cada premio se dice cómo se decidió.'],
-        ['¿Qué gano por votar?', 'Un cofre con Drops, si votas todas las categorías de un servidor. Lo abres en la página, en tus Drops.']]} />
+        ['¿Qué gano por votar?', 'Si votas todas las categorías de un servidor, un ' + COFRES[0] + ': tres Drops juntos. Lo abres en la página, en tus Drops.']]} />
     </>
   );
 }

@@ -41,6 +41,17 @@ export function useBarra(caja, mega, setMega, marcada) {
       return [...an.children].every((e) => !e.offsetWidth || getComputedStyle(e).position === 'fixed' || e.getBoundingClientRect().right <= f);
     };
     if (W.innerWidth > CEL) for (let i = 1; i < 9 && !cabe(); i++) cab.classList.add('cbq' + i);
+    // el menú, en el medio de la pantalla: se corre lo que haga falta sin pisar el logo ni a Premium
+    const nav = cab.querySelector('#nav');
+    cab.style.removeProperty('--cbx');
+    if (nav && nav.offsetWidth && W.innerWidth > CEL) {
+      const z = nav.getBoundingClientRect().width / nav.offsetWidth || 1, n = nav.getBoundingClientRect(), a = an.getBoundingClientRect();
+      const vecino = (lado) => { let e = nav[lado]; while (e && (!e.offsetWidth || getComputedStyle(e).position === 'fixed')) e = e[lado]; return e; };
+      const iz = vecino('previousElementSibling'), de = vecino('nextElementSibling'), aire = 12 * z;
+      const falta = (a.left + a.right) / 2 - (n.left + n.right) / 2;
+      const min = iz ? Math.min(0, iz.getBoundingClientRect().right + aire - n.left) : falta, max = de ? Math.max(0, de.getBoundingClientRect().left - aire - n.right) : falta;
+      cab.style.setProperty('--cbx', (Math.max(min, Math.min(max, falta)) / z).toFixed(1) + 'px');
+    }
     pon(activa());
   }, [caja, pon, activa]);
   const sobreQue = useCallback((b) => {
@@ -134,11 +145,12 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
   const B = [
     ['Lobby', '', p === '', <path key="a" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z" />],
     ['Ranking', 'ranking', p === 'ranking', <path key="a" d="M3 12h5v9H3zM9.5 4h5v17h-5zM16 9h5v12h-5z" />],
-    ['Rapear', 'eventos', p === 'eventos' || p === 'ligas' || p === 'competencias' || p === 'llave', <path key="a" d="M9 3h6v10a3 3 0 0 1-6 0zM5 11h2.4a4.6 4.6 0 0 0 9.2 0H19a7 7 0 0 1-5.8 6.8V22h-2.4v-4.2A7 7 0 0 1 5 11z" />],
+    ['Rapear', 'eventos', p === 'eventos' || p === 'ligas' || p === 'salon' || p === 'competencias' || p === 'llave', <path key="a" d="M9 3h6v10a3 3 0 0 1-6 0zM5 11h2.4a4.6 4.6 0 0 0 9.2 0H19a7 7 0 0 1-5.8 6.8V22h-2.4v-4.2A7 7 0 0 1 5 11z" />],
     ['Videos', 'videos', p === 'videos', <path key="a" d="M2 5h20v14H2zm8 3.4v7.2l6-3.6z" fillRule="evenodd" />],
   ];
   const tu = p === 'cuenta' || p === 'ajustes';
-  const cual = tu ? 'Tú' : ((B.find((b) => b[2]) || [''])[0]);
+  const guia = !dc && p === 'guia';
+  const cual = tu ? 'Tú' : guia ? 'Guía' : ((B.find((b) => b[2]) || [''])[0]);
   const centro = ahora(liga);
   const pon = useCallback((corre) => {
     const c = caja.current, cu = c && c.querySelector('.abl'), b = c && c.querySelector('.on');
@@ -173,6 +185,56 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
     if (!m || !m[2]) { setSub(''); W.scrollTo({ top: 0, behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; }
     setSub(sub ? '' : n);
   };
+  // 👆 deslizar el dedo por la barra: el bloque blanco lo sigue y al soltar se abre esa página (Dlx, 29/12/2026). Un toque sigue
+  // siendo un toque: hasta los 9 px no es deslizar. Salirse hacia arriba lo cancela.
+  const dedo = useRef(null);
+  const suelta = useCallback(() => {
+    const c = caja.current;
+    dedo.current = null;
+    if (!c) return;
+    c.classList.remove('arr');
+    c.querySelectorAll('.ba').forEach((b) => b.classList.remove('ba'));
+  }, []);
+  const baja = (e) => { if (e.isPrimary && e.pointerType !== 'mouse') dedo.current = { id: e.pointerId, x: e.clientX, y: e.clientY, va: false, b: null }; };
+  const corre = (e) => {
+    const g = dedo.current, c = caja.current, cu = c && c.querySelector('.abl');
+    if (!g || g.id !== e.pointerId || !cu) return;
+    if (!g.va) {
+      const dx = Math.abs(e.clientX - g.x), dy = Math.abs(e.clientY - g.y);
+      if (dy > 12 && dy > dx) { dedo.current = null; return; }
+      if (dx < 9) return;
+      g.va = true; setSub(''); c.classList.add('arr'); cu.classList.remove('va');
+      try { c.setPointerCapture(g.id); } catch (x) { /* ya se soltó */ }
+    }
+    const r = c.getBoundingClientRect(), afuera = e.clientY < r.top - 70;
+    const L = [...c.querySelectorAll('button')], x = e.clientX - r.left;
+    const b = afuera ? c.querySelector('.on') : L.reduce((m, z) => (Math.abs(z.offsetLeft + z.offsetWidth / 2 - x) < Math.abs(m.offsetLeft + m.offsetWidth / 2 - x) ? z : m), L[0]);
+    if (b !== g.b) {
+      if (g.b) g.b.classList.remove('ba');
+      if (b) b.classList.add('ba');
+      if (g.b && navigator.vibrate) navigator.vibrate(7);
+      g.b = b;
+    }
+    g.no = afuera;
+    if (!b) { cu.style.opacity = 0; return; }
+    const w = b.offsetWidth - 6, ce = b.dataset.p === 'lo de hoy', izq = afuera ? b.offsetLeft + 3 : Math.max(3, Math.min(r.width - w - 3, x - w / 2));
+    cu.style.transform = 'translate(' + izq + 'px,' + (b.offsetTop + (ce ? 0 : 4)) + 'px) scale(' + (w / 100) + ',' + ((b.offsetHeight - (ce ? 0 : 8)) / 100) + ')';
+    cu.style.opacity = 1;
+  };
+  const deja = (e) => {
+    const g = dedo.current;
+    if (!g || g.id !== e.pointerId) return;
+    const b = g.b, si = g.va && !g.no && e.type === 'pointerup' && b && !b.classList.contains('on');
+    suelta();
+    if (!g.va) return;
+    // soltar no es tocar: el clic que llega después no cuenta
+    const k = (q) => { q.preventDefault(); q.stopImmediatePropagation(); };
+    W.addEventListener('click', k, { capture: true, once: true });
+    setTimeout(() => {
+      W.removeEventListener('click', k, true);
+      if (si) b.click(); else pon(true);
+    }, 0);
+  };
   const S = sub ? menu.find((x) => x[0] === sub) : null;
   const barra = (
     <>
@@ -181,19 +243,26 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
           {S[2].map(([a, r]) => <button key={a} type="button" onClick={() => { setSub(''); ir(r); }}>{a}</button>)}
         </div>
       ) : null}
-      <div className="aba" role="navigation" aria-label="Accesos" ref={caja}>
+      <div className="aba" role="navigation" aria-label="Accesos" ref={caja} onPointerDown={baja} onPointerMove={corre} onPointerUp={deja} onPointerCancel={deja}>
         {B.map(([t, r, on, d]) => (t === 'Rapear' && centro ? (
           <button key={t} type="button" data-p="lo de hoy" aria-label={centro.di} className={on ? 'on' : undefined} aria-current={on ? 'page' : undefined} aria-expanded={on ? !!sub : undefined} onClick={() => toca(t, r, on)}>
             <Escudo sv={centro.sv} t={29} /><span>{centro.vivo ? <i className="vvo" /> : null}{centro.t}</span>
           </button>
         ) : (
           <button key={t} type="button" data-p={t === 'Rapear' ? 'lo de hoy' : undefined} className={on ? 'on' : undefined} aria-current={on ? 'page' : undefined} aria-expanded={on && (t === 'Ranking' || t === 'Rapear') ? !!sub : undefined} onClick={() => toca(t, r, on)}>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{d}</svg>{t}
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{d}</svg>{t === 'Lobby' && !dc ? 'Inicio' : t}
           </button>
         )))}
-        <button type="button" className={tu ? 'on' : undefined} aria-current={tu ? 'page' : undefined} onClick={() => { setSub(''); onYo(); }}>
-          {dc && dc.clave ? <Cara k={dc.clave} n={dc.n} t={26} lazy={false} /> : <img src="/ul.png" alt="" className="nv-yo-ul" />}{dc ? 'Tú' : 'Entrar'}
-        </button>
+        {/* sin cuenta, «Entrar» ya está arriba: abajo va la Guía (une.js del dibujo) */}
+        {dc ? (
+          <button type="button" className={tu ? 'on' : undefined} aria-current={tu ? 'page' : undefined} onClick={() => { setSub(''); onYo(); }}>
+            {dc.clave ? <Cara k={dc.clave} n={dc.n} t={29} lazy={false} /> : <img src="/ul.png" alt="" className="nv-yo-ul" />}Tú
+          </button>
+        ) : (
+          <button type="button" className={guia ? 'on' : undefined} aria-current={guia ? 'page' : undefined} onClick={() => { setSub(''); ir('guia'); }}>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.500c3-1 6-.6 8.300 1.200v14.300C9 18.500 6 18.200 3 19zM21 4.500c-3-1-6-.6-8.300 1.200v14.300c2.300-1.500 5.300-1.800 8.300-1z" /></svg>Guía
+          </button>
+        )}
         <i className="abl" aria-hidden="true" />
       </div>
     </>

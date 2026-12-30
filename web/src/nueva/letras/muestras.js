@@ -5,6 +5,15 @@ import SEDGWICK from './sedgwick-ave-display.woff2?url';
 import WET from './rubik-wet-paint.woff2?url';
 import MANIA from './metal-mania.woff2?url';
 
+const TODAS = { 'New Rocker': ROCKER, 'Sedgwick Ave Display': SEDGWICK, 'Rubik Wet Paint': WET, 'Metal Mania': MANIA };
+const puestas = {};
+/** Una sola, la que alguien eligió para su AKA: el Lobby no baja las otras tres */
+export function cargarLetra(n) {
+  if (!TODAS[n] || typeof FontFace === 'undefined' || !document.fonts) return Promise.resolve();
+  if (!puestas[n]) puestas[n] = new FontFace(n, "url('" + TODAS[n] + "') format('woff2')", { weight: '400', display: 'swap' }).load().then((f) => { document.fonts.add(f); }).catch(() => { delete puestas[n]; });
+  return puestas[n];
+}
+
 let ya = false;
 export function cargarMuestras() {
   if (ya || typeof FontFace === 'undefined' || !document.fonts) return;

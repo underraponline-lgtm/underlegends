@@ -5,6 +5,7 @@
 // rutas: una sola manera de guardar. Quién puede cada cosa lo decide el Worker; `p_()` sólo dice qué se dibuja.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
+import { claro } from '../color.js';
 import maq from './panel_maq.css?inline';
 import css from './duenos.css?inline';
 import { limpio, num, siglaDe } from '../../liga.js';
@@ -220,7 +221,7 @@ export default function Dueno({ liga, x, svs, alElegir, permisos, ir, ideal, alC
   };
   return (
     <div id="v-pa">
-      <section className="so-cz" aria-labelledby="sopn" style={{ '--k': ((liga.svs || {})[x.sv] || {}).color || '#e41373' }}>{foto ? <img src={foto} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : null}<div className="an"><Escudo sv={x.sv} t={112} className="so-lo" />
+      <section className="so-cz" aria-labelledby="sopn" style={{ '--k': claro(((liga.svs || {})[x.sv] || {}).color || '#e41373') }}>{foto ? <img src={foto} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : null}<div className="an"><Escudo sv={x.sv} t={112} className="so-lo" />
         <div><h1 className="gr" id="sopn">{nombre}</h1><p>Tier {x.tier}. {p.gente_total ? pl(p.gente_total, 'rapero compitió', 'raperos compitieron') + ' contigo' : 'Recién llegas'}</p>
           {svs.length > 1 ? <label className="so-ot"><span>Cambiar a</span><select aria-label="Cambiar de servidor" value={x.sv} onChange={(e) => alElegir(e.target.value)}>{svs.map((y) => <option key={y.sv} value={y.sv}>{limpio(y.nombre || '') || siglaDe(y.sv)}</option>)}</select></label> : null}</div>
         <div className="so-bb"><Boton onClick={() => irA('eve')}>Anunciar un evento</Boton><button type="button" className="lk" onClick={verPag}>Ver tu página</button></div></div></section>

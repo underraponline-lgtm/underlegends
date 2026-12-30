@@ -348,7 +348,7 @@
 .vd :is(#vdsc,.vd-sc)>.vd-so[hidden]{display:none}
 .vd .vd-so svg{width:26px;height:24px;flex:none}
 .vd .vd-so b{font-weight:800}
-@media(max-width:740px){.vd .vd-tx.vd-tx .bt{align-self:center;font-size:26px;padding:0 20px;white-space:nowrap}.vd .vd-tx.vd-tx{min-height:238px}.vd .vd-tx.vd-tx h2{margin-bottom:8px}.vd .vd-tx.vd-tx:not(.lar) h2{font-size:clamp(36px,10.2vw,46px)}.vd .vd-tx.vd-tx>p:not(.kk){margin-bottom:10px}.vd .vd-tx.vd-tx .kk{margin-bottom:0}}
+@media(max-width:740px){.vd .vd-tx.vd-tx .bt{align-self:center;font-size:26px;padding:0 20px;white-space:nowrap}.vd .vd-tx.vd-tx{min-height:max(238px,var(--al,0px))}.vd .vd-tx.vd-tx h2{margin-bottom:8px}.vd .vd-tx.vd-tx:not(.lar) h2{font-size:clamp(36px,10.2vw,46px)}.vd .vd-tx.vd-tx>p:not(.kk){margin-bottom:10px}.vd .vd-tx.vd-tx .kk{margin-bottom:0}}
 .vd .vd-tot{margin:10px 0 0;font-size:19px;font-weight:700;min-height:1.5em}
 .vd .vd-sv i.ca{background:#0e5a50;font-size:20px}
 .vd .vd-sv button span{overflow-wrap:anywhere}
@@ -372,7 +372,6 @@
 @media(prefers-reduced-motion:reduce){.vd .vd-ido{animation:none;opacity:0}}
 
 /* ── lo que sólo tiene la página real ── */
-.vd .vd-fj{top:var(--top,72px)}
 .vd .vd-vh,.vd .vd-rh{animation:none}
 .vd .vd-vh>.nv-cer,.vd .vd-rh>.nv-cer{display:none}
 .vd .vd-vh>.nv-hoja-c,.vd .vd-rh>.nv-hoja-c{display:contents}
@@ -423,5 +422,23 @@
 .vd .vd-ve{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
 .vd .vd-ve .vd-so{min-width:52px;height:52px;padding:0 13px;display:flex;align-items:center;gap:10px;background:#030304;color:#fff;font-size:17px}
 .vd .vd-ve .vd-so.no{visibility:hidden}
-/* 28/12: el renglón de abajo es largo cuando el título no trae los dos nombres («… RESPONDIÓ AL INSTANTE»): en el celular, dos renglones */
-@media(max-width:700px){.vd .vd-c small{-webkit-line-clamp:2}}
+/* el cartel con las tarjetas de quien compite, y la etiqueta Pro o Under: traspasado de la maqueta (29/12/2026) */
+.vd .vd-ni.p{background:var(--a);color:#111}
+.vd .vd-cs{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:2cqw;padding-top:4cqw}
+.vd .vd-cs>img{width:min(37cqw,300px);height:auto;aspect-ratio:300/464;object-fit:contain;rotate:-4deg}
+.vd .vd-cs>img+img{rotate:4deg;margin-top:2cqw}
+.vd .vd-cs.un{gap:5cqw;padding-left:4cqw}
+.vd .vd-cs.un>img:first-child{order:2;rotate:4deg}
+.vd .vd-cs.un>.vd-lo{position:static;rotate:none;align-self:center;margin:0}
+.vd .vd-lo{position:absolute;right:5cqw;top:5cqw;border-radius:50%;object-fit:cover}
+.vd .vd-t.car .vd-lo{width:min(24cqw,110px);height:auto;aspect-ratio:1}
+.vd .vd-cs.un>.vd-lo.vd-lo{width:min(31cqw,220px);translate:0 -3cqw}
+.vd .vd-t.car.fr .vd-lo{top:auto;bottom:5cqw}
+.vd .vd-t.car.fr:not(.ch) em{top:7cqw;max-width:65cqw;font-size:max(16px,min(14cqw,calc(7.5cqw + 100cqw/var(--ch,20))));line-height:1.02;padding-top:.1em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vd .vd-t.car.ch .vd-lo{width:26cqw}
+.vd .vd-t.ch .vd-cs{flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0}
+.vd .vd-t.ch .vd-cs>img{width:min(56cqw,300px);margin:0 0 0 -30cqw}
+.vd .vd-t.ch .vd-cs>img+img{margin:-12cqw -30cqw 0 0}
+.vd .vd-t.ch .vd-cs.un>img:first-child{order:0;margin:0;width:min(74cqw,300px)}
+.vd .vd-t.ch .vd-cs.un>.vd-lo.vd-lo{width:26cqw;margin:4cqw 0 0;translate:none}
+.vd .vd-t.car:not(.cs):has(.vd-ni.ul) .vd-lo{display:none}

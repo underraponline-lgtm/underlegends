@@ -31,6 +31,7 @@ import { ERR_LIBRE, libreAccion, useLibres } from '../../libres.js';
 import Abajo from './perfiles_abajo.jsx';
 import Momentos from './perfiles_momentos.jsx';
 import { VentanaReporte } from '../reportar.jsx';
+import { AltoFijo, Medida } from '../alto.jsx';
 import { Ventana } from '../ventana.jsx';
 import Poco, { Silueta, partes, unaNoche } from './perfiles_poco.jsx';
 
@@ -642,9 +643,19 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
   const pr = (P && P.dmp) || [];
   if (!D.evs.length && !tot) return null;
   const mn = noches[Math.min(noc, noches.length - 1)];
-  const x = mn ? D.porEv[mn.n] || { gano: [], cayo: '' } : null;
+  const duelos = (e) => (e && D.porEv[e.n]) || { gano: [], cayo: '' };
+  const x = duelos(mn);
   // la segunda tarjeta de la noche: la del último al que le ganó (la final), si tiene
-  const otro = x ? x.gano.map((n) => liga.quien(n)).filter((q) => q && q.k !== k && liga.cartaUrl(q.k, 'temporada')).pop() : null;
+  const otro = mn ? x.gano.map((n) => liga.quien(n)).filter((q) => q && q.k !== k && liga.cartaUrl(q.k, 'temporada')).pop() : null;
+  // lo que dice cada noche. Las que no están elegidas van escondidas, sin fotos, sólo para guardar el alto de la más larga
+  const noche = (e, hueco) => { const y = duelos(e); return (
+            <div className="pf-zn3">
+              <h3>{e.pu}{e.gente ? ' entre ' + e.gente : ''}</h3>
+              {e.pu === 'Campeón' && e.gente && !D.evs.some((o) => o !== e && o.pu === 'Campeón' && o.gente > e.gente) ? <p>La llave más grande que {tuSu(esYo, 'has', 'ha')} ganado.</p> : null}
+              {y.gano.length ? <ul>{y.gano.slice(0, 5).map((n, i) => <li key={i}>{hueco ? <i /> : <CaraN liga={liga} n={n} />}<b>{sinB(n)}</b></li>)}</ul> : null}
+              <p className="pf-zn4"><b className="pf-gr">+{num(e.pts)}</b><span>{nomEvento(liga, e)}, {fechaL(e.t)}<br />{e.gente ? e.gente + ' raperos. ' : ''}{y.gano.length ? plural(y.gano.length, 'duelo ganado', 'duelos ganados') : ''}</span></p>
+              <button type="button" className="pf-lk" onClick={() => ir('llave/' + e.n)}>Ver el camino</button>
+            </div>); };
   return (
     <section className="pf-zrc" aria-label="Récord, mejores noches y fortalezas"><div className="pf-an">
       <div className="pf-zr1">
@@ -670,18 +681,12 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
       </div>
       {mn ? (
         <div className="pf-zr3">
-          <div className="pf-zno2" aria-live="polite">
+          <AltoFijo justo className="pf-zno2" aria-live="polite" otras={noches.length > 1 ? noches.map((e) => <><div className="pf-zn2" />{noche(e, true)}</>) : []}>
             {escenaDe(mn.sv) ? <img className="pf-zn1" alt="" src={escenaDe(mn.sv)} loading="lazy" /> : null}
             <div className="pf-zn2"><Tj liga={liga} k={k} carta="temporada" />
               {otro ? <img className="pf-zn9" src={liga.cartaUrl(otro.k, 'temporada', true)} alt={'Tarjeta de ' + limpio(otro.n)} loading="lazy" /> : null}</div>
-            <div className="pf-zn3">
-              <h3>{mn.pu}{mn.gente ? ' entre ' + mn.gente : ''}</h3>
-              {mn.pu === 'Campeón' && mn.gente && !D.evs.some((e) => e !== mn && e.pu === 'Campeón' && e.gente > mn.gente) ? <p>La llave más grande que {tuSu(esYo, 'has', 'ha')} ganado.</p> : null}
-              {x.gano.length ? <ul>{x.gano.slice(0, 5).map((n, i) => <li key={i}><CaraN liga={liga} n={n} /><b>{sinB(n)}</b></li>)}</ul> : null}
-              <p className="pf-zn4"><b className="pf-gr">+{num(mn.pts)}</b><span>{nomEvento(liga, mn)}, {fechaL(mn.t)}<br />{mn.gente ? mn.gente + ' raperos. ' : ''}{x.gano.length ? plural(x.gano.length, 'duelo ganado', 'duelos ganados') : ''}</span></p>
-              <button type="button" className="pf-lk" onClick={() => ir('llave/' + mn.n)}>Ver el camino</button>
-            </div>
-          </div>
+            {noche(mn)}
+          </AltoFijo>
           {noches.length > 1 ? (
             <div className="pf-zns" role="group" aria-label="Elige una noche">
               {noches.map((e, i) => (
@@ -713,7 +718,7 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
   const fo = (useFondos() || {})[k];
   const [riv, setRiv] = useState(0);
   const [marca, setMarca] = useState(''); // cuál de «los que marcan» tocaste: el mismo rival puede salir en dos
-  const fila = useRef(null);
+  const fila = useRef(null), caja = useRef(null);
   useEffect(() => { setRiv(0); setMarca(''); }, [k]);
   const E = D.evs.reduce((o, e) => { o[e.n] = e; return o; }, {});
   if (!D.rivs.length) return null;
@@ -742,6 +747,14 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
   const ver = (v, s) => (!v ? '—' : s === '#' ? v + '.º' : coma(v) + (s ? ' %' : ''));
   const mas = () => { const c = fila.current; if (!c) return; const fin = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4; c.scrollTo({ left: fin ? 0 : c.scrollLeft + c.clientWidth * 0.8, behavior: 'smooth' }); };
   const nr = sinB(r.n);
+  // el marcador contra uno. Los más largos van escondidos: cambiar de rival no mueve lo de abajo
+  const duelosCon = (q) => (D.du || []).filter(([, n]) => { const z = liga.quien(n); return (z ? z.k : 'n:' + sinB(n).toLowerCase()) === q.id; });
+  const marcador = (q, M2) => { const n9 = sinB(q.n); return (<>
+            <p className="pf-zms"><b className={q.g > q.p ? 'pf-gg' : undefined}>{q.g}</b><span>a</span><b className={q.p > q.g ? 'pf-gg' : undefined}>{q.p}</b></p>
+            <h3>{q.g > q.p ? tuSu(esYo, 'Le ganas a ', 'Le gana a ') + n9 : q.p > q.g ? n9 + tuSu(esYo, ' te gana', ' le gana') : 'Van iguales con ' + n9}</h3>
+            <ul>{M2.slice(-6).reverse().map(([n, , w], i) => { const e = E[n]; return <li key={i}><b>{w ? tuSu(esYo, 'Ganaste', 'Ganó') : tuSu(esYo, 'Perdiste', 'Perdió')}</b>{e ? ' en ' + nomEvento(liga, e) + (e.t ? ', ' + fechaL(e.t) : '') : ''}</li>; })}</ul></>); };
+  const letras = (q) => duelosCon(q).slice(-6).reduce((t, [n]) => t + 26 + (E[n] ? nomEvento(liga, E[n]).length : 0), 3 * sinB(q.n).length);
+  const largos = R.length > 1 ? R.map((q) => [q, letras(q)]).sort((a, b) => b[1] - a[1]).slice(0, 6).map((q) => q[0]) : [];
   // el fondo, partido en dos: su lado (su fondo si eligió uno; si no, su bandera) y el del rival (su bandera, o la escena del último cruce)
   const r2 = (liga.d && liga.d.r2) || '';
   const bx = (cc) => { const c = String(cc || '').toLowerCase(); return !/^[a-z]{2}$/.test(c) ? '' : r2 && BX.indexOf(c) >= 0 ? r2 + '/web/bx-' + c + '.webp' : '/banderas/g/' + c + '.webp'; };
@@ -763,12 +776,10 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
             ))}
           </div>
         ) : null}
-        <div className="pf-zvs" aria-live="polite">
+        <div className="pf-zvs" aria-live="polite" ref={caja}>
           <div className="pf-zy1"><Tj liga={liga} k={k} carta="temporada" /></div>
-          <div className="pf-zmk">
-            <p className="pf-zms"><b className={r.g > r.p ? 'pf-gg' : undefined}>{r.g}</b><span>a</span><b className={r.p > r.g ? 'pf-gg' : undefined}>{r.p}</b></p>
-            <h3>{r.g > r.p ? tuSu(esYo, 'Le ganas a ', 'Le gana a ') + nr : r.p > r.g ? nr + tuSu(esYo, ' te gana', ' le gana') : 'Van iguales con ' + nr}</h3>
-            <ul>{L.slice(-6).reverse().map(([n, , w], i) => { const e = E[n]; return <li key={i}><b>{w ? tuSu(esYo, 'Ganaste', 'Ganó') : tuSu(esYo, 'Perdiste', 'Perdió')}</b>{e ? ' en ' + nomEvento(liga, e) + (e.t ? ', ' + fechaL(e.t) : '') : ''}</li>; })}</ul>
+          <div className="pf-zmk">{marcador(r, L)}
+            {largos.length ? <Medida al={(h) => { if (caja.current) caja.current.style.setProperty('--zm', h + 'px'); }} style={{ '--zm': '0px' }} otras={largos.map((q) => <div key={q.id} className="pf-zmk">{marcador(q, duelosCon(q))}</div>)} /> : null}
           </div>
           <div className="pf-zy2">
             {rf && liga.cartaUrl(rf.k, 'temporada') ? <Tj liga={liga} k={rf.k} carta="temporada" />
@@ -782,7 +793,7 @@ function Rivales({ liga, k, f, p, D, esYo, ir }) {
                 return <div key={t}><dd className={x && y && (m ? x < y : x > y) ? 'pf-g' : undefined}>{ver(x, s)}</dd><dt>{t}</dt><dd className={x && y && (m ? y < x : y > x) ? 'pf-g' : undefined}>{ver(y, s)}</dd></div>;
               })}
             </dl>
-            {r.k ? <button type="button" className="pf-lk" onClick={() => ir('r/' + encodeURIComponent(r.k))}>Ver su perfil</button> : null}
+            <button type="button" className="pf-lk" style={r.k ? undefined : { visibility: 'hidden' }} onClick={() => ir('r/' + encodeURIComponent(r.k))}>Ver su perfil</button>
           </div>
         </div>
       </div>

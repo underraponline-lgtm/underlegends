@@ -280,9 +280,8 @@ function Accesibilidad() {
 }
 function Radio() {
   const X = useAjx(), aj = ajustes();
-  const lado = X.noradio ? 'no' : X.lado || 'i';
   return (
-    <><Op t="Radio" v={lado} alCambiar={(x) => ponAjx({ noradio: x === 'no', lado: x === 'd' ? 'd' : undefined })} ops={[['i', 'A la izquierda'], ['d', 'A la derecha'], ['no', 'Apagada']]} />
+    <><Op t="Radio" v={X.noradio ? 'no' : 'si'} alCambiar={(x) => ponAjx({ noradio: x === 'no', lado: undefined })} ops={[['si', 'Prendida'], ['no', 'Apagada']]} />
       <Op t="Canal al abrir" v={X.canal || 0} alCambiar={(x) => ponAjx({ canal: x || undefined })} ops={[[0, 'Temas'], [1, 'Beats'], [2, 'Rimas']]} />
       <Op t="Volumen al empezar" v={X.vol || 30} alCambiar={(x) => ponAjx({ vol: x === 30 ? undefined : x })} ops={[[30, 'Bajito'], [50, 'A la mitad'], [80, 'Alto']]} />
       <Sw t="Sonidos" d="El de la entrada, los botones, los Drops y la ruleta" v={!aj.mudo} alCambiar={(x) => guardarAjustes({ mudo: x ? undefined : true })} /></>
@@ -411,7 +410,7 @@ export default function Ajustes({ liga, dc, abre, ir }) {
       ['lobby', 'Tu Lobby', 'inicio orden secciones esconder portada', X.pri === 'ev' ? 'Eventos de hoy' : X.pri === 'ah' ? 'Quién rapea ahora' : 'Tu tarjeta', () => <TuLobby />],
       ['avisos', 'Avisos', 'notificaciones eventos buzón recordatorio campana hilo resultados retar racha drops no molestar', gG ? nAv + ' de 7' : avisos ? 'Prendidos' : 'Apagados', () => <Avisos camp={camp} svs={leer('campana:svs', []) || []} dc={dc} gu={gu} an={an} />],
       ['accesibilidad', 'Accesibilidad', 'letra grande contraste colores daltónico daltonismo animaciones movimiento leer ver', acc, () => <Accesibilidad />],
-      ['radio', 'Radio y sonidos', 'radio música cancion volumen sonidos silencio', X.noradio ? 'Radio apagada' : 'Radio a la ' + (X.lado === 'd' ? 'derecha' : 'izquierda'), () => <Radio />],
+      ['radio', 'Radio y sonidos', 'radio música cancion volumen sonidos silencio', X.noradio ? 'Radio apagada' : 'Radio prendida', () => <Radio />],
       ['datos', 'Videos y datos', 'videos wifi megas internet lento reproducir', X.datos ? 'Gasta menos' : { si: 'Siempre', no: 'Nunca' }[X.solos] || 'Con wifi', () => <VideosYDatos />],
       ['hora', 'Idioma y hora', 'zona horaria país reloj inglés english', 'Español, ' + (aj.h12 === false ? '24 horas' : '12 horas'), () => <IdiomaYHora />],
       ['instalar', 'Instalar la app', 'teléfono descargar celular pantalla de inicio', '', () => <Ir t="Instalarla aquí" d="Queda con su ícono y casi no ocupa" onClick={() => abrir('instalar')} />],

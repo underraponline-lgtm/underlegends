@@ -59,7 +59,7 @@ const Equis = () => (
 /**
  * La ventana. Se cierra tocando afuera, con Esc y con su ✕, y devuelve el foco a lo que la abrió.
  * `fondo`: `'negro'` (por defecto), `'papel'`, `'v'`, `'m'`, o la dirección de una imagen (va detrás, oscurecida).
- * `lado`: `'der'` la pega a la derecha, a todo el alto (avisos, tu ventana); sin él va al centro.
+ * `lado`: `'der'` la pega a la derecha, desde la cabecera hasta abajo (avisos, tu ventana); sin él va al centro.
  */
 export function Hoja({ titulo, fondo = 'negro', abierta, alCerrar, lado = '', etiqueta, className, children }) {
   const ref = useRef(null);
@@ -71,6 +71,9 @@ export function Hoja({ titulo, fondo = 'negro', abierta, alCerrar, lado = '', et
     if (!d) return undefined;
     if (abierta && !d.open) {
       antes.current = conFoco();
+      // las de la derecha y las de arriba salen de debajo de la cabecera: hasta dónde llega ahora
+      const cab = lado && d.getRootNode().querySelector('.cab');
+      if (lado) d.style.setProperty('--top', Math.max(0, cab ? cab.getBoundingClientRect().bottom : 0) + 'px');
       try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
     } else if (!abierta && d.open) {
       try { d.close(); } catch (e) { d.removeAttribute('open'); }
@@ -143,7 +146,7 @@ export function Cara({ n, k, t = 48, className, lazy = true, grande = false }) {
   const nombre = n || (liga && k ? liga.nombreDe(k, '') : '');
   const usa = src && mal !== src ? src : siluetaDe(nombre);
   return (
-    <img className={cls('nv-cara', usa !== src && 'nv-sil', className)} alt="" src={usa} width={t || undefined} height={t || undefined} style={t ? { width: t, height: t } : undefined}
+    <img className={cls('nv-cara', usa !== src && 'nv-sil', className)} alt="" src={usa} width={t || undefined} height={t || undefined} style={!t ? undefined : /\bev-k\b/.test(className || '') ? { '--z': t + 'px' } : { width: t, height: t }}
       loading={lazy ? 'lazy' : undefined} decoding="async" data-fk={k || undefined}
       onError={() => { if (usa === src) setMal(src); }} />
   );

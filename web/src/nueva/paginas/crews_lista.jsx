@@ -2,10 +2,11 @@
 // Todo sale de `armarCrews()` de `web/src/crews.js` (la gente, en vivo) y de `liga.d.crews_tiers` (la semana y las reglas
 // de cada categoría, del ciclo). El botón de entrar hace lo mismo que `Unirme` de `web/src/crewspagina.jsx`, que no está
 // exportado: la regla es del servidor, aquí sólo se elige qué botón toca.
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { limpio, num } from '../../liga.js';
 import { accionCrew, errorCrew, notaTarjeta } from '../../crews.js';
 import { Boton, Cara } from '../piezas.jsx';
+import { AltoFijo, useNoBaja } from '../alto.jsx';
 import { Baldosa, EscudoCrew, aspectoCrew, enLetras, entrar, llano, nombreCrew, portadaCrew } from './comunidad_util.jsx';
 
 export const ENTRADA = { abierta: ['Abierta', 'Entras al momento'], pedido: ['Con pedido', 'Le escribes al líder y te dice que sí o que no'],
@@ -59,10 +60,26 @@ const VISTAS = { sem: ['Esta semana', (x) => x.semPts], pas: ['La semana pasada'
 export function Semana({ xs, T, ir, cierre }) {
   const [v, setV] = useState('sem');
   const [todas, setTodas] = useState(false);
-  const f = VISTAS[v][1];
-  const L = xs.filter((x) => x.ks.length).slice().sort((a, b) => f(b, T) - f(a, T) || b.pts - a.pts);
+  const por = (k) => { const g = VISTAS[k][1]; return xs.filter((x) => x.ks.length).slice().sort((a, b) => g(b, T) - g(a, T) || b.pts - a.pts); };
+  const L = por(v);
   if (!L.length) return null;
-  const M = Math.max(1, f(L[0], T));
+  const filas = (w, cuantas) => { const g = VISTAS[w][1], Lw = w === v ? L : por(w), X = Math.max(1, g(Lw[0], T)); return Lw.slice(0, cuantas).map((x, i) => {
+      const va = w === 'sem' ? vaDe(T, x) : '';
+      const n = g(x, T);
+      return (
+        <li key={x.c.id} className={x.mia ? 'mi' : undefined}>
+          <a href={'#/crew/' + encodeURIComponent(x.c.id)} onClick={(e) => { if (e.button || e.ctrlKey || e.metaKey) return; e.preventDefault(); ir('crew/' + encodeURIComponent(x.c.id)); }}>
+            <b className="gr">{i + 1}</b><Baldosa c={x.c} logo={x.logo} />
+            <span className="nb">
+              <b>{nombreCrew(x.c)}{va ? <> <em className={va === 'Sube' ? 'su' : 'bj'}>{va}</em></> : null}</b>
+              <small>{T ? T.nombres[x.tier] : ''}{w === 'sem' ? <>{T ? ', ' : ''}{x.jugaron ? <span className="nw">{x.jugaron === 1 ? 'compitió uno' : 'compitieron ' + x.jugaron}</span> : 'nadie compitió todavía'}</> : null}</small>
+            </span>
+            <span className="ba"><i style={{ transform: 'scaleX(' + (n / X).toFixed(4) + ')' }} /></span>
+            <b className="gr pu">{n ? num(n) : '0'}</b>
+          </a>
+        </li>
+      );
+  }); };
   const vistas = Object.keys(VISTAS).filter((k) => k !== 'pas' || xs.some((x) => pasada(T, x) > 0));
   return (
     <section className="cm-b" aria-labelledby="cmc2"><div className="an">
@@ -71,25 +88,8 @@ export function Semana({ xs, T, ir, cierre }) {
         <div className="cm-ch" role="group" aria-label="Qué tabla quieres ver">{vistas.map((k) => <button key={k} type="button" aria-pressed={k === v} onClick={() => setV(k)}>{VISTAS[k][0]}</button>)}</div>
         {L.length > 7 ? <button type="button" className="lk" onClick={() => setTodas(!todas)}>{todas ? 'Ver sólo las primeras' : 'Ver las ' + enLetras(L.length)}</button> : null}
       </div>
-      <ol className="cm-tb">
-        {L.slice(0, todas ? L.length : 7).map((x, i) => {
-          const va = v === 'sem' ? vaDe(T, x) : '';
-          const n = f(x, T);
-          return (
-            <li key={x.c.id} className={x.mia ? 'mi' : undefined}>
-              <a href={'#/crew/' + encodeURIComponent(x.c.id)} onClick={(e) => { if (e.button || e.ctrlKey || e.metaKey) return; e.preventDefault(); ir('crew/' + encodeURIComponent(x.c.id)); }}>
-                <b className="gr">{i + 1}</b><Baldosa c={x.c} logo={x.logo} />
-                <span className="nb">
-                  <b>{nombreCrew(x.c)}{va ? <> <em className={va === 'Sube' ? 'su' : 'bj'}>{va}</em></> : null}</b>
-                  <small>{T ? T.nombres[x.tier] : ''}{v === 'sem' ? <>{T ? ', ' : ''}{x.jugaron ? <span className="nw">{x.jugaron === 1 ? 'compitió uno' : 'compitieron ' + x.jugaron}</span> : 'nadie compitió todavía'}</> : null}</small>
-                </span>
-                <span className="ba"><i style={{ transform: 'scaleX(' + (n / M).toFixed(4) + ')' }} /></span>
-                <b className="gr pu">{n ? num(n) : '0'}</b>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
+      {/* cambiar de vista no mueve la página: guarda el alto de la más larga */}
+      <AltoFijo justo como="ol" className="cm-tb" otras={vistas.map((k) => filas(k, 7))}>{filas(v, todas ? L.length : 7)}</AltoFijo>
     </div></section>
   );
 }
@@ -104,6 +104,8 @@ export function Elige({ liga, xs, T, mia, dc, ir, titulo, alFundar }) {
     && (!nq || llano(x.c.nombre + ' ' + (x.c.sigla || '') + ' ' + x.filas.map((f) => f.n).join(' ')).includes(nq)))
     .sort((a, b) => b.reco - a.reco || b.pts - a.pts), [xs, fil, nq]);
   const x = L.find((o) => o.c.id === sel) || L.find((o) => o.mia) || L[0] || null;
+  const cuadro = useRef(null);
+  useNoBaja(cuadro, fil + '|' + nq + '|' + (x ? x.c.id : ''));
   const as = x ? aspectoCrew(x.c, x.logo) : {};
   const puesto = x && x.semPts ? xs.slice().sort((a, b) => b.semPts - a.semPts || b.pts - a.pts).indexOf(x) + 1 : 0;
   const orden = x ? x.ks.slice().sort((a, b) => ((x.c.reps || []).includes(b) ? 1 : 0) - ((x.c.reps || []).includes(a) ? 1 : 0)) : [];
@@ -114,7 +116,7 @@ export function Elige({ liga, xs, T, mia, dc, ir, titulo, alFundar }) {
       <div className="cm-ch" role="group" aria-label="Cómo se entra" style={{ marginBottom: 18 }}>
         {FILTROS.map(([k, t]) => { const n = xs.filter((o) => !k || o.c.entrada === k).length; return n ? <button key={k} type="button" aria-pressed={k === fil} onClick={() => setFil(k)}>{t}<i>{n}</i></button> : null; })}
       </div>
-      <div className="cm-pa2">
+      <div className="cm-pa2" ref={cuadro}>
         {x ? (
           <div className="cm-fc">
             <div className={as.ficha ? 'es re' : 'es'} style={{ '--f': as.ficha || as.f, ...portadaCrew(liga, x.c) }}><EscudoCrew logo={x.logo} nombre={x.c.nombre} sigla={x.c.sigla} /></div>
@@ -151,8 +153,18 @@ export function Categorias({ xs, T, mia }) {
   // de entrada, la de tu crew: lo tuyo llega después de dibujar, por eso no es el valor inicial
   const i = Math.min(sel < 0 ? (mia ? mia.tier : 0) : sel, T.nombres.length - 1), ult = T.nombres.length - 1;
   const en = (j) => xs.filter((x) => x.tier === j && x.ks.length);
-  const L = en(i);
-  const jj = (T.juegan || [])[i + 1] || 0;
+  const dice = (i) => {
+    const L = en(i), jj = (T.juegan || [])[i + 1] || 0;
+    return (
+      <>
+        <h3 className="gr">{T.nombres[i]}</h3>
+        <p>{i < ult && (T.sube || [])[i] ? <>Para subir a {T.nombres[i + 1]} hacen falta <b>{num(T.sube[i])} puntos</b> en la semana{jj ? ', y que compitan ' + (jj === 1 ? 'al menos uno' : 'al menos ' + jj) : ''}. </> : 'Es la última. De aquí sólo se puede bajar. '}
+          {i && (T.baja || [])[i] ? <>Si la semana cierra con menos de <b>{num(T.baja[i])}</b>, baja a {T.nombres[i - 1]}.</> : i ? null : 'Todas empiezan aquí y no se baja más.'}
+          {T.tarjeta === i && notaTarjeta() ? ' ' + notaTarjeta() : ''}</p>
+        <p className="cm-mu">{L.length ? (L.length === 1 ? 'Está ' : 'Están ') + L.map((x) => nombreCrew(x.c)).join(', ') + '.' : 'Todavía no llegó ninguna.'}</p>
+      </>
+    );
+  };
   return (
     <section className="cm-b" aria-labelledby="cmc5"><div className="an">
       <div className="cm-t"><h2 className="gr" id="cmc5">Las {['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho'][T.nombres.length] || T.nombres.length} categorías</h2>
@@ -169,13 +181,7 @@ export function Categorias({ xs, T, mia }) {
           );
         })}
       </div>
-      <div className="cm-ed">
-        <h3 className="gr">{T.nombres[i]}</h3>
-        <p>{i < ult && (T.sube || [])[i] ? <>Para subir a {T.nombres[i + 1]} hacen falta <b>{num(T.sube[i])} puntos</b> en la semana{jj ? ', y que compitan ' + (jj === 1 ? 'al menos uno' : 'al menos ' + jj) : ''}. </> : 'Es la última. De aquí sólo se puede bajar. '}
-          {i && (T.baja || [])[i] ? <>Si la semana cierra con menos de <b>{num(T.baja[i])}</b>, baja a {T.nombres[i - 1]}.</> : i ? null : 'Todas empiezan aquí y no se baja más.'}
-          {T.tarjeta === i && notaTarjeta() ? ' ' + notaTarjeta() : ''}</p>
-        <p className="cm-mu">{L.length ? (L.length === 1 ? 'Está ' : 'Están ') + L.map((x) => nombreCrew(x.c)).join(', ') + '.' : 'Todavía no llegó ninguna.'}</p>
-      </div>
+      <AltoFijo justo className="cm-ed" otras={T.nombres.map((n, j) => dice(j))}>{dice(i)}</AltoFijo>
     </div></section>
   );
 }

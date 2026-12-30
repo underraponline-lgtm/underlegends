@@ -1,31 +1,42 @@
-// La llave por su dirección: `#/llave/<n>` (los links que ya circulan y «Compartir»). Monta la misma ventana que abre Eventos
-// (`VentanaLlave`, de eventos_llave.jsx); al cerrarla se va a Eventos (salvo que ya se haya ido a otra página desde adentro).
-// ⚠️ `#/llave/v:<id>` es la llave EN VIVO y sigue siendo de la página de hoy: si llega acá, esta visita vuelve a la de hoy
-// (la misma marca que usa la app cuando la página nueva no carga, `lg:nueva-no`).
-import { useEffect } from 'react';
+// La llave por su dirección: `#/llave/<n>` (los links que ya circulan y «Compartir») y `#/llave/v:<id>`, la que se está rapeando.
+//   · en vivo → su página (llave_viva.jsx);
+//   · doble eliminación sin grabación → su página (llave_doble.jsx);
+//   · las demás → la misma ventana que abre Eventos (`VentanaLlave`); al cerrarla se va a Eventos (salvo que ya se haya ido a otra
+//     página desde adentro).
 import { Vacio } from '../piezas.jsx';
-import { VentanaLlave } from './eventos_llave.jsx';
+import { useGrabados } from '../../grabado.js';
+import { esDoble } from '../../arriba.jsx';
+import { Comentarios, Nota, VentanaLlave, useLlave } from './eventos_llave.jsx';
+import { quienId } from './eventos_grabaciones.jsx';
+import { nombreLl, pubsDe } from './eventos_util.jsx';
+import LlaveViva from './llave_viva.jsx';
+import LlaveDoble from './llave_doble.jsx';
+
+function Guardada({ liga, n, ir }) {
+  const [L] = useLlave(liga, n);
+  const G = useGrabados(n, quienId());
+  const ll = L && L !== 'error' ? L : null;
+  if (ll && G === null && esDoble(ll.rondas)) {
+    const pub = pubsDe(liga)[String(n)];
+    return (
+      <LlaveDoble key={n} liga={liga} n={n} ll={ll} ir={ir}>
+        <Nota n={n} nombre={nombreLl(liga, ll)} ir={ir} />
+        {pub ? <section className="px-come" aria-label="Comentarios"><div className="an"><h2 className="gr">¿Qué te pareció?</h2><Comentarios liga={liga} it={pub} /></div></section> : null}
+      </LlaveDoble>
+    );
+  }
+  return <VentanaLlave liga={liga} n={n} enPagina alCerrar={() => { if (/llave/.test(location.pathname + location.hash)) ir('eventos'); }} abrir={(x) => ir('llave/' + encodeURIComponent(x))} ir={ir} />;
+}
 
 export default function Llave({ liga, ruta, ir }) {
   const n = String(((ruta && ruta.partes) || [])[0] || '');
-  const enVivo = n.indexOf('v:') === 0;
-  const vale = /^\d{1,9}$/.test(n);
-  useEffect(() => {
-    if (!enVivo) return;
-    try {
-      if (sessionStorage.getItem('lg:nueva-no')) return;
-      sessionStorage.setItem('lg:nueva-no', '1');
-      window.__lgRecargando = true;
-      location.reload();
-    } catch (e) { /* sin almacenamiento: queda el aviso de abajo */ }
-  }, [enVivo]);
-  if (!vale) {
+  if (n.indexOf('v:') === 0) return <LlaveViva key={n} liga={liga} id={n.slice(2)} ir={ir} />;
+  if (!/^\d{1,9}$/.test(n)) {
     return (
       <div className="ev-nada" style={{ padding: '80px 24px' }}>
-        <Vacio titulo={enVivo ? 'Esta llave se está armando' : 'Esa llave no está'} texto={enVivo ? 'Mírala desde los eventos de hoy.' : 'Puede que el enlace esté mal copiado.'}
-          boton={{ texto: 'Ver los eventos', onClick: () => ir('eventos') }} />
+        <Vacio titulo="Esa llave no está" texto="Puede que el enlace esté mal copiado." boton={{ texto: 'Ver los eventos', onClick: () => ir('eventos') }} />
       </div>
     );
   }
-  return <VentanaLlave liga={liga} n={n} alCerrar={() => { if (/llave/.test(location.pathname + location.hash)) ir('eventos'); }} abrir={(x) => ir('llave/' + encodeURIComponent(x))} ir={ir} />;
+  return <Guardada liga={liga} n={n} ir={ir} />;
 }

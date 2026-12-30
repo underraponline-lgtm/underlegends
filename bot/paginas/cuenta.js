@@ -221,10 +221,12 @@ var UNIRSE = null;
 function avisarUnirse() {
   try { window.dispatchEvent(new Event('lg:unirse')); } catch (e) { /* navegador viejo */ }
 }
-function unirmeTier1(svs) {
+function unirmeTier1(svs, vuelta) {
   var xs = (svs || []).map(function (x) { return String(x); }).filter(Boolean);
   if (!xs.length) return;
   try { sessionStorage.setItem('lg:unirse-svs', JSON.stringify(xs)); } catch (e) { /* sin sesión: no se puede recordar cuáles */ }
+  // de Postulaciones se vuelve a Postulaciones, no a Servidores
+  try { sessionStorage.setItem('lg:unirse-ruta', String(vuelta || '')); } catch (e) { /* vuelve a Servidores */ }
   location.href = urlLogin('u');
 }
 function unirseConPermiso(token) {
@@ -498,11 +500,13 @@ function volverDeDiscord() {
   try { vs = sessionStorage.getItem('lg:vuelta-s'); sessionStorage.removeItem('lg:vuelta-s'); } catch (e) { vs = null; }
   // 🔑 Y QUIEN VINO A ENTRAR, A CAMBIAR SU FOTO O A ELEGIR SUS REDES VUELVE A MI CUENTA (02/10/2026), no a una
   // ventana encima del Inicio: ver `nuevaCuenta()`
+  var vu = '';
+  try { vu = sessionStorage.getItem('lg:unirse-ruta') || ''; sessionStorage.removeItem('lg:unirse-ruta'); } catch (e) { vu = ''; }
   var aCuenta = nuevaCuenta() && (modo0 === 'i' || modo0 === 'f' || modo0 === 'r');
   // 🔒 y quien vino a su Dashboard vuelve al Dashboard, sin la ventana vieja de Mi cuenta encima (revisión del 05/10/2026)
   var destino = '#/' + (aCuenta ? (modo0 === 'i' ? 'cuenta' : 'cuenta/perfil') : modo0 === 'o' ? 'dashboard' : modo0 === 'a' ? 'socio'
     : modo0 === 's' || modo0 === 'n' ? (vs !== null ? vs : 'cuenta') : modo0 === 'v' ? 'avisos'
-    : modo0 === 'd' ? 'cuenta/verificar' : modo0 === 'u' ? 'socios' : modo0 === 'p' ? 'publicaciones' : modo0 === 't'
+    : modo0 === 'd' ? 'cuenta/verificar' : modo0 === 'u' ? (vu || 'socios') : modo0 === 'p' ? 'publicaciones' : modo0 === 't'
     ? String((pp && pp.volver) || 'tienda').replace(/^#?\/?/, '') : '');
   try { history.replaceState(null, '', urlDe(destino)); } catch (e) { location.hash = destino; }
   var st = selloDelViaje(String(q.state || ''));

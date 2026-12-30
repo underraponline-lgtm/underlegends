@@ -11,6 +11,7 @@ import { nominadoDe } from '../../mesvoto.jsx';
 import { ligasPara, razonesLiga } from '../../parati.js';
 import { Boton, Hoja } from '../piezas.jsx';
 import Acordar from './ligas_acordar.jsx';
+import { AltoFijo, useNoBaja } from '../alto.jsx';
 import { escena, nombreSv, usePerfilesLiga } from './eventos_util.jsx';
 import { Avisame, CIERRE, Car, Faq, Flechas, Lo, Nom, aLiga, aPerfil, cap, cartaLiga, cerradaDe, cierreDe, coma, conDetalle, cuentas, diaDe, diaSin,
   elDia, enPalabras, estadoLiga, feDia, fkDia, fondoH, herramientas, ju, ordinal, pl, quieto, ritmoDe, tituloVideo, topCierre, useAhora, useDetalle, useFila } from './ligas_util.jsx';
@@ -288,6 +289,7 @@ export default function Lista({ liga, falta }) {
   const R = todas.filter((L) => pasa(L, F));
   const svs = useMemo(() => [...new Set(ld.map((L) => L.sv))], [ld]);
   useEffect(() => { if (muro.current) muro.current.scrollLeft = 0; }, [fe, fs, muro]);
+  useNoBaja(muro, fe + '|' + fs + '|' + ld.length);
 
   // ── lo último, los videos y las cuentas ──
   // lo último: las batallas de la última fecha de cada liga (con su puntaje si la liga lo publicó); sin el detalle, la última de cada una
@@ -327,9 +329,22 @@ export default function Lista({ liga, falta }) {
   }
   const refHero = useRef(null);
   const h0 = L0 ? hs[L0.id] : null;
-  const e0 = L0 ? est[L0.id] : null;
-  const v0 = L0 ? vivoDe(L0.id) : null;
-  const t0 = L0 ? titular(L0, e0, h0, v0) : '';
+  // lo que dice la portada de una liga: las otras van escondidas detrás y el cuadro guarda el alto de la más larga
+  const heroe = (L) => {
+    const e = est[L.id], h = hs[L.id], v = vivoDe(L.id), t = titular(L, e, h, v);
+    return (
+      <>
+        <p className="kk"><Lo sv={L.sv} /><span>{L.n}<small>{nombreSv(liga, L.sv)}</small></span><Marca e={e} vivo={v} /></p>
+        <h1 className={'gr' + largo(t)}>{t}</h1>
+        <p className="q">{v ? v.txt || '' : bajada(L, e, h)}</p>
+        <Cuando liga={liga} L={L} e={e} vivo={v} />
+        <div className="ac">
+          <a className="bt" href={aLiga(L.id)}>Ver la tabla</a>
+          <Avisame id={L.id} />
+        </div>
+      </>
+    );
+  };
 
   return (
     <>
@@ -339,7 +354,7 @@ export default function Lista({ liga, falta }) {
           onPointerEnter={(e) => { if (e.pointerType === 'mouse') setEncima(true); }} onPointerLeave={() => setEncima(false)}
           onFocus={() => setEncima(true)} onBlur={() => setEncima(false)}>
           <div className="an">
-            <div className="lg-tx lg-i-lt">
+            <AltoFijo justo className="lg-tx lg-i-lt" otras={intro ? [] : vivas.map(heroe)}>
               {intro ? (
                 <>
                   <h1 className="gr la">Cada servidor arma su propia liga</h1>
@@ -347,18 +362,9 @@ export default function Lista({ liga, falta }) {
                   <div className="ac"><a className="bt" href="#/ligas/pasos">Cómo entro</a><a className="lk" href="#/ligas/todas">Ver las ligas</a></div>
                 </>
               ) : (
-                <>
-                  <p className="kk"><Lo sv={L0.sv} /><span>{L0.n}<small>{nombreSv(liga, L0.sv)}</small></span><Marca e={e0} vivo={v0} /></p>
-                  <h1 className={'gr' + largo(t0)}>{t0}</h1>
-                  <p className="q">{v0 ? v0.txt || '' : bajada(L0, e0, h0)}</p>
-                  <Cuando liga={liga} L={L0} e={e0} vivo={v0} />
-                  <div className="ac">
-                    <a className="bt" href={aLiga(L0.id)}>Ver la tabla</a>
-                    <Avisame id={L0.id} />
-                  </div>
-                </>
+                heroe(L0)
               )}
-            </div>
+            </AltoFijo>
             <div className="lg-cc lg-i-lc">
               {intro ? <p className="asi">Así va {L0.n}</p> : null}
               <Punteros liga={liga} L={L0} h={h0} />

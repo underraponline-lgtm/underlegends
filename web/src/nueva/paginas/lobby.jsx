@@ -6,7 +6,8 @@
 // ⚠️ Una sola ventana sola por día (`unaPorDia()`): lo demás espera a que lo toquen.
 // ✍️ la letra a mano sale de la página misma: la regla de seguridad (`font-src` de _headers) no deja traerla del R2 (28/12/2026)
 import LETRA_MANO from '../letras/caveat-brush.woff2?url';
-import { abrirPremium } from '../premium.jsx';
+import { abrirPremium, nombreLetra, useLetraMia, useYaPremium } from '../premium.jsx';
+import { cargarLetra } from '../letras/muestras.js';
 import { cerrarLaDeHoy, quiereCamino, unaPorDia } from '../una_dia.js';
 import { LoQuePaso } from './lobby_paso.jsx';
 import { useAjx } from '../ajustes_nueva.js';
@@ -27,8 +28,10 @@ import { VentanaRapear, svDe } from './lobby_rapea.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
 import { CuadroLigas, LosQueMandan, MiCrew, Noticias, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
+import { bajarPlazas, plazasListas } from '../plazas_datos.js';
 
 // las historias se bajan aparte, con el Lobby ya dibujado; mientras tanto (o si fallan) quedan los servidores solos
+const AlInicio = lazy(() => import('./lobby_promo.jsx').catch(() => ({ default: () => null })));
 const Historias = lazy(() => import('../historias.jsx').catch(() => ({ default: () => null })));
 
 /** El nombre de una sala sin sus adornos de adelante («・ Cypher», «⌈⌋ 1vs1»). */
@@ -69,11 +72,10 @@ function useSaldo(dc) {
 }
 /** Las plazas con fecha (`/api/plazas`, sin ubicación: no se pide permiso para esto) */
 function usePlazas() {
-  const [d, setD] = useState(null);
+  const [d, setD] = useState(plazasListas);
   useEffect(() => {
     let vivo = true;
-    fetch('/api/plazas', { credentials: 'same-origin', headers: { accept: 'application/json' } })
-      .then((r) => (r.ok ? r.json() : null)).then((j) => { if (vivo && j && Array.isArray(j.plazas)) setD(j); }).catch(() => {});
+    bajarPlazas().then((j) => { if (vivo && j) setD(j); });
     return () => { vivo = false; };
   }, []);
   return d;
@@ -141,8 +143,10 @@ function Comunidades({ liga, ir }) {
 }
 
 // ── el escenario ──
-/** El nombre llena el ancho, sin pasar de un tercio de la pantalla. En dos renglones si es largo y tiene dos palabras */
-function Nombre({ texto, alMedir }) {
+/** El nombre llena el ancho, sin pasar de un tercio de la pantalla. En dos renglones si es largo y tiene dos palabras.
+ * ⚠️ En el celular hay un tope aparte: con tres letras («DLX») se comía la pantalla y no se veía lo demás (Dlx, 29/12/2026)
+ * `letra`: la de su AKA, si es Premium */
+function Nombre({ texto, alMedir, letra }) {
   const ref = useRef(null);
   const lineas = useMemo(() => {
     const l = String(texto || '').replace(/\p{Extended_Pictographic}|\u200d|\ufe0f/gu, '').trim() || String(texto || '');
@@ -162,20 +166,23 @@ function Nombre({ texto, alMedir }) {
       const S = [...nom.children];
       nom.style.fontSize = '100px';
       const w = Math.max(1, ...S.map((s) => s.offsetWidth)), Wd = nom.clientWidth;
-      const t = Math.max(110, Math.min(W.innerHeight * (W.innerHeight < 680 ? 0.27 : 0.34), 400));
+      // 📱 en el celular el nombre no pasa de ahí (Dlx, 29/12: «DLX ocupa bastante espacio y no se aprecia lo demás»)
+      const t = W.innerWidth <= 740 ? (letra ? 76 : 88) : Math.max(110, Math.min(W.innerHeight * (W.innerHeight < 680 ? 0.27 : 0.34) * (letra ? 0.86 : 1), 400));
       const z = Math.min((100 * Wd) / w, S.length > 1 ? t * 0.62 : t);
       nom.style.fontSize = z + 'px';
-      if (alMedir) alMedir(z);
+      if (alMedir) alMedir(z, !!letra);
     };
     cabe();
+    let vive = true;
+    if (letra) cargarLetra(letra).then(() => { if (vive) cabe(); });
     let an = W.innerWidth;
     const f = () => { if (W.innerWidth !== an) { an = W.innerWidth; cabe(); } };
     W.addEventListener('resize', f);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe).catch(() => {});
-    return () => W.removeEventListener('resize', f);
-  }, [lineas, alMedir]);
+    return () => { vive = false; W.removeEventListener('resize', f); };
+  }, [lineas, alMedir, letra]);
   const tilde = /[ÁÉÍÓÚÑáéíóúñ]/.test(lineas[0] || '');
-  return <h1 className={'nom gr' + (lineas.length > 1 ? ' dos' : '') + (tilde ? ' lb-tilde' : '')} ref={ref}>{lineas.map((x, i) => <span key={i}>{x}</span>)}</h1>;
+  return <h1 className={'nom gr' + (lineas.length > 1 ? ' dos' : '') + (letra ? ' pro' : tilde ? ' lb-tilde' : '')} style={letra ? { fontFamily: "'" + letra + "',Anton,sans-serif" } : undefined} ref={ref}>{lineas.map((x, i) => <span key={i}>{x}</span>)}</h1>;
 }
 
 /** El evento que manda hoy, con la misma cuenta que la página de Eventos (agenda y anuncios juntos): lo que está en vivo
@@ -348,7 +355,8 @@ function Debajo({ liga, ir, dc, C, hayEvento }) {
 
 function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, rapear }) {
   const sec = useRef(null);
-  const alMedir = useCallback((z) => { if (sec.current) sec.current.style.setProperty('--en', (z * (W.innerWidth < 741 ? 0.05 : 0.22)).toFixed(1) + 'px'); }, []);
+  const yaPremium = useYaPremium(), cualLetra = useLetraMia();
+  const alMedir = useCallback((z, pro) => { if (sec.current) sec.current.style.setProperty('--en', (z * (pro ? 0.16 : W.innerWidth < 741 ? 0.05 : 0.22)).toFixed(1) + 'px'); }, []);
   const verificado = !!(dc && dc.clave);
   const f = verificado ? liga.persona(dc.clave) : null;
   const conCartas = !!(f && (f.c || []).some((c) => CARTAS.includes(c)));
@@ -373,8 +381,10 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
   return (
     <section className={'esn' + (verificado ? '' : ' nueva')} ref={sec}>
       {fondo ? <Foto className="fdo" src={fondo} lazy={false} fetchpriority="high" /> : null}
+      {/* 🎨 pintado en la pared (Dlx, 29/12/2026: «hay que poner también en algún lado temporada 2, quizás estilo callejero») */}
+      {liga.d.r2 ? <img className="lb-t2" src={liga.d.r2 + '/web/t2-pared.webp'} alt="Temporada 2, en febrero" width="620" height="397" loading="lazy" decoding="async" /> : null}
       <div className="an">
-        <Nombre texto={nombre} alMedir={alMedir} />
+        <Nombre texto={nombre} alMedir={alMedir} letra={verificado && yaPremium ? nombreLetra(cualLetra) : ''} />
         <div className="tri">
           <div className="lad">
             <Nota liga={liga} ir={ir} hayAhora={hayAhora} ev={ev} estado={estado} abrirAnotar={abrirAnotar} cruce={cruce} rapear={rapear} />
@@ -395,6 +405,7 @@ function Escenario({ liga, ir, dc, hayAhora, ev, estado, abrirAnotar, cruce, C, 
               : !dc ? <SinTarjeta titulo="Entra y empieza la tuya" texto="Entra con tu cuenta y verifícate: ahí sale la primera." />
               : !verificado ? <SinTarjeta titulo="Verifícate y sale la primera" texto="La de Servidor sale al verificarte. La de Temporada, con el nivel 1 del Pase." />
               : <SinTarjeta titulo="Llega al nivel 1 del Pase y es tuya" texto="Sale con el nivel 1 del Pase. Dos Tareas del día alcanzan." />}
+            {liga.d.r2 ? <img className="lb-t3" src={liga.d.r2 + '/web/t2-tira.webp'} alt="Temporada 2, en febrero" width="1040" height="256" loading="lazy" decoding="async" /> : null}
           </div>
           <div className="lad">
             <Noticias liga={liga} ir={ir} />
@@ -501,38 +512,6 @@ function Racha({ R }) {
   );
 }
 
-// 🎁 el premio de la semana: 50 Puntos y 50 más por cada día que entraste la semana pasada (`semanal()` de bot/avisos.js). Se
-// cobra una vez por semana; cobrado, o sin cuenta, no se dibuja
-function Semana({ dc }) {
-  const [st, setSt] = useState(null);
-  const [ocup, setOcup] = useState(false);
-  const [msg, setMsg] = useState('');
-  const pide = (cobrar) => fetch('/api/avisos/semanal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cobrar }) })
-    .then((r) => r.json().then((j) => { if (!r.ok || !j.ok) throw new Error(j.error || r.status); return j; }));
-  useEffect(() => {
-    if (!dc) return undefined;
-    let vivo = true;
-    pide(false).then((j) => { if (vivo) setSt(j); }).catch(() => {});
-    return () => { vivo = false; };
-  }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!dc || !st || !st.monto || (st.cobrado && !msg)) return null;
-  const cobrar = async () => {
-    setOcup(true); setMsg('');
-    try {
-      setSt(await pide(true)); setMsg('Listo: ' + num(st.monto) + ' Puntos.');
-      if (typeof W.pedirBilletera === 'function') W.pedirBilletera();
-    } catch (e) { setMsg('No pude cobrarlo. Prueba de nuevo.'); }
-    setOcup(false);
-  };
-  return (
-    <p className="rac">
-      {st.cobrado ? null : <><span>{st.dias ? 'La semana pasada entraste ' + st.dias + (st.dias === 1 ? ' día' : ' días') : 'Tu premio de la semana'}</span>
-        <button type="button" className="cmt" disabled={ocup} onClick={cobrar}>{ocup ? 'Cobrando' : 'Cobrar ' + num(st.monto)}</button></>}
-      {msg ? <span role="status">{msg}</span> : null}
-    </p>
-  );
-}
-
 function SeBusca({ liga, ir }) {
   const sueltos = (((liga.d && liga.d.mw) || {}).b || []).filter((b) => b && b.e === 'suelto' && b.n);
   const [i, setI] = useState(0);
@@ -558,6 +537,8 @@ function SeBusca({ liga, ir }) {
 const CORTA = [[/^Compite en un evento del servidor con el multiplicador más alto$/, 'Compite donde los puntos valen más'], [/^Haz podio en (\d+) eventos$/, 'Haz podio en $1'],
   [/^Gánale un duelo a (?!alguien)(.+)$/, 'Gánale al rapero $1'], [/^Gánale un duelo a /, 'Gánale a ']];
 const corta = (t) => CORTA.reduce((s, [a, b]) => s.replace(a, b), limpio(t || ''));
+// «lunes 28 · 11 AM» → «el lunes a las 11 AM», como en la maqueta: cierran esta misma semana, el número sobra
+const hastaQue = (t) => String(t).replace(/^([a-záéíóú]+) \d+ · (.+)$/i, 'el $1 a las $2').replace(' a las 1:', ' a la 1:').replace(/ a las 1 (AM|PM)/, ' a la 1 $1');
 function Misiones({ liga }) {
   const M = (liga.d && liga.d.mis) || null;
   if (liga.pre || !M || !Array.isArray(M.lista) || !M.lista.length) return null;
@@ -579,7 +560,7 @@ function Misiones({ liga }) {
         );
       })}</ul>
       <p className="bon">
-        {todas ? (M.bono ? 'Sumaste ' + num(M.bono) + ' más. ' : '') + 'El lunes hay nuevas.' : (M.fin ? 'Hasta ' + liga.vence(M.fin).replace(/ (\d)/, ' a las $1') + '. ' : '') + (M.bono ? 'Si haces las tres primeras, sumas ' + num(M.bono) + ' más.' : '')}
+        {todas ? (M.bono ? 'Sumaste ' + num(M.bono) + ' más. ' : '') + 'El lunes hay nuevas.' : (M.fin ? 'Hasta ' + hastaQue(liga.vence(M.fin)) + '. ' : '') + (M.bono ? 'Si haces las tres primeras, sumas ' + num(M.bono) + ' más.' : '')}
       </p>
     </div>
   );
@@ -631,7 +612,7 @@ function GanaHoy({ liga, ir, dc, R, sinBus }) {
   if (!cols && !hayRacha) return null;
   return (
     <section className="gan"><div className="an">
-      <div className="fil2"><h2>Gana algo hoy</h2><Racha R={R} /><Semana dc={dc} /></div>
+      <div className="fil2"><h2>Gana algo hoy</h2>{dc && dc.clave ? null : <Racha R={R} />}</div>
       {cols ? (
         <div className={'cuad lb-c' + cols + (hayA ? '' : ' lb-sin-a')}>
           {a}{b}
@@ -851,6 +832,7 @@ export default function Lobby({ liga, ruta, ir }) {
       <LosQueMandan liga={liga} ir={ir} />
       <LoQuePaso liga={liga} ir={ir} dc={dc} P={P} alSaber={setPaso} />
       <Sola ir={ir} dc={dc} P={P} espera={paso !== false} />
+      {dc && dc.clave && paso === false ? <Suspense fallback={null}><AlInicio liga={liga} ir={ir} /></Suspense> : null}
       <VentanaRapear liga={liga} ir={ir} dc={dc} salas={salas} fijas={fijas} ev={ev} estado={estado} abrirAnotar={setAnotar} abierta={rap && !!rapear} alCerrar={() => setRap(false)} />
       <VentanaAnotar liga={liga} c={anotar} estado={estado} alCerrar={() => setAnotar(null)} ir={ir} />
     </main>

@@ -13,8 +13,8 @@ import { Carta, Quien, cartaDe, coma, de, destino, diaMes, idDe, reyes, semDe } 
 // el valor de hoy de cada ranking, para medir quién está más cerca de quién
 const HOY = { tem: (f) => f.pts || 0, com: (f) => f.sc || 0, elo: (f) => f.elo || 0, due: (f) => f.g || 0, rac: (f) => (f.rch || [0, 0])[1] || 0,
   act: (f) => (f.ev || 0) + (f.lg || 0) + ((f.du || [0, 0])[1] || 0), ser: (f) => f.osv || 0, cre: (f) => f.pts || 0, pai: (f) => f.pts || 0,
-  asc: (f) => f.pa || 0, caz: (f) => f.cz || 0, glo: (f) => f.pg || 0 };
-const UN = (b, z, prom) => ({ elo: ' de ELO', com: ' de Score', due: z === 1 ? ' duelo' : ' duelos', rac: '', act: '', ser: ' de OVR' })[b] ?? (prom ? ' de promedio' : ' puntos');
+  asc: (f) => f.pa || 0, caz: (f) => f.cz || 0, glo: (f) => f.pg || 0, lig: (f) => f.lw || 0 };
+const UN = (b, z, prom) => ({ elo: ' de ELO', com: ' de Score', due: z === 1 ? ' duelo' : ' duelos', rac: '', act: '', ser: ' de OVR', lig: z === 1 ? ' ganada' : ' ganadas' })[b] ?? (prom ? ' de promedio' : ' puntos');
 
 // la tarjeta chica de alguien; sin tarjeta, su cara (`chica()` del artifact)
 function Chica({ liga, f, carta, cls = '' }) {
@@ -32,13 +32,16 @@ export default function Semana({ r, rk, c, L, ir, C, perf }) {
   const X0 = reyes(L);
   const va = (f) => 'va ' + f.p + (rk === 'cre' ? '.ª' : '.º');
   // el lunes: sólo se sabe en la Temporada (los puntos de hoy menos los de la semana)
-  const conLunes = base === 'tem' && !!(c.sem && c.sem.g);
-  const X = X0.map((f) => ({ f, a: conLunes ? (f.pts || 0) - semDe(c.sem, f.k) : null, g: conLunes ? semDe(c.sem, f.k) : 0 }));
+  // y en las ligas, donde cada batalla trae su día (ranking_ligas.js)
+  const lg = rk === 'lig' ? c.lunLig : null, unaLiga = rk === 'lig' && c.e.lg;
+  const conLunes = base === 'tem' ? !!(c.sem && c.sem.g) : !!lg && !unaLiga;
+  const suma = (f) => (lg ? lg.sem[f.kk] || 0 : semDe(c.sem, f.k)), hoy = (f) => (lg ? f.lw || 0 : f.pts || 0);
+  const X = X0.map((f) => ({ f, a: conLunes ? hoy(f) - suma(f) : null, g: conLunes ? suma(f) : 0 }));
   if (conLunes) {
     const V = X.filter((x) => x.a > 0).sort((x, y) => y.a - x.a || x.f.p - y.f.p);
     V.forEach((x, i) => { x.i = i + 1; });
     X.forEach((x) => {
-      x.nu = !x.a && (x.f.pts || 0) > 0;
+      x.nu = !x.a && (lg ? x.g : x.f.pts || 0) > 0;
       x.d = rk === 'tem' ? x.f.mv || 0 : x.i ? x.i - x.f.p + X.filter((y) => !y.i && y.f.p < x.f.p).length : 0;
     });
   } else X.forEach((x) => { x.d = 0; x.nu = false; });
@@ -49,13 +52,14 @@ export default function Semana({ r, rk, c, L, ir, C, perf }) {
     us.add(idDe(f)); if (o) us.add(idDe(o));
     U.push([f, t, s, o]);
   };
+  if (unaLiga && lg) lg.ult(c.e.lg).forEach((b) => mete(X0.find((f) => f.kk === b.w) || Object.assign({}, liga.T[b.kw] || {}, { kk: b.w, nn: b.nw }), 'Le ganó a ' + b.nl, <span><b>{b.nw}</b>{', ' + diaMes(new Date(b.t).toISOString())}</span>));
   if (conLunes) {
     const s = X.filter((x) => x.d > 0).sort((a, b) => b.d - a.d || a.f.p - b.f.p)[0];
     if (s) mete(s.f, 'Subió ' + s.d + (s.d === 1 ? ' puesto' : ' puestos'), <span><b>{s.f.nn}</b>{' ya ' + va(s.f)}</span>);
     const m = X.filter((x) => x.g > 0 && !us.has(idDe(x.f))).sort((a, b) => b.g - a.g || a.f.p - b.f.p)[0];
     if (m) {
       const mas = !X.some((x) => us.has(idDe(x.f)) && x.g > m.g);
-      mete(m.f, '+' + num(m.g) + ' puntos', <span><b>{m.f.nn}</b>{mas ? ' fue quien más sumó' : ' ya ' + va(m.f)}</span>);
+      mete(m.f, '+' + num(m.g) + (lg ? (m.g === 1 ? ' ganada' : ' ganadas') : ' puntos'), <span><b>{m.f.nn}</b>{lg ? ' sumó en su liga' : mas ? ' fue quien más sumó' : ' ya ' + va(m.f)}</span>);
     }
     const n = X.filter((x) => x.nu && !us.has(idDe(x.f)))[0];
     if (n) mete(n.f, 'Recién entra', <span><b>{n.f.nn}</b>{' y ya ' + va(n.f)}</span>);
@@ -96,6 +100,8 @@ export default function Semana({ r, rk, c, L, ir, C, perf }) {
       if (p.cobra) Z.push({ w: persona(p.k, p.n), l: persona(b.k, b.n), a: p.cobra, n: b.c.n, pie: ev(b.c.n, b.c.t, b.c.ev) });
     }));
     Z.sort((a, b) => b.a - a.a);
+  } else if (rk === 'lig') {
+    if (lg) Z = lg.bat(c.e.lg, X0).map((z) => Object.assign(z, { va: 'ligas/' + encodeURIComponent(z.L.id), pie: [diaMes(new Date(z.t).toISOString()), limpio(z.L.n)].filter(Boolean).join(', ') }));
   } else if (C && Array.isArray(C.mini)) {
     const B = (C.mini.find((x) => x.id === 'batacazo') || {}).t || [];
     const fila = (k) => {
@@ -112,13 +118,13 @@ export default function Semana({ r, rk, c, L, ir, C, perf }) {
     });
   }
   Z = Z.slice(0, 3);
-  const listo = cz || !!C;
+  const listo = cz || (rk === 'lig' ? !!lg : !!C);
   const ord = rk === 'cre' ? '.ª' : '.º';
 
   return (
     <section className="ksm">
       <div className="an">
-        <h2 className="gr ksh">Lo que cambió desde el lunes</h2>
+        <h2 className="gr ksh">{unaLiga ? 'Lo último de esta liga' : 'Lo que cambió desde el lunes'}</h2>
         <ul className="kcm">
           {U.map(([f, t, s, o]) => (
             <li key={idDe(f)} className={o ? 'kc3' : undefined}>
@@ -161,7 +167,7 @@ export default function Semana({ r, rk, c, L, ir, C, perf }) {
             <ul className={'zk' + (Z.length < 3 ? Z.length + 1 : 3)} style={{ '--n': Math.max(1, ...Z.map((z) => String(z.b).length)) + (rk === 'cre' ? 2 : 0) }}>
               {Z.map((z, i) => (
                 <li key={i}>
-                  <button type="button" onClick={() => ir(z.n ? 'llave/' + encodeURIComponent(z.n) : destino(z.w))} disabled={!z.n && !destino(z.w)}>
+                  <button type="button" onClick={() => ir(z.va || (z.n ? 'llave/' + encodeURIComponent(z.n) : destino(z.w)))} disabled={!z.va && !z.n && !destino(z.w)}>
                     <span className="zpa"><Chica liga={liga} f={z.l} carta={g0 ? '' : carta} cls="zat" /><Chica liga={liga} f={z.w} carta={g0 ? '' : carta} cls="zde" /></span>
                     <span className="zb2">
                       {cz ? <b className="gr">Cobró <em>{num(z.a)}</em></b>

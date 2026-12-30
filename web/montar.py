@@ -271,8 +271,6 @@ SELECTOR = """(function () {
     var r = /^#\\//.test(location.hash) ? location.hash.slice(2)
       : location.pathname.replace(/^\\/freestyle-rap/i, '').replace(/^\\/+/, '');
     var p = r.split('?')[0].split('/'), dos = p.slice(0, 2).join('/');
-    // la llave que se está armando en vivo (`llave/v:<id>`) es de la página de hoy
-    if (p[0] === 'llave' && /^v(:|%3A)/i.test(p[1] || '')) return '~hoy';
     if (p.length > 1 && N.alias[dos]) return N.alias[dos].split('/')[0];
     if (N.alias[p[0]]) return N.alias[p[0]].split('/')[0];
     return p[0] || '';
