@@ -880,9 +880,19 @@ def script():
     location.reload();
     return true;
   }
-  function planB() {
+  // 🐢 y si su archivo todavía viene en camino, se espera (hasta 32 s): cambiar de página lo hacía bajar otra vez, y la de hoy pesa casi el
+  // triple (30/12/2026, medido: con el archivo a 14 s, la visita terminaba en la de hoy). Si el archivo falla, `falla` es true y va al toque
+  var vueltas = 0;
+  function enCamino() {
+    try {
+      var a = window.__lgCual === 'nueva' ? '/nueva/nueva.js' : '/inicio/inicio.js';
+      return !performance.getEntriesByType('resource').some(function (x) { return x.name.split('?')[0].slice(-a.length) === a && x.responseEnd > 0; });
+    } catch (e) { return false; }
+  }
+  function planB(falla) {
     var el = document.getElementById('inicio-nuevo');
     if (el && el.shadowRoot) return;
+    if (falla !== true && vueltas < 3 && enCamino()) { vueltas++; setTimeout(planB, 8000); return; }
     if (!aLaDeHoy()) window.__sinPagina('La página no terminó de cargar.');
   }
   // ⚠️ LOS 8 SEGUNDOS CUENTAN DESDE QUE BAJÓ TODO (`load`), NO DESDE QUE SE ABRIÓ LA PÁGINA. Dlx, 15/10/2026: «a Juan
@@ -900,7 +910,7 @@ def script():
     var t = e && e.target;
     if (!t || t.tagName !== 'SCRIPT') return;
     var s = t.src || '';
-    if (/\\/inicio\\/inicio\\.js|\\/nueva\\/nueva\\.js/.test(s)) planB();
+    if (/\\/inicio\\/inicio\\.js|\\/nueva\\/nueva\\.js/.test(s)) planB(true);
     else if (/\\/(comun|cuenta|tienda|datos|nucleo)\\.js(\\?|$)/.test(s)) { window.__sinDatos = true; window.__sinPagina('La página no terminó de cargar.'); }
   }, true);
 })();'''
