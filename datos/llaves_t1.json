@@ -93789,18 +93789,18 @@
      [
       [
        "Kourier",
-       "1Lobatn 🇦🇷"
+       "Lobatn"
       ],
       "Kourier",
       ""
      ],
      [
       [
-       "Chop🇭🇳",
-       "rubick"
+       "Chop",
+       "Ruvick"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Chop🇭🇳; cobra: rubick; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Cuartos"
@@ -93817,11 +93817,11 @@
      ],
      [
       [
-       "Kourier 🇲🇽",
-       "Dominick 🇵🇪"
+       "Kourier",
+       "Dominick"
       ],
       "",
-      "sin ganador: espera en ✅ Decidir"
+      "cobra: Kourier 🇲🇽; cobra: Dominick 🇵🇪; nadie siguió: ✅ Decidir"
      ]
     ],
     "r": "Semifinales"
@@ -93853,12 +93853,32 @@
     6250
    ],
    [
+    "Dominick",
+    "Semifinal",
+    3500
+   ],
+   [
+    "Kourier",
+    "Semifinal",
+    3500
+   ],
+   [
     "MCO",
     "Semifinal",
     3500
    ],
    [
-    "1Lobatn 🇦🇷",
+    "Chop",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Lobatn",
+    "Cuartos",
+    2000
+   ],
+   [
+    "Ruvick",
     "Cuartos",
     2000
    ],

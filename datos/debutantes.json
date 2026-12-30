@@ -27,17 +27,6 @@
    "vence": "2026-11-25T04:56:25+00:00",
    "vencido": true
   },
-  "1Lobatn": {
-   "con": null,
-   "cumplido": "",
-   "debut": "2026-12-02T19:47:33+00:00",
-   "did": "",
-   "evento": "LLAVES COMPETICIÓN DE FREESTYLE",
-   "n": 862,
-   "sv": "WOF",
-   "vence": "2026-12-09T19:47:33+00:00",
-   "vencido": true
-  },
   "23": {
    "con": null,
    "cumplido": "",
@@ -3332,15 +3321,16 @@
   },
   "Lobatn": {
    "avisado": "2026-11-30",
-   "con": null,
-   "cumplido": "",
+   "avisado_cumplido": "2026-12-30",
+   "con": 862,
+   "cumplido": "2026-12-02T19:47:33+00:00",
    "debut": "2026-11-28T05:08:31+00:00",
    "did": "720049586558861475",
    "evento": "FREESTYLE ESTELAR",
    "n": 721,
    "sv": "CH",
    "vence": "2026-12-05T05:08:31+00:00",
-   "vencido": true
+   "vencido": false
   },
   "Lover": {
    "avisado": "2026-11-17",

@@ -619,19 +619,19 @@
 "rg": "A",
 "c": []
 },
+"masino": {
+"rg": "B",
+"c": [
+"competitivo",
+"servidor",
+"temporada"
+]
+},
 "juasmio": {
 "rg": "",
 "c": [
 "competitivo",
 "pais",
-"servidor",
-"temporada"
-]
-},
-"masino": {
-"rg": "B",
-"c": [
-"competitivo",
 "servidor",
 "temporada"
 ]
