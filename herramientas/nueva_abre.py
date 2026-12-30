@@ -13,6 +13,9 @@ Una página FALLA si:
     · se puede correr de costado (algo más ancho que la pantalla)
 
 Corre en web.yml después de cada despliegue. `/en` va al revés: tiene que seguir abriendo la vista en inglés.
+
+🔗 Y lo que está escrito en videos ya publicados y en las respuestas automáticas de las redes tiene que abrir siempre: una llave
+(`llave/<n>`, que es una ventana: se comprueba que se abra) y los links cortos `/ig`, `/fb`, `/yt`, que llevan a la página de los links.
 """
 import os
 import sys
@@ -22,12 +25,15 @@ POCO = 400
 L = '/freestyle-rap/'
 RUTAS = ['', 'entrada', 'eventos', 'ranking', 'videos', 'ligas', 'tienda', 'pase', 'comunidad', 'crews', 'socios', 'guia', 'plazas',
          'tarjetas', 'postula']
+#: una llave de verdad, de las que nombran los videos: se abre como ventana encima de la página
+LLAVE = 'llave/854'
+CORTOS = ['/ig', '/fb', '/yt']
 MIRA = """() => { const e = document.getElementById('inicio-nuevo'), R = e && e.shadowRoot, d = document.documentElement;
   return {cual: window.__lgCual, n: R ? (R.querySelector('#nv-pagina') || R).textContent.length : 0, mal: d.classList.contains('sin-pagina'),
-    ancho: Math.max(d.scrollWidth, document.body.scrollWidth) - innerWidth}; }"""
+    ventana: !!(R && R.querySelector('dialog[open]')), ancho: Math.max(d.scrollWidth, document.body.scrollWidth) - innerWidth}; }"""
 
 
-def fallas(m, errores, cual='nueva'):
+def fallas(m, errores, cual='nueva', ventana=False):
     """Lo que está mal en una página abierta (lista vacía: bien). Pura"""
     out = []
     if m.get('mal'):
@@ -36,12 +42,14 @@ def fallas(m, errores, cual='nueva'):
         out.append('abrió la otra página (%s)' % m.get('cual'))
     if m.get('n', 0) < POCO:
         out.append('casi vacía (%d letras)' % m.get('n', 0))
+    if ventana and not m.get('ventana'):
+        out.append('no abrió la llave')
     if m.get('ancho', 0) > 2:
         out.append('se corre %d px de costado' % m['ancho'])
     return out + ['error: ' + e for e in errores[:3]]
 
 
-def abrir(ctx, ruta, cual):
+def abrir(ctx, ruta, cual, ventana=False):
     pg = ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
@@ -51,10 +59,10 @@ def abrir(ctx, ruta, cual):
         for _ in range(30):
             pg.wait_for_timeout(400)
             m = pg.evaluate(MIRA)
-            if m['n'] > POCO * 2 or m['mal']:
+            if (m['n'] > POCO * 2 and (m['ventana'] or not ventana)) or m['mal']:
                 break
         pg.wait_for_timeout(900)
-        return fallas(pg.evaluate(MIRA), errs, cual)
+        return fallas(pg.evaluate(MIRA), errs, cual, ventana)
     except Exception as e:   # noqa: BLE001 — lo que sea que no dejó abrirla es la falla
         return ['no abrió: ' + str(e)[:140]]
     finally:
@@ -69,11 +77,11 @@ def correr():
         for w, h in ((390, 844), (1366, 768)):
             ctx = br.new_context(viewport={'width': w, 'height': h}, is_mobile=w < 600, has_touch=w < 600)
             ctx.add_init_script("try { localStorage.setItem('lg:visita', '1'); localStorage.setItem('lg:carga', String(Date.now())); } catch (e) {}")
-            for r in RUTAS:
+            for r in RUTAS + [LLAVE]:
                 total += 1
-                f = abrir(ctx, L + r, 'nueva')
+                f = abrir(ctx, L + r, 'nueva', r == LLAVE)
                 if f:
-                    f = abrir(ctx, L + r, 'nueva')
+                    f = abrir(ctx, L + r, 'nueva', r == LLAVE)
                 if f:
                     malos.append((w, r or 'lobby', f))
             ctx.close()
@@ -82,6 +90,11 @@ def correr():
         f = abrir(ctx, '/en', 'inicio')
         if f:
             malos.append((1366, 'en', f))
+        for c in CORTOS:
+            total += 1
+            x = ctx.request.get(WEB + c, timeout=20000)
+            if x.status != 200 or '/links' not in x.url:
+                malos.append((0, c, ['lleva a %s (%d)' % (x.url[-60:], x.status)]))
         br.close()
     return total, malos
 
@@ -90,6 +103,7 @@ def _self_check():
     ok = {'cual': 'nueva', 'n': 5000, 'mal': False, 'ancho': 0}
     assert fallas(ok, []) == []
     assert fallas(dict(ok, cual='inicio'), []) and fallas(dict(ok, n=10), []) and fallas(dict(ok, mal=True), [])
+    assert fallas(ok, [], ventana=True) and fallas(dict(ok, ventana=True), [], ventana=True) == []
     assert fallas(dict(ok, ancho=30), []) and fallas(ok, ['x is not defined']) and fallas(dict(ok, cual='inicio'), [], 'inicio') == []
 
 
