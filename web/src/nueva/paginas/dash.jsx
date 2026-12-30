@@ -7,10 +7,20 @@ import { quienMira } from '../../liga.js';
 import { escena } from '../piezas.jsx';
 import maq from './dash_maq.css?inline';
 import css from './dash.css?inline';
+// 🎨 el estilo de TODAS las partes, siempre y en este orden (30/12/2026): cada parte traía el suyo al abrirse, así que quien entraba directo a
+// Ajustes veía otra cosa que quien había pasado antes por Decisiones (el menú abierto, el logo ovalado). Son 60 KB, y sólo los baja el staff
+import cHoy from './dash_hoy.css?inline';
+import cDec from './dash_decidir.css?inline';
+import cNum from './dash_numeros.css?inline';
+import cGen from './dash_gente.css?inline';
+import cAju from './dash_ajustes.css?inline';
+import cMano from './dash_amano.css?inline';
+import cPer from './dash_persona.css?inline';
 import { diaDicho, horaCorta } from './dash_gente_piezas.jsx';
 import { PARTES } from './dash_partes.js';
 import { Bt, Cargando, cls, cuentaCola, entrar, useDueno, useGuardar } from './dash_nucleo.jsx';
 
+const PARTE_CSS = [['sepas', cHoy], ['decidir', cDec], ['numeros', cNum], ['gente', cGen], ['ajustes', cAju], ['amano', cMano], ['persona', cPer]];
 const W = typeof window !== 'undefined' ? window : {};
 const Hoy = lazy(() => import('./dash_hoy.jsx'));
 const Decidir = lazy(() => import('./dash_decidir.jsx'));
@@ -36,7 +46,7 @@ function Puerta({ liga, sinCuenta, ir }) {
 }
 
 export default function Dash({ liga, ruta, ir }) {
-  usarCss('n-dash-maq', maq); usarCss('n-dash', css);
+  usarCss('n-dash-maq', maq); usarCss('n-dash', css); PARTE_CSS.forEach(([k, c]) => usarCss('n-dash-' + k, c));
   const { dc } = quienMira(), { st, cambiarD, otraVez } = useDueno(dc), d = st.d;
   const G = useGuardar(d, cambiarD), [mas, setMas] = useState(false), [bus, setBus] = useState(false), [per, setPer] = useState(null), [pen, setPen] = useState([]);
   const m = ruta.pagina === 'mods', quiere = m ? '' : ruta.partes[0] || 'hoy', arriba = useRef(null);

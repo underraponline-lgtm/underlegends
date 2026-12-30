@@ -45,7 +45,7 @@ function Estado({ D, q }) {
 }
 
 function Partes({ d, q, logs }) {
-  return <Caja t="Parte por parte"><ul className="sf-pz">{piezasDe(d, q || null, logs).map(([n, e, t]) => <li key={n} className={e === 'mal' ? 'mal' : undefined}><b>{NOM_PIEZA[n] || n}</b><span>{EST[e]}. {(() => { const x = limpiaT(t).replace('KV', '').replace(/llega a ~/, 'llega a ').replace('% de lo más usado', '% del tope'); return x[0].toUpperCase() + x.slice(1); })()}</span></li>)}</ul></Caja>;
+  return <Caja t="Parte por parte"><ul className="sf-pz">{piezasDe(d, q || null, logs).map(([n, e, t]) => <li key={n} className={e === 'mal' ? 'mal' : undefined}><b>{NOM_PIEZA[n] || n}</b><span>{EST[e]}. {(() => { const x = limpiaT(t).replace('KV', '').replace(/llega a ~/, 'llega a ').replace('% de lo más usado', '% del tope').replace(/[\s,·—]+$/, ''); return x[0].toUpperCase() + x.slice(1); })()}</span></li>)}</ul></Caja>;
 }
 
 function Revisiones({ d }) {

@@ -55,8 +55,8 @@ function Cuadro({ rondas, marca, de, abreK, mira, lin = 99 }) {
           })}</div>
         );
       })}</div>
-      <ul className="sf-lk">{hayG ? <li className="g">Ganó</li> : null}{marca.length ? <li className="q">{de === 'Lo que dice la llave' ? 'De la pregunta' : 'De esto'}</li> : null}{sinG ? <li className="s">Sin ganador</li> : null}</ul>
-      {corta || todas ? <Bt k="tx" onClick={() => setTodas(!todas)}>{todas ? 'Ver menos' : 'Ver la llave entera'}</Bt> : null}
+      <div className="dd-pie"><ul className="sf-lk">{hayG ? <li className="g">Ganó</li> : null}{marca.length ? <li className="q">{de === 'Lo que dice la llave' ? 'De la pregunta' : 'El de la pregunta'}</li> : null}{sinG ? <li className="s">Sin ganador</li> : null}</ul>
+      {corta || todas ? <Bt k="tx" onClick={() => setTodas(!todas)}>{todas ? 'Ver menos' : 'Ver la llave entera'}</Bt> : null}</div>
     </>
   );
 }
@@ -84,7 +84,7 @@ function cuentas(ped) {
 }
 
 /** En una sola pantalla: todo junto si cabe, y si no, repartido en pestañas con lo que entra en cada una. `S`: `[[nombre, pieza]]` */
-function EnUna({ S }) {
+function EnUna({ S, lin, apreta }) {
   const caja = useRef(null), tabs = useRef(null), [pag, setPag] = useState(''), [on, setOn] = useState(0), GAP = 7;
   useLayoutEffect(() => {
     const c = caja.current;
@@ -94,12 +94,14 @@ function EnUna({ S }) {
       const cabe = T.reduce((a, t) => a + t + GAP, -GAP) <= hay + 2, G = [[]]; let u = 0;
       if (!fija || cabe) G[0] = T.map((_, i) => i);
       else T.forEach((t, i) => { if (G[G.length - 1].some((j) => S[j][0]) && u + t > hay - 44 - GAP) { G.push([]); u = 0; } G[G.length - 1].push(i); u += t + GAP; });
+      // por poco no cabe al lado de lo que se sabe: la llave se muestra con menos renglones antes de mandarla a otra pestaña
+      if (fija && !cabe && apreta && !G[0].some((i) => S[i][0] === 'La llave')) { apreta(); return; }
       setPag(G.map((g) => g.join(',')).join('|'));
     };
     mide();
     const o = new ResizeObserver(mide); o.observe(c); [...c.children].forEach((e) => o.observe(e.firstElementChild));
     return () => o.disconnect();
-  }, [S.length, S.map((x) => x[0]).join('|')]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [S.length, S.map((x) => x[0]).join('|'), lin, !!apreta]); // eslint-disable-line react-hooks/exhaustive-deps
   const G = pag ? pag.split('|').map((g) => g.split(',').map(Number)).filter((g) => g.every((i) => S[i])) : [S.map((_, i) => i)], a = Math.min(on, G.length - 1);
   const nom = (g) => { const xs = g.map((i) => S[i][0]).filter(Boolean); return xs.length < 2 ? xs[0] || 'Quiénes son' : xs[0] + ' y ' + (xs.length > 2 ? 'más' : xs[1][0].toLowerCase() + xs[1].slice(1)); };
   return (
@@ -108,8 +110,12 @@ function EnUna({ S }) {
   );
 }
 
+//: los renglones de la llave: trece, nueve si por poco no cabe, y otra vez trece si ni así
+const AFLOJA = { 13.5: 9.5, 9.5: 13.6 };
 /** `v`: lo que da `vista()`. `T`: lo que comparte la lista (abrir otra pregunta, contestar lo sugerido, elegir) */
 export function Evid({ v, D, T, refe, una, foco }) {
+  const [lin, setLin] = useState(13.5);
+  useEffect(() => { setLin(13.5); }, [v.id]);
   usePerfiles(); // cuando llegan, se reconoce también a quien está fuera de los 200 de la tabla
   const { x0: x } = v, esLl = v.t === 'quien' || v.t === 'persona' || v.t === 'evento' || v.t === 'reporte', n = esLl ? v.n : '', L = useLlave(n);
   const p = x.p, ps = x.mal ? x.ps : p ? T.hermanas(p) : [];
@@ -125,22 +131,22 @@ export function Evid({ v, D, T, refe, una, foco }) {
   const deLl = v.t === 'lote' ? v.cada.map((q) => q.nom) : p ? [...new Set(marca.length ? rondas.flatMap((r) => r.b.flatMap((b) => b[0])).filter((y) => y && marca.includes(sinB(y))) : [])] : x.r ? String(x.r.batalla || '').split(/\s+(?:vs|🆚)\s+/i) : [];
   const G = gentesDe(v, D.liga, Ld, deLl.length ? deLl : p && v.t !== 'evento' ? marca : []), ops = { con: G, sv: v.sv, ficha: T.ficha };
   const mira = (n) => { const g = G.find((y) => sinB(y.raw) === sinB(n)); if (g) { D.mira(g, ops); return; } const f = personaDe(D.liga, n); D.mira({ k: f ? f.k : '', n: limpio(n) || n, raw: n, id: '' }, { sv: v.sv, ficha: T.ficha }); };
-  const tit = x.r && x.r.evid && x.r.evid.sugerencia ? ['El bot encontró algo', 'Mira si es así antes de aplicarlo.'] : s ? ['El bot sugiere: ' + s.t, v.pis.some((y) => y.si) ? 'Abajo está por qué.' : 'Mira la llave antes de aplicarlo.'] : [{ quien: 'Falta el ganador', persona: 'Falta saber quién es', evento: 'Falta tu respuesta', reporte: 'Lo dice una persona', imagen: 'Así la mandó', video: 'Lo reclama una persona', pedido: 'Lo pide una persona', freno: 'Su silencio, contado', grab: 'No hay grabación', lote: 'Son viejas' }[v.t], v.guia || { reporte: 'El bot todavía no encontró más datos.', imagen: 'Nadie la ve hasta que la apruebes.', video: 'Ábrelo y compáralo con su nombre.', pedido: 'Revisa los datos antes de contestar.', freno: 'Se sabe que subía las llaves, no que organizara.', lote: 'Las que elijas se contestan igual.' }[v.t] || ''];
+  const tit = x.r && x.r.evid && x.r.evid.sugerencia ? ['El bot encontró algo', foco ? 'Compruébalo.' : 'Mira si es así antes de aplicarlo.'] : s ? ['El bot sugiere: ' + s.t, v.pis.some((y) => y.si) ? 'Abajo está por qué.' : 'Mira la llave antes de aplicarlo.'] : [{ quien: 'Falta el ganador', persona: 'Falta saber quién es', evento: 'Falta tu respuesta', reporte: 'Lo dice una persona', imagen: 'Así la mandó', video: 'Lo reclama una persona', pedido: 'Lo pide una persona', freno: 'Su silencio, contado', grab: 'No hay grabación', lote: 'Son viejas' }[v.t], v.guia || { reporte: 'El bot todavía no encontró más datos.', imagen: 'Nadie la ve hasta que la apruebes.', video: 'Ábrelo y compáralo con su nombre.', pedido: 'Revisa los datos antes de contestar.', freno: 'Se sabe que subía las llaves, no que organizara.', lote: 'Las que elijas se contestan igual.' }[v.t] || ''];
   const pares = (xs) => <ul className="sf-rs dd-pares">{xs.map((q) => { const on = !T.fuera.has(q.id); return <li key={q.id}><button type="button" className="sf-rg sf-mk" aria-pressed={on} onClick={() => T.saca(q.id)}><i className="mk" aria-hidden="true" /><span><b>{q.nom}</b>{q.ev}{q.sv ? ', ' + siglaDe(q.sv) : ''}</span><small>{on ? 'Va' : 'Queda'}</small></button></li>; })}</ul>;
   const enl = (
     <div className="sf-pf">{s && v.t !== 'lote' && !(una && v.r.some((r) => r.s)) ? <Bt k={cls('v', T.seg === v.id + ':sug' && 'm')} disabled={T.ocup} onClick={() => T.aplica(v, s)}>{'Aplicar lo sugerido: ' + s.t}</Bt> : null}
         {x.ped && x.ped.vid ? <Lk u={'https://youtu.be/' + x.ped.vid}>Ver el video</Lk> : null}{x.ped && /^https:/.test((x.ped.prueba || {}).url || '') ? <Lk u={x.ped.prueba.url}>Escucharla</Lk> : null}
         {v.t === 'imagen' && v.src ? <Lk u={srcDe(v.cual, v.src)}>Verla en grande</Lk> : null}{orig ? <Lk u={orig}>{v.t === 'video' ? 'Ver el video' : v.t === 'grab' ? 'Abrir el mensaje' : 'Abrir el original'}</Lk> : null}
         {n && L ? <Bt k="f" onClick={() => D.ir('llave/' + n)}>Ver la llave</Bt> : v.abre && !(v.abre.startsWith('r/') && G.length) ? <Bt k="f" onClick={() => D.ir(v.abre)}>{v.t === 'reporte' ? 'Abrirla en la página' : v.t === 'imagen' && x.img.x ? 'Ver la crew' : v.t === 'evento' ? 'Ver la liga' : 'Ver su perfil'}</Bt> : null}
-        {T.fichaDe(v) ? <Bt k="f" onClick={() => T.ficha(T.fichaDe(v))}>Su ficha</Bt> : null}</div>
+        {T.fichaDe(v) && !(una && G.length) ? <Bt k="f" onClick={() => T.ficha(T.fichaDe(v))}>Su ficha</Bt> : null}</div>
   );
-  const guia = una && p && !x.mal && v.t !== 'lote', sabe = x.ped ? cuentas(x.ped) : pis, S = [
+  const guia = una && p && !x.mal && v.t !== 'lote', sabe = x.ped ? cuentas(x.ped) : una && v.t === 'persona' ? pis.filter((y) => !/^Terminó /.test(y.t)) : pis, S = [
     ['', una && !guia && tit[1] ? <p>{foco ? <b className="dd-ti">{punto(tit[0])} </b> : null}{tit[1]}</p> : null],
-    [v.t === 'lote' && una ? 'Quiénes son' : '', G.length && !Ld ? <div className="dp-ge" role="group" aria-label="Ver su perfil y su Discord"><b>Míralos</b>{G.map((g) => <button key={g.id + g.k + g.n} type="button" onClick={() => D.mira(g, ops)}><Ini k={g.k} n={g.n} z={34} /><span>{g.n}</span></button>)}</div> : null],
+    [v.t === 'lote' && una ? 'Quiénes son' : '', G.length && !Ld ? <div className="dp-ge" role="group" aria-label="Ver su perfil y su Discord"><b>Ver a</b>{G.map((g) => <button key={g.id + g.k + g.n} type="button" onClick={() => D.mira(g, ops)}><Ini k={g.k} n={g.n} z={34} /><span>{g.n}</span></button>)}</div> : null],
     ['Lado a lado', Ld ? <Lado L={Ld} v={v} D={D} T={T} corto={una} mira={(i) => D.mira(G.find((g) => g.raw === Ld.cols[i].raw && (!g.id || !Ld.cols[i].url || Ld.cols[i].url.endsWith(g.id))) || G[0], ops)} /> : null],
     v.liga ? ['La tabla', <LadoLiga key="l" L={v.liga} D={D} parte={una ? 1 : 0} />] : ['Lo que se sabe', sabe.length ? <Pbs L={una ? sabe.slice(0, 6) : sabe} /> : null], ['Más datos', una && !v.liga && sabe.length > 6 ? <Pbs L={sabe.slice(6)} /> : null],
     ['Lo último', v.liga && una ? <LadoLiga L={v.liga} D={D} parte={2} /> : null],
-    ['La llave', n && L === undefined ? <p role="status">Trayendo la llave</p> : rondas.length ? <Cuadro rondas={rondas} marca={marca} de={L ? 'La llave como la leyó el bot' : 'Lo que dice la llave'} abreK={abreK} mira={D.mira ? mira : null} lin={una ? 13.5 : 99} /> : n && !v.pis.length ? <p>Esa llave no está en la página todavía.</p> : null],
+    ['La llave', n && L === undefined ? <p role="status">Trayendo la llave</p> : rondas.length ? <Cuadro rondas={rondas} marca={marca} de={L ? 'La llave como la leyó el bot' : 'Lo que dice la llave'} abreK={abreK} mira={D.mira ? mira : null} lin={una ? lin : 99} /> : n && !v.pis.length ? <p>Esa llave no está en la página todavía.</p> : null],
     ['Las batallas', v.t === 'evento' && x.mal ? <Hl L={x.ps.slice(0, 12).map((h, i) => ['Batalla ' + (i + 1), ladosDe(h).length ? String(h.que).split('\n').find((l) => l.includes('🆚')).split('🆚').map((y) => limpio(y)).join(' o ') : limpio(h.que)])} /> : null],
     ['Cómo se ve', v.t === 'imagen' ? (v.cual === 'carta' ? <div className="dd-muestra"><Muestra liga={D.liga} id={x.img.x.id} carta={x.img.x.carta} />{x.img.x.desc ? <p>{x.img.x.desc}</p> : null}</div>
         : <><figure className="sf-pv"><img src={srcDe(v.cual, v.src)} alt="" /><figcaption><b className="gr">{v.de}</b>{v.cual === 'fondo' ? 'Así queda arriba de su perfil' : v.cual === 'foto' ? 'Va en: ' + (x.img.f.cartas || []).join(', ') : 'Así queda en su crew'}</figcaption></figure>{v.cual === 'carta' ? null : <Hl L={[['El filtro', 'No estuvo seguro y te la pasó'], ['Si no va', 'Le llega a su campana con el motivo']]} />}</>) : null],
@@ -157,7 +163,7 @@ export function Evid({ v, D, T, refe, una, foco }) {
   if (v.t === 'lote' && una) { const i = S.findIndex((y) => y[0] === 'Quiénes son'); if (i >= 0) S.push(S.splice(i, 1)[0]); }
   return (
     <section className="sf-ev" aria-label="La evidencia" ref={refe}>{foco ? null : <header><h3 className="gr">La evidencia</h3><p><b>{punto(tit[0])}</b>{una ? null : ' ' + tit[1]}</p></header>}
-      {una ? <EnUna S={S} /> : S.map(([t, e]) => <Fragment key={t}>{e}</Fragment>)}
+      {una ? <EnUna S={S} lin={lin} apreta={rondas.length && AFLOJA[lin] ? () => setLin(AFLOJA[lin]) : null} /> : S.map(([t, e]) => <Fragment key={t}>{e}</Fragment>)}
       {foco ? null : enl}
     </section>
   );

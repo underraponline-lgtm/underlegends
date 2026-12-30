@@ -29,7 +29,7 @@ function Persona({ p, g, d, hacer, ocup, dos, seg }) {
   const [c, setC] = useState(''), n = d.tareas.length, tx = invitacion(p, g, n), q = 'q' + p.id;
   const como = { invitado: 'Falta que acepte', acepto: 'Aceptó y no empezó', va: 'Va por la ' + Math.min(n, p.h + 1) + ' de ' + n, termino: 'Terminó', salio: 'Se salió' }[p.e];
   return (
-    <li className="dg-pp"><Ini k={p.k} n={p.n} z={40} /><div><b>{limpio(p.n)}</b><span>{como}{p.e === 'termino' ? p.premio ? <em> Ya tiene el Pase</em> : '. Le toca el Pase' : ''}</span></div>
+    <li className="dg-pp"><Ini k={p.k} n={p.n} z={40} /><div><b>{limpio(p.n)}</b><span>{como}{p.e === 'termino' ? p.premio ? <>{'. '}<em>Ya tiene el Pase</em></> : '. Le toca el Pase' : ''}</span></div>
       <div className="dg-bs">{p.e === 'invitado' ? <Bt k="f" onClick={async () => { const r = await copia(tx); setC(r); if (r === 'si') setTimeout(() => setC(''), 2500); }}>{c === 'si' ? 'Copiada' : 'Copiar invitación'}</Bt> : null}
         {p.e === 'termino' ? <Bt k="f" disabled={ocup} onClick={() => hacer({ op: 'premio', id: p.id, si: !p.premio }, p.premio ? 'Listo, le vuelve a tocar.' : 'Anotado: ' + limpio(p.n) + ' ya tiene su Pase.')}>{p.premio ? 'Deshacer' : 'Ya se lo di'}</Bt> : null}
         <Bt k={seg === q ? 'f m' : 'f'} disabled={ocup} onClick={() => dos(q, () => hacer({ op: 'quitar', id: p.id }, limpio(p.n) + ' ya no prueba la página.'))}>{seg === q ? (p.h ? '¿Y borrar lo que respondió?' : '¿Seguro?') : 'Quitar'}</Bt></div>

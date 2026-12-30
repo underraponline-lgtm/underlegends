@@ -29,3 +29,6 @@
 #sfm .dg-otros b{display:inline;font-size:16px;color:#fff}
 #sfm .sf-fs a.sf-b{text-decoration:none}
 @media(max-width:620px){#sfm .dg-ed li{grid-template-columns:34px minmax(0,1fr)}#sfm .dg-ed label,#sfm .dg-ed .dg-bs{grid-column:1/-1}#sfm .dg-bs{justify-content:flex-start}#sfm .sf-fs li>.dg-bs{flex:1 1 100%!important}#sfm .dg-fe{grid-template-columns:1fr}}
+/* pestañas sobre un cuadro blanco: la elegida era blanca y no se veía (30/12/2026) */
+#sfm .sf-c.w .sf-ta [aria-pressed=true]{background:var(--m);color:#fff}
+#sfm .sf-c.w .sf-ta [aria-pressed=true] b{color:var(--a)}

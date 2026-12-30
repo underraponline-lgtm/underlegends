@@ -41,3 +41,4 @@
 #sfm button.nu-q{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;color:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #sfm .sf-qi small{display:block;font-size:16px;font-weight:600;line-height:1.25}
 #sfm .nu-cm{margin-top:18px;padding-top:16px;border-top:2px solid currentColor}
+@media(max-width:620px){#sfm .sf-sm header div{flex:none}#sfm .sf-sm header .sf-b{padding:0 9px}#sfm .sf-sm header h3{min-width:0}}

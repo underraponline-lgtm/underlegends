@@ -107,7 +107,7 @@ function Corregir({ D, M, deLiga, boton }) {
   ].filter(Boolean);
   return (
     <>
-      <div className="sf-lus">{corrige || jefe ? <Luz on={!!M.lapices} t="Lápices" d="En cada dato que se corrige" pon={(x) => ponerMod('lapices', x)} /> : null}<Luz on={boton} t="El lápiz flotante" d="En las páginas donde puedes hacer algo" pon={ponerBotonMods} /></div>
+      <div className="sf-lus">{corrige || jefe ? <Luz on={!!M.lapices} t="Lápices" d="Uno al lado de cada dato que puedes corregir" pon={(x) => ponerMod('lapices', x)} /> : null}<Luz on={boton} t="El lápiz flotante" d="En las páginas donde puedes hacer algo" pon={ponerBotonMods} /></div>
       {corrige ? <div className="sf-g2"><Moderar liga={liga} /><Avisos liga={liga} /></div> : <Caja t="Lo tuyo está en el Dashboard"><p>Con tu rol contestas pedidos y revisas imágenes y videos. Corregir una llave es de un moderador.</p><div className="sf-bs"><Bt k="v" onClick={() => D.va('decisiones')}>Ir a Decisiones</Bt></div></Caja>}
       <div className="sf-g2 m">{corrige ? <section className="sf-c w sf-lz"><h3 className="gr">Corrige donde lo ves</h3><p>Esto es una prueba, no cambia nada. Toca a quien pasó y listo.</p>
         <ul className="sf-mb">{PRUEBA.map(([a, b, x], i) => { const G = g[i] === undefined ? x : g[i]; return <li key={a}>{[a, b].map((n, j) => <button key={n} type="button" className={G === j ? 'g' : undefined} disabled={!M.lapices} aria-pressed={G === j} onClick={() => { setG(Object.assign({}, g, { [i]: j })); setLz('Pasó ' + n + '. Así de fácil.'); }}><b>{n}</b><span>{G === j ? 'Pasó' : M.lapices ? 'Tocar si pasó' : ''}</span></button>)}</li>; })}</ul>
@@ -217,7 +217,7 @@ export default function Mods({ D, partes }) {
   const L = [['corregir', 'Corregir'], D.jefe ? ['mirar', 'Mirar'] : null, owner ? ['probar', 'Probar'] : null, ['registro', 'Registro']].filter(Boolean);
   const en = L.some((x) => x[0] === partes[0]) ? partes[0] : 'corregir';
   return (
-    <div className="sf-pb"><div className="an"><nav className="sf-na" aria-label="Partes de Mods">{L.map(([k, t]) => <button key={k} type="button" aria-current={k === en ? 'page' : undefined} onClick={() => D.va('mods/' + k)}>{t}</button>)}</nav>
+    <div className="sf-pb"><div className="an"><nav className={'sf-na n' + L.length} aria-label="Partes de Mods">{L.map(([k, t]) => <button key={k} type="button" aria-current={k === en ? 'page' : undefined} onClick={() => D.va('mods/' + k)}>{t}</button>)}</nav>
       <div className="sf-an">{en === 'corregir' ? <Corregir D={D} M={M} deLiga={deLiga} boton={boton} /> : en === 'mirar' ? <Mirar D={D} M={M} /> : en === 'probar' ? <Probar D={D} M={M} /> : <Registro D={D} deLiga={deLiga} />}</div></div></div>
   );
 }

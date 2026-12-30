@@ -430,3 +430,63 @@
 }
 @media(max-width:620px){#sfm .sf-bn .sf-lo img{width:54px!important;height:54px!important}}
 #sfm .sf-la>.sf-c:only-child{grid-column:1/-1}
+/* la crítica del 30/12/2026: en el celular «por contestar» salía «por cont…», «Números» se salía de su botón y «ForceGP» se partía */
+#sfm .dd-sg{white-space:pre}
+@media(max-width:620px){
+#sfm .sf-ma.wi>.sf-ti .dd-sg{display:none}
+#sfm .sf-na .sf-ms u{margin-left:3px;scale:.8;flex:none}
+#sfm .dd-lado:is(.n3,.n4) thead b{font-stretch:75%;overflow-wrap:normal}
+}
+/* lo que saca una llave del ranking no pesa igual que cerrar un reporte: se ve aparte */
+#sfm .sf-ch button.pel{background:#fff;color:#b80d5b;box-shadow:inset 0 0 0 3px #b80d5b}
+#sfm .sf-ch button.pel small{color:#4a4a55}
+@media(hover:hover){#sfm .sf-ch button.pel:hover{background:#b80d5b;color:#fff}#sfm .sf-ch button.pel:hover small{color:#fff}}
+#sfm .sf-pe{align-items:stretch}
+#sfm .sf-pe>i{align-self:center}
+#sfm .dd-que .sf-ta button{padding:4px 8px;gap:4px}
+@media(min-width:1181px){
+#sfm .dd-una .sf-ch.dd-muc button{align-content:start;padding-top:9px}
+#sfm .sf-bn h3{font-size:clamp(40px,3.6vw,56px);text-wrap:balance}
+}
+@media(min-width:741px){#sfm .dd-una .sf-pbs li{grid-template-columns:104px minmax(0,1fr) auto}}
+@media(min-width:1181px){#sfm .dd-una .sf-pbs li{grid-template-columns:122px minmax(0,1fr) auto;gap:1px 6px}}
+#sfm .dd-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px}
+#sfm .dd-una .dd-pie .sf-b{min-height:30px;padding-block:2px}
+/* la tableta: «Después» y «Más» abajo, y con tres o cuatro personas el nombre del dato va arriba de su renglón */
+@media(min-width:741px) and (max-width:1000px){
+#sfm .sf-pc.hoy.dd-segu .dd-una>.sf-ma>.sf-de:not(.ya):not(.dd-lar){grid-template-rows:44px auto auto minmax(min-content,1fr) 44px}
+#sfm .dd-una .sf-de>header{padding-right:0}
+#sfm .dd-una .sf-de>.sf-pi{grid-row:5;justify-self:stretch;display:flex;justify-content:space-between}
+#sfm .dd-una .dd-lado:is(.n3,.n4,.n5) :is(table,thead,tbody){display:block}
+#sfm .dd-una .dd-lado:is(.n3,.n4,.n5) tr{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));border-top:2px solid #16161c}
+#sfm .dd-una .dd-lado:is(.n3,.n4,.n5) thead td{display:none}
+#sfm .dd-una .dd-lado:is(.n3,.n4,.n5) tbody th{grid-column:1/-1;border:0;padding-bottom:0}
+#sfm .dd-una .dd-lado:is(.n3,.n4,.n5) td{border:0;padding-top:1px}
+#sfm .dd-una .dd-lado:is(.n3,.n4,.n5) :is(.dd-tx,.dd-lk){-webkit-line-clamp:3}
+}
+@media(max-width:1000px){#sfm .dd-lado:is(.n3,.n4,.n5) thead :is(b,small){font-stretch:75%;overflow-wrap:normal}}
+@media(max-width:620px){#sfm .dd-lis .sf-fi{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px}#sfm .dd-lis .sf-fi input{min-height:52px}}
+@media(min-width:741px) and (max-width:1000px){#sfm .dd-una .dd-tabs button{white-space:normal;text-wrap:balance}#sfm .dd-bar .sf-ti p>span:not(:has(em)){display:none}}
+@media(max-width:620px){#sfm .dd-lis .sf-ti p>span:not(:has(em)){display:none}}
+/* un nombre de evento sin espacios se parte; con siete respuestas, la explicación entera en un renglón; los pares, enteros */
+#sfm .dd-cru li{overflow-wrap:anywhere;min-width:0}
+#sfm .dd-cru{grid-template-columns:minmax(0,1fr)}
+@media(min-width:741px){#sfm .dd-una .sf-ch.dd-muc:has(button:nth-child(7)) small{font-stretch:78%}}
+#sfm .dd-una .sf-pa :is(b,span){white-space:normal;overflow-wrap:anywhere}
+@media(min-width:741px) and (max-width:1000px){#sfm .dd-una .dd-tabs button{flex:1 1 0;min-width:min-content;padding-inline:6px;font-stretch:88%;overflow:visible}}
+@media(min-width:741px) and (max-width:1000px){
+#sfm .dd-segu .dd-una .sf-ch:not(.dd-muc) :is(b,b.m){font-size:25px}#sfm .dd-segu .dd-una .sf-ch:not(.dd-muc) :is(b.l,b.xl){font-size:21px}
+#sfm .dd-una .sf-ch.dd-muc:has(button:nth-child(7)){grid-auto-rows:minmax(54px,104px)}
+}
+@media(min-width:741px) and (max-width:1000px){#sfm .dd-una .sf-ll{grid-template-columns:minmax(0,1.35fr) 18px 38px 14px auto;font-size:17px;font-stretch:80%}#sfm .dd-una .sf-ll span{padding-inline:8px}#sfm .dd-una .sf-ll b{font-size:28px}#sfm .dd-una .sf-ll:before{margin-right:4px}}
+@media(max-width:1180px){#sfm .sf-na.n3{grid-template-columns:repeat(3,minmax(0,1fr))}#sfm .sf-na.n2{grid-template-columns:1fr 1fr}}
+/* moderador y asistente: «Buscar» va con las demás pestañas, no en un renglón para ella sola */
+@media(max-width:1180px){#sfm .sf-na:not(:has(.sf-ms)):has(.sf-lp){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,auto)}#sfm .sf-na:not(:has(.sf-ms))>.sf-lp{grid-column:auto}#sfm .sf-na:not(:has(.sf-ms)):has(.sf-lp)>p{display:none}}
+#sfm .sf-lus>:only-child{grid-column:1/-1}
+/* el último grupo llena su fila: sin un hueco al lado */
+@media(max-width:620px){#sfm .dd-te li:last-child:nth-child(odd){grid-column:span 2}}
+@media(min-width:741px) and (max-width:1180px){#sfm .dd-te>ul{grid-template-columns:repeat(3,minmax(0,1fr))}#sfm .dd-te li:last-child:nth-child(3n+1){grid-column:span 3}#sfm .dd-te li:last-child:nth-child(3n+2){grid-column:span 2}}
+@media(min-width:1181px){#sfm .dd-te li:last-child:nth-child(5n+1){grid-column:span 5}#sfm .dd-te li:last-child:nth-child(5n+2){grid-column:span 4}#sfm .dd-te li:last-child:nth-child(5n+3){grid-column:span 3}#sfm .dd-te li:last-child:nth-child(5n+4){grid-column:span 2}}
+/* elegir varias, en el celular: el cuadrito a la izquierda y el texto a su lado */
+@media(max-width:620px){#sfm .sf-mk>.mk{grid-column:1;grid-row:1/3}#sfm .sf-mk>span{grid-column:2;grid-row:1}#sfm .sf-mk>small{grid-column:2;grid-row:2;justify-self:start;text-align:left}
+#sfm .sf-bn .sf-lo{width:60px;height:60px;align-self:center}}

@@ -6,7 +6,7 @@ import { limpio, siglaDe } from '../../liga.js';
 import { lineaFreno } from '../../dash_frenado.jsx';
 import { elOtro, nombrePais, personaDe } from './dash_decidir_gente.js';
 
-export const TP = { quien: '¿Quién ganó?', persona: 'Nombres', reporte: 'Reportes', evento: 'Eventos', imagen: 'Imágenes', video: 'Videos', pedido: 'Pedidos', freno: 'Se frenaron', grab: 'Sin grabar', lote: 'Todas juntas' };
+export const TP = { quien: '¿Quién ganó?', persona: 'Nombres', reporte: 'Reportes', evento: 'Eventos', imagen: 'Imágenes', video: 'Videos', pedido: 'Pedidos', freno: 'Se frenaron', grab: 'Sin grabar', lote: 'Las viejas' };
 export const ORDEN = Object.keys(TP);
 /** Los enlaces de la dirección de antes (`#/dashboard/pendientes/<sub>`) y los nombres de cada grupo */
 export const SUB = { quien: 'quien', persona: 'persona', nombres: 'persona', eventos: 'evento', evento: 'evento', llaves: 'reporte', reportes: 'reporte', imagenes: 'imagen', videos: 'video', pedidos: 'pedido', frenados: 'freno', singrabar: 'grab', hecho: 'hecho', contestadas: 'hecho', viejos: 'viejo', mias: 'mio', despues: 'luego', ulaya: 'solas', vigila: 'vigila', vistas: 'yase' };
@@ -17,6 +17,8 @@ const fDia = F({ day: 'numeric', month: 'long' }), fHora = new Intl.DateTimeForm
 const iso = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date(t));
 const dias = (t) => Math.round((Date.parse(iso(Date.now())) - Date.parse(iso(t))) / DIA);
 /** «Hoy, 1:50 PM», «Ayer, 9:02 PM», «El 12 de octubre»: siempre en hora del este */
+/** «El 5 de noviembre» → «El 5 de nov.», para los renglones donde el mes entero salía cortado */
+export const mesCorto = (s) => String(s).replace(/ de (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z]+$/, ' de $1.');
 export const cuando = (t) => { const x = Number(t) || Date.parse(t); if (!x) return ''; const n = dias(x); return n === 0 ? 'Hoy, ' + fHora.format(x) : n === 1 ? 'Ayer, ' + fHora.format(x) : 'El ' + fDia.format(x); };
 export const elDia = (s) => (/^\d{4}-\d\d-\d\d/.test(String(s || '')) ? new Intl.DateTimeFormat('es', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(new Date(String(s).slice(0, 10) + 'T12:00:00Z')) : String(s || ''));
 const deSec = (sec) => { const n = diasDe(sec); return n === null ? '' : n <= 0 ? 'Hoy' : n === 1 ? 'Ayer' : 'El ' + new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long' }).format(new Date(Date.now() - n * DIA)); };
@@ -37,7 +39,7 @@ export function pista(l) {
   const s = Array.isArray(l) ? l[0] + ' ' + l[1] : String(l || ''), ic = Object.keys(FUENTE).find((k) => s.trim().startsWith(k));
   const url = (s.match(RE_URL) || [])[0] || '', t0 = claro1(sinIc(s.replace(url, '')).replace(/[:\s]+$/, '')), t = ic === '🏳' ? t0.replace(/((?:[\u{1F1E6}-\u{1F1FF}]{2})+)/gu, (m) => paisDe(m) || m).replace(/ ×(\d+)/g, (m, k) => (k === '1' ? ' una vez' : ' ' + k + ' veces')) : t0;
   if (!t && !url) return null;
-  return { de: FUENTE[ic] || 'Lo que se sabe', t: t ? may(t) : 'Ábrelo para verlo', url: /^https:/.test(url) ? url.replace(/[).,]+$/, '') : '', si: ic === '💡' };
+  return { de: FUENTE[ic] || (/^(Final|Semi|Cuartos|Octavos|Dieciséis|Tercer)/i.test(t) ? 'En la llave' : 'Lo que se sabe'), t: t ? may(t) : 'Ábrelo para verlo', url: /^https:/.test(url) ? url.replace(/[).,]+$/, '') : '', si: ic === '💡' };
 }
 export const pistas = (s) => String(s || '').split('\n').map((x) => x.trim()).filter((x) => x && x !== '—').map(pista).filter(Boolean);
 
@@ -56,8 +58,8 @@ export const comunesDe = (ps) => [...new Set((ps[0].opciones || []).map(clase))]
 const CORTO = [[/^No cuenta$/, 'No suma para nadie'], [/^Sí cuenta$/, 'Suma como cualquier evento'], [/^La completo en Discord$/, 'La editas donde se publicó'], [/^Ganó /, 'Los demás quedan igual'], [/^Pasó /, 'Los demás quedan afuera'],
   [/^Nadie siguió/, 'Todos cobran esa ronda'], [/^Sin campeón: /, 'Los dos cobran el promedio'], [/^Sin final: /, 'Los de la semi la cobran'], [/^No se jugó$/, 'Se borra esa batalla'], [/^Dejar para después$/, 'No cambia nada'], [/^Está bien así$/, 'Queda como la leyó el bot'], [/^Hay que revisarlo$/, 'Queda marcada'],
   [/^Es la misma persona: juntar las dos filas$/, 'Sus puntos se suman'], [/^Es la misma persona: juntar, y que quede la cuenta de /, 'La Lista queda con esa cuenta'], [/^Es la misma persona: cambió de cuenta$/, 'Pasa a la cuenta nueva'], [/^Es la misma persona$/, 'Suma todo junto'],
-  [/^Es otra persona con el mismo nombre$/, 'La Lista no cambia'], [/^Es otra persona$/, 'No se vuelve a preguntar'], [/^Es alguien nuevo$/, 'Entra como persona nueva'], [/^Es un troll/, 'Ese nombre no suma'], [/^Es la cuenta /, 'Suma a su persona'],
-  [/^Terminó: la ganó /, 'Entra al Salón'], [/^Todavía no terminó$/, 'Se pregunta si vuelve a parar'], [/^Quedó a medias/, 'Se cierra sin campeón'], [/\((en este evento|en sus \d+ eventos)\)$/, 'No lo recuerda para otros'], [/^Es /, 'Ese nombre es suyo'],
+  [/^Es otra persona con el mismo nombre$/, 'La Lista no cambia'], [/^Es otra persona$/, 'No se vuelve a preguntar'], [/^Es alguien nuevo$/, 'Entra a la Lista'], [/^Es un troll/, 'Ese nombre no suma'], [/^Es la cuenta /, 'Suma a su persona'],
+  [/^Terminó: la ganó /, 'Entra al Salón'], [/^Todavía no terminó$/, 'Se pregunta si vuelve a parar'], [/^Quedó a medias/, 'Se cierra sin campeón'], [/\((en este evento|en sus \d+ eventos)\)$/, 'No lo recuerda para otros'], [/^Es /, 'Y en los próximos'],
   [/^(Ya está resuelto|Ya lo revisé)$/, 'Sólo cierra la pregunta'], [/^Sí, es el mismo/, 'Se saca el repetido'], [/^No, son eventos distintos$/, 'Quedan los dos'], [/^Vale la del organizador$/, 'Cobran los que están en ella'], [/^Vale la de #veredictos$/, 'Se carga la de los jueces'],
   [/^(Sí, la leyó bien|No, la leyó mal|Sólo en parte)$/, 'No cambia ningún punto']];
 const region = (() => { try { return new Intl.DisplayNames(['es'], { type: 'region' }); } catch (e) { return null; } })();
@@ -74,6 +76,17 @@ const PREG = { 'Batalla sin ganador': '¿Quién ganó?', 'Bracket incompleto': '
   'Evento dudoso': '¿Está bien así?', 'Evento duplicado': '¿Es el mismo evento?', 'Dos llaves': '¿Cuál de las dos vale?', 'Liga terminada': '¿Quién la ganó?', 'Tabla de liga': '¿La leyó bien?', 'Segunda lectura': '¿La leyó bien?', 'Llave sin resolver': '¿Qué hacemos con esta?', 'Vidas cargado': '¿Está bien así?', 'Llave mal leída': '¿Esta llave cuenta?', 'MW pendiente': '¿Está bien así?' };
 const ladosRaw = (p) => { const l = String(p.que || '').split('\n').find((x) => x.includes('🆚')); return l ? l.split('🆚').map((x) => sinMarcas(limpio(x)) || x.trim()).filter(Boolean) : []; };
 const LIBRE = { t: 'Es otro de la lista', d: 'Lo buscas tú', hoja: 'lista' };
+const planoN = (s) => sinMarcas(limpio(s) || s).trim().toLowerCase();
+/** La pista dice con qué cuenta se anotó ese nombre y esa persona no estaba entre las respuestas: había que buscarla a mano. Sólo si en la
+ *  Lista hay una y sólo una que se llame así (30/12/2026) */
+export function conNombrado(p, lista) {
+  const m = p.libre ? String(p.pistas || '').match(/se anotó así la cuenta de ([^(\n]+?) \((\d+) vez\/veces(?:, en ([^)]+))?\)/) : null, k = m ? planoN(m[1]) : '';
+  if (!k || (p.opciones || []).some((o) => planoN(o.replace(/^Es /, '')).startsWith(k))) return p;
+  const xs = (lista || []).filter(([n]) => planoN(n) === k);
+  if (xs.length !== 1) return p;
+  const op = 'Es ' + sinMarcas(xs[0][0]);
+  return Object.assign({}, p, { opciones: [op, ...p.opciones], porCuenta: { op, d: 'Se anotó así' + (m[3] ? ' en ' + m[3] : ' ' + (m[2] === '1' ? 'una vez' : m[2] + ' veces')) } });
+}
 /** «(sin titulo)» y «🏆 Ligas» no dicen de qué se habla: el nombre del evento, o cómo se le dice cuando no tiene */
 const nomEv = (s) => { const x = sinIc(sinMarcas(s)).replace(/@?\b(everyone|here)\b/gi, '').replace(/[|\s]+$/, '').trim(); return !x || /^\(?sin t[ií]tulo\)?$/i.test(x) ? 'Llave sin título' : /^(Ligas|Identidad|Evento)$/i.test(x) ? '' : x; };
 /** Lo que hace «Sí cuenta» en las dudas que explican su respuesta (`«Sí cuenta» = corregirlo`): el botón dice eso y no «suma como cualquier evento» */
@@ -102,7 +115,7 @@ function dePregunta(p, liga) {
   const L1 = linea1(p.que), lados = ladosRaw(p), ops = ordenOps(p), vs = varian(p), ps = String(p.sec || '').split(' · ');
   const sv = svDeSec(p.sec, liga), n = (String(p.sec || '').match(/#(\d+)/) || [])[1] || '', ds = diasDe(p.sec), pis = pistas(p.pistas);
   const sc = siCuenta(p.que), unaC = p.tipo === 'Alias posible' && /se anotó como/.test(L1);
-  const R = ops.map((o) => { const q0 = pers && /^Es (?!alguien|la misma|otra|un troll|la cuenta)/.test(o) ? deQuien(liga, o.slice(3)) : ''; return o === 'Sí cuenta' && sc ? { op: o, t: sc[0], d: sc[1], s: false } : o === 'Está bien así' && sc ? { op: o, t: 'No, déjalo como está', d: 'No cambia ningún punto', s: false } : { op: o, t: dice(o), d: q0 || cortoDe(p, o, vs), s: !!p.sug && o === p.sug }; });
+  const R = ops.map((o) => { const q0 = pers && /^Es (?!alguien|la misma|otra|un troll|la cuenta)/.test(o) ? deQuien(liga, o.slice(3)) : ''; const so = o.match(/\s*\((en este evento|en sus \d+ eventos)\)$/), o1 = so ? o.slice(0, so.index) : o; if (p.porCuenta && o === p.porCuenta.op) return { op: o, t: dice(o), d: p.porCuenta.d, s: false }; if (so && !ops.includes(o1)) return { op: o, t: dice(o1), d: 'Sólo ' + so[1], s: !!p.sug && o === p.sug }; return o === 'Sí cuenta' && sc ? { op: o, t: sc[0], d: sc[1], s: false } : o === 'Está bien así' && sc ? { op: o, t: 'No, déjalo como está', d: 'No cambia ningún punto', s: false } : { op: o, t: dice(o), d: q0 || cortoDe(p, o, vs), s: !!p.sug && o === p.sug }; });
   const gana = R.filter((r) => /^(Ganó|Pasó|Terminó: la ganó) /.test(r.op));
   let main = gana.length > 1 && gana.length <= 3 ? gana : R.filter((r) => !/^Dejar para después$/.test(r.op)).slice(0, 2);
   if (p.libre && main.length < 2) main = main.concat(LIBRE);
@@ -135,17 +148,17 @@ export function deReporte(r, liga, edita, cierra = true) {
   const de = limpio(e.quien) || (r.de ? liga.nombreDe(r.de) : '') || 'Alguien', donde = etiquetaRep(r, liga);
   const L = lg ? (((liga.d.ligas || {}).ligas) || []).find((x) => 'liga:' + x.id === l) : null, sv = e.sv || (L && L.sv) || '';
   const sug = s && num && edita ? { t: '«' + limpio(s.nombre) + '» era ' + (s.reporta ? de : limpio(s.es_txt || s.es)), d: 'Lo que encontró el bot', s: true, k: 'sug' } : null;
-  const cerrar = { t: 'Cerrarlo', d: 'Dices qué pasó', hoja: 'causas' }, corr = edita && (num || lg) ? { t: sug ? 'Era otra cosa' : 'Corregir', d: lg ? 'Un nombre, una batalla o puntos' : 'Un nombre o un ganador', hoja: 'corregir' } : null;
-  const frase = edita && per ? { t: 'Quitar su frase', d: 'Se va de su perfil', k: 'frase', dos: true } : null, bien = { t: 'Estaba bien', d: 'Se cierra sin tocar nada', k: 'causa:no_corresponde' };
+  const cerrar = { t: 'Otro motivo', d: 'Lo cierras y dices qué pasó', hoja: 'causas' }, corr = edita && (num || lg) ? { t: sug ? 'Era otra cosa' : 'Corregir', d: lg ? 'Un nombre, una batalla o puntos' : 'Un nombre o un ganador', hoja: 'corregir' } : null;
+  const frase = edita && per ? { t: 'Quitar su frase', d: 'Se va de su perfil', k: 'frase', dos: true } : null, bien = { t: 'Estaba bien', d: 'No había ningún error', k: 'causa:no_corresponde' };
   // lo que ya se corrigió por otro lado (Dlx, 28/12/2026: «¿cómo marco que ya está solucionado?»)
-  const ya = { t: 'Ya está arreglado', d: 'Se cierra sin cambiar nada', k: 'causa:ya_arreglado' };
+  const ya = { t: 'Ya está arreglado', d: 'Se corrigió antes', k: 'causa:ya_arreglado' };
   // cerrar un reporte es otro permiso (`reportes_cerrar`): a quien sólo corrige no se le ofrece, porque el servidor le dice que no
   const si = (x) => cierra || (x !== ya && x !== cerrar && x !== bien);
   const main = (sug ? [sug, corr] : corr ? [corr, ya] : frase ? [frase, ya] : [ya, cerrar]).filter(si);
-  const extras = [main.includes(ya) ? null : ya, main.includes(cerrar) ? null : cerrar, bien, edita && num ? { t: 'La llave no cuenta', d: 'Sale del ranking para todos', k: 'nocuenta', dos: true } : null].filter(Boolean).filter(si);
+  const extras = [main.includes(ya) ? null : ya, main.includes(cerrar) ? null : cerrar, bien, edita && num ? { t: 'La llave no cuenta', d: 'Sale del ranking para todos', k: 'nocuenta', dos: true, pel: true } : null].filter(Boolean).filter(si);
   const ti = QUE_REP[r.que] || r.que || '';
-  return { t: 'reporte', sv, ev: donde, n: num ? l : '', f: may(ti), d: cuando(r.t), v: dias(r.t) >= 1, q: r.que === 'ganador' ? '¿Quién ganó de verdad?' : r.que === 'nombre' ? '¿Está mal ese nombre?' : r.que === 'gente' ? '¿Falta o sobra alguien?' : per ? '¿Qué hacemos con su perfil?' : '¿Tiene razón?',
-    de, dek: r.de || '', c: String(r.texto || '').trim() || 'No escribió nada: sólo marcó ' + (ti || 'el error') + '.', bot: [r.batalla ? 'Habla de ' + limpio(r.batalla) + '.' : '', r.estado === 'no_pude' ? 'No se pudo corregir' + (r.resultado ? ': ' + r.resultado : '') + '.' : ''].filter(Boolean).join(' ') || donde + '.',
+  return { t: 'reporte', sv, ev: donde, n: num ? l : '', f: may(ti), d: cuando(r.t), v: dias(r.t) >= 1, q: r.que === 'ganador' ? '¿Quién ganó de verdad?' : sug ? '¿Quién era «' + limpio(s.nombre) + '»?' : r.que === 'nombre' ? '¿Está mal ese nombre?' : r.que === 'gente' ? '¿Falta o sobra alguien?' : per ? '¿Qué hacemos con su perfil?' : '¿Tiene razón?',
+    de, dek: r.de || '', c: String(r.texto || '').trim() || 'No escribió nada: sólo marcó ' + (ti || 'el error') + '.', bot: [r.batalla ? 'Habla de ' + limpio(r.batalla) + '.' : '', r.estado === 'no_pude' ? 'No se pudo corregir' + (r.resultado ? ': ' + r.resultado : '') + '.' : ''].filter(Boolean).join(' '),
     nom: de + ': ' + (r.texto || may(ti)), sub: donde, r: main, extras, sug, pis: (e.lineas || []).slice(1).map(pista).filter(Boolean), guia: '', link: '',
     abre: num ? 'llave/' + l : lg ? 'ligas/' + encodeURIComponent(l.slice(5)) : per ? 'r/' + encodeURIComponent(l.slice(7)) : '', busca: [donde, r.texto, r.batalla, de, sv, ti] };
 }
@@ -181,7 +194,7 @@ export function vista(x, liga, ve) {
   else if (x.tipo === 'llave') v = deReporte(x.r, liga, edita, ve('reportes_cerrar'));
   else if (x.tipo === 'pedido') v = dePedido(x.ped, liga);
   else if (x.tipo === 'imagen') {
-    const { cual, f, x: c } = x.img, g = f ? liga.quienK(f.k) : null, de = f ? (g ? limpio(g.n) : f.k || 'Una cuenta') : c.nombre, que = { fondo: 'Fondo de su perfil', foto: 'Foto para su tarjeta', logo: 'Logo de la crew', carta: 'Tarjeta de la crew' }[cual], t = cual === 'carta' ? c.v : (f || c).t;
+    const { cual, f, x: c } = x.img, g = f ? liga.quienK(f.k) : null, de = f ? (g ? limpio(g.n) : f.k || 'Una cuenta') : c.nombre, que = { fondo: 'Su fondo', foto: 'Su foto', logo: 'Logo de la crew', carta: 'Tarjeta de la crew' }[cual], t = cual === 'carta' ? c.v : (f || c).t;
     v = { t: 'imagen', cual, sv: '', cara: f ? f.k : '', logo: c && (c.logo || c.url), ev: de, n: '', f: que, d: cuando(t), v: !!t && dias(t) >= 1, q: '¿Se puede ver?', de, src: f ? f.pend : c.url || '', nom: de, sub: '¿Se puede ver? ' + que, r: [{ t: 'Aprobar', d: cual === 'carta' ? 'La estrena toda la crew' : 'Sale en la página', k: 'si' }, { t: 'No va', d: 'Se le dice por qué', hoja: 'motivos' }], extras: [], pis: [], guia: '', link: '',
       abre: f ? (f.k ? 'r/' + encodeURIComponent(f.k) : '') : 'crew/' + encodeURIComponent(c.id), busca: [de, que] };
   } else if (x.tipo === 'video') {
@@ -200,11 +213,11 @@ export function vista(x, liga, ve) {
 
 /** Las preguntas viejas (más de 14 días) van juntas por tipo; las que Dlx pidió ver sueltas, no */
 const DE_PERSONAS = ['Nombre desconocido', 'Alias posible', 'alta', 'conflicto', 'ambiguo'];
-/** `seguidas`: contestando una por una, los nombres nunca van en montón */
-export function conLotes(xs, sueltos, seguidas) {
+/** `sinNombres`: los nombres nunca van en montón, tampoco en la lista: ahí decía 41 y en Hoy 50 (30/12/2026) */
+export function conLotes(xs, sueltos, sinNombres) {
   const g = {}, out = [];
   for (const x of xs) {
-    const viejo = x.tipo === 'quien' && !x.mal && diasDe(x.p.sec) > VIEJO_D && !sueltos.has(x.p.tipo) && (x.p.opciones || []).length && !(seguidas && DE_PERSONAS.includes(x.p.tipo));
+    const viejo = x.tipo === 'quien' && !x.mal && diasDe(x.p.sec) > VIEJO_D && !sueltos.has(x.p.tipo) && (x.p.opciones || []).length && !(sinNombres && DE_PERSONAS.includes(x.p.tipo));
     if (viejo) (g[x.p.tipo] = g[x.p.tipo] || []).push(x); else out.push(x);
   }
   for (const [tipo, l] of Object.entries(g)) {
