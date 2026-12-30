@@ -23,7 +23,7 @@
    "por": "batalla",
    "ronda": "CUARTOS",
    "sv": "FDS",
-   "vistas": 1129
+   "vistas": 1130
   },
   "1570143117074763839": {
    "canal": "1518202754294612028",
@@ -46,7 +46,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "CEU",
-   "vistas": 1756
+   "vistas": 1757
   },
   "1578915818861891648": {
    "canal": "838595860275003402",
@@ -73,7 +73,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "FRZ",
-   "vistas": 987
+   "vistas": 988
   },
   "1578924518469279796": {
    "canal": "1558611505040064607",
@@ -100,59 +100,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 994
-  },
-  "1581027964907294874": {
-   "canal": "1558623675224293536",
-   "desde": "2026-12-19T19:37:33+00:00",
-   "evento": "RANDOM BATTLES 2 LLAVES",
-   "fecha": "11/12",
-   "pares": [
-    [
-     "caliz",
-     "fin"
-    ],
-    [
-     "chimpansini",
-     "ganadordelaotraprevia"
-    ],
-    [
-     "chimpansini",
-     "panchok"
-    ],
-    [
-     "chimpansini",
-     "tmx"
-    ],
-    [
-     "compare",
-     "lambroggini"
-    ],
-    [
-     "compareb1",
-     "fin"
-    ],
-    [
-     "dios",
-     "jota"
-    ],
-    [
-     "dios",
-     "panchok"
-    ],
-    [
-     "ganadordelarondaprevia",
-     "onzas"
-    ],
-    [
-     "julda",
-     "playerganadoredicionpasada"
-    ]
-   ],
-   "por": "R27",
-   "ronda": "CUARTOS",
-   "sv": "WOF",
-   "vistas": 451
+   "vistas": 995
   },
   "1582951558998528042": {
    "canal": "1558611505040064607",
@@ -179,7 +127,7 @@
    ],
    "ronda": "CUARTOS",
    "sv": "LKR",
-   "vistas": 555
+   "vistas": 556
   }
  }
 }

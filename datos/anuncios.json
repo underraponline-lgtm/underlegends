@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-30T21:17:51+00:00",
+ "cuando": "2026-12-30T21:33:14+00:00",
  "anuncios": [
   {
    "nombre": "HEINEKEN FREE | TEMPORADA DE 8 FECHAS",
@@ -5871,6 +5871,46 @@
    "categoria_id": "1473458431955304498"
   },
   {
+   "nombre": "RAP SIN GROSERIAS",
+   "servidor": "FDS",
+   "canal": "🎉╏eventos",
+   "msg_id": "1587946545708273875",
+   "cuando": "2026-12-30T21:32:39",
+   "canal_id": "1536569364659044402",
+   "guild_id": "1489848581203689535",
+   "organizador": "@h6itam29",
+   "orgs": [
+    {
+     "n": "h6itam29",
+     "id": ""
+    },
+    {
+     "n": "Abraham",
+     "id": "1489469731168845894"
+    }
+   ],
+   "autor_h": "6d7af7e9ef9d76b7",
+   "cupos_texto": "0/8",
+   "inscriptos": 0,
+   "cupo_total": 8,
+   "rango": "",
+   "modalidad": "",
+   "horario": "LLENEN CUPOS",
+   "fecha": "",
+   "premios": "",
+   "staff": {
+    "jurado": [
+     "h6itam29",
+     "Abraham"
+    ]
+   },
+   "autor": "Abraham",
+   "staff_cuentas": {
+    "Abraham": "1489469731168845894"
+   },
+   "categoria_id": "1489848582189224103"
+  },
+  {
    "nombre": "GG SANGRERAP",
    "servidor": "FDS",
    "canal": "🎉╏eventos",
@@ -9224,6 +9264,34 @@
   }
  ],
  "inscripciones": [
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1294600140815990858",
+   "msg_id": "1587946119525040361",
+   "cuando": "2026-12-30T21:30:57"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1448524024861822978",
+   "msg_id": "1587945584847749174",
+   "cuando": "2026-12-30T21:28:50"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1513620494199558295",
+   "msg_id": "1587944106892722380",
+   "cuando": "2026-12-30T21:22:57"
+  },
+  {
+   "servidor": "KUR",
+   "canal": "「📝」-INSCRIPCIONES",
+   "discord_id": "1251535986454953986",
+   "msg_id": "1587944105491570843",
+   "cuando": "2026-12-30T21:22:57"
+  },
   {
    "servidor": "KUR",
    "canal": "「📝」-INSCRIPCIONES",
@@ -37195,34 +37263,6 @@
    "discord_id": "1503540314948898937",
    "msg_id": "1571236923002069123",
    "cuando": "2026-11-14T18:54:34"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "613552853302378527",
-   "msg_id": "1571236871269261504",
-   "cuando": "2026-11-14T18:54:22"
-  },
-  {
-   "servidor": "URBF",
-   "canal": "‣《🗞️》Inscripciones",
-   "discord_id": "1492228152691396720",
-   "msg_id": "1571236831926689975",
-   "cuando": "2026-11-14T18:54:12"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1546111597343146044",
-   "msg_id": "1571236560777515170",
-   "cuando": "2026-11-14T18:53:08"
-  },
-  {
-   "servidor": "FFA",
-   "canal": "✦📝—inscripciones",
-   "discord_id": "1194813613786026136",
-   "msg_id": "1571236542335422516",
-   "cuando": "2026-11-14T18:53:03"
   }
  ]
 }

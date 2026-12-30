@@ -17809,6 +17809,31 @@
      "cuentas": {
       "efe": "1320135304916762695"
      }
+    },
+    "1587946545708273875": {
+     "sv": "FDS",
+     "nombre": "RAP SIN GROSERIAS",
+     "mo": "2026-12-30T21:32:39Z",
+     "staff": {
+      "jurado": [
+       "h6itam29",
+       "Abraham"
+      ]
+     },
+     "orgs": [
+      {
+       "n": "h6itam29",
+       "id": ""
+      },
+      {
+       "n": "Abraham",
+       "id": "1489469731168845894"
+      }
+     ],
+     "organizador": "@h6itam29",
+     "cuentas": {
+      "Abraham": "1489469731168845894"
+     }
     }
    },
    "ver": {
@@ -18429,7 +18454,7 @@
       "k_ozwqedqd"
      ],
      "1513620494199558295": [
-      "# 104 I MTR I Krish 🇪🇸",
+      "# 97 I MTR I Krish 🇪🇸",
       "Krish el adivino (la revolucion)",
       "krishsss11111"
      ],
@@ -18448,7 +18473,7 @@
     },
     "KUR|2026-12-21": {
      "1513620494199558295": [
-      "# 104 I MTR I Krish 🇪🇸",
+      "# 97 I MTR I Krish 🇪🇸",
       "Krish el adivino (la revolucion)",
       "krishsss11111"
      ]
