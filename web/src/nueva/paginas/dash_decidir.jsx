@@ -312,7 +312,7 @@ export default function Decidir({ D, area, partes = [], despues: abajo = null })
 
   const renglon = (v) => {
     const s = sugi(v);
-    if (sel) { const on = sel.has(v.id), ok = puedeJunta(v); return <li key={v.id}><button type="button" className="sf-rg sf-mk" aria-pressed={on} disabled={!ok} onClick={() => setSel((x) => { const o = new Set(x); if (o.has(v.id)) o.delete(v.id); else o.add(v.id); return o; })}><i className="mk" aria-hidden="true" /><span><b>{v.nom}</b>{v.sub}</span><small>{!ok ? 'Se contesta sola' : s ? 'Sugiere: ' + s.t : 'Sin sugerencia'}</small></button></li>; }
+    if (sel) { const on = sel.has(v.id), ok = puedeJunta(v); return <li key={v.id}><button type="button" className="sf-rg sf-mk" aria-pressed={on} disabled={!ok} onClick={() => setSel((x) => { const o = new Set(x); if (o.has(v.id)) o.delete(v.id); else o.add(v.id); return o; })}><i className="mk" aria-hidden="true" /><span><b>{v.nom}</b>{v.sub}</span><small>{!ok ? 'Hay que abrirla' : s ? 'Sugiere: ' + s.t : 'Sin sugerencia'}</small></button></li>; }
     const on = abK === v.id, quien = mio(v.id) ? 'La tienes tú' : toma(v.id) ? 'La tomó ' + toma(v.id) : mira(v.id) ? 'La mira ' + mira(v.id) : '';
     return <li key={v.id} className={on ? 'ab' : undefined}><button type="button" className="sf-rg" onClick={() => abre(v.id)}>{v.sv ? <Lo sv={v.sv} z={44} /> : v.cara ? <Ini k={v.cara} n={v.de} z={44} /> : <Lo z={44} />}<span><b>{v.nom}</b>{v.sub}</span><small className={v.v ? 'v' : undefined}>{v.d}{quien ? (v.d ? '. ' : '') + quien : ''}</small><i aria-hidden="true" /></button></li>;
   };

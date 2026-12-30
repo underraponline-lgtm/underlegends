@@ -55,7 +55,7 @@ function Grupos({ d, g1, setG1, hacer, ocup }) {
   const junto = g.desde && d.grupos.find((o) => o.g !== g.g && o.desde && o.desde <= g.hasta && g.desde <= o.hasta);
   return (
     <Caja t="Los tres grupos">
-      <Tab et="Qué grupo" on={String(g.g)} va={(k) => { setG1(Number(k)); setFe(false); }} L={d.grupos.map((x) => [String(x.g), 'Grupo ' + x.g, x.n])} />
+      <Tab et="Qué grupo" on={String(g.g)} va={(k) => { setG1(Number(k)); setFe(false); }} L={d.grupos.map((x) => [String(x.g), 'Grupo ' + x.g, x.n ? '(' + x.n + ')' : 0])} />
       <p className="d2">{turno(g, d.hoy)}. Entran por turnos para que siempre quede alguien que la ve por primera vez.</p>
       {junto ? <p><em className="fu">Se cruza con el grupo {junto.g}: si entran juntos, después no queda nadie que la vea por primera vez.</em></p> : null}
       {L.length ? <ul className="sf-fs">{L.map((p) => <Persona key={p.id} p={p} g={g} d={d} hacer={hacer} ocup={ocup} dos={dos} seg={seg} />)}</ul> : <p>Nadie todavía. Añade a cinco y ponle fechas antes de invitar.</p>}
