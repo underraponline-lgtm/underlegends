@@ -547,6 +547,34 @@
     0
    ],
    "fund": "adriagner"
+  },
+  {
+   "id": "Cono Cimiento sur",
+   "nombre": "Cono Cimiento sur",
+   "sigla": "CCS",
+   "entrada": "abierta",
+   "oficial": false,
+   "creada": 1798590112564,
+   "reps": [],
+   "gente": [
+    [
+     "koz",
+     "lider",
+     1798590112564
+    ]
+   ],
+   "vence": 0,
+   "logo": "esc:circulo.diamante.e41373.5fc8c0",
+   "desc": "Del barrio pa’l mundo",
+   "req": {
+    "rg": "",
+    "ev": 0
+   },
+   "mer": [
+    0,
+    0
+   ],
+   "fund": "koz"
   }
  ]
 }

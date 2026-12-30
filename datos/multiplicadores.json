@@ -2914,13 +2914,14 @@
    ],
    "semillero": {
     "nuevos": {
-     "URBF": 1,
+     "URBF": 2,
      "WOF": 2
     },
     "gente": {
      "DDF": 9,
      "WOF": 9,
-     "URBF": 14
+     "URBF": 18,
+     "KUR": 8
     },
     "gana": null
    },
@@ -2940,7 +2941,7 @@
     "SGR": 0,
     "SR": 0,
     "UFLUC": 0,
-    "URBF": 14,
+    "URBF": 18,
     "WOF": 9
    }
   }
