@@ -896,9 +896,9 @@
 
 /* Publicaciones: la fila llega a los bordes de la pantalla y empieza donde el título; las flechas, a la derecha */
 .lb .pub .an{position:relative}
-/* `--vw` descuenta el zoom de las pantallas anchas: sin eso la fila medía 12 % de más */
-.lb .pub .pl{--vw:100vw;margin-inline:calc((100% - var(--vw))/2);padding-inline:calc((var(--vw) - 100%)/2);scroll-padding-inline:max(18px,calc((var(--vw) - 1200px)/2))}
-@media(min-width:1520px){.lb .pub .pl{--vw:calc(100vw/1.12)}}
+/* `--pw` (no `--vw`: ése es el ancho de cada publicación, y pisarlo corría el triángulo del video) descuenta el zoom de las pantallas anchas: sin eso la fila medía 12 % de más */
+.lb .pub .pl{--pw:100vw;margin-inline:calc((100% - var(--pw))/2);padding-inline:calc((var(--pw) - 100%)/2);scroll-padding-inline:max(18px,calc((var(--pw) - 1200px)/2))}
+@media(min-width:1520px){.lb .pub .pl{--pw:calc(100vw/1.12)}}
 .lb .aho #sal .un{margin:0}
 /* sin votación, el Drop ocupa toda su columna: antes quedaba un hueco debajo */
 .lb .cuad .col.lb-una{grid-template-rows:minmax(0,1fr);align-content:stretch}
@@ -991,3 +991,9 @@
 .lb .lb-fij{display:flow-root}
 .lb .bus>p{width:100%}
 @media(max-width:740px){.lb .pla .lb-pln{padding:18px 20px;gap:12px}}
+/* y ahí el huevo llena la tarjeta: a 176 px quedaba perdido en el rosa (30/12/2026) */
+@media(min-width:1081px){.lb .cuad .col.lb-una .dro img{width:min(86%,268px);right:auto;left:50%;top:auto;bottom:74px;translate:-50% 0}.lb .cuad .col.lb-una .dro .pts{margin-top:auto}}
+/* tableta, tres cosas para ganar: la tercera ocupa su fila entera en vez de media (30/12/2026) */
+@media(min-width:741px) and (max-width:1080px){.lb .cuad>:nth-child(3):last-child{grid-column:1/-1}.lb .cuad>.lb-una:nth-child(3):last-child{grid-template-columns:minmax(0,1fr)}.lb .cuad>.lb-una:nth-child(3):last-child .dro img{right:34px}.lb .cuad>:nth-child(3):last-child .dro small{max-width:22em}.lb .cuad>:nth-child(3):last-child .dro .gr{max-width:none}}
+/* «¿Dónde rapeas?» llena el alto que ya se guarda para las plazas: antes sobraba papel vacío debajo */
+@media(min-width:741px){.lb .lb-fij{display:grid}.lb .lb-fij>.lb-pln{align-self:stretch}}

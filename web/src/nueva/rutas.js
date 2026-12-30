@@ -61,6 +61,8 @@ export function leerRuta(hash) {
   try { new URLSearchParams(busca || '').forEach((v, k) => { q[k] = v; }); } catch (e) { /* sin búsqueda */ }
   const pagina = partes[0] || '';
   const nombre = TABLA.paginas[pagina];
+  // una dirección que no existe (mal escrita, o de algo que ya no está): el Lobby, con la barra corregida
+  if (nombre === undefined && TABLA.de_hoy.indexOf(pagina) < 0 && PAGINAS.lobby) return { pagina: '', partes: [], q: {}, nombre: 'lobby', vieja: '#/' };
   return {
     pagina,
     partes: partes.slice(1).map(decod),

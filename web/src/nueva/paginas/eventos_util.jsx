@@ -193,8 +193,8 @@ export function tituloDe(liga, c, corto) {
   if (!f) return 'Evento sin nombre';
   return corto ? f : f + ' en ' + nombreSv(liga, c.sv);
 }
-// lo que no es un nombre: la marca del lector y la plantilla sin llenar
-export const SIN_NOMBRE = /^\(?\s*sin t[ií]tulo\s*\)?$|^(inserte )?nombre( de la)? compe(tencia)?$/i;
+// lo que no es un nombre: la marca del lector, la plantilla sin llenar y el que sólo dice qué es («Llave 1», «TORNEO»)
+export const SIN_NOMBRE = /^\(?\s*sin t[ií]tulo\s*\)?$|^(inserte )?nombre( de la)? compe(tencia)?$|^(la )?llave\s*#?\s*\d*$|^torneo$/i;
 /** El nombre que se lee de una llave (o de un evento grabado, con `otro`): nunca «(sin titulo)» */
 export function nombreLl(liga, ll, otro, sv) {
   const n = (ll && liga.nombreLlave(ll)) || limpio(otro || '');

@@ -46,7 +46,9 @@
   },
   "quietas": ["entrada", "tag", "colabora", "postula", "postulaciones", "soporte", "ajustes", "cambios", "socio", "dashboard", "mods"],
   "cuenta_con_todo": ["", "publico", "tuyo", "inventario"],
+  "de_hoy": ["kit", "og", "marco"],
   "alias": {
+    "bienvenida": "entrada",
     "comunidad/rival": "rival",
     "comunidad/publicaciones": "publicaciones",
     "comunidad/crews": "crews",

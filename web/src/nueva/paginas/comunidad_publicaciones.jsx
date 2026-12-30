@@ -10,7 +10,7 @@ import { miReaccion, reaccionesDe, useAplausos } from '../../aplausos.js';
 import { autorDe, delHilo, pjDe, useComentarios } from '../../comentarios.jsx';
 import { usePase } from '../../pase.js';
 import { Boton, Cara } from '../piezas.jsx';
-import { diaCorto, escena, useLista } from './eventos_util.jsx';
+import { SIN_NOMBRE, diaCorto, escena, useLista } from './eventos_util.jsx';
 import { ImgVideo, OirEvento, VerVideo, formaDe } from './comunidad_oir.jsx';
 import { Copia, Flecha, HUB, Img, ImgTarjeta, W, aTarjeta, cls, entrar, llano, mayus, quieto, tieneTarjeta } from './comunidad_util.jsx';
 
@@ -35,6 +35,10 @@ const FUERTE = (it) => it.tipo === 'campeon' || it.tipo === 'caza' || it.tipo ==
 const RAPIDAS = ['👑 Merecido', '🔥 Qué nivel', '😮 No lo vi venir', '🎤 Quiero revancha'];
 const y = (xs) => (xs.length > 2 ? xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1] : xs.join(' y '));
 
+/** Dónde fue: el nombre del evento o, si no tiene, «en World Of Freestyle» */
+const tieneNombre = (it) => !SIN_NOMBRE.test(nombreEv(it.ev, it.ll));
+const enCual = (it, nsv) => (tieneNombre(it) ? nombreEv(it.ev, it.ll) : nsv ? 'en ' + nsv : 'un evento');
+
 /** Un título sin sus #etiquetas (los de los videos las traen pegadas) */
 const sinEtiquetas = (s) => limpio(String(s || '').replace(/#[^\s#]+/g, ' ').replace(/\s*\|\s*$/, '')).replace(/\s{2,}/g, ' ').trim();
 const CARTA_N = { temporada: 'Temporada', competitivo: 'Competitiva', servidor: 'Servidor', pais: 'País' };
@@ -52,7 +56,7 @@ function armar(liga, it) {
   let ti = '', p = '', et = ETIQUETA_TIPO[it.tipo] || ETIQUETA[ty];
   let v = null;
   try { v = liga.itemMuro(it); } catch (e) { v = null; }
-  if (it.tipo === 'campeon') { ti = y(ns) + (ns.length > 1 ? ' ganaron ' : ' ganó ') + nombreEv(it.ev, it.ll); p = nsv ? 'En ' + nsv + '.' : ''; }
+  if (it.tipo === 'campeon') { ti = y(ns) + (ns.length > 1 ? ' ganaron ' : ' ganó ') + enCual(it, nsv); p = nsv && tieneNombre(it) ? 'En ' + nsv + '.' : ''; }
   else if (it.tipo === 'caza' || it.tipo === 'precio') {
     ti = y(ns) + (ns.length > 1 ? ' le ganaron a ' : ' le ganó a ') + liga.aka(it.a);
     p = it.pts ? (it.tipo === 'caza' ? liga.aka(it.a) + ' estaba en Se busca: valía ' : 'Tenía recompensa: valía ') + num(it.pts) + ' puntos.' : '';
@@ -92,7 +96,7 @@ function mezcla(L) {
 /** Lo que hizo, en pocas palabras: «Ganó Nave de funa», «Subió a rango S» (para «Felicítalos» y la portada) */
 function hizo(x) {
   const it = x.it, v = x.ns.length > 1;
-  if (it.tipo === 'campeon') return (v ? 'Ganaron ' : 'Ganó ') + nombreEv(it.ev, it.ll);
+  if (it.tipo === 'campeon') return (v ? 'Ganaron ' : 'Ganó ') + enCual(it, x.nsv);
   if (it.tipo === 'rango') return 'Subió a rango ' + it.rg;
   if (it.tipo === 'subio' && it.de > it.a) return 'Subió ' + (it.de - it.a) + (it.de - it.a === 1 ? ' puesto' : ' puestos') + ' en la semana';
   if (it.tipo === 'top10') return 'Entró al top 10' + (it.pos ? ', puesto ' + it.pos : '');
@@ -100,7 +104,7 @@ function hizo(x) {
   if (it.tipo === 'sobrevivio') return 'Sobrevivió a Se busca';
   if (it.tipo === 'pase') return it.completo ? 'Completó el Pase' : 'Llegó al nivel ' + it.nivel + ' del Pase';
   if (it.tipo === 'sorteo') return 'Ganó el sorteo del Pase';
-  if (it.tipo === 'podio') return (it.puesto ? it.puesto + ' en ' : 'Podio en ') + nombreEv(it.ev, it.ll);
+  if (it.tipo === 'podio') return (it.puesto ? it.puesto + ' en ' : 'Podio en ') + (tieneNombre(it) ? nombreEv(it.ev, it.ll) : x.nsv || 'un evento');
   if (it.tipo === 'svtop') return 'Es el 1 de ' + (x.nsv || 'su servidor');
   if (it.tipo === 'mesaward') return 'Lo mejor del mes';
   return x.et;
@@ -109,7 +113,7 @@ function hizo(x) {
 function pestana(x) {
   if (x.intro) return ['Qué es esto', 'Empieza por aquí'];
   const it = x.it, n = x.ns[0] || '', v = x.ns.length > 1;
-  if (x.it.tipo === 'campeon') return [v ? 'Ganaron ' + (x.ns.length === 2 ? 'dos' : x.ns.length === 3 ? 'tres' : x.ns.length) : 'Ganó ' + n, mayus(nombreEv(it.ev, it.ll))];
+  if (x.it.tipo === 'campeon') return [v ? 'Ganaron ' + (x.ns.length === 2 ? 'dos' : x.ns.length === 3 ? 'tres' : x.ns.length) : 'Ganó ' + n, tieneNombre(it) ? mayus(nombreEv(it.ev, it.ll)) : x.nsv || 'Un evento'];
   if (it.tipo === 'rango') return ['Subió ' + n, 'Rango ' + it.rg];
   if (it.tipo === 'caza' || it.tipo === 'precio') return ['Cobró ' + n, it.pts ? num(it.pts) + ' puntos' : 'Se busca'];
   if (it.tipo === 'sobrevivio') return ['Sobrevivió ' + n, 'Se busca'];

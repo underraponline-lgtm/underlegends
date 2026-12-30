@@ -68,7 +68,7 @@ export default function Salon({ liga }) {
   const miFila = esc && liga.yo ? (esc.top || []).find((x) => kDe(x[0]) === liga.yo.k) : null;
   const misPod = miFila ? miFila[1] : (liga.yo && Number(liga.yo.pod)) || 0;
   const mio = esc && misPod ? (esc.pasos || []).reduce((m, p, i) => (p[0] <= misPod ? i : m), -1) : -1;
-  const fig = (x) => (x ? <><Car k={x[0]} n={x[1]} z={48} /><span>{x[0] ? liga.nombreDe(x[0], x[1]) : limpio(x[1])}{x[2] ? <small>{num(x[2])} puntos</small> : null}</span></> : null);
+  const fig = (x) => (x ? <><Car k={x[0]} n={x[1]} z={48} /><span><i className="n2">{x[0] ? liga.nombreDe(x[0], x[1]) : limpio(x[1])}</i>{x[2] ? <small>{num(x[2])} puntos</small> : null}</span></> : null);
   return (
     <>
       {top.length ? (

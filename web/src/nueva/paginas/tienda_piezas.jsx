@@ -82,7 +82,7 @@ export function Yo({ T, k }) {
         {V.length ? <div className="yver" role="group" aria-label="Versiones">{V.map((i) => <button type="button" key={i} aria-pressed={i === sel} onClick={() => T.elige(i)}>{FLG[i] ? <Bandera cc={FLG[i]} /> : null}{S.cat.piezas[i].n.split(' · ')[1] || 'La primera'}</button>)}</div> : null}</div>
       <div className="yt"><h3 className="gr">{p.n}</h3><p className="yd"><i style={{ '--r': colorRz(p.r) }} aria-hidden="true" />{donde(p)}. <span>Rareza {RAREZAS[p.r]}, {p.r + 1} de 6.</span></p><p className="yx">{tarj(p.d)}</p>
         <div className="ypr"><Mon liga={liga} n={a.n} v={esGratis(S.cat, sel, Date.now()) ? 0 : base(S, sel)} /><span role="status">{T.mal && T.mal[0] === sel ? T.mal[1] : a.nota}</span></div>
-        <div className="yb ft-yb">{a.b}{a.x}{p.c === 'serv' || S.anon ? null : <Lk aria-pressed={en} onClick={() => T.dejar(sel)}>{en ? 'Quitármela' : 'Dejármela puesta'}</Lk>}{k === 'b' ? <Lk onClick={() => T.abajo('')}>Cerrar</Lk> : null}</div></div>
+        <div className="yb ft-yb">{a.b}{a.x}{p.c === 'serv' || S.anon ? null : <Lk data-p="" aria-pressed={en} onClick={() => T.dejar(sel)}>{en ? 'Quitármela' : 'Dejármela puesta'}</Lk>}{k === 'b' ? <Lk onClick={() => T.abajo('')}>Cerrar</Lk> : null}</div></div>
       {k === 'c' ? <button type="button" className="yg" aria-expanded={gde} onClick={() => setGde(!gde)}>{gde ? 'Achicar' : V.length ? 'Ver las ' + V.length : 'Verla grande'}</button> : null}
     </div>
   );

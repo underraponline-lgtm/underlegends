@@ -253,10 +253,13 @@ def listas_nueva():
     Sin ese archivo no hay página nueva: el selector contesta siempre «inicio»."""
     p = os.path.join(PAG, 'nueva', 'listas.json')
     if not os.path.isfile(p) or not os.path.isfile(os.path.join(PAG, 'nueva', 'nueva.js')):
-        return {'listas': [], 'alias': {}}
+        return {'listas': [], 'alias': {}, 'hoy': []}
     d = json.load(io.open(p, encoding='utf-8'))
     t = json.load(io.open(os.path.join(WEB, 'src', 'nueva', 'rutas.json'), encoding='utf-8'))
-    return {'todos': int(NUEVA_PARA_TODOS), 'quietas': t['quietas'], 'cuenta': t['cuenta_con_todo'], 'listas': [str(x) for x in d.get('listas', [])], 'alias': {str(k): str(v) for k, v in d.get('alias', {}).items()}}
+    # las que siguen siendo de la página de hoy: las que la nueva no lleva (el kit de los socios, las imágenes para
+    # compartir) y cualquiera de la tabla cuya página no esté. Una que no existe va al Lobby de la nueva
+    hoy = t['de_hoy'] + sorted(p for p in t['paginas'] if p not in d.get('listas', []))
+    return {'todos': int(NUEVA_PARA_TODOS), 'hoy': hoy, 'quietas': t['quietas'], 'cuenta': t['cuenta_con_todo'], 'listas': [str(x) for x in d.get('listas', [])], 'alias': {str(k): str(v) for k, v in d.get('alias', {}).items()}}
 
 
 #: 🚪 QUÉ APP BAJA ESTA VISITA: la de hoy (`inicio`) o la nueva (`nueva`). Síncrono y sin red, lo primero de la página.
@@ -265,8 +268,7 @@ def listas_nueva():
 #: ⚠️ La vuelta de entrar (`#access_token=…`) abre SIEMPRE la de hoy, y con ese pedido en curso no se recarga
 #: (`__lgEntrando`, bot/paginas/cuenta.js): el permiso se gasta una vez.
 SELECTOR = """(function () {
-  var N = @NUEVA@, L = {}, i;
-  for (i = 0; i < N.listas.length; i++) L[N.listas[i]] = 1;
+  var N = @NUEVA@;
   function tramo() {
     var r = /^#\\//.test(location.hash) ? location.hash.slice(2)
       : location.pathname.replace(/^\\/freestyle-rap/i, '').replace(/^\\/+/, '');
@@ -295,9 +297,9 @@ SELECTOR = """(function () {
       if (document.documentElement.classList.contains('lg-en') || localStorage.getItem('lg:lang') === 'en') return 'inicio';
       var m = JSON.parse(localStorage.getItem('lg:nueva') || 'null');
       var dc = JSON.parse(localStorage.getItem('lg:dc') || 'null');
-      if (N.todos) return L[tramo()] ? 'nueva' : 'inicio';
+      if (N.todos) return N.hoy.indexOf(tramo()) < 0 ? 'nueva' : 'inicio';
       if (!m || !dc || String(m.id) !== String(dc.id) || Date.now() - m.t > 7 * 864e5) return 'inicio';
-      return L[tramo()] ? 'nueva' : 'inicio';
+      return N.hoy.indexOf(tramo()) < 0 ? 'nueva' : 'inicio';
     } catch (e) { return 'inicio'; }
   }
   var C = window.__lgCual = cual();
