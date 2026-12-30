@@ -123,7 +123,7 @@ function Fondo({ c, id }) {
     case 'rayos': return <>{lleno(a)}{Array.from({ length: 12 }, (_, i) => { const p = (g) => [W / 2 + 460 * Math.cos(g), H * 0.36 + 460 * Math.sin(g)].join(' '); const g = (i * Math.PI) / 6; return <path key={i} d={'M' + W / 2 + ' ' + H * 0.36 + ' L' + p(g) + ' L' + p(g + Math.PI / 12) + ' Z'} fill={b} />; })}</>;
     case 'foco': return <><defs><radialGradient id={id + 'g'} cx="0.5" cy="0.34" r="0.7"><stop offset="0" stopColor={b} /><stop offset="1" stopColor={a} /></radialGradient></defs>{lleno('url(#' + id + 'g)')}</>;
     case 'horizonte': return <>{lleno(a)}<path d={'M0 ' + H * 0.74 + ' L52 ' + H * 0.62 + ' L96 ' + H * 0.71 + ' L158 ' + H * 0.56 + ' L214 ' + H * 0.7 + ' L256 ' + H * 0.61 + ' L300 ' + H * 0.7 + ' V' + H + ' H0 Z'} fill={b} /></>;
-    case 'corte': return <>{lleno(a)}<rect y={H * 0.68} width={W} height={H * 0.32} fill={b} /></>;
+    case 'corte': return <>{lleno(a)}<rect y={C.lineaCorte(c)} width={W} height={H - C.lineaCorte(c)} fill={b} /></>;
     case 'rasgado': { const ys = (o) => Array.from({ length: 31 }, (_, i) => 'L' + i * 10 + ' ' + (H * 0.545 + o + Math.sin(i * 0.5) * 5 + (((i * 7919) % 13) - 6) * 1.1)).join(' '); return <>{lleno(a)}<path d={'M0 ' + H + ' ' + ys(-7) + ' V' + H + ' Z'} fill="#f6f6f6" opacity="0.85" /><path d={'M0 ' + H + ' ' + ys(0) + ' V' + H + ' Z'} fill={b} /></>; }
     case 'disco': return <>{lleno(a)}<circle cx={W / 2} cy={H * 0.36} r="138" fill={b} /></>;
     case 'aspa': return <>{lleno(a)}<path d={'M0 0 H62 L' + W + ' ' + (H - 62) + ' V' + H + ' H' + (W - 62) + ' L0 62 Z M' + W + ' 0 H' + (W - 62) + ' L0 ' + (H - 62) + ' V' + H + ' H62 L' + W + ' 62 Z'} fill={b} /></>;
@@ -189,7 +189,7 @@ function Marco({ c, d, id }) {
     case 'fuego': return <>{linea(26, { opacity: 0.18 })}{linea(17, { opacity: 0.4, strokeDasharray: '22 7 9 5' })}{linea(8)}{linea(2, { stroke: '#fff', opacity: 0.7 })}</>;
     case 'interior': return linea(2, dentro(0.945));
     // el talón de la entrada: se corta por ahí, a la altura de los dos mordiscos
-    case 'talon': return <>{linea(5)}<path d="M22 298H278" stroke={col} strokeWidth="3" strokeDasharray="2 8" strokeLinecap="round" /></>;
+    case 'talon': return <>{linea(5)}<path d={'M22 ' + Math.round(C.lineaCorte(c)) + 'H278'} stroke={col} strokeWidth="3" strokeDasharray="2 8" strokeLinecap="round" /></>;
     case 'punteado': return <>{linea(10)}{linea(2.4, { strokeDasharray: '1 8', strokeLinecap: 'round', ...dentro(0.94) })}</>;
     case 'barras': return <><rect width="300" height="11" fill={col} /><rect y={C.ALTO - 11} width="300" height="11" fill={col} /></>;
     case 'lado': return <rect width="11" height={C.ALTO} fill={col} />;
@@ -357,14 +357,16 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   const ej = (yo.ej || []).filter(([k]) => ESTILO[k]).slice(0, 3), hasta = ej.length ? EST_Y[ej.length - 1] + EST_LADO / 2 : 0;
   const izq = c.estilos === 'izq', tapa = (r) => ej.length && (izq ? r.x < C.ANCHO - EST_X + EST_LADO / 2 : r.x + r.w > EST_X - EST_LADO / 2) && r.y < hasta && r.y + r.h > EST_Y[0] - EST_LADO / 2;
   const aire = (r, lado) => (!tapa(r) ? r : lado === 'centro' ? { ...r, x: r.x + EST_AIRE, w: r.w - EST_AIRE * 2 } : { ...r, x: izq ? r.x + EST_AIRE : r.x, w: r.w - EST_AIRE });
+  // el OVR centrado al lado de sus estilos se angosta sólo lo que hace falta: con el aire parejo quedaba en la mitad
+  const angosto = (r) => { const eje = r.x + r.w / 2, w = tapa(r) ? Math.min(r.w, 2 * Math.abs((izq ? C.ANCHO - EST_X + EST_LADO / 2 : EST_X - EST_LADO / 2) - eje) + 4) : r.w; return { ...r, x: eje - w / 2, w }; };
   // 🏷️ su TAG: sólo una guardada de antes, sin validar, podría no traer dónde va
   const rt = c.tag ? C.cajaTag(c, M) : null, tag = rt ? <Tag id={id} r={aire(rt, rt.lado === 'centro' ? 'der' : rt.lado)} tg={yo.tg || (yo.ev ? TAG_PISO : TAG_NUEVO)} forma={c.tag.forma} /> : null;
   // 🐉 el dragón de Under Legends, en todas y siempre: el lugar lo elige `cajaUL()`, no el Líder. El borde negro es para que el blanco
   // se vea también sobre una foto clara o un color claro
   const ru = C.cajaUL(c, M), dragon = ru ? <image className="cc-ul" href="/ul-blanco.png" x={ru.x} y={ru.y} width={ru.w} height={ru.h} style={{ filter: 'drop-shadow(0 0 .8px #030304) drop-shadow(0 0 .8px #030304) drop-shadow(0 1px 2px rgba(3,3,4,.75))' }} /> : null;
-  const L = c.piezas.logo, rl = L.t === 'fondo' ? { x: -45, y: 24, w: 390, h: 390 } : aire(caja('logo'), 'der');
-  const lado = Math.min(rl.w, rl.h) - 10, esc = escudoDe(v.logo, nombre);
-  const lx = L.lado === 'izq' ? rl.x + 5 : L.lado === 'der' ? rl.x + rl.w - lado - 5 : rl.x + (rl.w - lado) / 2, ly = rl.y + (rl.h - lado) / 2;
+  // el logo queda en el centro de su columna, debajo del OVR: lo dice `cajaLogo()`, la misma cuenta que usa el dragón
+  const L = c.piezas.logo, bl = L.t === 'fondo' ? { x: -40, y: 29, lado: 380 } : C.cajaLogo(c, M, hasta), lado = bl.lado, lx = bl.x, ly = bl.y;
+  const rl = { x: lx - 5, y: ly - 5, w: lado + 10, h: lado + 10 }, esc = escudoDe(v.logo, nombre);
   const gira = (p, r) => (p.giro ? 'rotate(' + p.giro + ' ' + (r.x + r.w / 2) + ' ' + (r.y + r.h / 2) + ')' : undefined);
   const dib = (e) => <svg x={lx + (lado * (1 - e)) / 2} y={ly + (lado * (1 - e)) / 2} width={lado * e} height={lado * e} opacity={L.t === 'fondo' ? 0.2 : 1}>
     {esc ? <Escudo e={esc} sigla={sigla} /> : <image href={v.logo} width={lado * e} height={lado * e} preserveAspectRatio="xMidYMid meet" />}</svg>;
@@ -460,8 +462,9 @@ export function CartaCrew({ carta: c, de, v, cifras = {}, suyas, cara, sinFoto =
   const piezas = Object.keys(c.piezas).filter((q) => q !== 'logo' && !(q === 'foto' && c.piezas.foto.t === 'fondo')).map((q) => {
     const r = caja(q), p = c.piezas[q];
     if (!r) return null;
+    if (q === 'ovr') r.x += C.correOVR(c, M, hasta);
     if (q === 'foto') return <g key={q} transform={gira(p, r)}>{retrato}</g>;
-    const pl = placa(c, p, q, abraza(q, p, r), M), x = dentro(q, { ...aire(r, q === 'suyas' || q === 'cifras' ? 'der' : p.lado), col: pl.col, ac: pl.ac }, p);
+    const pl = placa(c, p, q, abraza(q, p, r), M), x = dentro(q, { ...(q === 'ovr' && p.lado === 'centro' ? angosto(r) : aire(r, q === 'suyas' || q === 'cifras' ? 'der' : p.lado)), col: pl.col, ac: pl.ac }, p);
     // sin dato no hay pieza, ni su placa
     return x ? <g key={q} transform={gira(p, r)}>{pl.fondo}{x}</g> : null;
   });
