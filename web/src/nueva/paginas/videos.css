@@ -414,7 +414,10 @@
 @media(max-width:820px){.vd .bjw{grid-column:1;grid-row:3}}
 .vd .vd-pu button>span>span{display:block;white-space:nowrap}
 .vd .nv-escudo{border:0!important;box-shadow:none!important;filter:none}
-@media(max-width:1000px){.vd .vd-pu button:nth-child(3)>span{color:#fff}.vd .vd-pu button:nth-child(3) b{color:#111}}
+/* el texto entero va adentro de su color: en dos renglones se salía por abajo y, en la tableta, iba blanco sobre amarillo (30/12/2026) */
+@media(max-width:1000px){.vd .vd-pu button{height:auto;padding-block:10px}.vd .vd-pu i{align-self:end;margin-bottom:-10px}.vd .vd-pu button>span>span{white-space:normal}}
+@media(min-width:701px) and (max-width:1000px){.vd .vd-pu button{grid-template-columns:98px minmax(0,1fr);gap:8px}.vd .vd-pu .gr{font-size:24px}.vd .vd-pu img{width:50px;height:92px;left:4px!important}.vd .vd-pu img:nth-child(2){left:20px!important}.vd .vd-pu img:nth-child(3){left:36px!important}}
+@media(max-width:700px){.vd .vd-pu{gap:18px}.vd .vd-pu button{min-height:108px}}
 
 /* el video de la portada: tapa la foto cuando ya se ve. El botón del sonido va al lado de «Verlo entero» y no encima (regla de YouTube) */
 .vd .vd-sc .vd-ps{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .5s}

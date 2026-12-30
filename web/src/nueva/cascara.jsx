@@ -178,7 +178,7 @@ function Cabecera({ liga, ruta, ir, dc, onAbrir, nuevas, menuAbierto, onMenu, ul
 }
 
 // ── el menú del celular, a pantalla entera ──
-function MenuEntero({ abierto, ir, onCerrar, onPremium, conUlaya }) {
+function MenuEntero({ abierto, dc, ir, onCerrar, onPremium, conUlaya }) {
   const [cual, setCual] = useState('');
   useEffect(() => { if (!abierto) setCual(''); }, [abierto]);
   useEffect(() => {
@@ -209,6 +209,7 @@ function MenuEntero({ abierto, ir, onCerrar, onPremium, conUlaya }) {
           <span><b>¿Tienes una duda?</b>Pregúntale a ULAYA</span>
         </button>
       ) : null}
+      {dc ? <DePrueba cerrar={onCerrar} /> : null}
     </nav></div>
   );
 }
@@ -437,7 +438,7 @@ export function Cascara({ liga, ruta, ir, dc, children }) {
       <a className="sal0" href="#nv-pagina" onClick={(e) => { e.preventDefault(); const r = e.currentTarget.getRootNode(); const el = r.getElementById && r.getElementById('nv-pagina'); if (el) el.focus(); }}>Saltar al contenido</a>
       {/* la Entrada trae su propia barra (como en la maqueta): sin la cabecera ni la barra de abajo */}
       {sola ? null : <Cabecera liga={liga} ruta={ruta} ir={ir} dc={dc} onAbrir={abrir} ulaya={<BotonUlaya U={U} abajo={!seria} />} nuevas={(B && !B.sinCuenta && B.nuevas) || 0} menuAbierto={menu} onMenu={() => { setHoja(''); setMenu((m) => !m); }} />}
-      <MenuEntero abierto={menu} ir={ir} onCerrar={cerrarMenu} onPremium={() => abrir('pre')} conUlaya={!U.oculta} />
+      <MenuEntero dc={dc} abierto={menu} ir={ir} onCerrar={cerrarMenu} onPremium={() => abrir('pre')} conUlaya={!U.oculta} />
       <div id="nv-pagina" tabIndex={-1}>{children}</div>
       <Pie liga={liga} ir={ir} ruta={ruta} quieta={seria} onRedes={hayRedes ? () => abrir('red') : null} />
       {sola ? null : <Abajo liga={liga} ruta={ruta} ir={ir} dc={dc} menu={MENU} onYo={() => abrir('yo')} />}

@@ -283,7 +283,7 @@ export default function App() {
   return (
     <LigaCtx.Provider value={liga}>
       <div className={'nv' + ax + (tema ? ' tm' : '')} data-tema={tema || undefined} style={Object.assign({}, X.datos ? null : escenasCss(liga), estiloAjx(X, (liga.d && liga.d.r2) || ''), tema ? varsTema(tema, (liga.d && liga.d.r2) || '') : null)} data-pagina={ruta.nombre || undefined}>
-        <Aislada n="probando" reinicio={reinicio}><Probando dc={yo.dc} ruta={ruta} seccion={seccion} /></Aislada>
+        <Aislada n="probando" reinicio={reinicio}><Probando dc={yo.dc} ruta={ruta} seccion={seccion} ir={ir} /></Aislada>
         {/* la Entrada no lleva la barra de aviso: taparía la suya */}
         {ruta.pagina === 'entrada' ? null : <Aislada n="avisoweb" reinicio={reinicio}><AvisoWeb dc={yo.dc} /></Aislada>}
         <Aislada n="cascara" reinicio={reinicio}>

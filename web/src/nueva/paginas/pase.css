@@ -128,3 +128,9 @@
 @media(min-width:1001px){.pz .ps-st p>.nv-alto{right:auto;width:max-content;max-width:36ch}}
 /* el número del nivel no se encoge: con dos cifras se metía encima de «de 50» en el teléfono */
 .ps-nn>b.gr{flex:none}
+/* 🎁 el Premium que ganaste y no usaste, en el Inventario y en Premium. El alto no cambia al preguntar si de verdad lo usas */
+.pz.pz .pz-gu{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px;min-height:118px;margin-bottom:22px;padding:16px 20px 18px;background:var(--a);color:#111}
+.pz.pz.pz .pz-gu h2.gr{font-size:33px;line-height:1.02}
+.pz.pz .pz-gu p{margin-top:6px;font-size:17px;font-weight:600;line-height:1.3;max-width:52ch}
+.pz.pz .pz-gu .lk{color:#111}
+@media(max-width:740px){.pz.pz .pz-gu{grid-template-columns:minmax(0,1fr);min-height:264px;align-content:space-between}.pz.pz.pz .pz-gu h2.gr{font-size:28px}}

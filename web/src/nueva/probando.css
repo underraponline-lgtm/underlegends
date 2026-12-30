@@ -14,5 +14,10 @@
 @media(max-width:759px){
 .pbn{padding-inline:14px 2px;gap:4px 2px}
 .pbn p span{display:none}
+/* con el examen, tres botones y el texto no caben: «Ver la de hoy» sigue en «Tú» */
+.pbn.con .pbn-h{display:none}
+.pbn.con b{font-size:0}
+.pbn.con b::before{content:'De prueba';font-size:16px}
 .pbn button{padding-inline:8px}
 }
+.lis .pie2{flex-wrap:wrap;gap:0 26px}.lis .pie2 button{min-height:48px;font-weight:800}

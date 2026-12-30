@@ -32,3 +32,32 @@
 /* pestañas sobre un cuadro blanco: la elegida era blanca y no se veía (30/12/2026) */
 #sfm .sf-c.w .sf-ta [aria-pressed=true]{background:var(--m);color:#fff}
 #sfm .sf-c.w .sf-ta [aria-pressed=true] b{color:var(--a)}
+/* 🎓 el examen de los probadores: la lista de preguntas y las dos ventanas (30/12/2026) */
+#sfm .dx-ls li{grid-template-columns:42px minmax(0,1fr) auto}
+#sfm .dx-ls li>strong{flex:0 0 42px;font-size:30px;line-height:1;text-align:center}
+#sfm .dx-b{align-items:center}
+#sfm .dx-pg{display:inline-flex;align-items:center;gap:10px;margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+#sfm .dx-pg .sf-b{min-width:48px;padding-inline:0;font-size:24px}
+#sfm .dx-u{display:grid;gap:14px}
+#sfm .dx-u .sf-in2,#sfm .dx-u .sf-bs{margin:0}
+#sfm .dx-u .sf-tx{background:#e6e6ea;color:#111}
+#sfm .dx-u .sf-tx::placeholder{color:#55555f;opacity:1}
+#sfm .dx-ls{align-content:start}
+#sfm .dx-u .dx-p{height:min(300px,calc(100dvh - 430px));min-height:150px}
+#sfm .dx-o{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+#sfm .dx-o legend{padding:0;font-weight:800;margin-bottom:8px}
+#sfm .dx-o>div{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:stretch}
+#sfm .dx-o>div>input{min-width:0;min-height:52px;border:0;border-radius:0;padding:8px 12px;background:#e6e6ea;color:#111;font:700 17px/1.3 Archivo}
+#sfm .dx-r{position:relative;display:grid;place-items:center;background:#2b2b35;color:#fff;cursor:pointer;font-weight:900;font-size:20px}
+#sfm .dx-r input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#sfm .dx-r:has(:focus-visible){outline:3px solid #fff;outline-offset:2px;z-index:1}
+#sfm .dx-o .si .dx-r{background:var(--v);color:#03110e}
+#sfm .dx-o .si>input{background:#c9efe7}
+#sfm .dx-o>div>.sf-b{display:grid;place-items:center;min-width:52px;padding:0}
+#sfm .dx-o>.sf-b{justify-self:start}
+#sfm .dx-l{min-height:112px;line-height:1.35}
+#sfm .dx-l ul{display:grid;gap:4px;margin-top:6px}
+#sfm .dx-l li{overflow-wrap:anywhere}
+@media(max-width:620px){#sfm .dx-o>div>.sf-b{min-width:48px}#sfm .dx-pg{margin-left:0;flex:1 1 100%;justify-content:space-between}#sfm .dx-o>div{grid-template-columns:48px minmax(0,1fr) 48px}}
+/* en el celular, quien tiene un solo botón lo lleva al lado y no en otro renglón */
+@media(max-width:620px){#sfm .sf-fs li.dg-pp>.dg-bs:has(>:only-child){flex:0 0 auto!important}}

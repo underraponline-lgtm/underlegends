@@ -17,7 +17,9 @@ import { img } from './pase_util.jsx';
 import { entrar, pl, reloj, useSegundo } from './tienda_util.jsx';
 import { useAngosta } from './videos_datos.jsx';
 
-const VALE_MAL = { premium: 'Esta temporada ya tienes Premium: el vale queda guardado.', miembro: 'Verifica tu cuenta para poder usarlo.', usado: 'Ese vale ya se usó.' };
+// los errores de `valeUsar()` (bot/avisos.js)
+const VALE_MAL = { ya_premium: 'Esta temporada ya tienes Premium: éste queda guardado.', no_miembro: 'Verifícate y vuelve a usarlo. Mientras tanto, queda guardado.', usado: 'Ese ya se usó.', no_es_tuyo: 'Ese Premium es de otro perfil.',
+  sin_temporada: 'La temporada todavía no arrancó. Queda guardado.' };
 
 /** El sorteo de Premium: entrar es gratis, y el resultado se ve aquí */
 function Sorteo({ liga, dc, miembro, tiene, ir }) {
@@ -76,27 +78,34 @@ function Prueba({ dc, P, ir }) {
   );
 }
 
-/** Campeón de una liga; y si ya ganaste alguna, tus vales: cada uno vale una temporada entera. Usarlo pide confirmar */
-function DeLiga({ dc, ir }) {
-  const [d, setD] = useState(null);
-  const [preg, setPreg] = useState(false);
-  const [ocup, setOcup] = useState(false);
-  const [msg, setMsg] = useState('');
-  useEffect(() => { let vivo = true; if (dc) pasePost('vales', {}).then((r) => { if (vivo && r && r._ok) setD(r); }); return () => { vivo = false; }; }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
+/**
+ * 🎁 Los Premium que ganaste y no usaste: el de campeón de una liga, el del examen de quien probó la página… Cada uno vale una temporada
+ * entera. Sale en el Inventario (ahí manda el aviso de que lo ganaste) y en Premium. Sin ninguno, no se dibuja.
+ * ⚠️ Usarlo pide confirmar y dice cuánto le queda a la temporada: a cuatro días del cierre es tirarlo.
+ */
+export function PremiumGuardado({ liga, dc, ir }) {
+  const [d, setD] = useState(null), [preg, setPreg] = useState(false), [ocup, setOcup] = useState(false), [msg, setMsg] = useState('');
+  useEffect(() => { let vivo = true; setD(null); if (dc) pasePost('vales', {}).then((r) => { if (vivo && r && r._ok) setD(r); }); return () => { vivo = false; }; }, [dc && dc.id]); // eslint-disable-line react-hooks/exhaustive-deps
   const libres = ((d && d.vales) || []).filter((v) => !v.usado), v = libres[0];
+  if (!v && !msg) return null;
+  const T = 'Temporada ' + String(liga.temp || '').replace(/^T/i, ''), fin = Date.parse(String(((liga.d || {}).fase || {}).termina || '').slice(0, 10) + 'T23:59:00-05:00'), quedan = fin ? Math.ceil((fin - Date.now()) / 864e5) : null;
   const usar = async () => {
-    setOcup(true); setMsg(''); setPreg(false);
+    setOcup(true); setMsg('');
     const r = await pasePost('vale-usar', { vale: v.id });
-    setOcup(false);
-    if (r && r._ok) { setD(r); refrescarPases(); pedirPase(); setMsg('Listo: tu Premium está prendido esta temporada.'); } else setMsg(VALE_MAL[r && r.error] || 'No se pudo usar. Prueba de nuevo.');
+    setOcup(false); setPreg(false);
+    if (r && r._ok) { setD(r); refrescarPases(); pedirPase(); setMsg('Listo: tu Premium está prendido en la ' + T + '.'); } else setMsg(VALE_MAL[r && r.error] || 'No se pudo usar. Prueba de nuevo.');
   };
+  // ya cerró, o ya lo tienes: no hay nada que tocar, queda para la que viene
+  const espera = !v ? '' : d.premium ? 'Esta temporada ya tienes Premium: éste te queda para otra.' : quedan != null && quedan < 1 ? 'La ' + T + ' ya cerró: lo usas cuando arranque la próxima.' : d.miembro === false ? 'Para usarlo, primero verifícate.' : '';
   return (
-    <li><b>Campeón de una liga</b><p>Una temporada por cada título. Se guarda en tu Inventario y la usas cuando quieras.</p>
-      {v ? <p><b>Tienes {pl(libres.length, 'guardada', 'guardadas')}{v.m ? ', por ' + v.m : ''}.</b>{preg ? ' Al usarla queda prendida hasta que termine la temporada y no se puede pasar a otra.' : ''}</p> : null}
-      {msg ? <p role="status"><b>{msg}</b></p> : null}
-      {v && !d.premium ? (preg ? <span className="pz-vb"><Boton tono="n" chico cargando={ocup} onClick={usar}>Sí, usarla</Boton><button type="button" className="lk" onClick={() => setPreg(false)}>Guardarla</button></span>
-        : <button type="button" className="lk" disabled={ocup} onClick={() => { setPreg(true); setMsg(''); }}>Usarla ahora</button>)
-        : <button type="button" className="lk" onClick={() => ir('ligas')}>Ver las ligas</button>}</li>
+    <section className="pz-gu" aria-label="Tu Premium guardado">
+      <div><h2 className="gr">{!v ? 'Tu Premium' : libres.length === 1 ? 'Tienes un Premium guardado' : 'Tienes ' + num(libres.length) + ' Premium guardados'}</h2>
+        <p role={msg ? 'status' : undefined}>{msg ? <b>{msg}</b> : preg ? (quedan != null && quedan <= 21 ? <><b>A la {T} {quedan === 1 ? 'le queda un día' : 'le quedan ' + quedan + ' días'}.</b> Te conviene guardarlo para la que viene.</> : 'Queda prendido hasta que termine la ' + T + ' y no se puede pasar a otra.')
+          : <>{v.m ? String(v.m).replace(/\.$/, '') + '. ' : ''}Vale una temporada entera. {espera}</>}</p></div>
+      {!v || (espera && d.miembro !== false) ? null : d.miembro === false ? <Boton tono="n" chico onClick={() => ir('cuenta/verificar')}>Verificarme</Boton>
+        : preg ? <span className="pz-vb"><Boton tono="n" chico onClick={() => setPreg(false)}>Guardarlo</Boton><button type="button" className="lk" disabled={ocup} onClick={usar}>{ocup ? 'Prendiéndolo' : 'Usarlo igual'}</button></span>
+          : <span className="pz-vb"><Boton tono="n" chico onClick={() => { setPreg(true); setMsg(''); }}>Usarlo</Boton></span>}
+    </section>
   );
 }
 
@@ -149,13 +158,14 @@ export function Premium({ liga, dc, M, ir }) {
   const K = (n, d, t, a) => <li key={n}><b>{n}</b><p>{d}</p><button type="button" className="lk" onClick={() => ir(a)}>{t}</button></li>;
   const G = [
     ['Pídelo hoy', 2, <Fragment key="a"><Sorteo liga={liga} dc={dc} miembro={miembro} tiene={tiene} ir={ir} /><Prueba dc={dc} P={P} ir={ir} /></Fragment>],
-    ['Gánalo compitiendo', 4, <Fragment key="b">{K('Evento de Nuevos', 'Compite en uno en DRA, el servidor de Under Legends, y es tuyo toda la temporada.', 'Ver los eventos', 'eventos')}<DeLiga dc={dc} ir={ir} />
+    ['Gánalo compitiendo', 4, <Fragment key="b">{K('Evento de Nuevos', 'Compite en uno en DRA, el servidor de Under Legends, y es tuyo toda la temporada.', 'Ver los eventos', 'eventos')}{K('Campeón de una liga', 'Una temporada por cada título. Se guarda en tu Inventario y la usas cuando quieras.', 'Ver las ligas', 'ligas')}
       {K('Eventos que regalan Pase', 'Algunos eventos de los servidores Tier 1 se lo dan a su campeón.', 'Ver los eventos', 'eventos')}
       {K('Cierra la temporada arriba', 'El #1 del Competitivo, el #1 de la Temporada y los tres primeros de la Superliga y de la Clausura ganan el Premium de la próxima temporada.', 'Ver la Superliga', 'ligas/superliga')}</Fragment>],
     ['Ayuda a la Liga', 2, <Fragment key="c">{K('Staff de la web', 'Es tuyo mientras sigas activo ayudando en la página.', 'Postularme', 'postula/web')}{K('Recibidor de DRA', 'Recibe a tres personas nuevas que compitan en los 14 días siguientes.', 'Postularme', 'postula')}</Fragment>],
   ];
   return (
     <section className="ps-pr" id="pspr" aria-labelledby="psp1"><div className="an">
+      <PremiumGuardado liga={liga} dc={dc} ir={ir} />
       <div className="ps-p1"><h2 className="gr" id="psp1">{tiene ? 'Ya tienes Premium' : 'Con Premium ganas las dos filas'}</h2>
         <ul className="ps-pl">
           <li><b className="gr">{esp}</b><span>premios sólo para ti, repartidos por toda la gira{mas ? ', y ' + num(mas) + ' Puntos más en cada nivel hasta el ' + N : ''}. {tiene ? 'Cobras también lo de los niveles que ya pasaste.' : 'Si lo consigues más tarde, cobras todo lo que ya pasaste.'}</span></li>

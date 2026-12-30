@@ -18,7 +18,7 @@ import { arteFondo, avatar, nombre, vista } from '../../tienda_vista.js';
 import { armarReal } from './tienda_vis.jsx';
 import { Boton, Cara } from '../piezas.jsx';
 import { MARCOS, RR, nTag, tagsDe } from './inv_opciones.js';
-import { ColorNombre } from './pase_premium.jsx';
+import { ColorNombre, PremiumGuardado } from './pase_premium.jsx';
 import { W, img } from './pase_util.jsx';
 import { YO_VACIO, accionTienda, entrar, errorTienda, seVende, tiene, useArte, useFotosVivas } from './tienda_util.jsx';
 
@@ -320,6 +320,7 @@ export function Inventario({ liga, dc, carta0, ranura0, ir, M: pase }) {
     <section className="ps-in" id="psin" aria-labelledby="psi1" ref={raiz}><h1 className="gr" id="psi1">Inventario</h1>
       <div className="ps-iz"><div className="ps-is"><div className="ps-ix">{izq()}</div><div className="ps-iy" role="status">{dicho}</div></div></div>
       <div className="ps-id"><div>
+        {con ? <PremiumGuardado liga={liga} dc={dc} ir={ir} /> : null}
         {falla ? <p className="ps-pv"><b>No pude traer lo tuyo.</b> <button type="button" className="lk" onClick={() => setVuelta((n) => n + 1)}>Probar de nuevo</button></p>
           : nadie ? (
             <><p className="ps-ii">Aquí queda todo lo que te pones. Está vacío porque acabas de llegar: con dos pasos ya tienes tus dos primeras tarjetas.</p>

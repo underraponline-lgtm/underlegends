@@ -338,6 +338,7 @@ jobs:
           python bot/callado_prueba.py --auto
           # 🔎 los probadores de la página (26/12/2026): vacío de fábrica, quién puede verlos, las tareas y lo que se guarda de cada uno
           node bot/probadores_prueba.mjs
+          node bot/examen_pegar_prueba.mjs
           # 👍⭐ el me gusta de los comentarios y nominar una publicación (27/12/2026)
           node bot/muro_votos_prueba.mjs
           # 🙋 anotarse a un evento desde la página (27/12/2026)
