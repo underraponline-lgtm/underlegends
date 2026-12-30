@@ -113,7 +113,8 @@ def recorrer(local=False, cel=False):
             ctx.route('**/inicio/**', servir)
         pg = ctx.new_page()
         for r in RUTAS:
-            pg.goto(WEB + r, wait_until='domcontentloaded', timeout=60000)
+            # la vista en inglés es de la página de antes: se pide con `?nueva=0` (30/12/2026)
+            pg.goto(WEB + r + ('&' if '?' in r else '?') + 'nueva=0', wait_until='domcontentloaded', timeout=60000)
             pg.wait_for_timeout(4500)
             for _ in range(8):
                 pg.mouse.wheel(0, 1500)

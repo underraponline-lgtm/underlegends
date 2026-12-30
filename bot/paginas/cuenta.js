@@ -607,6 +607,8 @@ function volverDeDiscord() {
       ENTRAR_ERR = '';
       pasoEntrar('ent_si');
       quienSoy(c);
+      // 🚪 volvió a una página que sólo tiene la otra app (el kit de los socios): recién ahora, con la cuenta ya guardada
+      if (st.charAt(0) === 's' && window.__lgToca && window.__lgToca() !== window.__lgCual) { location.reload(); return; }
       // 🙋 recién ahora: anotarse pide la sesión que acaba de abrirse
       if (pn && pn.ev && st.charAt(0) === 'n') anotarConPermiso(pn, q.access_token);
       // con Mi cuenta nueva no hay ventana: ya se volvió a `#/cuenta` (ver `aCuenta`)

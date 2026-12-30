@@ -86,5 +86,9 @@ jobs:
       - name: esperar a la página
         run: sleep 20
 
+      # lo primero: que la página que ven todos abra, en celular y en PC
+      - name: la página nueva abre
+        run: python herramientas/nueva_abre.py --auto
+
       - name: medir el tutorial
         run: python herramientas/tuto_medir.py --auto

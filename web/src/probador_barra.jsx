@@ -77,9 +77,10 @@ export function Barra({ p, hacer, cls = '' }) {
 
   if (p.e !== 'va') {
     const [t, d] = {
-      entrar: ['Entra con Discord para probar la página', 'La invitación es para tu cuenta.'],
+      // abierta para todos (30/12/2026): el link va en un anuncio, y quien lo abre sin haber entrado tiene que ver qué se gana
+      entrar: W.__lgTodos ? ['Gana un Pase Premium', 'Entra con tu cuenta de Discord y aquí mismo salen las tareas y las preguntas. Hay que estar verificado, y es gratis.'] : ['Entra con Discord para probar la página', 'La invitación es para tu cuenta.'],
       sinver: ['Falta un paso: verifícate', 'La prueba es para quien tiene su nombre en la Liga. Es rápido y es gratis.'],
-      otro: ['Esta invitación es para otra cuenta', 'Si te invitaron a ti, entra con el Discord al que te escribieron.'],
+      otro: W.__lgTodos ? ['La prueba ya cerró', 'Gracias por venir. La página nueva ya es de todos.'] : ['Esta invitación es para otra cuenta', 'Si te invitaron a ti, entra con el Discord al que te escribieron.'],
       cerrado: [p.d ? 'Tu turno empieza el ' + dia(p.d) : 'Tu turno todavía no abre', p.d ? 'Vuelve ese día y aquí va a estar tu primera tarea.' : 'Te avisamos cuando empiece.'],
       paso: ['Tu turno ya terminó', 'Gracias por ayudarnos con la página.'],
       salio: ['Te saliste de la prueba', 'Si quieres seguir, vuelves a la tarea donde estabas.'],

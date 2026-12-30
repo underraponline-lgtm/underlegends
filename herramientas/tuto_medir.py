@@ -132,7 +132,8 @@ def correr(casos, local, fotos, auto):
             errs, avisos = [], []
             pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
             pg.on('console', lambda m: avisos.append(m.text.split('marca ', 1)[-1].split(':')[0]) if '[tutorial] no está la marca' in m.text else None)
-            pg.goto(WEB + '/freestyle-rap', wait_until='domcontentloaded', timeout=60000)
+            # el tutorial de recorridos es de la página de antes: desde el 30/12/2026 todos abren la nueva, y ésta se pide con `?nueva=0`
+            pg.goto(WEB + '/freestyle-rap?nueva=0', wait_until='domcontentloaded', timeout=60000)
             pg.wait_for_timeout(7000)
             for que in ['corto'] + ['cap:' + c for c in capitulos()]:
                 pasos = recorrer(pg, que, avisos, fotos, caso)

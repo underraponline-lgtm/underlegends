@@ -36,6 +36,8 @@
 @media(max-width:740px){
 .nv-hoy .prb{left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));translate:none;width:auto;gap:9px;padding:13px 14px 24px 16px;filter:none;box-shadow:0 -14px 26px rgba(0,0,0,.5)}
 .nv-hoy .prb:before{clip-path:none}
+/* la Entrada no lleva barra de abajo: la franja va al borde */
+.nv:not(:has(.aba)) .nv-hoy .prb{bottom:0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .nv-hoy .prb-t{font-size:25px}
 .nv-hoy .prb-d,.nv-hoy .prb-msg,.nv-hoy .prb-f label{font-size:16.5px;line-height:1.3}
 .nv-hoy .prb-b.tres .prb-si{flex:1 0 100%}

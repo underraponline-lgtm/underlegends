@@ -34,6 +34,7 @@ import asyncio
 import io
 import json
 import os
+import re
 import sys
 
 SCR = os.path.dirname(os.path.abspath(__file__))
@@ -119,6 +120,12 @@ async def main():
             # tanda 4). Ahora TODO `/api` contesta vacío —o caído— y el lobby
             # va encima. ⚠️ Playwright prueba las rutas de la última
             # registrada a la primera: la del lobby va después.
+            # lo de afuera (las imágenes y los sonidos de R2) sólo se deja leer desde la página de verdad: acá es ruido, no una falla (30/12/2026)
+            await pg.route(re.compile(r'^https://'), lambda r: r.fulfill(status=200, headers={'access-control-allow-origin': '*'}, body=''))
+            # la copia de emergencia de los datos vive ahí: para probar el aviso tiene que faltar también
+            await pg.route('**/*.r2.dev/copia/**', lambda r: r.fulfill(status=503, headers={'access-control-allow-origin': '*'}, body=''))
+            # y `version.json` lo escribe el despliegue: en el repo no está
+            await pg.route('**/version.json*', lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
             await pg.route('**/api/**', avisos)
             await pg.route('**/api/lobby*', ruta)
             # ⚠️ POR HTTP Y NO POR `file://`: el navegador rechaza un

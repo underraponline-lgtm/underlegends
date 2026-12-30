@@ -82,7 +82,8 @@ export function Probando({ dc, r2, ruta, seccion, ir }) {
   useEffect(() => { const f = () => setAbre(true); W.addEventListener('lg:falla', f); return () => W.removeEventListener('lg:falla', f); }, []);
   const quitar = () => { setFuera(true); try { localStorage.setItem(FUERA, '1'); } catch (e) { /* se quita por esta visita */ } };
   const ex = examenDe(useRacha(!!dc));
-  if (!dc) return null;
+  // sin haber entrado sólo le habla a quien abrió el link de la prueba (`?probar=1`): qué se gana y cómo entrar
+  if (!dc) return W.__lgTodos && !EQUIPO.includes(ruta.pagina) ? <div className="nv-hoy"><Suspense fallback={null}><Probador dc={null} pag={seccion} /></Suspense></div> : null;
   const donde = ((ruta.pagina || 'lobby') + (ruta.partes[0] ? '/' + ruta.partes[0] : '')).toLowerCase().replace(/[^a-z0-9/_-]+/g, '-').slice(0, 60);
   return (
     <>

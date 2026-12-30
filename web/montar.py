@@ -247,7 +247,7 @@ def dueno():
 
 
 #: 🚪 `True` la abre para todo el mundo, con o sin cuenta; `False`, sólo a quien el Dashboard le dio la puerta (`lg:nueva`)
-NUEVA_PARA_TODOS = False
+NUEVA_PARA_TODOS = True
 
 
 def listas_nueva():
@@ -268,7 +268,8 @@ def listas_nueva():
 #: 🚪 QUÉ APP BAJA ESTA VISITA: la de hoy (`inicio`) o la nueva (`nueva`). Síncrono y sin red, lo primero de la página.
 #: La marca `lg:nueva` la guarda la app cuando `/api/avisos/racha` dice `nueva: 1` (web/src/racha.js y
 #: web/src/nueva/App.jsx), para ESA cuenta y por 7 días. `?nueva=0` vuelve a la de hoy lo que dure la pestaña.
-#: ⚠️ La vuelta de entrar (`#access_token=…`) abre SIEMPRE la de hoy, y con ese pedido en curso no se recarga
+#: ⚠️ La vuelta de entrar (`#access_token=…`) abre la de hoy mientras la nueva esté escondida (todavía no se sabe quién es);
+#: abierta para todos, la nueva: la cañería que la atiende es la misma (cuenta.js). Con ese pedido en curso no se recarga
 #: (`__lgEntrando`, bot/paginas/cuenta.js): el permiso se gasta una vez.
 SELECTOR = """(function () {
   var N = @NUEVA@;
@@ -283,7 +284,8 @@ SELECTOR = """(function () {
   function cual() {
     try {
       if (!N.listas.length) return 'inicio';
-      if (/^#(access_token|error)=/.test(location.hash) || window.__vueltaDC) return 'inicio';
+      var vuelve = /^#(access_token|error)=/.test(location.hash) || !!window.__vueltaDC;
+      if (vuelve && !N.todos) return 'inicio';
       // ✏️ `&mods=lapices` (el lápiz de la página nueva, web/src/nueva/moderar.jsx): la de hoy arranca con eso prendido. Es lo que se ve; lo que
       // cada uno puede lo decide el Worker
       var md = /[?&]mods=(lapices|prueba|dinero|pase)(&|$)/.exec(location.search);
@@ -297,15 +299,18 @@ SELECTOR = """(function () {
         }
       }
       if (sessionStorage.getItem('lg:nueva-no')) return 'inicio';
-      if (document.documentElement.classList.contains('lg-en') || localStorage.getItem('lg:lang') === 'en') return 'inicio';
+      // 🇬🇧 la vista en inglés es de la de hoy. `/en` y `?lang=` se guardan más abajo, después de esto: se miran acá también
+      var lg = /[?&]lang=(en|es)\\b/.exec(location.search);
+      if (/^\\/en\\/?$/i.test(location.pathname) || (lg ? lg[1] === 'en' : document.documentElement.classList.contains('lg-en') || localStorage.getItem('lg:lang') === 'en')) return 'inicio';
       var m = JSON.parse(localStorage.getItem('lg:nueva') || 'null');
       var dc = JSON.parse(localStorage.getItem('lg:dc') || 'null');
-      if (N.todos) return N.hoy.indexOf(tramo()) < 0 ? 'nueva' : 'inicio';
+      if (N.todos) return vuelve || N.hoy.indexOf(tramo()) < 0 ? 'nueva' : 'inicio';
       if (!m || !dc || String(m.id) !== String(dc.id) || Date.now() - m.t > 7 * 864e5) return 'inicio';
       return N.hoy.indexOf(tramo()) < 0 ? 'nueva' : 'inicio';
     } catch (e) { return 'inicio'; }
   }
   var C = window.__lgCual = cual();
+  window.__lgToca = cual;   // cuál toca ahora: lo pregunta cuenta.js al terminar de entrar
   // 🚪 quien llega por primera vez, por la portada y sin nada guardado, empieza en la Entrada (como en la maqueta). Va en el
   // mismo lugar del historial: «atrás» no rebota. Con un link a otra cosa, va directo a eso
   try {
