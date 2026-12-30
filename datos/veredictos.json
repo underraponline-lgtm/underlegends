@@ -16551,6 +16551,57 @@
      []
     ]
    ]
+  },
+  "1587951295879450808": {
+   "id": "1587951295879450808",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1500675902042931280",
+   "pub": 1798667491646,
+   "ed": 1798667491646,
+   "texto": "`[ CUARTOS ]`\n⌞MCAREPA 🇻🇪⌝ 🆚 ⌞VILCA 🇵🇪⌝\n⌞RAIZER 🇵🇪⌝ 🆚 ⌞LEYENDA.X5 🇦🇷⌝\n⌞KRISH 🇪🇸⌝ 🆚 ⌞EVANGELINE 🇧🇴⌝\n⌞XPLICIT 🇨🇱⌝ 🆚 ⌞ARTEZZY 🇵🇪⌝\n`[ SEMIFINALES ]`\n`[ FINAL ]`",
+   "batallas": [
+    [
+     "CUARTOS",
+     [
+      "MCAREPA 🇻🇪",
+      "VILCA 🇵🇪"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "RAIZER 🇵🇪",
+      "LEYENDA.X5 🇦🇷"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "KRISH 🇪🇸",
+      "EVANGELINE 🇧🇴"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ],
+    [
+     "CUARTOS",
+     [
+      "XPLICIT 🇨🇱",
+      "ARTEZZY 🇵🇪"
+     ],
+     null,
+     "última ronda y no dice campeón",
+     []
+    ]
+   ]
   }
  }
 }
