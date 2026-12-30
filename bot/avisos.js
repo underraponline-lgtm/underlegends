@@ -2869,7 +2869,11 @@ export const TUTO_EV = new Set(['tour', 'tour_fin', 'salta0', 'salta1', 'salta2'
   'bienv', 'bienv_unirse', 'bienv_paso2', 'bienv_listo', 'bienv_luego',
   // 🧭 el tutorial nuevo (13/11/2026, web/src/capitulos.js): cada capítulo del completo que se empezó, y terminarlo entero
   'cap_ranking', 'cap_eventos', 'cap_tarjetas', 'cap_pase', 'cap_tienda', 'cap_crews', 'cap_competencias', 'cap_publicaciones',
-  'cap_cuenta', 'completo']);
+  'cap_cuenta', 'completo',
+  // 🚪 entrar con su cuenta, de quien nunca entró (30/12/2026, `pasoEntrar()` de cuenta.js): vio la Entrada, tocó «Entrar»
+  // (`ent_app`: desde el navegador de otra app, como TikTok), entró, dijo que no en la pantalla de Discord, o algo falló a la
+  // vuelta. Los que tocaron y no están en ninguna de las tres últimas no volvieron
+  'ent_ve', 'ent_toca', 'ent_app', 'ent_si', 'ent_no', 'ent_mal']);
 
 /**
  * 📊 QUÉ SECCIONES SE ABREN (Dlx, 12/10/2026, el research «página sencilla»: «hacé todo menos los dos puntos que

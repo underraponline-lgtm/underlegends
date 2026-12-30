@@ -17,6 +17,17 @@ const TodoT = ({ L, et, H = ['', 'Esta semana', 'La anterior'] }) => <Tabla et={
 // desde el lunes 4 de enero el tutorial son los tres toques del Lobby (toques.jsx); antes, los cinco pasos de siempre
 const PASOS_T = () => (Date.now() >= Date.UTC(2027, 0, 4, 5) ? ['el casete', 'el evento', 'tu tarjeta', ...PASOS_TUTO.slice(3)] : PASOS_TUTO);
 
+/** 🚪 Quién toca «Entrar» y hasta dónde llega. Cuenta navegadores que nunca habían entrado (`pasoEntrar()`, cuenta.js) */
+function Puerta({ t }) {
+  const x = t.ent_toca || 0, si = t.ent_si || 0, no = t.ent_no || 0, mal = t.ent_mal || 0, se = Math.max(0, x - si - no - mal);
+  return (
+    <div><h4>Entrar con su cuenta, de cada 100 que tocan «Entrar»</h4>
+      {x ? <><BarrasD tope={100} L={[['Entran', cien(si, x)], ['Ven la pantalla de Discord y no vuelven', cien(se, x)], ['Dicen que no en Discord', cien(no, x)], ['Vuelven y algo falla', cien(mal, x)]]} />
+        <p>Son {pl(x, 'aparato', 'aparatos')} en dos semanas{t.ent_ve ? '. La Entrada la vieron ' + mil(t.ent_ve) : ''}{t.ent_app ? '. Desde el navegador de otra app, como TikTok o Instagram, tocaron ' + mil(t.ent_app) : ''}.</p></>
+        : <Nada>Todavía no lo tocó nadie nuevo.</Nada>}</div>
+  );
+}
+
 /** ── La página ── */
 export function Pagina({ D, S, hoy }) {
   const { d } = D, L = pares((d.secciones || {}).n, secc, (k) => !/^[ip]-/.test(k)), U = d.uso_semanas || [], w = U[U.length - 1], v = U[U.length - 2], t = (d.tutorial || {}).n || {}, saltos = PASOS_T().map((x, i) => [Mayu(x), t['salta' + i] || 0]).filter((x) => x[1]), [a, setA] = useState(null);
@@ -28,6 +39,7 @@ export function Pagina({ D, S, hoy }) {
       {L.length ? <><BarrasD L={conAntes(L.slice(0, 8))} />{L.length > 8 ? <Mas t="Ver todas las partes"><TodoT L={L} et="Todas las partes de la página" /></Mas> : null}</> : null}
       <div className="sf-g2 z">{D.owner ? <div><h4>Cuánto se quedan</h4>{a === null ? <Cargando /> : e ? <Grandes L={[[min(e.mediana_con), 'minutos los que tienen cuenta'], [min(e.mediana_sin), 'minutos los que no'], [e.secciones == null ? '?' : punto(e.secciones), 'partes que abre cada uno']]} /> : <Nada>Todavía no hay visitas medidas.</Nada>}</div> : null}
         <div><h4>Dónde dejan el tutorial, de cada 100</h4>{t.tour ? <BarrasD tope={100} L={[['Lo terminan', cien(t.tour_fin || 0, t.tour)], ...saltos.map(([x, n]) => ['En «' + x + '»', cien(n, t.tour)])]} /> : <Nada>Nadie lo vio todavía.</Nada>}</div></div>
+      <Puerta t={t} />
       {w ? <Mas t="Cuánta gente entró, semana por semana"><Tabla et="Esta semana contra la anterior, a estas alturas" H={['', 'Esta semana', 'La anterior', 'Cambio']} L={F.map(([x, k]) => { const n = w[k], b = v ? (v.k || v)[k] : null; return [x, n == null ? 'sin dato' : mil(n), b == null ? 'sin dato' : mil(b), n == null || b == null ? 'sin dato' : signo(n - b)]; })} />
         <h4>Todas las semanas</h4><Tabla et="Todas las semanas" H={['Semana', ...F.map((x) => x[0])]} L={U.slice().reverse().map((x) => [corto(x.lunes), ...F.map(([, k]) => (x[k] == null ? 'sin dato' : mil(x[k])))])} /></Mas> : null}
       <Mas t="Hasta hoy, contando a cada persona una vez"><HastaHoy h={d.historico} S={S} hoy={hoy} /></Mas>

@@ -181,6 +181,22 @@ var DC = leerLS('lg:dc', null);
    toca. Entrar sigue pidiendo sólo `identify`. El permiso de redes queda en
    memoria mientras la página está abierta —para poder guardar— y nunca en
    el dispositivo. */
+/* 🚪 CUÁNTOS SE QUEDAN EN LA PUERTA (30/12/2026, Dlx: «traquear también las personas que están interesadas, pero cuando leyeron
+   Discord, ya no»). Sólo de un navegador que nunca entró, cada paso una vez y sin decir quién: vio la Entrada, tocó «Entrar»,
+   entró, dijo que no, o falló. Los nombres, en `TUTO_EV` de bot/avisos.js; se ve en Dashboard → Números → La página. */
+function pasoEntrar(ev) {
+  try {
+    if (navigator.webdriver === true && !window.__medirPrueba) return;
+    var m = leerLS('lg:ent', null) || {};
+    if (DC || leerLS('lg:dc', null) || m[ev] || m.ent_si) return;
+    m[ev] = 1;
+    guardarLS('lg:ent', m);
+    fetch('/api/avisos/tutorial', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ev: ev }), keepalive: true })
+      .catch(function () { /* no se cuenta */ });
+  } catch (e) { /* no se cuenta */ }
+}
+//: el navegador de adentro de otra app: ahí Discord muchas veces vuelve en otro lado
+var EN_OTRA_APP = /Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|Twitter|Snapchat|Line\//i;
 var DC_TOKEN = null, REDES_MIAS = null;
 function urlLogin(modo) {
   // 'r' las redes (pide `connections`), 'v' vincular los avisos, 'f' la
@@ -188,6 +204,8 @@ function urlLogin(modo) {
   // billetera), 'd' verificarse (pide `guilds.join`: el bot te mete en DRA),
   // 'p' felicitar en Publicaciones, o entrar
   var conRedes = modo === true || modo === 'r';
+  pasoEntrar('ent_toca');
+  if (EN_OTRA_APP.test(navigator.userAgent || '')) pasoEntrar('ent_app');
   // 'o' el Dashboard del dueño (04/10/2026): vuelve a /dashboard; 'a' el panel de tu servidor: vuelve a #/socio
   // 'u' unirte a los servidores Tier 1 que elegiste (13/11/2026): pide `guilds.join` y SIEMPRE con la pantalla de Discord
   // 's' entrar con sesión desde donde estás (seguir, tu servidor, tu foto, las crews…): vuelve ahí, a la ruta que se
@@ -510,6 +528,8 @@ function volverDeDiscord() {
     ? String((pp && pp.volver) || 'tienda').replace(/^#?\/?/, '') : '');
   try { history.replaceState(null, '', urlDe(destino)); } catch (e) { location.hash = destino; }
   var st = selloDelViaje(String(q.state || ''));
+  if (q.error) pasoEntrar(q.error === 'access_denied' ? 'ent_no' : 'ent_mal');
+  else if (!st) pasoEntrar('ent_mal');
   // quien canceló el permiso de verificarse vuelve a la página y lo lee ahí
   if (modo0 === 'd' && !q.access_token && q.error) {
     VERIF = { error: q.error === 'access_denied' ? 'cancelado' : 'discord_error' };
@@ -578,12 +598,14 @@ function volverDeDiscord() {
       window.__lgEntrando = false;
       if (!c || !c.id) {
         ENTRAR_ERR = errorCuenta(c && c.error) || 'No pude entrar. Prueba de nuevo en un rato.';
+        pasoEntrar('ent_mal');
         if (pn) avisarAnotar({ ev: pn.ev, error: 'entrar' });
         pintaPopCuenta();
         return;
       }
       entro = true;
       ENTRAR_ERR = '';
+      pasoEntrar('ent_si');
       quienSoy(c);
       // 🙋 recién ahora: anotarse pide la sesión que acaba de abrirse
       if (pn && pn.ev && st.charAt(0) === 'n') anotarConPermiso(pn, q.access_token);

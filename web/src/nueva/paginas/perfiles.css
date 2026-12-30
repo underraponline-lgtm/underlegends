@@ -1271,3 +1271,23 @@ button.pf-zga{width:100%;height:100%}
 /* «Sus últimos cinco» con palabras también en el perfil de los demás: «4.º» era cuartos de final y se leía como cuarto puesto */
 .pf-zfm .pf-fol{font-size:18px}
 @media(max-width:740px){.pf-zfm .pf-fol,.pf-mio .pf-zfm .pf-fol{font-size:16px;letter-spacing:-.4px;padding-inline:0}}
+/* «Tu perfil» (30/12/2026): foto y nombre, tu próximo evento y enseguida la tarjeta. En la computadora, la crew y lo demás siguen
+   debajo del nombre; en el celular van después de «¿Cómo vas?» */
+.pf-mio .nx-t{margin-top:12px}
+.pf-mio .pf-zhg>.pf-zca{order:0}
+.pf-mio .pf-zhg>.pf-zac{margin-top:0}
+@media(min-width:741px){
+.pf-mio .pf-zhg{grid-template-rows:auto auto 1fr;row-gap:0}
+.pf-mio .pf-zhg>:is(.pf-zqu,.pf-zac,.pf-z2){grid-column:1}
+.pf-mio .pf-zhg>.pf-z2{grid-row:2}
+.pf-mio .pf-zhg>.pf-zac{grid-row:3;align-self:start;margin-top:12px}
+.pf-mio .pf-zhg>.pf-zca{grid-column:2;grid-row:1/4}
+}
+@media(min-width:1081px){.pf-mio .pf-zhg>.pf-znu{grid-column:3;grid-row:1/4}.pf-mio .nx-t{max-width:calc(100% - 14px)}.pf-mio .pf-z2{max-width:calc(100% - 40px)}}
+@media(min-width:741px) and (max-width:1080px){
+.pf-mio .pf-zhg{grid-template-columns:minmax(0,1fr) minmax(0,46%);column-gap:26px;--ta:clamp(326px,44vw,420px)}
+.pf-mio .pf-zhg>.pf-znu{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:18px}
+.pf-mio .pf-znu .pf-zta{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
+.pf-mio .pf-znu :is(h2,.pf-zta){grid-column:1/-1}
+}
+@media(max-width:740px){.pf-mio .pf-zac{justify-content:center}}

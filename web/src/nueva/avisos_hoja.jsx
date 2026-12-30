@@ -7,6 +7,7 @@ import { ERR_LIBRE, libreAccion, pedirLibres, useLibres } from '../libres.js';
 import { limpio, utc } from '../liga.js';
 import { errExtra, extra } from './extras.js';
 import { Cara, Escudo } from './piezas.jsx';
+import { MientrasTanto } from './proximo.jsx';
 import { VentanaInstalar, yaApp } from './ventanas_cuenta.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -107,6 +108,7 @@ export default function Avisos({ B, liga, dc, ir, cerrar, rutaDe }) {
           {!leido && items.some((x) => !x.visto) ? <button type="button" className="av-l" onClick={() => setLeido(true)}>Marcar todo como visto</button> : null}</div>
       )}
       {!listo ? <p className="gra" role="status">Cargando tus avisos</p> : vacio ? <p className="gra">Aquí te llega lo tuyo: quién te reta, cuándo te toca y qué ganaste. Por ahora no hay nada.</p> : null}
+      {listo && vacio ? <MientrasTanto liga={liga} dc={dc} va={(r) => { cerrar(); ir(r); }} /> : null}
       {(hagan.length ? [['Para hacer', hagan]] : libres.length && (fil === 't' || fil === 'h') ? [['Para hacer', []]] : []).concat(dias).map(([t, L]) => (
         <div key={t}><h3>{t}</h3><ul>{t === 'Para hacer' && (fil === 't' || fil === 'h') ? libres.map((x) => <Libre key={x.id} x={x} yo={LB.yo} liga={liga} abrir={abrir} />) : null}{L.map((x) => (
           <li key={x.clave} className={hechos[x.clave] ? 'av-ok' : undefined}><button type="button" className="fi" onClick={() => abrir(x.url)}>

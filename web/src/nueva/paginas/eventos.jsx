@@ -800,6 +800,13 @@ export default function Eventos({ liga, ruta, ir }) {
     const c = cal.find((x) => idMsg(x.link) === vuelta);
     if (c) setAnotar(c);
   }, [vuelta, cal]);
+  // `#/eventos/anotar/<id>` (la tira de «Tu próximo evento»): la ventana de ese evento, una vez y sólo si se puede anotar aquí
+  const pideA = partes[0] === 'anotar' ? String(partes[1] || '') : '', abrioA = useRef('');
+  useEffect(() => {
+    if (!pideA || abrioA.current === pideA || !(estado && estado.on)) return;
+    const c = cal.find((x) => idMsg(x.link) === pideA);
+    if (c && est(c) === 'prox') { abrioA.current = pideA; setAnotar(c); }
+  }, [pideA, estado, cal, est]);
   const [llave, setLlave] = useState(null);
   const dc = quienMira().dc;
 

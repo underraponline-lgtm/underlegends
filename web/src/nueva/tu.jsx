@@ -39,17 +39,23 @@ export function VentanaNivel({ dc }) {
   );
 }
 
-/** Tus batallas por acordar y el evento donde te anotaste. Sin dato, no hay fila */
-export function TusFilas({ liga, dc, va }) {
+/** Tus batallas de liga por acordar: `{r: la otra persona, cierra, …}`. `k`, tu clave; vacía, no pregunta */
+export function useBatallas(k) {
   const [M, setM] = useState(null);
-  const k = dc && dc.clave;
   useEffect(() => {
     if (!k || !W.conCuenta) return undefined;
     let vivo = true;
     W.conCuenta('/api/acordar', {}).then((j) => { if (vivo && j && j.ok) setM(j.m || []); }, () => {});
     return () => { vivo = false; };
   }, [k]);
-  const ahora = Date.now(), porA = (M || []).filter((m) => !m.ok && m.cierra > ahora), ns = porA.map((m) => liga.nombreDe(m.r));
+  const ahora = Date.now();
+  return (M || []).filter((m) => !m.ok && m.cierra > ahora);
+}
+
+/** Tus batallas por acordar y el evento donde te anotaste. Sin dato, no hay fila */
+export function TusFilas({ liga, dc, va }) {
+  const k = dc && dc.clave;
+  const porA = useBatallas(k), ahora = Date.now(), ns = porA.map((m) => liga.nombreDe(m.r));
   const n = porA.length, cu = n === 1 ? 'Una' : ['', '', 'Dos', 'Tres', 'Cuatro', 'Cinco'][n] || String(n);
   const lista = ns.length < 2 ? ns[0] : ns.length === 2 ? ns.join(' y ') : ns[0] + ', ' + ns[1] + (ns.length === 3 ? ' y ' + ns[2] : ' y ' + (ns.length - 2) + ' más');
   const ev = !k ? null : ((liga.d && liga.d.proximos) || []).find((x) => {

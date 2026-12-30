@@ -182,10 +182,11 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   if (E) H.push({ id: 'enc', et: 'Encuesta', al: 'Encuesta: falta tu voto', dib: ENC, n: 1, E });
   const abierto = !!(So && So.sorteo && Date.now() < So.sorteo.cierra && !So.mio && !So.premium);
   if (abierto) H.push({ id: 'sor', et: 'Sorteo', al: So.sorteo.premio ? 'Sorteo abierto: ' + So.sorteo.premio : 'Sorteo de Premium abierto', dib: <span className="cr-s"><svg viewBox="0 0 72 72" aria-hidden="true"><path d={SOL} transform="translate(1.800 .1) scale(.95)" fill="#ffd84d" /></svg>{r2 ? <Foto src={r2 + '/web/k-insignia-premium.webp'} lazy={false} /> : null}</span> });
-  // dónde va cada uno, como en la maqueta: en el Lobby de computadora, a los dos lados; en las demás, en fila; en el celular, uno solo
+  // dónde va cada uno, como en la maqueta: en el Lobby de computadora, a los dos lados; en las demás, en fila; en el celular, uno solo y,
+  // si tienes Drops sin abrir, el Drop arriba (Dlx, 30/12/2026: «ahí debería estar también el drop»)
   const MIO = ['dia', 'drop', 'enc', 'sor'], IZQ = ['drop', 'dia', 'enc'];
-  const uno = ce ? MIO.map((k) => H.find((x) => x.id === k && (x.n || k !== 'dia' || Cam))).find(Boolean) || H.find((x) => x.id === 'dia') : null;
-  const der = ce ? (uno ? [uno] : []) : lobby ? H.filter((x) => !IZQ.includes(x.id)) : H.filter((x) => MIO.includes(x.id));
+  const uno = ce ? MIO.filter((k) => k !== 'drop').map((k) => H.find((x) => x.id === k && (x.n || k !== 'dia' || Cam))).find(Boolean) || H.find((x) => x.id === 'dia') : null;
+  const der = ce ? [H.find((x) => x.id === 'drop'), uno].filter(Boolean) : lobby ? H.filter((x) => !IZQ.includes(x.id)) : H.filter((x) => MIO.includes(x.id));
   const izq = !ce && lobby ? H.filter((x) => IZQ.includes(x.id)) : [];
   const gru = H.filter((x) => !der.includes(x) && !izq.includes(x));
 

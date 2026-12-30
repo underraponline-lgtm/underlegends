@@ -35,6 +35,7 @@ import { VentanaEmblemas } from '../ventanas_cuenta.jsx';
 import { AltoFijo, Medida } from '../alto.jsx';
 import { Ventana } from '../ventana.jsx';
 import Poco, { Silueta, partes, unaNoche } from './perfiles_poco.jsx';
+import { TiraEvento } from '../proximo.jsx';
 
 const Vitrina = lazy(() => import('./perfiles_vitrina.jsx')), Editar = lazy(() => import('./perfiles_editar.jsx'));
 const NUM = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
@@ -356,14 +357,7 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
   const esc = pos > 1 ? Array.from({ length: pos - hasta + 1 }, (_, i) => pos - i) : [];
   const f16 = hasta === 16 ? Object.values(liga.T || {}).find((x) => x && Number(x.pos) === 16) : null;
   const d16 = f16 ? (Number(f16.ovr) || 0) - (Number(f.ovr) || 0) : 0;
-  // el próximo evento de las próximas 36 horas, esté anotado o no (en tu perfil)
-  const sigue = useMemo(() => {
-    if (!mio || prox) return null;
-    const ahora = Date.now();
-    return ((liga.d && liga.d.proximos) || []).filter((x) => { const t = Date.parse(x.cuando); return t && t > ahora - 3600e3 && t < ahora + 36 * 3600e3; })
-      .sort((a, b) => Date.parse(a.cuando) - Date.parse(b.cuando))[0] || null;
-  }, [liga, mio, prox]);
-  const evp = prox || sigue;
+  const evp = prox;
   // en pantallas angostas la columna «Sobre ti» queda en una pestaña: su rango y su tarjeta de País suben aquí, resumidos
   const RG = liga.d.rangos || [];
   const ri = RG.findIndex((x) => x.r === rg);
@@ -373,34 +367,9 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
   const rp = !(f.c || []).includes('pais') && p && p.req && Array.isArray(p.req.pais) && p.req.pais.length === 3 ? p.req.pais : null;
   const rpf = rp ? [1, 2].map((i) => [Math.min(Number(rp[i][0]) || 0, Number(rp[i][1]) || 0), Number(rp[i][1]) || 1]) : null;
   const rpq = rpf ? (rpf[0][0] < rpf[0][1] ? 0 : rpf[1][0] < rpf[1][1] ? 1 : -1) : -1;
-  return (
-    <section className="pf-zhe" aria-label={'Quién es ' + limpio(f.n)}>
-      <Foto className="pf-zfd pf-zcla" src={fondo} lazy={false} style={donde ? { objectPosition: donde } : undefined} />
-      <div className="pf-an pf-zhg">
-        <div className="pf-zqu">
-          <div className="pf-zid">
-            {poco && !liga.avUrl(k, 256) ? <Silueta /> : <CaraN liga={liga} k={k} n={f.n} className="pf-zft0" />}
-            <div>
-              <p className="pf-ztg">{f.solo ? 'En la Liga' : pos ? pos + ' de la Temporada' : f.fc && !poco ? 'Fuera de concurso' : 'Recién empieza'}</p>
-              <p className="pf-zpa">
-                {f.cc ? <button type="button" className="pf-ft-pa" onClick={() => ir('pais/' + f.cc)}><Bandera cc={f.cc} />{nombrePais(f.cc)}</button> : poco ? 'Sin país todavía' : null}
-                {rg ? <i style={{ background: liga.colorRg(rg) }}>Rango {rg}</i> : null}
-              </p>
-              {poco ? <p className="pf-zni0">{limpio((liga.svs[f.sv] || {}).nombre || '')}</p> : nv || pa ? (
-                <p className="pf-zni0">
-                  {nv ? <button type="button" className="pf-zn6" onClick={() => setNivel(true)}>Nivel {nv[0]}</button> : null}{' '}
-                  {pa && pa.nivel ? <b>Pase {pa.nivel}</b> : null}{' '}
-                  {pa && pa.premium ? <b className="pf-pre">Premium</b> : null}
-                </p>
-              ) : null}
-            </div>
-          </div>
-          {N2.length > 1 ? (
-            <h1 ref={cabe} className="pf-gr pf-zno pf-lar" style={{ '--l': Math.max(...N2.map((x) => x.length)), ...(pa && pa.color ? { color: pa.color } : null) }} aria-label={limpio(f.n)}>{N2.map((x, i) => <span key={i} aria-hidden="true">{x}</span>)}</h1>
-          ) : <h1 ref={cabe} className="pf-gr pf-zno" style={pa && pa.color ? { color: pa.color } : undefined}>{limpio(f.n)}</h1>}
-          {poco ? <p className="pf-zti">{unaNoche(D, esYo)}</p> : null}
-          {fr ? <p className="pf-zfr"><q>{fr}</q></p>
-            : mio ? <p className="pf-zfr"><button type="button" onClick={() => setEdi('fr')}><q>Aquí va tu frase</q></button></p> : null}
+  // su crew, sus emblemas, su rol y sus redes; y lo que se puede hacer. En «Tu perfil» van debajo de la tarjeta: primero ella
+  const masDe = (
+    <>
           {cn || (emVer.length && !poco) ? (
             <div className="pf-zem">
               {!cn ? null : cid ? (
@@ -429,7 +398,9 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
               ) : null}
             </div>
           ) : null}
-          {mio ? (
+    </>
+  );
+  const hace = mio ? (
             <div className="pf-zac">
               <Compartir llano ruta={'r/' + encodeURIComponent(k)} texto={limpio(f.n) + ' en Under Legends'} />
               <button type="button" className="pf-lk" onClick={() => setEdi('fo')}>Editar perfil</button>
@@ -454,13 +425,45 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
                 {esYo ? null : <><InvitarCrew k={k} /><Reportar k={k} nombre={f.n} /></>}</p>
             </div>}</div>
           </div>
-          )}
+          );
+  return (
+    <section className="pf-zhe" aria-label={'Quién es ' + limpio(f.n)}>
+      <Foto className="pf-zfd pf-zcla" src={fondo} lazy={false} style={donde ? { objectPosition: donde } : undefined} />
+      <div className="pf-an pf-zhg">
+        <div className="pf-zqu">
+          <div className="pf-zid">
+            {poco && !liga.avUrl(k, 256) ? <Silueta /> : <CaraN liga={liga} k={k} n={f.n} className="pf-zft0" />}
+            <div>
+              <p className="pf-ztg">{f.solo ? 'En la Liga' : pos ? pos + ' de la Temporada' : f.fc && !poco ? 'Fuera de concurso' : 'Recién empieza'}</p>
+              <p className="pf-zpa">
+                {f.cc ? <button type="button" className="pf-ft-pa" onClick={() => ir('pais/' + f.cc)}><Bandera cc={f.cc} />{nombrePais(f.cc)}</button> : poco ? 'Sin país todavía' : null}
+                {rg ? <i style={{ background: liga.colorRg(rg) }}>Rango {rg}</i> : null}
+              </p>
+              {poco ? <p className="pf-zni0">{limpio((liga.svs[f.sv] || {}).nombre || '')}</p> : nv || pa ? (
+                <p className="pf-zni0">
+                  {nv ? <button type="button" className="pf-zn6" onClick={() => setNivel(true)}>Nivel {nv[0]}</button> : null}{' '}
+                  {pa && pa.nivel ? <b>Pase {pa.nivel}</b> : null}{' '}
+                  {pa && pa.premium ? <b className="pf-pre">Premium</b> : null}
+                </p>
+              ) : null}
+            </div>
+          </div>
+          {N2.length > 1 ? (
+            <h1 ref={cabe} className="pf-gr pf-zno pf-lar" style={{ '--l': Math.max(...N2.map((x) => x.length)), ...(pa && pa.color ? { color: pa.color } : null) }} aria-label={limpio(f.n)}>{N2.map((x, i) => <span key={i} aria-hidden="true">{x}</span>)}</h1>
+          ) : <h1 ref={cabe} className="pf-gr pf-zno" style={pa && pa.color ? { color: pa.color } : undefined}>{limpio(f.n)}</h1>}
+          {poco ? <p className="pf-zti">{unaNoche(D, esYo)}</p> : null}
+          {fr ? <p className="pf-zfr"><q>{fr}</q></p>
+            : mio ? <p className="pf-zfr"><button type="button" onClick={() => setEdi('fr')}><q>Aquí va tu frase</q></button></p> : null}
+          {mio ? <TiraEvento liga={liga} k={k} ir={ir} /> : null}
+          {mio ? null : <>{masDe}{hace}</>}
         </div>
         <Abanico liga={liga} k={k} f={f} p={p} cs={cs} esYo={esYo} mio={mio} ir={ir} />
+        {mio ? hace : null}
         {mio ? (f.solo ? null : <ComoVa dentro liga={liga} k={k} f={f} p={p} esYo={esYo} ir={ir} />) : esYo ? null : <TuYEl liga={liga} k={k} f={f} D={D} dc={dc} />}
+        {mio ? <div className="pf-z2">{masDe}</div> : null}
       </div>
       {ems.length ? <VentanaEmblemas abierta={verEm} alCerrar={() => setVerEm(false)} xs={ems} nombre={f.n} mio={esYo} ir={ir} /> : null}
-      {!poco && (ce || evp || (!mio && !f.solo)) ? (
+      {!poco && (ce || (mio ? (act && sig && sig.min > sc) || rpq >= 0 : evp || !f.solo)) ? (
         <div className="pf-an"><div className="pf-zmt2">
           {ce ? (
             <div className="pf-zm1">
@@ -477,13 +480,13 @@ function Cabeza({ liga, k, f, p, E, D, ex, dc, esYo, mio, poco, ir, alSobre }) {
               {f16 && d16 > 0 ? <p className="pf-zm3">A {d16} de tarjeta de los 16 de la Clausura</p> : null}
             </div>
           ) : null}
-          {evp ? (
+          {evp && !mio ? (
             <div className="pf-zm2">
               <h2>{tuSu(esYo, 'Tu próximo evento', 'Su próximo evento')}</h2>
               <div className="pf-zm4">
                 <Escudo sv={evp.sv} t={56} />
-                <p><b>{limpio(evp.nombre)}</b>{prox && mio ? 'Anotado, ' : ''}{liga.cuando(evp.cuando)}{evp.modalidad ? ', ' + evp.modalidad : ''}</p>
-                <Boton chico className="pf-bt pf-n" onClick={() => ir('eventos')}>{mio && !prox ? 'Anotarme' : 'Verlo'}</Boton>
+                <p><b>{limpio(evp.nombre)}</b>{liga.cuando(evp.cuando)}{evp.modalidad ? ', ' + evp.modalidad : ''}</p>
+                <Boton chico className="pf-bt pf-n" onClick={() => ir('eventos')}>Verlo</Boton>
               </div>
             </div>
           ) : !mio && !f.solo ? (

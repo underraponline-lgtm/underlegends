@@ -362,6 +362,7 @@ export default function Entrada({ liga, ir }) {
   usarCss('n-entrada', css);
   const dc = quienMira().dc || null;
   const [nombre, setNombre] = useState('');
+  useEffect(() => { if (!dc && W.pasoEntrar) W.pasoEntrar('ent_ve'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // quien volvió de entrar con su cuenta ya no es nuevo: sigue al Lobby
   useEffect(() => {
     let vuelve = false;
