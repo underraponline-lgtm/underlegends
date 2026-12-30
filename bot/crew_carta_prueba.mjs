@@ -96,6 +96,25 @@ ok(plan.every((p) => C.vaCon(p, 'marco', C.PLANTILLAS[p].marco || 'fino')) && !C
     'un nombre se mide letra por letra', JSON.stringify(mide));
   // el gris (t4) no: allá es una placa translúcida y acá es sólida, porque abajo puede haber cualquier fondo
   ok(!falta.length, 'los colores del TAG son los de la Temporada (' + falta + ')'); }
+// 🐉 el dragón de Under Legends va en todas y no se puede sacar (30/12/2026)
+{ const perm = (xs) => (xs.length < 2 ? [xs] : xs.flatMap((x, i) => perm(xs.filter((_, j) => j !== i)).map((r) => [x, ...r]))), prod = (xss) => xss.reduce((a, xs) => a.flatMap((x) => xs.map((y) => [...x, y])), [[]]);
+  const pisa = (a, b) => a.x < b.x + b.w - 0.01 && b.x < a.x + a.w - 0.01 && a.y < b.y + b.h - 0.01 && b.y < a.y + a.h - 0.01, sin = [], mal = []; let n = 0;
+  const mira = (x, q) => { n += 1; const u = C.cajaUL(x), M = C.aireDe(x); if (!u) { sin.push(q); return; }
+    if (u.w !== C.UL_ANCHO || u.h !== C.UL_ALTO || u.x < 10 || u.y < 10 || u.x + u.w > C.ANCHO - 10 || u.y + u.h > C.ALTO - 10) mal.push(q + ' afuera');
+    for (const k of Object.keys(x.piezas)) { if (k === 'foto' || x.piezas[k].t === 'fondo') continue; if (pisa(u, C.enPixeles(C.caja(x, k), M))) mal.push(q + ' tapa ' + k); }
+    if (x.piezas.foto.t === 'fondo' && pisa(u, C.enPixeles(C.CARA, M))) mal.push(q + ' tapa la cara');
+    if (pisa(u, C.cajaTag(x, M))) mal.push(q + ' tapa el TAG'); if (pisa(u, { x: x.estilos === 'izq' ? 0 : C.ANCHO - 23, y: C.ESTILOS_ZONA[0], w: 23, h: C.ESTILOS_ZONA[1] - C.ESTILOS_ZONA[0] })) mal.push(q + ' tapa los estilos'); };
+  for (const p of plan) { const c = C.desdePlantilla(p, 'liga');
+    // con los lugares libres llenos es donde menos queda
+    let lleno = c; for (const h of C.huecosDe(c)) for (const k of h.puede) { const y = C.llenar(lleno, h.i, k); if (y && y.huecos[h.i]) { lleno = y; break; } }
+    for (const silueta of Object.keys(C.SILUETAS)) {
+      for (const turnos of prod(c.turnos.map(perm))) for (const filas of perm(c.filas)) for (const vueltas of prod(c.vueltas.map(() => [0, 1]))) mira(C.armar({ ...lleno, turnos, filas, vueltas, silueta }), p + '>' + silueta);
+      for (const e of ['izq', 'der']) { const x = C.armar({ ...lleno, silueta }), y = C.con1(x, 'estilos', e) || x; for (const lugar of Object.keys(C.LUGARES_TAG)) if (!C.tagCerrado(y, lugar)) mira(C.ponerTag(y, { lugar }), p + '>' + silueta + ':' + lugar); }
+    } }
+  ok(n > 5000 && !sin.length, 'el dragón tiene lugar en cada orden, cada forma y cada TAG (' + n + ', sin lugar ' + sin.slice(0, 4) + ')');
+  ok(!mal.length, 'y no tapa ni una pieza, ni la cara, ni el TAG, ni los estilos, ni se corta (' + mal.length + ': ' + mal.slice(0, 4) + ')');
+  const r = C.cartaValida({ ...copia(base), ul: false, dragon: null }); ok(r.carta && igual(r.carta, C.cartaValida(base).carta), 'mandar «sin dragón» no hace nada: no se guarda, así que no se puede sacar');
+  const jsx = readFileSync(new URL('../web/src/crewcarta.jsx', import.meta.url), 'utf8'); ok(/\{piezas\}\{tag\}\{dragon\}/.test(jsx) && jsx.includes('href="/ul-blanco.png"'), 'y la página lo dibuja siempre, en blanco'); }
 // ✂️ los efectos de la Tienda siguen la forma de la tarjeta (web/src/forma.js)
 { const recta = [[0, 0], [300, 0], [300, 438], [0, 438]], malas = [];
   ok(igual(alBorde(recta, 0, 70), [0, 70]) && igual(alBorde(recta, 50, 0), [50, 0]) && igual(alBorde(recta, 50, 70), [50, 70]) && deLista(null) === null && deLista([1, 2]) === null && igual(deLista([0, 0, 9, 0, 9, 9]), [[0, 0], [9, 0], [9, 9]]), 'en la rectangular no se mueve nada');
