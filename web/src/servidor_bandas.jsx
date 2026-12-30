@@ -42,6 +42,14 @@ const coma = (x) => String(Math.round(x * 10) / 10).replace('.', ',');
 const cuenta = (xs) => { const m = new Map(); xs.forEach((x) => m.set(x, (m.get(x) || 0) + 1)); return m; };
 const masComun = (m) => [...m.entries()].sort((a, b) => b[1] - a[1]);
 
+/** Cuándo fue: el instante y, si el ciclo no lo supo, el día suelto («11/10») a mediodía. Sin esto FFA decía 154 eventos arriba y listaba 151 */
+const cuandoFue = (x) => {
+  if (x[2]) return x[2];
+  const m = /^(\d{1,2})\/(\d{1,2})$/.exec(String(x[4] || ''));
+  if (!m) return '';
+  const h = new Date(), y = h.getUTCFullYear() - (Number(m[2]) > h.getUTCMonth() + 1 ? 1 : 0);
+  return y + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0') + 'T16:00:00Z';
+};
 // ── los datos de una vez, para todas las piezas ──
 export function useSvDatos(liga, sv, P) {
   return useMemo(() => {
@@ -62,10 +70,10 @@ export function useSvDatos(liga, sv, P) {
       });
       if (xs.length) { xs.sort((a, b) => a[0].localeCompare(b[0])); primero[k] = xs[0][1]; veces[k] = xs.length; }
     });
-    const evs = Object.entries(E).filter(([, x]) => x[1] === sv && x[2] && !x[5]).map(([n, x]) => {
+    const evs = Object.entries(E).filter(([, x]) => x[1] === sv && cuandoFue(x) && !x[5]).map(([n, x]) => {
       const pz = puestos[n] || {};
       const ks = Object.keys(pz);
-      return { n, nom: limpio(x[0] || 'Evento ' + n), iso: x[2], gente: x[3] || ks.length, ks,
+      return { n, nom: limpio(x[0] || 'Evento ' + n), iso: cuandoFue(x), sinHora: !x[2], gente: x[3] || ks.length, ks,
         camp: ks.filter((k) => pz[k] === 'Campeón'), sub: ks.filter((k) => pz[k] === 'Subcampeón'), semi: ks.filter((k) => SEMIS.includes(pz[k])) };
     }).sort((a, b) => b.iso.localeCompare(a.iso));
     if (!evs.length) return null;
@@ -81,7 +89,7 @@ export function useSvDatos(liga, sv, P) {
     const volvioL = debL.filter((k) => veces[k] > 1);
     // cuándo: día y franja en la zona de quien mira
     const cal = {};
-    evs.forEach((e) => { const h = minutosDelDia(e.iso) / 60; const f = FRANJAS.findIndex(([, a, b]) => h >= a && h < b); const c = diaSem(e.iso) + ':' + f; cal[c] = (cal[c] || 0) + 1; });
+    evs.forEach((e) => { if (e.sinHora) return; const h = minutosDelDia(e.iso) / 60; const f = FRANJAS.findIndex(([, a, b]) => h >= a && h < b); const c = diaSem(e.iso) + ':' + f; cal[c] = (cal[c] || 0) + 1; });
     // por semana (de lunes a domingo) y los días seguidos con evento
     const sem = {};
     const dias = [...new Set(evs.map((e) => diaISO(new Date(e.iso))))].sort();
@@ -91,7 +99,7 @@ export function useSvDatos(liga, sv, P) {
     // el de cualquier servidor, para el cara a cara
     const stats = (s) => {
       // 👀 sin las que no suman (`x[5]`), como `evs` (18/11/2026)
-      const xs = Object.entries(E).filter(([, x]) => x[1] === s && x[2] && !x[5]);
+      const xs = Object.entries(E).filter(([, x]) => x[1] === s && cuandoFue(x) && !x[5]);
       const g = new Set(xs.flatMap(([n]) => Object.keys(puestos[n] || {})));
       const o = liga.svs[s] || {};
       return { ev: xs.length, gente: g.size, prom: xs.reduce((t, [, x]) => t + (x[3] || 0), 0) / Math.max(1, xs.length), mayor: Math.max(0, ...xs.map(([, x]) => x[3] || 0)), pts: o.pts || 0, miembros: o.miembros || 0 };

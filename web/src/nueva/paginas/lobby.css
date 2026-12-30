@@ -350,6 +350,7 @@
 .lb .his img{-webkit-user-drag:none}
 .lb .his ul button{width:88px}
 .lb .his ul{gap:2px;padding-left:2px}
+@media(max-width:740px){.lb .his ul{gap:9px}}
 @media(max-width:620px){
 .lb .tab li{grid-template-columns:28px 42px minmax(0,1fr) auto!important;gap:10px!important;font-size:18px!important}
 .lb .tab img{width:40px}

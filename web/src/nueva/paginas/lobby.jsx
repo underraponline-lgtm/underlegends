@@ -27,6 +27,7 @@ import { AltoFijo } from '../alto.jsx';
 import { callaBeat, suenaBeat } from './lobby_beat.js';
 import { VentanaRapear, svDe } from './lobby_rapea.jsx';
 import { armarCal, formatoTxt, hacerEstado, idMsg, llaveEnVivo, tituloDe } from './eventos_util.jsx';
+import { estadoLiga } from './ligas_util.jsx';
 import { CuadroLigas, LosQueMandan, MiCrew, Noticias, Plazas, Publicaciones, Rueda, UltimaHora } from './lobby_piezas.jsx';
 import { BotonAnotar, VentanaAnotar, usarCssAnotar, useAnotarse, useVueltaAnotar } from './eventos_anotar.jsx';
 import { bajarPlazas, plazasListas } from '../plazas_datos.js';
@@ -439,7 +440,9 @@ function LoTuyo({ liga, ir, dc, salas, P, saldo, C, rapear }) {
   const logos = Object.keys(liga.svs || {}).slice(0, 2);
   // qué día es hoy en la hora del este, con el lunes primero
   const hoy = (['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short' }).format(new Date(liga.ahora))) + 7) % 7;
-  const ligas = liga.ligas();
+  // las que están en marcha, contadas igual que en Ligas: con todas decía «33 ligas en juego» y allá, 12
+  const todasL = liga.ligas(), vivasL = todasL.filter((L) => (L.tabla || []).length && ['juego', 'prox'].includes(estadoLiga(liga, L).c));
+  const ligas = vivasL.length ? vivasL : todasL;
   const r2 = liga.d && liga.d.r2;
   return (
     <section className="doc" aria-label="Lo tuyo"><div className="an"><ul className={a ? 'lb-dr' : undefined}>
@@ -465,7 +468,7 @@ function LoTuyo({ liga, ir, dc, salas, P, saldo, C, rapear }) {
         <li className="lig"><button type="button" onClick={() => ir('ligas')}>
           <b className="gr">Ligas</b>
           <CuadroLigas liga={liga} L={ligas} />
-          <small>{ligas.length === 1 ? limpio(ligas[0].n || ligas[0].nombre || 'Una liga') + ' está en juego' : ligas.length + ' ligas en juego'}</small>
+          <small>{ligas.length === 1 ? limpio(ligas[0].n || ligas[0].nombre || 'Una liga') + (vivasL.length ? ' está en marcha' : '') : ligas.length + (vivasL.length ? ' ligas en marcha' : ' ligas en la temporada')}</small>
         </button></li>
       ) : null}
       {cartas.length ? (

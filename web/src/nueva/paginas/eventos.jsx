@@ -388,7 +388,7 @@ function Calendario({ liga, cal, est, grab, mios, J, diaRuta, estado, abrirAnota
     <section className="ev-ca" id="evca" aria-labelledby="evc1">
       <div className="ev-an">
         <div className="ev-cc">
-          <div><h2 className="ev-tg" id="evc1">Calendario</h2><p>{pl(cal.length, 'evento')} esta temporada, {sem7} en los últimos siete días. {Object.keys(grab).length ? 'Casi todos los días tienen algo grabado: toca uno y escucha.' : 'Toca un día y mira qué hubo.'} Las horas van en tu hora.</p></div>
+          <div><h2 className="ev-tg" id="evc1">Calendario</h2><p>{pl(cal.length, 'evento')} en el calendario de la temporada, {sem7} en los últimos siete días. {Object.keys(grab).length ? 'Casi todos los días tienen algo grabado: toca uno y escucha.' : 'Toca un día y mira qué hubo.'} Las horas van en tu hora.</p></div>
           <form role="search" onSubmit={(e) => e.preventDefault()}>
             <label className="ev-ocu" htmlFor="evin">Busca un rapero o un evento</label>
             <input id="evin" type="text" inputMode="search" enterKeyHint="search" autoComplete="off" placeholder="Rapero o evento" value={texto} onChange={(e) => setTexto(e.target.value)} />

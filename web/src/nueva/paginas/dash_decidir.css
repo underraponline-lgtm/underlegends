@@ -291,3 +291,5 @@
 #sfm .dd-rol,#sfm .dd-que{min-height:0}
 }
 @media(min-width:1520px) and (min-height:600px){#sfm :is(.dd-una,.dd-lis){--h:calc((100dvh - var(--y,168px) - 14px)/1.12)}}
+#sfm .dd-una .sf-ho>div:not(:has(input,textarea)):not(:has(>:nth-child(5))){align-content:start;grid-auto-rows:minmax(96px,auto)}
+#sfm .dd-una .sf-ho>div>.k:first-child:nth-last-child(2){grid-column:auto!important}

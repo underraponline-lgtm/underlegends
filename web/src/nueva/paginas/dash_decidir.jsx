@@ -83,7 +83,8 @@ function Hoja({ v, D, T, todas }) {
   if (h === 'otras') {
     c = <>{(todas ? [] : v.extras).map((r) => <Bt key={r.t} k={cls('k', T.seg === v.id + ':' + r.t && 'm')} disabled={T.ocup} onClick={() => T.toca(v, r)}>{T.seg === v.id + ':' + r.t ? '¿Seguro?' : r.t}<small>{r.d}</small></Bt>)}
       {v.x0.tipo === 'quien' && !v.x0.mal ? <input value={T.acl[v.id] || ''} maxLength={300} placeholder="Aclara tu respuesta, si hace falta" aria-label="Aclara tu respuesta" onChange={(e) => T.aclara(v.id, e.target.value)} /> : null}
-      <p className="sf-hp"><Bt k="tx" disabled={T.ocup} onClick={() => T.tomar(v)}>{T.mio(v.id) ? 'Soltarla' : 'La tomo yo'}</Bt><Bt k="tx" onClick={() => T.ponHoja('nota')}>Dejar una nota</Bt></p></>;
+      {todas ? <><Bt k="k" disabled={T.ocup} onClick={() => T.tomar(v)}>{T.mio(v.id) ? 'Soltarla' : 'La tomo yo'}<small>{T.mio(v.id) ? 'Otra persona del equipo la puede ver' : 'El equipo ve que la tienes tú'}</small></Bt><Bt k="k" onClick={() => T.ponHoja('nota')}>Dejar una nota<small>Sólo la ve el equipo</small></Bt></>
+        : <p className="sf-hp"><Bt k="tx" disabled={T.ocup} onClick={() => T.tomar(v)}>{T.mio(v.id) ? 'Soltarla' : 'La tomo yo'}</Bt><Bt k="tx" onClick={() => T.ponHoja('nota')}>Dejar una nota</Bt></p>}</>;
   } else if (h === 'causas') c = CAUSAS.map(([k, t]) => <Bt key={k} k="k" disabled={T.ocup} onClick={() => T.cierra(v, k)}>{t}</Bt>);
   else if (h === 'motivos') {
     c = <>{(v.cual === 'carta' ? ARREGLOS : MOTIVOS).map((m) => <Bt key={m} k="k" disabled={T.ocup} onClick={() => T.imagen(v, false, m)}>{m}</Bt>)}

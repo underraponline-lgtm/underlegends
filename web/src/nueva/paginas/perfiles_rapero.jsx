@@ -631,9 +631,10 @@ function Numeros({ liga, k, f, p, D, cs, esYo, poco, ir }) {
 }
 
 /* ───────── récord, mejores noches y su fuerte ───────── */
-const FORMA = { Campeón: ['C', 'pf-zfo1'], Subcampeón: ['F', 'pf-zfo2'], Tercero: ['3.º', 'pf-zfo3'], Semifinal: ['S', ''], Cuartos: ['4.º', ''], Cuarto: ['4.º', ''], Octavos: ['8.º', ''] };
 // en «Tu perfil» van con su palabra (como en la maqueta de la cuenta)
 const FORMA_MIO = { Campeón: ['1.º', 'pf-zfo1'], Subcampeón: ['2.º', 'pf-zfo2'], Tercero: ['3.º', 'pf-zfo3'], Semifinal: ['Semis', 'pf-fol'], Cuartos: ['Cuartos', 'pf-fol'], Cuarto: ['4.º', ''], Octavos: ['Octavos', 'pf-fol'] };
+// en el perfil de los demás la columna es más angosta: «Cuartos» no entraba en su casilla
+const FORMA_CORTA = { Cuartos: '4tos', Octavos: '8vos' };
 const DIM = { Eficiencia: ['Eficiencia', 'Sacarle mucho a cada evento'], Consistencia: ['Constancia', 'Llegar lejos casi siempre'],
   Dominancia: ['Dominio', 'Ganar los uno contra uno'], Racha: ['Racha', 'Eventos seguidos en semis o más'], Diversidad: ['Diversidad', 'Competir en muchos lugares'] };
 const DIMS = ['Eficiencia', 'Consistencia', 'Dominancia', 'Racha', 'Diversidad'];
@@ -682,7 +683,7 @@ function Record({ liga, k, f, p, P, D, esYo, mio, ir }) {
         {tot && rd ? <p className="pf-zrh"><span>Racha de duelos</span><b>{rd[0]} hoy, {rd[1]} {tuSu(esYo, 'tu mejor', 'su mejor')}</b></p> : null}
         {ult.length ? (
           <div className="pf-zfm"><span>{tuSu(esYo, 'Tus últimos', 'Sus últimos')} {['', '', 'dos', 'tres', 'cuatro', 'cinco'][ult.length] || ''}</span><div>
-            {ult.map((e) => { const fm = (mio ? FORMA_MIO : FORMA)[e.pu] || [String(e.pu || '?').charAt(0), '']; return <button key={e.n} type="button" className={cl('pf-gr', fm[1])} aria-label={e.pu + ' en ' + nomEvento(liga, e)} onClick={() => ir('llave/' + e.n)}>{fm[0]}</button>; })}
+            {ult.map((e) => { const fm = FORMA_MIO[e.pu] || [String(e.pu || '?').charAt(0), '']; return <button key={e.n} type="button" className={cl('pf-gr', fm[1])} aria-label={e.pu + ' en ' + nomEvento(liga, e)} onClick={() => ir('llave/' + e.n)}>{(!mio && FORMA_CORTA[e.pu]) || fm[0]}</button>; })}
           </div></div>
         ) : null}
       </div>

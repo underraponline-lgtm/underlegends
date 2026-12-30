@@ -17,6 +17,7 @@ import { miReaccion, useAplausos } from '../../aplausos.js';
 import { autorDe, comentar, delHilo, useComentarios } from '../../comentarios.jsx';
 import { usePase, usePaseDe } from '../../pase.js';
 import { EscudoCrew } from './comunidad_util.jsx';
+import { SIN_NOMBRE } from './eventos_util.jsx';
 import { Notas, useNotas } from './perfiles_coment.jsx';
 import { CaraN, Tj, aTarjeta, cl, coma, fechaL, nomEvento, plural, corto, rangoDe, tuSu } from './perfiles_util.jsx';
 
@@ -168,7 +169,8 @@ function pubsDe(p) {
 const capital = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '');
 /** Lo que publicó, en primera persona, y la línea de abajo: `['Cacé a Inku y cobré 5.250', 'Desgracias en Tokyo 36']` */
 export function dicho(liga, it, v) {
-  const ev = it.ev ? corto(limpio(it.ev)) : '', sv = limpio(((liga.svs || {})[it.sv] || {}).nombre || '');
+  // «Gané (Sin Titulo)» no dice nada: sin nombre, es un evento de su servidor
+  const ev = !it.ev ? '' : SIN_NOMBRE.test(limpio(it.ev)) ? 'un evento' + (it.sv ? ' de ' + limpio(((liga.svs || {})[it.sv] || {}).nombre || it.sv) : '') : corto(limpio(it.ev)), sv = limpio(((liga.svs || {})[it.sv] || {}).nombre || '');
   const con = (it.quien || []).slice(1).map(sinB), y = con.length === 1 ? ' con ' + con[0] : con.length === 2 ? ' con ' + con.join(' y ') : con.length ? ' con ' + con[0] + ' y ' + (con.length - 1) + ' más' : '';
   if (it.tipo === 'racha' && it.racha) return ['Llevo ' + (['', '', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'][it.racha] || it.racha) + ' eventos seguidos', ''];
   if (it.tipo === 'caza' && it.a) return ['Cacé a ' + limpio(liga.aka ? liga.aka(it.a) : it.a) + y + (y ? ' y cobramos ' : ' y cobré ') + num(it.pts), [it.cat ? 'Era ' + limpio(it.cat) + '.' : '', ev ? 'En ' + ev : ''].filter(Boolean).join(' ')];

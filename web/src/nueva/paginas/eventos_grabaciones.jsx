@@ -180,10 +180,11 @@ export function Grabaciones({ liga, lista, abrirLlave, ir }) {
   const [sel, setSel] = useState('');
   const xs = lista || [];
   if (!xs.length) return null;
-  const e = xs.find((x) => String(x.ll) === sel) || xs[0];
   const hoyK = liga.diaClave(liga.ahora);
   const total = xs.reduce((a, x) => a + (Number(x.n) || 0), 0);
-  const nombre = (x) => nombreLl(liga, (liga.d.llaves || {})[x.ll], x.nombre);
+  const nombre = (x) => nombreLl(liga, (liga.d.llaves || {})[x.ll], x.nombre, x.sv);
+  // el que se abre solo tiene nombre y algo para escuchar: «Evento sin nombre» de entrada no invita a nadie
+  const e = xs.find((x) => String(x.ll) === sel) || xs.find((x) => Number(x.n) > 0 && !/^Evento (sin nombre|de )/.test(nombre(x))) || xs[0];
   const dc = !!quienId();
   return (
     <section className="ev-gr" id="evgr" aria-labelledby="evg1">

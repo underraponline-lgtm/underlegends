@@ -46,6 +46,9 @@ export function titular(L, e, h, vivo) {
   if (e.sin) return h.ak(t[0][0]) + ' iba primero';
   if (t.length < 2) return L.n;
   if (!L.bat && t.every((f) => !f[1])) return e.c === 'prox' ? 'Empieza el ' + diaSin(e.dia) : L.n;
+  // tres o más arriba con lo mismo: nombrar a dos decía que los demás iban detrás
+  const arriba = t.filter((f) => f[3] === t[0][3]).length;
+  if (arriba > 2) return cap(enPalabras(arriba)) + ' empatados arriba, con ' + coma(t[0][3]);
   return e.gap > 0 ? h.ak(t[0][0]) + ' le saca ' + coma(e.gap) + ' a ' + h.ak(t[1][0]) : h.ak(t[0][0]) + ' y ' + h.ak(t[1][0]) + ', empatados';
 }
 /** Lo que falta saber, en una línea */
@@ -56,7 +59,9 @@ export function bajada(L, e, h) {
     return p[0] ? 'Segundo ' + h.ak(p[0]) + (p[1] ? ', tercero ' + h.ak(p[1]) : '') + '.' : '';
   }
   if (e.sin) return e.linea + '.';
-  const tercero = t[2] ? h.ak(t[2][0]) + ' viene tercero con ' + coma(t[2][3]) + '.' : '';
+  const con = t[2] ? t.filter((f) => f[3] === t[2][3]).length : 0;
+  const ar = t.length ? t.filter((f) => f[3] === t[0][3]).map((f) => h.ak(f[0])) : [];
+  const tercero = !t[2] ? '' : ar.length > 2 ? ju(ar.length > 4 ? ar.slice(0, 3).concat('otros ' + enPalabras(ar.length - 3)) : ar) + '.' : con > 1 ? cap(enPalabras(con)) + ' vienen detrás con ' + coma(t[2][3]) + '.' : h.ak(t[2][0]) + ' viene tercero con ' + coma(t[2][3]) + '.';
   const pend = L.pend ? (L.pend === 1 ? 'Falta el resultado de una batalla' : 'Faltan los resultados de ' + L.pend + ' batallas') + ', así que puede cambiar.' : '';
   return [tercero, pend].filter(Boolean).join(' ');
 }

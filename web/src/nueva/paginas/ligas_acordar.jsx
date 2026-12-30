@@ -26,7 +26,9 @@ function cuadro(liga, cierra, ahora) {
     const dia = liga.diaClave(new Date(t)), que = dia === d0 ? 'Hoy' : t < ahora + 48 * 3600000 ? 'Mañana' : '';
     if (que && !D.get(que)[j]) D.get(que)[j] = t;
   }
-  return [...D];
+  // un día en el que ya no queda ninguna hora no se muestra: eran cinco tachadas seguidas
+  const l = [...D], con = l.filter(([, T]) => T.some(Boolean));
+  return con.length ? con : l;
 }
 
 function Cuadro({ liga, m, l, n, ocupadas, suele, pide }) {

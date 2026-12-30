@@ -57,3 +57,12 @@
 
 /* Mods, Probar: la franja que avisa que es de mentira */
 .tt .tt-mod p{margin:12px 0;padding:10px 14px;background:var(--a);color:#0b0b0c;font-weight:700}
+/* en la tableta, «Con Premium» usa las dos mitades: el descuento a la izquierda, tu tag y los botones a la derecha */
+@media(min-width:741px) and (max-width:1000px){
+.tt .td-pr .td-rg>div:first-child:has(.tg5){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-content:start}
+.tt .td-pr .td-rg>div:first-child:has(.tg5)>:is(img,h2,#tdpt){grid-column:1}
+.tt .td-pr .td-rg>div:first-child:has(.tg5)>.tg5{grid-column:2;grid-row:1/3;align-self:end;margin:0;font-size:20px}
+.tt .td-pr .td-rg>div:first-child:has(.tg5)>.tg6{grid-column:2;grid-row:3;align-self:start;margin-top:16px}
+}
+/* los enlaces de «Y para esto también», altos para el dedo */
+@media(max-width:740px){.tt .td-ot .lk{min-height:44px;display:inline-flex;align-items:center}}

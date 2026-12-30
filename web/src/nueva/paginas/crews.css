@@ -359,3 +359,5 @@
 @media(max-width:740px){.cm-fo2:not(.po) button{width:56px;height:56px;max-height:none}}
 @media(max-width:740px){#cmm .bt:not(.nv-bt-ch){font-size:34px;min-height:66px;padding:0 34px 0 36px}}
 .cm-pq2>*>span:last-child{overflow-wrap:normal}
+/* el botón de tu crew en una sola línea: partido en dos, su flecha quedaba debajo de los flotantes */
+@media(max-width:740px){.cm-ci2 .cm-bo .bt{white-space:nowrap;font-size:min(7.2vw,28px);max-width:100%}}

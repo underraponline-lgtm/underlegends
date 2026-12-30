@@ -126,3 +126,5 @@
 @media(prefers-reduced-motion:reduce){.fdw.dvs .dvs-g,.fdw .dvs-l li img{animation:none!important}}
 /* «Qué trae cada uno»: el texto mide lo que dice; las copias que guardan el alto cortan igual que él y no al ancho del más corto */
 @media(min-width:1001px){.pz .ps-st p>.nv-alto{right:auto;width:max-content;max-width:36ch}}
+/* el número del nivel no se encoge: con dos cifras se metía encima de «de 50» en el teléfono */
+.ps-nn>b.gr{flex:none}

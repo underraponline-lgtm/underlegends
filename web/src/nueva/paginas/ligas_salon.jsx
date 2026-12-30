@@ -10,7 +10,7 @@ import { useSalon } from '../../mesawards.jsx';
 import { usePases } from '../../pase.js';
 import { fondoEn, fondoPropio, useFondos } from '../../fondos.js';
 import { Tarjeta } from '../piezas.jsx';
-import { usePerfilesLiga } from './eventos_util.jsx';
+import { SIN_NOMBRE, nombreSv, usePerfilesLiga } from './eventos_util.jsx';
 import { BandaNominados, Estante } from './ligas_lista.jsx';
 import { Car, Flechas, aPerfil, cap, coma, cierreDe, diaCorto, diaDe, diaSin, escenaLg, feDia, ju, pl, sumaDias, useFila } from './ligas_util.jsx';
 
@@ -172,7 +172,7 @@ export default function Salon({ liga }) {
                 <a href={'#/llave/' + encodeURIComponent(x.ll)}>
                   {x.eq ? null : (x.camp || []).slice(0, 3).map((n) => <Car key={n} k={kDe(n)} n={n} z={56} />)}
                   <span><b>{x.eq ? 'El equipo ' + String((x.camp || [])[0] || '') : ju((x.camp || []).map((n) => limpio(n)))}</b>
-                    <small>{limpio(x.ev || '') || 'Evento de ' + siglaDe(x.sv)}, {siglaDe(x.sv)}{x.dia ? ', ' + feDia(liga, x.dia) : ''}</small></span>
+                    <small>{SIN_NOMBRE.test(limpio(x.ev || '')) || !limpio(x.ev || '') ? 'Evento de ' + nombreSv(liga, x.sv) : limpio(x.ev) + ', ' + siglaDe(x.sv)}{x.dia ? ', ' + feDia(liga, x.dia) : ''}</small></span>
                   {x.n > 1 ? <em className="gr">{x.n}<small>{x.n === 1 ? 'título' : 'títulos'}</small></em> : null}
                 </a>
               </li>

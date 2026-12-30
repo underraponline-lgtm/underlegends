@@ -26,6 +26,8 @@ const FILTRO = { cam: 'campeones', ran: 'rangos', caz: 'busca', pas: 'pase', car
 const FILTROS = [['', 'Todo'], ['campeones', 'Campeones'], ['rangos', 'Rangos'], ['busca', 'Se busca'], ['pase', 'Pase'], ['cartas', 'Tarjetas'],
   ['videos', 'Videos'], ['ligas', 'Ligas'], ['servidores', 'Servidores'], ['crews', 'Crews']];
 const ETIQUETA = { cam: 'Campeón', ran: 'Rango nuevo', caz: 'Se busca', pas: 'Pase', car: 'Tarjetas nuevas', vid: 'Video', cre: 'Crews', sv: 'Servidores', cha: 'En los chats' };
+// de los que van con los rangos, sólo «rango» es un rango nuevo: subir puestos, entrar al top 10 o una racha dicen lo suyo
+const ETIQUETA_TIPO = { subio: 'Sube en el ranking', top10: 'Top 10', racha: 'Racha' };
 // lo que se puede felicitar (lo mismo que `APLAUDIBLES` de bot/avisos.js y `LOGROS` de publicaciones2.jsx)
 const FELICITA = { campeon: 1, rango: 1, caza: 1, sobrevivio: 1, pase: 1, sorteo: 1, ligahito: 1, mesaward: 1, podio: 1, top10: 1, subio: 1, racha: 1, svtop: 1 };
 const FUERTE = (it) => it.tipo === 'campeon' || it.tipo === 'caza' || it.tipo === 'precio' || it.tipo === 'sobrevivio' || it.tipo === 'elegido'
@@ -47,7 +49,7 @@ function armar(liga, it) {
   const ks = ns.map((_, i) => ks0[i] || (fs[i] && fs[i].k) || '').concat(ks0.slice(ns.length)).filter(Boolean);
   const sv = liga.svDe(it) || '';
   const nsv = sv ? limpio((liga.svs[sv] || {}).nombre || siglaDe(sv)) : '';
-  let ti = '', p = '', et = ETIQUETA[ty];
+  let ti = '', p = '', et = ETIQUETA_TIPO[it.tipo] || ETIQUETA[ty];
   let v = null;
   try { v = liga.itemMuro(it); } catch (e) { v = null; }
   if (it.tipo === 'campeon') { ti = y(ns) + (ns.length > 1 ? ' ganaron ' : ' ganó ') + nombreEv(it.ev, it.ll); p = nsv ? 'En ' + nsv + '.' : ''; }
@@ -77,11 +79,22 @@ function armar(liga, it) {
   if (!ti) return null;
   return { it, id: it.id || '', ty, f: it.tipo === 'ligahito' ? 'ligas' : FILTRO[ty], ks, ns, ti, p, sv, nsv, bg: escena(sv), et, a: it.a ? ((liga.quien(it.a) || {}).k || '') : '', na: it.a ? liga.aka(it.a) : '' };
 }
+/** En «Todo», nunca más de dos «subió puestos» seguidos: los de la semana llegan juntos y eran cuatro tarjetas casi iguales */
+function mezcla(L) {
+  const out = [], cola = L.slice();
+  while (cola.length) {
+    const n = out.length, junto = n > 1 && out[n - 1].it.tipo === 'subio' && out[n - 2].it.tipo === 'subio';
+    const i = junto ? cola.findIndex((x) => x.it.tipo !== 'subio') : 0;
+    out.push(cola.splice(i < 0 ? 0 : i, 1)[0]);
+  }
+  return out;
+}
 /** Lo que hizo, en pocas palabras: «Ganó Nave de funa», «Subió a rango S» (para «Felicítalos» y la portada) */
 function hizo(x) {
   const it = x.it, v = x.ns.length > 1;
   if (it.tipo === 'campeon') return (v ? 'Ganaron ' : 'Ganó ') + nombreEv(it.ev, it.ll);
   if (it.tipo === 'rango') return 'Subió a rango ' + it.rg;
+  if (it.tipo === 'subio' && it.de > it.a) return 'Subió ' + (it.de - it.a) + (it.de - it.a === 1 ? ' puesto' : ' puestos') + ' en la semana';
   if (it.tipo === 'top10') return 'Entró al top 10' + (it.pos ? ', puesto ' + it.pos : '');
   if (it.tipo === 'caza' || it.tipo === 'precio') return 'Le ganó a ' + (x.na || 'un buscado');
   if (it.tipo === 'sobrevivio') return 'Sobrevivió a Se busca';
@@ -624,6 +637,7 @@ export default function Publicaciones({ liga, ruta, ir }) {
   const [vistas, setVistas] = useState(() => new Set());
   const [premio, setPremio] = useState(null);
   const [otrosChats, setOtrosChats] = useState(false);
+  const dichos = new Set();
   // los comentarios pasan de a uno en toda la pared, cada cuatro segundos; se paran con el botón, con el mouse o el teclado encima
   const [paro, setParo] = useState(false);
   const [turno, setTurno] = useState([0, '']);
@@ -674,7 +688,7 @@ export default function Publicaciones({ liga, ruta, ir }) {
     const nq = llano(q.trim());
     let L = todos.filter((x) => (!fil || x.f === fil) && (!nq || llano(x.ti + ' ' + x.p + ' ' + x.ns.join(' ') + ' ' + x.nsv + ' ' + siglaDe(x.sv)).includes(nq)));
     if (sigoPrimero && sigo.length) L = L.slice().sort((a, b) => (b.ks.some((k) => sigo.includes(k)) ? 1 : 0) - (a.ks.some((k) => sigo.includes(k)) ? 1 : 0));
-    return L;
+    return fil || nq || foco ? L : mezcla(L);
   }, [todos, fil, q, sigoPrimero]); // eslint-disable-line react-hooks/exhaustive-deps
   // la publicación de un enlace (`#/publicaciones/<id>`): se abre su hilo y la pared baja hasta ella
   useEffect(() => {
@@ -768,7 +782,9 @@ export default function Publicaciones({ liga, ruta, ir }) {
           {[chats.slice(0, 2), otrosChats ? chats.slice(2) : []].map((grupo, gi) => (grupo.length ? (
           <div className="cm-c2c" id={gi ? 'cmcr' : undefined} key={gi}>
             {grupo.map(({ it, ct }) => {
-              const hl = it.id ? delHilo(it, Date.now()).slice(0, 2) : [];
+              // la misma frase dos veces en la sección no dice nada nuevo: la segunda deja su lugar a otra
+              const igual = (c) => llano(c.tx).replace(/[^a-z0-9 ]/g, '').replace(/^\s*(chamo|che|manito|bro|loco|wey|parce)\s+/, '').trim();
+              const hl = it.id ? delHilo(it, Date.now()).filter((c) => { const t = igual(c); if (!t || dichos.has(t)) return false; dichos.add(t); return true; }).slice(0, 2) : [];
               return (
                 <article key={it.id || ct.tit} className="cm-cc">
                   <div className="cz"><Img src={liga.logo(it.sv)} /><div><h3 className="gr">{ct.tit}</h3><p><b>{limpio((liga.svs[it.sv] || {}).nombre || siglaDe(it.sv))}</b>, {liga.cuando(it.t)}.{ct.sub ? ' ' + ct.sub : ''}</p></div></div>

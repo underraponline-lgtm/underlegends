@@ -72,7 +72,7 @@ export function Semana({ xs, T, ir, cierre }) {
             <b className="gr">{i + 1}</b><Baldosa c={x.c} logo={x.logo} />
             <span className="nb">
               <b>{nombreCrew(x.c)}{va ? <> <em className={va === 'Sube' ? 'su' : 'bj'}>{va}</em></> : null}</b>
-              <small>{T ? T.nombres[x.tier] : ''}{w === 'sem' ? <>{T ? ', ' : ''}{x.jugaron ? <span className="nw">{x.jugaron === 1 ? 'compitió uno' : 'compitieron ' + x.jugaron}</span> : 'nadie compitió todavía'}</> : null}</small>
+              <small>{T ? T.nombres[x.tier] : ''}{w === 'sem' ? <>{T ? ', ' : ''}{x.jugaron ? <span className="nw">{x.jugaron === 1 ? 'compitió uno' : 'compitieron ' + x.jugaron}</span> : T ? 'aún sin puntos' : 'Aún sin puntos'}</> : null}</small>
             </span>
             <span className="ba"><i style={{ transform: 'scaleX(' + (n / X).toFixed(4) + ')' }} /></span>
             <b className="gr pu">{n ? num(n) : '0'}</b>

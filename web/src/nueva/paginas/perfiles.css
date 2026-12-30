@@ -1268,3 +1268,6 @@ button.pf-zga{width:100%;height:100%}
 .pf-cta:not(.pf-poco) .pf-zno2 .pf-zn2{height:226px}
 .pf-cta:not(.pf-poco) .pf-zno2 .pf-zn2 .pf-zt{height:204px;left:12%;top:18px}
 }
+/* «Sus últimos cinco» con palabras también en el perfil de los demás: «4.º» era cuartos de final y se leía como cuarto puesto */
+.pf-zfm .pf-fol{font-size:18px}
+@media(max-width:740px){.pf-zfm .pf-fol,.pf-mio .pf-zfm .pf-fol{font-size:16px;letter-spacing:-.4px;padding-inline:0}}

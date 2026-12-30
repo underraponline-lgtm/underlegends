@@ -742,3 +742,7 @@
 .az-c .bt{font-size:27px;padding:0 20px;min-height:58px;white-space:nowrap}}
 @media(max-width:380px){.az-g button{font-size:16px;font-stretch:80%}.az-ok{font-size:50px}}
 .az-v{display:grid;flex:1}.az-v>*{grid-area:1/1;min-width:0}.az-v>.no{visibility:hidden}
+/* en la tableta, seis son dos filas de tres: con cinco por fila el sexto quedaba solo y la mitad, vacía (29/12/2026) */
+@media(min-width:701px) and (max-width:1100px){.lg-ps5 ul:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* los nombres que llevan a un perfil, altos para el dedo: el aire de un enlace en línea no mueve nada */
+@media(max-width:740px){#lgm :is(strong,span,b)>a[href*="/r/"]{padding-block:12px}}

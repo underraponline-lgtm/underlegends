@@ -194,13 +194,14 @@ export function tituloDe(liga, c, corto) {
   return corto ? f : f + ' en ' + nombreSv(liga, c.sv);
 }
 // lo que no es un nombre: la marca del lector y la plantilla sin llenar
-const SIN_NOMBRE = /^\(?\s*sin t[ií]tulo\s*\)?$|^(inserte )?nombre( de la)? compe(tencia)?$/i;
+export const SIN_NOMBRE = /^\(?\s*sin t[ií]tulo\s*\)?$|^(inserte )?nombre( de la)? compe(tencia)?$/i;
 /** El nombre que se lee de una llave (o de un evento grabado, con `otro`): nunca «(sin titulo)» */
-export function nombreLl(liga, ll, otro) {
+export function nombreLl(liga, ll, otro, sv) {
   const n = (ll && liga.nombreLlave(ll)) || limpio(otro || '');
   if (n && !SIN_NOMBRE.test(n)) return n;
   const f = formatoTxt(ll && ll.info && ll.info.mod);
-  return f && ll ? f + ' en ' + nombreSv(liga, ll.sv) : 'Evento sin nombre';
+  const de = (ll && ll.sv) || sv;
+  return f && ll ? f + ' en ' + nombreSv(liga, ll.sv) : de ? 'Evento de ' + nombreSv(liga, de) : 'Evento sin nombre';
 }
 /** Un lado de una batalla («A», «A, B»), con el nombre de la Liga de cada uno si se sabe quién es */
 export const ladoTxt = (liga, s) => String(s || '').split(/\s*[,+&]\s*/).filter(Boolean).map((x) => (liga ? liga.aka(x) : limpio(x))).join(' y ');

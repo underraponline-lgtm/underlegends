@@ -698,6 +698,8 @@
 .cm-al .cm-al-s i{position:static;display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-style:normal}
 .cm-al .cm-al-s i a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
 @media(max-width:740px){.cm-al .cm-al-s{height:300px}}
+/* con dos o una (sin escritas, o ya en la fila) ocupan todo el ancho: nada de un tercio vacío */
+@media(min-width:741px){.cm-al:has(>:nth-child(2):last-child){grid-template-columns:1.5fr 1fr}.cm-al:has(>:only-child){grid-template-columns:1fr}}
 
 
 /* 27/12: lo que faltaba del artifact (las horas de un chat, la barra de la meta, el premio del Pase, los verticales y su contador, la ventana de escuchar y de ver, gente de tu nivel). Reglas tal cual, con el prefijo de la página */
