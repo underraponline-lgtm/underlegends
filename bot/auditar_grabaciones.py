@@ -349,13 +349,17 @@ def llaves_de(t1, sin_sumar, dias):
 
 
 # ── la auditoría (pura) ────────────────────────────────────────────────────────────────────────────────────────────────
-def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=None, margen=MARGEN_MIN, clips=(), ses=None):
+#: el motivo del grabador vale para la llave publicada hasta esto antes o después de lo que él vio (el `CERCA` de bot/sin_grabar.js)
+MOTIVO_CERCA_MIN = 90
+
+
+def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=None, margen=MARGEN_MIN, clips=(), ses=None, motivos=()):
     """`{'grabadas': [...], 'faltan': [...], 'sin_bot': [...]}`.
 
     `svs`: `servidores` de `datos/servidores.json` · `bot_guilds`: los servidores donde está el bot (None = no se
     sabe) · `vivo`: `{k: True/False}` si el canal de esa llave se leía en vivo (sin la clave = no se sabe) ·
     `aisladas`: `{guild: hasta (UTC)}` · `clips`: los ids de los mensajes de llave con batallas ya separadas ·
-    `ses`: `{guild: sesiones()}`. Una llave que `no_es_evento()` no entra en ninguna de las tres listas. Cada falta trae `causas`, nunca vacía.
+    `ses`: `{guild: sesiones()}` · `motivos`: por qué no entró, dicho por el grabador (`motivos_del_grabador()`). Una llave que `no_es_evento()` no entra en ninguna de las tres listas. Cada falta trae `causas`, nunca vacía.
     """
     vivo, aisladas = vivo or {}, aisladas or {}
     m = dt.timedelta(minutes=margen)
@@ -396,6 +400,11 @@ def auditar(llaves, grabs, fallas, svs, bot_guilds=None, vivo=None, aisladas=Non
             if any(f['desde'] - dt.timedelta(minutes=FALLA_ANTES_MIN) <= t <= f['hasta'] + dt.timedelta(minutes=FALLA_DESPUES_MIN)
                    for t in ll['ts']):
                 causas.append('%s: «%s»' % (f['titulo'].lower(), (f['porque'] or '?')[:160]))
+        if not causas:
+            c = dt.timedelta(minutes=MOTIVO_CERCA_MIN)
+            x = next((x for x in motivos if x['g'] == ll['guild'] and any(x['desde'] - c <= t <= x['hasta'] + c for t in propias)), None)
+            if x:
+                causas.append('ULAYA no entró: ' + x['por'])
         res['faltan'].append(dict(ll, causas=causas or ['sin causa conocida']))
     return res
 
@@ -581,6 +590,25 @@ def mandar_lista(cuerpo):
     return r.status_code == 200
 
 
+def motivos_del_grabador():
+    """`[{g, desde, hasta, por}]`: por qué no entró a cada evento, que el grabador deja en el objeto. `[]` si no se pudo leer.
+
+    ⚠️ Hasta el 30/12/2026 ese motivo sólo se veía en el Dashboard, y acá salía «sin causa conocida» (DDF, 28/12)."""
+    import requests
+    import fotos as F
+    import clave_ciclo as CC
+    from alertar import WORKER
+    try:
+        r = requests.post(WORKER + '/avisos/sin-grabar-ciclo', headers={'x-lg-ciclo': CC.clave(F.env('DISCORD_TOKEN', obligatorio=False)),
+                                                                         'content-type': 'application/json'}, data='{"leer":true}', timeout=20)
+        xs = (r.json() or {}).get('no') or [] if r.status_code == 200 else []
+        u = lambda ms: dt.datetime.fromtimestamp(ms / 1000, dt.timezone.utc)
+        return [{'g': str(x['g']), 'desde': u(x['desde']), 'hasta': u(x['hasta']), 'por': str(x['por'])} for x in xs]
+    except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError) as e:
+        print('⚠️ no pude leer los motivos del grabador (%s)' % type(e).__name__)
+        return []
+
+
 def leido_en_vivo(ll, t1):
     """¿El canal de esta llave estaba entre los que lee el bot en vivo (`subir_datos._canales_llaves()`)?
 
@@ -690,7 +718,8 @@ def correr(ver=False, dia=None):
         xs = apodos(s, g, desde_utc)
         if xs:
             ses[g] = sesiones(xs, yo)
-    res = auditar(llaves, grabs, fallas, svs, bot_guilds, vivo, aisladas, clips=clips, ses=ses)
+    res = auditar(llaves, grabs, fallas, svs, bot_guilds, vivo, aisladas, clips=clips, ses=ses,
+                  motivos=motivos_del_grabador() if base['faltan'] else ())
     anuncios = (_json(os.path.join(BASE, 'datos', 'anuncios.json'), {}) or {}).get('anuncios') or []
     # a la noche, lo anunciado hace menos de 4 h todavía puede estar por empezar o sin entregar
     solos = [x for x in anunciados_sin_nada(anuncios, llaves, grabs, svs, set(dias), ahora - dt.timedelta(hours=4))
@@ -868,6 +897,10 @@ def _self_check():
        == ['ULAYA la grabó, de 5:54 PM ET a 7:26 PM ET, y la entrega nunca llegó'], 'el apodo de grabar dice que se grabó y no llegó (FVS, 12/12)')
     ok(auditar([dict(fvs, veredictos=True)], [], [], svs, vivo={'f': False})['faltan'][0]['causas']
        == ['no publicó llave: sólo los veredictos, batalla por batalla'], 'un 5 vidas armado de los veredictos lo dice (FDS, 17/12)')
+    mot = [{'g': '111111111111111111', 'desde': t(22, 10), 'hasta': t(23), 'por': 'en la llamada había como mucho 2 personas'}]
+    ok(auditar([fvs], [], [], svs, motivos=mot)['faltan'][0]['causas'] == ['ULAYA no entró: en la llamada había como mucho 2 personas']
+       and auditar([dict(fvs, ts=[t(12)])], [], [], svs, motivos=mot)['faltan'][0]['causas'] == ['sin causa conocida'],
+       'lo que dijo el grabador vale para el evento de esa hora, y no para otro (DDF, 28/12)')
     ok(auditar([dict(fvs, ts=[t(12)])], [], [], svs, ses={'111111111111111111': ses})['faltan'][0]['causas'] == ['sin causa conocida'], 'el de otra hora no')
     an = lambda i, x, sv='FFA', g='111111111111111111': {'msg_id': str(i), 'cuando': x.isoformat(), 'servidor': sv, 'guild_id': g, 'nombre': '5 VIDAS', 'horario': ''}
     sn = anunciados_sin_nada([an(1, t(2)), an(2, t(3)), an(3, t(2), 'CH'), an(4, t(23))], [], [], svs, {'2026-11-23', '2026-11-24'}, t(20))

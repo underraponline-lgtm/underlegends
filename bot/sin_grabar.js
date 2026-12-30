@@ -27,6 +27,8 @@ export function limpio(d) {
 /** `/avisos/sin-grabar-ciclo`: la lista del ciclo, o el motivo del grabador (`{no}`). */
 export function ciclo(o, d, ahora) {
   const F = Object.assign({ t: 0, xs: [], no: [], ok: {} }, o.leer(ESTADO));
+  // la auditoría pregunta los motivos: sin esto el resumen de Logs decía «sin causa conocida» con el motivo guardado acá (30/12/2026)
+  if (d && d.leer === true) return { ok: true, no: F.no };
   if (d && d.no) {
     const n = d.no;
     if (!ID.test(String(n.g)) || !hora(n.desde) || !hora(n.hasta) || !texto(n.por, 200)) return { error: 'datos' };
