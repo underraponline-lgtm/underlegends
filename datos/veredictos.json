@@ -15464,6 +15464,18 @@
    "ganador": "LAST 🇺🇾",
    "votos": "1–0",
    "lec": 2
+  },
+  "1587952126506832124": {
+   "id": "1587952126506832124",
+   "sv": "#FDS ╏FREESTYLE DISCORD SERIES",
+   "g": "1489848581203689535",
+   "canal": "1536574435761332334",
+   "pub": 1798667689683,
+   "a": "mc arepa",
+   "b": "vilca",
+   "ganador": "vilca",
+   "votos": "1–0",
+   "lec": 2
   }
  },
  "llaves": {
@@ -16558,7 +16570,7 @@
    "g": "1489848581203689535",
    "canal": "1500675902042931280",
    "pub": 1798667491646,
-   "ed": 1798667491646,
+   "ed": 1798668159188,
    "texto": "`[ CUARTOS ]`\n⌞MCAREPA 🇻🇪⌝ 🆚 ⌞VILCA 🇵🇪⌝\n⌞RAIZER 🇵🇪⌝ 🆚 ⌞LEYENDA.X5 🇦🇷⌝\n⌞KRISH 🇪🇸⌝ 🆚 ⌞EVANGELINE 🇧🇴⌝\n⌞XPLICIT 🇨🇱⌝ 🆚 ⌞ARTEZZY 🇵🇪⌝\n`[ SEMIFINALES ]`\n`[ FINAL ]`",
    "batallas": [
     [
