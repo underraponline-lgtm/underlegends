@@ -8,6 +8,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { createPortal } from 'react-dom';
 import { diaISO, hora, utc } from '../liga.js';
 import { Cara, Escudo } from './piezas.jsx';
+import { trasAcomodar } from './medida.js';
 
 const W = window;
 const CEL = 740;
@@ -64,19 +65,23 @@ export function useBarra(caja, mega, setMega, marcada) {
   }, [caja, pon, activa]);
 
   useLayoutEffect(() => {
-    mide();
+    const ya = trasAcomodar(caja.current, mide);   // con la página ya acomodada: preguntarlo acá obligaba a acomodarla entera de más
     W.addEventListener('resize', mide);
     W.addEventListener('load', mide);
-    if (document.fonts) document.fonts.ready.then(mide).catch(() => {});
+    // y al llegar cada letra: con la de repuesto los nombres miden otra cosa
+    const F = document.fonts && document.fonts.addEventListener ? document.fonts : null;
+    if (F) F.addEventListener('loadingdone', mide);
     // lo que se agrega después (la campana, ULAYA, tu cara) también ocupa lugar
     const an = caja.current && caja.current.querySelector('.an');
     const mira = an && W.MutationObserver ? new MutationObserver(mide) : null;
     if (mira) mira.observe(an, { childList: true });
-    return () => { W.removeEventListener('resize', mide); W.removeEventListener('load', mide); if (mira) mira.disconnect(); };
+    return () => { ya(); if (F) F.removeEventListener('loadingdone', mide); W.removeEventListener('resize', mide); W.removeEventListener('load', mide); if (mira) mira.disconnect(); };
   }, [mide, caja]);
   const antes = useRef(marcada);
   useLayoutEffect(() => {
-    if (antes.current !== marcada) { antes.current = marcada; mide(); sobreQue(null); }
+    if (antes.current === marcada) return undefined;
+    antes.current = marcada;
+    return trasAcomodar(caja.current, () => { mide(); sobreQue(null); });
   }, [marcada, sobreQue, mide]);
   useEffect(() => () => clearTimeout(espera.current), []);
 
@@ -164,8 +169,8 @@ export function Abajo({ liga, ruta, ir, dc, onYo, menu }) {
     cu.style.opacity = 1;
   }, []);
   const ya = useRef(false);
-  useLayoutEffect(() => { pon(ya.current); ya.current = true; setSub(''); }, [cual, pon]);
-  useLayoutEffect(() => { pon(false); }, [hueco, pon]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { setSub(''); return trasAcomodar(caja.current, () => { pon(ya.current); ya.current = true; }); }, [cual, pon]);
+  useLayoutEffect(() => trasAcomodar(caja.current, () => pon(false)), [hueco, pon]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const f = () => pon(false);
     W.addEventListener('resize', f);

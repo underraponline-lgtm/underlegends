@@ -2,16 +2,17 @@
 // Representantes, Nombre y escudo, Tarjeta de crew y Pasar o cerrar.
 // Cada botón es una acción de hoy (`accionCrew()` de `web/src/crews.js`; las mismas de `crewpanel.jsx`): `link_crear`,
 // `link_borrar`, `decidir`, `entrada`, `req`, `reps`, `nombre`, `desc`, `logo`, `lider` y `salir`.
-import { Suspense, lazy, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { num } from '../../liga.js';
-import { accionCrew, armarCrews, diaCrew, errorCrew, linkCrew, pedirMia, useCrews } from '../../crews.js';
+import { accionCrew, armarCrews, diaCrew, errorCrew, linkCrew, pedirMia, ponerModCrew, useCrews } from '../../crews.js';
+import { PERMISOS, consejosCrew } from '../../crew_consejos.js';
 import { codigoEscudo, delNombre, leerEscudo } from '../../escudo.jsx';
 import { Boton, Cara, Vacio, useLiga } from '../piezas.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { ENTRADA } from './crews_lista.jsx';
 import { ArmaEscudo, textoCrew } from './crews_crear.jsx';
 import { aBase64 } from '../../imagen.js';
-import { Copia, EscudoCrew, ImagenEscudo, portadaCrew, aspectoCrew, cls, enLetras, entrar, nombreCrew } from './comunidad_util.jsx';
+import { Copia, EscudoCrew, ImagenEscudo, portadaCrew, aspectoCrew, cls, copiar, enLetras, entrar, nombreCrew } from './comunidad_util.jsx';
 
 /**
  * 🃏 LA TARJETA DE CREW: el editor de quien lidera (`web/src/crewmandar.jsx`), que se baja recién al abrir la pestaña.
@@ -28,11 +29,19 @@ const ROL = { lider: 'Líder', colider: 'Colíder', veterano: 'Veterano', miembr
 const USOS = [[1, 'Para 1'], [5, 'Para 5'], [10, 'Para 10'], [0, 'Hasta que se llene']];
 const LETRAS = ['E', 'D', 'C', 'B', 'A', 'S'];
 const EVENTOS = [0, 1, 5, 10, 25];
+/** Una fila de `PERMISOS` en palabras: «Líder y colíder», o hasta dónde llega el colíder */
+const quienPuede = ([, ...r]) => {
+  const N = ['Líder', 'colíder', 'veterano', 'miembro'], s = N.filter((n, i) => r[i] === 1), h = r.findIndex((y) => typeof y === 'string');
+  return (s.length < 2 ? s.join('') : s.slice(0, -1).join(', ') + ' y ' + s[s.length - 1]) + (h > 0 ? '. El ' + N[h] + ', ' + r[h].toLowerCase() : '');
+};
 
 /** Con `children` va dentro de la página de la crew, como en la maqueta: «Te toca a ti» arriba, lo de siempre en el medio y
- *  «Manejar la crew» abajo. Sin ellos es su propia pantalla (`#/crews/manejar`) */
-export function ManejarCrew({ liga, ir, seccion = '', children }) {
-  const { todas, mia, miaNo, miaFallo } = useCrews();
+ *  «Manejar la crew» abajo. Sin ellos es su propia pantalla (`#/crews/manejar`).
+ *  `seccion`: la pestaña con la que abre, y baja hasta ella. `mod`: el id de una crew AJENA que maneja un Owner o Admin con
+ *  el lápiz prendido (mods.js): ve lo de su Líder, cada acción sale como Mod y queda anotada (`MOD_ACCIONES` de bot/crews.js) */
+export function ManejarCrew({ liga, ir, seccion = '', mod = '', children }) {
+  const { todas, mia: mia0, miaNo, miaFallo, miaMod, miaModNo } = useCrews();
+  const mia = mod ? miaMod : mia0;
   const P = usePerfilesLiga();
   const [tab, setTab] = useState(seccion || 'inv');
   const [va, setVa] = useState(false);
@@ -43,12 +52,22 @@ export function ManejarCrew({ liga, ir, seccion = '', children }) {
   const [quien, setQuien] = useState('');
   const [sacar, setSacar] = useState(false);
   const [forma, setForma] = useState(null);
+  // al irse se suelta: si no, la próxima acción de TU crew saldría como Mod
+  useEffect(() => { if (!mod) return undefined; ponerModCrew(mod); return () => ponerModCrew(''); }, [mod]);
+  // con una pestaña pedida por la dirección se baja hasta ella, cuando ya está dibujada
+  const lista = !!mia && !!todas;
+  useEffect(() => {
+    if (!seccion || !lista) return undefined;
+    const t = setTimeout(() => { const h = document.getElementById('inicio-nuevo'), r = h && h.shadowRoot && h.shadowRoot.getElementById('cmma'); if (r) r.scrollIntoView({ block: 'start' }); }, 120);
+    return () => clearTimeout(t);
+  }, [seccion, lista]);
   const dc = typeof window !== 'undefined' ? window.DC : null;
   if (!dc || (!mia && miaNo)) return <section className="cm-b"><div className="an"><Vacio titulo="Entra con tu cuenta" texto="Para manejar tu crew hace falta saber quién eres." boton={{ texto: 'Entrar', onClick: () => entrar() }} /></div></section>;
+  if (mod && !mia && miaModNo) return <section className="cm-b"><div className="an"><Vacio titulo="No la puedes manejar" texto={miaModNo === 'no' ? 'Tu cuenta no tiene el rol para manejar crews ajenas.' : 'No pude traer lo de esta crew. Prueba de nuevo en un rato.'} boton={{ texto: 'Ver la crew', tono: 'v', onClick: () => ir('crew/' + encodeURIComponent(mod)) }} /></div></section>;
   if (!mia || !todas) {
     return <section className="cm-b" role="status"><div className="an">{miaFallo ? <Vacio titulo="No pude traer tu crew" texto="Puede ser la conexión." boton={{ texto: 'Probar de nuevo', tono: 'n', onClick: () => pedirMia(true) }} /> : <p className="cm-mu">Cargando tu crew</p>}</div></section>;
   }
-  const x = armarCrews(liga, todas, mia, P).find((o) => o.mia) || null;
+  const x = armarCrews(liga, todas, mia, P).find((o) => (mod ? o.c.id === mod : o.mia)) || null;
   const c = x ? x.c : null;
   const manda = !!c && (mia.rol === 'lider' || mia.rol === 'colider');
   if (!c) return <section className="cm-b"><div className="an"><Vacio titulo="Todavía no tienes crew" texto="Entra a una o funda la tuya." boton={{ texto: 'Ver las crews', tono: 'v', onClick: () => ir('crews') }} /></div></section>;
@@ -72,7 +91,7 @@ export function ManejarCrew({ liga, ir, seccion = '', children }) {
   const max = todas.max || x.max || 20;
   const req = c.req || { rg: '', ev: 0 };
   const TABS = [['inv', 'Invitar'], ['ped', 'Pedidos'], ['gen', 'Tu gente'], lider ? ['ent', 'Cómo se entra'] : null, ['rep', 'Representantes'], lider ? ['nom', 'Nombre y escudo'] : null,
-    TARJETA_CONECTADA ? ['tar', 'Tarjeta de crew'] : null, lider ? ['sal', 'Pasar o cerrar'] : null].filter(Boolean);
+    TARJETA_CONECTADA && !mod ? ['tar', 'Tarjeta de crew'] : null, ['con', 'Consejos y rangos'], lider ? ['sal', mod ? 'Pasar el mando' : 'Pasar o cerrar'] : null].filter(Boolean);
   const t = TABS.some((y) => y[0] === tab) ? tab : 'inv';
   const ve = (k) => { setTab(k); setMsg(''); setCerrar(false); const el = document.getElementById('inicio-nuevo'); const r = el && el.shadowRoot && el.shadowRoot.getElementById('cmma'); if (r) r.scrollIntoView({ block: 'start' }); };
   const pendientes = [
@@ -190,6 +209,26 @@ export function ManejarCrew({ liga, ir, seccion = '', children }) {
     panel = <Nombre key={c.id} c={c} mia={mia} va={va} hacer={hacer} esc={esc} setEsc={setForma} />;
   } else if (t === 'tar') {
     panel = <LugarTarjetaCrew crew={c} />;
+  } else if (t === 'con') {
+    // 💡 lo mismo que decían los ajustes de antes: qué conviene hacer (con su botón) y qué puede cada rango
+    const T = liga.d.crews_tiers && liga.d.crews_tiers.nombres ? liga.d.crews_tiers : null;
+    const cs = consejosCrew(liga, c, mia, T, todas);
+    const haz = (a) => {
+      const k = { invitar: 'inv', link: 'inv', pedidos: 'ped', reps: 'rep', req: 'ent' }[a];
+      if (k) ve(k);
+      else if (a === 'abrir') hacer({ accion: 'entrada', entrada: 'abierta' }, 'Listo: está abierta. Entra quien quiera, en un toque.');
+      else if (a === 'eventos') ir('eventos');
+      else if (a === 'verificar') copiar('Para quedarte en ' + nombreCrew(c) + ' tienes que verificarte: https://underlegends.pages.dev/cuenta/verificar').then((ok) => setMsg(ok ? 'Copiado: pásaselo a quien no se verificó.' : 'No se pudo copiar.'));
+    };
+    panel = (
+      <>
+        <h3 className="gr">{cs.length ? 'Lo que conviene hacer' : 'Tu crew está al día'}</h3>
+        {cs.length ? <ul className="cm-tp">{cs.map((o) => <li key={o.t}><div><b>{o.t}</b><p>{textoCrew(o.d)}</p></div>{o.b ? <button type="button" className="lk" disabled={va} onClick={() => haz(o.b[1])}>{textoCrew(o.b[0])}</button> : null}</li>)}</ul>
+          : <p>Nadie espera respuesta y la gente compite.</p>}
+        <h3 className="gr">Qué puede cada rango</h3>
+        <dl className="cm-rgs">{PERMISOS.map((f) => <div key={f[0]}><dt>{f[0]}</dt><dd>{quienPuede(f)}</dd></div>)}</dl>
+      </>
+    );
   } else if (t === 'sal') {
     const otros = gente.filter(([k]) => k !== mia.de);
     panel = cerrar ? (
@@ -200,14 +239,14 @@ export function ManejarCrew({ liga, ir, seccion = '', children }) {
       </>
     ) : (
       <>
-        <h3 className="gr">Si te vas</h3>
-        <p>{otros.length ? 'Primero le pasas el mando a alguien. Elige a quién.' : 'No queda nadie más: la puedes cerrar.'}</p>
+        <h3 className="gr">{mod ? 'Quién la lidera' : 'Si te vas'}</h3>
+        <p>{mod ? (otros.length ? 'Elige quién la lidera desde ahora.' : 'No hay nadie más a quien pasársela.') : otros.length ? 'Primero le pasas el mando a alguien. Elige a quién.' : 'No queda nadie más: la puedes cerrar.'}</p>
         {otros.length ? (
           <>
             <div className="cm-rp">{otros.map(([k]) => <button key={k} type="button" aria-pressed={aQuien === k} onClick={() => setAQuien(aQuien === k ? '' : k)}><Cara className="cm-c" k={k} t={0} /><b>{liga.nombreDe(k, '')}</b></button>)}</div>
             <div className="cm-bo"><Boton tono="n" chico cargando={va} disabled={!aQuien} onClick={() => hacer({ accion: 'lider', a: aQuien }, 'Ahora lidera ' + liga.nombreDe(aQuien, '') + '.')}>{aQuien ? 'Pasarle el mando a ' + liga.nombreDe(aQuien, '') : 'Pasar el mando'}</Boton></div>
           </>
-        ) : <div className="cm-bo"><button type="button" className="lk" onClick={() => setCerrar(true)}>Cerrar la crew</button></div>}
+        ) : mod ? null : <div className="cm-bo"><button type="button" className="lk" onClick={() => setCerrar(true)}>Cerrar la crew</button></div>}
       </>
     );
   }
@@ -227,7 +266,8 @@ export function ManejarCrew({ liga, ir, seccion = '', children }) {
         </div>
       </div></section></>}
       <section className="cm-m cm-co" aria-labelledby="cmu0"><div className="an">
-        <h2 className="gr" id="cmu0">Te toca a ti</h2>
+        <h2 className="gr" id="cmu0">{mod ? 'Como Mod' : 'Te toca a ti'}</h2>
+        {mod ? <p className="cm-mu">No es tu crew. Lo que cambies se guarda al momento, y los cambios de gente, nombre y escudo quedan anotados con tu nombre.</p> : null}
         <ul className="cm-cj">{pendientes.map((p) => <li key={p[3]}><b className="gr">{p[0]}</b><p>{p[1]}</p><Boton tono="n" chico onClick={() => ve(p[3])}>{p[2]}</Boton></li>)}</ul>
       </div></section>
       {children}
@@ -236,8 +276,6 @@ export function ManejarCrew({ liga, ir, seccion = '', children }) {
         <div className="cm-aj">
           <div className="li" role="group" aria-label="Qué quieres cambiar">
             {TABS.map(([k, tx]) => <button key={k} type="button" aria-pressed={k === t} onClick={() => { setTab(k); setMsg(''); setCerrar(false); }}>{tx}{k === 'ped' && pedidos.length ? <i>{pedidos.length}</i> : null}</button>)}
-            {/* los consejos y los permisos de los colíderes sigue en los ajustes de siempre */}
-            <button type="button" onClick={() => ir('crew/' + encodeURIComponent(c.id) + '/ajustes')}>Más ajustes</button>
           </div>
           <div className="pn" id="cmap" aria-live="polite">
             {panel}

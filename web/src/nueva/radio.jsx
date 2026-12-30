@@ -131,6 +131,9 @@ function entra(e, dos) {
   }
 }
 const chico = () => W.innerWidth <= 740;
+// laptop de pantalla baja (1366×768): con el nombre al lado tapaba el botón principal de siete páginas («Comprar», «Abrir mi
+// enlace»). Ahí va como en el celular, sólo el círculo y pegada al borde; al pasar por encima sale el nombre
+const bajo = () => !chico() && W.innerHeight < 820;
 
 export default function Radio({ liga, ir, conBarra, alMover }) {
   const [R, setR] = useState(null);
@@ -218,7 +221,7 @@ export default function Radio({ liga, ir, conBarra, alMover }) {
   const acomoda = useCallback(() => {
     const e = n.current;
     if (!e) return;
-    const h = e.offsetHeight, y = chico() ? 84 : 22, nv = e.closest('.nv');
+    const h = e.offsetHeight, y = chico() ? 84 : bajo() ? 12 : 22, nv = e.closest('.nv');
     setY({ y, su: true });
     if (nv) nv.style.setProperty('--ra', y + h + 'px');
     if (alMover) alMover({ izq: true, y, h });
@@ -226,7 +229,11 @@ export default function Radio({ liga, ir, conBarra, alMover }) {
   useEffect(() => { const e = n.current, nv = e && e.closest('.nv'); return nv ? () => nv.style.removeProperty('--ra') : undefined; }, [hay]);
   useLayoutEffect(() => { acomoda(); W.addEventListener('resize', acomoda); return () => W.removeEventListener('resize', acomoda); }, [acomoda, hay]);
   useEffect(() => { if (!hay) { if (alMover) alMover(null); return undefined; } const t = requestAnimationFrame(() => setYa(true)); return () => cancelAnimationFrame(t); }, [hay, alMover]);
-  const vista = vi || (chico() ? 'c' : 'n');
+  // el nombre sale 7 s cuando empieza una canción y se recoge: quieto al costado pisaba «Comprar» y «Compartir» también en
+  // pantallas grandes. Con el mouse encima vuelve, y quien eligió «Con nombre» lo ve siempre
+  const [recien, setRecien] = useState(true);
+  useEffect(() => { setRecien(true); const t = setTimeout(() => setRecien(false), 7000); return () => clearTimeout(t); }, [src, hay]);
+  const vista = vi || (chico() || bajo() || !recien ? 'c' : 'n');
   useLayoutEffect(() => {
     const e = n.current;
     if (!e) return;
@@ -296,8 +303,8 @@ export default function Radio({ liga, ir, conBarra, alMover }) {
             <button type="button" className="u-pu" aria-label="Cómo la ves" title="Cómo la ves" aria-expanded={aj} aria-controls="ulr-vi" onClick={() => setAj((v) => !v)}><Sv d={I.aj} /></button>
           </div>
           <div className="u-vi" id="ulr-vi" role="group" aria-label="Cómo la ves">
-            <button type="button" data-r="vi" aria-pressed={vista === 'n'} onClick={() => { setVi('n'); L('vista', 'n'); }}><i className="u-m1" />Con nombre</button>
-            <button type="button" data-r="vi" aria-pressed={vista === 'c'} onClick={() => { setVi('c'); L('vista', 'c'); }}><i />Sólo círculo</button>
+            <button type="button" data-r="vi" aria-pressed={vi === 'n'} onClick={() => { setVi('n'); L('vista', 'n'); }}><i className="u-m1" />Con nombre</button>
+            <button type="button" data-r="vi" aria-pressed={vi !== 'n'} onClick={() => { setVi('c'); L('vista', 'c'); }}><i />Sólo círculo</button>
           </div>
         </div>
       </aside>

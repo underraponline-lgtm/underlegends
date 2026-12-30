@@ -17,6 +17,7 @@ import { RANURA_FX, cartaDeFx, pedirArte } from '../../puesto.js';
 import { arteFondo, avatar, nombre, vista } from '../../tienda_vista.js';
 import { armarReal } from './tienda_vis.jsx';
 import { Boton, Cara } from '../piezas.jsx';
+import { entran, trasAcomodar } from '../medida.js';
 import { MARCOS, RR, nTag, tagsDe } from './inv_opciones.js';
 import { ColorNombre, PremiumGuardado } from './pase_premium.jsx';
 import { W, img } from './pase_util.jsx';
@@ -108,16 +109,14 @@ export function Inventario({ liga, dc, carta0, ranura0, ir, M: pase }) {
       const pon = (x, k, v) => { if (x.style.getPropertyValue(k) !== v) x.style.setProperty(k, v); };
       const E = [...h.querySelectorAll('.mz')].map((m) => [m, m.clientWidth]);
       const C = [...h.querySelectorAll('.itc')].map((x) => [x, x.parentElement.clientWidth, x.firstElementChild ? x.firstElementChild.offsetWidth || 90 : 0]);
-      const V = [...h.querySelectorAll('.vn')].map((v) => [v.querySelector('.ta-nom'), v.clientWidth - 4]).filter((x) => x[0]);
+      const V = [...h.querySelectorAll('.vn')].map((v) => [v.querySelector('.ta-nom'), v.clientWidth - 4, 0, 9]).filter((x) => x[0]);
       E.forEach(([m, w]) => { if (w) pon(m, '--e', (w / 320).toFixed(4)); });
       C.forEach(([x, w, b]) => { if (b && w) pon(x, '--ic', Math.min(1.75, (w - 18) / b).toFixed(3)); });
-      V.forEach(([n]) => { if (n.style.fontSize) n.style.fontSize = ''; });
-      V.map(([n, w]) => { const s = n.scrollWidth; return [n, w > 0 && s > w ? Math.max(9, (parseFloat(W.getComputedStyle(n).fontSize) * w) / s).toFixed(1) + 'px' : '']; })
-        .forEach(([n, z]) => { if (z) n.style.fontSize = z; });
+      entran(V);
     };
-    mide();
+    const no = trasAcomodar(raiz.current, mide);
     W.addEventListener('resize', mide);
-    return () => W.removeEventListener('resize', mide);
+    return () => { no(); W.removeEventListener('resize', mide); };
   });
 
   const yo = yo0 ? (esDueno && !todo ? Object.assign({}, yo0, { dueno: false }) : yo0) : {};

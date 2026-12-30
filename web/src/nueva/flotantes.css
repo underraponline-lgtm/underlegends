@@ -265,7 +265,7 @@
 .nv-fl .ulr .u-es{display:grid;place-items:center;width:44px;height:54px;flex:none}
 .nv-fl .ulr:is(.u-su:not(.u-ab),.u-ab:not(.u-su)) .u-es svg{transform:scaleY(-1)}
 }
-@media(max-width:740px){
+@media(max-width:740px),(min-width:741px) and (max-height:819px){
 .nv-fl .ulr{--d:52px;--w:min(276px,calc(100vw - 104px));left:14px}
 .nv-fl .ulr.u-de{right:14px}
 .nv-fl .ulr-b .u-ft{border-width:3px;box-shadow:3px 4px 0 rgba(3,3,4,.7)}
@@ -277,6 +277,7 @@
 .nv-fl .ulr-c{top:52px}
 .nv-fl .ulr.u-su .ulr-c{bottom:52px}
 }
+@media(min-width:741px) and (max-height:819px){.nv-fl .ulr{left:8px}.nv-fl .ulr.u-de{right:8px}}
 @media(max-height:480px){
 .nv-fl .ulr-c .u-vi [data-r=la]{display:none}
 }
@@ -437,3 +438,9 @@
 .nv-fl .ge-t{display:grid;gap:10px;margin-top:14px}
 .nv-fl .ge-t span{display:block;font-weight:700;margin-bottom:6px}
 .nv-fl .ge-t input{width:100%;min-height:48px;padding:0 12px;background:#24242c;color:#fff;border:2px solid #6d6d7a;font:600 16px/1.2 Archivo}
+/* bajando por la página, donde no hay margen para ellos (celular, tableta y laptop): se guardan en el regalo (`useBajando`) */
+@media(max-width:1519px){
+.nv-fl .cir{transition:opacity .16s,transform .2s var(--sale,ease-out),visibility 0s;transform-origin:50% 100%}
+.nv-fl .cir.guar{opacity:0;visibility:hidden;transform:translateY(64px) scale(.6);transition:opacity .16s,transform .2s var(--sale,ease-out),visibility 0s .2s}
+}
+@media(prefers-reduced-motion:reduce){.nv-fl .cir,.nv-fl .cir.guar{transform:none;transition:none}}

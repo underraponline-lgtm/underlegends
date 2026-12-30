@@ -37,3 +37,24 @@
 # hasta 7 días en llegarle a quien ya lo tenía (los nombres son beatmaker-título: rehacerlo es raro)
 /beats/*
   Cache-Control: public, max-age=604800
+
+# 🖼️ las escenas, las banderas y las letras (30/12/2026, Dlx: «que no se demore bastante en cargar a todo tipo de dispositivos»): Pages las
+# servía con `max-age=0`, y cada visita volvía a preguntar por cada una antes de pintarla. Un día (las letras, un mes: no cambian). Una
+# imagen rehecha con el MISMO nombre tarda hasta un día en llegarle a quien ya la tenía.
+# ⚠️ El CÓDIGO no va acá: una pieza que falta la contesta `index.html`, y guardada un día dejaría la página rota para esa persona
+/escenas/*
+  Cache-Control: public, max-age=86400
+/banderas/*
+  Cache-Control: public, max-age=86400
+/vsfondos/*
+  Cache-Control: public, max-age=86400
+/sin_foto/*
+  Cache-Control: public, max-age=86400
+/logos/*
+  Cache-Control: public, max-age=3600
+/logos_sv/*
+  Cache-Control: public, max-age=3600
+/nueva/f/*
+  Cache-Control: public, max-age=2592000
+/inicio/f/*
+  Cache-Control: public, max-age=2592000

@@ -2,7 +2,7 @@
 // cuál viste, recargar sola al volver); aquí va su forma: una cinta de papel abajo, al centro (en el celular, arriba), que no tapa los botones flotantes
 // ni mueve la página. Una vez por versión, y nunca encima de un video (las reglas de YouTube).
 import { esQuieta } from './rutas.js';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usarCss } from '../css.js';
 import { hayQueRecargar, leerVista, limpio, guardarVista, recargarVersion, useVersion } from '../novedad.jsx';
 import { nuevaQue } from '../liga.js';
@@ -24,12 +24,19 @@ export default function Version({ ruta, ir }) {
   const c = useVersion();
   const [cerrada, setCerrada] = useState('');
   const [va, setVa] = useState(false);
-  if (!c || esQuieta(ruta) || ['videos', 'reels'].includes(ruta.pagina)) return null;
-  const vista = leerVista();
-  if (cerrada === c.version || (vista && !nuevaQue(c.version, vista))) return null;
-  const recargar = hayQueRecargar(c);
+  const vista = leerVista(), recargar = !!c && hayQueRecargar(c);
   // 🪟 el Lobby ya tiene su ventana del día: ahí sólo sale si hay que recargar; lo que cambió, en la página que abra después
-  if (!recargar && (ruta.pagina || 'lobby') === 'lobby') return null;
+  const sale = !!c && !esQuieta(ruta) && !['videos', 'reels'].includes(ruta.pagina) && cerrada !== c.version
+    && !(vista && !nuevaQue(c.version, vista)) && (recargar || (ruta.pagina || 'lobby') !== 'lobby');
+  // en el celular va arriba, sobre las pestañas de la sección: lo que sólo cuenta algo se va solo a los 8 s (sigue en el
+  // Changelog). El de recargar se queda: sin eso la página puede estar vieja
+  const solo = sale && !recargar ? c.version : '';
+  useEffect(() => {
+    if (!solo) return undefined;
+    const t = setTimeout(() => { guardarVista(solo); setCerrada(solo); }, 8000);
+    return () => clearTimeout(t);
+  }, [solo]);
+  if (!sale) return null;
   const cerrar = () => { guardarVista(c.version); setCerrada(c.version); };
   return (
     <aside className="nvv" role="status">

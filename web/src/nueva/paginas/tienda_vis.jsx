@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { limpio } from '../../liga.js';
 import { armarX, arteFondo, avatar, nombre, vista } from '../../tienda_vista.js';
 import { W, pts } from './tienda_util.jsx';
+import { entran, trasAcomodar } from '../medida.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const Html = ({ c, h }) => <span className={c} dangerouslySetInnerHTML={{ __html: h || '' }} />;
@@ -63,14 +64,11 @@ export function mide(h) {
   if (!h) return;
   // ⚠️ PRIMERO SE LEE TODO Y DESPUÉS SE ESCRIBE TODO. Leer un tamaño después de escribir otro obliga a acomodar la página entera, y acá
   // pasaba una vez por pieza: 2,7 segundos al abrir la Tienda en un celular normal (30/12/2026)
-  const letra = (t, m, w, q) => (m && w > m ? ((parseFloat(W.getComputedStyle(t).fontSize) * m) / w - q).toFixed(1) + 'px' : '');
   const E = [...h.querySelectorAll('.mz')].map((m) => [m, m.clientWidth]);
   const V = [...h.querySelectorAll('.vn')].map((v) => [v.querySelector('.ta-nom'), Math.floor(v.clientWidth * 0.88)]).filter((x) => x[0] && x[1]);
-  const Y = [...h.querySelectorAll('.yt h3')];
+  const Y = [...h.querySelectorAll('.yt h3')].map((t) => [t, t.clientWidth, 0.5]);
   E.forEach(([m, w]) => { const e = (w / 320).toFixed(4); if (w && m.style.getPropertyValue('--e') !== e) m.style.setProperty('--e', e); });
-  V.map((x) => x[0]).concat(Y).forEach((t) => { if (t.style.fontSize) t.style.fontSize = ''; });
-  const L = V.map(([t, m]) => [t, letra(t, m, t.scrollWidth, 0)]).concat(Y.map((t) => [t, letra(t, t.clientWidth, t.scrollWidth, 0.5)]));
-  L.forEach(([t, z]) => { if (z) t.style.fontSize = z; });
+  entran(V.concat(Y));
 }
 
 // 🧊 LO QUE NO MIRAS NO SE MUEVE: en las grillas sólo se anima la pieza elegida o la que señalas; las demás quedan en un cuadro
@@ -95,7 +93,13 @@ function fija(b, viva, movil) {
 }
 /** Mide y congela después de cada dibujo, y al cambiar el ancho */
 export function useTiendaViva(raiz, movil) {
-  useLayoutEffect(() => { mide(raiz.current); });
+  useLayoutEffect(() => trasAcomodar(raiz.current, () => mide(raiz.current)));
+  useEffect(() => {
+    const F = document.fonts, f = () => mide(raiz.current);
+    if (!F || !F.addEventListener) return undefined;
+    F.addEventListener('loadingdone', f);
+    return () => F.removeEventListener('loadingdone', f);
+  }, [raiz]);
   useEffect(() => {
     const h = raiz.current;
     if (!h || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches)) return undefined;

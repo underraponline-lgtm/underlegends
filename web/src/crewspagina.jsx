@@ -22,7 +22,8 @@ import { CrewCirculo } from './arriba.jsx';
 import { escudoDe, tinta } from './escudo.jsx';
 import { razonesCrew } from './parati.js';
 import { crewsAbiertas, notaTarjeta, accionCrew, armarCrews as armar, cierreCrews, errorCrew, faltaCierre, pedirCrews, pedirMia, ptsSemana, useCrews } from './crews.js';
-import { Anillo, CrearCrew, EntrarDeNuevo, TierChip, consejosCrew } from './crewpanel.jsx';
+import { Anillo, CrearCrew, EntrarDeNuevo, TierChip } from './crewpanel.jsx';
+import { consejosCrew } from './crew_consejos.js';
 import CSS_PAGINA from './css/crews.css?inline';
 import { usarCss } from './css.js';
 

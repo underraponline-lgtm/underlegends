@@ -19,6 +19,7 @@ import { Ruleta, RuletaChica } from './ruleta.jsx';
 import { useRacha } from '../racha.js';
 import { Cara, Escudo, Foto } from './piezas.jsx';
 import { gpsGuardado, km } from './paginas/plazas_util.jsx';
+import { useAncha } from './paginas/comunidad_util.jsx';
 import Radio from './radio.jsx';
 
 const W = typeof window !== 'undefined' ? window : {};
@@ -149,6 +150,29 @@ export const Obj = ({ x, onClick }) => (
   <button type="button" data-c={x.id} aria-label={x.al} onClick={onClick}><span className="cr-d">{x.dib}</span><b>{x.et}</b>{x.n ? <i>{x.n}</i> : null}</button>
 );
 
+/** Bajando por la página, `true`: donde no hay margen (celular, tableta y laptop) lo que tienes ahora se guarda en el regalo y vuelve al subir o
+ *  arriba de todo. Quietos en su columna cortaban el texto del borde derecho en 29 de 31 páginas y tapaban «Anotarme» (medido a 390×660, 30/12/2026) */
+function useBajando(activo) {
+  const [g, setG] = useState(false);
+  useEffect(() => {
+    if (!activo) { setG(false); return undefined; }
+    let ancla = W.scrollY, va = false, q = 0;
+    const f = () => {
+      if (q) return;
+      q = requestAnimationFrame(() => {
+        q = 0;
+        const y = W.scrollY;
+        ancla = va ? Math.max(ancla, y) : Math.min(ancla, y);
+        const x = y > 60 && (va ? ancla - y < 40 : y - ancla > 24);
+        if (x !== va) { va = x; ancla = y; setG(x); }
+      });
+    };
+    W.addEventListener('scroll', f, { passive: true });
+    return () => { W.removeEventListener('scroll', f); cancelAnimationFrame(q); };
+  }, [activo]);
+  return g;
+}
+
 export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   usarCss('n-flotantes', css);
   const lobby = !!ruta && ruta.nombre === 'lobby';
@@ -166,6 +190,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   const [R, setR] = useState(null);
   const [ra, setRa] = useState(null);
   const [ce, setCe] = useState(() => W.innerWidth <= 740);
+  const justo = !useAncha(1520);     // sin margen a los costados: la columna cae encima de la página
   const raiz = useRef(null), flo = useRef(null), fijo = useRef(false), t1 = useRef(0);
   useEffect(() => { const f = () => setCe(W.innerWidth <= 740); W.addEventListener('resize', f); return () => W.removeEventListener('resize', f); }, []);
   const r2 = (liga.d && liga.d.r2) || '';
@@ -217,7 +242,7 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   const raton = (f) => (e) => { if (e.pointerType === 'mouse') f(e); };
   const entraR = raton(() => { clearTimeout(t1.current); if (!gr) t1.current = setTimeout(() => setGr(true), 120); });
   const saleR = raton(() => { clearTimeout(t1.current); if (!fijo.current) t1.current = setTimeout(guarda, 340); });
-  const cuantos = gru.length;
+  const guar = useBajando(ce || (justo && !lobby)), lista = guar ? der.concat(gru) : gru, cuantos = lista.length;
   const pasaRa = useCallback((x) => setRa((a) => (JSON.stringify(a) === JSON.stringify(x) ? a : x)), []);
   const X = useAjx();
   // «Esconder los círculos flotantes» (Ajustes → Accesibilidad): nada flota. La radio también se apaga sola desde «Radio»
@@ -226,13 +251,13 @@ export default function Flotantes({ liga, dc, ir, ruta, onRedes, conUlaya }) {
   return (
     <div className={'nv-fl' + (lobby ? ' f-lob' : conUlaya ? ' f-ula' : '')} ref={raiz}>
       {X.noradio ? null : <Radio liga={liga} ir={ir} conBarra={lobby} alMover={pasaRa} />}
-      {der.length ? <aside className={'cir' + (!ce && !lobby ? ' fila' : '')} aria-label="Lo que tienes ahora">{der.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
+      {der.length ? <aside className={'cir' + (!ce && !lobby ? ' fila' : '') + (guar ? ' guar' : '')} aria-label="Lo que tienes ahora">{der.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
       {izq.length ? <aside className="cir iz" aria-label="Lo que tienes ahora" style={{ bottom: abajoIzq }}>{izq.map((x) => <Obj key={x.id} x={x} onClick={usa(x)} />)}</aside> : null}
       <aside ref={flo} className={'flo' + (gr ? ' f-gr' : '')} aria-label="Tus premios y traer gente" onPointerEnter={entraR} onPointerLeave={saleR}>
         <button type="button" className="f-g" aria-expanded={gr} aria-label={cuantos ? 'Tus premios de hoy, faltan ' + cuantos : 'Tus premios de hoy'}
           onClick={() => { clearTimeout(t1.current); setInv(null); if (gr && fijo.current) { guarda(); return; } fijo.current = true; setGr(true); }}>{REGALO}<Equis /><i className="f-n" hidden={!cuantos}>{cuantos}</i></button>
         <div className="f-gs"><ul>
-          {gru.map((x) => <li key={x.id} className="cr-x"><Obj x={x} onClick={usa(x)} /></li>)}
+          {lista.map((x) => <li key={x.id} className="cr-x"><Obj x={x} onClick={usa(x)} /></li>)}
           <li><button type="button" className="f-b" data-f="invita" aria-expanded={!!inv} aria-label="Invita. Trae a alguien y ganan los dos" onClick={(e) => { fijo.current = true; if (inv) setInv(null); else verInv(e.currentTarget); }}><span className="f-o">{BOLETO('+500')}</span><span className="f-l">Invita</span></button></li>
           {onRedes ? <li><button type="button" className="f-b" data-g="n" aria-label="Síguenos y abre un cofre" onClick={() => { guarda(); onRedes(); }}><span className="f-o">{drop}</span><span className="f-l">Síguenos</span></button></li> : null}
         </ul></div>

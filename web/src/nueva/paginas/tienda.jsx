@@ -34,6 +34,7 @@ import { W, accionTienda, compraDe, entrar, errorTienda, esGratis, hastaDia, med
 import { Bt, Lk, VFoto, Vis, armarReal, useMovil, useTiendaViva } from './tienda_vis.jsx';
 import { tagPropio } from './cuenta_util.jsx';
 
+const PUERTAS = [['Tienda', 'tienda'], ['Pase', 'pase'], ['Misiones', 'pase/misiones'], ['Drops', 'pase/drops'], ['Inventario', 'inventario']];
 const PAPEL = ['mural', 'ia-lluvia', 'mercado'];
 
 /** 🧩 El lugar de los premios por seguir las redes: la ventana y sus datos son de `../redes_premio.jsx`. Apagado, no se dibuja */
@@ -269,6 +270,9 @@ export default function Tienda({ liga, ruta, ir }) {
   return (
     <main className="tt" id="tdm" ref={raiz} style={fondos}>
       {S.modo ? <div className="an tt-mod"><p role="status">{S.modo === 'prueba' ? 'Mods: lo tienes todo, de mentira. Póntelo para verlo; no se compra ni se guarda nada.' : S.modo === 'dinero' ? 'Mods: dinero de prueba. Lo que compres es de mentira y se va cuando lo apagues.' : 'Mods: ves la Tienda como alguien sin Premium. Aquí no se compra nada.'}</p></div> : null}
+      {/* en el celular, las mismas puertas que Pase, Misiones, Drops e Inventario: al venir de una de ellas desaparecían. En computadora
+          están en el menú de arriba (30/12/2026) */}
+      <nav className="td-nv gr" aria-label="La Tienda y lo tuyo">{PUERTAS.map(([t, a]) => <a key={a} href={'#/' + a} aria-current={a === 'tienda' ? 'page' : undefined} onClick={(e) => { e.preventDefault(); if (a !== 'tienda') ir(a); }}>{t}</a>)}</nav>
       <section className="td-h" id="arriba" aria-labelledby="tdh1"><img className="td-fo" src={w + 'mercado.webp'} alt="" /><div className="an td-hg"><Yo T={T} k="h" /><div className="td-de">
         <div className="td-dt"><h1 className="gr" id="tdh1">Tienda</h1><div className="td-pu" id="tdpu">{S.anon ? <><p><b>5.000 puntos</b> de regalo al entrar. Pruébate todo sin cuenta.</p><Lk onClick={entrar}>Entrar con tu cuenta</Lk></> : (
           <><span className="td-sa"><img src={w + 'k-pdt.webp'} alt="" width="52" height="52" /><b className="gr">{pts(yo.saldo)}</b><span>Puntos<br />de Tienda</span></span>

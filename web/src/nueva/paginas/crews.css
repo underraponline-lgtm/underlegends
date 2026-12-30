@@ -361,3 +361,12 @@
 .cm-pq2>*>span:last-child{overflow-wrap:normal}
 /* el botón de tu crew en una sola línea: partido en dos, su flecha quedaba debajo de los flotantes */
 @media(max-width:740px){.cm-ci2 .cm-bo .bt{white-space:nowrap;font-size:min(7.2vw,28px);max-width:100%}}
+/* «Consejos y rangos» de Manejar la crew (30/12/2026): lo que decían los ajustes de antes */
+.cm-aj .pn .cm-tp{list-style:none;width:100%;border-top:3px solid #0b0b0d}
+.cm-aj .pn .cm-tp li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid #b9b9bd}
+.cm-aj .pn .cm-tp li>div{flex:1 1 280px;min-width:0}.cm-aj .pn .cm-tp b{font-size:19px;line-height:1.2}.cm-aj .pn .cm-tp p{margin-top:3px;font-size:17px}
+.cm-aj .pn .cm-tp .lk{min-height:44px;flex:none}
+.cm-aj .pn .cm-rgs{width:100%;border-top:3px solid #0b0b0d}
+.cm-aj .pn .cm-rgs div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 20px;padding:11px 0;border-bottom:1px solid #b9b9bd;font-size:17px;line-height:1.35}
+.cm-aj .pn .cm-rgs dt{font-weight:800}.cm-aj .pn .cm-rgs dd{margin:0}
+@media(max-width:740px){.cm-aj .pn .cm-rgs div{grid-template-columns:1fr}}

@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react';
 import { Cara, Hoja, Vacio, escena } from '../piezas.jsx';
 import { usarCss } from '../../css.js';
 import maq from './cuenta_tag_maq.css?inline';
+import css from './cuenta_tag.css?inline';
 import { num } from '../../liga.js';
 import { tagPropio, useTagPropio } from './cuenta_util.jsx';
 import { abrirPremium } from '../premium.jsx';
@@ -97,6 +98,7 @@ function pintar(u, color, historia) {
 
 export default function TagPropio({ liga, dc, ir }) {
   usarCss('n-tag', maq);
+  usarCss('n-tag-2', css);
   const [T, repinta, reintentar] = useTagPropio(dc);
   const [abre, setAbre] = useState(false);    // los cuatro de ejemplo, destapados
   const [tanda, setTanda] = useState(0);

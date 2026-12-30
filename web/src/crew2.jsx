@@ -18,7 +18,8 @@ import { CrewCirculo } from './arriba.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { notaTarjeta, ROL_NOMBRE, cierreCrews, crewViva, faltaCierre, pedirCrews, pedirMia, ponerModCrew, useCrews } from './crews.js';
 import { useModsEstado, useQuienMod } from './mods.js';
-import { Anillo, EntrarCrew, PanelCrew, TierChip, consejosCrew } from './crewpanel.jsx';
+import { Anillo, EntrarCrew, PanelCrew, TierChip } from './crewpanel.jsx';
+import { PERMISOS, consejosCrew } from './crew_consejos.js';
 import { Gente, Otros, Portada } from './entidad2.jsx';
 import CSS_ENT from './css/entidad2.css?inline';
 import CSS_PAGINA from './css/crew2.css?inline';
@@ -463,10 +464,6 @@ function LoQuePaso({ liga, T, viva, solo }) {
 // ═══ LOS AJUSTES ═════════════════════════════════════════════════════════════════════════════════════════════════════
 // 🔐 Quién puede qué, en palabras (los permisos viven en bot/crews.js `puede()`: esto sólo los muestra, y son fijos para
 // todas las crews, como dijo el research: la matriz de 16 casillas de World of Warcraft no)
-const PERMISOS = [['Invitar', 1, 1, 1, 0], ['Aceptar pedidos', 1, 1, 0, 0], ['Elegir representantes', 1, 1, 0, 0],
-  ['Cambiar rangos y sacar', 1, 'a Veteranos y Miembros', 0, 0], ['Nombre, logo, lema y cómo se entra', 1, 0, 0, 0],
-  ['Pasar el liderazgo y cerrar', 1, 0, 0, 0]];
-
 export function AjustesCrew({ liga, id, sec }) {
   const { mia: mia0, todas, todasNo, miaNo, miaFallo, miaMod, miaModNo } = useCrews();
   // 🙋 que se entere cuando llegan los perfiles (18/11/2026): `consejosCrew()` lee la fila entera de cada uno

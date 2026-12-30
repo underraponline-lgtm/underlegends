@@ -10,7 +10,7 @@
 // ⚠️ Ningún color de rango, de división ni de servidor vive en ranking.css: salen de `liga.d.rangos`, `liga.d.div.c` y
 // `liga.svs`, y se ponen en línea.
 import { ver as ver_ } from '../../visto.js';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, startTransition, useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import css from './ranking.css?inline';
 import { Boton, Vacio, Bandera, escena } from '../piezas.jsx';
@@ -27,6 +27,7 @@ import { pedirLigas } from '../../ligas_datos.js';
 import { bajarGlobal, globalListo } from '../../global_datos.js';
 import { Carta, Quien, actDe, cartaDe, diaMes, coma, de, destino, duDe, evcDe, idDe, medallero, mil, nombrePais, ordenOsv, pl, rch, req, reyes, rgDe, semDe, tieneCarta, wrDe } from './ranking_util.jsx';
 import { useAltoDe } from '../alto.jsx';
+import { PorPartes, cargando as enCarga, libre, noLibre } from '../partes.jsx';
 import { loDeLigas, tablasDeLigas } from './ranking_ligas.js';
 
 // 📈 semana a semana, de `/api/semanas` (`useSemanas()` de ranking.jsx): una vez por visita; lo que falla no se guarda
@@ -154,7 +155,7 @@ function paisesDe(c) {
     });
   }
   const G = {};
-  R[cat].L(c).forEach((f) => { if (f.cc && f.p) (G[f.cc] = G[f.cc] || []).push(f); });
+  tablaDe(R[cat], c).forEach((f) => { if (f.cc && f.p) (G[f.cc] = G[f.cc] || []).push(f); });
   return Object.keys(G).map((cc) => {
     const xs = G[cc], v = xs.map(VALOR[cat]).sort((a, b) => b - a).slice(0, 5);
     const pts = xs.length >= 5 ? v.reduce((a, b) => a + b, 0) / 5 : 0;
@@ -170,7 +171,7 @@ const R = {
     t: 'Temporada', s: 'Quién hizo más', c: 'v', q: (c) => '¿Quién hizo más en la ' + (c.liga.temp || 'temporada') + '?', carta: 'temporada',
     L: (c) => { const L = gente(c.liga.d.tabla || []); L.forEach((f) => { f.p = f.fc ? 0 : f.pos || 0; }); return L; },
     v: (f) => num(f.ovr || 0), u: 'OVR', chico: (f) => mil(f.pts || 0) + ' puntos',
-    d: (f, c) => (c.sem ? (semDe(c.sem, f.k) ? '+' + num(semDe(c.sem, f.k)) : '0') + ' esta semana' : mil(f.pts || 0) + ' puntos'),
+    d: (f, c) => (c.sem && semDe(c.sem, f.k) ? '+' + num(semDe(c.sem, f.k)) + ' esta semana' : mil(f.pts || 0) + ' puntos'),
     m: (f) => pl(f.ev || 0, 'evento') + ', ' + mil(f.pts || 0) + ' puntos',
     e: (L) => 'Suma todo lo que haces. ' + L[0].nn + ' va primero: compitió en ' + pl(L[0].ev || 0, 'evento') + '.',
     h: ['Puntos por cada evento, según tu puesto y cuánta gente fue', 'Tus podios y cuánto ganas', 'Lo que cobras en Se busca'],
@@ -261,7 +262,7 @@ const R = {
     q: (c) => (c.e.pm ? '¿Quién manda?' : '¿Qué país manda?'),
     g0: (c) => (c.e.pm ? '' : 'pais'), carta: (c) => de(R[c.e.pcat].carta, c), l: (c) => !c.e.pm,
     L: (c) => {
-      if (c.e.pm) { let i = 0; return R[c.e.pcat].L(c).filter((f) => f.cc === c.e.pais).map((f) => Object.assign({}, f, { p: f.fc || !f.p ? 0 : ++i })); }
+      if (c.e.pm) { let i = 0; return tablaDe(R[c.e.pcat], c).filter((f) => f.cc === c.e.pais).map((f) => Object.assign({}, f, { p: f.fc || !f.p ? 0 : ++i })); }
       return paisesDe(c);
     },
     v: (f, c) => (c.e.pm ? R[c.e.pcat].v(f, c) : f.pts ? (c.e.pcat === 'com' || c.e.pcat === 'glo' ? coma(f.pts) : num(f.pts)) : '–'),
@@ -413,8 +414,18 @@ function Botes({ cls, L, v, al, lab }) {
 }
 
 // la pregunta que contesta el ranking, sus selectores de adentro y cómo se cuenta (`pregunta()` del artifact)
+// 🧮 la tabla de un ranking se ordena una vez por cada `c` (los datos y lo elegido): la piden la página, los cuatro de arriba y las copias
+// escondidas que miden, y rehacerla en cada letra del buscador se notaba (30/12/2026)
+const YA = new WeakMap();
+function tablaDe(r, c) {
+  let m = YA.get(c);
+  if (!m) YA.set(c, m = new Map());
+  if (!m.has(r)) m.set(r, r.L(c));
+  return m.get(r);
+}
+
 function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
-  const L = reyes(r.L(c));
+  const L = reyes(tablaDe(r, c));
   const cargando = r.carga && r.carga(c);
   const expl = !cargando && L.length ? r.e(L, c) : '';
   const como = de(r.h, c) || [];
@@ -474,7 +485,8 @@ function Pregunta({ r, rk, c, cuenta, setCuenta, pon, listas, explica }) {
 // 📏 EL ALTO DE ARRIBA SE MIDE CON EL RANKING MÁS LARGO (`mide()` del artifact): cambiar de uno a otro no mueve nada, y el podio
 // crece hasta ese alto. Todas las preguntas se dibujan escondidas en la misma casilla y su alto va a `--hp`; con «Tu puesto» se hace
 // lo mismo y va a `--he` (29/12/2026: al cambiar de ranking el cuadro crecía o se achicaba y movía lo de abajo)
-function Medida({ c, hay, listas, al }) {
+// las dos copias escondidas se rehacen sólo si cambian los datos o lo elegido, no con cada cosa que se toca en la página
+const Medida = memo(({ c, hay, listas, al }) => {
   const ref = useRef(null);
   useAltoDe(ref, al);
   const nada = () => {};
@@ -486,18 +498,18 @@ function Medida({ c, hay, listas, al }) {
       {V.map(([key, id, cv]) => <Pregunta key={key} r={R[id]} rk={id} c={cv} cuenta={false} setCuenta={nada} pon={nada} listas={listas} explica={nada} />)}
     </div>
   );
-}
+}, (a, b) => a.c === b.c && a.al === b.al);
 
-function MedidaPelea({ c, hay, al, yoEn, ...x }) {
+const MedidaPelea = memo(({ c, hay, al, yoEn, ...x }) => {
   const ref = useRef(null);
   useAltoDe(ref, al);
   const ids = CUATRO.concat(MAS).filter((id) => hay(id) && (id !== 'glo' || c.G));
   return (
     <div className="kmd kmp" ref={ref} aria-hidden="true" inert="">
-      {ids.map((id) => [false, true].map((v) => <Pelea key={id + v} {...x} yoK={yoEn(de(R[id].g0, c))} c={c} r={R[id]} L={R[id].L(c)} como0={v} />))}
+      {ids.map((id) => [false, true].map((v) => <Pelea key={id + v} {...x} yoK={yoEn(de(R[id].g0, c))} c={c} r={R[id]} L={tablaDe(R[id], c)} como0={v} />))}
     </div>
   );
-}
+}, (a, b) => a.c === b.c && a.al === b.al && a.mira === b.mira && a.miraEst === b.miraEst && a.sesion === b.sesion);
 
 function Podio({ r, c, L, ir }) {
   const [mal, setMal] = useState([]);   // los logos y las fotos que no cargaron: va su cara
@@ -634,7 +646,7 @@ function CaraACara({ r, rk, c, f, yoK, mira, fondos, ir, explica, compartir, dij
   const t = !g0 && f.k ? liga.T[f.k] : null;
   const carta = de(r.carta, c);
   const cual = !g0 ? cartaDe(t || f, carta) : '';
-  const L = r.L(c);
+  const L = tablaDe(r, c);
   const mia = yoK ? L.find((x) => x.k === yoK) : null;
   const tu = yoK ? (g0 ? mia || null : liga.T[yoK] ? Object.assign({}, liga.T[yoK], mia || {}, { nn: limpio(liga.T[yoK].n) }) : null) : null;
   const yo_ = !!tu && tu.k === f.k;
@@ -784,7 +796,7 @@ export default function Ranking({ liga, ruta, ir }) {
   const hay = (id) => !R[id].hay || R[id].hay(c);
   const rk = hay(pedido) ? pedido : 'tem';
   const r = R[rk];
-  const L = useMemo(() => r.L(c), [r, c]);
+  const L = tablaDe(r, c);
   const tono = TONO[r.c];
   const g0 = de(r.g0, c);
   // quién eres en cada ranking: tú, tu crew o tu país
@@ -794,7 +806,7 @@ export default function Ranking({ liga, ruta, ir }) {
   // los cuatro de arriba: quién va primero en cada uno (el Global llega un poco después)
   const primeros = useMemo(() => {
     const o = {};
-    CUATRO.forEach((id) => { if ((id !== 'glo' || c.G) && (!R[id].hay || R[id].hay(c))) o[id] = reyes(R[id].L(c))[0] || null; });
+    CUATRO.forEach((id) => { if ((id !== 'glo' || c.G) && (!R[id].hay || R[id].hay(c))) o[id] = reyes(tablaDe(R[id], c))[0] || null; });
     return o;
   }, [c]);
 
@@ -812,6 +824,13 @@ export default function Ranking({ liga, ruta, ir }) {
   const [flechas, setFlechas] = useState([false, false]);
   const lista = useRef(null);
   const grilla = useRef(null);
+  // las copias que miden, con la pantalla de carga puesta, en otro rato: la tabla aparece antes. Sin ella (se vino de otra página), ya
+  const [copias, setCopias] = useState(() => !enCarga());
+  useEffect(() => {
+    if (copias) return undefined;
+    const t = libre(() => startTransition(() => setCopias(true)));
+    return () => noLibre(t);
+  }, [copias]);
   const abajo = useRef(null);
   const mas = useRef(null);
   useEffect(() => { setBus(''); setFsv(''); setFcc(''); setFtq(''); setTope(20); setSel(''); setCuenta(false); }, [rk, est.pm, est.pcat, est.pais, est.svr, est.asv, est.lg]);
@@ -858,7 +877,8 @@ export default function Ranking({ liga, ruta, ir }) {
   const tocar = (f) => setSel(angosto && sel === idDe(f) ? '' : idDe(f));
   const explica = (letra) => {
     setTj(letra);
-    setTimeout(() => { if (abajo.current && abajo.current.scrollIntoView) abajo.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30);
+    const va = (n) => { if (abajo.current && abajo.current.scrollIntoView) abajo.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); else if (n) setTimeout(() => va(n - 1), 80); };
+    setTimeout(() => va(12), 30);   // esa sección entra después que la tabla (`PorPartes`): si todavía no está, se la espera
   };
   const fondoDe = (f) => {
     if (g0 || rk === 'glo' || !f.k || !fondos) return '';
@@ -922,8 +942,8 @@ export default function Ranking({ liga, ruta, ir }) {
             <button type="button" className="kfa si" aria-label="Más rankings" tabIndex={-1} hidden={!flechas[1]} onClick={() => mas.current && mas.current.scrollBy({ left: mas.current.clientWidth * 0.7, behavior: 'smooth' })}><i /></button>
           </div>
           <div className="kgr" ref={grilla}>
-            <Medida c={c} hay={hay} listas={listas} al={alMedir} />
-            {!cargando && miraEst !== 'buscando' ? <MedidaPelea c={c} hay={hay} al={alMedirE} yoEn={yoEn} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
+            {copias ? <Medida c={c} hay={hay} listas={listas} al={alMedir} /> : null}
+            {copias && !cargando && miraEst !== 'buscando' ? <MedidaPelea c={c} hay={hay} al={alMedirE} yoEn={yoEn} mira={mirando} ponMira={ponMira} miraEst={miraEst} sesion={sesion} ir={ir} irAMiFila={irAMiFila} /> : null}
             <Pregunta r={r} rk={rk} c={c} cuenta={cuenta} setCuenta={setCuenta} pon={pon} listas={listas} explica={explica} />
             {R0.length ? <Podio key={rk + est.pm + est.pcat + est.pais + est.svr + est.asv + est.lg} r={r} c={c} L={L} ir={ir} />
               : <div className="kpo kpo0"><p>{cargando ? 'Cargando…' : (r.vacio && r.vacio(c)) || 'Todavía no hay nadie en este ranking.'}</p></div>}
@@ -974,7 +994,9 @@ export default function Ranking({ liga, ruta, ir }) {
         </div>
       </section>
 
-      <QueDice c={c} yo={yoF && liga.T[yoF.k] ? liga.T[yoF.k] : null} tj={tj} setTj={setTj} perf={perf} ir={ir} alRef={abajo} />
+      <PorPartes primero={0}>
+        <QueDice c={c} yo={yoF && liga.T[yoF.k] ? liga.T[yoF.k] : null} tj={tj} setTj={setTj} perf={perf} ir={ir} alRef={abajo} />
+      </PorPartes>
     </main>
   );
 }

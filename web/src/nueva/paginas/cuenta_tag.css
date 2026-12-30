@@ -1,0 +1,3 @@
+/* La página del tag: lo que se agrega a la maqueta. */
+/* en la computadora las reglas van al lado del formulario, debajo de los cuatro: a la derecha quedaba media pantalla en blanco (30/12/2026) */
+@media(min-width:900px){.tgp .co .cu{grid-row:1/4}.tgp .co .rg{grid-column:2;grid-row:4/7;margin-top:22px}}

@@ -4,7 +4,8 @@
 // (`ManejarCrew`, en `crews_manejar.jsx`).
 // Los números salen del ciclo (`liga.d.crews_tiers`: la semana, los días, los dúos y el cofre) y de la lista en vivo
 // (`useCrews()`: quién está, su rol y los respetos). ⚠️ Sin dato no hay pieza: nada se inventa.
-// Los ajustes de siempre (`crew/<id>/ajustes/…`) siguen aquí adentro, tal cual.
+// `crew/<id>/ajustes[/<sección>]` (la dirección de antes) es esta misma página con «Manejar la crew» abierta en esa pestaña; con
+// el lápiz de Mod prendido, también la de una crew ajena (30/12/2026: se veían los ajustes de la página de hoy, sin diseño).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { usarCss } from '../../css.js';
 import cssEnt from './perfiles_entidad.css?inline';
@@ -15,7 +16,7 @@ import { AltoFijo } from '../alto.jsx';
 import { limpio, num, quienMira } from '../../liga.js';
 import { ROL_NOMBRE, accionCrew, armarCrews, crewViva, errorCrew, linkCrew, pedirCrews, useCrews } from '../../crews.js';
 import { paraAbrir } from '../../crew_semana.jsx';
-import { AjustesCrew } from '../../crew2.jsx';
+import { useModsEstado, useQuienMod } from '../../mods.js';
 import { CrewReclama } from '../../regreso.jsx';
 import { usePerfilesLiga } from './eventos_util.jsx';
 import { Baldosa, EscudoCrew, Flecha, HUB, PartesComunidad, aspectoCrew, cls, copiar, enLetras, nombreCrew, portadaCrew, quieto } from './comunidad_util.jsx';
@@ -25,6 +26,8 @@ import { ManejarCrew } from './crews_manejar.jsx';
 import { textoCrew } from './crews_crear.jsx';
 
 const DIA = 86400000;
+/** Las secciones de los ajustes de antes, en las pestañas de `ManejarCrew` */
+const AJUSTES = { consejos: 'con', crew: 'nom', entrada: 'ent', invitar: 'inv', pedidos: 'ped', gente: 'gen', reps: 'rep', tarjeta: 'tar', yo: 'sal' };
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 /** «hoy», «ayer», «hace 4 días»… de una fecha sola (AAAA-MM-DD) */
 function hace(iso, ahora) {
@@ -190,6 +193,8 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
   const partes = (ruta && ruta.partes) || [];
   const { dc } = quienMira();
   const { mia, todas, todasNo } = useCrews();
+  // 🛠️ Owner o Admin con «Entrar como su Líder» prendido en el lápiz: maneja crews ajenas
+  const Q = useQuienMod(dc, (liga.yo && liga.yo.k) || (dc && dc.clave) || ''), M = useModsEstado(), comoMod = !!(Q.admin && M.crews);
   const P = usePerfilesLiga();
   const { va, msg, setMsg, hacer } = useHacer();
   const [saliendo, setSaliendo] = useState(false);
@@ -210,14 +215,6 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
   useEffect(() => { setSaliendo(false); setMsg(''); }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
   const noEsta = !!todas && !!reintento.current && (todas !== reintento.current || esperaFin);
 
-  if (partes[1] === 'ajustes') {
-    return (
-      <>
-        <p className="pf-an" style={{ padding: '18px 0 6px' }}><button type="button" className="pf-lk" onClick={() => ir('crew/' + encodeURIComponent(viva ? viva.id : id))}>Volver a la crew</button></p>
-        <div className="pf-hoy"><AjustesCrew liga={liga} id={id} sec={partes[2] || ''} /></div>
-      </>
-    );
-  }
   const volver = (
     <nav className="vol" aria-label="Dónde estás"><div className="an">
       <a className="gr" href="#/crews" onClick={(e) => { if (e.button || e.ctrlKey || e.metaKey) return; e.preventDefault(); ir('crews'); }}><Flecha izq />Crews</a>
@@ -238,6 +235,7 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
 
   const c = x.c, T = liga.d.crews_tiers && liga.d.crews_tiers.nombres ? liga.d.crews_tiers : null;
   const manda = x.mia && mia && (mia.rol === 'lider' || mia.rol === 'colider');
+  const enAj = partes[1] === 'ajustes', sec = enAj ? AJUSTES[partes[2]] || 'con' : '', modAj = enAj && comoMod && !x.mia;
   const as = aspectoCrew(c, x.logo), port = portadaCrew(liga, c);
   const otras = xs.filter((o) => o !== x && o.ks.length).sort((a, b) => b.semPts - a.semPts || b.pts - a.pts);
   const pasos = loQuePaso(liga, x, T);
@@ -284,11 +282,12 @@ export default function PerfilCrew({ liga, id: id0, ruta, ir }) {
                 </>
               )
             ) : <Entra x={x} mia={mia} dc={dc} ir={ir} adentro />}
+            {comoMod && !x.mia && !enAj ? <button type="button" className="lk" onClick={() => ir('crew/' + encodeURIComponent(c.id) + '/ajustes')}>Manejarla como Mod</button> : null}
           </div>
           {msg ? <p className="cm-mu" role="status">{msg}</p> : null}
         </div>
       </div></section>
-      {manda ? <ManejarCrew liga={liga} ir={ir}>{cuerpo}</ManejarCrew> : cuerpo}
+      {manda || modAj ? <ManejarCrew key={c.id + sec} liga={liga} ir={ir} seccion={sec} mod={modAj ? c.id : ''}>{cuerpo}</ManejarCrew> : cuerpo}
       <section className="cm-v" aria-labelledby="cmu4"><div className="an cm-pa3">
         {pasos.length ? <div><h2 className="gr" id="cmu4">Lo que pasó</h2><ul>{pasos.map((p) => <li key={p[0]}><b>{p[0]}</b><span>{p[1]}</span></li>)}</ul></div> : null}
         {otras.length ? (

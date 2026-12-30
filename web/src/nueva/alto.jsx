@@ -7,15 +7,25 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 // grilla, las copias quedaban una debajo de otra y el cuadro crecía 3.700 px (29/12/2026, Premios del mes).
 
 // Va con `class` y no con `className`: en una etiqueta propia React 18 escribe `classname`, que no pinta nada.
+// 👁️ uno solo mira todas las casillas: primero se leen todos los altos y después se ponen. Con uno por casilla, el alto que ponía la primera
+// obligaba a acomodar la página otra vez para medir la segunda (257 ms en el Ranking, 30/12/2026)
+const MIRADOS = new Map();
+let unRO = null;
+
 /** Avisa cuánto mide `ref`, ahora y cada vez que cambia. `justo`: sin el zoom de las pantallas anchas (el `offsetHeight` del artifact);
  *  sin eso, lo que se ve en la pantalla (su `getBoundingClientRect()`) */
 export function useAltoDe(ref, al, justo = false) {
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver !== 'function') return undefined;
-    const ro = new ResizeObserver(() => al(Math.ceil(justo ? el.offsetHeight : el.getBoundingClientRect().height)));
-    ro.observe(el);
-    return () => ro.disconnect();
+    MIRADOS.set(el, { al, justo });
+    if (!unRO) unRO = new ResizeObserver((xs) => {
+      const L = [];
+      xs.forEach(({ target: e }) => { const m = MIRADOS.get(e); if (m) L.push([m.al, Math.ceil(m.justo ? e.offsetHeight : e.getBoundingClientRect().height)]); });
+      L.forEach(([f, h]) => f(h));
+    });
+    unRO.observe(el);
+    return () => { MIRADOS.delete(el); unRO.unobserve(el); };
   }, [al, justo]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
