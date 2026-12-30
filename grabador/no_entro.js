@@ -83,19 +83,28 @@ export function textoNoEntro(x, servidor, horaET) {
 
 // ── 📡 ¿este mensaje es una llave? ─────────────────────────────────────────
 const RONDA = /\b(filtros?|clasificatorias?|dieciseisavos|octavos|cuartos|semi\s*-?\s*final(?:es)?|semis|tercer\s+puesto|gran\s*-?\s*final|final)\b/g;
-const CON_VS = /🆚|\bvs\b|\bversus\b|<a?:\w*vs\w*:\d+>/iu;
+const CON_VS = /🆚|\bvs\b|\bversus\b|<a?:\w*(?:vs|versus)\w*:\d+>/iu;
+//: 🏳️ dos banderas en un renglón son dos raperos, aunque entre ellos haya un ❄️ o un emoji propio que no dice «vs» (KOM, OEP Cup)
+const BANDERA = /[\u{1F1E6}-\u{1F1FF}]{2}|🏴|🏳/gu;
 
 /**
  * Lo mismo que `intentoDeLlave()` de avisos.js, más estricto porque acá el canal no ayuda: cuatro renglones con un «vs» entre dos nombres, o
- * dos con dos rondas distintas. Un cruce suelto («Fulano vs Mengano») o un cartel no son una llave.
+ * dos con dos rondas distintas. También, con el nombre de una ronda, tres cruces de dos nombres con bandera o tres «vs» solos en su renglón
+ * (30/12/2026: de 71 llaves de diciembre se le escapaban 8; la de DDF usa un emoji «versus_»). Un cruce suelto («Fulano vs Mengano») o un cartel no son una llave.
  */
 export function pareceLlave(texto) {
   const s = String(texto || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  if (s.length < 60 || !CON_VS.test(s)) return false;
+  if (s.length < 60) return false;
   const vs = s.split('\n').filter((l) => CON_VS.test(l) && l.length < 160
     && (l.replace(/<a?:\w+:\d+>|\bvs\b|\bversus\b/g, ' ').match(/<@!?\d+>|\p{L}[\p{L}\p{N}]+/gu) || []).length >= 2).length;
   const rondas = new Set((s.match(RONDA) || []).map((x) => x.replace(/[^a-z]/g, '').replace(/^gran/, '').replace(/^semi.*$/, 'semi')));
-  return vs >= 4 || (vs >= 2 && rondas.size >= 2);
+  if (vs >= 4 || (vs >= 2 && rondas.size >= 2)) return true;
+  if (!rondas.size) return false;
+  const R = s.split('\n').map((l) => l.trim());
+  const nombres = (l) => (l.replace(/<a?:\w+:\d+>/g, ' ').match(/[\p{L}\p{N}]{2,}/gu) || []).length;
+  const pares = R.filter((l) => l.length < 160 && (l.match(BANDERA) || []).length >= 2 && nombres(l) >= 2).length;
+  const solos = R.filter((l, i) => /^(?:vs\.?|versus|🆚)$/u.test(l) && nombres(R[i - 1] || '') && nombres(R[i + 1] || '')).length;
+  return pares >= 3 || solos >= 3;
 }
 
 // ── ⚔️ ¿este mensaje anuncia UNA batalla? ──────────────────────────────────

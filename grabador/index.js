@@ -307,6 +307,9 @@ async function llavesEnJuego(paraEntrar = false) {
       vigiaContesto();
     } catch (e) {
       anotar('⚠️ el vigía no contestó:', String(e.message || e).slice(0, 80));
+      // 🛟📡 las que se vieron pasar por el chat valen MÁS sin vigía: hasta el 30/12/2026 se sumaban sólo si contestaba, y el
+      // 28/12 (tope de Cloudflare, de 1 a 7 PM ET) BATTLEWORD de DDF se publicó a las 4:39 y no se grabó
+      if (LLAVE_CHAT) llavesChat.sumar(vivo.g, vivo.viva, vivo.ed, { entrarMin: LLAVE_ENTRAR_MIN, llaveH: LLAVE_H });
       vigiaNoContesto();
     }
   }
