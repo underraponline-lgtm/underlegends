@@ -223,26 +223,26 @@ function Ulaya({ D }) {
   );
 }
 
-export default function Sistema({ D }) {
+//: 30/12/2026, Dlx: «muy importante, organizado». Era una página de 5.800 px en el celular; ahora son cuatro partes, y arriba siempre si algo falla
+const SIS = [['', 'Cómo está'], ['hacer', 'Hacer algo'], ['gasto', 'Lo que se gasta'], ['historial', 'Lo que pasó']];
+export default function Sistema({ D, partes = [] }) {
   usarCss('n-dash-numeros', css);
-  const { d } = D, todo = !!d.sistema, q = useCuotas(todo), l = useLogs(todo), LL = useSaludLl(todo), s = d.sistema || {};
+  const { d } = D, todo = !!d.sistema, q = useCuotas(todo), l = useLogs(todo), LL = useSaludLl(todo), s = d.sistema || {}, en = SIS.some((x) => x[0] === partes[0]) ? partes[0] : '';
   if (!todo) return <div className="sf-an"><Estado D={D} q={null} /></div>;
   return (
-    <div className="sf-an"><Estado D={D} q={q || null} />
-      <div className="sf-g2"><Partes d={d} q={q} logs={l} /><Revisiones d={d} /></div>
-      {D.ve('ajustes') ? <Callar D={D} /> : null}
-      <div className="sf-g2"><Hacer D={D} /><Gasto q={q} /></div>
-      <div className="sf-g2"><Errores d={d} /><Cambios D={D} /></div>
-      <AMano D={D} />
-      <div className="sf-g2"><Avisos l={l} S={LL && LL.s} /><Atajos /></div>
-      <Caja t="Más del sistema">
+    <div className="sf-an">{en ? <div className="sis-co"><Estado D={D} q={q || null} /></div> : <Estado D={D} q={q || null} />}
+      <Tab L={SIS} on={en} va={(k) => D.va('sistema' + (k ? '/' + k : ''))} et="Partes del sistema" />
+      {en ? null : <><div className="sf-g2"><Partes d={d} q={q} logs={l} /><Revisiones d={d} /></div><Errores d={d} /></>}
+      {en === 'hacer' ? <>{D.ve('ajustes') ? <Callar D={D} /> : null}<div className="sf-g2"><Hacer D={D} /><Atajos /></div><AMano D={D} /></> : null}
+      {en === 'gasto' ? <Gasto q={q} /> : null}
+      {en === 'historial' ? <><div className="sf-g2"><Cambios D={D} /><Avisos l={l} S={LL && LL.s} /></div><Caja t="Más del sistema">
         <Mas t="Cómo entran las llaves">{LL ? <Llaves S={LL.s} /> : <Cargando />}</Mas>
         <Mas t="Llaves que cambiaron después de sumar">{LL ? <Cambiadas C={LL.c} /> : <Cargando />}</Mas>
         <Mas t="Qué contestan los organizadores"><Organizadores D={D} /></Mas>
         <Mas t="Cómo le va a ULAYA opinando"><Ulaya D={D} /></Mas>
         <Mas t="Los avisos a la gente"><Grandes L={[[mil(s.suscripciones || 0), 'aparatos con la campana prendida'], [mil((s.ultimas_24h || {}).enviados || 0), 'envíos en 24 horas'], [mil(d.sesiones || 0), 'cuentas con la sesión abierta']]} />
           <p>{(s.ultimas_24h || {}).avisos != null ? pl(s.ultimas_24h.avisos, 'aviso distinto', 'avisos distintos') + ' en 24 horas. ' : ''}{(s.disparador || {}).ultimo ? 'La revisión automática se pidió por última vez ' + haceD(s.disparador.ultimo.t) + (s.disparador.ultimo.ok === false ? ', y falló.' : '.') : ''}{s.ultimo_error ? ' El último error del bot, ' + haceD(s.ultimo_error.t) + ': ' + limpiaT(s.ultimo_error.error) : ''}</p></Mas>
-      </Caja></div>
+      </Caja></> : null}</div>
   );
 }
 

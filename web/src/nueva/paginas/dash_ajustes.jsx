@@ -10,13 +10,13 @@ import { Entraron, FondosGente, FondosVs, LlavesCuentan } from './dash_ajustes_l
 import { Cartel, Jurado, Montos, UlayaIA } from './dash_ajustes_mas.jsx';
 import { Abierta, ponAlDia, nomDe, normN, todosSv, useGuardados } from './dash_ajustes_nucleo.jsx';
 import Permisos from './dash_ajustes_pe.jsx';
-import Servidores from './dash_ajustes_sv.jsx';
+import Servidores, { ParaTodosSv } from './dash_ajustes_sv.jsx';
 import { siglaDe } from '../../liga.js';
 import { Bt, Caja, Tab } from './dash_nucleo.jsx';
 
 // el sorteo vive en «A mano», que es de Dlx; el servidor también se lo deja a los admins, y aquí lo encuentran
 const Sorteo = lazy(() => import('./dash_amano_sorteo.jsx'));
-const SECS = [['servidores', 'Servidores'], ['bot', 'El bot'], ['avisos', 'Avisos'], ['llaves', 'Llaves'], ['liga', 'La Liga'], ['eventos', 'Eventos'], ['permisos', 'Permisos']];
+const SECS = [['servidores', 'Servidores'], ['todos', 'Para todos'], ['bot', 'El bot'], ['avisos', 'Avisos'], ['llaves', 'Llaves'], ['liga', 'La Liga'], ['eventos', 'Eventos'], ['permisos', 'Permisos']];
 const ALIAS = { pagina: 'avisos', vivo: 'bot', crews: 'liga', roles: 'permisos', fondos: 'llaves' };
 const donde = { montos: 'bot', precios: 'liga', premios: 'liga', sorteo: 'liga', cuales: 'eventos', comentarios: 'eventos', vs: 'llaves', fondos: 'llaves' };
 
@@ -30,7 +30,8 @@ export default function Parte({ D, partes = [] }) {
   if (b) {
     const sv = todosSv(D).filter((s) => normN(s + siglaDe(s) + nomDe(D, s)).includes(b)).slice(0, 4), fs = PARTES_AJ.flatMap(([k, t]) => filasDe(D, k, abre).filter((f) => normN(f.t + f.q + t).includes(b))).slice(0, 9);
     el = <Caja t={sv.length || fs.length ? 'Lo que encontré' : 'Nada con ese nombre'}><ul className="sf-aj">{sv.map((s) => <li key={s}><div><b>{nomDe(D, s)}</b><span>Los ajustes de ese servidor</span></div><Bt k="f" onClick={() => { setQ(''); D.va('ajustes/servidores/' + s); }}>Ver ajustes</Bt></li>)}{fs.map((f) => f.el)}{sv.length || fs.length ? null : <li><div><span>Prueba con «avisos», «fondo» o el nombre de un servidor.</span></div></li>}</ul></Caja>;
-  } else if (on === 'servidores') el = <Servidores D={D} sv={ab} />;
+  } else if (on === 'servidores') el = <Servidores D={D} sv={ab} parte={partes[2] || ''} />;
+  else if (on === 'todos') el = <ParaTodosSv D={D} />;
   else if (on === 'permisos') el = <Permisos D={D} />;
   else {
     const caja = (k, t, x) => (ab === k ? <Abierta key={k} t={t} cerrar={cierra}>{x}</Abierta> : null);

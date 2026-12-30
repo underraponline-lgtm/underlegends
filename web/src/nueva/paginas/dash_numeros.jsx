@@ -10,7 +10,7 @@ import { useState } from 'react';
 import { usarCss } from '../../css.js';
 import { hoyET, masDias, medirSemana, movimientos, rangoSem, useSemanas } from '../../dashboard.jsx';
 import css from './dash_numeros.css?inline';
-import { Bt, Cargando, Sel, mil, pl } from './dash_nucleo.jsx';
+import { Bt, Cargando, Sel, mil, pl, Tab } from './dash_nucleo.jsx';
 import { Mas, Quien, Tabla, elDia, signo } from './dash_numeros_piezas.jsx';
 import * as G from './dash_numeros_gente.jsx';
 import * as P from './dash_numeros_pagina.jsx';
@@ -69,11 +69,14 @@ function Comparar({ D, S, ss, hoy }) {
 export default function Numeros({ D, partes }) {
   usarCss('n-dash-numeros', css);
   const S = useSemanas(true), hoy = hoyET(), ss = S && S.semanas && S.semanas.length ? S.semanas : null, k0 = partes[0] === 'nuevos' ? 'vu' : partes[0] === 'co' ? 'di' : partes[0];
-  const G2 = GRU.map(([t, L]) => [t, L.filter((x) => !x[3] || x[3](D))]), todas = [].concat(...G2.map((x) => x[1])), en = todas.find((x) => x[0] === k0) || todas[0], Vista = en[2];
+  const G2 = GRU.map(([t, L]) => [t, L.filter((x) => !x[3] || x[3](D))]), todas = [].concat(...G2.map((x) => x[1])), en = todas.find((x) => x[0] === k0), Vista = en && en[2], gr = en ? G2.findIndex((x) => x[1].includes(en)) : -1, aho = k0 === 'ahora' && D.owner;
+  // 30/12/2026, Dlx: «muy importante, organizado». Primero el resumen; cada grupo muestra sólo sus vistas
+  const TS = [['', 'Resumen'], ...G2.map(([t, L]) => [L[0][0], t]), D.owner ? ['ahora', 'Ahora mismo'] : null].filter(Boolean), on = aho ? 'ahora' : en ? G2[gr][1][0][0] : '';
   return (
-    <div className="sf-an">{ss ? <><Semana ss={ss} hoy={hoy} /><Meta ss={ss} hoy={hoy} /><Comparar D={D} S={S} ss={ss} hoy={hoy} /></> : S === null ? <Cargando t="Leyendo las semanas" /> : <section className="sf-sm"><header><h3 className="gr">Sin las semanas</h3></header><p>No se pudieron leer los números de los eventos. Vuelve a entrar en un momento.</p></section>}
-      <div className="sf-gru">{G2.map(([t, L]) => <div key={t}><h4>{t}</h4><div className="sf-ta" role="group" aria-label={t}>{L.map(([k, n, , , nu]) => <button key={k} type="button" aria-pressed={k === en[0]} onClick={() => D.va('numeros/' + k)}>{n}{nu ? <> <b>Nuevo</b></> : null}</button>)}</div></div>)}</div>
-      <Vista key={partes[0] || en[0]} D={D} S={ss ? S : null} hoy={hoy} parte={partes[0]} />
-      {D.owner ? <Ahora D={D} hoy={hoy} /> : null}</div>
+    <div className="sf-an"><Tab L={TS} on={on} va={(k) => D.va('numeros' + (k ? '/' + k : ''))} et="Partes de los números" />
+      {on ? null : ss ? <><Semana ss={ss} hoy={hoy} /><Meta ss={ss} hoy={hoy} /><Comparar D={D} S={S} ss={ss} hoy={hoy} /></> : S === null ? <Cargando t="Leyendo las semanas" /> : <section className="sf-sm"><header><h3 className="gr">Sin las semanas</h3></header><p>No se pudieron leer los números de los eventos. Vuelve a entrar en un momento.</p></section>}
+      {en ? <><div className="sf-ta nu-su" role="group" aria-label={G2[gr][0]}>{G2[gr][1].map(([k, n, , , nu]) => <button key={k} type="button" aria-pressed={k === en[0]} onClick={() => D.va('numeros/' + k)}>{n}{nu ? <> <b>Nuevo</b></> : null}</button>)}</div>
+        <Vista key={partes[0] || en[0]} D={D} S={ss ? S : null} hoy={hoy} parte={partes[0]} /></> : null}
+      {aho ? <Ahora D={D} hoy={hoy} /> : null}</div>
   );
 }

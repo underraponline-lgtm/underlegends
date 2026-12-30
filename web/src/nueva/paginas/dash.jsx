@@ -84,7 +84,7 @@ export default function Dash({ liga, ruta, ir }) {
           : (
             <div className="sf-pb"><div className="an">
               <nav className={cls('sf-na', mas && 'mas', ot.some((x) => x[0] === en) && 'ot')} aria-label="Partes del Dashboard">{pr.map(bo)}
-                {ot.length ? <><button type="button" className="sf-ms" aria-expanded={mas} aria-current={ot.some((x) => x[0] === en) ? 'page' : undefined} onClick={() => setMas(!mas)}>{mas ? 'Cerrar' : 'Más'}<u /></button><div>{ot.map(bo)}{lupa}</div></>
+                {ot.length ? <><button type="button" className="sf-ms" aria-expanded={mas} aria-current={ot.some((x) => x[0] === en) ? 'page' : undefined} onClick={() => setMas(!mas)}>{mas ? 'Cerrar' : (ot.find((x) => x[0] === en) || [0, 'Más'])[1]}<u /></button><div>{ot.map(bo)}{lupa}</div></>
                   : <>{lupa}<p>Ajustes, Números y Sistema son de los admins. A mano, sólo de Dlx.</p></>}</nav>
               {ajena ? <p className="sf-c dh-aj" role="status"><b>{ajena[1]} no es de tu rol.</b> Esto es lo de hoy.</p> : null}
               <div className={cls('sf-pc', P[2])}><Suspense fallback={<Cargando />}><Parte D={T} area={en} partes={ruta.partes.slice(1)} q={ruta.q} /></Suspense></div>

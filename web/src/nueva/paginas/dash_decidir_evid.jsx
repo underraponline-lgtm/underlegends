@@ -109,7 +109,7 @@ function EnUna({ S }) {
 }
 
 /** `v`: lo que da `vista()`. `T`: lo que comparte la lista (abrir otra pregunta, contestar lo sugerido, elegir) */
-export function Evid({ v, D, T, refe, una }) {
+export function Evid({ v, D, T, refe, una, foco }) {
   usePerfiles(); // cuando llegan, se reconoce también a quien está fuera de los 200 de la tabla
   const { x0: x } = v, esLl = v.t === 'quien' || v.t === 'persona' || v.t === 'evento' || v.t === 'reporte', n = esLl ? v.n : '', L = useLlave(n);
   const p = x.p, ps = x.mal ? x.ps : p ? T.hermanas(p) : [];
@@ -127,8 +127,15 @@ export function Evid({ v, D, T, refe, una }) {
   const mira = (n) => { const g = G.find((y) => sinB(y.raw) === sinB(n)); if (g) { D.mira(g, ops); return; } const f = personaDe(D.liga, n); D.mira({ k: f ? f.k : '', n: limpio(n) || n, raw: n, id: '' }, { sv: v.sv, ficha: T.ficha }); };
   const tit = x.r && x.r.evid && x.r.evid.sugerencia ? ['El bot encontró algo', 'Mira si es así antes de aplicarlo.'] : s ? ['El bot sugiere: ' + s.t, v.pis.some((y) => y.si) ? 'Abajo está por qué.' : 'Mira la llave antes de aplicarlo.'] : [{ quien: 'Falta el ganador', persona: 'Falta saber quién es', evento: 'Falta tu respuesta', reporte: 'Lo dice una persona', imagen: 'Así la mandó', video: 'Lo reclama una persona', pedido: 'Lo pide una persona', freno: 'Su silencio, contado', grab: 'No hay grabación', lote: 'Son viejas' }[v.t], v.guia || { reporte: 'El bot todavía no encontró más datos.', imagen: 'Nadie la ve hasta que la apruebes.', video: 'Ábrelo y compáralo con su nombre.', pedido: 'Revisa los datos antes de contestar.', freno: 'Se sabe que subía las llaves, no que organizara.', lote: 'Las que elijas se contestan igual.' }[v.t] || ''];
   const pares = (xs) => <ul className="sf-rs dd-pares">{xs.map((q) => { const on = !T.fuera.has(q.id); return <li key={q.id}><button type="button" className="sf-rg sf-mk" aria-pressed={on} onClick={() => T.saca(q.id)}><i className="mk" aria-hidden="true" /><span><b>{q.nom}</b>{q.ev}{q.sv ? ', ' + siglaDe(q.sv) : ''}</span><small>{on ? 'Va' : 'Queda'}</small></button></li>; })}</ul>;
+  const enl = (
+    <div className="sf-pf">{s && v.t !== 'lote' && !(una && v.r.some((r) => r.s)) ? <Bt k={cls('v', T.seg === v.id + ':sug' && 'm')} disabled={T.ocup} onClick={() => T.aplica(v, s)}>{'Aplicar lo sugerido: ' + s.t}</Bt> : null}
+        {x.ped && x.ped.vid ? <Lk u={'https://youtu.be/' + x.ped.vid}>Ver el video</Lk> : null}{x.ped && /^https:/.test((x.ped.prueba || {}).url || '') ? <Lk u={x.ped.prueba.url}>Escucharla</Lk> : null}
+        {v.t === 'imagen' && v.src ? <Lk u={srcDe(v.cual, v.src)}>Verla en grande</Lk> : null}{orig ? <Lk u={orig}>{v.t === 'video' ? 'Ver el video' : v.t === 'grab' ? 'Abrir el mensaje' : 'Abrir el original'}</Lk> : null}
+        {n && L ? <Bt k="f" onClick={() => D.ir('llave/' + n)}>Ver la llave</Bt> : v.abre && !(v.abre.startsWith('r/') && G.length) ? <Bt k="f" onClick={() => D.ir(v.abre)}>{v.t === 'reporte' ? 'Abrirla en la página' : v.t === 'imagen' && x.img.x ? 'Ver la crew' : v.t === 'evento' ? 'Ver la liga' : 'Ver su perfil'}</Bt> : null}
+        {T.fichaDe(v) ? <Bt k="f" onClick={() => T.ficha(T.fichaDe(v))}>Su ficha</Bt> : null}</div>
+  );
   const guia = una && p && !x.mal && v.t !== 'lote', sabe = x.ped ? cuentas(x.ped) : pis, S = [
-    ['', una && !guia && tit[1] ? <p>{tit[1]}</p> : null],
+    ['', una && !guia && tit[1] ? <p>{foco ? <b className="dd-ti">{punto(tit[0])} </b> : null}{tit[1]}</p> : null],
     [v.t === 'lote' && una ? 'Quiénes son' : '', G.length && !Ld ? <div className="dp-ge" role="group" aria-label="Ver su perfil y su Discord"><b>Míralos</b>{G.map((g) => <button key={g.id + g.k + g.n} type="button" onClick={() => D.mira(g, ops)}><Ini k={g.k} n={g.n} z={34} /><span>{g.n}</span></button>)}</div> : null],
     ['Lado a lado', Ld ? <Lado L={Ld} v={v} D={D} T={T} corto={una} mira={(i) => D.mira(G.find((g) => g.raw === Ld.cols[i].raw && (!g.id || !Ld.cols[i].url || Ld.cols[i].url.endsWith(g.id))) || G[0], ops)} /> : null],
     v.liga ? ['La tabla', <LadoLiga key="l" L={v.liga} D={D} parte={una ? 1 : 0} />] : ['Lo que se sabe', sabe.length ? <Pbs L={una ? sabe.slice(0, 6) : sabe} /> : null], ['Más datos', una && !v.liga && sabe.length > 6 ? <Pbs L={sabe.slice(6)} /> : null],
@@ -145,16 +152,13 @@ export function Evid({ v, D, T, refe, una }) {
     ['Otros reportes', her.length ? <><h4>Otros reportes de lo mismo</h4><ul className="sf-fs">{her.map((h) => <li key={h.id}><div><b>{limpio(h.evid && h.evid.quien) || h.de || 'Alguien'}</b><span>{h.texto || 'No escribió nada'}</span></div><Bt k="f" onClick={() => T.abre('r' + h.id)}>Verlo</Bt></li>)}</ul></> : null],
     ['Notas del equipo', notas.length ? <><h4>Notas del equipo</h4><ul className="sf-fs">{notas.map((y, i) => <li key={i}><div><b>{y.txt}</b><span>{y.por}, {hace(y.t)}</span></div></li>)}</ul></> : null],
     ['Las respuestas', p && !x.mal && v.t !== 'lote' && (p.opciones || []).length ? <Hace p={p} una={una} guia={tit[1]} /> : null],
+    ['Abrir', foco ? enl : null],
   ].filter((y) => y[1]);
   if (v.t === 'lote' && una) { const i = S.findIndex((y) => y[0] === 'Quiénes son'); if (i >= 0) S.push(S.splice(i, 1)[0]); }
   return (
-    <section className="sf-ev" aria-label="La evidencia" ref={refe}><header><h3 className="gr">La evidencia</h3><p><b>{punto(tit[0])}</b>{una ? null : ' ' + tit[1]}</p></header>
+    <section className="sf-ev" aria-label="La evidencia" ref={refe}>{foco ? null : <header><h3 className="gr">La evidencia</h3><p><b>{punto(tit[0])}</b>{una ? null : ' ' + tit[1]}</p></header>}
       {una ? <EnUna S={S} /> : S.map(([t, e]) => <Fragment key={t}>{e}</Fragment>)}
-      <div className="sf-pf">{s && v.t !== 'lote' && !(una && v.r.some((r) => r.s)) ? <Bt k={cls('v', T.seg === v.id + ':sug' && 'm')} disabled={T.ocup} onClick={() => T.aplica(v, s)}>{'Aplicar lo sugerido: ' + s.t}</Bt> : null}
-        {x.ped && x.ped.vid ? <Lk u={'https://youtu.be/' + x.ped.vid}>Ver el video</Lk> : null}{x.ped && /^https:/.test((x.ped.prueba || {}).url || '') ? <Lk u={x.ped.prueba.url}>Escucharla</Lk> : null}
-        {v.t === 'imagen' && v.src ? <Lk u={srcDe(v.cual, v.src)}>Verla en grande</Lk> : null}{orig ? <Lk u={orig}>{v.t === 'video' ? 'Ver el video' : v.t === 'grab' ? 'Abrir el mensaje' : 'Abrir el original'}</Lk> : null}
-        {n && L ? <Bt k="f" onClick={() => D.ir('llave/' + n)}>Ver la llave</Bt> : v.abre && !(v.abre.startsWith('r/') && G.length) ? <Bt k="f" onClick={() => D.ir(v.abre)}>{v.t === 'reporte' ? 'Abrirla en la página' : v.t === 'imagen' && x.img.x ? 'Ver la crew' : v.t === 'evento' ? 'Ver la liga' : 'Ver su perfil'}</Bt> : null}
-        {T.fichaDe(v) ? <Bt k="f" onClick={() => T.ficha(T.fichaDe(v))}>Su ficha</Bt> : null}</div>
+      {foco ? null : enl}
     </section>
   );
 }

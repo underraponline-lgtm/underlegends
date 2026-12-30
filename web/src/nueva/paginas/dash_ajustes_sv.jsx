@@ -9,7 +9,7 @@ import { diaET } from '../../piezas.jsx';
 import { escena } from '../piezas.jsx';
 import { BENEF, F, FACTORES, Nada, PRESET, T4_PIERDE, T4_SIGUE, aBarra, claveDeId, conSv, corto, filaDe, guardaAj, juntas, may, nomDe, nomId, niveles, prendido, pv, tierDe, todosSv } from './dash_ajustes_nucleo.jsx';
 import { Consejo, DondeBot, Entrar, Organizadores, ParaTodos, Probando, QuierenEntrar } from './dash_ajustes_todos.jsx';
-import { Bt, Caja, Cargando, Ini, Lo, Sel, Sw, cls, mil, pide, pl, porque, useDosToques } from './dash_nucleo.jsx';
+import { Bt, Caja, Cargando, Ini, Lo, Sel, Sw, cls, mil, pide, pl, porque, useDosToques, Tab } from './dash_nucleo.jsx';
 
 const PARTES = [['actividad', 'Actividad', 35], ['alcance', 'Alcance', 25], ['calidad', 'Calidad', 25], ['comunidad', 'Comunidad', 15]];
 const REC = { bien: 'Va bien en su tier.', subir: 'Puede subir.', revisar: 'Para revisar.', casa: 'Es la casa.', reconocido: 'Es Tier 4: sólo se lee.', volvio: 'Volvió a tener eventos.' };
@@ -172,15 +172,21 @@ function SuGente({ D, sv }) {
   );
 }
 
-export default function Servidores({ D, sv: pedido }) {
+/** Lo que no es de un servidor solo: quién quiere entrar, el consejo, lo de todos a la vez, los organizadores y las pruebas */
+export function ParaTodosSv({ D }) {
+  return <><div className="sf-g2"><QuierenEntrar D={D} /><Consejo D={D} /></div><ParaTodos D={D} />{D.owner ? <div className="sf-g2"><Organizadores D={D} /><DondeBot D={D} /></div> : <Organizadores D={D} />}<Probando D={D} /></>;
+}
+
+//: las partes de un servidor: al cambiar de servidor te quedas en la misma (30/12/2026, Dlx: «muy importante, organizado»)
+const DE_SV = [['', 'Sus ajustes'], ['recibe', 'Lo que recibe'], ['pagina', 'Puntaje y página'], ['gente', 'Su panel']];
+export default function Servidores({ D, sv: pedido, parte = '' }) {
   const L = todosSv(D), sv = L.find((x) => x === pedido || siglaDe(x) === pedido) || L[0], S = useSocios(D), x = sv && filaDe(D, sv), ori = sv && ((D.d.primerizos || {}).por_sv || {})[sv];
-  const abajo = <><div className="sf-g2"><QuierenEntrar D={D} /><Consejo D={D} /></div><ParaTodos D={D} />{D.owner ? <div className="sf-g2"><Organizadores D={D} /><DondeBot D={D} /></div> : <Organizadores D={D} />}<Probando D={D} /></>;
-  if (!sv) return <><Caja t="Todavía no hay servidores"><p>La lista llega con la próxima revisión.</p></Caja>{abajo}</>;
-  const img = escenaDe(sv) || escena(D.liga, 'escena');
+  if (!sv) return <Caja t="Todavía no hay servidores"><p>La lista llega con la próxima revisión.</p></Caja>;
+  const en = DE_SV.some((y) => y[0] === parte) ? parte : '', a = (s, k) => D.va('ajustes/servidores/' + s + (k ? '/' + k : '')), img = escenaDe(sv) || escena(D.liga, 'escena');
   return (
-    <><div className="sf-ls" role="group" aria-label="Elige un servidor">{L.map((s) => <button key={s} type="button" aria-pressed={s === sv} aria-label={nomDe(D, s)} onClick={() => D.va('ajustes/servidores/' + s)}><Lo sv={s} z={52} /><span>{siglaDe(s)}</span></button>)}</div>
+    <><div className="sf-ls" role="group" aria-label="Elige un servidor">{L.map((s) => <button key={s} type="button" aria-pressed={s === sv} aria-label={nomDe(D, s)} onClick={() => a(s, en)}><Lo sv={s} z={52} /><span>{siglaDe(s)}</span></button>)}</div>
       <section className="sf-bn">{img ? <img src={img} alt="" /> : null}<div><Lo sv={sv} z={84} /><h3 className="gr">{nomDe(D, sv)}</h3>{x ? <p><strong className="gr">{mil(x.puntos)}</strong><span>de 100 puntos.{ori && ori[0] ? <><br />El {Math.round((100 * ori[1]) / ori[0])}&nbsp;% vuelve a competir.</> : null}</span></p> : null}</div></section>
-      <div className="sf-g2" key={sv}><div className="sf-gc a"><SusAjustes D={D} sv={sv} /><Recibe D={D} sv={sv} /></div><div className="sf-gc a b"><Puntaje D={D} sv={sv} /><SuPagina D={D} sv={sv} S={S} /><SuGente D={D} sv={sv} /></div></div>
-      {abajo}</>
+      <Tab L={DE_SV} on={en} va={(k) => a(sv, k)} et={'Los ajustes de ' + nomDe(D, sv)} />
+      <div className="sf-an aj-uno" key={sv + en}>{en === 'recibe' ? <Recibe D={D} sv={sv} /> : en === 'pagina' ? <div className="sf-g2"><Puntaje D={D} sv={sv} /><SuPagina D={D} sv={sv} S={S} /></div> : en === 'gente' ? <SuGente D={D} sv={sv} /> : <SusAjustes D={D} sv={sv} />}</div></>
   );
 }
